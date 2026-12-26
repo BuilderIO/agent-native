@@ -1,0 +1,504 @@
+{
+  "units": {
+    "rev:compositor:title": {
+      "h": "480afb1cb765",
+      "t": "Compositor 評測：免費 Mac 照片編輯器與 Photoshop 比較"
+    },
+    "rev:compositor:desc": {
+      "h": "4d008dba801d",
+      "t": "Compositor 適合使用較新款 Mac、想要簡單照片編輯器，而且主要分享完成圖片的人。如果您需要交換分層 PSD，請繼續使用 Photoshop。"
+    },
+    "rev:compositor:edition": {
+      "h": "9aadc6b94d87",
+      "t": "測試日期：2026 年 12 月 · Compositor 2.1.1，部分項目以 1.9.5 檢查 · Apple 晶片，macOS 26 或更新版本"
+    },
+    "rev:compositor:v.intro": {
+      "h": "adceadd1b2f1",
+      "t": "Compositor 是免費照片編輯器，適合喜歡 Photoshop 的操作方式，但不喜歡介面太擁擠的人。用較新的 Mac 製作海報、Podcast 封面和其他圖像，都很合適。**整個專案都留在 Compositor 裡，就能享有舒適的工作體驗。** 把分層檔案傳回 Photoshop 時，部分內容將無法再編輯。"
+    },
+    "rev:compositor:v.good[0]": {
+      "h": "46418984ce1e",
+      "t": "**設計稿很容易修改。** 關閉並重新開啟 Compositor 專案後，標題和圖層仍可編輯。您可以用同一個專案製作一系列海報，每張都匯出成新的圖片。"
+    },
+    "rev:compositor:v.good[1]": {
+      "h": "29c0d3ceff96",
+      "t": "**需要的控制項就在手邊。** 選取標題後，畫布上方的工具列就會顯示字級和對齊方式。Compositor 的面板比 Photoshop 少很多，因此照片佔據了大部分視窗。"
+    },
+    "rev:compositor:v.good[2]": {
+      "h": "f5909327d0c7",
+      "t": "**它留下的背景比 PhotoCraft 少。** 「移除背景」幾乎清除了貓頭鷹後方的所有背景；PhotoCraft 的 Mac 應用程式則留下了大部分背景。Photoshop 仍能更完整地保留細柔的羽毛。"
+    },
+    "rev:compositor:v.bad[0]": {
+      "h": "033a6632e04f",
+      "t": "**匯入時，顏色和文字可能會出問題。** 一個 Photoshop 檔案裡的綠色陰影變成芥末黃。另一個檔案中，城市名稱的最後一個字母被截掉，畫面上和匯出的圖片都一樣。"
+    },
+    "rev:compositor:v.bad[1]": {
+      "h": "12276e4c3b62",
+      "t": "**把 PSD 傳回去時，常用來編輯的部分會消失。** 我們傳回 Photoshop 的海報文字變成像素，因此要修正錯字就得重新排字。智慧型物件會以一般圖片匯入，所以模型圖中重複使用的標誌必須手動替換。"
+    },
+    "rev:compositor:v.bad[2]": {
+      "h": "7073faa2d53c",
+      "t": "**您的 Mac 可能太舊，無法使用。** Compositor 需要 Apple 晶片和 macOS 26 或更新版本，而且沒有官方 Windows 或 Linux 版本。如果您因此無法使用，PhotoCraft 免費提供網頁版。"
+    },
+    "rev:compositor:choice": {
+      "h": "53a8384295ae",
+      "t": "適用於 Mac 的免費開源 Photoshop 替代品"
+    },
+    "rev:compositor:reason": {
+      "h": "bcc662e7dd48",
+      "t": "Compositor 採用更符合 Mac 使用習慣的設計。畫布周圍需要學習的操作較少，自家的專案也能輕鬆修改文字和圖片。您需要 Apple 晶片和 macOS 26 或更新版本。"
+    },
+    "rev:compositor:win.alt": {
+      "h": "1c11885b5099",
+      "t": "Compositor 中開啟的高山湖泊照片，畫面可見工具列和「圖層」面板"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "19bc19607a9e",
+      "t": "匯入 Compositor 的 Riviera 旅行海報，包含五個獨立圖層"
+    },
+    "rev:compositor:slides[0].caption": {
+      "h": "28c782d58d63",
+      "t": "五個圖層都維持獨立。"
+    },
+    "rev:compositor:slides[1].alt": {
+      "h": "ec5903d2b3a0",
+      "t": "Compositor 中的太陽已移到 Riviera 海岸線後方左側"
+    },
+    "rev:compositor:headline": {
+      "h": "da1344f7ba93",
+      "t": "Compositor 用起來和 Photoshop 有什麼不同？"
+    },
+    "rev:compositor:body": {
+      "h": "24c3d746749a",
+      "t": "**需要學習的操作比 Photoshop 少。** 左側有熟悉的工具列，右側有圖層堆疊，中間的面板少很多，照片就有更大的空間。畫布上方的選項會隨工具改變，因此選取標題時，字級和對齊方式都能直接調整。"
+    },
+    "rev:compositor:result": {
+      "h": "f59f851be541",
+      "t": "在海報上移動圖像的感覺和 Photoshop 很像，而且在面板中很容易找到圖層。開啟 PSD 檔案時，請使用 Import，而不是 Open Project。"
+    },
+    "rev:compositor:snag": {
+      "h": "526643612ee4",
+      "t": "智慧型物件會轉成一般圖片圖層，不過 Compositor 會先提醒您。您仍然可以移動圖像，但要在一組模型圖中替換標誌，就得手動處理。我們測試的兩個小型範例檔案中，PhotoCraft 都保留了智慧型物件。"
+    },
+    "rev:compositor:proof": {
+      "h": "2c87233075bb",
+      "t": "在已儲存的 Compositor 專案中修改文字"
+    },
+    "rev:compositor:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:compositor:tradeoff": {
+      "h": "851712b69c2a",
+      "t": "Compositor 支援文字、圖層、遮色片和色彩調整。**分享設計時，檔案格式會影響結果。** Photoshop 檔案中的文字會變成像素，調整圖層也會遺失，包括「曲線」。"
+    },
+    "rev:compositor:takeaway": {
+      "h": "0b7e8bce003a",
+      "t": "**Compositor 適合使用 Mac 並自行設計圖像的人。** 製作 Podcast 封面或巡演海報時，您可以保留一份可編輯的專案，每次發佈都匯出新圖片。傳回客戶的 PSD 前，請逐一檢查。文字會變成像素，顏色或字樣也可能改變。"
+    },
+    "rev:compositor:method[0][0]": {
+      "h": "1c48a9b2eb7d",
+      "t": "Photoshop 是自家格式的參考標準，因此我們沒有另外測試。整體評分以滿分計。"
+    },
+    "rev:compositor:method[1][0]": {
+      "h": "4f8ae66179af",
+      "t": "我們使用 Compositor 2.1.1 測試範例 PSD 及其儲存副本、去背、物件移除、太空照片和城市名稱。我們的版本離線執行，並關閉更新檢查以及 ChatGPT 和 Claude 設定的存取權。我們使用未受這些限制的 1.9.5 版移動太陽、把海報傳回 Photoshop，並重新開啟已儲存的專案。"
+    },
+    "rev:compositor:method[2][0]": {
+      "h": "50bcea770e22",
+      "t": "我們使用兩個設計網站的免費 Photoshop 範本，在 PhotoCraft 網頁版 0.24.6 和 Compositor 1.9.5 中測試。我們比較每個範本在應用程式和 Photoshop 中的呈現，再於應用程式中修改一次、儲存 PSD，並在 Photoshop 中與直接於 Photoshop 做出相同修改的版本比較。我們用程式確認每項修改都已套用。兩位 AI 評審在不知道圖片由哪個應用程式製作的情況下進行比較。如果意見不同，就由第三位評審決定。我們原本打算使用 20 個範本，但只有 19 個符合測試條件。有一個下載檔案超過我們平常的 100 MB 限制。其他範本排除後，我們把上限提高到 250 MB，將它納入測試。Compositor 無法正確處理的範本主要問題：缺少或變平的紋理、光線或陰影（7 個），以及顏色明顯不同（2 個）。"
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "13bf3a279762",
+      "t": "小型範例檔案不列入評分。Compositor 成功開啟 26 個範例 PSD 中的 23 個。我們排除它無法開啟的三個 32 位元檔案，以及一個畫板。在比較的 22 個檔案中，有十個在 Compositor 中看起來正確。我們在這十個檔案中加入空白圖層並匯出 PSD，再用程式於 Photoshop 中重新開啟。九個檔案在保留修改的情況下看起來仍然正確，但其中五個的編輯難度增加。我們允許每個色彩通道相差最多八個色階，範圍為 0 到 255。"
+    },
+    "rev:compositor:method[4][0]": {
+      "h": "cc1f058044a1",
+      "t": "去背和物件移除都使用預設設定，去背也另外試了 Advanced。這些項目不列入功能評分。 "
+    },
+    "rev:compositor:method[4][1]": {
+      "h": "4aa70c3663f9",
+      "t": "步驟與結果"
+    },
+    "rev:compositor:method[5][0]": {
+      "h": "959e3228a011",
+      "t": "Photoshop 圖片：這個檔案中的標題是圖片，因此要修改文字就得替換字樣。"
+    },
+    "rev:compositor:compat.heading": {
+      "h": "b3f2789b3fa8",
+      "t": "與 Photoshop 分享檔案"
+    },
+    "rev:compositor:compat.body": {
+      "h": "e153bcf28236",
+      "t": "**請檢查每則 PSD 警告，並留意顏色和文字。** 匯入大多數範例檔案前，Compositor 都會列出略過的內容，但有一個混用混合模式和剪裁的檔案在變更時沒有警告。若客戶只需要完成的設計，請傳送 PNG。"
+    },
+    "rev:compositor:compat.evidence": {
+      "h": "c7db2f782044",
+      "t": "查看全部 26 個結果"
+    },
+    "rev:compositor:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "使用方式"
+    },
+    "rev:compositor:compat.table.takeaway": {
+      "h": "43af229d7ceb",
+      "t": "保留 Compositor 原生專案以便修改，完成的圖像則匯出為 PNG；匯入或傳回 Photoshop 的每個 PSD 都請仔細檢查。"
+    },
+    "rev:compositor:compat.table.caption": {
+      "h": "787d5987eda5",
+      "t": "範本檢查（19 個檔案）使用 Compositor 1.9.5；小型範例 PSD 檢查（26 個中的 22 個）使用 2.1.1。小型範例用來檢查單一 Photoshop 功能的呈現是否正確，不代表大型專案的開啟效果。"
+    },
+    "rev:compositor:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:compositor:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "rev:compositor:compat.table.row[0].c[0]": {
+      "h": "7037899c0741",
+      "t": "19 個中有 10 個通過"
+    },
+    "rev:compositor:compat.table.row[0].c[1]": {
+      "h": "041b72942535",
+      "t": "19 個範本中，有十個在 Compositor 1.9.5 中看起來正確，傳回 Photoshop 並保留我們的修改後也一樣。七個範本缺少紋理或陰影，兩個範本的顏色改變。"
+    },
+    "rev:compositor:compat.table.row[1].c[0]": {
+      "h": "997503d55a90",
+      "t": "22 個中有 10 個看起來正確"
+    },
+    "rev:compositor:compat.table.row[1].c[1]": {
+      "h": "ce4371d64f9d",
+      "t": "請先檢查色彩調整。Compositor 2.1.1 會略過「亮度／對比」、「曝光度」、「反相」和「閾值」圖層。「曲線」沒有產生可見差異。我們排除了三個 32 位元檔案和一個畫板。"
+    },
+    "rev:compositor:compat.table.row[2].c[0]": {
+      "h": "d3405af2f065",
+      "t": "10 個中有 9 個看起來正確"
+    },
+    "rev:compositor:compat.table.row[2].c[1]": {
+      "h": "f7b45dae8268",
+      "t": "我們在 2.1.1 中加入空白圖層後，十個副本中有九個在 Photoshop 中看起來仍然正確。其中五個變得比較難編輯。在另一張海報中，1.9.5 版把文字轉成像素。"
+    },
+    "rev:compositor:compat.table.row[3].c[0]": {
+      "h": "8cd8a2e671f9",
+      "t": "仍可編輯"
+    },
+    "rev:compositor:compat.table.row[3].c[1]": {
+      "h": "37126210040a",
+      "t": "在 1.9.5 中關閉並重新開啟後，標題和圖層仍可編輯。"
+    },
+    "rev:compositor:story:cutouts.heading": {
+      "h": "fd2eff02ddbb",
+      "t": "去背效果如何？"
+    },
+    "rev:compositor:story:cutouts.b[0].t[0]": {
+      "h": "da2c9be31ab9",
+      "t": "**小尺寸圖片的效果還不錯，但列印前請檢查邊緣。** 「移除背景」幾乎清除了貓頭鷹後方的所有背景，但漏掉一塊耳朵羽毛之間的背景，臉部周圍也留下一圈細細且略顯鋸齒的邊緣。Advanced 的輪廓較柔和，但仍保留同一塊背景。Photoshop 能保留更多細柔的羽毛，因此處理頭髮和毛皮時仍是較好的選擇。PhotoCraft 的 Mac 應用程式處理同一張照片時效果較差，留下了大部分背景。"
+    },
+    "rev:compositor:story:cutouts.b[1].img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "在 Photoshop 中乾淨去背的貓頭鷹，並顯示「屬性」面板中的圖層遮色片"
+    },
+    "rev:compositor:story:cutouts.b[1].img[0].detail": {
+      "h": "26613805c34c",
+      "t": "按一下"
+    },
+    "rev:compositor:story:cutouts.b[1].img[1].alt": {
+      "h": "ba36f201fc67",
+      "t": "在 Compositor 中去背的同一隻貓頭鷹，左耳羽毛之間仍留有一塊背景"
+    },
+    "rev:compositor:story:cutouts.b[1].img[1].detail": {
+      "h": "0513b90ea655",
+      "t": "「移除背景」，Basic"
+    },
+    "rev:compositor:story:cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:compositor:story:cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "， "
+    },
+    "rev:compositor:story:cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:compositor:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "t": "可以移除照片中的物件嗎？"
+    },
+    "rev:compositor:story:removing-objects.b[0].t[0]": {
+      "h": "78b556433e2a",
+      "t": "**移除小型干擾物沒問題，但大型物件會留下修補工作。** 柔和星雲前的兩顆亮星都能乾淨移除。從沙漠照片中移除巴士後，地面看起來很自然，但山丘邊緣被截得很生硬，天空也留下一塊淡淡的模糊痕跡。Photoshop 的填補結果更接近完成品；如果您常做這類處理，這點很重要。"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "在 Compositor 中以套索圈選的沙漠廢棄巴士"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "在 Photoshop 中以沙漠地面取代巴士"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "在 Compositor 中，公車被沙漠地面取代，但山丘邊緣切得很俐落，天空有一塊淡淡的模糊痕跡"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
+      "h": "b94aaf88ff32",
+      "t": "要連接 ChatGPT 或 Claude 嗎？"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
+      "h": "dd6570df25fc",
+      "t": "**您不需要連接，等有需要時再說就好。** Compositor 的說明文件指出，ChatGPT 或 Claude 可以替您編輯開啟中的專案，但我們尚未試用。代價是要讓 AI 應用程式取得部分存取權限：標準 Mac 應用程式可以"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[1]": {
+      "h": "6fe845a71c53",
+      "t": "變更 ChatGPT 的設定資料夾，並讀取 Claude 的部分設定"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[2]": {
+      "h": "d3fdb5bfee4f",
+      "t": "。這是為了使用「"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[3]": {
+      "h": "beca264a1f45",
+      "t": "Settings」中的 Connect 按鈕"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[4]": {
+      "h": "c87380a452e1",
+      "t": "。如果您希望這些設定保持私密，也可以不連接任何一個服務，照樣完成本文介紹的其他操作。"
+    },
+    "rev:compositor:st:color-adjustments.heading": {
+      "h": "a45b7d1e2535",
+      "t": "色彩調整"
+    },
+    "rev:compositor:st:color-adjustments.body": {
+      "h": "7cfdd4a6dd67",
+      "t": "**請在開始編輯的應用程式中完成色彩調整。** Compositor 1.9.5 保留了 Photoshop 星雲照片的全部 12 個圖層，但明亮雲團周圍的綠色陰影變成了芥末黃。匯出的圖片完全沒有藍色。Compositor 會在匯入前提醒您，色彩調整結果可能不同。若要進行版面編排，請等色彩確認無誤後再匯入扁平化副本。"
+    },
+    "rev:compositor:st:template-test.heading": {
+      "h": "a8665f6b4955",
+      "t": "文字能完整顯示嗎？"
+    },
+    "rev:compositor:st:template-test.result": {
+      "h": "0b0999f9fe8f",
+      "t": "**發布前，請檢查每一行的最後一個字母。** Compositor 1.9.5 把 NICE 顯示成 NIC，也把替換後的 LYON 顯示成 LYO。即使已安裝字型，畫布和匯出圖片中都會少一個字母。Photoshop 和 PhotoCraft 則能完整顯示兩個單字。若海報上有大量文字，建議先試試 PhotoCraft。"
+    },
+    "rev:compositor:st:template-test.advice": {
+      "h": "111b73c8d6d5",
+      "t": "如果少了字母，請把文字方塊拉寬。這樣就能讓字母重新顯示，但之後還得重新置中。單張海報很快就能修好，一整套海報就會花上不少時間。"
+    },
+    "rev:compositor:st:template-test.evidence": {
+      "h": "e71770fb5ef9",
+      "t": "比較文字圖層和匯出結果"
+    },
+    "orig:photoshop:plans": {
+      "h": "f62b7c325b25",
+      "t": "Adobe Photography 方案包含 Photoshop 和 Lightroom，美國年約按月收費，每月 $19.99。如果您為了使用 Lightroom 而保留這個方案，換用其他編輯器並不能省錢。價格查詢於 2026 年 12 月。"
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "比較免費的 Photoshop 替代品"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "Photoshop 開啟同一張高山湖泊照片"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Photoshop 中的夕陽畫面，已開啟 Curves 屬性"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Photoshop 中使用相同圖層的 Riviera 海報"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "可在瀏覽器中編輯，不必安裝任何軟體"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "適合繪圖和數位繪畫"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "色彩有多接近？"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "這三款 Mac 應用程式都保留了這張 Hubble 照片的 12 個圖層，但只有兩款保留了原有色彩。Photoshop 完全重現原圖，PhotoCraft 的版本也幾乎看不出差異。Compositor 則把星雲變成了黃色。其 PNG 中每個像素的藍色值都是零。"
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Bug Nebula 的綠金色雲團，在 Photoshop 中與原圖完全相同"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "PhotoCraft 中相同的綠色陰影和金色亮部"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "在 Compositor 中，雲團和陰影變成黃色"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "查看兩項色彩測試"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "還能繼續編輯 Photoshop 範本嗎？"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "旅遊海報應該很容易重複使用：換個城市，保留原設計。我們在 Mac 應用程式中把 Nice 改成 Lyon 時，Photoshop 和 PhotoCraft 都匯出了完整名稱。Compositor 的 PNG 則只顯示到 LYO。"
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "缺少字型也可能讓 Photoshop 中的版面跑掉。這裡的三款應用程式都在同一台 Mac 上安裝了 Arial Bold。PhotoCraft 的 PSD 保留了可在 Photoshop 中編輯的名稱。Compositor 1.9.5 則把它轉成圖片，連缺少的字母也一起變成圖片。"
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "Riviera 旅遊海報，日期上方有 NICE，下方是山丘和夕陽"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "下載可編輯的海報 (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "Photoshop 中，LYON 置中顯示在日期上方"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "PhotoCraft 中，LYON 的四個字母完整顯示在日期上方"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "Compositor 中，日期上方只顯示 LYO"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "比較原始文字和匯出結果"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "圖層和智慧型物件"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "如果客戶下週需要替換產品照，智慧型物件能在版面中保留原始美術素材。在兩個含有智慧型物件的小型範例檔案中，PhotoCraft 將它們保留為智慧型物件。Compositor 則把它們轉成一般影像圖層。您仍然可以移動圖片，但會失去與原始素材的連結。"
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "查看檔案測試結果"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "哪款去背工具能保留細緻的羽毛？"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop 只要按一下，就能保留貓頭鷹臉部周圍細柔的羽毛。**PhotoCraft 則留下了大部分背景。**在貓頭鷹周圍框選雖然有幫助，但會裁掉細小的羽毛。Compositor 幾乎移除了整個背景，只剩下一圈細邊，以及耳羽之間的一塊背景。測試使用的是 Mac 應用程式 PhotoCraft 0.24.6 和 Compositor 2.1.1。"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "在 Photoshop 中乾淨去背的貓頭鷹，圖層遮色片顯示於 Properties 面板"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "在 PhotoCraft 中按一下後的同一隻貓頭鷹，大部分背景仍然留著"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "在 PhotoCraft 中框選後的貓頭鷹，頭部後方和兩耳之間仍有背景"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "在 Compositor 中去背後的同一隻貓頭鷹，左耳羽毛之間仍有一塊背景"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "移除大型物件後，還要花多少工夫整理？"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**請看看公車後方的山坡。**Photoshop 中的沙漠大致看起來自然。Compositor 把山丘切得很俐落，天空也有模糊痕跡。PhotoCraft 重複了幾塊岩石紋理，還留下需要清理的輪廓。三款 Mac 應用程式都能乾淨地移除柔和背景上的明亮小星星。"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "沙漠中的廢棄公車，在 Compositor 中以 Lasso 圈選"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "在 Photoshop 中，公車被沙漠地面取代"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "在 Compositor 中，公車被沙漠地面取代，但山丘邊緣切得很俐落，天空有一塊淡淡的模糊痕跡"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "在 PhotoCraft 中，公車被粗糙且重複的岩石紋理覆蓋"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "t": "現代開源開發的力量真令人驚嘆。我提出加入 Filter Layers 的需求（類似調整圖層，但用於模糊和銳化），不到一天就加進應用程式了。"
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition，2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "t": "看來開發者特別決定不支援 Sequoia OS 15.x，所以 Compositor 目前無法在我的 M1 iMac 上執行，儘管它是 Universal binary。"
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily, 2026"
+    },
+    "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
+      "h": "2decb259da6c",
+      "t": "我們還沒完成這些應用程式的計時測試。"
+    },
+    "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:reviews/compositor:Compositor:User feedback.s": {
+      "h": "6d03d5571f93",
+      "t": "我們找到三則近期的第一手回報，數量不足以評分。"
+    },
+    "gr:reviews/compositor:Compositor:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報數量不足"
+    }
+  }
+}

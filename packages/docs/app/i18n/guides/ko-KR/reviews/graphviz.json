@@ -1,0 +1,576 @@
+{
+  "units": {
+    "rev:graphviz:title": {
+      "h": "8deb73df2e0b",
+      "t": "Graphviz Online 리뷰: OmniGraffle을 대체할 수 있을까요?"
+    },
+    "rev:graphviz:desc": {
+      "h": "8feb466d2d22",
+      "t": "Graphviz Online은 입력한 목록을 바탕으로 연결 관계를 그려 주는 무료 웹페이지입니다. 평면도, 와이어프레임, 원하는 위치에 직접 배치한 라벨을 다룰 때는 OmniGraffle이 더 적합합니다."
+    },
+    "rev:graphviz:edition": {
+      "h": "f05fe2a68f97",
+      "t": "2026년 12월 · 브라우저에서 사용하는 Graphviz Online"
+    },
+    "rev:graphviz:v.intro": {
+      "h": "8aca8668aa96",
+      "t": "Graphviz Online에 공항 간 노선을 입력하면 같은 목록으로 도시를 원형으로 배치하거나 항공편 연결망을 만들 수 있습니다. **도시를 일일이 정렬할 필요가 없습니다.** 선이 라벨을 가로지르는데도 선을 끌어서 치울 수 없을 때 불편합니다."
+    },
+    "rev:graphviz:v.good[0]": {
+      "h": "4edb9a14ccd3",
+      "t": "**목록 하나로 여러 그림을 만들 수 있습니다.** 항공 노선을 입력한 다음 메뉴에서 도시 원형 배치나 느슨한 연결망을 선택하세요. 원형 배치에서는 각 도시의 노선을 따라가기 쉽고, 연결망에서는 인접한 도시끼리 모입니다."
+    },
+    "rev:graphviz:v.good[1]": {
+      "h": "5430cc62baf7",
+      "t": "**다른 곳에서 목록을 가져올 수 있습니다.** 이름이 이미 스프레드시트에 있다면 화살표와 따옴표를 추가하고 목록의 위아래에 줄을 넣으면 됩니다. 한 연구자는 통계 프로그램으로 텍스트를 만듭니다."
+    },
+    "rev:graphviz:v.good[2]": {
+      "h": "33a4c44aa68b",
+      "t": "**링크로 편집 가능한 사본을 공유할 수 있습니다.** 페이지 주소가 있는 사람은 계정 없이 도표를 열고 자기 사본을 수정할 수 있습니다. 도표에 민감한 내용이 있다면 주소를 비공개로 유지하세요. Share를 사용하면 도표가 외부 서비스 두 곳을 거칩니다. 민감한 작업은 로컬 파일에 보관하세요."
+    },
+    "rev:graphviz:v.good[3]": {
+      "h": "ebe882b747a5",
+      "t": "**자동 배치는 무료입니다.** OmniGraffle 제작사도 자동 배치에 Graphviz를 사용한다고 안내합니다. Mac 앱에는 그림을 손으로 마무리하는 도구가 더해집니다."
+    },
+    "rev:graphviz:v.bad[0]": {
+      "h": "735f4fd9c2cc",
+      "t": "**라벨을 끌어서 옮길 수 없습니다.** Graphviz 문서에는 일부 배치 방식에서 도형 위치를 고정하는 방법이 있지만, 좌표를 직접 입력해야 합니다."
+    },
+    "rev:graphviz:v.bad[1]": {
+      "h": "6f67001de6f2",
+      "t": "**순서도가 복잡해 보일 수 있습니다.** 선이 제목을 가로지르거나 멀리 돌아갈 수 있고, 끌어서 정리할 수도 없습니다."
+    },
+    "rev:graphviz:v.bad[2]": {
+      "h": "1b76595ee53b",
+      "t": "**오프라인으로 전환하기 전에 그림을 저장하세요.** 연결이 끊긴 상태에서는 편집기를 다시 불러올 수 없었습니다. PNG와 SVG는 제공되지만 PDF 옵션은 없습니다. 나중에 편집할 수 있도록 DOT 텍스트도 보관하세요."
+    },
+    "rev:graphviz:v.bad[3]": {
+      "h": "7363071f9e9d",
+      "t": "**큰 지도를 만들기 전에 일부만 먼저 시험해 보세요.** 한 사용자는 2022년에 큰 도표가 웹 편집기에서 열리지 않았다고 보고했습니다."
+    },
+    "rev:graphviz:choice": {
+      "h": "cac7862e5312",
+      "t": "연결 관계를 자동으로 배치해 주는 무료 오픈 소스 웹페이지"
+    },
+    "rev:graphviz:reason": {
+      "h": "120d06823b4a",
+      "t": "연결 관계를 목록으로 입력하면 자동으로 배치됩니다. 라벨을 옮기거나 선의 경로를 직접 정해야 할 때는 목록 입력만으로 해결하기 어렵습니다."
+    },
+    "rev:graphviz:win.alt": {
+      "h": "f0205664809a",
+      "t": "왼쪽에는 항공 노선 목록이 있고, 오른쪽에는 같은 노선을 도시 원형 배치로 그린 Graphviz Online 화면"
+    },
+    "rev:graphviz:slides[0].alt": {
+      "h": "3d344c28721d",
+      "t": "Graphviz Online에 입력한 가상의 페리 노선 목록입니다. Engine 메뉴에서 circo를 선택하면 Harbor가 가운데에 오고 나머지 정류장이 주변에 배치됩니다. 지도를 옮겼다가 원래 위치로 돌린 뒤 dot을 선택하면 처음 배치로 돌아옵니다."
+    },
+    "rev:graphviz:slides[0].clip.alt": {
+      "h": "3d344c28721d",
+      "t": "Graphviz Online에 입력한 가상의 페리 노선 목록입니다. Engine 메뉴에서 circo를 선택하면 Harbor가 가운데에 오고 나머지 정류장이 주변에 배치됩니다. 지도를 옮겼다가 원래 위치로 돌린 뒤 dot을 선택하면 처음 배치로 돌아옵니다."
+    },
+    "rev:graphviz:slides[1].alt": {
+      "h": "a8b942d410af",
+      "t": "두 개의 연결된 프로세스가 있는 Graphviz Online 예시 도표입니다. 도표를 오른쪽 아래로 옮겼다가 다시 돌려놓습니다. 그런 다음 첫 번째 그룹의 라벨을 텍스트와 그림에서 process #1에서 process #1 revised로 바꾸고 다시 원래대로 돌립니다."
+    },
+    "rev:graphviz:slides[1].clip.alt": {
+      "h": "a8b942d410af",
+      "t": "두 개의 연결된 프로세스가 있는 Graphviz Online 예시 도표입니다. 도표를 오른쪽 아래로 옮겼다가 다시 돌려놓습니다. 그런 다음 첫 번째 그룹의 라벨을 텍스트와 그림에서 process #1에서 process #1 revised로 바꾸고 다시 원래대로 돌립니다."
+    },
+    "rev:graphviz:slides[2].alt": {
+      "h": "193ca7001e06",
+      "t": "Graphviz Online에서 fdp 엔진으로 배치한 항공 노선 연결망입니다. 왼쪽에는 DOT 텍스트, 오른쪽에는 그래프가 있습니다. 드래그하면 프레임 안에서 연결망 전체가 이동하고, 다시 처음 위치로 돌아옵니다."
+    },
+    "rev:graphviz:slides[2].clip.alt": {
+      "h": "193ca7001e06",
+      "t": "Graphviz Online에서 fdp 엔진으로 배치한 항공 노선 연결망입니다. 왼쪽에는 DOT 텍스트, 오른쪽에는 그래프가 있습니다. 드래그하면 프레임 안에서 연결망 전체가 이동하고, 다시 처음 위치로 돌아옵니다."
+    },
+    "rev:graphviz:slides[3].alt": {
+      "h": "df8afd79ba96",
+      "t": "Graphviz Online에서 같은 도시들을 서로 겹치지 않도록 간격을 두고 배치한 모습"
+    },
+    "rev:graphviz:slides[4].alt": {
+      "h": "50cb75c3d48a",
+      "t": "Graphviz Online에서 운영, 승무원, 승객 그룹으로 나눈 지연 항공편 계획"
+    },
+    "rev:graphviz:slides[5].alt": {
+      "h": "58300d39f7bf",
+      "t": "텍스트를 숨긴 Graphviz Online 화면에 도시와 항공 노선을 원형으로 배치해 표시합니다. 형식을 SVG에서 PNG로 바꾸면 그림이 훨씬 크게 표시되고, 다시 SVG로 돌아옵니다."
+    },
+    "rev:graphviz:slides[5].clip.alt": {
+      "h": "58300d39f7bf",
+      "t": "텍스트를 숨긴 Graphviz Online 화면에 도시와 항공 노선을 원형으로 배치해 표시합니다. 형식을 SVG에서 PNG로 바꾸면 그림이 훨씬 크게 표시되고, 다시 SVG로 돌아옵니다."
+    },
+    "rev:graphviz:slides[6].alt": {
+      "h": "38b2f8e14a4d",
+      "t": "Graphviz Online에서 도시 원형 배치로 그린 항공 노선"
+    },
+    "rev:graphviz:slides[6].clip.alt": {
+      "h": "38b2f8e14a4d",
+      "t": "Graphviz Online에서 도시 원형 배치로 그린 항공 노선"
+    },
+    "rev:graphviz:headline": {
+      "h": "9689874037a0",
+      "t": "OmniGraffle을 쓰다가 Graphviz Online을 사용해 보면 어떨까요?"
+    },
+    "rev:graphviz:body": {
+      "h": "01dc790fa1b6",
+      "t": "**각 상자의 정확한 위치보다 연결 관계가 중요한 도표에는 Graphviz가 잘 맞습니다.** DOT로 연결 관계를 설명하면 편집기가 자동으로 배치합니다. OmniGraffle에서는 위치를 더 직접 조정할 수 있습니다."
+    },
+    "rev:graphviz:result": {
+      "h": "f166f3b10298",
+      "t": "Graphviz Online 지도에 도시를 추가하려면 한 줄을 입력하면 됩니다. 도시 위치는 자동으로 정해집니다."
+    },
+    "rev:graphviz:snag": {
+      "h": "562f4e358c52",
+      "t": "Graphviz Online에서는 도형이나 라벨을 끌어서 옮길 수 없습니다. 선이 제목을 가로지르면 다른 배치 방식을 사용해 보세요."
+    },
+    "rev:graphviz:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:graphviz:tradeoff": {
+      "h": "dc42700cf9e9",
+      "t": "**자동 배치는 평면도보다 노선도에서 더 유용합니다.** Graphviz Online은 연결된 도시들을 그룹으로 묶을 수 있습니다. OmniGraffle 문서에는 눈금자, 레이어, 한 파일에서 여러 캔버스를 사용하는 방법도 나와 있습니다. 벽이나 문을 정확한 위치에 배치해야 할 때 유용합니다."
+    },
+    "rev:graphviz:takeaway": {
+      "h": "2adce331885b",
+      "t": "스프레드시트나 스크립트에 연결 관계 목록이 이미 있다면 **Graphviz Online을 사용해 보세요.** 그림과 함께 DOT 텍스트를 보관하면 내용을 업데이트할 수 있습니다. **평면도, 와이어프레임, 선 하나하나를 특정 위치에 배치해야 하는 도표에는 OmniGraffle을 계속 사용하세요.**"
+    },
+    "rev:graphviz:feedback": {
+      "h": "509a4895096e",
+      "t": "브라우저에서 Graphviz Online을 사용했습니다. OmniGraffle 체험판에는 계정이 필요해, 편집 도구 비교에는 제작사 문서와 사용자 보고를 참고했습니다. Graphviz Online의 사용자 피드백은 아직 등급을 매기지 않았습니다. OmniGraffle의 사용자 피드백 출처는 보고서에 기재했습니다."
+    },
+    "rev:graphviz:method[0][0]": {
+      "h": "846af92c55e6",
+      "t": "OmniGraffle은 자체 파일 형식의 기준이므로 별도로 시험하지 않았습니다. 종합에서 만점으로 계산합니다."
+    },
+    "rev:graphviz:method[1][0]": {
+      "h": "eeae5d60b356",
+      "t": "대여한 Mac에서 Chrome 159로 Graphviz Online 웹 편집기(ecaf161a)를 로컬 실행했습니다. 코드가 입력한 텍스트를 DOT 파서로 보냅니다. 공개된 .graffle 파일 두 개의 전체 텍스트를 입력했지만, 두 파일 모두 첫 줄에서 구문 오류가 발생했습니다. 두 번 모두 시도 전후로 DOT 도표는 작동했습니다."
+    },
+    "rev:graphviz:method[2][0]": {
+      "h": "f96c156225b2",
+      "t": "그림: Graphviz Online은 순서도를 그릴 수 있지만 선이 멀리 돌아가기도 합니다."
+    },
+    "rev:graphviz:compat.heading": {
+      "h": "e872888c77e1",
+      "t": "Graphviz Online과 OmniGraffle 사이에서 도표를 옮길 수 있나요?"
+    },
+    "rev:graphviz:compat.body": {
+      "h": "45eed1dbe4cf",
+      "t": "**Graphviz Online은 OmniGraffle 그림을 열 수 없습니다.** 시험한 파일 두 개 모두 구문 오류가 발생했습니다. OmniGraffle은 DOT를 내보내기 형식으로 제공하지 않습니다."
+    },
+    "rev:graphviz:compat.evidence": {
+      "h": "dd0d3b016a74",
+      "t": "OmniGraffle이 이해하는 DOT 기능"
+    },
+    "rev:graphviz:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져올 항목"
+    },
+    "rev:graphviz:compat.table.takeaway": {
+      "h": "4dd50ca13bfc",
+      "t": "DOT 파일을 보관하고, 전체 지도를 옮기기 전에 작은 도표를 OmniGraffle에서 시험해 보세요."
+    },
+    "rev:graphviz:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:graphviz:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 동작"
+    },
+    "rev:graphviz:compat.table.row[0].c[0]": {
+      "h": "d3f114887a42",
+      "t": "자동으로 그려짐"
+    },
+    "rev:graphviz:compat.table.row[0].c[1]": {
+      "h": "df17547102ed",
+      "t": "목록을 입력하거나 붙여 넣고 메뉴에서 배치 방식을 선택하세요."
+    },
+    "rev:graphviz:compat.table.row[1].c[0]": {
+      "h": "6d1404a06ac6",
+      "t": "파일이 열리지 않았습니다"
+    },
+    "rev:graphviz:compat.table.row[1].c[1]": {
+      "h": "2941ab939d3a",
+      "t": "OmniGraffle은 DOT 언어의 일부만 지원한다고 안내합니다. Omni 계정 없이 파일 하나를 시험했지만 열리지 않은 이유는 확인할 수 없었습니다."
+    },
+    "rev:graphviz:compat.table.row[2].c[0]": {
+      "h": "4285c3b25dc4",
+      "t": "PNG와 SVG, PDF는 지원하지 않음"
+    },
+    "rev:graphviz:compat.table.row[2].c[1]": {
+      "h": "267f1b4ecde7",
+      "t": "지도만 보면 되는 사람에게 둘 중 하나를 보내세요. Agent-Native Mac 버전에서는 아직 그림을 다운로드할 수 없으므로 웹사이트를 사용하세요."
+    },
+    "rev:graphviz:story:arrange.heading": {
+      "h": "60ac6021c5fa",
+      "t": "복잡한 연결망을 더 읽기 쉽게 만들 수 있나요?"
+    },
+    "rev:graphviz:story:arrange.b[0].t[0]": {
+      "h": "6d79bbb5c0ae",
+      "t": "**도표를 다시 만들지 않고도 강조되는 부분을 바꿀 수 있습니다.** 원형 배치에서는 각 지점이 가장자리를 따라 자리 잡습니다. 연결망 배치에서는 관련 지점끼리 모여 군집을 볼 수 있습니다."
+    },
+    "rev:graphviz:story:arrange.b[1].img[0].alt": {
+      "h": "f0205664809a",
+      "t": "왼쪽에는 항공 노선 목록이 있고, 오른쪽에는 같은 노선을 도시 원형 배치로 그린 Graphviz Online 화면"
+    },
+    "rev:graphviz:story:arrange.b[1].img[1].alt": {
+      "h": "770ec8842e6c",
+      "t": "같은 도시들을 느슨한 연결망으로 배치한 Graphviz Online 화면. 연결된 도시끼리 가까이 있습니다."
+    },
+    "rev:graphviz:story:arrange.b[1].img[2].alt": {
+      "h": "df8afd79ba96",
+      "t": "Graphviz Online에서 같은 도시들을 서로 겹치지 않도록 간격을 두고 배치한 모습"
+    },
+    "rev:graphviz:story:arrange.b[2].t[0]": {
+      "h": "972eb9a6cfa6",
+      "t": "**잘되는 점:** 직접 정렬할 필요가 없습니다."
+    },
+    "rev:graphviz:story:arrange.b[3].t[0]": {
+      "h": "0a61b1fe8581",
+      "t": "**연결 관계를 확인해야 한다면 다른 배치 방식을 선택하세요.** Patchwork는 18개 지점을 모두 보여줬지만 51개 노선은 하나도 표시하지 않았습니다. 나머지 7개 배치 방식은 노선을 모두 보여줬습니다."
+    },
+    "rev:graphviz:story:arrange.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:graphviz:story:arrange.credit[1]": {
+      "h": "122e04c00f2f",
+      "t": "Postgres Professional의 Airlines 데모에 있는 노선"
+    },
+    "rev:graphviz:story:arrange.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:graphviz:story:flowchart.heading": {
+      "h": "abdce4b34a16",
+      "t": "Graphviz Online으로 괜찮은 순서도를 그릴 수 있나요?"
+    },
+    "rev:graphviz:story:flowchart.b[0].t[0]": {
+      "h": "ba50806f6a18",
+      "t": "그릴 수 있지만 **공유하기 전에 모든 경로를 확인하세요.** 선이 제목을 가로지르거나 멀리 돌아갈 수 있습니다. 독자가 한 팀에서 다음 팀으로 이어지는 의사결정 과정을 따라가야 한다면 직접 배치한 레이아웃이 더 알아보기 쉬울 수 있습니다."
+    },
+    "rev:graphviz:story:flowchart.b[1].img[0].alt": {
+      "h": "50cb75c3d48a",
+      "t": "운영팀, 승무원, 승객 그룹이 있는 Graphviz Online의 지연 항공편 계획"
+    },
+    "rev:graphviz:story:flowchart.b[1].img[1].alt": {
+      "h": "09fe3fc46925",
+      "t": "단계가 열별로 정렬된 대형 프로세스 다이어그램을 보여 주는 OmniGraffle의 화면"
+    },
+    "rev:graphviz:story:flowchart.b[2].t[0]": {
+      "h": "0f7c81befb02",
+      "t": "**그룹과 색상을 사용하면 팀을 구분하기 쉽습니다.** 도형을 달리해 의사결정과 작업을 나눌 수 있습니다."
+    },
+    "rev:graphviz:story:flowchart.b[3].t[0]": {
+      "h": "39eb29e559fb",
+      "t": "선이 제목을 가로지르면 레이아웃이나 DOT 텍스트를 바꿀 수 있습니다. OmniGraffle에서는 선을 직접 조정할 수 있습니다."
+    },
+    "rev:graphviz:story:exact.heading": {
+      "h": "9e57e4636428",
+      "t": "Graphviz Online에서 원하는 위치에 요소를 정확히 배치할 수 있나요?"
+    },
+    "rev:graphviz:story:exact.b[0].t[0]": {
+      "h": "0e7cfc5df485",
+      "t": "**도형을 원하는 위치로 끌어다 놓을 수는 없습니다.** Graphviz 문서에는 일부 레이아웃에서 좌표를 입력해 도형을 고정하는 방법이 나와 있습니다. OmniGraffle의 화면에는 자동 레이아웃 옆에 눈금자, 안내선, 단위, 배율이 표시됩니다."
+    },
+    "rev:graphviz:story:exact.b[1].img[0].alt": {
+      "h": "2486a80c1d9f",
+      "t": "로고 옆에 단위, 배율, 격자, 자동 레이아웃 설정이 표시된 OmniGraffle 사이드 패널 화면"
+    },
+    "rev:graphviz:story:exact.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "출처: "
+    },
+    "rev:graphviz:story:exact.credit[1]": {
+      "h": "50a5815a9857",
+      "t": "Graphviz에서 위치 고정하는 방법"
+    },
+    "rev:graphviz:story:exact.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:graphviz:story:share.heading": {
+      "h": "587bde49c2b7",
+      "t": "Graphviz Online에서 다이어그램을 저장하거나 공유할 수 있나요?"
+    },
+    "rev:graphviz:story:share.b[0].t[0]": {
+      "h": "3098bad57bca",
+      "t": "**페이지 주소를 복사해 편집 가능한 사본을 공유하세요.** 주소에는 DOT 텍스트와 선택한 레이아웃이 담깁니다. Share 뒤에 있는 코드는 다이어그램을 두 외부 서비스에 전달해 링크를 짧게 만듭니다. 민감한 작업이라면 텍스트를 파일에 저장하고 필요한 사람에게만 공유하세요."
+    },
+    "rev:graphviz:story:share.b[1].img[0].alt": {
+      "h": "b9ee7d6b174f",
+      "t": "텍스트를 숨겨 도시와 항공 노선이 원형으로 표시된 Graphviz Online 화면"
+    },
+    "rev:graphviz:story:share.b[2].t[0]": {
+      "h": "9a91e33d9aa7",
+      "t": "**잘 되는 점:** Download를 사용하면 어떤 크기로 확대해도 선명한 SVG나 일반 화면에서 용량이 더 작은 PNG를 받을 수 있습니다. Agent-Native Mac 버전에서는 아직 그림을 다운로드할 수 없으므로 웹사이트를 사용하세요."
+    },
+    "rev:graphviz:story:share.b[3].t[0]": {
+      "h": "19f4a069faa9",
+      "t": "**아쉬운 점:** 기본 페이지를 열면 예시가 표시됩니다. 다시 찾을 수 있도록 다이어그램을 북마크하거나 DOT 텍스트를 저장하세요. **다시 불러오기 전에 오류를 모두 수정하세요.** Chrome 159에서 오프라인으로 실행한 사본에서는 오류가 표시되는 동안 수정한 내용을 다시 불러오면 경고 없이 잃었습니다. 다른 브라우저나 Agent-Native Mac 버전에서는 테스트하지 않았습니다."
+    },
+    "rev:graphviz:story:share.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:graphviz:story:share.credit[1]": {
+      "h": "122e04c00f2f",
+      "t": "Postgres Professional의 Airlines 데모에 있는 노선"
+    },
+    "rev:graphviz:story:share.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:graphviz:story:share.credit[3]": {
+      "h": "b7e7b0175575",
+      "t": "Share 버튼 뒤에 있는 코드"
+    },
+    "rev:graphviz:story:share.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:graphviz:qa[0][0]": {
+      "h": "c1f2e5a05b36",
+      "t": "Graphviz Online은 무료인가요?"
+    },
+    "rev:graphviz:qa[0][1]": {
+      "h": "6f985f02a3ed",
+      "t": "**네, 계정도 설치도 필요 없습니다.** 브라우저에서 실행되며 코드는 BSD 라이선스로 공개되어 있습니다."
+    },
+    "rev:graphviz:qa[0][2]": {
+      "h": "1155b29f28d0",
+      "t": "Graphviz Online의 코드"
+    },
+    "rev:graphviz:qa[1][0]": {
+      "h": "c73508718a56",
+      "t": "DOT는 배우기 어렵나요?"
+    },
+    "rev:graphviz:qa[1][1]": {
+      "h": "2933c7cdb243",
+      "t": "**두 이름과 화살표부터 시작하세요.** Graphviz Online에 digraph { London -> Rome }를 붙여 넣으면 첫 연결을 그릴 수 있습니다. 색상과 글꼴을 지정하려면 DOT 문법을 조금 더 익혀야 합니다."
+    },
+    "rev:graphviz:qa[1][2]": {
+      "h": "587997401844",
+      "t": "복사해서 사용할 수 있는 예시"
+    },
+    "rev:graphviz:qa[2][0]": {
+      "h": "a21d3f6a3e33",
+      "t": "스프레드시트를 다이어그램으로 바꿀 수 있나요?"
+    },
+    "rev:graphviz:qa[2][1]": {
+      "h": "b9949cc9d80a",
+      "t": "**네, 조금만 준비하면 됩니다.** 각 줄을 곧은 따옴표를 사용해 \"London\" -> \"Rome\"처럼 작성하세요. 그런 다음 목록 위에 digraph {를, 아래에 }를 입력하고 전체를 Graphviz Online에 붙여 넣으세요. 한 연구자는 통계 프로그램에서 연결 목록을 가져와 이렇게 작업합니다."
+    },
+    "rev:graphviz:qa[2][2]": {
+      "h": "62ecfcb1dc4b",
+      "t": "연구자가 작업한 방법"
+    },
+    "rev:graphviz:qa[3][0]": {
+      "h": "60b7bf1be8c9",
+      "t": "어떤 레이아웃을 선택해야 하나요?"
+    },
+    "rev:graphviz:qa[3][1]": {
+      "h": "37d048007545",
+      "t": "**방향이 있는 단계나 가계도에는 기본 레이아웃인 dot부터 사용하세요.** 원형으로 배치하려면 circo를, 모든 요소가 서로 연결된 네트워크에는 fdp를 사용해 보세요."
+    },
+    "rev:graphviz:qa[3][2]": {
+      "h": "774df16cd495",
+      "t": "각 레이아웃의 기능"
+    },
+    "rev:graphviz:qa[4][0]": {
+      "h": "0235deb5b728",
+      "t": "다이어그램이 너무 크면 어떻게 하나요?"
+    },
+    "rev:graphviz:qa[4][1]": {
+      "h": "aad11f3ff2fd",
+      "t": "**먼저 일부만 시험해 보세요.** 한 사용자는 2022년에 웹 편집기에서 대형 다이어그램이 열리지 않았다고 보고했습니다."
+    },
+    "rev:graphviz:qa[4][2]": {
+      "h": "735292d5db0b",
+      "t": "2022년 보고 내용"
+    },
+    "rev:graphviz:qa[5][0]": {
+      "h": "d91260219395",
+      "t": "Graphviz Online은 항상 최신 Graphviz를 사용하나요?"
+    },
+    "rev:graphviz:qa[5][1]": {
+      "h": "01d399713245",
+      "t": "**웹 편집기에는 자체 Graphviz 사본이 포함되어 있습니다.** 편집기에서 사본을 업데이트하기 전까지는 그리기 엔진의 새 버전이 사이트에 반영되지 않습니다. 웹 편집기와 설치 버전을 오가며 사용할 때는 레이아웃을 다시 확인하세요."
+    },
+    "rev:graphviz:qa[5][2]": {
+      "h": "3491e4c88e9f",
+      "t": "Graphviz Online에 포함된 그리기 엔진"
+    },
+    "rev:graphviz:rep:fb[0].love": {
+      "h": "298bd96656fa",
+      "t": "**배치와 마감 조정.** 한 사용자는 다이어그램을 직접 배치할 때 가장 좋아하는 도구라고 합니다. 다른 사용자는 Mac을 떠난 뒤 OmniGraffle이 그립다고 합니다."
+    },
+    "rev:graphviz:rep:fb[0].miss": {
+      "h": "e02f3df4b51b",
+      "t": "**Mac이 없는 사람과 공유하기.**"
+    },
+    "rev:graphviz:rep:fb[0].q[0].text": {
+      "h": "6662df3bbca6",
+      "t": "솔직히 OSX에서 아쉬운 유일한 도구는 다이어그램을 만드는 OmniGraffle입니다."
+    },
+    "rev:graphviz:rep:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:graphviz:rep:fb[0].q[1].text": {
+      "h": "32206c9cad0f",
+      "t": "다이어그램을 직접 배치해야 할 때는 이게 제일 좋아요"
+    },
+    "rev:graphviz:rep:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:graphviz:rep:fb[0].q[2].text": {
+      "h": "4a08ececf24f",
+      "t": "다른 사람들은 라이선스가 없거나 Mac을 쓰지 않을 테니까요."
+    },
+    "rev:graphviz:rep:fb[0].q[2].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "rev:graphviz:rep:fb[0].q[3].text": {
+      "h": "d50376760658",
+      "t": "OmniGraffle을 쓰며 작업하는 시간보다 씨름하는 시간이 더 길어져서 예전만큼 좋아하지 않게 됐어요."
+    },
+    "rev:graphviz:rep:fb[0].q[3].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "rev:graphviz:rep:fb[1].love": {
+      "h": "b4db873ee068",
+      "t": "**빠른 답변.** 목록을 붙여 넣으면 요소의 위치를 고민하지 않아도 그림을 바로 볼 수 있습니다."
+    },
+    "rev:graphviz:rep:fb[1].miss": {
+      "h": "8dc5fde29d3d",
+      "t": "**대형 다이어그램 지원.** 한 사용자는 2022년에 웹 편집기에서 대형 다이어그램이 열리지 않았다고 보고했습니다."
+    },
+    "rev:graphviz:rep:fb[1].q[0].text": {
+      "h": "c3f1a2e4d8e7",
+      "t": "DOT를 쓰는 사람이라면 코드를 웹페이지에 바로 복사해 붙여 넣고 결과를 확인할 수 있는 점이 늘 좋았습니다."
+    },
+    "rev:graphviz:rep:fb[1].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "rev:graphviz:rep:fb[1].q[1].text": {
+      "h": "069c4716172f",
+      "t": "저는 이 도구로 그래프를 빠르게 스케치하기도 합니다"
+    },
+    "rev:graphviz:rep:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:graphviz:note:from-text": {
+      "h": "eb133029ad0e",
+      "t": "Graphviz Online은 DOT를 읽습니다. OmniGraffle은 DOT 파일을 열 수 있지만 언어의 일부만 이해합니다."
+    },
+    "rev:graphviz:note:canvases": {
+      "h": "1059d3a35dc2",
+      "t": "OmniGraffle에서는 한 파일에 여러 캔버스를 보관할 수 있습니다."
+    },
+    "rev:graphviz:note:shape-sets": {
+      "h": "067d95ce7802",
+      "t": "OmniGraffle에는 다른 사용자가 만든 무료 도형 세트가 있습니다."
+    },
+    "rev:graphviz:note:png": {
+      "h": "6dba18bd458f",
+      "t": "두 편집기 모두 PNG로 저장할 수 있습니다."
+    },
+    "rev:graphviz:note:pdf": {
+      "h": "5980c3a11b94",
+      "t": "OmniGraffle은 PDF로 저장할 수 있지만 Graphviz Online은 저장할 수 없습니다."
+    },
+    "rev:graphviz:note:present": {
+      "h": "0a1e425f0644",
+      "t": "단계별로 발표하려면 OmniGraffle Pro가 필요합니다."
+    },
+    "rev:graphviz:note:automate": {
+      "h": "0a7c1bc7123b",
+      "t": "OmniGraffle의 스크립트 기능을 사용하려면 Pro가 필요합니다. Graphviz Online에는 자체 스크립트 기능이 없지만, 프로그램으로 DOT 파일을 만들 수 있습니다."
+    },
+    "rev:graphviz:note:offline": {
+      "h": "f6b26616e2df",
+      "t": "Graphviz Online은 인터넷에 연결되어 있지 않으면 다시 불러올 수 없습니다. 별도의 무료 프로그램인 Graphviz 자체는 같은 텍스트를 읽을 수 있습니다."
+    },
+    "rev:graphviz:note:open-source": {
+      "h": "6091367ddf4a",
+      "t": "Graphviz Online은 BSD 라이선스를 사용합니다."
+    },
+    "orig:omnigraffle:plans": {
+      "h": "01b7d096e90c",
+      "t": "Mac용 OmniGraffle은 Standard가 $149.99, Pro가 $249.99이며 한 번만 결제하면 됩니다. 이후 버전은 할인된 가격으로 판매됩니다. iPhone 및 iPad 앱은 별도이며 한 번만 결제하면 $59.99 또는 $119.99입니다. 구독은 연간 $129.99이며 Mac, iPhone 및 iPad용 Pro가 포함됩니다. 14일 무료 체험판을 이용할 수 있습니다. 2026년 12월 확인."
+    },
+    "orig:omnigraffle:guideLink": {
+      "h": "094f20970b23",
+      "t": "OmniGraffle 대안 보기"
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "1c7a8f8c8453",
+      "t": "제작사가 제공한 OmniGraffle 이미지로, 색상별로 구분된 큰 프로세스 다이어그램이 보입니다"
+    },
+    "orig:omnigraffle:slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "OmniGraffle의 색상별로 구분된 큰 프로세스 다이어그램으로, 가장자리에 눈금자가 표시되어 있습니다"
+    },
+    "orig:omnigraffle:slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "OmniGraffle에서 그린 휴대폰 화면 세 개와 왼쪽에 표시된 캔버스 및 레이어 목록"
+    },
+    "orig:omnigraffle:slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "로고 옆에 단위, 배율, 격자 및 자동 레이아웃 설정이 표시된 OmniGraffle 사이드 패널"
+    },
+    "orig:omnigraffle:ch[0].fit": {
+      "h": "22cdd368ddb1",
+      "t": "정형화된 도형을 제공하고 어떤 컴퓨터에서나 사용할 수 있는 무료 앱을 찾는 경우"
+    },
+    "orig:omnigraffle:ch[1].fit": {
+      "h": "e9268445620c",
+      "t": "팀 전체가 함께 편집하는 정형화된 다이어그램을 만드는 경우"
+    },
+    "orig:omnigraffle:ch[2].fit": {
+      "h": "6f24b2e49e8a",
+      "t": "와이어프레임과 앱 디자인을 만드는 경우"
+    },
+    "gr:reviews/graphviz:Graphviz Online:Development.s": {
+      "h": "b57379e3c5fa",
+      "t": "여기서 사용한 웹 편집기 Graphviz Online 자체의 날짜가 명시된 릴리스는 찾지 못했습니다."
+    },
+    "gr:reviews/graphviz:Graphviz Online:Development.st": {
+      "h": "987258b91c64",
+      "t": "날짜가 명시된 릴리스 없음"
+    },
+    "gr:reviews/graphviz:Graphviz Online:Performance.s": {
+      "h": "f2a817bed0cf",
+      "t": "Graphviz Online은 텍스트를 바탕으로 다이어그램을 배치하고, 시각 편집기는 도형을 배치하므로 레이블을 바꾸는 작업 방식이 다릅니다."
+    },
+    "gr:reviews/graphviz:Graphviz Online:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:reviews/graphviz:Graphviz Online:User feedback.s": {
+      "h": "6faf9950de38",
+      "t": "Graphviz에 관한 후기는 찾았지만, 최근 사용자가 이 웹 편집기를 사용한 경험을 설명한 후기는 찾지 못했습니다."
+    },
+    "gr:reviews/graphviz:Graphviz Online:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "후기가 너무 적음"
+    },
+    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
+      "h": "f2a817bed0cf",
+      "t": "Graphviz Online은 텍스트를 바탕으로 다이어그램을 배치하고, 시각 편집기는 도형을 배치하므로 레이블을 바꾸는 작업 방식이 다릅니다."
+    },
+    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    }
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "units": {
+    "rev:memos:title": {
+      "h": "67b11302c2ba",
+      "t": "Análise do Memos: um feed privado pode substituir o Apple Notes em 2027?"
+    },
+    "rev:memos:desc": {
+      "h": "f6892e20d0ae",
+      "t": "O Memos é um fluxo privado de notas curtas com listas de tarefas, tabelas e tags, em um computador ou servidor que você administra. Veja o que envolve migrar do Apple Notes."
+    },
+    "rev:memos:edition": {
+      "h": "016b677d48d2",
+      "t": "Dezembro de 2026 · Memos 26.11.3 · Qualquer navegador, em um computador ou servidor que você administra"
+    },
+    "rev:memos:v.intro": {
+      "h": "13b33996e665",
+      "t": "**O Memos funciona melhor como um caderno contínuo para uma pessoa.** Uma receita, uma lista de compras e uma foto podem ficar na mesma nota. Você decide onde essas notas ficam, mas quem administra o servidor faz diferença. Essa pessoa pode ler até as notas que você marca como privadas."
+    },
+    "rev:memos:v.good[0]": {
+      "h": "c133f401f7c1",
+      "t": "**Mantenha uma receita e sua lista de compras juntas.** Uma nota pode ter uma lista de tarefas, uma tabela e imagens."
+    },
+    "rev:memos:v.good[1]": {
+      "h": "8978804ff17d",
+      "t": "**Restrinja uma busca com tags.** Adicione #dinner a uma receita e depois pesquise um ingrediente dentro dessa tag."
+    },
+    "rev:memos:v.good[2]": {
+      "h": "af6ecdf3ef33",
+      "t": "**Você pode compartilhar uma nota por tempo limitado.** Crie um link que pare de funcionar depois de um dia, uma semana ou um mês. Isso é prático para mostrar uma nota a alguém, mas não para trabalhar nela em conjunto."
+    },
+    "rev:memos:v.good[3]": {
+      "h": "1b8453933564",
+      "t": "**Você pode ler os arquivos fora do Memos.** O formato de exportação salva as notas como arquivos Markdown e os anexos separadamente."
+    },
+    "rev:memos:v.bad[0]": {
+      "h": "b0bc4fe76650",
+      "t": "**Mantenha a lista da família no Apple Notes.** Um usuário do Memos relatou que as pessoas com quem compartilhou uma lista de tarefas não conseguiam marcar os itens."
+    },
+    "rev:memos:v.bad[1]": {
+      "h": "399ed7b15efd",
+      "t": "**Você cuida da manutenção.** Faça backup do banco de dados e dos anexos antes de cada atualização, porque a exportação não inclui contas nem configurações. A versão Agent-Native não precisa de configuração, mas mantém suas notas em um único Mac."
+    },
+    "rev:memos:v.bad[2]": {
+      "h": "946deb57979b",
+      "t": "**Por enquanto, mantenha o Apple Notes.** Não encontramos uma forma de importar suas notas na página de importação do Memos. Experimente com notas novas antes de migrar seu arquivo."
+    },
+    "rev:memos:choice": {
+      "h": "5cba897d77a6",
+      "t": "Um fluxo gratuito e de código aberto para notas rápidas"
+    },
+    "rev:memos:reason": {
+      "h": "37cb42b5b09f",
+      "t": "Escreva notas curtas com listas de tarefas, imagens e várias tags, e mantenha-as em uma máquina que você administra."
+    },
+    "rev:memos:headline": {
+      "h": "9000129383c1",
+      "t": "Como é usar o Memos em comparação com o Apple Notes?"
+    },
+    "rev:memos:body": {
+      "h": "1da1953ac22c",
+      "t": "**Uma nota pode aparecer em vários lugares sem criar cópias.** Marque uma receita com #dinner e #vegetarian e você a encontrará em qualquer uma das categorias. O Apple Notes também tem tags, além de pastas para reunir as receitas que você quer manter juntas."
+    },
+    "rev:memos:result": {
+      "h": "7167c002648e",
+      "t": "No Memos, as tags ficam na barra lateral, ao lado de um único fluxo de notas."
+    },
+    "rev:memos:snag": {
+      "h": "f3d8d8c5eba7",
+      "t": "Se você usa pastas para separar trabalho e vida pessoal, pense em como encontraria essas notas usando tags."
+    },
+    "rev:memos:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:memos:tradeoff": {
+      "h": "349b6f00bfbd",
+      "t": "**É fácil guardar no Memos a foto de uma página.** Não encontramos um scanner no guia. O guia descreve como desenhar em um esboço separado ou em uma imagem, mas não testamos isso. O Apple Notes permite digitalizar papel e escrever diretamente em uma nota."
+    },
+    "rev:memos:takeaway": {
+      "h": "2df017cfd342",
+      "t": "**Troque para o Memos se você escreve muitas notas curtas, quer mantê-las na sua própria máquina e não se importa de cuidar dela.** Continue com o Apple Notes se você compartilha listas com a família, digitaliza papel, escreve à mão ou quer notas no iPhone sem precisar configurar nada."
+    },
+    "rev:memos:feedback": {
+      "h": "d37e2b8fa890",
+      "t": "A lista pública de relatos de bugs do Memos nunca recebe uma nota, porque as pessoas a procuram quando algo dá errado."
+    },
+    "rev:memos:method[0][0]": {
+      "h": "735d8e034a69",
+      "t": "Removemos a nota de Desenvolvimento do Apple Notes porque as datas das atualizações de segurança da Apple correspondem às versões do macOS, sem indicar quando o Notes mudou."
+    },
+    "rev:memos:method[1][0]": {
+      "h": "8e939fdd8600",
+      "t": "Para avaliar o Memos, usamos a documentação, o código publicado e relatos de usuários. Tentamos importar arquivos para o Apple Notes e criamos uma lista de tarefas de exemplo em um Mac. Também usamos a "
+    },
+    "rev:memos:method[1][1]": {
+      "h": "6446d3df08f0",
+      "t": "descrição do Notes na App Store da Apple"
+    },
+    "rev:memos:method[1][2]": {
+      "h": "52777ad6bb10",
+      "t": " e o guia de importação e exportação para Mac."
+    },
+    "rev:memos:compat.heading": {
+      "h": "e96916649370",
+      "t": "Posso importar minhas notas do Apple Notes para o Memos?"
+    },
+    "rev:memos:compat.body": {
+      "h": "dc74f0c23a37",
+      "t": "**A versão Agent-Native não precisa de configuração**, mas mantém suas notas em um único Mac. O botão de exportação talvez não funcione nela. Mesmo que apareça uma mensagem dizendo que a exportação começou, procure o arquivo ZIP na pasta de downloads antes de confiar nela. Você também pode usar Copy Content para copiar o texto de uma nota, mas salve fotos e outros arquivos separadamente."
+    },
+    "rev:memos:compat.evidence": {
+      "h": "c20261424398",
+      "t": "O que o Memos pode importar e exportar"
+    },
+    "rev:memos:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você importa"
+    },
+    "rev:memos:compat.table.takeaway": {
+      "h": "66a60ae4dc0a",
+      "t": "Comece com notas curtas e novas, e mantenha seu arquivo do Apple Notes onde está."
+    },
+    "rev:memos:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:memos:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:memos:compat.table.row[0].c[0]": {
+      "h": "0bc1bb157c03",
+      "t": "Não abre as notas"
+    },
+    "rev:memos:compat.table.row[0].c[1]": {
+      "h": "63b5134f401b",
+      "t": "A página de importação do Memos aceita apenas um arquivo ZIP exportado pelo Memos. Tentamos importar 10 notas Markdown publicadas pelo Apple Notes no Linux, mas ele recusou todas, dizendo que não eram arquivos ZIP. Você pode colar uma nota de cada vez no editor, e o texto será salvo."
+    },
+    "rev:memos:compat.table.row[1].c[0]": {
+      "h": "ead77453ad19",
+      "t": "Markdown e anexos"
+    },
+    "rev:memos:compat.table.row[1].c[1]": {
+      "h": "086f3379b824",
+      "t": "O formato de exportação salva as notas como arquivos Markdown e os anexos separadamente. Ele não inclui contas nem configurações, então faça backup do banco de dados e dos anexos antes de cada atualização."
+    },
+    "rev:memos:story:find-a-note.heading": {
+      "h": "96d7f237f860",
+      "t": "O Memos é bom para encontrar uma nota antiga?"
+    },
+    "rev:memos:story:find-a-note.b[0].t[0]": {
+      "h": "16c9fcdae0d1",
+      "t": "**O Memos é bom para encontrar uma nota curta usando uma palavra de que você se lembra.** No Agent-Native, as palavras correspondentes ficam destacadas nos resultados, então você pode identificar rapidamente uma nota em uma lista de notas parecidas."
+    },
+    "rev:memos:story:find-a-note.b[1].img[0].alt": {
+      "h": "27c398a9584c",
+      "t": "Memos no Agent-Native filtrado por “notebook”, mostrando notas correspondentes sobre uma papelaria, com o termo destacado e as tags na barra lateral"
+    },
+    "rev:memos:story:find-a-note.b[2].t[0]": {
+      "h": "84f0c973eb7e",
+      "t": "Para algumas notas curtas que você consulta de vez em quando, o fluxo funciona bem. Se você revisa os mesmos documentos longos com frequência, as pastas do Apple Notes facilitam voltar a eles."
+    },
+    "rev:memos:story:organize-by-tag.heading": {
+      "h": "b993a83a1341",
+      "t": "O Memos organiza bem as notas?"
+    },
+    "rev:memos:story:organize-by-tag.b[0].t[0]": {
+      "h": "a04a99e22370",
+      "t": "**O Memos funciona bem quando uma nota pertence a mais de um lugar.** Uma lista de tarefas do jardim pode ficar nas categorias do projeto e da estação do ano. Você só precisa manter uma lista atualizada."
+    },
+    "rev:memos:story:organize-by-tag.b[1].img[0].alt": {
+      "h": "319c4f6d6fad",
+      "t": "Memos com uma nota, Balcony garden, first jobs, uma lista de tarefas com três itens e as tags garden e spring na barra lateral"
+    },
+    "rev:memos:story:organize-by-tag.b[1].img[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notes com #coast e #packing selecionadas e duas notas correspondentes, Friday at the shore e Saturday picnic"
+    },
+    "rev:memos:story:organize-by-tag.b[2].t[0]": {
+      "h": "0a79c2587abf",
+      "t": "O Apple Notes também permite restringir uma busca com várias tags. Se você também precisa de pastas separadas para trabalho e vida pessoal, o Apple Notes oferece as duas opções."
+    },
+    "rev:memos:story:share-a-list.heading": {
+      "h": "894d1120b76a",
+      "t": "Posso usar o Memos para uma lista de tarefas da família?"
+    },
+    "rev:memos:story:share-a-list.b[0].t[0]": {
+      "h": "f123df76aea9",
+      "t": "**Mantenha uma lista de bagagem compartilhada no Apple Notes.** O Memos serve para suas próprias tarefas, mas a família precisa ver o que alguém já colocou na mala."
+    },
+    "rev:memos:story:share-a-list.b[1].img[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Apple Notes em um Mac mostrando uma lista de tarefas com dois itens marcados acima de uma foto de um farol"
+    },
+    "rev:memos:story:share-a-list.b[2].t[0]": {
+      "h": "ca8922e6de56",
+      "t": "Um usuário do Memos disse que as pessoas com quem compartilhou uma lista de tarefas não conseguiam marcar os itens. Um link funciona melhor quando sua família só precisa ler a lista. Você pode configurá-lo para expirar depois de um dia, uma semana ou um mês."
+    },
+    "rev:memos:story:look-after-memos.heading": {
+      "h": "4760bfd1f298",
+      "t": "Quanto trabalho dá para manter o Memos funcionando?"
+    },
+    "rev:memos:story:look-after-memos.b[0].t[0]": {
+      "h": "c59994ca9065",
+      "t": "**Administrar o Memos por conta própria significa cuidar de um servidor e dos backups.** O navegador do seu celular depende de esse computador estar ligado. Quando ele está desligado, o navegador não consegue acessar suas notas. Antes de uma atualização, faça backup do banco de dados e dos anexos. A exportação não inclui contas nem configurações. Confira também o guia de atualização. Uma pessoa não conseguiu abrir o Memos depois de pular uma versão obrigatória."
+    },
+    "rev:memos:story:look-after-memos.b[1].t[0]": {
+      "h": "cd45be2c59a9",
+      "t": "A versão Agent-Native evita a configuração, mas suas notas ficam em um único Mac. Se você exportá-las, confira se o arquivo chegou mesmo."
+    },
+    "rev:memos:qa[0][0]": {
+      "h": "e5003c81a339",
+      "t": "O Memos é gratuito?"
+    },
+    "rev:memos:qa[0][1]": {
+      "h": "05a44f218147",
+      "t": "Sim, tudo. Você só paga por um servidor se decidir alugar um."
+    },
+    "rev:memos:qa[0][2]": {
+      "h": "7950fcf0a7d4",
+      "t": "Preços do Memos"
+    },
+    "rev:memos:qa[1][0]": {
+      "h": "07a4d39e6364",
+      "t": "O Memos funciona no meu celular?"
+    },
+    "rev:memos:qa[1][1]": {
+      "h": "c052fdb93f94",
+      "t": "Sim, no navegador do celular, desde que ele consiga acessar o computador onde o Memos está instalado. Se esse computador estiver desligado, o navegador não conseguirá acessar suas notas. Outras pessoas também criaram aplicativos para celular, como o Moe Memos, que funciona offline."
+    },
+    "rev:memos:qa[1][2]": {
+      "h": "70b6e727aea9",
+      "t": "Moe Memos, um aplicativo para celular criado por outras pessoas"
+    },
+    "rev:memos:qa[2][0]": {
+      "h": "57a49879a36d",
+      "t": "Preciso de um servidor para usar o Memos?"
+    },
+    "rev:memos:qa[2][1]": {
+      "h": "63ee02f145a6",
+      "t": "Você precisa de um computador para executá-lo, e pode usar o seu. Você pode instalá-lo com Docker ou como um programa que inicia por conta própria. A versão Agent-Native mantém as notas em um único Mac sem precisar configurar nada. O botão de exportação talvez não funcione nela, então confira se o arquivo realmente chegou."
+    },
+    "rev:memos:qa[2][2]": {
+      "h": "4432453aa03f",
+      "t": "Memos em Apps & Mods"
+    },
+    "rev:memos:qa[3][0]": {
+      "h": "ce262b37b0d7",
+      "t": "As atualizações do Memos são tranquilas?"
+    },
+    "rev:memos:qa[3][1]": {
+      "h": "5ab3a20aa8ea",
+      "t": "Nem sempre. Uma pessoa não conseguiu abrir o Memos depois de pular uma versão exigida. Faça backup do banco de dados e dos anexos e leia o guia de atualização antes de cada atualização. O botão de exportação não faz um backup completo, pois não inclui contas nem configurações."
+    },
+    "rev:memos:qa[3][2]": {
+      "h": "e9f3f4d9597e",
+      "t": "Guia de atualização do Memos"
+    },
+    "rev:memos:qa[4][0]": {
+      "h": "a60def7e302e",
+      "t": "O Memos pode digitalizar papel ou capturar escrita à mão?"
+    },
+    "rev:memos:qa[4][1]": {
+      "h": "9e2fc8e239f8",
+      "t": "Você pode desenhar um esboço, marcar uma imagem ou anexar a foto de uma página. Não testamos as ferramentas de desenho e não encontramos um scanner no guia do Memos. O Apple Notes faz as duas coisas."
+    },
+    "rev:memos:qa[4][2]": {
+      "h": "cb356457f310",
+      "t": "Desenhos e anexos no Memos"
+    },
+    "rev:memos:note:shared-list": {
+      "h": "a8913a691665",
+      "t": "Uma pessoa que usa o Memos relatou que as pessoas com quem compartilhou uma lista de tarefas não conseguiam marcar os itens como concluídos."
+    },
+    "rev:memos:note:scan": {
+      "h": "7c466d656472",
+      "t": "O Apple Notes digitaliza documentos com um iPhone ou iPad. No Memos, você pode adicionar uma foto."
+    },
+    "rev:memos:note:lock-note": {
+      "h": "0befad650a96",
+      "t": "Quem administra um servidor do Memos pode ler as notas privadas nele."
+    },
+    "rev:memos:note:handwriting": {
+      "h": "8fe8b41899ca",
+      "t": "No Memos, você desenha em um esboço separado ou sobre uma imagem, não na própria nota. Não testamos esse recurso."
+    },
+    "rev:memos:note:import-folder": {
+      "h": "c23212c94798",
+      "t": "O guia da Apple diz que o Notes pode importar uma pasta inteira de arquivos Markdown. O Memos explica como restaurar os próprios backups."
+    },
+    "rev:memos:note:save-all": {
+      "h": "18ca42448518",
+      "t": "O guia da Apple descreve como exportar uma nota por vez. O formato de exportação do Memos usa arquivos Markdown para as notas e arquivos separados para os anexos."
+    },
+    "rev:memos:note:record-audio": {
+      "h": "c3970f9a0c51",
+      "t": "O Apple Notes também transcreve o que foi dito. O Memos também pode fazer isso, se a pessoa que administra o app conectar um serviço de IA."
+    },
+    "orig:apple-notes:plans": {
+      "h": "525137320cbd",
+      "t": "O Apple Notes é gratuito em todos os Mac, iPhone e iPad. O armazenamento extra do iCloud custa mais. Verificado em dezembro de 2026."
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "Veja alternativas ao Apple Notes"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Apple Notes em um Mac, mostrando uma lista com dois itens marcados acima da foto de um farol"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notes com #coast e #packing selecionadas e duas notas correspondentes: sexta-feira à beira-mar e piquenique no sábado"
+    },
+    "gr:reviews/memos:Apple Notes:Compatibility.s": {
+      "h": "888cba28dacd",
+      "t": "Não avaliamos o Apple Notes aqui, porque nosso teste verificou como as notas dele passaram pelo AFFiNE e voltaram."
+    },
+    "gr:reviews/memos:Apple Notes:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Não avaliado"
+    },
+    "gr:reviews/memos:Apple Notes:Development.s": {
+      "h": "fda59cbf897b",
+      "t": "As atualizações de segurança da Apple informam as datas do macOS, mas não dizem quando o Apple Notes mudou."
+    },
+    "gr:reviews/memos:Apple Notes:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sem registro público"
+    },
+    "gr:reviews/memos:Apple Notes:Features.s": {
+      "h": "d5db78109041",
+      "t": "Não foi possível confirmar recursos suficientes para dar uma avaliação justa."
+    },
+    "gr:reviews/memos:Apple Notes:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não é possível testar"
+    },
+    "gr:reviews/memos:Apple Notes:Overall.s": {
+      "h": "2dc0263dfce2",
+      "t": "Não foi possível verificar recursos suficientes nem testar notas exportadas em quantidade suficiente para dar uma avaliação geral ao Apple Notes."
+    },
+    "gr:reviews/memos:Apple Notes:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não é possível testar"
+    },
+    "gr:reviews/memos:Apple Notes:Performance.s": {
+      "h": "b16bdb85c618",
+      "t": "Não avaliamos a velocidade do Apple Notes e do Memos. Em um teste preliminar com 10.000 notas, não encontramos três tarefas que demorassem o suficiente para serem cronometradas de forma justa."
+    },
+    "gr:reviews/memos:Apple Notes:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Não avaliado"
+    },
+    "gr:reviews/memos:Memos:Performance.s": {
+      "h": "b16bdb85c618",
+      "t": "Não avaliamos a velocidade do Apple Notes e do Memos. Em um teste preliminar com 10.000 notas, não encontramos três tarefas que demorassem o suficiente para serem cronometradas de forma justa."
+    },
+    "gr:reviews/memos:Memos:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Não avaliado"
+    }
+  }
+}

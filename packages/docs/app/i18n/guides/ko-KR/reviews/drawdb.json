@@ -1,0 +1,476 @@
+{
+  "units": {
+    "rev:drawdb:title": {
+      "h": "3fc6f3cb7aba",
+      "t": "drawDB 리뷰: dbdiagram.io를 대체할 수 있을까요?"
+    },
+    "rev:drawdb:desc": {
+      "h": "682ad62854dc",
+      "t": "drawDB는 계정 없이 브라우저에서 사용할 수 있는 무료 오픈 소스 데이터베이스 설계 도구입니다. 무료 다이어그램은 하나의 브라우저에 저장되며, 동료와 실시간으로 편집하려면 추가 비용이 듭니다."
+    },
+    "rev:drawdb:edition": {
+      "h": "904a8572c7ca",
+      "t": "2026년 12월 · 브라우저에서 사용하는 drawDB"
+    },
+    "rev:drawdb:v.intro": {
+      "h": "e0ea606f05a6",
+      "t": "drawDB 웹 편집기에서는 **마우스로 테이블을 추가하거나 DBML로 입력할 수 있습니다.** 동료와 함께 편집할 때 두 서비스의 가격 모델 차이가 드러납니다. drawDB Team Pro 좌석 2개와, 게스트 편집자를 포함하는 dbdiagram.io Personal Pro 요금제 1개를 비교해 보세요."
+    },
+    "rev:drawdb:v.good[0]": {
+      "h": "93e6d957b038",
+      "t": "**DBML을 가져올 수 있습니다.** drawDB는 dbdiagram.io에서 사용하는 텍스트를 읽으며, 테이블을 만드는 SQL로 시작할 수도 있습니다. 가져온 설계를 그대로 사용하기 전에 확인해 보세요. 직접 만든 앱의 데이터베이스 설계 20개 중 5개는 Get에서 설치하는 drawDB 버전에서 열리지 않았습니다."
+    },
+    "rev:drawdb:v.good[1]": {
+      "h": "12335c091d6b",
+      "t": "**복잡한 다이어그램을 정리할 수 있습니다.** 계층형 레이아웃이 연결된 테이블을 자동으로 배치합니다. 링크 이름이 거슬린다면 그림으로 저장하기 전에 숨기세요."
+    },
+    "rev:drawdb:v.good[2]": {
+      "h": "2d820d3f8555",
+      "t": "**무료로 테이블을 그룹화할 수 있습니다.** 관련 테이블을 주제별 영역으로 묶고 같은 색을 지정하세요. dbdiagram.io에서는 그룹과 색상 헤더를 Personal Pro 기능으로 안내합니다."
+    },
+    "rev:drawdb:v.bad[0]": {
+      "h": "5d3529f03a55",
+      "t": "**실시간 편집은 추가 비용이 듭니다.** drawDB는 이 기능을 Team Pro에 포함하며, 월별 결제 시 1인당 월 $17입니다. 설계만 확인하면 되는 동료에게는 그림을 보내면 됩니다."
+    },
+    "rev:drawdb:v.bad[1]": {
+      "h": "9afdd7b0d065",
+      "t": "**비공개 설계는 주의하세요.** Share를 열면 사본이 온라인에 게시될 수 있습니다. 누가 볼 수 있는지 관리해야 한다면 파일을 직접 보내세요."
+    },
+    "rev:drawdb:v.bad[2]": {
+      "h": "9cede02f5dbd",
+      "t": "**무료 다이어그램은 하나의 브라우저에 저장됩니다.** 브라우저 데이터를 지우면 작업 내용이 사라질 수 있습니다. 직접 프로젝트 파일을 보관하고 같은 다이어그램을 두 탭에서 동시에 편집하지 마세요."
+    },
+    "rev:drawdb:v.bad[3]": {
+      "h": "763e6726b583",
+      "t": "**가져온 파일을 확인하세요.** 시험해 본 공개 DBML 설계 16개 중 10개가 열리지 않았습니다. PostgreSQL 파일의 테이블은 가져왔지만 뷰는 빠졌습니다. SQLite 사용자도 같은 문제를 보고했습니다."
+    },
+    "rev:drawdb:v.bad[4]": {
+      "h": "4053d877325e",
+      "t": "**큰 파일을 가져오면 drawDB가 잠시 멈출 수 있습니다.** 공개 버전 drawDB 1.9.0을 6번 시험하는 동안, 큰 다이어그램을 가져온 뒤 앱이 약 22초간 응답하지 않았다가 충돌 없이 다시 작동했습니다. 멈춘 원인은 알 수 없습니다. Get에서 설치하는 수정 버전에서는 이 현상을 확인하지 않았습니다."
+    },
+    "rev:drawdb:choice": {
+      "h": "4204a23580ac",
+      "t": "데이터베이스 설계를 위한 무료 오픈 소스 dbdiagram.io 대안"
+    },
+    "rev:drawdb:reason": {
+      "h": "3577d71e61f7",
+      "t": "**drawDB에서는 로그인하지 않고 데이터베이스를 설계하고 그림으로 저장할 수 있습니다.** 팀원과 같은 다이어그램을 함께 편집한다면 dbdiagram.io의 게스트 정책이 더 저렴할 수 있습니다."
+    },
+    "rev:drawdb:win.alt": {
+      "h": "bbf4d8ea78ff",
+      "t": "직접 만든 11개의 연결된 테이블로 구성된 식물원 데이터베이스를 보여 주는 drawDB 웹 편집기. 왼쪽에는 테이블 목록이 있고 작업 영역에는 다이어그램이 있습니다."
+    },
+    "rev:drawdb:slides[0].alt": {
+      "h": "2337ff22bc11",
+      "t": "drawDB에서 직접 만든 식물원 스키마. 사이드바에서 gardens 테이블을 펼치고 Add column을 클릭하면 테이블 카드에 다섯 번째 행이 추가되고 Problems가 0에서 2로 늘어납니다. 실행 취소한 다음 접으면 스키마가 처음 상태로 돌아갑니다."
+    },
+    "rev:drawdb:slides[0].clip.alt": {
+      "h": "2337ff22bc11",
+      "t": "drawDB에서 직접 만든 식물원 스키마. 사이드바에서 gardens 테이블을 펼치고 Add column을 클릭하면 테이블 카드에 다섯 번째 행이 추가되고 Problems가 0에서 2로 늘어납니다. 실행 취소한 다음 접으면 스키마가 처음 상태로 돌아갑니다."
+    },
+    "rev:drawdb:slides[1].alt": {
+      "h": "58b8963e96c6",
+      "t": "가상의 항구 스키마를 보여 주는 drawDB 내보내기 대화상자."
+    },
+    "rev:drawdb:slides[1].clip.alt": {
+      "h": "58b8963e96c6",
+      "t": "가상의 항구 스키마를 보여 주는 drawDB 내보내기 대화상자."
+    },
+    "rev:drawdb:headline": {
+      "h": "f796bada09c1",
+      "t": "dbdiagram.io와 비교하면 drawDB는 어떤가요?"
+    },
+    "rev:drawdb:body": {
+      "h": "c2c67a6ba2d4",
+      "t": "이미 dbdiagram.io에서 DBML을 작성하고 있다면 drawDB에서도 계속 사용할 수 있습니다. **같은 설계를 텍스트나 테이블 목록으로 작업할 수 있습니다.**"
+    },
+    "rev:drawdb:result": {
+      "h": "820a02f93679",
+      "t": "마우스로 새 테이블을 추가하거나 DBML로 입력한 다음, 관련 테이블과 연결할 수 있습니다."
+    },
+    "rev:drawdb:snag": {
+      "h": "58aee90a7ad9",
+      "t": "가져온 뒤 테이블 그룹과 스티키 노트를 확인하세요. 저희 DBML 예제에서는 가져오지 못했습니다."
+    },
+    "rev:drawdb:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:drawdb:tradeoff": {
+      "h": "24538bfa34ed",
+      "t": "**누가 다이어그램을 함께 편집하나요?** dbdiagram.io에 따르면 Personal Pro 구독자 1명은 다이어그램에 무료 편집자를 최대 4명까지 초대할 수 있으며, 연간 결제 시 월 $8입니다. drawDB Team Pro 편집자 2명은 연간 요금제에서 월 $28입니다. 설계를 코드와 함께 관리한다면 dbdiagram.io의 VS Code 확장 프로그램도 사용할 수 있습니다."
+    },
+    "rev:drawdb:takeaway": {
+      "h": "75b906721989",
+      "t": "**혼자 데이터베이스를 설계하고** 계정 없이 작업하고 싶다면 drawDB로 전환하세요. 작업하면서 프로젝트 파일을 저장하세요. **동료와 함께 편집하거나** VS Code 확장 프로그램을 사용한다면 dbdiagram.io를 계속 사용하세요. 공유 설계를 옮기기 전에 사본에서 링크와 노트를 확인하세요."
+    },
+    "rev:drawdb:feedback": {
+      "h": "37abb103d476",
+      "t": "로그인하지 않고 drawDB 웹 편집기를 사용했습니다. 직접 만든 데이터베이스, 노트가 있는 별도의 DBML 파일, 뷰가 있는 PostgreSQL 파일을 시험했습니다. dbdiagram.io 기능은 문서, 가격 페이지, 사용자 보고서를 참고했고 자동 레이아웃도 직접 사용해 봤습니다. dbdiagram.io를 자체 서버에서 실행할 수 있는지 확인하지 못해 해당 항목에는 점수를 주지 않았습니다. 어느 경우든 기능 등급은 C입니다."
+    },
+    "rev:drawdb:perf": {
+      "h": "9241e80ca86e",
+      "t": "테이블 2,000개가 있는 데이터베이스에서 다이어그램을 다시 연 뒤 작업을 재개하는 시간은 drawDB가 더 짧았습니다(ChartDB 34초, drawDB 26초). 테이블 배치도 drawDB가 더 빨랐습니다(ChartDB 30초, drawDB 7초). SQL 파일을 가져온 뒤에는 ChartDB가 더 빨랐으며 약 10초가 걸렸고 drawDB는 32초였습니다. drawDB에서는 매번 다이어그램이 2초 안에 나타났지만, 그 뒤 페이지가 한동안 응답하지 않았습니다. 측정 시간에는 이 대기 시간도 포함했습니다. 작은 다이어그램에서는 사용감이 크게 다를 수 있습니다. 이 시험에는 dbdiagram.io를 포함하지 않았습니다."
+    },
+    "rev:drawdb:method[0][0]": {
+      "h": "d2b94b2babcd",
+      "t": "dbdiagram.io는 자체 형식의 기준 서비스이므로 별도로 시험하지 않았습니다. 종합 점수에서는 만점을 받습니다."
+    },
+    "rev:drawdb:method[1][0]": {
+      "h": "a6fef926528c",
+      "t": "직접 만든 앱의 데이터베이스 설계 20개를 스크립트로 SQL로 변환했습니다. dbdiagram.io에서 각 SQL 파일을 가져온 다음 편집기에서 DBML 텍스트를 저장했습니다. Export 메뉴에는 DBML이 없기 때문입니다. DBML을 drawDB로 가져와 열 이름을 바꾸고 DBML로 내보낸 뒤, 두 편집기에서 다시 열었을 때 데이터베이스 구조의 다른 부분이 손실되지 않는지 확인했습니다. 한 설계에서는 세 열로 이루어진 키가 한 줄이 아니라 각 열에 따로 표시되었습니다. dbdiagram.io에서는 같은 세 열이 키로 계속 표시되었습니다. 이 파일들은 저희 스크립트로 만들었으므로 문자 등급 없이 개수만 보고합니다."
+    },
+    "rev:drawdb:method[2][0]": {
+      "h": "9ca545c48081",
+      "t": "공개 설계 24개로 시작했습니다. SQL 파일 19개와 DBML 파일 5개였습니다. dbdiagram.io에서 열린 설계 16개의 DBML을 가져와 drawDB에서 시험했습니다. 열린 6개는 열 이름을 하나 바꾸고 DBML로 내보낸 뒤, 각 내보내기 파일을 두 편집기에서 다시 열어 봤습니다. 16개 중 완전한 상태로 돌아온 것은 2개뿐이었습니다. 등급에는 공개 설계만 반영됩니다. dbdiagram.io를 열기 전에 Sentry, Crisp, community.dbdiagram.io를 차단했습니다. 이 중 페이지가 접속을 시도한 곳은 Sentry뿐이었습니다."
+    },
+    "rev:drawdb:method[3][0]": {
+      "h": "325e70e32e4e",
+      "t": "열기만 확인한 시험, 2026년 12월 26일: Linux에서 공개 DBML 설계 10개를 drawDB와 ChartDB로 열고 파일의 모든 테이블이 다이어그램에 나타난 경우에만 열림으로 계산했습니다. drawDB는 7개, ChartDB는 4개를 열었습니다. 공개 파일 하나에는 테이블이 없어서 제외하고, 두 편집기에서 시험하기 전에 테이블 4개가 있는 대체 스키마를 고정했습니다. 이 시험은 파일을 열기만 합니다. 열 이름을 바꾸거나 사본을 다시 내보내지는 않았으므로 위의 왕복 시험 결과는 그대로입니다."
+    },
+    "rev:drawdb:method[4][0]": {
+      "h": "e1224df17877",
+      "t": "유료 요금제에서만 제공되는 기능은 drawDB와 dbdiagram.io 모두 0.5점으로 계산합니다."
+    },
+    "rev:drawdb:compat.heading": {
+      "h": "428671d51aae",
+      "t": "drawDB에서 다이어그램을 편집한 다음 dbdiagram.io로 가져갈 수 있나요?"
+    },
+    "rev:drawdb:compat.body": {
+      "h": "b9ceaab2449e",
+      "t": "**테이블 간 링크가 가져오기 후에도 유지되는지 확인할 수 없었습니다.** 설계 20개 중 링크가 있는 것은 4개뿐이었고, drawDB는 그 4개를 모두 열지 못했습니다."
+    },
+    "rev:drawdb:compat.evidence": {
+      "h": "26dec76967c4",
+      "t": "drawDB가 DBML 파일에 기록하는 내용"
+    },
+    "rev:drawdb:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져오는 파일"
+    },
+    "rev:drawdb:compat.table.takeaway": {
+      "h": "9f020d9e3100",
+      "t": "수정된 설계를 확인할 때까지 원본 DBML 사본을 보관하세요."
+    },
+    "rev:drawdb:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:drawdb:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 결과"
+    },
+    "rev:drawdb:compat.table.row[0].c[0]": {
+      "h": "c60e912d610e",
+      "t": "16개 중 2개가 완전한 상태로 돌아옴"
+    },
+    "rev:drawdb:compat.table.row[0].c[1]": {
+      "h": "42d45a55c413",
+      "t": "내보내기 파일 중 완전한 것은 2개뿐이었습니다. 아래 문제는 서로 겹칠 수 있습니다. 16개 중 10개는 drawDB에서 열리지 않았습니다. 나머지 6개에서는 열 이름을 바꿨습니다. 그중 내보내기 파일 3개는 drawDB나 dbdiagram.io에서 다시 열리지 않았고, 1개는 이름이 지정된 복합 키 정의를 잃었습니다. 내보내기 파일 2개에서는 인덱스가 여전히 이전 열 이름을 사용했습니다."
+    },
+    "rev:drawdb:compat.table.row[1].c[0]": {
+      "h": "15781b751ca7",
+      "t": "10개 중 7개에서 모든 테이블이 열림"
+    },
+    "rev:drawdb:compat.table.row[1].c[1]": {
+      "h": "c16ca35970d9",
+      "t": "열기만 확인한 시험, 2026년 12월 26일: 같은 설계 10개 중 ChartDB는 4개를 열었습니다. 설계 하나는 두 편집기 모두에서 테이블 하나를 잃었습니다(56개 중 55개). drawDB에서는 2개를 가져오지 못했습니다. 테이블이 없는 공개 파일 하나는 추가로 제외하고, 어느 편집기에서든 시험하기 전에 대체 스키마를 고정했습니다."
+    },
+    "rev:drawdb:compat.table.row[2].c[0]": {
+      "h": "41d2998ef9bc",
+      "t": "20개 중 1개가 완전한 상태로 돌아옴"
+    },
+    "rev:drawdb:compat.table.row[2].c[1]": {
+      "h": "e2e448b19134",
+      "t": "5개는 Get에서 설치하는 버전에서 열리지 않았고, drawDB는 추가로 2개의 사본을 다시 열지 못했습니다. 또 12개는 일부 텍스트 필드를 빈 값으로 시작하게 하는 설정을 잃었습니다."
+    },
+    "rev:drawdb:compat.table.row[3].c[0]": {
+      "h": "8a66a4e99f95",
+      "t": "내보낸 코드에 테이블과 열의 노트가 포함됨"
+    },
+    "rev:drawdb:compat.table.row[3].c[1]": {
+      "h": "d2763f41f27f",
+      "t": "drawDB의 DBML 내보내기 코드에는 테이블과 열에 연결된 노트가 포함되지만, 영역과 스티키 노트는 포함되지 않습니다. 이것들도 보관하려면 drawDB 프로젝트 파일을 저장하세요."
+    },
+    "rev:drawdb:story:type-or-click.heading": {
+      "h": "234429b09a68",
+      "t": "drawDB는 마우스와 코드 중 무엇으로 더 쉽게 사용할 수 있나요?"
+    },
+    "rev:drawdb:story:type-or-click.b[0].t[0]": {
+      "h": "9a697beb4dc7",
+      "t": "**입력과 그리기를 번갈아 하고 싶다면 drawDB가 잘 맞습니다.** 웹 편집기에서 crew 테이블을 입력하고 flights 테이블과 연결했습니다. DBML 텍스트 옆에 다이어그램을 두면 새 테이블을 다시 그리지 않아도 어디에 들어가는지 확인할 수 있습니다."
+    },
+    "rev:drawdb:story:type-or-click.b[1].img[0].alt": {
+      "h": "6457c821296b",
+      "t": "drawDB 웹 편집기에서 직접 만든 예제: 테이블 간 링크를 지정하는 DBML 텍스트가 다이어그램 옆에 표시되고, 아래쪽에 crew_members 테이블을 입력한 모습"
+    },
+    "rev:drawdb:story:sql.heading": {
+      "h": "b8ea8cc03f5b",
+      "t": "drawDB는 데이터베이스 구조를 그대로 유지하나요?"
+    },
+    "rev:drawdb:story:sql.b[0].t[0]": {
+      "h": "9068fd5f2ff0",
+      "t": "**drawDB는 테이블을 가져오면서 뷰를 제외할 수 있습니다.** 뷰는 저장된 쿼리입니다. drawDB는 PostgreSQL 파일에서 테이블 2개를 가져왔지만 뷰는 제외했습니다. SQLite 사용자도 같은 문제를 보고했습니다."
+    },
+    "rev:drawdb:story:sql.b[1].t[0]": {
+      "h": "7e877abb20fd",
+      "t": "**내보낸 SQL은 빈 데이터베이스에서 먼저 시험하세요.** 한 사용자는 DBML 파일로 시작한 뒤 MySQL 오류가 발생했다고 보고했습니다. 실제 데이터베이스에서 SQL을 사용하기 전에 열 유형, 기본값, 인덱스를 확인하세요."
+    },
+    "rev:drawdb:story:sql.credit[0]": {
+      "h": "ff360e203514",
+      "t": "SQLite 관련 보고"
+    },
+    "rev:drawdb:story:sql.credit[1]": {
+      "h": "6201111b83a0",
+      "t": " 및 "
+    },
+    "rev:drawdb:story:sql.credit[2]": {
+      "h": "252ba396ddde",
+      "t": "MySQL 관련 보고"
+    },
+    "rev:drawdb:story:empty-default.heading": {
+      "h": "ecaaf8c3b45e",
+      "t": "drawDB에서 dbdiagram.io 다이어그램을 열 수 있나요?"
+    },
+    "rev:drawdb:story:empty-default.b[0].t[0]": {
+      "h": "a60650e252c0",
+      "t": "**시험한 공개 DBML 설계 16개 중 6개만 열렸습니다.** 가져오기에 성공해도 원본 파일을 보관하세요. 저희 books 테이블에서는 note 열의 기본값인 빈 문자열이 사라졌습니다. 값이 있는 기본값은 유지되었습니다. SQL을 생성하기 전에 해당 값을 확인하세요."
+    },
+    "rev:drawdb:story:empty-default.b[1].img[0].alt": {
+      "h": "df51fd741ffd",
+      "t": "Get에서 설치하는 drawDB 버전에서 직접 만든 작은 books 테이블. note 열 설정을 열어 둔 상태이며 Default 필드는 비어 있습니다."
+    },
+    "rev:drawdb:story:arrange.heading": {
+      "h": "19c0be41aa25",
+      "t": "복잡한 다이어그램을 발표용으로 간단하게 만들 수 있나요?"
+    },
+    "rev:drawdb:story:arrange.b[0].t[0]": {
+      "h": "8cfc3ea72561",
+      "t": "**네. 연결을 다시 설정하지 않고 테이블 간격을 벌릴 수 있어요.** 이 12개 테이블 다이어그램에서는 테이블을 주변 테이블에서 멀리 옮겨도 연결선이 그대로 이어집니다."
+    },
+    "rev:drawdb:story:arrange.b[1].t[0]": {
+      "h": "d8da2c17da77",
+      "t": "선이 여전히 너무 많이 교차한다면 계층형 레이아웃을 사용하거나 연결 이름을 숨겨 보세요. 영역 전체를 숨긴 다음 로그인 없이 발표용으로 더 간단한 PNG를 내보낼 수도 있어요."
+    },
+    "rev:drawdb:story:arrange.credit[0]": {
+      "h": "e458ce8d0fba",
+      "t": "drawDB 릴리스 노트"
+    },
+    "rev:drawdb:story:arrange.clip.alt": {
+      "h": "7011cd84bfa8",
+      "t": "기본 제공되는 12개 테이블 데이터베이스 스키마가 있는 drawDB입니다. hosts 테이블 카드를 왼쪽 아래로 끌면 관계선이 실시간으로 다시 그려지고, 카드를 시작 위치로 다시 끌어옵니다."
+    },
+    "rev:drawdb:story:share.heading": {
+      "h": "eb76d0bb5f38",
+      "t": "drawDB 다이어그램을 비공개로 공유할 수 있나요?"
+    },
+    "rev:drawdb:story:share.b[0].t[0]": {
+      "h": "514cefc1b2f2",
+      "t": "**비공개 다이어그램이라면 파일을 직접 보내는 편이 더 안전해요.** drawDB 코드에 따르면 Share를 열면 링크를 보내기 전에 사본이 온라인에 올라갈 수 있습니다. dbdiagram.io에서는 새 다이어그램이 비공개로 시작한다고 안내합니다."
+    },
+    "rev:drawdb:story:share.credit[0]": {
+      "h": "6d490c2eb895",
+      "t": "drawDB에서 다이어그램을 공유하는 방법"
+    },
+    "rev:drawdb:story:share.credit[1]": {
+      "h": "6201111b83a0",
+      "t": " 및 "
+    },
+    "rev:drawdb:story:share.credit[2]": {
+      "h": "ad3552aa3111",
+      "t": "dbdiagram.io 비공개 모드 작동 방식"
+    },
+    "rev:drawdb:qa[0][0]": {
+      "h": "74b441546e7d",
+      "t": "drawDB는 무료인가요?"
+    },
+    "rev:drawdb:qa[0][1]": {
+      "h": "d493eb16a347",
+      "t": "**계정 없이 로컬 다이어그램을 무제한으로 무료 저장할 수 있어요.** drawDB의 Solo Pro는 온라인 저장 공간과 버전 기록을 월 $14에 제공합니다. Team Pro는 사용자당 월 $17에 실시간 편집 기능을 추가합니다. 연간 결제 시 월 요금은 각각 $12와 $14입니다."
+    },
+    "rev:drawdb:qa[0][2]": {
+      "h": "5414fc27d6f6",
+      "t": "drawDB 요금"
+    },
+    "rev:drawdb:qa[1][0]": {
+      "h": "b4e432cf704e",
+      "t": "drawDB에서 작업물이 사라질 수 있나요?"
+    },
+    "rev:drawdb:qa[1][1]": {
+      "h": "a8af1f559ddb",
+      "t": "**브라우저에만 사본이 있다면 그럴 수 있어요.** 브라우저 데이터를 지우거나 컴퓨터를 바꾸기 전에 프로젝트 파일을 저장하세요. 버그 보고에 따르면 한 탭에서 다른 탭의 변경 사항을 덮어쓸 수 있으니 다이어그램마다 탭 하나만 사용하세요."
+    },
+    "rev:drawdb:qa[1][2]": {
+      "h": "4377f9c66287",
+      "t": "두 탭 관련 보고"
+    },
+    "rev:drawdb:qa[2][0]": {
+      "h": "db9d3e54e68b",
+      "t": "drawDB를 내 데이터베이스에 연결할 수 있나요?"
+    },
+    "rev:drawdb:qa[2][1]": {
+      "h": "fc45865df41a",
+      "t": "**쿼리는 직접 실행해야 해요.** drawDB 릴리스 노트에 따르면 결과를 편집기에 붙여 넣으면 됩니다. PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, Oracle을 지원합니다."
+    },
+    "rev:drawdb:qa[2][2]": {
+      "h": "fe9289cf9000",
+      "t": "가져오기 작동 방식"
+    },
+    "rev:drawdb:qa[3][0]": {
+      "h": "567a7491f247",
+      "t": "회사에서 drawDB를 사용할 수 있나요?"
+    },
+    "rev:drawdb:qa[3][1]": {
+      "h": "91710579fdbf",
+      "t": "**네.** drawDB는 AGPL 라이선스로 코드를 공개합니다. 가격 페이지에 따르면 자체 서버에서 사본을 실행할 수 있지만, 유료 기능은 drawDB 사이트에서 사용해야 합니다."
+    },
+    "rev:drawdb:qa[3][2]": {
+      "h": "5e5e9989f3d7",
+      "t": "drawDB 라이선스"
+    },
+    "rev:drawdb:qa[4][0]": {
+      "h": "d09efee03be4",
+      "t": "drawDB로 순서도를 그릴 수 있나요?"
+    },
+    "rev:drawdb:qa[4][1]": {
+      "h": "de5bc218e4af",
+      "t": "**아니요. 데이터베이스 다이어그램만 지원해요.** 순서도에는 Excalidraw나 Mermaid Live Editor를 사용해 보세요."
+    },
+    "rev:drawdb:qa[4][2]": {
+      "h": "f92b3b1b31a6",
+      "t": "Mermaid Live Editor"
+    },
+    "rev:drawdb:qa[5][0]": {
+      "h": "a2573c1fc3c0",
+      "t": "데이터베이스 다이어그램에는 drawDB가 Lucidchart보다 나은가요?"
+    },
+    "rev:drawdb:qa[5][1]": {
+      "h": "aad7ec8dae40",
+      "t": "**SQL이나 DBML로 시작한다면 drawDB를 선택하세요.** Lucidchart는 순서도와 조직도도 지원합니다. Lucidchart에서 데이터베이스 다이어그램을 옮긴다면 참고용으로 그림을 보관하세요. Lucid 도움말에 따르면 SQL 내보내기에는 테이블 간 연결이 포함되지 않습니다."
+    },
+    "rev:drawdb:qa[5][2]": {
+      "h": "2f97d16b1e01",
+      "t": "Lucidchart 데이터베이스 내보내기에 포함되는 항목"
+    },
+    "rev:drawdb:rep:fb[0].love": {
+      "h": "39e135971265",
+      "t": "**익히기 쉬운 텍스트 방식.** 한 사용자는 다른 사람들과 설계를 맞춰 가며 대화 중에 쉽게 수정할 수 있다고 했습니다."
+    },
+    "rev:drawdb:rep:fb[0].miss": {
+      "h": "b72872412f59",
+      "t": "**로그인 없이 내보내기.** 한 사용자는 dbdiagram.io에서 내보내려면 로그인해야 한다고 지적합니다."
+    },
+    "rev:drawdb:rep:fb[0].q[0].text": {
+      "h": "30dcecd6797e",
+      "t": "DB 설계를 함께 다듬어야 하는 소규모 그룹이라면, 내용을 아주 쉽게 수정할 수 있어요."
+    },
+    "rev:drawdb:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:drawdb:rep:fb[0].q[1].text": {
+      "h": "cada7ff5d2cd",
+      "t": "모든 스키마 문서화에 사용하는 정말 훌륭한 도구예요."
+    },
+    "rev:drawdb:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:drawdb:rep:fb[0].q[2].text": {
+      "h": "0b37885bca55",
+      "t": "dbdiagram.io에서 내보내려면 로그인해야 합니다."
+    },
+    "rev:drawdb:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:drawdb:rep:fb[1].love": {
+      "h": "03f6574d30dc",
+      "t": "**테이블 가져오기.** 한 사용자의 SQLite 테이블은 빠짐없이 가져와졌습니다."
+    },
+    "rev:drawdb:rep:fb[1].miss": {
+      "h": "5b5fc7b18972",
+      "t": "**더 원활한 가져오기.** 같은 가져오기에서 뷰는 누락됐습니다."
+    },
+    "rev:drawdb:rep:fb[1].q[0].text": {
+      "h": "2a099e8ddb43",
+      "t": "SQLite 데이터베이스 중 하나의 스키마를 업로드했을 때 테이블은 완벽하게 가져와졌지만 뷰는 무시됐어요."
+    },
+    "rev:drawdb:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "orig:dbdiagram-io:plans": {
+      "h": "47bae4b76e62",
+      "t": "dbdiagram.io는 **다이어그램 10개까지 무료**이며, 편집자 1명, 비공개 다이어그램, 무제한 뷰어를 지원합니다. 연간 결제 시 Personal Pro는 월 $8입니다. 다이어그램 무제한, 버전 기록, 비밀번호로 보호되는 링크, 소수의 다른 사용자와 편집하는 기능이 추가됩니다. Team은 연간 결제 기준 편집자 3명에 월 $75입니다. 학생, 교사, 연구자는 Personal Pro를 1년간 무료로 이용할 수 있습니다. 가격은 2026년 12월에 확인했습니다."
+    },
+    "orig:dbdiagram-io:guideLink": {
+      "h": "dc93e4743069",
+      "t": "dbdiagram.io 대안 비교"
+    },
+    "orig:dbdiagram-io:perf.summary": {
+      "h": "9241e80ca86e",
+      "t": "테이블 2,000개짜리 데이터베이스에서 drawDB는 다이어그램을 다시 열거나(ChartDB 34초 대비 26초) 테이블을 정렬한 뒤(ChartDB 30초 대비 7초) 더 빨리 작업을 재개할 수 있었습니다. SQL 파일을 가져온 뒤에는 ChartDB가 더 빨랐으며, drawDB의 32초에 비해 약 10초가 걸렸습니다. drawDB에서는 매번 2초 이내에 다이어그램이 표시됐지만, 이후 페이지가 잠시 응답하지 않았습니다. 측정 시간에는 이 대기 시간도 포함했습니다. 작은 다이어그램에서는 체감이 매우 다를 수 있습니다. 이 테스트에는 dbdiagram.io가 포함되지 않았습니다."
+    },
+    "orig:dbdiagram-io:perf.scope": {
+      "h": "aecd04a902a6",
+      "t": "페이지를 다시 사용할 수 있을 때까지 걸린 중앙값, 각 3회 측정 · 2026년 12월 26일"
+    },
+    "orig:dbdiagram-io:perf.method": {
+      "h": "64b79b1f6cd2",
+      "t": "drawDB 1.9.0과 ChartDB 1.21.0의 공개 버전을 소스에서 로컬로 실행했습니다. Get으로 설치되는 drawDB 버전은 약간 다릅니다. ChartDB 웹사이트는 세션이 길어지면 로그인을 요청합니다. Mac의 인터넷 연결을 끊고 두 앱에 테이블 2,000개, 열 7,999개, 연결 1,999개로 구성된 동일한 가상 데이터베이스를 사용했습니다. 2026년 12월 26일, 대여한 Mac mini 한 대(M4, 10코어, 메모리 16 GB, macOS 27.0.1)에서 창을 표시하지 않은 Chrome 159를 사용했습니다. 각 작업의 3회 측정값 중 가운데 값을 사용했고, 점수를 계산하기 전에 작업당 0.1초를 허용했습니다."
+    },
+    "orig:dbdiagram-io:perf.limits": {
+      "h": "92c46bd0106d",
+      "t": "가져오기 버튼을 클릭하거나, 새로고침하거나, 정렬을 위해 처음 클릭한 시점부터 페이지를 다시 사용할 수 있을 때까지 시간을 측정했습니다. 이때 다이어그램이 완성되어 있고 페이지가 반응하며, 다음 2초 안에 1초 넘게 멈추는 현상이 시작되지 않아야 합니다. 멈춤이 시작되면 끝나는 시점까지 포함했습니다. 완성된 다이어그램은 drawDB에서 더 빨리 표시됐습니다. 가져오기는 1.5초, 새로고침은 1.7초, 정렬은 1.3초가 걸렸습니다. ChartDB에서는 각각 10.1초, 34.4초, 29.7초가 걸렸습니다. 이 시간은 등급에 반영하지 않았습니다. drawDB는 다이어그램이 표시된 뒤 페이지가 응답하지 않았습니다. 가져온 뒤 약 6초, 이어서 22초, 새로고침 뒤 약 24초, 정렬 뒤 약 5초 동안 멈췄습니다. ChartDB도 다이어그램이 완성되기 전에 새로고침과 정렬 중 20초 넘게 응답하지 않았습니다. 새로고침 뒤 ChartDB에서는 약 12초 후 테이블 상자가 표시됐지만 열은 아직 나타나지 않았습니다. 두 앱은 같은 화면 상태에서 정렬을 시작하지 않았습니다. drawDB는 정리되지 않은 테이블 2,000개에서 시작했고, 저장된 레이아웃을 불러올 수 없는 ChartDB는 SQL 가져오기 후 길게 펼쳐진 상태에서 시작했습니다. drawDB는 클릭 한 번, ChartDB는 두 번이 필요합니다. 다이어그램 영역과 페이지 반응 여부를 측정했습니다. 선택 윤곽선, 툴팁, 상태 문구는 측정에 포함하지 않았습니다. 인터넷이 연결되지 않은 상태에서는 drawDB 아이콘 일부와 ChartDB 웹 글꼴이 표시되지 않았습니다. 테이블과 연결은 모두 온전했습니다. 별도의 AI 평가자들이 앱 이름과 측정 시간을 모르는 상태에서 이미지를 비교했습니다."
+    },
+    "orig:dbdiagram-io:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행 기록"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.heading": {
+      "h": "aef457dcd20b",
+      "t": "다이어그램이 열려도 사라질 수 있는 항목은 무엇인가요?"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.body": {
+      "h": "be1eb07cf7ff",
+      "t": "**빈 문자열과 기본값 없음은 서로 다른 설정이에요.** 샘플 DBML 파일에서 Agent-Native로 설치한 drawDB 버전은 텍스트 열의 빈 기본값을 누락했습니다. 두 번째 사본의 비어 있지 않은 값은 유지했습니다. 다이어그램을 사용하기 전에 열 설정을 확인하세요."
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
+      "h": "df51fd741ffd",
+      "t": "drawDB 버전의 Get 설치에서 사용한 가상 books 테이블입니다. note 열 설정을 열어 두었고 Default 필드는 비어 있습니다"
+    },
+    "gr:reviews/drawdb:dbdiagram.io:Performance.s": {
+      "h": "069845512edb",
+      "t": "dbdiagram.io는 제작사의 웹사이트에서 실행되지만, drawDB와 ChartDB는 인터넷 연결이 끊긴 Mac 한 대에서 사본을 실행해 시간을 측정했습니다. dbdiagram.io의 측정 시간에는 서버와 네트워크 연결이 포함됩니다."
+    },
+    "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
+      "h": "e9d0108681fc",
+      "t": "dbdiagram.io의 사용자 피드백 등급 산정에 필요한 직접 사용 의견 10건을 확인하지 못했습니다."
+    },
+    "gr:reviews/drawdb:dbdiagram.io:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고가 너무 적음"
+    },
+    "gr:reviews/drawdb:drawDB:Compatibility.s": {
+      "h": "b2a68d0fc18e",
+      "t": "SQL은 자체 앱의 설계에서 스크립트로 생성했기 때문에 등급을 매길 수 없습니다."
+    },
+    "gr:reviews/drawdb:drawDB:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    },
+    "gr:reviews/drawdb:drawDB:User feedback.s": {
+      "h": "e32377c60c4a",
+      "t": "drawDB의 사용자 피드백 등급 산정에 필요한 직접 사용 의견 10건을 확인하지 못했습니다."
+    },
+    "gr:reviews/drawdb:drawDB:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고가 너무 적음"
+    }
+  }
+}

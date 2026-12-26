@@ -1,0 +1,376 @@
+{
+  "units": {
+    "rev:hyperframes:title": {
+      "h": "01174ae71f25",
+      "t": "HyperFrames 评测：2027 年它能取代 After Effects 吗？"
+    },
+    "rev:hyperframes:desc": {
+      "h": "cc94f5c54688",
+      "t": "HyperFrames 能把网页变成成品视频，因此同一个动画模板可以换上新文字或数字后重新渲染。合成和 .aep 项目仍用 After Effects。"
+    },
+    "rev:hyperframes:edition": {
+      "h": "f26c72b56df8",
+      "t": "2026 年 12 月 · 根据 HyperFrames 文档、源代码和短 MP4 导出结果"
+    },
+    "rev:hyperframes:v.intro": {
+      "h": "64c5e3c3f990",
+      "t": "HyperFrames 把视频看作会动的网页。你可以编写网页，也可以描述想要的效果，让 AI 智能体来编写，然后由 HyperFrames 将其变成成品影片。如果你做过网站，这种方式会很自然。如果你多年都在拖动图层，可能会觉得一切都得从头学起。"
+    },
+    "rev:hyperframes:v.good[0]": {
+      "h": "6bb52864095d",
+      "t": "**每周重复使用图表。** HyperFrames 指南介绍了如何向模板传入新数值。你可以只改数字，保留动画。"
+    },
+    "rev:hyperframes:v.good[1]": {
+      "h": "009e3c4b2cfa",
+      "t": "**智能体一次就能帮你完成很多工作。** 有人让智能体查看自己的应用，并请它制作演示视频。成片仍需要大量打磨，但第一次尝试就足以让人看到视频制作的可能性。"
+    },
+    "rev:hyperframes:v.good[2]": {
+      "h": "1e11ae746719",
+      "t": "**你可以在自己的电脑上使用。** HeyGen 表示，其开源命令行工具和打开的浏览器编辑器无需登录即可免费使用。使用 HyperFrames Studio 则需要账号，无论是在 HeyGen 网站上使用还是下载应用都一样。使用 HeyGen 的语音和虚拟形象也需要账号。"
+    },
+    "rev:hyperframes:v.bad[0]": {
+      "h": "4eb10cb7c946",
+      "t": "**你可能仍需要完整的视频编辑器。** 它没有用于合成工作的绿幕工具。"
+    },
+    "rev:hyperframes:v.bad[1]": {
+      "h": "4030c70ccc52",
+      "t": "**有些编辑需要编写代码。** 如果要移植 wiggle 之类的 After Effects 表达式，你得用 JavaScript 重写。"
+    },
+    "rev:hyperframes:v.bad[2]": {
+      "h": "d57ea1a4f4ae",
+      "t": "**手动修剪可能很麻烦。** 一位剪完整部视频的用户发现，在性能强劲的 Linux 电脑上，时间线慢得让人难以忍受。"
+    },
+    "rev:hyperframes:choice": {
+      "h": "1b147e594793",
+      "t": "一款免费开源的视频工具，适合宁愿改数字也不愿移动关键帧的人"
+    },
+    "rev:hyperframes:reason": {
+      "h": "0d2144d6aa2f",
+      "t": "HyperFrames 适合反复制作的视频。文字或数字有变化时，一个模板就能生成新版本。"
+    },
+    "rev:hyperframes:headline": {
+      "h": "7690197683cb",
+      "t": "HyperFrames 能取代 After Effects 吗？"
+    },
+    "rev:hyperframes:body": {
+      "h": "562eed5ffed4",
+      "t": "**HyperFrames 适合反复制作的视频。** 它的指南展示了如何在画布上选中标题并更改字号或字体，但背后的网页才是真正的项目。如果你懂 HTML，这种方式会让你更自由。如果不懂，AI 智能体也能帮你修改，HyperFrames 也正是为此而设计的。合成工作仍适合在 After Effects 中完成。"
+    },
+    "rev:hyperframes:result": {
+      "h": "6caf85ed1a7c",
+      "t": "**请做好使用命令行导出的准备。** 我们的测试中，命令行成功生成了 MP4。在通过 Get 安装的编辑器中，我们两次导出 MP4 都失败了，因为版本 0.10.42 找不到 Chrome，也无法下载自己的副本。"
+    },
+    "rev:hyperframes:snag": {
+      "h": "02f1e55de487",
+      "t": "HyperFrames 列出的命令行导出要求包括 FFmpeg 和浏览器。"
+    },
+    "rev:hyperframes:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:hyperframes:tradeoff": {
+      "h": "88566dfa7ff6",
+      "t": "HyperFrames 可以为网页图形制作动画，包括 3D 场景。**它没有绿幕抠像工具、没有 After Effects 表达式，也无法打开 .aep**；我们还找到了手部和面部工具，但没有通用的运动跟踪器。它不适合合成工作。"
+    },
+    "rev:hyperframes:takeaway": {
+      "h": "af93647aa25a",
+      "t": "**如果你经常用新文字或数字制作同一类视频，或者已经在使用编程智能体，就可以选择 HyperFrames。** 每周图表、产品更新和个性化片头都很适合用它制作。手工精细打磨的一次性作品，以及任何涉及绿幕或实际合成的内容，仍适合用 After Effects。"
+    },
+    "rev:hyperframes:feedback": {
+      "h": "f511cfc824df",
+      "t": "一位开发者用 AI 智能体做出了演示视频的初剪。另一位用户发现，在 Linux 上编辑素材慢得让人难以忍受。"
+    },
+    "rev:hyperframes:method[0][0]": {
+      "h": "b9f27fe36549",
+      "t": "After Effects 是其自身格式的标准，因此我们没有单独测试。总体评分按满分计算。"
+    },
+    "rev:hyperframes:method[1][0]": {
+      "h": "146079b8109c",
+      "t": "我们根据 HyperFrames 的文档和源代码核对了其功能。我们使用命令行工具渲染了短 MP4，并在 Mac 上通过 Get 安装的编辑器中尝试导出 MP4 两次，使用的是 0.10.42 版本。对于 After Effects 项目，我们扫描了 Ubuntu 24.04.5 (x86_64) 上安装的 762 个 0.10.42 版本文件，没有发现 .aep 导入器；确认 FFmpeg 没有 .aep 读取器；并打开 Studio 编辑器，发现其 Assets 导入仅接受视频、图片、音频和字体。这涵盖了命令行版本及其打开的 Studio 编辑器，不包括单独的桌面应用。HyperFrames 可以播放从 After Effects 导出的 Lottie 动画，但那是另一种独立文件。"
+    },
+    "rev:hyperframes:compat.heading": {
+      "h": "7fb692c301b4",
+      "t": "HyperFrames 能打开 After Effects 项目吗？"
+    },
+    "rev:hyperframes:compat.body": {
+      "h": "cbc424515d70",
+      "t": "**如果想让客户更改动画，请把网页项目和影片一起发给他们。**"
+    },
+    "rev:hyperframes:compat.evidence": {
+      "h": "311465a43222",
+      "t": "查看 HyperFrames 项目的组成方式"
+    },
+    "rev:hyperframes:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你需要准备什么"
+    },
+    "rev:hyperframes:compat.table.takeaway": {
+      "h": "4c9050bdb76a",
+      "t": "先渲染必须保留的镜头，再试着导出一段短 MP4，然后再投入较长的项目。"
+    },
+    "rev:hyperframes:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:hyperframes:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用说明"
+    },
+    "rev:hyperframes:compat.table.row[0].c[0]": {
+      "h": "a022ebaf779e",
+      "t": "无法打开"
+    },
+    "rev:hyperframes:compat.table.row[0].c[1]": {
+      "h": "1566a384337e",
+      "t": "HyperFrames 0.10.42 的命令行版本及其打开的 Studio 编辑器都无法打开 After Effects 项目。我们在 Ubuntu 24.04.5 上扫描了其安装的 762 个文件，没有发现 .aep 导入器；FFmpeg 没有 .aep 读取器；Studio 的 Assets 导入仅接受视频、图片、音频和字体。请先在 After Effects 中渲染要保留的内容，再将其作为素材放进 HyperFrames，或者把动画重新制作成网页。"
+    },
+    "rev:hyperframes:compat.table.row[1].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "rev:hyperframes:compat.table.row[1].c[1]": {
+      "h": "a790dcdc51c6",
+      "t": "Bodymovin 导出的是独立文件。我们没有测试这种方式。"
+    },
+    "rev:hyperframes:compat.table.row[2].c[0]": {
+      "h": "93cae3201cfe",
+      "t": "可用；编辑器导出失败"
+    },
+    "rev:hyperframes:compat.table.row[2].c[1]": {
+      "h": "2a4f82cdfd49",
+      "t": "你需要 FFmpeg 和浏览器。通过 Get 安装的编辑器在 Mac 上导出 MP4 两次均失败，版本为 0.10.42。"
+    },
+    "rev:hyperframes:story:new-numbers.heading": {
+      "h": "f969d68c0c49",
+      "t": "能用新数字再次制作同一段视频吗？"
+    },
+    "rev:hyperframes:story:new-numbers.b[0].t[0]": {
+      "h": "39f806350309",
+      "t": "可以，只要你把图表做成从数据读取数字的模板。填入下一年的数据后，数字、柱形和年份都会更新。**布局保持不变**，因此不必重新制作图表。普通视频不会这样自动更新。"
+    },
+    "rev:hyperframes:story:new-numbers.b[1].img[0].alt": {
+      "h": "d2245d07ee33",
+      "t": "HyperFrames 中的柱状图，标题为 Harbor ferry riders，数值从 2025 年 1 月的 310 上升到 6 月的 780"
+    },
+    "rev:hyperframes:story:new-numbers.b[1].img[1].alt": {
+      "h": "38d07b539b6f",
+      "t": "同一张柱状图换成 2026 年数据，数值从 1 月的 520 上升到 6 月的 870"
+    },
+    "rev:hyperframes:story:new-numbers.b[2].t[0]": {
+      "h": "d9ea51097aea",
+      "t": "这很适合每周销售报告，或为名单上的每个人制作一段片头。如果视频只用一次，制作模板反而会增加工作量。"
+    },
+    "rev:hyperframes:story:new-numbers.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "来源："
+    },
+    "rev:hyperframes:story:new-numbers.credit[1]": {
+      "h": "33835d31b546",
+      "t": "HyperFrames 项目的组成方式"
+    },
+    "rev:hyperframes:story:new-numbers.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:hyperframes:story:without-code.heading": {
+      "h": "4850acdd2127",
+      "t": "不改代码也能更改标题吗？"
+    },
+    "rev:hyperframes:story:without-code.b[0].t[0]": {
+      "h": "a04bd627cdad",
+      "t": "可以进行简单更改。**点击预览中的标题，右侧就会打开设置。** 你可以在那里修改文字，以及字体、字号、字重和间距。"
+    },
+    "rev:hyperframes:story:without-code.b[1].img[0].alt": {
+      "h": "303164d7c7c8",
+      "t": "HyperFrames 预览中选中的标题 Harbor ferry riders，右侧面板显示标题文字、字体、字号和字重"
+    },
+    "rev:hyperframes:story:without-code.b[2].t[0]": {
+      "h": "27635213470d",
+      "t": "要更改元素的运动方式，可能仍需打开代码。"
+    },
+    "rev:hyperframes:story:without-code.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "来源："
+    },
+    "rev:hyperframes:story:without-code.credit[1]": {
+      "h": "ceccb346cad0",
+      "t": "在 HyperFrames 画布中编辑"
+    },
+    "rev:hyperframes:story:without-code.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:hyperframes:qa[0][0]": {
+      "h": "f18a2193b73a",
+      "t": "HyperFrames 免费吗？"
+    },
+    "rev:hyperframes:qa[0][1]": {
+      "h": "649723b6e1c4",
+      "t": "**在自己的电脑上制作视频的部分是免费的。** 它采用 Apache 许可证开源。"
+    },
+    "rev:hyperframes:qa[0][2]": {
+      "h": "ddf36ab40d73",
+      "t": "HyperFrames 套餐"
+    },
+    "rev:hyperframes:qa[1][0]": {
+      "h": "748a297e5b04",
+      "t": "使用 HyperFrames 需要懂编程吗？"
+    },
+    "rev:hyperframes:qa[1][1]": {
+      "h": "d592fee0e236",
+      "t": "**不需要，但懂一些会更方便。** 你可以向 AI 智能体描述想制作的视频，并获得一个可运行的项目。能够看懂网页并自行修改文字，可以省去很多来回沟通。"
+    },
+    "rev:hyperframes:qa[1][2]": {
+      "h": "f9b90d6c8ff2",
+      "t": "开始使用 HyperFrames"
+    },
+    "rev:hyperframes:qa[2][0]": {
+      "h": "a24e752808b5",
+      "t": "不登录也能使用 HyperFrames 吗？"
+    },
+    "rev:hyperframes:qa[2][1]": {
+      "h": "a01b1736827d",
+      "t": "**可以，使用命令行工具即可。** 它会在你的电脑上制作视频，并打开本地编辑器，无需账号。Studio 应用需要免费的 HeyGen 账号。"
+    },
+    "rev:hyperframes:qa[2][2]": {
+      "h": "61bd0f0c2372",
+      "t": "使用 HyperFrames 的方式"
+    },
+    "rev:hyperframes:qa[3][0]": {
+      "h": "532bef66d62b",
+      "t": "HyperFrames 能导出透明标题吗？"
+    },
+    "rev:hyperframes:qa[3][1]": {
+      "h": "cb10ef84fe7a",
+      "t": "**HyperFrames 的渲染指南列出了支持透明视频的 MOV 和 WebM。**背景保持空白；如果要导入 Premiere Pro、Final Cut Pro 或 DaVinci Resolve，请选择 MOV。MP4 会填充背景。"
+    },
+    "rev:hyperframes:qa[3][2]": {
+      "h": "33d427a3b2a4",
+      "t": "HyperFrames 导出格式"
+    },
+    "rev:hyperframes:qa[4][0]": {
+      "h": "6ab12536bfbf",
+      "t": "首次导出前需要准备什么？"
+    },
+    "rev:hyperframes:qa[4][1]": {
+      "h": "b1111bcf9c60",
+      "t": "**HyperFrames 将 FFmpeg 和浏览器列为必需项。**正式制作长项目之前，可以先试试短片段。"
+    },
+    "rev:hyperframes:qa[4][2]": {
+      "h": "1424141e62d1",
+      "t": "HyperFrames 的要求"
+    },
+    "rev:hyperframes:qa[5][0]": {
+      "h": "237eb3694cac",
+      "t": "可以获取视频简介中要用的章节时间吗？"
+    },
+    "rev:hyperframes:qa[5][1]": {
+      "h": "1cbd9974644a",
+      "t": "**可以，使用 HyperFrames 的 Copy chapters 模组即可。**它会生成标题和时间列表，供您粘贴到视频下方。"
+    },
+    "rev:hyperframes:qa[5][2]": {
+      "h": "1eda23bbf34b",
+      "t": "HyperFrames 模组"
+    },
+    "rev:hyperframes:note:open-aep": {
+      "h": "75cdd775f811",
+      "t": "HyperFrames 无法打开 .aep 文件。请先在 After Effects 中渲染所需镜头，或将动画重新制作成网页。"
+    },
+    "rev:hyperframes:note:tracking": {
+      "h": "18298470822b",
+      "t": "HyperFrames 可以跟踪手部并找到人脸。我们没有发现通用运动跟踪器。"
+    },
+    "rev:hyperframes:note:titles": {
+      "h": "48a24dd37731",
+      "t": "HyperFrames 使用脚本在网页上为文字添加动画。"
+    },
+    "rev:hyperframes:note:easing": {
+      "h": "4679335249ef",
+      "t": "您可以使用缓动预设或编辑器中的速度曲线，也可以在代码中设置时间。"
+    },
+    "rev:hyperframes:note:cameras": {
+      "h": "23bf6fd713bc",
+      "t": "HyperFrames 使用 Three.js 制作镜头运动。"
+    },
+    "rev:hyperframes:note:mp4": {
+      "h": "909545cca98d",
+      "t": "HyperFrames 可通过命令行生成 MP4。在通过 Get 安装的编辑器中，我们在 Mac 上导出的两个 MP4 都失败了，因为 0.10.42 版找不到 Chrome，也无法下载自己的副本。"
+    },
+    "rev:hyperframes:note:presets": {
+      "h": "213417d0e1a0",
+      "t": "HyperFrames 提供现成的标题、转场和效果，但无法加载 After Effects 的 .ffx 预设。"
+    },
+    "rev:hyperframes:note:plug-ins": {
+      "h": "c719a9b63eed",
+      "t": "HyperFrames 无法运行 After Effects 插件。请先在 After Effects 中渲染镜头，再将其作为素材导入。"
+    },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects 包含在 Adobe 订阅中，可单独订阅，也可与 Adobe 的其他应用一起订阅。您无法一次性买断。当前价格请查看 Adobe 的套餐页面。"
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "查看所有 After Effects 替代品"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "在 After Effects 中打开的一部关于挪威北极地区的影片，左侧显示效果控件，标题叠加在雪地河流上，图层位于底部"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "After Effects 中的日照时长图表，下方打开了图表编辑器"
+    },
+    "hl:hyperframes[0].text": {
+      "h": "a9f0580528c3",
+      "t": "之后还需要大量润色，但这个开头已经达到了我需要的 80%，让我觉得这件事是可行的。"
+    },
+    "hl:hyperframes[0].source": {
+      "h": "ecacd9ea577e",
+      "t": "Hacker News，2026 年，谈他们自己应用的视频"
+    },
+    "hl:hyperframes[1].text": {
+      "h": "48c85652167a",
+      "t": "……在时间轴中编辑慢得让人难受，但正如你所知，它仍适合做一些小改动。"
+    },
+    "hl:hyperframes[1].source": {
+      "h": "c96148755742",
+      "t": "GitHub，2026 年，谈 Linux"
+    },
+    "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
+      "h": "6fd4aec0e81c",
+      "t": "Adobe 的公开功能列表记录了 After Effects 在 2026 年 1 月、4 月、6 月和 9 月的更新，但页面最后于 9 月修改，因此我们无法统计全年。"
+    },
+    "gr:reviews/hyperframes:Adobe After Effects:Development.st": {
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
+    },
+    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
+      "h": "4f6025597c52",
+      "t": "我们没有进行计时，因为没有一个项目能同时在这两个应用中打开。"
+    },
+    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
+      "h": "812d8622d20c",
+      "t": "我们没有付费版 Bodymovin 插件，无法从 After Effects 导出动画并在 HyperFrames 中测试。"
+    },
+    "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
+      "h": "4f6025597c52",
+      "t": "我们没有进行计时，因为没有一个项目能同时在这两个应用中打开。"
+    },
+    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    }
+  }
+}

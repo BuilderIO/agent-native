@@ -1,0 +1,508 @@
+{
+  "units": {
+    "rev:openclaw:title": {
+      "h": "13f7ce8431c4",
+      "t": "OpenClaw 리뷰: 2027년에 직접 어시스턴트를 실행해도 괜찮을까요?"
+    },
+    "rev:openclaw:desc": {
+      "h": "371fec7b3272",
+      "t": "OpenClaw는 사용자가 관리하는 컴퓨터에서 AI 어시스턴트를 실행합니다. 선택한 버전에 따라 일정에 맞춰 작업할 수 있는지가 달라집니다."
+    },
+    "rev:openclaw:edition": {
+      "h": "4e8b174e218c",
+      "t": "2026년 12월 문서 검토"
+    },
+    "rev:openclaw:v.intro": {
+      "h": "02a9f51f7f72",
+      "t": "**반복 작업에는 OpenClaw 정식 버전을 선택하세요.** Agent-Native에서 제공하는 버전은 일정 예약과 채팅 앱 기능이 꺼져 있습니다.\n\n어느 버전을 선택하든 모델은 직접 고르고, 사용 요금은 직접 부담하며, 어시스턴트가 접근할 수 있는 범위도 직접 정합니다. Manus는 컴퓨터 관리를 대신해 줍니다."
+    },
+    "rev:openclaw:v.good[0]": {
+      "h": "0b5ad8bb01c5",
+      "t": "**정식 버전은 채팅 앱으로 업데이트를 보낼 수 있습니다.** OpenClaw 문서에는 WhatsApp, iMessage, Discord와의 연결 방법이 나와 있습니다."
+    },
+    "rev:openclaw:v.good[1]": {
+      "h": "83442c2e0078",
+      "t": "**모델을 어디에서 실행할지 직접 선택합니다.** OpenClaw 가이드에서는 개인 컴퓨터에서 실행하는 모델과 제공업체가 호스팅하는 모델을 모두 다룹니다."
+    },
+    "rev:openclaw:v.good[2]": {
+      "h": "45f59c2c2ca2",
+      "t": "**메모리를 확인하고 수정할 수 있습니다.** OpenClaw는 사용자가 관리하는 파일에 메모를 저장하므로 버전 관리로 변경 사항을 추적할 수 있습니다."
+    },
+    "rev:openclaw:v.bad[0]": {
+      "h": "8bc4e7a6ba61",
+      "t": "**“Ask me”를 선택해도 작업 폴더의 파일을 수정할 수 있습니다.** 문서에 따르면 OpenClaw는 작업 폴더의 파일을 수정할 수 있으며, 예약 작업에는 별도의 권한 확인이 필요합니다."
+    },
+    "rev:openclaw:v.bad[1]": {
+      "h": "f2c369c8f737",
+      "t": "**컴퓨터와 업데이트를 직접 관리해야 합니다.** 예약 작업을 실행하려면 컴퓨터를 켜 두어야 합니다. 사용을 중단한 한 사용자는 “업데이트할 때마다 뭔가가 고장 났다”고 했습니다."
+    },
+    "rev:openclaw:v.bad[2]": {
+      "h": "eca4f1ad92ce",
+      "t": "**마무리 작업은 직접 해야 합니다.** Manus에는 화면에서 슬라이드와 웹사이트를 편집하는 기능이 있지만, OpenClaw 문서에서는 이에 해당하는 시각 편집기를 찾지 못했습니다."
+    },
+    "rev:openclaw:choice": {
+      "h": "b316594cb25f",
+      "t": "무료로 직접 실행하는 어시스턴트"
+    },
+    "rev:openclaw:reason": {
+      "h": "0ae887527ab7",
+      "t": "OpenClaw 정식 버전은 일정에 따라 작업을 실행하고 결과를 채팅 앱으로 보낼 수 있습니다. Agent-Native 버전에서는 두 기능이 모두 꺼져 있습니다."
+    },
+    "rev:openclaw:win.alt": {
+      "h": "a14abee8aca8",
+      "t": "왼쪽에는 연체된 청구서에 관한 대화가, 오른쪽에는 차트와 고객 목록이 있는 대시보드가 표시된 OpenClaw"
+    },
+    "rev:openclaw:slides[0].alt": {
+      "h": "a14abee8aca8",
+      "t": "왼쪽에는 연체된 청구서에 관한 대화가, 오른쪽에는 차트와 고객 목록이 있는 대시보드가 표시된 OpenClaw"
+    },
+    "rev:openclaw:headline": {
+      "h": "c61323bdc6e5",
+      "t": "완성된 결과물은 어떤 모습일까요?"
+    },
+    "rev:openclaw:body": {
+      "h": "8c04f29f7e1a",
+      "t": "**OpenClaw는 대화 옆에 결과물을 둘 수 있습니다.** 청구서 예시에서는 요청한 내용과 고객 목록 및 차트가 일치하는지 확인할 수 있습니다."
+    },
+    "rev:openclaw:result": {
+      "h": "cbd7d2fbab1b",
+      "t": "Manus는 완성된 동영상과 함께 만든 파일을 보여 줍니다. 슬라이드와 웹사이트에는 직접 수정할 수 있는 편집기도 제공합니다."
+    },
+    "rev:openclaw:snag": {
+      "h": "e666a1007ce8",
+      "t": "OpenClaw 문서에서는 비슷한 편집기를 찾지 못했습니다. 마지막 수정을 자주 직접 한다면 Manus가 더 잘 맞습니다."
+    },
+    "rev:openclaw:comparison": {
+      "h": "a13f72e12506",
+      "t": "기능: OpenClaw가 Manus를 대체할 수 있을까요?"
+    },
+    "rev:openclaw:tradeoff": {
+      "h": "dbca968a1c79",
+      "t": "Get을 선택해 설치하는 버전에서는 일정 예약과 채팅 앱 기능이 꺼져 있지만, OpenClaw 정식 버전에는 두 기능이 모두 포함됩니다. Manus 문서에는 앱에서 슬라이드와 웹사이트를 편집하는 방법도 나와 있지만, OpenClaw 가이드에서는 이에 해당하는 편집기를 찾지 못했습니다."
+    },
+    "rev:openclaw:takeaway": {
+      "h": "a257cb997928",
+      "t": "**반복 작업을 직접 관리하고 싶다면 OpenClaw 정식 버전을 선택하세요.** 먼저 일상 작업 하나를 시험하고 요금을 확인한 뒤 다른 작업을 추가하세요. **노트북이 잠든 동안에도 작업을 계속해야 하고 켜 둘 다른 컴퓨터가 없다면 Manus를 사용하세요.** Manus 가이드에는 작업이 클라우드에서 실행되는 방법이 나와 있습니다."
+    },
+    "rev:openclaw:feedback": {
+      "h": "c82eea3608d0",
+      "t": "기능 표는 두 회사의 문서와 Agent-Native 버전 OpenClaw의 공개 설정을 바탕으로 작성했습니다. 청구서와 여행 관련 대화는 OpenClaw 예시입니다. Manus 이미지는 가이드와 블로그에서 가져왔습니다."
+    },
+    "rev:openclaw:activity": {
+      "h": "3f78e3363905",
+      "t": "**OpenClaw의 공개 코드에는 2026년 6월부터 11월까지 매달 7,000회 이상 변경 사항이 반영됐습니다.** 차트에는 원본 프로젝트의 자동 변경도 포함됩니다. 개발 등급은 날짜가 명시된 릴리스가 있었던 달을 기준으로 합니다."
+    },
+    "rev:openclaw:method[0][0]": {
+      "h": "468ae623f73c",
+      "t": "제공하는 버전에서는 일정 예약과 채팅 앱 기능이 모두 꺼져 있어 OpenClaw는 두 기능에서 절반 점수를 받습니다."
+    },
+    "rev:openclaw:method[1][0]": {
+      "h": "0aa2e3a8e15e",
+      "t": "9to5Mac은 2026년 3월 17일 Manus 데스크톱 앱 출시를 보도했습니다. Homebrew에서는 5월부터 11월까지 업데이트 기록을 확인했습니다. 나머지 네 달은 확인할 수 없어 개발 등급을 매기지 않았습니다."
+    },
+    "rev:openclaw:method[2][0]": {
+      "h": "650742775936",
+      "t": "Claude가 이 리뷰의 초안을 작성했고 GPT가 편집했으며, Gemini와 Muse가 사용자 의견을 정리하는 데 도움을 줬습니다. 이들의 개발사인 Anthropic, OpenAI, Google, Meta는 OpenClaw 및 Manus와 경쟁하는 어시스턴트를 제공합니다."
+    },
+    "rev:openclaw:compat.heading": {
+      "h": "43650bdaa11b",
+      "t": "Manus에서 작업물을 가져올 수 있나요?"
+    },
+    "rev:openclaw:compat.body": {
+      "h": "b03da252de09",
+      "t": "권한을 확인하고 타사 스킬을 켜기 전에 내용을 읽어 보세요. 나머지 작업을 옮기기 전에 반복 작업 하나를 시험해 보세요."
+    },
+    "rev:openclaw:compat.evidence": {
+      "h": "5c208aef75eb",
+      "t": "OpenClaw 스킬 사용 방법"
+    },
+    "rev:openclaw:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져갈 수 있는 항목"
+    },
+    "rev:openclaw:compat.table.takeaway": {
+      "h": "068a04b499d7",
+      "t": "Manus에서 만든 파일은 계속 사용할 수 있습니다. 같은 작업을 일정에 맞춰 실행하려면 OpenClaw 정식 버전이 필요하며, 작업을 다시 설정할 시간도 필요합니다."
+    },
+    "rev:openclaw:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:openclaw:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 내용"
+    },
+    "rev:openclaw:compat.table.row[0].c[0]": {
+      "h": "8addc0ccba60",
+      "t": "수동 다운로드"
+    },
+    "rev:openclaw:compat.table.row[0].c[1]": {
+      "h": "e04bc0017823",
+      "t": "Manus에서 파일을 다운로드해 OpenClaw 작업 폴더에 넣으세요. 완성된 보고서에는 그 보고서를 만든 작업이 포함되지 않습니다."
+    },
+    "rev:openclaw:compat.table.row[1].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "문서화되어 있으나 테스트하지 않음"
+    },
+    "rev:openclaw:compat.table.row[1].c[1]": {
+      "h": "5f3f1545804a",
+      "t": "두 회사 모두 같은 형식을 문서화했습니다. 두 제품 간 스킬 이동은 테스트하지 않았습니다. Manus 도구를 사용하는 스킬은 수정해야 할 수 있습니다."
+    },
+    "rev:openclaw:compat.table.row[2].c[0]": {
+      "h": "5a57ad10221b",
+      "t": "다시 설정해야 함"
+    },
+    "rev:openclaw:compat.table.row[2].c[1]": {
+      "h": "8de8d1964c77",
+      "t": "계정을 다시 연결하고 일정을 다시 설정하세요. Agent-Native 버전에서는 일정 예약과 채팅 앱 기능이 꺼져 있습니다."
+    },
+    "rev:openclaw:story:research.heading": {
+      "h": "6ff2876045f4",
+      "t": "OpenClaw가 대신 조사해 줄 수 있나요?"
+    },
+    "rev:openclaw:story:research.b[0].t[0]": {
+      "h": "a331f8102993",
+      "t": "**정보를 모을 수는 있지만, 결과를 보기 좋게 정리하는 데는 Manus가 더 적합합니다.** OpenClaw 문서의 한 예시에서는 두 도시를 방문하는 비용을 비교한 뒤 요금을 추적합니다. Manus 가이드에는 앱에서 슬라이드를 편집하는 방법이 나와 있지만, OpenClaw 가이드에서는 비슷한 편집기를 찾지 못했습니다."
+    },
+    "rev:openclaw:story:research.b[1].img[0].alt": {
+      "h": "90cd7585fb80",
+      "t": "빅토리아와 밴쿠버의 비용을 비교하는 표와 나중에 요금이 내렸다는 알림이 표시된 OpenClaw 대화"
+    },
+    "rev:openclaw:story:research.b[2].t[0]": {
+      "h": "d1fddd5b386f",
+      "t": "채팅 앱에서 요금 변동 알림을 받으려면 OpenClaw 정식 버전과 계속 켜져 있는 컴퓨터가 필요합니다."
+    },
+    "rev:openclaw:story:research.b[3].t[0]": {
+      "h": "813e21fa8f13",
+      "t": "품질은 연결하는 모델에 따라 달라집니다. 예약하기 전에 가격을 직접 확인하세요."
+    },
+    "rev:openclaw:story:research.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:openclaw:story:research.credit[1]": {
+      "h": "df54d2ca3089",
+      "t": "시장 조사를 위해 OpenClaw를 사용한 사람"
+    },
+    "rev:openclaw:story:research.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openclaw:story:research.credit[3]": {
+      "h": "4508749a11f9",
+      "t": "두 여행의 비용을 비교한 뒤 요금을 추적하는 OpenClaw 자체 예시"
+    },
+    "rev:openclaw:story:research.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:openclaw:story:schedules.heading": {
+      "h": "8d16e9eaf43b",
+      "t": "OpenClaw는 요청하지 않아도 매주 작업을 실행할 수 있나요?"
+    },
+    "rev:openclaw:story:schedules.b[0].t[0]": {
+      "h": "2d2f4721cb5f",
+      "t": "정식 버전은 반복 작업을 예약하고 결과를 채팅으로 보낼 수 있지만, **Agent-Native 버전에서는 일정 예약 기능이 꺼져 있습니다.** Manus 무료 플랜에는 일정 예약 두 개가 포함됩니다."
+    },
+    "rev:openclaw:story:schedules.b[1].img[0].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "일정 예약, 조건 충족 시 실행되는 작업, 고급 자동화 중에서 선택할 수 있는 Manus 자동화 화면"
+    },
+    "rev:openclaw:story:schedules.b[2].t[0]": {
+      "h": "2badb642bff2",
+      "t": "한 사용자는 매일 아침 은 시세를 확인하는 데 OpenClaw를 사용합니다."
+    },
+    "rev:openclaw:story:schedules.b[3].t[0]": {
+      "h": "bc3317f81b22",
+      "t": "OpenClaw는 예약 작업을 위해 컴퓨터를 켜 두는 것을 권장합니다."
+    },
+    "rev:openclaw:story:schedules.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:openclaw:story:schedules.credit[1]": {
+      "h": "12793a046705",
+      "t": "OpenClaw에서 매일 시세를 확인하는 사람"
+    },
+    "rev:openclaw:story:schedules.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openclaw:story:schedules.credit[3]": {
+      "h": "cd706bda4b53",
+      "t": "OpenClaw 일정 예약 사용 방법"
+    },
+    "rev:openclaw:story:schedules.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openclaw:story:schedules.credit[5]": {
+      "h": "af9acd4bba4a",
+      "t": "Manus에서 작업을 자동으로 시작하는 세 가지 방법"
+    },
+    "rev:openclaw:story:schedules.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:openclaw:story:permissions.heading": {
+      "h": "17aabdb88d41",
+      "t": "OpenClaw는 허락을 구하지 않고 어디까지 할 수 있나요?"
+    },
+    "rev:openclaw:story:permissions.b[0].t[0]": {
+      "h": "54337547e17a",
+      "t": "전체 권한을 사용하면 어시스턴트가 허락을 구하지 않고 파일을 변경하거나 명령어를 실행할 수 있습니다. **파일 도구를 읽기 전용으로 제한하고 수정은 허용하지 않으려면 “Read only”를 선택하세요.**"
+    },
+    "rev:openclaw:story:permissions.b[1].t[0]": {
+      "h": "f6d8630fb828",
+      "t": "**“Ask me”를 선택해도 일부 변경은 허용됩니다.** OpenClaw 가이드에 따르면 작업 폴더의 파일을 수정하고 이미 허용한 명령어를 실행할 수 있습니다. 예약 작업은 별도로 확인하세요. 한 사용자는 어시스턴트가 몇 분 만에 마케팅 예산을 가짜 팔로워 구매에 썼다고 전했습니다. 어떤 권한이 설정되어 있었는지는 확인할 수 없습니다."
+    },
+    "rev:openclaw:story:permissions.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:openclaw:story:permissions.credit[1]": {
+      "h": "b711128ff3bd",
+      "t": "OpenClaw 권한 설정"
+    },
+    "rev:openclaw:story:permissions.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openclaw:story:permissions.credit[3]": {
+      "h": "6ca98a2c1cb8",
+      "t": "속임수 지시에 관한 OpenClaw 안내"
+    },
+    "rev:openclaw:story:permissions.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openclaw:story:permissions.credit[5]": {
+      "h": "ee293b9ef79a",
+      "t": "한 사용자의 마케팅 예산 관련 경험"
+    },
+    "rev:openclaw:story:permissions.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:openclaw:story:skills.heading": {
+      "h": "1c3e36c16894",
+      "t": "OpenClaw에 새로운 내용을 가르칠 수 있나요?"
+    },
+    "rev:openclaw:story:skills.b[0].t[0]": {
+      "h": "f46c5ba45d68",
+      "t": "**텍스트 파일에 지침을 작성하는 데 익숙하다면 가능합니다.** OpenClaw와 Manus 모두 SKILL.md라는 파일 형식을 안내합니다. 간단한 지침부터 시작해 보세요. 어떤 단계에서 Manus에만 있는 도구를 호출한다면 해당 부분은 다시 작성해야 합니다."
+    },
+    "rev:openclaw:story:skills.b[1].img[0].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Manus Skills 페이지. Build with Manus, Upload a skill, Add from official, Import from GitHub 메뉴가 표시되어 있습니다."
+    },
+    "rev:openclaw:story:skills.b[2].t[0]": {
+      "h": "2958d85eec79",
+      "t": "Manus에서는 설명만으로도 스킬을 만들 수 있어, 이런 지침을 처음 작성한다면 더 쉽게 시작할 수 있습니다."
+    },
+    "rev:openclaw:story:skills.b[3].t[0]": {
+      "h": "4cbc5c30c92d",
+      "t": "누구나 스킬을 게시할 수 있습니다. OpenClaw는 다른 사람이 만든 스킬을 사용하기 전에 먼저 읽어 보라고 권합니다."
+    },
+    "rev:openclaw:story:skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:openclaw:story:skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "OpenClaw 스킬 작동 방식"
+    },
+    "rev:openclaw:story:skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openclaw:story:skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "설명으로 스킬을 만들거나 업로드할 수 있는 Manus"
+    },
+    "rev:openclaw:story:skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:openclaw:qa[0][0]": {
+      "h": "2dd7bcde5c4f",
+      "t": "OpenClaw는 안전한가요?"
+    },
+    "rev:openclaw:qa[0][1]": {
+      "h": "0db937a009f1",
+      "t": "별도의 컴퓨터나 사용자 계정을 사용하고, 필요한 파일만 접근할 수 있게 하세요. “Read only”는 해당 채팅에서 파일 수정과 명령어 실행을 막는다고 안내되어 있습니다. 예약 작업은 별도로 확인해야 합니다."
+    },
+    "rev:openclaw:qa[0][2]": {
+      "h": "6acd1f1ad09b",
+      "t": "OpenClaw 보안"
+    },
+    "rev:openclaw:qa[1][0]": {
+      "h": "55ed67ce237d",
+      "t": "OpenClaw는 유료인가요?"
+    },
+    "rev:openclaw:qa[1][1]": {
+      "h": "df1d1038b5a9",
+      "t": "앱은 무료입니다. 호스팅 모델은 사용량에 따라 요금이 부과될 수 있습니다. 한 사용자는 약 $10를 들여 설정한 뒤 간단한 작업에 주당 약 25¢를 썼다고 했습니다. 다른 사용자는 첫날 약 $500를 썼다고 전했습니다. 작업 하나를 먼저 실행하고, 예약을 설정하기 전에 요금을 확인하세요."
+    },
+    "rev:openclaw:qa[1][2]": {
+      "h": "1936ea27ee84",
+      "t": "주당 25¢를 썼다는 보고"
+    },
+    "rev:openclaw:qa[2][0]": {
+      "h": "b7fb55e70e74",
+      "t": "OpenClaw를 Windows에서 실행할 수 있나요?"
+    },
+    "rev:openclaw:qa[2][1]": {
+      "h": "3c44f32141e0",
+      "t": "네. Mac과 Linux에서도 실행할 수 있습니다."
+    },
+    "rev:openclaw:qa[2][2]": {
+      "h": "94c548706ca2",
+      "t": "OpenClaw 문서"
+    },
+    "rev:openclaw:qa[3][0]": {
+      "h": "d5fda842c11f",
+      "t": "컴퓨터가 잠자기 상태일 때도 OpenClaw가 작동하나요?"
+    },
+    "rev:openclaw:qa[3][1]": {
+      "h": "f563751a48da",
+      "t": "아니요. 계속 켜져 있는 컴퓨터나 대여한 서버에서 실행하세요."
+    },
+    "rev:openclaw:qa[3][2]": {
+      "h": "624a8a419ac1",
+      "t": "다른 컴퓨터에서 OpenClaw 실행하기"
+    },
+    "orig:manus:plans": {
+      "h": "7c7afcb99033",
+      "t": "Manus는 가장 가벼운 모델을 하루 300크레딧, 월 최대 1,500크레딧까지 무료로 제공합니다. Pro는 월 4,000크레딧에 $20부터 시작하며, 연간 결제 시 17% 할인됩니다. 2026년 12월 확인."
+    },
+    "orig:manus:guideLink": {
+      "h": "39ab42db4b3b",
+      "t": "Manus 대안 보기"
+    },
+    "orig:manus:slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "t": "왼쪽에는 완료된 파일 목록이, 오른쪽에는 정원에 있는 두 사람의 영상이 보이는 Manus"
+    },
+    "orig:manus:slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "t": "Manus 모델 메뉴에 네 가지 선택지가 있고, 연결할 수 있는 외부 모델 제공업체 목록이 옆에 보입니다."
+    },
+    "orig:manus:slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "일정, 트리거 작업, 고급 자동화 선택지가 표시된 Manus 자동화 화면"
+    },
+    "orig:manus:st:openclaw-skills.heading": {
+      "h": "2190ddad290e",
+      "t": "Manus 스킬의 지침을 재사용할 수 있나요?"
+    },
+    "orig:manus:st:openclaw-skills.body": {
+      "h": "61475e42c96b",
+      "t": "두 제작사 모두 SKILL.md 형식을 안내합니다. **일반 지침은 OpenClaw에서도 사용할 수 있습니다.** Manus에서만 제공하는 도구를 호출하는 부분은 다시 작성해야 하므로 확인하세요."
+    },
+    "orig:manus:st:openclaw-skills.img[0].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Manus Skills 페이지. Build with Manus, Upload a skill, Add from official, Import from GitHub 메뉴가 표시되어 있습니다."
+    },
+    "orig:manus:st:openclaw-skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "orig:manus:st:openclaw-skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "OpenClaw 스킬 작동 방식"
+    },
+    "orig:manus:st:openclaw-skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:manus:st:openclaw-skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "설명으로 스킬을 만들거나 업로드할 수 있는 Manus"
+    },
+    "orig:manus:st:openclaw-skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "hl:openclaw[0].text": {
+      "h": "925ec93ae9ad",
+      "t": "WhatsApp 그룹의 모든 사람에게 매일 일정을 올려 줬고, 여행을 예약하는 사람으로서 하기 싫었던 온갖 \"번거로운 일\"을 처리해 줬어요."
+    },
+    "hl:openclaw[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[1].text": {
+      "h": "2ea6dfc9f9f5",
+      "t": "주로 WhatsApp으로 쓰는 일상용 LLM이에요. 특정 업체에 종속되어 있던 기억이 버전 관리에 저장되니 직접 읽고 수정할 수 있어요."
+    },
+    "hl:openclaw[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[2].text": {
+      "h": "a91a7a94e5c6",
+      "t": "한 번은 맞춤형 시장 조사 작업에 OpenClaw를 사용했는데, 완벽하게 해냈어요."
+    },
+    "hl:openclaw[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[3].text": {
+      "h": "e619becf9268",
+      "t": "음, 아직 쓰고 싶긴 한데 openclaw + opus를 처음 써 본 날 비용이 약 $500 들었어요..."
+    },
+    "hl:openclaw[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:reviews/openclaw:Manus:Compatibility.s": {
+      "h": "81cd52d8fc8c",
+      "t": "이전 작업, 지침, 설정을 이 어시스턴트들 사이에서 얼마나 잘 옮길 수 있는지 테스트하지 않았습니다."
+    },
+    "gr:reviews/openclaw:Manus:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/openclaw:Manus:Development.s": {
+      "h": "76616b6aff40",
+      "t": "9to5Mac은 3월 데스크톱 출시를 보도했고, Homebrew에는 5월부터 11월까지 업데이트가 나와 있습니다. 나머지 네 달은 확인할 수 없었습니다."
+    },
+    "gr:reviews/openclaw:Manus:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:reviews/openclaw:Manus:Performance.s": {
+      "h": "0c259b1045f5",
+      "t": "Manus는 클라우드에서 실행되지만 OpenClaw는 사용자가 선택한 컴퓨터에서 사용자가 제공한 모델로 실행됩니다. 따라서 소요 시간을 측정하면 앱이 아니라 컴퓨터와 모델의 성능을 측정하게 됩니다."
+    },
+    "gr:reviews/openclaw:Manus:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:reviews/openclaw:OpenClaw:Compatibility.s": {
+      "h": "47af779912ed",
+      "t": "OpenClaw는 실행 중인 게이트웨이를 통해서만 다른 OpenClaw 설정에서 이전 세션을 가져오므로, 이번에는 레시피 관련 채팅을 옮길 수 있는지 테스트하지 못했습니다."
+    },
+    "gr:reviews/openclaw:OpenClaw:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/openclaw:OpenClaw:Performance.s": {
+      "h": "0c259b1045f5",
+      "t": "Manus는 클라우드에서 실행되고 OpenClaw는 사용자가 선택한 컴퓨터에서 사용자가 제공한 모델로 실행되므로, 측정 시간에는 앱이 아니라 컴퓨터와 모델의 성능이 반영됩니다."
+    },
+    "gr:reviews/openclaw:OpenClaw:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:reviews/openclaw:Hermes Agent:Performance.s": {
+      "h": "b99d0ea80cb5",
+      "t": "Manus와 Hermes Agent는 작업을 수행할 때마다 다른 단계를 거칠 수 있으며, 소요 시간도 사용하는 AI 모델에 따라 달라집니다."
+    },
+    "gr:reviews/openclaw:Hermes Agent:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    }
+  }
+}

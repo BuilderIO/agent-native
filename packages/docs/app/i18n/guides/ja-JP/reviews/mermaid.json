@@ -1,0 +1,592 @@
+{
+  "units": {
+    "rev:mermaid:title": {
+      "h": "b8fd47f7c98d",
+      "t": "Mermaid Live Editor レビュー：Lucidchart の代わりになる？"
+    },
+    "rev:mermaid:desc": {
+      "h": "8d5f4fb78cc0",
+      "t": "Mermaid Live Editor は、テキストをシーケンス図、フローチャート、データベース図に変換します。入力に合わせて図が自動で整列します。手動レイアウトが役立つ場面も紹介します。"
+    },
+    "rev:mermaid:edition": {
+      "h": "4f86757940ab",
+      "t": "2026年12月 · ブラウザー版 Mermaid Live Editor"
+    },
+    "rev:mermaid:v.intro": {
+      "h": "02cd7341b82c",
+      "t": "フライトが遅れたとき、乗務員の勤務時間を確認するのは誰で、乗客に知らせるのは誰でしょうか？メッセージを順番に入力すると、Mermaid Live Editor が図を配置します。手順を追加すると、スペースを作るために全体が動きます。その代わり、配置は調整できません。ボックスをドラッグできず、共有リンクもスナップショットです。"
+    },
+    "rev:mermaid:v.good[0]": {
+      "h": "a5b125dc2d1c",
+      "t": "**誰が何をいつ行うかを示すのに最適です。** メッセージを順番に並べれば、レイアウトは自動で整います。番号付きの手順、注釈、「どちらか一方」のボックスも、それぞれ短い行で書けます。"
+    },
+    "rev:mermaid:v.good[1]": {
+      "h": "b138e0806c16",
+      "t": "**まず動く図から始められます。** サイドバーからサンプルを読み込み、ラベルを自分の内容に置き換えます。入力すると図が変わります。"
+    },
+    "rev:mermaid:v.good[2]": {
+      "h": "7abb4ce83966",
+      "t": "**図をドキュメントと一緒に管理できます。** Mermaid のテキストを、説明対象の手順書と一緒に保存します。GitHub のドキュメントには、Markdown ファイルでの表示方法が紹介されています。"
+    },
+    "rev:mermaid:v.good[3]": {
+      "h": "9b0caa3808fb",
+      "t": "**図の作成と画像のダウンロードは無料です。** アカウントがなくても PNG または SVG で保存できます。Lucidchart の無料プランでは、3つの図を編集できます。"
+    },
+    "rev:mermaid:v.bad[0]": {
+      "h": "3a0a58daf530",
+      "t": "**ボックスをドラッグして移動することはできません。** 矢印が大きく迂回する場合は、チームごとにレーンを使ってみてください。より細かく調整するには、グリッドレイアウトに切り替え、ボックスの行と列を入力します。"
+    },
+    "rev:mermaid:v.bad[1]": {
+      "h": "5a68cd85fcd3",
+      "t": "**共有リンクはスナップショットです。** エディターの共有に関する説明によると、リンクには共有時点の図が保存されます。変更後は、新しいリンクを送ってください。"
+    },
+    "rev:mermaid:v.bad[2]": {
+      "h": "ad9815372c18",
+      "t": "**Lucidchart の元ファイルは残しておきましょう。** Mermaid Live Editor ではテキストを使います。Lucid は AI アシスタントで図を変換する方法を紹介していますが、移行後に何が保持されるかは確認できていません。"
+    },
+    "rev:mermaid:v.bad[3]": {
+      "h": "b7c08cd816a1",
+      "t": "**PDF には書き出せません。** 同僚が SVG を開けない場合は、PNG を送ってください。ある読者から、PowerPoint と Inkscape で SVG を使う際に問題があったとの報告がありました。"
+    },
+    "rev:mermaid:choice": {
+      "h": "da686cc49b2a",
+      "t": "テキストを図に変換する無料のオープンソースページ"
+    },
+    "rev:mermaid:reason": {
+      "h": "88eb14d7accc",
+      "t": "変更が続く図なら、**テキストを1行編集するだけで、図全体が自動で整列します。** テキストをドキュメントと一緒に保存すれば、次の担当者が更新できます。"
+    },
+    "rev:mermaid:win.alt": {
+      "h": "adae04593c3e",
+      "t": "左側に入力した行、右側に遅延したフライトについて誰が誰に伝えるかを示す図が表示された Mermaid Live Editor"
+    },
+    "rev:mermaid:slides[0].alt": {
+      "h": "c2afe396fe86",
+      "t": "架空のフェリー航路図を Mermaid で画像に書き出したもの。"
+    },
+    "rev:mermaid:slides[0].clip.alt": {
+      "h": "c2afe396fe86",
+      "t": "架空のフェリー航路図を Mermaid で画像に書き出したもの。"
+    },
+    "rev:mermaid:slides[1].alt": {
+      "h": "fbbab9831c96",
+      "t": "Mermaid Live Editor で作成した架空のサポートチケットのフローチャート。3行入力すると、下部に黄色の Ship fix ボックスと Post reply ボックスが追加され、Undo で最初の状態に戻ります。"
+    },
+    "rev:mermaid:slides[1].clip.alt": {
+      "h": "fbbab9831c96",
+      "t": "Mermaid Live Editor で作成した架空のサポートチケットのフローチャート。3行入力すると、下部に黄色の Ship fix ボックスと Post reply ボックスが追加され、Undo で最初の状態に戻ります。"
+    },
+    "rev:mermaid:slides[2].alt": {
+      "h": "004050f73a27",
+      "t": "Mermaid Live Editor のフライト遅延対応プラン。左側にテキスト、右側に運航、乗務員、乗客それぞれのレーンが表示されています。"
+    },
+    "rev:mermaid:slides[3].alt": {
+      "h": "4f2e203e3a1a",
+      "t": "Mermaid Live Editor で関連付けられたテーブルとして表示した空港、フライト、予約、チケット"
+    },
+    "rev:mermaid:slides[3].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "rev:mermaid:slides[4].alt": {
+      "h": "2148a93b1cd2",
+      "t": "図を画像またはテキストとして保存する Mermaid Live Editor のボタン"
+    },
+    "rev:mermaid:headline": {
+      "h": "6a1c0ec26184",
+      "t": "Lucidchart の後に使う Mermaid Live Editor の使い心地は？"
+    },
+    "rev:mermaid:body": {
+      "h": "a33922555541",
+      "t": "**Mermaid はテキストを編集すると図を描き直します。** 手順が変わったときにボックスを動かさずに済みますが、Lucidchart より配置を細かく調整できません。"
+    },
+    "rev:mermaid:result": {
+      "h": "80777c13115c",
+      "t": "Mermaid の図の途中に手順を追加すると、スペースを作るためにほかの要素が動きます。"
+    },
+    "rev:mermaid:snag": {
+      "h": "132538d5c24e",
+      "t": "入力ミスに注意してください。最後に描画された図が薄く表示されたまま残ることがあります。図を共有する前に、エディターが指摘した行を修正してください。"
+    },
+    "rev:mermaid:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:mermaid:tradeoff": {
+      "h": "426bc25892ba",
+      "t": "**ボックスの配置より手順の順序が重要なら、Mermaid Live Editor を選びましょう。** Lucidchart にはリアルタイム共同編集、手動レイアウト、PDF 書き出し機能があります。複数人で印刷用の図を準備する場合に便利です。"
+    },
+    "rev:mermaid:takeaway": {
+      "h": "d24132fd0b11",
+      "t": "**よく変わるシーケンス図、データベース図、小さなフローチャートには Mermaid Live Editor を使いましょう。** 次の担当者が更新できるよう、テキストをプロジェクトと一緒に保存してください。**図形を手動で配置したり、Visio ファイルをやり取りしたり、共同編集したりする必要がある場合は、Lucidchart を使い続けましょう。**"
+    },
+    "rev:mermaid:feedback": {
+      "h": "22a187f07bc5",
+      "t": "ブラウザーで Mermaid Live Editor 13.0.0 を使用しました。Lucidchart との比較は、Lucid のドキュメントとユーザーからの報告に基づいています。エディターの評価では、Mermaid 言語だけに関する投稿は除外しています。"
+    },
+    "rev:mermaid:method[0][0]": {
+      "h": "2e8df4e5a9db",
+      "t": "Lucid のリリースノートは複数のアプリを対象にしています。Lucidchart 自体がいつ変更されたのか判断できなかったため、Lucidchart の開発は評価していません。"
+    },
+    "rev:mermaid:method[1][0]": {
+      "h": "9580325eb8bc",
+      "t": "Lucidchart の図を Mermaid に移す方法についての説明は、Lucid 自身のページに基づいています。そのうち1つでは、"
+    },
+    "rev:mermaid:method[1][1]": {
+      "h": "8efe879f8ac4",
+      "t": "AI アシスタントを接続できるプラン"
+    },
+    "rev:mermaid:method[1][2]": {
+      "h": "4044a011a80a",
+      "t": "が紹介されています。もう1つは2026年11月の情報で、"
+    },
+    "rev:mermaid:method[1][3]": {
+      "h": "746ce0726c11",
+      "t": "Lucid では現在 Mermaid への書き出しに対応していない"
+    },
+    "rev:mermaid:method[1][4]": {
+      "h": "cdb4ee2aea69",
+      "t": "と説明しています。"
+    },
+    "rev:mermaid:compat.heading": {
+      "h": "a805911bc1ba",
+      "t": "Mermaid Live Editor と Lucidchart の間で図を移動できますか？"
+    },
+    "rev:mermaid:compat.body": {
+      "h": "c8909ba77d93",
+      "t": "**図だけでなく Mermaid のテキストも保存してください。** そうすれば、次の担当者が更新できます。PDF には書き出せません。同僚が SVG を開けない場合は、PNG を送ってください。"
+    },
+    "rev:mermaid:compat.evidence": {
+      "h": "0526692fcc5d",
+      "t": "Lucidchart での Mermaid テキストの扱い"
+    },
+    "rev:mermaid:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "用意するもの"
+    },
+    "rev:mermaid:compat.table.takeaway": {
+      "h": "e55a69728eb0",
+      "t": "Mermaid のテキストをプロジェクトと一緒に保存し、変更するたびに新しいリンクを送ってください。"
+    },
+    "rev:mermaid:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:mermaid:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "想定される動作"
+    },
+    "rev:mermaid:compat.table.row[0].c[0]": {
+      "h": "31eb0c2ec6ce",
+      "t": "ドキュメントに記載あり、ここでは未検証"
+    },
+    "rev:mermaid:compat.table.row[0].c[1]": {
+      "h": "ea9c1d37d93e",
+      "t": "Lucid によると、有料の Lucidchart ユーザーは、対応する Mermaid テキストを貼り付けてコードとして編集できます。「Disconnect from code」を選ぶと、図が移動可能な図形に変換されます。スイムレーンは Lucid の対応リストにありません。こちらではテストしていません。"
+    },
+    "rev:mermaid:compat.table.row[1].c[0]": {
+      "h": "4c3a2c0884d1",
+      "t": "Lucid MCP 経由、未検証"
+    },
+    "rev:mermaid:compat.table.row[1].c[1]": {
+      "h": "1bc77f36e275",
+      "t": "Lucidchart の書き出しメニューに Mermaid はありません。Lucid の MCP サーバーでは、既存の図を Mermaid コードとして書き出し、.mmd として保存できますが、この方法は使っていないため、何が保持されるかは確認できていません。最初の手順は動作します。公開されている .mmd のフローチャート10件をこのエディターで開いたところ、すべて描画されました。"
+    },
+    "rev:mermaid:compat.table.row[2].c[0]": {
+      "h": "c72ec2682ba5",
+      "t": "共有時点のスナップショット"
+    },
+    "rev:mermaid:compat.table.row[2].c[1]": {
+      "h": "fcdf012a4d2f",
+      "t": "エディターの共有に関する説明によると、リンクには共有時点の図が保存されます。"
+    },
+    "rev:mermaid:story:sequence.heading": {
+      "h": "437f166c930c",
+      "t": "Mermaid で誰が何をいつ行うかを示せますか？"
+    },
+    "rev:mermaid:story:sequence.b[0].t[0]": {
+      "h": "efbd5e8ec406",
+      "t": "**Mermaid は作業の引き継ぎを示すのが特に得意です。** シーケンス図では、テキストの順序がイベントの順序になります。後続の手順を手作業で動かさなくても、承認プロセスを修正できます。"
+    },
+    "rev:mermaid:story:sequence.b[1].img[0].alt": {
+      "h": "adae04593c3e",
+      "t": "左側に入力した行、右側に遅延したフライトについて誰が誰に伝えるかを示す図が表示された Mermaid Live Editor"
+    },
+    "rev:mermaid:story:sequence.b[2].t[0]": {
+      "h": "0f12679f6d8a",
+      "t": "**使いやすい点：** 番号付きの手順、注釈、「どちらか一方」のボックスは、それぞれ短いテキスト行で書けます。"
+    },
+    "rev:mermaid:story:flowchart.heading": {
+      "h": "5b96d4a313bc",
+      "t": "Mermaid できれいなフローチャートを作れますか？"
+    },
+    "rev:mermaid:story:flowchart.b[0].t[0]": {
+      "h": "20a2284d2d35",
+      "t": "**はい。特に、担当が切り替わる場面に向いています。** チームごとにレーンを分けると、判断のたびに誰が引き継ぐのかがわかります。ボックスを自分で配置したい場合は、Lucidchart のほうが細かく調整できます。"
+    },
+    "rev:mermaid:story:flowchart.b[1].img[0].alt": {
+      "h": "004050f73a27",
+      "t": "Mermaid Live Editor のフライト遅延対応プラン。左側にテキスト、右側に運航、乗務員、乗客それぞれのレーンが表示されています。"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[0]": {
+      "h": "8a27d98fa8b1",
+      "t": "**使いやすい点：** 手順を追加すると、Mermaid がスペースを作ります。"
+    },
+    "rev:mermaid:story:database.heading": {
+      "h": "c93773057184",
+      "t": "Mermaid でデータベース図を作れますか？"
+    },
+    "rev:mermaid:story:database.b[0].t[0]": {
+      "h": "2936515d7592",
+      "t": "**すでに把握しているデータベースの記録には Mermaid が便利です。** テーブル、キー、関連をテキストで記述します。データベース自体から図を作る必要がある場合は、Lucidchart のドキュメントに直接作成する方法が紹介されています。"
+    },
+    "rev:mermaid:story:database.b[1].img[0].alt": {
+      "h": "4f2e203e3a1a",
+      "t": "Mermaid Live Editorで、空港、フライト、予約、チケットをリンクでつないだテーブル"
+    },
+    "rev:mermaid:story:database.b[2].t[0]": {
+      "h": "6c7cfd564303",
+      "t": "**便利な点:** リンクに「出発地」などの説明を付けられるので、SQLを読めない人にも伝わりやすくなります。"
+    },
+    "rev:mermaid:story:database.b[3].t[0]": {
+      "h": "fe697393be6e",
+      "t": "**物足りない点:** Mermaidの図でテーブル同士のつながりは示せますが、テーブルを作成するSQLは自分で書く必要があります。"
+    },
+    "rev:mermaid:story:database.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典: "
+    },
+    "rev:mermaid:story:database.credit[1]": {
+      "h": "8e6ab5001cc5",
+      "t": "Lucidchartのデータベース図ガイド"
+    },
+    "rev:mermaid:story:database.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:mermaid:story:database.credit[3]": {
+      "h": "45dfabf36a9d",
+      "t": "Postgres Professionalの航空会社デモ"
+    },
+    "rev:mermaid:story:database.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:mermaid:story:picture.heading": {
+      "h": "509dd94eebe0",
+      "t": "Mermaidの図をきれいな画像として保存できますか？"
+    },
+    "rev:mermaid:story:picture.b[0].t[0]": {
+      "h": "a8e7fe516b9c",
+      "t": "**拡大して使う図にはSVGを、受け取る人のソフトでSVGを扱いにくい場合はPNGを使いましょう。** どちらの形式も、サインインせずに書き出せます。あとで図を修正できるよう、Mermaidのソースも保存しておきましょう。"
+    },
+    "rev:mermaid:story:picture.b[1].img[0].alt": {
+      "h": "c0f717ec026b",
+      "t": "PNG、SVG、テキストの保存ボタンがあるMermaid Live Editorと、遅延したフライト計画"
+    },
+    "rev:mermaid:story:picture.b[1].img[1].alt": {
+      "h": "e15cf502f06e",
+      "t": "運航、乗務員、乗客ごとにレーンを分けた、画像として保存した遅延フライト計画"
+    },
+    "rev:mermaid:story:picture.b[2].t[0]": {
+      "h": "5ba502edd3fa",
+      "t": "**便利な点:** SVGはどのサイズでも鮮明です。"
+    },
+    "rev:mermaid:story:picture.b[3].t[0]": {
+      "h": "5e060bc127d6",
+      "t": "**物足りない点:** SVGをブラウザでは開けても、PowerPointやInkscapeでは使えなかった人がいました。その場合はPNGを試してください。"
+    },
+    "rev:mermaid:story:picture.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典: "
+    },
+    "rev:mermaid:story:picture.credit[1]": {
+      "h": "c4078816ee7b",
+      "t": "SVGについてのレポート"
+    },
+    "rev:mermaid:story:picture.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:mermaid:qa[0][0]": {
+      "h": "ea5a48bcead0",
+      "t": "Mermaid Live Editorは無料ですか？"
+    },
+    "rev:mermaid:qa[0][1]": {
+      "h": "59c9829cfc8c",
+      "t": "**サインインせずに、無料で図を作成して画像として書き出せます。** AIによる修正にはアカウントが必要です。Mermaid AIは別のサービスです。料金ページには、無料で使える図が3つと、年払いで1人あたり月額$10のPlusプランが掲載されています。"
+    },
+    "rev:mermaid:qa[0][2]": {
+      "h": "39edf098e764",
+      "t": "Mermaid AIの料金"
+    },
+    "rev:mermaid:qa[1][0]": {
+      "h": "b81bce03b472",
+      "t": "コードを書く知識は必要ですか？"
+    },
+    "rev:mermaid:qa[1][1]": {
+      "h": "6110dd3fbffc",
+      "t": "**いいえ。** 簡単なフローチャートなら、手順を並べて矢印を入力するだけです。サンプルを使い、言葉を置き換えてみましょう。"
+    },
+    "rev:mermaid:qa[1][2]": {
+      "h": "10310228496f",
+      "t": "Mermaidのフローチャートの書き方"
+    },
+    "rev:mermaid:qa[2][0]": {
+      "h": "d4d11b7c0801",
+      "t": "2人で同じMermaidの図を編集できますか？"
+    },
+    "rev:mermaid:qa[2][1]": {
+      "h": "7d9f1d1242ac",
+      "t": "**Mermaid Live Editorではできません。** 共有リンクには、共有した時点の図のコピーが含まれます。変更するたびに新しいリンクを送りましょう。複数人で編集する場合は、全員がアクセスできる場所にテキストを保存してください。"
+    },
+    "rev:mermaid:qa[2][2]": {
+      "h": "9385cd4e08ea",
+      "t": "Mermaid Live Editorでの共有方法"
+    },
+    "rev:mermaid:qa[3][0]": {
+      "h": "dd7d3761f018",
+      "t": "図は非公開ですか？"
+    },
+    "rev:mermaid:qa[3][1]": {
+      "h": "7cd5e1f7d8fe",
+      "t": "**図はブラウザとページのアドレスに保存されます。** これはエディターの案内に記載されています。そのアドレスを知っている人なら誰でも図を読めます。一部の書き出しボタンやAIによる修正では、図がほかのサービスに送信されます。ボタンにカーソルを合わせると、その旨が表示されます。"
+    },
+    "rev:mermaid:qa[3][2]": {
+      "h": "1e2894035a6d",
+      "t": "Mermaid Live Editorのプライバシーに関する案内"
+    },
+    "rev:mermaid:qa[4][0]": {
+      "h": "cca01c989fd6",
+      "t": "Lucidchartの図をMermaidで開けますか？"
+    },
+    "rev:mermaid:qa[4][1]": {
+      "h": "fb2ff25a6830",
+      "t": "**直接書き出す方法はありません。** Lucidは、Lucidchartに接続したAIアシスタントを使う別の方法を案内しています。TeamプランとEnterpriseプランでは、管理者が接続を許可する必要があります。LucidのFedRAMPアカウントでは利用できません。アシスタントにMermaidのテキストを作ってもらい、エディターに貼り付けて、元の図とすべての分岐を照らし合わせてください。この方法は検証していません。"
+    },
+    "rev:mermaid:qa[4][2]": {
+      "h": "06e465de67d7",
+      "t": "図をMermaidのテキストに変換する方法についてのLucidの案内"
+    },
+    "rev:mermaid:qa[5][0]": {
+      "h": "72f4c82f006a",
+      "t": "Mermaid Live Editorを自分のサーバーで動かせますか？"
+    },
+    "rev:mermaid:qa[5][1]": {
+      "h": "12843942e523",
+      "t": "**はい。** コードはMITライセンスで公開されているため、会社で独自のコピーを運用できます。"
+    },
+    "rev:mermaid:qa[5][2]": {
+      "h": "0c99f435890d",
+      "t": "Mermaid Live Editorのコード"
+    },
+    "rev:mermaid:rep:fb[0].love": {
+      "h": "b61361f542fa",
+      "t": "**完成度の高い図を作れる。** あるユーザーは内蔵のAWSアイコンを評価しています。別のユーザーは、正式なプレゼンテーションにLucidchartを使っています。"
+    },
+    "rev:mermaid:rep:fb[0].miss": {
+      "h": "0668f8d36f54",
+      "t": "**同じことを、より安く。** あるユーザーは、無料アプリで同じ作業ができると言っています。"
+    },
+    "rev:mermaid:rep:fb[0].q[0].text": {
+      "h": "d6ec858557df",
+      "t": "以前Lucidchartを使っていて、とても便利でした。AWSのアイコンセットも内蔵されています。"
+    },
+    "rev:mermaid:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:mermaid:rep:fb[0].q[1].text": {
+      "h": "10f4b9ea5185",
+      "t": "Lucidchartは気に入っていますが、drawなら同じ機能を無料で使えます"
+    },
+    "rev:mermaid:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "rev:mermaid:rep:fb[0].q[2].text": {
+      "h": "41edf5eaa8b3",
+      "t": "リアルタイムの図解にはExcalidrawを使い、社外向け資料や、より正式なプレゼンテーションにはLucidChartを使っています。"
+    },
+    "rev:mermaid:rep:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "rev:mermaid:rep:fb[1].take": {
+      "h": "d208caee45d5",
+      "t": "**テキストを編集すると、図も更新されます。** 画像と一緒にテキストも保存しましょう。"
+    },
+    "rev:mermaid:note:flowcharts": {
+      "h": "f9eb38809264",
+      "t": "どちらのエディターでもフローチャートを作成できます。"
+    },
+    "rev:mermaid:note:swimlanes": {
+      "h": "d9f577e40d93",
+      "t": "Mermaid Live Editorでは、テキストからレーンが作られます。"
+    },
+    "rev:mermaid:note:sequence": {
+      "h": "e21b5abf4f74",
+      "t": "シーケンス図では、誰が誰に何を伝えるかを順番に示せます。"
+    },
+    "rev:mermaid:note:timelines": {
+      "h": "1c1490c398e7",
+      "t": "Lucidchartのタイムラインツールには有料プランが必要です。"
+    },
+    "rev:mermaid:note:place-shapes": {
+      "h": "8b280dc078f7",
+      "t": "Mermaidのグリッドレイアウトでは、テキストで行と列を指定してボックスを配置できます。"
+    },
+    "rev:mermaid:note:database": {
+      "h": "80296dd4eee1",
+      "t": "Mermaid Live Editorでは、テーブル、キー、リンクを入力または貼り付けます。"
+    },
+    "rev:mermaid:note:sql": {
+      "h": "d0fabd8a21a5",
+      "t": "Lucidchartのヘルプによると、SQLを書き出してもテーブル間のリンクは含まれません。Mermaid Live Editorでは、テキストから図を作成できます。"
+    },
+    "rev:mermaid:note:spreadsheet": {
+      "h": "12d24684f0eb",
+      "t": "Lucidchartではデータを一度取り込めます。最新の状態に保つにはEnterpriseプランが必要です。"
+    },
+    "rev:mermaid:note:icons": {
+      "h": "92c93f98c949",
+      "t": "Lucidchartのプレミアム図形セットには有料プランが必要です。Mermaid Live Editorでは、fa:planeのようにアイコン名を入力します。"
+    },
+    "rev:mermaid:note:templates": {
+      "h": "7053d0d124b3",
+      "t": "Lucidchartのプレミアムテンプレートには有料プランが必要です。Mermaid Live Editorにはサンプル図があります。"
+    },
+    "rev:mermaid:note:keep-many": {
+      "h": "7733f198a84c",
+      "t": "Lucidchartの無料プランでは、3つの図を編集できます。Mermaid Live Editorでは、ブラウザ内に履歴が保存されます。"
+    },
+    "rev:mermaid:note:together": {
+      "h": "3b55070ce110",
+      "t": "Mermaid Live Editorでは、リンクを開くとコピーが表示されます。"
+    },
+    "rev:mermaid:note:comments": {
+      "h": "a2f7a732ebf9",
+      "t": "Lucidchartはコメントに対応しています。Mermaid Live Editorは対応していません。"
+    },
+    "rev:mermaid:note:from-text": {
+      "h": "4ff3bcbf3a1e",
+      "t": "LucidchartでMermaidのテキストを図に変換するには、有料プランが必要です。"
+    },
+    "rev:mermaid:note:ai": {
+      "h": "73dbca9193d8",
+      "t": "現時点では、LucidchartはすべてのプランにAI機能を含んでいます。Mermaid Live Editorではアカウントの作成を求められます。"
+    },
+    "rev:mermaid:note:pdf": {
+      "h": "4e6cfc0458d5",
+      "t": "Mermaid Live EditorではPNGとSVGを保存できます。PDFの書き出しには対応していません。"
+    },
+    "rev:mermaid:note:history": {
+      "h": "549c67c69b2e",
+      "t": "Lucidchart の利用には Team プランが必要です。Mermaid Live Editor ではブラウザーに履歴が保存されます。"
+    },
+    "rev:mermaid:note:offline": {
+      "h": "0dfd9d188c4d",
+      "t": "接続が切れる前に Lucidchart で図を開き、タブを開いたままにしてください。Mermaid Live Editor をオフラインで使うには、ローカル版を実行します。"
+    },
+    "rev:mermaid:note:phone": {
+      "h": "6862405ec8aa",
+      "t": "Lucidchart の iPhone、iPad アプリの利用には Team プランが必要です。Mermaid Live Editor では、スマートフォンで図のテキストを編集できます。"
+    },
+    "rev:mermaid:note:confluence": {
+      "h": "8cdad37b6656",
+      "t": "Lucidchart の利用には Team プランが必要です。Mermaid の開発元は、アカウント登録が必要な Confluence 用アプリを別途提供しています。"
+    },
+    "rev:mermaid:note:open-source": {
+      "h": "2605746ac3d2",
+      "t": "Mermaid Live Editor は MIT ライセンスで提供されています。"
+    },
+    "orig:lucidchart:plans": {
+      "h": "6cb25b758301",
+      "t": "Lucidchart の無料プランでは、3 つの図を編集できます。"
+    },
+    "orig:lucidchart:guideLink": {
+      "h": "41918947e2aa",
+      "t": "Lucidchart の代替アプリを見る"
+    },
+    "orig:lucidchart:ch[0].fit": {
+      "h": "2323f7304df6",
+      "t": "Visio ファイルを日常的にやり取りするオフィス向け"
+    },
+    "orig:lucidchart:ch[1].fit": {
+      "h": "da34e12f32ef",
+      "t": "Mac で精密な図を描きたい方に"
+    },
+    "orig:lucidchart:perf.summary": {
+      "h": "2932cb5c9626",
+      "t": "3 つの作業すべてで Excalidraw のほうが速く動作しました。3,240 席のチャートでは、開く時間が約 31 ms、すべての席を移動する時間が約 49 ms 短くなりました。最も違いを感じやすいのは取り消し操作です。チャート 1 枚あたりの所要時間は、Excalidraw で約 0.17 秒、draw.io で 0.37 秒でした。1 回目のラウンドでは、Excalidraw の取り消し操作 2 回がそれぞれ約 0.4 秒かかりました。両方の結果を掲載しています。"
+    },
+    "orig:lucidchart:perf.scope": {
+      "h": "289b1890d2c8",
+      "t": "3 ラウンドで測定した座席チャート 8 枚の合計時間の中央値 · 2026 年 12 月 26 日"
+    },
+    "orig:lucidchart:perf.method": {
+      "h": "0614264b7f17",
+      "t": "2026 年 12 月 26 日に、draw.io 33.0.9 のウェブエディター完全版と Excalidraw 0.18.1 のオフライン版を、それぞれテストページ内のローカル環境で実行しました。テストには、CPU 10 コア、メモリ 16 GB、macOS 26.6.2 を搭載した 1 台の M4 Mac mini で、ヘッドレス Chrome 159.0.8154.113 を使用しました。どちらのエディターを先に実行するかは交互に入れ替えました。各項目の時間は、チャート 8 枚を含む 3 ラウンドの合計時間の中央値です。チャート 1 枚あたりの差が 100 ms 以内の場合は同等とみなしたため、draw.io が減点されたのは取り消し操作のみです。"
+    },
+    "orig:lucidchart:perf.limits": {
+      "h": "8ca6560a2e5a",
+      "t": "操作を開始してから、完成したチャートが表示され、ページが再び反応するまでの時間を測定しました。ドラッグ操作の時間を測る前に、席を選択しました。開く時間には、編集済みの draw.io チャートから移動する際に Chrome が表示する確認も含まれています。別途確認したところ、自動で確認を確定する処理は 1 回あたり約 11 ms で、評価には影響しませんでした。このテストに Lucidchart は含まれていません。結果は、ホスト型サービス、draw.io のデスクトップアプリ、テキストやコネクタを含む図には適用されません。"
+    },
+    "orig:lucidchart:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "測定方法とすべての実行結果"
+    },
+    "orig:lucidchart:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "チャートを開く"
+    },
+    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "席を移動"
+    },
+    "orig:lucidchart:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "移動を取り消す"
+    },
+    "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
+      "h": "3b19ec672af9",
+      "t": "Lucidchart 専用のテストアカウントがないため、まだテストしていません。"
+    },
+    "gr:reviews/mermaid:Lucidchart:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/mermaid:Lucidchart:Development.s": {
+      "h": "685125390abc",
+      "t": "リリースノートでは複数の Lucid アプリが扱われているため、Lucidchart が何月に更新されたかは確認できませんでした。"
+    },
+    "gr:reviews/mermaid:Lucidchart:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開情報なし"
+    },
+    "gr:reviews/mermaid:Lucidchart:Performance.s": {
+      "h": "9922ce507d89",
+      "t": "表を追加する方法には、テキストの編集と図形の描画があります。そのため、アプリごとに異なる作業を比較することになります。"
+    },
+    "gr:reviews/mermaid:Lucidchart:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
+      "h": "7d8d5f6f4b7c",
+      "t": "Mermaid Live Editor 自体のリリース日は、使用している図の記述言語とは分けて確認できませんでした。"
+    },
+    "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
+      "h": "987258b91c64",
+      "t": "日付が確認できるリリース情報なし"
+    },
+    "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
+      "h": "9922ce507d89",
+      "t": "表を追加する方法には、テキストの編集と図形の描画があります。そのため、アプリごとに異なる作業を比較することになります。"
+    },
+    "gr:reviews/mermaid:Mermaid Live Editor:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    }
+  }
+}

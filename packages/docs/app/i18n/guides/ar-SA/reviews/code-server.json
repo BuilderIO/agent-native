@@ -1,0 +1,900 @@
+{
+  "units": {
+    "rev:code-server:title": {
+      "h": "d182a327b2b6",
+      "t": "مراجعة VS Code (OSS) لعام 2027: هل يمكنه أن يحل محل Visual Studio Code؟"
+    },
+    "rev:code-server:desc": {
+      "h": "c11ccdb86d89",
+      "t": "يفتح VS Code (OSS) مشاريعك الحالية داخل Agent-Native، لكن كتالوج الإضافات فيه يفتقد بعضًا من أشهر أدوات Microsoft."
+    },
+    "rev:code-server:edition": {
+      "h": "20ba1dfddf55",
+      "t": "ديسمبر 2026 · VS Code (OSS) في Agent-Native · code-server 4.150.0"
+    },
+    "rev:code-server:v.intro": {
+      "h": "82988c48476a",
+      "t": "**يسهل نقل التعليمات البرمجية. وقد يكون استبدال أدواتك أصعب.** يفتح المحرران المجلدات ومستودعات Git نفسها. \n\nيتيح لك VS Code (OSS) تغيير التخطيط باستخدام التعديلات، لكنه يحصل على الإضافات من Open VSX بدلًا من Marketplace من Microsoft."
+    },
+    "rev:code-server:v.good[0]": {
+      "h": "826225407806",
+      "t": "**تشرح وثائق Coder كيفية نسخ الإعدادات والاختصارات من VS Code.** لم نتحقق من الإعدادات والاختصارات التي تعمل بعد النقل."
+    },
+    "rev:code-server:v.good[1]": {
+      "h": "b706811ad377",
+      "t": "**يمكنك استخدام إعداد واحد على أجهزة متعددة.** إذا استضفت code-server بنفسك، يمكنك الوصول إلى أدواتك من حاسوب محمول آخر أو جهاز iPad مزوّد بلوحة مفاتيح."
+    },
+    "rev:code-server:v.good[2]": {
+      "h": "6914a8eac1c2",
+      "t": "**يمكنك تعديل المحرر نفسه.** تنشر Coder الشيفرة المصدرية لـ code-server، لذا يمكنك تعديلها واستضافة نسختك الخاصة."
+    },
+    "rev:code-server:v.bad[0]": {
+      "h": "740932564edc",
+      "t": "**تحقق من إضافاتك أولًا.** أدرج Open VSX 36 من أكثر 50 إضافة لـ VS Code تثبيتًا مما بحثنا عنه. ولم نجد Pylance وLive Share وأدوات Microsoft لـ C# وC++."
+    },
+    "rev:code-server:v.bad[1]": {
+      "h": "3e4d3c961ae8",
+      "t": "**إذا استضفته بنفسك، فستكون مسؤولًا عن الخادم.** يمكن لأي شخص يتمكن من الدخول إليه تشغيل الأوامر على ذلك الحاسوب. أبقِ كلمة المرور مفعّلة، واستخدم SSH أو عنوان ويب مشفرًا للوصول إليه من خارج منزلك."
+    },
+    "rev:code-server:v.bad[2]": {
+      "h": "3bd8e8069379",
+      "t": "**قد تعيقك علامة تبويب المتصفح.** إذا استضفت code-server بنفسك، فقد يعترض المتصفح بعض الاختصارات. وعلى iPad، قد يوقف Safari المحرر مؤقتًا عند الانتقال إلى تطبيق آخر."
+    },
+    "rev:code-server:choice": {
+      "h": "ab3e9897c6f7",
+      "t": "محرر VS Code مفتوح المصدر يمكنك تخصيص تخطيطه بالكامل"
+    },
+    "rev:code-server:reason": {
+      "h": "fc597d52605c",
+      "t": "يبدو VS Code (OSS) ويعمل مثل المحرر الذي تعرفه، لأنه مبني على التعليمات البرمجية المفتوحة نفسها. يعمل إصدار Agent-Native على جهازك. \n\nإذا كنت تستضيف code-server بنفسك، يمكنك الوصول إلى الملفات نفسها والطرفية والإضافات من حاسوب محمول أو جهاز لوحي."
+    },
+    "rev:code-server:win.alt": {
+      "h": "41e26b92442c",
+      "t": "VS Code (OSS) مع دفتر ملاحظات مفتوح في المحرر"
+    },
+    "rev:code-server:slides[0].alt": {
+      "h": "101195dd15c5",
+      "t": "ملف TypeScript مفتوح في VS Code (OSS). عند البحث عن كلمة morning، تُبرز في السطرين 1 و4. يُكتب تعليق في الأسفل ثم يُحذف، ويعود الملف إلى حالته الأصلية."
+    },
+    "rev:code-server:slides[0].clip.alt": {
+      "h": "101195dd15c5",
+      "t": "ملف TypeScript مفتوح في VS Code (OSS). عند البحث عن كلمة morning، تُبرز في السطرين 1 و4. يُكتب تعليق في الأسفل ثم يُحذف، ويعود الملف إلى حالته الأصلية."
+    },
+    "rev:code-server:slides[1].alt": {
+      "h": "a1393e3ab1ca",
+      "t": "ملف TypeScript مفتوح في VS Code (OSS). بالانتقال إلى الدالة plan في السطر 6 وطيّها، يختفي محتوى الدالة في السطر 7. يؤدي إلغاء الطي إلى إظهار السطر 7 مجددًا، ثم يعود المؤشر إلى السطر 1."
+    },
+    "rev:code-server:slides[1].clip.alt": {
+      "h": "a1393e3ab1ca",
+      "t": "ملف TypeScript مفتوح في VS Code (OSS). بالانتقال إلى الدالة plan في السطر 6 وطيّها، يختفي محتوى الدالة في السطر 7. يؤدي إلغاء الطي إلى إظهار السطر 7 مجددًا، ثم يعود المؤشر إلى السطر 1."
+    },
+    "rev:code-server:headline": {
+      "h": "1e94fb57d93d",
+      "t": "كيف يبدو VS Code (OSS) مقارنةً بـ VS Code؟"
+    },
+    "rev:code-server:body": {
+      "h": "6015331c46d8",
+      "t": "**يشبه تجربة VS Code التي تعرفها، لأنه مبني على النواة مفتوحة المصدر نفسها.** تُفتح مشاريعك ومستودعات Git كما هي.\n\nالاختلاف هو مكان تشغيل المحرر. يشغّل إصدار Agent-Native ‏code-server على جهازك ويفتح مشروعك داخل Agent-Native، أو يمكنك استضافة code-server بنفسك والاتصال به من متصفح على جهاز آخر."
+    },
+    "rev:code-server:result": {
+      "h": "41304d05e349",
+      "t": "باستخدام خادمك الخاص، يمكنك التنقل بين حاسوب محمول وجهاز لوحي دون إعداد المشروع مرتين. استخدمه أحد المطورين على خادم منزلي لسنوات، وتمكن من تعديل التعليمات البرمجية من أي مكان."
+    },
+    "rev:code-server:snag": {
+      "h": "8ee5660c9be7",
+      "t": "يتطلب استخدامه على iPad بعض الصبر. أعادت إضافة المحرر إلى الشاشة الرئيسية اختصار Cmd+N لأحد المستخدمين، لكن الرجوع من Safari جعل لوحة المفاتيح لا تستجيب."
+    },
+    "rev:code-server:comparison": {
+      "h": "bb24a775688d",
+      "t": "الميزات: هل يمكن لـ VS Code (OSS) أن يحل محل VS Code؟"
+    },
+    "rev:code-server:tradeoff": {
+      "h": "41059ce24e43",
+      "t": "**ابدأ بالإضافات التي تستخدمها يوميًا.** إذا كنت تعمل داخل حاوية، فستحتاج إلى إعدادها بنفسك وتشغيل code-server داخلها.\n\nلم يظهر امتداد Dev Containers من Microsoft في Open VSX. وإذا كنت تريد التعديل من المتصفح من حين لآخر، فلدى Microsoft إصدار ويب أيضًا."
+    },
+    "rev:code-server:takeaway": {
+      "h": "6637d5c39cb8",
+      "t": "**جرّب VS Code (OSS) إذا كنت تريد تخصيص المحرر داخل Agent-Native.** تحقق أولًا من إضافاتك الخمس الأكثر استخدامًا في Open VSX. **احتفظ بـ VS Code إذا كنت تعتمد على Pylance أو أدوات Microsoft لـ C# أو C++.** وللاستخدام على مشروع واحد من حاسوب محمول وجهاز لوحي، يمكنك استضافة code-server بنفسك."
+    },
+    "rev:code-server:feedback": {
+      "h": "755ad6ec6b4a",
+      "t": "راجعنا وثائق المشروعين والتعليمات البرمجية العامة وقوائم Open VSX. لم نسجّل الدخول إلى أي خدمة ذكاء اصطناعي. \n\nيقيس التطوير الأشهر التي شهدت إصدارًا عامًا مؤرخًا، من ديسمبر 2025 إلى نوفمبر 2026."
+    },
+    "rev:code-server:perf": {
+      "h": "18995b96abce",
+      "t": "أنهى VS Code عملية Replace All أولًا في الملفات الكبيرة. وفّر Zed عدة ثوانٍ عند ترتيب أكثر من مليون سطر، وتصدر أيضًا في التعديلات المتزامنة. واستغرق VS Code (OSS) داخل Agent-Native أطول وقت في الاختبارات الثلاثة."
+    },
+    "rev:code-server:method[0][0]": {
+      "h": "a3742b73d0e5",
+      "t": "سحبنا درجتي الميزات والإجمالي لـ VS Code (OSS) لأننا لم نتمكن من التحقق من عدد كافٍ من الميزات في الإصدار الذي يثبّته Get. وقد تعمل الميزات التي وضعناها في خانة غير معروف."
+    },
+    "rev:code-server:method[1][0]": {
+      "h": "86cd4ebc3157",
+      "t": "أعد Claude مسودة هذه المراجعة، وحررها GPT، وساعد Gemini وMuse في فرز آراء المستخدمين. وتقدم شركاتهم، Anthropic وOpenAI وGoogle وMeta، أدوات برمجة تنافس GitHub Copilot."
+    },
+    "rev:code-server:compat.heading": {
+      "h": "94c51479f24e",
+      "t": "هل تعمل إعدادات VS Code لديك في VS Code (OSS)؟"
+    },
+    "rev:code-server:compat.body": {
+      "h": "e31b8051f06b",
+      "t": "**ابحث عن حزم .vsix إذا لم تجد إضافة.** إذا لم يعرض Open VSX إضافة تعتمد عليها، فتحقق مما إذا كان ناشرها يوفر تنزيل .vsix للمحررات الأخرى."
+    },
+    "rev:code-server:compat.evidence": {
+      "h": "8e4e08c32862",
+      "t": "إعادة استخدام إعدادات VS Code"
+    },
+    "rev:code-server:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي يمكنك نقله"
+    },
+    "rev:code-server:compat.table.takeaway": {
+      "h": "1e496e70300c",
+      "t": "تعمل ملفات مشروعك كما هي، لكن قد لا تتوفر بعض الإضافات."
+    },
+    "rev:code-server:compat.table.caption": {
+      "h": "97d6ebf2e1ad",
+      "t": "أحصينا الإضافات المدرجة في Open VSX. ولم نختبر ما إذا كانت تعمل في إصدار Agent-Native."
+    },
+    "rev:code-server:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:code-server:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "rev:code-server:compat.table.row[0].c[0]": {
+      "h": "6005f723ea55",
+      "t": "الملفات نفسها"
+    },
+    "rev:code-server:compat.table.row[0].c[1]": {
+      "h": "552cab5da6a2",
+      "t": "يفتح المحرران المجلدات المحلية ومستودعات Git نفسها دون تحويل ملفات المشروع."
+    },
+    "rev:code-server:compat.table.row[1].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "موضّحة في الوثائق، ولم تُختبر"
+    },
+    "rev:code-server:compat.table.row[1].c[1]": {
+      "h": "bc1a2dec2710",
+      "t": "يشرح دليل Coder كيفية نسخها من VS Code؛ وقد تعترض علامات تبويب المتصفح المستضافة ذاتيًا بعض الاختصارات."
+    },
+    "rev:code-server:compat.table.row[2].c[0]": {
+      "h": "afa18d17d255",
+      "t": "36 من أصل 50 مدرجة"
+    },
+    "rev:code-server:compat.table.row[2].c[1]": {
+      "h": "6bdb171cbc36",
+      "t": "أدرج Open VSX 36 من أكثر 50 إضافة لـ VS Code تثبيتًا مما تحققنا منه، بما فيها GitLens وPrettier وESLint. ولم نجد Pylance وLive Share وRemote SSH وDev Containers وإضافات Microsoft لـ C# وC++."
+    },
+    "rev:code-server:story:extensions.heading": {
+      "h": "81f552705129",
+      "t": "هل تعمل إضافات VS Code في VS Code (OSS)؟"
+    },
+    "rev:code-server:story:extensions.b[0].t[0]": {
+      "h": "d51d6dce4cda",
+      "t": "**هذا هو السبب الأرجح للبقاء على VS Code.** يحصل VS Code (OSS) على إضافاته من Open VSX، وهو كتالوج منفصل عن كتالوج Microsoft. وقد أدرج 36 من أكثر 50 إضافة لـ VS Code تثبيتًا مما تحققنا منه، بما فيها GitLens وPrettier وESLint."
+    },
+    "rev:code-server:story:extensions.b[1].t[0]": {
+      "h": "041d33fdda86",
+      "t": "لم نجد Pylance وأدوات Microsoft لـ C# وC++ وLive Share وRemote SSH. إذا كان عملك يعتمد على إحداها، فقد يحسم ذلك قرارك."
+    },
+    "rev:code-server:story:extensions.b[2].img[0].alt": {
+      "h": "bb689ad47a87",
+      "t": "الشريط الجانبي للإضافات في VS Code (OSS) يبحث عن python.vscode-pylance ويعرض No extensions found"
+    },
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "ظهور الإضافة في القائمة لا يضمن أنها تعمل في هذا المحرر، لذا جرّب الإضافات التي تستخدمها كل يوم قبل الانتقال."
+    },
+    "rev:code-server:story:extensions.b[4].t[0]": {
+      "h": "923093b7b233",
+      "t": "يمكنك تسليم العمل بين الوكلاء في لوحة Agents، وربط خوادم MCP بقواعد البيانات وأدوات تتبع التذاكر. يقرأ VS Code (OSS) إعدادات خوادم MCP بنفسه، ويصل إليها الوكلاء من خلال إضافة."
+    },
+    "rev:code-server:story:extensions.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "rev:code-server:story:extensions.credit[1]": {
+      "h": "0bbdf12a6a0a",
+      "t": "لماذا لا يمكنه استخدام كتالوج Microsoft"
+    },
+    "rev:code-server:story:extensions.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:code-server:story:extensions.credit[3]": {
+      "h": "6d61c7eb084b",
+      "t": "البحث في Open VSX"
+    },
+    "rev:code-server:story:extensions.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:code-server:story:extensions.credit[5]": {
+      "h": "e0ab21abdb06",
+      "t": "اختار VS Code بدلًا منه"
+    },
+    "rev:code-server:story:extensions.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:code-server:story:feel.heading": {
+      "h": "475a989d665d",
+      "t": "هل يمكنك الاحتفاظ باختصارات VS Code؟"
+    },
+    "rev:code-server:story:feel.b[0].t[0]": {
+      "h": "d23dd762393b",
+      "t": "تشرح Coder كيفية نسخ اختصاراتك، لكننا لم نتحقق من الاختصارات التي تعمل. **إذا استضفت المحرر بنفسك، فسيعترض متصفحك بعض الاختصارات**، مثل الاختصار الذي يغلق علامة تبويب."
+    },
+    "rev:code-server:story:feel.b[1].img[0].alt": {
+      "h": "d9f008db502a",
+      "t": "VS Code (OSS) مع قائمة Quick Open التي تعرض slots.ts وSlotPicker.tsx وslots.test.ts فوق ملف TypeScript"
+    },
+    "rev:code-server:story:feel.b[2].t[0]": {
+      "h": "75b26a1e3484",
+      "t": "يتيح تثبيت VS Code (OSS) كتطبيق من Chrome تجاوز هذه المشكلة. وفي المتصفحات الأخرى، قد تحتاج إلى اختيار اختصارات جديدة لبعض المهام."
+    },
+    "rev:code-server:story:feel.b[3].t[0]": {
+      "h": "d3fee2557d91",
+      "t": "قد لا يواجه الجميع هذه المشكلة. يقول أحد مستخدمي المحرر في المتصفح إن الاختصارات تعمل لديه على أكمل وجه."
+    },
+    "rev:code-server:story:feel.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "rev:code-server:story:feel.credit[1]": {
+      "h": "5ae4de05aa62",
+      "t": "إصلاح اختصارات لوحة المفاتيح"
+    },
+    "rev:code-server:story:feel.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:code-server:story:feel.credit[3]": {
+      "h": "42d5e90c18ff",
+      "t": "الاختصارات تعمل"
+    },
+    "rev:code-server:story:feel.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:code-server:story:feel.credit[5]": {
+      "h": "8e4e08c32862",
+      "t": "إعادة استخدام إعدادات VS Code"
+    },
+    "rev:code-server:story:feel.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:code-server:story:own-server.heading": {
+      "h": "e6386f53be8f",
+      "t": "هل يمكنك تشغيل VS Code (OSS) على خادمك الخاص؟"
+    },
+    "rev:code-server:story:own-server.b[0].t[0]": {
+      "h": "a9ad121337ee",
+      "t": "**يناسبك إذا كنت مرتاحًا بالفعل لإدارة خادم.** تبقى التعليمات البرمجية والطرفية على ذلك الحاسوب، أيًا كانت الشاشة التي تستخدمها. يوصي المطورون بالوصول إليه عبر SSH، أو من خلال عنوان ويب مشفّر إذا كنت ستستخدم iPad."
+    },
+    "rev:code-server:story:own-server.b[1].t[0]": {
+      "h": "37c22c55f198",
+      "t": "لإجراء تعديل سريع، يوفر لك إصدار الويب من VS Code من Microsoft عناء هذا الإعداد. أما لاستخدام الطرفية ومصحح الأخطاء هناك، فستحتاج إلى نفق يصل إلى حاسوب يشغّل VS Code."
+    },
+    "rev:code-server:story:own-server.b[2].t[0]": {
+      "h": "41424a50b00c",
+      "t": "للبدء، ثبّت code-server على حاسوب يعمل بنظام Windows أو Mac أو Linux، وافتح عنوانه في متصفح وأدخل كلمة المرور التي أنشأها لك. يشغّله كثيرون على خادم منزلي أو مستأجر، ويشغّله بعضهم داخل حاوية."
+    },
+    "rev:code-server:story:own-server.b[3].t[0]": {
+      "h": "1e40bb4c223d",
+      "t": "لم يُصمّم لمشاركة الاستخدام مع فريق. توجد كلمة مرور واحدة ولا توجد حسابات منفصلة، لذا يحتاج كل شخص إلى نسخة خاصة به."
+    },
+    "rev:code-server:story:own-server.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "rev:code-server:story:own-server.credit[1]": {
+      "h": "57a9c553b110",
+      "t": "إعداده بأمان"
+    },
+    "rev:code-server:story:own-server.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:code-server:story:own-server.credit[3]": {
+      "h": "fa6047f1ba74",
+      "t": "كلمات المرور ومشاركة الخادم"
+    },
+    "rev:code-server:story:own-server.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:code-server:story:own-server.credit[5]": {
+      "h": "fbccda060e95",
+      "t": "في المنزل"
+    },
+    "rev:code-server:story:own-server.credit[6]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:code-server:story:own-server.credit[7]": {
+      "h": "b071d710f4bf",
+      "t": "على خادم مستأجر"
+    },
+    "rev:code-server:story:own-server.credit[8]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:code-server:story:own-server.credit[9]": {
+      "h": "93d63c121b35",
+      "t": "في حاوية"
+    },
+    "rev:code-server:story:own-server.credit[10]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:code-server:story:tablet.heading": {
+      "h": "7d7c7ffe97d6",
+      "t": "هل يمكنك البرمجة على iPad باستخدام VS Code (OSS)؟"
+    },
+    "rev:code-server:story:tablet.b[0].t[0]": {
+      "h": "f546cb222b1e",
+      "t": "يمكنك ذلك، لكن احتفظ بحاسوب محمول للجلسات الطويلة. **قد يوقف Safari المحرر مؤقتًا عند الانتقال إلى تطبيق آخر**، وقد استسلم أحد المستخدمين بعد أشهر."
+    },
+    "rev:code-server:story:tablet.b[1].t[0]": {
+      "h": "0a288bf4a235",
+      "t": "ينجح الأمر مع بعض الأشخاص. برمج أحد المطورين على iPad بحجم 8 بوصات أثناء رحلة طويلة بالحافلة، واتصل بخادم مستأجر."
+    },
+    "rev:code-server:story:tablet.b[2].t[0]": {
+      "h": "80ccae181f40",
+      "t": "أحضر لوحة مفاتيح، وأضف code-server إلى الشاشة الرئيسية. يوفّر ذلك مساحة على الشاشة ويتيح استخدام مزيد من الاختصارات."
+    },
+    "rev:code-server:story:tablet.b[3].img[0].alt": {
+      "h": "b6601e3eb0e1",
+      "t": "code-server بعرض مناسب للكمبيوتر اللوحي، يعرض مستكشف الملفات على اليسار وملف Express lib/view.js مفتوحًا في المحرر"
+    },
+    "rev:code-server:story:tablet.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "rev:code-server:story:tablet.credit[1]": {
+      "h": "6ccfb129b811",
+      "t": "VS Code (OSS) على iPad"
+    },
+    "rev:code-server:story:tablet.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:code-server:story:tablet.credit[3]": {
+      "h": "abcd00b5f4f1",
+      "t": "رحلة الحافلة"
+    },
+    "rev:code-server:story:tablet.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:code-server:story:tablet.credit[5]": {
+      "h": "f1ef9365fee4",
+      "t": "استسلم عن استخدام iPad"
+    },
+    "rev:code-server:story:tablet.credit[6]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:code-server:story:tablet.credit[7]": {
+      "h": "08954c4fa39f",
+      "t": "الاختصارات على iPad"
+    },
+    "rev:code-server:story:tablet.credit[8]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:code-server:story:open-files.heading": {
+      "h": "2d90a17401aa",
+      "t": "هل يمكنك رؤية جميع الملفات المفتوحة في الوقت نفسه؟"
+    },
+    "rev:code-server:story:open-files.b[0].t[0]": {
+      "h": "924897297952",
+      "t": "**إضافة مفيدة إذا كنت تُبقي كثيرًا من الملفات مفتوحة.** سرعان ما يصبح صف علامات التبويب في الأعلى مزدحمًا ويصعب قراءته، لذا تعرض إضافة Vertical Tabs ملفاتك على الجانب بدلًا من ذلك، حيث تتوفر مساحة كافية لأسمائها كاملة.\n\nإذا كان لديك عدد قليل من الملفات المفتوحة، فعلامات التبويب العادية مناسبة."
+    },
+    "rev:code-server:story:open-files.b[1].t[0]": {
+      "h": "6bb8b21d9b44",
+      "t": "إذا قسّمت النافذة، فستُجمّع القائمة الملفات حسب الجانب، لتعرف موضع كل ملف. ويمكنك البحث فيها أيضًا."
+    },
+    "rev:code-server:story:open-files.b[2].img[0].alt": {
+      "h": "6a6b22c55235",
+      "t": "VS Code (OSS) مع إضافة Vertical Tabs تعرض ستة ملفات مفتوحة ضمن مجموعتين بجانب التعليمات البرمجية"
+    },
+    "rev:code-server:qa[0][0]": {
+      "h": "c45358a4da99",
+      "t": "هل VS Code (OSS) هو نفسه VS Code؟"
+    },
+    "rev:code-server:qa[0][1]": {
+      "h": "5ac00bc61aa4",
+      "t": "**يشتركان في الأساس نفسه مفتوح المصدر.** تضيف Microsoft إلى VS Code كتالوجها وملحقاتها وترخيصها. ويشغّل إصدار Agent-Native من VS Code (OSS) برنامج code-server من Coder داخل Agent-Native."
+    },
+    "rev:code-server:qa[0][2]": {
+      "h": "68a2614d0416",
+      "t": "الفرق بينهما"
+    },
+    "rev:code-server:qa[1][0]": {
+      "h": "94300d0a7cf5",
+      "t": "هل VS Code (OSS) مجاني؟"
+    },
+    "rev:code-server:qa[1][1]": {
+      "h": "07748a14a429",
+      "t": "**نعم،** وكذلك VS Code. يعمل إصدار Agent-Native على جهازك. \n\nإذا اخترت استضافة code-server على خادم مستأجر، فستدفع لشركة الاستضافة."
+    },
+    "rev:code-server:qa[1][2]": {
+      "h": "31408e4629bb",
+      "t": "الترخيص"
+    },
+    "rev:code-server:qa[2][0]": {
+      "h": "eb6b405fed64",
+      "t": "هل يمكن تشغيله على جهاز صغير أو قديم؟"
+    },
+    "rev:code-server:qa[2][1]": {
+      "h": "21a09f4194cd",
+      "t": "**يعتمد ذلك على المشروع.** يحتاج الجهاز الذي يشغّل code-server إلى ذاكرة كافية للمحرر وأدواتك. وإذا استضفته على جهاز أقوى، يمكنك الاتصال به من جهاز لوحي أو جهاز أقدم."
+    },
+    "rev:code-server:qa[2][2]": {
+      "h": "2ba4b43ad788",
+      "t": "متطلباته"
+    },
+    "rev:code-server:qa[3][0]": {
+      "h": "0b807ba00464",
+      "t": "هل يمكنني استخدام Claude Code أو Codex فيه؟"
+    },
+    "rev:code-server:qa[3][1]": {
+      "h": "603a0e10b6eb",
+      "t": "**يعرض Open VSX كلا الملحقين.** لم نتمكن من التحقق من عملهما في الإصدار الذي يثبّته Get. جرّب الملحق الذي تستخدمه قبل الاعتماد عليه."
+    },
+    "rev:code-server:qa[3][2]": {
+      "h": "394a1ac6f79e",
+      "t": "Claude Code على Open VSX"
+    },
+    "rev:code-server:qa[4][0]": {
+      "h": "02caa9f32819",
+      "t": "هل يمكنني استضافة code-server على Windows؟"
+    },
+    "rev:code-server:qa[4][1]": {
+      "h": "09ce3afc8f4c",
+      "t": "**نعم.** أضافت Coder تنزيلات Windows في سبتمبر 2026. ابحث عن تنزيل Windows في صفحة إصدارات GitHub الخاصة بـ Coder. \n\nيمكنك أيضًا الاتصال من Windows بمضيف يعمل بنظام macOS أو Linux."
+    },
+    "rev:code-server:qa[4][2]": {
+      "h": "effb102ab0db",
+      "t": "أول إصدار لنظام Windows"
+    },
+    "rev:code-server:qa[5][0]": {
+      "h": "de693ef6adaa",
+      "t": "هل يمكن تشغيل VS Code في متصفح أيضًا؟"
+    },
+    "rev:code-server:qa[5][1]": {
+      "h": "b09cb32c6e9c",
+      "t": "**نعم.** محرر Microsoft المجاني على الويب مناسب للتعديلات البسيطة. لاستخدام الطرفية ومصحح الأخطاء، يمكنك الاتصال بجهاز يشغّل VS Code عبر نفق."
+    },
+    "rev:code-server:qa[5][2]": {
+      "h": "091be4ed83ba",
+      "t": "VS Code على الويب"
+    },
+    "rev:code-server:rep:fb[0].love": {
+      "h": "967f507781cd",
+      "t": "يعجب الناس **بالبرمجة من جهاز لوحي أو متصفح**، مع تشغيل العمل الفعلي على جهاز آخر. ويستضيفه بعضهم بأنفسهم."
+    },
+    "rev:code-server:rep:fb[0].miss": {
+      "h": "6cf6a5636809",
+      "t": "**مجموعة ملحقات VS Code الكاملة.** ويذكر مستخدمو iPad أيضًا فقدان اختصارات لوحة المفاتيح أو انقطاع الاتصال عند الانتقال بين علامات التبويب."
+    },
+    "rev:code-server:rep:fb[0].q[0].text": {
+      "h": "8bcdfe04abc5",
+      "t": "أستخدمه كثيرًا على جهاز Boox اللوحي مع لوحة مفاتيح Bluetooth، ويعمل بشكل رائع."
+    },
+    "rev:code-server:rep:fb[0].q[0].source": {
+      "h": "65a1770de07e",
+      "t": "Hacker News، أغسطس 2023"
+    },
+    "rev:code-server:rep:fb[0].q[1].text": {
+      "h": "74e1e14ee97f",
+      "t": "إذا شغّلت الكمبيوتر في السحابة ولم تكن بحاجة إلى مهام تتطلب قوة رسومية كبيرة، فسيصبح استخدام جهاز لوحي ضعيف الإمكانات يوميًا أمرًا سهلًا جدًا."
+    },
+    "rev:code-server:rep:fb[0].q[1].source": {
+      "h": "a4d76d13e029",
+      "t": "Hacker News، أغسطس 2024"
+    },
+    "rev:code-server:rep:fb[0].q[2].text": {
+      "h": "30787c34c8c4",
+      "t": "يعلّق Safari على iOS علامات التبويب في الخلفية بشكل متكرر."
+    },
+    "rev:code-server:rep:fb[0].q[2].source": {
+      "h": "bf0c4d114e7a",
+      "t": "Hacker News، يونيو 2023"
+    },
+    "rev:code-server:rep:fb[1].love": {
+      "h": "7ce42f9606f4",
+      "t": "يعجب المستخدمين **مدى سرعة إضافة دعم لغة أخرى** وفتح مشروع على خادم عبر SSH."
+    },
+    "rev:code-server:rep:fb[1].miss": {
+      "h": "9fb4caf8a4f8",
+      "t": "**محرر يظل سريع الاستجابة.** ينتقل أحد المطورين أحيانًا إلى Sublime Text لبضعة أيام عندما يبطئ VS Code الكمبيوتر."
+    },
+    "rev:code-server:rep:fb[1].q[0].text": {
+      "h": "f47b8eaf31c9",
+      "t": "استخدام VSCode عبر SSH رائع بصراحة. أستخدمه مع خادمي طوال الوقت."
+    },
+    "rev:code-server:rep:fb[1].q[0].source": {
+      "h": "2c058b693e88",
+      "t": "Hacker News، ديسمبر 2025"
+    },
+    "rev:code-server:rep:fb[1].q[1].text": {
+      "h": "b1bbafe1efe6",
+      "t": "تمكنت فورًا من إعداد معظم اللغات بتثبيت إضافة"
+    },
+    "rev:code-server:rep:fb[1].q[1].source": {
+      "h": "9fcfda51ebac",
+      "t": "Hacker News، أبريل 2024"
+    },
+    "rev:code-server:rep:fb[1].q[2].text": {
+      "h": "2ec9f19fc437",
+      "t": "… أحيانًا يبطئ جهازي لدرجة تثير جنوني."
+    },
+    "rev:code-server:rep:fb[1].q[2].source": {
+      "h": "9fcfda51ebac",
+      "t": "Hacker News، أبريل 2024"
+    },
+    "rev:code-server:note:vscode-extensions": {
+      "h": "b34a0b72c039",
+      "t": "يستخدم VS Code (OSS) Open VSX. وجدنا 36 من أكثر 50 إضافة تثبيتًا لـ VS Code مدرجة هناك."
+    },
+    "rev:code-server:note:panels": {
+      "h": "44145d36deaf",
+      "t": "يمكن لإضافات VS Code إضافة لوحات، مثل متصفح قواعد بيانات أو معاينة مباشرة."
+    },
+    "rev:code-server:note:notebooks": {
+      "h": "36383416d55b",
+      "t": "يفتح VS Code دفاتر Jupyter بإضافة مجانية. يعرض Open VSX إضافة Jupyter، لكن لم نتمكن من التحقق من عملها في VS Code (OSS)."
+    },
+    "rev:code-server:note:merge": {
+      "h": "a0c84715eef5",
+      "t": "يمكن لـ VS Code عرض النسختين فوق النتيجة عندما يغيّر أشخاص الأسطر نفسها."
+    },
+    "rev:code-server:note:browser": {
+      "h": "295405f3bfed",
+      "t": "يمكنك استضافة code-server بنفسك لاستخدام VS Code (OSS) في المتصفح. وللوصول الكامل إلى VS Code في المتصفح، أعدّ نفقًا إلى كمبيوتر يظل قيد التشغيل."
+    },
+    "rev:code-server:note:multi-file": {
+      "h": "0802f762b7be",
+      "t": "في VS Code يمكنك تحرير عدة ملفات معدّلة معًا. لا يمكنك تحرير الملفات مباشرةً في نتائج البحث."
+    },
+    "rev:code-server:note:web-requests": {
+      "h": "888f20f52732",
+      "t": "يتوفر في VS Code إضافة httpYac مجانية. يعرضها Open VSX أيضًا، لكن لم نتمكن من التحقق من عملها في VS Code (OSS)."
+    },
+    "rev:code-server:note:collab": {
+      "h": "2c8e29d3e276",
+      "t": "لم نتمكن من التحقق من التعاون المباشر في VS Code. يدعم VS Code (OSS) إضافة CodeTogether (وفقًا للوثائق)، مع جلسات مجانية تصل مدتها إلى ساعة."
+    },
+    "rev:code-server:note:containers": {
+      "h": "be1e0cde1131",
+      "t": "يمكن لـ VS Code فتح مشروع داخل حاوية. لم تظهر إضافة Microsoft لهذا الغرض في Open VSX. \n\nمع VS Code (OSS)، أعدّ الحاوية أولًا وشغّل code-server داخلها."
+    },
+    "rev:code-server:note:tests": {
+      "h": "3e69cb329e10",
+      "t": "يعرض VS Code الاختبارات ونتائجها في شريط جانبي. لم نتمكن من التأكد من أن إصدار Agent-Native من VS Code (OSS) يستطيع تشغيل الاختبارات وتصحيح أخطائها."
+    },
+    "rev:code-server:note:shortcuts": {
+      "h": "ad692943856b",
+      "t": "يتيح لك كلا المحررين تغيير الاختصارات. إذا استضفت code-server بنفسك، فقد يحتفظ متصفحك ببعض الاختصارات لاستخدامه. \n\nثبّته كتطبيق ويب في Chrome لاستعادتها."
+    },
+    "rev:code-server:note:extensions": {
+      "h": "b55e6693b7e6",
+      "t": "يستخدم VS Code كتالوج Microsoft الأكبر. أما VS Code (OSS) فيستخدم Open VSX."
+    },
+    "rev:code-server:note:terminal": {
+      "h": "fcc12cf4080d",
+      "t": "يحتوي كلاهما على طرفية. في VS Code (OSS)، تُشغّل الأوامر على الكمبيوتر الذي يستضيف المحرر."
+    },
+    "rev:code-server:note:git": {
+      "h": "77ec6659c242",
+      "t": "يمكنك مراجعة التغييرات وإجراء تثبيت لها في أي من المحررين."
+    },
+    "rev:code-server:note:compare": {
+      "h": "1c53efdb8163",
+      "t": "في VS Code، اختر ملفين للاطلاع على الاختلافات بينهما."
+    },
+    "rev:code-server:note:refactoring": {
+      "h": "fabc50bfa280",
+      "t": "يمكن لـ VS Code إعادة تسمية رمز في المشروع كله أو تحويل كتلة من التعليمات البرمجية إلى دالة. وتعتمد الخيارات على اللغة."
+    },
+    "rev:code-server:note:debugging": {
+      "h": "686339a9643b",
+      "t": "يتيح لك VS Code تعيين نقاط توقف. يعرض Open VSX مصحح أخطاء Python، لكن لم نتمكن من التحقق من تصحيح الأخطاء في VS Code (OSS)."
+    },
+    "rev:code-server:note:ai": {
+      "h": "636e1dcdebf3",
+      "t": "يتضمن VS Code من Microsoft ميزة Copilot. لم نتمكن من التأكد مما إذا كان إصدار Agent-Native من VS Code (OSS) يتضمنها."
+    },
+    "rev:code-server:note:predictions": {
+      "h": "325340cbf945",
+      "t": "في VS Code من Microsoft، يقترح Copilot التعديل التالي."
+    },
+    "rev:code-server:note:review-ai": {
+      "h": "8eaa71d867c7",
+      "t": "في VS Code، يمكنك الاحتفاظ بتغيير واحد من وكيل والتراجع عن بقية التغييرات."
+    },
+    "rev:code-server:note:agents": {
+      "h": "c90266c2aba1",
+      "t": "يدعم VS Code كلًا من Claude Code وCodex. يعرض Open VSX الإضافتين، لكن لم نتمكن من التحقق منهما في VS Code (OSS)."
+    },
+    "rev:code-server:note:parallel": {
+      "h": "d0c164256ab2",
+      "t": "يمكن لـ VS Code تشغيل عدة وكلاء في الوقت نفسه."
+    },
+    "rev:code-server:note:models": {
+      "h": "f6c7eff4f93e",
+      "t": "يتيح لك VS Code تبديل النماذج. للحصول على اقتراحات في VS Code (OSS)، تدعم إضافة Twinny المجانية خدمات Mistral وDeepSeek وOpenRouter. \n\nقد يفرض مقدمو الخدمات رسومًا على الاستخدام."
+    },
+    "rev:code-server:note:local-models": {
+      "h": "061e29702cd6",
+      "t": "يمكن لكلا المحررين استخدام نموذج يعمل عبر أداة مثل Ollama. في VS Code (OSS)، تتصل إضافة Cline المجانية بالنموذج على الكمبيوتر الذي يستضيف المحرر."
+    },
+    "rev:code-server:note:ai-off": {
+      "h": "0ba846ba0a0c",
+      "t": "في VS Code، يخفي إعداد واحد أدوات الذكاء الاصطناعي المدمجة."
+    },
+    "rev:code-server:note:remote": {
+      "h": "eff71338a906",
+      "t": "يمكن لـ VS Code فتح مشروع عبر SSH. للعمل عن بُعد باستخدام VS Code (OSS)، استضف code-server على الكمبيوتر البعيد واتصل به عبر المتصفح."
+    },
+    "rev:code-server:note:ports": {
+      "h": "70fe2b8b1cc3",
+      "t": "يتيح لك كلا المحررين فتح موقع يعمل على كمبيوتر آخر."
+    },
+    "rev:code-server:note:vim": {
+      "h": "5d7b60edf706",
+      "t": "يتوفر في VS Code إضافة Vim مجانية. يعرض Open VSX إضافة Vim، لكن لم نتمكن من التحقق من عملها في VS Code (OSS)."
+    },
+    "orig:vs-code:plans": {
+      "h": "d45c80cb7e3c",
+      "t": "VS Code مجاني لأنظمة Windows وmacOS وLinux. خطط الذكاء الاصطناعي اختيارية. تم التحقق في ديسمبر 2026."
+    },
+    "orig:vs-code:guideLink": {
+      "h": "8803f0296a79",
+      "t": "مقارنة بدائل VS Code"
+    },
+    "orig:vs-code:win.alt": {
+      "h": "4636ba8401b4",
+      "t": "VS Code مع مشروع الجدولة على اليسار وround-robin.ts مفتوحًا على اليمين"
+    },
+    "orig:vs-code:slides[0].alt": {
+      "h": "d6b336ff9a6d",
+      "t": "مشروع الجدولة وround-robin.ts في VS Code"
+    },
+    "orig:vs-code:slides[1].alt": {
+      "h": "ee82e6b3f903",
+      "t": "VS Code مع مشروع مفتوح."
+    },
+    "orig:vs-code:slides[2].alt": {
+      "h": "25eaa6739bf3",
+      "t": "مراجعة التغييرات في VS Code."
+    },
+    "orig:vs-code:slides[3].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "تصحيح الأخطاء في VS Code."
+    },
+    "orig:vs-code:slides[4].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "الطرفية في VS Code."
+    },
+    "orig:vs-code:ch[0].fit": {
+      "h": "e6b79f77c32e",
+      "t": "لتطبيق سطح مكتب مبني على النواة المفتوحة نفسها"
+    },
+    "orig:vs-code:perf.summary": {
+      "h": "18995b96abce",
+      "t": "أنجز VS Code عملية Replace All أولًا في الملفات الكبيرة. وفّر Zed عدة ثوانٍ عند فرز أكثر من مليون سطر، وتصدر أيضًا في التعديلات المتزامنة. استغرق VS Code (OSS) داخل Agent-Native أطول وقت في المهام الثلاث كلها."
+    },
+    "orig:vs-code:perf.scope": {
+      "h": "6cb58f3d51d7",
+      "t": "ثلاث مهام، خمس جولات لكل منها على جهاز Mac mini مستأجر واحد."
+    },
+    "orig:vs-code:perf.method": {
+      "h": "ac99ccd099b8",
+      "t": "24 ديسمبر 2026 · شغّلنا VS Code (OSS) داخل Agent-Native، حيث يثبّته Store، وليس كتطبيق سطح مكتب مستقل. استخدمنا ملفات نصية تجريبية بحجم يقارب 47 و95 MB. لا تصف النتائج أداء الملفات الصغيرة في الاستخدام اليومي. لم نقس وقت بدء التطبيقات أو فتح الملفات أو الكتابة أو الإضافات أو المشاريع التي تضم ملفات كثيرة. أجرينا هذه الاختبارات على جهاز Mac مستأجر، وليس على جهاز نملكه: جهاز Mac mini مزوّد بشريحة M4 وذاكرة 16 GB ونظام macOS 26.6.2. استخدمنا VS Code 1.151.1 وZed 1.33.0 وVS Code (OSS)، وهو code-server 4.150.0 داخل Agent-Native 0.2.2050. كانت جميعها مسجّلة الخروج، بملفات تعريف جديدة ومن دون إضافات أخرى، مع إيقاف الذكاء الاصطناعي والتحديثات. خمس جولات، مع التناوب على من يبدأ أولًا. في كل مرة، يبدأ القياس مع أول ضغطة مفتاح وينتهي عند حفظ الملف النهائي على القرص. نفّذ برنامج نصي ضغطات المفاتيح. لم يلتقط الاختبار أي صور. بدلًا من ذلك، راجع قارئ مستقل تقرير التدريب، وفحص برنامج نصي كل ملف محفوظ بمقارنته بالملف المتوقع. يحل هذا الاختبار محل درجات VS Code وZed السابقة من 23 ديسمبر. اتخذنا هذا القرار قبل أن نحصل على أي نتائج زمنية من هذا الاختبار."
+    },
+    "orig:vs-code:perf.limits": {
+      "h": "628721c5629e",
+      "t": "يفتح VS Code (OSS) الملفات ويحفظها عبر خادم محلي صغير، بينما يعمل المحرران الآخران على الملف مباشرة. تشمل أوقاته ذلك العمل وعمل Agent-Native نفسه. يشغّل VS Code (OSS) الإصدار 4.150.0 من code-server، وهو ليس الإصدار نفسه الذي يستخدمه VS Code 1.151.1. كانت نوافذ التطبيقات بالحجم نفسه، لكن مساحة النص لم تكن كذلك. كانت أضيق بكثير داخل Agent-Native. لم نقس ما إذا كان ذلك يغيّر الوقت. رفعنا الحد المسموح به للملفات الكبيرة في نسختَي VS Code، واستخدمنا الاختصارات نفسها للمهام في المحررات الثلاثة. قبل مهام كل تطبيق، نقرنا مرة داخل النص. من دون هذه النقرة، لم يستعد VS Code (OSS) التحكم بلوحة المفاتيح بعد التبديل بين التطبيقات. أوقفنا الاختبار وأعدنا تشغيله خمس مرات قبل أول جولة محسوبة: انقطاع اتصال، وقراءة وقت البدء بفارق ثانية واحدة، واختصار حفظ لم يعمل حين كان مربع البحث مفتوحًا، وفحص لعداد المفاتيح كان صارمًا أكثر من اللازم، وقراءة تحميل عطّلت فحوصاتنا. كانت الأسباب الخمسة من إعدادنا، وأصلحناها قبل احتساب أي وقت. تسمح النتيجة بفارق 0.1 ثانية لكل مهمة فوق أفضل وقت، كي لا تُحتسب الفروق الضئيلة. حددنا ذلك قبل أول جولة محسوبة. لو سمحنا بدلًا من ذلك بفارق 0.1 ثانية لكل ضغطة مفتاح، لحصل VS Code على 50.0 (C)، وVS Code (OSS) على 19.2 (D)، وZed على 92.7 (A). وسيبقى الترتيب كما هو. لم تُحتسب الجولة إلا إذا استخدمت البرامج الأخرى 40% أو أقل من قدرة الحوسبة في Mac في كل مهمة، وإذا لم يتجاوز الفرق في هذه النسبة بين التطبيقات في المهمة نفسها 10 نقاط. كانت أعلى نسبة 1.5%. احتُسبت خمس جولات. بعد ثلاث جولات، كان أبطأ وقت لـ VS Code عند تغيير 10,000 نتيجة أعلى بنسبة 52% (0.6 ثانية) من أسرع وقت له. وبحسب قاعدتنا، تجاوز الفرق 15% يستدعي جولتين إضافيتين. أُلغيت جولة واحدة للتطبيقات الثلاثة كلها لأن macOS صحّح ساعته أثناء إحدى المهام. أعدناها من دون الاطلاع على أي وقت. في الجولة 4، طلب برنامج إدارة شركة التأجير من macOS إعدادات التحديث. لم يبحث macOS عن تحديثات أو ينزّلها خلال أي جولة محسوبة."
+    },
+    "orig:vs-code:perf.evidence": {
+      "h": "1bd4226a7b7c",
+      "t": "كيف نقيّم السرعة"
+    },
+    "orig:vs-code:perf.short[54d47d9b2667]": {
+      "h": "da4f722d21e0",
+      "t": "استبدال 390,000"
+    },
+    "orig:vs-code:perf.short[76036c8668a5]": {
+      "h": "4bdcf89c2ce9",
+      "t": "فرز 1,560,000 سطر"
+    },
+    "orig:vs-code:perf.short[f8d493ccfbbd]": {
+      "h": "bee0189d2a53",
+      "t": "تغيير 10,000 مرة دفعة واحدة"
+    },
+    "orig:vs-code:st:merge-conflicts.heading": {
+      "h": "94af3bc5522a",
+      "t": "ماذا يحدث عندما يغيّر شخصان السطر نفسه؟"
+    },
+    "orig:vs-code:st:merge-conflicts.body": {
+      "h": "ff09717c860e",
+      "t": "**يساعدك VS Code أكثر في حل التعارضات المعقدة.** يعرض النسختين جنبًا إلى جنب، والنتيجة أسفلهما، لتتمكن من أخذ جزء من كل نسخة. يحدد Zed موضع التعارض داخل الملف ويعرض ثلاثة أزرار: الاحتفاظ بإحدى النسختين أو بالأخرى أو بكليهما. وهذا أسرع عندما تكون إحدى النسختين هي الصحيحة بوضوح."
+    },
+    "orig:vs-code:st:merge-conflicts.img[0].alt": {
+      "h": "59aeeb5bc39a",
+      "t": "محرر الدمج في VS Code."
+    },
+    "orig:vs-code:st:merge-conflicts.img[1].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "تعارض دمج في Zed."
+    },
+    "orig:vs-code:st:git.heading": {
+      "h": "e0697363c901",
+      "t": "هل يمكنك مراجعة تغييراتك قبل تنفيذ الالتزام؟"
+    },
+    "orig:vs-code:st:git.body": {
+      "h": "45b04a8d5b80",
+      "t": "نعم، في كليهما. يظهر الفرق عندما تعدّل عدة ملفات. يستطيع VS Code أيضًا عرض عدة ملفات معدّلة معًا، لكن هنا يظهر ملف واحد مفتوح، بأسطره القديمة على اليسار والجديدة على اليمين. **يعرض Zed كل ملف معدّل على صفحة واحدة**، لتنتقل بالتمرير من README مباشرة إلى التعليمات البرمجية."
+    },
+    "orig:vs-code:st:git.img[0].alt": {
+      "h": "25eaa6739bf3",
+      "t": "مراجعة التغييرات في VS Code."
+    },
+    "orig:vs-code:st:git.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "مراجعة التغييرات في Zed."
+    },
+    "orig:vs-code:st:debugging.heading": {
+      "h": "03bf5dc8e81c",
+      "t": "هل يمكنك إيقاف التعليمات البرمجية مؤقتًا وإلقاء نظرة حولك؟"
+    },
+    "orig:vs-code:st:debugging.body": {
+      "h": "07a0a74277d0",
+      "t": "نعم. أوقفنا البرنامج النصي نفسه عند السطر نفسه في المحررين. **يُبقي Zed مصحح الأخطاء في لوحة واحدة أسفل التعليمات البرمجية.** يقسمه VS Code، فيعرض مكدس الاستدعاءات ونقاط التوقف على اليسار ووحدة التحكم في الأسفل."
+    },
+    "orig:vs-code:st:debugging.img[0].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "تصحيح الأخطاء في VS Code."
+    },
+    "orig:vs-code:st:debugging.img[1].alt": {
+      "h": "6fc8a8e8a25e",
+      "t": "تصحيح الأخطاء في Zed."
+    },
+    "orig:vs-code:st:terminal.heading": {
+      "h": "a4347af58198",
+      "t": "هل يمكنك تشغيل الأوامر من دون مغادرة المحرر؟"
+    },
+    "orig:vs-code:st:terminal.body": {
+      "h": "89a632eaf973",
+      "t": "نعم. يفتح كلاهما طرفية أسفل التعليمات البرمجية. شغّل كلاهما برنامجًا نصيًا صغيرًا، وتظهر النتيجة أسفل الملف الذي تعدّله مباشرة."
+    },
+    "orig:vs-code:st:terminal.img[0].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "الطرفية في VS Code."
+    },
+    "orig:vs-code:st:terminal.img[1].alt": {
+      "h": "afc464271c87",
+      "t": "الطرفية في Zed."
+    },
+    "orig:vs-code:st:finding-files.heading": {
+      "h": "2f543d5bb0ba",
+      "t": "هل يمكنك العثور على ملف باستخدام بضعة أحرف من اسمه؟"
+    },
+    "orig:vs-code:st:finding-files.body": {
+      "h": "d7d98fb301ae",
+      "t": "اكتب بضعة أحرف من اسمه في أي منهما. **يبحث Zed في نطاق أوسع.** عند البحث عن “slot”، عرض VS Code خمسة ملفات. وكانت قائمة Zed أطول وتضمنت نتائج أقل تطابقًا مثل time.ts. ظهر الملف المطلوب، slots.ts، أولًا في VS Code وثانيًا في Zed، أسفل الملف المفتوح لدينا بالفعل."
+    },
+    "orig:vs-code:st:finding-files.img[0].alt": {
+      "h": "ac7950a437db",
+      "t": "العثور على ملف في VS Code."
+    },
+    "orig:vs-code:st:finding-files.img[1].alt": {
+      "h": "ad0e9fa4baf5",
+      "t": "العثور على ملف في Zed."
+    },
+    "orig:vs-code:st:side-by-side-files.heading": {
+      "h": "8b867c62cd70",
+      "t": "هل يمكنك إبقاء ملفين مفتوحين جنبًا إلى جنب؟"
+    },
+    "orig:vs-code:st:side-by-side-files.body": {
+      "h": "9a7cdf1bb6f4",
+      "t": "نعم. قسّم النافذة، وسيكون لكل جانب علامات تبويب خاصة به، لتتمكن من قراءة القواعد في جانب وتعديل التعليمات البرمجية التي تستخدمها في الجانب الآخر."
+    },
+    "orig:vs-code:st:side-by-side-files.img[0].alt": {
+      "h": "2e98c7f3eaa7",
+      "t": "تقسيم الأجزاء في VS Code."
+    },
+    "orig:vs-code:st:side-by-side-files.img[1].alt": {
+      "h": "7472926a12a1",
+      "t": "تقسيم الأجزاء في Zed."
+    },
+    "hl:code-server[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "إذا شغّلت الكمبيوتر في السحابة ولم تكن بحاجة إلى مهام تتطلب قوة رسومية كبيرة، فسيصبح استخدام جهاز لوحي ضعيف الإمكانات يوميًا أمرًا سهلًا جدًا."
+    },
+    "hl:code-server[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "hl:code-server[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "أستخدمه كثيرًا على جهاز Boox اللوحي مع لوحة مفاتيح bluetooth، ويعمل بشكل رائع."
+    },
+    "hl:code-server[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "hl:code-server[2].text": {
+      "h": "5358fe361f64",
+      "t": "… إنها تقريبًا التجربة نفسها تمامًا، أينما كان المكان الذي أتصل منه."
+    },
+    "hl:code-server[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:code-server[3].text": {
+      "h": "e8821cd1cc16",
+      "t": "واجهت مشكلات كثيرة مع code-server وvscodium وما شابههما عند استخدام الإضافات الاحتكارية، للأسف، وجهاز التطوير الفعلي لدي في السحابة، لذا أعتمد على إضافة Remote Dev."
+    },
+    "hl:code-server[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "hl:code-server[4].text": {
+      "h": "ad1c001b96d5",
+      "t": "لذلك عندما تنتقل من المحرر إلى صفحة ويب، غالبًا ما يعلّق المحرر، ما يجبره على التحديث عند الرجوع إليه، فتفقد اتصال SSH أو مصحح الأخطاء أو أي شيء آخر قيد التشغيل."
+    },
+    "hl:code-server[4].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "hl:code-server[5].text": {
+      "h": "04214d8b0bad",
+      "t": "استخدام code-server في Safari على iPad يعني أن Cmd+N وما شابهها لن تعمل، كما ستفقد مساحة عرض ثمينة جدًا بسبب واجهة Safari."
+    },
+    "hl:code-server[5].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News، 2021"
+    },
+    "gr:reviews/code-server:VS Code (OSS):Features.s": {
+      "h": "585f6e7e2cf3",
+      "t": "لم نتمكن من التأكد مما إذا كان الإصدار الذي يثبّته Get يتضمن Copilot أو يدعم دفاتر الملاحظات وتصحيح الأخطاء والاختبارات."
+    },
+    "gr:reviews/code-server:VS Code (OSS):Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "تعذّر الاختبار حتى الآن"
+    },
+    "gr:reviews/code-server:VS Code (OSS):Overall.s": {
+      "h": "60e1b15656e9",
+      "t": "لم نتمكن من تقييم ميزاته، ولا نحسب تقييمًا إجماليًا بالاعتماد على التطوير وحده."
+    },
+    "gr:reviews/code-server:VS Code (OSS):Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "تعذّر الاختبار حتى الآن"
+    },
+    "gr:reviews/code-server:Visual Studio Code:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "يعمل هذان المحرران مباشرةً على ملفات المصدر. لم نقيّم مدى جودة نقل المشاريع والإعدادات. ويُحتسب دعم الإضافات ضمن الميزات."
+    },
+    "gr:reviews/code-server:Visual Studio Code:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيَّم"
+    },
+    "gr:reviews/code-server:Cursor:Performance.s": {
+      "h": "99703a5e9b19",
+      "t": "أصبح Cursor الآن Grok Build، الذي يطلب منك تسجيل الدخول قبل استخدامه، لذا لم نتمكن من قياس وقته."
+    },
+    "gr:reviews/code-server:Cursor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    }
+  }
+}

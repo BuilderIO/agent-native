@@ -1,0 +1,460 @@
+{
+  "units": {
+    "rev:cadcraft:title": {
+      "h": "43315a520856",
+      "t": "CADCraft 리뷰: AutoCAD와 비교한 무료 2D 제도 앱"
+    },
+    "rev:cadcraft:desc": {
+      "h": "9a7c81006fd5",
+      "t": "CADCraft의 무료 웹 앱은 AutoCAD로 다시 가져갈 필요가 없는 DXF 도면에 적합합니다. 고객이 편집 가능한 도면을 돌려받아야 하거나 3D 모델 또는 연결된 시트 세트가 필요하다면 AutoCAD를 계속 사용하세요."
+    },
+    "rev:cadcraft:edition": {
+      "h": "987ffdd017c9",
+      "t": "테스트: 2026년 12월 · CADCraft 0.21.0 웹 버전 및 0.22.1 문서 · 프리알파"
+    },
+    "rev:cadcraft:v.intro": {
+      "h": "70dec9972b60",
+      "t": "CADCraft는 AutoCAD 사용자에게 익숙하게 느껴질 프리알파 오픈 소스 2D 제도 앱입니다. **Agent-Native는 웹 버전을 설치합니다. 이 버전은 DXF 제도는 지원하지만 DWG, 자동 저장, 연결된 도면은 지원하지 않습니다.**"
+    },
+    "rev:cadcraft:v.good[0]": {
+      "h": "34abcabb2637",
+      "t": "**패널에 해칭할 때 구멍이 가려지지 않게 하세요.** 웹 버전에서는 DXF를 다시 연 뒤에도 해칭을 조정할 수 있었습니다. 구멍은 그대로 보였고, 패턴은 A4 PDF 한 페이지에 검은색으로 인쇄됐습니다."
+    },
+    "rev:cadcraft:v.good[1]": {
+      "h": "af23637cba05",
+      "t": "**벽을 정확히 맞춰 그릴 수 있습니다.** CADCraft 문서에는 끝점, 중간점, 선 교차점 스냅이 설명되어 있습니다."
+    },
+    "rev:cadcraft:v.good[2]": {
+      "h": "0016fe9f142b",
+      "t": "**축척에 맞춰 도면을 배치할 수 있습니다.** CADCraft 문서에는 모델을 실제 크기로 유지하면서 시트 뷰를 사용하는 방법이 나와 있습니다."
+    },
+    "rev:cadcraft:v.bad[0]": {
+      "h": "ae705b2bf66a",
+      "t": "**웹 버전에서는 DWG 파일을 열거나 연결된 도면을 첨부할 수 없습니다.** DWG 파일은 열리지 않았고, DXF를 연결하려고 하자 별도 탭에서 열렸습니다. CADCraft에 따르면 데스크톱 앱은 DWG를 읽고 도면을 연결할 수 있지만, DWG로 저장하면 객체가 누락될 수 있습니다."
+    },
+    "rev:cadcraft:v.bad[1]": {
+      "h": "8494efcb5da8",
+      "t": "**탭을 닫기 전에 저장하세요.** 웹 버전에는 자동 저장 기능이 없어 탭을 닫으면 저장하지 않은 변경 내용이 사라질 수 있습니다."
+    },
+    "rev:cadcraft:v.bad[2]": {
+      "h": "290ee227ba56",
+      "t": "**AutoCAD를 사용하는 사무실에 도면을 보내는 것은 위험할 수 있습니다.** 테스트한 공개 도면 20개 중 통과한 것은 없었습니다. 다만 14개는 두 앱에서 도면 자체가 올바르게 보였습니다. Visual LISP 지원에도 빠진 부분이 있고 CADCraft는 AutoCAD의 바이너리 플롯 스타일을 가져올 수 없습니다."
+    },
+    "rev:cadcraft:choice": {
+      "h": "8221b1f957b3",
+      "t": "2D 제도용 무료 오픈 소스 AutoCAD 대안"
+    },
+    "rev:cadcraft:reason": {
+      "h": "0be064168815",
+      "t": "AutoCAD로 다시 가져갈 필요가 없는 2D 도면이라면 CADCraft 웹 앱을 사용할 수 있습니다. 단, DXF 파일을 받을 수 있어야 합니다. **고객이 편집 가능한 도면을 돌려받아야 한다면 AutoCAD를 계속 사용하세요.**"
+    },
+    "rev:cadcraft:win.alt": {
+      "h": "0f927c5b575b",
+      "t": "CADCraft에서 왼쪽 원을 선택한 샘플 플레이트. 속성에 반지름 49, 지름 98이 표시되어 있습니다"
+    },
+    "rev:cadcraft:slides[0].alt": {
+      "h": "76be905536fe",
+      "t": "CADCraft에서 만든 스튜디오 평면도의 출입구를 지나 치수가 표시된 유리창까지 확대했다가 다시 돌아옵니다."
+    },
+    "rev:cadcraft:slides[0].clip.alt": {
+      "h": "76be905536fe",
+      "t": "CADCraft에서 만든 스튜디오 평면도의 출입구를 지나 치수가 표시된 유리창까지 확대했다가 다시 돌아옵니다."
+    },
+    "rev:cadcraft:slides[1].alt": {
+      "h": "f17806278a58",
+      "t": "CADCraft 격자에 원 세 개가 있고 Tool Sets, Layers, Properties가 열려 있습니다. File 메뉴를 열고 Save As…를 강조 표시한 뒤 메뉴를 닫습니다. 도면은 여전히 저장되지 않은 상태로 표시됩니다."
+    },
+    "rev:cadcraft:slides[1].clip.alt": {
+      "h": "f17806278a58",
+      "t": "CADCraft 격자에 원 세 개가 있고 Tool Sets, Layers, Properties가 열려 있습니다. File 메뉴를 열고 Save As…를 강조 표시한 뒤 메뉴를 닫습니다. 도면은 여전히 저장되지 않은 상태로 표시됩니다."
+    },
+    "rev:cadcraft:headline": {
+      "h": "a8dde1d9c0c4",
+      "t": "어떤 DXF 버전을 요청해야 하나요?"
+    },
+    "rev:cadcraft:body": {
+      "h": "2f0b0c574c9b",
+      "t": "**그리기 전에 제작 업체와 DXF 버전을 정하세요.** CADCraft 문서에는 저장 옵션으로 DXF 2000부터 2018까지 나와 있습니다. 제작 업체가 R12를 요구한다면 다른 방식으로 파일을 전달해야 합니다."
+    },
+    "rev:cadcraft:result": {
+      "h": "31c45006ef74",
+      "t": "도면을 다시 보낼 예정이라면 시트별 PDF도 요청하세요. 축척과 메모 위치를 확인할 때 참고할 수 있습니다."
+    },
+    "rev:cadcraft:snag": {
+      "h": "76a591b2e907",
+      "t": "**여러 곳을 가리키는 주석을 확인하세요.** CADCraft 문서에 따르면 같은 주석으로 향하는 화살표를 따로 그리면 하나로 합쳐질 수 있습니다."
+    },
+    "rev:cadcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:cadcraft:tradeoff": {
+      "h": "13801ab32b2c",
+      "t": "**시트 하나와 시트 세트는 서로 다른 작업입니다.** CADCraft는 개별 시트의 축척 뷰를 지원하지만, 여러 도면의 시트를 정리하는 AutoCAD의 Sheet Set Manager와 연결된 파일을 모으는 eTransmit은 지원하지 않습니다. DWG, 연결된 테이블, 연결된 도면 점수에는 CADCraft 데스크톱 앱도 포함됩니다. 웹 버전에서는 연결된 도면을 첨부할 수 없습니다."
+    },
+    "rev:cadcraft:takeaway": {
+      "h": "9ab7658eb8fb",
+      "t": "**AutoCAD로 다시 가져갈 필요가 없는 개인용 2D 도면이라면 CADCraft를 고려해 보세요.** 다른 사람의 도면으로 시작한다면 DXF 파일을 요청하세요. 자주 저장하고 백업도 보관하세요.\n\n**고객용 DWG, 3D 모델링 또는 여러 도면으로 구성된 시트 세트에는 AutoCAD를 계속 사용하세요.** 자주 사용하는 작업 흐름에 Visual LISP가 필요하다면 AutoCAD를 유지하세요."
+    },
+    "rev:cadcraft:feedback": {
+      "h": "a5c522b03a31",
+      "t": "CADCraft 웹 0.21.0에서 Joshua Vasquez의 Jubilee 후면 패널(CC BY 4.0)에 해칭을 넣고, 흑백 PDF로 인쇄한 뒤 DXF를 다시 열어 해칭을 수정했습니다. DWG와 DXF를 참조 도면으로 첨부하는 작업도 시도했습니다. 다른 기능 정보는 CADCraft 문서와 공개 코드에서 확인했습니다. DWG, 해칭, 플롯 스타일, 3D 모델링, 시트 레이아웃, DXF에 대해서는 Agent-Native 버전인 0.21.0의 자료를 살펴봤습니다. 데스크톱 앱의 DWG, CSV 연결, 연결된 도면 기능을 포함해 0.22.1 문서와 코드도 확인했습니다. AutoCAD는 Autodesk 문서를 참고했습니다.\n\n호환성은 CADCraft 웹 0.21.0과 공개 도면 20개로 확인했습니다. 도면이 CADCraft와 AutoCAD에서 모두 올바르게 보여야 했고, 시트 탭과 단위도 같아야 했습니다. 다른 변경 없이 편집 내용이 유지된 사본만 통과로 계산했습니다. 빈 레이어나 사용하지 않는 선 종류처럼 앱이 추가하거나 삭제하는 항목도 변경으로 계산했습니다. CADCraft는 사본 17개에 빈 레이어를 추가했습니다. 다른 도면 하나에서는 드릴 주석 아래 선 두 개가 짧게 잘렸습니다. DWG 두 개는 열 수 없었고, 20개 중 통과한 도면은 없었습니다. CADCraft가 저장한 사본 중 하나는 AutoCAD에서 열리지 않았습니다. 14개는 두 앱에서 도면 자체가 올바르게 보였습니다. 20개 도면은 기계 부품, 패널, 건물 구성 요소를 보여 주는 공개 파일이며, 7개 회사와 오픈 하드웨어 프로젝트가 공개했습니다. 대부분 단일 부품을 보여 주며, 8개는 도형이 20개 미만입니다. 전체 시공 도면 세트를 앱이 어떻게 처리하는지는 보여 주지 않습니다. AutoCAD는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 점수는 만점으로 계산했습니다.\n\n각 기능은 동일한 비중으로 계산하며, 부분 지원에는 절반 점수를 줍니다. 마지막 업데이트: 2026년 12월."
+    },
+    "rev:cadcraft:perf": {
+      "h": "ed32492c5f41",
+      "t": "복잡한 도면에 선과 도형 300,000개가 있을 때, 측정한 네 가지 작업 모두 CADCraft가 AutoCAD보다 빨랐습니다. 가장 차이가 크게 느껴질 작업은 도면 전체 이동입니다. CADCraft는 약 2초, AutoCAD는 약 11초가 걸렸습니다. 축소와 PDF 생성은 AutoCAD가 각각 약 1초 더 걸렸고, 파일을 여는 데는 두 앱 모두 약 1초가 걸렸습니다."
+    },
+    "rev:cadcraft:compat.heading": {
+      "h": "7a8bf9aa90ee",
+      "t": "동료가 AutoCAD에서 작업을 이어갈 수 있나요?"
+    },
+    "rev:cadcraft:compat.body": {
+      "h": "96a71ce65411",
+      "t": "**데스크톱에서도 레이아웃을 확인하세요.** 한 사용자는 CADCraft 데스크톱 앱에서 저장한 DWG가 AutoCAD에서 열리긴 했지만 레이아웃을 한 번만 전환할 수 있었다고 전했습니다."
+    },
+    "rev:cadcraft:compat.evidence": {
+      "h": "a64636727e44",
+      "t": "AutoCAD에서 레이아웃 전환에 관한 보고서 읽기"
+    },
+    "rev:cadcraft:compat.table.rowLabel": {
+      "h": "166cdf6620cd",
+      "t": "AutoCAD 왕복 테스트 (DXF 18개, DWG 2개)"
+    },
+    "rev:cadcraft:compat.table.takeaway": {
+      "h": "dca5324ea2ab",
+      "t": "원본 DWG를 보관하고, DXF 샘플과 편집 한 건, 모든 레이아웃 탭을 AutoCAD에서 동료에게 확인해 달라고 요청한 뒤 사용하세요."
+    },
+    "rev:cadcraft:compat.table.caption": {
+      "h": "b2ab9ddd2c53",
+      "t": "파일 왕복 테스트는 공개 도면 20개(DXF 18개, DWG 2개)를 CADCraft 웹 0.21.0에서 사용했습니다. 데스크톱 관련 내용은 0.22.1 문서를 참고했습니다."
+    },
+    "rev:cadcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:cadcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 점"
+    },
+    "rev:cadcraft:compat.table.row[0].c[0]": {
+      "h": "0da0cf103706",
+      "t": "웹 버전에서 2개 중 0개"
+    },
+    "rev:cadcraft:compat.table.row[0].c[1]": {
+      "h": "8fc17ff6944a",
+      "t": "CADCraft 웹 0.21.0은 DWG를 열지 못하고 DXF를 사용하라는 안내를 표시했습니다. CADCraft에 따르면 데스크톱 앱은 DWG를 읽을 수 있지만 저장할 때 객체가 누락될 수 있습니다."
+    },
+    "rev:cadcraft:compat.table.row[1].c[0]": {
+      "h": "a64bbacd8c75",
+      "t": "20개 중 0개 통과"
+    },
+    "rev:cadcraft:compat.table.row[1].c[1]": {
+      "h": "e2e8eb69117a",
+      "t": "CADCraft 웹 0.21.0은 DXF 18개를 모두 열었고 DWG 두 개는 열지 못했습니다. 도면 14개는 두 앱에서 올바르게 보였습니다. 그래도 사본 17개에는 빈 레이어가 추가됐습니다. 도면 하나에서는 드릴 주석 아래 선 두 개가 짧게 잘렸습니다. 저장된 사본 하나는 AutoCAD에서 열리지 않았습니다."
+    },
+    "rev:cadcraft:compat.table.row[2].c[0]": {
+      "h": "ecaf4b6fcb42",
+      "t": "DXF 2000~2018"
+    },
+    "rev:cadcraft:compat.table.row[2].c[1]": {
+      "h": "6415bcf5fb64",
+      "t": "CADCraft 문서에 따르면 R12로 저장할 수 없습니다. 또한 여러 화살표를 하나의 주석에 연결하는 선을 따로 그리면 합쳐질 수 있다고 안내합니다."
+    },
+    "rev:cadcraft:compat.table.row[3].c[0]": {
+      "h": "9382d6a72f8f",
+      "t": "웹 버전에서 지원되지 않음"
+    },
+    "rev:cadcraft:compat.table.row[3].c[1]": {
+      "h": "8c471aa1d5d4",
+      "t": "웹 테스트에서 DXF를 연결하려고 하자 참조 없이 별도 탭이 열렸습니다. CADCraft 문서에는 데스크톱에서 연결할 수 있다고 나와 있지만, 파일을 닫으면 연결 해제한 항목을 기억하지 못합니다."
+    },
+    "rev:cadcraft:story:check-a-hole.heading": {
+      "h": "d7e05fc179b1",
+      "t": "도면을 제작 업체에 보내기 전에 치수를 확인할 수 있나요?"
+    },
+    "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
+      "h": "7dcfb8a1259e",
+      "t": "**네. 도면에 치수 레이블이 없어도 CADCraft에서 구멍 크기를 확인할 수 있습니다.** 웹 버전(0.21.0)에서 이 플레이트의 왼쪽 구멍 지름을 속성에서 바로 확인할 수 있었습니다."
+    },
+    "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
+      "h": "58b62d826de8",
+      "t": "구멍의 너비는 도면 단위로 98입니다. 지름 98 mm인 부품을 주문하기 전에 도면 단위가 밀리미터인지 확인하세요."
+    },
+    "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
+      "h": "7b3962586c36",
+      "t": "CADCraft에서 두 개의 통풍구가 있는 플레이트의 왼쪽 원을 선택한 모습. Properties에 Diameter 98.0000, Radius 49가 표시되어 있습니다"
+    },
+    "rev:cadcraft:story:floor-plan.heading": {
+      "h": "576e30476020",
+      "t": "CADCraft는 평면도 작업에 적합한가요?"
+    },
+    "rev:cadcraft:story:floor-plan.b[0].t[0]": {
+      "h": "76a261234c66",
+      "t": "**DXF나 PDF로 전달할 수 있는 단독 평면도라면 적합합니다.** AutoCAD 사용자는 명령어를 입력하는 방식으로 계속 제도할 수 있습니다. 가구와 치수를 별도 레이어에 배치하면 한 작업자에게는 깔끔한 외곽선을, 다른 작업자에게는 가구가 표시된 평면도를 인쇄할 수 있습니다."
+    },
+    "rev:cadcraft:story:floor-plan.b[1].img[0].alt": {
+      "h": "f97237dbb74e",
+      "t": "치수와 레이어 목록이 함께 표시된 CADCraft의 작은 스튜디오 평면도"
+    },
+    "rev:cadcraft:story:floor-plan.b[2].t[0]": {
+      "h": "8b5048fc9493",
+      "t": "건축가가 연결된 배경 도면으로 사용할 별도 도면을 보내면 웹 버전에서는 첨부할 수 없습니다. 배경이 포함된 단일 DXF를 요청하세요."
+    },
+    "rev:cadcraft:qa[0][0]": {
+      "h": "323c019a25fd",
+      "t": "CADCraft는 작업 내용을 자동으로 저장하나요?"
+    },
+    "rev:cadcraft:qa[0][1]": {
+      "h": "49a11d66711c",
+      "t": "**웹 버전에는 자동 저장 기능이 없습니다.** 작업 중 DXF를 저장하고 탭을 닫기 전에 파일이 컴퓨터에 있는지 확인하세요. 자동 DXF 저장 기능은 데스크톱 앱에만 나와 있습니다."
+    },
+    "rev:cadcraft:qa[0][2]": {
+      "h": "656818c11195",
+      "t": "CADCraft에서 알려진 제한 사항"
+    },
+    "rev:cadcraft:qa[1][0]": {
+      "h": "33ac95677105",
+      "t": "CADCraft는 Linux에서 실행되나요?"
+    },
+    "rev:cadcraft:qa[1][1]": {
+      "h": "4802e42050a4",
+      "t": "**네.** Linux 데스크톱 빌드를 사용할 수 있습니다. 브라우저에서 작업한다면 받은 DWG의 DXF 사본을 요청하세요."
+    },
+    "rev:cadcraft:qa[1][2]": {
+      "h": "723b7163f2c8",
+      "t": "CADCraft 데스크톱 다운로드"
+    },
+    "rev:cadcraft:qa[2][0]": {
+      "h": "f6789610a6bb",
+      "t": "AutoCAD 글꼴을 CADCraft에서 사용할 수 있나요?"
+    },
+    "rev:cadcraft:qa[2][1]": {
+      "h": "f86845fbec54",
+      "t": "**누락된 글꼴이 있는지 확인하세요.** CADCraft에 따르면 데스크톱 앱은 도면 옆에 저장된 SHX 글꼴을 불러올 수 있습니다. 인쇄하기 전에 레이블을 참고용 PDF와 비교하세요."
+    },
+    "rev:cadcraft:qa[2][2]": {
+      "h": "f38a4769ca25",
+      "t": "CADCraft의 글꼴 지원"
+    },
+    "rev:cadcraft:qa[3][0]": {
+      "h": "d0b2a541d7a4",
+      "t": "CADCraft에서 프리알파는 어떤 의미인가요?"
+    },
+    "rev:cadcraft:qa[3][1]": {
+      "h": "da8483a0d0d6",
+      "t": "**제작자도 아직 실무에 쓸 준비가 되지 않았다고 봅니다.** 먼저 해결해야 할 문제를 공개 목록으로 관리하고 있습니다. DWG를 안전하게 열고 저장하는 것도 목록에 있습니다."
+    },
+    "rev:cadcraft:qa[3][2]": {
+      "h": "17bbb49ca38b",
+      "t": "CADCraft가 아직 해결해야 할 문제"
+    },
+    "rev:cadcraft:qa[4][0]": {
+      "h": "a310cfb3203c",
+      "t": "CADCraft에 없는 도구를 추가할 수 있나요?"
+    },
+    "rev:cadcraft:qa[4][1]": {
+      "h": "cbf1ef2b0822",
+      "t": "**모드는 앱에 도구를 추가합니다.** Group circles는 구멍을 크기와 레이어별로 정렬합니다. Total paths는 선의 길이를 합산해 추정치를 냅니다."
+    },
+    "rev:cadcraft:qa[4][2]": {
+      "h": "545a1701f224",
+      "t": "모드란"
+    },
+    "rev:cadcraft:rep:fb[0].love": {
+      "h": "7deb7eecac5b",
+      "t": "한 사용자는 그림을 그릴 때 **명령어를 입력하는 방식**을 좋아합니다."
+    },
+    "rev:cadcraft:rep:fb[0].miss": {
+      "h": "d7755201afb4",
+      "t": "한 초보 사용자는 튜토리얼을 이틀 동안 봤는데도 **여전히 막막했습니다**."
+    },
+    "rev:cadcraft:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "저는 개인적으로 AutoCAD의 키보드와 명령줄 연동이 정말 좋습니다. 효율적이고 손으로 조작하는 듯한 작업 흐름을 만들어 줍니다"
+    },
+    "rev:cadcraft:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:cadcraft:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "AutoCAD의 기본을 배워 보려고 했지만, 튜토리얼을 2일 동안 봐도 여전히 막막했어요."
+    },
+    "rev:cadcraft:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:cadcraft:rep:fb[1].love": {
+      "h": "21d06e843ac7",
+      "t": "한 CADCraft 사용자는 개인 프로젝트를 위해 이 앱을 선택했습니다. 또 다른 사용자는 AI 에이전트를 통해 그림을 그린다고 합니다."
+    },
+    "rev:cadcraft:rep:fb[1].miss": {
+      "h": "11db2c1f1c37",
+      "t": "한 사용자는 CADCraft에서 저장한 DWG를 AutoCAD에서 열 수 있었지만, 배치를 한 번만 전환할 수 있었습니다. 또 다른 사용자는 CADCraft에서 축소했을 때 라벨을 읽기 어렵다고 했습니다."
+    },
+    "rev:cadcraft:rep:fb[1].q[0].text": {
+      "h": "01a433e00a87",
+      "t": "이제 제 개인 프로젝트에 매일 사용하고 있습니다"
+    },
+    "rev:cadcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:cadcraft:rep:fb[1].q[1].text": {
+      "h": "d7aad936b177",
+      "t": "MCP 브리지를 통해 사용하고 있는데, 에이전트 우선 접근 방식은 우리 직업에 꼭 필요했던 것입니다."
+    },
+    "rev:cadcraft:rep:fb[1].q[1].source": {
+      "h": "52f27b8ed201",
+      "t": "GitHub, 2026, AI 에이전트 사용에 관한 의견"
+    },
+    "rev:cadcraft:rep:fb[1].q[2].text": {
+      "h": "dc2ddee48ac9",
+      "t": "CADCraft에서 DWG로 저장한 여러 배치가 있는 도면은 AutoCAD 2026에서 열리지만, 배치 간 전환은 작동하지 않습니다. CADCraft에서는 같은 파일이 제대로 작동합니다."
+    },
+    "rev:cadcraft:rep:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:cadcraft:rep:fb[1].q[3].text": {
+      "h": "dd09ebbff68e",
+      "t": "안티앨리어싱이 없어 텍스트 라벨을 금세 알아보기 어려워집니다."
+    },
+    "rev:cadcraft:rep:fb[1].q[3].source": {
+      "h": "da3b80a980be",
+      "t": "GitHub, 2026, 축소에 관한 의견"
+    },
+    "rev:cadcraft:note:dwg-files": {
+      "h": "8c1610b5d963",
+      "t": "웹 버전에서는 저희 DWG 파일을 열 수 없었습니다. CADCraft는 데스크톱에서 DWG를 지원한다고 안내하지만, DWG로 다시 저장하면 객체가 사라질 수 있습니다."
+    },
+    "rev:cadcraft:note:hatches": {
+      "h": "b4e444700260",
+      "t": "웹 버전에서 ANSI31 해치를 적용해 보니 내부 구멍은 비어 있었습니다. CADCraft에는 패턴이 23개 있지만 해치 대화상자에서 미리보기를 볼 수 없습니다."
+    },
+    "rev:cadcraft:note:formatted-notes": {
+      "h": "65cd6c2c54e9",
+      "t": "입력하는 동안 최종 탭, 들여쓰기 또는 열 위치를 미리 볼 수 없습니다."
+    },
+    "rev:cadcraft:note:linked-tables": {
+      "h": "3cf88fa169f3",
+      "t": "데스크톱에서는 CSV 파일에만 연결할 수 있습니다. Excel 셀 범위에 연결하거나 변경 내용을 다시 쓸 수 없습니다."
+    },
+    "rev:cadcraft:note:plot-styles": {
+      "h": "42cabf07535e",
+      "t": "웹 버전에서 흑백 플롯을 해 보니 한 페이지 PDF에서 청록색 해치가 검은색으로 바뀌었습니다. CADCraft는 AutoCAD의 바이너리 CTB 또는 STB 파일을 가져올 수 없습니다."
+    },
+    "rev:cadcraft:note:path-arrays": {
+      "h": "8e595cd33e43",
+      "t": "경로를 나중에 바꾸면 경로를 따라 복사한 객체가 변경된 경로를 따라가지 않습니다."
+    },
+    "rev:cadcraft:note:reusable-blocks": {
+      "h": "78a13de0d166",
+      "t": "블록을 편집하면 모든 복사본이 업데이트됩니다. 기존 동적 블록은 조정할 수 있지만, 새 동적 블록은 AutoCAD에서만 만들 수 있습니다."
+    },
+    "rev:cadcraft:note:object-snaps": {
+      "h": "660e2f71a2c7",
+      "t": "두 앱 모두 끝점, 중간점, 중심점, 교차점을 지원합니다. 3D 스냅은 AutoCAD에서만 지원합니다."
+    },
+    "rev:cadcraft:note:sheet-set-manager": {
+      "h": "8ca080804364",
+      "t": "개별 시트는 지원하지만 여러 도면 세트를 위한 AutoCAD의 시트 세트 관리자는 없습니다."
+    },
+    "rev:cadcraft:note:trace-overlays": {
+      "h": "b1b666fb3cbf",
+      "t": "AutoCAD Trace에 해당하는 기능이 없습니다. 별도 레이어에 표시해도 도면 자체가 변경됩니다."
+    },
+    "rev:cadcraft:note:drawing-packages": {
+      "h": "f7cad574afe7",
+      "t": "eTransmit에 해당하는 기능이 없습니다. 도면을 보내기 전에 연결된 파일을 직접 모아야 합니다."
+    },
+    "rev:cadcraft:note:3d-modeling": {
+      "h": "b22a963f0bf2",
+      "t": "3D 솔리드와 표면은 지원하지 않습니다."
+    },
+    "rev:cadcraft:note:layer-controls": {
+      "h": "55fb53cd3e5f",
+      "t": "두 앱 모두 레이어 숨기기, 분리, 잠금을 지원합니다."
+    },
+    "rev:cadcraft:note:dimension-styles": {
+      "h": "f9dad105cbb0",
+      "t": "두 앱 모두 이름이 지정된 치수 스타일을 저장할 수 있습니다."
+    },
+    "rev:cadcraft:note:geometric-constraints": {
+      "h": "60aa0e32e592",
+      "t": "두 앱 모두 한 선을 회전할 때 두 선이 평행을 유지하도록 할 수 있습니다."
+    },
+    "rev:cadcraft:note:sheet-layouts": {
+      "h": "56870e0be789",
+      "t": "두 앱 모두 시트에서 축척된 뷰를 지원합니다."
+    },
+    "rev:cadcraft:note:linked-drawings": {
+      "h": "9b873d0576b9",
+      "t": "웹 버전에서 DXF를 연결하려고 하자 참조가 없는 두 번째 탭이 열렸습니다. 데스크톱에서는 도면을 첨부하고 다시 불러오거나 언로드할 수 있지만, 파일을 닫으면 언로드 상태가 저장되지 않습니다."
+    },
+    "rev:cadcraft:note:dxf-files": {
+      "h": "fb804fecb259",
+      "t": "웹 버전에서 저장한 DXF를 다시 열었을 때 해치 축척을 편집할 수 있었습니다. CADCraft는 DXF 2000부터 2018까지 저장하지만 R12는 지원하지 않습니다. 화살표가 여러 개인 지시선에서는 별도의 지시선이 합쳐질 수 있습니다."
+    },
+    "rev:cadcraft:note:grid-and-circle-copies": {
+      "h": "f66e7f07b544",
+      "t": "두 앱 모두 배열 복사와 원형 배열의 개수 및 간격을 바꿀 수 있습니다."
+    },
+    "rev:cadcraft:note:drawing-comparison": {
+      "h": "4b29bef0e661",
+      "t": "AutoCAD는 모형 공간을 비교하고, CADCraft는 현재 탭을 비교합니다. 따라서 각 배치를 따로 확인하세요."
+    },
+    "orig:autocad:plans": {
+      "h": "a86823428aaa",
+      "t": "Autodesk에 따르면 미국에서 AutoCAD 단일 사용자 라이선스는 연간 $2,095 또는 월간 $260이며, 15일 체험판을 제공합니다. 2026년 12월 확인."
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "무료 AutoCAD 대안 보기"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "Mac용 AutoCAD에서 사무실 평면도를 그리고 책상 여러 줄과 선택된 녹색 의자, 반복 도형 팔레트가 보이는 화면"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "ed32492c5f41",
+      "t": "300,000개의 선과 도형이 있는 무거운 도면에서 측정한 네 가지 작업 모두 CADCraft가 AutoCAD보다 빨랐습니다. 가장 체감이 큰 작업은 도면 전체 이동입니다. CADCraft는 약 2초, AutoCAD는 약 11초가 걸렸습니다. 축소와 PDF 만들기는 AutoCAD가 각각 약 1초 더 걸렸고, 파일 열기는 두 앱 모두 약 1초였습니다."
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "t": "300,000개 객체가 있는 도면에서 네 가지 작업을 각 3회 측정한 중앙값 · 2026년 12월 25일"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "t": "2026년 12월 25일, 같은 MacBook Pro(M5 Pro, 메모리 48 GB, macOS 27.2)에서 두 앱을 측정했습니다. AutoCAD 2027 (26.0.119.246, 체험판)과 빈 프로필의 테스트 버전 Chrome에서 실행한 CADCraft 0.21.0을 사용했습니다. 도면은 자체 스크립트로 만든 28.8 MB DXF 파일이며, 여섯 레이어에 선, 원, 호, 닫힌 프레임이 총 300,000개 있습니다. 각 앱에서 모든 작업을 세 번 수행하고 가운데 기록을 사용했습니다. 그림의 변화가 멈추거나 파일 작성이 끝나는 시점에 시간을 멈췄습니다. 작업별로 앱에 0.1초를 허용하며 감점하지 않습니다. 적어도 한 앱에서 1초 이상 걸린 작업만 포함했습니다. 별도의 검토자가 시간을 보지 않고 화면을 확인해 타이머가 멈춘 시점을 검증했습니다. 파일 창에서 Open을 누른 순간부터 도면 전체가 표시될 때까지를 열기 시간으로 측정했습니다. 전체 보기 확대/축소 명령을 한 번 클릭한 순간부터 화면 변화가 끝날 때까지를 축소 시간으로 측정했습니다. 이동은 각 입력 후 대기 시간을 합산했습니다. 전체 선택, Move 선택, 시작점 클릭, 대상점 클릭 순서로 진행했습니다. PDF에는 이동한 도면이 표시되며, 마지막 클릭 또는 Return부터 파일 작성이 완전히 끝날 때까지 시간을 측정했습니다. 이동한 도면도 DXF로 저장했습니다. 두 앱 모두 1초보다 훨씬 빨라 측정에 포함하지 않았습니다."
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "t": "AutoCAD에서 이동할 때 오래 걸린 시간은 시작점을 클릭한 뒤 발생했습니다. 총 11초 중 약 9초입니다. 전체 선택에는 AutoCAD가 약 0.5초, CADCraft가 1초 걸렸습니다. 시작점을 지정할 때 오래 걸리는 이유는 알 수 없습니다. 첫 연습에서 AutoCAD 도구 모음 버튼을 눌렀을 때 도면 위에 안내 상자가 표시되어, AutoCAD 메뉴에서 Move를 선택했습니다. 메뉴를 여는 데는 1,000분의 1초도 걸리지 않았으며, 이를 빼도 AutoCAD 등급은 같습니다. 축소할 때 AutoCAD는 새 보기로 부드럽게 이동하며, 이 과정이 1.2초 중 대부분을 차지합니다. CADCraft는 한 번에 이동합니다. 설정은 원래 상태 그대로 두었습니다. 부드러운 이동 시간을 제외해도 AutoCAD 등급은 D입니다. CADCraft는 파일을 연 직후 도면 전체를 표시하지 않았습니다. 화면에 맞추려면 한 번 더 클릭해야 했고, 그 시간도 측정에 포함했습니다. AutoCAD는 도면 전체를 한 번에 표시했습니다. 2회차에서 CADCraft는 이동 단계 사이에 1.9초 동안 계속 작업했습니다. 2회차에 이 1.9초를 포함해도 중앙값과 두 앱의 등급은 그대로입니다. 다른 프로그램이 CADCraft 2회차 시작 30초 전까지 이 Mac에서 파일을 제거했습니다. 다른 프로그램의 부하는 측정 기준 안에 있었으므로 해당 회차를 포함했습니다. 두 앱 모두 열기 작업 중 일부 시간에는 저희 자체 점검이 실행됐습니다. AutoCAD는 약 8%, CADCraft는 약 5%였습니다. 이 시간을 제외해도 등급은 같습니다. 제외한 회차는 없으며 측정에 포함된 회차에서 두 앱 모두 충돌하지 않았습니다. 등급은 이 두 앱만 비교한 것입니다. AutoCAD의 세 회차 모두에서 축소 테스트는 계획한 부분보다 바로 위쪽을 확대한 상태로 시작했습니다. 이 차이가 시간에 영향을 주는지는 측정하지 않았습니다. 창 목록은 각 회차의 테스트 시작 시점에만 기록했으며, 테스트 내내 기록하지는 않았습니다."
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행 기록"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "객체 300,000개가 있는 도면 열기"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "치수를 새로 재면 부품이 여전히 맞을까요?"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**치수와 함께 윤곽도 확인하세요.** LibreCAD에서 처음 늘이기 작업을 했을 때는 기존 치수가 그대로 남았습니다. 다음 작업에서는 37이 47로 바뀌었지만, 수직이던 가장자리가 기울었습니다. 늘일 대상을 선택할 때 치수를 정의하는 점도 함께 선택하세요."
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "LibreCAD의 오른쪽 단면에는 수직으로 꺾인 부분이 있고 치수는 37입니다"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "LibreCAD의 단면 치수가 이제 47로 표시되며, 꺾인 부분이 있던 곳의 어깨 부분이 기울어져 있습니다"
+    }
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "units": {
+    "rev:super-productivity:title": {
+      "h": "1916a5dad4e5",
+      "t": "مراجعة Super Productivity: هل يعرف Todoist كم ساعة في يومك؟"
+    },
+    "rev:super-productivity:desc": {
+      "h": "dd264397e2c8",
+      "t": "Super Productivity قائمة مهام مجانية تضم مؤقتًا ومخططًا يوميًا يجمع المدد التي تقدّرها. يختلف Todoist عنها بإمكانية إضافة المهام من هاتفك طوال اليوم وبالمشاريع المشتركة."
+    },
+    "rev:super-productivity:edition": {
+      "h": "b6e9386a5b09",
+      "t": "Super Productivity · Mac وWindows وLinux وiPhone وiPad وAndroid والويب"
+    },
+    "rev:super-productivity:v.intro": {
+      "h": "f30774f04e86",
+      "t": "**يناسبك Super Productivity إذا كنت تنهي يومك متسائلًا أين ذهبت الساعات.** يشرح دليل التطبيق مؤقّتًا مرتبطًا بكل مهمة، لتتمكّن من مقارنة الوقت الذي خططت له بالوقت الذي استغرقته.\n\nيتطلب Todoist جهدًا أقل إذا كنت تحتاج فقط إلى قائمة بالمواعيد النهائية."
+    },
+    "rev:super-productivity:v.good[0]": {
+      "h": "f6288d9b6604",
+      "t": "**يمكنك مقارنة الوقت الذي قدّرته بالوقت الذي استغرقته.** يشرح دليل Super Productivity كيفية تتبّع الوقت في مهمة. وهذا مفيد إذا كنت تحاسب بالساعة."
+    },
+    "rev:super-productivity:v.good[1]": {
+      "h": "0b3ece728d88",
+      "t": "**يمكنك معرفة ما إذا كان العمل سيتّسع له يومك.** يجمع المخطط الوقت الذي تقدّره لكل مهمة في اليوم. وإذا تركت مهمة بلا تقدير للوقت، فعليك أن تحسب حسابها بنفسك."
+    },
+    "rev:super-productivity:v.good[2]": {
+      "h": "36740073df1d",
+      "t": "**لا توجد أي تكلفة إضافية.** لا توجد نسخة مدفوعة ولا إعلانات ولا حاجة إلى حساب. ويمكنك أيضًا اختيار وقت التذكير لكل مهمة. في الخطة المجانية من Todoist، يحدد إعداد واحد المدة التي تسبق المهام المحددة بوقت لتذكيرك، ويتطلب ضبط تذكير منفصل لمهمة واحدة اشتراك Pro."
+    },
+    "rev:super-productivity:v.good[3]": {
+      "h": "826bf7a5edbd",
+      "t": "**يتوفر مستورد مخصص لـ Todoist.** يذكر الدليل أنه ينقل المشاريع والمهام والتسميات ومواعيد الاستحقاق، وأن معظم المهام المتكررة المكتوبة بالإنجليزية تظل متكررة. أما الأقسام والتذكيرات والمهام المكتملة فلا تنتقل. تحقّق من مشروع أو اثنين قبل إلغاء Todoist."
+    },
+    "rev:super-productivity:v.bad[0]": {
+      "h": "bed6e3ebaad4",
+      "t": "**تُبقي نسخة Agent-Native المهام على جهاز كمبيوتر واحد.** لعرض القائمة نفسها على هاتفك، نزّل Super Productivity من مطوّره وأعد إعداد المزامنة على كل جهاز."
+    },
+    "rev:super-productivity:v.bad[1]": {
+      "h": "76377e3ac66b",
+      "t": "**قد يصلك تذكير iPhone متأخرًا.** يذكر دليل Super Productivity أنه يجب فتح التطبيق على هاتفك قبل أن يتلقى تذكيرًا أُعدّ على جهاز آخر."
+    },
+    "rev:super-productivity:v.bad[2]": {
+      "h": "b5b7413b8326",
+      "t": "**لا يناسب المشاريع المشتركة.** ميزة الفريق إصدار تجريبي يعتمد على خدمة منفصلة، لذا استمر في استخدام Todoist إذا كنت تخطط للعمل مع أشخاص آخرين."
+    },
+    "rev:super-productivity:choice": {
+      "h": "08de31679f00",
+      "t": "بديل مجاني ومفتوح المصدر لـ Todoist مع مؤقت"
+    },
+    "rev:super-productivity:reason": {
+      "h": "ce34abd5ae21",
+      "t": "قدّر الوقت لكل مهمة، وسيجمعه المخطط لتتمكن من ملاحظة ازدحام يومك قبل أن يبدأ."
+    },
+    "rev:super-productivity:slides[0].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "ثلاث مهام افتراضية في عرض اليوم ضمن Super Productivity. يؤدي فتح لوحة التفاصيل لمهمة Draft field report إلى ضبط أولويتها على High، ثم إعادتها إلى None وإغلاق اللوحة."
+    },
+    "rev:super-productivity:slides[0].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "ثلاث مهام افتراضية في عرض اليوم ضمن Super Productivity. يؤدي فتح لوحة التفاصيل لمهمة Draft field report إلى ضبط أولويتها على High، ثم إعادتها إلى None وإغلاق اللوحة."
+    },
+    "rev:super-productivity:headline": {
+      "h": "5ac0303f8b3f",
+      "t": "ما الذي يخبرك به المؤقت ولا تخبرك به قائمة المهام؟"
+    },
+    "rev:super-productivity:body": {
+      "h": "f8bbd88ea1b0",
+      "t": "**قد تنجز المهمة في موعدها، ومع ذلك تستغرق ضعف الوقت الذي توقّعته.** لنفترض أنك خصصت نصف ساعة لمراجعة مقترح.\n\nعندما يصل المؤقّت إلى ساعة، ستعرف أين ذهب النصف الإضافي من الساعة."
+    },
+    "rev:super-productivity:result": {
+      "h": "dcfdf08851d7",
+      "t": "استخدم تلك الساعة كتقدير مبدئي في المرة القادمة التي يصلك فيها مقترح."
+    },
+    "rev:super-productivity:snag": {
+      "h": "479fde5eb56b",
+      "t": "إذا كنت نادرًا ما تقدّر وقت عملك أو تتبعه، فلن يكون لدى المخطط الكثير ليستند إليه."
+    },
+    "rev:super-productivity:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:super-productivity:tradeoff": {
+      "h": "580a97cb9d98",
+      "t": "يضيف Super Productivity مؤقتًا وخطة يومية وتذكيرات مجانية. تتم مزامنة Todoist عند تسجيل الدخول، ويتيح لك إسناد المهام إلى أشخاص آخرين."
+    },
+    "rev:super-productivity:takeaway": {
+      "h": "fc74cd7588a9",
+      "t": "**انتقل إلى Super Productivity إذا كنت تحاسب بالساعة، أو تملأ أيامك بمهام أكثر من اللازم، أو تعمل غالبًا على جهاز كمبيوتر واحد.** استمر في استخدام Todoist إذا كنت تضيف المهام من هاتفك طوال اليوم أو تشارك المشاريع مع أشخاص آخرين."
+    },
+    "rev:super-productivity:method[0][0]": {
+      "h": "8f73792b6b9c",
+      "t": "اعتمد وصفنا لـ Super Productivity على أدلته. لم ننقل حساب Todoist حقيقيًا."
+    },
+    "rev:super-productivity:compat.heading": {
+      "h": "c679699442dc",
+      "t": "هل يمكنك نقل مهام Todoist إلى Super Productivity؟"
+    },
+    "rev:super-productivity:compat.body": {
+      "h": "d1a5d055b9bb",
+      "t": "يتصل المستورِد بحسابك باستخدام مفتاح تنسخه من إعدادات Todoist. **تعامل مع هذا المفتاح كما تتعامل مع كلمة مرور.**\n\nيعرض لك Super Productivity ما عثر عليه قبل إضافة أي شيء."
+    },
+    "rev:super-productivity:compat.evidence": {
+      "h": "ec2e2d8646d8",
+      "t": "ما الذي يستورده Super Productivity من Todoist"
+    },
+    "rev:super-productivity:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي تنقله"
+    },
+    "rev:super-productivity:compat.table.takeaway": {
+      "h": "1c228903bfd7",
+      "t": "جرّب مشروعًا واحدًا أولًا. تحقّق من المواعيد المتكررة وأعد إعداد التذكيرات قبل التوقف عن استخدام Todoist."
+    },
+    "rev:super-productivity:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:super-productivity:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "rev:super-productivity:compat.table.row[0].c[0]": {
+      "h": "9c4e1702c712",
+      "t": "ينتقل معظم المحتوى"
+    },
+    "rev:super-productivity:compat.table.row[0].c[1]": {
+      "h": "ba790b1760d1",
+      "t": "يذكر دليل Super Productivity أن الأقسام والتذكيرات والملفات المرفقة والمهام المكتملة والتسميات على المهام الفرعية لا تنتقل. ولا تنتقل الأولويات إلا إذا اخترت طريقة نقلها. ولا يستطيع المستورد قراءة ملفات CSV."
+    },
+    "rev:super-productivity:compat.table.row[1].c[0]": {
+      "h": "ce6cddc89cb0",
+      "t": "يظل معظمها متكررًا"
+    },
+    "rev:super-productivity:compat.table.row[1].c[1]": {
+      "h": "aea2ea2307b1",
+      "t": "يوضح دليل Super Productivity ذلك للمهام المتكررة المكتوبة بالإنجليزية. لم نتحقق من ذلك باستخدام حساب Todoist."
+    },
+    "rev:super-productivity:compat.table.row[2].c[0]": {
+      "h": "3376bd93b5d9",
+      "t": "لم نجرّبه"
+    },
+    "rev:super-productivity:compat.table.row[2].c[1]": {
+      "h": "866dda2052a8",
+      "t": "لم ننقل حسابًا حقيقيًا. تستند قائمة العناصر التي تنتقل إلى دليل Super Productivity."
+    },
+    "rev:super-productivity:story:plan-a-day.heading": {
+      "h": "c23b110939bd",
+      "t": "هل يمنعك من التخطيط لأكثر مما تحتمل؟"
+    },
+    "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
+      "h": "03489847047a",
+      "t": "**يمكنه ذلك إذا قدّرت وقت العمل.** إذا كان لديك مهام تستغرق تسع ساعات في يوم عمل من ثماني ساعات، فهذا سبب وجيه لترحيل بعضها إلى الغد. المهمة التي لا تقدّر وقتها لا تضيف شيئًا إلى الإجمالي، حتى لو استغرقت فترة ما بعد الظهر كلها."
+    },
+    "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
+      "h": "004ea8d7199a",
+      "t": "يتطلب Todoist جهدًا أقل. يمكنك تسجيل المهام المستحقة دون تخمين الوقت الذي تستغرقه، لكن تحديد مدة للمهام فيه يتطلب اشتراك Pro."
+    },
+    "rev:super-productivity:story:plan-a-day.clip.alt": {
+      "h": "17036628513b",
+      "t": "ثلاث مهام افتراضية في عرض اليوم ضمن Super Productivity، مع نحو تسع ساعات من العمل المقدّر. يؤدي فتح مهمة Order supplies وتخطيطها للغد إلى إزالتها من القائمة، لتبقى مهمتان ونحو سبع ساعات."
+    },
+    "rev:super-productivity:story:track-time.heading": {
+      "h": "b0674261b1cf",
+      "t": "هل يفيدك إذا كنت تحاسب بالساعة؟"
+    },
+    "rev:super-productivity:story:track-time.b[0].t[0]": {
+      "h": "ad036d079267",
+      "t": "**نعم، وهنا يتفوق على Todoist.** يذكر دليل Super Productivity أن المؤقت مدمج فيه، فتظل المهمة والساعات في مكان واحد. أما في Todoist، فستحتاج إلى إضافة امتداد المتصفح Toggl Track وإنشاء حساب له، وهو يعمل في تطبيق Todoist على الويب فقط."
+    },
+    "rev:super-productivity:story:use-on-a-phone.heading": {
+      "h": "0513e6033d1a",
+      "t": "هل يمكنك استخدامه على هاتفك؟"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[0].t[0]": {
+      "h": "9fb4f70d67b0",
+      "t": "**اختر Todoist إذا كنت تضيف معظم مهامك من هاتفك.** لدى Super Productivity تطبيقات للهواتف، لكن عليك إعداد المزامنة بنفسك على كل جهاز. يذكر دليله أن iPhone لا يتلقى تذكيرًا أُعدّ على جهاز آخر إلا بعد فتح التطبيق، لذا قد يصلك التذكير متأخرًا."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
+      "h": "a51021b084cc",
+      "t": "تُبقي نسخة Agent-Native مهامك على جهاز كمبيوتر واحد، ولا يمكنها الاتصال بخدمة مزامنة. نزّل النسخة الكاملة من مطوّرها إذا أردت أن تتطابق مهام هاتفك."
+    },
+    "rev:super-productivity:qa[0][0]": {
+      "h": "26793fb8b3f2",
+      "t": "هل Super Productivity مجاني فعلًا؟"
+    },
+    "rev:super-productivity:qa[0][1]": {
+      "h": "dccc122ad556",
+      "t": "نعم. لا توجد نسخة مدفوعة ولا إعلانات ولا حاجة إلى حساب. ويمكن لمن يرغب التبرع لدعم التطبيق."
+    },
+    "rev:super-productivity:qa[0][2]": {
+      "h": "5a6b4c6a1ee7",
+      "t": "أسعار Super Productivity"
+    },
+    "rev:super-productivity:qa[1][0]": {
+      "h": "ee0f81a478fb",
+      "t": "هل يعمل Super Productivity دون اتصال بالإنترنت؟"
+    },
+    "rev:super-productivity:qa[1][1]": {
+      "h": "61a5aeb2f369",
+      "t": "نعم. يحتفظ تطبيق سطح المكتب بمهامك على جهاز الكمبيوتر. تحتاج إلى اتصال بالإنترنت فقط للمزامنة أو لاستيراد العمل من خدمات مثل GitHub."
+    },
+    "rev:super-productivity:qa[1][2]": {
+      "h": "ec018a238ea7",
+      "t": "Super Productivity على سطح المكتب وفي المتصفح"
+    },
+    "rev:super-productivity:qa[2][0]": {
+      "h": "ac5606c6a786",
+      "t": "هل يعمل Super Productivity مع Jira وGitHub؟"
+    },
+    "rev:super-productivity:qa[2][1]": {
+      "h": "f86392dca43b",
+      "t": "نعم. يمكنه استيراد العناصر من كليهما ومن أدوات مشابهة أخرى."
+    },
+    "rev:super-productivity:qa[2][2]": {
+      "h": "0b231b93ddc4",
+      "t": "الخدمات التي يتصل بها Super Productivity"
+    },
+    "rev:super-productivity:qa[3][0]": {
+      "h": "f1c4c9091266",
+      "t": "هل يمكن لـ Super Productivity تذكيري بمهمة؟"
+    },
+    "rev:super-productivity:qa[3][1]": {
+      "h": "bc92a575ea55",
+      "t": "نعم، مجانًا، ويمكنك اختيار وقت التذكير. على iPhone، لا تصلك التذكيرات التي أعددتها على جهاز آخر إلا بعد فتح التطبيق. في Todoist، يغطي إعداد واحد كل المهام مجانًا، ويتطلب ضبط تذكير منفصل لمهمة واحدة اشتراك Pro."
+    },
+    "rev:super-productivity:qa[3][2]": {
+      "h": "224bb1be9799",
+      "t": "التذكيرات في Super Productivity"
+    },
+    "rev:super-productivity:qa[4][0]": {
+      "h": "976fde135be3",
+      "t": "ما الفرق في نسخة Agent-Native من Super Productivity؟"
+    },
+    "rev:super-productivity:qa[4][1]": {
+      "h": "039052a7ad8d",
+      "t": "تُبقي نسخة Agent-Native المهام على جهاز الكمبيوتر الذي تثبّتها عليه، ولا يمكنها الاتصال بخدمة مزامنة. استخدم النسخة الكاملة إذا أردت أن تتطابق مهام هاتفك."
+    },
+    "rev:super-productivity:qa[4][2]": {
+      "h": "471f3512531c",
+      "t": "Super Productivity في التطبيقات والتعديلات"
+    },
+    "rev:super-productivity:note:time-tracking": {
+      "h": "e7a26a72dca3",
+      "t": "يتطلب Todoist إضافة Toggl Track للمتصفح وحسابًا، ويعمل فقط في تطبيق Todoist على الويب. وتقول Toggl إنك لست بحاجة إلى إحدى باقاتها المدفوعة."
+    },
+    "rev:super-productivity:note:plan-day": {
+      "h": "9f2acbe1488d",
+      "t": "يجمع Super Productivity تقديراتك لكل يوم. يتيح لك Todoist Pro تحديد مدة للمهام وإضافتها إلى التقويم."
+    },
+    "rev:super-productivity:note:focus-timer": {
+      "h": "a9d75332e1fb",
+      "t": "تبدأ إضافة 2day في Todoist جلسات تركيز مدتها 25 دقيقة من إحدى المهام، وتذكّرك بأخذ استراحات. في Super Productivity، فعّل وضع التركيز من الإعدادات أولًا."
+    },
+    "rev:super-productivity:note:calendar": {
+      "h": "9508ffc7b85d",
+      "t": "يتطلب التقويم في Todoist اشتراك Pro. في Super Productivity، فعّل الجدولة من الإعدادات أولًا."
+    },
+    "rev:super-productivity:note:custom-reminders": {
+      "h": "b3c1c1458acd",
+      "t": "في باقة Todoist المجانية، يصلك تذكير بكل مهمة لها وقت محدد، ويحدد إعداد واحد الوقت المسبق لكل هذه التذكيرات. أما تعيين تذكير منفصل لمهمة واحدة فيتطلب Pro."
+    },
+    "rev:super-productivity:note:share-project": {
+      "h": "2f952ece7ed2",
+      "t": "تتيح باقة Todoist المجانية إضافة خمسة أشخاص إلى مشروع شخصي، وما يصل إلى 250 شخصًا إلى كل واحد من خمسة مشاريع للفريق. ميزة الفريق في Super Productivity إصدار تجريبي يتطلب خدمة منفصلة."
+    },
+    "rev:super-productivity:note:widget": {
+      "h": "996b71b525f9",
+      "t": "وصلت أداة Super Productivity المصغّرة لـ iPhone في ديسمبر 2026."
+    },
+    "rev:super-productivity:note:import": {
+      "h": "2af2637db8cd",
+      "t": "يفتح Todoist ملفات CSV وقوائم Microsoft To Do. يشرح دليل Super Productivity طريقة الاستيراد من Todoist."
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist مجاني، ويشمل خمسة مشاريع شخصية وخمسة مشاريع جماعية. تبلغ تكلفة Pro ‏$5 شهريًا عند الدفع سنويًا، أو ‏$7 شهريًا عند الدفع شهريًا. وتبلغ تكلفة Business ‏$8 للشخص شهريًا عند الدفع سنويًا، أو ‏$10 شهريًا عند الدفع شهريًا. تُضاف الضريبة. تتضمن كل خطة 300 مهمة مفتوحة في المشروع. تم التحقق في ديسمبر 2026."
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "اطّلع على بدائل Todoist"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "اطّلع على Todoist على موقعه"
+    },
+    "hl:super-productivity[0].text": {
+      "h": "c16c57cdf797",
+      "t": "يسهّل عليّ كثيرًا تتبّع وقتي والتخطيط ليومي."
+    },
+    "hl:super-productivity[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "متجر تطبيقات Linux، 2026"
+    },
+    "hl:super-productivity[1].text": {
+      "h": "8eb8abd96e88",
+      "t": "أستخدمه كأداة خفيفة لإدارة المشاريع، تساعدني على التخطيط للعمل والتركيز عليه عبر عملاء ومشاريع مختلفة."
+    },
+    "hl:super-productivity[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "متجر تطبيقات Linux، 2026"
+    },
+    "hl:super-productivity[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "عند استخدام وضع التركيز، يؤدي تصغير التطبيق إلى تعطّله واختفائه."
+    },
+    "hl:super-productivity[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "متجر تطبيقات Linux، 2026"
+    },
+    "gr:reviews/super-productivity:Super Productivity:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "لم نقس وقت هذه التطبيقات."
+    },
+    "gr:reviews/super-productivity:Super Productivity:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:reviews/super-productivity:Todoist:Compatibility.s": {
+      "h": "206d362d470f",
+      "t": "لم نقيّم هذا. لم نختبر حفظ الملفات وإعادة فتحها في Todoist."
+    },
+    "gr:reviews/super-productivity:Todoist:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:reviews/super-productivity:Todoist:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "لم نقس وقت هذه التطبيقات."
+    },
+    "gr:reviews/super-productivity:Todoist:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    }
+  }
+}

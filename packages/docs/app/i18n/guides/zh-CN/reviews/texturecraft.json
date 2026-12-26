@@ -1,0 +1,456 @@
+{
+  "units": {
+    "rev:texturecraft:title": {
+      "h": "145ab31f4747",
+      "t": "TextureCraft 评测：一款免费的 3D 模型绘画应用，与 Substance 3D Painter 对比"
+    },
+    "rev:texturecraft:desc": {
+      "h": "309897ed5dec",
+      "t": "TextureCraft 是一款免费开源的 3D 模型绘画应用，布局和 Painter 相似：左侧是材质，中间是模型，右侧是图层。它无法读取 SPP 文件，因此共享的 Painter 项目仍需在 Painter 中打开。"
+    },
+    "rev:texturecraft:edition": {
+      "h": "d1b9db91e3b0",
+      "t": "2026年12月 · Linux、Mac 和命令行版 TextureCraft 0.7.4，Mac 版 0.7.3"
+    },
+    "rev:texturecraft:v.intro": {
+      "h": "6e451e0effff",
+      "t": "**先用一个可以重做的新道具试试。**点击 Get 可安装免费的 TextureCraft 网页版，目前仍处于 alpha 阶段。如果队友发来 SPP 文件让您修改，就需要用 Painter，因为 TextureCraft 无法读取该文件。"
+    },
+    "rev:texturecraft:v.good[0]": {
+      "h": "b3e6ff7d76fc",
+      "t": "**绘画时可以随时检查效果。**在 Mac 上，您在平面纹理上画的一笔会显示在 3D 模型上，能及早发现画错的位置。"
+    },
+    "rev:texturecraft:v.good[1]": {
+      "h": "2422f90d79c7",
+      "t": "**不用画笔也能做出完整效果。**TextureCraft 的命令行工具结合材质、填充和遮罩，为相机制作了皮革背带、玻璃镜头和磨损的金属边框。"
+    },
+    "rev:texturecraft:v.good[2]": {
+      "h": "a8aa3a91be4c",
+      "t": "**安装前可以先试用。**TextureCraft 可在浏览器中运行，也提供适用于 Windows、Mac 和 Linux 的免费应用。"
+    },
+    "rev:texturecraft:v.bad[0]": {
+      "h": "2a80d448a673",
+      "t": "**先在自己的电脑上试试应用。**一位 Windows 11 用户反馈，0.7.0 到 0.7.2 版本启动时会关闭。0.7.3 版本停用了一个被怀疑与这些崩溃有关的内存检查。"
+    },
+    "rev:texturecraft:v.bad[1]": {
+      "h": "735a67947730",
+      "t": "**材质库仍用 Painter 管理。**TextureCraft 的文件指南没有列出 Adobe 可调 SBSAR 材质的导入功能。"
+    },
+    "rev:texturecraft:v.bad[2]": {
+      "h": "55d2a9881297",
+      "t": "**它自己的项目文件格式可能会变化。**TextureCraft 的开发者称它仍处于 alpha 阶段，格式也尚未定稿。完成纹理后，除了保存项目，也请导出纹理。"
+    },
+    "rev:texturecraft:choice": {
+      "h": "40c954afcaeb",
+      "t": "免费的开源 Substance 3D Painter 替代品"
+    },
+    "rev:texturecraft:reason": {
+      "h": "ec53f7a9a47a",
+      "t": "TextureCraft 把绘制新道具所需的工具放在熟悉的位置。**需要保留原始 Painter 图层的项目仍需在 Painter 中处理。**"
+    },
+    "rev:texturecraft:win.alt": {
+      "h": "5c4487945461",
+      "t": "TextureCraft 中的奶油色 1970 年代便携电视，侧面画着蜡笔花朵；左侧是材质，模型旁边是平面纹理，右侧是图层"
+    },
+    "rev:texturecraft:slides[0].alt": {
+      "h": "41cca8e36994",
+      "t": "TextureCraft 中的复古相机，配有棕褐色背带；左侧是材质，旁边是平面布局，右侧是图层"
+    },
+    "rev:texturecraft:slides[1].alt": {
+      "h": "09740b4b8341",
+      "t": "TextureCraft 中的便携电视，旁边显示平面纹理，右侧是蜡笔绘画图层"
+    },
+    "rev:texturecraft:slides[1].credit.text": {
+      "h": "12211d47e29b",
+      "t": "早期版本"
+    },
+    "rev:texturecraft:slides[2].alt": {
+      "h": "f7250b8b33c7",
+      "t": "TextureCraft 渲染的复古相机，采用黑色皮革、缎面金属和棕褐色背带"
+    },
+    "rev:texturecraft:slides[3].alt": {
+      "h": "f601e8827112",
+      "t": "TextureCraft 烘焙模式中的灰色相机，左侧列出待烘焙的贴图"
+    },
+    "rev:texturecraft:headline": {
+      "h": "f276cd696e68",
+      "t": "TextureCraft 哪些地方让人觉得熟悉？"
+    },
+    "rev:texturecraft:body": {
+      "h": "0cca67d1730d",
+      "t": "**从图层堆栈开始。**在 TextureCraft 中，和 Painter 一样，您可以在模型旁边查看平面纹理。TextureCraft 的指南称，将材质拖到模型上会创建填充图层。添加遮罩可将材质限制在某个部分，例如相机机身的皮革区域。"
+    },
+    "rev:texturecraft:result": {
+      "h": "5ecb1dd0d1cd",
+      "t": "如果 OBJ 文件无法在 Mac 上打开，请选择 File > New Project，然后在那里选择模型。这样我们成功打开了一个 TextureCraft 0.7.3 无法直接打开的模型。它的文件指南还列出了 FBX、glTF 和 USD。"
+    },
+    "rev:texturecraft:snag": {
+      "h": "3c51f98b8f38",
+      "t": "TextureCraft 的指南称，桌面浏览器不支持压感，也无法调整从 MaterialCraft（另一款用于制作材质的应用）关联过来的材质。"
+    },
+    "rev:texturecraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:texturecraft:tradeoff": {
+      "h": "aba43ca50d52",
+      "t": "**差距出在工作室共享的文件上。**Adobe 文档说明支持 SPP 项目、来自 Designer 的可调 SBSAR 材质，以及 OpenColorIO 颜色设置。TextureCraft 的指南列出了自有项目格式，并显示 OpenColorIO 已停用。"
+    },
+    "rev:texturecraft:takeaway": {
+      "h": "74469e1ba2be",
+      "t": "**如果您想免费绘制材质并使用遮罩，可以试试 TextureCraft**。先用一个与您平时处理规模相近的模型。保存项目后重新打开，并在您准备使用它的应用中检查导出结果。\n\n**如果团队会交换 SPP 文件、调整 SBSAR 材质或依赖 OpenColorIO，请继续使用 Painter。**导出的图片文件夹无法提供这些编辑功能。"
+    },
+    "rev:texturecraft:feedback": {
+      "h": "1dc806c8d527",
+      "t": "我们对 Painter 和 TextureCraft 的相同 16 项功能进行了检查。我们使用 TextureCraft 0.7.4 的命令行工具处理图层和蒙版、边缘磨损、烘焙和渲染，然后在 Mac 上打开完成后的相机。我们还在 Mac 上使用 TextureCraft 0.7.3 绘制并导出了纹理。其他项目则依据开发者文档、发行说明和公开代码。Painter 的功能信息来自 Adobe 文档。\n\n完全支持计 1 分，部分支持计半分。我们将未知项视为缺失项，也会在排除这些项目后重新计算。只有当字母评级保持不变且未知项不超过五分之一时，我们才展示较低的分数。SPP 文件以 Painter 为参照。我们在 Linux 上使用 TextureCraft 0.7.3 的命令行工具测试打开 12 个已发布项目，工具拒绝了全部 12 个。我们没有在网页版中重复此测试。我们在配备 NVIDIA L4 显卡的 Linux 上，对 TextureCraft 0.7.4 和 Material Maker 1.8 进行了计时。由于没有第二个已登录的副本，我们未对 Substance 3D Painter 进行计时。\n\n错误报告用于说明问题，不计入用户反馈评级。"
+    },
+    "rev:texturecraft:perf": {
+      "h": "f90dfa737707",
+      "t": "在配有 NVIDIA L4 显卡的 Linux 机器上，TextureCraft 的三项任务都更快。打开一个含 65,536 个三角形、用于 2K 绘画的雕刻网格，TextureCraft 用时 2.6 秒，Material Maker 用时 8.5 秒。将 4096 像素、64 射线的 GPU 环境光遮蔽贴图烘焙为 8 位 PNG，TextureCraft 用时 5.7 秒，Material Maker 用时 24.9 秒。导出三张 4096 像素的 8 位 Unreal Engine PBR 贴图，TextureCraft 用时 2.1 秒，Material Maker 用时 6.4 秒。在我们的 Linux 测试机上，ArmorPaint 将 4K 测试中的阴影贴图保存成了纯黑色，因此无法比较其速度。由于没有第二个已登录的副本，我们没有给 Substance 3D Painter 计时。"
+    },
+    "rev:texturecraft:method[0][0]": {
+      "h": "a96c44f58e56",
+      "t": "TextureCraft 的文件和绘画工具"
+    },
+    "rev:texturecraft:method[0][1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:texturecraft:method[0][2]": {
+      "h": "8844d422da79",
+      "t": "Mac 使用记录"
+    },
+    "rev:texturecraft:method[1][0]": {
+      "h": "08a3b064d07d",
+      "t": "Windows 启动问题报告"
+    },
+    "rev:texturecraft:method[1][1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:texturecraft:method[1][2]": {
+      "h": "19ddcb305953",
+      "t": "内存检查改动"
+    },
+    "rev:texturecraft:method[2][0]": {
+      "h": "696150ce3978",
+      "t": "Steam 上的 Painter"
+    },
+    "rev:texturecraft:method[2][1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:texturecraft:method[2][2]": {
+      "h": "06bd8b8a2706",
+      "t": "Designer 材质参数"
+    },
+    "rev:texturecraft:compat.heading": {
+      "h": "5a27550d98da",
+      "t": "我能继续使用 Painter 项目吗？"
+    },
+    "rev:texturecraft:compat.body": {
+      "h": "25b5dbe24206",
+      "t": "**如果您只需要最终表面效果**，请从 Painter 导出纹理贴图，并保留带有原始 UV 布局的模型。"
+    },
+    "rev:texturecraft:compat.evidence": {
+      "h": "9f453c05f347",
+      "t": "TextureCraft 在 0.7.3 发行时的路线图"
+    },
+    "rev:texturecraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您需要准备什么"
+    },
+    "rev:texturecraft:compat.table.takeaway": {
+      "h": "a64be09705f8",
+      "t": "保留 SPP 文件，并留一份 Painter 副本，以便处理任何需要原始图层的内容。"
+    },
+    "rev:texturecraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:texturecraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:texturecraft:compat.table.row[0].c[0]": {
+      "h": "3c5314eaae64",
+      "t": "无法读取 SPP"
+    },
+    "rev:texturecraft:compat.table.row[0].c[1]": {
+      "h": "b0f3d6c0c681",
+      "t": "TextureCraft 的命令行工具拒绝了全部 12 个 Painter 项目。其路线图称目前没有 SPP 读取功能。"
+    },
+    "rev:texturecraft:compat.table.row[1].c[0]": {
+      "h": "7a312ff52de6",
+      "t": "开发者称会作为一个填充图层"
+    },
+    "rev:texturecraft:compat.table.row[1].c[1]": {
+      "h": "6290139c2b09",
+      "t": "TextureCraft 的开发者介绍了将一个贴图文件夹作为单个填充图层导入的方法。直接在上面绘画会失去各自独立的遮罩和图层。我们还没有用 Painter 导出文件测试此方法。"
+    },
+    "rev:texturecraft:compat.table.row[2].c[0]": {
+      "h": "a8d1bd49f3ba",
+      "t": "通过 New Project 可打开"
+    },
+    "rev:texturecraft:compat.table.row[2].c[1]": {
+      "h": "829b9ee70771",
+      "t": "在 Mac 上，TextureCraft 0.7.3 无法直接打开一个 OBJ 文件。通过 File > New Project 则可以打开。"
+    },
+    "rev:texturecraft:story:wear-and-scratches.heading": {
+      "h": "83529832441b",
+      "t": "磨损和划痕能自动找到边缘吗？"
+    },
+    "rev:texturecraft:story:wear-and-scratches.body": {
+      "h": "53454ab7b619",
+      "t": "**可以，这样金属就能从磨损的漆面下显露出来，无需您沿着每条边描画。**在漆面上方的金属图层添加黑色遮罩，然后添加边缘磨损生成器。在相机模型上，TextureCraft 的命令行工具让镜头边缘露出了镍金属。\n\n模型必须先完成烘焙。如果您修改了模型，请先检查烘焙结果，再调整遮罩。TextureCraft 的指南称，时钟图标会标记需要更新的贴图。Adobe 的 Metal Edge Wear 工具也会使用烘焙贴图来定位边缘。"
+    },
+    "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
+      "h": "eade9216d864",
+      "t": "TextureCraft 渲染的相机，镜头边缘露出亮闪闪的金属，金属顶部下方是黑色皮革"
+    },
+    "rev:texturecraft:story:wear-and-scratches.img[1].alt": {
+      "h": "f601e8827112",
+      "t": "TextureCraft 烘焙模式中的灰色相机，左侧列出待烘焙的贴图"
+    },
+    "rev:texturecraft:story:painting-by-hand.heading": {
+      "h": "85e76f3bda2a",
+      "t": "我能直接在模型上手绘吗？"
+    },
+    "rev:texturecraft:story:painting-by-hand.body": {
+      "h": "554d0c7e4aa7",
+      "t": "**适合放置标记，但在依赖它之前请先试试自己的数位笔。**您可以在平面纹理上绘画，并在模型上看到笔触落点。我们在 Mac 上用 TextureCraft 0.7.3 绘制了一个对勾，它出现在导出的颜色和粗糙度贴图中。其指南还称，您可以直接在模型上绘画，笔触可以跨越接缝，但不会画到背面。\n\n**它的数位笔支持比 Painter 更新。**TextureCraft 的发行说明称，Mac 和 Linux 在 0.7.3 版本中加入了压感支持，但其指南明确表示桌面浏览器不支持压感。有人反映，使用数位笔调整画笔大小时，很难不同时改变硬度。Adobe 文档说明 Painter 支持通过压感控制大小和流量。我们还没有在这两款应用中测试数位板。"
+    },
+    "rev:texturecraft:story:painting-by-hand.img[0].alt": {
+      "h": "cf92c8009750",
+      "t": "TextureCraft 中电视侧面画着红绿蜡笔花朵"
+    },
+    "rev:texturecraft:story:painting-by-hand.img[1].alt": {
+      "h": "84b1a8d5dacd",
+      "t": "Substance 3D Painter 中绿色绘画机上的彩色泼溅"
+    },
+    "rev:texturecraft:story:game-textures.heading": {
+      "h": "0798c81c0e5b",
+      "t": "我的纹理能用于游戏吗？"
+    },
+    "rev:texturecraft:story:game-textures.body": {
+      "h": "cf89a6a7edf5",
+      "t": "**应该可以，但给其他道具贴图前，请先检查一个道具。**TextureCraft 列出了 Unreal、Unity、Godot 和 Roblox 的导出预设。Adobe 为 Painter 列出了 Unreal、Unity 和 Roblox。两者都支持为贴图打包方式不同的工作室自定义模板。我们还没有在游戏引擎中测试导出结果。\n\n**也要留意贴图尺寸。**免费的 Budget maps 模组会统计 TextureCraft 项目中的贴图，并估算其内存用量。下方示例显示，将宽度和高度减半后，估算用量会减少四分之三。"
+    },
+    "rev:texturecraft:story:game-textures.img[0].alt": {
+      "h": "10cdc99166a1",
+      "t": "TextureCraft 的 Budget maps 窗口，显示原始分辨率下为 9.33 MB，半分辨率下为 2.33 MB"
+    },
+    "rev:texturecraft:story:game-textures.credit[0]": {
+      "h": "82c8403c4507",
+      "t": "The Budget maps 模组"
+    },
+    "rev:texturecraft:qa[0][0]": {
+      "h": "1ecfb34a766b",
+      "t": "TextureCraft 真的免费吗？"
+    },
+    "rev:texturecraft:qa[0][1]": {
+      "h": "fffcc31435ce",
+      "t": "**是的。**TextureCraft 采用 MIT 或 Apache 2.0 许可证，免费使用。Adobe 将 Painter 列入每月 US$59.99 的 Substance 3D Collection。Steam 标价为：Indie 方案每月 US$24.99，或一次性购买 Painter 2026，价格为 US$199.99，功能更新将持续到 2027 年 3 月。"
+    },
+    "rev:texturecraft:qa[0][2]": {
+      "h": "e87b5411b676",
+      "t": "Adobe 的 Substance 3D 价格"
+    },
+    "rev:texturecraft:qa[1][0]": {
+      "h": "19936b79df4d",
+      "t": "如果 TextureCraft 崩溃，我会丢失作品吗？"
+    },
+    "rev:texturecraft:qa[1][1]": {
+      "h": "2ddfc75d94bd",
+      "t": "**请在创作过程中保存副本。**Agent-Native 安装的是 0.7.3 网页版。0.7.4 的发行说明介绍了恢复副本选项。我们尚未测试恢复功能。"
+    },
+    "rev:texturecraft:qa[1][2]": {
+      "h": "66c7115e5999",
+      "t": "TextureCraft 0.7.4 发行说明"
+    },
+    "rev:texturecraft:qa[2][0]": {
+      "h": "244a478a1cce",
+      "t": "我能在 TextureCraft 中使用 SBSAR 材质吗？"
+    },
+    "rev:texturecraft:qa[2][1]": {
+      "h": "ceaf42a084f1",
+      "t": "**需要调整 SBSAR 文件时，请继续使用 Painter。**TextureCraft 没有列出 SBSAR 导入器。将材质导出为图像后，滑块设置不会保留。TextureCraft 指南称，如果同时安装桌面版 TextureCraft 和独立的 MaterialCraft 应用，在 MaterialCraft 中创建的材质可以保留控制项。"
+    },
+    "rev:texturecraft:qa[2][2]": {
+      "h": "597551e7dbe3",
+      "t": "TextureCraft 可导入的内容"
+    },
+    "rev:texturecraft:qa[3][0]": {
+      "h": "49786061029a",
+      "t": "Claude 或其他 AI 智能体能负责贴图吗？"
+    },
+    "rev:texturecraft:qa[3][1]": {
+      "h": "eb9c76f4314e",
+      "t": "**TextureCraft 指南称，智能体可以烘焙贴图、添加图层、绘画和导出。**这里的相机贴图由其命令行工具完成，没有交给智能体处理。Adobe 也记录了 Painter 的 Python 脚本功能。"
+    },
+    "rev:texturecraft:qa[3][2]": {
+      "h": "ad745ab45ae5",
+      "t": "智能体如何控制 TextureCraft"
+    },
+    "rev:texturecraft:qa[4][0]": {
+      "h": "cc8d6c6bd641",
+      "t": "TextureCraft 项目会占多大空间？"
+    },
+    "rev:texturecraft:qa[4][1]": {
+      "h": "71f465a7e341",
+      "t": "**请为项目文件和导出的图像都预留空间。**一位用户报告称，在 TextureCraft 0.3 中，一个包含四张大型纹理图块和几个图层的项目超过了 1 GB。我们尚未测量当前版本的项目大小。"
+    },
+    "rev:texturecraft:qa[4][2]": {
+      "h": "0fe293652dc2",
+      "t": "关于文件大小的报告"
+    },
+    "rev:texturecraft:rep:fb[0].miss": {
+      "h": "370b2c93eeca",
+      "t": "**启动问题和画笔控制。**一位 Windows 用户无法启动三个较旧版本。另一位用户表示，用数位笔调整画笔大小时很难避免同时改变硬度。"
+    },
+    "rev:texturecraft:rep:fb[0].q[0].text": {
+      "h": "6344b8813616",
+      "t": "TextureCraft 0.7.0、0.7.1 和 0.7.2 在我的 Windows 11 电脑上启动时会关闭"
+    },
+    "rev:texturecraft:rep:fb[0].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026 年"
+    },
+    "rev:texturecraft:rep:fb[0].q[1].text": {
+      "h": "c62e421b1932",
+      "t": "使用数位笔时，很难进行完全水平的拖动。"
+    },
+    "rev:texturecraft:rep:fb[0].q[1].source": {
+      "h": "f299d3f19df5",
+      "t": "GitHub，2026 年，关于调整画笔大小"
+    },
+    "rev:texturecraft:note:painter-projects": {
+      "h": "d1b838a2e1d6",
+      "t": "TextureCraft 0.6.1 版本路线图称，它没有读取 Painter 的 .spp 文件的功能。"
+    },
+    "rev:texturecraft:note:studio-color": {
+      "h": "77641f7e8ca7",
+      "t": "TextureCraft 显示了 OpenColorIO 设置，但不允许使用。"
+    },
+    "rev:texturecraft:note:pen-pressure": {
+      "h": "052116163013",
+      "t": "Adobe 记录了用于调整画笔大小和流量的压感功能。TextureCraft 指南称，桌面浏览器不支持数位笔压感。Mac 和 Linux 应用在 0.7.3 版本中加入了这项功能。我们还没有试用数位笔。"
+    },
+    "rev:texturecraft:note:alembic-models": {
+      "h": "3b125d0159bb",
+      "t": "Adobe 记录了 Alembic 网格导入功能。Painter 和 TextureCraft 都只导入单帧。TextureCraft 不支持较旧的 HDF5 文件。Painter 能否打开这种旧格式尚不清楚。"
+    },
+    "rev:texturecraft:note:layer-masks": {
+      "h": "90a2129bfeeb",
+      "t": "使用蒙版可将图层限制在模型的某个部分。在 TextureCraft 命令行工具中，蒙版让相机金属顶部下方的皮革保持不变。"
+    },
+    "rev:texturecraft:note:smart-materials": {
+      "h": "4c904d76b510",
+      "t": "Adobe 记录了 Metal Edge Wear 生成器。TextureCraft 命令行工具使用边缘磨损蒙版，让镜头周围露出镍层。"
+    },
+    "rev:texturecraft:note:mesh-map-baking": {
+      "h": "25a4fc794352",
+      "t": "烘焙会记录表面曲率等细节，让蒙版能够沿着边缘生效。这个相机模型是用 TextureCraft 命令行工具烘焙的。"
+    },
+    "rev:texturecraft:note:export-presets": {
+      "h": "849cce6a2f13",
+      "t": "Adobe 和 TextureCraft 都列出了适用于 Unreal、Unity 和 Roblox 的预设。TextureCraft 还列出了 Godot 4。"
+    },
+    "rev:texturecraft:note:udim-tiles": {
+      "h": "4dd1054365d6",
+      "t": "Painter 和 TextureCraft 都允许为每个 UV 图块单独设置分辨率。"
+    },
+    "rev:texturecraft:note:auto-unwrap": {
+      "h": "dd028d03c1e7",
+      "t": "TextureCraft 指南称，如果模型没有平面布局，它会创建一个。Adobe 也记录了自动展开功能。"
+    },
+    "rev:texturecraft:note:path-tracing": {
+      "h": "28f42a67b5f6",
+      "t": "Adobe 记录了 Iray 渲染器。TextureCraft 命令行工具渲染了这个相机模型。"
+    },
+    "rev:texturecraft:note:channel-blending": {
+      "h": "674049e8496f",
+      "t": "Painter 和 TextureCraft 都允许分别混合颜色、粗糙度和高度。"
+    },
+    "rev:texturecraft:note:island-fill": {
+      "h": "9aadbfb2be58",
+      "t": "填充单个 UV 岛，例如夹克的一块面板，而不影响相邻部分。"
+    },
+    "rev:texturecraft:note:warp-projection": {
+      "h": "4e619df7e002",
+      "t": "适用于在曲面部件上添加徽标和标签。"
+    },
+    "rev:texturecraft:note:camera-rotation": {
+      "h": "fc642fb29cf1",
+      "t": "Painter 和 TextureCraft 都允许在自由旋转与保持水平的相机视角之间切换。"
+    },
+    "rev:texturecraft:note:flat-view": {
+      "h": "080d7c8492a8",
+      "t": "Painter 和 TextureCraft 都允许旋转、平移和缩放平面布局。"
+    },
+    "orig:substance-3d-painter:plans": {
+      "h": "54b62df936bd",
+      "t": "Adobe 在 Substance 3D Collection 中销售 Painter，价格为每月 $59.99。在 Steam 上，包含 Designer 和 Painter 的 Indie 方案为每月 $24.99；也可以一次性购买 2026 版本，价格为 $199.99，更新持续到 2027 年 3 月。价格查询于 2026 年 12 月。"
+    },
+    "orig:substance-3d-painter:guideLink": {
+      "h": "947f38614ceb",
+      "t": "查看所有 Substance 3D Painter 替代品"
+    },
+    "orig:substance-3d-painter:slides[0].alt": {
+      "h": "8bfe4d6e26df",
+      "t": "Substance 3D Painter 中一台绿色的绘画机器，旁边放着颜料罐，左侧显示材质，右侧显示图层"
+    },
+    "orig:substance-3d-painter:perf.summary": {
+      "h": "f90dfa737707",
+      "t": "在配备 NVIDIA L4 显卡的 Linux 系统上，TextureCraft 的三项任务都更快。打开用于 2K 绘画的 65,536 三角面雕刻网格，TextureCraft 用时 2.6 秒，Material Maker 用时 8.5 秒。将 4096 像素、64 射线的 GPU 环境光遮蔽贴图烘焙为 8 位 PNG，TextureCraft 用时 5.7 秒，Material Maker 用时 24.9 秒。导出三张 4096 像素的 8 位 Unreal Engine PBR 贴图，TextureCraft 用时 2.1 秒，Material Maker 用时 6.4 秒。在我们的 Linux 测试机上，ArmorPaint 将 4K 测试中的着色贴图保存成了纯黑图，因此无法比较其速度。由于我们没有第二个已登录的副本，未对 Substance 3D Painter 计时。"
+    },
+    "orig:substance-3d-painter:perf.scope": {
+      "h": "3fdc7b168284",
+      "t": "在 Linux（NVIDIA L4）上完成三项任务的中位用时：3D 网格、4K GPU 烘焙和 4K PBR 导出，每项各测试五轮 · 2026 年 12 月 26 日"
+    },
+    "orig:substance-3d-painter:perf.method": {
+      "h": "c40530e3e900",
+      "t": "我们于 2026年12月26日，在同一台 Ubuntu 24.04 Linux 机器上测试了 TextureCraft 0.7.4 和 Material Maker 1.8（两者都是使用 Vulkan 的原生 Linux 版本，运行在 NVIDIA L4 上，不涉及浏览器）。机器配置为 16 个虚拟 CPU、62 GB 内存、配备 23 GB VRAM 的 NVIDIA L4 GPU，以及 1920x1080 Xorg 显示器。两个应用都处理了同一个自制模型：一个带有深沟槽和凹陷、包含 65,536 个三角形的雕刻球体，并具有完整的单块 UV。每个应用都以交替顺序运行全部三项任务五次，每次只打开一个应用，并在全新进程中运行，使用预热后的 Vulkan 着色器缓存；以中间值作为结果。每项任务允许耗时 0.1 秒而不扣分，只有至少一个应用耗时达到 1 秒的任务才计入。打开模型的计时从启动开始，直到 2048 像素绘制视口显示雕刻模型并稳定为止：TextureCraft 从全新启动后直接打开 OBJ（包括启动时间）；Material Maker 则额外计入其“新建绘画项目”对话框中的两次等待，分辨率设为 2048x2048。烘焙以 4096x4096 分辨率运行，每个纹素发射 64 条 Vulkan GPU 光线，光线距离为 3.555 个世界单位（即模型包围盒的完整对角线），不使用降噪或抗锯齿；计时到磁盘上生成经验证的 8 位 4096x4096 PNG 为止（TextureCraft 的计时包括将烘焙结果显示在着色后的 3D 视图中，再导出 8 位 PNG）。导出任务会生成三张 4096x4096、8 位 sRGB 的 Unreal Engine PBR PNG 贴图（Base Color 或 Albedo、Normal，以及 ORM 贴图；其中 Red 通道为烘焙后的 4K 环境光遮蔽，Green 通道为中等粗糙度，Blue 通道的 Metallic 值为 0），计时到磁盘上的文件停止变化为止。"
+    },
+    "orig:substance-3d-painter:perf.limits": {
+      "h": "8b3994f42708",
+      "t": "我们在 Linux 上使用 NVIDIA L4 显卡进行了测试，没有在 macOS 或 Windows 上测试。由于没有第二份已登录的副本，我们没有计时 Substance 3D Painter。我们使用 Vulkan 光线追踪支持，从公开源码的 26.11 标签（提交 4ee0896ae5956deac93aa6d83cb805dee9454953）自行构建了 ArmorPaint 1.1；在我们的 Linux 测试机上，ArmorPaint 从 4K 测试中保存的明暗贴图是一片纯黑（无论使用 64 条光线还是默认的 1,024 条光线），因此我们无法比较它的速度。Material Maker 1.8 的绘制视口默认最高支持 2048 像素（4096 像素绘制项目显示为黑色剪影），所以这两款应用都以 2048 像素绘制方式打开了网格。Material Maker 1.8 的绘制项目导出功能无论项目分辨率如何，始终都会输出 128x128 PNG（这是其绘制导出脚本中的上游漏洞），因此 Material Maker 是从材质编辑器导出了相同的 3 张 4096x4096、8 位 Unreal Engine 5 PBR 贴图；该编辑器连接到了烘焙生成的 4K 环境光遮蔽 PNG。在全部 5 轮测试中，我们计时结束后，Material Maker 都立即开始了第二次导出。我们只统计第一次导出。每张结束截图中都能看到第一次导出的完成消息；不进行第二次导出的计时练习耗时相同（6.41 秒与 6.40 秒），即使这项任务耗时翻倍，Material Maker 的评级仍是 D。两张环境光遮蔽贴图的亮度不同，是因为两款应用的计算和保存方式不同：TextureCraft 统计完整的光线命中，并保存线性 8 位灰度 PNG（平均值 208.22，标准差 47.88）；Material Maker 根据表面角度对命中加权，并保存更亮的 8 位 sRGB PNG（平均值 229.95，标准差 24.81）。其余烘焙设置差异包括边缘扩张（TextureCraft 为 32 像素，Material Maker 为 1,024 像素，不过网格覆盖了整个 UV 方形，没有空白边缘）以及自相交偏移（TextureCraft 使用内部偏移值，Material Maker 使用 0.005）。查看任何计时结果之前，我们亲自检查了全部 50 张计入统计的结束截图和贴图缩略图；之后，一位独立盲审者通过了其中 50 张中的 40 张（TextureCraft 的全部 25 张，以及 Material Maker 的 25 张中的 15 张）。他未通过 Material Maker 的 5 张导出结束截图，因为第二次导出的进度框挡住了窗口；还标记了 Material Maker 的 5 张烘焙结束截图，因为 Material Maker 会关闭烘焙窗口，却不显示完成消息。另一位代理独立重新计算了每项得分，结果完全一致。第 5 轮中，Material Maker 有一次启动作废，原因是启动窗口在 20 秒内没有出现；该轮在原处重新干净地完成。全部 6 组应用任务在 5 轮测试中的波动幅度均在 14.5% 以内。去掉任意一轮后，TextureCraft 仍为 A（100 到 100），Material Maker 仍为 D（29.2 到 29.3）；将任一应用的 2 项按截图计时的任务各调整 200 毫秒后，Material Maker 得分为 28.3 到 30.4，仍为 D，TextureCraft 在全部 3 项任务中依然最快。本测试只涵盖 1 个包含 65,536 个三角形的单瓦片网格和 1 次环境光遮蔽烘焙；多 UDIM 道具、曲率或厚度烘焙以及复杂图层堆叠可能会有不同结果。"
+    },
+    "orig:substance-3d-painter:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次运行记录"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.heading": {
+      "h": "6e599e62a901",
+      "t": "较小的纹理能节省多少内存？"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.body": {
+      "h": "e510d976fc7b",
+      "t": "**在这个 TextureCraft 示例中，将宽高都减半，估算值会减少四分之三。**The Budget maps 模组估算的是纹理占用的内存，不包括整个场景。我们尚未检查在游戏引擎中的导出结果。"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.img[0].alt": {
+      "h": "10cdc99166a1",
+      "t": "TextureCraft 中的 The Budget maps 窗口，显示完整分辨率下为 9.33 MB，半分辨率下为 2.33 MB"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.credit[0]": {
+      "h": "82c8403c4507",
+      "t": "The Budget maps 模组"
+    },
+    "gr:reviews/texturecraft:Substance 3D Painter:Performance.s": {
+      "h": "749f25053ed1",
+      "t": "由于我们没有第二个已登录的副本，无法对 Substance 3D Painter 计时并进行公平比较。"
+    },
+    "gr:reviews/texturecraft:Substance 3D Painter:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:reviews/texturecraft:TextureCraft:User feedback.s": {
+      "h": "efd76d68fb17",
+      "t": "我们找到两条近期的亲身体验报告，数量不足以评分。"
+    },
+    "gr:reviews/texturecraft:TextureCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告数量不足"
+    }
+  }
+}

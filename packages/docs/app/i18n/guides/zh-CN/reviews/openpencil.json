@@ -1,0 +1,616 @@
+{
+  "units": {
+    "rev:openpencil:title": {
+      "h": "c9403486a40c",
+      "t": "OpenPencil 评测 2027：它能替代 Figma 吗？"
+    },
+    "rev:openpencil:desc": {
+      "h": "c17bf64a2726",
+      "t": "OpenPencil 可在 Mac、Windows、Linux 和浏览器上免费打开并保存本地 Figma (.fig) 文件，但不支持可点击的多屏原型、Figma 插件或团队共享库。"
+    },
+    "rev:openpencil:edition": {
+      "h": "c4815e2d0f82",
+      "t": "2026 年 12 月 · 在 OpenPencil 0.18.0 桌面应用中进行的文件检查。点击 Get 会在 Agent-Native 中安装网页版。"
+    },
+    "rev:openpencil:intro": {
+      "h": "8b033493b835",
+      "t": "如果你用过 Figma，就会认出左侧的图层和右侧的选中项设置。无需账号即可编辑本地 .fig 文件，但发送回去前请在 Figma 中检查结果。"
+    },
+    "rev:openpencil:v.intro": {
+      "h": "bf24575fffbc",
+      "t": "OpenPencil 是一款适用于 Mac、Windows、Linux 和浏览器的免费设计应用。**收到设计稿后，你可以用它来检查、微调或导出，很方便。**要展示流程或搭建设计系统时，你会感受到它的局限。"
+    },
+    "rev:openpencil:v.good[0]": {
+      "h": "2e74626fb2d1",
+      "t": "**无需转换文件。**OpenPencil 直接使用 Figma 格式。使用 Save As 保存修改，避免覆盖原文件。"
+    },
+    "rev:openpencil:v.good[1]": {
+      "h": "3962e0080901",
+      "t": "**你可以离线工作。**无需登录即可编辑本地设计稿。"
+    },
+    "rev:openpencil:v.good[2]": {
+      "h": "94a7ca1bbdb9",
+      "t": "**AI 是可选的。**OpenPencil 指南称，你可以使用自己付费的 AI 密钥，或在桌面应用中使用 ChatGPT 套餐。我们没有试过这两种方式，你也可以不启用 AI 聊天。"
+    },
+    "rev:openpencil:v.bad[0]": {
+      "h": "eefa05c197f1",
+      "t": "**客户无法点击浏览多屏流程。**目前不支持屏幕间的原型链接。菜单或开关等单个组件可在预览中响应，幻灯片也可以演示，但两者都不能替代 Figma 或 FigCraft 那样的可点击原型。"
+    },
+    "rev:openpencil:v.bad[1]": {
+      "h": "ed1b2b55ca51",
+      "t": "**签字确认前，请在 Figma 中检查设计稿。**我们能判断的 11 个文件在 OpenPencil 中看起来都不一样，不过 20 份返回文件中有 19 份在 Figma 中与原稿一致，只有我们编辑的部分除外。"
+    },
+    "rev:openpencil:v.bad[2]": {
+      "h": "4f602d07b041",
+      "t": "**图片可能会丢失。**在一个设计稿中，OpenPencil 将两张图片显示成灰色方框，并漏掉了 Figma 标志。在另一个文件中，它把五名骑自行车的人显示成黑色剪影，而 FigCraft 显示了他们彩色的上衣。"
+    },
+    "rev:openpencil:v.bad[3]": {
+      "h": "f528596f722c",
+      "t": "**搭建设计系统需要额外花功夫。**你无法在整个设计稿中查找并替换文字，也无法创建新的文字样式和颜色样式。共享的 Figma 库也无法连接。"
+    },
+    "rev:openpencil:choice": {
+      "h": "476a80ef216b",
+      "t": "一款用于查看和编辑 Figma 文件的免费开源替代应用"
+    },
+    "rev:openpencil:reason": {
+      "h": "345214d188ce",
+      "t": "OpenPencil 适合编辑 Figma 文件的副本。可点击原型和团队共享库仍建议使用 Figma。"
+    },
+    "rev:openpencil:slides[0].alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil 中一张虚构的 Weekend 渡轮卡片。选中橙色的 Boarding 徽标并点击 Fill 旁边的加号，会添加灰色填充并盖住橙色。使用 Edit 菜单中的 Undo 可恢复橙色。"
+    },
+    "rev:openpencil:slides[0].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil 中一张虚构的 Weekend 渡轮卡片。选中橙色的 Boarding 徽标并点击 Fill 旁边的加号，会添加灰色填充并盖住橙色。使用 Edit 菜单中的 Undo 可恢复橙色。"
+    },
+    "rev:openpencil:slides[1].alt": {
+      "h": "465b3d864ef8",
+      "t": "OpenPencil 的画布上并排放着三个设计稿：展览节目单、海报和门票，上面都展示了葛饰北斋的富士山版画。左侧是页面和图层，右侧是设计设置。"
+    },
+    "rev:openpencil:headline": {
+      "h": "c0a022bbf5d6",
+      "t": "从 Figma 切换后会有哪些变化？"
+    },
+    "rev:openpencil:body": {
+      "h": "dbdec9bd46d3",
+      "t": "**编辑现有设计比从头搭建设计系统更容易。**文件中已有的样式仍可使用，变量可用于颜色和尺寸，但目前还不能创建新的文字样式或颜色样式。"
+    },
+    "rev:openpencil:result": {
+      "h": "bbba2aaca188",
+      "t": "OpenPencil 的文档列出了 HTML、React 和 Vue 代码导出功能。"
+    },
+    "rev:openpencil:snag": {
+      "h": "399fa9787c01",
+      "t": "它没有像 Figma Dev Mode 那样完整的检查视图。"
+    },
+    "rev:openpencil:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:openpencil:tradeoff": {
+      "h": "7b5d17a09034",
+      "t": "文档中介绍了自动布局、组件和变量，**但目前不支持屏幕间的原型链接。**Agent-Native 版本也没有实时房间和托管库。"
+    },
+    "rev:openpencil:takeaway": {
+      "h": "d97a37dc8957",
+      "t": "**如果你主要是查看设计稿、进行小幅修改或导出图片，可以切换到 OpenPencil。**无需账号即可编辑本地 Figma 文件。**如果你要展示原型、依赖插件或共享团队库，请继续使用 Figma。**"
+    },
+    "rev:openpencil:feedback": {
+      "h": "8d80afced0d4",
+      "t": "一位用户用 OpenPencil 替代 Figma。另一位用户觉得它不适合快速绘制，速度太慢。"
+    },
+    "rev:openpencil:perf": {
+      "h": "7b69ff45fc48",
+      "t": "FigCraft 大约 1.5 秒就打开了我们的大型设计稿，OpenPencil 则用了约 12.6 秒。复制页面上的所有内容，FigCraft 用了 0.6 秒，OpenPencil 用了 4.5 秒；将一个画板导出为大型 PNG，分别用了 1.2 秒和 2 秒。打开大文件时，你最容易注意到速度差异。这次测试只用了一个包含 9,704 个图层的设计稿，因此小文件的体验可能会接近得多。FigCraft 在从租用的 Mac 上复制出来的浏览器中运行，计时不包括加载网页版应用的时间。本次测试没有包含 Figma 和 Agent-Native Design。"
+    },
+    "rev:openpencil:method[0][0]": {
+      "h": "30bef1721906",
+      "t": "Figma 是其自身格式的参照，因此我们没有单独测试。它在总体评分中按满分计算。"
+    },
+    "rev:openpencil:method[1][0]": {
+      "h": "b57c335eb446",
+      "t": "我们在 OpenPencil 0.18.0 桌面应用中试用了 21 个设计稿，并在 Mac 上保存了 20 份副本。一个设计稿在 Linux 上超时，其重复测试结果未计入。"
+    },
+    "rev:openpencil:method[2][0]": {
+      "h": "66a07647c154",
+      "t": "Figma 无需修复就打开了全部 20 份副本，并且每份副本中编辑过的标题都保持准确、位置不变且可编辑。除这处编辑外，20 份文件中的 19 份在 Figma 中与原稿一致。"
+    },
+    "rev:openpencil:method[3][0]": {
+      "h": "09f8fef44808",
+      "t": "我们能判断的 11 个设计稿在 OpenPencil 中打开后看起来都不一样，因此这些文件以及超时的文件都计为失败。其余九个文件因无法检查它们在 OpenPencil 中最初的显示效果，所以未纳入统计。"
+    },
+    "rev:openpencil:method[4][0]": {
+      "h": "002e364471a3",
+      "t": "我们在 Safari 中使用 Figma 比较原稿和返回的副本，并运行 Figma 的字体助手，因为桌面端登录失败。对于两个设计稿，编辑用 Mac 和检查用 Mac 上的 Avenir 和 Avenir Next 版本不同。"
+    },
+    "rev:openpencil:method[5][0]": {
+      "h": "2861c7cda80b",
+      "t": "我们检查了"
+    },
+    "rev:openpencil:method[5][1]": {
+      "h": "4dedc3689086",
+      "t": "OpenPencil 的本地 MCP 连接"
+    },
+    "rev:openpencil:method[5][2]": {
+      "h": "ab68afe43f9d",
+      "t": "的代码，并阅读了"
+    },
+    "rev:openpencil:method[5][3]": {
+      "h": "09c0838f61dd",
+      "t": "Figma 的 MCP 指南"
+    },
+    "rev:openpencil:method[5][4]": {
+      "h": "57271db69bb6",
+      "t": "。我们没有运行这两个服务器。"
+    },
+    "rev:openpencil:method[6][0]": {
+      "h": "35d0bddfe9ac",
+      "t": "功能评分依据"
+    },
+    "rev:openpencil:method[6][1]": {
+      "h": "3f5e667afa3a",
+      "t": "OpenPencil 的文档"
+    },
+    "rev:openpencil:method[6][2]": {
+      "h": "c6cd6f6d03d4",
+      "t": "和 Agent-Native 版本的设置。我们没有测试实时编辑或 AI 聊天。"
+    },
+    "rev:openpencil:method[7][0]": {
+      "h": "e2f0698615e4",
+      "t": "开发评分是指自首次发布以来，有公开版本的完整自然月占比，最多统计最近 12 个月。OpenPencil 于 March 1, 2026 首次发布，6 月和 7 月没有发布版本。"
+    },
+    "rev:openpencil:compat.heading": {
+      "h": "9286d9b4a3c7",
+      "t": "队友能在 Figma 中继续处理这个文件吗？"
+    },
+    "rev:openpencil:compat.body": {
+      "h": "a442126490af",
+      "t": "OpenPencil 的指南提醒，即使你没有编辑，复杂设计稿中的颜色、文字和部分组件也可能发生变化。"
+    },
+    "rev:openpencil:compat.evidence": {
+      "h": "e818ccb1977c",
+      "t": "OpenPencil 关于 Figma 文件的说明"
+    },
+    "rev:openpencil:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你需要做的"
+    },
+    "rev:openpencil:compat.table.takeaway": {
+      "h": "8bbbd44a8061",
+      "t": "使用 Save As，并在把复杂的 .fig 文件发给队友前，先在 Figma 中检查。"
+    },
+    "rev:openpencil:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:openpencil:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:openpencil:compat.table.row[0].c[0]": {
+      "h": "102741a2c994",
+      "t": "20 份中有 19 份在 Figma 中一致"
+    },
+    "rev:openpencil:compat.table.row[0].c[1]": {
+      "h": "c68932f9666b",
+      "t": "Figma 在 Mac 上打开了全部 20 份由 OpenPencil 0.18.0 保存的副本，其中 19 份除我们编辑的部分外都与原稿一致。我们能判断的 11 个设计稿在 OpenPencil 中打开后看起来都不一样，另有一个设计稿在 Linux 应用中超时。"
+    },
+    "rev:openpencil:compat.table.row[1].c[0]": {
+      "h": "5af8de185be2",
+      "t": "样式保留，库无法连接"
+    },
+    "rev:openpencil:compat.table.row[1].c[1]": {
+      "h": "cdfa16814d73",
+      "t": "OpenPencil 的指南称，已有样式仍可使用，但无法创建新的文字样式或颜色样式。如果团队需要同步更新，请继续使用 Figma，因为 OpenPencil 无法连接 Figma 的共享库。"
+    },
+    "rev:openpencil:compat.table.row[2].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "不支持"
+    },
+    "rev:openpencil:compat.table.row[2].c[1]": {
+      "h": "01cc560fc55a",
+      "t": "你无法安装 Figma 插件；会编程的人可以改用小型 Figma 脚本。"
+    },
+    "rev:openpencil:story:edit-a-figma-file.heading": {
+      "h": "5fdba259f9a0",
+      "t": "你能用 OpenPencil 修复 Figma 文件中的内容吗？"
+    },
+    "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
+      "h": "af701430878b",
+      "t": "**如果只是快速修改文字，OpenPencil 是个不错的选择。**无需账号即可编辑本地 .fig 文件并保存副本。回到 Figma 后，20 份副本中有 19 份除我们编辑的部分外都与原稿一致。"
+    },
+    "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
+      "h": "ef4aa2ac0ccc",
+      "t": "我们能判断的 11 个设计稿在 OpenPencil 中看起来都不一样，因此请在 Figma 中检查最终版式。在这个 IT-Wallet 文件中，Mac 应用提示有五种字体缺失或被替换，这可能会改变换行位置。"
+    },
+    "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
+      "h": "8def77b8f98f",
+      "t": "IT-Wallet 标题下方选中的文字。OpenPencil 提示有五种字体不可用或已被替换。"
+    },
+    "rev:openpencil:story:edit-a-figma-file.b[2].img[0].detail": {
+      "h": "8b3795aa2539",
+      "t": "Mac"
+    },
+    "rev:openpencil:story:edit-a-figma-file.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "Designers Italia 制作的 IT-Wallet"
+    },
+    "rev:openpencil:story:edit-a-figma-file.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openpencil:story:edit-a-figma-file.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:design-system.heading": {
+      "h": "28d90a43b6f8",
+      "t": "可以在 OpenPencil 中使用设计系统吗？"
+    },
+    "rev:openpencil:story:design-system.b[0].t[0]": {
+      "h": "ee2a9c921a31",
+      "t": "**复用组件比管理团队库更简单。**在这个 IT-Wallet 页眉中，Mac 应用显示了 Color、Navigation 和 User Status 选项。OpenPencil 还提示此文件中有五种字体缺失或已被替换。"
+    },
+    "rev:openpencil:story:design-system.b[1].t[0]": {
+      "h": "586f309cd278",
+      "t": "OpenPencil 的指南称，现有样式仍可使用，但您无法创建新的文本样式或颜色样式。如果您的团队希望在一个库中所做的更改同步到每个文件，请继续使用 Figma。OpenPencil 无法连接到 Figma 的共享库。"
+    },
+    "rev:openpencil:story:design-system.b[2].img[0].alt": {
+      "h": "24131582a67f",
+      "t": "在 OpenPencil 中选中的 IT-Wallet 页眉，带有 Color、Navigation 和 User Status 选项，并显示五种字体缺失或已被替换的警告。"
+    },
+    "rev:openpencil:story:design-system.b[2].img[0].detail": {
+      "h": "8b3795aa2539",
+      "t": "Mac"
+    },
+    "rev:openpencil:story:design-system.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "Designers Italia 的 IT-Wallet"
+    },
+    "rev:openpencil:story:design-system.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:openpencil:story:design-system.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:spacing.heading": {
+      "h": "4a1e67c71dbc",
+      "t": "如果您用过 Figma，自动布局会不会让您觉得熟悉？"
+    },
+    "rev:openpencil:story:spacing.b[0].t[0]": {
+      "h": "87853bd70e98",
+      "t": "**Figma 的间距控件更容易找到。**两个应用都有这些控件，但 Figma 标注了 Gap 和 Padding，OpenPencil 则使用图标。如果您还在了解项目之间的间距与边缘周围留白的区别，这一点就很重要。"
+    },
+    "rev:openpencil:story:spacing.b[1].t[0]": {
+      "h": "70d960d28e9b",
+      "t": "两张图片显示的间距都是零。我们尚未检查更改这些数值后，布局是否会相同。"
+    },
+    "rev:openpencil:story:spacing.b[2].img[0].alt": {
+      "h": "8b1c8c6a051e",
+      "t": "Figma 的自动布局面板标注了 Gap 和 Padding。两者都设为零。"
+    },
+    "rev:openpencil:story:spacing.b[2].img[1].alt": {
+      "h": "2395c3f46ce4",
+      "t": "OpenPencil 的 Mac 应用在间距字段旁显示图标，所有数值都设为零。"
+    },
+    "rev:openpencil:story:spacing.b[2].img[1].detail": {
+      "h": "8b3795aa2539",
+      "t": "Mac"
+    },
+    "rev:openpencil:story:spacing.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "Designers Italia 的 IT-Wallet"
+    },
+    "rev:openpencil:story:spacing.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:openpencil:story:spacing.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:developer-handoff.heading": {
+      "h": "c6867ac37090",
+      "t": "可以向开发者交付什么？"
+    },
+    "rev:openpencil:story:developer-handoff.b[0].t[0]": {
+      "h": "29587cba43a4",
+      "t": "**开发者可以在任一应用中查看字体设置。**两者都显示相同的 40 像素标题、48 像素行高和深灰色。"
+    },
+    "rev:openpencil:story:developer-handoff.b[1].t[0]": {
+      "h": "987e57eb8bd1",
+      "t": "Figma 显示 CSS，但这里最后一行被截断了。OpenPencil 网页版显示 Design JSX。"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].t[0]": {
+      "h": "46c4c16e81c9",
+      "t": "要查看整个布局的尺寸，Figma 有更完整的检查视图；完整 Dev Mode 需要 Dev 或 Full 席位。OpenPencil 的文档说明支持导出 HTML、React 和 Vue，但我们尚未尝试复用这些代码。"
+    },
+    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
+      "h": "7336298e2ce6",
+      "t": "**如果您使用 AI 编程助手，所用版本很重要。**Figma 的 MCP 服务器可以把设计传给它，而 OpenPencil 的本地 MCP 服务器需要桌面应用或开发环境，且无法在通过 Get 安装的网页版中运行。"
+    },
+    "rev:openpencil:story:developer-handoff.b[4].img[0].alt": {
+      "h": "4eeb5eebb8db",
+      "t": "Figma 的 Dev Mode 显示了标题的大小、行高和颜色，CSS 列表只显示了一部分。"
+    },
+    "rev:openpencil:story:developer-handoff.b[4].img[1].alt": {
+      "h": "59dbf6d87062",
+      "t": "OpenPencil 中同一标题的 Design JSX 显示大小为 40、行高为 48、颜色为 #1A1A1A。"
+    },
+    "rev:openpencil:story:developer-handoff.b[4].img[1].detail": {
+      "h": "4b5e57f6eb2f",
+      "t": "网页"
+    },
+    "rev:openpencil:story:developer-handoff.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "Designers Italia 的 IT-Wallet"
+    },
+    "rev:openpencil:story:developer-handoff.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:openpencil:story:developer-handoff.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:openpencil:qa[0][0]": {
+      "h": "e7f0b53b0172",
+      "t": "有两个叫 OpenPencil 的应用吗？"
+    },
+    "rev:openpencil:qa[0][1]": {
+      "h": "96b4034b0404",
+      "t": "**是的，而且它们互不相关。**这个应用的网址是 openpencil.dev，可以处理 Figma 文件。另一个使用自己的文件格式，下载前请确认网址。"
+    },
+    "rev:openpencil:qa[0][2]": {
+      "h": "4c0dd0b5c56c",
+      "t": "关于两个 OpenPencil 的开发者"
+    },
+    "rev:openpencil:qa[1][0]": {
+      "h": "9619ea5c61e9",
+      "t": "可以把我们的设计系统迁移到 OpenPencil 吗？"
+    },
+    "rev:openpencil:qa[1][1]": {
+      "h": "6a59eafc9b91",
+      "t": "**您可以复用现有样式，也可以为颜色和尺寸设置变量，但无法创建或编辑样式。**Figma 的团队库无法连接，因此您需要发布 OpenPencil 库，才能在不同文件之间共享部分内容。"
+    },
+    "rev:openpencil:qa[1][2]": {
+      "h": "2c8235daaf19",
+      "t": "从 Figma 转到 OpenPencil"
+    },
+    "rev:openpencil:qa[2][0]": {
+      "h": "2cbf04fffd1e",
+      "t": "可以在 OpenPencil 中制作可点击的原型吗？"
+    },
+    "rev:openpencil:qa[2][1]": {
+      "h": "fa31ddf197a1",
+      "t": "**暂时不行。**单个组件（例如开关）可以在预览中响应操作，但您无法将一个屏幕链接到下一个屏幕。"
+    },
+    "rev:openpencil:qa[2][2]": {
+      "h": "b40423d89f28",
+      "t": "OpenPencil 的 Figma 功能"
+    },
+    "rev:openpencil:qa[3][0]": {
+      "h": "60a156e23a7e",
+      "t": "在 OpenPencil 中使用 AI 需要付费吗？"
+    },
+    "rev:openpencil:qa[3][1]": {
+      "h": "b987688235fc",
+      "t": "**设计免费。**使用 AI 时，您可以使用自己的服务密钥、本地模型，或 OpenPencil 云套餐提供的额度。\n\n桌面应用也可以使用 ChatGPT 套餐或编程助手。我们尚未试用聊天功能。"
+    },
+    "rev:openpencil:qa[3][2]": {
+      "h": "0c0cbbc8e643",
+      "t": "OpenPencil 的 AI 服务"
+    },
+    "rev:openpencil:qa[4][0]": {
+      "h": "8dddc1ae46ed",
+      "t": "可以从 OpenPencil 导出什么？"
+    },
+    "rev:openpencil:qa[4][1]": {
+      "h": "e632d4f0d160",
+      "t": "**PNG、JPG、WebP、SVG、PDF 和 PowerPoint**，其文档如此说明。"
+    },
+    "rev:openpencil:qa[4][2]": {
+      "h": "b40423d89f28",
+      "t": "OpenPencil 的 Figma 功能"
+    },
+    "rev:openpencil:qa[5][0]": {
+      "h": "8e9a4d6235ca",
+      "t": "OpenPencil 可以免费用于付费项目吗？"
+    },
+    "rev:openpencil:qa[5][1]": {
+      "h": "f857f6666aab",
+      "t": "**可以。**该应用采用允许商业使用的开源许可证，文件数量不受限制。可选的云套餐提供更多存储空间、更多编辑者和 AI 额度。"
+    },
+    "rev:openpencil:qa[5][2]": {
+      "h": "ec1b5048a618",
+      "t": "OpenPencil 与 Figma 对比"
+    },
+    "rev:openpencil:qa[6][0]": {
+      "h": "d35bfd4806ed",
+      "t": "需要账户吗？"
+    },
+    "rev:openpencil:qa[6][1]": {
+      "h": "699bfcd6c335",
+      "t": "**在电脑上打开和编辑文件不需要。**只有使用 OpenPencil 云服务时才需要登录。"
+    },
+    "rev:openpencil:qa[6][2]": {
+      "h": "6e731bd2749a",
+      "t": "OpenPencil 的协作功能"
+    },
+    "rev:openpencil:qa[7][0]": {
+      "h": "c1c519dc3034",
+      "t": "其他人可以和我一起编辑文件吗？"
+    },
+    "rev:openpencil:qa[7][1]": {
+      "h": "d4502527390b",
+      "t": "**Agent-Native 版本不包含实时协作房间。**在原版应用中，OpenPencil 称任何拥有链接的人都可以无需账户进行编辑，前提是有人持有该文件并保持在线。"
+    },
+    "rev:openpencil:qa[7][2]": {
+      "h": "6e731bd2749a",
+      "t": "OpenPencil 的协作功能"
+    },
+    "rev:openpencil:note:prototypes": {
+      "h": "c528a3ee74c3",
+      "t": "OpenPencil 暂时无法将一个屏幕链接到另一个屏幕，不过单个组件（例如开关）可以响应操作。"
+    },
+    "rev:openpencil:note:plugins": {
+      "h": "095bbdacf649",
+      "t": "您无法在 OpenPencil 中安装 Figma 的插件。会编程的人可以运行为 Figma 编写的小型脚本。"
+    },
+    "rev:openpencil:note:libraries": {
+      "h": "115c5d8e9604",
+      "t": "其他人只能通过您设置的存储空间或 OpenPencil 云服务使用您的库。Agent-Native 版本会将库保存在您自己的电脑上。"
+    },
+    "rev:openpencil:note:live-editing": {
+      "h": "aeabd5624eef",
+      "t": "OpenPencil 可以通过链接打开实时协作房间，无需账户。我们尚未试用，Agent-Native 版本也不包含此功能。"
+    },
+    "rev:openpencil:note:version-history": {
+      "h": "728c3f121424",
+      "t": "OpenPencil 仅为云服务上的文件提供版本历史记录，目前该功能仍处于预览阶段。"
+    },
+    "rev:openpencil:note:handoff": {
+      "h": "e299be37b930",
+      "t": "OpenPencil 的文档说明支持导出代码，但没有完整的检查视图。Figma 的完整 Dev Mode 需要 Dev 或 Full 席位。"
+    },
+    "rev:openpencil:note:ai": {
+      "h": "1539dfdcb2ae",
+      "t": "Figma 的 AI 有额度限制。OpenPencil 的文档提到了 AI 聊天功能，我们尚未试用。"
+    },
+    "rev:openpencil:note:own-ai": {
+      "h": "47ca2206415e",
+      "t": "OpenPencil 可搭配您自己的付费 AI 账号使用，也可在桌面应用中搭配您的 ChatGPT 套餐使用。我们无法确认 Figma 是否支持搭配您自己的 AI 账号使用。"
+    },
+    "rev:openpencil:note:own-files": {
+      "h": "ed4f5b1d82a2",
+      "t": "Figma 会将您的文件保存在其服务器上，您也可以保存副本。OpenPencil 会将普通文件保存在您的电脑上。"
+    },
+    "rev:openpencil:note:open-figma": {
+      "h": "0ea98724b3a5",
+      "t": "OpenPencil 可直接处理本地 Figma 文件。使用 Save As 保留原文件。"
+    },
+    "rev:openpencil:note:save-figma": {
+      "h": "5ac60adaa5e4",
+      "t": "OpenPencil 的指南建议您在将复杂设计发回之前，先在 Figma 中检查。"
+    },
+    "rev:openpencil:note:components": {
+      "h": "7ed32cc3e590",
+      "t": "更改主按钮后，Figma 和 OpenPencil 中的所有副本都会随之更新。"
+    },
+    "rev:openpencil:note:auto-layout": {
+      "h": "6dd2f4258bd1",
+      "t": "两者都可以随着内容变化调整设计大小和间距。"
+    },
+    "rev:openpencil:note:comments": {
+      "h": "b92d24e2701c",
+      "t": "两者都可以将评论固定在您指定的位置。"
+    },
+    "rev:openpencil:note:shape-tools": {
+      "h": "45187050f701",
+      "t": "两者都可以绘制矩形、椭圆、直线和自定义形状。"
+    },
+    "orig:figma:plans": {
+      "h": "dcdc412d4f4c",
+      "t": "Figma 免费套餐包含无限量草稿和每日 AI 积分。Professional 套餐的 Full design seat **每月 $16，按年计费；或按月计费，每月 $20**。Developer seat 为 $12 或 $15，Collab seat 为 $3 或 $5。Organization 套餐的 Full seat 为 $55，Enterprise 套餐为 $90，均按年计费。仅查看和评论的用户免费。信息核实于 2026 年 12 月。"
+    },
+    "orig:figma:guideLink": {
+      "h": "691a7b678b43",
+      "t": "免费 Figma 替代品对比"
+    },
+    "orig:figma:win.alt": {
+      "h": "23958de20687",
+      "t": "在 Figma 中打开的数字钱包网页，左侧显示图层，右侧显示页面设置"
+    },
+    "orig:figma:slides[0].alt": {
+      "h": "715dacfd0a02",
+      "t": "在 Figma 中打开的数字钱包网页"
+    },
+    "orig:figma:slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[1].alt": {
+      "h": "f9ab1432aef6",
+      "t": "在 Figma 中选中的 Download PDF 按钮，右侧显示其组件设置"
+    },
+    "orig:figma:slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[2].alt": {
+      "h": "512c61e79bc8",
+      "t": "在 Figma 中选中的页面标题，右侧显示其文本样式"
+    },
+    "orig:figma:slides[2].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:ch[0].fit": {
+      "h": "db990fde3454",
+      "t": "适合想要开源设计服务器和原型工具的团队"
+    },
+    "orig:figma:perf.summary": {
+      "h": "7b69ff45fc48",
+      "t": "FigCraft 打开我们的大型设计约需 1.5 秒，OpenPencil 约需 12.6 秒。复制页面上的所有内容，FigCraft 用时 0.6 秒，OpenPencil 用时 4.5 秒；将一个画板导出为大型 PNG，FigCraft 用时 1.2 秒，OpenPencil 用时 2 秒。打开大文件时，这种差异最明显。本次测试使用了一个包含 9,704 个图层的设计，因此小文件的体验可能会接近许多。FigCraft 在租用的 Mac 上通过浏览器运行，测试用时不包括加载网页应用的时间。Figma 和 Agent-Native Design 未参与本次测试。"
+    },
+    "orig:figma:perf.scope": {
+      "h": "4caf44f3fb55",
+      "t": "同一设计的三项任务中位用时 · 2026 年 12 月 25 日"
+    },
+    "orig:figma:perf.method": {
+      "h": "8deb3152cb41",
+      "t": "我们于 2026 年 12 月 25 日在同一台 Mac mini（M4、10 核、16 GB 内存、macOS 26.6.2）上测试了 OpenPencil 0.18.0（Mac 应用）和 FigCraft 0.20.0（Chrome 159 中运行），测试时未连接互联网。两款应用打开的是同一个公开设计，包含 9,704 个图层和 36 张图片。每款应用的每项任务都运行三次。OpenPencil 的打开用时差异较大，因此两款应用又各自打开该设计两次。统计时采用中间值。每款应用每项任务均可获得 0.1 秒，不扣分。"
+    },
+    "orig:figma:perf.limits": {
+      "h": "3a7538203c91",
+      "t": "打开用时从交付文件（19.6 MB，36 张图片）开始计算，直到页面完全绘制完成。复制用时从按下 Cmd+D 开始计算，直到两个副本都绘制完成且窗口不再发生变化。导出用时由两段等待时间相加：从点击 Export 到应用显示导出窗口，以及从点击保存到文件写入完成。OpenPencil 第一次打开用时为 15.8 秒，之后四次为 12.4 到 12.7 秒。OpenPencil 替换了 Mac 上没有安装的五种字体。FigCraft 对部分矢量线条样式和图片滤镜进行了近似处理。设计中的 75 个对象有五个处于隐藏状态。OpenPencil 也会复制这些对象，FigCraft 则会将其排除。FigCraft 还会跳过 23 个锁定对象，因此我们在计时前先解锁了这些对象。另一位读者在不知道用时的情况下，对比了两款应用中整个页面和五个画板的图片。从图片来看，没有内容缺失。我们根据窗口截图计时。FigCraft 打开文件时，相邻截图之间最多相差 0.9 秒，因此它可能实际完成得比记录的用时稍早。即使按最早可能的时间计算，两个等级也不变。无论去掉哪一轮单次测试，FigCraft 在三项任务中都更快，两个等级也都不变。我们确认操作前应用处于前台，但没有全程录屏，因此短暂中断可能没有被发现。"
+    },
+    "orig:figma:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次运行结果"
+    },
+    "hl:openpencil[0].text": {
+      "h": "3af85a2bb102",
+      "t": "我一直把 OpenPencil 当作 Figma 的直接替代品使用，对我的需求来说效果不错。"
+    },
+    "hl:openpencil[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:openpencil[1].text": {
+      "h": "de4f162dc075",
+      "t": "我试了 openpencil，感觉很卡，总体上也影响我专注于想做的事。"
+    },
+    "hl:openpencil[1].source": {
+      "h": "2cbd504c585d",
+      "t": "Open Source Design 论坛，2026"
+    },
+    "gr:reviews/openpencil:Figma:Performance.s": {
+      "h": "98bfb9f72a50",
+      "t": "我们在未连接互联网的情况下测试了 FigCraft 和 OpenPencil。Figma 会在线保存文件，因此其用时会包含服务器和网络连接所耗的时间。"
+    },
+    "gr:reviews/openpencil:Figma:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:reviews/openpencil:OpenPencil:User feedback.s": {
+      "h": "3ff8c6866903",
+      "t": "我们核实到的关于 OpenPencil 设计编辑器的一手评价少于 10 条，因此没有对用户反馈评分。"
+    },
+    "gr:reviews/openpencil:OpenPencil:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    },
+    "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
+      "h": "42aeeae76c56",
+      "t": "Agent-Native Design 的正式版需要托管数据库和登录设置，因此我们无法像测试 FigCraft 和 OpenPencil 那样，在本地运行并计时。"
+    },
+    "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    }
+  }
+}

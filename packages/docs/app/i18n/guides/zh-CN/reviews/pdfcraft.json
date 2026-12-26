@@ -1,0 +1,556 @@
+{
+  "units": {
+    "rev:pdfcraft:title": {
+      "h": "30214362b79b",
+      "t": "PdfCraft 评测：2027 年可以取消 Acrobat 吗？"
+    },
+    "rev:pdfcraft:desc": {
+      "h": "e17037b0e5f6",
+      "t": "PdfCraft 是一款免费的 PDF 编辑器，可用于合并文件、调整页面顺序和填写表单。在我们的测试中，改动一个词就让版面发生了偏移，涂黑遮盖的文字也仍然存在。"
+    },
+    "rev:pdfcraft:edition": {
+      "h": "ecbda568ae8f",
+      "t": "测试于 2026 年 12 月 · PdfCraft 0.23.2 for Mac、命令行工具和网页版"
+    },
+    "rev:pdfcraft:v.intro": {
+      "h": "cfa058a1ad0d",
+      "t": "**需要移动整页时，PdfCraft 最实用。** 修改页面上的内容就没那么好预测了。用 PdfCraft 的命令行工具改正一个词，周围的文字就发生了偏移。点击 Get 会安装网页版，它在你的电脑上运行。"
+    },
+    "rev:pdfcraft:v.good[0]": {
+      "h": "21ca66072289",
+      "t": "**长篇 PDF 很容易浏览。** Mac 应用会将页面显示为缩略图。用命令行工具合并两个 PDF 后，每个文件都会有一个书签，原有书签则列在其下方。"
+    },
+    "rev:pdfcraft:v.good[1]": {
+      "h": "a51980df508e",
+      "t": "**普通表单可以填写。** 我们在 Mac 上用 PdfCraft 的命令行工具保存的答案，在另一个阅读器中也能看到。我们试了三份表单，没有在 Acrobat 中检查；如果收件人使用 Acrobat，请在其中检查一下。"
+    },
+    "rev:pdfcraft:v.good[2]": {
+      "h": "900918efc807",
+      "t": "**桌面应用可离线使用。** 无需注册账号，开发者称他们不会收集使用数据。应用提供 Mac、Windows 和 Linux 版本。"
+    },
+    "rev:pdfcraft:v.good[3]": {
+      "h": "52011b3dbaed",
+      "t": "**网页版不会改动原文件。** 点击 Save 后，Downloads 中会保存一个新副本。我们在 Agent-Native Desktop 0.2.2099 中用 PdfCraft 0.23.2 验证了这一点。"
+    },
+    "rev:pdfcraft:v.bad[0]": {
+      "h": "23f8b83a6bfb",
+      "t": "**敏感信息遮盖不要依赖它。** 在 Mac 应用中涂黑一个小标签时，标签后面的照片也被擦掉了。使用命令行工具时，那个词仍然留在屏幕阅读器可以读取的隐藏图片描述中。"
+    },
+    "rev:pdfcraft:v.bad[1]": {
+      "h": "c5b956adabe1",
+      "t": "**小改动也可能让版面偏移。** 用命令行工具替换一个词后，页面上的项目符号和缩进都移了位置。开发者也提醒，导出到 Word 会丢失版面。"
+    },
+    "rev:pdfcraft:v.bad[2]": {
+      "h": "6738bc2dfa8d",
+      "t": "**需要纸质副本前，先试试打印。** 在 Agent-Native Desktop 中点击 Print 没有任何反应。同一个网页版在 Chrome 中打开了打印窗口。用户还反映，即使勾选了灰度打印，打印出来仍是彩色页面；纸张尺寸也会从 A4 变成 A3。"
+    },
+    "rev:pdfcraft:v.bad[3]": {
+      "h": "af3bd532ee4b",
+      "t": "**使用命令行工具时，请指定新文件名。** 默认情况下，它会覆盖原文件；我们不指定文件名保存时就是如此。"
+    },
+    "rev:pdfcraft:choice": {
+      "h": "01b692a07a81",
+      "t": "用起来像 Acrobat 的免费 PDF 编辑器"
+    },
+    "rev:pdfcraft:reason": {
+      "h": "7013e9bf3a5f",
+      "t": "PdfCraft 可以免费合并 PDF 和调整页面顺序。如果修改文字或删除私人信息，请仔细检查结果。"
+    },
+    "rev:pdfcraft:win.alt": {
+      "h": "9d671fbf382f",
+      "t": "PdfCraft 中的旅行指南页面，左侧是工具栏，中间的缩略图中选中了一页"
+    },
+    "rev:pdfcraft:slides[0].alt": {
+      "h": "021490284b6d",
+      "t": "PdfCraft 的 Organize pages 视图，显示一个虚构的三页 PDF。点击第二页下方的旋转按钮，页面会顺时针旋转；旋转四次，每次四分之一圈后恢复正向。"
+    },
+    "rev:pdfcraft:slides[0].clip.alt": {
+      "h": "021490284b6d",
+      "t": "PdfCraft 的 Organize pages 视图，显示一个虚构的三页 PDF。点击第二页下方的旋转按钮，页面会顺时针旋转；旋转四次，每次四分之一圈后恢复正向。"
+    },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft 的 Organize pages 视图，显示一个虚构的两页 PDF。点击第 2 页缩略图会选中该页，并将 Pages selected 从 1 改为 2；再点击第 1 页缩略图，则会重新选中该页。"
+    },
+    "rev:pdfcraft:slides[1].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft 的 Organize pages 视图，显示一个虚构的两页 PDF。点击第 2 页缩略图会选中该页，并将 Pages selected 从 1 改为 2；再点击第 1 页缩略图，则会重新选中该页。"
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "4636059a8485",
+      "t": "PdfCraft 的文字校正视图，显示一个虚构的纯图片页面。运行 OCR 后，它会识别出 Harbor ferry at nine 这一行，并在四个词上分别画出方框。"
+    },
+    "rev:pdfcraft:slides[2].caption": {
+      "h": "0f07397b7d54",
+      "t": "该页面是虚构的。"
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "4636059a8485",
+      "t": "PdfCraft 的文字校正视图，显示一个虚构的纯图片页面。运行 OCR 后，它会识别出 Harbor ferry at nine 这一行，并在四个词上分别画出方框。"
+    },
+    "rev:pdfcraft:slides[2].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "该页面是虚构的。"
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "9998b5e8c7fc",
+      "t": "在 PdfCraft 中打开的 NASA《Earth at Night》，左侧是工具列表，中间是双页视图，右侧是书签"
+    },
+    "rev:pdfcraft:slides[3].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[4].alt": {
+      "h": "05f1fb7959f0",
+      "t": "PdfCraft for Mac 中的页面缩略图，选中的是一页介绍埃特纳火山的内容。"
+    },
+    "rev:pdfcraft:slides[4].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[5].alt": {
+      "h": "23884d1c08c4",
+      "t": "在 PdfCraft 中遮盖 PDF 页面的一部分。"
+    },
+    "rev:pdfcraft:slides[5].clip.alt": {
+      "h": "23884d1c08c4",
+      "t": "在 PdfCraft 中遮盖 PDF 页面的一部分。"
+    },
+    "rev:pdfcraft:slides[6].alt": {
+      "h": "a813b78ade76",
+      "t": "PdfCraft for Mac 中选中了一段文字，下方是埃特纳火山的照片。"
+    },
+    "rev:pdfcraft:slides[6].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:headline": {
+      "h": "70954e1bd173",
+      "t": "和 Acrobat 相比，PdfCraft 用起来怎么样？"
+    },
+    "rev:pdfcraft:body": {
+      "h": "5175e1479d45",
+      "t": "**浏览书签时，文档仍然清晰可见。** PdfCraft for Mac 将编辑、转换和签名工具放在顶部，和 Acrobat Pro 很像。"
+    },
+    "rev:pdfcraft:result": {
+      "h": "f8ff450b8b46",
+      "t": "两个应用都能并排显示两页；当地图或照片跨页时，这很方便。"
+    },
+    "rev:pdfcraft:snag": {
+      "h": "f9498565c402",
+      "t": "PdfCraft for Mac 会将部分工具标为 “Ready”，并将其他工具置灰。熟悉的按钮不一定表示该功能可用。"
+    },
+    "rev:pdfcraft:comparison": {
+      "h": "a29d70e0a4bc",
+      "t": "功能：PdfCraft 能取代 Acrobat 吗？"
+    },
+    "rev:pdfcraft:tradeoff": {
+      "h": "eeae212024fa",
+      "t": "PdfCraft 支持阅读、批注和调整页面顺序，**但无法像 Acrobat 一样添加可信的签名时间戳**，也不能在不使用其他应用的情况下直接从纸质扫描仪扫描。"
+    },
+    "rev:pdfcraft:takeaway": {
+      "h": "c03a31122cc9",
+      "t": "**可以用 PdfCraft 阅读、批注和整理 PDF。** 请用你打算使用的版本保存副本，并在常用的阅读器中检查。如果需要纸质副本，也请试试打印。在 Agent-Native Desktop 中点击 Print 没有任何反应。\n\n**如果你需要可信的时间戳，请保留 Acrobat。** Adobe 的指南介绍了如何添加时间戳。开始订阅前，请查看取消条款。\n\n**敏感信息遮盖请使用其他工具。** 页面上的黑框可能遮住了文字，但文字仍留在文件中。"
+    },
+    "rev:pdfcraft:activity": {
+      "h": "5a9683698c35",
+      "t": "PdfCraft 首次发布于 2026 年 10 月。开发者仍将桌面编辑器称为 alpha 版本。"
+    },
+    "rev:pdfcraft:perf": {
+      "h": "6ffe368e0588",
+      "t": "在一份 600 页的 PDF 中，PdfCraft 将 56 页保存为新文件用时 1.7 秒，Acrobat 用时 4.8 秒；将一份 31 页的 PDF 添加到末尾，PdfCraft 用时 2.6 秒，Acrobat 用时 7.0 秒。无论采用哪种计数方式，PdfCraft 做这两项任务都更快。旋转、删除和移动页面在两个应用中都花了约七秒，速度差距太小，无法判断哪个应用更快。两项速度评分都难分高下。"
+    },
+    "rev:pdfcraft:method[0][0]": {
+      "h": "587805e33202",
+      "t": "2026 年 12 月 23 日，我们在 Acrobat Pro 26.003.22210 中测试了文字编辑、导出到 Word 和填写表单，三项都能正常使用。我们无法确认签名功能是否可用，因此计为零；无论答案如何，功能评级字母都不变。"
+    },
+    "rev:pdfcraft:method[1][0]": {
+      "h": "3fa7b4612c15",
+      "t": "我们测试了 PdfCraft 0.23.2 for Mac 和 Acrobat Pro 26.003.22210 for Mac。我们在 Mac 上使用 PdfCraft 的命令行工具，分别检查了文字编辑、表单、签名、批注和扫描件阅读，这些独立检查不计入文件数量。我们在两个 Mac 应用以及 PdfCraft 的命令行工具中测试了遮盖功能。其他功能依据开发者文档。PdfCraft 公开问题列表中的问题不影响评分。"
+    },
+    "rev:pdfcraft:method[2][0]": {
+      "h": "24d4e56f60da",
+      "t": "测试兼容性时，我们在 PdfCraft 网页版中旋转了第一页，并删除了第二页。全部 23 份文件都保留了这两项改动。其中 10 份页面显示正常，六份失败，还有七份我们的 AI 阅读器无法判断页面是否匹配。这七份不计为通过。16 份文件的结果明确。之前给出的 A 级是针对 PdfCraft 的命令行工具，现在我们改为测试网页版，因此下调了评分。我们将 886 页中的 91 页与原件进行了比较。PdfCraft 在部分页面边缘显示了一条最多宽两像素的白线，而 Acrobat 没有。我们在计数前就决定，单凭这条白线不算页面失败。没有文件因为这条线而被判定失败，但有三份文件的结果从失败变为“无法判断”。每份文件我们都选了第一页、第三页、中间页和最后一页；最短的文件则选了三页。AI 阅读器比较了原件在 PdfCraft 和 Acrobat 中的显示效果，以及原件与修改后副本的差异。Adobe 创建了 PDF，因此我们将 Acrobat 的兼容性计为 100。我们没有单独测试 Acrobat 的兼容性。"
+    },
+    "rev:pdfcraft:method[3][0]": {
+      "h": "7cc5f653725f",
+      "t": "扫描检查中，我们在 Mac 上使用 PdfCraft 的命令行工具读取了十页转换成图片的英文页面。我们不考虑顺序，只统计匹配的词数。我们没有测试手写内容或扫描仪。"
+    },
+    "rev:pdfcraft:cred[0].text": {
+      "h": "1a24c6a6758b",
+      "t": "片段展示的是 PdfCraft 网页版，图片展示的是其 Mac 应用。"
+    },
+    "rev:pdfcraft:compat.heading": {
+      "h": "743675d4633d",
+      "t": "在 PdfCraft 中保存 PDF 时会发生什么变化？"
+    },
+    "rev:pdfcraft:compat.body": {
+      "h": "94459f096c6e",
+      "t": "**这些结果只涉及旋转和删除页面。** 我们使用了三份原始 PDF，以及从已发布演示文稿制作的 20 份 PDF。"
+    },
+    "rev:pdfcraft:compat.evidence": {
+      "h": "9fdb26421f37",
+      "t": "政府出版局如何为 PDF 签名"
+    },
+    "rev:pdfcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你需要做的"
+    },
+    "rev:pdfcraft:compat.table.takeaway": {
+      "h": "e28a2730cc24",
+      "t": "编辑后目视检查保存的页面，妥善保留已签名的原件，并分别核实文字编辑、表单和遮盖结果。"
+    },
+    "rev:pdfcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:pdfcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:pdfcraft:compat.table.row[0].c[0]": {
+      "h": "7b84413a45f1",
+      "t": "23 份中有 10 份显示正常"
+    },
+    "rev:pdfcraft:compat.table.row[0].c[1]": {
+      "h": "c3f1e4510036",
+      "t": "全部 23 份 PDF 都保留了旋转后的第一页和已删除的第二页。在 886 页中的 91 页里，有 10 份文件显示正常，六份存在差异，七份结果无法确定。"
+    },
+    "rev:pdfcraft:compat.table.row[1].c[0]": {
+      "h": "d9c19d970804",
+      "t": "认证失效"
+    },
+    "rev:pdfcraft:compat.table.row[1].c[1]": {
+      "h": "26f4fc9cc5f0",
+      "t": "请在任何人签名之前完成页面改动。我们用命令行工具修改一份已认证 PDF 的页面后，Acrobat 将其认证标记为无效。"
+    },
+    "rev:pdfcraft:compat.table.row[2].c[0]": {
+      "h": "c195ff7084a2",
+      "t": "版面会丢失"
+    },
+    "rev:pdfcraft:compat.table.row[2].c[1]": {
+      "h": "9cbe1fd818ee",
+      "t": "PdfCraft 的开发者提醒，导出到 Word 会丢失版面，因此请做好整理导出结果的准备。"
+    },
+    "rev:pdfcraft:story:pages.heading": {
+      "h": "92a3b3c9533b",
+      "t": "PdfCraft 能合并、拆分和调整页面顺序吗？"
+    },
+    "rev:pdfcraft:story:pages.body": {
+      "h": "aa18e390aded",
+      "t": "**调整页面顺序很容易，但请检查最终 PDF 的显示效果。** 在 Mac 应用中，每页都会显示为缩略图，方便你发现顺序不对的页面。XDA 的评测者称 Organize pages “大概是我最常用的工具之一”。网页版保留了全部 23 份 PDF 的两项页面改动，但只有十份显示效果明确正常。六份存在差异，另外七份无法判断。\n\n**如果别人会搜索或复制文字，也请检查文字内容。** 我们用命令行工具将一本书拆分成十个文件。页面看起来一样，但底层的部分文字发生了变化，例如标题丢失或连字符不同。"
+    },
+    "rev:pdfcraft:story:pages.img[0].alt": {
+      "h": "7b65abc66796",
+      "t": "PdfCraft 的“整理页面”视图，显示页面缩略图，其中一页已选中，并有插入、替换和拆分按钮"
+    },
+    "rev:pdfcraft:story:pages.img[1].alt": {
+      "h": "67f7dec532c1",
+      "t": "Acrobat Pro 的“整理页面”视图，显示同一本书的页面缩略图，其中一页已选中"
+    },
+    "rev:pdfcraft:story:pages.credit[0]": {
+      "h": "5ec7049ca8a3",
+      "t": "XDA 对 PdfCraft 的评测"
+    },
+    "rev:pdfcraft:story:pages.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:pages.credit[2]": {
+      "h": "b245d9910006",
+      "t": "PdfCraft 的页面整理功能"
+    },
+    "rev:pdfcraft:story:pages.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:pages.credit[4]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:story:forms.heading": {
+      "h": "a311c6ddb274",
+      "t": "PdfCraft 能填写并签署表单吗？"
+    },
+    "rev:pdfcraft:story:forms.body": {
+      "h": "f11a5007e62b",
+      "t": "**对于普通表单，可以。**我们用 PdfCraft 的 Mac 命令行工具填写了三份表单，MuPDF 显示了所有答案。我们没有在 Acrobat 中检查。PdfCraft 的开发者提醒，部分较旧的政府表单支持有限。\n\n**有些签名需要更多功能。**您可以输入签名和日期，但 PdfCraft 无法添加可信时间戳来确认签署时间。"
+    },
+    "rev:pdfcraft:story:forms.img[0].alt": {
+      "h": "5724f9b03b61",
+      "t": "PdfCraft 中填写了一份美国税务表单，使用虚构的姓名和地址，旁边显示“填写并签名”面板"
+    },
+    "rev:pdfcraft:story:forms.img[1].alt": {
+      "h": "cf9b7c6a50d3",
+      "t": "同一份税务表单在 Mac 版 PdfCraft 中，通过其命令行工具添加了虚构的签名和日期"
+    },
+    "rev:pdfcraft:story:forms.credit[0]": {
+      "h": "1dbc97ae9592",
+      "t": "PdfCraft 的表单和签名功能缺口列表"
+    },
+    "rev:pdfcraft:story:edit-text.heading": {
+      "h": "0ffea60ca8d0",
+      "t": "PdfCraft 能编辑 PDF 中的文本吗？"
+    },
+    "rev:pdfcraft:story:edit-text.body": {
+      "h": "d2229689f975",
+      "t": "**如果您有原始文档，请在其中编辑，然后重新生成 PDF。**用 PdfCraft 的命令行工具只替换一个词，导致某一页的项目符号和缩进错位，尽管字体没有变化。\n\n在 Mac 版 PdfCraft 中，方框会标出可编辑的文本。该应用只使用您电脑上安装的开放许可字体，因此新文本的外观可能会有所不同。"
+    },
+    "rev:pdfcraft:story:edit-text.img[0].alt": {
+      "h": "ca8eb72e99b9",
+      "t": "PdfCraft 的“编辑 PDF”面板，旁边是一页关于埃特纳火山的内容，其中一段文字已选中，其他文本周围有方框"
+    },
+    "rev:pdfcraft:story:edit-text.img[1].alt": {
+      "h": "acd55f556492",
+      "t": "Acrobat Pro 的“编辑”面板，旁边是同一页关于埃特纳火山的内容，每个文本块周围都有虚线框"
+    },
+    "rev:pdfcraft:story:edit-text.credit[0]": {
+      "h": "0a4da10b5850",
+      "t": "PdfCraft 关于已就绪和未就绪功能的说明"
+    },
+    "rev:pdfcraft:story:edit-text.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:edit-text.credit[2]": {
+      "h": "808eebeceb77",
+      "t": "PdfCraft 关于文本和字体编辑的说明"
+    },
+    "rev:pdfcraft:story:edit-text.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:edit-text.credit[4]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:story:redaction.heading": {
+      "h": "a53b0d50597e",
+      "t": "PdfCraft 能涂黑私人信息吗？"
+    },
+    "rev:pdfcraft:story:redaction.body": {
+      "h": "a3913348781d",
+      "t": "**请勿依赖 PdfCraft 删除敏感信息。**我们用 Mac 版 PdfCraft 涂黑 NASA 一本书中的一个词，结果它把后面的整张照片都擦掉了。Acrobat Pro 保留了照片，但也删除了其他页面上附近的文字。\n\n**您看不见的地方也可能还留着这个词。**Mac 应用提醒我们，该词仍在书签中。即使使用命令行工具删除隐藏信息后，它仍留在隐藏的图片描述中。Acrobat Pro 的默认清理会清除我们检查过的所有位置，但大多数页面上的文本也因此无法选中。"
+    },
+    "rev:pdfcraft:story:redaction.img[0].alt": {
+      "h": "c3dac168bd72",
+      "t": "PdfCraft 中完成涂黑后的埃特纳火山页面。名称已被涂黑，整张照片也消失了，只剩白底上的几个地名"
+    },
+    "rev:pdfcraft:story:redaction.img[1].alt": {
+      "h": "8bd9279815d6",
+      "t": "Acrobat Pro 中完成相同涂黑后的埃特纳火山页面。名称已被遮盖，夜景照片仍然保留"
+    },
+    "rev:pdfcraft:story:redaction.credit[0]": {
+      "h": "9f805cdefa48",
+      "t": "照片和扫描件尚未解决的问题"
+    },
+    "rev:pdfcraft:story:redaction.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:redaction.credit[2]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:qa[0][0]": {
+      "h": "40748f7dd6a7",
+      "t": "PdfCraft 真的是免费的吗？"
+    },
+    "rev:pdfcraft:qa[0][1]": {
+      "h": "e144e60f5893",
+      "t": "**是的。**您无需注册账号即可免费使用编辑器。"
+    },
+    "rev:pdfcraft:qa[0][2]": {
+      "h": "c563750ff734",
+      "t": "PdfCraft 项目页面"
+    },
+    "rev:pdfcraft:qa[1][0]": {
+      "h": "49631a238cf7",
+      "t": "PdfCraft 适合处理私人文档吗？"
+    },
+    "rev:pdfcraft:qa[1][1]": {
+      "h": "e5223a5c8a55",
+      "t": "**桌面应用在本地运行，其开发者表示不会收集使用数据。**不过，我们的测试发现，涂黑后隐藏文本仍然存在，因此分享文档前不应依赖它来清除敏感信息。"
+    },
+    "rev:pdfcraft:qa[1][2]": {
+      "h": "057a240dcad4",
+      "t": "PdfCraft 关于隐私的说明"
+    },
+    "rev:pdfcraft:qa[2][0]": {
+      "h": "74c2272a6f9c",
+      "t": "PdfCraft 能读取扫描文档吗？"
+    },
+    "rev:pdfcraft:qa[2][1]": {
+      "h": "d144e12d5862",
+      "t": "**对于清晰的英文印刷文本，它可以帮您搜索。**在 Mac 上，PdfCraft 的命令行工具对我们将页面转换成图片以模拟扫描件后，每 100 个单词中大约能识别 95 个。复制前请检查名称和数字。重音符号可能会显示为问号。"
+    },
+    "rev:pdfcraft:qa[2][2]": {
+      "h": "ac87d36371cc",
+      "t": "PdfCraft 关于读取扫描件的说明"
+    },
+    "rev:pdfcraft:qa[3][0]": {
+      "h": "7731e6569b22",
+      "t": "PdfCraft 能把 PDF 转换成 Word 文档吗？"
+    },
+    "rev:pdfcraft:qa[3][1]": {
+      "h": "78ac86807e7e",
+      "t": "**可以，但排版会丢失**，所以您需要整理转换后的结果。"
+    },
+    "rev:pdfcraft:qa[3][2]": {
+      "h": "dfb1c87e479e",
+      "t": "PdfCraft 已知的功能缺口"
+    },
+    "rev:pdfcraft:qa[4][0]": {
+      "h": "28b6a75c5ae0",
+      "t": "PdfCraft 能在 Windows 和 Linux 上运行吗？"
+    },
+    "rev:pdfcraft:qa[4][1]": {
+      "h": "92cce2a04a52",
+      "t": "**可以，也支持 Mac。**我们在 Mac 上进行了测试。几条关于打印的投诉来自 Windows 用户。"
+    },
+    "rev:pdfcraft:qa[4][2]": {
+      "h": "74d7a3749087",
+      "t": "PdfCraft 下载"
+    },
+    "rev:pdfcraft:rep:fb[0].love": {
+      "h": "0553efcf0795",
+      "t": "粉丝喜欢**摆脱订阅**。其中一位已经取消了 Acrobat 订阅。"
+    },
+    "rev:pdfcraft:rep:fb[0].miss": {
+      "h": "ceaf1702b3bd",
+      "t": "大家怀念**可靠的打印效果和清晰的文字**。这些投诉来自 PdfCraft 的公开问题列表，用户会在那里反馈故障。"
+    },
+    "rev:pdfcraft:rep:fb[0].q[0].text": {
+      "h": "091afdad6c38",
+      "t": "PdfCraft 对我来说够用了，所以我取消了订阅"
+    },
+    "rev:pdfcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:pdfcraft:rep:fb[0].q[1].text": {
+      "h": "f6e616835cce",
+      "t": "而且 pdfCraft 比互联网上所有 PDF 网站都好得多。"
+    },
+    "rev:pdfcraft:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:pdfcraft:rep:fb[0].q[2].text": {
+      "h": "1d1c4f6d65e2",
+      "t": "它能打印彩色内容"
+    },
+    "rev:pdfcraft:rep:fb[0].q[2].source": {
+      "h": "3545bd92a00f",
+      "t": "GitHub，2026，关于勾选灰度框"
+    },
+    "rev:pdfcraft:rep:fb[0].q[3].text": {
+      "h": "fba9b39a0f0b",
+      "t": "从 0.23.0 版本开始，页面内容渲染得很模糊。"
+    },
+    "rev:pdfcraft:rep:fb[0].q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:pdfcraft:rep:fb[0].q[4].text": {
+      "h": "7f037fa5fd1e",
+      "t": "识别一页德语扫描件时，所有带重音符号的字母都变成了“?”"
+    },
+    "rev:pdfcraft:rep:fb[0].q[4].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:pdfcraft:note:sign-documents": {
+      "h": "6ad735c0b522",
+      "t": "我们在 Mac 上使用 PdfCraft 的命令行工具处理输入式签名和证书签名。它的文档也列出了手绘签名。"
+    },
+    "orig:acrobat:plans": {
+      "h": "d5afbebd330b",
+      "t": "Acrobat Pro 按年订阅、按月付费，每月 $19.99。"
+    },
+    "orig:acrobat:guideLink": {
+      "h": "5a8d91f27bf7",
+      "t": "比较 Acrobat 替代品"
+    },
+    "orig:acrobat:win.alt": {
+      "h": "5729ff6059c8",
+      "t": "Acrobat Pro for Mac 中打开了 NASA《地球之夜》的两页内容，右侧显示书签"
+    },
+    "orig:acrobat:slides[0].alt": {
+      "h": "d30a60ef3d49",
+      "t": "Acrobat Pro for Mac 中打开了 NASA《地球之夜》里关于那不勒斯夜景的两页内容，右侧显示书签"
+    },
+    "orig:acrobat:slides[1].alt": {
+      "h": "02f43366b834",
+      "t": "Acrobat Pro for Mac 中《Earth at Night》的封面。"
+    },
+    "orig:acrobat:slides[2].alt": {
+      "h": "9b193550c53f",
+      "t": "Acrobat Pro 的编辑模式，页面上文字周围有方框，内容是关于埃特纳火山的介绍。"
+    },
+    "orig:acrobat:slides[3].alt": {
+      "h": "480e82375573",
+      "t": "Acrobat Pro“Organize pages”视图中《Earth at Night》的页面缩略图。"
+    },
+    "orig:acrobat:ch[0].fit": {
+      "h": "a3f3e2cfbf5c",
+      "t": "适合在已有的 Mac 上签名、标注和合并 PDF"
+    },
+    "orig:acrobat:ch[1].fit": {
+      "h": "f35bb9e91396",
+      "t": "适合在自己的服务器上运行 PDF 工具"
+    },
+    "orig:acrobat:perf.summary": {
+      "h": "6ffe368e0588",
+      "t": "在一份 600 页的 PDF 中，PdfCraft 用 1.7 秒将 56 页另存为新文件，Acrobat 用时 4.8 秒；将一份 31 页的 PDF 添加到末尾时，PdfCraft 用时 2.6 秒，Acrobat 用时 7.0 秒。无论按哪种方式统计，PdfCraft 完成这两项任务都更快。旋转、删除和移动页面，两款应用都用了约 7 秒，差距太小，无法判断哪款更快。两项速度评分都很接近。"
+    },
+    "orig:acrobat:perf.scope": {
+      "h": "a67d4a36111a",
+      "t": "在一份 600 页的 PDF 中完成三项任务的中位用时，每项测试三轮 · 2026 年 12 月 26 日"
+    },
+    "orig:acrobat:perf.method": {
+      "h": "2c97cb273cba",
+      "t": "2026 年 12 月 26 日，我们在一份 600 页的 PDF 中测试了三项任务：将 56 页另存为新文件、将一份 31 页的 PDF 添加到末尾，以及旋转、删除和移动页面。两款应用都运行在同一台 Mac mini 上，配置为 10 核、16 GB 内存和 macOS 26.6.2。Adobe Acrobat 26.003.22210 作为 Mac 应用运行，生成式 AI 功能已关闭。PdfCraft 0.23.2 在 Google Chrome 159 中运行，未登录，使用的是存储在这台 Mac 上的副本。每款应用都将每项任务做了三次，并轮流先做，取中间那次的用时。每项任务每款应用都有 0.1 秒的宽限时间，不扣分；只有至少一款应用用时达到 1 秒的任务才计入。计时从我们点击开始，直到结果显示在屏幕上且不再变化。屏幕上稍后出现的小变化也计入两款应用。保存任务在保存文件不再变化且已完成时结束。此后应用仍在屏幕上进行的操作不计入。我们自己的输入和鼠标操作不计入。Acrobat 会询问新页面放在哪里。每次启动计时前，我们都将其设为“Last”。PdfCraft 不会询问，而是把新页面加到已选页面之后，所以我们先选择“All pages”，这两次点击后的响应时间也计入。要移动 20 页，PdfCraft 需要两次点击来缩小页面缩略图，再按一次 Tab。这些操作后的响应时间也计入。另一个 AI 阅读器在看不到任何用时的情况下检查了录制的画面。我们没有测试打开文件、滚动、搜索、编辑文字、表单或签名。PDF 文件是 NASA 的“Earth at Night”和“Expanding Our View”。NASA 不为本测试背书。"
+    },
+    "orig:acrobat:perf.limits": {
+      "h": "a469640d1e6d",
+      "t": "这是我们对这两款应用的第二次测试。第一次没有给出评分，因为结果会随两项统计方式而变化：应用在步骤之间做的工作，以及屏幕上稍后出现的小变化。之后我们调整了统计规则。调整时，我们已经知道第一次测试的用时。第二次测试前，我们先写下新规则，然后从头重新测试了两款应用。第一次测试的用时没有用于评分。两款应用在我们操作步骤之间、我们没有等待时，也会自行处理一些工作。我们没有把这些时间加进用时：Acrobat 保存页面时约 3.3 秒，整理页面时最多 1.7 秒；PdfCraft 整理页面时约 3.3 秒。把这些时间加进去，Acrobat 会得 D，PdfCraft 仍得 A。计时器通过比较画面来监测屏幕。在正式计时前，我们希望 PdfCraft 的每次画面比较都不超过 11 毫秒。有两次比较更慢，分别为 11.4 毫秒和 13 毫秒。Acrobat 早期练习中有一次比较用了 24.6 毫秒。我们在第一轮正式计时前修改了规则，当时还没看过任何用时：不再停止测试，而是估算较慢的画面比较最多会给每个步骤增加多少时间，再扣除这部分时间重新计算评分。Acrobat 每步最多可能增加 0.06 秒，PdfCraft 最多可能增加 0.08 秒。扣除后，Acrobat 得 C 或 D，PdfCraft 仍得 A。这样一来，PdfCraft 在旋转、删除和移动页面时可能略快于或略慢于 Acrobat，因此这项任务的差距太小，无法判断哪款更快。Acrobat 的文件窗口打开在存放测试文件的文件夹中，所以列表从第 1 轮的 9 项增加到 15 项和 21 项。从第 2 轮开始，列表已超出窗口显示范围。PdfCraft 的列表始终有 5 项。列表变长只会让 Acrobat 用时增加。我们在第 1 轮后注意到这一点，并决定在尚未查看用时的情况下，再计算一次并排除该步骤。两款应用的等级都没有变化。部分画面是在已登录的账户中截取的，因此我们在阅读器查看前用灰色方框遮住了私人信息。Acrobat 的 105 个步骤中有 9 个、PdfCraft 的 96 个步骤中有 3 个，结果被方框遮挡。对于这些步骤，脚本比较了未遮挡的画面，并确认了计时器停止的位置。我们在开始阅读前就知道 Acrobat 有 9 个这样的步骤。PdfCraft 的 3 个是在阅读过程中才发现的，我们趁用时仍未公开时确定了处理方式。另外有 14 个步骤中，方框遮住了部分变化，因此由脚本判断画面何时停止变化。第一位阅读器无法判断的 6 个步骤被交给第二位阅读器检查，且没有告知原因。我们还按阅读器认为画面已完成的第一帧重新计算了评分，即使之后还有细微变化。对于 12 个被遮挡的步骤，我们分别采用计时器停止时的画面和最早出现的画面进行计算。八种计算结果中，PdfCraft 都得 B，Acrobat 得 B 或 C。每次点击或按键额外给予 0.1 秒宽限时间，这是我们最初的计划，采用后两款应用的等级也都不变。去掉三轮中的任意一轮，等级也不变。计时期间，没有其他窗口遮挡两款应用，macOS 没有在测试过程中检查更新，也没有排除任何一轮。字母等级仅用于比较这两款应用。我们没有测试 ONLYOFFICE。"
+    },
+    "orig:acrobat:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方式和每次测试记录"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.heading": {
+      "h": "9a4f4124dd5d",
+      "t": "涂黑页面上的内容后，什么会消失？"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.body": {
+      "h": "7d22d5cd4036",
+      "t": "**涂黑姓名后，看看还剩下什么。** 我们在 PdfCraft 的 Mac 应用中删除“Etna”时，标签后面的整张照片也消失了。Acrobat Pro 保留了照片，却删除了书中其他位置的一些相邻文字。\n\n**使用 PdfCraft 的命令行工具生成的副本中，文字仍藏在图片描述里，**即使清理后也是如此。Acrobat Pro 在关闭清理功能时也保留了这段文字。开启默认清理后，Acrobat 删除了我们检查到的所有位置中的文字，但这本书有 200 页，其中 155 页的可选中文本丢失了。"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[0].alt": {
+      "h": "9fca459605cb",
+      "t": "介绍埃特纳火山的页面，配有熔岩和城市灯光的夜景照片"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[1].alt": {
+      "h": "8f743e45c4ca",
+      "t": "PdfCraft for Mac 中完成涂黑后的同一页面。名称被涂黑，照片也消失了"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[2].alt": {
+      "h": "81c79600ee31",
+      "t": "Acrobat Pro 中完成涂黑后的同一页面。名称被涂黑，照片仍然保留"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
+      "h": "f624ec9eb981",
+      "t": "PdfCraft 关于图片的未解决问题"
+    }
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "units": {
+    "rev:clips:title": {
+      "h": "a1ae251a32a4",
+      "t": "Agent-Native Clips レビュー 2027：Loom の代わりになる？"
+    },
+    "rev:clips:desc": {
+      "h": "9c467c9094e0",
+      "t": "Agent-Native Clips なら、画面録画を無料で編集できます。自分でストレージを設定する価値があるケースと、Loom を使い続けたほうがよいケースをご紹介します。"
+    },
+    "rev:clips:edition": {
+      "h": "b0c68745eb32",
+      "t": "レビュー日：2026年12月 · ベータ版 · ドキュメントと公開コードに基づく"
+    },
+    "rev:clips:v.intro": {
+      "h": "c86a92e5a07f",
+      "t": "Agent-Native Clips は画面を録画し、コメントやリアクションを付けられる共有ページを作成します。**録画の編集やパスワードの追加は無料ですが、動画の保存先は自分で接続する必要があります。** 私たちは Agent-Native Clips を開発しています。このレビューでは、ドキュメントと公開コードに基づいてベータ版を紹介します。"
+    },
+    "rev:clips:v.good[0]": {
+      "h": "010ff3e107ae",
+      "t": "**カットした部分は元に戻せます。** タイムラインでカットの両端を調整したり、編集をやり直したりできます。"
+    },
+    "rev:clips:v.good[1]": {
+      "h": "45f0e7acbe5e",
+      "t": "**録画の保存先は自分で選べます。** 無料プランのある Builder.io を接続するか、Amazon S3 などの自分のストレージを使えます。"
+    },
+    "rev:clips:v.bad[0]": {
+      "h": "4ad74d62a088",
+      "t": "**新しい録画は初期設定で公開されます。** 管理者が設定を変更すると、チーム内だけに限定したり、非公開にしたりできます。"
+    },
+    "rev:clips:choice": {
+      "h": "e56f77099048",
+      "t": "共有リンクで使える、無料のオープンソース Loom 代替アプリ"
+    },
+    "rev:clips:reason": {
+      "h": "c2bc98a72769",
+      "t": "Loom の動画数上限 25 本に達した人や、編集のためだけに Loom に料金を払っている人に Agent-Native Clips は向いています。**動画の保存先は自分で接続する必要があります。**"
+    },
+    "rev:clips:win.alt": {
+      "h": "45fe5ce1736e",
+      "t": "Agent-Native Clips で再生中のチェックアウト手順動画。動画の下にチャプター一覧、横に 2 件のコメントが表示されています"
+    },
+    "rev:clips:headline": {
+      "h": "65868d0ad998",
+      "t": "Agent-Native Clips の使い心地は Loom に近い？"
+    },
+    "rev:clips:body": {
+      "h": "dc32046ab616",
+      "t": "Loom と同じように、画面を録画して停止し、リンクを送れます。**録画ごとに専用ページがあり**、動画の特定の場面にリアクションやコメントを付けられます。"
+    },
+    "rev:clips:result": {
+      "h": "471fdf5c6d15",
+      "t": "タイムラインで録画を編集したり分割したりできます。ストレージや AI 機能には追加料金がかかる場合があります。"
+    },
+    "rev:clips:snag": {
+      "h": "026eb110208c",
+      "t": "画面録画専用の Clips スマートフォンアプリは見つかりませんでした。リリースノートには、Agent-Native のモバイルアプリでカメラ動画を録画できることだけが記載されています。"
+    },
+    "rev:clips:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:clips:tradeoff": {
+      "h": "ea55eb9ab2af",
+      "t": "Loom では動画が保存されます。**Clips では録画の編集やパスワードの追加が無料でできます。**\n\n無料の Chrome 拡張機能では、バグ報告にブラウザのログを含められます。Loom ではこれらの機能は有料です。\n\nLoom はすべてのプランで文字起こしを作成します。Clips はまずデバイス上で文字起こしを試し、バックアップとして AI クレジットを使うこともできます。"
+    },
+    "rev:clips:takeaway": {
+      "h": "bcffea5511ca",
+      "t": "**Loom の動画数上限 25 本に達した人や、編集のためだけに料金を払っている人は、Agent-Native Clips を試してみてください。** よくある手順を録画し、ライブラリを移す前にダウンロードできることを確認しましょう。\n\n**スマートフォンで録画する人や、保存先を任せたい人は Loom を使い続けましょう。** チームで文字起こしを活用している場合は、乗り換える前に Clips で自分の声を録音して確認してください。"
+    },
+    "rev:clips:feedback": {
+      "h": "1ed9e2ef435b",
+      "t": "Loom の機能とプランに関する情報は、ScreenOtter が 2026年12月10日に公開したレビューに基づいています。ScreenOtter は競合の録画ツールを提供しており、執筆者は Loom をトライアルで試しています。Loom の料金表は自分たちでは確認していません。Agent-Native Clips については、公開ドキュメントとコードを参照しました。Loom のアカウントは使用していません。私たちは Agent-Native Clips を開発しています。"
+    },
+    "rev:clips:method[0][0]": {
+      "h": "393e5634c60f",
+      "t": "開発の評価は Loom を D としました。2026年12月22日に確認したリリース一覧では、2025年12月から2026年11月までの 12 か月のうち、Web または Mac のアップデートがあったのは 3 か月だけでした。"
+    },
+    "rev:clips:method[1][0]": {
+      "h": "371f8008b5c6",
+      "t": "Loom のカスタマイズは評価していません。"
+    },
+    "rev:clips:method[2][0]": {
+      "h": "67630964cf26",
+      "t": "Clips ベータ版のファイルリーダーを使い、Ubuntu 24.04 の Chrome 159 で公開済みの MP4 10 本を開きました。すべてのファイルで、映像の幅と高さ、長さ、3 つのプレビュー画像が一致しました。"
+    },
+    "rev:clips:method[3][0]": {
+      "h": "be94bf11e28a",
+      "t": "音声、アップロード、Loom のリンクはテストしていません。"
+    },
+    "rev:clips:compat.heading": {
+      "h": "0be83887a7ca",
+      "t": "Loom の動画を Agent-Native Clips に移せますか？"
+    },
+    "rev:clips:compat.body": {
+      "h": "d77a8b4b1544",
+      "t": "Clips が MP4 をストレージにコピーせず、埋め込み表示しかできない場合は、**元の動画を Loom に残してください。**"
+    },
+    "rev:clips:compat.evidence": {
+      "h": "f7f318181c2e",
+      "t": "Loom からのインポート"
+    },
+    "rev:clips:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "取り込む内容"
+    },
+    "rev:clips:compat.table.takeaway": {
+      "h": "8156762732b0",
+      "t": "Loom から取り込んだリンクが、MP4 をストレージにコピーしたものか、プレーヤーを埋め込んだだけかを確認してから、Loom 側の動画を削除してください。"
+    },
+    "rev:clips:compat.table.caption": {
+      "h": "7bf5af2e74f3",
+      "t": "Clips のベータ版ファイルリーダーでは、試した公開済み画面録画 10 本をすべて開けました。これらは Microsoft の VS Code ドキュメントにある MP4 で、Loom の動画ではありません。上記の Loom の選択肢はドキュメントに基づいており、実際には試していません。"
+    },
+    "rev:clips:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:clips:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想される動作"
+    },
+    "rev:clips:compat.table.row[0].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "ドキュメントに記載あり、未テスト"
+    },
+    "rev:clips:compat.table.row[0].c[1]": {
+      "h": "1033f408ca53",
+      "t": "公開 Loom URL を貼り付けると、ダウンロード可能な MP4 が接続済みのストレージにコピーされます。"
+    },
+    "rev:clips:compat.table.row[1].c[0]": {
+      "h": "e5899ff42cd8",
+      "t": "埋め込みのみ（ドキュメントに記載あり）"
+    },
+    "rev:clips:compat.table.row[1].c[1]": {
+      "h": "8f3b5195c1cb",
+      "t": "コピーせず Loom から動画を再生するため、Clips で編集できません。"
+    },
+    "rev:clips:compat.table.row[2].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "ドキュメントに記載あり、未テスト"
+    },
+    "rev:clips:compat.table.row[2].c[1]": {
+      "h": "8db1eac2f209",
+      "t": "公開されている文字起こしを動画と一緒にインポートします。"
+    },
+    "rev:clips:story:fix-a-mistake.heading": {
+      "h": "088d5463de6a",
+      "t": "冒頭や末尾のミスをカットできますか？"
+    },
+    "rev:clips:story:fix-a-mistake.b[0].t[0]": {
+      "h": "5148f48c79dc",
+      "t": "**はい。編集は無料です。** カットした部分はタイムライン上にグレーで残るため、元に戻せます。Loom では編集が有料です。"
+    },
+    "rev:clips:story:fix-a-mistake.b[1].t[0]": {
+      "h": "657f4b32ea5c",
+      "t": "**トリミングで変わるのは再生範囲だけです。** カットした部分も元のファイルには残ります。そこに非公開情報が映っている場合は、編集後の動画を書き出して内容を確認し、その動画を新たにアップロードして共有してください。"
+    },
+    "rev:clips:story:fix-a-mistake.b[2].t[0]": {
+      "h": "375ad65be041",
+      "t": "エディターはまだプレビュー版で、利用するには有効にする必要があります。"
+    },
+    "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
+      "h": "1bfc7d95b343",
+      "t": "Agent-Native Clips のエディター。録画の冒頭と末尾がタイムライン上でグレー表示されています"
+    },
+    "rev:clips:story:hide-private-details.heading": {
+      "h": "7300bf7f996b",
+      "t": "録画に映ったメールアドレスを隠せますか？"
+    },
+    "rev:clips:story:hide-private-details.b[0].t[0]": {
+      "h": "3aaab2f0c96c",
+      "t": "**ぼかした四角形を重ねられますが、それだけでは不十分です。** 四角形を映像に焼き付けるまでは動画にすべてが表示されるため、Clips から警告が出ます。"
+    },
+    "rev:clips:story:hide-private-details.b[1].t[0]": {
+      "h": "fd633a4ba625",
+      "t": "焼き付けると新しい動画が作成され、元の動画は完全に削除されます。先に四角形がすべてのアドレスを覆っているか確認してください。共有前に完成した動画を再生して確認しましょう。"
+    },
+    "rev:clips:story:hide-private-details.b[2].t[0]": {
+      "h": "33443883e01e",
+      "t": "可能であれば、録画する前に非公開情報を隠してください。"
+    },
+    "rev:clips:story:hide-private-details.b[3].img[0].alt": {
+      "h": "498306d267c1",
+      "t": "Agent-Native Clips のエディター。3 件のメールアドレスにぼかした四角形が重ねられ、焼き付けるまでは動画にすべてが表示されるという警告が出ています"
+    },
+    "rev:clips:story:who-can-watch.heading": {
+      "h": "00a260dd1407",
+      "t": "録画を見られるのは誰ですか？"
+    },
+    "rev:clips:story:who-can-watch.b[0].t[0]": {
+      "h": "e9d039f09ee2",
+      "t": "**あなたか管理者が設定を変更しない限り、リンクを知っている人なら誰でも見られます。** 送信前に「共有」を開いてください。"
+    },
+    "rev:clips:story:who-can-watch.b[1].t[0]": {
+      "h": "c72546d73945",
+      "t": "ここでメールアドレスを使って招待したり、動画をチーム内だけに限定したり、無料でパスワードを追加したりできます。"
+    },
+    "rev:clips:story:who-can-watch.b[2].img[0].alt": {
+      "h": "eebeee7852e5",
+      "t": "Agent-Native Clips の共有設定。リンクを知っている全員に公開され、パスワードのスイッチが表示されています"
+    },
+    "rev:clips:story:comments.heading": {
+      "h": "babda53c3f4c",
+      "t": "動画の特定の場面にコメントできますか？"
+    },
+    "rev:clips:story:comments.b[0].t[0]": {
+      "h": "86b856cf2627",
+      "t": "**はい。コメントには録画内の位置が記録されるため**、どの場面か説明する必要はありません。"
+    },
+    "rev:clips:story:comments.b[1].t[0]": {
+      "h": "9eddce7efb28",
+      "t": "タイムライン上のマーカーでコメントの位置がわかり、それぞれを解決済みにできます。コメントの追加は自分たちでは試していません。"
+    },
+    "rev:clips:story:comments.b[2].img[0].alt": {
+      "h": "45fe5ce1736e",
+      "t": "Agent-Native Clips で再生中のチェックアウト手順動画。動画の下にチャプター一覧、横に 2 件のコメントが表示されています"
+    },
+    "rev:clips:qa[0][0]": {
+      "h": "8e912913775e",
+      "t": "Agent-Native Clips は無料ですか？"
+    },
+    "rev:clips:qa[0][1]": {
+      "h": "3d613bbb6fa2",
+      "t": "**アプリは無料ですが、ストレージや AI は有料の場合があります。** 無料プランのある Builder.io を接続するか、自分のストレージを使います。文字起こしや要約には AI クレジットを使うことがあります。"
+    },
+    "rev:clips:qa[0][2]": {
+      "h": "8b78c2dc025a",
+      "t": "Clips のストレージ設定"
+    },
+    "rev:clips:qa[1][0]": {
+      "h": "7867c68be30b",
+      "t": "Agent-Native Clips は完成していますか？"
+    },
+    "rev:clips:qa[1][1]": {
+      "h": "981aa7fba93f",
+      "t": "**まだです。ベータ版のため**、多少の不具合があると考えてください。まず短い動画を録画し、頼りにする前に結果を確認しましょう。"
+    },
+    "rev:clips:qa[1][2]": {
+      "h": "fbcab94a5f1f",
+      "t": "公開コードに記載された Clips のステータス"
+    },
+    "rev:clips:qa[2][0]": {
+      "h": "99d3674275a7",
+      "t": "Agent-Native Clips は Windows と Linux で使えますか？"
+    },
+    "rev:clips:qa[2][1]": {
+      "h": "1779914fabc9",
+      "t": "**はい。Clips には両方のデスクトップアプリがあります。** Linux アプリではマイクの音声を録音できますが、パソコン本体の音声は録音できません。"
+    },
+    "rev:clips:qa[2][2]": {
+      "h": "d6780072b774",
+      "t": "Linux アプリでまだできないこと"
+    },
+    "rev:clips:qa[3][0]": {
+      "h": "81708db45e9d",
+      "t": "アカウントがなくても動画を見られますか？"
+    },
+    "rev:clips:qa[3][1]": {
+      "h": "870cd893d656",
+      "t": "**はい。** 管理者が設定を変更しない限り、新しい録画は初期設定で公開されます。送信する前に共有パネルを確認してください。パスワードを設定したり、チーム内だけにアクセスを制限したりできます。"
+    },
+    "rev:clips:qa[3][2]": {
+      "h": "333a1d661736",
+      "t": "Clips での共有"
+    },
+    "rev:clips:qa[4][0]": {
+      "h": "3734f2ca669f",
+      "t": "録画時間に上限はありますか？"
+    },
+    "rev:clips:qa[4][1]": {
+      "h": "4ebc0cf98eb5",
+      "t": "**固定の上限は見つかりませんでしたが、ストレージに上限がある場合があります。** Clips のリリースノートには、5 分を超える録画について記載されています。長時間の録画は試していないため、頼りにする前に、予定している長さで録画してダウンロードできるか確認してください。"
+    },
+    "rev:clips:qa[4][2]": {
+      "h": "8b78c2dc025a",
+      "t": "Clips のストレージ設定"
+    },
+    "rev:clips:qa[5][0]": {
+      "h": "9e4ae6696d60",
+      "t": "Agent-Native Clips の動作を変更できますか？"
+    },
+    "rev:clips:qa[5][1]": {
+      "h": "d346ae3e6315",
+      "t": "**はい。** たとえば、Copy chapters Mod を使うと、チャプターの時間と名前をクリップボードにコピーできます。"
+    },
+    "rev:clips:qa[5][2]": {
+      "h": "7058f36dca49",
+      "t": "Clips 用 Copy chapters"
+    },
+    "rev:clips:note:length": {
+      "h": "3351c9a2d0f5",
+      "t": "Loom の無料プランでは、5 分以内の動画を25本まで作成できます。Clips ではもっと長く録画でき、接続したストレージを使う場合、動画数の25本制限は見つかりませんでした。長時間の録画は試していません。"
+    },
+    "rev:clips:note:record": {
+      "h": "c9bddef404d7",
+      "t": "Clips では、録画中の画面にウェブカメラの映像を重ねて表示できます。"
+    },
+    "rev:clips:note:comments": {
+      "h": "5c66565ec7dd",
+      "t": "どちらのアプリでも、動画の特定のタイミングにコメントを残せます。コメント機能は試していません。"
+    },
+    "rev:clips:note:viewers": {
+      "h": "dbba4829b77d",
+      "t": "Clips では、AI アプリによる再生回数と人による再生回数が別々に表示されます。"
+    },
+    "rev:clips:note:linux": {
+      "h": "87789b3eda93",
+      "t": "Loom には Chrome 拡張機能がありますが、Linux アプリはありません。Linux では、Clips でマイクの音声を録音できますが、パソコン本体の音声は録音できません。"
+    },
+    "orig:loom:plans": {
+      "h": "4b93d7ac02b7",
+      "t": "Loom Starter は無料で、1人あたり動画25本まで、各動画の画面録画は5分以内です。Business は1人あたり月額 $18 で、動画が無制限になり、トリミング、パスワード設定、ダウンロードができます。Business + AI は $24 で、要約、チャプター、自動整理が追加されます。年払いでは最大17%お得です。米国価格、2026年12月確認。"
+    },
+    "orig:loom:guideLink": {
+      "h": "ba09cd9b605e",
+      "t": "Loom の無料代替サービスを見る"
+    },
+    "orig:loom:ifLink": {
+      "h": "5b26399dcf23",
+      "t": "Loom のサイトを見る"
+    },
+    "orig:loom:ch[0].fit": {
+      "h": "ad810de857d2",
+      "t": "長時間の録画やライブ配信を自分のパソコンに保存するなら"
+    },
+    "orig:loom:ch[1].fit": {
+      "h": "1955102a41cf",
+      "t": "レッスンやチュートリアルを作るなら"
+    },
+    "gr:reviews/clips:Agent-Native Clips:Performance.s": {
+      "h": "ef684bf5150c",
+      "t": "アップロード、動画処理、文字起こしにかかる時間は、ネットワークやサーバーの混雑状況によって変わるため、Loom と Agent-Native Clips で同じ条件にはできません。"
+    },
+    "gr:reviews/clips:Agent-Native Clips:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:reviews/clips:Agent-Native Clips:User feedback.s": {
+      "h": "6c055688d199",
+      "t": "Agent-Native チーム以外の人による、最近の実体験に基づく報告は見つかりませんでした。"
+    },
+    "gr:reviews/clips:Agent-Native Clips:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    },
+    "gr:reviews/clips:Loom:Compatibility.s": {
+      "h": "fdc1f523ea9c",
+      "t": "比較用に録画をダウンロードして編集済みの動画をアップロードするには、有料の Loom Business プランが必要ですが、利用できませんでした。"
+    },
+    "gr:reviews/clips:Loom:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:reviews/clips:Loom:Performance.s": {
+      "h": "ef684bf5150c",
+      "t": "アップロード、動画処理、文字起こしにかかる時間は、ネットワークやサーバーの混雑状況によって変わるため、Loom と Agent-Native Clips で同じ条件にはできません。"
+    },
+    "gr:reviews/clips:Loom:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:reviews/clips:Cap:Performance.s": {
+      "h": "e391b8d88106",
+      "t": "Cap はパソコン上で録画し、Loom は動画を自社サーバーに保存します。Clips は自分で接続したストレージを使うため、待ち時間の測定ではアプリではなく、接続やストレージの速さが分かることになります。"
+    },
+    "gr:reviews/clips:Cap:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    }
+  }
+}

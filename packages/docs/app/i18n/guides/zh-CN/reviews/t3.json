@@ -1,0 +1,492 @@
+{
+  "units": {
+    "rev:t3:title": {
+      "h": "4f80f0266eed",
+      "t": "T3 Code 评测（2027）：它能取代 Conductor 吗？"
+    },
+    "rev:t3:desc": {
+      "h": "17ab78345e18",
+      "t": "T3 Code 是一款免费的开源收件箱应用，可在 Mac、Windows 和 Linux 上管理你的编程智能体，也提供 iPhone 和 Android 手机应用。它没有托管版本，因此电脑关机后，智能体也会停止工作。"
+    },
+    "rev:t3:edition": {
+      "h": "0302aa551754",
+      "t": "检查日期：2026年12月 · T3 Code 0.1.17 (Beta) · Mac、Windows 和 Linux"
+    },
+    "rev:t3:intro": {
+      "h": "df7bf7a2fc70",
+      "t": "T3 Code 会把需要你关注的编程智能体放到一个收件箱的顶部，即使你用手机查看也一样。"
+    },
+    "rev:t3:v.intro": {
+      "h": "9432a1fe34da",
+      "t": "**如果你同时处理多个编程任务，想知道哪个任务需要你回复，T3 Code 很适合你。** 忙碌的对话会暂时移开，等智能体完成任务或有问题时再回来。如果你正从 Conductor 切换过来，请确认每个智能体会在哪些文件中进行编辑。\n\n除非你选择单独副本，否则 T3 Code 会在你现有的项目中启动。"
+    },
+    "rev:t3:v.good[0]": {
+      "h": "669900c62486",
+      "t": "**你可以在任务进行中切换智能体。** T3 Code 的文档称，你可以先用 Claude Code 开始，再把对话交给 Codex。长对话会被缩短，附件不会保留，所以请把下一个智能体需要的文件重新发送给它。"
+    },
+    "rev:t3:v.good[1]": {
+      "h": "8523dd5fa03c",
+      "t": "**你可以用手机回复智能体。** T3 Code 支持 Mac、Windows 和 Linux，也有 iPhone 和 Android 应用。你可以用手机开始任务、查看更改，并批准智能体的下一步操作。\n\nConductor 需要 Mac，手机应用也只支持 iPhone。"
+    },
+    "rev:t3:v.good[2]": {
+      "h": "5382a51c7520",
+      "t": "**桌面应用免费且开源。** 智能体订阅需另行付费。使用 T3 Connect 可免费连接最多三台电脑。\n\n想连接更多电脑，可以付费使用 T3 Chat，也可以自行设置连接。"
+    },
+    "rev:t3:v.bad[0]": {
+      "h": "8a7aa078e3ae",
+      "t": "**电脑关机后，智能体也会停止工作。** T3 Code 没有托管版本，因此想让它整夜运行，就得让一台电脑保持开机。Conductor Cloud 在你合上笔记本电脑后仍会继续运行，但需要付费套餐。"
+    },
+    "rev:t3:v.bad[1]": {
+      "h": "62b7d9d91af6",
+      "t": "**它目前仍处于 Beta 阶段。** 有人试用不久后就放弃了，觉得它“太多 Bug”。另一位从 Conductor 切换过来的用户仍会打开单独的编辑器，“只为跳转到定义”。"
+    },
+    "rev:t3:v.bad[2]": {
+      "h": "8608f8e63cf2",
+      "t": "**默认情况下，两个智能体可以编辑同一批文件。** 选择 New worktree，让任务使用项目的独立副本。如果希望智能体在更改前先征求你的同意，请选择 Supervised。"
+    },
+    "rev:t3:choice": {
+      "h": "377b48ec9199",
+      "t": "一款适用于 Mac、Windows 和 Linux 的免费开源 Conductor 替代应用"
+    },
+    "rev:t3:reason": {
+      "h": "2a7e1fa2f515",
+      "t": "使用 T3 Code，你可以在任务进行中切换智能体，也可以用手机继续处理。**它支持 Mac、Windows 和 Linux，也提供 iPhone 和 Android 应用。**"
+    },
+    "rev:t3:win.alt": {
+      "h": "621d21b9375e",
+      "t": "T3 Code 左侧显示对话列表，其中一个请求正由 Claude、Codex、Muse 和 Gemini 处理"
+    },
+    "rev:t3:headline": {
+      "h": "7b1b8e52b301",
+      "t": "T3 Code 和 Conductor 相比怎么样？"
+    },
+    "rev:t3:body": {
+      "h": "509b4d024dbe",
+      "t": "**T3 Code 以对话为中心。** 你可以按需打开已更改的文件、终端或浏览器。Conductor 则为每个任务提供一个工作区，在聊天旁边显示更改和拉取请求。"
+    },
+    "rev:t3:result": {
+      "h": "fc2186b1f6ae",
+      "t": "如果你经常同时运行多个智能体，T3 Code 的列表能让你不用逐个查看。需要你处理的任务会显示在顶部。"
+    },
+    "rev:t3:snag": {
+      "h": "d9b40e783581",
+      "t": "找不到提交和拉取请求按钮？在 Settings 中打开 Appearance，然后选择 Thread details，并启用 Git actions。"
+    },
+    "rev:t3:comparison": {
+      "h": "534db43a5b9c",
+      "t": "功能：T3 Code 能取代 Conductor 吗？"
+    },
+    "rev:t3:tradeoff": {
+      "h": "62567624e480",
+      "t": "这两款应用都能让你同时运行多个智能体、检查它们的修改并合并拉取请求。**你失去的是 Conductor Cloud。** 如果想合上笔记本电脑后任务仍继续运行，就需要在另一台保持开机的电脑或服务器上运行 T3 Code。"
+    },
+    "rev:t3:takeaway": {
+      "h": "693c2e947538",
+      "t": "**如果你使用 Windows 或 Linux**、带着 Android 手机，或想要一款可以自行修改的开源应用，可以切换到 T3 Code。**如果你希望智能体在云端运行**，不用自己维护电脑，或喜欢把合并前的最后几步清楚地列出来，可以继续使用 Conductor。\n\n这两款应用在自己的电脑上使用都免费，所以你可以先试用一周 T3 Code，再决定是否切换。我们制作的 Agent-Native Desktop 基于 T3 Code 构建。"
+    },
+    "rev:t3:activity": {
+      "h": "f49a95f4f536",
+      "t": "**从2026年4月到11月，T3 Code 每个完整月份都发布了更新。** 它于3月首次发布。检查的12个月中，Conductor 每个月都有更新。"
+    },
+    "rev:t3:method[0][0]": {
+      "h": "dcf4754a71c4",
+      "t": "Conductor 的云端任务只得一半分数，因为至少需要 Pro 套餐。"
+    },
+    "rev:t3:method[1][0]": {
+      "h": "9d8f22e22d61",
+      "t": "我们在2026年12月将 T3 Code 0.1.17 (Beta) 与 Conductor 0.107.2 进行了比较。有关这两款应用的内容来自开发者文档和用户反馈。\n\n本次评测中，我们只打开了 T3 Code 来截取其消息框图片。我们还在方法页面介绍了另一项脚本测试，测试它如何从编辑失败中恢复；该测试不计入本次评测。\n\n我们没有使用 Conductor 账号。"
+    },
+    "rev:t3:method[2][0]": {
+      "h": "96369fcfc48f",
+      "t": "我们比较的是管理任务的应用。你连接的智能体所编写的代码不在评分范围内。"
+    },
+    "rev:t3:method[3][0]": {
+      "h": "5983a6ff6e29",
+      "t": "评估开发情况时，我们检查了2025年12月至2026年11月发布的更新日期。只统计每款应用首次发布后的完整月份。"
+    },
+    "rev:t3:method[4][0]": {
+      "h": "5b5f1a15c9da",
+      "t": "这篇评测由 Claude 模型撰写、GPT 模型编辑，并由 Gemini 和 Muse 模型协助整理用户评价。Conductor 现已归 Meta 所有，Meta 也开发 Muse；Anthropic、Google 和 OpenAI 也都有用于运行编程智能体的自家应用。"
+    },
+    "rev:t3:compat.heading": {
+      "h": "68ac01788bf8",
+      "t": "可以把 Conductor 项目带到 T3 Code 吗？"
+    },
+    "rev:t3:compat.body": {
+      "h": "ca8b811731cf",
+      "t": "**切换前，请先在 Conductor 中完成重要对话。** 如果你从电脑导入 Claude Code 或 Codex 聊天记录，请重新把附件发送给智能体。"
+    },
+    "rev:t3:compat.evidence": {
+      "h": "20949017b7d1",
+      "t": "T3 Code 可以导入什么"
+    },
+    "rev:t3:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你要带过去的内容"
+    },
+    "rev:t3:compat.table.takeaway": {
+      "h": "6d91af516fa9",
+      "t": "将更改保存在一个分支中，然后在 T3 Code 中打开同一个项目。"
+    },
+    "rev:t3:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:t3:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:t3:compat.table.row[0].c[0]": {
+      "h": "2b4c8c6d38db",
+      "t": "可用"
+    },
+    "rev:t3:compat.table.row[0].c[1]": {
+      "h": "a3fb5d2053a4",
+      "t": "两款应用都支持普通 Git 仓库，因此同一个项目可以在 T3 Code 中打开。"
+    },
+    "rev:t3:compat.table.row[1].c[0]": {
+      "h": "cbed30e90338",
+      "t": "可以导入，但不含附件"
+    },
+    "rev:t3:compat.table.row[1].c[1]": {
+      "h": "9132a14e74fa",
+      "t": "T3 Code 的指南称，可以从电脑导入这些内容。"
+    },
+    "rev:t3:compat.table.row[2].c[0]": {
+      "h": "d16948e73a68",
+      "t": "未检查"
+    },
+    "rev:t3:compat.table.row[2].c[1]": {
+      "h": "235bf1e7ee13",
+      "t": "我们无法确认 T3 Code 是否能找到你在 Conductor 中开始的对话。"
+    },
+    "rev:t3:story:copies.heading": {
+      "h": "a063779bf693",
+      "t": "T3 Code 能为每个任务创建单独的项目副本吗？"
+    },
+    "rev:t3:story:copies.b[0].t[0]": {
+      "h": "2fefcbe64977",
+      "t": "可以，但需要你手动选择。Conductor 会自动为每个任务创建单独副本。\n\n**T3 Code 会在你已有的副本中启动**，所以两个智能体可能会修改同一批文件。发送第二个任务前，在消息框下方选择 New worktree；也可以将其设为该项目的默认选项。"
+    },
+    "rev:t3:story:copies.b[1].img[0].alt": {
+      "h": "bae63eefa147",
+      "t": "T3 Code 的消息框，下方左侧显示 Current checkout，右侧显示分支和 Full access"
+    },
+    "rev:t3:story:copies.b[2].t[0]": {
+      "h": "609e667eaa69",
+      "t": "已完成的副本会保留在你的磁盘上，除非你启用清理功能。之后，T3 Code 可以在合并后删除这些副本，也可以在你选择的天数过后删除。"
+    },
+    "rev:t3:story:copies.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "rev:t3:story:copies.credit[1]": {
+      "h": "10e458cb9b68",
+      "t": "T3 Code 中的 Worktrees"
+    },
+    "rev:t3:story:copies.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:t3:story:copies.credit[3]": {
+      "h": "755df38520ad",
+      "t": "T3 Code 中的清理功能"
+    },
+    "rev:t3:story:copies.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:t3:story:copies.credit[5]": {
+      "h": "c13b172d3126",
+      "t": "Conductor 中的 Worktrees"
+    },
+    "rev:t3:story:copies.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:t3:story:several-models.heading": {
+      "h": "a938bddeffbe",
+      "t": "可以把同一个请求发送给多个模型吗？"
+    },
+    "rev:t3:story:several-models.b[0].t[0]": {
+      "h": "5f410d0f28cf",
+      "t": "**可以。在 Git 项目中，打开新对话的模型选择器，然后按住 Shift 并点击多个模型。** 每个模型都会在自己的对话和项目副本中处理同一个提示，你可以自行比较结果。"
+    },
+    "rev:t3:story:several-models.b[1].img[0].alt": {
+      "h": "621d21b9375e",
+      "t": "T3 Code 左侧显示对话列表，其中一个请求正由 Claude、Codex、Muse 和 Gemini 处理"
+    },
+    "rev:t3:story:several-models.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "rev:t3:story:several-models.credit[1]": {
+      "h": "10e458cb9b68",
+      "t": "T3 Code 中的 Worktrees"
+    },
+    "rev:t3:story:several-models.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:t3:story:phone.heading": {
+      "h": "56f784c4f2fa",
+      "t": "可以在 T3 Code 中用手机继续处理吗？"
+    },
+    "rev:t3:story:phone.b[0].t[0]": {
+      "h": "55ac8a296264",
+      "t": "可以，只要你的电脑保持开机。**手机相当于遥控器。** 你外出时可以开始任务、查看更改，并批准智能体的下一步操作，但任务实际在你的电脑上运行。\n\n它和 Conductor 的手机应用不同，除了 iPhone，也支持 Android。"
+    },
+    "rev:t3:story:phone.b[1].img[0].alt": {
+      "h": "180a86b41af2",
+      "t": "电脑上的 T3 Code 和一部 iPhone，智能体正在请求运行命令的许可"
+    },
+    "rev:t3:story:phone.b[2].t[0]": {
+      "h": "76d5d83ca640",
+      "t": "如需设置，请在电脑的“共享与访问”中开启 T3 Connect，然后在手机或 iPad 上使用同一账号登录。您最多可以免费连接三台电脑，手机不计入此限额。"
+    },
+    "rev:t3:story:phone.b[3].t[0]": {
+      "h": "1d6787a68b54",
+      "t": "让电脑保持唤醒状态。T3 Code 的指南指出，关闭最后一个桌面窗口也会断开连接，除非您已设置后台服务。"
+    },
+    "rev:t3:story:phone.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "rev:t3:story:phone.credit[1]": {
+      "h": "e9f383f3aa19",
+      "t": "T3 Code 如何连接您的设备"
+    },
+    "rev:t3:story:phone.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:phone.credit[3]": {
+      "h": "78a515d757a3",
+      "t": "在 Conductor 中远程控制"
+    },
+    "rev:t3:story:phone.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:phone.credit[5]": {
+      "h": "9dae41340181",
+      "t": "T3 Code 的实际界面"
+    },
+    "rev:t3:story:phone.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:t3:story:finish.heading": {
+      "h": "6b6b7b9b006b",
+      "t": "T3 Code 能否将任务一路处理到合并？"
+    },
+    "rev:t3:story:finish.b[0].t[0]": {
+      "h": "874aa058ab78",
+      "t": "可以。您可以对已更改的代码行发表评论，将评论发回给智能体，然后直接在 T3 Code 中打开并合并拉取请求，无需离开应用。 \n\n**Conductor 更方便查看还有哪些工作未完成。**它的 Checks 标签页会将失败的测试、未解决的评论和您自己的待办事项列在一起。T3 Code 也会显示检查结果和评论，但我们没有找到类似的汇总列表。"
+    },
+    "rev:t3:story:finish.b[1].img[0].alt": {
+      "h": "9bc9d5d0ab68",
+      "t": "T3 Code 中已完成的请求，以及一个已启用提交按钮并显示新增 71 行代码的面板"
+    },
+    "rev:t3:story:finish.b[2].img[0].alt": {
+      "h": "1bc6a44ea5d9",
+      "t": "Conductor 左侧显示工作区，中间是聊天，右侧在绿色 Merge 按钮下方显示已更改的文件"
+    },
+    "rev:t3:story:finish.b[3].t[0]": {
+      "h": "7d870f13adfe",
+      "t": "如果您的团队不使用 GitHub，T3 Code 的文档还列出了 GitLab、Bitbucket 和 Azure DevOps。Conductor 支持 Mac 上的其他 Git 托管平台，但 Conductor Cloud 需要 GitHub。"
+    },
+    "rev:t3:story:finish.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "rev:t3:story:finish.credit[1]": {
+      "h": "ed2461726507",
+      "t": "T3 Code 中的拉取请求"
+    },
+    "rev:t3:story:finish.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:finish.credit[3]": {
+      "h": "d205f8fa619b",
+      "t": "T3 Code 中对更改的评论"
+    },
+    "rev:t3:story:finish.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:finish.credit[5]": {
+      "h": "97906f71a880",
+      "t": "Conductor 的 Checks 标签页"
+    },
+    "rev:t3:story:finish.credit[6]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:finish.credit[7]": {
+      "h": "ae1a235472f8",
+      "t": "Conductor Cloud 支持哪些托管平台"
+    },
+    "rev:t3:story:finish.credit[8]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:finish.credit[9]": {
+      "h": "9dae41340181",
+      "t": "T3 Code 的实际界面"
+    },
+    "rev:t3:story:finish.credit[10]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:finish.credit[11]": {
+      "h": "13f42149e3f4",
+      "t": "Conductor 的实际界面"
+    },
+    "rev:t3:story:finish.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:t3:qa[0][0]": {
+      "h": "b1681636949c",
+      "t": "我可以在 T3 Code 中使用自己的 Claude 或 ChatGPT 套餐吗？"
+    },
+    "rev:t3:qa[0][1]": {
+      "h": "ef66ee25211e",
+      "t": "**可以。**T3 Code 使用您现有的 Claude Code 或 Codex 账号登录。如果需要安装其中任一工具，可以在欢迎页面进行安装。"
+    },
+    "rev:t3:qa[0][2]": {
+      "h": "67ebf41b2037",
+      "t": "如何安装 T3 Code"
+    },
+    "rev:t3:qa[1][0]": {
+      "h": "395d47e8cc3e",
+      "t": "Conductor 要停止服务了吗？"
+    },
+    "rev:t3:qa[1][1]": {
+      "h": "fead740274aa",
+      "t": "**不会。**2026 年 11 月，Conductor 表示将加入 Meta，并关闭其云服务。11 月 13 日，它宣布“Conductor 不会停止服务”。 \n\n其网站上一个较早的页面仍称云服务将关闭。"
+    },
+    "rev:t3:qa[1][2]": {
+      "h": "47c53690c5c3",
+      "t": "Conductor 的更新日志"
+    },
+    "rev:t3:qa[2][0]": {
+      "h": "2148091fe0e5",
+      "t": "我的代码会发送到 T3 Code 的服务器吗？"
+    },
+    "rev:t3:qa[2][1]": {
+      "h": "d2d691739a6c",
+      "t": "**据开发者介绍，您的代码和提示词会直接发送给您选择的服务提供商。**T3 Code 还会发送使用情况数据，例如您选择的模型。要在我们查看的桌面版中关闭这些报告，请在环境中设置 DO_NOT_TRACK=1，然后重启应用。"
+    },
+    "rev:t3:qa[2][2]": {
+      "h": "a0abe6710f61",
+      "t": "T3 Code 收集哪些数据"
+    },
+    "rev:t3:qa[3][0]": {
+      "h": "c0c1423f0f62",
+      "t": "T3 Code 在修改内容前会征求同意吗？"
+    },
+    "rev:t3:qa[3][1]": {
+      "h": "b12886f88482",
+      "t": "**请查看消息框下方的设置。**T3 Code 默认使用 Full access，允许智能体编辑文件和运行命令，无需事先询问。选择 Supervised 后，智能体在编辑文件或运行命令前会先征求同意。 \n\n项目或雇主可以更改适用的设置。"
+    },
+    "rev:t3:qa[3][2]": {
+      "h": "bce916778ee6",
+      "t": "T3 Code 的权限模式"
+    },
+    "orig:conductor:plans": {
+      "h": "0303a8e2d78a",
+      "t": "在 Mac 上使用 Conductor 免费；每个智能体使用您自己的套餐或密钥。Conductor Cloud 需要付费套餐，其公开页面未显示价格。信息核实于 2026 年 12 月。"
+    },
+    "orig:conductor:guideLink": {
+      "h": "831673cefb61",
+      "t": "查看 Conductor 的替代应用"
+    },
+    "orig:conductor:slides[0].alt": {
+      "h": "dcda10e11e49",
+      "t": "Conductor 窗口，显示工作区列表、聊天中已完成的请求，以及绿色的 Ready to merge 栏"
+    },
+    "orig:conductor:slides[1].alt": {
+      "h": "9a1f49a1b538",
+      "t": "Conductor 中打开的结账页面设计，其中一个步骤有评论，旁边的面板可用于发布链接"
+    },
+    "orig:conductor:ch[0].fit": {
+      "h": "c57693552bcf",
+      "t": "另一款可并行运行编码智能体的开源应用"
+    },
+    "orig:conductor:ch[1].fit": {
+      "h": "be7a20e10f79",
+      "t": "在 Mac 终端中使用垂直标签页运行智能体"
+    },
+    "orig:conductor:ch[2].fit": {
+      "h": "b95d019c7781",
+      "t": "无需离开终端即可管理多个智能体"
+    },
+    "hl:t3[0].text": {
+      "h": "ec8c8ff8e9eb",
+      "t": "我很喜欢 T3 code。用起来像清空收件箱：运行中的对话会隐藏起来，直到 Claude 需要输入或完成任务。"
+    },
+    "hl:t3[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:t3[1].text": {
+      "h": "f778c07dd576",
+      "t": "说到 T3 Code，我一直是 Conductor 的重度用户，但 T3 很出色。"
+    },
+    "hl:t3[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:t3[2].text": {
+      "h": "a9564cbd662d",
+      "t": "我短暂试用了 T3 code，但觉得它有太多问题，而且缺少我在 Claude Code Desktop 中用惯的功能。"
+    },
+    "hl:t3[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:t3[3].text": {
+      "h": "4dda8053e375",
+      "t": "Conductor 让工作区归档后清理工作树变得很简单。T3Code 中的侧边聊天用起来就是不如 T3Code 工作区里的标签页顺手。"
+    },
+    "hl:t3[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "gr:reviews/t3:Conductor:Compatibility.s": {
+      "h": "997f8e6be7d5",
+      "t": "由于没有 Conductor 账号，我们无法确认哪些指令、过往会话和设置得以保留。"
+    },
+    "gr:reviews/t3:Conductor:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:reviews/t3:Conductor:Performance.s": {
+      "h": "f87c0c9377d3",
+      "t": "我们无法计时测试 Conductor 0.107.2，因为它的第一个屏幕只允许注册后继续，所以没有账号就无法打开项目。"
+    },
+    "gr:reviews/t3:Conductor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:reviews/t3:T3 Code:Compatibility.s": {
+      "h": "1a3fc2ba303a",
+      "t": "测试用 Mac 上没有安装 T3 Code，因此我们无法测试它是否保留了编辑内容。"
+    },
+    "gr:reviews/t3:T3 Code:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:reviews/t3:T3 Code:Performance.s": {
+      "h": "d77df68832e1",
+      "t": "我们还没有对 T3 Code 和 Emdash 进行过计时对比。"
+    },
+    "gr:reviews/t3:T3 Code:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    }
+  }
+}

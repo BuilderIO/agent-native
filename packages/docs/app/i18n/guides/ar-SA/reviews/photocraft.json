@@ -1,0 +1,644 @@
+{
+  "units": {
+    "rev:photocraft:title": {
+      "h": "b3dbda7cd380",
+      "t": "مراجعة PhotoCraft لعام 2027: هل يمكنه أن يحل محل Photoshop؟"
+    },
+    "rev:photocraft:desc": {
+      "h": "08f769c42f0a",
+      "t": "يجلب PhotoCraft تصميم Photoshop واختصاراته وطريقة العمل مع PSD إلى محرر مجاني في مرحلة ألفا مبكرة، لكنه لا يدعم إضافات Photoshop أو Generative Fill أو قص العناصر بدقة بنقرة واحدة."
+    },
+    "rev:photocraft:edition": {
+      "h": "cb4708307641",
+      "t": "اختُبر في ديسمبر 2026 · PhotoCraft 0.24.6 (الويب وMac) · ألفا مبكرة"
+    },
+    "rev:photocraft:intro": {
+      "h": "409dea1e3f80",
+      "t": "يحاكي PhotoCraft لوحات Photoshop واختصاراته في محرر مجاني، مع بعض القيود في مرحلة ألفا المبكرة على الإضافات وقص العناصر ومنحنيات الفرشاة الصلبة وطبقات PSD المعقدة."
+    },
+    "rev:photocraft:v.intro": {
+      "h": "13acb7c5bf7b",
+      "t": "سيتعرّف مستخدمو Photoshop على اللوحات والاختصارات. **يغطّي PhotoCraft التعديلات اليومية، لكنه يفتقر إلى إضافات Photoshop وGenerative Fill.** ويصفه مطوّروه بأنه في مرحلة ألفا مبكرة. يثبّت Get إصدار الويب. تستخدم معظم أمثلة التعديل هنا تطبيق Mac."
+    },
+    "rev:photocraft:v.good[0]": {
+      "h": "0e051d7a384b",
+      "t": "**سيظل بإمكان زميلك تعديل نص الملصق في Photoshop.** بقي اسم المدينة الذي غيّرناه في تطبيق PhotoCraft على Mac قابلًا للتعديل في ملف PSD. كما أعاد Photoshop فتح ملفات العينة الصغيرة الـ26 كلها، وكان تعديلنا الوحيد فيها طبقة فارغة. ومن بين 22 ملفًا تمكّنا من مقارنتها، بدا 17 ملفًا صحيحًا في كلا التطبيقين واحتفظت بطبقة التعديل. تحقّق من الأقنعة وتعبئات الأنماط وطبقات Hue/Saturation ولوحات الرسم والألوان ذات 32 بت والطبقات المقصوصة ذات أوضاع المزج. قد يعرضها PhotoCraft بشكل مختلف."
+    },
+    "rev:photocraft:v.good[1]": {
+      "h": "f433f6b7ffbe",
+      "t": "**لا يكلّف شيئًا، ولا تحتاج إلى حساب.** مع الالتزام لمدة عام، تبلغ تكلفة Photoshop 22.99 دولارًا شهريًا في الولايات المتحدة، أو 19.99 دولارًا ضمن خطة تشمل Lightroom. PhotoCraft مفتوح المصدر، وله إصدارات لأجهزة Mac وWindows وLinux. وتذكر وثائقه أنه يعمل دون اتصال بالإنترنت أيضًا."
+    },
+    "rev:photocraft:v.bad[0]": {
+      "h": "6397ab0ed431",
+      "t": "**لا تزال الأعطال وبطء الأداء تحدث.** يذكر المستخدمون أن التطبيق يغلق أثناء العمل، ومنهم مستخدم Windows كان يدمج الطبقات في الإصدار 0.24.6. احفظ عملك باستمرار واحتفظ بالملف الأصلي. وإذا بدا التطبيق بطيئًا، فتحقّق من استخدامه لبطاقة الرسومات وتوفّر ذاكرة كافية."
+    },
+    "rev:photocraft:v.bad[1]": {
+      "h": "b1eda40c2869",
+      "t": "**يتطلب قص العناصر وإزالة أجزاء كبيرة عملًا يدويًا.** في تطبيق PhotoCraft على Mac، أبقت نقرة واحدة معظم الخلفية حول بومة، بينما كان القص في Photoshop نظيفًا. تركت إزالة حافلة رقعة خشنة ستحتاج إلى إعادة بنائها باستخدام Clone Stamp. واختفى نجم صغير على خلفية ناعمة دون أثر."
+    },
+    "rev:photocraft:v.bad[2]": {
+      "h": "41170a37e23e",
+      "t": "**قد تبدو الخطوط السريعة بفرشاة صغيرة وصلبة متعرجة.** ظهرت ضربة سريعة بالماوس، كانت ناعمة في Photoshop، على شكل مقاطع قصيرة مستقيمة في تطبيق PhotoCraft على Mac. ولم تواجه الفرش الكبيرة الناعمة مشكلة. لم نختبر قلمًا، لذا جرّب قلمك أولًا إذا كان الرسم جزءًا من عملك."
+    },
+    "rev:photocraft:choice": {
+      "h": "8b24839d118a",
+      "t": "بديل مجاني ومفتوح المصدر لـ Photoshop"
+    },
+    "rev:photocraft:reason": {
+      "h": "c3a867c4834a",
+      "t": "سيبدو PhotoCraft مألوفًا إذا كنت تقضي يومك في Photoshop. تغطي أدواته واختصارات لوحة المفاتيح وعناصر التحكم بالطبقات الكثير من الوظائف نفسها. وتظل إضافات Photoshop أبرز استثناء."
+    },
+    "rev:photocraft:win.alt": {
+      "h": "df83bf45bd30",
+      "t": "سديم الحشرة في PhotoCraft مع إخفاء تعديل اللون الأحمر"
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "0d9b4467aa8f",
+      "t": "مشهد ميناء خيالي مفتوح في PhotoCraft مع طبقة تعديل Brightness and Contrast. يؤدي سحب Brightness من 0 إلى 64 إلى تفتيح الصورة، ثم إعادته إلى 0 يعيدها إلى حالتها الأصلية."
+    },
+    "rev:photocraft:slides[0].clip.alt": {
+      "h": "0d9b4467aa8f",
+      "t": "مشهد ميناء خيالي مفتوح في PhotoCraft مع طبقة تعديل Brightness and Contrast. يؤدي سحب Brightness من 0 إلى 64 إلى تفتيح الصورة، ثم إعادته إلى 0 يعيدها إلى حالتها الأصلية."
+    },
+    "rev:photocraft:slides[1].alt": {
+      "h": "71c70eb396e8",
+      "t": "حلقات بزوايا ظاهرة فوق موجة ناعمة في PhotoCraft"
+    },
+    "rev:photocraft:slides[2].alt": {
+      "h": "06dad348b9e9",
+      "t": "بومة لا تزال معظم خلفيتها ظاهرة في PhotoCraft"
+    },
+    "rev:photocraft:slides[3].alt": {
+      "h": "315eff785501",
+      "t": "تلوين شكل ورقة في دراسة حبر مبتكرة باستخدام PhotoCraft."
+    },
+    "rev:photocraft:slides[3].clip.alt": {
+      "h": "315eff785501",
+      "t": "تلوين شكل ورقة في دراسة حبر مبتكرة باستخدام PhotoCraft."
+    },
+    "rev:photocraft:pw[0].alt": {
+      "h": "cb4479621696",
+      "t": "ملصق فضائي متعدد الطبقات مفتوح في PhotoCraft مع ظهور لوحة Layers"
+    },
+    "rev:photocraft:pw[1].alt": {
+      "h": "94f4f1c51d70",
+      "t": "الملصق الفضائي متعدد الطبقات نفسه مفتوح في Photoshop"
+    },
+    "rev:photocraft:ps[0].alt": {
+      "h": "71c70eb396e8",
+      "t": "حلقات بزوايا ظاهرة فوق موجة ناعمة في PhotoCraft"
+    },
+    "rev:photocraft:ps[1].alt": {
+      "h": "f06e94cf71f2",
+      "t": "حلقات ناعمة فوق موجة ناعمة في Photoshop"
+    },
+    "rev:photocraft:headline": {
+      "h": "7cb207ee3157",
+      "t": "إلى أي مدى تنتقل خبرتك المعتادة في Photoshop معك؟"
+    },
+    "rev:photocraft:body": {
+      "h": "b4d2eadf1fc1",
+      "t": "**اختصارا الفرشاة والتحريك هما نفسهما في Photoshop، وتظهر كل طبقة بجانب قناعها.** يمكنك البدء بالتعديل دون الحاجة إلى إعادة تعلّم الأساسيات."
+    },
+    "rev:photocraft:result": {
+      "h": "7d424380ffae",
+      "t": "تظل الأقنعة قابلة للتعديل بعد إغلاق مشروع PhotoCraft في تطبيق Mac. إذا أزلت اليوم قدرًا أكبر من اللازم من الشعر، يمكنك إعادته بالرسم غدًا دون البدء من جديد."
+    },
+    "rev:photocraft:snag": {
+      "h": "0fb62d1553e0",
+      "t": "قد تتأخر الصورة المعروضة عن تعديلك. في التطبيق على Mac، ظل القناع الذي أوقفنا تشغيله يبدو مفعّلًا، مع أن الصورة المصدّرة كانت صحيحة. تؤدي إعادة فتح المشروع إلى تصحيح العرض."
+    },
+    "rev:photocraft:proof": {
+      "h": "e2f90bee2916",
+      "t": "الرسم-على-قناع-photocraft-محفوظ"
+    },
+    "rev:photocraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:photocraft:tradeoff": {
+      "h": "2f9f63703fac",
+      "t": "تغطي المنحنيات والأقنعة وأوضاع المزج معظم أعمال تعديل الألوان اليومية. **يصعب نقل التعديلات المجمّعة.** لن تعمل إضافات Photoshop، وقد تتوقف الإجراءات عند أمر لا يدعمه PhotoCraft."
+    },
+    "rev:photocraft:takeaway": {
+      "h": "a5c0b2b9b1cd",
+      "t": "**انتقل إليه إذا كنت تعدّل الصور لنفسك ويمكنك تقبّل مرحلة ألفا مبكرة.** احفظ عملك باستمرار، إذ لا يزال المستخدمون يبلّغون عن أعطال. ويمكن استخدام PhotoCraft أيضًا كمحرر إضافي لملفات PSD. احتفظ بالنسخة الأصلية وتحقّق أولًا من مظهر الملف في كل تطبيق.\n\n**ابقَ مع Photoshop إذا كنت تعتمد على الإضافات أو القص الدقيق أو Generative Fill أو Smart Objects المحوّلة.** عندما استبدلنا صورة داخل Smart Object محوّل في تطبيق PhotoCraft على Mac، ظهرت الصورة الجديدة مسطّحة. وقد يصبح المحرر المجاني مكلفًا بسرعة إذا اضطررت إلى إعادة هذا العمل يدويًا."
+    },
+    "rev:photocraft:activity": {
+      "h": "f5077761216e",
+      "t": "يتضمن مخطط النشاط تغييرات آلية على التعليمات البرمجية. ولا يوضّح عدد الميزات الجديدة التي أُطلقت."
+    },
+    "rev:photocraft:method[0][0]": {
+      "h": "1c48a9b2eb7d",
+      "t": "يُعد Photoshop المرجع لتنسيقه، لذا لم نختبره بصورة منفصلة. ويُحتسب له التقييم الكامل في الإجمالي."
+    },
+    "rev:photocraft:method[1][0]": {
+      "h": "930322083d34",
+      "t": "استخدمنا قوالب Photoshop مجانية من موقعي تصميم مع إصدار الويب من PhotoCraft، الإصدار 0.24.6، وCompositor 1.9.5. قارنّا مظهر كل قالب في التطبيق وفي Photoshop. ثم أجرينا تعديلًا واحدًا في التطبيق، وحفظناه كملف PSD، وقارنّاه في Photoshop بالتعديل نفسه الذي أُجري هناك. تحقّق نص برمجي من وجود كل تعديل. وقارن مراجعان من الذكاء الاصطناعي الصور دون معرفة التطبيق الذي أنشأها. وعندما اختلفا، حسم مراجع ثالث النتيجة. خططنا لاستخدام 20 قالبًا، لكن 19 فقط استوفت شروط الاختبار. تجاوز حجم أحد التنزيلات حدّنا المعتاد البالغ 100 MB. وبعد استبعاد ملفات أخرى، رفعنا الحد إلى 250 MB لإدراجه. أبرز المشكلات في القوالب التي أخفق PhotoCraft في فتحها: نسيج أو لمعان أو تظليل مفقود أو أقل وضوحًا عند فتح الملف (3). وفي الحالات الثلاث، بدت النسخة المحفوظة صحيحة في Photoshop."
+    },
+    "rev:photocraft:method[2][0]": {
+      "h": "a500be5de97d",
+      "t": "جرّبنا أيضًا 26 ملف عينة صغيرًا. لا تدخل هذه الملفات في التقييم. استخدمنا نصوصًا برمجية لفتح الملفات الـ26 وحفظها كلها في تطبيق Mac، ثم أعدنا فتح النسخ في Photoshop. اجتاز الاختبار 17 ملفًا من أصل 22 تمكّنا من مقارنتها. استبعدنا ثلاثة ملفات بألوان 32 بت ولوحة رسم تعذّرت مقارنتها بالحجم نفسه. لاجتياز الاختبار، يجب أن يبدو الملف صحيحًا في PhotoCraft، ثم يُفتح في Photoshop من نسخة محفوظة مع وجود تعديلنا، ويظل مظهره صحيحًا. اقتصر التعديل على إضافة طبقة فارغة، لذا لا يختبر ذلك تغيير قناع أو نص أو مرشح. "
+    },
+    "rev:photocraft:method[2][1]": {
+      "h": "71ed0d84539a",
+      "t": "نتائج الملفات الـ26 كاملة"
+    },
+    "rev:photocraft:method[3][0]": {
+      "h": "be1ef7a44426",
+      "t": "يثبّت Get إصدار الويب الذي يوفّره Agent-Native. فتحنا قوالب Photoshop في إصدار الويب، وملفات العينة الصغيرة والملصقات في تطبيق PhotoCraft على Mac. طوّرنا صورة RAW واحدة في إصدار الويب وعشر صور باستخدام أداة سطر الأوامر لتطبيق Mac. للتحقّق من الألوان، أوقفنا تشغيل طبقة Hue/Saturation واحدة في صورة Hubble متعددة الطبقات في تطبيقي Mac وقارنّا الصورتين. يربط جدول الميزات باختباراتنا ووثائق المطوّرين."
+    },
+    "rev:photocraft:method[4][0]": {
+      "h": "ebe6f4c9cad8",
+      "t": "استخدمنا تطبيق Mac لاختبار ضربات الفرشاة وقص العناصر وإزالة الأشياء واستبدال Smart Objects. أبقينا الإعدادات الافتراضية لقص العناصر وإزالة الأشياء والاستبدال. "
+    },
+    "rev:photocraft:method[4][1]": {
+      "h": "4aa70c3663f9",
+      "t": "الخطوات والنتائج"
+    },
+    "rev:photocraft:method[5][0]": {
+      "h": "f8b74d54423d",
+      "t": "لا تدخل عمليات قص العناصر وإزالة الأشياء واستبدال Smart Objects وضربات الفرشاة وGenerative Fill في تقييم الميزات. إذا كنت تعتمد عليها، فقيّمها بنفسك."
+    },
+    "rev:photocraft:method[6][0]": {
+      "h": "42b2b046748a",
+      "t": "تقارير الأعطال وبطء الأداء موجودة على GitHub: "
+    },
+    "rev:photocraft:method[6][1]": {
+      "h": "1dc86319e0cb",
+      "t": "دمج الطبقات على Windows"
+    },
+    "rev:photocraft:method[6][2]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:photocraft:method[6][3]": {
+      "h": "df60acd8c857",
+      "t": "النقر على أحد حقلي النص المحددين"
+    },
+    "rev:photocraft:method[6][4]": {
+      "h": "6201111b83a0",
+      "t": " و"
+    },
+    "rev:photocraft:method[6][5]": {
+      "h": "a596e69b571a",
+      "t": "بطء القوائم وتعديلات المستويات في الإصدار 0.24.6"
+    },
+    "rev:photocraft:method[6][6]": {
+      "h": "06171afe85d5",
+      "t": ". لم نتمكّن من تكرار هذه المشكلات بأنفسنا."
+    },
+    "rev:photocraft:method[7][0]": {
+      "h": "44d93ce0c6cd",
+      "t": "نحسب الأشهر التي صدر فيها تحديث مؤرّخ خلال الأشهر الـ12 الكاملة الماضية، بدءًا من أول شهر كامل توفّر فيه التطبيق. لم يمرّ على PhotoCraft سوى شهر واحد حتى الآن، وهو نوفمبر 2026. وإذا كان عدد الأشهر أقل من ستة، فيلزم أيضًا صدور تحديثين عامّين بعد الإصدار الأول، يفصل بينهما أسبوعان على الأقل. "
+    },
+    "rev:photocraft:method[7][1]": {
+      "h": "91cba5ac5c49",
+      "t": "إصدارات PhotoCraft"
+    },
+    "rev:photocraft:method[8][0]": {
+      "h": "69db6b40e753",
+      "t": "يستند تقييم التوافق في PhotoCraft إلى 19 قالبًا منشورًا."
+    },
+    "rev:photocraft:method[9][0]": {
+      "h": "14199c9f22e4",
+      "t": "الصور: تركت الفرشاة الصلبة زوايا في الحلقات التي رسمناها بسرعة، بينما بدت الضربة ناعمة باستخدام فرشاة ناعمة. أبقت نقرة واحدة معظم الخلفية حول البومة. ساعد رسم مربع، لكننا ظللنا بحاجة إلى تنظيف الحواف. حافظ Photoshop على نعومة الحلقات حتى عندما رسمنا بسرعة بفرشاة صلبة صغيرة."
+    },
+    "rev:photocraft:method[10][0]": {
+      "h": "959e3228a011",
+      "t": "صورة Photoshop: العنوان في هذا الملف صورة، لذا يتطلب تغيير النص استبدال الحروف."
+    },
+    "rev:photocraft:cred[0].text": {
+      "h": "27fc02f7fe23",
+      "t": "يعرض مقطعا اللون والسطوع إصدار الويب من PhotoCraft."
+    },
+    "rev:photocraft:compat.heading": {
+      "h": "5142c9bd3efd",
+      "t": "هل ستبدو ملفات PSD القديمة كما هي؟"
+    },
+    "rev:photocraft:compat.body": {
+      "h": "c8c46c8bca0b",
+      "t": "ليس دائمًا. بدت النصوص وLevels وCurves صحيحة في ملفات العينة الصغيرة داخل تطبيق PhotoCraft على Mac. تحقّق من تعبئات الأنماط وطبقات Hue/Saturation والأقنعة والطبقات التي تجمع أوضاع المزج مع القص، إضافة إلى الملفات ذات 32 بت ولوحات الرسم. جرّب بعض ملفاتك قبل الانتقال."
+    },
+    "rev:photocraft:compat.evidence": {
+      "h": "c7db2f782044",
+      "t": "عرض النتائج الـ26 كاملة"
+    },
+    "rev:photocraft:story:brush-strokes.heading": {
+      "h": "ba9aacabe0b5",
+      "t": "هل ضربات الفرشاة ناعمة؟"
+    },
+    "rev:photocraft:story:brush-strokes.b[0].t[0]": {
+      "h": "556d914d9ee4",
+      "t": "الفرش الكبيرة الناعمة تضاهي Photoshop في نعومتها. **قد تظهر المنحنيات السريعة بفرشاة صغيرة وصلبة على شكل مقاطع قصيرة مستقيمة**، بينما يحافظ Photoshop على نعومتها. ويهم ذلك أكثر إذا كنت تحبّر الرسوم أو تكتب باليد. استخدمنا الماوس فقط، لذا جرّب قلمك قبل الانتقال."
+    },
+    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
+      "h": "a3deba6c417a",
+      "t": "ضربة ناعمة بثلاث حلقات فوق موجة ناعمة في Photoshop"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
+      "h": "893b52e96699",
+      "t": "الحلقات نفسها بزوايا ظاهرة فوق موجة ناعمة بالقدر نفسه في PhotoCraft"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
+      "h": "d41af8499c65",
+      "t": "لقطة مقرّبة لحلقات PhotoCraft المكوّنة من مقاطع مستقيمة قصيرة"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
+      "h": "949eb4bfafb9",
+      "t": "عن قرب"
+    },
+    "rev:photocraft:story:brush-strokes.credit[0]": {
+      "h": "4dabf5d903d5",
+      "t": "قد يرسم الماوس أو القلم الذي يرسل مواضع أكثر منحنيات أكثر سلاسة."
+    },
+    "rev:photocraft:story:cutouts.heading": {
+      "h": "fd2eff02ddbb",
+      "t": "ما مدى نظافة قص العناصر؟"
+    },
+    "rev:photocraft:story:cutouts.b[0].t[0]": {
+      "h": "15d54a67872b",
+      "t": "هذه هي الميزة التي سنفتقدها أكثر. يفصل Photoshop البومة عن الخلفية بنقرة واحدة ويحافظ على الريش الناعم. **ترك تطبيق PhotoCraft على Mac جزءًا كبيرًا من الخلفية متصلًا بها.** يساعد رسم مربع حول البومة، لكنه يقص الريش الدقيق على الوجه، وستظل بحاجة إلى مسح ما وراء الرأس وبين الأذنين. توقّع أن ترسم القناع يدويًا عند التعامل مع الشعر أو الفرو أو الريش. إذا كانت حاجتك الأساسية هي قص العناصر وكان لديك جهاز Mac حديث، فجرّب "
+    },
+    "rev:photocraft:story:cutouts.b[0].t[1]": {
+      "h": "2348fb633b0b",
+      "t": "Compositor"
+    },
+    "rev:photocraft:story:cutouts.b[0].t[2]": {
+      "h": "6cf9d90c6866",
+      "t": "، فهو مجاني أيضًا. أزال تقريبًا كل الخلفية وراء البومة نفسها."
+    },
+    "rev:photocraft:story:cutouts.b[1].img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "بومة مقصوصة بنظافة في Photoshop، مع ظهور قناع الطبقة في لوحة Properties"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[0].detail": {
+      "h": "26613805c34c",
+      "t": "نقرة واحدة"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "البومة نفسها في PhotoCraft بعد نقرة واحدة، مع بقاء معظم الخلفية متصلة بها"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[1].detail": {
+      "h": "26613805c34c",
+      "t": "نقرة واحدة"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "البومة في PhotoCraft بعد رسم مربع حولها، مع بقاء الخلفية وراء الرأس وبين الأذنين"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[2].detail": {
+      "h": "498b3f19aa47",
+      "t": "مع رسم مربع"
+    },
+    "rev:photocraft:story:cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:story:cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:photocraft:story:cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:photocraft:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "t": "هل يمكنه إزالة عنصر من صورة؟"
+    },
+    "rev:photocraft:story:removing-objects.b[0].t[0]": {
+      "h": "4f5ed579cfbb",
+      "t": "نعم، العناصر الصغيرة. **توقّع أن تُكمل إصلاح الصور الكبيرة يدويًا.** حيث ملأ Photoshop الفجوة بأرضية مقنعة، ترك PhotoCraft حدودًا ظاهرة ونمطًا متكررًا."
+    },
+    "rev:photocraft:story:removing-objects.b[1].img[0].alt": {
+      "h": "21786ee1ce0e",
+      "t": "حافلة مهجورة في الصحراء، محددة بأداة Lasso في PhotoCraft"
+    },
+    "rev:photocraft:story:removing-objects.b[1].img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "استبدال الحافلة بأرضية صحراوية في Photoshop"
+    },
+    "rev:photocraft:story:removing-objects.b[1].img[2].alt": {
+      "h": "005e74d618b4",
+      "t": "تغطية الحافلة بصخور خشنة ومتكررة في PhotoCraft"
+    },
+    "rev:photocraft:story:removing-objects.b[2].t[0]": {
+      "h": "28e18d377046",
+      "t": "إزالة بقعة صغيرة من خلفية بسيطة أسهل بكثير. في كلا تطبيقي Mac، تختفي نجمة ساطعة أمام سديم ناعم بنظافة."
+    },
+    "rev:photocraft:story:removing-objects.b[3].img[0].alt": {
+      "h": "7a71b19bc307",
+      "t": "نجمة ساطعة أمام سديم ناعم"
+    },
+    "rev:photocraft:story:removing-objects.b[3].img[1].alt": {
+      "h": "a59746f6843f",
+      "t": "إزالة النجمة في Photoshop"
+    },
+    "rev:photocraft:story:removing-objects.b[3].img[2].alt": {
+      "h": "967d93465ef6",
+      "t": "إزالة النجمة في PhotoCraft"
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[0]": {
+      "h": "54ff74c97711",
+      "t": "لا يتضمن PhotoCraft ميزة Generative Fill خاصة به، لذا لا يمكنك كتابة مطالبة لإضافة عنصر أو توسيع مشهد. ظلّ "
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[1]": {
+      "h": "06471c99e112",
+      "t": "الطلب الخاص بها"
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[2]": {
+      "h": "ebc0c9edfa30",
+      "t": "مفتوحًا في ديسمبر 2026. "
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[3]": {
+      "h": "cbccc3ad7aa2",
+      "t": "OpenFill"
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[4]": {
+      "h": "ea35374a3718",
+      "t": "، وهي إضافة مجانية ما زالت في المرحلة التجريبية، تقول إنها تستطيع تنفيذ الأمرين باستخدام بطاقة رسومات حديثة أو جهاز Mac مزوّد بشريحة Apple. لم نجربها، ولا يسرد دليلها سوى إصدارات PhotoCraft حتى 0.23."
+    },
+    "rev:photocraft:story:removing-objects.credit[0]": {
+      "h": "94d6a11f3fd4",
+      "t": "وكالة الفضاء الأوروبية وNASA وJ. Hester (جامعة ولاية أريزونا)"
+    },
+    "rev:photocraft:story:removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:photocraft:story:removing-objects.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:photocraft:st:color-adjustments.heading": {
+      "h": "a45b7d1e2535",
+      "t": "تعديلات الألوان"
+    },
+    "rev:photocraft:st:color-adjustments.body": {
+      "h": "4f677ffdb0cf",
+      "t": "**تحقّق من طبقات التعديل قبل إعادة ملف PSD.** في تطبيقي Mac، بدت إحدى طبقات Hue/Saturation متطابقة تقريبًا، لكن ملفًا آخر أظهر اختلافًا واضحًا في اللون."
+    },
+    "rev:photocraft:st:color-adjustments.img[0].alt": {
+      "h": "d849865cbf24",
+      "t": "سديم Bug مع سحب ذهبية في PhotoCraft، قبل إيقاف طبقة Hue/Saturation"
+    },
+    "rev:photocraft:st:color-adjustments.img[1].alt": {
+      "h": "ecc1b77ea21a",
+      "t": "سديم Bug بلون فيروزي في Photoshop، مع إيقاف إحدى طبقات Hue/Saturation"
+    },
+    "rev:photocraft:st:color-adjustments.img[2].alt": {
+      "h": "32e25d784682",
+      "t": "السديم الفيروزي نفسه في PhotoCraft، مع إيقاف الطبقة نفسها"
+    },
+    "rev:photocraft:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA وAlbert Zijlstra"
+    },
+    "rev:photocraft:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:photocraft:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:photocraft:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:photocraft:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "اطّلع على اختباري الألوان"
+    },
+    "rev:photocraft:st:color-adjustments.clip.alt": {
+      "h": "ab75d9df8d83",
+      "t": "زهور وفروع نباتات فم السمكة في صورة بمحرر صور؛ يؤدي تدوير درجة اللون بمقدار -90 إلى تحويل الزهور البرتقالية والصفراء إلى بنفسجية ووردية، وإكساب الأوراق الخضراء لونًا بنيًا، ثم يعيد الألوان الأصلية."
+    },
+    "rev:photocraft:st:template-test.heading": {
+      "h": "778d5d28b0ab",
+      "t": "هل يستطيع أحد أعضاء الفريق فتح ملف PSD ومتابعة العمل عليه في Photoshop؟"
+    },
+    "rev:photocraft:st:template-test.result": {
+      "h": "c425c380964a",
+      "t": "نعم، عندما يكون النص بسيطًا. تظل الكلمة التي تعدّلها في PhotoCraft على Mac قابلة للتحرير في Photoshop، مع الحفاظ على الخط والحجم وتباعد الأحرف. في الملصق الذي فحصناه، ظهرت الكلمة إلى اليسار قليلًا مقارنة بالتعديل نفسه في Photoshop."
+    },
+    "rev:photocraft:st:template-test.advice": {
+      "h": "ffbfcaa13447",
+      "t": "لن تلاحظ الفرق على ملصق سفر، لكن قد تلاحظه على بطاقة عمل. يؤدي تحرير النص في Photoshop إلى وضعه في مكانه الصحيح. إذا كان العمل للطباعة، فتحقّق من التخطيط النهائي في التطبيق الذي سيُنتج النسخة المطبوعة."
+    },
+    "rev:photocraft:st:template-test.evidence": {
+      "h": "4c067a4c65ac",
+      "t": "اطّلع على مقارنة تنسيق النص"
+    },
+    "orig:photoshop:plans": {
+      "h": "f62b7c325b25",
+      "t": "تتضمن خطة Adobe للتصوير الفوتوغرافي Photoshop وLightroom مقابل ‎$19.99‎ شهريًا ضمن خطة سنوية في الولايات المتحدة، تُدفع شهريًا. إذا أبقيت على هذه الخطة لاستخدام Lightroom، فلن توفّر شيئًا عند الانتقال إلى محرر آخر. تم التحقق من الأسعار في ديسمبر 2026."
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "قارن بدائل Photoshop المجانية"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "الصورة نفسها لبحيرة جبلية مفتوحة في Photoshop"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "غروب الشمس في Photoshop مع فتح خصائص Curves"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "ملصق Riviera بالطبقات نفسها في Photoshop"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "للتعديل في المتصفح دون تثبيت أي شيء"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "للرسم والتلوين الرقمي"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "إلى أي مدى تتطابق الألوان؟"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "احتفظت تطبيقات Mac الثلاثة بالطبقات الـ12 في صورة Hubble هذه. لكن اثنين فقط حافظا على ألوانها. أعاد Photoshop إنتاج الصورة الأصلية كما هي تمامًا، وبالكاد استطعنا تمييز نسخة PhotoCraft عنها. حوّل Compositor السديم إلى اللون الأصفر. وكانت قيمة اللون الأزرق صفرًا في كل بكسل من صورة PNG الناتجة."
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "سحب خضراء وذهبية في سديم الحشرة، مطابقة للأصل في Photoshop"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "الظلال الخضراء والإضاءات الذهبية نفسها في PhotoCraft"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "تحوّل السحب والظلال إلى اللون الأصفر في Compositor"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "اطّلع على اختباري الألوان"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "هل يمكنك مواصلة تعديل قالب Photoshop؟"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "من المفترض أن يكون من السهل إعادة استخدام ملصق سفر: غيّر المدينة وأبقِ التصميم كما هو. عندما استبدلنا Nice بـ Lyon في تطبيقات Mac، صدّر Photoshop وPhotoCraft الاسم كاملًا. أما ملف PNG من Compositor فتوقف عند LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "قد يؤثر الخط المفقود في تخطيط Photoshop أيضًا. في هذا الاختبار، ثبّتنا Arial Bold على جهاز Mac نفسه للتطبيقات الثلاثة. أبقى ملف PSD من PhotoCraft الاسم قابلًا للتعديل في Photoshop. أما Compositor 1.9.5 فحوّله إلى صورة، مع بقاء الحرف المفقود فيها."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "ملصق سفر Riviera مع NICE فوق التاريخ، وتحت التلال وغروب الشمس"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "نزّل الملصق القابل للتعديل (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "كلمة LYON كاملة في المنتصف فوق التاريخ في Photoshop"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "أحرف LYON الأربعة فوق التاريخ في PhotoCraft"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "يظهر LYO فقط فوق التاريخ في Compositor"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "قارن الخط الأصلي والملفات المصدّرة"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "الطبقات والكائنات الذكية"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "إذا احتاج عميلك إلى استبدال صورة منتج الأسبوع المقبل، فالكائن الذكي يُبقي العمل الفني الأصلي متاحًا داخل التصميم. في ملفي العينة الصغيرين اللذين يحتويان على كائنات ذكية، أبقاها PhotoCraft ككائنات ذكية. حوّلها Compositor إلى طبقات صور عادية. ما زال بإمكانك تحريك الصور، لكنك تفقد ارتباطها بالأصول الأصلية."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "اطّلع على نتائج الملفات"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "أي قصاصة تحافظ على الريش الناعم؟"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "حافظ Photoshop بنقرة واحدة على الريش الناعم حول وجه البومة. **أبقى PhotoCraft جزءًا كبيرًا من الخلفية.** ساعد رسم مربع حول البومة، لكنه قصّ الريش الناعم. أزال Compositor معظم الخلفية، لكنه ترك حافة رفيعة وبقعة بين ريش الأذن. هذه هي تطبيقات Mac: PhotoCraft 0.24.6 وCompositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "بومة مقصوصة بدقة في Photoshop، مع ظهور قناع الطبقة في لوحة Properties"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "البومة نفسها في PhotoCraft بعد نقرة واحدة، مع بقاء معظم الخلفية حولها"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "البومة في PhotoCraft بعد رسم مربع حولها، مع بقاء الخلفية خلف الرأس وبين الأذنين"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "البومة نفسها مقصوصة في Compositor، مع بقاء بقعة من الخلفية بين ريش الأذن اليسرى"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "كم من العمل يتبقى بعد إزالة عنصر كبير؟"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**انظر إلى التل خلف الحافلة.** تبدو أرض Photoshop الصحراوية مقنعة إلى حد كبير. قصّ Compositor التل بحدة ولطّخ السماء. كرّر PhotoCraft أجزاء من الصخور وترك حدودًا تحتاج إلى تنظيف. ظهرت النجوم الصغيرة الساطعة على خلفية ناعمة بوضوح في تطبيقات Mac الثلاثة."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "حافلة مهجورة في الصحراء، محددة بأداة Lasso في Compositor"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "استُبدلت الحافلة بأرض صحراوية في Photoshop"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "استُبدلت الحافلة بأرض صحراوية في Compositor، مع تل مقطوع بحدة وبقعة باهتة ولطخة في السماء"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "غُطيت الحافلة بصخور خشنة ومتكررة في PhotoCraft"
+    },
+    "hl:photocraft[0].text": {
+      "h": "0e6a6dd56e5a",
+      "t": "…نزّلت PhotoCraft… وما ندمت. إنه مجاني ومألوف، ويقدّم كل ما أحتاج إليه."
+    },
+    "hl:photocraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:photocraft[1].text": {
+      "h": "3736f65a8ee1",
+      "t": "جرّبت استخدام PhotoCraft لتحديد جزء حسب نطاق الألوان، ثم حذفه أو جعله شفافًا باستخدام قناة ألفا. طفح بي الكيل، فانتهى بي الأمر إلى إعادة تثبيت Gimp."
+    },
+    "hl:photocraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
+      "h": "2decb259da6c",
+      "t": "لم ننتهِ بعد من قياس أوقات هذه التطبيقات."
+    },
+    "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:reviews/photocraft:PhotoCraft:Performance.s": {
+      "h": "2decb259da6c",
+      "t": "لم ننتهِ بعد من قياس أوقات هذه التطبيقات."
+    },
+    "gr:reviews/photocraft:PhotoCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    }
+  }
+}

@@ -1,0 +1,596 @@
+{
+  "units": {
+    "rev:zen:title": {
+      "h": "0cc7fab56329",
+      "t": "Zen 评测 2027：它是新的 Arc 吗？"
+    },
+    "rev:zen:desc": {
+      "h": "9491b69dd003",
+      "t": "Zen 像 Arc 一样用空间来整理标签页。Zen 表示，导入时会跳过未固定的标签页；在我们评测的 Mac 和 Windows 版本中，受保护的视频无法播放。"
+    },
+    "rev:zen:edition": {
+      "h": "a144b89d4754",
+      "t": "2026 年 12 月 · Mac 版 Zen 1.27.1b · 基于文档和我们的速度测试"
+    },
+    "rev:zen:intro": {
+      "h": "322ce3f27e3a",
+      "t": "对曾经使用 Arc 的用户来说，Zen 的侧边栏很熟悉，适合管理项目，但要迁移所有标签页还得多做一步。"
+    },
+    "rev:zen:v.intro": {
+      "h": "095d3c1c5dc4",
+      "t": "**如果您习惯用 Arc 的空间安排每天的工作，Zen 是个不错的选择。** Zen 的发行说明和代码介绍了如何迁移文件夹和固定的标签页。我们没能亲自尝试导入。\n\n请单独保存未固定链接，并查找您常用 Chrome 扩展的 Firefox 版本。"
+    },
+    "rev:zen:v.good[0]": {
+      "h": "e99f996d961e",
+      "t": "**每个项目都可以有自己的空间。** Zen 表示，您可以把每个项目的标签页、固定页和文件夹放在一起。为每个空间指定独立容器，就能分开工作和个人账号的登录状态。"
+    },
+    "rev:zen:v.good[1]": {
+      "h": "7d7d08bb5145",
+      "t": "**您可以预览链接，同时留在当前页面。** Glance 会在您正在阅读的页面上方打开链接预览。普通标签页中，按住 Shift 并点击即可。\n\n在固定标签页中，打开其他网站的链接无需使用快捷键。"
+    },
+    "rev:zen:v.good[2]": {
+      "h": "454696fa27ad",
+      "t": "**您可以在一个窗口中对照查看页面。** Zen 的分屏视图最多可容纳四个页面。要并排阅读两份草稿，建议先从两个页面开始。"
+    },
+    "rev:zen:v.good[3]": {
+      "h": "4f2f14f5dd87",
+      "t": "**您可以从广告拦截器开始使用。** Zen 会在设置过程中询问是否安装完整的 uBlock Origin。若可用，它会默认选中；您也可以选择不安装。"
+    },
+    "rev:zen:v.bad[0]": {
+      "h": "8edfd7784a2f",
+      "t": "**观看流媒体时请准备好另一个浏览器。** Zen 表示，在我们评测的 Mac 和 Windows 版本中，Netflix、Disney+、Prime Video 和 Spotify 网页播放器无法使用。"
+    },
+    "rev:zen:v.bad[1]": {
+      "h": "5be408a9d911",
+      "t": "**Chrome 扩展无法使用。** 迁移前，请查找每个常用扩展的 Firefox 版本。很多扩展都有，但并非全部。"
+    },
+    "rev:zen:v.bad[2]": {
+      "h": "aa85458d472d",
+      "t": "**Zen 没有手机应用。** Zen 表示，您可以通过 Mozilla 账号，在手机上的 Firefox 与 Zen 之间同步书签、密码和历史记录。"
+    },
+    "rev:zen:v.bad[3]": {
+      "h": "ae37695c299f",
+      "t": "**内存占用和网站显示异常让一些用户不太满意。** 有用户反映内存占用很高。另有用户因为互动网站显示不正常而回到了 Arc。\n\n决定迁移前，先用 Zen 打开平时一天会用到的标签页试试。"
+    },
+    "rev:zen:choice": {
+      "h": "dcfd15cb73ba",
+      "t": "一款免费开源、用起来像 Arc 的浏览器"
+    },
+    "rev:zen:reason": {
+      "h": "2f998d568422",
+      "t": "Zen 为每个项目单独设置空间来管理标签页，还能分开工作和个人账号的登录状态。"
+    },
+    "rev:zen:slides[0].alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Zen 中的虚构 Harbor Home 页面，左侧是标签页侧边栏。页面向下滚动，经过编号笔记后停顿，再回到顶部。"
+    },
+    "rev:zen:slides[0].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Zen 中的虚构 Harbor Home 页面，左侧是标签页侧边栏。页面向下滚动，经过编号笔记后停顿，再回到顶部。"
+    },
+    "rev:zen:headline": {
+      "h": "b346db9df19a",
+      "t": "我能像在 Arc 中那样整理标签页吗？"
+    },
+    "rev:zen:body": {
+      "h": "8b0a86f97dbd",
+      "t": "**每个项目都可以有自己的空间。** Zen 将标签页排列在侧边，并用文件夹整理您固定的页面。您可以把工作项目与周末计划分开，无需打开另一个窗口。"
+    },
+    "rev:zen:result": {
+      "h": "523f6968f279",
+      "t": "根据 Zen 的发行说明，导入功能会保留固定的标签页。对于其他标签页，请从 Arc 的已退出登录页面保存链接列表。"
+    },
+    "rev:zen:snag": {
+      "h": "2a52955c2dfe",
+      "t": "顶部没有一排标签页，也没有设置可以将它恢复。"
+    },
+    "rev:zen:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:zen:tradeoff": {
+      "h": "fb6ffdb132fb",
+      "t": "Zen 提供空间、文件夹、分屏视图和链接预览。您需要用 Firefox 附加组件替代 Chrome 扩展；Zen 表示，在我们评测的 Mac 和 Windows 版本中，受保护的视频无法播放。"
+    },
+    "rev:zen:takeaway": {
+      "h": "5f77d0aea5ba",
+      "t": "**如果您想找回 Arc 的侧边栏，可以试试 Zen。** 先从一个项目开始，检查所需的网站和登录状态。如果您会在 Mac 或 Windows 上观看受保护的视频，或者需要没有 Firefox 对应版本的 Chrome 扩展，请保留第二个浏览器。\n\n如果您想在手机和电脑上使用同一款浏览器，可以试试 Brave。"
+    },
+    "rev:zen:feedback": {
+      "h": "a34696b769fd",
+      "t": "Zen 的功能评分是与 Arc 对比得出的。Chrome 指南使用的是另一套检查清单。"
+    },
+    "rev:zen:perf": {
+      "h": "0392e07bbe1e",
+      "t": "Zen 绘制一页缩略图的速度比 Chrome 和 Brave 快三倍多。它完成长手册和大表格的速度也最快。尽管评分不同，Chrome 和 Brave 在这三项测试中的表现很接近。"
+    },
+    "rev:zen:method[0][0]": {
+      "h": "da6c92f1be96",
+      "t": "据称，Arc 于 2026年12月22日 在 Mac 和 Windows 上停止运行，来源："
+    },
+    "rev:zen:method[0][1]": {
+      "h": "da64c2dcf342",
+      "t": "The Browser Company"
+    },
+    "rev:zen:method[0][2]": {
+      "h": "dda8cfb59c02",
+      "t": "，Arc 于 2026 年 12 月 22 日停止在 Mac 和 Windows 上运行。Zen 的 "
+    },
+    "rev:zen:method[0][3]": {
+      "h": "5a1ccd682e33",
+      "t": "导入代码"
+    },
+    "rev:zen:method[0][4]": {
+      "h": "5c41fcb2ac3e",
+      "t": "显示了它会跳过哪些标签页。"
+    },
+    "rev:zen:method[1][0]": {
+      "h": "050098af3fbb",
+      "t": "最后更新于 2026 年 12 月。本评测针对 Mac 版 Zen 1.27.1b。\n\n我们参考了 Zen 的文档和发行说明，了解账号登录和流媒体播放情况。我们还查看了它的代码，确认从 Arc 导入的内容，以及它在设置过程中如何提供 uBlock Origin。"
+    },
+    "rev:zen:compat.heading": {
+      "h": "f59913f62bbb",
+      "t": "从 Arc 或 Chrome 迁移内容"
+    },
+    "rev:zen:compat.body": {
+      "h": "5971299b1593",
+      "t": "**请先保留 Arc，直到您在 Zen 中检查完空间和账号登录状态。**"
+    },
+    "rev:zen:compat.evidence": {
+      "h": "61f1cb5a313e",
+      "t": "Zen 的发行说明"
+    },
+    "rev:zen:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "迁移内容"
+    },
+    "rev:zen:compat.table.takeaway": {
+      "h": "a394949b7dcb",
+      "t": "Zen 的导入功能会保留固定的标签页，因此请单独保存未固定的链接。"
+    },
+    "rev:zen:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:zen:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:zen:compat.table.row[0].c[0]": {
+      "h": "6b2779a9c75a",
+      "t": "有文档说明，未在此处试用"
+    },
+    "rev:zen:compat.table.row[0].c[1]": {
+      "h": "8f53189f306e",
+      "t": "Zen 的发行说明和代码介绍了这项导入功能。如果您用过多个配置文件，请选择“All profiles”。\n\n我们没能亲自尝试导入。"
+    },
+    "rev:zen:compat.table.row[1].c[0]": {
+      "h": "015492db8f77",
+      "t": "导入时跳过"
+    },
+    "rev:zen:compat.table.row[1].c[1]": {
+      "h": "679e3f0a382c",
+      "t": "也请从 Arc 的已退出登录页面保存链接列表，并确认您能登录所需的网站。"
+    },
+    "rev:zen:compat.table.row[2].c[0]": {
+      "h": "6b2779a9c75a",
+      "t": "有文档说明，未在此处试用"
+    },
+    "rev:zen:compat.table.row[2].c[1]": {
+      "h": "26b8889c4913",
+      "t": "Zen 表示可以从 Chrome 导入书签和历史记录。Chrome 扩展不会随之迁移，请查找对应的 Firefox 版本。"
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
+      "h": "7088b6df6c07",
+      "t": "能把工作和个人用途分开吗？"
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
+      "h": "4376f34a5c8f",
+      "t": "**您可以在一个窗口中同时登录同一网站的两个账号。** 为工作和个人空间分别指定容器。这样，您就能在一个空间打开工作收件箱，在另一个空间打开个人收件箱。"
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[1].t[0]": {
+      "h": "d868314d0e16",
+      "t": "Zen 表示，这些容器仍会共用历史记录和扩展。如果工作内容必须完全隔离，请为工作使用另一个浏览器。"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.heading": {
+      "h": "dab2f3a86138",
+      "t": "我能同时查看两个页面吗？"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[0].t[0]": {
+      "h": "a6ae96faf3a3",
+      "t": "**分屏视图最适合对照查看两个页面。** 将两份草稿并排放置，它们的标签页会共用侧边栏中的一行。"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
+      "h": "a5115b13e8f0",
+      "t": "Zen 中并排显示的两个页面：一个是完整地球的照片，另一个是从月球上方看到地球的照片；左侧为标签页侧边栏"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
+      "h": "7f9fdf55349f",
+      "t": "1.27b"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
+      "h": "62a6dc6a8656",
+      "t": "Zen 指南称，一个窗口最多可显示四个页面。在笔记本电脑上，每个页面的可用空间会很小。"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "NASA/Apollo 17 crew"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA/Bill Anders"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
+      "h": "8a02cbb790af",
+      "t": " · 来源："
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
+      "h": "619c53b816ea",
+      "t": "Zen 的分屏视图指南"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:zen:story:links-in-the-right-space.heading": {
+      "h": "73d308c17a03",
+      "t": "链接能在对应的空间中打开吗？"
+    },
+    "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
+      "h": "5973355a69fa",
+      "t": "**Zen 的发行说明介绍了一种将工作链接与工作标签页放在一起的方法。** 如果您在 Arc 中用过 Air Traffic Control，思路大致相同。"
+    },
+    "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
+      "h": "e69f20ec70fe",
+      "t": "Zen 的路由面板：包含指定地址的链接会在名为 Studio 的空间中打开"
+    },
+    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
+      "h": "1a57ab5c6428",
+      "t": "1.28b"
+    },
+    "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
+      "h": "f6837d6d75c8",
+      "t": "您可以选择网址的一部分，并指定匹配的链接应在哪个空间打开。示例展示的是 Zen 1.28b。 \n\n我们没有在 1.27.1b 中检查此功能。"
+    },
+    "rev:zen:story:links-in-the-right-space.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "来源："
+    },
+    "rev:zen:story:links-in-the-right-space.credit[1]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen 的发行说明"
+    },
+    "rev:zen:story:links-in-the-right-space.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.heading": {
+      "h": "6997159c5a9e",
+      "t": "我可以快速查看链接而不离开当前页面吗？"
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[0].t[0]": {
+      "h": "9fbc14b39324",
+      "t": "**如果您想查看参考内容，又不想丢失当前位置，Glance 很方便。** 链接会在文章上方的面板中打开。关闭面板后，您就会回到原来的位置。"
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[1].t[0]": {
+      "h": "5e7b229c7a4b",
+      "t": "在普通标签页中，点击时需要按住 Shift。从固定标签页打开指向其他网站的链接时，则会自动以这种方式打开。"
+    },
+    "rev:zen:story:can-it-play-netflix.heading": {
+      "h": "6a4166be7a9f",
+      "t": "它能播放 Netflix 吗？"
+    },
+    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
+      "h": "864f47160d2a",
+      "t": "**在 Mac 或 Windows 上看 Netflix，请继续使用另一款浏览器。** Zen 的常见问题解答称，我们评测的版本无法播放 Netflix 或 Prime Video 的受保护视频。其发行说明提到，预览版已修复此问题。 \n\n我们没有测试。"
+    },
+    "rev:zen:qa[0][0]": {
+      "h": "795aa8d4bf97",
+      "t": "如何找回在 Arc 中没有固定的标签页？"
+    },
+    "rev:zen:qa[0][1]": {
+      "h": "b76ce62d3922",
+      "t": "打开 Arc，在已退出登录的界面导出链接列表。查看新的空间时，请保留这份列表。 \n\n列表不包含密码，因此也请确认您能登录所需的网站。"
+    },
+    "rev:zen:qa[0][2]": {
+      "h": "cd8666522215",
+      "t": "The Browser Company 的通知"
+    },
+    "rev:zen:qa[1][0]": {
+      "h": "b4d5e6fff026",
+      "t": "您是从 Chrome 换过来的吗？"
+    },
+    "rev:zen:qa[1][1]": {
+      "h": "855969095668",
+      "t": "Zen 的发行说明称，它可以导入 Chrome 书签和历史记录。如果您依赖 Google 同步打开的标签页，请在切换前确认如何与手机共享这些标签页。"
+    },
+    "rev:zen:qa[1][2]": {
+      "h": "0d57c3ca823d",
+      "t": "最佳 Google Chrome 替代品"
+    },
+    "rev:zen:qa[2][0]": {
+      "h": "21257b8d52fd",
+      "t": "Zen 会获得 Firefox 的安全更新吗？"
+    },
+    "rev:zen:qa[2][1]": {
+      "h": "a36c4fbb25da",
+      "t": "会。Zen 的发行说明列出了它从 Firefox 获取的安全修复。请及时更新 Zen，以获得这些修复。"
+    },
+    "rev:zen:qa[2][2]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen 的发行说明"
+    },
+    "rev:zen:qa[3][0]": {
+      "h": "6dae736d8951",
+      "t": "我可以使用 Chrome 扩展程序吗？"
+    },
+    "rev:zen:qa[3][1]": {
+      "h": "31e07df02e0c",
+      "t": "不可以。Zen 使用 Firefox 附加组件。切换前，请确认您的密码管理器和工作所需的扩展程序是否可用。"
+    },
+    "rev:zen:qa[3][2]": {
+      "h": "f93ac185fd14",
+      "t": "Zen 的常见问题解答"
+    },
+    "rev:zen:qa[4][0]": {
+      "h": "a2715db94775",
+      "t": "它支持同步吗？"
+    },
+    "rev:zen:qa[4][1]": {
+      "h": "d89d4aa21b31",
+      "t": "Zen 的常见问题解答称，您可以使用 Mozilla 账户与手机上的 Firefox 共享书签、密码和历史记录。Zen 的发行说明还介绍了在不同电脑间同步空间和文件夹的选项。"
+    },
+    "rev:zen:qa[4][2]": {
+      "h": "f93ac185fd14",
+      "t": "Zen 的常见问题解答"
+    },
+    "rev:zen:rep:fb[0].love": {
+      "h": "166f29574c6a",
+      "t": "**它安排一天工作的方式。**"
+    },
+    "rev:zen:rep:fb[0].miss": {
+      "h": "e8604d542931",
+      "t": "**速度，以及充足的内存余量。** 有人说 Zen 有时会占满内存。另一个人觉得它太慢，于是又换回了旧浏览器。"
+    },
+    "rev:zen:rep:fb[0].q[0].text": {
+      "h": "f215e80968e7",
+      "t": "它几乎已经具备了我需要的所有功能，我就再也没回头。"
+    },
+    "rev:zen:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:zen:rep:fb[0].q[1].text": {
+      "h": "29bea4c8bc1c",
+      "t": "到目前为止，我最喜欢的浏览器体验"
+    },
+    "rev:zen:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:zen:rep:fb[0].q[2].text": {
+      "h": "9dec1045ba05",
+      "t": "我真的很想喜欢 Zen，但它时不时就会占满我的 RAM。"
+    },
+    "rev:zen:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:zen:rep:fb[1].love": {
+      "h": "bd22666ddc63",
+      "t": "**它对标签页的处理方式。**"
+    },
+    "rev:zen:rep:fb[1].miss": {
+      "h": "381f383c96dc",
+      "t": "**有人不喜欢长时间项目中的标签页会消失。**"
+    },
+    "rev:zen:rep:fb[1].q[0].text": {
+      "h": "99b2dfb87a4a",
+      "t": "我第一次发现它时，简直大开眼界。"
+    },
+    "rev:zen:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:zen:rep:fb[1].q[1].text": {
+      "h": "e323376c7b4e",
+      "t": "我太怀念它的标签页管理功能了"
+    },
+    "rev:zen:rep:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "rev:zen:rep:fb[1].q[2].text": {
+      "h": "1017d716fb9c",
+      "t": "我有太多持续很久的项目"
+    },
+    "rev:zen:rep:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "rev:zen:note:your-arc-spaces-imported": {
+      "h": "1f61529c8f11",
+      "t": "Zen 记录了导入方式。这里没有安装 Arc，因此无法尝试。"
+    },
+    "rev:zen:note:a-space-for-each-project": {
+      "h": "58ad0f324c31",
+      "t": "每个 Zen 空间都有自己的标签页、固定项和文件夹。"
+    },
+    "rev:zen:note:different-sign-ins-side-by-side": {
+      "h": "f0100b4f7e57",
+      "t": "为每个 Zen 空间选择不同的容器。"
+    },
+    "rev:zen:note:folders-for-tabs": {
+      "h": "13bcf3effb95",
+      "t": "Zen 会在侧边栏中保留文件夹。"
+    },
+    "rev:zen:note:old-tabs-cleared-away": {
+      "h": "aaac4dfabb6d",
+      "t": "Zen 需要安装 Archive idle tabs 模组才能实现此功能。"
+    },
+    "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
+      "h": "df0584cf738a",
+      "t": "Zen 将此功能称为 Glance。"
+    },
+    "rev:zen:note:links-that-open-in-the-right-space": {
+      "h": "b07c037ed836",
+      "t": "Zen 的发行说明介绍了如何将网站发送到指定空间，方式与 Arc 的 Air Traffic Control 很相似。"
+    },
+    "rev:zen:note:change-how-a-site-looks": {
+      "h": "858a8781abd2",
+      "t": "Zen 也将此功能称为 Boosts。"
+    },
+    "rev:zen:note:netflix-and-other-protected-video": {
+      "h": "1c5aa8e49e6d",
+      "t": "Zen 表示，在我们评测的版本中，受保护的视频无法在 Mac 或 Windows 上播放。Arc 是否如此尚未确认。"
+    },
+    "rev:zen:note:pinned-tabs-that-stay-put": {
+      "h": "9cb493f10909",
+      "t": "Zen 的导入功能包含固定标签页。"
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "t": "Arc 曾是免费的。The Browser Company 表示，它已于 December 22, 2026 停止在 Mac 和 Windows 上运行。"
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "t": "最佳 Arc 替代品"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "t": "Arc 的资料库，已选中 Downloads，侧边栏显示 Easels、Spaces 和 Boosts"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "Arc 的资料库，已选中 Downloads，侧边栏显示 Easels、Spaces 和 Boosts"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "t": "由 Arc 的开发者提供，用于导入空间和密码"
+    },
+    "orig:arc:perf.summary": {
+      "h": "0392e07bbe1e",
+      "t": "Zen 绘制缩略图页面的速度是 Chrome 和 Brave 的三倍多。完成长篇手册和大型表格的速度也最快。尽管评分各不相同，Chrome 和 Brave 在这三项测试中的表现都很接近。"
+    },
+    "orig:arc:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "在一台租用的 Mac mini 上，每项任务进行了三轮测试。"
+    },
+    "orig:arc:perf.method": {
+      "h": "1accdc762480",
+      "t": "2026年12月23日 · 我们在租来的 Mac 上进行了这些测试，而不是用自己的设备：一台搭载 M4、16 GB 内存和 macOS 26.6.2 的 Mac mini。Chrome 159.0.8154.113、Brave 1.101.68 和 Zen 1.27.1b 都在新建的未登录配置文件中打开了存储在这台 Mac 上的测试页面。每款浏览器都只使用了一个普通标签页。Zen 的窗口比另外两款小，但我们测试的部分在三款浏览器中大小相同且完全可见。每次操作前后，我们都检查了测量区域是否被遮挡。Zen 会自动为存储在 Mac 上的页面启用开发者模式。我们在测试页面上将其关闭。测试期间屏幕上可能显示了 macOS 通知，但它位于三款浏览器窗口之外。由于当时有软件更新程序在运行，我们重做了一轮。我们用相同的方法检查了三款浏览器是否有更新程序在运行。对于 Chrome 和 Brave，我们还检查了更新程序自身的日志是否发生变化。Zen 没有这项额外检查。我们对这些浏览器计时了两次。我们只采用第二次的结果，因为第一次测试时 Zen 在小窗口中打开页面，而且有提示遮住了部分页面。"
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "这些时间不包括启动浏览器、加载网站或切换标签页。有一轮测试在 Chrome 测试后停止，因为当时有软件更新程序在运行。我们不计入这轮的时间，并重新进行了整轮测试。"
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "查看所有浏览器计时结果"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "打开手册"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "搜索和排序"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "绘制缩略图"
+    },
+    "hl:zen[0].text": {
+      "h": "8d4bd6b2db00",
+      "t": "强烈推荐，几乎可以直接替代 Arc，不过它基于 Firefox 构建。"
+    },
+    "hl:zen[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:zen[1].text": {
+      "h": "ebf48108fc57",
+      "t": "Zen 远远是我最喜欢的浏览器体验。我从 1994 年 Netscape 时代起就一直在使用互联网。"
+    },
+    "hl:zen[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:zen[2].text": {
+      "h": "b80b16b55b99",
+      "t": "……我换用了 Zen，发现它几乎具备了我需要的所有功能，从此就没再回头。"
+    },
+    "hl:zen[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:zen[3].text": {
+      "h": "9dec1045ba05",
+      "t": "我真的很想喜欢 Zen，但它时不时就会占满我的内存。"
+    },
+    "hl:zen[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:zen[4].text": {
+      "h": "c9f837c67544",
+      "t": "我一直在试用 Zen 浏览器作为替代品，但很多功能都缺失了。"
+    },
+    "hl:zen[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "gr:reviews/zen:Arc:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "Arc 于 2026 年 12 月 22 日停止运营，我们没有安装好的版本可用于测试书签和设置迁移。"
+    },
+    "gr:reviews/zen:Arc:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:reviews/zen:Arc:Development.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc 于 2026 年 12 月 22 日停止在 Mac 和 Windows 上运行。"
+    },
+    "gr:reviews/zen:Arc:Development.st": {
+      "h": "4bc7f76d36ad",
+      "t": "已不再提供"
+    },
+    "gr:reviews/zen:Arc:Features.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc 于 2026 年 12 月 22 日停止在 Mac 和 Windows 上运行。"
+    },
+    "gr:reviews/zen:Arc:Features.st": {
+      "h": "4bc7f76d36ad",
+      "t": "已不再提供"
+    },
+    "gr:reviews/zen:Arc:Overall.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc 于 2026 年 12 月 22 日停止在 Mac 和 Windows 上运行。"
+    },
+    "gr:reviews/zen:Arc:Overall.st": {
+      "h": "4bc7f76d36ad",
+      "t": "已不再提供"
+    },
+    "gr:reviews/zen:Arc:Performance.s": {
+      "h": "ba844dc90fd0",
+      "t": "Arc 于 2026 年 12 月 22 日停止在 Mac 和 Windows 上运行，因此我们无法为其计时。"
+    },
+    "gr:reviews/zen:Arc:Performance.st": {
+      "h": "4bc7f76d36ad",
+      "t": "已不再提供"
+    },
+    "gr:reviews/zen:Zen:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "Arc 于 2026 年 12 月 22 日停止运营，我们没有安装好的版本可用于测试书签和设置迁移。"
+    },
+    "gr:reviews/zen:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    }
+  }
+}

@@ -1,0 +1,548 @@
+{
+  "units": {
+    "rev:syncthing:title": {
+      "h": "53ad3dae8d7f",
+      "t": "Avaliação do Syncthing 2027: ele pode substituir o Dropbox?"
+    },
+    "rev:syncthing:desc": {
+      "h": "31d0817689bc",
+      "t": "O Syncthing mantém pastas sincronizadas entre seus próprios dispositivos de graça. Os dois dispositivos precisam estar online ao mesmo tempo, e não há um link no estilo do Dropbox para enviar a um cliente."
+    },
+    "rev:syncthing:edition": {
+      "h": "ff2bd041bfde",
+      "t": "Syncthing 2.2.0 no Mac · dezembro de 2026"
+    },
+    "rev:syncthing:intro": {
+      "h": "ad12746cb791",
+      "t": "O Syncthing pode manter uma pasta atualizada no laptop e no computador de mesa de graça, desde que os dois computadores fiquem online ao mesmo tempo por algum período."
+    },
+    "rev:syncthing:v.intro": {
+      "h": "6ea9b798ffe8",
+      "t": "**O Syncthing é uma boa opção se você usa o Dropbox principalmente para transferir arquivos entre seus próprios computadores.** Continue com o Dropbox se os clientes precisarem abrir um link no navegador ou se você quiser acessar seus arquivos quando seus computadores estiverem desligados."
+    },
+    "rev:syncthing:v.good[0]": {
+      "h": "217c43ec85bf",
+      "t": "**Seus arquivos ficam no dispositivo.** O FAQ do Syncthing explica como cada dispositivo mantém sua própria cópia. Você pode editar arquivos offline e sincronizá-los depois."
+    },
+    "rev:syncthing:v.good[1]": {
+      "h": "177d6f42a3b1",
+      "t": "**Você fornece o armazenamento.** O Syncthing é gratuito e não exige uma conta. Seus discos definem o limite, e o Syncthing informa que os arquivos são criptografados durante a transferência."
+    },
+    "rev:syncthing:v.good[2]": {
+      "h": "dd35edaf9d13",
+      "t": "**Um servidor doméstico pode manter a cópia mais recente.** Uma pessoa descreveu a sincronização por meio de um computador central que também faz backup dos arquivos."
+    },
+    "rev:syncthing:v.good[3]": {
+      "h": "ddb8c3f3d514",
+      "t": "**Você decide quais alterações são enviadas.** O Syncthing informa que é possível configurar uma pasta para receber alterações sem enviar nenhuma de volta."
+    },
+    "rev:syncthing:v.bad[0]": {
+      "h": "ed917a53064d",
+      "t": "**Com dois computadores, o momento da sincronização importa.** Se você fechar o laptop antes que o computador de mesa receba suas alterações, elas terão de esperar até os dois computadores ficarem online novamente."
+    },
+    "rev:syncthing:v.bad[1]": {
+      "h": "4c90331681fa",
+      "t": "**Os clientes precisam de um dispositivo pareado.** O Syncthing compartilha pastas com dispositivos que você aprova. O Dropbox informa que um cliente pode abrir um link somente para visualização sem criar uma conta."
+    },
+    "rev:syncthing:v.bad[2]": {
+      "h": "b702bc69e452",
+      "t": "**Uma exclusão pode se propagar.** Ative o versionamento de arquivos com antecedência em cada pasta que quiser proteger. Assim, o dispositivo que receber a exclusão poderá guardar uma cópia para recuperação."
+    },
+    "rev:syncthing:v.bad[3]": {
+      "h": "800d3495ec99",
+      "t": "**Alterações conflitantes dão trabalho.** Se você alterar a mesma nota em dois dispositivos antes da sincronização, talvez tenha duas cópias para conciliar manualmente."
+    },
+    "rev:syncthing:choice": {
+      "h": "c7d7567103a1",
+      "t": "Uma forma gratuita e de código aberto de manter seus próprios dispositivos sincronizados"
+    },
+    "rev:syncthing:reason": {
+      "h": "e5d1895110cd",
+      "t": "O Syncthing mantém pastas sincronizadas entre seus próprios computadores. Ao contrário do Dropbox, ele não fornece um link para você enviar a um cliente."
+    },
+    "rev:syncthing:slides[0].alt": {
+      "h": "eab88e577b33",
+      "t": "No Syncthing 2.2.0 em um Mac, uma pasta de exemplo chamada Harbor notes aparece, é aberta para mostrar seus detalhes e depois é removida do Syncthing."
+    },
+    "rev:syncthing:slides[0].clip.alt": {
+      "h": "eab88e577b33",
+      "t": "No Syncthing 2.2.0 em um Mac, uma pasta de exemplo chamada Harbor notes aparece, é aberta para mostrar seus detalhes e depois é removida do Syncthing."
+    },
+    "rev:syncthing:slides[1].alt": {
+      "h": "8551677208a8",
+      "t": "Earth from Above no Syncthing, compartilhada com Laptop e marcada como Up to Date"
+    },
+    "rev:syncthing:slides[2].alt": {
+      "h": "15e4ee61c4f6",
+      "t": "Ignore Patterns da pasta Earth from Above, com /Archive e *.tmp em linhas separadas"
+    },
+    "rev:syncthing:headline": {
+      "h": "3afab08713c8",
+      "t": "Como compartilho uma pasta?"
+    },
+    "rev:syncthing:body": {
+      "h": "21566c78773a",
+      "t": "**Comece pelos dois computadores que você quer conectar.** O guia de configuração do Syncthing diz para adicionar o ID do dispositivo do laptop no computador de mesa e o ID do computador de mesa no laptop. Compartilhe uma pasta em um computador, depois aceite no outro e escolha onde salvá-la.  \n\nO Dropbox é mais simples quando um arquivo precisa chegar a um cliente. Em um Mac, você pode copiar um link pelo Finder, e o cliente pode abri-lo no navegador."
+    },
+    "rev:syncthing:result": {
+      "h": "a1cc10315503",
+      "t": "**Uma exclusão é enviada como uma alteração.** Se você excluir uma foto em um computador, ela também poderá desaparecer do outro. Mantenha um backup separado."
+    },
+    "rev:syncthing:snag": {
+      "h": "3e5279b5fec8",
+      "t": "Para alguém que só quer ler um PDF, parear dispositivos é exigir demais."
+    },
+    "rev:syncthing:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:syncthing:tradeoff": {
+      "h": "f8d8599d845d",
+      "t": "O Dropbox informa que mantém uma cópia online que você pode acessar de outro computador. Com o Syncthing, você escolhe quais dispositivos armazenam cada pasta e quais podem enviar alterações de volta."
+    },
+    "rev:syncthing:takeaway": {
+      "h": "cff2ca6d0792",
+      "t": "**Troque para o Syncthing** se você transfere arquivos principalmente entre seus próprios computadores e eles costumam ficar online ao mesmo tempo. Se raramente ficam online juntos, um servidor doméstico pode guardar a cópia mais recente para você. \n\nConsidere o custo se precisar comprar um.  **Continue com o Dropbox** se você envia links para clientes, abre arquivos em computadores emprestados ou precisa de pastas apenas online para economizar espaço em disco.  \n\nAntes de trocar, teste com uma pasta que você deixou disponível offline. Mantenha um backup separado e ative o versionamento nos dispositivos que recebem alterações."
+    },
+    "rev:syncthing:method[0][0]": {
+      "h": "c5e06adece35",
+      "t": "Removemos a nota de Desenvolvimento do Dropbox porque não conseguimos confirmar se o aplicativo de sincronização de arquivos mudou em julho, agosto ou setembro."
+    },
+    "rev:syncthing:method[1][0]": {
+      "h": "41f58fc95831",
+      "t": "Usamos um script para configurar duas cópias locais do Syncthing 2.2.0 em um Mac. Conferimos as regras de exclusão em uma das três pastas compartilhadas. \n\nO Syncthing listou uma versão da legenda e uma do JPEG excluído. Não restauramos nenhum dos arquivos. \n\nA tabela de recursos se baseia na documentação do Syncthing e nas páginas de ajuda e preços do Dropbox."
+    },
+    "rev:syncthing:method[2][0]": {
+      "h": "6dc611a2e4d9",
+      "t": "O Syncthing explica como "
+    },
+    "rev:syncthing:method[2][1]": {
+      "h": "01b481217c63",
+      "t": "parear dispositivos e compartilhar pastas"
+    },
+    "rev:syncthing:method[2][2]": {
+      "h": "2bac7607784b",
+      "t": " e como "
+    },
+    "rev:syncthing:method[2][3]": {
+      "h": "8037dcf9117f",
+      "t": "limitar quais dispositivos podem enviar alterações"
+    },
+    "rev:syncthing:method[2][4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:syncthing:method[3][0]": {
+      "h": "0f1f9452b2aa",
+      "t": "Veja como o Syncthing lida com "
+    },
+    "rev:syncthing:method[3][1]": {
+      "h": "44313c5a973b",
+      "t": "alterações conflitantes"
+    },
+    "rev:syncthing:method[3][2]": {
+      "h": "6201111b83a0",
+      "t": " e "
+    },
+    "rev:syncthing:method[3][3]": {
+      "h": "eab85c969601",
+      "t": "versões anteriores"
+    },
+    "rev:syncthing:method[3][4]": {
+      "h": "b02d69de2314",
+      "t": ", e como o Dropbox lida com "
+    },
+    "rev:syncthing:method[3][5]": {
+      "h": "3784a10c4006",
+      "t": "cópias conflitantes"
+    },
+    "rev:syncthing:method[3][6]": {
+      "h": "6201111b83a0",
+      "t": " e "
+    },
+    "rev:syncthing:method[3][7]": {
+      "h": "6ac2bb81735c",
+      "t": "arquivos excluídos"
+    },
+    "rev:syncthing:method[3][8]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:syncthing:method[4][0]": {
+      "h": "7a3a8ee24dd1",
+      "t": "Imagens: elas mostram duas cópias do Syncthing em um Mac, chamadas Studio (listada como Studio Mac) e Laptop. Configuramos regras de exclusão para uma pasta no Studio Mac; a subpasta Archive e um arquivo .tmp permaneceram nessa cópia. \n\nAs três entradas de Captions.txt correspondem à primeira sincronização e a duas alterações posteriores. Não restauramos nenhum dos arquivos. \n\nAdicionamos um rascunho à pasta somente para recebimento no Laptop; onze segundos depois de adicioná-lo, ele não estava mais no Studio."
+    },
+    "rev:syncthing:compat.heading": {
+      "h": "65663ba70e12",
+      "t": "Transferir uma pasta do Dropbox"
+    },
+    "rev:syncthing:compat.body": {
+      "h": "6e66cb422ff7",
+      "t": "**Primeiro, deixe os arquivos disponíveis offline.** No Dropbox em um Mac, escolha “Make available offline” e espere o download terminar antes de copiar a pasta."
+    },
+    "rev:syncthing:compat.evidence": {
+      "h": "3b763526f426",
+      "t": "Dropbox sobre acesso offline"
+    },
+    "rev:syncthing:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você traz"
+    },
+    "rev:syncthing:compat.table.takeaway": {
+      "h": "f43bbae59362",
+      "t": "Copie uma pasta do Dropbox e experimente o Syncthing por uma semana antes de cancelar qualquer coisa."
+    },
+    "rev:syncthing:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:syncthing:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:syncthing:compat.table.row[0].c[0]": {
+      "h": "8b40439cd234",
+      "t": "Primeiro, copie a pasta"
+    },
+    "rev:syncthing:compat.table.row[0].c[1]": {
+      "h": "df5b8180a23b",
+      "t": "Copie a pasta para fora do Dropbox e compartilhe essa cópia entre dois computadores com o Syncthing."
+    },
+    "rev:syncthing:compat.table.row[1].c[0]": {
+      "h": "b574266f7183",
+      "t": "As alterações e uma exclusão foram sincronizadas"
+    },
+    "rev:syncthing:compat.table.row[1].c[1]": {
+      "h": "414322addf78",
+      "t": "Duas alterações em uma legenda e a exclusão de um JPEG chegaram à segunda cópia em um Mac. Não testamos computadores separados."
+    },
+    "rev:syncthing:compat.table.row[2].c[0]": {
+      "h": "7bba6ab20633",
+      "t": "Não apareceu na outra cópia"
+    },
+    "rev:syncthing:compat.table.row[2].c[1]": {
+      "h": "97fbc36aea9b",
+      "t": "Uma pasta somente para recebimento pode receber alterações sem enviar de volta edições locais. Em nosso teste em um Mac, um novo rascunho ainda não aparecia na outra cópia após onze segundos."
+    },
+    "rev:syncthing:compat.table.row[3].c[0]": {
+      "h": "8f39e7d7882e",
+      "t": "É preciso ativar o versionamento antes"
+    },
+    "rev:syncthing:compat.table.row[3].c[1]": {
+      "h": "11b7c935bd97",
+      "t": "Ative o versionamento em cada pasta do dispositivo que recebe as alterações. Ele não salvará as exclusões feitas nesse próprio dispositivo. \n\nO Syncthing listou uma cópia anterior do JPEG que excluímos, mas não tentamos restaurá-la."
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
+      "h": "4bb78a869825",
+      "t": "Ele mantém os arquivos sincronizados quando meu laptop está em repouso?"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
+      "h": "261b775492d2",
+      "t": "Com dois computadores, **os dois precisam estar online ao mesmo tempo**. Se você editar uma foto no computador de mesa enquanto o laptop estiver em repouso, mantenha o computador de mesa ligado até que o laptop possa receber a foto."
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
+      "h": "23cef250380d",
+      "t": "Alterações recentes do Studio Mac, incluindo três entradas para Captions.txt e uma exclusão de Red Dunes.jpg"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].detail": {
+      "h": "6ae9280b1d31",
+      "t": "Duas cópias em um Mac"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[2].t[0]": {
+      "h": "3873550876b2",
+      "t": "Um usuário do Syncthing no Hacker News conta que mantém um servidor doméstico ligado. Se ele guardar uma cópia e ficar ligado, o desktop e o laptop podem se conectar a ele em momentos diferentes."
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[3].t[0]": {
+      "h": "80e96d1b1d54",
+      "t": "O Dropbox informa que uma cópia enviada continua disponível online depois que você desliga o computador. Não é preciso manter um servidor ligado em casa."
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.heading": {
+      "h": "eba8e955e3dd",
+      "t": "Duas pessoas podem editar o mesmo arquivo?"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[0].t[0]": {
+      "h": "1833ae3ab871",
+      "t": "**O Syncthing não é uma boa opção para trabalhar em um documento em conjunto.** Vocês podem editar o mesmo arquivo, mas talvez precisem juntar as alterações manualmente."
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[1].t[0]": {
+      "h": "3e4e4afcb1e6",
+      "t": "As duas cópias são mantidas se forem alteradas antes da sincronização, segundo a documentação do Syncthing. **Procure “sync-conflict” em um dos nomes de arquivo** e compare com a outra cópia."
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[2].t[0]": {
+      "h": "c3e423ac87dd",
+      "t": "Um usuário do Obsidian conta que resolveu conflitos entre notas manualmente. As páginas de ajuda do Dropbox também explicam como duas pessoas que editam offline podem acabar com uma cópia em conflito."
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.heading": {
+      "h": "391dee7211d4",
+      "t": "Posso recuperar um arquivo que excluí?"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[0].t[0]": {
+      "h": "9a8b6851998b",
+      "t": "**Só se você tiver ativado o controle de versões antes.** O guia de controle de versões do Syncthing diz que um dispositivo pode salvar uma cópia antiga ao receber uma alteração de outro dispositivo. Esse recurso fica desativado por padrão e precisa ser configurado separadamente para cada pasta em cada dispositivo."
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].alt": {
+      "h": "2fbe9c9337c7",
+      "t": "Controle de versões escalonado, com idade máxima de 365 dias e intervalo de limpeza de 3,600 segundos"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].detail": {
+      "h": "ef28077ef1c2",
+      "t": "Configuração de controle de versões"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[1].alt": {
+      "h": "6da58a4c07b0",
+      "t": "Restore Versions mostra Captions.txt e Red Dunes.jpg sem nenhum selecionado"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[1].detail": {
+      "h": "65c9d45b4d4d",
+      "t": "Restore Versions"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[2].t[0]": {
+      "h": "0d0042904a29",
+      "t": "Se você excluir uma foto no desktop, procure-a no laptop. O laptop pode manter a foto se o controle de versões estava ativado quando a exclusão chegou. \n\nO desktop não salvará uma cópia da própria exclusão."
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[3].t[0]": {
+      "h": "a3759f5b1e4e",
+      "t": "O Dropbox informa que o plano gratuito Basic mantém automaticamente os arquivos excluídos por 30 dias."
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.heading": {
+      "h": "547ab142d584",
+      "t": "Posso impedir que uma cópia envie alterações de volta?"
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
+      "h": "0d985daf26b5",
+      "t": "**Sim. Uma pasta somente para recebimento impede que suas edições locais se espalhem e ainda recebe atualizações dos outros computadores.** Em nosso teste, um rascunho adicionado no Laptop não apareceu no Studio onze segundos depois."
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
+      "h": "7c3dbcdda673",
+      "t": "Earth from Above no modo Receive Only, com uma adição local e Studio Mac listado como o outro dispositivo"
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[2].t[0]": {
+      "h": "d2ed59cade3a",
+      "t": "Você ainda pode adicionar um arquivo a essa cópia. O Syncthing o marca como uma adição local em vez de enviá-lo aos outros dispositivos."
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[3].t[0]": {
+      "h": "86695a0ef4fb",
+      "t": "**Uma pasta somente para recebimento ainda recebe exclusões.** Exclua um arquivo no dispositivo que envia e ele também desaparecerá da cópia somente para recebimento. Mantenha um backup separado."
+    },
+    "rev:syncthing:qa[0][0]": {
+      "h": "db3231532e68",
+      "t": "O Syncthing é seguro?"
+    },
+    "rev:syncthing:qa[0][1]": {
+      "h": "436036858e24",
+      "t": "O Syncthing informa que criptografa as transferências entre dispositivos pareados. Os arquivos continuam em cada computador, então qualquer pessoa que consiga abrir a pasta nesse computador pode lê-los."
+    },
+    "rev:syncthing:qa[0][2]": {
+      "h": "9744de5953a8",
+      "t": "Syncthing"
+    },
+    "rev:syncthing:qa[1][0]": {
+      "h": "348790117739",
+      "t": "Funciona no celular?"
+    },
+    "rev:syncthing:qa[1][1]": {
+      "h": "ef57bde983a2",
+      "t": "O Syncthing lista aplicativos da comunidade para Android e iPhone. Eles não foram testados aqui, então experimente sincronizar uma pasta no seu celular antes de mudar."
+    },
+    "rev:syncthing:qa[1][2]": {
+      "h": "73efabd370a7",
+      "t": "Lista de aplicativos da comunidade do Syncthing"
+    },
+    "rev:syncthing:qa[2][0]": {
+      "h": "3e18d7a314fd",
+      "t": "Posso manter algumas pastas fora do laptop?"
+    },
+    "rev:syncthing:qa[2][1]": {
+      "h": "ed511445adad",
+      "t": "Sim. Não compartilhe essas pastas com ele ou adicione regras para os arquivos que devem ser ignorados."
+    },
+    "rev:syncthing:qa[2][2]": {
+      "h": "05d6dd4e5d1f",
+      "t": "Regras para ignorar arquivos"
+    },
+    "rev:syncthing:qa[3][0]": {
+      "h": "f6fb4c5ca7a1",
+      "t": "Funciona fora de casa?"
+    },
+    "rev:syncthing:qa[3][1]": {
+      "h": "234c10fee337",
+      "t": "O Syncthing informa que, quando seus dispositivos não conseguem se conectar diretamente, um retransmissor pode encaminhar os arquivos criptografados. Os dois dispositivos ainda precisam estar online."
+    },
+    "rev:syncthing:qa[3][2]": {
+      "h": "41f695662a61",
+      "t": "Perguntas frequentes do Syncthing"
+    },
+    "rev:syncthing:qa[4][0]": {
+      "h": "83e3969b8a95",
+      "t": "O Syncthing pode substituir meu backup?"
+    },
+    "rev:syncthing:qa[4][1]": {
+      "h": "0d43c8a3299b",
+      "t": "Não. A exclusão de um arquivo também pode removê-lo dos outros dispositivos. Mantenha um backup separado, mesmo que ative o controle de versões dos arquivos."
+    },
+    "rev:syncthing:qa[4][2]": {
+      "h": "84063d79ca79",
+      "t": "Recomendações do Syncthing sobre backups"
+    },
+    "rev:syncthing:rep:fb[0].love": {
+      "h": "65124ba5fdb7",
+      "t": "**Uma pessoa relata anos de uso sem problemas.** Outra achou a sincronização fácil."
+    },
+    "rev:syncthing:rep:fb[0].miss": {
+      "h": "7e45d1e6c0f9",
+      "t": "**Um dispositivo sempre ligado** e menos trabalho para resolver conflitos entre edições da mesma nota."
+    },
+    "rev:syncthing:rep:fb[0].q[0].text": {
+      "h": "5b85fea21cf1",
+      "t": "Nunca tive problemas e uso essa configuração há muitos anos"
+    },
+    "rev:syncthing:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:syncthing:rep:fb[0].q[1].text": {
+      "h": "eb4094cf91db",
+      "t": "praticamente sem complicações"
+    },
+    "rev:syncthing:rep:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:syncthing:rep:fb[0].q[2].text": {
+      "h": "52e690852c57",
+      "t": "É preciso que pelo menos duas máquinas estejam ligadas para a sincronização acontecer, mas, se você tem um servidor doméstico, isso não é um problema"
+    },
+    "rev:syncthing:rep:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:syncthing:rep:fb[0].q[3].text": {
+      "h": "7abda04219a6",
+      "t": "tenho conflitos com frequência e resolvo tudo manualmente"
+    },
+    "rev:syncthing:rep:fb[0].q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "orig:dropbox:plans": {
+      "h": "6330249a3be0",
+      "t": "O Dropbox oferece 2 GB gratuitos no Basic. Para uma pessoa, o Plus inclui 2 TB pelo preço normal nos EUA de $11.99 por mês ou $9.99 por mês na cobrança anual. Verificado em dezembro de 2026."
+    },
+    "orig:dropbox:guideLink": {
+      "h": "890f04dc57b5",
+      "t": "Melhores alternativas ao Dropbox"
+    },
+    "orig:dropbox:slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "Uma pasta do Dropbox em um navegador, com uma pasta de equipe, uma foto de um hibisco rosa e um PDF"
+    },
+    "orig:dropbox:slides[1].alt": {
+      "h": "57d991258527",
+      "t": "Dropbox em um Mac, movendo uma pasta para online para liberar espaço"
+    },
+    "orig:dropbox:slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "Dropbox, compartilhamento pelo clique com o botão direito"
+    },
+    "orig:dropbox:slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "Dropbox, recuperação de um arquivo excluído"
+    },
+    "hl:syncthing[0].text": {
+      "h": "891960efcdfa",
+      "t": "Do jeito que uso, ele substitui o Dropbox na proporção de 1:1: um diretório de arquivos sincronizados continuamente entre diferentes máquinas, com uma cópia central durável que recebe backups regulares em snapshots."
+    },
+    "hl:syncthing[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:syncthing[1].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "Na verdade, troquei o Dropbox pelo Syncthing porque achei o Syncthing mais confiável. Às vezes, o Dropbox gerava conflitos sem motivo, até entre meus dispositivos desktop."
+    },
+    "hl:syncthing[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[2].text": {
+      "h": "b4c6cccdc1cb",
+      "t": "Como observação, o Syncthing é um software incrível. Sincronizo tudo dos meus outros dispositivos com um PC central e faço os backups a partir dele."
+    },
+    "hl:syncthing[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:syncthing[3].text": {
+      "h": "b432264ff3c4",
+      "t": "Tenho muito mais conflitos de sincronização com o SyncThing do que com o iCloud Drive."
+    },
+    "hl:syncthing[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[4].text": {
+      "h": "a443b6822f94",
+      "t": "não é perfeito, basicamente precisa de um servidor central que você administra"
+    },
+    "hl:syncthing[4].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "gr:reviews/syncthing:Dropbox:Compatibility.s": {
+      "h": "5fce415a8fff",
+      "t": "Ambos sincronizam seus arquivos existentes. Não testamos como links compartilhados, versões antigas e configurações são transferidos."
+    },
+    "gr:reviews/syncthing:Dropbox:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:reviews/syncthing:Dropbox:Development.s": {
+      "h": "f04d0fbcb79c",
+      "t": "As notas de lançamento do Dropbox incluem mudanças no site e nas ferramentas de administração, então não conseguimos verificar um ano inteiro de atualizações do aplicativo de sincronização para desktop."
+    },
+    "gr:reviews/syncthing:Dropbox:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sem registro público"
+    },
+    "gr:reviews/syncthing:Dropbox:Performance.s": {
+      "h": "648f5c34cbce",
+      "t": "O Dropbox envia arquivos pelos próprios servidores, enquanto o Syncthing pode enviá-los diretamente entre dispositivos. Por isso, o caminho da rede afeta o resultado."
+    },
+    "gr:reviews/syncthing:Dropbox:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não é possível testar"
+    },
+    "gr:reviews/syncthing:Syncthing:Compatibility.s": {
+      "h": "5fce415a8fff",
+      "t": "Ambos sincronizam seus arquivos existentes. Não testamos como links compartilhados, versões antigas e configurações são transferidos."
+    },
+    "gr:reviews/syncthing:Syncthing:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:reviews/syncthing:Syncthing:Performance.s": {
+      "h": "648f5c34cbce",
+      "t": "O Dropbox envia arquivos pelos próprios servidores, enquanto o Syncthing pode enviá-los diretamente entre dispositivos. Por isso, o caminho da rede afeta o resultado."
+    },
+    "gr:reviews/syncthing:Syncthing:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não é possível testar"
+    },
+    "gr:reviews/syncthing:Nextcloud:Performance.s": {
+      "h": "bc543bc32349",
+      "t": "O Nextcloud mantém sua cópia em um servidor que você administra ou pelo qual paga. Por isso, o tempo de sincronização mediria principalmente esse servidor e sua conexão."
+    },
+    "gr:reviews/syncthing:Nextcloud:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:reviews/syncthing:Google Drive:Performance.s": {
+      "h": "3c227610b22c",
+      "t": "O Google Drive sincroniza pelos servidores do Google. Por isso, o tempo de sincronização mediria principalmente esses servidores e sua conexão."
+    },
+    "gr:reviews/syncthing:Google Drive:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não é possível testar"
+    }
+  }
+}

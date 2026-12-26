@@ -1,0 +1,336 @@
+{
+  "units": {
+    "rev:super-productivity:title": {
+      "h": "1916a5dad4e5",
+      "t": "Super Productivity 評測：Todoist 知道你一天有多長嗎？"
+    },
+    "rev:super-productivity:desc": {
+      "h": "dd264397e2c8",
+      "t": "Super Productivity 是免費的待辦清單，附有計時器和每日規劃工具，會加總你預估的時間。Todoist 則適合整天用手機新增任務，也能用來管理共用專案。"
+    },
+    "rev:super-productivity:edition": {
+      "h": "b6e9386a5b09",
+      "t": "Super Productivity · Mac、Windows、Linux、iPhone、iPad、Android 和網頁版"
+    },
+    "rev:super-productivity:v.intro": {
+      "h": "f30774f04e86",
+      "t": "**如果你常在一天結束時納悶時間都去哪了，Super Productivity 會很適合你。**它的指南介紹了如何為每項任務開啟計時器，方便你比較預計花費的時間和實際花費的時間。\n\n如果你只需要列出截止期限，Todoist 用起來更省事。"
+    },
+    "rev:super-productivity:v.good[0]": {
+      "h": "f6288d9b6604",
+      "t": "**你可以比較預估時間和實際花費的時間。**Super Productivity 的指南說明如何追蹤任務所花的時間。按小時計費時，這很有幫助。"
+    },
+    "rev:super-productivity:v.good[1]": {
+      "h": "0b3ece728d88",
+      "t": "**你可以看出工作量是否排得下。**規劃工具會加總你預估每天各項任務所需的時間。若任務沒有預估時間，就得自行預留時間。"
+    },
+    "rev:super-productivity:v.good[2]": {
+      "h": "36740073df1d",
+      "t": "**所有功能都不用額外付費。**沒有付費版本、廣告或帳戶需求。你也可以為每項任務選擇提醒時間。Todoist 免費方案只有一個設定，決定定時任務會提前多久提醒；若要為單一任務設定不同提醒，則需要 Pro。"
+    },
+    "rev:super-productivity:v.good[3]": {
+      "h": "826bf7a5edbd",
+      "t": "**它有專為 Todoist 設計的匯入工具。**指南指出，工具會匯入專案、任務、標籤和截止日期，而且大多數以英文撰寫的重複任務都會繼續重複。區段、提醒和已完成的任務不會匯入。取消 Todoist 前，請先檢查一兩個專案。"
+    },
+    "rev:super-productivity:v.bad[0]": {
+      "h": "bed6e3ebaad4",
+      "t": "**Agent-Native 版本會將任務保存在一台電腦上。**若要在手機上查看同一份清單，請向開發者取得 Super Productivity，並在每台裝置上設定同步。"
+    },
+    "rev:super-productivity:v.bad[1]": {
+      "h": "76377e3ac66b",
+      "t": "**iPhone 提醒可能會太晚送達。**Super Productivity 的指南指出，若要接收在另一台裝置上設定的提醒，必須先在手機上開啟應用程式。"
+    },
+    "rev:super-productivity:v.bad[2]": {
+      "h": "b5b7413b8326",
+      "t": "**它不適合共用專案。**團隊功能仍是測試版本，而且需要搭配另一項服務；如果你打算和其他人一起規劃工作，請繼續使用 Todoist。"
+    },
+    "rev:super-productivity:choice": {
+      "h": "08de31679f00",
+      "t": "免費、開放原始碼，附計時器的 Todoist 替代方案"
+    },
+    "rev:super-productivity:reason": {
+      "h": "ce34abd5ae21",
+      "t": "為每項任務設定預估時間，規劃工具就會加總，讓你在一天開始前看出行程是否排得太滿。"
+    },
+    "rev:super-productivity:slides[0].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity「今日」畫面中的三項虛構任務。開啟「Draft field report」的詳細資料面板後，將優先順序設為 High，再改回 None，然後關閉面板。"
+    },
+    "rev:super-productivity:slides[0].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity「今日」畫面中的三項虛構任務。開啟「Draft field report」的詳細資料面板後，將優先順序設為 High，再改回 None，然後關閉面板。"
+    },
+    "rev:super-productivity:headline": {
+      "h": "5ac0303f8b3f",
+      "t": "計時器能告訴你哪些待辦清單看不出來的事？"
+    },
+    "rev:super-productivity:body": {
+      "h": "f8bbd88ea1b0",
+      "t": "**任務可能準時完成，實際花費的時間卻是預期的兩倍。**假設你預留半小時審閱一份提案。\n\n計時器到了一小時時，你就知道多出的半小時花在哪裡。"
+    },
+    "rev:super-productivity:result": {
+      "h": "dcfdf08851d7",
+      "t": "下次收到提案時，就以這一小時作為預估時間的起點。"
+    },
+    "rev:super-productivity:snag": {
+      "h": "479fde5eb56b",
+      "t": "如果你很少預估或追蹤工作時間，規劃工具就沒有太多資訊可用。"
+    },
+    "rev:super-productivity:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:super-productivity:tradeoff": {
+      "h": "580a97cb9d98",
+      "t": "Super Productivity 提供計時器、每日規劃和免費提醒。Todoist 則會在你登入後同步，也能將任務指派給其他人。"
+    },
+    "rev:super-productivity:takeaway": {
+      "h": "fc74cd7588a9",
+      "t": "**如果你按小時計費、每天排太多工作，或大多在同一台電腦上工作，就改用 Super Productivity。**如果你整天用手機新增任務，或和其他人共用專案，請繼續使用 Todoist。"
+    },
+    "rev:super-productivity:method[0][0]": {
+      "h": "8f73792b6b9c",
+      "t": "我們對 Super Productivity 的介紹是根據其指南撰寫。我們沒有實際移轉 Todoist 帳戶。"
+    },
+    "rev:super-productivity:compat.heading": {
+      "h": "c679699442dc",
+      "t": "可以把 Todoist 任務匯入 Super Productivity 嗎？"
+    },
+    "rev:super-productivity:compat.body": {
+      "h": "d1a5d055b9bb",
+      "t": "匯入工具會使用你從 Todoist 設定中複製的金鑰連結帳戶。**請像保護密碼一樣保管這組金鑰。**\n\nSuper Productivity 會先顯示找到的內容，確認後才開始匯入。"
+    },
+    "rev:super-productivity:compat.evidence": {
+      "h": "ec2e2d8646d8",
+      "t": "Super Productivity 從 Todoist 匯入的內容"
+    },
+    "rev:super-productivity:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "匯入內容"
+    },
+    "rev:super-productivity:compat.table.takeaway": {
+      "h": "1c228903bfd7",
+      "t": "先試試匯入一個專案。停止使用 Todoist 前，請檢查重複任務的日期並重新設定提醒。"
+    },
+    "rev:super-productivity:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:super-productivity:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "匯入後的情況"
+    },
+    "rev:super-productivity:compat.table.row[0].c[0]": {
+      "h": "9c4e1702c712",
+      "t": "大部分都會匯入"
+    },
+    "rev:super-productivity:compat.table.row[0].c[1]": {
+      "h": "ba790b1760d1",
+      "t": "Super Productivity 的指南指出，區段、提醒、附件、已完成的任務，以及子任務上的標籤都不會匯入。只有在選擇匯入方式後，優先順序才會匯入。匯入工具無法讀取 CSV 檔案。"
+    },
+    "rev:super-productivity:compat.table.row[1].c[0]": {
+      "h": "ce6cddc89cb0",
+      "t": "大多數會繼續重複"
+    },
+    "rev:super-productivity:compat.table.row[1].c[1]": {
+      "h": "aea2ea2307b1",
+      "t": "Super Productivity 的指南說明了英文重複任務的匯入情況。我們沒有用 Todoist 帳戶驗證。"
+    },
+    "rev:super-productivity:compat.table.row[2].c[0]": {
+      "h": "3376bd93b5d9",
+      "t": "尚未測試"
+    },
+    "rev:super-productivity:compat.table.row[2].c[1]": {
+      "h": "866dda2052a8",
+      "t": "我們沒有實際移轉帳戶。可匯入項目的清單來自 Super Productivity 的指南。"
+    },
+    "rev:super-productivity:story:plan-a-day.heading": {
+      "h": "c23b110939bd",
+      "t": "它能阻止你安排太多工作嗎？"
+    },
+    "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
+      "h": "03489847047a",
+      "t": "**可以，只要你有預估工作時間。**如果八小時的工作日排了九小時的任務，就該把某項工作移到明天。沒有預估時間的任務不會計入總時數，即使它可能花掉整個下午。"
+    },
+    "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
+      "h": "004ea8d7199a",
+      "t": "Todoist 不用你做太多設定。你可以直接列出待辦事項，不必猜測所需時間；但若要為任務設定時長，則需要 Pro。"
+    },
+    "rev:super-productivity:story:plan-a-day.clip.alt": {
+      "h": "17036628513b",
+      "t": "Super Productivity「今日」畫面中的三項虛構任務，預估工作時間約九小時。將「Order supplies」開啟並排到明天後，它會從清單中移除，剩下兩項任務，預估時間約七小時。"
+    },
+    "rev:super-productivity:story:track-time.heading": {
+      "h": "b0674261b1cf",
+      "t": "按小時計費時，它好用嗎？"
+    },
+    "rev:super-productivity:story:track-time.b[0].t[0]": {
+      "h": "ad036d079267",
+      "t": "**好用，這正是它勝過 Todoist 的地方。**根據 Super Productivity 的指南，計時器是內建功能，任務和工時都能放在同一處。在 Todoist 中，你得安裝 Toggl Track 瀏覽器擴充功能並建立帳戶，而且只能在 Todoist 網頁版使用。"
+    },
+    "rev:super-productivity:story:use-on-a-phone.heading": {
+      "h": "0513e6033d1a",
+      "t": "可以用手機操作嗎？"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[0].t[0]": {
+      "h": "9fb4f70d67b0",
+      "t": "**如果你大多用手機新增任務，請選 Todoist。**Super Productivity 有手機應用程式，但你得自行在每台裝置上設定同步。它的指南指出，iPhone 只有在開啟應用程式後，才會收到在另一台裝置上設定的提醒，所以提醒可能會太晚送達。"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
+      "h": "a51021b084cc",
+      "t": "Agent-Native 版本會將任務保存在一台電腦上，無法連接同步服務。若要讓手機也顯示相同內容，請向開發者取得完整版。"
+    },
+    "rev:super-productivity:qa[0][0]": {
+      "h": "26793fb8b3f2",
+      "t": "Super Productivity 真的免費嗎？"
+    },
+    "rev:super-productivity:qa[0][1]": {
+      "h": "dccc122ad556",
+      "t": "是的。沒有付費版本、廣告或帳戶需求。喜歡這款應用程式的人也可以捐款。"
+    },
+    "rev:super-productivity:qa[0][2]": {
+      "h": "5a6b4c6a1ee7",
+      "t": "Super Productivity 價格"
+    },
+    "rev:super-productivity:qa[1][0]": {
+      "h": "ee0f81a478fb",
+      "t": "沒有網路時，Super Productivity 也能用嗎？"
+    },
+    "rev:super-productivity:qa[1][1]": {
+      "h": "61a5aeb2f369",
+      "t": "可以。桌面應用程式會將任務保存在你的電腦上。只有同步或匯入 GitHub 等服務中的工作時，才需要連線。"
+    },
+    "rev:super-productivity:qa[1][2]": {
+      "h": "ec018a238ea7",
+      "t": "桌面版和瀏覽器版 Super Productivity"
+    },
+    "rev:super-productivity:qa[2][0]": {
+      "h": "ac5606c6a786",
+      "t": "Super Productivity 能搭配 Jira 和 GitHub 使用嗎？"
+    },
+    "rev:super-productivity:qa[2][1]": {
+      "h": "f86392dca43b",
+      "t": "可以。它能匯入這兩種服務，以及其他幾種類似工具中的問題。"
+    },
+    "rev:super-productivity:qa[2][2]": {
+      "h": "0b231b93ddc4",
+      "t": "Super Productivity 可連結的服務"
+    },
+    "rev:super-productivity:qa[3][0]": {
+      "h": "f1c4c9091266",
+      "t": "Super Productivity 能提醒我處理任務嗎？"
+    },
+    "rev:super-productivity:qa[3][1]": {
+      "h": "bc92a575ea55",
+      "t": "可以，免費使用，而且你可以自行選擇提醒時間。在 iPhone 上，只有開啟應用程式後，才會收到在另一台裝置上設定的提醒。Todoist 免費方案以單一設定管理所有任務的提醒；若要為單一任務設定提醒，則需要 Pro。"
+    },
+    "rev:super-productivity:qa[3][2]": {
+      "h": "224bb1be9799",
+      "t": "Super Productivity 的提醒"
+    },
+    "rev:super-productivity:qa[4][0]": {
+      "h": "976fde135be3",
+      "t": "Super Productivity 的 Agent-Native 版本有什麼不同？"
+    },
+    "rev:super-productivity:qa[4][1]": {
+      "h": "039052a7ad8d",
+      "t": "Agent-Native 版本會將任務保存在安裝它的電腦上，無法連接同步服務。若要讓手機也顯示相同內容，請使用完整版。"
+    },
+    "rev:super-productivity:qa[4][2]": {
+      "h": "471f3512531c",
+      "t": "「應用程式與模組」中的 Super Productivity"
+    },
+    "rev:super-productivity:note:time-tracking": {
+      "h": "e7a26a72dca3",
+      "t": "Todoist 需要搭配 Toggl Track 瀏覽器擴充功能和帳戶才能使用，而且只能在 Todoist 網頁版中運作。Toggl 表示不需要訂閱付費方案。"
+    },
+    "rev:super-productivity:note:plan-day": {
+      "h": "9f2acbe1488d",
+      "t": "Super Productivity 會加總你每天的預估時間。Todoist Pro 可讓你設定任務所需時間，並將任務排入行事曆。"
+    },
+    "rev:super-productivity:note:focus-timer": {
+      "h": "a9d75332e1fb",
+      "t": "Todoist 的 2day 外掛程式可從任務啟動 25 分鐘專注時段，並提醒你休息。在 Super Productivity 中，請先到設定開啟專注模式。"
+    },
+    "rev:super-productivity:note:calendar": {
+      "h": "9508ffc7b85d",
+      "t": "Todoist 的行事曆功能需要 Pro。在 Super Productivity 中，請先到設定開啟排程。"
+    },
+    "rev:super-productivity:note:custom-reminders": {
+      "h": "b3c1c1458acd",
+      "t": "使用 Todoist 免費方案時，每個設有時間的任務都會收到提醒，而且所有提醒的提前時間都由同一項設定決定。若要為單一任務設定個別提醒，則需要 Pro。"
+    },
+    "rev:super-productivity:note:share-project": {
+      "h": "2f952ece7ed2",
+      "t": "Todoist 免費方案的個人專案可加入五人，每個團隊專案最多可加入 250 人，最多可建立五個團隊專案。Super Productivity 的團隊功能仍是測試版，且需要另外使用一項服務。"
+    },
+    "rev:super-productivity:note:widget": {
+      "h": "996b71b525f9",
+      "t": "Super Productivity 的 iPhone 小工具於 2026 年 12 月推出。"
+    },
+    "rev:super-productivity:note:import": {
+      "h": "2af2637db8cd",
+      "t": "Todoist 可開啟 CSV 檔案和 Microsoft To Do 清單。Super Productivity 的指南說明如何從 Todoist 匯入資料。"
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist 免費方案可使用五個個人專案和五個團隊專案。Pro 年繳每月 $5，月繳每月 $7。Business 年繳每人每月 $8，月繳每人每月 $10。稅金另計。每個方案的每個專案最多可有 300 個未完成任務。資料查核日期：2026 年 12 月。"
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "查看 Todoist 替代方案"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "前往 Todoist 官方網站"
+    },
+    "hl:super-productivity[0].text": {
+      "h": "c16c57cdf797",
+      "t": "它讓我更輕鬆地追蹤時間和安排每天的工作。"
+    },
+    "hl:super-productivity[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux 應用程式商店，2026"
+    },
+    "hl:super-productivity[1].text": {
+      "h": "8eb8abd96e88",
+      "t": "我把它當成輕量的專案管理工具，協助我規劃工作，並專注處理不同客戶和專案的事務。"
+    },
+    "hl:super-productivity[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux 應用程式商店，2026"
+    },
+    "hl:super-productivity[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "使用專注模式時，將應用程式最小化會導致它當機並隱藏。"
+    },
+    "hl:super-productivity[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux 應用程式商店，2026"
+    },
+    "gr:reviews/super-productivity:Super Productivity:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "我們沒有為這些應用程式計時。"
+    },
+    "gr:reviews/super-productivity:Super Productivity:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:reviews/super-productivity:Todoist:Compatibility.s": {
+      "h": "206d362d470f",
+      "t": "我們尚未為此項目評分，也沒有測試在 Todoist 中儲存並重新開啟檔案。"
+    },
+    "gr:reviews/super-productivity:Todoist:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:reviews/super-productivity:Todoist:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "我們沒有為這些應用程式計時。"
+    },
+    "gr:reviews/super-productivity:Todoist:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    }
+  }
+}

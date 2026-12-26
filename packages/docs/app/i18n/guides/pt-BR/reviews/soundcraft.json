@@ -1,0 +1,428 @@
+{
+  "units": {
+    "rev:soundcraft:title": {
+      "h": "4fdb620b6f38",
+      "t": "Análise do SoundCraft: ele pode substituir o Audition em 2027?"
+    },
+    "rev:soundcraft:desc": {
+      "h": "028c6a363336",
+      "t": "O SoundCraft é um estúdio de mixagem gratuito e de código aberto para finalizar um programa com vozes e músicas limpas. É na recuperação de gravações com ruído e nas sessões compartilhadas pela equipe que o Audition se diferencia."
+    },
+    "rev:soundcraft:edition": {
+      "h": "4a8868dc1fba",
+      "t": "Dezembro de 2026 · SoundCraft 0.21.0 · Get instala a edição web"
+    },
+    "rev:soundcraft:v.intro": {
+      "h": "c0e0c7b19325",
+      "t": "O SoundCraft é ideal para mixar vozes e músicas depois da gravação. Se você já usou o Pro Tools, provavelmente vai se sentir à vontade. Se vem do Audacity, espere uma curva de aprendizado."
+    },
+    "rev:soundcraft:v.good[0]": {
+      "h": "f6e58e06ff98",
+      "t": "**Você ganha uma mesa de mixagem completa de graça.** Cada voz pode ter seu próprio EQ, de-esser e compressor, e as vozes podem compartilhar a mesma reverberação para soar como se estivessem no mesmo ambiente."
+    },
+    "rev:soundcraft:v.good[1]": {
+      "h": "92ec5e7504cc",
+      "t": "**Nada fica definido quando a mixagem termina.** Você também pode exportar a voz e a música em arquivos separados, para que alguém possa trocar a música depois. As faixas exportadas com a ferramenta de linha de comando para Mac corresponderam à mixagem de antes do aumento do volume. No aplicativo, desative o maximizador (o controle de volume), coloque uma faixa por vez em solo e exporte o mesmo trecho de tempo de cada uma."
+    },
+    "rev:soundcraft:v.good[2]": {
+      "h": "c9d69c9974ae",
+      "t": "**Você pode deixar as partes tediosas por conta de um agente de IA.** O SoundCraft pode ser controlado pelo agente que você já usa. No GitHub, um engenheiro de áudio de Linux diz que ele funciona muito bem em trabalhos reais."
+    },
+    "rev:soundcraft:v.bad[0]": {
+      "h": "8814c6677536",
+      "t": "**Confira se as gravações longas estão completas.** Em um Mac, o SoundCraft 0.21.0 perdeu silenciosamente os últimos 22 minutos de uma gravação de quase duas horas a 44.1 kHz em uma sessão a 48 kHz. Ao criar a sessão, escolha a taxa da gravação, geralmente 44.1 kHz."
+    },
+    "rev:soundcraft:v.bad[1]": {
+      "h": "1424cd928e2d",
+      "t": "**Comece uma sessão nova antes de uma exportação longa.** Uma exportação de uma gravação de 30 minutos parou com “audio I/O failed: out of memory” em uma sessão do navegador que já tínhamos usado para outras tarefas. Funcionou em uma sessão nova e em mais cinco exportações cronometradas. Não sabemos a causa."
+    },
+    "rev:soundcraft:v.bad[2]": {
+      "h": "918bb98e7c96",
+      "t": "**Confira o nível de uma voz mono.** No Linux, o Bounce Mix transformou gravações mono em estéreo, com cada lado 3 dB mais baixo. Se quiser os clipes sem os efeitos do mixer, use Export Clips as Files."
+    },
+    "rev:soundcraft:v.bad[3]": {
+      "h": "08ed4c6b2cc2",
+      "t": "**Você vai precisar de outro aplicativo para recuperar gravações.** Um noise gate pode silenciar os intervalos entre as palavras, mas não há nada aqui que aprenda o som de um ventilador ou zumbido e o remova. Limpe a voz no Audacity e depois importe-a como WAV."
+    },
+    "rev:soundcraft:v.bad[4]": {
+      "h": "318c5cb8b289",
+      "t": "**Você terá que descobrir como usar por conta própria.** No GitHub, em outubro de 2026, uma pessoa iniciante que conhecia o Audacity não encontrou arquivos de ajuda e achou os menus confusos. Os criadores chamam o programa de pré-alfa, então guarde as gravações originais."
+    },
+    "rev:soundcraft:choice": {
+      "h": "4adbf35d70bf",
+      "t": "Um estúdio de mixagem gratuito e de código aberto para quem já tem gravações limpas"
+    },
+    "rev:soundcraft:reason": {
+      "h": "5f00ed191ff3",
+      "t": "O SoundCraft serve para finalizar um programa: equilibrar as vozes, baixar a música enquanto elas falam e ajustar o volume geral."
+    },
+    "rev:soundcraft:win.alt": {
+      "h": "0b3415852dd3",
+      "t": "SoundCraft com seis faixas de bateria, baixo, teclas, pads, lead e arp na linha do tempo"
+    },
+    "rev:soundcraft:slides[0].alt": {
+      "h": "8880404a6b22",
+      "t": "SoundCraft com a sessão Midnight Groove e uma faixa fictícia de arpejo de porto. Ao ampliar a linha do tempo, o som da nova faixa aparece como uma onda suave. Ao reduzir a ampliação, a visualização volta a mostrar uma área maior."
+    },
+    "rev:soundcraft:slides[0].clip.alt": {
+      "h": "8880404a6b22",
+      "t": "SoundCraft com a sessão Midnight Groove e uma faixa fictícia de arpejo de porto. Ao ampliar a linha do tempo, o som da nova faixa aparece como uma onda suave. Ao reduzir a ampliação, a visualização volta a mostrar uma área maior."
+    },
+    "rev:soundcraft:slides[1].alt": {
+      "h": "c372ff394f42",
+      "t": "O mixer do SoundCraft com as janelas de EQ, compressor e maximizador abertas"
+    },
+    "rev:soundcraft:slides[1].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:headline": {
+      "h": "1613af309c65",
+      "t": "O SoundCraft pode substituir o Audition?"
+    },
+    "rev:soundcraft:body": {
+      "h": "06053cf38d31",
+      "t": "**O SoundCraft funciona bem para mixar um podcast com música, desde que você confira o resultado.** A interface lembra o Pro Tools, com uma linha do tempo para organizar e um mixer separado para equilibrar o som. Parece intimidante até você perceber que cada voz e cada música têm a mesma faixa com os mesmos controles básicos."
+    },
+    "rev:soundcraft:result": {
+      "h": "4dbab06d711f",
+      "t": "O maximizador pode aumentar o volume de um episódio baixo até um nível definido. Em um Mac, ele aumentou um episódio de −21.5 para −16 LUFS. O SoundCraft mostra o volume depois da exportação, então confira o resultado e ajuste de novo se precisar."
+    },
+    "rev:soundcraft:snag": {
+      "h": "0a740376df8c",
+      "t": "Ajuste a sessão à taxa de amostragem da gravação. Em um Mac, uma gravação de 115 minutos a 44.1 kHz perdeu cerca de 22 minutos em uma sessão a 48 kHz e manteve a duração completa em uma sessão a 44.1 kHz. Confira a duração antes de editar."
+    },
+    "rev:soundcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:soundcraft:tradeoff": {
+      "h": "95c6cc78cd33",
+      "t": "O SoundCraft é melhor para mixar do que para reparar gravações. **Ele tem de-esser e noise gate, mas não há nada que aprenda o som de um ventilador ou zumbido e o remova.** A versão do Agent-Native também não grava pelo microfone, então faça a gravação e a limpeza em outro lugar."
+    },
+    "rev:soundcraft:takeaway": {
+      "h": "fa16e34bb2e5",
+      "t": "**Escolha o SoundCraft se suas vozes já estão limpas e você quer controlar a mixagem de verdade sem pagar todo mês.** Guarde as gravações originais, porque os criadores ainda chamam o programa de pré-alfa. Continue com o Audition se você recupera gravações com ruído ou compartilha sessões com uma equipe que usa os aplicativos da Adobe."
+    },
+    "rev:soundcraft:perf": {
+      "h": "d405afa48f46",
+      "t": "Ao limitar e exportar uma gravação de meia hora, espere mais tempo no SoundCraft: cerca de 49 segundos, contra cerca de sete no Audition e no Audacity. Abrir a gravação de meia hora levou cerca de 2.5 segundos no Audition, 2.8 no SoundCraft e 3.2 no Audacity. Mixar 12 faixas de dois minutos levou cerca de 2.8 segundos no Audacity, 3.2 no Audition e 4.7 no SoundCraft."
+    },
+    "rev:soundcraft:method[0][0]": {
+      "h": "e4a17394e0c9",
+      "t": "As 20 gravações são trechos de cinco segundos de uma coleção pública criada para pesquisas de reconhecimento de sons. Todas as 20 gravações que editamos na edição web abriram no Audition com as edições intactas."
+    },
+    "rev:soundcraft:method[1][0]": {
+      "h": "69485c46265b",
+      "t": "Em um Mac, mixamos seis clipes da voz de uma pessoa narradora com três músicas. Criamos os arquivos separados de voz e música com a ferramenta de linha de comando do SoundCraft. No Linux, testamos o Bounce Mix em 20 gravações de campo mono."
+    },
+    "rev:soundcraft:method[2][0]": {
+      "h": "fdcf98a7e84f",
+      "t": "Na edição web do SoundCraft (0.21.0), deixamos um segundo de cada uma das 20 gravações mono curtas 3 dB mais baixo. Usamos Export Clips as Files e abrimos as cópias WAV no Audition. Não avaliamos o som de ouvido."
+    },
+    "rev:soundcraft:method[3][0]": {
+      "h": "14c4bdad07f2",
+      "t": "No próprio Audition, fizemos a mesma alteração nas mesmas 20 gravações: baixamos um segundo em 3 dB, salvamos como WAV, fechamos e abrimos de novo. Todas as 20 mantiveram a edição de 3 dB, e nada fora do segundo editado mudou. Esse teste cobre um tipo de edição em gravações mono curtas, então não diz nada sobre projetos com várias faixas, efeitos, estéreo ou arquivos longos. Modelos de IA avaliaram imagens da forma de onda, não o som, e ninguém ouviu os arquivos. Um arquivo passou com dois de três votos."
+    },
+    "rev:soundcraft:cred[0].text": {
+      "h": "cba01306d651",
+      "t": "Karol J. Piczak"
+    },
+    "rev:soundcraft:cred[1].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:compat.heading": {
+      "h": "241961212dc0",
+      "t": "Posso importar minhas sessões do Audition?"
+    },
+    "rev:soundcraft:compat.evidence": {
+      "h": "bafba570f66f",
+      "t": "Veja quais arquivos o SoundCraft abre e salva"
+    },
+    "rev:soundcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você traz"
+    },
+    "rev:soundcraft:compat.table.takeaway": {
+      "h": "36f51a835910",
+      "t": "Guarde a sessão e os arquivos originais do Audition; confira o tempo e a duração depois de cada transferência."
+    },
+    "rev:soundcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:soundcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:soundcraft:compat.table.row[0].c[0]": {
+      "h": "a1f51aa1164c",
+      "t": "Transferência não testada"
+    },
+    "rev:soundcraft:compat.table.row[0].c[1]": {
+      "h": "152c384f4f62",
+      "t": "Guarde a sessão do Audition para manter editáveis os cortes, fades e efeitos. Exporte cada faixa como WAV a partir do mesmo ponto inicial e confira o tempo no SoundCraft. Essa transferência não foi testada aqui."
+    },
+    "rev:soundcraft:compat.table.row[1].c[0]": {
+      "h": "61391fa3ea30",
+      "t": "20 de 20 intactos"
+    },
+    "rev:soundcraft:compat.table.row[1].c[1]": {
+      "h": "02abfd9b0e6e",
+      "t": "As edições estavam intactas quando o Audition abriu os 20 arquivos WAV mono curtos. O SoundCraft salva gravações de 16-bit como arquivos de 24-bit, então as cópias ficam maiores."
+    },
+    "rev:soundcraft:compat.table.row[2].c[0]": {
+      "h": "ee04e411aa5d",
+      "t": "Não salva MP3"
+    },
+    "rev:soundcraft:compat.table.row[2].c[1]": {
+      "h": "90cec8b7bf4e",
+      "t": "O SoundCraft abre MP3 e salva WAV, AIFF ou FLAC. Use outro aplicativo para criar o MP3 final."
+    },
+    "rev:soundcraft:compat.table.row[3].c[0]": {
+      "h": "84f17e3f1886",
+      "t": "Cerca de 22 min finais cortados no Mac"
+    },
+    "rev:soundcraft:compat.table.row[3].c[1]": {
+      "h": "6b12f2645409",
+      "t": "A mesma gravação de 115 minutos manteve a duração completa em uma sessão a 44.1 kHz, então ajuste a sessão à gravação."
+    },
+    "rev:soundcraft:story:music-under-voice.heading": {
+      "h": "607a1518a82d",
+      "t": "O SoundCraft pode baixar a música enquanto alguém fala?"
+    },
+    "rev:soundcraft:story:music-under-voice.body": {
+      "h": "a91ac472a310",
+      "t": "**Sim, e você pode ver todos os fades do programa de uma vez.** O volume da música aparece como uma linha, e mover um ponto nela altera o fade. **Limpe a seleção antes de exportar o programa inteiro.** Se um clipe ainda estiver selecionado no Mac, o SoundCraft exportará só esse clipe."
+    },
+    "rev:soundcraft:story:music-under-voice.img[0].alt": {
+      "h": "2cbea8efae76",
+      "t": "Linhas de volume diminuindo sob a voz da pessoa narradora em duas faixas de música no SoundCraft"
+    },
+    "rev:soundcraft:story:music-under-voice.credit[0]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:story:music-under-voice.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:soundcraft:story:music-under-voice.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:soundcraft:story:podcast-loudness.heading": {
+      "h": "4d01602bbf13",
+      "t": "O SoundCraft consegue ajustar o volume de um podcast?"
+    },
+    "rev:soundcraft:story:podcast-loudness.body": {
+      "h": "641565ed7992",
+      "t": "**Sim, mas você terá que conferir por conta própria.** Adicione o maximizador à faixa master e reduza o limite para aumentar o volume do episódio. O SoundCraft mostra o volume depois da exportação, então confira a mixagem final e ajuste de novo se precisar."
+    },
+    "rev:soundcraft:story:podcast-loudness.img[0].alt": {
+      "h": "2618d6e9b2c5",
+      "t": "O maximizador na faixa master do SoundCraft, definido com um limite de -5.5 dB"
+    },
+    "rev:soundcraft:story:podcast-loudness.credit[0]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:story:podcast-loudness.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:soundcraft:story:podcast-loudness.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:soundcraft:story:long-recording.heading": {
+      "h": "a137e2eae82f",
+      "t": "O SoundCraft consegue lidar com uma gravação longa?"
+    },
+    "rev:soundcraft:story:long-recording.body": {
+      "h": "770f424d8c13",
+      "t": "**Sim, se a sessão corresponder à taxa de amostragem da gravação.** Caso contrário, o final pode desaparecer sem aviso. Em um Mac, uma gravação de quase duas horas a 44.1 kHz perdeu os últimos 22 minutos em uma sessão de 48 kHz, tanto no aplicativo quanto na ferramenta de linha de comando. Em uma sessão de 44.1 kHz, manteve a duração completa. Confira a taxa antes de importar uma entrevista longa e depois verifique a duração."
+    },
+    "rev:soundcraft:story:long-recording.img[0].alt": {
+      "h": "2a0093680422",
+      "t": "A gravação termina aos 93 minutos, 22 minutos antes do marcador"
+    },
+    "rev:soundcraft:story:long-recording.img[1].alt": {
+      "h": "f56a924e3205",
+      "t": "A mesma gravação chega ao marcador aos 115 minutos"
+    },
+    "rev:soundcraft:qa[0][0]": {
+      "h": "a5504dade389",
+      "t": "O SoundCraft é gratuito?"
+    },
+    "rev:soundcraft:qa[0][1]": {
+      "h": "a80bd81fef58",
+      "t": "**Sim.** O SoundCraft é de código aberto, e você pode mixar um programa gratuitamente."
+    },
+    "rev:soundcraft:qa[0][2]": {
+      "h": "67c2b372a461",
+      "t": "SoundCraft no GitHub"
+    },
+    "rev:soundcraft:qa[1][0]": {
+      "h": "2bbb5f45c8ac",
+      "t": "O SoundCraft pode gravar meu podcast?"
+    },
+    "rev:soundcraft:qa[1][1]": {
+      "h": "5035ec2cb73b",
+      "t": "**A versão Agent-Native não pode usar um microfone.** A versão para desktop, disponível no próprio site, pode. Ou grave no Audacity, que também é gratuito, e traga o arquivo para cá."
+    },
+    "rev:soundcraft:qa[1][2]": {
+      "h": "67c2b372a461",
+      "t": "SoundCraft no GitHub"
+    },
+    "rev:soundcraft:qa[2][0]": {
+      "h": "ef0b4d70b98f",
+      "t": "O SoundCraft pode executar meus plug-ins?"
+    },
+    "rev:soundcraft:qa[2][1]": {
+      "h": "9680586322ea",
+      "t": "**Os plug-ins não foram verificados na versão Agent-Native.** Nenhum plug-in VST3 ou CLAP foi instalado no Mac de teste, então não sabemos se eles carregam. O suporte a VST3, CLAP e Audio Units está documentado no aplicativo para desktop. Confira a reprodução e uma exportação curta antes de contar com um plug-in."
+    },
+    "rev:soundcraft:qa[2][2]": {
+      "h": "c9ba9fa8ea83",
+      "t": "O que o SoundCraft ainda não faz"
+    },
+    "rev:soundcraft:qa[3][0]": {
+      "h": "44870a6e6b50",
+      "t": "O SoundCraft funciona com minha interface de áudio?"
+    },
+    "rev:soundcraft:qa[3][1]": {
+      "h": "5e57dc849cc0",
+      "t": "**A versão para desktop permite escolher uma interface para reproduzir e gravar.** O que ainda não dá para fazer é enviar cada entrada para sua própria faixa, então o aplicativo ainda não está pronto para gravar uma banda inteira."
+    },
+    "rev:soundcraft:qa[3][2]": {
+      "h": "dcf3ab2741a9",
+      "t": "SoundCraft e interfaces de áudio"
+    },
+    "rev:soundcraft:qa[4][0]": {
+      "h": "d19a67bfd9f0",
+      "t": "Também posso fazer música no SoundCraft?"
+    },
+    "rev:soundcraft:qa[4][1]": {
+      "h": "8c8aa332a5bf",
+      "t": "**Sim.** Ele vem com dois sintetizadores e um sampler. O mod Strum chords faz acordes rígidos soarem como se fossem tocados à mão, e o Select alterna as palhetadas a cada nota para suavizar o som."
+    },
+    "rev:soundcraft:qa[4][2]": {
+      "h": "375e5c73ef13",
+      "t": "Mods para SoundCraft"
+    },
+    "rev:soundcraft:note:noise-reduction": {
+      "h": "6fee373af16a",
+      "t": "O noise gate do SoundCraft pode silenciar os intervalos entre as palavras. Ele não consegue identificar o zumbido de um ventilador e removê-lo da fala."
+    },
+    "rev:soundcraft:note:spectral-selection": {
+      "h": "86418306e9c2",
+      "t": "No Audition, você pode selecionar um bipe por tempo e frequência. O SoundCraft seleciona um trecho de tempo em várias faixas."
+    },
+    "rev:soundcraft:note:volume-automation": {
+      "h": "62d50ed4ed54",
+      "t": "No SoundCraft, mova o fader enquanto o programa toca para gravar as mudanças de volume."
+    },
+    "rev:soundcraft:note:wav-mix": {
+      "h": "49855760f303",
+      "t": "No Linux, o Bounce Mix do SoundCraft transformou gravações mono em estéreo, com cada lado 3 dB mais baixo."
+    },
+    "rev:soundcraft:note:mp3": {
+      "h": "e9d4cb20b624",
+      "t": "O SoundCraft abre arquivos MP3. Para criar um, exporte um WAV e converta-o em outro aplicativo."
+    },
+    "rev:soundcraft:note:omf": {
+      "h": "c5705ead5141",
+      "t": "O SoundCraft não consegue empacotar uma sessão como arquivo OMF. Envie arquivos WAV separados que comecem no mesmo instante."
+    },
+    "rev:soundcraft:note:macros": {
+      "h": "8f98aa9012a1",
+      "t": "O Audition pode processar uma pasta de gravações de uma só vez. Ainda não confirmamos se o SoundCraft também consegue fazer isso."
+    },
+    "rev:soundcraft:note:sibilance": {
+      "h": "60333f4f0a7c",
+      "t": "Os dois aplicativos têm um de-esser integrado."
+    },
+    "orig:audition:plans": {
+      "h": "9153fc28e867",
+      "t": "O Audition está incluído em uma assinatura da Adobe, sozinho ou junto com os outros aplicativos da Adobe. Não é possível comprá-lo de forma avulsa. A página de planos da própria Adobe mostra o preço atual."
+    },
+    "orig:audition:guideLink": {
+      "h": "6fdfaea49b33",
+      "t": "Veja todas as alternativas ao Audition"
+    },
+    "orig:audition:slides[0].alt": {
+      "h": "f395cf94894f",
+      "t": "Um episódio narrado na visualização Multitrack do Audition, com clipes de voz em uma faixa e música em outras três"
+    },
+    "orig:audition:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:slides[1].alt": {
+      "h": "a2ab6a725072",
+      "t": "Visualização espectral do Audition de uma gravação de voz, com uma de duas barras brilhantes selecionada"
+    },
+    "orig:audition:slides[2].alt": {
+      "h": "1a4209a4241d",
+      "t": "Mixer do Audition durante a reprodução de um episódio, com o medidor do narrador alto e o da música mais baixo"
+    },
+    "orig:audition:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:perf.summary": {
+      "h": "d405afa48f46",
+      "t": "Ao limitar e exportar uma gravação de meia hora, espere mais tempo no SoundCraft: cerca de 49 segundos, contra cerca de sete no Audition e no Audacity. Abrir a gravação de meia hora levou cerca de 2.5 segundos no Audition, 2.8 no SoundCraft e 3.2 no Audacity. Mixar 12 faixas de dois minutos levou cerca de 2.8 segundos no Audacity, 3.2 no Audition e 4.7 no SoundCraft."
+    },
+    "orig:audition:perf.scope": {
+      "h": "171f83ad8584",
+      "t": "Tempos medianos para três tarefas com uma gravação de meia hora e doze faixas curtas, cinco rodadas cada · 25–26 de dezembro de 2026"
+    },
+    "orig:audition:perf.method": {
+      "h": "8a33e6697b18",
+      "t": "Cronometramos os aplicativos em três Mac minis do mesmo modelo (M4, 16 GB de memória, macOS 26.6.2): Adobe Audition 27.0.1, Audacity 4.0.2 e SoundCraft 0.21.0 no Chrome, um aplicativo por máquina. Cada aplicativo executou cada tarefa cinco vezes, e usamos o tempo do meio. O gráfico principal usa o fim marcado pelo próprio cronômetro nos três aplicativos, que para quando a imagem deixa de mudar ou o arquivo termina de ser criado. Cada aplicativo recebe uma margem de um décimo de segundo por tarefa, sem desconto, e uma tarefa só entra na conta se pelo menos um aplicativo levou um segundo ou mais. Uma pessoa revisou as imagens sem ver os tempos e confirmou onde o cronômetro parou. Somamos o tempo de espera do aplicativo. Para abrir, contamos do primeiro clique no menu File até a forma de onda completa aparecer, com dois cliques para responder. Para limitar, contamos da seleção da gravação inteira, passando pelo limitador e pelas janelas de exportação, até a gravação completa do novo arquivo WAV. Para mixar, contamos do primeiro clique no menu File até a gravação completa do novo arquivo. A importação e o alinhamento das faixas não entram na conta, nem o tempo gasto digitando ou movendo o ponteiro. A gravação é um arquivo WAV estéreo de 30 minutos, 518 MB, 48 kHz e 24 bits. A mixagem usa 12 arquivos WAV estéreo de 35 MB cada."
+    },
+    "orig:audition:perf.limits": {
+      "h": "0a6ec6e6be20",
+      "t": "O gráfico principal usa o fim marcado pelo próprio cronômetro nos três aplicativos. Uma segunda medição, que considera as exceções comprovadas das janelas de abrir e salvar do macOS, resulta nas mesmas letras e no mesmo aplicativo mais rápido em cada tarefa (Audition 97.7, A; Audacity 94.1, A; SoundCraft 43.3, D). Não foi possível verificar a exceção nas etapas de limitar e mixar do Audacity, então usamos o fim marcado pelo cronômetro. O Audition e o Audacity ficam a 0.03 segundos de diferença na tarefa de limitar (6.93 contra 6.95 segundos), então não apontamos um aplicativo como mais rápido. Se alguma máquina fosse 5% mais rápida ou mais lenta, a pontuação do Audacity variaria entre 87.2 (B) e 95.9 (A), enquanto o Audition continuaria com A (92.1 a 100) e o SoundCraft com D (39.2 a 47.4). Remover qualquer rodada não mudaria as letras dos três aplicativos. No Audition, nosso script respondeu às verificações rápidas na tela durante as rodadas sem abrir imagens. Depois, comparamos cada imagem das rodadas com as imagens de treino pela contagem de pixels e uma pessoa independente conferiu as imagens das tarefas concluídas e as etapas de salvamento das cinco rodadas, sem encontrar falhas. O Audition levou 5.38 segundos para abrir e 6.51 segundos para mixar na rodada 5, e 8.96 segundos para limitar na rodada 1; usamos o tempo do meio. O limitador foi ajustado para −6 dB antes do teste nos três aplicativos. O SoundCraft importou a gravação para uma sessão vazia; o Audition e o Audacity a abriram diretamente. Acrescentamos 0.11 segundos às tarefas de limitar e mixar do SoundCraft antes de calcular a nota. O indicador de progresso termina um pouco antes de a janela de salvamento aparecer, e nosso cronômetro acompanha esse indicador. Decidimos isso antes do primeiro teste. A tabela mostra os tempos medidos. A nota D do SoundCraft se deve principalmente à tarefa de limitar. Sem essa tarefa, ele receberia 75.5, uma nota B. Uma rodada do Audacity foi descartada antes das rodadas contabilizadas: nossa verificação da pasta de saída interrompeu a rodada antes da entrada. Nenhuma rodada do Audition ou do SoundCraft foi descartada, e nenhum dos três aplicativos travou em uma rodada contabilizada."
+    },
+    "orig:audition:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como cronometramos e todas as rodadas"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.heading": {
+      "h": "af2f04872760",
+      "t": "Como manter a música baixa sob uma narração?"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.body": {
+      "h": "fcaee2a2cf0f",
+      "t": "As linhas brancas mostram onde a música fica mais baixa sob a narração. **Mova um ponto no SoundCraft para ajustar uma transição gradual.**"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.img[0].alt": {
+      "h": "2cbea8efae76",
+      "t": "Linhas de volume diminuindo sob a voz do narrador em duas faixas de música no SoundCraft"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[0]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "gr:reviews/soundcraft:Adobe Audition:Development.s": {
+      "h": "34df1488d852",
+      "t": "Não conseguimos abrir as notas de lançamento da Adobe e não encontramos outra lista com as datas de todas as atualizações do Adobe Audition."
+    },
+    "gr:reviews/soundcraft:Adobe Audition:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Nenhum registro público"
+    }
+  }
+}
