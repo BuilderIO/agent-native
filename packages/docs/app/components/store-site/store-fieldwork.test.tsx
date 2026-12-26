@@ -584,7 +584,7 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   const review = reviews.find((item) => item.id === "comfyui");
   assert(review);
   expect(reviewReport(review).score.performanceNote).toBe(
-    "We timed ComfyUI beside InvokeAI, with the same model on the same Mac. Midjourney wasn’t in that test.",
+    "We timed InvokeAI and ComfyUI with the same model on the same Mac. We timed ComfyUI’s own public code from Dec 16, 2026, not the modified copy that Get installs. Midjourney wasn’t in that test.",
   );
 });
 
