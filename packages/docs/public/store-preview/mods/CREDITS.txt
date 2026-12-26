@@ -866,7 +866,15 @@ pdfcraft-compare-ocr-result-800.webp
 figcraft-classic-tools.mp4
 figcraft-classic-tools-result.webp
 figcraft-classic-tools-result-800.webp
-  Recorded in FigCraft (open source web build) with the Classic UI mod, using a made-up Marrow Lane header and Weekend cabins card. We added the pointer.
+  Recorded in FigCraft (MIT or Apache-2.0, web build) displaying our own made-up Where to next? travel cards. A smooth wipe compares recorded default-layout and Classic UI frames with no pointer or menu navigation.
+  Photo: Sunset silhouettes a saguaro cactus in the Sonoran Desert, near Marana, north of Tucson, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2018703803/
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011634320/
+  Photo: City at night, Houston, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630476/
 
 figcraft-compare-gaps.mp4
 figcraft-compare-gaps-result.webp
@@ -891,7 +899,15 @@ figcraft-export-presets-result-800.webp
 figcraft-merge-shades.mp4
 figcraft-merge-shades-result.webp
 figcraft-merge-shades-result-800.webp
-  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Merge shades mod, using three made-up blue rectangles. We trimmed static pauses and added the pointer.
+  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Merge shades mod on our own made-up Where to next? travel cards, selecting six near-identical gray elements. A smooth wipe compares the Merge shades dialog (6 similar shades) and the merged single-fill result with no pointer or menu navigation.
+  Photo: Sunset silhouettes a saguaro cactus in the Sonoran Desert, near Marana, north of Tucson, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2018703803/
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011634320/
+  Photo: City at night, Houston, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630476/
 
 figcraft-swatch-pinning.mp4
 figcraft-swatch-pinning-result.webp
