@@ -30,7 +30,8 @@ export const openpencil: AppGuide = {
       "**Building a design system takes extra work.** You can’t search and replace text across a design or create new text and color styles. Shared Figma libraries don’t connect either.",
     ],
   },
-  edition: "December 2026 · File checks in OpenPencil 0.18.0’s desktop app. Get installs a web edition inside Agent-Native.",
+  edition:
+    "December 2026 · File checks in OpenPencil 0.18.0’s desktop app. Get installs a web edition inside Agent-Native.",
   choice:
     "A free, open-source Figma alternative for reviewing and editing Figma files",
   reason:

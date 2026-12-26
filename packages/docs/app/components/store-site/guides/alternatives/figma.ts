@@ -195,7 +195,8 @@ export const figmaAlternatives: AlternativesGuide = {
       },
     },
     openpencil: {
-      intro: "OpenPencil suits small edits to an existing Figma file. We checked files in OpenPencil 0.18.0’s desktop app. Get installs a web edition inside Agent-Native.",
+      intro:
+        "OpenPencil suits small edits to an existing Figma file. We checked files in OpenPencil 0.18.0’s desktop app. Get installs a web edition inside Agent-Native.",
       slides: [
         {
           src: img + "mountain-weather-openpencil.webp?v=695a910b36",
