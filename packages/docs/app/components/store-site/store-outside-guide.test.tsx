@@ -183,6 +183,7 @@ it("puts an app we don’t grade last and leaves every score and rank as it was"
   const before = await load();
   vi.resetModules();
   // Figma has a guide, a release history and its own file format, and none of them may count here.
+  // oracle-change: this guide now lists an app we don’t grade, so Figma goes beside it, not in its place.
   vi.doMock("./guides/alternatives/vs-code", async (original) => {
     const { vsCodeAlternatives: guide } =
       await original<typeof import("./guides/alternatives/vs-code")>();
@@ -199,6 +200,7 @@ it("puts an app we don’t grade last and leaves every score and rank as it was"
             action: "Visit Figma",
             ungraded: true,
           },
+          ...(guide.outside ?? []),
         ],
       },
     };
