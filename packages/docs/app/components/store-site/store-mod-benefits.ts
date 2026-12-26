@@ -630,6 +630,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open Slide Sorter → Flag overflow. Press Esc to return to your original selection.",
   },
+  "cadcraft-total-paths": {
+    intro:
+      "Add up path lengths by layer and copy the totals for a cutting estimate, without measuring objects one at a time.",
+    points: [
+      "Select objects first to limit the calculation; with no selection, every layer of the active space counts, including hidden ones.",
+      "Lines, arcs, circles and lightweight polylines count in drawing units; blocks and unsupported geometry are skipped, and overlaps count separately.",
+      "The calculation makes no edits to your drawing.",
+    ],
+    howTo: "Choose Tools → Total paths, then copy the totals by layer.",
+  },
+  "cadcraft-group-circles": {
+    intro:
+      "Compare circle diameters and copy center coordinates by layer, ready to check which circles are holes before machining.",
+    points: [
+      "Expand a diameter to see its layers, handles and centers in drawing units, and copy the full schedule for a spreadsheet.",
+      "Only standalone circles count. With no selection, all layers of the active space are included, even hidden ones.",
+    ],
+    howTo:
+      "Choose Tools → Group circles. Select objects first to limit the scope.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
