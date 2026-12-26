@@ -101,7 +101,7 @@ We timed Kdenlive 26.12.0 on the Mac mini that had run CapCut and Shotcut the da
 - **Sound wave:** We didn’t wait for Kdenlive to finish drawing the sound wave, which it does in the background. In CapCut and Shotcut it was part of the area we watched. If opening the project had counted until the sound wave was drawn, 8.4 seconds at the longest, Kdenlive would get 22.9, still a D.
 - **Import:** The clock runs until Kdenlive’s loading note is gone. The clips were in the list at least 4.6 seconds earlier. Without that note and two windows that were still moving, importing takes 4.0 seconds and exporting 8.6, and Kdenlive gets 33.2, still a D. With both changes together it gets 28.2, a D.
 - **Choosing the files:** In Kdenlive we clicked OK to import them, and that click counts. Marking all 11 files wasn’t timed in any app.
-- **Reader:** A separate reader checked the practice pictures without seeing the times and agreed with our clock on 10 of 13 steps. In the other three the clock waited for the loading note or a moving window.
+- **Reader:** A separate reader checked the practice pictures without seeing the times and agreed with our clock on 10 of 13 steps and got both check folders right. In the other three the clock waited for the loading note or a moving window.
 - **Other programs’ load:** 6.1% at most, and never more than 5.0 points apart between the apps, inside our limit of 10. We didn’t record how much processor time our own checks took.
 - **Set aside:** Two series stopped before any counted round, because Kdenlive was still drawing clip pictures or the sound wave when our tool took its comparison picture. That was our setup. We kept all three counted rounds.
 - Kdenlive didn’t crash in the counted rounds.

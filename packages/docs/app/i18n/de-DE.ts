@@ -4460,6 +4460,8 @@ const deDE = {
   speed: {
     separateTests:
       "{{shared}} kommt in zwei Vergleichen vor. Die Bewertung stammt aus dem Test mit {{other}}. Die Bewertung von {{extra}} stammt aus einem separaten Test gegen {{shared}}.",
+    timedVersion:
+      "Wir haben die Geschwindigkeit von {{app}} {{timed}} gemessen. Version {{checked}}, die für die meisten Prüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen.",
   },
   grades: {
     app: "App",

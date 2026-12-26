@@ -1729,10 +1729,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this. We didn’t make the set of Pixelmator Pro files we’d need to test it.",
         status: "Not graded",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
@@ -1747,12 +1743,6 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence: "PhotoCraft wasn’t part of our Pixelmator Pro speed test.",
-        status: "Not tested",
-      },
-    },
-    "Pixelmator Pro": {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
     },

@@ -4186,6 +4186,8 @@ const messages = {
   speed: {
     separateTests:
       "{{shared}} 出現在兩項比較中。它的評分來自與 {{other}} 的測試。{{extra}} 的評分來自與 {{shared}} 比較的獨立測試。",
+    timedVersion:
+      "我們對 {{app}} {{timed}} 進行了測速，尚未對本頁多數檢查所使用的 {{checked}} 版本測速。",
   },
   grades: {
     app: "應用程式",

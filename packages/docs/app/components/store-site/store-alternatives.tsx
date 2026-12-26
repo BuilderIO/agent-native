@@ -67,6 +67,7 @@ import { appIcon, brandIcon, EvenIcon } from "./store-even-icon";
 import { ExtensionCatalog } from "./store-extension-catalog";
 import {
   type Fieldwork,
+  type Trial,
   hasGuideTimings,
   trialNames,
   WorkflowTrial,
@@ -137,6 +138,7 @@ type Page = ReturnType<typeof comparisonPage> & {
     | { shared: string; other: string; extra: string; sentence: string }
     | null
     | undefined;
+  timedVersions?: Trial["timedVersions"];
 };
 const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
@@ -1492,6 +1494,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 other: page.separateTests.other,
                 extra: page.separateTests.extra,
               }),
+            ...(page.timedVersions ?? []).map((version) =>
+              t("speed.timedVersion", version),
+            ),
           ].filter((note) => typeof note === "string")}
         />
       )}
