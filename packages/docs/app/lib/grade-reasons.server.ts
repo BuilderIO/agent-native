@@ -322,20 +322,8 @@ export const gradeReasons: Partial<
       },
     },
     FilmCraft: {
-      Compatibility: {
-        sentence:
-          "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We didn’t time FilmCraft in the CapCut and Shotcut test.",
-        status: "Not tested",
-      },
-    },
-    Kdenlive: {
-      Compatibility: {
-        sentence:
-          "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
         status: "Not tested",
       },
     },

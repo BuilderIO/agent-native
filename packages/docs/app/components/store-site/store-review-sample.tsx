@@ -3,6 +3,7 @@ import { useId } from "react";
 import { Link } from "react-router";
 
 import { buttonClassName } from "../website-redesign/ds/button";
+import { FeedbackBar } from "./store-community";
 import { Mark } from "./store-photo-report";
 import { labels } from "./store-photo-report-data";
 import {
@@ -23,15 +24,7 @@ const tones = {
   poor: "bg-rose-400",
 };
 
-function Features({
-  sample,
-  count,
-  to,
-}: {
-  sample: ReviewSample;
-  count: number;
-  to: string;
-}) {
+function Features({ sample, to }: { sample: ReviewSample; to: string }) {
   return (
     <div className="grid content-start gap-2">
       <table className="my-0 w-full table-fixed border-collapse text-start text-[15px]">
@@ -42,7 +35,7 @@ function Features({
                 key={name}
                 scope="col"
                 className={
-                  "py-2 text-start text-sm font-medium " +
+                  "py-2 pe-1 text-start text-sm font-medium [overflow-wrap:anywhere] " +
                   (i ? "w-[30%] sm:w-[24%] lg:max-xl:w-[30%]" : "")
                 }
               >
@@ -56,15 +49,17 @@ function Features({
             <tr key={id} className={"border-b " + line}>
               <th
                 scope="row"
-                className="py-2 pe-4 text-start align-top font-normal"
+                className="py-2 pe-4 [overflow-wrap:anywhere] text-start align-top font-normal"
               >
                 {name}
               </th>
               {values.map((status, i) => (
                 <td key={sample.apps[i]} className="py-2 align-top">
-                  <span className="inline-flex items-center gap-1 max-sm:text-[13px] sm:gap-2 lg:max-xl:gap-1 lg:max-xl:text-[13px]">
+                  <span className="inline-flex max-w-full items-center gap-1 max-sm:text-[13px] sm:gap-2 lg:max-xl:gap-1 lg:max-xl:text-[13px]">
                     <Mark status={status} />
-                    <span aria-hidden>{labels[status]}</span>
+                    <span aria-hidden className="[overflow-wrap:anywhere]">
+                      {labels[status]}
+                    </span>
                   </span>
                 </td>
               ))}
@@ -76,13 +71,13 @@ function Features({
         to={allFeaturesPath(to)}
         className={"w-fit text-sm " + muted + " " + link}
       >
-        {copy.all(count)}
+        {copy.all(sample.count)}
       </Link>
     </div>
   );
 }
 
-function Chart({ chart }: Pick<ReviewSample, "chart">) {
+function Chart({ chart }: { chart: NonNullable<ReviewSample["chart"]> }) {
   return (
     <div className="grid content-start gap-3">
       <h3 className={heading}>{chart.title}</h3>
@@ -108,32 +103,44 @@ function Chart({ chart }: Pick<ReviewSample, "chart">) {
   );
 }
 
-function Releases({ releases }: Pick<ReviewSample, "releases">) {
-  const months = releasesByMonth(releases);
-  const most = Math.max(...months.map(({ count }) => count));
+function Releases({
+  releases,
+}: {
+  releases: NonNullable<ReviewSample["releases"]>;
+}) {
   return (
     <div className="grid content-start gap-3">
       <h3 className={heading}>{copy.development}</h3>
       <p className="m-0 text-[15px] leading-snug">{copy.count(releases)}</p>
-      <div
-        role="img"
-        aria-label={months
-          .map(({ month, count }) => `${month} ${count}`)
-          .join(", ")}
-        className={"flex items-end gap-2 text-xs leading-none " + muted}
-      >
-        {months.at(0)?.month}
-        <span className="flex h-7 items-end gap-1">
-          {months.map(({ month, count }) => (
-            <span
-              key={month}
-              className="w-2.5 rounded-t-xs bg-[var(--b-text-primary)]"
-              style={{ height: `${(100 * count) / most}%` }}
-            />
-          ))}
-        </span>
-        {months.at(-1)?.month}
-      </div>
+      <MonthlyReleases months={releasesByMonth(releases)} />
+    </div>
+  );
+}
+function MonthlyReleases({
+  months,
+}: {
+  months: ReturnType<typeof releasesByMonth>;
+}) {
+  const most = Math.max(...months.map(({ count }) => count));
+  return (
+    <div
+      role="img"
+      aria-label={months
+        .map(({ month, count }) => `${month} ${count}`)
+        .join(", ")}
+      className={"flex items-end gap-2 text-xs leading-none " + muted}
+    >
+      {months.at(0)?.month}
+      <span className="flex h-7 items-end gap-1">
+        {months.map(({ month, count }) => (
+          <span
+            key={month}
+            className="w-2.5 rounded-t-xs bg-[var(--b-text-primary)]"
+            style={{ height: `${(100 * count) / most}%` }}
+          />
+        ))}
+      </span>
+      {months.at(-1)?.month}
     </div>
   );
 }
@@ -141,45 +148,61 @@ function Releases({ releases }: Pick<ReviewSample, "releases">) {
 /** One row from the review, between About and the app's mods. */
 export function InsideReview({
   sample,
-  count,
   to,
 }: {
   sample: ReviewSample;
-  /** Rows in the review's whole feature table. */
-  count: number;
   to: string;
 }) {
   const id = useId();
   return (
-    <section className="grid gap-4" aria-labelledby={id}>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-        <h2
-          id={id}
-          className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]"
-        >
-          {copy.heading(sample.apps[0])}
-        </h2>
-        <Link
-          to={to}
-          className={buttonClassName({
-            variant: "secondary",
-            className: "max-w-full whitespace-normal! text-start",
-          })}
-        >
-          {copy.more(sample.apps[0])}
-          <IconChevronRight size={16} className="shrink-0" aria-hidden />
-        </Link>
-      </div>
+    <section className="grid gap-5" aria-labelledby={id}>
+      <h2
+        id={id}
+        className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]"
+      >
+        {copy.heading(sample.apps[0])}
+      </h2>
+
       <div
         className={
-          "grid gap-8 lg:grid-cols-[1.5fr_1.1fr_.8fr] lg:gap-0 lg:*:px-8 lg:*:first:ps-0 lg:*:last:pe-0 " +
-          "lg:*:not-first:border-s lg:*:not-first:border-[var(--b-border-subtle)]"
+          "grid gap-8 lg:gap-0 lg:*:px-8 lg:*:first:ps-0 lg:*:last:pe-0 " +
+          "lg:*:not-first:border-s lg:*:not-first:border-[var(--b-border-subtle)] " +
+          (sample.chart && (sample.releases || sample.note)
+            ? "lg:grid-cols-[1.5fr_1.1fr_.8fr]"
+            : "lg:grid-cols-[1.5fr_1.1fr]")
         }
       >
-        <Features sample={sample} count={count} to={to} />
-        <Chart chart={sample.chart} />
-        <Releases releases={sample.releases} />
+        <Features sample={sample} to={to} />
+        {sample.chart && <Chart chart={sample.chart} />}
+        {sample.note && (
+          <div className="grid content-start gap-2">
+            <h3 className={heading}>{sample.note.heading}</h3>
+            <p className="m-0 text-[15px] leading-snug">{sample.note.text}</p>
+            {sample.note.reports && (
+              <FeedbackBar reports={sample.note.reports} compact />
+            )}
+            {sample.note.anchor && (
+              <Link
+                to={to + sample.note.anchor}
+                className={"w-fit text-sm " + muted + " " + link}
+              >
+                {copy.users}
+              </Link>
+            )}
+          </div>
+        )}
+        {sample.releases && <Releases releases={sample.releases} />}
       </div>
+      <Link
+        to={to}
+        className={buttonClassName({
+          variant: "secondary",
+          className: "w-fit max-w-full whitespace-normal! text-start",
+        })}
+      >
+        {copy.more(sample.apps[0])}
+        <IconChevronRight size={16} className="shrink-0" aria-hidden />
+      </Link>
     </section>
   );
 }

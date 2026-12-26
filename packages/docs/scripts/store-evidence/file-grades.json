@@ -71,9 +71,13 @@
     "label": "Projects from other editors",
     "total": 2,
     "passed": {
+      "FilmCraft": 0,
+      "Kdenlive": 0,
       "Shotcut": 0
     },
     "instead": {
+      "FilmCraft": "FilmCraft’s web edition can’t open CapCut projects",
+      "Kdenlive": "Kdenlive can’t open CapCut projects as editable timelines",
       "Shotcut": "Can’t open CapCut projects"
     }
   },
