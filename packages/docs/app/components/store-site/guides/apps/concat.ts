@@ -124,7 +124,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "speed-curves",
       heading: "What moves when I speed up a clip?",
-      body: "**Captions move with the voiceover, but the next clip may not.** A Hero speed curve that speeds up the start and end of narration and slows the middle shifts the captions to match the new timing. Shortening a clip with the Montage curve leaves an empty gap where the removed time was, and the next clip does not move up on its own: drag it left if you want it to start right away. Timing was checked on screen, not by ear, because the test machine had no audio output.",
+      body: "**Captions move with the voiceover, but the next clip may not.** Concat’s Hero speed curve sped up the start and end of our narration and slowed the middle, and the captions shifted to match. We couldn’t listen to check the timing by ear.\n\nShortening a clip with the Montage curve left an empty gap before the one after it. Drag the next clip left if you want it to start right away.",
       images: [
         {
           label: "Concat on Linux, voiceover",
@@ -155,7 +155,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "vertical-video",
       heading: "Can I use one edit for vertical and wide video?",
-      body: "Yes, but **check the framing shot by shot.** In a wide layout, vertical clips get black bars at the sides unless you enlarge them. Keyframes on Scale and Position let you zoom and pan to reframe a shot. Only a vertical export made from animated photos was checked, so test a recording from your own phone before you switch.",
+      body: "Yes, but **check the framing shot by shot.** In a wide layout, vertical clips get black bars at the sides unless you enlarge them.\n\nKeyframes on Scale and Position let you zoom and pan to reframe a shot. We exported only a vertical version, made with animated photos, so test a recording from your own phone before you switch.",
       images: [
         {
           label: "Concat on Linux, vertical crop",
@@ -186,7 +186,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "background-removal",
       heading: "Can I replace a background?",
-      body: "Color keying can remove an even background, but **an uneven sky left streaks around fine edges such as launch towers**, so test a few frames before relying on it. An actual green screen and Concat’s automatic cutout for people were not tested. If you just want to show a second picture over the first, a mask is simpler and stayed in place when the project was reopened.",
+      body: "Test a few frames before relying on color keying. Removing an uneven blue sky with Concat’s eyedropper cleared most of it, but **streaks remained around fine edges such as launch towers**. We didn’t test an actual green screen or Concat’s automatic cutout for people.\n\nIf you just want to show a second picture over the first, a mask is simpler: in our test, a circular mask stayed in place after we reopened the project.",
       images: [
         {
           label: "Concat on Linux, circular mask",
@@ -249,7 +249,7 @@ export const concat: AppGuide = {
     },
   },
   takeaway:
-    "**We’d switch for a new short built around a voiceover.** Concat lets you correct the captions, put the words on screen and keep a separate subtitle file for the next version. Try a recording of your own voice first: the test machine had no audio output, so the mix, noise reduction and lip sync could not be heard or judged.\n\n**Keep CapCut if you edit on an iPhone, rely on its phone templates, need automatic motion tracking or share editable projects with other CapCut users.** If you’re midway through a series, try Concat on one new episode before moving the rest.",
+    "**We’d switch for a new short built around a voiceover.** Concat lets you correct the captions, put the words on screen and keep a separate subtitle file for the next version. Try a recording of your own voice first: our Linux computer had no audio output, so we couldn’t hear the mix, judge noise reduction or check lip sync.\n\n**Keep CapCut if you edit on an iPhone, rely on its phone templates, need automatic motion tracking or share editable projects with other CapCut users.** If you’re midway through a series, try Concat on one new episode before moving the rest.",
   activity:
     "Concat first came out in August 2026. It had a public release in September, October and November, its first three full months. That’s a short history for a beta.",
   feedback:
@@ -388,7 +388,7 @@ export const concat: AppGuide = {
     ],
     [
       "Does Concat run on my phone or computer?",
-      "Concat lists Windows, Mac, Linux and Android. **There’s no current iPhone version.** On our Mac, the system initially blocked Concat during its signing check, so try opening it before you have a deadline.",
+      "Concat lists Windows, Mac, Linux and Android. **There’s no current iPhone version.**",
       "Concat’s system requirements",
       "https://concatapp.com/guides/system-requirements",
     ],
