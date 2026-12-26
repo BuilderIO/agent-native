@@ -237,7 +237,7 @@ export const psdNote = `These ${psdGrade.total} small sample files come from an 
 /** How we counted the templates behind the line under the grades. */
 // i18n-ignore: English benchmark edition.
 export const templateMethod =
-  "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. A grade needs 20, so this is only a count. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).";
+  "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).";
 
 function PixelBenchmark() {
   return (
@@ -492,7 +492,7 @@ const article = {
   resultFiles: "files and results",
   psdHeading: "PSD compatibility",
   exampleScope:
-    "The Omega Nebula example compares both Mac apps on one layered photo. It’s separate from the 22 files used for the grade.",
+    "The Omega Nebula example compares both Mac apps on one layered photo. It’s separate from the 22 small sample files.",
   gradeLabel:
     "PhotoCraft passed 17 of the 22 files we could compare. Compositor passed nine. " +
     compositorPsdDetail +
