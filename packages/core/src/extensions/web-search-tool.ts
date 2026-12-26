@@ -204,6 +204,41 @@ async function searchFirecrawl(
   }));
 }
 
+async function searchKeenable(
+  query: string,
+  count: number,
+  apiKey: string,
+): Promise<WebSearchResult[]> {
+  const res = await fetch("https://api.keenable.ai/v1/search", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-API-Key": apiKey,
+      "X-Keenable-Title": "Agent-Native",
+    },
+    body: JSON.stringify({
+      query,
+      max_results: count,
+    }),
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!res.ok) {
+    throw new Error(`Keenable error ${res.status}: ${await res.text()}`);
+  }
+  const data = (await res.json()) as {
+    results?: Array<{
+      title?: string;
+      url?: string;
+      snippet?: string;
+    }>;
+  };
+  return (data.results ?? []).map((r) => ({
+    title: r.title ?? "",
+    url: r.url ?? "",
+    snippet: r.snippet ?? "",
+  }));
+}
+
 async function searchBuilderManaged(
   query: string,
   count: number,
@@ -291,12 +326,14 @@ export function createWebSearchToolEntry(
             ? Math.min(Math.floor(rawCount), MAX_COUNT)
             : DEFAULT_COUNT;
 
-        const [braveKey, tavilyKey, exaKey, firecrawlKey] = await Promise.all([
-          resolveSearchKey("BRAVE_SEARCH_API_KEY", opts),
-          resolveSearchKey("TAVILY_API_KEY", opts),
-          resolveSearchKey("EXA_API_KEY", opts),
-          resolveSearchKey("FIRECRAWL_API_KEY", opts),
-        ]);
+        const [braveKey, tavilyKey, exaKey, firecrawlKey, keenableKey] =
+          await Promise.all([
+            resolveSearchKey("BRAVE_SEARCH_API_KEY", opts),
+            resolveSearchKey("TAVILY_API_KEY", opts),
+            resolveSearchKey("EXA_API_KEY", opts),
+            resolveSearchKey("FIRECRAWL_API_KEY", opts),
+            resolveSearchKey("KEENABLE_API_KEY", opts),
+          ]);
 
         let results: WebSearchResult[];
         let backend: string;
@@ -315,6 +352,9 @@ export function createWebSearchToolEntry(
           } else if (firecrawlKey) {
             results = await searchFirecrawl(query, count, firecrawlKey);
             backend = "Firecrawl";
+          } else if (keenableKey) {
+            results = await searchKeenable(query, count, keenableKey);
+            backend = "Keenable";
           } else {
             const builderCredentials =
               await resolveBuilderSearchCredentials(opts);
@@ -326,6 +366,7 @@ export function createWebSearchToolEntry(
                 "  • TAVILY_API_KEY        — https://tavily.com/",
                 "  • EXA_API_KEY           — https://exa.ai/",
                 "  • FIRECRAWL_API_KEY     — https://firecrawl.dev/",
+                "  • KEENABLE_API_KEY      — https://keenable.ai/",
               ].join("\n");
             }
             managedText = await searchBuilderManaged(
