@@ -218,6 +218,17 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open the Tabs view in the sidebar, or toggle it with Option+Shift+V. Type in Filter open tabs to narrow the list, then select a file.",
   },
+  "zen-snooze-tabs": {
+    intro:
+      "Send a research tab away until tomorrow morning and have it back in its workspace when you are ready for it.",
+    points: [
+      "Choose Tomorrow 9 AM, Next week, or a custom date and time, and the tab leaves your workspace until it is due.",
+      "If you need the page sooner, find it in the snoozed list and choose Wake now.",
+      "Only an active, unpinned web page can be snoozed, to a time in the future.",
+    ],
+    howTo:
+      "Open Snooze tabs on the page you want to revisit and pick when it should come back.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
