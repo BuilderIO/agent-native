@@ -4474,7 +4474,7 @@ const frFR = {
   },
   speed: {
     separateTests:
-      "Nous avons testé {{shared}} deux fois. Sa note vient du test avec {{other}}. La note pour {{extra}} vient d'un test distinct contre {{shared}}.",
+      "{{shared}} figure dans deux comparaisons. Sa note vient du test avec {{other}}. La note pour {{extra}} vient d'un test distinct contre {{shared}}.",
   },
   grades: {
     app: "Application",

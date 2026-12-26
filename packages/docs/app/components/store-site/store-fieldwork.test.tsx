@@ -506,6 +506,22 @@ it("grades Open Slide and DeckCraft on Pitch and leaves Pitch ungraded", () => {
   expect(timed[1]?.performance).toBe(100);
 });
 
+// oracle-change: iTerm2 was timed on December 25 and compared with Warp’s times from December 23.
+it("grades iTerm2 against Warp without changing the Warp and Ghostty grades", () => {
+  const guide = alternatives.find((page) => page.slug === "warp");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(23.85, 2);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("Ghostty")).toBe(100);
+  expect(speed("iTerm2")).toBeCloseTo(16.46885, 5);
+  // No chart puts iTerm2 beside Ghostty.
+  const extra = fieldwork?.additionalTrials?.at(0);
+  expect(extra?.runs.map(({ app }) => app)).toEqual(["Warp", "iTerm2"]);
+  expect(speedRatios(["Warp", "iTerm2"], extra)[0]).toBe(1);
+});
+
 // oracle-change: VectorCraft and SVG-Edit completed the December 24 map test; Illustrator has not been timed yet.
 it("grades VectorCraft and SVG-Edit on Illustrator and leaves Illustrator ungraded", () => {
   const guide = alternatives.find((page) => page.slug === "illustrator");

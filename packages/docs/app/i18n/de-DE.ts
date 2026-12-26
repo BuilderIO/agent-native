@@ -4452,7 +4452,7 @@ const deDE = {
   },
   speed: {
     separateTests:
-      "Wir haben {{shared}} zweimal getestet. Die Bewertung stammt aus dem Test mit {{other}}. Die Bewertung von {{extra}} stammt aus einem separaten Test gegen {{shared}}.",
+      "{{shared}} kommt in zwei Vergleichen vor. Die Bewertung stammt aus dem Test mit {{other}}. Die Bewertung von {{extra}} stammt aus einem separaten Test gegen {{shared}}.",
   },
   grades: {
     app: "App",

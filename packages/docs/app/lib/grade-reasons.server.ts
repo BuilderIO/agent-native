@@ -2368,11 +2368,6 @@ export const gradeReasons: Partial<
           "All three run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We added iTerm2 on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for iTerm2.",
