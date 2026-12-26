@@ -18,7 +18,7 @@ export const cadcraft: AppGuide = {
     intro:
       "CADCraft is a pre-alpha, open-source 2D drafting app that will feel familiar to AutoCAD users. **Agent-Native installs its web edition, which handles DXF drafting but leaves out DWG support, autosave and linked drawings.**",
     good: [
-      "**Hatches respect holes and stay editable.** Shade a panel and its cutouts stay clear. In our web test, we could still adjust the hatch after reopening the saved DXF, and it printed cleanly to a monochrome A4 PDF.",
+      "**Keep cutouts clear when you hatch a panel.** In the web edition, we could still adjust the hatch after reopening the DXF. The holes stayed clear and the pattern printed in black on one A4 PDF page.",
       "**Walls can line up precisely.** CADCraft’s documentation lists snaps for endpoints, midpoints and line intersections.",
       "**You can lay out a drawing at scale.** CADCraft’s documentation describes sheet views that do this while the model stays at full size.",
     ],
@@ -72,7 +72,7 @@ export const cadcraft: AppGuide = {
           app: "Drawings edited and saved as DXF (web)",
           cells: [
             { status: "missing", text: "0 of 20 passed" },
-            "Web 0.21.0 opened the 18 DXFs but not the two DWGs. In 14, the drawing looked right in both apps, but CADCraft added an empty layer to 17 copies. One copy had two lines under the drill notes cut short, and AutoCAD couldn’t open one.",
+            "CADCraft web 0.21.0 opened all 18 DXFs and neither DWG. Fourteen drawings looked right in both apps. Even so, 17 copies gained an empty layer. Two lines under the drill notes were cut short in one drawing. AutoCAD couldn’t open one saved copy.",
           ],
         },
         {

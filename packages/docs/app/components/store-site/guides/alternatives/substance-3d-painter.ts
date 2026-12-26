@@ -107,8 +107,8 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           "**An AI agent can paint too.** It can use every menu item and tool, which helps if you have thirty crates to finish the same way.",
         ],
         bad: [
-          "**Check that your model opens.** On our Mac, opening an OBJ file directly failed in TextureCraft 0.7.3. Choosing it from File > New Project worked.",
-          "**Projects can get huge.** In version 0.3, one model with a couple of layers made a file of more than 1 GB.",
+          "**Try File > New Project if your model won’t open.** That worked for an OBJ file that failed to open directly in TextureCraft 0.7.3 on a Mac.",
+          "**Leave room for large files.** In TextureCraft 0.3, a project with one model and just a couple of layers took more than 1 GB.",
         ],
         quotes: [
           {
@@ -173,7 +173,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Texture tiles share one resolution.** You can’t give a face more detail than the rest of a character by raising the resolution for just that tile.",
-          "**Edge wear takes extra work.** To brighten just the edges, bake a map of the surface and use it as a mask. That worked on a shoe in ArmorPaint on Linux.",
+          "**Edge wear takes an extra step.** To brighten the edges of a shoe in ArmorPaint on Linux, we baked a surface map and used it as a mask.",
         ],
         quotes: [
           {
