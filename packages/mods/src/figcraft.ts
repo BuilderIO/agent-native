@@ -196,10 +196,18 @@ function macBundle(cwd: string, binary: string) {
   return { executable, bundleFiles: [executable, infoPlist] };
 }
 
+export interface CargoReportedTarget {
+  packageName: string;
+  targetName: string;
+  kinds: string[];
+  files: string[];
+}
+
 export interface CargoBuildResult {
   executable: string;
   reportedFiles: string[];
   buildScriptOutDirs: string[];
+  reportedTargets?: CargoReportedTarget[];
 }
 
 export function figCraftLaunch(
@@ -231,6 +239,9 @@ export function figCraftLaunch(
         executable: bundled.executable,
         reportedFiles: [...built.reportedFiles, ...bundled.bundleFiles],
         buildScriptOutDirs: built.buildScriptOutDirs,
+        ...(built.reportedTargets
+          ? { reportedTargets: built.reportedTargets }
+          : {}),
       };
     }
     return built;

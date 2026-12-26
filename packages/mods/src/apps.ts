@@ -34,6 +34,7 @@ import { type App, type Catalog, payload } from "./catalog.ts";
 import { desktopApps } from "./desktop.ts";
 import {
   type CargoBuildResult,
+  type CargoReportedTarget,
   figCraftLaunch,
   isExpectedFigCraftBranding,
 } from "./figcraft.ts";
@@ -345,6 +346,26 @@ export function requireCargo(id: string, directory?: string) {
   return tools?.env;
 }
 
+function parseCargoPackageName(packageId: unknown): string | undefined {
+  if (typeof packageId !== "string" || !packageId) return undefined;
+  const hashIdx = packageId.indexOf("#");
+  if (hashIdx !== -1) {
+    const fragment = packageId.slice(hashIdx + 1);
+    const atIdx = fragment.indexOf("@");
+    if (atIdx > 0) {
+      const name = fragment.slice(0, atIdx);
+      return cargoProfileNameRe.test(name) ? name : undefined;
+    }
+    const beforeHash = packageId.slice(0, hashIdx);
+    const lastSeg = beforeHash.split("/").at(-1) ?? "";
+    return lastSeg && cargoProfileNameRe.test(lastSeg) ? lastSeg : undefined;
+  }
+  const firstToken = packageId.split(/\s+/)[0] ?? "";
+  return firstToken && cargoProfileNameRe.test(firstToken)
+    ? firstToken
+    : undefined;
+}
+
 // Cargo checks its cache on repeat launches. Wait for the actual binary rather
 // than counting a still-running compiler as a successful background launch.
 function buildCargo(
@@ -376,23 +397,30 @@ function buildCargo(
   let executable: string | undefined;
   const reportedFiles: string[] = [];
   const buildScriptOutDirs: string[] = [];
+  const reportedTargets: CargoReportedTarget[] = [];
   for (const line of build.stdout.trimEnd().split("\n")) {
     if (!line) continue;
     const msg = JSON.parse(line) as {
       reason?: unknown;
+      package_id?: unknown;
       filenames?: unknown;
       executable?: unknown;
       out_dir?: unknown;
       target?: { name?: unknown; kind?: unknown };
     };
     if (msg.reason === "compiler-artifact") {
+      const msgFiles: string[] = [];
       if (Array.isArray(msg.filenames)) {
         for (const f of msg.filenames) {
-          if (typeof f === "string" && isAbsolute(f)) reportedFiles.push(f);
+          if (typeof f === "string" && isAbsolute(f)) {
+            reportedFiles.push(f);
+            msgFiles.push(f);
+          }
         }
       }
       if (typeof msg.executable === "string" && isAbsolute(msg.executable)) {
         reportedFiles.push(msg.executable);
+        msgFiles.push(msg.executable);
         if (
           msg.target?.name === app.id &&
           Array.isArray(msg.target.kind) &&
@@ -400,6 +428,20 @@ function buildCargo(
         ) {
           executable = msg.executable;
         }
+      }
+      const pkgName = parseCargoPackageName(msg.package_id);
+      const tgtName =
+        typeof msg.target?.name === "string" ? msg.target.name : undefined;
+      const kinds = Array.isArray(msg.target?.kind)
+        ? msg.target.kind.filter((k): k is string => typeof k === "string")
+        : [];
+      if (pkgName && tgtName && msgFiles.length) {
+        reportedTargets.push({
+          packageName: pkgName,
+          targetName: tgtName,
+          kinds,
+          files: msgFiles,
+        });
       }
     } else if (
       msg.reason === "build-script-executed" &&
@@ -410,7 +452,7 @@ function buildCargo(
     }
   }
   check(executable, "Cargo did not report a " + name + " executable.", 1);
-  return { executable, reportedFiles, buildScriptOutDirs };
+  return { executable, reportedFiles, buildScriptOutDirs, reportedTargets };
 }
 
 export async function openApp(
@@ -473,6 +515,9 @@ export async function openApp(
         kind: "cargo",
         reportedFiles: built.reportedFiles,
         buildScriptOutDirs: built.buildScriptOutDirs,
+        ...(built.reportedTargets
+          ? { reportedTargets: built.reportedTargets }
+          : {}),
       };
       launch = [built.executable];
     } else if (app.launch[0] === "cargo") {
@@ -481,6 +526,9 @@ export async function openApp(
         kind: "cargo",
         reportedFiles: built.reportedFiles,
         buildScriptOutDirs: built.buildScriptOutDirs,
+        ...(built.reportedTargets
+          ? { reportedTargets: built.reportedTargets }
+          : {}),
       };
       launch = [built.executable];
     } else if (app.id === "t3" && app.launch[2] === "dev") {
@@ -549,6 +597,7 @@ export type BuildArtifactProvenance =
       kind: "cargo";
       reportedFiles: string[];
       buildScriptOutDirs: string[];
+      reportedTargets?: CargoReportedTarget[];
     };
 
 export interface PruneLaunchOptions {
@@ -637,6 +686,7 @@ export interface VerifiedDeletionDir {
 export interface VerifiedDeletionPlan {
   files: VerifiedDeletionFile[];
   dirs: VerifiedDeletionDir[];
+  manifestIdentity?: { dev: bigint; ino: bigint };
 }
 
 interface LaunchArtifactManifest {
@@ -655,11 +705,120 @@ interface DirectoryIdentity {
   ino: string;
 }
 
-const uuidRe = /^[\da-f-]{36}$/;
+const uuidRe =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const decimalIntRe = /^\d+$/;
+const sha256HexRe = /^[0-9a-f]{64}$/;
 const adminOwnerFileName = "agent-native-launch-owner";
 const pathBefore = /[\s="'`:,]/;
 const pathAfter = /[/\\\s="'`:,]/;
+
+const launchArtifactManifestKeys = new Set([
+  "schemaVersion",
+  "kind",
+  "generation",
+  "commit",
+  "path",
+  "files",
+  "symlinks",
+  "dirs",
+]);
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    Object.getPrototypeOf(value) === Object.prototype
+  );
+}
+
+function isValidTargetManifestPath(rel: unknown, allowTargetRoot: boolean) {
+  if (typeof rel !== "string" || !rel) return false;
+  if (allowTargetRoot && rel === "target") return true;
+  if (!rel.startsWith("target/")) return false;
+  if (rel.includes("\\") || rel.includes("\0") || rel.endsWith("/"))
+    return false;
+  const segments = rel.split("/");
+  for (const seg of segments) {
+    if (!seg || seg === "." || seg === ".." || isForbiddenArtifactName(seg))
+      return false;
+  }
+  return true;
+}
+
+function isStrictLaunchArtifactManifest(
+  parsed: unknown,
+  expected: { generation: string; commit: string; launchDir: string },
+): parsed is LaunchArtifactManifest {
+  if (!isPlainObject(parsed)) return false;
+  const keys = Object.keys(parsed);
+  if (
+    keys.length !== launchArtifactManifestKeys.size ||
+    !keys.every((k) => launchArtifactManifestKeys.has(k))
+  )
+    return false;
+  if (
+    parsed.schemaVersion !== 1 ||
+    parsed.kind !== "launch-artifacts" ||
+    typeof parsed.generation !== "string" ||
+    !uuidRe.test(parsed.generation) ||
+    parsed.generation !== expected.generation ||
+    parsed.commit !== expected.commit ||
+    parsed.path !== expected.launchDir
+  )
+    return false;
+  if (
+    !isPlainObject(parsed.files) ||
+    !isPlainObject(parsed.symlinks) ||
+    !Array.isArray(parsed.dirs)
+  )
+    return false;
+  for (const [rel, tuple] of Object.entries(parsed.files)) {
+    if (!isValidTargetManifestPath(rel, false)) return false;
+    if (!Array.isArray(tuple) || tuple.length !== 5) return false;
+    const [dev, ino, size, mtimeNs, sha256] = tuple as unknown[];
+    if (
+      typeof dev !== "string" ||
+      !decimalIntRe.test(dev) ||
+      typeof ino !== "string" ||
+      !decimalIntRe.test(ino) ||
+      typeof size !== "string" ||
+      !decimalIntRe.test(size) ||
+      typeof mtimeNs !== "string" ||
+      !decimalIntRe.test(mtimeNs) ||
+      typeof sha256 !== "string" ||
+      !sha256HexRe.test(sha256)
+    )
+      return false;
+  }
+  for (const [rel, tuple] of Object.entries(parsed.symlinks)) {
+    if (!isValidTargetManifestPath(rel, false)) return false;
+    if (!Array.isArray(tuple) || tuple.length !== 3) return false;
+    const [dev, ino, rawTarget] = tuple as unknown[];
+    if (
+      typeof dev !== "string" ||
+      !decimalIntRe.test(dev) ||
+      typeof ino !== "string" ||
+      !decimalIntRe.test(ino) ||
+      typeof rawTarget !== "string" ||
+      !rawTarget ||
+      isAbsolute(rawTarget)
+    )
+      return false;
+  }
+  const seenDirs = new Set<string>();
+  for (const dirRel of parsed.dirs as unknown[]) {
+    if (
+      typeof dirRel !== "string" ||
+      !isValidTargetManifestPath(dirRel, true) ||
+      seenDirs.has(dirRel)
+    )
+      return false;
+    seenDirs.add(dirRel);
+  }
+  return true;
+}
 
 const launchOwnerReceiptKeys = new Set([
   "schemaVersion",
@@ -683,6 +842,7 @@ function isStrictLaunchOwnerReceipt(
   expectedPath: string,
   common: string,
 ): receipt is LaunchOwnerReceipt {
+  if (!isPlainObject(receipt)) return false;
   const keys = Object.keys(receipt);
   if (
     keys.length !== launchOwnerReceiptKeys.size ||
@@ -731,7 +891,7 @@ const cargoHashedPkgRe = /^[a-zA-Z0-9_-]+-[0-9a-f]{16}$/;
 const cargoFingerprintTargetFileRe =
   /^(?:dep-)?(?:lib|bin|test|example|bench)-([a-zA-Z0-9_-]+)(?:\.json)?$/;
 const cargoFingerprintBuildScriptFileRe =
-  /^(?:dep-)?(?:build-script-build|run-build-script|output|root)-(?:build-script-build|build_script_build|[a-zA-Z0-9_-]+)(?:\.json)?$/;
+  /^(?:(?:dep-)?build-script-build-script-build(?:\.json)?|run-build-script-build-script-build(?:\.json)?|(?:output|root)-build-script-build)$/;
 const cargoDepArtifactExtRe =
   /^(?:\.(?:rlib|rmeta|d|o|a|dylib|so|dll|lib|pdb|exp|exe|rcgu\.o)|\.[a-z0-9]+\.rcgu\.o)?$/;
 const cargoBuildScriptMetaFiles = new Set([
@@ -935,7 +1095,8 @@ function ensurePrivateOwnedSubdir(baseDir: string, ...segments: string[]) {
     if (!next.startsWith(current + sep)) return undefined;
     const state = probePath(next);
     if (state === "error") return undefined;
-    if (state === "missing") {
+    const createdDir = state === "missing";
+    if (createdDir) {
       try {
         mkdirSync(next, { mode: 0o700 });
       } catch {
@@ -959,7 +1120,12 @@ function ensurePrivateOwnedSubdir(baseDir: string, ...segments: string[]) {
         (uid !== undefined && fdStat.uid !== uid)
       )
         return undefined;
-      fchmodSync(fd, 0o700);
+      if (createdDir) {
+        fchmodSync(fd, 0o700);
+      } else if ((fdStat.mode & 0o002) !== 0) {
+        // Never mutate permissions on preexisting directories; fail closed if world-writable.
+        return undefined;
+      }
     } catch {
       // coercion-ok: fail closed if no-follow descriptor validation or fchmod fails
       return undefined;
@@ -1278,6 +1444,7 @@ export function prepareLaunchWorktree(appRoot: string, commit: string) {
           activeIdentity,
           markerName,
           createdMarkerIdentity,
+          1n,
         );
       },
     };
@@ -1961,6 +2128,7 @@ function unlinkVerifiedOwnedFile(
   parentIdentity: DirectoryIdentity,
   fileName: string,
   expectedFileIdentity: { dev: bigint; ino: bigint },
+  expectedNlink: bigint,
 ) {
   if (
     !inspectNoFollowDirectoryHandle(
@@ -1979,7 +2147,8 @@ function unlinkVerifiedOwnedFile(
       liveStat.isSymbolicLink() ||
       !liveStat.isFile() ||
       liveStat.dev !== expectedFileIdentity.dev ||
-      liveStat.ino !== expectedFileIdentity.ino
+      liveStat.ino !== expectedFileIdentity.ino ||
+      liveStat.nlink !== expectedNlink
     )
       return;
     unlinkSync(filePath);
@@ -2015,6 +2184,7 @@ export function publishExclusiveFile(
     return false;
   let tmpFd: number | undefined;
   let tmpIdentity: { dev: bigint; ino: bigint } | undefined;
+  let published = false;
   try {
     tmpFd = openSync(
       tmpPath,
@@ -2043,11 +2213,13 @@ export function publishExclusiveFile(
     if (
       preLinkStat.isSymbolicLink() ||
       !preLinkStat.isFile() ||
+      preLinkStat.nlink !== 1n ||
       preLinkStat.dev !== tmpIdentity.dev ||
       preLinkStat.ino !== tmpIdentity.ino
     )
       return false;
     linkSync(tmpPath, finalPath);
+    published = true;
     return true;
   } catch {
     // coercion-ok: refuse to overwrite an existing file or publish through a replaced directory
@@ -2068,6 +2240,7 @@ export function publishExclusiveFile(
         parentIdentity,
         tmpName,
         tmpIdentity,
+        published ? 2n : 1n,
       );
     }
   }
@@ -2160,6 +2333,7 @@ function replaceVerifiedSingleLinkFile(
         parentIdentity,
         tmpName,
         tmpIdentity,
+        1n,
       );
     }
   }
@@ -2387,6 +2561,7 @@ function isVerifiedCargoArtifactFile(
   reportedRelFiles: Set<string>,
   reportedProfileRoots: Set<string>,
   reportedProfileCrateKeys: Set<string>,
+  allowedFingerprintTargetsByPkg: Map<string, Set<string>>,
   reportedDepStemsByProfile: Map<string, Set<string>>,
   reportedBuildCratesByProfile: Set<string>,
   reportedBuildPkgDirs: Set<string>,
@@ -2485,15 +2660,13 @@ function isVerifiedCargoArtifactFile(
     if (!pkg || !file || !cargoHashedPkgRe.test(pkg)) return false;
     const normalizedPkg = normalizeCargoCrateName(pkg.slice(0, -17));
     const crateKey = profileRoot + "\0" + normalizedPkg;
-    if (!reportedProfileCrateKeys.has(crateKey)) return false;
+    const allowedTargets = allowedFingerprintTargetsByPkg.get(crateKey);
+    if (!allowedTargets) return false;
     if (file === "invoked.timestamp") return true;
     const targetMatch = cargoFingerprintTargetFileRe.exec(file);
     if (targetMatch?.[1]) {
       const targetNorm = normalizeCargoCrateName(targetMatch[1]);
-      return (
-        targetNorm === normalizedPkg ||
-        reportedProfileCrateKeys.has(profileRoot + "\0" + targetNorm)
-      );
+      return allowedTargets.has(targetNorm);
     }
     if (cargoFingerprintBuildScriptFileRe.test(file)) {
       return reportedBuildCratesByProfile.has(crateKey);
@@ -2643,6 +2816,7 @@ function recordLauncherArtifacts(
     const reportedRelFiles = new Set<string>();
     const reportedProfileRoots = new Set<string>();
     const reportedProfileCrateKeys = new Set<string>();
+    const allowedFingerprintTargetsByPkg = new Map<string, Set<string>>();
     const reportedDepStemsByProfile = new Map<string, Set<string>>();
     const reportedBuildCratesByProfile = new Set<string>();
     const reportedBuildPkgDirs = new Set<string>();
@@ -2655,7 +2829,38 @@ function recordLauncherArtifacts(
       }
       set.add(stem);
     };
+    const addAllowedFingerprintTarget = (
+      profileRoot: string,
+      pkgNorm: string,
+      targetNorm: string,
+    ) => {
+      const crateKey = profileRoot + "\0" + pkgNorm;
+      reportedProfileCrateKeys.add(crateKey);
+      let set = allowedFingerprintTargetsByPkg.get(crateKey);
+      if (!set) {
+        set = new Set<string>();
+        allowedFingerprintTargetsByPkg.set(crateKey, set);
+      }
+      set.add(targetNorm);
+    };
     if (provenance.kind === "cargo") {
+      if (provenance.reportedTargets) {
+        for (const entry of provenance.reportedTargets) {
+          const pkgNorm = normalizeCargoCrateName(entry.packageName);
+          const tgtNorm = normalizeCargoCrateName(entry.targetName);
+          for (const file of entry.files) {
+            const rel = toTargetRelativePath(cwd, file);
+            if (!rel) continue;
+            const profileRoot = extractCargoProfileRoot(rel);
+            if (!profileRoot) continue;
+            reportedProfileRoots.add(profileRoot);
+            addAllowedFingerprintTarget(profileRoot, pkgNorm, tgtNorm);
+            if (entry.kinds.includes("custom-build")) {
+              reportedBuildCratesByProfile.add(profileRoot + "\0" + pkgNorm);
+            }
+          }
+        }
+      }
       for (const file of provenance.reportedFiles) {
         const rel = toTargetRelativePath(cwd, file);
         if (rel) {
@@ -2672,20 +2877,18 @@ function recordLauncherArtifacts(
                 ? stemMatch[1].slice(3)
                 : stemMatch[1];
               addProfileDepStem(profileRoot, unprefixed);
-              reportedProfileCrateKeys.add(
-                profileRoot +
-                  "\0" +
-                  normalizeCargoCrateName(unprefixed.slice(0, -17)),
+              const crateNorm = normalizeCargoCrateName(
+                unprefixed.slice(0, -17),
               );
+              addAllowedFingerprintTarget(profileRoot, crateNorm, crateNorm);
             } else {
               const plainBase = baseName.replace(
                 /\.(?:exe|dll|dylib|so|rlib|rmeta|a)$/,
                 "",
               );
               if (plainBase && cargoProfileNameRe.test(plainBase)) {
-                reportedProfileCrateKeys.add(
-                  profileRoot + "\0" + normalizeCargoCrateName(plainBase),
-                );
+                const crateNorm = normalizeCargoCrateName(plainBase);
+                addAllowedFingerprintTarget(profileRoot, crateNorm, crateNorm);
               }
             }
           }
@@ -2695,14 +2898,15 @@ function recordLauncherArtifacts(
             );
           if (buildDirMatch?.[1] && buildDirMatch[2] && buildDirMatch[3]) {
             const buildProfileRoot = buildDirMatch[2];
-            const crateKey =
-              buildProfileRoot +
-              "\0" +
-              normalizeCargoCrateName(buildDirMatch[3]);
+            const pkgNorm = normalizeCargoCrateName(buildDirMatch[3]);
+            const crateKey = buildProfileRoot + "\0" + pkgNorm;
             reportedProfileRoots.add(buildProfileRoot);
             reportedBuildPkgDirs.add(buildDirMatch[1]);
             reportedProfileCrateKeys.add(crateKey);
             reportedBuildCratesByProfile.add(crateKey);
+            if (!allowedFingerprintTargetsByPkg.has(crateKey)) {
+              allowedFingerprintTargetsByPkg.set(crateKey, new Set());
+            }
           }
         }
       }
@@ -2714,13 +2918,16 @@ function recordLauncherArtifacts(
           );
         if (rel && outMatch?.[1] && outMatch[2] && outMatch[3]) {
           const buildProfileRoot = outMatch[2];
-          const crateKey =
-            buildProfileRoot + "\0" + normalizeCargoCrateName(outMatch[3]);
+          const pkgNorm = normalizeCargoCrateName(outMatch[3]);
+          const crateKey = buildProfileRoot + "\0" + pkgNorm;
           reportedOutDirs.push(rel);
           reportedProfileRoots.add(buildProfileRoot);
           reportedBuildPkgDirs.add(outMatch[1]);
           reportedProfileCrateKeys.add(crateKey);
           reportedBuildCratesByProfile.add(crateKey);
+          if (!allowedFingerprintTargetsByPkg.has(crateKey)) {
+            allowedFingerprintTargetsByPkg.set(crateKey, new Set());
+          }
         }
       }
     }
@@ -2764,6 +2971,7 @@ function recordLauncherArtifacts(
               reportedRelFiles,
               reportedProfileRoots,
               reportedProfileCrateKeys,
+              allowedFingerprintTargetsByPkg,
               reportedDepStemsByProfile,
               reportedBuildCratesByProfile,
               reportedBuildPkgDirs,
@@ -2833,7 +3041,14 @@ function readArtifactManifest(
   ownersRoot: string,
   expected: { generation: string; launchDir: string },
   commit: string,
-): { manifest: LaunchArtifactManifest; dirSet: Set<string> } | undefined {
+):
+  | {
+      manifest: LaunchArtifactManifest;
+      dirSet: Set<string>;
+      dev: bigint;
+      ino: bigint;
+    }
+  | undefined {
   const file = ownedRegularFile(
     ownersRoot,
     commit + "-" + expected.generation + ".artifacts.json",
@@ -2853,25 +3068,20 @@ function readArtifactManifest(
       fdStat.ino !== pathStat.ino
     )
       return undefined;
-    const parsed = JSON.parse(
-      readFileSync(fd, "utf8"),
-    ) as Partial<LaunchArtifactManifest>;
+    const parsed = JSON.parse(readFileSync(fd, "utf8")) as unknown;
     if (
-      parsed.schemaVersion !== 1 ||
-      parsed.kind !== "launch-artifacts" ||
-      parsed.generation !== expected.generation ||
-      parsed.commit !== commit ||
-      parsed.path !== expected.launchDir ||
-      !parsed.files ||
-      typeof parsed.files !== "object" ||
-      !parsed.symlinks ||
-      typeof parsed.symlinks !== "object" ||
-      !Array.isArray(parsed.dirs)
+      !isStrictLaunchArtifactManifest(parsed, {
+        generation: expected.generation,
+        commit,
+        launchDir: expected.launchDir,
+      })
     )
       return undefined;
     return {
-      manifest: parsed as LaunchArtifactManifest,
+      manifest: parsed,
       dirSet: new Set(parsed.dirs),
+      dev: fdStat.dev,
+      ino: fdStat.ino,
     };
   } catch {
     // coercion-ok: fail closed when artifact manifest cannot be opened or verified
@@ -2926,7 +3136,12 @@ function inspectWorktreeCleanlinessAndBuildPlan(
     );
     if (manifestProbe === "error") return undefined;
     let loadedManifest:
-      | { manifest: LaunchArtifactManifest; dirSet: Set<string> }
+      | {
+          manifest: LaunchArtifactManifest;
+          dirSet: Set<string>;
+          dev: bigint;
+          ino: bigint;
+        }
       | undefined;
     if (manifestProbe === "present") {
       loadedManifest = readArtifactManifest(ownersRoot, info, commit);
@@ -3235,7 +3450,18 @@ function inspectWorktreeCleanlinessAndBuildPlan(
     planDirs.sort(
       (a, b) => b.dirPath.split(sep).length - a.dirPath.split(sep).length,
     );
-    return { files: planFiles, dirs: planDirs };
+    return {
+      files: planFiles,
+      dirs: planDirs,
+      ...(loadedManifest
+        ? {
+            manifestIdentity: {
+              dev: loadedManifest.dev,
+              ino: loadedManifest.ino,
+            },
+          }
+        : {}),
+    };
   } catch {
     // coercion-ok: fail closed and preserve worktree if working-tree cleanliness cannot be verified
     return undefined;
@@ -4056,6 +4282,7 @@ export function retireOwnedJsonFile(
   options?: {
     stagedName?: string;
     afterStage?: (stagedPath: string) => void;
+    expectedFileIdentity?: { dev: bigint; ino: bigint };
   },
 ) {
   if (
@@ -4073,6 +4300,12 @@ export function retireOwnedJsonFile(
   try {
     const st = lstatSync(srcFile, { bigint: true });
     if (st.isSymbolicLink() || !st.isFile() || st.nlink !== 1n) return false;
+    if (
+      options?.expectedFileIdentity &&
+      (st.dev !== options.expectedFileIdentity.dev ||
+        st.ino !== options.expectedFileIdentity.ino)
+    )
+      return false;
     srcStat = { dev: st.dev, ino: st.ino };
   } catch {
     // coercion-ok: leave metadata file untouched if stat fails
@@ -4090,29 +4323,32 @@ export function retireOwnedJsonFile(
     return false;
   }
   let fd: number | undefined;
+  let retired = false;
   try {
     options?.afterStage?.(staged);
     fd = openSync(staged, constants.O_RDONLY | constants.O_NOFOLLOW);
     const fdStat = fstatSync(fd, { bigint: true });
     if (
       !fdStat.isFile() ||
+      fdStat.nlink !== 2n ||
       fdStat.dev !== srcStat.dev ||
       fdStat.ino !== srcStat.ino
     )
       return false;
     const parsed = JSON.parse(readFileSync(fd, "utf8")) as unknown;
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
-      return false;
-    if (!matches(parsed as Record<string, unknown>)) return false;
+    if (!isPlainObject(parsed)) return false;
+    if (!matches(parsed)) return false;
     const liveStat = lstatSync(srcFile, { bigint: true });
     if (
       liveStat.isSymbolicLink() ||
       !liveStat.isFile() ||
+      liveStat.nlink !== 2n ||
       liveStat.dev !== srcStat.dev ||
       liveStat.ino !== srcStat.ino
     )
       return false;
     unlinkSync(srcFile);
+    retired = true;
     return true;
   } catch {
     // coercion-ok: preserve metadata file on any verification or unlink error
@@ -4132,6 +4368,7 @@ export function retireOwnedJsonFile(
       slotIdentity,
       stagedName,
       srcStat,
+      retired ? 1n : 2n,
     );
   }
 }
@@ -4147,6 +4384,7 @@ function retireOwnedArtifactManifest(
     generation: string;
     commit: string;
     path: string;
+    fileIdentity: { dev: bigint; ino: bigint };
   },
 ) {
   retireOwnedJsonFile(
@@ -4158,15 +4396,17 @@ function retireOwnedArtifactManifest(
     slotIdentity,
     "artifacts",
     (parsed) =>
-      parsed.schemaVersion === 1 &&
-      parsed.kind === "launch-artifacts" &&
-      parsed.generation === expected.generation &&
-      parsed.commit === expected.commit &&
-      parsed.path === expected.path,
+      isStrictLaunchArtifactManifest(parsed, {
+        generation: expected.generation,
+        commit: expected.commit,
+        launchDir: expected.path,
+      }),
+    { expectedFileIdentity: expected.fileIdentity },
   );
 }
 
 function retireOwnedReceipt(
+  common: string,
   ownersRoot: string,
   receiptName: string,
   quarantineRoot: string,
@@ -4182,6 +4422,10 @@ function retireOwnedReceipt(
     dirIno: string;
     adminDirDev: string;
     adminDirIno: string;
+    adminCommondir: string;
+    adminOrigHead: string | null;
+    adminLogsHeadSha256: string | null;
+    fileIdentity: { dev: bigint; ino: bigint };
   },
 ) {
   retireOwnedJsonFile(
@@ -4193,16 +4437,22 @@ function retireOwnedReceipt(
     slotIdentity,
     "receipt",
     (parsed) =>
-      parsed.schemaVersion === 1 &&
-      parsed.kind === "launch-worktree" &&
+      isStrictLaunchOwnerReceipt(
+        parsed as Partial<LaunchOwnerReceipt>,
+        expected.commit,
+        expected.path,
+        common,
+      ) &&
       parsed.generation === expected.generation &&
-      parsed.commit === expected.commit &&
-      parsed.path === expected.path &&
       parsed.gitDir === expected.gitDir &&
       parsed.dirDev === expected.dirDev &&
       parsed.dirIno === expected.dirIno &&
       parsed.adminDirDev === expected.adminDirDev &&
-      parsed.adminDirIno === expected.adminDirIno,
+      parsed.adminDirIno === expected.adminDirIno &&
+      parsed.adminCommondir === expected.adminCommondir &&
+      parsed.adminOrigHead === expected.adminOrigHead &&
+      parsed.adminLogsHeadSha256 === expected.adminLogsHeadSha256,
+    { expectedFileIdentity: expected.fileIdentity },
   );
 }
 
@@ -4668,6 +4918,7 @@ export function pruneUnusedLaunchCopies(
               deleted = true;
               pruned.push(commit);
               retireOwnedReceipt(
+                common,
                 ownersRoot,
                 info.receiptName,
                 quarantineRoot,
@@ -4683,21 +4934,28 @@ export function pruneUnusedLaunchCopies(
                   dirIno: info.dirIno,
                   adminDirDev: info.adminDirDev,
                   adminDirIno: info.adminDirIno,
+                  adminCommondir: info.adminCommondir,
+                  adminOrigHead: info.adminOrigHead,
+                  adminLogsHeadSha256: info.adminLogsHeadSha256,
+                  fileIdentity: { dev: info.receiptDev, ino: info.receiptIno },
                 },
               );
-              retireOwnedArtifactManifest(
-                ownersRoot,
-                commit + "-" + info.generation + ".artifacts.json",
-                quarantineRoot,
-                slotName,
-                slot,
-                slotIdentity,
-                {
-                  generation: info.generation,
-                  commit,
-                  path: info.launchDir,
-                },
-              );
+              if (worktreePlan.manifestIdentity) {
+                retireOwnedArtifactManifest(
+                  ownersRoot,
+                  commit + "-" + info.generation + ".artifacts.json",
+                  quarantineRoot,
+                  slotName,
+                  slot,
+                  slotIdentity,
+                  {
+                    generation: info.generation,
+                    commit,
+                    path: info.launchDir,
+                    fileIdentity: worktreePlan.manifestIdentity,
+                  },
+                );
+              }
               pinnedQuarantine?.close();
               pinnedQuarantine = undefined;
               removeVerifiedEmptyDir(

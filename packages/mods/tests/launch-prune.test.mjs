@@ -2283,3 +2283,201 @@ test("pruneUnusedLaunchCopies protects external worktree hard links, partial rec
   assert.equal(existsSync(substitutedSlot), true);
   assert.equal(existsSync(join(substitutedSlot, added.commit)), true);
 });
+
+test("pruneUnusedLaunchCopies rejects cross-crate fingerprints, corrupt-schema manifests, hard-linked active markers, malformed stale receipts, and preserves existing quarantine permissions", (t) => {
+  const { root, repo, makeMod, call, createLauncherCopy } = setupFixture(t);
+  const modDir = makeMod("first");
+  const added = call(["add", modDir, "--repo", repo]);
+  const removed = call(["remove", "first", "--repo", repo]);
+  const { common } = rootOf(repo);
+  const ownersDir = join(common, "agent-native", "launch-owners");
+  const activeDir = join(common, "agent-native", "launch-active");
+  const receiptPath = join(ownersDir, added.commit + ".json");
+  const binRel =
+    process.platform === "win32"
+      ? "target/release/app-bin.exe"
+      : "target/release/app-bin";
+
+  // 1a. Multi-crate initial build: reporting BOTH app-bin and libnotes-0123456789abcdef.rlib
+  //     must still reject target/release/.fingerprint/app-bin-0123456789abcdef/lib-notes.json.
+  const preparedMulti = prepareLaunchWorktree(repo, added.commit);
+  const multiAppBin = join(preparedMulti.cwd, binRel);
+  const multiLibNotes = join(
+    preparedMulti.cwd,
+    "target/release/deps/libnotes-0123456789abcdef.rlib",
+  );
+  const crossCrateFp = join(
+    preparedMulti.cwd,
+    "target/release/.fingerprint/app-bin-0123456789abcdef/lib-notes.json",
+  );
+  mkdirSync(join(multiAppBin, ".."), { recursive: true });
+  mkdirSync(join(multiLibNotes, ".."), { recursive: true });
+  mkdirSync(join(crossCrateFp, ".."), { recursive: true });
+  writeFileSync(multiAppBin, "bin\n");
+  writeFileSync(multiLibNotes, "rlib\n");
+  writeFileSync(crossCrateFp, "user cross-crate note\n");
+  preparedMulti.recordArtifacts({
+    kind: "cargo",
+    reportedFiles: [multiAppBin, multiLibNotes],
+    buildScriptOutDirs: [],
+  });
+  preparedMulti.release();
+  const multiReceipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+  assert.equal(
+    existsSync(
+      join(
+        ownersDir,
+        added.commit + "-" + multiReceipt.generation + ".artifacts.json",
+      ),
+    ),
+    false,
+  );
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(crossCrateFp), true);
+  git(repo, "worktree", "remove", "--force", preparedMulti.cwd);
+
+  // 1b. Build-script crate reporting out_dir must still reject arbitrary fingerprint suffix output-notes.json.
+  const preparedBuildFp = prepareLaunchWorktree(repo, added.commit);
+  const buildAppBin = join(preparedBuildFp.cwd, binRel);
+  const buildOutDir = join(
+    preparedBuildFp.cwd,
+    "target/release/build/app-bin-0123456789abcdef/out",
+  );
+  const bogusBuildFp = join(
+    preparedBuildFp.cwd,
+    "target/release/.fingerprint/app-bin-0123456789abcdef/output-notes.json",
+  );
+  mkdirSync(join(buildAppBin, ".."), { recursive: true });
+  mkdirSync(buildOutDir, { recursive: true });
+  mkdirSync(join(bogusBuildFp, ".."), { recursive: true });
+  writeFileSync(buildAppBin, "bin\n");
+  writeFileSync(bogusBuildFp, "user build-script note\n");
+  preparedBuildFp.recordArtifacts({
+    kind: "cargo",
+    reportedFiles: [buildAppBin],
+    buildScriptOutDirs: [buildOutDir],
+  });
+  preparedBuildFp.release();
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(bogusBuildFp), true);
+  git(repo, "worktree", "remove", "--force", preparedBuildFp.cwd);
+
+  // 2. Tracked-only copy with valid JSON manifest containing corrupt schema (arrays for files/symlinks,
+  //    non-string dirs, extra userNotes key) must fail closed and preserve both worktree and manifest.
+  const preparedBadSchema = prepareLaunchWorktree(repo, added.commit);
+  preparedBadSchema.recordArtifacts({ kind: "none" });
+  preparedBadSchema.release();
+  const badSchemaReceipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+  const badSchemaManifestPath = join(
+    ownersDir,
+    added.commit + "-" + badSchemaReceipt.generation + ".artifacts.json",
+  );
+  const corruptValidJson =
+    JSON.stringify({
+      schemaVersion: 1,
+      kind: "launch-artifacts",
+      generation: badSchemaReceipt.generation,
+      commit: added.commit,
+      path: preparedBadSchema.cwd,
+      files: [],
+      symlinks: [],
+      dirs: [42],
+      userNotes: "keep this",
+    }) + "\n";
+  writeFileSync(badSchemaManifestPath, corruptValidJson);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(preparedBadSchema.cwd), true);
+  assert.equal(readFileSync(badSchemaManifestPath, "utf8"), corruptValidJson);
+  git(repo, "worktree", "remove", "--force", preparedBadSchema.cwd);
+  rmSync(badSchemaManifestPath);
+
+  // 3. External hard link to an active-launch marker must prevent release() from unlinking it,
+  //    leaving the external alias's link count at 2.
+  const beforeActive = new Set(
+    existsSync(activeDir) ? readdirSync(activeDir) : [],
+  );
+  const preparedLinkedActive = prepareLaunchWorktree(repo, added.commit);
+  const createdActive = readdirSync(activeDir).filter(
+    (name) => !beforeActive.has(name),
+  );
+  assert.equal(createdActive.length, 1);
+  const activeMarkerPath = join(activeDir, createdActive[0]);
+  const activeAlias = join(root, "external-active-alias.json");
+  linkSync(activeMarkerPath, activeAlias);
+  preparedLinkedActive.release();
+  assert.equal(existsSync(activeMarkerPath), true);
+  assert.equal(lstatSync(activeAlias, { bigint: true }).nlink, 2n);
+  rmSync(activeAlias);
+  rmSync(activeMarkerPath);
+  git(repo, "worktree", "remove", "--force", preparedLinkedActive.cwd);
+
+  // 4. Separate byte-preservation tests for stale receipts with:
+  //    (a) invalid UUIDv4 generation (36 hyphens),
+  //    (b) an extra user key on an otherwise complete receipt, and
+  //    (c) exactly one missing required key.
+  const completeBaseline = JSON.parse(readFileSync(receiptPath, "utf8"));
+  const missingOneKey = { ...completeBaseline };
+  delete missingOneKey.adminDirIno;
+  for (const variant of [
+    { ...completeBaseline, generation: "-".repeat(36) },
+    { ...completeBaseline, userNotes: "keep-extra-key" },
+    missingOneKey,
+  ]) {
+    const raw = JSON.stringify(variant, null, 2) + "\n";
+    writeFileSync(receiptPath, raw);
+    const prep = prepareLaunchWorktree(repo, added.commit);
+    prep.release();
+    assert.equal(readFileSync(receiptPath, "utf8"), raw);
+    git(repo, "worktree", "remove", "--force", prep.cwd);
+  }
+  rmSync(receiptPath);
+
+  // 5. Existing launch-quarantine directory permissions must never be mutated:
+  //    0o750 survives unchanged while pruning succeeds; world-writable 0o777 fails closed unchanged.
+  if (process.platform !== "win32") {
+    const quarantineRoot = join(common, "agent-native", "launch-quarantine");
+    const copyMode750 = createLauncherCopy(added.commit);
+    mkdirSync(quarantineRoot, { recursive: true });
+    chmodSync(quarantineRoot, 0o750);
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [added.commit],
+    );
+    assert.equal(existsSync(copyMode750), false);
+    assert.equal(lstatSync(quarantineRoot).mode & 0o777, 0o750);
+
+    const copyMode777 = createLauncherCopy(added.commit);
+    chmodSync(quarantineRoot, 0o777);
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [],
+    );
+    assert.equal(existsSync(copyMode777), true);
+    assert.equal(lstatSync(quarantineRoot).mode & 0o777, 0o777);
+    chmodSync(quarantineRoot, 0o700);
+  }
+});
