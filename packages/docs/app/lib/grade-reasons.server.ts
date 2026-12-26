@@ -330,7 +330,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We haven’t tested how well past chats, instructions and settings move between these apps.",
+          "We built 10 published recipe chats in Open WebUI’s import format and checked them against its code, but we didn’t finish a live import in this round.",
         status: "Not tested",
       },
       Performance: {
@@ -349,7 +349,7 @@ export const gradeReasons: Partial<
     Jan: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well past chats, instructions and settings move between these apps.",
+          "Jan’s makers offer no way to import past chats, so we couldn’t test moving recipe chats into Jan.",
         status: "Not tested",
       },
       Performance: {
@@ -1253,7 +1253,7 @@ export const gradeReasons: Partial<
     OpenClaw: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
+          "OpenClaw imports past sessions only from another OpenClaw setup through its running gateway, so we couldn’t test moving recipe chats into it in this round.",
         status: "Not tested",
       },
       Performance: {
@@ -1265,7 +1265,7 @@ export const gradeReasons: Partial<
     "Hermes Agent": {
       Compatibility: {
         sentence:
-          "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
+          "Hermes Agent imports past sessions only from Claude Code or Codex, so we couldn’t test moving recipe chats into it.",
         status: "Not tested",
       },
       Performance: {
@@ -3163,7 +3163,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We haven’t tested how well past chats, instructions and settings move between these apps.",
+          "We built 10 published recipe chats in Open WebUI’s import format and checked them against its code, but we didn’t finish a live import in this round.",
         status: "Not tested",
       },
       Performance: {
@@ -3194,7 +3194,7 @@ export const gradeReasons: Partial<
     OpenClaw: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
+          "OpenClaw imports past sessions only from another OpenClaw setup through its running gateway, so we couldn’t test moving recipe chats into it in this round.",
         status: "Not tested",
       },
       Performance: {
