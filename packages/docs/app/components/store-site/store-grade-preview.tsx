@@ -162,6 +162,8 @@ export function GradeLink({
         height < room[side] || room[side] >= room[other] ? side : other;
       const frame = popover.offsetHeight - card.offsetHeight;
       card.style.maxHeight = room[at] - frame + "px";
+      // Tab reaches a panel that scrolls. Not every browser does that by itself.
+      card.tabIndex = card.scrollHeight > card.clientHeight ? 0 : -1;
       popover.style.top =
         (at === "top" ? from.top - Math.min(height, room.top) : from.bottom) +
         "px";

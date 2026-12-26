@@ -431,30 +431,58 @@ it("holds a long grade panel to the side with more room", () => {
   expect(place(600, 500)).toEqual(["72px", "428px"]);
 });
 
-it("keeps a grade panel open when the focus comes straight back", () => {
+it("lets Tab into a grade panel that scrolls, and closes it after that", () => {
   vi.useFakeTimers();
-  onTestFinished(() => void vi.useRealTimers());
+  onTestFinished(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
   Object.assign(HTMLElement.prototype, {
     showPopover: vi.fn(),
     hidePopover: vi.fn(),
   });
+  const content = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get");
   render(
-    <GradeLink name="App" label="Features" href="#matrix" go="See" panel="Why">
-      C
-    </GradeLink>,
+    <>
+      <GradeLink
+        name="App"
+        label="Features"
+        href="#matrix"
+        go="See"
+        panel="Why"
+      >
+        C
+      </GradeLink>
+      <button type="button">Next</button>
+    </>,
   );
   const link = screen.getByRole("link", { name: /Features/ });
-  const wait = () => act(() => void vi.advanceTimersByTime(500));
+  const next = screen.getByRole("button", { name: "Next" });
+  const card = document.querySelector("[popover]")?.firstElementChild;
+  assert(card instanceof HTMLElement);
+  const wait = () => act(() => void vi.advanceTimersByTime(120));
   const open = () => link.getAttribute("aria-expanded");
+  content.mockReturnValue(600);
   act(() => link.focus());
   expect(open()).toBe("true");
-  act(() => {
-    link.blur();
-    link.focus();
-  });
+  expect(card.tabIndex).toBe(0);
+  act(() => card.focus());
   wait();
   expect(open()).toBe("true");
-  act(() => link.blur());
+  act(() => next.focus());
+  wait();
+  expect(open()).toBe("false");
+  // A short panel stays out of the Tab order.
+  content.mockReturnValue(0);
+  act(() => link.focus());
+  expect(open()).toBe("true");
+  expect(card.tabIndex).toBe(-1);
+  // Going on and straight back keeps the panel open.
+  act(() => next.focus());
+  act(() => link.focus());
+  wait();
+  expect(open()).toBe("true");
+  act(() => next.focus());
   wait();
   expect(open()).toBe("false");
 });
