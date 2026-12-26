@@ -731,6 +731,31 @@ export const figcraftPrototype: StudyClip = {
   alt: "FigCraft prototype links joining the screens of an invented ferry app mock.",
 };
 
+export const figcraftAutoLayout: StudyClip = {
+  src: "/store-preview/guides/figma/figcraft-auto-layout-clip.mp4?v=7b84391cb4",
+  poster:
+    "/store-preview/guides/figma/figcraft-auto-layout-clip.webp?v=5a37384050",
+  width: 1280,
+  height: 800,
+  alt: "FigCraft auto layout spacing adjusted on an invented ferry card mock.",
+};
+
+export const mermaidPicture: StudyClip = {
+  src: "/store-preview/apps/mermaid-picture-clip.mp4?v=dec367b745",
+  poster: "/store-preview/apps/mermaid-picture-clip.webp?v=a5ec7eaafa",
+  width: 1280,
+  height: 800,
+  alt: "Mermaid picture export of an invented ferry route diagram.",
+};
+
+export const drawdbExport: StudyClip = {
+  src: "/store-preview/guides/drawdb/drawdb-export-clip.mp4?v=aa552217cf",
+  poster: "/store-preview/guides/drawdb/drawdb-export-clip.webp?v=9dbe6d7644",
+  width: 1280,
+  height: 800,
+  alt: "drawDB export dialog for an invented harbor schema.",
+};
+
 export const rustyfilesRename: StudyClip = {
   src: "/store-preview/apps/rustyfiles-clip.mp4?v=8f7b7c11f8",
   poster: "/store-preview/apps/rustyfiles-clip.webp?v=eb57e08d94",
