@@ -253,7 +253,7 @@ export const todoistAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Importer offered" },
             { status: "missing", text: "Can’t read CSV files" },
-            "Its guide says open tasks, labels and due dates come across. Sections, reminders and attached files stay behind.",
+            "Its guide says open tasks, labels and due dates come across. **Sections, reminders and attached files stay behind**.",
           ],
         },
         {
@@ -261,7 +261,7 @@ export const todoistAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Importer offered" },
             { status: "partial", text: "Columns decide the result" },
-            "On your own server the Todoist option starts switched off. With Vikunja’s own CSV column choices, tasks would arrive untitled and without dates.",
+            "On your own server the Todoist option starts switched off. With Vikunja’s own CSV column choices, **tasks would arrive untitled and without dates**.",
           ],
         },
       ],

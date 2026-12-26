@@ -275,7 +275,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Reads CLAUDE.md when no AGENTS.md" },
             { status: "partial", text: "Undo needs a Git project" },
-            "OpenCode uses AGENTS.md if a folder has both, and its Claude Agent mode skips Claude Code instructions. Undo skips ignored files and new files over 2 MB.",
+            "OpenCode uses AGENTS.md if a folder has both, and its Claude Agent mode skips Claude Code instructions. Undo skips ignored files and **new files over 2 MB**.",
           ],
         },
         {

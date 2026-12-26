@@ -246,7 +246,7 @@ export const typoraAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens the folder" },
             { status: "partial", text: "Extra cells at risk" },
-            "Choose File, then Open Folder. Typora’s themes won’t come along. On Linux, formatted view hid extra table cells and erased them on save; source view kept them intact.",
+            "Choose File, then Open Folder. Typora’s themes won’t come along. On Linux, formatted view hid extra table cells and **erased them on save; source view kept them intact**.",
           ],
         },
         {
@@ -254,7 +254,7 @@ export const typoraAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens the folder" },
             { status: "partial", text: "Some tables look like code" },
-            "On Linux, changing a heading left the rest of the file intact. Try a chapter with pictures and tables before you switch.",
+            "On Linux, changing a heading left the rest of the file intact. **Try a chapter with pictures and tables before you switch**.",
           ],
         },
       ],

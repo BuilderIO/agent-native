@@ -84,7 +84,7 @@ export const zettlr: AppGuide = {
           app: "HTML <img> picture sizing in a file",
           cells: [
             { status: "partial", text: "Shown as code on Linux" },
-            "Zettlr’s guide says such code doesn’t work in a Word document or a PDF. Rewrite it as an ordinary Markdown picture and keep all pictures where they are beside your text.",
+            "Zettlr’s guide says such code doesn’t work in a Word document or a PDF. **Rewrite it as an ordinary Markdown picture** and keep all pictures where they are beside your text.",
           ],
         },
         {

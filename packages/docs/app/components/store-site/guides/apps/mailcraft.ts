@@ -65,7 +65,7 @@ export const mailcraft: AppGuide = {
           app: ".eml or .mbox file (Agent-Native version)",
           cells: [
             { status: "partial", text: "Local files only" },
-            "The Agent-Native version can open .eml and .mbox mail files saved on this computer. It can’t connect to a live inbox, send or receive mail, or open .pst files; those need the desktop app.",
+            "The Agent-Native version can open .eml and .mbox mail files saved on this computer. It **can’t connect to a live inbox, send or receive mail**, or open .pst files; those need the desktop app.",
           ],
         },
         {

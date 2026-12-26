@@ -384,7 +384,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Imports the basics" },
             { status: "missing", text: "Do not come along" },
-            "Zed imports font, tab size and formatting choices at setup. Extensions and customized shortcuts do not come along.",
+            "Zed imports font, tab size and formatting choices at setup. **Extensions and customized shortcuts do not come along**.",
           ],
         },
         {

@@ -76,7 +76,7 @@ export const openclaw: AppGuide = {
           app: "Connected accounts & schedules",
           cells: [
             { status: "missing", text: "Must rebuild" },
-            "Reconnect accounts and set up schedules again; the Agent-Native version turns schedules and chat apps off.",
+            "**Reconnect accounts and set up schedules again**; the Agent-Native version turns schedules and chat apps off.",
           ],
         },
       ],
