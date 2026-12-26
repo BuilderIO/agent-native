@@ -856,6 +856,7 @@ drawdb-copy-join-result-800.webp
 
 pdfcraft-agent-mentions.mp4
 pdfcraft-agent-mentions-result.webp
+pdfcraft-agent-mentions-result-800.webp
   Recorded in PdfCraft (open source web build) with the Agent mentions mod, using a made-up contract clause on a blank page. We added the pointer.
 
 pdfcraft-compare-ocr.mp4
@@ -865,6 +866,7 @@ pdfcraft-compare-ocr-result-800.webp
 
 figcraft-classic-tools.mp4
 figcraft-classic-tools-result.webp
+figcraft-classic-tools-result-800.webp
   Recorded in FigCraft (open source web build) with the Classic UI mod, using a made-up rectangle and text. We added the pointer.
 
 figcraft-compare-gaps.mp4
