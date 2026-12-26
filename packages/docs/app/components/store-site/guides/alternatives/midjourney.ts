@@ -10,10 +10,10 @@ export const midjourneyAlternatives: AlternativesGuide = {
     { text: "Midjourney pictures: made with an older version." },
     { text: "ComfyUI picture: no AI model used." },
   ],
-  lead: "**Choose InvokeAI to make and retouch pictures from a prompt, or ComfyUI to reuse a sequence of edits.** Both let you work locally if you supply the model and enough computing power.",
+  lead: "**Choose InvokeAI to make and retouch pictures from a prompt**, or ComfyUI to reuse a sequence of edits. Both let you work locally if you supply the model and enough computing power.",
   original: {
     intro:
-      "Describe the scene in a sentence and let Midjourney fill in the details.",
+      "Describe the scene in a sentence and **let Midjourney fill in the details**.",
     unique:
       "Midjourney has a look of its own, and it can learn yours. **Rank pictures to build a style profile** you can use with new prompts.",
     good: "**You can start with a vague idea.** Describe a scene such as a blue enamel kettle in soft window light without setting up a model first.",
@@ -119,7 +119,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
   apps: {
     invokeai: {
       intro:
-        "InvokeAI gives you a prompt box for making pictures and a canvas for changing just the parts you choose. It’s free and open source.",
+        "InvokeAI gives you a prompt box for making pictures and **a canvas for changing just the parts you choose**. It’s free and open source.",
       unique:
         "Every picture keeps its own settings inside the file. **Recall all brings back its model, words and starting number**, ready to change one thing.",
       good: "**Start with a form.** Choose a model, describe the picture and set its size.",
@@ -201,7 +201,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
     },
     comfyui: {
       intro:
-        "A free, open-source app that lets you choose the model and connect the steps that turn your words into a picture.",
+        "A free, open-source app that lets you **choose the model and connect the steps** that turn your words into a picture.",
       unique:
         "A PNG from ComfyUI can remember how it was made. **Drag it back onto the canvas to reopen the recipe**, ready to change.",
       good: "**You can reuse the work.** Once you’ve settled on a size for your shop’s product photos, use the same steps for the next delivery. With a local model you can work offline, too.",
@@ -316,7 +316,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
     heading: "Can you bring your Midjourney pictures with you?",
     table: {
       takeaway:
-        "Bring the prompt and settings with the picture, and expect to rebuild the steps in the new tool.",
+        "**Bring the prompt and settings with the picture**, and expect to rebuild the steps in the new tool.",
       columns: [
         "Finished Midjourney picture",
         "Pictures you make in the new app",
@@ -349,7 +349,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       caption:
         "A finished Midjourney picture doesn’t contain a workflow to edit and send back.",
     },
-    body: "**Keep the prompt as well as the picture.** If you share an InvokeAI or ComfyUI file, the recipient may be able to see the settings stored inside it.",
+    body: "Keep the prompt as well as the picture. If you share an InvokeAI or ComfyUI file, the recipient may be able to see the settings stored inside it.",
     evidence: {
       label: "How ComfyUI saves a workflow",
       href: "https://docs.comfy.org/basic-concepts/workflow",

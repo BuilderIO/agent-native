@@ -4,12 +4,12 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
-  lead: "**Choose Ente Photos for encrypted family backups without managing a server, or Immich if you want to store originals on your own drives.** Both full apps offer familiar timelines, albums and face groups.",
+  lead: "**Choose Ente Photos for encrypted family backups** without managing a server, or Immich if you want to store originals on your own drives. Both full apps offer familiar timelines, albums and face groups.",
   overview:
     "Ente hosts up to 10 GB for free. Immich’s full version needs someone to run the server and keep a second copy of the library.",
   original: {
     intro:
-      "Google's photo library for your phone and the web, with search that can find a picture from a half-remembered detail.",
+      "Google's photo library for your phone and the web, with **search that can find a picture from a half-remembered detail**.",
     slides: [
       {
         src: "/store-preview/guides/google-photos/home-google-photos.webp",
@@ -115,7 +115,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
   apps: {
     ente: {
       intro:
-        "An encrypted photo library with phone backup, face groups and shared albums, hosted by Ente or run on your own server.",
+        "**An encrypted photo library with phone backup**, face groups and shared albums, hosted by Ente or run on your own server.",
       slides: [
         {
           src: "/store-preview/guides/google-photos/timeline-ente.webp",
@@ -199,7 +199,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     },
     immich: {
       intro:
-        "The full version from immich.app offers phone backup, face search and shared albums on your own server. The Agent-Native edition works on one Intel or AMD Linux computer with Docker and has no face groups, map or search by description.",
+        "The full version from immich.app offers **phone backup, face search and shared albums on your own server**. The Agent-Native edition works on one Intel or AMD Linux computer with Docker and has no face groups, map or search by description.",
       slides: [
         {
           src: "/store-preview/apps/immich.webp?v=fa76fa589052",
@@ -312,7 +312,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     heading: "Can you bring your Google Photos library with you?",
     table: {
       takeaway:
-        "Keep the Google copy until dates, captions and albums check out in the new library.",
+        "**Keep the Google copy until dates, captions and albums check out** in the new library.",
       columns: [
         "Google Takeout library",
         "Albums and details",
@@ -339,7 +339,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       caption:
         "Outcomes follow each maker's import guidance. We did not run a full Takeout import in either app for this guide.",
     },
-    body: "**Ente is the easier move, since its desktop app or website imports a Takeout download itself.** Immich needs a separate command-line tool, which suits people already comfortable running a server.",
+    body: "Ente is the easier move, since its desktop app or website imports a Takeout download itself. Immich needs a separate command-line tool, which suits people already comfortable running a server.",
     evidence: {
       label: "Immich on importing with immich-go",
       href: "https://docs.immich.app/features/command-line-interface",

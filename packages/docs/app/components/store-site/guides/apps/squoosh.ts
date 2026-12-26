@@ -133,7 +133,7 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "**TinyPNG is easier for a batch.** Its free website takes 20 pictures per session, while Squoosh’s web app takes one at a time.",
+            "**TinyPNG is easier for a batch.** Its free website takes 20 pictures per session, while Squoosh takes one at a time.",
           ],
         },
         {

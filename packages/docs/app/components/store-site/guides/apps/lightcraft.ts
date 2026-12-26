@@ -36,7 +36,7 @@ export const lightcraft: AppGuide = {
     bad: [
       "**Try exporting before moving a shoot.** Smaller batches worked, but a single high-resolution RAW photo could close the web app without warning.",
       "**Check RAW colors against Lightroom.** LightCraft’s makers say it estimates color for many cameras from an embedded JPEG, so matching the sliders may give you a different picture.",
-      "**Check what automatic masks select.** In the web app, Sky included part of a mountain and Subject picked a soft patch in the middle of the photo.",
+      "**Check what automatic masks select.** Sky included part of a mountain and Subject picked a soft patch in the middle of the photo.",
       "**Plan your own backup.** With no cloud library or shared web albums, you can’t start an edit on your phone and finish it on your laptop.",
     ],
   },
@@ -127,7 +127,7 @@ export const lightcraft: AppGuide = {
       "We checked catalog import and RAW exports in the 0.23.0 web edition. Of five attempts with the separate batch of 20 large photos, one ran in a visible window on an M4 Mac mini with macOS 27.2 and four ran hidden.",
     ],
     [
-      "In LightCraft 0.23.0 for Mac, our Canon RAW photos opened. We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We placed the gradient separately in each app, so the two pictures cover slightly different areas. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. In LightCraft’s web edition, we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58.",
+      "In LightCraft 0.23.0 for Mac, our Canon RAW photos opened. We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We placed the gradient separately in each app, so the two pictures cover slightly different areas. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. We tried Sky and Subject in LightCraft’s web edition. There we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58.",
     ],
     [
       "For the star rating, we exported a JPEG from LightCraft 0.22.0 for Mac with Metadata set to All. The five stars were in its EXIF and XMP. We couldn’t find the Pick flag in either, and we haven’t opened that JPEG in Lightroom. ",
@@ -148,7 +148,22 @@ export const lightcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, especially for comparing focus.** In LightCraft for Mac, two photos zoom together just as they do in Lightroom, making a soft shot easier to spot.\n\nLightCraft’s makers say it groups similar shots and spots blur, but it can’t detect closed eyes. Check every face in group portraits.\n\n**Use stars if you want the rating to travel with a JPEG.** Our stars survived export, but the Pick flag didn’t.\n\nFlagging one photo can leave both selected, so select just your favorite before exporting. The optional Blink Compare mod in Agent-Native switches between two shots at the same zoom.",
+            "**Yes, especially for comparing focus.** In LightCraft for Mac, two photos zoom together just as they do in Lightroom, making a soft shot easier to spot.",
+          ],
+        },
+        {
+          text: [
+            "LightCraft’s makers say it groups similar shots and spots blur, but it can’t detect closed eyes. Check every face in group portraits.",
+          ],
+        },
+        {
+          text: [
+            "Use stars if you want the rating to travel with a JPEG. Our stars survived export, but the Pick flag didn’t.",
+          ],
+        },
+        {
+          text: [
+            "Flagging one photo can leave both selected, so select just your favorite before exporting. The optional Blink Compare mod in Agent-Native switches between two shots at the same zoom.",
           ],
         },
         {
