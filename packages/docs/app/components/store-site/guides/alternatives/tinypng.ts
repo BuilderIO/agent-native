@@ -100,7 +100,6 @@ export const tinypngAlternatives: AlternativesGuide = {
         bad: [
           "**There’s no live preview as you adjust quality.** You see the new file sizes only after the batch runs, so dialing in a tricky photo takes repeat runs.",
           "**Output formats stop at JPG, PNG, WebP and ICO.** It can open AVIF and JPEG XL, but can’t save back to either format.",
-          "**Very large photos take long to save as PNG.** A 51-megapixel photo took about 1 minute 45 seconds, against about 2 seconds in Squoosh, whose file kept every color but was three times as big. As WebP, MAZANOKE needed under 3 seconds.",
           "**SVG logos turn into flat PNGs.** Exporting an SVG rasterizes it into pixels, so keep the original SVG whenever a logo needs to scale.",
         ],
         questions: [

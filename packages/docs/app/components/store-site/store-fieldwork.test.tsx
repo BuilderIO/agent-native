@@ -519,7 +519,9 @@ it("explains on the Kdenlive and Shotcut reviews that their speed test is checke
       "We’re checking our speed test of CapCut, Shotcut and Kdenlive again, so we’ve removed their speed grades for now.",
     );
     expect(
-      container.querySelector('a[href="/apps/alternatives/capcut/#performance"]'),
+      container.querySelector(
+        'a[href="/apps/alternatives/capcut/#performance"]',
+      ),
     ).toBeNull();
   }
 });

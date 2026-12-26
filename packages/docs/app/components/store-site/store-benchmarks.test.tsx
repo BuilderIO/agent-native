@@ -844,7 +844,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(rows.find((r) => r.app === "Open Slide")?.performance).toBeNull();
   // oracle-change: Speed grades for GridCraft and LibreOffice Calc are removed while we check their test again.
   expect(rows.find((r) => r.app === "GridCraft")?.performance).toBeNull();
-  expect(rows.find((r) => r.app === "LibreOffice Calc")?.performance).toBeNull();
+  expect(
+    rows.find((r) => r.app === "LibreOffice Calc")?.performance,
+  ).toBeNull();
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
     view
