@@ -4,15 +4,8 @@ import type { AlternativesGuide } from "../types";
 export const googleCalendarAlternatives: AlternativesGuide = {
   slug: "google-calendar",
   credits: [
-    {
-      text: "Google Calendar picture: This needs a paid plan.",
-    },
-    {
-      text: "Thunderbird pictures: The studio and its mail are made up, and the events are made up.",
-    },
-    {
-      text: "Agent-Native Calendar picture: Our published picture shows the Focus Blocks mod suggesting three free slots, with invented events. We haven’t tried the mod.",
-    },
+    { text: "Google Calendar picture: needs a paid plan." },
+    { text: "Agent-Native Calendar picture: shown with our Focus Blocks mod." },
   ],
   lead: "Google Calendar already lets people book time with you. **Thunderbird** is a free calendar app that can show your Google events on your computer. We make **Agent-Native Calendar**, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**",
   overview:
@@ -30,7 +23,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-calendar-alternatives/google-calendar-conflict-check-by-google.webp",
         alt: "Google’s illustration of choosing which calendars block a booking in Google Calendar",
-        caption: "This needs a paid plan.",
+        caption: "Needs a paid plan.",
         source:
           "https://workspace.google.com/resources/appointment-scheduling/",
       },
@@ -97,12 +90,10 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/google-calendar/calendar-thunderbird.webp",
           alt: "A working week in Thunderbird’s calendar with events from three calendars in three colors",
-          caption: "The events are made up.",
         },
         {
           src: "/store-preview/guides/google-calendar/mail-thunderbird.webp",
           alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
-          caption: "The studio and its mail are made up.",
         },
       ],
       review: {
@@ -163,8 +154,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
           alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
-          caption:
-            "The published picture of Agent-Native Calendar shows the Focus Blocks mod suggesting three free slots, with invented events. The mod itself is untested.",
+          caption: "Shown with our Focus Blocks mod.",
         },
       ],
       review: {

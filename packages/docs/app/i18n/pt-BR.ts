@@ -146,7 +146,6 @@ const ptBR = {
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
   },
   store: {
-    resizedPreview: ". Prévia redimensionada e recortada.",
     comfyResizeAlt:
       "A etapa de redimensionamento no ComfyUI ao lado da foto reduzida da borboleta",
     comfyResizeCaption:
@@ -163,10 +162,7 @@ const ptBR = {
     cliSkills: "Habilidades do agente",
     macApp: "App para Mac.",
     ownBuild: "Nossa própria compilação com mods.",
-    ownBuildPointer:
-      "Nossa própria compilação com mods. O ponteiro do clipe foi desenhado depois e segue o movimento do mouse real.",
-    testServer:
-      "O servidor completo do Immich, configurado por nós para testes. Algumas datas são inventadas.",
+    exampleAnswer: "Resposta de exemplo.",
     fullComparison: "Ler a comparação completa",
     modsIntro:
       "Com os mods, você pode adicionar recursos ou mudar a aparência e o funcionamento do app.",

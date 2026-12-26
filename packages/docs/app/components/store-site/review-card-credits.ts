@@ -1,11 +1,6 @@
 // i18n-raw-literal-disable-file: Review copy is published in English only.
 import type { Credit } from "./guides/types";
-
-const fjords: Credit = {
-  text: "Footage by anotherview, CC BY 3.0",
-  href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-  license: "https://creativecommons.org/licenses/by/3.0/",
-};
+import { works } from "./guides/works";
 
 /**
  * Lines for the list under the reviews, by the address of the
@@ -18,29 +13,19 @@ export const reviewCardCredits: Partial<
   "/store-preview/apps/comfyui-butterfly-2.webp": {
     note: "No AI model used.",
   },
-  "/store-preview/apps/immich.webp": {
-    note: "Our own test server; some dates are made up.",
-  },
-  "/store-preview/apps/open-webui.webp": { note: "Sample chat written by us." },
+  "/store-preview/apps/open-webui.webp": { note: "Example answer." },
   "/store-preview/guides/dbeaver/query-dbeaver.webp": {
-    credits: [
-      {
-        text: "Airlines demo database by Postgres Professional",
-        href: "https://postgrespro.com/community/demodb",
-        license: "MIT",
-      },
-    ],
+    credits: [works.airlines],
   },
   "/store-preview/guides/finder/rustyfiles-dual.webp": {
-    credits: [{ text: "Photos by NASA" }],
+    credits: [{ text: "NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI" }],
   },
   "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp":
-    { note: "Shown with our Focus Blocks mod. Events are invented." },
-  "/store-preview/guides/posthog/dashboard-posthog.webp": {
-    note: "Self-hosted version, demo data.",
+    { note: "Shown with our Focus Blocks mod." },
+  "/store-preview/guides/premiere-pro/main-shotcut.webp": {
+    credits: [works.fjords],
   },
-  "/store-preview/guides/premiere-pro/main-shotcut.webp": { credits: [fjords] },
   "/store-preview/mods/mail-priority-inbox.webp": {
-    note: "Shown with our priority inbox mod.",
+    note: "Shown with our Priority Inbox mod.",
   },
 };

@@ -4,14 +4,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tldrawAlternatives: AlternativesGuide = {
   slug: "tldraw",
-  credits: [
-    {
-      text: "AFFiNE board picture: The launch plan is made up.",
-    },
-    {
-      text: "Excalidraw launch-plan clip: The launch plan is made up.",
-    },
-  ],
   lead: "Open **tldraw** or **Excalidraw** in a browser and you can start sketching for free. **AFFiNE** keeps the board in a workspace with your docs. What changes when you invite someone in or come back to the board next week?",
   overview:
     "**Excalidraw turns a typed flowchart into boxes you can move.** In tldraw you can split one board into pages. AFFiNE keeps the drawing and your written notes in one doc.",
@@ -217,11 +209,6 @@ export const tldrawAlternatives: AlternativesGuide = {
           width: 1920,
           height: 959,
           alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
-          caption: "The launch plan is made up.",
-          credit: {
-            text: "Photo: Pablo Garcia Saldaña, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-          },
         },
       ],
       review: {

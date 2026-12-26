@@ -306,11 +306,6 @@ export const t3: AppGuide = {
       "A Claude model wrote this review, a GPT model edited it, and Gemini and Muse models helped sort the user reviews. Conductor is now part of Meta, which also makes Muse, and Anthropic, Google and OpenAI have their own apps for running coding agents.",
     ],
   ],
-  credits: [
-    {
-      text: "The picture of T3 Code’s message box is ours. The others are the makers’ own, and some show made-up projects.",
-    },
-  ],
   original: "conductor",
   studies: {},
   questions: [

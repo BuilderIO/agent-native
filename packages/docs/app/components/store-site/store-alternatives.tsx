@@ -2016,7 +2016,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               ))}
         </HowWeGrade>
       )}
-      {words?.credits && <Credits items={words.credits} />}
+      <Credits items={words?.credits} />
       <Link
         className={link + " self-start underline!"}
         to={path(alternativesPath)}

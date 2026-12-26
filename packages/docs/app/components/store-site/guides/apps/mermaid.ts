@@ -1,5 +1,6 @@
 import { clipSlide, mermaidTickets } from "../clips";
 import type { AppGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const mermaid: AppGuide = {
@@ -44,9 +45,7 @@ export const mermaid: AppGuide = {
     {
       src: "/store-preview/guides/mermaid-review/database-mermaid.webp",
       alt: "Airports, flights, bookings and tickets as linked tables in Mermaid Live Editor",
-      credit: {
-        text: "Airlines demo database by Postgres Professional, MIT",
-      },
+      credit: works.airlines,
     },
     {
       src: "/store-preview/guides/mermaid-review/export-mermaid.webp",

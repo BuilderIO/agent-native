@@ -106,11 +106,6 @@ export const drawdb: AppGuide = {
       "Features available only on a paid plan earn half a point each for both drawDB and dbdiagram.io.",
     ],
   ],
-  credits: [
-    {
-      text: "Opening clip: We made up the botanic garden database.",
-    },
-  ],
   original: "dbdiagram-io",
   stories: [
     {

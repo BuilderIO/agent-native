@@ -1,5 +1,6 @@
 import { clipSlide, pdfcraftPageJump, pdfcraftRotate } from "../clips";
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pdfcraft: AppGuide = {
@@ -26,29 +27,17 @@ export const pdfcraft: AppGuide = {
     {
       src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
       alt: "NASA’s Earth at Night open in PdfCraft, with a list of tools on the left, two-page spreads in the middle and bookmarks on the right",
-      caption: "PdfCraft for Mac. The pages come from NASA’s Earth at Night.",
-      credit: {
-        text: "“Earth at Night”, NASA",
-        href: "https://www.nasa.gov/ebooks/earth-at-night/",
-      },
+      credit: works.earthAtNight,
     },
     {
       src: "/store-preview/guides/pdfcraft-review/organize-pdfcraft.webp",
       alt: "Page thumbnails in PdfCraft for Mac with a page about Mount Etna selected.",
-      caption: "PdfCraft for Mac.",
-      credit: {
-        text: "“Earth at Night”, NASA",
-        href: "https://www.nasa.gov/ebooks/earth-at-night/",
-      },
+      credit: works.earthAtNight,
     },
     {
       src: "/store-preview/guides/pdfcraft-review/edit-pdfcraft.webp",
       alt: "PdfCraft for Mac with a paragraph selected above a photo of Mount Etna.",
-      caption: "PdfCraft for Mac.",
-      credit: {
-        text: "“Earth at Night”, NASA",
-        href: "https://www.nasa.gov/ebooks/earth-at-night/",
-      },
+      credit: works.earthAtNight,
     },
   ],
   verdict: {
@@ -130,10 +119,7 @@ export const pdfcraft: AppGuide = {
   ],
   credits: [
     {
-      text: "Pictures: PdfCraft for Mac. The top clip and the two page clips show PdfCraft’s web edition. The screenshots show the desktop apps.",
-    },
-    {
-      text: "Acrobat picture: The page comes from NASA’s Earth at Night.",
+      text: "The clips show PdfCraft’s web edition, the pictures its Mac app.",
     },
   ],
   activity:
@@ -168,10 +154,7 @@ export const pdfcraft: AppGuide = {
           href: "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
         },
         " · ",
-        {
-          text: "“Earth at Night”, NASA",
-          href: "https://www.nasa.gov/ebooks/earth-at-night/",
-        },
+        ...creditParts([works.earthAtNight]),
       ],
     },
     {
@@ -195,11 +178,6 @@ export const pdfcraft: AppGuide = {
         {
           text: "PdfCraft’s list of form and signature gaps",
           href: "https://github.com/storytold/pdfcraft/blob/v0.23.2/docs/gaps.md",
-        },
-        " · ",
-        {
-          text: "Form W-9, Internal Revenue Service",
-          href: "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
         },
       ],
     },
@@ -231,10 +209,7 @@ export const pdfcraft: AppGuide = {
           href: "https://github.com/storytold/pdfcraft/blob/v0.23.2/docs/editing-existing-text.md",
         },
         " · ",
-        {
-          text: "“Earth at Night”, NASA",
-          href: "https://www.nasa.gov/ebooks/earth-at-night/",
-        },
+        ...creditParts([works.earthAtNight]),
       ],
     },
     {
@@ -260,10 +235,7 @@ export const pdfcraft: AppGuide = {
           href: "https://github.com/storytold/pdfcraft/issues/283",
         },
         " · ",
-        {
-          text: "“Earth at Night”, NASA",
-          href: "https://www.nasa.gov/ebooks/earth-at-night/",
-        },
+        ...creditParts([works.earthAtNight]),
       ],
     },
   ],

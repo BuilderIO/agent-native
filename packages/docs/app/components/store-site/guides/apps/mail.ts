@@ -33,8 +33,7 @@ export const mail: AppGuide = {
     {
       src: "/store-preview/guides/mail/mail-unanswered-questions-close.webp",
       alt: "A reply in Agent-Native Mail, with a list showing that one of three questions hasn’t been answered",
-      caption:
-        "The Unanswered questions mod compares your reply with what you were asked.",
+      caption: "Shown with our Unanswered questions mod.",
     },
   ],
   originalLead:
@@ -103,7 +102,6 @@ export const mail: AppGuide = {
           alt: "Agent-Native Mail’s inbox with invented conversations in three groups: High, Medium and Low",
         },
       ],
-      credit: ["Our own published picture, with an invented mailbox."],
     },
     {
       kind: "images",
@@ -119,7 +117,6 @@ export const mail: AppGuide = {
           height: 900,
         },
       ],
-      credit: ["Our own published picture, with invented people."],
     },
     {
       kind: "images",
@@ -134,9 +131,6 @@ export const mail: AppGuide = {
           width: 1248,
           height: 780,
         },
-      ],
-      credit: [
-        "Our own published picture, with an invented mailbox. We cropped it.",
       ],
     },
   ],

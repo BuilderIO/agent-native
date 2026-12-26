@@ -107,7 +107,6 @@ const messages = {
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
   },
   store: {
-    resizedPreview: "。預覽圖已縮小並裁切。",
     comfyResizeAlt: "ComfyUI 的尺寸調整步驟和旁邊縮小後的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 調整一張蝴蝶照片的大小並顯示結果。這個過程沒有使用模型。",
@@ -123,9 +122,7 @@ const messages = {
     cliSkills: "代理技能",
     macApp: "Mac 版應用。",
     ownBuild: "我們自行建置並加入模組的版本。",
-    ownBuildPointer:
-      "我們自行建置並加入模組的版本。片段中的指標是後製畫上的，會跟著真實滑鼠移動。",
-    testServer: "我們為測試架設的完整版 Immich 伺服器。部分日期是虛構的。",
+    exampleAnswer: "範例回答。",
     fullComparison: "查看完整比較",
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
     modsDescription:

@@ -11,9 +11,7 @@ import type { AlternativesGuide } from "../types";
 export const googleDocsAlternatives: AlternativesGuide = {
   slug: "google-docs",
   credits: [
-    {
-      text: "Google Docs picture: Some paid plans add video calls beside the page.",
-    },
+    { text: "Google Docs picture: only some paid plans have the video calls." },
   ],
   lead: "In Google Docs, you can watch a co-author edit the paragraph you just wrote. Which free editors let you keep writing together, and what do you gain by moving a draft to your computer?",
   overview:
@@ -30,7 +28,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-docs/working-together-google-docs.webp",
         alt: "Two named cursors in one Google Docs document during a video call",
-        caption: "Some paid plans add video calls beside the page.",
+        caption: "Only some paid plans have the video calls.",
         source: "https://workspace.google.com/products/docs/",
       },
       {

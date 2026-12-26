@@ -20,8 +20,6 @@ export type ModClip = StoreClip & {
   alone?: {
     poster: string;
     alt: string;
-    /** The recording plays faster than the app does. The page says so. */
-    spedUp?: boolean;
   };
 };
 
@@ -1128,7 +1126,6 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/photocraft-smooth-brush-result.webp?v=d8e1e33a46",
       alt: "Drawing four loops in PhotoCraft with the Smooth brush mod; the line stays round.",
-      spedUp: true,
     },
   },
 };

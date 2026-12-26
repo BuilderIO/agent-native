@@ -1,5 +1,6 @@
 import { clipSlide, photocraftBrightness } from "../clips";
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const photocraft: AppGuide = {
@@ -40,14 +41,10 @@ export const photocraft: AppGuide = {
     {
       src: "/store-preview/guides/photocraft/photocraft-brush.webp",
       alt: "Loops with visible corners above a smooth wave in PhotoCraft",
-      caption:
-        "A small hard brush can leave corners in quick curves. A soft brush stays smooth.",
     },
     {
       src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
       alt: "An owl with much of its background still visible in PhotoCraft",
-      caption:
-        "One click leaves much of the background around the owl. Drawing a box helps, but the edges still need cleaning up.",
     },
   ],
   pairs: {
@@ -71,16 +68,12 @@ export const photocraft: AppGuide = {
         width: 2000,
         height: 1250,
         alt: "Loops with visible corners above a smooth wave in PhotoCraft",
-        caption:
-          "A small hard brush can leave corners in quick curves. A soft brush stays smooth.",
       },
       {
         src: "/store-preview/guides/photocraft/photoshop-brush.webp",
         width: 2000,
         height: 1250,
         alt: "Smooth loops above a soft wave in Photoshop",
-        caption:
-          "Quick curves stay smooth in Photoshop, even with a small hard brush.",
       },
     ],
   },
@@ -167,9 +160,7 @@ export const photocraft: AppGuide = {
     ],
   ],
   credits: [
-    {
-      text: "The hue and brightness clips are PhotoCraft’s web edition.",
-    },
+    { text: "The hue and brightness clips show PhotoCraft’s web edition." },
   ],
   activity:
     "The activity chart includes automated code changes. It doesn’t tell you how many new features shipped.",
@@ -213,7 +204,7 @@ export const photocraft: AppGuide = {
         },
       ],
       credit: [
-        "40-pixel hard brush and 300-pixel soft brush, with default smoothing and 60 mouse positions a second in both apps. A mouse or pen that sends more positions may draw smoother curves.",
+        "A mouse or pen that sends more positions may draw smoother curves.",
       ],
     },
     {
@@ -260,19 +251,7 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Photo: ",
-        {
-          text: "Bubo bubo portrait",
-          href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-        },
-        " by indygnome, ",
-        {
-          text: "CC BY 2.0",
-          href: "https://creativecommons.org/licenses/by/2.0/",
-        },
-        ". Background removed.",
-      ],
+      credit: [...creditParts([works.owl])],
     },
     {
       kind: "story",
@@ -356,24 +335,7 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Desert photo: ",
-        {
-          text: "Abandoned bus in San Pedro de Atacama",
-          href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-        },
-        " by Pablo Garcia Saldaña, CC0, cropped and retouched. Star image: ",
-        {
-          text: "European Space Agency, NASA, J. Hester (Arizona State University)",
-          href: "https://esahubble.org/images/heic0305a/",
-        },
-        ", ",
-        {
-          text: "CC BY 4.0",
-          href: "https://creativecommons.org/licenses/by/4.0/",
-        },
-        ", cropped and retouched.",
-      ],
+      credit: [...creditParts([works.omegaNebula])],
     },
   ],
   studies: {
@@ -404,26 +366,8 @@ export const photocraft: AppGuide = {
         },
       ],
       credit: [
-        {
-          text: "Bug Nebula",
-          href: "https://esahubble.org/projects/fits_liberator/ngc6302data/",
-        },
+        ...creditParts([works.bugNebulaFiles]),
         " · ",
-        {
-          text: "ESA",
-          href: "https://www.esa.int/",
-        },
-        "/",
-        {
-          text: "NASA",
-          href: "https://www.nasa.gov/",
-        },
-        " and Albert Zijlstra · ",
-        {
-          text: "CC BY 4.0",
-          href: "https://creativecommons.org/licenses/by/4.0/",
-        },
-        " · Cropped, with one color adjustment hidden in both edits. ",
         {
           text: "See both color tests",
           href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#color-adjustments",
@@ -436,7 +380,6 @@ export const photocraft: AppGuide = {
         width: 1280,
         height: 800,
         alt: "Snapdragon flowers and leaves in a photo editor; rotating hue by -90 turns orange and yellow flowers violet and pink and browns the green leaves, then returns to the original colors.",
-        caption: "This is PhotoCraft’s web edition.",
       },
     },
     "template-test": {

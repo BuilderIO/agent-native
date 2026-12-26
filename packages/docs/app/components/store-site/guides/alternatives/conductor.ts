@@ -5,7 +5,7 @@ export const conductorAlternatives: AlternativesGuide = {
   slug: "conductor",
   credits: [
     {
-      text: "Emdash task list picture: we made up this shop and its six tasks, and made the changes by hand, without an AI agent.",
+      text: "Emdash task list: we made the changes by hand, without an AI agent.",
     },
   ],
   lead: "**Conductor** gives each coding task a separate copy of your project. **Emdash** does that automatically for free on Mac, Windows and Linux, and **T3 Code** offers separate worktrees as an option. Working with your laptop closed needs Conductor’s paid Cloud plan; the free apps need a computer of your own that stays on.",
@@ -114,7 +114,6 @@ export const conductorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/conductor/t3-phone.webp",
           alt: "T3 Code on a desktop with a finished request, and a phone in front of it showing Allow and Decline buttons",
-          caption: "The work runs on the computer.",
           source: "https://github.com/pingdotgg/t3code",
           width: 2000,
           height: 1367,
@@ -214,8 +213,7 @@ export const conductorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/conductor/emdash-tasks.webp",
           alt: "Emdash’s task list with six tasks for a made-up shop and the number of lines added and removed in each",
-          caption:
-            "We made up this shop and its six tasks, and made the changes by hand, without an AI agent.",
+          caption: "We made the changes by hand, without an AI agent.",
           width: 1920,
           height: 1013,
         },

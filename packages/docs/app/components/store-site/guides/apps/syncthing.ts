@@ -29,16 +29,12 @@ export const syncthing: AppGuide = {
       width: 1800,
       height: 1330,
       alt: "Ignore Patterns for the Earth from Above folder, with /Archive and *.tmp on separate lines",
-      caption:
-        "Ignore rules set for one folder on Studio Mac kept the Archive subfolder and a .tmp file on that copy.",
     },
     {
       src: "/store-preview/guides/dropbox/syncthing-dec23-recent.png",
       width: 1800,
       height: 816,
       alt: "Recent changes from Studio Mac, including three entries for Captions.txt and a deletion for Red Dunes.jpg",
-      caption:
-        "The three entries for Captions.txt cover the first sync and two later edits.",
     },
     {
       src: "/store-preview/guides/dropbox/syncthing-dec23-versioning.png",
@@ -51,7 +47,6 @@ export const syncthing: AppGuide = {
       width: 1800,
       height: 820,
       alt: "Restore Versions lists Captions.txt and Red Dunes.jpg with neither selected",
-      caption: "We didn’t restore either file.",
     },
   ],
   headline: "How do I share a folder?",
@@ -156,11 +151,6 @@ export const syncthing: AppGuide = {
     [
       "Pictures: These show two copies of Syncthing on one Mac, called Studio (listed as Studio Mac) and Laptop. We set ignore rules for one folder on Studio Mac; the Archive subfolder and a .tmp file stayed on that copy. The three entries for Captions.txt cover the first sync and two later edits. We didn’t restore either file. We added a draft to the receive-only folder on Laptop; eleven seconds after the draft was added, it was absent from Studio.",
     ],
-  ],
-  credits: [
-    {
-      text: "Dropbox picture: The profile photos are covered.",
-    },
   ],
   stories: [
     {

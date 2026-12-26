@@ -101,15 +101,6 @@ export const stackedit: AppGuide = {
       "On December 23 we checked two of the 18 older files again in StackEdit’s reading view in a Chrome window on a Mac, signed out. For the feature table we used StackEdit’s public code, website and issue tracker. We didn’t verify whether the site runs that exact code.",
     ],
   ],
-  credits: [
-    {
-      text: "The exhibition plan in the Typora pictures is an example. The prints are works by Katsushika Hokusai.",
-    },
-    {
-      text: "Prints: The Met’s Open Access collection",
-      href: "https://www.metmuseum.org/art/collection/search/45434",
-    },
-  ],
   takeaway:
     "**Choose StackEdit for short pieces you’ll save elsewhere**, such as a README, a blog post or a page of math. Stay with Typora if you keep pictures beside your files or work on long manuscripts.",
   original: "typora",

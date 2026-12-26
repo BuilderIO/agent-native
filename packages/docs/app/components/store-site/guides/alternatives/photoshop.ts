@@ -3,14 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const photoshopAlternatives: AlternativesGuide = {
   slug: "photoshop",
-  credits: [
-    {
-      text: "PhotoCraft picture: This is PhotoCraft’s web edition.",
-    },
-    {
-      text: "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
-    },
-  ],
+  credits: [{ text: "PhotoCraft picture: the web edition." }],
   heroNote:
     "Get installs PhotoCraft’s web edition. Most examples below show what you can do in its Mac app.",
   lead: "PhotoCraft and Compositor open layered PSDs, but layers can look right and still lose editability. GIMP is the free desktop option with its own plug-in system.",
@@ -126,7 +119,6 @@ export const photoshopAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "Matterhorn photo layered over the Heceta Head coast in PhotoCraft. Choosing Screen in the blend mode menu lets the coast and lighthouse show through, then the layer goes back to Normal.",
-          caption: "This is PhotoCraft’s web edition.",
         },
         quotes: [
           {

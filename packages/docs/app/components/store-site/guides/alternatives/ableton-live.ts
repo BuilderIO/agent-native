@@ -6,13 +6,6 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   slug: "ableton-live",
   credits: [
     {
-      text: "Helio picture: This short tune comes with Helio.",
-    },
-    {
-      text: "Picture: Ableton",
-      href: "https://www.ableton.com/en/press/",
-    },
-    {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
   ],
@@ -170,7 +163,6 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/ableton-live/helio-main.webp",
           alt: "Four parts in different colors in Helio’s note editor, with A Dorian and A Ionian named along the top",
-          caption: "This short tune comes with Helio.",
         },
         {
           src: "/store-preview/guides/ableton-live/helio-versions.webp",

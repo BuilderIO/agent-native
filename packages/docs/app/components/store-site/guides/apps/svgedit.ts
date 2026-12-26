@@ -25,9 +25,6 @@ export const svgedit: AppGuide = {
       alt: "A poster of a sailboat at sunset in SVG-Edit",
       width: 2560,
       height: 1600,
-      credit: {
-        text: "Our Tidal poster in SVG-Edit. Screenshot and artwork by Agent-Native.",
-      },
     },
   ],
   verdict: {
@@ -151,14 +148,6 @@ export const svgedit: AppGuide = {
           height: 1280,
         },
       ],
-      credit: [
-        "Icon: ",
-        {
-          text: "U.S. National Park Service",
-          href: "https://github.com/nationalparkservice/symbol-library",
-        },
-        " (public domain). We changed the tent colors in SVG-Edit.",
-      ],
     },
     {
       kind: "images",
@@ -173,14 +162,6 @@ export const svgedit: AppGuide = {
           width: 2388,
           height: 1648,
         },
-      ],
-      credit: [
-        "Icon: ",
-        {
-          text: "U.S. National Park Service",
-          href: "https://github.com/nationalparkservice/symbol-library",
-        },
-        " (public domain). We changed the tent colors in SVG-Edit.",
       ],
     },
   ],

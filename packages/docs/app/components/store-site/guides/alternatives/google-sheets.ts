@@ -11,10 +11,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   slug: "google-sheets",
   credits: [
     {
-      text: "Univer Sheets bird-counts picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
-    },
-    {
-      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable clip is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
+      text: "Univer Sheets picture: our test page. The version in Apps & Mods looks a little different.",
     },
   ],
   lead: "**Google Sheets is hard to beat when several people work in one spreadsheet.** For a sheet only you use, a free app that keeps Excel files on your computer can do the job, as long as your formulas survive the move.",
@@ -111,7 +108,6 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/interfaces/local-gridcraft.webp",
           alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",
-          caption: "GridCraft in Chrome. The bird counts are made up.",
           width: 1440,
           height: 920,
         },
@@ -198,7 +194,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           src: "/store-preview/workflows/office-univer.webp",
           alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
           caption:
-            "Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+            "Our test page. The version in Apps & Mods looks a little different.",
           width: 1440,
           height: 915,
         },

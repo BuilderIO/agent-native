@@ -4,14 +4,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const appleNotesAlternatives: AlternativesGuide = {
   slug: "apple-notes",
-  credits: [
-    {
-      text: "AFFiNE board and page pictures: The launch plan is made up, and the catalogue plan including the suppliers and prices is made up.",
-    },
-    {
-      text: "Memos screenshots: Made-up notes in Memos 26.11.3 (first screenshot) and in the Agent-Native version of Memos (second screenshot).",
-    },
-  ],
   lead: "Apple Notes can hold a shopping list, a sketch and a scan of your receipt. Can **Memos** or **AFFiNE** take its place if you want to keep notes on your own server?",
   overview:
     "Memos gives you a stream of quick notes on a computer you control. AFFiNE lets you turn a page into a whiteboard. **Apple Notes is the one that scans paper and shares lists with family**, and it saves notes as Markdown only one at a time, so moving a big collection takes a while.",
@@ -82,23 +74,12 @@ export const appleNotesAlternatives: AlternativesGuide = {
           width: 1920,
           height: 959,
           alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
-          caption: "The launch plan is made up.",
-          credit: {
-            text: "Photo: Pablo Garcia Saldaña, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-          },
         },
         {
           src: "/store-preview/guides/notion/page-affine.webp",
           width: 1300,
           height: 959,
           alt: "A page called Spring catalogue plan in AFFiNE, with a checklist, a small price table and a photo of an old bus",
-          caption:
-            "We made up this catalogue plan, including the suppliers and prices.",
-          credit: {
-            text: "Photo: Pablo Garcia Saldaña, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-          },
         },
       ],
       review: {
@@ -147,7 +128,6 @@ export const appleNotesAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/memos/memos-notes.png",
           alt: "Memos with one note, Balcony garden, first jobs, a checklist of three tasks and the tags garden and spring in the sidebar",
-          caption: "Memos 26.11.3 with a made-up note.",
           width: 2880,
           height: 1800,
         },

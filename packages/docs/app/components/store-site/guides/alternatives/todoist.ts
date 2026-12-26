@@ -8,11 +8,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
-  credits: [
-    {
-      text: "Super Productivity pictures: The tasks are made up. The still pictures show version 20.3.2.",
-    },
-  ],
   lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can **Super Productivity** help you fit that call into a busy day, or would you rather share the project with someone in **Vikunja**?",
   overview:
     "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people. Both offer Todoist importers, though we haven’t moved a real account. Check dates, repeats and labels after the import.",
@@ -95,15 +90,12 @@ export const todoistAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/apps/super-productivity.webp",
           alt: "Today’s tasks in Super Productivity, each with a project and a time estimate, and the estimate for the whole day above them",
-          caption:
-            "The tasks in this picture of Super Productivity 20.3.2 are made up.",
           width: 2880,
           height: 1800,
         },
         {
           src: "/store-preview/apps/super-productivity-2.webp",
           alt: "Super Productivity’s planner with three days side by side and the planned and available hours for each day",
-          caption: "These tasks are made up, too.",
           width: 2880,
           height: 1800,
         },

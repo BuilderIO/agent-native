@@ -38,21 +38,13 @@ export const texturecraft: AppGuide = {
     {
       src: "/store-preview/guides/substance-3d-painter/camera-texturecraft.webp",
       alt: "A vintage camera with a tan strap in TextureCraft, with materials on the left, its flat layout beside it, and layers on the right",
-      caption: "This is TextureCraft 0.7.4 on Mac.",
-      credit: {
-        text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
-        href: "https://polyhaven.com/a/Camera_01",
-        license: "https://creativecommons.org/publicdomain/zero/1.0/",
-      },
     },
     {
       src: "/store-preview/guides/texturecraft-review/workspace-texturecraft.webp",
       width: 1600,
       height: 1000,
       alt: "A portable TV in TextureCraft, with its flat texture beside it and crayon layers on the right",
-      credit: {
-        text: "This picture shows an early version, shown under the MIT license.",
-      },
+      credit: { text: "Early version" },
       source:
         "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
     },
@@ -61,22 +53,10 @@ export const texturecraft: AppGuide = {
       width: 1600,
       height: 1000,
       alt: "A vintage camera with black leather, satin metal and a tan strap, rendered in TextureCraft",
-      caption: "Rendered with TextureCraft’s command-line tool.",
-      credit: {
-        text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
-        href: "https://polyhaven.com/a/Camera_01",
-        license: "https://creativecommons.org/publicdomain/zero/1.0/",
-      },
     },
     {
       src: "/store-preview/guides/substance-3d-painter/camera-baking-texturecraft.webp",
       alt: "The camera in gray in TextureCraft’s baking mode, with a list of maps to bake on the left",
-      caption: "This is TextureCraft on Mac.",
-      credit: {
-        text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
-        href: "https://polyhaven.com/a/Camera_01",
-        license: "https://creativecommons.org/publicdomain/zero/1.0/",
-      },
     },
   ],
   originalLead:
@@ -146,12 +126,6 @@ export const texturecraft: AppGuide = {
           alt: "The camera in gray in TextureCraft’s baking mode, with a list of maps to bake on the left",
         },
       ],
-      credit: [
-        {
-          text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
-          href: "https://polyhaven.com/a/Camera_01",
-        },
-      ],
     },
     {
       kind: "images",
@@ -172,17 +146,6 @@ export const texturecraft: AppGuide = {
           alt: "Splashes of color on a green painting machine in Substance 3D Painter",
           width: 1300,
           height: 697,
-        },
-      ],
-      credit: [
-        {
-          text: "TextureCraft pictures by the ArtCraft team, MIT or Apache 2.0 license",
-          href: "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
-        },
-        " · ",
-        {
-          text: "Substance 3D Painter picture by Adobe",
-          href: "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/home",
         },
       ],
     },
@@ -246,11 +209,6 @@ export const texturecraft: AppGuide = {
         href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/parameter-presets",
       },
     ],
-  ],
-  credits: [
-    {
-      text: "Pictures: This is TextureCraft 0.7.4 on Mac; the other Mac pictures are rendered and baked with its command-line tool.",
-    },
   ],
   original: "substance-3d-painter",
   studies: {},

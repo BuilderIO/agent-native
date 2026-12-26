@@ -38,7 +38,6 @@ export const autocad: OriginalGuide = {
           alt: "The section in LibreCAD now reads 47, with sloping shoulders where the step used to be square",
         },
       ],
-      credit: ["Our own drawing, CC0."],
     },
   ],
   choices: [],

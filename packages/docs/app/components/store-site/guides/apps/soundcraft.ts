@@ -1,6 +1,7 @@
 import { auditionPerformance } from "../audition-performance";
 import { clipSlide, soundcraftZoom } from "../clips";
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const soundcraft: AppGuide = {
@@ -26,9 +27,7 @@ export const soundcraft: AppGuide = {
     {
       src: "/store-preview/guides/audition/soundcraft-mixer.webp",
       alt: "The SoundCraft mixer with EQ, compressor and maximizer windows open",
-      credit: {
-        text: "SoundCraft on a Mac. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-      },
+      credit: works.macleod,
     },
   ],
   headline: "Can SoundCraft replace Audition?",
@@ -100,18 +99,7 @@ export const soundcraft: AppGuide = {
       "In Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. All 20 kept the 3 dB edit, and nothing outside the edited second changed. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files. AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes.",
     ],
   ],
-  credits: [
-    {
-      text: "Test recordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound. We changed the volume.",
-      href: "https://github.com/karolpiczak/ESC-50",
-      license: "https://creativecommons.org/licenses/by/3.0/",
-    },
-    {
-      text: "Speed test: “Frost Waltz” and “Reawakening” by Kevin MacLeod (incompetech.com), CC BY 4.0, cut and mixed by us. The LibriVox reading of “Farthest North” by Charles Lanman.",
-      href: "https://incompetech.com",
-      license: "https://creativecommons.org/licenses/by/4.0/",
-    },
-  ],
+  credits: [works.esc50, works.macleod],
   original: "audition",
   stories: [
     {
@@ -126,20 +114,7 @@ export const soundcraft: AppGuide = {
           alt: "Volume lines dipping under the narrator’s voice on two music tracks in SoundCraft",
         },
       ],
-      credit: [
-        "Narration: ",
-        {
-          text: "Farthest North",
-          href: "https://archive.org/details/farthestnorth_2506_librivox",
-        },
-        ", LibriVox, public domain.",
-        " Music: Frost Waltz, Reawakening and Ascending the Vale by ",
-        {
-          text: "Kevin MacLeod",
-          href: "https://incompetech.com",
-        },
-        ", CC BY 4.0.",
-      ],
+      credit: [...creditParts([works.macleod])],
     },
     {
       kind: "images",
@@ -153,20 +128,7 @@ export const soundcraft: AppGuide = {
           alt: "The maximizer on SoundCraft’s master track, set to a threshold of -5.5 dB",
         },
       ],
-      credit: [
-        "Narration: ",
-        {
-          text: "Farthest North",
-          href: "https://archive.org/details/farthestnorth_2506_librivox",
-        },
-        ", LibriVox, public domain.",
-        " Music: Frost Waltz, Reawakening and Ascending the Vale by ",
-        {
-          text: "Kevin MacLeod",
-          href: "https://incompetech.com",
-        },
-        ", CC BY 4.0.",
-      ],
+      credit: [...creditParts([works.macleod])],
     },
     {
       kind: "images",
@@ -184,14 +146,6 @@ export const soundcraft: AppGuide = {
           src: "/store-preview/guides/audition/soundcraft-long-recording-whole.webp",
           alt: "The same recording reaches the marker at 115 minutes",
         },
-      ],
-      credit: [
-        "Narration: ",
-        {
-          text: "Farthest North",
-          href: "https://archive.org/details/farthestnorth_2506_librivox",
-        },
-        ", LibriVox, public domain.",
       ],
     },
   ],

@@ -1,14 +1,9 @@
 import { figmaPerformance } from "../figma-performance";
 import type { OriginalGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const img = "/store-preview/guides/figma-alternatives/";
-const walletUrl = "https://github.com/italia/design-it-wallet-ux-resources";
-const wallet = { text: "IT-Wallet by Designers Italia", href: walletUrl };
-const walletCredit = {
-  ...wallet,
-  license: "https://creativecommons.org/licenses/by/4.0/",
-};
 
 export const figma: OriginalGuide = {
   slug: "figma",
@@ -26,21 +21,21 @@ export const figma: OriginalGuide = {
       width: 2880,
       height: 1800,
       alt: "A digital wallet web page open in Figma",
-      credit: walletCredit,
+      credit: works.wallet,
     },
     {
       src: img + "component-figma.webp",
       width: 2880,
       height: 1800,
       alt: "A Download PDF button selected in Figma, with its component settings on the right",
-      credit: walletCredit,
+      credit: works.wallet,
     },
     {
       src: img + "text-figma.webp",
       width: 2880,
       height: 1800,
       alt: "A page heading selected in Figma, with its text style on the right",
-      credit: walletCredit,
+      credit: works.wallet,
     },
   ],
   plans:

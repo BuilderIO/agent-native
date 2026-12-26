@@ -137,7 +137,6 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
-    resizedPreview: ". 미리보기는 크기를 줄이고 가장자리를 잘랐습니다.",
     comfyResizeAlt: "ComfyUI의 크기 조절 단계 옆에 표시된 나비 사진의 축소본",
     comfyResizeCaption:
       "ComfyUI가 나비 사진의 크기를 조절하고 결과를 보여 줍니다. 모델은 사용하지 않습니다.",
@@ -153,10 +152,7 @@ const koKR = {
     cliSkills: "에이전트 스킬",
     macApp: "Mac 앱입니다.",
     ownBuild: "모드를 추가한 자체 빌드입니다.",
-    ownBuildPointer:
-      "모드를 추가한 자체 빌드입니다. 클립 속 포인터는 나중에 그려 넣은 것이며 실제 마우스를 따라 움직입니다.",
-    testServer:
-      "테스트용으로 직접 설정한 전체 버전 Immich 서버입니다. 일부 날짜는 임의로 지정했습니다.",
+    exampleAnswer: "예시 답변입니다.",
     fullComparison: "전체 비교 보기",
     modsIntro:
       "모드로 기능을 추가하거나 앱의 디자인과 작동 방식을 바꿀 수 있습니다.",

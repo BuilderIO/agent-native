@@ -1,4 +1,5 @@
 import type { OriginalGuide } from "../types";
+import { creditParts, libraryOfCongress } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleDocs: OriginalGuide = {
@@ -20,7 +21,7 @@ export const googleDocs: OriginalGuide = {
     {
       src: "/store-preview/guides/google-docs/working-together-google-docs.webp",
       alt: "Two named cursors in one Google Docs document during a video call",
-      caption: "Some paid plans add video calls beside the page.",
+      caption: "Only some paid plans have the video calls.",
       source: "https://workspace.google.com/products/docs/",
     },
     {
@@ -62,7 +63,10 @@ export const googleDocs: OriginalGuide = {
         },
       ],
       credit: [
-        "The report and paper are samples that use public visitor counts from the National Park Service. The report’s photo is by Carol M. Highsmith, Library of Congress. See the ",
+        ...creditParts([
+          libraryOfCongress("https://www.loc.gov/item/2011634720/"),
+        ]),
+        ". See the ",
         {
           text: "report about the book with figures",
           href: "https://github.com/storytold/wordcraft/issues/11409",

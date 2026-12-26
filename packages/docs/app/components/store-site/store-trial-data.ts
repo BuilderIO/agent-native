@@ -22,8 +22,6 @@ const monoClip = {
 const square = {
   width: 560,
   height: 264,
-  caption: // i18n-ignore: English editorial exercise
-    "This silent practice clip is separate from the footage in our export test.",
 } as const;
 const video = ["Download the clip (MP4)", "mint-square.mp4"] as const;
 const captions = {
@@ -99,8 +97,7 @@ const trials = [
     ...captions,
     slug: "loom",
     heading: "Do both captions still line up?", // i18n-ignore: English editorial exercise
-    caption: // i18n-ignore: English editorial exercise
-      "This four-second clip is silent. The words come from the subtitle file.",
+    caption: "The clip is silent.", // i18n-ignore: English editorial exercise
     instructions:
       "Open the practice clip in Clips. In the Transcript panel, choose Add transcript file and select the SRT. Check that “Choose mint” disappears at 1.75 seconds and “Follow the square” starts at 2.5 seconds.",
     check:
@@ -141,7 +138,7 @@ const trials = [
     ...captions,
     slug: "final-cut-pro",
     caption: // i18n-ignore: English editorial exercise
-      "The diagram shows the original captions before your edit. This silent clip is separate from the footage in our export test.",
+      "The diagram shows the original captions, before your edit. The clip is silent.",
     heading: "Can the next editor change a caption?", // i18n-ignore: English editorial exercise
     instructions:
       "Put the movie at the start of a 24 fps sequence in FilmCraft. Import the SRT, double-click the second caption and change “Follow the square” to “Look right” in Text → Captions. Click outside the field, then choose File → Export → Captions… and save the track as SRT.",
@@ -182,7 +179,7 @@ const trials = [
     check:
       "Check for one channel, two seconds and a peak near −12 dBFS. For a separate level check, center the eight-second mono clip in SoundCraft and export a stereo mix without normalization. A 3 dB drop from the original −7.9 dBFS puts each side near −10.9 dBFS.",
     caption: // i18n-ignore: English editorial exercise
-      "The waveform shows the eight-second mono clip. A 3 dB drop on each side doesn’t mean the stereo mix sounds 3 dB quieter.",
+      "A 3 dB drop on each side doesn’t mean the stereo mix sounds 3 dB quieter.",
     samples: [
       ["Download the stereo sample (WAV)", "split-mics.wav"],
       ["Download the mono clip (WAV)", "tide.wav"],

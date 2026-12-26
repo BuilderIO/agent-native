@@ -4,11 +4,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
-  credits: [
-    {
-      text: "drawDB pictures: We made up the botanic garden and flights databases. The clip of the hosts table shows drawDB’s own sample.",
-    },
-  ],
   lead: "If you design databases in **dbdiagram.io**, can you keep what you have? **drawDB** lets you keep typing the text format you know, and **ChartDB** starts from your SQL.",
   overview:
     "drawDB redraws the diagram as you type DBML, the format dbdiagram.io uses, and lets you save a picture without signing in. ChartDB can start from SQL or a live database and writes SQL again, without an account. The risk in switching is losing a key or relationship you depend on, and a moved copy needs checking against the original DBML. Several people editing one diagram is where dbdiagram.io differs: a Personal Pro subscriber can invite up to four free editors to a diagram.",
@@ -134,14 +129,12 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/apps/drawdb-clip.webp",
           alt: "Eleven linked tables of a made-up botanic garden database in drawDB, with a list of the tables on the left and the diagram on the right",
-          caption: "The database is made up.",
           width: 1280,
           height: 800,
         },
         {
           src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
           alt: "A made-up flights database in drawDB as DBML text beside the diagram, with a crew_members table typed at the bottom",
-          caption: "The database is made up.",
           width: 2880,
           height: 1800,
         },

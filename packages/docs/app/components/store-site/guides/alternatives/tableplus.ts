@@ -3,11 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tableplusAlternatives: AlternativesGuide = {
   slug: "tableplus",
-  credits: [
-    {
-      text: "TablePlus picture: These bars don’t start at zero, so read the axis before you compare them.",
-    },
-  ],
+  credits: [{ text: "TablePlus picture: the bars don’t start at zero." }],
   lead: "Open two tables in free **TablePlus** and you’re out of tabs for the query that joins them. **DBeaver Community** and **DbGate Community** both give you room for all three, but what else changes when you switch?",
   overview:
     "**DBeaver Community and DbGate Community both let you keep two tables and a query open at once.** DBeaver also shows PostgreSQL query plans as a tree, and **DbGate** includes MongoDB and Redis for free. TablePlus keeps a tidier window and can turn a query result straight into a chart in the Mac app.",
@@ -30,8 +26,7 @@ export const tableplusAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/tableplus/chart-tableplus.webp",
         alt: "A bar chart of revenue by airline route in TablePlus.",
-        caption:
-          "These bars don’t start at zero, so read the axis before you compare them.",
+        caption: "The bars don’t start at zero.",
       },
     ],
     review: {

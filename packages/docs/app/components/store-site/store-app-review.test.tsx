@@ -104,13 +104,14 @@ it("draws an app's icon the same way everywhere on a guide", async () => {
 });
 
 it.each([
-  ["photoshop", "photocraft", "https://unsplash.com/photos/"],
+  // oracle-change: A clip shows a short credit and no caption, and this one uses an archive photo.
+  ["photoshop", "photocraft", "https://www.loc.gov/item/2011630340/"],
   ["lightroom", "lightcraft", "https://www.loc.gov/item/2015630916/"],
 ])(
-  "opens the gallery in the %s guide with the clip, its caption and credit",
+  "opens the gallery in the %s guide with the clip and its credit",
   async (slug, id, credit) => {
     const clip = alternativesGuide(slug)?.apps[id]?.review?.clip;
-    if (!clip?.caption) throw new Error("Missing clip or caption");
+    if (!clip) throw new Error("Missing clip");
     const root = await servedPage(slug);
     const section = root.querySelector("#option-" + id);
     expect(section?.querySelectorAll("video")).toHaveLength(1);
@@ -130,10 +131,9 @@ it.each([
     const page = buildAlternativesPages(undefined).find((entry) =>
       entry.path.startsWith(path),
     );
-    for (const text of [figure?.innerHTML, page?.markdown]) {
-      expect(text).toContain(clip.caption);
+    // oracle-change: The caption is gone, so only the credit is left to check.
+    for (const text of [figure?.innerHTML, page?.markdown])
       expect(text).toContain(credit);
-    }
   },
 );
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { pictureCredit } from "./guides/picture-credits";
+import { lightBackground, pictureCredit } from "./guides/picture-credits";
 import type { AppClip } from "./store-app-clips";
 import { EvenIcon } from "./store-even-icon";
 import { Highlights } from "./store-highlights";
@@ -45,7 +45,11 @@ export function EditorWindows({
   const credited = windows.flatMap(
     ({ name, shot, clip, galleryCreditHref, creditsClip }, i) => {
       const credit = pictureCredit(shot.src);
-      if (!creditsClip && (!credit || credit.href === galleryCreditHref))
+      if (
+        !creditsClip &&
+        (!credit ||
+          credit.credits.some(({ href }) => href && href === galleryCreditHref))
+      )
         return [];
       const src = clip ? (clip.src.split("?")[0] ?? clip.src) : shot.src;
       return pictureCredit(src) ? [{ name, src, front: i === active }] : [];
@@ -102,9 +106,7 @@ export function EditorWindows({
                 alt={alt}
                 className={
                   "h-full w-full rounded-lg object-contain" +
-                  (pictureCredit(picture.src)?.lightBackground
-                    ? " bg-white"
-                    : "")
+                  (lightBackground(picture.src) ? " bg-white" : "")
                 }
               />
             </a>

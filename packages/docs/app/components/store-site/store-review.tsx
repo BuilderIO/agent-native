@@ -145,11 +145,10 @@ export function StoreReview({
     const opening = first?.src === shot.src ? first : undefined;
     const clipCreditHref =
       opening && name === app.name && creditedBelow.has(app.id)
-        ? pictureCredit(shot.src)?.href
+        ? pictureCredit(shot.src)?.credits.at(0)?.href
         : undefined;
-    const galleryCreditHref = opening?.credit?.license
-      ? opening.credit.href
-      : clipCreditHref;
+    const own = [opening?.credit ?? []].flat().at(0);
+    const galleryCreditHref = own?.license ? own.href : clipCreditHref;
     const clip = (name === app.name ? appClip(app) : undefined) ?? shot.clip;
     const creditsClip =
       clip &&
@@ -401,7 +400,7 @@ export function StoreReview({
               </a>
             )}
           </HowWeGrade>
-          {review.credits && <Credits items={review.credits} />}
+          <Credits items={review.credits} />
         </GridInner>
       </PageSection>
       <StoreDisclaimer />

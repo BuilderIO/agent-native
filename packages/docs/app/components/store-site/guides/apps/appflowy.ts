@@ -30,8 +30,6 @@ export const appflowy: AppGuide = {
     {
       src: "/store-preview/guides/notion/import-appflowy.webp",
       alt: "AppFlowy’s import window with two choices, Text & Markdown and CSV",
-      caption:
-        "Without an account, AppFlowy imports text, Markdown and CSV files.",
     },
     clipSlide(appflowyCrew),
   ],
@@ -129,9 +127,6 @@ export const appflowy: AppGuide = {
           alt: "AppFlowy with an imported page that says “Loading image…” where a print should be",
         },
       ],
-      credit: [
-        "We made these sample Markdown and CSV files ourselves using Notion’s file layout.",
-      ],
     },
     {
       kind: "images",
@@ -168,9 +163,6 @@ export const appflowy: AppGuide = {
           src: "/store-preview/guides/notion/calendar-appflowy.webp",
           alt: "AppFlowy with exhibition tasks on a calendar for March 2027",
         },
-      ],
-      credit: [
-        "A sample exhibition plan with made-up rooms, dates and amounts",
       ],
     },
   ],
@@ -256,14 +248,5 @@ export const appflowy: AppGuide = {
     [
       "Pictures: Without an account, AppFlowy imports text, Markdown and CSV files.",
     ],
-  ],
-  credits: [
-    {
-      text: "The exhibition is a sample plan with made-up rooms, dates and amounts. The prints are real works by Katsushika Hokusai.",
-    },
-    {
-      text: "Prints: The Met’s Open Access collection",
-      href: "https://www.metmuseum.org/art/collection/search/45434",
-    },
   ],
 };

@@ -1,6 +1,7 @@
 import { clipSlide, freecadBracket } from "../clips";
 import { solidworksPerformance } from "../solidworks-performance";
 import type { AppGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const freecad: AppGuide = {
@@ -39,11 +40,7 @@ export const freecad: AppGuide = {
     {
       src: "/store-preview/guides/freecad-review/extruder.webp",
       alt: "A red and black 3D printer toolhead on a rail in FreeCAD, with its parts listed on the left",
-      credit: {
-        text: "Stealthburner CW2.5 by Voron Design contributors, GPL v3",
-        href: "https://github.com/VoronDesign/Voron-Stealthburner/blob/1572a42e6df5d2f0ddf04a2145be4dc9c3693723/CAD/Stealthburner_CW2.5_Assembly.step",
-        license: "https://www.gnu.org/licenses/gpl-3.0.html",
-      },
+      credit: works.stealthburner,
     },
     {
       src: "/store-preview/guides/freecad-review/carrier.webp",
@@ -52,11 +49,6 @@ export const freecad: AppGuide = {
     {
       src: "/store-preview/guides/freecad-review/drawing.webp",
       alt: "An A3 sheet in FreeCAD showing four views of the carrier and six dimensions",
-      credit: {
-        text: "A3 template by Benjamin May, CC0",
-        href: "https://github.com/FreeCAD/FreeCAD/blob/26.3/src/Mod/TechDraw/Templates/ISO/A3_Landscape_ISO5457_minimal.svg",
-        license: "https://creativecommons.org/publicdomain/zero/1.0/",
-      },
     },
     clipSlide(freecadBracket),
   ],
@@ -138,7 +130,6 @@ export const freecad: AppGuide = {
           alt: "Close view of the helical thread inside the bore in FreeCAD",
         },
       ],
-      credit: ["Our own part, modeled in FreeCAD."],
     },
     {
       kind: "images",
@@ -162,7 +153,6 @@ export const freecad: AppGuide = {
           alt: "A blue crescent beside the central hole highlights shared material in FreeCAD",
         },
       ],
-      credit: ["Our own part, modeled in FreeCAD."],
     },
     {
       kind: "images",
@@ -176,7 +166,6 @@ export const freecad: AppGuide = {
           alt: "FreeCAD shows the bent bracket next to the flat outline with five holes and a bend line",
         },
       ],
-      credit: ["Our own part, modeled in FreeCAD."],
     },
     {
       kind: "images",
@@ -195,7 +184,6 @@ export const freecad: AppGuide = {
           alt: "FreeCAD’s simulation with the tool lifted above the pocket and narrow strips at the corners",
         },
       ],
-      credit: ["Our own part, modeled in FreeCAD."],
     },
   ],
   takeaway:
@@ -207,11 +195,7 @@ export const freecad: AppGuide = {
       "SOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
   ],
-  credits: [
-    {
-      text: "SOLIDWORKS picture: This needs the Premium plan, $4,716 a year.",
-    },
-  ],
+  credits: [{ text: "SOLIDWORKS picture: needs the Premium plan." }],
   original: "solidworks",
   studies: {},
   questions: [

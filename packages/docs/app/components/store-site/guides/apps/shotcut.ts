@@ -1,4 +1,5 @@
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const shotcut: AppGuide = {
@@ -24,11 +25,7 @@ export const shotcut: AppGuide = {
     {
       src: "/store-preview/guides/capcut/color-shotcut.webp",
       alt: "Shotcut with its color tools beside a frozen waterfall",
-      credit: {
-        text: "Footage by anotherview, CC BY 3.0",
-        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: works.fjords,
       width: 3200,
       height: 2000,
     },
@@ -225,19 +222,7 @@ export const shotcut: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Footage: ",
-        {
-          text: "Aerial imagery of fjords and rivers in Arctic Norway",
-          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        },
-        " by anotherview, CC BY 3.0. Music: ",
-        {
-          text: "Frost Waltz",
-          href: "https://incompetech.com/music/royalty-free/licenses/",
-        },
-        " by Kevin MacLeod, CC BY 4.0.",
-      ],
+      credit: [...creditParts([works.fjords, works.macleod])],
     },
     {
       kind: "story",
@@ -278,19 +263,7 @@ export const shotcut: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Footage: ",
-        {
-          text: "Alexander Gerst’s Earth timelapses",
-          href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
-        },
-        ", European Space Agency, CC BY-SA 3.0 IGO. Music: ",
-        {
-          text: "Frost Waltz",
-          href: "https://incompetech.com/music/royalty-free/licenses/",
-        },
-        " by Kevin MacLeod, CC BY 4.0.",
-      ],
+      credit: [...creditParts([works.earth, works.macleod])],
     },
     {
       kind: "story",
@@ -330,19 +303,7 @@ export const shotcut: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Footage: ",
-        {
-          text: "Aerial imagery of fjords and rivers in Arctic Norway",
-          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        },
-        " by anotherview, CC BY 3.0. Music: ",
-        {
-          text: "Frost Waltz",
-          href: "https://incompetech.com/music/royalty-free/licenses/",
-        },
-        " by Kevin MacLeod, CC BY 4.0.",
-      ],
+      credit: [...creditParts([works.fjords, works.macleod])],
     },
     {
       kind: "story",

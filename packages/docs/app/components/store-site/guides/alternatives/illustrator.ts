@@ -4,14 +4,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
-  credits: [
-    {
-      text: "VectorCraft Pathfinder picture: VectorCraft 0.25.3, our own logo with Pathfinder open.",
-    },
-    {
-      text: "SVG-Edit picture: Shapes are recolored from the palette along the bottom of SVG-Edit 7.5.0.",
-    },
-  ],
   lead: "VectorCraft and SVG-Edit can each fix a simple logo. But what happens when a client sends you an Illustrator file, or a printer asks for one? **VectorCraft** has the tools for everyday drawing, and its makers say it opens .ai files. **SVG-Edit** is a small editor for changing an existing SVG. **Inkscape** is a free vector editor built around SVG.",
   overview:
     "Illustrator and VectorCraft’s web version share the same layout, and both let you hide or lock individual layers. **SVG-Edit opens in your browser. It needs an SVG copy of an Illustrator drawing.**",
@@ -171,21 +163,12 @@ export const illustratorAlternatives: AlternativesGuide = {
           alt: "A poster of a sailboat at sunset in SVG-Edit",
           width: 2560,
           height: 1600,
-          credit: {
-            text: "Our Tidal poster in SVG-Edit. Screenshot and artwork by Agent-Native.",
-          },
         },
         {
           src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp?v=1f28f24529",
           alt: "The green front tent of a campground icon selected in SVG-Edit 7.5.0, with the color palette along the bottom",
-          caption:
-            "Shapes are recolored from the palette along the bottom of SVG-Edit 7.5.0.",
           width: 2048,
           height: 1280,
-          credit: {
-            text: "Icon: U.S. National Park Service, public domain",
-            href: "https://github.com/nationalparkservice/symbol-library",
-          },
         },
         clipSlide(svgeditCampground),
       ],

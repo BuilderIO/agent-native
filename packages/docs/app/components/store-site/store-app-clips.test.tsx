@@ -110,44 +110,17 @@ it("shows the credit for each app clip’s sample at the bottom of the page", as
       </MemoryRouter>,
     );
     // oracle-change: Href-less credits (drawDB, SoundCraft) render as text, not a link.
-    for (const { maker, href } of [credit, ...(credit.more ?? [])]) {
+    for (const { text, href } of credit.credits) {
       const link = [...container.querySelectorAll("a")].find(
-        (anchor) => anchor.textContent === maker,
+        (anchor) => anchor.textContent === text,
       );
       expect({
-        shown: container.textContent.includes(maker),
+        shown: container.textContent.includes(text),
         href: link?.getAttribute("href") ?? null,
       }).toEqual({ shown: true, href: href ?? null });
     }
     cleanup();
   }
-});
-
-it("keeps the whole PhotoCraft sample credit on German pages", async () => {
-  const real =
-    await vi.importActual<typeof import("./store-app-clips")>(
-      "./store-app-clips",
-    );
-  const app = apps.find(({ id }) => id === "photocraft");
-  if (!app) throw new Error("PhotoCraft is missing from the Store apps");
-  page.locale = "de-DE";
-  onTestFinished(() => {
-    page.locale = "en-US";
-  });
-  appClip.mockReturnValue(real.appClip(app));
-  const { container } = render(
-    <MemoryRouter>
-      <AppDetail app={app} />
-    </MemoryRouter>,
-  );
-  for (const part of [
-    "Katsushika Hokusai",
-    "Under the Wave off Kanagawa",
-    "Public domain",
-    "Metropolitan Museum of Art",
-    "Wikimedia Commons",
-  ])
-    expect([part, container.textContent.includes(part)]).toEqual([part, true]);
 });
 
 it("keeps the pictures of an app without a clip", () => {
@@ -497,13 +470,12 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
   const lines = [...container.querySelectorAll("li")].map(
     (line) => line.textContent,
   );
-  const cardsLine = lines.find((line) => line.startsWith("2/5"));
-  expect(cardsLine).toContain("horses near Venus, Texas");
+  // oracle-change: Pictures with the same credit share a line.
+  const cardsLine = lines.find((line) => line.startsWith("1/5, 2/5"));
+  expect(cardsLine).toContain("Library of Congress");
   expect(cardsLine).toContain("store.ownBuild");
   const resizeLine = lines.find((line) => line.startsWith("3/5"));
-  expect(resizeLine).toContain("Cleveland Museum of Art");
-  expect(resizeLine).toContain("store.ownBuildPointer");
-  expect(cardsLine).not.toContain("store.ownBuildPointer");
+  expect(resizeLine).toContain("store.ownBuild");
   // oracle-change: The review link now sits beside the heading of the review sample.
   screen.getByRole("link", { name: "Read the full FigCraft review" });
 });

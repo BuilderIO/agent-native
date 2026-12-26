@@ -22,7 +22,6 @@ export const helio: AppGuide = {
     {
       src: "/store-preview/guides/ableton-live/helio-main.webp",
       alt: "Four parts in different colors in Helio’s note editor, with A Dorian and A Ionian named along the top",
-      caption: "This short tune comes with Helio.",
     },
   ],
   verdict: {
@@ -96,9 +95,6 @@ export const helio: AppGuide = {
   ],
   credits: [
     {
-      text: "Pictures: This short tune comes with Helio.",
-    },
-    {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
   ],
@@ -121,7 +117,6 @@ export const helio: AppGuide = {
           alt: "Helio’s example with its first section changed to a scale called Studio Blues, so some of the notes have moved",
         },
       ],
-      credit: ["The tune is the example that comes with Helio."],
     },
     {
       kind: "images",
@@ -135,7 +130,6 @@ export const helio: AppGuide = {
           alt: "Five arpeggio patterns in a Helio menu, from Alberti to Up and down, beside the notes one of them made",
         },
       ],
-      credit: ["The tune is the example that comes with Helio."],
     },
     {
       kind: "images",
@@ -149,7 +143,6 @@ export const helio: AppGuide = {
           alt: "A sixteen-note melody in Helio with the highest note raised and selected",
         },
       ],
-      credit: [],
     },
   ],
   notes: {

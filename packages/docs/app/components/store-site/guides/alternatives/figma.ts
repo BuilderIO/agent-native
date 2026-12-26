@@ -5,10 +5,10 @@ import {
   openpencilCard,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const img = "/store-preview/guides/figma-alternatives/";
-const wallet = "https://github.com/italia/design-it-wallet-ux-resources";
 const figcraftReadme =
   "https://github.com/storytold/figcraft/blob/f533b99c4247a59361053dc99c989ff48f6e2281/README.md";
 const designDocs = "https://www.agent-native.com/docs/template-design-features";
@@ -27,33 +27,21 @@ export const figmaAlternatives: AlternativesGuide = {
         width: 2880,
         height: 1800,
         alt: "A digital wallet web page open in Figma, with pages and layers on the left and page settings on the right",
-        credit: {
-          text: "IT-Wallet by Designers Italia",
-          href: wallet,
-          license: "https://creativecommons.org/licenses/by/4.0/",
-        },
+        credit: works.wallet,
       },
       {
         src: img + "component-figma.webp",
         width: 2880,
         height: 1800,
         alt: "A Download PDF button selected in Figma, with its component settings on the right",
-        credit: {
-          text: "IT-Wallet by Designers Italia",
-          href: wallet,
-          license: "https://creativecommons.org/licenses/by/4.0/",
-        },
+        credit: works.wallet,
       },
       {
         src: img + "text-figma.webp",
         width: 2880,
         height: 1800,
         alt: "A page heading selected in Figma, with its text style on the right",
-        credit: {
-          text: "IT-Wallet by Designers Italia",
-          href: wallet,
-          license: "https://creativecommons.org/licenses/by/4.0/",
-        },
+        credit: works.wallet,
       },
     ],
     review: {
@@ -119,8 +107,7 @@ export const figmaAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "FigCraft with a flat poster called First light, a yellow sun behind purple hills. The pointer drags the sun up into the sky and then back down behind the hills.",
-          caption:
-            "This is our own build with mods in it, not an untouched download.",
+          caption: "Our own build with mods in it.",
         }),
         clipSlide(figcraftRadius),
         {
@@ -128,10 +115,6 @@ export const figmaAlternatives: AlternativesGuide = {
           width: 2880,
           height: 1800,
           alt: "FigCraft with a poster, a programme cover and a ticket side by side, all showing Hokusai’s print of Mount Fuji. The poster is selected, with pages and layers on the left and its size and colors on the right.",
-          credit: {
-            text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
-            license: "https://creativecommons.org/publicdomain/zero/1.0/",
-          },
         },
         {
           src: "/store-preview/guides/figcraft/figcraft-developer.webp",
@@ -203,12 +186,7 @@ export const figmaAlternatives: AlternativesGuide = {
           width: 2880,
           height: 1800,
           alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",
-          caption:
-            "This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
-          credit: {
-            text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
-            license: "https://creativecommons.org/publicdomain/zero/1.0/",
-          },
+          caption: "Our own build with mods in it.",
         },
         clipSlide(openpencilCard),
         clipSlide(openpencilBadge),
@@ -278,14 +256,12 @@ export const figmaAlternatives: AlternativesGuide = {
           width: 1200,
           height: 750,
           alt: "A fitness website in Agent-Native Design, with layers on the left and a button’s settings on the right",
-          caption: "This is our own product picture.",
         },
         {
           src: "/store-preview/apps/design-2.webp",
           width: 1200,
           height: 750,
           alt: "The same fitness website in Agent-Native Design’s dark theme",
-          caption: "This is our own product picture.",
         },
       ],
       review: {
@@ -367,22 +343,9 @@ export const figmaAlternatives: AlternativesGuide = {
     },
   },
   credits: [
+    works.wallet,
     {
-      text: "IT-Wallet by Designers Italia",
-      href: wallet,
-      license: "https://creativecommons.org/licenses/by/4.0/",
-    },
-    {
-      text: "Design pictures: This is our own product picture.",
-    },
-    {
-      text: "FigCraft sun clip: This is our own build with mods in it, not an untouched download. We drew the pointer in; it follows the real mouse.",
-    },
-    {
-      text: "OpenPencil Mountain Weather picture: This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
-    },
-    {
-      text: "FigCraft Mountain Weather picture: This is our own build with mods in it, not an untouched download.",
+      text: "FigCraft and OpenPencil pictures: our own builds with mods in them.",
     },
   ],
 };

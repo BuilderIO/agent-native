@@ -28,7 +28,7 @@ export const clips: AppGuide = {
     width: 1184,
     height: 740,
     alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
-    caption: "Shown with the Copy chapters mod.",
+    caption: "Shown with our Copy chapters mod.",
   },
   slides: [],
   headline: "Does Agent-Native Clips feel like Loom?",
@@ -87,11 +87,7 @@ export const clips: AppGuide = {
       "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. We haven’t graded Loom on Customization.",
     ],
   ],
-  credits: [
-    {
-      text: "Pictures: One picture is shown with the Copy chapters mod.",
-    },
-  ],
+  credits: [{ text: "One picture is shown with our Copy chapters mod." }],
   original: "loom",
   notes: {
     length:

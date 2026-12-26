@@ -138,7 +138,6 @@ const jaJP = {
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
-    resizedPreview: "。プレビューは縮小してトリミングしています。",
     comfyResizeAlt:
       "ComfyUI のサイズ変更ステップと、その横に表示された縮小後の蝶の写真",
     comfyResizeCaption:
@@ -155,10 +154,7 @@ const jaJP = {
     cliSkills: "エージェントスキル",
     macApp: "Mac版アプリ。",
     ownBuild: "MODを加えた独自ビルドです。",
-    ownBuildPointer:
-      "MODを加えた独自ビルドです。クリップ内のポインターは後から描き加えたもので、実際のマウスの動きに沿っています。",
-    testServer:
-      "テスト用に用意した、全機能版のImmichサーバーです。日付の一部は架空のものです。",
+    exampleAnswer: "回答は例です。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
       "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",

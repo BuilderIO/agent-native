@@ -1,5 +1,6 @@
 import { clipSlide, kdenlivePlay } from "../clips";
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const kdenlive: AppGuide = {
@@ -28,33 +29,21 @@ export const kdenlive: AppGuide = {
     {
       src: "/store-preview/guides/premiere-pro/color-kdenlive.webp",
       alt: "Kdenlive with its color tools beside a frozen waterfall",
-      credit: {
-        text: "Footage by anotherview, CC BY 3.0",
-        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: works.fjords,
       width: 3200,
       height: 2000,
     },
     {
       src: "/store-preview/guides/premiere-pro/captions-kdenlive.webp",
       alt: "Kdenlive with captions on a scene from Tears of Steel",
-      credit: {
-        text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
-        href: "https://mango.blender.org/",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: works.tearsOfSteel,
       width: 3200,
       height: 2000,
     },
     {
       src: "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
       alt: "Kdenlive with its audio mixer open",
-      credit: {
-        text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
-        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: [works.fjords, works.macleod],
       width: 3200,
       height: 2000,
     },
@@ -229,14 +218,7 @@ export const kdenlive: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Footage: ",
-        {
-          text: "Tears of Steel",
-          href: "https://mango.blender.org/",
-        },
-        ", (CC) Blender Foundation, CC BY 3.0.",
-      ],
+      credit: [...creditParts([works.tearsOfSteel])],
     },
     {
       kind: "story",
@@ -270,19 +252,7 @@ export const kdenlive: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Footage: ",
-        {
-          text: "Aerial imagery of fjords and rivers in Arctic Norway",
-          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        },
-        " by anotherview, CC BY 3.0. Music: ",
-        {
-          text: "Frost Waltz",
-          href: "https://incompetech.com/music/royalty-free/licenses/",
-        },
-        " by Kevin MacLeod, CC BY 4.0.",
-      ],
+      credit: [...creditParts([works.fjords, works.macleod])],
     },
     {
       kind: "story",
