@@ -335,7 +335,7 @@ export const lucidchart: GuideData = {
     ],
   },
   gridIntro:
-    "We checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files and 10 older VDX files in the web editor. Only the VSDX test counts toward the grade. Its Visio export is limited to the Atlassian edition.",
+    "**Check how you’ll send diagrams back.** Lucidchart offers Visio export on paid plans. In draw.io that export requires the Atlassian edition.",
   feedback: [
     {
       name: "Lucidchart",
@@ -454,7 +454,7 @@ export const lucidchart: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to Excalidraw** if your diagrams start as conversations and speed matters more than polish.\n\n**Switch to Mermaid Live Editor** if your diagrams belong in documents or code and change often.\n\n**Switch to drawDB** if you mostly design databases.\n\n**Stay with Lucidchart** if your team shares a library of formal diagrams, needs its cloud and business icons, or trades Visio files.",
+    "Switch to Excalidraw if your diagrams start as conversations and speed matters more than polish.\n\nSwitch to Mermaid Live Editor if your diagrams belong in documents or code and change often.\n\nSwitch to drawDB if you mostly design databases.\n\nChoose draw.io for formal diagrams built from templates. Check imported labels before sharing.\n\n**Stay with Lucidchart if your team shares a library of formal diagrams**, needs its cloud and business icons, or trades Visio files.",
   links: [
     {
       label: "Lucidchart export options",
@@ -466,5 +466,5 @@ export const lucidchart: GuideData = {
     },
   ],
   method:
-    "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.\n\nIn drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We haven’t used Lucidchart ourselves. We relied on Lucid’s documentation and reports from people who use it.",
+    "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.\n\nIn drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We haven’t used Lucidchart ourselves. We relied on Lucid’s documentation and reports from people who use it.\n\nWe checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files and 10 older VDX files in the web editor. Only the VSDX test counts toward the grade.",
 };
