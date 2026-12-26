@@ -411,6 +411,12 @@ describe("Page browser journal recovery", () => {
         "Budget\nContract approved",
       ],
       [
+        "a word typed after one the page moved",
+        "Plan a\nPlan",
+        "Plan a Typed\nPlan",
+        "Plan Typed\nPlan a",
+      ],
+      [
         "an agent's word in a new line",
         "Budget\nContract",
         "Budget approved\nContract",
