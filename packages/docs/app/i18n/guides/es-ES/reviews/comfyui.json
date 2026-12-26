@@ -9,8 +9,8 @@
       "t": "Revisado en diciembre de 2026 · Documentación de ComfyUI 0.49.0"
     },
     "rev:comfyui:intro": {
-      "h": "084504de9be9",
-      "t": "El prompt sigue funcionando, pero ComfyUI te da los pasos de los que Midjourney suele encargarse. Esa configuración adicional merece la pena cuando quieres repetir una edición."
+      "h": "6306bc11b61e",
+      "t": "ComfyUI le permite conectar los pasos que convierten una instrucción en una imagen. La verdadera prueba llega después de la primera foto del producto, cuando necesita **aplicar la misma edición a todo un catálogo**."
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -57,8 +57,8 @@
       "t": "ComfyUI te permite guardar los pasos que hay detrás de una imagen y reutilizarlos gratis. ¿Compensa la configuración extra si en Midjourney puedes empezar con una frase?"
     },
     "rev:comfyui:v.intro": {
-      "h": "ce7e36a014cd",
-      "t": "ComfyUI es una herramienta gratuita para generar y editar imágenes con pasos que puedes guardar y reutilizar. **Es ideal para quienes repiten ediciones en una serie**, mientras que Midjourney es más fácil para probar una idea rápida."
+      "h": "6306bc11b61e",
+      "t": "ComfyUI le permite conectar los pasos que convierten una instrucción en una imagen. La verdadera prueba llega después de la primera foto del producto, cuando necesita **aplicar la misma edición a todo un catálogo**."
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
@@ -335,46 +335,6 @@
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Cómo lo medimos y cada ejecución"
-    },
-    "hl:comfyui[0].text": {
-      "h": "f872d1a0c12f",
-      "t": "…Me ha parecido una interfaz agradable cuando te acostumbras. Copia y pega un flujo de trabajo para empezar si no sabes por dónde empezar."
-    },
-    "hl:comfyui[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:comfyui[1].text": {
-      "h": "de0458251f0c",
-      "t": "Hace poco usé ComfyUI y la documentación decía que arrastrara una captura de pantalla de la configuración de un nodo para cargarla. No me lo podía creer, pero funcionó."
-    },
-    "hl:comfyui[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:comfyui[2].text": {
-      "h": "2dda1759d981",
-      "t": "Me encanta ejecutar Flux2 en local con ComfyUI."
-    },
-    "hl:comfyui[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:comfyui[3].text": {
-      "h": "e4091a16e312",
-      "t": "En ComfyUI, con el flujo de trabajo predeterminado de z-image, generar una sola imagen me llevó 399 segundos. Durante ese tiempo, el ordenador se quedó bloqueado y mis AirPods se quedaron sin sonido."
-    },
-    "hl:comfyui[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:comfyui[4].text": {
-      "h": "947b8a139375",
-      "t": "Por poner una pega, ComfyUI es muy, muy difícil de usar en una pantalla de tamaño normal con un trackpad."
-    },
-    "hl:comfyui[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/comfyui:ComfyUI:Compatibility.s": {
       "h": "ddde4f8d3b4a",

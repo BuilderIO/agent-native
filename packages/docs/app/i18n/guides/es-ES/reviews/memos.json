@@ -41,8 +41,8 @@
       "t": "**Puede guardar una foto de una página en Memos.** No encontramos ningún escáner en su guía.\n\nLa guía explica cómo dibujar en un boceto aparte o sobre una imagen, algo que no hemos probado.\n\nApple Notes permite escanear papel y escribir directamente en una nota."
     },
     "rev:memos:takeaway": {
-      "h": "2df017cfd342",
-      "t": "**Pásate a Memos si escribes muchas notas breves, quieres guardarlas en tu propio dispositivo y no te importa mantenerlo.** Quédate con Apple Notes si compartes listas con la familia, escaneas papel, escribes a mano o quieres tener tus notas en un iPhone sin configurar nada."
+      "h": "6f88293b0e63",
+      "t": "**Cámbiese a Memos si quiere organizar notas breves por etiquetas en un ordenador que gestione usted mismo.** Siga con Apple Notes si comparte listas con su familia, escanea documentos en papel, escribe a mano o quiere tener notas en un iPhone sin tener que configurar nada."
     },
     "rev:memos:feedback": {
       "h": "d37e2b8fa890",
@@ -53,8 +53,8 @@
       "t": "Memos es un flujo privado de notas breves con listas de tareas, tablas y etiquetas, en un ordenador o servidor que gestionas tú. Descubre qué implica pasar tus notas de Apple Notes."
     },
     "rev:memos:v.intro": {
-      "h": "56631a034400",
-      "t": "**Memos es una libreta gratuita para quienes guardan muchas notas breves y las encuentran por etiqueta o mediante la búsqueda.** Elíjala para listas e ideas personales, y siga usando Apple Notes si su familia necesita marcar elementos juntos."
+      "h": "7579e57ca0c7",
+      "t": "Memos reúne notas breves y listas de tareas en un feed con búsqueda. Si lo ejecuta usted mismo, se encarga de **mantener sus notas disponibles y con copias de seguridad**."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -83,6 +83,10 @@
     "rev:memos:v.bad[2]": {
       "h": "946deb57979b",
       "t": "**Por ahora, conserva Apple Notes.** No encontramos ninguna forma de importarlas en la página de importación de Memos. Pruébalo con notas nuevas antes de trasladar tu archivo."
+    },
+    "rev:memos:perf": {
+      "h": "c3336ca8e274",
+      "t": "**Apple Notes abrió una nota de unas 176,000 palabras en 0.14 segundos.** Memos tardó 0.79 segundos y AFFiNE, 18.3. Memos fue el más rápido al pegar el texto, con 0.40 segundos antes de Guardar, frente a 1.17 segundos en Apple Notes y 4 minutos 51 segundos en AFFiNE. Encontrar una palabra tardó 0.13 segundos en Memos con la búsqueda de Chrome, 0.19 en Apple Notes y 1.86 en AFFiNE. Con notas más breves, las diferencias pueden ser mucho menores."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -324,6 +328,26 @@
       "h": "4e29782be202",
       "t": "Apple Notes con #coast y #packing seleccionadas y dos notas coincidentes, «Viernes junto al mar» y «Picnic del sábado»"
     },
+    "orig:apple-notes:perf.summary": {
+      "h": "c3336ca8e274",
+      "t": "**Apple Notes abrió una nota de unas 176,000 palabras en 0.14 segundos.** Memos tardó 0.79 segundos y AFFiNE, 18.3. Memos fue el más rápido al pegar el texto, con 0.40 segundos antes de Guardar, frente a 1.17 segundos en Apple Notes y 4 minutos 51 segundos en AFFiNE. Encontrar una palabra tardó 0.13 segundos en Memos con la búsqueda de Chrome, 0.19 en Apple Notes y 1.86 en AFFiNE. Con notas más breves, las diferencias pueden ser mucho menores."
+    },
+    "orig:apple-notes:perf.scope": {
+      "h": "be5f17cabe97",
+      "t": "Tiempos medianos para una nota de unas 176,000 palabras, tres rondas por aplicación · 26 de diciembre de 2026"
+    },
+    "orig:apple-notes:perf.method": {
+      "h": "8c92ac1b9f62",
+      "t": "Medimos Apple Notes 4.13, AFFiNE 0.27.4 y Memos 26.11.3 el 26 de diciembre de 2026, en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Todas las aplicaciones recibieron la misma guía ficticia en Markdown, de unas 176,000 palabras. Repetimos cada tarea tres veces, alternamos qué aplicación empezaba y usamos el tiempo intermedio. La primera décima de segundo de diferencia con la aplicación más rápida no resta puntos. Hicimos las capturas seguidas. La diferencia mediana fue de 19 milisegundos para Apple Notes, 22 para AFFiNE y 28 para Memos."
+    },
+    "orig:apple-notes:perf.limits": {
+      "h": "74854dbcfc59",
+      "t": "Pegamos el texto en una nota en blanco y esperamos a que apareciera la última línea. Apple Notes mantuvo los símbolos de Markdown como texto. AFFiNE convirtió el texto en bloques con formato. Memos mostró las listas y casillas en su editor antes de que pulsáramos Guardar. El guardado quedó fuera del cronómetro. Para abrir la nota guardada, la seleccionamos en la lista y esperamos a que apareciera la primera pantalla de texto. Para la búsqueda, introdujimos una palabra que aparecía una sola vez, en la última línea. Tras unas pruebas iniciales sin cronometrar, decidimos esperar a que aparecieran tanto la línea como una coincidencia confirmada. Nos detuvimos en la primera captura correcta que permaneció inmóvil durante 0.2 segundos, sin contar ese tiempo de espera. Apple Notes guardó las notas en el Mac. Memos se ejecutó en el mismo Mac, en Chrome 159.0.8154.113. Un administrador aumentó el límite por nota de 8 a 1,024 KiB para que cupiera nuestra guía de 933 KiB. Memos no permite buscar dentro de una nota, así que usamos Chrome. AFFiNE se ejecutó sin conexión, detrás de un proxy que rechazaba las conexiones. Se bloqueó cada vez que lo cerramos sin conexión, una vez terminado el cronometraje. Volvimos a abrir cada guía guardada y comprobamos sus primeras y últimas líneas. No encontramos trabajo perdido."
+    },
+    "orig:apple-notes:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo medimos, y cada intento"
+    },
     "gr:reviews/memos:Apple Notes:Compatibility.s": {
       "h": "888cba28dacd",
       "t": "No hemos puntuado Apple Notes aquí, porque nuestra prueba comprobó cómo se importaban sus notas en AFFiNE y cómo volvían después."
@@ -355,22 +379,6 @@
     "gr:reviews/memos:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
-    },
-    "gr:reviews/memos:Apple Notes:Performance.s": {
-      "h": "b16bdb85c618",
-      "t": "No hemos puntuado la velocidad de Apple Notes ni de Memos. En una prueba con 10,000 notas, no encontramos tres tareas que duraran lo suficiente como para medirlas de forma justa."
-    },
-    "gr:reviews/memos:Apple Notes:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin puntuación"
-    },
-    "gr:reviews/memos:Memos:Performance.s": {
-      "h": "b16bdb85c618",
-      "t": "No hemos puntuado la velocidad de Apple Notes ni de Memos. En una prueba con 10,000 notas, no encontramos tres tareas que duraran lo suficiente como para medirlas de forma justa."
-    },
-    "gr:reviews/memos:Memos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin puntuación"
     }
   }
 }

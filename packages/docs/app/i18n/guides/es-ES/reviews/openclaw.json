@@ -57,8 +57,8 @@
       "t": "OpenClaw ejecuta un asistente de IA en un ordenador que usted controla. La edición que elija determina si puede trabajar según un horario."
     },
     "rev:openclaw:v.intro": {
-      "h": "02a9f51f7f72",
-      "t": "**Para tareas periódicas, elige la descarga oficial de OpenClaw.** La versión de Agent-Native tiene desactivados los horarios y las apps de chat.\n\nCon cualquiera de las dos versiones, tú eliges el modelo, pagas los costes de uso que correspondan y decides a qué puede acceder el asistente. Manus se encarga del ordenador por ti."
+      "h": "c224a34279e5",
+      "t": "OpenClaw es un asistente gratuito que funciona en tu propio ordenador con el modelo que elijas. Si quieres tener un informe listo cada mañana, piensa en **qué ocurre mientras tu portátil está apagado**."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -73,16 +73,20 @@
       "t": "**Puede leer y editar su memoria.** OpenClaw guarda notas en archivos que usted controla, así que puede seguir los cambios con un sistema de control de versiones."
     },
     "rev:openclaw:v.bad[0]": {
-      "h": "ce18ab5235ce",
-      "t": "**«Ask me» sigue permitiendo editar archivos de la carpeta de trabajo.** Puede modificarlos, y las tareas programadas necesitan comprobaciones de permisos aparte."
+      "h": "2ada48748ff8",
+      "t": "**La edición de aquí es limitada.** La edición de Agent-Native tiene desactivadas las tareas programadas y las aplicaciones de chat. Pagas los costes de uso del modelo y decides a qué puede acceder el asistente."
     },
     "rev:openclaw:v.bad[1]": {
-      "h": "f2c369c8f737",
-      "t": "**Usted mantiene el ordenador y lo actualiza.** Las tareas programadas requieren que el ordenador permanezca encendido. Una persona que dejó de usarlo comentó: «con cada actualización se estropeaba algo»."
+      "h": "ce18ab5235ce",
+      "t": "**«Pregúntame» sigue permitiendo editar la carpeta de trabajo.** Puede modificar archivos allí, y las tareas programadas necesitan comprobaciones de permisos independientes."
     },
     "rev:openclaw:v.bad[2]": {
+      "h": "f2c369c8f737",
+      "t": "**Tú te encargas del equipo y de las actualizaciones.** Las tareas programadas necesitan un ordenador encendido, y una persona que dejó de usarlo comentó que «con cada actualización se estropeaba algo»."
+    },
+    "rev:openclaw:v.bad[3]": {
       "h": "eca4f1ad92ce",
-      "t": "**Usted se encarga de los retoques finales.** Manus incluye editores en pantalla para diapositivas y sitios web. No encontramos un editor visual equivalente en la documentación de OpenClaw."
+      "t": "**Tú haces los retoques finales.** Manus incluye editores en pantalla para diapositivas y sitios web, mientras que no encontramos ningún editor visual equivalente en la documentación de OpenClaw."
     },
     "rev:openclaw:win.alt": {
       "h": "a14abee8aca8",
@@ -439,38 +443,6 @@
     "orig:manus:st:openclaw-skills.credit[4]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "hl:openclaw[0].text": {
-      "h": "925ec93ae9ad",
-      "t": "Publicó un itinerario diario para todos en nuestro grupo de WhatsApp y se encargó de todo el «trabajo pesado» que detesto hacer como la persona que organiza el viaje del «grupo de amigos»."
-    },
-    "hl:openclaw[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:openclaw[1].text": {
-      "h": "2ea6dfc9f9f5",
-      "t": "Sobre todo, es simplemente mi LLM principal para el día a día, al que accedo por WhatsApp, pero, en vez de tener la memoria bloqueada con un proveedor concreto, está guardada en el control de versiones, donde puedo leerla y editarla."
-    },
-    "hl:openclaw[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:openclaw[2].text": {
-      "h": "a91a7a94e5c6",
-      "t": "Una vez usé OpenClaw para una tarea de investigación de mercado a medida y funcionó a la perfección."
-    },
-    "hl:openclaw[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:openclaw[3].text": {
-      "h": "e619becf9268",
-      "t": "bueno, sigo queriendo usarlo, pero el primer día que probé openclaw + opus, me costó unos ~$500..."
-    },
-    "hl:openclaw[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/openclaw:Manus:Compatibility.s": {
       "h": "81cd52d8fc8c",

@@ -37,12 +37,12 @@
       "t": "Funciones"
     },
     "rev:librecad:tradeoff": {
-      "h": "a7570e13d394",
-      "t": "**LibreCAD funcionó mejor cuando pudimos terminar el trabajo en una sola hoja.** Editamos bloques, ajustamos cotas a los puntos finales y rellenamos anillos sin tapar sus huecos. Las copias guardadas perdieron los diseños de página y LibreCAD no tiene ninguna herramienta para colocar varias vistas a escala en una hoja. Muchas de las funciones que faltan son herramientas de AutoCAD para trabajos en 3D, archivos vinculados y proyectos con muchas hojas. Para un plano o una pieza plana, empieza por las capas, los bloques, los ajustes y DXF."
+      "h": "4279a3e47888",
+      "t": "**LibreCAD ha funcionado mejor cuando podíamos terminar el trabajo en una sola hoja.** Editamos bloques, ajustamos las cotas a los puntos finales y rellenamos anillos sin tapar los huecos.\n\nLas copias guardadas perdieron las composiciones de página, y LibreCAD no tiene ninguna herramienta para colocar varias vistas a escala en una hoja. Muchas de las filas que faltan corresponden a herramientas de AutoCAD para trabajar en 3D, archivos vinculados y proyectos con muchas hojas.\n\nPara un plano de planta o una pieza plana, fíjese primero en las capas, los bloques, las referencias a objetos y DXF."
     },
     "rev:librecad:takeaway": {
-      "h": "2b9ce087b57c",
-      "t": "**Usaríamos LibreCAD para anotar un plano DXF o dibujar una pieza para una sola hoja.** Puedes trabajar con coordenadas, mantener la coherencia entre símbolos y comprobar una cota conocida en el PDF exportado. La nota de Funciones es baja porque la comparamos con las herramientas profesionales de AutoCAD, incluido el modelado 3D y los conjuntos de hojas. Si solo necesitas dibujos sencillos en 2D, puedes prescindir de muchas de ellas.\n\n**Mantendríamos AutoCAD si el contrato exige DWG o un conjunto de diseños editables.** Que un plano se lea bien no indica qué ha pasado con las hojas. Conserva los originales hasta que la otra persona haya comprobado la copia."
+      "h": "0f8853817b85",
+      "t": "**Usaríamos LibreCAD para anotar un plano de planta en DXF o dibujar una pieza para una sola hoja.** Puede trabajar con coordenadas, mantener los símbolos uniformes y comprobar una medida conocida en el PDF exportado. Su nota en Funciones es baja porque la comparamos con las herramientas profesionales de AutoCAD, incluido el modelado 3D y los conjuntos de planos. Si solo necesita dibujos sencillos en 2D, puede prescindir de muchas de ellas.\n\n**Nos quedaríamos con AutoCAD si el contrato exige DWG o un conjunto de composiciones editables.** Hojas enteras pueden volver vacías.\n\nIntercambie primero una muestra y conserve los originales hasta que el destinatario haya comprobado la copia."
     },
     "rev:librecad:feedback": {
       "h": "2df6a12d2e1d",
@@ -53,8 +53,8 @@
       "t": "LibreCAD permite dibujar planos y piezas en 2D para intercambiarlos como DXF e imprimirlos en una hoja PDF a escala. Descubre cómo conserva las hojas, las unidades y el texto al guardar y volver a abrir los archivos."
     },
     "rev:librecad:v.intro": {
-      "h": "df84ca8d698c",
-      "t": "**LibreCAD es una aplicación gratuita de dibujo técnico 2D para crear planos en capas e imprimirlos a escala.** Si un cliente necesita editar planos en AutoCAD, intercambie primero un archivo de prueba, porque las hojas completas pueden volver vacías."
+      "h": "7f9695d478c7",
+      "t": "LibreCAD es una app gratuita para dibujar planos 2D a escala. **¿Recibirá su cliente las mismas hojas** después de que edite un plano de planta?"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -301,8 +301,8 @@
       "t": "¿Las etiquetas de un plano de corte se verán bien?"
     },
     "rev:librecad:story:part-labels.body": {
-      "h": "1def47d07176",
-      "t": "**Vimos instrucciones de fuente en las etiquetas de un plano de corte y rombos en lugar de algunas letras cirílicas.** Pida un PDF de referencia para distinguir un problema de visualización de un número de pieza incorrecto."
+      "h": "0ff0202eac18",
+      "t": "**Pida un PDF de referencia** para distinguir un problema de visualización de un número de pieza incorrecto. Vimos indicaciones de fuentes en las etiquetas de un plano de corte y rombos en lugar de algunas letras cirílicas."
     },
     "rev:librecad:story:part-labels.img[0].alt": {
       "h": "d47b4c71d6a2",
@@ -525,8 +525,8 @@
       "t": "LibreCAD no tiene ninguna herramienta para resaltar los cambios entre dos dibujos."
     },
     "orig:autocad:plans": {
-      "h": "a86823428aaa",
-      "t": "Autodesk ofrece AutoCAD por $2,095 al año o $260 al mes para una licencia individual en EE. UU., con una prueba de 15 días. Consultado en diciembre de 2026."
+      "h": "c61dafb50eab",
+      "t": "AutoCAD cuesta **2.095 $ al año o 260 $ al mes** para una licencia individual en EE. UU., con una prueba de 15 días. Comprobado en diciembre de 2026."
     },
     "orig:autocad:guideLink": {
       "h": "3f41a83d8f70",

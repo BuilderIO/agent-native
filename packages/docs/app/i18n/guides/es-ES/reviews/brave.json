@@ -9,8 +9,8 @@
       "t": "Diciembre de 2026 · Brave 1.101.67 para Mac · Basado en la documentación y en nuestra prueba de velocidad de 1.101.68"
     },
     "rev:brave:intro": {
-      "h": "ac172128afd6",
-      "t": "Brave es un navegador parecido a Chrome que incluye bloqueo de anuncios, pensado para quienes usan Chrome y quieren ver menos anuncios sin renunciar a sus extensiones. El inconveniente es la sincronización: las pestañas y contraseñas se comparten mediante Brave en cada dispositivo, no a través de su cuenta de Google."
+      "h": "9cfa666d3326",
+      "t": "Brave es un navegador parecido a Chrome que bloquea anuncios de serie. **¿Puede mostrarte menos anuncios sin que tengas que renunciar a tus extensiones, pestañas y contraseñas?**"
     },
     "rev:brave:choice": {
       "h": "e08cc72466cb",
@@ -41,8 +41,8 @@
       "t": "Funciones"
     },
     "rev:brave:tradeoff": {
-      "h": "91ff1df2b280",
-      "t": "**La mayor diferencia está en lo que ocurre antes de instalar un bloqueador de anuncios.** Chrome filtra los anuncios más intrusivos. Brave afirma que Shields bloquea por defecto los anuncios y rastreadores de terceros."
+      "h": "96f89f9758e1",
+      "t": "**La mayor diferencia está en lo que ocurre antes de instalar un bloqueador de anuncios.** Chrome filtra los anuncios más intrusivos. Brave afirma que Shields bloquea de forma predeterminada los anuncios y rastreadores de terceros. Las pestañas y contraseñas se sincronizan mediante Brave en cada dispositivo, no a través de tu cuenta de Google, así que instala Brave también en el móvil si quieres compartirlas."
     },
     "rev:brave:takeaway": {
       "h": "a095106f0021",
@@ -57,8 +57,8 @@
       "t": "Brave es ideal para quienes usan Chrome y quieren bloquear anuncios de serie y acceder a Chrome Web Store. Quédate con Chrome si dependes de Google para sincronizar tus dispositivos."
     },
     "rev:brave:v.intro": {
-      "h": "bf7441191557",
-      "t": "**Merece la pena probar Brave si quieres ver menos anuncios y te gusta cómo funciona Chrome.** Antes de ponerlo como navegador predeterminado, abre una página en el ordenador y comprueba si puedes continuar donde lo dejaste en el teléfono. Iniciar sesión en Google no basta."
+      "h": "9a171ff0ff3b",
+      "t": "Brave se parece mucho a Chrome y ya tiene activado el bloqueo de anuncios. Antes de convertirlo en tu navegador predeterminado, **¿puedes retomar en el móvil lo que estabas haciendo en el ordenador**?"
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",
@@ -515,38 +515,6 @@
     "orig:google-chrome:perf.short[0ef479e0d8e9]": {
       "h": "cfcfb09e5a4e",
       "t": "Dibujar miniaturas"
-    },
-    "hl:brave[0].text": {
-      "h": "b24d82db8f8d",
-      "t": "Rápido, consume poca batería, no he visto ni un solo anuncio desde que uso Brave."
-    },
-    "hl:brave[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:brave[1].text": {
-      "h": "638b5c4d80ca",
-      "t": "Brave es el único navegador basado en Chromium que conozco que sigue admitiendo Manifest V2 para UBlock Origin, algo esencial para mi caso de uso."
-    },
-    "hl:brave[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:brave[2].text": {
-      "h": "899461998427",
-      "t": "Muchos sitios web que antes no me mostraban esos captchas ni capas de protección de Cloudflare han empezado a aparecer con frecuencia."
-    },
-    "hl:brave[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:brave[3].text": {
-      "h": "a6ac9c4c3623",
-      "t": "Dejé de usar Brave después de que empezaran a meter anuncios en la pantalla de bienvenida."
-    },
-    "hl:brave[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
     },
     "gr:reviews/brave:Brave:Compatibility.s": {
       "h": "c5973820b517",

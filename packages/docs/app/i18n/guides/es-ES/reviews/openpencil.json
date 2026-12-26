@@ -9,8 +9,8 @@
       "t": "Diciembre de 2026 · Comprobaciones de archivos en la aplicación de escritorio OpenPencil 0.18.0. Get instala una versión web dentro de Agent-Native."
     },
     "rev:openpencil:intro": {
-      "h": "8b033493b835",
-      "t": "Si usa Figma, reconocerá las capas de la izquierda y los ajustes de la selección de la derecha. Puede editar un archivo .fig local sin tener una cuenta, pero compruebe el resultado en Figma antes de enviarlo."
+      "h": "8ff9cbc625f0",
+      "t": "OpenPencil te permite editar un archivo local de Figma sin tener una cuenta. Si cambias un encabezado, **¿qué más cambia cuando el archivo vuelve a Figma?**"
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -45,8 +45,8 @@
       "t": "La documentación incluye el diseño automático, los componentes y las variables, **pero todavía no se admiten enlaces entre pantallas de un prototipo.** La versión de Agent-Native tampoco incluye salas en directo ni bibliotecas alojadas."
     },
     "rev:openpencil:takeaway": {
-      "h": "2114e5e4727b",
-      "t": "**Elige OpenPencil para hacer pequeños cambios y exportar archivos locales de Figma sin tener una cuenta.** Sigue con Figma para crear prototipos y usar plugins y bibliotecas compartidas."
+      "h": "30ec72cf568c",
+      "t": "**Elige OpenPencil para hacer pequeños cambios y exportar** archivos locales de Figma sin tener una cuenta. Revisa el texto en Figma antes de volver a enviarlo.\n\nSigue usando Figma para crear prototipos, usar plugins y compartir bibliotecas."
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
@@ -57,8 +57,8 @@
       "t": "OpenPencil te permite editar gratis archivos locales de Figma. Descubre cómo gestiona los cambios de diseño y qué echarás en falta de los prototipos, los plugins y las bibliotecas de equipo."
     },
     "rev:openpencil:v.intro": {
-      "h": "2cd18e4ba8e3",
-      "t": "**OpenPencil es práctico cuando alguien te envía un archivo de Figma para revisarlo, retocarlo o exportarlo.** Notarás sus limitaciones al presentar un flujo o crear un sistema de diseño."
+      "h": "8ff9cbc625f0",
+      "t": "OpenPencil te permite editar un archivo local de Figma sin tener una cuenta. Si cambias un encabezado, **¿qué más cambia cuando el archivo vuelve a Figma?**"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -513,8 +513,8 @@
       "t": "Ambas permiten dibujar rectángulos, elipses, líneas y formas personalizadas."
     },
     "orig:figma:plans": {
-      "h": "dcdc412d4f4c",
-      "t": "El plan gratuito de Figma incluye borradores ilimitados y una cantidad diaria de créditos de IA. Un asiento Full de diseño en el plan Professional cuesta **$16 al mes con facturación anual, o $20 mes a mes**. Los asientos Developer cuestan $12 o $15, y los asientos Collab, $3 o $5. Los asientos Full cuestan $55 en Organization y $90 en Enterprise, ambos con facturación anual. Las personas que solo ven y comentan no pagan. Comprobado en diciembre de 2026."
+      "h": "efd13c80f800",
+      "t": "Puedes **ver y comentar gratis**. El plan gratuito de Figma también incluye borradores ilimitados y una cantidad diaria de créditos de IA.\n\nEn Professional, una licencia Full cuesta $16 al mes con facturación anual o $20 al mes con facturación mensual. Una licencia Dev cuesta $12 al mes con facturación anual o $15 al mes con facturación mensual, y una licencia Collab cuesta $3 o $5, respectivamente.\n\nUna licencia Full cuesta $55 al mes en Organization o $90 en Enterprise, ambos con facturación anual. Precios consultados en diciembre de 2026."
     },
     "orig:figma:guideLink": {
       "h": "691a7b678b43",
@@ -571,22 +571,6 @@
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Cómo lo medimos y cada ronda"
-    },
-    "hl:openpencil[0].text": {
-      "h": "3af85a2bb102",
-      "t": "Llevo un tiempo usando OpenPencil como sustituto directo de Figma y me funciona bien para lo que necesito."
-    },
-    "hl:openpencil[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:openpencil[1].text": {
-      "h": "de4f162dc075",
-      "t": "Probé openpencil y me pareció muy lento y, en general, distrae de lo que quiero hacer."
-    },
-    "hl:openpencil[1].source": {
-      "h": "2cbd504c585d",
-      "t": "Foro Open Source Design, 2026"
     },
     "gr:reviews/openpencil:Figma:Performance.s": {
       "h": "98bfb9f72a50",

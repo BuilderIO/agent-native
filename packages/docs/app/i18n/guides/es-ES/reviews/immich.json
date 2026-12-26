@@ -9,8 +9,8 @@
       "t": "Diciembre de 2026 · Immich 4.0.1 · Versión completa, según sus guías"
     },
     "rev:immich:intro": {
-      "h": "90300c23c642",
-      "t": "Si usa Google Photos, la cronología y los álbumes le resultarán familiares. Con la versión completa de Immich, alguien de su familia también tendrá que encargarse del servidor."
+      "h": "cff2bc48af16",
+      "t": "Immich te permite guardar las fotos de tu familia en tus propios discos. Si toda la familia lo usa, también asumes **la tarea de mantener las copias de seguridad de todos al día**."
     },
     "rev:immich:choice": {
       "h": "4d72c5faaeaa",
@@ -45,8 +45,8 @@
       "t": "Las guías de Immich explican cómo hacer copias de seguridad del teléfono, buscar por descripción, agrupar caras y compartir álbumes. **Google Photos también permite eliminar objetos y, en los teléfonos compatibles, hacer preguntas sobre las fotos.**"
     },
     "rev:immich:takeaway": {
-      "h": "5565b4929517",
-      "t": "**Elija Immich si tiene una biblioteca grande, un ordenador para alojarla y un plan de copias de seguridad.** Quédese con Google Photos si prefiere evitar ese trabajo, o use ambos durante unos meses antes de decidir."
+      "h": "a91f5dbcf15d",
+      "t": "**Elige Immich si puedes alojar y hacer copias de seguridad de tu biblioteca.** Para hacer copias de seguridad del móvil y buscar por caras, ejecuta el servidor completo.\n\nLa versión de aquí te permite explorar fotos en un ordenador Linux. Sigue con Google Photos si prefieres dejar el mantenimiento del servidor en manos de otra persona, o usa ambos durante unos meses antes de decidirte."
     },
     "rev:immich:feedback": {
       "h": "97d0ad13ef5e",
@@ -57,8 +57,8 @@
       "t": "La versión completa de Immich guarda copias de seguridad de las fotos de tu móvil en un servidor que gestionas tú y te permite encontrarlas por cara o descripción."
     },
     "rev:immich:v.intro": {
-      "h": "719e2ef4b6f9",
-      "t": "Immich permite a las familias organizar fotos en un almacenamiento que gestionan por su cuenta. **Elija la versión completa para hacer copias de seguridad del teléfono y buscar caras**, o la versión Agent-Native para explorar las fotos en un solo ordenador Linux."
+      "h": "cff2bc48af16",
+      "t": "Immich te permite guardar las fotos de tu familia en tus propios discos. Si toda la familia lo usa, también asumes **la tarea de mantener las copias de seguridad de todos al día**."
     },
     "rev:immich:v.good[0]": {
       "h": "0047c644a081",
@@ -349,8 +349,8 @@
       "t": "Hacker News, 2026"
     },
     "orig:google-photos:plans": {
-      "h": "7339c4a85fec",
-      "t": "Google ofrece 15 GB gratis, compartidos con Gmail y Drive. En EE. UU., 100 GB cuestan $1.99 al mes y 5 TB cuestan $19.99. Datos comprobados en diciembre de 2026."
+      "h": "611a4c5f65d0",
+      "t": "Google te ofrece **15 GB gratis**, compartidos con Gmail y Drive.\n\nEn EE. UU., 100 GB cuestan $1.99 al mes y 5 TB cuestan $19.99. Precios consultados en diciembre de 2026."
     },
     "orig:google-photos:guideLink": {
       "h": "28c8b507fe05",
@@ -383,46 +383,6 @@
     "orig:google-photos:st:immich-share-an-album.credit[0]": {
       "h": "9412e72e0be9",
       "t": "Immich"
-    },
-    "hl:immich[0].text": {
-      "h": "5032ee64c954",
-      "t": "Da mucha tranquilidad hacer copias de seguridad en mi NAS y no tener que apañármelas con mis 15GB de almacenamiento gratuito (o pagar a Google por más)."
-    },
-    "hl:immich[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:immich[1].text": {
-      "h": "4d21181f5ade",
-      "t": "Una de las cosas más geniales que he descubierto con Immich es que puedes compartir el enlace de un álbum con un grupo de amigos y todos pueden subir y descargar fotos de ese álbum sin crear una cuenta."
-    },
-    "hl:immich[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:immich[2].text": {
-      "h": "4ec8e24315bc",
-      "t": "Cuando me pasé a Immich, las aplicaciones para móviles eran un poco inestables, pero las han mejorado hace poco y ahora van genial."
-    },
-    "hl:immich[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:immich[3].text": {
-      "h": "bf7dbceaf35f",
-      "t": "Sí, compartir es uno de los grandes problemas de Immich. Tienes que hacer pública toda tu instancia para que los enlaces compartidos sean accesibles públicamente (y no hay forma de proteger las cuentas de usuario con la autenticación en 2 pasos) o crear cuentas de usuario para las personas con las que quieras compartir…"
-    },
-    "hl:immich[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:immich[4].text": {
-      "h": "90791c865f94",
-      "t": "Synology Photos completó la sincronización inicial en unas horas, mientras que Immich tardó varios días."
-    },
-    "hl:immich[4].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
     },
     "gr:reviews/immich:Google Photos:Compatibility.s": {
       "h": "8b14a03eeb66",
@@ -457,16 +417,16 @@
       "t": "No probado"
     },
     "gr:reviews/immich:Immich:Performance.s": {
-      "h": "32ffbabfc537",
-      "t": "En nuestra prueba, Immich subió las 520 fotos, pero el álbum mostró errores hasta que lo volvimos a cargar después de que Immich terminara de crear las miniaturas. No pudimos comparar las velocidades de subida porque el servidor de Ente alojado por nuestra cuenta no aceptó todo el lote."
+      "h": "d3cc1a521557",
+      "t": "En una prueba con 300 fotos, Immich y Ente volvieron a cargar la biblioteca en menos de un segundo. Es demasiado rápido para que nuestra prueba permita compararlos de forma justa, así que solo pudimos evaluar dos de las tres tareas necesarias para obtener una nota de velocidad."
     },
     "gr:reviews/immich:Immich:Performance.st": {
       "h": "f83d298e6751",
       "t": "Sin calificar"
     },
     "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "932f2fd1ce72",
-      "t": "En una prueba sin límite de tiempo, un servidor de Ente alojado por nuestra cuenta y con el límite de solicitudes predeterminado aceptó 400 de las 520 fotos de un lote. Rechazó las otras 120 por ser demasiadas solicitudes. El código de la aplicación web marca esas subidas como fallidas y solo vuelve a intentarlo cuando se le indica. No pudimos comparar las velocidades de subida con Immich."
+      "h": "2e58365efe0c",
+      "t": "Un servidor de Ente alojado por cuenta propia con el límite de velocidad predeterminado solo aceptó 400 de las 520 fotos de un lote, así que hicimos la prueba con 300. Con esa cantidad, Ente e Immich volvieron a cargar la biblioteca en menos de un segundo. Es demasiado rápido para que nuestra prueba permita compararlos de forma justa, así que solo pudimos evaluar dos de las tres tareas necesarias para obtener una nota de velocidad."
     },
     "gr:reviews/immich:Ente Photos:Performance.st": {
       "h": "f83d298e6751",

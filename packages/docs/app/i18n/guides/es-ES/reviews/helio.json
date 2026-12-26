@@ -41,16 +41,16 @@
       "t": "**Helio puede repetir un fragmento mientras trabaja en él.** Live permite lanzar distintos grupos de clips mientras toca.\n\nSi está probando un final nuevo en su escritorio, el historial de versiones de Helio también le permite conservar el anterior."
     },
     "rev:helio:takeaway": {
-      "h": "ba8398bee3e3",
-      "t": "**Elija Helio si piensa en melodías y acordes y quiere un espacio tranquilo para desarrollarlos**, si usa Linux o si le interesa explorar escalas que nunca ha tocado. Es gratis, así que no cuesta nada usarlo junto a Ableton Live.\n\n**Quédese con Ableton Live para grabar audio, actuar en directo o mezclar.** Si quiere ritmos y sonidos integrados sin pagar, openDAW es la mejor opción gratuita."
+      "h": "077e7589e80a",
+      "t": "**Elige Helio si piensas en melodías y acordes y quieres un lugar tranquilo para darles forma**, si usas Linux o si te interesa explorar escalas que nunca has tocado. Necesitarás otra aplicación para grabar voces o guitarra y mezclar la canción.\n\nEs gratis, así que no te cuesta nada usarlo junto a Ableton Live.\n\n**Quédate con Ableton Live para grabar audio, actuar en directo o mezclar.** Si quieres crear ritmos y usar sonidos integrados sin pagar, openDAW es la mejor opción gratuita."
     },
     "rev:helio:desc": {
       "h": "2bed4b41d73a",
       "t": "Helio es una aplicación gratuita para escribir melodías y acordes en una misma cuadrícula de notas. Para grabar voces o guitarra y mezclar, necesitas otra aplicación."
     },
     "rev:helio:v.intro": {
-      "h": "7b65e3406fae",
-      "t": "Helio es una app gratuita para escribir melodías y acordes, con todas las partes en una sola cuadrícula. **Es una buena opción si primero desarrolla la melodía** o quiere ayuda para mantenerse dentro de una escala que no conoce.\n\nSe parece más a un cuaderno de composición que a un estudio. Necesitará otra app para grabar voces o guitarra y mezclar la canción."
+      "h": "7c1b26934dd9",
+      "t": "Helio es una app gratuita para escribir melodías y acordes, con todas las partes en una cuadrícula. Hace mucho menos que Ableton Live. **¿Te ayudaría a terminar la canción o te dejaría atascado a mitad?**"
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -403,38 +403,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Cinco patrones de arpegio en un menú de Helio, desde Alberti hasta Up and down, junto a las notas que creó uno de ellos"
-    },
-    "hl:helio[0].text": {
-      "h": "285936d831de",
-      "t": "Tengo que decir que, hasta ahora, mi función favorita es la rueda de sugerencias de acordes (no sé si esta interfaz tiene un nombre)."
-    },
-    "hl:helio[0].source": {
-      "h": "449545b8d69d",
-      "t": "Hacker News, 2017"
-    },
-    "hl:helio[1].text": {
-      "h": "40fb4d6ae3b2",
-      "t": "Me gustó mucho la interfaz de esta app. Es muy fluida y tiene un aspecto increíble."
-    },
-    "hl:helio[1].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
-    },
-    "hl:helio[2].text": {
-      "h": "cebc42bc5828",
-      "t": "Aunque tiene todas estas funciones poco comunes, no existe, por ejemplo, el Mi bemol. Solo existe el Re sostenido."
-    },
-    "hl:helio[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:helio[3].text": {
-      "h": "8fd8a95db4bf",
-      "t": "Aunque parece bastante completa y pulida, la versión para Android era un poco molesta de usar."
-    },
-    "hl:helio[3].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
     },
     "gr:reviews/helio:Ableton Live:Performance.s": {
       "h": "b89f13cf6a1a",

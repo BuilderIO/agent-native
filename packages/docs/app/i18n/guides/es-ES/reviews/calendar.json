@@ -5,8 +5,8 @@
       "t": "Reseña de Agent-Native Calendar 2027: ¿merece la pena añadirlo a Google Calendar?"
     },
     "rev:calendar:edition": {
-      "h": "72f2560678de",
-      "t": "Reseñado en diciembre de 2026"
+      "h": "b82c9a8604dc",
+      "t": "Revisado en diciembre de 2026. La versión web más reciente, independiente de la versión de código abierto."
     },
     "rev:calendar:choice": {
       "h": "707e54a567a8",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar es una aplicación gratuita que funciona con tu Google Calendar. Descubre para quién es, qué puede ver y guardar, y cuándo Google Calendar ya es suficiente."
     },
     "rev:calendar:v.intro": {
-      "h": "02c4c9a97d39",
-      "t": "**Si solo necesitas un enlace para reservar, empieza con Google Calendar.** Sus cuentas personales gratuitas ya incluyen una página de reservas.\n\nEl motivo para probar Agent-Native Calendar es añadir herramientas como Focus Blocks a tu agenda actual. Esta app alfa gratuita es nuestra.\n\nHemos analizado la versión web más reciente, que es independiente de la versión de código abierto."
+      "h": "cbe9e0d73eac",
+      "t": "Agent-Native Calendar, que desarrollamos, funciona con el Google Calendar que ya tiene y añade herramientas como Focus Blocks. Google ya le ofrece una página de reservas gratis, así que **¿qué haría que valiera la pena abrir una segunda app de calendario**?"
     },
     "rev:calendar:v.good[0]": {
       "h": "8a4d12d2d804",
@@ -69,8 +69,12 @@
       "t": "**La aplicación de Google sigue funcionando junto a esta.** Mantenla en tu teléfono, con las notificaciones activadas, para recibir avisos."
     },
     "rev:calendar:v.bad[0]": {
+      "h": "09ff9c869025",
+      "t": "**Es una versión alfa gratuita.** Pruébela con eventos que no le importe perder."
+    },
+    "rev:calendar:v.bad[1]": {
       "h": "66238042b524",
-      "t": "**Compruébalo antes de aceptar reservas de pago.** No pudimos confirmar si Agent-Native Calendar permite cobrar o hacer tus propias preguntas a los invitados."
+      "t": "**Compruébelo antes de aceptar reservas de pago.** No pudimos confirmar si Agent-Native Calendar permite cobrar pagos o hacer sus propias preguntas a los invitados."
     },
     "rev:calendar:win.alt": {
       "h": "f00538e19e98",

@@ -45,8 +45,8 @@
       "t": "Sobre el papel, Kdenlive iguala a Premiere Pro en casi todas las funciones de uso diario, incluidos el montaje multicámara, los proxies y la estabilización de planos movidos. También permite crear subtítulos a partir del habla y recortar a una persona, pero primero hay que configurarlo.\n\n**Las carencias aparecen cuando hay otras personas involucradas.** Kdenlive no abrió nuestros proyectos de Premiere Pro.\n\nSu mezclador permite ajustar el volumen de cada pista, pero no encontramos forma de grabar los movimientos de los faders. Kdenlive puede ajustar la mezcla al estándar de sonoridad para emisión, aunque no encontramos un medidor de sonoridad para comprobarlo."
     },
     "rev:kdenlive:takeaway": {
-      "h": "46e100b3409e",
-      "t": "**Elija Kdenlive si crea sus propios vídeos de principio a fin** y quiere dejar de pagar por un editor. También es el siguiente paso natural cuando un editor sencillo se le queda corto.\n\nHaga un vídeo de verdad con él antes de cancelar nada.\n\n**Quédese con Premiere Pro si sus clientes o compañeros le envían proyectos de esa aplicación**, o si su trabajo depende de After Effects.\n\n**Quédese con Final Cut Pro si le encanta su línea de tiempo magnética**, porque Kdenlive no tiene nada parecido.\n\n**Quédese con CapCut si edita en el móvil** o parte de sus vídeos prediseñados."
+      "h": "e20eb6289399",
+      "t": "**Elige Kdenlive si haces tus propios vídeos de principio a fin** y quieres dejar de pagar por un editor. También es el siguiente paso natural cuando un editor sencillo empieza a quedarse corto.\n\nHaz un vídeo de verdad con él antes de cancelar nada.\n\n**Sigue con Premiere Pro si tus clientes o compañeros te envían proyectos suyos**, o si tu trabajo depende de After Effects. Los proyectos no se pueden transferir de forma segura entre los dos.\n\n**Sigue con Final Cut Pro si te encanta su línea de tiempo magnética**, porque Kdenlive no tiene nada parecido.\n\n**Sigue con CapCut si editas en el móvil** o empiezas con sus vídeos prediseñados."
     },
     "rev:kdenlive:feedback": {
       "h": "45ad372ac0f9",
@@ -57,8 +57,8 @@
       "t": "Kdenlive es un editor de vídeo gratuito con ruedas de color, monitores de señal y subtítulos. Descubre qué ocurre con una línea de tiempo de Premiere al abrirla allí."
     },
     "rev:kdenlive:v.intro": {
-      "h": "5e4578794d45",
-      "t": "**Kdenlive reúne edición, color y sonido sin suscripción.** Es adecuado para quienes terminan sus propios vídeos y quieren margen para crecer. Mantenga Premiere Pro si intercambia proyectos editables, porque las ediciones no se transfieren de forma fiable entre ambos."
+      "h": "ca6ac86592f0",
+      "t": "Kdenlive es un editor de vídeo gratuito con herramientas de color, sonido y subtítulos en una sola línea de tiempo. Dejar la suscripción resulta tentador, pero **¿puedes confiarle un proyecto que no te puedes permitir perder?**"
     },
     "rev:kdenlive:v.good[0]": {
       "h": "024dd0f5aba0",
@@ -611,30 +611,6 @@
     "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
-    },
-    "hl:kdenlive[0].text": {
-      "h": "6eca5aee47c4",
-      "t": "Sí quiero usar Kdenlive, pero vengo de Shotcut y la interfaz no me resultó tan fácil de usar, sobre todo para manejar la línea de tiempo..."
-    },
-    "hl:kdenlive[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:kdenlive[1].text": {
-      "h": "4e49b9941177",
-      "t": "Llevo 7 años usando Kdenlive y no podría estar más contento. He trabajado en varios documentales cada año con este programa y no deja de mejorar."
-    },
-    "hl:kdenlive[1].source": {
-      "h": "b285d44b8bbf",
-      "t": "Tienda de aplicaciones de Linux, enero de 2026"
-    },
-    "hl:kdenlive[2].text": {
-      "h": "3743298fb2d2",
-      "t": "Tiene muchas más funciones que editores básicos como iMovie, pero su curva de aprendizaje no es abrumadora"
-    },
-    "hl:kdenlive[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
       "h": "0de17dbb2dc9",

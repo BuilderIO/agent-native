@@ -53,8 +53,8 @@
       "t": "WordCraft es un procesador de textos gratuito con las pestañas, los estilos y las herramientas de revisión de Word, pensado para documentos que escribes y editas por tu cuenta. No puede ejecutar macros de Word ni editar documentos en directo con otras personas."
     },
     "rev:wordcraft:v.intro": {
-      "h": "118133187155",
-      "t": "**WordCraft es un procesador de textos gratuito para quienes escriben cartas e informes por su cuenta.** Sus herramientas resultan familiares si vienes de Word, pero tendrás que revisar el diseño antes de compartir un documento terminado."
+      "h": "c7243f003f00",
+      "t": "WordCraft es un procesador de textos gratuito con pestañas similares a las de Word. Si un informe tiene tablas e imágenes, **¿seguirán coincidiendo los números de página** cuando un compañero lo abra en Word?"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "793ff3470a98",
@@ -735,30 +735,6 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "hl:wordcraft[0].text": {
-      "h": "3c068a6a74db",
-      "t": "No se me ha bloqueado y ya tiene el 90% de las funciones."
-    },
-    "hl:wordcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:wordcraft[1].text": {
-      "h": "3d9ddc5c7ead",
-      "t": "…al cambiar un texto a título, se bloqueó en mi MacBook M4, después de ir MUY lento y dejar de responder durante 3 minutos."
-    },
-    "hl:wordcraft[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:wordcraft[2].text": {
-      "h": "50aedac4521f",
-      "t": "Wordcraft no detectó el espacio después de los párrafos y no pude usar \"Quitar espacio después del párrafo\", aunque en Word sí funcionó."
-    },
-    "hl:wordcraft[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     }
   }
 }

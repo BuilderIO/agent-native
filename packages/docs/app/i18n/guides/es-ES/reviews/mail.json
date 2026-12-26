@@ -37,8 +37,8 @@
       "t": "Funciones"
     },
     "rev:mail:tradeoff": {
-      "h": "b6b741fb02ad",
-      "t": "**Gmail tiene filtros, un panel de lectura, aplicaciones para el móvil y correo sin conexión en Chrome.** Algunas de estas funciones hay que activarlas. Además, Gmail resume gratis las conversaciones largas en algunos idiomas.\n\nEl signo de interrogación en Agent-Native Mail significa que no hemos confirmado esa función. La información sobre Gmail procede de las páginas de ayuda de Google."
+      "h": "a0c25773b01f",
+      "t": "**Gmail tiene filtros, un panel de lectura, sus propias apps para móviles y correo sin conexión en Chrome.** Algunas de estas funciones deben activarse. Además, Gmail resume gratis las conversaciones largas en algunos idiomas.\n\nEl signo de interrogación de Agent-Native Mail indica que no hemos confirmado esa función. Las respuestas sobre Gmail proceden de las páginas de ayuda de Google. Aún no hemos confirmado que Agent-Native Mail tenga una app para móviles, correo sin conexión o la opción de ver varias cuentas en una sola lista."
     },
     "rev:mail:takeaway": {
       "h": "9164607ee1f8",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Mail ofrece una bandeja de entrada más despejada para la cuenta de Gmail que ya usa. Puede moverse por las conversaciones con el teclado. Descubra qué puede hacer y qué no frente a Gmail."
     },
     "rev:mail:v.intro": {
-      "h": "d4a91b5999cb",
-      "t": "**Prueba Agent-Native Mail si quieres una vista más sencilla de una cuenta de Gmail.** Puedes conservar tu dirección, pero conectar otra app implica darle acceso a tu correo.\n\nDesarrollamos Agent-Native Mail.\n\nEsta reseña trata sobre la nueva app web, independiente de la versión anterior de código abierto."
+      "h": "f499dac5a148",
+      "t": "Agent-Native Mail es una bandeja de entrada inicial para la cuenta de Gmail que ya tiene. La creamos nosotros. **¿Puede una lista más sencilla gestionar su correo o sigue necesitando Gmail también?**"
     },
     "rev:mail:v.good[0]": {
       "h": "b9e5fbe29f28",

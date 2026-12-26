@@ -9,8 +9,8 @@
       "t": "Revisado en diciembre de 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows y Linux"
     },
     "rev:t3:intro": {
-      "h": "2e7abc3da21b",
-      "t": "T3 Code es una bandeja de entrada gratuita y de código abierto para agentes de programación en Mac, Windows y Linux, con aplicaciones para el móvil. Está pensada para quienes gestionan varias tareas con agentes y quieren tener arriba la que necesita una respuesta. No tiene versión alojada, así que los agentes se detienen cuando se apaga el ordenador, a diferencia de Conductor Cloud."
+      "h": "1241838f7065",
+      "t": "T3 Code es una bandeja de entrada gratuita para agentes de programación, con apps para el móvil para consultar cómo va todo cuando no está en su ordenador. **¿Qué hace que el trabajo siga adelante cuando cierra el portátil?**"
     },
     "rev:t3:choice": {
       "h": "1bacb52c602f",
@@ -436,38 +436,6 @@
       "h": "b95d019c7781",
       "t": "para gestionar varios agentes sin salir del terminal"
     },
-    "hl:t3[0].text": {
-      "h": "ec8c8ff8e9eb",
-      "t": "Me encanta T3 Code. Funciona como una bandeja de entrada a cero: oculta los hilos en curso hasta que Claude necesita que intervengas o termina."
-    },
-    "hl:t3[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:t3[1].text": {
-      "h": "f778c07dd576",
-      "t": "En cuanto a T3 Code, llevo un tiempo usando Conductor a fondo, pero T3 es excelente."
-    },
-    "hl:t3[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:t3[2].text": {
-      "h": "a9564cbd662d",
-      "t": "Probé T3 Code un momento, pero me pareció demasiado inestable y eché en falta funciones de Claude Code Desktop."
-    },
-    "hl:t3[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:t3[3].text": {
-      "h": "4dda8053e375",
-      "t": "Conductor facilita mucho limpiar los árboles de trabajo después de archivar los espacios de trabajo. Los chats aparte de T3Code no me parecen tan cómodos como las pestañas de un espacio de trabajo en T3Code."
-    },
-    "hl:t3[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
     "gr:reviews/t3:Conductor:Compatibility.s": {
       "h": "997f8e6be7d5",
       "t": "Sin una cuenta de Conductor, no pudimos comprobar qué instrucciones, sesiones anteriores y ajustes se conservaban."
@@ -485,8 +453,8 @@
       "t": "No probado"
     },
     "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "d77df68832e1",
-      "t": "Todavía no hemos medido T3 Code y Emdash frente a frente."
+      "h": "8980e52f8422",
+      "t": "Todavía no hemos cronometrado T3 Code y Emdash para compararlos. Las pruebas se interrumpieron por errores en las instrucciones de prueba, no por problemas en ninguna de las dos apps."
     },
     "gr:reviews/t3:T3 Code:Performance.st": {
       "h": "51e3a01219f2",

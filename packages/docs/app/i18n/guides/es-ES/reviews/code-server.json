@@ -37,8 +37,8 @@
       "t": "Funciones: ¿puede VS Code (OSS) sustituir a VS Code?"
     },
     "rev:code-server:tradeoff": {
-      "h": "41059ce24e43",
-      "t": "**Empiece por las extensiones que usa a diario.** Si trabaja en un contenedor, tendrá que configurarlo por su cuenta y ejecutar code-server dentro de él.\n\nOpen VSX no incluía la extensión Dev Containers de Microsoft. Si solo quiere editar de vez en cuando desde un navegador, Microsoft también ofrece una versión web."
+      "h": "2e21fb1e0069",
+      "t": "**Empiece por las extensiones que usa a diario.** Si trabaja en un contenedor, tendrá que configurarlo usted mismo y ejecutar code-server dentro de él.\n\nOpen VSX no incluye la extensión Dev Containers de Microsoft. Si solo quiere editar desde un navegador de vez en cuando, Microsoft también ofrece una versión web. En Open VSX faltan algunas extensiones populares de Microsoft, como Pylance y Live Share, así que compruebe primero si están las que usa."
     },
     "rev:code-server:takeaway": {
       "h": "6637d5c39cb8",
@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) abre tus proyectos existentes en Agent-Native, pero en su catálogo de extensiones faltan algunas de las herramientas más populares de Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "63644eccec01",
-      "t": "**Es fácil llevarte tu código. Puede ser más difícil sustituir tus herramientas.** Ambos editores abren las mismas carpetas y repositorios de Git.\n\nVS Code (OSS) te permite cambiar el diseño con mods, pero obtiene las extensiones de Open VSX en lugar del Marketplace de Microsoft."
+      "h": "f600cf9e2f69",
+      "t": "VS Code (OSS) es el editor de código abierto que hay detrás de VS Code, con el mismo editor, sus proyectos y sus repositorios de Git. **¿Se sentirá como en casa con sus extensiones y su configuración?**"
     },
     "rev:code-server:v.good[0]": {
       "h": "826225407806",
@@ -819,54 +819,6 @@
     "orig:vs-code:st:side-by-side-files.img[1].alt": {
       "h": "7472926a12a1",
       "t": "Paneles divididos en Zed."
-    },
-    "hl:code-server[0].text": {
-      "h": "74e1e14ee97f",
-      "t": "Si delegas el trabajo del ordenador en la nube y no necesitas hacer tareas con muchos gráficos, resulta muy fácil usar a diario una tableta poco potente."
-    },
-    "hl:code-server[0].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:code-server[1].text": {
-      "h": "8bcdfe04abc5",
-      "t": "Lo uso mucho en mi tableta Boox con un teclado Bluetooth y funciona de maravilla."
-    },
-    "hl:code-server[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[2].text": {
-      "h": "5358fe361f64",
-      "t": "… la experiencia es prácticamente idéntica, independientemente de dónde me conecte."
-    },
-    "hl:code-server[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:code-server[3].text": {
-      "h": "e8821cd1cc16",
-      "t": "Por desgracia, tuve demasiados problemas con code-server, vscodium y similares al usar extensiones propietarias, y mi ordenador de desarrollo está en la nube, así que dependo de la extensión Remote Dev."
-    },
-    "hl:code-server[3].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[4].text": {
-      "h": "ad1c001b96d5",
-      "t": "Así que, al cambiar del editor a una página web, a menudo se suspende el editor. Al volver, tiene que actualizarse y pierdes la conexión SSH, el depurador o cualquier otra cosa que tengas en marcha."
-    },
-    "hl:code-server[4].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[5].text": {
-      "h": "04214d8b0bad",
-      "t": "Usar code-server en Safari para iPad significa que Cmd+N y otros atajos no funcionan, además de perder un espacio muy valioso de la pantalla con la interfaz de Safari."
-    },
-    "hl:code-server[5].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
     },
     "gr:reviews/code-server:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",

@@ -57,8 +57,8 @@
       "t": "Open WebUI ejecuta modelos de IA locales o alojados en una interfaz de chat gratuita que controlas tú. A cambio de las funciones de búsqueda, imagen y alojamiento integradas de ChatGPT, ofrece más opciones de modelos y uso sin conexión."
     },
     "rev:open-webui:v.intro": {
-      "h": "6cd35f7be30b",
-      "t": "Con Open WebUI decides qué modelo hay detrás de tus chats. **La aplicación es gratuita, pero tú aportas los modelos y te ocupas de la configuración**, en lugar de depender de OpenAI para ejecutarlo todo."
+      "h": "4eaa6123e8ff",
+      "t": "Open WebUI es una aplicación de chat gratuita en la que usted elige el modelo que genera las respuestas, en lugar de depender de OpenAI para que se encargue de todo. Así, usted decide **en qué ordenador se ejecuta, qué modelo elige y cualquier coste asociado**."
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
@@ -335,38 +335,6 @@
     "orig:chatgpt:ch[0].fit": {
       "h": "a416696adc3d",
       "t": "para alojar una aplicación de chat para un grupo, con muchas empresas de modelos en un mismo lugar"
-    },
-    "hl:open-webui[0].text": {
-      "h": "331ddcf0de52",
-      "t": "Llevo un tiempo usando Open WebUI y me ha impresionado muchísimo. ¡Es una interfaz de ChatGPT mejor que ChatGPT!"
-    },
-    "hl:open-webui[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:open-webui[1].text": {
-      "h": "355a5a8b7469",
-      "t": "Tiene un conjunto de funciones excelente, buena compatibilidad con MCP y es fácil de poner en marcha y mantener."
-    },
-    "hl:open-webui[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:open-webui[2].text": {
-      "h": "2f84ae791bb7",
-      "t": "A mi adolescente no le interesa mucho la IA, pero cuando le pica la curiosidad tiene su propia cuenta para usar en nuestra red doméstica."
-    },
-    "hl:open-webui[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:open-webui[3].text": {
-      "h": "5e23505469ea",
-      "t": "Uso mucho Open WebUI, pero le faltan algunas cosas (la interfaz, las enormes imágenes de Docker), y su enfoque en la comercialización no me anima a contribuir."
-    },
-    "hl:open-webui[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
     },
     "gr:reviews/open-webui:ChatGPT:Compatibility.s": {
       "h": "a3121b18696f",

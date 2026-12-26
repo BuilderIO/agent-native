@@ -45,8 +45,8 @@
       "t": "Las bibliotecas de formas de Excalidraw te dan un punto de partida para hacer un boceto. **Miro va más allá con plantillas, tableros de tareas y diapositivas**, así que el equipo puede gestionar más partes del proyecto en el mismo tablero."
     },
     "rev:excalidraw:takeaway": {
-      "h": "a002795b5d5c",
-      "t": "**Elige Excalidraw para preparar un plan con un grupo pequeño.** Puedes mover los pasos a medida que cambia el plan. Excalidraw incluye colaboración en tiempo real en su plan gratuito. **Quédate con Miro para talleres con votaciones y temporizador** o cuando el equipo necesite volver a un tablero lleno de tareas y documentos."
+      "h": "eacbddc0112a",
+      "t": "**Elija Excalidraw para definir un plan con un grupo pequeño.** Los invitados pueden unirse a una sesión gratuita mediante un enlace, sin necesidad de tener una cuenta.\n\nPuede mover los pasos a medida que cambie el plan. **Siga usando Miro para los talleres con votaciones y temporizador**, o cuando el equipo necesite volver a un tablero lleno de tareas y documentos."
     },
     "rev:excalidraw:feedback": {
       "h": "cc2e19c7e31c",
@@ -57,8 +57,8 @@
       "t": "Excalidraw es una pizarra gratuita con aspecto de dibujo a mano que convierte un diagrama de flujo breve en cuadros que puedes mover. Miro ofrece votaciones y un temporizador para talleres en sus planes de pago."
     },
     "rev:excalidraw:v.intro": {
-      "h": "39ed63fedec6",
-      "t": "**Elige Excalidraw para hacer bocetos rápidos con invitados.** Pueden unirse mediante un enlace sin tener una cuenta. Si vuelves a menudo a varios tableros, Miro te permite encontrarlos más fácilmente."
+      "h": "3c1cd64b4a5e",
+      "t": "Excalidraw es una pizarra compartida para hacer bocetos rápidos. El equipo necesita **una forma sencilla de dar acceso hoy a los invitados** y de volver al mismo dibujo la semana que viene."
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -249,8 +249,8 @@
       "t": "¿Es fácil reorganizar un diagrama de flujo?"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "89d6934ddbe9",
-      "t": "**Puedes mover el paso de construcción de este plan de lanzamiento sin tener que volver a conectar las flechas.** Miro es más adecuado si el equipo también necesita hacer un seguimiento de las tareas resultantes en el tablero."
+      "h": "aa62c1d75920",
+      "t": "**Mueva un paso de un diagrama de flujo sin volver a conectar las flechas.** Miro encaja mejor si el equipo también necesita hacer un seguimiento de las tareas resultantes en el tablero."
     },
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "31aef7811ff5",
@@ -473,8 +473,8 @@
       "t": "Excalidraw usa la licencia MIT."
     },
     "orig:miro:plans": {
-      "h": "9ef800c17d05",
-      "t": "El plan gratuito de Miro te permite editar tres tableros. Miro incluye votaciones y un temporizador en su plan de pago Starter."
+      "h": "c16180f45e9a",
+      "t": "El plan gratuito de Miro permite **editar tres tableros**. El plan Starter de pago añade votaciones y temporizador."
     },
     "orig:miro:guideLink": {
       "h": "f9f8298ab311",
@@ -491,46 +491,6 @@
     "orig:miro:ch[2].fit": {
       "h": "955d4c03e755",
       "t": "para equipos que ya trabajan en Figma"
-    },
-    "hl:excalidraw[0].text": {
-      "h": "06b62cede5f7",
-      "t": "Puedo hacer sesiones de dibujo improvisadas con mis compañeros en tiempo real…"
-    },
-    "hl:excalidraw[0].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:excalidraw[1].text": {
-      "h": "f9f1c28a823a",
-      "t": "No hace falta iniciar sesión, así que lo he usado mucho para entrevistas de trabajo a distancia."
-    },
-    "hl:excalidraw[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:excalidraw[2].text": {
-      "h": "e94cda7603ba",
-      "t": "No es tan potente como draw.io o algo parecido, pero su pequeño conjunto de herramientas y sus colores predeterminados me van perfectos cuando necesito esbozar un diagrama sin tener que pensar demasiado en el formato y centrarme en el contenido."
-    },
-    "hl:excalidraw[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:excalidraw[3].text": {
-      "h": "9e1a29021a2f",
-      "t": "Sí, usé Excalidraw durante un tiempo, pero cuando se te pasa la novedad del estilo de boceto, resulta ser un programa de dibujo muy básico."
-    },
-    "hl:excalidraw[3].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:excalidraw[4].text": {
-      "h": "9eb09db14953",
-      "t": "Habría estado genial que Excalidraw facilitara la gestión de varias escenas."
-    },
-    "hl:excalidraw[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/excalidraw:Excalidraw:Development.s": {
       "h": "f82d7b4ce3c8",

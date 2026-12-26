@@ -37,12 +37,12 @@
       "t": "Funciones"
     },
     "rev:materialcraft:tradeoff": {
-      "h": "c5253ad03b3f",
-      "t": "**MaterialCraft tiene las herramientas básicas y una amplia biblioteca de piezas listas para usar.** Designer sigue ganando en lo que viene después. Sus archivos SBSAR llevan tus controles deslizantes a otras apps. También ofrece más libertad con las fuentes."
+      "h": "c47391888c15",
+      "t": "**Elige Designer si necesitas ajustar un material en otra aplicación.** Sus archivos SBSAR incluyen los controles deslizantes.\n\nMaterialCraft cubre lo básico con una amplia biblioteca de elementos listos para usar. Designer te da más libertad con las fuentes."
     },
     "rev:materialcraft:takeaway": {
-      "h": "4fc183fc71ed",
-      "t": "**Elige MaterialCraft si tu juego o escena necesita imágenes terminadas.** Si ya usas Designer, prueba primero a abrir y devolver copias de tus proyectos más importantes.\n\n**Quédate con Designer si tus clientes necesitan ajustar los materiales que vendes.** También es más seguro cuando tienes poco tiempo, ya que simplificar un patrón o reducir su tamaño no siempre solucionará un error de renderizado."
+      "h": "65e2ce228af0",
+      "t": "**Elige MaterialCraft si tu juego o escena necesita imágenes terminadas.** Si ya usas Designer, prueba primero a abrir y volver a guardar copias de tus proyectos más importantes.\n\n**Sigue con Designer si los clientes necesitan archivos SBSAR ajustables.** También es más seguro cuando tienes un plazo ajustado, ya que simplificar un patrón o reducir su tamaño no siempre soluciona un error de renderizado."
     },
     "rev:materialcraft:feedback": {
       "h": "20894346976c",
@@ -53,8 +53,8 @@
       "t": "MaterialCraft crea materiales 3D repetibles a partir de bloques que puedes ajustar con controles deslizantes y renderiza las imágenes finales. Descubre qué no puedes pasar a otra app."
     },
     "rev:materialcraft:v.intro": {
-      "h": "97bd96e87a78",
-      "t": "**MaterialCraft permite a los artistas de videojuegos crear una superficie una vez y variarla con controles deslizantes.** Es una buena opción si necesitas imágenes de textura terminadas, pero quédate con Designer si tu equipo necesita archivos SBSAR ajustables."
+      "h": "d4a7882485b2",
+      "t": "Los artistas de videojuegos pueden crear una superficie en MaterialCraft y modificarla con controles deslizantes. **¿Puede un compañero seguir ajustando el acabado** cuando ya no está en tus manos?"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -369,16 +369,16 @@
       "t": "Distribuye y repite formas según una regla."
     },
     "rev:materialcraft:note:frames-and-comments": {
-      "h": "0a4a0ccb0905",
-      "t": "Etiqueta partes de un proyecto grande. La guía de MaterialCraft describe los marcos y los comentarios."
+      "h": "f4e31956c276",
+      "t": "Usa marcos y comentarios para etiquetar partes de un proyecto grande."
     },
     "rev:materialcraft:note:navigation-pins": {
       "h": "6b1eff67c9e4",
       "t": "Salta entre puntos marcados."
     },
     "orig:substance-3d-designer:plans": {
-      "h": "8c4e2d30e16c",
-      "t": "Adobe vende Designer dentro de Substance 3D Collection por $59.99 al mes. En Steam, el plan Indie con Designer y Painter cuesta $24.99 al mes, o puede comprar una vez la versión de 2026 por $199.99, con actualizaciones hasta marzo de 2027. Consultado en diciembre de 2026."
+      "h": "00dea5c5e94c",
+      "t": "Adobe vende Designer dentro de Substance 3D Collection por $59.99 al mes.\n\nEn Steam, el plan Indie con Designer y Painter cuesta $24.99 al mes, o puedes **comprar directamente la versión de 2026 por $199.99**, con actualizaciones hasta marzo de 2027. Datos comprobados en diciembre de 2026."
     },
     "orig:substance-3d-designer:guideLink": {
       "h": "2a1c9e1c98de",
