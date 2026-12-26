@@ -109,6 +109,48 @@ export const filmcraft: AppGuide = {
   original: "premiere-pro",
   stories: [
     {
+      kind: "story",
+      id: "take-over-an-edit",
+      heading: "Can you take over an edit from Premiere Pro?",
+      blocks: [
+        {
+          text: [
+            "**Not one you need to keep working on.** FilmCraft’s web edition 0.21.1 can’t open a Premiere project, so we exported 12 timelines from Premiere instead. None opened correctly. The clips stayed missing even after we showed FilmCraft where to find them. In this one, the clip plays on the left, but the edit can’t use it. You can replace each shot by hand, which may be fine for a short video but is a lot of work on a long one. **Don’t promise anyone an editable project back, either.** When FilmCraft’s command-line tool saved an edit as XML or AAF and reopened it, a title was gone. Send the finished movie.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Exported from Premiere Pro",
+              src: "/store-preview/guides/filmcraft/handoff-premiere-pro.webp",
+              alt: "A shadow puppet scene with a sun, a tree and a house, exported from Premiere Pro",
+              width: 1280,
+              height: 720,
+            },
+            {
+              label: "The same moment in FilmCraft’s web edition",
+              src: "/store-preview/guides/filmcraft/handoff-filmcraft.webp",
+              alt: "The same edit in FilmCraft with its clips laid out on the timeline and Media not found where the picture should be",
+              width: 1440,
+              height: 960,
+            },
+          ],
+        },
+      ],
+      credit: [
+        {
+          text: "Hou Yi Shoots the Suns",
+          href: "https://github.com/lemomo-ai/lemo-opuscar-films/blob/7a9f859bc2e9787fe42a3fac471e991b8439eded/README.md",
+        },
+        " by Lemomo (LemoLab), ",
+        {
+          text: "CC BY 4.0",
+          href: "https://creativecommons.org/licenses/by/4.0/",
+        },
+        ".",
+      ],
+    },
+    {
       kind: "images",
       id: "captions",
       heading: "Can FilmCraft caption an interview?",
