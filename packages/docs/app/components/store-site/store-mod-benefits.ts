@@ -650,6 +650,28 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Right-click the work area bar in the timeline and choose Find busy frames, then step through results with Previous and Next. Press Escape to return to your original playhead position.",
   },
+  "texturecraft-check-seams": {
+    intro:
+      "Rank the worst wrap seams in a texture before it tiles visibly. Opposite edges of a composed channel are compared with nearby interior gradients, read-only, with no change to your project.",
+    points: [
+      "Worst discontinuities ranked with UV and pixel locations, jump percent, and jump-to-gradient ratio.",
+      "Click a row to highlight the matching edge pair on the 2D UV view.",
+      "Shows up to 8 hotspots for the active set channel; press Esc to clear all markers.",
+    ],
+    howTo:
+      "Open a project, then choose Viewport → Check Seams and switch channels. Click a ranked row to jump to its markers, and press Esc to close.",
+  },
+  "texturecraft-budget-maps": {
+    intro:
+      "Estimate delivery graphics memory for every texture set and channel before you ship. Compare full and half resolution under different pixel formats, with or without mip levels.",
+    points: [
+      "Totals by set and channel, including non-square and UDIM tile sets.",
+      "Switch BC7/BC5/BC4, 8-bit, 16-bit float, or each channel storage format; toggle the exact mip chain to 1x1.",
+      "Compare against an optional memory budget cap. Figures are estimates and the project is unchanged.",
+    ],
+    howTo:
+      "Open File → Budget Maps with a project open. Switch pixel format profiles and the mip toggle, then compare full and half resolution totals. Press Esc to close.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
