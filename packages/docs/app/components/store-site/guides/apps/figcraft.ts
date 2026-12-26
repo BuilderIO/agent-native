@@ -39,7 +39,23 @@ export const figcraft: AppGuide = {
   choice: "A free, open-source Figma alternative for Mac, Windows and Linux",
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
-  slides: [clipSlide(figcraftRadius), clipSlide(figcraftPrototype)],
+  slides: [
+    clipSlide(figcraftRadius),
+    clipSlide(figcraftPrototype),
+    clipSlide(figcraftCards),
+    {
+      src: "/store-preview/guides/figcraft/figcraft-developer.webp",
+      width: 2880,
+      height: 1800,
+      alt: "A coffee app screen in FigCraft’s developer view, with the selected button’s size, position, corner radius, color and CSS in the right panel",
+    },
+    {
+      src: "/store-preview/guides/figcraft/figcraft-prototype-play-close.webp",
+      alt: "The item screen, Pot of House Filter, open in FigCraft’s prototype player",
+      width: 2880,
+      height: 1692,
+    },
+  ],
   headline: "How does FigCraft feel next to Figma?",
   body: "**Working together means sending files.** In the Agent-Native web edition, there’s no shared canvas that everyone has open, so agree on who has the current copy.",
   result: "A shared component library isn’t an option there either.",
@@ -184,7 +200,7 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**FigCraft handles a grid of cards well when you build it from scratch.** The six trips on this page fit into fewer columns as the page narrows. With wrapping on, you can change the width without moving each card by hand.",
+            "**FigCraft handles a grid of cards well when you build it from scratch.** As the page goes from four columns to two, the first two trips move below the title. With wrapping on, you can change the width without moving each card by hand.",
           ],
         },
         {
@@ -192,10 +208,19 @@ export const figcraft: AppGuide = {
             "We tried this on a page built in FigCraft. If you’re bringing a layout over from Figma, check it at each width you plan to use.",
           ],
         },
+        {
+          images: [
+            {
+              label: "FigCraft",
+              detail: "Wide and narrow layouts",
+              src: "/store-preview/guides/figcraft/figcraft-cards-widths.webp",
+              alt: "Shore and Bloom sit beside the title in the four-column layout and move below it in the two-column layout.",
+              width: 1922,
+              height: 756,
+            },
+          ],
+        },
       ],
-      clip: {
-        ...figcraftCards,
-      },
     },
     {
       kind: "story",
@@ -254,10 +279,19 @@ export const figcraft: AppGuide = {
           images: [
             {
               label: "FigCraft",
-              src: "/store-preview/guides/figcraft/figcraft-developer.webp",
-              width: 2880,
-              height: 1800,
-              alt: "A coffee app screen in FigCraft’s developer view, with the selected button’s size, position, corner radius, color and CSS in the right panel",
+              detail: "Selected button",
+              src: "/store-preview/guides/figcraft/figcraft-order-button.webp",
+              width: 676,
+              height: 460,
+              alt: "The coffee app’s Add to order button selected in FigCraft, with a size of 220 × 48 pixels.",
+            },
+            {
+              label: "FigCraft",
+              detail: "CSS for the button",
+              src: "/store-preview/guides/figcraft/figcraft-button-css.webp",
+              width: 478,
+              height: 325,
+              alt: "FigCraft’s CSS shows the same 220 × 48 size, a 24-pixel corner radius and background color #B5652B.",
             },
           ],
         },
@@ -283,18 +317,10 @@ export const figcraft: AppGuide = {
             {
               label: "Linking the screens",
               detail: "FigCraft",
-              src: "/store-preview/guides/figcraft/figcraft-prototype-link.webp",
+              src: "/store-preview/guides/figcraft/figcraft-prototype-link-close.webp",
               alt: "Three coffee app screens in FigCraft, with arrows from the Order button to the item screen and from Add to order to the cart",
-              width: 2880,
-              height: 1800,
-            },
-            {
-              label: "Playing it",
-              detail: "FigCraft",
-              src: "/store-preview/guides/figcraft/figcraft-prototype-play-close.webp",
-              alt: "The item screen, Pot of House Filter, open in FigCraft’s prototype player",
-              width: 2880,
-              height: 1692,
+              width: 1800,
+              height: 1180,
             },
           ],
         },

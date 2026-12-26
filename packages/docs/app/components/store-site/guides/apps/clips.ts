@@ -106,6 +106,75 @@ export const clips: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "fix-a-mistake",
+      heading: "Can I cut a mistake off the start or end?",
+      blocks: [
+        {
+          text: [
+            "**Yes, and trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back. Loom charges for trimming. **A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that. The editor is still a preview that you have to switch on.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Agent-Native Clips",
+              src: "/store-preview/guides/clips/clips-cut.webp",
+              alt: "The Agent-Native Clips editor with the first and last parts of a recording grayed out on the timeline",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "hide-private-details",
+      heading: "Can I hide an email address in a recording?",
+      blocks: [
+        {
+          text: [
+            "**You can draw a blurred box over it, but that alone isn’t enough.** Until you burn the box in, the video still shows everything, and Clips warns you about that. Burning it in makes a new video and deletes the original for good, so check that the box covers every address first. Watch the finished video before you share it. If you can, hide private details before you record.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Agent-Native Clips",
+              src: "/store-preview/guides/clips/clips-cover-emails.webp",
+              alt: "The Agent-Native Clips editor with a blurred box over three email addresses, and a warning that the video still shows everything until the box is burned in",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "who-can-watch",
+      heading: "Who can watch my recording?",
+      blocks: [
+        {
+          text: [
+            "**Anyone with the link, unless you or an admin change the setting.** Open Share before you send it. There you can invite people by email, limit the video to your team or add a password for free.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Agent-Native Clips",
+              src: "/store-preview/guides/clips/clips-share-panel.webp",
+              alt: "The sharing options in Agent-Native Clips, set to anyone with the link, with a switch for a password",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "comments",
       heading: "Can people comment on one moment in your video?",
       blocks: [

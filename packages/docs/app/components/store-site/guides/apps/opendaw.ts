@@ -92,6 +92,54 @@ export const opendaw: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "beats",
+      heading: "Can I make a beat without buying sounds?",
+      blocks: [
+        {
+          text: [
+            "**Yes. Drums, synths and effects come with openDAW.** Here drums, sub bass and keys sit on the timeline, with the drum notes open in the editor below. If your beats rely on a VST synth you already own, stay with Ableton Live, because openDAW can’t load it.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "openDAW",
+              src: "/store-preview/guides/opendaw/beat-opendaw.webp",
+              alt: "A beat in openDAW with drums, sub bass and keys on the timeline, and the drum notes open below with every second hi-hat selected",
+              width: 2176,
+              height: 1360,
+            },
+          ],
+        },
+      ],
+      credit: ["openDAW Studio (AGPL-3.0-or-later)"],
+    },
+    {
+      kind: "story",
+      id: "edit-a-melody",
+      heading: "How easy is it to edit a melody?",
+      blocks: [
+        {
+          text: [
+            "**You can fix a wrong note without playing the whole part again.** Each note’s pitch, timing and loudness can change on its own. That only works for parts made of notes. A recorded voice or guitar is audio, so you can trim or move it but not change its notes. If you build vocals from the best parts of several takes, Ableton Live is the better choice.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "openDAW",
+              src: "/store-preview/guides/opendaw/notes-opendaw.webp",
+              alt: "A melody open in openDAW’s note editor with one note selected",
+              width: 1440,
+              height: 960,
+            },
+          ],
+        },
+      ],
+      credit: ["openDAW Studio (AGPL-3.0-or-later)"],
+    },
+    {
+      kind: "story",
       id: "vst-instruments",
       heading: "What can I bring over from Ableton Live?",
       blocks: [
@@ -124,18 +172,6 @@ export const opendaw: AppGuide = {
         {
           text: [
             "Save the song as a project bundle (.odb). The openDAW website and the Agent-Native Mac app can both do that, and the notes stay editable. The Agent-Native version otherwise keeps projects and imported sounds in its own profile. We haven’t checked whether a bundle opens with its sounds on another Mac, so save a finished audio mix too.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "story",
-      id: "beats",
-      heading: "How can I give a drum pattern more bounce?",
-      blocks: [
-        {
-          text: [
-            "With the Select alternates mod installed, you can select every second hi-hat in the Piano Roll at once and lower their velocities together instead of editing each hit by hand.",
           ],
         },
       ],

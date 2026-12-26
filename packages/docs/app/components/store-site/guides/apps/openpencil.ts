@@ -1,8 +1,12 @@
 import { clipSlide, openpencilBadge } from "../clips";
 import { figmaPerformance } from "../figma-performance";
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
+const walletCredit = creditParts([
+  { ...works.wallet, text: "IT-Wallet by Designers Italia" },
+]);
 const op = "https://openpencil.dev/";
 
 export const openpencil: AppGuide = {
@@ -160,15 +164,28 @@ export const openpencil: AppGuide = {
       blocks: [
         {
           text: [
-            "**Good for a quick fix, but not for judging how a design looks.** You can open a local .fig file without an account, change some text and save it as a Figma file. In our file test, 19 of 20 designs still matched the original back in Figma, apart from our edit.",
+            "**OpenPencil is a good choice for a quick wording change.** You can edit a local .fig file without an account and save a copy. Back in Figma, 19 of 20 copies matched the original apart from our edit.",
           ],
         },
         {
           text: [
-            "Use Save As to protect the original. Check spacing and color in Figma before approving a design. All 11 designs we could judge looked different in OpenPencil.",
+            "Check the result in Figma before approving the layout. All 11 designs we could judge looked different in OpenPencil. In the IT-Wallet file shown here, OpenPencil’s Mac app flagged five missing or replaced fonts. A different font can change where a line breaks.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "OpenPencil",
+              src: "/store-preview/guides/figma-alternatives/text-openpencil.webp",
+              width: 2880,
+              height: 1800,
+              alt: "Text selected below the heading in IT-Wallet. OpenPencil warns that five font faces are unavailable or substituted.",
+              detail: "Mac",
+            },
           ],
         },
       ],
+      credit: walletCredit,
     },
     {
       kind: "story",
@@ -177,15 +194,65 @@ export const openpencil: AppGuide = {
       blocks: [
         {
           text: [
-            "**It’s better at using a design system than building one.** OpenPencil’s guide says styles already in a file keep working, and variables cover colors and sizes. You can’t create new text or color styles yet, or search and replace text across a design.",
+            "**It’s easier to reuse a component than to manage a team library.** In this IT-Wallet header, the Mac app shows choices for Color, Navigation and User Status. OpenPencil also flagged five missing or replaced fonts in this file.",
           ],
         },
         {
           text: [
-            "Figma’s shared libraries don’t connect either. If your team updates one library and expects every file to follow, stay with Figma.",
+            "OpenPencil’s guide says existing styles still work, but you can’t create new text or color styles. If your team expects a change in one library to reach every file, stay with Figma. OpenPencil can’t connect to Figma’s shared libraries.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "OpenPencil",
+              src: "/store-preview/guides/figma-alternatives/component-openpencil.webp",
+              width: 2880,
+              height: 1800,
+              alt: "The IT-Wallet header selected in OpenPencil with Color, Navigation and User Status options and a warning about five missing or substituted fonts.",
+              detail: "Mac",
+            },
           ],
         },
       ],
+      credit: walletCredit,
+    },
+    {
+      kind: "story",
+      id: "spacing",
+      heading: "How familiar is auto layout if you use Figma?",
+      blocks: [
+        {
+          text: [
+            "**Figma makes the spacing controls easier to find.** Both apps have them, but Figma labels Gap and Padding while OpenPencil uses icons. That matters if you’re still learning the difference between spacing items apart and adding space around the edges.",
+          ],
+        },
+        {
+          text: [
+            "Both pictures show zero spacing. We haven’t checked whether changing those values produces the same layout.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Figma",
+              src: "/store-preview/guides/figma-alternatives/closeup-auto-layout-figma.webp",
+              width: 480,
+              height: 604,
+              alt: "Figma’s auto layout panel labels Gap and Padding. Both are set to zero.",
+            },
+            {
+              label: "OpenPencil",
+              src: "/store-preview/guides/figma-alternatives/closeup-auto-layout-openpencil.webp",
+              width: 574,
+              height: 724,
+              alt: "OpenPencil’s Mac app shows icons beside the spacing fields, all set to zero.",
+              detail: "Mac",
+            },
+          ],
+        },
+      ],
+      credit: walletCredit,
     },
     {
       kind: "story",
@@ -194,15 +261,35 @@ export const openpencil: AppGuide = {
       blocks: [
         {
           text: [
-            "**A starting point rather than a full set of measurements.** OpenPencil’s documentation lists code export for HTML, React and Vue, which could save someone retyping a simple layout. We haven’t tried the code it makes.",
+            "**A developer can read the type settings in either app.** For the same IT-Wallet heading, both panels show a 40-pixel font, a 48-pixel line height and the same dark gray. Figma shows CSS, with the last line cut off in this picture. OpenPencil’s web edition shows Design JSX.",
           ],
         },
         {
           text: [
-            "There’s no full inspect view like Figma’s Dev Mode. If your developers measure everything themselves, Figma is easier for them, though the full Dev Mode needs a Dev or Full seat.",
+            "If your developer needs to inspect the whole layout, Figma has the more complete set of tools. Its full Dev Mode requires a Dev or Full seat.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Figma",
+              src: "/store-preview/guides/figma-alternatives/closeup-code-figma.webp",
+              width: 640,
+              height: 736,
+              alt: "Figma’s Dev Mode shows the heading’s size, line height and color with a partially visible CSS listing.",
+            },
+            {
+              label: "OpenPencil",
+              src: "/store-preview/guides/figma-alternatives/code-panel-openpencil.webp",
+              width: 860,
+              height: 989,
+              alt: "OpenPencil’s Design JSX for the same heading shows size 40, line height 48 and color #1A1A1A.",
+              detail: "web",
+            },
           ],
         },
       ],
+      credit: walletCredit,
     },
   ],
   studies: {},
