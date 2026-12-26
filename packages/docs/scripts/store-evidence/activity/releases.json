@@ -340,8 +340,8 @@
   "Google Docs": {
     "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
-    "released": 3,
-    "unknown": 9
+    "released": 0,
+    "unknown": 12
   },
   "Google Drive": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/g/google-drive.rb",
@@ -363,14 +363,8 @@
   "Google Slides": {
     "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
-    "released": 8,
-    "unknown": 4
-  },
-  "Google Slides": {
-    "source": "https://workspaceupdates.googleblog.com/search/label/Google%20Slides",
-    "counted": 12,
-    "released": 1,
-    "unknown": 11
+    "released": 0,
+    "unknown": 12
   },
   "Graphviz Online": {
     "source": "https://github.com/dreampuf/GraphvizOnline/releases",
