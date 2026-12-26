@@ -342,21 +342,21 @@ function sharedSpeed(slug: string, name: string) {
       source: "datagrip",
       note: "DbGate got its speed letter in our test with DataGrip. TablePlus wasn’t in that test.",
     };
-  if (slug === "miro" && name === "Excalidraw")
+  if (
+    name === "Excalidraw" &&
+    (slug === "miro" || slug === "lucidchart" || slug === "omnigraffle")
+  ) {
+    const original = {
+      miro: "Miro",
+      lucidchart: "Lucidchart",
+      omnigraffle: "OmniGraffle",
+    }[slug];
     return {
       source: "tldraw",
-      note: "Excalidraw got its speed grade in our test with tldraw on December 26, 2026. Both editors ran offline in our own test pages, not as the hosted services, with 3,240 seats per chart. Miro wasn’t in that test.",
+      note: `Excalidraw got its speed grade in our test with tldraw on December 26, 2026. Both editors ran offline in our own test pages, not as the hosted services, with 3,240 seats per chart. ${original} wasn’t in that test.`,
+      replacesSourceNote: true,
     };
-  if (slug === "lucidchart" && name === "Excalidraw")
-    return {
-      source: "tldraw",
-      note: "Excalidraw got its speed grade in our test with tldraw on December 26, 2026. Both editors ran offline in our own test pages, not as the hosted services, with 3,240 seats per chart. Lucidchart wasn’t in that test.",
-    };
-  if (slug === "omnigraffle" && name === "Excalidraw")
-    return {
-      source: "tldraw",
-      note: "Excalidraw got its speed grade in our test with tldraw on December 26, 2026. Both editors ran offline in our own test pages, not as the hosted services, with 3,240 seats per chart. OmniGraffle wasn’t in that test.",
-    };
+  }
 }
 
 function sourceSpeed(slug: string, name: string) {
@@ -395,10 +395,11 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     const shared = sharedSpeed(guide.slug, name);
     const from = shared && sourceSpeed(shared.source, name);
     const result = shared ? from?.result : speeds[participants.indexOf(timed)];
+    const sourceNote = shared?.replacesSourceNote ? undefined : from?.note;
     const note =
       result &&
       (shared?.note
-        ? [shared.note, from?.note].filter(Boolean).join(" ")
+        ? [shared.note, sourceNote].filter(Boolean).join(" ")
         : index === original && review && !participants.includes(review.name)
           ? (trial?.untimedReviewNote ?? trial?.gradeNotes?.[timed])
           : trial?.gradeNotes?.[timed]);
