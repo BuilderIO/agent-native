@@ -28,7 +28,18 @@ type FileResults = Partial<
     {
       label: string;
       total: number;
-      /** All apps in a comparison use the same test. */
+      separate?: Partial<
+        Record<
+          string,
+          {
+            method: string;
+            passed: number;
+            total: number;
+            label: string;
+            detail: string;
+          }
+        >
+      >;
       openingOnly?: boolean;
       /** When an app used a different number of files from the rest of the set. */
       totals?: Partial<Record<string, number>>;
@@ -53,9 +64,24 @@ export function fileGrade(
   slug: string,
   app: string,
   tests: FileResults = fileGrades,
-) {
+): FileResult | undefined {
   const calcFromExcel = slug === "google-sheets" && app === "LibreOffice Calc";
   const test = tests[calcFromExcel ? "excel" : slug];
+  const separate = (
+    slug === "cursor" && app === "VS Code (OSS)" ? tests["vs-code"] : test
+  )?.separate?.[app];
+  if (separate) {
+    const { method, ...sample } = separate;
+    if (method !== "open" && method !== "save") return undefined;
+    return {
+      ...sample,
+      separate: true,
+      openingOnly: method === "open",
+      note:
+        sample.detail +
+        " This separate test doesn’t count toward Overall or the rankings.",
+    };
+  }
   const passed = test?.passed[app];
   const count = test?.counts?.[app];
   // Without a total there is no grade, only the note.

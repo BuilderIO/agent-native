@@ -581,7 +581,11 @@ function OverallPanel({
       (reason ?? <p className={line}>{about(copy.gone, product)}</p>)
     );
   }
-  const counted = grades.filter(({ label }) => weightOf[label] !== undefined);
+  const counted = grades.filter(
+    ({ label }) =>
+      weightOf[label] !== undefined &&
+      !(label === "Compatibility" && product.cells[1]?.fileResult?.separate),
+  );
   const weights = counted.map(({ label, value }) =>
     value === null ? 0 : (weightOf[label] ?? 0),
   );
@@ -694,27 +698,29 @@ export function gradePanels({
       <p className={line}>
         {compatibility?.instead
           ? compatibility.instead + "."
-          : compatibility?.total
-            ? [
-                (
-                  (compatibility.openingOnly
-                    ? "{{passed}} of {{total}} files, opening only."
-                    : fileTests[row?.slug ?? ""]) ??
-                  compatibility.label + ": {{passed}} of {{total}}."
-                )
-                  .replace("{{passed}}", String(compatibility.passed))
-                  .replace("{{total}}", String(compatibility.total)),
-                tested && copy.tested.replace("{{format}}", tested),
-                compatibility.detail,
-                "A grade needs 10 published files with clear results. Small samples are less certain.",
-              ]
-                .filter(Boolean)
-                .join(" ")
-            : files?.standard
-              ? files.standard
-              : (files?.note ??
-                compatibility?.note ??
-                about(product.id ? copy.noFiles : copy.untested, product))}
+          : compatibility?.separate
+            ? compatibility.note
+            : compatibility?.total
+              ? [
+                  (
+                    (compatibility.openingOnly
+                      ? "{{passed}} of {{total}} files, opening only."
+                      : fileTests[row?.slug ?? ""]) ??
+                    compatibility.label + ": {{passed}} of {{total}}."
+                  )
+                    .replace("{{passed}}", String(compatibility.passed))
+                    .replace("{{total}}", String(compatibility.total)),
+                  tested && copy.tested.replace("{{format}}", tested),
+                  compatibility.detail,
+                  "A grade needs 10 published files with clear results. Small samples are less certain.",
+                ]
+                  .filter(Boolean)
+                  .join(" ")
+              : files?.standard
+                ? files.standard
+                : (files?.note ??
+                  compatibility?.note ??
+                  about(product.id ? copy.noFiles : copy.untested, product))}
       </p>
     ),
     Performance: (

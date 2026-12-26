@@ -27,6 +27,7 @@ export const filesNeeded = 10;
 export type FileResult = {
   passed: number;
   openingOnly?: boolean;
+  separate?: boolean;
   total: number;
   label: string;
   /** What the count leaves out. Always shown with it. */
@@ -123,14 +124,17 @@ function overallGrade(
   {
     compares,
     assumed,
+    separate,
   }: {
+    separate?: boolean;
     compares: boolean;
     /** Its Compatibility grade is the reference’s 100, which we didn’t measure. */
     assumed?: boolean;
   },
 ) {
   const applies = (i: number) => i !== 1 || compares;
-  const has = (i: number) => applies(i) && values[i] != null;
+  const has = (i: number) =>
+    applies(i) && !(separate && i === 1) && values[i] != null;
   // Some projects never get a Development grade, so a score doesn’t wait for it.
   const missing = benchmarkFields.filter(
     (field, i) => field !== "Development" && applies(i) && values[i] == null,
@@ -177,7 +181,10 @@ export function fitScore(row: RankedApp, weights: Weights) {
     ...row,
     compatibility,
     values,
-    ...overallGrade(values, weights, { compares }),
+    ...overallGrade(values, weights, {
+      compares,
+      separate: compatibility?.separate,
+    }),
     project,
     total,
     compares,
@@ -641,7 +648,10 @@ const gradeDetails = (products: ProductGrades[], shown: boolean[]) =>
     if (!shown[i]) return [];
     if (item.value == null) return [];
     const counted = gradeColumns.filter(
-      (_, at) => at > 0 && cells[at - 1]?.value != null,
+      (_, at) =>
+        at > 0 &&
+        cells[at - 1]?.value != null &&
+        !cells[at - 1]?.fileResult?.separate,
     );
     return [
       // The reasons after this say why the other grades are missing.
@@ -712,13 +722,16 @@ export const fileSample = ({
   passed,
   total,
   openingOnly,
+  separate,
   instead,
 }: FileResult) =>
   instead
     ? openingOnly
       ? "Opening only · no import"
       : undefined
-    : `${passed} of ${total} files${openingOnly ? ", opening only" : ""}`;
+    : separate
+      ? `${passed} of ${total} ${openingOnly ? "files, opening files only" : "projects, save fidelity only"}`
+      : `${passed} of ${total} files${openingOnly ? ", opening only" : ""}`;
 
 export function gradeSample({ value, fileResult, count }: GradeValue) {
   if (count) return count + (count === 1 ? " report" : " reports");

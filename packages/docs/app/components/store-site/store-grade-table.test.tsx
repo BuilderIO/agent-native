@@ -557,6 +557,38 @@ it("gives a file count without a letter no weight", () => {
   expect(guideScore(item).score).toBe(without.score);
 });
 
+it("shows separate file grades without changing Overall or file-only rankings", () => {
+  for (const [slug, app, passed, total, openingOnly] of [
+    ["figma", "Agent-Native Design", 21, 21, true],
+    ["photoshop", "GIMP", 6, 12, true],
+    ["illustrator", "Inkscape", 11, 12, true],
+    ["powerpoint", "Google Slides", 11, 11, true],
+    ["dbdiagram-io", "ChartDB", 4, 10, true],
+    ["vs-code", "VS Code (OSS)", 10, 10, false],
+    ["cursor", "VS Code (OSS)", 10, 10, false],
+    ["claude-code", "OpenCode", 10, 10, false],
+  ] as const) {
+    const guide = alternatives.find((g) => g.slug === slug)!;
+    const row = guideScores(guide).rows.find((r) => r.app === app)!;
+    const scored = guideScore(row);
+    expect(scored.compatibility).toMatchObject({
+      passed,
+      total,
+      openingOnly,
+      separate: true,
+    });
+    expect(appValues(scored).cells[1]?.value).toBe((100 * passed) / total);
+    expect(scored.score).toBe(fitScore(row, defaults).score);
+    expect(scored.measured).toBe(fitScore(row, defaults).measured);
+    expect(scored.counted).not.toContain("Compatibility");
+    expect(rankApps([scored], [0, 100, 0, 0, 0]).ranked[0]?.rank).toBeNull();
+  }
+  expect(fileGrade("dbdiagram-io", "drawDB")).toMatchObject({
+    passed: 2,
+    total: 16,
+  });
+});
+
 it("gives the same page data the same Overall in the ranking and on the page", () => {
   const { ranked } = rankApps(benchmarkRows().map(guideScore));
   expect(ranked.length).toBeGreaterThan(40);

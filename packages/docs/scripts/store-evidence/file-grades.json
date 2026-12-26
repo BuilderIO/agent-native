@@ -24,9 +24,6 @@
   "photoshop": {
     "label": "Photoshop templates that kept our edit and looked right",
     "total": 19,
-    "counts": {
-      "GIMP": "6 of 12 published PSDs from psd-tools matched our canvas size and average color checks in GIMP 2.10.36 on Ubuntu 24.04. Two wouldn’t open, two were cropped and two differed in color. We couldn’t grade these results because we didn’t reopen edited copies in Photoshop."
-    },
     "passed": {
       "PhotoCraft": 16,
       "Compositor": 10
@@ -34,6 +31,15 @@
     "notes": {
       "PhotoCraft": "16 of 19 templates looked right in PhotoCraft’s web edition, version 0.24.6, opened in Photoshop with our edit in place, and still looked right there. All 16 stayed just as editable. Based on 19 free Photoshop templates from two design sites. None had a separate text layer, and we didn’t test photo edits or paintings.",
       "Compositor": "10 of 19 templates looked right in Compositor 1.9.5, opened in Photoshop with our edit in place, and still looked right there. All 10 came back less editable, because their Smart Objects had become ordinary pictures. Based on 19 free Photoshop templates from two design sites. None had a separate text layer, and we didn’t test photo edits or paintings."
+    },
+    "separate": {
+      "GIMP": {
+        "method": "open",
+        "passed": 6,
+        "total": 12,
+        "label": "PSDs with matching canvas size and average color",
+        "detail": "6 of 12 published PSDs from psd-tools matched our canvas size and average color checks in GIMP 2.10.36 on Ubuntu 24.04. Two wouldn’t open, two were cropped and two differed in color."
+      }
     }
   },
   "figma": {
@@ -50,6 +56,15 @@
     "notes": {
       "FigCraft": "0 of 18 designs passed. We tried 21. For three, the copy looked right in Figma but we couldn’t check the first view in FigCraft.",
       "OpenPencil": "0 of 12 designs passed. We tried 21. For nine, the copy looked right in Figma but we couldn’t check the first view in OpenPencil."
+    },
+    "separate": {
+      "Agent-Native Design": {
+        "method": "open",
+        "passed": 21,
+        "total": 21,
+        "label": "Designs that kept their heading text",
+        "detail": "On Linux, all 21 published Figma designs kept their heading text. We didn’t check the layout or send copies back to Figma."
+      }
     }
   },
   "after-effects": {
@@ -84,8 +99,14 @@
     "notes": {
       "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people. In a matched opening-only test on the same 10 published DBML designs (December 26, 2026), 7 opened in drawDB with every table in the diagram. One design lost a table (55 of 56 tables) in both editors, and two were refused at import in drawDB. ChartDB opened 4 of the same 10."
     },
-    "counts": {
-      "ChartDB": "4 of 10 published DBML designs opened with every table in ChartDB 1.21.0 on Linux, opening only. One design lost a table, two were refused for an invalid relationship and three failed validation. One further published file held no tables, so we set it aside and froze a replacement schema with 4 tables before testing either app on it. In the same matched test drawDB opened 7 of the 10."
+    "separate": {
+      "ChartDB": {
+        "method": "open",
+        "passed": 4,
+        "total": 10,
+        "label": "DBML designs that opened with every table",
+        "detail": "4 of 10 published DBML designs opened with every table in ChartDB 1.21.0 on Linux, opening only. One design lost a table, two were refused for an invalid relationship and three failed validation. One further published file held no tables, so we set it aside and froze a replacement schema with 4 tables before testing either app on it. In the same matched test drawDB opened 7 of the 10."
+      }
     }
   },
   "datagrip": {
@@ -267,8 +288,14 @@
     "notes": {
       "DeckCraft": "12 of 19 PowerPoint files passed with DeckCraft’s web edition. Tested on 19 published decks. We don’t show 11 of them, because the rights to some of their pictures are unclear. Other people published the files."
     },
-    "counts": {
-      "Google Slides": "11 of 11 published PowerPoint decks opened in Google Slides. We reached the expected last slide in each. We used a different set from DeckCraft and didn’t check the layout or reopen edits in PowerPoint, so there’s no grade."
+    "separate": {
+      "Google Slides": {
+        "method": "open",
+        "passed": 11,
+        "total": 11,
+        "label": "Decks that opened through the last slide",
+        "detail": "We reached the last slide in all 11 published PowerPoint decks. We used a different sample from DeckCraft and didn’t check layout or reopen edits in PowerPoint."
+      }
     }
   },
   "pitch": {
@@ -414,9 +441,6 @@
   "illustrator": {
     "label": "Drawings that opened, kept our edit and reopened correctly",
     "total": 20,
-    "counts": {
-      "Inkscape": "11 of 12 published Illustrator files opened in Inkscape 1.2.2 on Ubuntu 24.04. Six matched the reference dimensions exactly and five differed by one pixel. All 11 passed our average color check. An older PostScript file wouldn’t open. We couldn’t grade these results because we didn’t reopen edited copies in Illustrator."
-    },
     "passed": {
       "SVG-Edit": 13,
       "VectorCraft": 11
@@ -425,6 +449,15 @@
     "notes": {
       "SVG-Edit": "In two of the 13, Illustrator got the text back in more pieces.",
       "VectorCraft": "11 of 20 published drawings exported from Illustrator passed. Eight failed, and we couldn’t tell for one. 19 files had clear results. On four drawings, VectorCraft’s web edition showed pink boxes behind text that it displayed in a different font. Three of them failed because of that."
+    },
+    "separate": {
+      "Inkscape": {
+        "method": "open",
+        "passed": 11,
+        "total": 12,
+        "label": "Illustrator files that opened",
+        "detail": "11 of 12 published Illustrator files opened in Inkscape 1.2.2 on Ubuntu 24.04. Six matched the reference dimensions exactly and five differed by one pixel. All 11 passed our average color check. An older PostScript file wouldn’t open."
+      }
     }
   },
   "notion": {
@@ -552,16 +585,6 @@
       "SolidCraft": "SolidCraft 0.73.0 opened 0 of 10 parts in the rerun. We didn’t use the Dutchman workshop plugin, which partly converted one part in a separate Mac test."
     }
   },
-  "midjourney": {
-    "label": "Finished JPEG pictures, opening only",
-    "total": 10,
-    "openingOnly": true,
-    "passed": {},
-    "counts": {
-      "ComfyUI": "10 of 10 published JPEGs from Poly Haven opened on Ubuntu 24.04. ComfyUI 0.50.0 opened and saved all 10 at their original dimensions, with color values changing by at most 3 levels out of 255. We used stock pictures instead of Midjourney downloads, so this check earns no grade.",
-      "InvokeAI": "10 of 10 published JPEGs from Poly Haven opened on Ubuntu 24.04. InvokeAI 7.0.1 returned all 10 from its gallery with identical pixels. We used stock pictures instead of Midjourney downloads, so this check earns no grade."
-    }
-  },
   "dropbox": {
     "openingOnly": true,
     "label": "Files that arrived unchanged, opening only",
@@ -595,10 +618,18 @@
     "total": 10,
     "note": "We asked each app to read the name and version in 10 published npm packages, add one blank line at the end of package.json and leave all other files unchanged. We ran them offline on Ubuntu 24.04 with scripted replies.",
     "counts": {
-      "OpenCode": "Version 1.19.6 saved the exact edit in 10 of 10 projects. We checked all 74 files and found no other changes. Visual Studio Code couldn’t start to reopen the projects, so we haven’t graded the round trip.",
       "Codex CLI": "Codex CLI 0.180.0 kept the edit in 9 verified cases. Our check expected the wrong line ending in the tenth package, agent-base, leaving too few verified results for a grade."
     },
-    "passed": {}
+    "passed": {},
+    "separate": {
+      "OpenCode": {
+        "method": "save",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept the exact edit",
+        "detail": "Version 1.19.6 saved the exact edit in 10 of 10 projects. We checked all 74 files and found no other changes. Visual Studio Code couldn’t start to reopen the projects, so we haven’t graded the round trip."
+      }
+    }
   },
   "gmail": {
     "label": "Mail files opened",
@@ -748,6 +779,20 @@
     "notes": {
       "ComfyUI": "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.",
       "InvokeAI": "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen."
+    }
+  },
+  "vs-code": {
+    "label": "Projects that kept the exact edit",
+    "total": 10,
+    "passed": {},
+    "separate": {
+      "VS Code (OSS)": {
+        "method": "save",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept the exact edit",
+        "detail": "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We checked all 74 files. We couldn’t reopen the projects in Visual Studio Code."
+      }
     }
   }
 }
