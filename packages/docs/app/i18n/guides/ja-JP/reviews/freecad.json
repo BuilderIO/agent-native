@@ -1,0 +1,576 @@
+{
+  "units": {
+    "rev:freecad:title": {
+      "h": "65f48c20c5fa",
+      "t": "FreeCAD レビュー: SOLIDWORKS の代わりになる？"
+    },
+    "rev:freecad:desc": {
+      "h": "8a43971c6863",
+      "t": "FreeCAD は、新しい部品やアセンブリ、フライス加工の作業に使える無料のオープンソース CAD アプリです。顧客から受け取った SOLIDWORKS の部品を開くのは難しいため、まず STEP ファイルを依頼しましょう。"
+    },
+    "rev:freecad:edition": {
+      "h": "e715b24fcbd0",
+      "t": "2026年12月にテスト · Linux (Debian 13.7) で FreeCAD 26.3.0"
+    },
+    "rev:freecad:v.intro": {
+      "h": "bc7bf690f1e9",
+      "t": "**設計を自分で管理できるなら、FreeCAD から始めましょう。** 同じアプリで寸法を連動させ、部品の組み合わせを確認し、切削を計画できます。取引先から既存の SOLIDWORKS 部品を受け取る場合は、STEP 形式のコピーを受け入れる前に、編集可能な状態で残す必要がある部分を確認しましょう。"
+    },
+    "rev:freecad:v.good[0]": {
+      "h": "f0267045b825",
+      "t": "**1つの設計から複数のサイズを作れます。** スプレッドシートで部品の厚さを調整しながら、くぼみやねじ穴の位置を保てます。"
+    },
+    "rev:freecad:v.good[1]": {
+      "h": "2ccb9945c6c0",
+      "t": "**組み立て方を人に見せられます。** 部品を離した状態のビューを保存しておけば、アセンブリを閉じたあとに再表示できます。"
+    },
+    "rev:freecad:v.good[2]": {
+      "h": "b79bb6fa755b",
+      "t": "**切削前にツールパスを確認できます。** フライス加工のシミュレーションで、切削後に材料が残る場所を見つけられます。"
+    },
+    "rev:freecad:v.bad[0]": {
+      "h": "4ea60fdf408c",
+      "t": "**STEP を依頼してから、形状を確認しましょう。** FreeCAD では SOLIDWORKS のバルブを2回とも開けませんでした。別途スクリプトで確認したところ、モーターの形状は有効と判定されましたが、STEP のコピーを開き直すと体積が負の値になりました。"
+    },
+    "rev:freecad:v.bad[1]": {
+      "h": "f567c2f1d4ce",
+      "t": "**数値だけでなく、部品そのものも確認しましょう。** 変更したモーターマウントを開き直すと、新しい寸法は残っていましたが、丸めたエッジの参照が失われていました。古い FreeCAD の部品を開いたときは、編集を始める前に変換が失敗しました。"
+    },
+    "rev:freecad:v.bad[2]": {
+      "h": "c5c0e6361e27",
+      "t": "**板金ツールの設定には時間を見込んでください。** FreeCAD の Addon Manager でカタログを読み込めなかったため、無料の SheetMetal アドオンと Python パッケージを別々にインストールする必要がありました。"
+    },
+    "rev:freecad:v.bad[3]": {
+      "h": "5032d200c613",
+      "t": "**Mac で FreeCAD 26.3.0 は、4,000個の部品からなるモデルを2倍のサイズにしようとしたところ、4回中1回クラッシュしました。** 再試行は成功しました。"
+    },
+    "rev:freecad:choice": {
+      "h": "c40e4aed329f",
+      "t": "機械設計に使える、SOLIDWORKS の無料オープンソース代替アプリ"
+    },
+    "rev:freecad:reason": {
+      "h": "a8129860eeef",
+      "t": "FreeCAD は、サイズ変更を想定した部品の設計に適しています。次の改訂で、FreeCAD のスケッチから作業を始めるのか、顧客から届いた SOLIDWORKS ファイルから始めるのかが、より難しい問題です。"
+    },
+    "rev:freecad:win.alt": {
+      "h": "363fb836fc74",
+      "t": "FreeCAD で、レール上に取り付けられた赤と黒の3Dプリンター用ツールヘッド。左側に部品一覧が表示されています"
+    },
+    "rev:freecad:slides[0].alt": {
+      "h": "360ecd2c4103",
+      "t": "FreeCAD の分解図。架空のフェリーの部品を分けて表示しています。"
+    },
+    "rev:freecad:slides[0].clip.alt": {
+      "h": "360ecd2c4103",
+      "t": "FreeCAD の分解図。架空のフェリーの部品を分けて表示しています。"
+    },
+    "rev:freecad:slides[1].alt": {
+      "h": "363fb836fc74",
+      "t": "FreeCAD で、レール上に取り付けられた赤と黒の3Dプリンター用ツールヘッド。左側に部品一覧が表示されています"
+    },
+    "rev:freecad:slides[1].credit.text": {
+      "h": "1d2f46982126",
+      "t": "Voron Design のコントリビューター"
+    },
+    "rev:freecad:slides[2].alt": {
+      "h": "e33feb4e3e8e",
+      "t": "FreeCAD の灰色のキャリアプレート。中央にポケットがあり、ねじ穴が2つあります"
+    },
+    "rev:freecad:slides[3].alt": {
+      "h": "26d391c79fd1",
+      "t": "FreeCAD の A3 シート。キャリアの4つのビューと6つの寸法が表示されています"
+    },
+    "rev:freecad:slides[4].alt": {
+      "h": "558cebb19815",
+      "t": "FreeCAD の穴が2つある灰色のブラケット。斜めのビューから真上のビューに回転し、また戻ります。"
+    },
+    "rev:freecad:slides[4].clip.alt": {
+      "h": "558cebb19815",
+      "t": "FreeCAD の穴が2つある灰色のブラケット。斜めのビューから真上のビューに回転し、また戻ります。"
+    },
+    "rev:freecad:headline": {
+      "h": "4de3ac91b78b",
+      "t": "SOLIDWORKS で使っていたツールはどこにありますか？"
+    },
+    "rev:freecad:body": {
+      "h": "2d6abc95e25f",
+      "t": "**FreeCAD では、作業内容ごとにツールがまとまっています。** Part Design で部品をモデリングし、TechDraw で図面を作成し、CAM で切削を計画できます。\n\n選択する対象も重要です。板金ツールがグレー表示のままなら、面ではなくエッジを選択してみてください。"
+    },
+    "rev:freecad:result": {
+      "h": "a6a6d6856f19",
+      "t": "工場用の図面を作るには、ページテンプレートを選び、ビューと寸法を追加してから PDF に書き出します。"
+    },
+    "rev:freecad:snag": {
+      "h": "15611854c74e",
+      "t": "シートは完成しているように見えても、まだ作業が残っていることがあります。テンプレートには材料と公差のサンプル値が入っており、穴のねじ山とポケットの深さは自分で指定する必要があります。"
+    },
+    "rev:freecad:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:freecad:tradeoff": {
+      "h": "907c8e6847d8",
+      "t": "**FreeCAD では、新しい設計をスケッチの先まで進められます。** 動くジョイントを作り、部品の図面を描き、フライス加工の切削を計画できます。SOLIDWORKS では、基本的なフライス加工の機能をサブスクリプションで利用できます。既存の作業で大きく違うのは、穴の位置を間違えたときに、その穴を作ったスケッチに戻って修正できるかどうかです。"
+    },
+    "rev:freecad:takeaway": {
+      "h": "5158b517a3b5",
+      "t": "**自分たちで作る新しい部品なら、FreeCAD に切り替えます。** FreeCAD では、同じ部品を修正してシートに配置し、切削後に残る部分も確認できました。古い FreeCAD の設計を移行する前に、寸法を変更し、それに依存するすべてのフィーチャーを確認してください。\n\n**改訂用に顧客からネイティブ形式の部品を受け取るなら、SOLIDWORKS を使い続けます。** STEP のソリッドで十分か確認しましょう。次の担当者がスケッチを編集して穴を移動する必要があるなら、元の設計は SOLIDWORKS に残してください。"
+    },
+    "rev:freecad:feedback": {
+      "h": "d4a5c45bf9d7",
+      "t": "AI エージェントは Linux 上の FreeCAD 26.3.0 のウィンドウで、キャリア、ねじ山、アセンブリ、交差、図面、板金、フライス加工を操作しました。FreeCAD 内のスクリプトで6形式の20ファイルを編集し、開き直しました。17ファイルは形状チェックに合格しました。エージェントはそのうち12件をアプリのウィンドウでもう一度確認し、11件が合格しました。バルブとプリンター用ツールヘッドは別々に確認しました。IGES のサーフェスはスクリプトで確認しました。OBJ、GLB、ロフト、スイープ、サーフェスの厚み、レンダリング、AI、SOLIDWORKS Design Standard の全機能については、ドキュメントを参照しています。\n\nFreeCAD で保存したコピーは、FreeCAD 自体で確認しました。この確認では、SOLIDWORKS で編集内容が維持されるかどうかはわかりません。各アプリのユーザー評価の情報源は、それぞれのレポートに記載しています。FreeCAD の Linux アプリストアのレビューは、集計したものの大半が肯定的でした。Hacker News のコメントは、大半が否定的でした。最終更新: 2026年12月。"
+    },
+    "rev:freecad:perf": {
+      "h": "167b17a479e4",
+      "t": "Mac では SolidCraft のほうが、大きなモデルを約7秒速く開きました。同じ穴あきプレートが4,000個ある STEP モデルは、SolidCraft では約1秒、FreeCAD では8秒で開きました。FreeCAD のほうが、モデルのサイズを約0.5秒速く2倍にできました。書き出しには SolidCraft で0.7秒、FreeCAD で1.4秒かかりました。macOS で SolidCraft 0.71.0 と FreeCAD 26.3.0 を使ってテストしました。設計によって結果は異なる場合があります。"
+    },
+    "rev:freecad:method[0][0]": {
+      "h": "5924e05ed5cb",
+      "t": "SOLIDWORKS は自社形式の基準となるため、個別のテストは行いませんでした。「総合」では満点として扱っています。"
+    },
+    "rev:freecad:cred[0].text": {
+      "h": "a25a28ec6ca2",
+      "t": "SOLIDWORKS の画像: Premium プランが必要です。"
+    },
+    "rev:freecad:compat.heading": {
+      "h": "690fd8153df9",
+      "t": "編集した部品を SOLIDWORKS を使う相手に返せますか？"
+    },
+    "rev:freecad:compat.body": {
+      "h": "e388d72eb1ed",
+      "t": "FreeCAD で保存したコピーを SOLIDWORKS で開いていないため、問題なく使えると判断する前に、相手にファイルを確認してもらいましょう。"
+    },
+    "rev:freecad:compat.evidence": {
+      "h": "d789da2fc069",
+      "t": "FreeCAD が対応するファイル形式を見る"
+    },
+    "rev:freecad:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "持ち込むデータ"
+    },
+    "rev:freecad:compat.table.takeaway": {
+      "h": "e0f6fee796de",
+      "t": "STEP を依頼し、SOLIDWORKS の元ファイルを保管し、STEP ファイルを送る前に既知の寸法を確認してください。編集した部品を SOLIDWORKS に戻すテストは行っていません。"
+    },
+    "rev:freecad:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:freecad:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想される動作"
+    },
+    "rev:freecad:compat.table.row[0].c[0]": {
+      "h": "d65401ccdf4c",
+      "t": "試した10件すべて開けず、開く操作のみ"
+    },
+    "rev:freecad:compat.table.row[0].c[1]": {
+      "h": "1664dceb16c9",
+      "t": "Linux で再テストしたところ、FreeCAD 26.3.0 はプラグインなしでは、検証済みの SOLIDWORKS 部品10件を1件も開けませんでした。比較用の STEP ファイルは開けました。ネイティブ形式の SOLIDWORKS アセンブリは試していません。"
+    },
+    "rev:freecad:compat.table.row[1].c[0]": {
+      "h": "bec9d8cd1e0b",
+      "t": "編集可能ですが、色が変わることがあります"
+    },
+    "rev:freecad:compat.table.row[1].c[1]": {
+      "h": "8833168c605b",
+      "t": "図面で仕上げを指定しましょう。FreeCAD でエッジを丸めたあとに開き直した STEP 部品3点のうち、モーターホーンは金色の仕上げが失われ、ベアリングインサートは灰色に変わりました。スケッチやアセンブリの合致が引き継がれるかはテストしていません。"
+    },
+    "rev:freecad:compat.table.row[2].c[0]": {
+      "h": "22e9e3d9b980",
+      "t": "開き直すと体積が負の値"
+    },
+    "rev:freecad:compat.table.row[2].c[1]": {
+      "h": "a88a4875c9f0",
+      "t": "編集前のスクリプトチェックで無効なコンポーネントが見つかり、モーターの切削はどちらの試行でも有効なモデルになりませんでした。STEP のコピーを2回読み込みました。どちらも FreeCAD は形状を有効と判定しましたが、寸法は現実的ではありませんでした。"
+    },
+    "rev:freecad:compat.table.row[3].c[0]": {
+      "h": "5b9ef192e295",
+      "t": "穴の円を5つ書き出し"
+    },
+    "rev:freecad:compat.table.row[3].c[1]": {
+      "h": "09d82c725a20",
+      "t": "書き出した DXF には、穴の円が5つ残っていました。実物の部品は曲げていないため、曲げ代は工場に確認してください。"
+    },
+    "rev:freecad:story:resize-a-part.heading": {
+      "h": "2f179b8c53ff",
+      "t": "部品はどれくらい簡単に修正できますか？"
+    },
+    "rev:freecad:story:resize-a-part.body": {
+      "h": "171cdf24af71",
+      "t": "**FreeCAD は、同じスケッチから作る部品のシリーズに適しています。** 寸法をスプレッドシートの値に連動させれば、穴を描き直さずにサイズを変更できます。テストしたプレートでは、くぼみの位置が保たれ、ねじ穴も貫通したままでした。サイズを切り替えるには、厚さを制御するセルを変更するだけでした。\n\n次の改訂で SOLIDWORKS のスケッチが必要なら、元のファイルを保管してください。試したネイティブ形式の部品は開けず、スケッチやアセンブリの合致が引き継がれるかも確認できていません。"
+    },
+    "rev:freecad:story:resize-a-part.img[0].alt": {
+      "h": "6467d3256200",
+      "t": "FreeCAD のスケッチ。プレートの幅と奥行きが赤で表示されています"
+    },
+    "rev:freecad:story:resize-a-part.img[1].alt": {
+      "h": "d127ddca0c68",
+      "t": "FreeCAD のスプレッドシートと並ぶキャリア。22 mm のセルが選択されています"
+    },
+    "rev:freecad:story:resize-a-part.img[2].alt": {
+      "h": "c49a0feb9c31",
+      "t": "FreeCAD で、穴の内側にあるらせん状のねじ山を拡大表示"
+    },
+    "rev:freecad:story:moving-assembly.heading": {
+      "h": "1cfbed894822",
+      "t": "部品がどう組み合わさるか確認できますか？"
+    },
+    "rev:freecad:story:moving-assembly.body": {
+      "h": "76956c1c39e6",
+      "t": "**部品の動きや、どこで重なるかを確認できます。** ジョイントを使うと、ピンを軸に沿ってスライドさせられます。分解図を使えば、部品の組み立て方を相手に見せられます。すき間を確認するには、特定の位置で2つの部品を選択します。動作全体を通じた自動干渉検出は確認していません。"
+    },
+    "rev:freecad:story:moving-assembly.img[0].alt": {
+      "h": "1585f041570d",
+      "t": "FreeCAD で、曲げたブラケットの穴に接続された4本のピン"
+    },
+    "rev:freecad:story:moving-assembly.img[1].alt": {
+      "h": "30dee04322f9",
+      "t": "FreeCAD で、点線に沿ってブラケットから離された4本のピン"
+    },
+    "rev:freecad:story:moving-assembly.img[2].alt": {
+      "h": "85074ccb3de7",
+      "t": "FreeCAD で、中央の穴の横にある青い三日月形が、材料の重なりを示しています"
+    },
+    "rev:freecad:story:flat-pattern.heading": {
+      "h": "78c418835c71",
+      "t": "板金工場向けの展開図を作れますか？"
+    },
+    "rev:freecad:story:flat-pattern.body": {
+      "h": "b620c52277c2",
+      "t": "**無料の SheetMetal アドオンを使えば作れます。** 曲げた部品を展開して、平らな DXF を工場に送れます。テストしたブラケットでは5つの穴がすべて残りましたが、実物の部品は曲げていません。切削前に、曲げ代を工場に確認してください。"
+    },
+    "rev:freecad:story:flat-pattern.img[0].alt": {
+      "h": "c8dc95b2fd04",
+      "t": "FreeCADでは、5つの穴と曲げ線がある平面図の横に、曲げたブラケットが表示されています"
+    },
+    "rev:freecad:story:milling.heading": {
+      "h": "7eecc7146e11",
+      "t": "CNCミルの加工を計画できますか？"
+    },
+    "rev:freecad:story:milling.body": {
+      "h": "996d82419b86",
+      "t": "**FreeCADは、加工前に問題を見つけるのに役立ちます。**シミュレーションでは、角に材料の細い部分が2か所残りました。GRBLプログラムで加工できたのはポケットと外形だけだったため、ねじ穴には別の加工が必要でした。FreeCADでは、マシンが設定されていないという警告が表示されました。これらの設定が実際のミルで正しいかは確認していません。"
+    },
+    "rev:freecad:story:milling.img[0].alt": {
+      "h": "b11c9ad41eef",
+      "t": "FreeCADで、緑色のツールパスがポケットの内側をらせん状に進み、キャリアの外周に沿っています"
+    },
+    "rev:freecad:story:milling.img[1].alt": {
+      "h": "b0f73bb1ab83",
+      "t": "FreeCADのシミュレーション画面。工具がポケットの上に持ち上がり、角に細い帯状の材料が残っています"
+    },
+    "rev:freecad:qa[0][0]": {
+      "h": "4f3d73adf572",
+      "t": "FreeCADでねじ穴が滑らかに見えるのはなぜですか？"
+    },
+    "rev:freecad:qa[0][1]": {
+      "h": "547359c4ff6c",
+      "t": "**「Threaded」を選び、「Model Thread」をオンにします。**最初はM12サイズを選んだだけだったため、普通のクリアランス穴になりました。両方の設定を変更すると、穴の内側にらせんが表示されました。"
+    },
+    "rev:freecad:qa[0][2]": {
+      "h": "e7b332444932",
+      "t": "FreeCADの「Hole」ツール"
+    },
+    "rev:freecad:qa[1][0]": {
+      "h": "dca235dc25b5",
+      "t": "寸法を編集しても元に戻るのはなぜですか？"
+    },
+    "rev:freecad:qa[1][1]": {
+      "h": "3e2b2a94df3e",
+      "t": "**数式で制御されていないか確認してください。**シャフトサポートでパッドの長さを直接変更すると、スクリプトで2回元に戻りました。代わりにスプレッドシートのセルを編集すると、パーツを開き直したときに新しい長さが反映されていました。"
+    },
+    "rev:freecad:qa[1][2]": {
+      "h": "5973af43b466",
+      "t": "FreeCADの式の仕組み"
+    },
+    "rev:freecad:qa[2][0]": {
+      "h": "ea7a5a1aa246",
+      "t": "FreeCADで作成した図面を加工業者に渡せますか？"
+    },
+    "rev:freecad:qa[2][1]": {
+      "h": "a695168151d6",
+      "t": "**タイトルブロック付きのTechDrawテンプレートを使います。**アプリ内でビューと寸法を配置してから、PDFに書き出しました。送る前にテンプレートのサンプル材質と公差の値を確認し、不足している寸法を追加してください。"
+    },
+    "rev:freecad:qa[2][2]": {
+      "h": "7b6ef58ce78b",
+      "t": "FreeCADの図面ツール"
+    },
+    "rev:freecad:qa[3][0]": {
+      "h": "a503bfd94143",
+      "t": "FreeCADで2つのパーツが重なっている場所を表示できますか？"
+    },
+    "rev:freecad:qa[3][1]": {
+      "h": "ccd8d457bf0f",
+      "t": "**2つのパーツを選択し、「Part」から「Intersection」を選びます。**穴の中で円柱を横にずらすと、共有する材料が三日月形に表示されました。この方法で確認できるのは一度に1つの位置です。"
+    },
+    "rev:freecad:qa[3][2]": {
+      "h": "bf49785137d8",
+      "t": "「Intersection」の仕組み"
+    },
+    "rev:freecad:qa[4][0]": {
+      "h": "f0fec43a620d",
+      "t": "既存のSTLや3MFをFreeCADで使えますか？"
+    },
+    "rev:freecad:qa[4][1]": {
+      "h": "c738b71d9c97",
+      "t": "**はい、メッシュを移動できます。**どちらの形式も位置を変え、FreeCADのファイルとして保存してから開き直しました。スクリプトで座標とファセット数を確認しました。スライサーで印刷設定が維持されるかは確認していません。"
+    },
+    "rev:freecad:qa[4][2]": {
+      "h": "e71558569efe",
+      "t": "FreeCADのファイル形式"
+    },
+    "rev:freecad:rep:fb[0].love": {
+      "h": "8181b32381d2",
+      "t": "丁寧に作られたSOLIDWORKSのモデルなら、スケッチを1か所変更するだけで全体に反映できます。"
+    },
+    "rev:freecad:rep:fb[0].miss": {
+      "h": "f477c5f6eac3",
+      "t": "あるユーザーは、**クラッシュや作業内容の消失**に加え、ファイルのバージョン管理に苦労していると報告しています。"
+    },
+    "rev:freecad:rep:fb[0].q[0].text": {
+      "h": "5e17725fd258",
+      "t": "あとは値（スケッチ寸法またはグローバル定数）を変更して再構築すれば、すべてがかなり確実に再生成されます。"
+    },
+    "rev:freecad:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:freecad:rep:fb[0].q[1].text": {
+      "h": "a94a23fbd538",
+      "t": "Solidworksがクラッシュして作業内容が消えたり、同僚とファイルのバージョン管理に手間取ったりするのは、本当に面倒です。"
+    },
+    "rev:freecad:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "rev:freecad:rep:fb[1].love": {
+      "h": "b62fe34bac69",
+      "t": "あるユーザーは、1.0アップデート後のFreeCADは**使いやすくなった**と感じています。別のユーザーは、編集の信頼性がSOLIDWORKSやOnshapeと同程度だと評価しています。"
+    },
+    "rev:freecad:rep:fb[1].miss": {
+      "h": "074501205569",
+      "t": "あるユーザーはSOLIDWORKSのほうが使いやすいと感じています。別のユーザーは、FreeCADで**予期しないクラッシュ**が起きると報告しています。"
+    },
+    "rev:freecad:rep:fb[1].q[0].text": {
+      "h": "ba1512427da1",
+      "t": "今のところ必要なことはすべてできていますし、1.0より前のバージョンと比べてかなり使いやすくなりました。"
+    },
+    "rev:freecad:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:freecad:rep:fb[1].q[1].text": {
+      "h": "ed66d519b294",
+      "t": "編集の安定性はsolidworksやonshapeと同程度になったようで、かなり実用的になりました。"
+    },
+    "rev:freecad:rep:fb[1].q[1].source": {
+      "h": "7ad7d0e198fa",
+      "t": "Hacker News、2025年、バージョン1.0について"
+    },
+    "rev:freecad:rep:fb[1].q[2].text": {
+      "h": "5faa92f35fe4",
+      "t": "[non-EDA] CADにはSolidWorksを使っています。FreeCAD（とOpenSCAD）は品質も使い心地も同じレベルではないと感じるからです。"
+    },
+    "rev:freecad:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:freecad:rep:fb[1].q[3].text": {
+      "h": "ce25d8cca571",
+      "t": "不意にクラッシュする問題が直れば、私にとって大きな改善になります……"
+    },
+    "rev:freecad:rep:fb[1].q[3].source": {
+      "h": "7ad7d0e198fa",
+      "t": "Hacker News、2025年、バージョン1.0について"
+    },
+    "rev:freecad:note:solidworks-files": {
+      "h": "01cb6763064f",
+      "t": "試した公開済みのSOLIDWORKSパーツ10件は、すべてFreeCADで開けませんでした。SOLIDWORKSのアセンブリは試していません。"
+    },
+    "rev:freecad:note:ai-assistant": {
+      "h": "84a48f0e807a",
+      "t": "SOLIDWORKSのドキュメントでは、プロンプトから穴を追加する方法が紹介されています。パーツ全体を作成できるかは確認できませんでした。FreeCADのRobust MCP Bridgeには別途サーバーが必要です。どちらのアシスタントも試していません。"
+    },
+    "rev:freecad:note:machining": {
+      "h": "6335023e96f1",
+      "t": "SOLIDWORKSのドキュメントでは、サブスクリプションで利用できる基本的なフライス加工が紹介されています。FreeCADでは2つの加工を計画してシミュレーションしました。ミルでの加工は行っていません。"
+    },
+    "rev:freecad:note:product-renders": {
+      "h": "007d4b340726",
+      "t": "SOLIDWORKSではProfessionalとPremiumにフォトリアルなレンダリングが含まれます。FreeCADのRenderアドオンを使うには、別のレンダリングプログラムが必要です。"
+    },
+    "rev:freecad:note:interference": {
+      "h": "2be7f4c9c9db",
+      "t": "FreeCADの「Intersection」を使い、選択した2つのパーツが重なる位置を正確に確認しました。パーツを動かしている間に自動で衝突を検出する機能は確認していません。"
+    },
+    "rev:freecad:note:glb-export": {
+      "h": "93af10c4db22",
+      "t": "どちらのファイルガイドにもGLBへの書き出しが記載されています。材質やテクスチャがどのように引き継がれるかは確認していません。"
+    },
+    "rev:freecad:note:flat-pattern": {
+      "h": "9b3ccfcd27d6",
+      "t": "FreeCADの無料SheetMetalアドオンは、手動でのインストールと別のPythonパッケージが必要でした。ブラケットを曲げ、展開図をDXFとして書き出しました。"
+    },
+    "rev:freecad:note:constrained-sketches": {
+      "h": "69ab2aff7e1b",
+      "t": "FreeCADでスケッチ寸法を変更すると、パーツが再構築されました。スクリプトで形状と体積を確認しました。"
+    },
+    "rev:freecad:note:assembly-motion": {
+      "h": "0b3b12f30ca4",
+      "t": "SOLIDWORKSでは接続をmateと呼びます。FreeCADで円筒ジョイントを作り、4本のピンをブラケットに通しました。"
+    },
+    "rev:freecad:note:dimensioned-drawings": {
+      "h": "cec8104e19c5",
+      "t": "FreeCADのシートに4つのビューと6つの寸法を配置しました。PDFには穴の注記とポケットの深さを追加する必要がありました。"
+    },
+    "rev:freecad:note:step-files": {
+      "h": "db95e8053fa7",
+      "t": "FreeCADで読み込んだSTEPソリッドのエッジを丸めました。2つのパーツで色が変わりました。"
+    },
+    "rev:freecad:note:configurations": {
+      "h": "3e204cd58644",
+      "t": "FreeCADで、厚さを制御するスプレッドシートのセルを変更しました。ドキュメントには構成テーブルについても説明があります。"
+    },
+    "rev:freecad:note:lofts-and-sweeps": {
+      "h": "7bacfb439fed",
+      "t": "どちらのドキュメントにも、プロファイル間をブレンドする方法と、パスに沿ってプロファイルを移動させる方法が記載されています。"
+    },
+    "rev:freecad:note:thickening": {
+      "h": "20da46f7c095",
+      "t": "どちらのドキュメントにも、サーフェスに厚みを付ける方法が記載されています。"
+    },
+    "rev:freecad:note:threads": {
+      "h": "4ce607e54856",
+      "t": "FreeCADで「Threaded」を選び、「Model Thread」をオンにして、穴の内側にらせんを作りました。"
+    },
+    "rev:freecad:note:exploded-views": {
+      "h": "5f2b0d7769ee",
+      "t": "元のドキュメントを両方開いた状態でアセンブリを開き直しました。保存した分解図では、ピンが再び離れて表示されました。"
+    },
+    "rev:freecad:note:iges-files": {
+      "h": "2d711a51579f",
+      "t": "FreeCADのスクリプトで、試した2つのIGESファイルのサーフェスを移動して保存しました。どちらもソリッドとして読み込まれませんでした。"
+    },
+    "rev:freecad:note:mesh-import": {
+      "h": "41f06dd91a27",
+      "t": "FreeCADでSTLメッシュを移動しました。OBJへの対応はファイルガイドに記載されています。"
+    },
+    "rev:freecad:note:3mf-printing": {
+      "h": "6457ae960e03",
+      "t": "FreeCADで3MFを開いてメッシュを移動しました。スクリプトで形状を確認しました。スライサーの設定は確認しておらず、印刷もしていません。"
+    },
+    "orig:solidworks:plans": {
+      "h": "e318d0d9ae2e",
+      "t": "SOLIDWORKSのDesign Standardは、米国のユーザー1人あたり年額$2,820で、現地の税金は別途かかります。Professionalではフォトリアルなレンダリングが追加され、年額$3,456です。Premiumではケーブル配線機能が追加され、年額$4,716です。個人プロジェクト向けのSOLIDWORKS for Makersは年額$48です。商用版のSOLIDWORKSでは、Makersのネイティブファイルを開けません。2026年12月に確認。"
+    },
+    "orig:solidworks:guideLink": {
+      "h": "41705c39216b",
+      "t": "無料のSOLIDWORKS代替製品を見る"
+    },
+    "orig:solidworks:slides[0].alt": {
+      "h": "ac0833fe0ed3",
+      "t": "SOLIDWORKSのマシン操作パネル。小さな留め具が青色で選択されています"
+    },
+    "orig:solidworks:slides[1].alt": {
+      "h": "2c4408c6be0e",
+      "t": "SOLIDWORKSの透けて見える電子機器ケースに配線されたケーブル"
+    },
+    "orig:solidworks:slides[1].caption": {
+      "h": "fbb2498de6a7",
+      "t": "Premiumプランが必要です。"
+    },
+    "orig:solidworks:perf.summary": {
+      "h": "167b17a479e4",
+      "t": "SolidCraft は、Mac で大きなモデルを約7秒早く開きました。同じ穴あきプレート4,000枚からなる STEP モデルを約1秒で開いたのに対し、FreeCAD では8秒かかりました。モデルのサイズを2倍にする処理は、FreeCAD のほうが約0.5秒早く完了しました。書き出しにかかった時間は SolidCraft が0.7秒、FreeCAD が1.4秒でした。macOS で SolidCraft 0.71.0 と FreeCAD 26.3.0 を使いました。デザインによって結果は異なる場合があります。"
+    },
+    "orig:solidworks:perf.scope": {
+      "h": "a691251ea6ff",
+      "t": "4,000パーツのモデル1つを使った3つの作業の中央値、各3回実施 · 2026年12月25日"
+    },
+    "orig:solidworks:perf.method": {
+      "h": "d1c6870e79b6",
+      "t": "2026年12月25日、同じ Mac mini（M4、10コア、メモリ16 GB、macOS 26.6.2）と同じファイルを使い、FreeCAD 26.3.0 と SolidCraft 0.71.0 の Mac アプリを計測しました。各アプリで各作業を3回行い、中央の時間を採用しました。画面の変化が止まるか、ファイルの処理が完了した時点で計時を止めています。各アプリには、減点なしで作業ごとに0.1秒を加算しています。別の評価者が計測時間を見ずに練習用の画面を確認しました。書き出すたびにファイルを開き直し、4,000パーツすべてを確認しました。モデルは、独自のスクリプトで作成した32.6 MB の STEP ファイルで、穴あきプレート4,000枚からなります。開く時間は、インポート画面で最後にクリックしてからモデル全体が表示されるまでです。サイズ変更の時間は、クリックやキー入力の後に発生する待ち時間を合計しています。拡大プレビューが表示されるまでの時間と、OK を押した後の時間が含まれます。FreeCAD では、原点を確定した後にスケール欄が表示されるまでの時間も含みます。書き出しの時間は、Save をクリックしてからファイルへの書き込みが完了するまでです。SOLIDWORKS は計測していません。"
+    },
+    "orig:solidworks:perf.limits": {
+      "h": "b22af1377972",
+      "t": "FreeCAD は、計測した4回のうち1回、サイズ変更の2段階目でクラッシュしました。原因はわかっていません。テスト用スクリプトが影響した可能性もあります。その試行は除外して同じ回をやり直し、やり直した結果のみを採用しました。計測していない事前の試行でも、モデルのサイズ変更で OK をクリックした際に FreeCAD がクラッシュしました。また、計測していない別の試行では、通常の終了後に macOS が「FreeCAD quit unexpectedly」と表示しました。先にファイルを書き出していた場合、ファイルはすでに完成していました。いずれか1回の試行を除いても、FreeCAD は42.2〜42.6、SolidCraft は96.6〜97.5です。評価ランクは変わりません。SolidCraft は書き出し画面を開いている間に、計時を始める前から書き出し処理の一部を済ませていました。その処理を両アプリに加えても、評価と各作業で最速のアプリは変わりません（FreeCAD 45.6、SolidCraft 97.5）。片方のアプリだけに加えた場合、FreeCAD は40.8〜47.4となり、D評価のままです。FreeCAD の練習では、評価者が計時より早く完成画面を確認した箇所が2つあり、開く作業で0.46秒、サイズ変更で0.16秒早く確認しました。その時間を差し引くと、FreeCAD は43.3、SolidCraft は96.4です。評価ランクは変わりません。SolidCraft は Open 画面で待機中、プロセッサ1コアの約14%を使い続けていました。計測対象の試行を始める前に、両アプリのバックグラウンド処理の上限を引き上げました。拡大後のモデルの位置は異なります。FreeCAD は原点を中心に、SolidCraft はモデルの中央を中心に拡大します。サイズは同じです。採点前に、ほかの試行を12回中止または保留しました。いずれもアプリの不具合が理由ではありません。"
+    },
+    "orig:solidworks:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法と全試行"
+    },
+    "orig:solidworks:st:resize-a-part.heading": {
+      "h": "fdd8c7bf05ff",
+      "t": "穴を描き直さずに、1つの寸法からパーツのサイズを変更できますか？"
+    },
+    "orig:solidworks:st:resize-a-part.body": {
+      "h": "56e8f549eab2",
+      "t": "Linux の FreeCAD なら、厚みをスプレッドシートのセルに関連付ければできます。**14、16、22 mm では、キャリアのポケットと2つのねじ穴の位置が保たれました**が、サイズごとにセル参照を編集する必要があります。SolidCraft のモデリングガイドでは、スケッチの寸法を変更して関連フィーチャーを更新する方法を紹介しています。このパーツではまだ試していません。"
+    },
+    "orig:solidworks:st:resize-a-part.img[0].alt": {
+      "h": "6467d3256200",
+      "t": "FreeCAD のスケッチで、プレートの幅と奥行きが赤字で表示されています"
+    },
+    "orig:solidworks:st:resize-a-part.img[1].alt": {
+      "h": "d127ddca0c68",
+      "t": "22 mm のセルを選択した FreeCAD のスプレッドシートと、その横にあるキャリア"
+    },
+    "orig:solidworks:st:resize-a-part.img[2].alt": {
+      "h": "c49a0feb9c31",
+      "t": "FreeCAD で、穴の内側にあるらせん状のねじ山を拡大表示"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
+      "h": "63fed8b55d21",
+      "t": "図面を加工業者に送る前に、何を確認すればよいですか？"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.body": {
+      "h": "87841f775c1f",
+      "t": "FreeCAD の図面では、PDF に4つのビューと6つの寸法がすべて表示されました。送る前に、**表題欄に記載されたサンプルの材料と公差の値を確認してください**。今回の図面には、穴の指示とポケットの深さも追加する必要がありました。別のブラケットでは、2つのパーツが重なるかを確認しました。青い三日月形の部分は、その位置でパーツ同士が衝突する箇所です。全可動範囲は確認していません。"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
+      "h": "26d391c79fd1",
+      "t": "FreeCAD の A3 シート。キャリアの4つのビューと6つの寸法を表示"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[1].alt": {
+      "h": "85074ccb3de7",
+      "t": "FreeCAD で、中央の穴の横に青い三日月形が表示され、重なる材料部分を示しています"
+    },
+    "orig:solidworks:st:milling-simulation.heading": {
+      "h": "4121ea486599",
+      "t": "金属を切削する前に、CNC カッターの削り残しを確認できますか？"
+    },
+    "orig:solidworks:st:milling-simulation.body": {
+      "h": "4be7ffc76f85",
+      "t": "**仮想カッターでは、角に細い削り残しが2か所できました。** FreeCAD で、金属を切削する前に見つけられました。GRBL プログラムはポケットと外周を加工し、ねじ穴は別の作業に残しました。FreeCAD では、マシンが見つからないという警告が表示されました。切削設定の確認や、ミルでのプログラム実行はしていません。SolidCraft は、今後の開発予定に切削加工を挙げています。"
+    },
+    "orig:solidworks:st:milling-simulation.img[0].alt": {
+      "h": "b0f73bb1ab83",
+      "t": "FreeCAD のシミュレーション。ポケットの上に持ち上がった工具と、角に残った細い部分を表示"
+    },
+    "gr:reviews/freecad:FreeCAD:Compatibility.s": {
+      "h": "942597cc0972",
+      "t": "有料の SOLIDWORKS プランも、認定リストに載っているグラフィックス搭載の Windows PC もありません。"
+    },
+    "gr:reviews/freecad:FreeCAD:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:reviews/freecad:SOLIDWORKS:Development.s": {
+      "h": "c94f4e22f19e",
+      "t": "SOLIDWORKS のサービスパック予定表を開けず、更新日の完全な一覧もほかに見つかりませんでした。"
+    },
+    "gr:reviews/freecad:SOLIDWORKS:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開情報なし"
+    },
+    "gr:reviews/freecad:SOLIDWORKS:Performance.s": {
+      "h": "5da366f0cba4",
+      "t": "SOLIDWORKS は Windows 専用のため、FreeCAD と同じ Mac では計測できません。"
+    },
+    "gr:reviews/freecad:SOLIDWORKS:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    }
+  }
+}

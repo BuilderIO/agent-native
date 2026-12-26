@@ -1,0 +1,412 @@
+{
+  "units": {
+    "rev:vikunja:title": {
+      "h": "726e5ba45dbd",
+      "t": "Vikunja レビュー：2027年、Todoist の代わりに使える？"
+    },
+    "rev:vikunja:desc": {
+      "h": "81dd4456504f",
+      "t": "Vikunja はオープンソースの ToDo アプリです。自分のサーバーで運用するか、有料ホスティングを利用できます。共有プロジェクトはリスト、ボード、テーブル、タイムラインで表示できます。スマホアプリはまだ完成しておらず、繰り返しの日付設定は Todoist よりシンプルです。"
+    },
+    "rev:vikunja:edition": {
+      "h": "22c2f8977be8",
+      "t": "2026年12月にテスト · Vikunja 2.9.1 · Mac のブラウザでテスト"
+    },
+    "rev:vikunja:intro": {
+      "h": "ea56422a72d0",
+      "t": "Vikunja はオープンソースの ToDo アプリです。自分のサーバーで運用するか、有料ホスティングを利用できます。ほかの人とプロジェクトを共有し、リスト、ボード、テーブル、タイムラインで表示できます。"
+    },
+    "rev:vikunja:v.intro": {
+      "h": "146de94f29f0",
+      "t": "Vikunja は、自分のサーバーでチームとプロジェクトやタスクを無制限に無料で共有できます。**サーバーの運用、更新、バックアップは自分で行う必要があります。家族で使う場合は、月額 €10 でホスティングを利用できます。**\n\nスマホアプリはまだ完成していません。"
+    },
+    "rev:vikunja:v.good[0]": {
+      "h": "3fd9a103816f",
+      "t": "**好きなだけ多くの人と共有できます。** Vikunja のガイドによると、自分のサーバーなら無料で、プロジェクトを個人、チーム、リンクを知っている人全員と共有できます。Todoist の無料プランでは、個人プロジェクトは5つまでで、各プロジェクトに参加できるのは5人までです。チームプロジェクトも5つまでです。"
+    },
+    "rev:vikunja:v.good[1]": {
+      "h": "07307fe7db40",
+      "t": "**プロジェクトを4つの方法で表示できます。** 同じタスクをリスト、ボード、テーブル、タイムラインで表示できます。"
+    },
+    "rev:vikunja:v.good[2]": {
+      "h": "d46af553b0a5",
+      "t": "**1行入力するだけで、タスク全体を設定できます。** “every 2 weeks” や “next monday at 10:00” と入力すると、Vikunja が繰り返しや日付を設定します。同じ行からラベルや優先度も読み取ります。"
+    },
+    "rev:vikunja:v.bad[0]": {
+      "h": "086ca92b6ad4",
+      "t": "**運用する人が必要です。** Vikunja を自分でホストする場合、更新とバックアップを行い、必要なときに使えるようサーバーを稼働させておく必要があります。自分で運用したくない場合は、1人で月額 €4、5人までの世帯で月額 €10 で Vikunja のホスティングを利用できます。"
+    },
+    "rev:vikunja:v.bad[1]": {
+      "h": "0b50f06c424a",
+      "t": "**スマホアプリはまだ利用の準備が整っていません。** Android アプリはテスト版で、iPhone アプリはまだ公開されていません。ToDo リストをスマホ中心で使うなら、Todoist を使い続けましょう。"
+    },
+    "rev:vikunja:v.bad[2]": {
+      "h": "0544d497088a",
+      "t": "**日付を確認しましょう。** Vikunja のガイドによると、たとえば毎月第1火曜日にタスクを繰り返す設定はできません。Todoist の形式で作った2行の CSV を読み込むと、“every Friday” は日付も繰り返し設定もない状態で取り込まれ、警告も表示されませんでした。"
+    },
+    "rev:vikunja:choice": {
+      "h": "e38d0c09e4b7",
+      "t": "プロジェクト共有に使える、無料のオープンソース Todoist 代替アプリ"
+    },
+    "rev:vikunja:reason": {
+      "h": "4d27863933ce",
+      "t": "Vikunja では、Todoist のプロジェクト数制限なしで、共有プロジェクトを自分のサーバーか有料ホスティングに保存できます。**自分のサーバーなら、人数制限なく無料で共有できます。**"
+    },
+    "rev:vikunja:win.alt": {
+      "h": "79d03d9025f0",
+      "t": "To-Do、Doing、Done の列に、展示会のタスク10件を並べた Vikunja のボード"
+    },
+    "rev:vikunja:slides[0].alt": {
+      "h": "182a178ea164",
+      "t": "色付きラベルと期限付きの展示会タスクをリスト表示した Vikunja"
+    },
+    "rev:vikunja:slides[1].alt": {
+      "h": "afd151bd0c89",
+      "t": "展示会のタスクをテーブル表示した Vikunja。ラベル、担当者、期限の列があります。タスクは誰にも割り当てられていません"
+    },
+    "rev:vikunja:headline": {
+      "h": "27926aad60db",
+      "t": "Vikunja は Todoist とどう違いますか？"
+    },
+    "rev:vikunja:body": {
+      "h": "45b3cf2f7d9e",
+      "t": "日常的なリストの使い方なら、両者はよく似ています。**Vikunja は Todoist と同じくらいシンプルに使えます。**\n\n設定で選べば、Vikunja のガイドによると Todoist の入力ショートカットも使えます。違いは、タスクをどこに保存するかです。\n\nTodoist のタスクは Todoist のクラウドに保存されます。Vikunja のタスクは、自分や信頼できる人が運用するサーバーか、ヨーロッパにある有料ホスティングに保存されます。\n\nVikunja には Mac、Windows、Linux 用のデスクトップアプリがあり、サーバーに接続して使えます。"
+    },
+    "rev:vikunja:result": {
+      "h": "b43bb6ff2574",
+      "t": "タスクを再入力せずに、リスト、ボード、テーブル、タイムラインを切り替えられます。"
+    },
+    "rev:vikunja:snag": {
+      "h": "bf570c00cd98",
+      "t": "Vikunja のスマホアプリはまだ完成していません。Android アプリはテスト版で、iPhone アプリはまだ公開されていません。"
+    },
+    "rev:vikunja:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:vikunja:tradeoff": {
+      "h": "76afb9f0c33d",
+      "t": "Vikunja では、無制限のプロジェクト、タイムライン、自分のサーバーに保存するタスクを利用できます。その代わり、完成した Todoist のスマホアプリや、より柔軟な繰り返し日付の設定は使えず、サーバーを自分で運用するかホスティング料金を払う必要があります。"
+    },
+    "rev:vikunja:takeaway": {
+      "h": "8a8272ab4808",
+      "t": "**プロジェクトを共有したい場合や、サーバーを運用できる人がいる場合、または Vikunja のホスティングで家族と共有するために月額 €10 を払う場合は、Vikunja を選びましょう。**スマホ中心で使う人、「毎月第3金曜日」のような日付設定が必要な人、設定なしですぐ無料で使い始めたい人は Todoist を使い続けましょう。"
+    },
+    "rev:vikunja:feedback": {
+      "h": "9b644fdc8ba8",
+      "t": "Mac のブラウザで Vikunja 2.9.1 を使い、自分たちのローカル環境で、使い捨てアカウントと架空のタスクを使ってテストしました。共有、有料ホスティング、実際の Todoist アカウント、メール通知、スマホアプリは試していません。これらについては Vikunja の公式ページに基づいて説明しています。CSV ファイルは Todoist で保存したものではなく、Todoist の形式で作成した2行のファイルです。"
+    },
+    "rev:vikunja:compat.heading": {
+      "h": "9109ddbdaa80",
+      "t": "Todoist のタスクを Vikunja に移せますか？"
+    },
+    "rev:vikunja:compat.body": {
+      "h": "975f8964c393",
+      "t": "**列を自分で設定する必要があります。Todoist 形式のファイルを読み込むと、Vikunja の標準設定では、タイトルのない緊急タスクが2件、期限なしで作成されます**（テスト用に作成したファイルで、Todoist から保存したものではありません）。"
+    },
+    "rev:vikunja:compat.evidence": {
+      "h": "0f008dec05a6",
+      "t": "Vikunja のインポートとエクスポートのガイド"
+    },
+    "rev:vikunja:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "取り込むデータ"
+    },
+    "rev:vikunja:compat.table.takeaway": {
+      "h": "bee3a2bf6a7d",
+      "t": "Todoist で何かを削除する前に、取り込んだタスクをすべて確認してください。"
+    },
+    "rev:vikunja:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:vikunja:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "結果の内容"
+    },
+    "rev:vikunja:compat.table.row[0].c[0]": {
+      "h": "b7c8508f860a",
+      "t": "ここでは未接続"
+    },
+    "rev:vikunja:compat.table.row[0].c[1]": {
+      "h": "53ba0515e2c3",
+      "t": "Vikunja のガイドでは、インポート元の選択肢に Todoist が掲載されています。ここでは Todoist アカウントを接続していません。"
+    },
+    "rev:vikunja:compat.table.row[1].c[0]": {
+      "h": "d41c37d34175",
+      "t": "列を割り当てれば取り込み可能"
+    },
+    "rev:vikunja:compat.table.row[1].c[1]": {
+      "h": "17d328c2afb5",
+      "t": "タイトル列と期限列を設定し、優先度を割り当てずに取り込むと、タスク名と通常の日付は正しく入りました。@Rooms と書いたラベルはタスク名に残り、“every Friday” が期限のタスクは、日付も繰り返し設定もなく、警告も表示されませんでした。"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.heading": {
+      "h": "9a3f2bf6abb9",
+      "t": "Vikunja でプロジェクトを共有できますか？"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.body": {
+      "h": "a1d901048418",
+      "t": "**はい。ただし、Todoist の無料共有で十分な場合もあります。**Todoist では、個人プロジェクト5つまで、各プロジェクトに5人まで参加できます。それに加えて、チームプロジェクトも5つまで使えます。\n\nその制限を超えた場合や、自分のサーバーにタスクを保存したい場合は Vikunja が向いています。自分のサーバーなら、人数制限なく無料で共有できます。\n\nVikunja のガイドによると、個人、チーム、アカウントがなくても使えるリンクで共有できます。相手に閲覧だけ許可するか、タスクの追加も許可するかを選べます。リンクにはパスワードを設定でき、削除すればアクセスを終了できます。\n\n自分たちではプロジェクト共有を試していません。\n\n**有料ホスティングを使う場合は、プランを確認してください。**月額 €4 のプランでは、リンクでのみ共有できます。\n\nアカウント間で共有するには、5人までで月額 €10 からです。"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
+      "h": "90f93832aaad",
+      "t": "共有のしくみ"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
+      "h": "9e5ff86cd85c",
+      "t": "Todoist の制限"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "t": "Vikunja の料金"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.heading": {
+      "h": "19774c0b6c25",
+      "t": "Vikunja でタスクをタイムライン表示できますか？"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.body": {
+      "h": "61f97a28fb10",
+      "t": "**はい。無料で使えます。**すべてのプロジェクトをリスト、ボード、テーブル、タイムラインで表示でき、ワンクリックで切り替えられます。\n\nVikunja ではタイムラインをガントチャートと呼び、各タスクは開始から終了までを示すバーで表示されます。Vikunja のガイドによると、バーをドラッグして日付を変更できます。\n\n週や月単位で予定を立てる人は、Vikunja にカレンダー機能がない点に注意してください。Todoist にはカレンダーがありますが、有料プランでのみ利用できます。"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
+      "h": "09a74b7623ae",
+      "t": "12月の10日間にわたるタイムライン上に、展示会のタスクをバーで表示した Vikunja"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.credit[0]": {
+      "h": "25ccd94d4396",
+      "t": "4つの表示方法"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.credit[1]": {
+      "h": "9beefca40929",
+      "t": "カレンダー機能のリクエスト"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.credit[2]": {
+      "h": "9d2c27d5eff0",
+      "t": "Todoist のプラン"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.heading": {
+      "h": "1dc0d9748377",
+      "t": "Vikunja でタスクの繰り返しや通知を設定できますか？"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.body": {
+      "h": "909d4ac4c5e5",
+      "t": "**「2週間ごと」には対応しますが、「毎月第3金曜日」には対応しません。**「2週間ごと」にすると期限が今日にも設定されるため、あとで期限を確認してください。\n\nVikunja のガイドによると、毎月同じ日に繰り返す設定はできますが、より複雑なルールにはまだ対応していません。そうした設定が必要な場合は、Todoist を使い続けましょう。\n\n**通知は無料ですが、メール通知の設定が必要です。**ガイドによると、1つのタスクに複数の通知を追加でき、アプリ内に表示されます。\n\nメール通知を使うには、サーバーからメールを送信できるよう設定する必要があります。Vikunja によると、Android のテスト版ではスマホにも通知されます。\n\nTodoist では、タスクごとの個別通知に有料プランが必要です。"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.img[0].alt": {
+      "h": "1816a58d66ea",
+      "t": "Vikunja の「Call the framer」タスク。Prints ラベル、高優先度、2週間ごとの繰り返し、今日の期限が設定されています"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.credit[0]": {
+      "h": "e73d7607a7a2",
+      "t": "日付と通知"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.credit[1]": {
+      "h": "9ce848e68f63",
+      "t": "日付の入力"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.credit[2]": {
+      "h": "638bbc1fa3e2",
+      "t": "Todoist の通知"
+    },
+    "rev:vikunja:story:running-vikunja.heading": {
+      "h": "db5b89b6c2bf",
+      "t": "Vikunja を自分で運用するのは大変ですか？"
+    },
+    "rev:vikunja:story:running-vikunja.body": {
+      "h": "6bbb5c368b1e",
+      "t": "**家族が Vikunja を使うなら、サーバーを稼働させ、最新の状態に保つ人が必要です。**Vikunja のガイドでは、データベースと添付ファイルの両方をバックアップするよう案内しています。\n\n運用を開発元に任せたい場合は、5人まで使えるホスト型の Family プランが月額 €10 です。"
+    },
+    "rev:vikunja:story:running-vikunja.credit[0]": {
+      "h": "ca8e92035459",
+      "t": "Vikunja のインストール"
+    },
+    "rev:vikunja:story:running-vikunja.credit[1]": {
+      "h": "6b4fc314ae7d",
+      "t": "バックアップするもの"
+    },
+    "rev:vikunja:story:running-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "t": "Vikunja の料金"
+    },
+    "rev:vikunja:qa[0][0]": {
+      "h": "1bcd947f98c6",
+      "t": "Vikunja は無料ですか？"
+    },
+    "rev:vikunja:qa[0][1]": {
+      "h": "ab309278ebd0",
+      "t": "はい。自分のサーバーで運用すれば、人数制限なく無料です。ホスティング料金は、1人で月額 €4、5人までの世帯で月額 €10、チームでは1人あたり月額 €5 で、VAT 込みです。年払いの場合は、€40、€99、または1人あたり €50 です。"
+    },
+    "rev:vikunja:qa[0][2]": {
+      "h": "30564db99b42",
+      "t": "Vikunja の料金"
+    },
+    "rev:vikunja:qa[1][0]": {
+      "h": "7d7ccf81216a",
+      "t": "Vikunja は今も更新されていますか？"
+    },
+    "rev:vikunja:qa[1][1]": {
+      "h": "891d0b95a0aa",
+      "t": "はい。2025年12月から2026年11月までの12か月のうち、8か月で Vikunja のリリースがありました。"
+    },
+    "rev:vikunja:qa[1][2]": {
+      "h": "2241b02e2d8e",
+      "t": "Vikunja のリリース"
+    },
+    "rev:vikunja:qa[2][0]": {
+      "h": "14092fc802d0",
+      "t": "Vikunja に iPhone アプリはありますか？"
+    },
+    "rev:vikunja:qa[2][1]": {
+      "h": "2a614d84a3a9",
+      "t": "Vikunja 公式の iPhone アプリはまだリリースされていません。モバイル向けガイドでは、スマートフォンのブラウザーで Vikunja を開く方法を案内しています。"
+    },
+    "rev:vikunja:qa[2][2]": {
+      "h": "c9280fb35321",
+      "t": "スマートフォンで Vikunja を使う"
+    },
+    "rev:vikunja:qa[3][0]": {
+      "h": "076018865f95",
+      "t": "Vikunja に時間計測機能はありますか？"
+    },
+    "rev:vikunja:qa[3][1]": {
+      "h": "514beddadcb5",
+      "t": "プライベートテスター向けにのみ提供されています。タイマーは、自分でサーバーを運用する人向けの有料追加機能 Pro に含まれています。まだ販売されていませんが、ウェイティングリストに登録できます。"
+    },
+    "rev:vikunja:qa[3][2]": {
+      "h": "3e2db9287605",
+      "t": "Vikunja Pro"
+    },
+    "rev:vikunja:qa[4][0]": {
+      "h": "e25e4c940091",
+      "t": "何も設定せずに Vikunja を試せますか？"
+    },
+    "rev:vikunja:qa[4][1]": {
+      "h": "2e521e8b1b39",
+      "t": "はい。ブラウザーで使える公開デモがあり、登録は不要です。全員で共有し、定期的にデータが消去されるため、個人情報は入力しないでください。"
+    },
+    "rev:vikunja:qa[4][2]": {
+      "h": "e2ef1ec50a88",
+      "t": "Vikunja のデモ"
+    },
+    "rev:vikunja:rep:fb[0].love": {
+      "h": "0ff01119bc2d",
+      "t": "**買い物リストを共有。** 自宅で Vikunja を運用している人によると、家族との連絡不足で牛乳を切らすことがなくなりました。"
+    },
+    "rev:vikunja:rep:fb[0].miss": {
+      "h": "0d901006154d",
+      "t": "**キーボード操作。** Vikunja をローカル環境で運用している人は、キーボードでできる操作がもっと増えてほしいと感じていました。"
+    },
+    "rev:vikunja:rep:fb[0].q[0].text": {
+      "h": "e5e6ebb96437",
+      "t": "やっと vikunja を見つけて、自宅のクラスターに入れたら、暮らしが大きく変わりました。連絡不足で牛乳を切らすことがなくなりました"
+    },
+    "rev:vikunja:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:vikunja:rep:fb[0].q[1].text": {
+      "h": "39ed24e8f845",
+      "t": "世の中にあるタスク管理アプリをほとんど試しましたが、条件をすべて満たしてくれたのは Vikunja だけでした。"
+    },
+    "rev:vikunja:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:vikunja:rep:fb[0].q[2].text": {
+      "h": "6ee2a50ca77c",
+      "t": "自分用に Vikunja をローカル環境でも使っていますが、使い心地はあまりよくなく、キーボード中心の操作にも対応していないのが少し残念です。"
+    },
+    "rev:vikunja:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:vikunja:note:plan-day": {
+      "h": "291e348a216a",
+      "t": "Todoist Pro では、タスクに所要時間を設定してカレンダーに配置できます。Vikunja にはタスクの所要時間を見積もる機能がありません。"
+    },
+    "rev:vikunja:note:focus-timer": {
+      "h": "7f8351ae13ba",
+      "t": "Todoist の 2day アドオンでは、タスクから25分間の集中セッションを開始でき、休憩の時間も通知されます。iPhone、iPad、Mac 向けの Vikunja 用別アプリ mDone には集中タイマーがありますが、アプリのページには休憩についての記載がありません。"
+    },
+    "rev:vikunja:note:calendar": {
+      "h": "8995bae7ad3c",
+      "t": "Todoist でカレンダーを使うには Pro が必要です。Vikunja にはカレンダーが内蔵されていません。カレンダーを求める声は寄せられています。"
+    },
+    "rev:vikunja:note:custom-reminders": {
+      "h": "e504b873e5a7",
+      "t": "Todoist の無料プランでは、すべてのリマインダーを何日前に通知するかを1つの設定で決めます。タスクごとに個別のリマインダーを設定するには Pro が必要です。Vikunja ではアプリ内で通知されます。また、設定を有効にしていてサーバーがメールを送信できる場合はメールで、Android のテスト版ではスマートフォンにも通知されます。"
+    },
+    "rev:vikunja:note:share-project": {
+      "h": "26d8f2ad96bb",
+      "t": "Todoist の無料プランでは、個人プロジェクトに5人、チームプロジェクト5件それぞれに最大250人を追加できます。Vikunja のホスティングでは、ほかのアカウントとの共有に Family または Organization プランが必要です。"
+    },
+    "rev:vikunja:note:same-everywhere": {
+      "h": "db0b6bca61b3",
+      "t": "iPhone では、現在 Vikunja をブラウザーで開いて使います。"
+    },
+    "rev:vikunja:note:widget": {
+      "h": "db4dea3192e1",
+      "t": "Vikunja の Android テスト版には、ホーム画面ウィジェットが含まれています。"
+    },
+    "rev:vikunja:note:repeating": {
+      "h": "e31e94b14ea8",
+      "t": "Vikunja のガイドによると、月ごとのタスクは同じ日に繰り返され、「毎月第1火曜日」のようなルールにはまだ対応していません。「every 2 weeks」と入力したところ、Vikunja は繰り返しを設定すると同時に、今日を期限日に設定しました。"
+    },
+    "rev:vikunja:note:subtasks": {
+      "h": "653b2c705141",
+      "t": "Vikunja では、サブタスクは親タスクにリンクされた別個のタスクです。"
+    },
+    "rev:vikunja:note:saved-filters": {
+      "h": "e47ec2306c89",
+      "t": "Todoist の無料プランでは3件まで保存できます。"
+    },
+    "rev:vikunja:note:import": {
+      "h": "a7b587f2045f",
+      "t": "Todoist は CSV ファイルと Microsoft To Do のリストを開けます。Vikunja のガイドによると、Todoist、Trello、TickTick などからもインポートできます。Todoist の形式で作成した2行の CSV を使い、Vikunja 側の列の選択をそのままにすると、日付のないタイトル未設定のタスクが2件作成されました。アプリでタイトル列と期限日列を設定し、優先度列を除外したところ、タスク名と通常の日付が取り込まれ、@Rooms と書かれたラベルはタイトルに残りました。「every Friday」は日付も繰り返し設定もない状態で取り込まれ、警告も表示されませんでした。"
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist は、個人プロジェクト5件とチームプロジェクト5件まで無料で使えます。Pro は年払いで月額 $5、月払いで月額 $7 です。Business は年払いで1人あたり月額 $8、月払いで月額 $10 です。税金は別途かかります。どのプランでも、1つのプロジェクトに未完了タスクを300件まで登録できます。2026年12月確認。"
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "Todoist の代替アプリを見る"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "Todoist の公式サイトを見る"
+    },
+    "gr:reviews/vikunja:Todoist:Compatibility.s": {
+      "h": "206d362d470f",
+      "t": "評価していません。Todoist でファイルを保存し、開き直すテストは行っていません。"
+    },
+    "gr:reviews/vikunja:Todoist:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/vikunja:Todoist:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "これらのアプリの所要時間は計測していません。"
+    },
+    "gr:reviews/vikunja:Todoist:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/vikunja:Vikunja:Compatibility.s": {
+      "h": "3e7c09e68f08",
+      "t": "評価していません。Vikunja は Todoist のタスクを取り込めますが、ガイドには Todoist で開ける形式でのエクスポート方法が記載されていません。"
+    },
+    "gr:reviews/vikunja:Vikunja:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/vikunja:Vikunja:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "これらのアプリの所要時間は計測していません。"
+    },
+    "gr:reviews/vikunja:Vikunja:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}
