@@ -1370,10 +1370,10 @@ describe("adopt-document-snapshot", () => {
     expect(docRow.content).toBe("Start paragraph. A1 A2");
   });
 
-  it("Astra C.3 & 4a: malformed collab state preserves into History, while a DB read error fails cleanly so the transaction rolls back", async () => {
+  it("uses the saved body when live state is malformed and rolls back on a database read error", async () => {
     const rev0 = await currentRevision();
 
-    // Case 1: malformed Yjs state (CollabStateMalformedError) preserves candidate into History.
+    // Case 1: unreadable Yjs state leaves the ordinary revision check in force.
     const spyMalformed = vi
       .spyOn(collab, "readSnapshotAdoptionState")
       .mockRejectedValueOnce(
@@ -1401,12 +1401,12 @@ describe("adopt-document-snapshot", () => {
           { caller: "frontend", userEmail: OWNER } as never,
         ),
       )) as { preservationRequired?: boolean };
-      expect(saveRes.preservationRequired).toBe(true);
+      expect(saveRes.preservationRequired).not.toBe(true);
       const [docRow] = await getDb()
         .select()
         .from(schema.documents)
         .where(eq(schema.documents.id, DOCUMENT_ID));
-      expect(docRow.content).toBe("Outside paragraph.");
+      expect(docRow.content).toBe("Outside paragraph. Malformed edit.");
       const versions = await getDb()
         .select()
         .from(schema.documentVersions)
@@ -1447,7 +1447,7 @@ describe("adopt-document-snapshot", () => {
         .select()
         .from(schema.documents)
         .where(eq(schema.documents.id, DOCUMENT_ID));
-      expect(docRow.content).toBe("Outside paragraph.");
+      expect(docRow.content).toBe("Outside paragraph. Malformed edit.");
     } finally {
       spyDbErr.mockRestore();
     }
@@ -3344,5 +3344,193 @@ describe("adopt-document-snapshot", () => {
     expect(logged).not.toContain(secretBody);
     expect(logged).not.toContain(secretTitle);
     expect(logged).not.toContain(secretId);
+  });
+});
+
+describe("browser saves following live edits", () => {
+  async function readPage() {
+    const [row] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    const content = row!.content ?? "";
+    return {
+      content,
+      revision: documentRevisionToken(row!.bodyRevision, content),
+    };
+  }
+
+  let client = 1000;
+  async function open(content: string) {
+    await getDb()
+      .update(schema.documents)
+      .set({ content })
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      seedDocumentCollab.run(
+        {
+          id: DOCUMENT_ID,
+          seedUpdateBase64: updateFromParagraphs(++client, content.split("\n")),
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    return readPage();
+  }
+
+  async function changeLive(text: string) {
+    const update = buildBlindOverwriteProposal(
+      await collab.getState(DOCUMENT_ID),
+      text.split("\n"),
+      ++client,
+    );
+    await collab.applyUpdate(DOCUMENT_ID, Buffer.from(update, "base64"));
+  }
+
+  async function save(
+    base: Awaited<ReturnType<typeof readPage>>,
+    content: string,
+    writer: string,
+    generation = 1,
+  ) {
+    const session = DOCUMENT_ID + "-" + writer;
+    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocument.run(
+        {
+          id: DOCUMENT_ID,
+          content,
+          baseRevision: base.revision,
+          authoredBaseRevision: base.revision,
+          authoredBaseContent: base.content,
+          authoredCandidateContent: content,
+          editorSessionId: session,
+          editorEditGeneration: generation,
+          historySessionId: session,
+          browserSaveAttemptId: session + "-" + generation,
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const page = await readPage();
+    expect(result).toMatchObject({ revision: page.revision });
+    return page;
+  }
+
+  async function edit(edits: { find: string; replace: string }[]) {
+    const baseRevision = await currentRevision();
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocument.run(
+        {
+          id: DOCUMENT_ID,
+          baseRevision,
+          edits,
+          contextModeOverride: "off",
+          idempotencyKey: DOCUMENT_ID + "-edit",
+        },
+        { caller: "mcp", userEmail: OWNER } as never,
+      ),
+    );
+    return readPage();
+  }
+
+  it.each([false, true])(
+    "keeps a deletion and the other tab's addition (delete first %s)",
+    async (first) => {
+      const base = await open("The plan for now");
+      const remove = () => save(base, "The plan for", "remove");
+      const add = () => save(base, "The plan for now please", "add");
+      await changeLive("The plan for please");
+      await (first ? remove() : add());
+      expect((await (first ? add() : remove())).content).toBe(
+        "The plan for please",
+      );
+    },
+  );
+
+  it.each([
+    ["Plan now please", "Plan now"],
+    ["Plan now please", "Plan now thanks"],
+    ["Plan\ncall Bob", "Plan\ncall Rob"],
+  ])(
+    "keeps the fresh editor's change from %s to %s on an older base",
+    async (typed, corrected) => {
+      const base = await open("Plan");
+      await changeLive(typed);
+      await save(base, typed, "first");
+      await changeLive(corrected);
+      expect((await save(base, corrected, "fresh")).content).toBe(corrected);
+    },
+  );
+
+  it.each([false, true])(
+    "saves a second edit after another writer (same paragraph %s)",
+    async (same) => {
+      const base = await open("Plan\nBudget");
+      const outside = await edit([
+        { find: "Budget", replace: "Budget approved" },
+      ]);
+      const proposal = buildBlindOverwriteProposal(
+        await collab.getState(DOCUMENT_ID),
+        outside.content.split("\n"),
+        ++client,
+      );
+      expect(
+        await adopt({
+          revision: outside.revision,
+          adoptionUpdateBase64: proposal,
+        }),
+      ).toMatchObject({ status: "adopted" });
+      const first = "Plan today\nBudget approved";
+      await changeLive(first);
+      await save(base, first, "third");
+      const other = same
+        ? "Plan today early\nBudget approved"
+        : "Plan today\nBudget approved early";
+      await changeLive(other);
+      await save(base, other, "first");
+      const final = other.replace("today", "tomorrow");
+      await changeLive(final);
+      expect((await save(base, final, "third", 2)).content).toBe(final);
+    },
+  );
+
+  it("keeps both independent lines when the first never reached live", async () => {
+    const base = await open("Plan");
+    await save(base, "Plan\ncall Bob", "one");
+    await changeLive("Plan\ncall Rob");
+    const { content } = await save(base, "Plan\ncall Rob", "two");
+    expect(content.split("\n").sort()).toEqual([
+      "Plan",
+      "call Bob",
+      "call Rob",
+    ]);
+  });
+
+  it("keeps both outside edits while the writer corrects a word", async () => {
+    const base = await open("Plan\nBudget\nSchedule");
+    await changeLive("Plan today\nBudget\nSchedule");
+    await edit([
+      { find: "Budget", replace: "Budget approved" },
+      { find: "Schedule", replace: "Schedule confirmed" },
+    ]);
+    await save(base, "Plan today\nBudget\nSchedule", "writer");
+    await changeLive("Plan tomorrow\nBudget\nSchedule");
+    expect(
+      (await save(base, "Plan tomorrow\nBudget\nSchedule", "writer", 2))
+        .content,
+    ).toBe("Plan tomorrow\nBudget approved\nSchedule confirmed");
+  });
+
+  it("keeps typing in a removed paragraph and accepts the next save", async () => {
+    const base = await open("Plan\nBudget");
+    await changeLive("Plan today\nBudget");
+    await edit([{ find: "Plan\n", replace: "" }]);
+    expect(
+      (await save(base, "Plan today\nBudget", "writer")).content,
+    ).toContain("today");
+    await changeLive("Plan today early\nBudget");
+    expect(
+      (await save(base, "Plan today early\nBudget", "writer", 2)).content,
+    ).toBe("Plan today early\nBudget");
   });
 });

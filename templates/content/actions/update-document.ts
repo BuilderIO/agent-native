@@ -95,7 +95,7 @@ import {
 } from "../shared/document-intent-merge.js";
 import { compareLiveBody, materializeLiveBody } from "../shared/live-body.js";
 import { mergeMarkerFallbackBlocks } from "../shared/marker-fallback-block-merge.js";
-import { inspectNfmFidelity } from "../shared/nfm.js";
+import { docToNfm, inspectNfmFidelity, nfmToDoc } from "../shared/nfm.js";
 import {
   lockPrimaryBlocksFields,
   persistBlocksFieldIdentity,
@@ -1740,6 +1740,8 @@ const updateDocumentAction = defineAction({
           let collabAdoptionState: Awaited<
             ReturnType<typeof readSnapshotAdoptionState>
           > = null;
+          let liveContent: string | undefined;
+          let verifiedCurrent = false;
           if (
             ctx?.caller === "frontend" &&
             !liveCopyBodySave &&
@@ -1749,24 +1751,37 @@ const updateDocumentAction = defineAction({
             try {
               collabAdoptionState = await readSnapshotAdoptionState(id, {
                 skipEnsureTable: true,
+                inspect(doc, verifiedRevision) {
+                  if (args.authoredBaseRevision === currentDocRevisionToken)
+                    return;
+                  verifiedCurrent =
+                    verifiedRevision === currentDocRevisionToken;
+                  const live = materializeLiveBody(doc);
+                  if (live.kind === "body") liveContent = live.markdown;
+                },
               });
             } catch (error) {
-              if (error instanceof CollabStateMalformedError) {
-                console.warn(
-                  "update-document: malformed collab adoption state; preserving candidate in History",
-                  safeErrorKind(error),
-                );
-                await preserveUnmergedContent(
-                  authoredCandidateContent ?? content,
-                  "provenance",
-                );
-                return;
-              }
-              throw error;
+              if (!(error instanceof CollabStateMalformedError)) throw error;
+              console.warn(
+                "update-document: unreadable live state, merging saved bodies",
+              );
             }
           }
+          const alreadyJoined =
+            verifiedCurrent &&
+            collabAdoptionState?.adoptedRevision === currentDocRevisionToken &&
+            collabAdoptionState.adoptedBody === historyBefore.content &&
+            liveContent !== undefined &&
+            liveContent === authoredCandidateContent &&
+            liveContent === content;
           let effectiveAuthoredBase = authoredBase;
           let effectiveAuthoredBaseContent = args.authoredBaseContent;
+          if (alreadyJoined) {
+            effectiveAuthoredBase = parseDocumentRevisionToken(
+              currentDocRevisionToken,
+            );
+            effectiveAuthoredBaseContent = historyBefore.content;
+          }
           let usedMarkerFallback = false;
           const claimedBaseRevisionToken =
             args.authoredBaseRevision ??
@@ -1777,6 +1792,7 @@ const updateDocumentAction = defineAction({
             !liveCopyBodySave &&
             content !== undefined &&
             content !== historyBefore.content &&
+            !alreadyJoined &&
             collabAdoptionState !== null
           ) {
             const claimedBaseRevNum =
@@ -2423,13 +2439,46 @@ const updateDocumentAction = defineAction({
               afterRevision: effectiveAuthoredBase.revision,
               throughRevision: historyBefore.bodyRevision,
             });
+            const writerId = `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`;
+            const lastSave = priorIntents.find(
+              (intent) =>
+                intent.canonicalChanged &&
+                intent.committedRevision === historyBefore.bodyRevision &&
+                intent.writerId === writerId &&
+                intent.generation !== undefined &&
+                args.editorEditGeneration !== undefined &&
+                intent.generation < args.editorEditGeneration &&
+                intent.authoredBaseRevision === effectiveAuthoredBase.revision,
+            );
+            // SQL can contain outside changes that never reached this editor.
+            // Only reuse its previous paragraphs if together they reproduce
+            // the exact body it submitted, including the untouched paragraphs.
+            if (
+              lastSave &&
+              liveContent === authoredCandidateContent &&
+              effectiveAuthoredBaseContent !== undefined &&
+              collabAdoptionState?.adoptedBody === effectiveAuthoredBaseContent
+            ) {
+              const base = nfmToDoc(effectiveAuthoredBaseContent);
+              const stored = nfmToDoc(historyBefore.content);
+              if (base.content.length === stored.content.length) {
+                for (const index of lastSave.affectedBlockIndexes) {
+                  const block = stored.content[index];
+                  if (block) base.content[index] = block;
+                }
+                const priorBody = docToNfm(base);
+                if (documentContentHash(priorBody) === lastSave.candidateHash) {
+                  effectiveAuthoredBaseContent = priorBody;
+                }
+              }
+            }
             const resolved = mergeDocumentBodyIntents({
-              authoredBaseContent: effectiveAuthoredBaseContent as string,
               authoredCandidateContent,
+              authoredBaseContent: effectiveAuthoredBaseContent as string,
               currentContent: historyBefore.content,
               currentRevision: historyBefore.bodyRevision,
               incoming: {
-                writerId: `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`,
+                writerId,
                 operationId: `${args.editorSessionId}:${args.editorEditGeneration}`,
                 generation: args.editorEditGeneration,
                 authoredBaseRevision: effectiveAuthoredBase.revision,
@@ -2439,7 +2488,18 @@ const updateDocumentAction = defineAction({
             const needsMarkerBlockMerge =
               resolved.status === "preservation-required" || resolved.displaced;
             if (needsMarkerBlockMerge) {
-              let allowMarkerBlockMerge = usedMarkerFallback;
+              // Two independently added paragraphs may share an insertion
+              // point without either editor ever seeing the other's line.
+              let allowMarkerBlockMerge =
+                usedMarkerFallback ||
+                (liveContent === authoredCandidateContent &&
+                  effectiveAuthoredBaseContent !== undefined &&
+                  historyBefore.content.startsWith(
+                    effectiveAuthoredBaseContent + "\n",
+                  ) &&
+                  authoredCandidateContent.startsWith(
+                    effectiveAuthoredBaseContent + "\n",
+                  ));
               if (
                 !allowMarkerBlockMerge &&
                 ctx?.caller === "frontend" &&
@@ -3112,6 +3172,7 @@ const updateDocumentAction = defineAction({
           const savedBodyText = content;
           const savedRevisionNum = browserSaveMarkerState.bodyRevision;
           await markSnapshotAdoptedIfHeld(id, savedRevision, savedBodyText, {
+            verifiesSavedBody: true,
             isCurrent: async () => {
               const currentDoc = await resolveDocumentAccessForMutation(
                 id,
@@ -3134,8 +3195,7 @@ const updateDocumentAction = defineAction({
               try {
                 Y.applyUpdate(copy, Y.encodeStateAsUpdate(committedDoc));
                 const live = materializeLiveBody(copy);
-                const parity = compareLiveBody(live, savedBodyText);
-                return parity === "match" || parity === "equivalent";
+                return live.kind === "body" && live.markdown === savedBodyText;
               } finally {
                 copy.destroy();
               }

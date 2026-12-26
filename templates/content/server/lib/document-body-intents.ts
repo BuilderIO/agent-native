@@ -14,7 +14,7 @@ export async function readDocumentBodyIntents(args: {
   documentId: string;
   afterRevision: number;
   throughRevision: number;
-}): Promise<PriorDocumentBodyIntent[]> {
+}): Promise<(PriorDocumentBodyIntent & { candidateHash: string | null })[]> {
   const rows = await args.db
     .select()
     .from(schema.documentBodyIntents)
@@ -33,6 +33,7 @@ export async function readDocumentBodyIntents(args: {
     ...(row.generation === null ? {} : { generation: row.generation }),
     authoredBaseRevision: row.authoredBaseRevision,
     committedRevision: row.committedRevision,
+    candidateHash: row.candidateHash,
     affectedBlockIndexes: JSON.parse(row.affectedBlockIndexesJson) as number[],
     canonicalChanged: row.canonicalChanged,
   }));

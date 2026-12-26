@@ -1166,6 +1166,7 @@ export async function seedXmlFragmentIfEmpty(
                 const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
                 marker.set("revision", markerInfo.revision);
                 marker.set("body", markerInfo.body);
+                marker.set("verifiedRevision", markerInfo.revision);
                 marker.delete(SNAPSHOT_ADOPTION_REFUSED_KEY);
                 marker.delete(SNAPSHOT_ADOPTION_REFUSED_REVISIONS_KEY);
               });
@@ -1214,6 +1215,7 @@ export type SnapshotAdoptionStatus =
 
 export type SnapshotAdoptionDecision =
   | "allow"
+  | "allow-verified"
   | "already-adopted"
   | "stale"
   | "refuse-and-mark"
@@ -1329,7 +1331,10 @@ function writeEverRefusedRevisions(
 
 export async function readSnapshotAdoptionState(
   docId: string,
-  options?: { skipEnsureTable?: boolean },
+  options?: {
+    skipEnsureTable?: boolean;
+    inspect?: (doc: Y.Doc, verifiedRevision: string | null) => void;
+  },
 ): Promise<{
   adoptedRevision: string | null;
   adoptedBody: string | null;
@@ -1356,6 +1361,12 @@ export async function readSnapshotAdoptionState(
     const refusedRevisions = refusedRevisionsOf(doc);
     const everRefusedRevisions = everRefusedRevisionsOf(doc);
     const latestRefused = refusedRevisions[refusedRevisions.length - 1] ?? null;
+    if (options?.inspect && !doc.store.pendingStructs && !doc.store.pendingDs) {
+      const verified = doc
+        .getMap(SNAPSHOT_ADOPTION_MAP)
+        .get("verifiedRevision");
+      options.inspect(doc, typeof verified === "string" ? verified : null);
+    }
     return {
       adoptedRevision: adoptedRevisionOf(doc),
       adoptedBody: adoptedBodyOf(doc),
@@ -1377,6 +1388,7 @@ export async function markSnapshotAdoptedIfHeld(
   options: {
     isCurrent?: () => Promise<boolean> | boolean;
     requireNoExistingMarker?: boolean;
+    verifiesSavedBody?: boolean;
     holdsBody: (
       committed: Y.Doc,
       existingMarker: { revision: string | null; body: string | null },
@@ -1439,6 +1451,9 @@ export async function markSnapshotAdoptedIfHeld(
             const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
             marker.set("revision", revision);
             marker.set("body", body);
+            if (options.verifiesSavedBody)
+              marker.set("verifiedRevision", revision);
+            else marker.delete("verifiedRevision");
             marker.delete(SNAPSHOT_ADOPTION_AT_MS_KEY);
             writeRefusedRevisions(marker, remainingRefused);
             if (nextEverRefused.length > 0) {
@@ -1609,6 +1624,7 @@ async function adoptProposal(
             return answer("stale");
           }
 
+          let verified = false;
           if (options.beforeCommit) {
             const rawDecision = await options.beforeCommit({
               committed,
@@ -1626,6 +1642,7 @@ async function adoptProposal(
               typeof rawDecision === "string"
                 ? rawDecision
                 : rawDecision.decision;
+            verified = decision === "allow-verified";
             const stampBase =
               typeof rawDecision === "string"
                 ? null
@@ -1658,6 +1675,7 @@ async function adoptProposal(
                   if (adoptedRevision === null && stampBase !== null) {
                     marker.set("revision", stampBase.revision);
                     marker.set("body", stampBase.body);
+                    marker.delete("verifiedRevision");
                   }
                 });
                 const refusedState = Y.encodeStateAsUpdate(committed);
@@ -1698,6 +1716,10 @@ async function adoptProposal(
             marker.set("revision", revision);
             if (options.body === undefined) marker.delete("body");
             else marker.set("body", options.body);
+            // Older servers can advance revision and body without checking the
+            // proposal. Bind verification to the specific revision they replaced.
+            if (verified) marker.set("verifiedRevision", revision);
+            else marker.delete("verifiedRevision");
             marker.set(SNAPSHOT_ADOPTION_AT_MS_KEY, Date.now());
             writeRefusedRevisions(marker, remainingRefused);
             if (nextEverRefused.length > 0) {

@@ -149,14 +149,16 @@ describe("mergeMarkerFallbackBlocks (Item 5)", () => {
     candLines[10] = "Block 10 HUMAN_EDIT";
     const currLines = [...baseLines];
     currLines[4990] = "Block 4990 AGENT_EDIT";
-    let res: ReturnType<typeof mergeMarkerFallbackBlocks> = null;
+    const measured: { result?: ReturnType<typeof mergeMarkerFallbackBlocks> } =
+      {};
     const cpuMs = measureCpuMs(() => {
-      res = mergeMarkerFallbackBlocks({
+      measured.result = mergeMarkerFallbackBlocks({
         baseContent: baseLines.join("\n"),
         candidateContent: candLines.join("\n"),
         currentContent: currLines.join("\n"),
       });
     });
+    const res = measured.result;
     expect(res).not.toBeNull();
     expect(res?.content).toContain("Block 10 HUMAN_EDIT");
     expect(res?.content).toContain("Block 4990 AGENT_EDIT");

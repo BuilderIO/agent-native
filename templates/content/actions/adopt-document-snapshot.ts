@@ -615,9 +615,14 @@ export default defineAction({
           isEmptyLiveDoc,
           hasPriorWrites,
         }) => {
+          const liveAfter = materializeDocCopy(proposal);
+          const allow =
+            liveAfter.kind === "body" && liveAfter.markdown === savedBody
+              ? ("allow-verified" as const)
+              : ("allow" as const);
           if (isEmptyLiveDoc && !hasPriorWrites) {
             decisionReason = "empty_live_doc";
-            return "allow";
+            return allow;
           }
           const current = await resolveDocumentAccess(id);
           if (!current || current.resource.trashedAt) {
@@ -635,11 +640,10 @@ export default defineAction({
           }
 
           const liveBefore = materializeDocCopy(committed);
-          const liveAfter = materializeDocCopy(proposal);
 
           if (liveMatchesSaved(liveBefore, currentSavedBody)) {
             decisionReason = "live_already_matches";
-            return "allow";
+            return allow;
           }
 
           const [bodyMeta, collabTime] = await Promise.all([
@@ -772,7 +776,7 @@ export default defineAction({
               await backupLiveBeforeAllow();
             }
             decisionReason = "browser_save_missing_from_live_with_backup";
-            return "allow";
+            return allow;
           }
 
           if (
@@ -782,7 +786,7 @@ export default defineAction({
           ) {
             if (liveMatchesMarker) {
               decisionReason = "marker_live_matches_adopted";
-              return "allow";
+              return allow;
             }
             if (
               bodyHoldsChanges(
@@ -795,7 +799,7 @@ export default defineAction({
                 await backupLiveBeforeAllow();
               }
               decisionReason = "marker_proposal_preserves_live";
-              return "allow";
+              return allow;
             }
           }
 
@@ -810,7 +814,7 @@ export default defineAction({
               await backupLiveBeforeAllow();
             }
             decisionReason = "no_marker_live_matches_previous";
-            return "allow";
+            return allow;
           }
 
           if (isExplicitRestore) {
@@ -819,7 +823,7 @@ export default defineAction({
             }
             await backupLiveBeforeAllow();
             decisionReason = "explicit_restore_with_backup";
-            return "allow";
+            return allow;
           }
 
           // Release invariant: when a base is known or verified in History
@@ -851,7 +855,7 @@ export default defineAction({
               : adoptedRevision === null
                 ? "no_marker_outside_edit"
                 : "marker_overwrite_with_backup";
-          return "allow";
+          return allow;
         },
       },
     );
