@@ -110,13 +110,13 @@ export const omnigraffleAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free browser whiteboard for drawing with colleagues on any computer.",
+        "Excalidraw is a free whiteboard for sketching with colleagues. They can join in a browser without creating an account.",
       slides: [clipSlide(excalidrawPlan)],
       review: {
         intro:
           "Excalidraw trades OmniGraffle’s precision and polish for instant, cross-platform collaboration with no sign-up.",
         good: [
-          "**Anyone on any computer can join immediately.** No account is required, and Excalidraw lists end-to-end encrypted live collaboration on its free tier.",
+          "**Guests can draw without accounts.** Excalidraw lists end-to-end encrypted live collaboration on its free plan.",
           "**Flowcharts stay connected as you edit.** Drag a box to a new row and its attached arrows follow cleanly.",
           "**SVG export is free.** Both SVG and PNG export are in the free menu, whereas OmniGraffle reserves SVG for Pro.",
         ],
@@ -189,7 +189,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     },
     graphviz: {
       intro:
-        "Graphviz Online is a free page that turns a list of connections into a finished map.",
+        "Graphviz Online arranges a network for free from a list of connections. It suits diagrams you can describe in text, especially if you already have a spreadsheet.",
       slides: [
         clipSlide(graphvizEdit),
         {
@@ -270,7 +270,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     },
   },
   compatibility: {
-    heading: "Can you keep editing an OmniGraffle drawing if you switch?",
+    heading: "Can I keep editing my OmniGraffle drawings?",
     table: {
       takeaway:
         "Keep the OmniGraffle file if the drawing still needs to change; treat the move as a redraw.",
