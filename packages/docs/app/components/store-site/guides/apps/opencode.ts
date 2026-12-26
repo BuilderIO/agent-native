@@ -9,7 +9,7 @@ export const opencode: AppGuide = {
   description:
     "OpenCode lets you switch between local and hosted AI models in the terminal or desktop app. Check which project instructions it reads before you leave Claude Code.",
   intro:
-    "OpenCode lets you use a local model for one coding job and a hosted model for the next, all in the same project.",
+    "OpenCode is a free, open-source coding agent for people who want to choose their model job by job, local or hosted, in the terminal or on the desktop. The main reason to pause is the setup you own: project instructions, permissions and any computer it runs on are yours to look after, unlike jobs Anthropic hosts for Claude Code.",
   verdict: {
     intro:
       "**Model choice is the best reason to switch to OpenCode.** Before you give it a job, check your project instructions. If a folder has both CLAUDE.md and AGENTS.md, Claude Code gives CLAUDE.md priority.\n\nOpenCode gives AGENTS.md priority.",
@@ -262,7 +262,7 @@ export const opencode: AppGuide = {
     },
   ],
   performance:
-    "**OpenCode took about nine seconds longer than Claude Code or Codex CLI to read and edit 40 files.** Searches were close across all three. The comparison used scripted replies, so a model’s thinking time would come on top.",
+    "**OpenCode felt slower at reading and editing many files, taking about nine seconds longer than Claude Code or Codex CLI, while searches were close across all three.** Those timings used scripted replies, so a real model’s thinking time would come on top.",
   compatibility: {
     heading: "Does your Claude Code setup work in OpenCode?",
     table: {
@@ -309,7 +309,7 @@ export const opencode: AppGuide = {
       "We checked features against both makers’ documentation and OpenCode’s public code. The grades don’t measure which app writes better code.",
     ],
     [
-      "We timed three scripted jobs in the terminal with no AI model running. The speed grade leaves out the waits we added to each reply.",
+      "We timed three scripted jobs in the terminal with no AI model running, including reading and editing 40 files. The speed grade leaves out the waits we added to each reply.",
     ],
     [
       "Development counts the months with a dated public release over the last 12 full months (December 2025 through November 2026).",

@@ -348,8 +348,13 @@ it("grades FigCraft and OpenPencil from one design, and not Figma", () => {
   expect(speed("openpencil")).toBeCloseTo(22.933, 3);
   expect(speed("design")).toBeNull();
   const summary = fieldwork?.trial?.summary;
-  expect(summary).toContain("This was one design with 9,704 layers");
-  expect(summary).toContain("don’t include loading the web app");
+  // oracle-change: The sample and loading conditions now appear in the method.
+  expect(fieldwork?.trial?.method).toContain(
+    "This was one design with 9,704 layers",
+  );
+  expect(fieldwork?.trial?.method).toContain(
+    "don’t include loading the web app",
+  );
   expect(summary).toContain(
     "Figma and Agent-Native Design weren’t in this test.",
   );
