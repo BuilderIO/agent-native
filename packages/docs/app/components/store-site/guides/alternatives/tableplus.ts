@@ -117,7 +117,7 @@ export const tableplusAlternatives: AlternativesGuide = {
   apps: {
     dbeaver: {
       intro:
-        "DBeaver Community is an open source database app you can use at work for free.",
+        "DBeaver Community is a free, open source choice for keeping related queries and tables open together. If the toolbars get in the way, try Simple view.",
       slides: [
         {
           src: "/store-preview/guides/tableplus/query-dbeaver.webp",
@@ -221,7 +221,7 @@ export const tableplusAlternatives: AlternativesGuide = {
     },
     dbgate: {
       intro:
-        "DbGate Community is a free, open source database app for SQL databases, MongoDB and Redis.",
+        "DbGate Community is a free, open source choice if you work with both SQL and MongoDB. You can check the SQL behind your edits before you save.",
       slides: [
         {
           src: "/store-preview/guides/tableplus/query-dbgate.webp",
@@ -243,7 +243,7 @@ export const tableplusAlternatives: AlternativesGuide = {
         bad: [
           "**Charts need Premium, and there is no live dashboard.** DbGate’s result charts are a paid Premium feature, and the free edition has no live dashboard screen.",
           "**There is no phone app.** DbGate runs on Mac, Windows and Linux only. A mobile web version is only planned, so keep TablePlus handy if you check a database from an iPhone.",
-          "**Comparing databases needs Premium.** DbGate’s compare tool moved to its paid Premium edition, so checking two databases against each other costs extra.",
+          "**Comparing databases costs extra.** DbGate reserves its comparison tool for Premium.",
         ],
         questions: [
           {

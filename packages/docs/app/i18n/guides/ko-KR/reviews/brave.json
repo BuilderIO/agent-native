@@ -196,7 +196,7 @@
       "h": "f62a7c101105",
       "t": "모든 항목을 가져올 수 있는 것은 아닙니다. Brave 문서에는 북마크를 가져오고 Chrome 웹 스토어에서 확장 프로그램을 설치하는 방법이 안내되어 있습니다. \n\n**Google 계정으로 두 브라우저를 동기화할 수는 없습니다.** 휴대폰과 탭 및 비밀번호를 공유하려면 휴대폰에도 Brave를 설치하고 비공개 동기화 코드로 기기를 연결하세요."
     },
-    "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
       "t": "사용해 보는 동안 Chrome을 계속 사용할 수 있습니다. 매일 이용하는 사이트 몇 곳부터 확인하고 로그인할 수 있는지, 비밀번호 관리자가 작동하는지 살펴보세요."
     },
@@ -208,19 +208,19 @@
       "h": "24ab24cb1846",
       "t": "**추가로 설치할 것은 없습니다.** Shields는 기본적으로 서드파티 광고와 추적기를 차단합니다. 주소 표시줄의 사자 아이콘을 클릭하면 현재 페이지에서 차단한 항목을 확인할 수 있습니다. \n\nBrave 시작 페이지에는 광고가 표시될 수 있습니다."
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
       "h": "24924880501c",
       "t": "로컬 Larkhollow Journal 페이지 위에 Shields 패널이 열린 Brave 화면입니다. Shields가 켜져 있고 추적기, 광고 등을 차단한 수가 0으로 표시됩니다"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
       "t": "Shields 켜짐"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
       "h": "46833aaba8a3",
       "t": "로컬 Larkhollow Journal 페이지 위에 Shields 고급 옵션이 열린 Brave 화면입니다. 추적기와 광고, HTTPS 업그레이드, 스크립트, 지문 수집, 서드파티 쿠키 제어 항목이 표시됩니다"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
       "h": "9443ff69463e",
       "t": "고급 옵션"
     },
@@ -228,11 +228,11 @@
       "h": "88d8b3b41d9a",
       "t": "페이지가 제대로 작동하지 않으면 해당 사이트에서 Shields를 끄고 다시 시도하세요. 고급 옵션에서는 스크립트나 서드파티 쿠키처럼 한 번에 한 항목씩 설정을 바꿀 수 있습니다. \n\n더 세밀하게 제어하고 싶다면 Chrome에서 더 이상 실행되지 않는 uBlock Origin의 Brave 자체 사본도 사용할 수 있습니다."
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
       "h": "4fd522c2f398",
       "t": "Brave 사용자 한 명은 웹을 둘러볼 때 방해가 더 많아졌다고 했습니다. 다음과 같이 썼습니다. "
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[1]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
       "h": "7e6d88d73c57",
       "t": "“예전에는 보이지 않던 캡차와 Cloudflare 보호 페이지가 이제 많은 웹사이트에서 자주 나타나기 시작했습니다.”"
     },

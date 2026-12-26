@@ -4,41 +4,9 @@
       "h": "c542097d9808",
       "t": "SolidCraft 評測：與 SOLIDWORKS 比較的免費 3D 設計應用程式"
     },
-    "rev:solidcraft:desc": {
-      "h": "1ec5cc8b0ec7",
-      "t": "SolidCraft 是免費的開源 CAD 應用程式，可用來設計要列印的新零件。它不適合編輯現有的 SOLIDWORKS 草圖和組合件，也無法規劃加工。"
-    },
     "rev:solidcraft:edition": {
-      "h": "3c9d631f1884",
-      "t": "評測日期：2026 年 12 月 · SolidCraft 0.69.1 文件與使用者回報"
-    },
-    "rev:solidcraft:v.intro": {
-      "h": "6a88f87ca3a2",
-      "t": "**SolidCraft 適合用來設計要列印的新零件。** 如果您需要編輯供應商提供的原始草圖或組合件配合，請繼續使用 SOLIDWORKS。"
-    },
-    "rev:solidcraft:v.good[0]": {
-      "h": "b0eac0a67c8e",
-      "t": "**SolidCraft 的檔案指南列出 STL 和 3MF 匯出功能。** 列印前請在切片軟體中檢查尺寸。"
-    },
-    "rev:solidcraft:v.good[1]": {
-      "h": "0bf87b3bf57a",
-      "t": "**提供工程圖給工廠。** SolidCraft 的文件說明可建立含多個視圖和尺寸標註的工程圖圖紙。"
-    },
-    "rev:solidcraft:v.good[2]": {
-      "h": "d4a2f39cd7db",
-      "t": "**使用者回報曾用 AI 製作零件。** SolidCraft 的文件指出，桌面版聊天功能可搭配 Claude Code 和 Codex 使用。"
-    },
-    "rev:solidcraft:v.bad[0]": {
-      "h": "874dfe7ccb00",
-      "t": "**您需要 STEP 副本。** SolidCraft 的檔案指南沒有列出開啟 SOLIDWORKS 原生零件或組合件的方法。"
-    },
-    "rev:solidcraft:v.bad[1]": {
-      "h": "9729b57a3886",
-      "t": "**確認您需要哪個版本。** SolidCraft 的文件指出，AI 聊天和直接將零件傳送到電腦上的切片軟體，都僅限桌面版使用。"
-    },
-    "rev:solidcraft:v.bad[2]": {
-      "h": "9bce0d6c6ce4",
-      "t": "**銑削需要另一套工具。** SOLIDWORKS 訂閱方案包含基本銑削功能，而 SolidCraft 將加工功能列在開發規劃中。"
+      "h": "72f2560678de",
+      "t": "2026 年 12 月審查"
     },
     "rev:solidcraft:choice": {
       "h": "7a73f460387d",
@@ -69,28 +37,68 @@
       "t": "功能"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "77d31461a1c6",
-      "t": "**SolidCraft 的文件列出內建的渲染工作區。** SOLIDWORKS 則在 Professional 和 Premium 版本中提供逼真渲染功能。"
+      "h": "c1cdef9eab47",
+      "t": "**SolidCraft 內建可用來算繪模型的工作區。**在 SOLIDWORKS 中，您需要 Professional 或 Premium 才能使用 Visualize。"
     },
     "rev:solidcraft:takeaway": {
       "h": "efaf5797362c",
       "t": "**如果您要設計列印用的新零件，可以試試 SolidCraft。** 先從外殼或支架開始，修改尺寸，並在送出前檢查工程圖。\n\n對於個人興趣專案，SOLIDWORKS 也提供每年 $48 的 Makers 版本。商用 SOLIDWORKS 無法開啟原生 Makers 檔案。\n\n**如果客戶需要修改您的草圖或組合件，請繼續使用 SOLIDWORKS。** STEP 副本會遺失設計歷程。\n\n如果您需要規劃銑床切削，SOLIDWORKS 訂閱方案包含基本銑削功能。FreeCAD 是這類工作的免費選項。"
     },
     "rev:solidcraft:feedback": {
-      "h": "9018c5c3f5f4",
-      "t": "我們比較了 SolidCraft 0.69.1 和 SOLIDWORKS Design Standard 的官方文件。我們也在 Mac 上重新開啟一個來自網頁版的 .sc 設計檔，並在 Linux 上用 SolidCraft 0.73.0 檢查零件檔案。"
+      "h": "76adf49df468",
+      "t": "我們比較了 SolidCraft 0.69.1 與 SOLIDWORKS Design Standard 官方文件，也在 Mac 上重新開啟了網頁版的 .sc 設計檔。"
+    },
+    "rev:solidcraft:desc": {
+      "h": "a94af6c76380",
+      "t": "SolidCraft 是免費的開源 3D 設計應用程式，適合製作零件供列印。如果您需要編輯原生組合件或規劃加工，請選擇 SOLIDWORKS。"
+    },
+    "rev:solidcraft:v.intro": {
+      "h": "4b8f0713d670",
+      "t": "**SolidCraft 是免費的 3D 設計應用程式，適合想繪製零件草圖、調整尺寸並列印的人。**如果您需要修改供應商提供的原始草圖，或調整零件之間的運動方式，請繼續使用 SOLIDWORKS。"
+    },
+    "rev:solidcraft:v.good[0]": {
+      "h": "72ccd5682e22",
+      "t": "**使用您自己的切片軟體。**SolidCraft 可匯出 STL 和 3MF 檔案。"
+    },
+    "rev:solidcraft:v.good[1]": {
+      "h": "3e0279788b70",
+      "t": "**提供工程圖給工廠。**在同一張圖紙上放入零件的多個視圖和尺寸。"
+    },
+    "rev:solidcraft:v.good[2]": {
+      "h": "e4b20d700b60",
+      "t": "**使用者表示可以透過 AI 製作零件。**桌面版聊天功能可搭配 Claude Code 和 Codex 使用。"
+    },
+    "rev:solidcraft:v.bad[0]": {
+      "h": "de24b302cd43",
+      "t": "**您需要一份 STEP 副本。**我們的原生 SOLIDWORKS 零件檔都無法開啟，而且 SolidCraft 也沒有文件說明如何開啟組合件。"
+    },
+    "rev:solidcraft:v.bad[1]": {
+      "h": "f866485e25ef",
+      "t": "**使用 AI 聊天或直接連接切片軟體，需要桌面版應用程式。**在瀏覽器中，請匯出檔案，再用切片軟體開啟。"
+    },
+    "rev:solidcraft:v.bad[2]": {
+      "h": "9bce0d6c6ce4",
+      "t": "**銑削需要另一套工具。** SOLIDWORKS 訂閱方案包含基本銑削功能，而 SolidCraft 將加工功能列在開發規劃中。"
     },
     "rev:solidcraft:perf": {
-      "h": "167b17a479e4",
-      "t": "在 Mac 上，SolidCraft 開啟我們的大型模型大約快了七秒。它大約一秒就開啟了包含 4,000 個相同鑽孔板件的 STEP 模型，而 FreeCAD 花了八秒。FreeCAD 則早了大約半秒將模型大小增加一倍。SolidCraft 匯出花了 0.7 秒，FreeCAD 則花了 1.4 秒。我們在 macOS 上使用 SolidCraft 0.71.0 和 FreeCAD 26.3.0。其他設計可能會有不同結果。"
+      "h": "7f773333251b",
+      "t": "開啟大型模型時，SolidCraft 最省時間。整個模型大約一秒就會顯示，相較之下，FreeCAD 需要八秒。\n\nSolidCraft 匯出也比較快；FreeCAD 調整尺寸比較快完成，但在這項作業中當機了一次。\n\n如果您經常收到供應商提供的大型模型，評估時可以提高開啟速度的比重。我們只測了一個大型模型，單一支架不一定也能省下相同時間。"
     },
     "rev:solidcraft:method[0][0]": {
-      "h": "992d40bf72fb",
-      "t": "在整體評分中，SOLIDWORKS 的自有格式獲得滿分。我們沒有另外測試這項目。"
+      "h": "164f69e45d8c",
+      "t": "未安裝外掛程式時，Linux 上的 SolidCraft 0.73.0 能開啟我們的 STEP 測試檔，但無法開啟 10 個已驗證的 .sldprt 零件檔。我們只測試了開啟功能。"
     },
     "rev:solidcraft:method[1][0]": {
+      "h": "c849887e3564",
+      "t": "我們在 SolidCraft 0.62.0 中儲存了剖面視圖。網格匯出圖片展示的是 0.69.1 中的選項。兩張圖片都來自網頁版應用程式。"
+    },
+    "rev:solidcraft:method[2][0]": {
+      "h": "992d40bf72fb",
+      "t": "SOLIDWORKS 在整體評分中，其原生格式項目拿到滿分。我們沒有另外測試這項功能。"
+    },
+    "rev:solidcraft:method[3][0]": {
       "h": "43fcab7af548",
-      "t": "每款應用程式的使用者回饋來源都列在其評測中。SolidCraft 的錯誤追蹤系統不列入計算。"
+      "t": "各應用程式的使用者回饋來源都列在其使用者回饋中。不包含 SolidCraft 的錯誤追蹤系統。"
     },
     "rev:solidcraft:cred[0].text": {
       "h": "a25a28ec6ca2",
@@ -113,8 +121,8 @@
       "t": "匯入內容"
     },
     "rev:solidcraft:compat.table.takeaway": {
-      "h": "f2ba8f595dfc",
-      "t": "保留 SOLIDWORKS 原始檔，並在 SolidCraft 中使用 STEP 副本。"
+      "h": "067c06184813",
+      "t": "保留 SOLIDWORKS 原始檔，並以 STEP 副本在 SolidCraft 中作業。"
     },
     "rev:solidcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -129,8 +137,8 @@
       "t": "嘗試的 10 個檔案全都無法開啟"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "92f6fc127096",
-      "t": "未安裝外掛程式時，Linux 上的 SolidCraft 0.73.0 可以開啟我們的 STEP 測試檔，但無法開啟試過的 10 個已驗證 .sldprt 零件檔。其指南沒有列出 .sldasm 組合件的支援，因此請趁還能使用 SOLIDWORKS 時先另存 STEP 副本。"
+      "h": "a51ab502f0c8",
+      "t": "SolidCraft 無法開啟我們的 10 個零件檔（.sldprt）。若要處理零件和組合件（.sldasm），請趁您還能使用 SOLIDWORKS 時先儲存 STEP 副本。"
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -145,8 +153,8 @@
       "t": "文件列出的匯出格式"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "2134d1c3668a",
-      "t": "SolidCraft 的檔案指南列出 STL 和 3MF 匯出功能。列印前請在切片軟體中檢查尺寸。"
+      "h": "d18b4c25d64e",
+      "t": "列印前，請在切片軟體中確認尺寸。我們尚未測試這兩種匯出格式。"
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -155,6 +163,30 @@
     "rev:solidcraft:compat.table.row[3].c[1]": {
       "h": "55e8b55d3d1b",
       "t": "在 Agent-Native 中，⌘S 會在 SolidCraft 內儲存，因此請使用 Download design，將 .sc 檔案保存在 Mac 上。我們重新開啟檔案時，實體仍然存在。"
+    },
+    "rev:solidcraft:story:revise-a-part.heading": {
+      "h": "2deda87f9f81",
+      "t": "不重新繪製零件的情況下，我可以修改多少？"
+    },
+    "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
+      "h": "b7e291444a56",
+      "t": "**如果零件是在 SolidCraft 中設計的，您可以修改草圖中的尺寸，零件就會重新生成。**以安裝板為例，您可以加寬螺栓孔，或將孔移得離邊緣更遠。"
+    },
+    "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
+      "h": "c384287f897e",
+      "t": "SolidCraft 的"
+    },
+    "rev:solidcraft:story:revise-a-part.b[1].t[1]": {
+      "h": "58bd1231b549",
+      "t": "建模指南"
+    },
+    "rev:solidcraft:story:revise-a-part.b[1].t[2]": {
+      "h": "3bdc193f60f3",
+      "t": "說明如何建出螺紋的螺旋形狀，以及如何增加表面厚度，將模型做成實體。如果您以多種尺寸販售支架，可以在同一個設計中保留不同的尺寸組合。"
+    },
+    "rev:solidcraft:story:revise-a-part.b[2].t[0]": {
+      "h": "9f1c0635469c",
+      "t": "**使用組合件時，請檢查零件之間的運動方式。**STEP 副本只會保留形狀，不含草圖或配合關係，因此請解除零件鎖定，並在需要滑動或轉動的位置加入接合。"
     },
     "rev:solidcraft:story:build-with-ai.heading": {
       "h": "75546da9a7de",
@@ -189,16 +221,16 @@
       "t": "SolidCraft 中軸承板的剖面，切面上有斜線"
     },
     "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
-      "h": "0adc35ec57fc",
-      "t": "我們在 SolidCraft 網頁版（0.62.0）中儲存了這個視圖。如果螺栓需要裝得進去，也請檢查孔徑。"
+      "h": "66b9ce273cf1",
+      "t": "使用剖切功能確認孔的深度。若要確認螺栓是否合適，也請檢查直徑。"
     },
     "rev:solidcraft:story:3d-printing.heading": {
-      "h": "20a192fb804d",
-      "t": "可以在自己的電腦上處理列印工作嗎？"
+      "h": "6127fee7e1e3",
+      "t": "如何準備要列印的零件？"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "516bc3fd5c8f",
-      "t": "**可以，您可以在自己的切片軟體中開啟匯出的 STL 或 3MF 檔案。** 列印前請在那裡檢查尺寸。"
+      "h": "14033a6e2cb7",
+      "t": "**匯出 STL 或 3MF 檔案，並在切片軟體中確認尺寸。**我們查看了 SolidCraft 文件中的匯出選項，但還沒親自試用這兩種格式。"
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "c384287f897e",
@@ -213,8 +245,8 @@
       "t": "指出，若要直接將零件傳送到電腦上的切片軟體，需要使用桌面版。EasyPrint 會將零件上傳到線上切片軟體，並且需要登入 Printables。"
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "a4248d1ca31b",
-      "t": "模型包含多個零件時，請確認要傳送到切片軟體的是哪些零件。此處只有一個實體被選入 3MF 檔案。"
+      "h": "10ee8b45c687",
+      "t": "**選取要一起列印的零件。**這個 3MF 檔案只會包含已選取的實體；如果要將其他零件也放在同一個列印平台上，請一併選取。"
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -229,8 +261,8 @@
       "t": "SolidCraft 網頁版會讓我的作品遺失嗎？"
     },
     "rev:solidcraft:qa[0][1]": {
-      "h": "9fd660ba63e8",
-      "t": "**清除網站資料可能會刪除儲存在 Firefox 和 Safari 中的設計。** SolidCraft 的檔案指南介紹了一項偏好設定，可將未儲存的作品保留在瀏覽器中；但請使用 Download design 另外保存一份。"
+      "h": "e349ed57f190",
+      "t": "**清除網站資料可能會刪除儲存在 Firefox 和 Safari 中的設計。**即使您開啟了在瀏覽器中保留未儲存工作的設定，也請使用 Download design 另外保留一份副本。"
     },
     "rev:solidcraft:qa[0][2]": {
       "h": "95d7b493677c",
@@ -265,8 +297,8 @@
       "t": "為什麼 Windows 安裝 SolidCraft 時會跳出警告？"
     },
     "rev:solidcraft:qa[3][1]": {
-      "h": "8d8165dae30e",
-      "t": "**0.69.1 版的 Windows 安裝檔未經簽署**。如果您的公司封鎖未簽署的應用程式，可以使用網頁版，無須安裝。"
+      "h": "274d13fc6612",
+      "t": "**SolidCraft 0.69.1 的 Windows 版本未經簽署。**如果公司會封鎖未簽署的應用程式，您可以使用免安裝的網頁版。"
     },
     "rev:solidcraft:qa[3][2]": {
       "h": "40142dc3b9d6",
@@ -357,8 +389,8 @@
       "t": "Hacker News，2026"
     },
     "rev:solidcraft:note:solidworks-files": {
-      "h": "593ab84e4e69",
-      "t": "SolidCraft 的檔案指南沒有列出原生 SLDPRT 或 SLDASM 讀取功能。請對方提供 STEP 檔。"
+      "h": "daed8c61daed",
+      "t": "請索取 SLDPRT 零件或 SLDASM 組合件的 STEP 副本。"
     },
     "rev:solidcraft:note:ai-assistant": {
       "h": "d4ab61caf59c",
@@ -369,8 +401,8 @@
       "t": "SOLIDWORKS 訂閱方案包含基本銑削功能，進階加工功能則另外販售。SolidCraft 將加工功能列為開發中。"
     },
     "rev:solidcraft:note:product-renders": {
-      "h": "e2a9c11a146b",
-      "t": "SOLIDWORKS Visualize 隨 Professional 和 Premium 方案提供，Standard 方案則沒有。SolidCraft 文件介紹了內建的 Render 工作區。"
+      "h": "9dcb8a6c8500",
+      "t": "SOLIDWORKS 的 Professional 和 Premium 方案包含 Visualize，Standard 方案則不包含。SolidCraft 內建 Render 工作區。"
     },
     "rev:solidcraft:note:interference": {
       "h": "9d6428018cc1",
@@ -397,8 +429,8 @@
       "t": "兩者都能建立包含多個視圖和尺寸的工程圖頁面。"
     },
     "rev:solidcraft:note:step-files": {
-      "h": "e969f9b6aa02",
-      "t": "SolidCraft 的檔案指南列有 STEP 匯入和匯出功能。您可以在匯入的形狀上新增特徵，但不會取得原始草圖和配合關係。"
+      "h": "5c0745baf1fa",
+      "t": "SolidCraft 可讀取和寫入 STEP 檔案。您可以在匯入的形狀上新增特徵，但不會保留原始草圖和配合關係。"
     },
     "rev:solidcraft:note:configurations": {
       "h": "74206ed3dcb4",
@@ -449,16 +481,16 @@
       "t": "需要 Premium 方案。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "167b17a479e4",
-      "t": "在 Mac 上，SolidCraft 開啟我們的大型模型快了約七秒。開啟含有 4,000 個相同鑽孔板的 STEP 模型時，SolidCraft 約花一秒，FreeCAD 則花了八秒。FreeCAD 將模型放大一倍的速度快了約半秒。SolidCraft 匯出花了 0.7 秒，FreeCAD 則花了 1.4 秒。我們在 macOS 上使用 SolidCraft 0.71.0 和 FreeCAD 26.3.0。其他設計的結果可能不同。"
+      "h": "7f773333251b",
+      "t": "開啟大型模型時，SolidCraft 最省時間。整個模型大約一秒就會顯示，相較之下，FreeCAD 需要八秒。\n\nSolidCraft 匯出也比較快；FreeCAD 調整尺寸比較快完成，但在這項作業中當機了一次。\n\n如果您經常收到供應商提供的大型模型，評估時可以提高開啟速度的比重。我們只測了一個大型模型，單一支架不一定也能省下相同時間。"
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
       "t": "三項工作各測三輪後的中位時間，使用含 4,000 個零件的單一模型 · 2026 年 12 月 25 日"
     },
     "orig:solidworks:perf.method": {
-      "h": "d1c6870e79b6",
-      "t": "2026 年 12 月 25 日，我們在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上，使用同一個檔案測量 FreeCAD 26.3.0 和 SolidCraft 0.71.0 Mac 應用程式。每個應用程式都執行每項工作三次，採用中間值。畫面停止變化或檔案完成時，計時就會停止。每個應用程式每項工作都有 0.1 秒的基本分數，不會扣分。另一位評測者在不知道時間的情況下檢查練習畫面。每次匯出後，我們都重新開啟檔案並檢查全部 4,000 個零件。模型是我們用自製腳本建立的 32.6 MB STEP 檔案，包含 4,000 個鑽孔板。開啟模型的計時從匯入視窗中最後一次點擊開始，到整個模型完全顯示為止。放大一倍的計時會加總每次點擊或按鍵後的等待時間：直到放大預覽顯示，以及按下 OK 之後的等待。在 FreeCAD 中，也包括確認原點後等待縮放欄位出現的時間。匯出的計時從按下 Save 開始，到檔案完全寫入為止。我們沒有測量 SOLIDWORKS。"
+      "h": "9a01649e6e0b",
+      "t": "我們在 2026 年 12 月 25 日，使用同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）和同一個檔案，測量 FreeCAD 26.3.0 與 SolidCraft 0.71.0 Mac 應用程式的用時。每個應用程式都將每項作業執行三次，並採用中間值。當畫面停止變化或檔案寫入完成時，計時就會停止。每項作業的基準時間為 0.1 秒，不會扣分。另一位審查者在不知道用時的情況下檢查了練習圖片。每次匯出後，我們都重新開啟檔案並檢查全部 4,000 個零件。模型是由我們自己的腳本製作，為 32.6 MB 的 STEP 檔案，內含 4,000 個相同的鑽孔板。開啟的計時從匯入視窗中最後一次點擊開始，到整個模型完全顯示為止。將尺寸加倍的計時，會加總每次點擊或按鍵後的等待時間：直到放大的預覽出現，以及按下 OK 之後的等待時間。在 FreeCAD 中，也包含確認原點後等待縮放欄位出現的時間。匯出的計時從點擊 Save 開始，到檔案完全寫入為止。FreeCAD 將尺寸加倍的作業完成得快了約半秒。SolidCraft 匯出花了 0.7 秒，FreeCAD 則花了 1.4 秒。我們尚未測量 SOLIDWORKS 的用時。"
     },
     "orig:solidworks:perf.limits": {
       "h": "b22af1377972",
