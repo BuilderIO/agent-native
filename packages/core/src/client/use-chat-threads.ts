@@ -1332,12 +1332,29 @@ export function useChatThreads(
               ),
             )
           : loaded;
+        // Route navigation confirms the selection without calling openThread.
+        // Revalidate only the current route when replacing the first page.
+        const idsToRevalidate = new Set(explicitlyOpenedThreadIdsRef.current);
+        const routeSelection =
+          !options?.append &&
+          routeThreadId &&
+          !idsToRevalidate.has(routeThreadId) &&
+          serverConfirmedThreadIdsRef.current.has(
+            serverConfirmedThreadKey(apiUrl, historyScopeKey, routeThreadId),
+          )
+            ? routeThreadId
+            : null;
+        if (routeSelection) idsToRevalidate.add(routeSelection);
         const explicitlyOpened = await Promise.all(
-          [...explicitlyOpenedThreadIdsRef.current]
+          [...idsToRevalidate]
             .filter((id) => !visibleLoaded.some((thread) => thread.id === id))
             .map(async (id) => ({
               id,
-              thread: await fetchThreadById(apiUrl, id, null),
+              thread: await fetchThreadById(
+                apiUrl,
+                id,
+                id === routeSelection ? historyScope : null,
+              ),
             })),
         );
         if (requestId !== latestFetchRequestRef.current) return undefined;
@@ -1353,9 +1370,22 @@ export function useChatThreads(
             if (
               thread === null ||
               thread === "forbidden" ||
-              thread.archivedAt
+              thread.archivedAt ||
+              (id === routeSelection &&
+                (thread.id !== id ||
+                  (isolateHistory &&
+                    !threadCanStayVisibleInHistory(
+                      thread.scope ?? null,
+                      historyScope,
+                      isolateHistory,
+                    ))))
             ) {
               explicitlyOpenedThreadIdsRef.current.delete(id);
+              if (id === routeSelection) {
+                serverConfirmedThreadIdsRef.current.delete(
+                  serverConfirmedThreadKey(apiUrl, historyScopeKey, id),
+                );
+              }
               evictedExplicitIds.add(id);
               return [];
             }
