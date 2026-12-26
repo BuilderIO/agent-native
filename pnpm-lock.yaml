@@ -249,8 +249,8 @@ importers:
         specifier: ^9.1.0
         version: 9.2.1
       everystate:
-        specifier: 0.4.6
-        version: 0.4.6
+        specifier: 0.4.13
+        version: 0.4.13
       mdast-util-from-markdown:
         specifier: 2.1.0
         version: 2.1.0
@@ -20614,8 +20614,8 @@ packages:
     resolution: {integrity: sha512-CRT1WTyuQoD771GW56XEZFQ/ZoSfWid1alKGDYMmkt2yl8UXrVR4pspqWNEcqKvVIzg6PAltWjxcSSPrboA4iA==}
     engines: {node: '>=18.0.0'}
 
-  everystate@0.4.6:
-    resolution: {integrity: sha512-F3hYKL4Bwme4twBvSo5rJQMqZGMjXxG8Ov7jO9Qhirvgi8qJ6Ugp3cGcG4oTlRqR1qr3EQZU0XMMq8OIVVQlqw==}
+  everystate@0.4.13:
+    resolution: {integrity: sha512-yiQPcuIoo/0uVSvGiDmjPpFXn484dM75xV+LqkUbIXKPAzjrlALsVSIY2zlgB/C1zd5rPBBveocSyaWt20SfhQ==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -39969,7 +39969,7 @@ snapshots:
     dependencies:
       eventsource-parser: 3.1.0
 
-  everystate@0.4.6: {}
+  everystate@0.4.13: {}
 
   exit-hook@5.1.0: {}
 
