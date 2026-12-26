@@ -88,7 +88,7 @@ export const excalidraw: AppGuide = {
     "We used the free Excalidraw web editor without signing in. For shared sessions and offline work, we checked Excalidraw’s documentation and code. What we say about Miro comes from its own pages and the people who use it. Prices come from each maker’s plans. Most of Excalidraw’s user feedback comes from Hacker News, where programmers gather.",
   method: [
     [
-      "We left Miro’s Development ungraded because its release notes and Homebrew’s version history leave gaps in January and March 2026.",
+      "Miro had updates in at least 11 of the 12 months. Homebrew records version 0.11.134 on March 1, 2026. We couldn’t verify January, but either way the grade is A.",
     ],
   ],
   original: "miro",

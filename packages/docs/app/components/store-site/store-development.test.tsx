@@ -63,8 +63,11 @@ it("grades fully checked months, and short records only with proof of updates", 
 });
 
 it("shows the verified minimum when missing months could change the letter", () => {
+  expect(required("Miro").score).toBeCloseTo(91.67, 2);
+  expect(releaseSummary(required("Miro"))).toContain(
+    "At least 11 of the last 12 months",
+  );
   for (const [name, active, missing] of [
-    ["Miro", 10, 2],
     ["Manus", 7, 5],
     ["Sibelius", 8, 4],
   ] as const) {
