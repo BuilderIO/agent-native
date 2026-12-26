@@ -180,6 +180,21 @@ export const zen: AppGuide = {
     },
     {
       kind: "story",
+      id: "can-it-play-netflix",
+      heading: "Can it play Netflix?",
+      blocks: [
+        {
+          text: [
+            "**Keep a second browser for Netflix on Mac or Windows.** Zen’s FAQ says the release we reviewed can’t play protected video from Netflix or Prime Video. Its release notes describe a fix in the preview version.",
+          ],
+        },
+        {
+          text: ["We didn’t try it."],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "links-in-the-right-space",
       heading: "Can links open in the right space?",
       blocks: [
@@ -245,21 +260,6 @@ export const zen: AppGuide = {
               height: 900,
             },
           ],
-        },
-      ],
-    },
-    {
-      kind: "story",
-      id: "can-it-play-netflix",
-      heading: "Can it play Netflix?",
-      blocks: [
-        {
-          text: [
-            "**Keep a second browser for Netflix on Mac or Windows.** Zen’s FAQ says the release we reviewed can’t play protected video from Netflix or Prime Video. Its release notes describe a fix in the preview version.",
-          ],
-        },
-        {
-          text: ["We didn’t try it."],
         },
       ],
     },
