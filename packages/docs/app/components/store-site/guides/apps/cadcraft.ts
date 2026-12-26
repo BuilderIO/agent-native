@@ -33,7 +33,7 @@ export const cadcraft: AppGuide = {
     src: "/store-preview/guides/cadcraft/twin-vent.png",
     width: 1440,
     height: 900,
-    alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
+    alt: "Our sample plate in CADCraft with the left circle selected and Properties showing a radius of 49 and a diameter of 98",
   },
   slides: [],
   headline: "Which DXF version should I ask for?",
@@ -104,12 +104,12 @@ export const cadcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Select the circle and read its radius in Properties.** In our two-vent plate, CADCraft 0.21.0 on the web shows 49 for the left circle. That makes the opening 98 drawing units across.",
+            "**Select the circle and read Diameter in Properties.** In CADCraft’s web edition (0.21.0), the left opening on our two-vent plate measures 98 drawing units across.",
           ],
         },
         {
           text: [
-            "If a shop asks for the diameter, sending 49 would halve the size of the hole. Check the drawing units before quoting a size in millimeters.",
+            "The radius is 49. If you give the shop that number as the diameter, the hole will be half as wide as you intended. Check the drawing units before quoting a size in millimeters.",
           ],
         },
         {
@@ -119,7 +119,7 @@ export const cadcraft: AppGuide = {
               src: "/store-preview/guides/cadcraft/twin-vent.png",
               width: 1440,
               height: 900,
-              alt: "The left circle on a two-vent plate selected in CADCraft, with a radius of 49 in Properties",
+              alt: "The left circle on a two-vent plate selected in CADCraft, with Diameter 98.0000 and Radius 49 in Properties",
             },
           ],
         },
@@ -160,12 +160,12 @@ export const cadcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Save a DXF before you close the tab.** CADCraft’s web edition has no autosave. Open File and choose Save. Stopping at the highlighted command, as the clip does, leaves your changes unsaved.",
+            "**Save a DXF before you close the tab.** CADCraft’s web edition has no autosave. Check that DXF is selected under File > Default Save Format, then choose File > Save As.",
           ],
         },
         {
           text: [
-            "Check that you have the file on your computer. For a long drawing session, save a copy after each major change.",
+            "The clip opens the File menu and highlights Save As, then closes the menu without saving. Make sure the file is on your computer before closing the drawing.",
           ],
         },
       ],

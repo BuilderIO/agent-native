@@ -581,7 +581,7 @@ export const cadcraftMenu: StudyClip = {
   poster: "/store-preview/apps/cadcraft-clip.webp?v=e03c486696",
   width: 1280,
   height: 800,
-  alt: "Three circles on a CADCraft grid with Tool Sets, Layers and Properties open. The pointer opens the File menu, moves down to Save, then clicks File again to close the menu without saving.",
+  alt: "Three circles on a CADCraft grid with Tool Sets, Layers and Properties open. The File menu opens, Save As… is highlighted, and the menu closes. The drawing is still marked as unsaved.",
 };
 
 export const freecadBracket: StudyClip = {
