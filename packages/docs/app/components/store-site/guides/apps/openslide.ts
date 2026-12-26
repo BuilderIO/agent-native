@@ -94,7 +94,7 @@ export const openslide: AppGuide = {
       "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall. In the other direction, we exported three text slides from the Agent-Native version of Open Slide 2.6.0 in Chrome and checked text order and line breaks in PowerPoint for Mac 16.118. We didn’t test image-only export.",
     ],
     [
-      "We couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.",
+      "Homebrew lists a new version of PowerPoint for Mac in each of the 12 months we checked.",
     ],
   ],
   credits: [{ text: "Agent panel picture: an earlier version of Open Slide." }],
