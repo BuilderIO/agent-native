@@ -617,6 +617,7 @@ interface LaunchOwnerReceipt {
   dotGitIdentity: [string, string];
   adminDirDev: string;
   adminDirIno: string;
+  adminOwnerMarkerIdentity: [string, string];
   adminCommondir: string;
   adminOrigHead: string | null;
   adminLogsHeadSha256: string | null;
@@ -866,6 +867,7 @@ const trackedAdminFileKeys = new Set([
   "HEAD",
   "ORIG_HEAD",
   "commondir",
+  "gitdir",
   "index",
   "logs/HEAD",
 ]);
@@ -948,6 +950,7 @@ const launchOwnerReceiptKeys = new Set([
   "dotGitIdentity",
   "adminDirDev",
   "adminDirIno",
+  "adminOwnerMarkerIdentity",
   "adminCommondir",
   "adminOrigHead",
   "adminLogsHeadSha256",
@@ -987,6 +990,7 @@ function isStrictLaunchOwnerReceipt(
     !decimalIntRe.test(receipt.adminDirDev) ||
     typeof receipt.adminDirIno !== "string" ||
     !decimalIntRe.test(receipt.adminDirIno) ||
+    !isValidIdentityTuple(receipt.adminOwnerMarkerIdentity) ||
     typeof receipt.adminCommondir !== "string" ||
     !receipt.adminCommondir ||
     (receipt.adminOrigHead !== null &&
@@ -997,7 +1001,8 @@ function isStrictLaunchOwnerReceipt(
     !isValidDirIdentityMap(receipt.trackedDirs, isValidRelativeDirPath) ||
     !isValidDirIdentityMap(receipt.trackedFiles, isValidRelativeDirPath) ||
     !isValidDirIdentityMap(receipt.adminSubdirs, isValidAdminSubdirKey) ||
-    !isValidDirIdentityMap(receipt.adminFiles, isValidAdminFileKey)
+    !isValidDirIdentityMap(receipt.adminFiles, isValidAdminFileKey) ||
+    !Object.hasOwn(receipt.adminFiles, "gitdir")
   )
     return false;
   const worktreesPrefix = join(common, "worktrees") + sep;
@@ -1577,17 +1582,6 @@ export function prepareLaunchWorktree(appRoot: string, commit: string) {
         dirIno: dirIdentity.ino,
         ...adminMeta,
       };
-      const receipt: LaunchOwnerReceipt = {
-        schemaVersion: 1,
-        kind: "launch-worktree",
-        generation,
-        commit,
-        path: cwd,
-        gitDir,
-        dirDev: dirIdentity.dev,
-        dirIno: dirIdentity.ino,
-        ...adminMeta,
-      };
       const adminPublished = publishExclusiveFile(
         worktreesDir,
         adminName,
@@ -1598,39 +1592,65 @@ export function prepareLaunchWorktree(appRoot: string, commit: string) {
         JSON.stringify(adminMarker, null, 2) + "\n",
       );
       if (adminPublished) {
-        const receiptName = commit + ".json";
-        const receiptJson = JSON.stringify(receipt, null, 2) + "\n";
-        const receiptPath = join(ownersRoot, receiptName);
-        if (probeExactEnoent(receiptPath) === "enoent") {
-          publishExclusiveFile(
-            agentNativeDir,
-            "launch-owners",
-            ownersRoot,
-            ownersIdentity,
-            "." + commit + "." + randomUUID() + ".receipt.tmp",
-            receiptName,
-            receiptJson,
-          );
-        } else {
-          // Only replace a preexisting file at launch-owners/<commit>.json if it is a complete,
-          // strictly validated single-link stale launcher receipt for this exact (commit, path)
-          // with no unknown fields; preserve any unrelated or partial file byte-for-byte.
-          const prev = readReceiptWithIdentity(ownersRoot, receiptName);
-          if (
-            prev &&
-            isStrictLaunchOwnerReceipt(prev.receipt, commit, cwd, common) &&
-            prev.receipt.generation !== generation
-          ) {
-            replaceVerifiedSingleLinkFile(
+        const markerFile = ownedRegularFile(gitDir, adminOwnerFileName);
+        const markerStat = markerFile
+          ? lstatSync(markerFile, { bigint: true })
+          : undefined;
+        if (
+          markerStat &&
+          !markerStat.isSymbolicLink() &&
+          markerStat.isFile() &&
+          markerStat.nlink === 1n
+        ) {
+          const receipt: LaunchOwnerReceipt = {
+            schemaVersion: 1,
+            kind: "launch-worktree",
+            generation,
+            commit,
+            path: cwd,
+            gitDir,
+            dirDev: dirIdentity.dev,
+            dirIno: dirIdentity.ino,
+            adminOwnerMarkerIdentity: [
+              String(markerStat.dev),
+              String(markerStat.ino),
+            ],
+            ...adminMeta,
+          };
+          const receiptName = commit + ".json";
+          const receiptJson = JSON.stringify(receipt, null, 2) + "\n";
+          const receiptPath = join(ownersRoot, receiptName);
+          if (probeExactEnoent(receiptPath) === "enoent") {
+            publishExclusiveFile(
               agentNativeDir,
               "launch-owners",
               ownersRoot,
               ownersIdentity,
-              receiptName,
-              { dev: prev.dev, ino: prev.ino },
               "." + commit + "." + randomUUID() + ".receipt.tmp",
+              receiptName,
               receiptJson,
             );
+          } else {
+            // Only replace a preexisting file at launch-owners/<commit>.json if it is a complete,
+            // strictly validated single-link stale launcher receipt for this exact (commit, path)
+            // with no unknown fields; preserve any unrelated or partial file byte-for-byte.
+            const prev = readReceiptWithIdentity(ownersRoot, receiptName);
+            if (
+              prev &&
+              isStrictLaunchOwnerReceipt(prev.receipt, commit, cwd, common) &&
+              prev.receipt.generation !== generation
+            ) {
+              replaceVerifiedSingleLinkFile(
+                agentNativeDir,
+                "launch-owners",
+                ownersRoot,
+                ownersIdentity,
+                receiptName,
+                { dev: prev.dev, ino: prev.ino },
+                "." + commit + "." + randomUUID() + ".receipt.tmp",
+                receiptJson,
+              );
+            }
           }
         }
       }
@@ -2270,6 +2290,7 @@ function verifyAdminOwnerMarker(
     dotGitIdentity: [string, string];
     adminDirDev: string;
     adminDirIno: string;
+    adminOwnerMarkerIdentity?: [string, string];
     adminCommondir: string;
     adminOrigHead: string | null;
     adminLogsHeadSha256: string | null;
@@ -2285,6 +2306,12 @@ function verifyAdminOwnerMarker(
   try {
     const st = lstatSync(adminFile, { bigint: true });
     if (st.isSymbolicLink() || !st.isFile() || st.nlink !== 1n) return false;
+    if (
+      expectedAdminMeta?.adminOwnerMarkerIdentity &&
+      (String(st.dev) !== expectedAdminMeta.adminOwnerMarkerIdentity[0] ||
+        String(st.ino) !== expectedAdminMeta.adminOwnerMarkerIdentity[1])
+    )
+      return false;
     admin = json(adminFile);
   } catch {
     // coercion-ok: fail closed when admin ownership marker cannot be parsed
@@ -2646,6 +2673,7 @@ function replaceVerifiedSingleLinkFile(
   expectedTargetIdentity: { dev: bigint; ino: bigint },
   tmpName: string,
   content: string,
+  expectedTargetNlink = 1n,
 ): { dev: string; ino: string } | undefined {
   if (
     !inspectNoFollowDirectoryHandle(
@@ -2693,7 +2721,7 @@ function replaceVerifiedSingleLinkFile(
     if (
       liveTarget.isSymbolicLink() ||
       !liveTarget.isFile() ||
-      liveTarget.nlink !== 1n ||
+      liveTarget.nlink !== expectedTargetNlink ||
       liveTarget.dev !== expectedTargetIdentity.dev ||
       liveTarget.ino !== expectedTargetIdentity.ino ||
       liveTmp.isSymbolicLink() ||
@@ -2973,7 +3001,61 @@ function extractCargoProfileRoot(rel: string): string | undefined {
   return "target/" + seg1;
 }
 
-function isValidCargoDepInfoFile(fullPath: string, reportedRel: string) {
+const CARGO_INVOKED_TIMESTAMP_BYTES = Buffer.from(
+  "This file has an mtime of when this was started.",
+  "ascii",
+);
+const cargoHashFileRe = /^[0-9a-f]{16}$/;
+const machoMagics = new Set([
+  0xcffaedfe, 0xcefaedfe, 0xfeedfacf, 0xfeedface, 0xcafebabe, 0xbebafeca,
+]);
+
+function splitMakefilePaths(raw: string) {
+  const tokens: string[] = [];
+  let current = "";
+  let i = 0;
+  while (i < raw.length) {
+    const ch = raw[i];
+    if (ch === "\\" && raw[i + 1] === " ") {
+      current += " ";
+      i += 2;
+      continue;
+    }
+    if (ch && /\s/.test(ch)) {
+      if (current) {
+        tokens.push(current);
+        current = "";
+      }
+      i += 1;
+      continue;
+    }
+    current += ch ?? "";
+    i += 1;
+  }
+  if (current) tokens.push(current);
+  return tokens;
+}
+
+function isExistingRegularFilePath(worktreeDir: string, depPath: string) {
+  if (!depPath || depPath.includes("\0")) return false;
+  const resolved = isAbsolute(depPath)
+    ? depPath
+    : resolve(worktreeDir, depPath);
+  try {
+    const st = lstatSync(resolved);
+    return !st.isSymbolicLink() && st.isFile();
+  } catch {
+    // coercion-ok: treat missing or unreadable dependency paths as invalid
+    return false;
+  }
+}
+
+function isValidCargoDepInfoFile(
+  fullPath: string,
+  expectedTargetBase: string,
+  worktreeDir: string,
+  allowExtensionSuffix = false,
+) {
   let fd: number | undefined;
   try {
     fd = openSync(fullPath, constants.O_RDONLY | constants.O_NOFOLLOW);
@@ -2987,22 +3069,52 @@ function isValidCargoDepInfoFile(fullPath: string, reportedRel: string) {
       return false;
     const raw = readFileSync(fd);
     const text = strictUtf8Decoder.decode(raw);
-    const targetBase = reportedRel.split("/").at(-1) ?? "";
-    if (!targetBase) return false;
-    const firstLine = text
+    if (!expectedTargetBase) return false;
+    const logicalLines = text
+      .replace(/\\\r?\n/g, " ")
       .split(/\r?\n/)
-      .find((line) => line.trim().length > 0);
-    if (!firstLine) return false;
-    const colonIdx = firstLine.indexOf(":");
-    if (colonIdx <= 0) return false;
-    const lhs = firstLine.slice(0, colonIdx).replaceAll("\\ ", " ");
-    const afterColon = firstLine.slice(colonIdx + 1);
-    if (afterColon.length > 0 && !/^\s/.test(afterColon)) return false;
-    return (
-      lhs === targetBase ||
-      lhs.endsWith("/" + targetBase) ||
-      lhs.endsWith("\\" + targetBase)
-    );
+      .filter((line) => line.trim().length > 0);
+    if (!logicalLines.length) return false;
+    const matchesTargetLhs = (lhs: string) => {
+      const base = lhs.split(/[/\\]/).at(-1) ?? "";
+      if (base === expectedTargetBase) return true;
+      if (allowExtensionSuffix && base.startsWith(expectedTargetBase + ".")) {
+        const suffix = base.slice(expectedTargetBase.length);
+        return cargoDepArtifactExtRe.test(suffix);
+      }
+      return false;
+    };
+    const seenDeps = new Set<string>();
+    let matchedPrimaryTarget = false;
+    for (let i = 0; i < logicalLines.length; i += 1) {
+      const line = logicalLines[i];
+      if (!line) return false;
+      const colonIdx = line.indexOf(":");
+      if (colonIdx <= 0) return false;
+      const lhs = line.slice(0, colonIdx).replaceAll("\\ ", " ").trim();
+      const afterColon = line.slice(colonIdx + 1);
+      if (afterColon.length > 0 && !/^\s/.test(afterColon)) return false;
+      const rhsTokens = splitMakefilePaths(afterColon.trim());
+      if (i === 0) {
+        if (!matchesTargetLhs(lhs)) return false;
+        matchedPrimaryTarget = true;
+        for (const dep of rhsTokens) {
+          if (!isExistingRegularFilePath(worktreeDir, dep)) return false;
+          seenDeps.add(dep);
+        }
+      } else if (rhsTokens.length === 0) {
+        // rustc emits phony `<dep>:` lines for each dependency listed in the rule above.
+        if (!seenDeps.has(lhs) && !isExistingRegularFilePath(worktreeDir, lhs))
+          return false;
+      } else {
+        if (!matchesTargetLhs(lhs)) return false;
+        for (const dep of rhsTokens) {
+          if (!isExistingRegularFilePath(worktreeDir, dep)) return false;
+          seenDeps.add(dep);
+        }
+      }
+    }
+    return matchedPrimaryTarget;
   } catch {
     // coercion-ok: reject unreadable or non-dep-info .d sidecar files
     return false;
@@ -3026,7 +3138,14 @@ function isValidCargoFingerprintJsonFile(fullPath: string) {
       return false;
     const parsed = JSON.parse(readFileSync(fd, "utf8")) as unknown;
     if (!isPlainObject(parsed)) return false;
-    return typeof parsed.rustc === "number" && Array.isArray(parsed.local);
+    return (
+      typeof parsed.rustc === "number" &&
+      typeof parsed.target === "number" &&
+      typeof parsed.profile === "number" &&
+      typeof parsed.path === "number" &&
+      Array.isArray(parsed.deps) &&
+      Array.isArray(parsed.local)
+    );
   } catch {
     // coercion-ok: reject malformed or non-Cargo fingerprint JSON files
     return false;
@@ -3036,6 +3155,163 @@ function isValidCargoFingerprintJsonFile(fullPath: string) {
         closeSync(fd);
       } catch {
         // coercion-ok: ignore close failure after fingerprint JSON inspection
+      }
+    }
+  }
+}
+
+function isValidCargoFingerprintHashFile(fullPath: string) {
+  let fd: number | undefined;
+  try {
+    fd = openSync(fullPath, constants.O_RDONLY | constants.O_NOFOLLOW);
+    const st = fstatSync(fd, { bigint: true });
+    if (!st.isFile() || st.nlink !== 1n || st.size !== 16n) return false;
+    const raw = readFileSync(fd, "ascii");
+    return cargoHashFileRe.test(raw);
+  } catch {
+    // coercion-ok: reject non-hash fingerprint files
+    return false;
+  } finally {
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // coercion-ok: ignore close failure after hash file inspection
+      }
+    }
+  }
+}
+
+function isValidCargoEncodedDepInfoFile(fullPath: string) {
+  let fd: number | undefined;
+  try {
+    fd = openSync(fullPath, constants.O_RDONLY | constants.O_NOFOLLOW);
+    const st = fstatSync(fd, { bigint: true });
+    if (!st.isFile() || st.nlink !== 1n || st.size < 8n || st.size > 16777216n)
+      return false;
+    const header = Buffer.alloc(4);
+    const bytesRead = readSync(fd, header, 0, 4, 0);
+    if (bytesRead !== 4) return false;
+    const version = header.readUInt32LE(0);
+    return version >= 1 && version <= 4;
+  } catch {
+    // coercion-ok: reject invalid Cargo encoded dep-info files
+    return false;
+  } finally {
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // coercion-ok: ignore close failure after encoded dep-info inspection
+      }
+    }
+  }
+}
+
+function isValidCargoBuildScriptPathPointer(
+  fullPath: string,
+  expectedSuffix: string,
+) {
+  let fd: number | undefined;
+  try {
+    fd = openSync(fullPath, constants.O_RDONLY | constants.O_NOFOLLOW);
+    const st = fstatSync(fd, { bigint: true });
+    if (!st.isFile() || st.nlink !== 1n || st.size === 0n || st.size > 4096n)
+      return false;
+    const text = strictUtf8Decoder.decode(readFileSync(fd)).trim();
+    if (!text || text.includes("\n") || text.includes("\r")) return false;
+    const normalized = text.replaceAll("\\", "/");
+    return (
+      normalized === expectedSuffix || normalized.endsWith("/" + expectedSuffix)
+    );
+  } catch {
+    // coercion-ok: reject invalid build-script pointer files
+    return false;
+  } finally {
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // coercion-ok: ignore close failure after pointer inspection
+      }
+    }
+  }
+}
+
+function isValidCargoInvokedTimestampFile(fullPath: string) {
+  let fd: number | undefined;
+  try {
+    fd = openSync(fullPath, constants.O_RDONLY | constants.O_NOFOLLOW);
+    const st = fstatSync(fd, { bigint: true });
+    if (
+      !st.isFile() ||
+      st.nlink !== 1n ||
+      st.size !== BigInt(CARGO_INVOKED_TIMESTAMP_BYTES.length)
+    )
+      return false;
+    const raw = readFileSync(fd);
+    return raw.equals(CARGO_INVOKED_TIMESTAMP_BYTES);
+  } catch {
+    // coercion-ok: reject non-Cargo invoked.timestamp files
+    return false;
+  } finally {
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // coercion-ok: ignore close failure after invoked.timestamp inspection
+      }
+    }
+  }
+}
+
+function isValidMachOBinary(fullPath: string) {
+  let fd: number | undefined;
+  try {
+    fd = openSync(fullPath, constants.O_RDONLY | constants.O_NOFOLLOW);
+    const st = fstatSync(fd, { bigint: true });
+    if (!st.isFile() || st.nlink !== 1n || st.size < 4n) return false;
+    const header = Buffer.alloc(4);
+    if (readSync(fd, header, 0, 4, 0) !== 4) return false;
+    return machoMagics.has(header.readUInt32BE(0));
+  } catch {
+    // coercion-ok: reject non-Mach-O DWARF files
+    return false;
+  } finally {
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // coercion-ok: ignore close failure after Mach-O inspection
+      }
+    }
+  }
+}
+
+function isValidDsymInfoPlist(fullPath: string, expectedDwarfPath: string) {
+  let fd: number | undefined;
+  try {
+    if (!isValidMachOBinary(expectedDwarfPath)) return false;
+    fd = openSync(fullPath, constants.O_RDONLY | constants.O_NOFOLLOW);
+    const st = fstatSync(fd, { bigint: true });
+    if (!st.isFile() || st.nlink !== 1n || st.size === 0n || st.size > 65536n)
+      return false;
+    const text = strictUtf8Decoder.decode(readFileSync(fd));
+    return (
+      text.includes("<?xml") &&
+      text.includes("<plist") &&
+      text.includes("<key>CFBundlePackageType</key>") &&
+      text.includes("<string>dSYM</string>")
+    );
+  } catch {
+    // coercion-ok: reject non-dSYM Info.plist files
+    return false;
+  } finally {
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // coercion-ok: ignore close failure after dSYM Info.plist inspection
       }
     }
   }
@@ -3056,6 +3332,7 @@ function isZeroByteRegularFile(fullPath: string) {
 function isVerifiedCargoArtifactFile(
   rel: string,
   fullPath: string,
+  worktreeDir: string,
   reportedRelFiles: Set<string>,
   reportedBundleRelFiles: Set<string>,
   reportedProfileRoots: Set<string>,
@@ -3103,9 +3380,10 @@ function isVerifiedCargoArtifactFile(
   if (rel.endsWith(".d")) {
     const reportedTarget = rel.slice(0, -2);
     if (reportedRelFiles.has(reportedTarget)) {
-      return isValidCargoDepInfoFile(fullPath, reportedTarget);
+      const targetBase = reportedTarget.split("/").at(-1) ?? "";
+      return isValidCargoDepInfoFile(fullPath, targetBase, worktreeDir, false);
     }
-    return false;
+    // Fall through so target/<profile>/deps/<stem>.d reaches the deps/ handler below.
   }
   const dsymIdx = rel.indexOf(".dSYM/Contents/");
   if (dsymIdx !== -1) {
@@ -3113,11 +3391,18 @@ function isVerifiedCargoArtifactFile(
     if (reportedRelFiles.has(reportedTarget)) {
       const inside = rel.slice(dsymIdx + ".dSYM/Contents/".length);
       const binBase = reportedTarget.split("/").at(-1) ?? "";
-      if (
-        inside === "Info.plist" ||
-        (binBase.length > 0 && inside === "Resources/DWARF/" + binBase)
-      )
-        return true;
+      if (binBase.length > 0 && inside === "Resources/DWARF/" + binBase) {
+        return isValidMachOBinary(fullPath);
+      }
+      if (binBase.length > 0 && inside === "Info.plist") {
+        const expectedDwarf = join(
+          dirname(fullPath),
+          "Resources",
+          "DWARF",
+          binBase,
+        );
+        return isValidDsymInfoPlist(fullPath, expectedDwarf);
+      }
     }
   }
   // .cargo-lock only at target/.cargo-lock or directly inside a reported profile root.
@@ -3159,6 +3444,7 @@ function isVerifiedCargoArtifactFile(
     if (!allowedTargets) return false;
     const unitHash = pkg.slice(-16);
     const buildPkgDir = profileRoot + "/build/" + pkg;
+    const fpDir = dirname(fullPath);
     const checkFingerprintMember = (member: string, memberPath: string) => {
       const targetMatch = cargoFingerprintTargetFileRe.exec(member);
       if (targetMatch?.[1] && targetMatch[2]) {
@@ -3174,25 +3460,54 @@ function isVerifiedCargoArtifactFile(
         if (member.endsWith(".json")) {
           return isValidCargoFingerprintJsonFile(memberPath);
         }
-        return true;
+        const jsonSibling = join(
+          fpDir,
+          (member.startsWith("dep-") ? member.slice(4) : member) + ".json",
+        );
+        if (!isValidCargoFingerprintJsonFile(jsonSibling)) return false;
+        if (member.startsWith("dep-")) {
+          return isValidCargoEncodedDepInfoFile(memberPath);
+        }
+        return isValidCargoFingerprintHashFile(memberPath);
       }
       if (cargoFingerprintBuildScriptFiles.has(member)) {
         if (!reportedBuildPkgDirs.has(buildPkgDir)) return false;
         if (member.endsWith(".json")) {
           return isValidCargoFingerprintJsonFile(memberPath);
         }
-        return true;
+        if (member === "output-build-script-build") {
+          return isValidCargoBuildScriptPathPointer(
+            memberPath,
+            buildPkgDir + "/output",
+          );
+        }
+        if (member === "root-build-script-build") {
+          return isValidCargoBuildScriptPathPointer(
+            memberPath,
+            buildPkgDir + "/out",
+          );
+        }
+        if (member === "dep-build-script-build-script-build") {
+          return (
+            isValidCargoFingerprintJsonFile(
+              join(fpDir, "build-script-build-script-build.json"),
+            ) && isValidCargoEncodedDepInfoFile(memberPath)
+          );
+        }
+        return (
+          isValidCargoFingerprintJsonFile(join(fpDir, member + ".json")) &&
+          isValidCargoFingerprintHashFile(memberPath)
+        );
       }
       return false;
     };
     if (file === "invoked.timestamp") {
-      if (!isZeroByteRegularFile(fullPath)) return false;
-      const fpDir = dirname(fullPath);
+      if (!isValidCargoInvokedTimestampFile(fullPath)) return false;
       const siblings = readStrictUtf8Entries(fpDir);
       if (!siblings) return false;
       return siblings.some(
         (sib) =>
-          sib !== "invoked.timestamp" &&
+          sib.endsWith(".json") &&
           checkFingerprintMember(sib, join(fpDir, sib)),
       );
     }
@@ -3215,7 +3530,7 @@ function isVerifiedCargoArtifactFile(
     )
       return false;
     if (ext === ".d") {
-      return isValidCargoDepInfoFile(fullPath, stem);
+      return isValidCargoDepInfoFile(fullPath, stem, worktreeDir, true);
     }
     return true;
   }
@@ -3227,7 +3542,13 @@ function isVerifiedCargoArtifactFile(
     if (sub.length === 1 && cargoBuildScriptMetaFiles.has(sub[0] ?? "")) {
       if (!reportedBuildPkgDirs.has(buildPkgDir)) return false;
       if (sub[0] === "invoked.timestamp") {
-        return isZeroByteRegularFile(fullPath);
+        return isValidCargoInvokedTimestampFile(fullPath);
+      }
+      if (sub[0] === "root-output") {
+        return isValidCargoBuildScriptPathPointer(
+          fullPath,
+          buildPkgDir + "/out",
+        );
       }
       return true;
     }
@@ -3544,6 +3865,7 @@ function recordLauncherArtifacts(
             !isVerifiedCargoArtifactFile(
               rel,
               full,
+              cwd,
               reportedRelFiles,
               reportedBundleRelFiles,
               reportedProfileRoots,
@@ -4138,6 +4460,7 @@ function inspectWorktreeAdminDir(
     expectedGitdirFileIdentity?: [string, string];
     adminDirDev: string;
     adminDirIno: string;
+    adminOwnerMarkerIdentity: [string, string];
     adminCommondir: string;
     adminOrigHead: string | null;
     adminLogsHeadSha256: string | null;
@@ -4194,6 +4517,11 @@ function inspectWorktreeAdminDir(
         // Reject multiply-linked administrative files to prevent touching external hard-linked aliases.
         if (st.nlink !== 1n) return undefined;
         if (name === adminOwnerFileName) {
+          if (
+            String(st.dev) !== expected.adminOwnerMarkerIdentity[0] ||
+            String(st.ino) !== expected.adminOwnerMarkerIdentity[1]
+          )
+            return undefined;
           sawAdminOwnerMarker = true;
         } else if (name === "gitdir") {
           sawGitdir = true;
@@ -4203,12 +4531,15 @@ function inspectWorktreeAdminDir(
             resolve(gitDir, rawGitdir) !== expected.expectedDotGitPath
           )
             return undefined;
+          const expectedGitdirId =
+            expected.expectedGitdirFileIdentity ?? expected.adminFiles.gitdir;
           if (
-            expected.expectedGitdirFileIdentity &&
-            (String(st.dev) !== expected.expectedGitdirFileIdentity[0] ||
-              String(st.ino) !== expected.expectedGitdirFileIdentity[1])
+            !expectedGitdirId ||
+            String(st.dev) !== expectedGitdirId[0] ||
+            String(st.ino) !== expectedGitdirId[1]
           )
             return undefined;
+          seenAdminFiles.add("gitdir");
         } else {
           if (!Object.hasOwn(expected.adminFiles, name)) return undefined;
           const expectedFileId = expected.adminFiles[name];
@@ -4510,8 +4841,15 @@ function updateVerifiedWorktreeGitdirPointer(
   expectedAdminDirIdentity: DirectoryIdentity,
   expectedOldDotGit: string,
   newDotGit: string,
-  expectedGitdirFileIdentity?: [string, string],
-): { dev: string; ino: string } | undefined {
+  expectedGitdirFileIdentity: [string, string],
+  backupSlot?: {
+    quarantineRoot: string;
+    slotName: string;
+    slot: string;
+    slotIdentity: DirectoryIdentity;
+    backupName: string;
+  },
+): { dev: string; ino: string; backedUp: boolean } | undefined {
   const worktreesDir = ownedSubdir(common, "worktrees");
   if (!worktreesDir || !gitDir.startsWith(worktreesDir + sep)) return undefined;
   const adminName = gitDir.slice(worktreesDir.length + sep.length);
@@ -4526,6 +4864,8 @@ function updateVerifiedWorktreeGitdirPointer(
   const pointerFile = ownedRegularFile(gitDir, "gitdir");
   if (!pointerFile) return undefined;
   let readFd: number | undefined;
+  let backedUp = false;
+  let origStat: { dev: bigint; ino: bigint } | undefined;
   try {
     readFd = openSync(pointerFile, constants.O_RDONLY | constants.O_NOFOLLOW);
     const fdStat = fstatSync(readFd, { bigint: true });
@@ -4538,29 +4878,79 @@ function updateVerifiedWorktreeGitdirPointer(
       pathStat.nlink !== 1n ||
       fdStat.dev !== pathStat.dev ||
       fdStat.ino !== pathStat.ino ||
-      (expectedGitdirFileIdentity &&
-        (String(fdStat.dev) !== expectedGitdirFileIdentity[0] ||
-          String(fdStat.ino) !== expectedGitdirFileIdentity[1]))
+      String(fdStat.dev) !== expectedGitdirFileIdentity[0] ||
+      String(fdStat.ino) !== expectedGitdirFileIdentity[1]
     )
       return undefined;
+    origStat = { dev: fdStat.dev, ino: fdStat.ino };
     const raw = readFileSync(readFd, "utf8").trim();
     closeSync(readFd);
     readFd = undefined;
     if (!raw) return undefined;
     const resolved = resolve(gitDir, raw);
     if (resolved !== expectedOldDotGit) return undefined;
-    return replaceVerifiedSingleLinkFile(
+    let expectedNlink = 1n;
+    if (backupSlot) {
+      if (
+        !inspectNoFollowDirectoryHandle(
+          backupSlot.quarantineRoot,
+          backupSlot.slotName,
+          backupSlot.slot,
+          backupSlot.slotIdentity,
+        )
+      )
+        return undefined;
+      const backupPath = join(backupSlot.slot, backupSlot.backupName);
+      if (probeExactEnoent(backupPath) !== "enoent") return undefined;
+      try {
+        linkSync(pointerFile, backupPath);
+        backedUp = true;
+        expectedNlink = 2n;
+      } catch (error) {
+        const code = (error as NodeJS.ErrnoException).code;
+        if (code !== "ENOTSUP" && code !== "EPERM" && code !== "ENOSYS")
+          return undefined;
+      }
+    }
+    const replaced = replaceVerifiedSingleLinkFile(
       worktreesDir,
       adminName,
       gitDir,
       gitDirIdentity,
       "gitdir",
-      { dev: fdStat.dev, ino: fdStat.ino },
+      origStat,
       ".gitdir." + randomUUID() + ".tmp",
       newDotGit + "\n",
+      expectedNlink,
     );
+    if (!replaced) {
+      if (backedUp && backupSlot) {
+        unlinkVerifiedOwnedFile(
+          backupSlot.quarantineRoot,
+          backupSlot.slotName,
+          backupSlot.slot,
+          backupSlot.slotIdentity,
+          backupSlot.backupName,
+          origStat,
+          2n,
+        );
+      }
+      return undefined;
+    }
+    return { ...replaced, backedUp };
   } catch {
     // coercion-ok: fail closed when gitdir pointer cannot be replaced safely
+    if (backedUp && backupSlot && origStat) {
+      unlinkVerifiedOwnedFile(
+        backupSlot.quarantineRoot,
+        backupSlot.slotName,
+        backupSlot.slot,
+        backupSlot.slotIdentity,
+        backupSlot.backupName,
+        origStat,
+        2n,
+      );
+    }
     return undefined;
   } finally {
     if (readFd !== undefined) {
@@ -4570,6 +4960,69 @@ function updateVerifiedWorktreeGitdirPointer(
         // coercion-ok: ignore close failure after gitdir pointer read
       }
     }
+  }
+}
+
+function restoreBackedUpWorktreeGitdirPointer(
+  common: string,
+  gitDir: string,
+  expectedAdminDirIdentity: DirectoryIdentity,
+  expectedQuarantinedGitdirId: [string, string],
+  expectedOrigGitdirId: [string, string],
+  quarantineRoot: string,
+  slotName: string,
+  slot: string,
+  slotIdentity: DirectoryIdentity,
+  backupName: string,
+) {
+  const worktreesDir = ownedSubdir(common, "worktrees");
+  if (!worktreesDir || !gitDir.startsWith(worktreesDir + sep)) return false;
+  const adminName = gitDir.slice(worktreesDir.length + sep.length);
+  if (!adminName || adminName.includes(sep)) return false;
+  const pinnedAdmin = openPinnedNoFollowDirectory(
+    worktreesDir,
+    adminName,
+    gitDir,
+    expectedAdminDirIdentity,
+  );
+  const pinnedSlot = openPinnedNoFollowDirectory(
+    quarantineRoot,
+    slotName,
+    slot,
+    slotIdentity,
+  );
+  if (!pinnedAdmin || !pinnedSlot) {
+    pinnedAdmin?.close();
+    pinnedSlot?.close();
+    return false;
+  }
+  try {
+    const pointerFile = ownedRegularFile(gitDir, "gitdir");
+    const backupFile = ownedRegularFile(slot, backupName);
+    if (!pointerFile || !backupFile) return false;
+    const livePointer = lstatSync(pointerFile, { bigint: true });
+    const liveBackup = lstatSync(backupFile, { bigint: true });
+    if (
+      livePointer.isSymbolicLink() ||
+      !livePointer.isFile() ||
+      livePointer.nlink !== 1n ||
+      String(livePointer.dev) !== expectedQuarantinedGitdirId[0] ||
+      String(livePointer.ino) !== expectedQuarantinedGitdirId[1] ||
+      liveBackup.isSymbolicLink() ||
+      !liveBackup.isFile() ||
+      liveBackup.nlink !== 1n ||
+      String(liveBackup.dev) !== expectedOrigGitdirId[0] ||
+      String(liveBackup.ino) !== expectedOrigGitdirId[1]
+    )
+      return false;
+    renameSync(backupFile, pointerFile);
+    return true;
+  } catch {
+    // coercion-ok: fail closed if original gitdir inode cannot be restored atomically
+    return false;
+  } finally {
+    pinnedAdmin.close();
+    pinnedSlot.close();
   }
 }
 
@@ -4642,6 +5095,7 @@ function verifyOwnedLaunchWorktree(
     dotGitIdentity: receipt.dotGitIdentity,
     adminDirDev: receipt.adminDirDev,
     adminDirIno: receipt.adminDirIno,
+    adminOwnerMarkerIdentity: receipt.adminOwnerMarkerIdentity,
     adminCommondir: receipt.adminCommondir,
     adminOrigHead: receipt.adminOrigHead,
     adminLogsHeadSha256: receipt.adminLogsHeadSha256,
@@ -4709,6 +5163,7 @@ function verifyOwnedLaunchWorktree(
     dotGitIdentity: receipt.dotGitIdentity,
     adminDirDev: receipt.adminDirDev,
     adminDirIno: receipt.adminDirIno,
+    adminOwnerMarkerIdentity: receipt.adminOwnerMarkerIdentity,
     adminCommondir: receipt.adminCommondir,
     adminOrigHead: receipt.adminOrigHead,
     adminLogsHeadSha256: receipt.adminLogsHeadSha256,
@@ -4734,6 +5189,7 @@ function verifyReceiptUnchanged(
     dotGitIdentity: [string, string];
     adminDirDev: string;
     adminDirIno: string;
+    adminOwnerMarkerIdentity: [string, string];
     adminCommondir: string;
     adminOrigHead: string | null;
     adminLogsHeadSha256: string | null;
@@ -4768,6 +5224,11 @@ function verifyReceiptUnchanged(
     identityTuplesEqual(receipt.dotGitIdentity, info.dotGitIdentity) &&
     receipt.adminDirDev === info.adminDirDev &&
     receipt.adminDirIno === info.adminDirIno &&
+    isValidIdentityTuple(receipt.adminOwnerMarkerIdentity) &&
+    identityTuplesEqual(
+      receipt.adminOwnerMarkerIdentity,
+      info.adminOwnerMarkerIdentity,
+    ) &&
     receipt.adminCommondir === info.adminCommondir &&
     receipt.adminOrigHead === info.adminOrigHead &&
     receipt.adminLogsHeadSha256 === info.adminLogsHeadSha256 &&
@@ -4782,38 +5243,65 @@ function verifyReceiptUnchanged(
   );
 }
 
+const activeMarkerNameRe =
+  /^([0-9a-f]{40})-(\d+)-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.json$/;
+const activeMarkerKeys = new Set([
+  "schemaVersion",
+  "commit",
+  "pid",
+  "host",
+  "boot",
+]);
+
 function activeLaunchCommits(common: string): Set<string> | undefined {
   const activePath = join(common, "agent-native", "launch-active");
-  const activeState = probePath(activePath);
-  if (activeState === "missing") return new Set();
+  const activeState = probeExactEnoent(activePath);
+  if (activeState === "enoent") return new Set();
   if (activeState === "error") return undefined;
   const activeRoot = ownedSubdir(common, "agent-native", "launch-active");
   if (!activeRoot) return undefined;
   const active = new Set<string>();
   const host = hostname();
   const boot = currentBoot();
+  const entries = readStrictUtf8Entries(activeRoot);
+  if (!entries) return undefined;
   try {
-    for (const name of readdirSync(activeRoot)) {
-      if (!name.endsWith(".json")) continue;
+    for (const name of entries) {
+      const nameMatch = activeMarkerNameRe.exec(name);
+      if (!nameMatch?.[1] || !nameMatch[2]) return undefined;
+      const expectedCommit = nameMatch[1];
+      const expectedPid = Number(nameMatch[2]);
+      if (!Number.isSafeInteger(expectedPid) || expectedPid <= 0)
+        return undefined;
       const file = ownedRegularFile(activeRoot, name);
       if (!file) return undefined;
-      let marker: Partial<ActiveLaunchMarker>;
+      const st = lstatSync(file, { bigint: true });
+      if (st.isSymbolicLink() || !st.isFile() || st.nlink !== 1n)
+        return undefined;
+      let rawMarker: unknown;
       try {
-        marker = json(file);
+        rawMarker = json(file);
       } catch {
         // coercion-ok: fail closed when an active-launch marker cannot be parsed
         return undefined;
       }
-      if (marker.schemaVersion !== 1 || !marker.commit || !oid(marker.commit))
-        return undefined;
+      if (!isPlainObject(rawMarker)) return undefined;
+      const keys = Object.keys(rawMarker);
       if (
-        marker.host === host &&
-        boot &&
-        marker.boot === boot &&
-        typeof marker.pid === "number" &&
-        Number.isSafeInteger(marker.pid) &&
-        marker.pid > 0
-      ) {
+        keys.length !== activeMarkerKeys.size ||
+        !keys.every((k) => activeMarkerKeys.has(k))
+      )
+        return undefined;
+      const marker = rawMarker as Partial<ActiveLaunchMarker>;
+      if (
+        marker.schemaVersion !== 1 ||
+        marker.commit !== expectedCommit ||
+        marker.pid !== expectedPid ||
+        typeof marker.host !== "string" ||
+        (marker.boot !== null && typeof marker.boot !== "string")
+      )
+        return undefined;
+      if (marker.host === host && boot && marker.boot === boot) {
         try {
           process.kill(marker.pid, 0);
           active.add(marker.commit);
@@ -4856,11 +5344,13 @@ function inspectGitRepo(
 }
 
 function registryRootsAccessible() {
+  const home = homedir();
   const cliStateRoot = stateHome();
   const desktopRoot = resolve(
-    process.env.T3CODE_HOME?.trim() || join(homedir(), ".agent-native-desktop"),
+    process.env.T3CODE_HOME?.trim() || join(home, ".agent-native-desktop"),
   );
   const paths = [
+    join(home, ".agent-native"),
     cliStateRoot,
     join(cliStateRoot, "apps"),
     desktopRoot,
@@ -4877,6 +5367,84 @@ function registryRootsAccessible() {
       } catch {
         // coercion-ok: fail closed if registry root cannot be statted
         return false;
+      }
+    }
+  }
+  return true;
+}
+
+function collectRefsFromGitDir(
+  repoRoot: string,
+  gitDir: string,
+  keep: Set<string>,
+  onlyPrivateWorktreeRefs: boolean,
+) {
+  const args = [
+    "--git-dir",
+    gitDir,
+    "for-each-ref",
+    "--format=%(refname)%00%(objecttype)%00%(objectname)%00%(*objecttype)%00%(*objectname)",
+    ...(onlyPrivateWorktreeRefs
+      ? ["refs/worktree/", "refs/bisect/", "refs/rewritten/"]
+      : []),
+  ];
+  const refs = strictGit(repoRoot, args);
+  if (refs === undefined) return false;
+  for (const line of refs.split("\n")) {
+    if (!line) continue;
+    const parts = line.split("\0");
+    if (parts.length !== 5) return false;
+    const [refName, objType, objOid, peeledType, peeledOid] = parts;
+    if (!refName || !objType || !objOid || !oid(objOid)) return false;
+    if (refName.startsWith("refs/heads/agent-native/mods/")) {
+      if (
+        objType !== "commit" ||
+        strictGit(repoRoot, ["--git-dir", gitDir, "cat-file", "-t", objOid]) !==
+          "commit"
+      )
+        return false;
+      keep.add(objOid);
+      continue;
+    }
+    if (objType === "commit") {
+      if (
+        strictGit(repoRoot, ["--git-dir", gitDir, "cat-file", "-t", objOid]) !==
+        "commit"
+      )
+        return false;
+      keep.add(objOid);
+    } else if (objType === "tag") {
+      if (!peeledOid || !oid(peeledOid)) return false;
+      if (peeledType === "commit") {
+        if (
+          strictGit(repoRoot, [
+            "--git-dir",
+            gitDir,
+            "cat-file",
+            "-t",
+            peeledOid,
+          ]) !== "commit"
+        )
+          return false;
+        keep.add(peeledOid);
+      } else if (peeledType === "tag") {
+        const peeledTarget = strictGit(repoRoot, [
+          "--git-dir",
+          gitDir,
+          "rev-parse",
+          "--verify",
+          objOid + "^{}",
+        ]);
+        if (!peeledTarget || !oid(peeledTarget)) return false;
+        const peeledTargetType = strictGit(repoRoot, [
+          "--git-dir",
+          gitDir,
+          "cat-file",
+          "-t",
+          peeledTarget,
+        ]);
+        if (!peeledTargetType) return false;
+        if (peeledTargetType === "commit") keep.add(peeledTarget);
       }
     }
   }
@@ -4900,51 +5468,17 @@ function referencedCommits(
   )
     return undefined;
   keep.add(head);
-  const refs = strictGit(repoRoot, [
-    "for-each-ref",
-    "--format=%(refname)%00%(objecttype)%00%(objectname)%00%(*objecttype)%00%(*objectname)",
-  ]);
-  if (refs === undefined) return undefined;
-  for (const line of refs.split("\n")) {
-    if (!line) continue;
-    const parts = line.split("\0");
-    if (parts.length !== 5) return undefined;
-    const [refName, objType, objOid, peeledType, peeledOid] = parts;
-    if (!refName || !objType || !objOid || !oid(objOid)) return undefined;
-    if (refName.startsWith("refs/heads/agent-native/mods/")) {
-      if (
-        objType !== "commit" ||
-        strictGit(repoRoot, ["cat-file", "-t", objOid]) !== "commit"
-      )
-        return undefined;
-      keep.add(objOid);
-      continue;
-    }
-    if (objType === "commit") {
-      if (strictGit(repoRoot, ["cat-file", "-t", objOid]) !== "commit")
-        return undefined;
-      keep.add(objOid);
-    } else if (objType === "tag") {
-      if (!peeledOid || !oid(peeledOid)) return undefined;
-      if (peeledType === "commit") {
-        if (strictGit(repoRoot, ["cat-file", "-t", peeledOid]) !== "commit")
-          return undefined;
-        keep.add(peeledOid);
-      } else if (peeledType === "tag") {
-        const peeledCommit = strictGit(repoRoot, [
-          "rev-parse",
-          "--verify",
-          objOid + "^{commit}",
-        ]);
-        if (peeledCommit && oid(peeledCommit)) keep.add(peeledCommit);
-      }
-    }
-  }
+  if (!collectRefsFromGitDir(repoRoot, common, keep, false)) return undefined;
   for (const wt of worktrees) {
     if (excludedGitDirs.has(wt.gitDir)) continue;
     if (wt.bare) continue;
     if (!oid(wt.head)) return undefined;
     keep.add(wt.head);
+    if (
+      wt.gitDir !== common &&
+      !collectRefsFromGitDir(repoRoot, wt.gitDir, keep, true)
+    )
+      return undefined;
   }
   const active = activeLaunchCommits(common);
   if (!active) return undefined;
@@ -5092,8 +5626,18 @@ export function retireOwnedJsonFile(
     stagedName?: string;
     afterStage?: (stagedPath: string) => void;
     expectedFileIdentity?: { dev: bigint; ino: bigint; sha256?: string };
+    expectedOwnersIdentity?: DirectoryIdentity;
   },
 ) {
+  const ownersParent = dirname(ownersRoot);
+  const ownersName = basename(ownersRoot);
+  const ownersIdentity = inspectNoFollowDirectoryHandle(
+    ownersParent,
+    ownersName,
+    ownersRoot,
+    options?.expectedOwnersIdentity,
+  );
+  if (!ownersIdentity) return false;
   if (
     !inspectNoFollowDirectoryHandle(
       quarantineRoot,
@@ -5124,17 +5668,49 @@ export function retireOwnedJsonFile(
     options?.stagedName ?? prefix + "-" + randomUUID() + ".json";
   const staged = join(quarantineSlot, stagedName);
   if (probeExactEnoent(staged) !== "enoent") return false;
+  const pinnedSlotForStage = openPinnedNoFollowDirectory(
+    quarantineRoot,
+    slotName,
+    quarantineSlot,
+    slotIdentity,
+  );
+  const pinnedOwnersForStage = openPinnedNoFollowDirectory(
+    ownersParent,
+    ownersName,
+    ownersRoot,
+    ownersIdentity,
+  );
+  if (!pinnedSlotForStage || !pinnedOwnersForStage) {
+    pinnedSlotForStage?.close();
+    pinnedOwnersForStage?.close();
+    return false;
+  }
   try {
     // Atomic exclusive hardlink into pinned quarantine slot: fails on EEXIST and never overwrites.
     linkSync(srcFile, staged);
   } catch {
     // coercion-ok: leave metadata file untouched if exclusive staging link fails
     return false;
+  } finally {
+    pinnedSlotForStage.close();
+    pinnedOwnersForStage.close();
   }
   let fd: number | undefined;
   let retired = false;
+  let pinnedOwnersForUnlink:
+    | { identity: DirectoryIdentity; close: () => void }
+    | undefined;
   try {
     options?.afterStage?.(staged);
+    if (
+      !inspectNoFollowDirectoryHandle(
+        quarantineRoot,
+        slotName,
+        quarantineSlot,
+        slotIdentity,
+      )
+    )
+      return false;
     fd = openSync(staged, constants.O_RDONLY | constants.O_NOFOLLOW);
     const fdStat = fstatSync(fd, { bigint: true });
     if (
@@ -5154,6 +5730,13 @@ export function retireOwnedJsonFile(
     const parsed = JSON.parse(raw.toString("utf8")) as unknown;
     if (!isPlainObject(parsed)) return false;
     if (!matches(parsed)) return false;
+    pinnedOwnersForUnlink = openPinnedNoFollowDirectory(
+      ownersParent,
+      ownersName,
+      ownersRoot,
+      ownersIdentity,
+    );
+    if (!pinnedOwnersForUnlink) return false;
     const liveStat = lstatSync(srcFile, { bigint: true });
     if (
       liveStat.isSymbolicLink() ||
@@ -5170,6 +5753,7 @@ export function retireOwnedJsonFile(
     // coercion-ok: preserve metadata file on any verification or unlink error
     return false;
   } finally {
+    pinnedOwnersForUnlink?.close();
     if (fd !== undefined) {
       try {
         closeSync(fd);
@@ -5191,6 +5775,7 @@ export function retireOwnedJsonFile(
 
 function retireOwnedArtifactManifest(
   ownersRoot: string,
+  ownersIdentity: DirectoryIdentity,
   manifestName: string,
   quarantineRoot: string,
   slotName: string,
@@ -5217,13 +5802,17 @@ function retireOwnedArtifactManifest(
         commit: expected.commit,
         launchDir: expected.path,
       }),
-    { expectedFileIdentity: expected.fileIdentity },
+    {
+      expectedFileIdentity: expected.fileIdentity,
+      expectedOwnersIdentity: ownersIdentity,
+    },
   );
 }
 
 function retireOwnedReceipt(
   common: string,
   ownersRoot: string,
+  ownersIdentity: DirectoryIdentity,
   receiptName: string,
   quarantineRoot: string,
   slotName: string,
@@ -5239,6 +5828,7 @@ function retireOwnedReceipt(
     dotGitIdentity: [string, string];
     adminDirDev: string;
     adminDirIno: string;
+    adminOwnerMarkerIdentity: [string, string];
     adminCommondir: string;
     adminOrigHead: string | null;
     adminLogsHeadSha256: string | null;
@@ -5274,6 +5864,10 @@ function retireOwnedReceipt(
       ) &&
       parsed.adminDirDev === expected.adminDirDev &&
       parsed.adminDirIno === expected.adminDirIno &&
+      identityTuplesEqual(
+        parsed.adminOwnerMarkerIdentity as [string, string],
+        expected.adminOwnerMarkerIdentity,
+      ) &&
       parsed.adminCommondir === expected.adminCommondir &&
       parsed.adminOrigHead === expected.adminOrigHead &&
       parsed.adminLogsHeadSha256 === expected.adminLogsHeadSha256 &&
@@ -5293,7 +5887,10 @@ function retireOwnedReceipt(
         parsed.adminFiles as Record<string, [string, string]>,
         expected.adminFiles,
       ),
-    { expectedFileIdentity: expected.fileIdentity },
+    {
+      expectedFileIdentity: expected.fileIdentity,
+      expectedOwnersIdentity: ownersIdentity,
+    },
   );
 }
 
@@ -5340,8 +5937,22 @@ export function pruneUnusedLaunchCopies(
       const agentNativeDir = ownedSubdir(common, "agent-native");
       const launchRoot = ownedSubdir(common, "agent-native", "launch");
       const ownersRoot = ownedSubdir(common, "agent-native", "launch-owners");
+      const ownersRootIdentity =
+        ownersRoot && agentNativeDir
+          ? inspectNoFollowDirectoryHandle(
+              agentNativeDir,
+              "launch-owners",
+              ownersRoot,
+            )
+          : undefined;
       const candidates = oidDirectories(launchRoot);
-      if (!candidates.length || !agentNativeDir || !launchRoot || !ownersRoot)
+      if (
+        !candidates.length ||
+        !agentNativeDir ||
+        !launchRoot ||
+        !ownersRoot ||
+        !ownersRootIdentity
+      )
         return { pruned: [] as string[], kept: candidates };
       const worktrees = listWorktrees(repoRoot, common);
       if (!worktrees) return { pruned: [] as string[], kept: candidates };
@@ -5357,6 +5968,7 @@ export function pruneUnusedLaunchCopies(
           dotGitIdentity: [string, string];
           adminDirDev: string;
           adminDirIno: string;
+          adminOwnerMarkerIdentity: [string, string];
           adminCommondir: string;
           adminOrigHead: string | null;
           adminLogsHeadSha256: string | null;
@@ -5438,12 +6050,18 @@ export function pruneUnusedLaunchCopies(
           dev: info.adminDirDev,
           ino: info.adminDirIno,
         };
+        const origGitdirIdentity = info.adminFiles.gitdir;
+        if (!origGitdirIdentity) {
+          kept.push(commit);
+          continue;
+        }
         const expectedAdmin = {
           commit,
           expectedDotGitPath: join(info.launchDir, ".git"),
           dotGitIdentity: info.dotGitIdentity,
           adminDirDev: info.adminDirDev,
           adminDirIno: info.adminDirIno,
+          adminOwnerMarkerIdentity: info.adminOwnerMarkerIdentity,
           adminCommondir: info.adminCommondir,
           adminOrigHead: info.adminOrigHead,
           adminLogsHeadSha256: info.adminLogsHeadSha256,
@@ -5524,7 +6142,8 @@ export function pruneUnusedLaunchCopies(
           kept.push(commit);
           continue;
         }
-        const quarantinedGitdirId =
+        const backupGitdirName = ".orig-gitdir";
+        const quarantinedGitdir =
           inspectNoFollowDirectoryHandle(
             quarantineRoot,
             slotName,
@@ -5543,9 +6162,17 @@ export function pruneUnusedLaunchCopies(
                 expectedAdminDirIdentity,
                 join(info.launchDir, ".git"),
                 join(quarantinedDir, ".git"),
+                origGitdirIdentity,
+                {
+                  quarantineRoot,
+                  slotName,
+                  slot,
+                  slotIdentity,
+                  backupName: backupGitdirName,
+                },
               )
             : undefined;
-        if (!quarantinedGitdirId) {
+        if (!quarantinedGitdir) {
           // Roll back rename only if slot identity matches, destination is strictly ENOENT, and dir identity matches.
           try {
             if (
@@ -5579,13 +6206,14 @@ export function pruneUnusedLaunchCopies(
           kept.push(commit);
           continue;
         }
+        const quarantinedGitdirId: [string, string] = [
+          quarantinedGitdir.dev,
+          quarantinedGitdir.ino,
+        ];
         const quarantinedAdminExpected = {
           ...expectedAdmin,
           expectedDotGitPath: join(quarantinedDir, ".git"),
-          expectedGitdirFileIdentity: [
-            quarantinedGitdirId.dev,
-            quarantinedGitdirId.ino,
-          ] as [string, string],
+          expectedGitdirFileIdentity: quarantinedGitdirId,
         };
 
         const restore = () => {
@@ -5627,14 +6255,27 @@ export function pruneUnusedLaunchCopies(
             )
               return;
             renameSync(quarantinedDir, info.launchDir);
-            const restoredPointer = updateVerifiedWorktreeGitdirPointer(
-              common,
-              info.gitDir,
-              expectedAdminDirIdentity,
-              join(quarantinedDir, ".git"),
-              join(info.launchDir, ".git"),
-              [quarantinedGitdirId.dev, quarantinedGitdirId.ino],
-            );
+            const restoredPointer = quarantinedGitdir.backedUp
+              ? restoreBackedUpWorktreeGitdirPointer(
+                  common,
+                  info.gitDir,
+                  expectedAdminDirIdentity,
+                  quarantinedGitdirId,
+                  origGitdirIdentity,
+                  quarantineRoot,
+                  slotName,
+                  slot,
+                  slotIdentity,
+                  backupGitdirName,
+                )
+              : !!updateVerifiedWorktreeGitdirPointer(
+                  common,
+                  info.gitDir,
+                  expectedAdminDirIdentity,
+                  join(quarantinedDir, ".git"),
+                  join(info.launchDir, ".git"),
+                  quarantinedGitdirId,
+                );
             if (!restoredPointer) {
               // If the pointer could not be restored, move back into the verified quarantine slot if safe.
               if (
@@ -5791,9 +6432,24 @@ export function pruneUnusedLaunchCopies(
             if (removedAdmin && probeExactEnoent(info.gitDir) === "enoent") {
               deleted = true;
               pruned.push(commit);
+              if (quarantinedGitdir.backedUp) {
+                unlinkVerifiedOwnedFile(
+                  quarantineRoot,
+                  slotName,
+                  slot,
+                  slotIdentity,
+                  backupGitdirName,
+                  {
+                    dev: BigInt(origGitdirIdentity[0]),
+                    ino: BigInt(origGitdirIdentity[1]),
+                  },
+                  1n,
+                );
+              }
               retireOwnedReceipt(
                 common,
                 ownersRoot,
+                ownersRootIdentity,
                 info.receiptName,
                 quarantineRoot,
                 slotName,
@@ -5809,6 +6465,7 @@ export function pruneUnusedLaunchCopies(
                   dotGitIdentity: info.dotGitIdentity,
                   adminDirDev: info.adminDirDev,
                   adminDirIno: info.adminDirIno,
+                  adminOwnerMarkerIdentity: info.adminOwnerMarkerIdentity,
                   adminCommondir: info.adminCommondir,
                   adminOrigHead: info.adminOrigHead,
                   adminLogsHeadSha256: info.adminLogsHeadSha256,
@@ -5826,6 +6483,7 @@ export function pruneUnusedLaunchCopies(
               if (initialManifestSnapshot.present) {
                 retireOwnedArtifactManifest(
                   ownersRoot,
+                  ownersRootIdentity,
                   commit + "-" + info.generation + ".artifacts.json",
                   quarantineRoot,
                   slotName,

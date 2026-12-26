@@ -404,7 +404,7 @@ test("pruneUnusedLaunchCopies fails closed on process-check failure and protects
     common,
     "agent-native",
     "launch-active",
-    "foreign.json",
+    added.commit + "-999999-00000000-0000-4000-8000-000000000001.json",
   );
   writeFileSync(
     foreignActive,
@@ -2331,7 +2331,17 @@ test("pruneUnusedLaunchCopies rejects cross-crate fingerprints, corrupt-schema m
     }
     for (const p of [okFp1, okFp2]) {
       mkdirSync(join(p, ".."), { recursive: true });
-      writeFileSync(p, JSON.stringify({ rustc: 12345, local: [] }) + "\n");
+      writeFileSync(
+        p,
+        JSON.stringify({
+          rustc: 12345,
+          target: 1,
+          profile: 1,
+          path: 1,
+          deps: [],
+          local: [],
+        }) + "\n",
+      );
     }
     let extraPath;
     if (extraFpRel) {
@@ -2423,7 +2433,15 @@ test("pruneUnusedLaunchCopies rejects cross-crate fingerprints, corrupt-schema m
     mkdirSync(join(fpPath, ".."), { recursive: true });
     writeFileSync(buildAppBin, "bin\n");
     writeFileSync(outFile, "// generated\n");
-    writeFileSync(fpPath, "fp-content\n");
+    writeFileSync(
+      fpPath,
+      fpFile === "output-build-script-build"
+        ? join(
+            prep.cwd,
+            "target/release/build/app-bin-0123456789abcdef/output",
+          ) + "\n"
+        : "fp-content\n",
+    );
     prep.recordArtifacts({
       kind: "cargo",
       reportedFiles: [buildAppBin],
@@ -3445,22 +3463,23 @@ test("pruneUnusedLaunchCopies enforces scratch recapture safety, duplicate Deskt
   git(repo, "worktree", "remove", "--force", badJsonFp.cwd);
 
   // (d) Orphan invoked.timestamp (no valid sibling fingerprint) must be rejected.
+  const cargoTimestamp = "This file has an mtime of when this was started.";
   const orphanTs = runCargoAuxCase((cwd) => {
     const p = join(
       cwd,
       "target/release/.fingerprint/app-bin-deadbeefdeadbeef/invoked.timestamp",
     );
     mkdirSync(join(p, ".."), { recursive: true });
-    writeFileSync(p, "");
+    writeFileSync(p, cargoTimestamp);
     return p;
   }, false);
   git(repo, "worktree", "remove", "--force", orphanTs.cwd);
 
-  // (e) Valid Cargo .d dep-info + valid fingerprint JSON + 0-byte invoked.timestamp records cleanly,
+  // (e) Valid Cargo .d dep-info + valid fingerprint JSON + real Cargo invoked.timestamp records cleanly,
   //     AND removing a recorded artifact file or directory afterward fails closed (bidirectional equality).
   const validCargo = runCargoAuxCase((cwd, binPath) => {
     const depFile = binPath + ".d";
-    writeFileSync(depFile, binBase + ": src/main.rs\n");
+    writeFileSync(depFile, binBase + ": other.txt\n");
     const fpDir = join(
       cwd,
       "target/release/.fingerprint/app-bin-0123456789abcdef",
@@ -3468,9 +3487,16 @@ test("pruneUnusedLaunchCopies enforces scratch recapture safety, duplicate Deskt
     mkdirSync(fpDir, { recursive: true });
     writeFileSync(
       join(fpDir, "bin-app-bin.json"),
-      JSON.stringify({ rustc: 99, local: [] }) + "\n",
+      JSON.stringify({
+        rustc: 99,
+        target: 1,
+        profile: 1,
+        path: 1,
+        deps: [],
+        local: [],
+      }) + "\n",
     );
-    writeFileSync(join(fpDir, "invoked.timestamp"), "");
+    writeFileSync(join(fpDir, "invoked.timestamp"), cargoTimestamp);
     return depFile;
   }, true);
   // Missing recorded artifact file must fail closed.
@@ -3613,4 +3639,383 @@ test("pruneUnusedLaunchCopies enforces scratch recapture safety, duplicate Deskt
   assert.equal(existsSync(copyA), false);
   assert.equal(existsSync(copyB), false);
   assert.ok(removedA.commit);
+});
+
+test("pruneUnusedLaunchCopies supports real Cargo output, protects worktree-private refs, binds gitdir/owner marker inodes, pins retire source parent, and rejects strict registry and active-marker anomalies", (t) => {
+  const { root, repo, base, makeMod, call, createLauncherCopy } =
+    setupFixture(t);
+  const modDir = makeMod("first");
+  const added = call(["add", modDir, "--repo", repo]);
+  const removed = call(["remove", "first", "--repo", repo]);
+  const { common } = rootOf(repo);
+  const ownersDir = join(common, "agent-native", "launch-owners");
+  const activeDir = join(common, "agent-native", "launch-active");
+  const cargoTimestamp = "This file has an mtime of when this was started.";
+  const validFpJson =
+    JSON.stringify({
+      rustc: 123456,
+      target: 1,
+      profile: 2,
+      path: 3,
+      deps: [],
+      local: [],
+    }) + "\n";
+
+  // 1. Representative real Cargo output (48-byte invoked.timestamp, deps/<stem>.d, 16-hex hash,
+  //    encoded dep-info, build-script metadata, and valid .dSYM bundle) prunes cleanly on last-mod removal;
+  //    unrelated content in .d, non-JSON fingerprint files, empty timestamp, or bogus .dSYM Info.plist is rejected.
+  const binRel =
+    process.platform === "win32"
+      ? "target/release/app-bin.exe"
+      : "target/release/app-bin";
+  const binBase = binRel.split("/").at(-1);
+  const depRlibRel = "target/release/deps/libcore_lib-0123456789abcdef.rlib";
+  const depInfoRel = "target/release/deps/libcore_lib-0123456789abcdef.d";
+
+  const runRealCargoFixture = (tamper, expectRecorded) => {
+    const prep = prepareLaunchWorktree(repo, added.commit);
+    const binPath = join(prep.cwd, binRel);
+    const depRlibPath = join(prep.cwd, depRlibRel);
+    const depInfoPath = join(prep.cwd, depInfoRel);
+    const binDepPath = binPath + ".d";
+    const buildDir = join(
+      prep.cwd,
+      "target/release/build/app-bin-0123456789abcdef",
+    );
+    const buildOutDir = join(buildDir, "out");
+    const fpDir = join(
+      prep.cwd,
+      "target/release/.fingerprint/app-bin-0123456789abcdef",
+    );
+    const dsymContents = join(prep.cwd, binRel + ".dSYM", "Contents");
+    const dsymDwarf = join(dsymContents, "Resources", "DWARF", binBase);
+    const dsymPlist = join(dsymContents, "Info.plist");
+
+    for (const d of [
+      join(binPath, ".."),
+      join(depRlibPath, ".."),
+      buildOutDir,
+      fpDir,
+      join(dsymDwarf, ".."),
+    ]) {
+      mkdirSync(d, { recursive: true });
+    }
+    writeFileSync(binPath, "bin\n");
+    writeFileSync(binDepPath, binBase + ": other.txt\n\nother.txt:\n");
+    writeFileSync(depRlibPath, "rlib\n");
+    writeFileSync(
+      depInfoPath,
+      "libcore_lib-0123456789abcdef.rlib: other.txt\n\nother.txt:\n",
+    );
+    writeFileSync(join(buildOutDir, "gen.rs"), "// gen\n");
+    writeFileSync(join(buildDir, "invoked.timestamp"), cargoTimestamp);
+    writeFileSync(
+      join(buildDir, "output"),
+      "cargo:rerun-if-changed=build.rs\n",
+    );
+    writeFileSync(join(buildDir, "root-output"), buildOutDir + "\n");
+    writeFileSync(join(fpDir, "bin-app-bin.json"), validFpJson);
+    writeFileSync(join(fpDir, "bin-app-bin"), "0123456789abcdef");
+    const encodedDep = Buffer.alloc(12);
+    encodedDep.writeUInt32LE(2, 0);
+    writeFileSync(join(fpDir, "dep-bin-app-bin"), encodedDep);
+    writeFileSync(join(fpDir, "invoked.timestamp"), cargoTimestamp);
+    writeFileSync(
+      join(fpDir, "output-build-script-build"),
+      join(buildDir, "output") + "\n",
+    );
+    writeFileSync(dsymDwarf, Buffer.from([0xcf, 0xfa, 0xed, 0xfe, 0, 0, 0, 0]));
+    writeFileSync(
+      dsymPlist,
+      '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>CFBundlePackageType</key><string>dSYM</string></dict></plist>\n',
+    );
+    tamper?.({
+      cwd: prep.cwd,
+      binDepPath,
+      fpDir,
+      buildDir,
+      dsymPlist,
+    });
+    prep.recordArtifacts({
+      kind: "cargo",
+      reportedFiles: [binPath, depRlibPath],
+      buildScriptOutDirs: [buildOutDir],
+      reportedTargets: [
+        {
+          packageName: "app-bin",
+          targetName: "app-bin",
+          kinds: ["bin"],
+          files: [binPath],
+        },
+        {
+          packageName: "core-lib",
+          targetName: "core-lib",
+          kinds: ["lib"],
+          files: [depRlibPath],
+        },
+      ],
+    });
+    prep.release();
+    const rec = JSON.parse(
+      readFileSync(join(ownersDir, added.commit + ".json"), "utf8"),
+    );
+    const hasManifest = existsSync(
+      join(ownersDir, added.commit + "-" + rec.generation + ".artifacts.json"),
+    );
+    assert.equal(hasManifest, expectRecorded);
+    return prep.cwd;
+  };
+
+  // Positive real-Cargo control prunes cleanly.
+  const okRealCargo = runRealCargoFixture(undefined, true);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [added.commit],
+  );
+  assert.equal(existsSync(okRealCargo), false);
+
+  // Negatives: unrelated .d text, non-hash fingerprint member, empty invoked.timestamp, bogus .dSYM plist.
+  const negativeTampers = [
+    ({ binDepPath }) => {
+      writeFileSync(binDepPath, binBase + ": arbitrary user notes\n");
+    },
+    ({ fpDir }) => {
+      writeFileSync(join(fpDir, "bin-app-bin"), "user note here!\n");
+    },
+    ({ fpDir }) => {
+      writeFileSync(join(fpDir, "invoked.timestamp"), "");
+    },
+    ({ dsymPlist }) => {
+      writeFileSync(dsymPlist, "user notes disguised as plist\n");
+    },
+  ];
+  for (const tamper of negativeTampers) {
+    const cwd = runRealCargoFixture(tamper, false);
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [],
+    );
+    git(repo, "worktree", "remove", "--force", cwd);
+  }
+
+  // 2. Linked worktree private ref (refs/worktree/keep-private) protecting added.commit while its
+  //    HEAD is on base must preserve added.commit.
+  const privateRefLaunch = createLauncherCopy(added.commit);
+  const linkedWt = join(root, "linked-private-ref-wt");
+  git(repo, "worktree", "add", "--detach", linkedWt, base);
+  git(linkedWt, "update-ref", "refs/worktree/keep-private", added.commit);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(privateRefLaunch), true);
+  git(repo, "worktree", "remove", "--force", linkedWt);
+
+  // 3. Replacing original <adminDir>/gitdir OR <adminDir>/agent-native-launch-owner with a distinct
+  //    single-link inode containing identical bytes must fail closed.
+  const rec = JSON.parse(
+    readFileSync(join(ownersDir, added.commit + ".json"), "utf8"),
+  );
+  const origGitdirPath = join(rec.gitDir, "gitdir");
+  const origGitdirBytes = readFileSync(origGitdirPath);
+  const savedGitdir = join(root, "saved-orig-gitdir");
+  renameSync(origGitdirPath, savedGitdir);
+  writeFileSync(origGitdirPath, origGitdirBytes);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  rmSync(origGitdirPath);
+  renameSync(savedGitdir, origGitdirPath);
+
+  const ownerMarkerPath = join(rec.gitDir, "agent-native-launch-owner");
+  const ownerMarkerBytes = readFileSync(ownerMarkerPath);
+  const savedOwnerMarker = join(root, "saved-owner-marker");
+  renameSync(ownerMarkerPath, savedOwnerMarker);
+  writeFileSync(ownerMarkerPath, ownerMarkerBytes);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  rmSync(ownerMarkerPath);
+  renameSync(savedOwnerMarker, ownerMarkerPath);
+
+  // 4. Corrupt active markers (non-JSON entry, mismatched filename commit vs payload commit,
+  //    and external hard-linked active marker) must all fail closed.
+  mkdirSync(activeDir, { recursive: true });
+  const nonJsonActive = join(activeDir, "notes.txt");
+  writeFileSync(nonJsonActive, "keep\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  rmSync(nonJsonActive);
+
+  const mismatchedActive = join(
+    activeDir,
+    added.commit + "-999999-00000000-0000-4000-8000-000000000002.json",
+  );
+  writeFileSync(
+    mismatchedActive,
+    JSON.stringify({
+      schemaVersion: 1,
+      commit: base,
+      pid: 999999,
+      host: hostname(),
+      boot: "other-boot",
+    }),
+  );
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  rmSync(mismatchedActive);
+
+  const validActive = join(
+    activeDir,
+    base + "-999999-00000000-0000-4000-8000-000000000003.json",
+  );
+  const activeAlias = join(root, "active-marker-alias.json");
+  writeFileSync(
+    validActive,
+    JSON.stringify({
+      schemaVersion: 1,
+      commit: base,
+      pid: 999999,
+      host: hostname(),
+      boot: "other-boot",
+    }),
+  );
+  linkSync(validActive, activeAlias);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  rmSync(activeAlias);
+  rmSync(validActive);
+
+  // 5. retireOwnedJsonFile must NOT follow a moved/symlink-substituted ownersRoot during afterStage.
+  if (process.platform !== "win32") {
+    const retireOwners = join(root, "retire-owners-src");
+    const movedOwners = join(root, "retire-owners-moved");
+    const retireQRoot = join(root, "retire-q-root");
+    const retireSlotName = "slot-1";
+    const retireSlot = join(retireQRoot, retireSlotName);
+    mkdirSync(retireOwners, { mode: 0o700 });
+    mkdirSync(retireQRoot, { mode: 0o700 });
+    mkdirSync(retireSlot, { mode: 0o700 });
+    writeFileSync(
+      join(retireOwners, "target.json"),
+      JSON.stringify({ ok: true }) + "\n",
+    );
+    const slotStat = lstatSync(retireSlot, { bigint: true });
+    const retired = retireOwnedJsonFile(
+      retireOwners,
+      "target.json",
+      retireQRoot,
+      retireSlotName,
+      retireSlot,
+      { dev: String(slotStat.dev), ino: String(slotStat.ino) },
+      "test",
+      (p) => p.ok === true,
+      {
+        afterStage() {
+          renameSync(retireOwners, movedOwners);
+          symlinkSync(movedOwners, retireOwners);
+        },
+      },
+    );
+    assert.equal(retired, false);
+    assert.equal(existsSync(join(movedOwners, "target.json")), true);
+  }
+
+  // 6. Strict registry ancestor & Desktop anomaly checks:
+  //    dangling ~/.agent-native symlink, invalid projects/<name>, and unexpected file in t3-source.
+  const fakeUserHome = join(root, "fake-home-r16");
+  const fakeDesktopHome = join(root, "fake-desktop-r16");
+  const fakeLauncherRoot = join(
+    fakeDesktopHome,
+    "userdata",
+    "launcher-packages",
+  );
+  mkdirSync(fakeUserHome, { recursive: true });
+  mkdirSync(fakeLauncherRoot, { recursive: true });
+  const runPruneEnv = (overrides = {}) =>
+    spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { pruneUnusedLaunchCopies } from ${JSON.stringify(new URL("../src/apps.ts", import.meta.url).href)};
+         const res = pruneUnusedLaunchCopies(${JSON.stringify(repo)}, {
+           keepCommit: ${JSON.stringify(removed.commit)},
+           runningProcesses: () => ({ commands: [], cwds: [] }),
+         });
+         console.log(JSON.stringify(res));`,
+      ],
+      {
+        env: {
+          ...process.env,
+          HOME: fakeUserHome,
+          USERPROFILE: fakeUserHome,
+          T3CODE_HOME: fakeDesktopHome,
+          ...overrides,
+        },
+        encoding: "utf8",
+      },
+    );
+
+  if (process.platform !== "win32") {
+    const danglingDotAn = join(fakeUserHome, ".agent-native");
+    symlinkSync(join(root, "nonexistent-dot-an"), danglingDotAn);
+    const res = runPruneEnv();
+    assert.equal(res.status, 0, res.stderr);
+    assert.deepEqual(JSON.parse(res.stdout).pruned, []);
+    rmSync(danglingDotAn);
+  }
+
+  mkdirSync(join(fakeLauncherRoot, "projects", "not-a-valid-project"), {
+    recursive: true,
+  });
+  const badProjectRes = runPruneEnv();
+  assert.equal(badProjectRes.status, 0, badProjectRes.stderr);
+  assert.deepEqual(JSON.parse(badProjectRes.stdout).pruned, []);
+  rmSync(join(fakeLauncherRoot, "projects"), { recursive: true, force: true });
+
+  mkdirSync(join(fakeLauncherRoot, "t3-source"), { recursive: true });
+  writeFileSync(join(fakeLauncherRoot, "t3-source", "unexpected.txt"), "x\n");
+  const badT3Res = runPruneEnv();
+  assert.equal(badT3Res.status, 0, badT3Res.stderr);
+  assert.deepEqual(JSON.parse(badT3Res.stdout).pruned, []);
+  rmSync(join(fakeLauncherRoot, "t3-source"), { recursive: true, force: true });
+
+  // Once clean, prunes cleanly!
+  const finalRes = runPruneEnv();
+  assert.equal(finalRes.status, 0, finalRes.stderr);
+  assert.deepEqual(JSON.parse(finalRes.stdout).pruned, [added.commit]);
+  assert.equal(existsSync(privateRefLaunch), false);
 });

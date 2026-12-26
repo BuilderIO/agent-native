@@ -256,7 +256,12 @@ export function desktopApps(
     register(id, root, { base: revision, version });
   });
   scan("projects", (id, dir) => {
-    if (!/^app-[a-f0-9]{24}$/.test(id)) return;
+    if (!/^app-[a-f0-9]{24}$/.test(id)) {
+      if (strict) {
+        warnings.push(dir + ": Unexpected Desktop project directory name");
+      }
+      return;
+    }
     const state = json(join(dir, "editions.json"));
     check(Number.isSafeInteger(state.updatedAt), "Invalid Desktop project");
     if (!state.saved) return;
@@ -323,6 +328,15 @@ export function desktopApps(
           !t3Stat.isSymbolicLink() && t3Stat.isDirectory(),
           "Unexpected non-directory Desktop t3-source entry",
         );
+        if (strict && !statIfPresent(join(t3Dir, "editions.json"))) {
+          const unexpected = readdirSync(t3Dir);
+          if (unexpected.length > 0) {
+            warnings.push(
+              t3Dir +
+                ": Unexpected entries in Desktop t3-source without editions.json",
+            );
+          }
+        }
         edition("t3", t3Dir);
       }
     } catch (error) {
