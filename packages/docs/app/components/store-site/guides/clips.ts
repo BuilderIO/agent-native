@@ -454,3 +454,39 @@ export const notecraftDrag: StudyClip = {
   alt: "A Heceta Head note in NoteCraft, with a lighthouse photo below one line of text. The photo is dragged down and to the right, then back to where it started.",
   caption: "The note is made up.",
 };
+
+export const designcraftMagazine: StudyClip = {
+  src: "/store-preview/apps/designcraft-clip.mp4?v=9ee16ce366",
+  poster: "/store-preview/apps/designcraft-clip.webp?v=f7205bd8d8",
+  width: 1280,
+  height: 800,
+  alt: "The cover of a sample magazine in DesignCraft. Opening the Pages panel switches to a two-page article spread, then returns to the cover.",
+  caption: "The magazine is DesignCraft’s own sample.",
+};
+
+export const opendawPlay: StudyClip = {
+  src: "/store-preview/apps/opendaw-clip.mp4?v=6a4acf5a53",
+  poster: "/store-preview/apps/opendaw-clip.webp?v=9e5319b8c5",
+  width: 1280,
+  height: 800,
+  alt: "A made-up eight-note hi-hat pattern in openDAW Studio. Pressing play moves the playhead across the timeline and piano roll while the level meter rises, then playback stops and rewinds to bar one.",
+  caption: "The pattern is made up.",
+};
+
+export const plannotatorComment: StudyClip = {
+  src: "/store-preview/apps/plannotator-clip.mp4?v=d57a0d8f99",
+  poster: "/store-preview/apps/plannotator-clip.webp?v=8fa1c91da9",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Harbor ferry rollout plan in Plannotator. Selecting a phrase adds a comment card in the Annotations panel on the right, then the annotation is deleted.",
+  caption: "The plan is made up.",
+};
+
+export const opencutTimeline: StudyClip = {
+  src: "/store-preview/apps/opencut-clip.mp4?v=1fa6761e07",
+  poster: "/store-preview/apps/opencut-clip.webp?v=6c02f26474",
+  width: 1280,
+  height: 800,
+  alt: "OpenCut Classic with three color-card clips in Assets. Dragging an amber clip and a text overlay onto the timeline plays them together, then deleting the clips restores the empty timeline.",
+  caption: "The color cards are made up.",
+};

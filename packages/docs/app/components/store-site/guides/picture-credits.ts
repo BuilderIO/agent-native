@@ -753,12 +753,6 @@ credits.set("/store-preview/guides/lightroom/lightcraft-grid-clip.mp4", {
     },
   ],
 });
-credits.set("/store-preview/apps/designcraft-clip.mp4", {
-  prefix: "Photo: Point Montara Lighthouse, Montara, California. ",
-  maker: "Carol M. Highsmith Archive, Library of Congress",
-  href: "https://www.loc.gov/item/2011630359/",
-  suffix: ", Prints and Photographs Division. Cropped.",
-});
 credits.set("/store-preview/apps/vectorcraft-clip.mp4", {
   prefix: "Artwork by the ",
   maker: "VectorCraft contributors",
@@ -2471,6 +2465,270 @@ for (const file of [
     href: "https://github.com/benweet/stackedit",
     suffix:
       " (Apache-2.0, web build) with the Paste table mod, using a made-up note. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/designcraft-clip.mp4",
+  "/store-preview/apps/designcraft-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "DesignCraft",
+    href: "https://github.com/storytold/designcraft",
+    suffix:
+      " (open source web build), showing its built-in Quarterly Spring Issue sample. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/pdfcraft-interleave-scans.mp4",
+  "/store-preview/mods/pdfcraft-interleave-scans-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "PdfCraft",
+    href: "https://github.com/storytold/pdfcraft",
+    suffix:
+      " (open source web build) with the Interleave scans mod, using made-up PDFs. We trimmed static pauses and sped it up.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/opendesign-check-tap-targets.mp4",
+  "/store-preview/mods/opendesign-check-tap-targets-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenDesign 0.27.4",
+    href: "https://github.com/nexu-io/open-design",
+    suffix:
+      " (Apache-2.0) with the Check tap targets mod, using a made-up Harbor Ferries page. We trimmed static pauses, doubled the speed and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openslide-print-handouts.mp4",
+  "/store-preview/mods/openslide-print-handouts-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenSlide 2.6.0",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT) with the Print handouts mod, using the built-in Product Launch Brief deck. The print preview is shown directly, without the browser’s print window. We trimmed static pauses, tripled the speed and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/excalidraw-slides.mp4",
+  "/store-preview/mods/excalidraw-slides-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Excalidraw",
+    href: "https://github.com/excalidraw/excalidraw",
+    suffix:
+      " (MIT) with the Present frames mod, using a made-up Harbor board with three frames. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/code-server-route-comments.mp4",
+  "/store-preview/mods/code-server-route-comments-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "code-server 4.151.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) with the Route comments mod, using a made-up TypeScript file. The suggested edit is a sample sent by a stand-in on the same computer, not a live AI answer, so the clip says nothing about how fast an AI answers. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/jsoncrack-create-patch.mp4",
+  "/store-preview/mods/jsoncrack-create-patch-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "JSON Crack",
+    href: "https://github.com/AykutSarac/jsoncrack.com",
+    suffix:
+      " (Apache-2.0) with the Create patch mod, using made-up Harbor sailings. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/jsoncrack-find-outliers.mp4",
+  "/store-preview/mods/jsoncrack-find-outliers-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "JSON Crack",
+    href: "https://github.com/AykutSarac/jsoncrack.com",
+    suffix:
+      " (Apache-2.0) with the Find outliers mod, using made-up Harbor sailings. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/gridcraft-compare-sheets.mp4",
+  "/store-preview/mods/gridcraft-compare-sheets-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "GridCraft 0.20.0",
+    href: "https://github.com/storytold/gridcraft",
+    suffix:
+      " (MIT or Apache-2.0) with the Compare sheets mod, using a made-up workbook with two sheets. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/materialcraft-find-dead-ends.mp4",
+  "/store-preview/mods/materialcraft-find-dead-ends-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "MaterialCraft 0.5.0",
+    href: "https://github.com/storytold/materialcraft",
+    suffix:
+      " (MIT or Apache-2.0) with the Find dead ends mod, using the built-in Atomic sample. The Trace impact mod is also listed in the Tools menu. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/opendaw-clip.mp4",
+  "/store-preview/apps/opendaw-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "openDAW Studio",
+    href: "https://github.com/andremichelle/openDAW",
+    suffix:
+      " (AGPL-3.0-or-later, web build), playing a made-up hi-hat pattern of eight notes. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/opendaw-select-alternates.mp4",
+  "/store-preview/mods/opendaw-select-alternates-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "openDAW Studio",
+    href: "https://github.com/andremichelle/openDAW",
+    suffix:
+      " (AGPL-3.0-or-later, web build) with the Select alternates mod, using a made-up hi-hat pattern of eight notes. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/plannotator-clip.mp4",
+  "/store-preview/apps/plannotator-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Plannotator 0.29.29",
+    href: "https://github.com/backnotprop/plannotator",
+    suffix:
+      " (MIT or Apache-2.0), with a made-up ferry rollout plan. Nothing was sent. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/drawdb-copy-join.mp4",
+  "/store-preview/mods/drawdb-copy-join-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "drawDB",
+    href: "https://github.com/drawdb-io/drawdb",
+    suffix:
+      " (AGPL-3.0) with the Copy join mod, using a made-up ferry bookings database with five tables. The Find unindexed keys mod’s button is also visible. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/pdfcraft-compare-ocr.mp4",
+  "/store-preview/mods/pdfcraft-compare-ocr-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "PdfCraft",
+    href: "https://github.com/storytold/pdfcraft",
+    suffix:
+      " (open source web build) with the Compare scanned text mod, using a made-up two-page scan and text recognition that runs on the computer. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/figcraft-compare-gaps.mp4",
+  "/store-preview/mods/figcraft-compare-gaps-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " (MIT or Apache-2.0, web build) with the Compare gaps mod, using a made-up row of four squares. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/figcraft-export-presets.mp4",
+  "/store-preview/mods/figcraft-export-presets-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " (MIT or Apache-2.0, web build) with the Export presets mod, using a made-up rectangle. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/figcraft-merge-shades.mp4",
+  "/store-preview/mods/figcraft-merge-shades-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " (MIT or Apache-2.0, web build) with the Merge shades mod, using three made-up blue rectangles. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/figcraft-swatch-pinning.mp4",
+  "/store-preview/mods/figcraft-swatch-pinning-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " (MIT or Apache-2.0, web build) with the Pinned Swatches mod, using a made-up rectangle. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/gridcraft-unpivot-columns.mp4",
+  "/store-preview/mods/gridcraft-unpivot-columns-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "GridCraft 0.20.0",
+    href: "https://github.com/storytold/gridcraft",
+    suffix:
+      " (MIT or Apache-2.0) with the Unpivot columns mod, using a made-up table. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/drawdb-find-unindexed-keys.mp4",
+  "/store-preview/mods/drawdb-find-unindexed-keys-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "drawDB",
+    href: "https://github.com/drawdb-io/drawdb",
+    suffix:
+      " (AGPL-3.0) with the Find unindexed keys mod, using a made-up ferry bookings database with five tables. The Copy join mod’s button is also visible. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/opencut-clip.mp4",
+  "/store-preview/apps/opencut-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenCut Classic",
+    href: "https://github.com/OpenCut-app/OpenCut",
+    suffix:
+      " (MIT, the version before its rewrite), using made-up color cards. We trimmed static pauses and added the pointer.",
   });
 }
 

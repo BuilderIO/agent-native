@@ -856,6 +856,184 @@ const siteClips: Record<string, ModClip> = {
       alt: "A made-up Harbor fares note in StackEdit, with the text next to its preview. Pasted spreadsheet cells become a table, then undo removes it.",
     },
   },
+  "pdfcraft-interleave-scans": {
+    src: "/store-preview/mods/pdfcraft-interleave-scans.mp4?v=579cd536cd",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pdfcraft-interleave-scans-result.webp?v=3041ef5b38",
+      alt: "A made-up Harbor PDF in PdfCraft. Interleave scans previews how three front pages and three reversed back pages will alternate into a six-page file, creates the combined file, and closes it without saving.",
+    },
+  },
+  "opendesign-check-tap-targets": {
+    src: "/store-preview/mods/opendesign-check-tap-targets.mp4?v=9df47d973f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/opendesign-check-tap-targets-result.webp?v=218f9c643c",
+      alt: "A made-up Harbor Ferries page in OpenDesign. Check tap targets lists five controls smaller than 44 by 44 pixels and draws a guide box around Print timetable, then closes.",
+    },
+  },
+  "openslide-print-handouts": {
+    src: "/store-preview/mods/openslide-print-handouts.mp4?v=bf3764741d",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openslide-print-handouts-result.webp?v=333041ad65",
+      alt: "A sample slide deck in OpenSlide. Print handouts formats the slides into handout pages with thumbnails and ruled note lines, then returns to the editor.",
+    },
+  },
+  "excalidraw-slides": {
+    src: "/store-preview/mods/excalidraw-slides.mp4?v=7d046effa4",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/excalidraw-slides-result.webp?v=8ce5c7fe5c",
+      alt: "Three made-up Harbor frames on an Excalidraw board. Presentation mode steps full-screen from Harbor Plan to Ferry Routes to Saturday Schedule, then returns to the full board.",
+    },
+  },
+  "code-server-route-comments": {
+    src: "/store-preview/mods/code-server-route-comments.mp4?v=6fed0ef9f8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/code-server-route-comments-result.webp?v=6b73dd4b97",
+      alt: "A made-up TypeScript file in code-server with a comment addressed to Claude. Choosing Review with Claude opens a side-by-side diff proposing padded hours and minutes, then closes without applying it.",
+    },
+  },
+  "jsoncrack-create-patch": {
+    src: "/store-preview/mods/jsoncrack-create-patch.mp4?v=ff494cd0ce",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/jsoncrack-create-patch-result.webp?v=e6aa4b59bf",
+      alt: "Made-up Harbor sailings JSON next to its node graph in JSON Crack. Create patch compares a pasted target JSON and generates a two-step JSON Patch to copy, then closes.",
+    },
+  },
+  "jsoncrack-find-outliers": {
+    src: "/store-preview/mods/jsoncrack-find-outliers.mp4?v=7ff7a3c1f5",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/jsoncrack-find-outliers-result.webp?v=b1689c04f9",
+      alt: "Six made-up Harbor sailings next to their node graph in JSON Crack. Find outliers highlights a sailing that is missing the minutes field in a bar at the top right, then clears.",
+    },
+  },
+  "gridcraft-compare-sheets": {
+    src: "/store-preview/mods/gridcraft-compare-sheets.mp4?v=ffac59e156",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/gridcraft-compare-sheets-result.webp?v=a0799ea874",
+      alt: "A made-up two-sheet table in GridCraft. Compare sheets highlights the two cells that differ from Sheet2 and shows a summary bar at the top, then clears the highlights.",
+    },
+  },
+  "materialcraft-find-dead-ends": {
+    src: "/store-preview/mods/materialcraft-find-dead-ends.mp4?v=be74a5805e",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/materialcraft-find-dead-ends-result.webp?v=707ae91079",
+      alt: "A sample node graph and shaded cube preview in MaterialCraft. Find dead ends opens a panel in the top right confirming every branch reaches an output, then closes.",
+    },
+  },
+  "opendaw-select-alternates": {
+    src: "/store-preview/mods/opendaw-select-alternates.mp4?v=d7e767cfc4",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/opendaw-select-alternates-result.webp?v=6559ae851d",
+      alt: "A made-up eight-note hi-hat pattern in openDAW Studio. Select alternates highlights every second note, flips the selection to the other notes, then clears it.",
+    },
+  },
+  "drawdb-copy-join": {
+    src: "/store-preview/mods/drawdb-copy-join.mp4?v=47e04fbdd5",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/drawdb-copy-join-result.webp?v=c9c54714c1",
+      alt: "A made-up five-table Harbor ferry schema in drawDB. Copy join picks bookings and harbors, shows the three-table SQL join to copy, and closes back to the diagram.",
+    },
+  },
+  "pdfcraft-compare-ocr": {
+    src: "/store-preview/mods/pdfcraft-compare-ocr.mp4?v=b3a3ce109f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pdfcraft-compare-ocr-result.webp?v=8424183b2c",
+      alt: "OCR Verify open on a two-page scan with Compare embedded text turned on. Running OCR lists two word differences, applies one replacement, and undoes it back to the start.",
+    },
+  },
+  "figcraft-compare-gaps": {
+    src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=5a3c17b8d2",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-compare-gaps-result.webp?v=e57f1b5c16",
+      alt: "Four squares in a row on a FigCraft canvas. Selecting them and opening Compare gaps labels the two 24 pixel gaps and highlights the wider 40 pixel gap in red, then clears the selection.",
+    },
+  },
+  "figcraft-export-presets": {
+    src: "/store-preview/mods/figcraft-export-presets.mp4?v=d4e479d17f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-export-presets-result.webp?v=bfb0267cc4",
+      alt: "A selected rectangle in FigCraft. Opening Export presets checks PNG 1x and SVG in the preset menu, updates the Export summary, then removes the export row.",
+    },
+  },
+  "figcraft-merge-shades": {
+    src: "/store-preview/mods/figcraft-merge-shades.mp4?v=119a3b5d21",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-merge-shades-result.webp?v=569b6c4d4d",
+      alt: "Three blue rectangles selected in FigCraft. Edit, Merge shades groups two similar blues in a dialog, merges them to one shade, and undoes the change back to the original colors.",
+    },
+  },
+  "figcraft-swatch-pinning": {
+    src: "/store-preview/mods/figcraft-swatch-pinning.mp4?v=2a8e75fcb8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-swatch-pinning-result.webp?v=1fa09a0af6",
+      alt: "The fill color picker open for a rectangle in FigCraft. Right-clicking the swatch pins it with a blue outline, then right-clicking again unpins it back to the start.",
+    },
+  },
+  "gridcraft-unpivot-columns": {
+    src: "/store-preview/mods/gridcraft-unpivot-columns.mp4?v=a2004dc7b8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/gridcraft-unpivot-columns-result.webp?v=206fb6f27c",
+      alt: "A two-row monthly table on Sheet1 in GridCraft. Data, Unpivot Columns creates a six-row unpivoted table on a new sheet, then Undo removes the new sheet back to the start.",
+    },
+  },
+  "drawdb-find-unindexed-keys": {
+    src: "/store-preview/mods/drawdb-find-unindexed-keys.mp4?v=5d269652fd",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/drawdb-find-unindexed-keys-result.webp?v=9415b3ba12",
+      alt: "A five-table ferry schema in drawDB. Find unindexed keys opens a report listing the two foreign keys missing indexes, then closes back to the diagram.",
+    },
+  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {

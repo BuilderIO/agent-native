@@ -166,8 +166,8 @@ it("shows a credit only with its own picture on every review", () => {
   expect(credits).toBeGreaterThan(0);
 });
 
-// oracle-change: DesignCraft's window picture is now the text-wrap clip; its credit is the Preyer painting, not the Highsmith coastal photo.
-it("doesn’t show DesignCraft’s photo credit while Scribus is selected", async () => {
+// oracle-change: DesignCraft's window is now its own clip of the sample magazine, with the recording credit.
+it("doesn’t show DesignCraft’s credit while Scribus is selected", async () => {
   const props = await guideWindows("indesign");
   assert(props);
   const { container } = render(inSite(<EditorWindows {...props} />));
@@ -179,8 +179,7 @@ it("doesn’t show DesignCraft’s photo credit while Scribus is selected", asyn
     fireEvent.click(within(container).getByRole("button", { name }));
   select("DesignCraft");
   const credit = text();
-  expect(credit).toContain("Painting: Emilie Preyer, Still Life with Fruit");
-  expect(credit).not.toContain("DesignCraft");
+  expect(credit).toContain("Quarterly Spring Issue sample");
   select("Scribus");
   expect(text()).toBe("");
   select("DesignCraft");
