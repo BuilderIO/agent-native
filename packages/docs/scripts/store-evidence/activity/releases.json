@@ -222,10 +222,9 @@
     "released": 1
   },
   "Dropbox": {
-    "source": "https://www.dropbox.com/release-notes",
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/d/dropbox.rb",
     "counted": 12,
-    "released": 7,
-    "unknown": 3
+    "released": 12
   },
   "EffectCraft": {
     "source": "https://github.com/storytold/effectcraft/releases",
