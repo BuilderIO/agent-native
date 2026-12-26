@@ -77,20 +77,24 @@
     "label": "Published SQL files opened in the query editor",
     "total": 10,
     "passed": {
-      "DbGate": 10
+      "DbGate": 10,
+      "DBeaver": 10
     },
     "notes": {
-      "DbGate": "10 of 10 published SQL files opened in DbGate 7.4.0 on Linux, opening only (December 26, 2026): dropping each file on the app opened it in a query tab with its full text, its first lines visible and, on the longest file, all 445 lines in the editor. Nothing was run and no database was connected. We chose the 10 files from public projects before we tested."
+      "DbGate": "10 of 10 published SQL files opened in DbGate 7.4.0 on Linux, opening only (December 26, 2026): dropping each file on the app opened it in a query tab with its full text, its first lines visible and, on the longest file, all 445 lines in the editor. Nothing was run and no database was connected. We chose the 10 files from public projects before we tested.",
+      "DBeaver": "10 of 10 published SQL files opened in DBeaver Community 26.3.1 on Linux, opening only (December 26, 2026): each file opened in the SQL editor with no database connected and nothing run; the app logged an open for every file and the editor showed its contents. We chose the 10 files from public projects before we tested."
     }
   },
   "tableplus": {
     "label": "Published SQL files opened in the query editor",
     "total": 10,
     "passed": {
-      "DbGate": 10
+      "DbGate": 10,
+      "DBeaver": 10
     },
     "notes": {
-      "DbGate": "10 of 10 published SQL files opened in DbGate 7.4.0 on Linux, opening only (December 26, 2026): dropping each file on the app opened it in a query tab with its full text, its first lines visible and, on the longest file, all 445 lines in the editor. Nothing was run and no database was connected. We chose the 10 files from public projects before we tested."
+      "DbGate": "10 of 10 published SQL files opened in DbGate 7.4.0 on Linux, opening only (December 26, 2026): dropping each file on the app opened it in a query tab with its full text, its first lines visible and, on the longest file, all 445 lines in the editor. Nothing was run and no database was connected. We chose the 10 files from public projects before we tested.",
+      "DBeaver": "10 of 10 published SQL files opened in DBeaver Community 26.3.1 on Linux, opening only (December 26, 2026): each file opened in the SQL editor with no database connected and nothing run; the app logged an open for every file and the editor showed its contents. We chose the 10 files from public projects before we tested."
     }
   },
   "audition": {
