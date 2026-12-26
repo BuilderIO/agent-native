@@ -4386,7 +4386,6 @@ const koKR = {
     levelExtensions: "확장 프로그램",
     levelSettings: "설정",
     fileCount: "파일 {{total}}개 중 {{passed}}개",
-    reportCount: "의견 {{count}}개",
     notYetGraded: "아직 등급 없음",
     noLongerAvailable: "더 이상 사용할 수 없음",
     doesNotApply: "해당 없음",

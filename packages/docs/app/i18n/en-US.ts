@@ -4408,7 +4408,6 @@ const enUS = {
     levelExtensions: "Extensions",
     levelSettings: "Settings",
     fileCount: "{{passed}} of {{total}} files",
-    reportCount: "Reports: {{count}}",
     notYetGraded: "Not yet graded",
     noLongerAvailable: "No longer available",
     doesNotApply: "Doesn’t apply",

@@ -241,11 +241,14 @@ it("keeps sources and feature cells aligned with the products in each English gu
     for (const row of grid.rows) {
       assert.lengthOf(row.values, grid.apps.length);
       assert.lengthOf(row.sources, grid.apps.length);
-      // oracle-change: Mail and Calendar have no public source, so they cite nothing or our own site.
+      // oracle-change: Mail and Calendar now cite their public templates too.
       assert.isTrue(row.sources.some(Boolean) || Boolean(row.note));
       for (const [i, url] of row.sources.entries()) {
         if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
-          assert.match(url, /^$|^https:\/\/([a-z]+\.)?agent-native\.com(\/|$)/);
+          assert.match(
+            url,
+            /^$|^https:\/\/([a-z]+\.)?agent-native\.com(\/|$)|^https:\/\/github\.com\/BuilderIO\/agent-native\/blob\/main\/templates\/(mail|calendar)\//,
+          );
         // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
         // oracle-change: CapCut cites our own checks: the page's scoring section, or a picture we took.
         // oracle-change: The Premiere Pro and Final Cut Pro guides cite the scoring section for our own FilmCraft checks.

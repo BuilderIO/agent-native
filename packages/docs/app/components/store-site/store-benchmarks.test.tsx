@@ -236,10 +236,10 @@ it("says what a Development grade measures under the ranking", () => {
   expect(line("RustyFiles")).toContain("New");
   expect(line("MaterialCraft")).toContain("New");
   expect(line("Helio")).toContain("No dated releases");
-  // oracle-change: Vikunja now has 74 reports and a grade. openDAW also qualifies with 32.
+  // oracle-change: Vikunja now has 74 reports and a grade. openDAW also qualifies with 33.
   expect(line("OpenCode")).toContain("C57.8");
   expect(line("Vikunja")).toContain("C73");
-  expect(line("openDAW")).toContain("D40.6");
+  expect(line("openDAW")).toContain("D40.9");
 });
 
 it("explains a borderline speed grade and an ungraded report count when you select them", () => {
@@ -314,8 +314,8 @@ it("says a file count without a letter is not part of the Overall", () => {
 // oracle-change: These 19 apps had no place before December 24, 2026. Steve approved showing every app with a grade that counts.
 it("ranks the apps whose scores were on hold", () => {
   const { ranked, ungraded } = rankApps(benchmarkRows().map(guideScore));
-  // oracle-change: Development alone doesn’t make an Overall. Brave and Umami joined VS Code (OSS) when their Features grades were withdrawn.
-  expect(ungraded).toEqual(["Brave", "Umami", "VS Code (OSS)"]);
+  // oracle-change: Development alone doesn’t make an Overall. Brave and Umami have Features grades again.
+  expect(ungraded).toEqual([]);
   expect(ranked.map(({ app }) => app)).toEqual(
     expect.arrayContaining([
       "AFFiNE",
@@ -498,8 +498,8 @@ it("filters the ranking and the chart, and links to the methodology", () => {
     view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
   ).toBe("/oss-benchmarks/methodology/");
   const all = ranking(view).map(({ app }) => app);
-  // oracle-change: Development alone doesn’t make an Overall, so VS Code (OSS) has no place.
-  expect(all).not.toContain("VS Code (OSS)");
+  // oracle-change: VS Code (OSS) now qualifies on verified features.
+  expect(all).toContain("VS Code (OSS)");
   const seen: string[] = [];
   for (const [tab, includes, excludes] of [
     // oracle-change: Zed still has a Features grade and appears under Coding tools.

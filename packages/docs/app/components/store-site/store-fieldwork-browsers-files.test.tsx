@@ -84,8 +84,8 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(view.getByText("24 file changes").closest("details")).toBeNull();
   expect(view.getByText(/No comparable timing for Dropbox/)).toBeDefined();
   expect(view.getAllByRole("definition")).toHaveLength(4);
-  // oracle-change: Nextcloud is now a second app on this page, and it has no timing either.
-  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null, null]);
+  // oracle-change: Google Drive is the fourth column and has no comparable timing.
+  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null, null, null]);
 });
 
 it("grades RustyFiles and muCommander and leaves Finder ungraded on both pages", () => {

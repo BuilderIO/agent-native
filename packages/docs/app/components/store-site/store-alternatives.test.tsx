@@ -158,7 +158,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   // The note under the pictures says they come from the Mac app.
   expect(html.split('id="interface"')[0]).not.toContain("<video");
   expect(html).toContain("lake-compositor.webp");
-  expect(html).toContain("photoshop-color-off.webp");
+  // oracle-change: The four-editor guide pairs the lake in Compositor with the Photoshop window.
+  expect(html).toContain("lake-photoshop-window.webp");
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
   expect(html).toContain('href="/apps/reviews/photocraft/"');
   expect(html).toContain('href="/apps/reviews/compositor/"');

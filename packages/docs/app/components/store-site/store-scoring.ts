@@ -1,5 +1,5 @@
 import type { guideScores } from "../../lib/store-report.server";
-import type { FeedbackGap } from "./store-community-data";
+import type { benchmarkFeedback, FeedbackGap } from "./store-community-data";
 import {
   development,
   releaseGradeNotes,
@@ -424,10 +424,11 @@ export const developmentReasons = (
     }),
   );
 
-/** An app outside the feature table has no result, but can have a release history. */
+/** An app outside the feature table can still have releases and user feedback. */
 export function appValues(
   result: ReturnType<typeof fitScore> | undefined,
   releases?: number | null,
+  reports?: ReturnType<typeof benchmarkFeedback>,
 ): ProductGrades {
   const [features, files, speed, project = releases, feedback] =
     result?.values ?? [];
@@ -454,9 +455,9 @@ export function appValues(
           note: result?.performanceNote,
         },
         {
-          value: feedback,
-          gap: result?.feedbackGap,
-          count: result?.feedbackCount,
+          value: reports ? reports.score : feedback,
+          gap: result?.feedbackGap ?? reports?.gap,
+          count: result?.feedbackCount ?? reports?.total,
           sourceNote: result?.feedbackSource,
         },
         { value: project },

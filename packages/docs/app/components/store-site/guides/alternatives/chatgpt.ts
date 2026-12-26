@@ -348,7 +348,6 @@ export const chatgptAlternatives: AlternativesGuide = {
       icon: "chat.svg",
       href: "https://gemini.google.com/",
       action: "Visit Gemini",
-      ungraded: true,
     },
   ],
 };

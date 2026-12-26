@@ -4427,7 +4427,6 @@ const jaJP = {
     levelExtensions: "拡張機能",
     levelSettings: "設定",
     fileCount: "{{total}} ファイル中 {{passed}} 件",
-    reportCount: "報告 {{count}} 件",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",

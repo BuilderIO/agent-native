@@ -3,6 +3,7 @@ import { IconArrowDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 import type { OutsideApp } from "./guides/types";
+import { benchmarkFeedback, feedbackFor } from "./store-community-data";
 import {
   customizationGrades,
   options,
@@ -142,6 +143,10 @@ export function appGrades(
   feedbackId: string,
   href?: string,
 ): GradedProduct {
+  const reports =
+    !row && !app.ungraded
+      ? feedbackFor(fieldwork, app.name, listed)
+      : undefined;
   return {
     id: app.id,
     name: app.name,
@@ -151,7 +156,11 @@ export function appGrades(
     ...linked(
       app.ungraded
         ? ungradedValues(app.name)
-        : appValues(row && guideScore(row), development(app.name)?.score),
+        : appValues(
+            row && guideScore(row),
+            development(app.name)?.score,
+            reports && benchmarkFeedback(reports.sources),
+          ),
       [
         "matrix",
         row ? filesAnchor(row) : "scoring",
@@ -471,7 +480,12 @@ function Row({
           const sample = english
             ? gradeSample(item)
             : item.count
-              ? t("grades.reportCount", { count: item.count })
+              ? t(
+                  item.count === 1
+                    ? "feedback.reportsCountOne"
+                    : "feedback.reportsCount",
+                  { total: item.count },
+                )
               : gradeSample(item) && item.fileResult
                 ? t("grades.fileCount", {
                     passed: item.fileResult.passed,

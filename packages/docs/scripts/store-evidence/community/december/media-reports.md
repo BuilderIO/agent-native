@@ -30,3 +30,16 @@ The [US App Store](https://apps.apple.com/us/app/helio-sequencer/id6502380900?se
 - Positive · [48902741](https://news.ycombinator.com/item?id=48902741), [45095534](https://news.ycombinator.com/item?id=45095534), [43912582](https://news.ycombinator.com/item?id=43912582), [41364147](https://news.ycombinator.com/item?id=41364147), [39489097](https://news.ycombinator.com/item?id=39489097), [39489087](https://news.ycombinator.com/item?id=39489087), [39488784](https://news.ycombinator.com/item?id=39488784), [39486896](https://news.ycombinator.com/item?id=39486896), [36703292](https://news.ycombinator.com/item?id=36703292)
 - Mixed · [39488938](https://news.ycombinator.com/item?id=39488938), [39487066](https://news.ycombinator.com/item?id=39487066), [39486858](https://news.ycombinator.com/item?id=39486858), [37733178](https://news.ycombinator.com/item?id=37733178)
 - Negative · [36702835](https://news.ycombinator.com/item?id=36702835)
+
+## Cap
+
+- Positive · [50219193](https://news.ycombinator.com/item?id=50219193)
+- Negative · [47647872](https://news.ycombinator.com/item?id=47647872)
+- [Product Hunt reviews](https://www.producthunt.com/products/cap-3/reviews) · Kiran Jd positive, Jack Stephen, Gareth Johns and Alex Tyshchenko mixed, Sherif and Sam P negative. We left out a developer of another recording product and a listing without a verdict.
+- Product Hunt also had [a positive account of recording app demos](https://www.producthunt.com/products/weftcut) and [a negative trial in the newsletter](https://www.producthunt.com/newsletters/archive/35766-that-s-a-wrap-folks).
+- Reddit · [Negative experience trying Cap for screen and camera recording](https://www.reddit.com/r/opensource/comments/1oqza7t/)
+
+## Searches without additional reports
+
+- **Agent-Native Clips** · The Chrome Web Store showed ratings. Searches of Hacker News, Reddit, Product Hunt and the wider web turned up Builder’s own posts, copies, automated extension checks and competing products. We found no independent written verdict we could verify.
+- **MaterialCraft** · English and Chinese searches for the Storytold material editor on Hacker News, Reddit, AlternativeTo, Product Hunt and the wider web returned listings, project documentation, requests to package the app and another editor with the same name.
