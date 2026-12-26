@@ -186,7 +186,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "background-removal",
       heading: "Can I replace a background?",
-      body: "Test a few frames before relying on color keying. Removing an uneven blue sky with Concat’s eyedropper cleared most of it, but **streaks remained around the launch towers**. We didn’t test an actual green screen or Concat’s automatic cutout for people.\n\nIf you just want to show a second picture over the first, a mask is simpler. Our circular inset stayed in place after we reopened the project.",
+      body: "Test a few frames before relying on color keying. Removing an uneven blue sky with Concat’s eyedropper cleared most of it, but **streaks remained around fine edges such as launch towers**. We didn’t test an actual green screen or Concat’s automatic cutout for people.\n\nIf you just want to show a second picture over the first, a mask is simpler: in our test, a circular mask stayed in place after we reopened the project.",
       images: [
         {
           label: "Concat on Linux, circular mask",
