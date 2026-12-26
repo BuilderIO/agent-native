@@ -12,7 +12,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordAlternatives: AlternativesGuide = {
   slug: "word",
-  lead: "Can you leave Microsoft Word and still follow every edit in a contract? We compared **WordCraft**, **LibreOffice Writer**, **ONLYOFFICE** and **GenOffice Docs** on the jobs that get harder as a document grows.",
+  lead: "**WordCraft puts Word’s familiar tabs and styles within reach, while ONLYOFFICE lets several people edit one copy online.** If you trade contracts with a Word user, will every comment and tracked change make it back?",
   overview:
     "**LibreOffice Writer** lets you manage a long report from its sidebar, while **WordCraft** puts familiar tabs and styles within reach. **ONLYOFFICE** lets a team work on one shared copy online. **GenOffice Docs** can show an AI assistant’s edits as tracked changes, according to its makers. All four are free on Mac, Windows and Linux. Check tracked changes, footnotes and page breaks in the editor your readers use.",
   original: {

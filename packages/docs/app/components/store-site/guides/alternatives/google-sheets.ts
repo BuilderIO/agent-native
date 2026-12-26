@@ -17,7 +17,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       text: "Excel template: Microsoft",
     },
   ],
-  lead: "**Google Sheets is hard to beat when several people work in one spreadsheet.** For a sheet only you use, a free app that keeps Excel files on your computer can do the job, as long as your formulas survive the move.",
+  lead: "**Keep Google Sheets if your team edits one shared spreadsheet.** GridCraft and LibreOffice Calc let you work on a downloaded Excel file, but check your formulas before you rely on the copy.",
   overview:
     "**GridCraft** suits spreadsheets only you use, kept as Excel files on your computer. **Univer Sheets** is for developers who want a spreadsheet inside their own app. **LibreOffice Calc** is the free spreadsheet in the LibreOffice suite, for Excel files you keep yourself.",
   original: {

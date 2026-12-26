@@ -19,7 +19,7 @@ export const openslide: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "Open Slide is for new widescreen talks, and you’ll need to pick an edition first. **Its documentation says the terminal edition uses your Claude Code or Codex login to draft slides. The Agent-Native edition is for editing by hand, with no agent panel.** We found no PowerPoint importer in Open Slide 2.6.0’s source code, so keep PowerPoint for revising old decks.",
+      "**Choose Open Slide for a new widescreen talk and keep PowerPoint for revising old decks.** In Agent-Native you edit by hand without an agent panel, while the terminal edition’s guide describes drafting slides with your Claude Code or Codex login.",
     good: [
       "**You can revise in batches with the coding agent you already have.** Open Slide’s documentation says you can pin notes in the terminal version and have Claude Code or Codex work through them together.",
       "**You can edit by hand in the Agent-Native version.** Its code includes tools to add text boxes, shapes and new slides.",
@@ -39,7 +39,7 @@ export const openslide: AppGuide = {
   snag: "For the version with the agent panel, install Node.js and leave a terminal window open while you work.",
   comparison: "Features: can Open Slide replace PowerPoint?",
   tradeoff:
-    "Open Slide’s documentation covers transitions and a presenter view for new talks, **but we found no PowerPoint importer for revising existing decks.** In the terminal version, comments act as instructions for your agent rather than team review threads.",
+    "**Choose the handoff before you start.** A developer can work on Open Slide’s source files with a coding agent, while someone expecting to revise an existing PowerPoint deck needs PowerPoint or another app that opens it.\n\nOpen Slide’s guide describes transitions and a presenter view. In the terminal edition, comments give your agent instructions, so they don’t work like PowerPoint review threads.",
   compatibility: {
     heading: "Can you bring your old decks into Open Slide?",
     table: {
@@ -71,7 +71,7 @@ export const openslide: AppGuide = {
     },
   },
   takeaway:
-    "**Choose the Agent-Native version** to start from a sample deck and make changes yourself. **Choose the terminal version** to have Claude Code or Codex write a first draft. Keep PowerPoint if most of your work starts with a PPTX file.",
+    "**Choose the Agent-Native version** to start from a sample deck and make changes yourself. **Choose the terminal version** to have Claude Code or Codex write a first draft.\n\nKeep PowerPoint if most of your work starts with a PPTX file.",
   feedback:
     "Open Slide’s grades cover features, compatibility and development. The features grade gives partial credit for tasks that have limits or need a mod. The mods for skipping slides and printing handouts work in the Agent-Native version. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried importing one PowerPoint file in the Agent-Native version. We also pinned a comment to our own sample slide in a local build of the Agent-Native version. The other details about that version come from its source code. We checked the other features against the makers’ documentation and Open Slide’s code. We didn’t ask an agent to write slides, so what we say about that comes from Open Slide’s documentation and its users. For Development, we count how many of the last 12 full months had a dated release, starting with the first full month after launch for newer apps. Quotes come from Open Slide’s public issue list, where people go when something breaks, and don’t affect a grade.",
   method: [
@@ -95,7 +95,7 @@ export const openslide: AppGuide = {
       kind: "images",
       id: "agent",
       heading: "How much of the design can I leave to AI?",
-      body: "**The terminal edition can draft a deck, but you still need to check the layout.** You can ask for design changes in ordinary language, such as a warmer look for a cover. The earlier version pictured here shows Claude Code working on that request. The Agent-Native edition has no agent panel.\n\nOpen Slide’s guide says you can use your Claude Code or Codex login to draft a deck and work through revisions. We haven’t judged the slides it makes. Check that the text fits, especially if the agent has no browser to check the layout.",
+      body: "**The terminal edition can draft a deck, but you still need to check the layout.** You can ask for design changes in ordinary language, such as a warmer look for a cover.\n\nThe earlier version pictured here shows Claude Code working on that request.\n\nThe Agent-Native edition has no agent panel.\n\nOpen Slide’s guide says you can use your Claude Code or Codex login to draft a deck and work through revisions. We haven’t judged the slides it makes.\n\nCheck that the text fits, especially if the agent has no browser to check the layout.",
       images: [
         {
           label: "Open Slide · earlier version",
@@ -121,7 +121,7 @@ export const openslide: AppGuide = {
       kind: "images",
       id: "pin-a-comment",
       heading: "Is Open Slide good for reviewing a deck together?",
-      body: "**It works better for taking turns than for editing together.** In a local build of Open Slide 2.6.0 for Agent-Native, we could pin a reminder about a missing meeting point directly to the slide title. That keeps the request beside the wording that needs work.\n\nThe Agent-Native edition keeps comments on your computer. For a team that needs to work on the same deck at once, Google Slides is a better fit. In Open Slide’s terminal edition, comments can instead give a coding agent a batch of revisions.",
+      body: "**It works better for taking turns than for editing together.** In a local build of Open Slide 2.6.0 for Agent-Native, we could pin a reminder about a missing meeting point directly to the slide title.\n\nThat keeps the request beside the wording that needs work.\n\nThe Agent-Native edition keeps comments on your computer. For a team that needs to work on the same deck at once, Google Slides is a better fit.\n\nIn Open Slide’s terminal edition, comments can instead give a coding agent a batch of revisions.",
       images: [
         {
           label: "Open Slide 2.6.0 · Agent-Native version",

@@ -51,7 +51,7 @@ export const pdfcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "**PdfCraft is most useful when you need to move whole pages.** Changing what’s on a page is less predictable. A one-word correction with PdfCraft’s command-line tool shifted the surrounding text. Get installs the web edition, which runs on your computer.",
+      "**For rearranging whole pages, Get installs PdfCraft’s web edition on your computer.** Check the layout after text edits, because even a one-word correction with the command-line tool moved nearby text.",
     good: [
       "**Long PDFs are easy to navigate.** The Mac app lays out pages as thumbnails. Combine two PDFs with the command-line tool and each gets a bookmark, with its original bookmarks underneath.",
       "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool on a Mac appeared in another reader. We tried three forms and didn’t check them in Acrobat, so do that if it’s what the recipient uses.",
@@ -112,7 +112,7 @@ export const pdfcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Try PdfCraft for reading, commenting and reorganizing PDFs.** Save a copy in the edition you plan to use and check it in your usual reader. If you need paper copies, try printing too. Print did nothing in Agent-Native Desktop.\n\n**Keep Acrobat if you need trusted timestamps.** Adobe’s guide explains how to add one. Check the cancellation terms before starting a subscription.\n\n**Use another tool for sensitive redactions.** A black box on the page can hide a word that’s still in the file.",
+    "**Try PdfCraft for reading, commenting and reorganizing PDFs.** Save a copy in the edition you plan to use and check it in your usual reader.\n\nIf you need paper copies, try printing too.\n\nPrint did nothing in Agent-Native Desktop.\n\n**Keep Acrobat if you need trusted timestamps.** Adobe’s guide explains how to add one.\n\nCheck the cancellation terms before starting a subscription.\n\n**Use another tool for sensitive redactions.** A black box on the page can hide a word that’s still in the file.",
   method: [
     [
       "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We couldn’t confirm signing. It counts as zero, and either answer leaves the Features letter the same.",
@@ -140,7 +140,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "pages",
       heading: "Can PdfCraft combine, split and rearrange pages?",
-      body: "**Rearranging pages is easy, but check how the finished PDF looks.** In the Mac app every page is a thumbnail, so you can spot one that’s out of order. XDA’s reviewer calls Organize pages “probably one of the tools I rely on most”. All 23 PDFs kept both page edits in the web edition, but only ten clearly looked right. Six showed differences and we couldn’t tell for the other seven.\n\n**Check the text too if people will search or copy from it.** We split a book into ten files with the command-line tool. The pages looked the same, but some of the text underneath had changed, such as a missing title or a different hyphen.",
+      body: "**Rearranging pages is easy, but check how the finished PDF looks.** In the Mac app every page is a thumbnail, so you can spot one that’s out of order.\n\nXDA’s reviewer calls Organize pages “probably one of the tools I rely on most”.\n\nAll 23 PDFs kept both page edits in the web edition, but only ten clearly looked right. Six showed differences and we couldn’t tell for the other seven.\n\n**Check the text too if people will search or copy from it.** We split a book into ten files with the command-line tool.\n\nThe pages looked the same, but some of the text underneath had changed, such as a missing title or a different hyphen.",
       images: [
         {
           label: "PdfCraft",
@@ -171,7 +171,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "forms",
       heading: "Can PdfCraft fill in and sign a form?",
-      body: "**For ordinary forms, yes.** MuPDF showed the answers on all three forms we filled in with PdfCraft’s Mac command-line tool. We didn’t check them in Acrobat. PdfCraft’s makers warn that some older government forms have limited support.\n\n**Some signatures need more.** You can type a signature and date, but PdfCraft can’t add a trusted timestamp to confirm when you signed.",
+      body: "**For ordinary forms, yes.** MuPDF showed the answers on all three forms we filled in with PdfCraft’s Mac command-line tool.\n\nWe didn’t check them in Acrobat.\n\nPdfCraft’s makers warn that some older government forms have limited support.\n\n**Some signatures need more.** You can type a signature and date, but PdfCraft can’t add a trusted timestamp to confirm when you signed.",
       images: [
         {
           label: "PdfCraft",
@@ -226,7 +226,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "redaction",
       heading: "Can PdfCraft black out private information?",
-      body: "**Don’t rely on PdfCraft to remove sensitive information.** Blacking out one word in a NASA book with PdfCraft for Mac erased the entire photo behind it. Acrobat Pro kept the photo but removed nearby words on other pages.\n\n**The word can also survive where you can’t see it.** The Mac app warned us that it was still in bookmarks. It stayed in hidden picture descriptions even after we used the command-line tool to remove hidden information. Acrobat Pro’s default cleanup cleared it everywhere we checked, but most pages lost selectable text.",
+      body: "**Don’t rely on PdfCraft to remove sensitive information.** Blacking out one word in a NASA book with PdfCraft for Mac erased the entire photo behind it.\n\nAcrobat Pro kept the photo but removed nearby words on other pages.\n\n**The word can also survive where you can’t see it.** The Mac app warned us that it was still in bookmarks.\n\nIt stayed in hidden picture descriptions even after we used the command-line tool to remove hidden information.\n\nAcrobat Pro’s default cleanup cleared it everywhere we checked, but most pages lost selectable text.",
       images: [
         {
           label: "PdfCraft",

@@ -34,6 +34,7 @@ type FileResults = Partial<
           {
             method: string;
             format?: string;
+            sampleLabel?: string;
             passed: number;
             total: number;
             label: string;
@@ -69,15 +70,19 @@ export function fileGrade(
   const calcFromExcel = slug === "google-sheets" && app === "LibreOffice Calc";
   const test = tests[calcFromExcel ? "excel" : slug];
   const separate = (
-    slug === "cursor" && app === "VS Code (OSS)" ? tests["vs-code"] : test
+    slug === "cursor" && (app === "VS Code (OSS)" || app === "Zed")
+      ? tests["vs-code"]
+      : test
   )?.separate?.[app];
   if (separate) {
     const { method, ...sample } = separate;
-    if (method !== "open" && method !== "save") return undefined;
+    if (method !== "open" && method !== "save" && method !== "return")
+      return undefined;
     return {
       ...sample,
       separate: true,
       openingOnly: method === "open",
+      ...(method === "return" && { returnOnly: true }),
       note:
         sample.detail +
         " This separate test doesn’t count toward Overall or the rankings.",

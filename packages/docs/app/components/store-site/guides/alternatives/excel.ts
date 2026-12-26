@@ -16,7 +16,7 @@ export const excelAlternatives: AlternativesGuide = {
     },
     { text: "Excel template: Microsoft" },
   ],
-  lead: "Excel is the spreadsheet everyone knows, and for most people the desktop app means another subscription. We compared it with **GridCraft**, **LibreOffice Calc**, **GenOffice Sheets** and **Univer Sheets** to find out which free one could take over the workbook you open every week.",
+  lead: "**GridCraft feels closest to Excel, while LibreOffice Calc covers more of the features we checked.** If you send a workbook back to someone using Excel, will the formulas, charts and formatting survive?",
   overview:
     "**LibreOffice Calc covers the most Excel features on our list.** GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app.",
   original: {

@@ -90,11 +90,6 @@ export const gradeReasons: Partial<
       },
     },
     PostHog: {
-      Compatibility: {
-        sentence:
-          "We haven’t tested how well past events, charts and settings move between these tools.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
@@ -350,8 +345,7 @@ export const gradeReasons: Partial<
     },
     "T3 Code": {
       Compatibility: {
-        sentence:
-          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
+        sentence: "We haven’t tested whether T3 Code keeps edits.",
         status: "Not tested",
       },
       Performance: {
@@ -404,13 +398,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
         status: "Can't test yet",
-      },
-    },
-    Zed: {
-      Compatibility: {
-        sentence:
-          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
-        status: "Not tested",
       },
     },
   },
@@ -615,7 +602,7 @@ export const gradeReasons: Partial<
     muCommander: {
       Compatibility: {
         sentence:
-          "All ten of our test copies stopped partway in muCommander. We don't know whether the app or our test Mac caused it, so we haven't graded it.",
+          "All ten file copies we tried in muCommander stopped partway. We don’t know why, so we haven’t graded it.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1118,8 +1105,7 @@ export const gradeReasons: Partial<
     },
     Miro: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because our test account could only join an existing Miro team.",
+        sentence: "We haven’t tested this. It needs a Miro account.",
         status: "Not tested",
       },
       Performance: {
@@ -1729,13 +1715,6 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    Zed: {
-      Compatibility: {
-        sentence:
-          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/warp": {
     Ghostty: {
@@ -1754,8 +1733,7 @@ export const gradeReasons: Partial<
     },
     iTerm2: {
       Compatibility: {
-        sentence:
-          "We couldn’t use iTerm2’s menus on our test Mac to check all 18 colors in each theme.",
+        sentence: "We haven’t checked all 18 colors of each theme in iTerm2.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2110,8 +2088,7 @@ export const gradeReasons: Partial<
     },
     Miro: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because our test account could only join an existing Miro team.",
+        sentence: "We haven’t tested this. It needs a Miro account.",
         status: "Not tested",
       },
       Performance: {
@@ -2772,11 +2749,6 @@ export const gradeReasons: Partial<
       },
     },
     PostHog: {
-      Compatibility: {
-        sentence:
-          "We haven’t tested how well past events, charts and settings move between these tools.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
@@ -3002,8 +2974,7 @@ export const gradeReasons: Partial<
     },
     "T3 Code": {
       Compatibility: {
-        sentence:
-          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
+        sentence: "We haven’t tested whether T3 Code keeps edits.",
         status: "Not tested",
       },
       Performance: {
@@ -3077,13 +3048,6 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
         status: "Not graded",
-      },
-    },
-    Zed: {
-      Compatibility: {
-        sentence:
-          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
-        status: "Not tested",
       },
     },
     Cursor: {

@@ -209,7 +209,7 @@ export const finderAlternatives: AlternativesGuide = {
           "**You can browse a ZIP before unpacking it.** muCommander opens a ZIP as a folder, and it can also make a ZIP from the files you mark.",
         ],
         bad: [
-          "All ten of our test copies stopped partway in muCommander. We don't know whether the app or our test Mac caused it, so we haven't graded it.",
+          "All ten file copies we tried in muCommander stopped partway. We don’t know why, so we haven’t graded it.",
           "**The space bar marks the file instead of previewing it.** muCommander’s shortcut list gives Space to marking a file and F3 to its viewer.",
           "**You set color tags in Finder.** muCommander’s code shows that it can copy existing Mac color tags, but you still set them in Finder.",
           "**It has a folders tree, not Finder columns.** The tree shows your folder hierarchy beside the list instead.",

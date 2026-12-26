@@ -109,7 +109,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
     brave: {
       intro:
         "Brave blocks third-party ads by default and lets you install extensions from the Chrome Web Store, according to its guides.",
-      good: "**You can keep using the Chrome Web Store.** Brave imports bookmarks and blocks third-party ads and trackers by default. It also offers the original uBlock Origin in its settings.",
+      good: "**You can keep using the Chrome Web Store.** Brave imports your bookmarks and says Shields blocks third-party ads and trackers by default. It also offers the original uBlock Origin in its settings.",
       bad: "**Brave has its own sync.** If you want your tabs on your phone, you’ll need Brave there too. One person also reports seeing more checks that they’re human.",
       slides: [
         {
@@ -136,7 +136,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
         intro:
           "If you’ve built your workday around Chrome extensions, Brave lets you keep using the same store. The bigger change comes when you reach for your phone. Your Google Account won’t bring over the tabs you opened in Brave.",
         good: [
-          "**You don’t need an extension to block ads.** Brave’s Shields block third-party ads and trackers from the first page. That can mean fewer outside sites hear from your browser, even when the page looks the same.",
+          "**You don’t need an extension to block ads.** Brave says Shields blocks third-party ads and trackers from the first page, so fewer outside sites hear from your browser, even when the page looks the same.",
           "**You can still use the Chrome Web Store.** Brave also offers the original uBlock Origin in its settings, so you can keep the blocker Chrome dropped.",
           "**Your phone and computer can match without an account.** Brave says you can link them with a private code to share bookmarks, passwords and open tabs.",
         ],
