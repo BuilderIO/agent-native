@@ -405,7 +405,7 @@ export const sourcePackages = {
   },
   "photocraft-clean-cutout": {
     manifest: photocraftCleanCutout,
-    patchId: "7fe0a736d009fb0a0690d722068feb938ad4a5ebefd91a88a310dd5fea49fa03",
+    patchId: "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761",
   },
   "photocraft-history": {
     manifest: photocraftHistory,

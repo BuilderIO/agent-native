@@ -1,5 +1,5 @@
 diff --git a/apps/photocraft-web/src/web.rs b/apps/photocraft-web/src/web.rs
-index 0aa0a7cfbb..ea0de355c2 100644
+index 0aa0a7cfbb..e2912b08a1 100644
 --- a/apps/photocraft-web/src/web.rs
 +++ b/apps/photocraft-web/src/web.rs
 @@ -133,4 +133,5 @@ pub fn start() {
@@ -14,7 +14,7 @@ index 0aa0a7cfbb..ea0de355c2 100644
 +    cutout: Option<CutoutRequest>,
      /// Dropped files to open as documents.
      inbox: Inbox,
-@@ -493,4 +495,109 @@ fn service_fill(app: &mut PhotocraftApp) {
+@@ -493,4 +495,110 @@ fn service_fill(app: &mut PhotocraftApp) {
  }
  
 +#[wasm_bindgen::prelude::wasm_bindgen(inline_js = r#"
@@ -105,6 +105,7 @@ index 0aa0a7cfbb..ea0de355c2 100644
 +        let Some(job) = app.jobs.cutout.take() else { return };
 +        if app.ui.status == "Finding subject…" {
 +            app.ui.status.clear();
++            ctx.request_repaint();
 +        }
 +        let Some(request) = self.cutout.take() else { return };
 +        if discard {
@@ -124,7 +125,7 @@ index 0aa0a7cfbb..ea0de355c2 100644
 +
  impl eframe::App for WebShell {
      fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
-@@ -597,4 +704,5 @@ impl eframe::App for WebShell {
+@@ -597,4 +705,5 @@ impl eframe::App for WebShell {
          }
          self.app.ui_frame(ui, frame);
 +        self.advance_cutout(ui.ctx());
@@ -312,7 +313,7 @@ index 1ad02cf7dc..80843b7b83 100644
          let result = self.run_command(id, params);
          if let (Some(documents), Ok(reply)) = (hint, &result) {
 diff --git a/crates/ui-egui/src/input/shortcuts.rs b/crates/ui-egui/src/input/shortcuts.rs
-index e9bffa6bab..63004005b6 100644
+index e9bffa6bab..48b713c281 100644
 --- a/crates/ui-egui/src/input/shortcuts.rs
 +++ b/crates/ui-egui/src/input/shortcuts.rs
 @@ -358,4 +358,16 @@ fn handle_escape_and_view_keys(app: &mut PhotocraftApp, ctx: &egui::Context) {
@@ -321,7 +322,7 @@ index e9bffa6bab..63004005b6 100644
 +    // Let the active widget, tool and menus handle Escape before a pending cutout.
 +    #[cfg(target_arch = "wasm32")]
 +    if !esc_taken && app.jobs.cutout.is_some() && !app.busy_for_mask()
-+        && !ctx.egui_wants_keyboard_input()
++        && !ctx.text_edit_focused()
 +        && !craft::ui::runtime::focus::focused_rec(ctx).is_some_and(|r| r.stop.text)
 +        && let Some(job) = app.jobs.cutout.as_mut()
 +        && crate::window_keys::take_escape(ctx)
