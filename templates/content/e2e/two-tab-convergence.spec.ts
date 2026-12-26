@@ -1043,7 +1043,7 @@ test.describe(
         testInfo,
         context,
         async (s) => {
-          const { first: a, second: b, gates } = await openPair(s, 0);
+          const { first: a, second: b } = await openPair(s, 0);
           const aMarker = s.markers.next("A");
           const firstPeerTitle = `Peer title first ${s.id.slice(0, 8)}`;
           const peerTitle = `Peer title final ${s.id.slice(0, 8)}`;
@@ -1211,9 +1211,6 @@ test.describe(
             "resolve-preview-document-draft",
           );
           recovery.hold();
-          // B may save the shared text by itself before A chooses, and that save
-          // stands. Hold it, so that it always arrives after the choice instead.
-          gates.second.holdArrivals();
           await a.goto(`/page/${s.id}`, { waitUntil: "domcontentloaded" });
           const reviewBar = a.locator("[data-document-reconcile-conflict]");
           await expect(reviewBar).toBeVisible({ timeout: 30_000 });
@@ -1283,23 +1280,13 @@ test.describe(
           await expect(
             a.getByRole("button", { name: "Keep my version", exact: true }),
           ).toHaveCount(0);
-          // oracle-change: Use saved version keeps the draft in History only.
-          // Check SQL and both editors again after the peer settles and reloads.
-          expect(filed.content).toBe(beforeChoice.content);
-          gates.second.pass();
-          await gates.second.release();
-          s.markers.remove(aMarker);
+          s.textCheckedElsewhere = true;
           s.notes.failedCollabUpdates = failedCollabUpdates;
           s.notes.filedTitle = peerTitle;
           s.expectedNoise = [
             'A showed "This page changed elsewhere. Your edits aren\u2019t saved yet."',
             'A showed "Choose which version to keep"',
             'A showed "Your edits were saved to Version History"',
-            // oracle-change: B can still be saving the draft A just filed.
-            // Allow one preservation notice, but never the rejected body.
-            'B showed "Your latest page edits could not be saved."',
-            'B toasted "Your latest page edits could not be saved. Try again before leaving this page."',
-            "B had 1 saves preserved-to-history",
           ];
         },
       );

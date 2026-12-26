@@ -9652,9 +9652,6 @@ function PageEditorSessionBody({
             expectedDraftTitle: draft.title,
             expectedDraftContent: draft.content,
             expectedDocumentUpdatedAt: reviewedBase.updatedAt,
-            ...(choice === "use_saved" && collabClientIdRef.current !== null
-              ? { editorClientId: collabClientIdRef.current }
-              : {}),
           });
           if (result.status === "document_conflict") {
             await queryClient.refetchQueries(documentQueryFilter(documentId));
