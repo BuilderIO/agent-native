@@ -443,6 +443,23 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open a story in your local Storybook and choose Check fit in the toolbar.",
   },
+  "clips-copy-chapters": {
+    intro: "Copy a chapter list with timestamps that match the edited video.",
+    points: [
+      "You can paste the list straight into a video description without calculating new times after cuts.",
+      "The list skips hidden chapters and adds an introduction at zero if the first chapter starts later.",
+    ],
+    howTo: "Choose Copy chapters, review the timestamps and copy the list.",
+  },
+  "clips-loop-selection": {
+    intro:
+      "Replay a tricky line of speech without dragging the playhead back each time.",
+    points: [
+      "You can mark the passage by selecting its words in the transcript.",
+      "Playback returns to the first selected word each time the passage ends.",
+    ],
+    howTo: "Select the words and choose Loop selection. Press Escape to stop.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
