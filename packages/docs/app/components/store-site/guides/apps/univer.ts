@@ -18,7 +18,7 @@ export const univer: AppGuide = {
     "Univer Sheets puts a working spreadsheet inside your own web app, free for commercial use. Excel files, charts, PivotTables and live editing are commercial features.",
   verdict: {
     intro:
-      "**Choose Univer Sheets to build an Excel-style price list or order form into your app.** The free tools cover formulas and filters, but Excel files require a commercial plan starting at $99 a month.",
+      "**Univer Sheets is a free spreadsheet editor developers can build into an app.** It suits price lists, quotes and order forms, but opening and saving Excel files requires a commercial plan starting at $99 a month.",
     good: [
       "**It works inside your own page.** Developers can embed a spreadsheet in a web page and choose where to save the data.",
       "**The core is free, even in a product you sell.** That covers formulas, sorting, filtering, comments and color rules.",
@@ -33,7 +33,7 @@ export const univer: AppGuide = {
   opensWithClip: true,
   slides: [],
   headline: "Will Univer Sheets feel familiar after Excel?",
-  body: "For a list or a budget, **the free edition includes a formula engine, sorting and filters**. You can also add comments and use color rules to highlight cells.",
+  body: "**Excel users will recognize the formula bar, filters and cell formatting.** You can also sort a list, add comments and use color rules to highlight cells.",
   result:
     "If you need a summary by group, the free Quick pivot mod makes a copy of the totals. Run it again when the figures change.",
   snag: "Charts, live editing and Excel files are part of Univer’s paid version.",
@@ -44,11 +44,11 @@ export const univer: AppGuide = {
     {
       kind: "story",
       id: "in-your-own-page",
-      heading: "Is Univer Sheets good for quotes and budgets?",
+      heading: "Can I build a quoting tool?",
       blocks: [
         {
           text: [
-            "**Univer is a good fit for a quoting tool on your website.** A furniture seller can keep the line items in a spreadsheet and show the price and deposit beside it. In our example, the total is $3,140 and the 30% deposit is $942.",
+            "**Univer can put an editable price list beside a quote on your website.** In our furniture example the items total $3,140, with a 30% deposit of $942.",
           ],
         },
         {
@@ -64,7 +64,12 @@ export const univer: AppGuide = {
         },
         {
           text: [
-            "Your developer still has to provide storage. The Send quote button belongs to our example page. We didn’t test sending a quote. For a personal budget, GridCraft is less work and opens Excel files for free.",
+            "A developer still needs to add storage. The Send quote button belongs to our example page, and we didn’t try sending anything.",
+          ],
+        },
+        {
+          text: [
+            "For a personal budget, GridCraft takes less setup and opens Excel files for free.",
           ],
         },
       ],
@@ -79,12 +84,44 @@ export const univer: AppGuide = {
     },
     {
       kind: "story",
-      id: "formulas",
-      heading: "Can I rely on Univer for everyday calculations?",
+      id: "what-costs-extra",
+      heading: "What does Univer Sheets charge for?",
       blocks: [
         {
           text: [
-            "**The free edition covers ordinary totals and price lookups.** In our bird count, the Annual column adds up the four seasons for each place. That makes it easy to compare locations.",
+            "**Univer charges for Excel files, charts, PivotTables, printing, version history and live editing.** Plans start at $99 a month or $1,000 a year.",
+          ],
+        },
+        {
+          text: [
+            "Pricing depends on simultaneous editors and file exports, not the size of your audience. During development, you can try the tools with up to three live connections and ten watermark-free exports a month.",
+          ],
+        },
+        {
+          text: [
+            "For a simple summary, the free Quick pivot mod makes a one-time copy of the totals. Run it again when the numbers change.",
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        { text: "Univer’s prices", href: "https://univer.ai/pricing/" },
+        " and ",
+        {
+          text: "how Quick pivot works",
+          href: "https://github.com/BuilderIO/agent-native/tree/main/mods/univer/univer-quick-pivot",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "formulas",
+      heading: "Which formulas can I use?",
+      blocks: [
+        {
+          text: [
+            "**The free tools cover totals and price lookups.** In our bird count, the Annual column adds the four seasons so you can compare places.",
           ],
         },
         {
@@ -100,7 +137,7 @@ export const univer: AppGuide = {
         },
         {
           text: [
-            "The version in Apps & Mods looks a little different. In a separate test, XLOOKUP and FILTER worked, as did the other seven formulas we tried. When we changed a quantity, the total updated. Check Univer’s list of supported formulas if you rely on a particular Excel function.",
+            "In a separate check, XLOOKUP and FILTER worked, and changing a quantity updated the total. Check Univer’s list if you depend on a particular Excel function.",
           ],
         },
       ],
@@ -120,7 +157,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "**The free edition works well for comparing orders and checking regional totals.** Orange bars make the biggest orders stand out. The same sheet shows 22,574 in sales overall and 9,698 in the South.",
+            "**Color bars make large orders stand out.** The same sheet shows 22,574 in sales overall and 9,698 in the South.",
           ],
         },
         {
@@ -155,28 +192,6 @@ export const univer: AppGuide = {
             "SUMIF can give you a regional total for free. If you need a PivotTable or a chart for a monthly meeting, Univer charges for both.",
           ],
         },
-      ],
-    },
-    {
-      kind: "story",
-      id: "what-costs-extra",
-      heading: "What does Univer Sheets charge for?",
-      blocks: [
-        {
-          text: [
-            "**Much of what Excel users expect.** Univer lists Excel files, charts, PivotTables, printing, version history and live editing as commercial features. It starts at $99 a month, or $1,000 a year. The price depends on how many people edit together and how many files you export, not on how many people use your app.\n\nDevelopers can try those tools for free while they build, with up to three live connections and ten watermark-free exports a month. For a simple summary without paying, Apps & Mods has a free mod called Quick pivot. It makes a one-time copy, so run it again when your numbers change.",
-          ],
-        },
-      ],
-      credit: [
-        "Sources: ",
-        { text: "Univer’s prices", href: "https://univer.ai/pricing/" },
-        " and ",
-        {
-          text: "how Quick pivot works",
-          href: "https://github.com/BuilderIO/agent-native/tree/main/mods/univer/univer-quick-pivot",
-        },
-        ".",
       ],
     },
   ],
@@ -221,6 +236,9 @@ export const univer: AppGuide = {
     "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits.\n\nBudget for the commercial version if they’ll expect charts or Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** Univer lists opening and saving Excel files as paid features.\n\nIf you want to stop paying for Excel, start with our guide to Excel alternatives instead.",
   feedback: "We don’t count bug reports here.",
   method: [
+    [
+      "The phone report concerns Univer 1.0.4. The embedded page looks different from the version offered in Apps & Mods. All nine formulas in the separate check gave the expected results.",
+    ],
     [
       "Excel is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
@@ -276,7 +294,7 @@ export const univer: AppGuide = {
     ],
     [
       "Does Univer Sheets work on a phone?",
-      "**It is untried here, so test it before counting on it.** Univer has a version of its controls for phones. A report about version 1.0.4 says that in a browser set to phone size, the cell menu left out Copy, Cut and Paste.",
+      "**Try the phone controls before relying on them.** We haven’t tested them, and one user reported a missing Copy, Cut and Paste menu in a phone-sized browser.",
       "The report about phones",
       "https://github.com/dream-num/univer/issues/8623",
     ],
