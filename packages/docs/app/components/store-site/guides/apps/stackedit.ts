@@ -41,7 +41,7 @@ export const stackedit: AppGuide = {
   snag: "If you import a Markdown file, pictures stored beside it don’t come with it.",
   comparison: "Features",
   tradeoff:
-    "**For a table you’ll edit often, Typora is easier.** Its guide shows how to edit cells directly. StackEdit can insert an empty table, but you type between the vertical bars to fill it in.",
+    "**For a table you’ll edit often, Typora is easier.** Its guide shows how to edit cells directly.\n\nStackEdit can insert an empty table, but you type between the vertical bars to fill it in.",
   compatibility: {
     heading: "Can StackEdit open my Typora files?",
     table: {
@@ -113,7 +113,12 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and the two sides scroll together.** You type Markdown on the left while the finished page updates on the right. **Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it.",
+            "**Yes, and the two sides scroll together.** You type Markdown on the left while the finished page updates on the right.",
+          ],
+        },
+        {
+          text: [
+            "**Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it.",
           ],
         },
       ],
@@ -126,7 +131,17 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**Not if they matter to the finished page.** StackEdit imports one Markdown file at a time, without the pictures stored beside it. Mermaid diagrams can show up as code, as all four did in one of our files. Check the reading view before you share a page. If you keep pictures next to your writing, Typora suits you better.",
+            "**Not if they matter to the finished page.** StackEdit imports one Markdown file at a time, without the pictures stored beside it.",
+          ],
+        },
+        {
+          text: [
+            "Mermaid diagrams can show up as code, as all four did in one of our files. Check the reading view before you share a page.",
+          ],
+        },
+        {
+          text: [
+            "If you keep pictures next to your writing, Typora suits you better.",
           ],
         },
       ],
@@ -138,7 +153,12 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but check the result before sharing a page of math.** StackEdit’s math extension turns LaTeX commands into formulas beside your text. In one file, an error message appeared where a formula belonged. One user also reported that a shortcut defined in one equation didn’t work in the next.",
+            "**Yes, but check the result before sharing a page of math.** StackEdit’s math extension turns LaTeX commands into formulas beside your text.",
+          ],
+        },
+        {
+          text: [
+            "In one file, an error message appeared where a formula belonged. One user also reported that a shortcut defined in one equation didn’t work in the next.",
           ],
         },
       ],
@@ -150,7 +170,17 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**StackEdit lists both, but check the first copy before relying on sync.** Its welcome page says to choose “Save on” for each document. The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported that Google blocked Drive access. Open a short note from the destination before moving more work.",
+            "**StackEdit lists both, but check the first copy before relying on sync.** Its welcome page says to choose “Save on” for each document.",
+          ],
+        },
+        {
+          text: [
+            "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported that Google blocked Drive access.",
+          ],
+        },
+        {
+          text: [
+            "Open a short note from the destination before moving more work.",
           ],
         },
       ],
@@ -162,7 +192,12 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters, exactly where two of our exported files ended. Check the last paragraph against the original before replacing it.\n\nStackEdit keeps notes in the browser where you wrote them. Save a Markdown copy elsewhere before you clear browser data or switch computers.",
+            "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters, exactly where two of our exported files ended.",
+          ],
+        },
+        {
+          text: [
+            "Check the last paragraph against the original before replacing it.\n\nStackEdit keeps notes in the browser where you wrote them. Save a Markdown copy elsewhere before you clear browser data or switch computers.",
           ],
         },
       ],

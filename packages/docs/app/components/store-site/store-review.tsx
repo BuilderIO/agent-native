@@ -110,9 +110,11 @@ export function StoreReview({
   ].flatMap((product) => {
     const item = feedbackFor({ feedback }, product.name);
     if (!item) return [];
-    // The new quotes take the place of every older one on the page.
     return [
-      { ...product, item: highlights.length ? { ...item, quotes: [] } : item },
+      {
+        ...product,
+        item: product.highlights.length ? { ...item, quotes: [] } : item,
+      },
     ];
   });
   const quoteColumn = reports.every(({ item, highlights }) =>

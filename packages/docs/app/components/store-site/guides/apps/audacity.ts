@@ -38,13 +38,13 @@ export const audacity: AppGuide = {
     ],
   },
   headline: "How does Audacity feel next to Adobe Audition?",
-  body: "**Audacity covers the core workflow for podcasts, voice-overs and interviews:** recording a voice, reducing steady noise, dipping a music bed under narration directly on the clip and exporting an MP3.",
+  body: "**The everyday jobs for podcasts, voice-overs and interviews carry over.** You record a voice, reduce steady noise, dip a music bed under narration directly on the clip and export an MP3.\n\nThe biggest change is that there’s no mixer window.",
   result:
     "Both apps let you spot and select a stray tone in the spectrogram. Audacity also includes a Spectral Delete tool (untested), though any noise overlapping speech at the same pitch can still spoil a word.",
   snag: "Version 4 converts an older project into a copy that version 3 can’t open. Finish any project you need to share with a version 3 user before moving it to version 4.",
   comparison: "Features",
   tradeoff:
-    "Audacity covers the cleaning and cutting that most voice work needs. **Audition is still the better place for a big batch or a complicated mix.** It can run the same set of effects over a folder of files, and Audacity 4 has no macros yet. Audacity 4 also has no mixer window, so you balance tracks one at a time beside the timeline.",
+    "Audacity covers the cleaning and cutting that most voice work needs.\n\n**Audition is still the better place for a big batch or a complicated mix.** It can run the same set of effects over a folder of files, and Audacity 4 has no macros yet.\n\nAudacity 4 also has no mixer window, so you balance tracks one at a time beside the timeline.",
   performance: auditionPerformance.summary,
   compatibility: {
     heading: "Can I open my Audition sessions in Audacity?",
@@ -86,13 +86,22 @@ export const audacity: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Audacity if you record people talking and want to stop paying for Audition.** Clean and cut one real episode in it before you cancel. **Stay with Audition if you process files by the folder**, build long shows from many tracks in a full mixer, or trade sessions with other people who use it. Already happy in Audacity 3? There’s no rush. Version 4.1 is on its way and brings macros back, though you’ll have to rebuild your own.",
+    "**Choose Audacity if you record people talking and want to stop paying for Audition.** Clean and cut one real episode in it before you cancel.\n\n**Stay with Audition if you process files by the folder**, build long shows from many tracks in a full mixer, or trade sessions with other people who use it. Already happy in Audacity 3?\n\nThere’s no rush. Version 4.1 is on its way and brings macros back, though you’ll have to rebuild your own.",
   method: [
     [
-      "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited opened in Audition with the edits intact. On Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.",
+      "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited opened in Audition with the edits intact.",
     ],
     [
-      "In Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right. Nothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files. AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes.",
+      "On Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.",
+    ],
+    [
+      "In Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right.",
+    ],
+    [
+      "Nothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files.",
+    ],
+    [
+      "AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes.",
     ],
   ],
   credits: [works.esc50, works.macleod],
@@ -105,12 +114,27 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Give the voice one track and each piece of music its own. In the episode pictured near the top of this page, the narrator, the theme, the background music and the closing music each have a track and a color. **You can turn the music down under the voice right on the clip**, then bring it back up when the talking stops.",
+            "Yes. Give the voice one track and each piece of music its own.",
           ],
         },
         {
           text: [
-            "Audacity 4 has no mixer window, so you set the volume and effects one track at a time. That’s fine for an interview. For a show with twenty tracks, Audition is easier to manage.",
+            "In the episode pictured near the top of this page, the narrator, the theme, the background music and the closing music each have a track and a color.",
+          ],
+        },
+        {
+          text: [
+            "**You can turn the music down under the voice right on the clip**, then bring it back up when the talking stops.",
+          ],
+        },
+        {
+          text: [
+            "Audacity 4 has no mixer window, so you set the volume and effects one track at a time. That’s fine for an interview.",
+          ],
+        },
+        {
+          text: [
+            "For a show with twenty tracks, Audition is easier to manage.",
           ],
         },
       ],
@@ -122,7 +146,12 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Audacity has a free tool for steady noise, such as a fan or a hum.** It learns the sound from a moment when nobody is talking, then takes it out of the rest. You can listen to what it’s about to remove, so you’ll notice if it’s cutting into someone’s voice.",
+            "**Audacity has a free tool for steady noise, such as a fan or a hum.** It learns the sound from a moment when nobody is talking, then takes it out of the rest.",
+          ],
+        },
+        {
+          text: [
+            "You can listen to what it’s about to remove, so you’ll notice if it’s cutting into someone’s voice.",
           ],
         },
         {
@@ -139,9 +168,10 @@ export const audacity: AppGuide = {
         },
         {
           text: [
-            "Audition works the same way. This comes from Audacity’s guide. We haven’t compared how clean the two apps sound.",
+            "Audition works the same way. This comes from Audacity’s guide.",
           ],
         },
+        { text: ["We haven’t compared how clean the two apps sound."] },
       ],
       credit: [
         "Source: ",
@@ -176,7 +206,12 @@ export const audacity: AppGuide = {
         },
         {
           text: [
-            "Audacity’s guide describes a Spectral Delete tool for taking the sound out. We haven’t tried that step. If a beep covers part of a word at the same pitch, you may lose some of the word too.",
+            "Audacity’s guide describes a Spectral Delete tool for taking the sound out. We haven’t tried that step.",
+          ],
+        },
+        {
+          text: [
+            "If a beep covers part of a word at the same pitch, you may lose some of the word too.",
           ],
         },
       ],
@@ -193,7 +228,7 @@ export const audacity: AppGuide = {
       kind: "images",
       id: "sibilance",
       heading: "Can Audacity soften harsh S sounds?",
-      body: "**Yes, with the Tame sibilance mod from Apps & Mods.** Some voices and microphones make every S hiss. The mod lowers only the harsh high frequencies when they spike, leaving the rest of the voice intact. **It starts at full strength, as shown here, so turn Reduction down before applying it** and listen back. The mod runs in the Agent-Native version of Audacity, which requires an Apple silicon Mac and only opens files inside its own folder. Audition includes a de-esser out of the box.",
+      body: "**Yes, with the Tame sibilance mod from Apps & Mods.** Some voices and microphones make every S hiss.\n\nThe mod lowers only the harsh high frequencies when they spike, leaving the rest of the voice intact.\n\n**It starts at full strength, as shown here, so turn Reduction down before applying it** and listen back. The mod runs in the Agent-Native version of Audacity, which requires an Apple silicon Mac and only opens files inside its own folder.\n\nAudition includes a de-esser out of the box.",
       images: [
         {
           label: "Audacity with the Tame sibilance mod",
@@ -226,25 +261,25 @@ export const audacity: AppGuide = {
   questions: [
     [
       "Can Audacity record from a microphone or an old tape?",
-      "Yes. Audacity records from any microphone your computer recognizes, and you can digitize tapes through your computer’s audio input or a USB audio adapter. Get Audacity from its own site for recording; we haven’t checked microphone recording in the Agent-Native version.",
+      "Yes. Audacity records from any microphone your computer recognizes, and you can digitize tapes through your computer’s audio input or a USB audio adapter.\n\nGet Audacity from its own site for recording; we haven’t checked microphone recording in the Agent-Native version.",
       "Recording in Audacity",
       "https://www.audacityteam.org/manual/menu-bar/record/",
     ],
     [
       "Will Audacity keep my recording safe?",
-      "Mostly, but don’t rely on it alone. Update to 4.0.2 first, because it brought back automatic saving while you record. Automatic recovery after a crash is only in the test version of 4.1 so far. People still report crashes and lost work, so save as soon as you stop, then export a WAV of anything you can’t record again and play it back.",
+      "Mostly, but don’t rely on it alone. Update to 4.0.2 first, because it brought back automatic saving while you record.\n\nAutomatic recovery after a crash is only in the test version of 4.1 so far. People still report crashes and lost work, so save as soon as you stop, then export a WAV of anything you can’t record again and play it back.",
       "What Audacity 4.0.2 fixed",
       "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2",
     ],
     [
       "Can Audacity change the speed without changing the voice?",
-      "Yes. You can stretch a clip on the timeline or enter an exact speed percentage while keeping pitch separate. Audacity 4.0 can’t play a file faster just for listening; that returns in 4.1.",
+      "Yes. You can stretch a clip on the timeline or enter an exact speed percentage while keeping pitch separate.\n\nAudacity 4.0 can’t play a file faster just for listening; that returns in 4.1.",
       "Changing speed in Audacity",
       "https://www.audacityteam.org/manual/clips/trim-and-stretch/",
     ],
     [
       "Should I get Audacity from Apps & Mods or its own site?",
-      "Its own site, if you want to record, if your recordings are already on your computer, if you use Windows or Linux, or if you want to add your own plug-ins. The Agent-Native version is for Macs with Apple silicon and adds our mods. It’s sealed off from the rest of your Mac, so it can’t open files outside its own folder, load outside plug-ins or save to the cloud. We haven’t checked recording in it.",
+      "Its own site, if you want to record, if your recordings are already on your computer, if you use Windows or Linux, or if you want to add your own plug-ins. The Agent-Native version is for Macs with Apple silicon and adds our mods.\n\nIt’s sealed off from the rest of your Mac, so it can’t open files outside its own folder, load outside plug-ins or save to the cloud. We haven’t checked recording in it.",
       "How the Agent-Native version of Audacity differs",
       "https://github.com/BuilderIO/agent-native/blob/main/mods/audacity/README.md",
     ],
@@ -258,7 +293,7 @@ export const audacity: AppGuide = {
     {
       name: "Audacity",
       love: "**People love how quickly they can make a cut.** One person uses Audacity for simple edits after exporting from a bigger program. Another prefers it to REAPER for voice clips.",
-      miss: "**They miss being able to count on it.** Some report lost recordings. Version 4 has put off some people who were happy with version 3. Others have long found Audacity awkward to use.",
+      miss: "**They miss being able to count on it.** Some report lost recordings, and version 4 has put off some people who were happy with version 3. Others have long found Audacity awkward to use.",
     },
   ],
 };

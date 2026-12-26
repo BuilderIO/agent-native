@@ -190,7 +190,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I isolate a person in Kdenlive?",
-            a: "Kdenlive’s manual describes selecting a subject with Object Mask. It needs Python and a separate download. We haven’t tried it.",
+            a: "Kdenlive’s manual describes selecting a subject with Object Mask. It needs Python and a separate download.\n\nWe haven’t tried it.",
             sources: [
               [
                 "Object Mask",
@@ -250,7 +250,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can FilmCraft import just part of a Premiere project?",
-            a: "FilmCraft web 0.21.1 doesn’t support .prproj files. The makers describe partial import in a later test build, with captions and some effects left out. We haven’t tried it.",
+            a: "FilmCraft web 0.21.1 doesn’t support .prproj files. The makers describe partial import in a later test build, with captions and some effects left out.\n\nWe haven’t tried it.",
             sources: [
               [
                 "FilmCraft 0.21.1",
@@ -323,7 +323,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Premiere sequence into Shotcut?",
-            a: "No. Shotcut has no importer for Premiere projects, and the ones we tried on Linux didn’t open. You can trim an exported movie, but you won’t have separate tracks.",
+            a: "No. Shotcut has no importer for Premiere projects, and the ones we tried on Linux didn’t open.\n\nYou can trim an exported movie, but you won’t have separate tracks.",
             sources: [
               [
                 "Shotcut’s supported formats",
@@ -392,7 +392,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       caption:
         "The 12 timelines are our own, so these results don’t count toward the Compatibility grades for FilmCraft or Kdenlive.",
     },
-    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\n**Titles are fragile in FilmCraft too.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. The title disappeared when FilmCraft’s command-line tool saved one of its own edits as XML or AAF and reopened it. AAF also lost the speed change, zoom and color adjustments.",
+    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\n**Titles are fragile in FilmCraft too.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO.\n\nThe title disappeared when FilmCraft’s command-line tool saved one of its own edits as XML or AAF and reopened it. AAF also lost the speed change, zoom and color adjustments.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",
