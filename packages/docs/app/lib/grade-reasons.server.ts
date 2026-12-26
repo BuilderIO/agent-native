@@ -993,7 +993,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We ran both editors offline on local copies. We didn’t include Lucidchart in that test.",
+          "We timed draw.io and Excalidraw offline on local copies. Lucidchart runs online and needs an account, so it wasn’t in that test.",
         status: "Not tested",
       },
     },
