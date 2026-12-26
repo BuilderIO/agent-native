@@ -528,7 +528,7 @@ export const gradeReasons: Partial<
   "alternatives/dbdiagram-io": {
     "dbdiagram.io": {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence: "We haven’t timed dbdiagram.io.",
         status: "Not tested",
       },
       "User feedback": {
@@ -543,10 +543,6 @@ export const gradeReasons: Partial<
           "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
       },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for drawDB.",
@@ -558,11 +554,6 @@ export const gradeReasons: Partial<
         sentence:
           "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed ChartDB. dbdiagram.io didn’t show our whole 41-table diagram, so we couldn’t check that both apps had finished the same picture.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2574,7 +2565,7 @@ export const gradeReasons: Partial<
   "reviews/drawdb": {
     "dbdiagram.io": {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence: "We haven’t timed dbdiagram.io.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2588,10 +2579,6 @@ export const gradeReasons: Partial<
         sentence:
           "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence:

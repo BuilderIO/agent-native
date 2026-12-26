@@ -1,0 +1,19 @@
+app,task,round,ms
+drawDB,"Turn an SQL file with 2,000 tables into a diagram",1,31518.3
+drawDB,"Turn an SQL file with 2,000 tables into a diagram",2,32583
+drawDB,"Turn an SQL file with 2,000 tables into a diagram",3,32169.7
+drawDB,"Reload the page with the saved diagram",1,24680.8
+drawDB,"Reload the page with the saved diagram",2,25528.8
+drawDB,"Reload the page with the saved diagram",3,25674.8
+drawDB,"Arrange all 2,000 tables automatically",1,6865.1
+drawDB,"Arrange all 2,000 tables automatically",2,6862.3
+drawDB,"Arrange all 2,000 tables automatically",3,6857.2
+ChartDB,"Turn an SQL file with 2,000 tables into a diagram",1,10175.2
+ChartDB,"Turn an SQL file with 2,000 tables into a diagram",2,10146.4
+ChartDB,"Turn an SQL file with 2,000 tables into a diagram",3,10077.8
+ChartDB,"Reload the page with the saved diagram",1,34291.8
+ChartDB,"Reload the page with the saved diagram",2,35346.8
+ChartDB,"Reload the page with the saved diagram",3,34440.8
+ChartDB,"Arrange all 2,000 tables automatically",1,32335.3
+ChartDB,"Arrange all 2,000 tables automatically",2,30051.2
+ChartDB,"Arrange all 2,000 tables automatically",3,27986.2

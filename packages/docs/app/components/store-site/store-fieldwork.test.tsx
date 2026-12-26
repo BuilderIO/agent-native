@@ -330,6 +330,21 @@ it("grades FigCraft and OpenPencil from one design, and not Figma", () => {
   );
 });
 
+// oracle-change: drawDB and ChartDB have been timed. dbdiagram.io wasn’t in that test, so it stays untimed.
+it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
+  const guide = alternatives.find((page) => page.slug === "dbdiagram-io");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
+  const summary = fieldwork?.trial?.summary;
+  expect(speed("drawdb")).toBeCloseTo(68.2928, 2);
+  expect(speed("chartdb")).toBeCloseTo(55.6566, 2);
+  expect(summary).toContain("ChartDB was quicker after importing the SQL file");
+  expect(summary).toContain("Small diagrams may feel very different.");
+  expect(summary).toContain("dbdiagram.io wasn’t in this test.");
+});
+
 // oracle-change: The Typora guide has its own page now, without the ungraded StackEdit timings.
 it("leaves speed ungraded on the Typora guide", () => {
   const data = storeFieldwork("en-US", "typora");
@@ -944,7 +959,7 @@ it.each([
   );
 });
 
-it("omits database timings from both the archive and the guide", () => {
+it("keeps the old database timings out of the archive and the guide", () => {
   // oracle-change: The browser timings were withdrawn from both datasets.
   const recorded = recordedFieldwork("dbdiagram-io");
   assert.isDefined(recorded?.grid);
@@ -952,7 +967,8 @@ it("omits database timings from both the archive and the guide", () => {
   expect(recorded.additionalTrials).toBeUndefined();
   const data = storeFieldwork("en-US", "dbdiagram-io");
   assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
+  // oracle-change: The guide has a new test of drawDB and ChartDB.
+  expect(data.trial).toEqual(guideData("dbdiagram-io")?.trial);
   expect(data.additionalTrials).toBeUndefined();
 });
 

@@ -815,6 +815,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Ghostty", "100.0"],
     // oracle-change: DBeaver has been timed against DataGrip.
     ["DBeaver", "61.9"],
+    // oracle-change: drawDB and ChartDB were timed on December 26.
+    ["drawDB", "68.3"],
     // oracle-change: Word, WordCraft, LibreOffice Writer and ONLYOFFICE were timed on December 25.
     ["ONLYOFFICE Document Editor", "6.9"],
     // oracle-change: Open Slide was timed against DeckCraft on December 24. DeckCraft's ranking row comes from PowerPoint, so it keeps no speed grade there.
@@ -851,6 +853,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["LibreOffice Calc", "77.0"],
     // oracle-change: DbGate was timed against DataGrip on December 24, in its own test.
     ["DbGate", "100.0"],
+    ["ChartDB", "55.7"],
     // oracle-change: muCommander was timed on December 25, in its own session.
     ["muCommander", "31.8"],
   ]);

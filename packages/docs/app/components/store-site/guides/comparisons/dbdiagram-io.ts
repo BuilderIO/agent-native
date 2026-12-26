@@ -1,8 +1,10 @@
+import { dbdiagramTrial } from "../dbdiagram-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dbdiagramIo: GuideData = {
   slug: "dbdiagram-io",
+  trial: dbdiagramTrial,
   grid: {
     apps: ["dbdiagram.io", "drawDB", "ChartDB"],
     rows: [
