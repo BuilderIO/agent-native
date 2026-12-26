@@ -9,6 +9,7 @@ const limits =
   "When we left out the same round for all three apps, SVG-Edit scored between 73.4 and 81.1. When we left out just VectorCraft’s first, third or fourth round, one at a time, SVG-Edit scored between 73.2 and 73.6, a C. Leaving out any one round never changes Illustrator’s B (77.0 to 85.4). With 5% taken off or added because Illustrator ran on another Mac, Illustrator gets 81.0 to 87.0, VectorCraft 99.1 to 100 and SVG-Edit 79.2 to 81.1. No letter changes. All three apps kept using the processor between steps after the result was visible. We stopped timing each step when its result appeared. Over a full round, that background work used about 28 to 30 seconds of processor time in Illustrator, 23 to 25 in VectorCraft and 10 to 11 in SVG-Edit. We give every job a tenth of a second of leeway. Counted for each click instead, all three would get an A. VectorCraft opened the map in about 2.1 seconds in two rounds and 3.5 seconds in the other three. We don’t know why. Without the time our own checks took, Illustrator gets 85.5, VectorCraft 99.6 and SVG-Edit 80.5, the same letters. A separate reader checked the pictures without seeing the times. Going by the reader’s pictures instead of our clock’s end, no letter changes (Illustrator 82.0 to 84.1, SVG-Edit 78.7 to 84.0, VectorCraft 100). We checked macOS’s Open window in one step of the opening again, because our clock watched only its row of buttons there. A separate reader found that the change belonged to the job. In some of Illustrator’s steps the last picture still differed by one or two of 255 brightness levels, which is within our clock’s limit. If every step whose last picture isn’t proven settled had taken 57 milliseconds more in all three apps, Illustrator and SVG-Edit would both keep their B. If it had in only some of the apps, Illustrator would get 78.4 to 93.4 and SVG-Edit 77.1 to 90.7, so either could reach an A but never drop below a B.";
 
 export const illustratorTrial: Trial = {
+  platform: "mac",
   summary,
   method: method + " " + limits,
   source:
@@ -115,6 +116,7 @@ export const illustratorPerformance = {
 };
 
 export const inkscapeTrial: Trial = {
+  platform: "linux",
   graded: true,
   summary:
     "On Linux, turning the island’s 4,562 red patches black took 23.8 seconds in Inkscape and 4.7 seconds in VectorCraft. This separate test sets Inkscape’s grade. VectorCraft keeps its Mac grade.",

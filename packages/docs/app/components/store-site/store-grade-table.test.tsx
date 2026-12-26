@@ -1838,26 +1838,30 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
   ).toBeNull();
 });
 
-it("shows a visible separate-tests note right under the grade table on AutoCAD and InDesign", () => {
-  for (const [slug, expected] of [
-    [
-      "autocad",
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac.",
-    ],
-    [
-      "indesign",
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Scribus was tested on Linux, Adobe InDesign and DesignCraft on a Mac.",
-    ],
-  ] as const) {
-    const guide = alternatives.find((entry) => entry.slug === slug);
-    assert(guide);
+it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
+  const expectedBySlug: Record<string, string> = {
+    illustrator:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Inkscape was tested on Linux, Adobe Illustrator, VectorCraft and SVG-Edit on a Mac. VectorCraft ran in both, and its grade comes from the Mac.",
+    indesign:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Scribus was tested on Linux, Adobe InDesign and DesignCraft on a Mac. DesignCraft ran in both, and its grade comes from the Mac.",
+    autocad:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac. CADCraft ran in both, and its grade comes from the Mac.",
+    warp: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Warp appears in both tests; its grade comes from the one with Ghostty.",
+    "google-chrome":
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Firefox was tested on Linux, Google Chrome, Brave and Zen on a Mac. Brave and Zen ran in both, and their grades come from the Mac.",
+    datagrip:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
+  };
+  const actualBySlug: Record<string, string> = {};
+  for (const guide of alternatives) {
     const { originalScores, rows, fieldwork } = guideScores(guide);
-    assert(fieldwork?.trial);
+    if (!fieldwork?.trial) continue;
     const note = separateTests(
       fieldwork.trial,
       fieldwork.additionalTrials ?? [],
     )?.sentence;
-    expect(note).toBe(expected);
+    if (!note) continue;
+    actualBySlug[guide.slug] = note;
     const products = [
       originalGrades(guide.name, guide.name, "", originalScores, "r0"),
       ...guide.apps.map((app) => {
@@ -1872,13 +1876,60 @@ it("shows a visible separate-tests note right under the grade table on AutoCAD a
       }),
     ];
     const view = render(<GradeTable products={products} notice={note} />);
-    const table = view.container.querySelector("table");
     const noticeEl = Array.from(view.container.querySelectorAll("p")).find(
-      (el) => el.textContent === expected,
+      (el) => el.textContent === note,
     );
+    const table = view.container.querySelector("table");
     assert(table && noticeEl);
     expect(noticeEl.closest("details")).toBeNull();
   }
+  expect(actualBySlug).toEqual(expectedBySlug);
+
+  const actualReviews: Record<string, string> = {};
+  for (const rev of reviews) {
+    const report = reviewReport(rev);
+    if (report.separateSpeedNotice) {
+      actualReviews[rev.id] = report.separateSpeedNotice;
+    }
+  }
+  expect(actualReviews).toEqual({
+    librecad:
+      "LibreCAD and AutoCAD were timed in separate tests, so their speed grades can’t be compared directly.",
+    qcad: "QCAD Community and AutoCAD were timed in separate tests, so their speed grades can’t be compared directly.",
+  });
+
+  const base = {
+    summary: "",
+    method: "",
+    source: "",
+    images: [],
+    platform: "mac" as const,
+    runs: [
+      { app: "AppA", tasks: [] },
+      { app: "AppB", tasks: [] },
+    ],
+  };
+  const three = separateTests(base, [
+    {
+      ...base,
+      graded: true,
+      platform: "linux",
+      runs: [
+        { app: "AppB", tasks: [] },
+        { app: "AppC", tasks: [] },
+      ],
+    },
+    {
+      ...base,
+      graded: true,
+      platform: "linux",
+      runs: [
+        { app: "AppB", tasks: [] },
+        { app: "AppD", tasks: [] },
+      ],
+    },
+  ]);
+  expect(three?.sentence).toContain("three separate tests");
 });
 
 it("never says a graded app has no speed grade on any comparison or review panel", () => {
