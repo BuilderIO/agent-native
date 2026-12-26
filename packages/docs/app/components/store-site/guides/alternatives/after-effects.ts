@@ -10,7 +10,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const afterEffectsAlternatives: AlternativesGuide = {
   slug: "after-effects",
-  lead: "After Effects keeps charging you between jobs. EffectCraft and HyperFrames are free and work in completely different ways, so **how much of your old work, and what you already know, could you take with you?**",
+  lead: "After Effects keeps charging you between jobs. EffectCraft and HyperFrames are free and work in completely different ways. At stake are **your old projects, your plug-ins and the habits you’ve built up over the years**.",
   overview:
     "EffectCraft works like After Effects on a timeline, with layers, keyframes and a speed graph. HyperFrames turns a web page into a video, so one template can be remade with new words or numbers. **Neither runs After Effects plug-ins or reopens a client’s .aep as layers you can trust.**",
   original: {
