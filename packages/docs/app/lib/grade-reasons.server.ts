@@ -1030,11 +1030,6 @@ export const gradeReasons: Partial<
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
-      },
     },
     Lucidchart: {
       Compatibility: {
@@ -1166,11 +1161,6 @@ export const gradeReasons: Partial<
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
-        status: "Not tested",
-      },
     },
     "Mermaid Live Editor": {
       Development: {
@@ -1236,11 +1226,6 @@ export const gradeReasons: Partial<
         sentence:
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed Excalidraw against OmniGraffle, because Excalidraw couldn’t open OmniGraffle’s files as shapes we could edit.",
-        status: "Not tested",
       },
     },
     "Graphviz Online": {
@@ -2245,11 +2230,6 @@ export const gradeReasons: Partial<
         sentence:
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
-      },
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
-        status: "Not tested",
       },
     },
     Miro: {
