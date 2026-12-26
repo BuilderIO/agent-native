@@ -644,20 +644,6 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    Kdenlive: {
-      Performance: {
-        sentence:
-          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24.",
-        status: "Not graded",
-      },
-    },
-    Shotcut: {
-      Performance: {
-        sentence:
-          "In this comparison, only the export met our rules for a shared job. A speed grade needs at least three shared jobs. We graded Shotcut’s speed separately in our CapCut comparison.",
-        status: "Not graded",
-      },
-    },
   },
   "alternatives/finder": {
     Finder: {
@@ -1109,11 +1095,6 @@ export const gradeReasons: Partial<
       },
     },
     drawDB: {
-      Performance: {
-        sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for drawDB.",
@@ -1414,10 +1395,6 @@ export const gradeReasons: Partial<
       },
     },
     Compositor: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
@@ -1528,11 +1505,6 @@ export const gradeReasons: Partial<
       },
     },
     "Open Slide": {
-      Performance: {
-        sentence:
-          "We haven’t timed Open Slide here, because it can’t open PowerPoint files.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
@@ -1548,12 +1520,6 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    Kdenlive: {
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not tested",
-      },
-    },
     "Premiere Pro": {
       Development: {
         sentence:
@@ -1563,13 +1529,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
-    },
-    Shotcut: {
-      Performance: {
-        sentence:
-          "We haven’t finished a fair speed test of Shotcut for this comparison.",
         status: "Not graded",
       },
     },
@@ -2227,10 +2186,6 @@ export const gradeReasons: Partial<
       },
     },
     Compositor: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
@@ -2581,13 +2536,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/kdenlive": {
-    Kdenlive: {
-      Performance: {
-        sentence:
-          "We graded Kdenlive’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
-        status: "Not graded",
-      },
-    },
     "Premiere Pro": {
       Development: {
         sentence:
@@ -3022,11 +2970,6 @@ export const gradeReasons: Partial<
       },
     },
     "Open Slide": {
-      Performance: {
-        sentence:
-          "We haven’t timed Open Slide here, because it can’t open PowerPoint files.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
@@ -3145,13 +3088,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We couldn’t finish a fair speed test of these apps.",
         status: "Not tested",
-      },
-    },
-    Shotcut: {
-      Performance: {
-        sentence:
-          "We graded Shotcut’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
-        status: "Not graded",
       },
     },
   },
