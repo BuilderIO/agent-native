@@ -267,6 +267,7 @@ function removeVerifiedGitIndexFile(
   expected: {
     dev: bigint;
     ino: bigint;
+    mtimeNs?: bigint;
     sha256?: string;
     allowedNlinks?: bigint[];
   },
@@ -294,7 +295,8 @@ function removeVerifiedGitIndexFile(
       fdStat.nlink !== pathStat.nlink ||
       fdStat.size < 12n ||
       fdStat.dev !== expected.dev ||
-      fdStat.ino !== expected.ino
+      fdStat.ino !== expected.ino ||
+      (expected.mtimeNs !== undefined && fdStat.mtimeNs !== expected.mtimeNs)
     )
       return false;
     const raw = readFileSync(fd);
@@ -393,6 +395,32 @@ interface Operation {
   verified?: string;
   result?: string;
   retry?: { cursor: string; step: Change; verified: string };
+  prepared?: PreparedIndexRecord;
+}
+// Identity of the prepared index this operation is about to publish, saved
+// before the file appears so a later retry can prove it owns a leftover.
+interface PreparedIndexRecord {
+  dev: string;
+  ino: string;
+  mtimeNs: string;
+  sha256: string;
+}
+function preparedIndexIdentity(record: PreparedIndexRecord | undefined) {
+  if (
+    !record ||
+    ![record.dev, record.ino, record.mtimeNs].every(
+      (value) => typeof value === "string" && /^\d+$/.test(value),
+    ) ||
+    typeof record.sha256 !== "string" ||
+    !/^[0-9a-f]{64}$/.test(record.sha256)
+  )
+    return;
+  return {
+    dev: BigInt(record.dev),
+    ino: BigInt(record.ino),
+    mtimeNs: BigInt(record.mtimeNs),
+    sha256: record.sha256,
+  };
 }
 export function project(dir: string) {
   const { root, common } = rootOf(dir);
@@ -623,6 +651,22 @@ export function project(dir: string) {
   const journal = (id: string) =>
     join(common, "agent-native", "operations", id + ".json");
   const persist = (o: Operation) => save(journal(o.id), o);
+  // Save only the prepared index's identity. The rest of the operation may be
+  // between durable steps here.
+  function recordPrepared(
+    o: Operation,
+    file: { dev: bigint; ino: bigint; mtimeNs: bigint; sha256: string },
+  ) {
+    const saved: Operation = json(journal(o.id));
+    check(saved.id === o.id, "Operation does not match target", 3);
+    o.prepared = {
+      dev: String(file.dev),
+      ino: String(file.ino),
+      mtimeNs: String(file.mtimeNs),
+      sha256: file.sha256,
+    };
+    save(journal(o.id), { ...saved, prepared: o.prepared });
+  }
   function guard(o: Operation) {
     check(
       o.root === root &&
@@ -875,7 +919,8 @@ export function project(dir: string) {
     }
     // A crash can leave prepared either:
     // (1) proven as the exact inode we just unlinked from pending (nlink dropped 2 -> 1), or
-    // (2) proven hard-linked to the live worktree index (nlink === 2 after rename).
+    // (2) proven hard-linked to the live worktree index (nlink === 2 after rename), or
+    // (3) proven as the single-link file whose identity and bytes the journal recorded.
     // Preserve any other file whose ownership cannot be proven.
     const savedAfter = lstatSync(prepared, options);
     if (savedAfter && !savedAfter.isSymbolicLink() && savedAfter.isFile()) {
@@ -905,6 +950,13 @@ export function project(dir: string) {
             ino: savedAfter.ino,
             allowedNlinks: [2n],
           });
+        } else {
+          const recorded = preparedIndexIdentity(o.prepared);
+          if (recorded)
+            removeVerifiedGitIndexFile(preparedDir, preparedName, {
+              ...recorded,
+              allowedNlinks: [1n],
+            });
         }
       }
     }
@@ -1155,6 +1207,7 @@ export function project(dir: string) {
           ino: finishedIdentity.ino,
           sha256: finishedIdentity.sha256,
         };
+        recordPrepared(o, finishedIdentity);
         try {
           linkSync(scratch, prepared);
           scratchOps.clear(2n);
@@ -1174,6 +1227,10 @@ export function project(dir: string) {
             ino: copiedStat.ino,
             sha256: finishedIdentity.sha256,
           };
+          recordPrepared(o, {
+            ...preparedIdentity,
+            mtimeNs: copiedStat.mtimeNs,
+          });
           scratchOps.clear();
         }
         let pendingIdentity: {
@@ -1225,13 +1282,16 @@ export function project(dir: string) {
           });
           throw error;
         } finally {
-          removeVerifiedGitIndexFile(preparedDir, preparedName, {
-            dev: preparedIdentity.dev,
-            ino: preparedIdentity.ino,
-            sha256: preparedIdentity.sha256,
-            allowedNlinks:
-              committedIndex && pendingIdentity.linked ? [2n] : [1n],
-          });
+          if (
+            removeVerifiedGitIndexFile(preparedDir, preparedName, {
+              dev: preparedIdentity.dev,
+              ino: preparedIdentity.ino,
+              sha256: preparedIdentity.sha256,
+              allowedNlinks:
+                committedIndex && pendingIdentity.linked ? [2n] : [1n],
+            })
+          )
+            delete o.prepared;
         }
       }
       if (mode === "verify") {

@@ -3224,6 +3224,10 @@ function isValidCargoDepInfoFile(
     const seenDeps = new Set<string>();
     let matchedPrimaryTarget = false;
     let sawPhonyOrComment = false;
+    // rustc also lists the dep-info file itself as a rule target. Accept only this
+    // exact path, and never count it as the rule that names the build output.
+    const isOwnPath = (lhs: string) =>
+      !allowExtensionSuffix && lhs === fullPath;
     for (const line of logicalLines) {
       const trimmed = line.trim();
       if (trimmed.startsWith("#")) {
@@ -3250,8 +3254,11 @@ function isValidCargoDepInfoFile(
         if (!matchedPrimaryTarget || !seenDeps.has(lhs)) return false;
         sawPhonyOrComment = true;
       } else {
-        if (sawPhonyOrComment || !matchesTargetLhs(lhs)) return false;
-        matchedPrimaryTarget = true;
+        if (sawPhonyOrComment) return false;
+        if (!isOwnPath(lhs)) {
+          if (!matchesTargetLhs(lhs)) return false;
+          matchedPrimaryTarget = true;
+        }
         for (const dep of rhsTokens) {
           if (!isExistingRegularFilePath(worktreeDir, dep)) return false;
           seenDeps.add(dep);

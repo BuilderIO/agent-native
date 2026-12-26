@@ -3865,6 +3865,17 @@ test("pruneUnusedLaunchCopies supports real Cargo output, protects worktree-priv
     ({ binDepPath }) => {
       writeFileSync(binDepPath, binBase + ": arbitrary user notes\n");
     },
+    // A rule for the dep-info file itself never stands in for the binary's rule.
+    ({ binDepPath }) => {
+      writeFileSync(binDepPath, binDepPath + ": other.txt\n\nother.txt:\n");
+    },
+    // Only this exact dep-info path counts as its own rule.
+    ({ binDepPath }) => {
+      writeFileSync(
+        binDepPath,
+        `/elsewhere/${binBase}.d: other.txt\n\n${binBase}: other.txt\n`,
+      );
+    },
     ({ fpDir }) => {
       writeFileSync(join(fpDir, "bin-app-bin"), "user note here!\n");
     },
