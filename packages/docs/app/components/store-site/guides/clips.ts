@@ -123,7 +123,7 @@ export const filmcraftDesktop: StudyClip = {
     "/store-preview/guides/filmcraft/filmcraft-desktop-clip.webp?v=114703a6be",
   width: 1280,
   height: 800,
-  alt: "FilmCraft with its built-in Demo Project. Dragging the playhead moves the preview from an ocean sunset to an aurora, then back to the sunset.",
+  alt: "FilmCraft for Mac with its built-in Demo Project. Dragging the playhead moves the preview from an ocean sunset to an aurora, then back to the sunset.",
   caption: "FilmCraft for Mac.",
 };
 
