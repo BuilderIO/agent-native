@@ -1,7 +1,7 @@
-import { photoshopReports } from "./guides/review-quotes";
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
 import recounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
 import enUS from "../../i18n/en-US";
+import { photoshopReports } from "./guides/review-quotes";
 import type { Feedback, Fieldwork } from "./store-fieldwork";
 import { display, letterGrade } from "./store-grade";
 import { evidenceUrl } from "./store-photo-report-data";
