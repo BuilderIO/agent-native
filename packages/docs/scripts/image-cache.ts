@@ -15,8 +15,14 @@ export function digest(input: string | Buffer) {
   return createHash("sha256").update(input).digest("hex");
 }
 
-// Only the build scripts' current outputs go to public/. Keep the reusable
-// bytes outside that tree and verify them before skipping the encoder.
+function tryCache<T>(operation: () => T) {
+  try {
+    return operation();
+  } catch {
+    return undefined;
+  }
+}
+
 export function imageCache(
   kind: "pictures" | "cards",
   generator: URL,
@@ -28,11 +34,11 @@ export function imageCache(
   const directory = root && join(root, kind);
   const keys = new Set<string>();
   let hits = 0;
-  let version: string | undefined;
-  if (directory) {
-    try {
+  const version =
+    directory &&
+    tryCache(() => {
       mkdirSync(directory, { recursive: true });
-      version = digest(
+      return digest(
         JSON.stringify([
           process.platform,
           process.arch,
@@ -43,10 +49,7 @@ export function imageCache(
           digest(readFileSync(new URL(import.meta.url))),
         ]),
       );
-    } catch {
-      // A read-only workspace or missing generator just disables caching.
-    }
-  }
+    });
   return {
     async get(input: string, render: () => Promise<Buffer>) {
       if (!directory || !version) return render();
@@ -55,8 +58,8 @@ export function imageCache(
       const checksum = (bytes: Buffer) =>
         createHash("sha256").update(key).update(bytes).digest("hex");
       keys.add(key);
-      try {
-        const entry = readFileSync(file);
+      const entry = tryCache(() => readFileSync(file));
+      if (entry) {
         const bytes = entry.subarray(64);
         if (
           bytes.length &&
@@ -65,32 +68,26 @@ export function imageCache(
           hits++;
           return bytes;
         }
-      } catch {
-        // Missing or inaccessible entry. Render errors still fail the build.
       }
       const bytes = await render();
-      try {
+      tryCache(() => {
         writeFileSync(
           file,
           Buffer.concat([Buffer.from(checksum(bytes)), bytes]),
         );
-      } catch {
-        // The rendered image is still usable.
-      }
+      });
       return bytes;
     },
     finish() {
       if (!directory || !version) return;
-      try {
+      tryCache(() => {
         for (const file of readdirSync(directory)) {
           if (!keys.has(file) && file !== "manifest")
             unlinkSync(join(directory, file));
         }
         writeFileSync(join(directory, "manifest"), [...keys].sort().join("\n"));
         console.log("Reused " + hits + " " + kind + " from the image cache");
-      } catch {
-        // Cache maintenance is optional.
-      }
+      });
     },
   };
 }
