@@ -1275,6 +1275,76 @@ describe("useCollabReconcile — snapshot adoption", () => {
     }
   });
 
+  it("asks again for a snapshot the server refused, twice at most", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, { visible: true, adoption: "server" });
+    try {
+      tabs.render(FIRST);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      // Refuses SECOND for as long as another revision is the saved one.
+      tabs.saveRevision("busy");
+      tabs.render(SECOND);
+      for (let second = 0; second < 40; second += 1) {
+        await act(async () => vi.advanceTimersByTimeAsync(1000));
+        tabs.settleAdoptions();
+      }
+      expect(tabs.adoptionCalls).toHaveLength(3);
+      expect(tabs.markdown()).toEqual([BASELINE]);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
+  it("takes in a snapshot the server refused once, without a reload", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, { visible: true, adoption: "server" });
+    try {
+      tabs.render(FIRST);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      tabs.saveRevision("busy");
+      tabs.render(SECOND);
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      tabs.settleAdoptions();
+      tabs.saveRevision(SECOND.revision);
+      await act(async () => vi.advanceTimersByTimeAsync(3100));
+      tabs.settleAdoptions();
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      expect(tabs.markdown()).toEqual([OUTSIDE]);
+      expect(tabs.adoptionCalls).toHaveLength(2);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
+  it("takes in a body saved before it opened that the live doc lacks", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, { visible: true, adoption: "server" });
+    const merges: Array<{ setAside: number }> = [];
+    const number = (revision: string) => Number(revision.split("-")[1]);
+    tabs.setOptions({
+      onBaseAwareMerge: (outcome) => merges.push(outcome),
+      compareContentRevisions: (left, right) => number(left) - number(right),
+    });
+    try {
+      const marker = tabs.server.getMap("agentNativeSnapshotAdoption");
+      marker.set("revision", FIRST.revision);
+      marker.set("body", FIRST.value);
+      tabs.saveRevision(SECOND.revision);
+      // Opens on the newer saved body while its doc still shows the older one.
+      tabs.render(SECOND);
+      await act(async () => vi.advanceTimersByTimeAsync(20));
+      tabs.type(0, "Typed. ");
+      for (let step = 0; step < 4; step += 1) {
+        await act(async () => vi.advanceTimersByTimeAsync(1000));
+        tabs.settleAdoptions();
+      }
+      expect(tabs.markdown()).toEqual([`Typed. ${OUTSIDE}`]);
+      expect(merges).toEqual([{ setAside: 0 }]);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
   it("keeps retrying instead of applying a snapshot itself while the server fails", async () => {
     vi.useFakeTimers();
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});

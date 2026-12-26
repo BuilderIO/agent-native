@@ -2000,6 +2000,8 @@ interface VisualEditorProps {
     serverRevision: string;
   }) => void;
   onRemoteSnapshotChange?: (markdown: string) => void;
+  /** The text a live page shows once it has loaded, before any edit here. */
+  onLiveContentShown?: (markdown: string) => void;
   isEditorClean?: (liveMarkdown: string) => boolean;
   onChange: (markdown: string) => void;
   onSaveContent?: (
@@ -4071,6 +4073,7 @@ export function VisualEditor({
   flushCollabUpdates,
   onBaseAwareReconcile,
   onRemoteSnapshotChange,
+  onLiveContentShown,
   isEditorClean,
   onChange,
   onSaveContent,
@@ -6107,6 +6110,20 @@ export function VisualEditor({
     if (shouldSkipMediaDraftPersistence(editor)) return;
     void persistEditorContent(editor, { userInitiated: true });
   }, [collabState.initialSeedPending, editable, editor, persistEditorContent]);
+  const onLiveContentShownRef = useRef(onLiveContentShown);
+  onLiveContentShownRef.current = onLiveContentShown;
+  useEffect(() => {
+    if (editor.isDestroyed || !editable || !ydoc) return;
+    if (!collabSynced || collabState.initialSeedPending) return;
+    onLiveContentShownRef.current?.(getCollabMarkdown(editor));
+  }, [
+    collabState.initialSeedPending,
+    collabSynced,
+    editable,
+    editor,
+    getCollabMarkdown,
+    ydoc,
+  ]);
   // Another tab's change that deletes what this tab wrote replaces the typing.
   // A change elsewhere on the page merges with it, and the page saves both.
   useEffect(() => {

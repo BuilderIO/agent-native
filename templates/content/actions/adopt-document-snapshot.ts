@@ -12,9 +12,16 @@ import * as Y from "yjs";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import { documentRevisionToken } from "../server/lib/document-revision.js";
+import { readSavedBodies } from "../server/lib/document-body-intents.js";
+import {
+  documentRevisionToken,
+  parseDocumentRevisionToken,
+} from "../server/lib/document-revision.js";
 import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
-import { bodyHoldsChanges } from "../shared/document-intent-merge.js";
+import {
+  bodyHoldsChanges,
+  withoutChange,
+} from "../shared/document-intent-merge.js";
 import {
   compareLiveBody,
   type LiveBody,
@@ -549,6 +556,57 @@ async function readBodyCreationMetadata(args: {
   };
 }
 
+const MAX_OUTSIDE_WRITE_STEPS = 32;
+const MAX_OUTSIDE_WRITES = 6;
+
+/**
+ * Whether `proposed` is the live copy plus only what writers outside the
+ * editor saved since `liveRevision`. Taking those writes back out must give
+ * the live copy exactly. A person's own word that the live copy lacks can have
+ * been deleted there, so it never counts.
+ */
+async function addsOnlyOutsideWrites(args: {
+  ownerEmail: string;
+  documentId: string;
+  liveRevision: string;
+  liveBase: string;
+  bodyRevision: number;
+  liveBefore: LiveBody;
+  proposed: string;
+}): Promise<boolean> {
+  const from = parseDocumentRevisionToken(args.liveRevision)?.revision;
+  if (
+    from === undefined ||
+    from >= args.bodyRevision ||
+    args.bodyRevision - from > MAX_OUTSIDE_WRITE_STEPS
+  )
+    return false;
+  const revisions: number[] = [];
+  for (let r = from; r <= args.bodyRevision; r += 1) revisions.push(r);
+  const saved = await readSavedBodies({
+    db: getDb(),
+    ownerEmail: args.ownerEmail,
+    documentId: args.documentId,
+    revisions,
+  });
+  const contentAt = (revision: number) =>
+    revision === from ? args.liveBase : saved.get(revision)?.content;
+  const outside = revisions.filter(
+    (r) => r > from && saved.get(r)?.fromEditor === false,
+  );
+  if (!outside.length || outside.length > MAX_OUTSIDE_WRITES) return false;
+  let bodies = [args.proposed];
+  for (const revision of outside.reverse()) {
+    const before = contentAt(revision - 1);
+    const after = contentAt(revision);
+    if (before === undefined || after === undefined) return false;
+    bodies = [
+      ...new Set(bodies.flatMap((body) => withoutChange(body, before, after))),
+    ];
+  }
+  return bodies.some((body) => liveMatchesSaved(args.liveBefore, body));
+}
+
 function stableBackupVersionId(
   documentId: string,
   liveMarkdown: string,
@@ -799,6 +857,29 @@ export default defineAction({
           if (doc.bodyRevision === 0) {
             decisionReason = "body0_nonempty_live";
             return "stale";
+          }
+
+          const liveBase =
+            adoptedRevision !== null && adoptedBody !== null
+              ? { revision: adoptedRevision, body: adoptedBody }
+              : verifiedBase;
+          if (
+            liveBase !== null &&
+            liveBefore.kind === "body" &&
+            liveAfter.kind === "body" &&
+            liveMatchesSaved(liveAfter, currentSavedBody) &&
+            (await addsOnlyOutsideWrites({
+              ownerEmail: doc.ownerEmail,
+              documentId: id,
+              liveRevision: liveBase.revision,
+              liveBase: liveBase.body,
+              bodyRevision: doc.bodyRevision,
+              liveBefore,
+              proposed: liveAfter.markdown,
+            }))
+          ) {
+            decisionReason = "live_plus_outside_writes";
+            return "allow";
           }
 
           const hasVerifiedBase =

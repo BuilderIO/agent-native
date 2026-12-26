@@ -33,6 +33,8 @@ export function createAuthoredContentBase() {
   // leaves these for the next. Text seen before this tab's edit doesn't hold
   // that edit, so it can't release a later save.
   let seen: string[] = [];
+  let checked: { key: string; shown: number } | null = null;
+  let shownCount = 0;
   // The other writer's text can reach the editor before the save's answer,
   // or alongside typing here, so an exact match with the saved body misses
   // an editor that already holds it.
@@ -86,6 +88,7 @@ export function createAuthoredContentBase() {
     observed(content: string, saved: AuthoredContentBase) {
       editorContent = content;
       seen.push(content);
+      shownCount += 1;
       if (seen.length > MAX_SEEN) seen.shift();
       const ack = acknowledged;
       const acknowledgedRevision = ack?.saved.revision;
@@ -113,6 +116,23 @@ export function createAuthoredContentBase() {
       const content = marker?.get("body");
       if (typeof revision === "string" && typeof content === "string") {
         const markerNumber = /^body:(\d+):/.exec(revision);
+        const savedNumber =
+          saved.revision && /^body:(\d+):/.exec(saved.revision);
+        // The marker only moves when the live copy takes a body in or a save
+        // confirms it, so a page can show a newer saved body than it names.
+        const key = `${revision} ${saved.revision}`;
+        if (
+          markerNumber &&
+          savedNumber &&
+          Number(savedNumber[1]) > Number(markerNumber[1]) &&
+          held?.revision !== saved.revision &&
+          unheld?.revision !== saved.revision &&
+          (checked?.key !== key || checked.shown !== shownCount)
+        ) {
+          checked = { key, shown: shownCount };
+          if (seen.some((text) => holds(text, saved, { content })))
+            held = saved;
+        }
         const heldNumber = held?.revision && /^body:(\d+):/.exec(held.revision);
         if (
           held?.revision &&
@@ -139,6 +159,7 @@ export function createAuthoredContentBase() {
       acknowledged = null;
       editorContent = null;
       seen = [];
+      checked = null;
     },
   };
 }

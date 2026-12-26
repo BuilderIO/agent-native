@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import { and, asc, desc, eq, gt, lte } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, lte } from "drizzle-orm";
 
 import type { PriorDocumentBodyIntent } from "../../shared/document-intent-merge.js";
 import type { DocumentBodyIntent } from "../../shared/document-intent-order.js";
@@ -14,7 +14,14 @@ export async function readDocumentBodyIntents(args: {
   documentId: string;
   afterRevision: number;
   throughRevision: number;
-}): Promise<PriorDocumentBodyIntent[]> {
+}): Promise<
+  Array<
+    PriorDocumentBodyIntent & {
+      candidateHash: string | null;
+      liveSynced: boolean;
+    }
+  >
+> {
   const rows = await args.db
     .select()
     .from(schema.documentBodyIntents)
@@ -35,7 +42,67 @@ export async function readDocumentBodyIntents(args: {
     committedRevision: row.committedRevision,
     affectedBlockIndexes: JSON.parse(row.affectedBlockIndexesJson) as number[],
     canonicalChanged: row.canonicalChanged,
+    candidateHash: row.candidateHash,
+    liveSynced: row.liveSynced,
   }));
+}
+
+const MAX_SAVED_BODY_ROWS = 128;
+
+/**
+ * The bodies saved at `revisions`, and whether a person's editor saved each.
+ * A page's first body has only the row written before its first change, which
+ * doesn't say who saved it.
+ */
+export async function readSavedBodies(args: {
+  db: ContentDb;
+  ownerEmail: string;
+  documentId: string;
+  revisions: number[];
+}): Promise<Map<number, { content: string; fromEditor: boolean | null }>> {
+  const bodies = new Map<
+    number,
+    { content: string; fromEditor: boolean | null }
+  >();
+  if (!args.revisions.length) return bodies;
+  const versions = schema.documentVersions;
+  const rows = await args.db
+    .select({
+      revision: versions.bodyRevision,
+      content: versions.content,
+      groupKind: versions.groupKind,
+      actorKind: versions.actorKind,
+      origin: versions.origin,
+      kind: versions.checkpointKind,
+    })
+    .from(versions)
+    .where(
+      and(
+        eq(versions.ownerEmail, args.ownerEmail),
+        eq(versions.documentId, args.documentId),
+        inArray(versions.bodyRevision, args.revisions),
+        inArray(versions.checkpointKind, ["before", "after"]),
+      ),
+    )
+    .orderBy(
+      asc(versions.checkpointKind),
+      asc(versions.createdAt),
+      asc(versions.id),
+    )
+    .limit(MAX_SAVED_BODY_ROWS);
+  for (const row of rows) {
+    if (row.revision === null || bodies.has(row.revision)) continue;
+    bodies.set(row.revision, {
+      content: row.content,
+      fromEditor:
+        row.kind !== "after"
+          ? null
+          : row.groupKind === "human_session" &&
+            row.actorKind === "human" &&
+            row.origin === "frontend",
+    });
+  }
+  return bodies;
 }
 
 export async function findDocumentBodyIntent(args: {
@@ -131,6 +198,7 @@ export async function recordDocumentBodyIntent(args: {
   committedRevision: number;
   changedBlockIndexes: number[];
   canonicalChanged: boolean;
+  liveSynced?: boolean;
   displacedCheckpointId?: string;
   now: string;
 }) {
@@ -148,6 +216,7 @@ export async function recordDocumentBodyIntent(args: {
     committedRevision: args.committedRevision,
     affectedBlockIndexesJson: JSON.stringify(args.changedBlockIndexes),
     canonicalChanged: args.canonicalChanged,
+    liveSynced: args.liveSynced ?? false,
     displacedCheckpointId: args.displacedCheckpointId ?? null,
     createdAt: args.now,
   });

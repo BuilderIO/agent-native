@@ -71,7 +71,12 @@ const CATCH_UP_RETRY_MS = 2000;
 const ADOPTION_RETRY_MS = 1000;
 const ADOPTION_RETRY_MAX_MS = 30_000;
 const ADOPTION_WARN_AFTER_FAILURES = 3;
-const STALE_UNMARKED_RECHECK_MS = 11_000;
+// A refused snapshot is asked for again once soon, spread out over the open
+// editors, and once after the server's 10 s wait for a page still being typed
+// in. A newer snapshot starts over.
+const STALE_RECHECK_MIN_MS = 1_000;
+const STALE_RECHECK_SPREAD_MS = 2_000;
+const STALE_RECHECK_LAST_MS = 11_000;
 // Each rebase follows a change another editor made first. Past a few in a
 // row, the doc is busy, so rebuilds back off like failures.
 const ADOPTION_REBASES_BEFORE_BACKOFF = 3;
@@ -510,7 +515,22 @@ export function useCollabReconcile({
       return;
     }
     if (contentRevision) {
-      authoritativeBaseRef.current = { value, revision: contentRevision };
+      // The doc can still hold an older body than the saved one this editor
+      // opened with. Its marker names that body; taking the saved one for the
+      // base would read what the doc lacks as deleted here.
+      const marker = requestSnapshotAdoption ? adoptedMarkerOf(ydoc) : null;
+      const order =
+        marker?.revision && marker.body !== null
+          ? compareContentRevisions?.(marker.revision, contentRevision)
+          : null;
+      authoritativeBaseRef.current =
+        marker?.revision &&
+        marker.body !== null &&
+        order !== undefined &&
+        order !== null &&
+        order < 0
+          ? { value: marker.body, revision: marker.revision }
+          : { value, revision: contentRevision };
       reportedConflictRevisionRef.current = null;
     }
     if (!value.trim()) {
@@ -684,7 +704,10 @@ export function useCollabReconcile({
   // The adoption marker this editor last read from its doc. One that changes
   // under it came from another editor, and the doc holds that saved body.
   const seenAdoptionRef = useRef<string | null | undefined>(undefined);
-  const staleUnmarkedRecheckRef = useRef<string | null>(null);
+  const staleRechecksRef = useRef<{ revision: string | null; count: number }>({
+    revision: null,
+    count: 0,
+  });
   const peerReconcileWaitRef = useRef<{
     editor: Editor;
     ydoc: YDoc | null;
@@ -1389,27 +1412,32 @@ export function useCollabReconcile({
                 }
                 // A newer body was saved meanwhile; it arrives as its own
                 // snapshot, measured against the base this one would replace.
-                // When an unmarked page still has no marker (adoptedRevision === null),
-                // schedule ONE bounded re-check after the 10 s idle backup window so an
-                // open editor can recover without waiting for a reload (3.4).
+                // Otherwise the server's own doc was still being written in, so
+                // ask again rather than leave this editor behind the saved
+                // body until a reload.
                 if (result.status === "stale") {
-                  if (
-                    result.adoptedRevision === null &&
-                    staleUnmarkedRecheckRef.current !== contentRevision
-                  ) {
-                    staleUnmarkedRecheckRef.current = contentRevision;
-                    const abandon = () => {
-                      backoffs.delete(abandon);
-                      clearTimeout(recheckTimer);
-                    };
-                    const recheckTimer = setTimeout(() => {
-                      backoffs.delete(abandon);
-                      if (!cancelled && !editor.isDestroyed) {
-                        apply(deferred);
-                      }
-                    }, STALE_UNMARKED_RECHECK_MS);
-                    backoffs.add(abandon);
+                  const rechecks = staleRechecksRef.current;
+                  if (rechecks.revision !== contentRevision) {
+                    rechecks.revision = contentRevision;
+                    rechecks.count = 0;
                   }
+                  if (rechecks.count >= 2) return;
+                  rechecks.count += 1;
+                  const abandon = () => {
+                    backoffs.delete(abandon);
+                    clearTimeout(recheckTimer);
+                  };
+                  const recheckTimer = setTimeout(
+                    () => {
+                      backoffs.delete(abandon);
+                      if (!cancelled && !editor.isDestroyed) apply(deferred);
+                    },
+                    rechecks.count === 1
+                      ? STALE_RECHECK_MIN_MS +
+                          Math.random() * STALE_RECHECK_SPREAD_MS
+                      : STALE_RECHECK_LAST_MS,
+                  );
+                  backoffs.add(abandon);
                   return;
                 }
                 if (result.status === "rebase") {

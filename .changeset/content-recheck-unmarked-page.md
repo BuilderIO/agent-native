@@ -2,4 +2,4 @@
 "@agent-native/toolkit": patch
 ---
 
-Re-check a page once in an open editor when its saved body could not be adopted yet because the live copy had recent typing, so the editor catches up without a reload.
+Keep an open editor from staying behind the saved body: it starts from the body its live copy really holds, and asks again when the server could not take the newer one in yet.

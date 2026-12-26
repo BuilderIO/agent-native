@@ -2,7 +2,10 @@ import { measureCpuMs } from "@agent-native/core/testing/cpu-time";
 import { describe, expect, it } from "vitest";
 
 import { bodyHoldsChanges } from "./document-intent-merge.js";
-import { mergeMarkerFallbackBlocks } from "./marker-fallback-block-merge.js";
+import {
+  mergeKeepingEditedBlocks,
+  mergeMarkerFallbackBlocks,
+} from "./marker-fallback-block-merge.js";
 
 describe("mergeMarkerFallbackBlocks (strict separate unique plain paragraphs only)", () => {
   it("merges non-overlapping unique plain-paragraph additions, edits, and deletions with exact whole-text output", () => {
@@ -204,5 +207,42 @@ describe("mergeMarkerFallbackBlocks (strict separate unique plain paragraphs onl
         currentContent: overLines.join("\n"),
       }),
     ).toBeNull();
+  });
+});
+
+describe("mergeKeepingEditedBlocks", () => {
+  const merge = (
+    baseContent: string,
+    candidateContent: string,
+    currentContent: string,
+  ) =>
+    mergeKeepingEditedBlocks({ baseContent, candidateContent, currentContent })
+      ?.content ?? null;
+
+  it.each([
+    ["an edited paragraph", "A\nB\nC", "A\nB x\nC", "A\nC", "A\nB x\nC"],
+    ["an edited heading", "A\n# B\nC", "A\n# B x\nC", "A\nC", "A\n# B x\nC"],
+    [
+      "only the edited one of two deleted paragraphs",
+      "A\nB\nC\nD",
+      "A\nB x\nC\nD",
+      "A\nD",
+      "A\nB x\nD",
+    ],
+    ["the last paragraph", "A\nB", "A\nB x", "A", "A\nB x"],
+    [
+      "both writers' other changes",
+      "O\nA\nB\nC\nD",
+      "O\nA\nB x\nC\nD y",
+      "O z\nA\nC\nD",
+      "O z\nA\nB x\nC\nD y",
+    ],
+  ])("keeps %s", (_name, base, candidate, current, expected) => {
+    expect(merge(base, candidate, current)).toBe(expected);
+  });
+
+  it("gives up when both changed the same paragraph or one repeats", () => {
+    expect(merge("A\nB\nC", "A\nB x\nC", "A\nB y\nC")).toBeNull();
+    expect(merge("A\nB\nB\nC", "A\nB\nB x\nC", "A\nC")).toBeNull();
   });
 });

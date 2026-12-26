@@ -308,3 +308,83 @@ export function mergeMarkerFallbackBlocks(args: {
     changedBlockIndexes: changedIndexes.length > 0 ? changedIndexes : [0],
   };
 }
+
+/**
+ * Block-level merge for a page whose live copy still shows `candidateContent`:
+ * where `currentContent` deleted blocks and the candidate edited them, the
+ * edited blocks stay and the deleted ones it left alone go. Null when both
+ * changed the same block, or when a changed block isn't unique.
+ */
+export function mergeKeepingEditedBlocks(args: {
+  baseContent: string;
+  candidateContent: string;
+  currentContent: string;
+}): { content: string; changedBlockIndexes: number[] } | null {
+  const read = (content: string) =>
+    nfmToDoc(content).content.map((block) => ({ block, key: blockKey(block) }));
+  let base: ReturnType<typeof read>;
+  let candidate: ReturnType<typeof read>;
+  let current: ReturnType<typeof read>;
+  try {
+    base = read(args.baseContent);
+    candidate = read(args.candidateContent);
+    current = read(args.currentContent);
+  } catch {
+    // coercion-ok: unparseable NFM returns null so caller preserves candidate in History
+    return null;
+  }
+  const keysOf = (side: ReturnType<typeof read>) => side.map(({ key }) => key);
+  const sides = [base, candidate, current];
+  if (sides.some((side) => side.length > MAX_MERGE_BLOCKS)) return null;
+  const candMatch = matchSideBlocks(keysOf(base), keysOf(candidate));
+  const currMatch = matchSideBlocks(keysOf(base), keysOf(current));
+  if (!candMatch || !currMatch) return null;
+  const counts = sides.map((side) => countKeys(keysOf(side)));
+
+  const out: PMNode[] = [];
+  const changed: number[] = [];
+  let bi = 0;
+  let ki = 0;
+  let ci = 0;
+  // Merges the stretch up to a block that all three still hold, or the end.
+  const mergeStretch = (nb: number, nk: number, nc: number): boolean => {
+    const were = base.slice(bi, nb);
+    const edits = candidate.slice(ki, nk);
+    const saved = current.slice(ci, nc);
+    if (
+      [...were, ...edits, ...saved].some(({ key }) =>
+        counts.some((count) => (count.get(key) ?? 0) > 1),
+      )
+    )
+      return false;
+    const inBase = new Set(keysOf(were));
+    const inEdits = new Set(keysOf(edits));
+    const inSaved = new Set(keysOf(saved));
+    const savedChange = saved.some(
+      ({ key }) => !inBase.has(key) && !inEdits.has(key),
+    );
+    if (savedChange && edits.some(({ key }) => !inBase.has(key))) return false;
+    const [kept, others] = savedChange ? [saved, inEdits] : [edits, inSaved];
+    for (const { block, key } of kept) {
+      if (inBase.has(key) && !others.has(key)) continue;
+      changed.push(out.length);
+      out.push(block);
+    }
+    return true;
+  };
+  for (const [index, { block }] of base.entries()) {
+    const nk = atIndex(candMatch, index) ?? -1;
+    const nc = atIndex(currMatch, index) ?? -1;
+    if (nk < ki || nc < ci) continue;
+    if (!mergeStretch(index, nk, nc)) return null;
+    out.push(block);
+    bi = index + 1;
+    ki = nk + 1;
+    ci = nc + 1;
+  }
+  if (!mergeStretch(base.length, candidate.length, current.length)) return null;
+  return {
+    content: out.length ? docToNfm({ type: "doc", content: out }) : "",
+    changedBlockIndexes: changed.length ? changed : [0],
+  };
+}

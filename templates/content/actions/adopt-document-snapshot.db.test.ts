@@ -1370,10 +1370,10 @@ describe("adopt-document-snapshot", () => {
     expect(docRow.content).toBe("Start paragraph. A1 A2");
   });
 
-  it("Astra C.3 & 4a: malformed collab state preserves into History, while a DB read error fails cleanly so the transaction rolls back", async () => {
+  it("Astra C.3 & 4a: malformed collab state still saves on the editor's own base, while a DB read error fails cleanly so the transaction rolls back", async () => {
     const rev0 = await currentRevision();
 
-    // Case 1: malformed Yjs state (CollabStateMalformedError) preserves candidate into History.
+    // Case 1: malformed Yjs state (CollabStateMalformedError) saves as a page without a marker does.
     const spyMalformed = vi
       .spyOn(collab, "readSnapshotAdoptionState")
       .mockRejectedValueOnce(
@@ -1401,23 +1401,17 @@ describe("adopt-document-snapshot", () => {
           { caller: "frontend", userEmail: OWNER } as never,
         ),
       )) as { preservationRequired?: boolean };
-      expect(saveRes.preservationRequired).toBe(true);
+      expect(saveRes.preservationRequired).toBeUndefined();
       const [docRow] = await getDb()
         .select()
         .from(schema.documents)
         .where(eq(schema.documents.id, DOCUMENT_ID));
-      expect(docRow.content).toBe("Outside paragraph.");
-      const versions = await getDb()
-        .select()
-        .from(schema.documentVersions)
-        .where(eq(schema.documentVersions.documentId, DOCUMENT_ID));
-      expect(versions.some((v) => v.content.includes("Malformed edit."))).toBe(
-        true,
-      );
+      expect(docRow.content).toBe("Outside paragraph. Malformed edit.");
     } finally {
       spyMalformed.mockRestore();
     }
 
+    const rev1 = await currentRevision();
     // Case 2: real DB read error rethrows cleanly (never hits 25P02 inside catch)
     // and leaves SQL untouched so the browser keeps its draft and retries.
     const spyDbErr = vi
@@ -1429,11 +1423,12 @@ describe("adopt-document-snapshot", () => {
           updateDocument.run(
             {
               id: DOCUMENT_ID,
-              content: "Outside paragraph. Db error edit.",
-              baseRevision: rev0,
-              authoredBaseRevision: rev0,
-              authoredBaseContent: "Outside paragraph.",
-              authoredCandidateContent: "Outside paragraph. Db error edit.",
+              content: "Outside paragraph. Malformed edit. Db error edit.",
+              baseRevision: rev1,
+              authoredBaseRevision: rev1,
+              authoredBaseContent: "Outside paragraph. Malformed edit.",
+              authoredCandidateContent:
+                "Outside paragraph. Malformed edit. Db error edit.",
               editorSessionId: "tab-c3-dberr",
               editorEditGeneration: 1,
               historySessionId: "hist-c3-dberr",
@@ -1447,7 +1442,7 @@ describe("adopt-document-snapshot", () => {
         .select()
         .from(schema.documents)
         .where(eq(schema.documents.id, DOCUMENT_ID));
-      expect(docRow.content).toBe("Outside paragraph.");
+      expect(docRow.content).toBe("Outside paragraph. Malformed edit.");
     } finally {
       spyDbErr.mockRestore();
     }

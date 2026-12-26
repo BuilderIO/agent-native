@@ -9437,6 +9437,13 @@ function PageEditorSessionBody({
     [isSuggesting, journalScope],
   );
 
+  const handleLiveContentShown = useCallback((content: string) => {
+    authoredContentBaseRef.current.observed(
+      content,
+      lastSavedContentRef.current,
+    );
+  }, []);
+
   const handleRemoteSnapshotChange = useCallback(
     (content: string) => {
       liveMarkdownRef.current = content;
@@ -13489,6 +13496,7 @@ function PageEditorSessionBody({
                                     ? handleBaseAwareReconcile
                                     : undefined
                                 }
+                                onLiveContentShown={handleLiveContentShown}
                                 onRemoteSnapshotChange={
                                   suggestionEditorIsolation.reconcileCanonical
                                     ? handleRemoteSnapshotChange

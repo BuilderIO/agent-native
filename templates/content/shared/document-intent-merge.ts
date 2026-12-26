@@ -277,6 +277,40 @@ export function addsOnlyTo(earlier: string, body: string): boolean {
   );
 }
 
+/**
+ * `body` with the change from `before` to `after` taken back out. Text around
+ * it can have changed since, so these are attempts, by the change's own words
+ * and by where it was: the caller has to know the result it looks for, such as
+ * by its hash.
+ */
+export function withoutChange(
+  body: string,
+  before: string,
+  after: string,
+): string[] {
+  const attempts: string[] = [];
+  let exact = body;
+  let end = body.length;
+  const found = textHunks(after, before)
+    .reverse()
+    .every((hunk) => {
+      const added = after.slice(hunk.from, hunk.to);
+      const at = added ? exact.lastIndexOf(added, end - added.length) : -1;
+      if (at < 0 || at + added.length > end) return false;
+      exact = exact.slice(0, at) + hunk.insert + exact.slice(at + added.length);
+      end = at;
+      return true;
+    });
+  if (found) attempts.push(exact);
+  const differ = new DiffMatchPatch();
+  const [text, applied] = differ.patch_apply(
+    differ.patch_make(after, before),
+    body,
+  );
+  if (applied.every(Boolean)) attempts.push(text);
+  return attempts;
+}
+
 function blockSpans(
   content: string,
 ): Array<{ block: PMNode; from: number; to: number }> | null {
@@ -588,7 +622,14 @@ export function mergeDocumentBodyIntents(args: {
       status: "resolved",
       content: args.currentContent,
       changedBlockIndexes: [],
-      displaced: args.currentContent !== args.authoredCandidateContent,
+      // Its words usually made it into the later save; then nothing is lost.
+      displaced:
+        args.currentContent !== args.authoredCandidateContent &&
+        !bodyHoldsChanges(
+          args.authoredBaseContent,
+          args.currentContent,
+          args.authoredCandidateContent,
+        ),
     };
   }
   if (

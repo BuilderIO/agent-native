@@ -4656,15 +4656,17 @@ describe("saves authored in a collaborative editor", () => {
         frontend,
       ),
     );
-    async function propose(content: string) {
+    async function request(content: string) {
       const revision = (await read()).revision;
       const adoptionUpdateBase64 = Buffer.from(
         replace(await open(), content),
       ).toString("base64");
-      return runWithRequestContext(frontend, () =>
-        adopt.run({ id, revision, adoptionUpdateBase64 }, frontend),
-      );
+      return () =>
+        runWithRequestContext(frontend, () =>
+          adopt.run({ id, revision, adoptionUpdateBase64 }, frontend),
+        );
     }
+    const propose = async (content: string) => (await request(content))();
     async function changeBudget(find = "Budget", replace = "Budget approved") {
       const baseRevision = (await read()).revision;
       await runWithRequestContext(frontend, () =>
@@ -4721,6 +4723,7 @@ describe("saves authored in a collaborative editor", () => {
       id,
       read,
       open,
+      request,
       propose,
       changeBudget,
       capture,
@@ -5038,6 +5041,285 @@ describe("saves authored in a collaborative editor", () => {
     const second = await page.capture("The plan for", "two");
     await first();
     expect((await second()).content).toBe("The plan for please");
+  });
+
+  it.each([
+    ["Plan", "Plan now please", "Plan now"],
+    ["Plan today", "Plan big today", "Plan huge today"],
+    ["Plan", "Plan\nBig step", "Plan\nHuge step"],
+    ["Plan", "Plan now please", "Plan now", " unsaved"],
+  ])(
+    "keeps a fresh tab's correction of a page typed on since its last adoption (%j, %j, %j)",
+    async (adopted, saved, corrected, unsaved = "") => {
+      const page = await openPage(adopted);
+      await (
+        await page.capture(saved, "first")
+      )();
+      await page.type(saved + unsaved);
+      const tracker = createAuthoredContentBase();
+      tracker.observed(saved + unsaved, await page.read());
+      const save = await page.capture(corrected + unsaved, "fresh", 1, tracker);
+      expect((await save()).content).toBe(corrected + unsaved);
+    },
+  );
+
+  it("keeps an agent's word a fresh tab never showed", async () => {
+    const page = await openPage("Plan\nBudget");
+    const saved = await page.changeBudget();
+    const tracker = createAuthoredContentBase();
+    tracker.observed("Plan\nBudget", saved);
+    const save = await page.capture("Plan now\nBudget", "fresh", 1, tracker);
+    expect((await save()).content).toBe("Plan now\nBudget approved");
+  });
+
+  it("keeps an agent's two changes and a word replaced before they showed", async () => {
+    const page = await openPage("Plan\nBudget\nSchedule");
+    const { revision } = await page.read();
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocumentAction.run(
+        {
+          id: page.id,
+          baseRevision: revision,
+          idempotencyKey: nextId("both"),
+          contextModeOverride: "off",
+          edits: [
+            { find: "Budget", replace: "Budget approved" },
+            { find: "Schedule", replace: "Schedule confirmed" },
+          ],
+        },
+        { caller: "mcp", userEmail: OWNER },
+      ),
+    );
+    const first = await page.capture("Plan\nBudget today\nSchedule", "writer");
+    const second = await page.capture(
+      "Plan\nBudget tomorrow\nSchedule",
+      "writer",
+      2,
+    );
+    await first();
+    expect((await second()).content).toBe(
+      "Plan\nBudget tomorrow approved\nSchedule confirmed",
+    );
+  });
+
+  it.each([
+    ["was corrected there", true, true, "Plan\ncall Rob"],
+    ["never held it", false, true, "Plan\ncall Rob\ncall Bob"],
+    [
+      "isn't confirmed to have held it",
+      true,
+      false,
+      "Plan\ncall Rob\ncall Bob",
+    ],
+  ])(
+    "keeps another tab's saved line unless the live copy %s",
+    async (_, reachesLive, confirmed, expected) => {
+      const page = await openPage("Plan");
+      const first = await page.capture("Plan\ncall Bob", "one");
+      const second = await page.capture("Plan\ncall Rob", "two");
+      if (reachesLive && confirmed) await page.type("Plan\ncall Bob");
+      await first();
+      if (reachesLive && !confirmed) await page.type("Plan\ncall Bob");
+      await page.type("Plan\ncall Rob");
+      expect((await second()).content).toBe(expected);
+    },
+  );
+
+  it.each([false, true])(
+    "keeps a deletion saved before another tab's added word (writer between %s)",
+    async (between) => {
+      const page = await openPage("The plan for now\nBudget");
+      const added = await page.capture(
+        "The plan for now please\nBudget",
+        "one",
+      );
+      const other = await page.capture(
+        "The plan for now\nBudget theirs",
+        "three",
+      );
+      const deleted = await page.capture("The plan for\nBudget", "two");
+      await deleted();
+      if (between) await other();
+      expect((await added()).content).toBe(
+        `The plan for please\nBudget${between ? " theirs" : ""}`,
+      );
+    },
+  );
+
+  it("keeps a deletion when an added word and another writer were saved first", async () => {
+    const page = await openPage("The plan for now\nBudget");
+    const added = await page.capture("The plan for now please\nBudget", "one");
+    const other = await page.capture(
+      "The plan for now\nBudget theirs",
+      "three",
+    );
+    const deleted = await page.capture("The plan for\nBudget", "two");
+    await added();
+    await other();
+    expect((await deleted()).content).toBe(
+      "The plan for please\nBudget theirs",
+    );
+  });
+
+  it("takes in an agent's word beside words typed and saved on the older page", async () => {
+    const page = await openPage("Plan\nBudget");
+    await page.changeBudget("Plan", "Plan approved");
+    const first = await page.capture("Plan mine\nBudget", "writer");
+    const other = await page.capture("Plan\nBudget theirs", "other");
+    await page.type("Plan mine\nBudget theirs");
+    await first();
+    const saved = await other();
+    expect(saved.content).toBe("Plan mine approved\nBudget theirs");
+    expect(await page.propose(saved.content)).toMatchObject({
+      status: "adopted",
+    });
+  });
+
+  it("takes in an agent's word on a page with long lines typed on the older page", async () => {
+    const mine = "mine_".repeat(12);
+    const theirs = "theirs_".repeat(8);
+    const page = await openPage("P1 alpha\nP2 beta");
+    await page.changeBudget("P1 alpha", "P1 alpha approved");
+    const first = await page.capture(`P1 alpha ${mine}\nP2 beta`, "writer");
+    const other = await page.capture(`P1 alpha\nP2 beta ${theirs}`, "other");
+    await first();
+    const saved = await other();
+    await page.type(`P1 alpha ${mine}\nP2 beta ${theirs}`);
+    expect(await page.propose(saved.content)).toMatchObject({
+      status: "adopted",
+    });
+    const live = await page.open();
+    expect(live.getXmlFragment("default").toJSON()).toContain("approved");
+    live.destroy();
+  });
+
+  it.each([
+    ["typed", "Plan mine more\nBudget theirs"],
+    ["deleted", "Plan\nBudget theirs"],
+  ])(
+    "asks the editor to plan again when a word is %s before the server decides",
+    async (_, live) => {
+      const page = await openPage("Plan\nBudget");
+      await page.changeBudget("Plan", "Plan approved");
+      const first = await page.capture("Plan mine\nBudget", "writer");
+      const other = await page.capture("Plan\nBudget theirs", "other");
+      await page.type("Plan mine\nBudget theirs");
+      await first();
+      const saved = await other();
+      const submit = await page.request(saved.content);
+      await page.type(live);
+      expect(await submit()).toMatchObject({ status: "rebase" });
+      const now = await page.open();
+      expect(now.getXmlFragment("default").toJSON()).toBe(
+        live
+          .split("\n")
+          .map((line) => `<paragraph>${line}</paragraph>`)
+          .join(""),
+      );
+      now.destroy();
+    },
+  );
+
+  it("takes an agent's word in once when two editors ask at the same time", async () => {
+    const page = await openPage("Plan\nBudget");
+    await page.changeBudget("Plan", "Plan approved");
+    const first = await page.capture("Plan mine\nBudget", "writer");
+    await page.type("Plan mine\nBudget");
+    const saved = await first();
+    const requests = [
+      await page.request(saved.content),
+      await page.request(saved.content),
+    ];
+    const answers = await Promise.all(requests.map((submit) => submit()));
+    expect(answers.map(({ status }) => status).sort()).toEqual([
+      "adopted",
+      "already-adopted",
+    ]);
+    const now = await page.open();
+    expect(now.getXmlFragment("default").toJSON()).toBe(
+      "<paragraph>Plan mine approved</paragraph><paragraph>Budget</paragraph>",
+    );
+    now.destroy();
+  });
+
+  it.each([
+    ["Keep\nDraft", "Keep\nDraft WA", "Keep Z\nDraft WA"],
+    ["Keep\nDraft\nEnd", "Keep\nDraft WA\nEnd", "Keep Z\nDraft WA\nEnd"],
+  ])(
+    "saves a word typed in a paragraph an agent deleted, and the next word too: %j",
+    async (initial, typed, next) => {
+      const page = await openPage(initial);
+      const save = await page.capture(typed, "a");
+      await page.changeBudget("Draft", "");
+      await page.type(typed);
+      expect((await save()).content).toBe(typed);
+
+      const fresh = createAuthoredContentBase();
+      fresh.observed(typed, await page.read());
+      const saveNext = await page.capture(next, "fresh", 1, fresh);
+      await page.type(next);
+      expect((await saveNext()).content).toBe(next);
+    },
+  );
+
+  it("sends no older draft to History once a later save holds its words", async () => {
+    const page = await openPage("Alpha");
+    const late = await page.capture("Alpha A1 A2", "a", 20);
+    const newest = await page.capture("Alpha A1 A2 A3", "a", 30);
+    expect((await newest()).content).toBe("Alpha A1 A2 A3");
+    expect((await late()).content).toBe("Alpha A1 A2 A3");
+    const kinds = await getDb()
+      .select({ kind: schema.documentVersions.checkpointKind })
+      .from(schema.documentVersions)
+      .where(eq(schema.documentVersions.documentId, page.id));
+    expect(kinds.filter((row) => row.kind === "recovery")).toEqual([]);
+  });
+
+  it("leaves a paragraph deleted when the live copy no longer shows the edit", async () => {
+    const page = await openPage("Keep\nDraft");
+    const save = await page.capture("Keep\nDraft WA", "a");
+    await page.changeBudget("Draft", "");
+    expect((await save()).content).toBe("Keep\n");
+    expect((await page.read()).content).toBe("Keep\n");
+  });
+
+  it.each([
+    ["Plan CW", "Plan agent CW ZW"],
+    ["Plan CW", "Plan CW ZW agent"],
+    ["Plan CW", "Plan CW ZW agent\nBudget AW"],
+  ])(
+    "keeps a word once when its page took in an agent's change between two saves (%s, %s)",
+    async (typed, later) => {
+      const page = await openPage("Plan\nBudget");
+      const first = await page.capture(`${typed}\nBudget`, "c", 1);
+      await page.changeBudget("Plan", "Plan agent");
+      const agentBody = await page.read();
+      await first();
+      // The live copy takes in the agent's body, so the next save names it.
+      const next = later.includes("\n") ? later : `${later}\nBudget`;
+      const second = await page.capture(next, "c", 2, {
+        ...createAuthoredContentBase(),
+        base: () => ({ ...agentBody, observed: true as const }),
+      });
+      await page.type(next);
+      const saved = (await second()).content;
+      for (const word of ["CW", "agent", "ZW", "Budget"])
+        expect(saved.split(word)).toHaveLength(2);
+    },
+  );
+
+  it("takes an agent's change into an idle page touched after the agent saved", async () => {
+    const page = await openPage("Plan\nBudget");
+    const saved = await page.changeBudget();
+    const collab = await import("@agent-native/core/collab");
+    const touch = await page.open();
+    // Nothing in the text changes, as when a tab sends its own copy again.
+    touch.getMap("idle").set("seen", true);
+    await collab.applyUpdate(page.id, Y.encodeStateAsUpdate(touch));
+    touch.destroy();
+    expect(await page.propose(saved.content)).toMatchObject({
+      status: "adopted",
+    });
   });
 
   it("keeps different words typed in two tabs", async () => {

@@ -48,6 +48,7 @@ import {
   findDocumentBodyIntent,
   preserveDocumentBodyIntent,
   readDocumentBodyIntents,
+  readSavedBodies,
   recordDocumentBodyIntent,
 } from "../server/lib/document-body-intents.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
@@ -65,6 +66,7 @@ import {
   liveBodyWriterGateForRow,
   liveBodyWriterPageColumns,
 } from "../server/lib/live-body-writer.js";
+import { livePageWithUnseenWrites } from "../server/lib/live-page.js";
 import {
   syncPrivateBodyReferences,
   syncPrivateIconReference,
@@ -82,9 +84,18 @@ import {
   addsOnlyTo,
   bodyHoldsChanges,
   mergeDocumentBodyIntents,
+  withoutChange,
+  changedBlocksBetween,
 } from "../shared/document-intent-merge.js";
-import { compareLiveBody, materializeLiveBody } from "../shared/live-body.js";
-import { mergeMarkerFallbackBlocks } from "../shared/marker-fallback-block-merge.js";
+import {
+  compareLiveBody,
+  materializeLiveBody,
+  type LiveBody,
+} from "../shared/live-body.js";
+import {
+  mergeKeepingEditedBlocks,
+  mergeMarkerFallbackBlocks,
+} from "../shared/marker-fallback-block-merge.js";
 import { inspectNfmFidelity } from "../shared/nfm.js";
 import {
   lockPrimaryBlocksFields,
@@ -293,13 +304,43 @@ function liveHoldsOutsideWrite(
   }
 }
 
+/** The page the server's live copy shows, or null when it can't be read. */
+function liveBodyOf(collabState: Uint8Array): LiveBody | null {
+  const liveDoc = new Y.Doc();
+  try {
+    Y.applyUpdate(liveDoc, collabState);
+    return materializeLiveBody(liveDoc);
+  } catch {
+    // coercion-ok: an undecodable live copy proves nothing, so the save merges
+    return null;
+  } finally {
+    liveDoc.destroy();
+  }
+}
+
+/** Whether the server's live copy shows exactly `body`. */
+function liveCopyShows(collabState: Uint8Array, body: string): boolean {
+  const liveDoc = new Y.Doc();
+  try {
+    Y.applyUpdate(liveDoc, collabState);
+    const parity = compareLiveBody(materializeLiveBody(liveDoc), body);
+    return parity === "match" || parity === "equivalent";
+  } catch {
+    // coercion-ok: an undecodable live copy proves nothing, so the save merges
+    return false;
+  } finally {
+    liveDoc.destroy();
+  }
+}
+
 const MAX_OUTSIDE_COMMITS = 6;
 const MAX_SHOWN_BODIES = 4;
+const MAX_REBUILT_BODIES = 256;
 
 // A queued edit can already include this writer's last insertion while
-// missing the outside insertions merged into that save. Another tab, or this
-// one before a reload, can have saved text this page shows too. Reconstruct
-// that previous body only if it matches its recorded candidate exactly.
+// missing the outside changes merged into that save. Another tab, or this one
+// before a reload, can have saved text this page shows too. Reconstruct that
+// previous body only if it matches its recorded candidate exactly.
 async function queuedEditBase(args: {
   db: ReturnType<typeof getDb>;
   ownerEmail: string;
@@ -313,100 +354,105 @@ async function queuedEditBase(args: {
   revision: number;
   priorIntents: Awaited<ReturnType<typeof readDocumentBodyIntents>>;
 }): Promise<string> {
-  const { base, writerId, generation } = args;
+  const { base, candidate, writerId, generation } = args;
   if (generation === undefined) return base;
   const commits = args.priorIntents.filter((intent) => intent.canonicalChanged);
-
-  const contentAt = async (revision: number): Promise<string | undefined> => {
-    if (revision === args.baseRevision) return base;
-    if (revision === args.revision) return args.current;
-    const versions = schema.documentVersions;
-    const rows = await args.db
-      .select({ content: versions.content })
-      .from(versions)
-      .where(
-        and(
-          eq(versions.ownerEmail, args.ownerEmail),
-          eq(versions.documentId, args.documentId),
-          eq(versions.bodyRevision, revision),
-          eq(versions.checkpointKind, "after"),
-        ),
-      )
-      .orderBy(asc(versions.createdAt), asc(versions.id))
-      .limit(1);
-    const row = rows.length > 0 ? rows[0] : undefined;
-    return row?.content;
-  };
-
-  const recordedCandidate = async (
-    commit: (typeof commits)[number],
-  ): Promise<string | undefined> => {
-    const outside = commits.filter(
-      (entry) =>
-        entry.writerId !== commit.writerId &&
-        entry.committedRevision < commit.committedRevision,
-    );
-    if (outside.length > MAX_OUTSIDE_COMMITS) return undefined;
-    const intent = await findDocumentBodyIntent({
-      db: args.db,
-      ownerEmail: args.ownerEmail,
-      documentId: args.documentId,
-      writerId: commit.writerId,
-      operationId: commit.operationId,
-    });
-    const saved = await contentAt(commit.committedRevision);
-    if (!intent || saved === undefined) return undefined;
-    // Collaboration may or may not have shown the editor each outside
-    // insertion before that save, so its recorded candidate decides.
-    let bodies = [saved];
-    for (const entry of outside.reverse()) {
-      const before = await contentAt(entry.committedRevision - 1);
-      const after = await contentAt(entry.committedRevision);
-      if (before === undefined || after === undefined) return undefined;
-      const changes = new DiffMatchPatch()
-        .diff_main(before, after, false)
-        .filter(([op]) => op !== 0);
-      const change = changes.length === 1 ? changes[0] : undefined;
-      if (!change || change[0] !== DIFF_INSERT) continue;
-      const addition = change[1];
-      bodies = bodies.flatMap((body) => {
-        const at = body.lastIndexOf(addition);
-        return at < 0
-          ? [body]
-          : [body, body.slice(0, at) + body.slice(at + addition.length)];
-      });
-    }
-    return bodies.find(
-      (body) => documentContentHash(body) === intent.candidateHash,
-    );
-  };
-
   const own = commits.filter((intent) => intent.writerId === writerId);
   const last = own.length > 0 ? own[own.length - 1] : undefined;
-  if (last) {
-    return last.generation !== undefined &&
-      last.generation < generation &&
-      last.authoredBaseRevision === args.baseRevision
-      ? ((await recordedCandidate(last)) ?? base)
-      : base;
-  }
-  const shown = commits
+  if (last && (last.generation === undefined || last.generation >= generation))
+    return base;
+  const saves = (
+    last
+      ? [last]
+      : commits
+          .filter((intent) => intent.writerId.startsWith("browser:"))
+          .slice(-MAX_SHOWN_BODIES)
+          .reverse()
+  )
     .filter(
-      (intent) =>
-        intent.writerId.startsWith("browser:") &&
-        intent.authoredBaseRevision === args.baseRevision,
+      (save) =>
+        save.authoredBaseRevision <= args.baseRevision &&
+        args.baseRevision - save.authoredBaseRevision <= MAX_OUTSIDE_COMMITS,
     )
-    .slice(-MAX_SHOWN_BODIES)
-    .reverse();
-  for (const commit of shown) {
-    const body = await recordedCandidate(commit);
+    .map((save) => ({
+      save,
+      // Changes this page has seen by now, but maybe not when it saved.
+      seenSince: Array.from(
+        { length: args.baseRevision - save.authoredBaseRevision },
+        (_, index) => args.baseRevision - index,
+      ),
+      outside: commits
+        .filter(
+          (entry) =>
+            entry.writerId !== save.writerId &&
+            entry.committedRevision < save.committedRevision,
+        )
+        .reverse(),
+    }))
+    .filter(({ outside }) => outside.length <= MAX_OUTSIDE_COMMITS);
+
+  const revisions = new Set(
+    saves.flatMap(({ save, outside, seenSince }) => [
+      save.committedRevision,
+      ...[
+        ...outside.map((entry) => entry.committedRevision),
+        ...seenSince,
+      ].flatMap((revision) => [revision - 1, revision]),
+    ]),
+  );
+  revisions.delete(args.baseRevision);
+  revisions.delete(args.revision);
+  const saved = await readSavedBodies({
+    db: args.db,
+    ownerEmail: args.ownerEmail,
+    documentId: args.documentId,
+    revisions: [...revisions],
+  });
+  const contentAt = (revision: number): string | undefined =>
+    revision === args.baseRevision
+      ? base
+      : revision === args.revision
+        ? args.current
+        : saved.get(revision)?.content;
+
+  // Each body with any of the changes that made `changes` taken back out.
+  const without = (body: string, changes: number[]): string[] => {
+    const bodies = new Set([body]);
+    for (const revision of changes) {
+      const before = contentAt(revision - 1);
+      const after = contentAt(revision);
+      if (before === undefined || after === undefined) continue;
+      for (const entry of [...bodies]) {
+        if (bodies.size >= MAX_REBUILT_BODIES) break;
+        for (const rebuilt of withoutChange(entry, before, after))
+          bodies.add(rebuilt);
+      }
+    }
+    return [...bodies];
+  };
+  for (const { save, outside, seenSince } of saves) {
+    const committed = contentAt(save.committedRevision);
+    if (committed === undefined) continue;
+    // Collaboration may or may not have shown the editor each outside change
+    // before that save, so its recorded candidate decides.
+    const body = without(
+      committed,
+      outside.map((entry) => entry.committedRevision),
+    ).find((entry) =>
+      without(entry, seenSince).some(
+        (sent) => documentContentHash(sent) === save.candidateHash,
+      ),
+    );
     if (body === undefined) continue;
-    if (addsOnlyTo(body, args.candidate)) return body;
+    if (last) return body;
+    // Another tab's text only stands in for the base when nothing was deleted
+    // from the page in it. Its deletion would read as text typed here.
+    if (!addsOnlyTo(base, body)) continue;
+    if (addsOnlyTo(body, candidate)) return body;
     // An older copy of that text adds nothing to it. One with words deleted
     // from the page isn't such a copy.
-    if (addsOnlyTo(base, args.candidate) && addsOnlyTo(args.candidate, body)) {
-      return args.candidate;
-    }
+    if (addsOnlyTo(base, candidate) && addsOnlyTo(candidate, body))
+      return candidate;
   }
   return base;
 }
@@ -808,6 +854,9 @@ const updateDocumentAction = defineAction({
       ),
     authoredBaseRevision: z.string().optional(),
     authoredBaseObserved: z.literal(true).optional(),
+    // The server's live copy took in all of the editor's typing up to this
+    // body before the editor sent it.
+    authoredLiveSynced: z.literal(true).optional(),
     // Body copies take any length `content` takes. A tighter cap here refused
     // every editor save of a longer page, so the editor retried until closed.
     authoredBaseContent: z.string().optional(),
@@ -964,6 +1013,7 @@ const updateDocumentAction = defineAction({
       ];
       if (
         (args.authoredBaseObserved ||
+          args.authoredLiveSynced ||
           authoredFields.some((value) => value !== undefined)) &&
         (authoredFields.some((value) => value === undefined) ||
           args.content === undefined ||
@@ -1828,15 +1878,11 @@ const updateDocumentAction = defineAction({
             } catch (error) {
               if (error instanceof CollabStateMalformedError) {
                 console.warn(
-                  "update-document: malformed collab adoption state; preserving candidate in History",
+                  "update-document: malformed collab adoption state; saving on the editor's own base",
                 );
-                await preserveUnmergedContent(
-                  authoredCandidateContent ?? content,
-                  "provenance",
-                );
-                return;
+              } else {
+                throw error;
               }
-              throw error;
             }
           }
           let effectiveAuthoredBase = authoredBase;
@@ -1872,7 +1918,55 @@ const updateDocumentAction = defineAction({
               .limit(1);
             return !!outside;
           };
+          // The marker names a revision only once the live copy held that body.
+          // When it names the saved one, what the live copy lacks was changed
+          // there on purpose, whichever older body this editor names.
+          let livePage: string | null = null;
+          let liveSynced = false;
           if (
+            collabAdoptionState &&
+            authoredBase &&
+            authoredCandidateContent !== undefined
+          ) {
+            const live = liveBodyOf(collabAdoptionState.state);
+            if (live?.kind === "body") {
+              const parity = compareLiveBody(live, authoredCandidateContent);
+              const same = parity === "match" || parity === "equivalent";
+              liveSynced = same || args.authoredLiveSynced === true;
+              if (
+                liveSynced &&
+                collabAdoptionState.adoptedRevision &&
+                collabAdoptionState.adoptedBody !== null
+              )
+                livePage = await livePageWithUnseenWrites({
+                  db: dbTx,
+                  ownerEmail,
+                  documentId: id,
+                  writerId: `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`,
+                  live: same ? authoredCandidateContent : live.markdown,
+                  marker: {
+                    revision: collabAdoptionState.adoptedRevision,
+                    body: collabAdoptionState.adoptedBody,
+                  },
+                  current: historyBefore,
+                });
+            }
+          }
+          const editsSavedBody =
+            livePage === null &&
+            !!authoredBase &&
+            authoredCandidateContent !== undefined &&
+            authoredBase.revision < historyBefore.bodyRevision &&
+            collabAdoptionState?.adoptedRevision === currentDocRevisionToken &&
+            liveCopyShows(collabAdoptionState.state, authoredCandidateContent);
+          if (editsSavedBody) {
+            effectiveAuthoredBase = {
+              revision: historyBefore.bodyRevision,
+              contentHash: documentContentHash(historyBefore.content),
+            };
+            effectiveAuthoredBaseContent = historyBefore.content;
+          } else if (
+            livePage === null &&
             !observed &&
             collabAdoptionState &&
             authoredBase &&
@@ -1998,7 +2092,18 @@ const updateDocumentAction = defineAction({
                 { status: "resolved" }
               >
             | undefined;
-          if (
+          if (livePage !== null) {
+            content = livePage;
+            intentMerge = {
+              status: "resolved",
+              content,
+              changedBlockIndexes: changedBlocksBetween(
+                historyBefore.content,
+                content,
+              ),
+              displaced: false,
+            };
+          } else if (
             effectiveAuthoredBase &&
             effectiveAuthoredBaseContent !== undefined &&
             authoredCandidateContent !== undefined &&
@@ -2053,13 +2158,24 @@ const updateDocumentAction = defineAction({
               priorIntents,
             });
             if (resolved.status === "preservation-required") {
+              const bodies = {
+                baseContent: mergeBase,
+                candidateContent: authoredCandidateContent,
+                currentContent: historyBefore.content,
+              };
+              // A paragraph typed in here while another writer deleted it. The
+              // live copy still shows it to everyone, so setting it aside
+              // would leave this page unable to save anything after it.
               const blockMerged =
                 protectConcurrent &&
-                mergeMarkerFallbackBlocks({
-                  baseContent: mergeBase,
-                  candidateContent: authoredCandidateContent,
-                  currentContent: historyBefore.content,
-                });
+                (mergeMarkerFallbackBlocks(bodies) ??
+                  (collabAdoptionState &&
+                  liveCopyShows(
+                    collabAdoptionState.state,
+                    authoredCandidateContent,
+                  )
+                    ? mergeKeepingEditedBlocks(bodies)
+                    : null));
               if (!blockMerged) {
                 await preserveUnmergedContent(
                   authoredCandidateContent,
@@ -2392,6 +2508,7 @@ const updateDocumentAction = defineAction({
                 historyBefore.bodyRevision + (lockedContentChanged ? 1 : 0),
               changedBlockIndexes: intentMerge.changedBlockIndexes,
               canonicalChanged: lockedContentChanged,
+              liveSynced: livePage !== null,
               displacedCheckpointId,
               now: updatedAt,
             });
