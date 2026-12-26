@@ -101,7 +101,7 @@ export const deckcraft: AppGuide = {
       "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. We couldn’t confirm editing a deck together live. It counts as zero, and either answer leaves its Features letter the same.",
     ],
     [
-      "We couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.",
+      "Homebrew lists a new version of PowerPoint for Mac in each of the 12 months we checked.",
     ],
     [
       "DeckCraft’s web edition passed all three steps with 12 of 19 published PowerPoint files: 12 looked right in DeckCraft, all 19 opened in PowerPoint with our edit in place, and 18 copies looked right in PowerPoint.",

@@ -23,11 +23,11 @@ export const warp: GuideData = {
       {
         id: "suggestions",
         name: "Suggestions as you type",
-        values: ["verified", "unknown", "partial"],
-        note: "Warp suggests commands and completes them as you type. In Ghostty, a shell such as Fish can do this. We haven’t confirmed whether Ghostty does it by itself. iTerm2 can suggest commands from your history, but only once you install its shell integration.",
+        values: ["verified", "missing", "partial"],
+        note: "Warp suggests commands and completes them as you type. Ghostty itself does not; a shell such as Fish can suggest commands in either terminal. iTerm2 can suggest commands from your history, but only once you install its shell integration.",
         sources: [
           "https://github.com/warpdotdev/warp/blob/8d8c6aaa2055b581cbfde79a76819257913f072a/crates/warp_completer/src/completer/suggest/mod.rs#L620-L624",
-          "",
+          "https://ghostty.org/docs/features/shell-integration",
           "https://iterm2.com/documentation-one-page.html",
         ],
       },

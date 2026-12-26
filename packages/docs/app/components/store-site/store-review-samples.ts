@@ -1,3 +1,11 @@
+import { reviewOriginal } from "./guides";
+import type { AppGuide } from "./guides/types";
+import {
+  feedbackFor,
+  feedbackSummary,
+  reportKinds,
+  type Reports,
+} from "./store-community-data";
 import {
   assembleFeatureRows,
   featureReport,
@@ -21,157 +29,525 @@ export type ReviewSample = {
     name: string;
     values: readonly [Status, Status];
   }[];
-  chart: {
-    title: string;
-    label: string;
-    /** Parts of one whole, best result first. */
-    bars: readonly Bar[];
-  };
-  releases: {
-    since: string;
-    /** Every dated release, without previews and nightly builds. */
-    dates: readonly string[];
-  };
+  /** Rows in the complete table, including any additional checklist. */
+  count: number;
+  chart:
+    | undefined
+    | {
+        title: string;
+        label: string;
+        /** Parts of one whole, best result first. */
+        bars: readonly Bar[];
+      };
+  releases: DatedReleases | undefined;
+  note:
+    | { heading: string; text: string; reports?: Reports; anchor?: string }
+    | undefined;
+};
+type DatedReleases = {
+  since: string;
+  /** Every dated release, without previews and nightly builds. */
+  dates: readonly string[];
 };
 
-/** Apps without an entry keep the plain button to their review. */
-export const reviewSamples: Partial<Record<string, ReviewSample>> = {
-  figcraft: {
-    apps: ["FigCraft", "Figma"],
-    features: [
-      {
-        id: "components",
-        name: "Reusable components",
-        values: ["verified", "verified"],
-      },
-      {
-        id: "open-figma",
-        name: "Open Figma files",
-        values: ["partial", "verified"],
-      },
-      {
-        id: "libraries",
-        name: "Shared libraries",
-        values: ["partial", "verified"],
-      },
+// Pick jobs by stable row ID. Names and both answers come from the review.
+const selections: Partial<Record<string, readonly [string, string, string]>> = {
+  figcraft: ["components", "open-figma", "libraries"],
+  photocraft: ["curves", "psd-handoff", "plugins"],
+  immich: ["locked-folder", "group-photos-by-face", "editing"],
+  openpencil: ["auto-layout", "open-figma", "prototypes"],
+  vectorcraft: ["edit-svg-files", "open-ai-files", "share-a-link-for-comments"],
+  lightcraft: ["light-and-color", "open-raw-photos", "remove-objects"],
+  designcraft: ["parent-pages", "open-indd-files", "save-indd-files"],
+  comfyui: [
+    "pictures-from-a-description",
+    "follow-a-reference-picture",
+    "works-without-setting-up-a-model",
+  ],
+  squoosh: ["shrink-jpeg-photos", "convert-to-webp", "shrink-svg-files"],
+  cadcraft: ["hatches", "dwg-files", "3d-modeling"],
+  solidcraft: ["step-files", "exploded-views", "machining"],
+  texturecraft: ["layer-masks", "pen-pressure", "painter-projects"],
+  materialcraft: ["blur", "outside-fonts", "publish-sbsar"],
+  svgedit: ["edit-svg-files", "gradients", "open-ai-files"],
+  compositor: ["masks", "open-psd", "smart-filters"],
+  t3: ["terminal", "comment-lines", "shared-chat"],
+  "code-server": ["terminal", "extensions", "containers"],
+  zed: ["git", "debugging", "notebooks"],
+  ghostty: ["split-panes", "search-output", "windows"],
+  opencode: ["skills", "helper-agents", "scheduled-cloud"],
+  openclaw: ["skills", "mcp", "schedules"],
+  musescore: ["midi-entry", "pdf-parts", "sib-files"],
+  audacity: ["recording", "wav-mix", "macros"],
+  hyperframes: ["titles", "mattes", "mp4"],
+  filmcraft: ["trims", "multicam", "captions"],
+  soundcraft: ["fades", "wav-mix", "mp3"],
+  effectcraft: ["titles", "mattes", "mp4"],
+  appflowy: ["boards", "comments", "publish"],
+  memos: ["search", "checklists", "lock-note"],
+  wordcraft: ["tables", "comments", "dictation"],
+  gridcraft: ["cell-formulas", "pivottables", "excel-macros"],
+  univer: ["cell-formulas", "print-sheet", "pivottables"],
+  deckcraft: ["editable-pptx-files", "presenter-view", "macro-decks"],
+  openslide: ["presenter-view", "pdf-export", "editable-pptx-files"],
+  pdfcraft: ["fill-forms", "combine-pdfs", "word-export"],
+  notecraft: ["handwriting", "open-onenote", "edit-together"],
+  stackedit: ["footnotes", "math", "export-pdf"],
+  dbeaver: ["import-csv", "diagrams", "query-plans"],
+  posthog: ["dashboards", "session-replay", "user-paths"],
+  drawdb: ["relationships", "export-sql", "sample-data"],
+  zen: ["folders-for-tabs", "two-pages-side-by-side", "chrome-extensions"],
+  brave: [
+    "chrome-web-store-extensions",
+    "import-your-bookmarks",
+    "google-account-passwords-bookmarks-and-tabs",
+  ],
+  syncthing: [
+    "work-offline",
+    "choose-what-each-computer-keeps",
+    "a-download-link-for-anyone",
+  ],
+  "open-webui": ["ask-about-picture", "ask-documents", "web-search"],
+  mailcraft: ["all-inboxes", "rules", "invites"],
+  clips: ["record", "transcripts", "phone"],
+  calendar: ["google-events", "booking", "focus"],
+  "super-productivity": ["repeating", "subtasks", "share-project"],
+};
+type Chart = NonNullable<ReviewSample["chart"]>;
+
+function results(
+  title: string,
+  label: string,
+  total: number,
+  passed: number,
+  good: string,
+  poor: string,
+  uncertain = 0,
+): Chart {
+  return {
+    title,
+    label: total + " " + label,
+    bars: [
+      { label: good, value: passed, tone: "good" },
+      ...(uncertain
+        ? [{ label: "Inconclusive", value: uncertain, tone: "fair" as const }]
+        : []),
+      { label: poor, value: total - passed - uncertain, tone: "poor" },
     ],
-    chart: {
-      title: "Working with Figma files",
-      label: "How 21 Figma designs came through FigCraft",
-      bars: [
-        { label: "Matched", value: 5, tone: "good" },
-        { label: "Looked different", value: 14, tone: "fair" },
-        { label: "Crashed on import", value: 2, tone: "poor" },
-      ],
-    },
-    releases: {
-      since: "October 2026",
-      dates: [
-        "2026-10-10",
-        "2026-10-11",
-        "2026-10-12",
-        "2026-10-12",
-        "2026-10-12",
-        "2026-10-14",
-        "2026-10-18",
-        "2026-10-20",
-        "2026-10-21",
-        "2026-10-22",
-        "2026-10-25",
-        "2026-10-28",
-        "2026-10-31",
-        "2026-11-01",
-        "2026-11-03",
-        "2026-11-05",
-        "2026-11-06",
-        "2026-11-09",
-        "2026-11-11",
-        "2026-11-12",
-        "2026-11-30",
-        "2026-12-06",
-        "2026-12-16",
-      ],
-    },
+  };
+}
+
+// The first outcome and the total refer to one test in the review, never a grade.
+const charts: Partial<Record<string, Chart>> = {
+  openpencil: results(
+    "Back in Figma",
+    "designs saved in OpenPencil on Mac and reopened in Figma",
+    20,
+    19,
+    "Matched apart from our edit",
+    "Looked different",
+  ),
+  vectorcraft: results(
+    "Illustrator drawings",
+    "SVG drawings tested with Illustrator",
+    20,
+    11,
+    "Passed",
+    "Failed",
+    1,
+  ),
+  lightcraft: results(
+    "RAW photo exports",
+    "web batches that included a 42 MP photo",
+    8,
+    2,
+    "Didn’t crash",
+    "Crashed",
+  ),
+  designcraft: results(
+    "InDesign layouts",
+    "IDML layouts sent back from the web edition",
+    16,
+    5,
+    "Passed",
+    "Failed",
+  ),
+  cadcraft: results(
+    "AutoCAD drawings",
+    "drawings tested in the web edition",
+    20,
+    0,
+    "Passed",
+    "Failed",
+  ),
+  materialcraft: results(
+    "Back in Designer",
+    "projects edited in the web edition and checked by two AI reviewers",
+    12,
+    4,
+    "Kept the edit and looked right to both",
+    "Didn’t meet both conditions",
+  ),
+  svgedit: results(
+    "Illustrator drawings",
+    "SVG drawings tested with Illustrator",
+    20,
+    13,
+    "Passed",
+    "Failed",
+  ),
+  compositor: results(
+    "Photoshop templates",
+    "templates checked in Compositor and back in Photoshop",
+    19,
+    10,
+    "Kept the edit and looked right",
+    "Looked different",
+  ),
+  "code-server": results(
+    "Extension catalog",
+    "popular VS Code extensions checked on Open VSX",
+    50,
+    36,
+    "Listed",
+    "Not listed",
+  ),
+  audacity: results(
+    "Back in Audition",
+    "short mono WAV files edited in Audacity",
+    20,
+    20,
+    "Edit intact",
+    "Edit lost",
+  ),
+  filmcraft: results(
+    "Timeline imports",
+    "OpenTimelineIO timelines opened in the web edition",
+    12,
+    0,
+    "Footage linked",
+    "Footage missing",
+  ),
+  soundcraft: results(
+    "Back in Audition",
+    "short mono WAV files edited in SoundCraft",
+    20,
+    20,
+    "Edit intact",
+    "Edit lost",
+  ),
+  effectcraft: results(
+    "After Effects projects",
+    "projects we made and opened in the web edition",
+    20,
+    0,
+    "Opened intact",
+    "Missing footage",
+  ),
+  appflowy: results(
+    "Back in Notion",
+    "pages we edited and returned as Markdown",
+    12,
+    0,
+    "Looked right",
+    "Formatting changed",
+  ),
+  wordcraft: results(
+    "Back in Word",
+    "GOV.UK documents edited in the web edition",
+    12,
+    9,
+    "Looked right",
+    "Looked different",
+  ),
+  gridcraft: results(
+    "Excel workbooks",
+    "workbooks checked in the web edition and back in Excel",
+    20,
+    6,
+    "Kept the edit and looked right",
+    "Didn’t pass",
+  ),
+  deckcraft: results(
+    "PowerPoint decks",
+    "decks checked in the web edition, five slides each",
+    19,
+    12,
+    "Looked right",
+    "Looked different",
+  ),
+  pdfcraft: results(
+    "PDF edits",
+    "PDFs checked after page edits in the web edition",
+    23,
+    10,
+    "Looked right",
+    "Looked different",
+    7,
+  ),
+  notecraft: results(
+    "OneNote imports",
+    "notebooks converted with the Mac tool",
+    5,
+    3,
+    "No missing items flagged",
+    "Missing pictures or files flagged",
+  ),
+  stackedit: results(
+    "Markdown edits",
+    "files edited, exported and checked in Typora",
+    20,
+    11,
+    "Passed",
+    "Failed",
+  ),
+  drawdb: results(
+    "Database diagrams",
+    "published DBML designs tested in drawDB",
+    16,
+    2,
+    "Came back complete",
+    "Didn’t open or came back incomplete",
+  ),
+  calendar: results(
+    "Calendar imports",
+    "sample files with repeating events",
+    4,
+    0,
+    "Imported",
+    "Rejected",
+  ),
+  figcraft: {
+    title: "Working with Figma files",
+    label: "How 21 Figma designs came through FigCraft",
+    bars: [
+      { label: "Matched", value: 5, tone: "good" },
+      { label: "Looked different", value: 14, tone: "fair" },
+      { label: "Crashed on import", value: 2, tone: "poor" },
+    ],
   },
   photocraft: {
-    apps: ["PhotoCraft", "Photoshop"],
-    features: [
-      {
-        id: "curves",
-        name: "Curves adjustment layers",
-        values: ["verified", "verified"],
-      },
-      {
-        id: "psd-handoff",
-        name: "Text and masks in saved PSDs",
-        values: ["partial", "verified"],
-      },
-      {
-        id: "plugins",
-        name: "Photoshop UXP panels",
-        values: ["missing", "verified"],
-      },
+    title: "PSD compatibility",
+    label: "How 22 small PSDs looked in PhotoCraft compared with Photoshop",
+    bars: [
+      { label: "Looked identical", value: 12, tone: "good" },
+      { label: "Small differences", value: 5, tone: "fair" },
+      { label: "Larger differences", value: 5, tone: "poor" },
     ],
-    chart: {
-      title: "PSD compatibility",
-      label: "How 22 small PSDs looked in PhotoCraft compared with Photoshop",
-      bars: [
-        { label: "Looked identical", value: 12, tone: "good" },
-        { label: "Small differences", value: 5, tone: "fair" },
-        { label: "Larger differences", value: 5, tone: "poor" },
-      ],
-    },
-    releases: {
-      since: "October 2026",
-      dates: [
-        "2026-10-02",
-        "2026-10-03",
-        "2026-10-05",
-        "2026-10-07",
-        "2026-10-08",
-        "2026-10-10",
-        "2026-10-11",
-        "2026-10-12",
-        "2026-10-14",
-        "2026-10-18",
-        "2026-10-20",
-        "2026-10-21",
-        "2026-10-22",
-        "2026-10-23",
-        "2026-10-23",
-        "2026-10-25",
-        "2026-10-28",
-        "2026-10-31",
-        "2026-11-01",
-        "2026-11-03",
-        "2026-11-05",
-        "2026-11-06",
-        "2026-11-09",
-        "2026-11-11",
-        "2026-11-12",
-        "2026-12-06",
-        "2026-12-06",
-        "2026-12-07",
-        "2026-12-09",
-        "2026-12-10",
-        "2026-12-10",
-      ],
-    },
   },
 };
+const datesByApp: Partial<Record<string, DatedReleases>> = {
+  figcraft: {
+    since: "October 2026",
+    dates: [
+      "2026-10-10",
+      "2026-10-11",
+      "2026-10-12",
+      "2026-10-12",
+      "2026-10-12",
+      "2026-10-14",
+      "2026-10-18",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-25",
+      "2026-10-28",
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-03",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-30",
+      "2026-12-06",
+      "2026-12-16",
+    ],
+  },
+  photocraft: {
+    since: "October 2026",
+    dates: [
+      "2026-10-02",
+      "2026-10-03",
+      "2026-10-05",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-10",
+      "2026-10-11",
+      "2026-10-12",
+      "2026-10-14",
+      "2026-10-18",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-23",
+      "2026-10-25",
+      "2026-10-28",
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-03",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-12-06",
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-10",
+    ],
+  },
+};
+// Short paraphrases of the reports in each review. The full review links to the sources.
+const feedback: Partial<Record<string, string>> = {
+  vectorcraft:
+    "Early users like the familiar Illustrator controls. Some report missed pen strokes.",
+  immich:
+    "One user liked backing up to home storage. Another struggled to share public links.",
+  openpencil:
+    "One user replaced Figma with OpenPencil. Another found it sluggish for sketching.",
+  lightcraft:
+    "One user liked the familiar Lightroom layout. Another was disappointed by the masking.",
+  comfyui:
+    "Users like reusing workflows. Some find it hard to choose a model their computer can run.",
+  squoosh:
+    "One user more than halved a JPEG’s size with no visible loss. Another worried the web app was neglected.",
+  solidcraft:
+    "One user turned a sketch into a 3D model in minutes. Another ran into slowdowns and bugs.",
+  svgedit:
+    "In older reviews, one user liked it for occasional drawings. Another found the controls awkward.",
+  compositor:
+    "One user got a requested filter tool in a day. Another couldn’t run it on macOS 15.",
+  t3: "One user liked seeing chats only when they needed attention. Another missed features from Claude Code Desktop.",
+  "code-server":
+    "One user coded on a low-powered tablet. Another had trouble with proprietary extensions.",
+  zed: "One user liked searching and replacing across files. Another found TypeScript checks slow.",
+  ghostty:
+    "One user liked the uncluttered terminal. Another reported frequent crashes on Linux.",
+  opencode:
+    "One user liked coding with local models. Another said their small server froze at startup.",
+  openclaw:
+    "One user shared daily trip plans in WhatsApp. Another reported a costly first day with Opus.",
+  musescore:
+    "One user liked hearing notes played back. Another found the strict bar lengths frustrating.",
+  hyperframes:
+    "One developer got a useful first cut of a demo. Another found editing slow on Linux.",
+  filmcraft:
+    "One user edited video without trouble. Another couldn’t reconnect the footage.",
+  effectcraft:
+    "One user kept working on an older Mac. Another saw video memory use climb with each frame.",
+  appflowy:
+    "One user liked planning projects in lists. Another said an update broke the app for them.",
+  wordcraft:
+    "One user reported no crashes. Another saw a crash when making a heading on an M4 MacBook.",
+  gridcraft:
+    "One user found the app responsive. Another noticed lag selecting cells in large sheets.",
+  stackedit:
+    "One user liked the simple Markdown editor. Another ran into bugs editing on a phone.",
+  dbeaver:
+    "One user joined local files with DuckDB. Another found data buried deep in the sidebar.",
+  posthog:
+    "One user liked building dashboards by asking questions. Another reported slow queries.",
+  zen: "One user recommended Zen as a close substitute for Arc. Another reported occasional spikes in memory use.",
+  brave:
+    "One user stopped seeing ads. Another saw more checks asking them to prove they were human.",
+  syncthing:
+    "One user replaced Dropbox for folder syncing. Another saw more conflicts than with iCloud Drive.",
+  "open-webui":
+    "One user found it easy to set up and maintain. Another disliked the large Docker images.",
+  "super-productivity":
+    "One user liked planning and tracking time. Another reported a crash when minimizing in focus mode.",
+};
+const advice: Partial<Record<string, string>> = {
+  designcraft:
+    "Try reopening old InDesign layouts. Check headings carefully if the original fonts are missing.",
+  cadcraft:
+    "The web editor kept hatches editable in our DXF. It couldn’t open our DWG files.",
+  texturecraft:
+    "On Mac, check brush strokes on the 3D model as you paint. Don’t count on importing SBSAR materials.",
+  audacity:
+    "Reduce steady fan noise in a recording. Version 4 lacks macros for processing files in batches.",
+  soundcraft:
+    "Mix voices separately. On Mac, a sample rate mismatch cut a long recording short.",
+  memos:
+    "Keep recipes and checklists together. One user said others couldn’t tick off shared items.",
+  univer:
+    "Embed a spreadsheet in a web page. Excel import and export in a finished product cost extra.",
+  deckcraft:
+    "Rearrange slides on Mac. The web edition can’t use fonts installed on your computer.",
+  openslide:
+    "Open Slide describes batch edits with a coding agent. We found no PowerPoint importer in version 2.6.0.",
+  pdfcraft:
+    "Browse long PDFs by thumbnail on Mac. Don’t rely on it to hide sensitive text.",
+  notecraft:
+    "Convert OneNote notebooks on Mac. In our test, some highlights appeared two lines too high.",
+  drawdb:
+    "Start a diagram from SQL or DBML. Editing together in real time costs extra.",
+  mailcraft:
+    "Keep a classic Outlook layout. Check whether your employer allows other mail apps.",
+  clips:
+    "Adjust a cut after making it. New recordings are public by default unless an admin changes that.",
+};
 
+function reviewNote({ id, name }: AppGuide): ReviewSample["note"] {
+  const reports = feedback[id];
+  if (reports) {
+    const item = feedbackFor(undefined, name);
+    return {
+      heading: "What users say",
+      text: reports,
+      ...(item ? { reports: item, anchor: "#reports-" + id } : {}),
+    };
+  }
+  const verdict = advice[id];
+  if (verdict) return { heading: "Best for / Watch for", text: verdict };
+}
+
+/** Reuse the review already chosen by listingGuides. Resolve only this listing. */
+export function reviewSample(review: AppGuide): ReviewSample | undefined {
+  const ids = selections[review.id];
+  if (!ids) return;
+  const chart = charts[review.id];
+  const releases = datesByApp[review.id];
+  const note = releases ? undefined : reviewNote(review);
+  if (!chart && !releases && !note) return;
+  const apps = [review.name, reviewOriginal(review).name] as const;
+  const grid = review.table ?? featureReport(review.original, review.id);
+  if (!grid) throw new Error("Missing feature table: " + review.id);
+  const left = grid.apps.indexOf(apps[0]);
+  const right = grid.apps.indexOf(apps[1]);
+  const features = ids.map((id) => {
+    const row = grid.rows.find((entry) => entry.id === id);
+    const app = review.features?.[id]?.value ?? row?.values[left];
+    const original = row?.values[right];
+    if (!row || !app || !original)
+      throw new Error("Missing review feature: " + review.id + "/" + id);
+    return { id, name: row.name, values: [app, original] as const };
+  });
+  const table = assembleFeatureRows(review.original, {
+    ...grid,
+    apps: [...apps],
+  });
+  if (!table) throw new Error("Missing review rows: " + review.id);
+  return { apps, features, chart, releases, note, count: table.rows.length };
+}
 export const reviewSampleCopy = {
   heading: (name: string) => `Inside our full ${name} review`,
   more: (name: string) => `Read the full ${name} review`,
   all: (count: number) => `See all ${count} features`,
   features: "Features",
   development: "Active development",
-  count: ({ dates, since }: ReviewSample["releases"]) =>
-    `${dates.length} releases since ${since}`,
+  users: "Read more from users",
+  count: (record: DatedReleases) =>
+    `${record.dates.length} releases since ${record.since}`,
 };
 
 /** How many releases came out in each month, oldest first. */
-export function releasesByMonth({ dates }: ReviewSample["releases"]) {
+export function releasesByMonth({ dates }: DatedReleases) {
   const months = new Map<string, number>();
   for (const date of dates) {
     const month = new Date(date + "T00:00:00Z").toLocaleDateString("en-US", {
@@ -183,25 +559,17 @@ export function releasesByMonth({ dates }: ReviewSample["releases"]) {
   return [...months].map(([month, count]) => ({ month, count }));
 }
 
-/** How many rows the review's own table has once it's fully open. */
-export function reviewFeatureCount({ apps }: ReviewSample, original: string) {
-  const report = featureReport(original);
-  const table =
-    report && assembleFeatureRows(original, { ...report, apps: [...apps] });
-  if (!table) throw new Error("Missing feature table: " + original);
-  return table.rows.length;
-}
-
 /** Opens the review with every row of its table showing. */
 export const allFeaturesPath = (review: string) => review + "#feature-table";
 
 /** The same sample for the page's Markdown edition. */
 export function reviewSampleMarkdown(
-  { apps, features, chart, releases }: ReviewSample,
+  { apps, features, count, chart, releases, note }: ReviewSample,
   labels: Record<Status, string>,
-  all: { path: string; count: number },
+  path: string,
 ) {
   const copy = reviewSampleCopy;
+  const counts = note?.reports && feedbackSummary(note.reports).counts;
   return [
     "## " + copy.heading(apps[0]),
     "",
@@ -212,15 +580,32 @@ export function reviewSampleMarkdown(
         `| ${[name, ...values.map((value) => labels[value])].join(" | ")} |`,
     ),
     "",
-    `[${copy.all(all.count)}](${allFeaturesPath(all.path)})`,
+    `[${copy.all(count)}](${allFeaturesPath(path)})`,
     "",
-    "### " + chart.title,
-    "",
-    `${chart.label}: ${chart.bars.map((bar) => `${bar.label} ${bar.value}`).join(", ")}`,
-    "",
-    "### " + copy.development,
-    "",
-    copy.count(releases),
-    "",
+    ...(chart
+      ? [
+          "### " + chart.title,
+          "",
+          `${chart.label}: ${chart.bars.map((bar) => `${bar.label} ${bar.value}`).join(", ")}`,
+          "",
+        ]
+      : []),
+    ...(note
+      ? [
+          "### " + note.heading,
+          "",
+          note.text,
+          "",
+          ...(counts
+            ? [counts.map((n, i) => n + " " + reportKinds[i]).join(", "), ""]
+            : []),
+          ...(note.anchor
+            ? [`[${copy.users}](${path}${note.anchor})`, ""]
+            : []),
+        ]
+      : []),
+    ...(releases
+      ? ["### " + copy.development, "", copy.count(releases), ""]
+      : []),
   ];
 }

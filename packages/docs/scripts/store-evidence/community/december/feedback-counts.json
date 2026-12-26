@@ -398,12 +398,20 @@
       }
     ]
   },
+  "Agent-Native Calendar": {
+    "finalCheck": true,
+    "sources": []
+  },
   "Agent-Native Clips": {
     "finalCheck": true,
     "sources": [],
     "bugReports": {
       "GitHub": 1
     }
+  },
+  "Agent-Native Mail": {
+    "finalCheck": true,
+    "sources": []
   },
   "Amplitude": {
     "finalCheck": true,
@@ -427,6 +435,11 @@
         "label": "YouTube",
         "counts": [0, 0, 1],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "G2",
+        "counts": [0, 25, 0],
+        "href": "https://www.g2.com/products/amplitude-analytics/reviews"
       }
     ],
     "bugReports": {
@@ -855,6 +868,16 @@
         "label": "X",
         "counts": [0, 0, 6],
         "href": "https://x.com/"
+      }
+    ]
+  },
+  "ChartDB": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "G2",
+        "counts": [0, 10, 0],
+        "href": "https://www.g2.com/products/chartdb/reviews"
       }
     ]
   },
@@ -1612,6 +1635,21 @@
         "label": "Linux app store reviews",
         "counts": [2, 0, 2],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.datagrip-UueDuFgOtZpJgI0RDYnfpRL0QVOV08si"
+      }
+    ]
+  },
+  "DbGate": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "G2",
+        "counts": [2, 13, 0],
+        "href": "https://www.g2.com/products/dbgate/reviews"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 2, 0],
+        "href": "https://hn.algolia.com/?dateRange=all&page=0&prefix=false&query=dbgate&sort=byDate&type=comment"
       }
     ]
   },
@@ -2556,6 +2594,11 @@
         "label": "YouTube",
         "counts": [1, 0, 0],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [0, 3, 2],
+        "href": "https://apps.apple.com/us/app/helio-sequencer/id6502380900?see-all=reviews"
       }
     ],
     "bugReports": {
@@ -2677,6 +2720,26 @@
         "label": "ZimaSpace Community",
         "counts": [1, 0, 0],
         "href": "https://community.zimaspace.com/"
+      }
+    ]
+  },
+  "Jan": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [4, 1, 0],
+        "href": "https://hn.algolia.com/?query=jan.ai&type=comment"
+      },
+      {
+        "label": "Reddit",
+        "counts": [2, 3, 5],
+        "href": "https://www.reddit.com/r/LocalLLaMA/comments/1eza2kl/are_people_not_using_jan_a_lot/"
+      },
+      {
+        "label": "edljx",
+        "counts": [0, 1, 0],
+        "href": "https://members.edljx.com/2026/08/04/i-tried-jan-ai-as-a-chatgpt-replacement-on-linux-then-switched-back-to-ollama/"
       }
     ]
   },
@@ -5744,6 +5807,11 @@
         "label": "Lemmy",
         "counts": [0, 0, 1],
         "href": "https://lemmy.world/"
+      },
+      {
+        "label": "G2",
+        "counts": [2, 3, 0],
+        "href": "https://www.g2.com/products/dbdiagram-io/reviews"
       }
     ],
     "bugReports": {
@@ -5777,18 +5845,48 @@
         "label": "Obsidian Forum",
         "counts": [1, 0, 0],
         "href": "https://forum.obsidian.md/"
+      },
+      {
+        "label": "Medium",
+        "counts": [1, 0, 0],
+        "href": "https://medium.com/ai-dev-tips/ai-dev-tips-11-beautiful-db-diagrams-from-ai-sql-instantly-with-drawdb-d408f40ae617"
+      },
+      {
+        "label": "Hatena Blog",
+        "counts": [1, 0, 0],
+        "href": "https://kewpie13.hatenablog.com/entry/2024/04/18/055308"
+      },
+      {
+        "label": "LinkedIn",
+        "counts": [1, 0, 0],
+        "href": "https://www.linkedin.com/posts/dat-tran-a1602320_drawdb-a-nice-tool-to-generate-database-activity-7322886696906215425-41-s"
       }
     ],
     "bugReports": {
       "GitHub": 62
     }
   },
+  "iTerm2": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [17, 4, 17],
+        "href": "https://hn.algolia.com/?dateRange=all&page=0&prefix=false&query=iterm2&sort=byDate&type=comment"
+      },
+      {
+        "label": "G2",
+        "counts": [1, 3, 0],
+        "href": "https://www.g2.com/products/iterm2/reviews"
+      }
+    ]
+  },
   "openDAW": {
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [0, 0, 1],
+        "counts": [0, 1, 1],
         "href": "https://news.ycombinator.com/"
       },
       {

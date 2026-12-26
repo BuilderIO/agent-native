@@ -8,10 +8,10 @@ export const superhuman: GuideData = {
       {
         id: "accounts",
         name: "All your accounts in one inbox",
-        values: ["unknown", "unknown", "verified"],
-        note: "Thunderbird’s Unified Folders mode brings accounts together in one list. We haven’t confirmed this for Superhuman or Agent-Native Mail.",
+        values: ["partial", "unknown", "verified"],
+        note: "Thunderbird’s Unified Folders mode brings accounts together in one list. Superhuman connects several Gmail and Outlook accounts but has no combined inbox, only a tab per account. We haven’t confirmed this for Agent-Native Mail.",
         sources: [
-          "",
+          "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
           "",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messenger.ftl",
         ],
@@ -195,10 +195,10 @@ export const superhuman: GuideData = {
       {
         id: "phone",
         name: "Phone app",
-        values: ["unknown", "unknown", "partial"],
-        note: "Thunderbird has an Android app, but its iPhone app is still being built. We haven’t confirmed a phone app for Superhuman or Agent-Native Mail.",
+        values: ["verified", "unknown", "partial"],
+        note: "Thunderbird has an Android app, but its iPhone app is still being built. Superhuman has iPhone and Android apps. We haven’t confirmed one for Agent-Native Mail.",
         sources: [
-          "",
+          "https://superhuman.com/apps/mail",
           "",
           "https://github.com/thunderbird/thunderbird-android/blob/fb74f0127de26d34b8ce0ea5897ed500ec32c389/README.md",
         ],
@@ -206,10 +206,10 @@ export const superhuman: GuideData = {
       {
         id: "desktop",
         name: "Desktop app",
-        values: ["unknown", "partial", "verified"],
-        note: "Agent-Native Mail opens inside the Agent-Native desktop app instead of having one to itself. Thunderbird is a desktop app for Windows, Mac and Linux.",
+        values: ["verified", "partial", "verified"],
+        note: "Superhuman has desktop apps for Mac and Windows. Agent-Native Mail opens inside the Agent-Native desktop app instead of having one to itself. Thunderbird is a desktop app for Windows, Mac and Linux.",
         sources: [
-          "",
+          "https://superhuman.com/apps/mail",
           "https://www.agent-native.com/apps/mail/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/accountCentral.ftl",
         ],
