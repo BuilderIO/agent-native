@@ -158,13 +158,11 @@ export function currentReports<T extends Reports>(
     return {
       ...item,
       ...rest,
-      sources: sources.map(
-        (source): Source => ({
-          ...source,
-          counts: triple(source.counts, name),
-          ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
-        }),
-      ),
+      sources: sources.map((source): Source => ({
+        ...source,
+        counts: triple(source.counts, name),
+        ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
+      })),
       searched: true,
       href: undefined,
     };
@@ -311,7 +309,7 @@ type Counted = Pick<Source, "label" | "counts" | "finalCheck">;
 /** Why there’s no letter: a search found too few reports, or none. */
 export type FeedbackGap = "few";
 
-export const reportsNeeded = 40;
+export const reportsNeeded = 10;
 export const fewReports = `A grade needs ${reportsNeeded} reports.`;
 export const noReports = "No reports counted in this sample.";
 export const reportKinds = ["positive", "mixed", "negative"];
@@ -332,7 +330,7 @@ function pool(sources: readonly Counted[]) {
 const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
 
 /**
- * The User feedback grade. An app needs 40 reports across its sources, and we
+ * The User feedback grade. An app needs 10 reports across its sources, and we
  * name a source whose absence would move the letter by more than one grade.
  */
 export function benchmarkFeedback(sources: readonly Counted[]): {

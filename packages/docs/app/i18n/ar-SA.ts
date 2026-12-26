@@ -4373,6 +4373,8 @@ const arSA = {
     levelFullSource: "المصدر الكامل",
     levelExtensions: "الإضافات",
     levelSettings: "الإعدادات",
+    fileCount: "{{passed}} من {{total}} ملفًا",
+    reportCount: "التقارير: {{count}}",
     notYetGraded: "لم يُقيَّم بعد",
     noLongerAvailable: "لم يعد متاحًا",
     doesNotApply: "لا ينطبق",

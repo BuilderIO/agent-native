@@ -4198,6 +4198,8 @@ const zhCN = {
     levelFullSource: "完整源代码",
     levelExtensions: "扩展",
     levelSettings: "设置",
+    fileCount: "{{total}} 个文件中有 {{passed}} 个通过",
+    reportCount: "{{count}} 条反馈",
     notYetGraded: "尚未评分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不适用",

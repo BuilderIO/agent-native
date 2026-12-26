@@ -4496,6 +4496,8 @@ const deDE = {
     levelFullSource: "Voller Quellcode",
     levelExtensions: "Erweiterungen",
     levelSettings: "Einstellungen",
+    fileCount: "{{passed}} von {{total}} Dateien",
+    reportCount: "Berichte: {{count}}",
     notYetGraded: "Noch nicht bewertet",
     noLongerAvailable: "Nicht mehr verfügbar",
     doesNotApply: "Entfällt",

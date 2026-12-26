@@ -279,10 +279,11 @@ it("keeps app links and visible switching advice in the generated guides", async
       name: "Example",
       sources: [{ label: "Reddit", counts: [count, 0, 0], href: "" }],
     });
-  for (const n of [1, 2, 19, 20, 39])
+  for (const n of [1, 2, 9])
     expect(reports(n)).toBe(
       `Not yet graded · ${n} report${n === 1 ? "" : "s"} · ${n} positive, 0 mixed, 0 negative · Sources: Reddit`,
     );
+  expect(reports(10)).toContain("A (100) · 10 reports · ");
   expect(reports(40)).toContain("A (100) · 40 reports · ");
   for (const { markdown } of pages)
     expect(markdown).not.toMatch(/Scored reports · 0\b/);
