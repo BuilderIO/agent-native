@@ -362,7 +362,7 @@ export const mermaid: AppGuide = {
           href: "https://news.ycombinator.com/item?id=43343568",
         },
         {
-          emphasis: "but draw provides the same functionality for free",
+          emphasis: "draw provides the same functionality for free",
           text: "I love lucidchart but draw provides the same functionality for free",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40258829",

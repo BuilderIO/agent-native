@@ -339,7 +339,7 @@ export const dbeaver: AppGuide = {
       miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks.",
       quotes: [
         {
-          emphasis: "DBeaver and it's very solid",
+          emphasis: "it's very solid",
           text: "Datagrip was and probably still is very powerful with top intellisense. Now I'm using DBeaver and it's very solid.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44078681",

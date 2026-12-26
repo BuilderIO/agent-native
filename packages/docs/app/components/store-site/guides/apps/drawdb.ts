@@ -327,7 +327,7 @@ export const drawdb: AppGuide = {
       miss: "**Smoother imports.** The same import left out the views.",
       quotes: [
         {
-          emphasis: "but the views were ignored",
+          emphasis: "the views were ignored",
           text: "when I uploaded the schema for one of our SQLite databases, the tables came out perfectly, but the views were ignored.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43628402",

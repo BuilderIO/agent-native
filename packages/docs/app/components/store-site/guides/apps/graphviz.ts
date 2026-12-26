@@ -377,7 +377,6 @@ export const graphviz: AppGuide = {
           href: "https://news.ycombinator.com/item?id=30596419",
         },
         {
-          emphasis: "won't have licenses, or won't have Macs",
           text: "Because the other people won't have licenses, or won't have Macs.",
           source: "Hacker News, 2020",
           href: "https://news.ycombinator.com/item?id=22747306",

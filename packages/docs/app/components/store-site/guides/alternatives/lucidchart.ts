@@ -371,7 +371,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            emphasis: "but draw provides the same functionality for free",
+            emphasis: "draw provides the same functionality for free",
             text: "I love lucidchart but draw provides the same functionality for free",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=40258829",

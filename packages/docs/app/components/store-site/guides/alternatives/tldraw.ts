@@ -147,7 +147,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            emphasis: "designs are rough and not blueprints",
+            emphasis: "it's private and loads instantly",
             text: "…the sketchy look makes it clear designs are rough and not blueprints, it's private and loads instantly.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47571719",
