@@ -141,7 +141,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "These results are for WordCraft’s Mac command-line tool. Get installs the web edition.",
+          "WordCraft gives you Word’s familiar tabs and page tools for free. Get installs the web edition. The page count below comes from its Mac command-line tool.",
         good: [
           "**You get Word’s page tools without paying.** Its documentation lists numbered captions, a list of figures and clauses you can restart at any number. That’s the kind of finishing people leave Docs for.",
           "**You can review a draft on your own.** WordCraft shows tracked edits in different colors and puts comments in the margin. Save a separate copy for each round of edits.",
@@ -229,13 +229,13 @@ export const googleDocsAlternatives: AlternativesGuide = {
         intro: "",
         good: [
           "**It holds up over hundreds of pages.** One person wrote a whole dissertation in it, and another calls writing a novel there a pleasure. Change one heading style and every chapter follows.",
-          "**You can make a stack of personalized letters.** On Linux, Writer filled in names and addresses from a list. Check the address order before printing a whole batch.",
+          "**You can make a stack of personalized letters.** Writer filled in names and addresses from a list when we tried it on Linux. Check the address order before printing a whole batch.",
           "**You can write without signing in.** Open a file on your computer and start editing. You don’t need a cloud account.",
         ],
         bad: [
           "**You’ll need to exchange copies.** Writer’s desktop app doesn’t let two people type in the same document at once. Decide who will combine the edits.",
           "**It looks crowded after Docs.** The buttons are small and there are many. Expect to hunt at first.",
-          "**You’ll need to check the proofreading settings.** On Linux, Writer caught spelling errors but missed two grammar mistakes. Its help explains how to turn on LanguageTool for grammar checks.",
+          "**You’ll need to check the proofreading settings.** When we tried it on Linux, Writer caught spelling errors but missed two grammar mistakes. Its help explains how to turn on LanguageTool for grammar checks.",
         ],
         quotes: [
           {

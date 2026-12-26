@@ -123,7 +123,7 @@ export const onenoteAlternatives: AlternativesGuide = {
         intro:
           "**In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts.** They stay inside the app, not in files you can open.",
         good: [
-          "**Check pictures and attachments after importing.** NoteCraft’s Mac tool converted all five OneNote notebooks we tried but warned of missing pictures or files in two.",
+          "**You can bring in old notebooks.** NoteCraft’s Mac tool converted all five OneNote notebooks we tried. It warned of missing pictures or files in two, so check the pages you rely on.",
           "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures.",
           "**You choose where to keep each notebook.** In NoteCraft’s own desktop app, you can keep the folder on one computer or sync it through Dropbox or iCloud. You don’t need a NoteCraft account.",
         ],

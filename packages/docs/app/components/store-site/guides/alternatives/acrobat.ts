@@ -94,7 +94,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         },
         {
           q: "Does blacking out a name in Acrobat Pro remove it everywhere?",
-          a: "**Check what screen readers can still read.** With Acrobat Pro’s cleanup off, the name can stay in hidden picture descriptions. With cleanup on, the name disappeared everywhere we checked, but 155 of 200 pages lost selectable text.",
+          a: "**Not with cleanup off.** The name can stay in hidden picture descriptions. With cleanup on, it disappeared everywhere we checked, but 155 of 200 pages lost selectable text.",
           sources: [
             [
               "Adobe on redaction and cleanup",
@@ -140,8 +140,8 @@ export const acrobatAlternatives: AlternativesGuide = {
         good: [
           "**Long documents are easy to navigate.** Combining two PDFs with PdfCraft’s command-line tool gives each its own bookmark.",
           "**You can work offline.** PdfCraft’s desktop app doesn’t require an upload or an account.",
-          "**Save made a copy in our Mac test.** PdfCraft’s web edition (0.23.2) in Agent-Native saved new copies to Downloads and left the originals unchanged. Both copies kept our page deletion, including a PDF that PdfCraft had repaired.",
-          "**You can fill in ordinary forms.** Answers saved with PdfCraft’s command-line tool are still there when the forms open in another reader.",
+          "**Your original stays as it was.** On a Mac, PdfCraft’s web edition (0.23.2) in Agent-Native saved new copies to Downloads. Both copies kept our page deletion, including one from a PDF that PdfCraft had repaired.",
+          "**You can fill in ordinary forms.** Three forms filled in with PdfCraft’s Mac command-line tool kept their answers in another reader. We didn’t check them in Acrobat.",
         ],
         bad: [
           "**Don’t rely on it to redact private details.** Blacking out a label in PdfCraft for Mac erased the entire photo behind it. In a copy made with its command-line tool, the word survived in hidden picture descriptions even after cleanup.",

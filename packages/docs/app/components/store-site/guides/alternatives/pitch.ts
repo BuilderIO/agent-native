@@ -287,7 +287,7 @@ export const pitchAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "12 of 19 passed" },
             { status: "unknown", text: "Not tried" },
-            "Of 19 PowerPoint files, 12 looked right in DeckCraft’s web edition and back in PowerPoint with our edit intact. We haven’t tried a deck exported from Pitch.",
+            "Of 19 PowerPoint files, 12 looked right on the slides we checked, both in DeckCraft’s web edition and back in PowerPoint, with our edit intact. We haven’t tried a deck exported from Pitch.",
           ],
         },
         {
