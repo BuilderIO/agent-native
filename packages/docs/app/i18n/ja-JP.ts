@@ -1,6 +1,5 @@
-import { appAbout } from "./app-about";
 import type { PluralLocaleMessages } from "./en-US";
-import about from "./guides/ja-JP/app-about.json";
+export { default as about } from "./guides/ja-JP/app-about.json";
 
 const jaJP = {
   alternatives: {
@@ -663,7 +662,6 @@ const jaJP = {
       },
     },
     listing: {
-      ...appAbout(about),
       opendesign: {
         overview:
           "ローカル版の OpenDesign でプロトタイプを確認し、個々の要素に質問を残せます。",

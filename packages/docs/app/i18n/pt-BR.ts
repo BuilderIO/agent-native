@@ -1,6 +1,5 @@
-import { appAbout } from "./app-about";
 import type { PluralLocaleMessages } from "./en-US";
-import about from "./guides/pt-BR/app-about.json";
+export { default as about } from "./guides/pt-BR/app-about.json";
 
 const ptBR = {
   alternatives: {
@@ -672,7 +671,6 @@ const ptBR = {
       },
     },
     listing: {
-      ...appAbout(about),
       opendesign: {
         overview:
           "Revise um protótipo em uma versão local do OpenDesign e faça perguntas sobre cada elemento.",

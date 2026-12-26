@@ -1,6 +1,5 @@
-import { appAbout } from "./app-about";
 import enUS from "./en-US";
-import about from "./guides/de-DE/app-about.json";
+export { default as about } from "./guides/de-DE/app-about.json";
 
 const deDE = {
   alternatives: {
@@ -673,7 +672,6 @@ const deDE = {
       },
     },
     listing: {
-      ...appAbout(about),
       opendesign: {
         overview:
           "Prüfe einen Prototyp in einer lokalen Version von OpenDesign und stelle Fragen zu einzelnen Elementen.",

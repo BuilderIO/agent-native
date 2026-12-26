@@ -1,5 +1,4 @@
-import { appAbout } from "./app-about";
-import about from "./guides/zh-TW/app-about.json";
+export { default as about } from "./guides/zh-TW/app-about.json";
 const messages = {
   alternatives: {
     intro:
@@ -620,7 +619,6 @@ const messages = {
       },
     },
     listing: {
-      ...appAbout(about),
       opendesign: {
         overview: "在本機版 OpenDesign 中檢閱原型，針對個別元素提出問題。",
         features: {
