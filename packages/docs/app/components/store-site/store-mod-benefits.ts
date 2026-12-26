@@ -2029,29 +2029,25 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
 };
 
-const localizedBenefits: Record<string, Partial<Record<Mod["id"], ModBenefits>>> = {};
+const localizedBenefits: Record<
+  string,
+  Partial<Record<Mod["id"], ModBenefits>>
+> = {};
 
 export function registerLocaleModBenefits(
   locale: string,
-  units: Record<string, { t?: string }>,
+  units: Partial<Record<string, { t: string }>>,
 ) {
-  const map: Record<string, { intro?: string; howTo?: string; points: Record<number, string> }> = {};
-  for (const [key, entry] of Object.entries(units)) {
-    const t = entry?.t;
-    if (!t) continue;
-    const m = /^mod:([a-z0-9-]+):(intro|howTo|points\.(\d+))$/.exec(key);
-    if (!m?.[1]) continue;
-    const bucket = (map[m[1]] ??= { points: {} });
-    if (m[3] !== undefined) bucket.points[Number(m[3])] = t;
-    else if (m[2] === "intro") bucket.intro = t;
-    else if (m[2] === "howTo") bucket.howTo = t;
-  }
   const resolved: Partial<Record<Mod["id"], ModBenefits>> = {};
-  for (const [id, b] of Object.entries(map)) {
-    const base = benefits[id as Mod["id"]];
-    if (!base || !b.intro || !b.howTo) continue;
-    const points = base.points.map((enPt, idx) => b.points[idx] || enPt);
-    resolved[id as Mod["id"]] = { intro: b.intro, points, howTo: b.howTo };
+  for (const [id, base] of Object.entries(benefits)) {
+    const key = `mod:${id}:`;
+    const intro = units[key + "intro"]?.t;
+    const howTo = units[key + "howTo"]?.t;
+    if (!intro || !howTo) continue;
+    const points = base.points.map(
+      (point, index) => units[key + "points." + index]?.t || point,
+    );
+    resolved[id as Mod["id"]] = { intro, points, howTo };
   }
   localizedBenefits[locale] = resolved;
 }

@@ -3,8 +3,8 @@ import {
   type LocaleCode,
 } from "@agent-native/core/client/i18n";
 
-import enUS, { type PluralLocaleMessages } from "./en-US";
 import { registerLocaleModBenefits } from "../components/store-site/store-mod-benefits";
+import enUS, { type PluralLocaleMessages } from "./en-US";
 
 type ListingTranslation = {
   overview?: string;
