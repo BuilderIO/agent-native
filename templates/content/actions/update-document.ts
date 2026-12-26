@@ -79,6 +79,7 @@ import type {
 import { editorBlockIdsForSavedText } from "../shared/block-identity-ids.js";
 import { applyContentPersonalNavigationPatch } from "../shared/content-personal-navigation-patch.js";
 import {
+  addsOnlyTo,
   bodyHoldsChanges,
   mergeDocumentBodyIntents,
 } from "../shared/document-intent-merge.js";
@@ -292,9 +293,13 @@ function liveHoldsOutsideWrite(
   }
 }
 
+const MAX_OUTSIDE_COMMITS = 6;
+const MAX_SHOWN_BODIES = 4;
+
 // A queued edit can already include this writer's last insertion while
-// missing the outside insertion merged into that save. Reconstruct the
-// editor's previous body only if it matches its recorded candidate exactly.
+// missing the outside insertions merged into that save. Another tab, or this
+// one before a reload, can have saved text this page shows too. Reconstruct
+// that previous body only if it matches its recorded candidate exactly.
 async function queuedEditBase(args: {
   db: ReturnType<typeof getDb>;
   ownerEmail: string;
@@ -303,71 +308,107 @@ async function queuedEditBase(args: {
   generation: number | undefined;
   base: string;
   baseRevision: number;
+  candidate: string;
   current: string;
   revision: number;
   priorIntents: Awaited<ReturnType<typeof readDocumentBodyIntents>>;
 }): Promise<string> {
-  const { base, current, writerId } = args;
-  const commits = args.priorIntents
-    .filter((intent) => intent.canonicalChanged)
-    .reverse();
-  const last = commits.length > 0 ? commits[0] : undefined;
-  if (
-    !last ||
-    last.writerId !== writerId ||
-    last.generation === undefined ||
-    args.generation === undefined ||
-    last.generation >= args.generation ||
-    last.authoredBaseRevision !== args.baseRevision ||
-    last.committedRevision !== args.revision
-  )
-    return base;
-  const intent = await findDocumentBodyIntent({
-    db: args.db,
-    ownerEmail: args.ownerEmail,
-    documentId: args.documentId,
-    writerId,
-    operationId: last.operationId,
-  });
-  if (!intent) return base;
-  const outside = commits.find((entry) => entry.writerId !== writerId);
-  if (!outside) {
-    // A word can be deleted and retyped while the first save is in flight.
-    // Diffing against the original page would see no edit to that word.
-    return commits.length === args.revision - args.baseRevision &&
-      intent.candidateHash === documentContentHash(current)
-      ? current
+  const { base, writerId, generation } = args;
+  if (generation === undefined) return base;
+  const commits = args.priorIntents.filter((intent) => intent.canonicalChanged);
+
+  const contentAt = async (revision: number): Promise<string | undefined> => {
+    if (revision === args.baseRevision) return base;
+    if (revision === args.revision) return args.current;
+    const versions = schema.documentVersions;
+    const rows = await args.db
+      .select({ content: versions.content })
+      .from(versions)
+      .where(
+        and(
+          eq(versions.ownerEmail, args.ownerEmail),
+          eq(versions.documentId, args.documentId),
+          eq(versions.bodyRevision, revision),
+          eq(versions.checkpointKind, "after"),
+        ),
+      )
+      .orderBy(asc(versions.createdAt), asc(versions.id))
+      .limit(1);
+    const row = rows.length > 0 ? rows[0] : undefined;
+    return row?.content;
+  };
+
+  const recordedCandidate = async (
+    commit: (typeof commits)[number],
+  ): Promise<string | undefined> => {
+    const outside = commits.filter(
+      (entry) =>
+        entry.writerId !== commit.writerId &&
+        entry.committedRevision < commit.committedRevision,
+    );
+    if (outside.length > MAX_OUTSIDE_COMMITS) return undefined;
+    const intent = await findDocumentBodyIntent({
+      db: args.db,
+      ownerEmail: args.ownerEmail,
+      documentId: args.documentId,
+      writerId: commit.writerId,
+      operationId: commit.operationId,
+    });
+    const saved = await contentAt(commit.committedRevision);
+    if (!intent || saved === undefined) return undefined;
+    // Collaboration may or may not have shown the editor each outside
+    // insertion before that save, so its recorded candidate decides.
+    let bodies = [saved];
+    for (const entry of outside.reverse()) {
+      const before = await contentAt(entry.committedRevision - 1);
+      const after = await contentAt(entry.committedRevision);
+      if (before === undefined || after === undefined) return undefined;
+      const changes = new DiffMatchPatch()
+        .diff_main(before, after, false)
+        .filter(([op]) => op !== 0);
+      const change = changes.length === 1 ? changes[0] : undefined;
+      if (!change || change[0] !== DIFF_INSERT) continue;
+      const addition = change[1];
+      bodies = bodies.flatMap((body) => {
+        const at = body.lastIndexOf(addition);
+        return at < 0
+          ? [body]
+          : [body, body.slice(0, at) + body.slice(at + addition.length)];
+      });
+    }
+    return bodies.find(
+      (body) => documentContentHash(body) === intent.candidateHash,
+    );
+  };
+
+  const own = commits.filter((intent) => intent.writerId === writerId);
+  const last = own.length > 0 ? own[own.length - 1] : undefined;
+  if (last) {
+    return last.generation !== undefined &&
+      last.generation < generation &&
+      last.authoredBaseRevision === args.baseRevision
+      ? ((await recordedCandidate(last)) ?? base)
       : base;
   }
-
-  const versions = schema.documentVersions;
-  const priorRows = await args.db
-    .select({ content: versions.content })
-    .from(versions)
-    .where(
-      and(
-        eq(versions.ownerEmail, args.ownerEmail),
-        eq(versions.documentId, args.documentId),
-        eq(versions.bodyRevision, outside.committedRevision),
-        eq(versions.checkpointKind, "after"),
-      ),
+  const shown = commits
+    .filter(
+      (intent) =>
+        intent.writerId.startsWith("browser:") &&
+        intent.authoredBaseRevision === args.baseRevision,
     )
-    .orderBy(asc(versions.createdAt), asc(versions.id))
-    .limit(1);
-  const prior = priorRows.length > 0 ? priorRows[0] : undefined;
-  if (!prior) return base;
-  const changes = new DiffMatchPatch()
-    .diff_main(base, prior.content, false)
-    .filter(([op]) => op !== 0);
-  const change = changes.length === 1 ? changes[0] : undefined;
-  if (!change || change[0] !== DIFF_INSERT) return base;
-  const addition = change[1];
-  const at = current.lastIndexOf(addition);
-  if (at < 0) return base;
-  const previous = current.slice(0, at) + current.slice(at + addition.length);
-  return intent.candidateHash === documentContentHash(previous)
-    ? previous
-    : base;
+    .slice(-MAX_SHOWN_BODIES)
+    .reverse();
+  for (const commit of shown) {
+    const body = await recordedCandidate(commit);
+    if (body === undefined) continue;
+    if (addsOnlyTo(body, args.candidate)) return body;
+    // An older copy of that text adds nothing to it. One with words deleted
+    // from the page isn't such a copy.
+    if (addsOnlyTo(base, args.candidate) && addsOnlyTo(args.candidate, body)) {
+      return args.candidate;
+    }
+  }
+  return base;
 }
 
 function documentConflictResponse(
@@ -1991,6 +2032,7 @@ const updateDocumentAction = defineAction({
                     generation: args.editorEditGeneration,
                     base: effectiveAuthoredBaseContent,
                     baseRevision: effectiveAuthoredBase.revision,
+                    candidate: authoredCandidateContent,
                     current: historyBefore.content,
                     revision: historyBefore.bodyRevision,
                     priorIntents,

@@ -262,6 +262,21 @@ function heldInsertion(left: TextHunk, right: TextHunk): TextHunk | null {
   return null;
 }
 
+/**
+ * Whether `body` is `earlier` with only text added to it, none of it typed
+ * onto the front of a word. Then its editor showed all of `earlier`.
+ */
+export function addsOnlyTo(earlier: string, body: string): boolean {
+  return textHunks(earlier, body).every(
+    (hunk) =>
+      hunk.from === hunk.to &&
+      !(
+        /[\p{L}\p{N}\p{M}_]$/u.test(hunk.insert) &&
+        /^[\p{L}\p{N}_]/u.test(earlier.slice(hunk.to))
+      ),
+  );
+}
+
 function blockSpans(
   content: string,
 ): Array<{ block: PMNode; from: number; to: number }> | null {

@@ -4665,7 +4665,7 @@ describe("saves authored in a collaborative editor", () => {
         adopt.run({ id, revision, adoptionUpdateBase64 }, frontend),
       );
     }
-    async function changeBudget() {
+    async function changeBudget(find = "Budget", replace = "Budget approved") {
       const baseRevision = (await read()).revision;
       await runWithRequestContext(frontend, () =>
         editDocumentAction.run(
@@ -4674,7 +4674,7 @@ describe("saves authored in a collaborative editor", () => {
             baseRevision,
             idempotencyKey: nextId("budget"),
             contextModeOverride: "off",
-            edits: [{ find: "Budget", replace: "Budget approved" }],
+            edits: [{ find, replace }],
           },
           { caller: "mcp", userEmail: OWNER },
         ),
@@ -4892,6 +4892,176 @@ describe("saves authored in a collaborative editor", () => {
     } finally {
       fallback.mockRestore();
     }
+  });
+
+  it.each([
+    [
+      "adds a word before it",
+      "Plan more mine\nBudget",
+      "Plan more mine approved",
+    ],
+    [
+      "adds a word after it",
+      "Plan mine more\nBudget",
+      "Plan mine more approved",
+    ],
+    ["replaces it", "Plan other\nBudget", "Plan other approved"],
+    ["deletes it", "Plan\nBudget", "Plan approved"],
+  ])(
+    "keeps a queued word once when the writer %s after another writer saved",
+    async (_, later, expected) => {
+      const page = await openPage();
+      await page.changeBudget("Plan", "Plan approved");
+      const first = await page.capture("Plan mine\nBudget", "writer");
+      const other = await page.capture("Plan\nBudget theirs", "other");
+      const second = await page.capture(later, "writer", 2);
+      expect((await first()).content).toBe("Plan mine approved\nBudget");
+      expect((await other()).content).toBe("Plan mine approved\nBudget theirs");
+      expect((await second()).content).toBe(`${expected}\nBudget theirs`);
+    },
+  );
+
+  it("keeps a queued word once when the page already showed the other writer's word", async () => {
+    const page = await openPage();
+    await page.changeBudget("Plan", "Plan approved");
+    const other = await page.capture("Plan\nBudget theirs", "other");
+    const first = await page.capture("Plan mine\nBudget theirs", "writer");
+    const otherAgain = await page.capture(
+      "Plan\nBudget theirs too",
+      "other",
+      2,
+    );
+    const second = await page.capture(
+      "Plan more mine\nBudget theirs too",
+      "writer",
+      2,
+    );
+    await other();
+    await first();
+    await otherAgain();
+    expect((await second()).content).toBe(
+      "Plan more mine approved\nBudget theirs too",
+    );
+  });
+
+  it.each([
+    [
+      "another",
+      "Plan\nBudget theirs",
+      "Plan more mine approved\nBudget theirs",
+    ],
+    ["the same", "Their Plan\nBudget", "Their Plan more mine approved\nBudget"],
+  ])(
+    "keeps every word once when others save in %s paragraph between two saves",
+    async (_, theirs, expected) => {
+      const page = await openPage();
+      await page.changeBudget("Plan", "Plan approved");
+      const first = await page.capture("Plan mine\nBudget", "writer");
+      const other = await page.capture(theirs, "other");
+      const third = await page.capture("Plan\nThe Budget", "third");
+      const second = await page.capture("Plan more mine\nBudget", "writer", 2);
+      await first();
+      await other();
+      await third();
+      expect((await second()).content).toBe(
+        expected.replace("\nBudget", "\nThe Budget"),
+      );
+    },
+  );
+
+  it("keeps every word once when others saved before the writer's first save", async () => {
+    const page = await openPage();
+    await page.changeBudget("Plan", "Plan approved");
+    const other = await page.capture("Their Plan\nBudget", "other");
+    const third = await page.capture("Plan\nThe Budget", "third");
+    const first = await page.capture("Plan mine\nBudget", "writer");
+    const second = await page.capture("Plan more mine\nBudget", "writer", 2);
+    await other();
+    await third();
+    await first();
+    expect((await second()).content).toBe(
+      "Their Plan approved more mine\nThe Budget",
+    );
+  });
+
+  it("doesn't rebuild a queued body that differs from its recorded candidate", async () => {
+    const page = await openPage();
+    await page.changeBudget("Plan", "Plan approved");
+    const first = await page.capture("Plan mine\nBudget", "writer");
+    const other = await page.capture("Plan\nBudget theirs", "other");
+    const second = await page.capture("Plan\nBudget", "writer", 2);
+    await first();
+    await other();
+    await getDb()
+      .update(schema.documentBodyIntents)
+      .set({ candidateHash: "unknown" })
+      .where(eq(schema.documentBodyIntents.documentId, page.id));
+    expect((await second()).content).toBe("Plan mine approved\nBudget theirs");
+  });
+
+  it.each([
+    [" mine", " mine"],
+    [" mine", " mine more"],
+    [" mine more", " mine"],
+    [" mine", " more mine"],
+    [" more mine", " mine"],
+    ["\nNew", "\nNew"],
+    ["\nNew", "\nNew line"],
+    ["\nNew line", "\nNew"],
+  ])(
+    "keeps text two tabs show once when one saves %j and the other %j",
+    async (one, two) => {
+      const plan = "The plan for the launch";
+      const longer = one.length > two.length ? one : two;
+      for (const [added, expected] of [
+        [`First ${plan}`, `First ${plan}${longer}`],
+        [
+          `${plan} approved`,
+          longer.startsWith("\n")
+            ? `${plan} approved${longer}`
+            : `${plan}${longer} approved`,
+        ],
+      ]) {
+        const page = await openPage(plan);
+        await page.changeBudget(plan, added);
+        const first = await page.capture(plan + one, "one");
+        const second = await page.capture(plan + two, "two");
+        await first();
+        expect((await second()).content).toBe(expected);
+      }
+    },
+  );
+
+  it("keeps one tab's deletion when another tab added a word", async () => {
+    const page = await openPage("The plan for now");
+    const first = await page.capture("The plan for now please", "one");
+    const second = await page.capture("The plan for", "two");
+    await first();
+    expect((await second()).content).toBe("The plan for please");
+  });
+
+  it("keeps different words typed in two tabs", async () => {
+    const page = await openPage("The plan for the launch");
+    await page.changeBudget("The plan", "The first plan");
+    const first = await page.capture("The plan for the launch mine", "one");
+    const second = await page.capture("The plan for the launch theirs", "two");
+    await first();
+    expect((await second()).content).toBe(
+      "The first plan for the launch theirs mine",
+    );
+  });
+
+  it("keeps a new paragraph once when its writer finishes it after another writer saved", async () => {
+    const page = await openPage();
+    await page.changeBudget("Plan", "Plan approved");
+    const first = await page.capture("Plan\nBudget\nNew", "writer");
+    const other = await page.capture("Plan\nBudget theirs", "other");
+    const second = await page.capture("Plan\nBudget\nNew line", "writer", 2);
+    await first();
+    await other();
+    expect((await second()).content).toBe(
+      "Plan approved\nBudget theirs\nNew line",
+    );
   });
 
   it.each(["Plan now", "Plan now!"])(

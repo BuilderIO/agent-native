@@ -1095,6 +1095,16 @@ describe("collaborative saves based on the displayed revision", () => {
     ["Ship", "Ship red car", "Ship cartoon", "Ship red car cartoon"],
     ["X", "Xcat", "Xtree", "Xcat tree"],
     ["Plan", "Plan mine", "Plan theirs", "Plan mine theirs"],
+    ["Plan", "Plan mine", "Plan mine", "Plan mine"],
+    ["Plan", "Plan mine more", "Plan mine", "Plan mine more"],
+    ["Plan", "Plan mine", "Plan mine more", "Plan mine more"],
+    ["Plan", "Plan go to the", "Plan the shop", "Plan go to the the shop"],
+    ["Plan", "Plan\nNew", "Plan\nNew", "Plan\nNew"],
+    ["Plan", "Plan\nNew line", "Plan\nNew", "Plan\nNew line"],
+    ["Plan", "Plan\nNew", "Plan\nNew line", "Plan\nNew line"],
+    ["- Plan", "- Plan\n- New", "- Plan\n- New", "- Plan\n- New"],
+    ["- Plan", "- Plan\n- New line", "- Plan\n- New", "- Plan\n- New line"],
+    ["- Plan", "- Plan\n- New", "- Plan\n- New line", "- Plan\n- New line"],
   ])(
     "keeps independent insertions intact after %s",
     (base, candidate, current, expected) => {
