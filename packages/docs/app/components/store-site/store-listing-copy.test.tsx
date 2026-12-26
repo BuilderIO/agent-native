@@ -3,6 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
+import german from "../../i18n/de-DE";
+import { units } from "../../i18n/guides/de-DE/app-about.json";
 import { useListingCopy, listingCopy } from "./store-listing-copy";
 
 function Probe({ id }: { id: string }) {
@@ -20,6 +22,14 @@ function Probe({ id }: { id: string }) {
 }
 
 describe("useListingCopy localized app-about packs", () => {
+  it("keeps a custom overview alongside translated features", async () => {
+    const messages = await loadDocsMessages("de-DE");
+    expect(messages?.store.listing.lightcraft).toMatchObject({
+      overview: german.store.listing.lightcraft.overview,
+      features: { "0": units["app:lightcraft:features.0"].t },
+    });
+  });
+
   it("renders translated overview and features for de-DE, ja-JP, and ar-SA", async () => {
     const enMailcraft = listingCopy("mailcraft");
     if (!enMailcraft) throw new Error("Missing MailCraft listing");

@@ -20,7 +20,7 @@ async function loadLocale(
     default: messages,
     about: { units },
   } = await module;
-  const listings: Record<string, ListingTranslation> = {};
+  const listings: Partial<Record<string, ListingTranslation>> = {};
   for (const [key, { t }] of Object.entries(units)) {
     const match = /^app:([a-z0-9-]+):(overview|features\.(\d+))$/.exec(key);
     if (!match?.[1] || !t) continue;
@@ -28,11 +28,21 @@ async function loadLocale(
     if (match[3]) listing.features[match[3]] = t;
     else listing.overview = t;
   }
+  for (const [id, entry] of Object.entries(messages.store.listing)) {
+    const translated = listings[id];
+    listings[id] = {
+      ...entry,
+      features: {
+        ...translated?.features,
+        ...("features" in entry ? entry.features : {}),
+      },
+    };
+  }
   return {
     ...messages,
     store: {
       ...messages.store,
-      listing: { ...listings, ...messages.store.listing },
+      listing: { ...messages.store.listing, ...listings },
     },
   };
 }

@@ -347,6 +347,7 @@ function DevelopmentPanel({
     <>
       <p className={title}>
         {product.cells.at(4)?.reason?.sentence ??
+          product.cells.at(4)?.sourceNote ??
           about(releaseLine(item), product)}
       </p>
       {item.score !== null && since && (

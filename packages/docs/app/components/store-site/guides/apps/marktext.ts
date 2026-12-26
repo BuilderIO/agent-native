@@ -98,7 +98,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "tables-in-marktext",
       heading: "Can MarkText edit tables without the symbols?",
-      body: "**Yes for tables you make yourself, less so for ones you paste.** Pick how many rows and columns you want, then type in the cells. The Tab key moves you along, and its guide says you can drag rows and columns into a new order. When we pasted two rows of plain text with tabs between the values, everything landed in one cell. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch.",
+      body: "**Yes for tables you make yourself, less so for ones you paste.** You choose the table’s size and type straight into the cells, with no Markdown symbols showing, and you can drag rows and columns into a new order. Pasted tab-separated text can land in a single cell, so check a pasted table before relying on it. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch.",
       images: [
         {
           label: "Typora, a table of prints",

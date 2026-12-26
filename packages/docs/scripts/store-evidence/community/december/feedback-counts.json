@@ -6102,6 +6102,16 @@
       "dbdiagram Community": 30
     }
   },
+  "draw.io": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [3, 4, 3],
+        "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/draw-io.md"
+      }
+    ]
+  },
   "drawDB": {
     "finalCheck": true,
     "sources": [

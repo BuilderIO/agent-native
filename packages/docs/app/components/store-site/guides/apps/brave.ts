@@ -1,4 +1,5 @@
 import { browserPerformance } from "../browser-performance";
+import { braveScroll, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 import { libraryOfCongress } from "../works";
 
@@ -19,7 +20,7 @@ export const brave: AppGuide = {
     "A free, open-source browser that works like Chrome, with ad blocking",
   reason:
     "Brave blocks third-party ads from the start and takes Chrome extensions.",
-  slides: [],
+  slides: [clipSlide(braveScroll)],
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
   result:

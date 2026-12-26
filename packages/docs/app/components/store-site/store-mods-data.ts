@@ -546,6 +546,36 @@ const siteClips: Record<string, ModClip> = {
       alt: "EffectCraft’s built-in sample composition. Choosing Find busy frames from the timeline’s context menu lists three stretches by how many layers overlap. Clicking the busiest, frames 150 to 284 with 7 layers, moves the playhead to its start.",
     },
   },
+  "pdfcraft-find-duplicates": {
+    src: "/store-preview/mods/pdfcraft-find-duplicates.mp4?v=afc94a900e",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pdfcraft-find-duplicates-result.webp?v=381ac08e09",
+      alt: "PdfCraft running the Find duplicate pages mod on a synthetic TravelGuide PDF.",
+    },
+  },
+  "photocraft-layer-names": {
+    src: "/store-preview/mods/photocraft-layer-names.mp4?v=989dbbff5a",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/photocraft-layer-names-result.webp?v=dc2b07ebd7",
+      alt: "PhotoCraft running the Find and Replace Layer Names mod on a synthetic Riviera document.",
+    },
+  },
+  "openpencil-copy-all-text": {
+    src: "/store-preview/mods/openpencil-copy-all-text.mp4?v=f1764b1c24",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-copy-all-text-result.webp?v=04cd21fac7",
+      alt: "OpenPencil running Copy all text on an invented Harbor Ferries card. The Export sets button is also visible.",
+    },
+  },
   "svgedit-merge-shades": {
     src: "/store-preview/mods/svgedit-merge-shades.mp4?v=b11a34e8a4",
     width: 1280,

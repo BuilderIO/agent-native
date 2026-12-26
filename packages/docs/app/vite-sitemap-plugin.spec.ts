@@ -264,8 +264,20 @@ describe("docs agent web generation", () => {
     expect(excel).not.toContain("can’t be compared across apps");
     // oracle-change: The speed grades are back, so the Excel page no longer says they were removed.
     expect(excel).not.toContain("we’ve removed their speed grades for now");
-    expect(excel).toContain(
-      "No timing available for GenOffice Sheets, Univer Sheets.",
+    // oracle-change: Univer has a separate Linux timing on the Sheets guide.
+    expect(excel).toContain("No timing available for GenOffice Sheets.");
+    const sheets = pages.find(
+      ({ path }) => path === "/apps/alternatives/google-sheets/",
+    )?.markdown;
+    // oracle-change: The Sheets note names both Mac editors alongside the Linux trial.
+    expect(sheets).toContain(
+      "Univer Sheets was tested on Linux, GridCraft and LibreOffice Calc on a Mac.",
+    );
+    expect(sheets).toContain(
+      "GridCraft ran in both, and its grade comes from the Mac.",
+    );
+    expect(sheets).toContain(
+      "GridCraft’s speed grade comes from our test against Excel.",
     );
     const finalCut = pages.find(
       ({ path }) => path === "/apps/alternatives/final-cut-pro/",

@@ -104,11 +104,11 @@ export const solidcraft: AppGuide = {
     {
       kind: "story",
       id: "inspect-a-section",
-      heading: "How can I see inside a part before I print it?",
+      heading: "Can I spot a blocked hole before I print a part?",
       blocks: [
         {
           text: [
-            "**Choose Inspect > Section to see a slice through the part.** In SolidCraft’s web edition (0.62.0), we saved a section through our bearing plate. The striped areas show where the slice cuts through solid material.",
+            "**Yes. A cutaway shows whether a hole goes all the way through.** In this section of our bearing plate, the stripes show solid material. We saved the section in SolidCraft’s web edition (0.62.0).",
           ],
         },
         {
@@ -124,7 +124,7 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "Use a section to check whether a hole goes all the way through. If you need to know whether a bolt will fit, measure the hole as well.",
+            "A clear passage can still be too narrow for a bolt. Check the diameter before printing.",
           ],
         },
       ],

@@ -501,6 +501,29 @@ it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
   }
 });
 
+it("grades Univer Sheets on Linux against GridCraft and keeps GridCraft's Excel grade", () => {
+  const guide = alternatives.find((page) => page.slug === "google-sheets");
+  assert(guide);
+  const { rows, fieldwork } = guideScores(guide);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("Univer Sheets")).toBeCloseTo(51.68, 2);
+  expect(speed("Google Sheets")).toBeUndefined();
+  const excelGuide = alternatives.find((page) => page.slug === "excel");
+  assert(excelGuide);
+  expect(speed("GridCraft")).toBe(
+    guideScores(excelGuide).rows.find((row) => row.app === "GridCraft")
+      ?.performance,
+  );
+  const linux = fieldwork?.additionalTrials?.at(0);
+  assert(linux);
+  expect(linux.apart).toBe(true);
+  expect(linux.runs.map(({ tasks }) => tasks.length)).toEqual([3, 3]);
+  expect(
+    100 / (speedRatios(["Univer Sheets", "GridCraft"], linux)[0] ?? 0),
+  ).toBeCloseTo(51.682795149078416, 8);
+});
+
 // oracle-change: Helio and openDAW completed the December 26 MIDI and WAV test on Linux. Ableton Live wasn’t timed.
 it("grades Helio and openDAW on one 24,000-note MIDI song and leaves Ableton Live ungraded", () => {
   const guide = alternatives.find((page) => page.slug === "ableton-live");
@@ -1145,10 +1168,30 @@ it("uses the same PSD import and PNG write observations for all three native edi
   expect(speedRatios(apps, valid, extras)).toEqual([null, null, null]);
 });
 
-// oracle-change: No photo editor has a speed grade, so the times stay on record and off the pages.
-it("keeps the ungraded Photoshop timings off the pages", () => {
+// oracle-change: The new Linux runs grade GIMP. The older diagnostic stays off the page.
+it("grades GIMP on the Photoshop page using three Linux jobs", () => {
   expect(recordedFieldwork("photoshop")?.trial?.runs).toHaveLength(3);
-  expect(storeFieldwork("en-US", "photoshop")).toEqual({});
+  const guide = alternatives.find((page) => page.slug === "photoshop");
+  assert(guide);
+  const { rows, fieldwork } = guideScores(guide);
+  const trial = [fieldwork?.trial, ...(fieldwork?.additionalTrials ?? [])].find(
+    (test) => test?.runs.some((run) => run.app === "GIMP"),
+  );
+  assert(trial);
+  expect(trial.platform).toBe("linux");
+  expect(trial.runs.map(({ app }) => app)).toEqual(["GIMP", "PhotoCraft"]);
+  expect(
+    matchedTasks(["GIMP", "PhotoCraft"], trial).map(({ values }) => values),
+  ).toEqual([
+    [8524.22, 12517.22],
+    [9444.14, 10925.34],
+    [8929.38, 19123.57],
+  ]);
+  expect(rows.find((row) => row.app === "GIMP")?.performance).toBeCloseTo(
+    100.0,
+    3,
+  );
+  expect(fieldwork?.trial?.unranked).not.toBe(true);
 });
 
 it("keeps launch and the excluded saves separate from the three-editor study", () => {

@@ -8,6 +8,7 @@ import { benchmarkHref, connections } from "./benchmark-pages";
 import { outsideApp } from "./guides";
 import { fewReports } from "./store-community-data";
 import { storeApps } from "./store-content";
+import { partialReleaseNote } from "./store-development";
 import { Grade, display, gradeStatusLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
 import { missingReason, type GradeReasons } from "./store-grade-reasons";
@@ -494,11 +495,13 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
       : value === null
         ? r.reasons?.[field as keyof GradeReasons]
         : undefined;
+  const partial =
+    field === development ? partialReleaseNote(r.project?.releases) : undefined;
   const fileStatus = r.reasons?.Compatibility?.status;
   const status =
     value !== null
       ? undefined
-      : files?.note
+      : files?.note || partial
         ? text.counted
         : field === "Compatibility"
           ? !r.compares
@@ -529,6 +532,7 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
             r.performanceNote,
           ]
         : [
+            partial,
             reason?.sentence ??
               (field === "User feedback" && value === null && fewReports),
           ];

@@ -565,6 +565,9 @@ it("gives a file count without a letter no weight", () => {
 
 it("shows separate file grades without changing Overall or file-only rankings", () => {
   for (const [slug, app, passed, total, openingOnly] of [
+    ["lucidchart", "Excalidraw", 10, 10, true],
+    ["lucidchart", "Mermaid Live Editor", 10, 10, true],
+    ["lucidchart", "drawDB", 5, 10, true],
     ["figma", "Agent-Native Design", 21, 21, true],
     ["photoshop", "GIMP", 6, 12, true],
     ["illustrator", "Inkscape", 11, 12, true],
@@ -1840,6 +1843,9 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: Univer was graded against GridCraft on Linux. GridCraft and LibreOffice Calc keep their Excel (Mac) grades, so the note names both Mac tests and the Linux one.
+    "google-sheets":
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Univer Sheets was tested on Linux, GridCraft and LibreOffice Calc on a Mac. GridCraft ran in both, and its grade comes from the Mac.",
     illustrator:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Inkscape was tested on Linux, Adobe Illustrator, VectorCraft and SVG-Edit on a Mac. VectorCraft ran in both, and its grade comes from the Mac.",
     indesign:

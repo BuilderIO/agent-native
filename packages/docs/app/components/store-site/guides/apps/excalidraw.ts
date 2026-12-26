@@ -36,7 +36,7 @@ export const excalidraw: AppGuide = {
       "**Keep your Miro originals.** If you still need to change a board, keep it in Miro and start your next sketch in Excalidraw.",
     ],
   },
-  slides: [clipSlide(excalidrawStroke)],
+  slides: [clipSlide(excalidrawMermaid), clipSlide(excalidrawStroke)],
   headline: "How does Excalidraw feel next to Miro?",
   body: "**Excalidraw keeps the canvas clear until you select a shape to edit.** Miro lists tables and documents among its board tools. In Excalidraw you’ll need another place to track tasks after the meeting.",
   result:
@@ -88,7 +88,7 @@ export const excalidraw: AppGuide = {
     "We used the free Excalidraw web editor without signing in. For shared sessions and offline work, we checked Excalidraw’s documentation and code. What we say about Miro comes from its own pages and the people who use it. Prices come from each maker’s plans. Most of Excalidraw’s user feedback comes from Hacker News, where programmers gather.",
   method: [
     [
-      "We left Miro’s Development ungraded because its release notes and Homebrew’s version history leave gaps in January and March 2026.",
+      "Miro had updates in at least 11 of the 12 months. Homebrew records version 0.11.134 on March 1, 2026. We couldn’t verify January, but either way the grade is A.",
     ],
   ],
   original: "miro",
@@ -122,7 +122,7 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, if you start with a simple Mermaid flowchart. **Excalidraw gives you shapes you can rearrange together.**",
+            "**Yes, for a simple Mermaid flowchart.** In this event plan, you can move and rename the step for booking the hall without redrawing the arrows.",
           ],
         },
         {
@@ -154,11 +154,6 @@ export const excalidraw: AppGuide = {
         {
           text: [
             "**A sketch can invite useful feedback before the design is settled.** One Excalidraw user says the look “makes it clear designs are rough and not blueprints”. For a final handoff, you can straighten the lines and choose a plain font.",
-          ],
-        },
-        {
-          text: [
-            "Use a different outline or color to draw attention to the part you need the client to review.",
           ],
         },
         {
@@ -208,7 +203,7 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Excalidraw works well while the plan is changing.** Attached arrows follow a step when you move it, so you can rearrange a flow without reconnecting each box. Miro is a better fit if the team also needs to track the resulting tasks on the board.",
+            "**You can rearrange a flowchart without reconnecting each box.** In this launch plan, the arrows follow the build step as it moves. Miro is a better fit if the team also needs to track the resulting tasks on the board.",
           ],
         },
       ],

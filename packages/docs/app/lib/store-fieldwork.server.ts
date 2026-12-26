@@ -4,6 +4,7 @@ import sharedOffice from "../../scripts/store-evidence/fieldwork/office/shared.j
 import wordCraft from "../../scripts/store-evidence/fieldwork/office/wordcraft.json";
 import { guideData } from "../components/store-site/guides/comparisons";
 import type { GuideFeedback } from "../components/store-site/guides/comparisons/types";
+import { gimpTrial } from "../components/store-site/guides/gimp-performance";
 import {
   communitySample,
   currentReports,
@@ -8141,6 +8142,9 @@ export function storeFieldwork(
 }
 
 function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
+  if (locale === "en-US" && slug === "photoshop") {
+    return { trial: gimpTrial };
+  }
   const own = locale === "en-US" ? guideData(slug) : undefined;
   if (own) {
     const recorded = own.recordedTimings && recordedFieldwork(slug)?.trial;

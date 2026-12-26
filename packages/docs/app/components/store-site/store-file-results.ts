@@ -33,6 +33,7 @@ type FileResults = Partial<
           string,
           {
             method: string;
+            format?: string;
             passed: number;
             total: number;
             label: string;

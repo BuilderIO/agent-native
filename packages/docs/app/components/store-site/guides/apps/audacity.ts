@@ -1,4 +1,5 @@
 import { auditionPerformance } from "../audition-performance";
+import { audacityNoiseReduction, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 import { works } from "../works";
 
@@ -21,7 +22,7 @@ export const audacity: AppGuide = {
     height: 1380,
     alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
   },
-  slides: [],
+  slides: [clipSlide(audacityNoiseReduction)],
   verdict: {
     intro:
       "Audacity shows your recording as one long waveform that you cut, slide and trim like a strip of tape. It suits one or two voices that need recording, cleaning up and sending out. Version 4 changed the look, and one person couldn’t get used to the new waveform colors.",
@@ -121,7 +122,7 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, if the noise is steady, like a fan or a hum. Select a few seconds where nobody is talking, so Audacity can learn what the noise sounds like. Then apply the filter to the rest. **Listen to what it’s about to remove.** If you can hear speech in there, turn the strength down.",
+            "**Audacity has a free tool for steady noise, such as a fan or a hum.** It learns the sound from a moment when nobody is talking, then takes it out of the rest. You can listen to what it’s about to remove, so you’ll notice if it’s cutting into someone’s voice.",
           ],
         },
         {
@@ -138,7 +139,7 @@ export const audacity: AppGuide = {
         },
         {
           text: [
-            "Audition works the same way. The steps here come from Audacity’s guide. We haven’t compared how clean the two apps sound.",
+            "Audition works the same way. This comes from Audacity’s guide. We haven’t compared how clean the two apps sound.",
           ],
         },
       ],
@@ -154,11 +155,11 @@ export const audacity: AppGuide = {
     {
       kind: "story",
       id: "beep",
-      heading: "Can you pick out one beep in a recording?",
+      heading: "Can you take a beep out without cutting the words around it?",
       blocks: [
         {
           text: [
-            "You can select it. Switch a track to the spectrogram, a picture of the sound with low notes at the bottom, and a beep shows up as a bright bar. **We selected one by time and pitch in both Audacity and Audition.** This test file has five beeps, and the third is selected.",
+            "**You can select a sound by its pitch as well as its time**, so one stray beep doesn’t have to cost you the whole moment. We made that selection in both Audacity and Audition.",
           ],
         },
         {

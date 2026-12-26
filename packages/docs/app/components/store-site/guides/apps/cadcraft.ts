@@ -1,5 +1,5 @@
 import { autocadPerformance } from "../autocad-performance";
-import { cadcraftMenu, clipSlide } from "../clips";
+import { cadcraftMenu, cadcraftPlan, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -33,17 +33,9 @@ export const cadcraft: AppGuide = {
     src: "/store-preview/guides/cadcraft/twin-vent.png",
     width: 1440,
     height: 900,
-    alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
+    alt: "Our sample plate in CADCraft with the left circle selected and Properties showing a radius of 49 and a diameter of 98",
   },
-  slides: [
-    {
-      src: "/store-preview/guides/cadcraft/twin-vent.png",
-      width: 1440,
-      height: 900,
-      alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
-    },
-    clipSlide(cadcraftMenu),
-  ],
+  slides: [clipSlide(cadcraftPlan), clipSlide(cadcraftMenu)],
   headline: "Which DXF version should I ask for?",
   body: "**Agree on a DXF version with the shop before you draw.** CADCraft lists DXF 2000 through 2018 as save options. If the shop needs R12, you’ll need another way to supply it.",
   result:
@@ -107,6 +99,34 @@ export const cadcraft: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "check-a-hole",
+      heading: "Can I check dimensions before sending a drawing to the shop?",
+      blocks: [
+        {
+          text: [
+            "**Yes. CADCraft shows the size of a hole even if the drawing has no dimension label for it.** In the web edition (0.21.0), we could read the diameter of the left opening on this plate directly from its properties.",
+          ],
+        },
+        {
+          text: [
+            "The hole is 98 drawing units across. Before ordering a part with a 98 mm hole, check that the drawing uses millimeters.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "CADCraft",
+              src: "/store-preview/guides/cadcraft/twin-vent.png",
+              width: 1440,
+              height: 900,
+              alt: "The left circle on a two-vent plate selected in CADCraft, with Diameter 98.0000 and Radius 49 in Properties",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "floor-plan",
       heading: "Is CADCraft a good fit for floor plans?",
       blocks: [
@@ -128,7 +148,7 @@ export const cadcraft: AppGuide = {
         },
         {
           text: [
-            "The web edition has no autosave. Save a DXF as you work so closing the tab won’t cost you the drawing.",
+            "If the architect sends a separate drawing to use as a linked background, the web edition can’t attach it. Ask for a single DXF with the background included.",
           ],
         },
       ],
@@ -176,7 +196,7 @@ export const cadcraft: AppGuide = {
   questions: [
     [
       "Does CADCraft save my work automatically?",
-      "**Only the desktop app lists automatic DXF saves.** In the browser, save a copy as you work.",
+      "**The web edition has no autosave.** Save a DXF as you work and check that the file is on your computer before closing the tab. Only the desktop app lists automatic DXF saves.",
       "CADCraft's known gaps",
       "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
     ],

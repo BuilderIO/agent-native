@@ -871,11 +871,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Performance: {
-        sentence:
-          "We couldn’t find a fair way to time these apps against each other. Google Sheets works with Google’s servers, so our times would partly measure the internet connection.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
@@ -1020,11 +1015,6 @@ export const gradeReasons: Partial<
           "We haven’t timed draw.io on the same diagrams as Lucidchart.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified enough firsthand reports to grade draw.io.",
-        status: "Too few reports",
-      },
     },
     drawDB: {
       "User feedback": {
@@ -1043,7 +1033,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Homebrew lists new Manus versions from May 2026, but we couldn’t verify the five months before that.",
+          "9to5Mac reported the March desktop launch and Homebrew lists updates from May through November. We couldn’t verify the other four months.",
         status: "No public record",
       },
       Performance: {
@@ -1145,11 +1135,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested this, because our test account could only join an existing Miro team.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -1749,8 +1734,8 @@ export const gradeReasons: Partial<
     Cursor: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "When we opened Cursor without an account, we saw only the sign-in screen. We couldn’t check whether it saved our edit in the 10 projects.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -2172,11 +2157,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested this, because our test account could only join an existing Miro team.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -2706,7 +2686,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Homebrew lists new Manus versions from May 2026, but we couldn’t verify the five months before that.",
+          "9to5Mac reported the March desktop launch and Homebrew lists updates from May through November. We couldn’t verify the other four months.",
         status: "No public record",
       },
       Performance: {

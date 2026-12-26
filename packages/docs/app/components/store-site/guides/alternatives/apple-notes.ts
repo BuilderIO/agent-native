@@ -122,7 +122,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
     },
     memos: {
       intro:
-        "Memos is a free, private place for quick notes that reads like a personal feed.",
+        "Memos keeps short notes in a searchable feed. It’s free, and the Agent-Native version keeps your notes on one Mac.",
       slides: [
         clipSlide(memosExplore),
         {

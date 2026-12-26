@@ -4,6 +4,8 @@ import {
   wordcraftItalic,
   wordcraftList,
   wordcraftReport,
+  wordcraftContract,
+  wordcraftPaper,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
 
@@ -101,7 +103,7 @@ export const wordAlternatives: AlternativesGuide = {
     wordcraft: {
       keepsWindow: true,
       intro:
-        "WordCraft is a free, open-source word processor written from scratch to look and work like Word.",
+        "WordCraft is a free, open-source word processor with familiar Word tabs. It suits letters and reports you write on your own.",
       slides: [
         clipSlide(wordcraftReport),
         clipSlide(wordcraftItalic),
@@ -119,6 +121,8 @@ export const wordAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/word/letter-wordcraft.webp",
           alt: "A newsletter with a wide nebula photograph in WordCraft",
         },
+        clipSlide(wordcraftContract),
+        clipSlide(wordcraftPaper),
       ],
       review: {
         intro:

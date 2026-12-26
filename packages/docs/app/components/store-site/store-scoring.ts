@@ -3,6 +3,7 @@ import type { benchmarkFeedback, FeedbackGap } from "./store-community-data";
 import {
   development,
   releaseGradeNotes,
+  partialReleaseNote,
   type DevelopmentReasons,
 } from "./store-development";
 import {
@@ -28,6 +29,7 @@ export type FileResult = {
   passed: number;
   openingOnly?: boolean;
   separate?: boolean;
+  format?: string;
   total: number;
   label: string;
   /** What the count leaves out. Always shown with it. */
@@ -323,6 +325,15 @@ function explain(
     ),
     cells: product.cells.map((item, i) => {
       const grade = gradeColumns.at(i + 1);
+      if (grade === "Development" && product.name) {
+        const sentence = partialReleaseNote(
+          development(product.name)?.releases,
+        );
+        if (sentence)
+          return item.value == null
+            ? { ...item, reason: { status: "Not graded" as const, sentence } }
+            : { ...item, sourceNote: sentence };
+      }
       const cell =
         grade === "Compatibility" &&
         item.value == null &&
@@ -722,6 +733,7 @@ export const fileSample = ({
   passed,
   total,
   openingOnly,
+  format,
   separate,
   instead,
 }: FileResult) =>
@@ -729,9 +741,11 @@ export const fileSample = ({
     ? openingOnly
       ? "Opening only · no import"
       : undefined
-    : separate
-      ? `${passed} of ${total} ${openingOnly ? "files, opening files only" : "projects, save fidelity only"}`
-      : `${passed} of ${total} files${openingOnly ? ", opening only" : ""}`;
+    : format
+      ? `${passed} of ${total} · opening ${format} files only`
+      : separate
+        ? `${passed} of ${total} ${openingOnly ? "files, opening files only" : "projects, save fidelity only"}`
+        : `${passed} of ${total} files${openingOnly ? ", opening only" : ""}`;
 
 export function gradeSample({ value, fileResult, count }: GradeValue) {
   if (count) return count + (count === 1 ? " report" : " reports");

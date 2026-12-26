@@ -23,7 +23,7 @@ function required(name: string) {
 }
 
 // oracle-change: Development grades now count months with a public release instead of weeks with commits.
-// oracle-change: Require complete coverage, including months with no releases. Short records need proof of updates instead of six months.
+// oracle-change: Unknown months may not change the letter. Short records still need proof of updates.
 it("grades fully checked months, and short records only with proof of updates", () => {
   expect(releaseScore({ counted: 12, released: 9 })).toBe(75);
   expect(releaseScore({ counted: 5, released: 5 })).toBeNull();
@@ -49,8 +49,34 @@ it("grades fully checked months, and short records only with proof of updates", 
   expect(releaseScore({ counted: 6, released: 6 })).toBe(100);
   expect(releaseScore({ counted: 12, released: 0 })).toBe(0);
   expect(releaseScore({ counted: 0, released: 0 })).toBeNull();
-  expect(releaseScore({ counted: 12, released: 11, unknown: 1 })).toBeNull();
+  // oracle-change: Both ends of the possible range earn A.
+  expect(releaseScore({ counted: 12, released: 11, unknown: 1 })).toBeCloseTo(
+    91.67,
+    2,
+  );
+  expect(releaseScore({ counted: 12, released: 7, unknown: 1 })).toBeCloseTo(
+    58.33,
+    2,
+  );
+  expect(releaseScore({ counted: 12, released: 10, unknown: 2 })).toBeNull();
   expect(releaseScore({ counted: 12, released: 9, unknown: 3 })).toBeNull();
+});
+
+it("shows the verified minimum when missing months could change the letter", () => {
+  expect(required("Miro").score).toBeCloseTo(91.67, 2);
+  expect(releaseSummary(required("Miro"))).toContain(
+    "At least 11 of the last 12 months",
+  );
+  for (const [name, active, missing] of [
+    ["Manus", 8, 4],
+    ["Sibelius", 8, 4],
+  ] as const) {
+    const item = required(name);
+    expect(item.score).toBeNull();
+    expect(releaseSummary(item)).toBe(
+      `At least ${active} of the last 12 months had updates. We couldn’t find records for the other ${missing} months.`,
+    );
+  }
 });
 
 it("grades originals and alternatives by the same rule, under either name", () => {

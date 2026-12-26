@@ -70,7 +70,7 @@ export const clips: AppGuide = {
         },
       ],
       caption:
-        "These Loom options come from the documentation. We tested the Clips beta file reader separately in Chrome 159 on Ubuntu 24.04. All 10 published MP4s from Microsoft’s VS Code documentation opened with the right dimensions, duration and three matching preview frames. We didn’t test audio, uploads or Loom links.",
+        "Clips’ beta file reader opened all 10 published screen recordings we tried. They were MP4s from Microsoft’s VS Code documentation, not from Loom. The Loom options above come from the documentation, and we haven’t tried them.",
     },
     body: "**Keep the original video in Loom** whenever Clips can only embed it rather than copy an MP4 into your storage.",
     evidence: {
@@ -85,6 +85,9 @@ export const clips: AppGuide = {
   method: [
     [
       "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. We haven’t graded Loom on Customization.",
+    ],
+    [
+      "We opened the 10 published MP4s in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. The picture width and height, the duration and three preview frames matched in every file. We didn’t test audio, uploads or Loom links.",
     ],
   ],
   credits: [{ text: "One picture is shown with our Copy chapters mod." }],

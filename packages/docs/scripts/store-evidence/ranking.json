@@ -45,6 +45,7 @@
     }
   ],
   "speedGrades": [
+    "photoshop",
     "excel",
     "midjourney",
     "tinypng",
@@ -71,6 +72,7 @@
     "acrobat",
     "tldraw",
     "ableton-live",
+    "google-sheets",
     "substance-3d-designer"
   ]
 }

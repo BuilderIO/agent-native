@@ -13,6 +13,12 @@ export type Trial = {
   /** Keep all participants together even when the page compares a subset. */
   fullGroup?: boolean;
   pairedGradeNotice?: string;
+  separateGradeSources?: {
+    shared: string;
+    other: string;
+    extra: string;
+    sentence?: string;
+  };
   unranked?: boolean;
   /** On an additional trial: its tasks count, and an app that skipped them isn’t graded. */
   graded?: boolean;
@@ -460,6 +466,17 @@ const platformPhrase: Record<
 export function separateTests(trial: Trial, extras: Trial[]) {
   const graded = separateTestExtras(trial, extras);
   if (!graded.length) return null;
+  if (trial.separateGradeSources) {
+    const { shared, other, extra, sentence } = trial.separateGradeSources;
+    return {
+      shared,
+      other,
+      extra,
+      sentence:
+        sentence ??
+        `We graded ${extra} for speed against ${shared}. ${shared} keeps its grade from the ${other} test. The two grades can’t be compared directly.`,
+    };
+  }
   const mainApps = trial.runs
     .map((r) => r.app)
     .filter((app) => !trial.timesOnly?.includes(app));

@@ -1006,3 +1006,18 @@ wordcraft-find-repeats.mp4
 wordcraft-find-repeats-result.webp
 wordcraft-find-repeats-result-800.webp
   Recorded in WordCraft 0.21.0 (MIT OR Apache-2.0) with the Find repeats mod on a made-up Pilot rollout plan document. We added the pointer overlay and kept the highlighted match as the poster.
+
+pdfcraft-find-duplicates.mp4
+pdfcraft-find-duplicates-result.webp
+pdfcraft-find-duplicates-result-800.webp
+  Recorded in PdfCraft (MIT or Apache-2.0) web edition running the Find duplicate pages mod on a synthetic TravelGuide PDF (photos: Carol M. Highsmith Archive, Library of Congress; Matterhorn by Tingwei Zhang). We captured it frame by frame, sped it up and added the pointer.
+
+photocraft-layer-names.mp4
+photocraft-layer-names-result.webp
+photocraft-layer-names-result-800.webp
+  Recorded in PhotoCraft 0.24.6 (MIT or Apache-2.0) web edition running the Find and Replace Layer Names mod on a synthetic Riviera document, captured frame-by-frame with a pointer overlay.
+
+openpencil-copy-all-text.mp4
+openpencil-copy-all-text-result.webp
+openpencil-copy-all-text-result-800.webp
+  Recorded in OpenPencil (MIT) web edition running the Copy all text mod on an invented Harbor Ferries card. The clip was retimed to remove duplicated frames and has a pointer overlay; the companion Export sets button is also visible in this build.

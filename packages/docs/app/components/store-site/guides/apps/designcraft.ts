@@ -1,4 +1,4 @@
-import { clipSlide } from "../clips";
+import { clipSlide, designcraftMagazine } from "../clips";
 import { indesignPerformance } from "../indesign-performance";
 import type { AppGuide } from "../types";
 
@@ -38,22 +38,7 @@ export const designcraft: AppGuide = {
       "**Ask your printer for a proof.** One report describes gray or brown bands in blue gradients in PDF/X-1a files. Check skies and other smooth changes of color.",
     ],
   },
-  slides: [
-    clipSlide({
-      src: "/store-preview/guides/designcraft/designcraft-text-wrap-clip.mp4?v=6ef99ecf91",
-      poster:
-        "/store-preview/guides/designcraft/designcraft-text-wrap-clip.webp?v=7a93ccd7be",
-      width: 1280,
-      height: 800,
-      alt: "DesignCraft with a magazine page called Ripe at last. The pointer drags a painting of fruit from the left of the page to the right and back, and the columns of text move around it.",
-    }),
-    {
-      src: "/store-preview/guides/indesign/designcraft-styles.webp",
-      width: 1440,
-      height: 900,
-      alt: "DesignCraft 0.22.0 showing a two-column field-notes layout with the Paragraph Styles panel open beside the page",
-    },
-  ],
+  slides: [clipSlide(designcraftMagazine)],
   headline: "How does DesignCraft feel next to InDesign?",
   body: "**How you hand off the layout matters.** If a colleague needs to edit it in InDesign, send an IDML copy and a PDF so they can check the layout.",
   result:
@@ -108,24 +93,87 @@ export const designcraft: AppGuide = {
   stories: [
     {
       kind: "story",
-      id: "open-indd",
-      heading: "Can DesignCraft open InDesign files?",
+      id: "missing-text",
+      heading: "How well does DesignCraft handle a long article?",
       blocks: [
         {
           text: [
-            "**Yes, but compare the last line in each frame with your original.** DesignCraft reads .indd and IDML. Missing fonts are the big risk: in a flyer we opened without them, text no longer fit in 24 places. The importer also skips endnotes without warning.",
+            "**DesignCraft makes it easy to rearrange an illustrated article.** Move the picture on this magazine page and the columns of text wrap around it. You can try the picture on either side without breaking the article into pieces.",
+          ],
+        },
+        {
+          text: [
+            "When a story runs onto another page, link the text frames. In the 0.22.0 web edition, adding a line at the top pushed the extra text into the next frame. For a whole book, allow time to check the page count. DesignCraft’s makers warn that adding pages automatically can leave extra ones that are hard to remove.",
+          ],
+        },
+      ],
+      clip: {
+        src: "/store-preview/guides/designcraft/designcraft-text-wrap-clip.mp4?v=6ef99ecf91",
+        poster:
+          "/store-preview/guides/designcraft/designcraft-text-wrap-clip.webp?v=7a93ccd7be",
+        width: 1280,
+        height: 800,
+        alt: "DesignCraft with a magazine page called Ripe at last. The pointer drags a painting of fruit from the left of the page to the right and back, and the columns of text move around it.",
+      },
+    },
+    {
+      kind: "story",
+      id: "styles",
+      heading: "How easy is it to restyle a layout?",
+      blocks: [
+        {
+          text: [
+            "**One style change can update every heading that uses it.** That’s a time saver when a client wants larger headings throughout a booklet. In the 0.22.0 web edition, we could also give a single word its own style without changing the rest of the paragraph.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "DesignCraft",
+              src: "/store-preview/guides/indesign/designcraft-styles.webp",
+              width: 1440,
+              height: 900,
+              alt: "A two-column field notes layout in DesignCraft with the Paragraph Styles panel beside the page.",
+            },
+          ],
+        },
+        {
+          text: [
+            "The catch is space. Larger headings push the article down, so check the last line of each column before you print.",
           ],
         },
       ],
     },
     {
       kind: "story",
-      id: "missing-text",
-      heading: "How much checking does an old layout need?",
+      id: "open-indd",
+      heading: "Can I reuse an old InDesign layout?",
       blocks: [
         {
           text: [
-            "**Plan to read every text frame.** All four InDesign layouts we opened lost some text, and the booklet was cut off in three places even with its original fonts and pictures. That’s a short job for a flyer and real proofreading for a long booklet.\n\nKeep a PDF of the original open beside the layout and compare the last few words in each frame. If the text runs past the bottom, make the frame taller or shorten the text. Check endnotes separately.",
+            "**Yes for a flyer you can proofread. Budget more time for a booklet.** DesignCraft’s 0.23.0 command-line tool opened all four .indd files we tried, but each lost some text. Without the original fonts, text no longer fit in 24 places in one flyer. Even with the right fonts and pictures, three frames cut off text in a 28-page booklet.",
+          ],
+        },
+        {
+          text: [
+            "Compare each page with a PDF of the original and check the endnotes separately. The importer skips them without warning. In the 0.22.0 web edition that Get installs, we tried IDML files only. We haven’t checked whether it opens .indd files.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "data-merge",
+      heading: "Can I use DesignCraft for a mailing?",
+      blocks: [
+        {
+          text: [
+            "**Keep your mailing in InDesign if you need personalized copies today.** In DesignCraft’s 0.22.0 web edition, Data Merge wouldn’t let us choose the CSV file with our sample data. It made no copies.",
+          ],
+        },
+        {
+          text: [
+            "DesignCraft’s desktop guide describes importing a CSV. We haven’t tried that edition for a mailing, so test a few addresses before committing to a print run.",
           ],
         },
       ],
@@ -138,18 +186,6 @@ export const designcraft: AppGuide = {
         {
           text: [
             "**Yes, but don’t send a full print run without a proof.** Ask the print shop whether it takes PDF/X-1a or PDF/X-4, because the Commercial Printing preset alone doesn’t select either standard. DesignCraft’s code shows that RGB colors in a layout or a placed PDF can fail its PDF/X-4 check, and a user reported bands in blue gradients with PDF/X-1a. If you print for clients every week, InDesign is the safer choice.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "story",
-      id: "styles",
-      heading: "Can you change every heading at once in DesignCraft?",
-      blocks: [
-        {
-          text: [
-            "**Yes, so a late change of font doesn’t mean fixing every page by hand.** In the web edition, change a paragraph style once and every heading that uses it follows. A character style changes just the words you choose, such as underlining one word. Check the bottom of each page afterwards, since larger headings push the text below them down.",
           ],
         },
       ],
