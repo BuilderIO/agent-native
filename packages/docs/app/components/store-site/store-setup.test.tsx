@@ -440,20 +440,16 @@ it("gives every released mod the way into Desktop that fits it", () => {
       "ghostty-tag-agent",
     ].sort(),
   );
-  // oracle-change: Both PhotoCraft guides open their own Desktop mod page.
-  expect(kinds.mod).toEqual(
-    expect.arrayContaining([
-      "photocraft-keep-the-warp",
-      "photocraft-smooth-brush",
-    ]),
-  );
+  // oracle-change: Smooth brush is withdrawn until its stroke endpoints match stock.
+  expect(kinds.mod).toContain("photocraft-keep-the-warp");
+  expect(kinds.mod).not.toContain("photocraft-smooth-brush");
   expect(
     Object.fromEntries(
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    // oracle-change: Keep the warp adds one direct mod link alongside Smooth brush.
-    mod: 156,
+    // oracle-change: Smooth brush no longer has a Get link.
+    mod: 155,
     app: 27,
     search: 6,
     terminal: terminal.length,

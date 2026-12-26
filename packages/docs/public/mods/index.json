@@ -3163,7 +3163,14 @@
         "identity": "e0e849e365e67882613b121b72f3b0d67779252ea57936e66f7f3c3ac6998440"
       }
     },
-
+    {
+      "id": "photocraft-smooth-brush",
+      "app": "photocraft",
+      "title": "Smooth brush",
+      "summary": "Make fast brush strokes rounder, less jagged.",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-smooth-brush/",
+      "status": "desktop"
+    },
     {
       "id": "posthog-rotate-dashboards",
       "app": "posthog",
