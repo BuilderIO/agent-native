@@ -1402,6 +1402,17 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open the magnifying glass in the transcript toolbar, enter the original text and correction, and select Aa if case must match. Check the count, choose Replace all, and use Undo to restore every changed caption.",
   },
+  "compositor-compare-edits": {
+    intro:
+      "Compare two images or saved projects side by side with a draggable divider. Large images are scaled down for comparison, and saved projects appear through their Quick Look preview.",
+    points: [
+      "Choose, drop, or paste two images and drag the divider between them.",
+      "Saved .comp projects use their Quick Look preview rather than the full project.",
+      "Images scale to at most 2048 pixels on the long edge.",
+    ],
+    howTo:
+      "Enable the mod, open Compare edits from the menu bar while the Store copy is active, and add two images or projects. Drag the divider to compare them.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
