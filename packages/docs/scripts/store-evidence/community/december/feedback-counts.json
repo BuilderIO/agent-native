@@ -2181,7 +2181,7 @@
     "sources": [
       {
         "label": "Apple App Store (US)",
-        "counts": [45, 7, 0],
+        "counts": [46, 6, 0],
         "href": "https://apps.apple.com/us/app/id6477489729?see-all=reviews"
       }
     ]
@@ -2688,7 +2688,7 @@
     "sources": [
       {
         "label": "Apple App Store (US)",
-        "counts": [18, 14, 20],
+        "counts": [18, 13, 21],
         "href": "https://apps.apple.com/us/app/id879478102?see-all=reviews"
       }
     ]
@@ -5541,7 +5541,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [16, 5, 5],
+        "counts": [16, 4, 5],
         "href": "https://news.ycombinator.com/"
       }
     ]
