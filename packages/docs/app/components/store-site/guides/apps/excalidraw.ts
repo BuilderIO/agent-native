@@ -1,4 +1,9 @@
-import { excalidrawMermaid, excalidrawPlan, excalidrawStroke } from "../clips";
+import {
+  clipSlide,
+  excalidrawMermaid,
+  excalidrawPlan,
+  excalidrawStroke,
+} from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -31,7 +36,7 @@ export const excalidraw: AppGuide = {
       "**Keep your Miro originals.** If you still need to change a board, keep it in Miro and start your next sketch in Excalidraw.",
     ],
   },
-  slides: [],
+  slides: [clipSlide(excalidrawMermaid), clipSlide(excalidrawStroke)],
   headline: "How does Excalidraw feel next to Miro?",
   body: "**Excalidraw keeps the canvas clear until you select a shape to edit.** Miro lists tables and documents among its board tools. In Excalidraw you’ll need another place to track tasks after the meeting.",
   result:
@@ -117,7 +122,7 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, if you start with a simple Mermaid flowchart. **Excalidraw gives you shapes you can rearrange together.**",
+            "**Yes, for a simple Mermaid flowchart.** In this event plan, you can move and rename the step for booking the hall without redrawing the arrows.",
           ],
         },
         {
@@ -153,16 +158,10 @@ export const excalidraw: AppGuide = {
         },
         {
           text: [
-            "To show a client which two steps need feedback, select both boxes and choose blue for the outline. Both change together. Choose black to put them back.",
-          ],
-        },
-        {
-          text: [
             "You can’t make one word bold inside a label. Give a deadline its own box if it needs to stand out.",
           ],
         },
       ],
-      clip: excalidrawStroke,
       credit: [
         "Sources: ",
         {
@@ -204,7 +203,7 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Excalidraw works well while the plan is changing.** Attached arrows follow a step when you move it, so you can rearrange a flow without reconnecting each box. Miro is a better fit if the team also needs to track the resulting tasks on the board.",
+            "**You can rearrange a flowchart without reconnecting each box.** In this launch plan, the arrows follow the build step as it moves. Miro is a better fit if the team also needs to track the resulting tasks on the board.",
           ],
         },
       ],
