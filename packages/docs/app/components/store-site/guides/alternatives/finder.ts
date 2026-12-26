@@ -13,7 +13,7 @@ export const finderAlternatives: AlternativesGuide = {
     "Finder, RustyFiles and muCommander all work with your existing folders. **RustyFiles and muCommander also let you browse a ZIP like a folder** without unpacking it first.",
   original: {
     intro:
-      "The file manager built into every Mac, connected to AirDrop, iCloud and your other Apple devices.",
+      "**Finder is still the best-connected file manager on a Mac, but sorting between two folders means juggling windows.**",
     good: "**Finder comes with your Mac.** Apple’s guide shows how to preview a file, save a search as a Smart Folder or send a file with AirDrop.",
     bad: "**Finder has tabs but no split view.** To see two unrelated folders side by side, line up two windows. Double-clicking a ZIP unpacks it.",
     slides: [
@@ -90,7 +90,7 @@ export const finderAlternatives: AlternativesGuide = {
   apps: {
     rustyfiles: {
       intro:
-        "RustyFiles is a free, open-source file manager that lets you browse two folders at once.",
+        "**RustyFiles is the better pick for sorting and renaming lots of files, but its Mac app is still a beta, so check what it copies.**",
       good: "**Jobs that take two Finder windows take one here.** Both folders sit side by side, and you can browse a ZIP without unpacking it. Renaming a batch shows every new name before anything changes. It picks up the color tags you already use in Finder.",
       bad: "**Its ZIPs leave out linked files, and we saw no message.** An open bug report says unpacking does the same, and lists other actions that skip a file in silence.",
       slides: [
@@ -188,7 +188,7 @@ export const finderAlternatives: AlternativesGuide = {
     },
     mucommander: {
       intro:
-        "muCommander is a free, open-source file manager whose two panels and server connections set it apart from Finder.",
+        "**muCommander suits anyone who moves files between folders and servers all day, as long as they can relearn a few Finder habits.**",
       slides: [
         {
           src: "/store-preview/guides/finder/mucommander-panels.webp",
