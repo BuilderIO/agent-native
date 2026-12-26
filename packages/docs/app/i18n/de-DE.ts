@@ -4510,13 +4510,15 @@ const deDE = {
     levelFullSource: "Voller Quellcode",
     levelExtensions: "Erweiterungen",
     levelSettings: "Einstellungen",
+    noImport: "Nur Öffnen · Kein Import möglich",
+    openingCount: "{{passed}} von {{total}} Dateien · Nur Öffnen",
     fileCount: "{{passed}} von {{total}} Dateien",
     notYetGraded: "Noch nicht bewertet",
     noLongerAvailable: "Nicht mehr verfügbar",
     doesNotApply: "Entfällt",
     reference: "Referenz-App",
     referenceNote:
-      "Referenz-App (—): Diese App gibt das Dateiformat vor. Ihre 100 Punkte bei Kompatibilität zählen in „Gesamt“ mit. Sie sind aber kein Testergebnis und zählen nicht zum getesteten Anteil in Prozent.",
+      "Referenz-App (—): Ihre 100 Punkte bei Kompatibilität zählen in „Gesamt“ mit. Sie sind aber kein Testergebnis und zählen nicht zum getesteten Anteil in Prozent.",
     borderline: "Grenzfall",
     borderlineNote:
       "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",

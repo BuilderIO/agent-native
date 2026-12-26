@@ -61,10 +61,52 @@ export const comparedFiles: Partial<Record<string, Files>> = {
 const possessive = (name: string) =>
   name.replace(/^(Adobe|Microsoft) /, "") + (name.endsWith("s") ? "’" : "’s");
 
-/** Why the original is the reference for these files, or nothing if it isn’t. */
+// What belongs to the original app, even when its export is a shared format.
+const work: Partial<Record<string, string>> = {
+  amplitude: "Dashboards",
+  "apple-notes": "Notes",
+  arc: "Spaces",
+  audition: "Multitrack sessions",
+  capcut: "Video projects",
+  chatgpt: "Conversations",
+  "claude-code": "Coding sessions",
+  conductor: "Workspaces",
+  cursor: "Editor settings",
+  datagrip: "Data source settings",
+  dropbox: "Synced folders",
+  finder: "Folder views",
+  gmail: "Mail labels",
+  "google-calendar": "Calendars",
+  "google-chrome": "Browser profiles",
+  "google-docs": "Documents",
+  "google-photos": "Albums",
+  "google-sheets": "Spreadsheets",
+  lightroom: "Photo edits",
+  loom: "Recordings",
+  lucidchart: "Diagrams",
+  manus: "Tasks",
+  midjourney: "Generated images",
+  miro: "Boards",
+  notion: "Pages",
+  onenote: "Notebooks",
+  outlook: "Mail folders",
+  pitch: "Presentations",
+  superhuman: "Split inboxes",
+  tableplus: "Saved connections",
+  todoist: "Task lists",
+  typora: "Editor preferences",
+  "vs-code": "Editor profiles",
+  warp: "Terminal settings",
+};
+
+/** Only the original row gets this credit, never a ranked alternative. */
 export function standardFor(slug: string, name: string) {
   const files = comparedFiles[slug];
-  if (!files?.own) return;
+  if (!files?.own) {
+    const subject = work[slug];
+    if (!subject) return;
+    return `${subject} are ${possessive(name)} own, so we count its Compatibility as 100. We didn’t test compatibility separately.`;
+  }
   const reason =
     files.reason ??
     `${files.format} is ${possessive(name)} own format, so we count its Compatibility as 100.`;

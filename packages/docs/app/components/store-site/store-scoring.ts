@@ -26,6 +26,7 @@ export type RankingRows = ReturnType<typeof guideScores>["rows"];
 export const filesNeeded = 10;
 export type FileResult = {
   passed: number;
+  openingOnly?: boolean;
   total: number;
   label: string;
   /** What the count leaves out. Always shown with it. */
@@ -235,7 +236,7 @@ export type OriginalScores = {
   compares: boolean;
   /** Includes count-only results, which have no grade. */
   compatibility?: FileResult | undefined;
-  /** Why a paid original is the reference for its own file format. Without a measured result it counts as 100 in Overall, but not as tested. */
+  /** Why an original is the reference on its own page. Without a measured result it counts as 100 in Overall, but not as tested. */
   standard?: string | undefined;
   discontinued?: boolean | undefined;
 };
@@ -503,7 +504,7 @@ export const weightsText = () =>
       ),
     ),
   ).replace(" for ", " count for ") +
-  ". An app needs a features grade to get a score. Missing grades share their weight among the available grades. A paid reference app gets 100 for its own file format when there’s no measured result. That credit doesn’t count toward the percentage tested. Ranked apps never get this credit. A score can still change when a missing grade comes in. “70% tested” means the grades we have make up 70% of the full weight. A file count without a letter doesn’t count. A starts at 90, B at 75 and C at 50. Lower scores get D, except that a Compatibility score of exactly zero gets F.";
+  ". An app needs a features grade to get a score. Missing grades share their weight among the available grades. The original app gets 100 for Compatibility on its own page when there’s no measured result. That credit doesn’t count toward the percentage tested. Ranked apps never get this credit. A score can still change when a missing grade comes in. “70% tested” means the grades we have make up 70% of the full weight. A file count without a letter doesn’t count. A starts at 90, B at 75 and C at 50. Lower scores get D, except that a Compatibility score of exactly zero gets F.";
 
 /** Why an app's Features score can differ between pages. A review names the app it replaces. */
 export const featuresText = (original?: string) =>
@@ -684,7 +685,7 @@ export function fileNotes(products: ProductGrades[]) {
 
 /** What the dash in the table means. The web page has it in the reader’s language. */
 export const referenceNote =
-  "Reference app (—). This app defines the file format. Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.";
+  "Reference app (—). Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.";
 
 export function gradeNotesMarkdown({
   files,
@@ -707,10 +708,21 @@ export function gradeNotesMarkdown({
 const leadOnlyNote = ({ name }: ProductGrades, alone: readonly string[]) =>
   `Only ${name} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`;
 
+export const fileSample = ({
+  passed,
+  total,
+  openingOnly,
+  instead,
+}: FileResult) =>
+  instead
+    ? openingOnly
+      ? "Opening only · no import"
+      : undefined
+    : `${passed} of ${total} files${openingOnly ? ", opening only" : ""}`;
+
 export function gradeSample({ value, fileResult, count }: GradeValue) {
   if (count) return count + (count === 1 ? " report" : " reports");
-  if (value != null && fileResult?.total && !fileResult.instead)
-    return `${fileResult.passed} of ${fileResult.total} files`;
+  if (value != null && fileResult?.total) return fileSample(fileResult);
   return undefined;
 }
 
@@ -857,6 +869,7 @@ export function gradeText(
 export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
   const { pending, name = "" } = product;
   return everyGrade(product).flatMap((item, i) => {
+    const sample = item.fileResult && gradeSample(item);
     const reason =
       item.sourceNote ??
       item.standard ??
@@ -867,6 +880,7 @@ export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
             gradeColumns[i] +
             " · " +
             gradeText(item, undefined, gradeColumns[i]) +
+            (sample ? " · " + sample : "") +
             (partlyTested(item.measured)
               ? " · " + testedText(item.measured)
               : "") +

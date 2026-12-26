@@ -275,7 +275,7 @@ export function GradeTable({
         role="region"
         aria-label={t("grades.tableLabel")}
         tabIndex={0}
-        className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]"
+        className="overflow-x-auto min-[360px]:max-[400px]:scroll-ps-[160px] rounded-xl border border-[var(--b-border-subtle)]"
         style={{ background: moreColumns }}
       >
         <table
@@ -487,10 +487,17 @@ function Row({
                   { total: item.count },
                 )
               : gradeSample(item) && item.fileResult
-                ? t("grades.fileCount", {
-                    passed: item.fileResult.passed,
-                    total: item.fileResult.total,
-                  })
+                ? item.fileResult.instead
+                  ? t("grades.noImport")
+                  : t(
+                      item.fileResult.openingOnly
+                        ? "grades.openingCount"
+                        : "grades.fileCount",
+                      {
+                        passed: item.fileResult.passed,
+                        total: item.fileResult.total,
+                      },
+                    )
                 : undefined;
           const mark = dash ? (
             <span className={plain}>
