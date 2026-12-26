@@ -51,7 +51,7 @@ export const solidcraft: AppGuide = {
           app: "Native SOLIDWORKS part or assembly in",
           cells: [
             { status: "missing", text: "Refused all 10 tried, opening only" },
-            "SolidCraft’s file guide lists no way to open .sldprt or .sldasm files, and 0.73.0 on Linux refused all 10 published parts we tried. Save a STEP copy while you still have SOLIDWORKS.",
+            "In a rerun on Linux, SolidCraft 0.73.0 opened none of 10 verified .sldprt parts without plugins. It opened our STEP control file. Its guide lists no support for .sldasm assemblies. Save a STEP copy while you still have SOLIDWORKS.",
           ],
         },
         {

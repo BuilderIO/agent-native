@@ -108,7 +108,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same events loaded into both.",
+          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -125,7 +125,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same events loaded into both.",
+          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
         status: "Can't test yet",
       },
     },
@@ -137,7 +137,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Umami, because we don’t have an Amplitude account with the same events to compare it with.",
+          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Umami against it.",
         status: "Not tested",
       },
       "User feedback": {
@@ -474,11 +474,6 @@ export const gradeReasons: Partial<
       },
     },
     DbGate: {
-      Compatibility: {
-        sentence:
-          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for DbGate.",
@@ -490,7 +485,7 @@ export const gradeReasons: Partial<
     "dbdiagram.io": {
       Performance: {
         sentence:
-          "dbdiagram.io is a web editor, while we timed drawDB and ChartDB on our own computer, so a time for dbdiagram.io would measure its servers and the connection, not the app.",
+          "dbdiagram.io runs on its maker’s website, while we timed drawDB and ChartDB from copies on one Mac without an internet connection. A time for dbdiagram.io would include its servers and the connection.",
         status: "Not tested",
       },
       "User feedback": {
@@ -612,7 +607,8 @@ export const gradeReasons: Partial<
     },
     Figma: {
       Performance: {
-        sentence: "We haven’t timed Figma.",
+        sentence:
+          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
         status: "Not tested",
       },
     },
@@ -860,11 +856,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/google-docs": {
     "GenOffice Docs": {
-      Compatibility: {
-        sentence:
-          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
@@ -888,27 +879,15 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    "LibreOffice Writer": {
-      Compatibility: {
-        sentence:
-          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
-        status: "Not graded",
-      },
-    },
+    "LibreOffice Writer": {},
     "ONLYOFFICE Document Editor": {
       Compatibility: {
         sentence:
-          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
+          "We didn’t verify the original layout in ONLYOFFICE’s window on the same 12 documents.",
         status: "Not graded",
       },
     },
-    WordCraft: {
-      Compatibility: {
-        sentence:
-          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
-        status: "Not graded",
-      },
-    },
+    WordCraft: {},
   },
   "alternatives/google-photos": {
     "Google Photos": {
@@ -1048,11 +1027,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/loom": {
     "Agent-Native Clips": {
-      Compatibility: {
-        sentence:
-          "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
@@ -1605,11 +1579,16 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on MuseScore Studio and LilyPond with Frescobaldi, because from one MusicXML score they share fewer than three same-work jobs: Frescobaldi opens the file as text with no engraved score, and LilyPond makes its PDF and MIDI only while engraving.",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
         status: "Not tested",
       },
     },
     Sibelius: {
+      Development: {
+        sentence:
+          "Scoring Notes dates Sibelius updates in eight of the 12 months we checked, but we couldn’t rule out a small patch in the other four, so there’s no grade.",
+        status: "No public record",
+      },
       Performance: {
         sentence:
           "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
@@ -1619,7 +1598,7 @@ export const gradeReasons: Partial<
     "LilyPond and Frescobaldi": {
       Performance: {
         sentence:
-          "We haven’t run our speed test on LilyPond with Frescobaldi and MuseScore Studio, because LilyPond builds a score from typed text: Frescobaldi opens a MusicXML file as text with no engraved score, and its PDF and MIDI come only from engraving that text.",
+          "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
         status: "Not tested",
       },
     },
@@ -1770,6 +1749,16 @@ export const gradeReasons: Partial<
           "We found dated Mail updates in April and July 2026, but couldn’t verify a full year of desktop releases.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn't confirm a few of its features, and they could change the grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t grade Superhuman’s features or development, so it has no overall grade.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing.",
@@ -1810,11 +1799,6 @@ export const gradeReasons: Partial<
       },
     },
     DbGate: {
-      Compatibility: {
-        sentence:
-          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for DbGate.",
@@ -1890,11 +1874,6 @@ export const gradeReasons: Partial<
       },
     },
     AFFiNE: {
-      Compatibility: {
-        sentence:
-          "We added AFFiNE on December 24, 2026, and haven’t tested how its boards transfer to or from tldraw and Excalidraw.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed AFFiNE, because its import list has no entry for tldraw boards.",
@@ -1904,11 +1883,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/todoist": {
     "Super Productivity": {
-      Compatibility: {
-        sentence:
-          "We haven’t graded this. Super Productivity has a Todoist import, but it needs a key to the Todoist account, and we didn’t try it.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
@@ -1966,6 +1940,23 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/vs-code": {
+    Cursor: {
+      Compatibility: {
+        sentence:
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
+      },
+      Development: {
+        sentence:
+          "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
+        status: "No public record",
+      },
+      Performance: {
+        sentence:
+          "Cursor is now Grok Build. We couldn’t open its terms page, so we don’t know whether we may publish speed tests.",
+        status: "Not tested",
+      },
+    },
     "VS Code (OSS)": {
       Features: {
         sentence:
@@ -2138,11 +2129,6 @@ export const gradeReasons: Partial<
   },
   "reviews/clips": {
     "Agent-Native Clips": {
-      Compatibility: {
-        sentence:
-          "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for Loom and Agent-Native Clips.",
@@ -2334,7 +2320,7 @@ export const gradeReasons: Partial<
     "dbdiagram.io": {
       Performance: {
         sentence:
-          "dbdiagram.io is a web editor, while we timed drawDB and ChartDB on our own computer, so a time for dbdiagram.io would measure its servers and the connection, not the app.",
+          "dbdiagram.io runs on its maker’s website, while we timed drawDB and ChartDB from copies on one Mac without an internet connection. A time for dbdiagram.io would include its servers and the connection.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2423,7 +2409,8 @@ export const gradeReasons: Partial<
   "reviews/figcraft": {
     Figma: {
       Performance: {
-        sentence: "We haven’t timed Figma.",
+        sentence:
+          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
         status: "Not tested",
       },
     },
@@ -2855,11 +2842,16 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on MuseScore Studio and LilyPond with Frescobaldi, because from one MusicXML score they share fewer than three same-work jobs: Frescobaldi opens the file as text with no engraved score, and LilyPond makes its PDF and MIDI only while engraving.",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
         status: "Not tested",
       },
     },
     Sibelius: {
+      Development: {
+        sentence:
+          "Scoring Notes dates Sibelius updates in eight of the 12 months we checked, but we couldn’t rule out a small patch in the other four, so there’s no grade.",
+        status: "No public record",
+      },
       Performance: {
         sentence:
           "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
@@ -3012,7 +3004,8 @@ export const gradeReasons: Partial<
   "reviews/openpencil": {
     Figma: {
       Performance: {
-        sentence: "We haven’t timed Figma.",
+        sentence:
+          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
         status: "Not tested",
       },
     },
@@ -3084,7 +3077,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same events loaded into both.",
+          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -3101,7 +3094,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same events loaded into both.",
+          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
         status: "Can't test yet",
       },
     },
@@ -3245,11 +3238,6 @@ export const gradeReasons: Partial<
   },
   "reviews/super-productivity": {
     "Super Productivity": {
-      Compatibility: {
-        sentence:
-          "We haven’t graded this. Super Productivity has a Todoist import, but it needs a key to the Todoist account, and we didn’t try it.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
