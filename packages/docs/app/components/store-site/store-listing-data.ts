@@ -600,7 +600,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   photocraft: {
     alternative: "Adobe Photoshop",
     overview:
-      "PhotoCraft is a free, open-source alternative to Adobe Photoshop for editing photos, combining images and creating graphics. Layers let you change one part of the image while keeping the rest intact.",
+      "PhotoCraft is a free, open-source alternative to Photoshop for people who retouch photos or make posters. Layers keep text and artwork editable, but you’ll need Photoshop if you rely on its plug-ins.",
     features: [
       "Edit photos and touch up portraits",
       "Replace the sky in a landscape",
