@@ -464,6 +464,17 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Choose File → Export → Flag Fractional Edges, with a selection to limit the check or with nothing selected to check the whole drawing.",
   },
+  "openslide-print-handouts": {
+    intro:
+      "Make handouts with three slides beside ruled note space on each A4 page, with eight lines for notes beside each slide. Save a PDF first to check small chart labels, then print copies for the room.",
+    points: [
+      "A short final page keeps the same space for writing.",
+      "Each page carries the deck title and a page number such as 1 / 4.",
+      "Regular PDF export stays unchanged.",
+    ],
+    howTo:
+      "Choose Print handouts next to regular PDF export, or find it in the command menu.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
