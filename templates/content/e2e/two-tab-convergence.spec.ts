@@ -780,7 +780,6 @@ test.describe(
             const { first, second, gates } = await openPair(s);
             const show = (tab: Page) =>
               bothVisible ? s.tabs.showAll() : s.tabs.showOnly(tab);
-            const firstReads = await RequestGate.action(first, "get-document");
             // B's word reaches A only through the live copy: B's save is held, so
             // no stored body holds the word when A deletes it. On a switched page
             // that live copy is the save, so B's tab instead never hears that the
@@ -822,9 +821,6 @@ test.describe(
             await secondReadsDeletion;
 
             await show(second);
-            // B, which sent the word, hears of the stored word before A does. A
-            // tab that reads it first can't tell it from a new one.
-            if (bothVisible) firstReads.hold();
             gates.second.pass();
             await gates.second.release();
             await s.tabs.waitForSaveAnswers(second, 1);
@@ -835,7 +831,6 @@ test.describe(
                   timeout: 30_000,
                 })
                 .not.toContain(fromSecond);
-            await firstReads.release();
             s.notes.heldSaves = gates.second.heldCount;
           },
         );

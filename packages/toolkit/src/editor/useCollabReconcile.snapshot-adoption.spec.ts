@@ -106,6 +106,14 @@ function makeTabs(
     });
     return state;
   });
+  awareness.forEach((state) =>
+    state.on("change", (_changes: unknown, origin: unknown) => {
+      const local = state.getLocalState();
+      if (origin !== "local" || !local) return;
+      for (const peer of awareness)
+        if (peer !== state) peer.getStates().set(state.clientID, local);
+    }),
+  );
 
   let savedRevision = "revision-1";
   // Saved bodies by revision, as the server reads them when it adopts one.
@@ -273,6 +281,8 @@ function makeTabs(
     });
     return React.createElement("div");
   }
+  const reloads = docs.map(() => 0);
+  const keyOf = (index: number) => `${index}-${reloads[index]}`;
   const renderEach = (
     props: Array<{ value: string; revision: string; updatedAt: string }>,
   ) =>
@@ -282,8 +292,8 @@ function makeTabs(
         React.createElement(
           React.Fragment,
           null,
-          ...docs.map((_, index) =>
-            React.createElement(Tab, { ...props[index]!, index, key: index }),
+          ...props.map((tab, index) =>
+            React.createElement(Tab, { ...tab, index, key: keyOf(index) }),
           ),
         ),
       );
@@ -300,7 +310,7 @@ function makeTabs(
           React.Fragment,
           null,
           ...docs.map((_, index) =>
-            React.createElement(Tab, { ...props, index, key: index }),
+            React.createElement(Tab, { ...props, index, key: keyOf(index) }),
           ),
         ),
       );
@@ -383,6 +393,18 @@ function makeTabs(
       act(() => {
         editors[index]!.commands.deleteRange({ from, to });
       }),
+    undo: (index: number) =>
+      act(() => {
+        editors[index]?.commands.undo();
+      }),
+    redo: (index: number) =>
+      act(() => {
+        editors[index]?.commands.redo();
+      }),
+    /** The next render opens the page anew, as a reload or a page change does. */
+    reopen: (index: number) => {
+      reloads[index] = (reloads[index] ?? 0) + 1;
+    },
     /** Rewrites the paragraph reading `from`, or deletes it. */
     rewrite: (index: number, from: string, to: string | null) =>
       act(() => {
@@ -1094,9 +1116,580 @@ describe("useCollabReconcile — snapshot adoption", () => {
       }
     });
 
+    // Two tabs that save what they type; each hears of saved bodies on its own.
+    const pair = async (first = SEED, count = 2) => {
+      vi.useFakeTimers();
+      const tabs = makeTabs(count, {
+        visible: true,
+        adoption: "server",
+        seed: SEED,
+      });
+      tabs.registerTyping();
+      const tight = (body: string) => body.replace(/\n{3,}/g, "\n\n");
+      tabs.setOptions({
+        isEditorFocused: () => false,
+        normalizeValue: tight,
+        compareContentRevisions: (one, other) =>
+          Number(one.split("-")[1]) - Number(other.split("-")[1]),
+        serverHoldsLiveChanges: (base, holder, other) =>
+          holds(tight(base), holder, tight(other)),
+      });
+      const saved = (value: string, revision: number) => {
+        tabs.saveRevision(`revision-${revision}`);
+        return {
+          value,
+          revision: `revision-${revision}`,
+          updatedAt: `2024-01-01T00:00:0${revision}.000Z`,
+        };
+      };
+      const seconds = async (count: number) => {
+        for (let turn = 0; turn < count; turn += 1) {
+          await act(async () => vi.advanceTimersByTimeAsync(1000));
+          tabs.settleAdoptions();
+        }
+      };
+      tabs.render(saved(first, 1));
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      return { tabs, saved, seconds };
+    };
+
+    // Either tab can read the saved body before the sender hears the answer.
+    it.each([
+      ["the deleting tab reads that save", 0],
+      ["the sender reads its own save", 1],
+    ])("stays deleted when %s before its answer", async (_what, reader) => {
+      const { tabs, saved, seconds } = await pair();
+      try {
+        const first = saved(SEED, 1);
+        tabs.type(1, " WORD", 17);
+        tabs.push(1);
+        tabs.deleteRange(0, 17, 22);
+        tabs.type(0, " more", 55);
+        tabs.push(0);
+        const deletion = saved(DELETED, 2);
+        tabs.renderEach([deletion, first]);
+        await seconds(1);
+
+        const answer = saved(ANSWER, 3);
+        tabs.renderEach(reader === 0 ? [answer, first] : [deletion, answer]);
+        await seconds(6);
+        expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+
+        tabs.setTabOptions(1, {
+          mergedLocalSave: {
+            sent: WORD,
+            value: ANSWER,
+            revision: answer.revision,
+          },
+        });
+        tabs.render(answer);
+        await seconds(20);
+        expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+        expect(tabs.serverMarkdown()).toBe(DELETED);
+        expect(tabs.reconciled.at(-1)?.status).toBe("merged");
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    // The page can be stored with other blank lines than an editor writes.
+    it.each([
+      ["", SEED, 0],
+      [", stored with other blank lines", SEED.replaceAll("\n\n", "\n\n\n"), 0],
+      [", with a slow live connection", SEED, 12],
+    ])(
+      "stays deleted when only the sender had read its save%s",
+      async (_how, first, lag) => {
+        const { tabs, saved, seconds } = await pair(first);
+        try {
+          tabs.type(1, " WORD", 17);
+          tabs.push(1);
+          const sent = saved(WORD, 2);
+          tabs.renderEach([saved(first, 1), sent]);
+          await seconds(1);
+          tabs.deleteRange(0, 17, 22);
+          tabs.push(0);
+          tabs.type(0, " more", 55);
+          if (!lag) tabs.push(0);
+          // The save was written on the first body, so the word looks new.
+          const answer = saved(ANSWER, 3);
+          tabs.setTabOptions(0, {
+            mergedLocalSave: {
+              sent: DELETED,
+              value: ANSWER,
+              revision: answer.revision,
+            },
+          });
+          tabs.render(answer);
+          await seconds(lag);
+          tabs.push(0);
+          await seconds(12);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+          // The sender's host hears of the merge and saves its text.
+          expect(tabs.reconciled).toEqual([
+            { status: "merged", baseRevision: "revision-2" },
+          ]);
+          tabs.render(saved(DELETED, 4));
+          await seconds(20);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+          expect(tabs.serverMarkdown()).toBe(DELETED);
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    it("waits when the word arrives live only after its save was read", async () => {
+      const { tabs, saved, seconds } = await pair();
+      try {
+        const first = saved(SEED, 1);
+        tabs.type(0, " more", 55);
+        tabs.push(0);
+        tabs.type(1, " WORD", 17);
+        tabs.renderEach([saved(WORD, 2), first]);
+        await act(async () => vi.advanceTimersByTimeAsync(500));
+        expect(tabs.markdown()[0]).toBe(DELETED);
+
+        tabs.push(1);
+        tabs.deleteRange(0, 17, 22);
+        tabs.push(0);
+        expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+        await seconds(10);
+        expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+        expect(tabs.adoptionCalls).toEqual([]);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    // Without its live change the other tab can't tell its own word from the
+    // saved one, and has both.
+    it.each([
+      ["its live change is late", 5, ANSWER],
+      [
+        "its live change never arrives",
+        null,
+        ANSWER.replace(" WORD", " WORD WORD"),
+      ],
+    ])(
+      "keeps the word when the other tab undoes a saved deletion and %s",
+      async (_when, livesAfter, other) => {
+        const { tabs, saved, seconds } = await pair();
+        try {
+          tabs.type(1, " WORD", 17);
+          tabs.push(1);
+          tabs.render(saved(WORD, 2));
+          await seconds(4);
+          tabs.deleteRange(0, 17, 22);
+          tabs.type(0, " more", 55);
+          tabs.push(0);
+          tabs.render(saved(DELETED, 3));
+          await seconds(4);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+
+          tabs.type(1, " WORD", 17);
+          tabs.render(saved(ANSWER, 4));
+          await seconds(livesAfter ?? 45);
+          if (livesAfter !== null) tabs.push(1);
+          await seconds(20);
+          expect(tabs.markdown()).toEqual([ANSWER, other]);
+          expect(tabs.serverMarkdown()).toBe(ANSWER);
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    // The first tab deletes the word and saves, the third puts it back and
+    // saves, and the second has read neither save and hears nothing live.
+    it.each([
+      ["only read the save with the undo", false],
+      ["saved again on top of the undo", true],
+    ])(
+      "keeps a third tab's undo when the deleting tab %s",
+      async (_what, savesAgain) => {
+        const { tabs, saved, seconds } = await pair(SEED, 3);
+        try {
+          tabs.type(1, " WORD", 17);
+          tabs.push(1);
+          const sent = saved(WORD, 2);
+          tabs.render(sent);
+          await seconds(4);
+          tabs.deleteRange(0, 17, 22);
+          tabs.type(0, " more", 55);
+          tabs.push(0);
+          const deletion = saved(DELETED, 3);
+          tabs.renderEach([deletion, sent, deletion]);
+          await seconds(4);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED, DELETED]);
+
+          tabs.type(2, " WORD", 17);
+          const undo = saved(ANSWER, 4);
+          if (savesAgain) {
+            tabs.renderEach([deletion, sent, undo]);
+            await seconds(1);
+            const answer = saved(ANSWER, 5);
+            tabs.setTabOptions(0, {
+              mergedLocalSave: {
+                sent: DELETED,
+                value: ANSWER,
+                revision: answer.revision,
+              },
+            });
+            tabs.render(answer);
+          } else {
+            tabs.render(undo);
+          }
+          await seconds(60);
+          expect(
+            tabs.reconciled.map((result) => result.baseRevision),
+          ).not.toContain("revision-2");
+          for (const text of tabs.markdown()) expect(text).toContain("WORD");
+          expect(tabs.serverMarkdown()).toContain("WORD");
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    // The word typed again makes the text what it was on the last save read, so
+    // the other tab's saved deletion looks like the only change since.
+    it.each([
+      ["the sender", 0, false],
+      ["the sender, as the answer to its own save,", 0, true],
+      ["the deleting tab", 1, false],
+    ])(
+      "keeps the word typed again when %s takes in the saved deletion",
+      async (_who, sender, answers) => {
+        const { tabs, saved, seconds } = await pair();
+        const other = 1 - sender;
+        try {
+          tabs.type(sender, " WORD", 17);
+          tabs.push(sender);
+          const sent = saved(WORD, 2);
+          tabs.render(sent);
+          await seconds(4);
+          tabs.deleteRange(other, 17, 22);
+          tabs.push(other);
+          tabs.type(other, " more", 55);
+          tabs.push(other);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+          tabs.type(sender, " WORD", 17);
+          tabs.push(sender);
+          expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+
+          const deletion = saved(DELETED, 3);
+          if (answers)
+            tabs.setTabOptions(sender, {
+              mergedLocalSave: {
+                sent: ANSWER,
+                value: DELETED,
+                revision: deletion.revision,
+              },
+            });
+          tabs.render(deletion);
+          await seconds(20);
+          expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+          expect(tabs.serverMarkdown()).toBe(ANSWER);
+
+          // Deleted once more after that, it goes, even before that is live.
+          tabs.render(saved(ANSWER, 4));
+          await seconds(4);
+          tabs.deleteRange(other, 17, 22);
+          tabs.render(saved(DELETED, 5));
+          await seconds(8);
+          // The lead takes it in; the other tab can wait for the live change.
+          expect(tabs.markdown()[0]).toBe(DELETED);
+          tabs.push(other);
+          await seconds(20);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+          expect(tabs.serverMarkdown()).toBe(DELETED);
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    const agent = (body: string) =>
+      body.replace("Delta paragraph.", "Delta paragraph. agent");
+    const twice = (body: string) =>
+      body.replace("Echo paragraph.", "Echo paragraph. WORD");
+
+    // The first tab's word is saved, the second deletes it live, and the first
+    // types it again. No save with the deletion has been read yet.
+    const typedAgain = async (secondCopy = false) => {
+      const setup = await pair();
+      const { tabs, saved, seconds } = setup;
+      if (secondCopy)
+        tabs.rewrite(0, "Echo paragraph.", "Echo paragraph. WORD");
+      tabs.type(0, " WORD", 17);
+      tabs.push(0);
+      tabs.render(saved(secondCopy ? twice(WORD) : WORD, 2));
+      await seconds(4);
+      tabs.deleteRange(1, 17, 22);
+      tabs.push(1);
+      tabs.type(1, " more", 55);
+      tabs.push(1);
+      await seconds(1);
+      const again = () => {
+        tabs.type(0, " WORD", 17);
+        tabs.push(0);
+      };
+      return { ...setup, again };
+    };
+
+    it.each([
+      ["after the saved deletion was read", true],
+      ["before any save was read", false],
+    ])(
+      "takes in the deletion of another copy of the word %s",
+      async (_when, deletionRead) => {
+        const { tabs, saved, seconds, again } = await typedAgain(true);
+        try {
+          again();
+          expect(tabs.markdown()).toEqual([twice(ANSWER), twice(ANSWER)]);
+          if (deletionRead) {
+            tabs.render(saved(twice(DELETED), 3));
+            await seconds(8);
+            tabs.render(saved(twice(ANSWER), 4));
+            await seconds(4);
+          }
+          tabs.rewrite(1, "Echo paragraph. WORD", "Echo paragraph.");
+          tabs.render(saved(ANSWER, 5));
+          await seconds(8);
+          expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+          tabs.push(1);
+          await seconds(20);
+          expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+          expect(tabs.serverMarkdown()).toBe(ANSWER);
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    it.each<[string, (tabs: ReturnType<typeof makeTabs>) => void, string]>([
+      [
+        "gone when the other tab deletes it again",
+        (tabs) => {
+          tabs.deleteRange(1, 17, 22);
+          tabs.push(1);
+        },
+        DELETED,
+      ],
+      [
+        "gone when the tab that typed it deletes it again",
+        (tabs) => {
+          tabs.deleteRange(0, 17, 22);
+          tabs.push(0);
+        },
+        DELETED,
+      ],
+      [
+        "gone when typing it again is undone",
+        (tabs) => {
+          tabs.undo(0);
+          tabs.push(0);
+        },
+        DELETED,
+      ],
+      [
+        "there when typing it again is undone and redone",
+        (tabs) => {
+          tabs.undo(0);
+          tabs.push(0);
+          tabs.redo(0);
+          tabs.push(0);
+        },
+        ANSWER,
+      ],
+    ])("leaves the word %s", async (_what, change, expected) => {
+      const { tabs, saved, seconds, again } = await typedAgain();
+      try {
+        again();
+        expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+        await seconds(1);
+        change(tabs);
+        expect(tabs.markdown()).toEqual([expected, expected]);
+        tabs.render(saved(DELETED, 3));
+        await seconds(20);
+        expect(tabs.markdown()).toEqual([expected, expected]);
+        expect(tabs.serverMarkdown()).toBe(expected);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it("keeps the word when the deletion itself is undone", async () => {
+      const { tabs, saved, seconds } = await typedAgain();
+      try {
+        tabs.undo(1);
+        tabs.undo(1);
+        tabs.push(1);
+        const undone = tabs.markdown();
+        expect(undone[0]).toContain("WORD");
+        tabs.render(saved(DELETED, 3));
+        await seconds(20);
+        for (const text of tabs.markdown()) expect(text).toContain("WORD");
+        expect(tabs.serverMarkdown()).toContain("WORD");
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it.each([
+      ["an agent's edit is read before the word is typed again", "before"],
+      ["an agent's edit is read after the word is typed again", "after"],
+      ["the save of the word typed again is read first", "none"],
+    ])("keeps the word typed again when %s", async (_what, edit) => {
+      const { tabs, saved, seconds, again } = await typedAgain();
+      const page = edit === "none" ? (body: string) => body : agent;
+      try {
+        if (edit === "before") {
+          tabs.render(saved(agent(WORD), 3));
+          await seconds(6);
+        }
+        again();
+        if (edit !== "before") {
+          tabs.render(saved(page(edit === "after" ? WORD : ANSWER), 3));
+          await seconds(6);
+        }
+        expect(tabs.markdown()).toEqual([page(ANSWER), page(ANSWER)]);
+        tabs.render(saved(page(DELETED), 4));
+        await seconds(20);
+        expect(tabs.markdown()).toEqual([page(ANSWER), page(ANSWER)]);
+        expect(tabs.serverMarkdown()).toBe(page(ANSWER));
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    // A new deletion of the word, read from its save before it arrives live.
+    it.each([
+      ["a minute later", 61, false],
+      ["after the page was opened again", 1, true],
+    ])(
+      "forgets the first deletion and takes in a new one %s",
+      async (_when, wait, reopens) => {
+        const { tabs, saved, seconds, again } = await typedAgain();
+        try {
+          again();
+          if (reopens) {
+            tabs.reopen(0);
+            tabs.reopen(1);
+          }
+          tabs.render(saved(ANSWER, 3));
+          await seconds(wait);
+          expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+          tabs.deleteRange(1, 17, 22);
+          tabs.render(saved(DELETED, 4));
+          await seconds(8);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+          tabs.push(1);
+          await seconds(20);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+          expect(tabs.serverMarkdown()).toBe(DELETED);
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    it("doesn't delete the word again when the tab that deleted it undoes that", async () => {
+      const { tabs, saved, seconds } = await pair();
+      try {
+        tabs.type(1, " WORD", 17);
+        tabs.push(1);
+        const sent = saved(WORD, 2);
+        tabs.render(sent);
+        await seconds(4);
+        tabs.deleteRange(0, 17, 22);
+        tabs.type(0, " more", 55);
+        tabs.push(0);
+        tabs.renderEach([saved(DELETED, 3), sent]);
+        await seconds(1);
+
+        // Its live updates fail, but its save arrives.
+        tabs.type(0, " WORD", 17);
+        tabs.render(saved(ANSWER, 4));
+        await seconds(60);
+        expect(tabs.markdown()[0]).toBe(ANSWER);
+        // A merge would have the other host save the page without the word.
+        expect(tabs.reconciled).toEqual([]);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it("takes the word back when nobody answers for the save that brings it", async () => {
+      const { tabs, saved, seconds } = await pair();
+      try {
+        tabs.type(1, " WORD", 17);
+        tabs.push(1);
+        tabs.deleteRange(0, 17, 22);
+        tabs.type(0, " more", 55);
+        tabs.push(0);
+        tabs.render(saved(DELETED, 2));
+        await seconds(1);
+        tabs.render(saved(ANSWER, 3));
+        await seconds(45);
+        expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+        expect(tabs.serverMarkdown()).toBe(ANSWER);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it("takes in a deletion another tab saved before its live change arrived", async () => {
+      vi.useFakeTimers();
+      const tabs = makeTabs(2, {
+        visible: true,
+        adoption: "server",
+        seed: SEED,
+      });
+      try {
+        tabs.setOptions({
+          isEditorFocused: () => false,
+          serverHoldsLiveChanges: holds,
+        });
+        const saved = (value: string, revision: number) => ({
+          value,
+          revision: `revision-${revision}`,
+          updatedAt: `2024-01-01T00:00:0${revision}.000Z`,
+        });
+        tabs.render(saved(SEED, 1));
+        await act(async () => vi.advanceTimersByTimeAsync(30));
+        // The first tab shows the text without the word, then with it.
+        tabs.type(1, " more", 55);
+        tabs.push(1);
+        tabs.type(1, " Extra", 35);
+        tabs.push(1);
+        tabs.deleteRange(1, 35, 41);
+        tabs.push(1);
+        tabs.type(1, " WORD", 17);
+        tabs.push(1);
+        for (const body of [saved(ANSWER, 2), saved(DELETED, 3)]) {
+          tabs.saveRevision(body.revision);
+          tabs.render(body);
+          for (let turn = 0; turn < 8; turn += 1) {
+            await act(async () => vi.advanceTimersByTimeAsync(1000));
+            tabs.settleAdoptions();
+          }
+          expect(tabs.markdown()).toEqual([body.value, body.value]);
+        }
+      } finally {
+        tabs.dispose();
+      }
+    });
+
     it("takes in sent text the tab never showed, which nobody deleted", async () => {
       const { tabs } = await deleteWhileSaving(false);
       try {
+        // The tabs wait for one that knows of a deletion before they take it in.
+        for (let turn = 0; turn < 30; turn += 1) {
+          await act(async () => vi.advanceTimersByTimeAsync(1000));
+          tabs.settleAdoptions();
+        }
         expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
       } finally {
         tabs.dispose();
