@@ -495,6 +495,23 @@ const messages = {
         alt: "兩頁講義，左邊是投影片縮圖，右邊是手寫筆記留白。",
         link: "談論留手寫筆記空間的 PowerPoint 使用者",
       },
+      "pdfcraft-find-duplicates": {
+        task: "檢查重複頁面",
+        workflow:
+          "選擇 Edit → Pages → Find duplicate pages。刪除前請逐一核對，取消選取要保留的頁面。",
+        alt: "旅遊指南中的岩石海岸照片。",
+      },
+      "photocraft-layer-names": {
+        task: "批次修改圖層名稱",
+        workflow:
+          "選取圖層，開啟 Layer → Find and Replace Layer Names。取代欄位留空即可移除搜尋的文字。",
+        alt: "海岸海報和五個以 Spring 開頭的圖層名稱。",
+      },
+      "openpencil-copy-all-text": {
+        task: "擷取設計文案",
+        workflow: "在選取範圍按右鍵，選擇 Copy/Paste as → Copy all text。",
+        alt: "有出發時間和預訂按鈕的渡輪卡片。",
+      },
       "pdfcraft-find-blanks": {
         task: "在雙面 PDF 掃描中找出空白背面",
         workflow:
@@ -942,6 +959,10 @@ const messages = {
         "查看圖表中哪些紅線和綠線會變得無法區分，不必更改任何填滿。",
       "openslide-print-handouts":
         "在每個 PDF 頁面上放置三張投影片，旁邊留出有橫線的筆記區。",
+      "pdfcraft-find-duplicates":
+        "找出合併後的 PDF 中重複的頁面，選擇要保留的副本。",
+      "photocraft-layer-names": "取代所選圖層名稱中的文字，不改變畫面。",
+      "openpencil-copy-all-text": "複製畫框或多個圖層的文字以便翻譯。",
       "pdfcraft-find-blanks":
         "查看雙面掃描中可能為空白的頁面，僅刪除你選取的頁面。",
       "figcraft-original-tabs": "為每個設計檔案開啟獨立的分頁。",
