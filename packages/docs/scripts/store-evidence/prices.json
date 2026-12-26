@@ -219,6 +219,11 @@
     "note": "The open-source 3D modeling app is free.",
     "url": "https://www.freecad.org/downloads.php"
   },
+  "Gemini": {
+    "label": "Free tier",
+    "note": "You can use Gemini without a paid plan, within limits. Paid Google AI plans raise them.",
+    "url": "https://support.google.com/gemini/answer/16275805"
+  },
   "Ghostty": {
     "label": "Free",
     "note": "The desktop terminal is free under the MIT license.",
