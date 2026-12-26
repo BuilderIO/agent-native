@@ -17,6 +17,13 @@ const database = {
   failedToTurnOnSubItems: "No se pudieron activar los subelementos",
   searchForAParent: "Buscar un elemento principal",
   removeParent: "Quitar elemento principal",
+  keyboardCellLabel: "{{column}}: {{value}}",
+  keyboardCellEmpty: "Vacío",
+  keyboardCellHint:
+    "Pulsa Intro o escribe para cambiarla, o {{open}} para abrir la página.",
+  keyboardCellReadOnlyHint: "Pulsa {{open}} para abrir la página.",
+  keyboardSteppedOut:
+    "Filas. Pulsa una flecha para volver a las celdas o Tab para salir de la tabla.",
   dependencies: "Dependencias",
   dependenciesBlockedByColumnName: "Bloqueado por",
   dependenciesBlockingColumnName: "Bloquea a",
@@ -2459,6 +2466,9 @@ const overrides = {
     labDependencies: "Dependencias",
     labDependenciesDescription:
       "Añade a una colección las columnas «Bloqueado por» y «Bloquea a», para que una fila pueda indicar qué filas espera.",
+    labKeyboardEditing: "Edición con el teclado",
+    labKeyboardEditingDescription:
+      "Recorre las tablas de una colección con las flechas y cambia una celda pulsando Intro o simplemente escribiendo.",
     labSaveCheck: "Comprobación del guardado",
     labSaveCheckDescription:
       "Compara lo que Content guarda mientras escribes con lo que guardaría su nueva forma de guardar. Tus páginas se guardan como siempre y los resultados nunca incluyen lo que escribes.",
