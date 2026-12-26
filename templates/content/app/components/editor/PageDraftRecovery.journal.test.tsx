@@ -1223,6 +1223,56 @@ describe("Page browser journal recovery", () => {
     expect(container.querySelector("textarea")).not.toBeNull();
   });
 
+  describe("when the page is saved between the read and the replay", () => {
+    const moved = (updatedAt: string, content = "Saved body, and more") => ({
+      status: "document_conflict",
+      document: { ...page, content, updatedAt },
+    });
+    const replay = async () => {
+      // The person renamed the page, and so did someone else, so an older
+      // version's draft can't go back in on its own.
+      const kept = entry("closed-tab", "Local");
+      kept.snapshot.title = "Mine";
+      kept.snapshot.baseTitle = "Older";
+      state.entries = [kept];
+      state.upsert.mockImplementation(async (input) => {
+        state.draft = { ...input.draft, version: 1 };
+        return { status: "saved", draft: state.draft };
+      });
+      await act(async () => render());
+    };
+
+    it("files the older draft on the page as it is now and opens the editor", async () => {
+      state.resolve
+        .mockResolvedValueOnce(moved("v3"))
+        .mockImplementationOnce(async () => {
+          state.draft = null;
+          return { status: "resolved", choice: "use_saved" };
+        });
+      await replay();
+      expect(
+        state.resolve.mock.calls.map(
+          ([input]) => input.expectedDocumentUpdatedAt,
+        ),
+      ).toEqual(["v2", "v3"]);
+      expect(state.entries).toEqual([]);
+      expect(container.querySelector("textarea")).not.toBeNull();
+    });
+
+    it("opens the editor and offers the draft when the page keeps moving", async () => {
+      let version = 2;
+      state.resolve.mockImplementation(async () => moved(`v${++version}`));
+      await replay();
+      expect(state.resolve).toHaveBeenCalledTimes(3);
+      expect(state.draft).toMatchObject({ title: "Mine", content: "Local" });
+      expect(state.update).not.toHaveBeenCalled();
+      expect(container.querySelector("textarea")).not.toBeNull();
+      expect(
+        container.querySelector("[data-document-reconcile-conflict]"),
+      ).not.toBeNull();
+    });
+  });
+
   it("files typing a saved copy displaced to History, never over the page", async () => {
     // Left by an editor that closed before it could file it: the typing went
     // into a block the server has deleted since.

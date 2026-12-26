@@ -314,10 +314,6 @@ export function showsAddedText(
     : added.length > 0 && added.every(shows);
 }
 
-function wordCounts(body: string): Map<string, number> {
-  return blockCounts(body.split(/\s+/).filter(Boolean));
-}
-
 const WORDS =
   /\s|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]|[^\s\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]+/gu;
 
@@ -384,70 +380,143 @@ function wholeLines(text: string, range: TextRange): TextRange {
   };
 }
 
-/** The lines of `next` in the place `range` has in the text `hunks` change. */
-function linesInPlace(
-  hunks: readonly TextHunk[],
-  next: string,
-  range: TextRange,
-): TextRange {
-  let from = range.from;
-  let to = range.to;
-  for (const hunk of hunks) {
-    const grown = hunk.insert.length - (hunk.to - hunk.from);
-    if (hunk.to < range.from) from += grown;
-    else if (hunk.from < range.from) from += hunk.from - range.from;
-    if (hunk.to <= range.to) to += grown;
-    else if (hunk.from < range.to)
-      to += hunk.from + hunk.insert.length - range.to;
-  }
-  return wholeLines(next, { from, to: Math.max(from, to) });
+type Shown = "all" | "some" | "none";
+
+/** The words of `text`, each by itself. */
+const wordsOf = (text: string) => text.split(/\s+/).filter(Boolean);
+
+/** `word` without the punctuation around it. */
+const bareWord = (word: string) =>
+  word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "") || word;
+
+function shareWord(some: string[], others: string[]): boolean {
+  const known = new Set(others.map(bareWord));
+  return some.some((word) => known.has(bareWord(word)));
+}
+
+/** The whole lines `hunk` changes in `text`, once with it and once without. */
+function linesWith(text: string, hunk: TextHunk) {
+  const lines = wholeLines(text, hunk);
+  const without = text.slice(lines.from, lines.to).split("\n");
+  const put =
+    text.slice(lines.from, hunk.from) +
+    hunk.insert +
+    text.slice(hunk.to, lines.to);
+  const left = blockCounts(without);
+  return put.split("\n").filter((line) => {
+    const known = left.get(line) ?? 0;
+    if (known > 0) left.set(line, known - 1);
+    return known === 0 && line.trim() !== "";
+  });
 }
 
 /**
- * What `body` shows of each piece of the change from `before` to `after`, in
- * the lines that piece changed: "all" when every word it added there is there
- * and none it took out is, "some" when only some of the words it added are,
- * else "none". Moved words can't be told, so those are "none".
+ * Whether `run`, put into the line at `hunk`, stands at that spot after the
+ * change `there`. The same words further along the line, in a line of their own
+ * or twice at the spot can be someone's own, so those are "some".
+ */
+function runInPlace(
+  before: string,
+  hunk: TextHunk,
+  there: TextHunk,
+  run: string[],
+): Shown {
+  const line = wholeLines(before, hunk);
+  const from = Math.min(there.from, hunk.from);
+  const to = Math.max(there.to, hunk.to);
+  const texts = there.insert.split("\n");
+  const besideLeft =
+    from >= line.from && before.slice(line.from, from).trim() !== "";
+  const besideRight = to <= line.to && before.slice(to, line.to).trim() !== "";
+  const places = besideLeft || besideRight ? new Set<number>() : texts.keys();
+  if (places instanceof Set) {
+    if (besideLeft) places.add(0);
+    if (besideRight) places.add(texts.length - 1);
+  }
+  let shown: Shown = "none";
+  for (const index of places) {
+    const words = wordsOf(texts[index] ?? "");
+    if (!shareWord(run, words)) continue;
+    const at = words.flatMap((_, start) =>
+      run.every((word, offset) => words[start + offset] === word)
+        ? [start]
+        : [],
+    );
+    const beside =
+      (besideLeft &&
+        index === 0 &&
+        at[0] === 0 &&
+        !before.slice(there.from, hunk.from).trim()) ||
+      (besideRight &&
+        index === texts.length - 1 &&
+        at[0] === words.length - run.length &&
+        !before.slice(hunk.to, there.to).trim());
+    if (at.length === 1 && (beside || words.length === run.length))
+      return "all";
+    shown = "some";
+  }
+  return shown;
+}
+
+/**
+ * What `body` shows of each piece of the change from `before` to `after`:
+ * "all" when the words it added stand where it put them and those it took out
+ * are gone from there, "some" when that can't be told or only some stand there,
+ * else "none". The same words anywhere else don't count: they are someone's own.
  */
 export function shownPieces(
   body: string,
   before: string,
   after: string,
-): Array<"all" | "some" | "none"> {
-  const toAfter = wordHunks(before, after) ?? textHunks(before, after);
-  const toBody = wordHunks(after, body) ?? textHunks(after, body);
-  let shift = 0;
-  return toAfter.map((hunk) => {
-    const now = {
-      from: hunk.from + shift,
-      to: hunk.from + shift + hunk.insert.length,
-    };
-    shift += hunk.insert.length - (hunk.to - hunk.from);
-    const oldLines = wholeLines(before, hunk);
-    const newLines = wholeLines(after, now);
-    const bodyLines = linesInPlace(toBody, body, newLines);
-    const was = wordCounts(before.slice(oldLines.from, oldLines.to));
-    const wanted = wordCounts(after.slice(newLines.from, newLines.to));
-    const shown = wordCounts(body.slice(bodyLines.from, bodyLines.to));
-    const changed = [...new Set([...was.keys(), ...wanted.keys()])].filter(
-      (word) => was.get(word) !== wanted.get(word),
-    );
-    const of = (counts: Map<string, number>, word: string) =>
-      counts.get(word) ?? 0;
-    const all =
-      changed.length > 0 &&
-      changed.every((word) =>
-        of(wanted, word) > of(was, word)
-          ? of(shown, word) >= of(wanted, word)
-          : of(shown, word) <= of(wanted, word),
-      );
-    if (all) return "all";
-    return changed.some(
-      (word) =>
-        of(wanted, word) > of(was, word) && of(shown, word) > of(was, word),
+): Shown[] {
+  const toBody = wordHunks(before, body) ?? textHunks(before, body);
+  return (wordHunks(before, after) ?? textHunks(before, after)).map((hunk) => {
+    let { from, to } = hunk;
+    while (before[from - 1] === " ") from -= 1;
+    while (before[to] === " ") to += 1;
+    const there = toBody.filter((own) => own.from <= to && own.to >= from);
+    if (
+      there.some(
+        (own) =>
+          own.from === hunk.from &&
+          own.to === hunk.to &&
+          own.insert === hunk.insert,
+      )
     )
-      ? "some"
-      : "none";
+      return "all";
+    let kept = "";
+    let at = hunk.from;
+    for (const own of there) {
+      kept += before.slice(at, Math.max(at, Math.min(own.from, hunk.to)));
+      at = Math.max(at, own.to);
+    }
+    kept += before.slice(at, Math.max(at, hunk.to));
+    const keepsRemoved = kept.trim() !== "";
+    const run = wordsOf(hunk.insert);
+    if (run.length === 0)
+      return !keepsRemoved && before.slice(hunk.from, hunk.to).trim()
+        ? "all"
+        : "none";
+    let added: Shown = "none";
+    if (hunk.insert.includes("\n")) {
+      const wanted = linesWith(before, hunk);
+      const shown = there.flatMap((own) => linesWith(before, own));
+      const counts = blockCounts(shown);
+      if (
+        wanted.length > 0 &&
+        [...blockCounts(wanted)].every(
+          ([line, count]) => (counts.get(line) ?? 0) === count,
+        )
+      )
+        added = "all";
+      else if (shareWord(run, shown.flatMap(wordsOf))) added = "some";
+    } else {
+      for (const own of there) {
+        const shown = runInPlace(before, hunk, own, run);
+        if (shown === "all" || added === "none") added = shown;
+      }
+    }
+    return added === "all" && keepsRemoved ? "some" : added;
   });
 }
 
@@ -456,7 +525,7 @@ export function shownOfChange(
   body: string,
   before: string,
   after: string,
-): "all" | "some" | "none" {
+): Shown {
   const pieces = shownPieces(body, before, after);
   if (pieces.length > 0 && pieces.every((piece) => piece === "all"))
     return "all";

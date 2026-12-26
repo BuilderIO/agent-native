@@ -46,6 +46,7 @@ import type {
   Document,
   DocumentProperty,
   DocumentSyncStatus,
+  DocumentUpdateResponse,
 } from "@shared/api";
 import type { EditorBlockIds } from "@shared/block-identity-ids";
 import { readBlockLink, withoutBlockLink } from "@shared/block-link";
@@ -99,7 +100,7 @@ import type {
 import { Navigate, useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 import type { Awareness } from "y-protocols/awareness";
-import type { Doc as YDoc } from "yjs";
+import { encodeStateAsUpdate, type Doc as YDoc } from "yjs";
 
 import {
   contentBlockRegistry,
@@ -244,6 +245,13 @@ import {
   documentBodyHydrationIsPending,
   isEffectivelyEmptyDocumentContent,
 } from "./body-hydration";
+import {
+  bodySaveFields,
+  MAX_CLOSING_SAVE_REQUEST_BYTES,
+  MAX_LIVE_STATE_CHARS,
+  withLiveState,
+  type AuthoredContentIntent,
+} from "./body-save-request";
 import { BuilderBodySyncingNotice } from "./BuilderBodySyncingNotice";
 import {
   clipCommentThreads,
@@ -2708,14 +2716,6 @@ type DocumentSaveOptions = {
   editorSnapshotContent?: string;
 };
 
-type AuthoredContentIntent = {
-  editGeneration: number;
-  baseRevision?: string;
-  baseObserved?: true;
-  baseContent: string;
-  candidateContent: string;
-};
-
 type DocumentUpdates = {
   title?: string;
   content?: string;
@@ -4202,6 +4202,7 @@ function PageEditorSessionBody({
   const editorEditGenerationRef = useRef(0);
   const confirmedEditGenerationRef = useRef(0);
   const authoredContentIntentRef = useRef<AuthoredContentIntent | null>(null);
+  const openHistoryRef = useRef<(() => void) | null>(null);
   const authoredContentBaseRef = useRef(createAuthoredContentBase());
   // Whether a body is the saved one. Another writer's body can spell the same
   // page differently, as an agent's write keeps a blank line between blocks,
@@ -4648,6 +4649,13 @@ function PageEditorSessionBody({
       ),
     [ydoc],
   );
+  // The server starts a save from the live copy only when that holds the doc
+  // this text was read from, so both are read in one step.
+  const captureLiveState = useCallback(() => {
+    if (!ydoc || bodyWritesThroughLiveCopyRef.current) return undefined;
+    const state = encodeStateAsUpdate(ydoc);
+    return state.length * 4 <= MAX_LIVE_STATE_CHARS * 3 ? state : undefined;
+  }, [ydoc]);
   const flushCollabUpdatesRef = useRef(flushCollabUpdates);
   flushCollabUpdatesRef.current = flushCollabUpdates;
   useEffect(() => {
@@ -5082,66 +5090,51 @@ function PageEditorSessionBody({
           updates.content !== undefined
             ? (options.contentBase ?? lastSavedContentRef.current).revision
             : undefined;
+        const request = withLiveState(
+          {
+            id: documentId,
+            loadedUpdatedAt: loadedUpdatedAtForSave(
+              options.contentBase,
+              documentUpdatedAtRef.current,
+            ),
+            loadedContentWasEmpty:
+              updates.content !== undefined
+                ? isEffectivelyEmptyDocumentContent(
+                    (options.contentBase ?? lastSavedContentRef.current)
+                      .content,
+                  )
+                : undefined,
+            ...updates,
+            ...(updates.content !== undefined &&
+            editorBlockIdsRef.current?.markdown === updates.content
+              ? { editorBlockIds: editorBlockIdsRef.current.ids }
+              : {}),
+            historySessionId:
+              options.historySessionId ??
+              historySessionRef.current.activity(documentId),
+            editorSessionId: options.editorSessionId,
+            editorEditGeneration: options.editGeneration,
+            browserSaveAttemptId: options.saveAttemptId,
+            ...bodySaveFields(updates.content, options.authoredContentIntent),
+            editorSnapshotTitle: options.editorSnapshotTitle,
+            editorSnapshotTitleBase: options.editorSnapshotTitleBase,
+            editorSnapshotContent: options.editorSnapshotContent,
+            ...(writtenLocalSourceRevision
+              ? { localSourceRevision: writtenLocalSourceRevision }
+              : {}),
+            ...(baseUpdatedAt !== undefined ? { baseUpdatedAt } : {}),
+            ...(baseRevision !== undefined ? { baseRevision } : {}),
+            ...(updates.title !== undefined
+              ? {
+                  baseTitle:
+                    options.titleBase ?? lastSavedTitleRef.current.title,
+                }
+              : {}),
+          },
+          options.authoredContentIntent?.liveState,
+        );
         answer = await updateDocument.mutateAsync(
-          withContentSaveOrigin(
-            {
-              id: documentId,
-              loadedUpdatedAt: loadedUpdatedAtForSave(
-                options.contentBase,
-                documentUpdatedAtRef.current,
-              ),
-              loadedContentWasEmpty:
-                updates.content !== undefined
-                  ? isEffectivelyEmptyDocumentContent(
-                      (options.contentBase ?? lastSavedContentRef.current)
-                        .content,
-                    )
-                  : undefined,
-              ...updates,
-              ...(updates.content !== undefined &&
-              editorBlockIdsRef.current?.markdown === updates.content
-                ? { editorBlockIds: editorBlockIdsRef.current.ids }
-                : {}),
-              historySessionId:
-                options.historySessionId ??
-                historySessionRef.current.activity(documentId),
-              editorSessionId: options.editorSessionId,
-              editorEditGeneration: options.editGeneration,
-              browserSaveAttemptId: options.saveAttemptId,
-              ...(updates.content !== undefined &&
-              options.authoredContentIntent?.baseRevision &&
-              authoredCandidateMatchesContent(
-                updates.content,
-                options.authoredContentIntent.candidateContent,
-              )
-                ? {
-                    authoredBaseObserved:
-                      options.authoredContentIntent.baseObserved,
-                    authoredBaseRevision:
-                      options.authoredContentIntent.baseRevision,
-                    authoredBaseContent:
-                      options.authoredContentIntent.baseContent,
-                    authoredCandidateContent:
-                      options.authoredContentIntent.candidateContent,
-                  }
-                : {}),
-              editorSnapshotTitle: options.editorSnapshotTitle,
-              editorSnapshotTitleBase: options.editorSnapshotTitleBase,
-              editorSnapshotContent: options.editorSnapshotContent,
-              ...(writtenLocalSourceRevision
-                ? { localSourceRevision: writtenLocalSourceRevision }
-                : {}),
-              ...(baseUpdatedAt !== undefined ? { baseUpdatedAt } : {}),
-              ...(baseRevision !== undefined ? { baseRevision } : {}),
-              ...(updates.title !== undefined
-                ? {
-                    baseTitle:
-                      options.titleBase ?? lastSavedTitleRef.current.title,
-                  }
-                : {}),
-            },
-            options.telemetryOrigin,
-          ),
+          withContentSaveOrigin(request, options.telemetryOrigin),
         );
         return answer;
       } catch (error) {
@@ -5981,6 +5974,23 @@ function PageEditorSessionBody({
         }
       }
       settleConfirmedEdit();
+
+      const setAside =
+        "bodyIntentOutcome" in saved
+          ? (saved as DocumentUpdateResponse).bodyIntentOutcome
+              ?.setAsideCheckpointId
+          : undefined;
+      if (setAside) {
+        toast.info(t("editor.outsideChangeInHistory"), {
+          id: `set-aside:${setAside}`,
+          action: openHistoryRef.current
+            ? {
+                label: t("editor.toolbar.versionHistory"),
+                onClick: () => openHistoryRef.current?.(),
+              }
+            : undefined,
+        });
+      }
 
       if (adoptedDisplacedWinner)
         return { contentPersisted: false, outcome: "displaced" };
@@ -7075,7 +7085,7 @@ function PageEditorSessionBody({
       const titleChanged = pending.title !== pending.titleBase;
       const contentChanged =
         !liveCopyBody && pending.content !== pending.contentBase.content;
-      const updates: Record<string, string> = {};
+      const updates: { title?: string; content?: string } = {};
       if (titleChanged && !titleIsStale) {
         updates.title = pending.title;
       }
@@ -7107,49 +7117,38 @@ function PageEditorSessionBody({
           pending.contentBase,
           documentUpdatedAtRef.current,
         );
+        const request = {
+          id: documentId,
+          historySessionId: pending.historySessionId,
+          ...(liveCopyBody
+            ? {}
+            : {
+                editorSessionId: pending.editorSessionId,
+                editorEditGeneration: pending.editGeneration,
+                browserSaveAttemptId: pending.saveAttemptId,
+                editorSnapshotTitle: pending.title,
+                editorSnapshotTitleBase: pending.titleBase,
+                editorSnapshotContent: pending.content,
+              }),
+          ...bodySaveFields(updates.content, pending.authoredContentIntent),
+          ...updates,
+          ...(loadedContentWasEmpty !== undefined
+            ? { loadedContentWasEmpty }
+            : {}),
+          ...(loadedUpdatedAt !== undefined ? { loadedUpdatedAt } : {}),
+          ...(baseUpdatedAt !== undefined ? { baseUpdatedAt } : {}),
+          ...(baseRevision !== undefined ? { baseRevision } : {}),
+          ...(updates.title !== undefined
+            ? { baseTitle: pending.titleBase }
+            : {}),
+        };
         const attempt = tryCallActionKeepalive(
           "update-document",
-          {
-            id: documentId,
-            historySessionId: pending.historySessionId,
-            ...(liveCopyBody
-              ? {}
-              : {
-                  editorSessionId: pending.editorSessionId,
-                  editorEditGeneration: pending.editGeneration,
-                  browserSaveAttemptId: pending.saveAttemptId,
-                  editorSnapshotTitle: pending.title,
-                  editorSnapshotTitleBase: pending.titleBase,
-                  editorSnapshotContent: pending.content,
-                }),
-            ...(updates.content !== undefined &&
-            pending.authoredContentIntent &&
-            authoredCandidateMatchesContent(
-              updates.content,
-              pending.authoredContentIntent?.candidateContent,
-            )
-              ? {
-                  authoredBaseObserved:
-                    pending.authoredContentIntent.baseObserved,
-                  authoredBaseRevision:
-                    pending.authoredContentIntent.baseRevision,
-                  authoredBaseContent:
-                    pending.authoredContentIntent.baseContent,
-                  authoredCandidateContent:
-                    pending.authoredContentIntent.candidateContent,
-                }
-              : {}),
-            ...updates,
-            ...(loadedContentWasEmpty !== undefined
-              ? { loadedContentWasEmpty }
-              : {}),
-            ...(loadedUpdatedAt !== undefined ? { loadedUpdatedAt } : {}),
-            ...(baseUpdatedAt !== undefined ? { baseUpdatedAt } : {}),
-            ...(baseRevision !== undefined ? { baseRevision } : {}),
-            ...(updates.title !== undefined
-              ? { baseTitle: pending.titleBase }
-              : {}),
-          },
+          withLiveState(
+            request,
+            pending.authoredContentIntent?.liveState,
+            MAX_CLOSING_SAVE_REQUEST_BYTES,
+          ),
           {
             headers: {
               "X-Agent-Native-Frontend": "1",
@@ -9232,8 +9231,10 @@ function PageEditorSessionBody({
         editGeneration: editorEditGenerationRef.current,
         baseRevision: authoredBase.revision,
         baseObserved: authoredBase.observed,
+        ...(reconcileBase?.reviewed ? { baseReviewed: true as const } : {}),
         baseContent: authoredBase.content,
         candidateContent: recovery.localDraft,
+        liveState: captureLiveState(),
       };
       if (saveTimeoutRef.current) {
         clearTimeout(saveTimeoutRef.current);
@@ -9276,6 +9277,7 @@ function PageEditorSessionBody({
     },
     [
       authoredContentBase,
+      captureLiveState,
       editorCanEdit,
       journalCurrentDraft,
       queueDocumentSave,
@@ -9306,6 +9308,7 @@ function PageEditorSessionBody({
         baseObserved: authoredBase.observed,
         baseContent: authoredBase.content,
         candidateContent: newContent,
+        liveState: captureLiveState(),
       };
       localContentRef.current = newContent;
       publishEditorSaveStateRef.current();
@@ -9331,6 +9334,7 @@ function PageEditorSessionBody({
     },
     [
       authoredContentBase,
+      captureLiveState,
       debouncedSave,
       journalCurrentDraft,
       retainActiveRecoveryDraft,
@@ -12805,6 +12809,7 @@ function PageEditorSessionBody({
             canSuggest={canSuggest}
             suggesting={isSuggesting}
             editorEscapeTargetRef={editorEscapeTargetRef}
+            openHistoryRef={openHistoryRef}
             onCaptureEditorSelection={capturePageActionsSelection}
             onPreserveEditorSelection={preservePageActionsSelection}
             onRestoreEditorSelection={restorePageActionsSelection}
@@ -13510,6 +13515,7 @@ function PageEditorSessionBody({
                                 }
                                 requestCollabSync={requestCollabSync}
                                 flushCollabUpdates={flushCollabUpdates}
+                                collabUpdatesRefused={collabUpdatesRefused}
                                 onChange={
                                   isSuggesting
                                     ? handleSuggestionDraftChange

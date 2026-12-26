@@ -1482,6 +1482,8 @@ const rawLiterals = {
     previewDraftKeepMine: "保留我的版本",
     previewDraftUseSaved: "使用已保存版本",
     previewDraftSaveSeparately: "将我的版本另存为页面",
+    outsideChangeInHistory:
+      "此处也在别处被修改。页面保留你的文本，另一个版本保存在版本历史中。",
     previewDraftSavedToHistory: "你的编辑已保存到版本历史",
     previewDraftSavedSeparately: "你的编辑已保存为你空间中的私密页面",
     previewDraftOpenSavedPage: "打开页面",

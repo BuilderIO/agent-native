@@ -6103,6 +6103,109 @@ describe("VisualEditor markdown round-tripping", () => {
     }
   });
 
+  it.each([
+    ["once it is sent", [true], false],
+    ["once a later try sends it", [false, true], false],
+    ["although it can't be sent anymore", [false], true],
+  ])(
+    "asks to take a saved body in after this tab's typing, %s",
+    async (_, flushes, refused) => {
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      const root = createRoot(container);
+      const ydoc = new Y.Doc();
+      const queryClient = new QueryClient({
+        defaultOptions: { queries: { retry: false } },
+      });
+      const seedEditor = createMarkdownEditor("Typed here");
+      const seeded = prosemirrorToYDoc(seedEditor.state.doc, "default");
+      Y.applyUpdate(ydoc, Y.encodeStateAsUpdate(seeded));
+      seeded.destroy();
+      seedEditor.destroy();
+      const vector = Buffer.from(Y.encodeStateVector(ydoc)).toString("base64");
+      const steps: string[] = [];
+      const answers = [...flushes];
+      const flushCollabUpdates = vi.fn(async () => {
+        const sent = answers.shift() ?? true;
+        steps.push(sent ? "sent" : "not sent");
+        return sent;
+      });
+      const requests: Array<Record<string, unknown>> = [];
+      const fetchSpy = vi
+        .spyOn(globalThis, "fetch")
+        .mockImplementation(async (input, init) => {
+          if (
+            String(input).includes("adopt-document-snapshot") &&
+            typeof init?.body === "string"
+          ) {
+            steps.push("asked");
+            const request = JSON.parse(init.body);
+            requests.push(request);
+            return new Response(
+              JSON.stringify({
+                status: "adopted",
+                stateBase64: request.adoptionUpdateBase64,
+              }),
+              { headers: { "content-type": "application/json" } },
+            );
+          }
+          return new Response("{}", {
+            headers: { "content-type": "application/json" },
+          });
+        });
+      try {
+        await act(async () => {
+          root.render(
+            createElement(
+              MemoryRouter,
+              null,
+              createElement(
+                TooltipProviderWithoutChildren,
+                { delayDuration: 0 },
+                createElement(
+                  QueryClientProvider,
+                  { client: queryClient },
+                  createElement(VisualEditor, {
+                    documentId: "typing-first",
+                    content: "Saved elsewhere",
+                    contentUpdatedAt: "2026-12-25T20:00:00.000Z",
+                    contentRevision: "body:2:rev2",
+                    onChange: vi.fn(),
+                    ydoc,
+                    collabSynced: true,
+                    editable: true,
+                    flushCollabUpdates,
+                    collabUpdatesRefused: refused,
+                  }),
+                ),
+              ),
+            ),
+          );
+        });
+        await vi.waitFor(() => expect(requests).toHaveLength(1), {
+          timeout: 6_000,
+        });
+        expect(steps).toEqual([
+          ...flushes.map((sent) => (sent ? "sent" : "not sent")),
+          "asked",
+        ]);
+        expect(requests[0]).toMatchObject({
+          revision: "body:2:rev2",
+          mergeOnServer: "first",
+        });
+        expect(requests[0]?.editorStateVectorBase64).toBe(
+          refused ? undefined : vector,
+        );
+      } finally {
+        await act(async () => root.unmount());
+        fetchSpy.mockRestore();
+        queryClient.clear();
+        ydoc.destroy();
+        container.remove();
+      }
+    },
+  );
+
   it("shows history_backup_failed toast once across retries, dismisses on success, and stays silent for other 503s", async () => {
     const container = document.createElement("div");
     document.body.appendChild(container);

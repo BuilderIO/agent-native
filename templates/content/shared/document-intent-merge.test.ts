@@ -1210,6 +1210,60 @@ describe("shownOfChange", () => {
     expect(shownOfChange(body, list, "- [ ] task A\n- [x] task B")).toBe(shown);
   });
 
+  // The person typed the agent's word too, or took the same word out, but
+  // somewhere else.
+  it.each([
+    [
+      "in the next line",
+      "Call Bob\nMeeting",
+      "Call Bob today\nMeeting",
+      "Call Bob\nPay the rent today",
+    ],
+    [
+      "in a new line below",
+      "Call Bob\nMeeting notes",
+      "Call Bob today\nMeeting notes",
+      "Call Bob\nPay the rent today\nMeeting notes",
+    ],
+    [
+      "taken out further up the line",
+      "a very long road and a nice walk home that is very far",
+      "a very long road and a nice walk home that is far",
+      "a long road and a nice walk home that is very far",
+    ],
+    [
+      "at the other end of the line",
+      "Call Bob about the plan for the spring launch",
+      "Call Bob about the plan for the spring launch Today",
+      "Today Call Bob about the plan for the spring launch",
+    ],
+    [
+      "in a line where the agent added one",
+      "Names\nPlan\nEnd",
+      "Names\nKate\nPlan\nEnd",
+      "Names\nPlan for Bob and Kate\nEnd",
+    ],
+  ])(
+    "doesn't take the person's word for the agent's: %s",
+    (_, was, after, body) => {
+      expect(shownOfChange(body, was, after)).toBe("none");
+    },
+  );
+
+  it.each([
+    ["with more typed behind it", "Call Bob today, or later\nEnd", "some"],
+    ["with a word typed behind it", "Call Bob today please\nEnd", "all"],
+    ["with typing between", "Call Bob, maybe today\nEnd", "some"],
+    ["twice", "Call Bob today today\nEnd", "some"],
+    ["with the word before it changed", "Call Rob today\nEnd", "some"],
+    ["in a line added below", "Call Bob today\nPay today\nEnd", "all"],
+    ["with the line gone", "End", "none"],
+  ])("finds the agent's word in its place %s", (_, body, shown) => {
+    expect(shownOfChange(body, "Call Bob\nEnd", "Call Bob today\nEnd")).toBe(
+      shown,
+    );
+  });
+
   it("doesn't take part of a word for the word", () => {
     expect(
       shownOfChange(

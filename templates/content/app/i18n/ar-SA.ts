@@ -1471,6 +1471,8 @@ const rawLiterals = {
     previewDraftKeepMine: "الاحتفاظ بإصداري",
     previewDraftUseSaved: "استخدام الإصدار المحفوظ",
     previewDraftSaveSeparately: "حفظ إصداري كصفحة منفصلة",
+    outsideChangeInHistory:
+      "تغيّر هذا الموضع في مكان آخر أيضًا. تحتفظ الصفحة بنصك، والنسخة الأخرى موجودة في سجل الإصدارات.",
     previewDraftSavedToHistory: "تم حفظ تعديلاتك في سجل الإصدارات",
     previewDraftSavedSeparately: "تم حفظ تعديلاتك كصفحة خاصة في مساحتك",
     previewDraftOpenSavedPage: "فتح الصفحة",

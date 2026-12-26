@@ -1685,6 +1685,8 @@ const rawLiterals = {
     previewDraftKeepMine: "Conservar mi versión",
     previewDraftUseSaved: "Usar la versión guardada",
     previewDraftSaveSeparately: "Guardar la mía como página aparte",
+    outsideChangeInHistory:
+      "Este punto también cambió en otro lugar. La página conserva tu texto y la otra versión está en el historial.",
     previewDraftSavedToHistory: "Tus cambios se guardaron en el historial",
     previewDraftSavedSeparately:
       "Tus cambios se guardaron como página privada en tu espacio",

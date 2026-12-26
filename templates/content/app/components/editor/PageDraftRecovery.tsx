@@ -520,16 +520,24 @@ export function PageDraftRecovery({
           toast.success(t("editor.previewDraftSavedToHistory"));
         return;
       }
-      const preserved = await resolveDraft.mutateAsync({
-        choice: "automatic",
-        documentId: document.id,
-        expectedDraftVersion: retainedDraft.version,
-        expectedDraftTitle: retainedDraft.title,
-        expectedDraftContent: retainedDraft.content,
-        expectedDocumentUpdatedAt: document.updatedAt,
-      });
-      if (preserved.status !== "resolved")
-        throw new Error("The journal could not be preserved.");
+      // The closing tab's last save can land after this page was read.
+      const preserved = await fileOnCurrentPage(
+        retainedDraft,
+        document.updatedAt,
+      );
+      if (preserved.status !== "resolved") {
+        // The server keeps the draft and the page offers it for review, or the
+        // page holds the text already.
+        if (
+          preserved.document &&
+          pageHoldsDraft(retainedDraft, preserved.document)
+        )
+          await discardDraft(retainedDraft, true);
+        finishJournal();
+        await queryClient.refetchQueries(documentQueryFilter(document.id));
+        await drafts.refetch();
+        return;
+      }
       if (!clearPageDraftJournal(entry.scope, journalStorageSnapshot))
         throw new Error("The journal changed during preservation.");
       showDraftFiled(preserved.choice, preserved.urlPath);
@@ -721,6 +729,7 @@ export function PageDraftRecovery({
               ? journalSnapshot.title
               : winnerTitle,
             editorSnapshotContent: content,
+            liveCopyAware: true,
             ...(journalSnapshot.authoredBaseRevision &&
             journalSnapshot.authoredBaseContent !== undefined &&
             authoredCandidateMatchesContent(
@@ -833,8 +842,10 @@ export function PageDraftRecovery({
           id: document.id,
           title: draft.title,
           content: draft.content,
+          liveCopyAware: true,
           ...(draft.content !== document.content
             ? {
+                authoredBaseReviewed: true as const,
                 baseRevision: document.revision,
                 baseTitle: document.title,
                 authoredBaseRevision: document.revision,
@@ -943,14 +954,13 @@ export function PageDraftRecovery({
     }
   }
 
-  async function fileDraft(
-    filed: NonNullable<typeof draft>,
-    savedPage: Document | null,
+  /** Files a draft, following the page while others keep saving it. */
+  async function fileOnCurrentPage(
+    filed: { version: number; title: string; content: string },
+    expectedDocumentUpdatedAt: string,
   ) {
-    try {
-      let expectedDocumentUpdatedAt =
-        savedPage?.updatedAt ?? document.updatedAt;
-      let result = await resolveDraft.mutateAsync({
+    for (let attempt = 1; ; attempt++) {
+      const result = await resolveDraft.mutateAsync({
         choice: "automatic",
         documentId: document.id,
         expectedDraftVersion: filed.version,
@@ -958,27 +968,27 @@ export function PageDraftRecovery({
         expectedDraftContent: filed.content,
         expectedDocumentUpdatedAt,
       });
-      for (
-        let attempt = 1;
-        attempt < 3 && result.status === "document_conflict";
-        attempt++
-      ) {
-        if (!result.document) break;
-        if (pageHoldsDraft(filed, result.document)) {
-          await discardDraft(filed, true);
-          return;
-        }
-        if (result.document.updatedAt === expectedDocumentUpdatedAt) break;
-        expectedDocumentUpdatedAt = result.document.updatedAt;
-        result = await resolveDraft.mutateAsync({
-          choice: "automatic",
-          documentId: document.id,
-          expectedDraftVersion: filed.version,
-          expectedDraftTitle: filed.title,
-          expectedDraftContent: filed.content,
-          expectedDocumentUpdatedAt,
-        });
-      }
+      if (
+        result.status !== "document_conflict" ||
+        attempt === 3 ||
+        !result.document ||
+        pageHoldsDraft(filed, result.document) ||
+        result.document.updatedAt === expectedDocumentUpdatedAt
+      )
+        return result;
+      expectedDocumentUpdatedAt = result.document.updatedAt;
+    }
+  }
+
+  async function fileDraft(
+    filed: NonNullable<typeof draft>,
+    savedPage: Document | null,
+  ) {
+    try {
+      const result = await fileOnCurrentPage(
+        filed,
+        savedPage?.updatedAt ?? document.updatedAt,
+      );
       if (result.status === "document_conflict") {
         if (result.document && pageHoldsDraft(filed, result.document)) {
           await discardDraft(filed, true);

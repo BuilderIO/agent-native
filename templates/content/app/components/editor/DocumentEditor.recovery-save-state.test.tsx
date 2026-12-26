@@ -606,6 +606,17 @@ beforeEach(() => {
 });
 
 afterEach(async () => {
+  // Without the flag the server saves a body as it did for older pages, and
+  // nothing on the page would show it.
+  const sent = [
+    ...fixture.save.mock.calls.map(([input]) => input),
+    ...fixture.keepalive.mock.calls.map(([, input]) => input),
+  ];
+  expect(
+    sent.filter(
+      (input) => input?.content !== undefined && input.liveCopyAware !== true,
+    ),
+  ).toEqual([]);
   const fieldEditor = fixture.fieldEditor;
   await mount.unmount();
   if (fieldEditor && !fieldEditor.isDestroyed) fieldEditor.destroy();
@@ -2431,6 +2442,10 @@ describe("an edit still waiting for its autosave", () => {
         authoredBaseRevision: "body:1:sha256:first",
         authoredBaseContent: "Plan",
         authoredCandidateContent: "Plan today",
+        liveCopyAware: true,
+        authoredLiveStateBase64: Buffer.from(
+          Y.encodeStateAsUpdate(ydoc),
+        ).toString("base64"),
       };
       if (delivery === "retry") {
         fixture.flushUpdates.mockResolvedValueOnce(false);
@@ -2450,6 +2465,44 @@ describe("an edit still waiting for its autosave", () => {
       expect(mounted(fixture.save.mock.calls[0])[0]).toMatchObject(expected);
     },
   );
+
+  it("still says the page is a new one when its doc is too long to send", async () => {
+    ydoc.getText("history").insert(0, "x".repeat(1_000_000));
+    acknowledgeCurrentSaves();
+    await typeBody("Typed on a long page");
+    await act(async () => vi.advanceTimersByTimeAsync(500));
+    const sent = mounted(fixture.save.mock.calls[0])[0];
+    expect(sent).toMatchObject({
+      content: "Typed on a long page",
+      liveCopyAware: true,
+    });
+    expect(sent.authoredLiveStateBase64).toBeUndefined();
+  });
+
+  it("tells the person once when someone else's change went to History, and stays saved", async () => {
+    const info = vi.spyOn(toast, "info").mockImplementation(() => "toast");
+    fixture.save.mockImplementation(async (input) => {
+      fixture.page = {
+        ...mounted(fixture.page),
+        content: input.content,
+        revision: "r2",
+        updatedAt: "2026-10-19T12:00:01.000Z",
+      };
+      return {
+        ...fixture.page,
+        bodyIntentOutcome: { status: "applied", setAsideCheckpointId: "kept" },
+      };
+    });
+    await typeBody("Typed over it");
+    await act(async () => vi.advanceTimersByTimeAsync(500));
+    expect(info).toHaveBeenCalledExactlyOnceWith(
+      "editor.outsideChangeInHistory",
+      expect.objectContaining({ id: "set-aside:kept" }),
+    );
+    act(() => mounted(fixture.editor).onChange("Typed over it again"));
+    await act(async () => vi.advanceTimersByTimeAsync(500));
+    expect(fixture.save).toHaveBeenCalledTimes(2);
+  });
 
   it("sends the unload-safe copy the base its words were typed on", async () => {
     fixture.page = { ...mounted(fixture.page), content: "" };

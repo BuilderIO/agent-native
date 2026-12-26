@@ -1525,6 +1525,8 @@ const rawLiterals = {
     previewDraftKeepMine: "自分のバージョンを保持",
     previewDraftUseSaved: "保存済みバージョンを使用",
     previewDraftSaveSeparately: "自分のバージョンを別ページとして保存",
+    outsideChangeInHistory:
+      "この箇所は別の場所でも変更されました。ページにはあなたのテキストが残り、もう一方のバージョンはバージョン履歴にあります。",
     previewDraftSavedToHistory: "編集内容をバージョン履歴に保存しました",
     previewDraftSavedSeparately:
       "編集内容をあなたのスペースに非公開ページとして保存しました",

@@ -172,17 +172,17 @@ export interface DocumentUpdateRequest {
   title?: string;
   content?: string;
   historySessionId?: string;
-  editorSessionId?: string;
-  editorEditGeneration?: number;
-  editorSnapshotTitle?: string;
-  editorSnapshotTitleBase?: string;
-  editorSnapshotContent?: string;
+  editorSessionId?: string | undefined;
+  editorEditGeneration?: number | undefined;
+  editorSnapshotTitle?: string | undefined;
+  editorSnapshotTitleBase?: string | undefined;
+  editorSnapshotContent?: string | undefined;
   editorBlockIds?: { shape: string; idsByPath: Record<string, string> };
   description?: string;
   icon?: IconValue | string | null;
   isFavorite?: boolean;
-  loadedUpdatedAt?: string;
-  loadedContentWasEmpty?: boolean;
+  loadedUpdatedAt?: string | undefined;
+  loadedContentWasEmpty?: boolean | undefined;
 }
 
 /**

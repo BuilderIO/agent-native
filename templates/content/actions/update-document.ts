@@ -867,8 +867,12 @@ const updateDocumentAction = defineAction({
       ),
     authoredBaseRevision: z.string().optional(),
     authoredBaseObserved: z.literal(true).optional(),
-    // Sent by every page that knows a save can start from the live copy. A
-    // page loaded before that saves and takes bodies in as it always did.
+    // The person saw that base beside their text and chose their text, so
+    // nothing the base holds goes back in.
+    authoredBaseReviewed: z.literal(true).optional(),
+    // Sent with every body by a page that knows a save can start from the live
+    // copy, also when the fields that prove it are left out. A page loaded
+    // before that saves and takes bodies in as it always did.
     liveCopyAware: z.literal(true).optional(),
     // The Yjs state of the editor's own doc when it read this body. The server
     // checks that its live copy holds all of it, deletions included. One that
@@ -1030,7 +1034,7 @@ const updateDocumentAction = defineAction({
       ];
       if (
         (args.authoredBaseObserved ||
-          args.liveCopyAware ||
+          args.authoredBaseReviewed ||
           args.authoredLiveStateBase64 !== undefined ||
           authoredFields.some((value) => value !== undefined)) &&
         (authoredFields.some((value) => value === undefined) ||
@@ -1931,7 +1935,9 @@ const updateDocumentAction = defineAction({
             args.authoredBaseRevision ??
             args.baseRevision ??
             currentDocRevisionToken;
-          const observed = liveCopyAware && args.authoredBaseObserved === true;
+          const reviewed = liveCopyAware && args.authoredBaseReviewed === true;
+          const observed =
+            reviewed || (liveCopyAware && args.authoredBaseObserved === true);
           let usedMarkerFallback = false;
           // The page shows a write whose arrival there was in doubt.
           let showsDisputedWrite = false;
@@ -1971,23 +1977,26 @@ const updateDocumentAction = defineAction({
           ) {
             const live = liveBodyOf(collabAdoptionState.state);
             const typed = args.authoredCandidateContent as string;
-            // An empty live copy can be one that never got the page.
-            if (
-              live?.kind === "body" &&
-              live.markdown.replace(/<empty-block\s*\/>/g, "").trim()
-            ) {
-              const parity = compareLiveBody(live, typed);
-              if (parity === "match" || parity === "equivalent")
-                liveText = authoredCandidateContent;
-              else if (
+            if (live?.kind === "body") {
+              const held = () =>
                 args.authoredLiveStateBase64 !== undefined &&
                 args.authoredLiveStateBase64.length <= MAX_LIVE_STATE &&
                 liveCopyHeld(
                   collabAdoptionState.state,
                   Buffer.from(args.authoredLiveStateBase64, "base64"),
                   typed,
-                )
-              )
+                );
+              const parity = compareLiveBody(live, typed);
+              const same = parity === "match" || parity === "equivalent";
+              // An empty live copy can be one that never got the page, so it
+              // counts only once it had a body and the editor proves it empty.
+              if (!live.markdown.replace(/<empty-block\s*\/>/g, "").trim()) {
+                if (collabAdoptionState.adoptedRevision && held())
+                  liveText = same
+                    ? authoredCandidateContent
+                    : normalizeAuthoredContent(live.markdown);
+              } else if (same) liveText = authoredCandidateContent;
+              else if (held())
                 liveText = normalizeAuthoredContent(live.markdown);
             }
             // A live copy without a marker hasn't taken a saved page in yet, so
@@ -2005,7 +2014,12 @@ const updateDocumentAction = defineAction({
                     revision: claimedBaseRevisionToken,
                     body: args.authoredBaseContent ?? null,
                   };
-            if (liveText !== null && tookIn && tookIn.body !== null)
+            if (
+              !reviewed &&
+              liveText !== null &&
+              tookIn &&
+              tookIn.body !== null
+            )
               livePage = await livePageWithUnseenWrites({
                 db: dbTx,
                 ownerEmail,

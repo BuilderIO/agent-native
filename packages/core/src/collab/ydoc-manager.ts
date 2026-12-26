@@ -1226,6 +1226,8 @@ export type SnapshotAdoptionDecision =
 export interface SnapshotAdoptionBeforeCommitContext {
   committed: Y.Doc;
   proposal: Y.Doc;
+  /** Only with `mergeBehind`: the proposal lacks something `committed` holds. */
+  proposalBehind: boolean;
   adoptedRevision: string | null;
   adoptedBody: string | null;
   isEmptyLiveDoc: boolean;
@@ -1578,6 +1580,12 @@ export async function adoptSnapshotOnce(
     requestSource?: string;
     /** Goes by the body the doc took in last, not by one it was found to hold. */
     ignoreHeldMark?: boolean;
+    /**
+     * Asks `beforeCommit` also about a proposal the doc has moved past. Only an
+     * `update` built on `committed` can go in then; anything else but "stale"
+     * and "already-adopted" answers "rebase".
+     */
+    mergeBehind?: boolean;
     beforeCommit?: (
       context: SnapshotAdoptionBeforeCommitContext,
     ) => Promise<SnapshotAdoptionDecision>;
@@ -1620,6 +1628,12 @@ async function adoptProposal(
     requestSource?: string;
     /** Goes by the body the doc took in last, not by one it was found to hold. */
     ignoreHeldMark?: boolean;
+    /**
+     * Asks `beforeCommit` also about a proposal the doc has moved past. Only an
+     * `update` built on `committed` can go in then; anything else but "stale"
+     * and "already-adopted" answers "rebase".
+     */
+    mergeBehind?: boolean;
     beforeCommit?: (
       context: SnapshotAdoptionBeforeCommitContext,
     ) => Promise<SnapshotAdoptionDecision>;
@@ -1649,9 +1663,11 @@ async function adoptProposal(
             adoptedBody,
           });
           if (adoptedRevision === revision) return answer("already-adopted");
+          const proposalBehind =
+            adoptedRevision !== baseRevision || !holdsAll(proposal, committed);
           if (
-            adoptedRevision !== baseRevision ||
-            !holdsAll(proposal, committed)
+            proposalBehind &&
+            !(options.mergeBehind && options.beforeCommit)
           ) {
             return answer("rebase");
           }
@@ -1666,6 +1682,7 @@ async function adoptProposal(
             const rawDecision = await options.beforeCommit({
               committed,
               proposal,
+              proposalBehind,
               adoptedRevision,
               adoptedBody,
               isEmptyLiveDoc: isEmptyXmlSeedTarget(
@@ -1690,6 +1707,12 @@ async function adoptProposal(
             }
             if (decision === "stale") {
               return answer("stale");
+            }
+            if (
+              proposalBehind &&
+              (typeof rawDecision === "string" || !("update" in rawDecision))
+            ) {
+              return answer("rebase");
             }
             if (decision === "refuse-and-mark") {
               const existingRefused = refusedRevisionsOf(committed);

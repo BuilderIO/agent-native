@@ -117,6 +117,7 @@ import { Markdown } from "tiptap-markdown";
 import { Awareness } from "y-protocols/awareness";
 import {
   encodeStateAsUpdate,
+  encodeStateVector,
   type Doc as YDoc,
   type Transaction as YTransaction,
 } from "yjs";
@@ -154,6 +155,7 @@ import {
 } from "./block-links";
 import type { BlockAt } from "./block-menu-registry";
 import { BlockActionsMenu } from "./BlockActionsMenu";
+import { bytesToBase64 } from "./body-save-request";
 import { BubbleToolbar, ReadOnlyCommentBubble } from "./BubbleToolbar";
 import { announceClipCancel } from "./clip-embed/clip-upload-notices";
 import {
@@ -1992,6 +1994,8 @@ interface VisualEditorProps {
     status: "synced" | "failed" | "unavailable";
   }>;
   flushCollabUpdates?: (options?: { editsSoFar?: boolean }) => Promise<boolean>;
+  /** The server refused this tab's updates for good; it won't catch up. */
+  collabUpdatesRefused?: boolean;
   onBaseAwareReconcile?: (result: {
     status: "merged" | "conflict" | "failed";
     content: string;
@@ -4071,6 +4075,7 @@ export function VisualEditor({
   collabContentRevision,
   requestCollabSync,
   flushCollabUpdates,
+  collabUpdatesRefused = false,
   onBaseAwareReconcile,
   onRemoteSnapshotChange,
   onLiveContentShown,
@@ -5928,10 +5933,30 @@ export function VisualEditor({
       dismissAdoptBackupToast();
     };
   }, [documentId, contentRevision, dismissAdoptBackupToast]);
-  const requestSnapshotAdoption = useCallback(
-    async ({ revision, update }: { revision: string; update: Uint8Array }) => {
+  const collabUpdatesRefusedRef = useRef(collabUpdatesRefused);
+  collabUpdatesRefusedRef.current = collabUpdatesRefused;
+  // The server places a saved change by the text it has, so this tab's typing
+  // goes there first. Answers what the server then has at least.
+  const sendTypingFirst = useCallback(async () => {
+    if (!ydoc || !flushCollabUpdates) return null;
+    const vector = encodeStateVector(ydoc);
+    if (await flushBeforeSave(() => flushCollabUpdates({ editsSoFar: true })))
+      return vector;
+    if (collabUpdatesRefusedRef.current) return null;
+    throw new Error("This tab's typing has not reached the server yet.");
+  }, [flushCollabUpdates, ydoc]);
+  const adoptSnapshot = useCallback(
+    async ({
+      revision,
+      update,
+    }: {
+      revision: string;
+      /** Null asks the server to merge on its own or leave things be. */
+      update: Uint8Array | null;
+    }) => {
       if (!documentId)
         throw new Error("A document ID is required to adopt a snapshot.");
+      const vector = await sendTypingFirst();
       const toastKey = `${documentId}:${revision}`;
       const attemptGen = ++adoptAttemptGenRef.current;
       if (
@@ -5940,8 +5965,6 @@ export function VisualEditor({
       ) {
         dismissAdoptBackupToast();
       }
-      let binary = "";
-      for (const byte of update) binary += String.fromCharCode(byte);
       try {
         const result = await callAction<{
           status: "adopted" | "already-adopted" | "rebase" | "stale";
@@ -5951,7 +5974,13 @@ export function VisualEditor({
         }>("adopt-document-snapshot", {
           id: documentId,
           revision,
-          adoptionUpdateBase64: btoa(binary),
+          ...(update
+            ? {
+                adoptionUpdateBase64: bytesToBase64(update),
+                mergeOnServer: "first",
+              }
+            : { mergeOnServer: "only" }),
+          ...(vector ? { editorStateVectorBase64: bytesToBase64(vector) } : {}),
         });
         if (
           adoptMountedRef.current &&
@@ -5997,7 +6026,12 @@ export function VisualEditor({
         throw error;
       }
     },
-    [documentId, dismissAdoptBackupToast],
+    [documentId, dismissAdoptBackupToast, sendTypingFirst],
+  );
+  const requestServerMerge = useCallback(
+    ({ revision }: { revision: string }) =>
+      adoptSnapshot({ revision, update: null }),
+    [adoptSnapshot],
   );
   const onInitialSeedError = useCallback(
     (error: unknown) => {
@@ -6087,7 +6121,9 @@ export function VisualEditor({
     requestInitialSeed:
       ydoc && editable && documentId ? requestInitialSeed : undefined,
     requestSnapshotAdoption:
-      ydoc && editable && documentId ? requestSnapshotAdoption : undefined,
+      ydoc && editable && documentId ? adoptSnapshot : undefined,
+    requestServerMerge:
+      ydoc && editable && documentId ? requestServerMerge : undefined,
     onInitialSeedError,
     overlapPolicy: "prefer-live",
     keepTrailingBlankLine: !suggesting,

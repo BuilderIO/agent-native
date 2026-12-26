@@ -91,6 +91,23 @@ const adoptionCounters = {
   historyBackups: 0,
 };
 
+const EMPTY_UPDATE = Y.encodeStateAsUpdate(new Y.Doc());
+
+/** Whether the editor that sent `vector` holds typing the live copy lacks. */
+function editorIsAhead(live: Y.Doc, vector: string): boolean {
+  try {
+    const held = Y.decodeStateVector(Y.encodeStateVector(live));
+    for (const [client, clock] of Y.decodeStateVector(
+      base64ToUint8Array(vector),
+    ))
+      if ((held.get(client) ?? 0) < clock) return true;
+    return false;
+  } catch {
+    // coercion-ok: a vector that can't be read says nothing about the editor
+    return false;
+  }
+}
+
 function recordAdoptionMetric(status: string, reason: string) {
   if (status === "adopted") adoptionCounters.adopted += 1;
   else if (status === "already-adopted") adoptionCounters.alreadyAdopted += 1;
@@ -683,19 +700,39 @@ export default defineAction({
   schema: z.object({
     id: z.string().min(1),
     revision: z.string().min(1).max(200),
-    adoptionUpdateBase64: z.string().min(1).max(16_000_000),
+    // Left out with "only", which never takes a proposal. A server from before
+    // that refuses such a request; it would take the page's text for the whole
+    // snapshot otherwise.
+    adoptionUpdateBase64: z.string().min(1).max(16_000_000).optional(),
     // Lets the server take the saved body in itself, whenever it can prove what
     // the live copy hasn't seen. Otherwise "first" goes on to judge the
     // proposal, and "only" answers "stale". A page loaded before this sends
     // neither, and its proposal goes in as it always did.
     mergeOnServer: z.enum(["first", "only"]).optional(),
+    // What the editor's own doc held when it had sent its typing. While the
+    // live copy lacks some of that, a merge would be placed beside it blindly.
+    editorStateVectorBase64: z.string().max(400_000).optional(),
   }),
-  run: async ({ id, revision, adoptionUpdateBase64, mergeOnServer }, ctx) => {
+  run: async (
+    {
+      id,
+      revision,
+      adoptionUpdateBase64,
+      mergeOnServer,
+      editorStateVectorBase64,
+    },
+    ctx,
+  ) => {
     if (ctx?.caller !== "frontend") {
       throw Object.assign(
         new Error("This operation belongs to the browser editor."),
         { statusCode: 403 },
       );
+    }
+    if (!adoptionUpdateBase64 && mergeOnServer !== "only") {
+      throw Object.assign(new Error("A snapshot proposal is required."), {
+        statusCode: 400,
+      });
     }
     const access = await resolveDocumentAccess(id);
     if (
@@ -718,10 +755,13 @@ export default defineAction({
     let decisionReason = "allowed";
     const result = await adoptSnapshotOnce(
       id,
-      base64ToUint8Array(adoptionUpdateBase64),
+      adoptionUpdateBase64
+        ? base64ToUint8Array(adoptionUpdateBase64)
+        : EMPTY_UPDATE,
       revision,
       {
         ignoreHeldMark: mergeOnServer === undefined,
+        mergeBehind: mergeOnServer !== undefined,
         isCurrent: async () => {
           const current = await resolveDocumentAccess(id);
           return (
@@ -740,6 +780,7 @@ export default defineAction({
         beforeCommit: async ({
           committed,
           proposal,
+          proposalBehind,
           adoptedRevision,
           adoptedBody,
           isEmptyLiveDoc,
@@ -751,7 +792,14 @@ export default defineAction({
           }
           if (isEmptyLiveDoc && !hasPriorWrites) {
             decisionReason = "empty_live_doc";
-            return "allow";
+            return mergeOnServer === "only" ? "stale" : "allow";
+          }
+          if (
+            editorStateVectorBase64 !== undefined &&
+            editorIsAhead(committed, editorStateVectorBase64)
+          ) {
+            decisionReason = "editor_ahead_of_live";
+            return "stale";
           }
           const current = await resolveDocumentAccess(id);
           if (!current || current.resource.trashedAt) {
@@ -773,7 +821,7 @@ export default defineAction({
 
           if (liveMatchesSaved(liveBefore, currentSavedBody)) {
             decisionReason = "live_already_matches";
-            return "allow";
+            return { decision: "allow", update: EMPTY_UPDATE };
           }
 
           const [bodyMeta, collabTime] = await Promise.all([
@@ -878,6 +926,7 @@ export default defineAction({
               ? { revision: adoptedRevision, body: adoptedBody }
               : verifiedBase;
           if (
+            !proposalBehind &&
             liveBase !== null &&
             liveBefore.kind === "body" &&
             liveAfter.kind === "body" &&
@@ -936,6 +985,10 @@ export default defineAction({
           if (mergeOnServer === "only") {
             decisionReason = "server_merge_unproven";
             return "stale";
+          }
+          if (proposalBehind) {
+            decisionReason = "proposal_behind_live";
+            return "allow";
           }
 
           const hasVerifiedBase =

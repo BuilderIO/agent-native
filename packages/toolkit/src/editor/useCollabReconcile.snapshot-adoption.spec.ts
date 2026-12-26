@@ -1136,6 +1136,101 @@ describe("useCollabReconcile — snapshot adoption", () => {
     }
   });
 
+  describe("a write it can only take in part of, with a server that merges", () => {
+    const revised = {
+      value: "Alpha paragraph, revised.\n\nBravo paragraph, revised.",
+      revision: "revision-2",
+      updatedAt: "2024-01-01T00:00:02.000Z",
+    };
+    async function typeThenReceive(
+      answer: (tabs: ReturnType<typeof makeTabs>) => Promise<AdoptionResult>,
+    ) {
+      vi.useFakeTimers();
+      setVisibility("hidden");
+      const tabs = makeTabs(1, { visible: false, adoption: "server" });
+      const requestServerMerge = vi.fn(() => answer(tabs));
+      tabs.setOptions({ requestServerMerge });
+      tabs.render(FIRST);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      tabs.type(0, "Typed. ");
+      tabs.saveRevision(revised.revision);
+      tabs.render(revised);
+      await act(async () => vi.advanceTimersByTimeAsync(60_000));
+      return { tabs, requestServerMerge };
+    }
+
+    it("shows what the server merged", async () => {
+      const merged = `Typed. ${revised.value}`;
+      const { tabs, requestServerMerge } = await typeThenReceive(
+        async (current) => {
+          current.push(0);
+          const editor = new CoreEditor({
+            extensions: createRichMarkdownExtensions({
+              dialect: "gfm",
+              ydoc: current.server,
+            }),
+          });
+          const doc = defaultParseValue(editor, merged);
+          if (!doc) throw new Error("The merged text did not parse");
+          applyDocSurgically(editor, doc);
+          editor.destroy();
+          return {
+            status: "adopted",
+            adoptedRevision: revised.revision,
+            adoptedBody: revised.value,
+            state: Y.encodeStateAsUpdate(current.server),
+          };
+        },
+      );
+      try {
+        expect(requestServerMerge).toHaveBeenCalledExactlyOnceWith({
+          revision: revised.revision,
+        });
+        expect(tabs.adoptionCalls).toEqual([]);
+        expect(tabs.markdown()).toEqual([merged]);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it.each([
+      [
+        "calls it stale",
+        async (tabs: ReturnType<typeof makeTabs>): Promise<AdoptionResult> => ({
+          status: "stale",
+          state: Y.encodeStateAsUpdate(tabs.server),
+        }),
+        3,
+      ],
+      [
+        "refuses the request, as one from before this does",
+        () => Promise.reject(Object.assign(new Error("bad"), { status: 400 })),
+        1,
+      ],
+    ])(
+      "keeps the typing and stops asking when the server %s",
+      async (_, answer, asked) => {
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        const { tabs, requestServerMerge } = await typeThenReceive(answer);
+        try {
+          expect(requestServerMerge).toHaveBeenCalledTimes(asked);
+          expect(tabs.markdown()).toEqual([
+            "Typed. Alpha paragraph.\n\nBravo paragraph.",
+          ]);
+          // An edit that makes room for the write is planned again.
+          tabs.deleteRange(0, 1, 1 + "Typed. ".length);
+          await act(async () => vi.advanceTimersByTimeAsync(100));
+          tabs.settleAdoptions();
+          await act(async () => vi.advanceTimersByTimeAsync(100));
+          expect(tabs.markdown()).toEqual([revised.value]);
+        } finally {
+          warn.mockRestore();
+          tabs.dispose();
+        }
+      },
+    );
+  });
+
   it("plans a write it set aside again once an edit leaves nothing to overlap", async () => {
     vi.useFakeTimers();
     setVisibility("hidden");

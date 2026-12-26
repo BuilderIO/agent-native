@@ -2000,6 +2000,8 @@ const enUS = {
     previewDraftKeepMine: "Keep my version",
     previewDraftUseSaved: "Use saved version",
     previewDraftSaveSeparately: "Save mine as a separate page",
+    outsideChangeInHistory:
+      "This spot also changed elsewhere. The page keeps your text, and the other version is in Version History.",
     previewDraftSavedToHistory: "Your edits were saved to Version History",
     previewDraftSavedSeparately:
       "Your edits were saved as a private page in your space",
