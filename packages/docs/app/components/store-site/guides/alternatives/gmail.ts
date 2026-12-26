@@ -144,7 +144,7 @@ export const gmailAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "This page covers the newer Agent-Native Mail web app. It’s separate from the older open-source version.",
+          "This covers Agent-Native Mail’s newer web app, separate from its older open-source version.",
         good: [
           "**You keep your address and your mail.** It connects to Gmail, so there’s nothing to import and nobody needs a new address for you.",
           "**Your Gmail filters should still run.** Google applies them to incoming mail. We haven’t tested them with Agent-Native Mail, so check yours after you connect.",
@@ -156,7 +156,7 @@ export const gmailAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will using Agent-Native Mail free up my Gmail storage?",
-            a: "No. Your mail stays in Gmail, so it still counts toward your Google storage. A free personal account includes up to 15 GB, shared by Gmail, Drive and Photos. To get space back, delete big messages, or files in Drive and Photos, and then empty the trash.",
+            a: "No. Your mail stays in Gmail and counts toward your Google storage limit (15 GB free, shared with Drive and Photos), so delete big messages or files in Drive and Photos, then empty the trash.",
             sources: [
               [
                 "Google’s help page",
@@ -166,7 +166,7 @@ export const gmailAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I cut off its access to my Gmail later?",
-            a: "Yes. Open your Google Account, find it in the list of linked apps and choose Remove access. That stops it reading your mail. It doesn’t delete anything the app has already stored, so ask for that too. The privacy policy says how.",
+            a: "Yes. Open your Google Account, find it in linked apps and remove access to stop it reading your mail; ask for stored data to be deleted too, as the privacy policy describes.",
             sources: [
               [
                 "Google’s help page",
