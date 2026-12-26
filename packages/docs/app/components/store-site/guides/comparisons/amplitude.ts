@@ -4,7 +4,7 @@ import type { GuideData } from "./types";
 export const amplitude: GuideData = {
   slug: "amplitude",
   gridIntro:
-    "Umami’s free self-hosted edition includes funnels, retention reports and session replays.",
+    "**Umami’s free self-hosted edition includes funnels, retention reports and session replays.**",
   grid: {
     apps: ["Amplitude", "PostHog", "Umami"],
     rows: [
