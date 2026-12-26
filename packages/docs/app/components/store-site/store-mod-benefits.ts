@@ -475,6 +475,18 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Choose Print handouts next to regular PDF export, or find it in the command menu.",
   },
+  "hyperframes-linked-narration": {
+    intro:
+      "Audition a new take for a spoken line, then replace its caption and audio together. One Undo restores the caption and audio together.",
+    points: [
+      "Takes that run past the next cue or the end of the composition are blocked, with the overrun shown in seconds.",
+      "Pick a .wav, .mp3, .m4a, .ogg or .webm file, and choose another file if it conflicts with an existing take.",
+      "Word timings under Estimated word timings are a proportional estimate, not a measured alignment.",
+      "Only the selected cue changes, so neighboring clips and other assets stay as they are.",
+    ],
+    howTo:
+      "Open Narration in a composition with linked captions, select a cue and choose Choose audio. Play original and Play new take to compare them, edit Caption if needed, then select Replace narration.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
