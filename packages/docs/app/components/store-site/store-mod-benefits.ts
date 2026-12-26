@@ -576,6 +576,23 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Turn on Stress text in the preview checks to expand labels by 35% and look for clipping or wrapping.",
   },
+  "mermaid-rename-node": {
+    intro:
+      "Rename a flowchart node ID only after seeing every line that will change.",
+    points: [
+      "The preview lists each affected line before anything is renamed.",
+    ],
+    howTo: "Start the rename and review every affected line before confirming.",
+  },
+  "mermaid-number-edges": {
+    intro:
+      "Click the number beside a flowchart arrow to jump straight to that arrow’s line of code.",
+    points: [
+      "Edges are numbered in the rendered diagram, so finding the matching source line is one click.",
+    ],
+    howTo:
+      "Click the number beside a flowchart arrow to jump to its line of code.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
