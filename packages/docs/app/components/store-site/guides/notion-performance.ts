@@ -1,6 +1,5 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
   "AppFlowy opened a page of about 90,000 words in roughly a third of a second. AFFiNE took nearly six. Importing a page that long and opening it took AppFlowy 1.5 seconds and AFFiNE 7.4. AFFiNE was faster at jumping to the end of a page, in 0.6 seconds against 1.3. We chose very long pages so the differences are big enough to time. Notion wasn’t in this test, because we don’t have a Notion test account signed in on a Mac we can use for timing.";
 const method =
