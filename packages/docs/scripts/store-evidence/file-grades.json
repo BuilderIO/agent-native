@@ -13,6 +13,9 @@
   "photoshop": {
     "label": "Photoshop templates that kept our edit and looked right",
     "total": 19,
+    "counts": {
+      "GIMP": "6 of 12 published PSDs from psd-tools matched our canvas size and average color checks in GIMP 2.10.36 on Ubuntu 24.04. Two wouldn’t open, two were cropped and two differed in color. We didn’t take these files back to Photoshop."
+    },
     "passed": {
       "PhotoCraft": 16,
       "Compositor": 10
@@ -370,6 +373,9 @@
   "illustrator": {
     "label": "Drawings that opened, kept our edit and reopened correctly",
     "total": 20,
+    "counts": {
+      "Inkscape": "11 of 12 published Illustrator files opened in Inkscape 1.2.2 on Ubuntu 24.04. All 11 had a PDF copy inside and matched our size and average color checks. An older PostScript file wouldn’t open. We didn’t take these files back to Illustrator."
+    },
     "passed": {
       "SVG-Edit": 13,
       "VectorCraft": 11
@@ -475,6 +481,22 @@
     },
     "totals": {
       "DesignCraft": 16
+    }
+  },
+  "lightroom": {
+    "label": "RAW photos that opened and passed our export checks, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "darktable": 10,
+      "RawTherapee": 9,
+      "LightCraft": 8
+    },
+    "note": "Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04. We checked that each JPEG export opened, kept at least 97% of each dimension and matched the camera preview in orientation and pattern. We didn’t test Lightroom catalogs, XMP sidecars or edits.",
+    "notes": {
+      "darktable": "darktable 5.8.0 passed all 10 checks.",
+      "RawTherapee": "RawTherapee 5.13 exported all 10 photos. One Sony image fell just short of our threshold for matching the camera preview.",
+      "LightCraft": "LightCraft’s web edition 0.23.0 exported eight photos successfully. The browser closed during export of one Sony and one Fujifilm photo."
     }
   },
   "solidworks": {
