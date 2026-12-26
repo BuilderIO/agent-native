@@ -14,7 +14,18 @@
   "after-effects": {
     "label": "Projects that opened correctly",
     "total": 20,
-    "passed": {},
+    "passed": {
+      "HyperFrames": 0
+    },
+    "totals": {
+      "HyperFrames": 1
+    },
+    "instead": {
+      "HyperFrames": "HyperFrames 0.10.42 can’t open After Effects projects (.aep)"
+    },
+    "notes": {
+      "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file."
+    },
     "counts": {
       "EffectCraft": "0 of 20 projects opened correctly. We made the projects ourselves. There’s no grade, because we don’t have 10 by other people that we’re allowed to use."
     }

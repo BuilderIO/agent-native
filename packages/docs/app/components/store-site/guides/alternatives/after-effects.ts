@@ -238,7 +238,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           app: "HyperFrames",
           cells: [
             { status: "missing", text: "Can’t open .aep" },
-            "An animation exported with Bodymovin is a separate file, and we haven’t tested that route into HyperFrames. Render finished shots in After Effects first, or rebuild the animation.",
+            "HyperFrames 0.10.42, the command-line version and the Studio editor it opens, has no way to open an After Effects project. We scanned its 762 installed files on Ubuntu 24.04.5 and found no .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. An animation exported with Bodymovin is a separate file, and we haven’t tested that route into HyperFrames. Render finished shots in After Effects first, or rebuild the animation.",
           ],
         },
       ],
