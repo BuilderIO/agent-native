@@ -35,7 +35,11 @@ import {
 } from "../lib/guides-i18n.server";
 import { localeAlternates } from "../lib/site-content-seo";
 import { socialCard } from "../lib/social-card.server";
-import { guideScores, pageOrders } from "../lib/store-report.server";
+import {
+  guideScores,
+  pageOrders,
+  withoutSpeed,
+} from "../lib/store-report.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({
@@ -129,7 +133,14 @@ export async function loader({
     ...comparisonPage(locale, messages, guide, pageOrders()),
     stage2,
     fieldwork: localizedFieldwork,
-    scores: report?.rows,
+    // A paired test’s grades need its limit beside them. A translated page that
+    // can’t show it leaves them off the apps it compares.
+    scores:
+      locale !== "en-US" &&
+      !stage2 &&
+      report?.fieldwork?.trial?.pairedGradeNotice
+        ? report.rows.map(withoutSpeed)
+        : report?.rows,
     originalScores: report?.originalScores,
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,

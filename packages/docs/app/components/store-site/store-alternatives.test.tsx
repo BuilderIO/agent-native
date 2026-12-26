@@ -839,8 +839,8 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
   }
   for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
     const { html, markdown, headers, performance } = await renderGuide(locale);
-    // oracle-change: Translated pages list FilmCraft but not Kdenlive or Shotcut, so its grade now brings the column, with CapCut’s C.
-    expect(headers).toContain(performance);
+    // Translated pages can’t show what limits the paired test, so they leave its grades off.
+    expect(headers).not.toContain(performance);
     expect(markdown).not.toContain("## Grades");
     expect(markdown).not.toContain(performance + " ·");
     for (const text of [html, markdown])
