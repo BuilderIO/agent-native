@@ -357,7 +357,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   deckcraft: {
     alternative: "Microsoft PowerPoint",
     overview:
-      "DeckCraft is a free, open-source alternative to Microsoft PowerPoint for building and delivering slide decks. Pitch an idea, teach a lesson or walk a team through results with slides that stay consistent.",
+      "DeckCraft is a free, open-source slide editor for talks and lessons. It opens PowerPoint decks, but check the layout before presenting if you use custom fonts.",
     features: [
       "Build slide decks for pitches and lessons",
       "Combine text, images and data in slides",
