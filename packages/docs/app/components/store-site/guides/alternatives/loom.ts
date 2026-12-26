@@ -4,10 +4,10 @@ export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
   lead: "**Keep Loom if you record on your phone or want your videos stored for you.** If you’ve hit its 25-video limit or don’t want to pay to trim, Cap records and edits on your own computer, and Agent-Native Clips gives you share links with storage you connect.",
   overview:
-    "**Cap** has the fuller editor, but its free plan is for personal use only, so recording for work needs a paid license. **Agent-Native Clips** is free for work too, though it’s in beta and you set up the storage yourself. **Neither replaces Loom on a phone.**",
+    "Cap has the fuller editor, but its free plan is for personal use only, so recording for work needs a paid license. Agent-Native Clips is free for work too, though it’s in beta and you set up the storage yourself. **Neither replaces Loom on a phone.**",
   original: {
     intro:
-      "Loom records your screen and camera, stores the video and gives you a link to send.",
+      "Loom records your screen and camera, **stores the video and gives you a link to send**.",
     slides: [],
     review: {
       intro:
