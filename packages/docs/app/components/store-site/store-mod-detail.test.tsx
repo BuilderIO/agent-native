@@ -11,9 +11,9 @@ import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { pictureCredit } from "./guides/picture-credits";
 import { TerminalInstall } from "./store-command";
 import { withdrawnMods } from "./store-content";
+import { modBenefits } from "./store-mod-benefits";
 import { StoreModDetail } from "./store-mod-detail";
 import { isModIndexable, modDetail } from "./store-mod-details";
-import { modBenefits } from "./store-mod-benefits";
 import { modExample } from "./store-mod-examples";
 import { installCommand, needsTerminal } from "./store-mod-hosts";
 import {
@@ -436,8 +436,8 @@ it.each(publicMods.filter((mod) => !modDetail(mod)))(
       modName(mod.id),
     );
     // oracle-change: Short pages with benefits replace the one-line summary.
-    const benefits = modBenefits(mod.id, "en-US");
-    expect(container.textContent).toContain(benefits?.intro ?? modSummary(mod.id));
+    const intro = modBenefits(mod.id, "en-US")?.intro ?? modSummary(mod.id);
+    expect(container.textContent).toContain(intro);
     const image = modPoster(mod);
     const shown = [
       ...container.querySelectorAll('a[href^="/store-preview/"] img'),
