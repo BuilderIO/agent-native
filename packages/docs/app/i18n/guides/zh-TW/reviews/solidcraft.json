@@ -1,0 +1,568 @@
+{
+  "units": {
+    "rev:solidcraft:title": {
+      "h": "c542097d9808",
+      "t": "SolidCraft 評測：與 SOLIDWORKS 比較的免費 3D 設計應用程式"
+    },
+    "rev:solidcraft:desc": {
+      "h": "1ec5cc8b0ec7",
+      "t": "SolidCraft 是免費的開源 CAD 應用程式，可用來設計要列印的新零件。它不適合編輯現有的 SOLIDWORKS 草圖和組合件，也無法規劃加工。"
+    },
+    "rev:solidcraft:edition": {
+      "h": "3c9d631f1884",
+      "t": "評測日期：2026 年 12 月 · SolidCraft 0.69.1 文件與使用者回報"
+    },
+    "rev:solidcraft:v.intro": {
+      "h": "6a88f87ca3a2",
+      "t": "**SolidCraft 適合用來設計要列印的新零件。** 如果您需要編輯供應商提供的原始草圖或組合件配合，請繼續使用 SOLIDWORKS。"
+    },
+    "rev:solidcraft:v.good[0]": {
+      "h": "b0eac0a67c8e",
+      "t": "**SolidCraft 的檔案指南列出 STL 和 3MF 匯出功能。** 列印前請在切片軟體中檢查尺寸。"
+    },
+    "rev:solidcraft:v.good[1]": {
+      "h": "0bf87b3bf57a",
+      "t": "**提供工程圖給工廠。** SolidCraft 的文件說明可建立含多個視圖和尺寸標註的工程圖圖紙。"
+    },
+    "rev:solidcraft:v.good[2]": {
+      "h": "d4a2f39cd7db",
+      "t": "**使用者回報曾用 AI 製作零件。** SolidCraft 的文件指出，桌面版聊天功能可搭配 Claude Code 和 Codex 使用。"
+    },
+    "rev:solidcraft:v.bad[0]": {
+      "h": "874dfe7ccb00",
+      "t": "**您需要 STEP 副本。** SolidCraft 的檔案指南沒有列出開啟 SOLIDWORKS 原生零件或組合件的方法。"
+    },
+    "rev:solidcraft:v.bad[1]": {
+      "h": "9729b57a3886",
+      "t": "**確認您需要哪個版本。** SolidCraft 的文件指出，AI 聊天和直接將零件傳送到電腦上的切片軟體，都僅限桌面版使用。"
+    },
+    "rev:solidcraft:v.bad[2]": {
+      "h": "9bce0d6c6ce4",
+      "t": "**銑削需要另一套工具。** SOLIDWORKS 訂閱方案包含基本銑削功能，而 SolidCraft 將加工功能列在開發規劃中。"
+    },
+    "rev:solidcraft:choice": {
+      "h": "7a73f460387d",
+      "t": "可用來設計新零件的免費開源 SOLIDWORKS 替代方案"
+    },
+    "rev:solidcraft:reason": {
+      "h": "981258cba3fb",
+      "t": "SolidCraft 的文件介紹了設計列印零件的工具。您可以修改用 SolidCraft 建立的草圖；但從 SOLIDWORKS 匯入的 STEP 副本不會保留草圖和配合。"
+    },
+    "rev:solidcraft:headline": {
+      "h": "09dd4a29f2a6",
+      "t": "如果我使用 SOLIDWORKS，SolidCraft 用起來會熟悉嗎？"
+    },
+    "rev:solidcraft:body": {
+      "h": "cc52b53715b5",
+      "t": "**檢視零件時會覺得熟悉。** 您可以拖曳來旋轉模型，就像我們檢視這個板件一樣；但在組合件中連接零件時，需要學習另一種方式。"
+    },
+    "rev:solidcraft:result": {
+      "h": "b7606eca3e28",
+      "t": "SolidCraft 的快捷鍵指南列出與 SOLIDWORKS 相同的 Ctrl+1 到 Ctrl+8 檢視快捷鍵。如果您希望按 F 將模型調整至畫面大小，而不是倒圓角，請選擇 SolidWorks 鍵盤設定檔。"
+    },
+    "rev:solidcraft:snag": {
+      "h": "92b55dc14739",
+      "t": "SOLIDWORKS 使用配合，SolidCraft 則使用接合。STEP 副本不會保留原本的配合，因此您需要重新設定零件的移動方式。"
+    },
+    "rev:solidcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:solidcraft:tradeoff": {
+      "h": "77d31461a1c6",
+      "t": "**SolidCraft 的文件列出內建的渲染工作區。** SOLIDWORKS 則在 Professional 和 Premium 版本中提供逼真渲染功能。"
+    },
+    "rev:solidcraft:takeaway": {
+      "h": "efaf5797362c",
+      "t": "**如果您要設計列印用的新零件，可以試試 SolidCraft。** 先從外殼或支架開始，修改尺寸，並在送出前檢查工程圖。\n\n對於個人興趣專案，SOLIDWORKS 也提供每年 $48 的 Makers 版本。商用 SOLIDWORKS 無法開啟原生 Makers 檔案。\n\n**如果客戶需要修改您的草圖或組合件，請繼續使用 SOLIDWORKS。** STEP 副本會遺失設計歷程。\n\n如果您需要規劃銑床切削，SOLIDWORKS 訂閱方案包含基本銑削功能。FreeCAD 是這類工作的免費選項。"
+    },
+    "rev:solidcraft:feedback": {
+      "h": "9018c5c3f5f4",
+      "t": "我們比較了 SolidCraft 0.69.1 和 SOLIDWORKS Design Standard 的官方文件。我們也在 Mac 上重新開啟一個來自網頁版的 .sc 設計檔，並在 Linux 上用 SolidCraft 0.73.0 檢查零件檔案。"
+    },
+    "rev:solidcraft:perf": {
+      "h": "167b17a479e4",
+      "t": "在 Mac 上，SolidCraft 開啟我們的大型模型大約快了七秒。它大約一秒就開啟了包含 4,000 個相同鑽孔板件的 STEP 模型，而 FreeCAD 花了八秒。FreeCAD 則早了大約半秒將模型大小增加一倍。SolidCraft 匯出花了 0.7 秒，FreeCAD 則花了 1.4 秒。我們在 macOS 上使用 SolidCraft 0.71.0 和 FreeCAD 26.3.0。其他設計可能會有不同結果。"
+    },
+    "rev:solidcraft:method[0][0]": {
+      "h": "992d40bf72fb",
+      "t": "在整體評分中，SOLIDWORKS 的自有格式獲得滿分。我們沒有另外測試這項目。"
+    },
+    "rev:solidcraft:method[1][0]": {
+      "h": "43fcab7af548",
+      "t": "每款應用程式的使用者回饋來源都列在其評測中。SolidCraft 的錯誤追蹤系統不列入計算。"
+    },
+    "rev:solidcraft:cred[0].text": {
+      "h": "a25a28ec6ca2",
+      "t": "SOLIDWORKS 圖片：需要 Premium 方案。"
+    },
+    "rev:solidcraft:compat.heading": {
+      "h": "c8d8040bdf5c",
+      "t": "我可以把 SOLIDWORKS 零件帶過來使用嗎？"
+    },
+    "rev:solidcraft:compat.body": {
+      "h": "984f11d2b284",
+      "t": "**請檢查匯入的零件是否有開放曲面。** SolidCraft 表示，干涉檢查會略過這些曲面。"
+    },
+    "rev:solidcraft:compat.evidence": {
+      "h": "f004e6185d29",
+      "t": "查看 SolidCraft 可匯入和匯出的檔案"
+    },
+    "rev:solidcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "匯入內容"
+    },
+    "rev:solidcraft:compat.table.takeaway": {
+      "h": "f2ba8f595dfc",
+      "t": "保留 SOLIDWORKS 原始檔，並在 SolidCraft 中使用 STEP 副本。"
+    },
+    "rev:solidcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:solidcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "rev:solidcraft:compat.table.row[0].c[0]": {
+      "h": "d65401ccdf4c",
+      "t": "嘗試的 10 個檔案全都無法開啟"
+    },
+    "rev:solidcraft:compat.table.row[0].c[1]": {
+      "h": "92f6fc127096",
+      "t": "未安裝外掛程式時，Linux 上的 SolidCraft 0.73.0 可以開啟我們的 STEP 測試檔，但無法開啟試過的 10 個已驗證 .sldprt 零件檔。其指南沒有列出 .sldasm 組合件的支援，因此請趁還能使用 SOLIDWORKS 時先另存 STEP 副本。"
+    },
+    "rev:solidcraft:compat.table.row[1].c[0]": {
+      "h": "63a3c2da1cc3",
+      "t": "形狀可編輯，但設計歷程會遺失"
+    },
+    "rev:solidcraft:compat.table.row[1].c[1]": {
+      "h": "c7137564ad3b",
+      "t": "您可以在匯入的形狀上新增特徵，但原始草圖和配合不會一起匯入。組合件中的零件一開始會鎖在一起，請先解除鎖定，再依需求新增接合。"
+    },
+    "rev:solidcraft:compat.table.row[2].c[0]": {
+      "h": "db663a864076",
+      "t": "文件列出的匯出格式"
+    },
+    "rev:solidcraft:compat.table.row[2].c[1]": {
+      "h": "2134d1c3668a",
+      "t": "SolidCraft 的檔案指南列出 STL 和 3MF 匯出功能。列印前請在切片軟體中檢查尺寸。"
+    },
+    "rev:solidcraft:compat.table.row[3].c[0]": {
+      "h": "a18be42bfcd3",
+      "t": "重新開啟後仍是實體"
+    },
+    "rev:solidcraft:compat.table.row[3].c[1]": {
+      "h": "55e8b55d3d1b",
+      "t": "在 Agent-Native 中，⌘S 會在 SolidCraft 內儲存，因此請使用 Download design，將 .sc 檔案保存在 Mac 上。我們重新開啟檔案時，實體仍然存在。"
+    },
+    "rev:solidcraft:story:build-with-ai.heading": {
+      "h": "75546da9a7de",
+      "t": "您可以把多少建模工作交給 AI 助理？"
+    },
+    "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
+      "h": "88ce71a2ae47",
+      "t": "**您可以在桌面版中請 AI 助理建立初稿。** 有位使用者提供 Codex 一張鉛筆草圖照片和一段文字，取得了 3D 模型。"
+    },
+    "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
+      "h": "c384287f897e",
+      "t": "SolidCraft 的"
+    },
+    "rev:solidcraft:story:build-with-ai.b[1].t[1]": {
+      "h": "076591d440a5",
+      "t": "桌面指南"
+    },
+    "rev:solidcraft:story:build-with-ai.b[1].t[2]": {
+      "h": "f5fcd4770774",
+      "t": "列出 Claude Code、Codex 和本機模型，並指出您可以復原整個請求。我們尚未親自試用助理功能，因此製作零件前請先檢查尺寸。"
+    },
+    "rev:solidcraft:story:inspect-a-section.heading": {
+      "h": "ea11a31f849f",
+      "t": "列印前可以查看零件內部嗎？"
+    },
+    "rev:solidcraft:story:inspect-a-section.b[0].t[0]": {
+      "h": "6f1abf922503",
+      "t": "**可以，剖面視圖能讓您檢視零件的切面。** 這個軸承板上的斜線，標示出切面穿過實體材料的位置。"
+    },
+    "rev:solidcraft:story:inspect-a-section.b[1].img[0].alt": {
+      "h": "8606555ed4a1",
+      "t": "SolidCraft 中軸承板的剖面，切面上有斜線"
+    },
+    "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
+      "h": "0adc35ec57fc",
+      "t": "我們在 SolidCraft 網頁版（0.62.0）中儲存了這個視圖。如果螺栓需要裝得進去，也請檢查孔徑。"
+    },
+    "rev:solidcraft:story:3d-printing.heading": {
+      "h": "20a192fb804d",
+      "t": "可以在自己的電腦上處理列印工作嗎？"
+    },
+    "rev:solidcraft:story:3d-printing.b[0].t[0]": {
+      "h": "516bc3fd5c8f",
+      "t": "**可以，您可以在自己的切片軟體中開啟匯出的 STL 或 3MF 檔案。** 列印前請在那裡檢查尺寸。"
+    },
+    "rev:solidcraft:story:3d-printing.b[1].t[0]": {
+      "h": "c384287f897e",
+      "t": "SolidCraft 的"
+    },
+    "rev:solidcraft:story:3d-printing.b[1].t[1]": {
+      "h": "379de373d13e",
+      "t": "檔案指南"
+    },
+    "rev:solidcraft:story:3d-printing.b[1].t[2]": {
+      "h": "c954268c3533",
+      "t": "指出，若要直接將零件傳送到電腦上的切片軟體，需要使用桌面版。EasyPrint 會將零件上傳到線上切片軟體，並且需要登入 Printables。"
+    },
+    "rev:solidcraft:story:3d-printing.b[2].t[0]": {
+      "h": "a4248d1ca31b",
+      "t": "模型包含多個零件時，請確認要傳送到切片軟體的是哪些零件。此處只有一個實體被選入 3MF 檔案。"
+    },
+    "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
+      "h": "18cc7316a736",
+      "t": "SolidCraft 的 Save As Mesh 面板顯示已選取一個實體，格式為 3MF，品質為 Standard，旁邊是藍色外殼"
+    },
+    "rev:solidcraft:story:3d-printing.credit[0]": {
+      "h": "9ef7a0f93c6b",
+      "t": "SolidCraft（MIT 或 Apache-2.0）。我們修改了 SolidCraft 內建的 “Plastic Enclosure” 範例。"
+    },
+    "rev:solidcraft:qa[0][0]": {
+      "h": "e49378106791",
+      "t": "SolidCraft 網頁版會讓我的作品遺失嗎？"
+    },
+    "rev:solidcraft:qa[0][1]": {
+      "h": "9fd660ba63e8",
+      "t": "**清除網站資料可能會刪除儲存在 Firefox 和 Safari 中的設計。** SolidCraft 的檔案指南介紹了一項偏好設定，可將未儲存的作品保留在瀏覽器中；但請使用 Download design 另外保存一份。"
+    },
+    "rev:solidcraft:qa[0][2]": {
+      "h": "95d7b493677c",
+      "t": "SolidCraft 如何在瀏覽器中儲存"
+    },
+    "rev:solidcraft:qa[1][0]": {
+      "h": "d936ee8fa2e1",
+      "t": "SolidCraft 會上傳我的設計嗎？"
+    },
+    "rev:solidcraft:qa[1][1]": {
+      "h": "7b8ba42970ba",
+      "t": "**SolidCraft 表示設計預設會保留在您的電腦上**，但您傳送的內容會交給線上 AI 模型或 EasyPrint 切片軟體。您在首次通知中按下 OK 後，SolidCraft 就會收集匿名使用統計資料，您可以在 Privacy 設定中關閉這項功能。"
+    },
+    "rev:solidcraft:qa[1][2]": {
+      "h": "fe3d74b17135",
+      "t": "SolidCraft 會在什麼時候傳送哪些內容"
+    },
+    "rev:solidcraft:qa[2][0]": {
+      "h": "8f14406dd05b",
+      "t": "為什麼我匯入的組合件零件在 SolidCraft 中不能移動？"
+    },
+    "rev:solidcraft:qa[2][1]": {
+      "h": "bfe2d62c3abc",
+      "t": "**SolidCraft 會將匯入的組合件鎖在一起，而且不會保留 SOLIDWORKS 的配合關係。**請在 Placement 下選擇 Unlock Contents，再為需要移動的零件新增接頭。"
+    },
+    "rev:solidcraft:qa[2][2]": {
+      "h": "8d2edba64c18",
+      "t": "SolidCraft 如何處理匯入的組合件"
+    },
+    "rev:solidcraft:qa[3][0]": {
+      "h": "60f3794b095f",
+      "t": "為什麼 Windows 安裝 SolidCraft 時會跳出警告？"
+    },
+    "rev:solidcraft:qa[3][1]": {
+      "h": "8d8165dae30e",
+      "t": "**0.69.1 版的 Windows 安裝檔未經簽署**。如果您的公司封鎖未簽署的應用程式，可以使用網頁版，無須安裝。"
+    },
+    "rev:solidcraft:qa[3][2]": {
+      "h": "40142dc3b9d6",
+      "t": "SolidCraft 下載與安裝說明"
+    },
+    "rev:solidcraft:qa[4][0]": {
+      "h": "325e9667437f",
+      "t": "我可以為 SolidCraft 加入缺少的工具嗎？"
+    },
+    "rev:solidcraft:qa[4][1]": {
+      "h": "30440c837771",
+      "t": "**檢查列印床空間和比較毛胚已可作為模組使用。**您可以描述想新增的模組，也可以自行修改 SolidCraft 的開放原始碼。"
+    },
+    "rev:solidcraft:qa[4][2]": {
+      "h": "545a1701f224",
+      "t": "什麼是模組"
+    },
+    "rev:solidcraft:rep:fb[0].love": {
+      "h": "457d6aed2b22",
+      "t": "一位使用者分享，只要設定**單一尺寸**，就能帶動整個模型。另一位使用者發現，用 SOLIDWORKS 製作零件比用 FreeCAD 快。"
+    },
+    "rev:solidcraft:rep:fb[0].miss": {
+      "h": "f477c5f6eac3",
+      "t": "一位使用者回報**程式當機、工作遺失**，以及難以管理檔案版本。"
+    },
+    "rev:solidcraft:rep:fb[0].q[0].text": {
+      "h": "5e17725fd258",
+      "t": "接著只要修改一個值（草圖尺寸或全域常數），按下重建，所有內容就會相當可靠地重新生成。"
+    },
+    "rev:solidcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:solidcraft:rep:fb[0].q[1].text": {
+      "h": "2c0d2f03aa57",
+      "t": "我用 FreeCad 和 solidworks 做過一些業餘作品。用 Solidworks 製作複雜程度相近的零件，花的時間大概只有四分之一。"
+    },
+    "rev:solidcraft:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "rev:solidcraft:rep:fb[0].q[2].text": {
+      "h": "a94a23fbd538",
+      "t": "Solidworks 當機害我遺失工作成果，或是和同事一起處理檔案版本，真的很惱人。"
+    },
+    "rev:solidcraft:rep:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "rev:solidcraft:rep:fb[1].love": {
+      "h": "a8b4497b54bb",
+      "t": "一位使用者用鉛筆草圖和簡短描述取得了**3D 模型**。另一位則用 SolidCraft 製作零件，在家列印。"
+    },
+    "rev:solidcraft:rep:fb[1].miss": {
+      "h": "7dd400f60967",
+      "t": "一位使用者在 SolidCraft 遇到**錯誤和速度變慢**後，改用 FreeCAD。"
+    },
+    "rev:solidcraft:rep:fb[1].q[0].text": {
+      "h": "1f0fff9737e4",
+      "t": "我給它一張鉛筆草圖的照片和一段文字，幾分鐘後就有了 3D 模型。"
+    },
+    "rev:solidcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:solidcraft:rep:fb[1].q[1].text": {
+      "h": "65f706c1050f",
+      "t": "我最近也試用了 Solidcraft，這款軟體令人印象深刻，但速度很慢，而且我一直遇到錯誤，所以目前 FreeCAD 還是勝出。"
+    },
+    "rev:solidcraft:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:solidcraft:rep:fb[1].q[2].text": {
+      "h": "55f15056e6ba",
+      "t": "SolidCraft 對我的用途幫助很大，主要是製作家用問題的 3D 列印解決方案。"
+    },
+    "rev:solidcraft:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:solidcraft:rep:fb[1].q[3].text": {
+      "h": "bb5ae918fe91",
+      "t": "我每次推出新版本都會試用，它在取代 Solidworks、用於我的 CAD 工作流程方面進展飛快。"
+    },
+    "rev:solidcraft:rep:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:solidcraft:note:solidworks-files": {
+      "h": "593ab84e4e69",
+      "t": "SolidCraft 的檔案指南沒有列出原生 SLDPRT 或 SLDASM 讀取功能。請對方提供 STEP 檔。"
+    },
+    "rev:solidcraft:note:ai-assistant": {
+      "h": "d4ab61caf59c",
+      "t": "使用者分享了在 SolidCraft 中用 AI 製作零件的經驗，但我們尚未試用它的桌面聊天功能。SOLIDWORKS 展示了助理如何根據提示加入孔洞，以及將 STEP 和 IGES 零件轉成可編輯狀態，但我們無法確認它能否根據描述製作完整零件。"
+    },
+    "rev:solidcraft:note:machining": {
+      "h": "f7931d842743",
+      "t": "SOLIDWORKS 訂閱方案包含基本銑削功能，進階加工功能則另外販售。SolidCraft 將加工功能列為開發中。"
+    },
+    "rev:solidcraft:note:product-renders": {
+      "h": "e2a9c11a146b",
+      "t": "SOLIDWORKS Visualize 隨 Professional 和 Premium 方案提供，Standard 方案則沒有。SolidCraft 文件介紹了內建的 Render 工作區。"
+    },
+    "rev:solidcraft:note:interference": {
+      "h": "9d6428018cc1",
+      "t": "SolidCraft 的 STEP 指南指出，干涉檢查會略過開放曲面。請先檢查匯入零件是否有間隙。"
+    },
+    "rev:solidcraft:note:glb-export": {
+      "h": "435326df8a4b",
+      "t": "SolidCraft 會匯出顏色、金屬度和粗糙度。半透明零件和影像材質可能會導致匯出失敗。"
+    },
+    "rev:solidcraft:note:flat-pattern": {
+      "h": "e3c7d32deeb5",
+      "t": "兩者都能將板金折彎，並將展開形狀存成 DXF。"
+    },
+    "rev:solidcraft:note:constrained-sketches": {
+      "h": "8fdd6be89737",
+      "t": "修改尺寸後，零件會重新生成。"
+    },
+    "rev:solidcraft:note:assembly-motion": {
+      "h": "db2d55abfb66",
+      "t": "SOLIDWORKS 將零件間的連接稱為配合關係。SolidCraft 則稱為接頭。"
+    },
+    "rev:solidcraft:note:dimensioned-drawings": {
+      "h": "12cab7cdb429",
+      "t": "兩者都能建立包含多個視圖和尺寸的工程圖頁面。"
+    },
+    "rev:solidcraft:note:step-files": {
+      "h": "e969f9b6aa02",
+      "t": "SolidCraft 的檔案指南列有 STEP 匯入和匯出功能。您可以在匯入的形狀上新增特徵，但不會取得原始草圖和配合關係。"
+    },
+    "rev:solidcraft:note:configurations": {
+      "h": "74206ed3dcb4",
+      "t": "一個零件可以有多組尺寸。"
+    },
+    "rev:solidcraft:note:thickening": {
+      "h": "96418182c9c1",
+      "t": "為曲面指定厚度，讓它可以製作出來。"
+    },
+    "rev:solidcraft:note:threads": {
+      "h": "db751d24933b",
+      "t": "兩者都能建立實際的螺紋。"
+    },
+    "rev:solidcraft:note:exploded-views": {
+      "h": "5a6bf87c60b1",
+      "t": "將組合件拆開，展示各零件如何組合。"
+    },
+    "rev:solidcraft:note:iges-files": {
+      "h": "8599d1d7ee0e",
+      "t": "有些供應商仍會要求使用的舊版交換格式。"
+    },
+    "rev:solidcraft:note:mesh-import": {
+      "h": "cb57e0954023",
+      "t": "兩者都能匯入網格模型作為起點。"
+    },
+    "rev:solidcraft:note:3mf-printing": {
+      "h": "f1ad16632eeb",
+      "t": "列印前，請先在切片軟體中檢查排列方式。"
+    },
+    "orig:solidworks:plans": {
+      "h": "e318d0d9ae2e",
+      "t": "SOLIDWORKS Design Standard 方案的美國單一使用者年費為 $2,820，未含當地稅金。Professional 方案每年 $3,456，增加擬真算圖功能。Premium 方案每年 $4,716，增加纜線路徑規劃功能。個人專案可使用 SOLIDWORKS for Makers，年費為 $48。商用 SOLIDWORKS 無法開啟 Makers 原生檔案。資料查詢日期：2026 年 12 月。"
+    },
+    "orig:solidworks:guideLink": {
+      "h": "41705c39216b",
+      "t": "查看免費的 SOLIDWORKS 替代方案"
+    },
+    "orig:solidworks:slides[0].alt": {
+      "h": "ac0833fe0ed3",
+      "t": "SOLIDWORKS 中的機器控制面板，已選取藍色的小型緊固件"
+    },
+    "orig:solidworks:slides[1].alt": {
+      "h": "2c4408c6be0e",
+      "t": "SOLIDWORKS 中的半透明電子設備外殼，內部已佈設纜線"
+    },
+    "orig:solidworks:slides[1].caption": {
+      "h": "fbb2498de6a7",
+      "t": "需要 Premium 方案。"
+    },
+    "orig:solidworks:perf.summary": {
+      "h": "167b17a479e4",
+      "t": "在 Mac 上，SolidCraft 開啟我們的大型模型快了約七秒。開啟含有 4,000 個相同鑽孔板的 STEP 模型時，SolidCraft 約花一秒，FreeCAD 則花了八秒。FreeCAD 將模型放大一倍的速度快了約半秒。SolidCraft 匯出花了 0.7 秒，FreeCAD 則花了 1.4 秒。我們在 macOS 上使用 SolidCraft 0.71.0 和 FreeCAD 26.3.0。其他設計的結果可能不同。"
+    },
+    "orig:solidworks:perf.scope": {
+      "h": "a691251ea6ff",
+      "t": "三項工作各測三輪後的中位時間，使用含 4,000 個零件的單一模型 · 2026 年 12 月 25 日"
+    },
+    "orig:solidworks:perf.method": {
+      "h": "d1c6870e79b6",
+      "t": "2026 年 12 月 25 日，我們在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上，使用同一個檔案測量 FreeCAD 26.3.0 和 SolidCraft 0.71.0 Mac 應用程式。每個應用程式都執行每項工作三次，採用中間值。畫面停止變化或檔案完成時，計時就會停止。每個應用程式每項工作都有 0.1 秒的基本分數，不會扣分。另一位評測者在不知道時間的情況下檢查練習畫面。每次匯出後，我們都重新開啟檔案並檢查全部 4,000 個零件。模型是我們用自製腳本建立的 32.6 MB STEP 檔案，包含 4,000 個鑽孔板。開啟模型的計時從匯入視窗中最後一次點擊開始，到整個模型完全顯示為止。放大一倍的計時會加總每次點擊或按鍵後的等待時間：直到放大預覽顯示，以及按下 OK 之後的等待。在 FreeCAD 中，也包括確認原點後等待縮放欄位出現的時間。匯出的計時從按下 Save 開始，到檔案完全寫入為止。我們沒有測量 SOLIDWORKS。"
+    },
+    "orig:solidworks:perf.limits": {
+      "h": "b22af1377972",
+      "t": "FreeCAD 在四次計時測試中當機一次，發生在放大一倍的第二個步驟。我們不知道當機原因，自製測試腳本可能有影響。我們未計入那次測試，重新跑了一輪，只採計重跑結果。更早之前有一次未計時的測試中，我們按下 OK 縮放模型時，FreeCAD 也當機了。另外，在其他未計時的測試中，我們正常結束 FreeCAD 後，macOS 顯示「FreeCAD quit unexpectedly」。如果沒有計入其中任何一輪，FreeCAD 的分數會是 42.2 到 42.6，SolidCraft 則是 96.6 到 97.5。評等字母不變。SolidCraft 在匯出視窗開啟時，就已完成部分匯出工作，這發生在我們開始計時之前。如果將這段工作也加入兩款應用程式的時間，評等和各項工作中最快的應用程式都不變（FreeCAD 45.6，SolidCraft 97.5）。如果只把這段時間加到其中一款應用程式，FreeCAD 的分數會是 40.8 到 47.4，仍是 D。在 FreeCAD 練習的兩個步驟中，評測者比我們的計時器早看到完成畫面，開啟時早了 0.46 秒，放大時早了 0.16 秒。扣除這些時間後，FreeCAD 得分為 43.3，SolidCraft 為 96.4。評等字母不變。SolidCraft 在開啟視窗中等待時，仍會使用約一個處理器核心的 14% 效能。我們在所有計入的測試開始前，已為兩款應用程式調高這類背景工作的限制。放大後的模型位置不同：FreeCAD 以原點為中心縮放，SolidCraft 則以模型中心為基準。兩者尺寸相同。計分前，我們停止或擱置了另外十二次測試，原因都不是應用程式出錯。"
+    },
+    "orig:solidworks:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式和每次測試紀錄"
+    },
+    "orig:solidworks:st:resize-a-part.heading": {
+      "h": "fdd8c7bf05ff",
+      "t": "能不能只修改一個尺寸，就調整零件大小而不必重畫孔洞？"
+    },
+    "orig:solidworks:st:resize-a-part.body": {
+      "h": "56e8f549eab2",
+      "t": "在 Linux 上使用 FreeCAD 可以，只要將厚度連結到試算表儲存格即可。**尺寸設為 14、16 和 22 mm 時，我們的支架凹槽和兩個螺紋孔都維持在原位**，但每種尺寸仍要修改儲存格參照。SolidCraft 的建模指南說明了如何根據草圖尺寸更新相依特徵；我們尚未在這個零件上測試。"
+    },
+    "orig:solidworks:st:resize-a-part.img[0].alt": {
+      "h": "6467d3256200",
+      "t": "FreeCAD 草圖以紅色標示板材的寬度和深度"
+    },
+    "orig:solidworks:st:resize-a-part.img[1].alt": {
+      "h": "d127ddca0c68",
+      "t": "FreeCAD 電子表格旁的載體，已選取 22 mm 儲存格"
+    },
+    "orig:solidworks:st:resize-a-part.img[2].alt": {
+      "h": "c49a0feb9c31",
+      "t": "FreeCAD 中，孔內螺旋螺紋的近距離畫面"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
+      "h": "63fed8b55d21",
+      "t": "將工程圖送到加工廠前，應該先檢查什麼？"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.body": {
+      "h": "87841f775c1f",
+      "t": "我們的 FreeCAD 工程圖在 PDF 中保留了全部四個視圖和六個尺寸。送出前，**請檢查標題欄中的範例材料和公差值**。我們的圖面還需要補上孔的標註和凹槽深度。另一個支架上，我們檢查了兩個零件是否重疊。藍色新月形區域顯示它們在該位置會碰撞。我們沒有測試完整的運動範圍。"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
+      "h": "26d391c79fd1",
+      "t": "FreeCAD 中的 A3 圖紙，顯示載體的四個視圖和六個尺寸"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[1].alt": {
+      "h": "85074ccb3de7",
+      "t": "FreeCAD 中，中央孔旁的藍色新月形區域標示出重疊的材料"
+    },
+    "orig:solidworks:st:milling-simulation.heading": {
+      "h": "4121ea486599",
+      "t": "切割金屬前，可以先檢查 CNC 刀具會留下什麼嗎？"
+    },
+    "orig:solidworks:st:milling-simulation.body": {
+      "h": "4be7ffc76f85",
+      "t": "**虛擬刀具在角落留下了兩條細屑。**FreeCAD 讓我們在切割金屬前就發現了它們。GRBL 程式涵蓋凹槽和外緣，螺紋孔則留待另一道工序加工。FreeCAD 提示找不到機器。我們沒有確認切割設定，也沒有在銑床上執行程式。SolidCraft 將加工功能列在開發路線圖上。"
+    },
+    "orig:solidworks:st:milling-simulation.img[0].alt": {
+      "h": "b0f73bb1ab83",
+      "t": "FreeCAD 的模擬畫面，刀具抬高在凹槽上方，角落留有細長條"
+    },
+    "hl:solidcraft[0].text": {
+      "h": "1f0fff9737e4",
+      "t": "我給它一張鉛筆草圖的照片和一段文字，幾分鐘後就得到一個 3D 模型。"
+    },
+    "hl:solidcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:solidcraft[1].text": {
+      "h": "e8d6becc9757",
+      "t": "我從 1997 年起就使用 Solidworks，可以肯定地說，Solidcraft 每兩週推出一次更新，新增的功能比 Solidworks 每年推出的版本還多。"
+    },
+    "hl:solidcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:solidcraft[2].text": {
+      "h": "65f706c1050f",
+      "t": "我最近也試用了 Solidcraft，這款軟體令人印象深刻，但速度很慢，而且我一直遇到錯誤，所以目前 FreeCAD 還是勝出。"
+    },
+    "hl:solidcraft[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
+      "h": "c94f4e22f19e",
+      "t": "我們無法開啟 SOLIDWORKS 的服務包更新時程表，也找不到其他完整的更新日期清單。"
+    },
+    "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
+      "h": "6dbfc791ce67",
+      "t": "SOLIDWORKS 只能在 Windows 上執行，因此我們無法在與 SolidCraft 相同的 Mac 上測試執行時間。"
+    },
+    "gr:reviews/solidcraft:SOLIDWORKS:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/solidcraft:SolidCraft:Compatibility.s": {
+      "h": "942597cc0972",
+      "t": "我們沒有付費的 SOLIDWORKS 方案，也沒有配備其認證清單所列顯示卡的 Windows 電腦。"
+    },
+    "gr:reviews/solidcraft:SolidCraft:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    }
+  }
+}

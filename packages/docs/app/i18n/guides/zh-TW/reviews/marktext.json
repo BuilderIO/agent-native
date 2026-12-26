@@ -1,0 +1,452 @@
+{
+  "units": {
+    "rev:marktext:title": {
+      "h": "bcfacfe94ed0",
+      "t": "MarkText 評測：2027 年免費版能取代 Typora 嗎？"
+    },
+    "rev:marktext:desc": {
+      "h": "38c4923fd96e",
+      "t": "MarkText 是免費的開源 Markdown 編輯器，和 Typora 一樣，會在你寫作時直接套用格式。看看它的表格、資料夾和匯出功能與 Typora 有何不同，編輯時檔案可能有哪些變化，以及在 Mac 上開啟前需要注意什麼。"
+    },
+    "rev:marktext:edition": {
+      "h": "614d0e1bc010",
+      "t": "測試於 2026 年 12 月 · Linux 上的 MarkText 0.24.0。我們沒有在 Mac 上開啟它"
+    },
+    "rev:marktext:intro": {
+      "h": "b1e899d924fb",
+      "t": "MarkText 是一款適用於 Mac、Windows 和 Linux 的免費 Markdown 編輯器，用起來和 Typora 很像。沉寂四年後，它又開始更新了。"
+    },
+    "rev:marktext:v.intro": {
+      "h": "f06a7751d842",
+      "t": "**如果你寫的是簡單筆記，MarkText 和 Typora 很接近。** 開啟含有表格的文件前，請先試用副本。\n\n我們在 Linux 上測試的兩個檔案中，變更標題後儲存，未碰過的表格文字也消失了。"
+    },
+    "rev:marktext:v.good[0]": {
+      "h": "aa8cb93075af",
+      "t": "**簡單筆記在寫作時就會呈現完成的樣子。** 標題、粗體文字、連結和清單會隨著輸入變成格式完整的文字。把游標移回某個字詞，Markdown 符號就會再次出現。"
+    },
+    "rev:marktext:v.good[1]": {
+      "h": "48ab8617f3ad",
+      "t": "**程式碼、公式和圖表會直接顯示在頁面上。** 你可以在文件中直接看到上色的程式碼、方程式和流程圖。"
+    },
+    "rev:marktext:v.good[2]": {
+      "h": "fbf662b7a722",
+      "t": "**免費使用，而且又開始更新了。** 超過四年沒有推出新版本後，從 2026 年 5 月起又陸續發布新版本。Typora 一次付費 $14.99，未含稅。"
+    },
+    "rev:marktext:v.bad[0]": {
+      "h": "574f9d1822e1",
+      "t": "**編輯表格前先儲存副本。** 在 Linux 上，變更標題後儲存，某個檔案有 212 列的文字被截掉，另一個檔案則有兩列。先在原始碼檢視模式（Ctrl+E）編輯，兩個檔案的文字都能保留下來。"
+    },
+    "rev:marktext:v.bad[1]": {
+      "h": "61c0f3984f95",
+      "t": "**Mac 一開始可能會擋下它。** MarkText 的版本說明指出，Mac 下載版未經簽署。Mac 的命令列檢查也拒絕了我們的副本。"
+    },
+    "rev:marktext:v.bad[2]": {
+      "h": "c4c0264ef740",
+      "t": "**檢查貼上和匯出的內容。** 我們貼進表格的兩列 Tab 分隔文字都跑到同一個儲存格。用 Linux 儲存的網頁中，有一張圖片的連結指向我們自己的電腦。"
+    },
+    "rev:marktext:choice": {
+      "h": "609e85a59fc8",
+      "t": "以 Typora 的理念打造的免費開源編輯器"
+    },
+    "rev:marktext:reason": {
+      "h": "faee7e891383",
+      "t": "你在乾淨的頁面上寫作，Markdown 符號會隨著輸入消失。**它免費、開源，而且又開始更新了。**"
+    },
+    "rev:marktext:win.alt": {
+      "h": "163160b985a6",
+      "t": "MarkText 開啟資料夾搜尋畫面。在開啟的頁面旁，列出四個檔案中符合 light 一詞的結果"
+    },
+    "rev:marktext:slides[0].alt": {
+      "h": "3fc4f2029929",
+      "t": "MarkText 顯示一章中關於光能傳播多遠的兩個方程式"
+    },
+    "rev:marktext:headline": {
+      "h": "87174e507103",
+      "t": "MarkText 真的和 Typora 一樣嗎？"
+    },
+    "rev:marktext:body": {
+      "h": "2da0666a850c",
+      "t": "它們採用相同的理念。**你在同一個頁面上輸入，Markdown 會直接在原處變成格式完整的文字。**\n\n兩款應用程式都能淡化其他內容，只凸顯你正在寫的部分。一位付費使用 Typora 的使用者在 2022 年稱 MarkText「大概做到 85% 了」。"
+    },
+    "rev:marktext:result": {
+      "h": "42553c699cee",
+      "t": "MarkText 會把開啟的檔案放在上方分頁，資料夾則列在側邊。你可以在同一個視窗中保留多個資料夾。"
+    },
+    "rev:marktext:snag": {
+      "h": "d46b2ca056f3",
+      "t": "如果你透過 Git 分享這些檔案，傳送前請先檢查變更內容。MarkText 可能會改寫你編輯段落以外的空格。"
+    },
+    "rev:marktext:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:marktext:tradeoff": {
+      "h": "8899c84b341b",
+      "t": "MarkText 免費使用，提供 Typora 的寫作方式，也能在同一個視窗中開啟多個資料夾。Mac 的命令列檢查接受了 Typora，卻拒絕了 MarkText。MarkText 有時也會更動編輯範圍以外的文字或空格。"
+    },
+    "rev:marktext:takeaway": {
+      "h": "c56d42056aea",
+      "t": "**如果你想免費使用 Typora 的寫作方式，可以用 MarkText 寫簡單筆記。** 如果你已經在 Mac 上使用 Typora，我們建議繼續使用。Mac 內建檢查接受了 Typora，卻拒絕了 MarkText 下載版。我們是在 Linux 上測試 MarkText。\n\n**使用任一款應用程式時，都請保留表格副本。** 在 Mac 上，我們編輯並儲存 Typora 的表格時，標題比表格窄的列中，多出的儲存格也會消失。編輯表格下方的段落則不會影響這些儲存格。"
+    },
+    "rev:marktext:method[0][0]": {
+      "h": "dd0593447d19",
+      "t": "我們在 2026 年 12 月於 Linux（Debian 13）上使用 MarkText 0.24.0。Mac 的命令列檢查拒絕了下載版，因此我們沒有在 Mac 上開啟 MarkText。它在 Mac 上的外觀或操作方式可能略有不同。"
+    },
+    "rev:marktext:method[1][0]": {
+      "h": "5cefc69e86e4",
+      "t": "我們在 Linux 上撰寫並修改範例筆記，測試上色程式碼、方程式和流程圖，建立表格、貼上圖片、搜尋資料夾並儲存網頁。我們也開啟了 20 個開源專案的公開檔案，在每個標題中加入兩個字、儲存檔案，並用命令列工具逐行比對。"
+    },
+    "rev:marktext:method[2][0]": {
+      "h": "5adaae981edf",
+      "t": "我們編輯了 20 個檔案，但只計算 18 個。其中兩個是另一個檔案的中文和阿拉伯文翻譯，那個檔案是 Vue 入門介紹。18 個檔案中有一個只是簡短的註腳範例。"
+    },
+    "rev:marktext:method[3][0]": {
+      "h": "b69f71d5236d",
+      "t": "檔案必須在 MarkText 中顯示正常，而且儲存後的副本能在 Typora 中開啟、保留我們的編輯內容且沒有新增問題，才算通過。我們也在 Typora 中開啟每個原始檔，修改第一個標題、儲存後再重新開啟。我們計入看得見的錯誤，例如文字遺失或錯誤、表格、連結和程式碼，即使 Typora 也有相同問題。我們不計入字型、顏色或間距差異、檔案未附帶或無法線上載入的圖片、{width=200px} 這類圖片設定，以及 ::: 方框這類特定網站標記，因為 GitHub 也會將它們顯示為純文字。"
+    },
+    "rev:marktext:method[4][0]": {
+      "h": "bbda6560c6aa",
+      "t": "我們請 AI 模型評估螢幕截圖。第一輪後，我們確定了如何處理那些圖片、設定和標記，接著請其他 AI 模型在 MarkText 和 Typora 中重新評估受影響的檔案，且不讓它們看到先前的結果。對於 MarkText 儲存後再用 Typora 開啟的副本，我們只計算變更過的部分。"
+    },
+    "rev:marktext:method[5][0]": {
+      "h": "916c8784e192",
+      "t": "我們沒有 PDF 或 Word 文件的實測結果，也沒有拖曳表格列。關於 PDF 的說明來自 MarkText 指南。拼字檢查沒有標出我們拼錯的兩個字，我們也無法確認原因，因此依賴它之前，請先在自己的電腦上試用。"
+    },
+    "rev:marktext:method[6][0]": {
+      "h": "bd7ed6060681",
+      "t": "我們親眼看見表格文字遺失，發生了兩次。關於早期版本會遺失未儲存編輯的說法，來自使用者和開發者。其他內容則來自 MarkText 指南、程式碼、公開錯誤回報，以及 Hacker News 上的使用者留言。2026 年 12 月，我們在 Mac 上用 Typora 1.14.18 重新開啟儲存的副本。在 Typora 免費試用版中，我們試了四個含有多出表格儲存格的小檔案。在表格中輸入並儲存後，那些儲存格就消失了。編輯下方段落則不會影響它們。"
+    },
+    "rev:marktext:compat.heading": {
+      "h": "7d7a1bc30658",
+      "t": "MarkText 能開啟我的 Typora 檔案嗎？"
+    },
+    "rev:marktext:compat.body": {
+      "h": "bd2da587792d",
+      "t": "**把圖片放在檔案旁邊，讓連結保持有效**，並在設定中選擇貼上圖片的儲存位置。有些額外功能，例如註腳和醒目標示，必須在 Markdown 偏好設定中啟用才會使用。"
+    },
+    "rev:marktext:compat.evidence": {
+      "h": "a0cb60d2a4f9",
+      "t": "MarkText 的 Markdown 指南"
+    },
+    "rev:marktext:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你帶來的內容"
+    },
+    "rev:marktext:compat.table.takeaway": {
+      "h": "808476104d12",
+      "t": "先用副本試用，並在確認儲存正常前，讓寬表格維持在原始碼檢視模式。"
+    },
+    "rev:marktext:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:marktext:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期狀況"
+    },
+    "rev:marktext:compat.table.row[0].c[0]": {
+      "h": "19a9fae66564",
+      "t": "Linux 上 18 個檔案中有 8 個通過"
+    },
+    "rev:marktext:compat.table.row[0].c[1]": {
+      "h": "673e2623a14c",
+      "t": "兩款應用程式都會把一般 Markdown 檔案儲存在你自己的資料夾中，因此不需要轉換。MarkText 可能會更動超出你編輯範圍的內容。在 Linux 上，18 個公開檔案中有 8 個通過。Typora 本身則正確處理了其中 7 個。"
+    },
+    "rev:marktext:compat.table.row[1].c[0]": {
+      "h": "b57afe773953",
+      "t": "儲存時多出的儲存格消失"
+    },
+    "rev:marktext:compat.table.row[1].c[1]": {
+      "h": "4dd2875bcc8c",
+      "t": "在 Linux 上使用 0.24.0 版時，變更標題後儲存，標題比表格窄的列中多出的儲存格就永久消失了；按復原也找不回來。"
+    },
+    "rev:marktext:compat.table.row[2].c[0]": {
+      "h": "d4affdb95e51",
+      "t": "無法沿用"
+    },
+    "rev:marktext:compat.table.row[2].c[1]": {
+      "h": "9879f50960fd",
+      "t": "你的 Typora 主題不會沿用。請改選 MarkText 主題。"
+    },
+    "rev:marktext:story:tables-in-marktext.heading": {
+      "h": "6899ec95c730",
+      "t": "MarkText 能在不顯示符號的情況下編輯表格嗎？"
+    },
+    "rev:marktext:story:tables-in-marktext.body": {
+      "h": "8595e2ddfafc",
+      "t": "**自己建立的表格沒問題，貼上的表格則不一定。** 你可以選擇表格大小，直接在儲存格中輸入，畫面上不會顯示 Markdown 符號，也能拖曳列和欄重新排列。\n\n以 Tab 分隔的貼上文字可能會全部跑進同一個儲存格，因此請先檢查貼上的表格再使用。Typora 也能讓你選擇表格大小並在儲存格中輸入，所以表格本身不是換用的理由。"
+    },
+    "rev:marktext:story:tables-in-marktext.img[0].alt": {
+      "h": "541b4f938d6c",
+      "t": "Typora 顯示一個印刷品表格，沒有顯示任何符號"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[0]": {
+      "h": "51cb56d0f985",
+      "t": "MarkText 的編輯指南"
+    },
+    "rev:marktext:story:folders-in-marktext.heading": {
+      "h": "b5667fbc0b14",
+      "t": "我可以在 MarkText 中管理整個筆記資料夾嗎？"
+    },
+    "rev:marktext:story:folders-in-marktext.body": {
+      "h": "700edd34dc99",
+      "t": "**開啟資料夾後，檔案就會列在頁面旁邊，方便一次搜尋全部內容。** 點選搜尋結果即可開啟檔案。\n\n檔案會以分頁方式開啟，最新版還能讓你在同一個視窗中加入多個資料夾。\n\n和 Typora 一樣，它不支援用 [[note name]] 格式建立筆記連結。多年來，使用者一直向兩款應用程式提出這項需求。如果你需要互相連結的筆記，可以看看 Zettlr。"
+    },
+    "rev:marktext:story:folders-in-marktext.credit[0]": {
+      "h": "a3e52a22bfcb",
+      "t": "資料夾的使用方式"
+    },
+    "rev:marktext:story:folders-in-marktext.credit[1]": {
+      "h": "d1dd0bc9cd46",
+      "t": "筆記連結功能的需求"
+    },
+    "rev:marktext:story:export-in-marktext.heading": {
+      "h": "db356a45c84c",
+      "t": "MarkText 能儲存 PDF 或 Word 文件嗎？"
+    },
+    "rev:marktext:story:export-in-marktext.body": {
+      "h": "45a7c38cecfe",
+      "t": "**MarkText 指南列出 PDF 匯出功能。Word 檔案則需要額外的程式。**\n\n指南說明了 PDF 或網頁的三種樣式，以及紙張大小、邊界、頁首和頁尾的設定。MarkText 和 Typora 都會使用免費的 Pandoc 輔助程式來處理 Word 檔案。\n\n我們沒有測試 MarkText 的 PDF 或 Word 匯出功能。\n\n**如果需要頁碼，請選擇 Typora。** 它的匯出指南說明了如何加入頁碼。\n\nMarkText 的頁碼功能需求仍未完成。我們有在 Linux 上匯出網頁，但其中一張圖片仍指向我們自己的電腦。\n\n發布前請檢查這些連結。"
+    },
+    "rev:marktext:story:export-in-marktext.credit[0]": {
+      "h": "5acbbc1e691b",
+      "t": "MarkText 的匯出指南"
+    },
+    "rev:marktext:story:export-in-marktext.credit[1]": {
+      "h": "0d2145a6c342",
+      "t": "Pandoc 設定"
+    },
+    "rev:marktext:story:export-in-marktext.credit[2]": {
+      "h": "f1a1f33c0f24",
+      "t": "頁碼功能的需求"
+    },
+    "rev:marktext:story:files-in-marktext.heading": {
+      "h": "135712e382e9",
+      "t": "在 MarkText 中，我的檔案安全嗎？"
+    },
+    "rev:marktext:story:files-in-marktext.body": {
+      "h": "be4255b16c17",
+      "t": "**從 0.23 版更新前，請先儲存所有內容。** 0.23 及更早版本可能會在未提示儲存的情況下關閉，因此舊版中未儲存的文字不會在新版中自動恢復。\n\n使用者回報過因此遺失整段編輯內容，有人甚至遇過兩次，雖然那些文字通常會在下次開啟 MarkText 時恢復。開發者表示，0.24 版現在會在關閉前詢問。\n\n在 Linux 上，我們強制關閉程式後，0.24.0 版確實恢復了未儲存的標題。自動儲存仍須手動啟用，舊版的文字也可能仍留在它存放於你電腦中的檔案裡。\n\n修改一行可能會改變其他地方的空行和間距。如果你透過 Git 分享檔案，每個變更都會留下紀錄，這會造成困擾，因此請保留副本。\n\n**表格的風險更高。** 在 Linux 上，兩個技術文件的表格列尾端都遺失了內容，兩者的儲存格內都有 | 符號：一個檔案有 212 列的尾端消失，約 8,000 個字；另一個檔案則有兩列。\n\n開啟檔案時，文字就已經不見了；只修改標題再儲存，就會讓文字永久消失。重複儲存後結果相同。先在原始碼檢視模式（Ctrl+E）編輯，文字就能保留下來。"
+    },
+    "rev:marktext:story:files-in-marktext.img[0].alt": {
+      "h": "65f53d617b08",
+      "t": "重新啟動後的 MarkText，顯示變更過的標題和代表未儲存內容的圓點"
+    },
+    "rev:marktext:story:files-in-marktext.credit[0]": {
+      "h": "2d94c9c169ff",
+      "t": "關於間距的回報"
+    },
+    "rev:marktext:story:files-in-marktext.credit[1]": {
+      "h": "4c2924a34a8e",
+      "t": "關閉前沒有詢問"
+    },
+    "rev:marktext:story:files-in-marktext.credit[2]": {
+      "h": "d7ce0388f250",
+      "t": "0.24 更新帶來了什麼"
+    },
+    "rev:marktext:qa[0][0]": {
+      "h": "b2017ee95c89",
+      "t": "MarkText 免費嗎？"
+    },
+    "rev:marktext:qa[0][1]": {
+      "h": "8e95d23c96f1",
+      "t": "是的。它是免費的開源軟體，沒有付費版本。Typora 免費試用 15 天後，需一次付費 $14.99，未含稅。"
+    },
+    "rev:marktext:qa[0][2]": {
+      "h": "49dbec32aa61",
+      "t": "GitHub 上的 MarkText"
+    },
+    "rev:marktext:qa[1][0]": {
+      "h": "9d3d09cda277",
+      "t": "MarkText 還有在更新嗎？"
+    },
+    "rev:marktext:qa[1][1]": {
+      "h": "56eeb052bd83",
+      "t": "有，又開始更新了。2022 年 3 月到 2026 年 5 月之間沒有正式發布版本。0.24 版於 2026 年 12 月 1 日推出。"
+    },
+    "rev:marktext:qa[1][2]": {
+      "h": "e2dacc045f5a",
+      "t": "MarkText 的發布版本"
+    },
+    "rev:marktext:qa[2][0]": {
+      "h": "cd48e884a7a9",
+      "t": "可以在 Mac 上開啟 MarkText 嗎？"
+    },
+    "rev:marktext:qa[2][1]": {
+      "h": "e8ccac4471de",
+      "t": "MarkText 有 Mac 版本，但發布說明指出下載檔未簽署。Mac 內建的命令列檢查拒絕了我們的副本。我們在 Linux 上測試 MarkText。"
+    },
+    "rev:marktext:qa[2][2]": {
+      "h": "5e5e2f6e0e2d",
+      "t": "MarkText 0.24.0 版發布說明"
+    },
+    "rev:marktext:qa[3][0]": {
+      "h": "37dcde8b5526",
+      "t": "MarkText 能處理長文件嗎？"
+    },
+    "rev:marktext:qa[3][1]": {
+      "h": "8ba10105e901",
+      "t": "我們沒有測量它處理長文件的速度。0.24 版加入了加快大型檔案處理速度的改進，但仍有使用者回報捲動文件時會卡住。"
+    },
+    "rev:marktext:qa[3][2]": {
+      "h": "870b1906fc54",
+      "t": "關於捲動的回報"
+    },
+    "rev:marktext:qa[4][0]": {
+      "h": "37aa5f9400b2",
+      "t": "MarkText 有手機應用程式嗎？"
+    },
+    "rev:marktext:qa[4][1]": {
+      "h": "df5eed83118f",
+      "t": "沒有。它可在 Mac、Windows 和 Linux 上執行。你的筆記都是一般檔案，因此只要同步資料夾，就能在手機上用其他應用程式開啟。"
+    },
+    "rev:marktext:qa[4][2]": {
+      "h": "49dbec32aa61",
+      "t": "GitHub 上的 MarkText"
+    },
+    "rev:marktext:rep:fb[0].love": {
+      "h": "55b82afb0ae3",
+      "t": "**在 MarkText 中寫作。**一位在 VS Code 和 MarkText 之間切換使用的人表示，它完全符合需求。"
+    },
+    "rev:marktext:rep:fb[0].miss": {
+      "h": "d9e1b4d33618",
+      "t": "2021 年，有人說 MarkText「相當多問題」，並表示資料遺失了。過去有人抱怨沒人更新的情況，現在已不再成立。"
+    },
+    "rev:marktext:rep:fb[0].q[0].text": {
+      "h": "375ee4c74466",
+      "t": "我會在 VS Code 和 MarkText 之間切換使用。它完全符合需求。"
+    },
+    "rev:marktext:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025 年"
+    },
+    "rev:marktext:rep:fb[0].q[1].text": {
+      "h": "f4decbe04d70",
+      "t": "Mark Text 的問題相當多，還多次讓我因資料遺失而困擾，所以我不會推薦它。"
+    },
+    "rev:marktext:rep:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021 年"
+    },
+    "rev:marktext:note:mac-check": {
+      "h": "a84b0ebeae12",
+      "t": "Mac 內建的命令列檢查接受了 Typora，卻拒絕了 MarkText。MarkText 的發布說明指出，Mac 版本未簽署。"
+    },
+    "rev:marktext:note:slides": {
+      "h": "e8d25286cf6f",
+      "t": "Typora 需要一個名為 Pandoc 的免費輔助工具才能做到這點。"
+    },
+    "rev:marktext:note:citations": {
+      "h": "427108302d05",
+      "t": "Typora 沒有內建功能。名為 typora-plugin-zotero 的免費附加元件，專為連接 Typora 和 Zotero 而設計。它需要另外安裝外掛系統和名為 Better BibTeX 的 Zotero 外掛，兩者都要手動設定。我們沒有試用。我們在 MarkText 0.24.0 中找不到連接參考文獻管理工具的功能，新增引用功能的請求也仍未處理。"
+    },
+    "rev:marktext:note:one-document": {
+      "h": "bdd7ed158dff",
+      "t": "兩款應用程式都有人提出這項功能的需求，目前都還沒有處理。"
+    },
+    "rev:marktext:note:daily-count": {
+      "h": "b0e71f38fd5c",
+      "t": "兩者都能計算文件字數。我們在 MarkText 0.24.0 的程式碼中找不到每日字數總計功能。Typora 的指南沒有提到這項功能，而且它的程式碼並未公開，因此我們無法排除它有這項功能的可能。"
+    },
+    "rev:marktext:note:format-in-place": {
+      "h": "7b0fef41cb4a",
+      "t": "兩者都能在你輸入時格式化文字。有些符號會一直顯示，其他符號則會在你編輯頁面該部分時重新出現。"
+    },
+    "rev:marktext:note:tables": {
+      "h": "68b226094914",
+      "t": "MarkText 可能會遺失標題欄較短的表格列中的文字。我們貼上兩列以定位字元分隔的文字時，所有內容都進到同一個儲存格。"
+    },
+    "rev:marktext:note:export-word": {
+      "h": "e7dc0856ed0e",
+      "t": "兩者都需要名為 Pandoc 的免費輔助工具。在 MarkText 中，你還得在設定裡開啟它的選單。"
+    },
+    "rev:marktext:note:export-pdf": {
+      "h": "1326d18ba68e",
+      "t": "Typora 可以加入頁碼。MarkText 沒有相關設定。"
+    },
+    "rev:marktext:note:footnotes": {
+      "h": "6df6ece0922b",
+      "t": "在 MarkText 中，你可以在 Markdown 偏好設定裡開啟這些功能。"
+    },
+    "rev:marktext:note:diagrams": {
+      "h": "327ae510d2c3",
+      "t": "MarkText 會將其中一種圖表 PlantUML 傳送到網路上的伺服器繪製。你可以選擇伺服器。"
+    },
+    "rev:marktext:note:themes": {
+      "h": "2d6f9869e158",
+      "t": "MarkText 的指南列出 33 種主題。"
+    },
+    "rev:marktext:note:phone": {
+      "h": "948c037d1eb0",
+      "t": "兩者都只能在電腦上使用。"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora 單人授權可在三部裝置上使用，需一次付費 $14.99，未含稅。可免費試用 15 天。查核日期：2026 年 12 月。"
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "查看 Typora 的替代選擇"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "Typora 顯示一份名為《富嶽三十六景》的展覽規劃，包含北齋的《神奈川沖浪裏》和一份檢查清單"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "Typora 顯示一張表格，列出八幅北齋版畫的尺寸、展間和狀態"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "Typora 顯示北齋的《凱風快晴》，下方是作品牆標和展間編號清單"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "Typora 的側邊欄顯示相符的檔案，開啟的文件中則標示出搜尋字詞"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "適合用來連結筆記，前提是你不在意它不是開源軟體"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "可以把多個章節匯出成一份文件嗎？"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlr 可讓你選擇章節及排列順序。**筆記可以留在同一個資料夾中，不會出現在匯出文件裡。如果你新增或重新命名章節，必須手動更新清單。Typora 仍有這項功能的待處理請求。"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Zettlr 的預覽畫面，左側有四個章節，右側顯示開啟章節的目錄"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "如何在 Zettlr 中設定專案"
+    },
+    "gr:reviews/marktext:MarkText:Performance.s": {
+      "h": "901377a7ebb1",
+      "t": "MarkText 的發布說明指出，Mac 下載檔未簽署，而 Mac 內建的命令列檢查拒絕了我們的副本，因此我們沒有計時。"
+    },
+    "gr:reviews/marktext:MarkText:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:reviews/marktext:Typora:Performance.s": {
+      "h": "901377a7ebb1",
+      "t": "MarkText 的發布說明指出，Mac 下載檔未簽署，而 Mac 內建的命令列檢查拒絕了我們的副本，因此我們沒有計時。"
+    },
+    "gr:reviews/marktext:Typora:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:reviews/marktext:Typora:Development.s": {
+      "h": "e6d09f6b428f",
+      "t": "Typora 在 2026 年 4 月發布 1.13 版，並於 7 月發布 1.14 版，但它的版本清單中有些更新沒有標示日期。"
+    },
+    "gr:reviews/marktext:Typora:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    }
+  }
+}

@@ -1,0 +1,572 @@
+{
+  "units": {
+    "rev:concat:title": {
+      "h": "16bb1d8c37c2",
+      "t": "Concat 評測 2027：能取代 CapCut 來做帶字幕的短影片嗎？"
+    },
+    "rev:concat:desc": {
+      "h": "01c19b2547ee",
+      "t": "如果您會自己剪輯影片並加上字幕，Concat 很適合您，而且免費。如果您用 iPhone 剪輯，或是從現成範本開始，建議繼續使用 CapCut。"
+    },
+    "rev:concat:edition": {
+      "h": "a05840673254",
+      "t": "測試日期：2026 年 12 月 · 在 Debian 13.7 Linux 和 Mac 上測試 Concat 0.2.14 beta"
+    },
+    "rev:concat:v.intro": {
+      "h": "e51dbeae2050",
+      "t": "Concat 是免費的桌面剪輯工具，可用來剪輯短影片和加上字幕，而且 **您可以調整旁白的播放速度，不必手動逐一移動字幕**。如果您的剪輯流程是從 iPhone 上的現成範本開始，CapCut 的手機範本庫能讓您更快上手。"
+    },
+    "rev:concat:v.good[0]": {
+      "h": "b45d0b8a2937",
+      "t": "**字幕可以帶著走。** 您可以在影片旁的字幕清單中修正錯字，並將修正後的文字和時間匯出為 SRT 檔案，在 Concat 以外的地方重複使用。"
+    },
+    "rev:concat:v.good[1]": {
+      "h": "f8a3ac2f448a",
+      "t": "**不用付費也能完成影片。** Concat 的說明文件指出，您不需要帳號；我們在 Mac 上使用預設設定匯出的影片也沒有浮水印。我們沒有檢查 4K。在 CapCut 中，部分字幕選項可能會在匯出時跳出 Pro 方案提示。"
+    },
+    "rev:concat:v.good[2]": {
+      "h": "35b63c79413a",
+      "t": "**移動檔案不代表要重做剪輯。** Concat 會標示使用了已移動影片的片段；定位一次檔案，就能重新連結這些片段。"
+    },
+    "rev:concat:v.bad[0]": {
+      "h": "77b54c5b7b1c",
+      "t": "**字幕可能會延續到最後一個鏡頭之後。** 如果匯入的字幕檔比剪輯內容長，匯出影片可能會在黑畫面上繼續播放：一段 36 秒的剪輯最後匯出成 140 秒。匯出前請移除最後一個鏡頭之後的字幕。"
+    },
+    "rev:concat:v.bad[1]": {
+      "h": "f47aafdca90a",
+      "t": "**自動字幕需要校對。** 即使電腦語音很清楚，Tiny English 語音模型還是把 “universe” 辨識成 “university”，也把 “waits” 辨識成 “weights”。發布前請完整檢查字幕清單。"
+    },
+    "rev:concat:v.bad[2]": {
+      "h": "11db9fe15a91",
+      "t": "**請預期得自己製作第一個版面。** Concat 的範本庫一開始是空的，不過您可以將自己的專案儲存為範本（我們沒有測試重複使用範本）。CapCut 完整的範本庫在手機上；Concat 則列出 Android 版本，目前沒有 iPhone 版本。"
+    },
+    "rev:concat:choice": {
+      "h": "629fdc8d90b4",
+      "t": "免費開源的 CapCut 替代工具，適合製作帶字幕的短影片"
+    },
+    "rev:concat:reason": {
+      "h": "dfd9ab29781d",
+      "t": "Concat 可以在電腦上將旁白轉成字幕。您可以免費修正文句、調整字幕時間，並另存字幕檔。"
+    },
+    "rev:concat:win.alt": {
+      "h": "29ac68a539f3",
+      "t": "Linux 上的 Concat，畫面顯示商店貨架上的字幕，時間軸上有五段影片"
+    },
+    "rev:concat:slides[0].alt": {
+      "h": "bdad3e1496d6",
+      "t": "Concat 顯示一名背對鏡頭的倉庫員工、粉紅色字幕、藍色鏡頭和兩個綠色音效"
+    },
+    "rev:concat:slides[1].alt": {
+      "h": "9779903ce01d",
+      "t": "Concat 中，一行字幕 “From stockroom to shelf” 顯示在一排白色餐具上方"
+    },
+    "rev:concat:slides[1].credit.text": {
+      "h": "a89cfb4e586d",
+      "t": "Intel IoT DevKit"
+    },
+    "rev:concat:slides[2].alt": {
+      "h": "77f77531749b",
+      "t": "黃色安全帽上方有 IN TRANSIT 字樣，左側顯示 Concat 的標題樣式"
+    },
+    "rev:concat:slides[2].credit.text": {
+      "h": "a89cfb4e586d",
+      "t": "Intel IoT DevKit"
+    },
+    "rev:concat:slides[3].alt": {
+      "h": "59362b753bac",
+      "t": "Concat 中，一顆紅甜椒滾到白色圓環左側。Position X 和 Y 旁的菱形圖示可為圓環設定關鍵影格。"
+    },
+    "rev:concat:slides[3].credit.text": {
+      "h": "a89cfb4e586d",
+      "t": "Intel IoT DevKit"
+    },
+    "rev:concat:slides[4].alt": {
+      "h": "353ec0239e04",
+      "t": "Mac 上的 Concat，畫面顯示結冰的瀑布，以及 Lift、Gamma 和 Gain 色輪"
+    },
+    "rev:concat:headline": {
+      "h": "49928a1466df",
+      "t": "在 Concat 裡剪輯短影片是什麼感覺？"
+    },
+    "rev:concat:body": {
+      "h": "ec466e64d1b9",
+      "t": "您可以一次看到整支短影片。**字幕、聲音和影片各自使用不同顏色**，因此很容易看出字幕何時出現。選取音效後，音量和淡入淡出控制項會顯示在畫面旁。想確認字幕是否容易閱讀時，可以隱藏該面板。"
+    },
+    "rev:concat:result": {
+      "h": "90a4002ef509",
+      "t": "分割片段後，色彩調整只會套用到您編輯的那一側。"
+    },
+    "rev:concat:snag": {
+      "h": "f272630824c8",
+      "t": "按 Delete 前請確認選取的是哪個區塊。您可能原本想刪除轉場，結果卻刪掉標題；雖然可以復原，但如果直到匯出才發現就很容易漏看。"
+    },
+    "rev:concat:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:concat:tradeoff": {
+      "h": "8e9ecd745321",
+      "t": "CapCut 的指南示範如何讓標籤自動跟著移動中的主體。在 Concat 中，**您必須自行設定位置關鍵影格**，否則主體移開後標籤會留在原處。Text 下方的 Tracking 設定只會調整字母之間的間距。"
+    },
+    "rev:concat:takeaway": {
+      "h": "6c5557cbc706",
+      "t": "**如果要製作以旁白為主的新短影片，我們會改用 Concat。** Concat 讓您修正字幕、將文字放到畫面上，並保留獨立字幕檔供下一版使用。請先試試自己的錄音，因為我們沒有聽過完成的混音、以耳朵評估降噪效果，也沒有檢查唇形同步。\n\n**如果您用 iPhone 剪輯、仰賴手機範本、需要自動動態追蹤，或會與其他 CapCut 使用者分享可編輯專案，請繼續使用 CapCut。** 如果您正在製作系列影片，可以先用 Concat 試做一集新內容，再考慮是否移轉其餘影片。"
+    },
+    "rev:concat:feedback": {
+      "h": "b023c41e06fe",
+      "t": "我們在 Debian 13.7 Linux 上使用 Concat 桌面視窗進行剪輯和檔案檢查。我們試用了自動字幕、字幕檔、速度曲線、關鍵影格、溶接轉場和直式匯出。在 Mac 上，我們開啟用指令碼建立的專案、檢查範本庫和色輪，並匯出一支旅行影片。其餘功能和 CapCut 的資訊則參考開發者的說明文件。"
+    },
+    "rev:concat:activity": {
+      "h": "7b5aeea2a083",
+      "t": "Concat 首次於 2026 年 8 月推出。接著在 9 月、10 月和 11 月公開發行，這是它前三個完整月份。對 beta 版來說，發展歷史還很短。"
+    },
+    "rev:concat:method[0][0]": {
+      "h": "fd0efa54d649",
+      "t": "在 Linux 上，我們使用工具將滑鼠點擊和按鍵輸入傳送給 Concat。我們在另一個範例專案中移動一個來源檔案，並透過 Locate 重新連結兩處使用位置。對 20 個公開檔案，我們重新開啟兩個剪輯，並在應用程式中檢查匯出結果。指令碼檢查了個別影格、每次匯出的長度，以及四個音效的波形。六段影片片段沒有音軌，另有六段帶有無聲音軌。Linux 電腦沒有音訊輸出。我們設定淡入淡出、混合音樂與旁白，也啟用了 Reduce noise，但無法聆聽混音或評估降噪效果。"
+    },
+    "rev:concat:method[1][0]": {
+      "h": "6f7fe7e2992b",
+      "t": "在 Linux 上，我們根據 Concat 公開的原始碼，檢查標題、貼圖和遮罩的控制項。Concat 確認可以儲存範本。我們也匯入了一個由指令碼搭配 pycapcut 建立、未加密的 CapCut 格式專案。我們從未在 CapCut 中開啟它。這種單向匯入只部分計入功能評分。接著，我們在 Mac 上使用 Concat 0.2.14 和 CapCut 10.0.0，檢查一段匯出的影片來回流程：將 Concat 的 MP4 匯入 CapCut，搭配我們提供的字幕檔、裁剪一秒並調整音量，再將回傳的 MP4 匯回 Concat。字幕是另外提供的，因此這次流程無法說明 Concat 的字幕匯出功能，也沒有任何可編輯專案在兩個應用程式間傳送。"
+    },
+    "rev:concat:method[2][0]": {
+      "h": "dfcb3a963bff",
+      "t": "Mac 應用程式顯示 “No templates yet”，並提供將專案儲存為範本的選項。我們使用預設匯出設定，檢查影片開頭、中段和結尾是否有浮水印。使用者回饋尚未評分。GitHub issues 和 discussions 不計入使用者回饋。"
+    },
+    "rev:concat:method[3][0]": {
+      "h": "42224031d599",
+      "t": "我們撰寫並匯入了 In Transit 的字幕行。影片使用裁剪並調整色彩後的素材，來源為 "
+    },
+    "rev:concat:method[3][1]": {
+      "h": "a89cfb4e586d",
+      "t": "Intel IoT DevKit"
+    },
+    "rev:concat:method[3][2]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:concat:method[3][3]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:concat:method[3][4]": {
+      "h": "d734478fe7a5",
+      "t": "）。senorstudy 的直升機錄音和 cognito perceptu 的雨聲來自 "
+    },
+    "rev:concat:method[3][5]": {
+      "h": "e0d92170fd62",
+      "t": "Karol J. Piczak 的 ESC-10 資料集"
+    },
+    "rev:concat:method[3][6]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:concat:method[3][7]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:concat:method[3][8]": {
+      "h": "a024fc155a92",
+      "t": "）。Arctic Norway 使用 anotherview（CC BY 3.0）剪輯過的影片素材，以及 "
+    },
+    "rev:concat:method[3][9]": {
+      "h": "235fec2440bf",
+      "t": "Kevin MacLeod 的 Frost Waltz"
+    },
+    "rev:concat:method[3][10]": {
+      "h": "042c1f12d0d8",
+      "t": "（CC BY 4.0）。"
+    },
+    "rev:concat:compat.heading": {
+      "h": "318dc01cc810",
+      "t": "我可以在 Concat 繼續編輯 CapCut 專案嗎？"
+    },
+    "rev:concat:compat.body": {
+      "h": "19e426e892eb",
+      "t": "**請保留原始 CapCut 專案。** 可能只有基本剪輯內容能順利匯入。Concat 的匯入程式碼會略過效果、濾鏡、轉場、貼圖、關鍵影格和遮罩。在 Mac 上，一個簡單的 CapCut 10.0.0 專案中的三段片段都依序匯入。刪除中間片段後，時間軸上留下了空隙。\n\n**請選取個別專案資料夾。** 選取其上層資料夾會出現錯誤。"
+    },
+    "rev:concat:compat.evidence": {
+      "h": "c2e260c1f9ba",
+      "t": "Concat 匯入時會略過哪些內容"
+    },
+    "rev:concat:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "可帶入的內容"
+    },
+    "rev:concat:compat.table.takeaway": {
+      "h": "1a90c634a0bf",
+      "t": "完成的影片可以在兩個應用程式間移動，但我們找不到將可編輯時間軸送回 CapCut 的方法。"
+    },
+    "rev:concat:compat.table.caption": {
+      "h": "3f63017aa8a9",
+      "t": "我們測試的專案中，只有一個 18 秒剪輯來自 CapCut。Linux 範例是用指令碼建立的。我們從未在 CapCut 中開啟它。我們找不到 10 個附有原始媒體的公開專案，因此沒有為這項匯入功能評分。我們沒有為 MP4 交換評分，也沒有測試加密或複雜專案、手機直式影片、4K 相機影片或 HDR。"
+    },
+    "rev:concat:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:concat:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期表現"
+    },
+    "rev:concat:compat.table.row[0].c[0]": {
+      "h": "608334939b99",
+      "t": "單向匯入"
+    },
+    "rev:concat:compat.table.row[0].c[1]": {
+      "h": "534c8f003c29",
+      "t": "在 Mac 上，Concat 開啟了我們的 CapCut 10.0.0 專案，三段片段順序正確。在 Linux 上，由指令碼建立的另一個 CapCut 格式專案重新開啟後，已編輯的標題仍然存在。專案中的五個鏡頭、兩段音訊和六個文字區塊也都匯入了。"
+    },
+    "rev:concat:compat.table.row[1].c[0]": {
+      "h": "01aa68a7f543",
+      "t": "20 項，共 20 項"
+    },
+    "rev:concat:compat.table.row[1].c[1]": {
+      "h": "5ee6e52ca20d",
+      "t": "重新開啟後，對 12 部影片、三張照片、四個音訊檔和一個字幕檔所做的編輯都還在，匯出的 MP4 也保留了這些內容。影片沒有可用音訊，請用自己的素材確認同步情況。"
+    },
+    "rev:concat:compat.table.row[2].c[0]": {
+      "h": "bffc39ae5c8b",
+      "t": "成功一次"
+    },
+    "rev:concat:compat.table.row[2].c[1]": {
+      "h": "431012641c3d",
+      "t": "在 Mac 上，一支 22 秒的 Concat 影片可以在 CapCut 中開啟；裁剪並調整音量後，也能再次匯入 Concat。Concat 的影片匯出視窗沒有另存字幕檔的選項，因此我們自行將字幕檔帶入 CapCut。"
+    },
+    "rev:concat:story:correct-captions.heading": {
+      "h": "df5f3fdc3f4f",
+      "t": "修正自動字幕要花多少工夫？"
+    },
+    "rev:concat:story:correct-captions.body": {
+      "h": "ca71c59fc6bb",
+      "t": "**如果 Concat 一直把同一個詞辨識錯，修正起來不費工夫。** Replace 可以一次修正每一處，您也可以將修正後的字幕儲存為 SRT 檔，在其他應用程式中使用。\n\n您也可以放大字幕，或在字幕後方加上深色底條。請在 Text 面板中設定樣式，因為在字幕產生面板中新增樣式，不會變更現有字幕。"
+    },
+    "rev:concat:story:correct-captions.img[0].alt": {
+      "h": "25ab5a0ec1f0",
+      "t": "火箭旁有四段修正後的字幕，上方是 Replace all，左側是 Export SRT"
+    },
+    "rev:concat:story:correct-captions.img[1].alt": {
+      "h": "01b75c0dab6b",
+      "t": "修正後的「universe」以較大的字體顯示在火箭上的深色半透明橫條中"
+    },
+    "rev:concat:story:correct-captions.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:concat:story:speed-curves.heading": {
+      "h": "610c16d7c0be",
+      "t": "變更片段速度時，編輯內容會怎麼變？"
+    },
+    "rev:concat:story:speed-curves.body": {
+      "h": "bd8ae05d0af2",
+      "t": "**字幕會跟上旁白，但您可能得自行補上空隙。**我們加快和放慢旁白速度時，字幕也跟著調整了。我們還沒用耳朵確認時間點。\n\n其中一段片段縮短時，下一段不會跟著移動。我們有一段片段後面留下空隙，因此您得把下一段拖到適當位置。"
+    },
+    "rev:concat:story:speed-curves.img[0].alt": {
+      "h": "e1fb65883fb8",
+      "t": "Hero 速度曲線在中間下凹，發射台上方有一段反白字幕"
+    },
+    "rev:concat:story:speed-curves.img[1].alt": {
+      "h": "9bdd275f90d9",
+      "t": "選取的藍色影片在最後一張紫色照片開始前結束，右側開啟 Montage 曲線"
+    },
+    "rev:concat:story:speed-curves.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:concat:story:vertical-video.heading": {
+      "h": "64425a3e5b77",
+      "t": "可以同時製作 TikTok 和 YouTube 影片嗎？"
+    },
+    "rev:concat:story:vertical-video.body": {
+      "h": "44c08eb9bd9f",
+      "t": "**可以，但您得逐個鏡頭重新調整畫面。**在寬螢幕影片中，直向片段兩側會出現黑邊，除非您將畫面放大。您可以在鏡頭內縮放和移動畫面，讓主體保持在視野中。\n\n我們只匯出過直向版本，而且使用的是動畫照片，因此建議您先用自己的手機錄影試試，再決定是否改用。"
+    },
+    "rev:concat:story:vertical-video.img[0].alt": {
+      "h": "f5648d129376",
+      "t": "星系的窄幅畫面，Scale 和 Position X 旁有菱形標記，時間軸上有兩個關鍵影格"
+    },
+    "rev:concat:story:vertical-video.img[1].alt": {
+      "h": "68f7dfdc3d18",
+      "t": "放大的星系照片填滿寬螢幕畫面，選取的旁白音軌已啟用 Reduce noise"
+    },
+    "rev:concat:story:vertical-video.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:concat:story:background-removal.heading": {
+      "h": "3973a62dea2b",
+      "t": "可以在 Concat 中把圖片疊在影片上嗎？"
+    },
+    "rev:concat:story:background-removal.body": {
+      "h": "a1f0e1d3d173",
+      "t": "**可以，適合簡單的畫中畫效果。**遮罩可以把照片裁成圓形，再疊在鏡頭上。我們重新開啟專案後，圖片仍在原位。我們還沒試過搭配第二段影片，例如網路攝影機錄影。\n\n**別指望 Concat 能取代不均勻的背景。**它清除了大部分藍天，但發射塔周圍仍有條紋。我們沒有測試真正的綠幕，也沒有測試自動去背人物的功能。"
+    },
+    "rev:concat:story:background-removal.img[0].alt": {
+      "h": "3c84f964edc5",
+      "t": "星系圓形圖片疊在火箭上方，藍天仍在背景中"
+    },
+    "rev:concat:story:background-removal.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:concat:qa[0][0]": {
+      "h": "250ffbbaae8d",
+      "t": "可以把 CapCut 字幕匯入 Concat 嗎？"
+    },
+    "rev:concat:qa[0][1]": {
+      "h": "4156077ec881",
+      "t": "**將 CapCut 字幕匯出為 SRT 檔案**（桌面版若提供此選項），再把 SRT 匯入 Concat 的 Captions 面板。也請保留原始字幕檔，因為 CapCut 可能會漏掉文字覆蓋內容和部分匯入的軌道。"
+    },
+    "rev:concat:qa[0][2]": {
+      "h": "e4b69b94dc6b",
+      "t": "CapCut 的字幕儲存指南"
+    },
+    "rev:concat:qa[1][0]": {
+      "h": "01ac77985bcf",
+      "t": "Concat 可以離線為影片加上字幕嗎？"
+    },
+    "rev:concat:qa[1][1]": {
+      "h": "c5a94d377bd1",
+      "t": "**可以，先下載語音模型**，就能在裝置上本機轉錄（官方文件有說明）。我們測試時，Tiny English 模型把清晰的合成語音中的兩個詞聽錯了，因此發布前請校對人名和發音相近的詞。"
+    },
+    "rev:concat:qa[1][2]": {
+      "h": "bc672dce0bfd",
+      "t": "Concat 如何製作字幕"
+    },
+    "rev:concat:qa[2][0]": {
+      "h": "9b8fc7e1846c",
+      "t": "如何把寬螢幕鏡頭放進直向短片？"
+    },
+    "rev:concat:qa[2][1]": {
+      "h": "5bc9ed8e6405",
+      "t": "如果可以裁切邊緣，請使用 **Fill**；也可以將整個鏡頭放進直向畫面，並使用模糊背景。請確認人物是否會走出裁切範圍。"
+    },
+    "rev:concat:qa[2][2]": {
+      "h": "07c5a689e2d7",
+      "t": "Concat 直向影片指南"
+    },
+    "rev:concat:qa[3][0]": {
+      "h": "1bc24589a117",
+      "t": "移動影片素材後，Concat 的編輯內容會不見嗎？"
+    },
+    "rev:concat:qa[3][1]": {
+      "h": "7ace03988c24",
+      "t": "**不會，只要您還有移動後的檔案。**在我們的測試中，移動影片一次後，兩段使用該影片的片段都恢復了；儲存並重新開啟專案後，連結也仍然有效。"
+    },
+    "rev:concat:qa[3][2]": {
+      "h": "bbb6989ae972",
+      "t": "我們如何檢查編輯內容"
+    },
+    "rev:concat:qa[4][0]": {
+      "h": "4c6cdc53bbb9",
+      "t": "Concat 可以在手機或電腦上執行嗎？"
+    },
+    "rev:concat:qa[4][1]": {
+      "h": "da51fcd1d720",
+      "t": "Concat 列出 Windows、Mac、Linux 和 Android 版本。**目前沒有 iPhone 版本。**"
+    },
+    "rev:concat:qa[4][2]": {
+      "h": "284a6c61cab8",
+      "t": "Concat 系統需求"
+    },
+    "rev:concat:rep:fb[0].love": {
+      "h": "ba885aa28d7b",
+      "t": "一位桌面版剪輯者特別喜歡**介面**。"
+    },
+    "rev:concat:rep:fb[0].miss": {
+      "h": "390600153c5d",
+      "t": "另一位希望**桌面版加入更多手機應用程式的工具**。CapCut 的官方說明也提到，桌面版的範本選擇較少。"
+    },
+    "rev:concat:rep:fb[0].q[0].text": {
+      "h": "f0a39a9f37c4",
+      "t": "在我用過的影片剪輯軟體中，它的使用者介面最好"
+    },
+    "rev:concat:rep:fb[0].q[0].source": {
+      "h": "99ffa7c937f3",
+      "t": "Hacker News，2025 年 7 月"
+    },
+    "rev:concat:rep:fb[0].q[1].text": {
+      "h": "bc81440d8b69",
+      "t": "他們的桌面應用程式缺少手機應用程式中的許多功能"
+    },
+    "rev:concat:rep:fb[0].q[1].source": {
+      "h": "27d663b72438",
+      "t": "Hacker News，2025 年 10 月"
+    },
+    "rev:concat:rep:fb[1].love": {
+      "h": "79808b25a23d",
+      "t": "一位剪輯者稱讚**Concat 在較舊的電腦上也很順暢**。"
+    },
+    "rev:concat:rep:fb[1].miss": {
+      "h": "56f5599f756c",
+      "t": "同一位剪輯者希望社群影片能有**更多現成動畫**。"
+    },
+    "rev:concat:rep:fb[1].q[0].text": {
+      "h": "eca8f1422328",
+      "t": "速度超快、輕巧，即使在較舊的硬體上也能順暢執行"
+    },
+    "rev:concat:rep:fb[1].q[0].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub，2026 年 12 月"
+    },
+    "rev:concat:note:captions": {
+      "h": "a08f05ce39db",
+      "t": "Concat 的自動字幕在合成語音中有兩個詞需要修正。CapCut 表示部分字幕選項需要 Pro；我們尚未確認免費方案是否能使用 CapCut 自動字幕。"
+    },
+    "rev:concat:note:templates": {
+      "h": "625bc0997088",
+      "t": "CapCut 在手機上提供完整素材庫，桌面版則有官方範本。Concat 的素材庫一開始是空的；您可以把專案儲存為範本，但我們沒有測試再次使用範本。"
+    },
+    "rev:concat:note:ramps": {
+      "h": "760ba8c557cf",
+      "t": "Concat 的 Hero 速度曲線會縮短旁白並自動調整字幕。Montage 曲線會縮短片段，並在下一張照片前留下空隙。"
+    },
+    "rev:concat:note:green": {
+      "h": "0c3437668c47",
+      "t": "兩者都列出綠幕去除功能。Concat 的色鍵功能在不均勻的藍天上留下條紋；我們沒有測試真正的綠幕。"
+    },
+    "rev:concat:note:cutout": {
+      "h": "5f5d1bea6259",
+      "t": "兩者都列出自動背景移除功能（未測試人物效果）。"
+    },
+    "rev:concat:note:color": {
+      "h": "9d864435b8e2",
+      "t": "兩者都列出色輪（Concat 在 Adjust 中提供 Lift、Gamma 和 Gain）；無法確認兩款應用程式是否有示波器。"
+    },
+    "rev:concat:note:noise": {
+      "h": "ea66bdaa507b",
+      "t": "兩者都列出降噪功能；我們在 Concat 中開啟了 Reduce noise，但還沒聽過處理結果。"
+    },
+    "rev:concat:note:steady": {
+      "h": "14f30d5dc7d0",
+      "t": "兩者都列出穩定功能（未測試手持拍攝素材）。"
+    },
+    "rev:concat:note:tracking": {
+      "h": "854e537594cb",
+      "t": "Concat 的 Tracking 設定只會調整字母間距。我們找不到可自動追蹤貼圖、標題或遮罩的功能，因此請改用位置關鍵影格。"
+    },
+    "rev:concat:note:tts": {
+      "h": "54ca0fcfdc59",
+      "t": "兩者都列出文字轉語音功能（兩款應用程式都未測試）。"
+    },
+    "rev:concat:note:phone": {
+      "h": "9e6242e1445c",
+      "t": "CapCut 提供 iPhone 和 Android 版本。Concat 指南列出 Android，並表示 iPhone 版本在 0.2.12 之後就停止更新。"
+    },
+    "rev:concat:note:watermark": {
+      "h": "07231c758841",
+      "t": "CapCut 表示，免費方案的 4K 網頁匯出影片可能帶有浮水印。我們在 Mac 上使用 Concat 預設設定匯出影片後，於開頭、中段和結尾都沒看到浮水印。我們沒有測試 Concat 的 4K 匯出。"
+    },
+    "rev:concat:note:exchange": {
+      "h": "a954c68903d0",
+      "t": "在 Mac 上，Concat 開啟了我們的 CapCut 10.0.0 專案，三段片段順序都正確。在 Linux 上，由指令碼建立的另一個 CapCut 格式專案中，編輯過的標題重新開啟後仍然保留。我們找不到將可編輯時間軸傳回 CapCut 的方法。"
+    },
+    "rev:concat:note:srt": {
+      "h": "2442a43181a3",
+      "t": "CapCut 的官方文件說明，桌面版和網頁版都支援匯入 SRT。Concat 可以匯入和匯出已編輯的 SRT 檔案；請移除最後一個鏡頭之後的字幕行，否則匯出影片會在黑畫面上繼續播放。"
+    },
+    "rev:concat:note:vertical": {
+      "h": "027ce7bac7f3",
+      "t": "Concat 可以在直向、正方形和寬螢幕版面間切換，也能匯出直向影片；請逐個鏡頭檢查畫面構圖。"
+    },
+    "rev:concat:note:dissolves": {
+      "h": "eb525868b357",
+      "t": "兩者都支援淡化轉場（已在 Concat 中確認）。"
+    },
+    "rev:concat:note:keyframes": {
+      "h": "f453991593b0",
+      "t": "兩者都支援位置和縮放關鍵影格，可用來縮放及平移鏡頭（已在 Concat 中確認）。"
+    },
+    "orig:capcut:plans": {
+      "h": "33fe6fce48f9",
+      "t": "CapCut 提供免費方案。2026 年 12 月 22 日，我們一次看到 Pro 標價為每月 $17.99 或每年 $149.99，另一次則為每月 $19.99 或每年 $179.99。請登入查看您的價格。"
+    },
+    "orig:capcut:guideLink": {
+      "h": "672d3b79a336",
+      "t": "2027 年最佳免費 CapCut 替代方案"
+    },
+    "orig:capcut:slides[0].alt": {
+      "h": "777d50d0b7cb",
+      "t": "CapCut 桌面版編輯器，預覽畫面中有一位滑板手，左側是片段，右側是設定，下方是時間軸"
+    },
+    "orig:capcut:slides[1].alt": {
+      "h": "041fc09cbb96",
+      "t": "CapCut 畫面中有一位正在說話的女性，字幕顯示在畫面上，右側放大顯示字幕清單"
+    },
+    "orig:capcut:ch[0].fit": {
+      "h": "766c3c92273a",
+      "t": "適合修剪長時間錄影，且不會降低畫質"
+    },
+    "orig:capcut:ch[1].fit": {
+      "h": "6cc83702008b",
+      "t": "如果您不介意使用測試版，適合在桌面瀏覽器中編輯"
+    },
+    "orig:capcut:ch[2].fit": {
+      "h": "fb2893e3e94f",
+      "t": "適合在 Linux 上使用完整的編輯器"
+    },
+    "orig:capcut:ch[3].fit": {
+      "h": "8766844a389f",
+      "t": "如果您想追蹤瀏覽器編輯器的重寫進度。先前可用的版本已封存"
+    },
+    "orig:capcut:ch[4].fit": {
+      "h": "e9fb167cfa5b",
+      "t": "適用於 Windows、Linux 或 Intel Mac。專案說明指出，Apple 晶片版本仍需改進"
+    },
+    "orig:capcut:st:concat-correct-captions.heading": {
+      "h": "b065e0584a4c",
+      "t": "字幕修正後，重新開啟專案還會保留嗎？"
+    },
+    "orig:capcut:st:concat-correct-captions.body": {
+      "h": "033ea6b9b12f",
+      "t": "Concat 把兩個詞聽錯了，使用 Replace all 就修正了這兩處。我們放大其中一行，並在字幕後方加上半透明背景。**重新開啟專案時，這兩項變更都還在。**另外匯出的 SRT 檔也保留了修正後的文字和時間。"
+    },
+    "orig:capcut:st:concat-correct-captions.img[0].alt": {
+      "h": "01b75c0dab6b",
+      "t": "火箭畫面上有一條深色半透明字幕帶，以較大字體顯示修正後的「universe」"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "gr:reviews/concat:CapCut:Compatibility.s": {
+      "h": "a1031b091935",
+      "t": "我們尚未確認，匯出的影片和字幕檔再匯入 CapCut 後，編輯內容是否能保留。"
+    },
+    "gr:reviews/concat:CapCut:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:reviews/concat:CapCut:Performance.s": {
+      "h": "154d7688d836",
+      "t": "我們尚未測量 Concat 與 CapCut 的處理時間。"
+    },
+    "gr:reviews/concat:CapCut:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:reviews/concat:Concat:Compatibility.s": {
+      "h": "29e951f6f47c",
+      "t": "我們測試了一個用 CapCut 製作的專案。評分需要 10 個由其他人發布且附有原始媒體的專案。"
+    },
+    "gr:reviews/concat:Concat:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    },
+    "gr:reviews/concat:Concat:Performance.s": {
+      "h": "154d7688d836",
+      "t": "我們尚未測量 Concat 與 CapCut 的處理時間。"
+    },
+    "gr:reviews/concat:Concat:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:reviews/concat:Concat:User feedback.s": {
+      "h": "efd76d68fb17",
+      "t": "我們找到兩篇近期的第一手回報，數量不足以評分。"
+    },
+    "gr:reviews/concat:Concat:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報太少"
+    }
+  }
+}

@@ -1,0 +1,900 @@
+{
+  "units": {
+    "rev:code-server:title": {
+      "h": "d182a327b2b6",
+      "t": "VS Code (OSS) 評測 2027：它能取代 Visual Studio Code 嗎？"
+    },
+    "rev:code-server:desc": {
+      "h": "c11ccdb86d89",
+      "t": "VS Code (OSS) 會在 Agent-Native 中開啟您現有的專案，但它的擴充功能目錄缺少 Microsoft 幾款最受歡迎的工具。"
+    },
+    "rev:code-server:edition": {
+      "h": "20ba1dfddf55",
+      "t": "2026 年 12 月 · Agent-Native 中的 VS Code (OSS) · code-server 4.150.0"
+    },
+    "rev:code-server:v.intro": {
+      "h": "82988c48476a",
+      "t": "**您的程式碼很容易搬移，工具可能比較難替換。**兩款編輯器都能開啟相同的資料夾和 Git 儲存庫。\n\nVS Code (OSS) 可透過模組調整版面配置，但它使用 Open VSX 的擴充功能，而不是 Microsoft 的 Marketplace。"
+    },
+    "rev:code-server:v.good[0]": {
+      "h": "826225407806",
+      "t": "**Coder 說明了如何從 VS Code 複製設定和快捷鍵。**我們尚未確認搬移後哪些項目仍能正常運作。"
+    },
+    "rev:code-server:v.good[1]": {
+      "h": "b706811ad377",
+      "t": "**您可以在不同裝置上共用同一套設定。**如果自行架設 code-server，就能用另一台筆電或搭配鍵盤的 iPad 存取工具。"
+    },
+    "rev:code-server:v.good[2]": {
+      "h": "6914a8eac1c2",
+      "t": "**您可以修改編輯器本身。**Coder 公開了 code-server 的原始碼，因此您可以自行調整並架設自己的版本。"
+    },
+    "rev:code-server:v.bad[0]": {
+      "h": "740932564edc",
+      "t": "**請先確認您需要的擴充功能。**我們查閱的 VS Code 安裝量最高的 50 款擴充功能中，Open VSX 列出了 36 款。Pylance、Live Share，以及 Microsoft 的 C# 和 C++ 工具都不在其中。"
+    },
+    "rev:code-server:v.bad[1]": {
+      "h": "3e4d3c961ae8",
+      "t": "**如果自行架設，就得負責維護伺服器。**任何人只要取得存取權，就能在那台電腦上執行命令。請保留密碼保護，並使用 SSH 或加密網址從家中以外的地方連線。"
+    },
+    "rev:code-server:v.bad[2]": {
+      "h": "3bd8e8069379",
+      "t": "**瀏覽器分頁可能會造成不便。**如果自行架設 code-server，瀏覽器可能會攔截部分快捷鍵。在 iPad 上，切換到其他畫面時 Safari 可能會暫停編輯器。"
+    },
+    "rev:code-server:choice": {
+      "h": "ab3e9897c6f7",
+      "t": "可自訂版面配置的開源 VS Code"
+    },
+    "rev:code-server:reason": {
+      "h": "fc597d52605c",
+      "t": "VS Code (OSS) 的外觀和操作方式都和您熟悉的編輯器相似，因為它採用相同的開源程式碼打造。Agent-Native 版本會在您的電腦上執行。\n\n如果自行架設 code-server，就能從筆電或平板存取相同的檔案、終端機和擴充功能。"
+    },
+    "rev:code-server:win.alt": {
+      "h": "41e26b92442c",
+      "t": "在 VS Code (OSS) 編輯器中開啟筆記本"
+    },
+    "rev:code-server:slides[0].alt": {
+      "h": "101195dd15c5",
+      "t": "VS Code (OSS) 中開啟了一個 TypeScript 檔案。搜尋 morning 會在第 1 行和第 4 行標出這個字。接著在底部輸入一則註解，再將它刪除，檔案便回復原狀。"
+    },
+    "rev:code-server:slides[0].clip.alt": {
+      "h": "101195dd15c5",
+      "t": "VS Code (OSS) 中開啟了一個 TypeScript 檔案。搜尋 morning 會在第 1 行和第 4 行標出這個字。接著在底部輸入一則註解，再將它刪除，檔案便回復原狀。"
+    },
+    "rev:code-server:slides[1].alt": {
+      "h": "a1393e3ab1ca",
+      "t": "VS Code (OSS) 中開啟了一個 TypeScript 檔案。移至第 6 行的 plan 函式並摺疊後，第 7 行的函式內容會收起來。展開後第 7 行重新顯示，接著游標返回第 1 行。"
+    },
+    "rev:code-server:slides[1].clip.alt": {
+      "h": "a1393e3ab1ca",
+      "t": "VS Code (OSS) 中開啟了一個 TypeScript 檔案。移至第 6 行的 plan 函式並摺疊後，第 7 行的函式內容會收起來。展開後第 7 行重新顯示，接著游標返回第 1 行。"
+    },
+    "rev:code-server:headline": {
+      "h": "1e94fb57d93d",
+      "t": "VS Code (OSS) 和 VS Code 用起來有什麼不同？"
+    },
+    "rev:code-server:body": {
+      "h": "6015331c46d8",
+      "t": "**它和您熟悉的 VS Code 很像，因為兩者採用相同的開源核心打造。**您的專案和 Git 儲存庫都能直接開啟。\n\n不同之處在於編輯器的執行位置。Agent-Native 版本會在您的電腦上執行 code-server，並在 Agent-Native 中開啟專案；您也可以自行架設 code-server，再從其他裝置的瀏覽器連線。"
+    },
+    "rev:code-server:result": {
+      "h": "41304d05e349",
+      "t": "自行架設伺服器後，您可以在筆電和平板間切換，不必在兩台裝置上各自設定專案。有位開發者多年來都將它放在家用伺服器上，無論身在何處都能編輯。"
+    },
+    "rev:code-server:snag": {
+      "h": "8ee5660c9be7",
+      "t": "在 iPad 上使用需要多一點耐心。有人將編輯器加到主畫面後，Cmd+N 就能正常使用了，但從 Safari 切回來時，鍵盤卻沒有反應。"
+    },
+    "rev:code-server:comparison": {
+      "h": "bb24a775688d",
+      "t": "功能：VS Code (OSS) 能取代 VS Code 嗎？"
+    },
+    "rev:code-server:tradeoff": {
+      "h": "41059ce24e43",
+      "t": "**先確認您每天都會用到哪些擴充功能。**如果您在容器中工作，需要自行設定，並在容器內執行 code-server。\n\nOpen VSX 沒有列出 Microsoft 的 Dev Containers 擴充功能。如果您只是偶爾想用瀏覽器編輯，Microsoft 也提供網頁版。"
+    },
+    "rev:code-server:takeaway": {
+      "h": "6637d5c39cb8",
+      "t": "**如果您想在 Agent-Native 中自訂編輯器，可以試試 VS Code (OSS)。**先到 Open VSX 確認您最常用的五款擴充功能。**如果您仰賴 Pylance 或 Microsoft 的 C#、C++ 工具，請繼續使用 VS Code。**若要在筆電和平板上使用同一個專案，可以自行架設 code-server。"
+    },
+    "rev:code-server:feedback": {
+      "h": "755ad6ec6b4a",
+      "t": "我們查閱了各專案的文件、公開程式碼和 Open VSX 清單，沒有登入任何 AI 服務。\n\n開發進度以有日期的公開版本追蹤，涵蓋 2025 年 12 月至 2026 年 11 月。"
+    },
+    "rev:code-server:perf": {
+      "h": "18995b96abce",
+      "t": "處理大型檔案時，VS Code 最快完成「全部取代」。排序超過一百萬行時，Zed 快了好幾秒，同時編輯時也由 Zed 領先。Agent-Native 中的 VS Code (OSS) 在這三項測試中都最慢。"
+    },
+    "rev:code-server:method[0][0]": {
+      "h": "a3742b73d0e5",
+      "t": "由於無法確認 Get 安裝的版本包含足夠的功能，我們撤下了 VS Code (OSS) 的功能和整體評分。標示為未知的功能仍可能可以使用。"
+    },
+    "rev:code-server:method[1][0]": {
+      "h": "86cd4ebc3157",
+      "t": "這篇評測由 Claude 起草、GPT 編輯，並由 Gemini 和 Muse 協助整理使用者回饋。它們的開發商 Anthropic、OpenAI、Google 和 Meta 都提供與 GitHub Copilot 競爭的程式設計工具。"
+    },
+    "rev:code-server:compat.heading": {
+      "h": "94c51479f24e",
+      "t": "您的 VS Code 設定能在 VS Code (OSS) 中使用嗎？"
+    },
+    "rev:code-server:compat.body": {
+      "h": "e31b8051f06b",
+      "t": "**如果找不到擴充功能，請搜尋 .vsix 套件。**如果 Open VSX 沒有列出您需要的擴充功能，請查看發行者是否提供可用於其他編輯器的 .vsix 下載檔。"
+    },
+    "rev:code-server:compat.evidence": {
+      "h": "8e4e08c32862",
+      "t": "沿用您的 VS Code 設定"
+    },
+    "rev:code-server:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "可以帶過來的項目"
+    },
+    "rev:code-server:compat.table.takeaway": {
+      "h": "1e496e70300c",
+      "t": "您的專案檔案可以直接使用，但部分擴充功能可能會缺少。"
+    },
+    "rev:code-server:compat.table.caption": {
+      "h": "97d6ebf2e1ad",
+      "t": "我們計算了 Open VSX 中的項目數量，沒有測試這些擴充功能能否在 Agent-Native 版本中運作。"
+    },
+    "rev:code-server:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:code-server:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用時的情況"
+    },
+    "rev:code-server:compat.table.row[0].c[0]": {
+      "h": "6005f723ea55",
+      "t": "檔案相同"
+    },
+    "rev:code-server:compat.table.row[0].c[1]": {
+      "h": "552cab5da6a2",
+      "t": "兩款編輯器都能直接開啟相同的本機資料夾和 Git 儲存庫，不必轉換專案檔案。"
+    },
+    "rev:code-server:compat.table.row[1].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "有文件說明，尚未測試"
+    },
+    "rev:code-server:compat.table.row[1].c[1]": {
+      "h": "bc1a2dec2710",
+      "t": "Coder 的指南說明如何從 VS Code 複製設定；自行架設時，瀏覽器分頁可能會攔截部分快捷鍵。"
+    },
+    "rev:code-server:compat.table.row[2].c[0]": {
+      "h": "afa18d17d255",
+      "t": "列出 50 款中的 36 款"
+    },
+    "rev:code-server:compat.table.row[2].c[1]": {
+      "h": "6bdb171cbc36",
+      "t": "我們查閱的 VS Code 安裝量最高的 50 款擴充功能中，Open VSX 列出了 36 款（包括 GitLens、Prettier 和 ESLint）；Pylance、Live Share、Remote SSH、Dev Containers，以及 Microsoft 的 C#/C++ 工具都不在其中。"
+    },
+    "rev:code-server:story:extensions.heading": {
+      "h": "81f552705129",
+      "t": "VS Code 擴充功能能在 VS Code (OSS) 中使用嗎？"
+    },
+    "rev:code-server:story:extensions.b[0].t[0]": {
+      "h": "d51d6dce4cda",
+      "t": "**這最可能是讓您繼續使用 VS Code 的原因。**VS Code (OSS) 使用 Open VSX 的擴充功能，這是與 Microsoft 目錄分開的平台。我們查閱的 VS Code 安裝量最高的 50 款擴充功能中，Open VSX 列出了 36 款，包括 GitLens、Prettier 和 ESLint。"
+    },
+    "rev:code-server:story:extensions.b[1].t[0]": {
+      "h": "041d33fdda86",
+      "t": "Pylance、Microsoft 的 C# 和 C++ 工具、Live Share 以及 Remote SSH 都不在其中。如果您的工作仰賴其中任何一款，這可能就足以讓您決定是否換用。"
+    },
+    "rev:code-server:story:extensions.b[2].img[0].alt": {
+      "h": "bb689ad47a87",
+      "t": "VS Code (OSS) 的 Extensions 側邊欄搜尋 python.vscode-pylance，並顯示 No extensions found"
+    },
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "清單上有列出，不代表擴充功能一定能在這款編輯器中運作，換用前請先試試您每天會用到的那些。"
+    },
+    "rev:code-server:story:extensions.b[4].t[0]": {
+      "h": "923093b7b233",
+      "t": "您可以在 Agents 面板中將工作交給不同代理程式，也能連接資料庫和工單追蹤工具的 MCP 伺服器。VS Code (OSS) 會讀取 MCP 伺服器設定，代理程式則透過擴充功能連線。"
+    },
+    "rev:code-server:story:extensions.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:code-server:story:extensions.credit[1]": {
+      "h": "0bbdf12a6a0a",
+      "t": "無法使用 Microsoft 目錄的原因"
+    },
+    "rev:code-server:story:extensions.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:code-server:story:extensions.credit[3]": {
+      "h": "6d61c7eb084b",
+      "t": "搜尋 Open VSX"
+    },
+    "rev:code-server:story:extensions.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:code-server:story:extensions.credit[5]": {
+      "h": "e0ab21abdb06",
+      "t": "選擇了 VS Code"
+    },
+    "rev:code-server:story:extensions.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:code-server:story:feel.heading": {
+      "h": "475a989d665d",
+      "t": "可以保留 VS Code 快捷鍵嗎？"
+    },
+    "rev:code-server:story:feel.b[0].t[0]": {
+      "h": "d23dd762393b",
+      "t": "Coder 說明了如何複製快捷鍵，但我們尚未確認哪些快捷鍵仍能正常使用。**如果您自行架設編輯器，部分快捷鍵會由瀏覽器接管**，例如關閉分頁的快捷鍵。"
+    },
+    "rev:code-server:story:feel.b[1].img[0].alt": {
+      "h": "d9f008db502a",
+      "t": "VS Code (OSS) 中開啟 TypeScript 檔案，Quick Open 列出 slots.ts、SlotPicker.tsx 和 slots.test.ts"
+    },
+    "rev:code-server:story:feel.b[2].t[0]": {
+      "h": "75b26a1e3484",
+      "t": "從 Chrome 將 VS Code (OSS) 安裝成應用程式，就能避開這個問題。在其他瀏覽器中，您可能需要為部分操作改用其他快捷鍵。"
+    },
+    "rev:code-server:story:feel.b[3].t[0]": {
+      "h": "d3fee2557d91",
+      "t": "不一定每個人都會遇到問題。有位使用者表示，在瀏覽器中使用編輯器時，連快捷鍵都運作得很順暢。"
+    },
+    "rev:code-server:story:feel.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:code-server:story:feel.credit[1]": {
+      "h": "5ae4de05aa62",
+      "t": "修正鍵盤快速鍵"
+    },
+    "rev:code-server:story:feel.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:code-server:story:feel.credit[3]": {
+      "h": "42d5e90c18ff",
+      "t": "快速鍵可正常使用"
+    },
+    "rev:code-server:story:feel.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:code-server:story:feel.credit[5]": {
+      "h": "8e4e08c32862",
+      "t": "沿用你的 VS Code 設定"
+    },
+    "rev:code-server:story:feel.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:code-server:story:own-server.heading": {
+      "h": "e6386f53be8f",
+      "t": "可以在自己的伺服器上執行 VS Code (OSS) 嗎？"
+    },
+    "rev:code-server:story:own-server.b[0].t[0]": {
+      "h": "a9ad121337ee",
+      "t": "**如果你已經熟悉伺服器維護，就很適合。**無論使用哪個螢幕，你的程式碼和終端機都會留在那台電腦上。開發團隊建議透過 SSH 連線；如果要用 iPad，則建議透過有加密的網址連線。"
+    },
+    "rev:code-server:story:own-server.b[1].t[0]": {
+      "h": "37c22c55f198",
+      "t": "如果只是要快速編輯，Microsoft 的 VS Code 網頁版可以省去這些設定。若要使用終端機和偵錯工具，則需要透過通道連線到執行 VS Code 的電腦。"
+    },
+    "rev:code-server:story:own-server.b[2].t[0]": {
+      "h": "41424a50b00c",
+      "t": "開始使用時，請在 Windows、Mac 或 Linux 電腦上安裝 code-server，在瀏覽器中開啟它的網址，然後輸入系統產生的密碼。有些人會將它安裝在家用伺服器或租用的伺服器上，也有人會在容器中執行。"
+    },
+    "rev:code-server:story:own-server.b[3].t[0]": {
+      "h": "1e40bb4c223d",
+      "t": "它不是為團隊共用而設計的。系統只有一組密碼，沒有個別帳號，因此每個人都需要自己的安裝版本。"
+    },
+    "rev:code-server:story:own-server.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:code-server:story:own-server.credit[1]": {
+      "h": "57a9c553b110",
+      "t": "安全設定"
+    },
+    "rev:code-server:story:own-server.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:code-server:story:own-server.credit[3]": {
+      "h": "fa6047f1ba74",
+      "t": "密碼與伺服器共用"
+    },
+    "rev:code-server:story:own-server.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:code-server:story:own-server.credit[5]": {
+      "h": "fbccda060e95",
+      "t": "在家中使用"
+    },
+    "rev:code-server:story:own-server.credit[6]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:code-server:story:own-server.credit[7]": {
+      "h": "b071d710f4bf",
+      "t": "在租用的伺服器上使用"
+    },
+    "rev:code-server:story:own-server.credit[8]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:code-server:story:own-server.credit[9]": {
+      "h": "93d63c121b35",
+      "t": "在容器中使用"
+    },
+    "rev:code-server:story:own-server.credit[10]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:code-server:story:tablet.heading": {
+      "h": "7d7c7ffe97d6",
+      "t": "可以用 iPad 搭配 VS Code (OSS) 寫程式嗎？"
+    },
+    "rev:code-server:story:tablet.b[0].t[0]": {
+      "h": "f546cb222b1e",
+      "t": "可以，但長時間使用時還是建議準備一台筆電。**切換到其他畫面時，Safari 可能會暫停編輯器**，有位使用者試了幾個月後就放棄了。"
+    },
+    "rev:code-server:story:tablet.b[1].t[0]": {
+      "h": "0a288bf4a235",
+      "t": "不過，有些人用起來沒問題。有位開發者在長途巴士通勤時，用 8 吋 iPad 寫程式並連線到租用的伺服器。"
+    },
+    "rev:code-server:story:tablet.b[2].t[0]": {
+      "h": "80ccae181f40",
+      "t": "帶上鍵盤，並將 code-server 加到主畫面。這樣可以騰出更多螢幕空間，也能使用更多快速鍵。"
+    },
+    "rev:code-server:story:tablet.b[3].img[0].alt": {
+      "h": "b6601e3eb0e1",
+      "t": "平板寬度下的 code-server，左側顯示檔案總管，編輯器中開啟 Express lib/view.js"
+    },
+    "rev:code-server:story:tablet.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:code-server:story:tablet.credit[1]": {
+      "h": "6ccfb129b811",
+      "t": "在 iPad 上使用 VS Code (OSS)"
+    },
+    "rev:code-server:story:tablet.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:code-server:story:tablet.credit[3]": {
+      "h": "abcd00b5f4f1",
+      "t": "巴士通勤時寫程式"
+    },
+    "rev:code-server:story:tablet.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:code-server:story:tablet.credit[5]": {
+      "h": "f1ef9365fee4",
+      "t": "放棄在 iPad 上使用"
+    },
+    "rev:code-server:story:tablet.credit[6]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:code-server:story:tablet.credit[7]": {
+      "h": "08954c4fa39f",
+      "t": "iPad 上的快速鍵"
+    },
+    "rev:code-server:story:tablet.credit[8]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:code-server:story:open-files.heading": {
+      "h": "2d90a17401aa",
+      "t": "可以一次看到所有開啟的檔案嗎？"
+    },
+    "rev:code-server:story:open-files.b[0].t[0]": {
+      "h": "924897297952",
+      "t": "**如果你常常同時開啟許多檔案，就值得加裝。**檔案一多，頂端的分頁列很快就會擠得難以閱讀。Vertical Tabs 模組會改在側邊列出檔案，空間更大，也能顯示完整檔名。\n\n如果只開啟幾個檔案，一般分頁就很好用。"
+    },
+    "rev:code-server:story:open-files.b[1].t[0]": {
+      "h": "6bb8b21d9b44",
+      "t": "如果你將視窗分割，清單會依照側邊分組，方便你辨認檔案所在的位置。你也可以搜尋清單。"
+    },
+    "rev:code-server:story:open-files.b[2].img[0].alt": {
+      "h": "6a6b22c55235",
+      "t": "VS Code (OSS) 搭配 Vertical Tabs 模組，在程式碼旁分成兩組列出六個已開啟的檔案"
+    },
+    "rev:code-server:qa[0][0]": {
+      "h": "c45358a4da99",
+      "t": "VS Code (OSS) 和 VS Code 一樣嗎？"
+    },
+    "rev:code-server:qa[0][1]": {
+      "h": "5ac00bc61aa4",
+      "t": "**兩者共用相同的開放原始碼核心。**Microsoft 為 VS Code 加上自家的擴充功能市集、擴充功能和授權。Agent-Native 中的 VS Code (OSS) 版本會在 Agent-Native 裡執行 Coder 的 code-server。"
+    },
+    "rev:code-server:qa[0][2]": {
+      "h": "68a2614d0416",
+      "t": "兩者的差異"
+    },
+    "rev:code-server:qa[1][0]": {
+      "h": "94300d0a7cf5",
+      "t": "VS Code (OSS) 免費嗎？"
+    },
+    "rev:code-server:qa[1][1]": {
+      "h": "07748a14a429",
+      "t": "**是，**VS Code 也免費。Agent-Native 版本會在你的電腦上執行。\n\n如果你選擇在租用的伺服器上代管 code-server，就需要支付主機服務費。"
+    },
+    "rev:code-server:qa[1][2]": {
+      "h": "31408e4629bb",
+      "t": "授權"
+    },
+    "rev:code-server:qa[2][0]": {
+      "h": "eb6b405fed64",
+      "t": "可以在小型或舊電腦上執行嗎？"
+    },
+    "rev:code-server:qa[2][1]": {
+      "h": "21a09f4194cd",
+      "t": "**要看專案而定。**執行 code-server 的電腦需要有足夠的記憶體來執行編輯器和工具。如果你將它代管在效能較好的電腦上，就能從平板或較舊的電腦連線使用。"
+    },
+    "rev:code-server:qa[2][2]": {
+      "h": "2ba4b43ad788",
+      "t": "系統需求"
+    },
+    "rev:code-server:qa[3][0]": {
+      "h": "0b807ba00464",
+      "t": "可以在裡面使用 Claude Code 或 Codex 嗎？"
+    },
+    "rev:code-server:qa[3][1]": {
+      "h": "603a0e10b6eb",
+      "t": "**Open VSX 上有這兩個擴充功能。**我們無法確認它們能否在 Get 安裝的版本中正常運作。依賴它們之前，請先試用你需要的那個。"
+    },
+    "rev:code-server:qa[3][2]": {
+      "h": "394a1ac6f79e",
+      "t": "Open VSX 上的 Claude Code"
+    },
+    "rev:code-server:qa[4][0]": {
+      "h": "02caa9f32819",
+      "t": "可以在 Windows 上代管 code-server 嗎？"
+    },
+    "rev:code-server:qa[4][1]": {
+      "h": "09ce3afc8f4c",
+      "t": "**可以。**Coder 在 September 2026 加入了 Windows 下載版本。請到 Coder 的 GitHub 發行版本頁面尋找 Windows 下載項目。\n\n你也可以從 Windows 連線到以 macOS 或 Linux 執行的主機。"
+    },
+    "rev:code-server:qa[4][2]": {
+      "h": "effb102ab0db",
+      "t": "第一個 Windows 版本"
+    },
+    "rev:code-server:qa[5][0]": {
+      "h": "de693ef6adaa",
+      "t": "也可以在瀏覽器中執行 VS Code 嗎？"
+    },
+    "rev:code-server:qa[5][1]": {
+      "h": "b09cb32c6e9c",
+      "t": "**可以。**Microsoft 的免費網頁版編輯器適合輕度編輯。若要使用終端機和偵錯工具，可以透過通道連線到執行 VS Code 的電腦。"
+    },
+    "rev:code-server:qa[5][2]": {
+      "h": "091be4ed83ba",
+      "t": "VS Code 網頁版"
+    },
+    "rev:code-server:rep:fb[0].love": {
+      "h": "967f507781cd",
+      "t": "大家喜歡**用平板或瀏覽器寫程式**，並讓另一台電腦負責執行實際工作。也有不少人選擇自行代管。"
+    },
+    "rev:code-server:rep:fb[0].miss": {
+      "h": "6cf6a5636809",
+      "t": "**VS Code 的完整擴充功能集。** 使用 iPad 的人也提到，切換分頁時會失去鍵盤快捷鍵或斷線。"
+    },
+    "rev:code-server:rep:fb[0].q[0].text": {
+      "h": "8bcdfe04abc5",
+      "t": "我常用藍牙鍵盤在 Boox 平板上使用，效果很好。"
+    },
+    "rev:code-server:rep:fb[0].q[0].source": {
+      "h": "65a1770de07e",
+      "t": "Hacker News，2023 年 8 月"
+    },
+    "rev:code-server:rep:fb[0].q[1].text": {
+      "h": "74e1e14ee97f",
+      "t": "如果把電腦運算交給雲端，而且不需要做圖形密集的工作，每天用效能較弱的平板也會很方便。"
+    },
+    "rev:code-server:rep:fb[0].q[1].source": {
+      "h": "a4d76d13e029",
+      "t": "Hacker News，2024 年 8 月"
+    },
+    "rev:code-server:rep:fb[0].q[2].text": {
+      "h": "30787c34c8c4",
+      "t": "iOS Safari 會積極暫停背景分頁。"
+    },
+    "rev:code-server:rep:fb[0].q[2].source": {
+      "h": "bf0c4d114e7a",
+      "t": "Hacker News，2023 年 6 月"
+    },
+    "rev:code-server:rep:fb[1].love": {
+      "h": "7ce42f9606f4",
+      "t": "使用者喜歡**快速新增其他語言的支援**，也能透過 SSH 開啟伺服器上的專案。"
+    },
+    "rev:code-server:rep:fb[1].miss": {
+      "h": "9fb4caf8a4f8",
+      "t": "**操作保持順暢的編輯器。** 有位開發者偶爾會改用 Sublime Text 幾天，因為 VS Code 會讓電腦變慢。"
+    },
+    "rev:code-server:rep:fb[1].q[0].text": {
+      "h": "f47b8eaf31c9",
+      "t": "老實說，透過 SSH 用 VSCode 還真不錯。我一直用它連我的伺服器。"
+    },
+    "rev:code-server:rep:fb[1].q[0].source": {
+      "h": "2c058b693e88",
+      "t": "Hacker News，2025 年 12 月"
+    },
+    "rev:code-server:rep:fb[1].q[1].text": {
+      "h": "b1bbafe1efe6",
+      "t": "安裝擴充功能後，我馬上就能開始使用大多數語言"
+    },
+    "rev:code-server:rep:fb[1].q[1].source": {
+      "h": "9fcfda51ebac",
+      "t": "Hacker News，2024 年 4 月"
+    },
+    "rev:code-server:rep:fb[1].q[2].text": {
+      "h": "2ec9f19fc437",
+      "t": "……有時它讓我的系統變得很慢，真的讓我抓狂。"
+    },
+    "rev:code-server:rep:fb[1].q[2].source": {
+      "h": "9fcfda51ebac",
+      "t": "Hacker News，2024 年 4 月"
+    },
+    "rev:code-server:note:vscode-extensions": {
+      "h": "b34a0b72c039",
+      "t": "VS Code (OSS) 使用 Open VSX。我們在 Open VSX 找到 VS Code 安裝數最高的 50 個擴充功能中，有 36 個。"
+    },
+    "rev:code-server:note:panels": {
+      "h": "44145d36deaf",
+      "t": "VS Code 擴充功能可以新增面板，例如資料庫瀏覽器或即時預覽。"
+    },
+    "rev:code-server:note:notebooks": {
+      "h": "36383416d55b",
+      "t": "VS Code 可透過免費擴充功能開啟 Jupyter 筆記本。Open VSX 列有 Jupyter，但我們無法確認它能否在 VS Code (OSS) 中運作。"
+    },
+    "rev:code-server:note:merge": {
+      "h": "a0c84715eef5",
+      "t": "有人修改相同程式碼行時，VS Code 可以在結果上方顯示兩個版本。"
+    },
+    "rev:code-server:note:browser": {
+      "h": "295405f3bfed",
+      "t": "您可以自行架設 code-server，在瀏覽器中使用 VS Code (OSS)。若要在瀏覽器中完整使用 VS Code，請設定通道連線到一台持續開機的電腦。"
+    },
+    "rev:code-server:note:multi-file": {
+      "h": "0802f762b7be",
+      "t": "在 VS Code 中，您可以一起編輯多個變更過的檔案。您無法直接在搜尋結果中編輯檔案。"
+    },
+    "rev:code-server:note:web-requests": {
+      "h": "888f20f52732",
+      "t": "VS Code 有免費的 httpYac 擴充功能。Open VSX 也有列出，但我們無法確認它能否在 VS Code (OSS) 中運作。"
+    },
+    "rev:code-server:note:collab": {
+      "h": "2c8e29d3e276",
+      "t": "我們無法確認 VS Code 是否支援即時協作。VS Code (OSS) 支援 CodeTogether（有相關說明），免費工作階段最長一小時。"
+    },
+    "rev:code-server:note:containers": {
+      "h": "be1e0cde1131",
+      "t": "VS Code 可以在容器中開啟專案。Open VSX 沒有列出 Microsoft 的這款擴充功能。 \n\n使用 VS Code (OSS) 時，請先設定容器，再於容器中執行 code-server。"
+    },
+    "rev:code-server:note:tests": {
+      "h": "3e69cb329e10",
+      "t": "VS Code 會在側邊欄列出測試及其結果。我們無法確認 Agent-Native 版的 VS Code (OSS) 能否執行和偵錯測試。"
+    },
+    "rev:code-server:note:shortcuts": {
+      "h": "ad692943856b",
+      "t": "兩款編輯器都能讓您變更快捷鍵。如果您自行架設 code-server，瀏覽器可能會保留部分快捷鍵供自己使用。 \n\n在 Chrome 中將它安裝為網頁應用程式，就能取回這些快捷鍵。"
+    },
+    "rev:code-server:note:extensions": {
+      "h": "b55e6693b7e6",
+      "t": "VS Code 使用 Microsoft 較大的擴充功能目錄。VS Code (OSS) 使用 Open VSX。"
+    },
+    "rev:code-server:note:terminal": {
+      "h": "fcc12cf4080d",
+      "t": "兩款都有終端機。在 VS Code (OSS) 中，指令會在架設編輯器的電腦上執行。"
+    },
+    "rev:code-server:note:git": {
+      "h": "77ec6659c242",
+      "t": "您可以在任一款編輯器中檢視變更並提交。"
+    },
+    "rev:code-server:note:compare": {
+      "h": "1c53efdb8163",
+      "t": "在 VS Code 中選取兩個檔案，就能查看差異。"
+    },
+    "rev:code-server:note:refactoring": {
+      "h": "fabc50bfa280",
+      "t": "VS Code 可以在整個專案中重新命名符號，或將一段程式碼改成函式。可用選項會因語言而異。"
+    },
+    "rev:code-server:note:debugging": {
+      "h": "686339a9643b",
+      "t": "VS Code 可以設定中斷點。Open VSX 列有 Python 偵錯工具，但我們無法確認它能否在 VS Code (OSS) 中進行偵錯。"
+    },
+    "rev:code-server:note:ai": {
+      "h": "636e1dcdebf3",
+      "t": "Microsoft 的 VS Code 內含 Copilot。我們無法確認 Agent-Native 版的 VS Code (OSS) 是否也內含 Copilot。"
+    },
+    "rev:code-server:note:predictions": {
+      "h": "325340cbf945",
+      "t": "在 Microsoft 的 VS Code 中，Copilot 會建議您接下來要做的編輯。"
+    },
+    "rev:code-server:note:review-ai": {
+      "h": "8eaa71d867c7",
+      "t": "在 VS Code 中，您可以保留代理程式做的一項變更，並捨棄其餘變更。"
+    },
+    "rev:code-server:note:agents": {
+      "h": "c90266c2aba1",
+      "t": "VS Code 支援 Claude Code 和 Codex。Open VSX 列有這兩款擴充功能，但我們無法確認它們能否在 VS Code (OSS) 中運作。"
+    },
+    "rev:code-server:note:parallel": {
+      "h": "d0c164256ab2",
+      "t": "VS Code 可以同時執行多個代理程式。"
+    },
+    "rev:code-server:note:models": {
+      "h": "f6c7eff4f93e",
+      "t": "VS Code 可以切換模型。在 VS Code (OSS) 中，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter 的建議功能。 \n\n服務商可能會收取使用費。"
+    },
+    "rev:code-server:note:local-models": {
+      "h": "061e29702cd6",
+      "t": "兩款編輯器都能使用透過 Ollama 等工具執行的模型。在 VS Code (OSS) 中，免費的 Cline 擴充功能會連接到架設編輯器的電腦上執行的模型。"
+    },
+    "rev:code-server:note:ai-off": {
+      "h": "0ba846ba0a0c",
+      "t": "在 VS Code 中，只要調整一項設定就能隱藏內建的 AI 工具。"
+    },
+    "rev:code-server:note:remote": {
+      "h": "eff71338a906",
+      "t": "VS Code 可以透過 SSH 開啟專案。若要透過 VS Code (OSS) 遠端工作，請在遠端電腦上架設 code-server，並用瀏覽器連線。"
+    },
+    "rev:code-server:note:ports": {
+      "h": "70fe2b8b1cc3",
+      "t": "兩款編輯器都能讓您開啟在另一台電腦上執行的網站。"
+    },
+    "rev:code-server:note:vim": {
+      "h": "5d7b60edf706",
+      "t": "VS Code 有免費的 Vim 擴充功能。Open VSX 列有 Vim，但我們無法確認它能否在 VS Code (OSS) 中運作。"
+    },
+    "orig:vs-code:plans": {
+      "h": "d45c80cb7e3c",
+      "t": "VS Code 可免費用於 Windows、macOS 和 Linux。AI 方案為選用項目。資料查閱日期：2026 年 12 月。"
+    },
+    "orig:vs-code:guideLink": {
+      "h": "8803f0296a79",
+      "t": "比較 VS Code 替代方案"
+    },
+    "orig:vs-code:win.alt": {
+      "h": "4636ba8401b4",
+      "t": "VS Code 左側開啟排程專案，右側開啟 round-robin.ts"
+    },
+    "orig:vs-code:slides[0].alt": {
+      "h": "d6b336ff9a6d",
+      "t": "VS Code 中的排程專案和 round-robin.ts"
+    },
+    "orig:vs-code:slides[1].alt": {
+      "h": "ee82e6b3f903",
+      "t": "VS Code 中開啟專案。"
+    },
+    "orig:vs-code:slides[2].alt": {
+      "h": "25eaa6739bf3",
+      "t": "在 VS Code 中檢視變更。"
+    },
+    "orig:vs-code:slides[3].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "在 VS Code 中偵錯。"
+    },
+    "orig:vs-code:slides[4].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code 中的終端機。"
+    },
+    "orig:vs-code:ch[0].fit": {
+      "h": "e6b79f77c32e",
+      "t": "適用於以相同開放核心打造的桌面應用程式"
+    },
+    "orig:vs-code:perf.summary": {
+      "h": "18995b96abce",
+      "t": "處理大型檔案時，VS Code 最快完成全部取代。排序超過一百萬行時，Zed 快了幾秒，在同時編輯方面也表現最佳。Agent-Native 中的 VS Code (OSS) 三項測試都花最久時間。"
+    },
+    "orig:vs-code:perf.scope": {
+      "h": "6cb58f3d51d7",
+      "t": "三項工作，每項進行五輪，使用一台租來的 Mac mini。"
+    },
+    "orig:vs-code:perf.method": {
+      "h": "ac99ccd099b8",
+      "t": "2026年12月24日 · VS Code (OSS) 在 Agent-Native 內執行，並由 Store 安裝，不是獨立的桌面應用程式。我們使用自製的文字檔，大小約為 47 和 95 MB。這些結果不代表日常使用的小型檔案。我們沒有測量啟動應用程式、開啟檔案、輸入文字、使用擴充功能或處理含有大量檔案的專案所需的時間。這些測試是在租用的 Mac 上進行，而不是我們自己的裝置：一台配備 M4、16 GB、執行 macOS 26.6.2 的 Mac mini。測試使用 VS Code 1.151.1、Zed 1.33.0，以及 VS Code (OSS)，也就是在 Agent-Native 0.2.2050 內執行的 code-server 4.150.0。所有應用程式都已登出，使用全新設定檔，沒有新增擴充功能，並關閉 AI 和更新功能。共進行 5 輪測試，輪流先測不同應用程式。每次測試從第一次按鍵開始，到完成的檔案存入磁碟為止。由指令碼按下按鍵。測試沒有拍照，而是由獨立審閱者檢查實測報告，並由指令碼比對每個儲存的檔案是否符合預期。這項測試取代我們先前在12月23日給 VS Code 和 Zed 的評分。我們是在取得這項測試的任何用時資料之前，就決定要這麼做。"
+    },
+    "orig:vs-code:perf.limits": {
+      "h": "628721c5629e",
+      "t": "VS Code (OSS) 透過小型本機伺服器開啟和儲存檔案，另外兩款則直接處理檔案。它的時間包含這項作業和 Agent-Native 自身的處理時間。VS Code (OSS) 執行的是 code-server 4.150.0，版本與 VS Code 1.151.1 不同。三個應用程式視窗大小相同，但文字區域不同。在 Agent-Native 中，文字區域窄得多。我們沒有測量這是否會影響時間。兩款 VS Code 都調高了大型檔案的限制，並讓三款編輯器使用相同的工作快捷鍵。測試每款應用程式前，我們都先在文字區域中點一下。若沒有這個動作，切換應用程式後，VS Code (OSS) 不會重新接收鍵盤輸入。第一次計入的測試輪次前，測試停止並重新開始了五次：連線中斷、開始時間讀數相差一秒、搜尋框開啟時儲存快捷鍵無法使用、按鍵計數器的檢查過於嚴格，以及載入讀數延誤了我們自己的檢查。這五次都由我們的設定造成，而且我們在計入任何時間前都已修正。評分允許每項工作比最佳時間多 0.1 秒，因此極小的差距不計入。這項標準在第一次計入的測試輪次前就已設定。若改成每次按鍵允許 0.1 秒，VS Code 會得 50.0（C），VS Code (OSS) 會得 19.2（D），Zed 會得 92.7（A）。排名順序不變。只有在每項工作中其他程式使用的 Mac 運算力不超過 40%，且同一項工作中不同應用程式之間的使用率差異不超過 10 個百分點時，該輪才計入。最高使用率為 1.5%。五輪都計入。三輪後，VS Code 變更 10,000 個項目時的最慢時間，比最快時間多 52%（0.6 秒）。超過 15% 時，依照我們的規則需再測兩輪。有一輪對三款應用程式都不計入，因為 macOS 在工作進行時校正了時鐘。我們在未查看任何時間的情況下重做了該輪。第 4 輪中，租用電腦公司的管理程式向 macOS 查詢更新設定。macOS 在計入的測試輪次中沒有檢查或下載更新。"
+    },
+    "orig:vs-code:perf.evidence": {
+      "h": "1bd4226a7b7c",
+      "t": "我們如何評估速度"
+    },
+    "orig:vs-code:perf.short[54d47d9b2667]": {
+      "h": "da4f722d21e0",
+      "t": "取代 390,000 個項目"
+    },
+    "orig:vs-code:perf.short[76036c8668a5]": {
+      "h": "4bdcf89c2ce9",
+      "t": "排序 1,560,000 行"
+    },
+    "orig:vs-code:perf.short[f8d493ccfbbd]": {
+      "h": "bee0189d2a53",
+      "t": "一次變更 10,000 個項目"
+    },
+    "orig:vs-code:st:merge-conflicts.heading": {
+      "h": "94af3bc5522a",
+      "t": "兩個人同時修改同一行時會怎樣？"
+    },
+    "orig:vs-code:st:merge-conflicts.body": {
+      "h": "ff09717c860e",
+      "t": "**VS Code 更能協助您處理複雜的衝突。**它會並排顯示兩個版本，並在下方呈現合併結果，讓您可以各取所需。Zed 會在檔案中標示衝突，並提供三個按鈕：保留其中一個、保留另一個，或兩個都保留。如果其中一方顯然正確，這樣處理更快。"
+    },
+    "orig:vs-code:st:merge-conflicts.img[0].alt": {
+      "h": "59aeeb5bc39a",
+      "t": "VS Code 的合併編輯器。"
+    },
+    "orig:vs-code:st:merge-conflicts.img[1].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Zed 中的合併衝突。"
+    },
+    "orig:vs-code:st:git.heading": {
+      "h": "e0697363c901",
+      "t": "提交前可以檢查修改嗎？"
+    },
+    "orig:vs-code:st:git.body": {
+      "h": "45b04a8d5b80",
+      "t": "可以，兩者都可以。修改多個檔案時，差異就會顯現。VS Code 也能一起顯示多個修改過的檔案，但這裡只開了一個檔案，左側是舊行，右側是新行。**Zed 會把每個修改過的檔案放在同一頁**，您可以從 README 一路往下瀏覽到程式碼。"
+    },
+    "orig:vs-code:st:git.img[0].alt": {
+      "h": "25eaa6739bf3",
+      "t": "在 VS Code 中檢查修改。"
+    },
+    "orig:vs-code:st:git.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "在 Zed 中檢查修改。"
+    },
+    "orig:vs-code:st:debugging.heading": {
+      "h": "03bf5dc8e81c",
+      "t": "可以暫停程式碼執行並查看狀況嗎？"
+    },
+    "orig:vs-code:st:debugging.body": {
+      "h": "07a0a74277d0",
+      "t": "可以。我們在兩個編輯器中都讓同一個指令碼停在同一行。**Zed 將偵錯工具放在程式碼下方的單一面板中。**VS Code 則分成幾個區域，左側是呼叫堆疊和中斷點，下方是主控台。"
+    },
+    "orig:vs-code:st:debugging.img[0].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "在 VS Code 中偵錯。"
+    },
+    "orig:vs-code:st:debugging.img[1].alt": {
+      "h": "6fc8a8e8a25e",
+      "t": "在 Zed 中偵錯。"
+    },
+    "orig:vs-code:st:terminal.heading": {
+      "h": "a4347af58198",
+      "t": "可以不離開編輯器就執行指令嗎？"
+    },
+    "orig:vs-code:st:terminal.body": {
+      "h": "89a632eaf973",
+      "t": "可以。兩者都會在程式碼下方開啟終端機。我們都執行了一個小型指令碼，結果就顯示在您正在編輯的檔案下方。"
+    },
+    "orig:vs-code:st:terminal.img[0].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code 的終端機。"
+    },
+    "orig:vs-code:st:terminal.img[1].alt": {
+      "h": "afc464271c87",
+      "t": "Zed 的終端機。"
+    },
+    "orig:vs-code:st:finding-files.heading": {
+      "h": "2f543d5bb0ba",
+      "t": "只記得檔名幾個字母，也能找到檔案嗎？"
+    },
+    "orig:vs-code:st:finding-files.body": {
+      "h": "d7d98fb301ae",
+      "t": "在任一個編輯器輸入檔名的幾個字母即可。**Zed 搜尋的範圍更廣。**搜尋「slot」時，VS Code 列出五個檔案。Zed 的清單更長，也包含 time.ts 這類較不精確的相符結果。我們要找的 slots.ts 在 VS Code 中排第一，在 Zed 中排第二，位於目前已開啟的檔案下方。"
+    },
+    "orig:vs-code:st:finding-files.img[0].alt": {
+      "h": "ac7950a437db",
+      "t": "在 VS Code 中尋找檔案。"
+    },
+    "orig:vs-code:st:finding-files.img[1].alt": {
+      "h": "ad0e9fa4baf5",
+      "t": "在 Zed 中尋找檔案。"
+    },
+    "orig:vs-code:st:side-by-side-files.heading": {
+      "h": "8b867c62cd70",
+      "t": "可以並排開啟兩個檔案嗎？"
+    },
+    "orig:vs-code:st:side-by-side-files.body": {
+      "h": "9a7cdf1bb6f4",
+      "t": "可以。分割視窗後，兩側各有自己的分頁，您就能在一側閱讀規則，同時在另一側修改使用這些規則的程式碼。"
+    },
+    "orig:vs-code:st:side-by-side-files.img[0].alt": {
+      "h": "2e98c7f3eaa7",
+      "t": "VS Code 的分割窗格。"
+    },
+    "orig:vs-code:st:side-by-side-files.img[1].alt": {
+      "h": "7472926a12a1",
+      "t": "Zed 的分割窗格。"
+    },
+    "hl:code-server[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "如果把電腦工作交給雲端處理，而且不需要執行圖形密集型工作，每天使用效能較弱的平板也會很方便。"
+    },
+    "hl:code-server[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "hl:code-server[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "我常在 Boox 平板上搭配藍牙鍵盤使用，效果很好。"
+    },
+    "hl:code-server[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "hl:code-server[2].text": {
+      "h": "5358fe361f64",
+      "t": "……無論從哪裡連線，使用體驗幾乎都完全一樣。"
+    },
+    "hl:code-server[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:code-server[3].text": {
+      "h": "e8821cd1cc16",
+      "t": "很可惜，使用 code-server、vscodium 等工具時，遇到專有擴充功能就會碰上太多問題，而我的實際開發機在雲端，所以得依賴 Remote Dev 擴充功能。"
+    },
+    "hl:code-server[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "hl:code-server[4].text": {
+      "h": "ad1c001b96d5",
+      "t": "所以，從編輯器切換到網頁時，編輯器常會暫停，切回去時就得重新整理，SSH 連線、偵錯工具或其他正在執行的工作也會中斷。"
+    },
+    "hl:code-server[4].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "hl:code-server[5].text": {
+      "h": "04214d8b0bad",
+      "t": "在 iPad Safari 上使用 code-server 時，Cmd+N 等快捷鍵無法使用，而且 Safari 的介面也會占掉非常寶貴的螢幕空間。"
+    },
+    "hl:code-server[5].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "gr:reviews/code-server:VS Code (OSS):Features.s": {
+      "h": "585f6e7e2cf3",
+      "t": "我們無法確認透過 Get 安裝的版本是否包含 Copilot，或是否支援筆記本、偵錯和測試。"
+    },
+    "gr:reviews/code-server:VS Code (OSS):Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/code-server:VS Code (OSS):Overall.s": {
+      "h": "60e1b15656e9",
+      "t": "我們目前無法評估它的功能，也不會只根據開發項目計算整體評分。"
+    },
+    "gr:reviews/code-server:VS Code (OSS):Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/code-server:Visual Studio Code:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "這些編輯器會直接處理您的原始檔案。我們尚未評估專案和設定能否順利轉移。擴充功能支援度列在功能項目下。"
+    },
+    "gr:reviews/code-server:Visual Studio Code:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    },
+    "gr:reviews/code-server:Cursor:Performance.s": {
+      "h": "99703a5e9b19",
+      "t": "Cursor 現在改名為 Grok Build，使用前必須登入，因此我們無法測試所需時間。"
+    },
+    "gr:reviews/code-server:Cursor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    }
+  }
+}

@@ -1,0 +1,612 @@
+{
+  "units": {
+    "rev:filmcraft:title": {
+      "h": "ae07ac369c0d",
+      "t": "FilmCraft 評測：免費的剪輯軟體能在 2027 年取代 Premiere Pro 嗎？"
+    },
+    "rev:filmcraft:desc": {
+      "h": "fac5414a511c",
+      "t": "FilmCraft 是一款免費影片剪輯軟體，採用 Premiere 風格的時間軸。看看它如何處理現有剪輯、SRT 字幕和 4K 匯出。"
+    },
+    "rev:filmcraft:edition": {
+      "h": "da41f3f2d015",
+      "t": "FilmCraft 0.21.1 · 2026 年 12 月 · Get 會安裝影片中展示的網頁版。圖片顯示的是獨立版 Mac 應用程式。"
+    },
+    "rev:filmcraft:intro": {
+      "h": "1cabb6f8ff60",
+      "t": "FilmCraft 在時間軸上方安排了熟悉的雙監看視窗，讓您免費剪輯。如果您已經用 Premiere Pro 剪輯過，能帶走多少現有作品？"
+    },
+    "rev:filmcraft:v.intro": {
+      "h": "ed32d5f5ae89",
+      "t": "如果您熟悉 Premiere，FilmCraft 的修剪工具應該不陌生。網頁版無法直接開啟 Premiere 專案，從 Premiere 匯出的時間軸則會在素材離線的狀態下開啟。"
+    },
+    "rev:filmcraft:v.good[0]": {
+      "h": "6daaae64db10",
+      "t": "**來源素材和剪輯內容都能隨時查看。**FilmCraft 為兩者提供獨立監看視窗，下方則是時間軸。開發者列出的工具包括熟悉的波紋、滾動、滑移和滑動工具。"
+    },
+    "rev:filmcraft:v.good[1]": {
+      "h": "4084abe59721",
+      "t": "**字幕檔可以獨立保存。**FilmCraft 網頁版可以匯入和儲存 SRT 字幕。在獨立版 Mac 應用程式中，您可以重新開啟專案，繼續編輯修正內容。"
+    },
+    "rev:filmcraft:v.good[2]": {
+      "h": "2af4c2190762",
+      "t": "**聆聽時就能調整混音。**FilmCraft 的指南介紹了在播放時錄下推桿操作，再於時間軸上編輯的方法。"
+    },
+    "rev:filmcraft:v.bad[0]": {
+      "h": "022ef0a9dd27",
+      "t": "**匯出時間軸後，可能得重新剪輯。**FilmCraft 網頁版 (0.21.1) 無法開啟 .prproj 檔案，而我們從 Premiere 匯出的 12 條時間軸，素材全都離線。還能使用 Premiere 時，請先儲存一份參考影片。"
+    },
+    "rev:filmcraft:v.bad[1]": {
+      "h": "1f5a599dafa7",
+      "t": "**請確認相機設定。**開發者列出相機 RAW 為不支援格式。他們表示，在此版本中，10-bit 4:2:2 H.264 和 HEVC 檔案需要相容的 Mac。"
+    },
+    "rev:filmcraft:v.bad[2]": {
+      "h": "4e28dcedad19",
+      "t": "**開發者仍將它稱為 alpha 版。**承接付費工作前，請先用自己的素材試做一支完整影片。"
+    },
+    "rev:filmcraft:choice": {
+      "h": "ed6722e8598b",
+      "t": "適合熟悉 Premiere Pro 使用者的免費開源影片剪輯軟體"
+    },
+    "rev:filmcraft:reason": {
+      "h": "9438a9250e5b",
+      "t": "FilmCraft 讓您分別檢視影片素材和剪輯內容。從 Premiere 移動時間軸後，可能得手動重新連結鏡頭。"
+    },
+    "rev:filmcraft:win.alt": {
+      "h": "f5c4c8b1f063",
+      "t": "FilmCraft 剪輯工作區，時間軸上顯示 Arctic Norway 旅行影片"
+    },
+    "rev:filmcraft:slides[0].alt": {
+      "h": "07e19a6aa281",
+      "t": "FilmCraft 色彩控制項正在調整一段虛構的渡輪影片。"
+    },
+    "rev:filmcraft:slides[0].clip.alt": {
+      "h": "07e19a6aa281",
+      "t": "FilmCraft 色彩控制項正在調整一段虛構的渡輪影片。"
+    },
+    "rev:filmcraft:slides[1].alt": {
+      "h": "3e57a138fa6b",
+      "t": "FilmCraft 色彩工具旁是一座結冰的瀑布"
+    },
+    "rev:filmcraft:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:slides[2].alt": {
+      "h": "85349a30a4f4",
+      "t": "FilmCraft 為 Tears of Steel 的場景加上字幕"
+    },
+    "rev:filmcraft:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "rev:filmcraft:headline": {
+      "h": "62aa22a599e2",
+      "t": "哪些地方會讓您想起 Premiere Pro？"
+    },
+    "rev:filmcraft:body": {
+      "h": "c56e268ebb27",
+      "t": "**基本剪輯習慣都能延續。**來源片段和剪輯內容並排顯示在時間軸上方，和 Premiere 一樣；FilmCraft 的指南也列出 Q 和 W 等熟悉的快捷鍵，可用於波紋修剪。"
+    },
+    "rev:filmcraft:result": {
+      "h": "3df8d6ced47e",
+      "t": "**請預留時間重試 4K 匯出。**使用 4K 片段時，FilmCraft 網頁版 0.21.1 當機兩次：一次是在時間軸上跳轉時，另一次是在 H.264 匯出結束時，結果沒有產生檔案；不過兩項操作之後重試都成功了。"
+    },
+    "rev:filmcraft:snag": {
+      "h": "00f2b2932cc9",
+      "t": "我們尚未用 FilmCraft 手動剪完一部完整影片，也沒有測試它在當機後的復原狀況，因此請先從短專案開始並保留備份。"
+    },
+    "rev:filmcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:filmcraft:tradeoff": {
+      "h": "880646a71e97",
+      "t": "FilmCraft 的文件涵蓋多機剪輯、巢狀序列和混音。\n\n**匯入自己的字幕，並確認外掛支援情況。**開發者表示，0.21.1 版無法轉錄語音，也無法載入 VST3、Audio Units 或 OpenFX 外掛。"
+    },
+    "rev:filmcraft:takeaway": {
+      "h": "0b1838bc1cca",
+      "t": "**如果您熟悉 Premiere 的版面配置，且能交付完成的影片，可以試試 FilmCraft 剪一支新的短片。**從每台相機各開啟一段片段，完成剪輯後，先確認匯出的影片和音訊，再取消任何服務。\n\n**如果客戶會交付可編輯專案，請繼續使用 Premiere Pro**，因為 FilmCraft 網頁版無法開啟這類專案。如果您仰賴 After Effects 或外掛，它也是較穩妥的選擇。"
+    },
+    "rev:filmcraft:method[0][0]": {
+      "h": "9fa0c8e11e5c",
+      "t": "在相容性測試中，我們檢查了 FilmCraft 網頁版 0.21.1 接受的格式，並在 macOS 26.6.2 上試用三個公開的 Premiere 專案。匯入工具不支援 .prproj 檔案。"
+    },
+    "rev:filmcraft:method[1][0]": {
+      "h": "75590fe26c20",
+      "t": "三個專案都在顯示任何片段之前就出現格式錯誤。以下 OpenTimelineIO 的測試結果與此無關。"
+    },
+    "rev:filmcraft:method[2][0]": {
+      "h": "168f8072eafb",
+      "t": "Get 會安裝 FilmCraft 0.21.1 網頁版。我們在桌面應用程式之外的 Mac 上使用 Chrome 執行它。"
+    },
+    "rev:filmcraft:method[3][0]": {
+      "h": "e0cf95dc5d98",
+      "t": "我們先用公開影片片段規劃了 20 條不同的時間軸，再以指令碼建立。我們依照事先設定的順序，從 Premiere Pro 匯出時間軸，並在 FilmCraft 中測試前 12 條。"
+    },
+    "rev:filmcraft:method[4][0]": {
+      "h": "dd564bac748b",
+      "t": "這些不是從其他人那裡下載的專案。12 條時間軸沒有一條能在 FilmCraft 網頁版中正確開啟：時間軸雖然開啟了，片段卻仍然遺失；即使使用 FilmCraft 的 Locate 指令尋找片段，也沒有改善。"
+    },
+    "rev:filmcraft:method[5][0]": {
+      "h": "0e1393518181",
+      "t": "您可以一次手動替換一個遺失的鏡頭。FilmCraft 提供兩種替換指令；在其中一個專案中，From Bin 把第三個鏡頭從片段開頭開始播放，而不是從 16 秒處開始。設定好每個位置後，Match Frame 則正確找到了全部四個鏡頭。"
+    },
+    "rev:filmcraft:method[6][0]": {
+      "h": "bbd25367fc5b",
+      "t": "我們給時間軸交換功能半分。在 Mac 上進行的指令碼測試中，我們匯入了一個自己製作的 8 秒 OpenTimelineIO 檔案。"
+    },
+    "rev:filmcraft:method[7][0]": {
+      "h": "17680e26d6a0",
+      "t": "FilmCraft 保留了 4 秒處的剪接點，但無法連結兩個片段，即使我們先載入了片段也一樣。本次測試沒有檢查往返 Premiere 的效果。"
+    },
+    "rev:filmcraft:method[8][0]": {
+      "h": "d4df0e1a3f67",
+      "t": "由於只得到半分而非滿分，FilmCraft 在此處的功能評級從 B 降為 C。"
+    },
+    "rev:filmcraft:method[9][0]": {
+      "h": "7647d05088a6",
+      "t": "FilmCraft 可以匯入 SRT 字幕，並將字幕另存為獨立的 SRT 檔案。在網頁版中，匯出的 MP4 和 MOV 都保留了字幕和聲音。"
+    },
+    "rev:filmcraft:method[10][0]": {
+      "h": "2bc9651169f6",
+      "t": "兩次 4K 中斷都發生在 FilmCraft 0.21.1 網頁版，使用的裝置是搭載 M5 Pro、配備 48 GB 記憶體並執行 macOS 27.2 的 MacBook。重新開啟工作階段後，沿時間軸跳轉的 8 次操作全部成功；使用相同設定再次匯出 H.264 也成功了。"
+    },
+    "rev:filmcraft:method[11][0]": {
+      "h": "5195d15bc7e7",
+      "t": "我們也在預覽畫面和匯出的 MOV 中檢查了 Ultra Key。我們在獨立版 FilmCraft 0.21.1 Mac 應用程式中編輯了一段字幕，並檢查無聲的 MP4 和 MOV 匯出檔。"
+    },
+    "rev:filmcraft:method[12][0]": {
+      "h": "06f76d787df0",
+      "t": "我們用 FilmCraft 的命令列工具建立圖中所示的專案，並在 Mac 應用程式中開啟。我們也用該工具放大並重新定位極光影片素材。"
+    },
+    "rev:filmcraft:method[13][0]": {
+      "h": "58a3c02b08db",
+      "t": "該工具也開啟了一部從 Kdenlive 匯出為 OpenTimelineIO 的短片，並將三個無法辨識的轉場處理為交叉淡化。另外，我們用它將一段 FilmCraft 剪輯匯出為 Final Cut Pro 7 XML 和 AAF，再重新開啟這兩個檔案。"
+    },
+    "rev:filmcraft:method[14][0]": {
+      "h": "c21dd7fd29a8",
+      "t": "我們在 FilmCraft 的工作區和版本化文件中檢查了其他功能。"
+    },
+    "rev:filmcraft:method[15][0]": {
+      "h": "792422c29820",
+      "t": "我們在 Premiere Pro 27.0.1 中試用了字幕、SRT 檔案、色彩控制項、關鍵影格、單影格遮罩和時間軸匯入，並透過選單和文件檢查其他控制項。"
+    },
+    "rev:filmcraft:method[16][0]": {
+      "h": "f362275f2191",
+      "t": "Premiere Pro 是自家格式的參考標準，因此我們沒有另外測試。整體項目給予滿分。"
+    },
+    "rev:filmcraft:compat.heading": {
+      "h": "2c3e66bee86d",
+      "t": "我可以把 Premiere Pro 專案帶過來嗎？"
+    },
+    "rev:filmcraft:compat.body": {
+      "h": "0c500edb0270",
+      "t": "**請確認每個替換鏡頭的起點。**用 From Bin 替換遺失片段時，片段可能會從頭開始，而不是從剪接點開始；設定好位置後，FilmCraft 的 Match Frame 指令就能正確對齊。\n\n**請將參考影片和原始素材一起保存。**FilmCraft 列出可用於移動剪輯的 Final Cut Pro 7 XML、AAF 和 OpenTimelineIO 格式。\n\n不過，FilmCraft 自家的命令列工具將剪輯儲存為 XML 或 AAF 並重新開啟時，有一個標題消失了。\n\nXML 保留了剪接點、溶接轉場、變速、縮放、音樂音量和基本色彩調整。AAF 另外遺失了變速、縮放和色彩調整。\n\n**如果您從 Kdenlive 轉來，請留意轉場。**在我們測試的那部 Kdenlive 影片中，FilmCraft 命令列工具將三個無法辨識的轉場改成了交叉淡化。\n\n影片素材和音樂都有匯入，但標題遺失了，而且 Kdenlive 原本就沒有帶出色彩調整。"
+    },
+    "rev:filmcraft:compat.evidence": {
+      "h": "f45c18b9eaf6",
+      "t": "FilmCraft 的時間軸格式"
+    },
+    "rev:filmcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "匯入內容"
+    },
+    "rev:filmcraft:compat.table.takeaway": {
+      "h": "6e3e2104988d",
+      "t": "請保留 Premiere 專案和其中的素材，直到您將每個剪接點都和參考影片核對完成。"
+    },
+    "rev:filmcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:filmcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期狀況"
+    },
+    "rev:filmcraft:compat.table.row[0].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "不支援"
+    },
+    "rev:filmcraft:compat.table.row[0].c[1]": {
+      "h": "045eac379551",
+      "t": "FilmCraft 網頁版 0.21.1 無法辨識 Premiere 專案。開發者表示，之後的測試版本提供部分支援，但我們尚未試用。"
+    },
+    "rev:filmcraft:compat.table.row[1].c[0]": {
+      "h": "13c94cdae329",
+      "t": "12 條中 0 條完整"
+    },
+    "rev:filmcraft:compat.table.row[1].c[1]": {
+      "h": "8ec53d5ec018",
+      "t": "12 條時間軸都能開啟，但網頁版無法連結影片素材。這些時間軸是我們自己製作的，因此不計入評分。"
+    },
+    "rev:filmcraft:compat.table.row[2].c[0]": {
+      "h": "2b4c8c6d38db",
+      "t": "可使用"
+    },
+    "rev:filmcraft:compat.table.row[2].c[1]": {
+      "h": "43ce080f1b99",
+      "t": "網頁版可以匯入和儲存字幕。在獨立版 Mac 應用程式中，重新開啟專案後仍可編輯修正內容。"
+    },
+    "rev:filmcraft:story:take-over-an-edit.heading": {
+      "h": "000909c7b06d",
+      "t": "可以接手 Premiere Pro 的剪輯嗎？"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[0].t[0]": {
+      "h": "59055890869b",
+      "t": "**如果您需要繼續編輯，就不行。**FilmCraft 網頁版 0.21.1 無法開啟 Premiere 專案。"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
+      "h": "08319632b3c2",
+      "t": "我們改從 Premiere 匯出 12 條時間軸，結果沒有一條能正確開啟。即使告訴 FilmCraft 素材在哪裡，片段仍然遺失。在這裡，左側片段可以播放，但剪輯無法使用它。"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
+      "h": "43775d944a6b",
+      "t": "您可以手動替換每個鏡頭。短片這樣做還算方便，但長片會很費工。"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[3].t[0]": {
+      "h": "10273807c98c",
+      "t": "**交付完成的影片，而不是可編輯的專案。**FilmCraft 的命令列工具將剪輯儲存為 XML 或 AAF 再重新開啟時，標題不見了。"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[4].img[0].alt": {
+      "h": "1488e28a45e0",
+      "t": "從 Premiere Pro 匯出的皮影戲場景，畫面中有太陽、樹和房子"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[4].img[1].alt": {
+      "h": "ad275c64a154",
+      "t": "在 FilmCraft 中開啟的同一段剪輯，片段排列在時間軸上，原本應該顯示畫面的位置標示為「找不到媒體」"
+    },
+    "rev:filmcraft:story:take-over-an-edit.credit[0]": {
+      "h": "d41f68c66bd9",
+      "t": "Lemomo (LemoLab)"
+    },
+    "rev:filmcraft:story:take-over-an-edit.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:take-over-an-edit.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:filmcraft:story:captions.heading": {
+      "h": "871b86f0fc4c",
+      "t": "FilmCraft 能為訪談加上字幕嗎？"
+    },
+    "rev:filmcraft:story:captions.body": {
+      "h": "c2a9d1715544",
+      "t": "**可以，但字幕文字需要由您提供。**您可以直接輸入，或匯入 SRT 檔案。\n\nPremiere Pro 可以轉錄訪談內容，長片就能省下不少打字時間。不過我們還是得更正一些文字。\n\n在獨立版 FilmCraft Mac 應用程式中，更正內容和時間會一併帶到另一個 SRT 檔案。\n\n**更改格式後請檢查字幕設定。**設定可能會重設為 None，即使預覽中仍顯示字幕文字。"
+    },
+    "rev:filmcraft:story:captions.img[0].alt": {
+      "h": "c206ff8cb947",
+      "t": "FilmCraft 在《Tears of Steel》場景旁顯示字幕，字幕也出現在時間軸上"
+    },
+    "rev:filmcraft:story:captions.img[1].alt": {
+      "h": "ef14b4ed9e78",
+      "t": "Premiere Pro 顯示相同的《Tears of Steel》字幕場景"
+    },
+    "rev:filmcraft:story:captions.credit[0]": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "rev:filmcraft:story:captions.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:captions.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:color.heading": {
+      "h": "f9149fe4e729",
+      "t": "FilmCraft 不用外掛程式也能調整鏡頭色彩嗎？"
+    },
+    "rev:filmcraft:story:color.body": {
+      "h": "7f6ac7f101f3",
+      "t": "**基本校正可以。**示波器會放在鏡頭旁邊，和 Premiere 一樣，您可以在調整畫面時查看亮部。開發者的說明文件也介紹了分別調整陰影、中間調和亮部的色輪。\n\n**若要使用依賴 OpenFX 外掛程式的風格效果，就得重新製作。**FilmCraft 開發者表示，這個版本無法載入該外掛程式。"
+    },
+    "rev:filmcraft:story:color.img[0].alt": {
+      "h": "573734d267fc",
+      "t": "FilmCraft 在冰封瀑布鏡頭旁顯示示波器"
+    },
+    "rev:filmcraft:story:color.img[1].alt": {
+      "h": "1bf507add5f3",
+      "t": "Premiere Pro 在相同的冰封瀑布畫面旁顯示色彩控制項和示波器"
+    },
+    "rev:filmcraft:story:color.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:story:color.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:color.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:vertical.heading": {
+      "h": "f82264354917",
+      "t": "FilmCraft 能製作 TikTok 和 Reels 的直式影片嗎？"
+    },
+    "rev:filmcraft:story:vertical.body": {
+      "h": "01b017d8918b",
+      "t": "**可以，但請自行確認畫面取景。**直式工作區會為畫面提供專屬的直式面板，方便您確認標題在手機畫面上是否仍能完整顯示。\n\n將 16:9 影片填滿 9:16 畫面時，畫面寬度大約會裁掉三分之二。FilmCraft 開發者表示 Auto Reframe 的效果僅供參考，請確認主體仍在畫面中。"
+    },
+    "rev:filmcraft:story:vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "FilmCraft 中的直式極光影片，搭配三行標題"
+    },
+    "rev:filmcraft:story:vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "rev:filmcraft:story:vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "rev:filmcraft:story:audio.heading": {
+      "h": "6c18a3bb4008",
+      "t": "FilmCraft 有完整的混音器嗎？"
+    },
+    "rev:filmcraft:story:audio.body": {
+      "h": "86758d7e8008",
+      "t": "**有，而且使用起來會讓您想起 Premiere。**FilmCraft 的指南介紹了如何在播放時錄製推桿操作，再到時間軸上編輯。播放時，您可以把音樂音量調低，讓人聲更清楚。\n\n**請先確認您的音訊外掛程式。**FilmCraft 0.21.1 無法載入 VST3 或 Audio Units，因此依賴這些外掛程式的混音需要重新製作。"
+    },
+    "rev:filmcraft:story:audio.img[0].alt": {
+      "h": "876f51a69c01",
+      "t": "FilmCraft 開啟音訊混音器的畫面"
+    },
+    "rev:filmcraft:story:audio.img[1].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro 開啟音訊混音器的畫面"
+    },
+    "rev:filmcraft:story:audio.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:story:audio.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:audio.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:audio.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:filmcraft:story:audio.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:filmcraft:story:audio.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:audio.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:filmcraft:qa[0][0]": {
+      "h": "e36c18527d53",
+      "t": "FilmCraft 免費嗎？"
+    },
+    "rev:filmcraft:qa[0][1]": {
+      "h": "b30fe5369fb5",
+      "t": "是。FilmCraft 是開源軟體，沒有訂閱費用。Adobe 美國個人版 Premiere 方案每月 $22.99，需承諾按年訂閱並按月付款。"
+    },
+    "rev:filmcraft:qa[0][2]": {
+      "h": "15b73ecde154",
+      "t": "Adobe 的 Premiere 方案"
+    },
+    "rev:filmcraft:qa[1][0]": {
+      "h": "99e1c2e7420b",
+      "t": "我可以保留 Premiere 的快捷鍵嗎？"
+    },
+    "rev:filmcraft:qa[1][1]": {
+      "h": "bfc6ca2de579",
+      "t": "FilmCraft 的指南列出一些熟悉的按鍵，例如用 Q 和 W 執行波紋修剪。您可以在快捷鍵編輯器中更改按鍵設定，並檢查是否有衝突。"
+    },
+    "rev:filmcraft:qa[1][2]": {
+      "h": "2dcd6b479687",
+      "t": "FilmCraft 的剪輯控制項"
+    },
+    "rev:filmcraft:qa[2][0]": {
+      "h": "43ddd11d03d0",
+      "t": "當機後可以復原剪輯嗎？"
+    },
+    "rev:filmcraft:qa[2][1]": {
+      "h": "0ba790c97d64",
+      "t": "FilmCraft 開發者表示，軟體會自動儲存，並保留近期變更的記錄。我們沒有刻意讓軟體當機來測試復原功能。重要專案請另外備份。"
+    },
+    "rev:filmcraft:qa[2][2]": {
+      "h": "f15928b0e461",
+      "t": "FilmCraft 的儲存與復原說明"
+    },
+    "rev:filmcraft:qa[3][0]": {
+      "h": "0cbc871fe37d",
+      "t": "我的相機影片能在 Windows 或 Linux 上開啟嗎？"
+    },
+    "rev:filmcraft:qa[3][1]": {
+      "h": "848c411cefdf",
+      "t": "請檢查錄影設定。FilmCraft 開發者表示，在 0.21.1 版本中，播放 10-bit 4:2:2 H.264 和 HEVC 需要相容的 Mac。開始剪輯前，請先試播每台相機拍攝的片段。"
+    },
+    "rev:filmcraft:qa[3][2]": {
+      "h": "da505dafc6e6",
+      "t": "FilmCraft 支援的相機格式限制"
+    },
+    "rev:filmcraft:qa[4][0]": {
+      "h": "70f21d5e7e69",
+      "t": "我可以將 Final Cut Pro 時間軸匯入 FilmCraft 嗎？"
+    },
+    "rev:filmcraft:qa[4][1]": {
+      "h": "6cdda9ea9c8a",
+      "t": "我們在 FilmCraft 網頁版中開啟了 11 個公開的 FCPXML 檔案，沒有一個能在主時間軸上保留標題。Apple 列出的匯出格式為 FCPXML 1.13 到 1.15。FilmCraft 0.21.1 列出的版本為 1.9 到 1.11。請保留您的素材庫和原始影片。"
+    },
+    "rev:filmcraft:qa[4][2]": {
+      "h": "f45c18b9eaf6",
+      "t": "FilmCraft 支援的時間軸格式"
+    },
+    "rev:filmcraft:note:prproj": {
+      "h": "8b8a70ab789f",
+      "t": "FilmCraft web 0.21.1 不支援 Premiere 專案檔。開發者提到，較新的測試版本支援部分匯入功能，但我們尚未試用。"
+    },
+    "rev:filmcraft:note:multicam": {
+      "h": "28968540b9fc",
+      "t": "FilmCraft 的說明文件介紹了多機剪輯功能。我們在 Premiere 中找到了多機控制項，但沒有實際切換攝影機畫面。"
+    },
+    "rev:filmcraft:note:nest": {
+      "h": "f552db1ad90a",
+      "t": "FilmCraft 的指南介紹了巢狀序列。在 Premiere 中，我們查看了將片段巢狀化的控制項。"
+    },
+    "rev:filmcraft:note:mixer": {
+      "h": "51d4fba362f7",
+      "t": "FilmCraft 的指南介紹了在播放時錄製推桿操作。我們在 Premiere 中找到了錄製控制項，但沒有實際錄製混音。"
+    },
+    "rev:filmcraft:note:loudness": {
+      "h": "7f4801634032",
+      "t": "FilmCraft 在混音器中列出響度計。我們在 Premiere 中找到了響度計，但沒有實際測量混音。"
+    },
+    "rev:filmcraft:note:captions": {
+      "h": "9c29522ac4ee",
+      "t": "Premiere 轉錄了語音，但有些地方需要更正。FilmCraft 0.21.1 需要您輸入或匯入字幕。開發者表示，較新的測試版本加入了轉錄功能。"
+    },
+    "rev:filmcraft:note:cutout": {
+      "h": "fba8e8c27b6b",
+      "t": "Premiere 的 Object Mask 在單一影格中框出了人物。我們沒有檢查追蹤功能。FilmCraft 沒有這項工具。其網頁版的 Ultra Key 移除了繪製圖形上的純色綠色背景，但柔化邊緣變窄，還帶有些微色偏。"
+    },
+    "rev:filmcraft:note:steady": {
+      "h": "d83bdab4760b",
+      "t": "FilmCraft 的開發者將穩定器描述為二維穩定器。依賴它之前，請先用自己的手持影片測試。"
+    },
+    "rev:filmcraft:note:linux": {
+      "h": "66228b4c5cf7",
+      "t": "FilmCraft 的開發者表示，Windows 和 Linux 版的測試不如 macOS 版充分。"
+    },
+    "rev:filmcraft:note:exchange": {
+      "h": "892995a26565",
+      "t": "我們從 Premiere 匯出 12 個時間軸，沒有一個能在 FilmCraft 網頁版中正確開啟。它雖然能開啟時間軸，卻無法連結其中的片段。Premiere 重新開啟自己的 OpenTimelineIO 和 AAF 匯出檔時，色彩調整都不見了。FilmCraft 命令列工具重新開啟自己的 Final Cut Pro 7 XML 和 AAF 匯出檔時，兩者都少了一個標題。"
+    },
+    "rev:filmcraft:note:srt": {
+      "h": "4aff05524945",
+      "t": "Premiere 和 FilmCraft 網頁版都能匯入及儲存 SRT 字幕。網頁版也能將字幕燒錄到帶有聲音的 MP4 和 MOV 匯出檔中。"
+    },
+    "rev:filmcraft:note:color": {
+      "h": "63ec8fc82029",
+      "t": "我們試用了 Premiere 的色輪和示波器。在 FilmCraft 中，我們看到了示波器，並參閱文件了解它的色輪。"
+    },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "Premiere Pro 在美國的年約月繳方案每月 $22.99。查詢日期：2026 年 12 月。"
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "2027 年最佳 Premiere Pro 免費替代方案"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "開啟北極挪威旅行影片的 Premiere Pro"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "Premiere Pro 的色彩工具與冰凍瀑布畫面並列"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Premiere Pro 顯示《Tears of Steel》場景字幕"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "開啟音訊混音器的 Premiere Pro"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "t": "適合在 Linux 上使用完整剪輯軟體"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "t": "適合剪輯長時間錄影且不損失畫質"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "標題和主體都能放進手機畫面嗎？"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "7ae689a3aab7",
+      "t": "**將寬畫面填滿直向畫面時，寬度約有三分之二會被裁掉。**在 Mac 版 FilmCraft 中，「Vertical」工作區會顯示標題是否仍能完整呈現。開發者表示，自動重新構圖只是近似效果，因此請檢查主體是否全程都在畫面中。"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "FilmCraft 中的直向極光影片，搭配三行標題"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "hl:filmcraft[0].text": {
+      "h": "59e0fe01512f",
+      "t": "我一直用 filmcraft 剪輯影片，目前沒有遇到問題。"
+    },
+    "hl:filmcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:filmcraft[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "但我試了又試，還是無法讓 FilmCraft 重新連結媒體，雖然它的「Relink」對話方塊看起來非常熟悉。"
+    },
+    "hl:filmcraft[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition，2026"
+    },
+    "gr:reviews/filmcraft:FilmCraft:Performance.s": {
+      "h": "782e86679fa1",
+      "t": "我們無法完成 Premiere Pro 和 FilmCraft 的公平速度測試。我們只測了兩個小步驟，而評分需要測試三項共同工作。"
+    },
+    "gr:reviews/filmcraft:FilmCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    },
+    "gr:reviews/filmcraft:Premiere Pro:Development.s": {
+      "h": "0de17dbb2dc9",
+      "t": "Adobe 公開的開發者說明列出新的 Premiere 版本，但沒有發布日期，因此我們無法計算它每月更新的次數。"
+    },
+    "gr:reviews/filmcraft:Premiere Pro:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
+      "h": "782e86679fa1",
+      "t": "我們無法完成 Premiere Pro 和 FilmCraft 的公平速度測試。我們只測了兩個小步驟，而評分需要測試三項共同工作。"
+    },
+    "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    }
+  }
+}

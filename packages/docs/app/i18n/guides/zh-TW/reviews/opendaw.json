@@ -1,0 +1,464 @@
+{
+  "units": {
+    "rev:opendaw:title": {
+      "h": "2f6dd37b6838",
+      "t": "openDAW 評測：免費的瀏覽器工作室能在 2027 年取代 Ableton Live 嗎？"
+    },
+    "rev:opendaw:desc": {
+      "h": "6dbc07571d1e",
+      "t": "openDAW 是免費的瀏覽器音樂工作室，內建樂器和片段啟動功能，但不支援 VST 外掛程式，也沒有多次錄音人聲合成編輯功能。"
+    },
+    "rev:opendaw:edition": {
+      "h": "62d1076aaee2",
+      "t": "Agent-Native 版本 · openDAW Studio，組建版本 8984bf5"
+    },
+    "rev:opendaw:v.intro": {
+      "h": "63bfa23e5ad1",
+      "t": "openDAW 是免費的瀏覽器音樂工作室，在 Mac、Windows 和 Linux 上都能使用，內建樂器和片段啟動功能。和 Ableton Live 不同，它無法載入 VST 外掛程式，而且 **Agent-Native 版本會封鎖麥克風和 MIDI 鍵盤輸入**，並在自己的位置保留一份專案副本。"
+    },
+    "rev:opendaw:v.good[0]": {
+      "h": "93386c804ca7",
+      "t": "**內建樂器免費提供。** 鼓、合成器和效果器都已附上，不必額外安裝或購買授權。"
+    },
+    "rev:opendaw:v.good[1]": {
+      "h": "f9935ffae516",
+      "t": "**可在 Mac、Windows 和 Linux 的瀏覽器中使用。** 不論使用哪種作業系統，大家都能使用同一個工作室；網站也能匯出可攜式專案封裝檔 (.odb)。"
+    },
+    "rev:opendaw:v.good[2]": {
+      "h": "d48b4cf5049b",
+      "t": "**支援速度自動化。** 編曲可以隨時間改變速度，不必全程維持同一個 BPM。"
+    },
+    "rev:opendaw:v.bad[0]": {
+      "h": "008062e66503",
+      "t": "**無法載入您的 VST 外掛程式。** openDAW 使用瀏覽器版 WebCLAP 外掛程式，因此以 VST 合成器為主的歌曲需要先匯出音訊，或改用其他音源。"
+    },
+    "rev:opendaw:v.bad[1]": {
+      "h": "444171d90fe0",
+      "t": "**Agent-Native 版本會封鎖硬體輸入。** 只有在 openDAW 網站上才能錄製麥克風和 MIDI 鍵盤。"
+    },
+    "rev:opendaw:v.bad[2]": {
+      "h": "924d4c098ce3",
+      "t": "**網站和 Agent-Native 版本各自保留專案副本。** 請儲存專案封裝檔 (.odb)，以保留一份自己的副本。"
+    },
+    "rev:opendaw:choice": {
+      "h": "46f62d2ec96f",
+      "t": "在瀏覽器中開啟的免費音樂工作室"
+    },
+    "rev:opendaw:reason": {
+      "h": "67f91bfbf280",
+      "t": "openDAW 可以用內建樂器免費製作節奏和完整編曲，但無法載入您已經擁有的 VST 外掛程式。"
+    },
+    "rev:opendaw:headline": {
+      "h": "9ad1b61e16b5",
+      "t": "openDAW 搭配 Ableton Live 使用起來如何？"
+    },
+    "rev:opendaw:body": {
+      "h": "4220e2e7a0b6",
+      "t": "**如果您會在 Ableton Live 中啟動片段，openDAW 用起來會很熟悉。** 就像 Session View 一樣，您可以把各個聲部編排成片段，並同時啟動一組片段，因此能測試不同的貝斯線搭配鼓組的效果，也能安排哪些聲部在副歌進入。"
+    },
+    "rev:opendaw:result": {
+      "h": "085d155b933e",
+      "t": "完成的混音可以匯出成音訊；保留 openDAW 專案則能繼續編輯音符、調性和速度。"
+    },
+    "rev:opendaw:snag": {
+      "h": "2d514537ea2a",
+      "t": "openDAW 不提供 VST 樂器，而是使用瀏覽器版 WebCLAP 外掛程式。"
+    },
+    "rev:opendaw:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:opendaw:tradeoff": {
+      "h": "9933e9685626",
+      "t": "**人聲合成編輯是明顯的不足。** Ableton Live 可以從多次錄音中挑出最好的部分，組成一段人聲；openDAW 網站則會把每次錄音放在不同音軌，而 Agent-Native 版本完全封鎖麥克風輸入。"
+    },
+    "rev:opendaw:takeaway": {
+      "h": "c6a734ceeebe",
+      "t": "**如果您要用內建樂器製作節奏和編曲，請選 openDAW。** 要錄製人聲或使用 MIDI 鍵盤演奏，請用網站版。\n\n**如果您依賴 VST 外掛程式，或會從多次錄音中組合人聲，請繼續使用 Ableton Live。**"
+    },
+    "rev:opendaw:perf": {
+      "h": "8882351fc835",
+      "t": "我們在 Helio 匯入包含 24,000 個音符的 MIDI 歌曲只花了 0.2 秒；openDAW 則花了 3.7 秒，時間包含開啟音符編輯器。選取全部 24,000 個音符並上移一個半音，Helio 花了 0.3 秒，openDAW 花了 8.2 秒。使用相同的 SoundFont 將 125 秒的歌曲匯出為 16-bit、48 kHz 立體聲 WAV，Helio 花了 0.6 秒，openDAW 花了 26.8 秒。我們在沒有顯示卡的 Linux 上進行測試。這次沒有測 Ableton Live，因為我們沒有已登入的版本。"
+    },
+    "rev:opendaw:method[0][0]": {
+      "h": "8e84ecfc1894",
+      "t": "Ableton Live 是其自有格式的參考標準，因此我們沒有另外測試。在「整體」項目中，將它視為滿分。"
+    },
+    "rev:opendaw:cred[0].text": {
+      "h": "693cd19b74b9",
+      "t": "Ableton 和 Live 是 Ableton AG 的商標；該公司與本指南無關。"
+    },
+    "rev:opendaw:compat.heading": {
+      "h": "5e222c326963",
+      "t": "我可以在 openDAW 中開啟 Ableton Live 歌曲嗎？"
+    },
+    "rev:opendaw:compat.body": {
+      "h": "07d3a2981865",
+      "t": "如果您想改寫一段貝斯線，請在 Live 中將它的片段匯出為 MIDI。若要保留合成器的音色，請將音軌匯出為音訊，並讓每個音訊軌從同一個時間點開始，這樣它們在 openDAW 中就能對齊。"
+    },
+    "rev:opendaw:compat.evidence": {
+      "h": "d33da6dbf2f9",
+      "t": "從 Ableton Live 匯出音訊和 MIDI"
+    },
+    "rev:opendaw:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "可帶過來的內容"
+    },
+    "rev:opendaw:compat.table.takeaway": {
+      "h": "a248f37686bc",
+      "t": "保留您的 Ableton Live Set，並將各個部分以 MIDI 和對齊的音訊軌移過來。"
+    },
+    "rev:opendaw:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:opendaw:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用前須知"
+    },
+    "rev:opendaw:compat.table.row[0].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "不支援"
+    },
+    "rev:opendaw:compat.table.row[0].c[1]": {
+      "h": "68143847b83e",
+      "t": "openDAW 無法開啟 Live Set；原本的裝置和場景格仍會留在 Live 中。"
+    },
+    "rev:opendaw:compat.table.row[1].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "不支援"
+    },
+    "rev:opendaw:compat.table.row[1].c[1]": {
+      "h": "5bd095587b86",
+      "t": "openDAW 的手冊介紹的是 WebCLAP 外掛程式，這類外掛程式是為瀏覽器設計的。"
+    },
+    "rev:opendaw:compat.table.row[2].c[0]": {
+      "h": "1816cb463e84",
+      "t": "可以儲存"
+    },
+    "rev:opendaw:compat.table.row[2].c[1]": {
+      "h": "75342243fbdb",
+      "t": "openDAW 網站和 Agent-Native Mac 應用程式都能儲存專案。我們尚未確認它能否在另一台 Mac 上連同音色一起開啟。"
+    },
+    "rev:opendaw:story:beats.heading": {
+      "h": "113ab4a49d16",
+      "t": "不買音色也能做節奏嗎？"
+    },
+    "rev:opendaw:story:beats.b[0].t[0]": {
+      "h": "47702a097ad9",
+      "t": "**可以。openDAW 內建鼓、合成器和效果器。** 這裡的鼓、低音合成器和鍵盤聲部都放在時間軸上，鼓的音符則在下方編輯器中開啟。"
+    },
+    "rev:opendaw:story:beats.b[1].t[0]": {
+      "h": "fd532d5fff3f",
+      "t": "**如果您的節奏仰賴已經擁有的 VST 合成器，請繼續使用 Ableton Live。** openDAW 無法載入它。"
+    },
+    "rev:opendaw:story:beats.b[2].img[0].alt": {
+      "h": "789322f20411",
+      "t": "openDAW 中的節奏製作畫面，時間軸上有鼓、低音合成器和鍵盤聲部；下方開啟鼓的音符編輯器，並選取每隔一個的踩鈸音符"
+    },
+    "rev:opendaw:story:beats.credit[0]": {
+      "h": "4ada623e3d76",
+      "t": "openDAW Studio (AGPL-3.0-or-later)"
+    },
+    "rev:opendaw:story:edit-a-melody.heading": {
+      "h": "00201b2383d7",
+      "t": "編輯旋律容易嗎？"
+    },
+    "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
+      "h": "b34638fd221f",
+      "t": "**不用重彈整個聲部，也能修正彈錯的音符。** 每個音符的音高、時間和音量都能個別調整。"
+    },
+    "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
+      "h": "3e3fcaf1b9db",
+      "t": "這只適用於由音符組成的聲部。錄製的人聲或吉他是音訊，您可以剪輯或移動它，但無法更改其中的音符。"
+    },
+    "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
+      "h": "727852851c28",
+      "t": "如果您會從多次錄音中挑選最好的部分來製作人聲，Ableton Live 會更適合，因為它能把這些部分合成一段人聲。"
+    },
+    "rev:opendaw:story:edit-a-melody.b[3].img[0].alt": {
+      "h": "1bf48e60c1d0",
+      "t": "openDAW 音符編輯器中開啟的旋律，並選取一個音符"
+    },
+    "rev:opendaw:story:edit-a-melody.credit[0]": {
+      "h": "4ada623e3d76",
+      "t": "openDAW Studio (AGPL-3.0-or-later)"
+    },
+    "rev:opendaw:story:vst-instruments.heading": {
+      "h": "f4e97b8afc2d",
+      "t": "我可以從 Ableton Live 移過來哪些內容？"
+    },
+    "rev:opendaw:story:vst-instruments.b[0].t[0]": {
+      "h": "68c49171cafc",
+      "t": "**您可以帶過來音色和音符，但無法帶過 Live 專案本身。** Import 選單列出音訊檔、壓縮的分軌檔和 DAWproject 檔等格式，但沒有 Ableton Live 專案選項。"
+    },
+    "rev:opendaw:story:vst-instruments.b[1].t[0]": {
+      "h": "92dd836a5daa",
+      "t": "若要保留合成器的音色，請將 Live 中的每個音軌匯出為音訊，並讓它們都從同一個時間點開始。"
+    },
+    "rev:opendaw:story:vst-instruments.b[2].t[0]": {
+      "h": "0ce11265e36c",
+      "t": "想改寫的聲部也請匯出 MIDI，再從 openDAW 音軌自己的選單中加入。若要更改原本的合成器音色設定，請回到 Live Set。"
+    },
+    "rev:opendaw:story:vst-instruments.b[3].img[0].alt": {
+      "h": "19211d5abd23",
+      "t": "openDAW 的 Import 選單畫面，列出 Audio Files、Stems (Zip)、Neural Demux、Soundfont Files、Preset Bundle 和 DAWproject"
+    },
+    "rev:opendaw:story:vst-instruments.credit[0]": {
+      "h": "4ada623e3d76",
+      "t": "openDAW Studio (AGPL-3.0-or-later)"
+    },
+    "rev:opendaw:story:saving.heading": {
+      "h": "23e1af8659df",
+      "t": "如何把歌曲帶到另一台電腦？"
+    },
+    "rev:opendaw:story:saving.b[0].t[0]": {
+      "h": "878f69f2a7dc",
+      "t": "**請將歌曲儲存為專案封裝檔 (.odb)。** openDAW 網站和 Agent-Native Mac 應用程式都能這麼做，而且音符仍可編輯。"
+    },
+    "rev:opendaw:story:saving.b[1].t[0]": {
+      "h": "2ab2826173fb",
+      "t": "除此之外，Agent-Native 版本會在自己的使用者資料夾中保留專案和匯入的音色。"
+    },
+    "rev:opendaw:story:saving.b[2].t[0]": {
+      "h": "1ad6e6f2d328",
+      "t": "我們尚未確認專案封裝檔能否在另一台 Mac 上連同音色一起開啟，因此也請儲存完成的音訊混音。"
+    },
+    "rev:opendaw:qa[0][0]": {
+      "h": "5b61a74386bf",
+      "t": "openDAW 真的免費嗎？"
+    },
+    "rev:opendaw:qa[0][1]": {
+      "h": "ad07ac23de56",
+      "t": "是的。openDAW 免費且採用開放原始碼。Ableton Live Intro 通常售價 $99，最多可使用 16 個音軌。"
+    },
+    "rev:opendaw:qa[0][2]": {
+      "h": "616de3ffaca3",
+      "t": "Ableton 的價格"
+    },
+    "rev:opendaw:qa[1][0]": {
+      "h": "46d768c3fdb0",
+      "t": "openDAW 可以使用我的 MIDI 鍵盤或麥克風嗎？"
+    },
+    "rev:opendaw:qa[1][1]": {
+      "h": "ecca84486600",
+      "t": "**僅限 openDAW 網站**，該網站支援音訊和 MIDI 輸入。Agent-Native 版本會封鎖這兩種裝置。"
+    },
+    "rev:opendaw:qa[1][2]": {
+      "h": "e6e02cb6eae6",
+      "t": "在 openDAW 錄音"
+    },
+    "rev:opendaw:qa[2][0]": {
+      "h": "0c9afc13f39b",
+      "t": "openDAW 沒有網路也能用嗎？"
+    },
+    "rev:opendaw:qa[2][1]": {
+      "h": "03f0409f9a23",
+      "t": "Agent-Native 版本會在本機執行軟體樂器並使用您自己的音訊檔案，但會封鎖線上取樣音源和雲端服務。有位使用者曾在沒有網路連線時嘗試使用網站，結果只看到空白頁面。"
+    },
+    "rev:opendaw:qa[2][2]": {
+      "h": "8c1086039d84",
+      "t": "Agent-Native 版本的變更"
+    },
+    "rev:opendaw:qa[3][0]": {
+      "h": "0861693c1450",
+      "t": "兩個人可以一起用 openDAW 製作同一首歌嗎？"
+    },
+    "rev:opendaw:qa[3][1]": {
+      "h": "ce1ec74951b6",
+      "t": "可以，在 openDAW 網站上使用他們稱為 live room 的功能。Agent-Native 版本沒有這項功能。"
+    },
+    "rev:opendaw:qa[3][2]": {
+      "h": "79197496a540",
+      "t": "openDAW 的 live room"
+    },
+    "rev:opendaw:qa[4][0]": {
+      "h": "859f8d358929",
+      "t": "openDAW 適合初學者嗎？"
+    },
+    "rev:opendaw:qa[4][1]": {
+      "h": "cd391f7bcfba",
+      "t": "**適合不想設定就開始製作節拍的人。**內建樂器、效果器和逐步操作手冊，讓您不用安裝外掛程式就能在瀏覽器中開始使用。"
+    },
+    "rev:opendaw:qa[4][2]": {
+      "h": "b7af3c15b9d8",
+      "t": "openDAW 的指南"
+    },
+    "rev:opendaw:rep:fb[0].love": {
+      "h": "49bca77b56cc",
+      "t": "**有一個團體改變了他們的寫歌方式。**他們會在 Session View 中嘗試不同點子，等到混音時才決定歌曲順序。"
+    },
+    "rev:opendaw:rep:fb[0].miss": {
+      "h": "98e3f98ff03b",
+      "t": "**舞台演出時，穩定性很重要。**有位音樂人表示，幾乎每次使用都會當機。另一位則表示在 Linux 上執行 Live 時遇到問題。"
+    },
+    "rev:opendaw:rep:fb[0].q[0].text": {
+      "h": "228922e2b354",
+      "t": "我很喜歡 Ableton，也常常用，但它幾乎每次使用都會當機，真的讓人受不了"
+    },
+    "rev:opendaw:rep:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "rev:opendaw:rep:fb[0].q[1].text": {
+      "h": "13f1b7027d87",
+      "t": "我把音樂製作當成嗜好，但 Ableton Live 在 Linux 上不太好用"
+    },
+    "rev:opendaw:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:opendaw:rep:fb[1].love": {
+      "h": "112a6807a4cf",
+      "t": "**有位音樂人特別提到樂器，**尤其欣賞 openDAW 模擬實體聲音的方式。"
+    },
+    "rev:opendaw:rep:fb[1].miss": {
+      "h": "0ff4292fe24b",
+      "t": "**對某些音樂人來說，VST 支援很重要。**有位使用者表示，要能使用 openDAW 就得支援 VST。"
+    },
+    "rev:opendaw:rep:fb[1].q[0].text": {
+      "h": "c00683519457",
+      "t": "我沒看到任何資訊表示它支援 VST"
+    },
+    "rev:opendaw:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:opendaw:rep:fb[1].q[1].text": {
+      "h": "76f048dc4eec",
+      "t": "我試著關閉網路，但 figma 和 openDAW 都只顯示空白頁面"
+    },
+    "rev:opendaw:rep:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:opendaw:note:loops": {
+      "h": "6f39d6aa29ab",
+      "t": "兩者都能在歌曲播放時啟動和停止一組組片段。"
+    },
+    "rev:opendaw:note:midi-keyboard": {
+      "h": "a215f93907d4",
+      "t": "openDAW 網站可以錄製 MIDI 鍵盤。Agent-Native 版本會封鎖硬體 MIDI。"
+    },
+    "rev:opendaw:note:warping": {
+      "h": "69201832dffb",
+      "t": "Ableton Live 將這項功能稱為 warping。openDAW 也能拉伸音訊，讓它跟上節拍速度。"
+    },
+    "rev:opendaw:note:takes": {
+      "h": "e79fc3bb7785",
+      "t": "Ableton Live 可讓您從每次錄音中挑選最佳片段，組成一次完整演出。openDAW 網站會將每次錄音各自保留在不同音軌上。Agent-Native 版本無法錄製麥克風或 MIDI 鍵盤。"
+    },
+    "rev:opendaw:note:controller": {
+      "h": "35b3b0f1a813",
+      "t": "在 openDAW 中，您可以將旋鈕或打擊墊連結到螢幕上的控制項。Agent-Native 版本不支援。"
+    },
+    "rev:opendaw:note:notes": {
+      "h": "a018efdefac3",
+      "t": "在 openDAW 中，您可以一次輸入一個音符來編寫樂句。"
+    },
+    "rev:opendaw:note:automation": {
+      "h": "aacc761c06aa",
+      "t": "openDAW 也能隨時間改變節拍速度。"
+    },
+    "rev:opendaw:note:mix-export": {
+      "h": "bcf5b2f84263",
+      "t": "兩者都能將完成的混音儲存成音訊檔案。"
+    },
+    "rev:opendaw:note:vst": {
+      "h": "6b057305ddb1",
+      "t": "openDAW 改用 WebCLAP 外掛程式，這類外掛是專為瀏覽器打造。"
+    },
+    "rev:opendaw:note:linux": {
+      "h": "196cb3492719",
+      "t": "openDAW 在瀏覽器中執行。"
+    },
+    "rev:opendaw:note:phone": {
+      "h": "1ff08e141499",
+      "t": "openDAW 的開發者表示，它需要電腦螢幕，無法在手機上執行。"
+    },
+    "rev:opendaw:note:arpeggios": {
+      "h": "412321a6a9cd",
+      "t": "兩者都有一種裝置，可以將按住的和弦逐音播放。"
+    },
+    "orig:ableton-live:plans": {
+      "h": "409e6b7bd083",
+      "t": "Ableton Live 12 Intro 的一般價格為 $99，可使用最多 16 個音軌。我們在 2026 年 12 月查看時，Ableton 列出的限時價格是 $79。其他版本還有 Standard 和 Suite。"
+    },
+    "orig:ableton-live:guideLink": {
+      "h": "504640f4c1a1",
+      "t": "查看所有 Ableton Live 替代方案"
+    },
+    "orig:ableton-live:slides[0].alt": {
+      "h": "67ecce9ea9c8",
+      "t": "Ableton Live 12 的 Session View，上方是彩色片段格，下方是裝置鏈"
+    },
+    "orig:ableton-live:slides[0].caption": {
+      "h": "693cd19b74b9",
+      "t": "Ableton 和 Live 是 Ableton AG 的商標，本指南與該公司無關。"
+    },
+    "orig:ableton-live:perf.summary": {
+      "h": "8882351fc835",
+      "t": "Helio 匯入這首有 24,000 個音符的 MIDI 歌曲花了 0.2 秒，openDAW 則花了 3.7 秒，其中包含開啟音符編輯器的時間。全選 24,000 個音符並上移一個半音，Helio 花了 0.3 秒，openDAW 花了 8.2 秒。使用相同的 SoundFont 將這首 125 秒的歌曲輸出為 16-bit、48 kHz 立體聲 WAV，Helio 花了 0.6 秒，openDAW 花了 26.8 秒。我們在沒有顯示卡的 Linux 電腦上測試。這次測試不包含 Ableton Live，因為我們沒有已登入的版本。"
+    },
+    "orig:ableton-live:perf.scope": {
+      "h": "5c83404ed437",
+      "t": "三項 MIDI 和 WAV 工作各測試三輪的中位時間 · 2026 年 12 月 26 日"
+    },
+    "orig:ableton-live:perf.method": {
+      "h": "73aac1b1351c",
+      "t": "我們在 2026 年 12 月 26 日，於同一台 Ubuntu 24.04 Linux 電腦（8 核心、32 GB 記憶體、無顯示卡）上，測量 Helio 3.18（官方 GitHub 3.18 版本中的原生 Linux 桌面版）和 openDAW Studio（Chrome for Testing 159.0.8154.112 中的網頁版本 fd15acfc-48b9-4f13-b96c-326309ab7083）。Helio 透過本機 48 kHz 虛擬 JACK 伺服器輸出音訊。兩個應用程式都使用同一個自行製作的 CC0 Format 0 MIDI 檔案（24,000 個音符，編排成 2,000 個十二音和弦，速度為 120 BPM，長度 125 秒），以及同一個自行製作的 3 KB CC0 正弦波 SoundFont；計時開始前，我們先將 SoundFont 載入各應用程式內建的 SoundFont 播放器。每個應用程式都以交替順序將三項工作各執行三次，每次只開啟一個應用程式並使用全新設定檔，最後取中間的時間。每項工作每個應用程式可扣除 0.1 秒；只有至少一個應用程式花了一秒或更久的工作才會計分。匯入的計時從確認 MIDI 檔案開始，到鋼琴捲軸停止變動兩秒為止；在 openDAW 中，還包括等待檔案匯入時間軸，以及雙擊區域標題後等待音符編輯器開啟的時間。移調的計時包含在兩個應用程式中等待 Ctrl+A 和 Up arrow 生效的時間，直到鋼琴捲軸停止變動兩秒為止。輸出的計時包含音訊合成和將 24 MB WAV 檔案寫入磁碟的時間，不計檔案對話框的操作時間：在 Helio 中，從點擊 Render 到 WAV 檔案停止變動；在 openDAW 中，從點擊 Export 到 Save 按鈕出現，再加上在儲存視窗按下 Return 到 WAV 檔案停止變動的時間。"
+    },
+    "orig:ableton-live:perf.limits": {
+      "h": "a7f61670edb9",
+      "t": "我們在沒有顯示卡的 Linux 電腦上測試。Helio 在桌面作業系統上預設使用軟體繪圖；openDAW 的時間軸、鋼琴捲軸、MIDI 編輯和離線 WAV 混音輸出，則使用 2D 畫布和 CPU 音訊，而非 WebGL2。這次沒有測量 Ableton Live，因為我們沒有已登入的版本。每輪結束後，我們都檢查輸出的 WAV（16-bit、48 kHz 立體聲 PCM，125 秒），並輸出檢查用 MIDI 檔案，確認所有 24,000 個音符都上移了一個半音，且時間位置完整。我們檢查了全部 1,999 個密集和弦及 12 音頻譜，兩個應用程式都沒有漏掉音符；Helio 的預設 SoundFont 增益比 openDAW 大（RMS 為 -6.67 dBFS，削波峰值取樣佔 5.97%；openDAW 則為 -9.04 dBFS，削波 0.35%）。一位獨立 AI 讀者在不知道時間數據的情況下，評估了全部 24 張隨機排序的結果畫面，並通過 18 項檢查；他指出 openDAW 的鋼琴捲軸只在螢幕上顯示部分音高範圍，而且單看音高欄位無法證明移調結果（已透過輸出的 MIDI 檢查檔確認）。另一位獨立 AI 代理根據原始每輪檔案重新計算分數和逐一排除單輪的範圍。排除任一輪後，Helio 都維持 A（100 到 100），openDAW 都維持 D（4.5 到 4.8），而 Helio 在三項工作上都比較快。這項測試只涵蓋一首合成樂曲上的三項 MIDI 和 SoundFont 工作；我們沒有測量現場錄音、音訊 warping、VST 外掛程式或多音軌混音。"
+    },
+    "orig:ableton-live:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:ableton-live:st:helio-arpeggios.heading": {
+      "h": "426e359e7a27",
+      "t": "按住的和弦可以變成逐音播放的樂句嗎？"
+    },
+    "orig:ableton-live:st:helio-arpeggios.body": {
+      "h": "fd961ce53eb8",
+      "t": "Live 內建琶音器。**Helio 需要先有一個模式。**您可以從選取的音符建立模式，或透過 Arpeggio patterns 模組新增五種模式。試著用至少三個音符的和弦套用看看。復原即可還原和弦。"
+    },
+    "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "t": "Helio 選單中的五種琶音模式，從 Alberti 到 Up and down，旁邊是其中一種模式產生的音符"
+    },
+    "hl:opendaw[0].text": {
+      "h": "5b6b7e5efed2",
+      "t": "介面看起來很棒，我特別喜歡這些樂器，尤其是實體建模合成。"
+    },
+    "hl:opendaw[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "hl:opendaw[1].text": {
+      "h": "81ee2e0b4231",
+      "t": "這想法滿有意思的，但我沒看到任何資訊表示它支援 VST，也不確定瀏覽器應用程式能不能支援。若要讓它對我有用，我需要這項功能。"
+    },
+    "hl:opendaw[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "gr:reviews/opendaw:Ableton Live:Performance.s": {
+      "h": "b89f13cf6a1a",
+      "t": "我們沒有測量 Ableton Live，因為沒有已登入的版本。"
+    },
+    "gr:reviews/opendaw:Ableton Live:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/opendaw:openDAW:Development.s": {
+      "h": "aa05e71d6d24",
+      "t": "openDAW 首批附有日期的版本說明於 2026 年 11 月 30 日發布，我們沒有找到該日期之前任何附有日期的應用程式版本。"
+    },
+    "gr:reviews/opendaw:openDAW:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    }
+  }
+}

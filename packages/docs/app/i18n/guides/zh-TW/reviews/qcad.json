@@ -1,0 +1,508 @@
+{
+  "units": {
+    "rev:qcad:title": {
+      "h": "287113129276",
+      "t": "QCAD Community 評測：能取代 AutoCAD 嗎？"
+    },
+    "rev:qcad:desc": {
+      "h": "601036b7a2da",
+      "t": "QCAD Community 是一款免費的 2D 製圖應用程式，可用於 DXF 圖面和按比例縮放的 PDF。如果客戶需要 DWG 檔案或可編輯的圖紙配置，請繼續使用 AutoCAD。"
+    },
+    "rev:qcad:edition": {
+      "h": "d77e6fb7618e",
+      "t": "測試於 2026 年 12 月 · Linux（Debian 13.7）上的 QCAD Community 27.1.0.0"
+    },
+    "rev:qcad:v.intro": {
+      "h": "f1e0c4ee7a5e",
+      "t": "開始專案前，請先確認您使用的是哪個版本。標準下載包含限時的 Professional 試用版，因此試用期結束後，您一開始依賴的工具可能會消失。這篇評測介紹的是 Linux 上的 Community 版。"
+    },
+    "rev:qcad:v.good[0]": {
+      "h": "a5fb853fda42",
+      "t": "**依照尺寸繪圖。**直接輸入長度和角度，不必用目測對齊每個角落。"
+    },
+    "rev:qcad:v.good[1]": {
+      "h": "39261f9c189e",
+      "t": "**讓重複細節保持一致。**只要修改一次圖塊，就能更新該圖塊的所有副本。"
+    },
+    "rev:qcad:v.good[2]": {
+      "h": "7ac52987f4d0",
+      "t": "**以固定比例分享圖面。**您可以設定單張 PDF 圖紙的比例，不必縮小整張圖面來配合版面。"
+    },
+    "rev:qcad:v.bad[0]": {
+      "h": "00acc7c0c739",
+      "t": "**DWG 需要付費版本。**我們的免費版本顯示找不到 DWG 匯入器。QCAD 將 DWG 支援列在 Professional 版中，因此在試用期間開啟客戶檔案，可能會讓您產生錯誤印象。"
+    },
+    "rev:qcad:v.bad[1]": {
+      "h": "8bf0aadb2ab1",
+      "t": "**製作零件清單前，請先檢查符號所附的值。**在一塊鍵盤定位板上，五個屬性都保留在儲存的 DXF 中，但與圖塊的連結都遺失了。"
+    },
+    "rev:qcad:v.bad[2]": {
+      "h": "4be08e4478fc",
+      "t": "**保留原始圖紙。**儲存並重新開啟 DXF 後，兩個圖紙空間中的平面圖影像都消失了。圖紙視埠需要 Professional 版。"
+    },
+    "rev:qcad:choice": {
+      "h": "4ef850e4b64c",
+      "t": "用於 DXF 2D 圖面的免費開源 AutoCAD 替代方案"
+    },
+    "rev:qcad:reason": {
+      "h": "a4b73de8d06f",
+      "t": "QCAD Community 適合以 DXF 圖面或按比例縮放的 PDF 交付的 2D 工作。如果客戶需要可編輯的 DWG 或一組互相連結的圖紙，這類工作請繼續使用 AutoCAD。"
+    },
+    "rev:qcad:win.alt": {
+      "h": "f0f7287d8f08",
+      "t": "QCAD Community 中開啟的 Garden House 平面圖，圖層清單中選取了玻璃圖層"
+    },
+    "rev:qcad:slides[0].alt": {
+      "h": "f0f7287d8f08",
+      "t": "QCAD Community 中開啟的 Garden House 平面圖，圖層清單中選取了玻璃圖層"
+    },
+    "rev:qcad:slides[0].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].alt": {
+      "h": "ceee1c461c78",
+      "t": "QCAD Community 中的鍵盤定位板，開關孔上方有一條橘色邊線"
+    },
+    "rev:qcad:headline": {
+      "h": "3f1e6e17e8d2",
+      "t": "我的 AutoCAD 工作流程有多少能沿用？"
+    },
+    "rev:qcad:body": {
+      "h": "5e655bf2d2cc",
+      "t": "**隱藏圖層可清理檢視畫面，鎖定圖層則能保護已完成的圖面部分。**您可以用 Property Editor 查看選取線條的尺寸，再進行下一次切割。"
+    },
+    "rev:qcad:result": {
+      "h": "156c33301360",
+      "t": "**AutoCAD 快捷鍵不一定能沿用。**TR 會開始矩形選取，而不是修剪線條。修剪請使用 Trim 工具，畫圓請用 C2，畫平行線請用 LP。"
+    },
+    "rev:qcad:snag": {
+      "h": "bb1ef9e7f575",
+      "t": "如果按 Ctrl+Z 似乎沒有作用，請點一下圖面。在游標位於命令框時，我們的線條沒有變動。點選圖面後就能復原。"
+    },
+    "rev:qcad:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:qcad:tradeoff": {
+      "h": "97a2a1a006db",
+      "t": "**免費版本最適合處理單一圖面。**您可以修剪邊線、填充圓環，並以中心點旋轉複本。QCAD 將參照其他圖面的功能、具名標註樣式和圖紙視埠列在 Professional 版中。如果您的圖面需要連結檔案，請要求對方提供獨立完整的副本。許多缺少的功能是 AutoCAD 用於 3D 工作、連結表格和多圖紙專案的工具。若是平面圖或平面零件，請先看看圖層、圖塊、鎖點和 DXF。"
+    },
+    "rev:qcad:takeaway": {
+      "h": "438240d60ad3",
+      "t": "**我們會用 QCAD Community 製作獨立完整的 DXF 圖面和單頁 PDF。**如果您會輸入座標、重複使用相同細節，並自行控制最終列印效果，它就很適合。由於我們是以 AutoCAD 的專業工具（包括 3D 建模和圖紙集）進行比較，因此功能評分偏低。如果您只需要簡單的 2D 圖面，許多這類工具都用不上。\n\n**需要以 DWG 格式交付的工作，我們會繼續使用 AutoCAD。**如果您仰賴屬性或圖紙配置，請先從副本開始，並在決定使用前，於接收端應用程式檢查這些細節。"
+    },
+    "rev:qcad:feedback": {
+      "h": "656820ae877a",
+      "t": "我們在 Linux 上從原始碼建置 QCAD Community 27.1.0.0，並為 Qt 環境做了少量調整。我們用指令碼準備起始圖面，再於 QCAD 視窗中編輯。在平面圖圖片中，我們將玻璃部分設為青色，讓它和牆面更容易區分。我們測試了圖層、圖塊、鎖點、填充、環形複製、圖紙空間和檔案交換。在一份比例為 1:50 的 A3 PDF 中，預期為 272 mm 的 13.6 m 跨距實測為 272.1 mm。我們沒有實際列印。其他功能資訊來自 QCAD 的功能清單和公開原始碼，以及 Autodesk 的說明文件。\n\n在第一批 20 張圖面中，我們修改了 18 份 DXF 的顏色或圖層，並在 QCAD 中重新開啟 R15 副本。每份都保留了修改內容。我們比較了檢視畫面，也用指令碼檢查圖面資料。有一個檔案遺失了圖塊屬性的連結。兩份 DWG 都各測試失敗兩次。\n\n要通過相容性測試，圖面必須在 QCAD 和 AutoCAD 中都正確顯示，且只保留我們所做的修改。應用程式新增或移除的未使用項目，例如空圖層或多餘線型，也算是變更。QCAD Community 能開啟 20 份公開圖面中的 18 份，但無法開啟兩份 DWG，而且 20 份都未通過。AutoCAD 無法開啟一份由 QCAD 儲存的副本。在 12 份圖面中，圖面本身在兩個應用程式裡都顯示正確。QCAD Community 在 14 份副本中新增了空白頁籤，其中包括上述 12 份；在它儲存的 18 份副本中，有 17 份新增了未使用線型。AutoCAD 是自身格式的參考標準，因此我們沒有另外測試。它在整體項目中獲得滿分。\n\n功能評分將 QCAD Community 與 AutoCAD 的專業工具比較，並讓每個項目權重相同。五個項目各得半分，因為 QCAD 將這些功能列在 Professional 版中：DWG 檔案、沿路徑複製、標註樣式、圖紙視埠和連結圖面。Community 版不包含這些功能。這個評分不代表 QCAD Community 處理簡單 2D 圖面的能力。兩位受訪的 QCAD 使用者都沒有說明自己使用哪個版本。最後更新於 2026 年 12 月。"
+    },
+    "rev:qcad:perf": {
+      "h": "fd64d92ba47d",
+      "t": "在 Linux 上，CADCraft 用了 3.4 秒開啟圖面，並在 1.6 秒內完成四次縮放至畫面大小。LibreCAD 移動全部物件的速度最快，耗時 4.4 秒；CADCraft 用了 7 秒，QCAD Community 則接近 2 分鐘。"
+    },
+    "rev:qcad:perfText.summary": {
+      "h": "fd64d92ba47d",
+      "t": "在 Linux 上，CADCraft 用了 3.4 秒開啟圖面，並在 1.6 秒內完成四次縮放至畫面大小。LibreCAD 移動全部物件的速度最快，耗時 4.4 秒；CADCraft 用了 7 秒，QCAD Community 則接近 2 分鐘。"
+    },
+    "rev:qcad:perfText.scope": {
+      "h": "5fb123218d91",
+      "t": "單一圖面中三項工作的中位耗時，圖面含 300,000 個物件，每項測試三輪 · 2026 年 12 月 26 日"
+    },
+    "rev:qcad:perfText.method": {
+      "h": "b8d3eaaeda2e",
+      "t": "2026 年 12 月 26 日，我們在一台配備 16 個虛擬 CPU 和 NVIDIA L4 的 Ubuntu 24.04 雲端電腦上，將每項工作各執行三次。我們從開發者公開的程式碼建置 LibreCAD 2.2.1.7 和 QCAD Community 3.33.1。兩者都使用 Qt 5.15.13。我們使用相同的 28.8 MB DXF，內含 300,000 個物件和六個圖層。我們從開始開啟到整張圖面顯示完成計時，其中包含 LibreCAD 額外執行的 Zoom Auto 命令。我們將四次從局部放大畫面縮放至整張圖面的等待時間相加。移動操作則將選取全部物件、選擇 Move、輸入起點和終點並確認的等待時間相加，也包含開啟 LibreCAD 選單的時間。我們將全部物件向右移動 420 單位、向上移動 297 單位。每次命令後，我們都計時到最後一次可見變更。CADCraft 0.21.0 則在同一台 Linux 機器上的 Chrome for Testing 159.0.8154.112 中執行。QCAD 和 CADCraft 在開啟時都會顯示整張圖面。"
+    },
+    "rev:qcad:perfText.limits": {
+      "h": "26700de2da76",
+      "t": "三輪測試結果都列入計算。這項測試測量的是一張大型圖面。"
+    },
+    "rev:qcad:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "rev:qcad:perfText.short[cf892898046e]": {
+      "h": "2ae0db4c2931",
+      "t": "開啟圖面"
+    },
+    "rev:qcad:perfText.short[213e31f31244]": {
+      "h": "1bd1afb26bd3",
+      "t": "四次縮放至畫面大小"
+    },
+    "rev:qcad:perfText.short[05c15222c29f]": {
+      "h": "1ce303a3b27f",
+      "t": "移動全部物件"
+    },
+    "rev:qcad:compat.heading": {
+      "h": "badbf9f61a15",
+      "t": "可以把編輯過的圖面傳回 AutoCAD 嗎？"
+    },
+    "rev:qcad:compat.body": {
+      "h": "10f1f2856bbd",
+      "t": "**將編輯後的 DXF 和每張圖紙的 PDF 一起傳送。**決定進行完整專案前，請收件者檢查配置、查看圖塊上的屬性，並在 AutoCAD 中編輯一個物件。"
+    },
+    "rev:qcad:compat.evidence": {
+      "h": "b45e4afd314f",
+      "t": "比較 QCAD 兩種版本的檔案格式"
+    },
+    "rev:qcad:compat.table.rowLabel": {
+      "h": "166cdf6620cd",
+      "t": "AutoCAD 往返測試（18 份 DXF，2 份 DWG）"
+    },
+    "rev:qcad:compat.table.takeaway": {
+      "h": "4f0e12a2344e",
+      "t": "傳回圖面前，請先和收件者確認使用 DXF 2000。"
+    },
+    "rev:qcad:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:qcad:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用預期"
+    },
+    "rev:qcad:compat.table.row[0].c[0]": {
+      "h": "55193326e080",
+      "t": "免費版本沒有匯入器"
+    },
+    "rev:qcad:compat.table.row[0].c[1]": {
+      "h": "df6c81e4c093",
+      "t": "請對方提供 DXF 副本。Community 版無法開啟任何 R14 DWG，即使再試一次也不行。QCAD 將 DWG 支援列在 Professional 版中。"
+    },
+    "rev:qcad:compat.table.row[1].c[0]": {
+      "h": "f53197346051",
+      "t": "部分可開啟"
+    },
+    "rev:qcad:compat.table.row[1].c[1]": {
+      "h": "56c6712d782e",
+      "t": "我們的免費版本能開啟部分以 DXF 2018 儲存的圖面。「Save As」只提供 DXF 2000 (R15)，因此請確認收件者能接受以此版本傳回。"
+    },
+    "rev:qcad:compat.table.row[2].c[0]": {
+      "h": "734233f14d7d",
+      "t": "0/20 份完全相同的副本"
+    },
+    "rev:qcad:compat.table.row[2].c[1]": {
+      "h": "4ba1664461ca",
+      "t": "QCAD 開啟了 20 份公開圖面中的 18 份，另外兩份是 DWG。在 12 份圖面中，圖面本身在兩個應用程式裡都顯示正確。AutoCAD 無法開啟一份由 QCAD 儲存的副本。QCAD 在 14 份副本中新增了空白頁籤，並在 17 份中新增了未使用線型。"
+    },
+    "rev:qcad:story:keyboard-drafting.heading": {
+      "h": "aa7a89ae809d",
+      "t": "鍵盤製圖有多精準？"
+    },
+    "rev:qcad:story:keyboard-drafting.body": {
+      "h": "651471646ace",
+      "t": "繪製直線區段時，輸入座標、長度和角度就能精確放置每個角落。切換回滑鼠操作時需要多加留意。新增標註前，請等到交點標記出現，否則可能會量錯點。"
+    },
+    "rev:qcad:story:keyboard-drafting.img[0].alt": {
+      "h": "037f87deb4d7",
+      "t": "QCAD 中的一條短邊有紅色和藍色控制點，定位板下方顯示命令紀錄"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:story:repeated-holes.heading": {
+      "h": "fdff40643337",
+      "t": "可以一次修改所有重複零件嗎？"
+    },
+    "rev:qcad:story:repeated-holes.body": {
+      "h": "cee1ba104bed",
+      "t": "**修改一次圖塊，所有副本都會套用變更。**零件形狀改變時，這能省下時間。如果間距也變了，您就得重新排列環形圖案，因為每個副本的位置都獨立設定。"
+    },
+    "rev:qcad:story:repeated-holes.img[0].alt": {
+      "h": "15e753a95607",
+      "t": "QCAD 中，孔洞環繞著中心孔。右上方的孔洞已選取，Property Editor 顯示旋轉角度為 315°"
+    },
+    "rev:qcad:story:repeated-holes.img[1].alt": {
+      "h": "b7a43c22fef1",
+      "t": "QCAD 中背板上的兩個內嵌零件，其中一個以黃色選取"
+    },
+    "rev:qcad:story:repeated-holes.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:repeated-holes.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:qcad:story:repeated-holes.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:story:scaled-sheets.heading": {
+      "h": "c0ef1a7ee537",
+      "t": "可以信賴 PDF 的比例圖面嗎？"
+    },
+    "rev:qcad:story:scaled-sheets.body": {
+      "h": "a28a91336370",
+      "t": "QCAD 在單頁 PDF 上維持了正確比例，但固定比例可能會讓圖面超出可列印邊界。送印前請先檢查圖框。"
+    },
+    "rev:qcad:story:scaled-sheets.img[0].alt": {
+      "h": "7650d8ca33c2",
+      "t": "QCAD 以黑色顯示 Garden House 平面圖，位於標示 1:50 的 A3 紙張上"
+    },
+    "rev:qcad:story:scaled-sheets.img[1].alt": {
+      "h": "6b721dde41d5",
+      "t": "儲存圖面前，放在 QCAD 紙張空間中的 Garden House PNG"
+    },
+    "rev:qcad:story:scaled-sheets.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:scaled-sheets.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:qcad:story:scaled-sheets.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:qa[0][0]": {
+      "h": "350ee0ff09bc",
+      "t": "QCAD Community 有使用期限嗎？"
+    },
+    "rev:qcad:qa[0][1]": {
+      "h": "bb3642755d9a",
+      "t": "**使用期限是 Professional 試用版的限制。**QCAD 表示，一般下載內容包含該試用版。Community 是免費版本。請先確認目前執行的是哪個版本，再判斷是否包含某項工具。"
+    },
+    "rev:qcad:qa[0][2]": {
+      "h": "354222fc98bc",
+      "t": "QCAD 下載與試用條款"
+    },
+    "rev:qcad:qa[1][0]": {
+      "h": "2a22feea8b43",
+      "t": "應該請客戶提供哪個版本的 DXF？"
+    },
+    "rev:qcad:qa[1][1]": {
+      "h": "4ac0066d7dbc",
+      "t": "**請對方提供 DXF 2000，也稱為 R15。**我們能讀取部分較新的 DXF，但只有 R15 格式可以儲存。請確認客戶能接受您以此格式回傳。"
+    },
+    "rev:qcad:qa[1][2]": {
+      "h": "081d2009ca0c",
+      "t": "QCAD 的格式清單"
+    },
+    "rev:qcad:qa[2][0]": {
+      "h": "5cf11ad3398a",
+      "t": "拉伸零件時，尺寸標註會跟著移動嗎？"
+    },
+    "rev:qcad:qa[2][1]": {
+      "h": "8491725bb478",
+      "t": "**拉伸零件時，請選取尺寸標註的點。**將這些點納入選取範圍後，兩個測量值都會更新。我們沒有確認它們是否會自行跟著編輯移動。"
+    },
+    "rev:qcad:qa[2][2]": {
+      "h": "2deb46f0973a",
+      "t": "QCAD 的繪圖工具"
+    },
+    "rev:qcad:qa[3][0]": {
+      "h": "2539eb7c535f",
+      "t": "可以使用自己的符號嗎？"
+    },
+    "rev:qcad:qa[3][1]": {
+      "h": "646241e98925",
+      "t": "**可以。**選擇 File、Import as Block 匯入 DXF，接著輸入中心點即可放置複本。"
+    },
+    "rev:qcad:qa[3][2]": {
+      "h": "ffd9d6322466",
+      "t": "QCAD 的圖塊工具"
+    },
+    "rev:qcad:qa[4][0]": {
+      "h": "4fc3d0aa25c2",
+      "t": "程式當機後可以復原圖面嗎？"
+    },
+    "rev:qcad:qa[4][1]": {
+      "h": "f571748269d2",
+      "t": "**試著重新開啟原始圖面。**將自動儲存設為一分鐘後，若強制關閉 QCAD，復原提示會還原尚未儲存的插入內容，並可另存新檔。"
+    },
+    "rev:qcad:qa[4][2]": {
+      "h": "34f4533103af",
+      "t": "QCAD 專案網站"
+    },
+    "rev:qcad:rep:fb[0].love": {
+      "h": "3813888f4ad1",
+      "t": "一位 AutoCAD 使用者特別喜歡**用鍵盤繪圖**。"
+    },
+    "rev:qcad:rep:fb[0].miss": {
+      "h": "31cdc1e6854b",
+      "t": "另一位使用者覺得看了兩天教學後仍難以掌握。"
+    },
+    "rev:qcad:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "我個人很喜歡 AutoCAD 的鍵盤與命令列整合，能讓工作流程更有效率，也更有「手感」"
+    },
+    "rev:qcad:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "rev:qcad:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "我試著學習 AutoCAD 的基礎，但看了 2 天的教學後，還是覺得很不知所措。"
+    },
+    "rev:qcad:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:qcad:rep:fb[1].love": {
+      "h": "772b1e89842b",
+      "t": "一位 QCAD 使用者喜歡**只要輸入文字就能完成許多操作**。另一位則覺得它容易上手。兩人都沒有說明使用的版本。"
+    },
+    "rev:qcad:rep:fb[1].miss": {
+      "h": "8101270f7255",
+      "t": "同一位喜歡價格的使用者，也覺得缺少**3D 建模**。"
+    },
+    "rev:qcad:rep:fb[1].q[0].text": {
+      "h": "eb76f137959c",
+      "t": "我喜歡 qcad 很多操作都能用鍵盤完成。"
+    },
+    "rev:qcad:rep:fb[1].q[0].source": {
+      "h": "49e6fb17d556",
+      "t": "Hacker News，2024，未註明版本"
+    },
+    "rev:qcad:rep:fb[1].q[1].text": {
+      "h": "bbd14624b531",
+      "t": "但 qcad 很容易上手，可在 Linux 上執行，而且價格實惠。可惜沒有 3D 功能"
+    },
+    "rev:qcad:rep:fb[1].q[1].source": {
+      "h": "c4779eb3fce1",
+      "t": "Hacker News，2026，未註明版本"
+    },
+    "rev:qcad:note:dwg-files": {
+      "h": "df6c81e4c093",
+      "t": "請對方提供 DXF 檔。Community 無法開啟任何 R14 DWG，即使再試一次也不行。QCAD 將 DWG 支援列為 Professional 功能。"
+    },
+    "rev:qcad:note:hatches": {
+      "h": "601c8478576c",
+      "t": "選取兩個圓即可填充成環形，同時保留中間的孔洞。複雜邊界的自動填充需要 Professional。"
+    },
+    "rev:qcad:note:formatted-notes": {
+      "h": "bd97b188ffed",
+      "t": "您可以變更字體、字高和行距，但文字編輯器沒有定位點、縮排和欄位功能。"
+    },
+    "rev:qcad:note:linked-tables": {
+      "h": "c7f08c51246d",
+      "t": "QCAD Community 可以從 CSV 檔案繪圖，但不會保留與檔案連結的表格。"
+    },
+    "rev:qcad:note:plot-styles": {
+      "h": "e217feefd8a1",
+      "t": "您可以匯出單色 PDF，但 QCAD Community 無法載入 AutoCAD 的 CTB 或 STB 出圖樣式。"
+    },
+    "rev:qcad:note:path-arrays": {
+      "h": "1c54189eb99c",
+      "t": "QCAD Community 可以將圖塊排列成列和欄重複使用。沿路徑放置複本需要 QCAD Professional。"
+    },
+    "rev:qcad:note:reusable-blocks": {
+      "h": "a5def6ce99a6",
+      "t": "編輯共用圖塊後，圓形排列中的八個孔洞都會更新。重新開啟後變更仍然保留。QCAD 將圖塊屬性列為 Professional 功能。"
+    },
+    "rev:qcad:note:object-snaps": {
+      "h": "dd0d68c65a6e",
+      "t": "您可以在 2D 中鎖定交點。QCAD 也列出端點、中點和圓心鎖定功能。"
+    },
+    "rev:qcad:note:sheet-set-manager": {
+      "h": "79737f73f3dc",
+      "t": "QCAD Community 沒有工具可整理多個圖面中的圖紙。"
+    },
+    "rev:qcad:note:trace-overlays": {
+      "h": "1921b661bd4e",
+      "t": "QCAD Community 沒有可單獨顯示審閱標記的圖層。"
+    },
+    "rev:qcad:note:drawing-packages": {
+      "h": "eff560f26f60",
+      "t": "QCAD Community 沒有指令可將圖面及其連結檔案打包在一起。"
+    },
+    "rev:qcad:note:3d-modeling": {
+      "h": "7e20836fb564",
+      "t": "QCAD Community 是一款 2D 製圖應用程式。"
+    },
+    "rev:qcad:note:layer-controls": {
+      "h": "9255228add3e",
+      "t": "隱藏圖層可簡化檢視畫面，鎖定圖層則可避免意外變更。QCAD 也列出只顯示目前圖層的選項。"
+    },
+    "rev:qcad:note:dimension-styles": {
+      "h": "a237614173bf",
+      "t": "QCAD 將命名尺寸樣式列為 Professional 功能。"
+    },
+    "rev:qcad:note:geometric-constraints": {
+      "h": "df6092960e9d",
+      "t": "QCAD Community 可以繪製平行線，但旋轉其中一條線時，不會讓線條維持平行。"
+    },
+    "rev:qcad:note:sheet-layouts": {
+      "h": "4c49c2f68276",
+      "t": "QCAD 將圖紙視埠列為 Professional 功能。我們填入的兩個紙張空間，重新開啟後都是空白的。"
+    },
+    "rev:qcad:note:linked-drawings": {
+      "h": "07aa5c9aac14",
+      "t": "QCAD 將外部圖面參考列為 Professional 功能。"
+    },
+    "rev:qcad:note:dxf-files": {
+      "h": "c1f40d8325ac",
+      "t": "我們的免費版本可以開啟部分較新的 DXF，包括 DXF 2018。另存新檔時只提供 DXF 2000 (R15)。"
+    },
+    "rev:qcad:note:grid-and-circle-copies": {
+      "h": "c04692fa9427",
+      "t": "QCAD Community 可以建立這兩種排列，但建立後無法變更圓形排列的數量和間距，因為複本是獨立物件。以網格重複排列的圖塊則可以變更列數、欄數和間距。"
+    },
+    "rev:qcad:note:drawing-comparison": {
+      "h": "9fc8aa0d9bfe",
+      "t": "QCAD Community 可以從命令列合併圖面，但沒有工具可以標示差異。"
+    },
+    "orig:autocad:plans": {
+      "h": "a86823428aaa",
+      "t": "Autodesk 列出的 AutoCAD 價格為美國單一授權每年 $2,095，或每月 $260，並提供 15 天試用。資料查詢於 December 2026。"
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "查看免費的 AutoCAD 替代方案"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "AutoCAD for Mac 中的辦公室平面圖，有多排辦公桌、選取中的綠色椅子，以及重複圖形的工具面板"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "ed32492c5f41",
+      "t": "在一張包含 300,000 條線和圖形的複雜圖面上，CADCraft 在我們計時的四項工作中都比 AutoCAD 快。最有感的是移動整張圖面：CADCraft 約兩秒，AutoCAD 約十一秒。縮小檢視和製作 PDF，AutoCAD 各多花約一秒；兩款應用程式開啟檔案都約需一秒。"
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "t": "同一張含有 300,000 個物件的圖面，四項工作的中位時間，各測三輪 · December 25, 2026"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "t": "我們在同一台 MacBook Pro（M5 Pro、48 GB 記憶體、macOS 27.2）上，於 December 25, 2026 計時比較兩款應用程式：AutoCAD 2027（26.0.119.246，試用版）和 CADCraft 0.21.0，後者是在使用空白設定檔的 Chrome 測試版中執行。圖面是 28.8 MB 的 DXF 檔案，包含六個圖層上的 300,000 條線、圓形、弧線和封閉框線，由我們自己的指令碼製作。每款應用程式各執行每項工作三次，採用中間那次的時間。當畫面停止變動或檔案完成寫入時，計時即停止。每款應用程式每項工作都有十分之一秒的寬限時間，不扣分；只有至少一款應用程式花了一秒以上的工作才會計入。另一位檢查者在不知道計時結果的情況下檢視畫面，並確認計時停止的位置。開啟檔案的計時從在檔案視窗按下 Open 開始，直到整張圖面完全顯示為止。縮小檢視的計時從按一下縮放至全部內容的指令開始，直到畫面停止變動為止。移動圖面時，我們加總每個操作後的等待時間：全選、選擇 Move、按一下起點，再按一下目標點。PDF 顯示移動後的圖面，計時從最後一次按鍵或按下 Return 開始，直到檔案完全寫入為止。我們也將移動後的圖面儲存為 DXF。兩款應用程式都不到一秒，因此不列入計算。"
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "t": "AutoCAD 移動圖面時的長時間等待，發生在按下起點之後：十一秒左右的總耗時中，約有九秒用在這裡。AutoCAD 全選約花半秒，CADCraft 則花一秒。我們不知道為什麼起點要花這麼久。我們從 AutoCAD 的選單選擇 Move，因為第一次練習時，工具列按鈕會在圖面上方顯示提示框。開啟該選單不到千分之一秒，即使不計入，AutoCAD 的評分也不變。縮小檢視時，AutoCAD 會滑動到新視圖，這佔了它 1.2 秒的大部分時間。CADCraft 則一步跳到新視圖。我們保留了原本的設定。即使完全不計滑動時間，AutoCAD 仍會得到 D。CADCraft 開啟後沒有立即顯示整張圖面，還需要再按一下才能將圖面完整顯示於螢幕上，這次點擊也計入時間。AutoCAD 則會一次顯示整張圖面。第 2 輪移動操作的各步驟之間，CADCraft 持續運作了 1.9 秒。若將這 1.9 秒計入第 2 輪，中位數和兩款應用程式的評分都不會改變。另一個程式在 CADCraft 第 2 輪開始前 30 秒內，從這台 Mac 移除了檔案。其他程式的載入量都在我們的限制內，因此該輪仍計入。我們自己的檢查在兩款應用程式開啟檔案的部分時間內執行，AutoCAD 約 8%，CADCraft 約 5%。扣除後，評分相同。沒有排除任何一輪，也沒有應用程式在計入的輪次中當機。這些字母評分只比較這兩款應用程式。在 AutoCAD 三輪測試中，縮放測試開始時都放大在預定區域正上方的圖面部分。我們沒有測量這會如何影響時間。每輪只在測試開始時記錄視窗清單，沒有在整個測試過程中持續記錄。"
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "我們如何計時，以及每次測試"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "開啟一個有 300,000 個物件的繪圖"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "測量結果更新後，零件還合適嗎？"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**除了數字，也要檢查輪廓。**我們第一次在 LibreCAD 中拉伸時，原本的測量值沒有變。下一次把 37 改成了 47，但垂直邊緣現在變成斜的。選取要拉伸的部分時，請一併選取定義尺寸的點。"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "LibreCAD 右側的部分有一個垂直階梯，尺寸為 37"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "LibreCAD 中的部分現在顯示 47，原本方正的階梯處變成了斜肩"
+    }
+  }
+}
