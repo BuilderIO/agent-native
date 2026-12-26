@@ -362,5 +362,19 @@
       "Syncthing": "10 of 10 files, opening only. Syncthing 1.27.2 on Ubuntu 24.04 Linux brought the whole plain folder to a second copy on the same machine (loopback only), byte for byte, including a subfolder with a space in its name.",
       "Nextcloud": "10 of 10 files, opening only. Nextcloud 31.0.14 on Ubuntu 24.04 Linux (our own scratch server on that machine) took the whole plain folder over WebDAV and handed every file back byte for byte, including a subfolder with a space in its name."
     }
+  },
+  "midjourney": {
+    "label": "Published pictures that opened with their content right, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "note": "Graded on 10 published pictures from other people (free CC0 pictures from Poly Haven), opened in ComfyUI 0.50.0 and InvokeAI 7.0.1 on Linux x86_64. Opening only: each app had to open the finished picture with its content right. We generated nothing and used no Midjourney download, so this says nothing about reopening a saved workflow inside either app.",
+    "passed": {
+      "ComfyUI": 10,
+      "InvokeAI": 10
+    },
+    "notes": {
+      "ComfyUI": "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.",
+      "InvokeAI": "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen."
+    }
   }
 }
