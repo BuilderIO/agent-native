@@ -210,6 +210,33 @@ export const effectcraft: AppGuide = {
     },
     {
       kind: "story",
+      id: "three-d",
+      heading: "Can you build a 3D scene in EffectCraft?",
+      blocks: [
+        { text: ["It has the tools for one."] },
+        {
+          text: [
+            "**EffectCraft comes with a sample scene where a title stands among flat panels and the lights make them all cast shadows.** The camera, the lights and each panel have their own row in the timeline.",
+          ],
+        },
+        {
+          text: [
+            "Open the sample and move the camera before you plan a scene of your own. We haven’t built one from scratch.",
+          ],
+        },
+      ],
+      clip: effectcraftTilt3d,
+      credit: [
+        "Source: ",
+        {
+          text: "what EffectCraft supports",
+          href: "https://github.com/storytold/effectcraft/blob/main/README.md",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
       id: "title-over-video",
       heading: "Can you put a title over your own video?",
       blocks: [
@@ -240,33 +267,6 @@ export const effectcraft: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Source: ",
-        {
-          text: "what EffectCraft supports",
-          href: "https://github.com/storytold/effectcraft/blob/main/README.md",
-        },
-        ".",
-      ],
-    },
-    {
-      kind: "story",
-      id: "three-d",
-      heading: "Can you build a 3D scene in EffectCraft?",
-      blocks: [
-        { text: ["It has the tools for one."] },
-        {
-          text: [
-            "**EffectCraft comes with a sample scene where a title stands among flat panels and the lights make them all cast shadows.** The camera, the lights and each panel have their own row in the timeline.",
-          ],
-        },
-        {
-          text: [
-            "Open the sample and move the camera before you plan a scene of your own. We haven’t built one from scratch.",
-          ],
-        },
-      ],
-      clip: effectcraftTilt3d,
       credit: [
         "Source: ",
         {

@@ -16,14 +16,14 @@ export const compositor: AppGuide = {
     intro:
       "**Compositor is a good fit for posters and covers you’ll keep editing on a recent Mac.** If you need to hand the layers back to a Photoshop user, some will no longer be editable.",
     good: [
-      "**A design is easy to rework.** Headlines and layers stay editable after you close and reopen a Compositor project. You can keep one project for a series of posters and export a fresh image for each.",
-      "**The controls you need are close by.** Pick a headline and its size and alignment appear in the bar above the canvas. There are far fewer panels than in Photoshop, so the photo gets most of the window.",
-      "**It left less background than PhotoCraft did.** Remove Background took away nearly all of the background behind an owl, while PhotoCraft’s Mac app left much of it attached. Photoshop still keeps wispy feathers better.",
+      "**Reuse one project for a series of posters.** Headlines and layers stay editable when you reopen it, so you can change the date and export a fresh image.",
+      "**The photo gets most of the window.** Select a headline and its size and alignment appear just above the canvas.",
+      "**It removed more background than PhotoCraft did.** Photoshop still kept more of the owl’s wispy feathers.",
     ],
     bad: [
-      "**Colors and letters can go wrong on the way in.** In one Photoshop file, green shadows turned mustard yellow. In another, the last letter of a city name was cut off, both on screen and in the exported picture.",
-      "**Sending a PSD back loses the parts people edit.** Text on the poster we sent back to Photoshop had turned into pixels, so fixing a typo means setting the type again. Smart Objects come in as ordinary images, so a logo repeated across a mockup has to be replaced by hand.",
-      "**Your Mac may be too old for it.** Compositor needs Apple silicon and macOS 26 or later, and there’s no official version for Windows or Linux. If that rules you out, PhotoCraft is free and has a web version.",
+      "**Check colors and lettering after import.** We saw green shadows turn yellow and a city name lose its last letter on screen and in the exported picture.",
+      "**Keep your project for revisions.** Sending our poster back as a PSD turned text into pixels, and a repeated logo in a Smart Object needs replacing by hand.",
+      "**You need Apple silicon and macOS 26 or later.** There’s no official Windows or Linux version, but you can use PhotoCraft for free in a browser.",
     ],
   },
   edition:
@@ -89,7 +89,7 @@ export const compositor: AppGuide = {
       caption:
         "Template check (19 files) used Compositor 1.9.5; small-sample PSD checks (22 of 26) used 2.1.1. The small samples show whether single Photoshop features look right, not how large projects open.",
     },
-    body: "**Check every PSD warning and watch color and type.** Before importing most sample files, Compositor listed what it would skip, though one file mixing blend modes with clipping changed with no warning. Send a PNG when a client only needs the finished design.",
+    body: "**Check color and type even when you see no warning.** Compositor listed most import problems, but a file combining clipping and blend modes changed without warning.\n\nFor clients who only need the finished design, send a PNG.",
     evidence: {
       label: "See all 26 results",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
@@ -103,9 +103,9 @@ export const compositor: AppGuide = {
   proof: "changing-a-word-in-a-saved-compositor-project",
   comparison: "Features",
   tradeoff:
-    "Compositor covers type, layers, masks and color adjustments. **The file format matters when you share the design.** A Photoshop copy turns text into pixels and leaves out adjustment layers, including Curves.",
+    "Compositor covers type, layers, masks and color adjustments. **Keep the original project** because a Photoshop copy turns type into pixels and drops adjustment layers such as Curves.",
   takeaway:
-    "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. Check every client PSD before you send it back. Text turns into pixels, and colors or lettering can change.",
+    "**Choose Compositor to make your own Mac graphics.** Reuse the same project for each podcast cover or tour poster and export a fresh picture.\n\n**Check every client PSD before sending it back.** Text becomes pixels, and colors or lettering can change.",
   method: [
     [
       "Photoshop is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
@@ -140,7 +140,12 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "**Good enough for a small picture, but check the edges before you print one.** Remove Background takes away nearly all of the background behind an owl. It misses a patch between the feathers of one ear and leaves a thin, slightly jagged rim around the face. Advanced gives a softer outline but keeps the same patch. Photoshop holds on to more of the wispy feathers, so it’s still the better choice for hair and fur. PhotoCraft’s Mac app did worse on the same photo, leaving much of the background attached.",
+            "**Check the edges before printing a cutout.** Compositor removed almost all the background but left a patch between the owl’s ear feathers and a jagged rim around the face.",
+          ],
+        },
+        {
+          text: [
+            "Advanced softened the rim but kept the patch. PhotoCraft left more background on the same photo, while Photoshop kept more fine feathers and is the better choice for hair or fur.",
           ],
         },
         {
@@ -165,43 +170,6 @@ export const compositor: AppGuide = {
         },
       ],
       credit: [...creditParts([works.owl])],
-    },
-    {
-      kind: "story",
-      id: "removing-objects",
-      heading: "Can it remove an object from a photo?",
-      blocks: [
-        {
-          text: [
-            "**Yes for a small distraction, but a large object leaves a repair job.** Two bright stars against a soft nebula disappeared cleanly. Take a bus out of a desert photo and the ground looks believable, but the hill is cut off sharply and the sky has a pale, smudged patch. Photoshop’s fill is closer to finished, which matters if you do this often.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "Original",
-              src: "/store-preview/guides/compositor/remove-before.webp",
-              alt: "An abandoned bus in the desert, outlined with the Lasso in Compositor",
-              width: 2000,
-              height: 1250,
-            },
-            {
-              label: "Photoshop",
-              src: "/store-preview/guides/photocraft/photoshop-remove-after.webp",
-              alt: "The bus replaced with desert ground in Photoshop",
-              width: 2000,
-              height: 1250,
-            },
-            {
-              label: "Compositor",
-              src: "/store-preview/guides/compositor/remove-after.webp",
-              alt: "The bus replaced with desert ground in Compositor, with a hill cut off sharply and a pale, smudged patch of sky",
-              width: 2000,
-              height: 1250,
-            },
-          ],
-        },
-      ],
     },
     {
       kind: "story",
@@ -235,16 +203,58 @@ export const compositor: AppGuide = {
         },
       ],
     },
+    {
+      kind: "story",
+      id: "removing-objects",
+      heading: "Can it remove an object from a photo?",
+      blocks: [
+        {
+          text: [
+            "**Small distractions are easy to remove.** Two bright stars disappeared cleanly against a soft nebula.",
+          ],
+        },
+        {
+          text: [
+            "Removing a bus left believable ground, but the hill ended abruptly and the sky had a pale smudge. Photoshop’s fill needs less cleanup if you do this often.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Original",
+              src: "/store-preview/guides/compositor/remove-before.webp",
+              alt: "An abandoned bus in the desert, outlined with the Lasso in Compositor",
+              width: 2000,
+              height: 1250,
+            },
+            {
+              label: "Photoshop",
+              src: "/store-preview/guides/photocraft/photoshop-remove-after.webp",
+              alt: "The bus replaced with desert ground in Photoshop",
+              width: 2000,
+              height: 1250,
+            },
+            {
+              label: "Compositor",
+              src: "/store-preview/guides/compositor/remove-after.webp",
+              alt: "The bus replaced with desert ground in Compositor, with a hill cut off sharply and a pale, smudged patch of sky",
+              width: 2000,
+              height: 1250,
+            },
+          ],
+        },
+      ],
+    },
   ],
   studies: {
     "color-adjustments": {
       heading: "Will Photoshop colors survive the move?",
-      body: "**Finish color work in the app where you started it.** Compositor 1.9.5 kept all 12 layers of a Photoshop nebula photo, yet green shadows around the bright clouds turned mustard yellow. The exported picture contained no blue at all. Compositor warns before import that color adjustments may differ. For layout work, bring in a flat copy once the colors are right.",
+      body: "**Finish color work where you started it.** All 12 layers in our nebula photo survived import, but green shadows turned mustard yellow and the export contained no blue.\n\nCompositor warned us that adjustments could look different. For layout work, bring in a flat copy once the colors are right.",
     },
     "template-test": {
       heading: "Will your lettering come through?",
       result:
-        "**Check the last letter of every line before you publish.** Compositor 1.9.5 showed NICE as NIC and our replacement, LYON, as LYO. The letter was missing on the canvas and in the exported picture even with the font installed. Photoshop and PhotoCraft showed both words in full. Try PhotoCraft first for posters with lots of type.",
+        "**Check the last letter of every line before publishing.** Compositor showed NICE as NIC and LYON as LYO on screen and in the export, even with the font installed.\n\nPhotoshop and PhotoCraft showed both words in full. Try PhotoCraft first for posters with lots of type.",
       advice:
         "If a letter is missing, drag the text box wider. That brought ours back, though the word then needed centering again. It’s a quick fix on one poster and a slow one across a set.",
       evidence: {
