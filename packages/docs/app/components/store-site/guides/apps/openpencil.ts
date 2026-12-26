@@ -46,7 +46,7 @@ export const openpencil: AppGuide = {
       src: "/store-preview/guides/figma-alternatives/mountain-weather-openpencil.webp?v=695a910b36",
       width: 2880,
       height: 1800,
-      alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",
+      alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. The optional Export sets mod adds the PNG 1×, 2×, 3× and SVG button on the right.",
     },
   ],
   headline: "What changes when you switch from Figma?",

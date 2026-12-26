@@ -163,7 +163,6 @@ const enUS = {
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
     macApp: "Mac app.",
-    ownBuild: "Our own build with mods in it.",
     exampleAnswer: "Example answer.",
     fullComparison: "Read the full comparison",
     modsIntro:

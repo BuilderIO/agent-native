@@ -464,25 +464,19 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
   const thumbnails = container.querySelectorAll<HTMLElement>(
     "figure button[aria-pressed]",
   );
-  expect(thumbnails).toHaveLength(5);
+  // oracle-change: The travel clip remains and the resize clip has been removed.
+  expect(thumbnails).toHaveLength(4);
   const cards = thumbnails.item(1);
   fireEvent.click(cards);
   expect(cards.getAttribute("aria-pressed")).toBe("true");
   // oracle-change: Pictures show no text. Their credits and notes are in the list at the bottom.
   expect(figure?.textContent).toBe("");
-  const resize = thumbnails.item(2);
-  fireEvent.click(resize);
-  expect(resize.getAttribute("aria-pressed")).toBe("true");
-  expect(figure?.textContent).toBe("");
   const lines = [...container.querySelectorAll("li")].map(
     (line) => line.textContent,
   );
   // oracle-change: Pictures with the same credit share a line.
-  const cardsLine = lines.find((line) => line.startsWith("1/5, 2/5"));
+  const cardsLine = lines.find((line) => line.startsWith("1/4, 2/4"));
   expect(cardsLine).toContain("Library of Congress");
-  expect(cardsLine).toContain("store.ownBuild");
-  const resizeLine = lines.find((line) => line.startsWith("3/5"));
-  expect(resizeLine).toContain("store.ownBuild");
   // oracle-change: The review link now sits beside the heading of the review sample.
   screen.getByRole("link", { name: "Read the full FigCraft review" });
 });
