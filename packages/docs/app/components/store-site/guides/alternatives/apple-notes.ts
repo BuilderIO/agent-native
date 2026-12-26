@@ -198,7 +198,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Apple Notes into Memos?",
-            a: "Memos’ import page asks for a ZIP file exported by Memos, with no route in for a note from Apple Notes in the checked documentation.",
+            a: "Not directly. Memos’ import page asks for a ZIP file exported by Memos, and we found no way to import Apple Notes in its documentation. For a few notes, choose Edit > Copy as Markdown in Apple Notes on a Mac and paste the text into a new memo. Move photos and other attachments separately.",
             sources: [
               [
                 "Memos documentation",
@@ -252,7 +252,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "No direct import found" },
             { status: "unknown", text: "Not tried" },
-            "Memos expects a ZIP file made by Memos. For a few Apple Notes, copy the text as Markdown and paste it into new notes. Keep your own copies of attachments.",
+            "Memos expects a ZIP file made by Memos. For a few Apple Notes, choose Edit > Copy as Markdown on a Mac and paste the text into a new memo. We haven’t tried this. Keep your own copies of attachments.",
           ],
         },
       ],

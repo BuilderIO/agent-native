@@ -123,7 +123,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           "GridCraft handles everyday sheets you keep to yourself, but formulas that only Google has don’t keep working after the move.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel, with no account in the way.",
-          "**Simple formulas worked in a sample workbook modeled on a Google Sheets download.** GridCraft’s command-line tool recalculated SUM and a single-condition FILTER correctly.",
+          "**Simple formulas can keep working.** In a workbook we modeled on a Google Sheets download, GridCraft’s command-line tool recalculated SUM and a FILTER with one condition correctly.",
           "**You can summarize sales by region or month.** GridCraft’s separate Mac app gave the same PivotTable totals as Excel.",
         ],
         bad: [
