@@ -416,7 +416,20 @@
       "DesignCraft": 16
     }
   },
-
+  "solidworks": {
+    "label": "Published SOLIDWORKS parts that opened, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "note": "We repeated the opening test on Linux with 10 verified SOLIDWORKS parts from the FreeCAD parts library and two GitHub projects. We checked the three Git LFS downloads against their recorded sizes and SHA-256 checksums. We used only the built-in importers, with no plugins. Both apps opened our STEP control file. We didn’t test saving back to SOLIDWORKS.",
+    "passed": {
+      "FreeCAD": 0,
+      "SolidCraft": 0
+    },
+    "notes": {
+      "FreeCAD": "FreeCAD 26.3.0 opened 0 of 10 parts in the rerun. We didn’t use the add-on importer that requires the paid CAD Exchanger app.",
+      "SolidCraft": "SolidCraft 0.73.0 opened 0 of 10 parts in the rerun. We didn’t use the Dutchman workshop plugin, which partly converted one part in a separate Mac test."
+    }
+  },
   "midjourney": {
     "label": "Finished JPEG pictures, opening only",
     "total": 10,
