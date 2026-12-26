@@ -724,9 +724,8 @@ it("opens each of an app’s three pictures from its preview", () => {
   const previews = [
     ...container.querySelectorAll("figure button[aria-pressed]"),
   ];
-  const [first, second] = previews;
-  if (!first || !second) throw new Error("Missing previews");
   expect(previews).toHaveLength(3);
+  const [first, second] = previews;
   const sources = previews.map((preview) =>
     preview.querySelector("img")?.getAttribute("src"),
   );
