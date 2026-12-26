@@ -10,21 +10,20 @@ export const texturecraft: AppGuide = {
     "TextureCraft review: A free app for painting 3D models, compared with Substance 3D Painter",
   description:
     "TextureCraft is a free, open-source app for painting 3D models, with Painter’s layout: materials on the left, your model in the middle, layers on the right. It has no SPP reader, so shared Painter projects stay in Painter.",
-  edition:
-    "December 2026 · TextureCraft 0.7.4 on Linux, Mac and by command line, 0.7.3 on Mac",
+  edition: "Reviewed December 2026",
   choice: "A free, open-source Substance 3D Painter alternative",
   reason:
     "TextureCraft puts the tools for painting a new prop in familiar places. **Projects that need their original Painter layers stay in Painter.**",
   verdict: {
     intro:
-      "**Start with a new prop you can afford to redo.** Get installs the free web edition of TextureCraft, which is still in alpha. If a teammate sends you an SPP file to revise, you’ll need Painter, because TextureCraft can’t read it.",
+      "**TextureCraft is a free app for painting and layering materials on new 3D models.** It’s still in alpha, so try it on a prop you can redo and keep Painter for projects that need their original SPP layers.",
     good: [
       "**You can check your painting as you go.** On Mac, a stroke on the flat texture shows up on the 3D model, so you can catch a misplaced mark early.",
       "**You can build a finish without a brush.** TextureCraft’s command-line tool combined materials, fills and masks to give a camera a leather strap, glass lens and worn metal rims.",
-      "**You can try it before you install it.** TextureCraft runs in a browser, and there are free apps for Windows, Mac and Linux.",
+      "**Try it in a browser first.** That’s the edition Get installs, and the separate desktop apps are free too.",
     ],
     bad: [
-      "**Try the app on your computer first.** One Windows 11 user reported that versions 0.7.0 through 0.7.2 closed at startup. Version 0.7.3 disabled a memory check suspected in those crashes.",
+      "**Check that it starts on your PC.** A Windows user reported crashes at startup in earlier releases, before the makers disabled a memory check they suspected.",
       "**Keep Painter for your material library.** TextureCraft’s file guide doesn’t list an importer for Adobe’s adjustable SBSAR materials.",
       "**Its own project files may change.** TextureCraft's makers call it an alpha and haven't settled the format. Export your finished textures as well as saving the project.",
     ],
@@ -65,7 +64,7 @@ export const texturecraft: AppGuide = {
   headline: "What feels familiar in TextureCraft?",
   body: "**Painter users will recognize the layer stack and the flat texture beside the model.** TextureCraft’s guide says dropping a material on the model creates a fill layer you can mask to cover just the leather on a camera body.",
   result:
-    "If an OBJ won’t open on your Mac, choose File > New Project and select the model there. That let us open a model that TextureCraft 0.7.3 couldn’t open directly. Its file guide also lists FBX, glTF and USD.",
+    "TextureCraft’s file guide lists OBJ, FBX, glTF and USD. On our Mac, starting a new project let us use an OBJ that wouldn’t open directly.",
   snag: "TextureCraft’s guide says desktop browsers lack pen pressure and can’t adjust materials linked from MaterialCraft, a separate app for building materials.",
   comparison: "Features",
   tradeoff:
@@ -90,14 +89,14 @@ export const texturecraft: AppGuide = {
           app: "Exported texture maps + model with original UVs",
           cells: [
             { status: "partial", text: "One fill layer, per its makers" },
-            "Importing a folder of maps as one fill layer is described by TextureCraft’s makers. Painting over it loses the individual masks and layers. We haven’t tried this with a Painter export.",
+            "TextureCraft says a folder of maps becomes one fill layer without the individual masks or layers. We haven’t tried this with a Painter export.",
           ],
         },
         {
           app: "OBJ model that won’t open directly on Mac",
           cells: [
             { status: "partial", text: "Works via New Project" },
-            "One OBJ failed to open directly in TextureCraft 0.7.3 on Mac. File > New Project opened it.",
+            "When one OBJ failed to open directly, we could still load it through File > New Project.",
           ],
         },
       ],
@@ -133,7 +132,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "painting-by-hand",
       heading: "Can I paint on the model by hand?",
-      body: "**Good for placing marks, but try your own pen before you rely on it.** You can paint on the flat texture and see where the stroke lands on the model.\n\nA checkmark we painted on the flat texture appeared in both the color and roughness maps exported from TextureCraft 0.7.3 on Mac. Its guide says you can paint directly on the model too, and that strokes cross seams and stay off the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes say Mac and Linux gained pressure in 0.7.3, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
+      body: "**Good for placing marks, but try your own pen before you rely on it.** You can paint on the flat texture and see where the stroke lands on the model.\n\nOn Mac, a checkmark we painted on the flat texture appeared in both the exported color and roughness maps. Its guide says you can paint directly on the model too, and that strokes cross seams and stay off the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
       images: [
         {
           label: "TextureCraft, the makers’ example from an early version",
@@ -174,7 +173,7 @@ export const texturecraft: AppGuide = {
     },
   ],
   takeaway:
-    "**Try TextureCraft on a new prop** if you want to paint and mask materials for free. Start with a model the size you normally work on. Save the project, reopen it and check an export in the app where you’ll use it.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
+    "**Try TextureCraft on a new prop** if you want to paint and mask materials for free. Use a model the size you normally work on, reopen the saved project and check an export in your target app.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
   feedback: "We checked the same 16 features for Painter and TextureCraft.",
   method: [
     [
@@ -182,6 +181,12 @@ export const texturecraft: AppGuide = {
     ],
     [
       "We used the makers’ documentation, release notes and public code for the other rows. We took Painter’s features from Adobe’s documentation.",
+    ],
+    [
+      "We checked the OBJ workaround with TextureCraft 0.7.3 on Mac. Its release notes also describe the addition of pen pressure on Mac and Linux and the removal of a memory check after startup problems reported on Windows 11 in 0.7.0 through 0.7.2.",
+    ],
+    [
+      "TextureCraft offers desktop apps for Windows, Mac and Linux. Get installs the web edition of 0.7.3.",
     ],
     ["Full support earns one point and partial support earns half."],
     [
@@ -275,7 +280,7 @@ export const texturecraft: AppGuide = {
     ],
     [
       "Will I lose my work if TextureCraft crashes?",
-      "**Save copies as you work.** Agent-Native installs the web edition of 0.7.3. The release notes for 0.7.4 describe a choice of recovery copies. We haven’t tested recovery.",
+      "**Save copies as you work.** The recovery choices described in the 0.7.4 release notes are newer than the edition Get installs, and we haven’t tested them.",
       "TextureCraft 0.7.4 release notes",
       "https://github.com/storytold/texturecraft/releases/tag/v0.7.4",
     ],

@@ -87,19 +87,6 @@ export const posthog: AppGuide = {
       ],
     },
     {
-      kind: "images",
-      id: "session-replay",
-      heading: "Can PostHog show me what went wrong?",
-      body: "**Yes, but check what it records before you turn it on for customers.** A recording plays beside a timed list of events, so you can see what someone did just before an error.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.\n\nTry it on a test page with made-up data first.",
-      images: [
-        {
-          label: "Amplitude",
-          src: "/store-preview/guides/posthog/replay-amplitude.webp",
-          alt: "Amplitude’s illustration of a recorded checkout beside a timed list of events.",
-        },
-      ],
-    },
-    {
       kind: "story",
       id: "experiments",
       heading: "Can PostHog test a change before everyone gets it?",
@@ -120,6 +107,19 @@ export const posthog: AppGuide = {
             { text: "pricing page", href: "https://amplitude.com/pricing" },
             " offer the results chart only on Growth and Enterprise. Check which results you’ll see before you move a test.",
           ],
+        },
+      ],
+    },
+    {
+      kind: "images",
+      id: "session-replay",
+      heading: "Can PostHog show me what went wrong?",
+      body: "**Yes, but check what it records before you turn it on for customers.** A recording plays beside a timed list of events, so you can see what someone did just before an error.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.\n\nTry it on a test page with made-up data first.",
+      images: [
+        {
+          label: "Amplitude",
+          src: "/store-preview/guides/posthog/replay-amplitude.webp",
+          alt: "Amplitude’s illustration of a recorded checkout beside a timed list of events.",
         },
       ],
     },

@@ -7,7 +7,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   openpencil: [
     "OpenPencil is a design editor that opens Figma files on your computer. You can explore a new direction in a local copy while your team keeps working in the original.",
     "Try a longer label on a button and use auto layout to let the button grow with the text. You can give the same button several states and share colors and spacing across the design.",
-    "Get installs the web edition. Check pictures and text in Figma before handing the file back, since they can look different or go missing. If your team relies on Figma’s cloud libraries, keep the shared file in Figma.",
+    "Get installs the web app. Check the design back in Figma for missing pictures or shifted text, and keep shared library work in Figma.",
   ],
   photocraft: [
     "PhotoCraft is a free, open-source photo editor for retouching portraits, combining photos and designing graphics. Its layers keep photos, text and artwork separate, so you can change one part of a composition without rebuilding the rest.",
@@ -30,9 +30,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "T3 Code is still a beta. The desktop app is free, but agent subscriptions are separate. There’s no hosted version, so agents stop when your computer does. Two agents can edit the same files by default. To keep them apart, give a job its own copy of the project.",
   ],
   appflowy: [
-    "AppFlowy brings documents and databases together on your Mac. You can work locally without setting up an account or a server.",
-    "Keep meeting notes on a project page and track decisions, owners and deadlines in a database. You can save the notes as Markdown and the table as a CSV file.",
-    "Check deadlines after importing a CSV file. Dates can appear a day early on a Mac set to US Pacific time. Keep separate copies of your databases and attachments when exporting notes. Forms and timelines require an account, and a timeline in AppFlowy’s cloud also requires Pro.",
+    "AppFlowy gives you project pages, boards and calendars on your own computer. You can start offline without an account or a server.",
+    "Track decisions, owners and deadlines beside meeting notes. Save notes as Markdown and tables as CSV, and back up databases and attachments separately.",
+    "Check dates after a CSV import because they can shift a day early on a Mac set to US Pacific time. Forms and timelines need an account, and timelines in AppFlowy’s cloud also need Pro.",
   ],
   opencode: [
     "OpenCode is a coding agent that lets you bring your own AI provider. Point it at a folder, describe the change you want and follow the work in a session you can return to later. Different helpers can run different models, including a model on your own computer or free models to start.",
@@ -141,8 +141,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Get installs the web edition. VectorCraft is still in alpha, and layers or effects can disappear when you save an Illustrator file. Keep the original.",
   ],
   design: [
-    "Agent-Native Design turns a description, a reference image or an HTML page into an interactive prototype. You can compare several ideas side by side on an infinite canvas.",
-    "Try two ways to book an appointment. Put the calendar first in one version and the list of services first in the other. Click through both, refine the stronger one in chat, then export the HTML.",
+    "Agent-Native Design turns a description, a reference image or an HTML page into an interactive prototype. It suits teams that want to compare working pages side by side before committing to a design.",
+    "For an appointment page, compare a calendar-first design with one that starts with a list of services. Click through both, refine the stronger one in chat and export the HTML.",
   ],
   opendesign: [
     "OpenDesign lets you review a prototype and pin comments to individual parts of the screen. The Agent-Native edition runs locally on your computer.",
@@ -202,9 +202,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Clear filters before deleting rows or you could lose hidden rows too. Keep the original workbook because GridCraft can’t run Excel macros and saving as .xlsx strips them from the copy.",
   ],
   memos: [
-    "Memos is a private notebook for short notes and attachments on one Mac. Notes appear in a feed, so you can write without choosing a folder first.",
-    "Snap a photo of a recipe, attach it to a note and tag it #dinner. Later, browse the tag or search for an ingredient you typed.",
-    "The export button can say the download started even if no ZIP file arrives. Check Downloads before you rely on a backup. If you copy the text by hand, save attachments separately.",
+    "Memos keeps short notes and attachments on one Mac. Write in a single stream and organize notes with tags instead of folders.",
+    "Attach a recipe photo, tag the note #dinner and search later for an ingredient you typed.",
+    "Check Downloads after an export because the ZIP file can be missing even when Memos says the download started. If you copy text by hand, save attachments separately.",
   ],
   notecraft: [
     "NoteCraft is a free notebook for people who like to sketch beside their notes. You can put text, pictures and drawings wherever you want on a page.",

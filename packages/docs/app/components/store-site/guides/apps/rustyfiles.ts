@@ -141,8 +141,11 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "**Yes, and it’s the best reason to add it to a Mac.** Turn on the second pane and you can see where a file is going before you move it, without lining up two Finder windows. Drag it across, or send it to the other side from the menu.\n\nIf you copy the wrong thing, Undo takes it back.",
+            "**Yes, and it’s the best reason to add it to a Mac.** Turn on the second pane and you can see where a file is going before you move it, without lining up two Finder windows. Drag it across, or send it to the other side from the menu.",
           ],
+        },
+        {
+          text: ["If you copy the wrong thing, Undo takes it back."],
         },
       ],
       credit: ["NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI"],
@@ -171,7 +174,12 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "**Use another tool to pack up an app or a code project.** A ZIP we made in RustyFiles left out a linked file without warning. A program in the archive wouldn’t run after unpacking.\n\nTest an unpacked copy of your own project before you hand it off.",
+            "**Use another tool to pack up an app or a code project.** A ZIP we made in RustyFiles left out a linked file without warning. A program in the archive wouldn’t run after unpacking.",
+          ],
+        },
+        {
+          text: [
+            "Test an unpacked copy of your own project before you hand it off.",
           ],
         },
       ],

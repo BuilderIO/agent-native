@@ -127,27 +127,6 @@ export const zettlr: AppGuide = {
     },
     {
       kind: "images",
-      id: "chapters-in-zettlr",
-      heading: "Can Zettlr turn chapters into one document?",
-      body: "**Zettlr’s guide describes how to make a book from a folder of chapters.** Choose the files and their order in a project.\n\nYou can leave out notes and earlier drafts even if they’re in the same folder. If you rename a chapter or add one, update the list yourself.\n\nWe looked at the export window on a Mac but didn’t export a finished book. Typora users have asked for a way to combine files, and the request is still open.",
-      images: [
-        {
-          label: "A chapter open in Preview in Zettlr on Linux",
-          src: "/store-preview/guides/zettlr/chapter-zettlr.webp",
-          alt: "Zettlr in Preview with four chapters on the left and the open chapter’s table of contents on the right",
-          width: 2880,
-          height: 1800,
-        },
-      ],
-      credit: [
-        {
-          text: "How to set up a project in Zettlr",
-          href: "https://docs.zettlr.com/en/file-manager/projects.html",
-        },
-      ],
-    },
-    {
-      kind: "images",
       id: "notes-in-zettlr",
       heading: "Can I link and search my notes in Zettlr?",
       body: "**Yes, and it suits notes that refer to each other.** One search covers a whole folder and shows the words around each match.\n\nTypora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]], and its guide describes a map of how notes connect.\n\nThe guide also explains how to open an Obsidian folder.\n\n**Check linked names when you export.** Zettlr’s code shows that its default settings remove them completely, so a sentence that uses a note’s name can end up with a gap.\n\nA choice called “Unlink internal links” removes only the brackets, according to the code. We haven’t tried it.\n\n**Close a file before you change it anywhere else.** Changing a file in another program while it is open in Zettlr (Linux) leaves the old text on screen until it is reopened.\n\nOne person says Zettlr is “always crashing” when that happens.",
@@ -190,6 +169,27 @@ export const zettlr: AppGuide = {
         {
           text: "Crashes when a file changes",
           href: "https://news.ycombinator.com/item?id=47883809",
+        },
+      ],
+    },
+    {
+      kind: "images",
+      id: "chapters-in-zettlr",
+      heading: "Can Zettlr turn chapters into one document?",
+      body: "**Zettlr’s guide describes how to make a book from a folder of chapters.** Choose the files and their order in a project.\n\nYou can leave out notes and earlier drafts even if they’re in the same folder. If you rename a chapter or add one, update the list yourself.\n\nWe looked at the export window on a Mac but didn’t export a finished book. Typora users have asked for a way to combine files, and the request is still open.",
+      images: [
+        {
+          label: "A chapter open in Preview in Zettlr on Linux",
+          src: "/store-preview/guides/zettlr/chapter-zettlr.webp",
+          alt: "Zettlr in Preview with four chapters on the left and the open chapter’s table of contents on the right",
+          width: 2880,
+          height: 1800,
+        },
+      ],
+      credit: [
+        {
+          text: "How to set up a project in Zettlr",
+          href: "https://docs.zettlr.com/en/file-manager/projects.html",
         },
       ],
     },
