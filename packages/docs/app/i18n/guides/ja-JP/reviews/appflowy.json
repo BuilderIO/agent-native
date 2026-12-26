@@ -1,0 +1,456 @@
+{
+  "units": {
+    "rev:appflowy:title": {
+      "h": "df17417f613c",
+      "t": "AppFlowy レビュー：Notion をクラウドなしで使える？"
+    },
+    "rev:appflowy:desc": {
+      "h": "22dc58eb7f39",
+      "t": "Notion の使い勝手が好きでも、メモを自分のパソコンに保存したい人には AppFlowy が向いています。ワークスペースを他の人と共有しているなら、Notion を使い続けましょう。"
+    },
+    "rev:appflowy:edition": {
+      "h": "04ec6a7399fe",
+      "t": "2026年12月にテスト · アカウントなしで Mac の AppFlowy 0.15.3 を使用（Windows、Linux、iPhone、iPad、Android、ブラウザーでも利用可能）"
+    },
+    "rev:appflowy:intro": {
+      "h": "9ddec777a807",
+      "t": "AppFlowy なら、プロジェクトをパソコンに保存し、同じタスクをボードやカレンダーで確認できます。Notion のワークスペースをどこまで移行できるでしょうか？"
+    },
+    "rev:appflowy:v.intro": {
+      "h": "376269a408b0",
+      "t": "**オフラインで始められる個人プロジェクトには AppFlowy を選びましょう。** また戻る可能性があるなら、Notion にもコピーを残してください。ローカルのスプレッドシートをインポートすると日付がずれました。また、Notion に戻した12ページは、編集内容はすべて残っていたものの、どれも正しく表示されませんでした。"
+    },
+    "rev:appflowy:v.good[0]": {
+      "h": "b5c413de5de2",
+      "t": "**登録せずに使い始められます。** AppFlowy を開くと、テキスト、画像、チェックリスト、表を組み合わせられるページが表示されます。この使い方なら無料で、オフラインでも使い続けられます。"
+    },
+    "rev:appflowy:v.good[1]": {
+      "h": "36e725eb7e96",
+      "t": "**1つのリストを表、ボード、カレンダーとして表示できます。** 表にボードやカレンダーを追加すると同じ行が表示されるため、更新するリストは1つだけです。AppFlowy のガイドによると、表同士をリンクしたり、数式を使ったりすることもできます。どちらも試していません。"
+    },
+    "rev:appflowy:v.good[2]": {
+      "h": "1a00e46ac5a8",
+      "t": "**AppFlowy はテキスト以外のデータも認識します。** CSV をインポートすると、金額、チェックボックス、ウェブリンクを判別し、繰り返し出てくる単語を色付きタグに変換します。ただし、数式は計算結果だけで取り込まれるため、作り直す必要があります。"
+    },
+    "rev:appflowy:v.good[3]": {
+      "h": "7e3575132196",
+      "t": "**作業内容をエクスポートできます。** ページは PDF、ウェブページ、Markdown として、表は CSV ファイルとして保存できます。「アプリと Mod」にある Export Markdown Mod を使うと、複数のページをまとめてフォルダーに保存できます。添付ファイル、チャット、データベースは別に保存してください。"
+    },
+    "rev:appflowy:v.bad[0]": {
+      "h": "0d2d1f41a930",
+      "t": "**乗り換える前に、小さなプロジェクトで試しましょう。** 米国太平洋時間に設定した Mac では、インポートした CSV ファイルの日付がすべて1日早くなりました。Markdown ページの隣に保存した画像は、各ファイルのフルパスを指定するまで読み込まれませんでした。"
+    },
+    "rev:appflowy:v.bad[1]": {
+      "h": "1c2ad43d3088",
+      "t": "**Notion に戻すなら、ページごとに確認しましょう。** AppFlowy は Markdown を空行がほとんどない状態でエクスポートします。その ZIP を Notion にインポートすると、見出しはタイトルの下に表示され、引用や表は ##、>、| などの記号が残ったテキストになりました。12ページすべてで編集内容は戻りました。"
+    },
+    "rev:appflowy:v.bad[2]": {
+      "h": "2aafd90388e2",
+      "t": "**チームで使うと、Notion Plus より料金が高くなります。** AppFlowy の Pro は年払いで1人あたり月額 $12 です。同じ条件で Notion Plus は $10 です。AppFlowy のクラウドでメンバーを追加したり、タイムラインを使ったりするには Pro が必要です。"
+    },
+    "rev:appflowy:v.bad[3]": {
+      "h": "f39bc7426e4e",
+      "t": "**大切な作業は別の場所にもコピーを保存しましょう。** 2026年6月、Linux ユーザーがアップデート後に AppFlowy が「完全に壊れた」と報告し、再インストールしても直らなかったそうです。代わりがきかないページはエクスポートしておきましょう。"
+    },
+    "rev:appflowy:v.bad[4]": {
+      "h": "16cb2514abf2",
+      "t": "**長いページは分割が必要になる場合があります。** AppFlowy は 1.4 MB の Markdown ガイドを「このリクエストは無効です」というエラーで拒否しました。同じガイドを3つに分けると読み込めました。"
+    },
+    "rev:appflowy:choice": {
+      "h": "a7a733769c64",
+      "t": "Notion によく似た、無料のオープンソースワークスペース"
+    },
+    "rev:appflowy:reason": {
+      "h": "93b032afae56",
+      "t": "Notion の使い勝手が好きでも、メモを自分のパソコンに保存したい人には AppFlowy が向いています。**Notion と同じように、表をボードやカレンダーに切り替えられます。**"
+    },
+    "rev:appflowy:win.alt": {
+      "h": "6d5ed1a7534c",
+      "t": "AppFlowy の表に並んだ北斎の版画8点。部屋と状態を色付きタグで表示"
+    },
+    "rev:appflowy:slides[0].alt": {
+      "h": "7b7a1f54bc94",
+      "t": "AppFlowy の1ページに表示された、北斎の「大波」の一部、チェックリスト、版画の表"
+    },
+    "rev:appflowy:slides[1].alt": {
+      "h": "6b7fd5c528f1",
+      "t": "AppFlowy のインポート画面。Text & Markdown と CSV の2つの選択肢"
+    },
+    "rev:appflowy:slides[2].alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "AppFlowy で作成した架空の Harbor Crew チェックリスト。「MV Alder の自転車を点検する」にチェックを入れ、次に外しています。"
+    },
+    "rev:appflowy:slides[2].clip.alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "AppFlowy で作成した架空の Harbor Crew チェックリスト。「MV Alder の自転車を点検する」にチェックを入れ、次に外しています。"
+    },
+    "rev:appflowy:headline": {
+      "h": "5722dbf77b2b",
+      "t": "AppFlowy の使い心地は Notion と比べてどう？"
+    },
+    "rev:appflowy:body": {
+      "h": "92d073420cd7",
+      "t": "**プロジェクトはメモを書いたページから始められます。** Notion と同じように、作業ごとにページを入れ子にして、画像の横にチェックリストを置けます。"
+    },
+    "rev:appflowy:result": {
+      "h": "2d4e2d150aa4",
+      "t": "チェックリストに期限が必要になったら、表を使えばタスクを記録できるうえ、カレンダー表示にもできます。"
+    },
+    "rev:appflowy:snag": {
+      "h": "6f67e5cb1857",
+      "t": "タイムラインやフォームを使うには、ログインが必要です。アカウントなしではどちらも使えませんでした。AppFlowy のクラウドでタイムラインを使うには Pro も必要です。"
+    },
+    "rev:appflowy:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:appflowy:tradeoff": {
+      "h": "7f50af6e58eb",
+      "t": "**移行する前に、誰がアクセスする必要があるか確認しましょう。** Notion の無料プランでは、ゲストを最大10人まで招待できます。AppFlowy の無料クラウドプランは1人用です。別途提供されている無料サーバーではゲストを最大3人まで招待できますが、デスクトップアプリやモバイルアプリでは使えません。"
+    },
+    "rev:appflowy:takeaway": {
+      "h": "c4b822d29d7c",
+      "t": "**主に1人で作業し、ページ、ボード、カレンダーを自分のパソコンに保存したいなら AppFlowy を選びましょう。** まず1つのプロジェクトで試し、日付と画像を確認してください。チームでデータベースを共有し、ページごとに権限を設定しているなら、Notion を使い続けましょう。"
+    },
+    "rev:appflowy:perf": {
+      "h": "ea077cb28210",
+      "t": "AppFlowy は約90,000語のページをおよそ3分の1秒で開きました。AFFiNE は6秒近くかかりました。これほど長いページをインポートして開くのに、AppFlowy は1.5秒、AFFiNE は7.4秒かかりました。ページ末尾への移動は AFFiNE のほうが速く、0.6秒でした。AppFlowy は1.3秒でした。時間を計ったときに差がはっきり出るよう、非常に長いページを選びました。今回のテストには Notion は含まれていないため、この時間から Notion との比較はできません。"
+    },
+    "rev:appflowy:method[0][0]": {
+      "h": "efbea5169149",
+      "t": "Notion のリリース履歴全体を確認したところ、6月と11月の記載が見つからなかったため、開発の評価を A から B に下げました。"
+    },
+    "rev:appflowy:method[1][0]": {
+      "h": "6a72cd715337",
+      "t": "機能の確認には、2026年12月にアカウントなしで Mac 上の AppFlowy 0.15.3 を使いました。Notion の形式で作成した Markdown ページ2つと CSV ファイル3つをインポートしました。ボードとカレンダーを作成し、ページと表をエクスポートしました。この確認では Notion にも AppFlowy のクラウドにもログインしていません。Notion の機能と AppFlowy のクラウドでのインポート、共有、リンクされた表、数式については、各サービスのガイド、料金ページ、リリースノートを参照しました。2026年12月25日、Mac でサインアウトした状態の AppFlowy 0.15.3 と 0.16.0 は、どちらも 1.4 MB の Markdown ファイルを読み込めませんでした。ファイルを3つに分けると、どちらのバージョンでも読み込めました。"
+    },
+    "rev:appflowy:method[2][0]": {
+      "h": "7df4036ac844",
+      "t": "互換性の評価では、公開されている Notion の Blendle 社員ハンドブックのエクスポートから Markdown ページを10ページまとめて選びました。オフラインの Mac で AppFlowy 0.15.3 の Text & Markdown を使ってインポートしました。各ページのタイトルを確認し、冒頭と末尾を元のテキストと照合しました。ZIP ファイルやワークスペース全体はインポートしていません。タイトルにはファイル ID が含まれていました。レイアウト、リンク、画像、データベースは評価対象にしていません。"
+    },
+    "rev:appflowy:method[2][1]": {
+      "h": "ffc7a75d7d91",
+      "t": "Notion に戻す別のテストでは、Notion で作成して Markdown としてエクスポートした12ページを使いました。2人の評価者が AppFlowy のページを見る前に、この12ページを決めました。AppFlowy 0.15.3 で開きました。11ページはレンタルした Mac で、アカウントなし、アプリのインターネット接続をブロックした状態で処理しました。最初の1ページは自分たちの Mac で開きました。この Mac はオンラインで、AppFlowy 自体がインターネットに接続したか、ログイン状態だったかは記録していません。各メインページで短い文言を変更し、Markdown としてエクスポートしてから Notion にインポートしました。AppFlowy が保存した ZIP ファイルをそのまま Notion に渡しました。解凍して Markdown ファイルだけをインポートする方法は試していません。Notion を使ったブラウザーは、Mac 標準のパスワード保存領域ではなく、代替のキーチェーンを使っていました。1ページにはデータベースがあり、CSV として取り込んで AppFlowy 内だけで評価しました。別の1ページにはサブページが2つあり、メインページだけを評価しました。予定より後にそれらの部分をインポートしたため、別々のページとして表示されたことは AppFlowy の減点にしませんでした。12ページに画像はありませんでした。ページが AppFlowy と Notion の両方で正しく表示され、編集内容も反映されていれば合格としました。タイトルが重複したり、ファイル名のテキストが余分に追加されたりしても、それだけでは不合格にしませんでした。評価者は異なる AI モデル2つです。すべてのページの画像を見て評価しました。画像は非公開にしています。"
+    },
+    "rev:appflowy:method[3][0]": {
+      "h": "81c263c9cc3b",
+      "t": "画像：アカウントなしで AppFlowy にテキスト、Markdown、CSV ファイルをインポートできます。"
+    },
+    "rev:appflowy:compat.heading": {
+      "h": "917442460809",
+      "t": "Notion のページを AppFlowy に移行できますか？"
+    },
+    "rev:appflowy:compat.body": {
+      "h": "37ccad36d2c8",
+      "t": "**ローカルにコピーするには、Notion から Markdown と CSV をエクスポートし**、ダウンロードしたファイルを解凍して、ページと表を別々にインポートします。テストでは、表を再度エクスポートしても日付が1日早いままでした。運用中の予定表を移行する前に、期限を確認してください。"
+    },
+    "rev:appflowy:compat.evidence": {
+      "h": "f4d8162b1f86",
+      "t": "Notion から AppFlowy のクラウドに移行する方法"
+    },
+    "rev:appflowy:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "移行できるもの"
+    },
+    "rev:appflowy:compat.table.takeaway": {
+      "h": "b80db96edae7",
+      "t": "まず小さなプロジェクトを1つ試しましょう。AppFlowy で期限と画像を確認し、エクスポートしたページを Notion で開いて書式が保たれるか確かめてください。"
+    },
+    "rev:appflowy:compat.table.caption": {
+      "h": "3b99a1e3d32c",
+      "t": "アカウントなしで Mac 上の AppFlowy 0.15.3 を使いました。Notion に戻した12ページに画像はありませんでした。互換性の評価では、公開されている Notion のハンドブックのエクスポートから別の10ページを開きました。10ページすべてで、冒頭と末尾に期待どおりのテキストが表示されました。"
+    },
+    "rev:appflowy:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:appflowy:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "確認しておきたいこと"
+    },
+    "rev:appflowy:compat.table.row[0].c[0]": {
+      "h": "5b2d84732cc7",
+      "t": "開けます。画像は表示されません"
+    },
+    "rev:appflowy:compat.table.row[0].c[1]": {
+      "h": "97c9466de7ee",
+      "t": "画像ごとにフルパスを指定してください。指定するまでは、ローカルの画像に「画像を読み込み中…」と表示されました。"
+    },
+    "rev:appflowy:compat.table.row[1].c[0]": {
+      "h": "763601539b0d",
+      "t": "インポートできます。日付がずれました"
+    },
+    "rev:appflowy:compat.table.row[1].c[1]": {
+      "h": "9cb375eef2d9",
+      "t": "期限を確認してください。米国太平洋時間に設定した Mac では、3月4日が3月3日になりました。数式は計算結果だけで取り込まれるため、作り直す必要があります。"
+    },
+    "rev:appflowy:compat.table.row[2].c[0]": {
+      "h": "b5a84181bc9d",
+      "t": "12ページ中、正しく表示されたページは0ページ"
+    },
+    "rev:appflowy:compat.table.row[2].c[1]": {
+      "h": "ac7ae4c7c0e7",
+      "t": "12ページすべてで編集内容は残りましたが、小見出し、引用、表の代わりに ##、>、| が Notion に表示されました。"
+    },
+    "rev:appflowy:compat.table.row[3].c[0]": {
+      "h": "53e01425f846",
+      "t": "クラウドへのインポート方法はガイドに記載"
+    },
+    "rev:appflowy:compat.table.row[3].c[1]": {
+      "h": "ad9eabff11fc",
+      "t": "AppFlowy のガイドには、クラウドへの別のインポート方法が説明されています。こちらはテストしていません。"
+    },
+    "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
+      "h": "3e7918036157",
+      "t": "AppFlowy に移行しても日付や画像はそのまま使えますか？"
+    },
+    "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
+      "h": "d642ed80b9ce",
+      "t": "**期限や写真のあるプロジェクトを移行するときは注意が必要です。** 元のカレンダーと日付を照合してください。米国太平洋時間に設定した Mac でインポートした CSV の日付は、すべて1日早くなりました。3月4日は3月3日になり、表をもう一度エクスポートしても直りませんでした。Markdown ページの隣に保存した画像は、各ファイルのフルパスを指定するまで読み込まれませんでした。期限を管理していたり、画像の多いメモを保存していたりする場合は、残りを移行する前に数ページ試してください。"
+    },
+    "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
+      "h": "4bddff653c4e",
+      "t": "AppFlowy の貸出記録の表。「大波」の返却期限は3月3日ですが、元のファイルには3月4日と記載"
+    },
+    "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[1].alt": {
+      "h": "3646844d6885",
+      "t": "AppFlowy にインポートしたページ。版画が表示される場所に「画像を読み込み中…」と表示"
+    },
+    "rev:appflowy:story:getting-work-out-of-appflowy.heading": {
+      "h": "96889b222bfc",
+      "t": "AppFlowy から作業内容を再びエクスポートできますか？"
+    },
+    "rev:appflowy:story:getting-work-out-of-appflowy.body": {
+      "h": "88ea2c598add",
+      "t": "**できますが、Notion ではページの書式を整え直す必要があります。** Markdown の ZIP ファイルを Notion にインポートすると、編集内容は12ページすべてに残りましたが、どのページも正しく表示されませんでした。小見出しのはずの場所に ## などの書式記号が表示されました。解凍したファイルを個別にインポートする方法は試していません。\n\n読むためのコピーなら、ページを PDF または HTML として保存できます。Markdown をエクスポートすると、画像は別のフォルダーに保存されます。表は PDF または CSV として保存できます。Export Markdown Mod を使うと、ワークスペース全体を入れ子のフォルダーに保存できますが、添付ファイル、チャット、データベースは含まれません。"
+    },
+    "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
+      "h": "6cdcc6f19fa2",
+      "t": "AppFlowy のエクスポートメニュー。PDF、HTML、Markdown、クリップボードにコピーを表示"
+    },
+    "rev:appflowy:story:getting-work-out-of-appflowy.credit[0]": {
+      "h": "65d03244e1f5",
+      "t": "AppFlowy の各プランでエクスポートできるもの"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.heading": {
+      "h": "b11f3cdaf95b",
+      "t": "AppFlowy はプロジェクトの計画に向いていますか？"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.body": {
+      "h": "f737de6a0a6e",
+      "t": "**進捗と期限をまとめて管理するのに便利です。** ボードではタスクを状態ごとに整理でき、カレンダーでは期限を確認できます。どちらも同じ行を使うため、更新は一度だけで済みます。アカウントなしで両方使えました。タイムラインは別の表示形式で、AppFlowy のクラウドでは Pro が必要です。"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.img[0].alt": {
+      "h": "32cda113d190",
+      "t": "額装済み、保存中、額装待ちでグループ分けした、同じプリントのカード表示をAppFlowyで確認"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.img[1].alt": {
+      "h": "1cbd062cdc0b",
+      "t": "2027年3月の展示作業をカレンダーで管理するAppFlowy"
+    },
+    "rev:appflowy:qa[0][0]": {
+      "h": "e0cb867c34d3",
+      "t": "AppFlowyは本当に無料ですか？"
+    },
+    "rev:appflowy:qa[0][1]": {
+      "h": "07e9ba73ca9f",
+      "t": "はい。自分のパソコンでアカウントを作らずに使えます。AppFlowyには1人用の無料クラウドプランがあります。メンバーの追加やクラウドでのページ公開にはProが必要で、年払いの場合は1人あたり月額$12です。"
+    },
+    "rev:appflowy:qa[0][2]": {
+      "h": "cca18ddc1253",
+      "t": "AppFlowyの料金"
+    },
+    "rev:appflowy:qa[1][0]": {
+      "h": "e63247e74af1",
+      "t": "AppFlowyはNotionからインポートできますか？"
+    },
+    "rev:appflowy:qa[1][1]": {
+      "h": "a1cd4fb668d0",
+      "t": "AppFlowyのガイドでは、ワークスペース全体をクラウドにインポートする方法を紹介しています。ファイルをローカルに保存するには、NotionからMarkdownとCSVを書き出し、AppFlowyに個別に取り込みます。"
+    },
+    "rev:appflowy:qa[1][2]": {
+      "h": "ad7eec554108",
+      "t": "NotionからAppFlowyのクラウドに移行する"
+    },
+    "rev:appflowy:qa[2][0]": {
+      "h": "c88c0e300a69",
+      "t": "AppFlowyはインターネットに接続せずに使えますか？"
+    },
+    "rev:appflowy:qa[2][1]": {
+      "h": "7c1d68b466aa",
+      "t": "はい。ローカルのページはアカウントなしでオフライン利用できます。同期や共有にはインターネット接続が必要です。"
+    },
+    "rev:appflowy:qa[2][2]": {
+      "h": "756d2ce7a72c",
+      "t": "GitHubのAppFlowy"
+    },
+    "rev:appflowy:qa[3][0]": {
+      "h": "93ee8736a061",
+      "t": "AppFlowyはiPhoneやiPadで使えますか？"
+    },
+    "rev:appflowy:qa[3][1]": {
+      "h": "20e11a061d22",
+      "t": "はい。AppFlowyにはiPhone、iPad、Android向けのアプリがあります。"
+    },
+    "rev:appflowy:qa[3][2]": {
+      "h": "756d2ce7a72c",
+      "t": "GitHubのAppFlowy"
+    },
+    "rev:appflowy:qa[4][0]": {
+      "h": "11e1db2c09d2",
+      "t": "AppFlowyには数式やリンクされたテーブルがありますか？"
+    },
+    "rev:appflowy:qa[4][1]": {
+      "h": "c2d2a6e58d27",
+      "t": "どちらもドキュメントで紹介されています（数式は2026年9月のバージョン0.14.5で追加）。ただし、どちらの機能もテストしていません。"
+    },
+    "rev:appflowy:qa[4][2]": {
+      "h": "cc83c343eeb3",
+      "t": "数式が追加されたAppFlowy 0.14.5"
+    },
+    "rev:appflowy:rep:fb[0].love": {
+      "h": "1761d8d3bf3a",
+      "t": "**一緒に作業。** Notionの共同作業ツールを「とても強力」と評価する人がいます。"
+    },
+    "rev:appflowy:rep:fb[0].miss": {
+      "h": "96f6e667b133",
+      "t": "**移動が少し大変。** ページの中にページがあると、Notionの操作が分かりにくくなると感じる人がいます。"
+    },
+    "rev:appflowy:rep:fb[0].q[0].text": {
+      "h": "f958423d3eef",
+      "t": "共同作業用の機能はとても強力だと感じます。"
+    },
+    "rev:appflowy:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:appflowy:rep:fb[0].q[1].text": {
+      "h": "0d2b84ce40ad",
+      "t": "すべてが目に入る場所に表示され、項目を階層化すると移動が分かりにくく感じます。"
+    },
+    "rev:appflowy:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:appflowy:note:page-access": {
+      "h": "69718f994458",
+      "t": "AppFlowyのクラウドでページを他の人と共有するにはProが必要です。無料サーバーでは最大3人のゲストと共有できます。"
+    },
+    "rev:appflowy:note:own-server": {
+      "h": "d362bbff6af0",
+      "t": "AppFlowyの無料サーバーは1人と最大3人のゲストで利用できますが、デスクトップアプリやスマートフォンアプリには対応していません。"
+    },
+    "rev:appflowy:note:open-source": {
+      "h": "738afa85c3af",
+      "t": "AppFlowyのアプリはオープンソースです。同期と共有を行うサーバーには商用ライセンスが適用されます。"
+    },
+    "rev:appflowy:note:publish": {
+      "h": "bce5112bbdf8",
+      "t": "AppFlowyのクラウドでページを公開するにはProが必要です。無料サーバーでは公開できます。"
+    },
+    "rev:appflowy:note:whiteboard": {
+      "h": "7741ec81f04c",
+      "t": "Notionでは、Miroなど別のアプリのボードを表示できます。"
+    },
+    "rev:appflowy:note:import-files": {
+      "h": "98e309479879",
+      "t": "AppFlowyのクラウドにも、Notionのエクスポート全体を取り込めます。"
+    },
+    "rev:appflowy:note:invite-free": {
+      "h": "43f52e8f2edf",
+      "t": "Notionの無料プランでは最大10人のゲストを招待できます。AppFlowyの無料クラウドプランは1人用で、無料サーバーでは1人と最大3人のゲストが利用できます。"
+    },
+    "rev:appflowy:note:history": {
+      "h": "c5ab437d6c88",
+      "t": "どちらも無料クラウドプランでは7日分の履歴を保存します。"
+    },
+    "orig:notion:plans": {
+      "h": "055a1fc953d2",
+      "t": "Notionには無料プランがあります。年払いの場合、Plusは1人あたり月額$10、Businessは月額$20です。2026年12月確認。"
+    },
+    "orig:notion:guideLink": {
+      "h": "d03699d14626",
+      "t": "Notionの代替アプリを見る"
+    },
+    "orig:notion:win.alt": {
+      "h": "60bad08db572",
+      "t": "マーケティングカレンダーとキャンペーンページを並べて開いたNotion"
+    },
+    "orig:notion:slides[0].alt": {
+      "h": "60bad08db572",
+      "t": "マーケティングカレンダーとキャンペーンページを並べて開いたNotion"
+    },
+    "orig:notion:ch[0].fit": {
+      "h": "d2d095605af8",
+      "t": "オープンソースにこだわらず、Markdownファイルでノートをリンクしたい場合"
+    },
+    "orig:notion:perf.summary": {
+      "h": "ea077cb28210",
+      "t": "約90,000語のページを開くのに、AppFlowyは約3分の1秒、AFFiNEは約6秒かかりました。これほど長いページをインポートして開くのにかかった時間は、AppFlowyが1.5秒、AFFiNEが7.4秒でした。ページ末尾への移動はAFFiNEのほうが速く、0.6秒でした。AppFlowyは1.3秒でした。時間を計ったときに差が分かるよう、非常に長いページを使いました。このテストにはNotionを含めていないため、これらの時間からNotionとの比較はできません。"
+    },
+    "orig:notion:perf.scope": {
+      "h": "08331165f49d",
+      "t": "非常に長いページを使った3つの作業の中央値、各5回 · 2026年12月26日"
+    },
+    "orig:notion:perf.method": {
+      "h": "444309de089f",
+      "t": "2026年12月26日、同じレンタルMac mini（M4、10コア、メモリ16 GB、macOS 26.6.2）でAppFlowy 0.15.3とAFFiNE 0.27.4の時間を計りました。両方のアプリで、約90,000語、約475 KBの架空のMarkdownファイルを3つ使いました。どちらのアプリにもサインインしていません。各アプリでそれぞれの作業を5回行い、先に実行するアプリを交互に入れ替え、中央の時間を採用しました。各回は、同じ準備済みワークスペースの新しいコピーから開始しました。減点なしの場合、各アプリは作業ごとに0.1秒を獲得します。"
+    },
+    "orig:notion:perf.limits": {
+      "h": "e6f94b8a2a76",
+      "t": "作業の結果が画面に表示され、その後0.2秒間ページが静止した時点で計測を終えました。この0.2秒は計測時間に含めていません。どちらのアプリも、インポートしたページを自動で開かないため、インポートは2段階で計測しました。ファイルの選択を確定してからページを開けるようになるまでと、クリックしてからページが表示されるまでです。2段階の間にスクリプトが使った時間は計測に含めていません。AppFlowyではインポート画面が閉じた時点で1段階目を終えました。「Import completed」のメッセージは、その後さらに約2.5秒間表示されます。この時間も含めた場合でも、両方の評価は変わりません。ページ末尾へはEndキーを1回押して移動します。AFFiNEが勝った唯一の作業で、これによりAppFlowyはA評価を逃しました。長いページ内の単語検索も計測しました。中央値はAppFlowyが0.78秒、AFFiNEが1秒弱でした。少なくとも一方のアプリで1秒以上かかる作業だけを対象にしたため、この作業は含めていません。含めた場合でも、両方の評価は変わりません。このテストとは別に、約10,000語のページをAFFiNEで1回開いたところ、約0.4秒でした。普段使うノートでは、両アプリの差はもっと小さく感じられるかもしれません。両アプリとも、すべての接続を拒否するローカルプロキシを通し、オフラインで実行しました。AppFlowyではMac本体のネットワークブロックも使いました。このオフライン環境では、AFFiNEは終了するたびにクラッシュしました。計測後に起きたもので、確認した保存済みの作業は無事でした。通常の接続でも起きるかどうかは分かりません。AppFlowyは正常に終了しました。時間を見る前に、すべての終了時の画面を確認し、除外した回はありません。"
+    },
+    "orig:notion:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法と全実行結果"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.heading": {
+      "h": "bcad3e365409",
+      "t": "期限と画像は正しく引き継がれましたか？"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
+      "h": "dfd40015a3b3",
+      "t": "**残りを移す前に、日付のある行と画像付きページを確認してください。** Notionのファイル配置を米国太平洋時間で使ったところ、3月4日の貸出がAppFlowyでは3月3日になり、エクスポート後も1日早いままでした。近くにある画像ファイルは「Loading image…」のまま表示され、完全なパスを指定するまで読み込まれませんでした。"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
+      "h": "4bddff653c4e",
+      "t": "貸出一覧のテーブルを表示したAppFlowy。『The Great Wave』の返却日は3月3日ですが、ファイルには3月4日と記載されています"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[1].alt": {
+      "h": "3646844d6885",
+      "t": "プリントがあるはずの場所に「Loading image…」と表示された、インポート済みページを開いたAppFlowy"
+    },
+    "hl:appflowy[0].text": {
+      "h": "51e35c7e288b",
+      "t": "計画を立てたり、ToDoリストを作ったり、プロジェクトを整理したりするのに便利です。"
+    },
+    "hl:appflowy[0].source": {
+      "h": "9ba3cbbb17ad",
+      "t": "Linuxアプリストア、2024年"
+    },
+    "hl:appflowy[1].text": {
+      "h": "da065c900e6a",
+      "t": "以前は問題なく使えていましたが、最新のアップデート後にシステムでまったく動かなくなりました。完全削除して再インストールしても解決しませんでした。"
+    },
+    "hl:appflowy[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linuxアプリストア、2026年"
+    },
+    "gr:reviews/appflowy:Notion:Compatibility.s": {
+      "h": "4dece492197c",
+      "t": "他の人が作成した、使用許可のあるページが10件ないため、評価していません。"
+    },
+    "gr:reviews/appflowy:Notion:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/appflowy:Notion:Performance.s": {
+      "h": "18ebfc4a2429",
+      "t": "AppFlowyとAFFiNEは、オフラインかつアカウントなしで時間を計りました。Notionはアカウントが必要なため、このテストには含めていません。"
+    },
+    "gr:reviews/appflowy:Notion:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "units": {
+    "rev:svgedit:title": {
+      "h": "75f2f75ddeea",
+      "t": "SVG-Edit 评测：2027 年快速免费修复 SVG 文件的工具"
+    },
+    "rev:svgedit:desc": {
+      "h": "48099a51f9c7",
+      "t": "SVG-Edit 是一款小巧免费的浏览器 SVG 编辑器，适合快速修补图标或徽标。要创作新作品、处理 .ai 文件和打印，功能更强大的编辑器更合适。"
+    },
+    "rev:svgedit:edition": {
+      "h": "cf5a3925a492",
+      "t": "测试于 2026 年 12 月 · SVG-Edit 7.5.0"
+    },
+    "rev:svgedit:v.intro": {
+      "h": "a8745ea22528",
+      "t": "SVG-Edit 是一款免费的浏览器编辑器，可修改常用于网站图标和徽标的 SVG 文件。**它适合做小修补**：改错色、修不平滑的曲线、纠正拼写。您很快就能上手，但也很快会发现它的能力有限。"
+    },
+    "rev:svgedit:v.good[0]": {
+      "h": "1653cc53bd26",
+      "t": "**您可以修正单个颜色。** 用 Open 打开 SVG，就能给一个形状换色，而不影响其他形状。"
+    },
+    "rev:svgedit:v.good[1]": {
+      "h": "659da72be815",
+      "t": "**只需点一下就能查看代码。** 点击顶部的 SVG，修改数字或颜色，选择 Apply Changes，然后查看结果。如果开发者给了您准确的品牌色值，可以直接粘贴进去。"
+    },
+    "rev:svgedit:v.bad[0]": {
+      "h": "6211c9c84b63",
+      "t": "**不适合从这里开始设计徽标。** 您无法从一个形状中裁出另一个形状、把图片转换成形状，也无法在一个文件中保留多个画板。它导出的 PDF 也只是绘图的平面图像，因此打印工作更适合用 Illustrator 或 VectorCraft。"
+    },
+    "rev:svgedit:v.bad[1]": {
+      "h": "de85362d5082",
+      "t": "**先从 Illustrator 导出一份 SVG 副本。** SVG-Edit 无法打开 .ai 文件。将编辑后的副本重新用 Illustrator 打开时，请检查颜色和明暗效果。我们的 20 幅图中只有 13 幅显示正常。"
+    },
+    "rev:svgedit:v.bad[2]": {
+      "h": "eb9ec9bea851",
+      "t": "**没人知道接下来会由谁来维护。** 维护者在 2026 年 12 月表示将卸任，并希望有人接手。只是快速修补时，这影响不大。如果您要把它集成到自己的网站或业务中，就需要考虑这一点。"
+    },
+    "rev:svgedit:choice": {
+      "h": "66997c5ce0c7",
+      "t": "小巧免费的浏览器 SVG 编辑器"
+    },
+    "rev:svgedit:reason": {
+      "h": "ea71dd3c9855",
+      "t": "在浏览器中打开图标，修正错误的颜色。无需安装，也无需注册账号。"
+    },
+    "rev:svgedit:win.alt": {
+      "h": "52351815a487",
+      "t": "SVG-Edit 中的一张日落帆船海报"
+    },
+    "rev:svgedit:slides[0].alt": {
+      "h": "52351815a487",
+      "t": "SVG-Edit 中的一张日落帆船海报"
+    },
+    "rev:svgedit:slides[1].alt": {
+      "h": "15e8e93dc7b7",
+      "t": "在 SVG-Edit 7.5.0 中绘制的虚构露营地。选中了绿色的大帐篷，帐篷向右移动到湖边，然后回到原位。"
+    },
+    "rev:svgedit:slides[1].clip.alt": {
+      "h": "15e8e93dc7b7",
+      "t": "在 SVG-Edit 7.5.0 中绘制的虚构露营地。选中了绿色的大帐篷，帐篷向右移动到湖边，然后回到原位。"
+    },
+    "rev:svgedit:headline": {
+      "h": "8ff587759236",
+      "t": "和 Illustrator 相比，SVG-Edit 用起来怎么样？"
+    },
+    "rev:svgedit:body": {
+      "h": "9db112eba0f3",
+      "t": "**给图标换色很简单。** 选中形状后就能看到相应设置，底部还有一排颜色。部分按钮得试过才知道用途。"
+    },
+    "rev:svgedit:result": {
+      "h": "8e958769a046",
+      "t": "选中一个形状并选择新颜色，图标的其他部分会保持原样。"
+    },
+    "rev:svgedit:snag": {
+      "h": "1c38ad26bc5f",
+      "t": "SVG-Edit 无法打开 .ai 文件。如果有人发给您 Illustrator 绘图，请让对方提供 SVG 副本。"
+    },
+    "rev:svgedit:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:svgedit:tradeoff": {
+      "h": "df37185d8d1c",
+      "t": "SVG-Edit 支持形状、曲线、文字、图层和渐变。它无法从一个形状中裁出另一个形状、描摹图片，也不能处理多个画板。要设计新徽标，请使用 VectorCraft 或 Illustrator。"
+    },
+    "rev:svgedit:takeaway": {
+      "h": "001d44433fc4",
+      "t": "**偶尔修补一下时可以用 SVG-Edit：改颜色、修曲线，或修改图标中的文字。** 它的维护者正准备卸任并寻找接手人，所以别把业务建立在它之上。要创作并持续修改新作品，请选择 VectorCraft；处理客户文件和打印工作时，请继续使用 Illustrator。"
+    },
+    "rev:svgedit:feedback": {
+      "h": "be12ddf9acb9",
+      "t": "我们找到的大多数 SVG-Edit 评价都针对较早版本。有人觉得它适合偶尔画图，也有人觉得用起来不顺手，还有人希望它能提供合并形状的工具。"
+    },
+    "rev:svgedit:perf": {
+      "h": "611cc2a25e85",
+      "t": "我们的 35 MB 地图在 Illustrator 和 VectorCraft 中约 3.5 秒打开，在 SVG-Edit 中则用了 4.6 秒。在这三款软件中，将其保存为 SVG 都不到 2.5 秒；VectorCraft 最快，用时 1.7 秒。这是一张细节特别丰富的地图。简单徽标的表现可能不同。我们使用的是 VectorCraft 和 SVG-Edit 的网页版。"
+    },
+    "rev:svgedit:method[0][0]": {
+      "h": "4b9fcecc5b6f",
+      "t": "Illustrator 是其自身格式的参照标准，因此我们没有单独测试。它在总体评分中按满分计算。"
+    },
+    "rev:svgedit:method[1][0]": {
+      "h": "ecfda50dfd10",
+      "t": "在文件测试中，Illustrator 将 21 幅已发布的绘图导出为 SVG。我们在 SVG-Edit 中逐一打开 SVG，检查显示是否正常，修改一个部分并保存，然后在 Illustrator 中重新打开，检查是否出现修复提示、修改是否保留以及显示是否正常。有一幅图在编辑前就已无法正常显示，因此我们没有在 Illustrator 中打开它。我们没有计算 Illustrator 自身版本的 SVG 也会出现的差异，这影响了两幅图的判断。两个不同的 AI 模型分别比较了图片。两者意见不一致时，由另一位读者判断，使用的模型与前两者之一相同。我们排除了一幅图，因为它也是这组中另一幅图的一部分，最终剩下 20 幅。"
+    },
+    "rev:svgedit:compat.heading": {
+      "h": "22587656045c",
+      "t": "SVG-Edit 能打开 Illustrator 文件吗？"
+    },
+    "rev:svgedit:compat.body": {
+      "h": "898a5698a370",
+      "t": "打印用途，请从其他软件开始。"
+    },
+    "rev:svgedit:compat.evidence": {
+      "h": "f38c1e3ba983",
+      "t": "SVG-Edit 用来打开文件的代码"
+    },
+    "rev:svgedit:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您提供的文件"
+    },
+    "rev:svgedit:compat.table.takeaway": {
+      "h": "5e1ec0451113",
+      "t": "先索要一份 SVG 副本，并保留含可编辑文字的原文件。"
+    },
+    "rev:svgedit:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:svgedit:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用预期"
+    },
+    "rev:svgedit:compat.table.row[0].c[0]": {
+      "h": "3340a18108ef",
+      "t": "无法打开 .ai"
+    },
+    "rev:svgedit:compat.table.row[0].c[1]": {
+      "h": "9cd680861792",
+      "t": "先从 Illustrator 导出 SVG。"
+    },
+    "rev:svgedit:compat.table.row[1].c[0]": {
+      "h": "50628b2c64de",
+      "t": "无法保存为 .ai"
+    },
+    "rev:svgedit:compat.table.row[1].c[1]": {
+      "h": "b4f53cd3a7b3",
+      "t": "它导出的 PDF 不能替代原文件。PDF 中只有绘图的平面图像，也没有 PDF/X 选项。"
+    },
+    "rev:svgedit:compat.table.row[2].c[0]": {
+      "h": "64179a42ad31",
+      "t": "取决于字体"
+    },
+    "rev:svgedit:compat.table.row[2].c[1]": {
+      "h": "9ed66bcfc7e7",
+      "t": "如果缺少相应字体，就会显示另一种字体。要制作徽标，请先在 Illustrator 中将文字转为轮廓再导出，并保留一份含可编辑文字的副本。"
+    },
+    "rev:svgedit:compat.table.row[3].c[0]": {
+      "h": "97152657a9f5",
+      "t": "20 幅中有 13 幅通过"
+    },
+    "rev:svgedit:compat.table.row[3].c[1]": {
+      "h": "52fb58abae1e",
+      "t": "先检查颜色和明暗效果。大多数未通过的绘图都出在这两方面。有一幅图在编辑前就已无法正常显示。"
+    },
+    "rev:svgedit:story:recolor-icon.heading": {
+      "h": "9470431e392e",
+      "t": "SVG-Edit 能给图标换色吗？"
+    },
+    "rev:svgedit:story:recolor-icon.body": {
+      "h": "3d63a0847d9f",
+      "t": "**能，而且这是使用它的最佳理由。** 点击图标的一部分，再点击底部的一种颜色。只改一个图标时，这比安装 Illustrator 或学习 VectorCraft 更快。打开文件时请用 Open，而不是 Import。"
+    },
+    "rev:svgedit:story:recolor-icon.img[0].alt": {
+      "h": "1d9b62f3b503",
+      "t": "SVG-Edit 7.5.0 中选中的绿色前帐篷，底部显示调色板"
+    },
+    "rev:svgedit:story:edit-code.heading": {
+      "h": "c9f1f5ade255",
+      "t": "可以在 SVG-Edit 中编辑 SVG 代码吗？"
+    },
+    "rev:svgedit:story:edit-code.body": {
+      "h": "74d560dc575b",
+      "t": "**可以，品牌色必须准确时，这个功能很方便。** 粘贴颜色代码并选择 Apply Changes，即可查看效果。您需要认出代码中对应的那一行；如果颜色接近就可以，直接从色条中选择即可。之后视图会回到 100%，请使用 Fit 重新查看整个图标。"
+    },
+    "rev:svgedit:story:edit-code.img[0].alt": {
+      "h": "e6e525c0309b",
+      "t": "SVG-Edit 7.5.0 显示帐篷的填充颜色；代码窗口下方有 Apply Changes 和 Cancel"
+    },
+    "rev:svgedit:qa[0][0]": {
+      "h": "ba47ed310432",
+      "t": "SVG-Edit 选中整幅绘图时，怎样只编辑一个标签？"
+    },
+    "rev:svgedit:qa[0][1]": {
+      "h": "189d0f8daf6f",
+      "t": "右键点击组合，然后选择 Ungroup Elements。接着双击标签即可编辑。"
+    },
+    "rev:svgedit:qa[0][2]": {
+      "h": "9956e1f2622e",
+      "t": "SVG-Edit 的工具和菜单名称"
+    },
+    "rev:svgedit:qa[1][0]": {
+      "h": "195ca3bcbac2",
+      "t": "我的文字在 SVG-Edit 中显示效果会一样吗？"
+    },
+    "rev:svgedit:qa[1][1]": {
+      "h": "a417c1b4efa4",
+      "t": "这取决于字体。如果没有该字体，就会显示另一种字体。制作徽标时，请先在 Illustrator 中将文字转为轮廓，再保存 SVG。转换后无法重新输入文字，因此请保留一份含可编辑文字的副本。"
+    },
+    "rev:svgedit:qa[1][2]": {
+      "h": "426874587a52",
+      "t": "Adobe 关于将文字转为轮廓的说明"
+    },
+    "rev:svgedit:qa[2][0]": {
+      "h": "3bcec35cdaac",
+      "t": "SVG-Edit 能为打印机制作 PDF 吗？"
+    },
+    "rev:svgedit:qa[2][1]": {
+      "h": "230cf85a1c74",
+      "t": "SVG-Edit 会在 PDF 中放入绘图的平面图像，因此放大时边缘可能变得模糊。请询问印刷商是否可以接受，或者用 VectorCraft 或 Illustrator 制作 PDF。"
+    },
+    "rev:svgedit:qa[2][2]": {
+      "h": "b4b8fa8908db",
+      "t": "SVG-Edit 的 PDF 代码"
+    },
+    "rev:svgedit:qa[3][0]": {
+      "h": "0462d0266b79",
+      "t": "SVG-Edit 适合用来设计徽标吗？"
+    },
+    "rev:svgedit:qa[3][1]": {
+      "h": "1cdb9260e916",
+      "t": "不适合从零开始设计。您无法从一个形状中裁出另一个形状，而大多数徽标迟早都会用到这个操作。它更适合修补现有徽标。VectorCraft 也是免费的，而且提供了所需工具。"
+    },
+    "rev:svgedit:qa[3][2]": {
+      "h": "fe58869ef74f",
+      "t": "SVG-Edit 的工具列表"
+    },
+    "rev:svgedit:note:open-ai-files": {
+      "h": "697177e88664",
+      "t": "SVG-Edit 需要 .ai 绘图的 SVG 副本。"
+    },
+    "rev:svgedit:note:save-an-ai-file-someone-else-can-edit": {
+      "h": "9704dea32c00",
+      "t": "SVG-Edit 可以保存 SVG，并导出 PNG 或普通 PDF。它无法保存 .ai 文件。"
+    },
+    "rev:svgedit:note:combine-and-cut-shapes": {
+      "h": "0c5b54e0047c",
+      "t": "您可以将图形分组，但无法从一个图形中剪去另一个图形。"
+    },
+    "rev:svgedit:note:gradient-mesh": {
+      "h": "89fd8d3a1ef3",
+      "t": "SVG-Edit 支持线性渐变和径向渐变，但无法用网格渐变为表面着色。"
+    },
+    "rev:svgedit:note:turn-a-picture-into-vector-shapes": {
+      "h": "6282c7e0ae79",
+      "t": "SVG-Edit 没有自动描摹工具。请改用 Path 工具绘制轮廓。"
+    },
+    "rev:svgedit:note:text-styles-you-can-reuse": {
+      "h": "21673ab4c485",
+      "t": "在 SVG-Edit 中，您需要分别设置每段文字的格式。"
+    },
+    "rev:svgedit:note:see-each-ink-before-printing": {
+      "h": "ea21723e3f19",
+      "t": "适用于预先混合的油墨（称为专色），也能检查出用错油墨印刷的文字。"
+    },
+    "rev:svgedit:note:pdf-x-files-for-printers": {
+      "h": "60ca3a3aed61",
+      "t": "SVG-Edit 会在 PDF 中放入一张普通图片，也没有 PDF/X 选项。"
+    },
+    "rev:svgedit:note:3d-shapes": {
+      "h": "b5a7c87607d7",
+      "t": "SVG-Edit 没有制作 3D 形状的工具。"
+    },
+    "rev:svgedit:note:draw-from-a-written-description": {
+      "h": "869d0dbe850c",
+      "t": "SVG-Edit 没有内置的文字提示绘图工具。"
+    },
+    "rev:svgedit:note:share-a-link-for-comments": {
+      "h": "a48ea3f3f708",
+      "t": "发送副本以供评论。SVG-Edit 没有内置的审阅链接。"
+    },
+    "rev:svgedit:note:edit-svg-files": {
+      "h": "0d0a1fda5637",
+      "t": "在 SVG-Edit 中，我们取消了图表的组合，以便在未保存的副本中更改标签。"
+    },
+    "rev:svgedit:note:draw-and-reshape-curves": {
+      "h": "7f1fc59b7a75",
+      "t": "在 SVG-Edit 中，钢笔工具称为 Path 工具。"
+    },
+    "rev:svgedit:note:gradients": {
+      "h": "1f963bb89af9",
+      "t": "SVG-Edit 支持线性渐变和径向渐变。"
+    },
+    "orig:illustrator:plans": {
+      "h": "b7e6fa8904a8",
+      "t": "在美国，Illustrator 年付方案每月 $22.99，并提供 7 天免费试用。价格核实于 2026 年 12 月。"
+    },
+    "orig:illustrator:guideLink": {
+      "h": "7a6114a516fd",
+      "t": "比较所有免费的 Illustrator 替代品"
+    },
+    "orig:illustrator:perf.summary": {
+      "h": "611cc2a25e85",
+      "t": "我们的 35 MB 地图在 Illustrator 和 VectorCraft 中约 3.5 秒打开，在 SVG-Edit 中需 4.6 秒。将其保存为 SVG，三款应用都不到 2.5 秒，VectorCraft 最快，为 1.7 秒。这是一张细节异常丰富的地图。简单的标志可能会有不同表现。我们使用的是 VectorCraft 和 SVG-Edit 的网页版。"
+    },
+    "orig:illustrator:perf.scope": {
+      "h": "e54cb4173b8e",
+      "t": "同一张地图上三项任务的中位耗时，每项测试五轮 · 2026 年 12 月 24 日和 25 日"
+    },
+    "orig:illustrator:perf.method": {
+      "h": "199d2fedc476",
+      "t": "2026 年 12 月 24 日，我们在一台 Mac mini 上测试了 VectorCraft 0.25.3（网页版）和 SVG-Edit 7.5.0。这台电脑搭载 M4 芯片、10 核和 16 GB 内存，运行 macOS 26.6.2 和 Chrome 159。两款应用都在 Chrome 中运行，由同一台 Mac 上的小型服务器提供服务，轮流测试。12 月 25 日，我们在另一台同型号、运行相同 macOS 的 Mac mini 上测试了 Adobe Illustrator 31.0.1。每款应用的每项任务都运行五次，取中间值。我们在一张 35 MB 地图上分别测试了三项任务，每次都使用新副本：打开地图、将一座岛变成黑色，以及将地图保存为 SVG。这张地图由程序生成，尺寸为 8,100 × 5,400，包含 19,529 个不规则色块，每个色块有 112 个点，另有四个方形角标。这张地图的细节远多于常见的标志或图标。打开耗时从第一次点击菜单开始，直到地图适应窗口、选中一个色块并取消选择为止。我们先打开测试地图，再打开另一张地图。只记录最后一次打开测试地图的耗时。更改颜色的耗时从拖动选框圈住岛屿开始，直到更改填充色、取消选择、选中一个已更改的色块并取消选择为止。保存耗时从第一次点击保存菜单开始，经过选项设置，直到最后一次更改文件为止。为确认文件已保存完毕而等待的两秒，以及重新打开文件检查更改的时间，均不计入。保存的副本保留原有颜色。我们还在地图上将一座岛分组。三款应用都不到一秒，因此不计入。SVG-Edit 的打开耗时包括两次点击，让绘图适应窗口；VectorCraft 会自动调整。与最快成绩相差不超过十分之一秒的应用可获得满分，只计算超出的等待时间。"
+    },
+    "orig:illustrator:perf.limits": {
+      "h": "dfef344e1bd0",
+      "t": "对三款应用都去掉同一轮成绩后，SVG-Edit 得分在 73.4 到 81.1 之间。若只逐一去掉 VectorCraft 的第一、第三或第四轮成绩，SVG-Edit 得分在 73.2 到 73.6 之间，为 C。无论去掉哪一轮，Illustrator 的 B 都不会改变（77.0 到 85.4）。考虑到 Illustrator 在另一台 Mac 上运行，若加减 5%，Illustrator 得分为 81.0 到 87.0，VectorCraft 为 99.1 到 100，SVG-Edit 为 79.2 到 81.1。字母等级都不变。三款应用在每个步骤的结果显示后，仍会继续使用处理器。我们在结果出现时停止计时。每轮测试中，这些后台工作分别占用了 Illustrator 约 28 到 30 秒、VectorCraft 23 到 25 秒、SVG-Edit 10 到 11 秒的处理器时间。每项任务都允许十分之一秒的误差。如果改为对每次点击都计入这项宽限，三款应用都会得 A。VectorCraft 有两轮在约 2.1 秒内打开地图，另外三轮则需 3.5 秒。我们不清楚原因。扣除我们自己的检查耗时后，Illustrator 得分为 85.5，VectorCraft 为 99.6，SVG-Edit 为 80.5，字母等级相同。另一位读者在不知道耗时的情况下检查了图片。若以读者检查图片的结束时间代替我们的计时结果，字母等级也不变（Illustrator 为 82.0 到 84.1，SVG-Edit 为 78.7 到 84.0，VectorCraft 为 100）。我们重新检查了打开任务中的一个步骤，即 macOS 的“打开”窗口，因为我们的计时只记录了其中一排按钮。另一位读者确认这项更改属于任务的一部分。Illustrator 的某些步骤中，最后一张图片的亮度仍有一到两个等级的差异（共 255 级），但在我们的计时误差范围内。如果所有应用中每个最后一张图片都尚未确认稳定的步骤都多花 57 毫秒，Illustrator 和 SVG-Edit 仍会保住 B。如果只有部分应用的步骤多花这段时间，Illustrator 得分为 78.4 到 93.4，SVG-Edit 为 77.1 到 90.7，因此两者都有可能升到 A，但都不会低于 B。"
+    },
+    "orig:illustrator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试记录"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.heading": {
+      "h": "b648c9305a01",
+      "t": "描摹照片后，能单独编辑一种颜色吗？"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
+      "h": "6ed41a43bf00",
+      "t": "**展开描摹结果后，单个色块就可以编辑了。**我们在 VectorCraft 中更改了蝴蝶翅膀上的一个色块。16 色描摹将橙色变成了棕色，也让精细部分出现斑点。照片宽 2,000 像素，高于应用建议的 1,500 像素。"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
+      "h": "d12dbbf84d84",
+      "t": "VectorCraft 0.25.3 显示描摹后的蝴蝶，翅膀上方有一块棕色"
+    },
+    "hl:svgedit[0].text": {
+      "h": "0c17bd058aec",
+      "t": "这是个比较老的项目，但我偶尔需要画 SVG 时，它对我来说挺好用的。"
+    },
+    "hl:svgedit[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News，2015"
+    },
+    "hl:svgedit[1].text": {
+      "h": "d2928634b18a",
+      "t": "非常好用的在线矢量绘图工具。"
+    },
+    "hl:svgedit[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News，2013"
+    },
+    "hl:svgedit[2].text": {
+      "h": "b5723f06a676",
+      "t": "……SVG Edit 的界面对用户不太友好。"
+    },
+    "hl:svgedit[2].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum，2023"
+    },
+    "gr:reviews/svgedit:SVG-Edit:User feedback.s": {
+      "h": "efd76d68fb17",
+      "t": "我们还找到两条近期的亲身使用反馈，数量太少，无法评分。"
+    },
+    "gr:reviews/svgedit:SVG-Edit:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "反馈太少"
+    }
+  }
+}

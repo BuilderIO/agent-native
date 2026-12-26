@@ -1,0 +1,464 @@
+{
+  "units": {
+    "rev:opendaw:title": {
+      "h": "2f6dd37b6838",
+      "t": "Análise do openDAW: um estúdio gratuito no navegador pode substituir o Ableton Live em 2027?"
+    },
+    "rev:opendaw:desc": {
+      "h": "6dbc07571d1e",
+      "t": "O openDAW é um estúdio de música gratuito no navegador, com instrumentos integrados e lançamento de clipes, mas sem suporte a plug-ins VST nem combinação de várias tomadas vocais."
+    },
+    "rev:opendaw:edition": {
+      "h": "62d1076aaee2",
+      "t": "Versão Agent-Native · openDAW Studio, build 8984bf5"
+    },
+    "rev:opendaw:v.intro": {
+      "h": "63bfa23e5ad1",
+      "t": "O openDAW é um estúdio de música gratuito no navegador, com instrumentos integrados e lançamento de clipes para Mac, Windows e Linux. Diferentemente do Ableton Live, ele não carrega plug-ins VST e **a edição Agent-Native bloqueia a entrada do microfone e do teclado MIDI**, mantendo uma cópia própria dos seus projetos."
+    },
+    "rev:opendaw:v.good[0]": {
+      "h": "93386c804ca7",
+      "t": "**Os instrumentos integrados são gratuitos.** Baterias, sintetizadores e efeitos já vêm incluídos, sem instalações ou licenças extras."
+    },
+    "rev:opendaw:v.good[1]": {
+      "h": "f9935ffae516",
+      "t": "**Funciona no navegador em Mac, Windows e Linux.** Todos podem usar o mesmo estúdio, independentemente do sistema operacional, e o site exporta pacotes de projeto portáteis (.odb)."
+    },
+    "rev:opendaw:v.good[2]": {
+      "h": "d48b4cf5049b",
+      "t": "**Oferece automação de andamento.** Os arranjos podem mudar de andamento ao longo do tempo, em vez de ficarem presos a um único BPM."
+    },
+    "rev:opendaw:v.bad[0]": {
+      "h": "008062e66503",
+      "t": "**Seus plug-ins VST não vão carregar.** O openDAW usa plug-ins WebCLAP no navegador, então músicas feitas com sintetizadores VST precisam de versões em áudio ou substitutos."
+    },
+    "rev:opendaw:v.bad[1]": {
+      "h": "444171d90fe0",
+      "t": "**A versão Agent-Native bloqueia a entrada de dispositivos.** A gravação com microfone e teclado MIDI só funciona no site do openDAW."
+    },
+    "rev:opendaw:v.bad[2]": {
+      "h": "924d4c098ce3",
+      "t": "**O site e a versão Agent-Native mantêm cópias separadas.** Salve um pacote de projeto (.odb) para guardar uma cópia sua."
+    },
+    "rev:opendaw:choice": {
+      "h": "46f62d2ec96f",
+      "t": "Um estúdio de música gratuito que abre no navegador"
+    },
+    "rev:opendaw:reason": {
+      "h": "67f91bfbf280",
+      "t": "Com o openDAW, você pode criar batidas e arranjos completos usando os instrumentos próprios do programa, de graça. Ele não carrega os plug-ins VST que você já tem."
+    },
+    "rev:opendaw:headline": {
+      "h": "9ad1b61e16b5",
+      "t": "Como o openDAW funciona em comparação com o Ableton Live?"
+    },
+    "rev:opendaw:body": {
+      "h": "4220e2e7a0b6",
+      "t": "**Se você lança clipes no Ableton Live, o openDAW vai parecer familiar.** Assim como na Session View, você organiza as partes em clipes e inicia grupos deles juntos. Assim, pode testar linhas de baixo diferentes com uma batida e planejar quais partes entram no refrão."
+    },
+    "rev:opendaw:result": {
+      "h": "085d155b933e",
+      "t": "As mixagens finalizadas podem ser exportadas como áudio, enquanto manter o projeto do openDAW preserva as notas, o tom e o andamento para edição."
+    },
+    "rev:opendaw:snag": {
+      "h": "2d514537ea2a",
+      "t": "Os instrumentos VST não aparecem no openDAW; ele usa plug-ins WebCLAP no navegador."
+    },
+    "rev:opendaw:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:opendaw:tradeoff": {
+      "h": "9933e9685626",
+      "t": "**A combinação de tomadas vocais é uma limitação clara.** O Ableton Live permite criar uma voz usando os melhores trechos de várias tomadas, enquanto o site do openDAW coloca cada tomada em uma faixa separada e a versão Agent-Native bloqueia totalmente a entrada do microfone."
+    },
+    "rev:opendaw:takeaway": {
+      "h": "c6a734ceeebe",
+      "t": "**Escolha o openDAW para batidas e arranjos feitos com os instrumentos próprios do programa.** Use o site para gravar uma voz ou tocar um teclado MIDI.\n\n**Continue com o Ableton Live se você depende de plug-ins VST ou monta uma voz com trechos de várias tomadas.**"
+    },
+    "rev:opendaw:perf": {
+      "h": "8882351fc835",
+      "t": "Importamos nossa música MIDI de 24,000 notas no Helio em 0.2 segundos, contra 3.7 segundos no openDAW, incluindo a abertura do editor de notas. Selecionar todas as 24,000 notas e movê-las um semitom acima levou 0.3 segundos no Helio e 8.2 segundos no openDAW. Exportar a música de 125 segundos como WAV estéreo de 16 bits e 48 kHz, com o mesmo SoundFont, levou 0.6 segundos no Helio e 26.8 segundos no openDAW. Fizemos o teste no Linux, sem placa de vídeo. O Ableton Live não participou do teste porque não temos uma cópia com sessão iniciada."
+    },
+    "rev:opendaw:method[0][0]": {
+      "h": "8e84ecfc1894",
+      "t": "O Ableton Live é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+    },
+    "rev:opendaw:cred[0].text": {
+      "h": "693cd19b74b9",
+      "t": "Ableton e Live são marcas registradas da Ableton AG, que não tem ligação com este guia."
+    },
+    "rev:opendaw:compat.heading": {
+      "h": "5e222c326963",
+      "t": "Posso abrir minhas músicas do Ableton Live no openDAW?"
+    },
+    "rev:opendaw:compat.body": {
+      "h": "07d3a2981865",
+      "t": "Para reescrever uma linha de baixo, exporte o clipe do Live como MIDI. Para manter o som de um sintetizador, exporte a faixa como áudio e use o mesmo ponto de início em todas as faixas de áudio para alinhá-las no openDAW."
+    },
+    "rev:opendaw:compat.evidence": {
+      "h": "d33da6dbf2f9",
+      "t": "Como exportar áudio e MIDI do Ableton Live"
+    },
+    "rev:opendaw:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você traz"
+    },
+    "rev:opendaw:compat.table.takeaway": {
+      "h": "a248f37686bc",
+      "t": "Mantenha seu Ableton Live Set e transfira as partes como MIDI e faixas de áudio alinhadas."
+    },
+    "rev:opendaw:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:opendaw:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:opendaw:compat.table.row[0].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "Não compatível"
+    },
+    "rev:opendaw:compat.table.row[0].c[1]": {
+      "h": "68143847b83e",
+      "t": "O openDAW não abre Live Sets; os dispositivos originais e a grade de cenas continuam no Live."
+    },
+    "rev:opendaw:compat.table.row[1].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "Não compatível"
+    },
+    "rev:opendaw:compat.table.row[1].c[1]": {
+      "h": "5bd095587b86",
+      "t": "O manual do openDAW descreve plug-ins WebCLAP, feitos para navegadores."
+    },
+    "rev:opendaw:compat.table.row[2].c[0]": {
+      "h": "1816cb463e84",
+      "t": "Pode ser salvo"
+    },
+    "rev:opendaw:compat.table.row[2].c[1]": {
+      "h": "75342243fbdb",
+      "t": "Tanto o site do openDAW quanto o app Agent-Native para Mac podem salvar um. Não verificamos se ele abre com os sons em outro Mac."
+    },
+    "rev:opendaw:story:beats.heading": {
+      "h": "113ab4a49d16",
+      "t": "Posso criar uma batida sem comprar sons?"
+    },
+    "rev:opendaw:story:beats.b[0].t[0]": {
+      "h": "47702a097ad9",
+      "t": "**Sim. Baterias, sintetizadores e efeitos já vêm com o openDAW.** Aqui, a bateria, o subgrave e os teclados aparecem na linha do tempo, com as notas da bateria abertas no editor abaixo."
+    },
+    "rev:opendaw:story:beats.b[1].t[0]": {
+      "h": "fd532d5fff3f",
+      "t": "**Continue com o Ableton Live se suas batidas dependem de um sintetizador VST que você já tem.** O openDAW não consegue carregá-lo."
+    },
+    "rev:opendaw:story:beats.b[2].img[0].alt": {
+      "h": "789322f20411",
+      "t": "Uma batida no openDAW com bateria, subgrave e teclados na linha do tempo, e as notas da bateria abertas abaixo, com cada segundo chimbal selecionado"
+    },
+    "rev:opendaw:story:beats.credit[0]": {
+      "h": "4ada623e3d76",
+      "t": "openDAW Studio (AGPL-3.0-or-later)"
+    },
+    "rev:opendaw:story:edit-a-melody.heading": {
+      "h": "00201b2383d7",
+      "t": "É fácil editar uma melodia?"
+    },
+    "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
+      "h": "b34638fd221f",
+      "t": "**Você pode corrigir uma nota errada sem tocar a parte inteira de novo.** É possível alterar separadamente a altura, o tempo e o volume de cada nota."
+    },
+    "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
+      "h": "3e3fcaf1b9db",
+      "t": "Isso só funciona com partes feitas de notas. Uma voz ou guitarra gravada é áudio, então você pode cortar ou mover o trecho, mas não alterar as notas."
+    },
+    "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
+      "h": "727852851c28",
+      "t": "Se você monta vocais com os melhores trechos de várias tomadas, o Ableton Live é a melhor opção, pois consegue combiná-los em uma só."
+    },
+    "rev:opendaw:story:edit-a-melody.b[3].img[0].alt": {
+      "h": "1bf48e60c1d0",
+      "t": "Uma melodia aberta no editor de notas do openDAW, com uma nota selecionada"
+    },
+    "rev:opendaw:story:edit-a-melody.credit[0]": {
+      "h": "4ada623e3d76",
+      "t": "openDAW Studio (AGPL-3.0-or-later)"
+    },
+    "rev:opendaw:story:vst-instruments.heading": {
+      "h": "f4e97b8afc2d",
+      "t": "O que posso trazer do Ableton Live?"
+    },
+    "rev:opendaw:story:vst-instruments.b[0].t[0]": {
+      "h": "68c49171cafc",
+      "t": "**Você pode trazer o som e as notas, mas não o projeto do Live.** O menu Import lista arquivos de áudio, faixas compactadas e arquivos DAWproject, entre outros, mas não tem uma opção para projetos do Ableton Live."
+    },
+    "rev:opendaw:story:vst-instruments.b[1].t[0]": {
+      "h": "92dd836a5daa",
+      "t": "Para manter o som de um sintetizador, exporte cada faixa do Live como áudio, todas a partir do mesmo ponto inicial."
+    },
+    "rev:opendaw:story:vst-instruments.b[2].t[0]": {
+      "h": "0ce11265e36c",
+      "t": "Para as partes que você quer reescrever, exporte também em MIDI e adicione o arquivo pelo menu da própria faixa no openDAW. Para mudar o timbre original do sintetizador, volte ao Live Set."
+    },
+    "rev:opendaw:story:vst-instruments.b[3].img[0].alt": {
+      "h": "19211d5abd23",
+      "t": "Menu Import do openDAW aberto, listando Audio Files, Stems (Zip), Neural Demux, Soundfont Files, Preset Bundle e DAWproject"
+    },
+    "rev:opendaw:story:vst-instruments.credit[0]": {
+      "h": "4ada623e3d76",
+      "t": "openDAW Studio (AGPL-3.0-or-later)"
+    },
+    "rev:opendaw:story:saving.heading": {
+      "h": "23e1af8659df",
+      "t": "Como levo uma música para outro computador?"
+    },
+    "rev:opendaw:story:saving.b[0].t[0]": {
+      "h": "878f69f2a7dc",
+      "t": "**Salve como um pacote de projeto (.odb).** Tanto o site do openDAW quanto o app Agent-Native para Mac permitem fazer isso, e as notas continuam editáveis."
+    },
+    "rev:opendaw:story:saving.b[1].t[0]": {
+      "h": "2ab2826173fb",
+      "t": "Fora isso, a versão Agent-Native mantém os projetos e os sons importados no próprio perfil."
+    },
+    "rev:opendaw:story:saving.b[2].t[0]": {
+      "h": "1ad6e6f2d328",
+      "t": "Não verificamos se um pacote abre com os sons em outro Mac, então salve também uma mixagem de áudio finalizada."
+    },
+    "rev:opendaw:qa[0][0]": {
+      "h": "5b61a74386bf",
+      "t": "O openDAW é mesmo gratuito?"
+    },
+    "rev:opendaw:qa[0][1]": {
+      "h": "ad07ac23de56",
+      "t": "Sim. O openDAW é gratuito e de código aberto. O Ableton Live Intro normalmente custa $99 e permite até 16 faixas."
+    },
+    "rev:opendaw:qa[0][2]": {
+      "h": "616de3ffaca3",
+      "t": "Preços do Ableton"
+    },
+    "rev:opendaw:qa[1][0]": {
+      "h": "46d768c3fdb0",
+      "t": "O openDAW pode usar meu teclado MIDI ou microfone?"
+    },
+    "rev:opendaw:qa[1][1]": {
+      "h": "ecca84486600",
+      "t": "**Somente no site do openDAW**, que aceita entradas de áudio e MIDI. A versão Agent-Native bloqueia os dois dispositivos."
+    },
+    "rev:opendaw:qa[1][2]": {
+      "h": "e6e02cb6eae6",
+      "t": "Gravação no openDAW"
+    },
+    "rev:opendaw:qa[2][0]": {
+      "h": "0c9afc13f39b",
+      "t": "O openDAW funciona sem internet?"
+    },
+    "rev:opendaw:qa[2][1]": {
+      "h": "03f0409f9a23",
+      "t": "A versão Agent-Native funciona localmente com instrumentos de software e seus próprios arquivos de áudio. Ela bloqueia samples online e serviços na nuvem. Uma pessoa que testou o site sem conexão viu uma página em branco."
+    },
+    "rev:opendaw:qa[2][2]": {
+      "h": "8c1086039d84",
+      "t": "O que muda na versão Agent-Native"
+    },
+    "rev:opendaw:qa[3][0]": {
+      "h": "0861693c1450",
+      "t": "Duas pessoas podem trabalhar na mesma música no openDAW?"
+    },
+    "rev:opendaw:qa[3][1]": {
+      "h": "ce1ec74951b6",
+      "t": "Sim, no site do openDAW, em um recurso chamado sala ao vivo. A versão Agent-Native não tem esse recurso."
+    },
+    "rev:opendaw:qa[3][2]": {
+      "h": "79197496a540",
+      "t": "Salas ao vivo no openDAW"
+    },
+    "rev:opendaw:qa[4][0]": {
+      "h": "859f8d358929",
+      "t": "O openDAW é bom para iniciantes?"
+    },
+    "rev:opendaw:qa[4][1]": {
+      "h": "cd391f7bcfba",
+      "t": "**Sim, para criar batidas sem precisar configurar nada.** Os instrumentos e efeitos integrados, além dos manuais passo a passo, permitem começar no navegador sem instalar plug-ins."
+    },
+    "rev:opendaw:qa[4][2]": {
+      "h": "b7af3c15b9d8",
+      "t": "Guias do openDAW"
+    },
+    "rev:opendaw:rep:fb[0].love": {
+      "h": "49bca77b56cc",
+      "t": "**Um grupo mudou a forma de compor músicas.** Eles experimentam ideias na Session View e deixam a ordem da música para a etapa de mixagem."
+    },
+    "rev:opendaw:rep:fb[0].miss": {
+      "h": "98e3f98ff03b",
+      "t": "**Estabilidade importa no palco.** Um músico relata travamentos em quase todas as sessões. Outro teve dificuldade para executar o Live no Linux."
+    },
+    "rev:opendaw:rep:fb[0].q[0].text": {
+      "h": "228922e2b354",
+      "t": "Adoro o Ableton e uso bastante, mas, cara, ele trava em quase todas as minhas sessões"
+    },
+    "rev:opendaw:rep:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:opendaw:rep:fb[0].q[1].text": {
+      "h": "13f1b7027d87",
+      "t": "Faço produção musical como hobby, e o Ableton Live não funciona bem com Linux"
+    },
+    "rev:opendaw:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:rep:fb[1].love": {
+      "h": "112a6807a4cf",
+      "t": "**Um músico destacou os instrumentos**, especialmente a forma como o openDAW modela sons físicos."
+    },
+    "rev:opendaw:rep:fb[1].miss": {
+      "h": "0ff4292fe24b",
+      "t": "**O suporte a VST é importante para alguns músicos.** Uma pessoa disse que precisaria desse recurso para usar o openDAW."
+    },
+    "rev:opendaw:rep:fb[1].q[0].text": {
+      "h": "c00683519457",
+      "t": "Não vejo nada que indique suporte a VST"
+    },
+    "rev:opendaw:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:rep:fb[1].q[1].text": {
+      "h": "76f048dc4eec",
+      "t": "Tentei desligar a internet, e nem o figma nem o openDAW mostraram nada além de uma página em branco"
+    },
+    "rev:opendaw:rep:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:note:loops": {
+      "h": "6f39d6aa29ab",
+      "t": "Ambos iniciam e interrompem grupos de clipes enquanto a música toca."
+    },
+    "rev:opendaw:note:midi-keyboard": {
+      "h": "a215f93907d4",
+      "t": "O site do openDAW pode gravar com um teclado MIDI. A versão Agent-Native bloqueia dispositivos MIDI externos."
+    },
+    "rev:opendaw:note:warping": {
+      "h": "69201832dffb",
+      "t": "No Ableton Live, isso se chama warping. O openDAW também pode esticar o áudio para acompanhar o tempo."
+    },
+    "rev:opendaw:note:takes": {
+      "h": "e79fc3bb7785",
+      "t": "O Ableton Live permite criar uma apresentação usando as melhores partes de cada gravação. O site do openDAW mantém cada gravação em sua própria faixa. A versão Agent-Native não pode gravar com um microfone ou teclado MIDI."
+    },
+    "rev:opendaw:note:controller": {
+      "h": "35b3b0f1a813",
+      "t": "O site do openDAW pode vincular um botão ou pad a um controle na tela. A versão Agent-Native não pode."
+    },
+    "rev:opendaw:note:notes": {
+      "h": "a018efdefac3",
+      "t": "No openDAW, você pode inserir uma parte, uma nota de cada vez."
+    },
+    "rev:opendaw:note:automation": {
+      "h": "aacc761c06aa",
+      "t": "O openDAW também pode alterar o tempo ao longo da música."
+    },
+    "rev:opendaw:note:mix-export": {
+      "h": "bcf5b2f84263",
+      "t": "Ambos podem salvar uma mixagem final como áudio."
+    },
+    "rev:opendaw:note:vst": {
+      "h": "6b057305ddb1",
+      "t": "Em vez disso, o openDAW executa plug-ins WebCLAP, feitos para o navegador."
+    },
+    "rev:opendaw:note:linux": {
+      "h": "196cb3492719",
+      "t": "O openDAW é executado no navegador."
+    },
+    "rev:opendaw:note:phone": {
+      "h": "1ff08e141499",
+      "t": "Os criadores do openDAW dizem que ele precisa da tela de um computador e não funciona em um celular."
+    },
+    "rev:opendaw:note:arpeggios": {
+      "h": "412321a6a9cd",
+      "t": "Ambos têm um dispositivo que toca um acorde sustentado, uma nota de cada vez."
+    },
+    "orig:ableton-live:plans": {
+      "h": "409e6b7bd083",
+      "t": "O Ableton Live 12 Intro normalmente custa $99 em pagamento único e permite até 16 faixas. Quando consultamos em dezembro de 2026, o Ableton informava um preço promocional temporário de $79. Standard e Suite são as outras edições."
+    },
+    "orig:ableton-live:guideLink": {
+      "h": "504640f4c1a1",
+      "t": "Veja todas as alternativas ao Ableton Live"
+    },
+    "orig:ableton-live:slides[0].alt": {
+      "h": "67ecce9ea9c8",
+      "t": "Session View no Ableton Live 12, com uma grade de clipes coloridos acima de uma cadeia de dispositivos"
+    },
+    "orig:ableton-live:slides[0].caption": {
+      "h": "693cd19b74b9",
+      "t": "Ableton e Live são marcas registradas da Ableton AG, que não tem relação com este guia."
+    },
+    "orig:ableton-live:perf.summary": {
+      "h": "8882351fc835",
+      "t": "O Helio importou nossa música MIDI de 24,000 notas em 0.2 segundos, enquanto o openDAW levou 3.7 segundos, incluindo a abertura do editor de notas. Selecionar todas as 24,000 notas e movê-las um semitom acima levou 0.3 segundos no Helio e 8.2 segundos no openDAW. Exportar a música de 125 segundos como WAV estéreo de 16 bits e 48 kHz com a mesma SoundFont levou 0.6 segundos no Helio e 26.8 segundos no openDAW. Fizemos o teste no Linux, sem placa de vídeo. O Ableton Live não foi incluído porque não temos uma cópia com sessão iniciada."
+    },
+    "orig:ableton-live:perf.scope": {
+      "h": "5c83404ed437",
+      "t": "Tempos medianos de três tarefas MIDI e WAV, três rodadas cada · 26 de dezembro de 2026"
+    },
+    "orig:ableton-live:perf.method": {
+      "h": "73aac1b1351c",
+      "t": "Cronometramos o Helio 3.18 (sua versão nativa para desktop Linux, da versão oficial 3.18 no GitHub) e o openDAW Studio (versão web fd15acfc-48b9-4f13-b96c-326309ab7083 no Chrome for Testing 159.0.8154.112) em 26 de dezembro de 2026, na mesma máquina com Ubuntu 24.04 Linux (8 núcleos, 32 GB de memória, sem placa de vídeo). O Helio renderizou o áudio por meio de um servidor JACK fictício local de 48 kHz. Os dois aplicativos usaram o mesmo arquivo MIDI Format 0, CC0 e criado por nós (24,000 notas organizadas em 2,000 acordes de doze notas a 120 BPM, com 125 segundos de duração) e a mesma SoundFont de onda senoidal, CC0, de 3 KB e criada por nós, carregada no reprodutor SoundFont integrado de cada aplicativo antes do início da cronometragem. Cada aplicativo executou as três tarefas três vezes, em ordem alternada, com apenas um aplicativo aberto por vez e um perfil novo; usamos o tempo intermediário. Cada aplicativo recebe um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um aplicativo levou um segundo ou mais. Para a importação, contamos do momento em que confirmamos o arquivo MIDI até o piano roll parar de mudar por dois segundos; no openDAW, isso inclui a espera para importar para a linha do tempo e a espera após clicar duas vezes no cabeçalho da região para abrir o editor de notas. Para a transposição, contamos a espera por Ctrl+A e pela seta para cima nos dois aplicativos, até o piano roll parar de mudar por dois segundos. Na exportação, contamos a síntese de áudio e a gravação do arquivo WAV de 24 MB no disco nos dois aplicativos, sem incluir a navegação pelas janelas de arquivos: no Helio, do clique em Render até o arquivo WAV parar de mudar; no openDAW, do clique em Export até o botão Save aparecer, mais o tempo entre pressionar Return na janela de salvamento e o arquivo WAV parar de mudar."
+    },
+    "orig:ableton-live:perf.limits": {
+      "h": "a7f61670edb9",
+      "t": "Fizemos o teste no Linux, sem placa de vídeo. O Helio usa renderização por software por padrão em sistemas operacionais para desktop, e a linha do tempo, o piano roll, a edição MIDI e a mixagem WAV offline do openDAW usam canvas 2D e áudio pela CPU, em vez de WebGL2. Não cronometramos o Ableton Live porque não temos uma cópia com sessão iniciada. Depois de cada rodada, verificamos o WAV exportado (PCM estéreo de 16 bits e 48 kHz, com 125 segundos) e exportamos um arquivo MIDI de verificação para confirmar que todas as 24,000 notas subiram um semitom sem alterar o tempo. A verificação dos 1,999 acordes densos e dos espectros de frequência de 12 notas mostrou que nenhum dos aplicativos perdeu notas; o ganho padrão da SoundFont do Helio ficou mais alto (-6.67 dBFS RMS, 5.97% das amostras de pico com clipping) do que o do openDAW (-9.04 dBFS RMS, 0.35% com clipping). Um leitor de IA independente avaliou todas as 24 imagens finais aleatórias sem ver nenhum tempo e passou por todos os 18 pontos de verificação. Ele observou que o piano roll do openDAW mostra parte da faixa de notas na tela e que a caixa de notas, por si só, não comprova a transposição (confirmada pela verificação do MIDI exportado). Um segundo agente de IA independente recalculou as notas e os intervalos leave-one-out usando os arquivos brutos de cada rodada. Ao excluir qualquer rodada, o Helio continua com nota A (100 a 100) e o openDAW com nota D (4.5 a 4.8), e o Helio é mais rápido nas três tarefas. Este teste abrange apenas três tarefas com MIDI e SoundFont em uma partitura sintética; não cronometramos gravação ao vivo, warping de áudio, plug-ins VST nem mixagem com várias faixas."
+    },
+    "orig:ableton-live:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como cronometramos e todas as execuções"
+    },
+    "orig:ableton-live:st:helio-arpeggios.heading": {
+      "h": "426e359e7a27",
+      "t": "Um acorde sustentado pode virar um padrão de notas individuais?"
+    },
+    "orig:ableton-live:st:helio-arpeggios.body": {
+      "h": "fd961ce53eb8",
+      "t": "O Live inclui um arpejador. **O Helio precisa de um padrão primeiro.** Você pode criar um com as notas selecionadas ou adicionar cinco com o mod Arpeggio patterns. Experimente em um acorde de pelo menos três notas. Desfazer restaura o acorde."
+    },
+    "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "t": "Cinco padrões de arpejo em um menu do Helio, de Alberti a Up and down, ao lado das notas criadas por um deles"
+    },
+    "hl:opendaw[0].text": {
+      "h": "5b6b7e5efed2",
+      "t": "A interface é excelente, e fiquei especialmente impressionado com os instrumentos, sobretudo com a síntese por modelagem física."
+    },
+    "hl:opendaw[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "hl:opendaw[1].text": {
+      "h": "81ee2e0b4231",
+      "t": "É uma ideia interessante, mas não vejo nada que indique suporte a VST e não sei se isso é possível em um aplicativo de navegador. Eu precisaria desse recurso para que fosse útil."
+    },
+    "hl:opendaw[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "gr:reviews/opendaw:Ableton Live:Performance.s": {
+      "h": "b89f13cf6a1a",
+      "t": "Não cronometramos o Ableton Live porque não temos uma cópia com sessão iniciada."
+    },
+    "gr:reviews/opendaw:Ableton Live:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não é possível testar"
+    },
+    "gr:reviews/opendaw:openDAW:Development.s": {
+      "h": "aa05e71d6d24",
+      "t": "As primeiras notas de versão datadas do openDAW foram publicadas em 30 de novembro de 2026, e não encontramos versões do aplicativo com datas anteriores."
+    },
+    "gr:reviews/opendaw:openDAW:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Nenhum registro público"
+    }
+  }
+}

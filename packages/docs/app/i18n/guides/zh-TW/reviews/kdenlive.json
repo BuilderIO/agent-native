@@ -1,0 +1,564 @@
+{
+  "units": {
+    "rev:kdenlive:title": {
+      "h": "c7e22a3ea2a8",
+      "t": "Kdenlive 評測：2027 年能取代 Premiere Pro 嗎？"
+    },
+    "rev:kdenlive:desc": {
+      "h": "fece2b1ceaca",
+      "t": "Kdenlive 是免費的影片編輯器，提供色輪、示波器和字幕。看看 Premiere 專案時間軸在這裡開啟後會變成什麼樣子。"
+    },
+    "rev:kdenlive:edition": {
+      "h": "b2160867afb6",
+      "t": "2026 年 12 月 · Kdenlive 26.12 · 在 Mac 上實測，也適用於 Windows 和 Linux"
+    },
+    "rev:kdenlive:intro": {
+      "h": "f93c0e8a166c",
+      "t": "如果你接下來使用的編輯器需要開啟 Premiere Pro 專案，請先規劃好交接方式再換用。Mac 版 Kdenlive 26.12.0 無法直接開啟 .prproj 檔案。"
+    },
+    "rev:kdenlive:v.intro": {
+      "h": "dde9591fdb00",
+      "t": "**Kdenlive 把剪輯、調色和音訊整合在一起，而且不用訂閱。**要把可編輯的時間軸交回 Premiere，風險不小：我們透過 OpenTimelineIO 交換的 12 個時間軸，沒有一個能完整還原。"
+    },
+    "rev:kdenlive:v.good[0]": {
+      "h": "024dd0f5aba0",
+      "t": "**從頭到尾的剪輯都能處理。**Kdenlive 的使用手冊會帶你認識修剪、切換攝影機、平衡色彩、加入字幕和混音，全部都能在同一款免費應用程式中完成。沒有任何功能需要付費才能使用。"
+    },
+    "rev:kdenlive:v.good[1]": {
+      "h": "96915c3b2bd4",
+      "t": "**換台電腦也能接著做。**Kdenlive 可在 Windows、Mac 和 Linux 上執行。Premiere Pro 無法在 Linux 上執行，而 Final Cut Pro 只能在 Apple 裝置上使用。"
+    },
+    "rev:kdenlive:v.good[2]": {
+      "h": "9f6e2876ffb6",
+      "t": "**持續有維護。**Kdenlive 從 2025 年 12 月到 2026 年 11 月，每個月都發布了新版本。"
+    },
+    "rev:kdenlive:v.bad[0]": {
+      "h": "76aa16757e3c",
+      "t": "**請另外備份自己的檔案。**有些編輯者回報，加入效果時會當機或預覽卡頓。使用手冊表示 Kdenlive 會保留較舊的專案副本，但也請在其他地方留一份自己的備份。"
+    },
+    "rev:kdenlive:v.bad[1]": {
+      "h": "30c662648f02",
+      "t": "**不太適合多人共用專案。**在 Mac 上，Kdenlive 26.12.0 無法直接開啟 Premiere Pro 專案。用其他編輯器開啟 Kdenlive 自己的時間軸，也可能會遺失內容。一個 OpenTimelineIO 匯出檔用 FilmCraft 的命令列工具開啟後，標題都是空白，Kdenlive 也沒有帶出調色設定。"
+    },
+    "rev:kdenlive:v.bad[2]": {
+      "h": "7cd6d800f6c8",
+      "t": "**兩項最實用的工具都需要先設定。**Kdenlive 要把語音轉成字幕或從畫面中去除人物，使用手冊會先要求你安裝 Python 這款免費程式工具，再下載其他項目。手冊沒有提供 Mac 版的 Python 安裝步驟。"
+    },
+    "rev:kdenlive:choice": {
+      "h": "1cdf22cd0534",
+      "t": "適合自行完成影片的免費開源 Premiere Pro 替代方案"
+    },
+    "rev:kdenlive:reason": {
+      "h": "50f52871a1e2",
+      "t": "Kdenlive 在 Mac、Windows 和 Linux 上都提供色輪、示波器和字幕，不用訂閱。有些編輯者回報會當機，請另外保留一份專案副本。"
+    },
+    "rev:kdenlive:win.alt": {
+      "h": "e4c5037343b6",
+      "t": "在 Kdenlive 中開啟的旅行影片，左上方是片段預覽，預覽畫面中有白雪覆蓋的峽灣，時間軸上有標題、影片素材和音樂"
+    },
+    "rev:kdenlive:slides[0].alt": {
+      "h": "f0029c11d44a",
+      "t": "Kdenlive 時間軸，虛構渡輪片段搭配定時字幕。"
+    },
+    "rev:kdenlive:slides[0].clip.alt": {
+      "h": "f0029c11d44a",
+      "t": "Kdenlive 時間軸，虛構渡輪片段搭配定時字幕。"
+    },
+    "rev:kdenlive:slides[1].alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac 上的 Kdenlive，兩條影片軌道分別放著夕陽片段和燈塔片段。播放頭沿著時間軸移動時，預覽畫面中的燈塔光束轉動、停下，接著回到起始位置。"
+    },
+    "rev:kdenlive:slides[1].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac 上的 Kdenlive，兩條影片軌道分別放著夕陽片段和燈塔片段。播放頭沿著時間軸移動時，預覽畫面中的燈塔光束轉動、停下，接著回到起始位置。"
+    },
+    "rev:kdenlive:slides[2].alt": {
+      "h": "7ecbd63bad8e",
+      "t": "Kdenlive 的調色工具，旁邊是結冰的瀑布"
+    },
+    "rev:kdenlive:slides[2].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Kdenlive 加上《Tears of Steel》片段字幕"
+    },
+    "rev:kdenlive:slides[3].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "rev:kdenlive:slides[4].alt": {
+      "h": "b1a9adefe3ee",
+      "t": "Kdenlive 開啟音訊混音器"
+    },
+    "rev:kdenlive:headline": {
+      "h": "cc338ef7d0ce",
+      "t": "Kdenlive 用起來和 Premiere Pro 有什麼不同？"
+    },
+    "rev:kdenlive:body": {
+      "h": "9c1261ffbc89",
+      "t": "**和 Premiere Pro 一樣，Kdenlive 也為不同工作提供獨立工作區。**你可以在同一個專案中，從整理影片素材切換到剪輯、混音和調色。"
+    },
+    "rev:kdenlive:result": {
+      "h": "edb127129f67",
+      "t": "Kdenlive 的使用手冊涵蓋你每天常用的工具：波紋修剪和滑動修剪、交叉淡化、動態移動，以及可放入其他序列中的序列。手冊提到，你可以在播放影片時，點選畫面或按數字鍵切換攝影機。我們還沒有長時間用它來剪輯。我們曾在 Mac 上用 Kdenlive 開啟完成的短片，並移動個別剪接點。"
+    },
+    "rev:kdenlive:snag": {
+      "h": "556cebfd096e",
+      "t": "舊教學可能會帶你找到錯誤位置，因為 Kdenlive 在 2025 年 12 月重新整理了選單。請找那之後製作的教學。如果你從 Final Cut Pro 換過來，請記得先將標題和音樂與鏡頭分組，否則它們不會跟著鏡頭移動。"
+    },
+    "rev:kdenlive:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:kdenlive:tradeoff": {
+      "h": "ca44d733ebb9",
+      "t": "從功能列表來看，Kdenlive 在多機剪輯、代理檔和穩定晃動畫面等多數日常功能上，都和 Premiere Pro 不相上下。也有語音轉字幕和去除人物的功能，但必須先設定。**差異在於需要和其他人協作時。**Mac 版 Kdenlive 26.12.0 無法開啟 Premiere Pro 專案。它的混音器能調整每條軌道的音量，但我們找不到錄製推桿動作的方法。Kdenlive 可以依廣播響度標準設定混音，但我們找不到用來檢查響度的音量計。"
+    },
+    "rev:kdenlive:takeaway": {
+      "h": "e7077137a8e5",
+      "t": "**如果你會自己從頭到尾製作影片，而且想停止租用編輯器，就選 Kdenlive。**如果簡單的編輯器開始不敷使用，它也是很自然的下一步。在取消任何訂閱前，先用它完成一部正式影片。\n\n**如果客戶或同事會傳 Premiere Pro 專案給你，或你的工作仰賴 After Effects，就繼續使用 Premiere Pro。****如果你喜歡 Final Cut Pro 的磁性時間軸，就繼續使用 Final Cut Pro**，因為 Kdenlive 沒有類似功能。**如果你用手機剪輯，或會從現成影片開始製作，就繼續使用 CapCut。**"
+    },
+    "rev:kdenlive:feedback": {
+      "h": "45ad372ac0f9",
+      "t": "每款應用程式的使用者回饋來源都列在該應用程式的報告中。"
+    },
+    "rev:kdenlive:method[0][0]": {
+      "h": "f362275f2191",
+      "t": "Premiere Pro 是自家格式的參考標準，因此我們沒有另外測試。整體評分將它列為滿分。"
+    },
+    "rev:kdenlive:method[1][0]": {
+      "h": "f10c1df59c49",
+      "t": "評估 Kdenlive 的相容性時，我們在 macOS 26.6.2 上用 Kdenlive 26.12.0 測試了三個為檔案轉換器發布的 Premiere 專案，並以自備素材代替原始影片。每次都顯示無法開啟檔案。Kdenlive 專案和影片都能正常開啟。匯出的 12 個時間軸不納入評分。"
+    },
+    "rev:kdenlive:method[2][0]": {
+      "h": "f89a3fbb9716",
+      "t": "功能表格中的大多數項目都來自 Kdenlive 26.12 使用手冊，以及 Adobe 或 Frame.io 的網頁，每項都附有來源連結。我們曾在 Mac 上查看 Kdenlive 的色輪、示波器、字幕軌道和完成的時間軸。我們沒有親自測試語音字幕、Object Mask、多機剪輯或備份功能。我們使用公開的影片片段，先規劃 20 種不同時間軸，再用腳本製作。我們事先排好順序，匯出 Premiere Pro 時間軸並測試前 12 個。這些不是從其他人那裡下載的專案。對 Kdenlive 而言，每個時間軸一開啟，我們就和 Premiere 的畫面進行比較。有 9 個一開始看起來就不對，因此判定失敗，沒有再用 Premiere 開啟。在其餘時間軸中，我們在 Mac 上的 Kdenlive 視窗中移動一個剪接點，匯出時間軸，再用 Premiere 開啟。如果看到任何其他變化，就判定失敗。只有在檔案內部才能找到的差異不計入。我們使用 AI 模型比較畫面。我們把 Kdenlive 的三個檔案匯回 Premiere。Kdenlive 檔案中的片段位置無法使用，連製作這些檔案的 Mac 也不行，因此我們必須重新指定 Premiere 使用的片段。這不算失敗。這次測試使用 Kdenlive 26.12.0 的 OpenTimelineIO 匯入和匯出功能，以及我們的 12 個時間軸。從 Premiere 匯出的 12 個時間軸，在 Kdenlive 小幅編輯後，沒有一個能正確還原。有 9 個在 Kdenlive 開啟時就看起來不對：5 個缺少標題，3 個畫面尺寸或位置不正確，1 個缺少淡化效果。其他 3 個在 Kdenlive 中看起來正確，鏡頭、時間和我們的小幅編輯也都能正確還原。但回到 Premiere 後，鏡頭畫面都比 Premiere 原版小：其中 2 個時間軸的所有鏡頭都變小，第三個時間軸則是部分鏡頭變小。我們確認這是否由重新指定片段造成。結果不是；從一開始就找到片段時，畫面完全相同。"
+    },
+    "rev:kdenlive:method[3][0]": {
+      "h": "9b9d16cb1016",
+      "t": "OpenTimelineIO 範例使用一部 35 秒的影片。我們將它從 Kdenlive 26.12 儲存為 OpenTimelineIO，再用 FilmCraft 0.21.1 的命令列工具開啟，沒有啟動它的視窗。"
+    },
+    "rev:kdenlive:method[4][0]": {
+      "h": "ef02d567ba8d",
+      "t": "2026 年 12 月，我們在一台配備 M5 Pro 的 MacBook Pro 上，分三輪計時 Kdenlive 26.12.0 和 Final Cut Pro 13.0.1 的匯出速度。測試專案事先準備好。這些專案只用來測試速度，無法說明檔案在應用程式之間能否順利轉移。 "
+    },
+    "rev:kdenlive:method[4][1]": {
+      "h": "1052a52cad97",
+      "t": "查看我們如何計時"
+    },
+    "rev:kdenlive:method[4][2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:kdenlive:method[5][0]": {
+      "h": "385c0fcd048d",
+      "t": "當機回報來自公開貼文和評測。我們沒有重現這些情況。"
+    },
+    "rev:kdenlive:compat.heading": {
+      "h": "fe8f109548d9",
+      "t": "我可以把 Premiere Pro 或 Final Cut Pro 專案帶到 Kdenlive 嗎？"
+    },
+    "rev:kdenlive:compat.body": {
+      "h": "92b36ca70c1c",
+      "t": "**請保留原始專案和影片素材。**Premiere Pro 可以將時間軸匯出為 OpenTimelineIO，Kdenlive 的使用手冊也列出這種格式可供匯入。如果是要交付給客戶，也請一併提供完成的影片。"
+    },
+    "rev:kdenlive:compat.evidence": {
+      "h": "3b47e28dd47e",
+      "t": "Kdenlive 如何開啟和儲存時間軸"
+    },
+    "rev:kdenlive:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "要匯入的內容"
+    },
+    "rev:kdenlive:compat.table.takeaway": {
+      "h": "28c18e8744dd",
+      "t": "先試一小段場景，再對照參考影片檢查剪接、標題和音訊，確認無誤後再移轉整個專案。"
+    },
+    "rev:kdenlive:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:kdenlive:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "rev:kdenlive:compat.table.row[0].c[0]": {
+      "h": "80620436df89",
+      "t": "Mac 版不支援"
+    },
+    "rev:kdenlive:compat.table.row[0].c[1]": {
+      "h": "6a04351a9838",
+      "t": "Mac 版 Kdenlive 26.12.0 不支援 .prproj 檔案。請先從 Premiere 匯出時間軸。"
+    },
+    "rev:kdenlive:compat.table.row[1].c[0]": {
+      "h": "b7d31ce7540c",
+      "t": "沒有文件說明如何匯入"
+    },
+    "rev:kdenlive:compat.table.row[1].c[1]": {
+      "h": "c2c10c467367",
+      "t": "我們找不到可直接在 Kdenlive 中開啟 Final Cut Pro 資料庫的文件說明。"
+    },
+    "rev:kdenlive:compat.table.row[2].c[0]": {
+      "h": "a76a252a7df6",
+      "t": "無法開啟"
+    },
+    "rev:kdenlive:compat.table.row[2].c[1]": {
+      "h": "acee6285703d",
+      "t": "Kdenlive 26.12.0 無法透過 Open、OpenTimelineIO 匯入、Add Clip 或拖放開啟我們的 FCPXML 1.13 測試專案。使用手冊列出 Open 可開啟 .kdenlive 專案，OpenTimelineIO 匯入則是另一個獨立選項。"
+    },
+    "rev:kdenlive:compat.table.row[3].c[0]": {
+      "h": "13c94cdae329",
+      "t": "12 個中 0 個完整還原"
+    },
+    "rev:kdenlive:compat.table.row[3].c[1]": {
+      "h": "2ad0fe9d1d20",
+      "t": "有 9 個開啟後缺少標題、淡化效果，或畫面尺寸或位置不正確。其餘 3 個在 Kdenlive 小幅編輯後匯回 Premiere，鏡頭畫面都變小。"
+    },
+    "rev:kdenlive:compat.table.row[4].c[0]": {
+      "h": "ecb803ee6597",
+      "t": "標題和色彩設定遺失"
+    },
+    "rev:kdenlive:compat.table.row[4].c[1]": {
+      "h": "e9b1c893cead",
+      "t": "在我們用 FilmCraft 命令列工具測試的一部短片中，片段和音樂都在原位，3 個轉場變成交叉淡化。標題都是空白，Kdenlive 也沒有帶出調色設定。"
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.heading": {
+      "h": "35e0bdbd1abf",
+      "t": "重要專案可以放心交給 Kdenlive 嗎？"
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
+      "h": "b15fda6ae8c2",
+      "t": "**請保留一份能開啟的備份。**有位編輯者用 Kdenlive 製作紀錄片已有 7 年。另一位回報，在 Kdenlive 遺失作品的情況比 Premiere Pro 少。還有一位回報，較早期的版本會當機。"
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
+      "h": "6970b8ef4396",
+      "t": "使用手冊表示，Kdenlive 每次儲存時都會建立備份，並保留過去一小時、一天和一週內的舊備份。若要還原其中一份，請在 File 選單中選擇 Open Backup File。"
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
+      "h": "f7bcead39194",
+      "t": "**不要只靠自動儲存。**我們沒有測試當機復原功能。請經常儲存，並在一天工作結束時將專案複製到另一個磁碟。"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.heading": {
+      "h": "29a463a50421",
+      "t": "Kdenlive 可以幫您加上字幕嗎？"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[0].img[0].alt": {
+      "h": "29a861298471",
+      "t": "Kdenlive 中選取的字幕，顯示在橋上的兩人畫面上、時間軸中，以及右側的文字方框裡"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[0]": {
+      "h": "edd6bfdc7630",
+      "t": "**可以，但設定需要耐心。** Kdenlive 的手冊說，它可以聆聽影片內容，並在您的電腦上產生字幕。我們還沒試過這項功能。您也可以手動輸入字幕，或開啟別人傳給您的字幕檔。"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[2].t[0]": {
+      "h": "f174917ab7b4",
+      "t": "好用之處：**每段字幕都能對照影片畫面查看。** 選取一段字幕後，文字和時間設定會顯示在時間軸旁，方便修改。"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[3].t[0]": {
+      "h": "cddd024908d9",
+      "t": "不理想之處：您需要 Python 和語音模型。手冊提供了 Windows 和 Linux 的 Python 安裝步驟，卻沒有 Mac 版。Premiere Pro 能轉錄我們的片段，但有些字詞需要修正。"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
+      "h": "20cfaaf45ce3",
+      "t": "Kdenlive 能做專業的調色嗎？"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[0].img[0].alt": {
+      "h": "7c1fc24982ce",
+      "t": "Kdenlive 的 Color 版面配置，旁邊有紅、綠、藍示波器和向量示波器，畫面是定格的瀑布，右側有三個色輪"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
+      "h": "d857e478464e",
+      "t": "**可以，適用於大多數影片，但處理 10-bit 影片時要小心。** 不同色輪可調整陰影、中間調和亮部，示波器則會顯示每次調整對畫面的影響。如果最亮的部分已經到頂，您就知道整體提亮可能會讓淺色天空泛白。"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
+      "h": "0fb906f14805",
+      "t": "好用之處：**您可以參考示波器來匹配兩個鏡頭，不必靠猜。** Kdenlive 網站也表示，您可以載入現成的影像風格，稱為 LUT。"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[3].t[0]": {
+      "h": "aed800debda8",
+      "t": "不理想之處：**如果您拍攝 10-bit 影片，打算之後再大幅調色，請先三思。** 手冊指出，只有在不使用效果或轉場（少數標示為安全的項目除外）時，輸出的影片才能保留額外的色彩深度。對付費攝影工作來說，這是個實際限制。"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.heading": {
+      "h": "c8765538070b",
+      "t": "Kdenlive 不用綠幕也能去除人物背景嗎？"
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
+      "h": "732a17782559",
+      "t": "手冊說可以，使用的工具叫做 Object Mask。您可以點選人物，或在人物周圍畫個方框，Kdenlive 就會替片段中的那個部分建立遮罩。我們還沒試過，建議您先用自己的影片測試，再決定是否依賴這項功能安排拍攝。"
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
+      "h": "a3ec93db92b8",
+      "t": "手冊指出，建立遮罩前可以補上遺漏的部分，或排除不需要的部分。如果您有綠幕，手冊也列出了專用工具。"
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
+      "h": "72ca548f10f9",
+      "t": "麻煩的是設定。和字幕功能一樣，您得先安裝 Python 和額外的下載項目，而且手冊沒有 Mac 版的 Python 安裝步驟。Premiere Pro 能在單一畫格中勾勒出人物輪廓，但我們還沒試過它能否在鏡頭中追蹤人物。"
+    },
+    "rev:kdenlive:qa[0][0]": {
+      "h": "9b2f3f1b238b",
+      "t": "Kdenlive 真的免費嗎？"
+    },
+    "rev:kdenlive:qa[0][1]": {
+      "h": "02e3f9cab5ed",
+      "t": "是的。它是開放原始碼軟體，由一個規模不大、主要由志工組成的團隊開發，經費來自捐款。沒有付費版本。Premiere Pro 在美國的年度方案每月 US$22.99，約每年 $276。"
+    },
+    "rev:kdenlive:qa[0][2]": {
+      "h": "4166e74dc350",
+      "t": "Adobe 的 Premiere 價格"
+    },
+    "rev:kdenlive:qa[1][0]": {
+      "h": "b3e8f42901a1",
+      "t": "Kdenlive 能在 Mac 上使用嗎？"
+    },
+    "rev:kdenlive:qa[1][1]": {
+      "h": "6149afe7e780",
+      "t": "可以，支援 macOS 14.4 或更新版本，並提供 Apple 晶片和 Intel Mac 的不同下載版本。Kdenlive 手冊指出，第一次開啟時，Mac 可能會跳出警告，並說明如何處理。"
+    },
+    "rev:kdenlive:qa[1][2]": {
+      "h": "0881edbad773",
+      "t": "Kdenlive 下載頁面"
+    },
+    "rev:kdenlive:qa[2][0]": {
+      "h": "726ba798ec0b",
+      "t": "Kdenlive 能編輯 HDR 影片嗎？"
+    },
+    "rev:kdenlive:qa[2][1]": {
+      "h": "d7ffc1f4b5bd",
+      "t": "我們沒有測試 HDR。Kdenlive 手冊說明了哪些效果和轉場會保留 10-bit 色彩的限制。承諾交付 HDR 影片前，請先測試一段短片的輸出結果。"
+    },
+    "rev:kdenlive:qa[2][2]": {
+      "h": "e59c9136fddd",
+      "t": "手冊對 10-bit 影片的說明"
+    },
+    "rev:kdenlive:qa[3][0]": {
+      "h": "eab7b5e1e011",
+      "t": "Kdenlive 適合取代 Final Cut Pro 嗎？"
+    },
+    "rev:kdenlive:qa[3][1]": {
+      "h": "0cc5d720fcb3",
+      "t": "如果您要離開 Mac，或想找免費軟體，Kdenlive 就適合。您會少了磁性時間軸、透過描述來搜尋鏡頭，以及直式影片自動取景功能。我們在 Mac 上看過 Kdenlive 的色輪。手冊介紹了多機剪輯和物件追蹤功能。在我們的 Mac 上，Kdenlive 匯出一部五分鐘影片花了 99 秒，Final Cut Pro 則花了 43 秒。"
+    },
+    "rev:kdenlive:qa[3][2]": {
+      "h": "53f703dd9dd4",
+      "t": "Kdenlive 的剪輯方式"
+    },
+    "rev:kdenlive:qa[4][0]": {
+      "h": "38cf804fc4f4",
+      "t": "Kdenlive 適合取代 CapCut 嗎？"
+    },
+    "rev:kdenlive:qa[4][1]": {
+      "h": "f81d6ac03f84",
+      "t": "如果您想要更多控制權，也不介意花時間學習，那麼在電腦上使用的話可以。它有直式影片版面配置，並提供輔助線，方便讓文字保持在畫面內。它沒有手機應用程式，也沒有可直接套用的影片範本，而且我們找不到文字轉語音的方法。"
+    },
+    "rev:kdenlive:qa[4][2]": {
+      "h": "602d315630cc",
+      "t": "Kdenlive 的直式影片"
+    },
+    "rev:kdenlive:qa[5][0]": {
+      "h": "b7cac0a7c434",
+      "t": "開啟別人的 Kdenlive 專案安全嗎？"
+    },
+    "rev:kdenlive:qa[5][1]": {
+      "h": "a37b7ebf77da",
+      "t": "請先更新。26.12 版修補了兩個安全漏洞，惡意專案檔可能利用這些漏洞損壞您的檔案，或在電腦上執行程式碼。即使更新了，也只開啟您信任的人提供的專案。"
+    },
+    "rev:kdenlive:qa[5][2]": {
+      "h": "8760d711bd1d",
+      "t": "Kdenlive 26.12 新功能"
+    },
+    "rev:kdenlive:note:prproj": {
+      "h": "78919899db43",
+      "t": "Mac 版 Kdenlive 26.12.0 不支援直接開啟 Premiere Pro 專案檔 (.prproj)。"
+    },
+    "rev:kdenlive:note:exchange": {
+      "h": "0a1206322e6e",
+      "t": "我們從 Premiere 匯出的 12 個時間軸，沒有一個能在 Kdenlive 中小幅修改後保持完整。Kdenlive 開啟時，其中九個看起來就不對，另外三個回到 Premiere 後，鏡頭變短了。移轉整個專案前，請先測試一小段內容。"
+    },
+    "rev:kdenlive:note:multicam": {
+      "h": "aec0254fe792",
+      "t": "Kdenlive 手冊說明了如何在播放時切換攝影機。我們沒有試過切換不同角度。"
+    },
+    "rev:kdenlive:note:nest": {
+      "h": "5279781fee9a",
+      "t": "Kdenlive 手冊說明了如何將一個序列當作片段放進另一個序列。"
+    },
+    "rev:kdenlive:note:captions": {
+      "h": "5d2b21988d86",
+      "t": "Premiere Pro 能轉錄語音，但有些字詞需要修正。Kdenlive 手冊要求安裝 Python 和語音模型，並提供 Windows 和 Linux 的 Python 設定步驟。"
+    },
+    "rev:kdenlive:note:steady": {
+      "h": "05f25330e2a5",
+      "t": "Kdenlive 手冊列有 Stabilize 指令。我們沒有用它測試晃動的影片。"
+    },
+    "rev:kdenlive:note:cutout": {
+      "h": "d91cbce8fa36",
+      "t": "Premiere Pro 能在單一畫格中勾勒出人物輪廓。我們沒有測試追蹤功能。Kdenlive 手冊指出，Object Mask 需要 Python 和額外的下載項目。"
+    },
+    "rev:kdenlive:note:mixer": {
+      "h": "194c5cdc06db",
+      "t": "Kdenlive 有音軌混音器，但我們找不到錄製推桿移動的方法。"
+    },
+    "rev:kdenlive:note:srt": {
+      "h": "4460aeeef341",
+      "t": "我們在 Premiere Pro 中匯入和匯出了 SRT 檔案。在 Kdenlive 中，我們看到影片本身的字幕出現在時間軸上。"
+    },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "Premiere Pro 在美國的年度方案每月 $22.99，按月計費。資料查核日期：2026 年 12 月。"
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "2027 年最佳免費 Premiere Pro 替代方案"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "開啟北極挪威旅行影片的 Premiere Pro"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "Premiere Pro 開啟調色工具，旁邊是定格的瀑布畫面"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Premiere Pro 在《Tears of Steel》場景上顯示字幕"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro 開啟音訊混音器"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "t": "適合在 Linux 上使用完整的編輯器"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "t": "適合修剪長時間錄影而不損失畫質"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "標題和主體都能放進手機畫面嗎？"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "7ae689a3aab7",
+      "t": "**將寬幅畫面填滿直向畫框，會裁掉約三分之二的寬度。**在 Mac 版 FilmCraft 中，「Vertical」工作區會顯示標題是否仍能完整呈現。開發者表示自動重新取景的結果只是近似值，因此請確認主體全程都在畫面中。"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "FilmCraft 中的直向極光影片，搭配三行標題"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "歐洲太空總署"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "hl:kdenlive[0].text": {
+      "h": "6eca5aee47c4",
+      "t": "我確實想用 Kdenlive，但從 Shotcut 轉過來後，覺得它的介面沒那麼好上手，尤其是處理時間軸時……"
+    },
+    "hl:kdenlive[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:kdenlive[1].text": {
+      "h": "4e49b9941177",
+      "t": "我現在已經用 Kdenlive 7 年了，非常滿意。每年都用它做幾部紀錄片，而且它還在持續進步。"
+    },
+    "hl:kdenlive[1].source": {
+      "h": "b285d44b8bbf",
+      "t": "Linux 應用程式商店，2026 年 1 月"
+    },
+    "hl:kdenlive[2].text": {
+      "h": "3743298fb2d2",
+      "t": "它的功能比 iMovie 這類基本編輯器完整得多，但學習曲線不會讓人望而生畏"
+    },
+    "hl:kdenlive[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "gr:reviews/kdenlive:Premiere Pro:Development.s": {
+      "h": "0de17dbb2dc9",
+      "t": "Adobe 公開的開發者說明列出了新版 Premiere，但沒有發布日期，因此我們無法計算它每月更新的次數。"
+    },
+    "gr:reviews/kdenlive:Premiere Pro:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:reviews/kdenlive:Premiere Pro:Performance.s": {
+      "h": "097bb4efb9ff",
+      "t": "我們無法完成公平的 Premiere Pro 速度測試。"
+    },
+    "gr:reviews/kdenlive:Premiere Pro:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:reviews/kdenlive:Kdenlive:Performance.s": {
+      "h": "1bcd84994b19",
+      "t": "我們在 [CapCut 比較](/apps/alternatives/capcut/#performance)中評估了 Kdenlive 的速度。"
+    },
+    "gr:reviews/kdenlive:Kdenlive:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    }
+  }
+}

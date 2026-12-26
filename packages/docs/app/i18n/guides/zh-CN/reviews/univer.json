@@ -1,0 +1,508 @@
+{
+  "units": {
+    "rev:univer:title": {
+      "h": "d6c4bc730aa8",
+      "t": "Univer Sheets 评测：为你的应用嵌入免费电子表格"
+    },
+    "rev:univer:desc": {
+      "h": "44c77d8584b5",
+      "t": "Univer Sheets 可在你自己的 Web 应用中嵌入免费电子表格，支持公式、排序、筛选、批注和颜色规则。Excel 文件、图表和实时编辑是付费功能，价格从每月 $99 起。"
+    },
+    "rev:univer:edition": {
+      "h": "532711d6fbe5",
+      "t": "评测于 2026 年 12 月 · Univer Sheets 1.6.3 · 与 Microsoft Excel 对比"
+    },
+    "rev:univer:intro": {
+      "h": "f4d4a9493aec",
+      "t": "Univer Sheets 可将电子表格嵌入你的 Web 应用。下面介绍免费功能，以及**哪些日常 Excel 工具需要付费才能使用**。"
+    },
+    "rev:univer:v.intro": {
+      "h": "af6576cc6ed7",
+      "t": "**Univer Sheets 适合将电子表格集成到你自己的应用中。** 免费工具可以满足订单表单或价目表的需求。Excel 文件支持是付费功能，商业版套餐每月 $99 起。"
+    },
+    "rev:univer:v.good[0]": {
+      "h": "0b20bb5c386a",
+      "t": "**它可以在你自己的页面中运行。** 开发者可以将电子表格嵌入网页，并选择数据的保存位置。"
+    },
+    "rev:univer:v.good[1]": {
+      "h": "4657d1f9a2a4",
+      "t": "**核心功能免费，即使在你销售的产品中使用也免费。** 包括公式、排序、筛选、批注和颜色规则。"
+    },
+    "rev:univer:v.bad[0]": {
+      "h": "0dd18f6fb111",
+      "t": "**Univer 将 Excel 导入和导出列为付费功能**，用于正式产品时需要付费。商业版套餐每月 $99 起。"
+    },
+    "rev:univer:v.bad[1]": {
+      "h": "1a295d8c1980",
+      "t": "**图表和数据透视表也要额外付费。** Univer 还将打印、版本历史记录和实时编辑列为付费功能。"
+    },
+    "rev:univer:v.bad[2]": {
+      "h": "2fb4555ef414",
+      "t": "**想充分利用它，需要编写代码。** 一位使用者认为它功能强大，但难以上手，而且文档太少。"
+    },
+    "rev:univer:v.bad[3]": {
+      "h": "08aff48e8102",
+      "t": "**数据保存由你负责。** 开发者添加保存功能前，Univer Sheets 不会存储任何内容。Agent-Native 版本会保存你的表格，但只保存在那台电脑上。"
+    },
+    "rev:univer:choice": {
+      "h": "c7f4a4910bd1",
+      "t": "面向开发者的免费开源电子表格"
+    },
+    "rev:univer:reason": {
+      "h": "dbd983688f45",
+      "t": "Univer Sheets 可将可用的电子表格嵌入你自己的 Web 应用，并且可免费用于商业用途。Excel 文件、图表、数据透视表和实时编辑属于商业版功能。"
+    },
+    "rev:univer:headline": {
+      "h": "4e827d8f70cc",
+      "t": "用过 Excel 后，Univer Sheets 会不会让你觉得熟悉？"
+    },
+    "rev:univer:body": {
+      "h": "e1fc0754b7c0",
+      "t": "对于清单或预算，**免费版包含公式引擎、排序和筛选器**。你还可以添加批注，并使用颜色规则突出显示单元格。"
+    },
+    "rev:univer:result": {
+      "h": "6a7def53de66",
+      "t": "如果你需要按组汇总，免费的 Quick pivot 模组可以复制汇总结果。数字变化后，再运行一次即可更新。"
+    },
+    "rev:univer:snag": {
+      "h": "c7569e645153",
+      "t": "图表、实时编辑和 Excel 文件支持属于 Univer 付费版功能。"
+    },
+    "rev:univer:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:univer:tradeoff": {
+      "h": "6b01275fc8b3",
+      "t": "Univer Sheets 免费版支持**公式、排序、筛选、批注和颜色规则**。Excel 文件、图表和实时编辑则包含在商业版中。如果你正在开发产品，这样的功能划分还算合理；如果你只想要电子表格，就不太合适，因为 LibreOffice Calc、GenOffice Sheets 和 GridCraft 都能免费打开 Excel 文件。"
+    },
+    "rev:univer:takeaway": {
+      "h": "902cbbe4ca83",
+      "t": "**如果你正在开发一款应用，而且用户需要在其中处理行列和数字，可以选择 Univer Sheets。** 报价表单、价目表或订单表都很适合。若用户需要图表或 Excel 文件支持，请把商业版费用纳入预算。\n\n**如果你只需要电子表格，就继续用 Excel。** Univer 将打开和保存 Excel 文件列为付费功能。如果你想停止为 Excel 付费，可以先阅读我们的 Excel 替代品指南。"
+    },
+    "rev:univer:feedback": {
+      "h": "b85965741210",
+      "t": "此处不统计错误报告。"
+    },
+    "rev:univer:method[0][0]": {
+      "h": "aa002ef2757e",
+      "t": "Excel 是其自身文件格式的参考标准，因此我们没有单独测试。总体评分按满分计算。"
+    },
+    "rev:univer:method[1][0]": {
+      "h": "9e68834c0bef",
+      "t": "我们查看的 12 个月里，Homebrew 每个月都列出了一个新版 Excel for Mac。"
+    },
+    "rev:univer:method[2][0]": {
+      "h": "3d205bef6aba",
+      "t": "我们查看了 Univer 的开源版和付费工具的功能列表、价格与文档。Quick pivot 的详情来自该模组的说明，手机问题来自公开错误报告，Agent-Native 版本的保存方式则来自其应用页面。脚本在浏览器中使用 Univer Sheets 1.6.3 免费版进行测试。我们用一份虚构的 24 笔销售清单输入了九个公式、对清单排序并删除筛选后的行。我们打开了一条批注并输入草稿，但没有发布。我们还在自己制作的网页报价示例中改了一个数字。我们没有测试付费版或大型表格。12 月 24 日，我们在 Agent-Native 版本中试用了日期和货币格式、填充颜色和边框。我们使用开发者提供的免费软件包构建了 Univer Sheets 1.6.3，并打开了每个菜单。其中没有任何功能可以打开或保存 Excel 文件。我们分两轮检查，因为第一轮漏掉了四个小箭头。我们没有尝试键盘快捷键、侧边栏，也没有把文件拖到表格上。通过 Get 安装的版本还额外包含四个免费部分。我们没有在那个版本中测试 Excel 文件，但搜索了开发者公开的同版本代码，没有找到打开或保存 Excel 文件的方法。"
+    },
+    "rev:univer:method[3][0]": {
+      "h": "d4654af9e80b",
+      "t": "Univer Sheets 的功能评分从 D 提升到了 C，因为我们现在会给开发者在付费商业版中提供的功能计半分。免费版没有变化。"
+    },
+    "rev:univer:cred[0].text": {
+      "h": "ca0584aff9a2",
+      "t": "Excel 模板：Microsoft"
+    },
+    "rev:univer:compat.heading": {
+      "h": "e0f895a49d34",
+      "t": "Univer Sheets 能打开 Excel 工作簿吗？"
+    },
+    "rev:univer:compat.body": {
+      "h": "58f5f6e08d16",
+      "t": "**如果想免费处理整个工作簿，可以考虑 LibreOffice Calc**，并在发送前用 Excel 检查副本。"
+    },
+    "rev:univer:compat.evidence": {
+      "h": "540a951cf8e7",
+      "t": "查看各版本包含的内容"
+    },
+    "rev:univer:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你带来的文件"
+    },
+    "rev:univer:compat.table.takeaway": {
+      "h": "36cd7a31c138",
+      "t": "如果用户会带来 Excel 文件，请将商业版费用纳入预算。"
+    },
+    "rev:univer:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:univer:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:univer:compat.table.row[0].c[0]": {
+      "h": "6b22b55f4125",
+      "t": "付费功能"
+    },
+    "rev:univer:compat.table.row[0].c[1]": {
+      "h": "b3e9e40a1693",
+      "t": "Univer 将 Excel 导入和导出列为商业版功能，价格从每月 $99 起。我们没有试用商业版。"
+    },
+    "rev:univer:compat.table.row[1].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "rev:univer:compat.table.row[1].c[1]": {
+      "h": "a71af021a140",
+      "t": "你可以复制单元格，但需要自行检查结果。"
+    },
+    "rev:univer:compat.table.row[2].c[0]": {
+      "h": "91bfd82ecb8b",
+      "t": "存储需要你来添加"
+    },
+    "rev:univer:compat.table.row[2].c[1]": {
+      "h": "389b10c2ad7d",
+      "t": "开发者添加存储功能前，Univer Sheets 不会保存任何内容。请在客户使用前决定将更改保存到哪里。"
+    },
+    "rev:univer:story:in-your-own-page.heading": {
+      "h": "d65d2998674c",
+      "t": "Univer Sheets 适合做报价和预算吗？"
+    },
+    "rev:univer:story:in-your-own-page.b[0].t[0]": {
+      "h": "b0261079c720",
+      "t": "**Univer 很适合用来制作网站报价工具。** 家具卖家可以把明细项放在电子表格中，并在旁边显示价格和定金。在我们的示例中，总价为 $3,140，30% 的定金为 $942。"
+    },
+    "rev:univer:story:in-your-own-page.b[1].img[0].alt": {
+      "h": "a2076cf24c31",
+      "t": "一份家具报价单，明细项列在 Univer Sheets 中，表格旁显示总价 $3,140、定金 $942 和 Send quote 按钮"
+    },
+    "rev:univer:story:in-your-own-page.b[2].t[0]": {
+      "h": "141b62137ce5",
+      "t": "开发者仍需提供存储功能。Send quote 按钮属于我们的示例页面。我们没有测试发送报价。个人预算用 GridCraft 更省事，而且可以免费打开 Excel 文件。"
+    },
+    "rev:univer:story:in-your-own-page.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "来源："
+    },
+    "rev:univer:story:in-your-own-page.credit[1]": {
+      "h": "0d5818bc09fa",
+      "t": "如何将 Univer Sheets 添加到页面"
+    },
+    "rev:univer:story:in-your-own-page.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:univer:story:formulas.heading": {
+      "h": "0877f17a30b9",
+      "t": "日常计算可以放心用 Univer 吗？"
+    },
+    "rev:univer:story:formulas.b[0].t[0]": {
+      "h": "972f53e81ace",
+      "t": "**免费版可以处理常见的总计和价格查找。** 在我们的鸟类数量表中，Annual 列会汇总每个地点四个季节的数据，方便比较各地情况。"
+    },
+    "rev:univer:story:formulas.b[1].img[0].alt": {
+      "h": "3b79e8f7175d",
+      "t": "我们 Univer Sheets 测试页面中的各地点和季节鸟类数量表，Annual 列使用了 =SUM(B2:E2)"
+    },
+    "rev:univer:story:formulas.b[2].t[0]": {
+      "h": "90e07004d254",
+      "t": "“应用和模组”中的版本看起来略有不同。在另一项测试中，XLOOKUP 和 FILTER 都能正常使用，我们尝试的其他七个公式也一样。修改数量后，总计会随之更新。如果你依赖某个特定 Excel 函数，请查看 Univer 支持的公式列表。"
+    },
+    "rev:univer:story:formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "来源："
+    },
+    "rev:univer:story:formulas.credit[1]": {
+      "h": "70187e2866ec",
+      "t": "Univer 公式文档"
+    },
+    "rev:univer:story:formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:univer:story:filters.heading": {
+      "h": "5feb30875e19",
+      "t": "Univer 适合做销售报告吗？"
+    },
+    "rev:univer:story:filters.b[0].t[0]": {
+      "h": "6cf06d5d48c3",
+      "t": "**免费版很适合比较订单并核对各地区的总额。** 橙色条形图能突出显示金额最高的订单。同一张表还显示总销售额为 22,574，南部地区为 9,698。"
+    },
+    "rev:univer:story:filters.b[1].img[0].alt": {
+      "h": "046c14e2c86c",
+      "t": "销售数据表，总计列用橙色条形图显示，并分别列出全部销售额和南部地区销售额"
+    },
+    "rev:univer:story:filters.b[2].t[0]": {
+      "h": "4929b4777f28",
+      "t": "使用地区筛选器可以缩小列表范围，查看对应数字所依据的订单。这里仅显示西部地区的三笔销售。"
+    },
+    "rev:univer:story:filters.b[3].img[0].alt": {
+      "h": "bf00f6ad7262",
+      "t": "Univer Sheets 中筛选为西部地区三行数据的销售清单"
+    },
+    "rev:univer:story:filters.b[4].t[0]": {
+      "h": "27fbbb2928d4",
+      "t": "SUMIF 可以免费计算地区总额。如果你需要在月度会议上使用数据透视表或图表，Univer 这两项都要收费。"
+    },
+    "rev:univer:story:what-costs-extra.heading": {
+      "h": "2e50b98ff382",
+      "t": "Univer Sheets 哪些功能需要付费？"
+    },
+    "rev:univer:story:what-costs-extra.b[0].t[0]": {
+      "h": "74d8c292ec35",
+      "t": "**Excel 用户期待的许多功能。** Univer 将 Excel 文件、图表、数据透视表、打印、版本历史记录和实时协作列为商业版功能。价格从每月 $99 或每年 $1,000 起。费用取决于同时编辑的人数和导出的文件数，而不是使用您应用的人数。\n\n开发者在开发期间可以免费试用这些工具，每月最多支持三个实时连接和十次无水印导出。若只想免费制作简单汇总，“应用和模组”中有一款名为 Quick pivot 的免费模组。它只会生成一次副本，数字变化后需要重新运行。"
+    },
+    "rev:univer:story:what-costs-extra.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "rev:univer:story:what-costs-extra.credit[1]": {
+      "h": "72ec454057a4",
+      "t": "Univer 的价格"
+    },
+    "rev:univer:story:what-costs-extra.credit[2]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:univer:story:what-costs-extra.credit[3]": {
+      "h": "bf560ca19b31",
+      "t": "Quick pivot 的工作方式"
+    },
+    "rev:univer:story:what-costs-extra.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:univer:qa[0][0]": {
+      "h": "05097b899d38",
+      "t": "Univer Sheets 真的是免费的吗？"
+    },
+    "rev:univer:qa[0][1]": {
+      "h": "b71085b306e2",
+      "t": "**核心功能免费，即使您将产品出售也一样。**它采用 Apache 2.0 许可证开源。Excel 文件、图表、数据透视表、打印和实时协作需要商业版，价格从每月 $99 起。"
+    },
+    "rev:univer:qa[0][2]": {
+      "h": "72ec454057a4",
+      "t": "Univer 的价格"
+    },
+    "rev:univer:qa[1][0]": {
+      "h": "e1794132175a",
+      "t": "不写代码也能使用 Univer Sheets 吗？"
+    },
+    "rev:univer:qa[1][1]": {
+      "h": "464146d7b3a7",
+      "t": "**可以，适合简单用途。**Agent-Native 版本会以普通电子表格的形式打开，并将文件保存在您的电脑上。Univer 将 Excel 文件和图表列为付费功能。"
+    },
+    "rev:univer:qa[1][2]": {
+      "h": "c17c11ee8f82",
+      "t": "获取 Univer Sheets"
+    },
+    "rev:univer:qa[2][0]": {
+      "h": "5286ede38a0b",
+      "t": "多人可以同时编辑同一份 Univer 表格吗？"
+    },
+    "rev:univer:qa[2][1]": {
+      "h": "fef0e9cfd710",
+      "t": "**只有商业版支持。**它需要由您自行运行的 Univer 服务器。如果您想免费实时协作，Google Sheets 是更简单的选择。"
+    },
+    "rev:univer:qa[2][2]": {
+      "h": "72ec454057a4",
+      "t": "Univer 的价格"
+    },
+    "rev:univer:qa[3][0]": {
+      "h": "bae0aaeac364",
+      "t": "Univer Sheets 能在手机上使用吗？"
+    },
+    "rev:univer:qa[3][1]": {
+      "h": "0d89a6b6ec8c",
+      "t": "**这里还没有测试过，建议您先试用再决定是否依赖它。**Univer 有适用于手机的控件版本。一份关于 1.0.4 版本的报告称，在设置为手机尺寸的浏览器中，单元格菜单缺少“复制”“剪切”和“粘贴”。"
+    },
+    "rev:univer:qa[3][2]": {
+      "h": "23d5d98d4bac",
+      "t": "手机使用报告"
+    },
+    "rev:univer:qa[4][0]": {
+      "h": "ce60f3904045",
+      "t": "可以为 Univer Sheets 添加功能吗？"
+    },
+    "rev:univer:qa[4][1]": {
+      "h": "a4f41a99809b",
+      "t": "**可以。**您可以修改源代码、编写自己的插件，或从“应用和模组”中选择免费模组，例如比较两张工作表的模组。"
+    },
+    "rev:univer:qa[4][2]": {
+      "h": "0a0253568185",
+      "t": "查看 Univer Sheets 模组"
+    },
+    "rev:univer:rep:fb[0].love": {
+      "h": "885598f6cf7b",
+      "t": "一位使用它进行开发的开发者称它**功能非常强大**。"
+    },
+    "rev:univer:rep:fb[0].miss": {
+      "h": "89e671744d23",
+      "t": "同一位开发者觉得它难以上手，并希望有**更好的文档**。"
+    },
+    "rev:univer:rep:fb[0].q[0].text": {
+      "h": "95f8e9cd4306",
+      "t": "我的使用体验是，它功能非常强大，但由于需要编写大量样板代码、文档不够完善，而且似乎主要面向中国市场开发，因此相当难用。"
+    },
+    "rev:univer:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "rev:univer:note:excel-macros": {
+      "h": "637c6df8bc7b",
+      "t": "Univer Sheets 无法运行 Excel 宏。开发者可以用自己的代码实现自动化。"
+    },
+    "rev:univer:note:importing-and-cleaning-data-on-repeat": {
+      "h": "e138d437d717",
+      "t": "Excel 通过 Power Query 实现此功能。我们在 Univer 的文档中没有找到类似功能。"
+    },
+    "rev:univer:note:several-people-editing-at-once": {
+      "h": "a383e6b85e1d",
+      "t": "Univer Sheets 仅在商业版中提供此功能。"
+    },
+    "rev:univer:note:pivottables": {
+      "h": "8605c58ac401",
+      "t": "数据透视表属于商业版功能。免费模组 Quick pivot 可以按组生成一次性汇总。"
+    },
+    "rev:univer:note:charts-that-follow-your-data": {
+      "h": "258760736be8",
+      "t": "Univer Sheets 的图表仅在商业版中提供。"
+    },
+    "rev:univer:note:opens-and-saves-excel-files": {
+      "h": "23a1894f07ce",
+      "t": "Univer 将 Excel 导入和导出列为付费功能。"
+    },
+    "rev:univer:note:sorting-and-filtering": {
+      "h": "c6d69fd48dc5",
+      "t": "两款应用都支持排序和筛选。在 Univer Sheets 中，对 24 笔销售记录排序后，每行数据仍保持在一起；删除筛选后的行时，隐藏的行也未受影响。"
+    },
+    "rev:univer:note:cell-formulas": {
+      "h": "1c5c9b303ab9",
+      "t": "在 Univer Sheets 中测试的九个公式都得出了正确结果。迁移工作簿前，请先查看它支持的函数列表。"
+    },
+    "orig:excel:plans": {
+      "h": "ccd46cd776d7",
+      "t": "Microsoft 365 Personal 的价格为每月 $9.99 或每年 $99.99。Excel 网页版免费。核对时间：2026 年 12 月。"
+    },
+    "orig:excel:guideLink": {
+      "h": "66c77e2f27a5",
+      "t": "比较 Excel 替代品"
+    },
+    "orig:excel:win.alt": {
+      "h": "43e8eb2d0bd8",
+      "t": "Microsoft Excel 中打开的销售仪表板，包含三个图表和数据条"
+    },
+    "orig:excel:slides[0].alt": {
+      "h": "715fb0dbb876",
+      "t": "Microsoft Excel 中打开的 Microsoft Project Planner 模板"
+    },
+    "orig:excel:perf.summary": {
+      "h": "f17d1ffae2ff",
+      "t": "LibreOffice Calc 在重新计算、筛选和排序方面领先。Excel 保存工作簿和刷新数据透视表的速度最快。在 Excel 中排序接近十秒，而在 Calc 和 Mac 版 GridCraft 中都不到三秒。"
+    },
+    "orig:excel:perf.scope": {
+      "h": "b665c5e04e7b",
+      "t": "我们在一台 M4 Max 上，使用 Mac 应用测试重新计算、筛选、排序、刷新数据透视表和保存一个大型工作簿，并据此评分。我们为 Excel、LibreOffice Calc 和 GridCraft 的 Mac 应用计时。Agent-Native 安装的是 GridCraft 网页版。"
+    },
+    "orig:excel:perf.method": {
+      "h": "55ea758c12af",
+      "t": "评分涵盖五项任务：重新计算、筛选、排序、刷新数据透视表和保存。每项任务至少运行三次，取中间值，再与最快应用的结果比较。若所有应用完成某项任务都不到一秒，我们就跳过该项；与最快结果相差不到十分之一秒的应用可得满分，只计算超出部分的等待时间。我们在完成这些测试后确定了小差异的处理规则。如果不采用这条规则，Excel 会得 D，LibreOffice Calc 会得 C，GridCraft 仍会得 D。我们用几何平均数计算五项比值的平均值，再用 100 除以该结果。因此，分数较低表示在这里比最快的应用慢，并不代表日常使用体验迟缓。我们也测了启动应用和打开工作簿的时间，但这两项不计入评分，因为每款应用打开时的窗口大小不同。其余五项任务的窗口大小都相同。直到 12 月 23 日，打开时间还计入评分。去掉这项后，Excel 的分数从 63.9 变为 58.4，GridCraft 从 34.3 变为 29.0，LibreOffice Calc 从 75.7 变为 77.0。字母等级没有变化。脚本负责发送所有命令：通过另一个程序的 AppleScript 控制 Excel，通过 LibreOffice Calc 内部运行的宏控制它，通过 GridCraft 自带的控制端口控制它。每种方式都有自己的延迟，因此我们计时了一个只选择单元格的命令，并将其耗时扣除：Excel 为 0.07 秒，LibreOffice Calc 为 0.05 秒，GridCraft 为 0.04 秒。保存任务中，我们扣除了命令返回前的时间：Excel 为 0.03 秒，另外两款几乎为零。我们还通过手动输入费率来核对速度。每款应用中，所得中位数与脚本结果的差异都在 12% 以内。其他任务没有用这种方式核对。"
+    },
+    "orig:excel:perf.limits": {
+      "h": "a1bb2db03642",
+      "t": "计时启动和打开工作簿前，我们先关闭了每款应用。该任务在第一个单元格画面加载完成且应用能回答有关最后一行的问题时结束。数据透视表任务在完整表格显示于屏幕上时结束。这两项我们都使用了保存的屏幕截图，因为 Excel 的滚动条和 macOS 通知会在操作完成后不断改变画面。比较时忽略了肉眼难以察觉的差异、Excel 滚动条出现的区域，以及通知出现的屏幕区域。重新计算、筛选和排序任务在单元格最后一次变化时结束。保存任务在命令返回且文件不再变化时结束。启动并打开工作簿运行四次，数据透视表运行三次，均在晚上进行。其他任务运行五次：四次在下午，一次在晚上。部分用时波动较大。Excel 重新计算最快为 0.48 秒，最慢为 0.85 秒。LibreOffice Calc 以约两分的优势获得 B；去掉任意一轮测试，等级都不会改变。我们只在一台 Mac 上测试了一个超大型工作簿，因此较小文件可能看不出明显差异。Excel 运行时关闭了自动保存，并加载了 Adobe 的 Acrobat 加载项；我们没有测量该加载项是否会拖慢速度。我们使用较新版本的 LibreOffice 26.8.4 测试了文件兼容性。每个步骤前后都检查了前台应用，中间没有检查。"
+    },
+    "orig:excel:perf.evidence": {
+      "h": "97e9f32ec85e",
+      "t": "测试详情和测量结果"
+    },
+    "orig:excel:perf.short[af5abd4a9845]": {
+      "h": "bcad85e7033f",
+      "t": "启动并打开（不计分）"
+    },
+    "orig:excel:perf.short[d55cafa9ee32]": {
+      "h": "071b97585777",
+      "t": "重新计算"
+    },
+    "orig:excel:perf.short[9c6136bf73b2]": {
+      "h": "638e249f4a15",
+      "t": "筛选"
+    },
+    "orig:excel:perf.short[19c9fa319d6c]": {
+      "h": "bec69036aa27",
+      "t": "排序"
+    },
+    "orig:excel:perf.short[a49b05cacda1]": {
+      "h": "623d606d5a83",
+      "t": "数据透视表"
+    },
+    "orig:excel:perf.short[f12cc7f317d6]": {
+      "h": "1509f561f241",
+      "t": "保存"
+    },
+    "orig:excel:st:project-planner.heading": {
+      "h": "a188a7e19d18",
+      "t": "您的 Excel 工作簿打开后看起来会一样吗？"
+    },
+    "orig:excel:st:project-planner.body": {
+      "h": "4791c0793b02",
+      "t": "**先试试设计元素最多的工作簿。**我们在 LibreOffice Calc 和 GenOffice Sheets 中打开了 Microsoft 自带的 Project Planner 模板。Calc 保留了表示各项任务进度的彩色条，但把条纹填满了，您可以在本页的评测中看到。GenOffice Sheets 保留了数字，却丢失了所有进度条。选择时间段的方框变成了纯黑色。\n\n**屏幕上看起来不对的文件，底层数据可能仍然完好。**我们用 GenOffice 的命令行工具编辑了 20 个工作簿，大多数保存后的副本在 Excel 中看起来正常。请先用 Excel 打开副本，再判断格式是否丢失。"
+    },
+    "orig:excel:st:project-planner.img[0].alt": {
+      "h": "bd913c8b50ae",
+      "t": "同一文件在 GenOffice Sheets 中的显示效果：保留了任务数字，但进度条消失了，时间段选择框也变成黑色"
+    },
+    "orig:excel:st:project-planner.credit[0]": {
+      "h": "021cd4f27a23",
+      "t": "模板：Microsoft"
+    },
+    "orig:excel:st:sales-dashboard.heading": {
+      "h": "c8531357a7dc",
+      "t": "图表还能保持正确吗？"
+    },
+    "orig:excel:st:sales-dashboard.body": {
+      "h": "3cabdb29f36e",
+      "t": "**普通图表在 GenOffice Sheets 中显示正常。**请对照本页 Excel 和 GenOffice 的评测，查看销售仪表板。它保留了柱形图、折线图、饼图以及总计行的底色。不过请留意最后一列：小型趋势线是平的，因此看不出各地区全年如何变化。\n\n**不常见的图表需要仔细检查。**在 LibreOffice Calc 和 GenOffice Sheets 中，帕累托图都显示为空白；在 Calc 中，漏斗图则变成了倾斜的形状。GridCraft 的文档称，您无法添加误差线，也无法设置坐标轴的起点和终点。"
+    },
+    "orig:excel:st:sales-dashboard.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "orig:excel:st:sales-dashboard.credit[1]": {
+      "h": "b7a55aaab484",
+      "t": "GenOffice Sheets 支持的功能"
+    },
+    "orig:excel:st:sales-dashboard.credit[2]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "orig:excel:st:sales-dashboard.credit[3]": {
+      "h": "c4a6000a1c30",
+      "t": "GridCraft 的图表文档"
+    },
+    "orig:excel:st:pivottable-totals.heading": {
+      "h": "adcac699d696",
+      "t": "还能创建数据透视表吗？"
+    },
+    "orig:excel:st:pivottable-totals.body": {
+      "h": "82d1dc0ebc35",
+      "t": "**可以，GridCraft 的 Mac 应用计算出的金额合计与 Excel 精确到元。**我们在两款应用中按地区和月份汇总了同一份销售数据。Excel 自动将日期按月份分组。在 GridCraft 中，您需要把日期移到“列”，再自行选择按月份分组。图片展示的是 GridCraft 网页版 0.20.0，也是 Agent-Native 安装的版本。\n\n**如果要把文件放回 Excel，请检查保存的副本。**我们在 GridCraft 的 Mac 应用中保存的数据透视表，打开后数字正确，但美元符号消失了。LibreOffice Calc 也支持数据透视表，并在我们的速度测试中刷新了一个数据透视表。我们还没有在 GenOffice Sheets 中试过。Univer Sheets 可以通过免费模组生成一次性汇总。"
+    },
+    "orig:excel:st:pivottable-totals.img[0].alt": {
+      "h": "0503b3f38118",
+      "t": "Excel 中按地区和月份汇总销售额的透视表，总计为 $147,567"
+    },
+    "orig:excel:st:pivottable-totals.img[1].alt": {
+      "h": "645992b16433",
+      "t": "GridCraft 网页版中的同一张透视表，总计同样为 $147,567"
+    },
+    "gr:reviews/univer:Univer Sheets:Performance.s": {
+      "h": "0b55850977f4",
+      "t": "Univer Sheets 免费版无法打开或保存 Excel 文件，因此无法完成与 Excel 相同的工作。"
+    },
+    "gr:reviews/univer:Univer Sheets:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:reviews/univer:Univer Sheets:User feedback.s": {
+      "h": "ced0289ac6a9",
+      "t": "我们核实的关于 Univer 电子表格编辑器的一手评价不足 10 条，因此尚未评定用户反馈。"
+    },
+    "gr:reviews/univer:Univer Sheets:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    }
+  }
+}

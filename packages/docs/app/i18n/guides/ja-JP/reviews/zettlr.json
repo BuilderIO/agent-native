@@ -1,0 +1,476 @@
+{
+  "units": {
+    "rev:zettlr:title": {
+      "h": "be1fb14f677b",
+      "t": "Zettlr レビュー：2027年、長文執筆に使える無料の Typora 代替アプリ？"
+    },
+    "rev:zettlr:desc": {
+      "h": "9f53ade27fd8",
+      "t": "Zettlr は、論文や学位論文、書籍の執筆に使える無料のオープンソースアプリです。引用、章、リンクしたノートをひとつの場所で管理できます。Word や PDF に書き出す前に、リンクしたノートの名前がどう扱われるか確認しましょう。"
+    },
+    "rev:zettlr:edition": {
+      "h": "2a1a6275fbc2",
+      "t": "2026年12月にテスト · Zettlr 4.11.1 · Mac と Linux で確認"
+    },
+    "rev:zettlr:intro": {
+      "h": "d19b1bd6ec65",
+      "t": "Zettlr は長文向けの無料 Markdown エディターで、引用、章、リンクしたノート、Word ファイルを扱う機能があります。"
+    },
+    "rev:zettlr:v.intro": {
+      "h": "66b6c0f4c90b",
+      "t": "**下書きが章立てや参考文献を含む形になってきたら、Zettlr が役立ちます。**章ごとに別ファイルで管理でき、ページを離れずに出典を調べられます。\n\n短い文章なら、Typora のほうが考える設定が少なくて済みます。Zettlr では、まず自動保存をオンにしましょう。"
+    },
+    "rev:zettlr:v.good[0]": {
+      "h": "4ca1a15eeadf",
+      "t": "**引用は数文字入力するだけで追加できます。**@ のあとに名前の一部を入力して本を選ぶと、Zettlr が参考文献リストを作成します。Zettlr のガイドでは、Zotero から保存したライブラリの使い方を紹介しています。Typora には Zotero との連携機能がありません。"
+    },
+    "rev:zettlr:v.good[1]": {
+      "h": "c2a219f04f04",
+      "t": "**章をひとつの文書にまとめられます。**ガイドによると、章をプロジェクトに追加し、順番を選んで、すべてをひとつのファイルとして保存できます。"
+    },
+    "rev:zettlr:v.good[2]": {
+      "h": "9f9c087c3f99",
+      "t": "**見出しを編集しても、ほかの文章はそのままでした。**Linux では、画面上の見た目が変わっても、保存したファイルの文章は一語も欠けませんでした。"
+    },
+    "rev:zettlr:v.bad[0]": {
+      "h": "feda4e11a620",
+      "t": "**自動保存は最初はオフです。**Linux で強制終了すると、保存していない作業が失われます。書き始める前に自動保存をオンにしましょう。"
+    },
+    "rev:zettlr:v.bad[1]": {
+      "h": "df52c81abfa8",
+      "t": "**書き出した文書では、リンクした名前が消えることがあります。**Zettlr のコードによると、初期設定では [[note name]] 形式のリンクが書き出し時に完全に削除されます。設定には「Unlink internal links」という選択肢もあります。送る前に、完成した文書を確認しましょう。"
+    },
+    "rev:zettlr:v.bad[2]": {
+      "h": "09f19f01898c",
+      "t": "**印刷向けのレイアウトには追加の設定が必要です。**印刷した論文のような PDF を作るには、別のプログラムである LaTeX を使うよう、Zettlr のガイドは案内しています。"
+    },
+    "rev:zettlr:choice": {
+      "h": "644461021962",
+      "t": "論文、学位論文、書籍に使える無料の Typora 代替アプリ"
+    },
+    "rev:zettlr:reason": {
+      "h": "b282e5afbd83",
+      "t": "Zettlr では、ノート、出典、章を無料でひとつの場所にまとめられます。**学位論文、論文、書籍の執筆に必要な引用、リンクしたノート、文書全体の書き出しに対応しています。**"
+    },
+    "rev:zettlr:win.alt": {
+      "h": "9b075bec38c7",
+      "t": "北斎についての章を開いた Zettlr。左側にファイル、右側に見出しが表示されている"
+    },
+    "rev:zettlr:slides[0].alt": {
+      "h": "a24591b47481",
+      "t": "作成したフェリーに関するノートを検索し、結果を一覧表示した Zettlr。"
+    },
+    "rev:zettlr:slides[0].clip.alt": {
+      "h": "a24591b47481",
+      "t": "作成したフェリーに関するノートを検索し、結果を一覧表示した Zettlr。"
+    },
+    "rev:zettlr:slides[1].alt": {
+      "h": "7aa92377f0e7",
+      "t": "mountain を検索し、4つの章で6件の一致を表示した Zettlr"
+    },
+    "rev:zettlr:slides[2].alt": {
+      "h": "594e11fde203",
+      "t": "章を開き、5か所の水位をまとめた表を表示した Zettlr"
+    },
+    "rev:zettlr:slides[3].alt": {
+      "h": "e6ffe88f1eeb",
+      "t": "図、ダイアグラム、50語中46語の執筆状況を示すリングを表示した Zettlr"
+    },
+    "rev:zettlr:headline": {
+      "h": "9159c1df80c5",
+      "t": "Zettlr の使い心地は Typora と比べてどうですか？"
+    },
+    "rev:zettlr:body": {
+      "h": "75b446045dde",
+      "t": "ページ自体は見慣れた作りです。**Zettlr では入力中に見出し、画像、表が表示されますが、一部の記号はそのまま見え、表によってはプレーンテキストで表示されます。**\n\nページの周りの表示は異なります。Zettlr では、片側にファイル、もう片側にアウトライン、上部にボタン列を表示できます。\n\n集中したいときは、表示を隠せる集中モードがあります。Typora では最初から、ほぼ文章だけに集中できます。"
+    },
+    "rev:zettlr:result": {
+      "h": "8d07fd684fed",
+      "t": "長い章のセクション間を移動するときは、アウトラインが便利です。1ページだけを書くなら、Typora のシンプルな表示が使いやすいかもしれません。"
+    },
+    "rev:zettlr:snag": {
+      "h": "2c1e9bc09201",
+      "t": "フォルダ全体を移す前に、複雑な表があるページを確認しましょう。Zettlr ではファイル自体はそのままでも、読みにくくなることがあります。"
+    },
+    "rev:zettlr:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:zettlr:tradeoff": {
+      "h": "04fa92e8f354",
+      "t": "**最終稿を Word で編集者に渡すなら、Zettlr が有利です。**Word 書き出しのために Typora では別途インストールが必要なプログラム、Pandoc が含まれています。組版された PDF を作るには、LaTeX の追加を Zettlr のガイドがすすめています。"
+    },
+    "rev:zettlr:takeaway": {
+      "h": "8e7ad4de2026",
+      "t": "**学位論文、論文、書籍を書いている方や、互いに関連するノートを管理している方には Zettlr がおすすめです。**1ページ程度の文章を書くことが多く、画面上の表示をできるだけシンプルにしたい方は Typora を使い続けるとよいでしょう。"
+    },
+    "rev:zettlr:method[0][0]": {
+      "h": "26a1c2e88350",
+      "t": "2026年12月、Mac と Linux（Debian 13）で Zettlr 4.11.1 を使いました。Mac では4章からなるガイドを開き、検索し、書き出し画面を確認しました。"
+    },
+    "rev:zettlr:method[1][0]": {
+      "h": "b168687e489c",
+      "t": "Linux では短い章を4つ書き、表を編集し、自作の小さなファイルにある本を引用して、ノートをリンクしました。脚注、数式、ダイアグラム、アウトライン、2種類の表示、日ごとの単語数も試しました。機能表のほかの項目は、各アプリのガイドまたはコードを参照しています。Zettlr の強制終了も2回試しました。ファイルの確認では、公開されている Markdown ファイル20個の見出しに2語ずつ追加して保存し、スクリプトで文章を比較しました。これらのファイルの表は編集していません。20個のファイルを編集しましたが、集計では18個としています。2個は Vue の紹介文を中国語とアラビア語に翻訳したもので、同じ内容のためです。18個のうち1個は短い脚注のサンプルだけです。Zettlr で正しく表示され、保存したファイルを Typora で開いたときに編集内容が反映され、新たな問題がなければ合格としました。また、Mac の Typora 1.14.18 無料トライアルで元ファイルを開き、最初の見出しを変更して保存し、再度開きました。文章、表、リンク、コードの欠落や誤りなど、目に見える不具合を数えました。Typora にも同じ不具合がある場合も含みます。フォント、色、間隔の違い、ファイルに含まれていない画像やオンラインで読み込めない画像、{width=200px} などの画像設定、GitHub でもプレーンテキストで表示される ::: ボックスなど、Web サイト固有の記号は数えていません。スクリーンショットの判定には AI モデルを使いました。最初の判定後に、画像、設定、記号の扱いを決め、影響のあったファイルを別の AI モデルで Typora 上でも再判定しました。その際、前の結果は見せていません。Zettlr では、そのファイルで HTML がテキストとして表示されたため、再判定しませんでした。Zettlr で保存して Typora で再度開いたファイルについては、変更された箇所だけを数えました。Linux では、特に Zettlr の終了時や別のプログラムでファイルを変更したときに、Mac と挙動が異なる場合があります。"
+    },
+    "rev:zettlr:method[2][0]": {
+      "h": "b2af9c4d52a9",
+      "t": "Zotero 自体は接続していません。Zettlr のガイドで説明されているリンクのマップも見つけられませんでした。Zettlr から保存した PDF、Web ページ、Word ファイル、スライドについて、独自の検証結果はありません。これらについての説明は、ガイドとコードに基づいています。スペルチェックの提案は機能しましたが、文法を間違えた2つの文には提案がありませんでした。Mac では Typora 1.14.18 の無料トライアルで展示会の計画書を開きました。"
+    },
+    "rev:zettlr:compat.heading": {
+      "h": "730e72d3dd2b",
+      "t": "Zettlr で Typora のファイルを開けますか？"
+    },
+    "rev:zettlr:compat.body": {
+      "h": "c417056ca4d5",
+      "t": "**乗り換える前に、画像、表、数式、ダイアグラムを確認しましょう。**Linux では、Zettlr で一部の表がプレーンテキストで表示され、あるファイルではダイアグラムも表示されないか、隣の図に重なって表示されました。\n\nどちらのアプリも単体では同期しないため、2台のコンピューターで使う場合はフォルダを Dropbox や iCloud に保存しましょう。"
+    },
+    "rev:zettlr:compat.evidence": {
+      "h": "5f308f9e2c37",
+      "t": "Zettlr のワークスペースガイド"
+    },
+    "rev:zettlr:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "引き継ぐ内容"
+    },
+    "rev:zettlr:compat.table.takeaway": {
+      "h": "771bb46c5ccc",
+      "t": "送る前に完成した文書を確認しましょう。特に、リンクしたノートの名前が文中に入る箇所は確認してください。"
+    },
+    "rev:zettlr:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:zettlr:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想されること"
+    },
+    "rev:zettlr:compat.table.row[0].c[0]": {
+      "h": "3531a76a9af2",
+      "t": "Linux では18個中3個が合格"
+    },
+    "rev:zettlr:compat.table.row[0].c[1]": {
+      "h": "a6cf2e448096",
+      "t": "どちらも一般的な Markdown ファイルを使うため、変換は不要で、Typora でも開けます。Linux では、Zettlr で公開ファイル18個中3個が合格しました。Typora では7個が正しく表示されました。Typora のテーマは引き継がれません。"
+    },
+    "rev:zettlr:compat.table.row[1].c[0]": {
+      "h": "8076713c53ab",
+      "t": "Linux ではコードとして表示"
+    },
+    "rev:zettlr:compat.table.row[1].c[1]": {
+      "h": "b50ae67b5d47",
+      "t": "Zettlr のガイドによると、このようなコードは Word 文書や PDF では機能しません。通常の Markdown 画像として書き直し、画像はすべて文章と同じ場所に置いてください。"
+    },
+    "rev:zettlr:compat.table.row[2].c[0]": {
+      "h": "d60c40f461cf",
+      "t": "初期設定ではリンクと名前を削除"
+    },
+    "rev:zettlr:compat.table.row[2].c[1]": {
+      "h": "4e3deada7d9e",
+      "t": "Zettlr のコードによると、初期設定では [[note name]] 形式のリンクが書き出し時に完全に削除されます。"
+    },
+    "rev:zettlr:story:citations-in-zettlr.heading": {
+      "h": "92cc7df4b477",
+      "t": "Zettlr は Zotero に対応していますか？"
+    },
+    "rev:zettlr:story:citations-in-zettlr.body": {
+      "h": "6bf663a9f97b",
+      "t": "**はい。学位論文の執筆に Zettlr を選ぶ大きな理由になります。**@ のあとに名前の一部を入力して本を表示し、Tab キーを押して追加します。\n\n引用した本はページの横に一覧表示されます。Zettlr のガイドによると、書き出すと完成した参考文献リストが学校や学術誌の指定スタイルで表示されます。Typora には Zotero との連携機能がありません。\n\n**Zotero は事前に設定が必要です。**ライブラリをファイルに保存します。「Keep updated」を選ぶと、無料の Zotero アドオン Better BibTeX でそのファイルを最新の状態に保てます。\n\nLinux で小さな本のファイルを使って候補表示を試しましたが、Zotero 自体は試していません。執筆中は引用の見た目が常に同じなので、早めにページを書き出してスタイルを確認しましょう。"
+    },
+    "rev:zettlr:story:citations-in-zettlr.img[0].alt": {
+      "h": "26a94bbb8bcd",
+      "t": "2冊を引用した章を開いた Zettlr。横の「References」に2冊が一覧表示されている"
+    },
+    "rev:zettlr:story:citations-in-zettlr.credit[0]": {
+      "h": "31a928772f37",
+      "t": "引用の使い方"
+    },
+    "rev:zettlr:story:citations-in-zettlr.credit[1]": {
+      "h": "6c0e060cf59d",
+      "t": "Zotero の設定方法"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.heading": {
+      "h": "998bb04d16cc",
+      "t": "Zettlr で章をひとつの文書にまとめられますか？"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.body": {
+      "h": "20d17ea8e482",
+      "t": "**章のフォルダから書籍を作る方法を、Zettlr のガイドが説明しています。**プロジェクトでファイルとその順番を選びます。\n\n同じフォルダにノートや以前の下書きがあっても、書き出しから除外できます。章の名前を変更したり追加したりした場合は、一覧を自分で更新してください。\n\nMac で書き出し画面を確認しましたが、書籍全体の書き出しは試していません。Typora のユーザーはファイルをまとめる機能を要望していますが、まだ対応されていません。"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Preview で開いた Zettlr。左側に4つの章、右側に開いている章の目次が表示されている"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "Zettlr でプロジェクトを設定する方法"
+    },
+    "rev:zettlr:story:notes-in-zettlr.heading": {
+      "h": "a4b220dd5433",
+      "t": "Zettlr でノートをリンクして検索できますか？"
+    },
+    "rev:zettlr:story:notes-in-zettlr.body": {
+      "h": "ab6d302d402d",
+      "t": "**はい。互いに関連するノートの管理に向いています。**フォルダ全体を検索し、一致した語の前後も表示できます。\n\nTypora でもフォルダを検索できます。Zettlr にはタグ、関連ノートの一覧、[[note name]] 形式のリンクがあり、ノート同士のつながりを示すマップについてもガイドで説明しています。\n\nObsidian のフォルダを開く方法も、ガイドで紹介されています。\n\n**書き出し時にリンクした名前を確認しましょう。**Zettlr のコードによると、初期設定では名前が完全に削除されるため、ノートの名前を使った文に空白ができることがあります。\n\nコードによると、「Unlink internal links」を選ぶと角括弧だけが削除されます。こちらは試していません。\n\n**別の場所でファイルを変更する前に、ファイルを閉じましょう。**Zettlr で開いているファイルを別のプログラムで変更すると（Linux）、再度開くまで画面上の文章が更新されません。\n\nあるユーザーは、この状況で Zettlr が「いつもクラッシュする」と話しています。"
+    },
+    "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
+      "h": "7aa92377f0e7",
+      "t": "mountain を検索し、4つの章で6件の一致を表示した Zettlr"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[0]": {
+      "h": "600974f68c2a",
+      "t": "葛飾北斎「赤富士」、メトロポリタン美術館"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[1]": {
+      "h": "7bcb1c069a11",
+      "t": "葛飾北斎「富士山麓の嵐」、メトロポリタン美術館"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[2]": {
+      "h": "5cd827dd2456",
+      "t": "関連ノート"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[3]": {
+      "h": "ce754768b66a",
+      "t": "リンクのマップ"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[4]": {
+      "h": "55c503b602fa",
+      "t": "初期設定でリンクした名前がどう扱われるか"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[5]": {
+      "h": "f0793b359009",
+      "t": "リンクした名前の設定"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[6]": {
+      "h": "2d7522266592",
+      "t": "Obsidian と Zettlr を併用する"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[7]": {
+      "h": "4273eadb71ce",
+      "t": "ファイルの変更時にクラッシュする"
+    },
+    "rev:zettlr:story:learning-zettlr.heading": {
+      "h": "efbdaf0dedce",
+      "t": "長い原稿を書き始める前に、何を設定すればよいですか？"
+    },
+    "rev:zettlr:story:learning-zettlr.body": {
+      "h": "97a6f4930c92",
+      "t": "**まず自動保存をオンにしましょう。**初期状態ではオフです。Linux で Zettlr を強制終了したところ、新しく書いた文が2回消えてしまいました。\n\nLinux でのテスト中、Zettlr が勝手にクラッシュすることはありませんでした。一方、Mac ユーザー1人から、バージョン4.7と4.8で9回クラッシュしたとの報告がありました。アプリを開いてから15分以内に起きたケースもありました。\n\n2026年10月に起きた最後の2回は、約300枚の画像がある章を書いているときでした。この報告はまだ対応中です。\n\n**提出する形式で、まず1章試してみましょう。**Zettlr のガイドによると、Webページ、Word 文書、シンプルな PDF なら追加ソフトは必要ありません。\n\n印刷物のようなレイアウトの PDF を作るには、通常 LaTeX という無料ソフトが必要です。"
+    },
+    "rev:zettlr:story:learning-zettlr.img[0].alt": {
+      "h": "73aebc2b5b4d",
+      "t": "ファイル一覧とアウトラインの間にある章の上に、エクスポート画面を開いた Zettlr"
+    },
+    "rev:zettlr:story:learning-zettlr.credit[0]": {
+      "h": "eb2617e5ae8c",
+      "t": "LaTeX の設定"
+    },
+    "rev:zettlr:story:learning-zettlr.credit[1]": {
+      "h": "945a0514c997",
+      "t": "9回のクラッシュに関する報告"
+    },
+    "rev:zettlr:qa[0][0]": {
+      "h": "b85a79b8776b",
+      "t": "Zettlr は無料ですか？"
+    },
+    "rev:zettlr:qa[0][1]": {
+      "h": "824acdd64e9e",
+      "t": "はい。無料のオープンソースソフトで、機能制限もありません。Typora は15日間の無料トライアル後、税別で一度だけ $14.99 がかかります。"
+    },
+    "rev:zettlr:qa[0][2]": {
+      "h": "56ccbd7dbab0",
+      "t": "GitHub の Zettlr"
+    },
+    "rev:zettlr:qa[1][0]": {
+      "h": "187afa69dc6e",
+      "t": "Zettlr は今も更新されていますか？"
+    },
+    "rev:zettlr:qa[1][1]": {
+      "h": "aaf5b70e7bed",
+      "t": "はい、ほぼ毎月更新されています。バージョン4.11.1は2026年12月11日にリリースされました。セキュリティ上の問題が修正されており、4.11.0でも修正が行われているため、Zettlr は常に最新の状態にしてください。macOS 12では動作しなくなりました。"
+    },
+    "rev:zettlr:qa[1][2]": {
+      "h": "c20d93274603",
+      "t": "Zettlr のリリース情報"
+    },
+    "rev:zettlr:qa[2][0]": {
+      "h": "3c8cc4eab5f1",
+      "t": "Zettlr で Word 文書を保存できますか？"
+    },
+    "rev:zettlr:qa[2][1]": {
+      "h": "82621a8beca2",
+      "t": "はい。Zettlr のガイドによると、追加ソフトなしで Word ファイルを保存でき、Markdown に変換することもできます。"
+    },
+    "rev:zettlr:qa[2][2]": {
+      "h": "1cc9661db595",
+      "t": "Zettlr の Word ファイルガイド"
+    },
+    "rev:zettlr:qa[3][0]": {
+      "h": "4060fe2fbb84",
+      "t": "Obsidian のノートを Zettlr で開けますか？"
+    },
+    "rev:zettlr:qa[3][1]": {
+      "h": "da0e0b61f504",
+      "t": "はい。同じフォルダを開けば使えます。Obsidian 独自の形式でリンクした画像は、リンクを標準形式に書き換えるまで表示されません。Obsidian の設定で、新しいリンクは標準形式にできます。Obsidian のアドオンは引き継がれません。"
+    },
+    "rev:zettlr:qa[3][2]": {
+      "h": "82efeff86b6d",
+      "t": "Obsidian からの移行"
+    },
+    "rev:zettlr:qa[4][0]": {
+      "h": "42034bc961a1",
+      "t": "Zettlr はスマートフォンやタブレットで使えますか？"
+    },
+    "rev:zettlr:qa[4][1]": {
+      "h": "e72a07660b08",
+      "t": "いいえ。Mac、Windows、Linux 向けです。ノートは一般的なファイルなので、フォルダを同期すれば、スマートフォンの別のアプリで開けます。"
+    },
+    "rev:zettlr:qa[4][2]": {
+      "h": "962eadf45f14",
+      "t": "Zettlr のダウンロード"
+    },
+    "rev:zettlr:rep:fb[0].love": {
+      "h": "db8405d96e6c",
+      "t": "**論文の執筆。**Zettlr で修士論文をすべて書いた人がいます。Typora から乗り換えた別の人は、Zettlr が無料でオープンソースな点を気に入っています。"
+    },
+    "rev:zettlr:rep:fb[0].miss": {
+      "h": "a709e091b704",
+      "t": "**開いているファイルの変更を反映。**別のプログラムが開いているファイルを変更するとクラッシュする、という報告があります。長年使っていたユーザーの中には Obsidian に乗り換えた人もいます。"
+    },
+    "rev:zettlr:rep:fb[0].q[0].text": {
+      "h": "5bd30bc708b6",
+      "t": "以前は Typora を使っていましたが、今は Zettlr を使っています。すべてのデスクトップ向けプラットフォームで無料で、オープンソースです。"
+    },
+    "rev:zettlr:rep:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "rev:zettlr:rep:fb[0].q[1].text": {
+      "h": "7e1713464ce9",
+      "t": "修士論文を書くときにこれだけを使いました。すっかり気に入りました。"
+    },
+    "rev:zettlr:rep:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "rev:zettlr:rep:fb[0].q[2].text": {
+      "h": "dc21fc51d117",
+      "t": "Zettlr はとても気に入っていますが、文書を開いている間に Markdown が裏で変更されると、いつもクラッシュするようです。"
+    },
+    "rev:zettlr:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:zettlr:rep:fb[0].q[3].text": {
+      "h": "1107b8ad7c0e",
+      "t": "数年間 Zettlr をよく使っていましたが、その後 Obsidian に乗り換えて、戻ることはありませんでした。"
+    },
+    "rev:zettlr:rep:fb[0].q[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "rev:zettlr:note:citations": {
+      "h": "dd263e30ba6f",
+      "t": "Zettlr では、まず Zotero のライブラリをファイルに保存します。Typora には標準機能がありません。typora-plugin-zotero という無料のアドオンを使うと、Typora と Zotero を連携できます。別のプラグインシステムと Zotero 用プラグイン Better BibTeX が必要で、どちらも手動で設定します。こちらでは試していません。"
+    },
+    "rev:zettlr:note:one-document": {
+      "h": "b8dd968844a4",
+      "t": "Zettlr では、フォルダを1つのプロジェクトにできます。Typora にもこの機能を求める声がありますが、要望はまだ対応中です。"
+    },
+    "rev:zettlr:note:daily-count": {
+      "h": "613e4b77bc05",
+      "t": "Typora は文書内の単語数を数えます。ガイドには1日の合計数について記載がなく、コードも公開されていないため、対応していないとは言い切れません。"
+    },
+    "rev:zettlr:note:export-word": {
+      "h": "05d8b24d0bef",
+      "t": "Typora には Pandoc という無料の補助ソフトが必要です。Zettlr には組み込まれています。"
+    },
+    "rev:zettlr:note:slides": {
+      "h": "c35bc5b6f914",
+      "t": "Zettlr のガイドでは、ブラウザーで開くスライドの作成方法を紹介しています。Typora で作るには Pandoc が必要です。"
+    },
+    "rev:zettlr:note:format-in-place": {
+      "h": "d129b5950821",
+      "t": "どちらも入力しながら文章を整形します。Linux では、Zettlr で一部の記号が表示されたままになり、表がプレーンテキストで表示されることがありました。"
+    },
+    "rev:zettlr:note:export-pdf": {
+      "h": "b4fe775b013f",
+      "t": "Zettlr のガイドによると、シンプルな PDF は単体で作成できます。印刷用のレイアウトには、通常 LaTeX が必要です。"
+    },
+    "rev:zettlr:note:themes": {
+      "h": "3e4e2084e841",
+      "t": "Linux でダークモード、Bielefeld テーマ、カスタムスタイルルールを試しました。"
+    },
+    "rev:zettlr:note:phone": {
+      "h": "948c037d1eb0",
+      "t": "どちらもパソコン専用です。"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora は1人、3台のデバイスで使えて、税別 $14.99 の買い切りです。15日間無料で試せます。2026年12月確認。"
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Typora の代替アプリを見る"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "「富嶽三十六景」、北斎の「神奈川沖浪裏」、チェックリストを含む展示計画を表示した Typora"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "北斎の版画8点について、サイズ、展示室、状況をまとめた表を表示した Typora"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "壁の解説ラベルと番号付きの展示室リストの上に、北斎の「凱風快晴」を表示した Typora"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "サイドバーに一致するファイルを表示し、開いている文書内の検索語をハイライトした Typora"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "リンク付きノートを使いたい方に。オープンソースにこだわらない場合"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "複数の章を1つの文書にまとめてエクスポートできますか？"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlr では、章とその順番を選べます。**同じフォルダにあるノートをエクスポートに含めないこともできます。章を追加したり名前を変更したりした場合は、一覧を手動で更新します。Typora でもこの機能が要望されていますが、まだ対応中です。"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "左側に4つの章、右側に開いている章の目次を表示した Zettlr のプレビュー"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "Zettlr でプロジェクトを設定する方法"
+    },
+    "gr:reviews/zettlr:Typora:Performance.s": {
+      "h": "2ee38b374d64",
+      "t": "成績をつけるために Typora と Zettlr の時間を計測したわけではありません。1.8 MB の本を使った一度限りの確認では、各操作から約1.25秒後に状態を見ました。その時点で、どちらのエディターもテキストの挿入と、本全体にわたる単語の置換を終えていました。Zettlr は全文の切り取りも終えていましたが、Typora はまだその処理中でした。Typora では3.7 MB のファイルを開けませんでした。"
+    },
+    "gr:reviews/zettlr:Typora:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/zettlr:Typora:Development.s": {
+      "h": "e6d09f6b428f",
+      "t": "Typora は2026年4月にバージョン1.13、7月に1.14を公開しましたが、更新一覧には日付のない項目もあります。"
+    },
+    "gr:reviews/zettlr:Typora:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開情報なし"
+    },
+    "gr:reviews/zettlr:Zettlr:Performance.s": {
+      "h": "2ee38b374d64",
+      "t": "成績をつけるために Typora と Zettlr の時間を計測したわけではありません。1.8 MB の本を使った一度限りの確認では、各操作から約1.25秒後に状態を見ました。その時点で、どちらのエディターもテキストの挿入と、本全体にわたる単語の置換を終えていました。Zettlr は全文の切り取りも終えていましたが、Typora はまだその処理中でした。Typora では3.7 MB のファイルを開けませんでした。"
+    },
+    "gr:reviews/zettlr:Zettlr:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}

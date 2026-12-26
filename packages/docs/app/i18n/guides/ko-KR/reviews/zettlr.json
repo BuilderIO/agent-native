@@ -1,0 +1,476 @@
+{
+  "units": {
+    "rev:zettlr:title": {
+      "h": "be1fb14f677b",
+      "t": "Zettlr 리뷰: 2027년에 긴 글을 쓰기 위한 무료 Typora 대안으로 괜찮을까요?"
+    },
+    "rev:zettlr:desc": {
+      "h": "9f53ade27fd8",
+      "t": "Zettlr는 논문, 학위 논문, 책을 쓰는 데 쓸 수 있는 무료 오픈 소스 글쓰기 앱으로, 인용, 장, 연결된 노트를 한곳에서 관리할 수 있습니다. Word나 PDF로 내보내기 전에 연결된 노트 이름이 어떻게 처리되는지 확인하세요."
+    },
+    "rev:zettlr:edition": {
+      "h": "2a1a6275fbc2",
+      "t": "2026년 12월 테스트 · Zettlr 4.11.1 · Mac 및 Linux에서"
+    },
+    "rev:zettlr:intro": {
+      "h": "d19b1bd6ec65",
+      "t": "Zettlr는 긴 글을 위한 무료 Markdown 편집기로, 인용, 장, 연결된 노트, Word 파일 작업 도구를 제공합니다."
+    },
+    "rev:zettlr:v.intro": {
+      "h": "66b6c0f4c90b",
+      "t": "**초안이 여러 장과 참고 문헌으로 커지면 Zettlr의 진가가 드러납니다.** 각 장을 별도 파일로 관리하고 페이지를 벗어나지 않고도 자료를 찾아볼 수 있습니다.\n\n짧은 글을 쓴다면 Typora에서는 설정을 덜 신경 써도 됩니다. Zettlr에서는 먼저 자동 저장을 켜세요."
+    },
+    "rev:zettlr:v.good[0]": {
+      "h": "4ca1a15eeadf",
+      "t": "**몇 글자만 입력하면 자료를 인용할 수 있습니다.** @와 이름의 일부를 입력하고 책을 선택하면 Zettlr가 참고 문헌 목록을 만듭니다. Zettlr 가이드에는 Zotero에서 저장한 라이브러리를 사용하는 방법이 나와 있습니다. Typora에는 자체 Zotero 연동 기능이 없습니다."
+    },
+    "rev:zettlr:v.good[1]": {
+      "h": "c2a219f04f04",
+      "t": "**여러 장을 하나의 문서로 합칠 수 있습니다.** 가이드에 따르면 장을 프로젝트에 넣고 순서를 정한 다음 모두 하나의 파일로 저장하면 됩니다."
+    },
+    "rev:zettlr:v.good[2]": {
+      "h": "9f9c087c3f99",
+      "t": "**제목을 수정해도 나머지 글은 그대로였습니다.** Linux에서는 화면에 다르게 표시되는 경우에도 저장된 파일의 모든 단어가 유지됐습니다."
+    },
+    "rev:zettlr:v.bad[0]": {
+      "h": "feda4e11a620",
+      "t": "**처음에는 자동 저장이 꺼져 있습니다.** Linux에서 강제 종료하면 저장하지 않은 작업이 사라집니다. 글을 쓰기 전에 자동 저장을 켜세요."
+    },
+    "rev:zettlr:v.bad[1]": {
+      "h": "df52c81abfa8",
+      "t": "**내보낸 문서에서 연결된 이름이 사라질 수 있습니다.** Zettlr 코드에 따르면 기본 설정에서는 [[note name]] 형식으로 쓴 링크를 내보낼 때 완전히 제거합니다. 설정에는 “Unlink internal links”라는 선택 항목도 있습니다. 문서를 보내기 전에 완성본을 확인하세요."
+    },
+    "rev:zettlr:v.bad[2]": {
+      "h": "09f19f01898c",
+      "t": "**인쇄용 레이아웃을 만들려면 추가 설정이 필요합니다.** Zettlr 가이드에서는 인쇄 논문처럼 배치된 PDF를 만들려면 LaTeX라는 별도 프로그램을 권장합니다."
+    },
+    "rev:zettlr:choice": {
+      "h": "644461021962",
+      "t": "논문, 학위 논문, 책을 위한 무료 Typora 대안"
+    },
+    "rev:zettlr:reason": {
+      "h": "b282e5afbd83",
+      "t": "Zettlr에서는 노트, 자료, 장을 한곳에서 무료로 관리할 수 있습니다. **학위 논문, 논문, 책을 쓴다면 인용, 연결된 노트, 전체 내용을 하나의 문서로 내보내는 기능까지 활용할 수 있습니다.**"
+    },
+    "rev:zettlr:win.alt": {
+      "h": "9b075bec38c7",
+      "t": "왼쪽에 파일이, 오른쪽에 제목 목록이 표시되고 호쿠사이에 관한 장이 열린 Zettlr"
+    },
+    "rev:zettlr:slides[0].alt": {
+      "h": "a24591b47481",
+      "t": "가상의 페리 노트를 검색하고 결과를 목록으로 표시한 Zettlr."
+    },
+    "rev:zettlr:slides[0].clip.alt": {
+      "h": "a24591b47481",
+      "t": "가상의 페리 노트를 검색하고 결과를 목록으로 표시한 Zettlr."
+    },
+    "rev:zettlr:slides[1].alt": {
+      "h": "7aa92377f0e7",
+      "t": "mountain이라는 단어를 검색해 네 개 장에서 여섯 개 결과를 보여 주는 Zettlr"
+    },
+    "rev:zettlr:slides[2].alt": {
+      "h": "594e11fde203",
+      "t": "장 하나를 열어 다섯 곳의 수위를 표로 보여 주는 Zettlr"
+    },
+    "rev:zettlr:slides[3].alt": {
+      "h": "e6ffe88f1eeb",
+      "t": "그림과 다이어그램, 작성한 단어 수 50개 중 46개를 보여 주는 원형 표시가 있는 Zettlr"
+    },
+    "rev:zettlr:headline": {
+      "h": "9159c1df80c5",
+      "t": "Typora와 비교하면 Zettlr는 어떤가요?"
+    },
+    "rev:zettlr:body": {
+      "h": "75b446045dde",
+      "t": "페이지 자체는 익숙합니다. **Zettlr는 입력하는 동안 제목, 그림, 표를 보여 주지만 일부 기호는 계속 표시되고 일부 표는 일반 텍스트처럼 보입니다.**\n\n페이지 주변 구성은 다릅니다. Zettlr에서는 한쪽에 파일, 반대쪽에 개요, 위쪽에 버튼 행을 표시할 수 있습니다.\n\n이런 요소를 감추고 싶을 때는 방해 금지 모드를 사용할 수 있습니다. Typora는 처음부터 글에 거의 집중할 수 있게 해 줍니다."
+    },
+    "rev:zettlr:result": {
+      "h": "8d07fd684fed",
+      "t": "긴 장에서 여러 절을 오가야 할 때는 개요가 유용합니다. 한 페이지짜리 글이라면 Typora의 더 단순한 화면이 편할 수 있습니다."
+    },
+    "rev:zettlr:snag": {
+      "h": "2c1e9bc09201",
+      "t": "폴더 전체를 옮기기 전에 복잡한 표가 있는 페이지를 확인하세요. Zettlr에서는 파일이 그대로 남아 있어도 읽기 어려워질 수 있습니다."
+    },
+    "rev:zettlr:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:zettlr:tradeoff": {
+      "h": "04fa92e8f354",
+      "t": "**최종 초안을 Word로 편집자에게 보낼 예정이라면 Zettlr가 유리합니다.** Zettlr에는 Word 내보내기를 위해 Typora에서 별도로 설치하라고 안내하는 프로그램인 Pandoc이 포함되어 있습니다. 조판된 PDF를 만들려면 Zettlr 가이드에서 LaTeX 추가를 권장합니다."
+    },
+    "rev:zettlr:takeaway": {
+      "h": "8e7ad4de2026",
+      "t": "**학위 논문, 논문, 책을 쓰거나 서로 연결된 노트를 관리한다면 Zettlr를 선택하세요.** 한 페이지씩 주로 쓰고 화면에 최대한 적은 요소만 두고 싶다면 Typora를 계속 사용하세요."
+    },
+    "rev:zettlr:method[0][0]": {
+      "h": "26a1c2e88350",
+      "t": "2026년 12월 Mac과 Linux(Debian 13)에서 Zettlr 4.11.1을 사용했습니다. Mac에서는 네 개 장으로 된 가이드를 열고 검색한 다음 내보내기 창을 확인했습니다."
+    },
+    "rev:zettlr:method[1][0]": {
+      "h": "b168687e489c",
+      "t": "Linux에서는 짧은 장 네 개를 쓰고 표를 편집했으며, 직접 만든 작은 파일에 있는 책을 인용하고 노트를 연결했습니다. 각주, 수식, 다이어그램, 개요, 두 가지 모양, 하루 단위 단어 수도 확인했습니다. 나머지 기능 표의 내용은 각 앱의 가이드나 코드에서 가져왔습니다. Zettlr도 두 번 강제 종료했습니다. 파일을 확인하려고 공개 Markdown 파일 20개의 제목에 단어 두 개씩 추가하고 저장한 뒤 스크립트로 텍스트를 비교했습니다. 해당 파일의 표는 편집하지 않았습니다. 파일 20개를 편집했지만 18개로 계산합니다. 두 파일은 Vue 소개 글의 중국어 및 아랍어 번역본입니다. 18개 중 하나는 짧은 각주 예시만 들어 있습니다. Zettlr에서 올바르게 표시되고, 저장한 사본을 Typora에서 열었을 때 수정한 내용이 반영되어 있고 새 문제가 없어야 통과로 봤습니다. Mac에서 Typora 1.14.18 무료 체험판으로 원본 파일을 각각 열어 첫 번째 제목을 수정하고 저장한 다음 다시 열어 보기도 했습니다. Typora에서도 같은 문제가 표시되는 경우를 포함해 텍스트, 표, 링크, 코드가 없거나 잘못 표시되는 등 눈에 띄는 오류를 셌습니다. 글꼴, 색상, 간격 차이, 파일에 포함되지 않았거나 온라인에서 불러올 수 없는 그림, {width=200px} 같은 그림 설정, GitHub에서도 일반 텍스트로 보이는 ::: 상자 같은 웹사이트 전용 기호는 세지 않았습니다. AI 모델이 스크린샷을 판정했습니다. 첫 번째 판정 후 그림, 설정, 기호를 처리하는 기준을 정한 다음, 다른 AI 모델이 앞선 결과를 보지 않은 상태에서 Typora의 해당 파일을 다시 판정했습니다. Zettlr에서는 HTML이 텍스트로 표시되어 해당 파일이 실패했으므로 다시 판정하지 않았습니다. Zettlr에서 저장한 사본을 Typora에서 다시 열었을 때는 달라진 부분만 셌습니다. Linux에서는 특히 Zettlr를 종료하거나 다른 프로그램이 파일을 변경할 때 Mac과 다르게 동작할 수 있습니다."
+    },
+    "rev:zettlr:method[2][0]": {
+      "h": "b2af9c4d52a9",
+      "t": "Zotero 자체는 연결하지 않았습니다. Zettlr 가이드에 설명된 링크 지도를 찾지 못했습니다. Zettlr에서 PDF, 웹 페이지, Word 파일, 슬라이드를 저장한 자체 결과도 없습니다. 이에 관한 설명은 가이드와 코드에 근거합니다. 맞춤법 제안은 작동했지만 문법이 틀린 문장 두 개에서는 제안을 볼 수 없었습니다. Mac에서는 Typora 1.14.18 무료 체험판으로 전시 계획서를 열었습니다."
+    },
+    "rev:zettlr:compat.heading": {
+      "h": "730e72d3dd2b",
+      "t": "Zettlr에서 Typora 파일을 열 수 있나요?"
+    },
+    "rev:zettlr:compat.body": {
+      "h": "c417056ca4d5",
+      "t": "**전환하기 전에 그림, 표, 수식, 다이어그램을 확인하세요.** Linux에서는 Zettlr가 일부 표를 일반 텍스트로 표시했고, 파일 하나에서는 다이어그램이 사라지거나 옆의 요소 위에 겹쳐 그려졌습니다.\n\n두 앱 모두 자체 동기화 기능이 없으므로 컴퓨터 두 대에서 사용한다면 폴더를 Dropbox나 iCloud에 두세요."
+    },
+    "rev:zettlr:compat.evidence": {
+      "h": "5f308f9e2c37",
+      "t": "Zettlr 워크스페이스 가이드"
+    },
+    "rev:zettlr:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져올 항목"
+    },
+    "rev:zettlr:compat.table.takeaway": {
+      "h": "771bb46c5ccc",
+      "t": "문서를 보내기 전에 완성본을 확인하세요. 특히 연결된 노트 이름이 문장에 들어가는 부분을 살펴보세요."
+    },
+    "rev:zettlr:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:zettlr:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 내용"
+    },
+    "rev:zettlr:compat.table.row[0].c[0]": {
+      "h": "3531a76a9af2",
+      "t": "Linux에서 18개 중 3개 통과"
+    },
+    "rev:zettlr:compat.table.row[0].c[1]": {
+      "h": "a6cf2e448096",
+      "t": "둘 다 일반 Markdown 파일을 사용하므로 변환할 필요가 없고 Typora에서도 계속 열 수 있습니다. Linux에서 Zettlr로 공개 파일 18개 중 3개가 통과했습니다. Typora 자체에서는 7개가 제대로 표시됐습니다. Typora 테마는 가져올 수 없습니다."
+    },
+    "rev:zettlr:compat.table.row[1].c[0]": {
+      "h": "8076713c53ab",
+      "t": "Linux에서 코드로 표시됨"
+    },
+    "rev:zettlr:compat.table.row[1].c[1]": {
+      "h": "b50ae67b5d47",
+      "t": "Zettlr 가이드에 따르면 이런 코드는 Word 문서나 PDF에서 작동하지 않습니다. 일반 Markdown 그림으로 다시 작성하고 모든 그림을 텍스트 옆에 그대로 두세요."
+    },
+    "rev:zettlr:compat.table.row[2].c[0]": {
+      "h": "d60c40f461cf",
+      "t": "기본 설정에서는 링크와 이름이 제거됨"
+    },
+    "rev:zettlr:compat.table.row[2].c[1]": {
+      "h": "4e3deada7d9e",
+      "t": "Zettlr 코드에 따르면 기본 설정에서는 [[note name]] 형식으로 쓴 링크를 내보낼 때 완전히 제거합니다."
+    },
+    "rev:zettlr:story:citations-in-zettlr.heading": {
+      "h": "92cc7df4b477",
+      "t": "Zettlr는 Zotero와 연동되나요?"
+    },
+    "rev:zettlr:story:citations-in-zettlr.body": {
+      "h": "6bf663a9f97b",
+      "t": "**네. 학위 논문을 쓴다면 Zettlr를 선택할 만한 큰 이유입니다.** @와 이름의 일부를 입력해 책을 불러온 다음 Tab을 눌러 추가하세요.\n\n인용한 책은 페이지 옆에 목록으로 표시되고, Zettlr 가이드에 따르면 내보낼 때 완성된 목록이 학교나 학술지의 스타일에 맞게 표시됩니다. Typora에는 자체 Zotero 연동 기능이 없습니다.\n\n**먼저 Zotero를 설정해야 합니다.** 라이브러리를 파일로 저장하면 됩니다. 무료 Zotero 추가 기능인 Better BibTeX를 사용하고 “Keep updated”를 선택하면 파일을 최신 상태로 유지할 수 있습니다.\n\nZotero 자체가 아니라 책이 몇 권 들어 있는 작은 파일로 Linux에서 제안 기능을 확인했습니다. 글을 쓰는 동안 인용 표시는 항상 같은 모양이므로, 스타일을 확인할 수 있도록 초기에 페이지를 내보내 보세요."
+    },
+    "rev:zettlr:story:citations-in-zettlr.img[0].alt": {
+      "h": "26a94bbb8bcd",
+      "t": "책 두 권을 인용한 장과 옆의 References 아래에 표시된 두 책이 있는 Zettlr"
+    },
+    "rev:zettlr:story:citations-in-zettlr.credit[0]": {
+      "h": "31a928772f37",
+      "t": "인용 기능 사용법"
+    },
+    "rev:zettlr:story:citations-in-zettlr.credit[1]": {
+      "h": "6c0e060cf59d",
+      "t": "Zotero 설정하기"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.heading": {
+      "h": "998bb04d16cc",
+      "t": "Zettlr에서 여러 장을 하나의 문서로 만들 수 있나요?"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.body": {
+      "h": "20d17ea8e482",
+      "t": "**Zettlr 가이드에는 여러 장이 들어 있는 폴더에서 책을 만드는 방법이 나와 있습니다.** 프로젝트에서 파일과 순서를 선택하세요.\n\n같은 폴더에 노트와 이전 초안이 있어도 내보내기에서 제외할 수 있습니다. 장 이름을 바꾸거나 새 장을 추가했다면 목록을 직접 업데이트하세요.\n\nMac에서 내보내기 창은 확인했지만 책 완성본을 내보내지는 않았습니다. Typora 사용자들이 파일을 합치는 기능을 요청했으며, 해당 요청은 아직 해결되지 않았습니다."
+    },
+    "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Preview에서 왼쪽에 장 네 개가, 오른쪽에 열린 장의 목차가 표시된 Zettlr"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "Zettlr에서 프로젝트 설정하는 방법"
+    },
+    "rev:zettlr:story:notes-in-zettlr.heading": {
+      "h": "a4b220dd5433",
+      "t": "Zettlr에서 노트를 연결하고 검색할 수 있나요?"
+    },
+    "rev:zettlr:story:notes-in-zettlr.body": {
+      "h": "ab6d302d402d",
+      "t": "**네. 서로 연결된 노트를 관리하기에 적합합니다.** 폴더 전체를 검색해 각 결과 주변의 단어를 보여 줍니다.\n\nTypora에서도 폴더를 검색할 수 있습니다. Zettlr에는 태그, 관련 노트 목록, [[note name]] 형식의 링크가 추가되며, 가이드에는 노트 간 연결 지도를 보는 방법도 나와 있습니다.\n\nObsidian 폴더를 여는 방법도 가이드에서 설명합니다.\n\n**내보낼 때 연결된 이름을 확인하세요.** Zettlr 코드에 따르면 기본 설정에서는 이름이 완전히 제거되므로 노트 이름을 사용하는 문장에 빈자리가 생길 수 있습니다.\n\n코드에 따르면 “Unlink internal links”라는 선택 항목을 사용하면 대괄호만 제거됩니다. 이 기능은 직접 시도해 보지 않았습니다.\n\n**다른 곳에서 파일을 수정하기 전에 파일을 닫으세요.** Zettlr에서 파일을 연 상태로 다른 프로그램에서 수정하면(Linux) 파일을 다시 열 때까지 화면에는 이전 텍스트가 남습니다.\n\n한 사용자는 이런 일이 생길 때 Zettlr가 “항상 충돌한다”고 말했습니다."
+    },
+    "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
+      "h": "7aa92377f0e7",
+      "t": "mountain이라는 단어를 검색해 네 개 장에서 여섯 개 결과를 보여 주는 Zettlr"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[0]": {
+      "h": "600974f68c2a",
+      "t": "가쓰시카 호쿠사이의 「붉은 후지산」, 메트로폴리탄 미술관"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[1]": {
+      "h": "7bcb1c069a11",
+      "t": "가쓰시카 호쿠사이의 「후지산 아래의 폭풍」, 메트로폴리탄 미술관"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[2]": {
+      "h": "5cd827dd2456",
+      "t": "관련 노트"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[3]": {
+      "h": "ce754768b66a",
+      "t": "링크 지도"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[4]": {
+      "h": "55c503b602fa",
+      "t": "기본 설정에서 연결된 이름이 처리되는 방식"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[5]": {
+      "h": "f0793b359009",
+      "t": "연결된 이름 설정"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[6]": {
+      "h": "2d7522266592",
+      "t": "Obsidian과 Zettlr 사용하기"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[7]": {
+      "h": "4273eadb71ce",
+      "t": "파일이 바뀌면 충돌함"
+    },
+    "rev:zettlr:story:learning-zettlr.heading": {
+      "h": "efbdaf0dedce",
+      "t": "긴 글을 쓰기 전에 무엇을 설정해야 하나요?"
+    },
+    "rev:zettlr:story:learning-zettlr.body": {
+      "h": "97a6f4930c92",
+      "t": "**먼저 자동 저장을 켜세요.** 처음에는 꺼져 있습니다. Linux에서 Zettlr를 강제 종료했을 때 새 문장이 두 번 사라졌습니다.\n\nLinux 테스트 중에는 저절로 충돌한 적이 없습니다. 한 Mac 사용자는 4.7 및 4.8 버전에서 충돌이 아홉 번 발생했다고 제보했으며, 그중 일부는 앱을 연 지 15분도 안 되어 일어났습니다.\n\n마지막 두 번은 2026년 10월, 사진이 약 300장 들어 있는 챕터를 쓰던 중 발생했습니다. 해당 제보는 아직 해결되지 않았습니다.\n\n**제출할 형식으로 챕터 하나를 시험해 보세요.** Zettlr 가이드에 따르면 웹 페이지, Word 문서 또는 간단한 PDF에는 추가 소프트웨어가 필요하지 않습니다.\n\n인쇄물처럼 레이아웃을 갖춘 PDF를 만들려면 보통 LaTeX라는 무료 프로그램이 필요합니다."
+    },
+    "rev:zettlr:story:learning-zettlr.img[0].alt": {
+      "h": "73aebc2b5b4d",
+      "t": "챕터 위에 내보내기 창이 열려 있는 Zettlr 화면. 파일 목록과 개요 사이에 창이 표시됨"
+    },
+    "rev:zettlr:story:learning-zettlr.credit[0]": {
+      "h": "eb2617e5ae8c",
+      "t": "LaTeX 설정하기"
+    },
+    "rev:zettlr:story:learning-zettlr.credit[1]": {
+      "h": "945a0514c997",
+      "t": "충돌 아홉 번에 대한 제보"
+    },
+    "rev:zettlr:qa[0][0]": {
+      "h": "b85a79b8776b",
+      "t": "Zettlr는 무료인가요?"
+    },
+    "rev:zettlr:qa[0][1]": {
+      "h": "824acdd64e9e",
+      "t": "네. 모든 기능을 무료로 사용할 수 있는 오픈 소스 소프트웨어입니다. Typora는 무료 15일 체험 기간이 끝난 뒤 세전 $14.99를 한 번 결제해야 합니다."
+    },
+    "rev:zettlr:qa[0][2]": {
+      "h": "56ccbd7dbab0",
+      "t": "GitHub의 Zettlr"
+    },
+    "rev:zettlr:qa[1][0]": {
+      "h": "187afa69dc6e",
+      "t": "Zettlr는 계속 업데이트되나요?"
+    },
+    "rev:zettlr:qa[1][1]": {
+      "h": "aaf5b70e7bed",
+      "t": "네, 거의 매달 업데이트됩니다. 버전 4.11.1은 2026년 12월 11일에 출시되었습니다. 보안 취약점을 수정했으며 4.11.0도 마찬가지였으니 Zettlr를 최신 상태로 유지하세요. macOS 12에서는 더 이상 실행되지 않습니다."
+    },
+    "rev:zettlr:qa[1][2]": {
+      "h": "c20d93274603",
+      "t": "Zettlr 릴리스"
+    },
+    "rev:zettlr:qa[2][0]": {
+      "h": "3c8cc4eab5f1",
+      "t": "Zettlr에서 Word 문서를 저장할 수 있나요?"
+    },
+    "rev:zettlr:qa[2][1]": {
+      "h": "82621a8beca2",
+      "t": "네. Zettlr 가이드에 따르면 추가 소프트웨어 없이 Word 파일로 저장할 수 있고, Word 파일을 Markdown으로 바꿀 수도 있습니다."
+    },
+    "rev:zettlr:qa[2][2]": {
+      "h": "1cc9661db595",
+      "t": "Word 파일에 관한 Zettlr 가이드"
+    },
+    "rev:zettlr:qa[3][0]": {
+      "h": "4060fe2fbb84",
+      "t": "Obsidian 노트를 Zettlr에서 열 수 있나요?"
+    },
+    "rev:zettlr:qa[3][1]": {
+      "h": "da0e0b61f504",
+      "t": "네, 같은 폴더를 열면 됩니다. Obsidian 고유 방식으로 연결한 사진은 링크를 표준 방식으로 바꾸기 전까지 표시되지 않습니다. Obsidian의 설정을 사용하면 새 링크는 표준 방식으로 만들 수 있습니다. Obsidian 추가 기능은 가져올 수 없습니다."
+    },
+    "rev:zettlr:qa[3][2]": {
+      "h": "82efeff86b6d",
+      "t": "Obsidian에서 옮기기"
+    },
+    "rev:zettlr:qa[4][0]": {
+      "h": "42034bc961a1",
+      "t": "Zettlr를 휴대폰이나 태블릿에서 사용할 수 있나요?"
+    },
+    "rev:zettlr:qa[4][1]": {
+      "h": "e72a07660b08",
+      "t": "아니요. Mac, Windows, Linux용입니다. 노트는 일반 파일이므로 폴더를 동기화하면 휴대폰의 다른 앱에서도 열 수 있습니다."
+    },
+    "rev:zettlr:qa[4][2]": {
+      "h": "962eadf45f14",
+      "t": "Zettlr 다운로드"
+    },
+    "rev:zettlr:rep:fb[0].love": {
+      "h": "db8405d96e6c",
+      "t": "**논문 쓰기.** 한 사용자는 석사 논문 전체를 Zettlr로 썼습니다. 또 다른 사용자는 Typora에서 옮긴 뒤 Zettlr가 무료 오픈 소스라는 점을 마음에 들어 했습니다."
+    },
+    "rev:zettlr:rep:fb[0].miss": {
+      "h": "a709e091b704",
+      "t": "**열린 파일을 최신 상태로 유지하기.** 다른 프로그램이 열려 있는 파일을 바꾸면 충돌이 발생한다고 한 사용자가 제보했습니다. 오랫동안 사용해 온 한 사용자는 Obsidian으로 옮겼습니다."
+    },
+    "rev:zettlr:rep:fb[0].q[0].text": {
+      "h": "5bd30bc708b6",
+      "t": "Typora를 쓰다가 지금은 Zettlr를 사용합니다. 모든 데스크톱 플랫폼에서 무료이고 오픈 소스입니다."
+    },
+    "rev:zettlr:rep:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:zettlr:rep:fb[0].q[1].text": {
+      "h": "7e1713464ce9",
+      "t": "석사 논문을 쓰는 데 이것만 사용했고, 정말 마음에 들었습니다."
+    },
+    "rev:zettlr:rep:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:zettlr:rep:fb[0].q[2].text": {
+      "h": "dc21fc51d117",
+      "t": "Zettlr가 정말 마음에 들지만, 문서가 열린 상태에서 백그라운드에서 Markdown이 바뀌면 늘 충돌하는 것 같습니다."
+    },
+    "rev:zettlr:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:zettlr:rep:fb[0].q[3].text": {
+      "h": "1107b8ad7c0e",
+      "t": "몇 년 동안 Zettlr를 주로 사용하다가 Obsidian으로 옮겼고, 후회한 적이 없습니다."
+    },
+    "rev:zettlr:rep:fb[0].q[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:zettlr:note:citations": {
+      "h": "dd263e30ba6f",
+      "t": "Zettlr에서는 먼저 Zotero 라이브러리를 파일로 저장해야 합니다. Typora에는 기본 기능이 없습니다. typora-plugin-zotero라는 무료 추가 기능을 사용하면 Typora와 Zotero를 연결할 수 있습니다. 별도의 플러그인 시스템과 Zotero 플러그인인 Better BibTeX가 필요하며, 둘 다 직접 설정해야 합니다. 저희는 사용해 보지 않았습니다."
+    },
+    "rev:zettlr:note:one-document": {
+      "h": "b8dd968844a4",
+      "t": "Zettlr에서는 폴더 하나를 프로젝트로 만들 수 있습니다. Typora에도 이 기능을 추가해 달라는 요청이 있었지만, 아직 해결되지 않았습니다."
+    },
+    "rev:zettlr:note:daily-count": {
+      "h": "613e4b77bc05",
+      "t": "Typora는 문서의 단어 수를 셉니다. 가이드에는 하루 총 단어 수에 대한 설명이 없고 코드도 공개되어 있지 않아, 해당 기능이 없는지 확실히 알 수 없습니다."
+    },
+    "rev:zettlr:note:export-word": {
+      "h": "05d8b24d0bef",
+      "t": "Typora를 사용하려면 Pandoc이라는 무료 보조 프로그램이 필요합니다. Zettlr에는 기본으로 들어 있습니다."
+    },
+    "rev:zettlr:note:slides": {
+      "h": "c35bc5b6f914",
+      "t": "Zettlr 가이드에는 브라우저에서 여는 슬라이드가 소개되어 있습니다. Typora에서 슬라이드를 만들려면 Pandoc이 필요합니다."
+    },
+    "rev:zettlr:note:format-in-place": {
+      "h": "d129b5950821",
+      "t": "둘 다 입력하는 동안 글 형식을 적용합니다. Linux에서는 Zettlr가 일부 기호를 그대로 표시했고, 몇몇 표는 일반 텍스트로 표시했습니다."
+    },
+    "rev:zettlr:note:export-pdf": {
+      "h": "b4fe775b013f",
+      "t": "Zettlr 가이드에 따르면 간단한 PDF는 자체적으로 만들 수 있습니다. 인쇄용 레이아웃에는 보통 LaTeX가 필요합니다."
+    },
+    "rev:zettlr:note:themes": {
+      "h": "3e4e2084e841",
+      "t": "Linux에서 다크 모드, Bielefeld 테마, 사용자 지정 스타일 규칙을 시험했습니다."
+    },
+    "rev:zettlr:note:phone": {
+      "h": "948c037d1eb0",
+      "t": "둘 다 컴퓨터에서만 사용할 수 있습니다."
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora는 한 사람이 세 대의 기기에서 사용할 수 있으며, 세전 $14.99를 한 번 결제하면 됩니다. 15일 동안 무료로 사용할 수 있습니다. 2026년 12월 확인."
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Typora 대안 보기"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "후지산 삼십육경, 호쿠사이의 큰 파도, 체크리스트라는 제목의 전시 계획이 열린 Typora"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "호쿠사이 판화 8점의 크기, 전시실, 상태가 표로 정리된 Typora"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "벽면 설명문과 번호가 매겨진 전시실 목록 위에 호쿠사이의 붉은 후지산이 표시된 Typora"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "사이드바에 일치하는 파일들이 표시되고 검색어가 열린 문서에서 강조된 Typora"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "오픈 소스가 중요하지 않다면 연결된 노트에 적합"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "여러 챕터를 하나의 문서로 내보낼 수 있나요?"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlr에서는 챕터와 순서를 선택할 수 있습니다.** 노트는 같은 폴더에 두면서 내보내기에는 포함하지 않을 수 있습니다. 챕터를 추가하거나 이름을 바꾸면 목록을 직접 업데이트해야 합니다. Typora에는 이 기능을 추가해 달라는 요청이 아직 해결되지 않았습니다."
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "왼쪽에 챕터 네 개, 오른쪽에 열린 챕터의 목차가 표시된 미리보기의 Zettlr"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "Zettlr에서 프로젝트 설정하는 방법"
+    },
+    "gr:reviews/zettlr:Typora:Performance.s": {
+      "h": "2ee38b374d64",
+      "t": "등급을 매기기 위해 Typora와 Zettlr의 속도를 측정하지는 않았습니다. 1.8 MB 책으로 한 번 확인했을 때 각 명령을 실행하고 약 1.25초 뒤에 살펴봤습니다. 그때 두 편집기 모두 텍스트를 삽입하고 책 전체에서 단어를 바꾼 상태였습니다. Zettlr는 전체 텍스트 잘라내기도 완료했습니다. Typora는 그 작업을 계속 처리 중이었습니다. Typora에서는 3.7 MB 파일이 열리지 않았습니다."
+    },
+    "gr:reviews/zettlr:Typora:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/zettlr:Typora:Development.s": {
+      "h": "e6d09f6b428f",
+      "t": "Typora는 2026년 4월에 버전 1.13, 7월에 1.14를 출시했지만 업데이트 목록의 일부에는 날짜가 표시되어 있지 않습니다."
+    },
+    "gr:reviews/zettlr:Typora:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개된 기록 없음"
+    },
+    "gr:reviews/zettlr:Zettlr:Performance.s": {
+      "h": "2ee38b374d64",
+      "t": "등급을 매기기 위해 Typora와 Zettlr의 속도를 측정하지는 않았습니다. 1.8 MB 책으로 한 번 확인했을 때 각 명령을 실행하고 약 1.25초 뒤에 살펴봤습니다. 그때 두 편집기 모두 텍스트를 삽입하고 책 전체에서 단어를 바꾼 상태였습니다. Zettlr는 전체 텍스트 잘라내기도 완료했습니다. Typora는 그 작업을 계속 처리 중이었습니다. Typora에서는 3.7 MB 파일이 열리지 않았습니다."
+    },
+    "gr:reviews/zettlr:Zettlr:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    }
+  }
+}

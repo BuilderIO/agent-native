@@ -1,0 +1,572 @@
+{
+  "units": {
+    "rev:ghostty:title": {
+      "h": "d65bd0e484c1",
+      "t": "Ghostty 評測 2027：能取代 Warp 嗎？"
+    },
+    "rev:ghostty:desc": {
+      "h": "a2e275ed7d2d",
+      "t": "Ghostty 是一款適用於 Mac 和 Linux 的免費開源終端機，支援分頁、窗格和搜尋。不需要帳戶。\n\nWarp 則多了指令撰寫輔助、區塊分享功能，並提供 Windows 版本。"
+    },
+    "rev:ghostty:edition": {
+      "h": "a1a7551e99e2",
+      "t": "檢查日期：2026 年 12 月 · Ghostty 1.4.0 · Mac 和 Linux"
+    },
+    "rev:ghostty:intro": {
+      "h": "33a6c7b732d1",
+      "t": "Warp 會將每個指令和輸出各自放在一個方框中，並提供選單讓您搜尋或分享結果。如果錯誤埋在一大段記錄裡，在 Ghostty 要怎麼找到同一個錯誤？"
+    },
+    "rev:ghostty:v.intro": {
+      "h": "2004fa73b0f9",
+      "t": "Ghostty 是適用於 Mac 和 Linux 的免費終端機。和 Warp 不同，指令要由您自己和 shell 來撰寫。\n\n兩者都不需要帳戶。"
+    },
+    "rev:ghostty:v.good[0]": {
+      "h": "83a7d15fd1de",
+      "t": "**幾乎不需要設定。** 您不必建立帳戶或付費，也能在更改任何設定前就開始使用。分頁、窗格和快捷鍵都符合您系統上的使用習慣，因此不太需要花時間熟悉。"
+    },
+    "rev:ghostty:v.good[1]": {
+      "h": "7cd924ca10fd",
+      "t": "**您可以在一大段記錄中找到錯誤。** 在 Mac 上，搜尋會標出所有可見的符合項目，並用不同顏色標示目前選取的項目。Ghostty 的版本說明指出，1.4 版將每個終端機的預設歷史記錄上限從 10 MB 提高到 50 MB。"
+    },
+    "rev:ghostty:v.good[2]": {
+      "h": "07534d3b0d99",
+      "t": "**您可以讓它從其他應用程式上方滑出。** 設定快捷鍵後，Ghostty 就會出現，讓您快速輸入指令，接著再隱藏起來。Mac 和部分 Linux 桌面環境支援這項功能，但 GNOME 或 X11 不支援。\n\nWarp 也有這項功能。"
+    },
+    "rev:ghostty:v.bad[0]": {
+      "h": "58198fba3ba7",
+      "t": "**指令得靠您自己處理。** 有些 shell（例如 fish）會在您輸入時建議接下來的內容，但我們尚未確認 Ghostty 是否會自行提供這項功能。若沒有費工安裝的 Mac 模組，它無法根據描述幫您撰寫指令。\n\nWarp 兩項功能都有，也能讓您像編輯段落一樣編輯長指令。"
+    },
+    "rev:ghostty:v.bad[1]": {
+      "h": "0288e9431fd2",
+      "t": "**您得編輯文字來更改設定。** 每個選項都有名稱，得先查出名稱才能使用。設定視窗已列入計畫，但目前還沒有。"
+    },
+    "rev:ghostty:v.bad[2]": {
+      "h": "e9cac69f7734",
+      "t": "**您無法在 Linux 上還原視窗配置。** 在 Mac 上，Ghostty 的設定可讓您重新開啟分頁和窗格。在 Linux 上則得重新排列，而且沒有 Windows 版本。"
+    },
+    "rev:ghostty:choice": {
+      "h": "5f459ed62f60",
+      "t": "適用於 Mac 和 Linux 的免費開源 Warp 替代品"
+    },
+    "rev:ghostty:reason": {
+      "h": "60f31acc5b80",
+      "t": "打開後就會看到提示字元：不必帳戶、不必付費，需要時還能使用分頁和窗格。"
+    },
+    "rev:ghostty:win.alt": {
+      "h": "55c06dc392eb",
+      "t": "Ghostty 中的 Git 記錄輸出，每個變更檔案旁以綠色和紅色標記，提示字元位於底部"
+    },
+    "rev:ghostty:slides[0].alt": {
+      "h": "813dfe30f57d",
+      "t": "Ghostty 終端機正在搜尋虛構的渡輪記錄。"
+    },
+    "rev:ghostty:slides[0].clip.alt": {
+      "h": "813dfe30f57d",
+      "t": "Ghostty 終端機正在搜尋虛構的渡輪記錄。"
+    },
+    "rev:ghostty:slides[1].alt": {
+      "h": "b0efaa928374",
+      "t": "Ghostty 的指令面板開在 Git 記錄上方，列出輸入的文字和符合的動作"
+    },
+    "rev:ghostty:headline": {
+      "h": "e99fdad5d410",
+      "t": "Ghostty 用起來和 Warp 有什麼不同？"
+    },
+    "rev:ghostty:body": {
+      "h": "1b813ad0fe2e",
+      "t": "如果您在 Mac 上用過 Terminal，Ghostty 用起來會很熟悉。**Warp 會將每個指令和它的輸出放在一起**，並在您輸入指令的方框旁提供 AI 代理。"
+    },
+    "rev:ghostty:result": {
+      "h": "a28c2f763c1a",
+      "t": "用起來很清爽：打開 Ghostty 就會看到等待輸入的提示字元，除非您自行啟動代理，否則旁邊不會有代理。"
+    },
+    "rev:ghostty:snag": {
+      "h": "d326d0f5aed8",
+      "t": "想更改設定時，得做好查資料的準備。Ghostty 的設定是文字檔，因此就連更換字型，都得先查出選項名稱。"
+    },
+    "rev:ghostty:comparison": {
+      "h": "2c484e6e312b",
+      "t": "功能：Ghostty 能取代 Warp 嗎？"
+    },
+    "rev:ghostty:tradeoff": {
+      "h": "c5cd4165ae31",
+      "t": "Ghostty 涵蓋日常終端機工作所需的分頁、窗格、搜尋和佈景主題。**您少了指令撰寫輔助。** 在 Ghostty 中，如果您的 shell 支援，您可以點選指令中的位置來移動游標，其他功能則取決於 shell。\n\n在 Mac 上，您可以透過模組根據描述撰寫指令，但必須自行建置 Ghostty 才能使用。"
+    },
+    "rev:ghostty:takeaway": {
+      "h": "0786b5fa6e44",
+      "t": "**如果您總是關掉 Warp 的額外功能，可以改用 Ghostty。** 它適合熟悉 shell、主要使用 Mac，而且樂於在一般視窗中執行 Claude Code 等程式開發代理的人。如果您使用 Linux，請考慮自己重新開啟一整組窗格的頻率。\n\n**如果您仰賴 Warp 的文字方框**、會和團隊成員分享結果，或使用 Windows，就繼續使用 Warp。"
+    },
+    "rev:ghostty:activity": {
+      "h": "30df9c2c12f0",
+      "t": "**從 2026 年 6 月到 11 月，Ghostty 每個月都有程式碼變更。** 但截至 11 月，穩定版更新在這一年只有兩個月推出：3 月和 10 月。因此它的開發評分偏低。"
+    },
+    "rev:ghostty:perf": {
+      "h": "d49a2e431c64",
+      "t": "Ghostty 約花一分鐘就完成了大型伺服器記錄的處理。Warp 花了六分多鐘。Ghostty 也較快完成彩色輸出和日文文字的處理，測試時兩者都使用全螢幕模式，且未捲動記錄。"
+    },
+    "rev:ghostty:method[0][0]": {
+      "h": "4c30f8811c3d",
+      "t": "2026 年 12 月，我們在 M2 Pro Mac 上比較 Ghostty 1.4.0 和 Warp Stable。在 Ghostty 中，我們自行使用搜尋、分割窗格和指令面板。\n\nGhostty 的其他功能、所有 Linux 相關資訊，以及 Warp 除了速度以外的所有資訊，均來自各產品製作者的文件和使用者分享。我們在租用的 Mac 上測量了兩款終端機的速度。"
+    },
+    "rev:ghostty:method[1][0]": {
+      "h": "bdd03b63d9b5",
+      "t": "開發評分是根據 2025 年 12 月到 2026 年 11 月期間，具有日期的公開版本發布月份計算。Warp 十二個月都有發布。\n\nGhostty 的測試版不列入計算。"
+    },
+    "rev:ghostty:method[2][0]": {
+      "h": "e28cebe6a0ef",
+      "t": "發布這篇評測的 Agent-Native 也製作了 Suggest commands 模組。"
+    },
+    "rev:ghostty:method[3][0]": {
+      "h": "1ae75edbcf4d",
+      "t": "這篇評測由 Claude 模型撰寫、GPT 模型編輯，並由 Gemini 和 Muse 模型協助整理使用者評論。它們的製作者 Anthropic、OpenAI、Google 和 Meta 都有推出與 Warp 內建代理競爭的程式開發代理。"
+    },
+    "rev:ghostty:compat.heading": {
+      "h": "815b325d9d8c",
+      "t": "您的 shell 和伺服器能在 Ghostty 上正常運作嗎？"
+    },
+    "rev:ghostty:compat.body": {
+      "h": "60c3204cfda9",
+      "t": "**有些伺服器無法辨識 Ghostty。** Ghostty 的 SSH 指南建議輸入 ghostty +ssh --，後面接上伺服器位址。"
+    },
+    "rev:ghostty:compat.evidence": {
+      "h": "22ef6e295342",
+      "t": "Ghostty 與 SSH 的搭配方式"
+    },
+    "rev:ghostty:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您要準備的項目"
+    },
+    "rev:ghostty:compat.table.takeaway": {
+      "h": "66b7d090f0b4",
+      "t": "切換前先匯出 Warp Drive 指令，接著測試一次 SSH。"
+    },
+    "rev:ghostty:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:ghostty:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用時的預期狀況"
+    },
+    "rev:ghostty:compat.table.row[0].c[0]": {
+      "h": "71992f5dca5d",
+      "t": "未個別測試"
+    },
+    "rev:ghostty:compat.table.row[0].c[1]": {
+      "h": "67643b4d08f4",
+      "t": "繼續使用相同的 shell，您平常用的別名、指令碼和提示字元應該都會很熟悉。"
+    },
+    "rev:ghostty:compat.table.row[1].c[0]": {
+      "h": "277263803927",
+      "t": "未測試轉移方式"
+    },
+    "rev:ghostty:compat.table.row[1].c[1]": {
+      "h": "05df82f7d09d",
+      "t": "趁還能使用 Warp 時，先將它們儲存到自己的檔案中。"
+    },
+    "rev:ghostty:compat.table.row[2].c[0]": {
+      "h": "d8359edc0288",
+      "t": "部分伺服器需要替代作法"
+    },
+    "rev:ghostty:compat.table.row[2].c[1]": {
+      "h": "310a4dc677c7",
+      "t": "使用 +ssh 指令時，Ghostty 會嘗試將終端機描述安裝到伺服器上。如果安裝失敗，就會改用支援度較廣的終端機類型。"
+    },
+    "rev:ghostty:story:panes.heading": {
+      "h": "d4ad60e9a683",
+      "t": "Ghostty 能同時顯示多個工作嗎？"
+    },
+    "rev:ghostty:story:panes.b[0].t[0]": {
+      "h": "3d222e0043eb",
+      "t": "可以。您可以並排查看伺服器、記錄和程式開發代理，而 Ghostty 會將您沒有輸入內容的窗格調暗。 \n\n您可以朝任意方向分割視窗、將窗格拖到更合適的位置，並讓每個專案各自使用一個分頁。一位會同時開啟多達 100 個窗格的使用者表示，離開 iTerm2「比我預期容易得多」。"
+    },
+    "rev:ghostty:story:panes.b[1].img[0].alt": {
+      "h": "eda3fc157508",
+      "t": "一個 Ghostty 視窗，左側顯示 Git 記錄，右上方列出變更的檔案，下方顯示 git status"
+    },
+    "rev:ghostty:story:panes.b[2].t[0]": {
+      "h": "79fae0ea32b0",
+      "t": "**結束程式後，要還原這些配置，在 Mac 上需要更改設定，Linux 則無法還原。** 在 Mac 上，將 window-save-state 設為 always，Ghostty 就會還原您的分頁和窗格。Warp 的指南指出，它預設會重新開啟分頁、窗格和最近的輸出。"
+    },
+    "rev:ghostty:story:panes.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:ghostty:story:panes.credit[1]": {
+      "h": "258c4900d1c2",
+      "t": "同時開啟多達 100 個窗格的使用者"
+    },
+    "rev:ghostty:story:panes.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:ghostty:story:panes.credit[3]": {
+      "h": "268011c1afa7",
+      "t": "Ghostty 的視窗設定"
+    },
+    "rev:ghostty:story:panes.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:ghostty:story:panes.credit[5]": {
+      "h": "491a12cea93b",
+      "t": "Warp 如何還原工作階段"
+    },
+    "rev:ghostty:story:panes.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:ghostty:story:search.heading": {
+      "h": "08c0b9abf40c",
+      "t": "可以在舊的輸出內容中找到資訊嗎？"
+    },
+    "rev:ghostty:story:search.b[0].t[0]": {
+      "h": "0465be04d422",
+      "t": "**可以，足以找到您先前捲過的錯誤。** 在 Mac 上按 Command-F，或在 Linux 上按 Ctrl-Shift-F，即可搜尋窗格中的所有內容。搜尋功能於 2026 年 3 月推出，因此較早指出沒有搜尋功能的評測已經過時。"
+    },
+    "rev:ghostty:story:search.b[1].img[0].alt": {
+      "h": "3bcf96409152",
+      "t": "Ghostty 的搜尋框正在搜尋 reftable，四個符合項目中的一個以橘色標出，其餘以黃色標示"
+    },
+    "rev:ghostty:story:search.b[2].t[0]": {
+      "h": "24d320a9690f",
+      "t": "在 Mac 上，您可以按 Command-G 跳到下一個符合項目。搜尋框會顯示目前所在的項目，以及符合項目的總數。"
+    },
+    "rev:ghostty:story:search.b[3].t[0]": {
+      "h": "31d1120d11d9",
+      "t": "**Warp 的搜尋範圍縮小功能更好用。** 它可以只搜尋單一指令的輸出，也能隱藏所有不符合的行，讓您更容易查看長篇記錄。"
+    },
+    "rev:ghostty:story:search.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:ghostty:story:search.credit[1]": {
+      "h": "eaeb4ebdf870",
+      "t": "在 Ghostty 1.3 中搜尋"
+    },
+    "rev:ghostty:story:search.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:ghostty:story:search.credit[3]": {
+      "h": "c599f6ea4562",
+      "t": "Ghostty 1.4 的歷史記錄更長"
+    },
+    "rev:ghostty:story:search.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:ghostty:story:search.credit[5]": {
+      "h": "781057b0b354",
+      "t": "在 Warp 中篩選輸出"
+    },
+    "rev:ghostty:story:search.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:ghostty:story:one-result.heading": {
+      "h": "bf23d95dc6ea",
+      "t": "可以複製或分享某個指令的結果嗎？"
+    },
+    "rev:ghostty:story:one-result.b[0].t[0]": {
+      "h": "741fa8f05030",
+      "t": "可以複製，但 **Ghostty 不會建立可分享的連結。** 啟用 shell integration 後，在 Mac 上按住 Command，或在 Linux 上按住 Ctrl，再連按三下即可選取輸出內容。macOS 隨附的 Bash 需要手動啟用整合功能，Ghostty 的指南有說明設定方式。"
+    },
+    "rev:ghostty:story:one-result.b[1].t[0]": {
+      "h": "8035686e898d",
+      "t": "要分享給同事，可以貼到電子郵件或文件中。Ghostty 的版本資訊表示，顏色也會一起複製。"
+    },
+    "rev:ghostty:story:one-result.b[2].t[0]": {
+      "h": "293a079f3f7b",
+      "t": "Warp 可以將單一指令及其結果放到網頁上。如果您經常分享輸出內容，這樣更快；但任何拿到連結的人都能閱讀，請先確認內容。"
+    },
+    "rev:ghostty:story:one-result.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:ghostty:story:one-result.credit[1]": {
+      "h": "243c86238fe1",
+      "t": "在 Ghostty 中選取輸出內容"
+    },
+    "rev:ghostty:story:one-result.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:ghostty:story:one-result.credit[3]": {
+      "h": "e97b7d3d6d64",
+      "t": "在 Ghostty 中複製含顏色的內容"
+    },
+    "rev:ghostty:story:one-result.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:ghostty:story:one-result.credit[5]": {
+      "h": "de18a6c007bd",
+      "t": "分享 Warp 中的一個區塊"
+    },
+    "rev:ghostty:story:one-result.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:ghostty:story:quick-terminal.heading": {
+      "h": "0d27292333db",
+      "t": "Ghostty 可以下拉顯示在其他應用程式上方嗎？"
+    },
+    "rev:ghostty:story:quick-terminal.b[0].t[0]": {
+      "h": "b0650b806a69",
+      "t": "**可以，臨時需要用一下終端機時很方便。** 按下快捷鍵，終端機就會從螢幕邊緣滑出來。執行指令後，再按一次快捷鍵就會收起來。\n\nGhostty 稱這項功能為 quick terminal，您可以在設定檔中自行選擇快捷鍵。"
+    },
+    "rev:ghostty:story:quick-terminal.b[1].img[0].alt": {
+      "h": "75a8264ba263",
+      "t": "Ghostty 的 quick terminal 顯示在 Mac 桌面頂端，通過三項檢查後的畫面"
+    },
+    "rev:ghostty:story:quick-terminal.b[1].img[0].detail": {
+      "h": "a08c3a8613d7",
+      "t": "適用於 Mac"
+    },
+    "rev:ghostty:story:quick-terminal.b[2].t[0]": {
+      "h": "7e5208be2e4e",
+      "t": "在 Linux 上則取決於您的桌面環境。Ghostty 的指南列出了一些 Wayland 桌面環境，包括 KDE，但不支援 GNOME 或 X11。\n\nWarp 也有這項功能，但在某些 Linux 桌面環境上也有使用限制。"
+    },
+    "rev:ghostty:story:quick-terminal.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "來源："
+    },
+    "rev:ghostty:story:quick-terminal.credit[1]": {
+      "h": "eb9c371a91e4",
+      "t": "Ghostty 的 quick terminal"
+    },
+    "rev:ghostty:story:quick-terminal.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:ghostty:story:settings.heading": {
+      "h": "fefe36712a3e",
+      "t": "要修改 Ghostty 的設定，必須編輯檔案嗎？"
+    },
+    "rev:ghostty:story:settings.b[0].t[0]": {
+      "h": "320b28297f4e",
+      "t": "目前是的。設定視窗已列入規劃，但目前還沒有。\n\n**通常只要改一行**，例如設定新的字型大小。第一次設定時，花時間的是找出選項名稱。\n\nGhostty 可以顯示每個選項的說明。"
+    },
+    "rev:ghostty:story:settings.b[1].img[0].alt": {
+      "h": "94ed09a4a371",
+      "t": "四行 Ghostty 設定檔，接著是 Ghostty 對 quick terminal 可顯示位置的說明"
+    },
+    "rev:ghostty:story:settings.b[1].img[0].detail": {
+      "h": "a08c3a8613d7",
+      "t": "適用於 Mac"
+    },
+    "rev:ghostty:story:settings.b[2].t[0]": {
+      "h": "bfbc19b6f6b0",
+      "t": "您可能不需要修改任何設定。Ghostty 的設計是不用設定也能運作，先用幾天再開始調整即可。"
+    },
+    "rev:ghostty:story:settings.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:ghostty:story:settings.credit[1]": {
+      "h": "12e0df283ec9",
+      "t": "Ghostty 的設定說明"
+    },
+    "rev:ghostty:story:settings.credit[2]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:ghostty:story:settings.credit[3]": {
+      "h": "ab07acf9b15c",
+      "t": "完整選項清單"
+    },
+    "rev:ghostty:story:settings.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:ghostty:qa[0][0]": {
+      "h": "78b7823c697d",
+      "t": "Ghostty 真的免費嗎？"
+    },
+    "rev:ghostty:qa[0][1]": {
+      "h": "2a2dfa42ce3d",
+      "t": "**是，沒有付費版本。** 它的程式碼採用 MIT 授權。Warp 的終端機也免費使用，而且可以略過帳號註冊。\n\nBuild 方案每月 $20，包含 AI 使用功能。"
+    },
+    "rev:ghostty:qa[0][2]": {
+      "h": "b8342c8e1cae",
+      "t": "Ghostty 的授權"
+    },
+    "rev:ghostty:qa[1][0]": {
+      "h": "cd3c4a8d0f8c",
+      "t": "Ghostty 有 AI 功能嗎？"
+    },
+    "rev:ghostty:qa[1][1]": {
+      "h": "c4353a3d6a5c",
+      "t": "**沒有內建。** 您可以在裡面執行任何程式設計代理，例如 Claude Code 或 Codex。在 Mac 上，Suggest commands 模組可以把文字描述轉成指令，讓您先檢查再執行。\n\n您需要登入 Codex 或 Claude Code，並且必須自行建置 Ghostty。"
+    },
+    "rev:ghostty:qa[1][2]": {
+      "h": "f36af7add717",
+      "t": "Suggest commands 模組"
+    },
+    "rev:ghostty:qa[2][0]": {
+      "h": "3fa9aafb33c4",
+      "t": "需要更新舊版 Ghostty 嗎？"
+    },
+    "rev:ghostty:qa[2][1]": {
+      "h": "17a5bf3b1098",
+      "t": "**需要，尤其是使用 1.3.0 或 1.3.1 的話。** Ghostty 的版本資訊指出，1.4 修正了一個錯誤：惡意的終端機輸出可能讓應用程式崩潰並關閉所有視窗。"
+    },
+    "rev:ghostty:qa[2][2]": {
+      "h": "f0c017bbe9f0",
+      "t": "Ghostty 1.4 新功能"
+    },
+    "orig:warp:plans": {
+      "h": "3780f1b84c94",
+      "t": "Warp 的終端機免費。Build 方案包含 AI 使用功能，每月 $20，按年付款則每月 $18。資料查詢日期：2026 年 12 月。"
+    },
+    "orig:warp:guideLink": {
+      "h": "6cf963135322",
+      "t": "查看 Warp 的替代選項"
+    },
+    "orig:warp:slides[0].alt": {
+      "h": "d71ec782ea31",
+      "t": "Warp 將指令 cat bakery-notes.txt 和輸出內容標示在開啟的區塊選單旁"
+    },
+    "orig:warp:slides[1].alt": {
+      "h": "b90a070ba56b",
+      "t": "find 指令在 Warp 的文字方塊中換到第二行，位於 bakery notes 下方"
+    },
+    "orig:warp:ch[0].fit": {
+      "h": "aedd196adac1",
+      "t": "適合長時間在 Mac 或 Linux 終端機工作的使用者"
+    },
+    "orig:warp:ch[1].fit": {
+      "h": "c4117b38f8ed",
+      "t": "適合想在 Mac、Linux 和 Windows 上使用同一款終端機的使用者"
+    },
+    "orig:warp:perf.summary": {
+      "h": "d49a2e431c64",
+      "t": "Ghostty 大約一分鐘就處理完龐大的伺服器記錄檔。Warp 花了六分多鐘。Ghostty 處理含顏色的輸出和日文文字也更快，全程都在全螢幕模式下，且未保留捲動記錄。"
+    },
+    "orig:warp:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "三項工作，每項在同一台租用的 Mac mini 上測試三輪。"
+    },
+    "orig:warp:perf.method": {
+      "h": "8b296f1c4bdd",
+      "t": "2026 年 12 月 23 日 · 我們計時比較兩款終端機處理三組龐大文字串流所需的時間：約 403 百萬行（31.8 GB）的伺服器記錄檔、含顏色的測試輸出（6.8 GB），以及日文產品清單（12.9 GB）。兩款都在全螢幕模式下執行，這種模式不會保留先前的內容供您回頭捲動。Warp 通常會以區塊顯示輸出，我們沒有替這種顯示方式計時。我們沒有測試短輸出、打字、捲動或啟動速度。測試使用租用的 Mac，而不是我們自己的電腦：配備 M4、16 GB 記憶體的 Mac mini，執行 macOS 26.6.2。Warp 0.2026.12.16.08.18.00 和 Ghostty 1.4.0，皆未登入。各測三輪，輪流先開始。每次測量從第一段文字送到終端機開始，到最後一行送出後收到終端機回應為止；這不代表畫面上的內容已完整呈現。兩款應用程式使用相同的文字區域，大小為 128 欄乘 47 列。為了達到這個尺寸，我們隱藏了 Warp 的分頁側邊欄並調整視窗大小；Warp 的視窗高出 63 像素。有一輪兩款應用程式的測試都作廢並重測，因為 macOS 在測試期間記錄了通知中的活動。方法出錯後，我們也重新進行了練習。"
+    },
+    "orig:warp:perf.limits": {
+      "h": "bb2f3b0a872b",
+      "t": "在計入的第三輪測試期間，macOS 記錄了更新活動。我們的紀錄無法顯示當時正在測試哪項工作。Warp 預設會開啟第二個閒置分頁。我們沒有另外測量該分頁的處理器使用量。更早的一組三輪測試在讀取計時結果前就作廢，因為兩則 macOS 通知遮住了 Warp 文字區域的一角。"
+    },
+    "orig:warp:perf.evidence": {
+      "h": "951bf020461f",
+      "t": "查看所有終端機測試時間"
+    },
+    "orig:warp:perf.short[d13fe89e6130]": {
+      "h": "5d6f6973ac58",
+      "t": "伺服器記錄檔"
+    },
+    "orig:warp:perf.short[5fa9be506336]": {
+      "h": "36554d621d22",
+      "t": "含顏色的測試輸出"
+    },
+    "orig:warp:perf.short[332169e4a632]": {
+      "h": "a11eea1593a6",
+      "t": "日文文字"
+    },
+    "orig:warp:st:ghostty-output.heading": {
+      "h": "d3a151668403",
+      "t": "隊友可以不執行指令，直接查看結果嗎？"
+    },
+    "orig:warp:st:ghostty-output.body": {
+      "h": "ab456702eb7a",
+      "t": "**Warp 可以將單一指令及其輸出放到網頁上，任何拿到連結的人都能閱讀。** 請先確認輸出內容沒有私人資訊。在 Ghostty 中，shell integration 可讓您選取並複製指令的輸出，再傳給自己。"
+    },
+    "orig:warp:st:ghostty-output.img[0].alt": {
+      "h": "55c06dc392eb",
+      "t": "Ghostty 中的 Git 紀錄輸出，每個變更檔案旁都有綠色和紅色標記，底部顯示提示字元"
+    },
+    "orig:warp:st:ghostty-output.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "orig:warp:st:ghostty-output.credit[1]": {
+      "h": "243c86238fe1",
+      "t": "在 Ghostty 中選取輸出內容"
+    },
+    "orig:warp:st:ghostty-output.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:warp:st:ghostty-output.credit[3]": {
+      "h": "e97b7d3d6d64",
+      "t": "在 Ghostty 中複製並保留顏色"
+    },
+    "orig:warp:st:ghostty-output.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:warp:st:ghostty-output.credit[5]": {
+      "h": "de18a6c007bd",
+      "t": "從 Warp 分享一個區塊"
+    },
+    "orig:warp:st:ghostty-output.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "hl:ghostty[0].text": {
+      "h": "03ae59fca62f",
+      "t": "我一天大多時間都在終端機裡，而 Ghostty 給人的感覺就是快速、簡潔又不礙事，這點真的很棒。"
+    },
+    "hl:ghostty[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:ghostty[1].text": {
+      "h": "e8c0856de87e",
+      "t": "剛檢查了一下，我日常使用的終端機設定檔只有 3 行。"
+    },
+    "hl:ghostty[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:ghostty[2].text": {
+      "h": "57d6ee6172fb",
+      "t": "我可能會改用別的，不再用 Ghostty，因為它在 Linux 上太常當掉了"
+    },
+    "hl:ghostty[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:ghostty[3].text": {
+      "h": "d0b4082617e1",
+      "t": "因為記憶體洩漏問題，我只好放棄使用 Ghostty。"
+    },
+    "hl:ghostty[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:ghostty[4].text": {
+      "h": "af608a4c0a1e",
+      "t": "快速開啟視窗的全域快捷鍵突然會失效，只有在我切換焦點到 ghostty 後才會恢復。（在 Mac 上）"
+    },
+    "hl:ghostty[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "gr:reviews/ghostty:Ghostty:Compatibility.s": {
+      "h": "841e5105af22",
+      "t": "兩者都能執行相同的 shell 指令。我們沒有評估佈景主題、快捷鍵和設定的移植效果。"
+    },
+    "gr:reviews/ghostty:Ghostty:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    },
+    "gr:reviews/ghostty:Warp:Compatibility.s": {
+      "h": "841e5105af22",
+      "t": "兩者都能執行相同的 shell 指令。我們沒有評估佈景主題、快捷鍵和設定的移植效果。"
+    },
+    "gr:reviews/ghostty:Warp:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    }
+  }
+}

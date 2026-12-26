@@ -1,0 +1,412 @@
+{
+  "units": {
+    "rev:stackedit:title": {
+      "h": "25fd8f39916d",
+      "t": "StackEdit 리뷰: 2027년에도 무료 Typora 대안으로 괜찮을까요?"
+    },
+    "rev:stackedit:desc": {
+      "h": "027ceffe2e52",
+      "t": "StackEdit은 브라우저에서 사용하는 무료 Markdown 편집기로, 작성한 내용과 완성된 페이지를 나란히 보여줍니다. 긴 문서와 글 옆에 저장된 이미지에서는 Typora와 차이가 납니다."
+    },
+    "rev:stackedit:edition": {
+      "h": "977c3789bc2a",
+      "t": "2026년 12월 22일과 23일 테스트 · Mac에서 로그아웃한 상태로 웹에서 StackEdit 사용"
+    },
+    "rev:stackedit:intro": {
+      "h": "d27f889d6778",
+      "t": "StackEdit은 브라우저에서 실행되는 무료 Markdown 편집기입니다. Typora와 달리 작성 창과 완성된 페이지를 나란히 보여줍니다."
+    },
+    "rev:stackedit:v.intro": {
+      "h": "b2c3f6e1caa8",
+      "t": "**브라우저 탭 하나에서 끝낼 수 있는 짧은 글이라면 StackEdit이 잘 맞습니다.** 더 긴 글은 원본을 따로 보관하세요.\n\n가져온 파일 두 개는 250,000자 뒤의 내용이 모두 사라졌고, 저장한 사본에서도 누락된 끝부분을 복구할 수 없습니다."
+    },
+    "rev:stackedit:v.good[0]": {
+      "h": "e3017edfc008",
+      "t": "**작성한 내용과 완성된 페이지를 나란히 볼 수 있습니다.** 입력하는 동안 미리보기가 갱신되고 양쪽이 함께 스크롤되어 오류를 쉽게 찾을 수 있습니다."
+    },
+    "rev:stackedit:v.good[1]": {
+      "h": "75db7dd2bf70",
+      "t": "**설치할 필요가 없고 계정 없이 바로 시작할 수 있습니다.** Markdown이나 웹 페이지로 작성하고 저장하는 것은 무료입니다. PDF나 Word 문서로 저장하려면 Google 로그인과 후원이 필요하며, 3개월에 $5부터입니다. Typora는 한 번만 $14.99를 결제하면 됩니다."
+    },
+    "rev:stackedit:v.good[2]": {
+      "h": "c3d856f87c30",
+      "t": "**글 옆에 수식을 작성할 수 있습니다.** StackEdit의 수학 확장 기능은 LaTeX 명령어를 미리보기에서 수식으로 바꿔 줍니다."
+    },
+    "rev:stackedit:v.bad[0]": {
+      "h": "6df04a5df360",
+      "t": "**긴 파일은 끝부분이 사라질 수 있습니다.** StackEdit 코드에서는 문서 길이를 250,000자로 제한하며, 테스트한 파일 두 개가 그 지점에서 잘렸습니다. 원본을 바꾸기 전에 마지막 문단을 확인하세요."
+    },
+    "rev:stackedit:v.bad[1]": {
+      "h": "9bb4c85a5a28",
+      "t": "**다이어그램, 수식, 일부 링크가 잘못 표시될 수 있습니다.** 사본을 믿고 사용하기 전에 각 파일을 원본과 비교하세요."
+    },
+    "rev:stackedit:v.bad[2]": {
+      "h": "b3a71d93719e",
+      "t": "**빠른 해결을 기대하지 마세요.** StackEdit은 2025년 12월부터 2026년 11월까지 릴리스를 공개하지 않았습니다. 한 사용자는 2025년에 메모가 사라졌다고 했고, 다른 사용자는 2026년에 글자가 두 번 입력되고 공백이 사라졌다고 했습니다."
+    },
+    "rev:stackedit:v.bad[3]": {
+      "h": "be2139443bd4",
+      "t": "**백업이 제대로 작동하는지 확인하세요.** Google이 Drive 접근을 차단했다는 사용자 보고가 있습니다. 잃어도 괜찮은 짧은 메모를 동기화한 뒤 사본을 열 수 있는지 확인하세요."
+    },
+    "rev:stackedit:choice": {
+      "h": "7568466eeccd",
+      "t": "브라우저에서 사용하는 무료 오픈 소스 Typora 대안"
+    },
+    "rev:stackedit:reason": {
+      "h": "954caae38173",
+      "t": "StackEdit은 설치할 것도 계정을 만들 것도 없이 브라우저에서 열립니다. 긴 원고와 글 옆에 이미지가 있는 파일은 보관하기가 더 어렵습니다."
+    },
+    "rev:stackedit:headline": {
+      "h": "2b6be2dbab7a",
+      "t": "Typora와 비교하면 StackEdit은 어떤가요?"
+    },
+    "rev:stackedit:body": {
+      "h": "fb1490384dac",
+      "t": "Typora 안내에서는 한 페이지에서 입력하는 동안 Markdown 기호가 서식으로 바뀌는 모습을 보여줍니다. StackEdit은 대신 두 개의 창을 제공합니다.\n\n**StackEdit에서는 입력한 내용이 완성된 페이지 옆에 그대로 보여 실수를 쉽게 찾을 수 있습니다.** 두 창은 함께 스크롤됩니다.\n\n기호가 눈에 거슬린다면 Typora가 더 깔끔합니다."
+    },
+    "rev:stackedit:result": {
+      "h": "7c8b963a05e9",
+      "t": "StackEdit은 바로 입력할 수 있는 상태로 브라우저 탭에서 열립니다."
+    },
+    "rev:stackedit:snag": {
+      "h": "b132bcf6a784",
+      "t": "Markdown 파일을 가져와도 파일 옆에 저장된 이미지는 함께 가져오지 않습니다."
+    },
+    "rev:stackedit:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:stackedit:tradeoff": {
+      "h": "bdb0a3d8c2cf",
+      "t": "**자주 편집할 표라면 Typora가 더 편합니다.** 안내에 따르면 셀을 직접 편집할 수 있습니다. StackEdit은 빈 표를 삽입할 수 있지만, 내용을 채우려면 세로 막대 사이에 직접 입력해야 합니다."
+    },
+    "rev:stackedit:takeaway": {
+      "h": "e3b920b06e9e",
+      "t": "**README, 블로그 게시물, 수학 페이지처럼 짧은 글을 다른 곳에 저장할 계획이라면 StackEdit을 선택하세요.** 파일 옆에 이미지를 보관하거나 긴 원고를 작업한다면 Typora를 계속 사용하세요."
+    },
+    "rev:stackedit:method[0][0]": {
+      "h": "d6a7c1732d9c",
+      "t": "2026년 12월, 스크립트를 사용해 Mac의 화면에 표시되지 않는 자동화 브라우저에서 stackedit.io에 호스팅된 버전으로 Markdown 파일을 처리했습니다. 사이트에서 실행 중이던 버전 번호는 알 수 없습니다. 스크립트는 각 파일을 조금 수정하고 Markdown으로 내보낸 다음 다시 가져왔습니다. Mac의 Chrome 창에서 로그아웃한 상태로 내보내기 세 번을 반복했습니다. 세 파일 모두 스크립트로 만든 사본과 바이트 단위까지 일치했습니다. StackEdit 등급은 오픈 소스 프로젝트의 공개 파일 20개를 기준으로 산정했습니다. MarkText, Zettlr, Typora에 사용한 파일과 같은 구성은 아닙니다. 해당 앱의 수치는 이 중 나중에 추가한 두 파일을 제외한 18개 파일에서 나온 것입니다. 추가한 파일 두 개는 다른 파일의 중국어와 아랍어 번역본을 대신했습니다. 다른 파일은 Vue 소개 자료였습니다. 결과를 알기 전에 파일을 선택했습니다. 20개 중 하나는 짧은 각주 예시일 뿐입니다. StackEdit 읽기 화면에 파일이 제대로 표시되고, 저장된 사본에 수정한 내용이 들어 있으며 페이지의 텍스트나 표시 내용이 다른 부분에서는 바뀌지 않고, Typora 1.14.18에서 사본이 원본만큼 잘 보여야 통과로 판정했습니다. StackEdit에서는 Typora에서도 똑같이 나타나는 경우를 포함해 텍스트, 표, 링크, 코드의 누락이나 오류처럼 화면에 보이는 문제를 셌습니다. 글꼴, 색상, 간격 차이, 파일에 포함되지 않았거나 온라인에서 불러올 수 없는 이미지, {width=200px} 같은 이미지 설정, GitHub에서도 일반 텍스트로 보이는 ::: 상자 같은 웹사이트 전용 표시는 세지 않았습니다. 서로 다른 AI 모델 두 개가 각 파일의 이미지를 모두 판정했습니다. 의견이 다르면 세 번째 모델이나 문서로 작성한 규칙으로 결정했습니다. 대부분의 파일에서는 모델들이 저장된 텍스트와 원본도 비교했습니다. 매우 긴 파일 두 개는 StackEdit 화면을 AI가 읽은 기록이나 전체 텍스트 검사가 남아 있지 않습니다. Typora에서 저장된 사본을 확인할 때는 모델 두 개가 다섯 군데의 이미지를 보았고 텍스트 파일은 보지 않았습니다. StackEdit이 파일을 250,000자 뒤에서 잘라 두 파일 모두 실패했습니다. 추가된 두 파일은 다르게 처리했습니다. 각 파일에서 단어 하나를 바꿨고, 나머지 18개는 제목에 단어를 추가했습니다. 이 두 파일에서는 StackEdit이 로드된 뒤 네트워크를 차단해 웹 이미지가 표시되지 않도록 했습니다. Typora에서는 네트워크를 차단하지 않았기 때문에 이미지 주소를 같은 방식으로 바꾼 원본과 저장 파일의 보기용 사본을 열었습니다. 이 두 파일의 Typora 저장 사본과 원본을 비교한 모델 두 개는 같은 회사에서 제공한 모델이었습니다. 두 모델 모두 두 버전의 이미지와 텍스트를 확인했습니다. 초기 결과를 확인한 뒤 등급 기준의 일부 세부 사항을 정했습니다. StackEdit을 처음 확인할 때는 Typora에도 있는 문제를 제외했기 때문에 파일을 다시 살펴봤습니다. Typora 수치에는 이전 파일 18개만 사용했습니다. Mac에서 Typora 1.14.18 무료 체험판으로 파일을 하나씩 열어 첫 번째 제목을 바꾸고 저장한 뒤 다시 열었습니다."
+    },
+    "rev:stackedit:method[1][0]": {
+      "h": "df7484b42ae0",
+      "t": "12월 23일, Mac의 Chrome 창에서 로그아웃한 상태로 이전 파일 18개 중 두 개를 StackEdit 읽기 화면에서 다시 확인했습니다. 기능 표는 StackEdit의 공개 코드, 웹사이트, 이슈 트래커를 참고했습니다. 사이트가 해당 코드를 그대로 실행하는지는 확인하지 않았습니다."
+    },
+    "rev:stackedit:compat.heading": {
+      "h": "0ced9c5dd9da",
+      "t": "StackEdit에서 Typora 파일을 열 수 있나요?"
+    },
+    "rev:stackedit:compat.evidence": {
+      "h": "7df42c3badc3",
+      "t": "StackEdit의 가져오기 및 내보내기 메뉴"
+    },
+    "rev:stackedit:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져올 항목"
+    },
+    "rev:stackedit:compat.table.takeaway": {
+      "h": "dfb3f699491d",
+      "t": "먼저 한 페이지의 사본으로 시험하고, 작업 중인 사본은 브라우저 밖에 보관하세요."
+    },
+    "rev:stackedit:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:stackedit:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상할 수 있는 점"
+    },
+    "rev:stackedit:compat.table.row[0].c[0]": {
+      "h": "ce9f1a9cf898",
+      "t": "20개 중 11개 통과"
+    },
+    "rev:stackedit:compat.table.row[0].c[1]": {
+      "h": "d13607a1dc03",
+      "t": "각 파일을 한 번 편집하고 Markdown으로 내보낸 뒤 다시 열었습니다. Typora에서 사본이 원본만큼 잘 보여야 통과로 판정했습니다. 이 검사는 파일 20개를 대상으로 했고, Typora, MarkText, Zettlr의 수치는 그중 18개를 기준으로 합니다."
+    },
+    "rev:stackedit:compat.table.row[1].c[0]": {
+      "h": "50848386a3ec",
+      "t": "250,000자에서 잘림"
+    },
+    "rev:stackedit:compat.table.row[1].c[1]": {
+      "h": "f32bd83e32d6",
+      "t": "로그아웃 상태에서는 긴 파일 두 개가 앞부분 250,000자만 남았습니다(2026년 12월 22일, 기본 설정). 원본을 바꾸기 전에 끝부분을 확인하세요."
+    },
+    "rev:stackedit:compat.table.row[2].c[0]": {
+      "h": "3a574e3ebd11",
+      "t": "이미지는 함께 가져오지 않음"
+    },
+    "rev:stackedit:compat.table.row[2].c[1]": {
+      "h": "01fa3a070def",
+      "t": "StackEdit은 Markdown 파일을 한 번에 하나씩 가져옵니다. 파일만 따로 제공한 경우 이미지가 표시되지 않았습니다."
+    },
+    "rev:stackedit:compat.table.row[3].c[0]": {
+      "h": "99b932b3068a",
+      "t": "테스트 파일에서 여러 문제 발생"
+    },
+    "rev:stackedit:compat.table.row[3].c[1]": {
+      "h": "39218e195288",
+      "t": "파일 하나에서는 Mermaid 다이어그램 네 개가 모두 코드로 표시됐습니다. 수식 하나는 오류 메시지로 바뀌었고, GitHub 안내 상자는 원래 표시 문자가 그대로 보였습니다. (c)는 ©로 바뀌었고 점 두 개는 세 개가 됐습니다. 일부 HTML 링크는 일반 텍스트처럼 보였고 버튼 예시 하나는 사라졌습니다."
+    },
+    "rev:stackedit:compat.table.row[4].c[0]": {
+      "h": "c72e877439d8",
+      "t": "Markdown이나 웹 페이지로 무료 저장"
+    },
+    "rev:stackedit:compat.table.row[4].c[1]": {
+      "h": "6c773219f27f",
+      "t": "PDF나 Word로 저장하려면 Google 로그인과 후원이 필요하며, 3개월에 $5부터입니다. Google이 Drive 접근을 차단했다는 사용자 보고가 있으니 백업 사본이 열리는지 확인하세요."
+    },
+    "rev:stackedit:story:preview-while-you-write.heading": {
+      "h": "622c5fae5fb7",
+      "t": "작성하면서 완성된 페이지를 볼 수 있나요?"
+    },
+    "rev:stackedit:story:preview-while-you-write.b[0].t[0]": {
+      "h": "41824043aa86",
+      "t": "**네, 양쪽이 함께 스크롤됩니다.** 왼쪽에서 Markdown을 입력하면 오른쪽의 완성된 페이지가 갱신됩니다. **Markdown 파일 옆에 저장된 이미지는 함께 가져오지 않으므로** 이미지를 포함한 페이지를 공유하기 전에 확인하세요."
+    },
+    "rev:stackedit:story:preview-while-you-write.clip.alt": {
+      "h": "5e4505cae4b4",
+      "t": "왼쪽에는 Markdown 메모, 오른쪽에는 서식이 적용된 페이지가 표시된 StackEdit 화면. 체크리스트까지 양쪽을 함께 스크롤하면 항목에 내용과 체크 표시가 추가됩니다. 그런 다음 편집 내용을 되돌리고 페이지를 맨 위로 스크롤합니다."
+    },
+    "rev:stackedit:story:preview-in-stackedit.heading": {
+      "h": "d9d47916fa32",
+      "t": "StackEdit은 이미지와 다이어그램이 있는 페이지에 적합한가요?"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
+      "h": "6bc0084dcb62",
+      "t": "**완성된 페이지에서 이미지와 다이어그램이 중요하다면 적합하지 않습니다.** StackEdit은 Markdown 파일을 한 번에 하나씩 가져오며, 파일 옆에 저장된 이미지는 가져오지 않습니다. Mermaid 다이어그램은 코드로 표시될 수 있으며, 테스트한 파일 하나에서는 네 개 모두 그렇게 표시됐습니다. 페이지를 공유하기 전에 읽기 화면을 확인하세요. 글 옆에 이미지를 보관한다면 Typora가 더 잘 맞습니다."
+    },
+    "rev:stackedit:story:math-in-stackedit.heading": {
+      "h": "0aad27820f4c",
+      "t": "StackEdit에서 수학 수식을 표시할 수 있나요?"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
+      "h": "35d215123c56",
+      "t": "**네. 하지만 수학 페이지를 공유하기 전에 결과를 확인하세요.** StackEdit의 수학 확장 기능은 LaTeX 명령어를 글 옆에 수식으로 표시합니다. 파일 하나에서는 수식이 있어야 할 자리에 오류 메시지가 나타났습니다. 한 사용자는 한 수식에서 지정한 단축키가 다음 수식에서는 작동하지 않았다고 했습니다."
+    },
+    "rev:stackedit:story:sync-in-stackedit.heading": {
+      "h": "8970c63d5362",
+      "t": "StackEdit은 Google Drive나 Dropbox와 동기화되나요?"
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
+      "h": "be66691e5193",
+      "t": "**StackEdit에는 두 서비스가 표시되지만, 동기화를 믿고 사용하기 전에 첫 사본을 확인하세요.** 시작 화면에서는 문서마다 “Save on”을 선택하라고 안내합니다. 메뉴에는 Google Drive, Dropbox, GitHub, GitLab이 표시됩니다. Google이 Drive 접근을 차단했다는 사용자 보고가 있습니다. 작업을 더 옮기기 전에 저장 위치에서 짧은 메모를 열어 보세요."
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
+      "h": "73d6ee88c451",
+      "t": "StackEdit에서 메모를 안전하게 보관할 수 있나요?"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
+      "h": "5ce32336cf15",
+      "t": "**백업에 문서 전체가 들어 있어야 도움이 됩니다.** StackEdit 공개 코드에는 250,000자 제한이 설정되어 있으며, 테스트한 파일 두 개는 내보낸 내용이 정확히 그 지점에서 끝났습니다. 원본을 바꾸기 전에 마지막 문단을 비교하세요.\n\nStackEdit은 작성한 브라우저에 메모를 보관합니다. 브라우저 데이터를 지우거나 컴퓨터를 바꾸기 전에 Markdown 사본을 다른 곳에 저장하세요."
+    },
+    "rev:stackedit:qa[0][0]": {
+      "h": "2fe508e79a04",
+      "t": "StackEdit은 무료인가요?"
+    },
+    "rev:stackedit:qa[0][1]": {
+      "h": "8a66c60458ba",
+      "t": "네. 오픈 소스이기도 합니다. StackEdit에서 바로 PDF나 Word 문서로 저장하려면 3개월에 $5 또는 1년에 $15의 후원과 Google 로그인이 필요합니다. Markdown이나 웹 페이지로 저장하는 것은 무료입니다."
+    },
+    "rev:stackedit:qa[0][2]": {
+      "h": "5f9f678b75b9",
+      "t": "GitHub의 StackEdit"
+    },
+    "rev:stackedit:qa[1][0]": {
+      "h": "42b4baa8f301",
+      "t": "StackEdit은 최근에 릴리스를 공개했나요?"
+    },
+    "rev:stackedit:qa[1][1]": {
+      "h": "88854d3cc132",
+      "t": "StackEdit의 공개 릴리스 기록을 보면 2025년 12월부터 2026년 11월까지 릴리스가 없습니다. 버그 때문에 작업이 어려워지면 메모를 옮기기 전에 우회 방법이 있는지 확인하세요."
+    },
+    "rev:stackedit:qa[1][2]": {
+      "h": "cb48ac38eb5f",
+      "t": "StackEdit 릴리스"
+    },
+    "rev:stackedit:qa[2][0]": {
+      "h": "f76238eb735c",
+      "t": "StackEdit은 문서를 어디에 보관하나요?"
+    },
+    "rev:stackedit:qa[2][1]": {
+      "h": "6ee928a47314",
+      "t": "StackEdit은 작성한 브라우저에 문서를 보관합니다. 해당 브라우저의 데이터를 지우기 전에 각 문서를 Markdown 파일로 저장하거나 다른 곳과 동기화하세요."
+    },
+    "rev:stackedit:qa[2][2]": {
+      "h": "7579ce99e61b",
+      "t": "StackEdit의 시작 화면"
+    },
+    "rev:stackedit:qa[3][0]": {
+      "h": "272f494ade03",
+      "t": "StackEdit은 오프라인에서도 작동하나요?"
+    },
+    "rev:stackedit:qa[3][1]": {
+      "h": "0f3bfeac0e56",
+      "t": "StackEdit 웹사이트에 따르면 오프라인에서도 글을 쓸 수 있습니다. 브라우저 데이터를 지우기 전에 Markdown 사본을 저장하세요."
+    },
+    "rev:stackedit:qa[3][2]": {
+      "h": "2259dd0cb22f",
+      "t": "StackEdit 웹사이트"
+    },
+    "rev:stackedit:qa[4][0]": {
+      "h": "20d4385b28c6",
+      "t": "Agent-Native 버전 StackEdit은 무엇이 다른가요?"
+    },
+    "rev:stackedit:qa[4][1]": {
+      "h": "3c80ccfa67cb",
+      "t": "모드라는 선택형 추가 기능 두 가지를 사용하면 스프레드시트 셀을 표로 붙여 넣고 제목으로 연결된 깨진 링크를 찾을 수 있습니다."
+    },
+    "rev:stackedit:qa[4][2]": {
+      "h": "8a2df1622564",
+      "t": "앱 및 모드에서 StackEdit 보기"
+    },
+    "rev:stackedit:rep:fb[0].love": {
+      "h": "1cbacec22f66",
+      "t": "**한 사용자는 StackEdit에서 작성한 글 옆에 완성된 페이지가 표시되는 점을 좋아합니다**. 다른 사용자들은 사용법이 간단한 점을 좋아합니다. 몇몇 사용자는 수학에 활용하거나 Google Drive 또는 GitHub와 메모를 동기화하는 데 사용합니다."
+    },
+    "rev:stackedit:rep:fb[0].miss": {
+      "h": "3e99bf824131",
+      "t": "**일부 사용자는 메모를 동기화하는 데 어려움을 겪었습니다.** Google Drive 접근이 차단되거나 텍스트가 엉뚱한 위치에 표시된다고 전했습니다."
+    },
+    "rev:stackedit:rep:fb[0].q[0].text": {
+      "h": "c9338d31988f",
+      "t": "Markdown 메모 작성은 전부 StackEdit으로 하고 있어요. 간편하게 필요한 일을 해내는 정말 훌륭한 무료 PWA입니다."
+    },
+    "rev:stackedit:rep:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:stackedit:rep:fb[0].q[1].text": {
+      "h": "5fefdfcb1791",
+      "t": "브라우저 기반이고 사용하기 쉬우며 git 저장소와 간편하게 동기화할 수 있어요."
+    },
+    "rev:stackedit:rep:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:stackedit:rep:fb[0].q[2].text": {
+      "h": "e7801b840331",
+      "t": "모바일에서 편집할 때 버그가 있어 사용을 중단했어요. 지난 2년 동안은 사실상 방치된 것 같아요"
+    },
+    "rev:stackedit:rep:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:stackedit:rep:fb[0].q[3].text": {
+      "h": "7c8bc8eb00d4",
+      "t": "새로 쓴 텍스트가 항상 앞뒤가 맞지 않는 곳에 끼어들어요."
+    },
+    "rev:stackedit:rep:fb[0].q[3].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora는 한 사람이 기기 세 대에서 사용할 수 있는 라이선스를 세금 별도로 $14.99에 한 번 구매하면 됩니다. 15일 동안 무료로 사용할 수 있습니다. 2026년 12월 확인."
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Typora 대안 보기"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "후지산 36경 전시 계획, 호쿠사이의 큰 파도, 체크리스트가 있는 Typora"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "호쿠사이 판화 8점의 크기, 전시실, 상태를 표로 정리한 Typora"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "벽면 설명문 위에 호쿠사이의 붉은 후지산이 있고 전시실 목록이 번호로 매겨진 Typora"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "사이드바에 서로 일치하는 파일이 표시되고 열린 문서에서 검색어가 강조 표시된 Typora"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "오픈 소스가 중요하지 않다면, 연결된 메모를 쓰기에 좋습니다"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "여러 장을 하나의 문서로 내보낼 수 있나요?"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlr에서는 내보낼 장과 순서를 선택할 수 있습니다.** 메모를 같은 폴더에 두면서 내보내기에는 포함하지 않을 수도 있습니다. 장을 추가하거나 이름을 바꾸면 목록을 직접 업데이트해야 합니다. Typora의 이 기능 요청은 아직 미해결 상태입니다."
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "왼쪽에 장 네 개, 오른쪽에 열린 장의 목차가 표시된 Zettlr 미리보기"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "Zettlr에서 프로젝트 설정하는 방법"
+    },
+    "hl:stackedit[0].text": {
+      "h": "c9338d31988f",
+      "t": "Markdown 메모 작성은 전부 StackEdit으로 하고 있어요. 간편하게 필요한 일을 해내는 정말 훌륭한 무료 PWA입니다."
+    },
+    "hl:stackedit[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "hl:stackedit[1].text": {
+      "h": "6275e1b5d7a0",
+      "t": "…브라우저 기반이고 사용하기 쉬우며 git 저장소와 간편하게 동기화할 수 있어요. D&D 모임의 세션 메모를 작성하는데 자동으로 GitHub Pages로 만들어집니다."
+    },
+    "hl:stackedit[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:stackedit[2].text": {
+      "h": "50d8bf44ac50",
+      "t": "StackEdit이 정말 좋아요. Google Drive와 동기화되고 Markdown, 여러 폴더, 폴더 안의 폴더를 지원해요."
+    },
+    "hl:stackedit[2].source": {
+      "h": "79d55aa63f58",
+      "t": "Hacker News, 2018"
+    },
+    "hl:stackedit[3].text": {
+      "h": "e074792642c6",
+      "t": "…모바일에서 편집할 때 버그가 있어 사용을 중단했어요. 지난 2년 동안은 사실상 방치된 것 같아요…"
+    },
+    "hl:stackedit[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:stackedit[4].text": {
+      "h": "80495703bae9",
+      "t": "더 이상 개발되지 않고, 버그도 많이 겪었어요."
+    },
+    "hl:stackedit[4].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News, 2017"
+    },
+    "gr:reviews/stackedit:StackEdit:Performance.s": {
+      "h": "851d61e668e5",
+      "t": "이 앱들의 속도는 등급을 매기지 않았습니다. StackEdit에서 허용하는 최대 길이에 가까운 글로 시험해 봤지만, 모든 작업 시간을 공정하게 측정할 수 없었습니다."
+    },
+    "gr:reviews/stackedit:StackEdit:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "등급 미산정"
+    },
+    "gr:reviews/stackedit:Typora:Development.s": {
+      "h": "e6d09f6b428f",
+      "t": "Typora는 2026년 4월에 버전 1.13을, 7월에 1.14를 공개했지만 업데이트 목록 중 일부에는 날짜가 없습니다."
+    },
+    "gr:reviews/stackedit:Typora:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개된 기록 없음"
+    },
+    "gr:reviews/stackedit:Typora:Performance.s": {
+      "h": "851d61e668e5",
+      "t": "이 앱들의 속도는 등급을 매기지 않았습니다. StackEdit에서 허용하는 최대 길이에 가까운 글로 시험해 봤지만, 모든 작업 시간을 공정하게 측정할 수 없었습니다."
+    },
+    "gr:reviews/stackedit:Typora:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "등급 미산정"
+    }
+  }
+}

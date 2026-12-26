@@ -1,0 +1,364 @@
+{
+  "units": {
+    "rev:memos:title": {
+      "h": "67b11302c2ba",
+      "t": "Memos 評測：私人動態消息能在 2027 年取代 Apple Notes 嗎？"
+    },
+    "rev:memos:desc": {
+      "h": "f6892e20d0ae",
+      "t": "Memos 是一個私人短筆記串流，支援檢查清單、表格和標籤，可在自己的電腦或伺服器上使用。看看從 Apple Notes 搬過來需要做些什麼。"
+    },
+    "rev:memos:edition": {
+      "h": "016b677d48d2",
+      "t": "2026 年 12 月 · Memos 26.11.3 · 任何瀏覽器，可在自己的電腦或伺服器上使用"
+    },
+    "rev:memos:v.intro": {
+      "h": "13b33996e665",
+      "t": "**Memos 最適合一個人當作隨手筆記本。**食譜、購物清單和照片可以放在同一則筆記裡。您可以決定筆記存放在哪裡，但伺服器由誰管理很重要。管理者仍能讀取您標記為私人的筆記。"
+    },
+    "rev:memos:v.good[0]": {
+      "h": "c133f401f7c1",
+      "t": "**把食譜和購物清單放在一起。**一則筆記可以包含檢查清單、表格和圖片。"
+    },
+    "rev:memos:v.good[1]": {
+      "h": "8978804ff17d",
+      "t": "**用標籤縮小搜尋範圍。**在食譜加上 #dinner，再到該標籤下搜尋食材。"
+    },
+    "rev:memos:v.good[2]": {
+      "h": "af6ecdf3ef33",
+      "t": "**您可以限時分享筆記。**建立一個一天、一週或一個月後失效的連結。這很適合讓別人查看筆記，但不適合一起編輯。"
+    },
+    "rev:memos:v.good[3]": {
+      "h": "1b8453933564",
+      "t": "**您可以在 Memos 之外讀取檔案。**匯出格式會將筆記存成 Markdown 檔案，並將附件分開儲存。"
+    },
+    "rev:memos:v.bad[0]": {
+      "h": "b0bc4fe76650",
+      "t": "**家庭清單繼續留在 Apple Notes。**有位 Memos 使用者表示，獲分享檢查清單的人無法勾選項目。"
+    },
+    "rev:memos:v.bad[1]": {
+      "h": "399ed7b15efd",
+      "t": "**維護工作由您負責。**每次更新前都要備份資料庫和附件，因為匯出內容不包含帳戶和設定。Agent-Native 版本不需要設定，但筆記只會保存在一台 Mac 上。"
+    },
+    "rev:memos:v.bad[2]": {
+      "h": "946deb57979b",
+      "t": "**目前先保留 Apple Notes。**我們在 Memos 的匯入頁面找不到匯入 Apple Notes 的方法。搬移整個筆記庫之前，先用新筆記試試看。"
+    },
+    "rev:memos:choice": {
+      "h": "5cba897d77a6",
+      "t": "免費開源的快速筆記串流"
+    },
+    "rev:memos:reason": {
+      "h": "37cb42b5b09f",
+      "t": "撰寫短筆記、加入檢查清單、圖片和多個標籤，並將內容保存在自己管理的裝置上。"
+    },
+    "rev:memos:headline": {
+      "h": "9000129383c1",
+      "t": "Memos 用起來和 Apple Notes 有什麼不同？"
+    },
+    "rev:memos:body": {
+      "h": "1da1953ac22c",
+      "t": "**一則筆記可以出現在多個地方，不必複製。**在食譜加上 #dinner 和 #vegetarian，就能在任一標籤下找到它。Apple Notes 也支援標籤，還能用資料夾收納想放在一起的食譜。"
+    },
+    "rev:memos:result": {
+      "h": "7167c002648e",
+      "t": "在 Memos 中，標籤會和單一筆記串流一起顯示在側邊欄。"
+    },
+    "rev:memos:snag": {
+      "h": "f3d8d8c5eba7",
+      "t": "如果您用資料夾區分工作和生活，想想看改用標籤後要怎麼找到這些筆記。"
+    },
+    "rev:memos:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:memos:tradeoff": {
+      "h": "349b6f00bfbd",
+      "t": "**在 Memos 裡保存頁面照片很方便。**我們在使用指南中找不到掃描功能。指南有介紹如何在獨立草圖或圖片上繪圖，但我們沒有試過。Apple Notes 可以掃描紙本，也能直接在筆記裡手寫。"
+    },
+    "rev:memos:takeaway": {
+      "h": "2df017cfd342",
+      "t": "**如果您常寫短筆記、希望筆記存放在自己的裝置上，也不介意自行維護，可以改用 Memos。**如果您會和家人共用清單、掃描紙本、手寫，或希望 iPhone 上的筆記不用設定就能使用，建議繼續用 Apple Notes。"
+    },
+    "rev:memos:feedback": {
+      "h": "d37e2b8fa890",
+      "t": "Memos 公開的錯誤回報清單不計分，因為使用者通常會在出問題時前往回報。"
+    },
+    "rev:memos:method[0][0]": {
+      "h": "735d8e034a69",
+      "t": "我們移除了 Apple Notes 的開發評分，因為 Apple 的安全性更新會標註 macOS 版本，卻沒有說明 Notes 何時變更。"
+    },
+    "rev:memos:method[1][0]": {
+      "h": "8e939fdd8600",
+      "t": "評估 Memos 時，我們參考了它的文件、公開程式碼和使用者回報。我們也試著將檔案匯入 Apple Notes，並在 Mac 上建立範例檢查清單。我們還參考了"
+    },
+    "rev:memos:method[1][1]": {
+      "h": "6446d3df08f0",
+      "t": "Apple App Store 上的 Notes 介紹"
+    },
+    "rev:memos:method[1][2]": {
+      "h": "52777ad6bb10",
+      "t": "以及 Apple 的 Mac 匯入與匯出指南。"
+    },
+    "rev:memos:compat.heading": {
+      "h": "e96916649370",
+      "t": "我可以把 Apple Notes 搬進 Memos 嗎？"
+    },
+    "rev:memos:compat.body": {
+      "h": "dc74f0c23a37",
+      "t": "**Agent-Native 版本不需要設定**，但筆記只會保存在一台 Mac 上。它的匯出按鈕可能無法使用。即使畫面顯示匯出已開始，也請先確認 ZIP 檔案已出現在下載項目中，再依賴它。您也可以用 Copy Content 複製單則筆記的文字，但照片和其他檔案需要另外儲存。"
+    },
+    "rev:memos:compat.evidence": {
+      "h": "c20261424398",
+      "t": "Memos 可匯入與匯出的內容"
+    },
+    "rev:memos:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "搬移內容"
+    },
+    "rev:memos:compat.table.takeaway": {
+      "h": "66a60ae4dc0a",
+      "t": "先從新寫的短筆記開始，Apple Notes 筆記庫則留在原處。"
+    },
+    "rev:memos:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:memos:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "注意事項"
+    },
+    "rev:memos:compat.table.row[0].c[0]": {
+      "h": "0bc1bb157c03",
+      "t": "無法開啟"
+    },
+    "rev:memos:compat.table.row[0].c[1]": {
+      "h": "63b5134f401b",
+      "t": "Memos 的匯入頁面只接受由 Memos 匯出的 ZIP 檔案。我們在 Linux 上試著匯入 10 則從 Apple Notes 公開的 Markdown 筆記，每一則都因為不是 ZIP 檔案而遭拒。您可以逐則貼到編輯器裡，文字就會儲存下來。"
+    },
+    "rev:memos:compat.table.row[1].c[0]": {
+      "h": "ead77453ad19",
+      "t": "Markdown 和附件"
+    },
+    "rev:memos:compat.table.row[1].c[1]": {
+      "h": "086f3379b824",
+      "t": "匯出格式會將筆記存成 Markdown 檔案，並將附件分開儲存。內容不包含帳戶和設定，因此每次更新前都要備份資料庫和附件。"
+    },
+    "rev:memos:story:find-a-note.heading": {
+      "h": "96d7f237f860",
+      "t": "Memos 適合用來找舊筆記嗎？"
+    },
+    "rev:memos:story:find-a-note.b[0].t[0]": {
+      "h": "16c9fcdae0d1",
+      "t": "**Memos 很適合透過您記得的字詞搜尋短筆記。**在 Agent-Native 中，搜尋結果會醒目標示符合的字詞，讓您一眼就能從相似筆記中縮小範圍。"
+    },
+    "rev:memos:story:find-a-note.b[1].img[0].alt": {
+      "h": "27c398a9584c",
+      "t": "Agent-Native 中的 Memos 以「notebook」篩選，顯示符合條件的文具店筆記，並醒目標示搜尋字詞，標籤則列在側邊欄"
+    },
+    "rev:memos:story:find-a-note.b[2].t[0]": {
+      "h": "84f0c973eb7e",
+      "t": "如果筆記不多，而且只是偶爾查閱，串流方式很好用。如果您常修改同一批長文件，Apple Notes 的資料夾會更方便回頭查看。"
+    },
+    "rev:memos:story:organize-by-tag.heading": {
+      "h": "b993a83a1341",
+      "t": "Memos 整理筆記的效果如何？"
+    },
+    "rev:memos:story:organize-by-tag.b[0].t[0]": {
+      "h": "a04a99e22370",
+      "t": "**筆記需要歸在多個地方時，Memos 很好用。**花園檢查清單可以同時歸在專案和季節之下，您只需維護一份清單。"
+    },
+    "rev:memos:story:organize-by-tag.b[1].img[0].alt": {
+      "h": "319c4f6d6fad",
+      "t": "Memos 顯示一則名為 Balcony garden, first jobs 的筆記，包含三項工作的檢查清單，側邊欄標籤為 garden 和 spring"
+    },
+    "rev:memos:story:organize-by-tag.b[1].img[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notes 選取了 #coast 和 #packing，並顯示兩則符合的筆記：Friday at the shore 和 Saturday picnic"
+    },
+    "rev:memos:story:organize-by-tag.b[2].t[0]": {
+      "h": "0a79c2587abf",
+      "t": "Apple Notes 也能用多個標籤縮小搜尋範圍。如果您還需要用不同資料夾區分工作和生活，Apple Notes 兩種功能都提供。"
+    },
+    "rev:memos:story:share-a-list.heading": {
+      "h": "894d1120b76a",
+      "t": "我可以用 Memos 建立家庭檢查清單嗎？"
+    },
+    "rev:memos:story:share-a-list.b[0].t[0]": {
+      "h": "f123df76aea9",
+      "t": "**共用的行李清單請留在 Apple Notes。**Memos 適合記自己的待辦事項，但家人需要知道其他人已經收拾了哪些東西。"
+    },
+    "rev:memos:story:share-a-list.b[1].img[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Mac 上的 Apple Notes 顯示一份檢查清單，其中兩個項目已勾選，清單上方有一張燈塔照片"
+    },
+    "rev:memos:story:share-a-list.b[2].t[0]": {
+      "h": "ca8922e6de56",
+      "t": "有位 Memos 使用者表示，獲分享檢查清單的人無法勾選項目。如果家人只需要查看清單，使用連結會更方便。您可以將連結設定成一天、一週或一個月後失效。"
+    },
+    "rev:memos:story:look-after-memos.heading": {
+      "h": "4760bfd1f298",
+      "t": "自行執行 Memos 需要花多少心力？"
+    },
+    "rev:memos:story:look-after-memos.b[0].t[0]": {
+      "h": "c59994ca9065",
+      "t": "**自行執行 Memos，代表您要管理伺服器並做好備份。**手機瀏覽器需要連上那台電腦才能使用。電腦關機時，瀏覽器就無法連到筆記。更新前請備份資料庫和附件。匯出內容不包含帳戶和設定，也請查看升級指南。有位使用者因為跳過必要版本，之後無法開啟 Memos。"
+    },
+    "rev:memos:story:look-after-memos.b[1].t[0]": {
+      "h": "cd45be2c59a9",
+      "t": "Agent-Native 版本省去設定步驟，但筆記只會保存在一台 Mac 上。若要匯出筆記，請確認檔案確實已下載。"
+    },
+    "rev:memos:qa[0][0]": {
+      "h": "e5003c81a339",
+      "t": "Memos 免費嗎？"
+    },
+    "rev:memos:qa[0][1]": {
+      "h": "05a44f218147",
+      "t": "是，所有功能都免費。只有在您決定租用伺服器時才需要付費。"
+    },
+    "rev:memos:qa[0][2]": {
+      "h": "7950fcf0a7d4",
+      "t": "Memos 價格"
+    },
+    "rev:memos:qa[1][0]": {
+      "h": "07a4d39e6364",
+      "t": "Memos 能在手機上使用嗎？"
+    },
+    "rev:memos:qa[1][1]": {
+      "h": "c052fdb93f94",
+      "t": "可以，在手機瀏覽器中使用即可，但手機必須能連上執行 Memos 的電腦。電腦關機時，瀏覽器就無法連到筆記。其他人也有開發手機應用程式，例如 Moe Memos，支援離線使用。"
+    },
+    "rev:memos:qa[1][2]": {
+      "h": "70b6e727aea9",
+      "t": "Moe Memos，由其他人開發的手機應用程式"
+    },
+    "rev:memos:qa[2][0]": {
+      "h": "57a49879a36d",
+      "t": "使用 Memos 需要伺服器嗎？"
+    },
+    "rev:memos:qa[2][1]": {
+      "h": "63ee02f145a6",
+      "t": "您需要一台能執行 Memos 的電腦，自己的電腦就可以。您可以用 Docker 安裝，或安裝成需要自行啟動的程式。Agent-Native 版本不需要設定，筆記會保存在一台 Mac 上。它的匯出按鈕可能無法使用，因此請確認檔案確實已下載。"
+    },
+    "rev:memos:qa[2][2]": {
+      "h": "4432453aa03f",
+      "t": "應用程式與模組中的備忘錄"
+    },
+    "rev:memos:qa[3][0]": {
+      "h": "ce262b37b0d7",
+      "t": "Memos 更新順利嗎？"
+    },
+    "rev:memos:qa[3][1]": {
+      "h": "5ab3a20aa8ea",
+      "t": "不一定。有位使用者略過了 Memos 要求安裝的版本後，就無法開啟 Memos。每次更新前，請先備份資料庫和附件，並閱讀升級指南。匯出按鈕無法完整備份，因為帳號和設定不會一併匯出。"
+    },
+    "rev:memos:qa[3][2]": {
+      "h": "e9f3f4d9597e",
+      "t": "Memos 升級指南"
+    },
+    "rev:memos:qa[4][0]": {
+      "h": "a60def7e302e",
+      "t": "Memos 可以掃描紙本或記錄手寫內容嗎？"
+    },
+    "rev:memos:qa[4][1]": {
+      "h": "9e2fc8e239f8",
+      "t": "您可以畫草圖、在圖片上標註，或附上頁面的照片。我們尚未試用繪圖工具，也沒在 Memos 的指南中找到掃描功能。Apple Notes 兩者都能做到。"
+    },
+    "rev:memos:qa[4][2]": {
+      "h": "cb356457f310",
+      "t": "Memos 中的繪圖和附件"
+    },
+    "rev:memos:note:shared-list": {
+      "h": "a8913a691665",
+      "t": "有位 Memos 使用者回報，與他分享檢查清單的人無法勾選項目。"
+    },
+    "rev:memos:note:scan": {
+      "h": "7c466d656472",
+      "t": "Apple Notes 可使用 iPhone 或 iPad 掃描。在 Memos 中，您可以新增照片。"
+    },
+    "rev:memos:note:lock-note": {
+      "h": "0befad650a96",
+      "t": "管理 Memos 伺服器的人可以讀取伺服器上的私人筆記。"
+    },
+    "rev:memos:note:handwriting": {
+      "h": "8fe8b41899ca",
+      "t": "在 Memos 中，您可以在獨立的草圖或圖片上繪圖，不能直接畫在筆記裡。我們尚未試用這項功能。"
+    },
+    "rev:memos:note:import-folder": {
+      "h": "c23212c94798",
+      "t": "Apple 的指南指出，Notes 可以匯入整個資料夾的 Markdown 檔案。Memos 則說明如何還原自己的備份。"
+    },
+    "rev:memos:note:save-all": {
+      "h": "18ca42448518",
+      "t": "Apple 的指南說明如何一次匯出一則筆記。Memos 的匯出格式會將筆記存成 Markdown 檔案，附件則另存為獨立檔案。"
+    },
+    "rev:memos:note:record-audio": {
+      "h": "c3970f9a0c51",
+      "t": "Apple Notes 也能轉錄語音內容。Memos 也可以，但管理員必須先連接 AI 服務。"
+    },
+    "orig:apple-notes:plans": {
+      "h": "525137320cbd",
+      "t": "每台 Mac、iPhone 和 iPad 都能免費使用 Apple Notes。額外的 iCloud 儲存空間需要付費。查閱日期：2026 年 12 月。"
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "查看 Apple Notes 替代品"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Mac 上的 Apple Notes，畫面顯示已勾選 2 個項目的檢查清單，以及燈塔照片"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notes 中選取了 #coast 和 #packing，並顯示 2 則相符筆記：「Friday at the shore」和「Saturday picnic」"
+    },
+    "gr:reviews/memos:Apple Notes:Compatibility.s": {
+      "h": "888cba28dacd",
+      "t": "我們沒有在此為 Apple Notes 評分，因為測試內容是檢查筆記經過 AFFiNE 再返回後的狀況。"
+    },
+    "gr:reviews/memos:Apple Notes:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    },
+    "gr:reviews/memos:Apple Notes:Development.s": {
+      "h": "fda59cbf897b",
+      "t": "Apple 的安全性更新會列出 macOS 的日期，但沒有說明 Apple Notes 何時變更。"
+    },
+    "gr:reviews/memos:Apple Notes:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:reviews/memos:Apple Notes:Features.s": {
+      "h": "d5db78109041",
+      "t": "我們無法確認足夠的功能，因此無法公平評分。"
+    },
+    "gr:reviews/memos:Apple Notes:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/memos:Apple Notes:Overall.s": {
+      "h": "2dc0263dfce2",
+      "t": "我們無法確認足夠的功能，也沒有測試足夠多的匯出筆記，因此無法為 Apple Notes 評定整體分數。"
+    },
+    "gr:reviews/memos:Apple Notes:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/memos:Apple Notes:Performance.s": {
+      "h": "b16bdb85c618",
+      "t": "我們沒有為 Apple Notes 和 Memos 的速度評分。在一次包含 10,000 則筆記的試跑中，找不到 3 項耗時足夠長、能公平計時的工作。"
+    },
+    "gr:reviews/memos:Apple Notes:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    },
+    "gr:reviews/memos:Memos:Performance.s": {
+      "h": "b16bdb85c618",
+      "t": "我們沒有為 Apple Notes 和 Memos 的速度評分。在一次包含 10,000 則筆記的試跑中，找不到 3 項耗時足夠長、能公平計時的工作。"
+    },
+    "gr:reviews/memos:Memos:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    }
+  }
+}

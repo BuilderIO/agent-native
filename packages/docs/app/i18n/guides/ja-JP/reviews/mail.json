@@ -1,0 +1,380 @@
+{
+  "units": {
+    "rev:mail:title": {
+      "h": "d0f478912613",
+      "t": "Agent-Native Mail レビュー 2027：Gmail の受信トレイの代わりになる？"
+    },
+    "rev:mail:desc": {
+      "h": "e387b69b7230",
+      "t": "Agent-Native Mail は、今お使いの Gmail アカウントで使える、すっきりした受信トレイです。キーボードで会話を移動できます。Gmail と比べて、できることとできないことを紹介します。"
+    },
+    "rev:mail:edition": {
+      "h": "e02841abb056",
+      "t": "レビュー日 2026年12月 · アルファ版 · Web 版"
+    },
+    "rev:mail:v.intro": {
+      "h": "29c3f906b3ba",
+      "t": "**Gmail アカウントを 1 つだけ使っていて、もっとシンプルな表示にしたいなら、Agent-Native Mail を試してみてください。** 今のメールアドレスをそのまま使えますが、別のアプリを接続すると、そのアプリにメールへのアクセスを許可することになります。\n\nAgent-Native Mail は Builder.io が提供しています。\n\nこのレビューでは、以前のオープンソース版とは別の新しい Web アプリを取り上げ、掲載情報と公開済みの使用例をもとに紹介します。"
+    },
+    "rev:mail:v.good[0]": {
+      "h": "b9e5fbe29f28",
+      "t": "**今のメールアドレスをそのまま使えます。** Mail ページによると、現在お使いの Gmail アカウントを利用できます。"
+    },
+    "rev:mail:v.good[1]": {
+      "h": "70738c709809",
+      "t": "**キーボードで操作できます。** 掲載情報によると、キーボードで会話を移動でき、返信しながらスレッドを確認できます。"
+    },
+    "rev:mail:v.bad[0]": {
+      "h": "9ef6f9cfcc00",
+      "t": "**スマートフォンの Gmail アプリの代わりにはならないかもしれません。** スマートフォン用アプリ、オフラインメール、複数アカウントを 1 つのリストで表示できるかは確認できていません。"
+    },
+    "rev:mail:v.bad[1]": {
+      "h": "3002039e8972",
+      "t": "**接続を解除しても、保存済みのデータは削除されません。** Google アカウントでアクセス権を削除すると、メールを読み取れなくなります。"
+    },
+    "rev:mail:v.bad[2]": {
+      "h": "a3daeebce549",
+      "t": "**保存されたメールは、削除を依頼するまで残ります。** プライバシーポリシーによると、すでに保存されたデータを削除するには、削除を依頼する必要があります。"
+    },
+    "rev:mail:choice": {
+      "h": "fca984d77133",
+      "t": "今お使いの Gmail アカウントで使える、無料の初期段階の受信トレイ"
+    },
+    "rev:mail:reason": {
+      "h": "db4436b41b34",
+      "t": "**今お使いの Gmail アカウントで使えるので、Gmail も併用できます。** 使えるアカウントは 1 つです。シンプルなリストで、キーボードから会話を移動できます。"
+    },
+    "rev:mail:win.alt": {
+      "h": "474389cc801d",
+      "t": "Priority Inbox mod を適用した Agent-Native Mail。All、Important、Other、Studio のタブの下に、架空のメッセージが High、Medium、Low の順に並んでいます"
+    },
+    "rev:mail:slides[0].alt": {
+      "h": "c81159ba8829",
+      "t": "Agent-Native Mail の返信画面。3 つの質問のうち 1 つに回答していないことを示すリストが表示されています"
+    },
+    "rev:mail:slides[0].caption": {
+      "h": "2c4be0a54110",
+      "t": "Unanswered questions mod を適用した画面です。"
+    },
+    "rev:mail:headline": {
+      "h": "aaec1702d1d7",
+      "t": "Agent-Native Mail の画面はどんな感じ？"
+    },
+    "rev:mail:body": {
+      "h": "a63ca0f726a8",
+      "t": "**今お使いのアカウントで、会話ごとに 1 行だけ表示される、すっきりした Gmail のような使い心地です。** オプションの Priority Inbox mod を使うと、重要度別にメッセージをまとめられます。\n\nリストの横でメッセージを読みたい場合は、Gmail にもその機能があります。"
+    },
+    "rev:mail:result": {
+      "h": "b5a77cc73b6b",
+      "t": "Google アカウントを接続すると、アプリがメールにアクセスできるようになります。勤務先や学校のアカウントの場合、外部アプリによるメールの読み取りが許可されているか確認してください。"
+    },
+    "rev:mail:snag": {
+      "h": "4b071382206b",
+      "t": "Agent-Native Mail はまだアルファ版です。スマートフォンでは Gmail を使い、メッセージが見つからないように見えるときは、まず Gmail を確認してください。"
+    },
+    "rev:mail:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:mail:tradeoff": {
+      "h": "b6b741fb02ad",
+      "t": "**Gmail には、フィルタ、閲覧ウィンドウ、専用のスマートフォンアプリ、Chrome で使えるオフラインメールがあります。** 一部の機能は有効にする必要があります。また、一部の言語では長い会話を無料で要約できます。\n\nAgent-Native Mail の機能に「?」が付いている場合、その機能を確認できていません。Gmail の情報は Google のヘルプページを参照しています。"
+    },
+    "rev:mail:takeaway": {
+      "h": "ce88737ee5b3",
+      "t": "**Gmail アカウントが 1 つで、Gmail の画面がごちゃごちゃしていると感じ、新しいツールを試すのが好きなら、Agent-Native Mail を試してみてください。** 予備の Gmail アカウントがあれば、まずはそちらで試し、使い続けるか決める間は Gmail も開いておきましょう。\n\n**スマートフォンで複数アカウントをまとめて使いたい場合、オフラインメールやスマートフォン用アプリが必要な場合は、Gmail を使い続けてください。** これらの機能は確認できていません。別の会社にアクセスされたくないメールがある場合も、Gmail を使い続けてください。\n\nGmail の AI 機能が気になる場合は、乗り換える前に Gmail の設定でオフにしてみてください。"
+    },
+    "rev:mail:feedback": {
+      "h": "e1094845505b",
+      "t": "Builder.io が Agent-Native Mail を提供し、このサイトを運営しています。表の機能で未確認のものが多いため、まだ機能の評価は行っていません。\n\n画像では、Split Reading Pane と Priority Inbox の各 mod で受信トレイがどう変わるかを紹介しています。これらの mod は試していません。自社アプリも、他のアプリと同じ基準で評価しています。Gmail の機能説明は Google のヘルプページを参照しています。Unanswered questions mod の拡大画像は自社画像から切り抜いたもので、架空のメールを表示しています。"
+    },
+    "rev:mail:method[0][0]": {
+      "h": "758d614867c4",
+      "t": "ブログ記事、モバイル版の更新、限定公開だけでは Web 版のリリース履歴を十分に確認できないため、Gmail の開発評価を削除しました。"
+    },
+    "rev:mail:method[1][0]": {
+      "h": "eb8d6e4784bf",
+      "t": "Apps & Mods の掲載情報と、mod の公開画像を参照しました。これらの mod は試していません。"
+    },
+    "rev:mail:method[2][0]": {
+      "h": "a24f4c84bbc4",
+      "t": "どちらのアプリでも同じメールボックスを開けます。ルール、署名、設定がどの程度引き継がれるかはテストしていないため、互換性の評価はありません。"
+    },
+    "rev:mail:method[3][0]": {
+      "h": "78960f8bb682",
+      "t": "このページのユーザーレビューの分類には Gemini モデルを使用しました。開発元の Google は Gmail も提供しています。"
+    },
+    "rev:mail:method[4][0]": {
+      "h": "fcf0be1bb081",
+      "t": "Gmail は Google LLC の商標です。このレビューは Google の承認を受けておらず、Google との提携もありません。"
+    },
+    "rev:mail:compat.heading": {
+      "h": "3f6d8008a5d6",
+      "t": "Agent-Native Mail は Outlook や複数のアカウントに対応していますか？"
+    },
+    "rev:mail:compat.body": {
+      "h": "b7cb0b96583a",
+      "t": "**勤務先や学校のアカウントの場合は、外部アプリによるメールの読み取りが許可されているか、先に確認してください。** Gmail のスマートフォンアプリでは複数のアカウントをまとめて表示できます。Thunderbird ならパソコンで、すべてのアカウントを 1 つの受信トレイにまとめられます。"
+    },
+    "rev:mail:compat.evidence": {
+      "h": "1390b993510e",
+      "t": "Gmail アプリに他のアカウントを追加する方法"
+    },
+    "rev:mail:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "使う前に準備すること"
+    },
+    "rev:mail:compat.table.takeaway": {
+      "h": "bf915d2384a4",
+      "t": "使い続けるか決める間は、特にスマートフォン、オフライン、複数アカウントでの利用のために、Gmail も併用してください。"
+    },
+    "rev:mail:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:mail:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "利用前に知っておきたいこと"
+    },
+    "rev:mail:compat.table.row[0].c[0]": {
+      "h": "4e6c104d9eb4",
+      "t": "掲載情報のみ、未検証"
+    },
+    "rev:mail:compat.table.row[0].c[1]": {
+      "h": "e24b46481189",
+      "t": "掲載情報によると、今お使いの Gmail アカウントを利用できます。Gmail も併用できます。"
+    },
+    "rev:mail:compat.table.row[1].c[0]": {
+      "h": "045a99a97d29",
+      "t": "Gmail のみ"
+    },
+    "rev:mail:compat.table.row[1].c[1]": {
+      "h": "2ac1200125bc",
+      "t": "2026年12月23日時点の公開版は Gmail のみに接続でき、Outlook、iCloud、Yahoo には接続できません。"
+    },
+    "rev:mail:compat.table.row[2].c[0]": {
+      "h": "bc1c29a467ae",
+      "t": "未確認"
+    },
+    "rev:mail:compat.table.row[2].c[1]": {
+      "h": "e7c56b317946",
+      "t": "複数のアカウントをまとめて表示できるかは確認できていません。"
+    },
+    "rev:mail:story:less-noise.heading": {
+      "h": "63aa672585a3",
+      "t": "受信トレイを手早くすっきりさせるには？"
+    },
+    "rev:mail:story:less-noise.body": {
+      "h": "a2ad77cb67de",
+      "t": "**まず、何がごちゃごちゃしているのか整理しましょう。** ニュースレターや SNS の通知が原因なら、Gmail の「プロモーション」や「ソーシャル」タブを使うか、特定の送信者をフィルタしてみてください。\n\n先に返信が必要なメールを見つけたい場合、Agent-Native Mail には Important や Other などのタブがあります。\n\nオプションの Priority Inbox mod を使うと、High、Medium、Low のグループが追加されます。実際のメールがどの程度うまく分類されるかはテストしていません。"
+    },
+    "rev:mail:story:less-noise.img[0].alt": {
+      "h": "da5e05e1bf92",
+      "t": "Agent-Native Mail の受信トレイ。架空の会話が High、Medium、Low の 3 つのグループに分かれています"
+    },
+    "rev:mail:story:missed-questions.heading": {
+      "h": "cb90bddd868c",
+      "t": "返信し忘れた質問を見つけられますか？"
+    },
+    "rev:mail:story:missed-questions.body": {
+      "h": "e8e74f89ad62",
+      "t": "**Unanswered questions mod は、下書きに回答漏れがないか確認するための機能です。** 仕事の料金、完成予定日、承認者について質問されたとします。\n\n料金と日付は返信しました。\n\n足りないのは承認者の名前です。\n\n公開済みの使用例では、この mod が未回答の質問を指摘しています。実際のメールではテストしていないため、重要な返信を送る前に元のメールと照らし合わせてください。"
+    },
+    "rev:mail:story:missed-questions.img[0].alt": {
+      "h": "c81159ba8829",
+      "t": "Agent-Native Mail の返信画面。3 つの質問のうち 1 つに回答していないことを示すリストが表示されています"
+    },
+    "rev:mail:story:reading-pane.heading": {
+      "h": "3b48eae8ac92",
+      "t": "リストの横でメールを読めますか？"
+    },
+    "rev:mail:story:reading-pane.body": {
+      "h": "99b3a3fbd9da",
+      "t": "**はい。Gmail にも同じ機能があります。** Gmail だけで十分なら、受信トレイの設定で閲覧ウィンドウをオンにしてください。\n\n公開済みの使用例では、オプションの Split Reading Pane mod を使うと、左側に Agent-Native Mail の受信トレイ、右側に会話が表示されます。リストでは送信者名と件名が 2 行で表示されます。\n\nこの mod は試していません。"
+    },
+    "rev:mail:story:reading-pane.img[0].alt": {
+      "h": "9d304311e419",
+      "t": "左側に送信者名と件名のリスト、右側に開いた会話を表示した Agent-Native Mail"
+    },
+    "rev:mail:qa[0][0]": {
+      "h": "242dec3ccd0c",
+      "t": "Gmail のフィルタは引き続き使えますか？"
+    },
+    "rev:mail:qa[0][1]": {
+      "h": "2c37316c1dfb",
+      "t": "**使えるはずです。** フィルタは Gmail で設定し、Google が新着メールの振り分けに使います。プライバシーポリシーによると、Mail アプリはフィルタを含む Gmail の設定を変更できます。\n\nフィルタを実際にテストしていないため、接続後に設定を確認してください。"
+    },
+    "rev:mail:qa[0][2]": {
+      "h": "8ef1387ccb17",
+      "t": "Gmail のフィルタの仕組み"
+    },
+    "rev:mail:qa[1][0]": {
+      "h": "bef6044ba634",
+      "t": "Agent-Native Mail は何を読み取り、保存できますか？"
+    },
+    "rev:mail:qa[1][1]": {
+      "h": "59fd95e2db03",
+      "t": "**プライバシーポリシーによると、Mail アプリはメッセージや添付ファイルを読み取り、作成したメールを送信し、ラベルやフィルタなどの Gmail 設定を変更できます。** どのバージョンを指すのかは明記されていません。また、情報を販売したり、広告に使用したり、汎用 AI モデルの学習に使ったりしないと記載されています。\n\nさらに、Mail は連絡先を参照し、Google のデータはサービス運営を支援する会社と共有される場合があり、削除した情報がしばらくバックアップに残る場合もあると記載されています。共有できないメールがあるアカウントは接続しないでください。"
+    },
+    "rev:mail:qa[1][2]": {
+      "h": "3b497187f026",
+      "t": "Agent-Native による Google データの取り扱い"
+    },
+    "rev:mail:qa[2][0]": {
+      "h": "73112ffb81b6",
+      "t": "Agent-Native Mail を削除するには？"
+    },
+    "rev:mail:qa[2][1]": {
+      "h": "b9bc6ea59651",
+      "t": "**Google アカウントのリンク済みアプリ一覧から、アクセス権を削除してください。** これでメールを読み取れなくなります。すでに保存されたデータは削除されないため、問い合わせページから連絡して、削除も依頼してください。"
+    },
+    "rev:mail:qa[2][2]": {
+      "h": "f4daea444c3d",
+      "t": "Agent-Native へのお問い合わせ"
+    },
+    "rev:mail:qa[3][0]": {
+      "h": "44afeeb0c3ff",
+      "t": "Gmail の保存容量を空けられますか？"
+    },
+    "rev:mail:qa[3][1]": {
+      "h": "09f8b5c853bb",
+      "t": "**いいえ。** メールは引き続き Google アカウントの保存容量に含まれます。無料アカウントの上限は最大 15 GB です。容量を空けるには、大きなメールや Google Drive、Google Photos のファイルを削除し、それぞれのゴミ箱も空にしてください。"
+    },
+    "rev:mail:qa[3][2]": {
+      "h": "6a0bad338dd6",
+      "t": "Google ストレージの使用量に含まれるもの"
+    },
+    "rev:mail:qa[4][0]": {
+      "h": "1f6b9f241505",
+      "t": "Gmail で AI をオフにする方法はありますか？"
+    },
+    "rev:mail:qa[4][1]": {
+      "h": "5ac5089a3163",
+      "t": "**ほとんどの機能はオフにできます。別のアプリも必要ありません。** Gmail の設定で「Google Workspace のスマート機能」をオフにすると、Gemini による要約や下書きが停止します。「Gmail、Chat、Meet のスマート機能」をオフにすると、文章の候補も表示されなくなりますが、「プロモーション」と「ソーシャル」タブも表示されなくなります。"
+    },
+    "rev:mail:qa[4][2]": {
+      "h": "4980f01326d9",
+      "t": "Gmail のスマート機能の設定"
+    },
+    "rev:mail:qa[5][0]": {
+      "h": "80ad34a3b3a2",
+      "t": "このレビューの対象バージョンは？"
+    },
+    "rev:mail:qa[5][1]": {
+      "h": "31d07cecf832",
+      "t": "**新しいバージョンです。ウェブまたは Agent-Native のデスクトップアプリで開けます。** オープンソース版とは別のものです。"
+    },
+    "rev:mail:qa[5][2]": {
+      "h": "31cdd64dcf8c",
+      "t": "Agent-Native Mail"
+    },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "Gmail は 15 GB のストレージ付きで無料です。ストレージは Google Drive と Google Photos と共有されます。100 GB は月額 $1.99 です。仕事向けの Google Workspace は、年払いで1人あたり月額 $7 から利用できます。米国価格、2026年12月確認。"
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "無料の Gmail 代替アプリを見る"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "メッセージを作成中の Gmail 作成ウィンドウを描いた Google のイラスト"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "新しいメールアドレスで新しいメールボックスを作る場合"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "今の Gmail アドレスを使い続けたい場合は、Thunderbird と Agent-Native Mail で既存の受信トレイを開けます。"
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "無料プランではメールアドレスを1つ利用でき、1日に150通まで送信できます。ストレージは500 MBから利用でき、Mail のセットアップ手順を完了すると1 GBまで増やせます。"
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "2026年12月"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "Proton のプラン詳細"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "広告なしの有料メールを使う場合"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Compatibility.s": {
+      "h": "f4ab154efe2a",
+      "t": "どちらも同じメールボックスを開きます。ルール、署名、設定がどの程度引き継がれるかはテストしていません。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "Agent-Native Desktop の Mail アプリについて、完全なリリース履歴を確認できませんでした。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Features.s": {
+      "h": "2029ab55ef0d",
+      "t": "Agent-Native Mail について、確認した15機能のうち11機能は検証できませんでした。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "Agent-Native Mail の機能と開発状況を評価できなかったため、総合評価はありません。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Performance.s": {
+      "h": "7994323d4ef4",
+      "t": "公平に比較できるだけのメールが入ったテスト用メールボックスがないため、この2つの所要時間は計測していません。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/mail:Agent-Native Mail:User feedback.s": {
+      "h": "66cf4d9d547e",
+      "t": "Agent-Native Mail のユーザー評価を判定するのに必要な、実際に使ったユーザー10人分の意見を確認できていません。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が不足"
+    },
+    "gr:reviews/mail:Gmail:Compatibility.s": {
+      "h": "f4ab154efe2a",
+      "t": "どちらも同じメールボックスを開きます。ルール、署名、設定がどの程度引き継がれるかはテストしていません。"
+    },
+    "gr:reviews/mail:Gmail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/mail:Gmail:Development.s": {
+      "h": "2cb908aa5fc8",
+      "t": "モバイル版の更新情報や段階的な提供の告知だけでは、ウェブ版 Gmail のリリース履歴を完全には確認できません。"
+    },
+    "gr:reviews/mail:Gmail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:reviews/mail:Gmail:Performance.s": {
+      "h": "7994323d4ef4",
+      "t": "公平に比較できるだけのメールが入ったテスト用メールボックスがないため、この2つの所要時間は計測していません。"
+    },
+    "gr:reviews/mail:Gmail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}
