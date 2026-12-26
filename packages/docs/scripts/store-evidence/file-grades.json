@@ -335,7 +335,7 @@
       "Excalidraw": 10,
       "Mermaid Live Editor": 10
     },
-    "note": "Opening only. 10 of 10 published Mermaid flowchart files (.mmd, the format Miro exports for Mermaid diagrams) opened with their boxes and arrows right. We didn’t export boards from Miro itself, because our test account could only join an existing Miro team, and we didn’t check the return trip."
+    "note": "Opening only. 10 of 10 published Mermaid flowchart files (.mmd, the format Miro exports for Mermaid diagrams) opened with their boxes and arrows right. We didn’t export boards from Miro itself, and we didn’t check the return trip."
   },
   "lucidchart": {
     "openingOnly": true,
