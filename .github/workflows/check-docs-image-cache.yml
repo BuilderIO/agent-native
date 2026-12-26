@@ -1,0 +1,35 @@
+name: Compare cold and warm docs images
+on:
+  push:
+    branches: [steve8708/docs-image-build-cache]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - name: Compare filenames and SHA-256 checksums
+        working-directory: packages/docs
+        run: |
+          set -euo pipefail
+          test ! -e .generated/image-cache
+          for pass in cold warm; do
+            start=$SECONDS
+            pnpm exec tsx scripts/build-social-cards.ts
+            pnpm exec tsx scripts/build-picture-copies.ts
+            echo "$pass elapsed $((SECONDS-start)) seconds"
+            find public/store-preview/{social,small} .generated/social-cards.json -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/$pass"
+            wc -l "$RUNNER_TEMP/$pass"
+            du -sh .generated/image-cache
+          done
+          diff -q "$RUNNER_TEMP/cold" "$RUNNER_TEMP/warm"

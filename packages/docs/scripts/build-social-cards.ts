@@ -10,9 +10,11 @@ import { fileURLToPath } from "node:url";
 
 import { makerWindows } from "../app/components/store-site/guides/maker-windows";
 import { buildAgentWebPages } from "../app/vite-sitemap-plugin";
+import { imageCache } from "./image-cache";
 import { cardVersion, renderCard } from "./render-social-card";
 import { socialCardPaths, socialCards } from "./social-cards";
 
+const cache = imageCache("cards", new URL(import.meta.url));
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicDir = join(root, "public");
 const folder = "/store-preview/social/";
@@ -37,12 +39,12 @@ for (const card of cards) {
     const pictures = sources.map(read);
     const icon = card.icon ? read(card.icon) : undefined;
     const hash = cardVersion(card, pictures, icon);
-    const jpg = await renderCard(card, pictures, icon);
+    const jpg = await cache.get(hash, () => renderCard(card, pictures, icon));
     const path = folder + card.key + ".jpg";
     const file = join(publicDir, path);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, jpg);
-    manifest[card.path] = path + "?v=" + hash;
+    manifest[card.path] = path + "?v=" + hash.slice(0, 16);
     bytes += jpg.length;
     count++;
   } catch (error) {
@@ -71,6 +73,7 @@ writeFileSync(
   join(root, ".generated/social-cards.json"),
   JSON.stringify(manifest),
 );
+cache.finish();
 console.log(
   `Built ${count} social cards, ${bytes} bytes in ${((performance.now() - start) / 1000).toFixed(1)}s`,
 );

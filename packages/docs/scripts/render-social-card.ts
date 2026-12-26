@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 
 import { Resvg } from "@resvg/resvg-js";
 import { createElement } from "react";
@@ -9,7 +11,6 @@ import { resolveOgFontFiles } from "../../core/src/server/og-fonts";
 import { Logo } from "../app/components/website-redesign/ds/logo";
 import type { SocialCard } from "./social-cards";
 
-const version = 4;
 const logo = renderToStaticMarkup(
   createElement(Logo, { width: 188, height: 22 }),
 ).replaceAll("currentColor", "#FAF9F5");
@@ -17,6 +18,13 @@ const fontFiles = resolveOgFontFiles()?.filter((file) =>
   file.includes("Geist-"),
 );
 if (fontFiles?.length !== 2) throw new Error("Missing Geist fonts");
+const renderer = createHash("sha256")
+  .update(readFileSync(new URL(import.meta.url)))
+  .update(
+    createRequire(import.meta.url)("@resvg/resvg-js/package.json").version,
+  );
+for (const file of fontFiles) renderer.update(readFileSync(file));
+const version = renderer.digest("hex");
 const font = { fontFiles, loadSystemFonts: false };
 const widths = new Map<string, number>();
 const escapeText = (s: string) =>
@@ -99,7 +107,7 @@ export function cardVersion(
   );
   for (const bytes of pictures) hash.update(bytes);
   if (icon) hash.update(icon);
-  return hash.digest("hex").slice(0, 16);
+  return hash.digest("hex");
 }
 
 // Color-based trim would remove solid window chrome. Only inspect alpha.
