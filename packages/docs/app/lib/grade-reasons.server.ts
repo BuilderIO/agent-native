@@ -45,11 +45,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/acrobat": {
     "Adobe Acrobat": {
-      Development: {
-        sentence:
-          "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
@@ -602,12 +597,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t verified the 10 firsthand opinions about GenOffice Sheets needed to grade user feedback.",
         status: "Too few reports",
-      },
-    },
-    "Microsoft Excel": {
-      Development: {
-        sentence: "We couldn't check a full year of dated releases for Excel.",
-        status: "No public record",
       },
     },
     "Univer Sheets": {
@@ -1470,21 +1459,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "We couldn't check a full year of dated releases for OneNote.",
-        status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t verify enough features or test an exported notebook to give OneNote an overall grade.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because we don’t have the same notebook set up in each app.",
@@ -1531,21 +1505,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
-        status: "Can't test yet",
-      },
-      Development: {
-        sentence:
-          "We couldn't check a full year of dated releases for Outlook.",
-        status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t verify enough features or test whether exported drafts stayed editable to give Outlook an overall grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -1674,12 +1633,14 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    "Microsoft PowerPoint": {
+    "Google Slides": {
       Development: {
         sentence:
-          "We couldn't check a full year of dated releases for PowerPoint.",
+          "Google’s announcements don’t show when Slides updates reached everyone in each of the 12 months.",
         status: "No public record",
       },
+    },
+    "Microsoft PowerPoint": {
       Performance: {
         sentence:
           "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
@@ -2192,12 +2153,6 @@ export const gradeReasons: Partial<
       },
     },
     "LibreOffice Writer": {},
-    "Microsoft Word": {
-      Development: {
-        sentence: "We couldn't check a full year of dated releases for Word.",
-        status: "No public record",
-      },
-    },
     "ONLYOFFICE Document Editor": {},
     WordCraft: {},
   },
@@ -2481,11 +2436,6 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
-      Development: {
-        sentence:
-          "We couldn't check a full year of dated releases for PowerPoint.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
@@ -2701,14 +2651,6 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "reviews/gridcraft": {
-    "Microsoft Excel": {
-      Development: {
-        sentence: "We couldn't check a full year of dated releases for Excel.",
-        status: "No public record",
-      },
-    },
-  },
   "reviews/helio": {
     "Ableton Live": {
       Performance: {
@@ -2917,21 +2859,6 @@ export const gradeReasons: Partial<
           "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "We couldn't check a full year of dated releases for Outlook.",
-        status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t verify enough features or test whether exported drafts stayed editable to give Outlook an overall grade.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test.",
@@ -3104,21 +3031,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "We couldn't check a full year of dated releases for OneNote.",
-        status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t verify enough features or test an exported notebook to give OneNote an overall grade.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because we don’t have the same notebook set up in each app.",
@@ -3144,12 +3056,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/onlyoffice": {
-    "Microsoft Word": {
-      Development: {
-        sentence: "We couldn't check a full year of dated releases for Word.",
-        status: "No public record",
-      },
-    },
     "ONLYOFFICE Document Editor": {},
   },
   "reviews/open-webui": {
@@ -3268,11 +3174,6 @@ export const gradeReasons: Partial<
   },
   "reviews/openslide": {
     "Microsoft PowerPoint": {
-      Development: {
-        sentence:
-          "We couldn't check a full year of dated releases for PowerPoint.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "In our PowerPoint trial, two of the three jobs were too quick to time reliably.",
@@ -3294,11 +3195,6 @@ export const gradeReasons: Partial<
   },
   "reviews/pdfcraft": {
     "Adobe Acrobat": {
-      Development: {
-        sentence:
-          "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
@@ -3610,12 +3506,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/univer": {
-    "Microsoft Excel": {
-      Development: {
-        sentence: "We couldn't check a full year of dated releases for Excel.",
-        status: "No public record",
-      },
-    },
     "Univer Sheets": {
       Performance: {
         sentence:
@@ -3657,12 +3547,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/wordcraft": {
-    "Microsoft Word": {
-      Development: {
-        sentence: "We couldn't check a full year of dated releases for Word.",
-        status: "No public record",
-      },
-    },
     WordCraft: {},
   },
   "reviews/zed": {

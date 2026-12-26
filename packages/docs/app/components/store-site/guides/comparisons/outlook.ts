@@ -52,10 +52,10 @@ export const outlook: GuideData = {
       {
         id: "snooze",
         name: "Snooze a message",
-        values: ["unknown", "missing", "missing"],
-        note: "MailCraft has no snooze button yet, though you can set a reminder on a message. We found no snooze for a message in Thunderbird. You can archive it or leave it unread.",
+        values: ["verified", "missing", "missing"],
+        note: "On a Mac, Outlook can bring a message back to the inbox at a time you choose. MailCraft has no snooze button yet, though you can set a reminder on a message. We found no snooze for a message in Thunderbird. You can archive it or leave it unread.",
         sources: [
-          "",
+          "#scoring",
           "https://github.com/UCSLabs/mailcraft/issues/949",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messenger.ftl",
         ],
@@ -63,10 +63,10 @@ export const outlook: GuideData = {
       {
         id: "send-later",
         name: "Send later",
-        values: ["unknown", "partial", "partial"],
-        note: "MailCraft keeps the message on your computer until it’s due. If the app is closed then, the message goes out late, the next time you open MailCraft. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
+        values: ["verified", "partial", "partial"],
+        note: "Outlook for Mac calls this Schedule Send. MailCraft keeps the message on your computer until it’s due. If the app is closed then, the message goes out late, the next time you open MailCraft. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
         sources: [
-          "",
+          "#scoring",
           "https://github.com/UCSLabs/mailcraft/releases/tag/v0.14.0",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messageSend.ftl",
         ],
@@ -74,10 +74,10 @@ export const outlook: GuideData = {
       {
         id: "other-mail",
         name: "Gmail and other mail",
-        values: ["unknown", "partial", "verified"],
+        values: ["verified", "partial", "verified"],
         note: "MailCraft works with Gmail, Yahoo and other mail that uses IMAP, a common standard for mail apps. Drafts you write there stay on that computer, so you won’t find them on your phone. Thunderbird works with Gmail and other mail that uses IMAP too.",
         sources: [
-          "",
+          "https://support.google.com/a/answer/1366863?hl=en",
           "https://github.com/UCSLabs/mailcraft/blob/main/docs/gaps.md",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messenger.ftl",
         ],
@@ -85,10 +85,10 @@ export const outlook: GuideData = {
       {
         id: "google-calendar",
         name: "Google Calendar",
-        values: ["unknown", "partial", "verified"],
-        note: "MailCraft can only show one from a web link, so you can’t change it there. Thunderbird can show and change your Google events, with no add-on. The events stay in Google Calendar.",
+        values: ["verified", "partial", "verified"],
+        note: "Outlook for Mac syncs Google calendars. On Windows, Google’s sync tool requires a Workspace account. MailCraft can only show one from a web link, so you can’t change it there. Thunderbird can show and change your Google events, with no add-on. The events stay in Google Calendar.",
         sources: [
-          "",
+          "https://support.google.com/a/answer/1366863?hl=en",
           "https://github.com/UCSLabs/mailcraft/blob/main/docs/gaps.md",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/providers/caldav/CalDavProvider.sys.mjs#L267-L300",
         ],
@@ -96,10 +96,10 @@ export const outlook: GuideData = {
       {
         id: "shared",
         name: "Shared mailboxes",
-        values: ["unknown", "partial", "partial"],
-        note: "In MailCraft you need a work or school account for this. It works with Microsoft 365, not with an Exchange server yet. Thunderbird can show shared folders that your mail server gives you access to. Whether that includes a shared mailbox depends on the server.",
+        values: ["verified", "partial", "partial"],
+        note: "Outlook for Mac lets you open a shared mailbox if you have permission. In MailCraft you need a work or school account for this. It works with Microsoft 365, not with an Exchange server yet. Thunderbird can show shared folders that your mail server gives you access to. Whether that includes a shared mailbox depends on the server.",
         sources: [
-          "",
+          "#scoring",
           "https://github.com/UCSLabs/mailcraft/blob/main/docs/gaps.md",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mailnews/imap/src/nsImapCore.h",
         ],
@@ -107,10 +107,10 @@ export const outlook: GuideData = {
       {
         id: "rooms",
         name: "Book a meeting room",
-        values: ["unknown", "missing", "partial"],
-        note: "MailCraft can show when people are free, but not rooms. In Thunderbird you can add a room as a guest, but there is no room list to browse and book from.",
+        values: ["verified", "missing", "partial"],
+        note: "Outlook’s Room Finder uses your organization’s room lists. MailCraft can show when people are free, but not rooms. In Thunderbird you can add a room as a guest, but there is no room list to browse and book from.",
         sources: [
-          "",
+          "#scoring",
           "https://github.com/UCSLabs/mailcraft/blob/main/docs/gaps.md",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/locales/en-US/calendar/calendar-event-dialog-attendees.ftl",
         ],
@@ -118,10 +118,10 @@ export const outlook: GuideData = {
       {
         id: "encrypted",
         name: "Signed and encrypted mail",
-        values: ["unknown", "partial", "verified"],
-        note: "MailCraft’s desktop app can sign and encrypt mail, but you can’t open or save the files attached to an encrypted message yet. Thunderbird can sign and encrypt mail. You set up your own key or certificate first.",
+        values: ["verified", "partial", "verified"],
+        note: "Outlook for Mac supports S/MIME with a certificate. MailCraft’s desktop app can sign and encrypt mail, but you can’t open or save the files attached to an encrypted message yet. Thunderbird can sign and encrypt mail. You set up your own key or certificate first.",
         sources: [
-          "",
+          "#scoring",
           "https://github.com/UCSLabs/mailcraft/blob/main/docs/gaps.md",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/openpgp/openpgp.ftl",
         ],
@@ -129,10 +129,10 @@ export const outlook: GuideData = {
       {
         id: "pst",
         name: "Open old Outlook data files (.pst)",
-        values: ["unknown", "partial", "partial"],
-        note: "MailCraft’s desktop app imports the file but can’t save one. The Agent-Native version can’t import it. Thunderbird imports through Outlook itself, on the same Windows computer. A .pst file on its own is not enough.",
+        values: ["verified", "partial", "partial"],
+        note: "Outlook for Mac offers an import command for Windows .pst archives. MailCraft’s desktop app imports the file but can’t save one. The Agent-Native version can’t import it. Thunderbird imports through Outlook itself, on the same Windows computer. A .pst file on its own is not enough.",
         sources: [
-          "",
+          "#scoring",
           "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/docs/file-format-parity.md?plain=1#L17",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mailnews/import/src/nsOutlookImport.cpp",
         ],
@@ -140,10 +140,10 @@ export const outlook: GuideData = {
       {
         id: "m365",
         name: "Microsoft 365 work mail",
-        values: ["unknown", "partial", "partial"],
+        values: ["verified", "partial", "partial"],
         note: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The Agent-Native version can’t. You can set up a Microsoft 365 account in Thunderbird. We haven’t confirmed that sending works, so check that before you rely on it for work.",
         sources: [
-          "",
+          "#scoring",
           "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L43-L98",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/accountcreation/accountHub.ftl",
         ],
@@ -151,10 +151,10 @@ export const outlook: GuideData = {
       {
         id: "outlook-com",
         name: "Outlook.com and Hotmail accounts",
-        values: ["unknown", "partial", "partial"],
+        values: ["verified", "partial", "partial"],
         note: "MailCraft can receive this mail. For many newer accounts Microsoft has switched off sending from other apps, so messages wait in the Outbox. Meeting invitations and replies you send may not arrive. Thunderbird can sign in to Outlook.com and Hotmail accounts with Microsoft sign-in. Check that sending works with your account before you rely on it.",
         sources: [
-          "",
+          "#scoring",
           "https://github.com/UCSLabs/mailcraft/blob/main/docs/gaps.md",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/components/accountcreation/modules/ExchangeAutoDiscover.sys.mjs",
         ],
@@ -162,10 +162,10 @@ export const outlook: GuideData = {
       {
         id: "phone",
         name: "Phone app",
-        values: ["unknown", "partial", "partial"],
+        values: ["verified", "partial", "partial"],
         note: "MailCraft has an Android app for Microsoft accounts only, and nothing for iPhone. Thunderbird has an Android app, but its iPhone app is still being built. Keep phone alerts set up in another app too.",
         sources: [
-          "",
+          "https://its.uiowa.edu/support/article/101199",
           "https://play.google.com/store/apps/details?id=work.mailcraft.android",
           "https://github.com/thunderbird/thunderbird-android/blob/fb74f0127de26d34b8ce0ea5897ed500ec32c389/README.md",
         ],
@@ -173,10 +173,10 @@ export const outlook: GuideData = {
       {
         id: "linux",
         name: "Linux",
-        values: ["unknown", "verified", "verified"],
-        note: "MailCraft has its own Linux app. Thunderbird does too, as it does for Windows and the Mac.",
+        values: ["missing", "verified", "verified"],
+        note: "On Linux, use Outlook in a browser. The unofficial Linux app wraps the web version. MailCraft has its own Linux app. Thunderbird does too, as it does for Windows and the Mac.",
         sources: [
-          "",
+          "https://github.com/mahmoudbahaa/outlook-for-linux/blob/910d1cd09786e5fd67582a2f107468db5ae48f6c/README.md",
           "https://github.com/UCSLabs/mailcraft",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/accountCentral.ftl",
         ],
@@ -265,5 +265,5 @@ export const outlook: GuideData = {
   takeaway:
     "**Try Thunderbird first if you want a free mail and calendar app for several accounts. Try MailCraft’s desktop app if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.** Stay with Outlook if your employer won’t approve another mail app.",
   method:
-    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. We removed Outlook’s Features grade because we couldn’t confirm enough of its features to give a fair grade. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. We relied on documentation and user reports for sign-in, sending mail and arranging meetings. Thunderbird’s answers come from its makers’ code in the current stable release. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. We left searching mail and attaching files out of the feature table, because we couldn’t check them in Outlook.",
+    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. We relied on documentation and user reports for sign-in, sending mail and arranging meetings. Thunderbird’s answers come from its makers’ code in the current stable release. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. The comparison doesn’t cover searching mail or attaching files.",
 };
