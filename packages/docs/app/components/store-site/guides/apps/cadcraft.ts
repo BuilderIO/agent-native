@@ -1,5 +1,5 @@
 import { autocadPerformance } from "../autocad-performance";
-import { cadcraftMenu, clipSlide } from "../clips";
+import { cadcraftMenu } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -35,15 +35,7 @@ export const cadcraft: AppGuide = {
     height: 900,
     alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
   },
-  slides: [
-    {
-      src: "/store-preview/guides/cadcraft/twin-vent.png",
-      width: 1440,
-      height: 900,
-      alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
-    },
-    clipSlide(cadcraftMenu),
-  ],
+  slides: [],
   headline: "Which DXF version should I ask for?",
   body: "**Agree on a DXF version with the shop before you draw.** CADCraft lists DXF 2000 through 2018 as save options. If the shop needs R12, you’ll need another way to supply it.",
   result:
@@ -107,6 +99,34 @@ export const cadcraft: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "check-a-hole",
+      heading: "How big is the hole in this drawing?",
+      blocks: [
+        {
+          text: [
+            "**Select the circle and read its radius in Properties.** In our two-vent plate, CADCraft 0.21.0 on the web shows 49 for the left circle. That makes the opening 98 drawing units across.",
+          ],
+        },
+        {
+          text: [
+            "If a shop asks for the diameter, sending 49 would halve the size of the hole. Check the drawing units before quoting a size in millimeters.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "CADCraft",
+              src: "/store-preview/guides/cadcraft/twin-vent.png",
+              width: 1440,
+              height: 900,
+              alt: "The left circle on a two-vent plate selected in CADCraft, with a radius of 49 in Properties",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "floor-plan",
       heading: "Is CADCraft a good fit for floor plans?",
       blocks: [
@@ -128,10 +148,28 @@ export const cadcraft: AppGuide = {
         },
         {
           text: [
-            "The web edition has no autosave. Save a DXF as you work so closing the tab won’t cost you the drawing.",
+            "If the architect sends a separate drawing to use as a linked background, the web edition can’t attach it. Ask for a single DXF with the background included.",
           ],
         },
       ],
+    },
+    {
+      kind: "story",
+      id: "save-a-drawing",
+      heading: "Will my drawing survive if I close the tab?",
+      blocks: [
+        {
+          text: [
+            "**Save a DXF before you close the tab.** CADCraft’s web edition has no autosave. Open File and choose Save. Stopping at the highlighted command, as the clip does, leaves your changes unsaved.",
+          ],
+        },
+        {
+          text: [
+            "Check that you have the file on your computer. For a long drawing session, save a copy after each major change.",
+          ],
+        },
+      ],
+      clip: cadcraftMenu,
     },
   ],
   studies: {},
