@@ -446,7 +446,6 @@ function sampleCount({ ms, attempts }: Measurement) {
 const joinNames = new Intl.ListFormat("en");
 
 function testPlatform(trial: Trial): "on Linux" | "on a Mac" | undefined {
-  // Inspect the opening machine description before limits may mention another test.
   const head = trial.method.slice(0, 260);
   if (/\b(Linux|Ubuntu)\b/i.test(head)) return "on Linux";
   if (/\b(Mac|macOS)\b/.test(head)) return "on a Mac";
@@ -469,7 +468,8 @@ export function separateTests(trial: Trial, extras: Trial[]) {
       ),
     ),
   ];
-  if (!mainApps.length || !extraApps.length) return null;
+  const first = mainApps.at(0);
+  if (!first || !extraApps.length) return null;
   const shared = mainApps.find((name) =>
     graded.some((t) => t.runs.some((r) => r.app === name)),
   );
@@ -486,8 +486,8 @@ export function separateTests(trial: Trial, extras: Trial[]) {
         ? `${shared} appears in both tests; its grade comes from the one with ${other}.`
         : `${joinNames.format(extraApps)} ${verb} timed separately from ${joinNames.format(mainApps)}.`;
   return {
-    shared: shared ?? mainApps[0] ?? "",
-    other: other ?? mainApps[0] ?? "",
+    shared: shared ?? first,
+    other: other ?? first,
     extra: joinNames.format(extraApps),
     sentence: `Speed grades here come from two separate tests, so they can’t all be compared with each other. ${detail}`,
   };

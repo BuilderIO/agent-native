@@ -428,12 +428,10 @@ function PerformancePanel({
           (trial) => (trial.apart || trial.graded) && hasApp(trial, product),
         )
       : undefined;
-  // On a review whose app was timed apart from the original, show the original’s own test.
   const ownTrial =
     product === original && !other
       ? trials.find((trial) => hasApp(trial, product) && trial.runs.length >= 2)
       : undefined;
-  // Four names don’t fit in the panel, so it then shows this app and the original.
   const group =
     apart ??
     ownTrial ??
