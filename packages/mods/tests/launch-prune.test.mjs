@@ -5,6 +5,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   realpathSync,
   rmSync,
   symlinkSync,
@@ -137,6 +138,12 @@ function setupFixture(t) {
     const artifact = join(prepared.cwd, extraFile);
     mkdirSync(join(artifact, ".."), { recursive: true });
     writeFileSync(artifact, "compiled-binary-payload\n");
+    if (extraFile.startsWith("target/")) {
+      writeFileSync(
+        join(prepared.cwd, "target", "CACHEDIR.TAG"),
+        "Signature: 8a477f597d28d172789f06886806bc55\n",
+      );
+    }
     return prepared.cwd;
   }
 
@@ -614,5 +621,99 @@ test("pruneUnusedLaunchCopies keeps launch copies when registry state is unreada
     runningProcesses: () => ({ commands: [], cwds: [] }),
   });
   assert.deepEqual(removedAgain.pruned, [added.commit]);
+  assert.equal(existsSync(launchDir), false);
+});
+
+test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unchanged edits, receipt replacement, and mid-quarantine references", (t) => {
+  const { repo, makeMod, call, createLauncherCopy } = setupFixture(t);
+  const modDir = makeMod("first");
+  const added = call(["add", modDir, "--repo", repo]);
+  const removed = call(["remove", "first", "--repo", repo]);
+  const { common } = rootOf(repo);
+  const launchDir = createLauncherCopy(added.commit);
+  const receiptPath = join(
+    common,
+    "agent-native",
+    "launch-owners",
+    added.commit + ".json",
+  );
+
+  // 1. User file target/notes.txt inside a Cargo target/ directory must be preserved.
+  const targetNote = join(launchDir, "target", "notes.txt");
+  writeFileSync(targetNote, "keep my notes\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(targetNote), true);
+  rmSync(targetNote);
+
+  // 2. Ignored/untracked build/.env must be preserved.
+  const buildEnv = join(launchDir, "build", ".env");
+  mkdirSync(join(launchDir, "build"), { recursive: true });
+  writeFileSync(buildEnv, "SECRET=1\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(buildEnv), true);
+  rmSync(join(launchDir, "build"), { recursive: true, force: true });
+
+  // 3. Tracked file hidden from git status via assume-unchanged must be preserved.
+  git(launchDir, "update-index", "--assume-unchanged", "other.txt");
+  writeFileSync(join(launchDir, "other.txt"), "hidden user edit\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(launchDir), true);
+  git(launchDir, "update-index", "--no-assume-unchanged", "other.txt");
+  git(launchDir, "checkout", "--", "other.txt");
+
+  // 4. Receipt removed during quarantine (before final deletion) must restore and preserve the worktree.
+  const savedReceipt = readFileSync(receiptPath, "utf8");
+  let receiptCalls = 0;
+  const receiptRemoved = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => {
+      receiptCalls += 1;
+      if (receiptCalls === 2) rmSync(receiptPath);
+      return { commands: [], cwds: [] };
+    },
+  });
+  assert.deepEqual(receiptRemoved.pruned, []);
+  assert.equal(existsSync(launchDir), true);
+  writeFileSync(receiptPath, savedReceipt);
+
+  // 5. New mod ref created during quarantine must restore and preserve the worktree.
+  const midRef = "refs/heads/agent-native/mods/fedcba9876543210";
+  let refCalls = 0;
+  const refAddedMidRun = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => {
+      refCalls += 1;
+      if (refCalls === 2) git(repo, "update-ref", midRef, added.commit);
+      return { commands: [], cwds: [] };
+    },
+  });
+  assert.deepEqual(refAddedMidRun.pruned, []);
+  assert.equal(existsSync(launchDir), true);
+  git(repo, "update-ref", "-d", midRef);
+
+  // Once clean with intact receipt and no live references, prunes cleanly.
+  const clean = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => ({ commands: [], cwds: [] }),
+  });
+  assert.deepEqual(clean.pruned, [added.commit]);
   assert.equal(existsSync(launchDir), false);
 });

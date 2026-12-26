@@ -537,24 +537,31 @@ const uuidRe = /^[\da-f-]{36}$/;
 const adminOwnerFileName = "agent-native-launch-owner";
 const pathBefore = /[\s="'`:,]/;
 const pathAfter = /[/\\\s="'`:,]/;
+const cargoCacheTagSignature = "Signature: 8a477f597d28d172789f06886806bc55";
 
-// Exact top-level untracked/ignored build output prefixes created by our app launchers.
-const launcherArtifactPrefixes = [
-  "target/",
-  "node_modules/",
-  ".build/",
-  "out/",
-  "out-build/",
-  "dist/",
-  "build/",
-  "zig-out/",
-  ".zig-cache/",
-];
+// Exact launcher-generated artifact directory roots (each requires positive evidence of generator output).
+const launcherArtifactRoots = [
+  "target",
+  "node_modules",
+  ".build",
+  "out",
+  "out-build",
+  "zig-out",
+  ".zig-cache",
+] as const;
 
-// Same-user system/session daemons on Linux that set PR_SET_DUMPABLE=0 (EACCES on /proc/<pid>/{cwd,exe})
-// whose executables live strictly under OS system paths.
+const cargoTopEntries = new Set([
+  "CACHEDIR.TAG",
+  ".rustc_info.json",
+  ".cargo-lock",
+  "release",
+  "debug",
+  "My FigCraft.app",
+]);
+
+// Narrow allowlist of known PR_SET_DUMPABLE=0 Linux OS/session daemons (never generic /usr/bin/* like node).
 const linuxSystemDaemonRe =
-  /^(?:\/(?:usr\/(?:bin|sbin|lib|libexec)|lib|bin|sbin)\/|\(sd-pam\)(?:\s|$))/;
+  /^(?:\/(?:usr\/)?(?:bin|sbin|lib(?:\/systemd)?|libexec)\/(?:ssh-agent|gpg-agent|systemd|dbus-daemon|dbus-broker|sd-pam|at-spi-bus-launcher|gnome-keyring-daemon|pipewire|wireplumber|pulseaudio)(?:\s|$)|\(sd-pam\)(?:\s|$))/;
 
 function probePath(path: string): "missing" | "present" | "error" {
   try {
@@ -634,51 +641,64 @@ function ownedRegularFile(dir: string, ...segments: string[]) {
   }
 }
 
+// Validate every existing ancestor before creating any missing directory component one step at a time.
 function ensurePrivateOwnedSubdir(baseDir: string, ...segments: string[]) {
-  const target = join(baseDir, ...segments);
-  const existing = probePath(target);
-  if (existing === "error") return undefined;
-  if (existing === "missing") {
-    try {
-      mkdirSync(target, { recursive: true, mode: 0o700 });
-    } catch {
-      // coercion-ok: fail closed if private owned directory cannot be created
-      return undefined;
-    }
-  }
-  const verified = ownedSubdir(baseDir, ...segments);
-  if (!verified) return undefined;
+  if (!realDirectory(baseDir)) return undefined;
   const uid =
     typeof process.getuid === "function" ? process.getuid() : undefined;
-  let fd: number | undefined;
-  try {
-    fd = openSync(
-      verified,
-      constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW,
-    );
-    const fdStat = fstatSync(fd);
-    const pathStat = lstatSync(verified);
+  let current = baseDir;
+  for (const segment of segments) {
     if (
-      pathStat.isSymbolicLink() ||
-      fdStat.dev !== pathStat.dev ||
-      fdStat.ino !== pathStat.ino ||
-      (uid !== undefined && fdStat.uid !== uid)
+      !segment ||
+      segment === "." ||
+      segment === ".." ||
+      segment.includes(sep)
     )
       return undefined;
-    fchmodSync(fd, 0o700);
-    return verified;
-  } catch {
-    // coercion-ok: fail closed if no-follow descriptor validation or fchmod fails
-    return undefined;
-  } finally {
-    if (fd !== undefined) {
+    const next = join(current, segment);
+    if (!next.startsWith(current + sep)) return undefined;
+    const state = probePath(next);
+    if (state === "error") return undefined;
+    if (state === "missing") {
       try {
-        closeSync(fd);
+        mkdirSync(next, { mode: 0o700 });
       } catch {
-        // coercion-ok: ignore close failure after descriptor check
+        // coercion-ok: fail closed if private directory component cannot be created
+        return undefined;
       }
     }
+    if (!realDirectory(next)) return undefined;
+    let fd: number | undefined;
+    try {
+      fd = openSync(
+        next,
+        constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW,
+      );
+      const fdStat = fstatSync(fd);
+      const pathStat = lstatSync(next);
+      if (
+        pathStat.isSymbolicLink() ||
+        fdStat.dev !== pathStat.dev ||
+        fdStat.ino !== pathStat.ino ||
+        (uid !== undefined && fdStat.uid !== uid)
+      )
+        return undefined;
+      fchmodSync(fd, 0o700);
+    } catch {
+      // coercion-ok: fail closed if no-follow descriptor validation or fchmod fails
+      return undefined;
+    } finally {
+      if (fd !== undefined) {
+        try {
+          closeSync(fd);
+        } catch {
+          // coercion-ok: ignore close failure after descriptor check
+        }
+      }
+    }
+    current = next;
   }
+  return current;
 }
 
 function unlinkOwnedRegularFile(parentDir: string, name: string) {
@@ -882,35 +902,48 @@ function collectRunningUsage(): RunningUsage | undefined {
   if (process.platform !== "darwin" && process.platform !== "linux")
     return undefined;
   const psBin = probePath("/bin/ps") === "present" ? "/bin/ps" : "/usr/bin/ps";
-  const ps = spawnSync(psBin, ["-eww", "-o", "pid=,uid=,args="], {
+  const ps = spawnSync(psBin, ["-eww", "-o", "pid=,uid=,stat=,args="], {
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
   });
   if (ps.error || ps.status !== 0 || !ps.stdout.endsWith("\n"))
     return undefined;
+  const currentUid =
+    typeof process.getuid === "function" ? process.getuid() : undefined;
   const commands: string[] = [];
   const pidToCmd = new Map<number, string>();
+  const sameUserLivePids: number[] = [];
   let seenSelfPs = false;
   for (const raw of ps.stdout.split("\n")) {
     const line = raw.trimStart();
     if (!line) continue;
-    const match = /^(\d+)\s+(\d+)\s+(.+)$/.exec(line);
+    const match = /^(\d+)\s+(\d+)\s+(\S+)\s+(.+)$/.exec(line);
     if (!match) return undefined;
     const pid = Number(match[1]);
-    const cmd = (match[3] ?? "").trim();
-    if (!Number.isSafeInteger(pid) || pid <= 0 || !cmd) return undefined;
+    const uid = Number(match[2]);
+    const stat = match[3] ?? "";
+    const cmd = (match[4] ?? "").trim();
+    if (
+      !Number.isSafeInteger(pid) ||
+      pid <= 0 ||
+      !Number.isSafeInteger(uid) ||
+      !cmd
+    )
+      return undefined;
     pidToCmd.set(pid, cmd);
     if (pid === process.pid) {
       seenSelfPs = true;
       continue;
     }
     commands.push(cmd);
+    const zombie = stat.startsWith("Z") || cmd === "<defunct>";
+    if (!zombie && currentUid !== undefined && uid === currentUid) {
+      sameUserLivePids.push(pid);
+    }
   }
   if (!seenSelfPs) return undefined;
 
   const cwds: string[] = [];
-  const currentUid =
-    typeof process.getuid === "function" ? process.getuid() : undefined;
   if (process.platform === "darwin") {
     // Inspect both cwd and txt (executable + mapped binaries) so argv cannot hide an active app.
     const lsofArgs =
@@ -923,6 +956,7 @@ function collectRunningUsage(): RunningUsage | undefined {
     });
     if (lsof.error || lsof.status !== 0 || !lsof.stdout.endsWith("\n"))
       return undefined;
+    const lsofPids = new Set<number>();
     let currentPid = -1;
     let currentPidPaths = 0;
     let seenSelfLsof = false;
@@ -936,6 +970,7 @@ function collectRunningUsage(): RunningUsage | undefined {
         currentPid = Number(value);
         if (!Number.isSafeInteger(currentPid) || currentPid <= 0)
           return undefined;
+        lsofPids.add(currentPid);
         currentPidPaths = 0;
       } else if (tag === "f") {
         if (currentPid <= 0) return undefined;
@@ -953,15 +988,27 @@ function collectRunningUsage(): RunningUsage | undefined {
     }
     if (currentPid > 0 && currentPidPaths === 0) return undefined;
     if (!seenSelfLsof) return undefined;
+    // Reconcile same-user ps PIDs against lsof: fail closed if any surviving process is uncovered.
+    for (const pid of sameUserLivePids) {
+      if (lsofPids.has(pid)) continue;
+      try {
+        process.kill(pid, 0);
+        return undefined;
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ESRCH") return undefined;
+      }
+    }
   } else {
     try {
       // Verify /proc readlink works on our own process before trusting the scan.
       readlinkSync("/proc/self/cwd");
       readlinkSync("/proc/self/exe");
+      const seenProcPids = new Set<number>();
       let seenSelfProc = false;
       for (const entry of readdirSync("/proc")) {
         if (!/^\d+$/.test(entry)) continue;
         const pid = Number(entry);
+        seenProcPids.add(pid);
         if (pid === process.pid) {
           seenSelfProc = true;
           continue;
@@ -982,7 +1029,7 @@ function collectRunningUsage(): RunningUsage | undefined {
             const code = (error as NodeJS.ErrnoException).code;
             if (code === "ENOENT" || code === "ESRCH") continue;
             // Another OS user cannot access our 0700 launch folder; same-user EACCES is only
-            // tolerated for known non-dumpable OS/session daemons (e.g. ssh-agent, systemd).
+            // tolerated for exact known PR_SET_DUMPABLE=0 OS/session daemons.
             if (code === "EACCES") {
               if (!sameUser) continue;
               const cmd = pidToCmd.get(pid);
@@ -993,6 +1040,16 @@ function collectRunningUsage(): RunningUsage | undefined {
         }
       }
       if (!seenSelfProc) return undefined;
+      for (const pid of sameUserLivePids) {
+        if (seenProcPids.has(pid)) continue;
+        try {
+          process.kill(pid, 0);
+          return undefined;
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code !== "ESRCH")
+            return undefined;
+        }
+      }
     } catch {
       // coercion-ok: fail closed when /proc cannot be inspected completely
       return undefined;
@@ -1068,8 +1125,8 @@ function verifyAdminOwnerMarker(
   );
 }
 
-// Recursively scan a directory without following symlinks to ensure no nested .git repo exists at any depth.
-function containsNestedGitRepo(dir: string): boolean {
+// Recursively scan a directory without following symlinks to ensure no nested .git repo or .env file exists at any depth.
+function containsForbiddenArtifactEntry(dir: string): boolean {
   const stack = [dir];
   while (stack.length) {
     const current = stack.pop();
@@ -1082,7 +1139,8 @@ function containsNestedGitRepo(dir: string): boolean {
       return true;
     }
     for (const name of entries) {
-      if (name === ".git") return true;
+      if (name === ".git" || name === ".env" || name.startsWith(".env."))
+        return true;
       const full = join(current, name);
       try {
         const stat = lstatSync(full);
@@ -1097,17 +1155,88 @@ function containsNestedGitRepo(dir: string): boolean {
   return false;
 }
 
+// Require positive evidence that an artifact root was created by Cargo / npm / VS Code / Zig,
+// and reject unexpected stray files such as target/notes.txt.
+function isVerifiedLauncherArtifactPath(worktreeDir: string, rel: string) {
+  const normalized = rel.endsWith("/") ? rel.slice(0, -1) : rel;
+  const parts = normalized.split("/");
+  const root = parts[0];
+  const second = parts[1];
+  if (
+    !root ||
+    parts.some((p) => p === ".git" || p === ".env" || p.startsWith(".env."))
+  )
+    return false;
+  if (root === "target") {
+    const tag = ownedRegularFile(worktreeDir, "target", "CACHEDIR.TAG");
+    if (!tag) return false;
+    try {
+      if (!readFileSync(tag, "utf8").startsWith(cargoCacheTagSignature))
+        return false;
+    } catch {
+      // coercion-ok: fail closed when Cargo CACHEDIR.TAG cannot be read
+      return false;
+    }
+    if (second && !cargoTopEntries.has(second)) return false;
+    // Also reject any stray top-level entry directly inside target/ even when git summarizes target/.
+    try {
+      for (const entry of readdirSync(join(worktreeDir, "target"))) {
+        if (!cargoTopEntries.has(entry)) return false;
+      }
+    } catch {
+      // coercion-ok: fail closed when target/ cannot be enumerated
+      return false;
+    }
+    return true;
+  }
+  if (root === "node_modules") {
+    const markers = [
+      ".package-lock.json",
+      ".modules.yaml",
+      ".yarn-integrity",
+      ".pnpm",
+    ];
+    return markers.some(
+      (m) => probePath(join(worktreeDir, "node_modules", m)) === "present",
+    );
+  }
+  if (root === ".build") {
+    if (second && second !== "electron") return false;
+    return !!ownedSubdir(worktreeDir, ".build", "electron");
+  }
+  if (root === "out" || root === "out-build") {
+    return !!ownedRegularFile(worktreeDir, "out", "main.js");
+  }
+  if (root === "zig-out") {
+    return !!ownedSubdir(worktreeDir, "zig-out", "bin");
+  }
+  if (root === ".zig-cache") {
+    return !!ownedSubdir(worktreeDir, ".zig-cache", "h");
+  }
+  return false;
+}
+
 function isCleanOrLauncherArtifacts(worktreeDir: string, common: string) {
   try {
-    // Reject any nested git repository at any depth inside allowed artifact directories.
-    for (const prefix of launcherArtifactPrefixes) {
-      const rootDir = join(worktreeDir, prefix.slice(0, -1));
+    // Reject any tracked file hidden from git status via assume-unchanged (lowercase) or skip-worktree ('S').
+    const indexFlags = git(worktreeDir, ["ls-files", "-v", "-z"]);
+    if (indexFlags) {
+      for (const entry of indexFlags.split("\0")) {
+        if (!entry) continue;
+        if (!entry.startsWith("H ")) return false;
+      }
+    }
+
+    // Reject any nested git repository or .env file at any depth inside allowed artifact directories.
+    for (const root of launcherArtifactRoots) {
+      const rootDir = join(worktreeDir, root);
       const rootProbe = probePath(rootDir);
       if (rootProbe === "error") return false;
       if (rootProbe === "present") {
         const stat = lstatSync(rootDir);
         if (stat.isSymbolicLink()) return false;
-        if (stat.isDirectory() && containsNestedGitRepo(rootDir)) return false;
+        if (stat.isDirectory() && containsForbiddenArtifactEntry(rootDir))
+          return false;
       }
     }
 
@@ -1127,12 +1256,7 @@ function isCleanOrLauncherArtifacts(worktreeDir: string, common: string) {
       const xy = entry.slice(0, 2);
       const rel = entry.slice(3);
       if (xy === "??" || xy === "!!") {
-        if (rel === ".git" || rel.endsWith("/.git") || rel.includes("/.git/"))
-          return false;
-        const allowed = launcherArtifactPrefixes.some(
-          (p) => rel === p || rel.startsWith(p),
-        );
-        if (!allowed) return false;
+        if (!isVerifiedLauncherArtifactPath(worktreeDir, rel)) return false;
       } else if (xy === " M") {
         const branded =
           isExpectedFigCraftBranding(worktreeDir, rel) ||
@@ -1150,6 +1274,39 @@ function isCleanOrLauncherArtifacts(worktreeDir: string, common: string) {
   }
 }
 
+function readReceiptWithIdentity(ownersRoot: string, receiptName: string) {
+  const receiptFile = ownedRegularFile(ownersRoot, receiptName);
+  if (!receiptFile) return undefined;
+  let fd: number | undefined;
+  try {
+    fd = openSync(receiptFile, constants.O_RDONLY | constants.O_NOFOLLOW);
+    const fdStat = fstatSync(fd);
+    const pathStat = lstatSync(receiptFile);
+    if (
+      !fdStat.isFile() ||
+      pathStat.isSymbolicLink() ||
+      fdStat.dev !== pathStat.dev ||
+      fdStat.ino !== pathStat.ino
+    )
+      return undefined;
+    const receipt = JSON.parse(
+      readFileSync(fd, "utf8"),
+    ) as Partial<LaunchOwnerReceipt>;
+    return { receipt, dev: fdStat.dev, ino: fdStat.ino };
+  } catch {
+    // coercion-ok: fail closed when ownership receipt cannot be opened or parsed safely
+    return undefined;
+  } finally {
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // coercion-ok: ignore close failure after receipt read
+      }
+    }
+  }
+}
+
 function verifyOwnedLaunchWorktree(
   commit: string,
   launchRoot: string,
@@ -1159,15 +1316,10 @@ function verifyOwnedLaunchWorktree(
 ) {
   const launchDir = ownedSubdir(launchRoot, commit);
   if (!launchDir) return undefined;
-  const receiptFile = ownedRegularFile(ownersRoot, commit + ".json");
-  if (!receiptFile) return undefined;
-  let receipt: Partial<LaunchOwnerReceipt>;
-  try {
-    receipt = json(receiptFile);
-  } catch {
-    // coercion-ok: fail closed when ownership receipt cannot be parsed
-    return undefined;
-  }
+  const receiptName = commit + ".json";
+  const loaded = readReceiptWithIdentity(ownersRoot, receiptName);
+  if (!loaded) return undefined;
+  const { receipt, dev: receiptDev, ino: receiptIno } = loaded;
   if (
     receipt.schemaVersion !== 1 ||
     receipt.kind !== "launch-worktree" ||
@@ -1204,8 +1356,37 @@ function verifyOwnedLaunchWorktree(
     launchDir,
     gitDir,
     generation: receipt.generation,
-    receiptName: commit + ".json",
+    receiptName,
+    receiptDev,
+    receiptIno,
   };
+}
+
+function verifyReceiptUnchanged(
+  ownersRoot: string,
+  info: {
+    launchDir: string;
+    gitDir: string;
+    generation: string;
+    receiptName: string;
+    receiptDev: number;
+    receiptIno: number;
+  },
+  commit: string,
+) {
+  const loaded = readReceiptWithIdentity(ownersRoot, info.receiptName);
+  if (!loaded) return false;
+  const { receipt, dev, ino } = loaded;
+  return (
+    dev === info.receiptDev &&
+    ino === info.receiptIno &&
+    receipt.schemaVersion === 1 &&
+    receipt.kind === "launch-worktree" &&
+    receipt.generation === info.generation &&
+    receipt.commit === commit &&
+    receipt.path === info.launchDir &&
+    receipt.gitDir === info.gitDir
+  );
 }
 
 function activeLaunchCommits(common: string): Set<string> | undefined {
@@ -1303,7 +1484,7 @@ function referencedCommits(
   repoRoot: string,
   common: string,
   worktrees: WorktreeEntry[],
-  ownedLaunchPaths: Set<string>,
+  excludedLaunchPaths: Set<string>,
   keepCommit?: string,
 ) {
   const keep = new Set<string>();
@@ -1321,8 +1502,8 @@ function referencedCommits(
   }
   for (const wt of worktrees) {
     if (
-      !ownedLaunchPaths.has(wt.path) &&
-      !ownedLaunchPaths.has(wt.canonical) &&
+      !excludedLaunchPaths.has(wt.path) &&
+      !excludedLaunchPaths.has(wt.canonical) &&
       oid(wt.head)
     )
       keep.add(wt.head);
@@ -1493,6 +1674,8 @@ export function pruneUnusedLaunchCopies(
           gitDir: string;
           generation: string;
           receiptName: string;
+          receiptDev: number;
+          receiptIno: number;
         }
       >();
       const ownedLaunchPaths = new Set<string>();
@@ -1573,7 +1756,18 @@ export function pruneUnusedLaunchCopies(
           removeEmptyDir(slot);
         };
 
+        // Revalidate running processes, live references, receipt file identity, git metadata, and working tree.
         const recheckUsage = inspectRunning();
+        const freshWorktrees = listWorktrees(repoRoot);
+        const freshKeep = freshWorktrees
+          ? referencedCommits(
+              repoRoot,
+              common,
+              freshWorktrees,
+              new Set([...ownedLaunchPaths, quarantinedDir]),
+              options.keepCommit,
+            )
+          : undefined;
         const quarantinedGitDir = resolveWorktreeGitDir(quarantinedDir, common);
         const headFile = quarantinedGitDir
           ? ownedRegularFile(quarantinedGitDir, "HEAD")
@@ -1589,9 +1783,12 @@ export function pruneUnusedLaunchCopies(
         }
         const stillValid =
           !!recheckUsage &&
+          !!freshKeep &&
+          !freshKeep.has(commit) &&
           !pathMatchesProcess(info.launchDir, recheckUsage) &&
           !pathMatchesProcess(quarantinedDir, recheckUsage) &&
           verifyNoFollowDirectoryHandle(slot, commit, quarantinedDir) &&
+          verifyReceiptUnchanged(ownersRoot, info, commit) &&
           quarantinedGitDir === info.gitDir &&
           probePath(join(info.gitDir, "locked")) === "missing" &&
           headMatches &&

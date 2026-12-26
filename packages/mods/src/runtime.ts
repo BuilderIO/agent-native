@@ -151,11 +151,30 @@ function boot() {
 }
 // Publish a populated directory. A contender cannot rename over a nonempty lease.
 function acquireLease(common: string) {
-  const parent = join(common, "agent-native"),
-    lock = join(parent, "writer"),
+  const commonReal = realpathSync(common);
+  check(
+    !lstatSync(common).isSymbolicLink() && commonReal === common,
+    "Refusing to acquire lease in redirected repository.",
+    3,
+  );
+  const parent = join(commonReal, "agent-native");
+  try {
+    lstatSync(parent);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    mkdirSync(parent, { mode: 0o700 });
+  }
+  check(
+    !lstatSync(parent).isSymbolicLink() &&
+      lstatSync(parent).isDirectory() &&
+      realpathSync(parent) === parent,
+    "Refusing to acquire lease in redirected agent-native folder.",
+    3,
+  );
+  const lock = join(parent, "writer"),
     id = randomUUID(),
     staging = join(parent, id);
-  mkdirSync(staging, { recursive: true, mode: 0o700 });
+  mkdirSync(staging, { mode: 0o700 });
   const owner = { id, pid: process.pid, host: hostname(), boot: boot() };
   save(join(staging, "owner"), owner);
   const current = () => json(join(lock, "owner"));

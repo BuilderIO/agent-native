@@ -22,21 +22,43 @@ const desktopHome = () =>
   resolve(process.env.T3CODE_HOME?.trim() || defaultHome());
 const digest = (value: unknown) =>
   typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
-const directories = (path: string) =>
-  existsSync(path) && lstatSync(path).isDirectory()
-    ? readdirSync(path, { withFileTypes: true })
-        .filter(
-          (entry) =>
-            entry.isDirectory() && slug(entry.name) && entry.name.length <= 80,
-        )
-        .map((entry) => entry.name)
-    : [];
+function statIfPresent(path: string) {
+  try {
+    return lstatSync(path);
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === "ENOENT" || code === "ENOTDIR") return undefined;
+    throw error;
+  }
+}
+
+function directories(path: string, warnings: string[]) {
+  try {
+    const stat = statIfPresent(path);
+    if (!stat || !stat.isDirectory()) return [];
+    return readdirSync(path, { withFileTypes: true })
+      .filter(
+        (entry) =>
+          entry.isDirectory() && slug(entry.name) && entry.name.length <= 80,
+      )
+      .map((entry) => entry.name);
+  } catch (error) {
+    warnings.push(path + ": " + String(error));
+    return [];
+  }
+}
 
 export function desktopApps(warnings: string[], only?: string) {
   const folder = join(desktopHome(), "userdata", "launcher-packages");
   const apps = new Map<string, DesktopApp>();
-  if (!existsSync(folder)) return [];
-  const base = realpathSync(folder);
+  let base: string;
+  try {
+    if (!statIfPresent(folder)) return [];
+    base = realpathSync(folder);
+  } catch (error) {
+    warnings.push(folder + ": " + String(error));
+    return [];
+  }
   function register(id: string, root: string, info: Partial<DesktopApp>) {
     check(
       lstatSync(root).isDirectory() && realpathSync(root) === root,
@@ -64,7 +86,7 @@ export function desktopApps(warnings: string[], only?: string) {
   }
   function scan(parent: string, read: (id: string, dir: string) => void) {
     const dir = join(base, parent);
-    for (const id of directories(dir)) {
+    for (const id of directories(dir, warnings)) {
       if (only && only !== id) continue;
       try {
         read(id, join(dir, id));
@@ -76,7 +98,7 @@ export function desktopApps(warnings: string[], only?: string) {
   }
   scan("", (id, dir) => {
     const file = join(dir, "installed.json");
-    if (!existsSync(file)) return;
+    if (!statIfPresent(file)) return;
     const meta = json(file);
     check(
       typeof meta.version === "string" &&
@@ -89,7 +111,7 @@ export function desktopApps(warnings: string[], only?: string) {
   });
   scan("native-apps", (id, dir) => {
     const file = join(dir, "state.json");
-    if (!existsSync(file)) return;
+    if (!statIfPresent(file)) return;
     const state = json(file);
     if (!Number.isSafeInteger(state.installedAt)) return;
     check(
