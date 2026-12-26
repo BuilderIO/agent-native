@@ -55,6 +55,8 @@ export const googleSheetsTrial: Trial = {
     shared: "GridCraft",
     other: "Excel",
     extra: "Univer Sheets",
+    sentence:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Univer Sheets was tested on Linux, GridCraft and LibreOffice Calc on a Mac. GridCraft ran in both, and its grade comes from the Mac.",
   },
   metric: "Selecting cells in Google Sheets and Univer Sheets",
   scope:
