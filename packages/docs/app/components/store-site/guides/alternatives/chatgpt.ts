@@ -213,8 +213,8 @@ export const chatgptAlternatives: AlternativesGuide = {
           "**Projects keep files together.** Jan lets you upload documents to a project once, so every chat in it can ask about the same files.",
         ],
         bad: [
-          "**Web search can run the starter model out of room.** With search on, Jan’s own model ran out of room both times we asked on a 16 GB Mac and never answered. With search off, the same question worked.",
-          "**The starter model gets facts wrong.** With search off, our three-day plan for Lisbon included São Bento station, which is in Porto.",
+          "**Web search can run the starter model out of room.** With search on, Jan’s own model ran out of room both times on a 16 GB Mac and never answered; with search off, the same question worked.",
+          "**The starter model gets facts wrong.** With search off, a three-day plan for Lisbon included São Bento station, which is in Porto.",
           "**It leaves out some of ChatGPT’s tools.** The stable desktop app doesn’t make pictures, talk out loud or remember you between chats.",
         ],
         questions: [
