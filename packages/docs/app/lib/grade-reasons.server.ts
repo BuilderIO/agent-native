@@ -1480,29 +1480,18 @@ export const gradeReasons: Partial<
     ArmorPaint: {
       Performance: {
         sentence:
-          "We tried our own build of ArmorPaint on Linux. We haven’t bought the Mac app or timed it against Painter.",
-        status: "Not tested",
-      },
-    },
-    "Material Maker": {
-      Performance: {
-        sentence: "We haven’t timed these apps on the same model.",
+          "On our Linux test machine, ArmorPaint saved a solid black shading map from our 4K test, so we couldn’t compare its speed.",
         status: "Not tested",
       },
     },
     "Substance 3D Painter": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
+          "We haven’t timed Substance 3D Painter, because we don’t have a second signed-in copy for a fair test.",
         status: "Not tested",
       },
     },
     TextureCraft: {
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
@@ -3041,16 +3030,11 @@ export const gradeReasons: Partial<
     "Substance 3D Painter": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
+          "We haven’t timed Substance 3D Painter, because we don’t have a second signed-in copy for a fair test.",
         status: "Not tested",
       },
     },
     TextureCraft: {
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
         status: "Too few reports",

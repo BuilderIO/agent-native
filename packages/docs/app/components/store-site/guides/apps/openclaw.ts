@@ -14,7 +14,7 @@ export const openclaw: AppGuide = {
     "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. The Agent-Native edition turns both features off.",
   verdict: {
     intro:
-      "**For recurring jobs, choose OpenClaw’s own download.** The edition you get in Agent-Native has schedules and chat apps turned off. With either edition you choose the model, pay any usage charges and decide what the assistant can reach. Manus takes care of the computer for you.",
+      "**For recurring jobs, choose OpenClaw’s own download.** The edition you get in Agent-Native has schedules and chat apps turned off.\n\nWith either edition you choose the model, pay any usage charges and decide what the assistant can reach. Manus takes care of the computer for you.",
     good: [
       "**The full version can send updates to chat apps.** OpenClaw documents connections to WhatsApp, iMessage and Discord.",
       "**You choose where the model runs.** OpenClaw’s guide covers models on your own computer and ones a provider hosts for you.",

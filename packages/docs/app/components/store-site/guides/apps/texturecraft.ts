@@ -1,3 +1,4 @@
+import { substance3dPainterPerformance } from "../substance-3d-painter-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -10,7 +11,7 @@ export const texturecraft: AppGuide = {
   description:
     "TextureCraft is a free, open-source app for painting 3D models, with Painter’s layout: materials on the left, your model in the middle, layers on the right. It has no SPP reader, so shared Painter projects stay in Painter.",
   edition:
-    "December 2026 · TextureCraft 0.7.4 on Mac and by command line, 0.7.3 on Mac",
+    "December 2026 · TextureCraft 0.7.4 on Linux, Mac and by command line, 0.7.3 on Mac",
   choice: "A free, open-source Substance 3D Painter alternative",
   reason:
     "TextureCraft puts the tools for painting a new prop in familiar places. **Projects that need their original Painter layers stay in Painter.**",
@@ -69,6 +70,7 @@ export const texturecraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**The gap is in the files a studio shares.** Adobe documents support for SPP projects, adjustable SBSAR materials from Designer and OpenColorIO color settings. TextureCraft’s guide lists its own project format and shows OpenColorIO as disabled.",
+  performance: substance3dPainterPerformance.summary,
   compatibility: {
     heading: "Can I carry on with my Painter projects?",
     table: {
@@ -174,7 +176,7 @@ export const texturecraft: AppGuide = {
   takeaway:
     "**Try TextureCraft on a new prop** if you want to paint and mask materials for free. Start with a model the size you normally work on. Save the project, reopen it and check an export in the app where you’ll use it.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
   feedback:
-    "We checked the same 16 features for Painter and TextureCraft. We used TextureCraft 0.7.4’s command-line tool for layers and masks, edge wear, baking and rendering, then opened the finished camera on Mac. We also painted and exported textures in TextureCraft 0.7.3 on Mac. We used the makers’ documentation, release notes and public code for the other rows. We took Painter’s features from Adobe’s documentation.\n\nFull support earns one point and partial support earns half. We count unknowns as missing and again with those rows omitted. We show the lower score only if the letter stays the same and no more than one in five rows is unknown. Painter is the reference for SPP files. We tested opening 12 published projects with TextureCraft’s 0.7.3 command-line tool on Linux. It rejected all 12. We didn’t repeat this test in the web edition. Neither app has a performance grade.\n\nBug reports illustrate problems and don’t count toward user feedback grades.",
+    "We checked the same 16 features for Painter and TextureCraft. We used TextureCraft 0.7.4’s command-line tool for layers and masks, edge wear, baking and rendering, then opened the finished camera on Mac. We also painted and exported textures in TextureCraft 0.7.3 on Mac. We used the makers’ documentation, release notes and public code for the other rows. We took Painter’s features from Adobe’s documentation.\n\nFull support earns one point and partial support earns half. We count unknowns as missing and again with those rows omitted. We show the lower score only if the letter stays the same and no more than one in five rows is unknown. Painter is the reference for SPP files. We tested opening 12 published projects with TextureCraft’s 0.7.3 command-line tool on Linux. It rejected all 12. We didn’t repeat this test in the web edition. We timed TextureCraft 0.7.4 against Material Maker 1.8 on Linux with an NVIDIA L4 graphics card. Substance 3D Painter wasn’t timed because we don’t have a second signed-in copy.\n\nBug reports illustrate problems and don’t count toward user feedback grades.",
   method: [
     [
       {
