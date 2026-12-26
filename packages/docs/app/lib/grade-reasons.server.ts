@@ -915,11 +915,6 @@ export const gradeReasons: Partial<
           "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "In Chrome, LightCraft’s web edition (0.23.0) stopped while exporting a batch of 20 raw photos and again with 12. We couldn’t grade its speed.",
-        status: "Not graded",
-      },
     },
     darktable: {
       Compatibility: {
@@ -2346,11 +2341,6 @@ export const gradeReasons: Partial<
         sentence:
           "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "In Chrome, LightCraft’s web edition (0.23.0) stopped while exporting a batch of 20 raw photos and again with 12. We couldn’t grade its speed.",
-        status: "Not graded",
       },
     },
   },
