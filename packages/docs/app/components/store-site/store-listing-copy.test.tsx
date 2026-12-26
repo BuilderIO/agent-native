@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
-import { docsI18nCatalog } from "../../i18n/catalog";
+import { docsI18nCatalog } from "../../i18n";
 import { useListingCopy, listingCopy } from "./store-listing-copy";
 
 function Probe({ id }: { id: string }) {
