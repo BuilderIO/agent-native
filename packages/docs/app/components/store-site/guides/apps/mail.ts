@@ -13,7 +13,7 @@ export const mail: AppGuide = {
     "**It works with the Gmail account you already have, so you can keep using Gmail beside it.** One account, a quieter list, and conversations you can move through from the keyboard.",
   verdict: {
     intro:
-      "**Try Agent-Native Mail if you want a simpler view of one Gmail account.** You can keep your address, but connecting another app means giving it access to your mail. We make Agent-Native Mail. This review covers the newer web app, separate from the older open-source version, and draws on our listing and published examples.",
+      "**Try Agent-Native Mail if you want a simpler view of one Gmail account.** You can keep your address, but connecting another app means giving it access to your mail. We make Agent-Native Mail. \n\nThis review covers the newer web app, separate from the older open-source version, and draws on our listing and published examples.",
     good: [
       "**You can keep your address.** Our Mail page says you can use the Gmail account you already have.",
       "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply.",
@@ -85,9 +85,9 @@ export const mail: AppGuide = {
     },
   },
   takeaway:
-    "**Try Agent-Native Mail if you have one Gmail account, find Gmail’s page too busy and enjoy testing new tools.** Start with a spare Gmail account if you have one, and keep Gmail open beside it while you decide.\n\n**Stay with Gmail if you need several accounts together on your phone, offline mail or a phone app.** We haven’t confirmed any of those here. Stay, too, if you have mail you wouldn’t want another company to have access to. If AI in Gmail is what bothers you, try turning it off in Gmail’s settings before you switch anything.",
+    "**Try Agent-Native Mail if you have one Gmail account, find Gmail’s page too busy and enjoy testing new tools.** Start with a spare Gmail account if you have one, and keep Gmail open beside it while you decide.\n\n**Stay with Gmail if you need several accounts together on your phone, offline mail or a phone app.** We haven’t confirmed any of those here. Stay, too, if you have mail you wouldn’t want another company to have access to. \n\nIf AI in Gmail is what bothers you, try turning it off in Gmail’s settings before you switch anything.",
   feedback:
-    "Builder.io makes Agent-Native Mail and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet. The pictures show how the Split Reading Pane and Priority Inbox mods change the inbox. We haven’t tried those mods. We grade our own apps by the same rules as the others. Gmail’s feature descriptions come from Google’s help pages. The close-up of the Unanswered questions mod is cropped from our own picture and shows invented mail.",
+    "Builder.io makes Agent-Native Mail and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet. \n\nThe pictures show how the Split Reading Pane and Priority Inbox mods change the inbox. We haven’t tried those mods. We grade our own apps by the same rules as the others. Gmail’s feature descriptions come from Google’s help pages. The close-up of the Unanswered questions mod is cropped from our own picture and shows invented mail.",
   original: "gmail",
   studies: {},
   stories: [
@@ -95,7 +95,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "less-noise",
       heading: "What’s the quickest way to a quieter inbox?",
-      body: "**Start with the clutter you can name.** If it’s newsletters or social updates, try Gmail’s Promotions and Social tabs or filter a particular sender. If the problem is picking out what needs an answer first, Agent-Native Mail shows tabs such as Important and Other. The optional Priority Inbox mod adds High, Medium and Low groups. We haven’t tested how well it sorts real mail.",
+      body: "**Start with the clutter you can name.** If it’s newsletters or social updates, try Gmail’s Promotions and Social tabs or filter a particular sender. If the problem is picking out what needs an answer first, Agent-Native Mail shows tabs such as Important and Other. \n\nThe optional Priority Inbox mod adds High, Medium and Low groups. We haven’t tested how well it sorts real mail.",
       images: [
         {
           label: "Agent-Native Mail with the Priority Inbox mod",
@@ -108,7 +108,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "missed-questions",
       heading: "Can it catch a question I forgot to answer?",
-      body: "**The Unanswered questions mod is designed to spot gaps in a draft.** Imagine someone asks how much a job will cost, when it will be ready and who signs off. You give a price and a date. The missing answer is a name.\n\nOur published example shows the mod pointing out an unanswered question. We haven’t tested it on real mail, so compare an important reply with the original before you send it.",
+      body: "**The Unanswered questions mod is designed to spot gaps in a draft.** Imagine someone asks how much a job will cost, when it will be ready and who signs off. You give a price and a date. \n\nThe missing answer is a name.\n\nOur published example shows the mod pointing out an unanswered question. We haven’t tested it on real mail, so compare an important reply with the original before you send it.",
       images: [
         {
           label: "Agent-Native Mail with the Unanswered questions mod",
@@ -123,7 +123,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "reading-pane",
       heading: "Can I read mail beside the list?",
-      body: "**Yes, and Gmail can already do it.** Turn on the reading pane in Gmail’s Inbox settings if that’s all you need.\n\nIn our published example, the optional Split Reading Pane mod keeps Agent-Native Mail’s inbox on the left and opens a conversation on the right. The sender and subject take up two short lines in the list. We haven’t tried the mod.",
+      body: "**Yes, and Gmail can already do it.** Turn on the reading pane in Gmail’s Inbox settings if that’s all you need.\n\nIn our published example, the optional Split Reading Pane mod keeps Agent-Native Mail’s inbox on the left and opens a conversation on the right. The sender and subject take up two short lines in the list. \n\nWe haven’t tried the mod.",
       images: [
         {
           label: "Agent-Native Mail with the Split Reading Pane mod",
@@ -138,13 +138,13 @@ export const mail: AppGuide = {
   questions: [
     [
       "Will my Gmail filters still work?",
-      "**They should.** They’re set up in Gmail, and Google uses them to sort new mail. Our privacy policy says our Mail app can change Gmail settings, including filters. We haven’t tested filters with it, so look through yours after you connect.",
+      "**They should.** They’re set up in Gmail, and Google uses them to sort new mail. Our privacy policy says our Mail app can change Gmail settings, including filters. \n\nWe haven’t tested filters with it, so look through yours after you connect.",
       "How Gmail filters work",
       "https://support.google.com/mail/answer/6579?hl=en",
     ],
     [
       "What can Agent-Native Mail read and keep?",
-      "**Our privacy policy says our Mail app can read your messages and attachments, send mail you write, and change labels and Gmail settings such as filters.** It doesn’t say which version it means. It says that information isn’t sold, used for ads or used to train general AI models. It also says Mail looks up your contacts, that Google data can be shared with companies that help run the service, and that deleted information may stay in backups for a while. Don’t connect an account that holds mail you couldn’t share.",
+      "**Our privacy policy says our Mail app can read your messages and attachments, send mail you write, and change labels and Gmail settings such as filters.** It doesn’t say which version it means. It says that information isn’t sold, used for ads or used to train general AI models. \n\nIt also says Mail looks up your contacts, that Google data can be shared with companies that help run the service, and that deleted information may stay in backups for a while. Don’t connect an account that holds mail you couldn’t share.",
       "How Agent-Native handles Google data",
       "https://www.agent-native.com/privacy",
     ],
