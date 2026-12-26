@@ -321,7 +321,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   wordcraft: {
     alternative: "Microsoft Word",
     overview:
-      "WordCraft is a free, open-source alternative to Microsoft Word for letters, essays, reports and longer documents. Familiar ribbon controls and Word document support make it easy to pick up an existing project.",
+      "WordCraft is a free, open-source word processor for solo writers who want Word’s familiar ribbon and tracked changes. You’ll need to exchange drafts to work with someone else.",
     features: [
       "Write letters, essays and reports",
       "Organize a draft into sections",

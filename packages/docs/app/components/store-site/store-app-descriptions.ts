@@ -227,8 +227,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   wordcraft: [
     "WordCraft is a free word processor for letters, essays and reports you write on your own. Its ribbon puts familiar Word controls above the page.",
-    "Open a Word draft, organize it with headings and add a table of figures. Check page references before sharing it. Text and tables can fall on different pages in Word.",
-    "WordCraft is still in alpha and has no version history. Save a dated copy before a big edit. PDF export can fail in this web edition.",
+    "Organize a draft with headings and add a table of figures. Check page references before sharing because text and tables can move in Word.",
+    "WordCraft is still in alpha and has no version history, so save a dated copy before a big edit. PDF export can fail in the version you get here.",
   ],
   presenton: [
     "Presenton is a slide editor for people who want to start with an outline. You can write slides by hand or ask an AI model to draft them.",
