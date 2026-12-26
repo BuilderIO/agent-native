@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "InvokeAI and ComfyUI make pictures at nearly the same speed when both use the same model on the same Mac. After a fresh start, InvokeAI’s first picture took about a minute and a half, 13 seconds less than ComfyUI’s. Four more pictures took about six and a half minutes in InvokeAI and six and three-quarter minutes in ComfyUI, and changing an existing picture took about a minute in both. These grades compare the two apps only. On this Mac, each picture still took at least a minute in both. We started each picture through the app’s own local connection, not by clicking. So this shows how fast each app makes a picture, not how quick its window feels.";
+  "InvokeAI made the first picture in 95 seconds, about 13 seconds ahead of ComfyUI with the same model. On this Mac, each picture still took at least a minute in both. Four more took about 6½ minutes in InvokeAI and 6¾ in ComfyUI. Both took about a minute to change an existing picture. The grades compare only these two apps on the same Mac. We sent requests directly to each app, so we didn’t measure how quickly the controls respond.";
 const method =
   "We timed InvokeAI 7.0.1 and ComfyUI on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We timed ComfyUI from its maker’s own public code of Dec 16, 2026, which calls itself version 0.49.0, not the modified copy that our Get button installs. Both used the same model file (Juggernaut XL v9), the same prompt, a size of 1024 x 1024 and 20 steps for each new picture. Changing a picture took 12 steps in both. Each app did every job three times, taking turns, and the middle time counts. No job varied by more than 2% between rounds. Each app gets a tenth of a second per job without a deduction.";
 const limits =
@@ -12,7 +12,7 @@ export const midjourneyTrial: Trial = {
   fullGroup: true,
   gradeNotes: {
     ComfyUI:
-      "We timed InvokeAI and ComfyUI with the same model on the same Mac. We timed ComfyUI’s own public code from Dec 16, 2026, not the modified copy that Get installs. Midjourney wasn’t in that test.",
+      "These grades compare only InvokeAI and ComfyUI using the same model on the same Mac. We used ComfyUI’s public code from Dec 16, 2026. Get installs a modified copy. Midjourney wasn’t timed.",
   },
   translatedNotes: ["speed.pictureAppsTimed"],
   summary,
