@@ -108,9 +108,9 @@ export const solidworksAlternatives: AlternativesGuide = {
         intro:
           "SolidCraft suits parts you design from scratch for 3D printing. You can revisit earlier edits in a browser, but the built-in AI chat needs the desktop app.",
         good: [
-          "**Resize a part from its sketch.** SolidCraft’s guide says changing a dimension updates the features that depend on it.",
-          "**Take a part to your slicer.** SolidCraft lists STL and 3MF export, and several users describe making parts to print.",
-          "**Designs save locally from Agent-Native.** In Agent-Native on a Mac, ⌘S keeps the design inside SolidCraft, while File > Download design saves a .sc file that reopened with the solid body intact.",
+          "**Resize a part from its sketch.** SolidCraft describes how changing one dimension updates the features that depend on it.",
+          "**Use your own slicer.** SolidCraft supports STL and 3MF exports, though we haven’t tested those exports ourselves.",
+          "**Keep a copy on your Mac.** When we reopened the design we’d downloaded, the solid body was intact.",
           "**You can connect an AI assistant.** The built-in chat panel needs the desktop app, and one user modeled a part from a pencil sketch using Codex through MCP.",
         ],
         bad: [
@@ -202,8 +202,9 @@ export const solidworksAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Ask for a STEP copy before you lose access to SOLIDWORKS.** Both free apps opened our STEP file, but neither opened any of our native parts.",
-          "**Edits and add-ons can still break.** On Linux, resizing a motor mount dropped a rounded-edge reference, another file failed during migration, and the free SheetMetal add-on needed manual installation.",
-          "**Some users prefer the feel of SOLIDWORKS.** One user reports random crashes in version 1.0, and another prefers SOLIDWORKS’s polish and feel.",
+          "**Check rounded edges after resizing.** Our motor mount kept its new size, but one rounded edge lost its reference.",
+          "**Older files can be hard to reopen.** One part failed to convert before we could edit it.",
+          "**Some users prefer the feel of SOLIDWORKS.** One found FreeCAD less polished, and another reported occasional crashes.",
         ],
         quotes: [
           {
@@ -285,7 +286,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Native files" },
             { status: "verified", text: "Sketch tree intact" },
-            "Standard is listed at $2,820 a year in the US.",
+            "You can revise the original sketches, change how parts fit together and step back through the design history.",
           ],
         },
         {
@@ -296,7 +297,7 @@ export const solidworksAlternatives: AlternativesGuide = {
               text: "STEP shape only; SLDPRT 0 of 10, opening only",
             },
             { status: "partial", text: "Own timeline, rigid imports" },
-            "Its file guide lists no native SOLIDWORKS reader. **Imported assemblies start rigid** until you unlock them and add joints.",
+            "**Imported assemblies start rigid.** Unlock the parts and add joints where you need movement.",
           ],
         },
         {
@@ -307,12 +308,12 @@ export const solidworksAlternatives: AlternativesGuide = {
               text: "STEP in; SLDPRT 0 of 10, opening only",
             },
             { status: "partial", text: "17 of 20 files passed" },
-            "After a script saved and reopened 20 files in six formats in FreeCAD on Linux, **17 passed the geometry checks**. Both IGES files opened as surfaces, so we couldn’t edit them as solid parts.",
+            "**17 of 20 files kept their shape** when we saved and reopened them in FreeCAD on Linux. Both IGES files opened as surfaces, so we couldn’t edit them as solid parts.",
           ],
         },
       ],
     },
-    body: "**Use STEP for the shape and send a drawing if colors matter.** Two parts lost colors when we rounded their edges in FreeCAD.\n\nFreeCAD showed the names of the parts in a robotic hand. That file came from Open CASCADE, so don’t rely on names surviving a SOLIDWORKS export.",
+    body: "**Use STEP for the shape and send a drawing if colors matter.** Two parts lost colors when we rounded their edges in FreeCAD.\n\nWe haven’t checked whether part names survive a SOLIDWORKS export.",
     evidence: {
       label: "What SolidCraft keeps from a STEP file",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
