@@ -211,7 +211,6 @@ export function GradeTable({
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
   /** The feature table renders on this translated page, so its links are live. */
   matrixLive?: boolean;
-  /** Plain note shown directly beneath the table when grades come from separate tests. */
   notice?: string | undefined;
   /** More to know about these grades, in the reader’s language. */
   notes?: string[];

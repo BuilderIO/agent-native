@@ -183,7 +183,7 @@ export function fitScore(row: RankedApp, weights: Weights) {
     values,
     ...overallGrade(values, weights, {
       compares,
-      separate: compatibility?.separate,
+      separate: Boolean(compatibility?.separate),
     }),
     project,
     total,
