@@ -2,7 +2,7 @@
 export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   excalidraw: [
     "Excalidraw is a shared whiteboard for sketches, flowcharts and wireframes. Its hand-drawn lines give even a neatly organized diagram the feel of a work in progress.",
-    "That roughness is useful in a design review. Teammates can draw over a screen, suggest a different path or move a whole section while everyone watches. You can keep an editable copy of the board after the session ends.",
+    "In a design review, teammates can draw over a screen, suggest a different path or move a whole section while everyone watches. You can keep an editable copy after the session ends.",
   ],
   openpencil: [
     "OpenPencil is a design editor that opens Figma files on your computer. You can explore a new direction in a local copy while your team keeps working in the original.",
@@ -42,7 +42,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   drawdb: [
     "drawDB is a free, open-source diagram editor for planning a database. Draw tables on a canvas or start with the SQL that creates them.",
     "For an online shop, link each order to a customer, then add a table for the items in each order. Inspect the SQL that drawDB generates to see how the tables fit together.",
-    "You can work without an account. Your diagrams stay in this Agent-Native Desktop profile, so export a copy before switching computers. Editing together in real time requires a paid plan.",
+    "You can work without an account, but editing together in real time requires a paid plan. Your diagrams stay in this Agent-Native Desktop profile, so export a copy before switching computers.",
   ],
   zen: [
     "Zen is a free browser built on Firefox that keeps each project’s tabs in its own workspace. Put a reference beside your draft in Split View, with up to four pages in one window, or open a link in Glance for a quick look without losing your place.",
@@ -51,7 +51,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   dbeaver: [
     "DBeaver Community is a free, open-source SQL editor for working with several databases in one window. You can browse tables, run queries and move data between PostgreSQL, MySQL, SQLite and other databases.",
-    "To find a customer’s orders in an unfamiliar database, open the diagram and follow the line between the two tables. It shows which columns to join. If you spot a mistake in a row, you can preview the SQL for your edit before you save it.",
+    "To find a customer’s orders, follow the line between the two tables in the diagram to see which columns to join. If you spot a mistake in a row, you can preview the SQL for your edit before saving it.",
     "Agent-Native opens DBeaver in a separate workspace, so your existing connections stay untouched. Charts of query results require a paid edition.",
   ],
   audacity: [
@@ -153,11 +153,11 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   cadcraft: [
     "CADCraft is a free, open-source drafting app for 2D plans and technical drawings. You can place each line by its coordinates and add dimensions for the person building the part.",
-    "For a panel with mounting holes, draw the outline and circles, then fill the panel with a hatch pattern. The holes stay clear, and you can adjust the pattern later in the DXF file.",
-    "Agent-Native installs the web edition, which is still in pre-alpha. It can’t open DWGs or link other drawings, so ask for DXF files. There’s no autosave. Save your work before closing the tab.",
+    "A hatch pattern can fill a panel while leaving the mounting holes clear. You can still adjust the pattern after reopening the DXF.",
+    "Agent-Native installs the pre-alpha web edition, which can’t open DWGs or link other drawings. Ask for a DXF and save before closing the tab because there’s no autosave.",
   ],
   graphviz: [
-    "Graphviz Online turns a list of connections into a diagram. It’s useful for mapping which parts of a project depend on each other. You write the connections in a text language called DOT, and Graphviz arranges the boxes and arrows.",
+    "Graphviz Online draws diagrams of connections, such as the dependencies in a software project. You describe the connections in a text language called DOT, and Graphviz arranges the boxes and arrows.",
     "To map a software release, connect the build step to the tests and the tests to the release. If two sets of tests can run in parallel, give each its own arrow from the build step.",
     "Keep a copy of your DOT text. Fix any error before reloading or you can lose your latest changes without warning.",
   ],
@@ -168,8 +168,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   mermaid: [
     "Mermaid Live Editor turns text into diagrams for documentation. Write the steps in a flowchart or the messages in a sequence diagram, and the editor lays them out as you type.",
-    "To explain a password reset, start with the request and the email that follows. Add a step for an expired link and the diagram makes room for it. You can download a PNG or SVG without an account.",
-    "Keep the text alongside the picture for future edits. If you make a typo, the last diagram can stay on screen, dimmed. Fix the marked line before sharing it.",
+    "In a password reset diagram, you can add a step for an expired link and the editor makes room for it. You can download a PNG or SVG without an account.",
+    "Keep the text alongside the picture for future edits. A typo can leave the previous diagram on screen, dimmed, so fix the marked line before sharing it.",
   ],
   solidcraft: [
     "SolidCraft is a free, open-source CAD app for designing mechanical parts to 3D print. Start with a measured sketch and give it thickness to make a solid.",
@@ -179,7 +179,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   texturecraft: [
     "TextureCraft is a free, open-source app for painting directly on 3D models. Layers and masks let you decide where each material shows through.",
     "For a well-used camera, add a metal layer, hide it with a black mask and apply the edge wear generator. Metal peeks through around the lens rim without you tracing every edge by hand.",
-    "Agent-Native installs the web edition, which is still in alpha. Start with a project you can afford to redo. TextureCraft can’t open Substance 3D Painter’s SPP files.",
+    "Agent-Native installs the web edition, which is still in alpha and can’t open Substance 3D Painter’s SPP files. Start with a project you can afford to redo.",
   ],
   jsoncrack: [
     "JSON Crack turns nested data into an interactive diagram. If you work with web services, you can follow the branches of a long JSON response to see which values belong together.",
