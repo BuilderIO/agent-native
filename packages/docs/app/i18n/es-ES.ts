@@ -1276,9 +1276,9 @@ const esES = {
     modsShelf: "Mods gratis",
     title: "Apps que se adaptan a cada persona.",
     tagline:
-      "Apps gratuitas de código abierto que puedes hacer tuyas. Dile a tu agente de IA qué cambiar o instala mods de la comunidad. Funciona con tu plan de Claude o ChatGPT.",
+      "Apps gratuitas, incluidas apps de código abierto que puedes hacer tuyas. Dile a tu agente de IA qué cambiar o instala mods de la comunidad. Funciona con tu plan de Claude o ChatGPT.",
     demo: "Instala dos mods en FigCraft y pide a Claude una herramienta para editar solo el texto.",
-    appsPageTitle: "Apps gratuitas de código abierto que puedes personalizar",
+    appsPageTitle: "Apps gratuitas, la mayoría de código abierto",
     browseAll: "Ver todas las aplicaciones",
     mods: "Mods gratuitos",
     framework:
@@ -1287,7 +1287,7 @@ const esES = {
     apps: "Aplicaciones",
     reviews: "Análisis",
     intro:
-      "Explora apps gratuitas y de código abierto en las que puedes personalizar cualquier parte.",
+      "Explora apps gratuitas, la mayoría de código abierto, y descubre cuáles puedes cambiar con mods.",
     search: "Buscar aplicaciones",
     results: "Resultados",
     more: "Más aplicaciones",
@@ -1386,7 +1386,7 @@ const esES = {
         "Convierte texto DOT en diagramas que se actualizan mientras escribes.",
       memos: "Apunta notas y encuéntralas por etiqueta.",
       "open-webui":
-        "Chatea con los modelos de IA que conectes, en un espacio privado.",
+        "Chatea con modelos de IA en tu propio ordenador o de un proveedor que conectes.",
       zen: "Un navegador basado en Firefox con espacios de trabajo y vistas divididas.",
       syncthing:
         "Mantén tus carpetas sincronizadas con tus otros dispositivos, de forma privada.",
