@@ -12,7 +12,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
     },
     {
-      text: "LibreOffice Calc picture: The same Excel file opened in LibreOffice Calc. The bars and numbers carry over, under a different set of toolbars. Striped bars are filled in solid here too.",
+      text: "LibreOffice Calc showing the Project Planner Excel file. The striped bars appear solid.",
     },
   ],
   lead: "**Google Sheets is hard to beat when several people work in one spreadsheet.** For a sheet only you use, a free app that keeps Excel files on your computer can do the job, as long as your formulas survive the move.",
@@ -26,7 +26,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       intro:
         "Google Sheets opens in a browser tab and saves as you type, so **there’s nothing to install and no file to email around**.",
       good: [
-        "**Sharing is far ahead of the free alternatives.** One link lets you choose who can edit, comment or only view, and everyone sees changes as they’re typed. Neither app here offers that for free.",
+        "**Sharing is far ahead of the free alternatives.** One link lets you choose who can edit, comment or only view, and everyone sees changes as they’re typed. None of these three apps offers that for free.",
         "**Mistakes are easy to undo.** Version history keeps earlier copies of the sheet, so you can bring back last week’s numbers after a bad edit.",
         "**It’s free for personal use**, so the apps here don’t win on price.",
       ],
@@ -319,8 +319,8 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           },
           {
             q: "Will Calc change my codes into dates?",
-            a: "In our test, Calc kept both MAR1 and 1-2 as text.",
-            sources: [["How we tested the files", "#scoring"]],
+            a: "In our Excel comparison, Calc kept both MAR1 and 1-2 as text.",
+            sources: [["Our Excel comparison", "/apps/alternatives/excel/"]],
           },
         ],
       },
