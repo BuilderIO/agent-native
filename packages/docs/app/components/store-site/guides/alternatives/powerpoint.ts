@@ -1,4 +1,10 @@
-import { clipSlide, deckcraftEditClip, deckcraftTransitions, openslideDeck, openslideNotes } from "../clips";
+import {
+  clipSlide,
+  deckcraftEditClip,
+  deckcraftTransitions,
+  openslideDeck,
+  openslideNotes,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress } from "../works";
 
@@ -200,7 +206,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     openslide: {
       intro:
-        "Open Slide is a free browser slide editor whose terminal version lets an AI agent write the slides as code.",
+        "Open Slide is free and suits new decks. Edit by hand in Agent-Native or use the terminal edition for an AI draft.",
       slides: [
         clipSlide(openslideDeck),
         clipSlide(openslideNotes),

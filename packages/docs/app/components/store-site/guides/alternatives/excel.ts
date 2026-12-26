@@ -160,7 +160,7 @@ export const excelAlternatives: AlternativesGuide = {
     },
     gridcraft: {
       intro:
-        "A free, open-source spreadsheet that looks **so much like Excel you may check the title bar**.",
+        "GridCraft is a free, open-source spreadsheet with a familiar Excel layout. **Keep Excel if you rely on macros.**",
       slides: [
         clipSlide(gridcraftEdit),
         clipSlide(gridcraftFill),
@@ -343,7 +343,7 @@ export const excelAlternatives: AlternativesGuide = {
     },
     univer: {
       intro:
-        "A free spreadsheet for the browser that **developers can put inside their own web apps**.",
+        "Developers can embed Univer Sheets in a web app for free. Opening and saving Excel files costs extra.",
       slides: [
         {
           src: "/store-preview/workflows/office-univer.webp",

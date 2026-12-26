@@ -97,7 +97,7 @@ export const pitchAlternatives: AlternativesGuide = {
     deckcraft: {
       keepsWindow: true,
       intro:
-        "The pictures here show DeckCraft for Mac. Get installs the web edition, which can’t use the fonts installed on your computer. That matters if you have to match a company template.",
+        "DeckCraft edits PowerPoint files. The pictures show the Mac app. Get installs the web edition, which can’t use your computer’s fonts to match a company template.",
       slides: [
         {
           src: "/store-preview/apps/deckcraft-clip.webp",
@@ -189,7 +189,7 @@ export const pitchAlternatives: AlternativesGuide = {
     },
     openslide: {
       intro:
-        "Open Slide is a free browser slide editor whose terminal version lets an AI agent write the slides as code.",
+        "Open Slide is free and suits new decks. Edit by hand in Agent-Native or use the terminal edition for an AI draft.",
       slides: [
         clipSlide(openslideDeck),
         clipSlide(openslideNotes),

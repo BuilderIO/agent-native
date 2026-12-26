@@ -191,7 +191,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     },
     univer: {
       intro:
-        "A free, open-source spreadsheet that **developers can put inside their own web apps**.",
+        "Univer Sheets is a free, open-source spreadsheet for developers building a web app. Live editing costs extra.",
       slides: [
         {
           src: "/store-preview/workflows/office-univer.webp",
