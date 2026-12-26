@@ -57,7 +57,7 @@ export const zen: AppGuide = {
           app: "Arc spaces, folders and pinned tabs",
           cells: [
             { status: "unknown", text: "Documented, not tried here" },
-            "Zen’s release notes and code describe this import. Choose “All profiles” if you used more than one. We couldn’t try the import ourselves.",
+            "Zen’s release notes and code describe this import. Choose “All profiles” if you used more than one. \n\nWe couldn’t try the import ourselves.",
           ],
         },
         {
@@ -83,7 +83,7 @@ export const zen: AppGuide = {
     },
   },
   takeaway:
-    "**Try Zen if you want your Arc sidebar back.** Start with one project and check the sites and sign-ins you need for it.\n\nKeep a second browser if you watch protected video on Mac or Windows or need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
+    "**Try Zen if you want your Arc sidebar back.** Start with one project and check the sites and sign-ins you need for it.  Keep a second browser if you watch protected video on Mac or Windows or need a Chrome extension with no Firefox equivalent.  \n\nIf you want the same browser on your phone and computer, try Brave instead.",
   feedback:
     "Zen’s feature grade compares it with Arc. The Chrome guide uses a different checklist.",
   original: "arc",
@@ -100,7 +100,7 @@ export const zen: AppGuide = {
       " shows which tabs it skips.",
     ],
     [
-      "Last updated December 2026. This review covers Zen 1.27.1b for Mac. We used Zen’s documentation and release notes for sign-ins and streaming. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup.",
+      "Last updated December 2026. This review covers Zen 1.27.1b for Mac. \n\nWe used Zen’s documentation and release notes for sign-ins and streaming. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup.",
     ],
   ],
   stories: [
@@ -184,7 +184,7 @@ export const zen: AppGuide = {
         },
         {
           text: [
-            "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b. We didn’t check this in 1.27.1b.",
+            "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b. \n\nWe didn’t check this in 1.27.1b.",
           ],
         },
       ],
@@ -222,7 +222,7 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "**Keep a second browser for Netflix on Mac or Windows.** Zen’s FAQ says the release we reviewed can’t play protected video from Netflix or Prime Video. Its release notes describe a fix in the preview version. We didn’t try it.",
+            "**Keep a second browser for Netflix on Mac or Windows.** Zen’s FAQ says the release we reviewed can’t play protected video from Netflix or Prime Video. Its release notes describe a fix in the preview version. \n\nWe didn’t try it.",
           ],
         },
       ],
@@ -231,7 +231,7 @@ export const zen: AppGuide = {
   questions: [
     [
       "How do I recover tabs I didn’t pin in Arc?",
-      "Open Arc and export the list of links from the signed-out screen. Keep the list while you check your new spaces. It leaves out passwords, so check you can sign in to the sites you need too.",
+      "Open Arc and export the list of links from the signed-out screen. Keep the list while you check your new spaces. \n\nIt leaves out passwords, so check you can sign in to the sites you need too.",
       "The Browser Company’s notice",
       "https://arc.net/",
     ],
@@ -308,10 +308,10 @@ export const zen: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Zen is a good choice if you organized your day around Arc’s spaces.** Its release notes and code describe how to bring over folders and pinned tabs. We couldn’t try the import ourselves. Save your unpinned links separately and look for Firefox versions of your Chrome extensions.",
+      "**Zen is a good choice if you organized your day around Arc’s spaces.** Its release notes and code describe how to bring over folders and pinned tabs. We couldn’t try the import ourselves. \n\nSave your unpinned links separately and look for Firefox versions of your Chrome extensions.",
     good: [
       "**Every project can have its own space.** Zen says you can keep the tabs, pins and folders for each project together. Give each space its own container to keep work and personal sign-ins separate.",
-      "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click. In a pinned tab, links to other sites do it without the shortcut.",
+      "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click. \n\nIn a pinned tab, links to other sites do it without the shortcut.",
       "**You can compare pages in one window.** Zen’s split view fits up to four pages. For reading two drafts side by side, start with two.",
       "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
     ],
@@ -319,7 +319,7 @@ export const zen: AppGuide = {
       "**Plan on another browser for streaming.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed.",
       "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all.",
       "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account.",
-      "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong. Try Zen with a normal day’s tabs before you commit.",
+      "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong. \n\nTry Zen with a normal day’s tabs before you commit.",
     ],
   },
 };
