@@ -1,10 +1,8 @@
-import { indesignTrial } from "../indesign-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const indesign: GuideData = {
   slug: "indesign",
-  trial: indesignTrial,
   grid: {
     apps: ["Adobe InDesign", "DesignCraft", "Scribus"],
     rows: [

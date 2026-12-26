@@ -1,5 +1,7 @@
 # InDesign and DesignCraft speed test
 
+We’re checking this test again. Its times don’t count toward any grade for now.
+
 December 25, 2026. We timed each app on its own Mac mini of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2). The two Macs were within 5% of each other in our standard speed check. We used Adobe InDesign 2027 (22.0.1.10) and DesignCraft 0.22.0 in Google Chrome 159 with an empty profile.
 
 The book is a 69.8 MB IDML file with its pictures inside, made from a 28-page booklet repeated four times. These results cover only this one book. We haven’t timed InDesign’s own INDD format.

@@ -1085,10 +1085,22 @@ export const gradeReasons: Partial<
     VectorCraft: {},
   },
   "alternatives/indesign": {
+    "Adobe InDesign": {
+      Performance: {
+        sentence:
+          "We’re checking our speed test of InDesign and DesignCraft again, so we’ve removed their speed grades for now.",
+        status: "Not graded",
+      },
+    },
     DesignCraft: {
       Compatibility: {
         sentence:
           "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
+        status: "Not graded",
+      },
+      Performance: {
+        sentence:
+          "We’re checking our speed test of InDesign and DesignCraft again, so we’ve removed their speed grades for now.",
         status: "Not graded",
       },
     },
@@ -2554,10 +2566,22 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/designcraft": {
+    "Adobe InDesign": {
+      Performance: {
+        sentence:
+          "We’re checking our speed test of InDesign and DesignCraft again, so we’ve removed their speed grades for now.",
+        status: "Not graded",
+      },
+    },
     DesignCraft: {
       Compatibility: {
         sentence:
           "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
+        status: "Not graded",
+      },
+      Performance: {
+        sentence:
+          "We’re checking our speed test of InDesign and DesignCraft again, so we’ve removed their speed grades for now.",
         status: "Not graded",
       },
     },

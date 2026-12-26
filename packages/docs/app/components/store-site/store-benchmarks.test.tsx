@@ -799,8 +799,6 @@ it("updates the ranking without inventing scores for apps with no weighted evide
       performance === null ? [] : [[app, performance.toFixed(1)]],
     ),
   ).toEqual([
-    // oracle-change: DesignCraft was timed against InDesign on December 25.
-    ["DesignCraft", "100.0"],
     // oracle-change: Squoosh and MAZANOKE were timed on December 25.
     ["Squoosh", "75.5"],
     // oracle-change: Illustrator joined the map test on December 25, which moved SVG-Edit from 80.9 to 80.7.

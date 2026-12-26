@@ -1,5 +1,4 @@
 import { clipSlide } from "../clips";
-import { indesignPerformance } from "../indesign-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -63,7 +62,6 @@ export const designcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**For personalized mailings, start in the desktop app.** DesignCraft’s guide shows how Data Merge fills a layout from a CSV file. In the 0.22.0 web edition, Select Data Source opened no file picker, so we couldn’t choose our CSV. **You still need InDesign to save .indd files, build one index across several chapters or collect comments through a link.**",
-  performance: indesignPerformance.summary,
   compatibility: {
     heading: "Can you send DesignCraft work back to InDesign?",
     table: {
