@@ -964,10 +964,10 @@ it("shows 20 apps first, then all of them in place", () => {
   expect(view.queryByRole("button", { name: /^Show all/ })).toBeNull();
   // The first new app takes the focus, and the page doesn’t scroll to it.
   expect(focus.mock.calls).toEqual([[{ preventScroll: true }]]);
-  expect(
-    document.activeElement?.closest("tr")?.cells.item(0)?.textContent,
-    // oracle-change: Two apps can share a rank, so the 21st row may not say 21.
-  ).toBe(all.at(20)?.rank);
+  // oracle-change: Tied scores can give the 21st app the same rank as the 20th.
+  expect(document.activeElement).toBe(
+    view.container.querySelectorAll("tbody th a").item(20),
+  );
   focus.mockRestore();
   // Another weight changes the order and keeps every app in view.
   fireEvent.change(view.getByRole("slider", { name: "Development" }), {

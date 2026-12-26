@@ -1,4 +1,5 @@
 import { illustratorPerformance } from "../illustrator-performance";
+import { clipSlide, vectorcraftLogoClip } from "../clips";
 import type { AppGuide } from "../types";
 import { works } from "../works";
 
@@ -23,6 +24,7 @@ export const vectorcraft: AppGuide = {
     height: 800,
   },
   slides: [
+    clipSlide(vectorcraftLogoClip),
     {
       src: "/store-preview/apps/vectorcraft.webp",
       alt: "The Neon Drive poster in VectorCraft with the title selected",

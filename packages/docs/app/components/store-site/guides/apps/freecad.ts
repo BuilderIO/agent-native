@@ -1,4 +1,4 @@
-import { clipSlide, freecadBracket } from "../clips";
+import { clipSlide, freecadBracket , freecadExploded} from "../clips";
 import { solidworksPerformance } from "../solidworks-performance";
 import type { AppGuide } from "../types";
 import { works } from "../works";
@@ -37,6 +37,7 @@ export const freecad: AppGuide = {
     alt: "A red and black 3D printer toolhead on a rail in FreeCAD, with its parts listed on the left",
   },
   slides: [
+    clipSlide(freecadExploded),
     {
       src: "/store-preview/guides/freecad-review/extruder.webp",
       alt: "A red and black 3D printer toolhead on a rail in FreeCAD, with its parts listed on the left",
