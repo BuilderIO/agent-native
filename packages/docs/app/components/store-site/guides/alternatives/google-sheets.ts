@@ -17,7 +17,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       text: "Excel template: Microsoft",
     },
   ],
-  lead: "**GridCraft and LibreOffice Calc suit spreadsheets you keep on your own computer.** Stay with Google Sheets for shared budgets, live updates from other files or a team that needs to undo changes.",
+  lead: "Your team shares a budget that pulls prices from another spreadsheet. If you move it off Google Sheets, **will the numbers still update for everyone**?",
   overview:
     "GridCraft suits spreadsheets only you use, kept as Excel files on your computer. **Univer Sheets is for developers who want a spreadsheet inside their own app.** LibreOffice Calc is the free spreadsheet in the LibreOffice suite, for Excel files you keep yourself.",
   original: {

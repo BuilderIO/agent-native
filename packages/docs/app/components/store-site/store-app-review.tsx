@@ -100,16 +100,11 @@ function Points({
   );
 }
 
-/** The app’s questions in one list. A wide screen has their heading beside it. */
 function Questions({ items }: { items: AppReviewText["questions"] }) {
   return (
-    <div
-      className={
-        "min-w-0 pt-5 lg:col-span-2 lg:grid lg:grid-cols-subgrid " + rule
-      }
-    >
-      <h4 className={heading}>{copy.questions}</h4>
-      <div className="min-w-0 max-lg:mt-1 lg:-mt-4 [&>details:last-child]:border-b-0">
+    <div className={"min-w-0 pt-5 lg:col-start-1 " + rule}>
+      <h4 className={heading + " mb-1"}>{copy.questions}</h4>
+      <div className="min-w-0 [&>details:last-child]:border-b-0">
         {items.map(({ q, a, sources }) => (
           <GuideQuestion key={q} question={q}>
             <div className={body + " max-w-3xl pb-4"}>
@@ -227,12 +222,6 @@ export function MoreQuotes({
   );
 }
 
-/**
- * One app as a short review: a picture, its grades and quotes beside the words.
- * The questions go under both columns, so either one can run long. On a phone
- * the grades follow the picture, the quotes follow the words, and the button is
- * last.
- */
 export function AppReview({
   text,
   slides,
@@ -268,11 +257,8 @@ export function AppReview({
     <div
       id={heard ? undefined : feedbackId}
       className={
-        "min-w-0 scroll-mt-32 pt-5 " +
-        (hasGallery
-          ? "lg:mb-6 lg:pt-0 lg:[border-top-width:0] "
-          : "lg:col-start-1 ") +
-        rule
+        "min-w-0 scroll-mt-32 " +
+        (hasGallery ? "lg:mb-6" : "lg:col-start-2 lg:row-start-1")
       }
       onClick={(event) => {
         // The User feedback grade goes to the quotes and opens the rest. A
@@ -289,7 +275,7 @@ export function AppReview({
     <div
       id={feedbackId}
       className={
-        "min-w-0 scroll-mt-32 " + (hasGallery ? "lg:mt-6" : "lg:col-start-1")
+        "min-w-0 scroll-mt-32 " + (hasGallery ? "lg:mt-6" : "lg:col-start-2")
       }
     >
       <h4 className={heading + " mb-2.5"}>{copy.feedback}</h4>
@@ -307,34 +293,13 @@ export function AppReview({
   return (
     <div
       className={
-        "mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] " +
+        "mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] " +
         (hasGallery ? "" : "lg:grid-rows-[auto_1fr] ") +
         "lg:items-start lg:gap-x-11"
       }
     >
-      {/* On desktop only the picture sticks on the left, below the 64px
-          header and 54px section bar (plus a gap), bounded by this app and
-          only while its measured height fits the window. Grades, words, user
-          feedback and buttons scroll beside it, and the questions follow
-          below both. On a phone the wrappers are contents, so the order is
-          picture, grades, words, feedback, questions, buttons. */}
-      {hasGallery && (
-        <div className="min-w-0 lg:col-start-1 lg:self-stretch">
-          <div
-            ref={galleryRef}
-            className={galleryFits ? "lg:sticky lg:top-[130px]" : undefined}
-          >
-            <InterfaceGallery slides={gallery} largeThumbs />
-          </div>
-        </div>
-      )}
-      {/*
-        With no picture, grades and user feedback are on the left and the
-        words on the right. With a picture, all of them share the right
-        column: grades, words, then feedback.
-      */}
       {hasGallery ? (
-        <div className="contents lg:col-start-2 lg:row-start-1 lg:block">
+        <div className="contents lg:col-start-1 lg:row-start-1 lg:block">
           {gradesBlock}
           <VerdictText verdict={text} />
           {feedbackBlock}
@@ -343,19 +308,26 @@ export function AppReview({
       ) : (
         <>
           {gradesBlock}
-          <div className="contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block">
+          <div className="contents lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:block">
             <VerdictText verdict={text} />
             {actionsBlock}
           </div>
           {feedbackBlock}
         </>
       )}
+      {hasGallery && (
+        <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:self-stretch">
+          <div
+            ref={galleryRef}
+            className={galleryFits ? "lg:sticky lg:top-[130px]" : undefined}
+          >
+            <InterfaceGallery slides={gallery} largeThumbs />
+          </div>
+        </div>
+      )}
       <MoreQuotes
         {...quotes}
-        className={
-          "pt-5 lg:col-span-2 lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] " +
-          rule
-        }
+        className={"pt-5 lg:col-span-2 lg:grid-cols-2 " + rule}
       />
       {text.questions.length > 0 && <Questions items={text.questions} />}
     </div>

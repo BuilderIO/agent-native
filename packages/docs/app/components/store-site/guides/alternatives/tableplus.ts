@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 export const tableplusAlternatives: AlternativesGuide = {
   slug: "tableplus",
   credits: [{ text: "TablePlus picture: the bars don’t start at zero." }],
-  lead: "**Free TablePlus stops at two tabs.** DBeaver Community and DbGate Community let you keep two tables and the query that joins them open together.",
+  lead: "Two tables and the query that joins them take up three tabs. For anyone used to TablePlus, the challenge is **keeping all three open for free** without cluttering the screen.",
   overview:
     "DBeaver shows PostgreSQL query plans as a tree, and DbGate includes MongoDB and Redis for free. TablePlus keeps a tidier window and can turn a query result straight into a chart on Mac.",
   original: {

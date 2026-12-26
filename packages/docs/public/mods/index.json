@@ -1183,7 +1183,7 @@
       "id": "figcraft-merge-shades",
       "app": "figcraft",
       "title": "Merge shades",
-      "summary": "Turn six nearly identical grays into one consistent fill across the selection.",
+      "summary": "Merge similar fill colors across a selection while keeping intentional differences.",
       "url": "https://www.agent-native.com/apps/mods/figcraft-merge-shades/",
       "status": "source",
       "source": {

@@ -16,7 +16,7 @@ export const cadcraft: AppGuide = {
     "CADCraft’s web app is an option for a 2D plan that won’t go back to AutoCAD, if you can get a DXF. **Keep AutoCAD if a client needs an editable drawing back.**",
   verdict: {
     intro:
-      "**CADCraft is a free, open-source drafting app for making 2D plans you can share as DXF or PDF.** The early web edition that Agent-Native installs lacks DWG support, linked drawings and autosave, so keep AutoCAD for client work that depends on them.",
+      "CADCraft is a free app for drawing 2D plans. If a client sends you a drawing to revise, **can you send it back in a format they can still edit?**",
     good: [
       "**Keep cutouts clear when you hatch a panel.** Our hatch stayed editable when we reopened the DXF and printed in black without filling the holes.",
       "**Walls can line up precisely.** Snap to endpoints, midpoints and line intersections.",
@@ -91,7 +91,7 @@ export const cadcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Consider CADCraft for personal 2D plans that don’t need to go back to AutoCAD.** Ask for DXF files if you start from someone else’s drawing. Save often and keep a backup.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** CADCraft has gaps in Visual LISP support and can’t import AutoCAD’s binary plot styles.",
+    "**Consider CADCraft for personal 2D plans that don’t need to go back to AutoCAD.** Ask for a DXF to edit and send a PDF if the recipient only needs a printout.\n\nThe early version that Agent-Native installs can’t open DWGs or attach linked drawings. There’s no autosave, so save often and keep a backup.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** CADCraft has gaps in Visual LISP support and can’t import AutoCAD’s binary plot styles.",
   feedback:
     "We used CADCraft web 0.21.0 to fill the Jubilee back panel by Joshua Vasquez (CC BY 4.0), print a one-page monochrome A4 PDF and edit the hatch after reopening the DXF. We also tried attaching a DWG and a DXF as references.",
   method: [

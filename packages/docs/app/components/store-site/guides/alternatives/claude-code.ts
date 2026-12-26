@@ -8,7 +8,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       text: "Codex CLI pictures: earlier tries failed, and one broke the code.",
     },
   ],
-  lead: "**OpenCode** offers free models and a choice of providers. **Codex CLI** can use a supported ChatGPT plan, API credit or a local model.",
+  lead: "Claude Code ties you to Anthropic’s models and subscription. **Can a free alternative with your own model choice do the same coding jobs?**",
   overview:
     "**All three edit your project, run its tests and show what changed without leaving the conversation.** Claude Code can do this beside your file in VS Code, and OpenCode in its desktop app. Codex CLI works in a terminal, and its makers say you can also continue in its desktop app or on Codex Cloud.",
   original: {

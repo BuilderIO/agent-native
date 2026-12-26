@@ -35,7 +35,7 @@ export const shotcut: AppGuide = {
   ],
   verdict: {
     intro:
-      "Shotcut is a free editor for **tutorials, talking heads and family films you’ll finish yourself**. Keep Premiere Pro if people send you projects or you film with several cameras.",
+      "Shotcut is a free video editor that leaves out some of what you pay for in Premiere Pro. **Would you miss any of it?** A long project, a second camera or a title that follows someone is where you’d find out.",
     good: [
       "**You can open a clip and start cutting.** Shotcut’s feature list describes editing without an import step and mixing sizes and frame rates on one timeline.",
       "**Captions are included.** Its makers say Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. You can fix the words, then burn them into the picture or save them as a separate file.",
@@ -110,7 +110,7 @@ export const shotcut: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Shotcut if you make your own videos from start to finish.** It’s a good fit for tutorials, talking heads, school projects and family films.\n\nMake one short video in it, watch the whole export, and only then cancel anything.\n\n**Stay with Premiere Pro if other people send you projects**, if you film with several cameras, or if your titles and graphics come from After Effects.\n\n**Stay with Final Cut Pro if you rely on its magnetic timeline**, its multicam or its footage search. If you want a free editor with multicam, Kdenlive’s manual describes switching angles during playback, but we haven’t tried it.",
+    "**Choose Shotcut if you make your own videos from start to finish.** It’s a good fit for tutorials, talking heads, school projects and family films.\n\nMake one short video in it, watch the whole export, and only then cancel anything.\n\n**Stay with Premiere Pro if other people send you projects**, if you film with several cameras, or if your titles and graphics come from After Effects. Shotcut can’t open Premiere projects.\n\n**Stay with Final Cut Pro if you rely on its magnetic timeline**, its multicam or its footage search. If you want a free editor with multicam, Kdenlive’s manual describes switching angles during playback, but we haven’t tried it.",
   feedback:
     "Most of Shotcut’s user feedback comes from Linux app store reviews and Hacker News.",
   method: [

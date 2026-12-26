@@ -12,7 +12,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordAlternatives: AlternativesGuide = {
   slug: "word",
-  lead: "**LibreOffice Writer suits long reports**, while WordCraft puts familiar Word tools within easy reach. Try ONLYOFFICE for shared drafts or GenOffice Docs for AI editing, but keep Word if a contract depends on exact page breaks or Word macros.",
+  lead: "A colleague asks you to check a clause on page 12 of a contract. If you open it in a free alternative to Word, **will page 12 still mean the same thing to both of you**?",
   overview:
     "LibreOffice Writer lets you manage a long report from its sidebar, while WordCraft puts familiar tabs and styles within reach. ONLYOFFICE lets a team work on one shared copy online. GenOffice Docs can show an AI assistant’s edits as tracked changes, according to its makers. All four are free on Mac, Windows and Linux. **Check tracked changes, footnotes and page breaks in the editor your readers use.**",
   original: {

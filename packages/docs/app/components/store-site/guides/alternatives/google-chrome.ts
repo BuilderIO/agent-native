@@ -11,7 +11,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       text: "Brave’s Shields panel shows 0 blocked because this is our own test page.",
     },
   ],
-  lead: "Neither Brave nor Zen syncs through your Google Account. Keep Chrome available until you’ve checked your passwords and bookmarks in the new browser.",
+  lead: "Chrome is familiar, and tied to your Google Account. **Can Brave or Zen take over your everyday browsing without losing what matters?**",
   overview:
     "Brave uses the same extension store as Chrome and blocks third-party ads from the start. **Zen gives each project its own space, but needs Firefox add-ons**.",
   original: {

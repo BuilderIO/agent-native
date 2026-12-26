@@ -12,13 +12,13 @@ export const univer: AppGuide = {
   edition:
     "Reviewed December 2026 · Univer Sheets 1.6.3 · Compared with Microsoft Excel",
   intro:
-    "Univer Sheets puts a spreadsheet inside your web app. Here’s what’s free and **which everyday Excel tools you’d have to pay for**.",
+    "Univer Sheets lets you build a spreadsheet into your app. For a quote form, **the difference between free and paid** may come down to what customers want to download.",
   choice: "A free, open-source spreadsheet for developers",
   reason:
     "Univer Sheets puts a working spreadsheet inside your own web app, free for commercial use. Excel files, charts, PivotTables and live editing are commercial features.",
   verdict: {
     intro:
-      "**Univer Sheets is a free spreadsheet editor developers can build into an app.** It suits price lists, quotes and order forms, but opening and saving Excel files requires a commercial plan starting at $99 a month.",
+      "Univer Sheets lets you build a spreadsheet into your app. For a quote form, **the difference between free and paid** may come down to what customers want to download.",
     good: [
       "**It works inside your own page.** Developers can embed a spreadsheet in a web page and choose where to save the data.",
       "**The core is free, even in a product you sell.** That covers formulas, sorting, filtering, comments and color rules.",
@@ -233,7 +233,7 @@ export const univer: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits.\n\nBudget for the commercial version if they’ll expect charts or Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** Univer lists opening and saving Excel files as paid features.\n\nIf you want to stop paying for Excel, start with our guide to Excel alternatives instead.",
+    "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits.\n\nBudget for a commercial plan if they need charts or want to open and save Excel files. Paid plans start at $99 a month.\n\n**Stay with Excel if you just need a spreadsheet.**\n\nIf you want to stop paying for Excel, start with our guide to Excel alternatives instead.",
   feedback: "We don’t count bug reports here.",
   method: [
     [

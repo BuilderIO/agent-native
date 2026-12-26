@@ -51,7 +51,7 @@ export const kdenlive: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Kdenlive brings editing, color and sound together without a subscription.** It suits people who finish their own videos and want room to grow. Keep Premiere Pro if you pass editable projects back and forth, because edits don’t travel safely between the two.",
+      "Kdenlive is a free video editor with color, sound and captions on one timeline. Dropping the subscription is tempting, but **can you trust it with a project you can’t afford to lose?**",
     good: [
       "**It covers the whole edit.** Kdenlive’s manual takes you through trimming, switching between cameras, balancing color, adding captions and mixing sound, all in one free app. Nothing waits behind a paid version.",
       "**You can change computers and keep going.** Kdenlive runs on Windows, Mac and Linux. Premiere Pro doesn’t run on Linux, and Final Cut Pro only runs on Apple devices.",
@@ -142,7 +142,7 @@ export const kdenlive: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Kdenlive if you make your own videos from start to finish** and want to stop renting an editor. It’s also the natural next step when a simple editor starts to feel small.\n\nMake one real video in it before you cancel anything.\n\n**Stay with Premiere Pro if clients or coworkers send you its projects**, or if your work leans on After Effects.\n\n**Stay with Final Cut Pro if you love its magnetic timeline**, because Kdenlive has nothing like it.\n\n**Stay with CapCut if you edit on your phone** or start from its ready-made videos.",
+    "**Choose Kdenlive if you make your own videos from start to finish** and want to stop renting an editor. It’s also the natural next step when a simple editor starts to feel small.\n\nMake one real video in it before you cancel anything.\n\n**Stay with Premiere Pro if clients or coworkers send you its projects**, or if your work leans on After Effects. Edits don’t travel safely between the two.\n\n**Stay with Final Cut Pro if you love its magnetic timeline**, because Kdenlive has nothing like it.\n\n**Stay with CapCut if you edit on your phone** or start from its ready-made videos.",
   feedback: "Each app’s user feedback sources are listed with its reports.",
   original: "premiere-pro",
   studies: {},

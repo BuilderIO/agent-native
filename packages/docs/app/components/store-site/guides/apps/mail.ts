@@ -13,7 +13,7 @@ export const mail: AppGuide = {
     "Agent-Native Mail is a free, early inbox for the Gmail account you already have, for people who find Gmail’s page too busy and want to move through conversations from the keyboard. Keep Gmail beside it: we haven’t confirmed a phone app, offline mail or several accounts in one list yet, and it is our own app.",
   verdict: {
     intro:
-      "**Try Agent-Native Mail if you want a simpler view of one Gmail account.** You can keep your address, but connecting another app means giving it access to your mail.\n\nWe make Agent-Native Mail.\n\nThis review covers the newer web app, separate from the older open-source version.",
+      "Agent-Native Mail is an early inbox for the Gmail account you already have. We make it. **Can a quieter list handle your mail, or do you still need Gmail beside it?**",
     good: [
       "**You can keep your address.** Our Mail page says you can use the Gmail account you already have.",
       "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply.",
@@ -46,7 +46,7 @@ export const mail: AppGuide = {
   snag: "Agent-Native Mail is still in alpha. Keep Gmail on your phone and check there first if a message seems to be missing.",
   comparison: "Features",
   tradeoff:
-    "**Gmail has filters, a reading pane, its own phone apps and offline mail in Chrome.** Some of those need switching on, and Gmail also summarizes long conversations for free in some languages.\n\nA question mark for Agent-Native Mail means we haven’t confirmed that feature. Gmail’s answers come from Google’s help pages.",
+    "**Gmail has filters, a reading pane, its own phone apps and offline mail in Chrome.** Some of those need switching on, and Gmail also summarizes long conversations for free in some languages.\n\nA question mark for Agent-Native Mail means we haven’t confirmed that feature. Gmail’s answers come from Google’s help pages. We haven’t confirmed a phone app, offline mail or several accounts in one list for Agent-Native Mail yet.",
   compatibility: {
     heading: "Does Agent-Native Mail work with Outlook or several accounts?",
     table: {

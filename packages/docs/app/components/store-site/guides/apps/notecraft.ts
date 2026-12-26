@@ -10,7 +10,7 @@ export const notecraft: AppGuide = {
   description:
     "NoteCraft’s desktop app saves notes in ordinary folders. We tried moving five OneNote notebooks and checked what happened to pictures, handwriting and page dates.",
   intro:
-    "If you like writing anywhere on a OneNote page but want files you can open outside the app, which version of NoteCraft should you get?",
+    "NoteCraft lets you arrange text, pictures and sketches anywhere on a notebook page. Can you **keep a copy you can read outside the app**?",
   edition:
     "Tested December 2026 · NoteCraft 0.0.42 on a Mac (also runs on Windows and Linux, with an Android test version)",
   choice: "A free, open-source notebook much like OneNote",
@@ -32,7 +32,7 @@ export const notecraft: AppGuide = {
   originalLead: "/store-preview/guides/onenote/official-onenote.webp",
   verdict: {
     intro:
-      "**NoteCraft is a free notebook for people who like to arrange text, pictures and sketches anywhere on a page.** Choose NoteCraft’s own desktop app for files you can back up, because we couldn’t export a notebook from Agent-Native.",
+      "NoteCraft lets you arrange text, pictures and sketches anywhere on a notebook page. Can you **keep a copy you can read outside the app**?",
     good: [
       "**You can bring in OneNote notebooks.** The import tool converted every notebook we tried but flagged missing pictures or files in some, so keep the originals.",
       "**You can type anywhere on the page.** Text sits in movable boxes alongside pictures, with notebooks, sections and the ribbon where OneNote users expect them.",
@@ -92,7 +92,7 @@ export const notecraft: AppGuide = {
     },
   },
   takeaway:
-    "**Try NoteCraft’s own desktop app if you mostly type and want local files.** Keep the OneNote originals.\n\nNoteCraft skips password-protected sections and page dates, and we found no way to send an editable notebook back.\n\n**Stay with OneNote if you annotate slides or edit together.** An underline that moves by two lines can change the meaning of a note.",
+    "**Try NoteCraft’s own desktop app if you mostly type and want local files.** We couldn’t export a notebook from NoteCraft in Agent-Native, so keep the OneNote originals.\n\nNoteCraft skips password-protected sections and page dates, and we found no way to send an editable notebook back.\n\n**Stay with OneNote if you annotate slides or edit together.** An underline that moves by two lines can change the meaning of a note.",
   feedback:
     "NoteCraft gets a C for Features. In Agent-Native, Send Page failed to export our notebook, and the app lacks audio recording and section locks.\n\nWe exclude bug reports from the feedback count because people usually file one when something breaks.",
   original: "onenote",

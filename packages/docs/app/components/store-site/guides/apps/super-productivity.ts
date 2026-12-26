@@ -22,7 +22,7 @@ export const superProductivity: AppGuide = {
   slides: [clipSlide(superProductivityPriority)],
   verdict: {
     intro:
-      "**Super Productivity suits someone who finishes the day wondering where the hours went.** Its guide describes a timer on each task, so you can compare time planned with time spent.\n\nTodoist takes less effort if all you need is deadlines.",
+      "Super Productivity puts a timer and a daily plan on each task, so you can compare time planned with time spent. **Is that closer look at your day worth more effort than a simple list of deadlines?**",
     good: [
       "**You can compare your estimate with the time you spent.** Its guide explains time tracking on each task, which helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself.",
@@ -81,7 +81,7 @@ export const superProductivity: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to Super Productivity if you bill by the hour, overfill your days or work mostly at one computer.** Stay with Todoist if you add tasks from your phone all day, or share projects with other people.",
+    "**Switch to Super Productivity if you bill by the hour, overfill your days or work mostly at one computer.** Stay with Todoist if you add tasks from your phone all day, or share projects with other people.\n\nTodoist takes less effort if all you need is deadlines.",
   original: "todoist",
   stories: [
     {

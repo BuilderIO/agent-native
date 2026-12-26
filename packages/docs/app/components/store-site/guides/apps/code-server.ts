@@ -17,7 +17,7 @@ export const codeServer: AppGuide = {
     "VS Code (OSS) is the open-source editor behind VS Code, for people who want the same editor without Microsoft’s own build. Your projects and Git repositories carry over, but extensions come from Open VSX, which lacks some of Microsoft’s most popular tools. Run it inside Agent-Native, or host code-server yourself and use it in a browser.",
   verdict: {
     intro:
-      "**Your code is easy to move. Your tools may be harder to replace.** Both editors open the same folders and Git repositories.\n\nVS Code (OSS) lets you change the layout with mods, but it gets extensions from Open VSX instead of Microsoft’s Marketplace.",
+      "VS Code (OSS) is the open-source editor behind VS Code, with the same editor, your projects and your Git repositories. **Will your extensions and setup feel at home there?**",
     good: [
       "**Coder documents how to copy settings and shortcuts from VS Code.** We haven’t checked which ones work after the move.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
@@ -44,7 +44,7 @@ export const codeServer: AppGuide = {
   snag: "An iPad takes some patience. Adding the editor to the home screen brought back Cmd+N for one person, but switching back from Safari left their keyboard unresponsive.",
   comparison: "Features: can VS Code (OSS) replace VS Code?",
   tradeoff:
-    "**Start with the extensions you use every day.** If you work in a container, you’ll need to set it up yourself and run code-server inside it.\n\nOpen VSX didn’t list Microsoft’s Dev Containers extension. If you just want to edit from a browser now and then, Microsoft offers a web version too.",
+    "**Start with the extensions you use every day.** If you work in a container, you’ll need to set it up yourself and run code-server inside it.\n\nOpen VSX didn’t list Microsoft’s Dev Containers extension. If you just want to edit from a browser now and then, Microsoft offers a web version too. Open VSX is missing some popular Microsoft extensions, including Pylance and Live Share, so check yours first.",
   stories: [
     {
       kind: "story",

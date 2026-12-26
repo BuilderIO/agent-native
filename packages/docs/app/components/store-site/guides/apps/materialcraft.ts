@@ -17,7 +17,7 @@ export const materialcraft: AppGuide = {
     "**Build a surface once and change it with sliders.** Get installs the web edition of MaterialCraft, and anyone can open your project in a browser with no account.",
   verdict: {
     intro:
-      "**MaterialCraft lets game artists build a surface once and vary it with sliders.** It’s a good fit if you need finished texture images, but keep Designer if your team needs adjustable SBSAR files.",
+      "Game artists can build a surface in MaterialCraft and vary it with sliders. **Can a teammate still adjust the finish** once it leaves your hands?",
     good: [
       "**You don’t have to build every part yourself.** MaterialCraft comes with a big library of ready-made parts to connect and adjust.",
       "**A slider can change a whole wall.** Make the stones smaller and the pattern updates on the model.",
@@ -151,7 +151,7 @@ export const materialcraft: AppGuide = {
     },
   ],
   takeaway:
-    "**Choose MaterialCraft if your game or scene needs finished images.** If you already use Designer, try opening and returning copies of your most important projects first.\n\n**Stay with Designer if clients need to adjust the materials you sell.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render.",
+    "**Choose MaterialCraft if your game or scene needs finished images.** If you already use Designer, try opening and returning copies of your most important projects first.\n\n**Stay with Designer if clients need adjustable SBSAR files.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render.",
   feedback:
     "The features grade checks Designer and MaterialCraft against the same 18 tools. Get installs MaterialCraft’s web edition.",
   method: [
