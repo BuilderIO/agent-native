@@ -98,7 +98,7 @@ export const photocraft: AppGuide = {
   tradeoff:
     "Curves, masks and blend modes cover everyday color work. **Batch retouching is harder to move** because Photoshop plug-ins won’t load and actions can stop at an unsupported command.",
   takeaway:
-    "**Try PhotoCraft for personal projects or as a second PSD editor.** It’s in early alpha, so save often, keep your originals and check the results before sharing.\\n\\n**Keep Photoshop for plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object, the new picture came out flat.",
+    "**Try PhotoCraft for personal projects or as a second PSD editor.** It’s in early alpha, so save often, keep your originals and check the results before sharing.\n\n**Keep Photoshop for plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object, the new picture came out flat.",
   method: [
     [
       "On a yearly US plan, Photoshop costs $22.99 a month on its own or $19.99 a month with Lightroom. If PhotoCraft feels slow, check its graphics card and memory settings.",
