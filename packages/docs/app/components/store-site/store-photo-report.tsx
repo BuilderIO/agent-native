@@ -224,7 +224,7 @@ export function FeatureReport({
               <table
                 id="feature-table"
                 aria-labelledby="matrix-heading"
-                className="w-full scroll-mt-36 table-fixed border-separate border-spacing-0 text-sm"
+                className="w-full scroll-mt-32 table-fixed border-separate border-spacing-0 text-sm"
                 style={
                   apps.length > 3
                     ? { minWidth: 120 + apps.length * 100 }
