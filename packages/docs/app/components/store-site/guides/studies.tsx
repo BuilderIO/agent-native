@@ -16,7 +16,11 @@ import type {
 } from "./types";
 
 const heading = "m-0 text-xl font-medium tracking-tight";
-const item = "grid min-w-0 scroll-mt-32 gap-4";
+// The text is on the left and its pictures are on the right. Phones stack them.
+const beside =
+  "grid min-w-0 scroll-mt-32 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10";
+const column = "grid min-w-0 content-start gap-4";
+const picture = column + " lg:col-start-2 lg:row-span-2 lg:row-start-1";
 const paragraph =
   "m-0 max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]";
 
@@ -32,7 +36,7 @@ export function InlineText({ parts }: { parts: Inline[] }) {
   ));
 }
 
-/** Jobs people do in these apps, shown step by step under one heading. */
+/** Each story answers one question a reader has before switching. */
 export function GuideStudies({ studies }: { studies: (Study | StoryStudy)[] }) {
   const t = useT();
   if (!studies.length) return null;
@@ -71,28 +75,62 @@ export function ClipFigure({ clip }: { clip: StudyClip }) {
   );
 }
 
+type Pictures = Extract<StoryStudy["blocks"][number], { images: unknown }>;
+/** Each run of text with the pictures that follow it. */
+function turns(blocks: StoryStudy["blocks"]) {
+  const rows: { text: Inline[][]; pictures: Pictures[] }[] = [];
+  for (const block of blocks) {
+    const last = rows.at(-1);
+    if ("images" in block) {
+      if (last) last.pictures.push(block);
+      else rows.push({ text: [], pictures: [block] });
+    } else if (last && !last.pictures.length) last.text.push(block.text);
+    else rows.push({ text: [block.text], pictures: [] });
+  }
+  return rows;
+}
+
 function StorySection({ study }: { study: StoryStudy }) {
+  const rows = turns(study.blocks);
+  const credit = study.credit && (
+    <p className={"m-0 text-[var(--b-text-secondary)] " + creditText}>
+      <InlineText parts={study.credit} />
+    </p>
+  );
   return (
-    <section id={study.id} className={item}>
-      <h3 className={heading}>{study.heading}</h3>
-      {study.blocks.map((block, i) =>
-        "text" in block ? (
-          <p
-            key={i}
-            className="m-0 max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4"
-          >
-            <InlineText parts={block.text} />
-          </p>
-        ) : (
-          <ImageRow key={i} images={block.images} wide={block.wide} />
-        ),
-      )}
-      {study.credit && (
-        <p className={"m-0 text-[var(--b-text-secondary)] " + creditText}>
-          <InlineText parts={study.credit} />
-        </p>
-      )}
-      {study.clip && <ClipFigure clip={study.clip} />}
+    <section id={study.id} className="grid min-w-0 scroll-mt-32 gap-8">
+      {rows.map(({ text, pictures }, i) => {
+        const last = i === rows.length - 1;
+        const clip = last ? study.clip : undefined;
+        const pictured = pictures.length > 0 || Boolean(clip);
+        return (
+          <div key={i} className={pictured ? beside : column}>
+            <div className={column}>
+              {i === 0 && <h3 className={heading}>{study.heading}</h3>}
+              {text.map((parts, at) => (
+                <p
+                  key={at}
+                  className={
+                    paragraph + " [&_a]:underline! [&_a]:underline-offset-4"
+                  }
+                >
+                  <InlineText parts={parts} />
+                </p>
+              ))}
+            </div>
+            {pictured && (
+              <div className={picture}>
+                {pictures.map(({ images, wide }, at) => (
+                  <ImageRow key={at} beside images={images} wide={wide} />
+                ))}
+                {last && credit}
+                {clip && <ClipFigure clip={clip} />}
+              </div>
+            )}
+            {last && !pictured && credit}
+          </div>
+        );
+      })}
     </section>
   );
 }
@@ -100,60 +138,74 @@ function StorySection({ study }: { study: StoryStudy }) {
 function EditSection({ study }: { study: EditStudy }) {
   const { original, more } = study;
   return (
-    <section id={study.id} className={item}>
-      <h3 className={heading}>{study.heading}</h3>
-      <p className={paragraph}>
-        <Highlights text={study.result} />
-      </p>
-      <ImageRow
-        wide
-        images={[
-          { label: "Original", src: original.src, alt: original.alt }, // i18n-ignore
-          ...study.images,
-        ]}
-      />
-      <p className={paragraph}>{study.advice}</p>
-      <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium [&_a]:underline! [&_a]:underline-offset-4">
-        <a download href={original.download}>
-          {original.action}
-        </a>
-        <a href={study.evidence.href}>{study.evidence.label}</a>
+    <section id={study.id} className={beside}>
+      <div className={column}>
+        <h3 className={heading}>{study.heading}</h3>
+        <p className={paragraph}>
+          <Highlights text={study.result} />
+        </p>
       </div>
-      {more && (
-        <div className="mt-2 grid max-w-[72ch] gap-2">
-          <h4 className="m-0 text-lg font-medium">{more.heading}</h4>
-          <p className="m-0 leading-relaxed text-[var(--b-text-secondary)]">
-            {more.body}
-          </p>
-          <a className="text-sm underline! underline-offset-4" href={more.href}>
-            {more.label}
+      <div className={picture}>
+        <ImageRow
+          beside
+          wide
+          images={[
+            { label: "Original", src: original.src, alt: original.alt }, // i18n-ignore
+            ...study.images,
+          ]}
+        />
+      </div>
+      <div className={column}>
+        <p className={paragraph}>{study.advice}</p>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium [&_a]:underline! [&_a]:underline-offset-4">
+          <a download href={original.download}>
+            {original.action}
           </a>
+          <a href={study.evidence.href}>{study.evidence.label}</a>
         </div>
-      )}
+        {more && (
+          <div className="mt-2 grid max-w-[72ch] gap-2">
+            <h4 className="m-0 text-lg font-medium">{more.heading}</h4>
+            <p className="m-0 leading-relaxed text-[var(--b-text-secondary)]">
+              {more.body}
+            </p>
+            <a
+              className="text-sm underline! underline-offset-4"
+              href={more.href}
+            >
+              {more.label}
+            </a>
+          </div>
+        )}
+      </div>
     </section>
   );
 }
 
 function ImageSection({ study }: { study: ImageStudy }) {
   return (
-    <section id={study.id} className={item}>
-      <h3 className={heading}>{study.heading}</h3>
-      {study.prompt && (
-        <blockquote className="m-0 max-w-[72ch] border-l-2 border-[var(--b-border-subtle)] pl-4 leading-relaxed">
-          {study.prompt}
-        </blockquote>
-      )}
-      <p className={paragraph}>
-        <Highlights text={study.body} />
-      </p>
-      {study.models && <p className={paragraph}>{study.models}</p>}
-      {study.images.length > 0 && (
-        <ImageRow images={study.images} pairs={study.pairs} />
-      )}
-      <p className={"m-0 text-[var(--b-text-secondary)] " + creditText}>
-        <InlineText parts={study.credit} />
-      </p>
-      {study.clip && <ClipFigure clip={study.clip} />}
+    <section id={study.id} className={beside}>
+      <div className={column}>
+        <h3 className={heading}>{study.heading}</h3>
+        {study.prompt && (
+          <blockquote className="m-0 max-w-[72ch] border-l-2 border-[var(--b-border-subtle)] pl-4 leading-relaxed">
+            {study.prompt}
+          </blockquote>
+        )}
+        <p className={paragraph}>
+          <Highlights text={study.body} />
+        </p>
+        {study.models && <p className={paragraph}>{study.models}</p>}
+      </div>
+      <div className={picture}>
+        {study.images.length > 0 && (
+          <ImageRow beside images={study.images} pairs={study.pairs} />
+        )}
+        <p className={"m-0 text-[var(--b-text-secondary)] " + creditText}>
+          <InlineText parts={study.credit} />
+        </p>
+        {study.clip && <ClipFigure clip={study.clip} />}
+      </div>
     </section>
   );
 }

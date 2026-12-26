@@ -51,7 +51,7 @@ export const texturecraft: AppGuide = {
       height: 1000,
       alt: "A portable TV in TextureCraft, with its flat texture beside it and crayon layers on the right",
       credit: {
-        text: "This early version is shown under the MIT license.",
+        text: "This picture shows an early version, shown under the MIT license.",
       },
       source:
         "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
@@ -157,7 +157,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "painting-by-hand",
       heading: "Can I paint on the model by hand?",
-      body: "Painting directly on the model is in TextureCraft’s guide. **Painting on the flat texture shows where the stroke lands.** In TextureCraft 0.7.3 on Mac, a checkmark drawn in the flat view appeared on the model and in the exported color and roughness maps. TextureCraft’s guide says strokes cross seams and stay off the back of the model.\n\nTry your own pen before switching. TextureCraft’s release notes say Mac and Linux gained pressure support in 0.7.3, but its guide rules out pressure in desktop browsers. One person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter. We haven’t tested a tablet in either app.",
+      body: "**Good for placing marks, but try your own pen before you rely on it.** You can paint on the flat texture and see where the stroke lands on the model. In TextureCraft 0.7.3 on Mac, a checkmark drawn that way also reached the exported color and roughness maps. Its guide says you can paint directly on the model too, and that strokes cross seams and stay off the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes say Mac and Linux gained pressure in 0.7.3, but its guide rules it out in desktop browsers. One person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter. We haven’t tested a tablet in either app.",
       images: [
         {
           label: "TextureCraft, the makers’ example from an early version",
@@ -190,7 +190,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "game-textures",
       heading: "Will my textures work in a game?",
-      body: "**Choose the preset for your engine before exporting.** Unreal, Unity, Godot and Roblox are listed by TextureCraft, and Unreal, Unity and Roblox by Adobe for Painter. Both describe custom templates for studios that pack the maps differently. We haven’t tried the exports in a game engine, so check one prop there before texturing the rest.\n\nFor a memory estimate, the free Budget maps mod adds up the textures in a TextureCraft project. In the example below, halving the width and height cuts the estimate by three quarters.",
+      body: "**They should, but check one prop before you texture the rest.** TextureCraft lists export presets for Unreal, Unity, Godot and Roblox. Adobe lists Unreal, Unity and Roblox for Painter. Both describe custom templates for studios that pack the maps differently. We haven’t tried the exports in a game engine.\n\n**Watch the size too.** The free Budget maps mod adds up the textures in a TextureCraft project and estimates how much memory they need. In the example below, halving the width and height cuts the estimate by three quarters.",
       images: [
         {
           label: "TextureCraft with the Budget maps mod",

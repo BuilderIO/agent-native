@@ -247,7 +247,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens MusicXML" },
             { status: "verified", text: "Parts linked in tabs" },
-            "Free at any size. The Check page turns mod points out short rests, but you still move the breaks yourself.",
+            "Free at any size. The Check page turns mod points out short rests, but you still move the breaks yourself. Check the placement of words and dynamics after importing MusicXML. In a score from an earlier version of MuseScore, the slurs and dynamics came through, but ‘sempre’ overlapped ‘pp’. This wasn’t a Sibelius file.",
           ],
         },
         {

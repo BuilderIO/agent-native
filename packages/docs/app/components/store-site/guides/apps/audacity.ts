@@ -1,3 +1,4 @@
+import { auditionPerformance } from "../audition-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -42,6 +43,7 @@ export const audacity: AppGuide = {
   comparison: "Features",
   tradeoff:
     "Audacity covers the cleaning and cutting that most voice work needs. **Audition is still the better place for a big batch or a complicated mix.** It can run the same set of effects over a folder of files, and Audacity 4 has no macros yet. Audacity 4 also has no mixer window, so you balance tracks one at a time beside the timeline.",
+  performance: auditionPerformance.summary,
   compatibility: {
     heading: "Can I open my Audition sessions in Audacity?",
     table: {
@@ -99,6 +101,11 @@ export const audacity: AppGuide = {
     },
     {
       text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    },
+    {
+      text: "Speed test: “Frost Waltz” and “Reawakening” by Kevin MacLeod (incompetech.com), CC BY 4.0, cut and mixed by us. The LibriVox reading of “Farthest North” by Charles Lanman.",
+      href: "https://incompetech.com",
+      license: "https://creativecommons.org/licenses/by/4.0/",
     },
   ],
   original: "audition",

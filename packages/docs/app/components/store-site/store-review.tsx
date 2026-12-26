@@ -6,7 +6,9 @@ import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
-import { appClip, openingWindow } from "./store-app-clips";
+import { reviewPictures, reviewWindows } from "./guides/study-pictures";
+import { switchingFor } from "./guides/switching";
+import { appClip } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
 import { UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
@@ -22,6 +24,7 @@ import { appIcon, EvenIcon } from "./store-even-icon";
 import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
 import { gradePanels } from "./store-grade-preview";
+import type { GradeReasons } from "./store-grade-reasons";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import {
   Credits,
@@ -40,7 +43,7 @@ import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
-import { developmentReasons } from "./store-scoring";
+import { developmentReasons, gradeColumns } from "./store-scoring";
 
 const text =
   "m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
@@ -49,9 +52,9 @@ const section =
 const heading = "m-0 text-2xl font-medium tracking-tight";
 const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
-  compare: "Compare more ",
-  alternatives: " alternatives side by side",
-  verdict: "Would we switch?", // i18n-ignore: English review routes only.
+  compare: "Compare other ",
+  alternatives: " alternatives",
+  verdict: "Should you switch?", // i18n-ignore: English review routes only.
 };
 
 // Reviews don't link to the app page, which credits every clip. These show
@@ -82,7 +85,12 @@ export function StoreReview({
   const trial = trials.at(0);
   const extras = trials.slice(1);
   const fieldwork = trial && { trial, additionalTrials: extras };
-  const { compatibility, pairs } = review;
+  const { compatibility } = review;
+  const switching = switchingFor(
+    review.original,
+    [review],
+    compatibility.samples ? undefined : compatibility,
+  );
   const reports = [
     {
       id: "reports-" + review.id,
@@ -104,7 +112,8 @@ export function StoreReview({
       { ...product, item: highlights.length ? { ...item, quotes: [] } : item },
     ];
   });
-  const windows = pairs?.windows ?? [openingWindow(review), original.window];
+  const windows = reviewWindows(review);
+  const pictures = reviewPictures(review);
   const timings =
     trial && original.performance && review.performance
       ? {
@@ -118,19 +127,13 @@ export function StoreReview({
       name: app.name,
       icon: appIcon(app),
       shot: windows[0],
-      slides: pairs ? [pairs.slides[0]] : review.slides,
+      slides: pictures.app,
     },
     {
       name: original.name,
       icon: original.icon,
       shot: windows[1],
-      slides: pairs
-        ? [pairs.slides[1]]
-        : [...original.slides].sort(
-            (a, b) =>
-              Number(b.src === review.originalLead) -
-              Number(a.src === review.originalLead),
-          ),
+      slides: pictures.original,
     },
   ];
   // One picture has no name under it, so the other app's never stands alone.
@@ -147,7 +150,7 @@ export function StoreReview({
     const galleryCreditHref = opening?.credit?.license
       ? opening.credit.href
       : clipCreditHref;
-    const clip = name === app.name ? appClip(app) : undefined;
+    const clip = (name === app.name ? appClip(app) : undefined) ?? shot.clip;
     const creditsClip =
       clip &&
       !creditedBelow.has(app.id) &&
@@ -163,17 +166,21 @@ export function StoreReview({
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
   const studies = reviewSections(review);
+  const own = appGrades(
+    app,
+    review.name,
+    score,
+    fieldwork,
+    // An app nobody has reviewed yet has no reports to jump to.
+    reports.some(({ id }) => id === "reports-" + app.id)
+      ? "reports-" + app.id
+      : "scoring",
+  );
+  // Each section shows the same grade as the table. Overall isn’t in the cells.
+  const gradeFor = (column: keyof GradeReasons) =>
+    own.cells.at(gradeColumns.indexOf(column) - 1)?.value;
   const products = [
-    appGrades(
-      app,
-      review.name,
-      score,
-      fieldwork,
-      // An app nobody has reviewed yet has no reports to jump to.
-      reports.some(({ id }) => id === "reports-" + app.id)
-        ? "reports-" + app.id
-        : "scoring",
-    ),
+    own,
     originalGrades(
       original.name,
       original.name,
@@ -315,12 +322,25 @@ export function StoreReview({
             score={guideScore(score).values[0] ?? null}
           />
           {compatibility.samples ? (
-            <PsdFidelity solo={compatibility} />
+            <PsdFidelity
+              solo={compatibility}
+              switching={switching}
+              score={gradeFor("Compatibility")}
+            />
           ) : (
-            <FileCompatibility {...compatibility} />
+            <FileCompatibility
+              {...compatibility}
+              switching={switching}
+              score={gradeFor("Compatibility")}
+            />
           )}
           {timings && (
-            <EditorPerformance {...timings} extras={extras} slug={review.id} />
+            <EditorPerformance
+              {...timings}
+              extras={extras}
+              slug={review.id}
+              score={gradeFor("Performance")}
+            />
           )}
           <GuideStudies studies={studies} />
           <Prices names={grid.apps} plans={original.plans} />

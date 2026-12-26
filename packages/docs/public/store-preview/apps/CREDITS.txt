@@ -378,7 +378,6 @@ https://raw.githubusercontent.com/storytold/gridcraft/v0.20.0/docs/images/hero-s
 https://raw.githubusercontent.com/storytold/gridcraft/v0.20.0/docs/images/dark-insert.png
 https://raw.githubusercontent.com/storytold/gridcraft/v0.20.0/docs/images/pivot.png
 https://raw.githubusercontent.com/storytold/lightcraft/v0.22.0/docs/images/hero-tetons.jpg
-https://raw.githubusercontent.com/storytold/lightcraft/v0.22.0/docs/images/grading-migrant-mother.jpg
 https://raw.githubusercontent.com/storytold/lightcraft/v0.22.0/docs/images/ba-earthrise.jpg
 lightcraft-nofilmstrip.webp and lightcraft-3-nofilmstrip.webp are the hero-tetons and ba-earthrise captures with the filmstrip cropped off.
 https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/mail-light.png
@@ -2477,13 +2476,6 @@ https://raw.githubusercontent.com/storytold/texturecraft/v0.7.4/LICENSE-MIT
   /store-preview/guides/texturecraft-review/workspace-texturecraft.webp
   Source file: https://raw.githubusercontent.com/storytold/texturecraft/v0.7.4/docs/images/texturecraft-workspace.png
 
-Compositor
-Copyright (c) 2026 Wonder Assembly LLC
-MIT License
-https://raw.githubusercontent.com/robbietilton/Compositor/v1.9.5/LICENSE
-  /store-preview/samples/compositor-portrait.webp
-  Source file: https://raw.githubusercontent.com/robbietilton/Compositor/v1.9.5/docs/images/compositor.webp
-
 MailCraft
 Copyright (c) 2026 the MailCraft contributors
 MIT License
@@ -2747,3 +2739,9 @@ musescore-clip.webp
 musescore-clip-640.webp
 musescore-clip-960.webp
   Recorded in MuseScore Studio 4.7.8 (GPL-3.0-only) playing an invented Harbor Prelude Study piano score; trimmed static pauses.
+
+/store-preview/guides/google-chrome/brave-tabs.webp
+  Captured in Brave 1.101.68 with Larkhollow Journal, a fictional magazine we built for the browser comparison and served locally.
+
+/store-preview/guides/amplitude/dashboard-posthog.webp
+  Captured on our own server running PostHog's demo project with sample data. The Store version connects to PostHog Cloud.

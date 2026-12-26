@@ -167,7 +167,7 @@ const koKR = {
       intro:
         "모드는 앱에 기능을 더하거나 앱의 모습을 바꿉니다. 아래에서 모드를 받거나, 원하는 것을 AI 에이전트에게 말해 보세요.",
       all: "전체",
-      title: "모드는 앱의 디자인과 작동 방식을 바꿉니다",
+      title: "모드로 오픈소스 앱 맞춤 설정하기",
       body: "다른 사람이 만든 모드를 추가하거나, 원하는 변경 사항을 설명해 에이전트에게 맡기세요. 모드는 언제든지 제거할 수 있고, 내가 만든 모드를 공유해 다른 사람이 쓰게 할 수도 있습니다. 모드는 앱 및 모드에 있는 여러 무료 오픈소스 앱에서 사용할 수 있습니다.",
       developers:
         "개발자에게는 앱 소스 코드 수정 사항을 위한 패키지 관리자와 비슷합니다.",
@@ -1253,6 +1253,7 @@ const koKR = {
     tagline:
       "내 것으로 만들 수 있는 무료 오픈 소스 앱. AI 에이전트에게 바꿀 내용을 말하거나 커뮤니티 모드를 설치하세요. 사용 중인 Claude 또는 ChatGPT 요금제로 작동합니다.",
     demo: "FigCraft에 모드 두 개를 설치하고 Claude에게 텍스트만 편집하는 도구를 요청합니다.",
+    appsPageTitle: "내 마음대로 바꿀 수 있는 무료 오픈소스 앱",
     browseAll: "모든 앱 보기",
     mods: "무료 모드",
     framework:
@@ -1370,6 +1371,8 @@ const koKR = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "AI 에이전트 실무 가이드",
+    articlesPage: "{{page}}페이지",
     recipeWhen: "언제",
     howOften: "빈도",
     filterRole: "역할",
@@ -1470,9 +1473,9 @@ const koKR = {
     love: "사용자가 좋아하는 점",
     miss: "사용자가 아쉬워하는 점",
     countedOne:
-      "한 사람의 후기 1건을 집계했습니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
+      "지금까지 후기는 1개입니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
     countedMany:
-      "{{count}}명의 후기를 집계했습니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
+      "지금까지 직접 써 본 사람의 후기는 {{count}}개입니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
     reportsCount: "후기 {{total}}개",
     reportsCountOne: "후기 {{total}}개",
     noReports: "이 표본에서 집계된 후기가 없습니다.",
@@ -1492,6 +1495,7 @@ const koKR = {
     label: "테마: {{theme}}",
   },
   docs: {
+    app: "앱",
     navigateAria: "문서 탐색",
     pages: "페이지",
     onThisPage: "이 페이지",
@@ -3627,6 +3631,9 @@ const koKR = {
     },
   },
   downloadPage: {
+    metaTitle: "Agent-Native 데스크톱 다운로드",
+    metaDescription:
+      "오픈소스 앱을 설치하고 모드로 맞춤 설정하세요. Mac, Windows, Linux용 데스크톱 앱의 출시 여부를 확인하세요.",
     getApp: "{{app}} 받기",
     alreadyInstalled: "이미 Agent-Native를 설치하셨나요?",
     makeMod: "나만의 모드 만들기",
@@ -4348,7 +4355,7 @@ const koKR = {
   },
   speed: {
     separateTests:
-      "{{shared}}에 대한 테스트를 두 번 진행했습니다. 이 앱의 등급은 {{other}} 테스트에서 나온 것입니다. {{extra}}의 등급은 {{shared}} 대비 별도 테스트에서 나온 것입니다.",
+      "{{shared}} 앱은 두 가지 비교에 포함됩니다. 이 앱의 등급은 {{other}} 테스트에서 나온 것입니다. {{extra}}의 등급은 {{shared}} 대비 별도 테스트에서 나온 것입니다.",
   },
   grades: {
     app: "앱",
@@ -4396,14 +4403,14 @@ const koKR = {
     matrix: "기능",
     fileCompatibility: "호환성",
     performance: "성능",
-    workflows: "작업 흐름",
+    workflows: "사용해 보면 어떤가요?",
     prices: "가격",
     reports: "사용자 피드백",
     development: "개발",
     customization: "맞춤화",
     editorMods: "모드",
     mods: "모드",
-    recommendation: "우리라면 전환할까요?",
+    recommendation: "전환하는 게 좋을까요?",
     questions: "자주 묻는 질문",
     scoring: "등급 산정 방식",
   },
@@ -4421,11 +4428,11 @@ const koKR = {
     unverified: "확인되지 않음",
     withMod: "mod 적용 시",
     showSummary: "요약 보기",
-    seeFullReport: "전체 보고서 보기",
+    seeFullReport: "모든 기능 보기",
     permalink: "이 기능 링크",
     scroll: "모든 앱을 보려면 표를 옆으로 밀어 보세요.",
-    method: "기능 검증 방식",
-    diagramTests: "다이어그램 라이브러리 테스트",
+    method: "기능 지원 여부 확인 방식",
+    diagramTests: "다이어그램 라이브러리 결과",
     handsOn: "직접 테스트",
     source: "출처",
     mod: "Mod",

@@ -125,11 +125,11 @@ export const designcraft: AppGuide = {
     {
       kind: "story",
       id: "missing-text",
-      heading: "How do you find missing text?",
+      heading: "How much checking does an old layout need?",
       blocks: [
         {
           text: [
-            "**Keep a PDF of the original open beside the layout.** Check the last few words in each frame. If the text runs past the bottom, make the frame taller or shorten the text. Check endnotes separately.",
+            "**Plan to read every text frame.** All four InDesign layouts we opened lost some text, and the booklet was cut off in three places even with its original fonts and pictures. That’s a short job for a flyer and real proofreading for a long booklet.\n\nKeep a PDF of the original open beside the layout and compare the last few words in each frame. If the text runs past the bottom, make the frame taller or shorten the text. Check endnotes separately.",
           ],
         },
       ],
@@ -141,7 +141,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, but choose the format yourself. Ask the print shop whether it takes PDF/X-1a or PDF/X-4. **The Commercial Printing preset alone doesn’t select either standard.** DesignCraft’s code shows that RGB colors in a layout or a placed PDF can fail its PDF/X-4 check. A user reported bands in blue gradients with PDF/X-1a. Ask for a proof before the full run.",
+            "**Yes, but don’t send a full print run without a proof.** Ask the print shop whether it takes PDF/X-1a or PDF/X-4, because the Commercial Printing preset alone doesn’t select either standard. DesignCraft’s code shows that RGB colors in a layout or a placed PDF can fail its PDF/X-4 check, and a user reported bands in blue gradients with PDF/X-1a. If you print for clients every week, InDesign is the safer choice.",
           ],
         },
       ],
@@ -153,7 +153,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, in the web edition. **Change a paragraph style once and every heading that uses it follows.** A character style changes just the words you choose, such as underlining one word. Check the bottom of the page afterwards, since larger headings push the text below them down.",
+            "**Yes, so a late change of font doesn’t mean fixing every page by hand.** In the web edition, change a paragraph style once and every heading that uses it follows. A character style changes just the words you choose, such as underlining one word. Check the bottom of each page afterwards, since larger headings push the text below them down.",
           ],
         },
       ],

@@ -69,7 +69,8 @@ it.each(["vs-code", "miro"])(
     const row = view.getByText(first.note ?? first.name).closest("tr");
     ok(row);
     expect(row.hidden).toBe(true);
-    fireEvent.click(view.getByText("See the full report"));
+    // oracle-change: The page lead reworded this text.
+    fireEvent.click(view.getByText("See all features"));
     expect(row.hidden).toBe(false);
     fireEvent.click(view.getByText("Show summary"));
     expect(row.hidden).toBe(true);
@@ -119,7 +120,8 @@ it.each(["figma", "photoshop"])(
   "opens every %s note and collapses one without losing the others",
   (slug) => {
     const view = render(<FeatureReport slug={slug} />);
-    fireEvent.click(view.getByText("See the full report"));
+    // oracle-change: The page lead reworded this text.
+    fireEvent.click(view.getByText("See all features"));
     const buttons = view.container.querySelectorAll(
       "tbody th button[aria-expanded=true]",
     );
@@ -361,8 +363,9 @@ it("names phone app reviews for what they are and grades every app by one rule",
     score: 56.25,
   });
   expect(feedbackSummary(enough).counts).toEqual([20, 5, 15]);
-  // Every report about GenOffice Docs is a bug report, so nothing is left to count.
-  const none = reports("GenOffice Docs");
+  // oracle-change: GenOffice Docs now has YouTube reports, so this uses NoteCraft.
+  // Every report about NoteCraft is a bug report, so nothing is left to count.
+  const none = reports("NoteCraft");
   expect(benchmarkFeedback(none.sources)).toEqual({
     total: 0,
     score: null,
@@ -370,7 +373,7 @@ it("names phone app reviews for what they are and grades every app by one rule",
     gap: "few",
   });
   // oracle-change: Without counted reports we omit unscored totals as well.
-  expect(feedbackCounts["GenOffice Docs"].bugReports.GitHub).toBe(46);
+  expect(feedbackCounts.NoteCraft.bugReports.GitHub).toBe(28);
   expect(feedbackSummary(none).unscored).toBeUndefined();
 });
 
@@ -910,7 +913,8 @@ it("accounts for all comparable PSDs without showing the synthetic fixtures", as
   expect(view.container.querySelectorAll("details tbody tr")).toHaveLength(26);
   // oracle-change: The panel links only to the Mac app results. The CSV also holds an older web test.
   expect(
-    view.getByText("Results in both Mac apps").getAttribute("href"),
+    // oracle-change: The page lead reworded this text.
+    view.getByText("How the two Mac apps compare").getAttribute("href"),
   ).toMatch(/\/psd-import\/mac-apps\/README\.md$/);
   expect(
     view.container.querySelector('a[href$="/psd/results.csv"]'),

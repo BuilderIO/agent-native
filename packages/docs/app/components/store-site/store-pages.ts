@@ -32,6 +32,7 @@ import {
   publicHost,
   unlistedHosts,
 } from "./store-mod-hosts";
+import { modsInOrder } from "./store-mod-order";
 import { modName, modSummary } from "./store-mods-copy";
 import {
   isReleasedMod,
@@ -355,7 +356,12 @@ export function buildStorePages(storeFlag: string | undefined) {
             ]
           : []),
         ...(related.length
-          ? ["## " + enUS.guides.mods, "", ...related.map(modBullet), ""]
+          ? [
+              "## " + enUS.guides.mods,
+              "",
+              ...modsInOrder(related).map(modBullet),
+              "",
+            ]
           : []),
         ...relatedGuides.map(
           (guide) =>

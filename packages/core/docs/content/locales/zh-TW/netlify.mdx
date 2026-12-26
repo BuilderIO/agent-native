@@ -1,16 +1,13 @@
 ---
-title: "Netlify"
-description: "使用 Netlify CLI 將獨立的 Agent-Native 應用程式部署到 Netlify，並為縮減至零資料庫設定 keep-warm。"
+title: "將 AI 聊天應用程式部署到 Netlify"
+description: "連接正式環境資料庫，然後用 Netlify CLI 將應用程式發佈到 HTTPS 網址。Netlify 會提供靜態檔案，並以函式的形式執行伺服器端程式碼。"
 ---
 
-# Netlify
+# 將 AI 聊天應用程式部署到 Netlify {#netlify}
 
-Netlify 會替你代管應用程式，因此不需要架設或維護伺服器。建置會把應用程式轉換成
-Netlify 直接提供的靜態檔案，以及 Netlify 依需求執行的函式，Netlify 也會為應用程式
-提供一個支援 HTTPS 的公開網址。
+[Agent-Native Chat 範本](/docs/template-chat)提供登入、儲存對話紀錄的功能，以及 AI 代理程式可執行的範例動作。
 
-本指南會從頭開始示範如何部署一個獨立應用程式。你將建立應用程式，為它設定正式環境
-資料庫和兩個密鑰，為它建立一個 Netlify 網站，準備好資料庫，然後建置並部署它。
+連接正式環境資料庫，然後用 Netlify CLI 將應用程式發佈到 HTTPS 網址。Netlify 會提供靜態檔案，並以函式的形式執行伺服器端程式碼。
 
 <Callout tone="info">
 
