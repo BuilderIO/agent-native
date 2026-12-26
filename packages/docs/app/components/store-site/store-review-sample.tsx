@@ -23,15 +23,7 @@ const tones = {
   poor: "bg-rose-400",
 };
 
-function Features({
-  sample,
-  count,
-  to,
-}: {
-  sample: ReviewSample;
-  count: number;
-  to: string;
-}) {
+function Features({ sample, to }: { sample: ReviewSample; to: string }) {
   return (
     <div className="grid content-start gap-2">
       <table className="my-0 w-full table-fixed border-collapse text-start text-[15px]">
@@ -42,7 +34,7 @@ function Features({
                 key={name}
                 scope="col"
                 className={
-                  "py-2 text-start text-sm font-medium " +
+                  "py-2 pe-1 text-start text-sm font-medium [overflow-wrap:anywhere] " +
                   (i ? "w-[30%] sm:w-[24%] lg:max-xl:w-[30%]" : "")
                 }
               >
@@ -56,15 +48,17 @@ function Features({
             <tr key={id} className={"border-b " + line}>
               <th
                 scope="row"
-                className="py-2 pe-4 text-start align-top font-normal"
+                className="py-2 pe-4 [overflow-wrap:anywhere] text-start align-top font-normal"
               >
                 {name}
               </th>
               {values.map((status, i) => (
                 <td key={sample.apps[i]} className="py-2 align-top">
-                  <span className="inline-flex items-center gap-1 max-sm:text-[13px] sm:gap-2 lg:max-xl:gap-1 lg:max-xl:text-[13px]">
+                  <span className="inline-flex max-w-full items-center gap-1 max-sm:text-[13px] sm:gap-2 lg:max-xl:gap-1 lg:max-xl:text-[13px]">
                     <Mark status={status} />
-                    <span aria-hidden>{labels[status]}</span>
+                    <span aria-hidden className="[overflow-wrap:anywhere]">
+                      {labels[status]}
+                    </span>
                   </span>
                 </td>
               ))}
@@ -76,13 +70,13 @@ function Features({
         to={allFeaturesPath(to)}
         className={"w-fit text-sm " + muted + " " + link}
       >
-        {copy.all(count)}
+        {copy.all(sample.count)}
       </Link>
     </div>
   );
 }
 
-function Chart({ chart }: Pick<ReviewSample, "chart">) {
+function Chart({ chart }: { chart: NonNullable<ReviewSample["chart"]> }) {
   return (
     <div className="grid content-start gap-3">
       <h3 className={heading}>{chart.title}</h3>
@@ -108,32 +102,58 @@ function Chart({ chart }: Pick<ReviewSample, "chart">) {
   );
 }
 
-function Releases({ releases }: Pick<ReviewSample, "releases">) {
-  const months = releasesByMonth(releases);
-  const most = Math.max(...months.map(({ count }) => count));
+function Releases({
+  releases,
+}: {
+  releases: NonNullable<ReviewSample["releases"]>;
+}) {
   return (
     <div className="grid content-start gap-3">
       <h3 className={heading}>{copy.development}</h3>
       <p className="m-0 text-[15px] leading-snug">{copy.count(releases)}</p>
-      <div
-        role="img"
-        aria-label={months
-          .map(({ month, count }) => `${month} ${count}`)
-          .join(", ")}
-        className={"flex items-end gap-2 text-xs leading-none " + muted}
-      >
-        {months.at(0)?.month}
-        <span className="flex h-7 items-end gap-1">
-          {months.map(({ month, count }) => (
-            <span
-              key={month}
-              className="w-2.5 rounded-t-xs bg-[var(--b-text-primary)]"
-              style={{ height: `${(100 * count) / most}%` }}
-            />
-          ))}
-        </span>
-        {months.at(-1)?.month}
-      </div>
+      {"dates" in releases ? (
+        <MonthlyReleases months={releasesByMonth(releases)} />
+      ) : (
+        <div
+          aria-hidden
+          className="flex h-3 overflow-hidden rounded-sm bg-[var(--b-border-subtle)]"
+        >
+          <span
+            className="bg-[var(--b-text-primary)]"
+            style={{
+              width: (100 * releases.released) / releases.counted + "%",
+            }}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+function MonthlyReleases({
+  months,
+}: {
+  months: ReturnType<typeof releasesByMonth>;
+}) {
+  const most = Math.max(...months.map(({ count }) => count));
+  return (
+    <div
+      role="img"
+      aria-label={months
+        .map(({ month, count }) => `${month} ${count}`)
+        .join(", ")}
+      className={"flex items-end gap-2 text-xs leading-none " + muted}
+    >
+      {months.at(0)?.month}
+      <span className="flex h-7 items-end gap-1">
+        {months.map(({ month, count }) => (
+          <span
+            key={month}
+            className="w-2.5 rounded-t-xs bg-[var(--b-text-primary)]"
+            style={{ height: `${(100 * count) / most}%` }}
+          />
+        ))}
+      </span>
+      {months.at(-1)?.month}
     </div>
   );
 }
@@ -141,12 +161,9 @@ function Releases({ releases }: Pick<ReviewSample, "releases">) {
 /** One row from the review, between About and the app's mods. */
 export function InsideReview({
   sample,
-  count,
   to,
 }: {
   sample: ReviewSample;
-  /** Rows in the review's whole feature table. */
-  count: number;
   to: string;
 }) {
   const id = useId();
@@ -172,13 +189,16 @@ export function InsideReview({
       </div>
       <div
         className={
-          "grid gap-8 lg:grid-cols-[1.5fr_1.1fr_.8fr] lg:gap-0 lg:*:px-8 lg:*:first:ps-0 lg:*:last:pe-0 " +
-          "lg:*:not-first:border-s lg:*:not-first:border-[var(--b-border-subtle)]"
+          "grid gap-8 lg:gap-0 lg:*:px-8 lg:*:first:ps-0 lg:*:last:pe-0 " +
+          "lg:*:not-first:border-s lg:*:not-first:border-[var(--b-border-subtle)] " +
+          (sample.chart && sample.releases
+            ? "lg:grid-cols-[1.5fr_1.1fr_.8fr]"
+            : "lg:grid-cols-[1.5fr_1.1fr]")
         }
       >
-        <Features sample={sample} count={count} to={to} />
-        <Chart chart={sample.chart} />
-        <Releases releases={sample.releases} />
+        <Features sample={sample} to={to} />
+        {sample.chart && <Chart chart={sample.chart} />}
+        {sample.releases && <Releases releases={sample.releases} />}
       </div>
     </section>
   );
