@@ -108,7 +108,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same events loaded into both.",
+          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -125,7 +125,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same events loaded into both.",
+          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
         status: "Can't test yet",
       },
     },
@@ -137,7 +137,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Umami, because we don’t have an Amplitude account with the same events to compare it with.",
+          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Umami against it.",
         status: "Not tested",
       },
       "User feedback": {
@@ -612,7 +612,8 @@ export const gradeReasons: Partial<
     },
     Figma: {
       Performance: {
-        sentence: "We haven’t timed Figma.",
+        sentence:
+          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
         status: "Not tested",
       },
     },
@@ -1951,7 +1952,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "Cursor wasn’t in our speed test with VS Code.",
+        sentence:
+          "Cursor is now Grok Build. We couldn’t open its terms page, so we don’t know whether we may publish speed tests.",
         status: "Not tested",
       },
     },
@@ -2407,7 +2409,8 @@ export const gradeReasons: Partial<
   "reviews/figcraft": {
     Figma: {
       Performance: {
-        sentence: "We haven’t timed Figma.",
+        sentence:
+          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
         status: "Not tested",
       },
     },
@@ -3001,7 +3004,8 @@ export const gradeReasons: Partial<
   "reviews/openpencil": {
     Figma: {
       Performance: {
-        sentence: "We haven’t timed Figma.",
+        sentence:
+          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
         status: "Not tested",
       },
     },
@@ -3073,7 +3077,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same events loaded into both.",
+          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -3090,7 +3094,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same events loaded into both.",
+          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
         status: "Can't test yet",
       },
     },
