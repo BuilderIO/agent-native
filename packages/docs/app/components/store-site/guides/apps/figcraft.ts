@@ -147,7 +147,7 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**FigCraft is a risky choice for work that has to end up in Figma.** Text can stay editable while icons vanish or the layout shifts, so a quick look at the wording won’t catch every problem. Compare the whole screen with the original before you hand it over.",
+            "**Keep the work in Figma if your client needs an editable Figma file.** In this phone screen, we could still edit the heading after the round trip, but the longer title was cut off and both colored buttons lost their icons.",
           ],
         },
         {
@@ -170,6 +170,11 @@ export const figcraft: AppGuide = {
             },
           ],
         },
+        {
+          text: [
+            "If you’ve already done the work in FigCraft, send a picture of the original screen alongside the editable file so the recipient can spot what changed.",
+          ],
+        },
       ],
     },
     {
@@ -179,12 +184,12 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**FigCraft is a good fit for card grids you build from scratch.** With wrapping on, one layout can handle several widths without manually placing each card.",
+            "**FigCraft handles a grid of cards well when you build it from scratch.** The six trips on this page fit into fewer columns as the page narrows. With wrapping on, you can change the width without moving each card by hand.",
           ],
         },
         {
           text: [
-            "Check imported Figma layouts at each width you need. We tried wrapping only on a page built in FigCraft.",
+            "We tried this on a page built in FigCraft. If you’re bringing a layout over from Figma, check it at each width you plan to use.",
           ],
         },
       ],
@@ -237,12 +242,12 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Handoff works best when your developer can open FigCraft too.** It’s free, and selecting an element shows its size, position, spacing, corner radius, color and CSS. In Figma, the full Dev Mode needs a Dev or Full seat.",
+            "**Handoff works best when your developer can open FigCraft too.** In this coffee app, the developer can read the selected button’s dimensions, corner radius, color and CSS in one panel. FigCraft is free. Figma’s full Dev Mode requires a Dev or Full seat.",
           ],
         },
         {
           text: [
-            "A developer who only uses Figma gets less. FigCraft says its Figma export leaves out measurements and developer notes, so you’d have to send those separately.",
+            "If your developer works in Figma, send measurements and notes separately. FigCraft says its Figma export leaves both out.",
           ],
         },
         {
