@@ -25,6 +25,8 @@ Positive / mixed / negative.
 | Gemini        | 45 / 7 / 0   | 46 / 6 / 0   | 1           |
 | Umami         | 16 / 5 / 5   | 16 / 4 / 5   | 2           |
 
+The Google Drive, Google Slides and Gemini reports are US Apple App Store reviews of the iPhone and iPad apps. Their source label now says so, and each page shows the translated phone note.
+
 ## Differences and how they were settled
 
 - Firefox · Linux app store reviews 682503 · GPT negative, Claude mixed, counted as mixed: praises ad-blocker support alongside the complaints.
