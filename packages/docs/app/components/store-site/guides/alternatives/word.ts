@@ -484,7 +484,7 @@ export const wordAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "For the 12 GOV.UK documents, we used WordCraft’s web edition, LibreOffice Writer without opening its window, ONLYOFFICE’s desktop window and GenOffice’s command-line tool. The separate PDF comparison used Mac command-line tools. GenOffice finished 21 of 22 files.",
+        "To edit the 12 GOV.UK documents, we used WordCraft’s web edition, LibreOffice Writer without opening its window, ONLYOFFICE’s desktop window and GenOffice’s command-line tool. Of the three that came back right from Writer, two also looked right when we opened the originals in its Mac window. The separate PDF comparison used Mac command-line tools. GenOffice finished 21 of 22 files.",
     },
     body: "**Keep a copy of your documents on your computer before you cancel Microsoft 365.** Word for the web is free with an account, and all four editors here can open Word files.",
     evidence: {

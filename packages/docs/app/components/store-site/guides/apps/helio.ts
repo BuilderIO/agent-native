@@ -1,3 +1,4 @@
+import { abletonLivePerformance } from "../ableton-live-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -46,6 +47,7 @@ export const helio: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Helio can repeat a passage while you work on it.** Live lets you launch different groups of clips as you play. If you’re trying a new ending at your desk, Helio’s version history lets you keep the old one too.",
+  performance: abletonLivePerformance.summary,
   compatibility: {
     heading: "Can I open my Ableton Live songs in Helio?",
     table: {

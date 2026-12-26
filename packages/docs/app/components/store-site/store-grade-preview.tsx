@@ -415,11 +415,27 @@ function PerformancePanel({
     ),
   );
   const original = timed.find(({ id }) => !id);
-  const other = timed.find((item) => item !== original);
-  // Four names don’t fit in the panel, so it then shows this app and the original.
-  const group = trials.find(
-    (trial) => trial.fullGroup && trial.runs.length < 4,
+  const together = (...pair: GradedProduct[]) =>
+    trials.some(({ runs }) =>
+      pair.every(({ name, listed }) =>
+        runs.some(({ app }) => app === name || app === listed),
+      ),
+    );
+  const other = timed.find(
+    (item) => item !== original && (!original || together(item, original)),
   );
+  const apart =
+    product !== original && !(original && together(product, original))
+      ? trials.find(
+          (trial) =>
+            trial.apart &&
+            trial.runs.some(
+              ({ app }) => app === product.name || app === product.listed,
+            ),
+        )
+      : undefined;
+  const group =
+    apart ?? trials.find((trial) => trial.fullGroup && trial.runs.length < 4);
   const columns = group
     ? group.runs.map(({ app }) => ({
         name: app,

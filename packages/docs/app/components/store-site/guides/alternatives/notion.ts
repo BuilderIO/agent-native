@@ -259,7 +259,7 @@ export const notionAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We made the sample pages ourselves. The two apps got different kinds of Notion export, so don’t compare their counts. AppFlowy has no grade here, because we don’t have 10 published Notion exports by other people that we’re allowed to use.",
+        "We made the sample pages ourselves. The two apps got different kinds of Notion export, so don’t compare their counts. The Compatibility grades cover a separate check of opening published Markdown files. In AppFlowy, we selected ten pages from one public handbook together. All ten titles matched, with file IDs added, and the text matched at the start and end of each page. AFFiNE opened ten other articles in a ZIP we made.",
     },
     body: "**Compare each moved page, especially its dates, with the original** before you delete anything.",
     evidence: {

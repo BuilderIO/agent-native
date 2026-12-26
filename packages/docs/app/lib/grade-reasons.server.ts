@@ -9,7 +9,7 @@ export const gradeReasons: Partial<
     "Ableton Live": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
+          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
         status: "Can't test yet",
       },
     },
@@ -19,22 +19,12 @@ export const gradeReasons: Partial<
           "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
-        status: "Can't test yet",
-      },
     },
     openDAW: {
       Development: {
         sentence:
           "openDAW’s first dated release notes came out on November 30, 2026, and we found no dated releases of the app before that.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
-        status: "Can't test yet",
       },
     },
   },
@@ -226,20 +216,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/autocad": {
-    LibreCAD: {
-      Performance: {
-        sentence:
-          "We left LibreCAD out of the AutoCAD speed test, because its Mac app isn’t signed by its maker.",
-        status: "Not tested",
-      },
-    },
-    "QCAD Community": {
-      Performance: {
-        sentence:
-          "We left QCAD out of the AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
-        status: "Not tested",
-      },
-    },
     AutoCAD: {},
   },
   "alternatives/capcut": {
@@ -369,7 +345,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t time Conductor because our test profile lacked the default keychain it needed to open its database.",
+          "We couldn’t time Conductor 0.107.2 because its first screen only let us continue by signing up, so we couldn’t open a project without an account.",
         status: "Not tested",
       },
     },
@@ -380,8 +356,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
+        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
         status: "Not tested",
       },
     },
@@ -392,8 +367,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
+        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -936,11 +910,6 @@ export const gradeReasons: Partial<
       },
     },
     Scribus: {
-      Performance: {
-        sentence:
-          "Scribus 1.6 can only search and replace in one text at a time, so it can’t do all three jobs in our speed test.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Scribus.",
@@ -1400,11 +1369,6 @@ export const gradeReasons: Partial<
         sentence: "19 files had clear results.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
@@ -1431,7 +1395,7 @@ export const gradeReasons: Partial<
     "Microsoft PowerPoint": {
       Performance: {
         sentence:
-          "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
+          "We haven’t graded PowerPoint for speed. In a trial run, two of the three jobs were too quick to time reliably.",
         status: "Not graded",
       },
     },
@@ -2145,11 +2109,6 @@ export const gradeReasons: Partial<
         sentence: "19 files had clear results.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
@@ -2159,7 +2118,7 @@ export const gradeReasons: Partial<
     "Microsoft PowerPoint": {
       Performance: {
         sentence:
-          "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
+          "We haven’t graded PowerPoint for speed. In a trial run, two of the three jobs were too quick to time reliably.",
         status: "Not graded",
       },
     },
@@ -2355,7 +2314,7 @@ export const gradeReasons: Partial<
     "Ableton Live": {
       Performance: {
         sentence:
-          "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
+          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
         status: "Can't test yet",
       },
     },
@@ -2363,11 +2322,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
-        status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
         status: "Can't test yet",
       },
     },
@@ -2453,15 +2407,6 @@ export const gradeReasons: Partial<
         sentence:
           "We graded Kdenlive’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
         status: "Not graded",
-      },
-    },
-  },
-  "reviews/librecad": {
-    LibreCAD: {
-      Performance: {
-        sentence:
-          "We left LibreCAD out of the AutoCAD speed test, because its Mac app isn’t signed by its maker.",
-        status: "Not tested",
       },
     },
   },
@@ -2834,7 +2779,7 @@ export const gradeReasons: Partial<
     "Ableton Live": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
+          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
         status: "Can't test yet",
       },
     },
@@ -2843,11 +2788,6 @@ export const gradeReasons: Partial<
         sentence:
           "openDAW’s first dated release notes came out on November 30, 2026, and we found no dated releases of the app before that.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
-        status: "Can't test yet",
       },
     },
   },
@@ -2942,15 +2882,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "Amplitude only works in a signed-in online account, so we haven’t timed Umami against it.",
-        status: "Not tested",
-      },
-    },
-  },
-  "reviews/qcad": {
-    "QCAD Community": {
-      Performance: {
-        sentence:
-          "We left QCAD out of the AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },
@@ -3159,7 +3090,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t time Conductor because our test profile lacked the default keychain it needed to open its database.",
+          "We couldn’t time Conductor 0.107.2 because its first screen only let us continue by signing up, so we couldn’t open a project without an account.",
         status: "Not tested",
       },
     },
@@ -3170,8 +3101,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
+        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
         status: "Not tested",
       },
     },

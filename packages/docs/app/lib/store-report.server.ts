@@ -314,6 +314,11 @@ function sharedSpeed(slug: string, name: string) {
       source: "dbdiagram-io",
       note: "drawDB got its speed letter in our test with ChartDB. Lucidchart wasn’t in that test.",
     };
+  if (slug === "powerpoint" && name === "DeckCraft")
+    return {
+      source: "pitch",
+      note: "DeckCraft’s web edition got this speed letter in our test with Open Slide. PowerPoint wasn’t in that test, and the letter doesn’t cover DeckCraft for Mac.",
+    };
   if (slug === "powerpoint" && name === "Open Slide")
     return {
       source: "pitch",
@@ -329,10 +334,13 @@ function sharedSpeed(slug: string, name: string) {
       note: `${timed ? `${name} ${timed}` : name} got its speed letter in our test with Pixelmator Pro. Photoshop wasn’t in that test.`,
     };
   }
-  if (slug === "google-sheets" && name === "GridCraft")
+  if (
+    slug === "google-sheets" &&
+    (name === "GridCraft" || name === "LibreOffice Calc")
+  )
     return {
       source: "excel",
-      note: "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test.",
+      note: `${name}’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test.`,
     };
   // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
   if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))
@@ -384,7 +392,18 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     readGuide(guide, review);
   const trial = fieldwork?.trial;
   // Use the complete timed group even on a page comparing only some of it.
-  const participants = trial?.fullGroup ? trialNames(fieldwork) : grid.apps;
+  const participants = trial?.fullGroup
+    ? [
+        ...new Set([
+          ...trialNames(fieldwork),
+          ...(fieldwork?.additionalTrials ?? []).flatMap((extra) =>
+            extra.graded && extra.fullGroup
+              ? extra.runs.map(({ app }) => app)
+              : [],
+          ),
+        ]),
+      ]
+    : grid.apps;
   const speeds =
     speedGraded.has(guide.slug) && !(review && trial?.pairedGradeNotice)
       ? speedScores(participants, trial, fieldwork?.additionalTrials)

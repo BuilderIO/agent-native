@@ -72,8 +72,24 @@ it("uses each Excel file result on the guide and the reviews", () => {
       100,
     2,
   );
-  for (const row of sheets.filter((item) => item.id !== "gridcraft"))
-    expect(guideScore(row)).toMatchObject(none);
+  // oracle-change: Calc uses the Excel workbook and speed tests, with its own Sheets feature list.
+  const univer = sheets.find((row) => row.id === "univer");
+  const calc = sheets.find((row) => row.id === "libreoffice");
+  const reference = excel.find((row) => row.id === "libreoffice");
+  assert(univer && calc && reference);
+  expect(guideScore(univer)).toMatchObject(none);
+  const result = guideScore(calc);
+  expect(result.complete).toBe(true);
+  expect(result.score).not.toBeNull();
+  expect(result.values).toEqual([81.25, ...reference.values.slice(1)]);
+  expect(result.values.every((value) => typeof value === "number")).toBe(true);
+  expect(result.compatibility).toMatchObject({
+    passed: 7,
+    total: 20,
+    detail: expect.stringContaining("Excel workbooks"),
+  });
+  expect(result.compatibility?.openingOnly).toBeFalsy();
+  expect(result.performanceNote).toContain("Google Sheets wasn’t in that test");
   const scoreOf = (id: string) => {
     const review = reviews.find((item) => item.id === id);
     if (!review) throw new Error("Missing review " + id);

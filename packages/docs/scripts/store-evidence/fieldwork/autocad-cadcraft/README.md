@@ -20,7 +20,7 @@ Each app did every job three times and the middle time counts. [All 24 counted t
 
 For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the four results. A job only counts if at least one app needed a second or more.
 
-Scores: CADCraft A (100) and AutoCAD D (32.24). The letters compare these two apps only. We haven’t timed LibreCAD or QCAD.
+Scores: CADCraft A (100) and AutoCAD D (32.24). The letters compare these two apps only. [CADCraft, LibreCAD and QCAD Community](../librecad-qcad/README.md) have a separate test on Linux.
 
 ## Not counted
 

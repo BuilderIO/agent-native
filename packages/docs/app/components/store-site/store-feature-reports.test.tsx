@@ -880,6 +880,11 @@ it("gives the Office apps no Compatibility grade without tests on real files", a
     passed: 6,
     total: 12,
   });
+  // oracle-change: Two of the three successful returns also matched in Writer’s Mac window.
+  expect(fileGrade("word", "LibreOffice Writer")).toMatchObject({
+    passed: 2,
+    total: 12,
+  });
   expect(fileGrade("google-docs", "GenOffice Docs")).toMatchObject({
     passed: 7,
     total: 12,

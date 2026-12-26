@@ -16,6 +16,7 @@ export type Trial = {
   unranked?: boolean;
   /** On an additional trial: its tasks count, and an app that skipped them isn’t graded. */
   graded?: boolean;
+  apart?: boolean;
   scope?: string;
   metric?: string;
   summary: string;
@@ -444,7 +445,7 @@ function sampleCount({ ms, attempts }: Measurement) {
 
 export function separateTests(trial: Trial, extras: Trial[]) {
   const names = trial.runs.map((r) => r.app);
-  const graded = extras.filter((t) => t.graded);
+  const graded = extras.filter((t) => t.graded && !t.apart);
   const shared = names.find((name) =>
     graded.some((t) => t.runs.some((r) => r.app === name)),
   );
