@@ -530,7 +530,9 @@ it("grades the three timed apps on CapCut and explains the Opening message", () 
 it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {
   const guide = alternatives.find((page) => page.slug === "capcut");
   assert(guide);
-  const { rows } = guideScores(guide);
+  const { rows, fieldwork } = guideScores(guide);
+  const limit = fieldwork?.trial?.scope;
+  assert(limit);
   for (const id of ["kdenlive", "shotcut"]) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
@@ -540,8 +542,9 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
     assert(source && source.performance !== null);
     expect(score.performance).toBe(source.performance);
     expect(score.performanceNote).toContain(
-      `${review.name} got its speed letter in our test with CapCut.`,
+      `${review.name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
     );
+    expect(score.performanceNote).toContain(limit);
     const app = { id, name: review.name, icon: id + ".png" };
     const { container } = render(
       <MemoryRouter>
