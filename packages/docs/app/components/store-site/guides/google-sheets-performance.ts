@@ -47,6 +47,9 @@ export const univerGridcraftLinuxTrial: Trial = {
   ],
 };
 
+const selectionSummary =
+  "Both editors selected **the same 30 names in order**. In a separate formula check, Google Sheets and Univer Sheets Core produced the same eight totals.";
+
 export const googleSheetsTrial: Trial = {
   separateGradeSources: {
     shared: "GridCraft",
@@ -58,8 +61,7 @@ export const googleSheetsTrial: Trial = {
   metric: "Selecting cells in Google Sheets and Univer Sheets",
   scope:
     "Google Sheets moved to A28 in **13.65 ms** and the local Agent-Native version of Univer Sheets took **23.8 ms**. Selecting 30 names took about 25 ms in Google Sheets and 22 ms in Univer. These small differences cover selection only.",
-  summary:
-    "Both editors selected **the same 30 names in order**. In a separate formula check, Google Sheets and Univer Sheets Core produced the same eight totals.",
+  summary: selectionSummary,
   method:
     "December 21, 2026 · M4 Max · Chrome 159.0.8154.113. We opened Google’s public class list in view-only mode and loaded the same 186 cells in the Agent-Native version of Univer Sheets 1.6.3 in Chrome. After warmup we alternated six pairs per task. From A1 we timed Enter after typing A28 in the name box. From A2 we timed Command-Shift-Down. We stopped after two frames with the expected address and grid focus, then checked the highlighted rows and copied text. All 24 checks passed. Separate formula tests follow. December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out comparing these formula times. We didn’t test workbook import or export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
   source: "office/README.md",

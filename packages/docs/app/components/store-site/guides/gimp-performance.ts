@@ -1,12 +1,14 @@
 import type { Trial } from "../store-fieldwork";
 
+const gimpSummary =
+  "GIMP was faster on all three jobs. The biggest gap came when writing the layered PSD, at 8.9 seconds in GIMP and 19.1 seconds in PhotoCraft for the web. Both editors preserved every pixel in the PNG, the PSD preview and all three layers. We used simple raster layers, so the test doesn’t tell you whether text or effects stay editable.";
+
 export const gimpTrial: Trial = {
   platform: "linux",
   graded: true,
   timesOnly: ["PhotoCraft"],
   metric: "GIMP and PhotoCraft on Linux",
-  summary:
-    "GIMP was faster on all three jobs. The biggest gap came when writing the layered PSD, at 8.9 seconds in GIMP and 19.1 seconds in PhotoCraft for the web. Both editors preserved every pixel in the PNG, the PSD preview and all three layers. We used simple raster layers, so the test doesn’t tell you whether text or effects stay editable.",
+  summary: gimpSummary,
   method:
     "On December 26, 2026, we ran GIMP 3.2.2 and PhotoCraft 0.24.6 for the web in Chromium 156.0.8078.159 on one Linux computer with an NVIDIA L4. After two practice runs each, we alternated which app went first in three rounds and took the middle time for each job. We timed opening from the Open button to the last redraw, including PhotoCraft’s memory prompt. We timed each export from the command through the last file change, including the dialogs. GIMP reported that its Glycin image loader ran without its own sandbox during export. That may have saved GIMP some time. Both apps ran offline.",
   source:
