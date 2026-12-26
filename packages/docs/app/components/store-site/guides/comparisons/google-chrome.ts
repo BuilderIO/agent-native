@@ -9,7 +9,7 @@ export const googleChrome: GuideData = {
   ],
   trial: browserTrial,
   gridIntro:
-    "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. What it can’t copy is the Google Account. Zen is a different kind of browser: strong on organizing tabs, with real gaps for video and phones.",
+    "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. What it can’t copy is the Google Account. Zen is a different kind of browser: strong on organizing tabs, with real gaps for video and phones. Firefox isn’t in this table because we haven’t compared it feature by feature yet.",
   grid: {
     apps: ["Google Chrome", "Brave", "Zen"],
     rows: [
