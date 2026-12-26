@@ -343,11 +343,13 @@ export const lucidchart: GuideData = {
       miss: "**The same thing for less.** One user says a free app covers the same work.",
       quotes: [
         {
+          emphasis: "worked well for me",
           text: "Lucidchart has worked well for me in the past, with built in AWS icon packs.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43343568",
         },
         {
+          emphasis: "but draw provides the same functionality for free",
           text: "I love lucidchart but draw provides the same functionality for free",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40258829",
@@ -365,21 +367,25 @@ export const lucidchart: GuideData = {
       miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
       quotes: [
         {
+          emphasis: "No login required",
           text: "No login required, so I've used it a lot for remote job interviews.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=38002948",
         },
         {
+          emphasis: "satisfied with good-enough design",
           text: "In excalidraw I can be satisfied with good-enough design.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45613203",
         },
         {
+          emphasis: "hard to manage different drawings",
           text: "I use excalidraw a lot and it's hard to manage different drawings.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47576371",
         },
         {
+          emphasis: "looks very unprofessional",
           text: "It also looks very unprofessional so if you ever have to write customer-facing diagrams, you have tool fragmentation.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47577014",
@@ -402,6 +408,7 @@ export const lucidchart: GuideData = {
       miss: "**Smoother imports.** The same import left out the views.",
       quotes: [
         {
+          emphasis: "but the views were ignored",
           text: "when I uploaded the schema for one of our SQLite databases, the tables came out perfectly, but the views were ignored.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43628402",

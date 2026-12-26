@@ -32,7 +32,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "2 of 16 complete" },
             { status: "partial", text: "3 of 6 exports reopened" },
-            "In DBML from the 16 published designs dbdiagram.io could open, drawDB couldn’t open 10; of the 6 exported after a rename, 3 wouldn’t reopen in either editor and 1 lost named composite key definitions. Across 20 app designs in the edition Get installs, 5 didn’t open, 2 couldn’t be reopened, 12 lost a setting that starts some text fields empty, and only 1 came back complete.",
+            "In DBML from the 16 published designs dbdiagram.io could open, drawDB couldn’t open 10; of the 6 exported after a rename, **3 wouldn’t reopen in either editor** and 1 lost named composite key definitions. Across 20 app designs in the edition Get installs, 5 didn’t open, 2 couldn’t be reopened, 12 lost a setting that starts some text fields empty, and only 1 came back complete.",
           ],
         },
         {
@@ -40,7 +40,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "1 of 20 complete" },
             { status: "unknown", text: "Links untested" },
-            "Across 20 app designs, 7 didn’t open in ChartDB, and 12 of the 13 that opened lost a setting that starts some text fields empty. None of those 13 had links between tables, so links remain untested.",
+            "Across 20 app designs, 7 didn’t open in ChartDB, and 12 of the 13 that opened **lost a setting that starts some text fields empty**. None of those 13 had links between tables, so links remain untested.",
           ],
         },
       ],
@@ -71,24 +71,28 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "a fantastic tool",
           text: "It's a fantastic tool that I use for documenting all my schemas.",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=41375530",
         },
         {
           kind: "good",
+          emphasis: "super simple to change things",
           text: "Like when you have a small group of folks that need to iterate on a DB design, it's super simple to change things.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43812690",
         },
         {
           kind: "good",
+          emphasis: "enjoyed learning dbml",
           text: "I enjoyed learning dbml with dbdiagram.io.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43827863",
         },
         {
           kind: "bad",
+          emphasis: "sometimes messes up the organization",
           text: "…that one is kinda slow and sometimes messes up the organization just because it felt like it.",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=38528314",
@@ -157,12 +161,14 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "bad",
+            emphasis: "Navigating large diagrams is hard",
             text: "Navigating large diagrams is hard currently.",
             source: "GitHub, 2026",
             url: "https://github.com/drawdb-io/drawdb/issues/1110",
           },
           {
             kind: "bad",
+            emphasis: "cluttered and hard to navigate",
             text: "When there are a large number of tables in the diagram, the table list on the left sidebar becomes cluttered and hard to navigate.",
             source: "GitHub, 2025",
             url: "https://github.com/drawdb-io/drawdb/issues/574",

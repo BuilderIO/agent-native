@@ -11,6 +11,7 @@ export const substance3dDesigner: GuideData = {
       miss: "One artist says complex materials take a lot of effort to make.",
       quotes: [
         {
+          emphasis: "A LOT of effort",
           text: "Truthfully it takes A LOT of effort to create complex materials in SD.",
           source: "Blender Artists, 2017",
           href: "https://blenderartists.org/t/substance-designer-fall-update-is-out-tons-of-new-texture-making-features/697659/6",
@@ -22,6 +23,7 @@ export const substance3dDesigner: GuideData = {
       miss: "One person reported that some library noises fail at higher scales.",
       quotes: [
         {
+          emphasis: "fail at higher scales",
           text: "some library noises fail at higher scales",
           source: "GitHub, 2026",
           href: "https://github.com/storytold/materialcraft/issues/548",

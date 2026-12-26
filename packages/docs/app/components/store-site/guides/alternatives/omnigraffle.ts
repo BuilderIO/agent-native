@@ -44,24 +44,28 @@ export const omnigraffleAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "it's my favorite ever",
           text: "When I need to hand-layout a diagram it's my favorite ever",
           source: "Hacker News, 2022",
           url: "https://news.ycombinator.com/item?id=30596419",
         },
         {
           kind: "good",
+          emphasis: "a special kind of polished",
           text: "Draw.io is good, but Omni was a special kind of polished.",
           source: "Hacker News, 2021",
           url: "https://news.ycombinator.com/item?id=26493855",
         },
         {
           kind: "bad",
+          emphasis: "I can never use it fully at work",
           text: "But its existence as a solo, mac-only, desktop-only app relegates it to my personal projects and I can never use it fully at work.",
           source: "Hacker News, 2022",
           url: "https://news.ycombinator.com/item?id=32867764",
         },
         {
           kind: "bad",
+          emphasis: "it's not cross platform",
           text: "Like I don't feel it was $150-$250 better than draw.io, especially since it's not cross platform.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45601079",
@@ -128,18 +132,21 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "default colors are perfect for me",
             text: "It is not as powerful as draw.io or something, but its small set of tools and default colors are perfect for me when I need to sketch a diagram…",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=40848312",
           },
           {
             kind: "good",
-            text: "For me, it's really close to perfection.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=47571719",
+            emphasis: "my quick go-to option",
+            text: "I tend to switch between different digital boards, and I often find that Excalidraw is my quick go-to option.",
+            source: "TidBITS Talk, 2025",
+            url: "https://talk.tidbits.com/t/dia-browser-debuts-with-contextual-ai-chat-but-arc-users-feel-left-behind/31325/8",
           },
           {
             kind: "bad",
+            emphasis: "really a very basic drawing program",
             text: "Yeah I used Excalidraw for a while, but once the novelty of the sketchy look wears off it's really a very basic drawing program.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=40804699",
@@ -226,12 +233,14 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "always found it great",
             text: "For those working with DOT I've always found it great to be able to copy-paste it right onto a webpage and see the results.",
             source: "Hacker News, 2020",
             url: "https://news.ycombinator.com/item?id=23476991",
           },
           {
             kind: "good",
+            emphasis: "sketch out graphs quickly",
             text: "Also I use this tool to sketch out graphs quickly",
             source: "Hacker News, 2022",
             url: "https://news.ycombinator.com/item?id=31240755",
@@ -285,7 +294,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Cannot open OmniGraffle files" },
             { status: "missing", text: "Our SVG opened as a single picture" },
-            "You’ll need to redraw any shapes you want to edit separately.",
+            "You’ll need to **redraw any shapes you want to edit separately**.",
           ],
         },
         {
