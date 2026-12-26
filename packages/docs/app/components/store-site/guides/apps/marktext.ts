@@ -19,7 +19,7 @@ export const marktext: AppGuide = {
       "**It costs nothing, and it’s being updated again.** New versions have been coming out since May 2026, after more than four years without one. Typora costs $14.99 once, before tax.",
     ],
     bad: [
-      "**Save a copy before editing tables.** On Linux, saving a title change cut off text in 212 rows in one file and two rows in another. Switching to source view with Ctrl+E before editing preserved the text in both files.",
+      "**Save a copy before editing tables.** On Linux, saving after a title change cut off text in 212 rows of one file and two rows of another. Editing in source view (Ctrl+E) first kept the text in both files.",
       "**Your Mac may block it at first.** MarkText’s release notes say the Mac download is unsigned. A Mac’s command-line check rejected our copy.",
       "**Check what you paste and export.** Two rows of tab-separated text we pasted into a table landed in one cell. A web page we saved on Linux had a picture link pointing to our own computer.",
     ],
@@ -64,14 +64,14 @@ export const marktext: AppGuide = {
           app: "Markdown files (shared with Typora)",
           cells: [
             { status: "partial", text: "8 of 18 passed on Linux" },
-            "Both apps save ordinary Markdown files in your own folders, so there is nothing to convert. MarkText can change more of a file than you did. In our Linux test, 8 of 18 public files passed. Typora itself got 7 of those 18 right.",
+            "Both apps save ordinary Markdown files in your own folders, so there is nothing to convert. MarkText can change more of a file than you did. On Linux, 8 of 18 public files passed. Typora itself got 7 of them right.",
           ],
         },
         {
           app: "Wide table rows",
           cells: [
             { status: "missing", text: "Extra cells lost on save" },
-            "In version 0.24.0 on Linux, changing only a title and saving erased the extra cells in rows wider than their headings, and Undo didn’t bring them back.",
+            "In version 0.24.0 on Linux, saving after a title change erased the extra cells in rows wider than their headings for good; Undo didn’t bring them back.",
           ],
         },
         {
@@ -159,7 +159,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "files-in-marktext",
       heading: "Will my files be safe in MarkText?",
-      body: "Keep copies, because this is where MarkText struggles. **Changing one line can alter blank lines and spacing elsewhere.** That’s a nuisance if you share files through Git, where every change is recorded.\n\n**Tables carry a bigger risk.** On Linux, two technical files lost the ends of table rows: 212 rows in one, about 8,000 words, and two rows in the other. Both had the | sign, which normally separates columns, inside a cell. The text was already missing from the page when we opened the files, and changing only the title removed it from both. It happened again when we repeated it. Switching to source view with Ctrl+E before editing and saving kept the text.\n\nMarkText has lost whole edits, too. Versions up to 0.23 could close without asking you to save. The text usually came back the next time, but one person reported losing it twice. The developers say version 0.24 now asks, and on Linux an unsaved heading came back after we forced 0.24.0 to quit. Save everything before you update from 0.23, because the new version won’t bring back unsaved text by itself. It may still be in a file the old version left on your computer. Auto save is off until you turn it on.",
+      body: "Keep copies, because this is where MarkText struggles. **Changing one line can alter blank lines and spacing elsewhere.** That’s a nuisance if you share files through Git, where every change is recorded.\n\n**Tables carry a bigger risk.** On Linux, two technical files lost the ends of table rows (212 rows and about 8,000 words in one, two rows in the other), both with a | inside a cell. The text was already missing on opening, and a title-only save removed it for good; repeating it gave the same result. Editing in source view (Ctrl+E) first kept the text.\n\nMarkText has lost whole edits, too. Versions up to 0.23 could close without asking you to save. The text usually came back the next time, but one person reported losing it twice. The developers say version 0.24 now asks, and on Linux an unsaved heading came back after we forced 0.24.0 to quit. Save everything before you update from 0.23, because the new version won’t bring back unsaved text by itself. It may still be in a file the old version left on your computer. Auto save is off until you turn it on.",
       images: [
         {
           label:

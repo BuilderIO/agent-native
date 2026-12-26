@@ -40,7 +40,7 @@ export const typoraAlternatives: AlternativesGuide = {
         "**A folder of chapters stays separate.** Typora’s guide shows how to search the folder. The request to export all the chapters as one document is still open.",
         "**Connecting Zotero takes extra setup.** Typora has no built-in link. A free add-on calls for a separate plugin system and Better BibTeX in Zotero. We haven’t tried it.",
         "**Count the columns before editing a table.** In Typora’s free trial on a Mac, editing a cell and saving erased text in a row with more cells than headings. Editing the paragraph below the table left the extra text alone.",
-        "**Replace All can miss some matches.** In our test document with 5,149 matches, Typora’s Replace All left 118 unchanged until we ran it a second time. Zettlr changed them all in one go.",
+        "**Replace All can miss some matches.** In a document with 5,149 matches, Typora’s Replace All left 118 unchanged until run a second time. Zettlr changed them all in one go.",
       ],
       quotes: [
         {
@@ -102,10 +102,10 @@ export const typoraAlternatives: AlternativesGuide = {
           "**It’s free, with nothing to unlock.** There’s no trial or license to move between computers, and anyone can read or change its code.",
         ],
         bad: [
-          "**It can lose table text without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Changing only the title on the formatted page and saving erased them, and Undo didn’t bring them back. Work on copies first. The cells stayed intact when we edited and saved in source view (Ctrl+E on Linux).",
+          "**It can lose table text without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Saving a title change on the formatted page erased them for good; Undo didn’t bring them back. Work on copies first. Editing in source view (Ctrl+E on Linux) kept the text.",
           "**Check a web page before publishing it.** An exported page can link to a picture that exists only on your own computer. Anyone opening that page elsewhere would need a copy of the picture and a link that points to it.",
           "**A Word file takes extra setup.** MarkText’s guide says to install a free tool called Pandoc and switch on its menu in settings.",
-          "**Your Mac may block the first launch.** macOS’s command-line check rejected the download, so our testing was done on Linux.",
+          "**Your Mac may block the first launch.** macOS’s security check rejected the download, so the Typora results here are from Linux.",
         ],
         quotes: [
           {
