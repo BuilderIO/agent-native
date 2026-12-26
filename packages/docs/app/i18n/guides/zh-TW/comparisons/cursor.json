@@ -1,0 +1,816 @@
+{
+  "units": {
+    "alt:cursor:lead": {
+      "h": "251a3dc2d2e2",
+      "t": "離開 Cursor 後，你能保留程式碼代理程式和每天使用的快速鍵嗎？我們把 Cursor（現稱為 Grok Build）與兩款免費開源編輯器 **VS Code (OSS)** 和 **Zed** 做了比較。"
+    },
+    "alt:cursor:overview": {
+      "h": "53955bbbc502",
+      "t": "**Cursor 把代理程式放在優先位置**，讓你能深入程式碼。**VS Code (OSS) 最接近它**，因為兩者都源自 VS Code。**Zed 把程式碼放在優先位置**，讓你想要時再引入代理程式。"
+    },
+    "alt:cursor:orig.intro": {
+      "h": "0cf443cb2215",
+      "t": "**Cursor 讓你在寫程式碼與管理代理程式之間切換。**它的編輯器源自 VS Code。"
+    },
+    "alt:cursor:orig.slides[0].alt": {
+      "h": "22c6bc7eccec",
+      "t": "Cursor 中有代理程式清單、聊天和已變更的檔案。"
+    },
+    "alt:cursor:orig.slides[1].alt": {
+      "h": "a79ec9e507c6",
+      "t": "Cursor 中開啟的一個程式碼檔案。"
+    },
+    "alt:cursor:orig.slides[2].alt": {
+      "h": "55b2fc7d50cb",
+      "t": "在 Cursor 中檢查代理程式的變更。"
+    },
+    "alt:cursor:orig.rev.intro": {
+      "h": "f30dd5de8c56",
+      "t": "**Cursor 的 Tab 建議最難取代，而且主要缺點是帳單可能超過月費本身。**"
+    },
+    "alt:cursor:orig.rev.good[0]": {
+      "h": "3dc624770b68",
+      "t": "**Tab 會猜測你的下一步。**一位使用者描述，它會跨檔案填入名稱，只按一下 Tab 就加上 Python import。有些嘗試離開的人很想念它。"
+    },
+    "alt:cursor:orig.rev.good[1]": {
+      "h": "522c9fdaad1f",
+      "t": "**你可以收回一次糟糕的 AI 編輯。**Cursor 的文件指出，它會在大變更前存一個還原點，讓你能回到那裡重新提問。"
+    },
+    "alt:cursor:orig.rev.good[2]": {
+      "h": "21729826cdef",
+      "t": "**你可以匯入你的 VS Code 設定。**一鍵就能把設定、快速鍵和擴充功能帶過來，取代你目前的設定。部分 Microsoft 擴充功能沒有提供。"
+    },
+    "alt:cursor:orig.rev.bad[0]": {
+      "h": "c94f30607456",
+      "t": "**月費可能只是帳單的一部分。**在新的個人方案中，在 Cursor 的代理程式中使用第三方模型需另外付費，並需要 Premium（每月 $30）或更高方案。"
+    },
+    "alt:cursor:orig.rev.bad[1]": {
+      "h": "d90c219bca80",
+      "t": "**大型專案可能讓代理程式出狀況。**有些人用它建構完整功能，別人則花時間在善後。"
+    },
+    "alt:cursor:orig.rev.bad[2]": {
+      "h": "f3e6cdef15f2",
+      "t": "**代理程式視窗需要一點時間適應。**一位開發者曾考慮離開，因為 Cursor 偏離了 VS Code 版面。編輯器仍可在代理程式視窗旁使用。"
+    },
+    "alt:cursor:orig.rev.q[0].text": {
+      "h": "90c96d883652",
+      "t": "我試用 Zed 幾天就愛上了，但因為我已經依賴 Cursor Tab，不得不換回 Cursor。"
+    },
+    "alt:cursor:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:cursor:orig.rev.q[1].text": {
+      "h": "4c1d975ab2a2",
+      "t": "……尤其是內聯自動完成，就像讀懂我的心思，讓工作快上許多。"
+    },
+    "alt:cursor:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:cursor:orig.rev.q[2].text": {
+      "h": "a30910358c0b",
+      "t": "我用 Cursor 用了一年，但要讓代理程式在中型程式碼庫中做出稱職的變更，始終很掙扎。"
+    },
+    "alt:cursor:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:cursor:orig.rev.link": {
+      "h": "664c7467ca0c",
+      "t": "前往 Cursor"
+    },
+    "alt:cursor:orig.rev.qa[0].q": {
+      "h": "56a190088fdd",
+      "t": "Cursor 變成 Grok Build 時，哪些地方變了？"
+    },
+    "alt:cursor:orig.rev.qa[0].a": {
+      "h": "8b79d1c2a240",
+      "t": "**據製作者所述，不多。**SpaceX 在 2026 年 8 月收購 Cursor，它在 11 月 30 日變成 Grok Build。製作者表示，核心應用程式運作方式與之前相同。我們在這裡稱它為 Cursor，因為這是大多數人熟知的名稱。"
+    },
+    "alt:cursor:orig.rev.qa[0].sources[0]": {
+      "h": "9b74160c4e98",
+      "t": "製作者的公告"
+    },
+    "alt:cursor:orig.rev.qa[1].q": {
+      "h": "6e46ff664d84",
+      "t": "Cursor 真正的費用是多少？"
+    },
+    "alt:cursor:orig.rev.qa[1].a": {
+      "h": "42b54f895fe7",
+      "t": "**如果你想要其他公司的模型，就不只方案價格。**在新的個人方案中，Free 和 Plus 在 Cursor 的代理程式中只提供 Grok Build 自己的模型。Claude、GPT 和其他第三方模型，要從每月 $30 的 Premium 方案開始，並依供應商的 API 費率消耗預付額度。舊的 Cursor 方案保留原本條款。"
+    },
+    "alt:cursor:orig.rev.qa[1].sources[0]": {
+      "h": "2591c0761872",
+      "t": "Cursor 的模型與定價"
+    },
+    "alt:cursor:orig.rev.qa[1].sources[1]": {
+      "h": "390a185e83bb",
+      "t": "Grok Build 定價"
+    },
+    "alt:cursor:orig.rev.qa[2].q": {
+      "h": "cbb7310f28e4",
+      "t": "編輯器與代理程式配合得如何？"
+    },
+    "alt:cursor:orig.rev.qa[2].a": {
+      "h": "047246a0cafb",
+      "t": "**如果你能接受兩個視窗，就很好。**Cursor 的指南描述了一個獨立的代理程式視窗，有位開發者把它保持開啟，放在同一個專案的編輯器旁，在兩者之間切換。如果你大多數程式碼自己寫，編輯器看起來仍然很像 VS Code。"
+    },
+    "alt:cursor:orig.rev.qa[2].sources[0]": {
+      "h": "615477fbd00c",
+      "t": "Cursor 的代理程式視窗"
+    },
+    "alt:cursor:orig.rev.qa[2].sources[1]": {
+      "h": "c5ca2c254bba",
+      "t": "同時使用兩個視窗"
+    },
+    "alt:cursor:orig.rev.qa[2].sources[2]": {
+      "h": "8dea8fb98e17",
+      "t": "想念 VS Code 版面"
+    },
+    "alt:cursor:app:code-server.intro": {
+      "h": "d3231958f239",
+      "t": "**VS Code (OSS) 與 Cursor 同源於 VS Code。**在 Agent-Native 版本中，你可以用模組改變版面，或把分頁移到側邊。"
+    },
+    "alt:cursor:app:code-server.rev.intro": {
+      "h": "ce37e8bac4f4",
+      "t": "**VS Code (OSS) 對你的雙手和擴充功能來說是最輕鬆的搬家，但要準備自己加 AI 工具，而不是期待 Cursor 那些。**"
+    },
+    "alt:cursor:app:code-server.rev.good[0]": {
+      "h": "05a5d296bcb5",
+      "t": "**擴充功能目錄很熟悉。**Cursor 和 code-server 都使用 Open VSX，所以請先去那裡找你的擴充功能。切換前，請確認它們能在 VS Code (OSS) 中運作。"
+    },
+    "alt:cursor:app:code-server.rev.good[1]": {
+      "h": "f2fe1228b532",
+      "t": "**你可以用免費的 Twinny 擴充功能，帶來自己的 AI 帳戶取得建議。**"
+    },
+    "alt:cursor:app:code-server.rev.good[2]": {
+      "h": "7091ea269cad",
+      "t": "**如果你自己託管 code-server，你可以從平板工作。**一位開發者在漫長的巴士通勤中使用 iPad 和鍵盤。"
+    },
+    "alt:cursor:app:code-server.rev.bad[0]": {
+      "h": "c0bf775158c0",
+      "t": "**遠端存取需要設定。**如果你自己託管 code-server，你需要保持那台電腦開啟，並控制誰能連線。"
+    },
+    "alt:cursor:app:code-server.rev.bad[1]": {
+      "h": "10eebb928be4",
+      "t": "**Cursor 自己的擴充功能會留下來。**Cursor 為部分 Microsoft 工具提供了替代品，這些不會跟你一起走。"
+    },
+    "alt:cursor:app:code-server.rev.bad[2]": {
+      "h": "24cdcf774c58",
+      "t": "**iPad 可能很挑剔。**Safari 在你切換應用程式時可能暫停分頁，然後你就會失去連線。"
+    },
+    "alt:cursor:app:code-server.rev.q[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "如果你把電腦放到雲端，而且不需要做任何圖形密集的工作，用效能不足的平板當日常主力，會變得非常容易。"
+    },
+    "alt:cursor:app:code-server.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:cursor:app:code-server.rev.q[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "我經常在 Boox 平板上搭配藍牙鍵盤使用，效果很好。"
+    },
+    "alt:cursor:app:code-server.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:cursor:app:code-server.rev.q[2].text": {
+      "h": "ad1c001b96d5",
+      "t": "所以當你從編輯器切到網頁時，它常會暫停你的編輯器，迫使它在你切回去時重新整理，然後你失去 SSH 連線、除錯器，或其他正在執行的東西。"
+    },
+    "alt:cursor:app:code-server.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:cursor:app:code-server.rev.qa[0].q": {
+      "h": "3b1c2d03a00a",
+      "t": "在 VS Code (OSS) 中，你能得到什麼 AI 協助？"
+    },
+    "alt:cursor:app:code-server.rev.qa[0].a": {
+      "h": "9484e49c5b62",
+      "t": "**比 Cursor 少，而且要由你自己組裝。**我們無法確認 Get 安裝的版本是否包含 Copilot，如果你仰賴它，切換前請先確認。免費的 Twinny 擴充功能會接受 Mistral、DeepSeek 或 OpenRouter 的金鑰，供打字時提供建議，不過這些供應商可能按使用量收費。"
+    },
+    "alt:cursor:app:code-server.rev.qa[0].sources[0]": {
+      "h": "8dffc492e80f",
+      "t": "Agent-Native 版本"
+    },
+    "alt:cursor:app:code-server.rev.qa[0].sources[1]": {
+      "h": "4d40ef5bd31b",
+      "t": "Twinny 支援的供應商"
+    },
+    "alt:cursor:app:code-server.rev.qa[1].q": {
+      "h": "b283461a65b9",
+      "t": "自己託管值得費力嗎？"
+    },
+    "alt:cursor:app:code-server.rev.qa[1].a": {
+      "h": "11f9f706bf7a",
+      "t": "**如果你想在工作於另一台機器執行時，從平板或任何瀏覽器寫程式，那就值得。**問題在安全上，因為任何登入的人都能在主機上執行指令。設定指南建議保持伺服器私密，並透過 SSH 連線，或使用附密碼的 HTTPS。"
+    },
+    "alt:cursor:app:code-server.rev.qa[1].sources[0]": {
+      "h": "0ddaa0a6a17b",
+      "t": "code-server 的設定指南"
+    },
+    "alt:cursor:app:code-server.rev.qa[2].q": {
+      "h": "c8dd31e0aa1b",
+      "t": "它能當成一般的桌面應用程式執行嗎？"
+    },
+    "alt:cursor:app:code-server.rev.qa[2].a": {
+      "h": "0c8373b972c3",
+      "t": "**「應用程式與模組」中的版本不行，它會在 Agent-Native 裡開啟。**如果你想在自己的視窗中使用 VS Code 的開放核心，VSCodium 就能做到。"
+    },
+    "alt:cursor:app:code-server.rev.qa[2].sources[0]": {
+      "h": "56d02bcd0129",
+      "t": "VSCodium"
+    },
+    "alt:cursor:app:zed.intro": {
+      "h": "0dea1d42a59c",
+      "t": "**Zed 是開源桌面編輯器**，具有即時協作和多種程式碼代理程式的選擇。"
+    },
+    "alt:cursor:app:zed.slides[0].alt": {
+      "h": "920b0c628e72",
+      "t": "Zed 中開啟了一個專案。"
+    },
+    "alt:cursor:app:zed.slides[1].alt": {
+      "h": "947f92e90511",
+      "t": "Zed 中開啟一個關於港口的 TypeScript 檔案，專案檔案在右側。第二行末尾輸入一小段文字，然後被取消輸入。"
+    },
+    "alt:cursor:app:zed.slides[1].caption": {
+      "h": "a913007757bb",
+      "t": "港口專案是虛構的。"
+    },
+    "alt:cursor:app:zed.slides[1].clip.alt": {
+      "h": "947f92e90511",
+      "t": "Zed 中開啟一個關於港口的 TypeScript 檔案，專案檔案在右側。第二行末尾輸入一小段文字，然後被取消輸入。"
+    },
+    "alt:cursor:app:zed.slides[1].clip.caption": {
+      "h": "a913007757bb",
+      "t": "港口專案是虛構的。"
+    },
+    "alt:cursor:app:zed.slides[2].alt": {
+      "h": "5b851b84de2d",
+      "t": "Zed 中有多個代理程式、聊天和程式碼檔案。"
+    },
+    "alt:cursor:app:zed.slides[3].alt": {
+      "h": "99a6a61d621d",
+      "t": "在 Zed 中檢查變更。"
+    },
+    "alt:cursor:app:zed.slides[4].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Zed 中的合併衝突。"
+    },
+    "alt:cursor:app:zed.rev.intro": {
+      "h": "e2059b005806",
+      "t": "**如果你已經付費使用 Claude Code 或 Codex，並想要一個快速的編輯器圍繞它，Zed 是更好的選擇，但如果你仰賴 Cursor 的 Tab，你可能會想念它。**"
+    },
+    "alt:cursor:app:zed.rev.good[0]": {
+      "h": "7d97d6da6575",
+      "t": "**人們稱讚它感覺很快。**一位改用過來的人說，它不會卡、也不會吃光他的記憶體。"
+    },
+    "alt:cursor:app:zed.rev.good[1]": {
+      "h": "7bdd163891ca",
+      "t": "**你最愛的代理程式可以搬進來。**Zed 的文件指出，Claude Code、Codex，甚至 Cursor 自己的代理程式都會在它的面板中執行，你用自己的帳戶分別登入每一個。"
+    },
+    "alt:cursor:app:zed.rev.good[2]": {
+      "h": "fca1c8bab4ec",
+      "t": "**你完全不用 AI 也能用。**一項設定就能把所有 AI 隱藏起來，剩下的是一台整潔的程式碼編輯器。"
+    },
+    "alt:cursor:app:zed.rev.bad[0]": {
+      "h": "6abe91f4a818",
+      "t": "**Cursor Tab 留在 Cursor 裡。**Zed 也會提出編輯建議，但一位開發者因為 Tab 能跨檔案察覺變更，又回到了 Cursor。"
+    },
+    "alt:cursor:app:zed.rev.bad[1]": {
+      "h": "c775e80fc459",
+      "t": "**Zed 不提供雲端機器。**它的指南說明，代理程式在你的電腦或你連接的電腦上執行。Cursor 的雲端代理程式在你合上筆記型電腦後仍會繼續工作。在新的個人方案中，它們從每月 $30 的 Premium 方案起。"
+    },
+    "alt:cursor:app:zed.rev.bad[2]": {
+      "h": "4bd221659856",
+      "t": "**會新增面板的擴充功能在 Zed 沒有位置。**它自己的擴充功能無法新增面板，所以資料庫瀏覽器或即時預覽不會帶過來。"
+    },
+    "alt:cursor:app:zed.rev.q[0].text": {
+      "h": "fa0da8e95f5c",
+      "t": "……代理程式與編輯器整合的方式，仍然感覺有點欠缺，而 Tab 自動完成是我最大的問題。"
+    },
+    "alt:cursor:app:zed.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:cursor:app:zed.rev.q[1].text": {
+      "h": "043c1b6fb147",
+      "t": "我大約三個月前改用 Zed，老實說，我很愛它。它就是能用，不卡，而且不會吃光我的 RAM。"
+    },
+    "alt:cursor:app:zed.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:cursor:app:zed.rev.q[2].text": {
+      "h": "46fa95d26b3e",
+      "t": "我從 VSCode 改用 Zed，點了「停用 AI」按鈕，哇，快死了，太幸福了。"
+    },
+    "alt:cursor:app:zed.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:cursor:app:zed.rev.qa[0].q": {
+      "h": "eaa60a6215b7",
+      "t": "從 Cursor 搬到 Zed 有多難？"
+    },
+    "alt:cursor:app:zed.rev.qa[0].a": {
+      "h": "639218be862a",
+      "t": "**你的習慣比你的設定更容易搬。**Zed 內建一組 Cursor 快速鍵：開啟命令面板，執行「zed: toggle base keymap selector」，再選擇 Cursor。你的 VS Code 擴充功能不會跟著來，所以請用 Zed 自己的語言與主題目錄，重建能重建的部分。"
+    },
+    "alt:cursor:app:zed.rev.qa[0].sources[0]": {
+      "h": "a41d989e383b",
+      "t": "Zed 關於快速鍵的說明"
+    },
+    "alt:cursor:app:zed.rev.qa[1].q": {
+      "h": "a00a53f01a02",
+      "t": "你能使用你已付費的 AI 方案嗎？"
+    },
+    "alt:cursor:app:zed.rev.qa[1].a": {
+      "h": "4ad11ba940c7",
+      "t": "**可以，而且這是試用 Zed 的最佳理由之一。**ChatGPT Plus 和 Pro 可搭配 Zed 自己的代理程式使用。至於 Claude 方案，請在 Zed 內執行 Claude Code，並在那裡登入。"
+    },
+    "alt:cursor:app:zed.rev.qa[1].sources[0]": {
+      "h": "cc4197ba05ca",
+      "t": "Zed 關於使用你已有的方案"
+    },
+    "alt:cursor:app:zed.rev.qa[1].sources[1]": {
+      "h": "28929dffefd8",
+      "t": "Zed 關於外部代理程式"
+    },
+    "alt:cursor:app:zed.rev.qa[2].q": {
+      "h": "8215658dad44",
+      "t": "Zed 的建議能取代 Cursor Tab 嗎？"
+    },
+    "alt:cursor:app:zed.rev.qa[2].a": {
+      "h": "893a5cd2b882",
+      "t": "**有幾位兩者都試過的人說不能。**Zed 在每月 $10 的 Pro 方案中列出它自己無限次的預測，在免費方案中你可以連接其他供應商，例如 GitHub Copilot，或使用本機模型。"
+    },
+    "alt:cursor:app:zed.rev.qa[2].sources[0]": {
+      "h": "dee778ae85b4",
+      "t": "Zed 的方案"
+    },
+    "alt:cursor:app:zed.rev.qa[2].sources[1]": {
+      "h": "7adc446c98c5",
+      "t": "Zed 關於建議"
+    },
+    "alt:cursor:compat.heading": {
+      "h": "83c2241a5048",
+      "t": "你能帶走你的設定和擴充功能嗎？"
+    },
+    "alt:cursor:compat.body": {
+      "h": "76afd7bc4e2c",
+      "t": "**Cursor Tab 和雲端代理程式留在 Cursor 裡。**兩者都不會搬到其他編輯器。"
+    },
+    "alt:cursor:compat.evidence": {
+      "h": "a41d989e383b",
+      "t": "Zed 關於快速鍵的說明"
+    },
+    "alt:cursor:compat.table.takeaway": {
+      "h": "08623f01f6b4",
+      "t": "請先在 Open VSX 檢查你的擴充功能，工具齊備前請保留舊編輯器。"
+    },
+    "alt:cursor:compat.table.caption": {
+      "h": "ae921d6f28a4",
+      "t": "這些編輯器直接在你的原始檔案上工作，所以沒有編輯器專案需要轉換。"
+    },
+    "alt:cursor:compat.table.col[0]": {
+      "h": "48a16bc542dd",
+      "t": "設定與快速鍵"
+    },
+    "alt:cursor:compat.table.col[1]": {
+      "h": "fe3436af86b4",
+      "t": "擴充功能"
+    },
+    "alt:cursor:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "可以期待什麼"
+    },
+    "alt:cursor:compat.table.row[0].c[0]": {
+      "h": "da27ef154ec9",
+      "t": "重新設定 Cursor 的快速鍵"
+    },
+    "alt:cursor:compat.table.row[0].c[1]": {
+      "h": "69b7871182a2",
+      "t": "共用 Open VSX 目錄"
+    },
+    "alt:cursor:compat.table.row[0].c[2]": {
+      "h": "1befbdbada98",
+      "t": "請重新從 Open VSX 安裝你的擴充功能。Cursor 為部分 Microsoft 工具提供的自家替代品會留下來。"
+    },
+    "alt:cursor:compat.table.row[1].c[0]": {
+      "h": "53aeffeae3ba",
+      "t": "內建的 Cursor 快速鍵"
+    },
+    "alt:cursor:compat.table.row[1].c[1]": {
+      "h": "4879c703316c",
+      "t": "VS Code 擴充功能無法執行"
+    },
+    "alt:cursor:compat.table.row[1].c[2]": {
+      "h": "361ae7465fb0",
+      "t": "Zed 的目錄是自己的，擴充功能也無法新增自訂面板，所以有些 VS Code 擴充功能根本無法為它重建。"
+    },
+    "orig:cursor:plans": {
+      "h": "40f902672f8b",
+      "t": "Cursor 有免費方案，但有使用限制。在新的個人方案中，雲端代理程式從每月 $30  的 Premium 方案起。Cursor 代理程式中的第三方模型需另外付費。2026 年 12 月查核。"
+    },
+    "orig:cursor:guideLink": {
+      "h": "eb9c4c28917c",
+      "t": "比較 Cursor 的替代方案"
+    },
+    "orig:cursor:slides[0].alt": {
+      "h": "22c6bc7eccec",
+      "t": "Cursor 中有代理程式清單、聊天和已變更的檔案。"
+    },
+    "orig:cursor:slides[1].alt": {
+      "h": "a79ec9e507c6",
+      "t": "Cursor 中開啟的一個程式碼檔案。"
+    },
+    "orig:cursor:slides[2].alt": {
+      "h": "55b2fc7d50cb",
+      "t": "在 Cursor 中檢查代理程式的變更。"
+    },
+    "orig:cursor:ch[0].fit": {
+      "h": "57478d024f27",
+      "t": "如果你主要只想要代理程式，在桌面應用程式或終端機裡"
+    },
+    "orig:cursor:st:agents.heading": {
+      "h": "279b44d2ab4b",
+      "t": "代理程式"
+    },
+    "orig:cursor:st:agents.body": {
+      "h": "5f1ef74ed1e7",
+      "t": "Cursor 把代理程式、聊天和變更放在同一個視窗裡。Zed 會把代理程式和你的程式碼一起開啟著。"
+    },
+    "orig:cursor:st:agents.img[0].alt": {
+      "h": "da49ed6e773f",
+      "t": "Cursor 中的代理程式。"
+    },
+    "orig:cursor:st:agents.img[1].alt": {
+      "h": "62009340a0ed",
+      "t": "Zed 中的代理程式。"
+    },
+    "orig:cursor:st:agents.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
+    "orig:cursor:st:agents.credit[1]": {
+      "h": "a90e4dc68558",
+      "t": "Zed"
+    },
+    "orig:cursor:st:reviewing-changes.heading": {
+      "h": "5c07a12954c0",
+      "t": "檢查變更"
+    },
+    "orig:cursor:st:reviewing-changes.body": {
+      "h": "62ba3e02fb96",
+      "t": "Cursor 把變更列在提交按鈕下方。Zed 會把 README 和 TypeScript 檔案的變更堆在一個可捲動的檢視裡。"
+    },
+    "orig:cursor:st:reviewing-changes.img[0].alt": {
+      "h": "6e38d4647aec",
+      "t": "在 Cursor 中檢查變更。"
+    },
+    "orig:cursor:st:reviewing-changes.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "在 Zed 中檢查變更。"
+    },
+    "orig:cursor:st:reviewing-changes.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
+    "orig:cursor:st:writing-code.heading": {
+      "h": "b11d78ed4924",
+      "t": "寫程式"
+    },
+    "orig:cursor:st:writing-code.body": {
+      "h": "a08e3e5c9c48",
+      "t": "Cursor 的編輯器看起來很像 VS Code，周圍東西少一點。"
+    },
+    "orig:cursor:st:writing-code.img[0].alt": {
+      "h": "736fa70a0be3",
+      "t": "Cursor 中的程式碼檔案。"
+    },
+    "orig:cursor:st:writing-code.img[1].alt": {
+      "h": "de2f5eb929c4",
+      "t": "Zed 中的程式碼檔案。"
+    },
+    "orig:cursor:st:writing-code.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
+    "cmp:cursor:gridIntro": {
+      "h": "44c80848e80e",
+      "t": "**Cursor 讓你點選頁面的一部分，並要求它的代理程式修改它。**它的 Tab 建議是有些人留下來的原因。**Zed 讓你選擇代理程式**，但在筆記本和測試上做的較少。對於 VS Code (OSS)，Get 會在 Agent-Native 裡安裝 code-server 4.150.0。我們無法確認它是否包含 Copilot。"
+    },
+    "cmp:cursor:takeaway": {
+      "h": "4369f4935b2e",
+      "t": "如果 Cursor 的帳單持續增長，或你本來就大多用 Claude Code 或 Codex，**請先試 Zed**。你保留了代理程式，而且在它們周圍得到一個免費開源編輯器。如果想要熟悉的版面，**請試 VS Code (OSS)**，並在切換前檢查你的擴充功能。如果每隔幾分鐘你就會想念 Tab，**請留在 Cursor**。\n\n**主要只想要代理程式？**你可能不需要另一款編輯器。OpenCode 是免費開源的程式碼代理程式，可當桌面應用程式或在終端機執行，並與許多公司的模型配合。\n\n你不必第一天就選擇。這些應用程式都能開啟同一個專案，所以取消任何訂閱前，**請先試用一週**。"
+    },
+    "cmp:cursor:method": {
+      "h": "89bddec69b4e",
+      "t": "對於 VS Code (OSS)，我們比較的是執行 code-server 4.150.0 的 Agent-Native 版本。我們撤回了 VS Code (OSS) 的「功能」與「整體」評級，因為無法在 Get 安裝的版本中核實足夠的功能。標示為未知的功能可能仍然可用。Cursor 的雲端代理程式只算半分，因為它們需要較高價格的方案。\n\n功能資料來自每項產品的文件、原始碼與擴充功能頁面。三款編輯器都以同樣的 36 項功能檢查，包括人們在留言中要求過的功能。編輯器每具備一項就得一分，即使是免費擴充功能帶來的也算，部分支援則得半分。\n\nCursor 的圖片來自它的網站。Zed 中平行代理程式的圖片來自 Zed 的網站。其餘 Zed 圖片是我們拍的。VS Code (OSS) 圖片來自 Vertical Tabs 模組的清單。我們檢查了 VS Code (OSS) 在 Open VSX 的清單。\n\n「開發」追蹤 2025 年 12 月到 2026 年 11 月之間有日期的公開發布月份。我們檢查了 Cursor 的變更記錄，以及 VS Code (OSS) 和 Zed 的公開發布。圖表顯示的是程式碼變更，不納入評分。\n\n使用者回饋來自人們在公開貼文和留言中描述自己使用經驗。正面回饋算全分，混雜回饋算半分。編輯器總報告數至少需要 40 份，才能獲得評級。\n\nClaude 起草了本指南，GPT 編輯它，Gemini 和 Muse 協助分類使用者報告。它們的製作者 Anthropic、OpenAI、Google 和 Meta，都製作了與 Cursor 競爭的程式碼代理程式。"
+    },
+    "cmp:cursor:row:ai.note": {
+      "h": "0dd742a5a870",
+      "t": "Cursor 和 Zed 都有能讀取你的專案並編輯多個檔案的代理程式。我們無法確認 VS Code (OSS) 的 Agent-Native 版本是否包含 Copilot。"
+    },
+    "cmp:cursor:row:predictions.note": {
+      "h": "4627c08e200d",
+      "t": "Cursor Tab 會猜測你的下一次編輯，甚至在另一個檔案裡。Zed 讓你選擇供應商。"
+    },
+    "cmp:cursor:row:review-ai.note": {
+      "h": "49eb99c1ece0",
+      "t": "Cursor 和 Zed 都讓你保留代理程式的一項變更，並丟棄其餘的。"
+    },
+    "cmp:cursor:row:terminal.note": {
+      "h": "d6636d37a356",
+      "t": "三款編輯器都有終端機。在 VS Code (OSS) 中，指令在託管編輯器的那台電腦上執行。"
+    },
+    "cmp:cursor:row:git.note": {
+      "h": "285514f6665e",
+      "t": "你可以在三款編輯器中的任何一款裡檢查變更並提交，不必離開它。"
+    },
+    "cmp:cursor:row:debugging.note": {
+      "h": "44958a7e710a",
+      "t": "Cursor 和 Zed 都有除錯器。Open VSX 列出了 Python 除錯器，但我們無法核實 VS Code (OSS) 的除錯功能。"
+    },
+    "cmp:cursor:row:vscode-extensions.note": {
+      "h": "fd7a6599cf33",
+      "t": "Cursor 和 VS Code (OSS) 都從一個稱為 Open VSX 的開放目錄取得大多數受歡迎的擴充功能。Cursor 也為 Microsoft 留給 VS Code 的部分功能，製作自己的版本。Zed 無法執行它們。"
+    },
+    "cmp:cursor:row:tests.note": {
+      "h": "b38c333f00c5",
+      "t": "在 Cursor 中，免費的 DotRush 擴充功能會列出 C# 的測試與結果。在 Zed 中，你會在程式碼旁邊啟動測試。我們無法確認 VS Code (OSS) 的 Agent-Native 版本能否執行和除錯測試。"
+    },
+    "cmp:cursor:row:multi-file.note": {
+      "h": "61104179af62",
+      "t": "Zed 讓你一次編輯多個檔案，包括搜尋結果。Cursor 的文件只對已變更的檔案這樣描述。"
+    },
+    "cmp:cursor:row:refactoring.note": {
+      "h": "5ea55f27364f",
+      "t": "Cursor 和 Zed 都能跨專案重新命名符號，或把一段程式碼區塊變成函式。選項視語言而定。在 Cursor 中，Red Hat 的免費 Java 擴充功能為 Java 新增了這項能力。"
+    },
+    "cmp:cursor:row:compare.note": {
+      "h": "b4575ee6e562",
+      "t": "Zed 可以比較兩個檔案。在 Cursor 中，免費的 Partial Diff 擴充功能能做到這點。"
+    },
+    "cmp:cursor:row:checkpoints.note": {
+      "h": "4628d7ad048c",
+      "t": "Cursor 會在大變更前存一個可回去的還原點。Zed 讓你拒絕代理程式的編輯，但它不保留已存還原點的清單。"
+    },
+    "cmp:cursor:row:plan.note": {
+      "h": "ec6796ac3714",
+      "t": "Cursor 會寫一份可編輯的計畫，等你說了再照它建構。在 Zed 中，你要在 Ask 模式中要求一份計畫，再自己切換模式。"
+    },
+    "cmp:cursor:row:code-search.note": {
+      "h": "1eaa6593e96d",
+      "t": "在 Cursor 和 Zed 中，你可以不指向某個檔案就詢問程式碼。代理程式會替你搜尋專案。"
+    },
+    "cmp:cursor:row:extensions.note": {
+      "h": "7de3a0ff67b2",
+      "t": "Cursor 和 VS Code (OSS) 使用 Open VSX，規模大得多。Zed 有自己的目錄。"
+    },
+    "cmp:cursor:row:panels.note": {
+      "h": "3b3024531c92",
+      "t": "Cursor 的擴充功能可以新增面板，例如資料庫瀏覽器或即時預覽。Zed 的擴充功能無法新增面板。"
+    },
+    "cmp:cursor:row:shortcuts.note": {
+      "h": "82d0f85c2cc0",
+      "t": "你可以在三款編輯器中更改快速鍵。如果你自己託管 code-server，瀏覽器可能會攔截某些快速鍵。把它在 Chrome 中安裝為網頁應用程式，就能把快速鍵要回來。"
+    },
+    "cmp:cursor:row:models.note": {
+      "h": "a3a993f0d624",
+      "t": "Cursor Plus 提供 Grok Build 自家模型的選擇。在新的個人方案中，Cursor 代理程式中的其他供應商需要每月 $30 的 Premium 方案加使用量。在 Cursor 和 VS Code (OSS) 中提供建議的部分，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter。Zed 也支援多家供應商。供應商可能按使用量收費。"
+    },
+    "cmp:cursor:row:rules.note": {
+      "h": "02f1bc3c6933",
+      "t": "Cursor 和 Zed 都能遵循你寫在 AGENTS.md 檔案中的專案指示。"
+    },
+    "cmp:cursor:row:mcp.note": {
+      "h": "747dd3eb4266",
+      "t": "Cursor 和 Zed 部分支援 MCP，這是一種讓代理程式能存取工具例如資料庫或票券追蹤器的方式。"
+    },
+    "cmp:cursor:row:agents.note": {
+      "h": "a537b335e698",
+      "t": "Cursor 和 Zed 都支援 Claude Code 和 Codex。Open VSX 列出了這兩款擴充功能，但我們無法在 VS Code (OSS) 中核實它們。"
+    },
+    "cmp:cursor:row:parallel.note": {
+      "h": "11c7bcdcd305",
+      "t": "Cursor 和 Zed 都能一次執行多個代理程式。"
+    },
+    "cmp:cursor:row:merge.note": {
+      "h": "93bcdaba7637",
+      "t": "在 Cursor 中，你可以要求代理程式解決檔案中的一個衝突或全部衝突；其文件沒有提到並排檢視。Zed 讓你選任一邊或兩邊都要。"
+    },
+    "cmp:cursor:row:notebooks.note": {
+      "h": "800f25fe1504",
+      "t": "Cursor 會用免費擴充功能開啟 Jupyter 筆記本。Open VSX 列出了 Jupyter，但我們無法核實它在 VS Code (OSS) 中是否可用。Zed 可以在一般檔案中執行儲存格，但缺乏完整的筆記本編輯器。"
+    },
+    "cmp:cursor:row:web-requests.note": {
+      "h": "c38a231fd250",
+      "t": "Cursor 有免費的 httpYac 擴充功能。Open VSX 也列出了它，但我們無法核實它在 VS Code (OSS) 中的狀況。Zed 的 Kulala HTTP 擴充功能需要一套獨立工具。"
+    },
+    "cmp:cursor:row:containers.note": {
+      "h": "c40a0533ceaf",
+      "t": "Cursor 可以在它自己的容器內開啟專案。Zed 也可以，但這項功能仍在開發中，變更設定後你要自己重啟容器。使用 VS Code (OSS) 時，你要先設定容器，再把編輯器執行在裡面。"
+    },
+    "cmp:cursor:row:ports.note": {
+      "h": "f57a55afbd8b",
+      "t": "在 VS Code (OSS) 和 Zed 中，你可以開啟執行在另一台機器上的網站。在 Zed 中，連線前你要在設定裡列出連接埠。Cursor 的文件涵蓋了這點針對它的付費雲端代理程式，但沒有提到其他遠端專案。"
+    },
+    "cmp:cursor:row:remote.note": {
+      "h": "6a2d80d6853b",
+      "t": "Cursor 和 Zed 都能從桌面應用程式開啟另一台機器上的專案。VS Code (OSS) 執行在那台機器上，你用瀏覽器連線。"
+    },
+    "cmp:cursor:row:collab.note": {
+      "h": "7c998cf2b512",
+      "t": "Zed 內建即時協作。Cursor 提供 Open Collaboration Tools，它們的公開伺服器適用於開源專案與試用。Coder 的指南解釋了如何在 code-server 中設定 CodeTogether。免費工作階段最長一小時。"
+    },
+    "cmp:cursor:row:cloud-agents.note": {
+      "h": "1674a0d66bf7",
+      "t": "Cursor 新的 Free 和 Plus 方案不含雲端代理程式。Zed 的代理程式在你的電腦或你連接的機器上執行。我們無法確認 VS Code (OSS) 的 Agent-Native 版本是否支援雲端代理程式。"
+    },
+    "cmp:cursor:row:design-mode.note": {
+      "h": "2ef9999c9005",
+      "t": "在 Cursor 中，你可以開啟你的網站，點選想改的部分，並描述變更。在 Zed 中，你用文字描述它，或貼上一張螢幕截圖。"
+    },
+    "cmp:cursor:row:vim.note": {
+      "h": "0909bf577c97",
+      "t": "Zed 內建 Vim 模式。Cursor 有免費擴充功能。Open VSX 列出了 Vim，但我們無法核實它在 VS Code (OSS) 中的狀況。"
+    },
+    "cmp:cursor:row:own-keys.note": {
+      "h": "07f176df3177",
+      "t": "在 Cursor 和 VS Code (OSS) 中提供建議的部分，免費的 Twinny 擴充功能（4.3.28）接受 Mistral、DeepSeek 或 OpenRouter 的金鑰。在新的個人方案中，在 Cursor 自己的聊天中使用自己的金鑰需要 Premium。Zed 也接受用於建議的金鑰。供應商可能按使用量收費。"
+    },
+    "cmp:cursor:row:local-models.note": {
+      "h": "5a6eeba64200",
+      "t": "Zed 自己會透過 Ollama 這類工具做到。在 Cursor 和 VS Code (OSS) 中，則由一個稱為 Cline 的免費擴充功能做到；對於 VS Code (OSS)，這意味著託管它的那台電腦。Cursor 自己的代理程式無法做到。"
+    },
+    "cmp:cursor:row:ai-off.note": {
+      "h": "0b930ff462f7",
+      "t": "Zed 有一項設定就能藏起所有 AI 工具。Cursor 讓你關閉 Tab 建議，但沒有一個總開關關掉全部。"
+    },
+    "cmp:cursor:row:browser.note": {
+      "h": "995dfae8cfa0",
+      "t": "你可以自己託管 code-server，在瀏覽器中使用 VS Code (OSS)。Cursor 的網站讓你可以從任何裝置啟動代理程式，並查看它們的工作，但編輯器本身是桌面應用程式。Zed 也是。"
+    },
+    "cmp:cursor:row:open-source.note": {
+      "h": "ce42faca9cc6",
+      "t": "Cursor 建構在 VS Code 的開放核心之上，但它自己的程式碼是封閉的。VS Code (OSS) 和 Zed 的完整原始碼都是公開的，你可以修改它。"
+    },
+    "cmp:cursor:fb[0].love": {
+      "h": "e68ac18209ee",
+      "t": "**Tab 建議**，以及把 AI 建進編輯器，而不是獨立的聊天視窗。"
+    },
+    "cmp:cursor:fb[0].miss": {
+      "h": "d0a871e87cba",
+      "t": "**可以預測的費用**，以及在較大專案上更可靠的代理程式。"
+    },
+    "cmp:cursor:fb[0].q[0].text": {
+      "h": "4f9d3897df0d",
+      "t": "Cursor 的 Tab 自動完成簡直是另一個層次"
+    },
+    "cmp:cursor:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:cursor:fb[0].q[1].text": {
+      "h": "407378e39996",
+      "t": "Cursor 讓你能看到變更、用強大的圖形介面編輯變更"
+    },
+    "cmp:cursor:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:cursor:fb[0].q[2].text": {
+      "h": "ba1996c9486b",
+      "t": "如果你用較聰明的模型，它很快就會變貴"
+    },
+    "cmp:cursor:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:cursor:fb[1].love": {
+      "h": "7bb3725216f0",
+      "t": "**從平板或任何瀏覽器寫程式**，真正的工作在另一台機器上執行。"
+    },
+    "cmp:cursor:fb[1].miss": {
+      "h": "b844107d58af",
+      "t": "**完整的 VS Code 擴充功能目錄。**有些人還會在平板上失去瀏覽器快速鍵或斷線。"
+    },
+    "cmp:cursor:fb[1].q[0].text": {
+      "h": "93a3d369af09",
+      "t": "讓用效能不足的平板當日常主力變得非常容易。"
+    },
+    "cmp:cursor:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:cursor:fb[1].q[1].text": {
+      "h": "fa19111c657b",
+      "t": "在瀏覽器中給我一套完整的整合開發環境。"
+    },
+    "cmp:cursor:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:cursor:fb[1].q[2].text": {
+      "h": "30787c34c8c4",
+      "t": "iOS Safari 會積極暫停背景分頁。"
+    },
+    "cmp:cursor:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:cursor:fb[2].love": {
+      "h": "d91d2d248ab7",
+      "t": "**速度**與 Vim 模式，外加內建的 AI 聊天與編輯。"
+    },
+    "cmp:cursor:fb[2].miss": {
+      "h": "1f459a1fe7bc",
+      "t": "**VS Code 的擴充功能與更強的語言支援**，還有更容易檢查變更的方式。它的 AI 代理程式評價褒貶不一。"
+    },
+    "cmp:cursor:fb[2].q[0].text": {
+      "h": "97bf9c94b3a3",
+      "t": "它就是能用，不卡，而且不會吃光我的 RAM。"
+    },
+    "cmp:cursor:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:cursor:fb[2].q[1].text": {
+      "h": "31a1326b385f",
+      "t": "它速度超快、直觀易用，而且是開源的。"
+    },
+    "cmp:cursor:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:cursor:fb[2].q[2].text": {
+      "h": "813b61598564",
+      "t": "代理程式與編輯器整合的方式仍然感覺有點欠缺，而 Tab 自動完成是我最大的問題。"
+    },
+    "cmp:cursor:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:alternatives/cursor:Cursor:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "這些編輯器直接在你的原始檔案上工作。我們尚未評定專案和設定轉移的狀況如何。擴充功能支援納入「功能」評分。"
+    },
+    "gr:alternatives/cursor:Cursor:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/cursor:Cursor:Development.s": {
+      "h": "baf003860a22",
+      "t": "我們核實了七個月的桌面發布，包括 1 月帶有子代理程式的更新，但無法確認其餘五個月。"
+    },
+    "gr:alternatives/cursor:Cursor:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:alternatives/cursor:Cursor:Performance.s": {
+      "h": "a9f767e835fd",
+      "t": "Cursor 現在是 Grok Build。我們無法開啟它的使用條款頁面，所以不知道是否可以發布速度測試結果。"
+    },
+    "gr:alternatives/cursor:Cursor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Features.s": {
+      "h": "585f6e7e2cf3",
+      "t": "我們無法確認 Get 安裝的版本是否包含 Copilot，或支援筆記本、除錯和測試。"
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Overall.s": {
+      "h": "60e1b15656e9",
+      "t": "我們還無法為它的功能評分，也不會只憑「開發」就計算出「整體」評級。"
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "這些編輯器直接在你的原始檔案上工作。我們尚未評定專案和設定轉移的狀況如何。擴充功能支援納入「功能」評分。"
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/cursor:Zed:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "這些編輯器直接在你的原始檔案上工作。我們尚未評定專案和設定轉移的狀況如何。擴充功能支援納入「功能」評分。"
+    },
+    "gr:alternatives/cursor:Zed:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    }
+  }
+}

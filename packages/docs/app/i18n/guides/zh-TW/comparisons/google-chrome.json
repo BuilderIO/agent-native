@@ -1,0 +1,780 @@
+{
+  "units": {
+    "alt:google-chrome:lead": {
+      "h": "c579ae445546",
+      "t": "Brave 和 Zen 都不會透過你的 Google Account 同步。在你於新瀏覽器中確認密碼和書籤無誤之前，請保留 Chrome。"
+    },
+    "alt:google-chrome:overview": {
+      "h": "ea8192e8b08f",
+      "t": "Brave 與 Chrome 使用同一個擴充功能商店，而且一開始就封鎖第三方廣告。Zen 為每個專案各給一個空間，但需要 Firefox 附加元件。"
+    },
+    "alt:google-chrome:orig.intro": {
+      "h": "2f297fc3b779",
+      "t": "Google 的瀏覽器在你登入時，會讓你的書籤和密碼在各裝置間隨手可用。"
+    },
+    "alt:google-chrome:orig.good": {
+      "h": "76fe72907feb",
+      "t": "**你的書籤和密碼可以跟著你走。**Google 讓你也可以同步已開啟的分頁和歷史記錄。你還可以把分頁放在側邊，或把兩個頁面並排檢視。"
+    },
+    "alt:google-chrome:orig.bad": {
+      "h": "58d1b70eb4e7",
+      "t": "**原版 uBlock Origin 已無法在其中執行。**Chrome 只會自行移除最具侵入性的廣告，其他的就需要較新型、較受限制的封鎖工具。"
+    },
+    "alt:google-chrome:orig.slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome 上方有五個分頁，其中三個是藍色的「Winter trip」分頁群組，顯示一篇虛構的 Larkhollow Journal 文章，配有海岸燈塔照片"
+    },
+    "alt:google-chrome:orig.rev.intro": {
+      "h": "736ec854e8dd",
+      "t": "在新電腦上登入，你就能取回你存進 Google 的書籤和密碼。如果你用 Chrome 用了很多年，離開的重點，與其說是瀏覽器本身，不如說是它替你記住的一切。"
+    },
+    "alt:google-chrome:orig.rev.good[0]": {
+      "h": "99f2bb2120f5",
+      "t": "**你可以從離開的地方接續。**Google 表示，Chrome 可以把書籤、密碼、付款資訊、擴充功能和設定存進你的帳戶。你也可以開啟分頁和歷史記錄的同步。"
+    },
+    "alt:google-chrome:orig.rev.good[1]": {
+      "h": "308a6ead3172",
+      "t": "**當某個網站別處用不了時，人們會去那裡。**有人說，他們因為某個網站或影片在 Firefox 或 Safari 出問題，而打開 Chrome。"
+    },
+    "alt:google-chrome:orig.rev.good[2]": {
+      "h": "4c2fb3273f2b",
+      "t": "**工作和家庭可以分開。**Google 表示，每個 Chrome 使用者個人檔案都有自己的書籤、密碼和歷史記錄。給它們不同的顏色，就能分辨。"
+    },
+    "alt:google-chrome:orig.rev.bad[0]": {
+      "h": "91358afcda8e",
+      "t": "**原版 uBlock Origin 已無法執行。**Google 關閉了它使用的舊式擴充功能類型。你仍然可以安裝 uBlock Origin Lite。"
+    },
+    "alt:google-chrome:orig.rev.bad[1]": {
+      "h": "182a51e8e87d",
+      "t": "**你的瀏覽行為可能會影響搜尋結果。**Google 表示，當你同步歷史記錄並存進帳戶活動時，就可能發生這種情況。你可以關閉這項功能。"
+    },
+    "alt:google-chrome:orig.rev.bad[2]": {
+      "h": "4e1dc444b2ac",
+      "t": "**人們抱怨發熱、耗電和記憶體。**有一人因為它不斷讓 Mac 發燙而離開。"
+    },
+    "alt:google-chrome:orig.rev.q[0].text": {
+      "h": "663ef3a43d98",
+      "t": "Chrome 無聊又可靠，這其實正是我想要的。"
+    },
+    "alt:google-chrome:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[1].text": {
+      "h": "96488a04881a",
+      "t": "我放棄了 Safari 改用 Chrome，因為我也用 Windows，而且同步很方便。"
+    },
+    "alt:google-chrome:orig.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:google-chrome:orig.rev.q[2].text": {
+      "h": "bf203dce4a35",
+      "t": "希望不會，我從 Chrome 改用 Edge，這樣我就能繼續使用 uBlock Origin。"
+    },
+    "alt:google-chrome:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[3].text": {
+      "h": "a224e9333e61",
+      "t": "Chrome 會讓我的 Mac 發燙很多，而且最後會變慢，它總是顯示耗電很高。"
+    },
+    "alt:google-chrome:orig.rev.q[3].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:google-chrome:orig.rev.link": {
+      "h": "6957414ff5eb",
+      "t": "前往 Google Chrome"
+    },
+    "alt:google-chrome:orig.rev.qa[0].q": {
+      "h": "6c0773e70e5f",
+      "t": "uBlock Origin Lite 跟原版一樣好嗎？"
+    },
+    "alt:google-chrome:orig.rev.qa[0].a": {
+      "h": "12c40170988b",
+      "t": "Lite 仍然會封鎖廣告。Brave 的比較指出，Chrome 限制了 Lite 這類擴充功能可用的封鎖規則數量。如果 Lite 還是放進廣告，請試試能執行原版的瀏覽器。"
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[0]": {
+      "h": "84c2c546dfb6",
+      "t": "Google 關於舊式擴充功能的時間表"
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[1]": {
+      "h": "daf40f7e5f4f",
+      "t": "Brave 關於新規則限制的說明"
+    },
+    "alt:google-chrome:orig.rev.qa[1].q": {
+      "h": "298b38b6dabb",
+      "t": "你不用 Google Account 也能用 Chrome 嗎？"
+    },
+    "alt:google-chrome:orig.rev.qa[1].a": {
+      "h": "f8d5af44817f",
+      "t": "可以。這時你的書籤和密碼只會留在那台電腦上，不會出現在你的手機或下一部筆記型電腦上。"
+    },
+    "alt:google-chrome:orig.rev.qa[1].sources[0]": {
+      "h": "b9bdeebef2fb",
+      "t": "Google 關於登入 Chrome 的說明"
+    },
+    "alt:google-chrome:orig.rev.qa[2].q": {
+      "h": "43f25155b0d5",
+      "t": "你能阻止 Google 讀取 Chrome 同步的內容嗎？"
+    },
+    "alt:google-chrome:orig.rev.qa[2].a": {
+      "h": "6ebe5897fcdd",
+      "t": "大部分可以。在 Chrome 的同步設定中加上通行碼，Google 就會儲存資料但無法讀取內容。Google Wallet 的付款方式和地址不在涵蓋範圍內。你需要在每台裝置上輸入通行碼，而且無法再從 Google 網站查詢你的密碼。"
+    },
+    "alt:google-chrome:orig.rev.qa[2].sources[0]": {
+      "h": "c16a62a15a1a",
+      "t": "Google 關於同步通行碼的說明"
+    },
+    "alt:google-chrome:app:brave.intro": {
+      "h": "4f3008f7a11a",
+      "t": "根據它的指南，Brave 已擋下第三方廣告，它能讓你從 Chrome Web Store 安裝擴充功能。"
+    },
+    "alt:google-chrome:app:brave.good": {
+      "h": "899aeb9d68b9",
+      "t": "**你可以繼續使用 Chrome Web Store。**Brave 會匯入書籤，並預設封鎖第三方廣告和追蹤器。它也在設定中提供原版 uBlock Origin。"
+    },
+    "alt:google-chrome:app:brave.bad": {
+      "h": "95e471f77542",
+      "t": "**Brave 有自己的同步功能。**如果你想讓分頁出現在手機上，你的手機也需要安裝 Brave。還有一人回報，看到更多「你是人類嗎」的驗證。"
+    },
+    "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "Brave 左側邊欄有五個分頁，向下排列，顯示一本虛構雜誌 Larkhollow Journal，配有湖泊、山峰和海岸燈塔照片"
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave 中一頁虛構的 Harbor 野餐筆記。頁面向下捲過彩色卡片，停住，再捲回最上方。"
+    },
+    "alt:google-chrome:app:brave.slides[1].caption": {
+      "h": "2d35cada4411",
+      "t": "Harbor 野餐頁面是虛構的。"
+    },
+    "alt:google-chrome:app:brave.slides[1].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave 中一頁虛構的 Harbor 野餐筆記。頁面向下捲過彩色卡片，停住，再捲回最上方。"
+    },
+    "alt:google-chrome:app:brave.slides[1].clip.caption": {
+      "h": "2d35cada4411",
+      "t": "Harbor 野餐頁面是虛構的。"
+    },
+    "alt:google-chrome:app:brave.slides[2].alt": {
+      "h": "24924880501c",
+      "t": "Brave 在本機 Larkhollow Journal 頁面上方開啟 Shields 面板，顯示 Shields 已啟用，且封鎖了 0 個追蹤器、廣告等項目"
+    },
+    "alt:google-chrome:app:brave.slides[3].alt": {
+      "h": "46833aaba8a3",
+      "t": "Brave 在本機 Larkhollow Journal 頁面上方開啟 Shields 進階選項，顯示追蹤器與廣告、HTTPS 升級、指令碼、指紋辨識和第三方 Cookie 的控制項"
+    },
+    "alt:google-chrome:app:brave.rev.intro": {
+      "h": "2101f5da11cc",
+      "t": "如果你圍繞著 Chrome 擴充功能打造了一天的工作流程，Brave 讓你能繼續使用同一個商店。較大的變化發生在你拿起手機時。你的 Google Account 不會把你在 Brave 開啟的分頁帶過去。"
+    },
+    "alt:google-chrome:app:brave.rev.good[0]": {
+      "h": "cca238a6da02",
+      "t": "**你不需要擴充功能就能阻擋廣告。**Brave 的 Shields 從第一頁開始就封鎖第三方廣告和追蹤器。這可能表示，儘管頁面看起來一樣，你的瀏覽器傳給外部網站的資訊會更少。"
+    },
+    "alt:google-chrome:app:brave.rev.good[1]": {
+      "h": "a085ee1c80b2",
+      "t": "**你仍然可以使用 Chrome Web Store。**Brave 也在設定中提供原版 uBlock Origin，讓你保留 Chrome 砍掉的封鎖工具。"
+    },
+    "alt:google-chrome:app:brave.rev.good[2]": {
+      "h": "10acadd89c19",
+      "t": "**你的手機和電腦不用帳戶也能配對。**Brave 表示，你可以用私人代碼把手機和電腦連結起來，分享書籤、密碼和已開啟的分頁。"
+    },
+    "alt:google-chrome:app:brave.rev.bad[0]": {
+      "h": "51c5f9c28507",
+      "t": "**你可能仍會在瀏覽器本身看到廣告。**有一人因為起始頁有廣告而離開 Brave。"
+    },
+    "alt:google-chrome:app:brave.rev.bad[1]": {
+      "h": "50c10015e92a",
+      "t": "**有些網站會要求額外驗證。**有一人說，他以往毫無問題造訪的網站，開始要求他證明自己是人類。"
+    },
+    "alt:google-chrome:app:brave.rev.bad[2]": {
+      "h": "988d5ed2e1a5",
+      "t": "**切換前請先確認已儲存的密碼。**在你能從 Brave 登入所需網站之前，請保留 Chrome。"
+    },
+    "alt:google-chrome:app:brave.rev.q[0].text": {
+      "h": "a3b2b252438c",
+      "t": "速度快，省電，自從用 Brave 以來我完全沒看到廣告。它是內建的，你甚至不會想到它。"
+    },
+    "alt:google-chrome:app:brave.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "Brave 是我知道的唯一仍支援供 uBlock Origin 使用的 Manifest V2 的 Chromium 系瀏覽器，這對我的使用情境至關重要。"
+    },
+    "alt:google-chrome:app:brave.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:brave.rev.q[2].text": {
+      "h": "899461998427",
+      "t": "許多網站以前不會跳出那些驗證碼和 Cloudflare 保護層，現在開始頻繁出現。"
+    },
+    "alt:google-chrome:app:brave.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "他們開始把廣告塞進開機畫面後，我就停止使用 Brave 了。"
+    },
+    "alt:google-chrome:app:brave.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].q": {
+      "h": "c8001307a855",
+      "t": "Brave 會封鎖 YouTube 廣告嗎？"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].a": {
+      "h": "fcd018b887a2",
+      "t": "使用者回報的結果不一。一人幾年都沒有在 YouTube 看過廣告；另一人在一兩天內看到廣告漏了出來；第三人則得等好幾秒影片才會開始播放。"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[0]": {
+      "h": "d03373aeabcc",
+      "t": "Brave 的內建功能清單"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[1]": {
+      "h": "9794bb23ba74",
+      "t": "幾年都沒廣告"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[2]": {
+      "h": "252fbd3e30bb",
+      "t": "一兩天的廣告"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[3]": {
+      "h": "31b6a0d4d340",
+      "t": "等影片開始播放"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].q": {
+      "h": "723e0211f35c",
+      "t": "你能用 Brave，同時忽略加密貨幣嗎？"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].a": {
+      "h": "f4dbd756d14b",
+      "t": "可以。錢包和獎勵計畫在你啟用前什麼都不會做。一位用 Brave 多年的人說，他從未進行過加密貨幣交易，而且這些功能不會妨礙他。"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[0]": {
+      "h": "199eda0d8bcc",
+      "t": "Brave Rewards"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[1]": {
+      "h": "e8cc0813617a",
+      "t": "Brave Wallet"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[2]": {
+      "h": "7ee23a2d8139",
+      "t": "一位長期使用者"
+    },
+    "alt:google-chrome:app:zen.intro": {
+      "h": "128625f8df2f",
+      "t": "Zen 在側邊欄按專案整理分頁，但你需要 Chrome 擴充功能的 Firefox 版本。"
+    },
+    "alt:google-chrome:app:zen.good": {
+      "h": "757960e1b2a1",
+      "t": "**每個專案都有自己的一組分頁。**你可以在一個視窗中放最多四個頁面，或在不失去位置的情況下，先瞥一眼連結。"
+    },
+    "alt:google-chrome:app:zen.bad": {
+      "h": "28e498a0c887",
+      "t": "**請先檢查你的擴充功能和串流網站。**Zen 需要 Firefox 附加元件，而且沒有手機應用程式。串流網站在我們評測的 1.27.1b 版出現過問題。Zen 表示 1.28b 已修正。"
+    },
+    "alt:google-chrome:app:zen.slides[0].alt": {
+      "h": "a5115b13e8f0",
+      "t": "Zen 中兩個頁面並排，一個有整個地球的照片，另一個有月球上方的地球，分頁在左側邊欄"
+    },
+    "alt:google-chrome:app:zen.slides[0].caption": {
+      "h": "6888454c842b",
+      "t": "這張 Zen 1.27b 圖中的兩個頁面都是虛構的。"
+    },
+    "alt:google-chrome:app:zen.slides[0].credit.text": {
+      "h": "992d0fa3c3a0",
+      "t": "照片：The Blue Marble，NASA/Apollo 17 crew。Earthrise，NASA/Bill Anders。Public domain"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Zen 中一頁虛構的 Harbor Home 頁面，分頁在左側邊欄。頁面向下捲過編號筆記，停住，再回到最上方。"
+    },
+    "alt:google-chrome:app:zen.slides[1].caption": {
+      "h": "8465721f6c42",
+      "t": "Harbor Home 頁面是虛構的。"
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Zen 中一頁虛構的 Harbor Home 頁面，分頁在左側邊欄。頁面向下捲過編號筆記，停住，再回到最上方。"
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.caption": {
+      "h": "8465721f6c42",
+      "t": "Harbor Home 頁面是虛構的。"
+    },
+    "alt:google-chrome:app:zen.rev.intro": {
+      "h": "8975e4f1aa53",
+      "t": "Zen 把分頁放在側邊欄，並為每個專案給一個工作空間。你不必在一整排小分頁中挑來挑去，就能從工作切換到家庭，但你需要你仰賴的那些擴充功能的 Firefox 版本。"
+    },
+    "alt:google-chrome:app:zen.rev.good[0]": {
+      "h": "5ea761eeff76",
+      "t": "**它為擁擠的分頁列帶來秩序。**為每個專案給一個工作空間，並把釘選的分頁歸入資料夾。"
+    },
+    "alt:google-chrome:app:zen.rev.good[1]": {
+      "h": "20b8f994decd",
+      "t": "**你可以保留完整的 uBlock Origin。**Zen 在設定期間會主動提出安裝它；若有提供，就會預先選取，你也可以拒絕。"
+    },
+    "alt:google-chrome:app:zen.rev.good[2]": {
+      "h": "5ad44f5c9c6e",
+      "t": "**你可以不失去位置就查看連結。**「Glance」會在此刻的頁面上方開啟它。關閉它，或把它留作分頁。最多也可以把四個頁面並排放置。"
+    },
+    "alt:google-chrome:app:zen.rev.bad[0]": {
+      "h": "33df6f3de8a5",
+      "t": "**更新後請檢查串流網站。**Zen 表示 1.28b 已修正無法播放的受保護影片和音樂。我們評測的是 1.27.1b，尚未測試修正。"
+    },
+    "alt:google-chrome:app:zen.rev.bad[1]": {
+      "h": "21f735352c6d",
+      "t": "**Zen 沒有手機應用程式。**你可以在手機上用 Firefox，搭配同一個 Mozilla 帳戶。"
+    },
+    "alt:google-chrome:app:zen.rev.bad[2]": {
+      "h": "89bee1b7cd6e",
+      "t": "**請先試試你日常的網站。**有一人說，互動式網站在 Zen 中看起來不對；另一人說它有時會用掉他的記憶體。"
+    },
+    "alt:google-chrome:app:zen.rev.q[0].text": {
+      "h": "ebf48108fc57",
+      "t": "Zen 是我到目前為止最喜歡的瀏覽器體驗，而且我從 1994 年 Netscape 開始就一直在使用網路。"
+    },
+    "alt:google-chrome:app:zen.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.q[1].text": {
+      "h": "9dec1045ba05",
+      "t": "我真的很想喜歡 zen，但它每隔一陣子就會吃光我的所有 RAM。"
+    },
+    "alt:google-chrome:app:zen.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].q": {
+      "h": "0eb0e30561cb",
+      "t": "你能在 Zen 中同時登入兩個 Google 帳戶嗎？"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].a": {
+      "h": "e6c07ba1dbac",
+      "t": "可以。Zen 的指南指出，把每個帳戶放在自己的容器中，再把容器指派給每個工作空間。這些空間仍會共用你的歷史記錄和擴充功能。"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].sources[0]": {
+      "h": "e3894d4d4404",
+      "t": "Zen 關於工作空間與容器的說明"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].q": {
+      "h": "88767e86c71e",
+      "t": "Zen 能跟手機分享書籤和密碼嗎？"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].a": {
+      "h": "b638835f6bd0",
+      "t": "可以，透過 Firefox。在 Zen 和手機上的 Firefox 登入同一個 Mozilla 帳戶，就能分享書籤、密碼和歷史記錄。"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].sources[0]": {
+      "h": "ae0810ba8b9b",
+      "t": "Mozilla 關於 Firefox 同步的說明"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].q": {
+      "h": "272578751d53",
+      "t": "Zen 的安全性更新來自哪裡？"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].a": {
+      "h": "c9b01d65ffc7",
+      "t": "Zen 的發布說明列出了它從 Firefox 接手的安全性修正。請保持 Zen 更新，以取得那些修正。"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[0]": {
+      "h": "57fe51d8efe8",
+      "t": "Zen 的常見問題是關於安全性"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[1]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen 的發布說明"
+    },
+    "alt:google-chrome:app:firefox.intro": {
+      "h": "6b818860ea33",
+      "t": "Firefox 是不建構在 Chrome 引擎上的免費開源瀏覽器。它使用自己的附加元件，而不是 Chrome Web Store。我們尚未試用 Firefox。"
+    },
+    "alt:google-chrome:app:firefox.rev.intro": {
+      "h": "0ab55c331ac0",
+      "t": "Firefox 是不共用 Chrome 引擎的主要替代方案。它的擴充功能來自 Mozilla 自己的附加元件收藏，所以搬移的重點是找到你所用功能的 Firefox 版本。"
+    },
+    "alt:google-chrome:app:firefox.rev.good[0]": {
+      "h": "4aa1a7b218d4",
+      "t": "**你可以把書籤、密碼和歷史記錄帶來。**Mozilla 在切換時提供匯入工具。"
+    },
+    "alt:google-chrome:app:firefox.rev.good[1]": {
+      "h": "7a6f0fd524c6",
+      "t": "**追蹤器在你設定任何東西之前就已被封鎖。**Mozilla 表示，已知的追蹤器會自動被封鎖，廣告追蹤器也無需任何設定就被封鎖。"
+    },
+    "alt:google-chrome:app:firefox.rev.good[2]": {
+      "h": "84a5dfff4e37",
+      "t": "**你的手機可以跟電腦保持一致。**Firefox 有 iPhone 和 Android 應用程式，Mozilla 表示分頁、密碼和書籤會在各裝置間同步。"
+    },
+    "alt:google-chrome:app:firefox.rev.bad[0]": {
+      "h": "8db29ef4a950",
+      "t": "**Chrome 擴充功能不會帶過去。**Firefox 使用自己的附加元件，所以請為你仰賴的每個擴充功能找 Firefox 版本。"
+    },
+    "alt:google-chrome:app:firefox.rev.bad[1]": {
+      "h": "3c3827938b0b",
+      "t": "**Firefox 會封鎖追蹤器，但你可能仍會看到廣告。**Mozilla 建議使用擴充功能來阻擋廣告。"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].q": {
+      "h": "884463e04029",
+      "t": "Firefox 如何在裝置間同步？"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].a": {
+      "h": "0d47c02aa4fc",
+      "t": "**在每台裝置上登入同一個 Mozilla 帳戶。**Firefox 同步預設會加密你的分頁、歷史記錄和密碼。"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].sources[0]": {
+      "h": "1b5a7f9f6aa4",
+      "t": "Mozilla 的 Firefox 頁面"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].q": {
+      "h": "588a2176bc22",
+      "t": "Firefox 不用附加元件就能阻擋廣告嗎？"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].a": {
+      "h": "ae329d67abf5",
+      "t": "**它會自動封鎖廣告追蹤器。**Mozilla 表示，Firefox 無需任何設定就能封鎖數千個已知追蹤器和超過 2,000 個廣告追蹤器。至於廣告本身，Mozilla 指向的是廣告封鎖擴充功能。"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].sources[0]": {
+      "h": "a5d5cd855742",
+      "t": "Firefox 防護功能"
+    },
+    "alt:google-chrome:out:firefox.action": {
+      "h": "5976df4254bd",
+      "t": "前往 Firefox"
+    },
+    "alt:google-chrome:compat.heading": {
+      "h": "f539879a4773",
+      "t": "你能把書籤和密碼一起帶走嗎？"
+    },
+    "alt:google-chrome:compat.body": {
+      "h": "6a6cf975c11d",
+      "t": "**你可以把你的 Google 密碼存成檔案。**任何開啟那個檔案的人都能讀到它，所以用完就刪除。"
+    },
+    "alt:google-chrome:compat.evidence": {
+      "h": "a732a82b4c33",
+      "t": "Google 匯出密碼的步驟"
+    },
+    "alt:google-chrome:compat.table.takeaway": {
+      "h": "b23301611823",
+      "t": "Brave、Zen 和 Firefox 都會匯入 Chrome 書籤，所以請先檢查你的擴充功能和密碼。"
+    },
+    "alt:google-chrome:compat.table.caption": {
+      "h": "4e09510c0641",
+      "t": "這些答案來自各製作者的網站與發布說明。"
+    },
+    "alt:google-chrome:compat.table.col[0]": {
+      "h": "ef02b11f8d9e",
+      "t": "Chrome 的書籤"
+    },
+    "alt:google-chrome:compat.table.col[1]": {
+      "h": "dd5caf2a733b",
+      "t": "分頁和密碼同步"
+    },
+    "alt:google-chrome:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "可以期待什麼"
+    },
+    "alt:google-chrome:compat.table.row[0].c[0]": {
+      "h": "3a2d1142e135",
+      "t": "會匯入 Chrome 書籤"
+    },
+    "alt:google-chrome:compat.table.row[0].c[1]": {
+      "h": "d942edc35eb7",
+      "t": "使用 Brave 自己的同步功能"
+    },
+    "alt:google-chrome:compat.table.row[0].c[2]": {
+      "h": "0a3ac300260b",
+      "t": "擴充功能來自同一個 Chrome Web Store。若要在手機上看到你的分頁，手機上也需要 Brave。"
+    },
+    "alt:google-chrome:compat.table.row[1].c[0]": {
+      "h": "f4c748768db1",
+      "t": "會匯入書籤和歷史記錄"
+    },
+    "alt:google-chrome:compat.table.row[1].c[1]": {
+      "h": "b644ef1eb122",
+      "t": "密碼部分需搭配 Mozilla 帳戶。我們尚未確認已開啟的分頁。"
+    },
+    "alt:google-chrome:compat.table.row[1].c[2]": {
+      "h": "987c3b6daf69",
+      "t": "需要用 Firefox 附加元件取代 Chrome 擴充功能。它沒有 Zen 手機應用程式。在手機上用 Firefox，透過同一個 Mozilla 帳戶就能分享書籤、密碼和歷史記錄。"
+    },
+    "alt:google-chrome:compat.table.row[2].c[0]": {
+      "h": "b7b8cbbd09da",
+      "t": "會匯入書籤"
+    },
+    "alt:google-chrome:compat.table.row[2].c[1]": {
+      "h": "ef8d440c95cc",
+      "t": "使用 Firefox 同步"
+    },
+    "alt:google-chrome:compat.table.row[2].c[2]": {
+      "h": "dd945792e500",
+      "t": "以 Firefox 附加元件取代 Chrome 擴充功能。"
+    },
+    "alt:google-chrome:cred[0].text": {
+      "h": "ba1a54435d3d",
+      "t": "Zen 圖說：這張 Zen 1.27b 圖中的兩個頁面都是虛構的。"
+    },
+    "alt:google-chrome:cred[1].text": {
+      "h": "ae6cc96b7d15",
+      "t": "Google Chrome 與 Brave 圖說：攝於一本稱為 Larkhollow Journal（larkhollow.localhost）的虛構本機雜誌，使用 Google Chrome 159.0.8154.113 與 Brave 1.101.68。Brave 的 Shields 面板顯示已封鎖 0 項，因為這是我們自己的本機測試頁面，不代表 Brave 實際的封鎖量。"
+    },
+    "alt:google-chrome:cred[2].text": {
+      "h": "cc161fc6e9d0",
+      "t": "照片：Sunrise Over Moraine Lake，作者 Andrew Svk，Unsplash License"
+    },
+    "alt:google-chrome:cred[3].text": {
+      "h": "35415c5c056f",
+      "t": "照片：Matterhorn，作者 Tingwei Zhang，Unsplash License，已裁切"
+    },
+    "alt:google-chrome:cred[4].text": {
+      "h": "2380c64b3b61",
+      "t": "照片：Heceta Head Lighthouse，Carol M. Highsmith Archive，Library of Congress，已裁切"
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome 在電腦和手機上免費。它的部分 Gemini 功能需要付費的 Google AI 方案。2026 年 12 月查核。"
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "最好的 Google Chrome 替代方案"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome 上方有五個分頁，其中三個是藍色的「Winter trip」分頁群組，顯示一篇虛構的 Larkhollow Journal 文章，配有海岸燈塔照片"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "0392e07bbe1e",
+      "t": "Zen 繪製一頁縮圖的速度，是 Chrome 和 Brave 的三倍多。它也最先完成了長篇手冊與大型表格。儘管 Chrome 和 Brave 的評級不同，兩者在這三項測試中都很接近。"
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "三項工作，在一部租來的 Mac mini 上各跑三輪。"
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1accdc762480",
+      "t": "December 23, 2026 · 我們在租來的 Mac 上執行這些測試，而不是在我們自己的電腦上：一部配有 M4、16 GB 與 macOS 26.6.2 的 Mac mini。Chrome 159.0.8154.113、Brave 1.101.68 與 Zen 1.27.1b 在全新的未登入使用者個人檔案中，開啟我們自己存放在該 Mac 上的測試頁面，每款瀏覽器各用一個一般分頁。Zen 的視窗比其他兩款小，但我們測試的部分大小相同，而且在三款瀏覽器中都完整可見。每項工作執行前後，我們都確認沒有任何東西遮住我們測量的視窗部分。Zen 會自行為存放在 Mac 上的頁面開啟開發者模式。我們測試頁面時已將它關閉。測試期間，螢幕上可能有 macOS 通知，但它在三款瀏覽器視窗之外。我們因為軟體更新程式正在執行，重跑了一輪。我們以同樣方式檢查了三款瀏覽器的執行中更新程式。對於 Chrome 和 Brave，我們也檢查了更新程式自己的記錄是否有變更。Zen 沒有這第二項檢查。我們把這些瀏覽器計時了兩次。我們只使用第二次執行，因為第一次執行時 Zen 以小視窗開啟頁面，而且有提示遮住了頁面的一部分。"
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "這些時間不包括啟動瀏覽器、載入網站或切換分頁。有一輪在 Chrome 之後就停了，因為軟體更新程式正在執行。我們不計算那一輪的時間，並重跑了整輪。"
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "查看所有瀏覽器計時結果"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "開啟一份手冊"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "搜尋與排序"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "繪製縮圖"
+    },
+    "cmp:google-chrome:gridIntro": {
+      "h": "2410ea3a46d1",
+      "t": "Brave 涵蓋了 Chrome 大部分功能，並新增 Chrome 省略的封鎖功能。它無法複製的是 Google Account。Zen 是另一種瀏覽器：擅長整理分頁，但沒有手機應用程式。Firefox 不在這張表裡，因為我們尚未逐項比較它。"
+    },
+    "cmp:google-chrome:takeaway": {
+      "h": "474a0fd1b874",
+      "t": "如果你的密碼、手機和工作都透過 Google Account 運作，或雇主管理你的瀏覽器，請留在 Chrome。\n\n如果你最主要是想讓廣告消失，請改用 Brave。**它可從 Chrome Web Store 安裝擴充功能**，檢查你仰賴的網站期間，你也可以保留 Chrome 安裝著。\n\n如果你的真正問題是分頁太多，而且主要在電腦前工作，請改用 Zen。如果你在瀏覽器裡串流影片，請先在 1.28b 或更新版本中檢查你的服務。"
+    },
+    "cmp:google-chrome:method": {
+      "h": "c482eee3cf5a",
+      "t": "最後更新於 2026 年 12 月。功能表涵蓋 Google Chrome、Brave 和 Zen。我們採用了各製作者的網站、文件、發布說明與公開程式碼，以及獨立指南。我們自行在 Mac 上的 Zen 1.27.1b 中檢查了 Zen 的使用者個人檔案。找不到答案的地方，我們會明說。\n\nGemini 模型協助分類本頁的使用者評論。它的製作者 Google，也是 Google Chrome 的製作者。\n\nGoogle Chrome 是 Google LLC 的商標。本指南與 Google 沒有任何背書或隸屬關係。"
+    },
+    "cmp:google-chrome:row:chrome-web-store-extensions.note": {
+      "h": "bd31459968d5",
+      "t": "Zen：它使用 Firefox 附加元件。"
+    },
+    "cmp:google-chrome:row:google-account-passwords-bookmarks-and-tabs.note": {
+      "h": "565eb687f803",
+      "t": "Brave 透過自家服務同步，Zen 使用 Mozilla 帳戶。"
+    },
+    "cmp:google-chrome:row:translate.note": {
+      "h": "9bc22ad38463",
+      "t": "Chrome、Brave 和 Zen 都不需要附加元件就能翻譯整頁。"
+    },
+    "cmp:google-chrome:row:profiles.note": {
+      "h": "5d73057dea34",
+      "t": "Chrome 會把書籤、歷史記錄和登入狀態分開。在 Zen 中，每個使用者個人檔案都有自己的書籤和歷史記錄，而且在本機頁面上虛構的登入，在重新啟動後仍然分開。我們尚未在 Brave 確認這三項，沒有在真實網站測試 Zen 的登入，也沒有從選單切換 Zen 使用者個人檔案。"
+    },
+    "cmp:google-chrome:row:tab-groups.note": {
+      "h": "554897ecba1a",
+      "t": "Chrome 和 Brave 稱之為分頁群組。Zen 稱之為資料夾，並會釘選你放進去的分頁。"
+    },
+    "cmp:google-chrome:row:reading-list.note": {
+      "h": "756b76874a79",
+      "t": "Chrome 和 Brave 有專為稍後閱讀存下頁面的閱讀清單。Zen 存的是書籤。我們尚未確認是否有獨立的閱讀清單。"
+    },
+    "cmp:google-chrome:row:ads-blocked-from-the-start.note": {
+      "h": "4b8bcca32dfe",
+      "t": "Google Chrome：只有非常具侵入性的廣告。Zen 在設定期間會在提供時預先選取免費附加元件 uBlock Origin。你可以拒絕。"
+    },
+    "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
+      "h": "ae780fbf9912",
+      "t": "Google 表示 Chrome 支援 Netflix 用於受保護影片的元件 Widevine。Brave 表示它會在安裝 Widevine 前先詢問。Zen 表示 1.28b 可以播放受保護影片。我們尚未測試。"
+    },
+    "cmp:google-chrome:row:private-windows.note": {
+      "h": "48a667389124",
+      "t": "Brave：附有可選的 Tor 視窗。"
+    },
+    "cmp:google-chrome:row:sync-between-computers.note": {
+      "h": "5a279e536bb0",
+      "t": "Google Chrome：使用 Google Account。Brave：使用私人同步代碼。Zen：使用 Mozilla 帳戶。"
+    },
+    "cmp:google-chrome:row:vertical-tabs.note": {
+      "h": "d14785e5002c",
+      "t": "Zen：這是唯一的版面。"
+    },
+    "cmp:google-chrome:row:two-pages-side-by-side.note": {
+      "h": "a064a52c7f58",
+      "t": "Zen：最多四個。"
+    },
+    "cmp:google-chrome:row:the-original-ublock-origin.note": {
+      "h": "82793d97b2f8",
+      "t": "Brave：從 Brave 自己的設定中取得。Zen 在設定期間會提出安裝完整版 uBlock Origin。"
+    },
+    "cmp:google-chrome:row:built-in-ai-assistant.note": {
+      "h": "be3c80ec2e05",
+      "t": "Google Chrome：Gemini。Brave：Leo。Zen 關閉了 Firefox 附帶的聊天機器人。"
+    },
+    "cmp:google-chrome:fb[0].love": {
+      "h": "0cb195343ca9",
+      "t": "**人們喜歡網站就是能運作。**有人為了密碼同步而留下。"
+    },
+    "cmp:google-chrome:fb[0].miss": {
+      "h": "af47186501af",
+      "t": "**它的廣告封鎖工具，以及對電腦更輕的負擔。**"
+    },
+    "cmp:google-chrome:fb[0].q[0].text": {
+      "h": "a49e9fcc2187",
+      "t": "如今我留下，是因為我把密碼透過 Google Account 同步著"
+    },
+    "cmp:google-chrome:fb[0].q[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "cmp:google-chrome:fb[0].q[1].text": {
+      "h": "0c1e4e62baac",
+      "t": "會讓我的 Mac 發燙很多"
+    },
+    "cmp:google-chrome:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[0].q[2].text": {
+      "h": "4cba74d31537",
+      "t": "改用 Edge，這樣我就能繼續使用 uBlock Origin"
+    },
+    "cmp:google-chrome:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[1].love": {
+      "h": "bb4208e0ae6f",
+      "t": "**沒有廣告的頁面，無需設定任何東西。**"
+    },
+    "cmp:google-chrome:fb[1].miss": {
+      "h": "4f904624edf9",
+      "t": "**更簡單的開始。**有些人先關閉額外功能。"
+    },
+    "cmp:google-chrome:fb[1].q[0].text": {
+      "h": "a17f0b91c4e0",
+      "t": "自從使用 Brave 以來，我完全沒看到廣告。它是內建的，你甚至不會想到它"
+    },
+    "cmp:google-chrome:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[1].text": {
+      "h": "65ffb2954cfa",
+      "t": "關閉它們大部分自家功能後，開心地使用 Brave"
+    },
+    "cmp:google-chrome:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[2].text": {
+      "h": "9b7c9940f2b3",
+      "t": "crypto/wallets/coins/ads"
+    },
+    "cmp:google-chrome:fb[1].q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[2].love": {
+      "h": "f311c9fbca04",
+      "t": "**它把你要留的分頁跟不要的分頁分開的方式。**"
+    },
+    "cmp:google-chrome:fb[2].miss": {
+      "h": "b842f5672d50",
+      "t": "**人們想要更多速度和剩餘記憶體。**有些人發現網站緩慢或無回應；其他人說 Zen 用很多 RAM。"
+    },
+    "cmp:google-chrome:fb[2].q[0].text": {
+      "h": "f7374a2c7852",
+      "t": "一股清流"
+    },
+    "cmp:google-chrome:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[2].q[1].text": {
+      "h": "2226ce403553",
+      "t": "我真的很想喜歡 zen，但它每隔一陣子就會吃光我的所有 RAM"
+    },
+    "cmp:google-chrome:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:trial.summary": {
+      "h": "0392e07bbe1e",
+      "t": "Zen 繪製一頁縮圖的速度，是 Chrome 和 Brave 的三倍多。它也最先完成了長篇手冊與大型表格。儘管 Chrome 和 Brave 的評級不同，兩者在這三項測試中都很接近。"
+    },
+    "cmp:google-chrome:trial.method": {
+      "h": "1accdc762480",
+      "t": "December 23, 2026 · 我們在租來的 Mac 上執行這些測試，而不是在我們自己的電腦上：一部配有 M4、16 GB 與 macOS 26.6.2 的 Mac mini。Chrome 159.0.8154.113、Brave 1.101.68 與 Zen 1.27.1b 在全新的未登入使用者個人檔案中，開啟我們自己存放在該 Mac 上的測試頁面，每款瀏覽器各用一個一般分頁。Zen 的視窗比其他兩款小，但我們測試的部分大小相同，而且在三款瀏覽器中都完整可見。每項工作執行前後，我們都確認沒有任何東西遮住我們測量的視窗部分。Zen 會自行為存放在 Mac 上的頁面開啟開發者模式。我們測試頁面時已將它關閉。測試期間，螢幕上可能有 macOS 通知，但它在三款瀏覽器視窗之外。我們因為軟體更新程式正在執行，重跑了一輪。我們以同樣方式檢查了三款瀏覽器的執行中更新程式。對於 Chrome 和 Brave，我們也檢查了更新程式自己的記錄是否有變更。Zen 沒有這第二項檢查。我們把這些瀏覽器計時了兩次。我們只使用第二次執行，因為第一次執行時 Zen 以小視窗開啟頁面，而且有提示遮住了頁面的一部分。"
+    },
+    "cmp:google-chrome:link[0]": {
+      "h": "797a6f7152ac",
+      "t": "Brave 的功能清單"
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "我們尚未測試書籤、密碼、擴充功能和設定在這些瀏覽器之間搬移的情形如何。"
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "我們尚未測試書籤、密碼、擴充功能和設定在這些瀏覽器之間搬移的情形如何。"
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "我們尚未測試書籤、密碼、擴充功能和設定在這些瀏覽器之間搬移的情形如何。"
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    }
+  }
+}

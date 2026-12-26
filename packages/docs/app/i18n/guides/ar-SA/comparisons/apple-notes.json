@@ -1,0 +1,552 @@
+{
+  "units": {
+    "alt:apple-notes:lead": {
+      "h": "0ebfb4a14953",
+      "t": "يمكن لـ Apple Notes الاحتفاظ بقائمة تسوق ورسم ومسح لإيصالك. هل يمكن لـ **Memos** أو **AFFiNE** أن يحل محله إذا أردت الاحتفاظ بالملاحظات على خادمك الخاص؟"
+    },
+    "alt:apple-notes:overview": {
+      "h": "950b98862ec1",
+      "t": "يمنحك Memos تدفقًا من الملاحظات السريعة على جهاز تتحكم فيه. ويتيح لك AFFiNE تحويل صفحة إلى سبورة بيضاء. **وApple Notes هو الذي يمسح الورق ويشارك القوائم مع العائلة**، ويحفظ الملاحظات بصيغة Markdown واحدة في كل مرة، لذا يستغرق نقل مجموعة كبيرة وقتًا."
+    },
+    "alt:apple-notes:orig.intro": {
+      "h": "6adcd38923b1",
+      "t": "Apple Notes هو تطبيق الملاحظات الذي يأتي مع كل Mac وiPhone وiPad."
+    },
+    "alt:apple-notes:orig.slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Apple Notes على Mac يعرض قائمة تحقق فيها عنصران مُعلَّمان فوق صورة منارة"
+    },
+    "alt:apple-notes:orig.slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notes مع تحديد #coast و#packing وملاحظتين مطابقتين، Friday at the shore وSaturday picnic"
+    },
+    "alt:apple-notes:orig.rev.intro": {
+      "h": "156565f50dc0",
+      "t": "يحتفظ Apple Notes بملاحظاتك في مجلدات. ويمكنك أيضًا وضع علامة على ملاحظة أو ربطها بأخرى أو قفلها."
+    },
+    "alt:apple-notes:orig.rev.good[0]": {
+      "h": "69cecf246bc6",
+      "t": "**يمكنك البحث داخل عمليات المسح.** ابحث عن اسم متجر للعثور على إيصال مسحته إلى Apple Notes."
+    },
+    "alt:apple-notes:orig.rev.good[1]": {
+      "h": "a1bb08bf19a5",
+      "t": "**يمكنك فعل أكثر من الكتابة.** امسح الورق أو ارسم بيدك أو سجّل صوتًا واحصل على نص مفرّغ في ملاحظة."
+    },
+    "alt:apple-notes:orig.rev.good[2]": {
+      "h": "7a25501b44a3",
+      "t": "**يمكن لعائلتك المساعدة في قائمة.** ادعهم إلى ملاحظة ويمكنهم إضافة عناصر وتعليمها كمكتملة."
+    },
+    "alt:apple-notes:orig.rev.bad[0]": {
+      "h": "7ba6afd1283c",
+      "t": "**يتم التصدير ملاحظة واحدة في كل مرة.** على Mac يمكنك حفظ ملاحظة بصيغة PDF أو Markdown."
+    },
+    "alt:apple-notes:orig.rev.bad[1]": {
+      "h": "701ab6b235e6",
+      "t": "**انتبه للتعديلات المتداخلة.** قال أحد الأشخاص إن قائمة التسوق الخاصة به اختلطت عندما حررها هو وزوجته في الوقت نفسه."
+    },
+    "alt:apple-notes:orig.rev.q[0].text": {
+      "h": "665b8de56a5b",
+      "t": "أحب Apple Notes لسهولته وأنه \"يعمل ببساطة\" داخل منظومة Apple. سهل المشاركة مع العائلة، والملاحظات تتحدث عبر الأجهزة، إلخ."
+    },
+    "alt:apple-notes:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:apple-notes:orig.rev.q[1].text": {
+      "h": "99e66d46e8c4",
+      "t": "أستخدمه لمشاركة أشياء مثل قوائم التسوق مع زوجتي. إذا حررت شيئًا بينما تحرره هي أيضًا، يختلط المحتوى."
+    },
+    "alt:apple-notes:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:apple-notes:orig.rev.qa[0].q": {
+      "h": "2b6101f9fb25",
+      "t": "هل يمكنني تجربة تطبيق آخر والعودة لاحقًا؟"
+    },
+    "alt:apple-notes:orig.rev.qa[0].a": {
+      "h": "5309adafe7a8",
+      "t": "نعم. اترك ملاحظاتك القديمة حيث هي أثناء التجربة. يقول دليل Apple إن Notes يمكنها استيراد مجلد من ملفات Markdown والاحتفاظ بمجلداته الفرعية. تحقق من وصول جميع ملاحظاتك قبل حذف أي نسخ."
+    },
+    "alt:apple-notes:orig.rev.qa[0].sources[0]": {
+      "h": "416bf2a34dfe",
+      "t": "دليل Apple"
+    },
+    "alt:apple-notes:app:affine.intro": {
+      "h": "8ef98c433e4b",
+      "t": "AFFiNE هو مساحة عمل مجانية حيث يمكن لصفحة أن تتحول إلى سبورة بيضاء وعودة مجددًا."
+    },
+    "alt:apple-notes:app:affine.slides[0].alt": {
+      "h": "ac91f1570ec6",
+      "t": "لوحة باسم Spring launch plan في AFFiNE، مع ثلاث ملاحظات ملونة وقائمة تحقق وصورة حافلة قديمة وثلاثة مربعات تصل بينها أسهم"
+    },
+    "alt:apple-notes:app:affine.slides[0].caption": {
+      "h": "968eb461a96e",
+      "t": "خطة الإطلاق مختلقة."
+    },
+    "alt:apple-notes:app:affine.slides[0].credit.text": {
+      "h": "a161a99eaa69",
+      "t": "Photo: Pablo Garcia Saldaña, CC0"
+    },
+    "alt:apple-notes:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "صفحة باسم Spring catalogue plan في AFFiNE، مع قائمة تحقق وجدول أسعار صغير وصورة حافلة قديمة"
+    },
+    "alt:apple-notes:app:affine.slides[1].caption": {
+      "h": "b221f27506ae",
+      "t": "اختلقنا خطة الكتالوج هذه، بما في ذلك المورّدون والأسعار."
+    },
+    "alt:apple-notes:app:affine.slides[1].credit.text": {
+      "h": "a161a99eaa69",
+      "t": "Photo: Pablo Garcia Saldaña, CC0"
+    },
+    "alt:apple-notes:app:affine.rev.intro": {
+      "h": "7862165244b4",
+      "t": "يجمع AFFiNE بين المستندات والسبورة البيضاء: تحمل الصفحات التفاصيل، وترسم اللوحات كيف تتناسب معًا."
+    },
+    "alt:apple-notes:app:affine.rev.good[0]": {
+      "h": "7761cc35a7b8",
+      "t": "**يعمل AFFiNE على Windows وLinux وAndroid.** ولديه أيضًا تطبيقا Mac وiPhone."
+    },
+    "alt:apple-notes:app:affine.rev.good[1]": {
+      "h": "a631c66c431f",
+      "t": "**يمكن لملاحظة سريعة أن تنمو لتصبح خطة.** يمكن لسطر عن تجديد مطبخ أن يكتسب جدول عروض أسعار، ثم ينتشر على اللوحة لرسم الغرفة."
+    },
+    "alt:apple-notes:app:affine.rev.bad[0]": {
+      "h": "05857f937435",
+      "t": "**المزامنة تحتاج إلى إعداد.** تظهر الملاحظات نفسها على هاتفك وجهازك فقط بعد تسجيل الدخول وتشغيل المزامنة."
+    },
+    "alt:apple-notes:app:affine.rev.bad[1]": {
+      "h": "937e046bb106",
+      "t": "**الصور وملفات PDF تملأ الخطة السحابية المجانية.** الملاحظات المحفوظة على جهازك فقط لا حد لها. والمزامنة المجانية تستوعب 10 GB، ولا تقبل أي ملف أكبر من 10 MB وتغطي ثلاثة أجهزة، وهو ما يمكن لشخص واحد استنفاده."
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].q": {
+      "h": "ad61e60658f3",
+      "t": "هل يمكنني إحضار ملاحظات Apple Notes إلى AFFiNE؟"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].a": {
+      "h": "42d53bab3387",
+      "t": "على Mac، يمكنك حفظ الملاحظات بصيغة Markdown، واحدة في كل مرة. لم تنجح أي من الملاحظات الـ 20 التي اختبرناها. للنجاح، كان لا بد أن تبدو الملاحظة صحيحة في AFFiNE، وتحتفظ بتعديل صغير، وتبدو صحيحة مجددًا في Apple Notes. وبالنسبة لملاحظة واحدة، لم ينشئ AFFiNE أي مستند على الإطلاق. جرّب بضع ملاحظات أولًا، واحتفظ بالأصول في Apple Notes."
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
+      "h": "416bf2a34dfe",
+      "t": "دليل Apple"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].sources[1]": {
+      "h": "ee0dbfc81e94",
+      "t": "صفحة تنزيل AFFiNE"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].q": {
+      "h": "559af9c9e336",
+      "t": "هل يمكن لعائلتي مشاركة قائمة في AFFiNE؟"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].a": {
+      "h": "8a3de90b115c",
+      "t": "نعم، بمجرد تشغيل سحابة AFFiNE. يمكن لثلاثة أشخاص مشاركة مساحة عمل مجانًا. وسيحتاج الجميع إلى حساب. وإذا كانوا جميعًا يستخدمون أجهزة Apple، فدعوة Apple Notes أقل متاعب."
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].sources[0]": {
+      "h": "18405e739cf2",
+      "t": "أسعار AFFiNE"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].q": {
+      "h": "f3d401474554",
+      "t": "هل سيعمل AFFiNE دون إنترنت؟"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].a": {
+      "h": "e5bdcf0507df",
+      "t": "نعم. يعمل تطبيق سطح المكتب دون اتصال ودون حساب."
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "صفحة تنزيل AFFiNE"
+    },
+    "alt:apple-notes:app:memos.intro": {
+      "h": "0c1218a5874f",
+      "t": "Memos مكان مجاني وخاص للملاحظات السريعة يُقرأ كخلاصة شخصية."
+    },
+    "alt:apple-notes:app:memos.slides[0].alt": {
+      "h": "234bdb17270d",
+      "t": "الخط الزمني التجريبي العام لـ Memos مع العلامات وتقويم على اليسار. تنزل الخلاصة إلى ملاحظة رسم لغروب Point Reyes وملاحظة اقتباس، ثم تصعد مجددًا إلى الأعلى."
+    },
+    "alt:apple-notes:app:memos.slides[0].clip.alt": {
+      "h": "234bdb17270d",
+      "t": "الخط الزمني التجريبي العام لـ Memos مع العلامات وتقويم على اليسار. تنزل الخلاصة إلى ملاحظة رسم لغروب Point Reyes وملاحظة اقتباس، ثم تصعد مجددًا إلى الأعلى."
+    },
+    "alt:apple-notes:app:memos.slides[1].alt": {
+      "h": "319c4f6d6fad",
+      "t": "Memos مع ملاحظة واحدة، Balcony garden، first jobs، وقائمة تحقق من ثلاث مهام وعلامتي garden وspring في الشريط الجانبي"
+    },
+    "alt:apple-notes:app:memos.slides[1].caption": {
+      "h": "ddcd59f5abca",
+      "t": "Memos 26.11.3 مع ملاحظة مختلقة."
+    },
+    "alt:apple-notes:app:memos.slides[2].alt": {
+      "h": "27c398a9584c",
+      "t": "Memos داخل Agent-Native مُصفّاة على \"notebook\"، تُظهر ملاحظات متجر قرطاسية مطابقة مع تمييز المصطلح والعلامات في الشريط الجانبي"
+    },
+    "alt:apple-notes:app:memos.rev.intro": {
+      "h": "0b7a31e78fed",
+      "t": "Memos تدفق من الملاحظات القصيرة. يمكنك تشغيله على جهازك الخاص وفتحه في المتصفح."
+    },
+    "alt:apple-notes:app:memos.rev.good[0]": {
+      "h": "351c4483ca2c",
+      "t": "**ابحث عن الملاحظات ذات الصلة بعلامة.** علامة مثل #dinner على وصفة تضيّق البحث إلى تلك العلامة عند البحث عن مكوّن."
+    },
+    "alt:apple-notes:app:memos.rev.good[1]": {
+      "h": "58f5b64a17f3",
+      "t": "**ملاحظاتك قابلة للقراءة خارج Memos.** يحفظ تنسيق التصدير الخاص به كل ملاحظة كملف Markdown ويحتفظ بالمرفقات منفصلة."
+    },
+    "alt:apple-notes:app:memos.rev.bad[0]": {
+      "h": "688d8fbc17e9",
+      "t": "**قوائم التحقق المشتركة ضعيفة.** أفاد أحد مستخدمي Memos بأن من شارك معهم قائمة تحقق لم يتمكنوا من تعليم العناصر كمكتملة."
+    },
+    "alt:apple-notes:app:memos.rev.bad[1]": {
+      "h": "3f03cbdf7d16",
+      "t": "**أنت من يبقيه يعمل.** النسخ الاحتياطية لقاعدة البيانات والمرفقات مهمة قبل التحديثات، والتصدير يستبعد الحسابات والإعدادات."
+    },
+    "alt:apple-notes:app:memos.rev.q[0].text": {
+      "h": "0925073638b3",
+      "t": "إنه أول تطبيق ملاحظات أتبناه بالكامل ويبدو أنه يجعل الوقت ميزة من الدرجة الأولى."
+    },
+    "alt:apple-notes:app:memos.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:apple-notes:app:memos.rev.q[1].text": {
+      "h": "b40eb3af4432",
+      "t": "memos مفتوح المصدر، وأشغّله على جهازي دون الحاجة إلى الثقة بك."
+    },
+    "alt:apple-notes:app:memos.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:apple-notes:app:memos.rev.q[2].text": {
+      "h": "97c461806344",
+      "t": "اكتشفت مؤخرًا أن مستخدمين آخرين على نسخة memos الخاصة بي لا يمكنهم تحرير الملاحظات التي شاركتها معهم. لا يمكنهم حتى تعليم علامات التحقق في القوائم."
+    },
+    "alt:apple-notes:app:memos.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:apple-notes:app:memos.rev.q[3].text": {
+      "h": "477b9f574f15",
+      "t": "وهذا يجعل العثور على ملاحظاتي صعبًا جدًا."
+    },
+    "alt:apple-notes:app:memos.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].q": {
+      "h": "a50b92f71b9c",
+      "t": "هل يمكنني نقل ملاحظات Apple Notes إلى Memos؟"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].a": {
+      "h": "137d3bfd428f",
+      "t": "ليس مباشرة. تطلب صفحة استيراد Memos ملف ZIP مُصدَّرًا من Memos، ولم نجد في وثائقه طريقة لاستيراد Apple Notes. لعدد قليل من الملاحظات، اختر Edit > Copy as Markdown في Apple Notes على Mac والصق النص في مذكرة جديدة. وانقل الصور والمرفقات الأخرى منفصلة."
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "وثائق Memos"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].q": {
+      "h": "eeee36431923",
+      "t": "هل يمكنني قراءة ملاحظات Memos على هاتفي؟"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].a": {
+      "h": "bd32bd24c39a",
+      "t": "نعم، في متصفحه، طالما يمكن للهاتف الوصول إلى الجهاز الذي يعمل عليه Memos. وإذا كان ذلك الجهاز في المنزل ومطفأً، فملاحظاتك كذلك. ونسخة Agent-Native تبقى على Mac واحد، لذا لن تصل إلى هاتفك."
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "وثائق Memos"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].sources[1]": {
+      "h": "1cb6b36b0905",
+      "t": "صفحة التطبيق"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].q": {
+      "h": "b50fae5335b1",
+      "t": "هل ملاحظاتي في Memos خاصة؟"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].a": {
+      "h": "b968c24aab3f",
+      "t": "يعتمد على من يشغّله. يمكن للشخص الذي يشغّل خادم Memos قراءة الملاحظات الخاصة عليه."
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "وثائق Memos"
+    },
+    "alt:apple-notes:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "زيارة AFFiNE"
+    },
+    "alt:apple-notes:compat.heading": {
+      "h": "adb2975b3d72",
+      "t": "هل يمكنك أخذ Apple Notes معك؟"
+    },
+    "alt:apple-notes:compat.body": {
+      "h": "fe2038677666",
+      "t": "**احتفظ بأصولك في Apple Notes.** قارن النصوص والقوائم والصور في نسخة أو نسختين قبل نقل الباقي."
+    },
+    "alt:apple-notes:compat.evidence": {
+      "h": "5153565476aa",
+      "t": "Memos حول التصدير والاستيراد"
+    },
+    "alt:apple-notes:compat.table.takeaway": {
+      "h": "fb7d3ee610ab",
+      "t": "صدّر بضع ملاحظات أولًا، واحتفظ بالأصول في Apple Notes حتى تتحقق من النسخ."
+    },
+    "alt:apple-notes:compat.table.col[0]": {
+      "h": "0471e90c3651",
+      "t": "الملاحظات (تصدير Markdown)"
+    },
+    "alt:apple-notes:compat.table.col[1]": {
+      "h": "4a1782cdd3ff",
+      "t": "العودة إلى Apple Notes"
+    },
+    "alt:apple-notes:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:apple-notes:compat.table.row[0].c[0]": {
+      "h": "05eefb89d3cb",
+      "t": "ملاحظة واحدة في كل مرة"
+    },
+    "alt:apple-notes:compat.table.row[0].c[1]": {
+      "h": "6e1eb5dfc81b",
+      "t": "0 من 20 ملاحظة نجحت"
+    },
+    "alt:apple-notes:compat.table.row[0].c[2]": {
+      "h": "265bde409073",
+      "t": "لم تنجح أي من الملاحظات الـ 20 التي اختبرناها. للنجاح، كان لا بد أن تبدو الملاحظة صحيحة في AFFiNE، وتحتفظ بتعديل صغير، وتبدو صحيحة مجددًا في Apple Notes. وبالنسبة لملاحظة واحدة، لم ينشئ AFFiNE أي مستند على الإطلاق."
+    },
+    "alt:apple-notes:compat.table.row[1].c[0]": {
+      "h": "b2adb9b14518",
+      "t": "لم يُعثر على استيراد مباشر"
+    },
+    "alt:apple-notes:compat.table.row[1].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "لم يُجرَّب"
+    },
+    "alt:apple-notes:compat.table.row[1].c[2]": {
+      "h": "698f6a0605ce",
+      "t": "يتوقع Memos ملف ZIP من صنع Memos. لعدد قليل من ملاحظات Apple Notes، اختر Edit > Copy as Markdown على Mac والصق النص في مذكرة جديدة. لم نجرّب هذا. احتفظ بنسخك الخاصة من المرفقات."
+    },
+    "alt:apple-notes:cred[0].text": {
+      "h": "8b0b747990bb",
+      "t": "صور لوحة وصفحة AFFiNE: خطة الإطلاق مختلقة، وخطة الكتالوج بما في ذلك المورّدون والأسعار مختلقة."
+    },
+    "alt:apple-notes:cred[1].text": {
+      "h": "fe5b8f7cfa8d",
+      "t": "لقطات Memos: ملاحظات مختلقة في Memos 26.11.3 (اللقطة الأولى) وفي نسخة Agent-Native من Memos (اللقطة الثانية)."
+    },
+    "orig:apple-notes:plans": {
+      "h": "525137320cbd",
+      "t": "Apple Notes مجاني مع كل Mac وiPhone وiPad. وتخزين iCloud الإضافي يكلف أكثر. تم التحقق في ديسمبر 2026."
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "اطّلع على بدائل Apple Notes"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Apple Notes على Mac يعرض قائمة تحقق فيها عنصران مُعلَّمان فوق صورة منارة"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notes مع تحديد #coast و#packing وملاحظتين مطابقتين، Friday at the shore وSaturday picnic"
+    },
+    "cmp:apple-notes:takeaway": {
+      "h": "86cb2f0d40e2",
+      "t": "**انتقل إلى Memos** إذا أردت تدفق ملاحظات خاصًا على خادمك واستمتعت بتشغيله.\n\n**انتقل إلى AFFiNE** إذا كنت تستخدم Windows أو Android أيضًا، أو كانت ملاحظاتك تتحول باستمرار إلى مشاريع.\n\n**من ينبغي أن يبقى مع Apple Notes؟** معظم من لديهم iPhone وMac. فهو مجاني وموجود مسبقًا، ويمسح ويسجّل ويقبل الكتابة اليدوية. لم نجد هنا شيئًا يفعل كل ذلك. وإذا كان قلقك الوحيد هو الحبس داخل النظام، فصدّر أهم ملاحظاتك بصيغة Markdown بضع مرات في السنة."
+    },
+    "cmp:apple-notes:method": {
+      "h": "7be2d3bbedf1",
+      "t": "أزلنا درجة ميزات Apple Notes لأننا لم نتمكن من تأكيد الاستخدام على Windows وLinux، أو الاستخدام دون اتصال، أو الاحتفاظ بالملاحظات على خادمك الخاص.\n\nأزلنا درجة التطوير لـ Apple Notes لأن تحديثات أمان Apple تؤرخ إصدارات macOS دون ذكر موعد تغيّر Notes.\n\nانخفضت درجة تطوير AFFiNE من C إلى D بعد استبعاد المعاينات وتحديثات الهاتف المحمول وأرقام الإصدارات دون ملاحظات إصدار.\n\nبالنسبة إلى Memos استخدمنا وثائقه وكوده المنشور وتقارير المستخدمين. وتُظهر صورته ملاحظتنا المختلقة في الإصدار 26.11.3. وصنعنا لوحة وصفحة AFFiNE في الصور بأنفسنا، في الإصدار 0.27.4 على Mac.\n\nعلى Mac، استوردنا مقالات Markdown نشرها آخرون بموجب تراخيص مفتوحة إلى Apple Notes. وصدّرنا كل ملاحظة بصيغة Markdown. وبالنسبة إلى الملاحظات الـ 19 التي فُتحت في تطبيق سطح مكتب AFFiNE 0.27.4، غيّرنا العنوان الأول وحاولنا استيراد Markdown المعدّل مجددًا إلى Apple Notes 4.13.\n\nلم تنجح أي من الملاحظات الـ 20 التي اختبرناها. للنجاح، كان لا بد أن تبدو الملاحظة صحيحة في AFFiNE، وتحتفظ بتعديل صغير، وتبدو صحيحة مجددًا في Apple Notes. وبالنسبة لملاحظة واحدة، لم ينشئ AFFiNE أي مستند على الإطلاق. ولم تبدُ الملاحظات الـ 19 الأخرى صحيحة في AFFiNE قبل تحريرها. على سبيل المثال، التصقت الكلمات ببعضها في بعض الملاحظات.\n\nلم يظهر اثنان من المقالات الـ 22 التي جرّبناها في Apple Notes خلال خمس دقائق. استبدلناهما بمقالات احتياطية اخترناها مسبقًا. ولم يكن AFFiNE قد فتح أي مقال عند تلك النقطة. وتركنا المقالات التي فيها كتلة إعدادات في الأعلى، أو سطر يبدأ بـ ::: مباشرة أسفل جدول، أو رقم قائمة فوق 99999، لأننا اشتبهنا بأن هذه قد تمنع Apple Notes من استيرادها.\n\nظهر العنوان مرتين في جميع الملاحظات الـ 19 في AFFiNE وفي جميع العودات الـ 18 التي تمكنا من فحصها. وتجاهلنا العناوين المكررة عند تقرير نجاح ملاحظة. وبالنسبة لملاحظة واحدة، لم تظهر نسخة جديدة في Apple Notes خلال خمس دقائق. شغّلت نماذج الذكاء الاصطناعي الاختبار وقيّمت صوره، اثنان منهما بشكل منفصل لكل ملاحظة. وبالنسبة إلى 19 ملاحظة، جاء أحد الاثنين من عائلة النماذج نفسها لنموذج الاختبار، بإعداد مختلف.\n\nاستخدمنا وصف App Store من Apple ودليل الاستيراد والتصدير لـ Mac وتقارير من مستخدمي Notes. صنعنا قائمة التحقق والملاحظات المُعلَّمة، وعنوانًا ونصًا عريضًا وقائمة نقطية في Apple Notes 4.13 على Mac.\n\nكل تقرير هو شخص يصف استخدامه الخاص. وتُدرج مصادر آراء المستخدمين لكل تطبيق مع تقاريره. وقوائم تقارير الأخطاء لا تُقيَّم أبدًا، لأن الناس يذهبون إليها عندما ينكسر شيء ما."
+    },
+    "cmp:apple-notes:row:search.note": {
+      "h": "7ae73b9873e1",
+      "t": "يمكن لـ Apple Notes البحث عن نصوص في المستندات الممسوحة."
+    },
+    "cmp:apple-notes:row:folders.note": {
+      "h": "913c59ff69c3",
+      "t": "لدى Memos ‏Spaces، التي تُبقي مجموعات الملاحظات منفصلة، لكن لا مجلدات داخلها."
+    },
+    "cmp:apple-notes:row:same-notes-everywhere.note": {
+      "h": "1b313c885b5a",
+      "t": "تظهر التغييرات على أجهزتك الأخرى تلقائيًا بمجرد تشغيل المزامنة. وتغطي الخطة السحابية المجانية في AFFiNE حتى 3 أجهزة تسجيل دخول، ونسخة Memos التي نقدمها تحتفظ بالملاحظات على Mac واحد."
+    },
+    "cmp:apple-notes:row:format-text.note": {
+      "h": "d6a4071bd8de",
+      "t": "الثلاثة لديها عناوين ونص عريض وقوائم. ولدى Memos شريط أدوات تنسيق واختصارات وكذلك Markdown."
+    },
+    "cmp:apple-notes:row:offline.note": {
+      "h": "728f459931d6",
+      "t": "يحتاج Memos إلى الوصول إلى الجهاز الذي يعمل عليه. ويعمل Moe Memos، تطبيق هاتف من صنع آخرين، دون اتصال."
+    },
+    "cmp:apple-notes:row:handwriting.note": {
+      "h": "00bacc19d0ef",
+      "t": "في Memos، ترسم في رسم منفصل لا في الملاحظة نفسها. وأقلام AFFiNE على سبورتها البيضاء. وفي تطبيقي هاتف وجهاز AFFiNE اللوحي يكون الرسم مطفأً حتى تشغّله ضمن الميزات التجريبية."
+    },
+    "cmp:apple-notes:row:record-audio.note": {
+      "h": "cc0490461169",
+      "t": "يفرّغ Apple Notes أيضًا ما قيل. ويمكن لـ Memos ذلك أيضًا، إذا ربط مديره خدمة ذكاء اصطناعي. ويسجّل AFFiNE الاجتماعات، على Mac فقط."
+    },
+    "cmp:apple-notes:row:scan.note": {
+      "h": "ecc059db350f",
+      "t": "يمسح Apple Notes بـ iPhone أو iPad. وفي التطبيقين الآخرين يمكنك إضافة صورة."
+    },
+    "cmp:apple-notes:row:lock-note.note": {
+      "h": "3b3175f8990a",
+      "t": "يمكن للشخص الذي يشغّل خادم Memos قراءة الملاحظات الخاصة عليه. ورفض AFFiNE اقتراحًا لإضافة كتل مقفلة بكلمة مرور في مايو 2026."
+    },
+    "cmp:apple-notes:row:shared-list.note": {
+      "h": "1dbb8bea3e6b",
+      "t": "أفاد أحد مستخدمي Memos بأن من شارك معهم قائمة تحقق لم يتمكنوا من تعليم العناصر كمكتملة. ويحتاج AFFiNE إلى سحابته أو خادمك الخاص."
+    },
+    "cmp:apple-notes:row:import-folder.note": {
+      "h": "683f29c6db43",
+      "t": "يقول دليل Apple إن Notes يمكنها استيراد مجلد من ملفات Markdown. ويتيح تطبيق سطح مكتب AFFiNE تحديد عدة ملفات Markdown دفعة واحدة. ويوثّق Memos كيفية استعادة نسخه الاحتياطية الخاصة."
+    },
+    "cmp:apple-notes:row:save-all.note": {
+      "h": "f1d17f541cbb",
+      "t": "يصف دليل Apple تصدير ملاحظة واحدة في كل مرة. ويستخدم تنسيق تصدير Memos ملفات Markdown للملاحظات وملفات منفصلة للمرفقات. ويحفظ AFFiNE الصفحات المفردة كملفات عادية. ويمكن لتطبيق سطح مكتبه نسخ مساحة عمل كاملة احتياطيًا، في ملف خاص بـ AFFiNE."
+    },
+    "cmp:apple-notes:row:phone-apps.note": {
+      "h": "bacfaf0f2606",
+      "t": "تُدرج Apple ‏Notes لـ iPhone وiPad. ويفتح Memos في متصفح هاتف، ويصنع آخرون تطبيقات هاتف له."
+    },
+    "cmp:apple-notes:row:no-server.note": {
+      "h": "93f72fe21886",
+      "t": "أنت تشغّل النسخة الكاملة من Memos بنفسك. ونسخة Agent-Native تحتفظ بالملاحظات على Mac واحد."
+    },
+    "cmp:apple-notes:row:own-server.note": {
+      "h": "52279cbfb020",
+      "t": "تعمل النسخة الكاملة من Memos على خادمك الخاص. ونسخة Agent-Native تحتفظ بالملاحظات على Mac واحد. وخادم AFFiNE نسخة منفصلة تثبّتها بنفسك. وهو مجاني لما يصل إلى عشرة أشخاص."
+    },
+    "cmp:apple-notes:row:open-source.note": {
+      "h": "90677956a249",
+      "t": "محرر AFFiNE مفتوح المصدر. ولخادمه وبعض كود تطبيق سطح المكتب الأصلي تراخيص منفصلة."
+    },
+    "cmp:apple-notes:fb[0].love": {
+      "h": "12066e48387a",
+      "t": "**يبقي Apple Notes ‏iPhone وiPad وMac متزامنة.** يقول أحد الأشخاص إنه \"عمل بشكل مثالي عبر الأجهزة\"."
+    },
+    "cmp:apple-notes:fb[0].miss": {
+      "h": "ba5729043c78",
+      "t": "**تحرير قائمة مشتركة في الوقت نفسه.** يقول أحد الأشخاص إن قائمته \"تختلط\" عندما يفعل ذلك اثنان منهما."
+    },
+    "cmp:apple-notes:fb[0].q[0].text": {
+      "h": "69e1fb16e09c",
+      "t": "أدّى Apple Notes وReminders المهمة جيدًا وعملا بشكل مثالي عبر الأجهزة"
+    },
+    "cmp:apple-notes:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:apple-notes:fb[0].q[1].text": {
+      "h": "99e66d46e8c4",
+      "t": "أستخدمه لمشاركة أشياء مثل قوائم التسوق مع زوجتي. إذا حررت شيئًا بينما تحرره هي أيضًا، يختلط المحتوى."
+    },
+    "cmp:apple-notes:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:apple-notes:fb[2].love": {
+      "h": "ced43c1ab5c6",
+      "t": "**Memos مبني حول الوقت.** يقول أحد الأشخاص إنه أول تطبيق ملاحظات يتبناه بالكامل ويضع الوقت في المقدمة."
+    },
+    "cmp:apple-notes:fb[2].miss": {
+      "h": "bb1b1c0e3917",
+      "t": "**قوائم تحقق مشتركة وطريقة أسهل للعثور على الملاحظات.** يقول أحد الأشخاص إن آخرين لا يمكنهم تعليم عناصر في قائمة شاركها. ويجد آخر الملاحظات القديمة صعبة العثور في تمرير طويل واحد."
+    },
+    "cmp:apple-notes:fb[2].q[0].text": {
+      "h": "22542ba65212",
+      "t": "أستخدم https://www.usememos.com/ مؤخرًا، لذا الفكرة تلامسني. إنه أول تطبيق ملاحظات أتبناه بالكامل ويبدو أنه يجعل الوقت ميزة من الدرجة الأولى"
+    },
+    "cmp:apple-notes:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:apple-notes:fb[2].q[1].text": {
+      "h": "971c46bbedec",
+      "t": "اكتشفت مؤخرًا أن مستخدمين آخرين على نسخة memos الخاصة بي لا يمكنهم تحرير الملاحظات التي شاركتها معهم. لا يمكنهم حتى تعليم علامات التحقق في القوائم"
+    },
+    "cmp:apple-notes:fb[2].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:apple-notes:fb[2].q[2].text": {
+      "h": "2d7e6c10c332",
+      "t": "ليس لدي قائمة كاملة بجميع ملاحظاتي... فقط بطاقات كبيرة في تمرير لا نهائي. وهذا يجعل العثور على ملاحظاتي صعبًا جدًا"
+    },
+    "cmp:apple-notes:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "gr:alternatives/apple-notes:AFFiNE:Performance.s": {
+      "h": "6f1c1d199d98",
+      "t": "لم نوقّت AFFiNE هنا، لأن اختبار Apple Notes انتهى دون درجة سرعة."
+    },
+    "gr:alternatives/apple-notes:AFFiNE:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن اختباره بعد"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Compatibility.s": {
+      "h": "888cba28dacd",
+      "t": "لم نقيّم Apple Notes هنا، لأن اختبارنا فحص كيف مرّت ملاحظاته عبر AFFiNE وعودة."
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "لم يتم التقييم"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Development.s": {
+      "h": "fda59cbf897b",
+      "t": "تعطي تحديثات أمان Apple تواريخ لـ macOS، لكنها لا تخبرنا بموعد تغيّر Apple Notes."
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا يوجد سجل عام"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Features.s": {
+      "h": "d5db78109041",
+      "t": "لم نتمكن من تأكيد ما يكفي من ميزاته لمنح درجة عادلة."
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن اختباره بعد"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Overall.s": {
+      "h": "2dc0263dfce2",
+      "t": "لم نتمكن من التحقق من ميزات كافية أو اختبار ملاحظات مُصدَّرة كافية لمنح Apple Notes درجة إجمالية."
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن اختباره بعد"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Performance.s": {
+      "h": "b16bdb85c618",
+      "t": "لم نقيّم Apple Notes وMemos من حيث السرعة. في تجربة بـ 10,000 ملاحظة، لم نجد ثلاث مهام طويلة بما يكفي للتوقيت العادل."
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "لم يتم التقييم"
+    },
+    "gr:alternatives/apple-notes:Memos:Compatibility.s": {
+      "h": "2f8c45a3b91b",
+      "t": "تطلب صفحة استيراد Memos ملف ZIP مُصدَّرًا من Memos. لم نجد فيها طريقة لإحضار ملاحظة من Apple Notes."
+    },
+    "gr:alternatives/apple-notes:Memos:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/apple-notes:Memos:Performance.s": {
+      "h": "b16bdb85c618",
+      "t": "لم نقيّم Apple Notes وMemos من حيث السرعة. في تجربة بـ 10,000 ملاحظة، لم نجد ثلاث مهام طويلة بما يكفي للتوقيت العادل."
+    },
+    "gr:alternatives/apple-notes:Memos:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "لم يتم التقييم"
+    }
+  }
+}

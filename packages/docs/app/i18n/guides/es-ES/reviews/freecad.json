@@ -1,0 +1,576 @@
+{
+  "units": {
+    "rev:freecad:title": {
+      "h": "65f48c20c5fa",
+      "t": "Análisis de FreeCAD: ¿puede sustituir a SOLIDWORKS?"
+    },
+    "rev:freecad:desc": {
+      "h": "8a43971c6863",
+      "t": "FreeCAD es una aplicación CAD gratuita y de código abierto para diseñar piezas, ensamblajes y trabajos de fresado. Abrir una pieza de SOLIDWORKS de un cliente es más complicado, así que pide primero un archivo STEP."
+    },
+    "rev:freecad:edition": {
+      "h": "e715b24fcbd0",
+      "t": "Pruebas realizadas en diciembre de 2026 · FreeCAD 26.3.0 en Linux (Debian 13.7)"
+    },
+    "rev:freecad:v.intro": {
+      "h": "bc7bf690f1e9",
+      "t": "**Empieza con FreeCAD si controlas el diseño.** Puedes vincular dimensiones, comprobar cómo encajan las piezas y planificar cortes en la misma aplicación. Si se trata de una pieza existente de SOLIDWORKS de un proveedor, acuerda qué debe seguir siendo editable antes de aceptar una copia STEP."
+    },
+    "rev:freecad:v.good[0]": {
+      "h": "f0267045b825",
+      "t": "**Crea varios tamaños a partir de un mismo diseño.** Una hoja de cálculo puede controlar el grosor de una pieza y mantener en su sitio el rebaje y los orificios roscados."
+    },
+    "rev:freecad:v.good[1]": {
+      "h": "2ccb9945c6c0",
+      "t": "**Muestra cómo se monta.** Guarda una vista con las piezas separadas y podrás recuperarla después de cerrar el ensamblaje."
+    },
+    "rev:freecad:v.good[2]": {
+      "h": "b79bb6fa755b",
+      "t": "**Comprueba la trayectoria de la herramienta antes de cortar.** La simulación de fresado puede mostrar el material que dejará la herramienta."
+    },
+    "rev:freecad:v.bad[0]": {
+      "h": "4ea60fdf408c",
+      "t": "**Pide un archivo STEP y comprueba la forma.** FreeCAD rechazó dos veces nuestra válvula de SOLIDWORKS. En una comprobación independiente mediante un script, FreeCAD indicó que la forma de un motor era válida, pero le asignó un volumen negativo al volver a abrir la copia STEP."
+    },
+    "rev:freecad:v.bad[1]": {
+      "h": "f567c2f1d4ce",
+      "t": "**Comprueba la pieza además de la cifra.** Al volver a abrir un soporte de motor que habíamos modificado, la nueva dimensión seguía allí, pero un borde redondeado había perdido su referencia. Al abrir una pieza antigua de FreeCAD, la conversión falló antes de que pudiéramos editarla."
+    },
+    "rev:freecad:v.bad[2]": {
+      "h": "c5c0e6361e27",
+      "t": "**Reserva tiempo para configurar las herramientas de chapa metálica.** Cuando el Administrador de complementos de FreeCAD no pudo cargar su catálogo, tuvimos que instalar por separado el complemento gratuito SheetMetal y un paquete de Python."
+    },
+    "rev:freecad:v.bad[3]": {
+      "h": "5032d200c613",
+      "t": "**En un Mac, FreeCAD 26.3.0 se bloqueó una vez en cuatro intentos de duplicar el tamaño de un modelo de 4,000 piezas.** El segundo intento salió bien."
+    },
+    "rev:freecad:choice": {
+      "h": "c40e4aed329f",
+      "t": "Una alternativa gratuita y de código abierto a SOLIDWORKS para el diseño mecánico"
+    },
+    "rev:freecad:reason": {
+      "h": "a8129860eeef",
+      "t": "FreeCAD es una buena opción para diseñar piezas cuyo tamaño quieras modificar. La pregunta más difícil es si tu próxima revisión partirá de un boceto de FreeCAD o de un archivo de SOLIDWORKS de un cliente."
+    },
+    "rev:freecad:win.alt": {
+      "h": "363fb836fc74",
+      "t": "Un cabezal de impresora 3D rojo y negro sobre un riel en FreeCAD, con sus piezas enumeradas a la izquierda"
+    },
+    "rev:freecad:slides[0].alt": {
+      "h": "360ecd2c4103",
+      "t": "Vista explosionada en FreeCAD con las piezas de un modelo de ferry inventado separadas."
+    },
+    "rev:freecad:slides[0].clip.alt": {
+      "h": "360ecd2c4103",
+      "t": "Vista explosionada en FreeCAD con las piezas de un modelo de ferry inventado separadas."
+    },
+    "rev:freecad:slides[1].alt": {
+      "h": "363fb836fc74",
+      "t": "Un cabezal de impresora 3D rojo y negro sobre un riel en FreeCAD, con sus piezas enumeradas a la izquierda"
+    },
+    "rev:freecad:slides[1].credit.text": {
+      "h": "1d2f46982126",
+      "t": "Colaboradores de Voron Design"
+    },
+    "rev:freecad:slides[2].alt": {
+      "h": "e33feb4e3e8e",
+      "t": "Una placa de soporte gris con un rebaje central y dos orificios roscados en FreeCAD"
+    },
+    "rev:freecad:slides[3].alt": {
+      "h": "26d391c79fd1",
+      "t": "Una hoja A3 en FreeCAD con cuatro vistas de la placa de soporte y seis dimensiones"
+    },
+    "rev:freecad:slides[4].alt": {
+      "h": "558cebb19815",
+      "t": "Un soporte gris con dos orificios en FreeCAD. La vista gira de una perspectiva en ángulo a otra desde arriba y luego vuelve."
+    },
+    "rev:freecad:slides[4].clip.alt": {
+      "h": "558cebb19815",
+      "t": "Un soporte gris con dos orificios en FreeCAD. La vista gira de una perspectiva en ángulo a otra desde arriba y luego vuelve."
+    },
+    "rev:freecad:headline": {
+      "h": "4de3ac91b78b",
+      "t": "¿Dónde están las herramientas que conozco de SOLIDWORKS?"
+    },
+    "rev:freecad:body": {
+      "h": "2d6abc95e25f",
+      "t": "**FreeCAD organiza las herramientas por tarea.** Modela la pieza en Part Design, crea un plano en TechDraw y planifica los cortes en CAM.\n\nTambién importa lo que selecciones. Si una herramienta de chapa metálica aparece en gris, prueba a seleccionar una arista en vez de una cara."
+    },
+    "rev:freecad:result": {
+      "h": "a6a6d6856f19",
+      "t": "Para crear un plano de taller, empieza con una plantilla de página, añade las vistas y las dimensiones y, después, exporta un PDF."
+    },
+    "rev:freecad:snag": {
+      "h": "15611854c74e",
+      "t": "Una hoja puede parecer terminada antes de estarlo. La plantilla incluye valores de ejemplo para el material y las tolerancias, y aún tienes que indicar las roscas de los orificios y la profundidad del rebaje."
+    },
+    "rev:freecad:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funciones"
+    },
+    "rev:freecad:tradeoff": {
+      "h": "907c8e6847d8",
+      "t": "**FreeCAD permite llevar un diseño nuevo mucho más allá del boceto.** Puedes crear articulaciones móviles, dibujar la pieza y planificar cortes de fresado. SOLIDWORKS incluye documentación sobre fresado básico con una suscripción. Para el trabajo ya hecho, la diferencia más importante es si puedes volver al boceto que colocó un orificio en el sitio equivocado."
+    },
+    "rev:freecad:takeaway": {
+      "h": "5158b517a3b5",
+      "t": "**Nos cambiaríamos para las piezas nuevas que diseñemos nosotros.** FreeCAD nos permitió revisar la misma pieza, colocarla en una hoja y comprobar qué material dejaría la herramienta. Antes de trasladar diseños antiguos de FreeCAD, prueba a cambiar una dimensión y a revisar todas las funciones que dependen de ella.\n\n**Mantendríamos SOLIDWORKS para los clientes que envían piezas nativas para su revisión.** Pregunta si basta con un sólido STEP. Si la siguiente persona necesita mover un orificio editando tu boceto, conserva el diseño original en SOLIDWORKS."
+    },
+    "rev:freecad:feedback": {
+      "h": "d4a5c45bf9d7",
+      "t": "Un agente de IA trabajó en la ventana de FreeCAD 26.3.0 en Linux para crear la placa de soporte, las roscas, el ensamblaje, la intersección, el plano, la chapa metálica y el fresado. Un script dentro de FreeCAD editó y volvió a abrir 20 archivos en seis formatos. Diecisiete superaron las comprobaciones de geometría. El agente repitió 12 de esas comprobaciones en la propia ventana de la aplicación y 11 salieron bien. La válvula y el cabezal de impresora fueron comprobaciones independientes. Un script comprobó las superficies IGES. La información sobre OBJ, GLB, lofts, barridos, grosor de superficies, renderizado, IA y todas las funciones de SOLIDWORKS Design Standard procede de la documentación.\n\nComprobamos las copias guardadas de FreeCAD en la propia aplicación. Esas comprobaciones no nos dicen si SOLIDWORKS conservaría los cambios. Las fuentes de opiniones de usuarios de cada aplicación se indican junto con sus reseñas. La mayoría de las reseñas de tiendas de aplicaciones Linux sobre FreeCAD que contamos fueron positivas. La mayoría de los comentarios en Hacker News fueron negativos. Última actualización: diciembre de 2026."
+    },
+    "rev:freecad:perf": {
+      "h": "167b17a479e4",
+      "t": "SolidCraft abrió nuestro modelo grande unos siete segundos antes en un Mac. Abrió en aproximadamente un segundo un modelo STEP con 4,000 placas perforadas idénticas, frente a los ocho segundos de FreeCAD. FreeCAD duplicó el tamaño del modelo aproximadamente medio segundo antes. La exportación tardó 0.7 segundos en SolidCraft y 1.4 en FreeCAD. Usamos SolidCraft 0.71.0 y FreeCAD 26.3.0 en macOS. Los resultados pueden variar con otros diseños."
+    },
+    "rev:freecad:method[0][0]": {
+      "h": "5924e05ed5cb",
+      "t": "SOLIDWORKS es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la puntuación máxima."
+    },
+    "rev:freecad:cred[0].text": {
+      "h": "a25a28ec6ca2",
+      "t": "Imagen de SOLIDWORKS: requiere el plan Premium."
+    },
+    "rev:freecad:compat.heading": {
+      "h": "690fd8153df9",
+      "t": "¿Puedo devolver una pieza editada a alguien que use SOLIDWORKS?"
+    },
+    "rev:freecad:compat.body": {
+      "h": "e388d72eb1ed",
+      "t": "No hemos abierto en SOLIDWORKS una copia guardada en FreeCAD, así que pide a la otra persona que la compruebe antes de confiar en ella."
+    },
+    "rev:freecad:compat.evidence": {
+      "h": "d789da2fc069",
+      "t": "Consulta los formatos de archivo compatibles con FreeCAD"
+    },
+    "rev:freecad:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Lo que aportas"
+    },
+    "rev:freecad:compat.table.takeaway": {
+      "h": "e0f6fee796de",
+      "t": "Pide un archivo STEP, conserva el original de SOLIDWORKS y comprueba una dimensión conocida antes de enviar un archivo STEP. No hemos probado a devolver a SOLIDWORKS una pieza editada."
+    },
+    "rev:freecad:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:freecad:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puedes esperar"
+    },
+    "rev:freecad:compat.table.row[0].c[0]": {
+      "h": "d65401ccdf4c",
+      "t": "Rechazó los 10 archivos probados; solo apertura"
+    },
+    "rev:freecad:compat.table.row[0].c[1]": {
+      "h": "1664dceb16c9",
+      "t": "En una nueva prueba en Linux, FreeCAD 26.3.0 no abrió ninguna de las 10 piezas verificadas de SOLIDWORKS sin complementos. Sí abrió nuestro archivo STEP de control. No probamos un ensamblaje nativo de SOLIDWORKS."
+    },
+    "rev:freecad:compat.table.row[1].c[0]": {
+      "h": "bec9d8cd1e0b",
+      "t": "Editable, pero los colores pueden cambiar"
+    },
+    "rev:freecad:compat.table.row[1].c[1]": {
+      "h": "8833168c605b",
+      "t": "Indica los acabados en un plano. De las tres piezas STEP que volvimos a abrir después de redondear sus bordes en FreeCAD, una bocina de motor perdió el acabado dorado y un inserto de rodamiento se volvió gris. No probamos la transferencia de bocetos ni de relaciones de ensamblaje."
+    },
+    "rev:freecad:compat.table.row[2].c[0]": {
+      "h": "22e9e3d9b980",
+      "t": "Volumen negativo al volver a abrir"
+    },
+    "rev:freecad:compat.table.row[2].c[1]": {
+      "h": "a88a4875c9f0",
+      "t": "Un script detectó un componente no válido antes de editarlo, y ninguno de los dos intentos de cortar el motor produjo un modelo válido. Volvimos a importar la copia STEP dos veces. FreeCAD indicó que la forma era válida, pero sus dimensiones eran imposibles en ambas ocasiones."
+    },
+    "rev:freecad:compat.table.row[3].c[0]": {
+      "h": "5b9ef192e295",
+      "t": "Se exportaron 5 círculos de orificio"
+    },
+    "rev:freecad:compat.table.row[3].c[1]": {
+      "h": "09d82c725a20",
+      "t": "El DXF exportado conservó sus cinco círculos de orificio. No doblamos una pieza física, así que confirma con tu taller la compensación de plegado."
+    },
+    "rev:freecad:story:resize-a-part.heading": {
+      "h": "2f179b8c53ff",
+      "t": "¿Es fácil revisar una pieza?"
+    },
+    "rev:freecad:story:resize-a-part.body": {
+      "h": "171cdf24af71",
+      "t": "**FreeCAD funciona bien para familias de piezas creadas a partir del mismo boceto.** Vincula una dimensión a una hoja de cálculo y podrás cambiar los tamaños sin volver a dibujar los orificios. En nuestra placa, el rebaje se mantuvo en su sitio y los orificios roscados siguieron atravesándola por completo. Para cambiar de tamaño, solo tuvimos que modificar qué celda controlaba el grosor.\n\nSi la próxima revisión depende de un boceto de SOLIDWORKS, conserva el original. No pudimos abrir la pieza nativa que probamos y no hemos verificado que se transfieran los bocetos ni las relaciones de ensamblaje."
+    },
+    "rev:freecad:story:resize-a-part.img[0].alt": {
+      "h": "6467d3256200",
+      "t": "El boceto de FreeCAD muestra en rojo la anchura y la profundidad de la placa"
+    },
+    "rev:freecad:story:resize-a-part.img[1].alt": {
+      "h": "d127ddca0c68",
+      "t": "La placa de soporte junto a la hoja de cálculo de FreeCAD, con seleccionada la celda de 22 mm"
+    },
+    "rev:freecad:story:resize-a-part.img[2].alt": {
+      "h": "c49a0feb9c31",
+      "t": "Vista cercana de la rosca helicoidal dentro del orificio en FreeCAD"
+    },
+    "rev:freecad:story:moving-assembly.heading": {
+      "h": "1cfbed894822",
+      "t": "¿Puedo comprobar cómo encajan las piezas?"
+    },
+    "rev:freecad:story:moving-assembly.body": {
+      "h": "76956c1c39e6",
+      "t": "**Puedes comprobar cómo se mueven las piezas y dónde se solapan.** Una articulación puede permitir que un pasador se deslice a lo largo de su eje, y una vista explosionada ayuda a mostrar cómo se montan las piezas. Para comprobar la holgura, selecciona dos piezas en una posición concreta. No hemos verificado la detección automática de colisiones durante todo el movimiento."
+    },
+    "rev:freecad:story:moving-assembly.img[0].alt": {
+      "h": "1585f041570d",
+      "t": "Cuatro pasadores unidos a los orificios de un soporte doblado en FreeCAD"
+    },
+    "rev:freecad:story:moving-assembly.img[1].alt": {
+      "h": "30dee04322f9",
+      "t": "Cuatro pasadores separados del soporte a lo largo de líneas de puntos en FreeCAD"
+    },
+    "rev:freecad:story:moving-assembly.img[2].alt": {
+      "h": "85074ccb3de7",
+      "t": "Una media luna azul junto al orificio central resalta el material compartido en FreeCAD"
+    },
+    "rev:freecad:story:flat-pattern.heading": {
+      "h": "78c418835c71",
+      "t": "¿Puedo obtener un patrón plano para un taller de chapa metálica?"
+    },
+    "rev:freecad:story:flat-pattern.body": {
+      "h": "b620c52277c2",
+      "t": "**Sí, con el complemento gratuito SheetMetal.** Puedes desplegar una pieza doblada y enviar un DXF plano al taller. Nuestro soporte conservó los cinco orificios, pero no doblamos una pieza física. Confirma la compensación de plegado con el taller antes de cortar."
+    },
+    "rev:freecad:story:flat-pattern.img[0].alt": {
+      "h": "c8dc95b2fd04",
+      "t": "FreeCAD muestra el soporte doblado junto al contorno plano con cinco agujeros y una línea de plegado"
+    },
+    "rev:freecad:story:milling.heading": {
+      "h": "7eecc7146e11",
+      "t": "¿Puedo planificar los cortes para una fresadora CNC?"
+    },
+    "rev:freecad:story:milling.body": {
+      "h": "996d82419b86",
+      "t": "**FreeCAD es útil para detectar problemas antes de cortar.** La simulación mostró dos pequeñas franjas de material sobrante en las esquinas. El programa GRBL solo incluía el vaciado y el perfil exterior, así que los agujeros roscados aún necesitaban una operación aparte. FreeCAD avisó de que faltaba la máquina. No hemos verificado esos ajustes en una fresadora."
+    },
+    "rev:freecad:story:milling.img[0].alt": {
+      "h": "b11c9ad41eef",
+      "t": "Las trayectorias verdes forman una espiral dentro del vaciado y siguen el contorno exterior del soporte en FreeCAD"
+    },
+    "rev:freecad:story:milling.img[1].alt": {
+      "h": "b0f73bb1ab83",
+      "t": "Simulación de FreeCAD con la herramienta elevada sobre el vaciado y unas franjas estrechas en las esquinas"
+    },
+    "rev:freecad:qa[0][0]": {
+      "h": "4f3d73adf572",
+      "t": "¿Por qué se ve liso un agujero roscado en FreeCAD?"
+    },
+    "rev:freecad:qa[0][1]": {
+      "h": "547359c4ff6c",
+      "t": "**Elija Threaded y marque Model Thread.** Al seleccionar solo un tamaño M12, primero obtuvimos un agujero liso con holgura. Al cambiar ambos ajustes, se veía la espiral dentro del agujero."
+    },
+    "rev:freecad:qa[0][2]": {
+      "h": "e7b332444932",
+      "t": "La herramienta Hole de FreeCAD"
+    },
+    "rev:freecad:qa[1][0]": {
+      "h": "dca235dc25b5",
+      "t": "¿Por qué vuelve a cambiar una cota cuando la edito?"
+    },
+    "rev:freecad:qa[1][1]": {
+      "h": "3e2b2a94df3e",
+      "t": "**Busque si hay una fórmula que la controle.** En un soporte de eje, un script revirtió dos veces un cambio directo en la longitud de la extrusión. En su lugar, editamos la celda de la hoja de cálculo. La pieza se volvió a abrir con la nueva longitud."
+    },
+    "rev:freecad:qa[1][2]": {
+      "h": "5973af43b466",
+      "t": "Cómo funcionan las expresiones de FreeCAD"
+    },
+    "rev:freecad:qa[2][0]": {
+      "h": "ea7a5a1aa246",
+      "t": "¿Puedo entregar un plano de FreeCAD a un taller?"
+    },
+    "rev:freecad:qa[2][1]": {
+      "h": "a695168151d6",
+      "t": "**Use una plantilla de TechDraw con un cajetín.** Colocamos vistas y cotas en la aplicación y luego exportamos un PDF. Revise los valores de ejemplo de material y tolerancia de la plantilla y añada las cotas que falten antes de enviarlo."
+    },
+    "rev:freecad:qa[2][2]": {
+      "h": "7b6ef58ce78b",
+      "t": "Las herramientas de dibujo de FreeCAD"
+    },
+    "rev:freecad:qa[3][0]": {
+      "h": "a503bfd94143",
+      "t": "¿Puede FreeCAD mostrar dónde se solapan dos piezas?"
+    },
+    "rev:freecad:qa[3][1]": {
+      "h": "ccd8d457bf0f",
+      "t": "**Seleccione las dos piezas y elija Part y, después, Intersection.** Al desplazar un cilindro lateralmente dentro de un agujero, el resultado mostró una media luna de material compartido. Esto permite comprobar una posición cada vez."
+    },
+    "rev:freecad:qa[3][2]": {
+      "h": "bf49785137d8",
+      "t": "Cómo funciona Intersection"
+    },
+    "rev:freecad:qa[4][0]": {
+      "h": "f0fec43a620d",
+      "t": "¿Puedo usar en FreeCAD un archivo STL o 3MF existente?"
+    },
+    "rev:freecad:qa[4][1]": {
+      "h": "c738b71d9c97",
+      "t": "**Sí, para mover una malla.** Recolocamos ambos tipos de archivo, guardamos copias de FreeCAD y las volvimos a abrir. Un script comprobó las coordenadas y el número de caras. No comprobamos si un laminador conservaría los ajustes de impresión."
+    },
+    "rev:freecad:qa[4][2]": {
+      "h": "e71558569efe",
+      "t": "Los formatos de archivo de FreeCAD"
+    },
+    "rev:freecad:rep:fb[0].love": {
+      "h": "8181b32381d2",
+      "t": "Un modelo de SOLIDWORKS bien construido puede adaptarse a un único cambio en un croquis."
+    },
+    "rev:freecad:rep:fb[0].miss": {
+      "h": "f477c5f6eac3",
+      "t": "Un usuario comenta que la aplicación **se bloquea, pierde trabajo** y que cuesta llevar un control claro de las versiones de los archivos."
+    },
+    "rev:freecad:rep:fb[0].q[0].text": {
+      "h": "5e17725fd258",
+      "t": "Entonces solo cambias un valor (la cota del croquis o una constante global), pulsas reconstruir y todo se regenera con bastante fiabilidad."
+    },
+    "rev:freecad:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:freecad:rep:fb[0].q[1].text": {
+      "h": "a94a23fbd538",
+      "t": "Es muy frustrante que Solidworks se bloquee y pierda mi trabajo, o tener que lidiar con las versiones de los archivos con mis compañeros."
+    },
+    "rev:freecad:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:freecad:rep:fb[1].love": {
+      "h": "b62fe34bac69",
+      "t": "A un usuario le resultó **más fácil de usar** FreeCAD después de la actualización 1.0. Otro consideró que editar era tan fiable como en SOLIDWORKS o Onshape."
+    },
+    "rev:freecad:rep:fb[1].miss": {
+      "h": "074501205569",
+      "t": "Un usuario prefirió trabajar en SOLIDWORKS. Otro informó de **bloqueos inesperados** en FreeCAD."
+    },
+    "rev:freecad:rep:fb[1].q[0].text": {
+      "h": "ba1512427da1",
+      "t": "Hasta ahora ha cubierto todas mis necesidades y, además, es mucho más fácil de usar que las versiones anteriores a la 1.0."
+    },
+    "rev:freecad:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:freecad:rep:fb[1].q[1].text": {
+      "h": "ed66d519b294",
+      "t": "Ahora parece que editar es igual de fiable que en solidworks u onshape... y ya se puede usar bastante bien."
+    },
+    "rev:freecad:rep:fb[1].q[1].source": {
+      "h": "7ad7d0e198fa",
+      "t": "Hacker News, 2025, sobre la versión 1.0"
+    },
+    "rev:freecad:rep:fb[1].q[2].text": {
+      "h": "5faa92f35fe4",
+      "t": "Para CAD [no EDA], uso SolidWorks, porque FreeCAD (y OpenSCAD) no están al mismo nivel de calidad ni de experiencia de usuario."
+    },
+    "rev:freecad:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:freecad:rep:fb[1].q[3].text": {
+      "h": "ce25d8cca571",
+      "t": "Ahora, si se solucionaran esos bloqueos aleatorios, para mí supondría una gran diferencia..."
+    },
+    "rev:freecad:rep:fb[1].q[3].source": {
+      "h": "7ad7d0e198fa",
+      "t": "Hacker News, 2025, sobre la versión 1.0"
+    },
+    "rev:freecad:note:solidworks-files": {
+      "h": "01cb6763064f",
+      "t": "FreeCAD rechazó las 10 piezas de SOLIDWORKS publicadas que probamos. No probamos ningún ensamblaje de SOLIDWORKS."
+    },
+    "rev:freecad:note:ai-assistant": {
+      "h": "84a48f0e807a",
+      "t": "SOLIDWORKS explica cómo añadir agujeros a partir de una indicación. No pudimos confirmar si permite crear una pieza completa. Robust MCP Bridge de FreeCAD necesita un servidor aparte. No hemos probado ninguno de los dos asistentes."
+    },
+    "rev:freecad:note:machining": {
+      "h": "6335023e96f1",
+      "t": "SOLIDWORKS explica cómo hacer fresado básico con una suscripción. En FreeCAD planificamos dos cortes y los simulamos. No usamos una fresadora."
+    },
+    "rev:freecad:note:product-renders": {
+      "h": "007d4b340726",
+      "t": "SOLIDWORKS incluye renderizado fotorrealista en Professional y Premium. El complemento Render de FreeCAD necesita un programa de renderizado aparte."
+    },
+    "rev:freecad:note:interference": {
+      "h": "2be7f4c9c9db",
+      "t": "Usamos Intersection en FreeCAD para ver exactamente dónde se solapaban dos piezas seleccionadas. No comprobamos si detecta colisiones automáticamente mientras se mueven las piezas."
+    },
+    "rev:freecad:note:glb-export": {
+      "h": "93af10c4db22",
+      "t": "Las guías de ambos programas indican que permiten exportar a GLB. No comprobamos cómo se transfieren los materiales ni las texturas."
+    },
+    "rev:freecad:note:flat-pattern": {
+      "h": "9b3ccfcd27d6",
+      "t": "El complemento gratuito SheetMetal de FreeCAD requirió una instalación manual y un paquete de Python aparte. Plegamos un soporte y exportamos su forma desplegada como DXF."
+    },
+    "rev:freecad:note:constrained-sketches": {
+      "h": "69ab2aff7e1b",
+      "t": "Al cambiar una cota del croquis en FreeCAD, se reconstruyó la pieza. Un script comprobó su forma y su volumen."
+    },
+    "rev:freecad:note:assembly-motion": {
+      "h": "0b3b12f30ca4",
+      "t": "SOLIDWORKS llama relaciones de posición a las conexiones. En FreeCAD creamos juntas cilíndricas e insertamos cuatro pasadores en un soporte."
+    },
+    "rev:freecad:note:dimensioned-drawings": {
+      "h": "cec8104e19c5",
+      "t": "Colocamos cuatro vistas y seis cotas en una hoja de FreeCAD. El PDF aún necesitaba indicaciones de los agujeros y la profundidad del vaciado."
+    },
+    "rev:freecad:note:step-files": {
+      "h": "db95e8053fa7",
+      "t": "Redondeamos aristas de sólidos STEP importados en FreeCAD. Dos piezas cambiaron de color."
+    },
+    "rev:freecad:note:configurations": {
+      "h": "3e204cd58644",
+      "t": "Cambiamos la celda de la hoja de cálculo que controlaba el grosor en FreeCAD. Su documentación también describe tablas de configuración."
+    },
+    "rev:freecad:note:lofts-and-sweeps": {
+      "h": "7bacfb439fed",
+      "t": "Ambos programas explican cómo crear una transición entre perfiles o llevar un perfil a lo largo de una trayectoria."
+    },
+    "rev:freecad:note:thickening": {
+      "h": "20da46f7c095",
+      "t": "Ambos programas explican cómo dar grosor a una superficie."
+    },
+    "rev:freecad:note:threads": {
+      "h": "4ce607e54856",
+      "t": "En FreeCAD elegimos Threaded y marcamos Model Thread para añadir una espiral dentro del agujero."
+    },
+    "rev:freecad:note:exploded-views": {
+      "h": "5f2b0d7769ee",
+      "t": "Volvimos a abrir el ensamblaje con los dos documentos de origen abiertos. La vista explosionada guardada volvió a separar los pasadores."
+    },
+    "rev:freecad:note:iges-files": {
+      "h": "2d711a51579f",
+      "t": "Un script de FreeCAD movió y guardó superficies de los dos archivos IGES que probamos. Ninguno se importó como sólido."
+    },
+    "rev:freecad:note:mesh-import": {
+      "h": "41f06dd91a27",
+      "t": "Movimos mallas STL en FreeCAD. Las guías de formatos de archivo indican que admite OBJ."
+    },
+    "rev:freecad:note:3mf-printing": {
+      "h": "6457ae960e03",
+      "t": "Abrimos un archivo 3MF en FreeCAD y movimos la malla. Un script comprobó la geometría. No revisamos los ajustes del laminador ni imprimimos la pieza."
+    },
+    "orig:solidworks:plans": {
+      "h": "e318d0d9ae2e",
+      "t": "SOLIDWORKS ofrece Design Standard por 2,820 $ al año para un usuario de EE. UU., antes de impuestos locales. Professional añade renderizado fotorrealista por 3,456 $ al año. Premium añade el trazado de cables por 4,716 $ al año. Para proyectos personales, SOLIDWORKS for Makers cuesta 48 $ al año. SOLIDWORKS comercial no puede abrir archivos nativos de Makers. Comprobado en diciembre de 2026."
+    },
+    "orig:solidworks:guideLink": {
+      "h": "41705c39216b",
+      "t": "Ver alternativas gratuitas a SOLIDWORKS"
+    },
+    "orig:solidworks:slides[0].alt": {
+      "h": "ac0833fe0ed3",
+      "t": "Panel de control de una máquina en SOLIDWORKS, con sus pequeños elementos de fijación seleccionados en azul"
+    },
+    "orig:solidworks:slides[1].alt": {
+      "h": "2c4408c6be0e",
+      "t": "Cables trazados dentro de una carcasa electrónica transparente en SOLIDWORKS"
+    },
+    "orig:solidworks:slides[1].caption": {
+      "h": "fbb2498de6a7",
+      "t": "Necesita el plan Premium."
+    },
+    "orig:solidworks:perf.summary": {
+      "h": "167b17a479e4",
+      "t": "SolidCraft abrió nuestro modelo grande unos siete segundos antes en un Mac. Abrió en aproximadamente un segundo un modelo STEP de 4,000 placas perforadas idénticas, frente a los ocho segundos de FreeCAD. FreeCAD duplicó el tamaño del modelo unos 0.5 segundos antes. La exportación tardó 0.7 segundos en SolidCraft y 1.4 en FreeCAD. Usamos SolidCraft 0.71.0 y FreeCAD 26.3.0 en macOS. Los resultados pueden variar con otros diseños."
+    },
+    "orig:solidworks:perf.scope": {
+      "h": "a691251ea6ff",
+      "t": "Tiempos medianos de tres tareas con un modelo de 4,000 piezas, tres rondas cada una · 25 de diciembre de 2026"
+    },
+    "orig:solidworks:perf.method": {
+      "h": "d1c6870e79b6",
+      "t": "Cronometramos FreeCAD 26.3.0 y la app de Mac SolidCraft 0.71.0 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2) el 25 de diciembre de 2026, con el mismo archivo. Cada app realizó cada tarea tres veces y contamos el tiempo intermedio. El cronómetro se detiene cuando la imagen deja de cambiar o el archivo está completo. Cada app recibe una décima de segundo por tarea sin penalización. Una persona revisora distinta evaluó las imágenes de uso sin conocer los tiempos. Después de cada exportación, volvimos a abrir el archivo y comprobamos las 4,000 piezas. El modelo es un archivo STEP de 32.6 MB con 4,000 placas perforadas, creado con un script propio. Para abrirlo, medimos desde el último clic en la ventana de importación hasta que termina de aparecer el modelo completo. Para duplicar el tamaño, sumamos las esperas tras cada clic o tecla: hasta que aparece la vista previa ampliada y después de pulsar OK. En FreeCAD también se incluye la espera de los campos de escala tras confirmar el origen. Para exportar, medimos desde el clic en Guardar hasta que termina de escribirse el archivo. No hemos cronometrado SOLIDWORKS."
+    },
+    "orig:solidworks:perf.limits": {
+      "h": "b22af1377972",
+      "t": "FreeCAD se bloqueó una vez en cuatro intentos cronometrados, durante el segundo paso al duplicar el tamaño. No sabemos qué causó el bloqueo. Es posible que nuestro script de prueba influyera. Excluimos ese intento, repetimos la ronda y contamos solo la repetición. En una prueba anterior que no cronometramos, FreeCAD también se bloqueó al pulsar OK para escalar un modelo. Por separado, en otras pruebas que no cronometramos, macOS indicó “FreeCAD se cerró inesperadamente” después de que lo cerráramos normalmente. Cuando ya habíamos exportado un archivo, estaba completo. Sin cualquiera de las rondas, FreeCAD obtiene entre 42.2 y 42.6, y SolidCraft entre 96.6 y 97.5. La nota con letra no cambia. SolidCraft ya había realizado parte de la exportación antes de que empezara el cronómetro, mientras su ventana de exportación estaba abierta. Si sumamos ese trabajo para ambas apps, las notas y la app más rápida en cada tarea siguen siendo las mismas (FreeCAD 45.6, SolidCraft 97.5). Si lo sumamos solo para una de las dos apps, FreeCAD obtendría entre 40.8 y 47.4, y seguiría con una D. En dos pasos de la prueba de FreeCAD, la persona revisora vio la imagen final antes que el cronómetro, por 0.46 segundos al abrir y 0.16 segundos al duplicar el tamaño. Si descontamos esos tiempos, FreeCAD obtiene 43.3 y SolidCraft 96.4. La nota con letra no cambia. SolidCraft siguió usando aproximadamente el 14% de un núcleo del procesador mientras esperaba en su ventana Open. Antes de cualquier ronda contabilizada, aumentamos el límite de ese tipo de actividad en segundo plano para ambas apps. La posición final del modelo ampliado varía: FreeCAD lo escala alrededor del origen y SolidCraft, alrededor del centro del modelo. El tamaño es el mismo. Detuvimos o apartamos otras doce pruebas antes de puntuar, ninguna por un fallo de las apps."
+    },
+    "orig:solidworks:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo cronometramos y todas las pruebas"
+    },
+    "orig:solidworks:st:resize-a-part.heading": {
+      "h": "fdd8c7bf05ff",
+      "t": "¿Se puede cambiar el tamaño de una pieza a partir de una dimensión sin volver a dibujar los agujeros?"
+    },
+    "orig:solidworks:st:resize-a-part.body": {
+      "h": "56e8f549eab2",
+      "t": "En FreeCAD para Linux, sí, si vinculas el grosor a una celda de una hoja de cálculo. **Con 14, 16 y 22 mm, el rebaje del soporte y los dos agujeros roscados se mantuvieron en su sitio**, aunque todavía hay que editar la referencia de la celda para cada tamaño. La guía de modelado de SolidCraft explica cómo actualizar las operaciones dependientes a partir de una dimensión del croquis; no lo hemos probado en esta pieza."
+    },
+    "orig:solidworks:st:resize-a-part.img[0].alt": {
+      "h": "6467d3256200",
+      "t": "El croquis de FreeCAD muestra en rojo el ancho y la profundidad de la placa"
+    },
+    "orig:solidworks:st:resize-a-part.img[1].alt": {
+      "h": "d127ddca0c68",
+      "t": "El soporte junto a la hoja de cálculo de FreeCAD, con la celda de 22 mm seleccionada"
+    },
+    "orig:solidworks:st:resize-a-part.img[2].alt": {
+      "h": "c49a0feb9c31",
+      "t": "Vista cercana de la rosca helicoidal dentro del orificio en FreeCAD"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
+      "h": "63fed8b55d21",
+      "t": "¿Qué debes comprobar antes de enviar un plano al taller?"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.body": {
+      "h": "87841f775c1f",
+      "t": "Nuestro plano de FreeCAD conservó las cuatro vistas y las seis cotas en el PDF. **Comprueba que el cuadro de rotulación no tenga valores de material y tolerancia de ejemplo** antes de enviarlo. Al nuestro todavía le faltaban las indicaciones de los agujeros y la profundidad del rebaje. En un soporte aparte, comprobamos si dos piezas se superponían. La media luna azul muestra dónde chocarían en esa posición. No probamos todo el rango de movimiento."
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
+      "h": "26d391c79fd1",
+      "t": "Una hoja A3 en FreeCAD con cuatro vistas del soporte y seis cotas"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[1].alt": {
+      "h": "85074ccb3de7",
+      "t": "Una media luna azul junto al agujero central resalta la zona de material compartido en FreeCAD"
+    },
+    "orig:solidworks:st:milling-simulation.heading": {
+      "h": "4121ea486599",
+      "t": "¿Se puede comprobar lo que deja una fresa CNC antes de cortar metal?"
+    },
+    "orig:solidworks:st:milling-simulation.body": {
+      "h": "4be7ffc76f85",
+      "t": "**La fresa virtual dejó dos rebabas finas en las esquinas.** FreeCAD nos permitió detectarlas antes de cortar metal. El programa GRBL cubría el rebaje y el borde exterior, y dejaba los agujeros roscados para otra operación. FreeCAD avisó de que faltaba la máquina. No verificamos los ajustes de corte ni ejecutamos el programa en una fresadora. SolidCraft incluye el mecanizado en su hoja de ruta."
+    },
+    "orig:solidworks:st:milling-simulation.img[0].alt": {
+      "h": "b0f73bb1ab83",
+      "t": "Simulación de FreeCAD con la herramienta levantada sobre el rebaje y unas tiras estrechas en las esquinas"
+    },
+    "gr:reviews/freecad:FreeCAD:Compatibility.s": {
+      "h": "942597cc0972",
+      "t": "No tenemos un plan de pago de SOLIDWORKS ni un PC con Windows que tenga una tarjeta gráfica incluida en su lista de certificación."
+    },
+    "gr:reviews/freecad:FreeCAD:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "Aún no se puede probar"
+    },
+    "gr:reviews/freecad:SOLIDWORKS:Development.s": {
+      "h": "c94f4e22f19e",
+      "t": "No pudimos abrir el calendario de paquetes de servicio de SOLIDWORKS y no encontramos otra lista completa con las fechas de sus actualizaciones."
+    },
+    "gr:reviews/freecad:SOLIDWORKS:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sin información pública"
+    },
+    "gr:reviews/freecad:SOLIDWORKS:Performance.s": {
+      "h": "5da366f0cba4",
+      "t": "SOLIDWORKS solo funciona en Windows, así que no podemos medir su velocidad en el mismo Mac que FreeCAD."
+    },
+    "gr:reviews/freecad:SOLIDWORKS:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Aún no se puede probar"
+    }
+  }
+}

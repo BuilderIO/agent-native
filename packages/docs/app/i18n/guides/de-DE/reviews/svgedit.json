@@ -1,0 +1,368 @@
+{
+  "units": {
+    "rev:svgedit:title": {
+      "h": "75f2f75ddeea",
+      "t": "SVG-Edit im Test: Eine schnelle, kostenlose Lösung für SVG-Dateien 2027"
+    },
+    "rev:svgedit:desc": {
+      "h": "48099a51f9c7",
+      "t": "SVG-Edit ist ein kleiner, kostenloser SVG-Editor im Browser, mit dem Sie Icons oder Logos schnell ausbessern können. Bei neuen Grafiken, .ai-Dateien und Drucksachen zeigen sich die Unterschiede zu größeren Editoren."
+    },
+    "rev:svgedit:edition": {
+      "h": "cf5a3925a492",
+      "t": "Getestet im Dezember 2026 · SVG-Edit 7.5.0"
+    },
+    "rev:svgedit:v.intro": {
+      "h": "a8745ea22528",
+      "t": "SVG-Edit ist ein kostenloser Editor, der im Browser läuft und SVG-Dateien bearbeitet. Dieses Format wird häufig für Icons und Logos auf Websites verwendet. **Das Programm eignet sich für kleine Korrekturen**: eine falsche Farbe, eine wacklige Kurve, ein Tippfehler. Sie lernen es schnell, stoßen aber auch schnell an seine Grenzen."
+    },
+    "rev:svgedit:v.good[0]": {
+      "h": "1653cc53bd26",
+      "t": "**Sie können eine einzelne Farbe ändern.** Öffnen Sie eine SVG-Datei mit Open und färben Sie eine Form um, ohne die anderen zu verändern."
+    },
+    "rev:svgedit:v.good[1]": {
+      "h": "659da72be815",
+      "t": "**Der Code ist nur einen Klick entfernt.** Klicken Sie oben auf SVG, ändern Sie eine Zahl oder Farbe, wählen Sie Apply Changes und sehen Sie sich das Ergebnis an. Wenn ein Entwickler Ihnen eine genaue Markenfarbe genannt hat, können Sie sie direkt einfügen."
+    },
+    "rev:svgedit:v.bad[0]": {
+      "h": "6211c9c84b63",
+      "t": "**Für den Einstieg in ein Logo ist das Programm ungeeignet.** Sie können keine Form aus einer anderen ausschneiden, ein Bild nicht in Formen umwandeln und in einer Datei nicht mit mehreren Zeichenflächen arbeiten. Auch die PDFs enthalten nur ein flaches Bild der Zeichnung. Für Drucksachen sind daher Illustrator oder VectorCraft die richtige Wahl."
+    },
+    "rev:svgedit:v.bad[1]": {
+      "h": "de85362d5082",
+      "t": "**Exportieren Sie zuerst eine SVG-Kopie aus Illustrator.** SVG-Edit kann keine .ai-Dateien öffnen. Prüfen Sie Farben und Schattierungen, wenn Sie die bearbeitete Kopie wieder in Illustrator öffnen. Nur 13 unserer 20 Zeichnungen wurden korrekt übernommen."
+    },
+    "rev:svgedit:v.bad[2]": {
+      "h": "eb9ec9bea851",
+      "t": "**Es ist unklar, wer sich als Nächstes darum kümmert.** Der Maintainer teilte im Dezember 2026 mit, dass er sich zurückzieht und eine Nachfolge sucht. Für eine schnelle Korrektur spielt das kaum eine Rolle. Wenn Sie den Editor in Ihre eigene Website oder Ihr Geschäft einbauen, schon."
+    },
+    "rev:svgedit:choice": {
+      "h": "66997c5ce0c7",
+      "t": "Ein kleiner, kostenloser SVG-Editor im Browser"
+    },
+    "rev:svgedit:reason": {
+      "h": "ea71dd3c9855",
+      "t": "Öffnen Sie ein Icon im Browser und korrigieren Sie eine falsche Farbe. Sie müssen nichts installieren und kein Konto erstellen."
+    },
+    "rev:svgedit:win.alt": {
+      "h": "52351815a487",
+      "t": "Ein Poster mit einem Segelboot bei Sonnenuntergang in SVG-Edit"
+    },
+    "rev:svgedit:slides[0].alt": {
+      "h": "52351815a487",
+      "t": "Ein Poster mit einem Segelboot bei Sonnenuntergang in SVG-Edit"
+    },
+    "rev:svgedit:slides[1].alt": {
+      "h": "15e8e93dc7b7",
+      "t": "Eine ausgedachte Campingplatz-Zeichnung in SVG-Edit 7.5.0. Das große grüne Zelt ist ausgewählt und bewegt sich nach rechts zum See und dann zurück an seinen Platz."
+    },
+    "rev:svgedit:slides[1].clip.alt": {
+      "h": "15e8e93dc7b7",
+      "t": "Eine ausgedachte Campingplatz-Zeichnung in SVG-Edit 7.5.0. Das große grüne Zelt ist ausgewählt und bewegt sich nach rechts zum See und dann zurück an seinen Platz."
+    },
+    "rev:svgedit:headline": {
+      "h": "8ff587759236",
+      "t": "Wie schlägt sich SVG-Edit im Vergleich zu Illustrator?"
+    },
+    "rev:svgedit:body": {
+      "h": "9db112eba0f3",
+      "t": "**Ein Icon umzufärben, ist unkompliziert.** Die Einstellungen richten sich nach der ausgewählten Form. Unten befindet sich eine Farbleiste. Manche Schaltflächen sind erst verständlich, wenn Sie sie ausprobiert haben."
+    },
+    "rev:svgedit:result": {
+      "h": "8e958769a046",
+      "t": "Wählen Sie eine Form aus und suchen Sie eine neue Farbe aus. Der Rest des Icons bleibt unverändert."
+    },
+    "rev:svgedit:snag": {
+      "h": "1c38ad26bc5f",
+      "t": "SVG-Edit kann keine .ai-Dateien öffnen. Bitten Sie um eine SVG-Kopie, wenn Ihnen jemand eine Illustrator-Zeichnung schickt."
+    },
+    "rev:svgedit:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:svgedit:tradeoff": {
+      "h": "df37185d8d1c",
+      "t": "SVG-Edit bietet Formen, Kurven, Text, Ebenen und Farbverläufe. Sie können keine Form aus einer anderen ausschneiden, kein Bild nachzeichnen und nicht mit mehreren Zeichenflächen arbeiten. Für ein neues Logo eignen sich VectorCraft oder Illustrator."
+    },
+    "rev:svgedit:takeaway": {
+      "h": "001d44433fc4",
+      "t": "**Verwenden Sie SVG-Edit für gelegentliche Korrekturen: eine Farbe, eine Kurve oder ein Wort in einem Icon.** Der Maintainer zieht sich zurück und sucht eine Nachfolge. Bauen Sie Ihr Geschäft also nicht darauf auf. Wählen Sie VectorCraft für neue Grafiken, an denen Sie weiterarbeiten möchten, und bleiben Sie bei Illustrator für Kundendateien und Drucksachen."
+    },
+    "rev:svgedit:feedback": {
+      "h": "be12ddf9acb9",
+      "t": "Die meisten Meinungen zu SVG-Edit, die wir gefunden haben, beziehen sich auf ältere Versionen. Nutzer finden das Programm praktisch für gelegentliche Zeichnungen. Manche empfinden die Bedienung als umständlich, und einer vermisste Werkzeuge zum Kombinieren von Formen."
+    },
+    "rev:svgedit:perf": {
+      "h": "611cc2a25e85",
+      "t": "Unsere 35 MB große Karte wurde in Illustrator und VectorCraft in etwa 3,5 Sekunden geöffnet, in SVG-Edit in 4,6 Sekunden. Das Speichern als SVG dauerte bei allen drei Programmen weniger als 2,5 Sekunden. VectorCraft war mit 1,7 Sekunden am schnellsten. Es handelte sich um eine ungewöhnlich detailreiche Karte. Ein einfaches Logo kann sich anders verhalten. Wir haben die Webversionen von VectorCraft und SVG-Edit verwendet."
+    },
+    "rev:svgedit:method[0][0]": {
+      "h": "4b9fcecc5b6f",
+      "t": "Illustrator ist der Maßstab für sein eigenes Format. Deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+    },
+    "rev:svgedit:method[1][0]": {
+      "h": "ecfda50dfd10",
+      "t": "Für den Dateitest exportierte Illustrator 21 veröffentlichte Zeichnungen als SVG. Wir öffneten jede SVG-Datei in SVG-Edit, prüften, ob sie korrekt aussah, änderten einen Teil, speicherten sie und prüften, ob sie sich in Illustrator ohne Reparaturhinweis wieder öffnen ließ, die Änderung enthielt und korrekt aussah. Eine Zeichnung war bereits zuvor fehlerhaft, daher öffneten wir sie nicht in Illustrator. Unterschiede, die auch Illustrators eigene SVG-Version zeigte, zählten wir nicht. Das traf auf zwei Zeichnungen zu. Zwei verschiedene KI-Modelle verglichen die Bilder. Bei Uneinigkeit entschied eine weitere Person mit demselben Modell wie eines der ersten beiden. Eine Zeichnung ließen wir aus, weil sie auch Teil einer anderen Zeichnung im Set ist. So blieben 20 übrig."
+    },
+    "rev:svgedit:compat.heading": {
+      "h": "22587656045c",
+      "t": "Kann SVG-Edit eine Illustrator-Datei öffnen?"
+    },
+    "rev:svgedit:compat.body": {
+      "h": "898a5698a370",
+      "t": "Für Drucksachen sollten Sie ein anderes Programm verwenden."
+    },
+    "rev:svgedit:compat.evidence": {
+      "h": "f38c1e3ba983",
+      "t": "Der Code, den SVG-Edit zum Öffnen von Dateien verwendet"
+    },
+    "rev:svgedit:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Was Sie mitbringen"
+    },
+    "rev:svgedit:compat.table.takeaway": {
+      "h": "5e1ec0451113",
+      "t": "Bitten Sie zuerst um eine SVG-Kopie und bewahren Sie das Original mit dem bearbeitbaren Text auf."
+    },
+    "rev:svgedit:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:svgedit:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "rev:svgedit:compat.table.row[0].c[0]": {
+      "h": "3340a18108ef",
+      "t": "Kann .ai-Dateien nicht öffnen"
+    },
+    "rev:svgedit:compat.table.row[0].c[1]": {
+      "h": "9cd680861792",
+      "t": "Exportieren Sie zuerst eine SVG-Datei aus Illustrator."
+    },
+    "rev:svgedit:compat.table.row[1].c[0]": {
+      "h": "50628b2c64de",
+      "t": "Kann .ai-Dateien nicht speichern"
+    },
+    "rev:svgedit:compat.table.row[1].c[1]": {
+      "h": "b4f53cd3a7b3",
+      "t": "Das PDF ist kein Ersatz. Es enthält nur ein flaches Bild der Zeichnung und bietet keine PDF/X-Option."
+    },
+    "rev:svgedit:compat.table.row[2].c[0]": {
+      "h": "64179a42ad31",
+      "t": "Hängt von der Schriftart ab"
+    },
+    "rev:svgedit:compat.table.row[2].c[1]": {
+      "h": "9ed66bcfc7e7",
+      "t": "Wenn die Schriftart fehlt, wird eine andere angezeigt. Wandeln Sie bei einem Logo die Buchstaben in Illustrator vor dem Export in Pfade um und bewahren Sie eine Kopie mit bearbeitbarem Text auf."
+    },
+    "rev:svgedit:compat.table.row[3].c[0]": {
+      "h": "97152657a9f5",
+      "t": "13 von 20 bestanden"
+    },
+    "rev:svgedit:compat.table.row[3].c[1]": {
+      "h": "52fb58abae1e",
+      "t": "Prüfen Sie zuerst Farben und Schattierungen. Bei den meisten fehlerhaften Zeichnungen stimmten sie nicht. Eine Zeichnung war bereits vor der Bearbeitung fehlerhaft."
+    },
+    "rev:svgedit:story:recolor-icon.heading": {
+      "h": "9470431e392e",
+      "t": "Kann SVG-Edit ein Icon umfärben?"
+    },
+    "rev:svgedit:story:recolor-icon.body": {
+      "h": "3d63a0847d9f",
+      "t": "**Ja, und das ist der beste Grund, das Programm zu verwenden.** Klicken Sie auf ein Element und dann auf eine Farbe in der Leiste unten. Bei einem einzelnen Icon geht das schneller, als Illustrator zu installieren oder VectorCraft zu lernen. Verwenden Sie Open für Ihre Datei, nicht Import."
+    },
+    "rev:svgedit:story:recolor-icon.img[0].alt": {
+      "h": "1d9b62f3b503",
+      "t": "Das grüne vordere Zelt ist in SVG-Edit 7.5.0 ausgewählt. Unten ist die Farbpalette zu sehen"
+    },
+    "rev:svgedit:story:edit-code.heading": {
+      "h": "c9f1f5ade255",
+      "t": "Kann man den SVG-Code in SVG-Edit bearbeiten?"
+    },
+    "rev:svgedit:story:edit-code.body": {
+      "h": "74d560dc575b",
+      "t": "**Ja, das ist praktisch, wenn eine Markenfarbe genau stimmen muss.** Fügen Sie den Farbcode ein und wählen Sie Apply Changes, um das Ergebnis zu sehen. Sie müssen die richtige Codezeile erkennen. Wenn eine ähnliche Farbe ausreicht, wählen Sie sie in der Farbleiste aus. Danach springt die Ansicht zurück auf 100 %. Wählen Sie Fit, um wieder das ganze Icon zu sehen."
+    },
+    "rev:svgedit:story:edit-code.img[0].alt": {
+      "h": "e6e525c0309b",
+      "t": "SVG-Edit 7.5.0 zeigt den Füllfarbcode des Zelts im Codefenster unter Apply Changes und Cancel"
+    },
+    "rev:svgedit:qa[0][0]": {
+      "h": "ba47ed310432",
+      "t": "Wie bearbeite ich ein einzelnes Label, wenn SVG-Edit die ganze Zeichnung auswählt?"
+    },
+    "rev:svgedit:qa[0][1]": {
+      "h": "189d0f8daf6f",
+      "t": "Klicken Sie mit der rechten Maustaste auf die Gruppe und wählen Sie Ungroup Elements. Doppelklicken Sie dann auf das Label, um es zu bearbeiten."
+    },
+    "rev:svgedit:qa[0][2]": {
+      "h": "9956e1f2622e",
+      "t": "Die Werkzeug- und Menünamen von SVG-Edit"
+    },
+    "rev:svgedit:qa[1][0]": {
+      "h": "195ca3bcbac2",
+      "t": "Sieht mein Text in SVG-Edit genauso aus?"
+    },
+    "rev:svgedit:qa[1][1]": {
+      "h": "a417c1b4efa4",
+      "t": "Das hängt von der Schriftart ab. Wenn sie nicht vorhanden ist, wird eine andere angezeigt. Wandeln Sie bei einem Logo die Buchstaben in Illustrator vor dem Speichern der SVG-Datei in Pfade um. Danach können Sie sie nicht mehr neu tippen. Bewahren Sie deshalb eine Kopie mit bearbeitbarem Text auf."
+    },
+    "rev:svgedit:qa[1][2]": {
+      "h": "426874587a52",
+      "t": "Informationen von Adobe zum Umwandeln von Text in Pfade"
+    },
+    "rev:svgedit:qa[2][0]": {
+      "h": "3bcec35cdaac",
+      "t": "Kann SVG-Edit ein PDF für die Druckerei erstellen?"
+    },
+    "rev:svgedit:qa[2][1]": {
+      "h": "230cf85a1c74",
+      "t": "SVG-Edit legt ein flaches Bild Ihrer Zeichnung in das PDF. Beim Vergrößern können die Kanten deshalb unscharf werden. Fragen Sie Ihre Druckerei, ob das geeignet ist, oder erstellen Sie das PDF in VectorCraft oder Illustrator."
+    },
+    "rev:svgedit:qa[2][2]": {
+      "h": "b4b8fa8908db",
+      "t": "Der PDF-Code von SVG-Edit"
+    },
+    "rev:svgedit:qa[3][0]": {
+      "h": "0462d0266b79",
+      "t": "Eignet sich SVG-Edit zum Entwerfen eines Logos?"
+    },
+    "rev:svgedit:qa[3][1]": {
+      "h": "1cdb9260e916",
+      "t": "Nein, nicht von Grund auf. Sie können keine Form aus einer anderen ausschneiden. Das wird für die meisten Logos früher oder später nötig. SVG-Edit eignet sich besser, um ein vorhandenes Logo auszubessern. VectorCraft ist ebenfalls kostenlos und bietet die nötigen Werkzeuge."
+    },
+    "rev:svgedit:qa[3][2]": {
+      "h": "fe58869ef74f",
+      "t": "Die Werkzeugliste von SVG-Edit"
+    },
+    "rev:svgedit:note:open-ai-files": {
+      "h": "697177e88664",
+      "t": "SVG-Edit benötigt eine SVG-Kopie einer .ai-Zeichnung."
+    },
+    "rev:svgedit:note:save-an-ai-file-someone-else-can-edit": {
+      "h": "9704dea32c00",
+      "t": "SVG-Edit speichert SVG-Dateien und exportiert PNG oder ein flaches PDF. .ai-Dateien kann es nicht speichern."
+    },
+    "rev:svgedit:note:combine-and-cut-shapes": {
+      "h": "0c5b54e0047c",
+      "t": "Sie können Formen gruppieren, aber keine Form aus einer anderen ausschneiden."
+    },
+    "rev:svgedit:note:gradient-mesh": {
+      "h": "89fd8d3a1ef3",
+      "t": "SVG-Edit bietet lineare und radiale Farbverläufe. Eine Fläche lässt sich damit nicht mit einem Gitter schattieren."
+    },
+    "rev:svgedit:note:turn-a-picture-into-vector-shapes": {
+      "h": "6282c7e0ae79",
+      "t": "SVG-Edit hat kein automatisches Nachzeichnungswerkzeug. Zeichnen Sie den Umriss stattdessen mit dem Path-Werkzeug."
+    },
+    "rev:svgedit:note:text-styles-you-can-reuse": {
+      "h": "21673ab4c485",
+      "t": "Formatieren Sie jeden Textteil in SVG-Edit einzeln."
+    },
+    "rev:svgedit:note:see-each-ink-before-printing": {
+      "h": "ea21723e3f19",
+      "t": "Nützlich für vorgemischte Druckfarben, sogenannte Sonderfarben, und um Text zu erkennen, der in der falschen Farbe gedruckt würde."
+    },
+    "rev:svgedit:note:pdf-x-files-for-printers": {
+      "h": "60ca3a3aed61",
+      "t": "SVG-Edit fügt ein flaches Bild in ein PDF ein und bietet keine PDF/X-Option."
+    },
+    "rev:svgedit:note:3d-shapes": {
+      "h": "b5a7c87607d7",
+      "t": "SVG-Edit hat kein Werkzeug zum Erstellen von 3D-Formen."
+    },
+    "rev:svgedit:note:draw-from-a-written-description": {
+      "h": "869d0dbe850c",
+      "t": "SVG-Edit hat kein integriertes Werkzeug zum Zeichnen anhand einer Texteingabe."
+    },
+    "rev:svgedit:note:share-a-link-for-comments": {
+      "h": "a48ea3f3f708",
+      "t": "Senden Sie eine Kopie zum Kommentieren. SVG-Edit bietet keine integrierten Links zur Überprüfung."
+    },
+    "rev:svgedit:note:edit-svg-files": {
+      "h": "0d0a1fda5637",
+      "t": "In SVG-Edit haben wir eine Grafik in einer ungespeicherten Kopie gruppiert, um eine Beschriftung zu ändern."
+    },
+    "rev:svgedit:note:draw-and-reshape-curves": {
+      "h": "7f1fc59b7a75",
+      "t": "In SVG-Edit heißt der Stift Path-Werkzeug."
+    },
+    "rev:svgedit:note:gradients": {
+      "h": "1f963bb89af9",
+      "t": "SVG-Edit bietet lineare und radiale Farbverläufe."
+    },
+    "orig:illustrator:plans": {
+      "h": "b7e6fa8904a8",
+      "t": "Illustrator kostet in den USA mit Jahresabo $22.99 pro Monat und bietet eine 7-tägige kostenlose Testversion. Stand: Dezember 2026."
+    },
+    "orig:illustrator:guideLink": {
+      "h": "7a6114a516fd",
+      "t": "Alle kostenlosen Illustrator-Alternativen im Vergleich"
+    },
+    "orig:illustrator:perf.summary": {
+      "h": "611cc2a25e85",
+      "t": "Unsere 35 MB große Karte wurde in Illustrator und VectorCraft in etwa 3.5 Sekunden geöffnet, in SVG-Edit dauerte es 4.6 Sekunden. Das Speichern als SVG dauerte bei allen drei Apps weniger als 2.5 Sekunden. Am schnellsten war VectorCraft mit 1.7 Sekunden. Das ist eine ungewöhnlich detaillierte Karte. Bei einem einfachen Logo kann das anders aussehen. Wir haben die Webversionen von VectorCraft und SVG-Edit verwendet."
+    },
+    "orig:illustrator:perf.scope": {
+      "h": "e54cb4173b8e",
+      "t": "Medianzeiten für drei Aufgaben auf einer Karte, je fünf Durchläufe · 24. und 25. Dezember 2026"
+    },
+    "orig:illustrator:perf.method": {
+      "h": "199d2fedc476",
+      "t": "Am 24. Dezember 2026 haben wir VectorCraft 0.25.3 (Webversion) und SVG-Edit 7.5.0 auf einem Mac mini mit M4-Chip, 10 Kernen und 16 GB Arbeitsspeicher unter macOS 26.6.2 und Chrome 159 gemessen. Beide liefen abwechselnd in Chrome über einen kleinen Server auf demselben Mac. Am 25. Dezember haben wir Adobe Illustrator 31.0.1 auf einem anderen Mac mini desselben Modells mit demselben macOS gemessen. Jede App erledigte jede Aufgabe fünfmal. Der mittlere Wert zählt. Wir haben drei separate Aufgaben auf einer 35 MB großen Karte gemessen, jeweils mit einer frischen Kopie: die Karte öffnen, eine Insel schwarz färben und die Karte als SVG speichern. Wir haben immer auf sichtbare Befehle geklickt und das Starten der Apps nicht gemessen. Die Karte ist ein generiertes Inselbild mit 8,100 × 5,400 Pixeln, 19,529 unregelmäßigen Flächen mit je 112 Punkten und vier quadratischen Eckmarkierungen. Diese Karte ist viel detaillierter als ein typisches Logo oder Symbol. Die Öffnungszeit beginnt mit dem ersten Klick im Menü und endet, wenn die Karte an das Fenster angepasst, eine Fläche ausgewählt und die Auswahl aufgehoben ist. Wir haben die Testkarte und dann eine andere Karte geöffnet. Nur das letzte Öffnen der Testkarte zählte. Die Farbzeit beginnt damit, dass wir einen Auswahlrahmen um die Insel ziehen, und endet, nachdem wir ihre Füllung geändert, die Auswahl aufgehoben, eine geänderte Fläche ausgewählt und die Auswahl wieder aufgehoben haben. Die Speicherzeit beginnt mit dem ersten Klick auf das Speichermenü und endet mit der letzten Änderung an der Datei. Die zwei Sekunden, die wir warten, um sicherzugehen, dass die Datei fertig ist, und das erneute Öffnen zur Kontrolle der Änderungen zählen nicht mit. Die gespeicherte Kopie behält die ursprünglichen Farben. Wir haben außerdem eine Insel auf der Karte gruppiert. Das dauerte in allen drei Apps weniger als eine Sekunde und zählt daher nicht mit. Beim Öffnen in SVG-Edit sind zwei Klicks nötig, um die Zeichnung an das Fenster anzupassen. VectorCraft passt sie automatisch an. Die volle Punktzahl gibt es für jede App, die höchstens eine Zehntelsekunde langsamer als die schnellste ist. Es zählt nur die zusätzliche Wartezeit darüber hinaus."
+    },
+    "orig:illustrator:perf.limits": {
+      "h": "dfef344e1bd0",
+      "t": "Wenn wir für alle drei Apps dieselbe Runde wegließen, läge die Bewertung von SVG-Edit zwischen 73.4 und 81.1. Wenn wir jeweils nur VectorCrafts erste, dritte oder vierte Runde wegließen, läge SVG-Edit zwischen 73.2 und 73.6, also bei C. Das Weglassen einer beliebigen Runde ändert Illustrators B nie (77.0 bis 85.4). Werden wegen Illustrators Einsatz auf einem anderen Mac 5% abgezogen oder hinzugefügt, liegt Illustrator bei 81.0 bis 87.0, VectorCraft bei 99.1 bis 100 und SVG-Edit bei 79.2 bis 81.1. Keine Note ändert sich. Alle drei Apps nutzten den Prozessor zwischen den Schritten weiter, nachdem das Ergebnis sichtbar war. Wir stoppten die Zeit für jeden Schritt, sobald sein Ergebnis erschien. Über eine ganze Runde hinweg beanspruchte diese Hintergrundarbeit etwa 28 bis 30 Sekunden Prozessorzeit in Illustrator, 23 bis 25 in VectorCraft und 10 bis 11 in SVG-Edit. Wir gewähren jeder Aufgabe eine Toleranz von einer Zehntelsekunde. Würden wir stattdessen jeden Klick einzeln zählen, bekämen alle drei Apps ein A. VectorCraft öffnete die Karte in zwei Runden in etwa 2.1 Sekunden und in den anderen drei in 3.5 Sekunden. Wir wissen nicht, warum. Ohne die Zeit für unsere eigenen Kontrollen käme Illustrator auf 85.5, VectorCraft auf 99.6 und SVG-Edit auf 80.5, bei denselben Noten. Eine separate Leserin oder ein separater Leser prüfte die Bilder, ohne die Zeiten zu kennen. Würden wir uns statt am Ende unserer Zeitmessung an den Bildern orientieren, änderte sich keine Note (Illustrator 82.0 bis 84.1, SVG-Edit 78.7 bis 84.0, VectorCraft 100). Bei einem Schritt des erneuten Öffnens haben wir das macOS-Fenster „Öffnen“ geprüft, weil unsere Zeitmessung dort nur dessen Schaltflächenzeile erfasste. Eine separate Leserin oder ein separater Leser stellte fest, dass die Änderung zur Aufgabe gehörte. Bei einigen Schritten in Illustrator unterschied sich das letzte Bild noch um ein oder zwei von 255 Helligkeitsstufen, was innerhalb der Toleranz unserer Zeitmessung liegt. Hätte jeder Schritt, bei dem nicht nachgewiesen ist, dass das letzte Bild stabil war, in allen drei Apps weitere 57 Millisekunden gedauert, hätten Illustrator und SVG-Edit beide ihr B behalten. Wäre das nur bei einigen Apps der Fall gewesen, läge Illustrator bei 78.4 bis 93.4 und SVG-Edit bei 77.1 bis 90.7. Beide könnten also ein A erreichen, würden aber nie unter ein B fallen."
+    },
+    "orig:illustrator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, einschließlich jedes Durchlaufs"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.heading": {
+      "h": "b648c9305a01",
+      "t": "Kann man nach dem Nachzeichnen eines Fotos eine einzelne Farbe bearbeiten?"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
+      "h": "6ed41a43bf00",
+      "t": "**Durch das Erweitern der Nachzeichnung ließen sich einzelne Flächen bearbeiten.** In VectorCraft haben wir eine Fläche auf dem Schmetterlingsflügel geändert. Bei der Nachzeichnung mit 16 Farben wurde Orange zu Braun, und feine Details wurden fleckig. Unser Foto war 2,000 Pixel breit und damit größer als die von der App empfohlenen 1,500 Pixel."
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
+      "h": "d12dbbf84d84",
+      "t": "VectorCraft 0.25.3 mit dem nachgezeichneten Schmetterling und einer braunen Fläche auf dem oberen Flügel"
+    },
+    "hl:svgedit[0].text": {
+      "h": "0c17bd058aec",
+      "t": "Es ist ein älteres Projekt, aber es funktioniert für mich ziemlich gut, wenn ich einmal SVG zeichnen muss (was nicht oft vorkommt)."
+    },
+    "hl:svgedit[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News, 2015"
+    },
+    "hl:svgedit[1].text": {
+      "h": "d2928634b18a",
+      "t": "Sehr praktisches Online-Werkzeug zum Zeichnen von Vektorgrafiken."
+    },
+    "hl:svgedit[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News, 2013"
+    },
+    "hl:svgedit[2].text": {
+      "h": "b5723f06a676",
+      "t": "…die SVG-Edit-Oberfläche ist nicht besonders benutzerfreundlich."
+    },
+    "hl:svgedit[2].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum, 2023"
+    },
+    "gr:reviews/svgedit:SVG-Edit:User feedback.s": {
+      "h": "efd76d68fb17",
+      "t": "Wir haben außerdem zwei aktuelle Erfahrungsberichte gefunden. Für eine Bewertung sind das zu wenige."
+    },
+    "gr:reviews/svgedit:SVG-Edit:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Zu wenige Berichte"
+    }
+  }
+}

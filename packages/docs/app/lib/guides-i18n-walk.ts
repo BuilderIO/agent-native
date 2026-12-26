@@ -38,7 +38,10 @@ function mapClip(id: string, clip: any, visit: VisitFn): any {
 }
 
 function mapCredit(id: string, credit: any, visit: VisitFn): any {
-  if (!credit || typeof credit !== "object") return credit;
+  if (!credit) return credit;
+  if (typeof credit === "string") return mapStr(id, credit, visit);
+  if (Array.isArray(credit)) return mapInlines(id, credit, visit);
+  if (typeof credit !== "object") return credit;
   return {
     ...credit,
     ...(typeof credit.text === "string" ? { text: mapStr(`${id}.text`, credit.text, visit) } : {}),

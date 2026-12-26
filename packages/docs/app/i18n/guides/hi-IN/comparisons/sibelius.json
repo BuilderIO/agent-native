@@ -1,0 +1,632 @@
+{
+  "units": {
+    "alt:sibelius:lead": {
+      "h": "bd117cdab678",
+      "t": "Sibelius, MuseScore Studio और LilyPond तीनों पूर्ण स्कोर को हर वादक के लिये भागों में बदलते हैं। **MuseScore Studio मुफ़्त में Sibelius जैसी बहुत काम करता है। LilyPond में आप संगीत टेक्स्ट के रूप में टाइप करते हैं।** क्या आप अपना स्कोर ले जा सकते हैं, और क्या विराम के दौरान पृष्ठ फिर भी पलटेगा?"
+    },
+    "alt:sibelius:overview": {
+      "h": "e4b2152a44ea",
+      "t": "MuseScore Studio Sibelius जैसी बहुत काम करता है और किसी भी आकार में मुफ़्त है, स्कूल बैंड से आठ से अधिक स्टाफ़ तक, नोट पृष्ठ पर क्लिक या टैप करके डाले जाते हैं। Frescobaldi के साथ LilyPond आपके टाइप किए टेक्स्ट को छपे पृष्ठ में बदल देता है, जो उन लोगों के लिये उपयुक्त है जिन्हें सबसे अधिक उस पृष्ठ का दिखना मायने रखता है। बदलने का जोखिम फ़ाइलों में है: जिस स्कोर को किसी अन्य व्यक्ति को संपादित करना हो, उसे भुगतान Sibelius संस्करण से MusicXML चाहिए, और LilyPond में ले जाए MusicXML को अक्सर मरम्मत चाहिए। Sibelius फ़ाइलें वह हैं जिनकी प्रकाशक, प्रतिलिपिकार या समूह अपेक्षा कर सकता है, और पहले से अनुमोदित और रिहर्सल में भाग अपने मूल फ़ाइलों में रहते हैं।"
+    },
+    "alt:sibelius:orig.intro": {
+      "h": "5ec7fbfcbfaf",
+      "t": "Sibelius Avid का नोटेशन सॉफ़्टवेयर है। **आप पूर्ण स्कोर बदल सकते हैं और वादकों के भागों को उससे जुड़ा रख सकते हैं।** आप कौन से भाग संपादित कर सकते हैं, यह आपके संस्करण पर निर्भर है।"
+    },
+    "alt:sibelius:orig.slides[0].alt": {
+      "h": "188dcc5afcc9",
+      "t": "दो गिटार के लिये स्कोर खुला Sibelius Ultimate, Notations टूलों के नीचे नोट और टैबलेचर दिखाता हुआ"
+    },
+    "alt:sibelius:orig.slides[0].caption": {
+      "h": "7d42e899bc6f",
+      "t": "भुगतान Ultimate संस्करण। Sibelius Avid का ट्रेडमार्क है, जिसका इस मार्गदर्शिका से कोई संबंध नहीं है।"
+    },
+    "alt:sibelius:orig.rev.intro": {
+      "h": "eb94e297bcf9",
+      "t": "यदि कंडक्टर कॉन्सर्ट की सुबह बदलाव चाहता है, तो आप उसे स्कोर में कर सकते हैं और प्रभावित भाग जाँच सकते हैं। Sibelius Ultimate उन भागों पर सबसे अधिक नियंत्रण देता है।"
+    },
+    "alt:sibelius:orig.rev.good[0]": {
+      "h": "30e85dfebe65",
+      "t": "**यह अंतिम-क्षण बदलावों से निपटता है।** संगीतकार ने रिहर्सल में लगातार पुनर्लेखन के माध्यम से इसे चार पूर्ण लंबाई के म्यूज़िकल मंच पर ले गया।"
+    },
+    "alt:sibelius:orig.rev.good[1]": {
+      "h": "37368ad0e5c8",
+      "t": "**आप विरामों के इर्द-गिर्द पलटने की योजना बना सकते हैं।** Sibelius Ultimate जहाँ वादक के पास पलटने का समय हो वहाँ पृष्ठ विराम रख सकता है और कठिन पलटने के लिये चेतावनी छाप सकता है।"
+    },
+    "alt:sibelius:orig.rev.bad[0]": {
+      "h": "704ed7e9f606",
+      "t": "**Sibelius First आठ स्टाफ़ पर रुकता है।** बड़े समूह स्कोर संपादित करने के लिये भुगतान संस्करण चाहिए।"
+    },
+    "alt:sibelius:orig.rev.bad[1]": {
+      "h": "e6b0a8eb546b",
+      "t": "**अपना काम ले जाने में योजना लगती है।** First MusicXML खोल सकता है लेकिन एक्सपोर्ट नहीं कर सकता। पहुँच रहते हुए Artist या Ultimate में MusicXML कॉपी सहेजें।"
+    },
+    "alt:sibelius:orig.rev.q[0].text": {
+      "h": "3a1c2e3948c8",
+      "t": "Sibelius उन कठिन रिहर्सल कार्यक्रमों के दौरान इस्तेमाल करने में अद्भुत था।"
+    },
+    "alt:sibelius:orig.rev.q[0].source": {
+      "h": "dc94b2db56bc",
+      "t": "Conrad Askland, 2021, चार म्यूज़िकल पर"
+    },
+    "alt:sibelius:orig.rev.q[1].text": {
+      "h": "d8b00174c014",
+      "t": "मुझे Sibelius इस्तेमाल करना कहीं आसान लगा…"
+    },
+    "alt:sibelius:orig.rev.q[1].source": {
+      "h": "1cb2662a0b17",
+      "t": "Hacker News, 2024, Finale के सालों बाद"
+    },
+    "alt:sibelius:orig.rev.link": {
+      "h": "e2daa9970532",
+      "t": "Sibelius पर जाएँ"
+    },
+    "alt:sibelius:orig.rev.qa[0].q": {
+      "h": "3e5a93adaae9",
+      "t": "क्या मैं MuseScore Studio इस्तेमाल करने वाले वादक को स्कोर भेज सकता हूँ?"
+    },
+    "alt:sibelius:orig.rev.qa[0].a": {
+      "h": "94ae9bb5dd32",
+      "t": "**यदि उन्हें संपादित करना है, तो MusicXML भेजें।** Avid Artist और Ultimate में MusicXML एक्सपोर्ट सूचीबद्ध करता है। स्पेसिंग और पृष्ठ विरामों के संदर्भ के लिये प्रिंटआउट या PDF शामिल करें।"
+    },
+    "alt:sibelius:orig.rev.qa[0].sources[0]": {
+      "h": "1e78ff43ecf2",
+      "t": "Sibelius संस्करणों के लिये Avid की मार्गदर्शिका"
+    },
+    "alt:sibelius:orig.rev.qa[1].q": {
+      "h": "f12a328c68a9",
+      "t": "क्या Sibelius MuseScore Studio से इस्तेमाल करना आसान है?"
+    },
+    "alt:sibelius:orig.rev.qa[1].a": {
+      "h": "7bd3d9be58b7",
+      "t": "**यह इस पर निर्भर है कि आप क्या जानते हैं।** लंबे समय के Finale उपयोगकर्ता को Sibelius Finale से आसान लगा। Sibelius में पारिवारिक शीट संगीत डिजिटल करने वाले किसी ने बाद में चाहा कि उन्होंने MuseScore चुना होता।"
+    },
+    "alt:sibelius:orig.rev.qa[1].sources[0]": {
+      "h": "2a9a9163132b",
+      "t": "Sibelius पर पूर्व Finale उपयोगकर्ता"
+    },
+    "alt:sibelius:orig.rev.qa[1].sources[1]": {
+      "h": "2cbfc28af55e",
+      "t": "Sibelius चुनने पर पछताने वाला उपयोगकर्ता"
+    },
+    "alt:sibelius:app:musescore.intro": {
+      "h": "6713769749fe",
+      "t": "MuseScore Studio Mac, Windows और Linux के लिये मुफ़्त, ओपन-सोर्स नोटेशन ऐप है। **वही मुफ़्त संस्करण आठ से अधिक स्टाफ़ संभालता है**, इसलिए स्कूल बैंड और सिम्फ़नी को वही टूल मिलते हैं।"
+    },
+    "alt:sibelius:app:musescore.slides[0].alt": {
+      "h": "c6f892327bd5",
+      "t": "MuseScore Studio में स्ट्रिंग चौकड़ी के लिये Beethoven की Grosse Fuge का पहला पृष्ठ खुला, बाईं ओर प्रतीकों के पैलेट"
+    },
+    "alt:sibelius:app:musescore.slides[1].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "MuseScore Studio में Grosse Fuge का चेलो भाग, चारों वादकों के लिये एक-एक टैब के साथ"
+    },
+    "alt:sibelius:app:musescore.slides[2].alt": {
+      "h": "e96a155f2d29",
+      "t": "MuseScore Studio में पहले वायलिन भाग पर खुला Check page turns मॉड, बहुत कम विराम वाले पलटने सूचीबद्ध करता हुआ"
+    },
+    "alt:sibelius:app:musescore.slides[2].caption": {
+      "h": "fb0af05d969c",
+      "t": "हमारे Check page turns मॉड के साथ दिखाया गया।"
+    },
+    "alt:sibelius:app:musescore.rev.intro": {
+      "h": "8458dc88d8a5",
+      "t": "MuseScore Studio में, कंडक्टर और वादक सभी वही मुफ़्त ऐप इस्तेमाल कर सकते हैं, और हर वादक का भाग दिखाता है कि उन्हें पृष्ठ कहाँ पलटना होगा।"
+    },
+    "alt:sibelius:app:musescore.rev.good[0]": {
+      "h": "6d117accbb06",
+      "t": "**स्कोर में बदलाव भागों तक पहुँचता है।** हर वादक का भाग अपनी टैब में खुलता है, पूर्ण स्कोर से जुड़ा। हमने Beethoven की Grosse Fuge से चारों भाग बनाए और सीधे चेलो भाग पर जा सके।"
+    },
+    "alt:sibelius:app:musescore.rev.good[1]": {
+      "h": "a82f60b7ffb4",
+      "t": "**आप भाग एक बार में दे सकते हैं।** MuseScore हैंडबुक बताती है कि बिना सब्सक्रिप्शन हर भाग को अलग PDF के रूप में कैसे एक्सपोर्ट करें।"
+    },
+    "alt:sibelius:app:musescore.rev.good[2]": {
+      "h": "d80dfbc5b62c",
+      "t": "**आप नोट डालते समय सुनते हैं।** एक संगीतकार ने प्लेबैक और नोटों का पृष्ठ पर कितनी तेज़ी से दिखना अलग बताया।"
+    },
+    "alt:sibelius:app:musescore.rev.bad[0]": {
+      "h": "662164f84b4f",
+      "t": "**स्केच बनाना कठोर लग सकता है।** एक संगीतकार को हर बार में बीटों की सही संख्या रखते हुए प्रयोग करना कठिन लगा।"
+    },
+    "alt:sibelius:app:musescore.rev.bad[1]": {
+      "h": "b6ea3d649b90",
+      "t": "**पृष्ठ पलटनों को आपका ध्यान चाहिए।** Check page turns मॉड कम विरामों की ओर इशारा करता है। आप तय करते हैं कि हर भाग में विराम कहाँ ले जाएँ।"
+    },
+    "alt:sibelius:app:musescore.rev.q[0].text": {
+      "h": "0b88937225ce",
+      "t": "मैंने Lilypond इस्तेमाल करने पर विचार किया है, लेकिन मुझे Musescore में ऑटोप्ले सुविधा सचमुच पसंद है, साथ में नोट रखने और परिणाम देखने के बीच विलंब की कमी।"
+    },
+    "alt:sibelius:app:musescore.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:sibelius:app:musescore.rev.q[1].text": {
+      "h": "daa4698185e5",
+      "t": "…muse score इस बारे में अविश्वसनीय रूप से ज़िद्दी है कि हर बार में नोटों और अवधियों की ठीक संख्या हो।"
+    },
+    "alt:sibelius:app:musescore.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:sibelius:app:musescore.rev.qa[0].q": {
+      "h": "91e89bc4236e",
+      "t": "क्या MuseScore Studio सचमुच मुफ़्त है?"
+    },
+    "alt:sibelius:app:musescore.rev.qa[0].a": {
+      "h": "fcdd5042ce7a",
+      "t": "**हाँ, सब कुछ।** musescore.com स्कोर साझा और डाउनलोड के लिये अलग वेबसाइट है। आपको अपने लिखने, छापने या एक्सपोर्ट करने के लिये उसकी ज़रूरत नहीं है।"
+    },
+    "alt:sibelius:app:musescore.rev.qa[0].sources[0]": {
+      "h": "7b2b83b6e609",
+      "t": "GitHub पर MuseScore Studio"
+    },
+    "alt:sibelius:app:musescore.rev.qa[1].q": {
+      "h": "4004cc1514f5",
+      "t": "क्या मैं Sibelius अभी भी इस्तेमाल करने वाले किसी के साथ काम कर सकता हूँ?"
+    },
+    "alt:sibelius:app:musescore.rev.qa[1].a": {
+      "h": "5b92a4937ae0",
+      "t": "**तय करें कि मुख्य कॉपी कौन रखता है।** Avid कहता है कि Sibelius First MusicXML पढ़ सकता है, लेकिन उसे वापस भेजने के लिये Artist या Ultimate चाहिए। एक संगीतकार ने स्कोर दोनों तरफ ले जाने में परेशानी रिपोर्ट की। अंतिम लेआउट एक ऐप में करें और छपे भाग साझा करें।"
+    },
+    "alt:sibelius:app:musescore.rev.qa[1].sources[0]": {
+      "h": "02e36ad2517d",
+      "t": "हर संस्करण क्या एक्सपोर्ट कर सकता है, Avid की मार्गदर्शिका"
+    },
+    "alt:sibelius:app:musescore.rev.qa[1].sources[1]": {
+      "h": "ecc1400c6ade",
+      "t": "फ़ाइलें दोनों तरफ ले जाने पर उपयोगकर्ता"
+    },
+    "alt:sibelius:app:lilypond.intro": {
+      "h": "b027031eb108",
+      "t": "LilyPond मुफ़्त, ओपन-सोर्स कार्यक्रम है जो **आपके टाइप किए टेक्स्ट** से संगीत उत्कीर्ण करता है, और Frescobaldi उस टेक्स्ट को टाइप करने के लिये बनाया संपादक है। **स्टाफ़ पर नोट क्लिक करना नहीं है।**"
+    },
+    "alt:sibelius:app:lilypond.slides[0].alt": {
+      "h": "be6bc0aab1b9",
+      "t": "Frescobaldi में बाईं ओर टेक्स्ट के रूप में टाइप Bach chorale, दाईं ओर समाप्त एक-पृष्ठ स्कोर"
+    },
+    "alt:sibelius:app:lilypond.slides[1].alt": {
+      "h": "edadf3fe05f6",
+      "t": "Frescobaldi में बाईं ओर LilyPond टेक्स्ट के रूप में Chopin का Prelude in C minor, दाईं ओर समाप्त एक-पृष्ठ पियानो स्कोर"
+    },
+    "alt:sibelius:app:lilypond.rev.intro": {
+      "h": "6ae9ad68aec2",
+      "t": "यह Sibelius और MuseScore Studio से बड़ा अंतर है। आप टेक्स्ट फ़ाइल में नोट अक्षरों और शब्दों के रूप में लिखते हैं, फिर LilyPond उस टेक्स्ट को छपे पृष्ठ में बदल देता है।"
+    },
+    "alt:sibelius:app:lilypond.rev.good[0]": {
+      "h": "8b64559188f1",
+      "t": "**एक टेक्स्ट फ़ाइल स्कोर और हर भाग को खिलाती है।** स्कोर और भाग एकल इनपुट फ़ाइल से आते हैं, इसलिए नोट बदलने से हमेशा स्कोर और भाग प्रभावित होते हैं।"
+    },
+    "alt:sibelius:app:lilypond.rev.good[1]": {
+      "h": "b23315231d59",
+      "t": "**छपा पृष्ठ मुख्य काम है।** इसकी उत्कीर्णन पारंपरिक शास्त्रीय-संगीत लेआउट का लक्ष्य रखती है, और पृष्ठ-पलट विराम चालू होने पर, विराम केवल वहाँ पड़ते हैं जहाँ आप उपयुक्त जगह चिह्नित करते हैं या जहाँ बिना नोट लंबा खंड मिलता है।"
+    },
+    "alt:sibelius:app:lilypond.rev.good[2]": {
+      "h": "c3c23b3fc08b",
+      "t": "**भुगतान संस्करण के लिये कुछ नहीं रोका गया है।** दोनों भाग स्टाफ़ सीमा के बिना मुफ़्त सॉफ़्टवेयर हैं, और Frescobaldi Linux, macOS और Windows पर चलने के लिये बनाया गया है।"
+    },
+    "alt:sibelius:app:lilypond.rev.bad[0]": {
+      "h": "232c903a8d19",
+      "t": "**आप संगीत टाइप करते हैं, क्लिक नहीं करते।** Frescobaldi LilyPond फ़ाइलों के लिये टेक्स्ट संपादक है। नोट पर क्लिक करने से कर्सर उसके टेक्स्ट पर जाता है। जो लोग माउस से कान से स्केच करते हैं, वे इसे हर दिन महसूस करेंगे।"
+    },
+    "alt:sibelius:app:lilypond.rev.bad[1]": {
+      "h": "b55939bd5a9c",
+      "t": "**लाए स्कोर मरम्मत की अपेक्षा रखें।** हमने LilyPond के कनवर्टर से गुज़ारे 20 MusicXML स्कोरों में से केवल एक सही निकला। पंद्रह में ग़लत नोट के नीचे गायब टाई या शब्द जैसी ग़लतियाँ थीं, और चार ने कोई पृष्ठ ही नहीं दिया। Frescobaldi LilyPond के टूलों से भी आयात करता है, और उसका अपना MusicXML एक्सपोर्ट प्रयोगात्मक है।"
+    },
+    "alt:sibelius:app:lilypond.rev.bad[2]": {
+      "h": "b9b72db0f5e4",
+      "t": "**आप पृष्ठ उसे फिर बनाकर जाँचते हैं।** Frescobaldi का अपना वर्कफ़्लो है टाइप करें, LilyPond चलाने की कुंजियाँ दबाएँ, त्रुटियाँ सुधारें, फिर नया पृष्ठ देखने के लिये फिर चलाएँ।"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[0].q": {
+      "h": "9ab24005cdbf",
+      "t": "क्या Sibelius या MuseScore Studio इस्तेमाल करने वाला कोई मेरा LilyPond स्कोर संपादित कर सकता है?"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[0].a": {
+      "h": "1834dbce3e68",
+      "t": "**यदि उन्हें केवल पढ़ना या सुनना है, तो PDF या MIDI फ़ाइल भेजें। यदि उन्हें संपादित करना है, तो पहले MusicXML परखें।** Frescobaldi अपने MusicXML एक्सपोर्ट को प्रयोगात्मक कहता है। LilyPond स्वयं स्कोर से MIDI फ़ाइल बनाता है, जिसमें कोई ध्वनि नहीं होती जब तक कोई अन्य कार्यक्रम उसे न बजाए।"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[0].sources[0]": {
+      "h": "6c84d6f99ed8",
+      "t": "GitHub पर Frescobaldi"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[0].sources[1]": {
+      "h": "c8f8ac6e32d6",
+      "t": "LilyPond Notation Reference, MIDI आउटपुट बनाना"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[1].q": {
+      "h": "7f42ca22e1b4",
+      "t": "टाइप नोटेशन सचमुच किसके लिये है?"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[1].a": {
+      "h": "2ca31e0b89cc",
+      "t": "**यह उन लोगों के लिये उपयुक्त है जो एक ही फ़ाइल को कई बार संशोधित करते हैं और चाहते हैं छपा पृष्ठ स्थिर रहे।** वही नामित संगीत पूर्ण स्कोर और स्थानांतरित भाग को खिला सकता है, जो मदद करता है जब बदलाव हर भाग तक पहुँचना हो। यदि आप नोट क्लिक करके सुनकर कि वे काम करते हैं, रचना शुरू करते हैं, तो MuseScore Studio Sibelius से करीब कदम है।"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[1].sources[0]": {
+      "h": "cb3b90f2b698",
+      "t": "LilyPond Introduction, Orchestral parts"
+    },
+    "alt:sibelius:out:lilypond.action": {
+      "h": "315292297b6d",
+      "t": "LilyPond पर जाएँ"
+    },
+    "alt:sibelius:compat.heading": {
+      "h": "c1e8bdd026da",
+      "t": "क्या कोई अन्य ऐप मेरा Sibelius स्कोर खोल सकता है?"
+    },
+    "alt:sibelius:compat.body": {
+      "h": "1cc06046395f",
+      "t": "**हर भाग की छपे मूल से तुलना करें।** आयात विराम अलग फ़ॉन्ट और स्पेसिंग के साथ स्थानांतरित हो सकते हैं, इसलिए विराम पर पड़ा पलट वाक्यांश के बीच पड़ सकता है। हर भाग में चिह्नित कम विराम जाँचें।"
+    },
+    "alt:sibelius:compat.evidence": {
+      "h": "d0656f67dd64",
+      "t": "MuseScore Studio की MusicXML मार्गदर्शिका"
+    },
+    "alt:sibelius:compat.table.takeaway": {
+      "h": "cdb946a8e75c",
+      "t": "भुगतान Sibelius संस्करण समाप्त होने से पहले MusicXML और PDF संदर्भ एक्सपोर्ट करें, और पहले एक असली स्कोर परखें।"
+    },
+    "alt:sibelius:compat.table.col[0]": {
+      "h": "304cf500a52e",
+      "t": "MusicXML स्कोर इसमें"
+    },
+    "alt:sibelius:compat.table.col[1]": {
+      "h": "8dda375b45f0",
+      "t": "स्कोर से भाग"
+    },
+    "alt:sibelius:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या अपेक्षा करें"
+    },
+    "alt:sibelius:compat.table.row[0].c[0]": {
+      "h": "7d49114bf762",
+      "t": "First MusicXML पढ़ता है"
+    },
+    "alt:sibelius:compat.table.row[0].c[1]": {
+      "h": "087618fd2085",
+      "t": "Ultimate में पूर्ण भाग नियंत्रण"
+    },
+    "alt:sibelius:compat.table.row[0].c[2]": {
+      "h": "763b526cf7c1",
+      "t": "First MusicXML एक्सपोर्ट नहीं कर सकता; Artist और Ultimate कर सकते हैं। Avid के अपने पृष्ठ इस बात पर असहमत हैं कि मुफ़्त संस्करण भाग बिल्कुल संपादित कर सकता है या नहीं।"
+    },
+    "alt:sibelius:compat.table.row[1].c[0]": {
+      "h": "4e31525a97cf",
+      "t": "MusicXML खोलता है"
+    },
+    "alt:sibelius:compat.table.row[1].c[1]": {
+      "h": "2356dc3f35d3",
+      "t": "टैबों में जुड़े भाग"
+    },
+    "alt:sibelius:compat.table.row[1].c[2]": {
+      "h": "badbe37d5bf4",
+      "t": "किसी भी आकार में मुफ़्त। Check page turns मॉड कम विरामों की ओर इशारा करता है, लेकिन विराम आप स्वयं ले जाते हैं। MusicXML आयात के बाद शब्द और डायनेमिक्स कहाँ पड़ते हैं जाँचें। MuseScore के पहले संस्करण के स्कोर में, “sempre” “pp” के ऊपर पड़ गया। हमने Sibelius की फ़ाइल नहीं आज़माई है।"
+    },
+    "alt:sibelius:compat.table.row[2].c[0]": {
+      "h": "1c0def104f41",
+      "t": "ज़्यादातर मरम्मत चाहिए"
+    },
+    "alt:sibelius:compat.table.row[2].c[1]": {
+      "h": "e1fc7b9b8fc0",
+      "t": "एक फ़ाइल सभी भागों को खिलाती है"
+    },
+    "alt:sibelius:compat.table.row[2].c[2]": {
+      "h": "05f31aa276b6",
+      "t": "20 MusicXML स्कोरों में से, 1 सही निकला, 15 में ग़लतियाँ थीं और 4 ने कोई पृष्ठ नहीं दिया।"
+    },
+    "alt:sibelius:cred[0].text": {
+      "h": "f8ebc97a41e0",
+      "t": "MuseScore Studio तस्वीर: हमारे Check page turns मॉड के साथ दिखाया गया।"
+    },
+    "alt:sibelius:cred[1].text": {
+      "h": "a2cb0c4b69b5",
+      "t": "Sibelius तस्वीर: भुगतान Ultimate संस्करण।"
+    },
+    "alt:sibelius:cred[2].text": {
+      "h": "fe6cd8d8370b",
+      "t": "Sibelius Avid का ट्रेडमार्क है, जिसका इस मार्गदर्शिका से कोई संबंध नहीं है।"
+    },
+    "orig:sibelius:plans": {
+      "h": "917b9d8b7c60",
+      "t": "Sibelius First आठ स्टाफ़ तक स्कोरों के लिये मुफ़्त है। बड़े स्कोर संपादित करने के लिये भुगतान संस्करण चाहिए, और Avid का अपना पृष्ठ वर्तमान मूल्य रखता है। दिसंबर 2026 में जाँचा गया।"
+    },
+    "orig:sibelius:guideLink": {
+      "h": "dd0235db5035",
+      "t": "मुफ़्त Sibelius विकल्प देखें"
+    },
+    "orig:sibelius:slides[0].alt": {
+      "h": "188dcc5afcc9",
+      "t": "दो गिटार के लिये स्कोर खुला Sibelius Ultimate, Notations टूलों के नीचे नोट और टैबलेचर दिखाता हुआ"
+    },
+    "orig:sibelius:slides[0].caption": {
+      "h": "7d42e899bc6f",
+      "t": "भुगतान Ultimate संस्करण। Sibelius Avid का ट्रेडमार्क है, जिसका इस मार्गदर्शिका से कोई संबंध नहीं है।"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
+      "h": "18655a7998ac",
+      "t": "भाग छापने से पहले क्या जाँचना है?"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.body": {
+      "h": "0dc4330a06d8",
+      "t": "**शब्दों और डायनेमिक्स पर ज़ूम करें।** MuseScore Studio में MusicXML आयात से स्लर और डायनेमिक्स बचे, लेकिन शब्द “sempre” “pp” के ऊपर पड़ा। वह स्कोर MuseScore के पहले संस्करण से आया था। हमने Sibelius का एक नहीं आज़माया है।"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "MuseScore Studio में Grosse Fuge का पृष्ठ एक"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "MuseScore Studio में एक-दूसरे पर पड़े sempre और pp चिह्न"
+    },
+    "cmp:sibelius:takeaway": {
+      "h": "eb9679d6f476",
+      "t": "**MuseScore Studio चुनें** यदि आप पढ़ाते हैं, स्कूल या समुदाय समूह के लिये व्यवस्था करते हैं, या आठ से अधिक स्टाफ़ के लिये लिखते हैं और भुगतान नहीं करना चाहते। वहाँ नई रचना शुरू करना आसान प्रवेश है।\n\n**Frescobaldi के साथ LilyPond चुनें** यदि आप अपना संगीत टेक्स्ट के रूप में टाइप करने में खुश हैं, एक फ़ाइल को कई बार संशोधित करते हैं, और छपे स्कोर और भागों के दिखने की सबसे अधिक परवाह करते हैं। यह Sibelius में नोट क्लिक करने से असली बदलाव है, नक़ल नहीं। यह पुराने से नए स्कोरों के लिये बेहतर उपयुक्त है, क्योंकि हमने उसमें ले जाए अधिकांश स्कोरों को मरम्मत चाहिए थी।\n\n**Sibelius में रहें** यदि प्रकाशक, प्रतिलिपिकार या समूह Sibelius फ़ाइलें अपेक्षा करता है, या आपके भाग पहले से अनुमोदित और रिहर्सल में हैं।\n\n**कुछ समय के लिये Sibelius रखें** यदि आपके पास पुराने स्कोरों की अलमारी है। भुगतान संस्करण रहते हुए हर एक को MusicXML में एक्सपोर्ट करें, और यदि आपका संस्करण कर सके तो PDF में भी।"
+    },
+    "cmp:sibelius:method": {
+      "h": "ae9927d890b5",
+      "t": "Sibelius अपने प्रारूप के लिये संदर्भ है, इसलिए हमने उसे अलग नहीं परखा। यह Overall में पूरे अंक गिना जाता है।\n\nSibelius, MuseScore Studio और LilyPond की तुलना इस पर की गई कि हर क्या कर सकता है, लोग उनके बारे में क्या कहते हैं, उनकी लागत क्या है और दो मुफ़्त विकल्प कितनी सक्रियता से विकसित हो रहे हैं। LilyPond और Frescobaldi एक पंक्ति साझा करते हैं, इसलिए माह तभी गिना जाता है जब उनमें से किसी की रिलीज़ हो। सुविधा चिह्न MuseScore Studio इस्तेमाल करने, उसके सोर्स कोड और दोनों निर्माताओं के सहायता पृष्ठों से आते हैं। नीचे वर्णित MusicXML परीक्षण के अलावा, LilyPond और Frescobaldi चिह्न उनके मैनुअलों, मार्गदर्शिकाओं और सोर्स से पढ़े गए थे। तस्वीरों के लिये, हमने Linux पर Frescobaldi में Bach chorale और Chopin prelude खोला। हमने अन्य पंक्तियाँ स्वयं नहीं आज़माई हैं, इसलिए उनमें से कोई पंक्ति परखी हुई चिह्नित नहीं है। हम Sibelius के iPhone और iPad ऐप की App Store समीक्षाएँ छोड़ देते हैं। जो शिकायतें केवल musescore.com, अलग साइट, के बारे में हैं, MuseScore Studio के विरुद्ध नहीं गिनी जातीं।\n\nकमांड-लाइन जाँच में, MuseScore Studio ने अपने छोटे MusicXML स्कोर को फिर खोलने पर स्थानांतरित नोट रखे।\n\nहमने Linux पर LilyPond 2.24.4, Debian पैकेज, नवीनतम संस्करण नहीं, और उसके कनवर्टर musicxml2ly से 20 MusicXML स्कोर गुज़ारे। MuseScore Studio 4.7.8 ने MusicXML फ़ाइलें लिखी थीं, Sibelius ने नहीं। हमने स्क्रिप्ट द्वारा हर MusicXML फ़ाइल से बार, भाग, नोट, कुंजियाँ, समय हस्ताक्षर, शब्द और डायनेमिक्स तुलना कीं, फिर हर स्कोर के आठ पृष्ठों तक देखे जिन्होंने कोई दिए। एक सही निकला। पंद्रह में ग़लतियाँ थीं, और चार ने कोई पृष्ठ नहीं दिया क्योंकि कनवर्टर रुका या LilyPond द्वारा न पढ़ा जाने वाला टेक्स्ट लिखा। तीन स्कोरों में, “cresc.” या “ritard.” जैसे शब्दों के बाद डैश रेखाएँ ट्रिल के रूप में छपीं। यह अंदर स्कोर ले जाने का परीक्षण करता है, LilyPond में लिखे स्कोर का नहीं।"
+    },
+    "cmp:sibelius:row:midi-entry.note": {
+      "h": "9dd4c72900dc",
+      "t": "MuseScore Studio पिच एक-एक करके या बजाते समय लेता है। Sibelius साथ बजाने को Flexi-time कहता है। Frescobaldi अपने टेक्स्ट में MIDI कीबोर्ड पर बजाए नोट कैप्चर करता है।"
+    },
+    "cmp:sibelius:row:parts.note": {
+      "h": "c4bbc874b4ed",
+      "t": "MuseScore Studio स्वयं भाग बनाता है। Sibelius में, Artist में सीमित भाग संपादन है और Ultimate में पूर्ण नियंत्रण हैं। Avid के अपने पृष्ठ इस बात पर असहमत हैं कि मुफ़्त संस्करण भाग बिल्कुल संपादित कर सकता है या नहीं। LilyPond में, वही नामित संगीत पूर्ण स्कोर और हर भाग को खिलाता है, इसलिए बदलाव हर भाग तक पहुँचता है।"
+    },
+    "cmp:sibelius:row:chords-and-lyrics.note": {
+      "h": "add1a49335c5",
+      "t": "तीनों नोटों के साथ रहने वाले कॉर्ड प्रतीक और गीत जोड़ते हैं। LilyPond उन्हें कोड में लिखता है, MuseScore Studio और Sibelius उन्हें आपके चुने नोटों से जोड़ते हैं।"
+    },
+    "cmp:sibelius:row:playing-marks.note": {
+      "h": "dcae2cbba73a",
+      "t": "तीनों नोटों में डायनेमिक्स, स्लर और आर्टिकुलेशन जोड़ते हैं। LilyPond उन्हें नोटों के बाद कमांड के रूप में लिखता है। Sibelius में आप नोट चुनकर टेक्स्ट शैलियाँ, शॉर्टकट या कीपैड इस्तेमाल कर सकते हैं।"
+    },
+    "cmp:sibelius:row:breaks.note": {
+      "h": "cfd3bd903940",
+      "t": "कठिन मार्ग से पृष्ठ पलट बाहर रखने के लिये विराम के बाद विराम रखें। LilyPond में आप टेक्स्ट में जहाँ चाहते हैं वहाँ विराम कमांड रखते हैं।"
+    },
+    "cmp:sibelius:row:repeats.note": {
+      "h": "59125d283f45",
+      "t": "तीनों दोहराव बार, पहले और दूसरे अंत तथा रिहर्सल चिह्न जोड़ते हैं।"
+    },
+    "cmp:sibelius:row:pdf-parts.note": {
+      "h": "8e0ef630b503",
+      "t": "MuseScore Studio एक बार में हर भाग को अपनी फ़ाइल के रूप में एक्सपोर्ट कर सकता है। Sibelius का मुफ़्त संस्करण PDF एक्सपोर्ट नहीं कर सकता। Avid के अपने पृष्ठ असहमत हैं कि Sibelius Artist कर सकता है या नहीं, इसलिए खरीदने से पहले जाँचें। LilyPond फ़ाइल अलग पुस्तकों के रूप में स्कोर और हर भाग रख सकती है, और हर पुस्तक अपने PDF के रूप में छपती है।"
+    },
+    "cmp:sibelius:row:transpose.note": {
+      "h": "88c11a1517a2",
+      "t": "LilyPond कोड में अंतराल से संगीत स्थानांतरित करता है। MuseScore Studio चयन स्थानांतरित करता है, या कुछ न चुना हो तो पूरा स्कोर।"
+    },
+    "cmp:sibelius:row:audio-export.note": {
+      "h": "ad4f42057340",
+      "t": "Sibelius में इसके लिये भुगतान संस्करण चाहिए। LilyPond स्वयं MP3 या WAV नहीं बनाता। उसकी MIDI फ़ाइलों में कोई ध्वनि नहीं होती, इसलिए किसी अन्य कार्यक्रम को एक बजाकर बदलना होगा।"
+    },
+    "cmp:sibelius:row:midi-export.note": {
+      "h": "9217a8691a1e",
+      "t": "Sibelius में इसके लिये भुगतान संस्करण चाहिए। LilyPond स्कोर में MIDI आउटपुट शामिल करने पर स्कोर से MIDI फ़ाइल बनाता है।"
+    },
+    "cmp:sibelius:row:musicxml.note": {
+      "h": "2fb31c367286",
+      "t": "आयात के बाद नोट, स्पेसिंग और पृष्ठ पलट जाँचें। Sibelius में MusicXML एक्सपोर्ट के लिये भुगतान संस्करण चाहिए। मुफ़्त केवल उसे खोल सकता है। Frescobaldi LilyPond द्वारा दिए टूलों से MusicXML आयात करता है। हमने LilyPond के कनवर्टर से गुज़ारे 20 स्कोरों में से केवल एक सही निकला। Frescobaldi से बाहर MusicXML भेजना प्रयोगात्मक है।"
+    },
+    "cmp:sibelius:row:page-turns.note": {
+      "h": "4af6de88b4eb",
+      "t": "Sibelius Ultimate स्वयं विराम के बाद पृष्ठ तोड़ सकता है और जहाँ पलट कठिन हो वहाँ चेतावनी छाप सकता है। MuseScore Studio में, Check page turns मॉड हर पृष्ठ पर कूदता है जहाँ वादक के पास बहुत कम विराम है। LilyPond चेतावनी नहीं देता। यदि आप उसका पृष्ठ-पलट विराम चालू करते हैं, तो विराम केवल वहाँ अनुमति है जहाँ आप उपयुक्त जगह चिह्नित करते हैं या जहाँ बिना नोट लंबा खंड मिलता है, इसलिए पलट विरामों पर पड़ते हैं।"
+    },
+    "cmp:sibelius:row:parallels.note": {
+      "h": "49fa6d56682a",
+      "t": "Sibelius यह अपने Ultimate संस्करण के साथ आने वाले प्लग-इन से करता है। MuseScore Studio में, Find parallels मॉड दो भागों के बीच उन्हें एक-एक करके देखता है। हमें Frescobaldi की सुविधा सूची या खोजे LilyPond और Frescobaldi मैनुअलों और कोड में कोई parallels जाँच नहीं मिली।"
+    },
+    "cmp:sibelius:row:sib-files.note": {
+      "h": "f4e4f713a28b",
+      "t": "Sibelius के भुगतान संस्करण में स्कोर खोलें, MusicXML एक्सपोर्ट करें, और उसे MuseScore Studio में खोलें। LilyPond में Sibelius आयातक भी नहीं है। उसके आयात टूल MIDI, MusicXML, ABC और Finale फ़ाइलें कवर करते हैं, इसलिए वही MusicXML मार्ग इस्तेमाल करें।"
+    },
+    "cmp:sibelius:row:free-staves.note": {
+      "h": "9aaa4fd78b45",
+      "t": "Sibelius First आठ स्टाफ़ तक स्कोर संपादित करता है। LilyPond में आठ-स्टाफ़ सीमा नहीं है, और एकल संगीत अभिव्यंजना किसी भी आकार की हो सकती है।"
+    },
+    "cmp:sibelius:row:linux.note": {
+      "h": "d08780e2a988",
+      "t": "Frescobaldi Linux, macOS और Windows पर चलने के लिये बनाया गया है।"
+    },
+    "cmp:sibelius:fb[0].love": {
+      "h": "f037aed5b27d",
+      "t": "**Finale में सालों काम करने के बाद एक संगीतकार ने Sibelius इस्तेमाल करना आसान पाया**"
+    },
+    "cmp:sibelius:fb[0].miss": {
+      "h": "e0fcea4e6131",
+      "t": "**स्कोर ले जाना कठिन हो सकता है।** एक संगीतकार ने Sibelius और MuseScore के बीच दोनों दिशाओं में MusicXML फ़ाइलें बदलने में परेशानी रिपोर्ट की।"
+    },
+    "cmp:sibelius:fb[0].q[0].text": {
+      "h": "c9cdbcfa8b2c",
+      "t": "मुझे Sibelius इस्तेमाल करना कहीं आसान लगा"
+    },
+    "cmp:sibelius:fb[0].q[0].source": {
+      "h": "1cb2662a0b17",
+      "t": "Hacker News, 2024, Finale के सालों बाद"
+    },
+    "cmp:sibelius:fb[0].q[1].text": {
+      "h": "cd3bb0203a23",
+      "t": "Musescore से MusicXML के रूप में एक्सपोर्ट स्कोर को Sibelius में पढ़ने का प्रयास करना या उलटा Microsoft Office और अन्य कथित संगत प्रारूपों के बीच बदलने से भी बुरा लगता है।"
+    },
+    "cmp:sibelius:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:sibelius:fb[1].love": {
+      "h": "1118e4253b28",
+      "t": "**लोगों को पसंद है कि MuseScore Studio मुफ़्त है और भुगतान नोटेशन सॉफ़्टवेयर का स्थान लेने के लिये काफ़ी अच्छा है।**"
+    },
+    "cmp:sibelius:fb[1].miss": {
+      "h": "07c30b609a5c",
+      "t": "**वे अधिक चिकनी नोट एंट्री मिस करते हैं।**"
+    },
+    "cmp:sibelius:qa[0][0]": {
+      "h": "853f7590866f",
+      "t": "Sibelius की लागत कितनी है?"
+    },
+    "cmp:sibelius:qa[0][1]": {
+      "h": "dcbd654f845a",
+      "t": "**आठ स्टाफ़ तक स्कोरों के लिये कुछ नहीं।** उसके आगे आपको Avid के भुगतान संस्करणों में से एक चाहिए होगा। उसके मूल्य और ऑफ़र बदलते हैं, इसलिए निर्णय से पहले पृष्ठ जाँचें। MuseScore Studio किसी भी आकार में मुफ़्त है।"
+    },
+    "cmp:sibelius:qa[0][2]": {
+      "h": "89a0f6786a66",
+      "t": "Avid की साइट पर Sibelius"
+    },
+    "cmp:sibelius:qa[1][0]": {
+      "h": "7e1075ce7293",
+      "t": "मैं Sibelius में नोट क्लिक करता हूँ। क्या LilyPond मेरे लिये है?"
+    },
+    "cmp:sibelius:qa[1][1]": {
+      "h": "df83738a660e",
+      "t": "**केवल यदि टेक्स्ट टाइप करना आपको उपयुक्त हो।** Frescobaldi में आप संपादक में नोट टेक्स्ट के रूप में लिखते हैं, पृष्ठ बनाने के लिये LilyPond चलाते हैं, और पृष्ठ ग़लत होने पर टेक्स्ट सुधारते हैं। पृष्ठ में नोट पर क्लिक करने से आप उसके टेक्स्ट पर जाते हैं। जो लोग क्लिक और सुनकर स्केच करते हैं, आमतौर पर MuseScore Studio की ओर अधिक आसानी से जाते हैं।"
+    },
+    "cmp:sibelius:qa[1][2]": {
+      "h": "6c84d6f99ed8",
+      "t": "GitHub पर Frescobaldi"
+    },
+    "cmp:sibelius:qa[2][0]": {
+      "h": "a638040edab7",
+      "t": "क्या MuseScore Studio मेरी Sibelius फ़ाइलें खोल सकता है?"
+    },
+    "cmp:sibelius:qa[2][1]": {
+      "h": "6eac9df42048",
+      "t": "**नहीं, सीधे नहीं।** Sibelius में स्कोर खोलें, MusicXML एक्सपोर्ट करें, और उसे खोलें। मुफ़्त संस्करण MusicXML एक्सपोर्ट नहीं कर सकता, इसलिए भुगतान सब्सक्रिप्शन समाप्त होने से पहले करें। स्कोर भी छापें, ताकि आप देख सकें कि पृष्ठ पहले कैसा दिखता था।"
+    },
+    "cmp:sibelius:qa[2][2]": {
+      "h": "d0656f67dd64",
+      "t": "MuseScore Studio की MusicXML मार्गदर्शिका"
+    },
+    "cmp:sibelius:qa[3][0]": {
+      "h": "0bf1ab7627fe",
+      "t": "भाग ले जाने के बाद उसे अतिरिक्त पृष्ठ क्यों चाहिए?"
+    },
+    "cmp:sibelius:qa[3][1]": {
+      "h": "35c897d0d9f8",
+      "t": "**पहले स्पेसिंग जाँचें।** भले आप MusicXML से पृष्ठ विराम आयात करें, अलग फ़ॉन्ट और स्पेसिंग पंक्ति को नए पृष्ठ पर धकेल सकते हैं। उसकी पुराने प्रिंटआउट से तुलना करें, फिर स्टाफ़ स्पेसिंग समायोजित करें या अपने विराम जोड़ें।"
+    },
+    "cmp:sibelius:qa[3][2]": {
+      "h": "55da71e0a8a4",
+      "t": "MusicXML के लिये आयात विकल्प"
+    },
+    "cmp:sibelius:qa[4][0]": {
+      "h": "0f018f85b44f",
+      "t": "मेरे क्लेरिनेट भाग को एक चरण ऊँचा क्यों दिखता है?"
+    },
+    "cmp:sibelius:qa[4][1]": {
+      "h": "b967972f1218",
+      "t": "**यह संभवतः ग़लत नहीं है।** B-flat क्लेरिनेट के लिये, लिखा नोट बजती पिच से पूरा चरण ऊपर होता है। MuseScore Studio दोनों दिखा सकता है। कुछ भी स्थानांतरित करने से पहले Concert pitch चालू-बंद करके देखें।"
+    },
+    "cmp:sibelius:qa[4][2]": {
+      "h": "7464d623838b",
+      "t": "MuseScore Studio में Concert pitch"
+    },
+    "cmp:sibelius:qa[5][0]": {
+      "h": "33c905d0b691",
+      "t": "क्या मैं हर भाग एक बार में एक्सपोर्ट कर सकता हूँ?"
+    },
+    "cmp:sibelius:qa[5][1]": {
+      "h": "2246e3e3b2e6",
+      "t": "**हाँ।** MuseScore Studio में, File > Export चुनें, प्रारूप के रूप में PDF चुनें और ज़रूरी भाग टिक करें। हर भाग अपनी फ़ाइल बनता है जब तक आप उन्हें संयुक्त न माँगें।"
+    },
+    "cmp:sibelius:qa[5][2]": {
+      "h": "301792c606ee",
+      "t": "MuseScore Studio से एक्सपोर्ट करना"
+    },
+    "cmp:sibelius:qa[6][0]": {
+      "h": "87fc3c0f1b6e",
+      "t": "क्या Sibelius का मुफ़्त संस्करण काफ़ी है?"
+    },
+    "cmp:sibelius:qa[6][1]": {
+      "h": "aa8ebba63504",
+      "t": "**कुछ छोटा लिखकर बजाने के लिये, यह हो सकता है।** आपको आठ स्टाफ़ तक और हर एक पर दो स्वर मिलते हैं। आप ऑनलाइन दस स्कोर तक साझा कर सकते हैं, लेकिन PDF, MIDI, रिकॉर्डिंग या MusicXML एक्सपोर्ट नहीं कर सकते। अपना संगीत किसी अन्य ऐप में ले जाने के लिये भुगतान संस्करण चाहिए।"
+    },
+    "cmp:sibelius:qa[6][2]": {
+      "h": "1e8a086351ac",
+      "t": "हर संस्करण में क्या शामिल है"
+    },
+    "cmp:sibelius:qa[7][0]": {
+      "h": "c386079049e3",
+      "t": "क्या मेरे Sibelius स्कोर कदम के बाद बचेंगे?"
+    },
+    "cmp:sibelius:qa[7][1]": {
+      "h": "4c3179e5b92a",
+      "t": "**रिहर्सल से पहले भाग जाँचें।** Sibelius के भुगतान संस्करण से MusicXML एक्सपोर्ट करें और उसे MuseScore Studio में खोलें। नोटों और स्पेसिंग की मूल से तुलना करें। विराम पर पड़ा पृष्ठ पलट वाक्यांश के बीच पड़ सकता है।\n\nइसलिए कॉन्सर्ट से सप्ताह पहले न ले जाएँ। पहले से रिहर्सल में किसी भी चीज़ के लिये छपे Sibelius भाग रखें, और नया भाग सौंपने से पहले पुराना प्रिंटआउट या PDF उसके बगल में रखें। एक व्यक्ति जिसने इसे दोनों दिशाओं में आज़माया है, उसे कम सफलता मिली, इसलिए प्रतिबद्ध होने से पहले एक असली स्कोर परखें।"
+    },
+    "cmp:sibelius:qa[7][2]": {
+      "h": "80cb2865f5d8",
+      "t": "दोनों तरफ आज़माने वाला कोई"
+    },
+    "cmp:sibelius:link[0]": {
+      "h": "ff97d12c8790",
+      "t": "LilyPond: वोकल संगीत टाइपसेटिंग"
+    },
+    "cmp:sibelius:link[1]": {
+      "h": "6e6197a26fd0",
+      "t": "MuseScore Studio: गीत हैंडबुक"
+    },
+    "cmp:sibelius:link[2]": {
+      "h": "25a518028f49",
+      "t": "Sibelius: कॉर्ड प्रतीक मार्गदर्शिका"
+    },
+    "cmp:sibelius:link[3]": {
+      "h": "1a721b262acd",
+      "t": "Sibelius: स्लर मार्गदर्शिका"
+    },
+    "gr:alternatives/sibelius:MuseScore Studio:Compatibility.s": {
+      "h": "170cdf4fd924",
+      "t": "हमने नहीं परखा है कि Sibelius MuseScore Studio में संपादित स्कोर फिर खोलता है या नहीं, क्योंकि हमारे सेटअप में परीक्षण सक्रिय नहीं हुआ।"
+    },
+    "gr:alternatives/sibelius:MuseScore Studio:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परखा नहीं गया"
+    },
+    "gr:alternatives/sibelius:MuseScore Studio:Performance.s": {
+      "h": "57a55ebf7910",
+      "t": "हमने Sibelius और MuseScore Studio पर गति परीक्षण नहीं चलाया है, क्योंकि हमारे सेटअप में Sibelius परीक्षण सक्रिय नहीं हुआ।"
+    },
+    "gr:alternatives/sibelius:MuseScore Studio:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परखा नहीं गया"
+    },
+    "gr:alternatives/sibelius:Sibelius:Development.s": {
+      "h": "f0ec8c0431c6",
+      "t": "Avid Sibelius 2026.6 के डेस्कटॉप रिलीज़ की तिथि 25 जून रखता है, लेकिन अन्य संस्करण बिना तिथि छोड़ता है।"
+    },
+    "gr:alternatives/sibelius:Sibelius:Development.st": {
+      "h": "5f1009f86533",
+      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
+    },
+    "gr:alternatives/sibelius:Sibelius:Performance.s": {
+      "h": "57a55ebf7910",
+      "t": "हमने Sibelius और MuseScore Studio पर गति परीक्षण नहीं चलाया है, क्योंकि हमारे सेटअप में Sibelius परीक्षण सक्रिय नहीं हुआ।"
+    },
+    "gr:alternatives/sibelius:Sibelius:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परखा नहीं गया"
+    },
+    "gr:alternatives/sibelius:LilyPond and Frescobaldi:Compatibility.s": {
+      "h": "ed4b07452592",
+      "t": "हमने Sibelius को स्कोर वापस भेजना नहीं परखा है, क्योंकि हमारे सेटअप में परीक्षण सक्रिय नहीं हुआ। LilyPond में जाने पर, 20 MusicXML स्कोरों में से एक सही निकला।"
+    },
+    "gr:alternatives/sibelius:LilyPond and Frescobaldi:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परखा नहीं गया"
+    },
+    "gr:alternatives/sibelius:LilyPond and Frescobaldi:Performance.s": {
+      "h": "2d4190716fc8",
+      "t": "LilyPond टाइप टेक्स्ट से स्कोर बनाता है, इसलिए उसके पास Sibelius जैसी क्लिक-बदलने की चरण नहीं है जिसे हमारा गति परीक्षण समय नापे।"
+    },
+    "gr:alternatives/sibelius:LilyPond and Frescobaldi:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परखा नहीं गया"
+    },
+    "gr:alternatives/sibelius:LilyPond and Frescobaldi:User feedback.s": {
+      "h": "ddad6c3b7f28",
+      "t": "हमने LilyPond और Frescobaldi के लिये उपयोगकर्ता प्रतिक्रिया को ग्रेड देने हेतु ज़रूरी 40 प्रथम-हस्त राय सत्यापित नहीं की हैं।"
+    },
+    "gr:alternatives/sibelius:LilyPond and Frescobaldi:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "बहुत कम रिपोर्टें"
+    }
+  }
+}

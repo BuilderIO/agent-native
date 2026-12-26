@@ -1,0 +1,576 @@
+{
+  "units": {
+    "alt:outlook:lead": {
+      "h": "9d9d2b9ec529",
+      "t": "Thunderbird कई अकाउंट के लिए एक साथ एक मुफ़्त मेल और कैलेंडर ऐप है। MailCraft क्लासिक Outlook के फ़ोल्डर, रीडिंग पेन और रिबन को वापस लाता है। **क्या Thunderbird या MailCraft आपके वर्क मेल और आपके पुराने Outlook आर्काइव को संभाल सकते हैं?**"
+    },
+    "alt:outlook:overview": {
+      "h": "fee425006ff0",
+      "t": "Thunderbird और MailCraft दोनों मासिक बिल के बिना मेल और कैलेंडर को एक साथ रखते हैं, लेकिन वे विपरीत छोरों से शुरू होते हैं। Thunderbird Gmail, Outlook.com और Microsoft 365 वर्क अकाउंट का मेल एक ही सूची में दिखा सकता है, और यह Google कैलेंडर भी दिखा सकता है। MailCraft क्लासिक Outlook लेआउट को फिर से बनाता है, और इसके निर्माता कहते हैं कि डेस्कटॉप ऐप पुराने .pst आर्काइव आयात करता है। "
+    },
+    "alt:outlook:orig.intro": {
+      "h": "5aa73f64427a",
+      "t": "Outlook Microsoft का मेल और कैलेंडर ऐप है, जिसमें संपर्क और कार्य एक ही जगह हैं।"
+    },
+    "alt:outlook:orig.slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "Microsoft Outlook की Message List सेटिंग्स, Focused और Other चुने गए"
+    },
+    "alt:outlook:orig.rev.intro": {
+      "h": "6feaccfa6343",
+      "t": "**Outlook को हराना कठिन है यदि आपका दिन मीटिंग निमंत्रणों पर चलता है, लेकिन उसकी खोज और सिंकिंग की शिकायतें होती हैं।**"
+    },
+    "alt:outlook:orig.rev.good[0]": {
+      "h": "3f45788e8955",
+      "t": "**मेल और कैलेंडर एक साथ रहते हैं।** एक निमंत्रण आता है, आप देखते हैं कि उस दिन और क्या है, और आप उसे जवाब देते हैं। एक व्यक्ति ने केवल इसी वजह से अपना फ़ोन इस पर स्थानांतरित किया और वापस नहीं जाएगा।"
+    },
+    "alt:outlook:orig.rev.good[1]": {
+      "h": "d8805bbcd987",
+      "t": "**आप महत्वपूर्ण मेल को बाक़ी से अलग कर सकते हैं।** Focused Inbox संदेशों को दो समूहों में रखता है, Focused और Other।"
+    },
+    "alt:outlook:orig.rev.good[2]": {
+      "h": "16263b905c63",
+      "t": "**एक क्लिक कई काम कर सकता है।** Outlook के Quick Steps आपको उन क्रियाओं को समूहित करने देते हैं जिन्हें आप दोहराते हैं।"
+    },
+    "alt:outlook:orig.rev.bad[0]": {
+      "h": "6b94400b4db1",
+      "t": "**महत्वपूर्ण मेल दृष्टि से बाहर हो सकता है।** यदि आप Focused Inbox इस्तेमाल करते हैं और कोई संदेश नहीं मिलता, तो यह मानने से पहले Other में देखें कि वह कभी आया ही नहीं।"
+    },
+    "alt:outlook:orig.rev.bad[1]": {
+      "h": "fad4c4327081",
+      "t": "**पुरानी ईमेल खोजना संघर्ष हो सकता है।** लोग कहते हैं कि खोज उन संदेशों को छूट जाती है जिनके वहाँ होने का उन्हें पता है।"
+    },
+    "alt:outlook:orig.rev.bad[2]": {
+      "h": "628f8eb937b4",
+      "t": "**मेल आना बंद हो सकता है।** कुछ समीक्षक साइन इन या सिंक करने में परेशानी का वर्णन करते हैं। यदि कोई संदेश गायब लगता है, तो Outlook दोबारा स्थापित करने से पहले वेब पर अपना इनबॉक्स जाँचें।"
+    },
+    "alt:outlook:orig.rev.q[0].text": {
+      "h": "54579989defb",
+      "t": "मुझे अपने मेल और कैलेंडर ऐप अलग-अलग होने से नफ़रत है, इसलिए फ़ोन पर Apple Mail+Calendar से Outlook iOS ऐप पर स्थानांतरित हुए। कुछ सालों से इसे इस्तेमाल कर रहे हैं। वापस जाने की कल्पना नहीं कर सकते।"
+    },
+    "alt:outlook:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:outlook:orig.rev.qa[0].q": {
+      "h": "8eb3b91ff7f8",
+      "t": "Outlook छोड़ने से आप क्या छोड़ते हैं?"
+    },
+    "alt:outlook:orig.rev.qa[0].a": {
+      "h": "36ee908fa74d",
+      "t": "**ज़्यादातर वे शॉर्टकट जो क्लिक बचाते हैं।** MailCraft में Quick Steps नहीं हैं, इसलिए एक क्लिक से किया जाने वाला काम कई हो जाता है, और हमें Thunderbird में भी कोई एक-क्लिक समकक्ष नहीं मिला। MailCraft में कोई स्वचालित Focused Inbox नहीं है, और Thunderbird आपके स्वयं के सेट किए फ़िल्टर पर निर्भर करता है। स्विच करने से पहले उन कामों को कुछ दिनों तक हाथ से आज़माएँ।"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "33c0973e5020",
+      "t": "MailCraft की गुम सुविधाओं की सूची"
+    },
+    "alt:outlook:orig.rev.qa[1].q": {
+      "h": "220ada3e8f8a",
+      "t": "क्या आप कुछ और आज़माते समय Outlook रख सकते हैं?"
+    },
+    "alt:outlook:orig.rev.qa[1].a": {
+      "h": "0a6952d14d8b",
+      "t": "**हाँ, और स्विच करने का यही सबसे सुरक्षित तरीका है।** सर्वर पर रखा मेल, जैसा Microsoft 365 और Gmail के साथ है, Outlook और MailCraft के डेस्कटॉप ऐप में एक ही समय पर दिखता है। निर्णय लेने से पहले कुछ समय दोनों चलाएँ।"
+    },
+    "alt:outlook:orig.rev.qa[1].sources[0]": {
+      "h": "d6d8def42958",
+      "t": "MailCraft के दस्तावेज़"
+    },
+    "alt:outlook:app:thunderbird.intro": {
+      "h": "fa5071c146c4",
+      "t": "Thunderbird Windows, Mac और Linux के लिए एक मुफ़्त, ओपन-सोर्स मेल और कैलेंडर ऐप है। इसका कैलेंडर Google Calendar और अन्य सेवाओं के कैलेंडर दिखा सकता है।"
+    },
+    "alt:outlook:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "t": "Thunderbird, बाईं ओर फ़ोल्डर, बीच में ऑर्डरों की सूची और दाईं ओर खुला एक ऑर्डर"
+    },
+    "alt:outlook:app:thunderbird.slides[0].caption": {
+      "h": "d2df74dd51b4",
+      "t": "स्टूडियो और उसका मेल काल्पनिक हैं।"
+    },
+    "alt:outlook:app:thunderbird.slides[1].alt": {
+      "h": "b7021eff9ee4",
+      "t": "Thunderbird के कैलेंडर में एक कार्य सप्ताह, जिसमें तीन कैलेंडरों के इवेंट तीन रंगों में हैं"
+    },
+    "alt:outlook:app:thunderbird.slides[1].caption": {
+      "h": "74be8d4236d2",
+      "t": "इवेंट काल्पनिक हैं।"
+    },
+    "alt:outlook:app:thunderbird.slides[2].alt": {
+      "h": "6a76a8f6b778",
+      "t": "Thunderbird की Filter Rules विंडो, ऑर्डरों के बारे में संदेशों को एक फ़ोल्डर में ले जाने और उन्हें टैग करने के लिए सेट"
+    },
+    "alt:outlook:app:thunderbird.rev.intro": {
+      "h": "fc801845b100",
+      "t": "**Thunderbird उस किसी के लिए उपयुक्त है जो कई अकाउंट और Google कैलेंडर संभालता है, लेकिन यह आपके लिए मेल नहीं छाँटेगा।**"
+    },
+    "alt:outlook:app:thunderbird.rev.good[0]": {
+      "h": "4591fcb5ae5c",
+      "t": "**एक सूची कई अकाउंट रख सकती है।** Unified Folders हर इनबॉक्स को एक सूची में दिखा सकता है, Gmail और वर्क मेल समेत।"
+    },
+    "alt:outlook:app:thunderbird.rev.good[1]": {
+      "h": "b478e7750088",
+      "t": "**कैलेंडर निमंत्रण ईमेल से काम करते हैं।** Thunderbird जब आप इवेंट बनाते हैं तो मेहमानों को ईमेल कर सकता है, और लोग जो निमंत्रण आपको भेजते हैं उन्हें सिंक किए कैलेंडर में सहेज सकता है।"
+    },
+    "alt:outlook:app:thunderbird.rev.good[2]": {
+      "h": "6da2edd35cba",
+      "t": "**इसकी कोई लागत नहीं है और किसी नए अकाउंट की ज़रूरत नहीं है।** ऐप मुफ़्त है। आपको केवल वही मेल और कैलेंडर अकाउंट चाहिए जो पहले से आपके पास हैं।"
+    },
+    "alt:outlook:app:thunderbird.rev.bad[0]": {
+      "h": "341e0477e79d",
+      "t": "**पुरानी .pst फ़ाइल काफ़ी नहीं है।** Thunderbird Outlook मेल केवल उसी Windows कंप्यूटर पर Outlook के माध्यम से आयात करता है। प्रति जाँचने तक मूल फ़ाइल रखें।"
+    },
+    "alt:outlook:app:thunderbird.rev.bad[1]": {
+      "h": "962853f86be7",
+      "t": "**मेल छाँटना आप पर है।** Thunderbird में आपके स्वयं के सेट किए फ़िल्टर हैं। हमें Outlook के Focused Inbox जैसा कोई स्वचालित विकल्प नहीं मिला, और हमें किसी संदेश के लिए कोई स्नूज़ नहीं मिला।"
+    },
+    "alt:outlook:app:thunderbird.rev.bad[2]": {
+      "h": "88730fbb1d46",
+      "t": "**आपके फ़ोन को फिर भी मदद चाहिए।** Thunderbird का Android ऐप है, लेकिन उसका iPhone ऐप अभी भी बनाया जा रहा है। फ़ोन कैलेंडर अलर्ट किसी अन्य ऐप में भी सेट रखे रहें।"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].q": {
+      "h": "0fef4cea4ca8",
+      "t": "Thunderbird आपके कैलेंडर को कितनी अच्छी तरह संभालता है?"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].a": {
+      "h": "139bec9675e9",
+      "t": "**यह Google Calendar के लिए अच्छा मेल है।** Thunderbird अपने स्वयं के कैलेंडर में आपके Google इवेंट दिखा और बदल सकता है, और वे Google Calendar में ही रहते हैं। निमंत्रणों के लिए, यह जब आप इवेंट बनाते हैं तो मेहमानों को ईमेल कर सकता है।"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "8895db7ff26f",
+      "t": "Google कैलेंडर के लिए Thunderbird का कोड"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].q": {
+      "h": "003db7a26a85",
+      "t": "क्या Thunderbird आपके वर्क अकाउंट के साथ काम करेगा?"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].a": {
+      "h": "ac55992dcec8",
+      "t": "**हाँ, यदि आपका नियोक्ता किसी अन्य मेल ऐप की अनुमति देता है।** Thunderbird Microsoft 365 वर्क अकाउंट सेट कर सकता है और उन्हें Gmail और Outlook.com के बगल में एक सूची में दिखा सकता है। मेल प्राप्त करना यह साबित नहीं करता कि भेजना काम करता है, इसलिए इस पर भरोसा करने से पहले एक परीक्षण संदेश भेजें।"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "4c12479b4fe9",
+      "t": "Microsoft 365 के लिए Thunderbird अकाउंट सेटअप"
+    },
+    "alt:outlook:app:mailcraft.intro": {
+      "h": "ea070b7d15be",
+      "t": "MailCraft Windows, Mac और Linux के लिए एक मुफ़्त, ओपन-सोर्स मेल और कैलेंडर ऐप है। आप Apps & Mods में इसके क्लासिक Outlook लेआउट का पता लगा सकते हैं। अपने स्वयं के मेलबॉक्स को जोड़ने के लिए, MailCraft से डेस्कटॉप ऐप डाउनलोड करें।"
+    },
+    "alt:outlook:app:mailcraft.slides[0].alt": {
+      "h": "8fab026ebd3d",
+      "t": "MailCraft का नमूना इनबॉक्स, ऊपर रिबन, बाईं ओर फ़ोल्डर और दाईं ओर खुला संदेश"
+    },
+    "alt:outlook:app:mailcraft.slides[0].caption": {
+      "h": "ba562788d57b",
+      "t": "यह MailCraft का नमूना इनबॉक्स है।"
+    },
+    "alt:outlook:app:mailcraft.slides[1].alt": {
+      "h": "13aea84086d6",
+      "t": "MailCraft की आयात विंडो, जिसमें पुरानी Outlook फ़ाइल की सामग्री कहाँ जाती है इसके विकल्प हैं"
+    },
+    "alt:outlook:app:mailcraft.slides[1].caption": {
+      "h": "412979088103",
+      "t": "MailCraft के निर्माता नमूना .pst फ़ाइल के आयात विकल्प दिखाते हैं। अपनी फ़ाइल आयात करने के लिए डेस्कटॉप ऐप इस्तेमाल करें।"
+    },
+    "alt:outlook:app:mailcraft.slides[2].alt": {
+      "h": "574a3d03d394",
+      "t": "MailCraft के कैलेंडर में काल्पनिक मीटिंगों का एक सप्ताह"
+    },
+    "alt:outlook:app:mailcraft.slides[2].caption": {
+      "h": "834fb06c2f06",
+      "t": "यह MailCraft का नमूना कैलेंडर है।"
+    },
+    "alt:outlook:app:mailcraft.rev.intro": {
+      "h": "a3dabaa9a1cf",
+      "t": "**MailCraft उन लोगों के लिए है जो क्लासिक Outlook को याद करते हैं, और असली परीक्षण यह है कि क्या आपका कार्यस्थल इसे साइन इन करने देता है।**"
+    },
+    "alt:outlook:app:mailcraft.rev.good[0]": {
+      "h": "bd0ccdf84c57",
+      "t": "**डेस्कटॉप ऐप पुराना Outlook आर्काइव खोल सकता है।** MailCraft कहता है कि यह .pst फ़ाइल से मेल, संपर्क, कैलेंडर प्रविष्टियाँ और कार्य आयात करता है।"
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "ee0951ad045a",
+      "t": "**आप डेस्कटॉप ऐप में मीटिंग योजना बना सकते हैं।** Microsoft 365 वर्क अकाउंट के साथ, MailCraft कहता है कि आप निमंत्रण भेज और जवाब दे सकते हैं, देख सकते हैं कि सहकर्मी कब मुफ़्त हैं और Teams लिंक जोड़ सकते हैं।"
+    },
+    "alt:outlook:app:mailcraft.rev.good[2]": {
+      "h": "6f341c10bade",
+      "t": "**यह नए Outlook से बचने का रास्ता है।** यह क्लासिक लेआउट रखता है, इसकी कोई लागत नहीं है और यह Windows, Mac और Linux पर चलता है।"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[0]": {
+      "h": "d99ad76daa3e",
+      "t": "**आपकी कंपनी इसे अंदर नहीं आने दे सकती है।** एक व्यक्ति का वर्क अकाउंट ने इसे अस्वीकार कर दिया क्योंकि उनके नियोक्ता बाहरी ऐप की अनुमति नहीं देते। पहले अपनी IT टीम से पूछें।"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[1]": {
+      "h": "86f168547baa",
+      "t": "**जाँचें कि आप प्राप्त करने के साथ-साथ भेज भी सकते हैं।** MailCraft के निर्माता चेतावनी देते हैं कि कुछ Outlook.com अकाउंट पर जाने वाला मेल Outbox में अटक सकता है। स्विच करने से पहले डेस्कटॉप ऐप से स्वयं को परीक्षण संदेश भेजें।"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[2]": {
+      "h": "5c948ee38f15",
+      "t": "**कुछ रोज़मर्रा के उपकरण गायब हैं।** कोई Snooze बटन, Quick Steps या Focused Inbox नहीं है, और यह आपका मेल वापस .pst के रूप में सहेज नहीं सकता।"
+    },
+    "alt:outlook:app:mailcraft.rev.q[0].text": {
+      "h": "330ad7bd855a",
+      "t": "आज सुबह, Outlook “Trying to connect” पर अटका था, जबकि MailCraft बिना किसी समस्या के जुड़ा और काम किया।"
+    },
+    "alt:outlook:app:mailcraft.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (गिनती में शामिल नहीं)"
+    },
+    "alt:outlook:app:mailcraft.rev.q[1].text": {
+      "h": "89e4395288e0",
+      "t": "मेरे संगठन का Microsoft 365 टेनेंट कस्टम (तृतीय-पक्ष) ऐप्लिकेशन की अनुमति नहीं देता, इसलिए मैं अपने वर्क अकाउंट से MailCraft में साइन इन नहीं कर सकता।"
+    },
+    "alt:outlook:app:mailcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (गिनती में शामिल नहीं)"
+    },
+    "alt:outlook:app:mailcraft.rev.q[2].text": {
+      "h": "240a868c25a5",
+      "t": "कुछ समय से कई अलग ईमेल अकाउंट पर उपयोगकर्ता के रूप में इसे इस्तेमाल कर रहा हूँ और मैं प्रदर्शन, साफ़ UI और समग्र दृष्टिकोण से सचमुच प्रभावित हूँ।"
+    },
+    "alt:outlook:app:mailcraft.rev.q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (गिनती में शामिल नहीं)"
+    },
+    "alt:outlook:app:mailcraft.rev.q[3].text": {
+      "h": "5664ff7ef715",
+      "t": "मैंने MailCraft में अपने सभी pop3 अकाउंट (मेरे पास केवल pop3 है) कॉन्फ़िगर करने की कोशिश की, लेकिन लगता है यह असंभव है।"
+    },
+    "alt:outlook:app:mailcraft.rev.q[3].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (गिनती में शामिल नहीं)"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].q": {
+      "h": "cc6fd15eb4b5",
+      "t": "क्या MailCraft पुराने Outlook आर्काइव के लिए अच्छा घर है?"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].a": {
+      "h": "5a1e21ef2b91",
+      "t": "**शायद, लेकिन इसे एकतरफ़ा कदम समझें।** MailCraft के निर्माता कहते हैं कि डेस्कटॉप ऐप .pst फ़ाइलें आयात करता है, हालाँकि हमने इसे आज़माया नहीं है। आयात एक अलग प्रति है, इसलिए Outlook में बाद के बदलाव नहीं आएँगे, और MailCraft आपका मेल वापस .pst के रूप में सहेज नहीं सकता। मूल फ़ाइल रखें।"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
+      "h": "d6d8def42958",
+      "t": "MailCraft के दस्तावेज़"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].q": {
+      "h": "4f621a806852",
+      "t": "MailCraft आपकी डेस्क से दूर कितनी अच्छी तरह काम करता है?"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].a": {
+      "h": "97cf6e1d5de6",
+      "t": "**Outlook जितनी अच्छी तरह नहीं।** एक Android ऐप है जो केवल Microsoft अकाउंट लेता है, और iPhone के लिए कुछ नहीं, जहाँ आप अंतर्निहित Mail ऐप इस्तेमाल करेंगे। कंप्यूटर पर, मीटिंग अलर्ट केवल तब दिखते हैं जब MailCraft चल रहा होता है, हालाँकि एक सेटिंग जब आप विंडो बंद करते हैं तो उसे बैकग्राउंड में चालू रखती है। यदि आप मीटिंग नहीं चूक सकते, तो अपने फ़ोन के कैलेंडर अलर्ट चालू रखें।"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
+      "h": "176d1e0b20f8",
+      "t": "Google Play पर MailCraft"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].sources[1]": {
+      "h": "d6d8def42958",
+      "t": "MailCraft के दस्तावेज़"
+    },
+    "alt:outlook:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "Thunderbird देखें"
+    },
+    "alt:outlook:compat.heading": {
+      "h": "4ab6841756c0",
+      "t": "क्या आप अपना Outlook मेल और आर्काइव ले जा सकते हैं?"
+    },
+    "alt:outlook:compat.body": {
+      "h": "f97f33c357be",
+      "t": "**सर्वर पर मेल स्वयं आगे बढ़ता है।** जब आप Microsoft 365 या Gmail अकाउंट जोड़ते हैं, तो वह मेल अपने आप आ जाता है, इसलिए .pst फ़ाइल केवल आपके कंप्यूटर पर संग्रहीत मेल के लिए मायने रखती है।"
+    },
+    "alt:outlook:compat.evidence": {
+      "h": "d6d8def42958",
+      "t": "MailCraft के दस्तावेज़"
+    },
+    "alt:outlook:compat.table.takeaway": {
+      "h": "a608a7a8a57b",
+      "t": "प्रति जाँचने तक मूल .pst रखें, और वर्क अकाउंट पर भरोसा करने से पहले भेजना परीक्षण करें।"
+    },
+    "alt:outlook:compat.table.caption": {
+      "h": "3d56ce53e34a",
+      "t": "हमने MailCraft के डेस्कटॉप .pst आयात को आज़माया नहीं है। Agent-Native संस्करण नमूना इनबॉक्स खोलता है; अपना .pst आयात करने के लिए डेस्कटॉप ऐप चाहिए।"
+    },
+    "alt:outlook:compat.table.col[0]": {
+      "h": "8afea86dc948",
+      "t": "पुराना .pst आर्काइव"
+    },
+    "alt:outlook:compat.table.col[1]": {
+      "h": "aeaab58fd2a7",
+      "t": "सर्वर मेल (Microsoft 365 / Gmail)"
+    },
+    "alt:outlook:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद करें"
+    },
+    "alt:outlook:compat.table.row[0].c[0]": {
+      "h": "5a94064aabc7",
+      "t": "केवल उसी Windows PC पर Outlook के माध्यम से"
+    },
+    "alt:outlook:compat.table.row[0].c[1]": {
+      "h": "9d09144691ef",
+      "t": "एक सूची में कई अकाउंट"
+    },
+    "alt:outlook:compat.table.row[0].c[2]": {
+      "h": "82c10e9aef56",
+      "t": "आपके नियोक्ता को फिर भी किसी अन्य मेल ऐप की अनुमति देनी पड़ सकती है, और वर्क अकाउंट को केवल प्राप्त नहीं, भेजने में भी सक्षम होना चाहिए।"
+    },
+    "alt:outlook:compat.table.row[1].c[0]": {
+      "h": "2a97b62fa263",
+      "t": "हमारे द्वारा परीक्षण नहीं किया गया; निर्माता कहते हैं कि डेस्कटॉप ऐप इसे आयात करता है"
+    },
+    "alt:outlook:compat.table.row[1].c[1]": {
+      "h": "bfcc14cf4248",
+      "t": "डेस्कटॉप ऐप वही सर्वर मेल दिखा सकता है (दस्तावेज़)"
+    },
+    "alt:outlook:compat.table.row[1].c[2]": {
+      "h": "216ec6e05ae4",
+      "t": "आयात किया .pst एक अलग प्रति है, इसलिए बाद के बदलाव नहीं आएँगे। Quick Steps का कोई समकक्ष नहीं है।"
+    },
+    "alt:outlook:cred[0].text": {
+      "h": "efcc2c0ea579",
+      "t": "Thunderbird तस्वीरें: स्टूडियो और उसका मेल काल्पनिक हैं, और इवेंट भी काल्पनिक हैं।"
+    },
+    "alt:outlook:cred[1].text": {
+      "h": "97bd2c8e9909",
+      "t": "MailCraft तस्वीरें: MailCraft का नमूना इनबॉक्स और नमूना कैलेंडर। MailCraft के निर्माता नमूना .pst फ़ाइल के आयात विकल्प दिखाते हैं; अपनी फ़ाइल आयात करने के लिए डेस्कटॉप ऐप इस्तेमाल करें।"
+    },
+    "orig:outlook:plans": {
+      "h": "82727664e8c6",
+      "t": "Mac के लिए Outlook व्यक्तिगत इस्तेमाल के लिए मुफ़्त है। Microsoft शुल्क लेकर विज्ञापन-मुक्त ईमेल देता है। Microsoft 365 Personal में Word और Excel शामिल हैं और अमेरिका में $9.99 प्रति माह या $99.99 प्रति वर्ष लागत है। दिसंबर 2026 में कीमतें जाँची गईं।"
+    },
+    "orig:outlook:guideLink": {
+      "h": "e4093939fba2",
+      "t": "मुफ़्त Outlook विकल्प देखें"
+    },
+    "orig:outlook:slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "Microsoft Outlook की Message List सेटिंग्स, Focused और Other चुने गए"
+    },
+    "orig:outlook:ch[0].fit": {
+      "h": "943d52a602bf",
+      "t": "अपने स्वयं के फ़ोन ऐप वाले मेल और कैलेंडर के लिए"
+    },
+    "orig:outlook:ch[1].fit": {
+      "h": "1c1c61bbc167",
+      "t": "छोटी कंपनी के मेल को Microsoft से हटाने के लिए"
+    },
+    "cmp:outlook:takeaway": {
+      "h": "077ad18fd1cf",
+      "t": "**यदि आप कई अकाउंट के लिए मुफ़्त मेल और कैलेंडर ऐप चाहते हैं तो पहले Thunderbird आज़माएँ। यदि आप क्लासिक Outlook को याद करते हैं या पुरानी .pst फ़ाइल खोलनी है तो MailCraft का डेस्कटॉप ऐप आज़माएँ, और ऐसा करते समय Outlook रखें।** यदि आपका नियोक्ता किसी अन्य मेल ऐप को मंज़ूरी नहीं देता तो Outlook के साथ रहें।"
+    },
+    "cmp:outlook:method": {
+      "h": "f048d2479d6d",
+      "t": "हमने Microsoft के हेल्प पेजों की तुलना MailCraft के दस्तावेज़ों, रिलीज़ नोट्स और ज्ञात कमियों की सूची से की। हमने Outlook का Features ग्रेड हटा दिया क्योंकि हम उचित ग्रेड देने के लिए उसकी पर्याप्त सुविधाओं की पुष्टि नहीं कर सके। Agent-Native संस्करण, 0.17.1 में, हमने .pst आयात कमांड चुना। MailCraft ने कहा कि ब्राउज़र फ़ाइल आयात नहीं कर सकता। हमने कोई फ़ाइल नहीं चुनी और न ही कोई अकाउंट जोड़ा। साइन इन, मेल भेजने और मीटिंग व्यवस्थित करने के लिए हमने दस्तावेज़ों और उपयोगकर्ता रिपोर्टों पर भरोसा किया। Thunderbird के जवाब वर्तमान स्थिर रिलीज़ में उसके निर्माताओं के कोड से आते हैं। तस्वीरों के लिए, हमने Linux पर काल्पनिक मेल और इवेंट के साथ Thunderbird 153.9, उसका दीर्घकालिक रिलीज़, खोला। हमने कोई अकाउंट नहीं जोड़ा और न ही उसकी सुविधाओं का परीक्षण किया। हमने मेल खोजने और फ़ाइलें जोड़ने को सुविधा तालिका से बाहर रखा, क्योंकि हम Outlook में उन्हें जाँच नहीं सके।"
+    },
+    "cmp:outlook:row:all-inboxes.note": {
+      "h": "4d8516cdd836",
+      "t": "नए Windows Outlook को यह 2026 के अंत में मिला। MailCraft में इसे All Inboxes कहा जाता है। Thunderbird का Unified Folders मोड अकाउंट को एक सूची में एक साथ लाता है।"
+    },
+    "cmp:outlook:row:focused.note": {
+      "h": "52a3e5d19a26",
+      "t": "Outlook इसे Focused Inbox कहता है। हम पुष्टि नहीं कर सके कि किन अकाउंट में यह है। MailCraft Gmail के अपने समूह, जैसे Promotions, दिखा सकता है, लेकिन केवल Gmail अकाउंट के लिए। हमें Thunderbird में ऐसी कोई स्वचालित छँटाई नहीं मिली। आप अपने सेट किए फ़िल्टरों से मेल स्वयं छाँट सकते हैं।"
+    },
+    "cmp:outlook:row:invites.note": {
+      "h": "e888fc8a126b",
+      "t": "MailCraft Microsoft 365 वर्क अकाउंट के साथ निमंत्रण भेजता है और जवाबों को ट्रैक करता है। Exchange सर्वर प्रीव्यू हैं, Outlook.com अकाउंट से निमंत्रण नहीं पहुँच सकते हैं, और यह आपके कंप्यूटर पर रखे कैलेंडर से उन्हें ईमेल नहीं करेगा। Thunderbird जब आप इवेंट बनाते हैं तो मेहमानों को ईमेल करता है, और लोगों द्वारा आपको भेजे निमंत्रण सहेजता है।"
+    },
+    "cmp:outlook:row:rules.note": {
+      "h": "9d4296505ed4",
+      "t": "MailCraft में, Microsoft अकाउंट के नियम Microsoft के सर्वर पर रहते हैं जब वह उन्हें चला सकता है। अन्य आपके कंप्यूटर पर चलते हैं, इसलिए ऐप खुला छोड़ें। Thunderbird के संदेश फ़िल्टर तब चल सकते हैं जब नया मेल आता है।"
+    },
+    "cmp:outlook:row:snooze.note": {
+      "h": "21175864d721",
+      "t": "MailCraft में अभी कोई स्नूज़ बटन नहीं है, हालाँकि आप किसी संदेश पर रिमाइंडर सेट कर सकते हैं। हमें Thunderbird में किसी संदेश के लिए कोई स्नूज़ नहीं मिला। आप उसे आर्काइव कर सकते हैं या अपठित छोड़ सकते हैं।"
+    },
+    "cmp:outlook:row:send-later.note": {
+      "h": "8615cff5d07a",
+      "t": "MailCraft संदेश को नियत समय तक आपके कंप्यूटर पर रखता है। यदि ऐप तब बंद है, तो संदेश देर से जाता है, अगली बार जब आप MailCraft खोलते हैं। Thunderbird का Send Later संदेश को अभी भेजने के बजाय बाद में भेजने के लिए सहेजता है। हमें अंतर्निहित ऐप में समय चुनने का कोई विकल्प नहीं मिला।"
+    },
+    "cmp:outlook:row:other-mail.note": {
+      "h": "cdab5eab1b26",
+      "t": "MailCraft Gmail, Yahoo और IMAP इस्तेमाल करने वाले अन्य मेल के साथ काम करता है, जो मेल ऐप के लिए एक सामान्य मानक है। वहाँ लिखे ड्राफ़्ट उस कंप्यूटर पर रहते हैं, इसलिए आपको वे अपने फ़ोन पर नहीं मिलेंगे। Thunderbird Gmail और IMAP इस्तेमाल करने वाले अन्य मेल के साथ भी काम करता है।"
+    },
+    "cmp:outlook:row:google-calendar.note": {
+      "h": "7d7bec66159e",
+      "t": "MailCraft वेब लिंक से केवल एक ही दिखा सकता है, इसलिए आप उसे वहाँ बदल नहीं सकते। Thunderbird बिना किसी ऐड-ऑन के आपके Google इवेंट दिखा और बदल सकता है। इवेंट Google Calendar में रहते हैं।"
+    },
+    "cmp:outlook:row:shared.note": {
+      "h": "059ea482c80a",
+      "t": "MailCraft में इसके लिए आपको वर्क या स्कूल अकाउंट चाहिए। यह Microsoft 365 के साथ काम करता है, अभी Exchange सर्वर के साथ नहीं। Thunderbird साझा फ़ोल्डर दिखा सकता है जिन तक आपके मेल सर्वर आपको पहुँच देता है। इसमें साझा मेलबॉक्स शामिल है या नहीं, यह सर्वर पर निर्भर करता है।"
+    },
+    "cmp:outlook:row:rooms.note": {
+      "h": "d8dcd3e5b523",
+      "t": "MailCraft दिखा सकता है कि लोग कब मुफ़्त हैं, लेकिन कमरे नहीं। Thunderbird में आप किसी कमरे को मेहमान के रूप में जोड़ सकते हैं, लेकिन ब्राउज़ करके बुक करने के लिए कोई कमरा सूची नहीं है।"
+    },
+    "cmp:outlook:row:encrypted.note": {
+      "h": "ef25ab4a771e",
+      "t": "MailCraft का डेस्कटॉप ऐप मेल पर हस्ताक्षर और उसे एन्क्रिप्ट कर सकता है, लेकिन आप अभी एन्क्रिप्ट किए संदेश से जुड़ी फ़ाइलें नहीं खोल या सहेज सकते। Thunderbird मेल पर हस्ताक्षर और उसे एन्क्रिप्ट कर सकता है। आप पहले अपना स्वयं का कुंजी या प्रमाणपत्र सेट करते हैं।"
+    },
+    "cmp:outlook:row:pst.note": {
+      "h": "52ee6bbd1fef",
+      "t": "MailCraft का डेस्कटॉप ऐप फ़ाइल आयात करता है लेकिन एक सहेज नहीं सकता। Agent-Native संस्करण उसे आयात नहीं कर सकता। Thunderbird उसी Windows कंप्यूटर पर Outlook के माध्यम से आयात करता है। अकेली .pst फ़ाइल काफ़ी नहीं है।"
+    },
+    "cmp:outlook:row:m365.note": {
+      "h": "86cff8cd373b",
+      "t": "MailCraft का डेस्कटॉप ऐप इससे जुड़ सकता है, हालाँकि आपकी कंपनी को पहले उसे मंज़ूरी देनी पड़ सकती है। Agent-Native संस्करण नहीं जुड़ सकता। आप Thunderbird में Microsoft 365 अकाउंट सेट कर सकते हैं। हमने पुष्टि नहीं की है कि भेजना काम करता है, इसलिए काम के लिए इस पर भरोसा करने से पहले उसे जाँच लें।"
+    },
+    "cmp:outlook:row:outlook-com.note": {
+      "h": "dbd2374a1458",
+      "t": "MailCraft यह मेल प्राप्त कर सकता है। कई नए अकाउंट के लिए Microsoft ने अन्य ऐप से भेजना बंद कर दिया है, इसलिए संदेश Outbox में प्रतीक्षा करते हैं। आपके भेजे मीटिंग निमंत्रण और जवाब नहीं पहुँच सकते हैं। Thunderbird Microsoft साइन-इन से Outlook.com और Hotmail अकाउंट में साइन इन कर सकता है। अपने अकाउंट से भेजना काम करता है या नहीं, इस पर भरोसा करने से पहले जाँच लें।"
+    },
+    "cmp:outlook:row:phone.note": {
+      "h": "135640f155b4",
+      "t": "MailCraft का केवल Microsoft अकाउंट के लिए Android ऐप है, और iPhone के लिए कुछ नहीं। Thunderbird का Android ऐप है, लेकिन उसका iPhone ऐप अभी भी बनाया जा रहा है। फ़ोन अलर्ट किसी अन्य ऐप में भी सेट रखे रहें।"
+    },
+    "cmp:outlook:row:linux.note": {
+      "h": "20dd248c4499",
+      "t": "MailCraft का अपना Linux ऐप है। Thunderbird का भी है, जैसा Windows और Mac के लिए है।"
+    },
+    "cmp:outlook:fb[0].love": {
+      "h": "9cf1cdc45f87",
+      "t": "**एक ही जगह मेल और कैलेंडर।** एक व्यक्ति ने इसी वजह से अपने फ़ोन पर Outlook पर स्विच किया और वापस जाने की कल्पना नहीं कर सकता।"
+    },
+    "cmp:outlook:fb[0].miss": {
+      "h": "c176f863f5c7",
+      "t": "**जिस पर आप भरोसा कर सकें ऐसा मेल और खोज।** एक व्यक्ति नए Outlook को अपने कुछ अकाउंट के साथ सिंक नहीं कर सका। दूसरा कहता है कि खोज संदेश नहीं खोजती, भले ही वह ठीक शब्द टाइप करे।"
+    },
+    "cmp:outlook:fb[0].q[0].text": {
+      "h": "54579989defb",
+      "t": "मुझे अपने मेल और कैलेंडर ऐप अलग-अलग होने से नफ़रत है, इसलिए फ़ोन पर Apple Mail+Calendar से Outlook iOS ऐप पर स्थानांतरित हुए। कुछ सालों से इसे इस्तेमाल कर रहे हैं। वापस जाने की कल्पना नहीं कर सकते।"
+    },
+    "cmp:outlook:fb[0].q[0].source": {
+      "h": "27d663b72438",
+      "t": "Hacker News, October 2025"
+    },
+    "cmp:outlook:fb[0].q[1].text": {
+      "h": "5976ec85d59c",
+      "t": "मैं नए Outlook को अपने कुछ ईमेल अकाउंट के साथ सिंक भी नहीं कर सका।"
+    },
+    "cmp:outlook:fb[0].q[1].source": {
+      "h": "65fb754378fe",
+      "t": "Hacker News, June 2026"
+    },
+    "cmp:outlook:fb[0].q[2].text": {
+      "h": "b12e40d4141e",
+      "t": "मेरे पास काम पर प्रो Microsoft Copilot सब्सक्रिप्शन है ताकि मैं Outlook और Teams खोज सकूँ, क्योंकि मूल खोज ठीक स्ट्रिंग खोजने पर तब नहीं दिखाती जब वे संदेशों में हों या प्रेषक या प्राप्तकर्ता जैसी अन्य चीज़ों के लिए फ़िल्टर इस्तेमाल करने पर।"
+    },
+    "cmp:outlook:fb[0].q[2].source": {
+      "h": "648ef51ac3d6",
+      "t": "Hacker News, November 2026"
+    },
+    "cmp:outlook:fb[1].love": {
+      "h": "ec9e631c5ecb",
+      "t": "**जब Outlook नहीं जुड़ सका तब जुड़ना।** एक व्यक्ति के पास एक सुबह MailCraft काम कर रहा था जब Outlook नहीं जुड़ रहा था।"
+    },
+    "cmp:outlook:fb[1].miss": {
+      "h": "c14009155e05",
+      "t": "**काम पर साइन इन करना।** एक व्यक्ति साइन इन नहीं कर सका क्योंकि उनका कार्यस्थल Microsoft 365 में तृतीय-पक्ष ऐप ब्लॉक करता है। अधिकांश रिपोर्टें MailCraft के अपने समस्या ट्रैकर से आती हैं, जहाँ लोग तब जाते हैं जब कुछ टूटता है, इसलिए वे दिखाती हैं कि क्या ग़लत हो सकता है, कितनी बार नहीं।"
+    },
+    "cmp:outlook:fb[1].q[0].text": {
+      "h": "4e6741bf202f",
+      "t": "आज सुबह, Outlook “Trying to connect” पर अटका था, जबकि MailCraft बिना किसी समस्या के जुड़ा और काम किया। एक सुविधा जो हमें स्विच करने से रोक रही है वह KnowBe4 Phish Alert Button (PAB) के लिए समर्थन की कमी है।"
+    },
+    "cmp:outlook:fb[1].q[0].source": {
+      "h": "bac57ac38f0c",
+      "t": "GitHub, December 2026 (गिनती में शामिल नहीं)"
+    },
+    "cmp:outlook:fb[1].q[1].text": {
+      "h": "89e4395288e0",
+      "t": "मेरे संगठन का Microsoft 365 टेनेंट कस्टम (तृतीय-पक्ष) ऐप्लिकेशन की अनुमति नहीं देता, इसलिए मैं अपने वर्क अकाउंट से MailCraft में साइन इन नहीं कर सकता।"
+    },
+    "cmp:outlook:fb[1].q[1].source": {
+      "h": "bac57ac38f0c",
+      "t": "GitHub, December 2026 (गिनती में शामिल नहीं)"
+    },
+    "gr:alternatives/outlook:MailCraft:Compatibility.s": {
+      "h": "4ba75b1a043b",
+      "t": "हमने इसका परीक्षण नहीं किया है, क्योंकि हमारे पास किसी अन्य व्यक्ति के 20 Outlook ड्राफ़्ट नहीं हैं जिन्हें इस्तेमाल करने की हमें अनुमति हो।"
+    },
+    "gr:alternatives/outlook:MailCraft:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी परीक्षण नहीं हो सकता"
+    },
+    "gr:alternatives/outlook:MailCraft:Performance.s": {
+      "h": "deeb0c1836c4",
+      "t": "हमने इन ऐप का समय नहीं नापा है। MailCraft के निर्माता कहते हैं कि उसका Mac ऐप अभी Apple प्रमाणपत्र के साथ हस्ताक्षरित नहीं है, इसलिए हमने गति परीक्षण के लिए उसे स्थापित नहीं किया।"
+    },
+    "gr:alternatives/outlook:MailCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/outlook:MailCraft:User feedback.s": {
+      "h": "8f8726437ae5",
+      "t": "हमने MailCraft ईमेल ऐप के बारे में 40 से कम प्रत्यक्ष राय सत्यापित कीं, इसलिए हमने उपयोगकर्ता प्रतिक्रिया को ग्रेड नहीं दिया है।"
+    },
+    "gr:alternatives/outlook:MailCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "बहुत कम रिपोर्टें"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Compatibility.s": {
+      "h": "4ba75b1a043b",
+      "t": "हमने इसका परीक्षण नहीं किया है, क्योंकि हमारे पास किसी अन्य व्यक्ति के 20 Outlook ड्राफ़्ट नहीं हैं जिन्हें इस्तेमाल करने की हमें अनुमति हो।"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी परीक्षण नहीं हो सकता"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Development.s": {
+      "h": "8bd844fe7312",
+      "t": "हम Outlook के लिए दिनांकित रिलीज़ का पूरा वर्ष जाँच नहीं सके।"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Development.st": {
+      "h": "5f1009f86533",
+      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Features.s": {
+      "h": "d5db78109041",
+      "t": "उचित ग्रेड देने के लिए हम इसकी पर्याप्त सुविधाओं की पुष्टि नहीं कर सके।"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी परीक्षण नहीं हो सकता"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Overall.s": {
+      "h": "152a9311feee",
+      "t": "हम Outlook को समग्र ग्रेड देने के लिए पर्याप्त सुविधाएँ सत्यापित नहीं कर सके या यह परीक्षण नहीं कर सके कि एक्सपोर्ट किए ड्राफ़्ट संपादन योग्य रहे या नहीं।"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी परीक्षण नहीं हो सकता"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
+      "h": "deeb0c1836c4",
+      "t": "हमने इन ऐप का समय नहीं नापा है। MailCraft के निर्माता कहते हैं कि उसका Mac ऐप अभी Apple प्रमाणपत्र के साथ हस्ताक्षरित नहीं है, इसलिए हमने गति परीक्षण के लिए उसे स्थापित नहीं किया।"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/outlook:Thunderbird:Compatibility.s": {
+      "h": "4ba75b1a043b",
+      "t": "हमने इसका परीक्षण नहीं किया है, क्योंकि हमारे पास किसी अन्य व्यक्ति के 20 Outlook ड्राफ़्ट नहीं हैं जिन्हें इस्तेमाल करने की हमें अनुमति हो।"
+    },
+    "gr:alternatives/outlook:Thunderbird:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी परीक्षण नहीं हो सकता"
+    },
+    "gr:alternatives/outlook:Thunderbird:Performance.s": {
+      "h": "18dc1f47e490",
+      "t": "हमने Thunderbird का Outlook के मुक़ाबले समय नहीं नापा है, क्योंकि परीक्षण के लिए हमारे पास अलग Microsoft मेलबॉक्स नहीं है।"
+    },
+    "gr:alternatives/outlook:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/outlook:Thunderbird:User feedback.s": {
+      "h": "73700a6d5bf0",
+      "t": "हमने Thunderbird के लिए उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 40 प्रत्यक्ष राय सत्यापित नहीं की हैं।"
+    },
+    "gr:alternatives/outlook:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "बहुत कम रिपोर्टें"
+    }
+  }
+}

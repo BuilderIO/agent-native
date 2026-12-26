@@ -1,0 +1,636 @@
+{
+  "units": {
+    "alt:onenote:lead": {
+      "h": "d5a8cdac0336",
+      "t": "OneNote는 입력한 노트와 펜 자국을 나란히 둡니다. 노트북을 **NoteCraft**나 **AFFiNE**로 옮길 때 밑줄이 여전히 맞는 단어 아래에 있을까요?"
+    },
+    "alt:onenote:overview": {
+      "h": "4662bf76c11d",
+      "t": "NoteCraft 자체 데스크톱 앱은 보통 폴더 위에 OneNote 스타일 노트북을 얹어, 이 앱 없이도 페이지를 읽을 수 있게 합니다. 펜 자국은 옮기는 중에 어긋날 수 있고 편집 가능한 OneNote 노트북으로 돌아가는 방법은 찾지 못했습니다. AFFiNE는 옮김이 아니라 새 출발입니다. 글쓰기와 화이트보드가 한 페이지에 있고 이어받을 노트북 구조는 없습니다. 어느 쪽이든 옮긴 페이지가 확인되기 전까지 원본은 OneNote에 남습니다."
+    },
+    "alt:onenote:orig.intro": {
+      "h": "ca1b2dfc97a9",
+      "t": "Microsoft OneNote는 노트를 노트북, 섹션, 페이지로 정리합니다. 웹 앱은 Microsoft 계정으로 무료입니다."
+    },
+    "alt:onenote:orig.slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "t": "벌새 다이어그램 주변에 손글씨가 있는 Mac용 OneNote"
+    },
+    "alt:onenote:orig.rev.intro": {
+      "h": "a96fb21763ae",
+      "t": "OneNote는 쓰는 대로 노트를 저장하고 기기 간에 동기화합니다."
+    },
+    "alt:onenote:orig.rev.good[0]": {
+      "h": "532f7e4e6fce",
+      "t": "**노트북 전체를 공유할 수 있습니다.** 프로젝트를 OneDrive에 두고 팀에게 같은 페이지 접근 권한을 줍니다."
+    },
+    "alt:onenote:orig.rev.good[1]": {
+      "h": "803e6ccb7956",
+      "t": "**손글씨와 타이핑이 페이지를 함께 씁니다.** 노트 옆에 다이어그램을 스케치하거나 세부 사항을 손으로 동그라미 칠 수 있습니다."
+    },
+    "alt:onenote:orig.rev.good[2]": {
+      "h": "3c99e56f3903",
+      "t": "**노트북을 수년 동안 쓸 수 있습니다.** 한 사람은 같은 노트북을 20년째 쓰며 컴퓨터와 휴대폰에서도 계속 맞춰져 있다고 말합니다."
+    },
+    "alt:onenote:orig.rev.bad[0]": {
+      "h": "45db27e85a8b",
+      "t": "**노트북 전체를 꺼내려면 일이 필요합니다.** 웹사이트는 개인 OneDrive에 둔 노트북만 내보내고 직장이나 학교 계정의 것은 내보내지 않습니다."
+    },
+    "alt:onenote:orig.rev.bad[1]": {
+      "h": "fa133dfc2a6e",
+      "t": "**페이지 위치를 잃기 쉽습니다.** 한 사람은 OneNote를 계속 써 보려 했지만 정리하기 어렵다고 느꼈습니다."
+    },
+    "alt:onenote:orig.rev.q[0].text": {
+      "h": "db3b6e8ea2ca",
+      "t": "OneNote가 제게는 한 번도 맞은 적이 없습니다. 그 안에서 정리할 수가 없습니다. 항상 엉망이 되는 것 같고 여러 번 시도해 봤습니다"
+    },
+    "alt:onenote:orig.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:onenote:orig.rev.q[1].text": {
+      "h": "52f9c07d5cb0",
+      "t": "OneNote를 한동안 썼지만 자체 형식에 노트를 저장하기 때문에 잠금 현상이 있다는 것을 깨달았습니다."
+    },
+    "alt:onenote:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:onenote:orig.rev.q[2].text": {
+      "h": "5df06eda1843",
+      "t": "제 인생이 거기 있네요 - 20년치 할 일, 목록, 생각, 아이디어 등이 항상 진화하며 컴퓨터와 모바일에서 완벽하게 동기화됩니다"
+    },
+    "alt:onenote:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:onenote:orig.rev.qa[0].q": {
+      "h": "4567e76507f6",
+      "t": "노트북을 공유하지 않고 페이지 하나만 공유할 수 있나요?"
+    },
+    "alt:onenote:orig.rev.qa[0].a": {
+      "h": "5797dad662d4",
+      "t": "페이지 PDF 사본을 보내세요. 페이지 링크는 이미 노트북 접근 권한이 있는 사람에게만 닿아 팀 밖으로 페이지를 공유하지는 않습니다."
+    },
+    "alt:onenote:orig.rev.qa[0].sources[0]": {
+      "h": "8d28c14711da",
+      "t": "Mac에서 OneNote 페이지를 PDF로 저장하기"
+    },
+    "alt:onenote:orig.rev.qa[0].sources[1]": {
+      "h": "7effa8fec78b",
+      "t": "OneNote 노트북 공유하기"
+    },
+    "alt:onenote:orig.rev.qa[1].q": {
+      "h": "e6917dba5d72",
+      "t": "OneNote 노트북을 내보내면 나중에 다시 열 수 있나요?"
+    },
+    "alt:onenote:orig.rev.qa[1].a": {
+      "h": "afaed80f667d",
+      "t": "네, Windows에서입니다. 다운로드를 압축 풀고 OneNote 목차 파일을 OneNote에서 여세요. NoteCraft 데스크톱 앱도 OneNote 섹션 파일과 노트북 패키지를 변환할 수 있습니다."
+    },
+    "alt:onenote:orig.rev.qa[1].sources[0]": {
+      "h": "eaeacb1ef9ee",
+      "t": "Microsoft 도움말 페이지"
+    },
+    "alt:onenote:orig.rev.qa[1].sources[1]": {
+      "h": "fcf030439991",
+      "t": "노트 옮기기 관련 NoteCraft 가이드"
+    },
+    "alt:onenote:orig.rev.qa[2].q": {
+      "h": "26f65e840866",
+      "t": "OneNote가 페이지 사본을 두 개 만든 이유는 무엇인가요?"
+    },
+    "alt:onenote:orig.rev.qa[2].a": {
+      "h": "3ed76c738eba",
+      "t": "두 사람이 같은 문단을 동시에 바꿨을 수 있습니다. 페이지를 비교하고 없는 텍스트를 남길 페이지에 복사한 뒤 다른 페이지를 지우세요."
+    },
+    "alt:onenote:orig.rev.qa[2].sources[0]": {
+      "h": "eaeacb1ef9ee",
+      "t": "Microsoft 도움말 페이지"
+    },
+    "alt:onenote:app:notecraft.intro": {
+      "h": "d91b0797e2c8",
+      "t": "NoteCraft 자체 데스크톱 앱은 컴퓨터의 보통 폴더 위에 익숙한 OneNote 레이아웃을 얹습니다."
+    },
+    "alt:onenote:app:notecraft.slides[0].alt": {
+      "h": "1abf500756b4",
+      "t": "판화 두 점, 입력한 노트, 빨간 펜으로 쓴 \"hang higher\"가 한 페이지에 있는 NoteCraft"
+    },
+    "alt:onenote:app:notecraft.slides[1].alt": {
+      "h": "507bac0d8036",
+      "t": "텍스트 한 줄 아래 등대 사진이 있는 NoteCraft의 Heceta Head 노트. 사진을 아래 오른쪽으로 끌었다가 시작 위치로 되돌립니다."
+    },
+    "alt:onenote:app:notecraft.slides[1].clip.alt": {
+      "h": "507bac0d8036",
+      "t": "텍스트 한 줄 아래 등대 사진이 있는 NoteCraft의 Heceta Head 노트. 사진을 아래 오른쪽으로 끌었다가 시작 위치로 되돌립니다."
+    },
+    "alt:onenote:app:notecraft.slides[2].alt": {
+      "h": "9659fad838c5",
+      "t": "판화 페이지의 빈 부분에 새 텍스트 상자가 있는 NoteCraft"
+    },
+    "alt:onenote:app:notecraft.slides[3].alt": {
+      "h": "85041ae6079e",
+      "t": "체크리스트, Hokusai의 Great Wave, 판화 표가 있는 NoteCraft"
+    },
+    "alt:onenote:app:notecraft.slides[4].alt": {
+      "h": "131bdfcd44c9",
+      "t": "\"mountain\" 검색 결과 다섯 개가 페이지 옆에 있는 NoteCraft"
+    },
+    "alt:onenote:app:notecraft.rev.intro": {
+      "h": "7345cb0b8e8c",
+      "t": "**Agent-Native Desktop에서 NoteCraft는 노트를 시작 사이에 Mac에 보관합니다.** 열 수 있는 파일이 아니라 앱 안에 남습니다."
+    },
+    "alt:onenote:app:notecraft.rev.good[0]": {
+      "h": "4f06c2101bcd",
+      "t": "**오래된 노트북을 가져올 수 있습니다.** NoteCraft Mac 도구는 시도한 OneNote 노트북 다섯 개 모두를 변환했습니다. 두 개에서 사진이나 파일이 없다고 경고했으니 의지하는 페이지는 확인하세요."
+    },
+    "alt:onenote:app:notecraft.rev.good[1]": {
+      "h": "099423544e3c",
+      "t": "**NoteCraft 없이도 노트를 읽을 수 있습니다.** NoteCraft 자체 데스크톱 앱은 각 페이지를 텍스트와 사진이 있는 폴더에 저장합니다."
+    },
+    "alt:onenote:app:notecraft.rev.good[2]": {
+      "h": "5c56d8eeb24d",
+      "t": "**노트북 보관 위치를 고를 수 있습니다.** NoteCraft 자체 데스크톱 앱에서는 폴더를 한 컴퓨터에 두거나 Dropbox나 iCloud로 동기화할 수 있습니다. NoteCraft 계정은 필요 없습니다."
+    },
+    "alt:onenote:app:notecraft.rev.bad[0]": {
+      "h": "1dd038ae0742",
+      "t": "**손글씨가 엉뚱한 곳에 닿을 수 있습니다.** Mac 앱에서는 가져온 노트북 하나에서 확인한 두 페이지 모두 밑줄과 형광펜이 단어보다 약 두 줄 위에 있었습니다."
+    },
+    "alt:onenote:app:notecraft.rev.bad[1]": {
+      "h": "709f94672096",
+      "t": "**페이지를 파일로 필요하면 NoteCraft 자체 데스크톱 앱을 고르세요.** Agent-Native Desktop에서 NoteCraft 0.0.34는 File을 열 때 멈추고 노트북을 내보내지 못했습니다. File 메뉴는 웹 버전 0.0.42에서 작동했습니다."
+    },
+    "alt:onenote:app:notecraft.rev.bad[2]": {
+      "h": "477933db0414",
+      "t": "**백업을 두세요.** NoteCraft 제작자는 이를 초기 버전이라고 부릅니다. 노트북을 공유한다면 번갈아 편집하세요. NoteCraft는 변경을 병합하지 못합니다."
+    },
+    "alt:onenote:app:notecraft.rev.bad[3]": {
+      "h": "bafbc73bf336",
+      "t": "**OneNote 원본을 두세요.** OneNote 섹션을 가져오는 방법은 찾았지만 편집 가능한 노트북을 되돌려보내는 방법은 찾지 못했습니다."
+    },
+    "alt:onenote:app:notecraft.rev.q[0].text": {
+      "h": "740cf56b9254",
+      "t": "마침내 OneNote 대안을 찾았습니다. 아쉽게도 터치와 펜 지원이 제대로 작동하지 않아 아직 정말 쓸 수는 없습니다"
+    },
+    "alt:onenote:app:notecraft.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:onenote:app:notecraft.rev.q[1].text": {
+      "h": "2c75be0583dc",
+      "t": "지금까지 OneNote 위에 만든 모든 개발과 개선 때문에 Notecraft를 정말 좋아하고 있습니다."
+    },
+    "alt:onenote:app:notecraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:onenote:app:notecraft.rev.q[2].text": {
+      "h": "992521dbf37f",
+      "t": "페이지에 제목이 중복될 수 있고 페이지 내용은 이전 페이지 내용입니다."
+    },
+    "alt:onenote:app:notecraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:onenote:app:notecraft.rev.q[3].text": {
+      "h": "72f6d0237a8e",
+      "t": "OneNote는 Left/Center/Right/Justification을 허용하고 저는 이를 쓰며 여기서 그리워합니다."
+    },
+    "alt:onenote:app:notecraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:onenote:app:notecraft.rev.qa[0].q": {
+      "h": "d00653443b7a",
+      "t": "OneNote에서 NoteCraft로 전부 넘어오나요?"
+    },
+    "alt:onenote:app:notecraft.rev.qa[0].a": {
+      "h": "5f86a6c0da22",
+      "t": "아니요. NoteCraft 자체 데스크톱 앱은 암호 보호 섹션과 페이지 날짜를 건너뜁니다. 사진, 파일, 손글씨가 있는 섹션에서는 태그가 사라질 수 있습니다. 가져오기 메시지를 읽고 필요한 페이지를 원본과 비교하세요."
+    },
+    "alt:onenote:app:notecraft.rev.qa[0].sources[0]": {
+      "h": "6b374f23f2c2",
+      "t": "NoteCraft 문서"
+    },
+    "alt:onenote:app:notecraft.rev.qa[1].q": {
+      "h": "df3bebb79111",
+      "t": "NoteCraft에서 손으로 쓸 수 있나요?"
+    },
+    "alt:onenote:app:notecraft.rev.qa[1].a": {
+      "h": "749a2f758913",
+      "t": "화살표를 그리거나 여백에 쓸 수 있습니다. Mac에서 NoteCraft는 누르는 힘을 감지하지 못합니다. 이전 Windows 버전을 쓰는 한 사람은 쓸 때 손바닥 자국이 남았다고 보고했습니다."
+    },
+    "alt:onenote:app:notecraft.rev.qa[1].sources[0]": {
+      "h": "6b374f23f2c2",
+      "t": "NoteCraft 문서"
+    },
+    "alt:onenote:app:notecraft.rev.qa[1].sources[1]": {
+      "h": "8f300c34d9cb",
+      "t": "NoteCraft 버그 보고"
+    },
+    "alt:onenote:app:notecraft.rev.qa[2].q": {
+      "h": "47e15d9cb070",
+      "t": "NoteCraft 노트북을 다른 사람과 공유할 수 있나요?"
+    },
+    "alt:onenote:app:notecraft.rev.qa[2].a": {
+      "h": "2df039476deb",
+      "t": "네, NoteCraft 자체 데스크톱 앱에서, 번갈아 편집한다면 가능합니다. 노트북을 공유 폴더에 두면 둘 다 열 수 있습니다. 같은 페이지를 둘 다 편집하면 NoteCraft는 변경을 병합하지 못합니다."
+    },
+    "alt:onenote:app:notecraft.rev.qa[2].sources[0]": {
+      "h": "6b374f23f2c2",
+      "t": "NoteCraft 문서"
+    },
+    "alt:onenote:app:affine.intro": {
+      "h": "8ef98c433e4b",
+      "t": "AFFiNE는 페이지가 화이트보드로 바뀌었다가 다시 돌아올 수 있는 무료 워크스페이스입니다."
+    },
+    "alt:onenote:app:affine.slides[0].alt": {
+      "h": "ac91f1570ec6",
+      "t": "색깔 노트 세 개, 체크리스트, 낡은 버스 사진, 화살표로 연결된 상자 세 개가 있는 AFFiNE의 Spring launch plan 보드"
+    },
+    "alt:onenote:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "체크리스트, 작은 가격 표, 낡은 버스 사진이 있는 AFFiNE의 Spring catalogue plan 페이지"
+    },
+    "alt:onenote:app:affine.rev.intro": {
+      "h": "0a203f5676db",
+      "t": "AFFiNE는 문서와 화이트보드를 결합합니다. 세부 사항에는 페이지를, 어떻게 맞물리는지 스케치하려면 보드를 쓰세요."
+    },
+    "alt:onenote:app:affine.rev.good[0]": {
+      "h": "df9a871ee382",
+      "t": "**어지러움 없이 열린 캔버스를 얻습니다.** 페이지는 깔끔한 문서로 두고 스케치하거나 펼치고 싶을 때만 보드로 바꾸세요."
+    },
+    "alt:onenote:app:affine.rev.good[1]": {
+      "h": "1642bcb33a6d",
+      "t": "**계정 없이 작업할 수 있습니다.** 데스크톱 앱은 워크스페이스를 컴퓨터에 보관합니다."
+    },
+    "alt:onenote:app:affine.rev.good[2]": {
+      "h": "4b09dd91ad27",
+      "t": "**세부 사항을 함께 두세요.** 체크리스트와 표를 같은 페이지에 얹을 수 있습니다."
+    },
+    "alt:onenote:app:affine.rev.bad[0]": {
+      "h": "a1f0d30bc849",
+      "t": "**원본 노트북을 두세요.** AFFiNE 데스크톱 앱은 OneNote 가져오기를 실험적이라고 제시합니다. 사본으로 시도해 보세요."
+    },
+    "alt:onenote:app:affine.rev.bad[1]": {
+      "h": "6755872dd075",
+      "t": "**노트북 탭에는 맞는 것이 없습니다.** 색상 섹션으로 나눈 노트북은 없습니다. 그 순서는 폴더, 태그, 링크로 다시 만들어야 합니다."
+    },
+    "alt:onenote:app:affine.rev.qa[0].q": {
+      "h": "a155f3ab549a",
+      "t": "AFFiNE에서 손으로 쓸 수 있나요?"
+    },
+    "alt:onenote:app:affine.rev.qa[0].a": {
+      "h": "c4567c8b352c",
+      "t": "화이트보드에서는 그릴 수 있습니다. 입력한 노트 줄 사이에 쓴다면 OneNote가 더 가깝습니다."
+    },
+    "alt:onenote:app:affine.rev.qa[0].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE 다운로드 페이지"
+    },
+    "alt:onenote:app:affine.rev.qa[1].q": {
+      "h": "757f5582097c",
+      "t": "AFFiNE 노트가 무료로 동기화되나요?"
+    },
+    "alt:onenote:app:affine.rev.qa[1].a": {
+      "h": "0c2de652f132",
+      "t": "네, 계정을 만들면 됩니다. 무료 요금제는 10 GB를 파일당 10 MB 한도와 함께 제공합니다. 휴대폰, 태블릿, 컴퓨터가 기기 슬롯 세 개를 모두 채웁니다."
+    },
+    "alt:onenote:app:affine.rev.qa[1].sources[0]": {
+      "h": "18405e739cf2",
+      "t": "AFFiNE 가격"
+    },
+    "alt:onenote:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "AFFiNE 방문하기"
+    },
+    "alt:onenote:compat.heading": {
+      "h": "685bf0111fa9",
+      "t": "OneNote 노트북을 NoteCraft나 AFFiNE로 옮길 수 있나요?"
+    },
+    "alt:onenote:compat.body": {
+      "h": "058e05dd54bb",
+      "t": "**NoteCraft 가져오기 메시지를 읽고** 필요한 페이지를 원본과 비교하세요."
+    },
+    "alt:onenote:compat.evidence": {
+      "h": "fcf030439991",
+      "t": "노트 옮기기 관련 NoteCraft 가이드"
+    },
+    "alt:onenote:compat.table.takeaway": {
+      "h": "2156441df0ed",
+      "t": "사본을 옮기고 페이지별로 비교할 때까지 OneNote 원본을 두세요."
+    },
+    "alt:onenote:compat.table.caption": {
+      "h": "fb836b7862bd",
+      "t": "OneNote 섹션을 NoteCraft로 가져오는 방법은 찾았지만 편집 가능한 노트북을 되돌려보내는 방법은 찾지 못했습니다."
+    },
+    "alt:onenote:compat.table.col[0]": {
+      "h": "4b55819b0389",
+      "t": "OneNote 노트북"
+    },
+    "alt:onenote:compat.table.col[1]": {
+      "h": "a29cffdcc73e",
+      "t": "OneNote로 돌아가기"
+    },
+    "alt:onenote:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "기대할 수 있는 것"
+    },
+    "alt:onenote:compat.table.row[0].c[0]": {
+      "h": "96d6b0cfe8ea",
+      "t": "5개 중 5개 변환됨"
+    },
+    "alt:onenote:compat.table.row[0].c[1]": {
+      "h": "27617d109fef",
+      "t": "편집 가능한 복귀를 찾지 못함"
+    },
+    "alt:onenote:compat.table.row[0].c[2]": {
+      "h": "74b0704d62f1",
+      "t": "가져오기는 노트북 두 개에서 사진이나 파일이 없다고 보고했습니다. 연 것에서는 확인한 두 페이지 모두 밑줄과 형광펜이 단어보다 약 두 줄 위에 있었습니다."
+    },
+    "alt:onenote:compat.table.row[1].c[0]": {
+      "h": "f6ef148414de",
+      "t": "실험적이라고 제시된 가져오기"
+    },
+    "alt:onenote:compat.table.row[1].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "시도하지 않음"
+    },
+    "alt:onenote:compat.table.row[1].c[2]": {
+      "h": "24896010701e",
+      "t": "AFFiNE에는 섹션으로 나눈 노트북이 없습니다. 사본으로 시도하고 순서는 폴더, 태그, 링크로 다시 만들 것으로 기대하세요."
+    },
+    "orig:onenote:plans": {
+      "h": "562322637080",
+      "t": "웹용 OneNote는 Microsoft 계정으로 무료입니다. 2026년 12월에 확인했습니다."
+    },
+    "orig:onenote:guideLink": {
+      "h": "43ceb6c6eaf9",
+      "t": "Microsoft OneNote 대안 보기"
+    },
+    "orig:onenote:slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "t": "벌새 다이어그램 주변에 손글씨가 있는 Mac용 OneNote"
+    },
+    "cmp:onenote:takeaway": {
+      "h": "7190911432b8",
+      "t": "**NoteCraft 자체 데스크톱 앱으로 바꾸세요.** 노트를 자체 컴퓨터의 파일로 원하거나 오래된 OneNote 노트북을 열 때입니다. Agent-Native 버전은 대신 앱 안에 노트를 보관합니다. 사본을 믿을 때까지 원본을 두세요.\n\n**AFFiNE로 바꾸세요.** 새로 시작하고 쓰기뿐 아니라 스케치도 좋아할 때입니다.\n\n**OneNote에 머물러야 할 사람은 누구인가요?** 손으로 쓰거나 다른 사람과 노트북을 공유한다면 머무세요. 노트북이 학교나 회사 소유라면 바꾸기 전에 사본을 가져갈 수 있는지 확인하세요."
+    },
+    "cmp:onenote:method": {
+      "h": "b338a8a96612",
+      "t": "오디오 녹음과 암호 보호를 포함해 기능을 13개 확인하지 못해 OneNote 기능 등급은 제외했습니다.\n\nNoteCraft 기능 등급은 C입니다. Agent-Native Desktop에서 NoteCraft 0.0.34는 Send Page에서 내보내기를 시도했을 때 오류를 냈어 노트북을 꺼내지 못했습니다. 저희가 제공하는 버전에도 오디오 녹음과 섹션 잠금이 없습니다.\n\nOneNote에 대한 날짜 있는 출시 1년치는 확인하지 못해 개발 등급을 제외했습니다.\n\n미리보기, 모바일 업데이트, 출시 노트 없는 버전 번호를 제외한 뒤 AFFiNE 개발 등급은 C에서 D로 떨어졌습니다.\n\nMac에서 자체 노트로 NoteCraft 0.0.42를 썼습니다. 학생들이 공개 공유한 실제 수업 노트북 다섯 개에도 가져오기 도구를 실행했고 그중 하나를 NoteCraft에서 열었습니다. 그 노트북들은 다른 사람 소유라 보여 주지 않습니다. AFFiNE는 게시된 코드와 문서를 썼습니다. 사진 속 AFFiNE 보드와 페이지는 Mac 버전 0.27.4에서 직접 만들었습니다. 2026년 12월 24일 Mac에서 Agent-Native Desktop 0.2.2099의 NoteCraft 0.0.34를 시도했습니다. 종료하고 다시 열고 File을 클릭해 노트북 내보내기를 시도했습니다. OneNote에 로그인하지 않았으니 OneNote에 대한 내용은 Microsoft 도움말 페이지와 쓰는 사람들의 말에서 왔습니다. OneNote에서 확인할 수 없어 노트를 노트북과 섹션으로 분류하는 것은 기능 표에서 제외했습니다. OneNote 사진은 Microsoft 자체 사진입니다.\n\n각 보고서는 자기 사용을 설명한 한 사람의 이야기입니다. 각 앱 사용자 피드백 출처는 보고서와 함께 제시합니다. 점수는 칭찬을 1점, 엇갈린 느낌을 절반으로 세어 100이면 모두의 칭찬을 뜻합니다. 앱은 그 앱에 대한 보고서 40개가 있을 때만 등급을 받고 버그 보고서 목록은 절대 세지 않습니다. 문제가 생길 때 사람들이 가기 때문입니다.\n\n사진 속 전시는 샘플 계획입니다. 판화는 The Met Open Access 컬렉션의 Katsushika Hokusai 실제 작품입니다."
+    },
+    "cmp:onenote:row:write-anywhere.note": {
+      "h": "ccc27b957ee6",
+      "t": "AFFiNE는 보통 페이지가 아닌 화이트보드에서 이를 제공합니다."
+    },
+    "cmp:onenote:row:handwriting.note": {
+      "h": "970aee494941",
+      "t": "Mac에서 NoteCraft는 누르는 힘을 감지하지 못합니다. AFFiNE 펜은 화이트보드에 있습니다. AFFiNE 휴대폰과 태블릿 앱에서는 실험적 기능 아래에서 켜기 전까지 그리기 기능이 꺼져 있습니다."
+    },
+    "cmp:onenote:row:edit-together.note": {
+      "h": "4fec02b25ce1",
+      "t": "AFFiNE는 클라우드나 자체 서버가 필요합니다. NoteCraft는 두 사람의 편집을 병합하지 못합니다."
+    },
+    "cmp:onenote:row:record-audio.note": {
+      "h": "28cf7179659d",
+      "t": "NoteCraft 데스크톱 앱은 소리를 녹음하지만 Agent-Native 버전은 못합니다. AFFiNE는 회의를 녹음하는데 Mac에서만 됩니다."
+    },
+    "cmp:onenote:row:ink-to-text.note": {
+      "h": "93a1e7cf87c3",
+      "t": "NoteCraft는 먼저 텍스트 인식기를 설정해야 하고 이는 인쇄 텍스트용이라 실수가 있을 것입니다. 시험해 보지는 않았습니다. AFFiNE 0.27.4 공개 코드나 영어 메뉴 텍스트에서는 명령을 찾지 못했지만 AFFiNE 문서도 어느 쪽을 말하지 않습니다. AI 채팅이 손글씨 사진을 읽을 수 있는지는 확인하지 않았습니다."
+    },
+    "cmp:onenote:row:history.note": {
+      "h": "f829a92ee5bb",
+      "t": "AFFiNE 무료 클라우드는 7일 동안 보관합니다."
+    },
+    "cmp:onenote:row:search-pictures.note": {
+      "h": "45eedc80dd00",
+      "t": "NoteCraft는 텍스트 인식기를 설정하면 라틴 문자의 인쇄 단어를 읽습니다. 시험해 보지는 않았습니다. AFFiNE 검색은 사진 속 단어가 아니라 사진 설명을 다룹니다."
+    },
+    "cmp:onenote:row:password.note": {
+      "h": "82f4b14055b6",
+      "t": "NoteCraft 데스크톱 앱은 섹션을 잠글 수 있지만 Agent-Native 버전은 못합니다. 둘 다 OneNote 암호 보호 섹션을 가져오지 못합니다. AFFiNE 0.27.4 공개 코드에서는 노트 암호 잠금을 찾지 못했고 요청은 아직 열려 있습니다."
+    },
+    "cmp:onenote:row:open-onenote.note": {
+      "h": "a0d417e402c6",
+      "t": "Mac에서 NoteCraft 가져오기 도구는 준 노트북 다섯 개 모두를 변환했지만 두 개에서 사진이나 파일이 없다고 경고했습니다. 확인한 두 페이지 모두 펜 자국이 약 두 줄 높게 있었습니다. AFFiNE는 데스크톱 앱에 OneNote 가져오기를 실험적이라고 제시합니다. 시험해 보지는 않았습니다."
+    },
+    "cmp:onenote:row:take-out.note": {
+      "h": "a7c703ab2e9c",
+      "t": "OneNote 웹 내보내기는 개인 OneDrive 노트북에서만 작동합니다. NoteCraft 자체 데스크톱 앱에서는 각 페이지마다 파일 폴더가 있습니다. Agent-Native Desktop에서 NoteCraft 0.0.34는 File을 열 때 멈추고 Send Page에서 내보내기를 시도했을 때 오류를 냈습니다. File 메뉴는 웹 버전 0.0.42에서 작동했습니다. AFFiNE는 단일 페이지를 보통 파일로 저장하고 데스크톱 앱은 워크스페이스 전체를 백업할 수 있습니다."
+    },
+    "cmp:onenote:row:phone.note": {
+      "h": "7ebf18a1cf14",
+      "t": "NoteCraft에는 Android 테스트 버전이 있고 iPhone이나 iPad용은 없습니다."
+    },
+    "cmp:onenote:row:browser.note": {
+      "h": "17b7e5d2a90e",
+      "t": "NoteCraft 자체 브라우저 데모는 탭을 닫으면 아무것도 남기지 않습니다."
+    },
+    "cmp:onenote:row:own-computer.note": {
+      "h": "c05354238067",
+      "t": "NoteCraft 자체 데스크톱 앱은 각 페이지를 컴퓨터 폴더에 보관합니다. Agent-Native Desktop에서 NoteCraft는 앱 안에서 시작 사이에 노트를 Mac에 보관합니다."
+    },
+    "cmp:onenote:row:open-source.note": {
+      "h": "90677956a249",
+      "t": "AFFiNE 편집기는 오픈 소스입니다. 서버와 데스크톱 앱 일부 네이티브 코드에는 별도 라이선스가 있습니다."
+    },
+    "cmp:onenote:fb[0].love": {
+      "h": "c176f6ec109d",
+      "t": "**어디서나 맞춰지는 노트.** 한 사람은 20년치 목록과 아이디어가 들어 있어 \"컴퓨터와 모바일에서 완벽하게 동기화된다\"고 말합니다."
+    },
+    "cmp:onenote:fb[0].miss": {
+      "h": "6e551ce7c859",
+      "t": "**더 쉬운 탈출구.** 한 사람은 OneNote가 자체 형식에 노트를 저장하기 때문에 잠긴 느낌을 받았습니다."
+    },
+    "cmp:onenote:fb[0].q[0].text": {
+      "h": "5df06eda1843",
+      "t": "제 인생이 거기 있네요 - 20년치 할 일, 목록, 생각, 아이디어 등이 항상 진화하며 컴퓨터와 모바일에서 완벽하게 동기화됩니다"
+    },
+    "cmp:onenote:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:onenote:fb[0].q[1].text": {
+      "h": "52f9c07d5cb0",
+      "t": "OneNote를 한동안 썼지만 자체 형식에 노트를 저장하기 때문에 잠금 현상이 있다는 것을 깨달았습니다."
+    },
+    "cmp:onenote:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:onenote:fb[1].love": {
+      "h": "a279f34f7877",
+      "t": "**한 사람은 NoteCraft를 마침내 찾은 OneNote 대안이라고 말합니다.** 다만 터치와 펜 지원이 작동하기를 기다리고 있습니다. 다른 한 사람은 OneNote 위에 더한 것을 좋아합니다."
+    },
+    "cmp:onenote:fb[1].miss": {
+      "h": "3a0509e94413",
+      "t": "**노트북을 통째로 가져오기.** 이전 버전에서는 한 사람이 가져올 때 텍스트, 링크, 이미지 일부를 잃었습니다. 이 인용문들은 문제가 생길 때 사람들이 가는 버그 목록에서 왔습니다."
+    },
+    "cmp:onenote:fb[1].q[0].text": {
+      "h": "260707768b28",
+      "t": "앱이 정말 마음에 듭니다! 마침내 OneNote 대안을 찾았습니다. 아쉽게도 터치와 펜 지원이 제대로 작동하지 않아 아직 정말 쓸 수는 없습니다"
+    },
+    "cmp:onenote:fb[1].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:onenote:fb[1].q[1].text": {
+      "h": "2c75be0583dc",
+      "t": "지금까지 OneNote 위에 만든 모든 개발과 개선 때문에 Notecraft를 정말 좋아하고 있습니다."
+    },
+    "cmp:onenote:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:onenote:fb[1].q[2].text": {
+      "h": "6fce35d47664",
+      "t": "가져온 뒤 NoteCraft에는 원본 내용 일부만 들어 있습니다. 텍스트, 링크, 이미지 일부가 없습니다"
+    },
+    "cmp:onenote:fb[1].q[2].source": {
+      "h": "b01f0a7f4587",
+      "t": "GitHub, 2026, 이전 버전에 대해"
+    },
+    "cmp:onenote:qa[0][0]": {
+      "h": "e842b3ae54f6",
+      "t": "OneNote는 무료인가요?"
+    },
+    "cmp:onenote:qa[0][1]": {
+      "h": "4dc687b8e7d4",
+      "t": "네. 웹용 OneNote는 Microsoft 계정으로 무료입니다."
+    },
+    "cmp:onenote:qa[0][2]": {
+      "h": "6f3b27e34c64",
+      "t": "OneNote"
+    },
+    "cmp:onenote:qa[1][0]": {
+      "h": "7919e59a10c9",
+      "t": "무료 앱이 OneNote 파일을 열 수 있나요?"
+    },
+    "cmp:onenote:qa[1][1]": {
+      "h": "5b753e498569",
+      "t": "네. 컴퓨터용 NoteCraft 앱은 OneNote 섹션과 노트북 전체를 열지만 펜 자국은 어긋날 수 있습니다."
+    },
+    "cmp:onenote:qa[1][2]": {
+      "h": "90e754cb0768",
+      "t": "GitHub의 NoteCraft"
+    },
+    "cmp:onenote:qa[2][0]": {
+      "h": "ba87e1ea5329",
+      "t": "최고의 무료 OneNote 대안은 무엇인가요?"
+    },
+    "cmp:onenote:qa[2][1]": {
+      "h": "9e777d7c3063",
+      "t": "오래된 노트북이 있거나 OneNote 레이아웃을 좋아한다면 NoteCraft 자체 데스크톱 앱입니다. 새 출발에는 AFFiNE입니다."
+    },
+    "cmp:onenote:qa[2][2]": {
+      "h": "7cadf54261fb",
+      "t": "기능별 NoteCraft"
+    },
+    "cmp:onenote:qa[3][0]": {
+      "h": "544817d417bc",
+      "t": "직장에서 OneNote 노트북을 내보낼 수 있나요?"
+    },
+    "cmp:onenote:qa[3][1]": {
+      "h": "dd59cfe426ff",
+      "t": "웹 버전에서는 안 됩니다. 내보내기는 개인 OneDrive 노트북에서만 작동하고 직장이나 학교 계정 것은 아닙니다. 업무 노트를 개인 계정으로 옮기기 전에 회사에 물어보세요."
+    },
+    "cmp:onenote:qa[3][2]": {
+      "h": "6d20ccdbd48c",
+      "t": "Microsoft 노트북 내보내기 한도"
+    },
+    "cmp:onenote:qa[4][0]": {
+      "h": "0a7d94a04407",
+      "t": "NoteCraft는 중요한 노트에 안전한가요?"
+    },
+    "cmp:onenote:qa[4][1]": {
+      "h": "694843215643",
+      "t": "백업을 두세요. 초기 소프트웨어라 제작자도 그렇게 말합니다. 노트를 복사할 수 있는 보통 파일로 저장하는 NoteCraft 자체 데스크톱 앱에서 더 쉽습니다. Agent-Native 버전은 앱 안에 노트를 보관하고 거기서 노트북을 내보내지 못했습니다."
+    },
+    "cmp:onenote:qa[4][2]": {
+      "h": "6108bf063147",
+      "t": "없는 기능 관련 NoteCraft 설명"
+    },
+    "gr:alternatives/onenote:AFFiNE:Compatibility.s": {
+      "h": "176e9135483f",
+      "t": "OneNote 섹션을 가져오는 방법은 찾았지만 편집 가능한 노트북을 되돌려보내는 방법은 찾지 못했습니다."
+    },
+    "gr:alternatives/onenote:AFFiNE:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트 불가"
+    },
+    "gr:alternatives/onenote:AFFiNE:Performance.s": {
+      "h": "d449fa7bcba4",
+      "t": "앱마다 같은 노트북을 설정하지 않아 시간을 재지 않았습니다."
+    },
+    "gr:alternatives/onenote:AFFiNE:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트 불가"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Compatibility.s": {
+      "h": "8dc4c7721a68",
+      "t": "쓸 수 있는 다른 사람 OneNote 노트북이 20개 없어 등급을 매기지 않았습니다."
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Development.s": {
+      "h": "a881f036cec1",
+      "t": "OneNote 날짜 있는 출시 1년치를 확인하지 못했습니다."
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Features.s": {
+      "h": "d5db78109041",
+      "t": "공정한 등급을 줄 만큼 기능을 충분히 확인하지 못했습니다."
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트 불가"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Overall.s": {
+      "h": "4d4454d71255",
+      "t": "기능을 충분히 확인하거나 내보낸 노트북을 테스트하지 못해 OneNote 종합 등급을 줄 수 없었습니다."
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트 불가"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Performance.s": {
+      "h": "d449fa7bcba4",
+      "t": "앱마다 같은 노트북을 설정하지 않아 시간을 재지 않았습니다."
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트 불가"
+    },
+    "gr:alternatives/onenote:NoteCraft:Compatibility.s": {
+      "h": "176e9135483f",
+      "t": "OneNote 섹션을 가져오는 방법은 찾았지만 편집 가능한 노트북을 되돌려보내는 방법은 찾지 못했습니다."
+    },
+    "gr:alternatives/onenote:NoteCraft:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트 불가"
+    },
+    "gr:alternatives/onenote:NoteCraft:Performance.s": {
+      "h": "d449fa7bcba4",
+      "t": "앱마다 같은 노트북을 설정하지 않아 시간을 재지 않았습니다."
+    },
+    "gr:alternatives/onenote:NoteCraft:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트 불가"
+    },
+    "gr:alternatives/onenote:NoteCraft:User feedback.s": {
+      "h": "2bf903c44c00",
+      "t": "NoteCraft 사용자 피드백 등급에 필요한 직접 경험 의견 40개를 아직 확인하지 못했습니다."
+    },
+    "gr:alternatives/onenote:NoteCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서 부족"
+    }
+  }
+}

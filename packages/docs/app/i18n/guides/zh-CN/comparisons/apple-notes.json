@@ -1,0 +1,552 @@
+{
+  "units": {
+    "alt:apple-notes:lead": {
+      "h": "0ebfb4a14953",
+      "t": "Apple Notes 能装购物清单、手绘草图和收据扫描。如果你想把笔记放在自己服务器上，**Memos** 或 **AFFiNE** 能顶替它吗？"
+    },
+    "alt:apple-notes:overview": {
+      "h": "950b98862ec1",
+      "t": "Memos 给你一个你控制的电脑上快速笔记流。AFFiNE 让你把页面变成白板。**Apple Notes 是那个扫纸、和家人共享清单的**，它一次只把一条笔记存成 Markdown，所以搬大收藏要一阵。"
+    },
+    "alt:apple-notes:orig.intro": {
+      "h": "6adcd38923b1",
+      "t": "Apple Notes 是每台 Mac、iPhone 和 iPad 自带的笔记应用。"
+    },
+    "alt:apple-notes:orig.slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Mac 上 Apple Notes，清单两项已打勾，上方是灯塔照片"
+    },
+    "alt:apple-notes:orig.slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notes 选中 #coast 和 #packing，两条匹配笔记，星期五海边和星期六野餐"
+    },
+    "alt:apple-notes:orig.rev.intro": {
+      "h": "156565f50dc0",
+      "t": "Apple Notes 把笔记放在文件夹里。你还能给笔记打标签、连到另一条或锁定。"
+    },
+    "alt:apple-notes:orig.rev.good[0]": {
+      "h": "69cecf246bc6",
+      "t": "**能在扫描里搜。** 查一家店名，就能找到你扫进 Apple Notes 的收据。"
+    },
+    "alt:apple-notes:orig.rev.good[1]": {
+      "h": "a1bb08bf19a5",
+      "t": "**不只是打字。** 扫纸、手绘或录音，笔记里直接得到转写稿。"
+    },
+    "alt:apple-notes:orig.rev.good[2]": {
+      "h": "7a25501b44a3",
+      "t": "**家人能帮清单。** 邀请他们到一条笔记，他们能加东西、打勾。"
+    },
+    "alt:apple-notes:orig.rev.bad[0]": {
+      "h": "7ba6afd1283c",
+      "t": "**导出一次一条。** 在 Mac 上你能把一条笔记存为 PDF 或 Markdown。"
+    },
+    "alt:apple-notes:orig.rev.bad[1]": {
+      "h": "701ab6b235e6",
+      "t": "**留心重叠编辑。** 有人说他和妻子同时编辑购物清单时搞乱了。"
+    },
+    "alt:apple-notes:orig.rev.q[0].text": {
+      "h": "665b8de56a5b",
+      "t": "我爱 Apple Notes，因为它简单，在 Apple 生态里“就是能用”。和家人共享容易，笔记跨设备更新，等等。"
+    },
+    "alt:apple-notes:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:apple-notes:orig.rev.q[1].text": {
+      "h": "99e66d46e8c4",
+      "t": "我用它和妻子共享购物清单之类的。如果她同时编辑东西，就会搞乱。"
+    },
+    "alt:apple-notes:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:apple-notes:orig.rev.qa[0].q": {
+      "h": "2b6101f9fb25",
+      "t": "能试别的 app 还能回来吗？"
+    },
+    "alt:apple-notes:orig.rev.qa[0].a": {
+      "h": "5309adafe7a8",
+      "t": "可以。试的时候把旧笔记留在原地。Apple 指南说 Notes 能导入一文件夹 Markdown 文件并保留子文件夹。删任何副本前先确认笔记都到了。"
+    },
+    "alt:apple-notes:orig.rev.qa[0].sources[0]": {
+      "h": "416bf2a34dfe",
+      "t": "Apple 指南"
+    },
+    "alt:apple-notes:app:affine.intro": {
+      "h": "8ef98c433e4b",
+      "t": "AFFiNE 是免费工作区，页面能在白板和回来之间转。"
+    },
+    "alt:apple-notes:app:affine.slides[0].alt": {
+      "h": "ac91f1570ec6",
+      "t": "AFFiNE 里叫 Spring launch plan 的白板，三条彩色笔记、清单、一张老巴士照片和三方框箭头连接"
+    },
+    "alt:apple-notes:app:affine.slides[0].caption": {
+      "h": "968eb461a96e",
+      "t": "发布计划是虚构的。"
+    },
+    "alt:apple-notes:app:affine.slides[0].credit.text": {
+      "h": "a161a99eaa69",
+      "t": "照片：Pablo Garcia Saldaña, CC0"
+    },
+    "alt:apple-notes:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "AFFiNE 里叫 Spring catalogue plan 的页面，清单、小价目表和一张老巴士照片"
+    },
+    "alt:apple-notes:app:affine.slides[1].caption": {
+      "h": "b221f27506ae",
+      "t": "这个目录计划是我们编的，包括供应商和价格。"
+    },
+    "alt:apple-notes:app:affine.slides[1].credit.text": {
+      "h": "a161a99eaa69",
+      "t": "照片：Pablo Garcia Saldaña, CC0"
+    },
+    "alt:apple-notes:app:affine.rev.intro": {
+      "h": "7862165244b4",
+      "t": "AFFiNE 把文档和白板配对：页面放细节，白板勾勒它们怎么拼起来。"
+    },
+    "alt:apple-notes:app:affine.rev.good[0]": {
+      "h": "7761cc35a7b8",
+      "t": "**AFFiNE 在 Windows、Linux 和 Android 跑。** 还有 Mac 和 iPhone 应用。"
+    },
+    "alt:apple-notes:app:affine.rev.good[1]": {
+      "h": "a631c66c431f",
+      "t": "**速记能长成计划。** 厨房改造一行可以多一张报价表，再到白板展开画房间。"
+    },
+    "alt:apple-notes:app:affine.rev.bad[0]": {
+      "h": "05857f937435",
+      "t": "**同步需要设置。** 登录并打开同步后，手机和电脑才出现同一笔记。"
+    },
+    "alt:apple-notes:app:affine.rev.bad[1]": {
+      "h": "937e046bb106",
+      "t": "**照片和 PDF 会塞满免费云套餐。** 只存你电脑的笔记没有上限。免费同步有 10 GB，不接超过 10 MB 的文件，覆盖三台设备，一个人就能用完。"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].q": {
+      "h": "ad61e60658f3",
+      "t": "能把 Apple Notes 带进 AFFiNE 吗？"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].a": {
+      "h": "42d53bab3387",
+      "t": "在 Mac 上，你能把笔记存成 Markdown，一次一条。我们测的 20 条没有一条过。要过，笔记必须在 AFFiNE 看起来对、保留小编辑、回到 Apple Notes 后看起来还对。一条 AFFiNE 压根没建文档。先试几条，原件留在 Apple Notes。"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
+      "h": "416bf2a34dfe",
+      "t": "Apple 指南"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].sources[1]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE 下载页"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].q": {
+      "h": "559af9c9e336",
+      "t": "家人能在 AFFiNE 共享清单吗？"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].a": {
+      "h": "8a3de90b115c",
+      "t": "可以，你打开 AFFiNE 云之后。三人免费共享一个工作区。每个人需要账户。如果他们都用 Apple 设备，Apple Notes 邀请更省事。"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].sources[0]": {
+      "h": "18405e739cf2",
+      "t": "AFFiNE 定价"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].q": {
+      "h": "f3d401474554",
+      "t": "AFFiNE 断网能用吗？"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].a": {
+      "h": "e5bdcf0507df",
+      "t": "可以。桌面应用无需账户离线工作。"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE 下载页"
+    },
+    "alt:apple-notes:app:memos.intro": {
+      "h": "0c1218a5874f",
+      "t": "Memos 是免费私密的速记处，像个人信息流来读。"
+    },
+    "alt:apple-notes:app:memos.slides[0].alt": {
+      "h": "234bdb17270d",
+      "t": "Memos 公开演示时间线，左侧标签和日历。信息流往下滚到 Point Reyes 日落草图笔记和引言笔记，再滚回顶部。"
+    },
+    "alt:apple-notes:app:memos.slides[0].clip.alt": {
+      "h": "234bdb17270d",
+      "t": "Memos 公开演示时间线，左侧标签和日历。信息流往下滚到 Point Reyes 日落草图笔记和引言笔记，再滚回顶部。"
+    },
+    "alt:apple-notes:app:memos.slides[1].alt": {
+      "h": "319c4f6d6fad",
+      "t": "Memos 一条笔记 Balcony garden, first jobs，三个任务清单，侧栏标签 garden 和 spring"
+    },
+    "alt:apple-notes:app:memos.slides[1].caption": {
+      "h": "ddcd59f5abca",
+      "t": "Memos 26.11.3，虚构笔记。"
+    },
+    "alt:apple-notes:app:memos.slides[2].alt": {
+      "h": "27c398a9584c",
+      "t": "Agent-Native 里 Memos 按“notebook”过滤，匹配文具店笔记，词高亮，侧栏有标签"
+    },
+    "alt:apple-notes:app:memos.rev.intro": {
+      "h": "0b7a31e78fed",
+      "t": "Memos 是短笔记流。你能在自己电脑跑它，在浏览器打开。"
+    },
+    "alt:apple-notes:app:memos.rev.good[0]": {
+      "h": "351c4483ca2c",
+      "t": "**用标签找相关笔记。** 食谱上如 #dinner 的标签，找食材时把搜索收窄到那个标签。"
+    },
+    "alt:apple-notes:app:memos.rev.good[1]": {
+      "h": "58f5b64a17f3",
+      "t": "**笔记在 Memos 外也能读。** 它的导出格式每条存 Markdown 文件，附件单独存。"
+    },
+    "alt:apple-notes:app:memos.rev.bad[0]": {
+      "h": "688d8fbc17e9",
+      "t": "**共享清单很弱。** 一位 Memos 用户报告，和他共享清单的人点不了勾。"
+    },
+    "alt:apple-notes:app:memos.rev.bad[1]": {
+      "h": "3f03cbdf7d16",
+      "t": "**得你自己守着它跑。** 更新前数据库和附件备份很重要，导出还丢账户和设置。"
+    },
+    "alt:apple-notes:app:memos.rev.q[0].text": {
+      "h": "0925073638b3",
+      "t": "这是我第一个全投入的笔记应用，它好像把时间当一等公民。"
+    },
+    "alt:apple-notes:app:memos.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:apple-notes:app:memos.rev.q[1].text": {
+      "h": "b40eb3af4432",
+      "t": "memos 是 FOSS，我在自己机器上跑，不用信任你。"
+    },
+    "alt:apple-notes:app:memos.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:apple-notes:app:memos.rev.q[2].text": {
+      "h": "97c461806344",
+      "t": "最近发现，我 memos 实例上其他用户改不了我共享给他们的笔记。他们连清单打勾都点不了。"
+    },
+    "alt:apple-notes:app:memos.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:apple-notes:app:memos.rev.q[3].text": {
+      "h": "477b9f574f15",
+      "t": "这让我很难找到我的笔记。"
+    },
+    "alt:apple-notes:app:memos.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].q": {
+      "h": "a50b92f71b9c",
+      "t": "能把 Apple Notes 搬进 Memos 吗？"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].a": {
+      "h": "137d3bfd428f",
+      "t": "不能直接。Memos 导入页要 Memos 导出的 ZIP 文件，我们在其文档里没找到导入 Apple Notes 的办法。少数笔记，在 Mac 的 Apple Notes 里选 Edit > Copy as Markdown，把文本粘进新备忘。照片和其他附件单独搬。"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Memos 文档"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].q": {
+      "h": "eeee36431923",
+      "t": "能在手机上看我的 Memos 笔记吗？"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].a": {
+      "h": "bd32bd24c39a",
+      "t": "可以，在浏览器里，只要手机能连上跑 Memos 的电脑。如果那台电脑在家里关机，你的笔记也关了。Agent-Native 版只在一台 Mac 上，所以到不了你手机。"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Memos 文档"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].sources[1]": {
+      "h": "1cb6b36b0905",
+      "t": "应用页面"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].q": {
+      "h": "b50fae5335b1",
+      "t": "我在 Memos 里的笔记私密吗？"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].a": {
+      "h": "b968c24aab3f",
+      "t": "看谁在跑它。跑 Memos 服务器的人能读上面的私密笔记。"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Memos 文档"
+    },
+    "alt:apple-notes:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "访问 AFFiNE"
+    },
+    "alt:apple-notes:compat.heading": {
+      "h": "adb2975b3d72",
+      "t": "能把 Apple Notes 带走吗？"
+    },
+    "alt:apple-notes:compat.body": {
+      "h": "fe2038677666",
+      "t": "**原件留在 Apple Notes。** 搬其余前，先对比一两份副本的文本、清单和图片。"
+    },
+    "alt:apple-notes:compat.evidence": {
+      "h": "5153565476aa",
+      "t": "Memos 关于导出和导入"
+    },
+    "alt:apple-notes:compat.table.takeaway": {
+      "h": "fb7d3ee610ab",
+      "t": "先导出几条，副本核查通过前把原件留在 Apple Notes。"
+    },
+    "alt:apple-notes:compat.table.col[0]": {
+      "h": "0471e90c3651",
+      "t": "笔记（Markdown 导出）"
+    },
+    "alt:apple-notes:compat.table.col[1]": {
+      "h": "4a1782cdd3ff",
+      "t": "回到 Apple Notes"
+    },
+    "alt:apple-notes:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "预期效果"
+    },
+    "alt:apple-notes:compat.table.row[0].c[0]": {
+      "h": "05eefb89d3cb",
+      "t": "一次一条"
+    },
+    "alt:apple-notes:compat.table.row[0].c[1]": {
+      "h": "6e1eb5dfc81b",
+      "t": "20 条笔记通过 0 条"
+    },
+    "alt:apple-notes:compat.table.row[0].c[2]": {
+      "h": "265bde409073",
+      "t": "我们测的 20 条没有一条过。要过，笔记必须在 AFFiNE 看起来对、保留小编辑、回到 Apple Notes 后看起来还对。一条 AFFiNE 压根没建文档。"
+    },
+    "alt:apple-notes:compat.table.row[1].c[0]": {
+      "h": "b2adb9b14518",
+      "t": "没找到直接导入"
+    },
+    "alt:apple-notes:compat.table.row[1].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "未试"
+    },
+    "alt:apple-notes:compat.table.row[1].c[2]": {
+      "h": "698f6a0605ce",
+      "t": "Memos 要 Memos 导出的 ZIP 文件。少数 Apple Notes，在 Mac 上选 Edit > Copy as Markdown，把文本粘进新备忘。我们没试这办法。附件自己的副本自己留。"
+    },
+    "alt:apple-notes:cred[0].text": {
+      "h": "8b0b747990bb",
+      "t": "AFFiNE 白板和页面图片：发布计划是虚构的，含供应商和价格的目录计划也是虚构的。"
+    },
+    "alt:apple-notes:cred[1].text": {
+      "h": "fe5b8f7cfa8d",
+      "t": "Memos 截图：Memos 26.11.3 里虚构笔记（第一张）和 Agent-Native 版 Memos 里（第二张）。"
+    },
+    "orig:apple-notes:plans": {
+      "h": "525137320cbd",
+      "t": "Apple Notes 每台 Mac、iPhone 和 iPad 免费。额外 iCloud 存储另付费。核查于 2026 年 12 月。"
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "看 Apple Notes 替代品"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Mac 上 Apple Notes，清单两项已打勾，上方是灯塔照片"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notes 选中 #coast 和 #packing，两条匹配笔记，星期五海边和星期六野餐"
+    },
+    "cmp:apple-notes:takeaway": {
+      "h": "86cb2f0d40e2",
+      "t": "**换到 Memos：**如果你想要自己服务器上的私密笔记流，而且乐意运行它。\n\n**换到 AFFiNE：**如果你也用 Windows 或 Android，或者笔记老变成项目。\n\n**谁该留在 Apple Notes？** 大多数有 iPhone 和 Mac 的人。它免费，已经在那，还能扫描、录音、手写。我们这里没有一样全做到。如果唯一担心是被锁住，请每年几次把最重要笔记导出为 Markdown。"
+    },
+    "cmp:apple-notes:method": {
+      "h": "7be2d3bbedf1",
+      "t": "因为无法确认 Windows 和 Linux 使用、离线使用，或在自己服务器保留笔记，我们去掉了 Apple Notes 的“功能”评分。\n\n因为 Apple 安全更新给的是 macOS 发布日期，不说 Notes 何时改了，我们去掉了 Apple Notes 的“开发”评分。\n\n排除预览版、移动更新和没有发行说明的版本号后，AFFiNE 的“开发”评分从 C 降到 D。\n\nMemos 我们用了其文档、已发表代码和用户报告。它的图片是我们自己 26.11.3 版虚构笔记。我们自己在 Mac 上 0.27.4 版做了 AFFiNE 图里的白板和页面。\n\n在 Mac 上，我们把别人以开放许可发表的 Markdown 文章导入 Apple Notes。每条导出为 Markdown。能在 AFFiNE 0.27.4 桌面应用打开的 19 条，我们改了第一个标题，试着把编辑后的 Markdown 导回 Apple Notes 4.13。\n\n我们测的 20 条没有一条过。要过，笔记必须在 AFFiNE 看起来对、保留小编辑、回到 Apple Notes 后看起来还对。一条 AFFiNE 压根没建文档。其他 19 条在编辑前在 AFFiNE 就不对。比如有些笔记单词粘一起。\n\n我们试的 22 篇文章有两篇五分钟内没出现在 Apple Notes 里。我们用预先选好的备选文章替换。那时 AFFiNE 还没打开任何文章。我们排除了顶部有设置区块、表格正下方有 ::: 开头行、或列表编号大于 99999 的文章，因为怀疑这些会让 Apple Notes 导入不了。\n\n标题在 AFFiNE 全部 19 条和我们能检查的全部 18 条回程里都出现两次。决定是否通过时，我们忽略了重复标题。一条，Apple Notes 里五分钟内没出现新副本。AI 模型运行测试并评判图片，每条笔记两个模型单独评。19 条里，其中一个和运行测试的模型同家族，只是设置不同。\n\n我们用了 Apple 的 App Store 描述、其 Mac 导入导出指南和使用者报告。我们在 Mac 的 Apple Notes 4.13 里做了清单、打了标签笔记，还做了标题、粗体和项目列表。\n\n每条报告是一个人描述自己使用。每应用用户反馈来源列在其报告旁。缺陷报告列表永不评分，因为人们出问题才去那。"
+    },
+    "cmp:apple-notes:row:search.note": {
+      "h": "7ae73b9873e1",
+      "t": "Apple Notes 能搜扫描文档里的文字。"
+    },
+    "cmp:apple-notes:row:folders.note": {
+      "h": "913c59ff69c3",
+      "t": "Memos 有 Spaces，把笔记组分开，但里面没有文件夹。"
+    },
+    "cmp:apple-notes:row:same-notes-everywhere.note": {
+      "h": "1b313c885b5a",
+      "t": "打开同步后改动自己出现在你其他设备。AFFiNE 免费云套餐覆盖最多 3 台登录设备，我们提供的 Memos 副本把笔记留在同一台 Mac。"
+    },
+    "cmp:apple-notes:row:format-text.note": {
+      "h": "d6a4071bd8de",
+      "t": "三者都有标题、粗体和列表。Memos 除了 Markdown 还有格式化工具栏和快捷键。"
+    },
+    "cmp:apple-notes:row:offline.note": {
+      "h": "728f459931d6",
+      "t": "Memos 需要连上它运行的电脑。Moe Memos，一个别人做的手机应用，能离线。"
+    },
+    "cmp:apple-notes:row:handwriting.note": {
+      "h": "00bacc19d0ef",
+      "t": "在 Memos 里，你在单独草图里画，不在笔记里。AFFiNE 的笔在白板上。在 AFFiNE 手机平板应用里，那里画图默认关着，在实验功能里打开才行。"
+    },
+    "cmp:apple-notes:row:record-audio.note": {
+      "h": "cc0490461169",
+      "t": "Apple Notes 还会把说的话写出来。Memos 也能，如果管理员接了 AI 服务。AFFiNE 能录会议，仅 Mac。"
+    },
+    "cmp:apple-notes:row:scan.note": {
+      "h": "ecc059db350f",
+      "t": "Apple Notes 能用 iPhone 或 iPad 扫。另两个你能加照片。"
+    },
+    "cmp:apple-notes:row:lock-note.note": {
+      "h": "3b3175f8990a",
+      "t": "跑 Memos 服务器的人能读上面的私密笔记。AFFiNE 2026 年 5 月拒绝了一个加密码锁定区块的提案。"
+    },
+    "cmp:apple-notes:row:shared-list.note": {
+      "h": "1dbb8bea3e6b",
+      "t": "一位 Memos 用户报告，共享清单的人点不了勾。AFFiNE 需要它的云或你自己的服务器。"
+    },
+    "cmp:apple-notes:row:import-folder.note": {
+      "h": "683f29c6db43",
+      "t": "Apple 指南说 Notes 能导入一文件夹 Markdown 文件。AFFiNE 桌面应用能一次选多个 Markdown 文件。Memos 记录了如何恢复它自己的备份。"
+    },
+    "cmp:apple-notes:row:save-all.note": {
+      "h": "f1d17f541cbb",
+      "t": "Apple 指南描述一次导出一条。Memos 导出格式用 Markdown 文件存笔记，单独文件存附件。AFFiNE 把单页存为普通文件。桌面应用能把整个工作区备份成 AFFiNE 自己格式的文件。"
+    },
+    "cmp:apple-notes:row:phone-apps.note": {
+      "h": "bacfaf0f2606",
+      "t": "Apple 列了 iPhone 和 iPad 的 Notes。Memos 在手机浏览器打开，别人为它做手机应用。"
+    },
+    "cmp:apple-notes:row:no-server.note": {
+      "h": "93f72fe21886",
+      "t": "完整版 Memos 你自己跑。Agent-Native 版把笔记留在同一台 Mac。"
+    },
+    "cmp:apple-notes:row:own-server.note": {
+      "h": "52279cbfb020",
+      "t": "完整版 Memos 跑在你自己服务器。Agent-Native 版把笔记留在同一台 Mac。AFFiNE 服务器是单独版你自己装。最多十人免费。"
+    },
+    "cmp:apple-notes:row:open-source.note": {
+      "h": "90677956a249",
+      "t": "AFFiNE 编辑器开源。它的服务器和桌面应用一些原生代码有单独许可。"
+    },
+    "cmp:apple-notes:fb[0].love": {
+      "h": "12066e48387a",
+      "t": "**Apple Notes 让 iPhone、iPad 和 Mac 同步。** 有人说它“跨设备完美工作”。"
+    },
+    "cmp:apple-notes:fb[0].miss": {
+      "h": "ba5729043c78",
+      "t": "**同时编辑共享清单。** 有人说两人同时做时自己的“会搞乱”。"
+    },
+    "cmp:apple-notes:fb[0].q[0].text": {
+      "h": "69e1fb16e09c",
+      "t": "Apple Notes 和 Reminders 干得挺好，跨设备完美工作"
+    },
+    "cmp:apple-notes:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:apple-notes:fb[0].q[1].text": {
+      "h": "99e66d46e8c4",
+      "t": "我用它和妻子共享购物清单之类的。如果她同时编辑东西，就会搞乱。"
+    },
+    "cmp:apple-notes:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:apple-notes:fb[2].love": {
+      "h": "ced43c1ab5c6",
+      "t": "**Memos 围绕时间建。** 有人说这是他们第一个全投入、把时间放正中间的笔记应用。"
+    },
+    "cmp:apple-notes:fb[2].miss": {
+      "h": "bb1b1c0e3917",
+      "t": "**共享清单和更容易找笔记。** 有人说别人在他共享的清单上点不了勾。另一人觉得长滚动里旧笔记难找。"
+    },
+    "cmp:apple-notes:fb[2].q[0].text": {
+      "h": "22542ba65212",
+      "t": "我最近用 https://www.usememos.com/，这个概念让我共鸣。这是第一个我全投入的笔记应用，好像把时间当一等公民"
+    },
+    "cmp:apple-notes:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:apple-notes:fb[2].q[1].text": {
+      "h": "971c46bbedec",
+      "t": "最近发现，我 memos 实例上其他用户改不了我共享给他们的笔记。他们连清单打勾都点不了。"
+    },
+    "cmp:apple-notes:fb[2].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:apple-notes:fb[2].q[2].text": {
+      "h": "2d7e6c10c332",
+      "t": "我没有全部笔记的完整列表……只有无限滚动里的大卡片。这让我很难找到我的笔记"
+    },
+    "cmp:apple-notes:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "gr:alternatives/apple-notes:AFFiNE:Performance.s": {
+      "h": "6f1c1d199d98",
+      "t": "我们这里还没给 AFFiNE 计时，因为 Apple Notes 测试没有以速度评级结束。"
+    },
+    "gr:alternatives/apple-notes:AFFiNE:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Compatibility.s": {
+      "h": "888cba28dacd",
+      "t": "我们在这里没给 Apple Notes 评分，因为测试检查的是它的笔记经 AFFiNE 来回怎么样。"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Development.s": {
+      "h": "fda59cbf897b",
+      "t": "Apple 安全更新给 macOS 日期，但不告诉我们 Apple Notes 何时改了。"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Development.st": {
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Features.s": {
+      "h": "d5db78109041",
+      "t": "我们无法确认足够多的它功能给公平评分。"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Overall.s": {
+      "h": "2dc0263dfce2",
+      "t": "我们无法核实足够多的功能，或测试足够多的导出笔记给 Apple Notes 总体评分。"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Performance.s": {
+      "h": "b16bdb85c618",
+      "t": "我们还没对 Apple Notes 和 Memos 速度评分。10,000 条笔记试跑中，我们找不到三项够长、能公平计时的活。"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "gr:alternatives/apple-notes:Memos:Compatibility.s": {
+      "h": "2f8c45a3b91b",
+      "t": "Memos 导入页要 Memos 导出的 ZIP 文件。我们在那里没找到带进 Apple Notes 笔记的办法。"
+    },
+    "gr:alternatives/apple-notes:Memos:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/apple-notes:Memos:Performance.s": {
+      "h": "b16bdb85c618",
+      "t": "我们还没对 Apple Notes 和 Memos 速度评分。10,000 条笔记试跑中，我们找不到三项够长、能公平计时的活。"
+    },
+    "gr:alternatives/apple-notes:Memos:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
+    }
+  }
+}

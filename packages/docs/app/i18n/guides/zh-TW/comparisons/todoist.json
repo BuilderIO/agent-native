@@ -1,0 +1,592 @@
+{
+  "units": {
+    "alt:todoist:lead": {
+      "h": "bdb08032c8e9",
+      "t": "輸入「call the framer every other Tuesday」，Todoist 就會把它變成一項重複任務。**Super Productivity** 能幫你把這通電話排進忙碌的一天嗎？還是你更想在 **Vikunja** 裡跟別人共用專案？"
+    },
+    "alt:todoist:overview": {
+      "h": "518b9fa9779b",
+      "t": "Super Productivity 為每項任務加上計時器，並為每天排出計畫，任務就存放在你自己的裝置上。Vikunja 支援與他人共用專案。兩款應用程式都有 Todoist 匯入工具，但我們尚未搬移過真實帳戶。匯入後請檢查日期、重複規則和標籤。"
+    },
+    "alt:todoist:orig.intro": {
+      "h": "64ea71131212",
+      "t": "Todoist 是待辦事項清單，會把你輸入的一句話變成一項有日期的任務。"
+    },
+    "alt:todoist:orig.rev.intro": {
+      "h": "74591c374ee5",
+      "t": "Todoist 是你輸入句子的簡單清單。寫下「water the plants every Friday」，你就得到一項日期已設好的重複任務。接著，它在「Today」視圖中彙集所有專案中到期的事項，讓你可以忽略其他一切直到明天。"
+    },
+    "alt:todoist:orig.rev.good[0]": {
+      "h": "4cfd12212ec5",
+      "t": "**新增任務只要一句話。**日期、時間和重複規則都能寫在同一行，精細到「every third Friday」這種寫法。"
+    },
+    "alt:todoist:orig.rev.good[1]": {
+      "h": "a2f61cc21113",
+      "t": "**它會替你記住。**有人說，讓他們留在 Todoist 的正是重複任務和很久以後的事項。"
+    },
+    "alt:todoist:orig.rev.good[2]": {
+      "h": "7206a994f309",
+      "t": "**你可以用說的建立清單。**Todoist 的 Ramble 模式會在你說話時聆聽，並把你說的話拆成一項項任務。免費方案每月包含十次工作階段，與 Todoist 其他攫取工具共用額度。"
+    },
+    "alt:todoist:orig.rev.bad[0]": {
+      "h": "9251d61d74e5",
+      "t": "**你很快就會用完專案額度。**免費方案最多五個個人專案和五個團隊專案，專案裡的專案也算在內。"
+    },
+    "alt:todoist:orig.rev.bad[1]": {
+      "h": "be86476b2f58",
+      "t": "**你無法把任務藏起來直到該開始的時間。**Todoist 沒有開始日期。它自己的建議是另外新增一項日期較早的「start」任務，如果你規劃好幾個月後的事，這招很快就會讓人不耐煩。"
+    },
+    "alt:todoist:orig.rev.bad[2]": {
+      "h": "8e821477d1a4",
+      "t": "**大型專案會撞到付費也抬不高的天花板。**每個方案中，一個專案可放 300 項未完成任務和 20 個區段。再多就得拆分。"
+    },
+    "alt:todoist:orig.rev.q[0].text": {
+      "h": "c1ec9cd117d4",
+      "t": "讓我離不開 Todoist 的，就是它的重複任務和很久以後的任務。"
+    },
+    "alt:todoist:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:todoist:orig.rev.q[1].text": {
+      "h": "2de32f3ee17d",
+      "t": "我每週花好幾個小時，想辦法繞過 Todoist 沒有開始日期這個問題，哈哈。"
+    },
+    "alt:todoist:orig.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:todoist:orig.rev.qa[0].q": {
+      "h": "6536ed8958d9",
+      "t": "如果我不再付 Todoist Pro 的費用，我的專案會怎樣？"
+    },
+    "alt:todoist:orig.rev.qa[0].a": {
+      "h": "4d3b33c6c42d",
+      "t": "那要看你有多少個。五個個人專案會維持原樣。超過的就變成僅供檢視，你可以讀，但不能修改。"
+    },
+    "alt:todoist:orig.rev.qa[0].sources[0]": {
+      "h": "efafdbd6ceff",
+      "t": "Todoist 的說明頁面"
+    },
+    "alt:todoist:orig.rev.qa[1].q": {
+      "h": "45ea9f04bd80",
+      "t": "Todoist 可以在我任務到期前提醒我嗎？"
+    },
+    "alt:todoist:orig.rev.qa[1].a": {
+      "h": "0566e1f55452",
+      "t": "可以。任何有日期和時間的任務都會自動提醒，在「設定」裡你可以決定提前多久提醒。為單一任務設定不同提醒，則需要 Pro 或 Business。"
+    },
+    "alt:todoist:orig.rev.qa[1].sources[0]": {
+      "h": "efafdbd6ceff",
+      "t": "Todoist 的說明頁面"
+    },
+    "alt:todoist:orig.rev.qa[1].sources[1]": {
+      "h": "efafdbd6ceff",
+      "t": "Todoist 的說明頁面"
+    },
+    "alt:todoist:orig.rev.qa[2].q": {
+      "h": "63bf7cc3356e",
+      "t": "Todoist 支援 Google Calendar 和 Outlook 嗎？"
+    },
+    "alt:todoist:orig.rev.qa[2].a": {
+      "h": "09624c7b3a17",
+      "t": "支援，免費方案也可以連接一個行事曆帳戶。你的活動會出現在「Today」和「即將到來」中，與任務並列。在 Todoist 內把任務拖到週行事曆上是付費功能。"
+    },
+    "alt:todoist:orig.rev.qa[2].sources[0]": {
+      "h": "efafdbd6ceff",
+      "t": "Todoist 的說明頁面"
+    },
+    "alt:todoist:app:super-productivity.intro": {
+      "h": "03d430a22aa9",
+      "t": "Super Productivity 是免費的任務清單，每項任務都有計時器，每天也都有計畫。"
+    },
+    "alt:todoist:app:super-productivity.slides[0].alt": {
+      "h": "2e33db863653",
+      "t": "Super Productivity 的今日清單，有三項虛構任務。指標勾選第一項任務，讓它移到「已完成任務」，再取消勾選，讓它回到「Today」。"
+    },
+    "alt:todoist:app:super-productivity.slides[0].clip.alt": {
+      "h": "2e33db863653",
+      "t": "Super Productivity 的今日清單，有三項虛構任務。指標勾選第一項任務，讓它移到「已完成任務」，再取消勾選，讓它回到「Today」。"
+    },
+    "alt:todoist:app:super-productivity.slides[1].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity「Today」視圖中的三項虛構任務。開啟「Draft field report」的詳細資料面板，將優先級設為 High，再設回 None 並關閉面板。"
+    },
+    "alt:todoist:app:super-productivity.slides[1].caption": {
+      "h": "5e9269fa56b0",
+      "t": "這些任務都是虛構的。"
+    },
+    "alt:todoist:app:super-productivity.slides[1].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity「Today」視圖中的三項虛構任務。開啟「Draft field report」的詳細資料面板，將優先級設為 High，再設回 None 並關閉面板。"
+    },
+    "alt:todoist:app:super-productivity.slides[1].clip.caption": {
+      "h": "5e9269fa56b0",
+      "t": "這些任務都是虛構的。"
+    },
+    "alt:todoist:app:super-productivity.slides[2].alt": {
+      "h": "61cafe0a8937",
+      "t": "Super Productivity 的今日任務，每項都有專案和時間估計，上方是整天的估計總時數"
+    },
+    "alt:todoist:app:super-productivity.slides[2].caption": {
+      "h": "26cfd4e5b126",
+      "t": "Super Productivity 20.3.2 這張圖中的任務都是虛構的。"
+    },
+    "alt:todoist:app:super-productivity.slides[3].alt": {
+      "h": "16cf894a8e7a",
+      "t": "Super Productivity 的規劃器，三天並排，每天的已規劃與可用時數都列出來"
+    },
+    "alt:todoist:app:super-productivity.slides[3].caption": {
+      "h": "fa568ae64843",
+      "t": "這些任務也是虛構的。"
+    },
+    "alt:todoist:app:super-productivity.rev.intro": {
+      "h": "3ae988e534a0",
+      "t": "Super Productivity 是內建碼錶的待辦事項清單。你猜每項任務要花多久，開始時啟動計時器，工作期間它會持續計時。到一天結束時，你不只得到一份完成清單，也能看到時間都花在哪裡。"
+    },
+    "alt:todoist:app:super-productivity.rev.good[0]": {
+      "h": "cecb5f8d49d8",
+      "t": "**你可以看出一天的工作是否排得下。**Super Productivity 的指南指出，規劃器會把你每天的估計時間加總起來。"
+    },
+    "alt:todoist:app:super-productivity.rev.good[1]": {
+      "h": "f21dd871653a",
+      "t": "**所有功能都免費，而且不用帳戶。**重複任務、提醒、計時器和專注工作階段都沒有藏在付費方案後面，因為根本沒有付費方案。"
+    },
+    "alt:todoist:app:super-productivity.rev.good[2]": {
+      "h": "6bd825e881f7",
+      "t": "**你的 Todoist 專案可以一起搬過來。**它的指南指出，匯入工具會帶入未完成的任務、子任務、標籤和到期日。你可以選擇要帶哪些專案，它也絕不會改動 Super Productivity 裡已有的內容。匯入工具需要 Todoist 設定裡的金鑰，而且無法讀取 CSV 檔案。"
+    },
+    "alt:todoist:app:super-productivity.rev.bad[0]": {
+      "h": "d9ded8e64feb",
+      "t": "**Agent-Native 版本不會同步。**如果你想在手機和電腦上用同一份清單，請從 Super Productivity 的網站取得應用程式，並把每台裝置連到同步服務。"
+    },
+    "alt:todoist:app:super-productivity.rev.bad[1]": {
+      "h": "9789869f2c2f",
+      "t": "**搬移時，你的部分順序會被攤平。**原本放在其他專案裡的專案，最後會並排出現，子任務也會失去標籤。"
+    },
+    "alt:todoist:app:super-productivity.rev.bad[2]": {
+      "h": "068b2ed7b435",
+      "t": "**iPhone 應用程式需要你打開它。**你在電腦上設的提醒，只有在 iPhone 上打開應用程式後才會送達。"
+    },
+    "alt:todoist:app:super-productivity.rev.q[0].text": {
+      "h": "c16c57cdf797",
+      "t": "它讓我追蹤時間和規劃每天的工作變得容易多了。"
+    },
+    "alt:todoist:app:super-productivity.rev.q[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "alt:todoist:app:super-productivity.rev.q[1].text": {
+      "h": "5334d4ef9eea",
+      "t": "在專注模式下，最小化應用程式會導致它當機並消失。"
+    },
+    "alt:todoist:app:super-productivity.rev.q[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[0].q": {
+      "h": "22b0fdfdfe0e",
+      "t": "我在 Todoist 的重複任務，到 Super Productivity 還會繼續重複嗎？"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[0].a": {
+      "h": "0d7a7c0a786d",
+      "t": "大致會。以英文寫的規則，例如「every 3 days」或「every Monday and Friday」，會變成重複任務。每小時重複、其他語言的規則，以及子任務上的重複，都只會保留下一個日期，舊規則則會存進任務備註裡。"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[0].sources[0]": {
+      "h": "fa51c1d50053",
+      "t": "Super Productivity 的指南"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].q": {
+      "h": "6905b8e5c158",
+      "t": "我能在手機和電腦上一起用 Super Productivity 嗎？"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].a": {
+      "h": "b30d621cae48",
+      "t": "可以，前提是你已在兩邊都設定好同步。它的製作者說，Dropbox 這條路徑很穩定。他們自己的服務會用只有你持有的密碼加密所有內容，但仍在測試中。Agent-Native 版本會把任務留在同一台電腦上，所以若要用同步，請從 Super Productivity 自己的網站取得應用程式。"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
+      "h": "fa51c1d50053",
+      "t": "Super Productivity 的指南"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].sources[1]": {
+      "h": "1cb6b36b0905",
+      "t": "該應用程式的頁面"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[2].q": {
+      "h": "508889d98e9d",
+      "t": "從 Todoist 匯入時，哪些東西會被留下？"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[2].a": {
+      "h": "6c745e581ef6",
+      "t": "區段、提醒、已完成的任務和附加檔案都不會一起過來，任務指派給的人也不會。優先級只有你在預覽時要求，才會一起帶入。留言會以任務備註的形式出現。"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[2].sources[0]": {
+      "h": "fa51c1d50053",
+      "t": "Super Productivity 的指南"
+    },
+    "alt:todoist:app:vikunja.intro": {
+      "h": "3f2589de2e1b",
+      "t": "Vikunja 是免費的任務應用程式，適合一個人或整個團隊，你可以在自己的伺服器上執行它。"
+    },
+    "alt:todoist:app:vikunja.slides[0].alt": {
+      "h": "588e66a7e159",
+      "t": "Vikunja 以展覽任務作為看板上的卡片"
+    },
+    "alt:todoist:app:vikunja.slides[1].alt": {
+      "h": "e0b62e15486c",
+      "t": "Vikunja 以清單呈現展覽任務"
+    },
+    "alt:todoist:app:vikunja.slides[2].alt": {
+      "h": "f0ac7fa97c24",
+      "t": "Vikunja 中十項展覽任務，12 月 21 日到 30 日以時間軸列呈現"
+    },
+    "alt:todoist:app:vikunja.slides[3].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja 以表格呈現展覽任務"
+    },
+    "alt:todoist:app:vikunja.rev.intro": {
+      "h": "aa7a0c02c814",
+      "t": "Vikunja 更像小型專案看板，而不是口袋裡的待辦事項清單。你在瀏覽器中開啟專案。它在伺服器上執行，可以是你的伺服器，也可以是製作者代為維護的伺服器，按月收費。"
+    },
+    "alt:todoist:app:vikunja.rev.good[0]": {
+      "h": "07b43399a143",
+      "t": "**你可以用連結分享專案。**訪客不需要帳戶。要在 Vikunja 的託管服務上指派任務給隊友，請選擇 Family 或 Organization 方案。"
+    },
+    "alt:todoist:app:vikunja.rev.good[1]": {
+      "h": "404d1a7d7d77",
+      "t": "**你仍然可以用說話的方式輸入任務。**輸入「every 2 weeks」或「next monday at 10:00」，Vikunja 就會設定重複規則、日期與時間，並抓出標籤和一個優先級。"
+    },
+    "alt:todoist:app:vikunja.rev.good[2]": {
+      "h": "e47a827b703e",
+      "t": "**你可以在自己的伺服器上免費執行它。**在自有伺服器上，專案、任務和人員數量都不限。內建計時器等少數額外功能，需要還在私人測試中的付費附加元件。"
+    },
+    "alt:todoist:app:vikunja.rev.bad[0]": {
+      "h": "ff3abbff4c0a",
+      "t": "**得有人讓伺服器持續運作。**更新和備份要由你處理。如果你不想管，託管服務一人每月 €4 起，五口之家則是每月 €10。"
+    },
+    "alt:todoist:app:vikunja.rev.bad[1]": {
+      "h": "70760cb7f7ea",
+      "t": "**它還沒準備好陪你上手機。**Android 應用程式是測試版，iPhone 版還在路上。在那之前，你只能在手機瀏覽器中使用它。"
+    },
+    "alt:todoist:app:vikunja.rev.bad[2]": {
+      "h": "828ab00b1fe3",
+      "t": "**重複任務比 Todoist 的簡單。**它可以每兩週重複一次，或每月 15 日重複一次。「Every two weeks on Tuesday」和「the first Tuesday of the month」還無法使用。輸入「every 2 weeks」也會把今天設為到期日。"
+    },
+    "alt:todoist:app:vikunja.rev.q[0].text": {
+      "h": "c358c90413c3",
+      "t": "幾年前我轉到「自行託管」Vikunja 之後，就沒有真正回頭看過。"
+    },
+    "alt:todoist:app:vikunja.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:todoist:app:vikunja.rev.q[1].text": {
+      "h": "6ee2a50ca77c",
+      "t": "我也在本機為自己使用 Vikunja，但使用者體驗真的不是最好，而且它不是鍵盤驅動的，這有點可惜。"
+    },
+    "alt:todoist:app:vikunja.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].q": {
+      "h": "9421405cb25c",
+      "t": "Vikunja 可以匯入我的 Todoist 帳戶嗎？"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].a": {
+      "h": "513c9d5a6a9f",
+      "t": "可以，但在自有伺服器上，Todoist 選項預設是關閉的。執行伺服器的人必須用 Todoist 開發者網站提供的金鑰把它開啟。Vikunja 的指南也列了 CSV 匯入。我們用 Todoist 版型做了兩列 CSV，若用 Vikunja 自己的欄位選擇，會得到兩項沒有標題、沒有日期的任務，所以要先設定標題和到期日欄位。設定之後，兩個名稱和一般日期確實都進來了，寫成 @Rooms 的標籤留在標題裡，而「every Friday」則在沒有日期、沒有重複規則、也沒有警告的情況下抵達。"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
+      "h": "77254703d0be",
+      "t": "Vikunja 的指南"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[1]": {
+      "h": "77254703d0be",
+      "t": "Vikunja 的指南"
+    },
+    "alt:todoist:app:vikunja.rev.qa[1].q": {
+      "h": "1f5d05de4cc0",
+      "t": "使用 Vikunja 需要懂技術嗎？"
+    },
+    "alt:todoist:app:vikunja.rev.qa[1].a": {
+      "h": "1ac33068c8b9",
+      "t": "使用不需要，但得有人設定它。如果你的家裡或團隊沒有人執行伺服器，請付費使用託管版，它附有 14 天試用期，但會先要求付款方式。"
+    },
+    "alt:todoist:app:vikunja.rev.qa[1].sources[0]": {
+      "h": "96e2c9d9561b",
+      "t": "Vikunja 的定價"
+    },
+    "alt:todoist:app:vikunja.rev.qa[2].q": {
+      "h": "43dce9b84147",
+      "t": "Vikunja 會在我有事項到期時提醒我嗎？"
+    },
+    "alt:todoist:app:vikunja.rev.qa[2].a": {
+      "h": "5e02b44c22e2",
+      "t": "會，在 Vikunja 裡，也可在你開啟且伺服器能寄信的情況下以電子郵件提醒。你可以在一項任務上設定任意多個提醒，例如提前兩天和再提前一小時各一次。"
+    },
+    "alt:todoist:app:vikunja.rev.qa[2].sources[0]": {
+      "h": "77254703d0be",
+      "t": "Vikunja 的指南"
+    },
+    "alt:todoist:out:vikunja.action": {
+      "h": "08e355e1d4e5",
+      "t": "前往 Vikunja"
+    },
+    "alt:todoist:compat.heading": {
+      "h": "70f6b7c45685",
+      "t": "我能帶走我的 Todoist 專案和任務嗎？"
+    },
+    "alt:todoist:compat.body": {
+      "h": "a1e126ffecd2",
+      "t": "**先搬一個專案，並與原版比較。**兩款應用程式都沒有用真實 Todoist 帳戶測試過。Vikunja 的 CSV 匯入，我們用 Todoist 版型的兩列檔案試過，會在沒有警告的情況下，丟掉一項到期日為「every Friday」的任務的日期和重複規則。"
+    },
+    "alt:todoist:compat.evidence": {
+      "h": "9b0137d3a04b",
+      "t": "Vikunja 的匯入與匯出指南"
+    },
+    "alt:todoist:compat.table.takeaway": {
+      "h": "bf649fe067eb",
+      "t": "匯入後，依賴這份清單之前，請先檢查日期、重複規則和標籤。"
+    },
+    "alt:todoist:compat.table.col[0]": {
+      "h": "7bb0ccfb7d7b",
+      "t": "Todoist 匯入"
+    },
+    "alt:todoist:compat.table.col[1]": {
+      "h": "170026b832ed",
+      "t": "CSV 匯入"
+    },
+    "alt:todoist:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "可以期待什麼"
+    },
+    "alt:todoist:compat.table.row[0].c[0]": {
+      "h": "2159f538bbfd",
+      "t": "有提供匯入工具"
+    },
+    "alt:todoist:compat.table.row[0].c[1]": {
+      "h": "7eb209905b18",
+      "t": "無法讀取 CSV 檔案"
+    },
+    "alt:todoist:compat.table.row[0].c[2]": {
+      "h": "d9de4bc2b8d3",
+      "t": "它的指南指出，未完成的任務、標籤和到期日會一起過來。區段、提醒和附加檔案會被留下。"
+    },
+    "alt:todoist:compat.table.row[1].c[0]": {
+      "h": "2159f538bbfd",
+      "t": "有提供匯入工具"
+    },
+    "alt:todoist:compat.table.row[1].c[1]": {
+      "h": "9e2777d243f4",
+      "t": "結果由欄位決定"
+    },
+    "alt:todoist:compat.table.row[1].c[2]": {
+      "h": "f52fd1353624",
+      "t": "在自有伺服器上，Todoist 選項預設是關閉的。用 Vikunja 自己的 CSV 欄位選擇，任務會在沒有標題、沒有日期的情況下抵達。"
+    },
+    "alt:todoist:cred[0].text": {
+      "h": "358a0115aae2",
+      "t": "Super Productivity 圖說：任務都是虛構的。靜態圖顯示的是 20.3.2 版。"
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist 免費，有五個個人專案和五個團隊專案。Pro 按年繳付每月 $5，按月繳付則是每月 $7。Business 按年繳付每人每月 $8，按月繳付則是每月 $10。稅金另計。每個方案的專案都可放 300 項未完成任務。2026 年 12 月查核。"
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "查看 Todoist 的替代方案"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "在網站上查看 Todoist"
+    },
+    "cmp:todoist:takeaway": {
+      "h": "cf619938b66d",
+      "t": "**改用 Super Productivity**，如果你按小時計費、老是搞丟一天的行程，或想要的不只是一份清單。\n\n**改用 Vikunja**，如果你會共用專案，並想把它們放在自己的伺服器上。\n\n**誰該留在 Todoist？**如果你大多數任務都從手機新增，或家人與同事已經跟你共用清單，就留下來。這些是最難取代的部分。如果免費方案就能應付，離開也沒有好處。"
+    },
+    "cmp:todoist:method": {
+      "h": "e5c8fbc79a35",
+      "t": "關於 Super Productivity 的說明來自它的指南。我們在 Mac 瀏覽器中使用 Vikunja 2.9.1，在自有本機副本上放虛構任務。關於它的共用、付費託管、電子郵件提醒與手機應用程式的說法，來自製作者的頁面。關於匯入 CSV 檔案的說法，來自我們以 Todoist 版型製作的兩列資料，並不是 Todoist 存出的檔案。Vikunja 圖片中的展覽是範例計畫。我們沒有登入 Todoist，所以關於它的說法來自其說明頁面、價格頁面與使用者。我們也沒有搬移過真實的 Todoist 帳戶。每款應用程式的指南都描述了各自的 Todoist 匯入工具。價格來自各製作者自己的頁面。\n\n每份報告都是一個人描述自己使用經驗。每款應用程式的來源都列在各自的報告中。這些報告顯示的是模式，而不是所有人的想法。計分時，讚美算一分，混雜感受算半分，所以 100 分表示人人讚美。只有累積 40 份關於它的報告，應用程式才會獲得評級，而且故障報告清單從不計分，因為人們只會在東西壞掉時才去那裡。"
+    },
+    "cmp:todoist:row:typed-dates.note": {
+      "h": "e4788f0314b6",
+      "t": "Super Productivity 只有在前面加上 @ 時，才懂「every friday」或「next tuesday 10am」。"
+    },
+    "cmp:todoist:row:repeating.note": {
+      "h": "1db1abfe22aa",
+      "t": "Vikunja 可以每兩週重複，或每月同一天重複，但不能在第三個星期五。當我們在 Vikunja 輸入「every 2 weeks」時，它設定了重複規則，也把今天設為到期日。"
+    },
+    "cmp:todoist:row:projects.note": {
+      "h": "752f07359582",
+      "t": "任務住在不同的專案裡。Todoist 的免費方案包含個人專案和團隊專案。"
+    },
+    "cmp:todoist:row:custom-reminders.note": {
+      "h": "a3a11530b1a1",
+      "t": "在 Todoist 免費方案中，每項有時間的任務都會收到提醒，一項設定決定所有提醒提前多久送達。單一任務的專屬提醒需要 Pro。Vikunja 會在應用程式內或以電子郵件提醒你。"
+    },
+    "cmp:todoist:row:priorities.note": {
+      "h": "75b8efeb9f5c",
+      "t": "每款應用程式都會為任務設定優先級。Todoist 有四個級別，Super Productivity 有 High、Medium 和 Low，Vikunja 則從 Unset 到 Do Now。"
+    },
+    "cmp:todoist:row:calendar.note": {
+      "h": "4cabe8eef88a",
+      "t": "Todoist 的行事曆需要 Pro。在 Super Productivity 中，請先在設定裡開啟「排程」。Vikunja 沒有內建行事曆；人們曾要求過要有。"
+    },
+    "cmp:todoist:row:share-project.note": {
+      "h": "1a886972d694",
+      "t": "Todoist 的免費方案可在個人專案中容納五人，每個團隊專案最多 250 人，共五個團隊專案。Super Productivity 的團隊功能是測試版，需要獨立服務。Vikunja 的託管需要 Family 或 Organization 方案。"
+    },
+    "cmp:todoist:row:search-tasks.note": {
+      "h": "3c7591ed3fea",
+      "t": "搜尋會在所有專案中，依任務內的字詞找出任務，不只你目前開啟的那個專案。"
+    },
+    "cmp:todoist:row:deadlines.note": {
+      "h": "dc3b0b32c9e0",
+      "t": "Todoist 的截止期限需要 Pro。"
+    },
+    "cmp:todoist:row:plan-day.note": {
+      "h": "d191e6c23669",
+      "t": "Super Productivity 會加總每天規劃的時數。Todoist Pro 讓你為任務設定長度，並把它們放到行事曆上。Vikunja 的任務沒有時間估計。"
+    },
+    "cmp:todoist:row:saved-filters.note": {
+      "h": "88381d16935a",
+      "t": "Todoist 的免費方案存三個。在 Super Productivity 中，請先在設定裡開啟「檢視」。"
+    },
+    "cmp:todoist:row:assign.note": {
+      "h": "3641b320ba80",
+      "t": "Super Productivity 是專為一個人設計的規劃工具。"
+    },
+    "cmp:todoist:row:attachments.note": {
+      "h": "6eba06909988",
+      "t": "Todoist 的免費方案可接受最高 5 MB 的檔案。"
+    },
+    "cmp:todoist:row:import.note": {
+      "h": "a4b9384b681f",
+      "t": "Todoist 可以開啟 CSV 檔案和 Microsoft To Do 清單。其他兩款應用程式也都有 Todoist 匯入工具。"
+    },
+    "cmp:todoist:row:widget.note": {
+      "h": "dc38671f6ac5",
+      "t": "Super Productivity 的 iPhone 小工具在 2026 年 12 月推出。Vikunja 的則在它的 Android 測試版中。"
+    },
+    "cmp:todoist:row:focus-timer.note": {
+      "h": "9e7e88cc79e4",
+      "t": "Todoist 的 2day 附加元件可從任務啟動 25 分鐘的專注工作階段，並提醒你休息。在 Super Productivity 中，請先在設定裡開啟「專注模式」。Vikunja 有一款獨立應用程式 mDone，可在 iPhone、iPad 和 Mac 上使用，內有專注計時器，但它的頁面沒有提到休息。"
+    },
+    "cmp:todoist:row:time-tracking.note": {
+      "h": "1bd993647117",
+      "t": "Todoist 需要 Toggl Track 瀏覽器擴充功能與一個帳戶才能做到這點，而且只在 Todoist 網頁應用程式中運作。Toggl 表示你不需要使用它的付費方案。Vikunja 在 Pro 中有計時器，適用於自行執行伺服器的人，是付費附加元件。還在私人測試中，並設有候補清單。"
+    },
+    "cmp:todoist:row:offline.note": {
+      "h": "e35e40ee56bb",
+      "t": "Vikunja 的 Android 測試版會保留一份任務副本。在瀏覽器中，Vikunja 需要它的伺服器。"
+    },
+    "cmp:todoist:row:phone.note": {
+      "h": "694635948d0a",
+      "t": "Vikunja 的 Android 應用程式是測試版。它的 iPhone 應用程式還沒推出。"
+    },
+    "cmp:todoist:row:same-everywhere.note": {
+      "h": "ffdf91da7742",
+      "t": "在 Super Productivity 中，你要在每台裝置上設定同步服務。"
+    },
+    "cmp:todoist:row:own-data.note": {
+      "h": "bfef1d3c0f33",
+      "t": "Todoist 把你的任務留在它自己的雲端。"
+    },
+    "cmp:todoist:fb[0].love": {
+      "h": "0a80651225e1",
+      "t": "**Todoist 記得即將來臨的事。**有人說，重複任務和很久以後的任務讓他們「locked into Todoist」（離不開 Todoist）。"
+    },
+    "cmp:todoist:fb[0].miss": {
+      "h": "66052f90986a",
+      "t": "**開始日期。**有人每週花幾個小時，想辦法繞過沒有開始日期的問題。"
+    },
+    "cmp:todoist:fb[0].q[0].text": {
+      "h": "c1ec9cd117d4",
+      "t": "讓我離不開 Todoist 的，就是它的重複任務和很久以後的任務。"
+    },
+    "cmp:todoist:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:todoist:fb[0].q[1].text": {
+      "h": "2de32f3ee17d",
+      "t": "我每週花好幾個小時，想辦法繞過 Todoist 沒有開始日期這個問題，哈哈。"
+    },
+    "cmp:todoist:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:todoist:fb[1].love": {
+      "h": "2a152e7772e6",
+      "t": "**Super Productivity 幫助規劃一天的工作。**有人說，有了它之後，這件事和追蹤時間都容易多了。"
+    },
+    "cmp:todoist:fb[1].miss": {
+      "h": "83377aab0699",
+      "t": "**更穩定的專注模式。**2026 年，有人說在專注模式下最小化應用程式會導致它當機。"
+    },
+    "cmp:todoist:fb[1].q[0].text": {
+      "h": "c16c57cdf797",
+      "t": "它讓我追蹤時間和規劃每天的工作變得容易多了。"
+    },
+    "cmp:todoist:fb[1].q[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "cmp:todoist:fb[1].q[1].text": {
+      "h": "5334d4ef9eea",
+      "t": "在專注模式下，最小化應用程式會導致它當機並消失。"
+    },
+    "cmp:todoist:fb[1].q[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "gr:alternatives/todoist:Super Productivity:Compatibility.s": {
+      "h": "5e8f4f803bb1",
+      "t": "我們沒有為這項評分。Super Productivity 有 Todoist 匯入功能，但需要 Todoist 帳戶的金鑰，而且我們沒有試過。"
+    },
+    "gr:alternatives/todoist:Super Productivity:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:alternatives/todoist:Super Productivity:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "我們沒有為這些應用程式計時。"
+    },
+    "gr:alternatives/todoist:Super Productivity:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:alternatives/todoist:Todoist:Compatibility.s": {
+      "h": "206d362d470f",
+      "t": "我們沒有為這項評分。我們沒有測試在 Todoist 中存檔並重新開啟檔案。"
+    },
+    "gr:alternatives/todoist:Todoist:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:alternatives/todoist:Todoist:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "我們沒有為這些應用程式計時。"
+    },
+    "gr:alternatives/todoist:Todoist:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:alternatives/todoist:Vikunja:Compatibility.s": {
+      "h": "3e7c09e68f08",
+      "t": "我們沒有為這項評分。Vikunja 可以帶入 Todoist 任務，但它的指南沒有列出 Todoist 能開啟的匯出格式。"
+    },
+    "gr:alternatives/todoist:Vikunja:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:alternatives/todoist:Vikunja:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "我們沒有為這些應用程式計時。"
+    },
+    "gr:alternatives/todoist:Vikunja:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    }
+  }
+}

@@ -1,0 +1,640 @@
+{
+  "units": {
+    "alt:substance-3d-painter:lead": {
+      "h": "61450dc4a2bf",
+      "t": "किसी 3D मॉडल पर सीधे जंग, खरोंच और घिसा हुआ चमड़ा पेंट करना एक आनंद है, और Substance 3D Painter ने इसे सामान्य बना दिया। कीमत ही वह कारण है जो लोगों को विकल्प खोजने पर मजबूर करती है।"
+    },
+    "alt:substance-3d-painter:overview": {
+      "h": "ce2645d285bc",
+      "t": "TextureCraft सामग्री, मॉडल और लेयर्स को वहीं रखता है जहाँ Painter उपयोगकर्ता उन्हें देखना चाहते हैं, लेकिन यह अभी शुरुआती चरण में है और इसका फ़ाइल स्वरूप बदल सकता है। ArmorPaint की कीमत $19 है और यह एक बार की ख़रीद है, और यह 1.0 से आगे निकल चुका है। Material Maker पहले सामग्री बनाता है और फिर पेंट करता है। मौजूदा Painter प्रोजेक्ट केवल Painter में ही संपादन योग्य रहते हैं, क्योंकि तीनों विकल्पों में से कोई भी SPP फ़ाइलों को समर्थित नहीं बताता।"
+    },
+    "alt:substance-3d-painter:orig.intro": {
+      "h": "e7fbac1fa690",
+      "t": "Adobe का वह ऐप जो 3D मॉडल पर सामग्री पेंट करता है, गेम और फ़िल्म के लिए व्यापक रूप से उपयोग किया जाता है।"
+    },
+    "alt:substance-3d-painter:orig.good": {
+      "h": "40bf606d14ab",
+      "t": "**आपकी लेयर्स संपादन योग्य रहती हैं, और आपके सहकर्मियों द्वारा भेजी गई लेयर्स भी।** Substance 3D Designer में बनी सामग्री यहाँ अपने स्लाइडर्स बनाए रखती है।"
+    },
+    "alt:substance-3d-painter:orig.bad": {
+      "h": "29c24a9c78f7",
+      "t": "**इसे Adobe से ख़रीदने का मतलब है बंडल लेना।** Substance 3D Collection में Painter शामिल है और इसकी कीमत $59.99 प्रति माह है। Steam सस्ता है: Indie योजना के लिए $24.99 प्रति माह, या 2026 संस्करण के लिए एक बार $199.99, मार्च 2027 तक अपडेट के साथ। Linux पर इसे Steam से ख़रीदें। Adobe ने Linux केवल Steam और एंटरप्राइज़ ग्राहकों के लिए सूचीबद्ध किया है।"
+    },
+    "alt:substance-3d-painter:orig.slides[0].alt": {
+      "h": "8bfe4d6e26df",
+      "t": "Substance 3D Painter में हरे रंग की पेंटिंग मशीन, जिसमें रंगों के जार हैं, बाईं ओर सामग्री और दाईं ओर लेयर्स के साथ"
+    },
+    "alt:substance-3d-painter:orig.rev.intro": {
+      "h": "65f07bda3151",
+      "t": "Substance 3D Painter के साथ आप अपने मॉडल को घुमाकर उस पर सीधे पेंट करते हैं। किसी रोबोट पर जंग लगी धातु डालें, और जंग ख़ुद किनारों को खोज लेता है। आप लेयर्स को उसी तरह बनाते हैं जैसे Photoshop में करते हैं, सिवाय इसके कि हर लेयर चमकदार, खुरदरी या उभरी हुई भी हो सकती है। Steam पर एक बार की ख़रीद में Painter 2026 शामिल है।"
+    },
+    "alt:substance-3d-painter:orig.rev.good[0]": {
+      "h": "6c2e4679d53f",
+      "t": "**किसी फ़िनिश को कई प्रॉप्स पर दोबारा इस्तेमाल करें।** एक मास्क हर मॉडल के किनारों का अनुसरण कर सकता है ताकि आपको हर खरोंच पेंट न करनी पड़े।"
+    },
+    "alt:substance-3d-painter:orig.rev.good[1]": {
+      "h": "378a74e4049d",
+      "t": "**Designer से सामग्री को समायोजित करें।** निर्माता द्वारा साझा किए गए स्लाइडर्स Painter में उपलब्ध रहते हैं।"
+    },
+    "alt:substance-3d-painter:orig.rev.bad[0]": {
+      "h": "4b9ca77f5e91",
+      "t": "**एक बार की ख़रीद में अपडेट की एक सीमा है।** Steam के अनुसार Painter 2026 के फ़ीचर अपडेट मार्च 2027 तक मिलेंगे।"
+    },
+    "alt:substance-3d-painter:orig.rev.q[0].text": {
+      "h": "a2600f9b173c",
+      "t": "Substance Painter बस बहुत अच्छा है।"
+    },
+    "alt:substance-3d-painter:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:substance-3d-painter:orig.rev.link": {
+      "h": "6eb9a396bbc2",
+      "t": "Substance 3D Painter पर जाएँ"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[0].q": {
+      "h": "f19c960f8226",
+      "t": "क्या मैं Substance 3D Painter एक बार ख़रीद सकता हूँ और सदस्यता छोड़ सकता हूँ?"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[0].a": {
+      "h": "13cd4922557f",
+      "t": "**हाँ, Steam पर।** अमेरिका में 2026 संस्करण की कीमत $199.99 है। Steam के अनुसार फ़ीचर अपडेट मार्च 2027 तक मिलेंगे।"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[0].sources[0]": {
+      "h": "696150ce3978",
+      "t": "Steam पर Painter"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[1].q": {
+      "h": "99ec9bef17b6",
+      "t": "क्या मैं Substance 3D Painter Linux पर चला सकता हूँ?"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[1].a": {
+      "h": "d5c9f0806810",
+      "t": "**हाँ, Steam के माध्यम से।** Steam में Linux संस्करण सूचीबद्ध है।"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[1].sources[0]": {
+      "h": "696150ce3978",
+      "t": "Steam पर Painter"
+    },
+    "alt:substance-3d-painter:app:texturecraft.intro": {
+      "h": "c400e66a7198",
+      "t": "3D मॉडल पेंट करने वाला एक मुफ़्त ऐप, जिसमें लेयर्स, मास्क और ऐसी सामग्री है जो किनारों पर घिसती है।"
+    },
+    "alt:substance-3d-painter:app:texturecraft.good": {
+      "h": "a9b16049c901",
+      "t": "**अगर आप Painter जानते हैं, तो विचार वैसे ही लागू होते हैं।** आप लेयर्स और मास्क के साथ काम करते हैं, और एक जनरेटर किसी मॉडल के किनारों के साथ घिसावट जोड़ सकता है।"
+    },
+    "alt:substance-3d-painter:app:texturecraft.bad": {
+      "h": "d2d7dcdd66b3",
+      "t": "**यह शुरुआती संस्करण है।** इसके निर्माता इसे अल्फ़ा कहते हैं और कहते हैं कि प्रोजेक्ट स्वरूप बदल सकता है। अपने पूरे हुए टेक्स्चर की एक अलग प्रति रखें।"
+    },
+    "alt:substance-3d-painter:app:texturecraft.slides[0].alt": {
+      "h": "41cca8e36994",
+      "t": "TextureCraft में टैन रंग की पट्टी वाला एक पुराना कैमरा, बाईं ओर सामग्री, उसके बगल में इसका सपाट लेआउट, और दाईं ओर लेयर्स के साथ"
+    },
+    "alt:substance-3d-painter:app:texturecraft.slides[1].alt": {
+      "h": "f601e8827112",
+      "t": "TextureCraft के बेकिंग मोड में धूसर रंग का कैमरा, बाईं ओर बेक करने के लिए मैप्स की एक सूची के साथ"
+    },
+    "alt:substance-3d-painter:app:texturecraft.slides[2].alt": {
+      "h": "f7250b8b33c7",
+      "t": "काले चमड़े, साटन जैसी धातु और टैन रंग की पट्टी वाला एक पुराना कैमरा, TextureCraft में रेंडर किया गया"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.good[0]": {
+      "h": "bad6da6b3299",
+      "t": "**घिसावट किनारों का अनुसरण कर सकती है।** कैमरा मॉडल पर TextureCraft के कमांड लाइन टूल ने लेंस के किनारों के आसपास धातु उजागर कर दी।"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.good[1]": {
+      "h": "025ff1ae4677",
+      "t": "**स्ट्रोक्स सीमों पर नहीं रुकते।** TextureCraft की गाइड कहती है कि एक स्ट्रोक सपाट टेक्स्चर के कटे हुए स्थानों के पार भी जारी रहता है, और आपके मॉडल के दूसरे हिस्से पर निशान नहीं लगाएगा।"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.good[2]": {
+      "h": "5ddd2bc9c252",
+      "t": "**एक AI एजेंट भी मदद कर सकता है।** TextureCraft की गाइड कहती है कि एक एजेंट मैप्स बेक कर सकता है, लेयर्स जोड़ सकता है, पेंट कर सकता है और एक्सपोर्ट कर सकता है, जो तब उपयोगी है जब आपको तीस क्रेट्स को उसी तरह पूरा करना हो।"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
+      "h": "378b4b69a1b8",
+      "t": "**अगर आपका मॉडल न खुले, तो File > New Project आज़माएँ।** Mac पर TextureCraft 0.7.3 में सीधे न खुलने वाली एक OBJ फ़ाइल के लिए यही तरीका काम किया।"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
+      "h": "fc37fe987b90",
+      "t": "**बड़ी फ़ाइलों के लिए जगह छोड़ें।** एक उपयोगकर्ता ने बताया कि TextureCraft 0.3 के एक प्रोजेक्ट में चार बड़े टेक्स्चर टाइल्स और कुछ लेयर्स के साथ 1 GB से अधिक जगह लगी।"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.q[0].text": {
+      "h": "f413b47801d5",
+      "t": "TextureCraft पहले से ही कई शक्तिशाली ब्रश समायोजन वर्कफ़्लो प्रदान करता है, लेकिन सबसे उपयोगी नियंत्रणों में से कुछ को खोजना और सटीक रूप से समायोजित करना मुश्किल है।"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[0].q": {
+      "h": "1dab6a19616b",
+      "t": "क्या TextureCraft भुगतान वाले काम के लिए तैयार है?"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[0].a": {
+      "h": "833ee8c02e21",
+      "t": "**नहीं, अपने एकमात्र ऐप के रूप में नहीं।** इसके निर्माता इसे अल्फ़ा कहते हैं और कहते हैं कि प्रोजेक्ट स्वरूप बदल सकता है, इसलिए अपने टेक्स्चर बनते ही एक्सपोर्ट करते रहें।"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[0].sources[0]": {
+      "h": "f9ebfcc67c67",
+      "t": "TextureCraft का रोडमैप"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[1].q": {
+      "h": "70f9ffc28393",
+      "t": "क्या TextureCraft के लिए ज़रूरी है कि मेरा मॉडल पहले से अनरैप किया गया हो?"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[1].a": {
+      "h": "cf0178665455",
+      "t": "**नहीं।** अगर ऐसा नहीं किया गया है, तो यह मॉडल को आपके लिए सपाट रूप में रख देता है। जिस किसी चीज़ को लोग पास से देखेंगे, उसके लिए आपका अपना लेआउट फिर भी सुरक्षित विकल्प है।"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[1].sources[0]": {
+      "h": "13c4765c5930",
+      "t": "TextureCraft का दस्तावेज़"
+    },
+    "alt:substance-3d-painter:app:armorpaint.intro": {
+      "h": "7947ce629bf2",
+      "t": "एक ओपन सोर्स पेंटिंग ऐप जो 2026 में संस्करण 1.0 तक पहुँचा: स्रोत से बनाने पर मुफ़्त, तैयार ऐप के लिए $19।"
+    },
+    "alt:substance-3d-painter:app:armorpaint.good": {
+      "h": "ddab9fff66f6",
+      "t": "**आप एक बार भुगतान करते हैं।** इसका मैन्युअल लेयर्स, मास्क, पेन दबाव और Blender फ़ाइलों को शामिल करता है। यह उन मैप्स की बेकिंग का भी वर्णन करता है जो घिसावट और गंदगी को चलाते हैं, और Unreal तथा Unity के लिए एक्सपोर्ट करने का भी।"
+    },
+    "alt:substance-3d-painter:app:armorpaint.bad": {
+      "h": "8ba747f28fe1",
+      "t": "**मुफ़्त तरीका उन लोगों के लिए है जो सॉफ़्टवेयर बना सकते हैं।** कोड खुला है, लेकिन तैयार ऐप की कीमत $19 है।"
+    },
+    "alt:substance-3d-painter:app:armorpaint.slides[0].alt": {
+      "h": "415222ee442e",
+      "t": "ArmorPaint में पेंटब्रश पकड़ी एक नक्काशीदार ड्रैगन शिप, दाईं ओर लेयर्स और सामग्री के साथ"
+    },
+    "alt:substance-3d-painter:app:armorpaint.slides[1].alt": {
+      "h": "caef6b491686",
+      "t": "ArmorPaint में एक नीला पायलट सूट, उसके बगल में जुड़े हुए ब्लॉक्स जो इसका कपड़ा बनाते हैं"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.intro": {
+      "h": "3c0ddac29cbe",
+      "t": "ArmorPaint एक मॉडल खोलता है और आप उस पर सीधे पेंट करते हैं। आप जुड़े हुए ब्लॉक्स से अपनी सामग्री भी बना सकते हैं।"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.good[0]": {
+      "h": "f0fc8eae453c",
+      "t": "**आप लेयर्स में पेंट कर सकते हैं।** किसी फ़िनिश के एक हिस्से को मिटाए बिना छिपाने के लिए मास्क का उपयोग करें।"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.good[1]": {
+      "h": "9800e9c811e2",
+      "t": "**Blender मॉडल लाएँ।** Blender फ़ाइलें OBJ और FBX के साथ साथ रहती हैं।"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.good[2]": {
+      "h": "354c5ab07165",
+      "t": "**आप बिना सपाट लेआउट के शुरू कर सकते हैं।** ArmorPaint आपके लिए मॉडल को अनरैप करने की पेशकश करता है।"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.bad[0]": {
+      "h": "d3a723a128ea",
+      "t": "**टेक्स्चर टाइल्स एक ही रिज़ॉल्यूशन साझा करते हैं।** आप किसी चरित्र के केवल एक टाइल का रिज़ॉल्यूशन बढ़ाकर उसके चेहरे को बाकी हिस्से से अधिक विवरण नहीं दे सकते।"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.bad[1]": {
+      "h": "a96c2decb3bc",
+      "t": "**किनारे की घिसावट के लिए एक अतिरिक्त कदम लगता है।** Linux पर ArmorPaint में जूते के किनारों को उज्ज्वल बनाने के लिए, हमने एक सरफ़ेस मैप बेक किया और उसे मास्क के रूप में उपयोग किया।"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.q[0].text": {
+      "h": "a52b9e6f4275",
+      "t": "ArmorPaint, और इसका UI बहुत सुंदर है"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.q[1].text": {
+      "h": "690fecb71110",
+      "t": "ArmorPaint pre pre alpha जैसा लगता है।"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.q[1].source": {
+      "h": "06858750d355",
+      "t": "Hacker News, 2023, संस्करण 1.0 से पहले"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.qa[0].q": {
+      "h": "8a3ab28b43bc",
+      "t": "क्या मुझे ArmorPaint मुफ़्त में मिल सकता है?"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.qa[0].a": {
+      "h": "6b935c65873f",
+      "t": "**हाँ, अगर आप इसे स्रोत कोड से बनाते हैं।** आपको डेवलपर टूल्स के साथ कुछ सहजता चाहिए होगी। वरना इसकी कीमत एक बार $19 है।"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.qa[0].sources[0]": {
+      "h": "37ba2b6edcab",
+      "t": "ArmorPaint का डाउनलोड पेज"
+    },
+    "alt:substance-3d-painter:app:material-maker.intro": {
+      "h": "34b4953e10c1",
+      "t": "जुड़े हुए ब्लॉक्स से सामग्री बनाने वाला एक मुफ़्त ऐप, जो उन्हें किसी मॉडल पर पेंट भी कर सकता है।"
+    },
+    "alt:substance-3d-painter:app:material-maker.good": {
+      "h": "86e51679bba2",
+      "t": "**एक ऐप में सामग्री डिज़ाइन करें और उससे पेंट करें।** इसके पूर्वावलोकन सामग्री को सपाट और किसी मॉडल पर दिखाते हैं। यह Unity, Unreal और Godot के लिए एक्सपोर्ट सूचीबद्ध करता है।"
+    },
+    "alt:substance-3d-painter:app:material-maker.bad": {
+      "h": "095451acd60b",
+      "t": "**सामग्री बनाना पहले आता है।** अगर आपको केवल एक ब्रश और कुछ लेयर्स चाहिए, तो शुरू करने से पहले आपको और कुछ सीखना होगा।"
+    },
+    "alt:substance-3d-painter:app:material-maker.slides[0].alt": {
+      "h": "53bfcb5bc307",
+      "t": "Material Maker में एक ईंट और लकड़ी की दीवार, बीच में जुड़े हुए ब्लॉक्स, सपाट छवि के रूप में पैटर्न और एक क्यूब पर तैयार दीवार के साथ"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.intro": {
+      "h": "f0fed39fdbdf",
+      "t": "Material Maker टेक्स्चरिंग को दूसरे सिरे से देखता है। आप ब्लॉक्स जोड़कर एक सामग्री बनाते हैं, फिर उससे पेंट करते हैं। यह Godot गेम इंजन से बना है।"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.good[0]": {
+      "h": "265b66e80e10",
+      "t": "**आपके पास सामग्री की कभी कमी नहीं होगी।** अगर आपको सही काई लगा पत्थर नहीं मिलता, तो आप एक बनाते हैं, अगले स्तर के लिए उसका रंग बदलते हैं और आगे बढ़ते रहते हैं।"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.good[1]": {
+      "h": "aec811767cb2",
+      "t": "**यह जानने में कुछ नहीं लगता।** यह itch.io पर मुफ़्त है, इसलिए आप इसे अपने चुने हुए किसी भी पेंटिंग ऐप के बगल में आज़मा सकते हैं।"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.bad[0]": {
+      "h": "b1b9ea905e8d",
+      "t": "**यह पूरा पेंटिंग ऐप नहीं है।** यहाँ तक कि एक प्रशंसक भी जो इसे Substance 3D Designer से बेहतर पसंद करता है, यही कहता है। इसे दोहराए जाने वाली सतहों के लिए उपयोग करें, और किसी चरित्र के चेहरे के लिए कोई दूसरा ऐप।"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.bad[1]": {
+      "h": "01dc153c2454",
+      "t": "**Blender उपयोगकर्ताओं को थोड़ा और करना होगा।** Blender के लिए आपको केवल छवियाँ मिलती हैं; एक मुफ़्त एड ऑन कुछ क्लिक में उन्हें जोड़ देता है।"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.q[0].text": {
+      "h": "4156b8f82ff1",
+      "t": "MM में कुछ मैन्युअल पेंटिंग क्षमताएँ हैं, लेकिन यह पूरा पेंटिंग ऐप नहीं है।"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.q[1].text": {
+      "h": "2458dc4d7a5b",
+      "t": "यह मुफ़्त है और शानदार है।"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[0].q": {
+      "h": "4d70684c8d08",
+      "t": "क्या Material Maker अकेले Substance 3D Painter की जगह ले सकता है?"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[0].a": {
+      "h": "bf7871ce1027",
+      "t": "**यह इस पर निर्भर करता है कि आप क्या बनाते हैं।** दीवारों, फ़र्शों और एक दोहराई जाने वाली सतह वाले प्रॉप्स के लिए यह पर्याप्त हो सकता है। कई पेंट किए गए विवरणों वाले किसी मॉडल के लिए इसे ArmorPaint या TextureCraft के साथ जोड़ें।"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[0].sources[0]": {
+      "h": "033241455252",
+      "t": "Material Maker पर एक उपयोगकर्ता"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[0].sources[1]": {
+      "h": "aae095f85f61",
+      "t": "Material Maker का मैन्युअल"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[1].q": {
+      "h": "13fee76c6c6c",
+      "t": "क्या Material Maker की सामग्री मेरे गेम इंजन में तुरंत काम करेगी?"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[1].a": {
+      "h": "75763229ac53",
+      "t": "**यह इंजन पर निर्भर करता है।** Unity और Godot तैयार सामग्री ले लेते हैं। Unreal Engine 5 के लिए, पहले एक सेटिंग बदलें, और फिर एक स्क्रिप्ट आपके लिए सामग्री बना देती है। Unreal Engine 4 में आप इसे हाथ से जोड़ते हैं।"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[1].sources[0]": {
+      "h": "740acc30d1ae",
+      "t": "Material Maker में एक्सपोर्ट करना"
+    },
+    "alt:substance-3d-painter:out:armorpaint.action": {
+      "h": "e1d3d99130a0",
+      "t": "ArmorPaint पर जाएँ"
+    },
+    "alt:substance-3d-painter:out:material-maker.action": {
+      "h": "e191b2a09695",
+      "t": "Material Maker पर जाएँ"
+    },
+    "alt:substance-3d-painter:compat.heading": {
+      "h": "1be405316bae",
+      "t": "क्या मैं अपने Painter प्रोजेक्ट्स पर काम जारी रख सकता हूँ?"
+    },
+    "alt:substance-3d-painter:compat.body": {
+      "h": "1c92a9ebdb54",
+      "t": "**TextureCraft के साथ टेक्स्चर बनते ही एक्सपोर्ट करते रहें**, और इसके स्वरूप के अभी भी बदलने की संभावना के कारण पूरे हुए काम की एक अलग प्रति रखें। SPP और Painter की एक प्रति संभाल कर रखें।"
+    },
+    "alt:substance-3d-painter:compat.evidence": {
+      "h": "4ff818425c5c",
+      "t": "Painter फ़ाइलों के लिए TextureCraft की योजनाएँ"
+    },
+    "alt:substance-3d-painter:compat.table.takeaway": {
+      "h": "eb003bd1829f",
+      "t": "SPP प्रोजेक्ट्स को Painter में पूरा करें और SPP फ़ाइलों को संपादन योग्य मूल के रूप में रखें।"
+    },
+    "alt:substance-3d-painter:compat.table.col[0]": {
+      "h": "900711459e7b",
+      "t": "Painter .spp अंदर"
+    },
+    "alt:substance-3d-painter:compat.table.col[1]": {
+      "h": "34561f81fbaf",
+      "t": "स्थानांतरण के बाद लेयर्स"
+    },
+    "alt:substance-3d-painter:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद करें"
+    },
+    "alt:substance-3d-painter:compat.table.row[0].c[0]": {
+      "h": "01881484b8f3",
+      "t": "मूल SPP"
+    },
+    "alt:substance-3d-painter:compat.table.row[0].c[1]": {
+      "h": "45c62e9aa69c",
+      "t": "संपादन योग्य लेयर्स"
+    },
+    "alt:substance-3d-painter:compat.table.row[0].c[2]": {
+      "h": "da4283757c32",
+      "t": "Designer सामग्री यहाँ अपने स्लाइडर्स बनाए रखती है। Adobe Substance 3D Collection बेचता है; Steam में मार्च 2027 तक अपडेट के साथ एक बार की 2026 ख़रीद सूचीबद्ध है।"
+    },
+    "alt:substance-3d-painter:compat.table.row[1].c[0]": {
+      "h": "f626e882057e",
+      "t": ".spp पढ़ नहीं सकता"
+    },
+    "alt:substance-3d-painter:compat.table.row[1].c[1]": {
+      "h": "c2c3760af8ce",
+      "t": "फ़िल लेयर आयात आज़माया नहीं गया"
+    },
+    "alt:substance-3d-painter:compat.table.row[1].c[2]": {
+      "h": "57fbfb6e2c04",
+      "t": "इसके निर्माता कहते हैं कि टेक्स्चर मैप्स का एक फ़ोल्डर एक फ़िल लेयर के रूप में आयात होता है, और मूल लेयर्स और मास्क पीछे रह जाते हैं। हमने इसे Painter एक्सपोर्ट के साथ नहीं आज़माया है।"
+    },
+    "alt:substance-3d-painter:compat.table.row[2].c[0]": {
+      "h": "220b2767123d",
+      "t": ".spp सूचीबद्ध नहीं"
+    },
+    "alt:substance-3d-painter:compat.table.row[2].c[1]": {
+      "h": "469f1701eb82",
+      "t": "केवल मॉडल"
+    },
+    "alt:substance-3d-painter:compat.table.row[2].c[2]": {
+      "h": "5cacd63bc40d",
+      "t": "Painter प्रोजेक्ट के बजाय OBJ, FBX, Blender या glTF फ़ाइलों से मॉडल खोलता है। तैयार ऐप की कीमत एक बार $19 है।"
+    },
+    "alt:substance-3d-painter:compat.table.row[3].c[0]": {
+      "h": "16a32def0e90",
+      "t": "केवल अपने स्वरूप"
+    },
+    "alt:substance-3d-painter:compat.table.row[3].c[1]": {
+      "h": "962e64b76196",
+      "t": "फिर से शुरुआत"
+    },
+    "alt:substance-3d-painter:compat.table.row[3].c[2]": {
+      "h": "886f57b700e0",
+      "t": "इसका कोड केवल अपने दो प्रोजेक्ट प्रकार लोड करता है, इसलिए Painter प्रोजेक्ट अपने स्वरूप में मॉडल से फिर से शुरू होता है।"
+    },
+    "orig:substance-3d-painter:plans": {
+      "h": "54b62df936bd",
+      "t": "Adobe Painter को Substance 3D Collection में $59.99 प्रति माह में बेचता है। Steam पर, Designer और Painter वाली Indie योजना $24.99 प्रति माह है, या आप 2026 संस्करण एक बार $199.99 में ख़रीद सकते हैं, मार्च 2027 तक अपडेट के साथ। दिसंबर 2026 में जाँचा गया।"
+    },
+    "orig:substance-3d-painter:guideLink": {
+      "h": "947f38614ceb",
+      "t": "Substance 3D Painter के सभी विकल्प देखें"
+    },
+    "orig:substance-3d-painter:slides[0].alt": {
+      "h": "8bfe4d6e26df",
+      "t": "Substance 3D Painter में हरे रंग की पेंटिंग मशीन, जिसमें रंगों के जार हैं, बाईं ओर सामग्री और दाईं ओर लेयर्स के साथ"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.heading": {
+      "h": "6e599e62a901",
+      "t": "छोटा टेक्स्चर कितनी मेमोरी बचा सकता है?"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.body": {
+      "h": "e510d976fc7b",
+      "t": "**दोनों आयामों को आधा करने से इस TextureCraft उदाहरण में अनुमान तीन चौथाई तक घट जाता है।** Budget maps मॉड इस दृश्य की नहीं, टेक्स्चर्स की मेमोरी का अनुमान लगाता है। हमने किसी गेम इंजन में एक्सपोर्ट की जाँच नहीं की है।"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.img[0].alt": {
+      "h": "10cdc99166a1",
+      "t": "TextureCraft में Budget maps विंडो, जिसमें पूरे रिज़ॉल्यूशन पर 9.33 MB और आधे पर 2.33 MB दिखाया गया है"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.credit[0]": {
+      "h": "82c8403c4507",
+      "t": "Budget maps मॉड"
+    },
+    "cmp:substance-3d-painter:gridIntro": {
+      "h": "844dbea665ec",
+      "t": "**TextureCraft एक पेंटर के अधिकांश दैनिक टूल्स सूचीबद्ध करता है।** ArmorPaint में मास्क से लेकर बेकिंग और गेम एक्सपोर्ट तक की मूल सुविधाएँ हैं। Material Maker आपको एक ही ऐप में दोहराए जाने वाला पैटर्न बनाने और उससे पेंट करने देता है।"
+    },
+    "cmp:substance-3d-painter:takeaway": {
+      "h": "96bac140b39e",
+      "t": "**Substance 3D Painter के साथ रहें** अगर आप किसी टीम के साथ प्रोजेक्ट साझा करते हैं या आपके पास पूरे करने के लिए पुराने प्रोजेक्ट हैं।\n\n**TextureCraft आज़माएँ** अपने नए प्रॉप्स के लिए, अगर आप शुरुआती संस्करण के साथ रह सकते हैं। अपने काम की प्रतियाँ रखें, क्योंकि इसका फ़ाइल स्वरूप अभी भी बदल सकता है।\n\n**ArmorPaint देखें** अगर आप ऐसे ऐप के लिए थोड़ा सा भुगतान करके एक बार ख़रीदना पसंद करेंगे जो 1.0 से आगे है। Linux पर किनारे की घिसावट के लिए, हमने बेक किया गया मैप मास्क के रूप में उपयोग किया।\n\n**Material Maker देखें** अगर आपको सामग्री बनाना पसंद है और आप कभी कभार ही पेंट करते हैं।"
+    },
+    "cmp:substance-3d-painter:method": {
+      "h": "7e237cfc3c54",
+      "t": "हमने Mac पर चार और टूल्स की जाँच के बाद Material Maker की सुविधाएँ को D दिया, जिनमें मैप बेकिंग और किनारे की घिसावट शामिल है।\n\nहमने Substance 3D Painter की सुविधाएँ Adobe के दस्तावेज़ों से लीं। SPP Painter का अपना स्वरूप है, इसलिए हम इसकी संगतता को 100 गिनते हैं। हमने संगतता का अलग परीक्षण नहीं किया। हमने TextureCraft web 0.7.3 में Painter प्रोजेक्ट खोलने का प्रयास नहीं किया है। Get TextureCraft के वेब संस्करण (0.7.3) को स्थापित करता है। हमने TextureCraft 0.7.4 का उपयोग करके एक कैमरा मॉडल लाया, उसे बेक किया, मास्क और किनारे की घिसावट के साथ चमड़ा, धातु और काँच जोड़ा, और उसे रेंडर किया, सब कुछ उसके कमांड लाइन टूल से। यह 16 पंक्तियों में से चार को कवर करता है: लेयर्स और मास्क, किनारों पर घिसने वाली सामग्री, मॉडल से मैप्स की बेकिंग, और यथार्थवादी पूर्वावलोकन। बाकी 12 इसके निर्माताओं के दस्तावेज़ों और सोर्स कोड से आते हैं। हमने तैयार कैमरे को Mac ऐप में भी खोला। हमने Linux पर इसके सोर्स कोड से ArmorPaint 1.1 बनाया और इसकी लेयर्स, मास्क, बेकिंग, एक्सपोर्ट और टेक्स्चर टाइल्स आज़माए। हमने $19 वाला ऐप नहीं ख़रीदा है। हमने Material Maker 1.8 की जाँच Linux पर और Mac पर की। Linux पर हमने मास्क, सपाट लेआउट के एक टुकड़े को भरना और किसी छवि को सतह पर फिट करने के लिए मोड़ना आज़माया। Mac पर हमने बेकिंग, किनारे की घिसावट, स्टूडियो रंग सेटिंग्स और यथार्थवादी पूर्वावलोकन की जाँच की। हमने इसकी Load विंडो भी देखी, जो Painter प्रोजेक्ट्स सूचीबद्ध नहीं करती, लेकिन हमने अभी एक भी खोलने का प्रयास नहीं किया है। इसका कोड केवल अपने दो प्रोजेक्ट फ़ाइल प्रकार लोड करता है, इसलिए इसका संगतता स्कोर 0 है। हर पंक्ति कहती है कि हमने क्या आज़माया, और बाकी हर ऐप के मैन्युअल और सोर्स कोड से आता है। हम सुविधा स्कोर दो बार निकालते हैं, पहले अज्ञातों को छोड़कर और फिर उन्हें ग़ायब गिनकर। अगर अक्षर मेल खाते हैं, तो हम कम स्कोर उपयोग करते हैं। अगर अक्षर भिन्न हों या पाँच सुविधाओं में से एक से अधिक अज्ञात हो, तो हम कोई ग्रेड नहीं देते। सुविधाएँ ग्रेड 16 टूल्स को कवर करता है: पूरा समर्थन एक अंक गिनता है, आंशिक समर्थन आधा, और हर टूल बराबर गिनता है। हमने मॉडल पर सीधे पेंट करना सुविधा तालिका से बाहर रखा, क्योंकि हम इसे Substance 3D Painter में नहीं आज़मा सके। प्रदर्शन को ग्रेड नहीं दिया गया है क्योंकि हमने इनमें से किसी भी ऐप का समय नहीं नापा है। कैमरा Poly Haven से, Rajil Jose Macatangay द्वारा Camera 01 है। दिसंबर 2026 में अंतिम बार अपडेट किया गया।"
+    },
+    "cmp:substance-3d-painter:row:painter-projects.note": {
+      "h": "c961f374982e",
+      "t": "TextureCraft का रोडमैप कहता है कि उसके पास Painter की .spp फ़ाइलों के लिए कोई रीडर नहीं है। ArmorPaint .spp फ़ाइलें सूचीबद्ध नहीं करता। Material Maker की Load विंडो केवल अपने प्रोजेक्ट स्वरूप पेश करती है।"
+    },
+    "cmp:substance-3d-painter:row:layer-masks.note": {
+      "h": "95f2d50dbae6",
+      "t": "किसी लेयर को मॉडल के एक हिस्से तक सीमित करने के लिए मास्क का उपयोग करें। TextureCraft के कमांड लाइन टूल में, एक मास्क ने कैमरे के धातु के ऊपरी हिस्से के नीचे चमड़े को रखा। Linux पर एक मास्क ने ArmorPaint में एक जूते पर सोने के बन्धनों को छिपाया, और Material Maker में मास्क लेयर्स जोड़ी गईं।"
+    },
+    "cmp:substance-3d-painter:row:mesh-map-baking.note": {
+      "h": "c1ebd5439344",
+      "t": "बेकिंग किसी सतह की वक्रता जैसे विवरण दर्ज करती है ताकि एक मास्क उसके किनारों का अनुसरण कर सके। कैमरा मॉडल को TextureCraft के कमांड लाइन टूल से बेक किया गया था। ArmorPaint के शामिल प्लग इन ने Linux पर एक जूते के तीन मैप्स बेक किए। Mac पर Material Maker 1.8 में, एक परीक्षण मॉडल साफ़ बेक हुआ। दूसरे ने बिना चेतावनी के खाली मैप दिया, इसलिए पेंट करने से पहले परिणाम जाँचें।"
+    },
+    "cmp:substance-3d-painter:row:export-presets.note": {
+      "h": "a8b9f639866b",
+      "t": "Adobe और TextureCraft Unreal, Unity और Roblox के लिए प्रीसेट सूचीबद्ध करते हैं। TextureCraft Godot 4 भी सूचीबद्ध करता है। Linux पर ArmorPaint के Unreal और Unity प्रीसेट्स के साथ एक्सपोर्ट ने अपेक्षित चैनलों में धातु और खुरदरापन की जानकारी बनाए रखी। हमने दोनों इंजनों में से कोई नहीं चलाया। Material Maker Unreal, Unity और Godot सूचीबद्ध करता है।"
+    },
+    "cmp:substance-3d-painter:row:pen-pressure.note": {
+      "h": "02f6dbb8010a",
+      "t": "Adobe ब्रश के आकार और प्रवाह के लिए दबाव का दस्तावेज़ीकरण करता है। TextureCraft के रिलीज़ नोट्स 0.7.3 में Mac और Linux समर्थन जोड़ते हैं। इसकी गाइड अभी भी डेस्कटॉप ब्राउज़रों को असमर्थित बताती है। ArmorPaint और Material Maker आकार, अपारदर्शिता और कठोरता के लिए दबाव का उपयोग कर सकते हैं। हमने पेन नहीं आज़माया है।"
+    },
+    "cmp:substance-3d-painter:row:smart-materials.note": {
+      "h": "b870cff1c9f7",
+      "t": "Adobe एक Metal Edge Wear जनरेटर का दस्तावेज़ीकरण करता है। TextureCraft के कमांड लाइन टूल ने लेंस के आसपास निकल उजागर करने के लिए किनारे की घिसावट मास्क का उपयोग किया। Linux पर ArmorPaint को मास्क के रूप में उपयोग किए गए बेक किए गए मैप से उज्ज्वल किनारे मिले, एक उपाय के रूप में। Mac पर Material Maker को घिसे हुए किनारे केवल ऐप के बाहर जोड़े गए हाथ से बने मास्क से मिले।"
+    },
+    "cmp:substance-3d-painter:row:udim-tiles.note": {
+      "h": "123963d2ba69",
+      "t": "Painter और TextureCraft आपको हर UV टाइल के लिए अलग से रिज़ॉल्यूशन सेट करने देते हैं। ArmorPaint ने किसी मॉडल की दो टाइलों को अलग ऑब्जेक्ट के रूप में आयात किया, लेकिन यह पूरे प्रोजेक्ट के लिए एक रिज़ॉल्यूशन उपयोग करता है। Material Maker हर लेयर को एक ही आकार में पेंट करता है, और हमने इसे एक से अधिक टाइल के साथ नहीं आज़माया है।"
+    },
+    "cmp:substance-3d-painter:row:auto-unwrap.note": {
+      "h": "723f63d25889",
+      "t": "TextureCraft की गाइड कहती है कि अगर मॉडल में सपाट लेआउट नहीं है, तो यह एक सपाट लेआउट बनाता है। Adobe भी स्वचालित अनरैपिंग का दस्तावेज़ीकरण करता है। ArmorPaint तब इसे करने की पेशकश करता है जब किसी मॉडल में सपाट लेआउट न हो। Material Maker को ऐसा मॉडल चाहिए जिसमें पहले से सपाट लेआउट हो।"
+    },
+    "cmp:substance-3d-painter:row:warp-projection.note": {
+      "h": "01c51becce0c",
+      "t": "घुमावदार हिस्सों पर लोगो और लेबल के लिए उपयोगी। Linux पर, ArmorPaint या Material Maker में किसी छवि को सतह पर मोड़ने का कोई तरीका नहीं मिला।"
+    },
+    "cmp:substance-3d-painter:row:island-fill.note": {
+      "h": "c729511a6175",
+      "t": "पड़ोसी टुकड़ों को पेंट किए बिना किसी एक UV आइलैंड, जैसे जैकेट के एक पैनल, को भरें। ArmorPaint में इसके लिए एक फ़िल मोड है। Linux पर, Material Maker का Fill हर टुकड़े को कवर करता था। इसके कोड में एक रंग मैप के साथ एक उपाय दिखता है, जिसे हमने नहीं आज़माया है।"
+    },
+    "cmp:substance-3d-painter:row:channel-blending.note": {
+      "h": "c1cf9b8d8da8",
+      "t": "Painter और TextureCraft आपको रंग, खुरदरापन और ऊँचाई को अलग से मिलाने देते हैं। ArmorPaint में ऊँचाई और नॉर्मल के लिए अलग स्विच हैं, लेकिन खुरदरापन केवल लेयर की अपारदर्शिता का अनुसरण करता है। Material Maker में हर चैनल के लिए एक अपारदर्शिता स्लाइडर है और उन सभी को मिलाने का एक ही तरीका है।"
+    },
+    "cmp:substance-3d-painter:row:flat-view.note": {
+      "h": "2fce0897c841",
+      "t": "Painter और TextureCraft आपको सपाट लेआउट को घुमाने, पैन करने और ज़ूम करने देते हैं। आप ArmorPaint और Material Maker में पैन और ज़ूम कर सकते हैं, लेकिन हम पुष्टि नहीं कर सके कि दोनों में से कोई भी इसे घुमाता है।"
+    },
+    "cmp:substance-3d-painter:row:camera-rotation.note": {
+      "h": "e5cfd0dd9900",
+      "t": "Painter और TextureCraft आपको स्वतंत्र घुमाव और समतल रहने वाले कैमरे के बीच बदलने देते हैं। ArmorPaint का कैमरा उल्टा झुक सकता है लेकिन रोल नहीं कर सकता। Material Maker में कोई स्वतंत्र मोड नहीं है।"
+    },
+    "cmp:substance-3d-painter:row:path-tracing.note": {
+      "h": "9679e746e168",
+      "t": "Adobe Iray रेंडरर का दस्तावेज़ीकरण करता है। TextureCraft के कमांड लाइन टूल ने कैमरे को रेंडर किया। ArmorPaint के रेंडरर को रे ट्रेसिंग ग्राफ़िक्स कार्ड या Apple silicon चाहिए और हमने इसे नहीं चलाया है। Mac पर Material Maker में कोई पाथ ट्रेस किया गया पूर्वावलोकन नहीं मिला।"
+    },
+    "cmp:substance-3d-painter:row:alembic-models.note": {
+      "h": "ac93bc912fea",
+      "t": "Adobe Alembic मेश आयात का दस्तावेज़ीकरण करता है। Painter और TextureCraft एक एकल फ़्रेम लाते हैं। TextureCraft पुरानी HDF5 फ़ाइलों को ख़ारिज करता है। क्या Painter वह पुराना स्वरूप खोलता है, यह अज्ञात है। ArmorPaint ने Linux पर एक Alembic क्यूब ख़ारिज किया, और Material Maker का मैन्युअल उस स्वरूप को सूचीबद्ध नहीं करता।"
+    },
+    "cmp:substance-3d-painter:row:studio-color.note": {
+      "h": "8b044bb865d0",
+      "t": "TextureCraft OpenColorIO सेटिंग दिखाता है लेकिन आपको इसका उपयोग नहीं करने देता। Linux पर, ArmorPaint में कोई OpenColorIO सेटिंग नहीं मिली, लेकिन इसे ख़ारिज नहीं किया जा सका। Mac पर Material Maker में कोई OpenColorIO सेटिंग नहीं मिली।"
+    },
+    "cmp:substance-3d-painter:fb[1].miss": {
+      "h": "af2140b8bcc8",
+      "t": "एक व्यक्ति ने कहा कि संस्करण 0.7.0 से 0.7.2 उनके PC पर शुरू होते ही बंद हो गए। संस्करण 0.7.3 ने उन क्रैशों में संदिग्ध एक मेमोरी जाँच को अक्षम कर दिया।"
+    },
+    "cmp:substance-3d-painter:qa[0][0]": {
+      "h": "638ce21fabf7",
+      "t": "क्या TextureCraft पेन दबाव का समर्थन करता है?"
+    },
+    "cmp:substance-3d-painter:qa[0][1]": {
+      "h": "68813086842e",
+      "t": "TextureCraft की गाइड डेस्कटॉप ब्राउज़रों में पेन दबाव को ख़ारिज करती है। इसके रिलीज़ नोट्स Mac और Linux ऐप्स में समर्थन सूचीबद्ध करते हैं। हमने पेन नहीं आज़माया है। अगर दबाव आपके लिए मायने रखता है, तो पहले अपना पेन परीक्षण करें।"
+    },
+    "cmp:substance-3d-painter:qa[0][2]": {
+      "h": "24da7b2577c3",
+      "t": "TextureCraft 0.7.3 रिलीज़ नोट्स"
+    },
+    "cmp:substance-3d-painter:qa[1][0]": {
+      "h": "91050d901c9e",
+      "t": "क्या मैं Painter के बिना SPP फ़ाइल खोल सकता हूँ?"
+    },
+    "cmp:substance-3d-painter:qa[1][1]": {
+      "h": "54e671aa3aba",
+      "t": "इन तीन ऐप्स में से कोई भी यह नहीं कहता कि वह ऐसा कर सकता है। जब आपके पास Painter अभी भी है, तभी उससे अपने टेक्स्चर एक्सपोर्ट करें, और मॉडल भी रखें।"
+    },
+    "cmp:substance-3d-painter:qa[1][2]": {
+      "h": "0701ea698cdf",
+      "t": "ArmorPaint का मैन्युअल"
+    },
+    "cmp:substance-3d-painter:qa[2][0]": {
+      "h": "6a6f999995c8",
+      "t": "क्या मुझे Painter के साथ Designer की भी ज़रूरत है?"
+    },
+    "cmp:substance-3d-painter:qa[2][1]": {
+      "h": "50942ccdcedf",
+      "t": "केवल तभी अगर आप शुरू से सामग्री बनाना चाहते हैं। Adobe का $59.99 वाला Substance 3D Collection दोनों शामिल करता है, और Steam पर $24.99 वाली Indie योजना भी।"
+    },
+    "cmp:substance-3d-painter:qa[2][2]": {
+      "h": "9c80b93b316c",
+      "t": "Substance 3D Designer के विकल्प"
+    },
+    "cmp:substance-3d-painter:qa[3][0]": {
+      "h": "19789c7ccead",
+      "t": "बिना TextureCraft के मैं किसी को पेंट किया हुआ मॉडल कैसे भेजूँ?"
+    },
+    "cmp:substance-3d-painter:qa[3][1]": {
+      "h": "181a40ba70f3",
+      "t": "एक GLB फ़ाइल एक्सपोर्ट करें, जो मॉडल और उसके टेक्स्चर को एक साथ रखती है। उसे उस व्यूअर में जाँचें जिसका उपयोग वे करेंगे।"
+    },
+    "cmp:substance-3d-painter:qa[3][2]": {
+      "h": "51e4acb14b28",
+      "t": "GitHub पर TextureCraft"
+    },
+    "cmp:substance-3d-painter:qa[4][0]": {
+      "h": "6658906315f7",
+      "t": "क्या मैं TextureCraft के अंदर MaterialCraft सामग्री बदल सकता हूँ?"
+    },
+    "cmp:substance-3d-painter:qa[4][1]": {
+      "h": "c52e6384da5e",
+      "t": "TextureCraft की गाइड कहती है कि अगर MaterialCraft भी स्थापित है, तो आप डेस्कटॉप ऐप में जुड़ी हुई सामग्री को समायोजित कर सकते हैं। ब्राउज़र में नियंत्रण केवल पढ़ने के लिए हैं।"
+    },
+    "cmp:substance-3d-painter:qa[4][2]": {
+      "h": "cd50762d7034",
+      "t": "जुड़ी हुई सामग्री के लिए TextureCraft की गाइड"
+    },
+    "cmp:substance-3d-painter:qa[5][0]": {
+      "h": "55b827f0cde0",
+      "t": "क्या यह मेरे गेम में सही दिखेगा?"
+    },
+    "cmp:substance-3d-painter:qa[5][1]": {
+      "h": "9ed7241301a2",
+      "t": "**पेंट को दोष देने से पहले टेक्स्चर सेटिंग्स जाँचें।** इंजन चमक और धातु को अलग रंग चैनलों में पैक करते हैं, और एक ग़लत चुनाव पूरे प्रॉप को क्रोम में बदल सकता है। TextureCraft और Material Maker Unreal, Unity और Godot के लिए एक्सपोर्ट सूचीबद्ध करते हैं, और ArmorPaint Unreal और Unity के लिए। Painter किसी स्टूडियो को अपना एक्सपोर्ट टेम्पलेट सहेजने देता है। बाकी टेक्स्चर करने से पहले इंजन में परिणाम देखें।"
+    },
+    "cmp:substance-3d-painter:qa[5][2]": {
+      "h": "65ef2dabf683",
+      "t": "TextureCraft के एक्सपोर्ट प्रीसेट्स"
+    },
+    "cmp:substance-3d-painter:qa[6][0]": {
+      "h": "416f414485a4",
+      "t": "क्या मैं इसका काम करने का तरीका बदल सकता हूँ?"
+    },
+    "cmp:substance-3d-painter:qa[6][1]": {
+      "h": "b54dec1947ab",
+      "t": "**हाँ, तीनों विकल्पों में।** ये ओपन सोर्स हैं, इसलिए कोई भी ऐप्स को स्वयं बदल सकता है। Apps & Mods में, TextureCraft के पास मॉड भी हैं, छोटे जोड़ जो अनुमान लगाते हैं कि आपके टेक्स्चर कितनी मेमोरी उपयोग करेंगे या जाँचते हैं कि टाइलिंग टेक्स्चर के किनारे मेल खाते हैं या नहीं।"
+    },
+    "cmp:substance-3d-painter:qa[6][2]": {
+      "h": "06b335fd52c4",
+      "t": "मॉड ब्राउज़ करें"
+    },
+    "gr:alternatives/substance-3d-painter:ArmorPaint:Compatibility.s": {
+      "h": "a7408c4ba671",
+      "t": "हमने ArmorPaint में Substance 3D Painter प्रोजेक्ट खोलने का प्रयास नहीं किया।"
+    },
+    "gr:alternatives/substance-3d-painter:ArmorPaint:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.s": {
+      "h": "769964d2a1d2",
+      "t": "हमने Linux पर ArmorPaint का अपना बिल्ड आज़माया। हमने Mac ऐप नहीं ख़रीदा है और न ही Painter के विरुद्ध इसका समय नापा है।"
+    },
+    "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/substance-3d-painter:Material Maker:Performance.s": {
+      "h": "cbd8cb810bfc",
+      "t": "हमने इन ऐप्स का समय एक ही मॉडल पर नहीं नापा है।"
+    },
+    "gr:alternatives/substance-3d-painter:Material Maker:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.s": {
+      "h": "9f74506b1408",
+      "t": "हमने इन ऐप्स का समय नहीं नापा है, क्योंकि निष्पक्ष परीक्षण के लिए हमारे पास Substance की दूसरी साइन इन की गई प्रति नहीं है।"
+    },
+    "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:Compatibility.s": {
+      "h": "9f4fb0b4921d",
+      "t": "इसके निर्माताओं की अपनी फ़ाइल सूची Painter प्रोजेक्ट्स को छोड़ देती है, और हमने ऐप में किसी का परीक्षण नहीं किया है।"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:Performance.s": {
+      "h": "9f74506b1408",
+      "t": "हमने इन ऐप्स का समय नहीं नापा है, क्योंकि निष्पक्ष परीक्षण के लिए हमारे पास Substance की दूसरी साइन इन की गई प्रति नहीं है।"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.s": {
+      "h": "fb6d71e10d3b",
+      "t": "TextureCraft के लिए उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 40 प्रत्यक्ष रायों की हमने पुष्टि नहीं की है।"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "बहुत कम रिपोर्टें"
+    }
+  }
+}

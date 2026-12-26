@@ -1,0 +1,640 @@
+{
+  "units": {
+    "alt:indesign:lead": {
+      "h": "b293b64f7ef6",
+      "t": "**Scribus 是新印件較安全的免費選擇，DesignCraft 則是其命令列工具能開啟 .indd 檔案的免費替代品。** 若客戶期待拿回可編輯的 InDesign 檔案，兩者都無法取代 InDesign。"
+    },
+    "alt:indesign:overview": {
+      "h": "79b22f466e8a",
+      "t": "**Scribus** 背後有二十多年的印務經驗，開發者建議用其穩定版做正式生產。**DesignCraft** 更貼近 InDesign，也能做電子書，但開發者仍稱它 pre-alpha。兩者都不存 .indd 檔案，搬來的 InDesign 版面也都處理得很吃力。"
+    },
+    "alt:indesign:orig.intro": {
+      "h": "ceb9769c60f0",
+      "t": "書籍、雜誌、目錄和一切要送印的多頁文件的專業標準。"
+    },
+    "alt:indesign:orig.slides[0].alt": {
+      "h": "d07c8f27b90e",
+      "t": "InDesign 裡一頁彩色的圓形與方塊，選取其中一個方塊，右邊有它的設定"
+    },
+    "alt:indesign:orig.rev.intro": {
+      "h": "d58c72d132e5",
+      "t": "InDesign 仍是長印量與共用代理商檔案的標準，免費應用程式在這裡留有缺口。"
+    },
+    "alt:indesign:orig.rev.good[0]": {
+      "h": "1363f992e9f2",
+      "t": "**排版仍出類拔萃。** 一位撰稿人對第一份 InDesign PDF 裡文字看起來好得多感到驚訝。"
+    },
+    "alt:indesign:orig.rev.good[1]": {
+      "h": "78d8251789ed",
+      "t": "**一次更改抵達每一頁。** Adobe 指南說明把頁碼放在母版頁，整章就會自動編號。"
+    },
+    "alt:indesign:orig.rev.good[2]": {
+      "h": "977eb3703e4e",
+      "t": "**交給印廠是內建的。** Adobe 指南表示「打包」指令會把版面、連接圖片與字型集中到一個資料夾。"
+    },
+    "alt:indesign:orig.rev.bad[0]": {
+      "h": "9bc8f8c53e7a",
+      "t": "**停止訂閱就無法在 InDesign 裡編輯了。** 取消前先存一份列印用 PDF 和一份 IDML 副本給其他排版應用程式。"
+    },
+    "alt:indesign:orig.rev.bad[1]": {
+      "h": "a33618efa78c",
+      "t": "**月繳也可能是一年合約。** 若你只需單一工作用 InDesign，請確認方案期限。"
+    },
+    "alt:indesign:orig.rev.q[0].text": {
+      "h": "0f902a7be43a",
+      "t": "但我做第一份 InDesign PDF 副本時嚇了一跳，排版好太多了。"
+    },
+    "alt:indesign:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "alt:indesign:orig.rev.q[1].text": {
+      "h": "577f2a079be3",
+      "t": "我在 InDesign 建立的所有文件，幾乎都等於沒了。"
+    },
+    "alt:indesign:orig.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "alt:indesign:orig.rev.link": {
+      "h": "9f2ed35f2bbf",
+      "t": "造訪 Adobe InDesign"
+    },
+    "alt:indesign:orig.rev.qa[0].q": {
+      "h": "0ea781af1e6b",
+      "t": "我可以免費使用 InDesign 做一個專案嗎？"
+    },
+    "alt:indesign:orig.rev.qa[0].a": {
+      "h": "d547f1c338e4",
+      "t": "可以，只要你能在七天內完成。免費試用期就是這麼長，之後除非取消，否則會變成付費方案。"
+    },
+    "alt:indesign:orig.rev.qa[0].sources[0]": {
+      "h": "aa79bdfb29e4",
+      "t": "InDesign 的方案"
+    },
+    "alt:indesign:orig.rev.qa[1].q": {
+      "h": "a1c1cc1f8da5",
+      "t": "提早取消 InDesign 要花錢嗎？"
+    },
+    "alt:indesign:orig.rev.qa[1].a": {
+      "h": "674e33f425b4",
+      "t": "可能要。一位使用者為單一專案選了月繳，後來才發現方案跑一年。註冊前請先看你方案的取消條款。"
+    },
+    "alt:indesign:orig.rev.qa[1].sources[0]": {
+      "h": "a200603147ef",
+      "t": "Adobe 談取消訂閱"
+    },
+    "alt:indesign:orig.rev.qa[1].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "一則 Hacker News 貼文"
+    },
+    "alt:indesign:orig.rev.qa[2].q": {
+      "h": "15db4066add8",
+      "t": "我的客戶需要 InDesign 才能檢查版面嗎？"
+    },
+    "alt:indesign:orig.rev.qa[2].a": {
+      "h": "4c40eb6db231",
+      "t": "不用。Adobe 表示你可以傳檢閱連結，讓客戶在瀏覽器裡留言。PDF 也可以。"
+    },
+    "alt:indesign:orig.rev.qa[2].sources[0]": {
+      "h": "426bb7fffbc0",
+      "t": "Adobe 談檢閱連結"
+    },
+    "alt:indesign:app:scribus.intro": {
+      "h": "9a335ea289e4",
+      "t": "Scribus 是免費的開源頁面排版程式，適用於 Mac、Windows 和 Linux，背後有二十多年的印務經驗。"
+    },
+    "alt:indesign:app:scribus.slides[0].alt": {
+      "h": "76be2c1a1b6f",
+      "t": "Scribus 裡一期兩頁的通訊《The Heath Post》，有石楠花和貓頭鷹的照片，文字框架之間有箭頭，右邊列出頁面物件與文字樣式"
+    },
+    "alt:indesign:app:scribus.slides[0].caption": {
+      "h": "aaa46e1ad236",
+      "t": "1.6.3 版，不是最新版。"
+    },
+    "alt:indesign:app:scribus.slides[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:indesign:app:scribus.slides[1].alt": {
+      "h": "fc4f9c399412",
+      "t": "Scribus 的另存 PDF 視窗在通訊旁邊，裁切標記、對位標記、色票與頁面資訊都已開啟"
+    },
+    "alt:indesign:app:scribus.slides[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:indesign:app:scribus.rev.intro": {
+      "h": "1546bc300c4e",
+      "t": "Scribus 是新印件的成熟選擇，不過這裡的版面與列印功能來自開發者手冊，而非實測。"
+    },
+    "alt:indesign:app:scribus.rev.good[0]": {
+      "h": "ab8425fbc027",
+      "t": "**你的版面不會被鎖住。** 它免費、開源，檔案以純文字儲存。"
+    },
+    "alt:indesign:app:scribus.rev.good[1]": {
+      "h": "f32c8bd8f803",
+      "t": "**手冊涵蓋印前交付。** 開發者列出印廠常見的三種 PDF 類型（PDF/X-1a、PDF/X-3 與 PDF/X-4）、匯出前的印前檢查，以及把版面、圖片與字型集中起來的輸出蒐集工具。"
+    },
+    "alt:indesign:app:scribus.rev.good[2]": {
+      "h": "f8c04abef0f1",
+      "t": "**核心排版工具都有記載。** 功能清單涵蓋可重用的母版頁、文字樣式、合併儲存格的表格、連接的文字框架與目錄。"
+    },
+    "alt:indesign:app:scribus.rev.bad[0]": {
+      "h": "fe57df2f300b",
+      "t": "**InDesign 版面很少完整抵達。** Scribus 開不了 .indd 檔案，在 20 個 IDML 版面裡只有 1 個沒有錯誤開啟（15 個即使裝好字型文字仍用錯字型，四個形狀變紅，一個是空的）。"
+    },
+    "alt:indesign:app:scribus.rev.bad[1]": {
+      "h": "d81ff4dbe8a0",
+      "t": "**你無法把版面傳回 InDesign。** 它只存自己的 .sla 格式，無法匯出 IDML，所以客戶需要可編輯 InDesign 檔案時，請跳過它。"
+    },
+    "alt:indesign:app:scribus.rev.bad[2]": {
+      "h": "6a752ea6f237",
+      "t": "**分享就是傳檔案。** 功能清單裡沒有檢閱連結或線上協作，所以留言要透過 PDF。"
+    },
+    "alt:indesign:app:scribus.rev.qa[0].q": {
+      "h": "08c0104ccaed",
+      "t": "Scribus 能開啟我的 InDesign 檔案嗎？"
+    },
+    "alt:indesign:app:scribus.rev.qa[0].a": {
+      "h": "a01f3a42393d",
+      "t": "開不了 .indd 檔案。先從 InDesign 匯出 IDML，再到 Scribus 開啟，不過 20 個版面裡有 19 個抵達時帶有錯誤或為空。"
+    },
+    "alt:indesign:app:scribus.rev.qa[0].sources[0]": {
+      "h": "5f3c157b904c",
+      "t": "Scribus 手冊談 InDesign 檔案"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].q": {
+      "h": "611505d4b91e",
+      "t": "Scribus 能做付費印件嗎？"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].a": {
+      "h": "4891bf75c5bc",
+      "t": "開發者建議用穩定版做幾乎所有正式生產。問你的印廠接受哪種 PDF/X，並檢查一份印刷校樣。"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].sources[0]": {
+      "h": "e879f679c915",
+      "t": "Scribus 的下載頁面"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].sources[1]": {
+      "h": "5d284ca1b178",
+      "t": "Scribus 輸出蒐集手冊"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].sources[2]": {
+      "h": "5ef5f1bff04c",
+      "t": "Scribus 1.6.x 資料表"
+    },
+    "alt:indesign:app:scribus.rev.qa[2].q": {
+      "h": "e689b25bade9",
+      "t": "Scribus 要花錢嗎，或需要帳戶嗎？"
+    },
+    "alt:indesign:app:scribus.rev.qa[2].a": {
+      "h": "f4eb345c749e",
+      "t": "不用。它免費，用你自己電腦上的檔案工作；做版面不需要帳戶。"
+    },
+    "alt:indesign:app:scribus.rev.qa[2].sources[0]": {
+      "h": "5cbeb79ae4bb",
+      "t": "Scribus 的授權檔案"
+    },
+    "alt:indesign:app:scribus.rev.qa[3].q": {
+      "h": "c7c559fbe499",
+      "t": "Scribus 能做電子書嗎？"
+    },
+    "alt:indesign:app:scribus.rev.qa[3].a": {
+      "h": "1689e3c53fd1",
+      "t": "不能做 EPUB。匯出清單是 PDF、PostScript 和 XPS。電子書要用另一個應用程式。"
+    },
+    "alt:indesign:app:scribus.rev.qa[3].sources[0]": {
+      "h": "5ef5f1bff04c",
+      "t": "Scribus 1.6.x 資料表"
+    },
+    "alt:indesign:app:designcraft.intro": {
+      "h": "c7b9f81e16c4",
+      "t": "免費的頁面排版應用程式，適用於 Mac、Windows、Linux 和瀏覽器，緊貼 InDesign。"
+    },
+    "alt:indesign:app:designcraft.slides[0].alt": {
+      "h": "d7e79091162d",
+      "t": "DesignCraft 裡一期跨頁雜誌《First light》，有一幅日本富士山版畫。指標把一顆紅太陽從山後拖上來再拖回去。"
+    },
+    "alt:indesign:app:designcraft.slides[0].clip.alt": {
+      "h": "d7e79091162d",
+      "t": "DesignCraft 裡一期跨頁雜誌《First light》，有一幅日本富士山版畫。指標把一顆紅太陽從山後拖上來再拖回去。"
+    },
+    "alt:indesign:app:designcraft.slides[1].alt": {
+      "h": "7107a9ec2b5b",
+      "t": "DesignCraft 裡一本範例雜誌的封面。開啟頁面面板切換到兩頁文章跨頁，再回到封面。"
+    },
+    "alt:indesign:app:designcraft.slides[1].clip.alt": {
+      "h": "7107a9ec2b5b",
+      "t": "DesignCraft 裡一本範例雜誌的封面。開啟頁面面板切換到兩頁文章跨頁，再回到封面。"
+    },
+    "alt:indesign:app:designcraft.slides[2].alt": {
+      "h": "75bfd05181da",
+      "t": "DesignCraft 0.22.0 顯示兩欄田野筆記版面，頁面旁開著段落樣式面板"
+    },
+    "alt:indesign:app:designcraft.rev.intro": {
+      "h": "70e9b3ede021",
+      "t": "DesignCraft 最接近 InDesign。它的 0.23.0 命令列工具是這裡唯一能開啟 .indd 檔案的免費選項。「取得」安裝 0.22.0 網頁版，我們在那裡沒有試過 .indd 檔案。"
+    },
+    "alt:indesign:app:designcraft.rev.good[0]": {
+      "h": "061178c4f126",
+      "t": "**不用再續 Adobe 就能救回舊 .indd 檔案。** 它的命令列工具開啟了我們試的四個 InDesign 版面，不過四個都遺失了部分文字。"
+    },
+    "alt:indesign:app:designcraft.rev.good[1]": {
+      "h": "29185742f851",
+      "t": "**文字會在框架之間流動。** 網頁版裡，在一個框架加一行會把最後一行推到下一個框架，和 InDesign 很像。"
+    },
+    "alt:indesign:app:designcraft.rev.good[2]": {
+      "h": "75ea8ff36a8d",
+      "t": "**電子書內建。** 網頁版匯出了帶連接章節標題的 EPUB，DesignCraft 指南也列出可編輯的 PowerPoint 投影片。"
+    },
+    "alt:indesign:app:designcraft.rev.bad[0]": {
+      "h": "10104b6dc97e",
+      "t": "**缺字型會讓整個標題消失。** 沒有它的字型，一張傳單在命令列工具裡遺失了三個標題，所以重新開啟舊版面前，先裝原始字型。"
+    },
+    "alt:indesign:app:designcraft.rev.bad[1]": {
+      "h": "042f97b48689",
+      "t": "**它仍是 pre-alpha 軟體。** 開發者警告，有些已安裝的字型可能不會顯示，Windows 和 Linux 也很少測試。"
+    },
+    "alt:indesign:app:designcraft.rev.bad[2]": {
+      "h": "3dd3d282c695",
+      "t": "**它無法存 .indd 檔案。** 它存自己的格式或 IDML，所以仍留在 InDesign 的同事還是要檢查匯出的 IDML 副本。"
+    },
+    "alt:indesign:app:designcraft.rev.q[0].text": {
+      "h": "6df9d67b3deb",
+      "t": "我用它做了幾樣東西，大多是用 DesignCraft 做可填寫的 PDF 表格。看起來滿不錯。"
+    },
+    "alt:indesign:app:designcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:indesign:app:designcraft.rev.q[1].text": {
+      "h": "a69311b34876",
+      "t": "插入圖片和文字時，應用程式會開始凍結，移動方塊根本不可能。"
+    },
+    "alt:indesign:app:designcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub，2026（不計入數目）"
+    },
+    "alt:indesign:app:designcraft.rev.q[2].text": {
+      "h": "193eb2a031c2",
+      "t": "我的筆記型電腦跑 Debian 13，字型管理員仍用 FontBase。在 Craft Design 裡我看不到任何已安裝字型，但在 Vector 和 Photo 裡看得到。"
+    },
+    "alt:indesign:app:designcraft.rev.q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub，2026（不計入數目）"
+    },
+    "alt:indesign:app:designcraft.rev.qa[0].q": {
+      "h": "e08619b02065",
+      "t": "我的 InDesign 版面在 DesignCraft 會看起來一樣嗎？"
+    },
+    "alt:indesign:app:designcraft.rev.qa[0].a": {
+      "h": "5db52f765240",
+      "t": "預期會有小偏移。即使裝好字型，一本 28 頁的小冊子在 DesignCraft 命令列工具裡大多數頁面都稍有不同，三處文字被截斷。尾註會在沒有警告下被略去，所以有尾註的版面請留在 InDesign。"
+    },
+    "alt:indesign:app:designcraft.rev.qa[0].sources[0]": {
+      "h": "baaecab196d8",
+      "t": "關於尾註遺失的公開報告"
+    },
+    "alt:indesign:app:designcraft.rev.qa[1].q": {
+      "h": "6a931e4e1284",
+      "t": "我能把 DesignCraft 的 PDF 傳給專業印廠嗎？"
+    },
+    "alt:indesign:app:designcraft.rev.qa[1].a": {
+      "h": "cc3675c84818",
+      "t": "問印廠要用哪個 PDF/X 標準。DesignCraft 指南表示，單靠商業印刷預設不會選 PDF/X-1a 或 PDF/X-4。下全量訂單前先要一份校樣。"
+    },
+    "alt:indesign:app:designcraft.rev.qa[1].sources[0]": {
+      "h": "f7b8528380d0",
+      "t": "DesignCraft 尚缺什麼"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].q": {
+      "h": "5272abfcc619",
+      "t": "我能在 Linux 開啟舊的 InDesign 檔案嗎？"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].a": {
+      "h": "222b6cdd701b",
+      "t": "DesignCraft 開發者列出 Linux 支援與 .indd 匯入，也表示 Linux 很少測試。保留原檔，並逐頁檢查副本。"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
+      "h": "938c2f89ebe5",
+      "t": "DesignCraft 的專案頁面"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].sources[1]": {
+      "h": "f7b8528380d0",
+      "t": "DesignCraft 尚缺什麼"
+    },
+    "alt:indesign:out:scribus.action": {
+      "h": "347211036542",
+      "t": "造訪 Scribus"
+    },
+    "alt:indesign:compat.heading": {
+      "h": "18555aa0d6c4",
+      "t": "你的 InDesign 檔案打得開嗎？"
+    },
+    "alt:indesign:compat.body": {
+      "h": "4faf12c3a985",
+      "t": "**把 DesignCraft 版面傳回 InDesign 仍是賭博。** 11 個 IDML 版面的失敗包括色彩偏移（存檔缺少色彩設定檔，不過我們沒有測試是否那是偏移原因）、遺失首頁、不同斷行、框架移動、遺失斜體或間距，還有一個重新開啟時讓 InDesign 當機的檔案。九個有判定結果且含連接圖片的版面全數失敗，不過不總是因為圖片；通過的五個都沒有連接圖片，其中四個來自同一專案。\n\n**重新連結圖片會把它們嵌入，EPS 圖稿仍遺失。** 連接圖片一開始是遺失的，直到你在連結面板選它們的資料夾，之後會存進檔案裡。沒有原始字型時，文字可能在框架末端無聲被截斷，尾註也會在沒有警告下消失。"
+    },
+    "alt:indesign:compat.evidence": {
+      "h": "6e8cc8039d9e",
+      "t": "關於尾註的公開報告"
+    },
+    "alt:indesign:compat.table.takeaway": {
+      "h": "977f11e8dc7b",
+      "t": "無論用哪個應用程式開啟版面，都在旁邊留一份 InDesign 的 PDF。"
+    },
+    "alt:indesign:compat.table.caption": {
+      "h": "8309ab60449b",
+      "t": "我們在 DesignCraft 網頁版（0.22.0）編輯 IDML 版面並傳回 InDesign。20 個版面裡我們能判定 16 個。Scribus 1.6.3 只能開啟 IDML，所以它的 20 個版面我們只檢查開啟時的樣子。"
+    },
+    "alt:indesign:compat.table.col[0]": {
+      "h": "dd5442e4a641",
+      "t": "匯入的 .indd 檔案"
+    },
+    "alt:indesign:compat.table.col[1]": {
+      "h": "3270735e8faa",
+      "t": "IDML 版面"
+    },
+    "alt:indesign:compat.table.col[2]": {
+      "h": "164409821cce",
+      "t": "存回給 InDesign"
+    },
+    "alt:indesign:compat.table.col[3]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "alt:indesign:compat.table.row[0].c[0]": {
+      "h": "2f8e220b0d68",
+      "t": "透過命令列工具開啟"
+    },
+    "alt:indesign:compat.table.row[0].c[1]": {
+      "h": "bffd7ae649da",
+      "t": "16 個傳回正確了 5 個"
+    },
+    "alt:indesign:compat.table.row[0].c[2]": {
+      "h": "dc2d952e2f59",
+      "t": "僅 IDML，沒有 .indd"
+    },
+    "alt:indesign:compat.table.row[0].c[3]": {
+      "h": "48cd5fffb642",
+      "t": "試的四個 .indd 檔案全部開啟，但遺失了部分文字。尾註在沒有警告下被略去。缺字型時標題可能消失。"
+    },
+    "alt:indesign:compat.table.row[1].c[0]": {
+      "h": "6f748bedd3b5",
+      "t": "無法開啟 .indd"
+    },
+    "alt:indesign:compat.table.row[1].c[1]": {
+      "h": "973a1174e8af",
+      "t": "20 個裡有 1 個沒有錯誤開啟"
+    },
+    "alt:indesign:compat.table.row[1].c[2]": {
+      "h": "d5b342d3f2b9",
+      "t": "只有它自己的 .sla 格式"
+    },
+    "alt:indesign:compat.table.row[1].c[3]": {
+      "h": "d52cc7d2e568",
+      "t": "先從 InDesign 匯出 IDML，再預備修復：20 個版面裡有 15 個即使裝好字型，文字仍用錯字型。"
+    },
+    "alt:indesign:cred[0].text": {
+      "h": "43bb5e77333d",
+      "t": "Scribus 圖片：1.6.3 版，不是最新版。"
+    },
+    "orig:indesign:plans": {
+      "h": "09a88feac87c",
+      "t": "美國方案 InDesign 年繳每月 $22.99，含 7 天免費試用。查於 2026 年 12 月。"
+    },
+    "orig:indesign:guideLink": {
+      "h": "310f59afe455",
+      "t": "比較免費的 InDesign 替代品"
+    },
+    "orig:indesign:win.alt": {
+      "h": "d07c8f27b90e",
+      "t": "InDesign 裡一頁彩色的圓形與方塊，選取其中一個方塊，右邊有它的設定"
+    },
+    "orig:indesign:slides[0].alt": {
+      "h": "d07c8f27b90e",
+      "t": "InDesign 裡一頁彩色的圓形與方塊，選取其中一個方塊，右邊有它的設定"
+    },
+    "orig:indesign:perf.summary": {
+      "h": "18e4d6f4d820",
+      "t": "DesignCraft 把我們 112 頁的書匯出成 PDF 約花 2.5 秒，InDesign 近 15 秒。開啟書本 DesignCraft 約 4 秒，InDesign 11 秒。在 52 處取代一個字詞時，DesignCraft 也先完成。我們用共用的 IDML 格式。原生 InDesign（.indd）檔案我們沒有計時。"
+    },
+    "orig:indesign:perf.scope": {
+      "h": "0b066cf2a6d9",
+      "t": "2026 年 12 月 25 日，以一本 112 頁書進行三項工作、每項三輪的中位數時間"
+    },
+    "orig:indesign:perf.method": {
+      "h": "d816fcb3c67e",
+      "t": "我們在 2026 年 12 月 25 日，用各自同型號的 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）測試每個應用程式。標準速度檢查下兩台 Mac 差距在 5% 以內。我們用 Adobe InDesign 2027（22.0.1.10）與Google Chrome 159 裡以空設定檔開啟的 DesignCraft 0.22.0。每個應用程式每項工作做三次，取中間的時間。計時在畫面不再變化或檔案完成時停止。每項工作每個應用程式有 0.1 秒寬限，不扣分，而且至少一個應用程式需要一秒或以上，該項才計數。另一位查閱者不看時間檢查畫面。書本是 69.8 MB 的 IDML 檔案，圖片都在裡面，由一本 28 頁小冊子重複四次製成。開啟從第一次點「檔案 > 開啟」起，到第一頁完全出現為止。取代從第一次點「編輯 > 尋找/變更」起，到應用程式報告 52 次取代、視窗關閉且頁面不再變化為止。匯出從第一次點「檔案 > 匯出」起，到含取代後字詞的書本 PDF 完全寫入為止。啟動應用程式沒有計時。Scribus 我們沒有計時。"
+    },
+    "orig:indesign:perf.limits": {
+      "h": "2acb19fd8f15",
+      "t": "InDesign 需要多點兩次，而且計入時間：取代後的確定（約 0.24 秒），以及文件檢查視窗裡的「繼續匯出」（約 0.9 秒）。沒有它們 InDesign 得 38.1，仍是 D 級。應用程式跑在兩台 Mac 上，所以我們也試了兩台都快或都慢 5%：InDesign 得 32.9 至 36.4，仍是 D 級，DesignCraft 仍是 A 級。略去任一輪或任一項工作，等級也維持不變。我們的計時忽略最多 6/255 色階的畫面變化。我們在 InDesign 第一輪前就設定了，那時 DesignCraft 的輪次已做完但還沒人看過時間。用舊的 1 色階上限，InDesign 得 34.1，等級相同。我們檢查了每份 PDF：112 頁、全部 52 個取代標籤、文字、字型與圖片。圖片有壓縮但沒有縮小，PDF 沒有標籤。計時開始前兩者都開過一次 28 頁檔案。我們把每個應用程式兩次嘗試擱置，都是我們自己的設定或點選造成。InDesign：設定在一輪第一步前失敗兩次。DesignCraft：操作者停了一次，另一次指令碼點錯了「區分大小寫」方塊，所以 DesignCraft 也取代了 12 個小寫字詞，正如該設定指示。那次嘗試的時間沒有開啟，也沒有計數。"
+    },
+    "orig:indesign:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "我們的計時方式與每次執行結果"
+    },
+    "cmp:indesign:gridIntro": {
+      "h": "6f2f747407a4",
+      "t": "三者都能做日常排版工作。**長書、大表與團隊檢閱是 InDesign 拉開差距的地方。** .indd 匯入與 PDF/X 我們只在 DesignCraft 命令列工具檢查。「取得」安裝網頁版。Scribus 方面，我們試了 IDML 匯入，其餘功能用開發者手冊與功能清單。"
+    },
+    "cmp:indesign:takeaway": {
+      "h": "52374e8abc79",
+      "t": "**若排版是你的工作，就留在 InDesign。** 雜誌、教科書、目錄與共用代理商檔案仍需要免費應用程式尚未完成的部分。\n\n**新印件選 Scribus。** 開發者推薦它做正式生產，文件涵蓋三種常見印廠 PDF 標準。\n\n**救舊 .indd 檔案或做簡單電子書時選 DesignCraft。** 它仍是 pre-alpha，所以不要把它當日常排版應用程式。"
+    },
+    "cmp:indesign:method": {
+      "h": "cd919c677a5d",
+      "t": "InDesign 是自己格式的參照，所以我們沒有另外測試它。它在整體分數算滿分。\n\n我們在命令列用 DesignCraft 0.23.0。「取得」安裝 0.22.0 網頁版，我們在那裡試了連接框架、樣式、資料合併與 EPUB。只有開發者桌面應用程式有某項功能，我們算部分支援。\n\n我們用 DesignCraft 0.23.0 命令列工具開啟四份 InDesign 文件，從一頁到 28 頁。四份都開啟了。28 頁小冊子我們有原始字型與圖片，並和 InDesign 製作的 PDF 比較。最大差異是一頁上 6.8% 的像素，一般頁面在 2% 到 3% 之間。其餘三份在沒有原始字型的情況下開啟，四份都遺失部分文字。DesignCraft 使用的轉換器是用同一公開收藏的檔案開發的，所以你自己的檔案表現可能更差。我們用 DesignCraft 命令列工具和網頁版都匯出了 EPUB。PowerPoint 投影片匯出我們沒有試過。\n\n我們計算過去一年有具日期發布的月份。完整發布歷史少於六個月的應用程式，還需要在首次發布後至少兩次公開更新，間隔至少兩週。\n\n功能方面，完整的是算一，部分算一半，沒有算零。\n\n每個應用程式的使用者回饋來源都列在其回報裡。產品只有總數至少 40 則才評級。公開錯誤清單我們不會變成分數，因為人們去那裡是回報問題。\n\n版面數目方面，我們在 DesignCraft 0.22.0 網頁版開啟 InDesign 的 IDML 交換檔案，每份做一次預定文字變更，再存一次 IDML。InDesign 用指令碼開啟檔案，我們沒有手動開啟。我們和 InDesign 自己重新開啟的副本比較，所以 InDesign 自己做的變更不算 DesignCraft 的錯。16 個版面裡有 5 個通過。我們選了 20 個，但四個沒有結果。三個版面，InDesign 自己重新開啟的副本蓋住超過半頁或截斷超過一半文字，沒有公平比較的對象。第四個，我們不被允許拍照。四個都在有結果前就略去。它的整體分數只根據功能評級，因為這次測試尚未達到 20 個明確結果。Scribus 的分數計入它的 20 個版面。失敗的十一個裡，有一個是因為 DesignCraft 存的檔案，InDesign 兩次開啟都當機。\n\nScribus 方面，答案來自 1.6.7 版開發者手冊與功能清單。畫面中的通訊我們用 Linux 上的 1.6.3 版指令碼製作。\n\n我們也在 Linux 上的 Scribus 1.6.3（Debian 套件，不是最新版）開啟 InDesign 的 IDML 檔案。我們計 20 個版面，全是別人製作的，可見文字用的字型都有。我們先選了 20 個並試用，但略去六個，因為它們需要我們的 Linux 系統沒有的字型。我們用另外六個取代，在 Scribus 開啟那六個之前就挑好了。我們把頁面、文字、字型、框架、圖片與色彩和 IDML 檔案本身比較，因為沒有 InDesign 的 PDF。和 DesignCraft 測試不同，這次只開啟檔案，因為 Scribus 無法存 IDML。20 個裡有一個沒有錯誤進來，18 個有錯誤，一個是空的。十五個即使裝好正確字型，文字仍用錯字型。即使沒有那個字型問題，通過的版面也太少，無法拿到比 D 更好的等級。有些遺失文字或被截斷，其中一些在 InDesign 可能也會發生。四個形狀變紅。三個裡，母版頁的文字印在頁面上或遺失。這個 D 是針對開啟 InDesign 版面，不是你在 Scribus 製作內容的品質。\n\nScribus 我們沒有計時。它的 1.6 版一次只能搜尋取代一個文字，所以無法做我們速度測試的三項工作全部。"
+    },
+    "cmp:indesign:row:open-indd-files.note": {
+      "h": "41e5c14dfa8a",
+      "t": "DesignCraft 開啟時就轉換檔案。我們開啟的四個檔案全遺失文字。三個缺少它們的字型。尾註在沒有警告下被略去。Scribus 無法開啟 .indd 檔案。先從 InDesign 匯出 IDML，並逐頁檢查。20 個版面裡有 19 個抵達時帶有錯誤或為空。"
+    },
+    "cmp:indesign:row:text-that-flows-from-frame-to-frame.note": {
+      "h": "11622d77559e",
+      "t": "三者都能把一個故事穿過連接的框架。在 DesignCraft 裡，自動建頁會留下難以刪除的多餘頁面，所以請手動連結框架。Scribus 手動、自動或用固定頁面讓文字在框架之間流動。"
+    },
+    "cmp:indesign:row:paragraph-and-character-styles.note": {
+      "h": "3d2dc43c9ec1",
+      "t": "在 DesignCraft 改樣式會更新使用它的文字。InDesign 與 DesignCraft 也有文件說明依圖案（例如每個價格）設定文字樣式。Scribus 有用於整段的段落樣式與用於選取文字的字元樣式。"
+    },
+    "cmp:indesign:row:parent-pages.note": {
+      "h": "effd23d546ce",
+      "t": "把頁碼與重複圖稿放在母版頁，每頁都會跟隨。Scribus 稱之為主版頁。"
+    },
+    "cmp:indesign:row:tables.note": {
+      "h": "9e0f2baf6682",
+      "t": "DesignCraft 能處理表頭、合併儲存格與跨多頁的表。InDesign 表格的一些選項缺少。Scribus 列出合併儲存格，以及表格與儲存格的樣式。"
+    },
+    "cmp:indesign:row:warnings-before-you-print-and-packaging.note": {
+      "h": "e15e084e1453",
+      "t": "InDesign 與 DesignCraft 會列出缺失字型、缺失圖片與放不下的文字，也能把一切集中到一個資料夾。Scribus 在你列印或匯出前警告缺失圖片與放不下的文字，也能把一切集中到一個資料夾。"
+    },
+    "cmp:indesign:row:pdf-x-files-for-printers.note": {
+      "h": "7cceefba741d",
+      "t": "一般照片能通過 DesignCraft 的 PDF/X-4。你在版面挑的 RGB（螢幕）色彩，或置入 PDF 內的 RGB 可能無法通過檢查。較舊的 PDF/X-1a 會幫你轉換 RGB，但一份公開報告描述藍色漸層圖片裡有灰色或棕色橫帶。問印廠接受哪一種，並檢查校樣。Scribus 能匯出 PDF/X-1a、PDF/X-3 與 PDF/X-4。"
+    },
+    "cmp:indesign:row:spelling-and-hyphenation-in-many-languages.note": {
+      "h": "19fd2266fcb5",
+      "t": "DesignCraft 有英文字典。其他語言需要你安裝的字典，斷字涵蓋約兩打語言。Scribus 用你安裝的 Hunspell 字典拼字檢查。開發者表示較不常見的語言，你可能要去其他來源找字典。"
+    },
+    "cmp:indesign:row:save-indd-files.note": {
+      "h": "fd10d115f6ef",
+      "t": "DesignCraft 存它自己的格式並匯出 IDML 交換格式。Scribus 存它自己的 .sla 檔案，匯出清單裡沒有 InDesign 格式。"
+    },
+    "cmp:indesign:row:share-a-link-for-comments.note": {
+      "h": "28e553b97244",
+      "t": "InDesign 能在網頁連結上收集留言。用 DesignCraft 時，傳 PDF。Scribus 資料表沒有列出分享連結或線上協作，請傳 PDF 收集留言。"
+    },
+    "cmp:indesign:row:see-each-ink-before-printing.note": {
+      "h": "97027f18abd7",
+      "t": "三者都能一次顯示一種油墨，包括專色。Scribus 能在螢幕上顯示 CMYK 與專色，你能自行開關任何一種油墨。"
+    },
+    "cmp:indesign:row:epub-books.note": {
+      "h": "3ea67f87a022",
+      "t": "InDesign 與 DesignCraft 都能做電子書。在 DesignCraft 網頁版裡，我們把標題樣式設定為匯出成 h1，在該樣式開啟「分割文件」，並依匯出標籤分割書本後，兩章都出現在電子書目錄裡。若你需要固定頁面，DesignCraft 把每頁存成一張圖片。閱讀順序要和列印版分開檢查。Scribus 匯出 PDF、PostScript 和 XPS，匯出清單沒有 EPUB。"
+    },
+    "cmp:indesign:row:open-and-save-idml.note": {
+      "h": "1ca4d81f60b7",
+      "t": "IDML 是在兩者之間搬移版面的交換格式。DesignCraft 開發者表示來回一趟還沒在真實檔案證明，DesignCraft 開啟 IDML 檔案時會略去尾註。Scribus 匯入 IDML，無法存回 IDML。"
+    },
+    "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
+      "h": "08fc44c3722a",
+      "t": "DesignCraft 能把章節合併成書並製作一份目錄。它無法跨全書建立一份索引。Scribus 能建目錄，但穩定版資料表沒有索引。我們在它的資料表裡找不到多檔案書籍同步。"
+    },
+    "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
+      "h": "978bf996c028",
+      "t": "InDesign 與 DesignCraft 稱之為資料合併，會把姓名、地址或圖片填進範本。「取得」安裝的網頁版裡，沒有選擇試算表檔案的方法，開發者在桌面應用程式提供這項。Scribus 本身沒有試算表合併，但獨立的 Scribus Generator 附加元件能用試算表資料填範本，所以需要額外下載。"
+    },
+    "cmp:indesign:row:indesign-plug-ins-and-scripts.note": {
+      "h": "43f9b072d0b8",
+      "t": "DesignCraft 有自己的指令碼並讓 AI 代理控制它，但為 InDesign 製作的工具無法執行。Scribus 有自己的 Python 指令碼，為 InDesign 製作的工具在其中無法執行。"
+    },
+    "cmp:indesign:fb[0].love": {
+      "h": "c5a385924212",
+      "t": "**掌控長文件與好看的文字。**"
+    },
+    "cmp:indesign:fb[0].miss": {
+      "h": "8bae6f3e7976",
+      "t": "**偶爾使用公平的價格，當機更少。** 一位使用者仍有他們的 InDesign 檔案，卻再也開不了。"
+    },
+    "cmp:indesign:fb[0].q[0].text": {
+      "h": "a89db33bc6bc",
+      "t": "我在 InDesign 建立的所有文件幾乎都等於沒了。我還有檔案，但它們被鎖在專有軟體後面，就算想用我也用不了。"
+    },
+    "cmp:indesign:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "cmp:indesign:fb[1].love": {
+      "h": "3e9a005dd0b1",
+      "t": "**簡單版面與可填寫 PDF 表格。**"
+    },
+    "cmp:indesign:fb[1].miss": {
+      "h": "3a1d819e9ccc",
+      "t": "**可靠的儲存與字型。** 這些問題來自其公開錯誤清單，人們在東西壞掉時去那裡。"
+    },
+    "cmp:indesign:fb[1].q[0].text": {
+      "h": "6df9d67b3deb",
+      "t": "我用它做了幾樣東西，大多是用 DesignCraft 做可填寫的 PDF 表格。看起來滿不錯。"
+    },
+    "cmp:indesign:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:indesign:trial.summary": {
+      "h": "18e4d6f4d820",
+      "t": "DesignCraft 把我們 112 頁的書匯出成 PDF 約花 2.5 秒，InDesign 近 15 秒。開啟書本 DesignCraft 約 4 秒，InDesign 11 秒。在 52 處取代一個字詞時，DesignCraft 也先完成。我們用共用的 IDML 格式。原生 InDesign（.indd）檔案我們沒有計時。"
+    },
+    "cmp:indesign:trial.method": {
+      "h": "01926e6d6f6d",
+      "t": "我們在 2026 年 12 月 25 日，用各自同型號的 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）測試每個應用程式。標準速度檢查下兩台 Mac 差距在 5% 以內。我們用 Adobe InDesign 2027（22.0.1.10）與 Google Chrome 159 裡以空設定檔開啟的 DesignCraft 0.22.0。每個應用程式每項工作做三次，取中間的時間。計時在畫面不再變化或檔案完成時停止。每項工作每個應用程式有 0.1 秒寬限，不扣分，而且至少一個應用程式需要一秒或以上，該項才計數。另一位查閱者不看時間檢查畫面。書本是 69.8 MB 的 IDML 檔案，圖片都在裡面，由一本 28 頁小冊子重複四次製成。開啟從第一次點「檔案 > 開啟」起，到第一頁完全出現為止。取代從第一次點「編輯 > 尋找/變更」起，到應用程式報告 52 次取代、視窗關閉且頁面不再變化為止。匯出從第一次點「檔案 > 匯出」起，到含取代後字詞的書本 PDF 完全寫入為止。啟動應用程式沒有計時。Scribus 我們沒有計時。InDesign 需要多點兩次，而且計入時間：取代後的確定（約 0.24 秒），以及文件檢查視窗裡的「繼續匯出」（約 0.9 秒）。沒有它們 InDesign 得 38.1，仍是 D 級。應用程式跑在兩台 Mac 上，所以我們也試了兩台都快或都慢 5%：InDesign 得 32.9 至 36.4，仍是 D 級，DesignCraft 仍是 A 級。略去任一輪或任一項工作，等級也維持不變。我們的計時忽略最多 6/255 色階的畫面變化。我們在 InDesign 第一輪前就設定了，那時 DesignCraft 的輪次已做完但還沒人看過時間。用舊的 1 色階上限，InDesign 得 34.1，等級相同。我們檢查了每份 PDF：112 頁、全部 52 個取代標籤、文字、字型與圖片。圖片有壓縮但沒有縮小，PDF 沒有標籤。計時開始前兩者都開過一次 28 頁檔案。我們把每個應用程式兩次嘗試擱置，都是我們自己的設定或點選造成。InDesign：設定在一輪第一步前失敗兩次。DesignCraft：操作者停了一次，另一次指令碼點錯了「區分大小寫」方塊，所以 DesignCraft 也取代了 12 個小寫字詞，正如該設定指示。那次嘗試的時間沒有開啟，也沒有計數。"
+    },
+    "cmp:indesign:qa[0][0]": {
+      "h": "4e8824c86253",
+      "t": "DesignCraft 能開啟我的 .indd 檔案嗎？"
+    },
+    "cmp:indesign:qa[0][1]": {
+      "h": "7ac93f75b7eb",
+      "t": "能，透過它的命令列工具，不過文字可能放不下，尾註會在沒有警告下消失。先裝原始字型，標題才不會掉。"
+    },
+    "cmp:indesign:qa[0][2]": {
+      "h": "6e8cc8039d9e",
+      "t": "關於尾註的公開報告"
+    },
+    "cmp:indesign:qa[1][0]": {
+      "h": "57c66b5ade60",
+      "t": "我能把作品傳回給用 InDesign 的人嗎？"
+    },
+    "cmp:indesign:qa[1][1]": {
+      "h": "fa2a878376c5",
+      "t": "只能傳 IDML，並預期會有問題：16 個版面裡只有 5 個在 InDesign 傳回正確。DesignCraft 無法存 .indd，請保留原檔。"
+    },
+    "cmp:indesign:qa[1][2]": {
+      "h": "3036c55cc8bb",
+      "t": "在兩者之間搬檔案"
+    },
+    "cmp:indesign:qa[2][0]": {
+      "h": "0abc94c1beec",
+      "t": "DesignCraft 能做付費印件嗎？"
+    },
+    "cmp:indesign:qa[2][1]": {
+      "h": "06fff777f6a1",
+      "t": "簡單傳單或小冊子，有印刷校樣把關，可以。開發者仍稱它是早期測試版本。"
+    },
+    "cmp:indesign:qa[2][2]": {
+      "h": "f7b8528380d0",
+      "t": "DesignCraft 尚缺什麼"
+    },
+    "cmp:indesign:qa[3][0]": {
+      "h": "673d509cce75",
+      "t": "取消 Adobe 後，我還能開啟舊檔案嗎？"
+    },
+    "cmp:indesign:qa[3][1]": {
+      "h": "194037cfb673",
+      "t": "在 InDesign 裡不能。DesignCraft 可能能開啟，取消前存 PDF 與 IDML 副本更安全。"
+    },
+    "cmp:indesign:qa[3][2]": {
+      "h": "0d99772cd0f8",
+      "t": "DesignCraft 支援的格式"
+    },
+    "cmp:indesign:qa[4][0]": {
+      "h": "70f9752a314f",
+      "t": "Affinity 呢？"
+    },
+    "cmp:indesign:qa[4][1]": {
+      "h": "1269e7bb9992",
+      "t": "它是精緻的設計應用程式，可免費下載，但程式碼不公開。本指南涵蓋開源應用程式。"
+    },
+    "cmp:indesign:qa[4][2]": {
+      "h": "5a2e54bbcb99",
+      "t": "Affinity"
+    },
+    "gr:alternatives/indesign:DesignCraft:Compatibility.s": {
+      "h": "a99a63474f01",
+      "t": "我們只在至少 20 個版面有明確結果時給等級。這裡只有 16 個。"
+    },
+    "gr:alternatives/indesign:DesignCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/indesign:Scribus:Performance.s": {
+      "h": "9a60c0ffd52d",
+      "t": "Scribus 1.6 一次只能搜尋取代一個文字，所以無法做我們速度測試的三項工作全部。"
+    },
+    "gr:alternatives/indesign:Scribus:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/indesign:Scribus:User feedback.s": {
+      "h": "95ed00264846",
+      "t": "我們尚未核實評定 Scribus 使用者回饋所需的 40 則第一手意見。"
+    },
+    "gr:alternatives/indesign:Scribus:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報太少"
+    }
+  }
+}

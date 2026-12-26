@@ -1,0 +1,656 @@
+{
+  "units": {
+    "alt:dbdiagram-io:lead": {
+      "h": "34af76354300",
+      "t": "**dbdiagram.io**에서 데이터베이스를 설계한다면, 가진 것을 그대로 유지할 수 있나요? **drawDB**는 아는 텍스트 형식을 계속 입력하게 해 주고, **ChartDB**는 SQL에서 시작합니다."
+    },
+    "alt:dbdiagram-io:overview": {
+      "h": "c5e6bc5723f4",
+      "t": "drawDB는 dbdiagram.io가 쓰는 DBML을 입력함에 따라 도표를 다시 그리고, 로그인 없이 그림을 저장하게 해 줍니다. ChartDB는 SQL이나 라이브 데이터베이스에서 시작해 계정 없이 SQL로 다시 쓸 수 있습니다. 전환 위험은 의존하는 키나 관계를 잃는 것이고, 옮긴 사본은 원본 DBML과 대조해 확인해야 합니다. 한 도표를 여러 사람이 편집하는 점이 dbdiagram.io가 다른 부분입니다. Personal Pro 구독자는 도표에 무료 편집자 최대 네 명을 초대할 수 있습니다."
+    },
+    "alt:dbdiagram-io:orig.intro": {
+      "h": "24e69cefc381",
+      "t": "dbdiagram.io는 짧고 읽기 쉬운 텍스트로 데이터베이스를 설명하면 도표를 그려 주는 웹 편집기입니다."
+    },
+    "alt:dbdiagram-io:orig.rev.intro": {
+      "h": "c6a964f6d845",
+      "t": "**작은 팀이 DBML 도표를 함께 편집하거나 VS Code에 보관하면 dbdiagram.io가 여전히 가장 깔끔한 선택이지만, 테이블 그룹화에는 추가 요금이 듭니다.**"
+    },
+    "alt:dbdiagram-io:orig.rev.good[0]": {
+      "h": "16f496ee7c20",
+      "t": "**회의 중에 디자인을 바꿀 수 있습니다.** 텍스트에 테이블을 추가하면 화면을 보는 모두가 어디에 맞는지 볼 수 있습니다."
+    },
+    "alt:dbdiagram-io:orig.rev.good[1]": {
+      "h": "44f0147c241b",
+      "t": "**뷰어에게는 유료 좌석이 필요하지 않습니다.** dbdiagram.io는 무료 요금제에 무제한 뷰어를 나열하고 새 도표는 비공개로 시작한다고 말합니다."
+    },
+    "alt:dbdiagram-io:orig.rev.good[2]": {
+      "h": "26594166e0fe",
+      "t": "**도표가 코드와 함께 살 수 있습니다.** 텍스트를 프로젝트에 두고 다른 변경처럼 데이터베이스 변경을 검토하세요. dbdiagram.io 문서에 따르면 VS Code 안에서 그림으로 열 수 있습니다."
+    },
+    "alt:dbdiagram-io:orig.rev.bad[0]": {
+      "h": "e21447ad911b",
+      "t": "**내보내기에 계정이 필요할 수 있습니다.** 사용자 한 사람은 도표를 내보내려면 로그인해야 했다고 보고했습니다."
+    },
+    "alt:dbdiagram-io:orig.rev.bad[1]": {
+      "h": "3a7789497259",
+      "t": "**발표 전에 레이아웃을 확인하세요.** 사용자 한 사람은 dbdiagram.io가 때때로 테이블을 옮겼다고 보고했습니다."
+    },
+    "alt:dbdiagram-io:orig.rev.bad[2]": {
+      "h": "644da45445e1",
+      "t": "**테이블 그룹화에는 추가 요금이 듭니다.** dbdiagram.io는 그룹, 스티키 노트, 색상 헤더를 Personal Pro 아래에 나열하며, 연간 결제 시 월 $8입니다."
+    },
+    "alt:dbdiagram-io:orig.rev.q[0].text": {
+      "h": "cada7ff5d2cd",
+      "t": "모든 스키마를 문서화하는 데 쓰는 환상적인 도구입니다."
+    },
+    "alt:dbdiagram-io:orig.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:dbdiagram-io:orig.rev.q[1].text": {
+      "h": "30dcecd6797e",
+      "t": "DB 디자인을 반복해야 하는 작은 그룹이 있을 때처럼, 바꾸는 것이 아주 간단합니다."
+    },
+    "alt:dbdiagram-io:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:dbdiagram-io:orig.rev.q[2].text": {
+      "h": "b1d834c8420f",
+      "t": "dbdiagram.io로 DBML 배우는 것이 즐거웠습니다."
+    },
+    "alt:dbdiagram-io:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:dbdiagram-io:orig.rev.q[3].text": {
+      "h": "271ff24e9f49",
+      "t": "…그건 좀 느리고 때로는 자기 맘대로 정돈을 망칩니다."
+    },
+    "alt:dbdiagram-io:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:dbdiagram-io:orig.rev.link": {
+      "h": "24cd638ad774",
+      "t": "dbdiagram.io 방문하기"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[0].q": {
+      "h": "d8298ad4e20d",
+      "t": "dbdiagram.io 무료 요금제는 어디까지 되나요?"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[0].a": {
+      "h": "839c4793c19b",
+      "t": "**혼자 편집한다면 작은 프로젝트에는 충분합니다.** 혼자만 편집하는 도표 최대 10개, 무제한 뷰어, SQL 가져오기와 내보내기를 얻습니다. Personal Pro는 도표 10개 제한을 없앱니다."
+    },
+    "alt:dbdiagram-io:orig.rev.qa[0].sources[0]": {
+      "h": "46619d0e2a08",
+      "t": "dbdiagram.io 가격"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[1].q": {
+      "h": "cbbe3c9fc321",
+      "t": "학생이 Personal Pro를 무료로 받을 수 있나요?"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[1].a": {
+      "h": "ce63704783bd",
+      "t": "**네.** 학생, 교사, 연구자는 무료 1년 Personal Pro를 신청할 수 있고, 학교나 대학에 있는 동안 갱신할 수 있습니다."
+    },
+    "alt:dbdiagram-io:orig.rev.qa[1].sources[0]": {
+      "h": "46619d0e2a08",
+      "t": "dbdiagram.io 가격"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[2].q": {
+      "h": "d0ffc4d68726",
+      "t": "dbdiagram.io가 기존 데이터베이스에서 시작할 수 있나요?"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[2].a": {
+      "h": "675ac373b111",
+      "t": "**네, SQL이나 VS Code를 통해 가능합니다.** 테이블을 만드는 SQL을 가져오거나, VS Code 확장으로 데이터베이스에 연결하세요."
+    },
+    "alt:dbdiagram-io:orig.rev.qa[2].sources[0]": {
+      "h": "46619d0e2a08",
+      "t": "dbdiagram.io 가격"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[2].sources[1]": {
+      "h": "26f71ec1a003",
+      "t": "dbdiagram.io VS Code 확장"
+    },
+    "alt:dbdiagram-io:app:drawdb.intro": {
+      "h": "a999e87fef85",
+      "t": "drawDB는 데이터베이스 도표용 무료 오픈 소스 편집기입니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[0].alt": {
+      "h": "7011cd84bfa8",
+      "t": "내장된 열두 테이블 데이터베이스 스키마가 있는 drawDB 화면. hosts 테이블 카드가 관계선을 실시간으로 다시 그리며 아래 왼쪽으로 끌려간 뒤 시작 자리로 돌아갑니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[0].clip.alt": {
+      "h": "7011cd84bfa8",
+      "t": "내장된 열두 테이블 데이터베이스 스키마가 있는 drawDB 화면. hosts 테이블 카드가 관계선을 실시간으로 다시 그리며 아래 왼쪽으로 끌려간 뒤 시작 자리로 돌아갑니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[1].alt": {
+      "h": "2337ff22bc11",
+      "t": "drawDB의 가상 Botanic garden 스키마. 사이드바에서 gardens 테이블을 펼치고 Add column을 클릭하면 테이블 카드에 다섯 번째 행이 더해지고 Problems가 0에서 2로 오르며, 실행 취소하고 접으면 스키마가 시작으로 돌아갑니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[1].clip.alt": {
+      "h": "2337ff22bc11",
+      "t": "drawDB의 가상 Botanic garden 스키마. 사이드바에서 gardens 테이블을 펼치고 Add column을 클릭하면 테이블 카드에 다섯 번째 행이 더해지고 Problems가 0에서 2로 오르며, 실행 취소하고 접으면 스키마가 시작으로 돌아갑니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[2].alt": {
+      "h": "335205aac0b4",
+      "t": "왼쪽에 테이블 목록, 오른쪽에 도표가 있는 drawDB의 가상 식물원 데이터베이스 연결 테이블 열한 개"
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[2].caption": {
+      "h": "41c5c30e04c5",
+      "t": "데이터베이스는 가상의 자료입니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[3].alt": {
+      "h": "fe4b6d92eb6a",
+      "t": "도표 옆에 DBML 텍스트로 있는 drawDB의 가상 flights 데이터베이스, 아래에 입력한 crew_members 테이블"
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[3].caption": {
+      "h": "41c5c30e04c5",
+      "t": "데이터베이스는 가상의 자료입니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.intro": {
+      "h": "5a27296d30f6",
+      "t": "**drawDB는 DBML로 새 스키마를 혼자 설계하는 데 좋은 무료 선택이지만, 기존 dbdiagram.io 파일을 가져오면 스키마 일부가 빠질 수 있습니다.**"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.good[0]": {
+      "h": "b285ed88d518",
+      "t": "**이전 웹 편집기 예시에서는 테이블 색상과 노트가 통과했습니다.** drawDB 웹 편집기는 테이블 색상을 유지하고 DBML에서 테이블과 열 노트를 읽었지만, 그룹과 스티키 노트는 통과하지 못했습니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.good[1]": {
+      "h": "81d9ad8d587f",
+      "t": "**색상, 그룹, 노트는 무료입니다.** 돈을 내거나 로그인하지 않고도 테이블에 색칠하고, 여럿을 구역으로 모으고, 자신에게 노트를 남길 수 있습니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.good[2]": {
+      "h": "7e60d6d7147b",
+      "t": "**계정 없이 깔끔한 그림을 내보낼 수 있습니다.** View 메뉴에서 링크 이름을 숨기고 편집기에서 바로 PNG로 저장하세요."
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.bad[0]": {
+      "h": "bf06d6dbb4e9",
+      "t": "**함께 편집하려면 추가 요금이 듭니다.** drawDB는 라이브 편집을 Team Pro 인당 월 $17로 나열합니다. 온라인 저장과 버전 이력은 Solo Pro 월 $14부터 시작합니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.bad[1]": {
+      "h": "d51e52eb6050",
+      "t": "**프로젝트 파일을 보관하세요.** 브라우저 데이터를 지우면 무료 도표가 지워질 수 있습니다. 버그 보고에 따르면 오래된 탭이 최신 변경 위에 저장했으니 한 번에 탭 하나에서 작업하세요."
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.bad[2]": {
+      "h": "baf6347e0a43",
+      "t": "**비공개 도표는 조심하세요.** drawDB 코드는 Share를 열면 사본이 온라인에 올라갈 수 있음을 보여 줍니다. 디자인이 비공개여야 한다면 파일을 직접 보내세요."
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.q[0].text": {
+      "h": "e16782555c1c",
+      "t": "현재 큰 도표를 탐색하기 어렵습니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.q[1].text": {
+      "h": "38903a779181",
+      "t": "도표에 테이블이 많으면 왼쪽 사이드바의 테이블 목록이 어지럽고 탐색하기 어려워집니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[0].q": {
+      "h": "03b39253540c",
+      "t": "drawDB와 dbdiagram.io 사이를 옮길 때 무엇을 잃을 수 있나요?"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[0].a": {
+      "h": "d6a0070f97ee",
+      "t": "**구역, 스티키 노트, 때로는 열 기본값이나 키입니다.** 테이블과 열 노트는 drawDB의 DBML 내보내기에서 통과하지만 구역과 스티키 노트는 통과하지 못합니다. 원본 DBML을 보관하고 drawDB 프로젝트 파일도 저장하세요."
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[0].sources[0]": {
+      "h": "44b096bf80f6",
+      "t": "drawDB 내보내기 코드"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[1].q": {
+      "h": "987ca12063a4",
+      "t": "drawDB가 기존 데이터베이스를 그릴 수 있나요?"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[1].a": {
+      "h": "09f8bb3e9637",
+      "t": "**테이블은 가능하지만 뷰는 빠질 수 있습니다.** PostgreSQL 가져오기에서 drawDB는 테이블을 가져오고 뷰 하나를 건너뛰었습니다. 실행 중인 데이터베이스에 대해서는 drawDB 안내에서 쿼리를 직접 실행해 결과를 붙여 넣으라고 말합니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[1].sources[0]": {
+      "h": "33bd3f8e4d58",
+      "t": "drawDB 가격과 질문"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[1].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "Hacker News 게시글"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[2].q": {
+      "h": "be19831b3807",
+      "t": "drawDB는 큰 도표를 얼마나 잘 다루나요?"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[2].a": {
+      "h": "82cda1148069",
+      "t": "**큰 테이블 목록은 어지러워질 수 있지만 레이아웃 옵션이 도움이 됩니다.** 계층 레이아웃을 시험하고 View 메뉴에서 링크 이름을 숨기세요. 데이터베이스 일부에 집중하려면 관련 테이블을 주제 구역으로 모으고 구역 전체를 숨기세요. 저희 시험에서 테이블 2,000개로 페이지가 다시 로드된 뒤 약 24초 동안 반응을 멈췄습니다."
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[0]": {
+      "h": "f481d52918b3",
+      "t": "drawDB"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[1]": {
+      "h": "e458ce8d0fba",
+      "t": "drawDB 릴리스 노트"
+    },
+    "alt:dbdiagram-io:app:chartdb.intro": {
+      "h": "c9e1ca5d21f2",
+      "t": "ChartDB는 SQL에서 시작하는 사람을 위한 오픈 소스 데이터베이스 도표 편집기입니다."
+    },
+    "alt:dbdiagram-io:app:chartdb.slides[0].alt": {
+      "h": "10d5b3df212c",
+      "t": "색상별로 그룹화한 테이블이 있는 ChartDB의 항공사 예약 데이터베이스 그림"
+    },
+    "alt:dbdiagram-io:app:chartdb.slides[1].alt": {
+      "h": "8d53b3e8a47d",
+      "t": "PostgreSQL 코드가 있는 ChartDB의 Export SQL 창"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.intro": {
+      "h": "d010ff66d3b7",
+      "t": "**ChartDB는 SQL이나 라이브 데이터베이스에서 시작해 계정 없이 SQL로 되돌리려는 개발자에게 맞지만, DBML을 실시간으로 편집한다면 더 약한 선택입니다.**"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.good[0]": {
+      "h": "52bcb6ea3fe5",
+      "t": "**이미 가진 SQL에서 시작하세요.** 가져오기 선택에는 테이블을 만드는 SQL 파일, DBML 텍스트, 자신의 데이터베이스에서 실행한 쿼리 결과 하나가 포함됩니다."
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.good[1]": {
+      "h": "d46359851b78",
+      "t": "**계정이나 API 키 없이 SQL을 내보내세요.** 고른 데이터베이스 종류에 대해서는 자체 코드가 스크립트를 씁니다. AI로 디자인을 다른 종류 데이터베이스로 옮기는 것은 자신의 키를 요구합니다."
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.good[2]": {
+      "h": "9c792107958a",
+      "t": "**테이블, 색상, 구역, 노트를 직접 더하세요.** ChartDB는 연결된 테이블 순서를 다시 정할 수도 있고, 그림을 PNG, JPEG, SVG로 저장합니다."
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.bad[0]": {
+      "h": "d921f8106567",
+      "t": "**DBML 입력은 실시간이 아닙니다.** 변경은 도표가 다시 그려지기 전에 미리보기와 수락을 기다립니다. drawDB는 입력함에 따라 다시 그립니다."
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.bad[1]": {
+      "h": "1fbff7fc536b",
+      "t": "**PDF로 저장할 수 없습니다.** 그림 내보내기는 PNG, JPEG, SVG만 제공합니다. Mermaid 내보내기도 없습니다."
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.bad[2]": {
+      "h": "07a81ffd29df",
+      "t": "**함께 편집하려면 추가 요금이 듭니다.** 가격 페이지는 Team 아래 월 $59로 나열합니다. 오픈 소스 편집기는 도표를 브라우저에 보관합니다."
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[0].q": {
+      "h": "6f0d3fef920c",
+      "t": "데이터베이스가 커지면 ChartDB 가격은 어떻게 되나요?"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[0].a": {
+      "h": "c41192f7affd",
+      "t": "**자체 호스팅하면 무료, 호스팅하면 월 $25에서 $59입니다.** 호스팅 무료 요금제는 테이블 최대 10개인 데이터베이스 하나를 다룹니다. Pro는 한 사람 기준 월 $25에 테이블 최대 100개, Team은 월 $59에 테이블 최대 200개입니다. Docker로 자신의 사본을 실행하면 호스팅 제한을 피할 수 있습니다."
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[0].sources[0]": {
+      "h": "0f331155a4f2",
+      "t": "ChartDB 가격"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[0].sources[1]": {
+      "h": "dd2185b29294",
+      "t": "ChartDB"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[1].q": {
+      "h": "1ca34c253e67",
+      "t": "계정이나 AI 키 없이 SQL을 내보낼 수 있나요?"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[1].a": {
+      "h": "47dc57e30b1c",
+      "t": "**네, 같은 데이터베이스 유형에 머무는 한 그렇습니다.** ChartDB는 고른 데이터베이스용 SQL을 스스로 씁니다. 다른 종류 데이터베이스로 AI 내보내려면 자신의 OpenAI API 키나 엔드포인트를 설정해야 합니다."
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[1].sources[0]": {
+      "h": "dd2185b29294",
+      "t": "ChartDB"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[1].sources[1]": {
+      "h": "2cf1cd594def",
+      "t": "코드에 있는 ChartDB SQL 내보내기 대화상자"
+    },
+    "alt:dbdiagram-io:out:chartdb.action": {
+      "h": "e75fde8f9df8",
+      "t": "ChartDB 방문하기"
+    },
+    "alt:dbdiagram-io:compat.heading": {
+      "h": "4fd3a9989d2b",
+      "t": "drawDB나 ChartDB에서 도표를 편집해 dbdiagram.io로 가져갈 수 있나요?"
+    },
+    "alt:dbdiagram-io:compat.body": {
+      "h": "496b4fb39b24",
+      "t": "**DBML 파일을 옮긴 뒤 열 기본값과 인덱스를 확인하세요.** Get이 설치한 drawDB 에디션은 표본에서 텍스트를 담은 기본값은 유지했지만 기본값으로 쓴 빈 문자열을 버렸습니다. 이름 변경 뒤에도 drawDB 내보내기 둘은 인덱스에 옛 열 이름을 썼습니다. drawDB의 DBML 내보내기 코드는 테이블과 열 노트를 포함하지만 구역과 스티키 노트는 빼놓습니다."
+    },
+    "alt:dbdiagram-io:compat.evidence": {
+      "h": "18d162c64365",
+      "t": "파일 호환성 확인 방식"
+    },
+    "alt:dbdiagram-io:compat.table.takeaway": {
+      "h": "40829b32e736",
+      "t": "옮긴 사본이 두 편집기 모두에서 온전하게 다시 열릴 때까지 원본 DBML을 보관하세요."
+    },
+    "alt:dbdiagram-io:compat.table.col[0]": {
+      "h": "8c11916bc824",
+      "t": "dbdiagram.io의 DBML"
+    },
+    "alt:dbdiagram-io:compat.table.col[1]": {
+      "h": "83653960621e",
+      "t": "저장하고 다시 열기"
+    },
+    "alt:dbdiagram-io:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "기대할 내용"
+    },
+    "alt:dbdiagram-io:compat.table.row[0].c[0]": {
+      "h": "bbfd2e561b98",
+      "t": "네이티브 형식"
+    },
+    "alt:dbdiagram-io:compat.table.row[0].c[1]": {
+      "h": "b7c23f259a17",
+      "t": "변환할 것 없음"
+    },
+    "alt:dbdiagram-io:compat.table.row[0].c[2]": {
+      "h": "5b0cae78bf78",
+      "t": "여기서는 자체 파일이 기준입니다. Personal Pro 구독자는 도표에 무료 편집자 최대 네 명을 초대할 수 있습니다."
+    },
+    "alt:dbdiagram-io:compat.table.row[1].c[0]": {
+      "h": "c60e912d610e",
+      "t": "16개 중 2개 완성"
+    },
+    "alt:dbdiagram-io:compat.table.row[1].c[1]": {
+      "h": "7faedca6f27f",
+      "t": "내보내기 6개 중 3개 다시 열림"
+    },
+    "alt:dbdiagram-io:compat.table.row[1].c[2]": {
+      "h": "e182b5bf327c",
+      "t": "dbdiagram.io가 열 수 있었던 공개 디자인 16개의 DBML 중 drawDB는 10개를 열지 못했습니다. 이름 변경 뒤 내보낸 6개 중 3개는 두 편집기 모두에서 다시 열리지 않았고 1개는 이름 붙은 복합 키 정의를 잃었습니다. Get이 설치한 에디션의 앱 디자인 20개 전체에서는 5개가 열리지 않았고, 2개는 다시 열 수 없었고, 12개는 일부 텍스트 필드를 비게 시작하는 설정을 잃었으며, 온전하게 돌아온 것은 1개뿐이었습니다."
+    },
+    "alt:dbdiagram-io:compat.table.row[2].c[0]": {
+      "h": "41d2998ef9bc",
+      "t": "20개 중 1개 완성"
+    },
+    "alt:dbdiagram-io:compat.table.row[2].c[1]": {
+      "h": "0b7e55ae1498",
+      "t": "링크 시험하지 않음"
+    },
+    "alt:dbdiagram-io:compat.table.row[2].c[2]": {
+      "h": "a63607e283df",
+      "t": "앱 디자인 20개 전체에서 7개가 ChartDB에서 열리지 않았고, 열린 13개 중 12개는 일부 텍스트 필드를 비게 시작하는 설정을 잃었습니다. 그 13개 중 어느 것도 테이블 사이 링크가 없어 링크는 시험하지 않은 상태로 남습니다."
+    },
+    "alt:dbdiagram-io:cred[0].text": {
+      "h": "afbe9b16da30",
+      "t": "drawDB 사진: 식물원과 flights 데이터베이스는 저희가 만들었습니다. hosts 테이블 클립은 drawDB 자체 표본을 보여 줍니다."
+    },
+    "orig:dbdiagram-io:plans": {
+      "h": "47bae4b76e62",
+      "t": "dbdiagram.io는 **도표 열 개까지 무료**이며, 편집자 한 명, 비공개 도표, 뷰어 수를 제한하지 않습니다. 연간 결제 시 Personal Pro는 월 $8입니다. 무제한 도표, 버전 이력, 비밀번호로 보호한 링크, 몇몇 다른 사람과 편집을 더합니다. Team은 연간 청구로 편집자 셋에 월 $75입니다. 학생, 교사, 연구자는 Personal Pro를 1년 무료로 받을 수 있습니다. 가격은 2026년 12월에 확인했습니다."
+    },
+    "orig:dbdiagram-io:guideLink": {
+      "h": "dc93e4743069",
+      "t": "dbdiagram.io 대안 비교"
+    },
+    "orig:dbdiagram-io:perf.summary": {
+      "h": "9241e80ca86e",
+      "t": "테이블 2,000개 데이터베이스에서는 도표를 다시 열 때(ChartDB 34초에 drawDB 26초)나 테이블을 정리할 때(30초에 7초) drawDB가 더 빨리 작업으로 돌아가게 했습니다. ChartDB는 SQL 파일을 가져온 뒤 더 빨랐고 약 10초가 걸렸으며 drawDB는 32초였습니다. drawDB에서는 도표가 매번 2초 이내에 나타났지만 페이지는 그 뒤 한동안 반응을 멈췄습니다. 저희 시간에는 그 대기가 포함됩니다. 작은 도표에서는 느낌이 아주 다를 수 있습니다. dbdiagram.io는 이 시험에 포함되지 않았습니다."
+    },
+    "orig:dbdiagram-io:perf.scope": {
+      "h": "aecd04a902a6",
+      "t": "페이지가 다시 쓸 수 있게 되기까지의 중간 시간, 라운드마다 세 번 · 2026년 12월 26일"
+    },
+    "orig:dbdiagram-io:perf.method": {
+      "h": "64b79b1f6cd2",
+      "t": "drawDB 1.9.0과 ChartDB 1.21.0 공개 버전을 소스에서 로컬로 실행했습니다. Get은 약간 다른 버전의 drawDB를 설치합니다. ChartDB 웹사이트는 긴 세션 중에 로그인을 요구합니다. Mac을 인터넷에서 끊고 두 앱 모두에 같은 가상 데이터베이스(테이블 2,000개, 열 7,999개, 링크 1,999개)를 줬습니다. 2026년 12월 26일에 빌린 Mac mini(M4, 코어 10개, 메모리 16 GB, macOS 27.0.1) 하나에서 보이는 창 없이 Chrome 159를 썼습니다. 작업마다 시간 세 개의 가운데를 쓰고 점수를 깎기 전에 작업당 0.1초를 허용했습니다."
+    },
+    "orig:dbdiagram-io:perf.limits": {
+      "h": "92c46bd0106d",
+      "t": "각 시간은 Import 클릭, 다시 로드, 정리 첫 클릭부터 페이지가 다시 쓸 수 있게 될 때까지 돕니다. 완성된 도표가 있고, 페이지가 반응하고, 다음 2초 안에 1초 넘는 멈춤이 시작되지 않습니다. 멈춤이 시작되면 그 끝이 셉니다. 완성된 도표는 drawDB에서 더 빨리 나타났습니다. 가져오기 뒤 1.5초, 다시 로드 뒤 1.7초, 정리 뒤 1.3초였습니다. ChartDB에서는 10.1초, 34.4초, 29.7초 뒤에 나타났습니다. 그 시간은 등급에 포함되지 않습니다. drawDB 페이지는 도표가 있는 뒤에 반응을 멈춥니다. 가져오기 뒤 약 6초와 그다음 22초, 다시 로드 뒤 약 24초, 정리 뒤 약 5초입니다. ChartDB 페이지도 다시 로드와 정리 때 도표가 끝나기 전에 20초 넘게 반응을 멈춥니다. 다시 로드 뒤에 ChartDB는 약 12초에 테이블 상자를 보여 주는데 열은 여전히 없습니다. 정리는 같은 그림에서 시작하지 않았습니다. drawDB는 무질서한 테이블 2,000개에서 시작했고, ChartDB는 저장된 레이아웃을 불러올 수 없어 SQL 가져오기 뒤 자체 긴 띠에서 시작했습니다. drawDB는 클릭 한 번, ChartDB는 두 번이 필요합니다. 도표 영역과 페이지 반응 여부를 측정했습니다. 선택 윤곽선, 툴팁, 상태 텍스트는 세지 않습니다. 인터넷 없이 drawDB 아이콘 몇 개와 ChartDB 웹 폰트가 없었습니다. 테이블과 링크는 온전했습니다. 별도 AI 판독자가 앱이나 시간을 모른 채 그림을 비교했습니다."
+    },
+    "orig:dbdiagram-io:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방식과 모든 실행 기록"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.heading": {
+      "h": "aef457dcd20b",
+      "t": "도표가 열려도 무엇이 사라질 수 있나요?"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.body": {
+      "h": "be1eb07cf7ff",
+      "t": "**빈 문자열과 기본값 없음은 다른 설정입니다.** 저희 표본 DBML 파일에서 Agent-Native가 설치한 drawDB 에디션은 텍스트 열의 빈 기본값을 버렸습니다. 두 번째 사본에서는 빈 값이 아닌 값을 유지했습니다. 도표를 쓰기 전에 열 설정을 확인하세요."
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
+      "h": "df51fd741ffd",
+      "t": "note 열 설정이 열려 있고 Default 필드가 비어 있는, Get이 설치한 drawDB 에디션의 저희 작은 가상 books 테이블"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.credit[0]": {
+      "h": "aafdfa6878ce",
+      "t": "가상의 books 테이블을 쓴 저희 자체 예시입니다."
+    },
+    "cmp:dbdiagram-io:takeaway": {
+      "h": "d4d9c084be5a",
+      "t": "**drawDB로 전환하세요.** DBML을 입력해 데이터베이스를 혼자 설계하고, 가입 없이 SQL을 원하거나, 입력과 클릭을 섞고 싶다면 그렇습니다. 입력함에 따라 다시 그립니다. 사본을 확인하기 전까지 원본 DBML을 보관하세요. 공개 도표 16개 중 2개만 이름 변경 뒤 drawDB에서 온전하게 돌아왔습니다.\n\n**ChartDB로 전환하세요.** SQL 파일이나 라이브 데이터베이스에서 시작해 끝에 SQL로 되돌리기를 원한다면 그렇습니다. SQL 파일, DBML, 데이터베이스 쿼리 결과 하나를 가져오고 계정 없이 SQL로 다시 씁니다. DBML을 가져온다면 사본을 확인하세요. 디자인 20개 중 7개가 열리지 않았습니다. 마우스로 테이블, 구역, 노트를 더할 수 있습니다.\n\n**dbdiagram.io에 남으세요.** 동료 몇 명과 도표를 작업하거나, VS Code에 DBML 파일을 보관하거나, 같은 텍스트에서 문서를 게시한다면 그렇습니다. 작은 그룹에서는 drawDB 좌석 모두에 드는 것보다 거기 유료 계정 하나로 더 쌀 수 있습니다.\n\n확신이 없나요? 실제 도표 하나를 drawDB나 ChartDB로 가져오세요. 어느 쪽도 계정 없이 알아볼 수 있습니다."
+    },
+    "cmp:dbdiagram-io:method": {
+      "h": "911e290c5939",
+      "t": "dbdiagram.io는 자체 형식의 기준이라 별도로 시험하지 않았습니다. 종합에서는 만점으로 셉니다.\n\n로그인 없이 drawDB 웹 편집기에 가상 데이터베이스에 테이블을 더했습니다. PostgreSQL 파일도 가져와 도표를 PNG로 저장했습니다. dbdiagram.io 기능에 대해서는 문서, 가격 페이지, 사용자 보고서를 쓰고 자동 레이아웃을 직접 시험했습니다. dbdiagram.io가 자신의 서버에서 실행될 수 있는지는 확인할 수 없어 그 부분은 점수를 주지 않았습니다. 어느 쪽이든 Features 등급은 C입니다.\n\n스크립트로 저희 자체 앱의 데이터베이스 디자인 20개를 SQL로 바꿨습니다. 각 SQL 파일을 dbdiagram.io로 가져와 편집기에서 DBML 텍스트를 저장했는데, 그 Export 메뉴는 DBML을 제공하지 않기 때문입니다. DBML을 drawDB로 가져와 열 이름을 바꾸고 DBML을 내보내 두 편집기 모두에서 데이터베이스 구조에서 다른 것을 잃지 않고 다시 열 수 있는지 확인했습니다. 디자인 하나에서는 열 세 개로 만든 키가 drawDB에서 돌아올 때 한 줄에 쓰는 대신 각 열에 쓰여 있었습니다. dbdiagram.io는 같은 키 열 세 개를 여전히 보여 줬습니다. 이 파일들이 저희 스크립트에서 왔기 때문에 글자 등급 없이 개수만 보고합니다.\n\n공개 디자인 24개로 시작했고 SQL 열아홉 개, DBML 다섯 개였습니다. dbdiagram.io가 연 디자인 16개의 DBML을 가져와 drawDB에서 시험했습니다. 열린 여섯 개에 대해서는 열 하나 이름을 바꾸고 DBML을 내보내 각 내보내기를 두 편집기에서 다시 열려 했습니다. 16개 중 두 개만 온전하게 돌아왔습니다. 글자 등급에는 공개 디자인 20개가 필요했으니, 이 개수는 저희 자체 앱 디자인 20개와 별도로 보고합니다. dbdiagram.io를 로드하기 전에 Sentry, Crisp, community.dbdiagram.io를 차단했습니다. 그 셋 중 페이지는 Sentry에만 연락하려 했습니다.\n\n유료 요금제에만 있는 기능은 drawDB와 dbdiagram.io 모두에서 각각 0.5점을 얻습니다.\n\nChartDB에 대해 저희가 말하는 내용은 2026년 12월 24일에 읽은 코드, 문서, 이슈 목록, 가격 페이지에서 왔습니다. 그림은 오픈 소스 버전 1.21.0을 실행해 가상 항공사 데이터베이스를 열고 SQL로 내보내 찍었습니다. 파일 시험에서는 그 버전의 저희 사본도 실행했습니다. 저희 자체 앱 디자인 20개의 DBML 텍스트를 붙여 넣고 열 이름을 바꿔 페이지를 다시 로드한 뒤 DBML을 다시 복사해 냈습니다. 원본과 비교하고 ChartDB에서 다시 열었지만 dbdiagram.io에서는 열지 않았습니다. 파일 둘은 dbdiagram.io가 쓰는 “Checks” 블록에서 멈췄고, 셋은 일부 링크에 쓰는 “<?”에서, 둘은 수식을 쓰는 인덱스에서 멈췄습니다. 다른 기능은 직접 시험하지 않았습니다. 호스팅 Team 요금제는 만든 쪽이 협업, 마이그레이션, 버전 관리, AI 어시스턴트를 나열하는 곳이라 그 행들은 부분적입니다. 무료 호스팅 요금제는 테이블 최대 10개인 데이터베이스 하나를 허용합니다. Docker로 자신의 사본을 실행하면 그 제한을 피할 수 있습니다."
+    },
+    "cmp:dbdiagram-io:row:type-to-draw.note": {
+      "h": "27f3bbc17f85",
+      "t": "dbdiagram.io는 DBML로 테이블 쓰는 법을 문서화했습니다. drawDB에서는 같은 텍스트를 입력함에 따라 도표가 업데이트됩니다. ChartDB에서는 사이드 패널에서 DBML을 편집하고 변경을 미리 본 뒤 수락하므로 캔버스는 키를 칠 때마다 다시 그려지지 않습니다."
+    },
+    "cmp:dbdiagram-io:row:relationships.note": {
+      "h": "dcce41a712f2",
+      "t": "dbdiagram.io와 drawDB에서는 한 테이블의 열을 다른 테이블의 열에 연결하고 그 사이 선을 보고 종류를 정할 수 있는데, 예를 들어 한 테이블의 여러 행이 다른 테이블의 한 행을 가리키는 것입니다. ChartDB는 열을 다른 테이블의 열에 연결하고 일대다 종류와 함께 선을 보여 줍니다. 링크는 캔버스에 그리거나 SQL, DBML, 데이터베이스 쿼리 결과 하나에서 가져옵니다."
+    },
+    "cmp:dbdiagram-io:row:mouse.note": {
+      "h": "0c7cdbcab872",
+      "t": "dbdiagram.io에서는 마우스로 테이블을 연결하고 텍스트로 테이블을 더합니다. drawDB에서는 테이블을 더할 수 있습니다. ChartDB에서는 캔버스 메뉴에서 테이블, 구역, 노트를 더할 수 있습니다."
+    },
+    "cmp:dbdiagram-io:row:import-sql.note": {
+      "h": "b0cf950a2324",
+      "t": "셋 모두 테이블을 만드는 SQL을 도표로 바꿉니다. ChartDB는 DBML 텍스트와 데이터베이스 쿼리 하나 결과의 JSON도 가져옵니다."
+    },
+    "cmp:dbdiagram-io:row:import-database.note": {
+      "h": "ef88a414baaa",
+      "t": "dbdiagram.io는 VS Code 확장으로 연결합니다. drawDB는 직접 실행할 쿼리 하나를 주고 결과를 붙여 넣게 합니다. ChartDB도 마찬가지입니다. 데이터베이스에서 쿼리 하나를 실행해 JSON 결과를 붙여 넣으세요."
+    },
+    "cmp:dbdiagram-io:row:export-sql.note": {
+      "h": "e8a6aa34d778",
+      "t": "dbdiagram.io와 drawDB 무료 요금제에는 SQL 내보내기가 포함됩니다. drawDB의 PostgreSQL 내보내기 코드는 테이블 사이 링크용 외부 키를 씁니다. ChartDB는 계정 없이 고른 데이터베이스용 SQL을 씁니다. 디자인을 다른 종류 데이터베이스로 보내는 것은 AI를 쓸 수 있는데 자신의 API 키를 요구합니다."
+    },
+    "cmp:dbdiagram-io:row:export-image.note": {
+      "h": "39687b32c8da",
+      "t": "dbdiagram.io와 drawDB 무료 요금제에는 PNG, SVG, PDF 내보내기가 포함됩니다. ChartDB는 PNG, JPEG, SVG 그림을 저장합니다. PDF 내보내기는 없습니다."
+    },
+    "cmp:dbdiagram-io:row:auto-arrange.note": {
+      "h": "174d10c1ed3c",
+      "t": "drawDB에서 계층 레이아웃은 연결된 테이블을 정리합니다. dbdiagram.io에서 좌우 레이아웃은 로그인 없이 작은 테이블 네 개 도표를 다시 정리했지만 더 큰 도표는 확인하지 않았습니다. ChartDB에는 연결된 테이블을 대신 정리해 주는 재정렬 버튼이 있습니다."
+    },
+    "cmp:dbdiagram-io:row:groups.note": {
+      "h": "b3f7f616fa06",
+      "t": "dbdiagram.io는 그룹에 Personal Pro가 필요합니다. drawDB에서는 무료인데 주제 구역이라고 부릅니다. ChartDB는 구역이라고 부릅니다. 캔버스 메뉴에서 더할 수 있고 오픈 소스 편집기에서는 무료입니다."
+    },
+    "cmp:dbdiagram-io:row:notes.note": {
+      "h": "2894a43abfe4",
+      "t": "dbdiagram.io는 스티키 노트에 Personal Pro가 필요합니다. drawDB에서는 무료입니다. ChartDB에는 캔버스에 스티키 노트가 있고 오픈 소스 편집기에서는 무료입니다."
+    },
+    "cmp:dbdiagram-io:row:colors.note": {
+      "h": "f4a4623ad59f",
+      "t": "dbdiagram.io는 테이블 색상에 Personal Pro가 필요합니다. drawDB에서는 무료입니다. ChartDB는 각 테이블에 색칠하게 하며 오픈 소스 편집기에서는 무료입니다."
+    },
+    "cmp:dbdiagram-io:row:sql-views.note": {
+      "h": "14083e0b1b92",
+      "t": "이는 데이터베이스 자체에 저장한 뷰입니다. dbdiagram.io 텍스트 형식에 대한 열린 요청입니다. drawDB는 조인과 열에서 하나를 만듭니다. ChartDB는 가져온 뷰를 보여 주고 더하게 하지만 PostgreSQL용 SQL 내보내기는 뷰를 건너뜁니다."
+    },
+    "cmp:dbdiagram-io:row:sample-data.note": {
+      "h": "9f03e9b8c2d5",
+      "t": "dbdiagram.io는 예시 행을 보여 주고 SQL로 바꿀 수 있습니다. drawDB는 테이블만 설계합니다. ChartDB도 테이블만 설계합니다. 필드에는 예시 행을 넣을 자리가 없습니다."
+    },
+    "cmp:dbdiagram-io:row:migrations.note": {
+      "h": "8788895aa491",
+      "t": "drawDB는 저장한 버전에서 다음 버전으로 데이터베이스를 업데이트하는 SQL을 씁니다. 유료 요금제 Solo Pro에 저장한 버전을 나열합니다. dbdiagram.io 텍스트 형식에는 마이그레이션 SQL이 없습니다. ChartDB 호스팅 Team 요금제는 데이터베이스 마이그레이션을 나열합니다. 오픈 소스 편집기는 DBML을 편집할 때 차이를 보여 주지만 코드에서 마이그레이션 SQL 내보내기는 찾지 못했습니다."
+    },
+    "cmp:dbdiagram-io:row:history.note": {
+      "h": "0effe923c26b",
+      "t": "셋 모두 유료 요금제에 나열합니다. dbdiagram.io의 Personal Pro, drawDB의 Solo Pro, ChartDB의 호스팅 Team 요금제입니다."
+    },
+    "cmp:dbdiagram-io:row:live-editing.note": {
+      "h": "da7fea42e857",
+      "t": "셋 모두 요금이 듭니다. dbdiagram.io는 Personal Pro에 무료 게스트 몇 명을 포함합니다. drawDB는 사람마다 Team Pro 좌석이 필요합니다. ChartDB는 호스팅 Team 요금제에 실시간 협업을 나열합니다. 오픈 소스 편집기는 도표를 브라우저에 보관하므로 거기서는 함께 편집할 수 없습니다."
+    },
+    "cmp:dbdiagram-io:row:export-mermaid.note": {
+      "h": "174cdd745e73",
+      "t": "drawDB 내보내기 코드에는 Mermaid가 포함됩니다. dbdiagram.io는 SQL, PDF, PNG, SVG를 나열합니다. ChartDB에는 Mermaid 내보내기가 없습니다. 그림 내보내기는 PNG, JPEG, SVG를, 파일 내보내기는 JSON을 제공합니다. 다른 형식과 함께 Mermaid를 요청한 글이 2025년 5월에 Mermaid를 더하지 않고 닫혔습니다."
+    },
+    "cmp:dbdiagram-io:row:password.note": {
+      "h": "71ac8c8c9177",
+      "t": "dbdiagram.io는 Personal Pro가 필요합니다. drawDB의 Team Pro는 각 도표를 열 수 있는 사람을 정하지만 요금제에 비밀번호는 나열하지 않습니다. 오픈 소스 ChartDB 편집기는 도표를 브라우저에 보관하므로 비밀번호로 보호할 공유 링크가 없습니다."
+    },
+    "cmp:dbdiagram-io:row:embed.note": {
+      "h": "bc99d437ea49",
+      "t": "drawDB는 Share 창에서 이를 설정하는데, 도표 사본이 온라인에 올라갑니다. 가격 페이지는 공유를 Solo Pro 아래에 나열하지만 무료 편집기도 할 수 있습니다. ChartDB는 호스팅 사이트에 라이브 임베드를 제공하는데 다른 페이지에 붙여 넣는 iframe입니다. 오픈 소스 편집기 코드에는 임베드 옵션이 없습니다."
+    },
+    "cmp:dbdiagram-io:row:docs-site.note": {
+      "h": "e93294aecb72",
+      "t": "dbdiagram.io의 제휴 사이트 dbdocs는 같은 텍스트에서 페이지를 게시합니다. drawDB는 직접 호스팅할 Markdown 파일을 내보냅니다. 오픈 소스 ChartDB 편집기에는 문서 사이트도 Markdown 내보내기도 없습니다. 파일 내보내기는 SQL, DBML, 그림 옆에 JSON을 제공합니다."
+    },
+    "cmp:dbdiagram-io:row:vs-code.note": {
+      "h": "851d1c2f10c6",
+      "t": "dbdiagram.io 확장은 파일 옆에 라이브 도표를 보여 줍니다. drawDB에는 VS Code 확장이 없습니다. ChartDB 코드에서도 VS Code 확장을 찾지 못했습니다."
+    },
+    "cmp:dbdiagram-io:row:command-line.note": {
+      "h": "5892020c974b",
+      "t": "dbdiagram.io 도구는 프로젝트 파일과 도표를 함께 맞춥니다. drawDB에 대한 열린 요청입니다. ChartDB에도 명령줄 도구가 없습니다. 명령줄에서 도표를 생성하는 것은 이슈 목록에 열린 요청입니다."
+    },
+    "cmp:dbdiagram-io:row:ai-chat.note": {
+      "h": "8bacdf3c52ab",
+      "t": "셋 모두 요금이 듭니다. dbdiagram.io의 Personal Pro, drawDB의 Solo Pro, ChartDB의 AI 어시스턴트를 나열한 호스팅 Team 요금제입니다. 오픈 소스 편집기에서는 AI가 SQL을 다른 데이터베이스로 내보내는 것을 돕고 자신의 API 키를 요구합니다."
+    },
+    "cmp:dbdiagram-io:row:coding-agents.note": {
+      "h": "d33cc7bda7d5",
+      "t": "에이전트는 무료로 dbdiagram.io 파일을 편집해 도표를 업데이트할 수 있습니다. drawDB의 유료 연결에서는 에이전트가 도표를 읽을 수 있지만 바꿀 수는 없습니다. ChartDB 오픈 소스 코드에는 코딩 에이전트용 연결이 없습니다."
+    },
+    "cmp:dbdiagram-io:row:self-host.note": {
+      "h": "dd2c3d2fcd69",
+      "t": "Docker로 자신의 서버에서 drawDB를 유료 기능 없이 실행할 수 있습니다. dbdiagram.io가 자체 호스팅을 제공하는지는 문서에서 확인할 수 없었습니다. Docker로 자신의 서버에서 ChartDB도 실행할 수 있습니다."
+    },
+    "cmp:dbdiagram-io:row:no-account.note": {
+      "h": "141d43d09b0a",
+      "t": "dbdiagram.io 사용자 한 사람은 내보내려면 로그인이 필요했다고 보고합니다. drawDB는 계정 없이 PNG를 저장했습니다. ChartDB 만든 쪽은 계정 없이 모든 기능을 쓸 수 있다고 말하고 오픈 소스 편집기는 도표를 브라우저에 보관합니다."
+    },
+    "cmp:dbdiagram-io:fb[0].love": {
+      "h": "fefa3b21f86b",
+      "t": "**한 사람은 dbdiagram.io로 DBML 배우는 것을 즐겼습니다.** 다른 한 사람은 DBML을 버전 관리에 두는 것이 얼마나 쉬운지 좋아했습니다."
+    },
+    "cmp:dbdiagram-io:fb[0].miss": {
+      "h": "dd221caa2fda",
+      "t": "**내보내기와 레이아웃.** 사용자 한 사람은 내보내려면 로그인이 필요했다고 보고했습니다. 다른 한 사람은 레이아웃이 때때로 예상 못 하게 바뀌었다고 말했습니다."
+    },
+    "cmp:dbdiagram-io:fb[0].q[0].text": {
+      "h": "b1d834c8420f",
+      "t": "dbdiagram.io로 DBML 배우는 것이 즐거웠습니다."
+    },
+    "cmp:dbdiagram-io:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:dbdiagram-io:fb[0].q[1].text": {
+      "h": "d48b57daf519",
+      "t": "그건 좀 느리고 때로는 자기 맘대로 정돈을 망칩니다."
+    },
+    "cmp:dbdiagram-io:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:dbdiagram-io:fb[0].q[2].text": {
+      "h": "0b37885bca55",
+      "t": "dbdiagram.io는 내보내려면 로그인이 필요합니다."
+    },
+    "cmp:dbdiagram-io:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:dbdiagram-io:fb[1].miss": {
+      "h": "f6c31224f809",
+      "t": "**가져오기는 잘못될 수 있습니다.** drawDB의 GitHub 페이지에서는 사람들이 열리지 않는 SQL 파일을 보고합니다. 도표 하나를 탭 둘에서 열어 두는 것도 최신 작업을 지울 수 있습니다."
+    },
+    "cmp:dbdiagram-io:fb[1].q[0].text": {
+      "h": "94a7a9b30a0a",
+      "t": "하지만 지금까지 제공하는 것에 만족해 왔습니다."
+    },
+    "cmp:dbdiagram-io:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:dbdiagram-io:trial.scope": {
+      "h": "aecd04a902a6",
+      "t": "페이지가 다시 쓸 수 있게 되기까지의 중간 시간, 라운드마다 세 번 · 2026년 12월 26일"
+    },
+    "cmp:dbdiagram-io:trial.summary": {
+      "h": "9241e80ca86e",
+      "t": "테이블 2,000개 데이터베이스에서는 도표를 다시 열 때(ChartDB 34초에 drawDB 26초)나 테이블을 정리할 때(30초에 7초) drawDB가 더 빨리 작업으로 돌아가게 했습니다. ChartDB는 SQL 파일을 가져온 뒤 더 빨랐고 약 10초가 걸렸으며 drawDB는 32초였습니다. drawDB에서는 도표가 매번 2초 이내에 나타났지만 페이지는 그 뒤 한동안 반응을 멈췄습니다. 저희 시간에는 그 대기가 포함됩니다. 작은 도표에서는 느낌이 아주 다를 수 있습니다. dbdiagram.io는 이 시험에 포함되지 않았습니다."
+    },
+    "cmp:dbdiagram-io:trial.method": {
+      "h": "68492ed3451a",
+      "t": "drawDB 1.9.0과 ChartDB 1.21.0 공개 버전을 소스에서 로컬로 실행했습니다. Get은 약간 다른 버전의 drawDB를 설치합니다. ChartDB 웹사이트는 긴 세션 중에 로그인을 요구합니다. Mac을 인터넷에서 끊고 두 앱 모두에 같은 가상 데이터베이스(테이블 2,000개, 열 7,999개, 링크 1,999개)를 줬습니다. 2026년 12월 26일에 빌린 Mac mini(M4, 코어 10개, 메모리 16 GB, macOS 27.0.1) 하나에서 보이는 창 없이 Chrome 159를 썼습니다. 작업마다 시간 세 개의 가운데를 쓰고 점수를 깎기 전에 작업당 0.1초를 허용했습니다. 각 시간은 Import 클릭, 다시 로드, 정리 첫 클릭부터 페이지가 다시 쓸 수 있게 될 때까지 돕니다. 완성된 도표가 있고, 페이지가 반응하고, 다음 2초 안에 1초 넘는 멈춤이 시작되지 않습니다. 멈춤이 시작되면 그 끝이 셉니다. 완성된 도표는 drawDB에서 더 빨리 나타났습니다. 가져오기 뒤 1.5초, 다시 로드 뒤 1.7초, 정리 뒤 1.3초였습니다. ChartDB에서는 10.1초, 34.4초, 29.7초 뒤에 나타났습니다. 그 시간은 등급에 포함되지 않습니다. drawDB 페이지는 도표가 있는 뒤에 반응을 멈춥니다. 가져오기 뒤 약 6초와 그다음 22초, 다시 로드 뒤 약 24초, 정리 뒤 약 5초입니다. ChartDB 페이지도 다시 로드와 정리 때 도표가 끝나기 전에 20초 넘게 반응을 멈춥니다. 다시 로드 뒤에 ChartDB는 약 12초에 테이블 상자를 보여 주는데 열은 여전히 없습니다. 정리는 같은 그림에서 시작하지 않았습니다. drawDB는 무질서한 테이블 2,000개에서 시작했고, ChartDB는 저장된 레이아웃을 불러올 수 없어 SQL 가져오기 뒤 자체 긴 띠에서 시작했습니다. drawDB는 클릭 한 번, ChartDB는 두 번이 필요합니다. 도표 영역과 페이지 반응 여부를 측정했습니다. 선택 윤곽선, 툴팁, 상태 텍스트는 세지 않습니다. 인터넷 없이 drawDB 아이콘 몇 개와 ChartDB 웹 폰트가 없었습니다. 테이블과 링크는 온전했습니다. 별도 AI 판독자가 앱이나 시간을 모른 채 그림을 비교했습니다."
+    },
+    "cmp:dbdiagram-io:trial.gn[drawDB]": {
+      "h": "81358e785efa",
+      "t": "두 속도 등급 모두 아슬아슬하고 시험 뒤 규칙을 바꿨습니다. 처음에는 도표가 있고 페이지가 처음 반응할 때 시계를 멈췄습니다. 그다음 drawDB 페이지가 가져오기 뒤에 약 22초 동안 다시 반응을 멈추는 것을 봤습니다. 저희 녹화 없이도 이런 일이 일어나는지 확인했습니다. 이제 시계는 두 앱과 작업 세 가지 모두에서 2초 안에 긴 멈춤이 따르지 않을 때만 멈춥니다. 앱도 시간도 몰랐던 AI 모델이 그 규칙을 권했습니다. 첫 규칙으로는 drawDB가 A, ChartDB가 D를 받았을 것입니다. 다른 멈춤까지 1초만 기다렸다면 drawDB가 A, ChartDB가 C를 받았을 것입니다."
+    },
+    "cmp:dbdiagram-io:trial.gn[ChartDB]": {
+      "h": "81358e785efa",
+      "t": "두 속도 등급 모두 아슬아슬하고 시험 뒤 규칙을 바꿨습니다. 처음에는 도표가 있고 페이지가 처음 반응할 때 시계를 멈췄습니다. 그다음 drawDB 페이지가 가져오기 뒤에 약 22초 동안 다시 반응을 멈추는 것을 봤습니다. 저희 녹화 없이도 이런 일이 일어나는지 확인했습니다. 이제 시계는 두 앱과 작업 세 가지 모두에서 2초 안에 긴 멈춤이 따르지 않을 때만 멈춥니다. 앱도 시간도 몰랐던 AI 모델이 그 규칙을 권했습니다. 첫 규칙으로는 drawDB가 A, ChartDB가 D를 받았을 것입니다. 다른 멈춤까지 1초만 기다렸다면 drawDB가 A, ChartDB가 C를 받았을 것입니다."
+    },
+    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.s": {
+      "h": "28216729d4f4",
+      "t": "dbdiagram.io를 측정하지 않았습니다."
+    },
+    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
+    },
+    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.s": {
+      "h": "99a07e9c1cd0",
+      "t": "dbdiagram.io의 사용자 피드백을 평가하는 데 필요한 직접 의견 40개를 확인하지 못했습니다."
+    },
+    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서가 너무 적음"
+    },
+    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
+      "h": "b2a68d0fc18e",
+      "t": "저희 자체 앱 디자인의 SQL을 스크립트로 생성했기 때문에 글자 등급을 줄 수 없습니다."
+    },
+    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    },
+    "gr:alternatives/dbdiagram-io:drawDB:User feedback.s": {
+      "h": "67f6dd4fd5a7",
+      "t": "drawDB의 사용자 피드백을 평가하는 데 필요한 직접 의견 40개를 확인하지 못했습니다."
+    },
+    "gr:alternatives/dbdiagram-io:drawDB:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서가 너무 적음"
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:Compatibility.s": {
+      "h": "b2a68d0fc18e",
+      "t": "저희 자체 앱 디자인의 SQL을 스크립트로 생성했기 때문에 글자 등급을 줄 수 없습니다."
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
+      "h": "1c30a1d75405",
+      "t": "ChartDB의 사용자 피드백을 평가하는 데 필요한 직접 의견 40개를 확인하지 못했습니다."
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서가 너무 적음"
+    }
+  }
+}

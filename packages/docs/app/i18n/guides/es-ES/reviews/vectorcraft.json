@@ -1,0 +1,384 @@
+{
+  "units": {
+    "rev:vectorcraft:title": {
+      "h": "ef909dfb8a7e",
+      "t": "Reseña de VectorCraft: ¿puede sustituir a Illustrator en 2027?"
+    },
+    "rev:vectorcraft:desc": {
+      "h": "796466c50959",
+      "t": "VectorCraft es una aplicación de dibujo gratuita y de código abierto, con una distribución, herramientas y atajos similares a los de Illustrator para crear logotipos, iconos, carteles y mapas. Sus creadores dicen que abre muchos archivos .ai, pero puede que las capas y los efectos dinámicos no se conserven al volver a guardar en .ai."
+    },
+    "rev:vectorcraft:edition": {
+      "h": "dd942fcc3764",
+      "t": "Probado en diciembre de 2026 · VectorCraft 0.25.3, versión web Get instala"
+    },
+    "rev:vectorcraft:v.intro": {
+      "h": "419496ce39d8",
+      "t": "VectorCraft es una aplicación de dibujo gratuita para crear logotipos, iconos, carteles y mapas, con una distribución familiar para quienes usan Illustrator. **Da lo mejor de sí cuando entregas un PDF o SVG terminado.** Sus creadores advierten de que las capas y los efectos dinámicos pueden no conservarse al guardar en .ai, y de que algunos pinceles y efectos se convierten en formas simples. La primera versión salió en octubre de 2026, así que guarda copias de todo lo que te importe."
+    },
+    "rev:vectorcraft:v.good[0]": {
+      "h": "7af2c5b2404a",
+      "t": "**Puedes probar tus archivos .ai antiguos.** Los creadores de VectorCraft dicen que abre muchos, aunque no lo hemos probado. Prueba con el original antes de pedir a alguien una copia SVG."
+    },
+    "rev:vectorcraft:v.good[1]": {
+      "h": "b18dc98b43fe",
+      "t": "**Va mucho más allá de las formas básicas.** Puedes convertir una foto en formas que luego puedes editar. Sus creadores también mencionan la malla de degradado y varios tableros de trabajo en un mismo archivo."
+    },
+    "rev:vectorcraft:v.good[2]": {
+      "h": "ec8a7ce83c76",
+      "t": "**Puedes apartar de la vista un dibujo recargado.** Desactiva una capa para ocultar toda una escena, o un grupo para ocultar un solo objeto."
+    },
+    "rev:vectorcraft:v.bad[0]": {
+      "h": "8a400844cb06",
+      "t": "**Conserva el archivo original de Illustrator.** VectorCraft puede guardar en .ai, pero sus creadores advierten de que las capas y los efectos dinámicos pueden perderse. Al importar, algunos pinceles y efectos se convierten en formas simples que ya no puedes ajustar como antes. De 20 dibujos exportados desde Illustrator como SVG, 11 se veían bien en VectorCraft y al volver a Illustrator conservaban nuestra edición. Ocho fallaron y el resultado de uno no quedó claro."
+    },
+    "rev:vectorcraft:v.bad[1]": {
+      "h": "c6338b628b98",
+      "t": "**Las tabletas gráficas son imprevisibles.** En su lista pública de errores hay informes de lápices que no hacen clic o no cambian el grosor de una línea, aunque una persona usuaria de Linux dice que una actualización posterior solucionó su problema. También se mencionan cierres inesperados. Sus creadores describen VectorCraft como una versión alfa y calculan que está listo al 70% para el trabajo profesional."
+    },
+    "rev:vectorcraft:choice": {
+      "h": "05012ea85b93",
+      "t": "Una alternativa gratuita y de código abierto a Illustrator para Mac, Windows, Linux y el navegador"
+    },
+    "rev:vectorcraft:reason": {
+      "h": "edc406476de6",
+      "t": "VectorCraft coloca las herramientas, los paneles y los atajos donde los espera quien usa Illustrator, y sus creadores dicen que abre muchos archivos .ai."
+    },
+    "rev:vectorcraft:win.alt": {
+      "h": "67b4a64c74ed",
+      "t": "Un dibujo de un velero en VectorCraft, con puntos de ancla en la vela verde y paneles a la derecha"
+    },
+    "rev:vectorcraft:slides[0].alt": {
+      "h": "e1191e6d5ceb",
+      "t": "Dibujo de un logotipo en VectorCraft con sus trazados conservados durante la edición."
+    },
+    "rev:vectorcraft:slides[0].clip.alt": {
+      "h": "e1191e6d5ceb",
+      "t": "Dibujo de un logotipo en VectorCraft con sus trazados conservados durante la edición."
+    },
+    "rev:vectorcraft:slides[1].alt": {
+      "h": "5a495464ae77",
+      "t": "El cartel de Neon Drive en VectorCraft con el título seleccionado"
+    },
+    "rev:vectorcraft:slides[1].credit.text": {
+      "h": "b8cd670004b5",
+      "t": "Colaboradores de VectorCraft"
+    },
+    "rev:vectorcraft:headline": {
+      "h": "5b7d87f5d9e4",
+      "t": "¿Qué tal se compara VectorCraft con Illustrator?"
+    },
+    "rev:vectorcraft:body": {
+      "h": "f6f57d0e7739",
+      "t": "**Puedes empezar a dibujar sin tener que aprender de nuevo dónde está cada cosa.** Quienes usan Illustrator reconocerán muchas herramientas y paneles de VectorCraft."
+    },
+    "rev:vectorcraft:result": {
+      "h": "0e208664cd4f",
+      "t": "Puedes arrastrar un punto para cambiar la forma de una curva y previsualizar una tinta cada vez antes de imprimir. No hemos impreso desde VectorCraft."
+    },
+    "rev:vectorcraft:snag": {
+      "h": "ced7d9626f32",
+      "t": "Los efectos y algunos pinceles llegan a VectorCraft como formas simples. También puede guardar en .ai, pero las capas y los efectos pueden no conservarse al pasarlos de un programa a otro. Sus creadores calculan que está listo al 70% para el trabajo profesional."
+    },
+    "rev:vectorcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funciones"
+    },
+    "rev:vectorcraft:tradeoff": {
+      "h": "6992b5e1634e",
+      "t": "VectorCraft permite crear logotipos, iconos, carteles y mapas, con malla de degradado, trazado de imágenes y varios tableros de trabajo en un mismo archivo. No tiene enlaces de revisión para clientes ni puede dibujar a partir de una descripción escrita."
+    },
+    "rev:vectorcraft:takeaway": {
+      "h": "e3c6bc38165c",
+      "t": "**Cámbiate a VectorCraft si creas tus propios logotipos, iconos, carteles o mapas y entregas un PDF o SVG.** Sus creadores dicen que puede abrir muchos archivos .ai antiguos. Sigue con Illustrator si tus clientes esperan recibir un archivo .ai editable o si dibujas todo el día con una tableta."
+    },
+    "rev:vectorcraft:feedback": {
+      "h": "95a54daa3f74",
+      "t": "A los primeros usuarios les gusta lo parecido que se siente VectorCraft a Illustrator. En su lista pública de errores, hay informes de cierres inesperados y trazos de lápiz que no se registran."
+    },
+    "rev:vectorcraft:perf": {
+      "h": "611cc2a25e85",
+      "t": "Nuestro mapa de 35 MB se abrió en unos 3.5 segundos en Illustrator y VectorCraft, y en 4.6 segundos en SVG-Edit. Guardarlo como SVG tardó menos de 2.5 segundos en los tres programas; VectorCraft fue el más rápido, con 1.7 segundos. Se trata de un mapa con un nivel de detalle poco habitual. Un logotipo sencillo puede dar otra impresión. Usamos las versiones web de VectorCraft y SVG-Edit."
+    },
+    "rev:vectorcraft:method[0][0]": {
+      "h": "4b9fcecc5b6f",
+      "t": "Illustrator es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la puntuación máxima."
+    },
+    "rev:vectorcraft:method[1][0]": {
+      "h": "930a45a52129",
+      "t": "Probamos Image Trace y Expand en la versión web de VectorCraft 0.25.3. En un SVG, movimos un punto con Direct Selection y la curva contigua se movió con él. En Separations Preview, pudimos ver solo la tinta cian en tonos de gris. No imprimimos el dibujo. La información sobre la compatibilidad con .ai procede de la documentación de sus creadores. No hemos probado la malla de degradado ni varios tableros de trabajo en un mismo archivo."
+    },
+    "rev:vectorcraft:method[2][0]": {
+      "h": "014aaba12576",
+      "t": "La nota de Opiniones de los usuarios de VectorCraft se basa en 46 informes. De ellos, 37 son comentarios de YouTube, y 20 están bajo un mismo vídeo."
+    },
+    "rev:vectorcraft:method[3][0]": {
+      "h": "8ba785f0083b",
+      "t": "Para la prueba de archivos, Illustrator exportó 21 dibujos publicados como SVG. Abrimos cada SVG en VectorCraft, comprobamos que se viera bien, cambiamos una parte, lo guardamos y comprobamos si se volvía a abrir en Illustrator sin pedir que se reparara, conservando el cambio y viéndose bien. Un dibujo ya había fallado, así que no lo abrimos en Illustrator. No contamos las diferencias que también muestra la versión del SVG de Illustrator. Eso decidió el resultado de dos dibujos. Sin esa regla, habrían aprobado 9 de los 20, en vez de 11. No pudimos determinar el resultado de un dibujo, así que 19 tienen un resultado claro. Dos modelos de IA distintos compararon las imágenes. Cuando no coincidían, otra persona tomó la decisión usando el mismo modelo que uno de los dos primeros. Dejamos fuera un dibujo porque también forma parte de otro del conjunto, así que quedaron 20."
+    },
+    "rev:vectorcraft:compat.heading": {
+      "h": "09e1b90cf203",
+      "t": "¿Se abrirán tus archivos de Illustrator en VectorCraft?"
+    },
+    "rev:vectorcraft:compat.body": {
+      "h": "6573bb407bdf",
+      "t": "**Comprueba el archivo guardado en Illustrator antes de prometérselo a alguien.**"
+    },
+    "rev:vectorcraft:compat.evidence": {
+      "h": "5475403f046b",
+      "t": "Qué formatos lee y guarda VectorCraft"
+    },
+    "rev:vectorcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Lo que aportas"
+    },
+    "rev:vectorcraft:compat.table.takeaway": {
+      "h": "333df97e63a6",
+      "t": "Conserva el original si más adelante necesitas ajustar pinceles o efectos."
+    },
+    "rev:vectorcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:vectorcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puedes esperar"
+    },
+    "rev:vectorcraft:compat.table.row[0].c[0]": {
+      "h": "7c28b4a7a1c2",
+      "t": "Abre muchos, según sus creadores"
+    },
+    "rev:vectorcraft:compat.table.row[0].c[1]": {
+      "h": "96ec99c4c581",
+      "t": "Los creadores de VectorCraft dicen que abre archivos .ai, pero algunos pinceles y efectos se convierten en formas simples."
+    },
+    "rev:vectorcraft:compat.table.row[1].c[0]": {
+      "h": "1a04355d2847",
+      "t": "Las capas y los efectos pueden cambiar"
+    },
+    "rev:vectorcraft:compat.table.row[1].c[1]": {
+      "h": "d1d1ad133a1b",
+      "t": "Los creadores de VectorCraft advierten de que las capas y los efectos dinámicos pueden cambiar al guardar en .ai."
+    },
+    "rev:vectorcraft:compat.table.row[2].c[0]": {
+      "h": "1a2ddaaf5ce7",
+      "t": "11 de 20 superaron nuestra prueba"
+    },
+    "rev:vectorcraft:compat.table.row[2].c[1]": {
+      "h": "5f8b0d8c03c8",
+      "t": "Comprueba si aparecen recuadros rosas detrás del texto y líneas finas sobre zonas de color uniforme en los mapas. Fueron los problemas más frecuentes en los ocho dibujos que fallaron. No pudimos evaluar uno de los 20."
+    },
+    "rev:vectorcraft:story:logo.heading": {
+      "h": "284ecc5414fa",
+      "t": "¿Puedes crear un logotipo a partir de formas simples?"
+    },
+    "rev:vectorcraft:story:logo.b[0].t[0]": {
+      "h": "278be7e434f9",
+      "t": "**Sí, y es una opción gratuita mejor que SVG-Edit para crear un logotipo nuevo.** Cada elemento mantiene su propia forma, así que mover una pieza o cambiar un color no implica volver a dibujar el resto. Si quieres un solo contorno, Pathfinder une las formas o recorta una con otra, algo que SVG-Edit no puede hacer. El panel tiene el nombre que buscarán quienes usan Illustrator."
+    },
+    "rev:vectorcraft:story:logo.b[1].img[0].alt": {
+      "h": "5a6d68dae916",
+      "t": "VectorCraft 0.25.3 con un logotipo geométrico de montaña y sol seleccionado y el panel Pathfinder abierto junto al tablero de trabajo"
+    },
+    "rev:vectorcraft:story:logo.b[2].t[0]": {
+      "h": "d41b98caee40",
+      "t": "Envía un PDF si el cliente solo necesita ver o imprimir el logotipo. Si espera un archivo .ai editable, haz el trabajo en Illustrator."
+    },
+    "rev:vectorcraft:story:trace-a-photo.heading": {
+      "h": "3012de4c1e01",
+      "t": "¿El trazado de imágenes da un resultado suficientemente bueno?"
+    },
+    "rev:vectorcraft:story:trace-a-photo.body": {
+      "h": "eda60eef0c81",
+      "t": "**Sí para una ilustración estilizada, no para una copia fiel.** Nuestra foto de una mariposa tenía 2,000 píxeles de ancho. Con 16 colores, el naranja se volvió marrón y los detalles finos quedaron moteados. Expand permite cambiar el color de las formas individualmente, pero lleva tiempo con una foto recargada. Empieza con una imagen sencilla. VectorCraft recomienda un ancho de 1,500 píxeles o menos."
+    },
+    "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
+      "h": "d12dbbf84d84",
+      "t": "VectorCraft 0.25.3 muestra la mariposa trazada con una zona marrón en la parte superior del ala"
+    },
+    "rev:vectorcraft:story:pen-tablet.heading": {
+      "h": "f80ae884e7fc",
+      "t": "¿VectorCraft es bueno para dibujar con una tableta gráfica?"
+    },
+    "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
+      "h": "46be4b389651",
+      "t": "**Por ahora, no cuentes con ello.** En la lista pública de errores de VectorCraft, hay informes de lápices que no hacen clic o no cambian el grosor de una línea, aunque una persona usuaria de Linux dice que una actualización posterior solucionó su problema. Si dibujas letras o ilustraciones a mano, dedica una tarde a probar tu propia tableta antes de trasladar cualquier trabajo. Esto importa mucho menos para los logotipos e iconos que creas con formas y un ratón. Nos basamos en esos informes porque no hemos probado una tableta personalmente."
+    },
+    "rev:vectorcraft:qa[0][0]": {
+      "h": "c1c7515765dc",
+      "t": "¿Puede VectorCraft abrir mis archivos .ai?"
+    },
+    "rev:vectorcraft:qa[0][1]": {
+      "h": "b35a67c201b8",
+      "t": "Los creadores de VectorCraft indican que admite .ai. Algunos pinceles y efectos se convierten en formas simples, así que conserva los originales."
+    },
+    "rev:vectorcraft:qa[0][2]": {
+      "h": "8e7a3e1e28ab",
+      "t": "Formatos compatibles con VectorCraft"
+    },
+    "rev:vectorcraft:qa[1][0]": {
+      "h": "adff1e1e628d",
+      "t": "¿Puedo enviar un archivo de VectorCraft a alguien que usa Illustrator?"
+    },
+    "rev:vectorcraft:qa[1][1]": {
+      "h": "9b330a8d84f9",
+      "t": "Envía un PDF para verlo o imprimirlo. Para editarlo, envía un SVG después de comprobarlo en Illustrator. De 20 dibujos, 11 se conservaron al pasarlos, ocho fallaron y el resultado de uno no quedó claro. VectorCraft también guarda archivos .ai, pero pueden perderse capas y efectos."
+    },
+    "rev:vectorcraft:qa[1][2]": {
+      "h": "d5c8e608b514",
+      "t": "Lo que aún le falta a VectorCraft"
+    },
+    "rev:vectorcraft:qa[2][0]": {
+      "h": "fb06f4340ac0",
+      "t": "¿Está VectorCraft listo para trabajos remunerados?"
+    },
+    "rev:vectorcraft:qa[2][1]": {
+      "h": "e5630171a58f",
+      "t": "Puede servir para trabajos sencillos en los que entregues un SVG, PNG o PDF. Sus creadores siguen describiéndolo como una versión inicial, así que guarda copias de seguridad y comprueba el archivo final."
+    },
+    "rev:vectorcraft:qa[2][2]": {
+      "h": "14eb0adda435",
+      "t": "Estado actual de VectorCraft"
+    },
+    "rev:vectorcraft:qa[3][0]": {
+      "h": "f44a9222be7f",
+      "t": "¿Funciona en un iPad?"
+    },
+    "rev:vectorcraft:qa[3][1]": {
+      "h": "1740c78c5f2d",
+      "t": "Illustrator tiene una app para iPad. VectorCraft no. Funciona en Mac, Windows, Linux y en un navegador de escritorio."
+    },
+    "rev:vectorcraft:qa[3][2]": {
+      "h": "e224b6a29cdd",
+      "t": "Dónde funciona VectorCraft"
+    },
+    "rev:vectorcraft:qa[4][0]": {
+      "h": "e966010f9b45",
+      "t": "¿Y qué pasa con Inkscape?"
+    },
+    "rev:vectorcraft:qa[4][1]": {
+      "h": "c73c4b226436",
+      "t": "Es una opción gratuita muy conocida, con una larga trayectoria y su propia forma de hacer las cosas. Esta guía cubre las apps que puede obtener y modificar en Apps & Mods."
+    },
+    "rev:vectorcraft:qa[4][2]": {
+      "h": "8c27d11d5fba",
+      "t": "Inkscape"
+    },
+    "rev:vectorcraft:note:open-ai-files": {
+      "h": "ed5f097da851",
+      "t": "Los creadores de VectorCraft dicen que abre muchos archivos .ai. Algunos pinceles y efectos se convierten en formas simples."
+    },
+    "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
+      "h": "d1d1ad133a1b",
+      "t": "Los creadores de VectorCraft advierten de que las capas y los efectos dinámicos pueden cambiar al guardar como .ai."
+    },
+    "rev:vectorcraft:note:combine-and-cut-shapes": {
+      "h": "2a47e9916fdb",
+      "t": "Use Pathfinder para unir formas o recortar una con otra."
+    },
+    "rev:vectorcraft:note:several-artboards-in-one-file": {
+      "h": "70f00dcb3536",
+      "t": "Los creadores de VectorCraft indican que admite varias mesas de trabajo en un mismo documento."
+    },
+    "rev:vectorcraft:note:turn-a-picture-into-vector-shapes": {
+      "h": "d3f3b060aafc",
+      "t": "Use Image Trace y, después, elija Expand para editar las formas por separado."
+    },
+    "rev:vectorcraft:note:text-styles-you-can-reuse": {
+      "h": "6fc509635dc8",
+      "t": "Cambie un estilo de texto una vez para actualizar todos los encabezados que lo usan."
+    },
+    "rev:vectorcraft:note:pdf-x-files-for-printers": {
+      "h": "3bcdf40e51bf",
+      "t": "VectorCraft admite PDF/X. Pregunte a su imprenta qué versión debe usar."
+    },
+    "rev:vectorcraft:note:3d-shapes": {
+      "h": "c3d561a849fd",
+      "t": "VectorCraft puede aplicar sombras a formas 3D, pero sus opciones de iluminación y texturas de superficie son limitadas."
+    },
+    "rev:vectorcraft:note:draw-from-a-written-description": {
+      "h": "90056dc6937c",
+      "t": "VectorCraft no tiene una herramienta integrada para dibujar a partir de una indicación de texto."
+    },
+    "rev:vectorcraft:note:share-a-link-for-comments": {
+      "h": "e3600004509c",
+      "t": "Envíe un PDF para recibir comentarios. VectorCraft no tiene enlaces de revisión integrados."
+    },
+    "rev:vectorcraft:note:edit-svg-files": {
+      "h": "7cb972d466ca",
+      "t": "VectorCraft puede ocultar un grupo en un SVG y dejar visible el resto del dibujo."
+    },
+    "rev:vectorcraft:note:draw-and-reshape-curves": {
+      "h": "372e372c4a46",
+      "t": "Mueva un punto con Direct Selection y la curva contigua lo seguirá."
+    },
+    "rev:vectorcraft:note:gradients": {
+      "h": "df6b3c3005a5",
+      "t": "VectorCraft ofrece degradados lineales y radiales."
+    },
+    "orig:illustrator:plans": {
+      "h": "b7e6fa8904a8",
+      "t": "Illustrator cuesta $22.99 al mes con un plan anual en EE. UU. e incluye una prueba gratuita de 7 días. Comprobado en diciembre de 2026."
+    },
+    "orig:illustrator:guideLink": {
+      "h": "7a6114a516fd",
+      "t": "Compara todas las alternativas gratuitas a Illustrator"
+    },
+    "orig:illustrator:perf.summary": {
+      "h": "611cc2a25e85",
+      "t": "Nuestro mapa de 35 MB se abrió en unos 3.5 segundos en Illustrator y VectorCraft, y en 4.6 segundos en SVG-Edit. Guardarlo como SVG tardó menos de 2.5 segundos en las tres aplicaciones. VectorCraft fue la más rápida, con 1.7 segundos. Es un mapa con un nivel de detalle poco habitual. Un logotipo sencillo puede dar otros resultados. Usamos las versiones web de VectorCraft y SVG-Edit."
+    },
+    "orig:illustrator:perf.scope": {
+      "h": "e54cb4173b8e",
+      "t": "Tiempos medianos de tres tareas en un mapa, cinco rondas cada una · 24 y 25 de diciembre de 2026"
+    },
+    "orig:illustrator:perf.method": {
+      "h": "199d2fedc476",
+      "t": "El 24 de diciembre de 2026, medimos VectorCraft 0.25.3 (versión web) y SVG-Edit 7.5.0 en un Mac mini con chip M4, 10 núcleos y 16 GB, con macOS 26.6.2 y Chrome 159. Ambas se ejecutaron en Chrome desde un servidor pequeño en el mismo Mac, por turnos. El 25 de diciembre, medimos Adobe Illustrator 31.0.1 en otro Mac mini del mismo modelo y con el mismo macOS. Cada aplicación hizo cada tarea cinco veces y contamos el tiempo intermedio. Medimos tres tareas por separado en un mapa de 35 MB, cada una con una copia nueva: abrirlo, poner en negro una isla y guardar el mapa como SVG. Siempre hicimos clic en los comandos visibles y no medimos el tiempo que tardaba en iniciarse cada aplicación. El mapa es una imagen generada de islas, de 8,100 × 5,400, con 19,529 zonas irregulares de 112 puntos cada una y cuatro marcas cuadradas en las esquinas. Tiene mucho más detalle que un logotipo o un icono típico. Para medir la apertura, contamos desde el primer clic en el menú hasta ajustar el mapa a la ventana, seleccionar una zona y quitar la selección. Abrimos el mapa de prueba y luego otro mapa. Solo contamos la última apertura del mapa de prueba. Para medir el cambio de color, contamos desde que arrastramos una selección alrededor de la isla hasta cambiar el relleno, quitar la selección, seleccionar una zona modificada y quitarla. Para medir el guardado, contamos desde el primer clic en el menú de guardar, pasando por las opciones, hasta el último cambio en el archivo. No contamos los dos segundos que esperamos para asegurarnos de que el archivo esté listo ni el tiempo de volver a abrirlo para comprobar los cambios. La copia guardada conserva los colores originales. También agrupamos una isla del mapa. Tardó menos de un segundo en las tres aplicaciones, así que no cuenta. Abrir el mapa en SVG-Edit incluye dos clics para ajustarlo a la ventana. VectorCraft lo ajusta automáticamente. Damos la puntuación máxima a cualquier aplicación que quede a una décima de segundo o menos de la más rápida, contando solo la espera adicional."
+    },
+    "orig:illustrator:perf.limits": {
+      "h": "dfef344e1bd0",
+      "t": "Al excluir la misma ronda en las tres aplicaciones, SVG-Edit obtuvo entre 73.4 y 81.1. Al excluir solo la primera, tercera o cuarta ronda de VectorCraft, de una en una, SVG-Edit obtuvo entre 73.2 y 73.6, una C. Excluir cualquier ronda no cambia la B de Illustrator (77.0 a 85.4). Si se resta o se suma un 5% porque Illustrator se ejecutó en otro Mac, Illustrator obtiene entre 81.0 y 87.0, VectorCraft entre 99.1 y 100 y SVG-Edit entre 79.2 y 81.1. Ninguna nota cambia de letra. Las tres aplicaciones siguieron usando el procesador entre pasos después de que apareciera el resultado. Dejamos de medir cada paso cuando apareció su resultado. En una ronda completa, ese trabajo en segundo plano usó unos 28 a 30 segundos de tiempo de procesador en Illustrator, 23 a 25 en VectorCraft y 10 a 11 en SVG-Edit. Damos a cada tarea un margen de una décima de segundo. Si lo contáramos por clic, las tres obtendrían una A. VectorCraft abrió el mapa en unos 2.1 segundos en dos rondas y en 3.5 segundos en las otras tres. No sabemos por qué. Sin el tiempo que tardaron nuestras propias comprobaciones, Illustrator obtiene 85.5, VectorCraft 99.6 y SVG-Edit 80.5, con las mismas letras. Otra persona revisó las imágenes sin ver los tiempos. Si usamos las imágenes de esa revisión en vez del final que indicó nuestro cronómetro, ninguna nota cambia de letra (Illustrator 82.0 a 84.1, SVG-Edit 78.7 a 84.0, VectorCraft 100). Volvimos a comprobar la ventana Abrir de macOS en un paso de la apertura, porque nuestro cronómetro solo observaba allí su fila de botones. Otra persona determinó que ese cambio formaba parte de la tarea. En algunos pasos de Illustrator, la última imagen aún difería en uno o dos de los 255 niveles de brillo, dentro del margen de nuestro cronómetro. Si cada paso cuya última imagen no estuviera confirmado como estable hubiera tardado 57 milisegundos más en las tres aplicaciones, Illustrator y SVG-Edit conservarían su B. Si solo hubiera ocurrido en algunas aplicaciones, Illustrator obtendría entre 78.4 y 93.4 y SVG-Edit entre 77.1 y 90.7. Cualquiera podría llegar a una A, pero ninguna bajaría de B."
+    },
+    "orig:illustrator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo medimos y cada ejecución"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.heading": {
+      "h": "b648c9305a01",
+      "t": "¿Puedes editar un solo color después de calcar una foto?"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
+      "h": "6ed41a43bf00",
+      "t": "**Al expandir el calco, cada zona se pudo editar por separado.** Cambiamos una zona del ala de la mariposa en VectorCraft. El calco de 16 colores pasó de naranja a marrón y perdió detalle en las zonas finas. Nuestra foto tenía 2,000 píxeles de ancho, por encima de los 1,500 recomendados por la aplicación."
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
+      "h": "d12dbbf84d84",
+      "t": "VectorCraft 0.25.3 con la mariposa calcada y una zona marrón en la parte superior del ala"
+    },
+    "hl:vectorcraft[0].text": {
+      "h": "bae440e98ad3",
+      "t": "Pasé más de una década buscando una alternativa a Illustrator. La memoria muscular y los flujos de trabajo concretos acabaron imponiéndose. VectorCraft se le parece muchísimo."
+    },
+    "hl:vectorcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[1].text": {
+      "h": "50597c75d37c",
+      "t": "Cuesta mucho imaginar volver a usar Inkscape después de probar VectorCraft."
+    },
+    "hl:vectorcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[2].text": {
+      "h": "6d5ec5c868f2",
+      "t": "El manejo de las fuentes variables es pésimo. Por ahora no hay controles deslizantes."
+    },
+    "hl:vectorcraft[2].source": {
+      "h": "0e606e5ba20f",
+      "t": "Signs101, 2026"
+    }
+  }
+}

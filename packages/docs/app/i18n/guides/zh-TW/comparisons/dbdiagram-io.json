@@ -1,0 +1,656 @@
+{
+  "units": {
+    "alt:dbdiagram-io:lead": {
+      "h": "34af76354300",
+      "t": "如果你在 **dbdiagram.io** 中設計資料庫，你能保留你所擁有的嗎？**drawDB** 讓你繼續輸入你熟悉的文字格式，**ChartDB** 則從你的 SQL 出發。"
+    },
+    "alt:dbdiagram-io:overview": {
+      "h": "c5e6bc5723f4",
+      "t": "drawDB 會在你輸入 DBML 時重繪圖表，DBML 是 dbdiagram.io 使用的格式，也能讓你不用登入就存下圖片。ChartDB 可以從 SQL 或即時資料庫開始，不用帳戶又能再寫出 SQL。切換的風險是遺失你仰賴的鍵或關係，而且搬過去的副本需要與原始 DBML 對照檢查。多人在同一張圖上編輯，正是 dbdiagram.io 與眾不同之處：Personal Pro 訂閱者可以邀請最多四位免費編輯者編輯一張圖。"
+    },
+    "alt:dbdiagram-io:orig.intro": {
+      "h": "24e69cefc381",
+      "t": "dbdiagram.io 是網頁編輯器，你用簡短可讀的文字描述資料庫，它就會畫出圖表。"
+    },
+    "alt:dbdiagram-io:orig.rev.intro": {
+      "h": "c6a964f6d845",
+      "t": "**如果小團隊一起編輯 DBML 圖表，或把它們存在 VS Code 裡，dbdiagram.io 仍然是最乾淨的選擇，雖然分組表格要另外付費。**"
+    },
+    "alt:dbdiagram-io:orig.rev.good[0]": {
+      "h": "16f496ee7c20",
+      "t": "**你可以在開會時改設計。**在文字中新增一張表，看著你螢幕的人都能看到它放在哪裡。"
+    },
+    "alt:dbdiagram-io:orig.rev.good[1]": {
+      "h": "44f0147c241b",
+      "t": "**檢視者不需要付費席位。**dbdiagram.io 在免費方案中列出無限檢視者，並表示新圖一開始是私密的。"
+    },
+    "alt:dbdiagram-io:orig.rev.good[2]": {
+      "h": "26594166e0fe",
+      "t": "**圖表可以跟你的程式碼住在一起。**把文字留在你的專案裡，像檢查任何其他變更一樣檢查資料庫變更。dbdiagram.io 的文件指出，你可以在 VS Code 裡把圖表當圖片開啟。"
+    },
+    "alt:dbdiagram-io:orig.rev.bad[0]": {
+      "h": "e21447ad911b",
+      "t": "**匯出可能需要帳戶。**一位使用者回報，必須登入才能匯出圖表。"
+    },
+    "alt:dbdiagram-io:orig.rev.bad[1]": {
+      "h": "3a7789497259",
+      "t": "**簡報前請檢查版面。**一位使用者回報，dbdiagram.io 有時會搬動他們的表格。"
+    },
+    "alt:dbdiagram-io:orig.rev.bad[2]": {
+      "h": "644da45445e1",
+      "t": "**分組表格要另外付費。**dbdiagram.io 把群組、便利貼和彩色標題列在 Personal Pro 之下，按年繳付每月 $8。"
+    },
+    "alt:dbdiagram-io:orig.rev.q[0].text": {
+      "h": "cada7ff5d2cd",
+      "t": "這是個很棒的工具，我用它記錄我所有的結構描述。"
+    },
+    "alt:dbdiagram-io:orig.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:dbdiagram-io:orig.rev.q[1].text": {
+      "h": "30dcecd6797e",
+      "t": "例如當一小群人需要疊代資料庫設計時，改東西超級簡單。"
+    },
+    "alt:dbdiagram-io:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:dbdiagram-io:orig.rev.q[2].text": {
+      "h": "b1d834c8420f",
+      "t": "我很享受用 dbdiagram.io 學習 dbml。"
+    },
+    "alt:dbdiagram-io:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:dbdiagram-io:orig.rev.q[3].text": {
+      "h": "271ff24e9f49",
+      "t": "……那個有點慢，而且有時會因為想這樣就弄亂組織。"
+    },
+    "alt:dbdiagram-io:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:dbdiagram-io:orig.rev.link": {
+      "h": "24cd638ad774",
+      "t": "前往 dbdiagram.io"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[0].q": {
+      "h": "d8298ad4e20d",
+      "t": "dbdiagram.io 的免費方案能做到多遠？"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[0].a": {
+      "h": "839c4793c19b",
+      "t": "**小專案夠用了，前提是你獨自編輯。**你最多有 10 張只有你能編輯的圖表、無限檢視者，以及 SQL 匯入和匯出。Personal Pro 移除了 10 張圖表的限制。"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[0].sources[0]": {
+      "h": "46619d0e2a08",
+      "t": "dbdiagram.io 的價格"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[1].q": {
+      "h": "cbbe3c9fc321",
+      "t": "學生可以免費取得 Personal Pro 嗎？"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[1].a": {
+      "h": "ce63704783bd",
+      "t": "**可以。**學生、教師和研究人員可以申請一年的免費 Personal Pro，並且在仍在學校或大學時續約。"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[1].sources[0]": {
+      "h": "46619d0e2a08",
+      "t": "dbdiagram.io 的價格"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[2].q": {
+      "h": "d0ffc4d68726",
+      "t": "dbdiagram.io 能從既有資料庫開始嗎？"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[2].a": {
+      "h": "675ac373b111",
+      "t": "**可以，透過 SQL 或 VS Code。**匯入建立你的表格的 SQL，或使用它的 VS Code 擴充功能連接到資料庫。"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[2].sources[0]": {
+      "h": "46619d0e2a08",
+      "t": "dbdiagram.io 的價格"
+    },
+    "alt:dbdiagram-io:orig.rev.qa[2].sources[1]": {
+      "h": "26f71ec1a003",
+      "t": "dbdiagram.io 的 VS Code 擴充功能"
+    },
+    "alt:dbdiagram-io:app:drawdb.intro": {
+      "h": "a999e87fef85",
+      "t": "drawDB 是免費、開源的資料庫圖表編輯器。"
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[0].alt": {
+      "h": "7011cd84bfa8",
+      "t": "drawDB 與它內建的十二張表資料庫結構描述。hosts 表卡片被往左下方拖，關係線即時重繪，然後被拖回起點。"
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[0].clip.alt": {
+      "h": "7011cd84bfa8",
+      "t": "drawDB 與它內建的十二張表資料庫結構描述。hosts 表卡片被往左下方拖，關係線即時重繪，然後被拖回起點。"
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[1].alt": {
+      "h": "2337ff22bc11",
+      "t": "drawDB 中虛構的「植物園」結構描述。在側邊欄展開 gardens 表，點擊「新增欄位」會在表卡上加第五列，並讓 Problems 從 0 變 2，再復原與收起後結構描述回到起點。"
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[1].clip.alt": {
+      "h": "2337ff22bc11",
+      "t": "drawDB 中虛構的「植物園」結構描述。在側邊欄展開 gardens 表，點擊「新增欄位」會在表卡上加第五列，並讓 Problems 從 0 變 2，再復原與收起後結構描述回到起點。"
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[2].alt": {
+      "h": "335205aac0b4",
+      "t": "drawDB 中虛構植物園資料庫的十一張連結表，左邊是表格清單，右邊是圖表"
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[2].caption": {
+      "h": "41c5c30e04c5",
+      "t": "資料庫是虛構的。"
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[3].alt": {
+      "h": "fe4b6d92eb6a",
+      "t": "drawDB 中一張虛構航班資料庫，以 DBML 文字放在圖表旁，底部輸入了一張 crew_members 表"
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[3].caption": {
+      "h": "41c5c30e04c5",
+      "t": "資料庫是虛構的。"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.intro": {
+      "h": "5a27296d30f6",
+      "t": "**drawDB 是以 DBML 獨自設計新結構描述的好免費選擇，但把既有的 dbdiagram.io 檔案搬過去，可能会丟失結構描述的一部分。**"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.good[0]": {
+      "h": "b285ed88d518",
+      "t": "**在早期的網頁編輯器範例中，表格顏色和備註有帶過來。**drawDB 的網頁編輯器保留了表格顏色，並從 DBML 讀取表與欄位備註，雖然群組和便利貼沒有帶過來。"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.good[1]": {
+      "h": "81d9ad8d587f",
+      "t": "**顏色、群組和備註都是免費的。**為表格上色、把好幾個放進一個區域，或給自己留個備註，通通不用付費或登入。"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.good[2]": {
+      "h": "7e60d6d7147b",
+      "t": "**你不用帳戶就能匯出乾淨的圖片。**在「檢視」選單中隱藏連結名稱，直接從編輯器存 PNG。"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.bad[0]": {
+      "h": "bf06d6dbb4e9",
+      "t": "**一起編輯要另外付費。**drawDB 把即時編輯列在 Team Pro 下，每人每月 $17。線上儲存與版次歷史在 Solo Pro 中每月 $14 起。"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.bad[1]": {
+      "h": "d51e52eb6050",
+      "t": "**請保留一個專案檔案。**清除瀏覽器資料可能會清掉免費圖表。一份錯誤報告描述，較舊的分頁會覆寫較新的變更，所以請一次只在一個分頁工作。"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.bad[2]": {
+      "h": "baf6347e0a43",
+      "t": "**私密圖表請小心。**drawDB 的程式碼顯示，開啟「分享」可能會把副本放到網路上。如果設計需要保持私密，請直接寄檔案。"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.q[0].text": {
+      "h": "e16782555c1c",
+      "t": "目前導覽大型圖表很難。"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.q[1].text": {
+      "h": "38903a779181",
+      "t": "當圖表中表格很多時，左側邊欄的表格清單會變得雜亂、很難導覽。"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[0].q": {
+      "h": "03b39253540c",
+      "t": "在 drawDB 和 dbdiagram.io 之間搬移時，你可能會失去什麼？"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[0].a": {
+      "h": "d6a0070f97ee",
+      "t": "**區域、便利貼，以及有時欄位預設值或鍵。**表與欄位備註會出現在 drawDB 的 DBML 匯出中，但區域和便利貼不會。請保留你的原始 DBML，也存一份 drawDB 專案檔案。"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[0].sources[0]": {
+      "h": "44b096bf80f6",
+      "t": "drawDB 的匯出程式碼"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[1].q": {
+      "h": "987ca12063a4",
+      "t": "drawDB 能畫出既有資料庫嗎？"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[1].a": {
+      "h": "09f8bb3e9637",
+      "t": "**表格部分可以，雖然檢視可能被省略。**在一次 PostgreSQL 匯入中，drawDB 帶入了表格，跳過了一個檢視。對於執行中的資料庫，drawDB 的說明要求你自行執行一項查詢，再貼回結果。"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[1].sources[0]": {
+      "h": "33bd3f8e4d58",
+      "t": "drawDB 的價格與常見問題"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[1].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "一則 Hacker News 貼文"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[2].q": {
+      "h": "be19831b3807",
+      "t": "drawDB 處理大型圖表的表現如何？"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[2].a": {
+      "h": "82cda1148069",
+      "t": "**大型表格清單可能變得雜亂，不過版面選項有幫助。**試試分層版面，並在「檢視」選單中隱藏連結名稱。若要聚焦資料庫的一部分，把相關表格收進一個主題區域，並把整個區域隱藏起來。在我們用 2,000 張表的測試中，它的頁面在重新載入後約 24 秒沒有反應。"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[0]": {
+      "h": "f481d52918b3",
+      "t": "drawDB"
+    },
+    "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[1]": {
+      "h": "e458ce8d0fba",
+      "t": "drawDB 的發布說明"
+    },
+    "alt:dbdiagram-io:app:chartdb.intro": {
+      "h": "c9e1ca5d21f2",
+      "t": "ChartDB 是專為從 SQL 出發的人設計的開源資料庫圖表編輯器。"
+    },
+    "alt:dbdiagram-io:app:chartdb.slides[0].alt": {
+      "h": "10d5b3df212c",
+      "t": "ChartDB 中按顏色分組的航空訂票資料庫圖表"
+    },
+    "alt:dbdiagram-io:app:chartdb.slides[1].alt": {
+      "h": "8d53b3e8a47d",
+      "t": "ChartDB 中帶有 PostgreSQL 程式碼的匯出 SQL 視窗"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.intro": {
+      "h": "d010ff66d3b7",
+      "t": "**ChartDB 適合從 SQL 或即時資料庫出發、想要不用帳戶就拿回 SQL 的開發者，但如果你即時編輯 DBML，它就比較不對路。**"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.good[0]": {
+      "h": "52bcb6ea3fe5",
+      "t": "**從你已有的 SQL 開始。**它的匯入選項包括建立表格的 SQL 檔案、DBML 文字，以及你在自己資料庫中執行的一項查詢的結果。"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.good[1]": {
+      "h": "d46359851b78",
+      "t": "**不用帳戶或 API 金鑰就能匯出 SQL。**針對你選的資料庫類型，它自己的程式碼會寫出腳本。用 AI 把設計搬到另一種資料庫，需要你自己的金鑰。"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.good[2]": {
+      "h": "9c792107958a",
+      "t": "**直接新增表格、顏色、區域和備註。**ChartDB 也能替你重新排列連結的表格，並把圖片存成 PNG、JPEG 或 SVG。"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.bad[0]": {
+      "h": "d921f8106567",
+      "t": "**輸入 DBML 不是即時的。**變更要等預覽並接受後，圖表才會重繪。drawDB 是打字時就重繪。"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.bad[1]": {
+      "h": "1fbff7fc536b",
+      "t": "**你無法存 PDF。**它的圖片匯出只提供 PNG、JPEG 和 SVG。它也沒有 Mermaid 匯出。"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.bad[2]": {
+      "h": "07a81ffd29df",
+      "t": "**一起編輯要另外付費。**它的定價頁面把它列在 Team 之下，每月 $59。開源編輯器把圖表留在你的瀏覽器裡。"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[0].q": {
+      "h": "6f0d3fef920c",
+      "t": "你的資料庫變大時，ChartDB 要多少錢？"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[0].a": {
+      "h": "c41192f7affd",
+      "t": "**自行託管不用錢，或託管版每月 $25 到 $59。**託管免費方案涵蓋一個最多 10 張表的資料庫；Pro 每人每月 $25，最多 100 張表；Team 每月 $59，最多 200 張表。用 Docker 執行自己的副本，就能避開託管限制。"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[0].sources[0]": {
+      "h": "0f331155a4f2",
+      "t": "ChartDB 的價格"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[0].sources[1]": {
+      "h": "dd2185b29294",
+      "t": "ChartDB"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[1].q": {
+      "h": "1ca34c253e67",
+      "t": "你能不用帳戶或 AI 金鑰匯出 SQL 嗎？"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[1].a": {
+      "h": "47dc57e30b1c",
+      "t": "**可以，只要你留在同一種類型的資料庫。**ChartDB 會為你選的資料庫自己寫出 SQL。以 AI 匯出到另一種資料庫，則要求你設定自己的 OpenAI API 金鑰或端點。"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[1].sources[0]": {
+      "h": "dd2185b29294",
+      "t": "ChartDB"
+    },
+    "alt:dbdiagram-io:app:chartdb.rev.qa[1].sources[1]": {
+      "h": "2cf1cd594def",
+      "t": "ChartDB 程式碼中的 SQL 匯出對話框"
+    },
+    "alt:dbdiagram-io:out:chartdb.action": {
+      "h": "e75fde8f9df8",
+      "t": "前往 ChartDB"
+    },
+    "alt:dbdiagram-io:compat.heading": {
+      "h": "4fd3a9989d2b",
+      "t": "你能在 drawDB 或 ChartDB 中編輯圖表，再帶回 dbdiagram.io 嗎？"
+    },
+    "alt:dbdiagram-io:compat.body": {
+      "h": "496b4fb39b24",
+      "t": "**搬移 DBML 檔案後，請檢查欄位預設值和索引。**Get 安裝的 drawDB 版本在我們的範例中保留了一個包含文字的預設值，但丟掉了用作預設值的空字串。重新命名後，兩份 drawDB 匯出在索引中仍使用舊的欄位名稱。drawDB 的 DBML 匯出程式碼包含表與欄位備註，但略去了區域和便利貼。"
+    },
+    "alt:dbdiagram-io:compat.evidence": {
+      "h": "18d162c64365",
+      "t": "我們如何檢查檔案相容性"
+    },
+    "alt:dbdiagram-io:compat.table.takeaway": {
+      "h": "40829b32e736",
+      "t": "搬過去的副本在兩個編輯器中重新開啟完整無缺之前，請保留你的原始 DBML。"
+    },
+    "alt:dbdiagram-io:compat.table.col[0]": {
+      "h": "8c11916bc824",
+      "t": "來自 dbdiagram.io 的 DBML"
+    },
+    "alt:dbdiagram-io:compat.table.col[1]": {
+      "h": "83653960621e",
+      "t": "存檔並重新開啟"
+    },
+    "alt:dbdiagram-io:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "可以期待什麼"
+    },
+    "alt:dbdiagram-io:compat.table.row[0].c[0]": {
+      "h": "bbfd2e561b98",
+      "t": "原生格式"
+    },
+    "alt:dbdiagram-io:compat.table.row[0].c[1]": {
+      "h": "b7c23f259a17",
+      "t": "不用轉換"
+    },
+    "alt:dbdiagram-io:compat.table.row[0].c[2]": {
+      "h": "5b0cae78bf78",
+      "t": "它自己的檔案就是基準。Personal Pro 訂閱者可以邀請最多四位免費編輯者編輯一張圖。"
+    },
+    "alt:dbdiagram-io:compat.table.row[1].c[0]": {
+      "h": "c60e912d610e",
+      "t": "16 幅中，2 幅完整"
+    },
+    "alt:dbdiagram-io:compat.table.row[1].c[1]": {
+      "h": "7faedca6f27f",
+      "t": "6 份匯出中，3 份重新開啟成功"
+    },
+    "alt:dbdiagram-io:compat.table.row[1].c[2]": {
+      "h": "e182b5bf327c",
+      "t": "在 dbdiagram.io 能開啟的 16 份公開設計的 DBML 中，drawDB 無法開啟 10 份；重新命名後匯出的 6 份中，3 份在兩個編輯器都無法重新開啟，1 份遺失了命名的複合鍵定義。在 Get 安裝版本中 20 份應用程式設計裡，有 5 份無法開啟、2 份無法重新開啟、12 份遺失一項讓部分文字欄位初始為空的設定，只有 1 份能完整回來。"
+    },
+    "alt:dbdiagram-io:compat.table.row[2].c[0]": {
+      "h": "41d2998ef9bc",
+      "t": "20 幅中，1 幅完整"
+    },
+    "alt:dbdiagram-io:compat.table.row[2].c[1]": {
+      "h": "0b7e55ae1498",
+      "t": "連結未測試"
+    },
+    "alt:dbdiagram-io:compat.table.row[2].c[2]": {
+      "h": "a63607e283df",
+      "t": "在 20 份應用程式設計中，有 7 份在 ChartDB 中無法開啟，開啟的 13 份中有 12 份遺失了讓部分文字欄位初始為空的設定。那 13 份都沒有表格之間的連結，所以連結仍未測試。"
+    },
+    "alt:dbdiagram-io:cred[0].text": {
+      "h": "afbe9b16da30",
+      "t": "drawDB 圖說：我們虛構了植物園與航班資料庫。hosts 表的影片是 drawDB 自己的範例。"
+    },
+    "orig:dbdiagram-io:plans": {
+      "h": "47bae4b76e62",
+      "t": "dbdiagram.io **免費提供十張圖表**，一位編輯者、私密圖表，以及任意數量的檢視者。按年繳付時，Personal Pro 每月 $8。它新增無限圖表、版次歷史、受密碼保護的連結，以及與幾個人一起編輯。Team 按年繳付每月 $75，三位編輯者。學生、教師和研究人員可免費取得一年的 Personal Pro。價格於 2026 年 12 月查核。"
+    },
+    "orig:dbdiagram-io:guideLink": {
+      "h": "dc93e4743069",
+      "t": "比較 dbdiagram.io 的替代方案"
+    },
+    "orig:dbdiagram-io:perf.summary": {
+      "h": "9241e80ca86e",
+      "t": "對於有 2,000 張表的資料庫，在重新開啟圖表後（26 秒對 ChartDB 的 34 秒）或排列表格後（7 秒對 30 秒），drawDB 讓我們更快回到工作。匯入 SQL 檔案後的速度_chartDB 較快，大約 10 秒對 drawDB 的 32 秒。在 drawDB 中，每次圖表都在兩秒內出現，但頁面接著停住一段時間沒有反應。我們的時間包含這段等待。小型圖表的感覺可能完全不同。dbdiagram.io 不在這次測試中。"
+    },
+    "orig:dbdiagram-io:perf.scope": {
+      "h": "aecd04a902a6",
+      "t": "頁面再次可用的中位時間，每次三輪 · 2026 年 12 月 26 日"
+    },
+    "orig:dbdiagram-io:perf.method": {
+      "h": "64b79b1f6cd2",
+      "t": "我們從原始碼在本機執行了公開版 drawDB 1.9.0 和 ChartDB 1.21.0。Get 安裝的是稍微不同的 drawDB 版本。ChartDB 的網站在較長的工作階段期間會要求你登入。我們讓 Mac 斷網，並給兩款應用程式同一個虛構資料庫，有 2,000 張表、7,999 個欄位和 1,999 條連結。我們在 2026 年 12 月 26 日，在一台租來的 Mac mini（M4，10 核心，16 GB 記憶體，macOS 27.0.1）上使用沒有可見視窗的 Chrome 159。我們用每項工作三次計時的中間值，並在扣分前每項給十分之一秒的寬限。"
+    },
+    "orig:dbdiagram-io:perf.limits": {
+      "h": "92c46bd0106d",
+      "t": "每次計時從點擊「匯入」、重新載入，或排列的第一次點擊起算，直到頁面再次可用為止：完成的圖表在那裡，頁面有反應，而且在接下來兩秒內沒有超過一秒的凍結開始。如果有凍結開始，那次凍結結束的時間才算數。完成的圖表在 drawDB 出現得較早，匯入後 1.5 秒、重新載入後 1.7 秒、排列後 1.3 秒就出現。在 ChartDB 中則在 10.1、34.4 和 29.7 秒後出現。這些時間不算入評級。drawDB 的頁面在圖表出現後會停止反應：匯入後約 6 秒再約 22 秒、重新載入後約 24 秒、排列後約 5 秒。ChartDB 的頁面也會在重新載入和排列時，在圖表完成前停止反應超過 20 秒。重新載入後，ChartDB 約在 12 秒後顯示表格方框，但欄位還沒有。排列並不是從同一張圖開始。drawDB 從毫無秩序的 2,000 張表開始，ChartDB 則從 SQL 匯入後它自己那條長條開始，因為它無法載入已存的版面。drawDB 需要點一下，ChartDB 兩下。我們測量了圖表區域和頁面是否有反應。選取外框、工具提示和狀態文字不計入。沒有網路時，drawDB 的幾個圖示和 ChartDB 的網頁字型缺失。表格和連結都完整。獨立的 AI 讀者比較了圖片，不知應用程式或時間。"
+    },
+    "orig:dbdiagram-io:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "我們如何計時，以及每一次執行"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.heading": {
+      "h": "aef457dcd20b",
+      "t": "即使圖表能開啟，哪些東西可能會消失？"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.body": {
+      "h": "be1eb07cf7ff",
+      "t": "**空字串與無預設值是不同的設定。**在我們的範例 DBML 檔案中，Agent-Native 安裝的 drawDB 版本丟掉了一個文字欄位的空預設值。它在第二份副本中保留了一個非空的值。使用這張圖之前，請檢查欄位設定。"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
+      "h": "df51fd741ffd",
+      "t": "Get 安裝的 drawDB 版本中我們的小型虛構 books 表，note 欄位的設定開啟，Default 欄位是空的"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.credit[0]": {
+      "h": "aafdfa6878ce",
+      "t": "我們自己虛構 books 表的範例。"
+    },
+    "cmp:dbdiagram-io:takeaway": {
+      "h": "d4d9c084be5a",
+      "t": "**改用 drawDB**，如果你獨自以輸入 DBML 的方式設計資料庫、想要不用註冊就拿到 SQL，或喜歡打字和點擊混合。它是打字時就重繪。副本檢查無誤前，請保留你的原始 DBML：在 drawDB 中重新命名後，16 份公開圖表裡只有 2 份完整回來。\n\n**改用 ChartDB**，如果你從 SQL 檔案或即時資料庫出發，並想在最後拿回 SQL。它匯入 SQL 檔案、DBML，以及你資料庫中一項查詢的結果，並不用帳戶就寫回 SQL。若你帶入 DBML，請檢查你的副本：20 份設計中有 7 份無法開啟。你可以用滑鼠新增表格、區域和備註。\n\n**留在 dbdiagram.io**，如果你與幾位同事一起處理圖表、把 DBML 檔案放在 VS Code 裡，或以相同文字發布文件。對於小群體，那裡一個付費帳戶可能比每個人一個 drawDB 席位便宜。\n\n不確定？把一張真實圖表帶進 drawDB 或 ChartDB。兩者都不需要帳戶就能試出來。"
+    },
+    "cmp:dbdiagram-io:method": {
+      "h": "911e290c5939",
+      "t": "dbdiagram.io 是自身格式的基準，所以我們沒有另外測試它。它在「整體」中算滿分。\n\n我們在未登入的情況下，於 drawDB 網頁編輯器中給一個虛構資料庫新增了表格。我們也匯入了一個 PostgreSQL 檔案，並把圖表存成 PNG。關於 dbdiagram.io 的功能，我們採用了它的文件、定價頁面與使用者報告，並親自試用了它的自動版面。我們無法核實 dbdiagram.io 是否能在自己的伺服器上執行，所以那一項不給分。無論如何，它的「功能」評級都是 C。\n\n我們用一段腳本把我們自己應用程式的 20 份資料庫設計轉成 SQL。我們把每個 SQL 檔案匯入 dbdiagram.io，並從它的編輯器存下 DBML 文字，因為它的「匯出」選單沒有提供 DBML。我們檢查能否把 DBML 匯入 drawDB、重新命名一欄、匯出 DBML，並在兩個編輯器中重新開啟而不遺失資料庫結構中的其他內容。在一份設計中，一個由三欄組成的鍵從 drawDB 回來後，寫在每一欄上，而不是同一行。dbdiagram.io 仍顯示相同的三個鍵欄位。這些檔案來自我們的腳本，我們只回報計數，不給字母評級。\n\n我們從 24 份公開設計開始，19 份是 SQL，5 份是 DBML。我們採用了 dbdiagram.io 能開啟的 16 份設計之 DBML，並在 drawDB 中試用。這 6 份能開啟的，我們重新命名一欄、匯出 DBML，並試著在兩個編輯器中重新開啟每份匯出。16 份中只有 2 份完整回來。字母評級需要 20 份公開設計，所以我們把這個計數與我們自己應用程式的 20 份設計分開回報。載入 dbdiagram.io 之前，我們封鎖了 Sentry、Crisp 和 community.dbdiagram.io。三者之中，頁面只試著聯絡 Sentry。\n\n僅在付費方案中有的功能，drawDB 和 dbdiagram.io 各得半分。\n\n關於 ChartDB 的說法來自它的程式碼、文件、問題清單與定價頁面，於 2026 年 12 月 24 日閱讀。圖片方面，我們執行了它的開源版 1.21.0，開啟了一個虛構航空資料庫，並將它匯出為 SQL。我們也執行了該版本自己的一份副本來做檔案測試。我們貼入我們自己應用程式中 20 份資料庫設計的 DBML 文字，重新命名一欄，重新載入頁面，並把 DBML 複製回來。我們將它與原版比較，並再次在 ChartDB 中開啟它，但不在 dbdiagram.io 中開啟。兩個檔案停在 dbdiagram.io 寫的「Checks」區塊，三個停在「<?」，那是它用在部分表格連結上的符號，兩個停在用公式的索引上。我們尚未親自測試它的其他功能。它的託管 Team 方案是製作者列出協作、遷移、版次管理和 AI 助理的地方，所以那些列都是部分支援。免費託管方案允許一個最多 10 張表的資料庫。用 Docker 執行自己的副本，就能避開那個限制。"
+    },
+    "cmp:dbdiagram-io:row:type-to-draw.note": {
+      "h": "27f3bbc17f85",
+      "t": "dbdiagram.io 的文件說明如何用 DBML 寫表格。在 drawDB 中，圖表會隨著你輸入相同文字而更新。在 ChartDB 中，你在側邊面板編輯 DBML，預覽變更，再接受它們，所以畫布不會隨每次擊鍵重繪。"
+    },
+    "cmp:dbdiagram-io:row:relationships.note": {
+      "h": "dcce41a712f2",
+      "t": "在 dbdiagram.io 和 drawDB 中，你可以把一張表的欄位連結到另一張表的欄位，看到它們之間的線，並設定其種類，例如一張表的好幾列指向另一張表的一列。ChartDB 把一欄連結到另一張表的一欄，並以其一對多種類顯示這條線。你在畫布上畫出連結，或從 SQL、DBML 或資料庫中一項查詢的結果匯入它。"
+    },
+    "cmp:dbdiagram-io:row:mouse.note": {
+      "h": "0c7cdbcab872",
+      "t": "在 dbdiagram.io 中，你用滑鼠連結表格，在文字中新增表格。在 drawDB 中，你可以新增一張表。在 ChartDB 中，你可以從畫布選單新增表格、區域或備註。"
+    },
+    "cmp:dbdiagram-io:row:import-sql.note": {
+      "h": "b0cf950a2324",
+      "t": "三款應用程式都能把建立表格的 SQL 變成圖表。ChartDB 還匯入 DBML 文字，以及你資料庫中一項查詢結果的 JSON。"
+    },
+    "cmp:dbdiagram-io:row:import-database.note": {
+      "h": "ef88a414baaa",
+      "t": "dbdiagram.io 透過它的 VS Code 擴充功能連線。drawDB 給你一項要自己執行的查詢，你貼回結果。ChartDB 也一樣：在你的資料庫執行一項查詢，貼回 JSON 結果。"
+    },
+    "cmp:dbdiagram-io:row:export-sql.note": {
+      "h": "e8a6aa34d778",
+      "t": "dbdiagram.io 和 drawDB 的免費方案都包含 SQL 匯出。drawDB 的 PostgreSQL 匯出程式碼會為表格之間的連結寫出外鍵。ChartDB 不用帳戶就為你選的資料庫寫出 SQL。把設計寄到另一種資料庫時，可以用 AI，但那會要求你自己的 API 金鑰。"
+    },
+    "cmp:dbdiagram-io:row:export-image.note": {
+      "h": "39687b32c8da",
+      "t": "dbdiagram.io 和 drawDB 的免費方案都包含 PNG、SVG 和 PDF 匯出。ChartDB 存 PNG、JPEG 和 SVG 圖片。它沒有 PDF 匯出。"
+    },
+    "cmp:dbdiagram-io:row:auto-arrange.note": {
+      "h": "174d10c1ed3c",
+      "t": "在 drawDB 中，分層版面會排列連結的表格。在 dbdiagram.io 中，左右版面在未登入的情況下重新排列了一個四表小圖；較大的圖表沒有檢查。ChartDB 有重新排列按鈕，會替你排列連結的表格。"
+    },
+    "cmp:dbdiagram-io:row:groups.note": {
+      "h": "b3f7f616fa06",
+      "t": "dbdiagram.io 的群組需要 Personal Pro。它們在 drawDB 中免費，稱為主題區域。ChartDB 稱它們為區域。你可以從畫布選單新增，在開源編輯器中免費。"
+    },
+    "cmp:dbdiagram-io:row:notes.note": {
+      "h": "2894a43abfe4",
+      "t": "dbdiagram.io 的便利貼需要 Personal Pro。它們在 drawDB 中免費。ChartDB 在畫布上有便利貼，在開源編輯器中免費。"
+    },
+    "cmp:dbdiagram-io:row:colors.note": {
+      "h": "f4a4623ad59f",
+      "t": "dbdiagram.io 的表格顏色需要 Personal Pro。它們在 drawDB 中免費。ChartDB 讓你為每張表上色，在開源編輯器中免費。"
+    },
+    "cmp:dbdiagram-io:row:sql-views.note": {
+      "h": "14083e0b1b92",
+      "t": "這是存放在資料庫本身的檢視。它是 dbdiagram.io 文字格式的公開請求。drawDB 會從聯結和欄位建立一個。ChartDB 顯示它匯入的檢視，並讓你新增檢視，但它的 PostgreSQL SQL 匯出會略過檢視。"
+    },
+    "cmp:dbdiagram-io:row:sample-data.note": {
+      "h": "9f03e9b8c2d5",
+      "t": "dbdiagram.io 可以顯示範例列，並把它們變成 SQL。drawDB 只設計表格。ChartDB 也只設計表格。它的欄位沒有放範例列的地方。"
+    },
+    "cmp:dbdiagram-io:row:migrations.note": {
+      "h": "8788895aa491",
+      "t": "drawDB 會寫出把資料庫從一個已存版本更新到下一個的 SQL。它在付費方案 Solo Pro 中列出已存版本。dbdiagram.io 的文字格式沒有遷移 SQL。ChartDB 的託管 Team 方案列出了資料庫遷移。開源編輯器在你編輯 DBML 時會顯示差異，但我們在它的程式碼中沒有找到遷移 SQL 匯出。"
+    },
+    "cmp:dbdiagram-io:row:history.note": {
+      "h": "0effe923c26b",
+      "t": "三款應用程式都把這項放在付費方案中：dbdiagram.io 的 Personal Pro、drawDB 的 Solo Pro 和 ChartDB 的託管 Team 方案。"
+    },
+    "cmp:dbdiagram-io:row:live-editing.note": {
+      "h": "da7fea42e857",
+      "t": "三款應用程式都對這項收費。dbdiagram.io 在 Personal Pro 中包含幾位免費訪客。drawDB 每人需要一個 Team Pro 席位。ChartDB 在它的託管 Team 方案中列出即時協作。開源編輯器把圖表留在你的瀏覽器裡，所以那裡無法一起編輯。"
+    },
+    "cmp:dbdiagram-io:row:export-mermaid.note": {
+      "h": "174cdd745e73",
+      "t": "drawDB 的匯出程式碼包含 Mermaid。dbdiagram.io 列出 SQL、PDF、PNG 和 SVG。ChartDB 沒有 Mermaid 匯出：它的圖片匯出提供 PNG、JPEG 和 SVG，檔案匯出提供 JSON。一項要求在其他格式旁加上 Mermaid 的請求，於 2025 年 5 月在未新增 Mermaid 的情況下關閉了。"
+    },
+    "cmp:dbdiagram-io:row:password.note": {
+      "h": "71ac8c8c9177",
+      "t": "dbdiagram.io 需要 Personal Pro。drawDB 的 Team Pro 設定誰能開啟每張圖，但它的方案沒有列出密碼。開源的 ChartDB 編輯器把圖表留在你的瀏覽器裡，所以沒有需要密碼保護的共用連結。"
+    },
+    "cmp:dbdiagram-io:row:embed.note": {
+      "h": "bc99d437ea49",
+      "t": "drawDB 在「分享」視窗中設定這項，它會把你的圖表副本放到網路上。它的定價頁面把共用列在 Solo Pro 下，雖然免費編輯器也能做到。ChartDB 在其託管網站上提供即時嵌入，附有你貼進另一頁的 iframe。開源編輯器的程式碼中沒有嵌入選項。"
+    },
+    "cmp:dbdiagram-io:row:docs-site.note": {
+      "h": "e93294aecb72",
+      "t": "dbdiagram.io 的合作網站 dbdocs，會以相同文字發布頁面。drawDB 匯出一個 Markdown 檔案讓你自行託管。開源 ChartDB 編輯器沒有文件網站，也沒有 Markdown 匯出：它的檔案匯出提供 JSON，旁邊還有 SQL、DBML 和圖片。"
+    },
+    "cmp:dbdiagram-io:row:vs-code.note": {
+      "h": "851d1c2f10c6",
+      "t": "dbdiagram.io 的擴充功能會在你的檔案旁顯示即時圖表。drawDB 沒有 VS Code 擴充功能。在 ChartDB 的程式碼中也沒有找到 VS Code 擴充功能。"
+    },
+    "cmp:dbdiagram-io:row:command-line.note": {
+      "h": "5892020c974b",
+      "t": "dbdiagram.io 的工具會讓圖表與你專案中的檔案保持同步。這是 drawDB 的公開請求。ChartDB 也沒有命令列工具。在命令列產生圖表是它問題清單上的公開請求。"
+    },
+    "cmp:dbdiagram-io:row:ai-chat.note": {
+      "h": "8bacdf3c52ab",
+      "t": "三款應用程式都對這項收費，分別在 dbdiagram.io 的 Personal Pro、drawDB 的 Solo Pro 和 ChartDB 的託管 Team 方案中，後者列出了 AI 助理。在開源編輯器中，AI 協助把 SQL 匯出到另一種資料庫，並要求你自己的 API 金鑰。"
+    },
+    "cmp:dbdiagram-io:row:coding-agents.note": {
+      "h": "d33cc7bda7d5",
+      "t": "代理程式可以免費編輯你的 dbdiagram.io 檔案，並更新圖表。drawDB 的付費連線讓代理程式能讀你的圖表，但無法修改它們。ChartDB 的開源程式碼中沒有給程式碼代理程式的連線。"
+    },
+    "cmp:dbdiagram-io:row:self-host.note": {
+      "h": "dd2c3d2fcd69",
+      "t": "你可以用 Docker 在自己的伺服器上執行 drawDB，不用它的付費功能。dbdiagram.io 是否提供自行託管，無法從其文件核實。你也可以用 Docker 在自己的伺服器上執行 ChartDB。"
+    },
+    "cmp:dbdiagram-io:row:no-account.note": {
+      "h": "141d43d09b0a",
+      "t": "一位 dbdiagram.io 使用者回報，需要登入才能匯出。drawDB 不用帳戶就存了 PNG。ChartDB 的製作者表示，你不用帳戶就能使用全部功能，開源編輯器把圖表留在你的瀏覽器裡。"
+    },
+    "cmp:dbdiagram-io:fb[0].love": {
+      "h": "fefa3b21f86b",
+      "t": "**有人很享受用 dbdiagram.io 學習 DBML**。另一人喜歡把 DBML 放在版次控制裡有多容易。"
+    },
+    "cmp:dbdiagram-io:fb[0].miss": {
+      "h": "dd221caa2fda",
+      "t": "**匯出與版面。**一位使用者回報，需要登入才能匯出。另一人說版面有時會意外改變。"
+    },
+    "cmp:dbdiagram-io:fb[0].q[0].text": {
+      "h": "b1d834c8420f",
+      "t": "我很享受用 dbdiagram.io 學習 dbml。"
+    },
+    "cmp:dbdiagram-io:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:dbdiagram-io:fb[0].q[1].text": {
+      "h": "d48b57daf519",
+      "t": "「那個」有點慢，而且有時會因為想這樣就弄亂組織。"
+    },
+    "cmp:dbdiagram-io:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:dbdiagram-io:fb[0].q[2].text": {
+      "h": "0b37885bca55",
+      "t": "dbdiagram.io 需要登入才能匯出。"
+    },
+    "cmp:dbdiagram-io:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:dbdiagram-io:fb[1].miss": {
+      "h": "f6c31224f809",
+      "t": "**匯入可能會出錯。**在 drawDB 的 GitHub 頁面上，人們回報 SQL 檔案無法開啟。在兩個分頁開啟一張圖，也可能會清掉較新的工作。"
+    },
+    "cmp:dbdiagram-io:fb[1].q[0].text": {
+      "h": "94a7a9b30a0a",
+      "t": "但我到目前為止對它提供的東西很滿意。"
+    },
+    "cmp:dbdiagram-io:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:dbdiagram-io:trial.scope": {
+      "h": "aecd04a902a6",
+      "t": "頁面再次可用的中位時間，每次三輪 · 2026 年 12 月 26 日"
+    },
+    "cmp:dbdiagram-io:trial.summary": {
+      "h": "9241e80ca86e",
+      "t": "對於有 2,000 張表的資料庫，在重新開啟圖表後（26 秒對 ChartDB 的 34 秒）或排列表格後（7 秒對 30 秒），drawDB 讓我們更快回到工作。匯入 SQL 檔案後的速度_chartDB 較快，大約 10 秒對 drawDB 的 32 秒。在 drawDB 中，每次圖表都在兩秒內出現，但頁面接著停住一段時間沒有反應。我們的時間包含這段等待。小型圖表的感覺可能完全不同。dbdiagram.io 不在這次測試中。"
+    },
+    "cmp:dbdiagram-io:trial.method": {
+      "h": "68492ed3451a",
+      "t": "我們從原始碼在本機執行了公開版 drawDB 1.9.0 和 ChartDB 1.21.0。Get 安裝的是稍微不同的 drawDB 版本。ChartDB 的網站在較長的工作階段期間會要求你登入。我們讓 Mac 斷網，並給兩款應用程式同一個虛構資料庫，有 2,000 張表、7,999 個欄位和 1,999 條連結。我們在 2026 年 12 月 26 日，在一台租來的 Mac mini（M4，10 核心，16 GB 記憶體，macOS 27.0.1）上使用沒有可見視窗的 Chrome 159。我們用每項工作三次計時的中間值，並在扣分前每項給十分之一秒的寬限。每次計時從點擊「匯入」、重新載入，或排列的第一次點擊起算，直到頁面再次可用為止：完成的圖表在那裡，頁面有反應，而且在接下來的兩秒內沒有超過一秒的凍結開始。如果有凍結開始，那次凍結結束的時間才算數。完成的圖表在 drawDB 出現得較早，匯入後 1.5 秒、重新載入後 1.7 秒、排列後 1.3 秒就出現。在 ChartDB 中則在 10.1、34.4 和 29.7 秒後出現。這些時間不算入評級。drawDB 的頁面在圖表出現後會停止反應：匯入後約 6 秒再約 22 秒、重新載入後約 24 秒、排列後約 5 秒。ChartDB 的頁面也會在重新載入和排列時，在圖表完成前停止反應超過 20 秒。重新載入後，ChartDB 約在 12 秒後顯示表格方框，但欄位還沒有。排列並不是從同一張圖開始。drawDB 從毫無秩序的 2,000 張表開始，ChartDB 則從 SQL 匯入後它自己那條長條開始，因為它無法載入已存的版面。drawDB 需要點一下，ChartDB 兩下。我們測量了圖表區域和頁面是否有反應。選取外框、工具提示和狀態文字不計入。沒有網路時，drawDB 的幾個圖示和 ChartDB 的網頁字型缺失。表格和連結都完整。獨立的 AI 讀者比較了圖片，不知應用程式或時間。"
+    },
+    "cmp:dbdiagram-io:trial.gn[drawDB]": {
+      "h": "81358e785efa",
+      "t": "兩個速度評級都接近邊界，測試後我們改了一條規則。一開始，我們在圖表出現且頁面第一次有反應時就停錶。後來看到 drawDB 的頁面在匯入後會再次停止反應約 22 秒。我們檢查過，這在沒有錄影時也會發生。現在，只有在兩款應用程式與全部三項工作裡，兩秒內沒有後續長時間凍結時，計時器才停止。一位不知應用程式或時間的 AI 模型推薦了這條規則。依第一條規則，drawDB 會得到 A，ChartDB 會得到 D。如果我們只等一秒看有沒有另一次凍結，drawDB 會得到 A，ChartDB 會得到 C。"
+    },
+    "cmp:dbdiagram-io:trial.gn[ChartDB]": {
+      "h": "81358e785efa",
+      "t": "兩個速度評級都接近邊界，測試後我們改了一條規則。一開始，我們在圖表出現且頁面第一次有反應時就停錶。後來看到 drawDB 的頁面在匯入後會再次停止反應約 22 秒。我們檢查過，這在沒有錄影時也會發生。現在，只有在兩款應用程式與全部三項工作裡，兩秒內沒有後續長時間凍結時，計時器才停止。一位不知應用程式或時間的 AI 模型推薦了這條規則。依第一條規則，drawDB 會得到 A，ChartDB 會得到 D。如果我們只等一秒看有沒有另一次凍結，drawDB 會得到 A，ChartDB 會得到 C。"
+    },
+    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.s": {
+      "h": "28216729d4f4",
+      "t": "我們沒有為 dbdiagram.io 計時。"
+    },
+    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.s": {
+      "h": "99a07e9c1cd0",
+      "t": "我們尚未核實評定 dbdiagram.io 使用者回饋所需的 40 筆第一手意見。"
+    },
+    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告數量太少"
+    },
+    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
+      "h": "b2a68d0fc18e",
+      "t": "因為 SQL 是由腳本從我們自己應用程式的設計產生的，我們無法給出字母評級。"
+    },
+    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/dbdiagram-io:drawDB:User feedback.s": {
+      "h": "67f6dd4fd5a7",
+      "t": "我們尚未核實評定 drawDB 使用者回饋所需的 40 筆第一手意見。"
+    },
+    "gr:alternatives/dbdiagram-io:drawDB:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告數量太少"
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:Compatibility.s": {
+      "h": "b2a68d0fc18e",
+      "t": "因為 SQL 是由腳本從我們自己應用程式的設計產生的，我們無法給出字母評級。"
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
+      "h": "1c30a1d75405",
+      "t": "我們尚未核實評定 ChartDB 使用者回饋所需的 40 筆第一手意見。"
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告數量太少"
+    }
+  }
+}

@@ -1,0 +1,476 @@
+{
+  "units": {
+    "rev:posthog:title": {
+      "h": "33e334bf3442",
+      "t": "PostHog im Test: Kann es Amplitude ersetzen?"
+    },
+    "rev:posthog:desc": {
+      "h": "4702869fd8d3",
+      "t": "Mit PostHog können Entwickler einen Rückgang bei den Anmeldungen vom Diagramm bis zu einem aufgezeichneten Besuch zurückverfolgen und einen Fehler einem Teammitglied zuweisen."
+    },
+    "rev:posthog:edition": {
+      "h": "5c8213bc34a7",
+      "t": "Geprüft im Dezember 2026 · PostHog Cloud · Dokumentation und Nutzerberichte"
+    },
+    "rev:posthog:v.intro": {
+      "h": "096df9171853",
+      "t": "**PostHog eignet sich gut, wenn dieselben Personen, die Ihre Anmeldezahlen beobachten, auch das Anmeldeformular verbessern.** Sowohl mit PostHog als auch mit Amplitude können Sie von einem Funnel zu einer Aufzeichnung wechseln. PostHog fasst Fehler außerdem zu Problemen zusammen, die Ihr Team zuweisen kann. \n\nWenn Sie von Amplitude wechseln, planen Sie Zeit ein, um Ihre Dashboards neu zu erstellen."
+    },
+    "rev:posthog:v.good[0]": {
+      "h": "9fc986502a5a",
+      "t": "**Sie können einen Fehler einem Entwickler zuweisen.** Bei beiden Diensten können Sie von einem Trichter zu Sitzungsaufzeichnungen wechseln. Außerdem fasst PostHog Fehler zu zuweisbaren Problemen zusammen."
+    },
+    "rev:posthog:v.good[1]": {
+      "h": "5f719260bdbd",
+      "t": "**Sie können ohne Kreditkarte starten.** Die Datenerfassung endet am kostenlosen Limit, wenn keine Karte hinterlegt ist. So vermeiden Sie unerwartete Rechnungen. (Neue Ereignisse werden allerdings verworfen, bis das Kontingent erneuert wird.)"
+    },
+    "rev:posthog:v.good[2]": {
+      "h": "eb321e996ff6",
+      "t": "**Der größte Teil des Codes steht unter der MIT-Lizenz.** Sie können PostHog selbst hosten, wenn die Daten auf Ihren Servern bleiben müssen. Einige Enterprise-Funktionen sind dann allerdings nicht enthalten."
+    },
+    "rev:posthog:v.bad[0]": {
+      "h": "fd75c4d63ccc",
+      "t": "**Ein einfaches Dashboard kommt mit einem langen Menü.** Diagramme teilen sich den Platz mit Umfragen, Feature-Flags und Fehlerverfolgung. Wenn Sie nur wissen möchten, wie viele Besucher Sie haben, gibt es einiges zu lernen."
+    },
+    "rev:posthog:v.bad[1]": {
+      "h": "e13a3659470a",
+      "t": "**Wenn Sie es selbst hosten, sind Sie für die Administration zuständig.** Sie installieren es, halten es auf dem neuesten Stand und beheben Probleme, wenn etwas ausfällt, denn PostHog bietet keinen kostenpflichtigen Support für Ihre eigene Installation. Außerdem fehlen einige Funktionen, etwa die Gruppierung Ihrer Zahlen nach Kundenunternehmen. \n\nPostHog empfiehlt den gehosteten Dienst für die meisten Unternehmen und sagt, dass die eigene Installation ohne viel zusätzliche Arbeit voraussichtlich nicht mit mehr als ein paar Hunderttausend Events zurechtkommt."
+    },
+    "rev:posthog:v.bad[2]": {
+      "h": "fd637012182e",
+      "t": "**Für den Umzug Ihrer bisherigen Daten reicht ein kostenloses Konto nicht aus.** Für den Import von Amplitude-Ereignissen verlangt PostHog einen kostenpflichtigen Tarif, obwohl der Import selbst kostenlos ist. Gespeicherte Diagramme und Dashboards müssen Sie neu erstellen."
+    },
+    "rev:posthog:choice": {
+      "h": "116a38119d08",
+      "t": "Eine weitgehend quelloffene Amplitude-Alternative für Entwicklungsteams"
+    },
+    "rev:posthog:reason": {
+      "h": "ba8d94436685",
+      "t": "PostHog zeigt Aufzeichnungen, Fehler und Feature-Flags neben Ihren Diagrammen. Wenn Sie von Amplitude wechseln, planen Sie Zeit ein, um die Dashboards neu zu erstellen, die Ihr Team nutzt."
+    },
+    "rev:posthog:headline": {
+      "h": "30084cdfbc10",
+      "t": "Fühlt sich PostHog nach Amplitude vertraut an?"
+    },
+    "rev:posthog:body": {
+      "h": "bc8007c202d5",
+      "t": "**Für Amplitude-Nutzer sehen die Diagramme vertraut aus.** Schwieriger ist es, sie zwischen PostHogs Tools für Aufzeichnungen, Fehler und Feature-Flags zu finden."
+    },
+    "rev:posthog:result": {
+      "h": "a4952b6aa9aa",
+      "t": "Wenn die Anmeldungen nach einer Veröffentlichung zurückgehen, beginnen Sie mit dem Trichter. Finden Sie den Schritt, bei dem die Besucher abgesprungen sind, und sehen Sie sich dann eine Aufzeichnung an, um herauszufinden, was kurz davor passiert ist."
+    },
+    "rev:posthog:snag": {
+      "h": "2656fcace932",
+      "t": "Ein Nutzer, der PostHog wegen seiner Einfachheit empfohlen hatte, fand es später einfacher, Claude um Änderungen zu bitten, als die passenden Einstellungen zu finden. Bitten Sie ein Teammitglied, das Amplitude täglich nutzt, ein Diagramm in PostHog neu zu erstellen."
+    },
+    "rev:posthog:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:posthog:tradeoff": {
+      "h": "fef795d6b612",
+      "t": "**Überlegen Sie, welche Personen Sie verfolgen möchten.** Im kostenlosen Tarif von PostHog können Sie Gruppen danach speichern, was Personen getan haben, zum Beispiel die Anmeldeseite besucht, ohne die Anmeldung abzuschließen. Bei Amplitude gibt es gespeicherte Gruppen im Plus-Tarif. \n\nDer kostenlose Tarif von PostHog bietet einfache Pfade. Erweiterte Pfadfunktionen, etwa das Gruppieren ähnlicher Seiten, erfordern den kostenpflichtigen Tarif. Prüfen Sie daher, ob die einfache Ansicht die gewünschte Nutzerreise zeigt."
+    },
+    "rev:posthog:takeaway": {
+      "h": "d09b1e08f46a",
+      "t": "**Wählen Sie PostHog, wenn Entwickler Probleme im Anmeldeablauf untersuchen.** Sie können Aufzeichnungen prüfen, Fehler zuweisen und eine Lösung mit einem Feature-Flag testen. Schätzen Sie vor dem Wechsel die Kosten anhand des Anteils der Events, die mit identifizierten Personen verknüpft sind.  \n\n**Bleiben Sie bei Amplitude, wenn Ihr Team bereits auf dessen Dashboards setzt** und der kostenlose Tarif Ihren Bedarf abdeckt. Sie können kostenlos mehr Besuche aufzeichnen und müssen Ihre Diagramme nicht neu erstellen."
+    },
+    "rev:posthog:feedback": {
+      "h": "fd39e88690c3",
+      "t": "Wir haben die Dokumentation der Anbieter zu Funktionen, Preisen und Migrationslimits von PostHog Cloud und Amplitude verwendet. Amplitude hat die Funnel- und Checkout-Abbildungen veröffentlicht. \n\nDas Nutzer-Feedback berücksichtigt keine Bug-Tracker. Zuletzt aktualisiert im Dezember 2026."
+    },
+    "rev:posthog:compat.heading": {
+      "h": "8626329c97a6",
+      "t": "Können Sie Ihre Amplitude-Daten zu PostHog übertragen?"
+    },
+    "rev:posthog:compat.body": {
+      "h": "cc7ee3a8e90d",
+      "t": "Lassen Sie beide Dienste parallel laufen, bevor Sie die Gesamtzahlen vergleichen. Laut PostHogs Anleitung filtert PostHog Bots standardmäßig heraus, Amplitude dagegen nicht. Deshalb können die Besucherzahlen voneinander abweichen."
+    },
+    "rev:posthog:compat.evidence": {
+      "h": "68c27a499f3a",
+      "t": "PostHogs Anleitung für den Wechsel von Amplitude"
+    },
+    "rev:posthog:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Was Sie übertragen"
+    },
+    "rev:posthog:compat.table.takeaway": {
+      "h": "6bd7c6828549",
+      "t": "Für die Übertragung früherer Ereignisse benötigen Sie einen kostenpflichtigen PostHog-Tarif. Auch dann müssen Sie Diagramme, Dashboards und gespeicherte Gruppen neu erstellen."
+    },
+    "rev:posthog:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:posthog:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwarten können"
+    },
+    "rev:posthog:compat.table.row[0].c[0]": {
+      "h": "490298feb177",
+      "t": "Kostenpflichtiger Tarif erforderlich"
+    },
+    "rev:posthog:compat.table.row[0].c[1]": {
+      "h": "14b4187fe8c0",
+      "t": "Laut PostHogs Migrationsanleitung ist der Import selbst kostenlos und deckt jeweils bis zu ein Jahr ab. Bei großen Projekten kann ein manueller Export nötig sein."
+    },
+    "rev:posthog:compat.table.row[1].c[0]": {
+      "h": "5a57ad10221b",
+      "t": "Muss neu erstellt werden"
+    },
+    "rev:posthog:compat.table.row[1].c[1]": {
+      "h": "89b513c64386",
+      "t": "Diese Elemente müssen Sie in PostHog neu erstellen."
+    },
+    "rev:posthog:story:funnels.heading": {
+      "h": "09548661eaee",
+      "t": "Kann PostHog zeigen, an welcher Stelle Besucher abspringen?"
+    },
+    "rev:posthog:story:funnels.body": {
+      "h": "e45c0ab4d0c8",
+      "t": "**Ja, und Sie können vom Abbruch direkt zu einer Aufzeichnung des Geschehens wechseln.** PostHog verknüpft einen Funnel, etwa Produktansicht zu Warenkorb zu Checkout, mit Sitzungsaufzeichnungen von Personen, die den Vorgang abgebrochen haben. So muss ein Entwickler nicht raten, welche Seite er sich ansehen soll.  \n\n**Rechnen Sie anfangs nicht damit, dass Ihre Zahlen mit denen von Amplitude übereinstimmen.** PostHog ignoriert Schritte, die nach dem Enddatum des Diagramms abgeschlossen wurden. Eine Anmeldung am Freitag, die am Samstag zu einer Conversion führt, erscheint daher nicht in einem Diagramm, das am Freitag endet. Prüfen Sie den Zeitraum, bevor jemand einen Rückgang der Anmeldungen meldet."
+    },
+    "rev:posthog:story:funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "Amplitude-Abbildung eines Conversion-Trichters von einer Willkommensseite bis zu einem Upgrade."
+    },
+    "rev:posthog:story:session-replay.heading": {
+      "h": "c283cfc4df55",
+      "t": "Kann PostHog zeigen, was schiefgelaufen ist?"
+    },
+    "rev:posthog:story:session-replay.body": {
+      "h": "9d8938ba6553",
+      "t": "**Ja, aber prüfen Sie vor dem Einsatz bei Kunden, was aufgezeichnet wird.** Eine Aufzeichnung wird neben einer zeitlich sortierten Ereignisliste abgespielt. So sehen Sie, was jemand unmittelbar vor einem Fehler getan hat. Sowohl PostHog als auch Amplitude maskieren standardmäßig Eingaben in Formularen. Anderer Text auf der Seite kann jedoch weiterhin sichtbar sein. \n\nTesten Sie die Funktion zuerst auf einer Testseite mit erfundenen Daten."
+    },
+    "rev:posthog:story:session-replay.img[0].alt": {
+      "h": "302749f4e56e",
+      "t": "Amplitude-Abbildung einer aufgezeichneten Kaufabwicklung neben einer zeitlich geordneten Ereignisliste."
+    },
+    "rev:posthog:story:experiments.heading": {
+      "h": "ef58d47ad43e",
+      "t": "Kann PostHog eine Änderung testen, bevor sie für alle verfügbar ist?"
+    },
+    "rev:posthog:story:experiments.b[0].t[0]": {
+      "h": "a13302be1542",
+      "t": "**Ja. Der kostenlose Tarif von PostHog eignet sich dafür besonders gut.** Mit einem Feature-Flag wird eine Änderung nur einigen Besuchern angezeigt, und "
+    },
+    "rev:posthog:story:experiments.b[0].t[1]": {
+      "h": "15f6fbedb8f8",
+      "t": "PostHogs Anleitung zu Experimenten"
+    },
+    "rev:posthog:story:experiments.b[0].t[2]": {
+      "h": "4f9994adbffa",
+      "t": "zeigt, wie Sie die Ergebnisse vergleichen. Das kostenlose Kontingent von PostHog umfasst eine Million Feature-Flag-Aufrufe pro Monat."
+    },
+    "rev:posthog:story:experiments.b[1].t[0]": {
+      "h": "d0c26d07ccb0",
+      "t": "Bei Amplitude ist im kostenlosen Tarif und im Plus-Tarif jeweils ein aktives Experiment gleichzeitig möglich. Die Anleitung zu Experimentergebnissen und die "
+    },
+    "rev:posthog:story:experiments.b[1].t[1]": {
+      "h": "154baa9f9bc7",
+      "t": "Preisseite"
+    },
+    "rev:posthog:story:experiments.b[1].t[2]": {
+      "h": "a96572c6846b",
+      "t": "zeigen das Ergebnisdiagramm nur im Growth- und Enterprise-Tarif. Prüfen Sie vor dem Wechsel eines Tests, welche Ergebnisse Sie sehen können."
+    },
+    "rev:posthog:qa[0][0]": {
+      "h": "659c9e3bff82",
+      "t": "Was passiert, wenn ich das kostenlose Limit von PostHog überschreite?"
+    },
+    "rev:posthog:qa[0][1]": {
+      "h": "6165c5b5e913",
+      "t": "**Ohne Karte beendet PostHog die Datenerfassung, und Ihnen entstehen keine Kosten.** Mit hinterlegter Karte zahlen Sie für die zusätzliche Nutzung. Legen Sie für jedes Produkt, bei dem das möglich ist, ein Abrechnungslimit fest. \n\nLaut PostHog können Sie die Kosten für eine längere Aufbewahrung von Logs nicht begrenzen. Alles, was über Ihr Limit hinausgeht, ist nach Ablauf einer kurzen Kulanzfrist endgültig verloren."
+    },
+    "rev:posthog:qa[0][2]": {
+      "h": "8ef98396f473",
+      "t": "PostHogs Abrechnungslimits"
+    },
+    "rev:posthog:qa[1][0]": {
+      "h": "9446c62b5a2d",
+      "t": "Ist PostHog günstiger als Amplitude?"
+    },
+    "rev:posthog:qa[1][1]": {
+      "h": "b603acec1b0f",
+      "t": "**Prüfen Sie, wie viele Events einer Person zugeordnet sind.** Bei 5 Millionen Events pro Monat ergeben sich anhand der veröffentlichten PostHog-Preise etwa $153, wenn alle anonym sind, oder $560, wenn alle identifiziert sind. Server-Events gelten standardmäßig als identifiziert. \n\nAmplitude nennt für dasselbe Volumen $281 pro Monat oder $225 pro Monat bei jährlicher Abrechnung."
+    },
+    "rev:posthog:qa[1][2]": {
+      "h": "3c4c5396b77a",
+      "t": "PostHogs Preise für Ereignisse"
+    },
+    "rev:posthog:qa[2][0]": {
+      "h": "7056ca2c020f",
+      "t": "Wie lange bewahrt PostHog meine Daten auf?"
+    },
+    "rev:posthog:qa[2][1]": {
+      "h": "33354fb5ed05",
+      "t": "**Im kostenlosen Tarif werden Events ein Jahr lang und Aufzeichnungen bis zu 30 Tage gespeichert.** Bei nutzungsbasierter Abrechnung verlängert sich das auf zwei Jahre beziehungsweise bis zu 90 Tage. Auch der kostenlose Tarif von Amplitude bietet ein Jahr Datenaufbewahrung und einen Monat Aufbewahrung für Aufzeichnungen, speichert aber nur 10 Diagramme. \n\nIm Plus-Tarif gibt es keine Begrenzung für Diagramme."
+    },
+    "rev:posthog:qa[2][2]": {
+      "h": "6597005dd802",
+      "t": "PostHogs Preise und Limits"
+    },
+    "rev:posthog:qa[3][0]": {
+      "h": "f8fe53b56397",
+      "t": "Ist PostHog vollständig quelloffen?"
+    },
+    "rev:posthog:qa[3][1]": {
+      "h": "e7fd22ceb02e",
+      "t": "**Zum größten Teil.** PostHog veröffentlicht den Kern unter der MIT-Lizenz. Für die Enterprise-Funktionen im Ordner ee gilt eine separate, proprietäre Lizenz."
+    },
+    "rev:posthog:qa[3][2]": {
+      "h": "eb998a5284de",
+      "t": "PostHogs Lizenz"
+    },
+    "rev:posthog:qa[4][0]": {
+      "h": "aedd68068b23",
+      "t": "Sollte ich PostHog selbst hosten?"
+    },
+    "rev:posthog:qa[4][1]": {
+      "h": "43a9d027dbcf",
+      "t": "**Nur, wenn Sie die Installation selbst betreuen können.** PostHog empfiehlt den gehosteten Dienst für die meisten Unternehmen und sagt, dass das Wachstum über einige Hunderttausend Ereignisse hinaus viel zusätzliche Arbeit erfordert. In der selbst gehosteten Version fehlen Funktionen wie Gruppenanalysen und Dashboard-Abonnements."
+    },
+    "rev:posthog:qa[4][2]": {
+      "h": "dda42f9a554d",
+      "t": "Was Sie vor dem Selbsthosting von PostHog wissen sollten"
+    },
+    "rev:posthog:qa[5][0]": {
+      "h": "32919c2d7460",
+      "t": "Kann die KI von PostHog Fragen zu meinen Daten beantworten?"
+    },
+    "rev:posthog:qa[5][1]": {
+      "h": "24190c7c3b99",
+      "t": "**Ja, in PostHog Cloud**, sobald ein Administrator PostHog AI aktiviert. Damit können Sie Diagramme erstellen, SQL schreiben und anhand einfacher Fragen auf Englisch Aufzeichnungen finden. Enthalten sind 500 kostenlose Credits pro Monat; jedes weitere Credit kostet 1¢. \n\nIn der selbst gehosteten Version ist die Funktion nicht verfügbar. Amplitude bietet KI-Agenten in allen Tarifen, auch im kostenlosen Tarif."
+    },
+    "rev:posthog:qa[5][2]": {
+      "h": "919f89cc46e5",
+      "t": "Was PostHog AI kann"
+    },
+    "rev:posthog:qa[6][0]": {
+      "h": "4987f1590ac6",
+      "t": "Trainiert PostHog KI mit meinen Daten?"
+    },
+    "rev:posthog:qa[6][1]": {
+      "h": "36df72881eb0",
+      "t": "**Auf den US-Servern kann es das, sofern Sie dem nicht widersprechen.** Ein Administrator kann die Funktion in den Organisationseinstellungen ausschalten. Auf den EU-Servern ist sie standardmäßig deaktiviert. \n\nPostHog zufolge werden diese Daten zunächst anonymisiert und nicht für das Training durch andere Unternehmen freigegeben. Bei den KI-Funktionen werden Ihre Daten an Anthropic, OpenAI und Google übermittelt. Ein Administrator kann diese Funktionen deaktivieren. \n\nAmplitude sagt, dass Ihre Daten nicht zum Trainieren generativer KI oder von Modellen verwendet werden, die zwischen Kunden geteilt werden."
+    },
+    "rev:posthog:qa[6][2]": {
+      "h": "024931c345f1",
+      "t": "PostHog zum Training von KI-Modellen"
+    },
+    "rev:posthog:qa[7][0]": {
+      "h": "8108df49add0",
+      "t": "Brauche ich ein PostHog-Konto, um die Agent-Native-Version zu nutzen?"
+    },
+    "rev:posthog:qa[7][1]": {
+      "h": "ac5a1eb9e61b",
+      "t": "**Ja, ein PostHog Cloud-Konto.** In einem Dashboard können Sie mit dem Pin baseline-Mod vergleichen, wie geladene Zahlenkacheln aktuell aussehen und welche Werte sie beim Anheften hatten. Wenn Sie die Datumsangaben ändern oder das Dashboard verlassen, wird der Vergleich zurückgesetzt."
+    },
+    "rev:posthog:qa[7][2]": {
+      "h": "e1659c21c01a",
+      "t": "PostHog in Apps & Mods"
+    },
+    "rev:posthog:rep:fb[0].love": {
+      "h": "dc100fcf3fb3",
+      "t": "Ein Unternehmen brachte **das ganze Team dazu, Amplitude zu nutzen**, von der Entwicklung bis zum Design. Ein anderer Nutzer schätzte den großzügigen kostenlosen Tarif."
+    },
+    "rev:posthog:rep:fb[0].miss": {
+      "h": "fd3ba4e0c4f5",
+      "t": "Ein Nutzer fand den **Preissprung** heftig. Ein anderer versuchte tagelang, ein brauchbares Diagramm zu erstellen."
+    },
+    "rev:posthog:rep:fb[0].q[0].text": {
+      "h": "604cdff3bf02",
+      "t": "Amplitude ist das einzige Analyseprodukt, das wir dazu gebracht haben, im ganzen Team genutzt zu werden (Operations, Entwicklung, Design, Produkt)."
+    },
+    "rev:posthog:rep:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:posthog:rep:fb[0].q[1].text": {
+      "h": "e379e1686a06",
+      "t": "Das Einzige, was ich daran auszusetzen habe, ist die Preisgestaltung. Ehrlich gesagt ist die kostenlose Nutzung ziemlich großzügig, aber danach wird es plötzlich richtig teuer."
+    },
+    "rev:posthog:rep:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:posthog:rep:fb[0].q[2].text": {
+      "h": "1df8de8e4d12",
+      "t": "Ich habe buchstäblich tagelang mit Amplitude verbracht, um ein brauchbares Diagramm zu erstellen, statt an meinem Produkt zu arbeiten"
+    },
+    "rev:posthog:rep:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:posthog:rep:fb[1].love": {
+      "h": "7d66d288fc23",
+      "t": "Ein Startup verlässt sich auf **den kostenlosen Tarif**. Ein anderer Nutzer mochte die KI von PostHog, obwohl er KI-Erweiterungen in anderen Produkten normalerweise nicht mag."
+    },
+    "rev:posthog:rep:fb[1].miss": {
+      "h": "bde89502ea6d",
+      "t": "Ein Nutzer hatte Schwierigkeiten, **die benötigten Tools zu finden**. Ein anderer wechselte zu PostHog Cloud, nachdem er Probleme hatte, PostHog auf eigenen Servern zu betreiben."
+    },
+    "rev:posthog:rep:fb[1].q[0].text": {
+      "h": "8d3f75dd3325",
+      "t": "Wir nutzen es in einem Startup, an dem ich beteiligt bin (ca. 5k MAU), und haben noch nie einen Cent bezahlt. Das überrascht mich immer wieder, weil es für uns so zentral ist."
+    },
+    "rev:posthog:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:posthog:rep:fb[1].q[1].text": {
+      "h": "624b9928ba01",
+      "t": "Normalerweise mag ich es nicht, wenn KI in Produkte hineingedrängt wird, aber bei PostHog gefällt sie mir."
+    },
+    "rev:posthog:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:posthog:rep:fb[1].q[2].text": {
+      "h": "8fac8d08a509",
+      "t": "Als ich PH zuletzt benutzt habe, fand ich die gesuchten Funktionen nicht. Also habe ich mcp verbunden und Claude gebeten, die Änderungen für mich vorzunehmen."
+    },
+    "rev:posthog:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:posthog:rep:fb[1].q[3].text": {
+      "h": "cb63fdf0cc48",
+      "t": "Meine Erfahrung mit der selbst gehosteten Lösung (Posthog) war wirklich schlecht, und wir mussten zu deren Cloud-Angebot wechseln."
+    },
+    "rev:posthog:rep:fb[1].q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:posthog:note:behavioral-cohorts": {
+      "h": "6037a0223dde",
+      "t": "Amplitude bietet gespeicherte Verhaltenssegmente im kostenlosen Tarif nicht an. Plus umfasst 20."
+    },
+    "rev:posthog:note:error-tracking": {
+      "h": "7345e9c30be6",
+      "t": "Amplitude zeigt Fehler in einer Aufzeichnung an und lässt Sie Diagramme dazu erstellen. PostHog gruppiert sie außerdem zu Problemen, die Sie zuweisen und beheben können."
+    },
+    "rev:posthog:note:source-code": {
+      "h": "47cc073dbfe0",
+      "t": "Der Großteil von PostHog ist unter der MIT-Lizenz veröffentlicht. Für die Enterprise-Funktionen gilt eine separate, proprietäre Lizenz."
+    },
+    "rev:posthog:note:self-hosting": {
+      "h": "2dc3c87e31fe",
+      "t": "PostHog bietet keinen kostenpflichtigen Support für Ihre eigene Installation und lässt Funktionen wie Gruppenanalysen und Dashboard-Abos außen vor."
+    },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "t": "Amplitude ist **bis zu 2 Millionen Events pro Monat kostenlos**. Enthalten sind 10.000 Sitzungswiedergaben, 10 gespeicherte Diagramme und unbegrenzt viele Teammitglieder. Für Plus ist eine Karte erforderlich; die ersten 2 Millionen Events bleiben kostenlos. Bei 5 Millionen Events pro Monat kostet der Tarif $281 pro Monat oder $225 pro Monat bei jährlicher Zahlung. Die Preise für Growth und Enterprise erhalten Sie auf Anfrage. Preise geprüft im Dezember 2026."
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "t": "Alternativen zu Amplitude vergleichen"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "t": "für ein weiteres gehostetes Tool rund um Fragen zum Produkt"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "t": "für Website-Statistiken auf Ihrem eigenen Server"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "t": "für einfache Website-Zahlen ohne Cookies"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "t": "Warum kann eine Conversion aus einem Funnel verschwinden?"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "t": "Angenommen, jemand meldet sich am Freitag an und wechselt am Samstag zu einem kostenpflichtigen Tarif. **Ein PostHog-Funnel mit Enddatum Freitag erfasst den Wechsel nicht.** Erweitern Sie den Zeitraum bis Samstag, bevor Sie die Gesamtwerte mit Ihrem Amplitude-Diagramm vergleichen."
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "Amplitude-Abbildung eines Conversion-Funnels von einer Begrüßungsseite bis zu einem Tarifwechsel."
+    },
+    "hl:posthog[0].text": {
+      "h": "aeebf4557278",
+      "t": "Ich kann eine Frage zum Produkt stellen oder Daten aufschlüsseln lassen und so weiter. Es leistet wirklich gute Arbeit dabei, meine Ereignisse zu durchsuchen, Analysen durchzuführen und Dashboards zu erstellen."
+    },
+    "hl:posthog[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:posthog[1].text": {
+      "h": "cbb274e2300d",
+      "t": "Ich liebe PostHog und nutze es für fast alle unsere Webangebote und Produkte. Für die meisten Anwendungsfälle ist es aber überdimensioniert, besonders für kleine und private Projekte, Websites und Apps."
+    },
+    "hl:posthog[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:posthog[2].text": {
+      "h": "89c8e9fab6af",
+      "t": "Schon die einfachsten Abfragen können ein Dutzend Sekunden oder länger dauern. Außerdem scheinen bei mir viele Bildschirmaufzeichnungen von Zugriffen verloren zu gehen, die nicht wie Bots aussehen."
+    },
+    "hl:posthog[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:posthog[3].text": {
+      "h": "888eb63e97ea",
+      "t": "Ich musste PostHog vor Kurzem in meiner App deaktivieren. Es sammelte so viele unnötige Informationen, dass meine App dadurch kaum noch zu benutzen war, weil sie so langsam wurde."
+    },
+    "hl:posthog[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:reviews/posthog:Amplitude:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "Wir haben nicht getestet, wie gut sich frühere Ereignisse, Diagramme und Einstellungen zwischen diesen Tools übertragen lassen."
+    },
+    "gr:reviews/posthog:Amplitude:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/posthog:Amplitude:Performance.s": {
+      "h": "7f80c4798cba",
+      "t": "Amplitude funktioniert nur mit einem angemeldeten Online-Konto. Deshalb haben wir es nicht mit PostHog verglichen."
+    },
+    "gr:reviews/posthog:Amplitude:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Noch nicht testbar"
+    },
+    "gr:reviews/posthog:Amplitude:User feedback.s": {
+      "h": "addbaad9f29b",
+      "t": "Wir konnten die 10 Erfahrungsberichte zu Amplitude, die für eine Bewertung des Nutzer-Feedbacks erforderlich sind, nicht verifizieren."
+    },
+    "gr:reviews/posthog:Amplitude:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Zu wenige Berichte"
+    },
+    "gr:reviews/posthog:PostHog:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "Wir haben nicht getestet, wie gut sich frühere Ereignisse, Diagramme und Einstellungen zwischen diesen Tools übertragen lassen."
+    },
+    "gr:reviews/posthog:PostHog:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/posthog:PostHog:Performance.s": {
+      "h": "7f80c4798cba",
+      "t": "Amplitude funktioniert nur mit einem angemeldeten Online-Konto. Deshalb haben wir es nicht mit PostHog verglichen."
+    },
+    "gr:reviews/posthog:PostHog:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Noch nicht testbar"
+    },
+    "gr:reviews/posthog:Umami:Performance.s": {
+      "h": "7ee2e2e4d64b",
+      "t": "Amplitude funktioniert nur in einem angemeldeten Online-Konto. Deshalb haben wir die Ladezeit von Umami nicht mit Amplitude verglichen."
+    },
+    "gr:reviews/posthog:Umami:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    }
+  }
+}

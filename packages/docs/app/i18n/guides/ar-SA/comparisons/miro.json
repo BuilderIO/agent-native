@@ -1,0 +1,752 @@
+{
+  "units": {
+    "alt:miro:lead": {
+      "h": "db8df30f3755",
+      "t": "ما مقدار ورشة Miro التي يمكنك تشغيلها مجانًا؟ يتيح **Excalidraw** للجميع الرسم على اللوحة نفسها، بينما يحوّل **Mermaid Live Editor** الخطوات التي تتفقون عليها إلى مخطط."
+    },
+    "alt:miro:overview": {
+      "h": "191170639b58",
+      "t": "الفرق بين تشغيل الورشة معًا والحفاظ على نتيجتها قابلة للتحرير. يسرد Excalidraw التعاون المباشر في محرره المجاني، لذا يرسم الجميع على اللوحة نفسها؛ ورابط Mermaid Live Editor يمنح كل شخص نسخة منفصلة لتغييرها وحده. والمؤقت والتصويت، وهما جزآ إدارة الاجتماع نفسه، ميزتان في Miro من خطة Starter فما فوق."
+    },
+    "alt:miro:orig.intro": {
+      "h": "3e775cfb1aab",
+      "t": "Miro سبورة بيضاء مشتركة فيها تقريبًا كل ما تحتاجه ورشة، من الملاحظات اللاصقة إلى الأصوات."
+    },
+    "alt:miro:orig.rev.intro": {
+      "h": "a3f0edfffabb",
+      "t": "**يستطيع الفريق إبقاء الخطة إلى جانب الأفكار التي أدت إليها.**"
+    },
+    "alt:miro:orig.rev.good[0]": {
+      "h": "6c46aaad51a0",
+      "t": "**يمكنك تخطيط الخطوة التالية في الاجتماع.** يسرد Miro لوحات مهام إلى جانب أدوات الرسم الخاصة به. يستطيع فريق عن بُعد جمع الاقتراحات على ملاحظات لاصقة وتعيين العمل على اللوحة نفسها."
+    },
+    "alt:miro:orig.rev.good[1]": {
+      "h": "d929ab9f6522",
+      "t": "**نادرًا ما تبدأ من صفحة فارغة.** يسرد Miro أكثر من 7,000 قالب، لذا ربما توجد لوحة للاجتماع الذي أنت على وشك تشغيله."
+    },
+    "alt:miro:orig.rev.good[2]": {
+      "h": "48bd4983cd44",
+      "t": "**يمكن للأشخاص التصويت حيث الأفكار.** يسرد Miro التصويت والمؤقت من Starter فما فوق. يمكنك منح الجميع بضع دقائق لاختيار الاقتراحات التي تُناقش."
+    },
+    "alt:miro:orig.rev.bad[0]": {
+      "h": "7d7c2f03581b",
+      "t": "**دعوة عضو في الفريق قد تضيف إلى فاتورتك.** يتقاضى Miro مقابل مقاعد الأعضاء في الخطط المدفوعة. تحقق مما إذا كان رابط الزوار سيفي بالغرض قبل إضافة عميل إلى فريقك."
+    },
+    "alt:miro:orig.rev.bad[1]": {
+      "h": "593474d22db4",
+      "t": "**العثور على فكرة قديمة قد يستغرق أطول.** يقول مستخدم Miro إنه يستغرق وقتًا أطول للعثور على رسم زميل على اللوحة مقارنة بالعثور على نص في مستند."
+    },
+    "alt:miro:orig.rev.bad[2]": {
+      "h": "ed901ea00f94",
+      "t": "**الزوار يستطيعون النظر فقط في Free.** يسرد Miro تحرير الزوار من Starter فما فوق. تحقق من خطتك قبل دعوة العملاء لإضافة أفكار إلى لوحة."
+    },
+    "alt:miro:orig.rev.q[0].text": {
+      "h": "1453930b6b09",
+      "t": "كان أساسًا أداة من نوع السكين السويسري يمكن تطبيقها في مواقف كثيرة جدًا."
+    },
+    "alt:miro:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:miro:orig.rev.q[1].text": {
+      "h": "542dd7748188",
+      "t": "كان مفيدًا لنا بشكل خاص كفريق عن بُعد."
+    },
+    "alt:miro:orig.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:miro:orig.rev.q[2].text": {
+      "h": "888d268a1b97",
+      "t": "أحب أدوات اللوحة اللامتناهية مثل Miro لأنني أستطيع فعلًا العمل مع الأفكار."
+    },
+    "alt:miro:orig.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:miro:orig.rev.q[3].text": {
+      "h": "86c23444bf30",
+      "t": "لا أستطيع أبدًا العثور على ما رسمه الآخرون بسرعة قريبة من سرعة العثور على نص في مستند أحادي البعد."
+    },
+    "alt:miro:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:miro:orig.rev.q[4].text": {
+      "h": "baff61c5e4e5",
+      "t": "Miro بطيء جدًا وضخم."
+    },
+    "alt:miro:orig.rev.q[4].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:miro:orig.rev.link": {
+      "h": "55592eba3663",
+      "t": "زيارة Miro"
+    },
+    "alt:miro:orig.rev.qa[0].q": {
+      "h": "e16901edb77b",
+      "t": "كم لوحة Miro يمكنني تحريرها مجانًا؟"
+    },
+    "alt:miro:orig.rev.qa[0].a": {
+      "h": "520e71aefba6",
+      "t": "تتيح لك الخطة المجانية تحرير ثلاث لوحات. احفظ نسخًا من أي شيء تحتاجه قبل تغيير الخطط."
+    },
+    "alt:miro:orig.rev.qa[0].sources[0]": {
+      "h": "51d6fc241a58",
+      "t": "خطة Miro المجانية"
+    },
+    "alt:miro:orig.rev.qa[1].q": {
+      "h": "47bcea7bb589",
+      "t": "هل أدفع لكل من أشارك معه لوحة Miro؟"
+    },
+    "alt:miro:orig.rev.qa[1].a": {
+      "h": "f83c6f37f7a6",
+      "t": "يتقاضى Miro مقابل الأعضاء في الخطط المدفوعة. والزائر الذي يفتح رابطًا عامًا لا يأخذ مقعدًا. يقول Miro إن الزوار يستطيعون التحرير من Starter فما فوق، وتضيف Business ضيوفًا للعملاء والشركاء."
+    },
+    "alt:miro:orig.rev.qa[1].sources[0]": {
+      "h": "7cee7c27bf4c",
+      "t": "أسعار Miro"
+    },
+    "alt:miro:orig.rev.qa[1].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "منشور على Hacker News"
+    },
+    "alt:miro:orig.rev.qa[2].q": {
+      "h": "fa0a19901de0",
+      "t": "هل يستطيع ChatGPT أو Claude العمل مع لوحات Miro الخاصة بي؟"
+    },
+    "alt:miro:orig.rev.qa[2].a": {
+      "h": "8fb00b08349a",
+      "t": "يسرد Miro اتصالًا يتيح لمساعدات الذكاء الاصطناعي قراءة اللوحات ورسم المخططات. ويصف فريق صياغة حل بهذه الطريقة ومناقشته على اللوحة."
+    },
+    "alt:miro:orig.rev.qa[2].sources[0]": {
+      "h": "7cee7c27bf4c",
+      "t": "أسعار Miro"
+    },
+    "alt:miro:orig.rev.qa[2].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "منشور على Hacker News"
+    },
+    "alt:miro:app:excalidraw.intro": {
+      "h": "0a3fbade56bd",
+      "t": "Excalidraw سبورة بيضاء مجانية للمتصفح يمكنك بدء الرسم فيها دون التسجيل."
+    },
+    "alt:miro:app:excalidraw.slides[0].alt": {
+      "h": "31aef7811ff5",
+      "t": "خطة إطلاق في Excalidraw. يُسحب صندوق Build إلى اليمين ويعود، وتبقى أسهمه مرفقة."
+    },
+    "alt:miro:app:excalidraw.slides[0].clip.alt": {
+      "h": "31aef7811ff5",
+      "t": "خطة إطلاق في Excalidraw. يُسحب صندوق Build إلى اليمين ويعود، وتبقى أسهمه مرفقة."
+    },
+    "alt:miro:app:excalidraw.slides[1].alt": {
+      "h": "9eff4aec2802",
+      "t": "صندوقان مدوّران محددان في Excalidraw. نقر عينة الحد الزرقاء يحوّل كلا الخطين إلى الأزرق، ثم نقر الأسود يعيدهما."
+    },
+    "alt:miro:app:excalidraw.slides[1].clip.alt": {
+      "h": "9eff4aec2802",
+      "t": "صندوقان مدوّران محددان في Excalidraw. نقر عينة الحد الزرقاء يحوّل كلا الخطين إلى الأزرق، ثم نقر الأسود يعيدهما."
+    },
+    "alt:miro:app:excalidraw.rev.intro": {
+      "h": "c26b1a897e47",
+      "t": "يترك Excalidraw معظم النافذة للرسم. **حرّك خطوة واحدة وأسهمها تتحرك معها**، لذا يمكن إعادة ترتيب الخطة في الاجتماع دون إعادة رسم الاتصالات."
+    },
+    "alt:miro:app:excalidraw.rev.good[0]": {
+      "h": "f6469503fb04",
+      "t": "**يمكنكم الرسم معًا.** يسرد Excalidraw التعاون المباشر مجانًا. ويصف أحد المستخدمين الرسم مع الزملاء في الوقت الحقيقي."
+    },
+    "alt:miro:app:excalidraw.rev.good[1]": {
+      "h": "40883f4bd7f4",
+      "t": "**المظهر الخشن يبقي الأشخاص يتحدثون عن الفكرة.** يقول أحدهم يستخدمه كثيرًا في العمل إنه يجعل من الواضح أن التصميم مسودة. وهذا مفيد عندما تريد آراء لا موافقة."
+    },
+    "alt:miro:app:excalidraw.rev.good[2]": {
+      "h": "dd35d23cd978",
+      "t": "**يمكنك تغيير مظهر خطوة واحدة.** امنح صندوقًا واحدًا تعبئة أو حواف مستقيمة أو خطًا عاديًا وتبقى بقية اللوحة بمظهرها المرسوم يدويًا."
+    },
+    "alt:miro:app:excalidraw.rev.bad[0]": {
+      "h": "2973c57da3c7",
+      "t": "**ستدير الورشة بنفسك.** لا تسرد خطة Excalidraw المجانية التصويت أو المؤقت، لذا تعدّ الأيدي وتراقب الساعة."
+    },
+    "alt:miro:app:excalidraw.rev.bad[1]": {
+      "h": "d00946a3d2c7",
+      "t": "**احفظ ملفًا لكل لوحة.** يحتفظ Excalidraw المجاني برسمة واحدة في المتصفح، ومسح بياناته قد يمحوها. يسرد Excalidraw المجلدات عبر الإنترنت ضمن Plus."
+    },
+    "alt:miro:app:excalidraw.rev.bad[2]": {
+      "h": "9658df54ea8a",
+      "t": "**الجداول تحتاج تعديلًا.** يسردها Excalidraw نفسه على خطة الطريق الخاصة به. في إصدار Agent-Native، يحوّل تعديل Paste table خلايا جداول البيانات المنسوخة إلى جدول قابل للتحرير. بدونه، احفظ قائمة المالكين والمواعيد النهائية في مكان آخر."
+    },
+    "alt:miro:app:excalidraw.rev.q[0].text": {
+      "h": "f9f1c28a823a",
+      "t": "لا حاجة لتسجيل الدخول، لذا استخدمته كثيرًا لمقابلات العمل عن بُعد."
+    },
+    "alt:miro:app:excalidraw.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:miro:app:excalidraw.rev.q[1].text": {
+      "h": "06b62cede5f7",
+      "t": "أستطيع القيام بجلسات رسم سريعة مع زملائي في الوقت الحقيقي…"
+    },
+    "alt:miro:app:excalidraw.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:miro:app:excalidraw.rev.q[2].text": {
+      "h": "9e1a29021a2f",
+      "t": "نعم استخدمت Excalidraw لفترة، لكن بمجرد أن تتلاشى جاذبية المظهر الخشن يصبح حقًا برنامج رسم أساسيًا جدًا."
+    },
+    "alt:miro:app:excalidraw.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:miro:app:excalidraw.rev.q[3].text": {
+      "h": "9eb09db14953",
+      "t": "كان سيكون رائعًا لو جعل Excalidraw إدارة مشاهد متعددة أسهل."
+    },
+    "alt:miro:app:excalidraw.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:miro:app:excalidraw.rev.qa[0].q": {
+      "h": "ae71a1621430",
+      "t": "هل أحتاج Excalidraw Plus؟"
+    },
+    "alt:miro:app:excalidraw.rev.qa[0].a": {
+      "h": "cf3cf14231f8",
+      "t": "يسرد Excalidraw الرسم والتعاون في خطته المجانية. ادفع مقابل Plus، من $6 شهريًا للشخص تدفع سنويًا، عندما تريد الاحتفاظ برسوماتك في مجلدات عبر الإنترنت أو التعليقات أو شرائح يمكنك تقديمها."
+    },
+    "alt:miro:app:excalidraw.rev.qa[0].sources[0]": {
+      "h": "6ee2e474d15e",
+      "t": "خطط Excalidraw"
+    },
+    "alt:miro:app:excalidraw.rev.qa[1].q": {
+      "h": "7fc5b1a6587a",
+      "t": "هل يمكنني جعل Excalidraw يبدو أقل رسمًا يدويًا؟"
+    },
+    "alt:miro:app:excalidraw.rev.qa[1].a": {
+      "h": "7a61fefd4360",
+      "t": "نعم. حدد شكلًا واختر نمط الخط الأكثر استقامة، ثم بدّل الخط اليدوي إلى خط عادي."
+    },
+    "alt:miro:app:excalidraw.rev.qa[1].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "صفحة مشروع Excalidraw"
+    },
+    "alt:miro:app:excalidraw.rev.qa[2].q": {
+      "h": "86bd3e3dc2d1",
+      "t": "من يستطيع تحرير رسمة Excalidraw؟"
+    },
+    "alt:miro:app:excalidraw.rev.qa[2].a": {
+      "h": "a49dcda68bc0",
+      "t": "يقول Excalidraw إن الأشخاص في جلسة مباشرة يستطيعون الرسم معًا وأن الجلسة مشفّرة من الطرف إلى الطرف. وإذا احتاج أحدهم فقط رؤية النتيجة، أرسل صورة بدلًا من ذلك."
+    },
+    "alt:miro:app:excalidraw.rev.qa[2].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "صفحة مشروع Excalidraw"
+    },
+    "alt:miro:app:excalidraw.rev.qa[2].sources[1]": {
+      "h": "6ee2e474d15e",
+      "t": "خطط Excalidraw"
+    },
+    "alt:miro:app:mermaid.intro": {
+      "h": "0663a4cb13ce",
+      "t": "Mermaid Live Editor صفحة مجانية تكتب فيها وصفًا وتحصل على مخطط منتهٍ."
+    },
+    "alt:miro:app:mermaid.slides[0].alt": {
+      "h": "a21c4a3a8fa7",
+      "t": "مخطط Mermaid Live Editor لمن يُخبر من عندما تتأخر رحلة، بالترتيب"
+    },
+    "alt:miro:app:mermaid.slides[1].alt": {
+      "h": "004050f73a27",
+      "t": "خطة الرحلة المتأخرة في Mermaid Live Editor، مع نصها على اليسار ومسار لكل من العمليات والطاقم والركاب على اليمين"
+    },
+    "alt:miro:app:mermaid.slides[2].alt": {
+      "h": "5c941b93d1d9",
+      "t": "جداول قاعدة بيانات شركة طيران وروابطها في Mermaid Live Editor"
+    },
+    "alt:miro:app:mermaid.slides[2].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "alt:miro:app:mermaid.slides[3].alt": {
+      "h": "2148a93b1cd2",
+      "t": "أزرار Mermaid Live Editor لحفظ مخطط كصورة أو نص"
+    },
+    "alt:miro:app:mermaid.rev.intro": {
+      "h": "30417ff19d04",
+      "t": "**يبدو أكثر مثل كتابة قائمة منه مثل استخدام سبورة بيضاء:** إضافة خطوة هي تحرير جملة، والصناديق تضع نفسها بنفسها."
+    },
+    "alt:miro:app:mermaid.rev.good[0]": {
+      "h": "a30675138178",
+      "t": "**تغيير مخطط مثل إصلاح جملة.** أضف خطوة في المنتصف وينتقل كل شيء آخر ليصنع مساحة. لا تنخس صندوقًا مجددًا أبدًا."
+    },
+    "alt:miro:app:mermaid.rev.good[1]": {
+      "h": "d1a62d1cfa7f",
+      "t": "**احفظ نص Mermaid مع ملاحظاتك.** تُظهر وثائق GitHub كيفية ظهور كتلة Mermaid في ملف Markdown كمخطط. يمكنك تحديث المخطط إلى جانب التعليمات."
+    },
+    "alt:miro:app:mermaid.rev.good[2]": {
+      "h": "1a85688065ee",
+      "t": "**يمكنك الرسم من النص.** تحوّل أداة Mermaid في Excalidraw مخططًا انسيابيًا بسيطًا إلى صناديق وأسهم قابلة للتحريك. احفظ النص لتحريرات لاحقة في Mermaid Live Editor."
+    },
+    "alt:miro:app:mermaid.rev.bad[0]": {
+      "h": "bfa5d9a7d490",
+      "t": "**لا يمكنك سحب أي شيء.** يمكنك كتابة صف وعمود لصندوق، لكن ذلك مزعج، ومخطط انسيابي كبير قد يخرج متشابكًا."
+    },
+    "alt:miro:app:mermaid.rev.bad[1]": {
+      "h": "e963b51fbcfc",
+      "t": "**إنها صفحة لشخص واحد.** لا ملاحظات لاصقة ولا قلم ولا مؤشرات مشتركة. وإذا أرسلت الرابط لشخص ما، يحصل على نسخته الخاصة."
+    },
+    "alt:miro:app:mermaid.rev.bad[2]": {
+      "h": "4461fba5e8d6",
+      "t": "**خطأ مطبعي يترك الرسمة الأخيرة مرئية لكن باهتة.** أصلح السطر الذي يعلم عليه المحرر قبل مشاركة المخطط."
+    },
+    "alt:miro:app:mermaid.rev.q[0].text": {
+      "h": "89c7bcd97e60",
+      "t": "…يتيح لي إنشاء مخططاتي في الكود بدلًا من رسمها يدويًا، مما يعني أنني أستطيع التحكم في إصداراتها…"
+    },
+    "alt:miro:app:mermaid.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:miro:app:mermaid.rev.qa[0].q": {
+      "h": "a6e5e04e181c",
+      "t": "هل أحتاج معرفة البرمجة لاستخدام Mermaid؟"
+    },
+    "alt:miro:app:mermaid.rev.qa[0].a": {
+      "h": "749e97b1e49a",
+      "t": "لا. تتعلم بضعة رموز، مثل سهم مصنوع من شرطات. الصفحة فيها نموذج لكل نوع مخطط، لذا يمكنك تحميل واحد واستبدال كلماتك فيه."
+    },
+    "alt:miro:app:mermaid.rev.qa[0].sources[0]": {
+      "h": "36cafbb58500",
+      "t": "صفحة مشروع Mermaid Live Editor"
+    },
+    "alt:miro:app:mermaid.rev.qa[0].sources[1]": {
+      "h": "2545b05b3227",
+      "t": "دليل مخططات Mermaid الانسيابية"
+    },
+    "alt:miro:app:mermaid.rev.qa[1].q": {
+      "h": "c86734ebb27f",
+      "t": "كيف يمكنني مشاركة مخطط Mermaid كصورة؟"
+    },
+    "alt:miro:app:mermaid.rev.qa[1].a": {
+      "h": "9435053f1058",
+      "t": "احفظ PNG أو SVG من Mermaid Live Editor. احفظ النص أيضًا، لتتمكن من تغيير المخطط لاحقًا."
+    },
+    "alt:miro:app:mermaid.rev.qa[1].sources[0]": {
+      "h": "36cafbb58500",
+      "t": "صفحة مشروع Mermaid Live Editor"
+    },
+    "alt:miro:app:mermaid.rev.qa[2].q": {
+      "h": "2b6fdc5f9620",
+      "t": "ماذا يدخل في رابط Mermaid Live Editor؟"
+    },
+    "alt:miro:app:mermaid.rev.qa[2].a": {
+      "h": "bf7175b69ee9",
+      "t": "يحتوي الرابط على المخطط، لذا عامله كنسخة من عملك. تقول ملاحظة خصوصية المحرر إن بعض الإجراءات، بما في ذلك إصلاح الذكاء الاصطناعي وتصديرات معينة، ترسل المخطط إلى خدمات خارجية."
+    },
+    "alt:miro:app:mermaid.rev.qa[2].sources[0]": {
+      "h": "c5fe9d7c2477",
+      "t": "ملاحظة خصوصية Mermaid Live Editor"
+    },
+    "alt:miro:compat.heading": {
+      "h": "585efbc58baa",
+      "t": "هل يمكنني الاستمرار في تحرير لوحة Miro إذا انتقلت؟"
+    },
+    "alt:miro:compat.body": {
+      "h": "2724d92c9035",
+      "t": "**احفظ نسخة من اللوحة المنتهية للمشاركة**، ثم ابدأ الرسم المباشر مجددًا في الأداة الجديدة."
+    },
+    "alt:miro:compat.evidence": {
+      "h": "95d2e04f236c",
+      "t": "خطط Excalidraw لأدوات الترحيل"
+    },
+    "alt:miro:compat.table.takeaway": {
+      "h": "e48288c3baa0",
+      "t": "احتفظ بالأصل في Miro بينما أي شيء ما زال يحتاج الانتقال؛ خطط لإعادة بناء اللوحة المباشرة."
+    },
+    "alt:miro:compat.table.caption": {
+      "h": "1af0e21eda4d",
+      "t": "لم يُختبر هذا مع ملفات Miro نفسها، لأن الحساب الذي كان لدينا يستطيع فقط الانضمام إلى فريق Miro موجود."
+    },
+    "alt:miro:compat.table.col[0]": {
+      "h": "edbcf263ca62",
+      "t": "لوحة Miro"
+    },
+    "alt:miro:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما تتوقعه"
+    },
+    "alt:miro:compat.table.row[0].c[0]": {
+      "h": "18c31bb0ea99",
+      "t": "لم يُختبر مع ملفات Miro"
+    },
+    "alt:miro:compat.table.row[0].c[1]": {
+      "h": "9c6b619804d3",
+      "t": "يحتفظ Excalidraw المجاني برسمة واحدة في المتصفح، لذا احفظ ملفًا لكل لوحة. أدوات نقل اللوحات ما زالت على خطة الطريق الخاصة به."
+    },
+    "alt:miro:compat.table.row[1].c[0]": {
+      "h": "e10a13c6aaa4",
+      "t": "يأخذ نصًا لا لوحات"
+    },
+    "alt:miro:compat.table.row[1].c[1]": {
+      "h": "d48604622b7e",
+      "t": "تعيد بناء الخطوات كنص. الرابط يمنح كل شخص نسخة منفصلة لتغييرها وحده."
+    },
+    "orig:miro:plans": {
+      "h": "9ef800c17d05",
+      "t": "تتيح لك خطة Miro المجانية تحرير ثلاث لوحات. يسرد Miro التصويت والمؤقت في خطته المدفوعة Starter."
+    },
+    "orig:miro:guideLink": {
+      "h": "f9f8298ab311",
+      "t": "اطّلع على بدائل Miro"
+    },
+    "orig:miro:ch[0].fit": {
+      "h": "c7c0c3ab9e79",
+      "t": "لمخططات رسمية تذهب إلى العملاء"
+    },
+    "orig:miro:ch[1].fit": {
+      "h": "45ff9c66694b",
+      "t": "لسبورة بيضاء سريعة أخرى تفتح دون حساب"
+    },
+    "orig:miro:ch[2].fit": {
+      "h": "955d4c03e755",
+      "t": "للفرق التي تعمل بالفعل في Figma"
+    },
+    "cmp:miro:takeaway": {
+      "h": "06dabbd0f20c",
+      "t": "**انتقل إلى Excalidraw** إذا كنت ترسم في الغالب وتشرح وتعصف ذهنيًا في مجموعات صغيرة. **انتقل إلى Mermaid Live Editor** إذا كانت مخططاتك تنتمي إلى جانب الكود أو المستندات وتتغير كثيرًا. **استخدم كليهما** إذا كنت تفكر بصوت عالٍ أولًا وتكتب لاحقًا. يستطيع Excalidraw فتح نص Mermaid. **ابقَ مع Miro** إذا كنت تدير ورشًا أو تدعو ضيوفًا كثيرين أو تحتفظ بلوحات طويلة الأمد يعتمد عليها فريق كامل. أصواته وقوالبه واتصالاته بأدوات أخرى ليس لها مقابل مجاني هنا."
+    },
+    "cmp:miro:method": {
+      "h": "e35f48a8b5b7",
+      "t": "حذفنا درجة تطوير Miro لأننا استطعنا التحقق من إصدارات لثمانية أشهر فقط من آخر 12 شهرًا. استخدمنا إصداري الويب المجانيين من Excalidraw وMermaid Live Editor. فحصنا ميزات Miro من صفحاته الخاصة. وللنقل والتكبير، استخدمنا معاينة مخططه الانسيابي العامة. لم نتمكن من التحقق مما إذا كان Miro يتيح لك الرسم دون حساب أو يعمل دون اتصال أو يحوّل نص Mermaid إلى مخطط. تلك الإجابات قد تغيّر درجة ميزاته، لذا تركنا الميزات والإجمالي دون درجة."
+    },
+    "cmp:miro:row:together.note": {
+      "h": "8ebab6a2f1c6",
+      "t": "في Mermaid Live Editor، لا يستطيع شخصان العمل في المخطط نفسه."
+    },
+    "cmp:miro:row:sticky-notes.note": {
+      "h": "6ff88dede05d",
+      "t": "لدى Excalidraw أداة ملاحظات لاصقة خاصة به. Mermaid Live Editor يرسم مخططات فقط."
+    },
+    "cmp:miro:row:templates.note": {
+      "h": "031bba5474ec",
+      "t": "يسرد Miro أكثر من 7,000 قالب. لدى Excalidraw مكتبات أشكال، ولدى Mermaid Live Editor نموذج لكل نوع مخطط."
+    },
+    "cmp:miro:row:freehand.note": {
+      "h": "6f1136143284",
+      "t": "كل من Miro وExcalidraw لديه قلم."
+    },
+    "cmp:miro:row:place-shapes.note": {
+      "h": "53d45d7144c8",
+      "t": "في Mermaid Live Editor، يمكنك كتابة صف وعمود لصندوق، لكن لا يمكنك سحبه."
+    },
+    "cmp:miro:row:keep-boards.note": {
+      "h": "e036cf7b1bcc",
+      "t": "تبقي خطة Miro المجانية ثلاث لوحات قابلة للتحرير. يحتفظ Excalidraw المجاني بواحدة في المرة، وتضيف Plus مجلدات. لدى Mermaid Live Editor سجل في متصفحك."
+    },
+    "cmp:miro:row:comments.note": {
+      "h": "bc330cf3c18d",
+      "t": "تعليقات Excalidraw تحتاج Plus."
+    },
+    "cmp:miro:row:guests.note": {
+      "h": "5d888af7e0e4",
+      "t": "يتيح Miro ذلك من خطة Starter. في خطته المجانية، الزوار يستطيعون النظر فقط. رابط Mermaid Live Editor يفتح نسخة بدلًا من ذلك."
+    },
+    "cmp:miro:row:sharp-export.note": {
+      "h": "8af9fa3f78e1",
+      "t": "تصدير Miro عالي الدقة يبدأ مع خطة Starter."
+    },
+    "cmp:miro:row:votes.note": {
+      "h": "92480faea1f3",
+      "t": "يشمل Miro كليهما من خطة Starter."
+    },
+    "cmp:miro:row:present.note": {
+      "h": "f68dc6c8927d",
+      "t": "عروض Excalidraw التقديمية تحتاج Plus. في إصدار Agent-Native، يتيح تعديل Present frames التنقل عبر الإطارات. لدى Miro شرائح."
+    },
+    "cmp:miro:row:docs.note": {
+      "h": "c24bc8c8e280",
+      "t": "يضع Miro المستندات على اللوحة نفسها كمخططاتك."
+    },
+    "cmp:miro:row:tasks.note": {
+      "h": "35860347baa0",
+      "t": "لدى Miro لوحات مهام يمكنك العمل منها. يستطيع Mermaid Live Editor رسم واحدة من نص."
+    },
+    "cmp:miro:row:tables.note": {
+      "h": "93937480b7eb",
+      "t": "في إصدار Agent-Native من Excalidraw، يحوّل تعديل Paste table خلايا جداول البيانات المنسوخة إلى جدول قابل للتحرير. يستطيع Mermaid Live Editor رسم جداول قواعد بيانات، لكن ليس جدولًا عاديًا."
+    },
+    "cmp:miro:row:connect.note": {
+      "h": "e92b6a54abc3",
+      "t": "يسرد Miro أكثر من 250 اتصالًا. يسرد Excalidraw بضعة، بما في ذلك Notion وObsidian."
+    },
+    "cmp:miro:row:from-text.note": {
+      "h": "881465a2ba2c",
+      "t": "يستطيع Excalidraw تحويل نص Mermaid إلى أشكال. لم نتمكن من التحقق من كيفية تعامل Miro مع نص Mermaid."
+    },
+    "cmp:miro:row:ai.note": {
+      "h": "7f0daa21a6aa",
+      "t": "كل خطة مجانية لها حد. يشمل Miro تجربة صغيرة، ويسمح Excalidraw بعشرة طلبات يوميًا، ويطلب Mermaid Live Editor إنشاء حساب."
+    },
+    "cmp:miro:row:offline.note": {
+      "h": "00484cde0812",
+      "t": "يقول صانعو Excalidraw إن تطبيق الويب الخاص به يعمل دون اتصال. يحتاج Mermaid Live Editor نسخته الخاصة تعمل على جهازك."
+    },
+    "cmp:miro:row:no-account.note": {
+      "h": "2a9994032dd1",
+      "t": "لم نتمكن من التحقق مما إذا كان يمكنك بدء لوحة Miro دون حساب."
+    },
+    "cmp:miro:row:open-source.note": {
+      "h": "afae4038c6dd",
+      "t": "كل من Excalidraw وMermaid Live Editor يستخدم ترخيص MIT."
+    },
+    "cmp:miro:fb[0].love": {
+      "h": "e5b45753cbc3",
+      "t": "**مكان واحد لكل شيء.** تستخدم الفرق Miro للمخططات والمراجعات بأثر رجعي ومشاركة الأفكار المبكرة. يقول الأشخاص إنه يساعد الجميع على المشاركة."
+    },
+    "cmp:miro:fb[0].miss": {
+      "h": "5e3791cf3fdc",
+      "t": "**العثور على الأشياء مجددًا على لوحة كبيرة قد يكون صعبًا.** لم يحب أحدهم الأسعار، وانتظر آخر 15 ثانية للوحة فارغة، وشعر اثنان أن Miro لديه ميزات كثيرة جدًا."
+    },
+    "cmp:miro:fb[0].q[0].text": {
+      "h": "1453930b6b09",
+      "t": "كان أساسًا أداة من نوع السكين السويسري يمكن تطبيقها في مواقف كثيرة جدًا."
+    },
+    "cmp:miro:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:miro:fb[0].q[1].text": {
+      "h": "86c23444bf30",
+      "t": "لا أستطيع أبدًا العثور على ما رسمه الآخرون بسرعة قريبة من سرعة العثور على نص في مستند أحادي البعد."
+    },
+    "cmp:miro:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:miro:fb[0].q[2].text": {
+      "h": "123f0b4471ec",
+      "t": "أستخدم Miro في العمل وهو _فظيع_ على اتصال إنترنت غير موثوق، مثل القطارات في المملكة المتحدة."
+    },
+    "cmp:miro:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:miro:fb[1].love": {
+      "h": "43b0e2768bce",
+      "t": "**سرعة وهدوء.** يفتحه الأشخاص ويرسمون الفكرة ويشاركونها دون طلب تسجيل أحد."
+    },
+    "cmp:miro:fb[1].miss": {
+      "h": "b56f54c7131a",
+      "t": "**يريد أحدهم مظهرًا أكثر صقلًا للعملاء.** ويريد آخرون طريقة أسهل لتنظيم رسوماتهم ونصًا عريضًا وأسهمًا أفضل سلوكًا."
+    },
+    "cmp:miro:fb[1].q[0].text": {
+      "h": "f9f1c28a823a",
+      "t": "لا حاجة لتسجيل الدخول، لذا استخدمته كثيرًا لمقابلات العمل عن بُعد."
+    },
+    "cmp:miro:fb[1].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:miro:fb[1].q[1].text": {
+      "h": "bca7e4bb8847",
+      "t": "في Excalidraw أستطيع الرضا بتصميم جيد بما يكفي."
+    },
+    "cmp:miro:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:miro:fb[1].q[2].text": {
+      "h": "0cf117bb5964",
+      "t": "أستخدم Excalidraw كثيرًا ومن الصعب إدارة رسومات مختلفة."
+    },
+    "cmp:miro:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:miro:fb[1].q[3].text": {
+      "h": "80c2dff53313",
+      "t": "يبدو أيضًا غير احترافي جدًا لذا إذا اضطررت أبدًا لكتابة مخططات موجهة للعملاء، لديك تفتت في الأدوات."
+    },
+    "cmp:miro:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:miro:fb[2].take": {
+      "h": "d208caee45d5",
+      "t": "**حرّر النص ويتحدث المخطط.** احفظ النص إضافة إلى الصورة."
+    },
+    "cmp:miro:qa[0][0]": {
+      "h": "da126c513f31",
+      "t": "هل Miro مجاني؟"
+    },
+    "cmp:miro:qa[0][1]": {
+      "h": "756366507ff6",
+      "t": "نعم، الخطة المجانية تتيح لك تحرير ثلاث لوحات."
+    },
+    "cmp:miro:qa[0][2]": {
+      "h": "7cee7c27bf4c",
+      "t": "أسعار Miro"
+    },
+    "cmp:miro:qa[1][0]": {
+      "h": "db982f9a415c",
+      "t": "هل يمكنني تشغيل ورشة دون Miro؟"
+    },
+    "cmp:miro:qa[1][1]": {
+      "h": "5b3ebd9aae86",
+      "t": "**يمكنك العصف الذهني معًا في Excalidraw.** تسرد وثائقه الملاحظات اللاصقة وتقول إن الأشخاص يستطيعون الرسم معًا على اللوحة نفسها. ستعدّ الأصوات يدويًا وتراقب الساعة بنفسك. يناسب Mermaid Live Editor الكتابة بعد ذلك وليس الجلسة."
+    },
+    "cmp:miro:qa[1][2]": {
+      "h": "725414ac01d3",
+      "t": "ما تشمله خطط Miro للورش"
+    },
+    "cmp:miro:qa[2][0]": {
+      "h": "692134d34852",
+      "t": "هل يمكنني نقل لوحات Miro الخاصة بي إلى Excalidraw؟"
+    },
+    "cmp:miro:qa[2][1]": {
+      "h": "96e671982284",
+      "t": "**ليس مباشرة.** لا يسرد أي تطبيق طريقة لفتح لوحة Miro. احفظ لوحات Miro القديمة كـ PDF لسجلاتك، وأعد رسم التي ما زلت تستخدمها."
+    },
+    "cmp:miro:qa[2][2]": {
+      "h": "95d2e04f236c",
+      "t": "خطط Excalidraw لأدوات الترحيل"
+    },
+    "cmp:miro:qa[3][0]": {
+      "h": "5202a0c8ff6e",
+      "t": "هل يمكنني الاحتفاظ بعملي إذا غادرت لاحقًا؟"
+    },
+    "cmp:miro:qa[3][1]": {
+      "h": "dfa3fec869d3",
+      "t": "**احتفظ بالنص أو ملف الرسمة إلى جانب الصورة.** تقدّم قائمة PNG في Excalidraw مفتاحًا لتضمين بيانات الرسمة. في Mermaid Live Editor، احفظ PNG أو SVG واحفظ نسخة من النص لتتمكن من تحرير المخطط لاحقًا."
+    },
+    "cmp:miro:qa[3][2]": {
+      "h": "a1ff812dc257",
+      "t": "تنسيق ملف Excalidraw"
+    },
+    "cmp:miro:qa[4][0]": {
+      "h": "833719523619",
+      "t": "أي محررات يمكنني تشغيلها على خادمي الخاص؟"
+    },
+    "cmp:miro:qa[4][1]": {
+      "h": "c583eb14009d",
+      "t": "**يمكنك تشغيل Excalidraw وMermaid Live Editor على خادمك الخاص.** اللوحات المشتركة في Excalidraw تحتاج إعدادًا إضافيًا."
+    },
+    "cmp:miro:qa[4][2]": {
+      "h": "97995c821d3b",
+      "t": "تشغيل Excalidraw على خادمك الخاص"
+    },
+    "cmp:miro:qa[5][0]": {
+      "h": "dd6d221415d0",
+      "t": "ماذا أعلن Miro عن Bending Spoons؟"
+    },
+    "cmp:miro:qa[5][1]": {
+      "h": "f20837d49441",
+      "t": "أعلن Miro في سبتمبر 2026 أنه وافق على الاستحواذ عليه من قبل Bending Spoons."
+    },
+    "cmp:miro:qa[5][2]": {
+      "h": "6370e6d697b2",
+      "t": "إعلان Miro"
+    },
+    "cmp:miro:qa[6][0]": {
+      "h": "8fd6293c2746",
+      "t": "من ينبغي أن ينتقل، ومن ينبغي أن يبقى مع Miro؟"
+    },
+    "cmp:miro:qa[6][1]": {
+      "h": "54971364910a",
+      "t": "**انتقل إلى Excalidraw إذا كنت ترسم في الغالب وتشرح الأشياء في مجموعات صغيرة**، وإلى Mermaid Live Editor إذا كانت مخططاتك تعيش إلى جانب المستندات أو الكود. يمكنك استخدام كليهما، لأن Excalidraw يفتح نص Mermaid. **ابقَ مع Miro إذا كنت تدير ورشًا** أو تحتفظ بلوحات يعيش فيها فريق كامل. أصواته وقوالبه واتصالاته بتطبيقات أخرى ليس لها مقابل مجاني هنا."
+    },
+    "cmp:miro:qa[6][2]": {
+      "h": "6731602c2a75",
+      "t": "كل ما في خطط Miro"
+    },
+    "gr:alternatives/miro:Excalidraw:Compatibility.s": {
+      "h": "aac531aad987",
+      "t": "لم نختبر لوحات Miro في Excalidraw، لأن حساب الاختبار الخاص بنا يستطيع فقط الانضمام إلى فريق Miro موجود."
+    },
+    "gr:alternatives/miro:Excalidraw:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/miro:Excalidraw:Development.s": {
+      "h": "f82d7b4ce3c8",
+      "t": "الإصدارات المؤرخة التي وجدناها تغطي مكتبة رسم Excalidraw وخدمته المدفوعة، دون سجل مؤرخ لتطبيق الويب المجاني."
+    },
+    "gr:alternatives/miro:Excalidraw:Development.st": {
+      "h": "987258b91c64",
+      "t": "لا إصدارات مؤرخة"
+    },
+    "gr:alternatives/miro:Excalidraw:Performance.s": {
+      "h": "eec6183bff26",
+      "t": "لم نقِس توقيت هذا، لأن حساب الاختبار الخاص بنا يستطيع فقط الانضمام إلى فريق Miro موجود."
+    },
+    "gr:alternatives/miro:Excalidraw:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/miro:Mermaid Live Editor:Compatibility.s": {
+      "h": "9a81b4536024",
+      "t": "لم نختبر هذا، لأن حساب الاختبار الخاص بنا يستطيع فقط الانضمام إلى فريق Miro موجود."
+    },
+    "gr:alternatives/miro:Mermaid Live Editor:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
+      "h": "7d8d5f6f4b7c",
+      "t": "لم نجد إصدارات مؤرخة لـ Mermaid Live Editor نفسه، منفصلة عن لغة المخططات التي يستخدمها."
+    },
+    "gr:alternatives/miro:Mermaid Live Editor:Development.st": {
+      "h": "987258b91c64",
+      "t": "لا إصدارات مؤرخة"
+    },
+    "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
+      "h": "eec6183bff26",
+      "t": "لم نقِس توقيت هذا، لأن حساب الاختبار الخاص بنا يستطيع فقط الانضمام إلى فريق Miro موجود."
+    },
+    "gr:alternatives/miro:Mermaid Live Editor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/miro:Miro:Compatibility.s": {
+      "h": "9a81b4536024",
+      "t": "لم نختبر هذا، لأن حساب الاختبار الخاص بنا يستطيع فقط الانضمام إلى فريق Miro موجود."
+    },
+    "gr:alternatives/miro:Miro:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/miro:Miro:Development.s": {
+      "h": "3ae485f0acb2",
+      "t": "تحققنا من التحديثات كل شهر من أبريل إلى نوفمبر 2026، بما في ذلك الإطارات المتداخلة في سبتمبر، لكن لم نتمكن من فحص الأشهر الأربعة السابقة."
+    },
+    "gr:alternatives/miro:Miro:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا سجل عام"
+    },
+    "gr:alternatives/miro:Miro:Features.s": {
+      "h": "bbeb78a6ac39",
+      "t": "لم نتمكن من التحقق مما إذا كان Miro يتيح لك الرسم دون حساب أو يعمل دون اتصال أو يحوّل نص Mermaid إلى مخطط."
+    },
+    "gr:alternatives/miro:Miro:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار بعد"
+    },
+    "gr:alternatives/miro:Miro:Overall.s": {
+      "h": "749f44872cc3",
+      "t": "لم نتمكن من منح درجة لميزات Miro أو توافق ملفاته، لذا لا نستطيع منحه درجة إجمالية."
+    },
+    "gr:alternatives/miro:Miro:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار بعد"
+    },
+    "gr:alternatives/miro:Miro:Performance.s": {
+      "h": "eec6183bff26",
+      "t": "لم نقِس توقيت هذا، لأن حساب الاختبار الخاص بنا يستطيع فقط الانضمام إلى فريق Miro موجود."
+    },
+    "gr:alternatives/miro:Miro:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    }
+  }
+}

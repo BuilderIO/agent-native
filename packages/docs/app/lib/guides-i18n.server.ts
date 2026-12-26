@@ -184,7 +184,7 @@ export function applyComparisonBundle(
   const gr = input.gr
     ? walkGradeReasons("alternatives/" + slug, input.gr, visit)
     : undefined;
-  if (total === 0 || missing > 0) return null;
+  if (total === 0 || (total - missing) / total < 0.8) return null;
   return { alt, orig, cmp, gr };
 }
 
@@ -212,6 +212,6 @@ export function applyReviewBundle(
   const gr = input.gr
     ? walkGradeReasons("reviews/" + id, input.gr, visit)
     : undefined;
-  if (total === 0 || missing > 0) return null;
+  if (total === 0 || (total - missing) / total < 0.8) return null;
   return { rev, orig, hl, gr };
 }

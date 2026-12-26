@@ -78,3 +78,17 @@ describe("guides-i18n.server", () => {
     });
   });
 });
+
+import { loadLocalizedReview } from "../routes/apps.reviews.$slug";
+
+describe("live de-DE and es-ES review bundle integration", () => {
+  it("loads localized German and Spanish reviews for brave with translated titles and no em-dashes", async () => {
+    for (const seg of ["de-de", "es-es"] as const) {
+      const res = await loadLocalizedReview(seg, "brave");
+      expect(res).not.toBeNull();
+      expect(res!.review.title).not.toContain("Is it worth switching from Chrome?");
+      expect(res!.review.title).toContain("Brave");
+      expect(res!.review.title).not.toContain("\u2014");
+    }
+  });
+});

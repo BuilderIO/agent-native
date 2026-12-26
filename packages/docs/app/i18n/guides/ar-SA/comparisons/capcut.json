@@ -1,0 +1,1040 @@
+{
+  "units": {
+    "alt:capcut:lead": {
+      "h": "fb9a52beb8ad",
+      "t": "يتيح لك CapCut تجربة مؤثرات Pro مجانًا، لكن صفحة مساعدته تقول إن مؤثرًا واحدًا حتى يمكن أن يعطل تصديرًا. هل يستطيع **Concat** أو **Kdenlive** أو **Shotcut** أو **FilmCraft** تولي فيديوك القصير التالي، مع التسميات التوضيحية وجميعها؟"
+    },
+    "alt:capcut:overview": {
+      "h": "cb4adced4f6d",
+      "t": "لدى Concat تخطيط سطح مكتب الأكثر شبهًا بـ CapCut، مع تسميات توضيحية تلقائية يمكنك تصحيحها وحفظها كملف منفصل. يضع **Kdenlive** الترجمات على مسار خاص بها، ويوفر **Shotcut** نسخ عمل أصغر من مقاطعك لأجهزة الحاسوب المحمول الأبطأ، وفقًا لدليله. يبدو **FilmCraft** أكثر شبهًا بـ Premiere Pro ويحتاج إلى تسميات توضيحية توفرها أنت. يستطيع Concat فتح مشروع CapCut غير مشفر، لكنه يترك الكثير من التحرير خارجًا."
+    },
+    "alt:capcut:orig.intro": {
+      "h": "379124848c56",
+      "t": "يجمع CapCut بين معرض قوالب الهاتف وتسميات توضيحية تلقائية ومحررات لسطح المكتب والويب."
+    },
+    "alt:capcut:orig.slides[0].alt": {
+      "h": "777d50d0b7cb",
+      "t": "محرر سطح مكتب CapCut مع متزلج لوح في المعاينة، ومقاطع على اليسار، وإعدادات على اليمين، والخط الزمني في الأسفل"
+    },
+    "alt:capcut:orig.slides[1].alt": {
+      "h": "041fc09cbb96",
+      "t": "CapCut مع تسمية توضيحية فوق امرأة تتحدث وقائمة التسميات مكبرة على اليمين"
+    },
+    "alt:capcut:orig.rev.intro": {
+      "h": "eff141770f8e",
+      "t": "إذا بدأت الفيديوهات على هاتفك وأنهيتها على حاسوب، تحقق من القوالب وأدوات التسميات التي يوفرها CapCut على كل منهما."
+    },
+    "alt:capcut:orig.rev.good[0]": {
+      "h": "86dbc3f23531",
+      "t": "**ابدأ بقالب على هاتفك.** يقول دليل CapCut يمكنك استبدال الصور والمقاطع في تصميم موجود بصورك ومقاطعك الخاصة."
+    },
+    "alt:capcut:orig.rev.good[1]": {
+      "h": "b2984304537a",
+      "t": "**أضف تسميات توضيحية على أي من المنصات الثلاث.** يوثق CapCut التسميات التوضيحية التلقائية على الهواتف وأجهزة الحاسوب والويب. يمكن لمستخدمي سطح المكتب والويب أيضًا استيراد ملف ترجمة."
+    },
+    "alt:capcut:orig.rev.bad[0]": {
+      "h": "6ff456e15db8",
+      "t": "**يمكن لمؤثر Pro واحد أن يعطل تصديرًا.** يقول CapCut يمكنك تجربة الأدوات المدفوعة أثناء التحرير. أزلها أو استبدلها قبل التصدير مجانًا، أو قم بالترقية. بعض خيارات التسميات التوضيحية التلقائية تتطلب Pro أيضًا."
+    },
+    "alt:capcut:orig.rev.bad[1]": {
+      "h": "a59915c47625",
+      "t": "**معرض سطح المكتب أصغر.** يدرج CapCut القوالب الرسمية هناك، بينما تبقى قوالب المجتمع في تطبيق الهاتف."
+    },
+    "alt:capcut:orig.rev.q[0].text": {
+      "h": "f0a39a9f37c4",
+      "t": "برأيي فيه أفضل واجهة مستخدم لأي برنامج تحرير فيديو استخدمته"
+    },
+    "alt:capcut:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:capcut:orig.rev.q[1].text": {
+      "h": "b70bff7123e9",
+      "t": "مندهش من الأداة عالية الجودة التي تحصل عليها مجانًا"
+    },
+    "alt:capcut:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:capcut:orig.rev.q[2].text": {
+      "h": "9dfb75f581eb",
+      "t": "موقع CapCut على الويب سيئ، وتطبيق سطح المكتب الخاص به يفتقد الكثير من الميزات التي يمتلكها تطبيق الجوال"
+    },
+    "alt:capcut:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:capcut:orig.rev.link": {
+      "h": "3d1c83df4a45",
+      "t": "زيارة CapCut"
+    },
+    "alt:capcut:orig.rev.qa[0].q": {
+      "h": "66f4e09ba7e9",
+      "t": "هل سيكون للتصدير المجاني بدقة 4K علامة مائية؟"
+    },
+    "alt:capcut:orig.rev.qa[0].a": {
+      "h": "8e8ec18a684f",
+      "t": "يقول CapCut إن التصدير المجاني بدقة 4K على الويب قد يكون له علامة مائية أو معدل بت أقل. لا تقول تعليمات سطح المكتب أي خطة تحتاجها لدقة 4K. جرب تصديرًا قصيرًا بالإعدادات التي تخطط لاستخدامها."
+    },
+    "alt:capcut:orig.rev.qa[0].sources[0]": {
+      "h": "bea54fec8697",
+      "t": "CapCut حول تصدير الويب"
+    },
+    "alt:capcut:orig.rev.qa[0].sources[1]": {
+      "h": "ec8001ac3a14",
+      "t": "CapCut حول توفر 4K"
+    },
+    "alt:capcut:orig.rev.qa[1].q": {
+      "h": "aebb1c121e03",
+      "t": "كيف أحفظ تسمياتي التوضيحية فقط؟"
+    },
+    "alt:capcut:orig.rev.qa[1].a": {
+      "h": "022449b147b6",
+      "t": "على سطح المكتب، افتح Export وابحث عن Captions أو Caption export. اختر SRT إذا كان متاحًا. يقول CapCut إن الخيارات تعتمد على إصدارك ونوع مسار التسميات لديك."
+    },
+    "alt:capcut:orig.rev.qa[1].sources[0]": {
+      "h": "a379d03d5f12",
+      "t": "دليل ترجمات CapCut"
+    },
+    "alt:capcut:orig.rev.qa[2].q": {
+      "h": "9053926cb74d",
+      "t": "كم تكلفة CapCut Pro؟"
+    },
+    "alt:capcut:orig.rev.qa[2].a": {
+      "h": "fe509772f01d",
+      "t": "أظهر لنا CapCut أسعارًا مختلفة في زيارات منفصلة. تقول صفحة الأسعار إن السعر النهائي يعتمد على حسابك، لذا سجل الدخول للتحقق من إجماليك الشهري أو السنوي."
+    },
+    "alt:capcut:orig.rev.qa[2].sources[0]": {
+      "h": "d42554296249",
+      "t": "أسعار CapCut"
+    },
+    "alt:capcut:orig.rev.qa[2].sources[1]": {
+      "h": "d573097402f0",
+      "t": "متى يطلب CapCut منك Pro"
+    },
+    "alt:capcut:app:concat.intro": {
+      "h": "dbcc06249652",
+      "t": "Concat هو محرر مجاني لأنظمة Windows وMac وLinux وAndroid مع تسميات توضيحية تلقائية تعمل على جهازك."
+    },
+    "alt:capcut:app:concat.slides[0].alt": {
+      "h": "307e849c3f2f",
+      "t": "Concat مفتوح مع فيلم سفر Arctic Norway"
+    },
+    "alt:capcut:app:concat.slides[0].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "لقطات من anotherview، CC BY 3.0"
+    },
+    "alt:capcut:app:concat.slides[1].alt": {
+      "h": "d1a70a6de224",
+      "t": "Concat مع أدوات ألوانه بجانب شلال متجمد"
+    },
+    "alt:capcut:app:concat.slides[1].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "لقطات من anotherview، CC BY 3.0"
+    },
+    "alt:capcut:app:concat.slides[2].alt": {
+      "h": "4251e9982543",
+      "t": "Concat مع تسميات توضيحية على مشهد من Tears of Steel"
+    },
+    "alt:capcut:app:concat.slides[2].credit.text": {
+      "h": "3f6935ebcd5f",
+      "t": "لقطات من Tears of Steel، (CC) Blender Foundation، CC BY 3.0"
+    },
+    "alt:capcut:app:concat.slides[3].alt": {
+      "h": "2fb2e9af97da",
+      "t": "Concat مع فيلم عمودي للأرض من المدار"
+    },
+    "alt:capcut:app:concat.slides[3].credit.text": {
+      "h": "fdccbcf5f798",
+      "t": "لقطات من ESA، CC BY-SA 3.0 IGO"
+    },
+    "alt:capcut:app:concat.rev.intro": {
+      "h": "edc55495516e",
+      "t": "بالنسبة إلى تحرير يعتمد على التعليق الصوتي أولًا، يتيح لك Concat تصحيح كلمات التسميات بجانب الصورة وحفظها كملف ترجمة منفصل."
+    },
+    "alt:capcut:app:concat.rev.good[0]": {
+      "h": "58c9641576d9",
+      "t": "**سرّع الكلام دون إعادة توقيت كل تسمية.** على Linux، حرّك منحنى سرعة Hero في Concat التسميات مع التعليق."
+    },
+    "alt:capcut:app:concat.rev.good[1]": {
+      "h": "93ec1847abfb",
+      "t": "**احفظ اللقطة كاملة في إطار عمودي.** يوضح الدليل كيفية تمويه المساحة الفارغة خلف مقطع عريض. إذا كان الهدف في المنتصف، يمكنك ملء الإطار وقص الحواف بدلًا من ذلك."
+    },
+    "alt:capcut:app:concat.rev.bad[0]": {
+      "h": "28dfb5ca73b3",
+      "t": "**تحقق من السطر الأخير قبل التصدير.** يمكن للترجمات الأطول من الفيلم أن تستمر في الظهور فوق شاشة سوداء بعد اللقطة الأخيرة."
+    },
+    "alt:capcut:app:concat.rev.bad[1]": {
+      "h": "2e24163f8044",
+      "t": "**خطط لبناء تخطيطك الأول بنفسك.** على جهاز Mac، عرض Concat معرض قوالب فارغًا. يمكنك حفظ مشروعك الخاص كقالب، لكن لم نجرب إعادة استخدام واحد."
+    },
+    "alt:capcut:app:concat.rev.bad[2]": {
+      "h": "970b46c15040",
+      "t": "**تحقق من جهازك أولًا.** يدرج دليل Concat نظام Android للهواتف ويقول إنه لا يوجد إصدار حالي لـ iPhone."
+    },
+    "alt:capcut:app:concat.rev.q[0].text": {
+      "h": "eca8f1422328",
+      "t": "سريع جدًا وخفيف ويعمل بسلاسة حتى على الأجهزة القديمة"
+    },
+    "alt:capcut:app:concat.rev.q[0].source": {
+      "h": "f911e414cf6b",
+      "t": "GitHub"
+    },
+    "alt:capcut:app:concat.rev.qa[0].q": {
+      "h": "8ab472354165",
+      "t": "هل يمكنني إنشاء تسميات توضيحية دون اتصال؟"
+    },
+    "alt:capcut:app:concat.rev.qa[0].a": {
+      "h": "24896efc1a8a",
+      "t": "نعم، وفقًا لدليل Concat. نزّل نموذج كلام أولًا. بعد ذلك، يبقى الصوت على جهازك أثناء نسخه بواسطة Concat."
+    },
+    "alt:capcut:app:concat.rev.qa[0].sources[0]": {
+      "h": "6363faf0ff85",
+      "t": "دليل تسميات Concat"
+    },
+    "alt:capcut:app:concat.rev.qa[0].sources[1]": {
+      "h": "8b3b1eda1ec2",
+      "t": "تنزيلات النماذج"
+    },
+    "alt:capcut:app:concat.rev.qa[1].q": {
+      "h": "cb0695b89ac3",
+      "t": "هل يمكنني إعادة تنسيق التسميات التي حفظتها من CapCut؟"
+    },
+    "alt:capcut:app:concat.rev.qa[1].a": {
+      "h": "9d291abe74ce",
+      "t": "إذا كان لديك ملف SRT، يقول دليل Concat يمكنك استيراده واختيار تنسيق جديد. يصبح كل سطر عنوانًا في الوقت المخزن في الملف."
+    },
+    "alt:capcut:app:concat.rev.qa[1].sources[0]": {
+      "h": "b07a3b00a88d",
+      "t": "استيراد وتصدير SRT"
+    },
+    "alt:capcut:app:concat.rev.qa[2].q": {
+      "h": "9578c2fcb123",
+      "t": "هل يمكن لتسمية أن تتبع شخصًا عبر الإطار؟"
+    },
+    "alt:capcut:app:concat.rev.qa[2].a": {
+      "h": "1dab187c5848",
+      "t": "لم نجد طريقة تلقائية في Concat. اضبط موضع التسمية عند عدة نقاط في المقطع باستخدام إطارات مفتاحية. إعداد Tracking يبعد حروف العنوان عن بعضها فقط."
+    },
+    "alt:capcut:app:concat.rev.qa[2].sources[0]": {
+      "h": "43b6ab1e58a9",
+      "t": "دليل الإطارات المفتاحية في Concat"
+    },
+    "alt:capcut:app:concat.rev.qa[2].sources[1]": {
+      "h": "813a907e7074",
+      "t": "كيف يباعد Concat الحروف"
+    },
+    "alt:capcut:app:kdenlive.intro": {
+      "h": "fbf3fdf93933",
+      "t": "Kdenlive هو محرر سطح مكتب من KDE مع مسار ترجمة مخصص ومساحة عمل لتصحيح الألوان."
+    },
+    "alt:capcut:app:kdenlive.slides[0].alt": {
+      "h": "c66df5e9f252",
+      "t": "Kdenlive مفتوح مع فيلم سفر Arctic Norway"
+    },
+    "alt:capcut:app:kdenlive.slides[0].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "لقطات من anotherview، CC BY 3.0"
+    },
+    "alt:capcut:app:kdenlive.slides[1].alt": {
+      "h": "7ecbd63bad8e",
+      "t": "Kdenlive مع أدوات ألوانه بجانب شلال متجمد"
+    },
+    "alt:capcut:app:kdenlive.slides[1].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "لقطات من anotherview، CC BY 3.0"
+    },
+    "alt:capcut:app:kdenlive.slides[2].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Kdenlive مع تسميات توضيحية على مشهد من Tears of Steel"
+    },
+    "alt:capcut:app:kdenlive.slides[2].credit.text": {
+      "h": "3f6935ebcd5f",
+      "t": "لقطات من Tears of Steel، (CC) Blender Foundation، CC BY 3.0"
+    },
+    "alt:capcut:app:kdenlive.slides[3].alt": {
+      "h": "7340080e8b15",
+      "t": "Kdenlive مع فيلم عمودي للأرض من المدار"
+    },
+    "alt:capcut:app:kdenlive.slides[3].credit.text": {
+      "h": "fdccbcf5f798",
+      "t": "لقطات من ESA، CC BY-SA 3.0 IGO"
+    },
+    "alt:capcut:app:kdenlive.rev.intro": {
+      "h": "f6a1c6ae3f63",
+      "t": "يناسب Kdenlive المقابلات، حيث يمكن التحقق من لون كل لقطة وتوقيت الترجمات في المشروع نفسه. صنع أحد مراجعي متاجر تطبيقات Linux أفلامًا وثائقية فيه منذ سبع سنوات."
+    },
+    "alt:capcut:app:kdenlive.rev.good[0]": {
+      "h": "010879ea5e5e",
+      "t": "**طابق الألوان عبر اللقطات.** تجلس عجلات الألوان بجانب نطاقات العرض، لذا يمكن مقارنة سطوع ولون لقطتين."
+    },
+    "alt:capcut:app:kdenlive.rev.good[1]": {
+      "h": "53593af9e20d",
+      "t": "**احتفظ بالتسميات منفصلة عن الصورة.** لكل ترجمة مكانها الخاص على الخط الزمني، منفصلًا عن الصورة، لذا يمكن التحقق من بدء سطر وانتهائه مقابل الصوت."
+    },
+    "alt:capcut:app:kdenlive.rev.bad[0]": {
+      "h": "8d54735a5f6c",
+      "t": "**يمكن لدليل تعليمي أن يساعدك على البدء.** وجد بعض مراجعي متاجر تطبيقات Linux أن Kdenlive يصعب تعلمه في البداية. قال أحدهم إن المحرر أصبح سهل الاستخدام بعد بضعة أدلة تعليمية."
+    },
+    "alt:capcut:app:kdenlive.rev.bad[1]": {
+      "h": "4da7f8842bd9",
+      "t": "**تتطلب التسميات التوضيحية التلقائية إعدادًا إضافيًا.** يدعو دليل Kdenlive إلى Python ونموذج كلام. تغطي تعليمات Python الخاصة به نظامي Windows وLinux."
+    },
+    "alt:capcut:app:kdenlive.rev.q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "إنه أكثر قدرة بكثير من المحررات الأساسية مثل iMovie، لكن ليس لديه منحنى تعلم مرهق"
+    },
+    "alt:capcut:app:kdenlive.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:capcut:app:kdenlive.rev.q[1].text": {
+      "h": "78e1d259aba5",
+      "t": "حتى إضافة أبسط المؤثرات ستسبب عرض شرائح عند التمرير وأثناء التشغيل العادي في نافذة المعاينة."
+    },
+    "alt:capcut:app:kdenlive.rev.q[1].source": {
+      "h": "1f1566a75043",
+      "t": "Hacker News, 2026, باستخدام Linux"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].q": {
+      "h": "49755a588cd4",
+      "t": "هل أحتاج إلى Python إذا كانت لدي ترجمات بالفعل؟"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].a": {
+      "h": "0a059ab4d9e1",
+      "t": "يدرج دليل Kdenlive استيراد SRT منفصلًا عن التعرف على الكلام. إذا كانت لديك الكلمات والتوقيت بالفعل في ملف SRT، استورده وتخطَّ النسخ."
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].sources[0]": {
+      "h": "6bdfc10c4b8c",
+      "t": "دليل ترجمات Kdenlive"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].sources[1]": {
+      "h": "e467b323d035",
+      "t": "إعداد التعرف على الكلام"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].q": {
+      "h": "33f865516596",
+      "t": "هل يمكنني تسليم نسخة أولية لشخص يستخدم FilmCraft؟"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].a": {
+      "h": "8be5d35eb998",
+      "t": "يستطيع Kdenlive تصدير خط زمني بتنسيق OpenTimelineIO. فتحت أداة سطر أوامر FilmCraft فيلمًا قصيرًا واحدًا مع قصاته وروابط وسائطه سليمة. أصبحت ثلاث انتقالات تلاشيًا متقاطعًا، وكانت العناوين فارغة وتعديلات الألوان مفقودة، لذا أرسل فيديو مرجعيًا أيضًا."
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].sources[0]": {
+      "h": "43644d7c9469",
+      "t": "تنسيقات الخط الزمني في Kdenlive"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].sources[1]": {
+      "h": "acde47d10de8",
+      "t": "تنسيقات التبادل في FilmCraft"
+    },
+    "alt:capcut:app:shotcut.intro": {
+      "h": "c416e20e59e0",
+      "t": "Shotcut هو محرر سطح مكتب يتيح لك بدء القص دون خطوة استيراد منفصلة، وفقًا لدليل ميزاته."
+    },
+    "alt:capcut:app:shotcut.slides[0].alt": {
+      "h": "550ce58f1ae5",
+      "t": "Shotcut مفتوح مع فيلم سفر Arctic Norway"
+    },
+    "alt:capcut:app:shotcut.slides[0].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "لقطات من anotherview، CC BY 3.0"
+    },
+    "alt:capcut:app:shotcut.slides[1].alt": {
+      "h": "97c5723802de",
+      "t": "Shotcut مع أدوات ألوانه بجانب شلال متجمد"
+    },
+    "alt:capcut:app:shotcut.slides[1].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "لقطات من anotherview، CC BY 3.0"
+    },
+    "alt:capcut:app:shotcut.slides[2].alt": {
+      "h": "34e31339520b",
+      "t": "Shotcut مع تسميات توضيحية على مشهد من Tears of Steel"
+    },
+    "alt:capcut:app:shotcut.slides[2].credit.text": {
+      "h": "3f6935ebcd5f",
+      "t": "لقطات من Tears of Steel، (CC) Blender Foundation، CC BY 3.0"
+    },
+    "alt:capcut:app:shotcut.slides[3].alt": {
+      "h": "54503abec172",
+      "t": "Shotcut مع فيلم عمودي للأرض من المدار"
+    },
+    "alt:capcut:app:shotcut.slides[3].credit.text": {
+      "h": "fdccbcf5f798",
+      "t": "لقطات من ESA، CC BY-SA 3.0 IGO"
+    },
+    "alt:capcut:app:shotcut.rev.intro": {
+      "h": "e71cc174ec63",
+      "t": "يغطي Shotcut التعديلات الأساسية على أجهزة حاسوب أقدم. أبلغ أحد المحررين عن نتائج جيدة على جهاز MacBook Pro من 2014."
+    },
+    "alt:capcut:app:shotcut.rev.good[0]": {
+      "h": "b02944f2d841",
+      "t": "**أنشئ تسميات توضيحية من تسجيل.** تصف ملاحظات إصدار Shotcut نموذج كلام يمكنك تنزيله من نافذة Speech to Text."
+    },
+    "alt:capcut:app:shotcut.rev.good[1]": {
+      "h": "c9851616c829",
+      "t": "**أعد استخدام الإعدادات التي تعجبك.** يدرج Shotcut التخطيطات المحفوظة وإعدادات الفلاتر المسبقة. تشمل لوحة Elements الخاصة به نصًا متحركًا وانتقالات ورسومات."
+    },
+    "alt:capcut:app:shotcut.rev.bad[0]": {
+      "h": "f755877b031f",
+      "t": "**النص والحجم والموضع موجودة تحت Filters.** يقول أحد مراجعي متاجر تطبيقات Linux إن الفلاتر تتطلب بعض التعلم."
+    },
+    "alt:capcut:app:shotcut.rev.bad[1]": {
+      "h": "5e7125e5a763",
+      "t": "**تحقق من التشغيل أثناء إضافة المؤثرات.** رأى أحد المراجعين تقطعًا بعد إضافة نص. أبلغ آخرون عن تجميدات أو أعطال، لذا احفظ عملك كثيرًا."
+    },
+    "alt:capcut:app:shotcut.rev.q[0].text": {
+      "h": "b8489dee69fb",
+      "t": "عمل جيدًا على جهاز MacBook Pro من 2014"
+    },
+    "alt:capcut:app:shotcut.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:capcut:app:shotcut.rev.q[1].text": {
+      "h": "2db9ffb04aa8",
+      "t": "تجميد وتعطل متكرر!"
+    },
+    "alt:capcut:app:shotcut.rev.q[1].source": {
+      "h": "7d4eb243f324",
+      "t": "متجر تطبيقات Linux، مايو 2026"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].q": {
+      "h": "60bf492a1b56",
+      "t": "هل يمكنني تحرير مقاطع 4K على حاسوب محمول أقدم؟"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].a": {
+      "h": "e1ed264bf4fa",
+      "t": "يدرج Shotcut دعم الوكلاء، وهي نسخ أصغر من مقاطعك يمكنك تحريرها. قال أحد المحررين إنه استخدم الوكلاء لأن تحرير لقطات 4K كان بطيئًا. جرب أحد مقاطعك الخاصة قبل الالتزام بتحرير طويل."
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].sources[0]": {
+      "h": "559875dfc3dc",
+      "t": "أدوات تحرير الوكلاء في Shotcut"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].sources[1]": {
+      "h": "904e327def33",
+      "t": "تجربة محرر مع 4K"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].q": {
+      "h": "959c033a5cb8",
+      "t": "ما ملفات الترجمة التي يمكنني إحضارها؟"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].a": {
+      "h": "622d49619f81",
+      "t": "يدرج Shotcut تنسيقات SRT وVTT وASS وSSA. إذا وفّر CapCut تصدير SRT لتسمياتك، فهذا هو التنسيق الذي يجب الاحتفاظ به."
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].sources[0]": {
+      "h": "53e5ff34911d",
+      "t": "تنسيقات ترجمات Shotcut"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].sources[1]": {
+      "h": "6d7fd91dca19",
+      "t": "تصدير ترجمات CapCut"
+    },
+    "alt:capcut:app:filmcraft.intro": {
+      "h": "1582d7c6b1e1",
+      "t": "يستخدم FilmCraft لوحات تشبه إلى حد كبير لوحات Premiere Pro. يثبت Get إصدار الويب. يظهر المقطع والصور هنا FilmCraft 0.21.1 لنظام Mac."
+    },
+    "alt:capcut:app:filmcraft.slides[0].alt": {
+      "h": "338b69e00516",
+      "t": "FilmCraft 0.21.1 لنظام Mac مع مشروعه التجريبي المدمج. سحب مؤشر التشغيل ينقل المعاينة من غروب محيط إلى شفق قطبي، ثم يعود إلى الغروب."
+    },
+    "alt:capcut:app:filmcraft.slides[0].caption": {
+      "h": "db80e386b504",
+      "t": "FilmCraft لنظام Mac."
+    },
+    "alt:capcut:app:filmcraft.slides[0].clip.alt": {
+      "h": "338b69e00516",
+      "t": "FilmCraft 0.21.1 لنظام Mac مع مشروعه التجريبي المدمج. سحب مؤشر التشغيل ينقل المعاينة من غروب محيط إلى شفق قطبي، ثم يعود إلى الغروب."
+    },
+    "alt:capcut:app:filmcraft.slides[0].clip.caption": {
+      "h": "db80e386b504",
+      "t": "FilmCraft لنظام Mac."
+    },
+    "alt:capcut:app:filmcraft.slides[1].alt": {
+      "h": "3e57a138fa6b",
+      "t": "FilmCraft مع أدوات ألوانه بجانب شلال متجمد"
+    },
+    "alt:capcut:app:filmcraft.slides[1].caption": {
+      "h": "db80e386b504",
+      "t": "FilmCraft لنظام Mac."
+    },
+    "alt:capcut:app:filmcraft.slides[1].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "لقطات من anotherview، CC BY 3.0"
+    },
+    "alt:capcut:app:filmcraft.slides[2].alt": {
+      "h": "85349a30a4f4",
+      "t": "FilmCraft مع تسميات توضيحية على مشهد من Tears of Steel"
+    },
+    "alt:capcut:app:filmcraft.slides[2].caption": {
+      "h": "db80e386b504",
+      "t": "FilmCraft لنظام Mac."
+    },
+    "alt:capcut:app:filmcraft.slides[2].credit.text": {
+      "h": "3f6935ebcd5f",
+      "t": "لقطات من Tears of Steel، (CC) Blender Foundation، CC BY 3.0"
+    },
+    "alt:capcut:app:filmcraft.slides[3].alt": {
+      "h": "057e02de769e",
+      "t": "FilmCraft مع فيلم عمودي للأرض من المدار"
+    },
+    "alt:capcut:app:filmcraft.slides[3].caption": {
+      "h": "db80e386b504",
+      "t": "FilmCraft لنظام Mac."
+    },
+    "alt:capcut:app:filmcraft.slides[3].credit.text": {
+      "h": "fdccbcf5f798",
+      "t": "لقطات من ESA، CC BY-SA 3.0 IGO"
+    },
+    "alt:capcut:app:filmcraft.rev.intro": {
+      "h": "642e851f5ca2",
+      "t": "إذا أرسل لك شخص نسخة أولية، يدرج FilmCraft عدة طرق لإحضارها. يسميه صانعوه نسخة ألفا، لذا تحقق من المقاطع والعناوين والانتقالات قبل تولي تحرير."
+    },
+    "alt:capcut:app:filmcraft.rev.good[0]": {
+      "h": "04895ff5ccd0",
+      "t": "**احتفظ بالتسميات قابلة للتحرير.** في تطبيق FilmCraft لنظام Mac، صححنا ترجمة مستوردة وتمكنا من تحريرها حتى بعد إعادة فتح المشروع. يمكنك حرق الكلمات في الفيديو أو حفظ ملف ترجمة منفصل."
+    },
+    "alt:capcut:app:filmcraft.rev.bad[0]": {
+      "h": "be38f8f085c1",
+      "t": "**تحقق من أي نسخة أولية تستوردها.** يسمي صانعو FilmCraft النسخة ألفا. فتح إصدار الويب الخاص به الخطوط الزمنية الـ 12 جميعًا التي صدّرناها من Premiere لكنه لم يتمكن من ربط اللقطات. فتحت أداة سطر الأوامر الخاصة به خطًا زمنيًا من Kdenlive مع المقاطع في مكانها. تحقق من المقاطع والعناوين والانتقالات قبل متابعة التحرير."
+    },
+    "alt:capcut:app:filmcraft.rev.bad[1]": {
+      "h": "ffb51ea2dadb",
+      "t": "**أحضر ملف تسميات أو اكتب الكلمات.** تقول وثائق FilmCraft إن النسخ التلقائي معطل في الإصدار 0.21.1."
+    },
+    "alt:capcut:app:filmcraft.rev.bad[2]": {
+      "h": "810450a0ed18",
+      "t": "**احتفظ بنسخة من عناوينك.** حفظنا تحريرًا كملف XML وAAF بأداة سطر أوامر FilmCraft. عندما أعدنا فتح كلا الملفين هناك، كان العنوان مفقودًا."
+    },
+    "alt:capcut:app:filmcraft.rev.q[0].text": {
+      "h": "59e0fe01512f",
+      "t": "أستخدم filmcraft لتحرير الفيديو ولم أواجه أي مشاكل."
+    },
+    "alt:capcut:app:filmcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:capcut:app:filmcraft.rev.q[1].text": {
+      "h": "d68db876cfe1",
+      "t": "ما زلت أستخدم Davinci Resolve Studio لأن Filmcraft ليس متقدمًا مثل Photocraft"
+    },
+    "alt:capcut:app:filmcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:capcut:app:filmcraft.rev.q[2].text": {
+      "h": "f9af7c0eca67",
+      "t": "لكن مهما حاولت، لم أتمكن من جعل FilmCraft يعيد ربط الوسائط، رغم مربع حوار Relink الذي يبدو مألوفًا جدًا."
+    },
+    "alt:capcut:app:filmcraft.rev.q[2].source": {
+      "h": "256e33c60395",
+      "t": "ProVideo Coalition"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[0].q": {
+      "h": "4f0b88764812",
+      "t": "هل يمكنني حرق الترجمات في فيديو؟"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[0].a": {
+      "h": "a0b87685773b",
+      "t": "في تطبيق FilmCraft لنظام Mac، نعم. رأينا التسمية المصححة في تصديري MP4 وMOV الصامتين. اختر التنسيق أولًا. أعاد تبديل التنسيقات ضبط Captions إلى None، مع أن المعاينة ما تزال تعرض الكلمات."
+    },
+    "alt:capcut:app:filmcraft.rev.qa[0].sources[0]": {
+      "h": "af55c1df4285",
+      "t": "نتائج تصدير تسميات FilmCraft"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].q": {
+      "h": "87eb82aee8e3",
+      "t": "هل يمكنني فتح مشروع Premiere Pro مباشرة؟"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].a": {
+      "h": "14b45557e5c7",
+      "t": "يدرج FilmCraft 0.21.1 استيراد مشروع Premiere المباشر كفجوة. اطلب تصدير XML وفيديو مرجعيًا. تحققنا فقط من XML صنعه FilmCraft نفسه."
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].sources[0]": {
+      "h": "c3fca236fe17",
+      "t": "دعم مشاريع FilmCraft 0.21.1"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].sources[1]": {
+      "h": "acde47d10de8",
+      "t": "تنسيقات التبادل في FilmCraft"
+    },
+    "alt:capcut:out:concat.action": {
+      "h": "6ccb3a6371c3",
+      "t": "زيارة Concat"
+    },
+    "alt:capcut:out:kdenlive.action": {
+      "h": "6c92b940bba1",
+      "t": "زيارة Kdenlive"
+    },
+    "alt:capcut:out:shotcut.action": {
+      "h": "3dc0436583f9",
+      "t": "زيارة Shotcut"
+    },
+    "alt:capcut:compat.heading": {
+      "h": "3dbb3ee8d4fa",
+      "t": "هل يمكنك إحضار مشاريع CapCut الخاصة بك معك؟"
+    },
+    "alt:capcut:compat.body": {
+      "h": "db7a069380ed",
+      "t": "**احفظ ترجماتك منفصلة.** يقول دليل سطح مكتب CapCut اختر SRT عند التصدير إذا كان معروضًا لتسمياتك التلقائية. احتفظ بأي ملفات استوردتها أيضًا. يمكن ترك النصوص المتراكبة وبعض التسميات المستوردة خارجًا.\n\n**تحقق من الترخيص قبل إعادة استخدام موسيقى من CapCut.** احتفظ بمقاطعك الأصلية وصدّر فيديو مرجعيًا، لذا يمكنك مقارنة التحرير المعاد بناؤه.\n\n**تنتقل من Kdenlive إلى FilmCraft؟** فتحت أداة سطر أوامر FilmCraft خطًا زمنيًا واحدًا من Kdenlive مع قصاته وروابط وسائطه سليمة. كانت العناوين فارغة وتعديلات الألوان مفقودة، وأصبحت ثلاثة انتقالات تلاشيًا متقاطعًا."
+    },
+    "alt:capcut:compat.evidence": {
+      "h": "7f18f1a104d0",
+      "t": "كيفية حفظ التسميات من CapCut"
+    },
+    "alt:capcut:compat.table.takeaway": {
+      "h": "65623c923d1b",
+      "t": "احتفظ بمشروع CapCut ومقاطعه وتصدير SRT قبل إعادة بناء تحرير في مكان آخر."
+    },
+    "alt:capcut:compat.table.caption": {
+      "h": "03bdc82c93ee",
+      "t": "يغطي هذا مشروع CapCut 10.0.0 واحدًا على جهاز Mac ومشروعًا واحدًا غير مشفر على Linux صُنع بنص برمجي ولم يُفتح أبدًا في CapCut. لم نجرب المشاريع المشفرة. فتح ملف MP4 واحد من Concat في CapCut مع تسميات وفرناها منفصلة، وهو القليل جدًا لمنح درجة."
+    },
+    "alt:capcut:compat.table.col[0]": {
+      "h": "51c727f293eb",
+      "t": "مشروع CapCut"
+    },
+    "alt:capcut:compat.table.col[1]": {
+      "h": "f4cd6c706e1c",
+      "t": "ملف التسميات (SRT)"
+    },
+    "alt:capcut:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:capcut:compat.table.row[0].c[0]": {
+      "h": "33d71e260f2a",
+      "t": "يفتح بعض المشاريع"
+    },
+    "alt:capcut:compat.table.row[0].c[1]": {
+      "h": "178a301c5690",
+      "t": "يستورد ويعيد التوقيت"
+    },
+    "alt:capcut:compat.table.row[0].c[2]": {
+      "h": "8c31c63557c7",
+      "t": "اختر Open project وحدد مجلد المشروع نفسه. على جهاز Mac، فتح Concat مشروع CapCut 10.0.0 مع المقاطع الثلاثة جميعًا بالترتيب. على Linux، نجا عنوان تم تحريره من إعادة الفتح في مشروع منفصل بتنسيق CapCut أُنشئ بنص برمجي. تُترك المؤثرات والفلاتر والانتقالات والملصقات والإطارات المفتاحية والأقنعة خارجًا، ولم نجد طريقة لإعادة الخط الزمني القابل للتحرير إلى CapCut."
+    },
+    "alt:capcut:compat.table.row[1].c[0]": {
+      "h": "b7d31ce7540c",
+      "t": "لا يوجد استيراد موثق"
+    },
+    "alt:capcut:compat.table.row[1].c[1]": {
+      "h": "6d9153095205",
+      "t": "استيراد SRT موثق"
+    },
+    "alt:capcut:compat.table.row[1].c[2]": {
+      "h": "07c0b309e385",
+      "t": "لا توجد طريقة موثقة لفتح مشاريع CapCut مباشرة. يستطيع Kdenlive تصدير خط زمني كـ OpenTimelineIO لنقل التحريرات إلى الأمام."
+    },
+    "alt:capcut:compat.table.row[2].c[0]": {
+      "h": "b7d31ce7540c",
+      "t": "لا يوجد استيراد موثق"
+    },
+    "alt:capcut:compat.table.row[2].c[1]": {
+      "h": "b2f63c7d230f",
+      "t": "SRT مدعوم"
+    },
+    "alt:capcut:compat.table.row[2].c[2]": {
+      "h": "44abc5d13c03",
+      "t": "لا توجد طريقة موثقة لفتح مشاريع CapCut مباشرة. خطط لإعادة بناء تحرير غير منتهٍ من لقطات المصدر."
+    },
+    "alt:capcut:compat.table.row[3].c[0]": {
+      "h": "1169ed318490",
+      "t": "لا يوجد استيراد موثق في 0.21.1"
+    },
+    "alt:capcut:compat.table.row[3].c[1]": {
+      "h": "ba107eee7c30",
+      "t": "يستورد SRT ويحفظه"
+    },
+    "alt:capcut:compat.table.row[3].c[2]": {
+      "h": "9b72399ae7e7",
+      "t": "يجب توفير التسميات: التعرف على الكلام معطل في 0.21.1. بقيت التصحيحات قابلة للتحرير بعد إعادة الفتح في تطبيق Mac في اختبارنا."
+    },
+    "alt:capcut:cred[0].text": {
+      "h": "0f7d3194b07b",
+      "t": "«صور جوية لمضايق وأنهار في Arctic Norway» بواسطة anotherview"
+    },
+    "alt:capcut:cred[1].text": {
+      "h": "9338c0540a7d",
+      "t": "Tears of Steel، (CC) Blender Foundation"
+    },
+    "alt:capcut:cred[2].text": {
+      "h": "6d19d5249403",
+      "t": "«التقاطات الأرض الزمنية لـ Alexander Gerst (إصدار 2017 المعاد)» بواسطة وكالة الفضاء الأوروبية"
+    },
+    "alt:capcut:cred[3].text": {
+      "h": "1a6ae33b9435",
+      "t": "«Frost Waltz» بواسطة Kevin MacLeod"
+    },
+    "alt:capcut:cred[4].text": {
+      "h": "5e06ca65025e",
+      "t": "قصّت النصوص البرمجية المقاطع وصححت ألوانها وعنونتها لهذه المقارنة."
+    },
+    "alt:capcut:cred[5].text": {
+      "h": "3bbaac6f9117",
+      "t": "مقطع FilmCraft وصوره: FilmCraft لنظام Mac."
+    },
+    "orig:capcut:plans": {
+      "h": "33fe6fce48f9",
+      "t": "لدى CapCut خطة مجانية. في ديسمبر 22, 2026، رأينا Pro مدرجًا مقابل $17.99 شهريًا أو $149.99 سنويًا في زيارة واحدة ومقابل $19.99 شهريًا أو $179.99 سنويًا في أخرى. سجل الدخول للتحقق من سعرك."
+    },
+    "orig:capcut:guideLink": {
+      "h": "672d3b79a336",
+      "t": "أفضل بدائل CapCut المجانية في 2027"
+    },
+    "orig:capcut:slides[0].alt": {
+      "h": "777d50d0b7cb",
+      "t": "محرر سطح مكتب CapCut مع متزلج لوح في المعاينة، ومقاطع على اليسار، وإعدادات على اليمين، والخط الزمني في الأسفل"
+    },
+    "orig:capcut:slides[1].alt": {
+      "h": "041fc09cbb96",
+      "t": "CapCut مع تسمية توضيحية فوق امرأة تتحدث وقائمة التسميات مكبرة على اليمين"
+    },
+    "orig:capcut:ch[0].fit": {
+      "h": "766c3c92273a",
+      "t": "لقص التسجيلات الطويلة دون فقدان الجودة"
+    },
+    "orig:capcut:ch[1].fit": {
+      "h": "6cc83702008b",
+      "t": "للتحرير في متصفح سطح مكتب إذا كنت مرتاحًا لاستخدام نسخة تجريبية"
+    },
+    "orig:capcut:ch[2].fit": {
+      "h": "fb2893e3e94f",
+      "t": "لمحرر كامل على Linux"
+    },
+    "orig:capcut:ch[3].fit": {
+      "h": "8766844a389f",
+      "t": "إذا أردت متابعة إعادة كتابة محرر متصفح. إصداره العامل السابق مؤرشف"
+    },
+    "orig:capcut:ch[4].fit": {
+      "h": "e9fb167cfa5b",
+      "t": "لأنظمة Windows أو Linux أو أجهزة Mac بمعالج Intel. يقول المشروع إن إصدار Apple silicon الخاص به ما يزال يحتاج إلى عمل"
+    },
+    "orig:capcut:st:concat-correct-captions.heading": {
+      "h": "b065e0584a4c",
+      "t": "هل تنجو إصلاحات التسميات من إعادة الفتح؟"
+    },
+    "orig:capcut:st:concat-correct-captions.body": {
+      "h": "033ea6b9b12f",
+      "t": "أساء Concat سماع كلمتين، وأصلح Replace all كلتيهما. كبّرنا سطرًا واحدًا ووضعنا خلفية شفافة خلفه. **بقي كلا التغييرين موجودين عندما أعدنا فتح المشروع.** يحمل تصدير SRT منفصل الكلمات والتوقيت المصححين."
+    },
+    "orig:capcut:st:concat-correct-captions.img[0].alt": {
+      "h": "01b75c0dab6b",
+      "t": "الكلمة المصححة «universe» بخط أكبر على شريط داكن شفاف عبر الصاروخ"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[0]": {
+      "h": "18d527adde4c",
+      "t": "Beyond the Cape، صُنع على Linux من صور في المجال العام بواسطة "
+    },
+    "orig:capcut:st:concat-correct-captions.credit[1]": {
+      "h": "afd623b14815",
+      "t": "SpaceX"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[2]": {
+      "h": "6201111b83a0",
+      "t": " و"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[3]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[4]": {
+      "h": "0e7c34d68a4a",
+      "t": ". بالنسبة للصوت استخدمنا FFmpeg لتحريك الصور وتوليد الصوت، ثم أضفنا موسيقانا الخاصة."
+    },
+    "cmp:capcut:gridIntro": {
+      "h": "730e0de8a897",
+      "t": "**يستطيع Concat تحويل الكلام إلى تسميات يمكنك تصحيحها على جهازك.** يحتاج FilmCraft 0.21.1 إلى توفيرك الكلمات، على سبيل المثال في ملف SRT. إذا بدأت بالقوالب، فإن معرض CapCut الكامل على الهواتف."
+    },
+    "cmp:capcut:takeaway": {
+      "h": "3170c7323fd5",
+      "t": "**ابقَ مع CapCut** إذا بدأت التحريرات على iPhone أو بنيت فيديوهات حول قوالب هاتفه. تحقق من عناصر Pro قبل إنهاء التحرير.\n\n**انتقل إلى Concat** للفيديوهات القصيرة مع التسميات. يوضح دليله كيفية تحويل الكلام إلى عناوين منسقة على جهازك الخاص. جرب تصديرًا قصيرًا أولًا بينما التطبيق في النسخة التجريبية.\n\n**اختر Kdenlive** للمقابلات حيث تريد مطابقة الألوان بين اللقطات وتوقيت كل ترجمة مقابل الصوت. خصص وقتًا لتعلم اللوحات. يقول دليله إن التسميات التلقائية تحتاج أيضًا إلى Python.\n\n**اختر Shotcut** للتعديلات الأساسية على حاسوب محمول أقدم. يبلغ بعض المراجعين عن نتائج جيدة على أجهزة أقدم. جرب مقطعًا بالمؤثرات التي تخطط لاستخدامها قبل الالتزام بمشروع كامل.\n\n**اختر FilmCraft** إذا كنت تعرف تخطيط Premiere Pro وتصنع فيديوهات قصيرة. لا تعتمد عليه بعد للخطوط الزمنية من محررات أخرى. لم يفتح أي من الخطوط الزمنية الـ 12 المصدرة من Premiere بشكل صحيح في إصدار ويب FilmCraft، واختفت العناوين في رحلة ذهاب وعودة XML وAAF عبر أداة سطر الأوامر الخاصة به."
+    },
+    "cmp:capcut:method": {
+      "h": "84e26f64dc9f",
+      "t": "استخدمنا وثائق CapCut وتقارير المستخدمين لهذه المقارنة. صور CapCut هي صور CapCut نفسها، من صفحة Mac App Store الخاصة به. قصصنا العناوين الرئيسية ولم نتحقق منها مقابل الإصدار الحالي. على جهاز Mac فتحنا المشاريع الثلاثة نفسها في Concat 0.2.14 وKdenlive 26.12 وShotcut 26.11.15 وتطبيق FilmCraft 0.21.1 المستقل لنظام Mac. بنتها نصوص برمجية، باستخدام اتصال مساعد Concat وأداة سطر أوامر FilmCraft. تحققنا من التأطير العمودي والتلاشيات المتقاطعة في النوافذ. جاءت الترجمات المعروضة في Concat وKdenlive وShotcut وFilmCraft من Tears of Steel. لم نقارن دقة التعرف على الكلام.\n\nعلى Mac، قال معرض Concat «No templates yet» وعرض حفظ مشروع كقالب. رأينا عجلات ومنحنيات ألوان في لوحة Adjust الخاصة بـ Concat ولم نجد نطاقات عرض. في Kdenlive رأينا العجلات والنطاقات معًا، بالإضافة إلى أدوات إزالة الضوضاء والتثبيت. تحققنا أيضًا من قوالب FilmCraft وحررنا ترجمة SRT في تطبيق Mac الخاص به.\n\nفي تحقق منفصل على Linux (Debian 13.7)، استخدمنا نافذة Concat 0.2.14 لنسخ تعليق اصطناعي واستيراد الترجمات وتصديرها وتحريك قص وإضافة تلاشي وتصدير فيديو عمودي. طبقنا منحنى سرعة Hero على التعليق وMontage على الفيديو. جربنا مفتاح اللون على سماء زرقاء وشغلنا تقليل الضوضاء، لكن لم نتمكن من سماع الصوت. أكد Concat حفظ قالب على Linux. لم نجرب إعادة استخدامه.\n\nعلى Linux وضعنا حلقة فوق فلفل متحرك. بقيت الحلقة ثابتة بينما تحرك الفلفل. تحققنا من عناصر تحكم العنوان والملصق والقناع والمصدر المنشور. غيّر Tracking تباعد الحروف. وجدنا إطارات موضع مفتاحية يدوية ولا تتبع تلقائي للهدف.\n\nولّد نص برمجي باستخدام pycapcut مشروعًا واحدًا غير مشفر بتنسيق CapCut. لم نفتحه أبدًا في CapCut. في Concat على Linux، فتحنا مجلد المشروع وغيّرنا حجم العنوان وحفظنا وأعدنا فتح التحرير. لم نجد طريقة لتصدير الخط الزمني القابل للتحرير مرة أخرى إلى CapCut. لم نجرب المشاريع المشفرة أو مقارنة النتيجة بالأصل في CapCut.\n\nفتحنا مجلد مشروع CapCut 10.0.0 في Concat 0.2.14 على جهاز Mac. ظهرت المقاطع الثلاثة جميعًا بالترتيب، مع قصات عند 6 و12 ثانية. حذفنا المقطع الأوسط وحفظنا. ترك ذلك فجوة مدتها ست ثوانٍ في الخط الزمني ذي 18 ثانية. لم نعد فتحه بعد التحرير أو اختبار إرساله مرة أخرى إلى CapCut.\n\nعلى جهاز Mac جربنا مشروعي CapCut في Shotcut 26.11.15، واحد حفظ على Mac وآخر على Windows. لم يفتح أي منهما من نافذة Open File أو عند إسقاطه على الخط الزمني.\n\nيثبت Get إصدار ويب FilmCraft 0.21.1. شغلناه خارج تطبيق سطح المكتب في Chrome 159.0.8154.113 على macOS 26.6.2. بنينا أيضًا 20 خطًا زمنيًا من Premiere بنص برمجي، وصدّرنا أول 12 من Premiere Pro، واختبرناها في إصدار ويب FilmCraft وفي Kdenlive. في FilmCraft لم يفتح أي منها بشكل صحيح: فتحت الخطوط الزمنية لكن بقيت مقاطعها مفقودة، حتى بعد استخدام أمر Locate في FilmCraft للعثور عليها. بالنسبة إلى Kdenlive، قارنا كل خط زمني بصورة Premiere فور فتحه. بدت تسعة خاطئة بالفعل، لذا فشلت ولم نفتحها في Premiere مرة أخرى. في الباقية، حركنا قصة واحدة في نافذة Kdenlive على جهاز Mac، وصدّرنا الخط الزمني وفتحناه في Premiere مرة أخرى. إذا رأينا أي تغيير آخر هناك، فشل. الاختلاف الذي يمكننا العثور عليه داخل الملف فقط لم يُحسب. قارنت نماذج الذكاء الاصطناعي الصور. أعدنا ثلاثة من ملفات Kdenlive إلى Premiere. لم تعمل مواقع المقاطع في ملفات Kdenlive، حتى على جهاز Mac الذي صنعها، لذا كان علينا توجيه Premiere إلى المقاطع مرة أخرى. لم نحسب ذلك فشلًا. كان هذا استيراد وتصدير OpenTimelineIO في Kdenlive 26.12.0 مع خطوطنا الزمنية الـ 12. لم يعد أي من الخطوط الزمنية الـ 12 التي صدّرناها من Premiere بشكل صحيح بعد تحرير صغير في Kdenlive. بدت تسعة خاطئة عندما فتحها Kdenlive، وفشلت الثلاثة الأخرى فقط عند العودة في Premiere، حيث كانت لقطاتها أصغر. منحنا FilmCraft نصف نقطة لتبادل الخطوط الزمنية. في تحققنا النصي البرمجي على جهاز Mac، استوردنا ملف OpenTimelineIO مدته ثماني ثوانٍ صنعناه بأنفسنا. احتفظ FilmCraft بالقصة عند أربع ثوانٍ لكنه لم يتمكن من ربط المقطعين، حتى عندما حمّلناهما أولًا. لم نختبر رحلة ذهاب وعودة إلى Premiere في هذا التحقق. يستطيع FilmCraft استيراد تسميات SRT وحفظها كملف SRT منفصل. في إصدار الويب، احتفظ MP4 وMOV المصدرين بالتسميات والصوت معًا.\n\nفي Concat وKdenlive وShotcut تحققنا من العلامات المائية في بداية ووسط ونهاية فيلم السفر ذي 34.8 ثانية. استخدمنا أيضًا أداة سطر أوامر FilmCraft لفتح ملف OpenTimelineIO واحد من Kdenlive، وحفظ وإعادة فتح تحريرنا كـ XML وAAF. قسنا CapCut وShotcut منفصلين عن تحققات الميزات هذه. تأتي ادعاءات الميزات الأخرى من الوثائق المرتبطة ما لم يصف الصف تحققًا منفصلًا.\n\nبالنسبة إلى التطوير، عددنا الأشهر مع إصدار عام مؤرخ من ديسمبر 2025 حتى نوفمبر 2026. لدى Concat ثلاثة أشهر كاملة مسجلة ولدى FilmCraft شهر واحد. لم نتمكن من التحقق من تواريخ إصدارات سطح مكتب CapCut. ليس لدى Kdenlive مخطط لتغييرات الكود، لأن النسخة العامة التي قرأناها على GitHub هي مرآة."
+    },
+    "cmp:capcut:row:captions.note": {
+      "h": "bf26faf62e2c",
+      "t": "يوثق CapCut التسميات التوضيحية التلقائية، لكن بعض الخيارات تحتاج إلى Pro، ولم نتحقق من التسميات التلقائية في خطته المجانية. ينسخ Concat على جهازك، مع كلمات قابلة للتصحيح. يوفر Shotcut نموذج كلام للتنزيل. يتطلب Kdenlive أيضًا Python. لدى FilmCraft 0.21.1 التعرف على الكلام معطلًا."
+    },
+    "cmp:capcut:row:vertical.note": {
+      "h": "623341f0f064",
+      "t": "تفتح المشاريع العمودية في كل بديل. يبدّل Concat أيضًا مشروعًا بين بورتريه ومربع وأفقي، ويصدّر فيديو عموديًا."
+    },
+    "cmp:capcut:row:steady.note": {
+      "h": "87acc10149a0",
+      "t": "يصف صانعو FilmCraft مثبته بأنه ثنائي الأبعاد. رأينا أداة التثبيت في Kdenlive لكن لم نقس مقدار الاهتزاز الذي أزالته."
+    },
+    "cmp:capcut:row:noise.note": {
+      "h": "3cb2c03a9a12",
+      "t": "يوثق Concat تنظيف الصوت بـ Reduce noise؛ لم نتمكن من سماع النتيجة. لدى Kdenlive مؤثر إزالة ضوضاء. ترك DeNoise في إصدار ويب FilmCraft 0.21.1 هسهسة أقل في الوقفات على أصوات اصطناعية؛ لم يُختبر الكلام الحقيقي هناك."
+    },
+    "cmp:capcut:row:cutout.note": {
+      "h": "2a1ecc8755ed",
+      "t": "يدعو دليل Kdenlive إلى Python وتنزيل منفصل. لم نجد قصًا تلقائيًا في فلاتر Shotcut. يدرج صانعوه إزالة الخلفية كمخطط لها. يدرج FilmCraft ذلك كفجوة في 0.21.1."
+    },
+    "cmp:capcut:row:dissolves.note": {
+      "h": "103e2f3a1acd",
+      "t": "تفتح التلاشيات المتقاطعة وتصدّر في كل بديل، مع امتزاج اللقطات في التصدير. يصف CapCut المؤثر كتلاشي."
+    },
+    "cmp:capcut:row:watermark.note": {
+      "h": "b2cd5f2080e1",
+      "t": "يقول CapCut إن تصدير ويب 4K مجاني قد يحمل علامة مائية. لم نرَ أيًا في تصديرات سطح المكتب لدينا من Concat وKdenlive وShotcut، ولا في تصدير 720p مجاني من إصدار ويب FilmCraft 0.21.1."
+    },
+    "cmp:capcut:row:templates.note": {
+      "h": "352088a718c5",
+      "t": "يوفر CapCut معرضه الكامل على الهواتف وقوالب رسمية على سطح المكتب. كان معرض Mac في Concat فارغًا، وحفظ مشروع كقالب مؤكد على Linux؛ إعادة استخدام واحد لم تُجرب. يوفر Kdenlive عناوين قابلة لإعادة الاستخدام، ولدى Shotcut نص متحرك وانتقالات، ولدى FilmCraft قوالب رسومات."
+    },
+    "cmp:capcut:row:phone.note": {
+      "h": "34c820afb81b",
+      "t": "تدرج متطلبات نظام Concat نظام Android وتقول إن إصدارات iPhone توقفت بعد 0.2.12. وجدنا تنزيلات سطح مكتب فقط لـ Kdenlive وShotcut وFilmCraft 0.21.1."
+    },
+    "cmp:capcut:row:keyframes.note": {
+      "h": "844f0c7989c1",
+      "t": "يحرك Concat المقياس والموضع الأفقي لإجراء قص صورة أثناء تشغيل اللقطة."
+    },
+    "cmp:capcut:row:ramps.note": {
+      "h": "3185433f5d0d",
+      "t": "يختصر منحنى سرعة Hero في Concat التعليق ويحرّك التسميات معه. يختصر منحنى Montage مقطعًا ويمكنه ترك فجوة قبل المقطع التالي، لذا القصة التالية تحتاج إلى التحقق بعد تغيير السرعة. في اختبارنا، لم يبطئ إصدار ويب FilmCraft 0.21.1 مقطعًا تدريجيًا من 100% إلى 25% على مدى ثماني ثوانٍ: لعب المعاينة وتصدير MOV بسرعة عادية."
+    },
+    "cmp:capcut:row:color.note": {
+      "h": "8dfaf41fe184",
+      "t": "لدى لوحة Adjust في Concat عجلات Lift وGamma وGain، لكن لا نطاقات عرض. يوثق CapCut العجلات، مع عدم تأكيد نطاقات العرض هناك أيضًا. لدى Kdenlive كلتا الأداتين. لدى Shotcut وFilmCraft نطاقات عرض، مع عجلات في وثائق كل صانع."
+    },
+    "cmp:capcut:row:tracking.note": {
+      "h": "9d3e2f1add8d",
+      "t": "يغيّر Tracking في Concat المساحة بين الحروف؛ لم نجد طريقة لجعل ملصق أو عنوان أو قناع يتبع هدفًا متحركًا، لذا استخدم إطارات موضع مفتاحية. يظهر كود FilmCraft تتبع قناع، لكن عنوانًا يتبع المسار نفسه غير مؤكد."
+    },
+    "cmp:capcut:row:green.note": {
+      "h": "9e188b871d17",
+      "t": "يغطي دليل Concat الشاشات الخضراء؛ ترك مفتاح لونه خطوطًا حول الأبراج على سماء زرقاء غير مستوية، والشاشة الخضراء نفسها لم تُجرب هناك. أزال Ultra Key في إصدار ويب FilmCraft 0.21.1 خلفية خضراء مسطحة من شكل مرسوم في المعاينة وتصدير MOV، مع حافة حادة سليمة وحافة ناعمة ضيقة مع صبغة خفيفة. لم يُختبر الشعر والإضاءة غير المستوية."
+    },
+    "cmp:capcut:row:tts.note": {
+      "h": "093c25817575",
+      "t": "يصف دليل Kdenlive تحويل الكلام إلى نص. لم نتمكن من التحقق من العكس في قوائمه أو وثائقه."
+    },
+    "cmp:capcut:row:srt.note": {
+      "h": "a6dff8602cd6",
+      "t": "تدرج مساعدة CapCut استيراد SRT على سطح المكتب والويب فقط. يستورد Concat الترجمات ويعيد توقيتها ويصدّر التسميات المصححة؛ الأسطر غير المستخدمة تحتاج إلى تقصير قبل التصدير، وملف ترجمة أطول من اللقطات يترك تسميات فوق الأسود في النهاية. يستورد إصدار ويب FilmCraft 0.21.1 التسميات ويحفظ كليهما في ملف SRT جديد."
+    },
+    "cmp:capcut:row:exchange.note": {
+      "h": "4c29fb8a96dd",
+      "t": "على جهاز Mac، فتح Concat مشروع CapCut 10.0.0 مع المقاطع الثلاثة جميعًا بالترتيب. على Linux، نجا عنوان تم تحريره من إعادة الفتح في مشروع منفصل بتنسيق CapCut أُنشئ بنص برمجي. لم نجد طريقة لإرجاع الخط الزمني القابل للتحرير إلى CapCut. يصدّر Shotcut قائمة قصات. يدرج دليل Kdenlive استيراد وتصدير OpenTimelineIO. لم تنجَ أي من خطوط Premiere الزمنية الـ 12 لدينا من تحرير صغير في Kdenlive سليمة، ولم يفتح أي منها بشكل صحيح في إصدار ويب FilmCraft، حيث بقيت المقاطع غير مربوطة. فتح تصدير من Kdenlive في أداة سطر أوامر FilmCraft مع عناوين فارغة وألوان مفقودة؛ العكس لم يُجرب."
+    },
+    "cmp:capcut:fb[0].love": {
+      "h": "08c0783fff5e",
+      "t": "**كيف يبدو وما تحصل عليه مجانًا.** يقول أحد الأشخاص إنه لا يوجد محرر فيديو استخدمه بواجهة أفضل."
+    },
+    "cmp:capcut:fb[0].miss": {
+      "h": "24b453b9877e",
+      "t": "**أدوات تطبيق الهاتف على الحاسوب.** يقول أحد الأشخاص إن تطبيق سطح المكتب يفتقد الكثير منها."
+    },
+    "cmp:capcut:fb[0].q[0].text": {
+      "h": "f0a39a9f37c4",
+      "t": "برأيي فيه أفضل واجهة مستخدم لأي برنامج تحرير فيديو استخدمته"
+    },
+    "cmp:capcut:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:capcut:fb[0].q[1].text": {
+      "h": "b70bff7123e9",
+      "t": "مندهش من الأداة عالية الجودة التي تحصل عليها مجانًا"
+    },
+    "cmp:capcut:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:capcut:fb[0].q[2].text": {
+      "h": "9dfb75f581eb",
+      "t": "موقع CapCut على الويب سيئ، وتطبيق سطح المكتب الخاص به يفتقد الكثير من الميزات التي يمتلكها تطبيق الجوال"
+    },
+    "cmp:capcut:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:capcut:fb[1].love": {
+      "h": "a0453c070f3f",
+      "t": "أشاد أحد المحررين بـ **مدى خفة Concat** على الأجهزة الأقدم."
+    },
+    "cmp:capcut:fb[1].miss": {
+      "h": "533921031fb8",
+      "t": "أراد المحرر نفسه **المزيد من الرسوم المتحركة والانتقالات** للفيديوهات الاجتماعية."
+    },
+    "cmp:capcut:fb[1].q[0].text": {
+      "h": "eca8f1422328",
+      "t": "سريع جدًا وخفيف ويعمل بسلاسة حتى على الأجهزة القديمة"
+    },
+    "cmp:capcut:fb[1].q[0].source": {
+      "h": "f911e414cf6b",
+      "t": "GitHub"
+    },
+    "cmp:capcut:fb[2].love": {
+      "h": "a18772e726d5",
+      "t": "يحب الناس أن Kdenlive يمنحهم **مساحة للنمو**. استخدمه أحدهم لصنع حفنة من الأفلام الوثائقية سنويًا منذ سبع سنوات."
+    },
+    "cmp:capcut:fb[2].miss": {
+      "h": "c2b6917d37e0",
+      "t": "يبلغ بعض المحررين عن **أعطال وتشغيل متقطع** مع المؤثرات. قال أحدهم إنه مرت مدة طويلة منذ آخر عطل له."
+    },
+    "cmp:capcut:fb[2].q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "إنه أكثر قدرة بكثير من المحررات الأساسية مثل iMovie، لكن ليس لديه منحنى تعلم مرهق"
+    },
+    "cmp:capcut:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:capcut:fb[2].q[1].text": {
+      "h": "78e1d259aba5",
+      "t": "حتى إضافة أبسط المؤثرات ستسبب عرض شرائح عند التمرير وأثناء التشغيل العادي في نافذة المعاينة."
+    },
+    "cmp:capcut:fb[2].q[1].source": {
+      "h": "1f1566a75043",
+      "t": "Hacker News, 2026, باستخدام Linux"
+    },
+    "cmp:capcut:fb[3].love": {
+      "h": "082c65c60cea",
+      "t": "يبلغ بعض المحررين أن **Shotcut يعمل جيدًا على حواسيب محمولة أقدم**. استخدم أحدهم MacBook Pro من 2014."
+    },
+    "cmp:capcut:fb[3].miss": {
+      "h": "0520ba070785",
+      "t": "يريد الناس **بداية ألطف وأعطالًا أقل**. وجد أحد المراجعين Shotcut معقدًا قليلًا دون دليل تعليمي، وأبلغ آخر عن تجميد متكرر."
+    },
+    "cmp:capcut:fb[3].q[0].text": {
+      "h": "b8489dee69fb",
+      "t": "عمل جيدًا على جهاز MacBook Pro من 2014"
+    },
+    "cmp:capcut:fb[3].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:capcut:fb[3].q[1].text": {
+      "h": "2db9ffb04aa8",
+      "t": "تجميد وتعطل متكرر!"
+    },
+    "cmp:capcut:fb[3].q[1].source": {
+      "h": "7d4eb243f324",
+      "t": "متجر تطبيقات Linux، مايو 2026"
+    },
+    "cmp:capcut:fb[4].love": {
+      "h": "d9d86a00a138",
+      "t": "يقول أحد المحررين إنه واجه **لا مشاكل** في تحرير الفيديو به."
+    },
+    "cmp:capcut:fb[4].q[0].text": {
+      "h": "59e0fe01512f",
+      "t": "أستخدم filmcraft لتحرير الفيديو ولم أواجه أي مشاكل."
+    },
+    "cmp:capcut:fb[4].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:capcut:fb[4].q[1].text": {
+      "h": "d68db876cfe1",
+      "t": "ما زلت أستخدم Davinci Resolve Studio لأن Filmcraft ليس متقدمًا مثل Photocraft"
+    },
+    "cmp:capcut:fb[4].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:capcut:fb[4].q[2].text": {
+      "h": "f9af7c0eca67",
+      "t": "لكن مهما حاولت، لم أتمكن من جعل FilmCraft يعيد ربط الوسائط، رغم مربع حوار Relink الذي يبدو مألوفًا جدًا."
+    },
+    "cmp:capcut:fb[4].q[2].source": {
+      "h": "256e33c60395",
+      "t": "ProVideo Coalition"
+    },
+    "cmp:capcut:trial.pgn": {
+      "h": "825229a3be01",
+      "t": "قسنا الفتح حتى توقفت الشاشة عن التغيير. اختفت رسالة «Opening» في Shotcut بعد 4.5 إلى 5 ثوانٍ من ظهور المشروع. دون ذلك الانتظار، عرض Shotcut المشروع في 0.39 ثانية مقابل 1.18 ثانية لـ CapCut. استبعاد تلك الرسالة وأيقونة تحويم على مصغر مقطع بعد الاستيراد في CapCut يغير الدرجات إلى B لـ CapCut وC لـ Shotcut. فتحنا مشروعًا مدته عشر دقائق، واستوردنا عشرة مقاطع وموسيقى، وقفزنا إلى ثمانية أماكن في الفيلم ذي عشر دقائق وصدّرنا فيلمًا مدته دقيقة واحدة. قسنا CapCut وShotcut وKdenlive بهذه الطريقة."
+    },
+    "cmp:capcut:trial.scope": {
+      "h": "262b1f0c6179",
+      "t": "قسنا الفتح حتى توقفت الشاشة عن التغيير. اختفت رسالة «Opening» في Shotcut بعد 4.5 إلى 5 ثوانٍ من ظهور المشروع. دون ذلك الانتظار، عرض Shotcut المشروع في 0.39 ثانية مقابل 1.18 ثانية لـ CapCut. استبعاد تلك الرسالة وأيقونة تحويم على مصغر مقطع بعد الاستيراد في CapCut يغير الدرجات إلى B لـ CapCut وC لـ Shotcut."
+    },
+    "cmp:capcut:trial.summary": {
+      "h": "7a8cb7e026a2",
+      "t": "كان CapCut الأسرع في المهام الأربع جميعًا التي قسناها. استغرق Kdenlive أطول وقت لاستيراد عشرة مقاطع ومقطع صوتي وللقفز بين نقاط في تحرير مدته عشر دقائق. استغرق القفز أكثر من نصف ثانية في Kdenlive وأقل بكثير من عُشر ثانية في CapCut. استغرق تصدير فيلم مدته دقيقة واحدة حوالي تسع ثوانٍ في كل من Kdenlive وShotcut وحوالي خمس في CapCut. عرض Shotcut المشروع أسرع من CapCut عند الفتح، لكن رسالة «Opening» الخاصة به بقيت لثوانٍ عدة. يشمل وقت فتح Shotcut تلك الرسالة. لم نتحقق متى سيقبل أي من المحررات النقرة التالية."
+    },
+    "cmp:capcut:trial.method": {
+      "h": "083bfb78bcc9",
+      "t": "ديسمبر 24, 2026 · اختبرنا CapCut 10.0.0 وShotcut 26.11.15 على جهاز Mac mini مستأجر مزود بـ M4 و16 GB، وmacOS 26.6.2. أعد وكلاء ذكاء اصطناعي الاختبار وشغلوه. استخدمنا عشرة مقاطع مولدة مدة كل منها دقيقة بدقة 1080p بمعدل 25 إطارًا في الثانية، لكل منها لونه وكتل بيضاء ونغمات خاصة به، بالإضافة إلى مقطع صوتي WAV مدته عشر دقائق: 11 ملفًا، 661.68 MB في المجمل. في كل تطبيق بنينا التحرير نفسه يدويًا، مع المقاطع متتالية والموسيقى وعنوان واحد. صدّرنا دقيقته الأولى. ثلاث جولات. ذهب CapCut أولًا في الجولتين 1 و3، وShotcut في الجولة 2. قبل كل مهمة أعدنا المشروع والإعدادات وبدأنا التطبيق مرة أخرى. بدء تشغيله ليس في الأوقات. يجمع كل وقت انتطارات التطبيق نفسه، دون الوقفات بين نقراتنا. بالنسبة إلى الفتح، بدأ المؤقت مع النقرة الأولى على المشروع الحديث. بالنسبة إلى القفزات، نجمع ثمانية انتظارات، كل منها من نقرة على الخط الزمني حتى تتوقف المعاينة عن التغيير. عمل المؤقت حتى لا يتغير شيء بعد في المنطقة التي شاهدناها. بالنسبة إلى التصدير، عمل حتى آخر تغيير في الملف المنتهي. كان لدى المعاينتين الحجم نفسه، 628 × 353 نقطة، بجودة كاملة ودون ملفات بديلة أصغر. استخدمنا CapCut دون تسجيل دخول. كان الترميز وفك الترميز بالأجهزة مشغلين في كلا التطبيقين. لدى CapCut هما مشغلان افتراضيًا. في Shotcut كلاهما متوقف افتراضيًا، وشغلناهما. كان كلا التصديرين 1080p H.264 بمعدل 25 إطارًا في الثانية، مضبوطين على 20 Mb/s، مع صوت 44.1 kHz. باستثناء الصوت، بلغ متوسط الفيديو 17.357 إلى 17.360 Mb/s عبر تصديرات CapCut الثلاثة و19.001 Mb/s في كل تصدير Shotcut. تحققنا من طول وصور وصوت كل ملف، لكن لم نقارن جودة الصورة. شمل النقر المزدوج في Shotcut لفتح المشروع 60 ms بين النقرات. اخترنا إعدادات التصدير مسبقًا، وهو ما قد يكون ساعد Shotcut بفتح لوحة التصدير الخاصة به مسبقًا. في CapCut بدأ المؤقت مع اختصار نافذة التصدير، وفي Shotcut مع النقر على علامة Export. العنوان أصغر وأخفض في Shotcut، لأننا احتفظنا بنمط كل تطبيق الافتراضي. ظهر مشروع Shotcut قبل أن تختفي رسالة «Opening» الخاصة به. أضافت الرسالة 4.53 إلى 5.03 ثانية عبر التجارب الثلاث. في CapCut، بقيت علامة زائد على مصغر مستورد مرئية لمدة 55 إلى 67 ملي ثانية إضافية. عددنا كلا التغييرين. تحقق قارئ منفصل لم يرَ أي درجات من تسلسلات الفتح الـ 12 وتسلسلات الاستيراد النهائية جميعًا. طابق المؤقت الإطار النهائي للقارئ في الـ 12 جميعًا. استبعاد رسالة «Opening» وعلامة الزائد عند التحويم يعطي CapCut 80.27 (B) وShotcut 59.84 (C). استخدام أقدم صورة مكتملة للقارئ للخطوات الـ 12 جميعًا، بما في ذلك قبل أن تصبح معاينة CapCut حادة، يعطي أيضًا B وC. في الاستيراد، قسنا نافذة الملف حتى وقفت قائمة الملفات الـ 11 جميعًا ثابتة، والنقرة على الملف الأول حتى تم تحديده. لم يُقَس وضع علامة على الملفات الـ 11 جميعًا في أي تطبيق. قبل الجولة المعدودة الأولى، راجع قائد الاختبار الصور وضيّق كلا التحققين إلى صفوف الملفات الـ 11 نفسها في كل تطبيق. بعد التحديد الأول، تغير ركن من النافذة لاحقًا في 4 من 7 تجارب CapCut ولا شيء من 7 تجارب Shotcut. في إحدى تلك التجارب الأربع، تحركت أيضًا خطوط فاصلة. استبعاد تلك التغييرات قد يفضل CapCut. أصبح زران في تلك النافذة، «Import» في CapCut و«New Folder» في Shotcut، نشطين بعد ظهور القائمة بقليل. لم نعد ذلك، لأن الخطوة التالية لا تستخدمهما. كان وكيل الذكاء الاصطناعي الذي اقترح التغيير قد رأى بالفعل أوقات ممارسة Shotcut لقائمة Playlist وAdd Files، بالإضافة إلى المدة التي أظهرها Shotcut لتصدير اختبار منفصل. لم يرَ أي أوقات CapCut أو نتائج معدودة. اتخذ قائد الاختبار القرار، وحسب مراجعون منفصلون الدرجات. تعطل Shotcut أثناء الإغلاق في عمليات الإعداد الـ 13 جميعًا حيث أوقفناه مع مشروع فيديو مفتوح. لم يتعطل في الـ 11 حيث أغلقنا المشروع أولًا. لذا في كلا التطبيقين أغلقنا المشروع قبل الإيقاف، خارج الأوقات. لم نكتشف أعطالًا في الجولات المعدودة. لا يمكننا تمييز عطل أثناء الإغلاق عن إيقاف عادي في CapCut بموثوقية Shotcut نفسها، لذا قد نكون فاتنا بعضها هناك. في CapCut أيضًا نقرنا على بقعة فارغة في شريط العنوان قبل إغلاق المشروع، لأن نافذة إضافية صغيرة أخذت لوحة المفاتيح. ذلك ليس في الأوقات. بعد الاستيراد، يجب حفظ مشروع Shotcut يدويًا. ذلك ليس في الأوقات. بعد التصدير، يستمر CapCut بنفسه مع نسخة عمودية. يبدأ ذلك بعد انتهاء ملفنا وليس في الأوقات. قبل أن يفتح أي شخص الأوقات المعدودة، وضع وكيل ذكاء اصطناعي آخر، لم يعرف الأوقات ولا إجابات مؤقتنا، علامة على نهاية خطوات الممارسة الـ 29 جميعًا من الصور. وافق مع المؤقت في كل منها. قبل أن يفتح أي شخص الأوقات المعدودة، راجع نموذج ذكاء اصطناعي ثانٍ برنامج الاختبار والتغييرين على اختبار الاستيراد. يتجاهل المؤقت اختلافات الألوان الصغيرة جدًا، حتى 6 من 255 مستوى. تحققنا مما سيحدث إذا استغرق كل خطوة بصرية 17 أو 57 ملي ثانية إضافية في أي تطبيق أو كليهما. لم تتغير أي درجة. أوقفنا التحديثات التلقائية في إعدادات Mac الخاصة، لكن إدارة الشركة المؤجرة تبقي فحوص التحديث والتنزيلات مشغلة. لم يعمل أي فحص تحديث أثناء الجولات المعدودة. أثناء التصدير، قام CapCut بعمل خلفي مدته 2.62 و2.61 و2.60 ثانية بين خطواتنا في الجولات 1 و2 و3. ذلك الوقت خارج الدرجة. لم نقس أيًا منه في المهام الأخرى أو في Shotcut. منح 0.10 ثانية لكل إجراء بدلًا من كل مهمة سيترك الدرجتين دون تغيير. قسنا Kdenlive 26.12.0 في ديسمبر 25, 2026، على Mac mini الذي شغل CapCut 10.0.0 وShotcut 26.11.15 في اليوم السابق، مع المشروع والمقاطع وإعدادات التصدير نفسها. قام بكل مهمة ثلاث مرات ويُحسب الوقت الأوسط. بالنسبة إلى التطبيقين الآخرين، عُشر ثانية لكل مهمة مجاني، وبالنسبة إلى القفزات عُشر ثانية لكل قفزة. تحقق قارئ منفصل من صور ممارسة Kdenlive دون رؤية الأوقات. لم ننتظر Kdenlive لينهي رسم الموجة الصوتية، وهو ما يقوم به في الخلفية. في CapCut وShotcut كان ذلك جزءًا من المنطقة التي شاهدناها. إذا كان فتح المشروع قد حُسب حتى رسم الموجة الصوتية، 8.4 ثانية في الأطول، لحصل Kdenlive على 22.9، وما يزال D. في الاستيراد، يعمل المؤقت حتى تختفي ملاحظة تحميل Kdenlive. كانت المقاطع في القائمة قبل ذلك بـ 4.6 ثانية على الأقل. دون تلك الملاحظة ونافذتين ما تزالان تتحركان، يستغرق الاستيراد 4.0 ثانية والتصدير 8.6، ويحصل Kdenlive على 33.2، وما يزال D. مع كلا التغييرين معًا يحصل على 28.2، وهو D. في Kdenlive نقرنا OK لاستيراد الملفات، وتلك النقرة تُحسب. لم يُقَس وضع علامة على الملفات الـ 11 جميعًا في أي تطبيق. ترك أي جولة واحدة خارجًا لا يغير أي حرف. يحصل Kdenlive على 27.0 إلى 27.1. وافق القارئ مع مؤقتنا في 10 من 13 خطوة ممارسة في Kdenlive وحصل على كلا مجلدي التحقق بشكل صحيح. في الثلاث الأخرى انتظر المؤقت ملاحظة التحميل أو نافذة متحركة، كما أعلاه. استخدمت البرامج الأخرى 6.1% كحد أقصى من المعالج، ولم تكن التطبيقات أبعد من 5.0 نقاط أبدًا. لم نسجل مقدار وقت المعالج الذي استهلكته تحققاتنا الخاصة في هذا الاختبار. استبعدنا سلسلتين توقفتا قبل أي جولة معدودة، لأن Kdenlive كان ما يزال يرسم صور المقاطع أو الموجة الصوتية عندما التقطت أداتنا صورة المقارنة الخاصة بها. كان ذلك إعدادنا. لم يتعطل Kdenlive في الجولات المعدودة. بالنسبة إلى CapCut وShotcut، ضُبط المؤقت ليتوقف إذا تولى تطبيق آخر، لكن لم نسجل ما إذا كان شيء غطى النافذة لفترة وجيزة. بالنسبة إلى Kdenlive، لم نسجل ما إذا كان شيء غطى النافذة لفترة وجيزة."
+    },
+    "gr:alternatives/capcut:CapCut:Compatibility.s": {
+      "h": "a1031b091935",
+      "t": "لم نتحقق من كيفية صمود التحريرات على الفيديوهات المصدرة والتسميات عندما تعود الملفات إلى CapCut."
+    },
+    "gr:alternatives/capcut:CapCut:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/capcut:CapCut:Development.s": {
+      "h": "56421352e620",
+      "t": "تغطي تواريخ الإصدار التي وجدناها الأجهزة المحمولة، مما يتركنا دون سجل كامل لـ CapCut على سطح المكتب."
+    },
+    "gr:alternatives/capcut:CapCut:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا يوجد سجل عام"
+    },
+    "gr:alternatives/capcut:CapCut:Features.s": {
+      "h": "6dd7e502d703",
+      "t": "لم نتمكن من تأكيد ما إذا كان CapCut يستطيع تبادل الخطوط الزمنية القابلة للتحرير مع محررات أخرى، وقد يغير الجواب درجته."
+    },
+    "gr:alternatives/capcut:CapCut:Features.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/capcut:Concat:Compatibility.s": {
+      "h": "c8e59c57accc",
+      "t": "جربنا ملف MP4 واحدًا من Concat في CapCut مع تسميات وفرناها منفصلة، وهو القليل جدًا لمنح درجة."
+    },
+    "gr:alternatives/capcut:Concat:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "لم يتم التقييم"
+    },
+    "gr:alternatives/capcut:Concat:Performance.s": {
+      "h": "28f3e10b6516",
+      "t": "لم نقس Concat في اختبار CapCut وShotcut."
+    },
+    "gr:alternatives/capcut:Concat:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/capcut:Concat:User feedback.s": {
+      "h": "cc5c53d8afac",
+      "t": "تحققنا من أقل من 40 رأيًا مباشرًا عن محرر فيديو Concat، لذا لم نقيّم آراء المستخدمين."
+    },
+    "gr:alternatives/capcut:Concat:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدًا"
+    },
+    "gr:alternatives/capcut:FilmCraft:Compatibility.s": {
+      "h": "a1031b091935",
+      "t": "لم نتحقق من كيفية صمود التحريرات على الفيديوهات المصدرة والتسميات عندما تعود الملفات إلى CapCut."
+    },
+    "gr:alternatives/capcut:FilmCraft:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/capcut:FilmCraft:Performance.s": {
+      "h": "ad953cbc6f48",
+      "t": "لم نقس FilmCraft في اختبار CapCut وShotcut."
+    },
+    "gr:alternatives/capcut:FilmCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/capcut:Kdenlive:Compatibility.s": {
+      "h": "a1031b091935",
+      "t": "لم نتحقق من كيفية صمود التحريرات على الفيديوهات المصدرة والتسميات عندما تعود الملفات إلى CapCut."
+    },
+    "gr:alternatives/capcut:Kdenlive:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    }
+  }
+}
