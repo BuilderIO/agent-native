@@ -47,14 +47,14 @@ export const effectcraft: AppGuide = {
           app: "Our video projects after relinking and saving",
           cells: [
             { status: "missing", text: "0 of 20 intact" },
-            "Videos stay missing until you choose each clip again. After we did that and saved, 8 of the 20 projects had lost video layers.",
+            "Videos stay missing until you choose each clip again. After we did that and saved, **8 of the 20 projects had lost video layers**.",
           ],
         },
         {
           app: "Saved copy reopened in After Effects",
           cells: [
             { status: "missing", text: "None of 12 showed its video" },
-            "In the 12 projects that kept their video layers, After Effects showed color bars in place of the video.",
+            "In the 12 projects that kept their video layers, After Effects showed **color bars in place of the video**.",
           ],
         },
         {

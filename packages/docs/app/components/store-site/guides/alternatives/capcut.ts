@@ -44,18 +44,21 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "IMO it has the best UI of any video editing software I've used",
+          emphasis: "the best UI of any video editing software",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=44708451",
         },
         {
           kind: "good",
-          text: "blown away by the top quality tool you get for free",
-          source: "Hacker News, 2025",
-          url: "https://news.ycombinator.com/item?id=45765152",
+          text: "so far the free version of CAPCUT does everything I need.",
+          emphasis: "does everything I need",
+          source: "Family Woodworking, 2024",
+          url: "https://familywoodworking.org/forums/index.php?threads/photo-video-editing-software-recommendation.45738/post-553430",
         },
         {
           kind: "bad",
           text: "CapCut's web site sucks, and their desktop app is missing a bunch of features the mobile app has",
+          emphasis: "desktop app is missing a bunch of features",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45754836",
         },
@@ -165,6 +168,7 @@ export const capcutAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "super fast, lightweight, and runs smoothly even on older hardware",
+            emphasis: "super fast, lightweight, and runs smoothly",
             source: "GitHub",
             url: "https://github.com/jub0t/Concat/issues/1016",
           },
@@ -251,12 +255,14 @@ export const capcutAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "It's much more capable than basic editors like iMovie, but doesn't have the overwhelming learning curve",
+            emphasis: "much more capable than basic editors like iMovie",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47815642",
           },
           {
             kind: "bad",
             text: "even adding the most basic effects will cause a slideshow when scrubbing and during normal playback in the preview window.",
+            emphasis: "will cause a slideshow when scrubbing",
             source: "Hacker News, 2026, using Linux",
             url: "https://news.ycombinator.com/item?id=49624068",
           },
@@ -333,12 +339,14 @@ export const capcutAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "worked well on my 2014 Macbook Pro",
+            emphasis: "worked well on my 2014 Macbook Pro",
             source: "Hacker News, 2022",
             url: "https://news.ycombinator.com/item?id=31684394",
           },
           {
             kind: "bad",
             text: "Frequent freezing and crashing!",
+            emphasis: "Frequent freezing and crashing",
             source: "Linux app store, May 2026",
             url: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
           },
@@ -412,18 +420,21 @@ export const capcutAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "I've been using filmcraft for video editing and I've had no issues.",
+            emphasis: "I've had no issues",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50421733",
           },
           {
             kind: "bad",
             text: "I'm still using Davinci Resolve Studio as Filmcraft isn't as far along as Photocraft",
+            emphasis: "Filmcraft isn't as far along as Photocraft",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50234179",
           },
           {
             kind: "bad",
             text: "But try as I might, I could not make FilmCraft relink the media, despite a very familiar-looking Relink dialog box.",
+            emphasis: "could not make FilmCraft relink the media",
             source: "ProVideo Coalition",
             url: "https://www.provideocoalition.com/i-tried-the-artcraft-video-editor-filmcraft/",
           },
@@ -469,7 +480,7 @@ export const capcutAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Opened our one project" },
             { status: "verified", text: "Imports and retimes" },
-            "Choose Open project and select the project folder itself. Our simple project opened with its clips in order. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut.",
+            "Choose Open project and select the project folder itself. Our simple project opened with its clips in order. **Effects, filters, transitions, stickers, keyframes and masks are left out**, and we found no way to send the editable timeline back to CapCut.",
           ],
         },
         {

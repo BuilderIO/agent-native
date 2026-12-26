@@ -178,16 +178,19 @@ export const finalCutPro: GuideData = {
       quotes: [
         {
           text: "FCP is just faster to edit and has a smoother end-to-end workflow",
+          emphasis: "just faster to edit",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48395936",
         },
         {
           text: "literally 13 years with all updates",
+          emphasis: "13 years with all updates",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46601486",
         },
         {
           text: "You have to generate the XML correct in every last detail or FCP will crash when you import it.",
+          emphasis: "FCP will crash when you import it",
           source: "Hacker News, 2025, on generating XML",
           href: "https://news.ycombinator.com/item?id=44415835",
         },
@@ -200,16 +203,19 @@ export const finalCutPro: GuideData = {
       quotes: [
         {
           text: "It's much more capable than basic editors like iMovie, but doesn't have the overwhelming learning curve",
+          emphasis: "much more capable than basic editors like iMovie",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47815642",
         },
         {
           text: "the repeated crashes are too much of a pain to be ready for everyday use.",
+          emphasis: "repeated crashes are too much of a pain",
           source: "Hacker News, 2026, on earlier versions",
           href: "https://news.ycombinator.com/item?id=47820630",
         },
         {
           text: "worked on a handful of documentaries each year with it and it is only improving.",
+          emphasis: "it is only improving",
           source: "Linux app store, January 2026",
           href: "https://odrs.gnome.org/1.0/reviews/api/app/org.kde.kdenlive.desktop",
         },
@@ -222,16 +228,19 @@ export const finalCutPro: GuideData = {
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues",
+          emphasis: "I've had no issues",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50421733",
         },
         {
           text: "But try as I might, I could not make FilmCraft relink the media, despite a very familiar-looking Relink dialog box.",
+          emphasis: "could not make FilmCraft relink the media",
           source: "ProVideo Coalition, 2026",
           href: "https://www.provideocoalition.com/i-tried-the-artcraft-video-editor-filmcraft/",
         },
         {
           text: "I'm still using Davinci Resolve Studio as Filmcraft isn't as far along as Photocraft",
+          emphasis: "Filmcraft isn't as far along as Photocraft",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50234179",
         },
@@ -244,16 +253,19 @@ export const finalCutPro: GuideData = {
       quotes: [
         {
           text: "Shotcut worked well on my 2014 Macbook Pro",
+          emphasis: "worked well on my 2014 Macbook Pro",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=31684394",
         },
         {
           text: "Not only was it perfectly stable, but it was an excellent editing experience at 1080p60fps.",
+          emphasis: "an excellent editing experience",
           source: "Linux app store, April 2026",
           href: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
         },
         {
           text: "Frequent freezing and crashing!",
+          emphasis: "Frequent freezing and crashing",
           source: "Linux app store, May 2026",
           href: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
         },
