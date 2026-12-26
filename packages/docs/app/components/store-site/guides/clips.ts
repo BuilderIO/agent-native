@@ -280,6 +280,16 @@ export const pdfcraftPageJump: StudyClip = {
   alt: "PdfCraft’s Organize pages view with a made-up two-page PDF. Clicking the page 2 thumbnail selects it and changes Pages selected from 1 to 2, then clicking page 1 selects that page again.",
 };
 
+export const pdfcraftOcr: StudyClip = {
+  src: "/store-preview/guides/pdfcraft-review/pdfcraft-compare-ocr-before.mp4?v=851908fa0d",
+  poster:
+    "/store-preview/guides/pdfcraft-review/pdfcraft-compare-ocr-before.webp?v=bbac9205e4",
+  width: 1280,
+  height: 800,
+  alt: "PdfCraft’s text correction view with a made-up page that is only a picture. Running OCR reads the line Harbor ferry at nine and draws a box around each of its four words.",
+  caption: "PdfCraft web edition running OCR on one made-up picture page.",
+};
+
 export const gridcraftEdit: StudyClip = {
   src: "/store-preview/apps/gridcraft-clip.mp4?v=e5a4745116",
   poster: "/store-preview/apps/gridcraft-clip.webp?v=0a645fc169",

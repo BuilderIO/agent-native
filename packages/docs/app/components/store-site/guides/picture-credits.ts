@@ -1717,6 +1717,18 @@ for (const file of [
   });
 }
 for (const file of [
+  "/store-preview/guides/pdfcraft-review/pdfcraft-compare-ocr-before.mp4",
+  "/store-preview/guides/pdfcraft-review/pdfcraft-compare-ocr-before.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "PdfCraft 0.23.2",
+    href: "https://github.com/storytold/pdfcraft",
+    suffix:
+      ' (MIT or Apache-2.0) web edition running OCR compare on an invented image-only page, where Run OCR reads "Harbor ferry at nine" and boxes its four words. We captured it frame by frame, sped it up and added the pointer.',
+  });
+}
+for (const file of [
   "/store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.mp4",
   "/store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.webp",
 ]) {
