@@ -35,7 +35,7 @@ export const chatgptAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**ChatGPT is still the easiest of the three to start with**, because OpenAI supplies the model and runs it, so translating a photo or making an image takes no setup.",
+        "With ChatGPT, you can translate a photo or make an image without setting up a model or server.",
       good: [
         "**You can search before you sign in.** OpenAI says you can ask ChatGPT to look something up on the web without an account.",
         "**You can explore a spreadsheet.** OpenAI’s guide shows how ChatGPT runs Python on your data. On the web, you can point to a spot on an interactive chart to see the value.",
@@ -287,7 +287,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I bring my ChatGPT chats and files with me?",
-            a: "**Chats can be imported. Files are attached again.** Gemini can import memory and full chat history from other AI platforms if you are signed in with a personal Google Account and 18 or older. It is currently not available in the EEA, Switzerland or the United Kingdom. Files for new chats are attached separately, up to 10 supported files in the same prompt subject to availability.",
+            a: "You can import chats, but you’ll need to attach files again. Gemini can import memory and full chat history from other AI platforms if you are signed in with a personal Google Account and 18 or older. It is currently not available in the EEA, Switzerland or the United Kingdom. Files for new chats are attached separately, up to 10 supported files in the same prompt subject to availability.",
             sources: [
               [
                 "Import from other AI platforms to Gemini Apps",
