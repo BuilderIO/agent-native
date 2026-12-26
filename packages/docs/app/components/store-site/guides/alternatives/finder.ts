@@ -127,13 +127,13 @@ export const finderAlternatives: AlternativesGuide = {
         intro:
           "Keep your photos on one side and the folder you’re sending to a client on the other. You can see what’s already there before you drag anything across. The Mac app is still in beta.",
         good: [
-          "**You can browse a ZIP before unpacking it.** Double-click the archive to see what’s inside. RustyFiles’ source code also shows how it copies out a single file.",
+          "**You can browse a ZIP before unpacking it.** Double-click the archive to see what’s inside, and copy out a single file without unpacking the rest.",
           "**You see every new name before you rename a batch.** If you change your mind afterward, one undo restores all the original names.",
           "**It shows where your space went.** The biggest folders come first, and you can keep opening them until you find the culprit.",
         ],
         bad: [
           "**Its ZIPs leave out linked files, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working.",
-          "**Check the destination after a move.** Dragging worked on our Mac. You can also copy files to the other pane from the menu.",
+          "**Check the destination after a move.** Dragging files between panes works, and files can also be copied to the other pane from the menu.",
           "**Return does something different.** RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
         ],
         quotes: [
