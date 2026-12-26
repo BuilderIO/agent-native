@@ -31,7 +31,7 @@ export const clips: AppGuide = {
   },
   slides: [],
   headline: "Does Agent-Native Clips feel like Loom?",
-  body: "As in Loom, you record your screen, stop and send a link.\n\n**Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
+  body: "As in Loom, **you record your screen, stop and send a link.**\n\n**Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
   result:
     "You can trim and split recordings on the timeline for free. Storage and AI features can cost extra.",
   snag: "We found no dedicated Clips phone app for screen recording; its release notes only describe recording camera video in the Agent-Native mobile app.",

@@ -580,6 +580,7 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     // oracle-change: ONLYOFFICE has a return-only grade on the Word guide.
     ["word", "ONLYOFFICE Document Editor", 9, 12, false],
     ["amplitude", "PostHog", 10, 10, true],
+    ["chatgpt", "Open WebUI", 10, 10, true],
   ] as const) {
     const guide = alternatives.find((g) => g.slug === slug);
     assert(guide);
@@ -604,6 +605,9 @@ it("shows separate file grades without changing Overall or file-only rankings", 
       total: 0,
       note: expect.stringContaining("0 of 10 projects"),
     });
+  const chats = fileGrade("chatgpt", "Open WebUI");
+  assert(chats);
+  expect(fileSample(chats)).toBe("10 of 10 chats, JSON import only");
   const parser = fileGrade("amplitude", "PostHog");
   assert(parser);
   expect(fileSample(parser)).toBe("10 of 10 events, parser only");
