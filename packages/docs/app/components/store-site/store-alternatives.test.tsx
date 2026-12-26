@@ -1356,7 +1356,7 @@ it.each([
         const headers = html.match(/<thead>[\s\S]*?<\/thead>/)?.[0] ?? "";
         const column = [
           ...headers.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g),
-        ].findIndex(([, label]) => label?.includes(messages.col.performance));
+        ].findIndex((match) => match.at(1)?.includes(messages.col.performance));
         const cells = html
           .split('id="score-' + id + '"')
           .at(1)
