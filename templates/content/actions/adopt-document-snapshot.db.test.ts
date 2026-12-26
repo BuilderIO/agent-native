@@ -3353,10 +3353,9 @@ describe("browser saves following live edits", () => {
       .select()
       .from(schema.documents)
       .where(eq(schema.documents.id, DOCUMENT_ID));
-    const content = row!.content ?? "";
     return {
-      content,
-      revision: documentRevisionToken(row!.bodyRevision, content),
+      content: row.content,
+      revision: documentRevisionToken(row.bodyRevision, row.content),
     };
   }
 
@@ -3413,9 +3412,11 @@ describe("browser saves following live edits", () => {
       ),
     );
     const page = await readPage();
-    if (expectRecovery)
-      expect(result).toMatchObject({ preservationRequired: true });
-    else expect(result).toMatchObject({ revision: page.revision });
+    expect(result).toMatchObject(
+      expectRecovery
+        ? { preservationRequired: true }
+        : { revision: page.revision },
+    );
     return page;
   }
 

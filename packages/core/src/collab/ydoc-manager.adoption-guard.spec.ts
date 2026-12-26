@@ -135,6 +135,50 @@ describe("ydoc-manager adoption guards and markers", () => {
     expect(typeof existingTs?.dbNow).toBe("string");
   });
 
+  it("keeps legacy revision and body readable without carrying verification to a later stamp", async () => {
+    const { manager, storage } = await createIsolatedCollab();
+    const id = "legacy-marker";
+    const seeded = await manager.seedXmlFragmentIfEmpty(
+      id,
+      xmlSeedUpdate("Plan"),
+      undefined,
+      {
+        resolveSeedMarker: async () => ({
+          revision: "first",
+          body: "Plan",
+          exact: true,
+        }),
+      },
+    );
+    const old = new Y.Doc();
+    try {
+      Y.applyUpdate(old, seeded.state);
+      const marker = old.getMap("agentNativeSnapshotAdoption");
+      expect(marker.get("revision")).toBe("first");
+      expect(marker.get("body")).toBe("Plan");
+      expect(marker.get("verifiedRevision")).toBe("first");
+      // Earlier writers update only the two fields they understand.
+      marker.set("revision", "second");
+      marker.set("body", "Next plan");
+      await storage.saveYDocState(id, Y.encodeStateAsUpdate(old), "Plan");
+      const inspect = vi.fn();
+      expect(
+        await manager.readSnapshotAdoptionState(id, { inspect }),
+      ).toMatchObject({
+        adoptedRevision: "second",
+        adoptedBody: "Next plan",
+      });
+      expect(inspect).toHaveBeenCalledWith(expect.anything(), null);
+      marker.clear();
+      await storage.saveYDocState(id, Y.encodeStateAsUpdate(old), "Plan");
+      expect(await manager.readSnapshotAdoptionState(id)).toMatchObject({
+        adoptedRevision: null,
+        adoptedBody: null,
+      });
+    } finally {
+      old.destroy();
+    }
+  });
   it("reads legacy refusedRevision and recovers from malformed refusedRevisions JSON", async () => {
     const { manager, storage } = await createIsolatedCollab();
     expect(await manager.readSnapshotAdoptionState("missing-doc")).toBeNull();

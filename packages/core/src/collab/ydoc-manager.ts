@@ -1367,7 +1367,8 @@ export async function readSnapshotAdoptionState(
       const verified = doc
         .getMap(SNAPSHOT_ADOPTION_MAP)
         .get("verifiedRevision");
-      options.inspect(doc, typeof verified === "string" ? verified : null);
+      const revision = adoptedRevisionOf(doc);
+      options.inspect(doc, verified === revision ? revision : null);
     }
     return {
       adoptedRevision: adoptedRevisionOf(doc),

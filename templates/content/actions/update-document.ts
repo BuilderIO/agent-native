@@ -1761,9 +1761,11 @@ const updateDocumentAction = defineAction({
           let collabAdoptionState: Awaited<
             ReturnType<typeof readSnapshotAdoptionState>
           > = null;
-          let liveContent: string | undefined;
-          let verifiedCurrent = false;
-          let appendOnlyBase = false;
+          const evidence: {
+            liveContent?: string;
+            verifiedCurrent?: boolean;
+            appendOnlyBase?: boolean;
+          } = {};
           if (
             ctx?.caller === "frontend" &&
             !liveCopyBodySave &&
@@ -1776,12 +1778,12 @@ const updateDocumentAction = defineAction({
                 inspect(doc, verifiedRevision) {
                   if (args.authoredBaseRevision === currentDocRevisionToken)
                     return;
-                  verifiedCurrent =
+                  evidence.verifiedCurrent =
                     verifiedRevision === currentDocRevisionToken;
                   const live = materializeLiveBody(doc);
                   if (live.kind === "body") {
-                    liveContent = live.markdown;
-                    appendOnlyBase =
+                    evidence.liveContent = live.markdown;
+                    evidence.appendOnlyBase =
                       verifiedRevision !== null &&
                       verifiedRevision === args.authoredBaseRevision &&
                       Y.snapshot(doc).ds.clients.size === 0;
@@ -1795,6 +1797,7 @@ const updateDocumentAction = defineAction({
               );
             }
           }
+          const { liveContent, verifiedCurrent, appendOnlyBase } = evidence;
           const alreadyJoined =
             verifiedCurrent &&
             collabAdoptionState?.adoptedRevision === currentDocRevisionToken &&
@@ -2490,10 +2493,10 @@ const updateDocumentAction = defineAction({
               const base = nfmToDoc(effectiveAuthoredBaseContent);
               const stored = nfmToDoc(historyBefore.content);
               if (base.content.length === stored.content.length) {
-                for (const index of lastSave.affectedBlockIndexes) {
-                  const block = stored.content[index];
-                  if (block) base.content[index] = block;
-                }
+                const affected = new Set(lastSave.affectedBlockIndexes);
+                stored.content.forEach((paragraph, index) => {
+                  if (affected.has(index)) base.content[index] = paragraph;
+                });
                 const priorBody = docToNfm(base);
                 if (documentContentHash(priorBody) === lastSave.candidateHash) {
                   effectiveAuthoredBaseContent = priorBody;
