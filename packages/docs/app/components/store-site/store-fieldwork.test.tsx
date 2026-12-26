@@ -701,17 +701,16 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
   }
 });
 
-// oracle-change: Pitch now has a timed trial for Open Slide and DeckCraft.
-// oracle-change: Open Slide and DeckCraft completed the December 24 deck test with letters; Pitch stays ungraded.
-it("grades Open Slide and DeckCraft on Pitch and leaves Pitch ungraded", () => {
+// oracle-change: All three apps completed the December 26 deck test, which replaces the December 24 one.
+it("grades Pitch, Open Slide and DeckCraft on one 93-slide deck", () => {
   const guide = alternatives.find((page) => page.slug === "pitch");
   assert(guide);
   const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBeCloseTo(19.46, 2);
   const timed = rows.filter((row) => row.performance !== null);
   // The rows are in order of their overall scores.
   expect(timed.map((row) => row.app)).toEqual(["DeckCraft", "Open Slide"]);
-  expect(timed[0]?.performance).toBeCloseTo(44.96, 2);
+  expect(timed[0]?.performance).toBeCloseTo(46.72, 2);
   expect(timed[1]?.performance).toBe(100);
 });
 
