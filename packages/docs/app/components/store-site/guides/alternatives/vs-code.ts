@@ -77,7 +77,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
         },
         {
           q: "Why did VS Code suddenly get slow?",
-          a: "Check your extensions first. Run “Help: Start Extension Bisect” from the Command Palette. It turns half of them off at a time and asks if the problem is still there, until it finds the one to blame.",
+          a: "Check your extensions first. Microsoft’s Extension Bisect turns half of them off at a time and asks if the problem is still there, until it finds the one to blame.",
           sources: [
             [
               "VS Code on finding a bad extension",
