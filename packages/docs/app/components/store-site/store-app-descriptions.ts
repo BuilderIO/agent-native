@@ -5,23 +5,23 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "In a design review, teammates can rearrange a flowchart together and the arrows follow the boxes. Save an editable copy if you’ll need it after the session.",
   ],
   openpencil: [
-    "OpenPencil is a design editor that opens Figma files on your computer. You can explore a new direction in a local copy while your team keeps working in the original.",
+    "OpenPencil is a design editor that opens Figma files on your computer. You can **explore a new direction in a local copy** while your team keeps working in the original.",
     "Try a longer label on a button and use auto layout to let the button grow with the text. You can give the same button several states and share colors and spacing across the design.",
     "Get installs the web app. Check the design back in Figma for missing pictures or shifted text, and keep shared library work in Figma.",
   ],
   photocraft: [
-    "PhotoCraft is a free, open-source photo editor for retouching portraits, combining photos and designing graphics. Its layers keep photos, text and artwork separate, so you can change one part of a composition without rebuilding the rest.",
+    "PhotoCraft is a free, open-source photo editor for retouching portraits, combining photos and designing graphics. Its layers keep photos, text and artwork separate, so you can **change one part of a composition without rebuilding the rest**.",
     "If you make posters, reuse the artwork and change just the headline. For portraits and landscapes, adjust color across the whole image or paint a mask to soften skin or bring out shadow detail.",
     "PhotoCraft is in early alpha. Save often and keep your original PSDs, because some files look different in PhotoCraft than in Photoshop.",
   ],
   figcraft: [
-    "FigCraft is a free, open-source tool for designing websites and apps offline. It’s a good fit if you work alone and want to try a clickable prototype before writing code.",
+    "FigCraft is a free, open-source tool for designing websites and apps offline. It’s a good fit if you work alone and want to **try a clickable prototype before writing code**.",
     "On a travel page, auto layout can keep cards evenly spaced and wrap them into fewer columns as the page narrows. Make the Book button a component, and a new color on the main one reaches every copy.",
     "You can start without an account. Keep your original Figma files, because some designs look different in FigCraft than in Figma.",
   ],
   hyperframes: [
     "HyperFrames is a free, open-source tool that turns web pages into videos. You combine footage, sound and captions with graphics built in HTML, CSS and JavaScript, or ask an AI agent to make the changes.",
-    "It’s at its best with a video you make again and again. Build a weekly sales chart once, put in the new figures and render it again. The numbers and bars change while the layout stays put.",
+    "It’s at its best with **a video you make again and again**. Build a weekly sales chart once, put in the new figures and render it again. The numbers and bars change while the layout stays put.",
     "Plan to export from the command line, which needs FFmpeg and a browser. MP4 export can fail in the editor that Get installs. HyperFrames can’t open After Effects projects.",
   ],
   t3: [
@@ -55,43 +55,43 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Agent-Native opens DBeaver in a separate workspace, so your existing connections stay untouched. Charts of query results require a paid edition.",
   ],
   audacity: [
-    "Audacity is a free, open-source audio editor for cleaning up and cutting speech. It suits podcasts, voice-overs and interviews with one or two voices.",
+    "Audacity is a free, open-source audio editor for **cleaning up and cutting speech**. It suits podcasts, voice-overs and interviews with one or two voices.",
     "Say an interview has a fan humming behind it. Pick a few seconds of the fan on its own and noise reduction uses them to clean the rest. Then cut the rambling answers, dip the music under the introduction and export an MP3.",
     "This edition needs a Mac with Apple silicon, and outside plug-ins and cloud sharing are off. If you want to record with a microphone, use the download from Audacity’s site, because we haven’t confirmed recording here. Keep a backup of older projects, since Audacity 3 can’t open them once version 4 has converted them.",
   ],
   clips: [
-    "Agent-Native Clips is a free, open-source screen recorder for walkthroughs, demos and feedback. Record your screen, stop and send a link. Teammates can watch when it suits them.",
+    "Agent-Native Clips is a free, open-source screen recorder for walkthroughs, demos and feedback. Record your screen, stop and send a link. **Teammates can watch when it suits them.**",
     "Say a customer can’t find a setting. Record yourself opening it, trim the slow start and send the page. They can react or leave a comment at the exact moment they got lost.",
     "Clips is in beta, and you connect storage for your videos yourself. New recordings are public by default, so change that setting before you share anything private. On Linux, Clips can’t capture the computer’s own sound.",
   ],
   effectcraft: [
-    "EffectCraft is a free, open-source app for motion graphics and visual effects. Stack video, artwork and type in layers, then use keyframes to decide when each one moves.",
+    "EffectCraft is a free, open-source app for motion graphics and visual effects. Stack video, artwork and type in layers, then **use keyframes to decide when each one moves**.",
     "Try an opening title for your channel. Slide the name in, let the logo follow half a second later and use the Graph Editor to ease both to a gentle stop.",
     "EffectCraft is an alpha, and its makers don’t recommend it for client work yet. H.264 export can fail, so choose ProRes if that happens. After Effects plug-ins and .ffx presets won’t run.",
   ],
   filmcraft: [
-    "FilmCraft is a free, open-source video editor with your source clip, your cut and the timeline all in view. If you’ve used Premiere Pro, the layout and trim tools should look familiar.",
+    "FilmCraft is a free, open-source video editor with your source clip, your cut and the timeline all in view. If you’ve used Premiere Pro, **the layout and trim tools should look familiar**.",
     "Start with an interview. Cut the pauses, cover the joins with supporting footage and lay music underneath. Then import an SRT file for the captions.",
     "FilmCraft is an alpha, so try a short video and keep copies before you take on paid work. It can’t open Premiere Pro projects, and a 4K export can stop partway, so leave time to try again.",
   ],
   helio: [
-    "Helio is a free, open-source app for writing melodies and chords. Every part shares one note grid, so you can see how the tune moves against the bass.",
+    "Helio is a free, open-source app for writing melodies and chords. Every part shares one note grid, so **you can see how the tune moves against the bass**.",
     "Pick a scale and its rows light up, which makes a wrong note easy to spot. Sketch a verse, save that version, then try a bolder ending. You can always go back to the first one.",
     "Helio works with notes, so you’ll need another app to record a voice or guitar and mix the song. This edition needs a Mac with Apple silicon.",
   ],
   musescore: [
     "MuseScore Studio is free, open-source software for writing sheet music, from a song for one instrument to a full orchestral score. You can hear each note as you enter it, so a wrong pitch stands out early.",
-    "Say you’re arranging a piece for a school orchestra. Write the full score and every player gets a linked part in its own tab, ready to check and print or save as a PDF.",
+    "Say you’re arranging a piece for a school orchestra. Write the full score and **every player gets a linked part in its own tab**, ready to check and print or save as a PDF.",
     "Look over page turns and expression marks before you print, especially in a score you’ve imported. MuseScore Studio can’t open Sibelius files directly, so export those as MusicXML first. This edition needs a Mac with Apple silicon.",
   ],
   opendaw: [
-    "openDAW is a free, open-source music studio with its own drums, synths and effects. Build a beat, write a melody in the piano roll and arrange the parts into a song.",
+    "openDAW is a free, open-source music studio with its own drums, synths and effects. **Build a beat, write a melody in the piano roll and arrange the parts into a song.**",
     "Try two bass lines against the same drum pattern. Keep each idea as a clip, launch them in groups and decide which one belongs in the chorus.",
     "This first build is for developers who already have Node.js and a nightly Rust toolchain set up. It blocks microphones and MIDI keyboards, so use the openDAW website to record. VST plug-ins won’t load. Projects here are separate from the website, so save a project bundle to keep your own copy.",
   ],
   soundcraft: [
     "SoundCraft is a free, open-source mixing studio for podcasts, spoken shows and music. Each voice and instrument gets its own track and its own strip in the mixer.",
-    "Bring in two clean voice recordings and a theme tune. Balance the voices, draw the music down whenever someone speaks and use the maximizer to make a quiet episode louder.",
+    "Bring in two clean voice recordings and a theme tune. **Balance the voices, draw the music down whenever someone speaks** and use the maximizer to make a quiet episode louder.",
     "SoundCraft’s makers still call it pre-alpha. It can’t record from a microphone here, so record in another app first. Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before you export the whole show.",
   ],
   pireel: [
@@ -100,57 +100,57 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You type captions by hand, and only on the first video clip. This build has no hosted AI or automatic transcription.",
   ],
   comfyui: [
-    "ComfyUI lets you build a series of steps for generating or editing pictures. Connect the boxes once and reuse them for each new image.",
+    "ComfyUI lets you build a series of steps for generating or editing pictures. Connect the boxes once and **reuse them for each new image**.",
     "For a product catalog, start with the sample that resizes a photo. Set the width you need, run it on one picture, then save those steps for the next product.",
     "The sample runs without an AI model, but generating pictures from text requires your own model files. ComfyUI Desktop on a Mac requires Apple silicon and at least 8 GB of memory.",
   ],
   compositor: [
-    "Compositor is a free photo editor for making posters, covers and other layered graphics on a Mac.",
+    "Compositor is a free photo editor for **making posters, covers and other layered graphics** on a Mac.",
     "For a concert series, put the band photo, venue and date on separate layers. Save the Compositor project so you can swap in next week’s photo and change the date without rebuilding the poster.",
     "You’ll need a Mac with Apple silicon running macOS Tahoe or later. Recent files can appear in other copies of Compositor.",
     "Keep the original project if you export a Photoshop file, since text can turn into pixels.",
   ],
   designcraft: [
-    "DesignCraft is a free layout app for people making newsletters, magazines and reports to share as PDFs. Get installs the web edition.",
+    "DesignCraft is a free layout app for people **making newsletters, magazines and reports to share as PDFs**. Get installs the web edition.",
     "Lay out a magazine story in two columns and link the last column to a text frame on the next page. Add a paragraph near the top and the extra lines flow onto the next page.",
     "DesignCraft is still in pre-alpha and can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
   ],
   immich: [
-    "Immich suits people who want to browse a private photo and video collection on one computer. The Agent-Native edition keeps the library on one Linux computer and needs Docker on a 64-bit Intel or AMD machine.",
+    "Immich suits people who want to **browse a private photo and video collection** on one computer. The Agent-Native edition keeps the library on one Linux computer and needs Docker on a 64-bit Intel or AMD machine.",
     "Scroll back to the week of a family trip, mark your favorite shots and collect them in an album. Back up both the original files and the database that keeps track of your albums.",
     "This edition doesn’t connect to other devices and leaves out the map. For automatic phone backups, face groups or searches like “sunset at the beach,” use the full version on a server you manage.",
   ],
   lightcraft: [
-    "LightCraft is a free photo editor for photographers who keep their work on one computer. Sort a shoot and adjust light and color without changing the originals.",
+    "LightCraft is a free photo editor for photographers who keep their work on one computer. Sort a shoot and **adjust light and color without changing the originals**.",
     "On a Mac, zoom in on two shots together to see which one has the eyes in focus. Rate the sharper frame, then save your picks as a PDF contact sheet with filenames.",
     "Get is paused because the web edition repeatedly crashed during large RAW exports. For RAW files or a Lightroom Classic catalog, use the standalone app.",
     "The standalone app is still in alpha. Imported Smart Collections become ordinary albums that no longer update automatically.",
   ],
   squoosh: [
-    "Squoosh is a free image compressor for the web. It shows the original and the smaller copy side by side so you can see what you lose as the file shrinks.",
+    "Squoosh is a free image compressor for the web. It shows the original and the smaller copy side by side so you can **see what you lose as the file shrinks**.",
     "Resize a photo to fit your page, then drag the divider across hair or leaves as you lower the quality. Stop before edges break up.",
     "The web app handles one picture at a time. Your pictures stay in the browser, though Squoosh reports file sizes to Google Analytics.",
   ],
   svgedit: [
-    "SVG-Edit is a free browser editor for quick changes to icons, logos and diagrams saved as SVG files.",
+    "SVG-Edit is a free browser editor for **quick changes to icons, logos and diagrams** saved as SVG files.",
     "To match an icon to your website, select a single shape and change its color without touching the others. You can also open the SVG code, paste in the exact brand color and see the result on the canvas.",
     "SVG-Edit can’t open Illustrator’s .ai files. Export an SVG copy first and check the colors and shading when you bring it back into Illustrator.",
   ],
   vectorcraft: [
-    "VectorCraft is a free drawing app for logos, icons and lettering. You can reshape individual curves and scale the finished artwork from a business card to a storefront sign.",
+    "VectorCraft is a free drawing app for logos, icons and lettering. You can reshape individual curves and **scale the finished artwork from a business card to a storefront sign**.",
     "For a bird logo, start with a photo and choose Image Trace, then Expand. Now you can smooth the outline of a wing or change the color of the beak independently.",
     "Get installs the web app, which is still in alpha. Keep the original Illustrator file because layers or effects can disappear when you save a copy.",
   ],
   design: [
-    "Agent-Native Design turns a description, a reference image or an HTML page into an interactive prototype. It suits teams that want to compare working pages side by side before committing to a design.",
+    "Agent-Native Design turns a description, a reference image or an HTML page into an interactive prototype. It suits teams that want to **compare working pages side by side** before committing to a design.",
     "For an appointment page, compare a calendar-first design with one that starts with a list of services. Click through both, refine the stronger one in chat and export the HTML.",
   ],
   opendesign: [
-    "OpenDesign lets you review a prototype and pin comments to individual parts of the screen. The Agent-Native edition runs locally on your computer.",
+    "OpenDesign lets you review a prototype and **pin comments to individual parts of the screen**. The Agent-Native edition runs locally on your computer.",
     "On a checkout page, pin a question about shipping costs to the order total. Mark the payment button with a suggestion for a clearer label. You can inspect the page code alongside the design.",
   ],
   jspaint: [
-    "JS Paint brings the toolbox and color palette of classic Microsoft Paint to your browser. It’s handy for a quick sketch, a small image edit or a piece of pixel art.",
+    "JS Paint brings **the toolbox and color palette of classic Microsoft Paint** to your browser. It’s handy for a quick sketch, a small image edit or a piece of pixel art.",
     "To draw a tiny game character, zoom in until you can place each pixel with the pencil. Fill the outline with a color from the palette, then zoom back out to see whether the face is still easy to read.",
   ],
   cadcraft: [

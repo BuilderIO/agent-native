@@ -186,7 +186,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   },
   "svgedit-merge-shades": {
     intro:
-      "Group nearly identical solid fills in an SVG and choose which groups should share a color.",
+      "**Group nearly identical solid fills in an SVG** and choose which groups should share a color.",
     heading: "Preserve a button’s hover color", // i18n-ignore: English exercise, gated by modExample.
     example:
       "If the darker blue on a button marks its hover state, skip that group of blues. You can still merge the nearly identical grays used for borders across the rest of the drawing.",
