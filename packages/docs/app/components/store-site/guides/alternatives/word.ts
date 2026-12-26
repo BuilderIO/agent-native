@@ -12,12 +12,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordAlternatives: AlternativesGuide = {
   slug: "word",
-  lead: "**WordCraft puts Word’s familiar tabs and styles within reach, while ONLYOFFICE lets several people edit one copy online.** If you trade contracts with a Word user, will every comment and tracked change make it back?",
+  lead: "**LibreOffice Writer suits long reports**, while WordCraft puts familiar Word tools within easy reach. Try ONLYOFFICE for shared drafts or GenOffice Docs for AI editing, but keep Word if a contract depends on exact page breaks or Word macros.",
   overview:
-    "**LibreOffice Writer** lets you manage a long report from its sidebar, while **WordCraft** puts familiar tabs and styles within reach. **ONLYOFFICE** lets a team work on one shared copy online. **GenOffice Docs** can show an AI assistant’s edits as tracked changes, according to its makers. All four are free on Mac, Windows and Linux. Check tracked changes, footnotes and page breaks in the editor your readers use.",
+    "LibreOffice Writer lets you manage a long report from its sidebar, while WordCraft puts familiar tabs and styles within reach. ONLYOFFICE lets a team work on one shared copy online. GenOffice Docs can show an AI assistant’s edits as tracked changes, according to its makers. All four are free on Mac, Windows and Linux. **Check tracked changes, footnotes and page breaks in the editor your readers use.**",
   original: {
     intro:
-      "Microsoft Word combines page layout, tracked changes and live editing in one document.",
+      "Microsoft Word combines **page layout, tracked changes and live editing in one document**.",
     slides: [
       {
         src: "/store-preview/guides/word/editor-microsoft-word.webp",
@@ -103,7 +103,7 @@ export const wordAlternatives: AlternativesGuide = {
     wordcraft: {
       keepsWindow: true,
       intro:
-        "WordCraft is a free, open-source word processor with familiar Word tabs. It suits letters and reports you write on your own.",
+        "WordCraft is a free, open-source word processor with familiar Word tabs. **It suits letters and reports you write on your own.**",
       slides: [
         clipSlide(wordcraftReport),
         clipSlide(wordcraftItalic),
@@ -126,15 +126,15 @@ export const wordAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Get installs the web edition. We opened its edited copies in Word and used the separate command-line tool to make the PDFs.",
+          "WordCraft feels familiar for revising a draft, from margin comments to the References tab. If you need PDF export, the desktop app worked for us and the version Get installs didn’t.",
         good: [
-          "**The layout often stays close.** In PDFs made from the same documents in all four editors, WordCraft most often kept the words near their original positions. Look at line breaks as well as page numbers.",
+          "**The layout often stays close.** Of the four editors, WordCraft most often kept words near their original positions in exported PDFs.",
           "**Review marks stay visible.** WordCraft shows each reviewer’s edits in a different color, with comments alongside the text. We also found tracked changes inside the files its command-line tool saved.",
           "**You can build a bibliography.** WordCraft’s documentation lists citation styles including APA and MLA. It also describes how to use a Zotero library.",
         ],
         bad: [
           "**It’s an early release.** WordCraft’s makers call it an alpha. Save a copy before a big edit, especially if you’re working to a deadline.",
-          "**Long tables can add pages.** A 44-page United Nations budget came out at 53 pages in WordCraft’s PDF. Check page breaks before you print a big report.",
+          "**Check page breaks before printing.** Long tables stretched a United Nations budget by nine pages in WordCraft’s PDF.",
           "**You can’t write in it together.** One person edits at a time, and there’s no version history to go back to. Save dated copies.",
         ],
         quotes: [
@@ -184,7 +184,7 @@ export const wordAlternatives: AlternativesGuide = {
           },
           {
             q: "How can I share a document when the layout has to be exact?",
-            a: "If page breaks matter, check the final layout in the app your reader will use. To keep the pages fixed, send a PDF. WordCraft’s Mac app exported our short document to PDF. In the web edition, PDF export did nothing for our document, though saving as .docx worked.",
+            a: "**Send a PDF and check it in the reader your recipient uses.** WordCraft’s Mac app exported our short document, while the web editor saved a .docx but produced no PDF.",
             sources: [
               [
                 "WordCraft’s documentation",
@@ -197,7 +197,7 @@ export const wordAlternatives: AlternativesGuide = {
     },
     "libreoffice-writer": {
       intro:
-        "LibreOffice Writer is the long-established free word processor for books, theses and other long work.",
+        "LibreOffice Writer is the long-established free word processor **for books, theses and other long work**.",
       slides: [
         {
           src: "/store-preview/guides/word/report-libreoffice-writer.webp",
@@ -229,7 +229,7 @@ export const wordAlternatives: AlternativesGuide = {
           "**You can write without signing in.** Open a file on your computer and start editing. You don’t need a cloud account.",
         ],
         bad: [
-          "**Word files can shift.** Page breaks moved in some PDFs made with Writer’s command-line tool. Most files edited and saved without opening Writer’s window looked different in Word. In one, the footnotes started at 8 instead of 1. Check page references before printing.",
+          "**Check footnotes and page references.** Page breaks moved in some exported PDFs, and in one document back in Word the footnotes started at 8 instead of 1.",
           "**The buttons are small and there are many.** If you only know Word’s tabs, expect to hunt at first.",
           "**You’ll need to check the proofreading settings.** Writer caught spelling errors but missed two grammar mistakes in our documents. Its help explains how to turn on LanguageTool for grammar checks.",
         ],
@@ -291,7 +291,7 @@ export const wordAlternatives: AlternativesGuide = {
     },
     onlyoffice: {
       intro:
-        "ONLYOFFICE is a free office suite built around Microsoft’s own file formats.",
+        "ONLYOFFICE is a free office suite **built around Microsoft’s own file formats**.",
       slides: [
         {
           src: "/store-preview/guides/word/report-onlyoffice.webp",
@@ -318,7 +318,7 @@ export const wordAlternatives: AlternativesGuide = {
         intro: "",
         good: [
           "**A team can write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document.",
-          "**Most documents kept their page count.** PDFs exported from ONLYOFFICE matched the page counts of the Word originals for most documents. A separate check of 1,000 files by a competing tool’s maker ranked ONLYOFFICE’s server edition first among these four.",
+          "**Most documents kept their page count as PDFs.** A separate comparison by a rival tool’s maker ranked ONLYOFFICE’s server edition first among these four.",
           "**It feels familiar after Word.** You’ll find Home, Insert and Layout along the top, with a sample of each style on the Home tab.",
         ],
         bad: [
@@ -378,7 +378,7 @@ export const wordAlternatives: AlternativesGuide = {
     },
     "genoffice-docs": {
       intro:
-        "GenOffice Docs is a free word processor with an AI assistant that edits the document itself.",
+        "GenOffice Docs is a free word processor with **an AI assistant that edits the document itself**.",
       slides: [
         {
           src: "/store-preview/guides/word/report-genoffice-docs.webp",
@@ -431,7 +431,7 @@ export const wordAlternatives: AlternativesGuide = {
           },
           {
             q: "Does GenOffice send my documents anywhere?",
-            a: "Not while you’re only editing. When you ask an online assistant for help, the text it needs goes to that company, and through Genspark if you signed in there. The app also reports how it’s used, without file names or contents, and you can turn that off in Settings.",
+            a: "GenOffice says editing alone keeps your file on your computer. An online assistant receives the text it needs, through Genspark if you signed in there.\n\nUsage reports exclude file names and contents, and you can turn them off in Settings.",
             sources: [
               [
                 "GenOffice’s privacy notes",

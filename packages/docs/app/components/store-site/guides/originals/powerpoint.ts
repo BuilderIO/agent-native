@@ -34,7 +34,7 @@ export const powerpoint: OriginalGuide = {
     },
   ],
   plans:
-    "Microsoft 365 Personal includes desktop PowerPoint for $9.99 a month or $99.99 a year. PowerPoint on the web is free. Checked December 2026.",
+    "Microsoft 365 Personal includes desktop PowerPoint for $9.99 a month or $99.99 a year. **PowerPoint on the web is free.** Checked December 2026.",
   choices: [
     {
       name: "LibreOffice Impress",

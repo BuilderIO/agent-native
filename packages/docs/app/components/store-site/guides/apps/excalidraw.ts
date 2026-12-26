@@ -22,7 +22,7 @@ export const excalidraw: AppGuide = {
     "**Choose Excalidraw for a quick sketch.** Miro has more tools for running a workshop and tracking the work afterward.",
   verdict: {
     intro:
-      "Excalidraw is quick to join because guests can follow a link without setting up an account. The bigger decision is whether you need to come back to several boards after the meeting.",
+      "**Choose Excalidraw for quick sketches with guests.** They can join by link without an account. If you regularly return to several boards, Miro makes them easier to find.",
     good: [
       "**Start from an outline.** Convert a short Mermaid flowchart into shapes you can edit.",
       "**Highlight one decision.** Change a single box’s color and outline without restyling the whole diagram.",
@@ -44,7 +44,7 @@ export const excalidraw: AppGuide = {
   snag: "One user reports arrows attaching to the wrong box. Excalidraw’s own tool hint suggests holding Ctrl to stop that.",
   comparison: "Features",
   tradeoff:
-    "Excalidraw’s shape libraries give you a starting point for a sketch. Miro goes further with templates, task boards and slides, so a team can run more of the project on the same board.",
+    "Excalidraw’s shape libraries give you a starting point for a sketch. **Miro goes further with templates, task boards and slides**, so a team can run more of the project on the same board.",
   compatibility: {
     heading: "Can a teammate pick up your Excalidraw drawing?",
     table: {
@@ -184,6 +184,19 @@ export const excalidraw: AppGuide = {
     },
     {
       kind: "story",
+      id: "arrows-stay-attached",
+      heading: "How easy is it to rearrange a flowchart?",
+      blocks: [
+        {
+          text: [
+            "**You can move the build step in this launch plan without reconnecting the arrows.** Miro is a better fit if the team also needs to track the resulting tasks on the board.",
+          ],
+        },
+      ],
+      clip: excalidrawPlan,
+    },
+    {
+      kind: "story",
       id: "many-drawings",
       heading: "Where should you keep a collection of drawings?",
       blocks: [
@@ -206,19 +219,6 @@ export const excalidraw: AppGuide = {
         },
         ".",
       ],
-    },
-    {
-      kind: "story",
-      id: "arrows-stay-attached",
-      heading: "How easy is it to rearrange a flowchart?",
-      blocks: [
-        {
-          text: [
-            "**You can move the build step in this launch plan without reconnecting the arrows.** Miro is a better fit if the team also needs to track the resulting tasks on the board.",
-          ],
-        },
-      ],
-      clip: excalidrawPlan,
     },
   ],
   notes: {

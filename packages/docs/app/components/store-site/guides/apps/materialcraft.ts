@@ -11,22 +11,21 @@ export const materialcraft: AppGuide = {
     "MaterialCraft review: A free app for making 3D materials, compared with Substance 3D Designer",
   description:
     "MaterialCraft builds repeating 3D materials from blocks you can adjust with sliders, and renders the finished images. See what it cannot hand to another app.",
-  edition:
-    "Tested December 2026 · MaterialCraft 0.5.0 on the web, on Mac and with its command-line tool",
+  edition: "Tested December 2026",
   choice: "A free, open-source Substance 3D Designer alternative",
   reason:
     "**Build a surface once and change it with sliders.** Get installs the web edition of MaterialCraft, and anyone can open your project in a browser with no account.",
   verdict: {
     intro:
-      "MaterialCraft builds a surface from blocks you connect and adjust with sliders, then renders the finished images. Detailed patterns can stop with an error, and there is no SBSAR output for other apps to adjust.",
+      "**MaterialCraft lets game artists build a surface once and vary it with sliders.** It’s a good fit if you need finished texture images, but keep Designer if your team needs adjustable SBSAR files.",
     good: [
       "**You don’t have to build every part yourself.** MaterialCraft comes with a big library of ready-made parts to connect and adjust.",
       "**A slider can change a whole wall.** Make the stones smaller and the pattern updates on the model.",
-      "**You can share a material without paying for the app.** Anyone can open your project on Windows, Mac, Linux or in a browser, with no account.",
+      "**You can share a material without paying for the app.** Teammates can open the project in a browser without an account.",
     ],
     bad: [
       "**Detailed materials can stop with an error.** Some blocks give up when a pattern gets too fine, and one person who went through the code found no setting to raise the limit.",
-      "**Working with Designer users is risky.** Of 12 Designer projects we changed and sent back, only four looked right with our change in place. MaterialCraft can’t make an SBSAR either, so it can’t replace Designer if your team opens those in Painter or a game engine’s Substance plug-in.",
+      "**Keep the Designer original.** Some projects lost our changes on the way back, and others looked different even when the edit survived.",
     ],
   },
   window: {
@@ -36,11 +35,11 @@ export const materialcraft: AppGuide = {
     alt: "Connected blocks and a glazed green tile on a rounded cube in MaterialCraft on Mac",
   },
   slides: [],
-  headline: "How familiar is MaterialCraft after Substance 3D Designer?",
+  headline: "Will MaterialCraft feel familiar after Designer?",
   body: "**You still connect blocks to build a material and see the result on a model.** You can turn a setting into a slider, but you can’t send those controls to Painter as an SBSAR file.",
   result:
     "For a simple wall or painted surface, MaterialCraft covers the whole job. You can build the pattern, see it on a model, adjust it with sliders and save the images a game or 3D app needs.",
-  snag: "Dirt 4 gave an error at 1024 pixels with the Mac command-line tool. Check the size you need before building the rest of the material.",
+  snag: "Try a detailed pattern at the size you need before building the rest of the material. Some library blocks failed to render.",
   comparison: "Features",
   tradeoff:
     "**MaterialCraft has the basic tools and a big library of ready-made parts.** Designer still wins on what happens afterward. Its SBSAR files carry your sliders into other apps. It also gives you more freedom with fonts.",
@@ -72,7 +71,7 @@ export const materialcraft: AppGuide = {
         },
       ],
     },
-    body: "**Keep the original Designer project because MaterialCraft’s makers don’t promise every change will transfer back.** Check the size you need, since Dirt 4 gave an error at 1024 pixels with the Mac command-line tool.",
+    body: "**Compare the edited copy with the original in Designer.** MaterialCraft’s makers don’t promise every change will transfer back, and some copies showed finer detail than the originals.",
     evidence: {
       label: "MaterialCraft’s file formats",
       href: "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
@@ -83,7 +82,7 @@ export const materialcraft: AppGuide = {
       kind: "images",
       id: "ready-made-parts",
       heading: "Do I need to draw every tile by hand?",
-      body: "**One block changes the color of every tile in this glazed pattern, while another softens the edges.** We built and rendered the pattern with MaterialCraft’s Mac command-line tool (0.5.0), then opened the project in the Mac app.\n\nFor a quicker start, try a library pattern at the size you need. The Mac command-line tool rendered 163 of 180 library items at 1024 pixels and failed on the other 17.",
+      body: "**Build one tile and let the pattern repeat.** In this glazed pattern, one block changes the color of every tile and another softens the edges.\n\nFor a quicker start, try a library pattern. Render it at the size you plan to use before you commit to it.",
       images: [
         {
           label: "MaterialCraft, Mac editor",
@@ -106,7 +105,7 @@ export const materialcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**The 3D preview makes it easy to judge the shine along an edge.** MaterialCraft’s web edition shows the same material flat and wrapped around a rounded cube. As the cube turns, you can see how the light catches the corners.",
+            "**The 3D preview makes it easy to judge the shine along an edge.** Watch the light catch the corners as the cube turns, then compare the finish with the flat view.",
           ],
         },
         {
@@ -124,7 +123,7 @@ export const materialcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Teammates can adjust your material in MaterialCraft or in TextureCraft’s desktop app.** Anyone can open your project in a browser without an account. To use the sliders in TextureCraft, they need both desktop apps installed.",
+            "**Share the MaterialCraft project to let teammates adjust it in a browser without an account.** To use its sliders in TextureCraft, they need both desktop apps installed.",
           ],
         },
         {
@@ -135,7 +134,7 @@ export const materialcraft: AppGuide = {
         {
           images: [
             {
-              label: "MaterialCraft web 0.5.0",
+              label: "MaterialCraft",
               src: "/store-preview/guides/materialcraft/stone-wall-materialcraft.webp",
               alt: "Stone wall on a cylinder and in a flat preview beside the graph, with Stones across set to 11, Surface grain to 0.55 and Gap width to 2.50",
               width: 1600,
@@ -152,12 +151,18 @@ export const materialcraft: AppGuide = {
     },
   ],
   takeaway:
-    "**Switch if you make your own materials and only need the finished images.** MaterialCraft suits game projects, 3D scenes and anyone learning how materials are built. If you already have Designer projects, open copies of the ones you care about most before you cancel anything.\n\n**Stay with Designer if other people adjust your materials.** The same goes if you sell them, or if a deadline depends on a detailed one. When MaterialCraft stops on a block, you’ll have to simplify it or make the material smaller, and even that doesn’t always help.",
+    "**Choose MaterialCraft if your game or scene needs finished images.** If you already use Designer, try opening and returning copies of your most important projects first.\n\n**Stay with Designer if clients need to adjust the materials you sell.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render.",
   feedback:
     "The features grade checks Designer and MaterialCraft against the same 18 tools. Get installs MaterialCraft’s web edition.",
   method: [
     [
       "For the features we tried, we used the web edition for Designer projects, and the Mac app and its command-line tool for the rest. We also used its makers’ documentation and source code.",
+    ],
+    [
+      "We built and rendered the glazed tile with MaterialCraft’s Mac command-line tool (0.5.0), then opened it in the Mac app. The same tool rendered 163 of 180 library items at 1024 pixels and failed on 17, including Dirt 4.",
+    ],
+    [
+      "The stone wall and rotating preview show MaterialCraft in a browser. MaterialCraft is also available for Windows, Mac and Linux.",
     ],
     ["Every Designer row comes from Adobe’s documentation."],
     [

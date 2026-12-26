@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagripAlternatives: AlternativesGuide = {
   slug: "datagrip",
-  lead: "**DBeaver Community and DbGate Community let you query databases at work for free.** DataGrip needs a subscription for paid work, but it can show which queries a rename affects and write a script to bring two schemas into line.",
+  lead: "DBeaver Community and DbGate Community let you **query databases at work for free**. DataGrip needs a subscription for paid work, but it can show which queries a rename affects and write a script to bring two schemas into line.",
   overview:
     "DBeaver covers the widest range of databases and shows the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes a join from the links between tables.",
   original: {
@@ -109,7 +109,7 @@ export const datagripAlternatives: AlternativesGuide = {
   apps: {
     dbeaver: {
       intro:
-        "DBeaver Community is an open source database app you can use at work for free.",
+        "DBeaver Community is a free, open source choice for writing SQL at work. You can trace a join in a diagram and check the cost of a query in a tree.",
       slides: [
         {
           src: "/store-preview/guides/datagrip/query-dbeaver.webp",
@@ -226,7 +226,7 @@ export const datagripAlternatives: AlternativesGuide = {
     },
     dbgate: {
       intro:
-        "DbGate Community is a free, open source database app for SQL databases and MongoDB.",
+        "DbGate Community is a free, open source choice if you work with both SQL and MongoDB. You can check the SQL behind your edits before you save.",
       slides: [
         {
           src: "/store-preview/guides/datagrip/query-dbgate.webp",
@@ -246,7 +246,7 @@ export const datagripAlternatives: AlternativesGuide = {
           "**It writes the join for you.** Insert SQL Join fills in the matching columns from the foreign key between your tables.",
         ],
         bad: [
-          "**Comparing databases needs Premium.** DbGate’s compare tool moved to its paid Premium edition, so checking two databases against each other costs extra.",
+          "**Comparing databases costs extra.** DbGate reserves its comparison tool for Premium.",
           "**There is no plan view of its own.** Run EXPLAIN yourself and read the result as text, as the picture shows. To read a query plan as a tree with costs, use DataGrip or DBeaver.",
           "**Renaming does not update your saved SQL.** We found no way to update saved queries that use the old column name.",
         ],

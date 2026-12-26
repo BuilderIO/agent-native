@@ -4,12 +4,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const notionAlternatives: AlternativesGuide = {
   slug: "notion",
-  lead: "**AppFlowy lets you switch between a table, board and calendar much as you would in Notion.** AFFiNE adds a whiteboard to your notes, but neither app brought our Notion pages over and back intact.",
+  lead: "Try AppFlowy for a personal project with tables, boards and deadlines, or AFFiNE for notes and sketches on one page. **AppFlowy and AFFiNE both let you start without an account**, but keep Notion for shared work that needs to move back intact.",
   overview:
-    "AppFlowy and AFFiNE both let you start without an account and keep work on your own computer, but they divide Notion’s jobs differently. AppFlowy has tables, boards and calendars of its own; AFFiNE puts a whiteboard on the same page as the writing. In our tests, neither brought Notion pages over and back without damage. AppFlowy’s guide uses its cloud to import a whole workspace. Before you move a shared project, check who can edit it and what happens to the dates and layout.",
+    "AppFlowy and AFFiNE both let you start without an account and keep work on your own computer, but they divide Notion’s jobs differently. AppFlowy has tables, boards and calendars of its own; AFFiNE puts a whiteboard on the same page as the writing. In our tests, **neither brought Notion pages over and back without damage**. AppFlowy’s guide uses its cloud to import a whole workspace. Before you move a shared project, check who can edit it and what happens to the dates and layout.",
   original: {
     intro:
-      "Notion is a shared workspace where notes, plans and databases are all made from the same building blocks.",
+      "Notion is a shared workspace where **notes, plans and databases are all made from the same building blocks**.",
     slides: [
       {
         src: "/store-preview/guides/notion/official-notion.webp",
@@ -48,7 +48,7 @@ export const notionAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Which Notion export should I choose?",
-          a: "Notion’s export menu offers HTML or Markdown with CSV files for databases. AFFiNE’s guide recommends HTML, but our test pages lost their headings and bullet lists that way. For AppFlowy on your computer, choose Markdown and CSV, unzip the export and import the files separately.",
+          a: "**Choose Markdown and CSV for AppFlowy on your computer.** Unzip the export and import each file separately.\n\nAFFiNE recommends HTML, but our pages lost headings and bullet lists when we used it.",
           sources: [
             [
               "Notion’s help page",
@@ -81,7 +81,7 @@ export const notionAlternatives: AlternativesGuide = {
   apps: {
     appflowy: {
       intro:
-        "AppFlowy is a free workspace with pages, tables, boards and calendars that can stay on your own computer.",
+        "AppFlowy is a free workspace with **pages, tables, boards and calendars that can stay on your own computer**.",
       slides: [
         {
           src: "/store-preview/guides/notion/plan-appflowy.webp",
@@ -117,7 +117,7 @@ export const notionAlternatives: AlternativesGuide = {
           "**You can link tables and write formulas.** AppFlowy describes both in its release notes. If you import a CSV file, you’ll need to set up the formulas again.",
         ],
         bad: [
-          "**Check each page if you move back to Notion.** AppFlowy exports Markdown with almost no blank lines. When we imported its ZIP into Notion, headings below the title, quotes and tables showed up as raw text, with marks such as ##, > and |. Our edits came back to Notion on all 12 pages.",
+          "**Check each page if you move back to Notion.** Our edits returned, but headings, quotes and tables appeared as plain text with visible formatting marks.",
           "**Check your deadlines.** Every date in our sample CSV files appeared a day early in AppFlowy on a Mac set to US Pacific time. Compare a few against your original table before moving the rest.",
           "**A whole workspace takes a cloud account.** AppFlowy’s guide sends you to its cloud to import a Notion workspace. Without an account, we could bring in individual Markdown and CSV files.",
           "**Adding teammates can cost more.** AppFlowy lists its free cloud plan for one person. With annual billing, Pro costs $12 per person a month, compared with $10 for Notion Plus.",
@@ -139,7 +139,7 @@ export const notionAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can AppFlowy import my whole Notion workspace?",
-            a: "AppFlowy’s guide says you can upload a Notion export to its cloud and get an email when the new workspace is ready. On a Mac without an account, we imported individual files. Pictures stored beside our sample Markdown pages didn’t appear.",
+            a: "**AppFlowy offers whole-workspace import through its cloud**, with an email when it’s ready. Without an account we imported individual files, and pictures beside our Markdown pages needed full paths.",
             sources: [
               [
                 "AppFlowy’s guide",
@@ -163,7 +163,7 @@ export const notionAlternatives: AlternativesGuide = {
     },
     affine: {
       intro:
-        "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
+        "AFFiNE is a free workspace where **a page can turn into a whiteboard and back again**.",
       slides: [
         clipSlide(affineBoard),
         {
@@ -195,7 +195,7 @@ export const notionAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can AFFiNE import my Notion databases?",
-            a: "AFFiNE’s guide recommends exporting your databases from Notion as HTML. The exported file contained the tables, but AFFiNE’s experimental import lost the databases on all three pages that contained one when we tried it offline on a Mac. Try one project first, and keep the original in Notion.",
+            a: "**Keep your databases in Notion until you’ve checked the copy.** AFFiNE recommends HTML, but its experimental import lost our databases even though the exported file contained the tables.",
             sources: [
               [
                 "AFFiNE’s guide",
@@ -225,7 +225,7 @@ export const notionAlternatives: AlternativesGuide = {
     },
   },
   compatibility: {
-    heading: "Can you move a Notion workspace to AppFlowy or AFFiNE?",
+    heading: "Can I move a Notion workspace?",
     table: {
       takeaway:
         "Move one page or project at a time, and keep the original in Notion until the copy checks out.",

@@ -1,0 +1,428 @@
+{
+  "units": {
+    "rev:designcraft:title": {
+      "h": "b4bad9f40f62",
+      "t": "DesignCraft 評測：2027 年可以取代 InDesign 嗎？"
+    },
+    "rev:designcraft:edition": {
+      "h": "9963bb0c69ff",
+      "t": "2026 年 12 月 · 我們試用了 Get 安裝的 0.22.0 網頁版，以及 DesignCraft 的 0.23.0 命令列工具。"
+    },
+    "rev:designcraft:intro": {
+      "h": "4e95ed912807",
+      "t": "DesignCraft 提供熟悉的工具，讓您在多個頁面上編排文字和圖片。它能不能取代 InDesign，取決於誰需要編輯完成的版面。"
+    },
+    "rev:designcraft:choice": {
+      "h": "c0d2c0586cd2",
+      "t": "免費的 InDesign 開源替代方案"
+    },
+    "rev:designcraft:reason": {
+      "h": "4b2c2da0caf1",
+      "t": "DesignCraft 讓您排版文章、重複使用樣式，並在不訂閱 Adobe 的情況下發佈 PDF。"
+    },
+    "rev:designcraft:headline": {
+      "h": "b0c5c29e99f0",
+      "t": "DesignCraft 用起來和 InDesign 有什麼不同？"
+    },
+    "rev:designcraft:body": {
+      "h": "600791bcc80e",
+      "t": "**開始放入文字和圖片後，頁面操作起來就很熟悉。**和 InDesign 一樣，您可以繪製框架來決定文章的位置，並使用段落樣式保持文字格式一致。"
+    },
+    "rev:designcraft:result": {
+      "h": "a3571e481d18",
+      "t": "在跨頁版面中加入臨時修改很容易。連結欄位後，在頂端加入一段文字，最後幾行就會自動移到下一欄。"
+    },
+    "rev:designcraft:snag": {
+      "h": "6c170ad33783",
+      "t": "**製作書籍需要多加留意。**DesignCraft 的開發者提醒，程式可能會新增難以移除的頁面；如果頁數固定，請手動連結框架。"
+    },
+    "rev:designcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:designcraft:tradeoff": {
+      "h": "93a05008c58a",
+      "t": "InDesign 可以整合多個章節的索引，也能透過共用連結收集意見。若多人一起編輯和校對書籍，您最可能會想念這些功能。"
+    },
+    "rev:designcraft:takeaway": {
+      "h": "9f6007559920",
+      "t": "**如果您負責掌控版面並交付 PDF，請選擇 DesignCraft。**它特別適合定期發行的電子報，您可以重複使用字體排版，並快速校對每一期。\n\n**多人協作製作時，請繼續使用 InDesign。**交接後就不必修復版面，團隊也能透過連結檢視同一份文件。"
+    },
+    "rev:designcraft:desc": {
+      "h": "c748801126dc",
+      "t": "DesignCraft 是製作電子報、雜誌和書籍的免費 InDesign 替代方案。它很適合發佈 PDF，但要分享可編輯的版面就比較麻煩。"
+    },
+    "rev:designcraft:v.intro": {
+      "h": "6f9351a21972",
+      "t": "DesignCraft 能輕鬆讓整本雜誌的風格一致，從標題到文字環繞照片的方式都能統一。如果您會自行發佈 PDF，它很適合您；如果客戶需要繼續用 InDesign 編輯，選它就有風險。"
+    },
+    "rev:designcraft:v.good[0]": {
+      "h": "7db000aded2b",
+      "t": "**一次重新設計整期刊物。**只要修改一次標題樣式，所有套用該樣式的標題都會跟著變更。"
+    },
+    "rev:designcraft:v.good[1]": {
+      "h": "7e91c5f0f858",
+      "t": "**移動圖片，不必重排欄位。**文字會環繞圖片，並流入下一個連結框架。"
+    },
+    "rev:designcraft:v.good[2]": {
+      "h": "86817d50c88d",
+      "t": "**快速匯出 PDF。**修正內容後，我們只花了幾秒鐘就重新校對完整本書。"
+    },
+    "rev:designcraft:v.bad[0]": {
+      "h": "cff3d08c10e3",
+      "t": "**匯入的文字可能會消失。**缺少字型時，我們發現標題不見了；DesignCraft 也會略過尾註，且不會提醒您。"
+    },
+    "rev:designcraft:v.bad[1]": {
+      "h": "84dac5a861e2",
+      "t": "**交接給 InDesign 不可靠。**16 個版面中只有 5 個能完整回到 InDesign。"
+    },
+    "rev:designcraft:v.bad[2]": {
+      "h": "9c6795c24aef",
+      "t": "**列印前請檢查漸層。**有位使用者發現，PDF/X-1a 檔案中的藍色漸層出現灰色或棕色條紋。"
+    },
+    "rev:designcraft:win.alt": {
+      "h": "5438e662bd48",
+      "t": "DesignCraft 中一頁名為 Ripe at last 的雜誌版面，有靜物畫和環繞畫作排列的文字欄"
+    },
+    "rev:designcraft:slides[0].alt": {
+      "h": "7107a9ec2b5b",
+      "t": "DesignCraft 中的範例雜誌封面。打開 Pages 面板會切換到跨兩頁的文章版面，再返回封面。"
+    },
+    "rev:designcraft:slides[0].clip.alt": {
+      "h": "7107a9ec2b5b",
+      "t": "DesignCraft 中的範例雜誌封面。打開 Pages 面板會切換到跨兩頁的文章版面，再返回封面。"
+    },
+    "rev:designcraft:perf": {
+      "h": "5961d57e2750",
+      "t": "需要寄送校樣時，DesignCraft 最能節省時間。我們匯出整本書的新 PDF 約花了 2.5 秒，而 InDesign 接近 15 秒。\n\nDesignCraft 開啟 IDML 檔案也比較快。小幅修改時，差異就沒那麼明顯，兩款應用程式都只花了約一秒就能替換全書中的某個詞。"
+    },
+    "rev:designcraft:method[0][0]": {
+      "h": "9a54990ef9e8",
+      "t": "InDesign 是自家格式的基準，因此我們沒有另外測試。整體評分視為滿分。"
+    },
+    "rev:designcraft:method[1][0]": {
+      "h": "c77a78296f3b",
+      "t": "20 個 IDML 版面中，我們能比較 16 個。有 3 個無法公平比較，另有 1 個在測試前就排除。\n\n我們在 DesignCraft 中修改一次文字，將版面存成 IDML，再用指令碼在 InDesign 中重新開啟。我們將每個匯出的頁面與 InDesign 自行重新開啟的版本逐一比較，只允許預定的修改。\n\n我們使用自動化比對和兩個 AI 模型。有意見不同時，再由第三次檢視來判定；其中兩次使用了前兩個模型之一。\n\n有 5 個版面通過，其中 4 個來自同一個專案。9 個含有連結圖片的版面全都沒通過，但問題不一定出在圖片上。\n\n有 3 個版面變了顏色，也遺失了色彩描述檔，但我們無法確定原因。另有 2 個遺失了首頁，2 個的換行方式不同。\n\n其他版面則遺失了斜體或段落間距，或是框架、圖片的位置跑掉。有 1 個版面在兩次嘗試中都讓 InDesign 當機。"
+    },
+    "rev:designcraft:compat.heading": {
+      "h": "784d5bc876a8",
+      "t": "可以把 DesignCraft 的作品交回 InDesign 嗎？"
+    },
+    "rev:designcraft:compat.body": {
+      "h": "d5ac6b808d6c",
+      "t": "**您可以交付可編輯的副本，但無法儲存成 InDesign .indd 檔案。**DesignCraft 會匯出 IDML，InDesign 可以開啟這種格式。\n\n如果版面必須完全一致，請繼續在 InDesign 中編輯。即使色彩數值相同，仍有 3 個版面回來時顏色不同。"
+    },
+    "rev:designcraft:compat.evidence": {
+      "h": "c42683ae1a25",
+      "t": "DesignCraft 可以開啟和儲存哪些內容"
+    },
+    "rev:designcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您提供的檔案"
+    },
+    "rev:designcraft:compat.table.takeaway": {
+      "h": "1429931733b3",
+      "t": "要交付可編輯的檔案，請一併寄送範例和 PDF，讓同事清楚看到每頁應該呈現的樣子。"
+    },
+    "rev:designcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:designcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期狀況"
+    },
+    "rev:designcraft:compat.table.row[0].c[0]": {
+      "h": "531194bf8355",
+      "t": "16 種中有 5 種通過"
+    },
+    "rev:designcraft:compat.table.row[0].c[1]": {
+      "h": "7381954a9c14",
+      "t": "顏色變了，文字換行位置不同，還有 2 個版面遺失了首頁。有 1 個檔案每次開啟都讓 InDesign 當機。"
+    },
+    "rev:designcraft:compat.table.row[1].c[0]": {
+      "h": "0855ed41239f",
+      "t": "9 種中有 0 種通過"
+    },
+    "rev:designcraft:compat.table.row[1].c[1]": {
+      "h": "38700158ac15",
+      "t": "選擇圖片資料夾後，遺失的圖片就會恢復顯示，但 DesignCraft 會將圖片嵌入檔案。EPS 圖片仍然不會顯示。"
+    },
+    "rev:designcraft:story:missing-text.heading": {
+      "h": "aba7af3fdb4b",
+      "t": "DesignCraft 處理長篇文章的效果如何？"
+    },
+    "rev:designcraft:story:missing-text.b[0].t[0]": {
+      "h": "4d2c90fefd4a",
+      "t": "**文章排好版後，您仍然可以移動圖片。**看看畫作一側的欄位如何縮窄，再填補圖片移開後留下的空間。"
+    },
+    "rev:designcraft:story:missing-text.b[1].t[0]": {
+      "h": "84f6295b13d9",
+      "t": "連結框架可以省去在頁面間剪下和貼上段落的麻煩。我們在頂端加了一行文字後，多出的文字就直接流入下一個框架。"
+    },
+    "rev:designcraft:story:missing-text.b[2].t[0]": {
+      "h": "6fdd14104389",
+      "t": "文章在最後一個框架的末尾仍可能放不下。大幅修改後請檢查最後一句，尤其是頁數固定時。"
+    },
+    "rev:designcraft:story:missing-text.clip.alt": {
+      "h": "045617fba3c2",
+      "t": "DesignCraft 中一頁名為 Ripe at last 的雜誌版面。游標將水果畫作從頁面左側拖到右側，再拖回來，文字欄也隨著圖片移動。"
+    },
+    "rev:designcraft:story:open-indd.heading": {
+      "h": "3b32a0a83f3f",
+      "t": "我可以重複使用舊的 InDesign 版面嗎？"
+    },
+    "rev:designcraft:story:open-indd.b[0].t[0]": {
+      "h": "cda6b25ffcff",
+      "t": "**您可以開啟舊版面，但要有修復文字的準備。**DesignCraft 獨立的命令列工具能開啟我們試過的 4 個 .indd 檔案，但每個檔案都有部分文字遺失。"
+    },
+    "rev:designcraft:story:open-indd.b[1].t[0]": {
+      "h": "c44eb3e9ccb7",
+      "t": "缺少原始字型時，某張傳單有 24 處文字無法放入。即使字型和圖片都正確，一本 28 頁的小冊子仍有 3 個框架會截掉文字。"
+    },
+    "rev:designcraft:story:open-indd.b[2].t[0]": {
+      "h": "fc7d9cac4066",
+      "t": "在無法使用 InDesign 前，請先儲存 PDF，方便您逐頁檢查。尾註也請另外備份，DesignCraft 會直接略過而不提醒您。"
+    },
+    "rev:designcraft:story:open-indd.b[3].t[0]": {
+      "h": "0e238a86cb4d",
+      "t": "如果您使用本頁提供的應用程式，請另外索取 IDML 副本。這是我們在該應用程式中驗證過的格式。"
+    },
+    "rev:designcraft:story:styles.heading": {
+      "h": "b92c736705f9",
+      "t": "調整版面樣式有多簡單？"
+    },
+    "rev:designcraft:story:styles.b[0].t[0]": {
+      "h": "4f9d6dfddbcb",
+      "t": "**您可以輕鬆調整整份刊物的風格，也能保留個別例外。**以電子報為例，編輯段落樣式，就能更改所有章節標題的外觀。"
+    },
+    "rev:designcraft:story:styles.b[1].img[0].alt": {
+      "h": "3cacb94206b7",
+      "t": "DesignCraft 中的雙欄田野筆記版面，頁面旁邊開著 Paragraph Styles 面板。"
+    },
+    "rev:designcraft:story:styles.b[2].t[0]": {
+      "h": "88cc53ab067f",
+      "t": "字元樣式能讓您更精細地控制格式。您可以突顯人名或引文，不必改動整段文字。"
+    },
+    "rev:designcraft:story:styles.b[3].t[0]": {
+      "h": "8ee2b0feb381",
+      "t": "如果要重複使用標誌或頁碼，可以將它放在母版頁。移動一次後，所有使用該版面的頁面都會跟著更新。"
+    },
+    "rev:designcraft:story:styles.b[4].t[0]": {
+      "h": "737daa4e34fe",
+      "t": "**花時間最多的是檢查版面是否合適。**放大標題後，您可能需要移動圖片或縮短開頭段落，才能讓首頁看起來平衡。"
+    },
+    "rev:designcraft:story:data-merge.heading": {
+      "h": "8c3287592cb2",
+      "t": "我可以用 DesignCraft 處理郵件嗎？"
+    },
+    "rev:designcraft:story:data-merge.b[0].t[0]": {
+      "h": "6fdd31700910",
+      "t": "**製作個人化信件或邀請函時，請繼續使用 InDesign。**我們無法在 DesignCraft 的 Data Merge 中選取地址清單，因此無法產生個別版本。"
+    },
+    "rev:designcraft:story:data-merge.b[1].t[0]": {
+      "h": "dac0d03a4abe",
+      "t": "如果您有獨立的桌面應用程式，請先試著匯入幾筆地址。它列出 CSV 匯入功能，但我們尚未確認能否完成整批郵件製作。"
+    },
+    "rev:designcraft:story:print-pdf.heading": {
+      "h": "2304fc9fe75e",
+      "t": "DesignCraft 可以製作送印用的 PDF 嗎？"
+    },
+    "rev:designcraft:story:print-pdf.b[0].t[0]": {
+      "h": "227567725e3c",
+      "t": "**可以，但請先詢問印刷廠接受哪種 PDF 標準。**即使使用 Commercial Printing 預設值，您仍需要自行選擇 PDF/X-1a 或 PDF/X-4。"
+    },
+    "rev:designcraft:story:print-pdf.b[1].t[0]": {
+      "h": "ee9528a05f19",
+      "t": "置入的 PDF 或使用 RGB 色彩的版面，可能無法通過 PDF/X-4 檢查。如果使用 PDF/X-1a，請先印製校樣，尤其是天空等平滑漸層。"
+    },
+    "rev:designcraft:qa[0][0]": {
+      "h": "64a65ac7793f",
+      "t": "我可以自動化頁面排版嗎？"
+    },
+    "rev:designcraft:qa[0][1]": {
+      "h": "5b883445726f",
+      "t": "DesignCraft 的 MCP 伺服器可讓 AI 助理透過獨立的命令列工具放置圖片、排版文字框並套用樣式。我們已在程式碼中確認這些指令。"
+    },
+    "rev:designcraft:qa[0][2]": {
+      "h": "9554575bfbf8",
+      "t": "MCP 伺服器程式碼"
+    },
+    "rev:designcraft:qa[1][0]": {
+      "h": "37ae24ec1512",
+      "t": "DesignCraft 真的免費嗎？"
+    },
+    "rev:designcraft:qa[1][1]": {
+      "h": "67bd36e24b5c",
+      "t": "是。它是開源軟體，沒有訂閱費、授權伺服器，也不會追蹤使用情形。"
+    },
+    "rev:designcraft:qa[1][2]": {
+      "h": "a77f23e794ec",
+      "t": "DesignCraft 官方說明"
+    },
+    "rev:designcraft:qa[2][0]": {
+      "h": "0abc94c1beec",
+      "t": "DesignCraft 適合付費印刷工作嗎？"
+    },
+    "rev:designcraft:qa[2][1]": {
+      "h": "1ccf1496d62a",
+      "t": "**DesignCraft 目前仍處於 pre-alpha 階段。**請先用小型專案試做，並在承接整批印刷前檢查印刷校樣。"
+    },
+    "rev:designcraft:qa[2][2]": {
+      "h": "f7b8528380d0",
+      "t": "DesignCraft 目前仍缺少的功能"
+    },
+    "rev:designcraft:qa[3][0]": {
+      "h": "73dbcaad558e",
+      "t": "取消 InDesign 後，我可以在 DesignCraft 中開啟舊版面嗎？"
+    },
+    "rev:designcraft:qa[3][1]": {
+      "h": "f3d0516717d4",
+      "t": "獨立的命令列工具可以在未安裝 InDesign 的情況下讀取 .indd 檔案。**取消訂閱前請先儲存 PDF 副本**，方便您確認是否有文字遺失或換行變動。"
+    },
+    "rev:designcraft:qa[3][2]": {
+      "h": "6e8cc8039d9e",
+      "t": "關於尾註的公開回報"
+    },
+    "rev:designcraft:qa[4][0]": {
+      "h": "94ecafe95f5b",
+      "t": "為什麼 DesignCraft 中的字型看起來不對？"
+    },
+    "rev:designcraft:qa[4][1]": {
+      "h": "22264ff1e1cf",
+      "t": "如果找不到您使用的字型，DesignCraft 會以其他字型替代。請安裝原始字型，然後從 Type 選單選擇 Reload Fonts；也可以將包含 Document fonts 資料夾的封裝版面放在一起。"
+    },
+    "rev:designcraft:qa[4][2]": {
+      "h": "239a2504a9b7",
+      "t": "DesignCraft 的字型說明"
+    },
+    "rev:designcraft:qa[5][0]": {
+      "h": "3dd542d794b6",
+      "t": "DesignCraft 能可靠地儲存我的工作嗎？"
+    },
+    "rev:designcraft:qa[5][1]": {
+      "h": "9c895db1d697",
+      "t": "**請手動儲存，並在投入長期專案前重新開啟副本。**這裡提供的應用程式會遺失尚未儲存的修改，也有使用者回報，長文件雖然能開啟，卻無法儲存。"
+    },
+    "rev:designcraft:qa[5][2]": {
+      "h": "039cf9db6f6d",
+      "t": "關於儲存的公開回報"
+    },
+    "rev:designcraft:qa[6][0]": {
+      "h": "60ba024c1323",
+      "t": "DesignCraft 能製作可填寫的 PDF 表單嗎？"
+    },
+    "rev:designcraft:qa[6][1]": {
+      "h": "c1e6646b6852",
+      "t": "可以。請匯出一般 PDF，製作可填寫欄位、核取方塊和簽名；PDF/X 檔案不支援互動式表單。"
+    },
+    "rev:designcraft:qa[6][2]": {
+      "h": "b43547e8d22e",
+      "t": "DesignCraft 表單可提供的功能"
+    },
+    "rev:designcraft:rep:fb[0].love": {
+      "h": "c5a385924212",
+      "t": "**方便控管長篇文件，文字呈現效果也好。**"
+    },
+    "rev:designcraft:rep:fb[0].miss": {
+      "h": "8bae6f3e7976",
+      "t": "**偶爾使用時價格合理，而且比較少當機。**有位使用者仍保有 InDesign 檔案，但已經無法開啟。"
+    },
+    "rev:designcraft:rep:fb[0].q[0].text": {
+      "h": "a89db33bc6bc",
+      "t": "我在 InDesign 製作的所有文件幾乎都沒了。我還留著檔案，但它們被鎖在專有軟體裡，就算我想用也無法使用。"
+    },
+    "rev:designcraft:rep:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "rev:designcraft:rep:fb[1].love": {
+      "h": "bd15b7facfe4",
+      "t": "**免費完成簡單版面或可填寫的 PDF 表單**。"
+    },
+    "rev:designcraft:rep:fb[1].miss": {
+      "h": "91775cefc540",
+      "t": "**編輯更順暢。**有位使用者提到，新增圖片和文字時應用程式會卡住，讓框架難以移動。"
+    },
+    "rev:designcraft:rep:fb[1].q[0].text": {
+      "h": "6df9d67b3deb",
+      "t": "我用它做過幾件事，主要是用 DesignCraft 製作可填寫的 PDF 表單。感覺挺不錯的。"
+    },
+    "rev:designcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:designcraft:rep:fb[1].q[1].text": {
+      "h": "9f93630ba923",
+      "t": "DesignCraft 也是可攜式應用程式。運作正常，用起來也很順。"
+    },
+    "rev:designcraft:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:designcraft:rep:fb[1].q[2].text": {
+      "h": "a69311b34876",
+      "t": "插入圖片和文字時，應用程式就開始卡住，移動方框根本不可能。"
+    },
+    "rev:designcraft:rep:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:designcraft:note:open-and-save-idml": {
+      "h": "03837a09836c",
+      "t": "兩款應用程式都能透過 IDML 交換版面。請另外備份尾註，因為 DesignCraft 匯入時會略過它們。"
+    },
+    "rev:designcraft:note:text-that-flows-from-frame-to-frame": {
+      "h": "f57cbb111a2b",
+      "t": "兩款應用程式都會將文字帶到相連的版面框中。在 DesignCraft 中手動連接，避免多出頁面。"
+    },
+    "rev:designcraft:note:pdf-x-files-for-printers": {
+      "h": "e70ca7f9bdbe",
+      "t": "DesignCraft 可以標示 PDF/X-4 檔案中的 RGB 色彩。下整批訂單前，請先檢查列印樣張上的漸層。"
+    },
+    "orig:indesign:plans": {
+      "h": "09a88feac87c",
+      "t": "在美國，InDesign 年繳方案每月 $22.99，並提供 7 天免費試用。資料查詢於 2026 年 12 月。"
+    },
+    "orig:indesign:guideLink": {
+      "h": "310f59afe455",
+      "t": "比較免費的 InDesign 替代方案"
+    },
+    "orig:indesign:win.alt": {
+      "h": "d07c8f27b90e",
+      "t": "InDesign 中有一頁彩色圓形和方形，其中一個方形已選取，右側顯示其設定"
+    },
+    "orig:indesign:slides[0].alt": {
+      "h": "d07c8f27b90e",
+      "t": "InDesign 中有一頁彩色圓形和方形，其中一個方形已選取，右側顯示其設定"
+    },
+    "orig:indesign:perf.summary": {
+      "h": "5961d57e2750",
+      "t": "寄送校樣時，DesignCraft 最能節省時間。我們大約 2.5 秒就能匯出整本書的新 PDF，而 InDesign 接近 15 秒。\n\nDesignCraft 開啟 IDML 檔案也比較快。處理小幅修正時，差距就沒那麼明顯，兩款應用程式將書中某個字詞全部替換都花了約一秒。"
+    },
+    "orig:indesign:perf.scope": {
+      "h": "0b066cf2a6d9",
+      "t": "以一本 112 頁書籍進行三項工作、各測三次的中位時間 · 2026 年 12 月 25 日"
+    },
+    "orig:indesign:perf.method": {
+      "h": "fc63c01952b8",
+      "t": "我們在 2026 年 12 月 25 日，分別使用同型號的 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）測量各款應用程式的速度。我們使用 Adobe InDesign 2027 (22.0.1.10)，以及在空白設定檔的 Google Chrome 159 中執行的 DesignCraft 0.22.0。每款應用程式都執行每項工作三次，並採用中間值。等畫面停止變動或檔案完成時，計時就停止。每款應用程式每項工作可獲得 0.1 秒的寬限時間，不會扣分；只有至少一款應用程式需要一秒以上的工作才會列入計算。這本書是 69.8 MB 的 IDML 檔案，圖片內嵌其中，由一本 28 頁的小冊子重複四次製成。開啟時間從第一次點選 File > Open 開始，直到第一頁完全顯示為止。替換時間從第一次點選 Edit > Find/Change 開始，直到應用程式回報已替換 52 處、視窗關閉且頁面停止變動為止。匯出時間從第一次點選 File > Export 開始，直到含有替換後字詞的整本書 PDF 完整寫入為止。啟動應用程式不列入計時。"
+    },
+    "orig:indesign:perf.limits": {
+      "h": "69bd6285f33d",
+      "t": "InDesign 需要多點兩下，這些時間也會計入：替換後按 OK（約 0.24 秒），以及在 Check Document 視窗中按 Continue to Export（約 0.9 秒）。不計入這兩步時，InDesign 的分數為 38.1，仍是 D。兩款應用程式分別在兩台 Mac 上執行。將任一款應用程式的時間加快或放慢 5%，字母評等都不會改變。我們檢查了每份 PDF：共 112 頁，包含全部 52 個已替換的標籤、文字、字型和圖片。圖片經過壓縮但尺寸沒有縮小，PDF 也沒有加上標籤。計時開始前，兩款應用程式都曾開啟過一次 28 頁的檔案。"
+    },
+    "orig:indesign:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試"
+    },
+    "gr:reviews/designcraft:DesignCraft:Compatibility.s": {
+      "h": "229be0e49e38",
+      "t": "16 個版面有明確結果。"
+    },
+    "gr:reviews/designcraft:DesignCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    }
+  }
+}

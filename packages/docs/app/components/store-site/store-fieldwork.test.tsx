@@ -417,8 +417,9 @@ it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
   expect(speed("drawdb")).toBeCloseTo(68.2928, 2);
   expect(speed("chartdb")).toBeCloseTo(55.6566, 2);
   expect(summary).toContain("ChartDB was quicker after importing the SQL file");
-  expect(summary).toContain("Small diagrams may feel very different.");
-  expect(summary).toContain("dbdiagram.io wasn’t in this test.");
+  // oracle-change: The summary was rewritten; it still limits the result to these diagrams and leaves dbdiagram.io out.
+  expect(summary).toContain("Smaller diagrams may behave differently.");
+  expect(summary).toContain("We didn’t time dbdiagram.io.");
 });
 
 // oracle-change: The Typora guide has its own page now, without the ungraded StackEdit timings.
@@ -701,17 +702,16 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
   }
 });
 
-// oracle-change: Pitch now has a timed trial for Open Slide and DeckCraft.
-// oracle-change: Open Slide and DeckCraft completed the December 24 deck test with letters; Pitch stays ungraded.
-it("grades Open Slide and DeckCraft on Pitch and leaves Pitch ungraded", () => {
+// oracle-change: All three apps completed the December 26 deck test, which replaces the December 24 one.
+it("grades Pitch, Open Slide and DeckCraft on one 93-slide deck", () => {
   const guide = alternatives.find((page) => page.slug === "pitch");
   assert(guide);
   const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBeCloseTo(19.46, 2);
   const timed = rows.filter((row) => row.performance !== null);
   // The rows are in order of their overall scores.
   expect(timed.map((row) => row.app)).toEqual(["DeckCraft", "Open Slide"]);
-  expect(timed[0]?.performance).toBeCloseTo(44.96, 2);
+  expect(timed[0]?.performance).toBeCloseTo(46.72, 2);
   expect(timed[1]?.performance).toBe(100);
 });
 
@@ -799,8 +799,9 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("invokeai")).toBeCloseTo(99.87, 2);
   expect(speed("comfyui")).toBeCloseTo(94.476, 2);
+  // oracle-change: The takeaway still gives the one-minute minimum for both apps on comparable hardware.
   expect(fieldwork?.trial?.summary).toContain(
-    "On this Mac, each picture still took at least a minute in both.",
+    "at least a minute per picture in either app on a Mac like ours",
   );
   const review = reviews.find((item) => item.id === "comfyui");
   assert(review);

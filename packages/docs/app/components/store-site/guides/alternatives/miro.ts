@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const miroAlternatives: AlternativesGuide = {
   slug: "miro",
-  lead: "**Excalidraw lets guests sketch together for free, while Mermaid Live Editor turns the steps you agree on into a diagram.** Keep Miro on Starter or above if you need a timer and voting on the board.",
+  lead: "**Excalidraw lets guests sketch together for free.** Mermaid Live Editor turns the steps you agree on into a diagram. Keep Miro on Starter or above for a timer and voting on the board.",
   overview:
     "Excalidraw lists live collaboration in the free editor. A Mermaid Live Editor link gives each person a separate copy to change.",
   compatibility: {
@@ -124,7 +124,7 @@ export const miroAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free browser whiteboard where you can start drawing without signing up.",
+        "Excalidraw is a free whiteboard for sketching with guests. They can join by link without signing up.",
       slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
         intro:
@@ -199,7 +199,7 @@ export const miroAlternatives: AlternativesGuide = {
     },
     mermaid: {
       intro:
-        "Mermaid Live Editor is a free page where you type a description and get a finished diagram.",
+        "Use Mermaid Live Editor for diagrams that change often. You edit the text and the free editor lays out the diagram.",
       slides: [
         {
           src: "/store-preview/guides/miro-alternatives/sequence-mermaid.webp",

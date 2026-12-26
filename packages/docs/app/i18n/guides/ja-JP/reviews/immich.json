@@ -1,0 +1,460 @@
+{
+  "units": {
+    "rev:immich:title": {
+      "h": "faf3388cb38f",
+      "t": "Immich レビュー: 2027年、Google Photos の代わりになる？"
+    },
+    "rev:immich:desc": {
+      "h": "7791f69dd1d7",
+      "t": "Immich のフルバージョンは、スマートフォンの写真を自分で管理するサーバーにバックアップし、顔や説明から写真を探せます。"
+    },
+    "rev:immich:edition": {
+      "h": "64afc787af5a",
+      "t": "2026年12月 · Immich 4.0.1 · フルバージョン、公式ガイドに基づく"
+    },
+    "rev:immich:v.intro": {
+      "h": "69b3469c8496",
+      "t": "**写真がたくさんあり、管理する人がいる家庭に Immich は向いています。**ストレージを用意し、アップデートをインストールして、バックアップを保管します。スマートフォンのバックアップや顔、説明からの検索には、フルバージョンを選びましょう。Agent-Native 版は、1台の Linux コンピューターで写真を閲覧するためのものです。"
+    },
+    "rev:immich:v.good[0]": {
+      "h": "0047c644a081",
+      "t": "**撮影日を覚えていなくても、写真を見つけられます。**Immich のガイドでは、自分のサーバーで顔に名前を付けたり、風景を検索したりする方法を紹介しています。"
+    },
+    "rev:immich:v.good[1]": {
+      "h": "54806af98c46",
+      "t": "**自分のドライブに保存するなら、ストレージの月額料金はかかりません。**ライブラリが増えたら、容量を追加できます。コンピューターやドライブの費用、電気代も見込んでおきましょう。"
+    },
+    "rev:immich:v.good[2]": {
+      "h": "f7ab360ff8c1",
+      "t": "**一人ずつライブラリを用意できます。**同じサーバーで、家族それぞれがアカウントを持てます。Immich でパートナー共有を有効にすると、ライブラリ全体を共有します。Google Photos では、日付や写真に写っている人を指定して、パートナーに見せる範囲を制限することもできます。"
+    },
+    "rev:immich:v.bad[0]": {
+      "h": "014c00dbb1a2",
+      "t": "**アップデートは自分で管理します。**データベースのバックアップを復元し、Immich を以前のバージョンに戻して、ようやく写真を見られるようになったというユーザーもいました。"
+    },
+    "rev:immich:v.bad[1]": {
+      "h": "90c39ad4581f",
+      "t": "**アルバムもバックアップしましょう。**Immich はアルバムや人物の名前をデータベースに保存します。ドライブ上のファイルとあわせて、データベースもバックアップしてください。"
+    },
+    "rev:immich:v.bad[2]": {
+      "h": "c7f702ebac0c",
+      "t": "**編集機能は限られています。**ウェブエディターでは、切り抜き、回転、反転ができます。Google Photos では、明るさや色も調整できます。"
+    },
+    "rev:immich:choice": {
+      "h": "4d72c5faaeaa",
+      "t": "自分のコンピューターで使える、無料のオープンソース Google Photos 代替アプリ"
+    },
+    "rev:immich:reason": {
+      "h": "deff31a9b9fd",
+      "t": "フルバージョンでは、自分のドライブにオリジナル写真を保存できます。同じサーバーで、家族それぞれに別のライブラリを用意できます。"
+    },
+    "rev:immich:slides[0].alt": {
+      "h": "1a77d108cf62",
+      "t": "日ごとにまとめられた風景写真と、サイドバーのアルバム、お気に入り、アーカイブを表示した Immich"
+    },
+    "rev:immich:slides[1].alt": {
+      "h": "6824363fc8da",
+      "t": "灯台や砂漠の写真が日ごとにまとまった、Immich の「Travel highlights」アルバム"
+    },
+    "rev:immich:slides[2].alt": {
+      "h": "e9213fdc05d7",
+      "t": "森に囲まれた岬の灯台を Immich の写真ビューアーで表示"
+    },
+    "rev:immich:headline": {
+      "h": "da2971d0db0c",
+      "t": "Immich の利用に必要なものは？"
+    },
+    "rev:immich:body": {
+      "h": "9b445c4fc972",
+      "t": "**Immich のフルバージョンは、自分で管理するサーバーで動作します。**Agent-Native 版は、1台の Linux コンピューターにある写真のコピーを閲覧するためのものです。"
+    },
+    "rev:immich:result": {
+      "h": "5ac7aac23bbb",
+      "t": "Immich なら、自分のドライブにオリジナル写真を保存できます。Google では 15 GB を無料で使えますが、Gmail と Drive で共有されます。"
+    },
+    "rev:immich:snag": {
+      "h": "9f2203849c60",
+      "t": "Immich では、サーバーやアップデートを管理し、すべての写真のコピーをもう1つ用意します。"
+    },
+    "rev:immich:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:immich:tradeoff": {
+      "h": "062511dfdbfa",
+      "t": "Immich のガイドでは、スマートフォンのバックアップ、説明からの検索、顔のグループ分け、共有アルバムを紹介しています。**編集や検索の機能は Google Photos のほうが充実しています。**写真から不要なものを消したり、Ask Photos を利用できるスマートフォンで写真について質問したりできます。"
+    },
+    "rev:immich:takeaway": {
+      "h": "3f03eea2d0f6",
+      "t": "**写真がたくさんあり、Immich を動かすコンピューターとバックアップの計画があるなら、Immich を選びましょう。**そうした管理をしたくないなら、Google Photos を使い続けるのがおすすめです。数か月間、両方を使ってみるのもよい方法です。"
+    },
+    "rev:immich:feedback": {
+      "h": "97d0ad13ef5e",
+      "t": "このレビューは、Immich のガイドやリリースノート、ユーザーの報告をもとにしています。スマートフォン、顔、共有アルバムの画像は Immich から提供されたものです。タイムライン、アルバム、灯台の画像は、こちらのテストサーバーで撮影しました。"
+    },
+    "rev:immich:method[0][0]": {
+      "h": "2563d97d3ad6",
+      "t": "このページのユーザーレビューの分類には Gemini モデルを使用しました。開発元の Google は、Google Photos も提供しています。"
+    },
+    "rev:immich:method[1][0]": {
+      "h": "63cff3f95dfd",
+      "t": "Google Photos は Google LLC の商標です。このレビューは Google の承認を受けておらず、Google との提携関係もありません。"
+    },
+    "rev:immich:cred[0].text": {
+      "h": "351cb7e54b99",
+      "t": "Immich の写真: Library of Congress"
+    },
+    "rev:immich:compat.heading": {
+      "h": "81485bd997bf",
+      "t": "Google Photos のライブラリを Immich に移せますか？"
+    },
+    "rev:immich:compat.body": {
+      "h": "0f83578bc332",
+      "t": "**削除する前に、ダウンロードしたファイルをすべて確認しましょう。**Takeout では、大きなライブラリが複数のファイルに分かれることがあります。編集した写真の日付や説明を確認し、なくしたくない古い写真もいくつか探してみてください。"
+    },
+    "rev:immich:compat.evidence": {
+      "h": "b8373b0a951a",
+      "t": "Google のエクスポートについて Immich が案内している内容"
+    },
+    "rev:immich:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "移行するデータ"
+    },
+    "rev:immich:compat.table.takeaway": {
+      "h": "f0e19e03f2b4",
+      "t": "写真、アルバム、説明が移行できたことを確認するまで、Google Photos は残しておきましょう。移行はテストしていません。"
+    },
+    "rev:immich:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:immich:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "確認しておきたいこと"
+    },
+    "rev:immich:compat.table.row[0].c[0]": {
+      "h": "ec7b429bab74",
+      "t": "移行は未検証"
+    },
+    "rev:immich:compat.table.row[0].c[1]": {
+      "h": "143981289a65",
+      "t": "写真と一緒に、追加のファイルも保管してください。Google Takeout はコメントをそこに保存することがあります。Immich は、エクスポートを読み込む別のコマンドラインツール immich-go を推奨しています。"
+    },
+    "rev:immich:compat.table.row[1].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "未検証"
+    },
+    "rev:immich:compat.table.row[1].c[1]": {
+      "h": "bc0f6b1f0f80",
+      "t": "これらが移行されるかどうかは確認していません。Immich で作成したアルバムや名前はデータベースに保存されるため、写真と一緒にデータベースもバックアップしてください。"
+    },
+    "rev:immich:story:find-a-photo.heading": {
+      "h": "69b95343022f",
+      "t": "Immich で顔や説明から写真を探せますか？"
+    },
+    "rev:immich:story:find-a-photo.b[0].t[0]": {
+      "h": "07a5fb89f1be",
+      "t": "**フルバージョンでは、人や風景を探せます。**Immich のガイドによると、顔に名前を付けたり、「ビーチの朝日」のような説明で検索したりできます。Agent-Native 版では、どちらの機能も無効です。対応するスマートフォンでは、Google の Ask Photos に「リスボンではどこで食事した？」のような質問をすることもできます。"
+    },
+    "rev:immich:story:find-a-photo.b[1].img[0].alt": {
+      "h": "b3dc0d448a93",
+      "t": "1人の顔が囲まれ、横に3人の名前が表示された Immich の集合写真"
+    },
+    "rev:immich:story:phone-backup.heading": {
+      "h": "2794c297f8f3",
+      "t": "Immich はスマートフォンの写真を自動でバックアップしますか？"
+    },
+    "rev:immich:story:phone-backup.b[0].t[0]": {
+      "h": "e125ceaa6484",
+      "t": "**はい。ただし、昨夜の写真がバックアップ済みだとは限りません。**Immich のバックアップガイドによると、新しい写真はアプリを開いたときや、ときどきバックグラウンドでアップロードされます。設定を変更しない限り、Wi-Fi 接続時にアップロードされます。iPhone はバックグラウンドアプリを実行するタイミングを決め、Android の一部のスマートフォンはバッテリー節約のためにアプリを停止します。特に旅行のあとや、スマートフォンの空き容量を増やす前には、ときどき Immich を開いてください。バックアップするアルバムは自分で選べます。"
+    },
+    "rev:immich:story:phone-backup.b[1].img[0].alt": {
+      "h": "a05ffe85b937",
+      "t": "Immich のスマートフォン画面3点: 写真のタイムライン、写真1枚の表示、すべての写真がバックアップ済みのバックアップ画面"
+    },
+    "rev:immich:story:share-an-album.heading": {
+      "h": "9b2de7e3cb02",
+      "t": "Immich のアルバムを家族や友人と共有できますか？"
+    },
+    "rev:immich:story:share-an-album.b[0].t[0]": {
+      "h": "244f76e03975",
+      "t": "**同じサーバーを使う人とは簡単に共有できますが、それ以外の人との共有には手間がかかります。**Immich の共有ガイドによると、アカウントを持つ人は自分の写真をアルバムに追加できます。それ以外の人と共有するには、パスワードと有効期限を設定したリンクを作成します。リンクから写真をアップロードできるようにもできます。相手がサーバーにアクセスできる必要があり、安全に設定するにはある程度の知識が必要です。親戚にアルバムを送ることが多いなら、サーバーの管理が不要な Google Photos のほうが簡単です。"
+    },
+    "rev:immich:story:share-an-album.b[1].img[0].alt": {
+      "h": "0f4e12f4f790",
+      "t": "上部の「共有」ボタンを矢印で示した Immich の共有アルバム"
+    },
+    "rev:immich:story:share-an-album.credit[0]": {
+      "h": "9412e72e0be9",
+      "t": "Immich"
+    },
+    "rev:immich:qa[0][0]": {
+      "h": "3e569e738b4e",
+      "t": "Immich は本当に無料ですか？"
+    },
+    "rev:immich:qa[0][1]": {
+      "h": "182b103a31d4",
+      "t": "はい。Immich の開発者によると、ソフトウェアは無料で、寄付は任意です。コンピューターやドライブ、電気代は自分で用意します。"
+    },
+    "rev:immich:qa[0][2]": {
+      "h": "d21407f28600",
+      "t": "無料であり続けるという Immich の約束"
+    },
+    "rev:immich:qa[1][0]": {
+      "h": "2039965bde9e",
+      "t": "Immich の利用に必要なコンピューターは？"
+    },
+    "rev:immich:qa[1][1]": {
+      "h": "432007333b5c",
+      "t": "Immich の開発者は、メモリ 8 GB の Linux コンピューターを推奨しています。必要なメモリは最低 6 GB としていますが、顔認識などの機能を無効にすれば 4 GB でも動作する場合があります。Mac や Windows PC では Docker を使って Immich を動かせますが、開発者は推奨しておらず、サポートもほとんどありません。"
+    },
+    "rev:immich:qa[1][2]": {
+      "h": "ec0739761dd6",
+      "t": "Immich の動作要件"
+    },
+    "rev:immich:qa[2][0]": {
+      "h": "654c000a8333",
+      "t": "Immich のアップデートで不具合が起きますか？"
+    },
+    "rev:immich:qa[2][1]": {
+      "h": "88a316e19563",
+      "t": "起きることがあります。あるユーザーは、アップデート後に写真を見られなくなったと報告しています。データベースのバックアップを復元し、Immich を以前のバージョンに戻すことで、ライブラリを再び使えるようにしました。**アップデート前にリリースノートを読み、写真とデータベースをバックアップしてください。**"
+    },
+    "rev:immich:qa[2][2]": {
+      "h": "5edfd10c4fc6",
+      "t": "Immich のアップグレードガイド"
+    },
+    "rev:immich:qa[3][0]": {
+      "h": "3dcf04680ccb",
+      "t": "コンピューターが壊れたら、Immich の写真はどうなりますか？"
+    },
+    "rev:immich:qa[3][1]": {
+      "h": "e6440607797e",
+      "t": "そのコンピューターにしか保存していないデータは失われます。自宅以外の場所にもコピーを保管してください。アルバムや人物の名前も復元できるよう、**写真と一緒にデータベースもバックアップしましょう。**"
+    },
+    "rev:immich:qa[3][2]": {
+      "h": "a64a4afe5334",
+      "t": "Immich のバックアップと復元のガイド"
+    },
+    "rev:immich:qa[4][0]": {
+      "h": "ccb447dc1d9e",
+      "t": "外出先でも Immich を使えますか？"
+    },
+    "rev:immich:qa[4][1]": {
+      "h": "18161c861b02",
+      "t": "はい。リモートアクセスを設定すれば利用できます。Immich のガイドでは、Tailscale などのプライベートネットワークを使う方法を紹介しています。**友人が共有アルバムを開くには、サーバーにアクセスできる手段も必要です。**"
+    },
+    "rev:immich:qa[4][2]": {
+      "h": "0be77e0d3a5c",
+      "t": "外出先から Immich にアクセスする"
+    },
+    "rev:immich:qa[5][0]": {
+      "h": "c0817c08e691",
+      "t": "Agent-Native 版の Immich は完全版ですか？"
+    },
+    "rev:immich:qa[5][1]": {
+      "h": "90892ac49ab7",
+      "t": "いいえ。Agent-Native 版を使うには、Intel または AMD の Linux コンピューターに Docker が必要です。説明文による写真検索、顔のグループ分け、地図は無効になっています。他のデバイスから接続する設定にはなっていません。**このエディションでは、スマートフォンからのバックアップや共有アルバムを試していません。**"
+    },
+    "rev:immich:qa[5][2]": {
+      "h": "5f82c8293a8e",
+      "t": "Agent-Native 版との違い"
+    },
+    "rev:immich:rep:fb[0].love": {
+      "h": "494f60eec7eb",
+      "t": "**昔の写真を見つけて家族と共有。**親のアルバムに、娘の写真が自動で追加されます。"
+    },
+    "rev:immich:rep:fb[0].miss": {
+      "h": "f0ecd7a635eb",
+      "t": "**ライブラリを丸ごと取り出す。**Google Takeout では、複数回に分けてダウンロードすることがあります。写真が見つからなかったという報告もありました。"
+    },
+    "rev:immich:rep:fb[0].q[0].text": {
+      "h": "37177798052b",
+      "t": "Google Photos のアルバムを家族数人と共有しています。娘の写真が自動で追加され、祖父母の Aura フレームにも同期されます。"
+    },
+    "rev:immich:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "rev:immich:rep:fb[0].q[1].text": {
+      "h": "649b447d7238",
+      "t": "Google Photos では、デジタル写真の収集を始めた2007年までさかのぼって写真を見られます"
+    },
+    "rev:immich:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:immich:rep:fb[0].q[2].text": {
+      "h": "1c4974099ff5",
+      "t": "Google Photos から写真を取り出して別の場所にバックアップしようとしていますが、Takeout では写真の20%〜30%ほどが抜けてしまいます。"
+    },
+    "rev:immich:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:immich:rep:fb[1].love": {
+      "h": "cc3cc485cd76",
+      "t": "**検索機能を保ちながら、自分の写真を自分で管理。**今は編集にだけ Google Photos を使っています。"
+    },
+    "rev:immich:rep:fb[1].miss": {
+      "h": "d8801e7c5dda",
+      "t": "**安心して使えるアップデート。**アップグレードには多少の知識が必要な場合があります。サーバーを非公開にしたまま友人と写真を共有するのも難しかったという人がいました。"
+    },
+    "rev:immich:rep:fb[1].q[0].text": {
+      "h": "ec9fb30b3f9b",
+      "t": "編集機能を使うため Google Photos アプリは残していますが、それ以外は Immich アプリで必要なことがすべてできます。"
+    },
+    "rev:immich:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:immich:rep:fb[1].q[1].text": {
+      "h": "04af4c5f2303",
+      "t": "クラウドに接続せず、ライブラリ内の写真を「赤いジャケットを着た子どもが自転車に乗っている」といった説明で検索できます。すると、探していた写真が見つかります"
+    },
+    "rev:immich:rep:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "rev:immich:rep:fb[1].q[2].text": {
+      "h": "611841a0015f",
+      "t": "データ移行でデータベースが壊れ、画像が表示されなくなりました。幸い古いデータベースのバックアップがあったので、それを復元して Immich を以前のバージョンに戻したところ、元どおりになりました。"
+    },
+    "rev:immich:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:immich:rep:fb[1].q[3].text": {
+      "h": "73c48b6376c8",
+      "t": "Immich では共有が大きな課題の1つです。共有リンクを誰でも開けるようにするには、インスタンス全体を公開するか……共有したい相手のユーザーアカウントを作成する必要があります"
+    },
+    "rev:immich:rep:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "orig:google-photos:plans": {
+      "h": "7339c4a85fec",
+      "t": "Google では Gmail と Drive と共有の15 GBを無料で利用できます。米国では、100 GB が月額 $1.99、5 TB が月額 $19.99です。2026年12月確認。"
+    },
+    "orig:google-photos:guideLink": {
+      "h": "28c8b507fe05",
+      "t": "無料の Google Photos 代替サービスを比較"
+    },
+    "orig:google-photos:win.alt": {
+      "h": "edff80f58fc6",
+      "t": "スマートフォンの Google Photos ホーム画面。最近の写真の上に思い出が表示されています"
+    },
+    "orig:google-photos:slides[0].alt": {
+      "h": "edff80f58fc6",
+      "t": "スマートフォンの Google Photos ホーム画面。最近の写真の上に思い出が表示されています"
+    },
+    "orig:google-photos:slides[1].alt": {
+      "h": "326060a33b96",
+      "t": "Google Photos のドキュメントページ。領収書、メモ、レシピのグループが表示されています"
+    },
+    "orig:google-photos:st:immich-share-an-album.heading": {
+      "h": "10c01521622e",
+      "t": "アカウントなしで親戚が写真を追加できますか？"
+    },
+    "orig:google-photos:st:immich-share-an-album.body": {
+      "h": "2a656ff65d1a",
+      "t": "Immich のガイドによると、共有リンクからゲストにアップロードしてもらえます。**ゲストのアップロードは初期状態でオフになっており、全員がサーバーにアクセスできる手段を用意する必要があります。**リンクにはパスワードと有効期限を設定できます。Agent-Native 版は他のデバイスから接続する設定になっていないため、親戚はこの方法を使えません。"
+    },
+    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
+      "h": "0f4e12f4f790",
+      "t": "Immich の共有アルバム。上部の共有ボタンを指す矢印があります"
+    },
+    "orig:google-photos:st:immich-share-an-album.credit[0]": {
+      "h": "9412e72e0be9",
+      "t": "Immich"
+    },
+    "hl:immich[0].text": {
+      "h": "5032ee64c954",
+      "t": "NAS にバックアップできて、無料の15GBストレージをやりくりしたり、Google に追加料金を払ったりしなくてよいのは、本当にありがたいです。"
+    },
+    "hl:immich[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:immich[1].text": {
+      "h": "4d21181f5ade",
+      "t": "Immich で気に入っていることの1つは、アルバムのリンクを友人グループと共有すると、アカウントを作らなくても全員がそのアルバムに写真をアップロードしたり、ダウンロードしたりできることです。"
+    },
+    "hl:immich[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:immich[2].text": {
+      "h": "4ec8e24315bc",
+      "t": "Immich に乗り換えたばかりの頃は、モバイルアプリの使い勝手がいまひとつでしたが、最近改善されて、今はとてもよくなりました。"
+    },
+    "hl:immich[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:immich[3].text": {
+      "h": "bf7dbceaf35f",
+      "t": "そうですね。共有は Immich の大きな課題の1つです。共有リンクを誰でも開けるようにするには、インスタンス全体を公開する必要があります（ユーザーアカウントを 2FA で保護する方法もありません）。または、共有したい相手のユーザーアカウントを作成する必要があります……"
+    },
+    "hl:immich[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:immich[4].text": {
+      "h": "90791c865f94",
+      "t": "Synology Photos は初回の同期が数時間で完了しましたが、Immich では数日かかりました。"
+    },
+    "hl:immich[4].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "gr:reviews/immich:Google Photos:Compatibility.s": {
+      "h": "8b14a03eeb66",
+      "t": "書き出した写真を再度追加したとき、Google Photos が日付やキャプションを保持するかどうかは確認していません。"
+    },
+    "gr:reviews/immich:Google Photos:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未検証"
+    },
+    "gr:reviews/immich:Google Photos:Development.s": {
+      "h": "d9a62324b4c7",
+      "t": "モバイル版のリリース日から、Google Photos のウェブ版がいつ変更されたかはわかりません。また、ウェブ版の変更履歴をすべて確認することもできませんでした。"
+    },
+    "gr:reviews/immich:Google Photos:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:reviews/immich:Google Photos:Performance.s": {
+      "h": "0ebb75d23793",
+      "t": "両方に同じ写真ライブラリを用意できないため、この2つの所要時間は計測していません。"
+    },
+    "gr:reviews/immich:Google Photos:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未検証"
+    },
+    "gr:reviews/immich:Immich:Compatibility.s": {
+      "h": "ceeb718f9fb5",
+      "t": "Google Photos からのインポートテスト用に、独立した Immich ライブラリを設定できませんでした。"
+    },
+    "gr:reviews/immich:Immich:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未検証"
+    },
+    "gr:reviews/immich:Immich:Performance.s": {
+      "h": "0ebb75d23793",
+      "t": "両方に同じ写真ライブラリを用意できないため、この2つの所要時間は計測していません。"
+    },
+    "gr:reviews/immich:Immich:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未検証"
+    },
+    "gr:reviews/immich:Ente Photos:Performance.s": {
+      "h": "c5427337f2f6",
+      "t": "両方のアプリに同じ写真ライブラリを用意できないため、Ente Photos の所要時間は計測していません。"
+    },
+    "gr:reviews/immich:Ente Photos:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未検証"
+    }
+  }
+}

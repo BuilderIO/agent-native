@@ -1,0 +1,460 @@
+{
+  "units": {
+    "rev:cadcraft:title": {
+      "h": "43315a520856",
+      "t": "CADCraft 評測：與 AutoCAD 比較的免費 2D 製圖應用程式"
+    },
+    "rev:cadcraft:desc": {
+      "h": "9a7c81006fd5",
+      "t": "CADCraft 的免費網頁版適合不需要再用 AutoCAD 開啟的 DXF 圖面。如果客戶需要可編輯的圖面、3D 模型或跨多個檔案的圖紙集，請繼續使用 AutoCAD。"
+    },
+    "rev:cadcraft:edition": {
+      "h": "987ffdd017c9",
+      "t": "測試日期：2026 年 12 月 · CADCraft 網頁版 0.21.0 與文件 0.22.1 · 預先 Alpha 版"
+    },
+    "rev:cadcraft:v.intro": {
+      "h": "70dec9972b60",
+      "t": "CADCraft 是一款預先 Alpha 版的開放原始碼 2D 製圖應用程式，AutoCAD 使用者會覺得熟悉。**Agent-Native 安裝的是網頁版，可用來繪製 DXF，但不支援 DWG、自動儲存或連結圖面。**"
+    },
+    "rev:cadcraft:v.good[0]": {
+      "h": "34abcabb2637",
+      "t": "**在面板上填充圖案時，記得讓挖空處保持清楚。**在網頁版中，重新開啟 DXF 後，我們仍能調整填充圖案。孔洞保持清楚，圖案也以黑色列印在一頁 A4 PDF 上。"
+    },
+    "rev:cadcraft:v.good[1]": {
+      "h": "af23637cba05",
+      "t": "**牆線可以精準對齊。**CADCraft 的文件列出端點、中點和線段交點的物件鎖點。"
+    },
+    "rev:cadcraft:v.good[2]": {
+      "h": "0016fe9f142b",
+      "t": "**您可以按比例配置圖面。**CADCraft 的文件介紹了可實現這項功能的圖紙視埠，同時模型會維持原尺寸。"
+    },
+    "rev:cadcraft:v.bad[0]": {
+      "h": "ae705b2bf66a",
+      "t": "**網頁版無法開啟 DWG 檔案或附加連結圖面。**它無法開啟我們的 DWG，而連結 DXF 只會在另一個分頁開啟。CADCraft 表示桌面版可讀取 DWG 並連結圖面，但儲存 DWG 時可能會遺失物件。"
+    },
+    "rev:cadcraft:v.bad[1]": {
+      "h": "8494efcb5da8",
+      "t": "**關閉分頁前請先儲存。**網頁版沒有自動儲存功能，關閉分頁可能會遺失尚未儲存的變更。"
+    },
+    "rev:cadcraft:v.bad[2]": {
+      "h": "290ee227ba56",
+      "t": "**把圖面送回使用 AutoCAD 的辦公室有風險。**我們測試的 20 份公開圖面沒有一份通過；其中 14 份在兩個應用程式中的圖面本身看起來正確。Visual LISP 支援也有缺漏，而且 CADCraft 無法匯入 AutoCAD 的二進位列印型式。"
+    },
+    "rev:cadcraft:choice": {
+      "h": "8221b1f957b3",
+      "t": "免費開放原始碼的 AutoCAD 2D 製圖替代方案"
+    },
+    "rev:cadcraft:reason": {
+      "h": "0be064168815",
+      "t": "如果您能取得 DXF，CADCraft 網頁版可用來繪製不需要再用 AutoCAD 開啟的 2D 圖面。**如果客戶需要收到可編輯的圖面，請繼續使用 AutoCAD。**"
+    },
+    "rev:cadcraft:win.alt": {
+      "h": "0f927c5b575b",
+      "t": "我們在 CADCraft 中繪製的樣板，選取左側圓形並在 Properties 中顯示半徑 49、直徑 98"
+    },
+    "rev:cadcraft:slides[0].alt": {
+      "h": "76be905536fe",
+      "t": "在 CADCraft 中穿過虛構工作室平面圖的門口，放大查看標有尺寸的玻璃窗，再縮回原視圖。"
+    },
+    "rev:cadcraft:slides[0].clip.alt": {
+      "h": "76be905536fe",
+      "t": "在 CADCraft 中穿過虛構工作室平面圖的門口，放大查看標有尺寸的玻璃窗，再縮回原視圖。"
+    },
+    "rev:cadcraft:slides[1].alt": {
+      "h": "f17806278a58",
+      "t": "CADCraft 格線上有三個圓形，並開啟 Tool Sets、Layers 和 Properties。開啟 File 選單、反白 Save As…，再關閉選單。圖面仍標示為尚未儲存。"
+    },
+    "rev:cadcraft:slides[1].clip.alt": {
+      "h": "f17806278a58",
+      "t": "CADCraft 格線上有三個圓形，並開啟 Tool Sets、Layers 和 Properties。開啟 File 選單、反白 Save As…，再關閉選單。圖面仍標示為尚未儲存。"
+    },
+    "rev:cadcraft:headline": {
+      "h": "a8dde1d9c0c4",
+      "t": "我該要求哪個版本的 DXF？"
+    },
+    "rev:cadcraft:body": {
+      "h": "2f0b0c574c9b",
+      "t": "**開始繪圖前，先和加工廠確認 DXF 版本。**CADCraft 列出的儲存選項包含 DXF 2000 到 2018。如果加工廠需要 R12，您就得用其他方式提供。"
+    },
+    "rev:cadcraft:result": {
+      "h": "31c45006ef74",
+      "t": "如果您要送回圖面，也請對方提供每張圖紙的 PDF，方便您核對比例和註記位置。"
+    },
+    "rev:cadcraft:snag": {
+      "h": "76a591b2e907",
+      "t": "**檢查指向多個位置的註記。**CADCraft 的文件提醒，指向同一則註記的個別箭頭可能會合併。"
+    },
+    "rev:cadcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:cadcraft:tradeoff": {
+      "h": "13801ab32b2c",
+      "t": "**單張圖紙和圖紙集是不同的用途。**CADCraft 支援在個別圖紙上使用縮放視埠，但沒有 AutoCAD 用來整理跨圖面圖紙的 Sheet Set Manager，也沒有用來收集連結檔案的 eTransmit。DWG、連結表格和連結圖面的評分包含 CADCraft 桌面版；網頁版無法附加連結圖面。"
+    },
+    "rev:cadcraft:takeaway": {
+      "h": "9ab7658eb8fb",
+      "t": "**如果是個人使用、不需再用 AutoCAD 開啟的 2D 圖面，可以考慮 CADCraft。**若從別人的圖面開始，請對方提供 DXF。經常儲存並保留備份。\n\n**如果需要處理客戶的 DWG、3D 建模或多圖面圖紙集，請繼續使用 AutoCAD。**如果您依賴的日常流程需要 Visual LISP，也請繼續使用 AutoCAD。"
+    },
+    "rev:cadcraft:feedback": {
+      "h": "a5c522b03a31",
+      "t": "我們使用 CADCraft 網頁版 0.21.0，為 Joshua Vasquez 的 Jubilee 背板（CC BY 4.0）填充圖案、列印單色 PDF，並在重新開啟 DXF 後編輯填充圖案。我們也試著附加 DWG 和 DXF 作為參考。其他功能資訊來自 CADCraft 的文件和公開程式碼。關於 DWG、填充圖案、列印型式、3D 建模、圖紙配置和 DXF，我們查閱了 Agent-Native 版本 0.21.0 的資料，也查閱了 0.22.1 的文件和程式碼，包括桌面版的 DWG、CSV 連結和連結圖面功能。我們也參考了 Autodesk 的 AutoCAD 文件。\n\n相容性測試使用 CADCraft 網頁版 0.21.0 和 20 份公開圖面。圖面必須在 CADCraft 和 AutoCAD 中都顯示正確，並保留相同的頁籤和單位。我們只計入保留編輯內容且沒有其他變更的副本。應用程式新增或移除的未使用項目，例如空圖層或多餘線型，也算變更。CADCraft 在 17 份副本中新增了空圖層。另一份圖面中，鑽孔註記下方的兩條線被截短。它無法開啟兩份 DWG，20 份圖面也沒有一份通過測試。AutoCAD 無法開啟 CADCraft 儲存的其中一份副本。14 份圖面在兩個應用程式中看起來都正確。這 20 份圖面是公開檔案，內容包括機械零件、面板和建築構件，由七家公司和開放硬體專案發布。大多數只展示單一零件，其中八份少於 20 個圖形。這些圖面無法呈現應用程式處理完整建築圖紙集的能力。AutoCAD 是其自有格式的參考標準，因此我們沒有另外測試。整體項目中，AutoCAD 得滿分。\n\n每項功能的權重相同，部分支援得一半分數。最後更新於 2026 年 12 月。"
+    },
+    "rev:cadcraft:perf": {
+      "h": "ed32492c5f41",
+      "t": "在一份包含 300,000 條線和圖形的複雜圖面上，CADCraft 在我們計時的四項工作中都比 AutoCAD 快。最有感的是移動整張圖面：CADCraft 約需兩秒，AutoCAD 約需十一秒。縮小視圖和製作 PDF，AutoCAD 各多花約一秒；兩者開啟檔案都約需一秒。"
+    },
+    "rev:cadcraft:compat.heading": {
+      "h": "7a8bf9aa90ee",
+      "t": "同事能在 AutoCAD 中接手繼續編輯嗎？"
+    },
+    "rev:cadcraft:compat.body": {
+      "h": "96a71ce65411",
+      "t": "**也要在桌面版檢查配置。**有位使用者回報，CADCraft 桌面版儲存的 DWG 可在 AutoCAD 中開啟，但只能切換配置一次。"
+    },
+    "rev:cadcraft:compat.evidence": {
+      "h": "a64636727e44",
+      "t": "閱讀在 AutoCAD 中切換配置的報告"
+    },
+    "rev:cadcraft:compat.table.rowLabel": {
+      "h": "166cdf6620cd",
+      "t": "AutoCAD 往返測試（18 份 DXF、2 份 DWG）"
+    },
+    "rev:cadcraft:compat.table.takeaway": {
+      "h": "dca5324ea2ab",
+      "t": "保留原始 DWG，並請同事在 AutoCAD 中檢查一份 DXF 範例、一次編輯和每個配置頁籤，再決定是否依賴這些檔案。"
+    },
+    "rev:cadcraft:compat.table.caption": {
+      "h": "b2ab9ddd2c53",
+      "t": "檔案往返測試使用 CADCraft 網頁版 0.21.0，測試 20 份公開圖面（18 份 DXF、2 份 DWG）；桌面版資訊來自 0.22.1 文件。"
+    },
+    "rev:cadcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:cadcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "rev:cadcraft:compat.table.row[0].c[0]": {
+      "h": "0da0cf103706",
+      "t": "網頁版 2 份中 0 份通過"
+    },
+    "rev:cadcraft:compat.table.row[0].c[1]": {
+      "h": "8fc17ff6944a",
+      "t": "CADCraft 網頁版 0.21.0 無法開啟 DWG，並建議使用 DXF。CADCraft 表示桌面版可讀取 DWG，但儲存時可能會遺失物件。"
+    },
+    "rev:cadcraft:compat.table.row[1].c[0]": {
+      "h": "a64bbacd8c75",
+      "t": "20 份中 0 份通過"
+    },
+    "rev:cadcraft:compat.table.row[1].c[1]": {
+      "h": "e2e8eb69117a",
+      "t": "CADCraft 網頁版 0.21.0 開啟了全部 18 份 DXF，兩份 DWG 都無法開啟。14 份圖面在兩個應用程式中看起來正確。即使如此，17 份副本都多了一個空圖層。其中一份圖面裡，鑽孔註記下方的兩條線被截短。AutoCAD 無法開啟一份儲存後的副本。"
+    },
+    "rev:cadcraft:compat.table.row[2].c[0]": {
+      "h": "ecaf4b6fcb42",
+      "t": "DXF 2000 到 2018"
+    },
+    "rev:cadcraft:compat.table.row[2].c[1]": {
+      "h": "6415bcf5fb64",
+      "t": "CADCraft 的文件指出，它無法儲存 R12。文件也提醒，連接多個箭頭與同一則註記的個別線段可能會合併。"
+    },
+    "rev:cadcraft:compat.table.row[3].c[0]": {
+      "h": "9382d6a72f8f",
+      "t": "網頁版不支援"
+    },
+    "rev:cadcraft:compat.table.row[3].c[1]": {
+      "h": "8c471aa1d5d4",
+      "t": "在網頁版測試中，嘗試連結 DXF 只會在另一個分頁開啟檔案，沒有建立參考連結；CADCraft 文件指出桌面版支援連結，但關閉檔案時會忘記您卸載了哪些連結。"
+    },
+    "rev:cadcraft:story:check-a-hole.heading": {
+      "h": "d7e05fc179b1",
+      "t": "把圖面送到加工廠前，可以先檢查尺寸嗎？"
+    },
+    "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
+      "h": "7dcfb8a1259e",
+      "t": "**可以。即使圖面沒有標示尺寸，CADCraft 也會顯示孔洞大小。**在網頁版（0.21.0）中，我們可以直接從屬性查看這塊樣板左側開口的直徑。"
+    },
+    "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
+      "h": "58b62d826de8",
+      "t": "這個孔洞的寬度是 98 個圖面單位。訂購直徑 98 mm 的零件前，請先確認圖面使用的是毫米。"
+    },
+    "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
+      "h": "7b3962586c36",
+      "t": "在 CADCraft 中選取雙通風孔樣板上的左側圓形，Properties 顯示 Diameter 98.0000 和 Radius 49"
+    },
+    "rev:cadcraft:story:floor-plan.heading": {
+      "h": "576e30476020",
+      "t": "CADCraft 適合繪製平面圖嗎？"
+    },
+    "rev:cadcraft:story:floor-plan.b[0].t[0]": {
+      "h": "76a261234c66",
+      "t": "**適合單張平面圖，並可交付 DXF 或 PDF。**AutoCAD 使用者可以繼續用鍵入指令的方式繪圖。將家具和尺寸放在不同圖層，就能分別列印乾淨的外框圖和附家具配置的平面圖，提供給不同工種。"
+    },
+    "rev:cadcraft:story:floor-plan.b[1].img[0].alt": {
+      "h": "f97237dbb74e",
+      "t": "CADCraft 中的小型工作室平面圖，附有尺寸標註，旁邊列出圖層"
+    },
+    "rev:cadcraft:story:floor-plan.b[2].t[0]": {
+      "h": "8b5048fc9493",
+      "t": "如果建築師另外提供一份要作為連結背景的圖面，網頁版無法附加。請對方提供一份已包含背景的單一 DXF。"
+    },
+    "rev:cadcraft:qa[0][0]": {
+      "h": "323c019a25fd",
+      "t": "CADCraft 會自動儲存我的工作嗎？"
+    },
+    "rev:cadcraft:qa[0][1]": {
+      "h": "49a11d66711c",
+      "t": "**網頁版沒有自動儲存功能。**請在繪圖時儲存 DXF，並在關閉分頁前確認檔案已存到電腦。只有桌面版列出 DXF 自動儲存功能。"
+    },
+    "rev:cadcraft:qa[0][2]": {
+      "h": "656818c11195",
+      "t": "CADCraft 已知的限制"
+    },
+    "rev:cadcraft:qa[1][0]": {
+      "h": "33ac95677105",
+      "t": "CADCraft 能在 Linux 上執行嗎？"
+    },
+    "rev:cadcraft:qa[1][1]": {
+      "h": "4802e42050a4",
+      "t": "**可以。**有 Linux 桌面版可供下載。如果您使用瀏覽器，請對方將收到的 DWG 轉成 DXF 提供給您。"
+    },
+    "rev:cadcraft:qa[1][2]": {
+      "h": "723b7163f2c8",
+      "t": "CADCraft 桌面版下載"
+    },
+    "rev:cadcraft:qa[2][0]": {
+      "h": "f6789610a6bb",
+      "t": "我可以在 CADCraft 中使用 AutoCAD 字型嗎？"
+    },
+    "rev:cadcraft:qa[2][1]": {
+      "h": "f86845fbec54",
+      "t": "**請檢查是否有字型缺漏。**CADCraft 表示桌面版可以載入與圖面放在同一個資料夾中的 SHX 字型。列印前，請對照參考 PDF 檢查標籤。"
+    },
+    "rev:cadcraft:qa[2][2]": {
+      "h": "f38a4769ca25",
+      "t": "CADCraft 的字型支援"
+    },
+    "rev:cadcraft:qa[3][0]": {
+      "h": "d0b2a541d7a4",
+      "t": "CADCraft 的預先 Alpha 版代表什麼？"
+    },
+    "rev:cadcraft:qa[3][1]": {
+      "h": "da8483a0d0d6",
+      "t": "**製作者也認為它還沒準備好投入實際工作。**他們公開列出必須先修正的項目。安全地開啟和儲存 DWG 就是其中一項。"
+    },
+    "rev:cadcraft:qa[3][2]": {
+      "h": "17bbb49ca38b",
+      "t": "CADCraft 還需要修正的地方"
+    },
+    "rev:cadcraft:qa[4][0]": {
+      "h": "a310cfb3203c",
+      "t": "我可以替 CADCraft 加上缺少的工具嗎？"
+    },
+    "rev:cadcraft:qa[4][1]": {
+      "h": "cbf1ef2b0822",
+      "t": "**模組會為應用程式新增工具。**Group circles 會依大小和圖層整理圓孔。Total paths 會加總線段長度，方便估算。"
+    },
+    "rev:cadcraft:qa[4][2]": {
+      "h": "545a1701f224",
+      "t": "模組是什麼"
+    },
+    "rev:cadcraft:rep:fb[0].love": {
+      "h": "7deb7eecac5b",
+      "t": "有位使用者喜歡在繪圖時**輸入指令**。"
+    },
+    "rev:cadcraft:rep:fb[0].miss": {
+      "h": "d7755201afb4",
+      "t": "有位初學者看了兩天教學後，仍覺得**不知所措**。"
+    },
+    "rev:cadcraft:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "我個人很喜歡 AutoCAD 的鍵盤與命令列整合，讓工作流程有效率又有「觸感」"
+    },
+    "rev:cadcraft:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "rev:cadcraft:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "我試著學習 AutoCAD 的基礎功能，但看了 2 天教學後，還是覺得有點不知所措。"
+    },
+    "rev:cadcraft:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:cadcraft:rep:fb[1].love": {
+      "h": "21d06e843ac7",
+      "t": "有位 CADCraft 使用者選它來做個人專案。另一位則描述透過 AI 代理程式繪圖。"
+    },
+    "rev:cadcraft:rep:fb[1].miss": {
+      "h": "11db2c1f1c37",
+      "t": "有位使用者能在 AutoCAD 開啟由 CADCraft 儲存的 DWG，但只能切換配置一次。另一位回報，在 CADCraft 縮小檢視時很難看清標籤。"
+    },
+    "rev:cadcraft:rep:fb[1].q[0].text": {
+      "h": "01a433e00a87",
+      "t": "現在我自己的專案每天都用它"
+    },
+    "rev:cadcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:cadcraft:rep:fb[1].q[1].text": {
+      "h": "d7aad936b177",
+      "t": "我透過 MCP bridge 操作它，而以代理程式為優先的做法，正是我們這個行業所欠缺的。"
+    },
+    "rev:cadcraft:rep:fb[1].q[1].source": {
+      "h": "52f27b8ed201",
+      "t": "GitHub，2026，談使用 AI 代理程式"
+    },
+    "rev:cadcraft:rep:fb[1].q[2].text": {
+      "h": "dc2ddee48ac9",
+      "t": "由 CADCraft 儲存為 DWG 且包含多個配置的圖面，可以在 AutoCAD 2026 開啟，但配置之間無法繼續切換。同一個檔案在 CADCraft 中則正常運作。"
+    },
+    "rev:cadcraft:rep:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:cadcraft:rep:fb[1].q[3].text": {
+      "h": "dd09ebbff68e",
+      "t": "缺少抗鋸齒處理，文字標籤很快就變得難以辨讀。"
+    },
+    "rev:cadcraft:rep:fb[1].q[3].source": {
+      "h": "da3b80a980be",
+      "t": "GitHub，2026，談縮小檢視"
+    },
+    "rev:cadcraft:note:dwg-files": {
+      "h": "8c1610b5d963",
+      "t": "網頁版無法讀取我們的 DWG。CADCraft 文件說明桌面版支援 DWG，但儲存回 DWG 時物件可能會消失。"
+    },
+    "rev:cadcraft:note:hatches": {
+      "h": "b4e444700260",
+      "t": "在我們的網頁版測試中，ANSI31 剖面線讓內部孔洞保持空白。CADCraft 列出 23 種圖樣，但剖面線對話框沒有預覽。"
+    },
+    "rev:cadcraft:note:formatted-notes": {
+      "h": "65cd6c2c54e9",
+      "t": "輸入時無法預覽最終定位的定位點、縮排或欄位位置。"
+    },
+    "rev:cadcraft:note:linked-tables": {
+      "h": "3cf88fa169f3",
+      "t": "桌面版只能連結 CSV 檔案，無法連結 Excel 儲存格範圍，也不能將變更寫回。"
+    },
+    "rev:cadcraft:note:plot-styles": {
+      "h": "42cabf07535e",
+      "t": "在我們的網頁版測試中，單頁 PDF 的單色出圖把青色剖面線變成黑色；而 CADCraft 無法匯入 AutoCAD 的二進位 CTB 或 STB 檔案。"
+    },
+    "rev:cadcraft:note:path-arrays": {
+      "h": "8e595cd33e43",
+      "t": "沿路徑排列的複本不會在路徑變更後跟著更新。"
+    },
+    "rev:cadcraft:note:reusable-blocks": {
+      "h": "78a13de0d166",
+      "t": "編輯圖塊會更新所有複本；你可以調整現有的動態圖塊，但只有 AutoCAD 能建立動態圖塊。"
+    },
+    "rev:cadcraft:note:object-snaps": {
+      "h": "660e2f71a2c7",
+      "t": "兩者都支援端點、中點、中心點和交點；只有 AutoCAD 支援 3D 鎖點。"
+    },
+    "rev:cadcraft:note:sheet-set-manager": {
+      "h": "8ca080804364",
+      "t": "支援個別圖紙，但沒有 AutoCAD 的 Sheet Set Manager，無法管理多個圖面的集合。"
+    },
+    "rev:cadcraft:note:trace-overlays": {
+      "h": "b1b666fb3cbf",
+      "t": "沒有對應 AutoCAD Trace 的功能；在另一個圖層上標註仍會修改圖面。"
+    },
+    "rev:cadcraft:note:drawing-packages": {
+      "h": "f7cad574afe7",
+      "t": "沒有對應 eTransmit 的功能；傳送圖面前要自行收集連結檔案。"
+    },
+    "rev:cadcraft:note:3d-modeling": {
+      "h": "b22a963f0bf2",
+      "t": "不支援 3D 實體或曲面。"
+    },
+    "rev:cadcraft:note:layer-controls": {
+      "h": "55fb53cd3e5f",
+      "t": "兩者都支援隱藏、隔離和鎖定圖層。"
+    },
+    "rev:cadcraft:note:dimension-styles": {
+      "h": "f9dad105cbb0",
+      "t": "兩者都支援儲存命名的標註樣式。"
+    },
+    "rev:cadcraft:note:geometric-constraints": {
+      "h": "60aa0e32e592",
+      "t": "兩者都能在旋轉其中一條線時，讓兩條線保持平行。"
+    },
+    "rev:cadcraft:note:sheet-layouts": {
+      "h": "56870e0be789",
+      "t": "兩者都支援在圖紙上使用比例視圖。"
+    },
+    "rev:cadcraft:note:linked-drawings": {
+      "h": "9b873d0576b9",
+      "t": "在我們的網頁版測試中，嘗試連結 DXF 時開了第二個分頁，但沒有參照圖面。桌面版支援附加、重新載入和卸載圖面，但關閉檔案後會忘記卸載狀態。"
+    },
+    "rev:cadcraft:note:dxf-files": {
+      "h": "fb804fecb259",
+      "t": "在我們的網頁版測試中，儲存的 DXF 重新開啟後，剖面線比例仍可編輯。CADCraft 可儲存 DXF 2000 到 2018 版本，但不支援 R12；多箭頭標註中的獨立引線也可能合併。"
+    },
+    "rev:cadcraft:note:grid-and-circle-copies": {
+      "h": "f66e7f07b544",
+      "t": "兩者都支援變更陣列複製和環形複製的數量與間距。"
+    },
+    "rev:cadcraft:note:drawing-comparison": {
+      "h": "4b29bef0e661",
+      "t": "AutoCAD 比較模型空間；CADCraft 比較目前分頁，因此請分別檢查每個配置。"
+    },
+    "orig:autocad:plans": {
+      "h": "a86823428aaa",
+      "t": "Autodesk 列出的 AutoCAD 美國單一授權價格為每年 $2,095 或每月 $260，並提供 15 天試用。查詢日期：2026 年 12 月。"
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "查看免費的 AutoCAD 替代方案"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "Mac 版 AutoCAD 中的辦公室平面圖，排列著多排辦公桌，選取了綠色椅子，旁邊有一組重複圖形的工具板"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "ed32492c5f41",
+      "t": "在一張包含 300,000 條線和圖形的複雜圖面上，CADCraft 在我們計時的四項操作中都比 AutoCAD 快。最有感的差異是移動整張圖面：CADCraft 約兩秒，AutoCAD 約十一秒。縮小檢視和製作 PDF 時，AutoCAD 各慢約一秒；兩者開啟檔案都約需一秒。"
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "t": "同一張含 300,000 個物件的圖面中，四項操作的中位時間，每項操作測三輪 · 2026 年 12 月 25 日"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "t": "2026 年 12 月 25 日，我們在同一台 MacBook Pro（M5 Pro、48 GB 記憶體、macOS 27.2）上為兩款應用程式計時：AutoCAD 2027 (26.0.119.246，試用版) 和 CADCraft 0.21.0，後者使用 Chrome 測試版的空白設定檔。圖面是 28.8 MB 的 DXF 檔案，包含六個圖層上的 300,000 條線、圓、弧和封閉框線，由我們自行編寫的腳本產生。每款應用程式都各做三次每項操作，取中間的時間。畫面停止變動或檔案寫入完成時，計時就停止。每項操作若在十分之一秒內完成就不扣分，而且只有至少一款應用程式花一秒或更久的操作才列入計分。另一位檢查者在看不到時間的情況下檢視畫面，確認計時停止的時機。開啟檔案的計時從在檔案視窗按下 Open 開始，直到整張圖面顯示完成。縮小檢視的計時從點擊一次縮放至全圖指令開始，直到畫面停止變動。移動操作則加總每次輸入後的等待時間：全選、選擇 Move、點擊起點，再點擊目標點。PDF 顯示移動後的圖面，計時從最後一次點擊或按下 Return 開始，直到檔案完全寫入。我們也將移動後的圖面另存為 DXF。兩款應用程式都在一秒內完成，因此不列入計分。"
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "t": "AutoCAD 移動操作時的長時間等待發生在點擊起點之後：十一秒中約有九秒。AutoCAD 全選約花半秒，CADCraft 則花一秒。我們不知道為什麼選取起點要花這麼久。第一次練習時，AutoCAD 工具列按鈕的提示框會遮住圖面，因此我們改從選單選擇 Move。開啟該選單不到千分之一秒；即使不計入這段時間，AutoCAD 的評級也不變。縮小檢視時，AutoCAD 會滑動到新視圖，這佔了 1.2 秒中的大部分時間。CADCraft 則一步到位。我們保留了兩款應用程式原本的設定。即使不計入滑動時間，AutoCAD 仍會得到 D。CADCraft 開啟後沒有立即顯示整張圖面，還要再點一次才能讓圖面符合畫面大小，這次點擊也列入計時。AutoCAD 則一次顯示整張圖面。第 2 輪移動操作的各步驟之間，CADCraft 持續運作了 1.9 秒。即使將這 1.9 秒計入第 2 輪，中位數和兩款應用程式的評級都不會改變。另一個程式在 CADCraft 第 2 輪開始前 30 秒內，從這台 Mac 移除了檔案。其他程式的負載都在我們的限制內，因此這輪仍列入計分。我們自己的檢查在兩款應用程式開啟檔案期間各執行了一段時間，約佔 AutoCAD 時間的 8%，CADCraft 的 5%。扣除後評級不變。沒有任何一輪被排除，兩款應用程式在列入計分的回合中也都沒有當機。字母評級只比較這兩款應用程式。AutoCAD 三輪縮放測試開始時，視圖都放大在預定區域正上方的圖面部分。我們沒有測量這是否影響時間。每輪只在測試開始時記錄視窗清單，沒有在整個過程中持續記錄。"
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "開啟含 300,000 個物件的圖面"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "重新測量後，零件還能吻合嗎？"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**檢查外框，也要確認尺寸。**我們第一次在 LibreCAD 拉伸時，原有尺寸維持不變。接著將 37 改成 47，但垂直邊緣現在變成傾斜。選取要拉伸的範圍時，也要包含定義標註的點。"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "LibreCAD 右側的區段有一個垂直階梯，尺寸標註為 37"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "LibreCAD 中的區段現在標註為 47，階梯原本方正的兩側變成了斜肩"
+    }
+  }
+}

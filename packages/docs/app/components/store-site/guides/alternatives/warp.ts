@@ -36,7 +36,7 @@ export const warpAlternatives: AlternativesGuide = {
       bad: [
         "**It wants to be more than a terminal.** Agents, cloud jobs and shared notes surround the prompt. AI starts switched on, though one setting turns all of it off.",
         "**Check what you’re sharing.** Warp says “Help improve Warp” can collect AI chats and terminal content along with usage data. Crash reports have a separate switch.",
-        "**Memory use put one person off.** They went back to iTerm in 2025 after seeing Warp regularly use more than 1 GB.",
+        "**Memory use put one person off.** They went back to iTerm after seeing Warp regularly use more than 1 GB.",
       ],
       quotes: [
         {
@@ -161,7 +161,7 @@ export const warpAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does Ghostty work well over SSH?",
-            a: "**Yes, after a one-time fix on some servers.** A server that lacks Ghostty’s terminal description answers with “missing or unsuitable terminal: xterm-ghostty”. In Ghostty 1.4, type ghostty +ssh -- followed by the server address. Ghostty tries to install the description and falls back to a more common terminal type if it can’t.",
+            a: "**Yes, after a one-time fix on some servers.** A server that lacks Ghostty’s terminal description answers with “missing or unsuitable terminal: xterm-ghostty”. Type ghostty +ssh -- followed by the server address: Ghostty tries to install the description and falls back to a more common terminal type if it can’t.",
             sources: [
               ["Ghostty over SSH", "https://ghostty.org/docs/features/ssh"],
             ],
@@ -281,7 +281,7 @@ export const warpAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Old output stays within reach in both.** Ghostty’s release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal, and iTerm2 can search one command’s output on its own.",
+    body: "**Old output stays within reach in both.** Ghostty’s release notes say the default history limit is 50 MB per terminal, and iTerm2 can search one command’s output on its own.",
     evidence: {
       label: "Ghostty 1.4’s scrollback limit",
       href: "https://ghostty.org/docs/install/release-notes/1-4-0",

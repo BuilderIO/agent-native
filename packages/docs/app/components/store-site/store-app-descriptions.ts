@@ -2,16 +2,16 @@
 export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   excalidraw: [
     "Excalidraw is a shared whiteboard for sketches, flowcharts and wireframes. Its hand-drawn lines give even a neatly organized diagram the feel of a work in progress.",
-    "In a design review, teammates can draw over a screen, suggest a different path or move a whole section while everyone watches. You can keep an editable copy after the session ends.",
+    "In a design review, teammates can rearrange a flowchart together and the arrows follow the boxes. Save an editable copy if you’ll need it after the session.",
   ],
   openpencil: [
     "OpenPencil is a design editor that opens Figma files on your computer. You can explore a new direction in a local copy while your team keeps working in the original.",
     "Try a longer label on a button and use auto layout to let the button grow with the text. You can give the same button several states and share colors and spacing across the design.",
-    "Get installs the web edition. Check pictures and text in Figma before handing the file back, since they can look different or go missing. If your team relies on Figma’s cloud libraries, keep the shared file in Figma.",
+    "Get installs the web app. Check the design back in Figma for missing pictures or shifted text, and keep shared library work in Figma.",
   ],
   photocraft: [
     "PhotoCraft is a free, open-source photo editor for retouching portraits, combining photos and designing graphics. Its layers keep photos, text and artwork separate, so you can change one part of a composition without rebuilding the rest.",
-    "Give a portrait a softer look, bring detail back into a landscape or create a series of posters with the same artwork and different headlines. PhotoCraft gives you control over everything from the color of the whole image to the edge of a single mask.",
+    "If you make posters, reuse the artwork and change just the headline. For portraits and landscapes, adjust color across the whole image or paint a mask to soften skin or bring out shadow detail.",
     "PhotoCraft is in early alpha. Save often and keep your original PSDs, because some files look different in PhotoCraft than in Photoshop.",
   ],
   figcraft: [
@@ -30,9 +30,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "T3 Code is still a beta. The desktop app is free, but agent subscriptions are separate. There’s no hosted version, so agents stop when your computer does. Two agents can edit the same files by default. To keep them apart, give a job its own copy of the project.",
   ],
   appflowy: [
-    "AppFlowy brings documents and databases together on your Mac. You can work locally without setting up an account or a server.",
-    "Keep meeting notes on a project page and track decisions, owners and deadlines in a database. You can save the notes as Markdown and the table as a CSV file.",
-    "Check deadlines after importing a CSV file. Dates can appear a day early on a Mac set to US Pacific time. Keep separate copies of your databases and attachments when exporting notes. Forms and timelines require an account, and a timeline in AppFlowy’s cloud also requires Pro.",
+    "AppFlowy gives you project pages, boards and calendars on your own computer. You can start offline without an account or a server.",
+    "Track decisions, owners and deadlines beside meeting notes. Save notes as Markdown and tables as CSV, and back up databases and attachments separately.",
+    "Check dates after a CSV import because they can shift a day early on a Mac set to US Pacific time. Forms and timelines need an account, and timelines in AppFlowy’s cloud also need Pro.",
   ],
   opencode: [
     "OpenCode is a coding agent that lets you bring your own AI provider. Point it at a folder, describe the change you want and follow the work in a session you can return to later. Different helpers can run different models, including a model on your own computer or free models to start.",
@@ -92,7 +92,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   soundcraft: [
     "SoundCraft is a free, open-source mixing studio for podcasts, spoken shows and music. Each voice and instrument gets its own track and its own strip in the mixer.",
     "Bring in two clean voice recordings and a theme tune. Balance the voices, draw the music down whenever someone speaks and use the maximizer to make a quiet episode louder.",
-    "SoundCraft’s makers still call it pre-alpha. Get installs the web edition, which can’t record from a microphone, so record in another app first. Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before you export the whole show.",
+    "SoundCraft’s makers still call it pre-alpha. It can’t record from a microphone here, so record in another app first. Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before you export the whole show.",
   ],
   pireel: [
     "Pireel is an open-source video editor for trimming clips and adding captions on your Mac. The transcript, preview and timeline sit together, so you can see where each caption lands.",
@@ -100,22 +100,23 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You type captions by hand, and only on the first video clip. This build has no hosted AI or automatic transcription.",
   ],
   comfyui: [
-    "ComfyUI is a visual tool for generating and editing images. Each box on the canvas handles one step. Connect the boxes once and you can reuse the whole sequence.",
+    "ComfyUI lets you build a series of steps for generating or editing pictures. Connect the boxes once and reuse them for each new image.",
     "For a product catalog, start with the sample that resizes a photo. Set the width you need, run it on one picture, then save those steps for the next product.",
-    "The sample runs without an AI model. To generate pictures from text, you’ll need your own model files. On a Mac, ComfyUI Desktop requires Apple silicon and at least 8 GB of memory.",
+    "The sample runs without an AI model, but generating pictures from text requires your own model files. ComfyUI Desktop on a Mac requires Apple silicon and at least 8 GB of memory.",
   ],
   compositor: [
     "Compositor is a free photo editor for making posters, covers and other layered graphics on a Mac.",
     "For a concert series, put the band photo, venue and date on separate layers. Save the Compositor project so you can swap in next week’s photo and change the date without rebuilding the poster.",
-    "You’ll need a Mac with Apple silicon running macOS Tahoe or later. Recent files can appear in other copies of Compositor. Keep the original project if you export a Photoshop file, since text can turn into pixels.",
+    "You’ll need a Mac with Apple silicon running macOS Tahoe or later. Recent files can appear in other copies of Compositor.",
+    "Keep the original project if you export a Photoshop file, since text can turn into pixels.",
   ],
   designcraft: [
-    "DesignCraft is a free page layout app for books, magazines and reports. Get installs the web edition.",
+    "DesignCraft is a free layout app for people making newsletters, magazines and reports to share as PDFs. Get installs the web edition.",
     "Lay out a magazine story in two columns and link the last column to a text frame on the next page. Add a paragraph near the top and the extra lines flow onto the next page.",
-    "DesignCraft is still in pre-alpha. It can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
+    "DesignCraft is still in pre-alpha and can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
   ],
   immich: [
-    "Immich gives you a private library for photos and videos. The Agent-Native edition keeps the library on one Linux computer and needs Docker on a 64-bit Intel or AMD machine.",
+    "Immich suits people who want to browse a private photo and video collection on one computer. The Agent-Native edition keeps the library on one Linux computer and needs Docker on a 64-bit Intel or AMD machine.",
     "Scroll back to the week of a family trip, mark your favorite shots and collect them in an album. Back up both the original files and the database that keeps track of your albums.",
     "This edition doesn’t connect to other devices and leaves out the map. For automatic phone backups, face groups or searches like “sunset at the beach,” use the full version on a server you manage.",
   ],
@@ -127,22 +128,22 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   squoosh: [
     "Squoosh is a free image compressor for the web. It shows the original and the smaller copy side by side so you can see what you lose as the file shrinks.",
-    "For a photo at the top of a page, set the width to match the page. Drag the divider across fine details like hair or leaves as you lower the quality. Stop while the edges still look sharp.",
+    "Resize a photo to fit your page, then drag the divider across hair or leaves as you lower the quality. Stop before edges break up.",
     "The web app handles one picture at a time. Your pictures stay in the browser, though Squoosh reports file sizes to Google Analytics.",
   ],
   svgedit: [
     "SVG-Edit is a free browser editor for quick changes to icons, logos and diagrams saved as SVG files.",
-    "To match an icon to your website, open the SVG and select the shape you want to recolor. You can also open the SVG code, paste in the exact brand color and see the result on the canvas.",
+    "To match an icon to your website, select a single shape and change its color without touching the others. You can also open the SVG code, paste in the exact brand color and see the result on the canvas.",
     "SVG-Edit can’t open Illustrator’s .ai files. Export an SVG copy first and check the colors and shading when you bring it back into Illustrator.",
   ],
   vectorcraft: [
     "VectorCraft is a free drawing app for logos, icons and lettering. You can reshape individual curves and scale the finished artwork from a business card to a storefront sign.",
     "For a bird logo, start with a photo and choose Image Trace, then Expand. Now you can smooth the outline of a wing or change the color of the beak independently.",
-    "Get installs the web edition. VectorCraft is still in alpha, and layers or effects can disappear when you save an Illustrator file. Keep the original.",
+    "Get installs the web app, which is still in alpha. Keep the original Illustrator file because layers or effects can disappear when you save a copy.",
   ],
   design: [
-    "Agent-Native Design turns a description, a reference image or an HTML page into an interactive prototype. You can compare several ideas side by side on an infinite canvas.",
-    "Try two ways to book an appointment. Put the calendar first in one version and the list of services first in the other. Click through both, refine the stronger one in chat, then export the HTML.",
+    "Agent-Native Design turns a description, a reference image or an HTML page into an interactive prototype. It suits teams that want to compare working pages side by side before committing to a design.",
+    "For an appointment page, compare a calendar-first design with one that starts with a list of services. Click through both, refine the stronger one in chat and export the HTML.",
   ],
   opendesign: [
     "OpenDesign lets you review a prototype and pin comments to individual parts of the screen. The Agent-Native edition runs locally on your computer.",
@@ -158,7 +159,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Agent-Native installs the pre-alpha web edition, which can’t open DWGs or link other drawings. Ask for a DXF and save before closing the tab because there’s no autosave.",
   ],
   graphviz: [
-    "Graphviz Online draws diagrams of connections, such as the dependencies in a software project. You describe the connections in a text language called DOT, and Graphviz arranges the boxes and arrows.",
+    "Graphviz Online maps connections automatically, which is handy for tracing dependencies in a software project. You describe the connections in DOT text, and Graphviz decides where the boxes and arrows go.",
     "To map a software release, connect the build step to the tests and the tests to the release. If two sets of tests can run in parallel, give each its own arrow from the build step.",
     "Keep a copy of your DOT text. Fix any error before reloading or you can lose your latest changes without warning.",
   ],
@@ -174,7 +175,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   solidcraft: [
     "SolidCraft is a free, open-source CAD app for designing mechanical parts to 3D print. Start with a measured sketch and give it thickness to make a solid.",
-    "If the mounting holes in a bracket are too close together, change the spacing in the sketch. The model updates, so you can export a new STL or 3MF file and check the dimensions in your slicer.",
+    "If a bracket’s mounting holes are too close together, change the spacing in the sketch and the model updates. SolidCraft lists STL and 3MF export, so check the dimensions in your slicer before printing.",
     "Keep a copy with Download design in the File menu. In Firefox and Safari, clearing browser data can erase saved designs.",
   ],
   texturecraft: [
@@ -202,29 +203,29 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Clear filters before deleting rows or you could lose hidden rows too. Keep the original workbook because GridCraft can’t run Excel macros and saving as .xlsx strips them from the copy.",
   ],
   memos: [
-    "Memos is a private notebook for short notes and attachments on one Mac. Notes appear in a feed, so you can write without choosing a folder first.",
-    "Snap a photo of a recipe, attach it to a note and tag it #dinner. Later, browse the tag or search for an ingredient you typed.",
-    "The export button can say the download started even if no ZIP file arrives. Check Downloads before you rely on a backup. If you copy the text by hand, save attachments separately.",
+    "Memos keeps short notes and attachments on one Mac. Write in a single stream and organize notes with tags instead of folders.",
+    "Attach a recipe photo, tag the note #dinner and search later for an ingredient you typed.",
+    "Check Downloads after an export because the ZIP file can be missing even when Memos says the download started. If you copy text by hand, save attachments separately.",
   ],
   notecraft: [
-    "NoteCraft is a free notebook for people who like to sketch beside their notes. You can put text, pictures and drawings wherever you want on a page.",
-    "Sketch a room, type measurements beside the walls and add a checklist of furniture to move.",
-    "This edition keeps notebooks inside the app on your computer. The File menu can freeze, notebook exports can fail and deleting a page or section can trigger a recycle bin error. Keep a second copy of anything important.",
+    "NoteCraft is a free notebook for people who sketch beside their notes. Move text, pictures and drawings anywhere on a page.",
+    "Sketch a room, add measurements beside the walls and keep a furniture checklist next to the plan.",
+    "Keep a second copy because this version stores notebooks inside the app and exports can fail. The File menu can freeze, and deleting a page or section can trigger a recycle bin error.",
   ],
   openslide: [
-    "Open Slide is a free presentation editor for new widescreen talks. In Agent-Native you edit slides by hand on your computer.",
-    "Arrange text boxes and shapes on a slide, then step through the talk in presentation mode. You can export a PowerPoint file with editable text, but you can’t import an existing PowerPoint deck.",
-    "For help drafting slides with Claude Code or Codex, you’ll need the separate terminal edition, Node.js and a terminal that stays open while you work.",
+    "Open Slide is a free editor for new widescreen presentations. You can edit by hand here, but you can’t import existing PowerPoint decks.",
+    "Arrange text and shapes, add speaker notes and present from your computer. You can send a PowerPoint copy with editable text.",
+    "To draft slides with Claude Code or Codex, use the separate terminal edition. It needs Node.js and a terminal that stays open while you work.",
   ],
   pdfcraft: [
-    "PdfCraft is a free PDF editor for assembling documents to share. This web edition saves a new copy in Downloads.",
-    "Combine a cover letter and scanned receipts, rotate a sideways receipt and delete blank pages. Keep signed originals because editing can invalidate a signature.",
-    "Don’t rely on PdfCraft to redact sensitive information. The command-line tool can leave hidden text in picture descriptions, and the Mac app can erase a whole photo. Give the command-line tool a new filename or it will overwrite the original.",
+    "PdfCraft is a free PDF editor for combining files, rotating pages and removing blanks. Save puts a new copy in Downloads.",
+    "Keep signed originals because editing can invalidate a signature. Give the command-line tool a new filename or it will overwrite the original.",
+    "Don’t rely on PdfCraft to redact sensitive information. Its Mac app can erase an entire photo and its command-line tool can leave hidden text in picture descriptions.",
   ],
   univer: [
-    "Univer Sheets is a free spreadsheet for lists and calculations you keep on one Mac. It saves each edit as you finish it.",
-    "Make a stock list, multiply quantities by unit prices and filter the rows to see what needs reordering. Add a comment to a cell to explain a price change.",
-    "This edition can’t import or export Excel files. Charts, pivot tables, printing and live collaboration are paid add-ons.",
+    "Univer Sheets is a free spreadsheet for lists and calculations on one Mac. It saves each edit automatically on that computer.",
+    "Multiply quantities by unit prices, filter a stock list to find low inventory and add comments to explain price changes.",
+    "This version can’t import or export Excel files. Charts, PivotTables, printing and live editing cost extra.",
   ],
   wordcraft: [
     "WordCraft is a free word processor for letters, essays and reports you write on your own. Its ribbon puts familiar Word controls above the page.",
@@ -233,8 +234,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   presenton: [
     "Presenton is a slide editor for people who want to start with an outline. You can write slides by hand or ask an AI model to draft them.",
-    "For a project update, review the outline first, then change the slide layouts and rewrite the text to put the next decision up front.",
-    "This local edition is in beta. To generate slides with AI, you’ll need to configure a model first.",
+    "For a project update, put the decision you need at the top of the outline. Then choose a layout for each slide and edit the text.",
+    "The version you install here is in beta. To generate slides with AI, you’ll need to configure a model first.",
   ],
   brave: [
     "Brave is a free browser built on the same engine as Chrome. Its Shields block third-party ads and trackers from the first page, and it installs extensions from the Chrome Web Store, including the full uBlock Origin in its own settings.",
@@ -282,8 +283,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Remote development runs through servers you set up and manage, so budget time for that side before you rely on it away from your own machine. This edition needs a Mac with Apple silicon.",
   ],
   calendar: [
-    "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. See how meetings fit together, add Focus Blocks around them, and let guests pick a slot from your bookable hours.",
-    "It is a free alpha, and it is early. Keep Google Calendar handy for repeating events: files with them are rejected and you are directed to Google Calendar instead. If other people depend on your bookings, Google Calendar’s booking page is the safer start.",
+    "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. Let guests pick a slot from your bookable hours, and see how your meetings fit together.",
+    "It is a free alpha, so keep Google Calendar handy for repeating events, whose files are rejected. If other people depend on your bookings, Google Calendar’s booking page is the safer start.",
   ],
   mail: [
     "Agent-Native Mail works with the Gmail account you already have, so you keep your address while you read in a quieter list. Conversations that need attention come to the front, and you can work through them from the keyboard with replies beside their history.",
@@ -295,19 +296,19 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   "open-webui": [
     "Open WebUI is a chat workspace where you choose the model behind your answers. Run a model on your own computer, or connect a provider you already use, and switch models mid-chat without starting a new thread.",
-    "The app is free, but you supply the models and look after the setup. If you use a remote model, your messages go to that provider. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
+    "The app is free, but you supply the models and look after the setup, and groups over 50 people in 30 days must keep its name and logo without permission or a license. If you use a remote model, your messages go to that provider.",
   ],
   openclaw: [
-    "OpenClaw is a free, open-source assistant that runs on your computer in a private folder. Chat with agents from the Control UI, watch tool runs as they work, and manage local sessions without sending your setup to a hosted service.",
+    "OpenClaw is a free, open-source assistant that runs on your computer. Chat with it from the Control UI, watch tool runs as they work, and manage local sessions without sending your setup to a hosted service.",
     "The edition here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download. You also choose the model and pay any usage charges yourself.",
   ],
   stackedit: [
     "StackEdit is a free, open-source Markdown editor that runs in your browser, with nothing to install. Write a post, README or set of notes on the left while the finished page builds beside it and scrolls along as you type.",
-    "Keep the original of anything long. Files past about 250,000 characters can lose their ending in the browser, and a saved copy will not bring the missing text back. Long manuscripts and files with pictures beside them are harder to keep there.",
+    "Keep the original of anything long: files past about 250,000 characters can lose their ending in the browser, and a saved copy won’t bring the missing text back. Long manuscripts and files with pictures beside them are hard to keep there.",
   ],
   "super-productivity": [
     "Super Productivity combines a to-do list, a timer and a daily planner that adds up your time estimates. Give each task an estimate, block out your day, and compare the time you planned with the time you spent, which helps if you bill by the hour.",
-    "Tasks stay in your browser storage with no account, and this edition keeps them on one computer. There is no sync to your phone here; use the full version from its maker if you add tasks from several devices.",
+    "Tasks stay in your browser storage with no account, and the version Get installs keeps them on one computer. There is no sync to your phone here; use the full version from its maker if you add tasks from several devices.",
   ],
   plannotator: [
     "Plannotator helps you review a plan before the work begins. Open a proposal, revise the wording in a Markdown editor, and attach questions to the passages that need a decision, so reviewers argue about the exact lines instead of talking past each other.",

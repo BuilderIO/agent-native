@@ -2,12 +2,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
-  lead: "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos. **Cap** gives you a native recorder with a local editor, and **Agent-Native Clips** lets you connect your own storage.",
+  lead: "**Keep Loom if you record on your phone or want your videos stored for you.** If you’ve hit its 25-video limit or don’t want to pay to trim, Cap records and edits on your own computer, and Agent-Native Clips gives you share links with storage you connect.",
   overview:
-    "Recording for work? Agent-Native Clips is free for that too, but you set up the storage yourself. Cap’s free plan covers personal use only, so check its paid desktop license first. Neither replaces Loom on a phone.",
+    "Cap has the fuller editor, but its free plan is for personal use only, so recording for work needs a paid license. Agent-Native Clips is free for work too, though it’s in beta and you set up the storage yourself. **Neither replaces Loom on a phone.**",
   original: {
     intro:
-      "Loom records your screen and camera, stores the video and gives you a link to send.",
+      "Loom records your screen and camera, **stores the video and gives you a link to send**.",
     slides: [],
     review: {
       intro:
@@ -19,7 +19,7 @@ export const loomAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**Short recordings only on the free plan.** It stops at 25 videos of up to five minutes each.",
-        "**Trimming and downloads need Business.** That plan costs $18 per person a month, according to a review ScreenOtter published on December 10, 2026. ScreenOtter makes a rival recorder.",
+        "**Trimming and downloads need Business.** That plan cost $18 per person a month in December 2026, so an occasional trim gets expensive.",
       ],
       quotes: [
         {
@@ -62,7 +62,7 @@ export const loomAlternatives: AlternativesGuide = {
   apps: {
     cap: {
       intro:
-        "Cap is an open-source screen recorder for Mac, Windows and Linux, with a local editor and share links.",
+        "Cap is an open-source screen recorder with an editor on your own computer. **It suits people who want to polish a recording before they share it.**",
       slides: [
         {
           src: "/store-preview/guides/loom-alternatives/cap-editor.webp",
@@ -73,11 +73,11 @@ export const loomAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Cap records on your computer first. Studio Mode keeps the project local until you export a file or choose a shareable link; Instant Mode uploads as you record, so the link is ready when you stop. Cap’s code is open under AGPLv3 and MIT, and a copy you build yourself needs no paid license.",
+          "Cap gives you a choice each time you record. Studio Mode keeps the video on your computer until you export or share it, while Instant Mode uploads as you go, so the link is ready when you stop.",
         good: [
           "**Trim and tidy for free.** The free Studio editor includes trimming, splitting, blur masks and filler-word cleanup. Cap says local recordings have no time limit.",
-          "**A native app for your computer.** Cap runs on Mac, Windows and Linux, and a separate Chrome extension records from the browser. Its code includes an iPhone app, but its download page lists no phone download.",
-          "**You can bring Loom videos and your own storage.** On Cap Pro you can import Loom videos, and keep recordings in storage you rent yourself or in Google Drive. You can also run Cap on a server you run yourself.",
+          "**It runs on most computers.** There are apps for Mac, Windows and Linux, and a Chrome extension that records from the browser. We found no phone app to download.",
+          "**You can bring Loom videos and your own storage.** On Cap Pro you can import Loom videos, and keep recordings in storage you rent yourself or in Google Drive. You can also run Cap on your own server.",
         ],
         bad: [
           "**Free means personal use.** Cap’s makers require a paid desktop license or Cap Pro for commercial work. They count team communication and demos of your employer’s product as commercial.",
@@ -120,7 +120,7 @@ export const loomAlternatives: AlternativesGuide = {
     },
     clips: {
       intro:
-        "We make Agent-Native Clips, a free, open-source screen recorder. It’s in beta.",
+        "Agent-Native Clips is a free, open-source screen recorder with share links and comments. **It suits people who only pay Loom to trim or add passwords.** We make it, and it’s in beta.",
       slides: [
         {
           src: "/store-preview/guides/loom-alternatives/clips-recording.png",
@@ -133,13 +133,14 @@ export const loomAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Loom stores your recordings for you; with Clips you connect your own storage. This review is based on Clips’ documentation, which shows no 25-video limit for connected storage.",
+          "Clips works much like Loom, with a page for each recording where people can watch and comment. The difference is that you connect the storage, so there’s no 25-video limit in its documentation.",
         good: [
-          "**Trim for free.** Adjust the ends of a cut on the timeline, with undo.",
+          "**Trim and add passwords for free.** Adjust the ends of a cut on the timeline, and undo it if you change your mind. Loom charges for both.",
           "**Bring over a public Loom video.** Clips saves a copy when Loom offers a downloadable MP4, and otherwise uses Loom’s player. We haven’t tried an import.",
         ],
         bad: [
           "**Storage can cost extra.** You can connect Builder.io, which has a free tier, or use your own S3-compatible storage. Check what you’ll pay as your library grows.",
+          "**New recordings are public by default.** Anyone with the link can watch unless you or an admin change the setting, so check before you send it.",
         ],
         questions: [
           {
@@ -202,7 +203,7 @@ export const loomAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Clips’ beta file reader opened all 10 MP4 recordings from Microsoft’s VS Code documentation. We tried one of those recordings in Cap and it opened without a sign-in. We didn’t test either app’s Loom importer.",
+        "Clips and Cap both opened ordinary MP4 recordings from Microsoft’s VS Code documentation. We didn’t test either app’s Loom importer.",
     },
     body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim.\n\nIf it still plays from Loom, you don’t have your own copy yet. Cap’s Loom importer needs Cap Pro.\n\nClips needs a server with storage you connect.",
     evidence: {

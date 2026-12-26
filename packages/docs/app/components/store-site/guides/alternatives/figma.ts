@@ -17,12 +17,12 @@ const designDocs = "https://www.agent-native.com/docs/template-design-features";
 
 export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
-  lead: "Figma’s layers and layout controls will feel familiar in FigCraft and OpenPencil. Choose FigCraft for offline prototypes, OpenPencil for quick .fig edits and Figma for team libraries.",
+  lead: "**Choose FigCraft to prototype offline** or OpenPencil to edit a local Figma file. Stay with Figma if your team edits together or shares a component library.",
   overview:
-    "If you need a working web page instead of a design file, Agent-Native Design takes a different approach.",
+    "If you need a working web page, Agent-Native Design can turn a description into one, according to its documentation. We haven’t tested it for this guide.",
   original: {
     intro:
-      "You can share a link to the design so everyone works in the same file.",
+      "You can share a link to the design so **everyone works in the same file**.",
     slides: [
       {
         src: img + "it-wallet-figma.webp",
@@ -56,9 +56,9 @@ export const figmaAlternatives: AlternativesGuide = {
         "**Send your client a prototype link.** They can tap through the screens on their phone without installing anything.",
       ],
       bad: [
-        "**The bill grows with the team.** A Full seat on the Professional plan is $16 a month billed yearly, or $20 monthly. On Organization it’s $55, billed yearly.",
-        "**It’s harder to learn than it was.** One regular user says simple tasks now sit behind several menus. If you only need a quick sketch, it can feel like a lot.",
-        "**Your files live with Figma.** You can save a copy, one file at a time, but comments and older versions stay behind. If it’s someone else’s file, they can block copying.",
+        "**The bill grows with the team.** A Professional Full seat is $16 a month billed yearly or $20 monthly, while Organization costs $55 a month billed yearly.",
+        "**Menus can slow down a quick sketch.** One regular user says simple tasks now sit behind several menus.",
+        "**Saving a local copy leaves comments and older versions behind.** You can save one design at a time if its owner allows copying.",
       ],
       quotes: [
         {
@@ -102,7 +102,7 @@ export const figmaAlternatives: AlternativesGuide = {
   apps: {
     figcraft: {
       intro:
-        "FigCraft lets you design offline and link screens into a clickable prototype without an account.",
+        "FigCraft lets you design offline and **link screens into a clickable prototype** without an account.",
       slides: [
         clipSlide({
           src: img + "figcraft-sun-clip.mp4?v=ff2540fac7",
@@ -129,7 +129,7 @@ export const figmaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**You can start drawing in FigCraft without an account** and keep your designs on your computer.",
+          "**A solo project can stay on your computer.** For shared components, FigCraft needs a server that the version Get installs can’t reach.",
         good: [
           "**Hand a developer the design and its CSS.** We linked screens into a prototype and could read a button’s size, color and CSS in FigCraft.",
           "**FigCraft’s command-line app includes an MCP server.** An AI assistant can inspect layers locally, but you need that separate app even if you design in the web edition.",
@@ -138,7 +138,7 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**A client sees a simpler prototype.** FigCraft’s documentation says the exported web page leaves out scrolling and overlays.",
-          "**Get installs the web edition.** If you want the Agent tab for editing with AI, you’ll need FigCraft’s desktop app.",
+          "**Get leaves out the AI assistant.** You need FigCraft’s desktop app for the Agent tab.",
           "**Your Figma plugins won’t run.** If your week depends on two or three of them, check what you’d do without them before you move.",
         ],
         quotes: [
@@ -166,7 +166,7 @@ export const figmaAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Does the Agent-Native version of FigCraft do everything the full app does?",
+            q: "What’s different in the version Get installs?",
             a: "Get installs the web edition, where Agent-Native blocks outside servers even though sharing and library controls are visible. Only the desktop app has the Agent tab.",
             sources: [
               [
@@ -184,7 +184,7 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     openpencil: {
       intro:
-        "OpenPencil suits quick edits to a Figma file. We checked files in the 0.18.0 desktop app, while Get installs a web edition.",
+        "**OpenPencil suits quick changes** to a heading or a button in a local .fig file.",
       slides: [
         {
           src: img + "mountain-weather-openpencil.webp?v=695a910b36",
@@ -201,11 +201,11 @@ export const figmaAlternatives: AlternativesGuide = {
         good: [
           "**There’s no conversion step.** Use Save As to make a separate Figma file and leave the original alone.",
           "**For local MCP access, use OpenPencil’s desktop app.** Its code also allows a development setup, but the local server doesn’t run in the web edition Get installs.",
-          "**You choose the AI.** Its makers say you can ask it to rename layers or check contrast. The desktop app can use your ChatGPT plan, and most other services need a key that you pay for as you go.",
+          "**You choose the AI for jobs like renaming layers or checking contrast.** Its makers say the desktop app accepts a ChatGPT plan, while most other services need a paid key.",
           "**OpenPencil’s own version lets guests edit without an account.** Anyone with the link can edit while someone with the file is online, but the Agent-Native edition leaves this out.",
         ],
         bad: [
-          "**Clients can’t click through a flow.** Screens can’t be linked into a prototype yet. If you present flows, that decides it.",
+          "**Clients can’t click through a flow.** OpenPencil doesn’t link screens into prototypes yet.",
           "**Check complex designs before handing them back.** OpenPencil’s guide says colors, text and parts of components can change.",
           "**Check every picture after import.** In one design we opened, OpenPencil showed gray boxes in place of two pictures and left out the Figma logo.",
           "**You can’t create text or color styles or use find and replace.** You can reuse existing styles and create variables for colors and sizes.",
@@ -254,7 +254,7 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     design: {
       intro:
-        "Our open-source app Agent-Native Design turns a description into a web page, according to its documentation, but we haven’t tested it for this guide.",
+        "Agent-Native Design is our open-source app for **turning an idea into an interactive web page**. We’re relying on its documentation here.",
       slides: [
         {
           src: "/store-preview/apps/design.webp",
@@ -271,7 +271,7 @@ export const figmaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native Design, which we make, is for starting a web page or app from a description. Its documentation says an agent can turn your description into several designs, and you pick one and adjust its layers and settings. **On paper it suits a new web page or app idea better than a drawer full of old Figma files, though we haven’t tested it.**",
+          "**Start here if you need a new page more than you need to reuse old Figma files.** The documentation describes generating several versions from a prompt, then adjusting the layers and settings in the one you like.",
         good: [
           "**Screens are real web pages, according to its documentation**, so buttons and menus can respond and links between screens work when you present.",
           "**You can point at a problem and ask the agent to fix it.** You pin a comment to a button and send it to the agent, which changes that part and replies.",
@@ -279,8 +279,8 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It can’t save a Figma file.** You can export a picture format that Figma opens as editable layers, but there’s no going back and forth with a team on Figma.",
-          "**There’s no shared library of buttons and styles.** Change a button and its copies follow only when you keep the design inside the app. That link doesn’t work when the design connects to your own code.",
-          "**Imported Figma designs are translated, not opened.** Figma files become web pages, so some effects are approximated and some shapes turn into flat pictures. The guide says you get a report of what changed.",
+          "**There’s no shared library of buttons and styles.** Copies follow edits to a button inside the app, but that link breaks when you connect your own code.",
+          "**Imported designs become web pages.** The guide says some effects change and some shapes become flat pictures, with a report of what changed.",
         ],
         questions: [
           {
@@ -308,9 +308,10 @@ export const figmaAlternatives: AlternativesGuide = {
     },
   },
   compatibility: {
-    heading: "Can you send the design back to someone on Figma?",
+    heading: "Can you send an editable file back to Figma?",
     table: {
-      takeaway: "Keep the original file and check the returned copy in Figma.",
+      takeaway:
+        "Keep the original file and **check the returned copy in Figma**.",
       columns: ["Saved back to Figma", "Clickable prototype", "What to expect"],
       rows: [
         {
@@ -339,7 +340,7 @@ export const figmaAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Outcomes follow each maker's documentation. We haven’t tested Figma imports in Agent-Native Design.",
+        "These format limits come from each maker’s documentation. We checked files in OpenPencil 0.18.0 on desktop and FigCraft 0.20.0 in a browser. Get installs OpenPencil’s web app. We haven’t tested imports in Agent-Native Design.",
     },
     body: "",
     evidence: {

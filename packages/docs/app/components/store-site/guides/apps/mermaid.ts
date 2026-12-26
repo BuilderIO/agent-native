@@ -16,7 +16,7 @@ export const mermaid: AppGuide = {
     "For diagrams that keep changing, **edit a line of text and the whole picture rearranges itself.** Save the text with your documentation so the next person can update it.",
   verdict: {
     intro:
-      "When a flight runs late, who checks the crew’s hours and who tells the passengers? Type each message in order and Mermaid Live Editor lays out the diagram. Add a step and everything moves to make room. The tradeoff is placement: you can’t drag a box, and a shared link is a snapshot.",
+      "**Choose Mermaid Live Editor for diagrams that change often.** Edit the text and the diagram rearranges itself, but you can’t drag boxes freely and a shared link is a snapshot.",
     good: [
       "**It’s at its best showing who does what, and when.** List the messages in order and the layout takes care of itself. Numbered steps, notes and “either this or that” boxes take a short line each.",
       "**Start with a working diagram.** Load a sample from the sidebar and replace its labels with your own. The picture changes as you type.",
@@ -62,7 +62,7 @@ export const mermaid: AppGuide = {
   tradeoff:
     "**Choose Mermaid Live Editor when the order of the steps matters more than the position of each box.** Lucidchart lists live collaboration, manual layout and PDF export, all useful if several people need to prepare a diagram for print.",
   compatibility: {
-    heading: "Can I move diagrams between Mermaid Live Editor and Lucidchart?",
+    heading: "Can I move diagrams to and from Lucidchart?",
     table: {
       rowLabel: "What you bring",
       takeaway:
@@ -99,11 +99,13 @@ export const mermaid: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to Mermaid Live Editor for sequences, database diagrams and small flowcharts that change often.** Keep the text with your project so the next person can update it. **Stay with Lucidchart if you need to arrange shapes by hand, exchange Visio files or edit together.**",
+    "**Switch to Mermaid Live Editor for sequences, database diagrams and small flowcharts that change often.** Keep the text with your project so the next person can update it.\n\n**Stay with Lucidchart if you need to arrange shapes by hand, exchange Visio files or edit together.**",
   feedback:
     "We used Mermaid Live Editor 13.0.0 in a browser. The Lucidchart comparison comes from Lucid’s documentation and user reports.",
   original: "lucidchart",
   notes: {
+    visio:
+      "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan. Mermaid Live Editor takes text instead.",
     flowcharts: "Both editors draw flowcharts.",
     swimlanes: "Mermaid Live Editor builds the lanes from your text.",
     sequence: "Sequence diagrams show who tells whom, in order.",
@@ -166,7 +168,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "**Mermaid makes handoffs easy to follow because events appear in the order you write them.** You can revise an approval process without moving every later step by hand.",
+            "**Mermaid makes handoffs easy to follow because events appear in the order you write them.** When a flight runs late, the diagram shows who checks the crew’s hours and who tells the passengers.",
           ],
         },
         {
@@ -182,7 +184,7 @@ export const mermaid: AppGuide = {
         },
         {
           text: [
-            "**Works well:** Numbered steps, notes and “either this or that” boxes each take a short line of text.",
+            "Add a step without moving the later messages by hand. You can number the steps, add notes or show two possible outcomes with a short line of text each.",
           ],
         },
       ],
@@ -209,7 +211,7 @@ export const mermaid: AppGuide = {
           ],
         },
         {
-          text: ["**Works well:** Add a step and Mermaid makes room for it."],
+          text: ["Add a step and Mermaid makes room for it."],
         },
       ],
     },
@@ -266,7 +268,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "**Use SVG when the diagram needs to scale, and PNG when the recipient’s software struggles with SVG.** Neither export requires a sign-in. Keep the Mermaid source so you can revise the diagram later.",
+            "**Use SVG when the diagram needs to scale, and PNG when the recipient’s software struggles with SVG.** Neither export requires a sign-in.",
           ],
         },
         {
@@ -288,7 +290,9 @@ export const mermaid: AppGuide = {
           ],
         },
         {
-          text: ["**Works well:** An SVG stays sharp at any size."],
+          text: [
+            "An SVG stays sharp at any size. Keep the Mermaid source so you can revise the diagram later.",
+          ],
         },
         {
           text: [

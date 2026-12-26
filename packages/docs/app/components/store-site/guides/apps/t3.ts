@@ -53,7 +53,12 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, but you have to ask for it. Conductor gives each task its own copy automatically.\n\n**T3 Code starts in the copy you already have**, so two agents could end up changing the same files. Choose New worktree below the message box before you send the second one, or make it the default for the project.",
+            "Yes, but you have to ask for it. Conductor gives each task its own copy automatically.",
+          ],
+        },
+        {
+          text: [
+            "**T3 Code starts in the copy you already have**, so two agents could end up changing the same files. Choose New worktree below the message box before you send the second one, or make it the default for the project.",
           ],
         },
         {
@@ -130,7 +135,12 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, as long as your computer stays on. **Your phone is a remote control.** You can start a task, read the changes and approve an agent’s next step while you’re out, but the work happens on your computer.\n\nUnlike Conductor’s phone app, it’s available for Android as well as iPhone.",
+            "Yes, as long as your computer stays on. **Your phone is a remote control.** You can start a task, read the changes and approve an agent’s next step while you’re out, but the work happens on your computer.",
+          ],
+        },
+        {
+          text: [
+            "Unlike Conductor’s phone app, it’s available for Android as well as iPhone.",
           ],
         },
         {
@@ -181,7 +191,12 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. You can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code.\n\n**Conductor makes it easier to see what’s left.** Its Checks tab puts failed tests, open comments and your own to-dos in one list. T3 Code shows checks and comments too, but we didn’t find a single list like that.",
+            "Yes. You can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code.",
+          ],
+        },
+        {
+          text: [
+            "**Conductor makes it easier to see what’s left.** Its Checks tab puts failed tests, open comments and your own to-dos in one list. T3 Code shows checks and comments too, but we didn’t find a single list like that.",
           ],
         },
         {

@@ -4,12 +4,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
-  lead: "**NoteCraft’s desktop app keeps OneNote’s familiar notebooks and sections, but pen marks shifted when we moved pages.** Keep OneNote if an underline needs to stay under the right words, or try AFFiNE for a new whiteboard.",
+  lead: "**NoteCraft suits people who want OneNote’s notebooks and sections in folders they can back up.** Try AFFiNE for a new project with sketches and text, or keep OneNote if you share notebooks or rely on precise pen marks.",
   overview:
-    "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, so your pages stay readable without it. Pen marks can shift in the move, and we found no way back to an editable OneNote notebook. AFFiNE is a fresh start rather than a move: writing and whiteboard on one page, with no notebook structure to carry over. Either way, the originals stay in OneNote until a moved page checks out.",
+    "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, so your pages stay readable without it. **Pen marks can shift in the move**, and we found no way back to an editable OneNote notebook. AFFiNE is a fresh start rather than a move: writing and whiteboard on one page, with no notebook structure to carry over. Either way, the originals stay in OneNote until a moved page checks out.",
   original: {
     intro:
-      "Microsoft OneNote organizes notes into notebooks, sections and pages. The web app is free with a Microsoft account.",
+      "Microsoft OneNote organizes notes into notebooks, sections and pages. **The web app is free with a Microsoft account.**",
     slides: [
       {
         src: "/store-preview/guides/onenote/official-onenote.webp",
@@ -94,7 +94,7 @@ export const onenoteAlternatives: AlternativesGuide = {
   apps: {
     notecraft: {
       intro:
-        "NoteCraft’s own desktop app puts a familiar OneNote layout over ordinary folders on your computer.",
+        "NoteCraft’s own desktop app puts a familiar OneNote layout over **ordinary folders on your computer**.",
       slides: [
         {
           src: "/store-preview/guides/onenote/page-notecraft.webp",
@@ -117,15 +117,15 @@ export const onenoteAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts.** They stay inside the app, not in files you can open.",
+          "The choice of app matters if you want a backup. NoteCraft’s own desktop app stores ordinary files, while the version Get installs keeps notes inside the app between restarts.",
         good: [
-          "**You can bring in old notebooks.** NoteCraft’s Mac tool converted all five OneNote notebooks we tried. It warned of missing pictures or files in two, so check the pages you rely on.",
+          "**You can bring in old notebooks.** NoteCraft converted all of ours but warned about missing pictures or files, so check important pages against the originals.",
           "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures.",
-          "**You choose where to keep each notebook.** In NoteCraft’s own desktop app, you can keep the folder on one computer or sync it through Dropbox or iCloud. You don’t need a NoteCraft account.",
+          "**You choose where to keep the folder.** Keep it on one computer or sync through Dropbox or iCloud without a NoteCraft account.",
         ],
         bad: [
-          "**Handwriting can land in the wrong place.** In the Mac app, underlines and highlights sat about two lines above their words on both pages we checked in one imported notebook.",
-          "**Choose NoteCraft’s own desktop app if you need your pages as files.** In Agent-Native Desktop, NoteCraft 0.0.34 froze when we opened File and wouldn’t export a notebook. The File menu worked in web version 0.0.42.",
+          "**Handwriting can land in the wrong place.** Underlines and highlights appeared about two lines above their words in the notebook we opened.",
+          "**Don’t rely on export for your only backup.** In Agent-Native, the File menu froze and we couldn’t export a notebook.",
           "**Keep a backup.** NoteCraft’s makers call it an early version. If you share a notebook, take turns editing because NoteCraft can’t merge changes.",
           "**Keep the OneNote originals.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
         ],
@@ -158,7 +158,7 @@ export const onenoteAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does everything come across from OneNote to NoteCraft?",
-            a: "No. NoteCraft’s own desktop app skips password-protected sections and page dates. Tags can disappear in sections with pictures, files or handwriting. Read the import messages and compare the pages you need with the originals.",
+            a: "**No.** NoteCraft’s importer skips password-protected sections and original page dates.\n\nTags can disappear from sections with pictures, files or handwriting. Read the import messages and compare important pages with the originals.",
             sources: [
               [
                 "NoteCraft’s documentation",
@@ -195,7 +195,7 @@ export const onenoteAlternatives: AlternativesGuide = {
     },
     affine: {
       intro:
-        "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
+        "AFFiNE is a free workspace where **a page can turn into a whiteboard and back again**.",
       slides: [
         {
           src: "/store-preview/guides/tldraw/board-affine.webp",
@@ -240,7 +240,7 @@ export const onenoteAlternatives: AlternativesGuide = {
     },
   },
   compatibility: {
-    heading: "Can you move a OneNote notebook to NoteCraft or AFFiNE?",
+    heading: "Will my notebooks transfer?",
     table: {
       takeaway:
         "Move a copy, and keep the OneNote original until you have compared it page by page.",
@@ -266,7 +266,7 @@ export const onenoteAlternatives: AlternativesGuide = {
       caption:
         "We found a way to import OneNote sections into NoteCraft, but no way to send an editable notebook back.",
     },
-    body: "**Read NoteCraft’s import messages** and compare the pages you need with the originals.",
+    body: "Read NoteCraft’s import messages and **compare the pages you need with the originals**.",
     evidence: {
       label: "NoteCraft’s guide to moving notes",
       href: "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/move-your-notes.md",

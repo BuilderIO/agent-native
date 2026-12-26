@@ -21,7 +21,7 @@ export const indesign: OriginalGuide = {
     },
   ],
   plans:
-    "InDesign costs $22.99 a month on a yearly plan in the US, with a 7-day free trial. Checked December 2026.",
+    "**InDesign costs $22.99 a month** on a yearly plan in the US, with a 7-day free trial. Checked December 2026.",
   choices: [],
   guideLink: "Compare the free InDesign alternative",
   performance: indesignPerformance,

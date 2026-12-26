@@ -1,0 +1,408 @@
+{
+  "units": {
+    "rev:musescore:title": {
+      "h": "037b948b8bf4",
+      "t": "MuseScore Studio レビュー: 2027年に Sibelius の代わりになる？"
+    },
+    "rev:musescore:desc": {
+      "h": "32b526e76d3f",
+      "t": "MuseScore Studio なら、連動したパート付きのフルスコアを作成でき、オーケストラ編成でも無料で印刷や書き出しができます。Sibelius のスコアを移行する方法と、印刷前に確認したい点をご紹介します。"
+    },
+    "rev:musescore:edition": {
+      "h": "93125a42bb32",
+      "t": "2026年12月にテスト · Apple シリコン搭載 Mac で MuseScore Studio 4.7.8 を使用"
+    },
+    "rev:musescore:v.intro": {
+      "h": "42a1cb2ecb98",
+      "t": "MuseScore Studio はフルオーケストラ編成でも無料です。同じスコアから各奏者のパートを用意できます。Sibelius のスコアを取り込むには、MusicXML で書き出す必要があります。"
+    },
+    "rev:musescore:v.good[0]": {
+      "h": "537daeb7d7a4",
+      "t": "**有料版でしか使えない機能はありません。** オーケストラ編成のスコア、連動したパート、PDF、音声、MusicXML をすべて1つの無料アプリで利用できます。無料版の Sibelius は8段までで、PDFを書き出せません。"
+    },
+    "rev:musescore:v.good[1]": {
+      "h": "40e4993e0d79",
+      "t": "**書きながらスコアを聴けます。** ある奏者は、音符を入力しながら音を聴ける点を特に気に入っていました。リハーサル前に音程の間違いに気づくのに役立ちます。"
+    },
+    "rev:musescore:v.good[2]": {
+      "h": "5b83bbce182b",
+      "t": "**Windows と Mac に加えて、Linux でも動作します。** 学校や合唱団のすべてのパソコンに同じアプリを入れられます。Sibelius は Linux では使えません。"
+    },
+    "rev:musescore:v.bad[0]": {
+      "h": "fb1c60d78700",
+      "t": "**.sib ファイルを直接開くことはできません。** Sibelius Artist または Ultimate を使えるうちに、MusicXML で書き出してください。新しいレイアウトを確認できるよう、印刷したパートも保存しておきましょう。"
+    },
+    "rev:musescore:v.bad[1]": {
+      "h": "a88aee258818",
+      "t": "**ページめくりの位置は自分で調整します。** Sibelius Ultimate では休符の位置にページ区切りを自動で設定できます。MuseScore Studio では、問題のあるページめくりを見つけるのに Mod が必要で、区切り位置は自分で動かします。"
+    },
+    "rev:musescore:v.bad[2]": {
+      "h": "beb1cb900467",
+      "t": "**アイデアを書き留めるときに窮屈に感じることがあります。** ある奏者は、各小節の拍数を保ちながらアイデアをさっと書き留めるのが難しいと感じました。"
+    },
+    "rev:musescore:choice": {
+      "h": "af0aba454246",
+      "t": "あらゆる規模のアンサンブルで使える、無料のオープンソース Sibelius 代替アプリ"
+    },
+    "rev:musescore:reason": {
+      "h": "6010feec13a7",
+      "t": "MuseScore Studio なら、有料版を使わずにフルスコア、連動したパート、必要な書き出し形式を Mac、Windows、Linux で利用できます。"
+    },
+    "rev:musescore:win.alt": {
+      "h": "1d912aa7ae51",
+      "t": "MuseScore Studio で開いたベートーヴェンの弦楽四重奏曲「大フーガ」第1ページ。ページ上部に音符の長さ、左側にパレットが表示されています"
+    },
+    "rev:musescore:slides[0].alt": {
+      "h": "503bb56c872c",
+      "t": "MuseScore Studio で開いたベートーヴェンの弦楽四重奏曲「大フーガ」第1ページ"
+    },
+    "rev:musescore:slides[1].alt": {
+      "h": "6e7f330976f8",
+      "t": "MuseScore Studio の Check page turns ウィンドウ。休符がほとんどない、またはまったくないページめくりが一覧表示されています"
+    },
+    "rev:musescore:slides[1].caption": {
+      "h": "fb0af05d969c",
+      "t": "Check page turns Mod を使用した画面です。"
+    },
+    "rev:musescore:headline": {
+      "h": "dca7a2f2ee73",
+      "t": "Sibelius を使ったことがある人にとって、MuseScore Studio の使い心地は？"
+    },
+    "rev:musescore:body": {
+      "h": "04c463c9b7fb",
+      "t": "キーボードショートカットには慣れ直す必要があります。**Sibelius と同じように4を押すと、MuseScore Studio では8分音符になります。** 4分音符は5です。使いにくければキーを割り当て直せます。"
+    },
+    "rev:musescore:result": {
+      "h": "893df94e8ce8",
+      "t": "各奏者のパートは個別のタブに表示され、フルスコアと連動しています。印刷前にここで確認しましょう。フルスコアでページめくりがうまくいっていても、チェロパートでも同じとは限りません。"
+    },
+    "rev:musescore:snag": {
+      "h": "32a02bb22a7d",
+      "t": "取り込んだスコアは、印刷前に強弱記号などを拡大して確認してください。文字や強弱記号が重なることがあり、ページ全体を表示していると見落としやすくなります。"
+    },
+    "rev:musescore:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:musescore:tradeoff": {
+      "h": "db0ced43656f",
+      "t": "**フルオーケストラのスコアを書き、奏者のパートを無料で書き出せます。** Avid のリファレンスガイドによると、Sibelius First は8段までです。Sibelius Ultimate の強みは印刷時にあります。休符の位置にページ区切りを設定できます。MuseScore Studio では Check page turns Mod が確認箇所を示し、区切り位置は自分で動かします。"
+    },
+    "rev:musescore:takeaway": {
+      "h": "5cac92e6fd41",
+      "t": "**学校、教会、地域グループで教えたり編曲したりする方や、新しい活動を始める方には MuseScore Studio がおすすめです。** パート譜を配るのに必要な機能がそろっています。**出版社や写譜者から Sibelius ファイルを求められる場合**、自動ページレイアウトを利用している場合、または演奏会が近く、パート譜がすでに譜面台に置かれている場合は、Sibelius を使い続けましょう。古いスコアがたくさんあるなら、しばらく両方を使い、次に必要になった曲から移行してください。"
+    },
+    "rev:musescore:method[0][0]": {
+      "h": "86d10a2b192c",
+      "t": "Sibelius は独自形式の基準となるため、別途テストしていません。総合評価では満点として扱います。"
+    },
+    "rev:musescore:cred[0].text": {
+      "h": "f8ebc97a41e0",
+      "t": "MuseScore Studio の画像: Check page turns Mod を使用した画面です。"
+    },
+    "rev:musescore:cred[1].text": {
+      "h": "a2cb0c4b69b5",
+      "t": "Sibelius の画像: 有料版の Ultimate です。"
+    },
+    "rev:musescore:cred[2].text": {
+      "h": "fe6cd8d8370b",
+      "t": "Sibelius は Avid の商標です。Avid はこのガイドとは関係ありません。"
+    },
+    "rev:musescore:compat.heading": {
+      "h": "8c3e3b7603e9",
+      "t": "Sibelius のスコアを移行できますか？"
+    },
+    "rev:musescore:compat.body": {
+      "h": "ad7f5bb11496",
+      "t": "**.sib ファイルと、各パートの印刷物を保管してください。** MusicXML を開いたら、コピーを配る前に、印刷物と照らし合わせて音符、強弱記号などの表記、ページめくりを確認しましょう。"
+    },
+    "rev:musescore:compat.evidence": {
+      "h": "e992bc0478d4",
+      "t": "MuseScore Studio が MusicXML ファイルから引き継ぐ内容"
+    },
+    "rev:musescore:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "用意するもの"
+    },
+    "rev:musescore:compat.table.takeaway": {
+      "h": "61765869f315",
+      "t": "Sibelius Artist または Ultimate を使えるうちに、MusicXML で書き出してください。"
+    },
+    "rev:musescore:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:musescore:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想されること"
+    },
+    "rev:musescore:compat.table.row[0].c[0]": {
+      "h": "12a9f99d6545",
+      "t": "直接開くことはできません"
+    },
+    "rev:musescore:compat.table.row[0].c[1]": {
+      "h": "b12674229856",
+      "t": "MuseScore Studio では .sib ファイルを直接開けません。Sibelius Artist または Ultimate から MusicXML で書き出してください。Avid のリファレンスガイドによると、Sibelius First は MusicXML を開けますが、書き出しはできません。"
+    },
+    "rev:musescore:compat.table.row[1].c[0]": {
+      "h": "91c735bae783",
+      "t": "印刷物と照らし合わせる"
+    },
+    "rev:musescore:compat.table.row[1].c[1]": {
+      "h": "9a7e9d3c1829",
+      "t": "印刷前に強弱記号などの表記とページめくりを確認してください。こちらの環境では Sibelius の試用版が有効にならなかったため、Sibelius からの書き出しや、編集したスコアを Sibelius に戻す作業は試せませんでした。"
+    },
+    "rev:musescore:compat.table.row[2].c[0]": {
+      "h": "5367d621b6d4",
+      "t": "パート、PDF、MusicXML が含まれます"
+    },
+    "rev:musescore:compat.table.row[2].c[1]": {
+      "h": "4ae28b396acc",
+      "t": "フルスコアから各奏者の連動したパートを作成でき、無料アプリで PDF、音声、MusicXML に書き出せます。"
+    },
+    "rev:musescore:story:opening-an-imported-score.heading": {
+      "h": "701358c6cac4",
+      "t": "MuseScore Studio で他のアプリのスコアを開けますか？"
+    },
+    "rev:musescore:story:opening-an-imported-score.body": {
+      "h": "d9f2b23765c5",
+      "t": "**はい、MusicXML を使えば開けますが、結果を校正してください。** 取り込んだベートーヴェンの弦楽四重奏曲ではスラーや強弱記号は引き継がれましたが、「sempre」が「pp」に重なりました。このスコアは以前のバージョンの MuseScore で作成されたため、Sibelius から書き出すと別の問題が起きる可能性があります。**印刷前に、各奏者のパートを実寸で表示して記号を確認してください。**"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "MuseScore Studio で表示した「大フーガ」の1ページ目"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "MuseScore Studio で「sempre」と「pp」の記号が重なっている箇所"
+    },
+    "rev:musescore:story:page-turns.heading": {
+      "h": "49913c5a2415",
+      "t": "MuseScore Studio で不適切なページめくりを直せますか？"
+    },
+    "rev:musescore:story:page-turns.body": {
+      "h": "df522674e645",
+      "t": "**Mod で問題を見つけられますが、ページ区切りは自分で動かします。** フルスコアだけでなく、各奏者のパートでも Check page turns を実行してください。警告が出たページめくりに移動し、より長い休符の位置に区切りを動かします。Avid のリファレンスガイドによると、Sibelius Ultimate は休符を探してページ区切りを自動で設定できます。"
+    },
+    "rev:musescore:story:page-turns.img[0].alt": {
+      "h": "467a86addeb2",
+      "t": "MuseScore Studio の Check page turns。休符を4拍に設定し、フルスコアの第1ヴァイオリンのページめくりを一覧表示しています"
+    },
+    "rev:musescore:story:parallel-octaves.heading": {
+      "h": "21835d2b9fc5",
+      "t": "MuseScore Studio で連続5度や連続8度を確認できますか？"
+    },
+    "rev:musescore:story:parallel-octaves.body": {
+      "h": "d9a6c729054e",
+      "t": "**Find parallels Mod を使えば確認できます。** 1音ずつ演奏する2つのパートを選びます。Mod が一致する音程を順に確認し、スコアに書き込みを加えずに音符を強調表示します。変更する前にその箇所を聴いてください。連続8度は意図的な場合もあります。"
+    },
+    "rev:musescore:story:parallel-octaves.img[0].alt": {
+      "h": "6a3b03fe319e",
+      "t": "MuseScore Studio の Find parallels。第1ヴァイオリンと第2ヴァイオリンの連続8度を一覧表示しています"
+    },
+    "rev:musescore:story:parallel-octaves.img[1].alt": {
+      "h": "75d9a5614aaf",
+      "t": "MuseScore Studio で両方のヴァイオリンパートの最初の連続8度が青く強調表示されています"
+    },
+    "rev:musescore:qa[0][0]": {
+      "h": "88c8273f43ab",
+      "t": "MuseScore Studio の使用に musescore.com のサブスクリプションは必要ですか？"
+    },
+    "rev:musescore:qa[0][1]": {
+      "h": "ebea4d405aa0",
+      "t": "**いいえ。** MuseScore Studio は無料アプリです。サブスクリプションが必要なのは、楽譜を探したり共有したりするウェブサイト musescore.com です。アプリ内で Muse Hub の有料音源の案内が表示されることはありますが、閉じられます。"
+    },
+    "rev:musescore:qa[0][2]": {
+      "h": "5e9b912ed106",
+      "t": "MuseScore Studio のソースコードとライセンス"
+    },
+    "rev:musescore:qa[1][0]": {
+      "h": "dae4699d4ab7",
+      "t": "MuseScore Studio でファイルが破損していると表示されるのはなぜですか？"
+    },
+    "rev:musescore:qa[1][1]": {
+      "h": "5ea01b32596f",
+      "t": "**小節の拍数が多すぎる、または少なすぎることが原因の可能性があります。** メッセージに小節と段が表示されたら、変更を保存する前に、その箇所を元のファイルまたはバックアップと照らし合わせてください。"
+    },
+    "rev:musescore:qa[1][2]": {
+      "h": "3f9da244642b",
+      "t": "MuseScore Studio がスコアを開くときに確認する内容"
+    },
+    "rev:musescore:qa[2][0]": {
+      "h": "dfe8d9d31ead",
+      "t": "MuseScore Studio で Sibelius のように音符を入力できますか？"
+    },
+    "rev:musescore:qa[2][1]": {
+      "h": "8ea52e0c6646",
+      "t": "**ほぼ同じです。** どちらも長さを選んでから音高を指定できます。数字キーの割り当ては異なるため、4を4分音符にしたい場合は MuseScore Studio のショートカット設定で変更してください。"
+    },
+    "rev:musescore:qa[2][2]": {
+      "h": "70974f2e7d77",
+      "t": "MuseScore Studio のキーボードショートカット"
+    },
+    "rev:musescore:qa[3][0]": {
+      "h": "646fe2b73ae2",
+      "t": "2本のフルートを1つの五線に書いて、それぞれのパートを作れますか？"
+    },
+    "rev:musescore:qa[3][1]": {
+      "h": "dae4d9f525c0",
+      "t": "**はい。**共有する五線に、フルートごとに別の声部を割り当てます。MuseScore Studioでパートを複製し、それぞれのコピーに表示する声部を選びます。"
+    },
+    "rev:musescore:qa[3][2]": {
+      "h": "59666c06589e",
+      "t": "MuseScore Studioのパート"
+    },
+    "rev:musescore:qa[4][0]": {
+      "h": "735223aead58",
+      "t": "MuseScore Studioの音をもっと良くするには？"
+    },
+    "rev:musescore:qa[4][1]": {
+      "h": "2b82d200a53d",
+      "t": "**Muse Soundsをインストールします。**楽器に自動で割り当てられる無料のダウンロード音源です。MacとWindowsでは、Muse Hubという別のアプリから入手できます。Muse Hubではほかの音源も販売されています。"
+    },
+    "rev:musescore:qa[4][2]": {
+      "h": "2884bcc8a86e",
+      "t": "Muse Soundsのインストール方法"
+    },
+    "rev:musescore:rep:fb[0].love": {
+      "h": "f037aed5b27d",
+      "t": "**ある音楽家は、長年Finaleを使った後、Sibeliusのほうが使いやすいと感じました。**"
+    },
+    "rev:musescore:rep:fb[0].miss": {
+      "h": "e0fcea4e6131",
+      "t": "**楽譜の移行は難しいことがあります。**ある音楽家は、SibeliusとMuseScoreの間でMusicXMLファイルを双方向にやり取りする際に問題があったと報告しています。"
+    },
+    "rev:musescore:rep:fb[1].love": {
+      "h": "d11d161fd04f",
+      "t": "**入力した音をすぐに聴けます。**ある音楽家は、すぐに再生できることと、音符がページに素早く表示されることを高く評価しました。"
+    },
+    "rev:musescore:rep:fb[1].miss": {
+      "h": "e75917739d85",
+      "t": "**小節の拍数を合わせると、スケッチが中断されることがあります。**ある音楽家は、すべての小節の長さを正しく保ちながら試行錯誤するのが難しいと感じました。"
+    },
+    "rev:musescore:rep:fb[1].q[0].text": {
+      "h": "82bf0b0f0525",
+      "t": "各小節の音符数と音価を正確にそろえることに、非常にこだわります"
+    },
+    "rev:musescore:rep:fb[1].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News、2022年"
+    },
+    "rev:musescore:note:musicxml": {
+      "h": "5f0d21f38a43",
+      "t": "Sibelius FirstはMusicXMLを開けます。ArtistとUltimateでは書き出しもできます。読み込み後に音符、間隔、改ページ位置を確認してください。"
+    },
+    "rev:musescore:note:parts": {
+      "h": "3d49f7462f5d",
+      "t": "MuseScore Studioはすべての楽器のパートを自動で作成します。Sibelius Ultimateには、パートを分割して管理するための最も充実した操作機能があります。"
+    },
+    "rev:musescore:note:pdf-parts": {
+      "h": "e16479030eb5",
+      "t": "MuseScore Studioでは、すべてのパートを一括で個別のPDFに書き出せます。Sibelius FirstではPDFを書き出せません。AvidのページではArtistの説明が一致していないため、購入前に確認してください。"
+    },
+    "rev:musescore:note:midi-export": {
+      "h": "805aa46b3c8a",
+      "t": "Sibeliusでは有料エディションで利用できます。"
+    },
+    "rev:musescore:note:audio-export": {
+      "h": "805aa46b3c8a",
+      "t": "Sibeliusでは有料エディションで利用できます。"
+    },
+    "rev:musescore:note:sib-files": {
+      "h": "8b805d099c9d",
+      "t": "Sibelius ArtistまたはUltimateからMusicXMLを書き出し、MuseScore Studioで開きます。"
+    },
+    "rev:musescore:note:free-staves": {
+      "h": "22f3c1acb6d7",
+      "t": "Sibelius Firstでは五線が8段までの楽譜を編集できます。MuseScore Studioなら、無料でそれより大きな編成の曲も書けます。"
+    },
+    "rev:musescore:note:page-turns": {
+      "h": "be21f4b56ace",
+      "t": "Sibelius Ultimateでは、休符の位置でページを自動的に分けることもできます。MuseScore StudioのCheck page turns Modは不適切な改ページを見つけますが、修正は自分で行います。"
+    },
+    "rev:musescore:note:parallels": {
+      "h": "2d867642d8b9",
+      "t": "Sibelius Ultimateは検出結果を楽譜に書き込みます。MuseScore StudioのFind parallels Modでは、単音の2つのパート間で該当箇所を順に確認できます。"
+    },
+    "orig:sibelius:plans": {
+      "h": "917b9d8b7c60",
+      "t": "Sibelius Firstは五線が8段までの楽譜なら無料です。それより大きな楽譜の編集には有料エディションが必要です。最新の料金はAvid公式ページで確認できます。2026年12月確認。"
+    },
+    "orig:sibelius:guideLink": {
+      "h": "dd0235db5035",
+      "t": "無料で使えるSibeliusの代替ソフトを見る"
+    },
+    "orig:sibelius:slides[0].alt": {
+      "h": "188dcc5afcc9",
+      "t": "2本のギターの楽譜を開いたSibelius Ultimate。Notationsツールの下に音符とタブ譜が表示されています"
+    },
+    "orig:sibelius:slides[0].caption": {
+      "h": "7d42e899bc6f",
+      "t": "有料のUltimateエディションです。SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
+      "h": "18655a7998ac",
+      "t": "パートを印刷する前に何を確認すればよいですか？"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.body": {
+      "h": "0dc4330a06d8",
+      "t": "**文字と強弱記号を拡大して確認します。**MuseScore StudioにMusicXMLを読み込んだところ、スラーと強弱記号は残りましたが、「sempre」が「pp」に重なっていました。この楽譜は以前のバージョンのMuseScoreで作成されたものです。Sibeliusで作成した楽譜では試していません。"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "MuseScore Studioで開いた「大フーガ」の1ページ目"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "MuseScore Studioで「sempre」と「pp」の記号が重なっている箇所"
+    },
+    "hl:musescore[0].text": {
+      "h": "0b88937225ce",
+      "t": "Lilypondを使うことも考えましたが、Musescoreの自動再生機能と、音符を置いてから結果が表示されるまで遅れがないところがとても気に入っています。"
+    },
+    "hl:musescore[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:musescore[1].text": {
+      "h": "daa4698185e5",
+      "t": "…muse scoreは、各小節の音符数と音価を正確にそろえることに非常にこだわります。"
+    },
+    "hl:musescore[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News、2022年"
+    },
+    "gr:reviews/musescore:MuseScore Studio:Compatibility.s": {
+      "h": "940273956bac",
+      "t": "テスト用マシンではMuseScore Studioを実行できず、LilyPond用に使用した20個のMusicXMLファイルはすべてMuseScore自体で作成しました。"
+    },
+    "gr:reviews/musescore:MuseScore Studio:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/musescore:MuseScore Studio:Performance.s": {
+      "h": "57a55ebf7910",
+      "t": "Sibeliusの試用版がこちらの環境で有効にならなかったため、SibeliusとMuseScore Studioでは速度テストを実施していません。"
+    },
+    "gr:reviews/musescore:MuseScore Studio:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/musescore:Sibelius:Development.s": {
+      "h": "6d6b93637c29",
+      "t": "確認した12か月のうち8か月は、Scoring NotesにSibeliusのアップデート日が掲載されていました。残り4か月に小規模なパッチがなかったとは確認できないため、評価はありません。"
+    },
+    "gr:reviews/musescore:Sibelius:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:reviews/musescore:Sibelius:Performance.s": {
+      "h": "57a55ebf7910",
+      "t": "Sibeliusの試用版がこちらの環境で有効にならなかったため、SibeliusとMuseScore Studioでは速度テストを実施していません。"
+    },
+    "gr:reviews/musescore:Sibelius:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}

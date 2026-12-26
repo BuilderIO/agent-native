@@ -1700,7 +1700,8 @@ it.each([
     "gridcraft",
     "excel",
     "D",
-    "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
+    // oracle-change: The shorter note still distinguishes the timed Mac app from the web edition Get installs.
+    "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft for Mac. Get installs the web edition, which we haven’t timed.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",

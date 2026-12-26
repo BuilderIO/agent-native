@@ -709,7 +709,7 @@ const enUS = {
       },
       presenton: {
         overview:
-          "Create slides by hand or use a model you configure in this local build of Presenton.",
+          "Presenton is a slide editor for talks that start with an outline. Draft slides yourself or configure an AI model to help.",
         features: {
           "0": "Edit slide text",
           "1": "Change layouts",
@@ -1352,7 +1352,7 @@ const enUS = {
       vectorcraft: "Draw logos and icons or trace photos into shapes.",
       filmcraft: "Cut video, mix sound and add captions.",
       lightcraft: "Compare shots, pick favorites and edit light and color.",
-      pdfcraft: "Combine PDFs, rotate pages and remove unwanted sheets.",
+      pdfcraft: "Combine PDFs and rearrange or remove pages.",
       effectcraft: "Animate titles and layer visual effects.",
       designcraft: "Lay out books, magazines and reports.",
       wordcraft: "Write reports and edit Word documents.",

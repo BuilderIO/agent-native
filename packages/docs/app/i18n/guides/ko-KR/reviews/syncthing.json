@@ -1,0 +1,548 @@
+{
+  "units": {
+    "rev:syncthing:title": {
+      "h": "53ad3dae8d7f",
+      "t": "Syncthing 리뷰 2027: Dropbox를 대체할 수 있을까요?"
+    },
+    "rev:syncthing:desc": {
+      "h": "31d0817689bc",
+      "t": "Syncthing은 내 기기 간에 폴더를 무료로 동기화합니다. 두 기기가 동시에 온라인 상태여야 하며, Dropbox처럼 고객에게 보낼 링크는 없습니다."
+    },
+    "rev:syncthing:edition": {
+      "h": "ff2bd041bfde",
+      "t": "Mac용 Syncthing 2.2.0 · 2026년 12월"
+    },
+    "rev:syncthing:intro": {
+      "h": "ad12746cb791",
+      "t": "두 컴퓨터가 한동안 동시에 온라인 상태라면 Syncthing으로 노트북과 데스크톱의 폴더를 무료로 최신 상태로 유지할 수 있습니다."
+    },
+    "rev:syncthing:v.intro": {
+      "h": "6ea9b798ffe8",
+      "t": "**Dropbox를 주로 내 컴퓨터 간에 파일을 옮기는 데 쓴다면 Syncthing이 잘 맞습니다.** 고객이 브라우저에서 링크를 열어야 하거나 컴퓨터가 꺼져 있을 때도 파일에 접근하고 싶다면 Dropbox를 계속 사용하세요."
+    },
+    "rev:syncthing:v.good[0]": {
+      "h": "217c43ec85bf",
+      "t": "**파일은 내 기기에 보관됩니다.** Syncthing FAQ에는 각 기기가 자체 복사본을 보관한다고 설명되어 있습니다. 오프라인으로 파일을 편집한 다음 나중에 동기화할 수 있습니다."
+    },
+    "rev:syncthing:v.good[1]": {
+      "h": "177d6f42a3b1",
+      "t": "**저장 공간은 직접 마련해야 합니다.** Syncthing은 무료이며 계정이 필요 없습니다. 저장 공간은 드라이브 용량에 따라 달라지며, Syncthing은 전송 중 파일이 암호화된다고 안내합니다."
+    },
+    "rev:syncthing:v.good[2]": {
+      "h": "dd35edaf9d13",
+      "t": "**홈 서버에서 최신 복사본을 보관할 수 있습니다.** 한 사용자는 파일을 백업하는 중앙 컴퓨터를 통해 동기화한다고 설명했습니다."
+    },
+    "rev:syncthing:v.good[3]": {
+      "h": "ddb8c3f3d514",
+      "t": "**어떤 편집 내용을 보낼지 직접 정할 수 있습니다.** Syncthing에서는 폴더를 변경 사항을 받기만 하고 다시 보내지는 않도록 설정할 수 있습니다."
+    },
+    "rev:syncthing:v.bad[0]": {
+      "h": "ed917a53064d",
+      "t": "**컴퓨터가 두 대라면 동기화 시점이 중요합니다.** 데스크톱이 변경 내용을 받기 전에 노트북을 닫으면 두 컴퓨터가 다시 동시에 온라인 상태가 될 때까지 기다려야 합니다."
+    },
+    "rev:syncthing:v.bad[1]": {
+      "h": "4c90331681fa",
+      "t": "**고객에게는 연결된 기기가 필요합니다.** Syncthing은 승인한 기기와 폴더를 공유합니다. Dropbox에서는 고객이 가입하지 않아도 보기 전용 링크를 열 수 있습니다."
+    },
+    "rev:syncthing:v.bad[2]": {
+      "h": "b702bc69e452",
+      "t": "**삭제도 다른 기기로 전파될 수 있습니다.** 보호하려는 각 폴더에서 미리 파일 버전 관리를 켜세요. 삭제 내용을 받은 기기에서 복구용 복사본을 보관할 수 있습니다."
+    },
+    "rev:syncthing:v.bad[3]": {
+      "h": "800d3495ec99",
+      "t": "**충돌한 편집 내용을 정리해야 합니다.** 두 기기에서 동기화 전에 같은 메모를 수정하면 복사본이 두 개 생겨 직접 정리해야 할 수 있습니다."
+    },
+    "rev:syncthing:choice": {
+      "h": "c7d7567103a1",
+      "t": "내 기기를 동기화하는 무료 오픈소스 방법"
+    },
+    "rev:syncthing:reason": {
+      "h": "e5d1895110cd",
+      "t": "Syncthing은 내 컴퓨터 간에 폴더를 동기화합니다. Dropbox와 달리 고객에게 보낼 링크를 제공하지 않습니다."
+    },
+    "rev:syncthing:slides[0].alt": {
+      "h": "eab88e577b33",
+      "t": "Mac용 Syncthing 2.2.0에서 Harbor notes라는 샘플 폴더가 나타나고, 열면 세부 정보가 표시된 다음 Syncthing에서 제거됩니다."
+    },
+    "rev:syncthing:slides[0].clip.alt": {
+      "h": "eab88e577b33",
+      "t": "Mac용 Syncthing 2.2.0에서 Harbor notes라는 샘플 폴더가 나타나고, 열면 세부 정보가 표시된 다음 Syncthing에서 제거됩니다."
+    },
+    "rev:syncthing:slides[1].alt": {
+      "h": "8551677208a8",
+      "t": "Syncthing의 Earth from Above 폴더. Laptop과 공유되어 있으며 Up to Date로 표시됨"
+    },
+    "rev:syncthing:slides[2].alt": {
+      "h": "15e4ee61c4f6",
+      "t": "Earth from Above 폴더의 제외 패턴. /Archive와 *.tmp가 각각 별도 줄에 표시됨"
+    },
+    "rev:syncthing:headline": {
+      "h": "3afab08713c8",
+      "t": "폴더를 어떻게 공유하나요?"
+    },
+    "rev:syncthing:body": {
+      "h": "21566c78773a",
+      "t": "**연결할 두 컴퓨터부터 준비하세요.** Syncthing 설정 가이드에 따르면 데스크톱에 노트북의 기기 ID를 추가하고, 노트북에는 데스크톱의 ID를 추가해야 합니다. 한 컴퓨터에서 폴더를 공유한 다음 다른 컴퓨터에서 수락하고 저장 위치를 선택하세요.  \n\n고객에게 파일을 보내야 할 때는 Dropbox가 더 간편합니다. Mac에서는 Finder에서 링크를 복사할 수 있고, 고객은 브라우저에서 링크를 열 수 있습니다."
+    },
+    "rev:syncthing:result": {
+      "h": "a1cc10315503",
+      "t": "**삭제도 편집 내용처럼 전파됩니다.** 한 컴퓨터에서 사진을 삭제하면 다른 컴퓨터에서도 사라질 수 있습니다. 별도로 백업해 두세요."
+    },
+    "rev:syncthing:snag": {
+      "h": "3e5279b5fec8",
+      "t": "PDF를 읽기만 하려는 사람에게 기기를 연결하는 과정은 부담스럽습니다."
+    },
+    "rev:syncthing:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:syncthing:tradeoff": {
+      "h": "f8d8599d845d",
+      "t": "Dropbox는 다른 컴퓨터에서 접근할 수 있는 온라인 복사본을 보관한다고 안내합니다. Syncthing에서는 각 폴더를 저장할 기기와 변경 내용을 다시 보낼 수 있는 기기를 직접 정할 수 있습니다."
+    },
+    "rev:syncthing:takeaway": {
+      "h": "cff2ca6d0792",
+      "t": "내 컴퓨터 간에 주로 파일을 옮기고 두 컴퓨터가 자주 동시에 온라인 상태라면 **Syncthing으로 전환하세요**. 두 컴퓨터가 동시에 온라인 상태인 경우가 드물다면 홈 서버에 최신 복사본을 보관할 수 있습니다. \n\n홈 서버를 새로 구매해야 한다면 비용도 고려하세요. 고객에게 링크를 보내거나, 빌린 컴퓨터에서 파일을 열거나, 디스크 공간을 아끼기 위해 온라인 전용 폴더가 필요하다면 **Dropbox를 계속 사용하세요**.  \n\n전환하기 전에 오프라인에서도 사용할 수 있게 설정한 폴더 하나로 먼저 시험해 보세요. 별도로 백업하고 변경 내용을 받는 기기에서 버전 관리를 켜세요."
+    },
+    "rev:syncthing:method[0][0]": {
+      "h": "c5e06adece35",
+      "t": "Dropbox의 개발 등급은 제외했습니다. 파일 동기화 앱이 7월, 8월 또는 9월에 변경되었는지 확인할 수 없었기 때문입니다."
+    },
+    "rev:syncthing:method[1][0]": {
+      "h": "41f58fc95831",
+      "t": "스크립트를 사용해 Mac 한 대에 Syncthing 2.2.0의 로컬 복사본 두 개를 설정했습니다. 공유 폴더 세 개 중 하나에서 제외 규칙을 확인했습니다. \n\nSyncthing에는 캡션 파일과 삭제된 JPEG 파일의 버전이 각각 하나씩 표시되었습니다. 두 파일 모두 복원하지 않았습니다. \n\n기능 표는 Syncthing 문서와 Dropbox의 도움말 및 가격 페이지를 참고했습니다."
+    },
+    "rev:syncthing:method[2][0]": {
+      "h": "6dc611a2e4d9",
+      "t": "Syncthing에서 설명하는 "
+    },
+    "rev:syncthing:method[2][1]": {
+      "h": "01b481217c63",
+      "t": "기기 연결 및 폴더 공유"
+    },
+    "rev:syncthing:method[2][2]": {
+      "h": "2bac7607784b",
+      "t": " 방법과 "
+    },
+    "rev:syncthing:method[2][3]": {
+      "h": "8037dcf9117f",
+      "t": "변경 내용을 보낼 수 있는 기기 제한"
+    },
+    "rev:syncthing:method[2][4]": {
+      "h": "cdb4ee2aea69",
+      "t": " 방법을 확인하세요."
+    },
+    "rev:syncthing:method[3][0]": {
+      "h": "0f1f9452b2aa",
+      "t": "Syncthing의 "
+    },
+    "rev:syncthing:method[3][1]": {
+      "h": "44313c5a973b",
+      "t": "충돌한 편집 내용"
+    },
+    "rev:syncthing:method[3][2]": {
+      "h": "6201111b83a0",
+      "t": " 및 "
+    },
+    "rev:syncthing:method[3][3]": {
+      "h": "eab85c969601",
+      "t": "이전 버전"
+    },
+    "rev:syncthing:method[3][4]": {
+      "h": "b02d69de2314",
+      "t": " 처리 방법과 Dropbox의 "
+    },
+    "rev:syncthing:method[3][5]": {
+      "h": "3784a10c4006",
+      "t": "충돌한 복사본"
+    },
+    "rev:syncthing:method[3][6]": {
+      "h": "6201111b83a0",
+      "t": " 및 "
+    },
+    "rev:syncthing:method[3][7]": {
+      "h": "6ac2bb81735c",
+      "t": "삭제된 파일"
+    },
+    "rev:syncthing:method[3][8]": {
+      "h": "cdb4ee2aea69",
+      "t": " 처리 방법을 확인하세요."
+    },
+    "rev:syncthing:method[4][0]": {
+      "h": "7a3a8ee24dd1",
+      "t": "사진: Mac 한 대에서 Syncthing 복사본 두 개를 보여 줍니다. 이름은 Studio이며 Studio Mac으로 표시되고, 다른 하나는 Laptop입니다. Studio Mac의 폴더 하나에 제외 규칙을 설정했습니다. Archive 하위 폴더와 .tmp 파일은 해당 복사본에 그대로 남았습니다. \n\nCaptions.txt의 세 항목은 첫 동기화와 이후 두 번의 편집을 나타냅니다. 두 파일 모두 복원하지 않았습니다. \n\nLaptop의 수신 전용 폴더에 초안을 추가했습니다. 초안을 추가한 지 11초 뒤에도 Studio에는 초안이 없었습니다."
+    },
+    "rev:syncthing:compat.heading": {
+      "h": "65663ba70e12",
+      "t": "Dropbox에서 폴더 옮기기"
+    },
+    "rev:syncthing:compat.body": {
+      "h": "6e66cb422ff7",
+      "t": "**먼저 파일을 오프라인에서 사용할 수 있게 설정하세요.** Mac용 Dropbox에서 “Make available offline”을 선택하고 다운로드가 끝날 때까지 기다린 다음 폴더를 복사하세요."
+    },
+    "rev:syncthing:compat.evidence": {
+      "h": "3b763526f426",
+      "t": "오프라인 액세스에 관한 Dropbox 안내"
+    },
+    "rev:syncthing:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져올 항목"
+    },
+    "rev:syncthing:compat.table.takeaway": {
+      "h": "f43bbae59362",
+      "t": "Dropbox를 해지하기 전에 폴더 하나를 Dropbox 밖으로 복사해 Syncthing을 일주일간 사용해 보세요."
+    },
+    "rev:syncthing:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:syncthing:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상할 수 있는 점"
+    },
+    "rev:syncthing:compat.table.row[0].c[0]": {
+      "h": "8b40439cd234",
+      "t": "먼저 복사하기"
+    },
+    "rev:syncthing:compat.table.row[0].c[1]": {
+      "h": "df5b8180a23b",
+      "t": "폴더를 Dropbox 밖으로 복사한 다음 Syncthing으로 두 컴퓨터 간에 복사본을 공유하세요."
+    },
+    "rev:syncthing:compat.table.row[1].c[0]": {
+      "h": "b574266f7183",
+      "t": "편집 내용과 삭제가 반영됨"
+    },
+    "rev:syncthing:compat.table.row[1].c[1]": {
+      "h": "414322addf78",
+      "t": "캡션을 두 번 편집한 내용과 JPEG를 삭제한 내용이 Mac 한 대의 두 번째 복사본에 반영되었습니다. 서로 다른 컴퓨터 간 테스트는 하지 않았습니다."
+    },
+    "rev:syncthing:compat.table.row[2].c[0]": {
+      "h": "7bba6ab20633",
+      "t": "다른 복사본에는 반영되지 않음"
+    },
+    "rev:syncthing:compat.table.row[2].c[1]": {
+      "h": "97fbc36aea9b",
+      "t": "수신 전용 폴더는 변경 내용을 받으면서 로컬 편집 내용은 다시 보내지 않을 수 있습니다. Mac 한 대에서 테스트했을 때 새 초안은 11초 뒤에도 다른 복사본에 나타나지 않았습니다."
+    },
+    "rev:syncthing:compat.table.row[3].c[0]": {
+      "h": "8f39e7d7882e",
+      "t": "버전 관리를 미리 켜야 함"
+    },
+    "rev:syncthing:compat.table.row[3].c[1]": {
+      "h": "11b7c935bd97",
+      "t": "받는 기기에서 폴더마다 버전 관리를 켜세요. 해당 기기에서 삭제한 파일은 보존되지 않습니다. \n\nSyncthing에는 삭제한 JPEG의 이전 복사본이 표시되었지만 복원을 시도하지는 않았습니다."
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
+      "h": "4bb78a869825",
+      "t": "노트북이 잠자기 상태일 때도 동기화되나요?"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
+      "h": "261b775492d2",
+      "t": "컴퓨터가 두 대라면 **두 컴퓨터가 동시에 온라인 상태여야 합니다**. 노트북이 잠자기 상태일 때 데스크톱에서 사진을 편집했다면, 노트북이 사진을 받을 수 있을 때까지 데스크톱을 켜 두세요."
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
+      "h": "23cef250380d",
+      "t": "Studio Mac의 최근 변경 사항. Captions.txt 항목 3개와 Red Dunes.jpg 삭제 항목이 있습니다."
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].detail": {
+      "h": "6ae9280b1d31",
+      "t": "Mac 한 대에서 사본 두 개"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[2].t[0]": {
+      "h": "3873550876b2",
+      "t": "Hacker News의 한 Syncthing 사용자는 홈 서버를 계속 켜 두고 사용한다고 합니다. 서버에 사본을 저장하고 계속 켜 두면 데스크톱과 노트북이 서로 다른 시간에 서버에 연결할 수 있습니다."
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[3].t[0]": {
+      "h": "80e96d1b1d54",
+      "t": "Dropbox는 업로드한 사본이 컴퓨터를 종료한 뒤에도 온라인에서 계속 사용할 수 있다고 안내합니다. 집에서 서버를 계속 켜 둘 필요가 없습니다."
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.heading": {
+      "h": "eba8e955e3dd",
+      "t": "두 사람이 같은 파일을 편집할 수 있나요?"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[0].t[0]": {
+      "h": "1833ae3ab871",
+      "t": "**Syncthing은 문서 하나를 함께 작업하기에는 적합하지 않습니다.** 두 사람이 모두 파일을 편집할 수 있지만, 변경 사항을 직접 합쳐야 할 수도 있습니다."
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[1].t[0]": {
+      "h": "3e4e4afcb1e6",
+      "t": "Syncthing 문서에 따르면 동기화 전에 두 사본이 모두 변경되면 두 사본 모두 유지됩니다. **파일 이름 중 하나에 “sync-conflict”가 있는지 확인**하고 다른 사본과 비교하세요."
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[2].t[0]": {
+      "h": "c3e423ac87dd",
+      "t": "한 Obsidian 사용자는 충돌한 노트를 직접 정리한다고 합니다. Dropbox 도움말에도 두 사람이 오프라인에서 편집하면 충돌 사본이 생길 수 있다고 설명되어 있습니다."
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.heading": {
+      "h": "391dee7211d4",
+      "t": "삭제한 파일을 복구할 수 있나요?"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[0].t[0]": {
+      "h": "9a8b6851998b",
+      "t": "**미리 버전 관리를 켜 둔 경우에만 가능합니다.** Syncthing의 버전 관리 안내에 따르면 다른 기기에서 변경 사항을 받았을 때 기기에 이전 사본을 저장할 수 있습니다. 기본적으로 꺼져 있으며, 기기마다 각 폴더에 따로 설정해야 합니다."
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].alt": {
+      "h": "2fbe9c9337c7",
+      "t": "최대 보관 기간 365일, 정리 간격 3,600초로 설정된 단계별 파일 버전 관리"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].detail": {
+      "h": "ef28077ef1c2",
+      "t": "버전 관리 설정"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[1].alt": {
+      "h": "6da58a4c07b0",
+      "t": "복원할 버전 목록에 Captions.txt와 Red Dunes.jpg가 표시되어 있으며 선택된 항목은 없습니다."
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[1].detail": {
+      "h": "65c9d45b4d4d",
+      "t": "버전 복원"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[2].t[0]": {
+      "h": "0d0042904a29",
+      "t": "데스크톱에서 사진을 삭제했다면 노트북에서 찾아보세요. 삭제 사항이 도착했을 때 노트북에서 버전 관리가 켜져 있었다면 사진이 남아 있을 수 있습니다. \n\n데스크톱은 자신이 삭제한 파일의 사본을 저장하지 않습니다."
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[3].t[0]": {
+      "h": "a3759f5b1e4e",
+      "t": "Dropbox는 무료 Basic 요금제에서 삭제한 파일을 자동으로 30일 동안 보관한다고 안내합니다."
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.heading": {
+      "h": "547ab142d584",
+      "t": "한 사본에서 변경 사항을 다시 보내지 않도록 할 수 있나요?"
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
+      "h": "0d985daf26b5",
+      "t": "**네. 수신 전용 폴더는 다른 컴퓨터의 업데이트를 받으면서도 로컬 편집 내용이 퍼지지 않게 합니다.** 테스트에서는 Laptop에 추가한 초안이 11초 뒤에도 Studio에 나타나지 않았습니다."
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
+      "h": "7c3dbcdda673",
+      "t": "수신 전용 모드의 Earth from Above. 로컬 추가 항목 하나와 다른 기기인 Studio Mac이 표시되어 있습니다."
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[2].t[0]": {
+      "h": "d2ed59cade3a",
+      "t": "해당 사본에 파일을 추가할 수는 있습니다. Syncthing은 파일을 다른 기기로 보내는 대신 로컬 추가 항목으로 표시합니다."
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[3].t[0]": {
+      "h": "86695a0ef4fb",
+      "t": "**수신 전용 폴더도 파일 삭제를 받습니다.** 보내는 기기에서 파일을 삭제하면 수신 전용 사본에서도 사라집니다. 별도의 백업을 보관하세요."
+    },
+    "rev:syncthing:qa[0][0]": {
+      "h": "db3231532e68",
+      "t": "Syncthing은 안전한가요?"
+    },
+    "rev:syncthing:qa[0][1]": {
+      "h": "436036858e24",
+      "t": "Syncthing은 연결된 기기 간 전송을 암호화한다고 안내합니다. 파일은 각 컴퓨터에도 저장되므로 해당 폴더를 열 수 있는 사람은 파일을 읽을 수 있습니다."
+    },
+    "rev:syncthing:qa[0][2]": {
+      "h": "9744de5953a8",
+      "t": "Syncthing"
+    },
+    "rev:syncthing:qa[1][0]": {
+      "h": "348790117739",
+      "t": "휴대폰에서도 작동하나요?"
+    },
+    "rev:syncthing:qa[1][1]": {
+      "h": "ef57bde983a2",
+      "t": "Syncthing은 Android와 iPhone용 커뮤니티 앱을 안내합니다. 여기서는 테스트하지 않았으니 전환하기 전에 휴대폰에서 폴더 동기화를 시험해 보세요."
+    },
+    "rev:syncthing:qa[1][2]": {
+      "h": "73efabd370a7",
+      "t": "Syncthing의 커뮤니티 앱 목록"
+    },
+    "rev:syncthing:qa[2][0]": {
+      "h": "3e18d7a314fd",
+      "t": "노트북에서 일부 폴더를 제외할 수 있나요?"
+    },
+    "rev:syncthing:qa[2][1]": {
+      "h": "ed511445adad",
+      "t": "네. 노트북과 공유하지 않거나, 건너뛸 파일에 규칙을 추가하세요."
+    },
+    "rev:syncthing:qa[2][2]": {
+      "h": "05d6dd4e5d1f",
+      "t": "파일 무시 규칙"
+    },
+    "rev:syncthing:qa[3][0]": {
+      "h": "f6fb4c5ca7a1",
+      "t": "집 밖에서도 작동하나요?"
+    },
+    "rev:syncthing:qa[3][1]": {
+      "h": "234c10fee337",
+      "t": "Syncthing에 따르면 기기끼리 직접 연결할 수 없을 때 릴레이가 암호화된 파일을 전달할 수 있습니다. 두 기기는 모두 온라인 상태여야 합니다."
+    },
+    "rev:syncthing:qa[3][2]": {
+      "h": "41f695662a61",
+      "t": "Syncthing 자주 묻는 질문"
+    },
+    "rev:syncthing:qa[4][0]": {
+      "h": "83e3969b8a95",
+      "t": "Syncthing을 백업 대신 사용할 수 있나요?"
+    },
+    "rev:syncthing:qa[4][1]": {
+      "h": "0d43c8a3299b",
+      "t": "아니요. 파일을 삭제하면 다른 기기에서도 삭제될 수 있습니다. 파일 버전 관리를 켜더라도 별도의 백업을 보관하세요."
+    },
+    "rev:syncthing:qa[4][2]": {
+      "h": "84063d79ca79",
+      "t": "Syncthing의 백업 안내"
+    },
+    "rev:syncthing:rep:fb[0].love": {
+      "h": "65124ba5fdb7",
+      "t": "**한 사용자는 수년간 문제없이 사용했다고 합니다.** 다른 사용자는 동기화가 쉽다고 했습니다."
+    },
+    "rev:syncthing:rep:fb[0].miss": {
+      "h": "7e45d1e6c0f9",
+      "t": "**항상 켜져 있는 기기 하나**가 있으면 같은 노트를 편집할 때 충돌을 정리할 일이 줄어듭니다."
+    },
+    "rev:syncthing:rep:fb[0].q[0].text": {
+      "h": "5b85fea21cf1",
+      "t": "문제가 한 번도 없었고, 이 설정을 여러 해 동안 사용해 왔습니다"
+    },
+    "rev:syncthing:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:syncthing:rep:fb[0].q[1].text": {
+      "h": "eb4094cf91db",
+      "t": "거의 불편함이 없습니다"
+    },
+    "rev:syncthing:rep:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:syncthing:rep:fb[0].q[2].text": {
+      "h": "52e690852c57",
+      "t": "동기화하려면 기기 두 대 이상이 켜져 있어야 합니다. 하지만 홈 서버가 있다면 문제가 되지 않습니다"
+    },
+    "rev:syncthing:rep:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:syncthing:rep:fb[0].q[3].text": {
+      "h": "7abda04219a6",
+      "t": "충돌이 자주 생기는데 그냥 직접 처리합니다"
+    },
+    "rev:syncthing:rep:fb[0].q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "orig:dropbox:plans": {
+      "h": "6330249a3be0",
+      "t": "Dropbox Basic은 무료로 2 GB를 제공합니다. 한 명이 사용하는 경우 Plus에는 2 TB가 포함되며, 미국 정가는 월 $11.99 또는 연간 결제 시 월 $9.99입니다. 2026년 12월 확인."
+    },
+    "orig:dropbox:guideLink": {
+      "h": "890f04dc57b5",
+      "t": "Dropbox 대안 추천"
+    },
+    "orig:dropbox:slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "웹 브라우저에서 본 Dropbox 폴더. 팀 폴더, 분홍색 히비스커스 사진, PDF가 표시되어 있습니다."
+    },
+    "orig:dropbox:slides[1].alt": {
+      "h": "57d991258527",
+      "t": "Mac의 Dropbox에서 공간을 확보하려고 폴더를 온라인으로 이동하는 모습"
+    },
+    "orig:dropbox:slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "Dropbox에서 마우스 오른쪽 버튼으로 공유하기"
+    },
+    "orig:dropbox:slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "Dropbox에서 삭제한 파일 복원하기"
+    },
+    "hl:syncthing[0].text": {
+      "h": "891960efcdfa",
+      "t": "제가 사용하는 방식으로는 Dropbox를 쓰던 방식을 1:1로 대체합니다. 여러 기기에서 계속 동기화되는 파일 디렉터리이며, 중앙에 안정적으로 보관되는 사본을 정기적으로 스냅샷 백업합니다."
+    },
+    "hl:syncthing[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:syncthing[1].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "Dropbox에서 Syncthing으로 옮겼습니다. Syncthing이 더 안정적이었기 때문입니다. Dropbox는 데스크톱 기기끼리 동기화할 때도 가끔 불필요한 충돌을 만들었습니다."
+    },
+    "hl:syncthing[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[2].text": {
+      "h": "b4c6cccdc1cb",
+      "t": "덧붙이자면 Syncthing은 정말 훌륭한 소프트웨어입니다. 다른 기기의 모든 파일을 중앙 PC로 동기화하고, 그곳에서 백업합니다."
+    },
+    "hl:syncthing[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:syncthing[3].text": {
+      "h": "b432264ff3c4",
+      "t": "iCloud Drive보다 SyncThing에서 동기화 충돌이 훨씬 더 자주 발생합니다."
+    },
+    "hl:syncthing[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[4].text": {
+      "h": "a443b6822f94",
+      "t": "완벽하진 않고, 대부분 직접 관리하는 중앙 서버가 필요해요"
+    },
+    "hl:syncthing[4].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "gr:reviews/syncthing:Dropbox:Compatibility.s": {
+      "h": "5fce415a8fff",
+      "t": "두 앱 모두 기존 파일을 동기화해요. 공유 링크, 이전 버전, 설정이 얼마나 잘 유지되는지는 테스트하지 않았어요."
+    },
+    "gr:reviews/syncthing:Dropbox:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/syncthing:Dropbox:Development.s": {
+      "h": "f04d0fbcb79c",
+      "t": "Dropbox의 업데이트 기록에는 웹사이트와 관리자 도구 변경 사항도 포함되어 있어, 데스크톱 동기화 앱이 1년 동안 업데이트된 내용을 모두 확인할 수 없었어요."
+    },
+    "gr:reviews/syncthing:Dropbox:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개된 기록 없음"
+    },
+    "gr:reviews/syncthing:Dropbox:Performance.s": {
+      "h": "648f5c34cbce",
+      "t": "Dropbox는 서버를 통해 파일을 전송하고 Syncthing은 기기 간에 직접 전송할 수 있어, 네트워크 경로에 따라 결과가 달라져요."
+    },
+    "gr:reviews/syncthing:Dropbox:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:reviews/syncthing:Syncthing:Compatibility.s": {
+      "h": "5fce415a8fff",
+      "t": "두 앱 모두 기존 파일을 동기화해요. 공유 링크, 이전 버전, 설정이 얼마나 잘 유지되는지는 테스트하지 않았어요."
+    },
+    "gr:reviews/syncthing:Syncthing:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/syncthing:Syncthing:Performance.s": {
+      "h": "648f5c34cbce",
+      "t": "Dropbox는 서버를 통해 파일을 전송하고 Syncthing은 기기 간에 직접 전송할 수 있어, 네트워크 경로에 따라 결과가 달라져요."
+    },
+    "gr:reviews/syncthing:Syncthing:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:reviews/syncthing:Nextcloud:Performance.s": {
+      "h": "bc543bc32349",
+      "t": "Nextcloud는 직접 운영하거나 비용을 내고 사용하는 서버에 파일 사본을 보관하므로, 동기화 시간은 대부분 해당 서버와 인터넷 연결 속도를 반영해요."
+    },
+    "gr:reviews/syncthing:Nextcloud:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/syncthing:Google Drive:Performance.s": {
+      "h": "3c227610b22c",
+      "t": "Google Drive는 Google 서버를 통해 동기화하므로, 동기화 시간은 대부분 해당 서버와 인터넷 연결 속도를 반영해요."
+    },
+    "gr:reviews/syncthing:Google Drive:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    }
+  }
+}

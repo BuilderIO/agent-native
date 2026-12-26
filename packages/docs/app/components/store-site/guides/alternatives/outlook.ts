@@ -124,7 +124,7 @@ export const outlookAlternatives: AlternativesGuide = {
     },
     mailcraft: {
       intro:
-        "MailCraft is a free, open-source mail and calendar app for Windows, Mac and Linux. You can explore its classic Outlook layout in Apps & Mods.\n\nTo connect your own mailbox, download the desktop app from MailCraft.",
+        "MailCraft is a free, open-source mail and calendar app. You can explore its classic Outlook layout in Apps & Mods.\n\nTo connect your own mailbox, download the desktop app from MailCraft.",
       slides: [
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
@@ -149,12 +149,12 @@ export const outlookAlternatives: AlternativesGuide = {
           "**MailCraft is for people who miss classic Outlook, and the real test is whether your workplace lets it sign in.**",
         good: [
           "**The desktop app can open an old Outlook archive.** MailCraft says it imports mail, contacts, calendar entries and tasks from a .pst file.",
-          "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations, see when colleagues are free and add a Teams link.",
+          "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations and see when colleagues are free, with a Teams link.",
           "**It’s an escape from the new Outlook.** It keeps the classic layout, costs nothing and runs on Windows, Mac and Linux.",
         ],
         bad: [
           "**Your company may not let it in.** One person’s work account refused it because their employer doesn’t allow outside apps. Ask your IT team first.",
-          "**Check that you can send as well as receive.** MailCraft’s makers warn that outgoing mail can get stuck in the Outbox on some Outlook.com accounts. Send yourself a test message from the desktop app before you switch.",
+          "**Check that you can send as well as receive.** MailCraft’s makers warn outgoing mail can get stuck in the Outbox on some Outlook.com accounts, so send yourself a test message from the desktop app before you switch.",
           "**Some everyday tools are missing.** There’s no Snooze button, Quick Steps or Focused Inbox, and it can’t save your mail back out as a .pst.",
         ],
         quotes: [
@@ -186,7 +186,7 @@ export const outlookAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is MailCraft a good home for old Outlook archives?",
-            a: "**Possibly, but treat it as a one-way move.** MailCraft’s makers say the desktop app imports .pst files, though we haven’t tried it. The import is a separate copy, so later changes in Outlook won’t carry over, and MailCraft can’t save your mail back out as a .pst. Keep the original file.",
+            a: "**Possibly, but treat it as a one-way move.** Its makers say the desktop app imports .pst files (we haven’t tried it) as a separate copy: later Outlook changes won’t carry over and MailCraft can’t save back out as .pst, so keep the original file.",
             sources: [
               [
                 "MailCraft’s documentation",
@@ -196,7 +196,7 @@ export const outlookAlternatives: AlternativesGuide = {
           },
           {
             q: "How well does MailCraft work away from your desk?",
-            a: "**Not as well as Outlook.** There’s an Android app that only takes Microsoft accounts, and nothing for iPhone, where you’d use the built-in Mail app. On a computer, meeting alerts only appear while MailCraft is running, though a setting keeps it going in the background when you close the window. If you can’t miss a meeting, keep your phone’s calendar alerts on.",
+            a: "**Not as well as Outlook.** There’s an Android app for Microsoft accounts only and nothing for iPhone, where you’d use the built-in Mail app; on a computer, meeting alerts appear only while MailCraft runs (a setting keeps it running in the background), so keep phone calendar alerts on if you can’t miss a meeting.",
             sources: [
               [
                 "MailCraft on Google Play",
@@ -216,7 +216,7 @@ export const outlookAlternatives: AlternativesGuide = {
     heading: "Can you move your Outlook mail and archives?",
     table: {
       takeaway:
-        "Keep the original .pst until the copy is checked, and test sending before you rely on a work account.",
+        "Keep the original .pst until the copy is checked, and **test sending before you rely on a work account**.",
       columns: [
         "Old .pst archive",
         "Server mail (Microsoft 365 / Gmail)",

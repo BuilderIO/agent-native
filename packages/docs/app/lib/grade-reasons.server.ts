@@ -515,7 +515,7 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "We haven’t timed Agent-Native Design yet. We’re still checking that it can do the same three jobs as FigCraft and OpenPencil.",
+          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
         status: "Not tested",
       },
       "User feedback": {
@@ -794,7 +794,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "In our trial, Immich reported all 520 photos uploaded, but all 17 visible thumbnails showed errors when we reloaded the album immediately. Reloading after Immich finished making the thumbnails worked. We couldn’t tell from the upload count when the album was ready.",
+          "In our trial, Immich uploaded all 520 photos, but the album showed errors until we reloaded it after Immich finished making the thumbnails. We couldn’t compare upload speeds because the self-hosted Ente server didn’t accept the whole batch.",
         status: "Not graded",
       },
     },
@@ -806,7 +806,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We planned to compare Ente Photos with Immich, but we couldn’t tell when the album was ready in Immich. Without a fair finish for one of the three tasks, we didn’t time either app.",
+          "In one untimed trial, a self-hosted Ente server with the default rate limit accepted 400 of 520 photos in one batch. It refused the other 120 as too many requests. The web app’s code marks those uploads as failed and retries them only when asked. We couldn’t compare upload speeds with Immich.",
         status: "Not graded",
       },
     },
@@ -1094,7 +1094,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed AppFlowy and AFFiNE offline and without an account. Notion needs an account, so it wasn’t in that test.",
+          "We tried to time Notion against AFFiNE. With a 90,000-word page, too few jobs took long enough to compare. With 180,000 words of plain lines, AFFiNE didn’t finish opening the page within about five minutes in either of two tries.",
         status: "Not tested",
       },
     },
@@ -1147,7 +1147,7 @@ export const gradeReasons: Partial<
     NoteCraft: {
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
+          "We pasted a 90,000-word note into NoteCraft and AFFiNE on Linux, but we haven’t found three jobs we can time fairly in both.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1244,11 +1244,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested this, because the PowerPoint export we’d need is part of a paid Pitch plan.",
         status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "Pitch has no speed grade, because we couldn’t time its picture job reliably.",
-        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -1402,7 +1397,7 @@ export const gradeReasons: Partial<
     ArmorPaint: {
       Performance: {
         sentence:
-          "On our Linux test machine, ArmorPaint saved a solid black shading map from our 4K test, so we couldn’t compare its speed.",
+          "We’re still timing ArmorPaint. In our Linux build, it saved a correct 4K shading map when we chose the output folder before pressing Bake, and a black file when we chose it afterwards.",
         status: "Not tested",
       },
     },
@@ -1703,7 +1698,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed AppFlowy and AFFiNE offline and without an account. Notion needs an account, so it wasn’t in that test.",
+          "We tried to time Notion against AFFiNE. With a 90,000-word page, too few jobs took long enough to compare. With 180,000 words of plain lines, AFFiNE didn’t finish opening the page within about five minutes in either of two tries.",
         status: "Not tested",
       },
     },
@@ -2054,7 +2049,7 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "We haven’t timed Agent-Native Design yet. We’re still checking that it can do the same three jobs as FigCraft and OpenPencil.",
+          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
         status: "Not tested",
       },
     },
@@ -2210,14 +2205,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "In our trial, Immich reported all 520 photos uploaded, but all 17 visible thumbnails showed errors when we reloaded the album immediately. Reloading after Immich finished making the thumbnails worked. We couldn’t tell from the upload count when the album was ready.",
+          "In our trial, Immich uploaded all 520 photos, but the album showed errors until we reloaded it after Immich finished making the thumbnails. We couldn’t compare upload speeds because the self-hosted Ente server didn’t accept the whole batch.",
         status: "Not graded",
       },
     },
     "Ente Photos": {
       Performance: {
         sentence:
-          "We planned to compare Ente Photos with Immich, but we couldn’t tell when the album was ready in Immich. Without a fair finish for one of the three tasks, we didn’t time either app.",
+          "In one untimed trial, a self-hosted Ente server with the default rate limit accepted 400 of 520 photos in one batch. It refused the other 120 as too many requests. The web app’s code marks those uploads as failed and retries them only when asked. We couldn’t compare upload speeds with Immich.",
         status: "Not graded",
       },
     },
@@ -2478,7 +2473,7 @@ export const gradeReasons: Partial<
     NoteCraft: {
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
+          "We pasted a 90,000-word note into NoteCraft and AFFiNE on Linux, but we haven’t found three jobs we can time fairly in both.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -2614,7 +2609,7 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "We haven’t timed Agent-Native Design yet. We’re still checking that it can do the same three jobs as FigCraft and OpenPencil.",
+          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
         status: "Not tested",
       },
     },

@@ -1,0 +1,528 @@
+{
+  "units": {
+    "rev:rustyfiles:title": {
+      "h": "3fb7077b140a",
+      "t": "RustyFiles 리뷰 2027: Mac에 두 번째 Finder가 필요할까요?"
+    },
+    "rev:rustyfiles:desc": {
+      "h": "e289b6a879e2",
+      "t": "RustyFiles는 Mac에서 두 폴더를 나란히 보여 주고 ZIP 파일을 풀기 전에 살펴볼 수 있게 해 줍니다. 다만 RustyFiles로 만든 ZIP에는 연결된 파일이 빠질 수 있습니다."
+    },
+    "rev:rustyfiles:edition": {
+      "h": "8923cd7b2905",
+      "t": "2026년 12월 테스트 · RustyFiles 1.3.3 · macOS 26 이상"
+    },
+    "rev:rustyfiles:v.intro": {
+      "h": "0dcc080ef759",
+      "t": "**사진을 많이 정리한다면 Finder 옆에 RustyFiles를 두고 쓸 만합니다.** 한쪽 창에 촬영한 사진을 모두 두고 다른 쪽 창에서 골라 보세요. ZIP 파일 안을 확인할 때는 유용하지만, 연결된 파일이 들어 있다면 다른 도구로 ZIP을 만드는 편이 좋습니다."
+    },
+    "rev:rustyfiles:v.good[0]": {
+      "h": "abadbae83327",
+      "t": "**파일을 옮기는 양쪽을 모두 볼 수 있습니다.** 두 번째 창을 켠 다음 파일을 드래그하거나 메뉴에서 보내세요. 잘못 복사했다면 실행 취소로 되돌릴 수 있습니다. \n\nFinder에서는 창 두 개를 나란히 맞춰야 합니다."
+    },
+    "rev:rustyfiles:v.good[1]": {
+      "h": "5f9c55558f47",
+      "t": "**압축을 풀기 전에 ZIP 파일을 살펴볼 수 있습니다.** 두 번 클릭해 안에 든 파일을 둘러보세요. 필요한 사진이 어떤 다운로드에 있는지 찾을 때 편리합니다."
+    },
+    "rev:rustyfiles:v.good[2]": {
+      "h": "247fd5d57baf",
+      "t": "**새 파일 이름을 적용하기 전에 한꺼번에 확인할 수 있습니다.** 단어를 바꾸거나 숫자를 붙이고 대소문자를 바꾸면 새 이름이 기존 이름 옆에 표시됩니다. 한 번 실행 취소하면 기존 이름이 모두 돌아옵니다."
+    },
+    "rev:rustyfiles:v.good[3]": {
+      "h": "bc67dd45856e",
+      "t": "**디스크 공간을 차지하는 항목을 찾을 수 있습니다.** 폴더를 선택하면 RustyFiles가 안에 든 항목을 블록으로 표시해 큰 항목이 눈에 띕니다. 어떤 폴더부터 열어 볼지 알 수 있습니다."
+    },
+    "rev:rustyfiles:v.good[4]": {
+      "h": "528eb637052b",
+      "t": "**옮길 것도, 결제할 것도 없습니다.** Finder와 같은 폴더와 색상 태그를 보여 주므로 언제든 Finder로 돌아갈 수 있습니다. 무료이며 계정도 필요하지 않습니다."
+    },
+    "rev:rustyfiles:v.bad[0]": {
+      "h": "6e047dd401a8",
+      "t": "**RustyFiles는 ZIP 파일에서 연결된 파일 하나를 빼먹었고, 알림도 없었습니다.** 연결된 파일은 다른 파일이나 폴더를 가리킵니다. 빠지면 앱이나 코드 프로젝트가 작동하지 않을 수 있습니다. \n\n공개된 버그 보고에는 파일이 누락되거나 작업이 중간에 멈추는 다른 사례도 있습니다. 대량 복사 후에는 원본을 삭제하기 전에 대상 위치에 파일이 제대로 도착했는지 확인하세요."
+    },
+    "rev:rustyfiles:v.bad[1]": {
+      "h": "bdc47343946f",
+      "t": "**Mac 앱은 아직 베타 버전입니다.** macOS 26 이상이 필요합니다."
+    },
+    "rev:rustyfiles:v.bad[2]": {
+      "h": "bbf0a619e51e",
+      "t": "**여기서는 AirDrop을 Finder에서 사용할 수 있습니다.** Agent-Native 버전에서는 근거리 공유가 꺼져 있습니다. 제작사 Mac 다운로드 버전에서는 파일을 마우스 오른쪽 버튼으로 클릭하면 Send with Ferry 아래에 AirDrop이 표시됩니다. \n\n파일 전송은 시험해 보지 않았습니다."
+    },
+    "rev:rustyfiles:v.bad[3]": {
+      "h": "341dd23138a0",
+      "t": "**다운로드 위치를 주의하세요.** 제작사는 비슷하게 생긴 사이트 rustyfiles.org에서 숨겨진 암호화폐 채굴기가 포함된 사본을 배포한다고 경고합니다. Apps & Mods, rustyfiles.com, GitHub 페이지 또는 GitHub 페이지에 안내된 다른 출처를 이용하세요. \n\n업데이트는 Apps & Mods(이전 버전에서는 Store)에서 확인하세요."
+    },
+    "rev:rustyfiles:choice": {
+      "h": "c5663e1c55fe",
+      "t": "두 창을 지원하는 무료 오픈 소스 파일 관리자"
+    },
+    "rev:rustyfiles:reason": {
+      "h": "491e04bd23dc",
+      "t": "RustyFiles는 두 폴더를 나란히 보여 주고 ZIP 파일을 폴더처럼 엽니다. Mac 버전은 아직 베타입니다."
+    },
+    "rev:rustyfiles:win.alt": {
+      "h": "0f3067becb57",
+      "t": "RustyFiles에서 전체 프로젝트 옆에 사진 폴더를 둔 모습"
+    },
+    "rev:rustyfiles:slides[0].alt": {
+      "h": "d1a4d8a174fc",
+      "t": "Rusty Files에서 예시용 페리 운항 일정 파일의 이름을 파일 목록에서 바꾼 모습."
+    },
+    "rev:rustyfiles:slides[0].clip.alt": {
+      "h": "d1a4d8a174fc",
+      "t": "Rusty Files에서 예시용 페리 운항 일정 파일의 이름을 파일 목록에서 바꾼 모습."
+    },
+    "rev:rustyfiles:slides[1].alt": {
+      "h": "0f3067becb57",
+      "t": "RustyFiles에서 전체 프로젝트 옆에 사진 폴더를 둔 모습"
+    },
+    "rev:rustyfiles:slides[2].alt": {
+      "h": "df6c649e54ce",
+      "t": "RustyFiles에서 NASA 사진 폴더를 큰 그림으로 표시한 모습"
+    },
+    "rev:rustyfiles:slides[3].alt": {
+      "h": "0bc6cb1a9fe3",
+      "t": "RustyFiles에서 압축을 풀지 않고 ZIP 파일 안을 보는 모습"
+    },
+    "rev:rustyfiles:slides[4].alt": {
+      "h": "7a7fb652d280",
+      "t": "예시용 FieldKit.zip 파일을 압축 해제하지 않고 살펴보는 RustyFiles 1.3.3. 녹화 영상은 빠르게 재생됩니다."
+    },
+    "rev:rustyfiles:slides[4].clip.alt": {
+      "h": "7a7fb652d280",
+      "t": "예시용 FieldKit.zip 파일을 압축 해제하지 않고 살펴보는 RustyFiles 1.3.3. 녹화 영상은 빠르게 재생됩니다."
+    },
+    "rev:rustyfiles:slides[5].alt": {
+      "h": "0b226081f238",
+      "t": "RustyFiles에서 변경하기 전에 새 이름을 모두 확인하는 모습"
+    },
+    "rev:rustyfiles:slides[6].alt": {
+      "h": "45391d986eab",
+      "t": "RustyFiles에서 저장 공간을 가장 많이 차지하는 항목을 확인하는 모습"
+    },
+    "rev:rustyfiles:headline": {
+      "h": "cfdf392f90d2",
+      "t": "Mac에서 자연스럽게 사용할 수 있나요?"
+    },
+    "rev:rustyfiles:body": {
+      "h": "bc15d47bd2f2",
+      "t": "**두 창을 나란히 두면 두 폴더를 모두 보면서** 파일을 정리할 수 있습니다. 탭을 사용하면 다른 폴더도 열어 둘 수 있습니다."
+    },
+    "rev:rustyfiles:result": {
+      "h": "c5ee8dac97b5",
+      "t": "Finder의 색상 태그가 RustyFiles 사이드바에 표시됐습니다."
+    },
+    "rev:rustyfiles:snag": {
+      "h": "40b76d40ebbb",
+      "t": "Return 키 사용에 유의하세요. RustyFiles의 Mac 키보드 단축키 목록에서 Return은 파일 열기에 쓰입니다. Finder에서는 이름을 바꾸는 키입니다."
+    },
+    "rev:rustyfiles:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:rustyfiles:tradeoff": {
+      "h": "3a2c2ffa1ac3",
+      "t": "**ZIP 파일에서 원하는 파일을 찾을 때 RustyFiles를 쓰면 한 단계 줄어듭니다.** Finder는 열 때 압축 파일 전체를 풉니다. RustyFiles에서는 먼저 안을 살펴볼 수 있습니다. \n\n공개된 코드에 따르면 기존 스마트 폴더도 열 수 있습니다."
+    },
+    "rev:rustyfiles:takeaway": {
+      "h": "abd9fffba4cd",
+      "t": "**폴더 사이에서 사진을 자주 정리하거나 ZIP 파일 안을 살펴본다면 RustyFiles를 추가하세요.** 백업을 보관하고 원본을 삭제하기 전에 파일이 제대로 옮겨졌는지 확인하세요.\n\n**iCloud를 사용하거나 macOS 26보다 오래된 버전의 Mac을 쓴다면 Finder를 계속 사용하세요.** 앱과 코드 프로젝트의 경우, 전달하기 전에 압축 파일에 연결 정보가 보존되고 프로그램이 실행되는지 확인하세요."
+    },
+    "rev:rustyfiles:perf": {
+      "h": "953fea3c63f7",
+      "t": "일반 파일이 든 큰 폴더를 자주 ZIP으로 압축한다면 RustyFiles가 확실히 빠릅니다. Finder와 muCommander는 20초 넘게 걸렸지만 RustyFiles는 약 3초였습니다. ZIP에 연결된 파일이나 실행 가능한 프로그램을 보존해야 한다면 다른 도구를 사용하세요. 압축 해제는 Finder가 가장 빠르고, 복사 속도는 RustyFiles보다 몇 초밖에 느리지 않습니다. muCommander는 폴더 복사에 약 24초가 걸렸고 Finder는 13초였습니다. 압축 해제 시간도 약 두 배였습니다. 파일 86,602개가 든 폴더로 테스트했으므로 이런 작업에서 차이를 느낄 수 있습니다."
+    },
+    "rev:rustyfiles:method[0][0]": {
+      "h": "539c116f48a2",
+      "t": "각 앱에서 작은 파일 네 개도 복사하고 ZIP으로 압축했습니다. 또 macOS 자체 zip 명령으로 만든 파일을 압축 해제했습니다. RustyFiles는 ZIP을 만들 때와 압축을 풀 때 모두 연결 정보와 실행 파일 표시를 유지하지 못했습니다. 압축을 풀 때는 aux.c의 이름을 aux_.c로 바꾸기도 했습니다. Finder는 모든 정보를 보존했습니다. 복사할 때는 두 앱 모두 모든 항목을 보존했습니다. 그래서 두 앱의 속도 테스트 폴더에서는 연결 정보와 실행 파일 표시를 제거하고 파일 세 개를 뺐습니다. 원래 폴더로 테스트했다면 RustyFiles는 검사를 통과하지 못했을 것입니다. 이 별도 검사는 속도 등급에 반영하지 않았습니다."
+    },
+    "rev:rustyfiles:method[1][0]": {
+      "h": "20d94e142b67",
+      "t": "Finder 테스트 창은 목록 보기로, RustyFiles 창은 기본 보기로 설정했습니다. Finder는 파일을 열 때 잠깐 작은 창을 표시합니다. 열기 효과로 보입니다. 측정 시간에는 영향을 줄 수 없습니다. 두 ZIP 파일의 크기는 조금 다릅니다. Finder 파일은 300.1 MB, RustyFiles 파일은 296.7 MB였습니다. Mac 설정에서 자동 업데이트를 껐지만 대여 업체의 관리 설정 때문에 업데이트 확인과 다운로드는 켜져 있었습니다. macOS 로그에는 시간 측정 중 업데이트 확인이나 다운로드가 없었습니다."
+    },
+    "rev:rustyfiles:method[2][0]": {
+      "h": "82293fa94b57",
+      "t": "두 번째 테스트는 완전히 새로 진행했습니다. 첫 번째 테스트는 12월 24일에 두 차례를 모두 마친 뒤 중단됐으며 등급은 없습니다. 스크립트가 세 번째 측정 회차를 세 번 폐기한 후 자체 규칙에 따라 중단했습니다. 두 번은 Finder 진행 창의 너비가 연습 회차에서 확인한 범위를 벗어났기 때문이고, 한 번은 두 앱의 테스트 중 Mac에서 실행된 다른 작업량 차이가 너무 컸기 때문입니다. 첫 번째 테스트의 측정 시간은 아무도 확인하지 않았고, 그 결과도 사용하지 않았습니다."
+    },
+    "rev:rustyfiles:method[3][0]": {
+      "h": "22c9cb315ac1",
+      "t": "두 번째 테스트를 시작하기 전에 두 앱에 동일하게 적용되는 기준 두 가지를 바꿨습니다. 이제 진행 창 너비는 최대 600 x 220포인트까지 허용됩니다. 또 Finder의 파일 복사에 macOS가 사용하는 DesktopServicesHelper를 다른 작업으로 세지 않도록 했습니다. 원래 규칙에서는 Finder 자체 작업으로 계산했지만 스크립트가 잘못된 경로에서 찾고 있었습니다. 저희 실수였습니다."
+    },
+    "rev:rustyfiles:method[4][0]": {
+      "h": "885a0e8eb167",
+      "t": "시간을 재지 않는 연습 회차에서 이 문제를 발견했습니다. Finder가 복사하는 동안 해당 도우미는 Mac 전체 사용량의 12.2%를 차지했고, 전후에는 거의 사용되지 않았습니다. 도우미 사용량을 포함해도 두 앱의 복사 작업 차이는 6.7포인트로, 기준인 10포인트보다 낮았습니다. 시간 측정 회차에서 Finder가 복사하는 동안 도우미는 12.6~16.0%를 사용했습니다."
+    },
+    "rev:rustyfiles:method[5][0]": {
+      "h": "53335253f6d0",
+      "t": "첫 번째 테스트보다 엄격하게 적용한 검사 두 가지가 있습니다. 작업 중 macOS가 시계를 조정하면 종료 전후의 모든 시계 측정값이 10밀리초 이내로 일치해야 합니다. 안정성 검사를 시작하기 전에는 Apple 업데이트 작업이 없는 시간이 연속으로 10분 이상이어야 합니다. 두 검사는 테스트를 중단할 수만 있고 통과시키지는 않습니다."
+    },
+    "rev:rustyfiles:method[6][0]": {
+      "h": "9b7a6ac396ee",
+      "t": "첫 번째 테스트 전에는 몇 차례 연습 실행이 측정 회차를 시작하기 전에 중단됐습니다. 그중 한 번은 macOS에서 Apple 업데이트 작업이 진행 중이었고, 안정성 검사 규칙에 따라 중단됐습니다. 해당 실행에서는 측정 시간을 기록하지 않았습니다."
+    },
+    "rev:rustyfiles:method[7][0]": {
+      "h": "f6c020920deb",
+      "t": "Apple은 Finder가 언제 바뀌었는지 밝히지 않은 채 보안 업데이트 날짜에 맞춰 macOS 버전 날짜를 정하므로 Finder의 개발 등급을 삭제했습니다."
+    },
+    "rev:rustyfiles:method[8][0]": {
+      "h": "d832ef9ba0aa",
+      "t": "2026년 12월 업데이트. macOS 26에서 RustyFiles 1.3.3을 기준으로 작성했습니다. Agent-Native에서는 1.3.0이 설치됩니다. \n\n1.3.3에서 파일 복사, 이동, 이름 변경, 압축, ZIP 열기, 실행 취소, 폴더 용량 측정을 해 봤습니다. 그 밖의 내용은 설명서, 공개 소스 코드, 공개된 버그 보고를 바탕으로 했습니다. Finder에 관한 내용은 Apple Mac 사용 설명서와 Mac 사용자들의 보고를 참고했습니다. \n\n또 Finder 26.3과 macOS 26.3.1에서 직접 네 가지를 시험했습니다. 폴더를 크기순으로 정렬하고, 열 보기에서 중첩 폴더를 열고, 파일에 색상 태그를 지정하고, 데스크톱의 파일을 미리 본 뒤 새 폴더로 옮겼습니다. 2026년 12월 24일에는 Finder 27.3에서 파일을 휴지통으로 옮기고 이름과 파일 안의 단어로 다른 파일을 찾았습니다. 서버 주소를 Connect to Server에 입력했지만 연결하지는 않았습니다. RustyFiles 1.3.3은 ZIP을 만들 때 연결된 파일을 건너뜁니다. "
+    },
+    "rev:rustyfiles:method[8][1]": {
+      "h": "eb220947eaa0",
+      "t": "공개된 코드"
+    },
+    "rev:rustyfiles:method[8][2]": {
+      "h": "68b4bf723038",
+      "t": "를 보면 알 수 있습니다. Agent-Native 버전인 1.3.0에도 "
+    },
+    "rev:rustyfiles:method[8][3]": {
+      "h": "7493d3cac4dd",
+      "t": "같은 코드"
+    },
+    "rev:rustyfiles:method[8][4]": {
+      "h": "ecfa7eae9256",
+      "t": "가 있습니다. ZIP에서 파일이 누락되는 문제에 관한 공개 보고는 "
+    },
+    "rev:rustyfiles:method[8][5]": {
+      "h": "6a5b990ee0b8",
+      "t": "이슈 4021"
+    },
+    "rev:rustyfiles:method[8][6]": {
+      "h": "97bc95966510",
+      "t": "입니다. 버그 보고에는 이전 버전 내용도 포함돼 있습니다."
+    },
+    "rev:rustyfiles:cred[0].text": {
+      "h": "5c1edfd0340e",
+      "t": "RustyFiles 사진: NASA. Cosmic Cliffs: NASA, ESA, CSA 및 STScI"
+    },
+    "rev:rustyfiles:compat.heading": {
+      "h": "77a9b077262b",
+      "t": "Finder와 함께 사용하기"
+    },
+    "rev:rustyfiles:compat.body": {
+      "h": "a41de15b4ea3",
+      "t": "**백업을 보관하세요.** Mac 앱은 아직 베타 버전이며 macOS 26 이상이 필요합니다."
+    },
+    "rev:rustyfiles:compat.evidence": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 설명서"
+    },
+    "rev:rustyfiles:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "준비할 항목"
+    },
+    "rev:rustyfiles:compat.table.takeaway": {
+      "h": "97d09cffd62c",
+      "t": "원본을 삭제하기 전에 파일이 제대로 도착했는지 확인하세요."
+    },
+    "rev:rustyfiles:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:rustyfiles:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 결과"
+    },
+    "rev:rustyfiles:compat.table.row[0].c[0]": {
+      "h": "c89f7d4c69c3",
+      "t": "두 앱에서 동일"
+    },
+    "rev:rustyfiles:compat.table.row[0].c[1]": {
+      "h": "e3ee9fa4fb71",
+      "t": "가져올 항목이 없으며 언제든 Finder를 계속 사용할 수 있습니다."
+    },
+    "rev:rustyfiles:compat.table.row[1].c[0]": {
+      "h": "dd3357430f7f",
+      "t": "연결된 파일 누락"
+    },
+    "rev:rustyfiles:compat.table.row[1].c[1]": {
+      "h": "f178a2838594",
+      "t": "RustyFiles 1.3.3은 연결된 파일 하나를 알림 없이 누락했습니다. 같은 ZIP에 있던 프로그램은 압축 해제 후 실행되지 않았습니다. \n\nAgent-Native에서 설치하는 1.3.0 버전에도 연결 파일을 건너뛰는 같은 코드가 있습니다."
+    },
+    "rev:rustyfiles:compat.table.row[2].c[0]": {
+      "h": "5c62db0012fb",
+      "t": "드래그하거나 메뉴 사용"
+    },
+    "rev:rustyfiles:compat.table.row[2].c[1]": {
+      "h": "02252b7d90c5",
+      "t": "잘못 복사한 항목은 실행 취소로 되돌릴 수 있습니다. 열린 보고서에서 파일이 없거나 중간에 멈춘 작업을 확인할 수 있습니다."
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.heading": {
+      "h": "3fa86b3fe86c",
+      "t": "두 폴더를 동시에 사용할 수 있나요?"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[0].img[0].alt": {
+      "h": "5f77fdade891",
+      "t": "RustyFiles, 나란히 표시된 두 폴더"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[0].img[0].detail": {
+      "h": "2953414a172e",
+      "t": "나란히 표시된 두 폴더"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[1].t[0]": {
+      "h": "fc2cfa8fbf22",
+      "t": "**네, Mac에 추가할 가장 큰 이유입니다.** 두 번째 창을 켜면 Finder 창 두 개를 나란히 맞추지 않아도 파일을 옮기기 전에 어디로 가는지 확인할 수 있습니다. 파일을 드래그해서 옮기거나 메뉴에서 반대쪽으로 보낼 수 있습니다. \n\n잘못 복사했다면 실행 취소로 되돌릴 수 있습니다."
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.credit[0]": {
+      "h": "009f3361c346",
+      "t": "NASA. 우주의 절벽: NASA, ESA, CSA 및 STScI"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.heading": {
+      "h": "8b3a2d3c5a99",
+      "t": "압축을 풀지 않고 ZIP 안을 볼 수 있나요?"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].alt": {
+      "h": "0bc6cb1a9fe3",
+      "t": "RustyFiles, 압축을 풀지 않고 ZIP 내부 보기"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].detail": {
+      "h": "4fb503593528",
+      "t": "압축을 풀지 않고 ZIP 내부 보기"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[1].t[0]": {
+      "h": "a2f922dd5e03",
+      "t": "**압축을 풀기 전에 큰 다운로드 파일을 확인할 수 있습니다.** ZIP을 두 번 클릭하면 폴더처럼 안을 둘러볼 수 있습니다. RustyFiles의 공개 코드에 따르면 파일 하나만 꺼낼 수도 있습니다."
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
+      "h": "82e295925268",
+      "t": "**앱이나 코드 프로젝트를 압축할 때는 다른 도구를 사용하세요.** Mac에서 RustyFiles 1.3.3으로 만든 ZIP은 연결된 파일 하나를 경고 없이 누락했습니다. 압축을 푼 뒤에는 보관 파일 안의 프로그램이 실행되지 않았습니다. \n\n전달하기 전에 프로젝트를 복사해 압축을 풀고 제대로 작동하는지 확인하세요."
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
+      "h": "63e2a395f52f",
+      "t": "여러 파일의 이름을 한 번에 바꿀 수 있나요?"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[0].img[0].alt": {
+      "h": "0b226081f238",
+      "t": "RustyFiles, 변경 전에 확인하는 새 파일 이름"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[0].img[0].detail": {
+      "h": "746d1d93a2b8",
+      "t": "변경 전에 확인하는 새 파일 이름"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[1].t[0]": {
+      "h": "96c4c041d930",
+      "t": "**일괄 변경을 적용하기 전에 새 이름을 모두 확인할 수 있습니다.** 단어를 바꾸거나 숫자를 추가하고, 대소문자를 바꾸거나 각 이름 앞에 내용을 넣을 수 있습니다. 입력하는 동안 기존 이름 옆에 새 이름이 표시되며, 실행 취소 한 번으로 모두 되돌릴 수 있습니다."
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[2].t[0]": {
+      "h": "233b77972637",
+      "t": "한 번에 폴더 하나에서만 작동하므로 여러 폴더에 나뉜 촬영 파일은 몇 차례 나눠서 처리해야 합니다."
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.heading": {
+      "h": "d18124a568d2",
+      "t": "디스크 공간을 무엇이 차지하는지 볼 수 있나요?"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[0].img[0].alt": {
+      "h": "45391d986eab",
+      "t": "RustyFiles, 가장 많은 공간을 차지하는 항목"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[0].img[0].detail": {
+      "h": "891593d3bb16",
+      "t": "가장 많은 공간을 차지하는 항목"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[1].t[0]": {
+      "h": "07ced353f5f4",
+      "t": "**큰 폴더 하나를 빠르게 찾는 데 유용합니다.** RustyFiles는 폴더 안의 내용을 사각형 블록으로 보여 주며, 가장 큰 블록이 공간을 가장 많이 차지합니다."
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
+      "h": "769d7ed127a6",
+      "t": "**표시된 총량을 바로 믿지는 마세요.** RustyFiles의 공개 코드에 따르면 열 수 없는 폴더는 건너뛰므로, 무엇을 삭제할지 결정하기 전에 건너뛴 폴더 수를 확인하세요."
+    },
+    "rev:rustyfiles:qa[0][0]": {
+      "h": "a997689714e0",
+      "t": "RustyFiles는 안전한가요?"
+    },
+    "rev:rustyfiles:qa[0][1]": {
+      "h": "9e0fe2cabd43",
+      "t": "소스 코드가 공개되어 있고 계정도 필요하지 않습니다. Mac 버전은 베타이므로 백업을 유지하세요. \n\nApps & Mods, rustyfiles.com, GitHub 페이지 또는 GitHub 페이지에 나열된 다른 출처에서만 다운로드하세요. 제작자는 rustyfiles.org에서 암호화폐 채굴기가 숨겨진 사본을 배포한다고 경고합니다."
+    },
+    "rev:rustyfiles:qa[0][2]": {
+      "h": "5b3be13b29bd",
+      "t": "유사 사이트에 대한 제작자의 경고"
+    },
+    "rev:rustyfiles:qa[1][0]": {
+      "h": "5d1c69e2479e",
+      "t": "어떻게 설치하나요?"
+    },
+    "rev:rustyfiles:qa[1][1]": {
+      "h": "2ad9eab526fe",
+      "t": "Apps & Mods(이전 버전에서는 Store)에서 받거나, 다운로드한 파일을 열고 다른 Mac 앱처럼 Applications 폴더로 드래그하세요. RustyFiles 안내에 따르면 Mac 다운로드 버전은 업데이트를 확인합니다. \n\nAgent-Native 버전에서는 업데이트 확인이 비활성화됩니다."
+    },
+    "rev:rustyfiles:qa[1][2]": {
+      "h": "75f061af1310",
+      "t": "Agent-Native에서 RustyFiles를 시작하는 방법"
+    },
+    "rev:rustyfiles:qa[2][0]": {
+      "h": "751a95a0cbcb",
+      "t": "Finder를 계속 사용할 수 있나요?"
+    },
+    "rev:rustyfiles:qa[2][1]": {
+      "h": "cf65a42e02e6",
+      "t": "네. 두 앱 모두 같은 폴더와 색상 태그를 표시합니다. 아무것도 가져올 필요가 없습니다."
+    },
+    "rev:rustyfiles:qa[2][2]": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 문서"
+    },
+    "rev:rustyfiles:qa[3][0]": {
+      "h": "3fcdc4e27f9d",
+      "t": "구형 Mac에서도 RustyFiles를 사용할 수 있나요?"
+    },
+    "rev:rustyfiles:qa[3][1]": {
+      "h": "3daf3069543c",
+      "t": "macOS 26 이상이 필요합니다. Agent-Native는 Apple silicon이 탑재된 Mac에서 RustyFiles를 제공합니다."
+    },
+    "rev:rustyfiles:qa[3][2]": {
+      "h": "5ea563a13662",
+      "t": "Agent-Native 버전의 Mac 요구 사항"
+    },
+    "rev:rustyfiles:qa[4][0]": {
+      "h": "746c0cf620e2",
+      "t": "Windows에서도 작동하나요?"
+    },
+    "rev:rustyfiles:qa[4][1]": {
+      "h": "c6e325e4932c",
+      "t": "네. Windows 버전도 있습니다. 이 페이지에서는 Mac 버전을 다룹니다."
+    },
+    "rev:rustyfiles:qa[4][2]": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 문서"
+    },
+    "rev:rustyfiles:rep:fb[0].love": {
+      "h": "2b9b9054350c",
+      "t": "Windows 사용자 한 명은 스크롤할 때 **사진 썸네일이 빠르게 표시되는 점**을 좋게 평가했습니다."
+    },
+    "rev:rustyfiles:rep:fb[0].miss": {
+      "h": "d7865753d03c",
+      "t": "Windows 11에서는 가끔 **파일이나 폴더를 드래그하기 시작할 수 없는** 문제가 있었습니다."
+    },
+    "rev:rustyfiles:rep:fb[0].q[0].text": {
+      "h": "ecd655053235",
+      "t": "사진 폴더 하나를 열었는데, 많은 사진을 스크롤하자 썸네일이 거의 바로 표시됐습니다."
+    },
+    "rev:rustyfiles:rep:fb[0].q[0].source": {
+      "h": "17effa2bb5f2",
+      "t": "How-To Geek, 2026년, Windows 사용 후기"
+    },
+    "rev:rustyfiles:rep:fb[0].q[1].text": {
+      "h": "b925fa0c106a",
+      "t": "파일이나 폴더를 드래그하기 시작하는 작업이 간헐적으로 실패합니다."
+    },
+    "rev:rustyfiles:rep:fb[0].q[1].source": {
+      "h": "54f75c55f31e",
+      "t": "GitHub, 2026년, Windows 11 사용 후기"
+    },
+    "rev:rustyfiles:rep:fb[1].love": {
+      "h": "c57d8ad18455",
+      "t": "**열 보기와 Mac의 다른 부분처럼 익숙하게 작동하는 앱.**"
+    },
+    "rev:rustyfiles:rep:fb[1].miss": {
+      "h": "6f62eb30a095",
+      "t": "**믿고 쓸 수 있는 검색과 간단하게 유지된 기본 기능.**"
+    },
+    "rev:rustyfiles:rep:fb[1].q[0].text": {
+      "h": "feade28551fa",
+      "t": "Finder에도 밀러 열 보기가 있습니다. 제게는 파일을 관리하고 살펴보는 가장 좋은 방법입니다."
+    },
+    "rev:rustyfiles:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025년"
+    },
+    "rev:rustyfiles:rep:fb[1].q[1].text": {
+      "h": "902219343da7",
+      "t": "일관성이 있고 macOS 작동 방식에 맞습니다"
+    },
+    "rev:rustyfiles:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026년"
+    },
+    "rev:rustyfiles:rep:fb[1].q[2].text": {
+      "h": "5e60e5929e3c",
+      "t": "Finder 검색은 별로입니다"
+    },
+    "rev:rustyfiles:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026년"
+    },
+    "rev:rustyfiles:rep:fb[1].q[3].text": {
+      "h": "f39de896d502",
+      "t": "폴더를 마우스 오른쪽 버튼으로 클릭해 그 안에 폴더를 만들 수 있는 날이 오기 전까지, Finder는 Windows 98 탐색기보다 못하다고 생각하겠습니다."
+    },
+    "rev:rustyfiles:rep:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025년"
+    },
+    "orig:finder:plans": {
+      "h": "f55277071a8e",
+      "t": "Finder는 모든 Mac에 포함되어 있습니다. 구매할 필요가 없습니다."
+    },
+    "orig:finder:guideLink": {
+      "h": "996c61a205da",
+      "t": "Finder의 추천 대안"
+    },
+    "orig:finder:win.alt": {
+      "h": "8652ff1a0d8c",
+      "t": "Run1 폴더에서 Sample1과 Sample1 copy를 목록 보기로 표시한 Finder"
+    },
+    "orig:finder:slides[0].alt": {
+      "h": "8652ff1a0d8c",
+      "t": "Run1 폴더에서 Sample1과 Sample1 copy를 목록 보기로 표시한 Finder"
+    },
+    "orig:finder:ch[0].fit": {
+      "h": "03ff28c4b748",
+      "t": "두 개의 창이 있는 유료 Mac 파일 관리자를 위한 가격"
+    },
+    "orig:finder:perf.summary": {
+      "h": "953fea3c63f7",
+      "t": "일반 파일이 든 큰 폴더를 자주 ZIP으로 압축한다면 RustyFiles가 확실한 선택입니다. Finder와 muCommander가 20초 넘게 걸린 작업을 약 3초 만에 끝냈습니다. ZIP에서 연결된 파일이나 프로그램이 제대로 작동해야 한다면 다른 도구를 사용하세요. 압축 풀기는 Finder가 가장 빠르며, 복사 속도도 RustyFiles보다 몇 초만 늦습니다. muCommander는 폴더 복사에 약 24초가 걸렸고 Finder는 13초였습니다. 압축을 푸는 데는 약 두 배 더 오래 걸렸습니다. 파일 86,602개가 든 폴더로 테스트했으므로, 이 정도 규모에서 차이를 느낄 수 있습니다."
+    },
+    "orig:finder:perf.scope": {
+      "h": "ea8021da0b41",
+      "t": "Finder와 RustyFiles는 5회, muCommander는 3회 테스트 · 2026년 12월 24일 및 25일"
+    },
+    "orig:finder:perf.method": {
+      "h": "6d3bfc96727d",
+      "t": "2026년 12월 24일과 25일 · 12월 24일에는 M4 Mac mini(10코어, 메모리 16 GB)에서 macOS 26.6.2의 Finder와 RustyFiles 1.3.0을 각각 5회씩, 12월 25일에는 같은 모델의 다른 Mac mini에서 muCommander 1.6.2를 3회 테스트했습니다. 모든 기기에서 macOS 26.6.2를 사용했습니다. 스크립트로 컨트롤을 클릭하고, 마우스에서 손을 뗀 시점부터 마지막 파일이 기록될 때까지 측정했습니다. 두 번째 같은 모델의 Mac에서 Finder 테스트를 반복했을 때 모든 작업에서 5~9% 더 빨랐습니다. Finder의 등급은 아슬아슬합니다. 2회차나 4회차를 제외하면 C가 아니라 D가 되고, 한 회차씩 제외했을 때 점수 범위는 49.1~54.5입니다. Finder의 시간이 20% 달라져도 나머지 두 앱의 등급은 그대로입니다. ZIP 파일은 Mac의 기본 zip 명령으로 압축을 풀 수 있게 만들었습니다. muCommander용으로는 내용은 같고 타임스탬프는 다른 파일을 다시 압축했습니다. 폴더는 Linux 6.12 소스 코드로, 파일 86,602개와 폴더 5,758개로 구성되어 있으며 크기는 1.48 GB입니다. 이 폴더에는 보통 한 번에 옮기는 파일보다 작은 파일이 훨씬 많습니다. 복사 테스트에서는 폴더를 비어 있는 두 번째 디스크 이미지로 드래그한 뒤 마우스에서 손을 뗀 시점부터 시간을 쟀습니다. 압축 테스트는 Finder의 Compress 명령, RustyFiles의 Compress to ZIP 또는 muCommander의 Pack 버튼을 누른 시점부터 측정했습니다. 압축 풀기 테스트는 Finder의 Open, RustyFiles의 Extract smartly 또는 muCommander의 Unpack 버튼을 누른 시점부터 측정했습니다. 마지막 파일이 기록되면 측정을 끝냈습니다. 준비, 메뉴 탐색, 완료된 파일 확인에 걸린 시간은 측정에 포함하지 않았습니다. 세 테스트 모두에서 창을 확인했지만, 확인에 걸린 시간은 기록하지 않았습니다. 다른 프로그램의 프로세서 사용량이 달라 Finder와 RustyFiles의 첫 압축 풀기 테스트를 반복했습니다. 1, 3, 5회차에는 Finder를 먼저 테스트했습니다. 1회차 Finder 테스트 중 다른 프로그램의 Mac 사용량은 17.2%였고, RustyFiles 테스트 중에는 4.0%였습니다. RustyFiles의 압축 시간 5회는 2.6~5.9초였습니다. 이유는 알 수 없습니다. 두 앱 모두 1, 2회차에는 이후 회차보다 압축을 푸는 데 더 오래 걸렸습니다. 첫 압축 풀기 테스트는 두 앱 모두 반복 측정값을 사용했습니다. 표시된 시간은 유효한 회차들의 중앙값입니다."
+    },
+    "orig:finder:perf.limits": {
+      "h": "1558050f5249",
+      "t": "파일명, 크기, 내용, 실행 가능 표시를 확인했습니다. 날짜, 기타 권한, 확장 속성은 비교하지 않았습니다. Finder는 이미 실행 중이었습니다. RustyFiles는 기본 설정으로 로그아웃된 상태에서 업데이트 확인을 끄고 매 회차 새로 실행했습니다. Finder의 압축 풀기 시간에는 Archive Utility를 실행하는 시간이 포함됩니다. RustyFiles에서 압축을 풀려면 메뉴를 한 단계 더 거쳐야 합니다. 두 앱 모두 메뉴를 여는 시간은 측정에 포함하지 않았습니다."
+    },
+    "orig:finder:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "전체 측정 결과 보기"
+    },
+    "gr:reviews/rustyfiles:Finder:Compatibility.s": {
+      "h": "c310d0e5efa2",
+      "t": "두 앱 모두 기존 파일을 사용할 수 있습니다. 즐겨찾기, 단축키, 설정이 얼마나 잘 옮겨지는지는 테스트하지 않았습니다."
+    },
+    "gr:reviews/rustyfiles:Finder:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/rustyfiles:Finder:Development.s": {
+      "h": "1bc7f1d73168",
+      "t": "Apple의 보안 업데이트에는 macOS 업데이트 날짜가 나와 있지만 Finder가 언제 바뀌었는지는 알 수 없습니다."
+    },
+    "gr:reviews/rustyfiles:Finder:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Compatibility.s": {
+      "h": "c310d0e5efa2",
+      "t": "두 앱 모두 기존 파일을 사용할 수 있습니다. 즐겨찾기, 단축키, 설정이 얼마나 잘 옮겨지는지는 테스트하지 않았습니다."
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Development.s": {
+      "h": "00c370b630af",
+      "t": "RustyFiles는 2026년 11월에 처음 출시되어 아직 한 달 전체에 걸친 업데이트 기록을 확인할 수 없습니다."
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Development.st": {
+      "h": "18fdd549b2ed",
+      "t": "신규"
+    }
+  }
+}

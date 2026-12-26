@@ -122,7 +122,8 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   },
   apps: {
     drawdb: {
-      intro: "drawDB is a free, open source editor for database diagrams.",
+      intro:
+        "drawDB is a free, open source editor for designing a database on your own. You can mix typing DBML with moving tables by hand.",
       slides: [
         clipSlide(drawdbSchema),
         clipSlide(drawdbEdit),
@@ -144,7 +145,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         intro:
           "**drawDB is a good free choice for designing new schemas solo with DBML, but bringing an existing dbdiagram.io file across can drop parts of the schema.**",
         good: [
-          "**Table colors and notes came through in earlier web-editor examples.** drawDB’s web editor kept table colors and read table and column notes from DBML, though groups and sticky notes didn’t come through.",
+          "**You can keep notes beside your columns.** In earlier examples, drawDB read table colors and table and column notes from DBML. Groups and sticky notes didn’t come through.",
           "**Colors, groups and notes are free.** Color a table, gather several into an area or leave yourself a note, all without paying or signing in.",
           "**You can export a clean picture without an account.** Hide the link names in the View menu and save a PNG straight from the editor.",
         ],
@@ -208,7 +209,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
     },
     chartdb: {
       intro:
-        "ChartDB is an open-source database diagram editor for people who start from SQL.",
+        "ChartDB is an open-source diagram editor for people who start from SQL and want to export SQL again. Check imported DBML carefully.",
       slides: [
         {
           src: "/store-preview/guides/dbdiagram-io/diagram-chartdb.webp",

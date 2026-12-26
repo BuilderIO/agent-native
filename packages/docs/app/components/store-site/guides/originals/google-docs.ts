@@ -41,15 +41,15 @@ export const googleDocs: OriginalGuide = {
     },
   ],
   plans:
-    "Google Docs is free with a Google Account. Some features, including Gemini, need a paid plan, which covers Google’s other work apps too. Checked in December 2026.",
+    "**Google Docs is free with a Google Account.** Some features, including Gemini, need a paid plan, which covers Google’s other work apps too. Checked in December 2026.",
   choices: [],
   guideLink: "Compare free Google Docs alternatives",
   studies: [
     {
       kind: "images",
       id: "wordcraft-long-documents",
-      heading: "Can you keep your citations when you move a thesis?",
-      body: "**Check which reference manager you use first.** WordCraft’s documentation lists Zotero support and rules out EndNote and Mendeley. WordCraft can build a contents list from headings and number footnotes. One reader reported a book with too many figures to open, so try a chapter with the pictures in place.",
+      heading: "Can WordCraft handle a thesis?",
+      body: "**Check your reference manager first.** WordCraft lists support for Zotero but rules out EndNote and Mendeley.\n\nYou can build a contents list from headings and number footnotes. Try a chapter with the pictures in place, because one reader reported a book with too many figures to open.",
       images: [
         {
           label: "A report",

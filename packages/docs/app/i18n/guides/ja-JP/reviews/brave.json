@@ -1,0 +1,540 @@
+{
+  "units": {
+    "rev:brave:title": {
+      "h": "96d3bf12df9d",
+      "t": "Brave Browser レビュー 2027：Chrome から乗り換える価値はある？"
+    },
+    "rev:brave:desc": {
+      "h": "c4864ca7decb",
+      "t": "広告ブロック機能が内蔵され、Chrome ウェブストアも使えるブラウザを探している Chrome ユーザーに Brave は向いています。Google を使ってデバイスを同期しているなら、Chrome を使い続けましょう。"
+    },
+    "rev:brave:edition": {
+      "h": "1798002edeb1",
+      "t": "2026年12月 · Mac 版 Brave 1.101.67 · 公式ドキュメントと 1.101.68 の速度テストに基づく"
+    },
+    "rev:brave:intro": {
+      "h": "fe6ba23a0b63",
+      "t": "Brave は Chrome ユーザー向けに広告ブロック機能を内蔵していますが、Brave Sync でスマートフォンとタブやパスワードを共有するには、両方のデバイスに Brave が必要です。"
+    },
+    "rev:brave:v.intro": {
+      "h": "bf7441191557",
+      "t": "**広告を減らしたい方や、Chrome の使い心地が好きな方は、Brave を試す価値があります。** 既定のブラウザにする前に、パソコンでページを開いて、スマートフォンで続きを見られるか確認しましょう。Google にログインするだけでは同期できません。"
+    },
+    "rev:brave:v.good[0]": {
+      "h": "383dc2b79a25",
+      "t": "**広告ブロックは最初から有効です。** Shields が設定なしでサードパーティ広告とトラッカーをブロックします。"
+    },
+    "rev:brave:v.good[1]": {
+      "h": "efb7b182cb0e",
+      "t": "**uBlock Origin のフル版も引き続き使えます。** Chrome ではもう動作しませんが、Brave では拡張機能の設定に独自のコピーが用意されており、Chrome ウェブストアと併せて細かく調整できます。"
+    },
+    "rev:brave:v.good[2]": {
+      "h": "cb266c26f7c8",
+      "t": "**ブックマークを引き継げます。** Brave のドキュメントでは、Chrome からブックマークをインポートする方法を案内しています。よく使うサイトを確認する間は、両方のブラウザを残しておきましょう。"
+    },
+    "rev:brave:v.good[3]": {
+      "h": "1a8ddc064137",
+      "t": "**アカウントなしでもスマートフォンと同期できます。** スマートフォンにも Brave をインストールし、専用のコードでデバイスをリンクします。Brave によると、ブックマーク、パスワード、開いているタブを同期できます。"
+    },
+    "rev:brave:v.bad[0]": {
+      "h": "32f3f07b899d",
+      "t": "**スタートページには広告が表示されることがあります。** それが理由で Brave をやめたという人もいます。暗号資産ウォレットと報酬プログラムは、自分で有効にしない限りオフのままです。"
+    },
+    "rev:brave:v.bad[1]": {
+      "h": "42646f2b0a0e",
+      "t": "**一部のサイトでは追加の確認を求められます。** 以前はすぐに開けたサイトで、人間であることを証明するよう求められるようになったというユーザーの声があります。"
+    },
+    "rev:brave:v.bad[2]": {
+      "h": "0e63101752b2",
+      "t": "**Google アカウントでは、2つのブラウザを同期できません。** Brave をメインのブラウザにする前に、仕事で使うサイトにログインできるか確認しましょう。"
+    },
+    "rev:brave:v.bad[3]": {
+      "h": "c0305b399838",
+      "t": "**タブグループでできることには限りがあります。** 名前付きのタブグループを作り、上部またはサイドバーに表示できます。プロジェクトごとに独立した場所が欲しい場合は、Zen を検討してください。"
+    },
+    "rev:brave:choice": {
+      "h": "e08cc72466cb",
+      "t": "Chrome のように使えて広告ブロック機能を備えた、無料のオープンソースブラウザ"
+    },
+    "rev:brave:reason": {
+      "h": "28d579500d3f",
+      "t": "Brave は最初からサードパーティ広告をブロックし、Chrome の拡張機能に対応しています。"
+    },
+    "rev:brave:slides[0].alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave で架空の Harbor ピクニックメモページを表示しています。色付きのカードを通り過ぎて下へスクロールし、少し止まってから上へ戻ります。"
+    },
+    "rev:brave:slides[0].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave で架空の Harbor ピクニックメモページを表示しています。色付きのカードを通り過ぎて下へスクロールし、少し止まってから上へ戻ります。"
+    },
+    "rev:brave:headline": {
+      "h": "7a46078a3a15",
+      "t": "Chrome から何を引き継げますか？"
+    },
+    "rev:brave:body": {
+      "h": "d3e35f5ecd0b",
+      "t": "**タブグループは Brave でもほぼ同じように使えます。** Chrome と同じように、グループに名前を付けたり、タブをサイドバーに移動したり、2つのページを並べて表示したりできます。"
+    },
+    "rev:brave:result": {
+      "h": "d9b705a72b16",
+      "t": "Brave によると、Chrome ウェブストアから拡張機能をインストールできます。環境をすべて移す前に、普段使っている拡張機能を試しましょう。"
+    },
+    "rev:brave:snag": {
+      "h": "2297df2ec097",
+      "t": "Brave では Google アカウントを通じてパスワードやタブを同期できません。独自の同期サービスを使います。"
+    },
+    "rev:brave:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:brave:tradeoff": {
+      "h": "1ac0cd87e221",
+      "t": "**最も大きな違いは、広告ブロッカーをインストールする前からの動作です。** Chrome は特に煩わしい広告をブロックします。Shields は初期設定でサードパーティ広告とトラッカーをブロックします。"
+    },
+    "rev:brave:takeaway": {
+      "h": "0741099b928b",
+      "t": "**Chrome のレイアウトが好きで広告を減らしたい方は、Brave を試してみてください。** ログインや仕事で使うサイトを確認する間は、Chrome もインストールしたままにしましょう。勤務先が Chrome を管理している場合や、Google 経由でスマートフォンとパソコンのタブを共有したい場合は、Chrome を使い続けましょう。  プロジェクトごとに独立した場所が欲しく、Firefox のアドオンを使える場合は、Zen を試してください。"
+    },
+    "rev:brave:feedback": {
+      "h": "2f465d2421f3",
+      "t": "このレビューでは Brave と Google Chrome を比較しています。Arc のガイドでは別のチェック項目を使っています。"
+    },
+    "rev:brave:perf": {
+      "h": "0392e07bbe1e",
+      "t": "Zen はサムネイルを表示するページを、Chrome や Brave の3倍以上の速さで描画しました。長いマニュアルと大きな表の読み込みも最初に完了しました。評価は異なりますが、Chrome と Brave の結果は3項目ともほぼ同じでした。"
+    },
+    "rev:brave:method[0][0]": {
+      "h": "0d2d29699dbc",
+      "t": "最終更新：2026年12月。ブラウザのドキュメントとリリースノートを使い、Mac 版 Brave 1.101.67 と Google Chrome 159.0.8154.113 を比較しました。 \n\nブックマークのインポート、デバイスの同期、広告のブロックに関する説明は Brave の情報に基づいています。Netflix アカウントを使った再生確認は行っていません。"
+    },
+    "rev:brave:method[1][0]": {
+      "h": "36e091155fba",
+      "t": "このページのユーザーレビューの分類には Gemini モデルを使用しました。開発元の Google は Google Chrome も開発しています。"
+    },
+    "rev:brave:method[2][0]": {
+      "h": "c6255beb4b62",
+      "t": "Google Chrome は Google LLC の商標です。このレビューは Google の承認を受けておらず、Google との関係もありません。"
+    },
+    "rev:brave:cred[0].text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive、Library of Congress"
+    },
+    "rev:brave:cred[1].text": {
+      "h": "2a3cf956b3d0",
+      "t": "これは独自のテストページのため、Brave の Shields パネルにはブロック数が 0 と表示されます。"
+    },
+    "rev:brave:compat.heading": {
+      "h": "778f0f17cfb3",
+      "t": "Chrome からの乗り換え"
+    },
+    "rev:brave:compat.body": {
+      "h": "c331f34fd633",
+      "t": "**保存済みのサイトを Brave で開いてログインできるまで、Chrome をインストールしたままにしておきましょう。**"
+    },
+    "rev:brave:compat.evidence": {
+      "h": "a732a82b4c33",
+      "t": "Google によるパスワードのエクスポート手順"
+    },
+    "rev:brave:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "引き継げるもの"
+    },
+    "rev:brave:compat.table.takeaway": {
+      "h": "69253ca8f5ac",
+      "t": "Google アカウントではパスワードやタブを Brave に引き継げないため、乗り換える前に準備しておきましょう。"
+    },
+    "rev:brave:compat.table.caption": {
+      "h": "4c935c30d17a",
+      "t": "Brave 1.101.67 と Google Chrome のドキュメントに基づきます。Chrome のプロファイル移行は試していません。"
+    },
+    "rev:brave:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:brave:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "確認しておきたいこと"
+    },
+    "rev:brave:compat.table.row[0].c[0]": {
+      "h": "8c53bee43430",
+      "t": "インポート方法の説明あり"
+    },
+    "rev:brave:compat.table.row[0].c[1]": {
+      "h": "5c693c8c0f11",
+      "t": "Brave のドキュメントでは Chrome のブックマークをインポートする方法を案内しています。インポートはテストしていません。"
+    },
+    "rev:brave:compat.table.row[1].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "説明あり、未テスト"
+    },
+    "rev:brave:compat.table.row[1].c[1]": {
+      "h": "360acbc2d208",
+      "t": "Brave によると、Chrome ウェブストアから拡張機能をインストールできます。uBlock Origin の独自コピーも用意されています。"
+    },
+    "rev:brave:compat.table.row[2].c[0]": {
+      "h": "ff52fa105c22",
+      "t": "Chrome からエクスポート"
+    },
+    "rev:brave:compat.table.row[2].c[1]": {
+      "h": "4794c96a9eac",
+      "t": "Google のガイドでは、Chrome からパスワードをエクスポートする方法を説明しています。ファイルを開ける人は誰でもパスワードを読めるため、作業が終わったら削除してください。"
+    },
+    "rev:brave:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "非対応"
+    },
+    "rev:brave:compat.table.row[3].c[1]": {
+      "h": "9713d7b8a4ad",
+      "t": "Brave は Google の代わりに独自の非公開同期コードを使います。タブやパスワードを共有するには、スマートフォンにも Brave をインストールしてください。"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
+      "h": "e0ad109b6952",
+      "t": "Chrome からすべて引き継げますか？"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
+      "h": "f62a7c101105",
+      "t": "すべてではありません。Brave のドキュメントでは、ブックマークのインポートと Chrome ウェブストアからの拡張機能のインストールについて案内しています。 \n\n**Google アカウントでは2つのブラウザを同期できません。** スマートフォンとタブやパスワードを共有するには、そちらにも Brave をインストールし、専用の同期コードでデバイスをリンクしてください。"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
+      "h": "68785a721717",
+      "t": "試している間は Chrome を使い続けられます。毎日使うサイトをいくつか開き、ログインできることとパスワードマネージャーが動作することを確認しましょう。"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
+      "h": "f7aab2348dd4",
+      "t": "設定なしで広告をブロックできますか？"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
+      "h": "24ab24cb1846",
+      "t": "**追加でインストールするものはありません。** Shields は初期設定でサードパーティ広告とトラッカーをブロックします。アドレスバーのライオンアイコンをクリックすると、表示中のページでブロックした内容を確認できます。 \n\nBrave のスタートページには広告が表示されることがあります。"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
+      "h": "24924880501c",
+      "t": "ローカルの Larkhollow Journal ページ上に Shields パネルを開いた Brave。Shields が有効で、トラッカー、広告などのブロック数が 0 と表示されています"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
+      "h": "106bd5433860",
+      "t": "Shields 有効"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
+      "h": "46833aaba8a3",
+      "t": "ローカルの Larkhollow Journal ページ上に Shields の詳細設定を開いた Brave。トラッカーと広告、HTTPS へのアップグレード、スクリプト、フィンガープリント対策、サードパーティ Cookie の設定が表示されています"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
+      "h": "9443ff69463e",
+      "t": "詳細設定"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].t[0]": {
+      "h": "88d8b3b41d9a",
+      "t": "ページが動かなくなった場合は、そのサイトで Shields をオフにしてもう一度試してください。詳細設定では、スクリプトやサードパーティ Cookie などを一つずつ変更できます。 \n\nさらに細かく設定したい場合は、Brave 独自の uBlock Origin も使えます。Chrome では uBlock Origin が動作しなくなっています。"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
+      "h": "4fd522c2f398",
+      "t": "Brave を使っているあるユーザーは、閲覧中に中断されることが増えたと感じました。そのユーザーはこう書いています。"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
+      "h": "7e6d88d73c57",
+      "t": "「以前は CAPTCHA や Cloudflare の保護画面が表示されなかった多くのサイトで、今では頻繁に表示されるようになりました。」"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.heading": {
+      "h": "6715b3dc8346",
+      "t": "暗号資産機能を使う必要がありますか？"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[0].t[0]": {
+      "h": "f4b6861fbb1d",
+      "t": "いいえ。Brave によると、ウォレットとリワードプログラムは有効にするまでオフのままです。"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[0]": {
+      "h": "cb34d10fc239",
+      "t": "不要な機能をオフにするのにかかった時間は、あるユーザーによると"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[1]": {
+      "h": "394f2c2d4b54",
+      "t": "「20秒くらい」"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "です。"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[2].t[0]": {
+      "h": "45fe48114449",
+      "t": "**ブラウザ自体には広告が表示されることがあります。**スタートページの広告が理由で Brave をやめたユーザーもいます。"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.heading": {
+      "h": "a54e54b30dc7",
+      "t": "タブを横に並べられますか？"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[0].t[0]": {
+      "h": "4ab7198c895a",
+      "t": "**上部のタブ列を完全になくさずに、サイドバーを試せます。**Brave では元の表示にも戻せます。Chrome でも両方のレイアウトを使えるため、縦型タブだけを理由に乗り換える必要はあまりありません。"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[1].img[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "左側のサイドバーに5つのタブを表示した Brave。湖、山頂、海岸の灯台の写真が載った、架空の雑誌「Larkhollow Journal」を表示"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[0]": {
+      "h": "f22fb44b5cc8",
+      "t": "プロジェクトごとにタブを分けて使いたい場合は、"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[1]": {
+      "h": "f4eb42636513",
+      "t": "Zen のレビュー"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "をご覧ください。"
+    },
+    "rev:brave:qa[0][0]": {
+      "h": "c79ac0535f03",
+      "t": "Brave は Google 経由で同期しますか？"
+    },
+    "rev:brave:qa[0][1]": {
+      "h": "cfd7c3f61cde",
+      "t": "いいえ。Brave はブックマーク、パスワード、開いているタブの同期に独自の機能を使います。Google アカウントではなく、専用のコードでデバイスを連携します。"
+    },
+    "rev:brave:qa[0][2]": {
+      "h": "be1c23558fab",
+      "t": "Brave Sync の仕組み"
+    },
+    "rev:brave:qa[1][0]": {
+      "h": "231bac2adf15",
+      "t": "Chrome に保存したパスワードを移すには？"
+    },
+    "rev:brave:qa[1][1]": {
+      "h": "06bf2ae5f64a",
+      "t": "Chrome のパスワード マネージャーから保存済みのパスワードをプレーンテキストファイルとしてエクスポートし、Brave にインポートします。そのファイルを開けば誰でもすべてのパスワードを読めるため、すぐに削除してください。"
+    },
+    "rev:brave:qa[1][2]": {
+      "h": "a732a82b4c33",
+      "t": "Google によるパスワードのエクスポート手順"
+    },
+    "rev:brave:qa[2][0]": {
+      "h": "a42981acb529",
+      "t": "Brave はどの広告をブロックしますか？"
+    },
+    "rev:brave:qa[2][1]": {
+      "h": "2e78c8c32aab",
+      "t": "Shields は、サードパーティの広告とトラッカーをデフォルトでブロックします。すべての広告が消えるわけではありません。スタートページの広告が理由で Brave をやめたユーザーもいます。"
+    },
+    "rev:brave:qa[2][2]": {
+      "h": "a9fd1524e655",
+      "t": "Brave Shields の仕組み"
+    },
+    "rev:brave:qa[3][0]": {
+      "h": "10ec572c9bbc",
+      "t": "Chrome の拡張機能は使えますか？"
+    },
+    "rev:brave:qa[3][1]": {
+      "h": "04c2f6bb8118",
+      "t": "**Brave によると、Chrome ウェブストアからインストールできます。**個々の拡張機能はテストしていません。仕事で使うもの、特にパスワードマネージャーが対応しているか確認してください。"
+    },
+    "rev:brave:qa[3][2]": {
+      "h": "148dd6e284c7",
+      "t": "Brave による Chrome との比較"
+    },
+    "rev:brave:qa[4][0]": {
+      "h": "dd6cda23fa25",
+      "t": "Netflix は使えますか？"
+    },
+    "rev:brave:qa[4][1]": {
+      "h": "f13d4ea3627c",
+      "t": "Brave では、保護された動画の再生に必要なアドオン Widevine のインストールを求められます。Netflix アカウントを使った再生テストは行っていません。"
+    },
+    "rev:brave:qa[4][2]": {
+      "h": "49309385a3e5",
+      "t": "Widevine のインストール方法についての Brave の説明"
+    },
+    "rev:brave:rep:fb[0].love": {
+      "h": "9e6e50514c6f",
+      "t": "**あれこれ気にしなくていいところ。**"
+    },
+    "rev:brave:rep:fb[0].miss": {
+      "h": "b948cf04d165",
+      "t": "**広告や中断が少ないこと。**スプラッシュ画面の広告が理由でやめた人がいます。別の人は、自分が人間かどうかを確かめるチェックが増えたと感じました。"
+    },
+    "rev:brave:rep:fb[0].q[0].text": {
+      "h": "897ae0565cdf",
+      "t": "Brave を使い始めてから広告をまったく見ていない。最初から組み込まれているから、意識することもない。"
+    },
+    "rev:brave:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:brave:rep:fb[0].q[1].text": {
+      "h": "899461998427",
+      "t": "以前は CAPTCHA や Cloudflare の保護画面が表示されなかった多くのウェブサイトで、最近は頻繁に表示されるようになった。"
+    },
+    "rev:brave:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:brave:rep:fb[0].q[2].text": {
+      "h": "ddc98a9e3d26",
+      "t": "スプラッシュ画面に広告を出すようになってから"
+    },
+    "rev:brave:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:brave:rep:fb[1].love": {
+      "h": "0cb195343ca9",
+      "t": "**サイトが問題なく使えるところを気に入る人もいます。**パスワードの同期を理由に使い続けている人もいます。"
+    },
+    "rev:brave:rep:fb[1].miss": {
+      "h": "af47186501af",
+      "t": "**広告ブロッカーと、パソコンへの負荷が軽いところ。**"
+    },
+    "rev:brave:rep:fb[1].q[0].text": {
+      "h": "a49e9fcc2187",
+      "t": "今は Google アカウントでパスワードを同期できるから使い続けています"
+    },
+    "rev:brave:rep:fb[1].q[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News、2019年"
+    },
+    "rev:brave:rep:fb[1].q[1].text": {
+      "h": "0c1e4e62baac",
+      "t": "Mac がかなり熱くなっていた"
+    },
+    "rev:brave:rep:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News、2022年"
+    },
+    "rev:brave:rep:fb[1].q[2].text": {
+      "h": "4cba74d31537",
+      "t": "uBlock Origin を使い続けられるように、Chrome から Edge に乗り換えた"
+    },
+    "rev:brave:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:brave:note:chrome-web-store-extensions": {
+      "h": "544ec56dffdd",
+      "t": "Brave では Chrome ウェブストアから拡張機能をインストールできます。"
+    },
+    "rev:brave:note:google-account-passwords-bookmarks-and-tabs": {
+      "h": "d36aeeda95f6",
+      "t": "Brave では専用のコードでデバイスを連携します。"
+    },
+    "rev:brave:note:ads-blocked-from-the-start": {
+      "h": "200e22f4ef7d",
+      "t": "Chrome は特に煩わしい広告だけをブロックします。Brave はサードパーティの広告をブロックします。"
+    },
+    "rev:brave:note:the-original-ublock-origin": {
+      "h": "2d07649b41e2",
+      "t": "Brave は拡張機能の独自バージョンを提供します。"
+    },
+    "rev:brave:note:built-in-ai-assistant": {
+      "h": "423e0a91bd33",
+      "t": "Chrome には Gemini、Brave には Leo があります。"
+    },
+    "rev:brave:note:netflix-and-other-protected-video": {
+      "h": "7e1040821a9f",
+      "t": "Netflix などの保護された動画の再生には Widevine のインストールを求められます（仕様を確認済み。Netflix アカウントでのテストは未実施）。"
+    },
+    "rev:brave:note:sync-between-computers": {
+      "h": "65b6ed1294a4",
+      "t": "Chrome は Google アカウントを使います。Brave は専用の同期コードを使います。"
+    },
+    "rev:brave:note:vertical-tabs": {
+      "h": "780e98056b77",
+      "t": "どちらのブラウザにも、タブ用のサイドバーがあります。"
+    },
+    "rev:brave:note:two-pages-side-by-side": {
+      "h": "4c87ebba7fe6",
+      "t": "どちらのブラウザも分割表示に対応しています。"
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome はパソコンとスマートフォンで無料で使えます。一部の Gemini 機能には、有料の Google AI プランが必要です。2026年12月に確認。"
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "Google Chrome のおすすめ代替ブラウザ"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "上部に5つのタブを表示した Google Chrome。そのうち3つは青い「Winter trip」タブグループに入っています。海岸の灯台の写真が載った、架空の「Larkhollow Journal」の記事を表示"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "0392e07bbe1e",
+      "t": "サムネイルページの描画では、Zen が Chrome と Brave の3倍以上の速さでした。長いマニュアルと大きな表の処理も、Zen が最初に終えました。評価は異なりますが、Chrome と Brave の3つのテスト結果はほぼ同じでした。"
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "3つの作業を、それぞれ3回ずつ、同じレンタル Mac mini でテストしました。"
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1accdc762480",
+      "t": "2026年12月23日 · これらのテストは、自前のマシンではなく、レンタルした Mac で行いました。使用したのは M4、16 GB、macOS 26.6.2 搭載の Mac mini です。Chrome 159.0.8154.113、Brave 1.101.68、Zen 1.27.1b で、その Mac に保存した自作のテストページを、ログアウト状態の新しいプロファイルで開きました。各ブラウザでは通常のタブを1つ使いました。Zen のウィンドウは他の2つより小さかったものの、テストした部分は3つとも同じサイズで、すべて表示されていました。各作業の直前と直後に、計測部分に何も重なっていないことを確認しました。Zen は Mac に保存されたページを開くと、開発者モードを自動で有効にします。テストページではこれをオフにしました。テスト中、macOS の通知が画面に表示されていた可能性があります。通知は3つのブラウザウィンドウの外にありました。ソフトウェアアップデーターが実行中だったため、1回分のテストをやり直しました。3つのブラウザすべてで、同じ方法でアップデーターの実行状況を確認しました。Chrome と Brave では、アップデーターのログ自体に変更があったかも確認しました。Zen ではこの追加確認を行っていません。これらのブラウザは2回ずつ計測しました。1回目は、Zen がページを小さいウィンドウで開き、ヒントがページの一部に重なっていたため、2回目の結果だけを使っています。"
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "計測時間には、ブラウザの起動、ウェブサイトの読み込み、タブの切り替えは含まれません。ソフトウェアアップデーターが実行中だったため、Chrome の後に中止した回が1回あります。この回の時間は集計せず、ラウンド全体をやり直しました。"
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "ブラウザの計測結果をすべて見る"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "マニュアルを開く"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "検索と並べ替え"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "サムネイルを描画"
+    },
+    "hl:brave[0].text": {
+      "h": "b24d82db8f8d",
+      "t": "動作が速く、バッテリー消費も少ないです。Braveを使い始めてから広告を一度も見ていません。"
+    },
+    "hl:brave[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "hl:brave[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "私が知る限り、BraveはUBlock Origin向けのManifest V2を引き続きサポートしている唯一のChromiumベースのブラウザーです。これは私の用途では欠かせません。"
+    },
+    "hl:brave[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:brave[2].text": {
+      "h": "899461998427",
+      "t": "以前はCAPTCHAやCloudflareの保護画面が表示されなかった多くのウェブサイトで、最近は頻繁に表示されるようになりました。"
+    },
+    "hl:brave[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "hl:brave[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "スプラッシュ画面に広告を表示するようになってから、Braveを使うのをやめました。"
+    },
+    "hl:brave[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "gr:reviews/brave:Brave:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "ブックマーク、パスワード、拡張機能、設定がブラウザー間でどの程度移行できるかはテストしていません。"
+    },
+    "gr:reviews/brave:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/brave:Google Chrome:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "ブックマーク、パスワード、拡張機能、設定がブラウザー間でどの程度移行できるかはテストしていません。"
+    },
+    "gr:reviews/brave:Google Chrome:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}

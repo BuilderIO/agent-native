@@ -18,7 +18,7 @@ export const memos: AppGuide = {
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
   verdict: {
     intro:
-      "**Memos puts your notes in a searchable stream instead of Apple Notes folders.** It works best as a personal notebook on a server you trust, because the operator can read even notes marked private.",
+      "**Memos is a free notebook for people who save lots of short notes and find them by tag or search.** Choose it for personal lists and ideas, and keep Apple Notes if your family needs to tick off items together.",
     good: [
       "**Keep a recipe and its shopping list together.** A note can hold a checklist, a table and pictures.",
       "**Narrow a search with tags.** Add #dinner to a recipe, then search within that tag for an ingredient.",
@@ -27,12 +27,12 @@ export const memos: AppGuide = {
     ],
     bad: [
       "**Keep the family list in Apple Notes.** One Memos user reported that people they shared a checklist with couldn’t tick off items.",
-      "**You do the upkeep.** Back up the database and attachments before each update, because the export leaves out accounts and settings. The Agent-Native version needs no setup, but it keeps your notes on one Mac.",
+      "**Choose a server you trust.** Its operator can read even notes marked private, and running your own means managing updates and backups.",
       "**Keep your Apple Notes for now.** We found no way to bring them in on Memos’ import page. Try it with new notes before moving your archive.",
     ],
   },
   headline: "How does Memos feel next to Apple Notes?",
-  body: "**A recipe tagged #dinner and #vegetarian appears under both headings.** Apple Notes has tags too, plus folders for recipes you want to keep together.",
+  body: "**Apple Notes users can keep using tags, but there are no folders to choose from.** A recipe tagged #dinner and #vegetarian appears under both headings in the same stream.",
   result:
     "In Memos the tags sit in the sidebar, alongside a single stream of notes.",
   snag: "If you use folders to separate work from home, think about how you’d find those notes by tag instead.",
@@ -78,11 +78,11 @@ export const memos: AppGuide = {
     {
       kind: "story",
       id: "find-a-note",
-      heading: "Is Memos good for finding an old note?",
+      heading: "Can I find an old note quickly?",
       blocks: [
         {
           text: [
-            "**Memos is good at finding a short note from a word you remember.** In Agent-Native, matching words stand out in the results, so you can narrow down a list of similar notes at a glance.",
+            "**A word or a tag is often enough.** Search highlights matching words, so you can tell similar notes apart without opening each one.",
           ],
         },
         {
@@ -140,6 +140,33 @@ export const memos: AppGuide = {
     },
     {
       kind: "story",
+      id: "look-after-memos",
+      heading: "How much work is it to run Memos?",
+      blocks: [
+        {
+          text: [
+            "**If you run Memos yourself, your phone can reach your notes only while the server is on.** Your own computer can do the job.",
+          ],
+        },
+        {
+          text: [
+            "**Back up the database and attachments before updating.** A normal export leaves out accounts and settings.",
+          ],
+        },
+        {
+          text: [
+            "Read the upgrade guide before skipping a release. One user couldn’t open Memos after missing a required version.",
+          ],
+        },
+        {
+          text: [
+            "The Agent-Native version avoids the setup, but your notes stay on one Mac. If you export them, check that the file actually arrived.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "share-a-list",
       heading: "Can I use Memos for a family checklist?",
       blocks: [
@@ -166,23 +193,6 @@ export const memos: AppGuide = {
         },
       ],
     },
-    {
-      kind: "story",
-      id: "look-after-memos",
-      heading: "How much work is it to run Memos?",
-      blocks: [
-        {
-          text: [
-            "**Running Memos yourself means looking after a server and its backups.** Your phone’s browser depends on that computer being on. When it’s off, the browser can’t reach your notes. Before an update, back up the database and attachments. The export leaves out accounts and settings. Check the upgrade guide, too. One person couldn’t open Memos after skipping a required version.",
-          ],
-        },
-        {
-          text: [
-            "The Agent-Native version avoids the setup, but your notes stay on one Mac. If you export them, check that the file actually arrived.",
-          ],
-        },
-      ],
-    },
   ],
   studies: {},
   questions: [
@@ -200,13 +210,13 @@ export const memos: AppGuide = {
     ],
     [
       "Do I need a server for Memos?",
-      "You need a computer to run it on, and your own will do. You install it with Docker or as a program you start yourself. The Agent-Native version keeps notes on one Mac with nothing to set up. Its export button may not work there, so check that the file really arrived.",
+      "**Your own computer can run Memos.** Install it with Docker or start the program yourself.\n\nThe version Get installs needs no setup but keeps your notes on one Mac. Check Downloads after exporting, because the ZIP file may never arrive.",
       "Memos in Apps & Mods",
       "https://www.agent-native.com/apps/store/memos/",
     ],
     [
       "Do Memos updates go smoothly?",
-      "Not always. One person couldn’t open Memos after skipping a version it required. Back up the database and attachments, and read the upgrade guide before each update. The export button isn’t a full backup, because it leaves out accounts and settings.",
+      "**Check the upgrade guide first.** One person couldn’t open Memos after skipping a required release.\n\nBack up the database and attachments before updating. The export alone leaves out accounts and settings.",
       "Memos’s upgrade guide",
       "https://usememos.com/docs/operations/upgrade",
     ],
@@ -235,6 +245,9 @@ export const memos: AppGuide = {
       "Apple Notes also writes out what was said. Memos can too, if its admin connects an AI service.",
   },
   method: [
+    [
+      "The highlighted search results are from Agent-Native. On Linux, Memos rejected all ten published Markdown notes from Apple Notes because its importer expects a Memos ZIP file.",
+    ],
     [
       "We removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.",
     ],

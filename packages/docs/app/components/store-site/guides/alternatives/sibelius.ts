@@ -9,9 +9,9 @@ export const sibeliusAlternatives: AlternativesGuide = {
       text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
     },
   ],
-  lead: "Sibelius, MuseScore Studio and LilyPond all turn a full score into parts for each player. **MuseScore Studio works much like Sibelius, for free. In LilyPond you type the music as text.** Can you move your score, and will the page still turn during a rest?",
+  lead: "**MuseScore Studio is the free choice for most people leaving Sibelius.** You still click or play notes onto a page, and each player still gets a linked part. LilyPond suits you if you’d rather type your music and care most about how the printed page looks.",
   overview:
-    "MuseScore Studio works much like Sibelius and is free at any size, from a school band to more than eight staves, with notes clicked or tapped onto the page. LilyPond with Frescobaldi turns text you type into the printed page, which suits people who care most about how that page looks. The risk in switching is in the files: a score another person must edit needs MusicXML from a paid Sibelius edition, and MusicXML moved into LilyPond often needs repair. Sibelius files are what a publisher, copyist or ensemble may expect, and parts already approved and in rehearsal stay in their original files.",
+    "MuseScore Studio is free for a group of any size. LilyPond is free too, but it’s a much bigger change, and scores you move into it often need repair. **Stay with Sibelius if a publisher or copyist expects its files.** Neither free app opens them, and only a paid Sibelius edition can export the MusicXML you’d need to switch.",
   original: {
     intro:
       "Sibelius is Avid’s notation software. **You can change the full score and keep the players’ parts linked to it.** Which parts you can edit depends on your edition.",
@@ -83,7 +83,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
     musescore: {
       keepsWindow: true,
       intro:
-        "MuseScore Studio is a free, open-source notation app for Mac, Windows and Linux. **The same free edition handles more than eight staves**, so a school band and a symphony get the same tools.",
+        "MuseScore Studio is a free, open-source app for writing sheet music. **There’s no limit of eight staves**, so a school band and a symphony get the same tools.",
       slides: [
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-main.webp",
@@ -96,15 +96,15 @@ export const sibeliusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "In MuseScore Studio, the conductor and the players can all use the same free app, and each player’s part shows where they will have to turn the page.",
+          "MuseScore Studio suits teachers, arrangers and community groups, because everyone can open the score without paying. You write it once, and each player gets a part linked to it.",
         good: [
-          "**A change in the score reaches the parts.** Each player’s part opens in its own tab, linked to the full score. We made all four parts from Beethoven’s Grosse Fuge and could switch straight to the cello part.",
+          "**A change in the score reaches the parts.** Each player’s part opens in its own tab, linked to the full score. With a string quartet, you can switch straight to the cello part to see what that player will get.",
           "**You can hand out the parts in one go.** The MuseScore handbook explains how to export each part as a separate PDF without a subscription.",
           "**You hear the notes as you enter them.** One musician singled out the playback and how quickly the notes appeared on the page.",
         ],
         bad: [
           "**Sketching can feel rigid.** One musician found it hard to experiment while keeping the right number of beats in every bar.",
-          "**The page turns need your attention.** The Check page turns mod points out short rests. You decide where to move the breaks in each part.",
+          "**The page turns need your attention.** The Check page turns mod points out short rests, but you still have to move the breaks in each part.",
         ],
         quotes: [
           {
@@ -150,7 +150,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
     },
     lilypond: {
       intro:
-        "LilyPond is a free, open-source program that engraves music from **text you type**, and Frescobaldi is an editor made for typing that text. **There is no clicking notes onto a staff.**",
+        "LilyPond is a free, open-source program that engraves music from text you type, and Frescobaldi is an editor made for typing that text. **There is no clicking notes onto a staff.**",
       slides: [
         {
           src: "/store-preview/guides/sibelius/score-frescobaldi.webp",
@@ -163,16 +163,16 @@ export const sibeliusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "This is the big difference from Sibelius and MuseScore Studio. You write notes as letters and words in a text file, then LilyPond turns that text into the printed page.",
+          "LilyPond suits people who like working in text and will revise the same piece many times. You write notes as letters and words, then LilyPond turns them into the printed page.",
         good: [
-          "**One text file feeds the score and every part.** Score and parts come from a single input file, so changing a note always affects the score and parts.",
-          "**The printed page is the main job.** Its engraving aims at traditional classical-music layout, and with page-turn breaking on, breaks fall only where you mark a suitable place or where a long section without notes is found.",
-          "**Nothing is held back for a paid edition.** Both parts are free software with no stave limit, and Frescobaldi is designed to run on Linux, macOS and Windows.",
+          "**One text file feeds the score and every part.** Change a note once, and it changes in the full score and in the player’s part.",
+          "**The printed page is the main job.** LilyPond aims for the look of traditional classical engraving. It can also keep page turns to long rests, or to places you mark.",
+          "**Nothing is held back for a paid edition.** There’s no stave limit, and both LilyPond and its Frescobaldi editor are free.",
         ],
         bad: [
           "**You type music, you don’t click it in.** Frescobaldi is a text editor for LilyPond files, where clicking a note moves the cursor to its text. People who sketch by ear with the mouse will feel this every day.",
-          "**Expect to repair scores you move in.** Only one of the 20 MusicXML scores we put through LilyPond’s converter came out right: fifteen had mistakes such as missing ties or words under the wrong note, and four gave no page at all. Frescobaldi imports with LilyPond’s tools too, and its own MusicXML export is experimental.",
-          "**You check the page by making it again.** Frescobaldi’s own workflow is type, press the keys to run LilyPond, fix errors, then run it again to see the new page.",
+          "**Expect to repair scores you move in.** Most scores we tried had mistakes such as missing ties or words under the wrong note, and some gave no page at all. Sending a score back out as MusicXML is still experimental.",
+          "**You check the page by making it again.** You type, run LilyPond, fix any errors and run it again to see the new page.",
         ],
         questions: [
           {
@@ -223,7 +223,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "8 of 12 scores matched" },
             { status: "verified", text: "Parts linked in tabs" },
-            "Eight of 12 medieval scores exported from Sibelius kept their parts, measures, notes and lyrics. One score lost two lyric entries. MuseScore’s converter stopped on three other scores. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one. Check words and page turns against a printout.",
+            "Most scores exported from Sibelius kept their parts, notes and lyrics. One lost a few words, and three opened only when we ignored warnings, with some note lengths changed. Check the notes, words and page turns against a printout.",
           ],
         },
         {

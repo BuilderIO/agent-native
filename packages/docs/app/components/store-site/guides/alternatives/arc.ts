@@ -13,10 +13,10 @@ export const arcAlternatives: AlternativesGuide = {
   ],
   lead: "Arc no longer opens websites on a Mac or Windows PC, but you may still have years of tabs on your computer. Can **Zen** or **Brave** bring back the way you worked?",
   overview:
-    "Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but spaces come back as tab groups you rebuild yourself. **Arc’s own list of links is the fallback for both**, covering the tabs neither importer takes.",
+    "Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but **spaces come back as tab groups you rebuild yourself**. **Arc’s own list of links is the fallback for both**, covering the tabs neither importer takes.",
   original: {
     intro:
-      "Arc put tabs in a sidebar and sorted them into spaces. **The Mac and Windows apps stopped working on December 22, 2026.**",
+      "Arc put tabs in a sidebar and sorted them into spaces. **The Mac and Windows apps have stopped working.**",
     good: "**It made a tab something you keep or let go.** Pinned tabs stayed, the rest cleared themselves away, and each part of your life had its own space.",
     bad: "**It needed an account, and its maker moved on.** Active development stopped long before the end. A few people never got past the sign-up screen.",
     slides: [
@@ -101,7 +101,7 @@ export const arcAlternatives: AlternativesGuide = {
     zen: {
       intro:
         "An open source browser built on Firefox, with a sidebar, spaces and link previews that Arc users will recognize.",
-      good: "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. You can give each space its own sign-ins and open a link over the page you’re reading.",
+      good: "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. Zen says you can give each space its own sign-ins and open a link over the page you’re reading.",
       bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Zen says protected video such as Netflix won’t play in the Mac and Windows release we reviewed.",
       slides: [
         {

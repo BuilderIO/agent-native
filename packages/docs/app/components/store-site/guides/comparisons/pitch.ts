@@ -172,6 +172,8 @@ export const pitch: GuideData = {
       },
     ],
   },
+  gridIntro:
+    "**Pitch lets several people edit a deck at once.** DeckCraft can open an existing PowerPoint file, while Open Slide lets you host a new talk on your own site.",
   feedback: [
     {
       name: "Pitch",
@@ -249,7 +251,7 @@ export const pitch: GuideData = {
   questions: [
     [
       "Is there a free alternative to Pitch?",
-      "**Both free options are open source.** DeckCraft is a desktop editor that opens PowerPoint files. Open Slide is a browser editor whose terminal version works with an AI agent. Pitch also has a free plan, with a watermark on PDFs and no PowerPoint export.",
+      "**Both alternatives are free and open source.** Pitch also has a free plan, but it watermarks PDFs and leaves out PowerPoint export.",
       "Pitch’s plans",
       "https://pitch.com/pricing",
     ],
@@ -261,13 +263,13 @@ export const pitch: GuideData = {
     ],
     [
       "Can I move my Pitch decks to a free option?",
-      "**Use DeckCraft for old decks, and keep the original in Pitch.** Export from Pitch first, checking that your plan includes PowerPoint export. DeckCraft opens PPTX files. We found no PowerPoint importer in Open Slide, so start those decks again.",
+      "**Export a PowerPoint file for DeckCraft and keep your Pitch original.** Check that your plan includes the export, because Open Slide can’t import it and we haven’t tried a Pitch export in DeckCraft.",
       "Exporting from Pitch",
       "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
     ],
     [
       "Do I need to know how to code for either free option?",
-      "**No.** In DeckCraft you edit decks by hand in a familiar editor, and an outside agent is optional. With Open Slide the agent writes the deck. You do need Node.js, a free developer tool, and three short terminal commands to install and start its terminal version. The Agent-Native version needs no terminal, but you start from a ready-made deck and edit it by hand.",
+      "**No.** Both apps let you edit manually, and DeckCraft’s external agent is optional.\n\nFor an AI draft in Open Slide, you’ll need Node.js and three terminal commands to install and start the editor. In Agent-Native you start with a sample deck and edit by hand.",
       "How to start with Open Slide",
       "https://open-slide.dev/docs",
     ],
@@ -279,7 +281,7 @@ export const pitch: GuideData = {
     ],
   ],
   takeaway:
-    "**Stay with Pitch** if a deck is a sales tool for you. Knowing that a client reread the pricing slide is worth the subscription, and neither free option replaces it. Stay, too, if several people edit at once.\n\n**Choose DeckCraft** if you have PowerPoint decks to keep working on, want controls you know from PowerPoint, or need to send PowerPoint files without paying.\n\n**Choose Open Slide** if you make decks mostly on your own, use Claude Code or Codex already and want the deck as files you keep, published as a page on your own site.\n\n**If you mainly want to stop paying,** try Pitch’s free plan first.",
+    "**Stay with Pitch for live editing or client follow-up.** DeckCraft doesn’t track visits, and we couldn’t confirm that Open Slide does.\n\nChoose DeckCraft if you need to edit and send PowerPoint files for free. Open Slide suits new decks you want to draft with a coding agent and publish on your own site.\n\nIf cost is your main concern, try Pitch’s free plan first.",
   method:
-    "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility.\n\nPitch’s Development grade fell from A to B after we excluded a yearly recap and found no releases in July or September.\n\nWe imported a public NASA PowerPoint deck into Pitch for Mac 2.158.0 and looked at its cover and one photo slide. We didn’t test a file from Pitch itself. Pitch can export PowerPoint files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. Open Slide’s other features come from its documentation and 2.6.0 source code. Pitch’s features, limits and prices come from its help center and pricing page. We haven’t judged slides an AI agent writes, in any of these apps. DeckCraft’s features come from its documentation and code for version 0.20.0, plus an unfinished change that would add live editing. We tested its web edition with 19 published PowerPoint files for our PowerPoint guide: 12 passed. We haven’t tried a deck exported from Pitch.\n\nWe quote comments from Hacker News, GitHub and the Figma Forum. Bug reports and support requests don’t count toward a grade.\n\nWe compared DeckCraft and Open Slide with each other, not with Pitch. Slides 1 to 31 are NASA’s public deck about the Roman telescope. We repeated them twice with changed pictures, so the deck has 93 slides. No added picture file is there twice. On 12 of the added slides, the menu on the left shows mirrored words. That comes from how we changed the pictures. It’s the same in both apps and isn’t a fault of either of them. The new pictures were different files in every round in both apps. All three apps ran in the same browser profile. We had already used it for an earlier test of Pitch and Open Slide, but not DeckCraft. Before timing, each app had a full rehearsal and a practice run. An earlier test with only 31 slides gave no grade, so we used a bigger deck.",
+    "The DeckCraft pictures show the Mac app. Get installs the web editor.\n\nWe found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility.\n\nPitch’s Development grade fell from A to B after we excluded a yearly recap and found no releases in July or September.\n\nWe imported a public NASA PowerPoint deck into Pitch for Mac 2.158.0 and looked at its cover and one photo slide. We didn’t test a file from Pitch itself. Pitch can export PowerPoint files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. Open Slide’s other features come from its documentation and 2.6.0 source code. Pitch’s features, limits and prices come from its help center and pricing page. We haven’t judged slides an AI agent writes, in any of these apps. DeckCraft’s features come from its documentation and code for version 0.20.0, plus an unfinished change that would add live editing. We tested its web edition with 19 published PowerPoint files for our PowerPoint guide: 12 passed. We haven’t tried a deck exported from Pitch.\n\nWe quote comments from Hacker News, GitHub and the Figma Forum. Bug reports and support requests don’t count toward a grade.\n\nFor the speed test, slides 1 to 31 are NASA’s public deck about the Roman telescope. We repeated them twice with changed pictures, so the deck has 93 slides. No added picture file is there twice. On 12 of the added slides, the menu on the left shows mirrored words. That comes from how we changed the pictures. It’s the same in all three apps and isn’t a fault of any of them. The new pictures were different files in every round. Before timing, each app did all three jobs in an untimed run and again in a practice run. An earlier test with only 31 slides gave no grade, so we used a bigger deck.",
 };

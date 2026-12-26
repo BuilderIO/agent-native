@@ -51,7 +51,7 @@ export const vikunja: AppGuide = {
   snag: "Vikunja’s phone apps aren’t finished. The Android app is a test version, and the iPhone app isn’t out yet.",
   comparison: "Features",
   tradeoff:
-    "Vikunja gives you unlimited projects, a timeline and tasks on your own server. You give up Todoist’s finished phone apps and its smarter repeating dates, and someone has to run the server or pay for hosting.",
+    "Vikunja gives you **unlimited projects, a timeline and tasks on your own server**. You give up Todoist’s finished phone apps and its smarter repeating dates, and someone has to run the server or pay for hosting.",
   compatibility: {
     heading: "Can I move my Todoist tasks to Vikunja?",
     table: {
@@ -139,6 +139,27 @@ export const vikunja: AppGuide = {
     },
     {
       kind: "images",
+      id: "running-vikunja",
+      heading: "How hard is it to run Vikunja yourself?",
+      body: "**If your household relies on Vikunja, someone needs to keep the server online and up to date.** Vikunja’s guide says to back up both the database and the attached files.\n\nIf you’d rather leave that work to its maker, the hosted Family plan costs €10 a month for up to five people.",
+      images: [],
+      credit: [
+        {
+          text: "Installing Vikunja",
+          href: "https://vikunja.io/docs/installing/",
+        },
+        {
+          text: "What to back up",
+          href: "https://vikunja.io/docs/what-to-backup/",
+        },
+        {
+          text: "Vikunja’s prices",
+          href: "https://vikunja.io/pricing/",
+        },
+      ],
+    },
+    {
+      kind: "images",
       id: "repeating-in-vikunja",
       heading: "Can Vikunja repeat tasks and remind me?",
       body: "**Fine for “every 2 weeks”, but not for “every third Friday”.** Check the due date afterwards, because “every 2 weeks” also sets it to today.\n\nVikunja’s guide says a task can repeat on the same day each month, but more complicated rules aren’t supported yet. Stay with Todoist if you rely on those.\n\n**Reminders are free, but email takes setup.** You can add several to a task, according to the guide, and they appear in the app.\n\nFor email, the server has to be set up to send it. Vikunja says its Android test version reminds you on your phone too.\n\nIn Todoist, a separate reminder for one task needs a paid plan.",
@@ -161,27 +182,6 @@ export const vikunja: AppGuide = {
         {
           text: "Todoist’s reminders",
           href: "https://www.todoist.com/help/articles/introduction-to-reminders-9PezfU",
-        },
-      ],
-    },
-    {
-      kind: "images",
-      id: "running-vikunja",
-      heading: "How hard is it to run Vikunja yourself?",
-      body: "**If your household relies on Vikunja, someone needs to keep the server online and up to date.** Vikunja’s guide says to back up both the database and the attached files.\n\nIf you’d rather leave that work to its maker, the hosted Family plan costs €10 a month for up to five people.",
-      images: [],
-      credit: [
-        {
-          text: "Installing Vikunja",
-          href: "https://vikunja.io/docs/installing/",
-        },
-        {
-          text: "What to back up",
-          href: "https://vikunja.io/docs/what-to-backup/",
-        },
-        {
-          text: "Vikunja’s prices",
-          href: "https://vikunja.io/pricing/",
         },
       ],
     },

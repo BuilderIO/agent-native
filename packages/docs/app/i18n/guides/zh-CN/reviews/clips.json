@@ -1,0 +1,372 @@
+{
+  "units": {
+    "rev:clips:title": {
+      "h": "a1ae251a32a4",
+      "t": "Agent-Native Clips 2027 年评测：它能取代 Loom 吗？"
+    },
+    "rev:clips:desc": {
+      "h": "9c467c9094e0",
+      "t": "Agent-Native Clips 可以免费剪辑屏幕录制。了解什么时候值得设置自己的存储空间，什么时候继续使用 Loom 更合适。"
+    },
+    "rev:clips:edition": {
+      "h": "b0c68745eb32",
+      "t": "评测于 2026 年 12 月 · Beta 版 · 基于文档和公开代码"
+    },
+    "rev:clips:v.intro": {
+      "h": "c86a92e5a07f",
+      "t": "Agent-Native Clips 可以录制屏幕，并创建带有评论和回应的分享页面。**您可以免费剪辑录制内容并设置密码，但需要自行连接视频存储空间。**我们开发了 Agent-Native Clips；这篇评测基于其文档和公开代码，介绍了 Beta 版。"
+    },
+    "rev:clips:v.good[0]": {
+      "h": "010ff3e107ae",
+      "t": "**您可以撤销剪切。**在时间轴上调整剪切片段的任一端，或恢复之前的编辑。"
+    },
+    "rev:clips:v.good[1]": {
+      "h": "45f0e7acbe5e",
+      "t": "**您可以选择录制内容的存储位置。**连接提供免费套餐的 Builder.io，或使用 Amazon S3 等自己的存储空间。"
+    },
+    "rev:clips:v.bad[0]": {
+      "h": "4ad74d62a088",
+      "t": "**新录制内容默认公开**，除非管理员更改设置。您可以将视频限制为团队成员可见，也可以设为私密。"
+    },
+    "rev:clips:choice": {
+      "h": "e56f77099048",
+      "t": "一款免费开源的 Loom 替代品，支持分享链接"
+    },
+    "rev:clips:reason": {
+      "h": "c2bc98a72769",
+      "t": "如果您用满了 Loom 的 25 个视频限额，或只为剪辑功能付费，Agent-Native Clips 会很适合您。**您需要自行连接视频存储空间。**"
+    },
+    "rev:clips:win.alt": {
+      "h": "45fe5ce1736e",
+      "t": "Agent-Native Clips 中正在播放的结账流程演示视频，视频下方列有章节，旁边有两条评论"
+    },
+    "rev:clips:headline": {
+      "h": "65868d0ad998",
+      "t": "Agent-Native Clips 用起来像 Loom 吗？"
+    },
+    "rev:clips:body": {
+      "h": "dc32046ab616",
+      "t": "和 Loom 一样，您可以录制屏幕，停止录制后发送链接。**每段录制内容都有自己的页面**，其他人可以在特定视频时刻添加回应或评论。"
+    },
+    "rev:clips:result": {
+      "h": "471fdf5c6d15",
+      "t": "您可以免费在时间轴上剪辑和拆分录制内容。存储空间和 AI 功能可能需要额外付费。"
+    },
+    "rev:clips:snag": {
+      "h": "026eb110208c",
+      "t": "我们没有找到专门用于屏幕录制的 Clips 手机应用；其发行说明只提到可以在 Agent-Native 移动应用中录制摄像头视频。"
+    },
+    "rev:clips:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:clips:tradeoff": {
+      "h": "ea55eb9ab2af",
+      "t": "Loom 会为您存储视频。**Clips 可以免费剪辑录制内容并设置密码。**\n\n其免费的 Chrome 扩展程序可以在错误报告中附上浏览器日志。Loom 对这些功能收费。\n\nLoom 的所有套餐都提供文字记录。Clips 会先尝试在您的设备上转录，也可以使用 AI 额度作为备用方案。"
+    },
+    "rev:clips:takeaway": {
+      "h": "bcffea5511ca",
+      "t": "**如果您用满了 Loom 的 25 个视频限额，或只为剪辑功能付费，可以试试 Agent-Native Clips。**先录制一个典型的操作演示，确认可以下载后再迁移整个资料库。\n\n**如果您用手机录制，或希望由服务代为存储视频，可以继续使用 Loom。**如果团队依赖文字记录，请先用自己的声音录一段视频，在 Clips 中检查效果再切换。"
+    },
+    "rev:clips:feedback": {
+      "h": "1ed9e2ef435b",
+      "t": "关于 Loom 功能和套餐的信息来自 ScreenOtter 于 2026 年 12 月 10 日发布的评测。ScreenOtter 开发了竞品录制工具，作者曾试用 Loom。我们没有自行核查 Loom 的价格表。关于 Agent-Native Clips，我们参考了其公开文档和代码。我们没有使用过 Loom 账号。我们开发了 Agent-Native Clips。"
+    },
+    "rev:clips:method[0][0]": {
+      "h": "393e5634c60f",
+      "t": "我们给 Loom 的开发项评为 D。我们于 2026 年 12 月 22 日查看了其发行记录，发现从 2025 年 12 月到 2026 年 11 月的 12 个月中，只有 3 个月发布了网页或 Mac 更新。"
+    },
+    "rev:clips:method[1][0]": {
+      "h": "371f8008b5c6",
+      "t": "我们没有对 Loom 的自定义能力评分。"
+    },
+    "rev:clips:method[2][0]": {
+      "h": "67630964cf26",
+      "t": "我们在 Ubuntu 24.04 上使用 Chrome 159 打开了 Clips Beta 版文件读取器中的 10 个已发布 MP4 文件。每个文件的画面宽高、时长和 3 个预览帧都与原文件一致。"
+    },
+    "rev:clips:method[3][0]": {
+      "h": "be94bf11e28a",
+      "t": "我们没有测试音频、上传功能或 Loom 链接。"
+    },
+    "rev:clips:compat.heading": {
+      "h": "0be83887a7ca",
+      "t": "我可以把 Loom 视频迁移到 Agent-Native Clips 吗？"
+    },
+    "rev:clips:compat.body": {
+      "h": "d77a8b4b1544",
+      "t": "**如果 Clips 只能嵌入原视频，无法将 MP4 复制到您的存储空间，请保留 Loom 中的原视频。**"
+    },
+    "rev:clips:compat.evidence": {
+      "h": "f7f318181c2e",
+      "t": "从 Loom 导入"
+    },
+    "rev:clips:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "导入的内容"
+    },
+    "rev:clips:compat.table.takeaway": {
+      "h": "8156762732b0",
+      "t": "从 Loom 删除任何内容之前，请确认导入的 Loom 链接是否已将 MP4 复制到您的存储空间，还是仅嵌入了播放器。"
+    },
+    "rev:clips:compat.table.caption": {
+      "h": "7bf5af2e74f3",
+      "t": "Clips Beta 版文件读取器成功打开了我们尝试的全部 10 个已发布屏幕录制文件。这些文件是来自 Microsoft 的 VS Code 文档的 MP4，并非来自 Loom。上面的 Loom 选项信息来自文档，我们没有亲自试用。"
+    },
+    "rev:clips:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:clips:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用说明"
+    },
+    "rev:clips:compat.table.row[0].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "文档有说明，尚未测试"
+    },
+    "rev:clips:compat.table.row[0].c[1]": {
+      "h": "1033f408ca53",
+      "t": "粘贴公开的 Loom URL 后，会将可下载的 MP4 复制到您连接的存储空间。"
+    },
+    "rev:clips:compat.table.row[1].c[0]": {
+      "h": "e5899ff42cd8",
+      "t": "仅嵌入（文档有说明）"
+    },
+    "rev:clips:compat.table.row[1].c[1]": {
+      "h": "8f3b5195c1cb",
+      "t": "视频直接从 Loom 播放，不会复制到 Clips，因此您无法在 Clips 中编辑。"
+    },
+    "rev:clips:compat.table.row[2].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "文档有说明，尚未测试"
+    },
+    "rev:clips:compat.table.row[2].c[1]": {
+      "h": "8db1eac2f209",
+      "t": "将公开的文字记录与视频一同导入。"
+    },
+    "rev:clips:story:fix-a-mistake.heading": {
+      "h": "088d5463de6a",
+      "t": "我可以剪掉开头或结尾的失误片段吗？"
+    },
+    "rev:clips:story:fix-a-mistake.b[0].t[0]": {
+      "h": "5148f48c79dc",
+      "t": "**可以，而且剪辑免费。**剪掉的部分会以灰色保留在时间轴上，您可以将它们恢复。Loom 对剪辑功能收费。"
+    },
+    "rev:clips:story:fix-a-mistake.b[1].t[0]": {
+      "h": "657f4b32ea5c",
+      "t": "**剪辑只会改变播放内容。**剪掉的部分仍保留在原文件中。如果其中有隐私信息，请导出编辑后的视频，检查无误后再上传并分享新文件。"
+    },
+    "rev:clips:story:fix-a-mistake.b[2].t[0]": {
+      "h": "375ad65be041",
+      "t": "编辑器仍处于预览阶段，需要您手动启用。"
+    },
+    "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
+      "h": "1bfc7d95b343",
+      "t": "Agent-Native Clips 编辑器，录制内容的开头和结尾部分在时间轴上显示为灰色"
+    },
+    "rev:clips:story:hide-private-details.heading": {
+      "h": "7300bf7f996b",
+      "t": "我可以隐藏录制内容中的电子邮件地址吗？"
+    },
+    "rev:clips:story:hide-private-details.b[0].t[0]": {
+      "h": "3aaab2f0c96c",
+      "t": "**您可以在上面画一个模糊框，但仅这样还不够。**在将模糊效果永久应用到视频之前，视频仍会显示全部内容，Clips 也会提醒您这一点。"
+    },
+    "rev:clips:story:hide-private-details.b[1].t[0]": {
+      "h": "fd633a4ba625",
+      "t": "应用模糊效果后会生成新视频，并永久删除原视频，因此请先确认模糊框遮住了所有地址。分享前请检查处理完成的视频。"
+    },
+    "rev:clips:story:hide-private-details.b[2].t[0]": {
+      "h": "33443883e01e",
+      "t": "如果可以，请在录制前隐藏隐私信息。"
+    },
+    "rev:clips:story:hide-private-details.b[3].img[0].alt": {
+      "h": "498306d267c1",
+      "t": "Agent-Native Clips 编辑器，三个电子邮件地址上方覆盖着模糊框，并提示在将模糊效果应用到视频前，视频仍会显示全部内容"
+    },
+    "rev:clips:story:who-can-watch.heading": {
+      "h": "00a260dd1407",
+      "t": "谁能观看我的录制内容？"
+    },
+    "rev:clips:story:who-can-watch.b[0].t[0]": {
+      "h": "e9d039f09ee2",
+      "t": "**除非您或管理员更改设置，否则任何拥有链接的人都能观看。**发送前请打开 Share。"
+    },
+    "rev:clips:story:who-can-watch.b[1].t[0]": {
+      "h": "c72546d73945",
+      "t": "您可以在那里通过电子邮件邀请他人、将视频限制为团队成员可见，或免费设置密码。"
+    },
+    "rev:clips:story:who-can-watch.b[2].img[0].alt": {
+      "h": "eebeee7852e5",
+      "t": "Agent-Native Clips 的分享选项，设置为任何拥有链接的人都能观看，并显示密码开关"
+    },
+    "rev:clips:story:comments.heading": {
+      "h": "babda53c3f4c",
+      "t": "其他人可以对视频中的某个时刻发表评论吗？"
+    },
+    "rev:clips:story:comments.b[0].t[0]": {
+      "h": "86b856cf2627",
+      "t": "**可以。每条评论都会对应到录制内容中的具体位置**，因此不需要再描述指的是哪个时刻。"
+    },
+    "rev:clips:story:comments.b[1].t[0]": {
+      "h": "9eddce7efb28",
+      "t": "时间轴上的标记会显示评论所在位置，您还可以将每条评论标记为已解决。我们没有亲自尝试添加评论。"
+    },
+    "rev:clips:story:comments.b[2].img[0].alt": {
+      "h": "45fe5ce1736e",
+      "t": "Agent-Native Clips 中正在播放的结账流程演示视频，视频下方列有章节，旁边有两条评论"
+    },
+    "rev:clips:qa[0][0]": {
+      "h": "8e912913775e",
+      "t": "Agent-Native Clips 免费吗？"
+    },
+    "rev:clips:qa[0][1]": {
+      "h": "3d613bbb6fa2",
+      "t": "**应用本身免费，但存储空间和 AI 功能可能需要付费。**您可以连接提供免费套餐的 Builder.io，也可以使用自己的存储空间。文字记录和摘要可能会消耗 AI 额度。"
+    },
+    "rev:clips:qa[0][2]": {
+      "h": "8b78c2dc025a",
+      "t": "在 Clips 中设置存储空间"
+    },
+    "rev:clips:qa[1][0]": {
+      "h": "7867c68be30b",
+      "t": "Agent-Native Clips 已经完善了吗？"
+    },
+    "rev:clips:qa[1][1]": {
+      "h": "981aa7fba93f",
+      "t": "**还没有。它仍处于 Beta 阶段**，所以可能会有一些小问题。先录制一段较短的内容，并检查结果，再决定是否依赖它。"
+    },
+    "rev:clips:qa[1][2]": {
+      "h": "fbcab94a5f1f",
+      "t": "Clips 在其公开代码中的状态"
+    },
+    "rev:clips:qa[2][0]": {
+      "h": "99d3674275a7",
+      "t": "Agent-Native Clips 支持 Windows 和 Linux 吗？"
+    },
+    "rev:clips:qa[2][1]": {
+      "h": "1779914fabc9",
+      "t": "**支持，Clips 有适用于这两个系统的桌面应用。**Linux 应用可以录制麦克风声音，但无法录制电脑自身播放的声音。"
+    },
+    "rev:clips:qa[2][2]": {
+      "h": "d6780072b774",
+      "t": "Linux 应用目前无法做什么"
+    },
+    "rev:clips:qa[3][0]": {
+      "h": "81708db45e9d",
+      "t": "没有账号的人也能观看吗？"
+    },
+    "rev:clips:qa[3][1]": {
+      "h": "870cd893d656",
+      "t": "**可以。**除非管理员更改设置，否则新录制内容默认公开。分享前请检查“分享”面板。您可以设置密码，也可以限制团队成员访问。"
+    },
+    "rev:clips:qa[3][2]": {
+      "h": "333a1d661736",
+      "t": "在 Clips 中分享"
+    },
+    "rev:clips:qa[4][0]": {
+      "h": "3734f2ca669f",
+      "t": "录制时长有限制吗？"
+    },
+    "rev:clips:qa[4][1]": {
+      "h": "4ebc0cf98eb5",
+      "t": "**我们没有发现固定时长限制，但您的存储空间可能有限制。**Clips 的发行说明提到过超过五分钟的录制内容。我们还没有测试过长时间录制，因此在依赖它之前，请先测试完整时长的录制并下载。"
+    },
+    "rev:clips:qa[4][2]": {
+      "h": "8b78c2dc025a",
+      "t": "在 Clips 中设置存储空间"
+    },
+    "rev:clips:qa[5][0]": {
+      "h": "9e4ae6696d60",
+      "t": "我可以更改 Agent-Native Clips 的工作方式吗？"
+    },
+    "rev:clips:qa[5][1]": {
+      "h": "d346ae3e6315",
+      "t": "**可以。**例如，Copy chapters 模组会将章节时间和名称复制到剪贴板。"
+    },
+    "rev:clips:qa[5][2]": {
+      "h": "7058f36dca49",
+      "t": "适用于 Clips 的 Copy chapters"
+    },
+    "rev:clips:note:length": {
+      "h": "3351c9a2d0f5",
+      "t": "Loom 免费套餐最多允许录制 25 个视频，每个视频最长五分钟。Clips 支持更长时间的录制；连接存储空间后，我们没有发现 25 个视频的数量限制。我们还没有测试过长时间录制。"
+    },
+    "rev:clips:note:record": {
+      "h": "c9bddef404d7",
+      "t": "Clips 可以将您的摄像头画面叠加在正在录制的屏幕上。"
+    },
+    "rev:clips:note:comments": {
+      "h": "5c66565ec7dd",
+      "t": "在这两款应用中，您都可以在视频的特定时刻发表评论。我们没有测试评论功能。"
+    },
+    "rev:clips:note:viewers": {
+      "h": "dbba4829b77d",
+      "t": "Clips 会将 AI 应用产生的观看次数与真人观看次数分开统计。"
+    },
+    "rev:clips:note:linux": {
+      "h": "87789b3eda93",
+      "t": "Loom 有 Chrome 扩展程序，但没有 Linux 应用。在 Linux 上，Clips 可以录制麦克风声音，但无法录制电脑自身播放的声音。"
+    },
+    "orig:loom:plans": {
+      "h": "4b93d7ac02b7",
+      "t": "Loom Starter 免费，每人可录制 25 个视频，每个屏幕录制视频最长五分钟。Business 每人每月收费 $18，增加无限视频、剪辑、密码保护和下载功能。Business + AI 收费 $24，增加摘要、章节和自动清理功能。按年付费最多可节省 17%。美国价格，已于 2026 年 12 月核实。"
+    },
+    "orig:loom:guideLink": {
+      "h": "ba09cd9b605e",
+      "t": "查看 Loom 的免费替代品"
+    },
+    "orig:loom:ifLink": {
+      "h": "5b26399dcf23",
+      "t": "在 Loom 网站上查看"
+    },
+    "orig:loom:ch[0].fit": {
+      "h": "ad810de857d2",
+      "t": "适合将长时间录制和直播保存到自己的电脑"
+    },
+    "orig:loom:ch[1].fit": {
+      "h": "1955102a41cf",
+      "t": "适合制作课程和教程"
+    },
+    "gr:reviews/clips:Agent-Native Clips:Performance.s": {
+      "h": "ef684bf5150c",
+      "t": "上传、视频处理和生成文字稿所需的等待时间取决于网络和服务器流量，而这些因素无法在 Loom 和 Agent-Native Clips 之间保持一致。"
+    },
+    "gr:reviews/clips:Agent-Native Clips:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:reviews/clips:Agent-Native Clips:User feedback.s": {
+      "h": "6c055688d199",
+      "t": "我们没有找到 Agent-Native 团队以外用户近期的亲身体验报告。"
+    },
+    "gr:reviews/clips:Agent-Native Clips:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告数量太少"
+    },
+    "gr:reviews/clips:Loom:Compatibility.s": {
+      "h": "fdc1f523ea9c",
+      "t": "我们没有付费版 Loom Business 套餐，无法下载录制内容并上传编辑后的副本进行比较。"
+    },
+    "gr:reviews/clips:Loom:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:reviews/clips:Loom:Performance.s": {
+      "h": "ef684bf5150c",
+      "t": "上传、视频处理和生成文字稿所需的等待时间取决于网络和服务器流量，而这些因素无法在 Loom 和 Agent-Native Clips 之间保持一致。"
+    },
+    "gr:reviews/clips:Loom:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:reviews/clips:Cap:Performance.s": {
+      "h": "e391b8d88106",
+      "t": "Cap 在您的电脑上录制，Loom 将视频存储在自己的服务器上，而 Clips 使用您自行连接的存储空间，因此等待时间反映的是连接和存储状况，而不是应用本身。"
+    },
+    "gr:reviews/clips:Cap:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    }
+  }
+}

@@ -23,15 +23,15 @@ export const openpencil: AppGuide = {
     intro:
       "**OpenPencil is handy when someone sends you a Figma file to check, tweak or export.** You’ll feel its limits when you present a flow or build a design system.",
     good: [
-      "**There’s no conversion step.** OpenPencil works directly in Figma’s format. Use Save As to keep your changes separate from the original.",
+      "**No conversion is needed.** Use Save As to keep your edits in a separate Figma file.",
       "**You can work offline.** Local designs can be edited without signing in.",
-      "**AI is optional.** OpenPencil’s guide says you can use your own paid AI key or, in the desktop app, a ChatGPT plan. We haven’t tried either, and you can leave AI chat off.",
+      "**AI is optional.** OpenPencil lists paid service keys and a desktop connection to ChatGPT, neither of which we tried.",
     ],
     bad: [
-      "**Clients can’t click through multi-screen flows.** Screen-to-screen prototype links aren’t supported yet. Single components like menus or switches can respond in preview and slides can present, but neither replaces a clickable prototype like Figma or FigCraft.",
-      "**Check the design in Figma before signing off.** All 11 files we could judge looked different in OpenPencil, though 19 of 20 returned copies matched in Figma apart from our edit.",
-      "**Pictures can go missing.** In one design, OpenPencil drew two pictures as gray boxes and left out the Figma logo. In another file, it showed five bicycle riders as black silhouettes, while FigCraft showed their colored shirts.",
-      "**Building a design system takes extra work.** You can’t search and replace text across a design or create new text and color styles. Shared Figma libraries don’t connect either.",
+      "**Clients can’t click through a flow.** Switches and menus can respond in a preview and you can present slides, but use Figma or FigCraft to link whole screens.",
+      "**Check the design in Figma before signing off.** Files that looked different in OpenPencil often looked right again in Figma.",
+      "**Pictures can disappear or lose color.** We saw two gray boxes and a missing Figma logo in one design, and five cyclists in black silhouette where FigCraft showed colored shirts in another.",
+      "**Building a design system takes extra work.** You can’t replace text across a design, create new text and color styles or connect to Figma’s libraries.",
     ],
   },
   edition:
@@ -50,7 +50,7 @@ export const openpencil: AppGuide = {
     },
   ],
   headline: "What changes when you switch from Figma?",
-  body: "**Editing an existing design is easier than building a design system from scratch.** Existing styles in a file keep working and variables cover colors and sizes, but you can’t create new text or color styles yet.",
+  body: "**The layers on the left and selection settings on the right will look familiar.** You can reuse existing styles and set variables for colors and sizes, but you can’t create new text or color styles.",
   result:
     "OpenPencil’s documentation lists code export for HTML, React and Vue.",
   snag: "There’s no full inspect view like Figma’s Dev Mode.",
@@ -117,14 +117,14 @@ export const openpencil: AppGuide = {
         },
       ],
     },
-    body: "OpenPencil’s guide warns that colors, text and parts of components can change in complex designs even if you didn’t edit them.",
+    body: "OpenPencil’s guide warns that **colors, text and parts of components can change** in complex designs even if you didn’t edit them.",
     evidence: {
       label: "OpenPencil’s note on Figma files",
       href: op + "reference/file-format",
     },
   },
   takeaway:
-    "**Switch to OpenPencil if you mostly review designs, make small edits or export pictures.** You can work on a local Figma file without an account. **Stay with Figma if you present prototypes, rely on plugins or share a team library.**",
+    "**Choose OpenPencil for small edits and exports from local Figma files without an account.** Stay with Figma for prototypes, plugins and shared libraries.",
   feedback:
     "One person uses OpenPencil in place of Figma. Another found it slow for sketching.",
   method: [
@@ -154,7 +154,7 @@ export const openpencil: AppGuide = {
         text: "Figma’s MCP guide",
         href: "https://github.com/figma/mcp-server-guide",
       },
-      ". We didn’t run either server.",
+      ". OpenPencil’s local server needs the desktop app or a development setup. It doesn’t run in the web edition Get installs. We didn’t run either server.",
     ],
     [
       "We based the feature ratings on ",
@@ -173,16 +173,16 @@ export const openpencil: AppGuide = {
     {
       kind: "story",
       id: "edit-a-figma-file",
-      heading: "Can you fix something in a Figma file with OpenPencil?",
+      heading: "Can you change text in a Figma file?",
       blocks: [
         {
           text: [
-            "**OpenPencil is a good choice for a quick wording change.** You can edit a local .fig file without an account and save a copy. Back in Figma, 19 of 20 copies matched the original apart from our edit.",
+            "**OpenPencil works well for quick wording changes.** We could still edit every changed heading when we opened the copies in Figma.",
           ],
         },
         {
           text: [
-            "All 11 designs we could judge looked different in OpenPencil, so check the final layout in Figma. In this IT-Wallet file, the Mac app flagged five missing or replaced fonts, which can change where a line breaks.",
+            "Check the final layout in Figma because files can look different in OpenPencil. In this IT-Wallet design, OpenPencil flagged five missing or replaced fonts, enough to change line breaks.",
           ],
         },
         {
@@ -207,12 +207,12 @@ export const openpencil: AppGuide = {
       blocks: [
         {
           text: [
-            "**It’s easier to reuse a component than to manage a team library.** In this IT-Wallet header, the Mac app shows choices for Color, Navigation and User Status. OpenPencil also flagged five missing or replaced fonts in this file.",
+            "**Reusing a component is easier than running a team library.** The IT-Wallet header has options for Color, Navigation and User Status, but the same five font warnings still apply.",
           ],
         },
         {
           text: [
-            "OpenPencil’s guide says existing styles still work, but you can’t create new text or color styles. If your team expects a change in one library to reach every file, stay with Figma. OpenPencil can’t connect to Figma’s shared libraries.",
+            "OpenPencil says you can reuse styles but can’t create new text or color styles. Stay with Figma to publish a change across files because OpenPencil can’t connect to Figma’s shared libraries.",
           ],
         },
         {
@@ -233,11 +233,11 @@ export const openpencil: AppGuide = {
     {
       kind: "story",
       id: "spacing",
-      heading: "How familiar is auto layout if you use Figma?",
+      heading: "Where are the spacing controls?",
       blocks: [
         {
           text: [
-            "**Figma makes the spacing controls easier to find.** Both apps have them, but Figma labels Gap and Padding while OpenPencil uses icons. That matters if you’re still learning the difference between spacing items apart and adding space around the edges.",
+            "**Figma labels the space between items and the padding around them.** OpenPencil uses icons for both, which can slow you down while you’re learning.",
           ],
         },
         {
@@ -279,7 +279,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "Figma shows CSS, with the last line cut off here. OpenPencil’s web edition shows Design JSX.",
+            "Figma shows CSS, with the last line cut off here. OpenPencil shows Design JSX.",
           ],
         },
         {
@@ -289,7 +289,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "**If you use an AI coding assistant, the edition matters.** Figma’s MCP server can pass it a design, while OpenPencil’s local MCP server needs the desktop app or a development setup and doesn’t run in the web edition Get installs.",
+            "**OpenPencil needs a separate setup for MCP.** Figma and OpenPencil both offer MCP servers that can pass a design to an AI coding assistant.",
           ],
         },
         {
@@ -319,7 +319,7 @@ export const openpencil: AppGuide = {
   questions: [
     [
       "Are there two apps called OpenPencil?",
-      "**Yes, and they aren’t related.** This one is at openpencil.dev and works with Figma files. The other uses its own file format, so check the address before you download.",
+      "**Yes, the editor at openpencil.dev works with Figma files.** The unrelated app uses its own format, so check the address before downloading.",
       "A developer on the two OpenPencils",
       "https://samwize.com/2026/12/19/trying-openpencil-as-a-free-design-mcp-tool/",
     ],
@@ -349,7 +349,7 @@ export const openpencil: AppGuide = {
     ],
     [
       "Is OpenPencil free for paid work?",
-      "**Yes.** The app is open source under a license that allows commercial use, with no limit on files. Its optional cloud plans add storage, more editors and AI credits.",
+      "**Yes, the open-source license allows paid work with no file limit.** Optional cloud plans add storage, editors and AI credits.",
       "OpenPencil compared with Figma",
       op + "overview/comparison/figma",
     ],

@@ -1,0 +1,372 @@
+{
+  "units": {
+    "rev:clips:title": {
+      "h": "a1ae251a32a4",
+      "t": "Agent-Native Clips 評測 2027：能取代 Loom 嗎？"
+    },
+    "rev:clips:desc": {
+      "h": "9c467c9094e0",
+      "t": "Agent-Native Clips 可免費剪輯螢幕錄影。看看什麼情況值得設定自己的儲存空間，以及什麼時候繼續使用 Loom 比較合適。"
+    },
+    "rev:clips:edition": {
+      "h": "b0c68745eb32",
+      "t": "評測日期：2026 年 12 月 · Beta 版 · 根據文件和公開程式碼"
+    },
+    "rev:clips:v.intro": {
+      "h": "c86a92e5a07f",
+      "t": "Agent-Native Clips 會錄下螢幕畫面，並建立可分享的頁面，供人留言和回應。**您可以免費剪輯錄影並設定密碼，但必須自行連接影片儲存空間。**我們是 Agent-Native Clips 的開發者；這篇評測根據文件和公開程式碼介紹 Beta 版。"
+    },
+    "rev:clips:v.good[0]": {
+      "h": "010ff3e107ae",
+      "t": "**剪掉的片段可以還原。**您可以在時間軸上調整剪輯的任一端，或重做編輯。"
+    },
+    "rev:clips:v.good[1]": {
+      "h": "45f0e7acbe5e",
+      "t": "**您可以選擇錄影的儲存位置。**連接提供免費方案的 Builder.io，或使用自己的儲存空間，例如 Amazon S3。"
+    },
+    "rev:clips:v.bad[0]": {
+      "h": "4ad74d62a088",
+      "t": "**新錄影預設為公開**，除非管理員變更設定。您可以限制只有團隊成員能觀看影片，也可以設為私人。"
+    },
+    "rev:clips:choice": {
+      "h": "e56f77099048",
+      "t": "免費、開源，並提供分享連結的 Loom 替代方案"
+    },
+    "rev:clips:reason": {
+      "h": "c2bc98a72769",
+      "t": "Agent-Native Clips 適合已達 Loom 25 部影片上限，或只付費使用 Loom 剪輯功能的人。**影片儲存空間必須自行連接。**"
+    },
+    "rev:clips:win.alt": {
+      "h": "45fe5ce1736e",
+      "t": "Agent-Native Clips 正在播放結帳流程介紹影片，影片下方列出章節，旁邊有兩則留言"
+    },
+    "rev:clips:headline": {
+      "h": "65868d0ad998",
+      "t": "Agent-Native Clips 用起來像 Loom 嗎？"
+    },
+    "rev:clips:body": {
+      "h": "dc32046ab616",
+      "t": "和 Loom 一樣，您可以錄下螢幕畫面、停止錄影，再傳送連結。**每段錄影都有自己的頁面**，讓觀看者回應，或在影片中的特定時間點留言。"
+    },
+    "rev:clips:result": {
+      "h": "471fdf5c6d15",
+      "t": "您可以免費在時間軸上剪輯和分割錄影。儲存空間和 AI 功能可能需要額外付費。"
+    },
+    "rev:clips:snag": {
+      "h": "026eb110208c",
+      "t": "我們找不到專門用來錄製螢幕畫面的 Clips 手機應用程式；它的版本說明只提到可以在 Agent-Native 行動應用程式中錄製相機影片。"
+    },
+    "rev:clips:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:clips:tradeoff": {
+      "h": "ea55eb9ab2af",
+      "t": "Loom 會替您儲存影片。**Clips 可免費剪輯錄影並設定密碼。**\n\n免費的 Chrome 擴充功能可以在錯誤回報中加入瀏覽器記錄。Loom 會對這些功能收費。\n\nLoom 的所有方案都會產生逐字稿。Clips 會先嘗試在您的裝置上轉錄，必要時再使用 AI 點數。"
+    },
+    "rev:clips:takeaway": {
+      "h": "bcffea5511ca",
+      "t": "**如果您已達 Loom 25 部影片上限，或只付費使用剪輯功能，可以試試 Agent-Native Clips。**先錄製一段常見的操作流程介紹，確認可以下載後，再移轉您的影片庫。\n\n**如果您用手機錄影，或希望有人替您處理儲存空間，就繼續使用 Loom。**如果團隊仰賴逐字稿，請先用自己的錄音測試 Clips，再決定是否要換用。"
+    },
+    "rev:clips:feedback": {
+      "h": "1ed9e2ef435b",
+      "t": "我們對 Loom 功能和方案的說明，來自 ScreenOtter 於 2026 年 12 月 10 日發布的評測。ScreenOtter 製作競品錄影工具，作者曾透過試用方案測試 Loom。我們沒有自行查閱 Loom 的價目表。評測 Agent-Native Clips 時，我們參考了其公開文件和程式碼。我們沒有使用 Loom 帳戶。我們是 Agent-Native Clips 的開發者。"
+    },
+    "rev:clips:method[0][0]": {
+      "h": "393e5634c60f",
+      "t": "我們給 Loom 的開發評分為 D。根據我們在 2026 年 12 月 22 日查看的版本更新清單，從 2025 年 12 月到 2026 年 11 月這 12 個月中，只有 3 個月推出了網頁版或 Mac 版更新。"
+    },
+    "rev:clips:method[1][0]": {
+      "h": "371f8008b5c6",
+      "t": "我們沒有評估 Loom 的自訂功能。"
+    },
+    "rev:clips:method[2][0]": {
+      "h": "67630964cf26",
+      "t": "我們使用 Ubuntu 24.04 上的 Chrome 159，在 Clips Beta 版的檔案讀取器中開啟 10 個已發布的 MP4 檔案。每個檔案的畫面寬度和高度、片長及三個預覽影格都相符。"
+    },
+    "rev:clips:method[3][0]": {
+      "h": "be94bf11e28a",
+      "t": "我們沒有測試音訊、上傳功能或 Loom 連結。"
+    },
+    "rev:clips:compat.heading": {
+      "h": "0be83887a7ca",
+      "t": "我可以把 Loom 影片移到 Agent-Native Clips 嗎？"
+    },
+    "rev:clips:compat.body": {
+      "h": "d77a8b4b1544",
+      "t": "如果 Clips 只能嵌入 Loom 影片，無法將 MP4 複製到您的儲存空間，**請保留 Loom 中的原始影片**。"
+    },
+    "rev:clips:compat.evidence": {
+      "h": "f7f318181c2e",
+      "t": "從 Loom 匯入"
+    },
+    "rev:clips:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "匯入內容"
+    },
+    "rev:clips:compat.table.takeaway": {
+      "h": "8156762732b0",
+      "t": "從 Loom 移除任何內容前，請先確認匯入的 Loom 連結是否已將 MP4 複製到您的儲存空間，還是只嵌入了播放器。"
+    },
+    "rev:clips:compat.table.caption": {
+      "h": "7bf5af2e74f3",
+      "t": "Clips 的 Beta 版檔案讀取器成功開啟了我們測試的 10 段已發布螢幕錄影。這些 MP4 來自 Microsoft 的 VS Code 文件，不是 Loom。上方列出的 Loom 選項來自其文件，我們沒有實際測試。"
+    },
+    "rev:clips:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:clips:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "rev:clips:compat.table.row[0].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "文件有說明，尚未測試"
+    },
+    "rev:clips:compat.table.row[0].c[1]": {
+      "h": "1033f408ca53",
+      "t": "貼上公開的 Loom 網址後，會將可下載的 MP4 複製到您連接的儲存空間。"
+    },
+    "rev:clips:compat.table.row[1].c[0]": {
+      "h": "e5899ff42cd8",
+      "t": "只嵌入影片（文件有說明）"
+    },
+    "rev:clips:compat.table.row[1].c[1]": {
+      "h": "8f3b5195c1cb",
+      "t": "影片會直接從 Loom 播放，不會複製到 Clips，因此無法在 Clips 中編輯。"
+    },
+    "rev:clips:compat.table.row[2].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "文件有說明，尚未測試"
+    },
+    "rev:clips:compat.table.row[2].c[1]": {
+      "h": "8db1eac2f209",
+      "t": "會將公開的逐字稿和影片一併匯入。"
+    },
+    "rev:clips:story:fix-a-mistake.heading": {
+      "h": "088d5463de6a",
+      "t": "我可以剪掉開頭或結尾的失誤片段嗎？"
+    },
+    "rev:clips:story:fix-a-mistake.b[0].t[0]": {
+      "h": "5148f48c79dc",
+      "t": "**可以，而且剪輯免費。**剪掉的片段會以灰色顯示在時間軸上，您可以將它們還原。Loom 的剪輯功能需要付費。"
+    },
+    "rev:clips:story:fix-a-mistake.b[1].t[0]": {
+      "h": "657f4b32ea5c",
+      "t": "**剪輯只會改變播放內容。**剪掉的片段仍留在原始檔案中，因此如果裡面顯示私人資訊，請匯出編輯後的影片、檢查內容，再上傳一份新的影片分享。"
+    },
+    "rev:clips:story:fix-a-mistake.b[2].t[0]": {
+      "h": "375ad65be041",
+      "t": "編輯器仍是預覽功能，需要手動開啟。"
+    },
+    "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
+      "h": "1bfc7d95b343",
+      "t": "Agent-Native Clips 編輯器，時間軸上錄影的開頭和結尾片段呈灰色"
+    },
+    "rev:clips:story:hide-private-details.heading": {
+      "h": "7300bf7f996b",
+      "t": "我可以遮住錄影中的電子郵件地址嗎？"
+    },
+    "rev:clips:story:hide-private-details.b[0].t[0]": {
+      "h": "3aaab2f0c96c",
+      "t": "**您可以在上面畫一個模糊方框，但只這樣做還不夠。**將模糊效果套用到影片之前，影片仍會顯示所有內容，Clips 也會提醒您這一點。"
+    },
+    "rev:clips:story:hide-private-details.b[1].t[0]": {
+      "h": "fd633a4ba625",
+      "t": "套用模糊效果會建立新影片，並永久刪除原始影片，因此請先確認方框遮住每個地址。分享前請觀看完成的影片。"
+    },
+    "rev:clips:story:hide-private-details.b[2].t[0]": {
+      "h": "33443883e01e",
+      "t": "如果可以，請在錄影前先遮住私人資訊。"
+    },
+    "rev:clips:story:hide-private-details.b[3].img[0].alt": {
+      "h": "498306d267c1",
+      "t": "Agent-Native Clips 編輯器在三個電子郵件地址上方加了模糊方框，並提醒使用者套用模糊效果前影片仍會顯示所有內容"
+    },
+    "rev:clips:story:who-can-watch.heading": {
+      "h": "00a260dd1407",
+      "t": "誰可以觀看我的錄影？"
+    },
+    "rev:clips:story:who-can-watch.b[0].t[0]": {
+      "h": "e9d039f09ee2",
+      "t": "**知道連結的人都能觀看，除非您或管理員變更設定。**傳送連結前，請先開啟 Share。"
+    },
+    "rev:clips:story:who-can-watch.b[1].t[0]": {
+      "h": "c72546d73945",
+      "t": "您可以在那裡透過電子郵件邀請他人、限制只有團隊成員能觀看影片，或免費設定密碼。"
+    },
+    "rev:clips:story:who-can-watch.b[2].img[0].alt": {
+      "h": "eebeee7852e5",
+      "t": "Agent-Native Clips 的分享選項，設定為知道連結的人都能觀看，並顯示密碼開關"
+    },
+    "rev:clips:story:comments.heading": {
+      "h": "babda53c3f4c",
+      "t": "別人可以在影片中的特定時間點留言嗎？"
+    },
+    "rev:clips:story:comments.b[0].t[0]": {
+      "h": "86b856cf2627",
+      "t": "**可以。每則留言都會標記在錄影中的相應位置**，對方不必描述自己指的是哪個時間點。"
+    },
+    "rev:clips:story:comments.b[1].t[0]": {
+      "h": "9eddce7efb28",
+      "t": "時間軸上的標記會顯示留言位置，您也可以將每則留言標示為已解決。我們沒有實際測試新增留言。"
+    },
+    "rev:clips:story:comments.b[2].img[0].alt": {
+      "h": "45fe5ce1736e",
+      "t": "Agent-Native Clips 正在播放結帳流程介紹影片，影片下方列出章節，旁邊有兩則留言"
+    },
+    "rev:clips:qa[0][0]": {
+      "h": "8e912913775e",
+      "t": "Agent-Native Clips 免費嗎？"
+    },
+    "rev:clips:qa[0][1]": {
+      "h": "3d613bbb6fa2",
+      "t": "**應用程式免費，但儲存空間和 AI 功能可能需要付費。**您可以連接提供免費方案的 Builder.io，或使用自己的儲存空間。逐字稿和摘要可能會使用 AI 點數。"
+    },
+    "rev:clips:qa[0][2]": {
+      "h": "8b78c2dc025a",
+      "t": "在 Clips 設定儲存空間"
+    },
+    "rev:clips:qa[1][0]": {
+      "h": "7867c68be30b",
+      "t": "Agent-Native Clips 已經完成了嗎？"
+    },
+    "rev:clips:qa[1][1]": {
+      "h": "981aa7fba93f",
+      "t": "**還沒，目前仍在 Beta 版**，使用時可能會遇到一些不完善之處。請先錄一段短片並確認結果，再將它用於重要工作。"
+    },
+    "rev:clips:qa[1][2]": {
+      "h": "fbcab94a5f1f",
+      "t": "Clips 在公開程式碼中的狀態"
+    },
+    "rev:clips:qa[2][0]": {
+      "h": "99d3674275a7",
+      "t": "Agent-Native Clips 能在 Windows 和 Linux 上使用嗎？"
+    },
+    "rev:clips:qa[2][1]": {
+      "h": "1779914fabc9",
+      "t": "**可以，Clips 有這兩種系統的桌面應用程式。** Linux 應用程式可以錄製麥克風，但無法錄下電腦本身的聲音。"
+    },
+    "rev:clips:qa[2][2]": {
+      "h": "d6780072b774",
+      "t": "Linux 應用程式目前還不能做什麼"
+    },
+    "rev:clips:qa[3][0]": {
+      "h": "81708db45e9d",
+      "t": "沒有帳號的人也能觀看嗎？"
+    },
+    "rev:clips:qa[3][1]": {
+      "h": "870cd893d656",
+      "t": "**可以。** 除非管理員變更設定，否則新錄影預設為公開。分享前請先查看「Share」面板。您可以設定密碼或限制團隊成員存取。"
+    },
+    "rev:clips:qa[3][2]": {
+      "h": "333a1d661736",
+      "t": "在 Clips 中分享"
+    },
+    "rev:clips:qa[4][0]": {
+      "h": "3734f2ca669f",
+      "t": "錄影時間有上限嗎？"
+    },
+    "rev:clips:qa[4][1]": {
+      "h": "4ebc0cf98eb5",
+      "t": "**我們沒有找到固定的時間上限，但您的儲存空間可能有限制。** Clips 的版本資訊提到過超過五分鐘的錄影。我們還沒試過長時間錄影，因此建議先測試完整長度的錄影和下載，再依賴這項功能。"
+    },
+    "rev:clips:qa[4][2]": {
+      "h": "8b78c2dc025a",
+      "t": "在 Clips 中設定儲存空間"
+    },
+    "rev:clips:qa[5][0]": {
+      "h": "9e4ae6696d60",
+      "t": "我可以變更 Agent-Native Clips 的運作方式嗎？"
+    },
+    "rev:clips:qa[5][1]": {
+      "h": "d346ae3e6315",
+      "t": "**可以。** 例如，Copy chapters 模組會將章節時間和名稱複製到剪貼簿。"
+    },
+    "rev:clips:qa[5][2]": {
+      "h": "7058f36dca49",
+      "t": "Clips 的 Copy chapters"
+    },
+    "rev:clips:note:length": {
+      "h": "3351c9a2d0f5",
+      "t": "Loom 免費方案可錄製 25 部影片，每部最多五分鐘。Clips 可錄製更久；使用已連結的儲存空間時，我們沒有發現 25 部影片的上限。我們還沒試過長時間錄影。"
+    },
+    "rev:clips:note:record": {
+      "h": "c9bddef404d7",
+      "t": "Clips 可以將您的網路攝影機畫面疊在正在錄製的螢幕畫面上。"
+    },
+    "rev:clips:note:comments": {
+      "h": "5c66565ec7dd",
+      "t": "兩款應用程式都能在影片的特定時間點留言。我們沒有試用留言功能。"
+    },
+    "rev:clips:note:viewers": {
+      "h": "dbba4829b77d",
+      "t": "Clips 會將 AI 應用程式的觀看次數與一般使用者的觀看次數分開計算。"
+    },
+    "rev:clips:note:linux": {
+      "h": "87789b3eda93",
+      "t": "Loom 有 Chrome 擴充功能，但沒有 Linux 應用程式。在 Linux 上，Clips 可以錄製麥克風，但無法錄下電腦本身的聲音。"
+    },
+    "orig:loom:plans": {
+      "h": "4b93d7ac02b7",
+      "t": "Loom Starter 免費，每人可錄製 25 部影片，每部螢幕錄影最多五分鐘。Business 每人每月 $18，提供無限影片、剪輯、密碼保護和下載功能。Business + AI 售價 $24，另提供摘要、章節和自動清理功能。年繳最高可省 17%。美國價格，查詢日期為 2026 年 12 月。"
+    },
+    "orig:loom:guideLink": {
+      "h": "ba09cd9b605e",
+      "t": "查看 Loom 免費替代方案"
+    },
+    "orig:loom:ifLink": {
+      "h": "5b26399dcf23",
+      "t": "前往 Loom 網站查看"
+    },
+    "orig:loom:ch[0].fit": {
+      "h": "ad810de857d2",
+      "t": "適合長時間錄影和直播，並將內容儲存在自己的電腦上"
+    },
+    "orig:loom:ch[1].fit": {
+      "h": "1955102a41cf",
+      "t": "適合製作課程和教學影片"
+    },
+    "gr:reviews/clips:Agent-Native Clips:Performance.s": {
+      "h": "ef684bf5150c",
+      "t": "上傳、影片處理和轉錄所需的時間，會受網路和伺服器流量影響，而我們無法讓 Loom 和 Agent-Native Clips 的流量條件一致。"
+    },
+    "gr:reviews/clips:Agent-Native Clips:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/clips:Agent-Native Clips:User feedback.s": {
+      "h": "6c055688d199",
+      "t": "我們沒有找到近期由 Agent-Native 團隊以外的人提供的第一手回報。"
+    },
+    "gr:reviews/clips:Agent-Native Clips:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報數量太少"
+    },
+    "gr:reviews/clips:Loom:Compatibility.s": {
+      "h": "fdc1f523ea9c",
+      "t": "我們沒有 Loom Business 付費方案，因此無法下載錄影並上傳編輯後的版本進行比較。"
+    },
+    "gr:reviews/clips:Loom:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/clips:Loom:Performance.s": {
+      "h": "ef684bf5150c",
+      "t": "上傳、影片處理和轉錄所需的時間，會受網路和伺服器流量影響，而我們無法讓 Loom 和 Agent-Native Clips 的流量條件一致。"
+    },
+    "gr:reviews/clips:Loom:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/clips:Cap:Performance.s": {
+      "h": "e391b8d88106",
+      "t": "Cap 會在您的電腦上錄影，Loom 會將影片儲存在自己的伺服器上，而 Clips 使用您自行連接的儲存空間。因此，等待時間反映的是連線和儲存空間的狀況，而非應用程式本身。"
+    },
+    "gr:reviews/clips:Cap:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    }
+  }
+}

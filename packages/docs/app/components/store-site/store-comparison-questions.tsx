@@ -293,7 +293,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I send a PhotoCraft file to someone who uses Photoshop?",
-      "**Send a PSD and a reference image.** The PSD gives your colleague layers to edit. A PNG gives them a way to spot a shifted headline or a change in color before they start.",
+      "**Send a PSD and a reference image.** The PSD gives your colleague editable layers, while a PNG helps them spot a shifted headline or a color change.",
       "See the travel poster",
       "#template-test",
     ],
@@ -305,7 +305,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I change a mask after reopening a project?",
-      "**Yes.** In PhotoCraft’s Mac app, we reopened a saved project and painted on the same mask again. If the canvas looks out of date, reopen the project to refresh it.",
+      "**Yes, we reopened a saved project on the Mac and painted on the same mask.** Reopen the project if the canvas looks out of date.",
       "See how the editors compare",
       "#interface",
     ],
@@ -317,7 +317,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I swap the picture inside a Smart Object?",
-      "**Yes, in the layered poster we tried.** In PhotoCraft’s Mac app, one swap updated both copies and kept the mask and blur. If the picture is bent into a shape, such as a waving flag, PhotoCraft can put the new one in flat with no warning. Keep Photoshop for those files.",
+      "**Yes, one swap on the Mac updated both copies in our poster and kept the mask and blur.** Keep Photoshop for warped pictures such as waving flags, because PhotoCraft can flatten the replacement without warning.",
       "See how the features compare",
       "#matrix",
     ],

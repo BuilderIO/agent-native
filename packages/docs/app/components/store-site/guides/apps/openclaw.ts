@@ -21,7 +21,7 @@ export const openclaw: AppGuide = {
       "**You can read and edit its memory.** OpenClaw keeps notes in files you control, so you can track changes in version control.",
     ],
     bad: [
-      "**“Ask me” still allows working-folder edits.** Documented behavior lets it modify files in its working folder, and scheduled jobs need separate permission checks.",
+      "**“Ask me” still allows working-folder edits.** It can modify files there, and scheduled jobs need separate permission checks.",
       "**You maintain the machine and updates.** Scheduled jobs need a computer that stays on, and one user who gave up reported “every update something broke.”",
       "**You do the finishing yourself.** Manus includes on-screen slide and website editors, while we found no equivalent visual editor in OpenClaw’s documentation.",
     ],
@@ -48,7 +48,7 @@ export const openclaw: AppGuide = {
   snag: "We couldn’t find a similar editor in OpenClaw’s documentation. If you often make the final changes by hand, Manus is the better fit.",
   comparison: "Features: can OpenClaw replace Manus?",
   tradeoff:
-    "The edition Get installs turns off schedules and chat apps, while OpenClaw’s own download includes both. Manus’s documentation also shows how to edit slides and websites in the app, but we couldn’t find a comparable editor in OpenClaw’s guide.",
+    "**The edition Get installs turns schedules and chat apps off; OpenClaw’s own download includes both.** Manus documents editing slides and websites in the app, but no comparable editor appears in OpenClaw’s guide.",
   compatibility: {
     heading: "Can you bring your work from Manus?",
     table: {
@@ -80,7 +80,7 @@ export const openclaw: AppGuide = {
         },
       ],
     },
-    body: "Check permissions and read any third-party skill before turning it on, and test one recurring routine before moving the rest.",
+    body: "**Check permissions and read any third-party skill** before turning it on, and test one recurring routine before moving the rest.",
     evidence: {
       label: "How OpenClaw skills work",
       href: "https://docs.openclaw.ai/tools/skills",
@@ -159,7 +159,7 @@ export const openclaw: AppGuide = {
     {
       kind: "story",
       id: "schedules",
-      heading: "Can OpenClaw do a job every week without being asked?",
+      heading: "Can it run a weekly job on its own?",
       blocks: [
         {
           text: [
@@ -312,7 +312,7 @@ export const openclaw: AppGuide = {
     ],
     [
       "Does OpenClaw cost anything?",
-      "The app is free. Hosted models can charge by use. One person reported about 25¢ a week for small chores after about $10 to set up. Another reported spending about $500 on the first day. Try one job and check the bill before you put it on a schedule.",
+      "The app is free; hosted models can charge by use. One person reported about 25¢ a week for small chores after about $10 to set up, another about $500 on the first day, so try one job and check the bill before scheduling it.",
       "The 25¢ a week report",
       "https://news.ycombinator.com/item?id=50891691",
     ],

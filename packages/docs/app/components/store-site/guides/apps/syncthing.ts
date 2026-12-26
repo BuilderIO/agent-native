@@ -38,7 +38,7 @@ export const syncthing: AppGuide = {
   snag: "For someone who just wants to read a PDF, pairing devices is a lot to ask.",
   comparison: "Features",
   tradeoff:
-    "Dropbox says it keeps an online copy you can reach from another computer. Syncthing lets you decide which devices store each folder and which can send changes back.",
+    "Dropbox says it keeps an online copy you can reach from another computer. **Syncthing lets you decide which devices store each folder** and which can send changes back.",
   compatibility: {
     heading: "Moving a folder from Dropbox",
     table: {
@@ -223,8 +223,11 @@ export const syncthing: AppGuide = {
         },
         {
           text: [
-            "If you delete a photo on your desktop, look for it on the laptop. The laptop can keep the photo if it had versioning on when the deletion arrived.\n\nThe desktop won’t save a copy of its own deletion.",
+            "If you delete a photo on your desktop, look for it on the laptop. The laptop can keep the photo if it had versioning on when the deletion arrived.",
           ],
+        },
+        {
+          text: ["The desktop won’t save a copy of its own deletion."],
         },
         {
           text: [

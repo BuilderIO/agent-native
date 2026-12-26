@@ -4,7 +4,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dropboxAlternatives: AlternativesGuide = {
   slug: "dropbox",
-  lead: "Save a photo to Dropbox and you can open it on a borrowed computer or send a client a link. **Nextcloud** does that too, but you run the server yourself or pay a company to run it. If all you need is the same folder on your own laptop and desktop, **Syncthing** does that for free without a server.",
+  lead: "Save a photo to Dropbox and you can open it on a borrowed computer or send a client a link. **Nextcloud** does that too, but **you run the server yourself or pay a company to run it**. If all you need is the same folder on your own laptop and desktop, **Syncthing** does that for free without a server.",
   overview:
     "**Where will your photos be when your laptop is off?** Dropbox keeps an online copy after you upload them. Nextcloud keeps one on your server, at home or with a hosting company. Syncthing’s documentation says your devices exchange files with each other, so another device needs a copy before you shut down.",
   original: {
@@ -250,7 +250,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           },
           {
             q: "How much control do you get over what syncs where?",
-            a: "**Plenty, folder by folder.** You choose which devices get each folder, and a .stignore file skips files within one. A receive-only folder takes updates without sending your edits back. With two copies of Syncthing 2.2.0 on one Mac, our new draft was still missing from the other copy eleven seconds later. What you can’t do is see a file in Finder and download it only when you open it, as Dropbox’s online-only files allow.",
+            a: "**Plenty, folder by folder.** You choose which devices get each folder, and a .stignore file skips files within one. A receive-only folder takes updates without sending your edits back. With two copies of Syncthing on one Mac, our new draft was still missing from the other copy eleven seconds later. What you can’t do is see a file in Finder and download it only when you open it, as Dropbox’s online-only files allow.",
             sources: [
               [
                 "Syncthing on ignoring files",
@@ -267,7 +267,7 @@ export const dropboxAlternatives: AlternativesGuide = {
     },
     "google-drive": {
       intro:
-        "Google Drive is Google’s online storage for files, in the same Google Account as Gmail and Google Photos. All 17 files we uploaded came back unchanged, including the two in a subfolder.",
+        "Google Drive is Google’s online storage for files, in the same Google Account as Gmail and Google Photos. Files we uploaded came back unchanged, including the ones in a subfolder.",
       review: {
         intro:
           "**Google Drive suits you if you want a link anyone can open and a copy online, without running a server.**",

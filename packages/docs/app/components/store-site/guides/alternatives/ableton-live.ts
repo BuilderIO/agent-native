@@ -9,9 +9,9 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
   ],
-  lead: "**Ableton Live is still the studio to keep if you piece vocals together from multiple takes or rely on VST instruments on stage.** For free beat-making or sketching melodies, **openDAW** and **Helio** each replace part of it, though neither can open a Live Set: openDAW refuses the file, and Helio’s source has no .als loader.",
+  lead: "**Ableton Live is still the studio to keep if you piece vocals together from multiple takes** or rely on VST instruments on stage. If you mostly build beats, openDAW does that for free, and Helio is a calmer place to write a tune. Neither opens a Live Set.",
   overview:
-    "**openDAW** puts a timeline, mixer and loop launcher in a browser tab with built-in instruments. **Helio** focuses on writing melodies and chords on a scale-lit grid. Moving parts out of a Live Set means exporting audio clips for openDAW or MIDI notes to rewrite in Helio.",
+    "openDAW is the closer match, with a timeline, a mixer, a loop launcher and its own instruments, but **it can’t load your VST plug-ins**. Helio is for melodies and chords, and can’t record a voice or guitar. To move a song to either one, export its parts from Live as audio or MIDI.",
   original: {
     intro:
       "Ableton Live is a music studio for Mac and Windows that doubles as a stage instrument. **Its famous trick is Session View**, a grid of loops you can fire off in any order without ever stopping the beat.",
@@ -93,22 +93,22 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   apps: {
     opendaw: {
       intro:
-        "openDAW puts a timeline, mixer, loop launcher and built-in instruments in a browser tab.",
+        "openDAW is a free music studio with a timeline, a mixer, a loop launcher and its own instruments. **It suits people who make beats and don’t own many plug-ins.**",
       unique:
-        "**Two people can work on the same song.** The openDAW manual describes live rooms on the website. The Agent-Native version keeps projects on your computer and leaves out live rooms.",
+        "**Two people can work on the same song.** openDAW’s manual describes live rooms, where you share a project as you work. They’re only on its website, not in the edition Get installs.",
       good: "openDAW gives you a proper timeline, a mixer, a generous set of instruments and effects, loop launching and automation that reaches even the tempo. You can **save a finished mix as audio**.",
-      bad: "**openDAW uses WebCLAP plug-ins instead of VSTs.** Export parts that rely on a VST synth as audio before moving them. The Agent-Native version can’t use a microphone or a MIDI keyboard.",
+      bad: "**openDAW uses WebCLAP plug-ins instead of VSTs.** Export parts that rely on a VST synth as audio before moving them. You also need its website to record a microphone or a MIDI keyboard.",
       slides: [clipSlide(opendawPlay)],
       review: {
         intro:
-          "openDAW is the closer free match to Live’s beat-making and mixing workflow, though the Agent-Native version leaves out microphones, MIDI keyboards and live rooms that the website version offers.",
+          "openDAW is the closer free match if you launch clips in Live and mix on a timeline. Use its website if you want to record or work with someone else, because the edition Get installs needs developer tools and leaves both out.",
         good: [
           "**Its built-in sounds are a real starting point.** One user praised its instruments, especially the physical modelling synthesis, so you can build a drum pattern and bass line without hunting for extras.",
-          "**Two people can edit one song on the website.** openDAW’s manual describes live rooms for collaborating in the browser.",
+          "**You can sketch and mix in the same project.** Launch clips until the parts work together, arrange them on the timeline and save the mix as audio.",
           "**Tempo isn’t locked.** Its manual covers tempo automation to speed up a chorus or slow down an ending.",
         ],
         bad: [
-          "**The website and Agent-Native editions keep separate copies.** You can save a song as an .odb bundle in both, but we haven’t checked whether it opens with its sounds on another Mac. The Agent-Native version blocks microphones, MIDI keyboards and live rooms.",
+          "**Your songs don’t follow you between editions.** The website and the edition Get installs keep separate copies. You can save a song as an .odb bundle, but we haven’t checked whether it opens with its sounds on another Mac.",
           "**Your VST synths stay in Live.** openDAW uses browser WebCLAP plug-ins instead of VSTs, so parts that depend on a VST need exporting as audio first.",
           "**Heavy modulation gets cluttered.** One contributor noted that its global modulation page becomes hard to sort through once you have 20 modulators.",
         ],
@@ -156,8 +156,8 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       intro:
         "Helio puts the melody, bass and chords on one grid. **The notes in your scale light up**, so you can see where the parts fit together.",
       unique:
-        "**A saved version keeps the first ending.** Versions save as you write, so a changed ending can be revisited later.",
-      good: "Helio shows you the notes in your scale and lets you save versions as you write. **You can start on a phone** and move the file to a computer yourself.",
+        "**You can go back to an earlier version of the song.** Save one before you try a bolder ending, and yesterday’s is still there if you liked it better.",
+      good: "Helio shows you the notes in your scale and lets you save versions as you write. **You can also start on a phone**, though you’ll have to move the file to your computer yourself.",
       bad: "**Helio can’t record a voice or guitar.** It can repeat a passage while you write, but you can’t launch groups of clips as you can in Live.",
       slides: [
         {
@@ -258,7 +258,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "No .als loader in its code" },
             { status: "partial", text: "MIDI for parts to rewrite" },
-            "Helio 3.18’s code opens .helio and MIDI files, and we found no Live Set reader. We built the app on a Mac but didn’t have a verified empty Live Set to try. Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio for use in an app such as openDAW.",
+            "Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio and use it in an app such as openDAW.",
           ],
         },
       ],

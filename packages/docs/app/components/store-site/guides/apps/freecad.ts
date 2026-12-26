@@ -11,13 +11,13 @@ export const freecad: AppGuide = {
   title: "FreeCAD review: Can it replace SOLIDWORKS?",
   description:
     "FreeCAD is a free, open-source CAD app for new parts, assemblies and milling jobs. Opening a customer’s SOLIDWORKS part is the harder side, so ask for STEP first.",
-  edition: "Tested December 2026 · FreeCAD 26.3.0 on Linux (Debian 13.7)",
+  edition: "Tested December 2026",
   choice: "A free, open-source alternative to SOLIDWORKS for mechanical design",
   reason:
     "FreeCAD is a good fit for designing parts you expect to resize. The harder question is whether your next revision starts from a FreeCAD sketch or a customer’s SOLIDWORKS file.",
   verdict: {
     intro:
-      "**Start in FreeCAD if you control the design.** You can link dimensions, check how parts fit and plan cuts in the same app. For a supplier’s existing SOLIDWORKS part, agree on what needs to stay editable before you accept a STEP copy.",
+      "**FreeCAD is a free 3D design app for people who want to model parts, check the fit and plan milling cuts in one place.** If a supplier expects you to edit a SOLIDWORKS sketch, ask whether they can accept a STEP model instead.",
     good: [
       "**Make several sizes from one design.** A spreadsheet can control a part’s thickness while its recess and threaded holes stay in place.",
       "**Show someone how it goes together.** Save a view with the parts pulled clear, and you can bring it back after closing the assembly.",
@@ -27,7 +27,7 @@ export const freecad: AppGuide = {
       "**Ask for STEP, then check the shape.** FreeCAD refused our SOLIDWORKS valve twice. In a separate scripted check, FreeCAD called a motor’s shape valid but gave it a negative volume when we reopened the STEP copy.",
       "**Check the part as well as the number.** When we reopened a motor mount we’d changed, the new dimension was still there but a rounded edge had lost its reference. When we opened an older FreeCAD part, the conversion failed before we could edit it.",
       "**Allow time to set up sheet metal tools.** When FreeCAD’s Addon Manager couldn’t load its catalog, we had to install the free SheetMetal add-on and a Python package separately.",
-      "**On a Mac, FreeCAD 26.3.0 crashed once in four attempts to double the size of a 4,000-part model.** The retry succeeded.",
+      "**Save before resizing a large model.** FreeCAD crashed when we scaled one on a Mac, although the retry succeeded.",
     ],
   },
   window: {
@@ -65,7 +65,7 @@ export const freecad: AppGuide = {
     "**FreeCAD can take a new design well beyond the sketch.** You can make moving joints, draw the part and plan milling cuts. SOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place.",
   performance: solidworksPerformance.summary,
   compatibility: {
-    heading: "Can I send an edited part back to someone using SOLIDWORKS?",
+    heading: "Can I return an edited part to SOLIDWORKS?",
     table: {
       rowLabel: "What you bring",
       takeaway:
@@ -76,7 +76,7 @@ export const freecad: AppGuide = {
           app: "SOLIDWORKS part (.sldprt) in",
           cells: [
             { status: "missing", text: "Refused all 10 tried, opening only" },
-            "In a rerun on Linux, FreeCAD 26.3.0 opened none of 10 verified SOLIDWORKS parts without plugins. It opened our STEP control file. We didn’t try a native SOLIDWORKS assembly.",
+            "Ask for a STEP copy. None of our native parts opened, and we didn’t try a native assembly.",
           ],
         },
         {
@@ -102,7 +102,7 @@ export const freecad: AppGuide = {
         },
       ],
     },
-    body: "We haven’t opened a copy saved in FreeCAD in SOLIDWORKS, so ask the other person to check theirs before you rely on it.",
+    body: "We haven’t opened a copy saved in FreeCAD in SOLIDWORKS, so **ask the other person to check theirs** before you rely on it.",
     evidence: {
       label: "See the file formats FreeCAD supports",
       href: "https://wiki.freecad.org/Import_Export",
@@ -113,7 +113,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "resize-a-part",
       heading: "How easy is it to revise a part?",
-      body: "**FreeCAD works well for families of parts built from the same sketch.** Link a dimension to a spreadsheet and you can change sizes without redrawing the holes.\n\nIn our plate, the recess stayed put and the threaded holes still went all the way through. Switching sizes meant changing which cell controlled the thickness.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native part we tried, and we haven’t verified that sketches or assembly mates transfer.",
+      body: "**FreeCAD works well for families of parts built from the same sketch.** Link a dimension to a spreadsheet and you can change sizes without redrawing the holes.\n\nIn our plate, the recess stayed put and the threaded holes still went all the way through. Switching sizes meant changing which cell controlled the thickness.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native parts we tried, and we haven’t verified that sketches or assembly mates transfer.",
       images: [
         {
           label: "FreeCAD, constrained outline",
@@ -190,8 +190,11 @@ export const freecad: AppGuide = {
   takeaway:
     "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind. Before moving older FreeCAD designs, try changing a dimension and checking every feature that depends on it.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS.",
   feedback:
-    "An AI agent worked in FreeCAD 26.3.0’s own window on Linux for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats.",
+    "An AI agent worked in FreeCAD 26.3.0’s own window on Linux (Debian 13.7) for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats.",
   method: [
+    [
+      "In a separate opening check on Linux, FreeCAD 26.3.0 without plugins opened the STEP control file but none of 10 verified SOLIDWORKS parts.",
+    ],
     ["Seventeen passed the geometry checks."],
     [
       "The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks.",
@@ -223,7 +226,7 @@ export const freecad: AppGuide = {
     ],
     [
       "Why does a dimension change back when I edit it?",
-      "**Look for a formula driving it.** On a shaft support, a direct change to the pad length reverted twice in a script. We edited the spreadsheet cell instead. The part reopened at the new length.",
+      "**Check whether a formula sets the length.** In a scripted check on a shaft support, two direct edits to the pad length reverted, but changing the spreadsheet cell worked even after reopening.",
       "How FreeCAD expressions work",
       "https://wiki.freecad.org/Expressions",
     ],
@@ -241,7 +244,7 @@ export const freecad: AppGuide = {
     ],
     [
       "Can I use an existing STL or 3MF in FreeCAD?",
-      "**Yes, for moving a mesh.** We repositioned both kinds, saved FreeCAD copies and reopened them. A script checked coordinates and facet counts. We didn’t check whether a slicer would keep its print settings.",
+      "**Yes, if you need to reposition a mesh.** We moved both kinds and reopened the saved FreeCAD copies.\n\nA script checked the coordinates and facet counts. We didn’t check whether a slicer would keep its print settings.",
       "FreeCAD’s file formats",
       "https://wiki.freecad.org/Import_Export",
     ],

@@ -194,7 +194,12 @@ export const opencode: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, and the two desktop apps are alike here. Both makers say their apps show changed files beside the chat, let you comment on a line for the agent to fix, and include a browser.\n\n**Undo has gaps in both apps**, so commit your work before a big job.",
+            "Yes, and the two desktop apps are alike here. Both makers say their apps show changed files beside the chat, let you comment on a line for the agent to fix, and include a browser.",
+          ],
+        },
+        {
+          text: [
+            "**Undo has gaps in both apps**, so commit your work before a big job.",
           ],
         },
         {
@@ -294,7 +299,7 @@ export const opencode: AppGuide = {
         },
       ],
     },
-    body: "Before you let OpenCode change a real project, set separate permission rules for file edits and commands. The last matching rule wins.",
+    body: "Before you let OpenCode change a real project, **set separate permission rules for file edits and commands**. The last matching rule wins.",
     evidence: {
       label: "How OpenCode reads project instructions",
       href: "https://opencode.ai/docs/instructions/",

@@ -12,12 +12,12 @@ export const pitchAlternatives: AlternativesGuide = {
     },
     { text: "Open Slide picture: our Agent-Native version." },
   ],
-  lead: "**Keep Pitch if you need to know who read which slide.** DeckCraft edits PowerPoint files without tracking readers, and Open Slide publishes to your own site, though we couldn’t confirm whether it tracks readers.",
+  lead: "Choose DeckCraft to edit PowerPoint files or **Open Slide to publish a new talk on your own site**. Stay with Pitch if several people need to edit at once or you rely on knowing which slides a client read.",
   overview:
-    "**DeckCraft** is for people with PowerPoint decks to keep working on. **Open Slide** is for people who already work with an AI coding agent and want the deck as files they keep.",
+    "**DeckCraft is for people with PowerPoint decks to keep working on.** Open Slide is for people who already work with an AI coding agent and want the deck as files they keep.",
   original: {
     intro:
-      "Pitch is an online presentation app for teams that send decks to investors, clients and partners.",
+      "Pitch is an online presentation app **for teams that send decks to investors, clients and partners**.",
     slides: [
       {
         src: "/store-preview/guides/pitch/galaxy-pitch.webp",
@@ -58,7 +58,7 @@ export const pitchAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I get my decks out of Pitch if I leave?",
-          a: "**Yes, one at a time.** PDF works on every plan, with a small watermark on the free one. PowerPoint needs a paid plan, so check that yours includes it. Animations are lost, and videos you uploaded turn into still pictures.",
+          a: "**Yes, one at a time.** Every plan allows PDF export, with a small watermark on the free plan.\n\nPowerPoint export requires a paid plan. Animations disappear and uploaded videos become still pictures.",
           sources: [
             [
               "Pitch on PDF export",
@@ -97,7 +97,7 @@ export const pitchAlternatives: AlternativesGuide = {
     deckcraft: {
       keepsWindow: true,
       intro:
-        "DeckCraft edits PowerPoint files. The pictures show the Mac app. Get installs the web edition, which can’t use your computer’s fonts to match a company template.",
+        "DeckCraft is a free editor for existing PowerPoint decks. The version Get installs **can’t use your computer’s fonts**, so check company templates carefully.",
       slides: [
         {
           src: "/store-preview/apps/deckcraft-clip.webp",
@@ -166,7 +166,7 @@ export const pitchAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Claude or ChatGPT build decks in DeckCraft?",
-            a: "**An outside agent can, if you connect one.** DeckCraft’s makers say an AI agent can use every button through MCP, a common way to connect AI to other apps. There’s no assistant built in.",
+            a: "**You can connect an external coding agent.** DeckCraft has no built-in assistant, but its makers say agents can use every button through an MCP connection.",
             sources: [
               [
                 "DeckCraft on agents, the CLI and MCP",
@@ -189,7 +189,7 @@ export const pitchAlternatives: AlternativesGuide = {
     },
     openslide: {
       intro:
-        "Open Slide is free and suits new decks. Edit by hand in Agent-Native or use the terminal edition for an AI draft.",
+        "Open Slide is free and suits new decks. Edit by hand in Agent-Native or **use the terminal edition for an AI draft**.",
       slides: [
         clipSlide(openslideDeck),
         clipSlide(openslideNotes),
@@ -201,7 +201,7 @@ export const pitchAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Open Slide suits people who already work with Claude Code or Codex, and its AI side needs the terminal version, not the one Get installs.",
+          "**Open Slide suits new talks and custom designs.** Edit by hand in Agent-Native or use the terminal edition to draft slides with Claude Code or Codex.",
         good: [
           "**Your deck is yours as files.** The terminal version saves it as a folder, so you can keep earlier drafts and publish the one you like on your own site.",
           "**You can hand over a list of edits at once.** Open Slide’s documentation says that in the terminal version you pin notes to slides and your agent works through them together.",
@@ -301,7 +301,7 @@ export const pitchAlternatives: AlternativesGuide = {
       caption:
         "Pitch itself imports widescreen PPTX files only, and parts can go missing: our NASA cover lost its telescope picture and its black background turned cream.",
     },
-    body: "**Only DeckCraft gives old Pitch decks somewhere to go, and only through a PowerPoint export on a paid Pitch plan.** Expect to redo animations and replace uploaded videos, which come across as still pictures.",
+    body: "**Keep the original in Pitch.** A paid Pitch plan can export a PowerPoint file for DeckCraft, but we haven’t tested that transfer.\n\nExpect to redo animations and replace uploaded videos, which become still pictures. Open Slide can’t import the exported deck.",
     evidence: {
       label: "Pitch on PowerPoint export",
       href: "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",

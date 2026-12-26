@@ -33,19 +33,19 @@ export const svgedit: AppGuide = {
   ],
   verdict: {
     intro:
-      "SVG-Edit is a free editor that runs in your browser and changes SVG files, the kind often used for icons and logos on websites. **It’s made for small repairs**: a wrong color, a wobbly curve, a typo. You’ll learn it quickly, but you’ll also reach the end of it quickly.",
+      "SVG-Edit is a free browser editor for repairing icons, logos and diagrams. **Use it to change a color, adjust a curve or fix a typo**, and choose a fuller drawing app to build a logo from scratch.",
     good: [
-      "**You can fix a single color.** Open an SVG with Open to recolor one shape without changing the others.",
-      "**The code is one button away.** Press SVG at the top, change a number or a color, choose Apply Changes and look at the result. If a developer has given you an exact brand color, you can paste it straight in.",
+      "**Recolor a single shape.** Open the SVG directly so you can change one part without touching the rest.",
+      "**You can edit the code.** Paste a developer’s exact brand color into the SVG and apply the change to see the result.",
     ],
     bad: [
-      "**It’s the wrong place to start a logo.** You can’t cut one shape out of another, turn a picture into shapes or keep several artboards in a file. Its PDFs hold a flat picture of the drawing too, so print work belongs in Illustrator or VectorCraft.",
-      "**Export an SVG copy from Illustrator first.** SVG-Edit can’t open .ai files. Check colors and shading when you reopen the edited copy in Illustrator. Only 13 of our 20 drawings came back right.",
-      "**Nobody knows who’ll look after it next.** The maintainer said in December 2026 that they’re stepping down and would like someone to take over. That doesn’t matter much for a quick fix. It does if you’re building it into your own website or business.",
+      "**New artwork is harder.** You can’t cut shapes from one another, trace a photo automatically or keep several artboards in one file.",
+      "**Export an SVG copy from Illustrator first.** SVG-Edit can’t open .ai files, and colors and shading can change when you return the SVG.",
+      "**Long-term support is uncertain.** The maintainer announced in December 2026 that they’re looking for someone to take over, so think twice before building it into your business.",
     ],
   },
   headline: "How does SVG-Edit feel next to Illustrator?",
-  body: "**The color strip makes a quick change easy.** The settings follow the selected shape, though some of the icons take getting used to.",
+  body: "**Illustrator users will recognize the selection tools and color strip.** The controls change with the selected shape, though some icons take getting used to.",
   result:
     "Select a shape and pick a new color, and the rest of the icon stays as it was.",
   snag: "SVG-Edit can’t open .ai files. Ask for an SVG copy if someone sends you an Illustrator drawing.",
@@ -77,7 +77,7 @@ export const svgedit: AppGuide = {
     gradients: "SVG-Edit offers linear and radial gradients.",
   },
   tradeoff:
-    "SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
+    "SVG-Edit covers shapes, curves, text, layers and gradients. **It can't cut one shape out of another**, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
   performance: illustratorPerformance.summary,
   compatibility: {
     heading: "Can SVG-Edit open an Illustrator file?",
@@ -112,19 +112,19 @@ export const svgedit: AppGuide = {
           app: "Exported SVGs edited and returned to Illustrator",
           cells: [
             { status: "partial", text: "13 of 20 passed" },
-            "Check colors and shading first. Those were wrong in most of the drawings that failed. One drawing had already failed before we edited it.",
+            "Most failures involved colors or shading. One drawing already looked wrong before we edited it.",
           ],
         },
       ],
     },
-    body: "For print, start somewhere else.",
+    body: "**For print, use Illustrator or VectorCraft** because SVG-Edit’s PDF holds a flat picture.",
     evidence: {
       label: "The code SVG-Edit uses to open files",
       href: "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/extensions/ext-opensave/ext-opensave.js",
     },
   },
   takeaway:
-    "**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it. Pick VectorCraft for new artwork you'll keep working on, and stay with Illustrator for client files and print.",
+    "**Use SVG-Edit for occasional repairs, and avoid depending on it long term while the maintainer looks for a successor.** Choose VectorCraft for new artwork or Illustrator for client files and print.",
   feedback:
     "Most of the opinions we found on SVG-Edit are about older versions. People call it handy for the occasional drawing. Some find it awkward to use, and one missed tools for combining shapes.",
   method: [
@@ -178,7 +178,7 @@ export const svgedit: AppGuide = {
     ],
     [
       "Will my text look the same in SVG-Edit?",
-      "It depends on the font. If it isn’t there, you’ll see another one. For a logo, turn the letters into outlines in Illustrator before you save the SVG. You won’t be able to retype them, so keep a copy with live text.",
+      "A missing font changes how the text looks. Outlining logo lettering in Illustrator preserves the shapes, but keep a copy with live text so you can still edit it.",
       "Adobe on outlining text",
       "https://helpx.adobe.com/illustrator/desktop/design-with-text/edit-format-text/convert-type-to-outlines-and-set-anti-aliasing.html",
     ],
@@ -190,7 +190,7 @@ export const svgedit: AppGuide = {
     ],
     [
       "Is SVG-Edit good enough to design a logo?",
-      "No, not from scratch. You can’t cut one shape out of another, and most logos need that sooner or later. It’s better for fixing a logo you already have. VectorCraft is free too and has the tools.",
+      "**Start in VectorCraft for logos that need one shape cut from another.** It’s free too, and SVG-Edit lacks that tool.",
       "SVG-Edit’s list of tools",
       "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
     ],

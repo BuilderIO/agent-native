@@ -1,0 +1,876 @@
+{
+  "units": {
+    "rev:zed:title": {
+      "h": "5ac494c0c4e2",
+      "t": "Zed 리뷰 2027: VS Code나 Cursor를 대체할 수 있을까요?"
+    },
+    "rev:zed:desc": {
+      "h": "56d22514784b",
+      "t": "Zed는 원하는 AI 에이전트를 실행하거나 아예 사용하지 않을 수 있는 무료 오픈소스 코드 편집기입니다. 편집할 때 계정이 필요하지 않습니다. \n\nZed에는 자체 확장 카탈로그가 있으니, 전환하기 전에 자주 쓰는 도구를 찾아보세요."
+    },
+    "rev:zed:edition": {
+      "h": "a21e129cb377",
+      "t": "2026년 12월 테스트 · Mac용 Zed 1.33.0"
+    },
+    "rev:zed:v.intro": {
+      "h": "3186864f4a27",
+      "t": "**한 번에 여러 파일을 자주 수정하거나 원하는 AI 에이전트를 직접 고르고 싶다면 Zed를 써볼 만합니다.** VS Code나 Cursor 설정의 일부를 다시 구성해야 합니다. Zed에는 자체 확장 카탈로그가 있으니, 전환하기 전에 자주 쓰는 도구를 찾아보세요. \n\n노트북과 복잡한 병합 충돌을 다루는 기능은 기본적인 수준입니다."
+    },
+    "rev:zed:v.good[0]": {
+      "h": "7cccb76488fd",
+      "t": "**확장 없이도 디버깅을 시작할 수 있습니다.** Zed에는 Python과 TypeScript를 포함해 8개 언어용 디버거가 기본으로 제공됩니다."
+    },
+    "rev:zed:v.good[1]": {
+      "h": "427e4bb0602a",
+      "t": "**AI를 직접 고르거나 아예 사용하지 않을 수 있습니다.** Zed 가이드에는 외부 에이전트로 Claude, Codex, Copilot, OpenCode가 소개되어 있습니다. 설정 하나로 AI 도구를 숨길 수 있습니다."
+    },
+    "rev:zed:v.good[2]": {
+      "h": "01af526deaf7",
+      "t": "**가볍게 느껴진다는 평이 있습니다.** VS Code에서 전환한 일부 사용자는 Zed의 속도를 높이 평가합니다."
+    },
+    "rev:zed:v.bad[0]": {
+      "h": "d2984f97ef75",
+      "t": "**전환하기 전에 확장 프로그램을 확인하세요.** Zed의 문서에 소개된 확장 기능에는 데이터베이스 브라우저 같은 사용자 지정 패널이 포함되어 있지 않습니다."
+    },
+    "rev:zed:v.bad[1]": {
+      "h": "bfcda215f33c",
+      "t": "**완전한 노트북 편집기는 없습니다.** Zed 가이드에는 일반 파일에서 코드 셀을 실행하는 방법이 나와 있습니다. VS Code에서는 무료 확장 프로그램으로 Jupyter 노트북을 열 수 있습니다."
+    },
+    "rev:zed:v.bad[2]": {
+      "h": "2566590df3db",
+      "t": "**먼저 프로젝트에서 사용하는 언어 도구를 시험해 보세요.** 한 Python 개발자는 PyCharm으로 자꾸 돌아가게 됐습니다. 다른 개발자는 대규모 TypeScript 프로젝트를 VS Code에서 더 잘 다룰 수 있었습니다."
+    },
+    "rev:zed:choice": {
+      "h": "9b770c36a332",
+      "t": "원하는 AI 에이전트를 실행할 수 있는 무료 오픈소스 VS Code 및 Cursor 대안"
+    },
+    "rev:zed:reason": {
+      "h": "85020bdbf5a8",
+      "t": "Zed는 코드를 중심에 두고 에이전트를 직접 고를 수 있게 합니다. 가이드에서 Claude나 Codex를 연결하는 방법을 확인할 수 있습니다. \n\n편집할 때 계정이 필요하지 않습니다."
+    },
+    "rev:zed:win.alt": {
+      "h": "62042fd90867",
+      "t": "예약 프로젝트를 연 Zed 화면. 가운데에는 round-robin.ts 코드가 있고 오른쪽에는 프로젝트 파일이 보입니다"
+    },
+    "rev:zed:slides[0].alt": {
+      "h": "62042fd90867",
+      "t": "예약 프로젝트를 연 Zed 화면. 가운데에는 round-robin.ts 코드가 있고 오른쪽에는 프로젝트 파일이 보입니다"
+    },
+    "rev:zed:headline": {
+      "h": "a321d3113c57",
+      "t": "VS Code와 비교하면 Zed는 어떤가요?"
+    },
+    "rev:zed:body": {
+      "h": "7c778bed3cdc",
+      "t": "**Zed는 창의 대부분을 코드에 할애합니다.** VS Code에서는 테스트 목록부터 확장 프로그램이 추가하는 전체 패널까지 더 많은 내용을 주변에 열어 둘 수 있습니다. 이런 기능을 매일 쓴다면 차이를 느끼실 겁니다."
+    },
+    "rev:zed:result": {
+      "h": "d18f05b5c51e",
+      "t": "Zed에서는 검색 결과에서 바로 편집할 수도 있습니다. 여러 파일에서 이름을 바꿀 때 주변 줄을 확인하고 탭을 여러 개 열지 않은 채 각 항목을 수정할 수 있습니다."
+    },
+    "rev:zed:snag": {
+      "h": "bf4fb4403ee7",
+      "t": "Zed에는 살펴볼 테스트 목록이 없습니다. 각 테스트를 코드 옆에서 직접 시작합니다."
+    },
+    "rev:zed:comparison": {
+      "h": "9f0d7a09e22e",
+      "t": "기능: Zed가 VS Code를 대체할 수 있을까요?"
+    },
+    "rev:zed:tradeoff": {
+      "h": "7b161fd03700",
+      "t": "**Zed는 일상적인 편집, Git, 디버깅을 지원하지만 일부 프로젝트에서는 VS Code가 더 많은 기능을 제공합니다.** 예를 들어 VS Code에서는 프로젝트를 컨테이너에서 열 수 있지만, Zed의 해당 기능은 아직 개발 중입니다. Zed 가이드에는 컴퓨터에서 또는 연결한 컴퓨터에서 에이전트를 실행하는 방법이 나와 있습니다."
+    },
+    "rev:zed:takeaway": {
+      "h": "7327b4bc4bb6",
+      "t": "**여러 파일을 함께 자주 편집하거나** 코드 옆에서 Claude Code 또는 Codex를 사용하고 싶다면 Zed를 써보세요. **노트북, 병합 편집기 또는 대체하기 어려운 확장 프로그램이 필요하다면 VS Code를 계속 사용하세요.** Tab 제안을 놓치고 싶지 않다면 Cursor를 계속 사용하세요. \n\n실제 프로젝트를 Zed에서 일주일간 열어 두고, VS Code로 돌아가게 되는 순간을 기록해 보세요."
+    },
+    "rev:zed:feedback": {
+      "h": "5cab10ef1d23",
+      "t": "등급은 Zed와 VS Code를 비교합니다. 두 Mac 앱에서 파일을 편집하고, 터미널에서 프로그램을 실행하고, 디버깅하고, Git 변경 사항을 검토하고, 병합 충돌을 해결했습니다. \n\n그 밖의 기능 정보는 문서와 공개 코드에서 확인했습니다. Cursor에서 전환하는 방법에 관한 조언에는 Cursor 문서, 이미지, 사용자 의견을 활용했습니다. \n\n개발 항목은 2025년 12월부터 2026년 11월까지 날짜가 명시된 공개 릴리스가 나온 달을 기준으로 합니다. Zed의 속도에 관한 의견은 사용자에게서 수집했습니다."
+    },
+    "rev:zed:perf": {
+      "h": "18995b96abce",
+      "t": "대용량 파일에서 모두 바꾸기 작업은 VS Code가 가장 빨리 끝냈습니다. Zed는 100만 줄이 넘는 내용을 정렬할 때 몇 초를 아꼈고 동시 편집에서도 앞섰습니다. Agent-Native 안에서 실행한 VS Code (OSS)는 세 작업 모두 가장 오래 걸렸습니다."
+    },
+    "rev:zed:method[0][0]": {
+      "h": "a92319ca80eb",
+      "t": "이 리뷰를 준비하고 사용자 의견을 분류하는 데 Anthropic, OpenAI, Google, Meta의 AI 모델을 사용했습니다. 이 회사 중 일부는 경쟁 관계의 코딩 도구도 만들고 있습니다."
+    },
+    "rev:zed:compat.heading": {
+      "h": "ac7660b0685a",
+      "t": "VS Code 설정이 Zed에서도 작동하나요?"
+    },
+    "rev:zed:compat.body": {
+      "h": "073aeac9bcbd",
+      "t": "**전환하기 전에 Zed 카탈로그에서 자주 쓰는 확장 프로그램을 찾아보세요.** 실제 프로젝트에서 포매터와 디버거도 시험해 보세요."
+    },
+    "rev:zed:compat.evidence": {
+      "h": "c89c0ce8865a",
+      "t": "VS Code에서 Zed로 전환하기"
+    },
+    "rev:zed:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져오는 항목"
+    },
+    "rev:zed:compat.table.takeaway": {
+      "h": "05f3c834ab47",
+      "t": "코드를 변경할 필요가 없으므로 결정하는 동안 두 편집기에서 같은 폴더를 열어 둘 수 있습니다."
+    },
+    "rev:zed:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:zed:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 점"
+    },
+    "rev:zed:compat.table.row[0].c[0]": {
+      "h": "0f156201e119",
+      "t": "문서에 안내된 가져오기"
+    },
+    "rev:zed:compat.table.row[0].c[1]": {
+      "h": "5d1d230abd33",
+      "t": "Zed 가이드에 따르면 다음 설정을 가져오고 VS Code의 기본 단축키를 사용할 수 있습니다. 프로젝트에 저장된 디버그 설정도 Zed에서 읽을 수 있습니다."
+    },
+    "rev:zed:compat.table.row[1].c[0]": {
+      "h": "ff341aa15bb3",
+      "t": "가져오지 않는 항목"
+    },
+    "rev:zed:compat.table.row[1].c[1]": {
+      "h": "d8a6b1a75e59",
+      "t": "Zed에는 자체 카탈로그가 있으며, 데이터베이스 브라우저 같은 사용자 지정 패널은 문서에 안내된 확장 기능에 포함되어 있지 않습니다."
+    },
+    "rev:zed:compat.table.row[2].c[0]": {
+      "h": "8761628a966d",
+      "t": "변경할 필요 없음"
+    },
+    "rev:zed:compat.table.row[2].c[1]": {
+      "h": "cb0554fbb225",
+      "t": "두 편집기 모두 소스 파일을 직접 사용하므로 프로젝트를 변환할 필요가 없습니다."
+    },
+    "rev:zed:story:agents.heading": {
+      "h": "8bf04590d406",
+      "t": "이미 비용을 내고 있는 AI를 Zed에서 사용할 수 있나요?"
+    },
+    "rev:zed:story:agents.b[0].t[0]": {
+      "h": "263f6d48ac14",
+      "t": "Zed 가이드에는 Zed에 별도 연결 비용을 내지 않고 연결할 수 있는 에이전트로 Claude, Codex, Copilot, OpenCode가 소개되어 있습니다. 로그인과 결제는 제공업체에서 처리합니다. \n\n**원하는 에이전트를 요금제에서 사용할 수 있는지 확인하세요.**"
+    },
+    "rev:zed:story:agents.b[1].img[0].alt": {
+      "h": "7723e22d9236",
+      "t": "프로젝트별로 묶인 AI 대화 목록과 그중 하나가 계획을 진행하는 모습이 보이는 Zed 화면"
+    },
+    "rev:zed:story:agents.b[1].img[1].alt": {
+      "h": "3d1278b62e7d",
+      "t": "왼쪽에 에이전트 목록, 완료한 작업 요약, 오른쪽에 변경된 파일이 보이는 Cursor 화면"
+    },
+    "rev:zed:story:agents.b[2].t[0]": {
+      "h": "057d8de681b8",
+      "t": "아직 구독을 취소하지 마세요. **에이전트는 Zed에서 자체 앱과 다르게 작동할 수 있습니다.** 한 사용자는 Zed에서 Codex를 썼지만 자체 앱에서는 Claude를 더 선호했습니다. \n\n저희가 직접 에이전트를 연결해 보지는 않았으니, 평소 하던 작업부터 시험해 보세요."
+    },
+    "rev:zed:story:agents.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:zed:story:agents.credit[1]": {
+      "h": "df4f3d0795e5",
+      "t": "Zed에서 작동하는 에이전트"
+    },
+    "rev:zed:story:agents.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:agents.credit[3]": {
+      "h": "6964187ec5a9",
+      "t": "한 사용자의 경험"
+    },
+    "rev:zed:story:agents.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:agents.credit[5]": {
+      "h": "af0af0b23a1e",
+      "t": "Zed 이미지"
+    },
+    "rev:zed:story:agents.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:agents.credit[7]": {
+      "h": "e112e04f0cb7",
+      "t": "Cursor 이미지"
+    },
+    "rev:zed:story:agents.credit[8]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:zed:story:changes.heading": {
+      "h": "2a222a935d60",
+      "t": "변경 사항을 검토하기에 Zed가 좋은가요?"
+    },
+    "rev:zed:story:changes.b[0].t[0]": {
+      "h": "8763bd1442ca",
+      "t": "**몇 개 파일을 수정하는 작업에는 Zed가 잘 맞습니다.** 변경된 파일을 한 페이지에서 확인할 수 있고, 이전 코드와 새 코드가 나란히 표시됩니다. 검토 화면을 나가지 않고 줄을 수정할 수도 있습니다. 코드를 직접 확인하는 한 개발자는 이 기능을 “보기 좋은 diff 화면”이라고 말합니다."
+    },
+    "rev:zed:story:changes.b[1].img[0].alt": {
+      "h": "11e6cb1ae17f",
+      "t": "README와 round-robin.ts에서 이전 줄과 새 줄을 나란히 표시하고 추가된 줄은 초록색으로 보여주는 Zed 화면"
+    },
+    "rev:zed:story:changes.b[1].img[1].alt": {
+      "h": "cc11bbc15603",
+      "t": "한 파일의 이전 줄은 왼쪽에, 새 줄은 오른쪽에 표시하고 추가된 줄은 초록색으로 보여주는 VS Code 화면"
+    },
+    "rev:zed:story:changes.b[2].t[0]": {
+      "h": "08d821c355f2",
+      "t": "에이전트가 많은 파일을 수정하면 한 페이지에서 검토하기가 피곤해질 수 있습니다. 한 개발자는 검토가 힘들다고 했고, Zed를 좋아하는 다른 개발자도 AI 편집 내용을 확인할 때는 VS Code를 더 선호합니다. \n\n**하루 중 대부분이 이런 작업이라면 전환하기 전에 두 편집기에서 큰 변경 사항을 검토해 보세요.**"
+    },
+    "rev:zed:story:changes.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:zed:story:changes.credit[1]": {
+      "h": "429732325ef7",
+      "t": "Zed의 Git"
+    },
+    "rev:zed:story:changes.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:changes.credit[3]": {
+      "h": "2096b4f3255b",
+      "t": "에이전트가 변경한 내용 검토"
+    },
+    "rev:zed:story:changes.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:changes.credit[5]": {
+      "h": "4129781e303a",
+      "t": "Zed의 뷰가 마음에 들어요"
+    },
+    "rev:zed:story:changes.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:changes.credit[7]": {
+      "h": "b2b319f7b4a3",
+      "t": "피로감을 느껴요"
+    },
+    "rev:zed:story:changes.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:changes.credit[9]": {
+      "h": "5546021716e3",
+      "t": "이럴 때는 VS Code를 선호해요"
+    },
+    "rev:zed:story:changes.credit[10]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:changes.credit[11]": {
+      "h": "c790f2692e06",
+      "t": "Zed에서 변경 사항을 나란히 보여 주는 방식"
+    },
+    "rev:zed:story:changes.credit[12]": {
+      "h": "4e7734ee5e1f",
+      "t": ". 이미지: "
+    },
+    "rev:zed:story:changes.credit[13]": {
+      "h": "c7bac46904be",
+      "t": "Microsoft"
+    },
+    "rev:zed:story:changes.credit[14]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:changes.credit[15]": {
+      "h": "b928ab0b8bf0",
+      "t": "CC BY 3.0 US"
+    },
+    "rev:zed:story:conflicts.heading": {
+      "h": "5822980c6c8b",
+      "t": "Zed로 병합 충돌을 해결할 수 있나요?"
+    },
+    "rev:zed:story:conflicts.b[0].t[0]": {
+      "h": "4dd1d2cc0641",
+      "t": "**한쪽이 확실히 맞을 때는 Zed로 충분해요.** 파일 안에서 충돌이 난 부분을 표시하고, 내 버전이나 상대 버전 또는 둘 다 선택할 수 있어요."
+    },
+    "rev:zed:story:conflicts.b[1].img[0].alt": {
+      "h": "7ab39f9e6285",
+      "t": "파일 안에 충돌을 표시한 Zed 화면. 한 버전은 위쪽에 초록색으로, 다른 버전은 아래쪽에 파란색으로 표시되고 Use HEAD, Use no-show-tiebreak, Use Both 버튼이 보임"
+    },
+    "rev:zed:story:conflicts.b[1].img[1].alt": {
+      "h": "b0f034021219",
+      "t": "같은 충돌을 보여 주는 VS Code 병합 편집기. 결과 위쪽에 들어오는 버전과 현재 버전이 나란히 표시됨"
+    },
+    "rev:zed:story:conflicts.b[2].t[0]": {
+      "h": "e85a4e852d06",
+      "t": "**두 버전에서 각각 일부를 가져와야 한다면 VS Code가 더 좋아요.** 두 버전을 별도의 결과 위에 보여 주기 때문에 어떤 부분을 합치는지 확인할 수 있어요. Zed에서는 파일 안에서 직접 편집해 조합해야 해요. \n\n팀에서 같은 코드를 자주 수정한다면 VS Code를 설치해 두는 게 좋아요."
+    },
+    "rev:zed:story:conflicts.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:zed:story:conflicts.credit[1]": {
+      "h": "61db9bc515da",
+      "t": "Zed에서 병합 충돌 해결하기"
+    },
+    "rev:zed:story:conflicts.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:conflicts.credit[3]": {
+      "h": "8c5b80506acf",
+      "t": "VS Code 병합 편집기"
+    },
+    "rev:zed:story:conflicts.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:zed:story:debugging.heading": {
+      "h": "4da7d8ce82e9",
+      "t": "Zed 디버거만으로 VS Code를 대신할 수 있나요?"
+    },
+    "rev:zed:story:debugging.b[0].t[0]": {
+      "h": "d16001662787",
+      "t": "**작은 TypeScript 프로젝트에서는 Zed로 기본 작업을 할 수 있었어요.** 코드의 한 줄에서 실행을 멈추고, 코드를 한 단계씩 실행하며, 변수를 확인하고 표현식을 테스트할 수 있어요. VS Code와 가장 다른 점은 기능이 배치된 위치예요. \n\nZed는 코드 아래 패널 하나에 모아 두고, VS Code는 호출 스택과 중단점을 왼쪽에 표시해요."
+    },
+    "rev:zed:story:debugging.b[1].img[0].alt": {
+      "h": "7e0db0e1f796",
+      "t": "스크립트 16번째 줄에서 실행을 멈춘 Zed 화면. 코드 아래에 디버거의 스택 프레임, 콘솔, 터미널이 한 줄로 표시됨"
+    },
+    "rev:zed:story:debugging.b[2].t[0]": {
+      "h": "ab366366823a",
+      "t": "배치 방식보다 사용하는 언어가 더 중요해요. Zed에 해당 언어용 디버거가 있는지 확인한 다음, 직접 프로젝트에서 사용해 보세요."
+    },
+    "rev:zed:story:debugging.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "출처: "
+    },
+    "rev:zed:story:debugging.credit[1]": {
+      "h": "72acc1199816",
+      "t": "Zed 디버거"
+    },
+    "rev:zed:story:debugging.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:zed:qa[0][0]": {
+      "h": "35edd6a97264",
+      "t": "Zed는 정말 무료인가요?"
+    },
+    "rev:zed:qa[0][1]": {
+      "h": "f0435abfb5e9",
+      "t": "**네.** 계정 없이 편집할 수 있어요. 외부 에이전트 연결에는 요금이 들지 않지만, 해당 제공업체에서 계정이나 유료 요금제를 요구할 수 있어요. \n\nZed는 월 $10인 Pro 요금제에서 자체 무제한 편집 예측 기능을 제공한다고 안내해요."
+    },
+    "rev:zed:qa[0][2]": {
+      "h": "dee778ae85b4",
+      "t": "Zed 요금제"
+    },
+    "rev:zed:qa[1][0]": {
+      "h": "7fbb9067dd7f",
+      "t": "AI 없이 Zed를 사용할 수 있나요?"
+    },
+    "rev:zed:qa[1][1]": {
+      "h": "8f169a33e916",
+      "t": "**네.** 설정 하나로 AI 기능을 모두 끌 수 있어요. 편집, Git, 디버깅은 그대로 작동해요."
+    },
+    "rev:zed:qa[1][2]": {
+      "h": "122804bec589",
+      "t": "Zed에서 AI 끄기"
+    },
+    "rev:zed:qa[2][0]": {
+      "h": "f6589f7501ae",
+      "t": "VS Code 확장 프로그램을 Zed에서 사용할 수 있나요?"
+    },
+    "rev:zed:qa[2][1]": {
+      "h": "58f6794deff0",
+      "t": "**아니요.** Zed에는 자체 확장 프로그램이 있으며, 대부분 언어나 테마를 추가해요."
+    },
+    "rev:zed:qa[2][2]": {
+      "h": "f595d7e37167",
+      "t": "Zed 확장 프로그램"
+    },
+    "rev:zed:qa[3][0]": {
+      "h": "591e6cc80895",
+      "t": "Zed에서 제 프로그래밍 언어를 지원하나요?"
+    },
+    "rev:zed:qa[3][1]": {
+      "h": "e5d71d47881d",
+      "t": "**프로젝트에 맞는 언어 안내를 확인해 보세요.** Zed는 기본 지원 언어로 Python, JavaScript, Go, Rust, C++ 등을 안내해요. 그 외 언어는 확장 프로그램이 필요해요."
+    },
+    "rev:zed:qa[3][2]": {
+      "h": "d1ade182444f",
+      "t": "Zed에서 지원하는 언어"
+    },
+    "rev:zed:qa[4][0]": {
+      "h": "34f417bbc6d0",
+      "t": "Cursor가 이제 Grok Build와 같은 건가요?"
+    },
+    "rev:zed:qa[4][1]": {
+      "h": "c3d8c4bcf0e4",
+      "t": "**네.** Cursor는 2026년 11월에 Grok Build로 바뀌었어요."
+    },
+    "rev:zed:qa[4][2]": {
+      "h": "4aa51c748ac1",
+      "t": "이제 Grok Build가 된 Cursor"
+    },
+    "rev:zed:qa[5][0]": {
+      "h": "4a849d594c0f",
+      "t": "두 사람이 Zed에서 같은 파일을 편집할 수 있나요?"
+    },
+    "rev:zed:qa[5][1]": {
+      "h": "d662b8a49d91",
+      "t": "**네, 음성 기능과 함께 실시간으로 할 수 있어요.** 두 사람 모두 로그인해야 해요. 상대방이 프로젝트 안의 파일에 접근할 수 있으니 신뢰하는 사람과만 공유하세요."
+    },
+    "rev:zed:qa[5][2]": {
+      "h": "5dbcb7ff1123",
+      "t": "Zed에서 함께 작업하기"
+    },
+    "rev:zed:rep:fb[0].love": {
+      "h": "65229a9bcb35",
+      "t": "사람들은 **Zed가 빠르고 가볍게 느껴지는 점**을 칭찬해요. VS Code에서 옮겨 온 한 개발자는 AI를 끌 수 있다는 점이 마음에 들었어요."
+    },
+    "rev:zed:rep:fb[0].miss": {
+      "h": "d55c3f8152dc",
+      "t": "**VS Code에서 사용하던 확장 프로그램.** 한 개발자는 칩 설계 도구를 가져오지 못했어요. 또 다른 개발자는 변경된 파일이 많을 때 한 화면에서 검토하기가 피곤하다고 했어요."
+    },
+    "rev:zed:rep:fb[0].q[0].text": {
+      "h": "97bf9c94b3a3",
+      "t": "그냥 잘 작동하고, 버벅이지 않고, RAM을 다 잡아먹지도 않아요."
+    },
+    "rev:zed:rep:fb[0].q[0].source": {
+      "h": "23a47957d3c4",
+      "t": "Hacker News, 2026년 4월"
+    },
+    "rev:zed:rep:fb[0].q[1].text": {
+      "h": "31a1326b385f",
+      "t": "정말 빠르고, 사용하기 직관적이며, 오픈 소스예요."
+    },
+    "rev:zed:rep:fb[0].q[1].source": {
+      "h": "648ef51ac3d6",
+      "t": "Hacker News, 2026년 11월"
+    },
+    "rev:zed:rep:fb[0].q[2].text": {
+      "h": "c34c15680ed4",
+      "t": "Zed로 옮기고 싶지만, 사용자 지정 웹뷰를 사용하는 시각화 확장 프로그램이라 옮길 수 없어요."
+    },
+    "rev:zed:rep:fb[0].q[2].source": {
+      "h": "36793a4903da",
+      "t": "Hacker News, 2026년 1월"
+    },
+    "rev:zed:rep:fb[1].love": {
+      "h": "7ce42f9606f4",
+      "t": "사람들은 **다른 언어 지원을 빠르게 추가할 수 있는 점**과 SSH를 통해 서버의 프로젝트를 여는 기능을 좋아해요."
+    },
+    "rev:zed:rep:fb[1].miss": {
+      "h": "9fb4caf8a4f8",
+      "t": "**반응성이 유지되는 편집기.** 한 개발자는 VS Code 때문에 컴퓨터가 느려지면 가끔 며칠 동안 Sublime Text로 바꿔 사용해요."
+    },
+    "rev:zed:rep:fb[1].q[0].text": {
+      "h": "f47b8eaf31c9",
+      "t": "솔직히 VSCode로 SSH 쓰는 거 꽤 좋아요. 서버에서 늘 사용해요."
+    },
+    "rev:zed:rep:fb[1].q[0].source": {
+      "h": "2c058b693e88",
+      "t": "Hacker News, 2025년 12월"
+    },
+    "rev:zed:rep:fb[1].q[1].text": {
+      "h": "b1bbafe1efe6",
+      "t": "확장 프로그램을 설치하니 대부분의 언어를 바로 설정해 사용할 수 있었어요"
+    },
+    "rev:zed:rep:fb[1].q[1].source": {
+      "h": "9fcfda51ebac",
+      "t": "Hacker News, 2024년 4월"
+    },
+    "rev:zed:rep:fb[1].q[2].text": {
+      "h": "2ec9f19fc437",
+      "t": "… 가끔 시스템이 버벅여서 정말 답답해요."
+    },
+    "rev:zed:rep:fb[1].q[2].source": {
+      "h": "9fcfda51ebac",
+      "t": "Hacker News, 2024년 4월"
+    },
+    "rev:zed:rep:fb[2].love": {
+      "h": "1a406dceaae6",
+      "t": "**Cursor의 Tab 제안 기능**을 칭찬하는 사람들이 많습니다. 한 개발자는 같은 프로젝트에서 편집기와 에이전트 창을 함께 열어 둡니다."
+    },
+    "rev:zed:rep:fb[2].miss": {
+      "h": "8b6bb04f8836",
+      "t": "**익숙한 VS Code 레이아웃.** 한 개발자는 이 변화 때문에 Cursor를 떠날까 생각했습니다."
+    },
+    "rev:zed:rep:fb[2].q[0].text": {
+      "h": "b856ab1cf972",
+      "t": "Cursor Tab은 제가 써 본 다른 어떤 \"다음 편집\" 예측 기능보다 훨씬 뛰어납니다."
+    },
+    "rev:zed:rep:fb[2].q[0].source": {
+      "h": "7fdc2cf6cd9e",
+      "t": "Hacker News, 2026년 8월, Zed로 옮긴 사용자"
+    },
+    "rev:zed:rep:fb[2].q[1].text": {
+      "h": "a100e2bb2efe",
+      "t": "Cursor에서는 IDE와 에이전트 창을 모두 지원하며, 같은 프로젝트에서 동시에 열 수 있습니다. 저는 두 창을 자주 함께 사용하며 번갈아가며 작업합니다."
+    },
+    "rev:zed:rep:fb[2].q[1].source": {
+      "h": "924531f15f5a",
+      "t": "Hacker News, 2026년 5월"
+    },
+    "rev:zed:rep:fb[2].q[2].text": {
+      "h": "7c589483bace",
+      "t": "Cursor를 쓰고 있는데 이제 VS Code와 비슷한 UI에서 벗어나서 아마 neovim과 opencode로 돌아갈 것 같아요"
+    },
+    "rev:zed:rep:fb[2].q[2].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, 2026년 12월"
+    },
+    "rev:zed:note:vscode-extensions": {
+      "h": "91f530a734e9",
+      "t": "Zed에는 자체 확장 프로그램이 있습니다. VS Code 확장 프로그램은 실행할 수 없습니다."
+    },
+    "rev:zed:note:panels": {
+      "h": "90b449da616a",
+      "t": "VS Code 확장 프로그램은 데이터베이스 브라우저처럼 패널 전체를 추가할 수 있습니다. Zed 확장 프로그램은 언어, 테마, 도구를 추가할 수 있지만 패널은 추가할 수 없습니다."
+    },
+    "rev:zed:note:notebooks": {
+      "h": "510e968427cd",
+      "t": "VS Code에서는 무료 확장 프로그램으로 Jupyter 노트북을 열 수 있습니다. Zed에서는 일반 파일에서 셀을 실행하고 결과를 볼 수 있지만, 완전한 노트북 편집기는 없습니다."
+    },
+    "rev:zed:note:merge": {
+      "h": "788fda6582ff",
+      "t": "VS Code에서는 위의 두 버전을 결과와 함께 볼 수 있습니다. Zed는 파일 안에 충돌을 표시하고 어느 한쪽 또는 둘 다 선택할 수 있게 합니다."
+    },
+    "rev:zed:note:browser": {
+      "h": "ff8b3702d14a",
+      "t": "Zed는 데스크톱에서 실행됩니다. 브라우저에서 VS Code를 온전히 사용하려면 계속 켜져 있는 컴퓨터에 터널을 설정하세요."
+    },
+    "rev:zed:note:multi-file": {
+      "h": "ef9b100c9d6e",
+      "t": "Zed에서는 검색 결과에서 바로 파일을 편집할 수 있습니다. VS Code에서는 변경된 파일 여러 개를 함께 표시해 편집할 수 있지만, 검색 결과에서는 그렇게 할 수 없습니다."
+    },
+    "rev:zed:note:web-requests": {
+      "h": "cdc9df0294ac",
+      "t": "VS Code에는 이를 위한 httpYac이라는 무료 확장 프로그램이 있습니다. Zed의 Kulala HTTP 확장 프로그램도 별도 도구가 필요하며, 명령어를 직접 설정해야 합니다."
+    },
+    "rev:zed:note:collab": {
+      "h": "30cd71eb8892",
+      "t": "Zed에는 실시간 공동 작업 기능이 내장되어 있습니다. VS Code에서는 확인되지 않았습니다."
+    },
+    "rev:zed:note:containers": {
+      "h": "262b0249f4f0",
+      "t": "VS Code에서는 프로젝트를 컨테이너에서 열 수 있습니다. Zed의 지원 기능은 아직 개발 중입니다. \n\n설정을 변경한 뒤에는 컨테이너를 직접 다시 시작해야 합니다."
+    },
+    "rev:zed:note:tests": {
+      "h": "ba3e16296cd9",
+      "t": "VS Code에서는 사이드바에 테스트와 결과가 표시됩니다. Zed에서는 코드 옆에서 테스트를 시작하며, 확인할 테스트 목록은 없습니다."
+    },
+    "rev:zed:note:shortcuts": {
+      "h": "9af065f49f7e",
+      "t": "두 편집기 모두 키보드 단축키를 변경할 수 있습니다."
+    },
+    "rev:zed:note:extensions": {
+      "h": "9a007536bd19",
+      "t": "Zed에는 자체 카탈로그가 있습니다. VS Code에는 훨씬 더 다양한 항목이 있습니다."
+    },
+    "rev:zed:note:terminal": {
+      "h": "b2c6e78b7baa",
+      "t": "두 편집기 모두 터미널이 내장되어 있습니다."
+    },
+    "rev:zed:note:git": {
+      "h": "77ec6659c242",
+      "t": "두 편집기 모두 변경 사항을 검토하고 커밋할 수 있습니다."
+    },
+    "rev:zed:note:compare": {
+      "h": "9560b4181c21",
+      "t": "두 편집기 모두 파일 두 개를 선택해 차이점을 확인할 수 있습니다."
+    },
+    "rev:zed:note:refactoring": {
+      "h": "9418af734c6f",
+      "t": "두 편집기 모두 프로젝트 전체에서 심볼 이름을 바꾸거나 코드 블록을 함수로 만들 수 있습니다. 가능한 옵션은 언어에 따라 다릅니다."
+    },
+    "rev:zed:note:debugging": {
+      "h": "e3b110bbf382",
+      "t": "Zed에는 디버거가 포함되어 있습니다."
+    },
+    "rev:zed:note:ai": {
+      "h": "02505c0830f1",
+      "t": "VS Code에는 Copilot이 포함되어 있습니다. Zed에는 자체 에이전트 패널이 있습니다."
+    },
+    "rev:zed:note:predictions": {
+      "h": "94604f627549",
+      "t": "Copilot은 VS Code에서 다음 편집 내용을 제안합니다. Zed에서는 제공업체를 선택할 수 있습니다."
+    },
+    "rev:zed:note:review-ai": {
+      "h": "adf48cbfdcc9",
+      "t": "두 편집기 모두 에이전트가 만든 변경 사항 중 하나만 유지하고 나머지는 버릴 수 있습니다."
+    },
+    "rev:zed:note:agents": {
+      "h": "9b5be81a6ef1",
+      "t": "Claude Code와 Codex는 두 편집기 모두에서 사용할 수 있습니다."
+    },
+    "rev:zed:note:parallel": {
+      "h": "c33376d0d134",
+      "t": "두 편집기 모두 에이전트 여러 개를 동시에 실행할 수 있습니다."
+    },
+    "rev:zed:note:models": {
+      "h": "1abfe089c3db",
+      "t": "두 편집기 모두 모델을 바꾸거나 자체 API 키를 사용할 수 있습니다."
+    },
+    "rev:zed:note:local-models": {
+      "h": "66b741d391db",
+      "t": "두 편집기 모두 Ollama 같은 도구를 통해 내 컴퓨터에서 실행되는 모델을 사용할 수 있습니다."
+    },
+    "rev:zed:note:ai-off": {
+      "h": "a76b6c3cf849",
+      "t": "두 편집기 모두 설정 하나로 내장 AI 도구를 숨길 수 있습니다."
+    },
+    "rev:zed:note:remote": {
+      "h": "51e73e0ae654",
+      "t": "두 데스크톱 앱 모두 다른 컴퓨터에 있는 프로젝트를 열 수 있습니다."
+    },
+    "rev:zed:note:ports": {
+      "h": "fc755df190fd",
+      "t": "두 편집기 모두 다른 컴퓨터에서 실행 중인 사이트를 열 수 있습니다. Zed에서는 연결하기 전에 설정에 포트를 등록하세요."
+    },
+    "rev:zed:note:vim": {
+      "h": "278b02743e81",
+      "t": "Zed에는 Vim 모드가 내장되어 있습니다. VS Code에서는 확장 프로그램을 사용합니다."
+    },
+    "orig:vs-code:plans": {
+      "h": "d45c80cb7e3c",
+      "t": "VS Code는 Windows, macOS, Linux에서 무료로 사용할 수 있습니다. AI 요금제는 선택 사항입니다. 2026년 12월 확인."
+    },
+    "orig:vs-code:guideLink": {
+      "h": "8803f0296a79",
+      "t": "VS Code 대안 비교"
+    },
+    "orig:vs-code:win.alt": {
+      "h": "4636ba8401b4",
+      "t": "왼쪽에는 스케줄링 프로젝트, 오른쪽에는 round-robin.ts가 열린 VS Code"
+    },
+    "orig:vs-code:slides[0].alt": {
+      "h": "d6b336ff9a6d",
+      "t": "VS Code에서 열린 스케줄링 프로젝트와 round-robin.ts"
+    },
+    "orig:vs-code:slides[1].alt": {
+      "h": "ee82e6b3f903",
+      "t": "프로젝트가 열린 VS Code."
+    },
+    "orig:vs-code:slides[2].alt": {
+      "h": "25eaa6739bf3",
+      "t": "VS Code에서 변경 사항 검토."
+    },
+    "orig:vs-code:slides[3].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "VS Code에서 디버깅."
+    },
+    "orig:vs-code:slides[4].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code의 터미널."
+    },
+    "orig:vs-code:ch[0].fit": {
+      "h": "e6b79f77c32e",
+      "t": "같은 오픈 코어로 만든 데스크톱 앱 기준"
+    },
+    "orig:vs-code:perf.summary": {
+      "h": "18995b96abce",
+      "t": "대용량 파일에서는 VS Code가 전체 바꾸기를 가장 먼저 끝냈습니다. 백만 줄이 넘는 파일 정렬에서는 Zed가 몇 초 더 빨랐고, 동시 편집에서도 앞섰습니다. Agent-Native 안에서 실행한 VS Code (OSS)는 세 작업 모두 가장 오래 걸렸습니다."
+    },
+    "orig:vs-code:perf.scope": {
+      "h": "6cb58f3d51d7",
+      "t": "작업 세 가지를 각각 다섯 차례씩, 대여한 Mac mini 한 대에서 실행했습니다."
+    },
+    "orig:vs-code:perf.method": {
+      "h": "ac99ccd099b8",
+      "t": "2026년 12월 24일 · VS Code (OSS)는 별도 데스크톱 앱이 아니라 Agent-Native 안에서 실행했습니다. Store에서 설치하는 방식입니다. 약 47MB와 95MB 크기의 임의 텍스트 파일을 사용했습니다. 결과는 일상적인 작은 파일 작업을 보여 주지 않습니다. 앱 시작, 파일 열기, 입력, 확장 프로그램, 파일이 많은 프로젝트의 시간은 측정하지 않았습니다. 자체 Mac이 아니라 대여한 Mac에서 테스트했습니다. 사양은 M4, 16GB 메모리, macOS 26.6.2인 Mac mini입니다. VS Code 1.151.1, Zed 1.33.0, 그리고 Agent-Native 0.2.2050 안의 code-server 4.150.0인 VS Code (OSS)를 사용했습니다. 모두 로그아웃한 상태에서 새 프로필을 만들고, 추가 확장 프로그램 없이 AI와 업데이트를 껐습니다. 다섯 차례씩 번갈아 먼저 실행했습니다. 매번 첫 키 입력부터 완성된 파일이 디스크에 저장될 때까지 측정했습니다. 스크립트가 키를 입력했습니다. 테스트 중에는 사진을 찍지 않았습니다. 대신 독립된 검토자가 연습용 보고서를 확인했고, 스크립트가 저장된 파일을 예상 결과와 대조했습니다. 이 테스트는 12월 23일에 매긴 이전 VS Code 및 Zed 등급을 대체합니다. 이 테스트 결과를 얻기 전에 이미 그렇게 정하기로 했습니다."
+    },
+    "orig:vs-code:perf.limits": {
+      "h": "628721c5629e",
+      "t": "VS Code (OSS)는 작은 로컬 서버를 통해 파일을 열고 저장하며, 나머지 두 편집기는 파일을 직접 처리합니다. 따라서 측정 시간에는 이 과정과 Agent-Native 자체 작업 시간이 포함됩니다. VS Code (OSS)는 VS Code 1.151.1과 같은 버전이 아닌 code-server 4.150.0을 실행합니다. 앱 창 크기는 같았지만 텍스트 영역 크기는 달랐습니다. Agent-Native 안의 텍스트 영역이 훨씬 좁았습니다. 이 차이가 시간에 영향을 주는지는 측정하지 않았습니다. 두 VS Code에서 대용량 파일 제한을 높였고, 세 편집기 모두 작업에 같은 단축키를 사용하도록 설정했습니다. 각 앱에서 작업을 시작하기 전에 텍스트 영역을 한 번 클릭했습니다. 클릭하지 않으면 앱을 전환한 뒤 VS Code (OSS)가 키보드 입력을 다시 받지 못했습니다. 첫 측정 전에 연결 끊김, 시작 시간의 1초 차이, 검색창이 열린 상태에서 작동하지 않는 저장 단축키, 지나치게 엄격한 키 입력 횟수 확인, 자체 점검을 지연시킨 로드 측정값 때문에 테스트를 다섯 차례 중단하고 다시 시작했습니다. 모두 설정 문제였으며, 측정에 포함하기 전에 해결했습니다. 점수 계산에서는 작업별 최고 시간에 0.1초를 더해 작은 차이는 점수에 반영하지 않습니다. 첫 측정 전에 이 기준을 정했습니다. 키 입력마다 0.1초를 허용했다면 VS Code는 50.0 (C), VS Code (OSS)는 19.2 (D), Zed는 92.7 (A)을 받습니다. 순위는 같습니다. 각 작업에서 다른 프로그램의 컴퓨터 사용률이 Mac 처리 능력의 40% 이하여야 하고, 같은 작업에서 앱 간 사용률 차이가 10%포인트 이하여야 해당 회차를 인정했습니다. 가장 높은 사용률은 1.5%였습니다. 다섯 회차를 인정했습니다. 세 회차를 마친 뒤, 일치 항목 10,000개를 바꾸는 작업에서 VS Code의 가장 느린 시간이 가장 빠른 시간보다 52% (0.6초) 더 길었습니다. 차이가 15%를 넘으면 규칙에 따라 회차를 두 번 더 진행합니다. 작업 중 macOS가 시계를 보정해 세 앱 모두의 한 회차를 무효로 처리했습니다. 시간 결과를 보지 않고 다시 실행했습니다. 4회차에는 대여 업체의 관리 프로그램이 macOS에 업데이트 설정을 요청했습니다. macOS는 인정된 회차 중 업데이트를 확인하거나 다운로드하지 않았습니다."
+    },
+    "orig:vs-code:perf.evidence": {
+      "h": "1bd4226a7b7c",
+      "t": "속도 등급 산정 방식"
+    },
+    "orig:vs-code:perf.short[54d47d9b2667]": {
+      "h": "da4f722d21e0",
+      "t": "390,000개 바꾸기"
+    },
+    "orig:vs-code:perf.short[76036c8668a5]": {
+      "h": "4bdcf89c2ce9",
+      "t": "1,560,000줄 정렬"
+    },
+    "orig:vs-code:perf.short[f8d493ccfbbd]": {
+      "h": "bee0189d2a53",
+      "t": "10,000개 한 번에 바꾸기"
+    },
+    "orig:vs-code:st:merge-conflicts.heading": {
+      "h": "94af3bc5522a",
+      "t": "두 사람이 같은 줄을 수정하면 어떻게 되나요?"
+    },
+    "orig:vs-code:st:merge-conflicts.body": {
+      "h": "ff09717c860e",
+      "t": "**복잡한 충돌을 해결할 때는 VS Code가 더 많은 도움을 줍니다.** 두 버전을 나란히 표시하고 아래에 결과를 보여 주므로 각 버전에서 필요한 부분을 가져올 수 있습니다. Zed는 파일 안에 충돌을 표시하고 버튼 세 개를 제공합니다. 한쪽을 유지하거나, 다른 쪽을 유지하거나, 둘 다 유지할 수 있습니다. 한쪽이 명백히 맞을 때는 Zed가 더 빠릅니다."
+    },
+    "orig:vs-code:st:merge-conflicts.img[0].alt": {
+      "h": "59aeeb5bc39a",
+      "t": "VS Code의 병합 편집기."
+    },
+    "orig:vs-code:st:merge-conflicts.img[1].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Zed의 병합 충돌."
+    },
+    "orig:vs-code:st:git.heading": {
+      "h": "e0697363c901",
+      "t": "커밋하기 전에 변경 사항을 확인할 수 있나요?"
+    },
+    "orig:vs-code:st:git.body": {
+      "h": "45b04a8d5b80",
+      "t": "네, 두 편집기 모두 가능합니다. 여러 파일을 수정했을 때 차이가 드러납니다. VS Code에서도 변경된 파일 여러 개를 한꺼번에 볼 수 있지만, 여기서는 파일 하나가 열려 있고 왼쪽에 이전 줄, 오른쪽에 새 줄이 표시됩니다. **Zed는 변경된 파일을 모두 한 페이지에 표시**하므로 README에서 바로 코드로 이어서 살펴볼 수 있습니다."
+    },
+    "orig:vs-code:st:git.img[0].alt": {
+      "h": "25eaa6739bf3",
+      "t": "VS Code에서 변경 사항 검토하기."
+    },
+    "orig:vs-code:st:git.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "Zed에서 변경 사항 검토하기."
+    },
+    "orig:vs-code:st:debugging.heading": {
+      "h": "03bf5dc8e81c",
+      "t": "코드를 멈추고 살펴볼 수 있나요?"
+    },
+    "orig:vs-code:st:debugging.body": {
+      "h": "07a0a74277d0",
+      "t": "네. 두 편집기에서 같은 줄에 있는 같은 스크립트를 멈췄습니다. **Zed는 디버거를 코드 아래 한 패널에 표시**합니다. VS Code에서는 화면이 나뉘어 호출 스택과 중단점은 왼쪽 아래에, 콘솔은 아래쪽에 표시됩니다."
+    },
+    "orig:vs-code:st:debugging.img[0].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "VS Code에서 디버깅하기."
+    },
+    "orig:vs-code:st:debugging.img[1].alt": {
+      "h": "6fc8a8e8a25e",
+      "t": "Zed에서 디버깅하기."
+    },
+    "orig:vs-code:st:terminal.heading": {
+      "h": "a4347af58198",
+      "t": "편집기를 나가지 않고 명령을 실행할 수 있나요?"
+    },
+    "orig:vs-code:st:terminal.body": {
+      "h": "89a632eaf973",
+      "t": "네. 두 편집기 모두 코드 아래에 터미널을 엽니다. 간단한 스크립트를 실행해 보니 편집 중인 파일 바로 아래에 결과가 표시됩니다."
+    },
+    "orig:vs-code:st:terminal.img[0].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code의 터미널."
+    },
+    "orig:vs-code:st:terminal.img[1].alt": {
+      "h": "afc464271c87",
+      "t": "Zed의 터미널."
+    },
+    "orig:vs-code:st:finding-files.heading": {
+      "h": "2f543d5bb0ba",
+      "t": "파일 이름의 몇 글자만으로 파일을 찾을 수 있나요?"
+    },
+    "orig:vs-code:st:finding-files.body": {
+      "h": "d7d98fb301ae",
+      "t": "두 편집기 중 어느 쪽이든 파일 이름의 몇 글자를 입력하면 됩니다. **Zed는 더 폭넓게 검색합니다.** “slot”을 입력했을 때 VS Code에는 파일 5개가 표시됐습니다. Zed 목록은 더 길었고 time.ts 같은 느슨한 일치 항목도 포함됐습니다. 찾던 slots.ts는 VS Code에서는 첫 번째, Zed에서는 이미 열어 둔 파일 아래 두 번째로 표시됐습니다."
+    },
+    "orig:vs-code:st:finding-files.img[0].alt": {
+      "h": "ac7950a437db",
+      "t": "VS Code에서 파일 찾기."
+    },
+    "orig:vs-code:st:finding-files.img[1].alt": {
+      "h": "ad0e9fa4baf5",
+      "t": "Zed에서 파일 찾기."
+    },
+    "orig:vs-code:st:side-by-side-files.heading": {
+      "h": "8b867c62cd70",
+      "t": "파일 두 개를 나란히 열어 둘 수 있나요?"
+    },
+    "orig:vs-code:st:side-by-side-files.body": {
+      "h": "9a7cdf1bb6f4",
+      "t": "네. 창을 분할하면 양쪽에 각각 탭이 생깁니다. 한쪽에서 규칙을 읽으면서 다른 쪽에서 그 규칙을 사용하는 코드를 수정할 수 있습니다."
+    },
+    "orig:vs-code:st:side-by-side-files.img[0].alt": {
+      "h": "2e98c7f3eaa7",
+      "t": "VS Code의 분할 패널."
+    },
+    "orig:vs-code:st:side-by-side-files.img[1].alt": {
+      "h": "7472926a12a1",
+      "t": "Zed의 분할 패널."
+    },
+    "hl:zed[0].text": {
+      "h": "043c1b6fb147",
+      "t": "약 3개월 전에 Zed로 바꿨는데, 솔직히 정말 마음에 들어요. 그냥 잘 작동하고, 느려지지 않고, RAM도 다 잡아먹지 않아요."
+    },
+    "hl:zed[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[1].text": {
+      "h": "46fa95d26b3e",
+      "t": "VSCode에서 Zed로 바꾸고 \"disable AI\" 버튼을 엄청 빨리 눌렀어요. 정말 좋네요."
+    },
+    "hl:zed[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[2].text": {
+      "h": "fb432c0bdf93",
+      "t": "멀티버퍼 결과는 직접 검색하고 바꾸기에 정말 편해요."
+    },
+    "hl:zed[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[3].text": {
+      "h": "ff433dfc95d3",
+      "t": "Zed를 정말 써 보고 싶어요. 기술적 접근 방식과 제품 디자인이 훌륭해 보입니다. 하지만 몇 달 쓰고 나서 그만뒀어요. Typescript LSP가 참을 수 없을 만큼 느렸거든요. VSCode보다 한 자릿수 이상 느렸고, 변경 사항을 타입 검사하는 데 10초 넘게 걸리는 경우도 많았어요."
+    },
+    "hl:zed[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[4].text": {
+      "h": "e4a2089dd39b",
+      "t": "Zed가 정말 마음에 들고 쓰고 싶지만, 편집기를 만지작거리는 대신 코드 작업을 제대로 해야 할 때면 계속 VSCode로 돌아가게 돼요."
+    },
+    "hl:zed[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[5].text": {
+      "h": "72440571602f",
+      "t": "익숙해지면 괜찮을지도 모르겠지만, git 통합 기능으로 코드를 검토하는 방식은 따라가기 어려워요. 변경 사항을 파일별로 보여 주는 것보다 모든 변경 사항이 한 편집기에 한꺼번에 들어 있는 편이 파악하기 더 힘들어요. 그래서 LLM이 만든 큰 변경 사항을 검토하는 일이 피곤했어요."
+    },
+    "hl:zed[5].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:reviews/zed:Visual Studio Code:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "이 편집기들은 소스 파일에서 직접 작업합니다. 프로젝트와 설정이 얼마나 잘 옮겨지는지는 평가하지 않았습니다. 확장 프로그램 지원은 기능 항목에 포함됩니다."
+    },
+    "gr:reviews/zed:Visual Studio Code:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "등급 미산정"
+    },
+    "gr:reviews/zed:Zed:Compatibility.s": {
+      "h": "36988f829f6e",
+      "t": "Zed는 저장할 때 마지막 빈 줄을 제거했습니다. 저장된 프로젝트를 Visual Studio Code에서 다시 열 수 없어 검사를 마치지 못했습니다."
+    },
+    "gr:reviews/zed:Zed:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/zed:Cursor:Performance.s": {
+      "h": "99703a5e9b19",
+      "t": "Cursor는 이제 Grok Build로 바뀌었으며, 사용하려면 로그인해야 해서 실행 시간을 측정하지 못했습니다."
+    },
+    "gr:reviews/zed:Cursor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    }
+  }
+}

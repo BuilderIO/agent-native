@@ -33,11 +33,13 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 
 - Open the page with what the app does, who it suits and the main reason to choose it or not. One unusual example or a lone warning isn’t an introduction.
 - Start the section that compares how two apps feel with what will be familiar coming from the original. Save single shortcuts and settings for the details.
+- Keep titles, subtitles, headings and summaries short, clear and consistent. Don’t list operating systems in them. If a platform limit changes the choice, explain it in the text.
 - In performance text, say what feels fast or slow and what that means for someone’s work. Keep file sizes, page counts, rounds and machines in the timings or method. Say so when an app was slower, failed or wasn’t timed.
 - Call an app by its name. Mention a version, edition or platform only where it changes what the reader should choose, and record the rest in the method. Never let a result from one edition pass for another’s.
 - Cover the range of work a heading promises, not one button or one scripted action. Narrow the heading if you’ve only checked one part.
 - Keep sample sizes, exclusions and test conditions in the tables or method. In the text, give the result and what to do about it.
 - Aim for two sentences or fewer in a paragraph. Never drop a limit, failure or safety warning to get there.
+- Put the key takeaway in white with `**…**`, once in the opening text and once in each section. Mark the specific conclusion a reader should remember, usually a short sentence or phrase, and never a whole paragraph, a label or metadata. Read alone, the marked phrases should give a fair summary, limits included. Use the marks only where the page renders them with `Highlights`; elsewhere the asterisks show.
 - Back every comparison with a specific difference you checked. If the original is the safer choice, name the feature that makes it so.
 - On apps used by designers and developers, cover developer handoff. Say what each side offers, including MCP where it matters.
 - Prefer what we saw by using the app or reading its code to “according to its docs”. Keep the attribution until someone has checked, and never present a claim from the docs as something we tested.

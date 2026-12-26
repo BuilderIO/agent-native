@@ -5,9 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const capcutAlternatives: AlternativesGuide = {
   slug: "capcut",
-  lead: "CapCut lets you try Pro effects for free, but its help page says even one can hold up an export. Can **Concat**, **Kdenlive**, **Shotcut** or **FilmCraft** take over your next short, captions and all?",
+  lead: "**Concat is the closest free replacement for CapCut on a computer**, with automatic captions you can correct. Kdenlive, Shotcut and FilmCraft are more traditional editors, and none of the four has CapCut’s phone app and template gallery on an iPhone.",
   overview:
-    "Concat has the most CapCut-like desktop layout, with automatic captions you can correct and save as a separate file. **Kdenlive** puts subtitles on their own track, and **Shotcut** offers smaller working copies of your clips for slower laptops, according to its guide. **FilmCraft** looks more like Premiere Pro and needs captions supplied by you. Concat can open an unencrypted CapCut project, but it leaves out much of the edit.",
+    "Pick Concat for captioned shorts, Kdenlive for interviews that need color and careful subtitles, Shotcut for simple edits on an older laptop, or FilmCraft if you already know Premiere Pro. **Stay with CapCut if you edit on an iPhone or start from its templates.**",
   original: {
     intro:
       "CapCut combines a phone template gallery with automatic captions and editors for desktop and web.",
@@ -31,7 +31,7 @@ export const capcutAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "If you start videos on your phone and finish them on a computer, check which templates and caption tools CapCut offers on each.",
+        "**CapCut is at its best when you start from a template on your phone.** The computer version has a smaller gallery, and some tools need a Pro plan before you can export.",
       good: [
         "**Start with a template on your phone.** CapCut’s guide says you can replace the photos and clips in an existing design with your own.",
         "**Add captions on any of the three platforms.** CapCut documents automatic captions on phones, computers and the web. Desktop and web users can also import a subtitle file.",
@@ -126,7 +126,7 @@ export const capcutAlternatives: AlternativesGuide = {
   apps: {
     concat: {
       intro:
-        "Concat is a free editor for Windows, Mac, Linux and Android with automatic captions that run on your device.",
+        "Concat is a free editor for Windows, Mac, Linux and Android with **automatic captions that run on your device**.",
       slides: [
         {
           src: "/store-preview/guides/capcut/main-concat.webp",
@@ -151,14 +151,14 @@ export const capcutAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "For a voiceover-first edit, Concat lets you correct caption words beside the picture and save them as a separate subtitle file.",
+          "Concat suits captioned shorts you make on a computer. You can correct the words beside the picture and save them as a separate subtitle file.",
         good: [
-          "**Speed up speech without retiming every caption.** On Linux, Concat’s Hero speed curve moved the captions along with the narration.",
+          "**Speed up speech without retiming every caption.** When we sped up a narration in Concat, its captions moved along with it.",
           "**Keep the whole shot in a vertical frame.** The guide shows how to blur the empty space behind a wide clip. If the subject is in the middle, you can fill the frame and crop the edges instead.",
         ],
         bad: [
           "**Check the last line before exporting.** Subtitles longer than the film can keep playing over a black screen after the last shot.",
-          "**Plan to build your first layout yourself.** On a Mac, Concat showed an empty template gallery. You can save your own project as a template, but we haven’t tried reusing one.",
+          "**Plan to build your first layout yourself.** Concat’s template gallery starts empty. You can save your own project as a template, but we haven’t tried reusing one.",
           "**Check your device first.** Concat’s guide lists Android for phones and says there’s no current iPhone build.",
         ],
         quotes: [
@@ -213,7 +213,7 @@ export const capcutAlternatives: AlternativesGuide = {
     },
     kdenlive: {
       intro:
-        "Kdenlive is a desktop editor from KDE with a dedicated subtitle track and a workspace for color correction.",
+        "Kdenlive is a desktop editor from KDE with **a dedicated subtitle track and a workspace for color correction**.",
       slides: [
         {
           src: "/store-preview/guides/capcut/main-kdenlive.webp",
@@ -278,7 +278,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I hand a rough cut to someone using FilmCraft?",
-            a: "Kdenlive can export a timeline in OpenTimelineIO format. FilmCraft’s command-line tool opened one short film with its cuts and media links intact.\n\nThree transitions became crossfades, the titles were empty and the color adjustments were missing, so send a reference video too.",
+            a: "Kdenlive can export a timeline in OpenTimelineIO format. FilmCraft opened one short film with its cuts and media links intact.\n\nThree transitions became crossfades, the titles were empty and the color adjustments were missing, so send a reference video too.",
             sources: [
               [
                 "Kdenlive’s timeline formats",
@@ -295,7 +295,7 @@ export const capcutAlternatives: AlternativesGuide = {
     },
     shotcut: {
       intro:
-        "Shotcut is a desktop editor that lets you start cutting without a separate import step, according to its feature guide.",
+        "Shotcut is a desktop editor that **lets you start cutting without a separate import step**, according to its feature guide.",
       slides: [
         {
           src: "/store-preview/guides/capcut/main-shotcut.webp",
@@ -378,7 +378,7 @@ export const capcutAlternatives: AlternativesGuide = {
     filmcraft: {
       keepsWindow: true,
       intro:
-        "FilmCraft uses panels much like Premiere Pro’s. Get installs the web edition. The clip and pictures here show FilmCraft 0.21.1 for Mac.",
+        "FilmCraft is a free editor with panels much like Premiere Pro’s. Bring a caption file or type the words, because **it doesn’t transcribe speech**.",
       slides: [
         clipSlide(filmcraftDesktop),
         {
@@ -401,12 +401,12 @@ export const capcutAlternatives: AlternativesGuide = {
         intro:
           "If someone sends you a rough cut, FilmCraft lists several ways to bring it in. Its makers call it an alpha, so check the clips, titles and transitions before you take over an edit.",
         good: [
-          "**Keep captions editable.** In FilmCraft’s Mac app, we corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
+          "**Keep captions editable.** We corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
         ],
         bad: [
-          "**Check any rough cut you import.** FilmCraft’s makers call it an alpha, and its web edition couldn’t link the footage in any of the 12 timelines we exported from Premiere. Its command-line tool did open a Kdenlive timeline with the clips in place, but check titles and transitions before you continue.",
-          "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is disabled in version 0.21.1.",
-          "**Keep a copy of your titles.** We saved an edit as XML and AAF with FilmCraft’s command-line tool. When we reopened both files there, the title was missing.",
+          "**Check any rough cut you import.** FilmCraft couldn’t find the footage in any timeline we exported from Premiere. A Kdenlive timeline did open with its clips in place, but check titles and transitions before you continue.",
+          "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is switched off.",
+          "**Keep a copy of your titles.** We saved an edit from FilmCraft as XML and AAF. When we reopened both files there, the title was missing.",
         ],
         quotes: [
           {
@@ -431,7 +431,7 @@ export const capcutAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I burn subtitles into a video?",
-            a: "In FilmCraft’s Mac app, yes. We saw the corrected caption in our silent MP4 and MOV exports.\n\nChoose the format first. Switching formats reset Captions to None, even though the preview still showed the words.",
+            a: "Yes. We saw the corrected caption in our MP4 and MOV exports.\n\nChoose the format first. Switching formats can reset Captions to None, even though the preview still shows the words.",
             sources: [
               [
                 "FilmCraft caption export results",
@@ -441,7 +441,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open a Premiere Pro project directly?",
-            a: "FilmCraft 0.21.1 lists direct Premiere project import as a gap. Ask for an XML export and a reference video.\n\nWe’ve only checked XML that FilmCraft itself had made.",
+            a: "FilmCraft lists direct Premiere project import as a gap. Ask for an XML export and a reference video.\n\nWe’ve only checked XML that FilmCraft itself had made.",
             sources: [
               [
                 "FilmCraft 0.21.1 project support",
@@ -469,7 +469,7 @@ export const capcutAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Opened our one project" },
             { status: "verified", text: "Imports and retimes" },
-            "Choose Open project and select the project folder itself. On a Mac, Concat opened our CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut.",
+            "Choose Open project and select the project folder itself. Our simple project opened with its clips in order. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut.",
           ],
         },
         {
@@ -493,14 +493,14 @@ export const capcutAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Can’t open it on the web" },
             { status: "verified", text: "Imports and saves SRT" },
-            "FilmCraft’s web edition rejected the project file as an unknown format. You can still bring captions over as SRT.",
+            "FilmCraft rejected the project file as an unknown format. You can still bring captions over as SRT.",
           ],
         },
       ],
       caption:
         "Our 18-second edit was the only project we tested that came from CapCut. A script made the Linux example, and we never opened it in CapCut. We couldn’t find 10 published projects with their original media, so we didn’t grade this import. We didn’t test encrypted projects. We tried one MP4 with a separate caption file.",
     },
-    body: "**Save your subtitles separately.** CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions.\n\nKeep any files you imported, too. Text overlays and some imported captions can be left out.\n\n**Check the license before reusing music from CapCut.** Keep your original clips and export a reference video, so you can compare the rebuilt edit.\n\n**Moving from Kdenlive to FilmCraft?** FilmCraft’s command-line tool opened one Kdenlive timeline with its cuts and media links intact.\n\nThe titles were empty and the color adjustments were missing, and three transitions became crossfades.",
+    body: "Save your subtitles separately. CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions.\n\nKeep any files you imported, too. **Text overlays and some imported captions can be left out.**\n\nCheck the license before reusing music from CapCut. Keep your original clips and export a reference video, so you can compare the rebuilt edit.\n\nMoving from Kdenlive to FilmCraft? FilmCraft opened one Kdenlive timeline with its cuts and media links intact.\n\nThe titles were empty and the color adjustments were missing, and three transitions became crossfades.",
     evidence: {
       label: "How to save captions from CapCut",
       href: "https://www.capcut.com/resource/how-to-edit-subtitles-in-capcut",
