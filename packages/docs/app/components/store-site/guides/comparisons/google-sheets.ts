@@ -206,7 +206,7 @@ export const googleSheets: GuideData = {
     ],
   },
   gridIntro:
-    "Formulas, sorting, filtering and cell comments are in all three. What sets Google Sheets apart is mostly working with other people.",
+    "Formulas, sorting, filtering and cell comments are in all three. What sets Google Sheets apart is mostly working with other people. LibreOffice Calc isn’t in this table because we haven’t compared it feature by feature yet.",
   feedback: [
     {
       name: "Google Sheets",
