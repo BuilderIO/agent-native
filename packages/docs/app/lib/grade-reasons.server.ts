@@ -728,6 +728,11 @@ export const gradeReasons: Partial<
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
       },
+      "User feedback": {
+        sentence:
+          "We verified fewer than 40 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
+        status: "Too few reports",
+      },
     },
   },
   "alternatives/final-cut-pro": {
@@ -3500,6 +3505,11 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
+      },
+      "User feedback": {
+        sentence:
+          "We verified fewer than 40 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
+        status: "Too few reports",
       },
     },
   },

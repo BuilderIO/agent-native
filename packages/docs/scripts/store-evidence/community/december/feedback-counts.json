@@ -3998,11 +3998,6 @@
     "finalCheck": true,
     "sources": [
       {
-        "label": "Hacker News",
-        "counts": [1, 0, 0],
-        "href": "https://news.ycombinator.com/"
-      },
-      {
         "label": "Open Source Design",
         "counts": [0, 0, 1],
         "href": "https://discourse.opensourcedesign.net/"
@@ -4014,7 +4009,7 @@
       },
       {
         "label": "X",
-        "counts": [41, 8, 9],
+        "counts": [1, 0, 0],
         "href": "https://x.com/"
       }
     ],
