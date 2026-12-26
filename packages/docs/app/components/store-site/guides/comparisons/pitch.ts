@@ -84,11 +84,11 @@ export const pitch: GuideData = {
       {
         id: "tables-and-charts",
         name: "Add tables and charts",
-        values: ["verified", "unknown", "partial"],
-        note: "Pitch adds an editable table and an editable chart whose numbers you type in. DeckCraft inserts tables and charts, but editing chart data is limited. We haven’t confirmed editable tables or charts in Open Slide.",
+        values: ["verified", "partial", "partial"],
+        note: "Pitch adds an editable table and an editable chart whose numbers you type in. DeckCraft inserts tables and charts, but editing chart data is limited. Open Slide has no button for adding either one, but you or a coding agent can write them in the slide’s code.",
         sources: [
           "https://help.pitch.com/en/articles/4156744-create-and-edit-tables",
-          "https://github.com/open-slide/open-slide#readme",
+          "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/components/inspector/insert-toolbar.tsx",
           "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/parity-checklist.md",
         ],
       },

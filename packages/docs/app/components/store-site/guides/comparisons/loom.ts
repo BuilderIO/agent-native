@@ -85,8 +85,8 @@ export const loom: GuideData = {
       {
         id: "join",
         name: "Join videos together",
-        values: ["partial", "unknown", "verified"],
-        note: "Loom needs its Business plan. Agent-Native Clips has a join tool. We couldn’t confirm that it works with longer recordings. In Cap’s Studio editor you can split and reorder clips and import another recording or MP4 into the same project to join them.",
+        values: ["partial", "partial", "verified"],
+        note: "Loom needs its Business plan. Agent-Native Clips joins the recordings you pick into one video of up to 2 GB. We haven’t tried it with longer recordings. In Cap’s Studio editor you can split and reorder clips and import another recording or MP4 into the same project to join them.",
         sources: [
           "https://screenotter.com/blog/loom-review",
           "",

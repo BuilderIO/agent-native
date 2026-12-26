@@ -9,7 +9,7 @@ export const superhuman: GuideData = {
         id: "accounts",
         name: "All your accounts in one inbox",
         values: ["unknown", "verified", "verified"],
-        note: "Thunderbird’s Unified Folders mode brings accounts together in one list. Agent-Native Mail joins several Gmail accounts in one inbox. We couldn’t confirm this for Superhuman.",
+        note: "Thunderbird’s Unified Folders mode brings accounts together in one list. Agent-Native Mail joins several Gmail accounts in one inbox. We haven’t confirmed this for Superhuman.",
         sources: [
           "",
           "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/README.md",
