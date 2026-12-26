@@ -475,9 +475,9 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           app: "Kdenlive",
           cells: [
-            { status: "unknown", text: "No documented import" },
+            { status: "missing", text: "Can’t open the project" },
             { status: "verified", text: "SRT import documented" },
-            "No documented way to open CapCut projects directly. Kdenlive can export a timeline as OpenTimelineIO for moving edits onward.",
+            "Kdenlive put the project file in the bin as a clip with no duration. The timeline stayed empty.",
           ],
         },
         {
@@ -491,9 +491,9 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           app: "FilmCraft",
           cells: [
-            { status: "unknown", text: "No documented import in 0.21.1" },
+            { status: "missing", text: "Can’t open it on the web" },
             { status: "verified", text: "Imports and saves SRT" },
-            "Captions must be supplied: speech recognition is disabled in 0.21.1. Corrections stayed editable after reopening in the Mac app in our test.",
+            "FilmCraft’s web edition rejected the project file as an unknown format. You can still bring captions over as SRT.",
           ],
         },
       ],
