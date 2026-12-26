@@ -304,7 +304,7 @@ export const syncthingFolder: StudyClip = {
   poster: "/store-preview/apps/syncthing-clip.webp?v=dd578f4b04",
   width: 1280,
   height: 800,
-  alt: "The Harbor notes folder appears in Syncthing, expands to show its details, then disappears when it’s removed.",
+  alt: "In Syncthing 2.2.0 on a Mac, a sample folder called Harbor notes appears, opens to show its details, then is removed from Syncthing.",
 };
 
 export const drawdbEdit: StudyClip = {
