@@ -503,7 +503,7 @@ const frFR = {
           "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, et Git. Les pull requests privées ne s’ouvrent pas depuis leur adresse. Comparez plutôt les branches sur votre Mac.",
         task: "Se repérer dans une grande pull request",
         workflow:
-          "Choisissez Pull Request Map: Open Comparison dans la palette de commandes et collez l’adresse d’une pull request publique. Appuyez sur Contrôle-Commande-M pour voir la carte. Cliquez sur une tuile pour ouvrir son diff, puis appuyez sur Option-Commande-R pour marquer le fichier comme relu.",
+          "Choisissez Pull Request Map: Open Comparison dans la palette de commandes et collez l’adresse d’une pull request publique. Avec la comparaison ouverte et Canvas désactivé, choisissez Pull Request Map: Toggle Map dans la palette. Cliquez sur une tuile pour ouvrir son diff, puis appuyez sur Option-Commande-R pour marquer le fichier comme relu.",
         alt: "Une carte des 192 fichiers modifiés dans une pull request de VS Code, groupés par dossier. Le nom throwIfCanceled est sélectionné et les fichiers qui l’utilisent restent clairs. L’un d’eux s’ouvre en diff, puis la carte revient.",
       },
       "vscode-peel-stack": {
@@ -521,7 +521,7 @@ const frFR = {
           "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes.",
         task: "Suivre un import entre deux fichiers ouverts",
         workflow:
-          "Appuyez sur Contrôle-Commande-M. Suivez le trait jusqu’au fichier importé et modifiez-le dans sa carte. Répétez le raccourci pour revenir aux onglets.",
+          "Choisissez View → Appearance → Toggle Canvas. Suivez le trait jusqu’au fichier importé et modifiez-le dans sa carte. Choisissez à nouveau Toggle Canvas pour revenir aux onglets.",
         alt: "Dans VS Code, trois affiches de phares et trois fichiers de code sont réunis sur un même canevas. Des traits relient index.html aux deux fichiers qu’il charge. La vue zoome sur l’affiche de Heceta Head, puis revient en arrière.",
       },
       "openpencil-spacing-guides": {
@@ -1076,7 +1076,7 @@ const frFR = {
       "figcraft-export-presets":
         "Ajoutez en une fois des exports PNG 1x, 2x et 3x à un calque ou à un cadre.",
       "figcraft-merge-shades":
-        "Transformez six gris presque identiques en un seul remplissage uniforme dans toute la sélection.",
+        "Regroupez les couleurs de remplissage proches dans la sélection en conservant les différences voulues.",
       "figcraft-stress-test-text":
         "Allongez les libellés de 35 % pour voir quels boutons ne tiennent plus une fois le design traduit.",
       "figcraft-swatch-pinning":

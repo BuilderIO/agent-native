@@ -489,7 +489,7 @@ const koKR = {
           "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git이 필요합니다. 비공개 풀 리퀘스트는 주소로 열 수 없습니다. 이 경우 Mac에서 브랜치를 비교하세요.",
         task: "큰 풀 리퀘스트 한눈에 파악하기",
         workflow:
-          "명령 팔레트에서 Pull Request Map: Open Comparison을 선택하고 공개 풀 리퀘스트의 주소를 붙여 넣으세요. Control-Command-M을 누르면 지도가 나타납니다. 타일을 클릭하면 변경 내용이 열리고, Option-Command-R을 누르면 파일이 검토됨으로 표시됩니다.",
+          "명령 팔레트에서 Pull Request Map: Open Comparison을 선택하고 공개 풀 리퀘스트의 주소를 붙여 넣으세요. 비교 화면을 열어 둔 채 Canvas를 끄고 명령 팔레트에서 Pull Request Map: Toggle Map을 선택하세요. 타일을 클릭하면 변경 내용이 열리고, Option-Command-R을 누르면 파일이 검토됨으로 표시됩니다.",
         alt: "VS Code 풀 리퀘스트에서 변경된 파일 192개가 폴더별로 지도에 놓여 있습니다. throwIfCanceled라는 이름이 선택되어 이를 사용하는 파일만 밝게 남습니다. 그중 하나가 변경 내용으로 열린 뒤 다시 지도로 돌아갑니다.",
       },
       "vscode-peel-stack": {
@@ -507,7 +507,7 @@ const koKR = {
           "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다.",
         task: "연결선을 따라 가져온 파일 찾기",
         workflow:
-          "Control-Command-M을 누르세요. 선을 따라 가져온 파일로 이동해 카드에서 편집하세요. 같은 단축키를 다시 누르면 탭으로 돌아갑니다.",
+          "View → Appearance → Toggle Canvas를 선택하세요. 선을 따라 가져온 파일로 이동해 카드에서 편집하세요. 다시 Toggle Canvas를 선택하면 탭으로 돌아갑니다.",
         alt: "VS Code에서 등대 포스터 세 장과 코드 파일 세 개가 하나의 캔버스에 놓여 있습니다. index.html과 이 파일이 불러오는 두 파일이 선으로 연결되어 있습니다. 화면이 Heceta Head 포스터로 확대되었다가 다시 축소됩니다.",
       },
       "openpencil-spacing-guides": {
@@ -1051,7 +1051,7 @@ const koKR = {
       "figcraft-export-presets":
         "레이어나 프레임에 1x, 2x, 3x PNG 내보내기를 한 번에 추가하세요.",
       "figcraft-merge-shades":
-        "선택 영역에 있는 거의 동일한 회색 여섯 가지를 하나의 채우기로 통일하세요.",
+        "선택 영역에서 비슷한 채우기 색상을 합치되 의도한 차이는 유지합니다.",
       "figcraft-stress-test-text":
         "레이블을 35% 늘려 디자인을 번역했을 때 어떤 버튼이 깨지는지 확인하세요.",
       "figcraft-swatch-pinning":
