@@ -202,8 +202,11 @@ export const zen: AppGuide = {
         },
         {
           text: [
-            "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b.\n\nWe didn’t check this in 1.27.1b.",
+            "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b.",
           ],
+        },
+        {
+          text: ["We didn’t check this in 1.27.1b."],
         },
       ],
       credit: [
@@ -252,8 +255,11 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "**Keep a second browser for Netflix on Mac or Windows.** Zen’s FAQ says the release we reviewed can’t play protected video from Netflix or Prime Video. Its release notes describe a fix in the preview version.\n\nWe didn’t try it.",
+            "**Keep a second browser for Netflix on Mac or Windows.** Zen’s FAQ says the release we reviewed can’t play protected video from Netflix or Prime Video. Its release notes describe a fix in the preview version.",
           ],
+        },
+        {
+          text: ["We didn’t try it."],
         },
       ],
     },
