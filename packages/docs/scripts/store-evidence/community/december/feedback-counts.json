@@ -2180,7 +2180,7 @@
     "finalCheck": true,
     "sources": [
       {
-        "label": "Apple App Store (US)",
+        "label": "Apple App Store (iPhone and iPad)",
         "counts": [46, 6, 0],
         "href": "https://apps.apple.com/us/app/id6477489729?see-all=reviews"
       }
@@ -2572,7 +2572,7 @@
     "finalCheck": true,
     "sources": [
       {
-        "label": "Apple App Store (US)",
+        "label": "Apple App Store (iPhone and iPad)",
         "counts": [29, 4, 19],
         "href": "https://apps.apple.com/us/app/id507874739?see-all=reviews"
       }
@@ -2687,7 +2687,7 @@
     "finalCheck": true,
     "sources": [
       {
-        "label": "Apple App Store (US)",
+        "label": "Apple App Store (iPhone and iPad)",
         "counts": [18, 13, 21],
         "href": "https://apps.apple.com/us/app/id879478102?see-all=reviews"
       }
