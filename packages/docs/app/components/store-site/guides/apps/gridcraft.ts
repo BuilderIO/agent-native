@@ -236,6 +236,41 @@ export const gridcraft: AppGuide = {
         ".",
       ],
     },
+    {
+      kind: "story",
+      id: "compare-and-reshape",
+      heading: "Can you compare two sheets or reshape wide columns?",
+      blocks: [
+        {
+          text: [
+            "GridCraft has no Power Query, so repeating imports stay in Excel. **For one-off cleanup and review, optional Agent-Native mods can compare two sheets or unpivot monthly columns** into flat rows ready for a PivotTable.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "GridCraft",
+              detail: "Compare sheets mod",
+              src: "/store-preview/mods/gridcraft-compare-sheets.webp",
+              alt: "GridCraft with our Compare sheets mod highlighting 7 changed, 5 added and 5 removed cells against an earlier Q1 Quote sheet",
+              width: 704,
+              height: 440,
+            },
+            {
+              label: "GridCraft",
+              detail: "Unpivot columns mod",
+              src: "/store-preview/mods/gridcraft-unpivot-columns.webp",
+              alt: "GridCraft with our Unpivot columns mod turning wide monthly columns into flat Customer, Region, Month and Revenue rows",
+              width: 720,
+              height: 450,
+            },
+          ],
+        },
+      ],
+      credit: [
+        "Optional Agent-Native mods shown on made-up quote and revenue sheets in GridCraft.",
+      ],
+    },
   ],
   launch:
     "We timed starting each app and opening the workbook, but these times don’t count toward the grade.",
