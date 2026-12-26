@@ -1,4 +1,4 @@
-import { effectcraftTilt3d } from "../clips";
+import { clipSlide, effectcraftTilt3d, effectcraftTitle } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -16,7 +16,7 @@ export const effectcraft: AppGuide = {
   reason:
     "EffectCraft’s documentation describes layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you.",
   opensWithClip: true,
-  slides: [],
+  slides: [clipSlide(effectcraftTitle)],
   credits: [
     { text: "The After Effects graph shows the size of a bar, not its speed." },
   ],

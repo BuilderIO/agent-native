@@ -1,4 +1,12 @@
-import { clipSlide, pdfcraftPageJump, pdfcraftRotate } from "../clips";
+import {
+  acrobatCover,
+  acrobatEdit,
+  acrobatOrganize,
+  acrobatRedaction,
+  clipSlide,
+  pdfcraftPageJump,
+  pdfcraftRotate,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -120,6 +128,10 @@ export const acrobatAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/acrobat/cover-pdfcraft.webp",
           alt: "The cover of Earth at Night in PdfCraft.",
         },
+        clipSlide(acrobatEdit),
+        clipSlide(acrobatCover),
+        clipSlide(acrobatOrganize),
+        clipSlide(acrobatRedaction),
       ],
       review: {
         intro:

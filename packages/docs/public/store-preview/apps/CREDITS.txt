@@ -3106,3 +3106,123 @@ audacity/audacity-noise-reduction-clip.webp
 finder/rustyfiles-zip-clip.mp4
 finder/rustyfiles-zip-clip.webp
   Recorded in RustyFiles 1.3.3 (MIT) on macOS browsing inside an invented FieldKit.zip archive without extracting it. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/acrobat/edit-pdfcraft-clip.mp4
+guides/acrobat/edit-pdfcraft-clip.webp
+  Recorded in PdfCraft for the Acrobat alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/acrobat/cover-pdfcraft-clip.mp4
+guides/acrobat/cover-pdfcraft-clip.webp
+  Recorded in PdfCraft for the Acrobat alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/acrobat/organize-pdfcraft-clip.mp4
+guides/acrobat/organize-pdfcraft-clip.webp
+  Recorded in PdfCraft for the Acrobat alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/acrobat/redaction-pdfcraft-clip.mp4
+guides/acrobat/redaction-pdfcraft-clip.webp
+  Recorded in PdfCraft for the Acrobat alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/pdfcraft-review/redact-pdfcraft-clip.mp4
+guides/pdfcraft-review/redact-pdfcraft-clip.webp
+  Recorded in PdfCraft for the PdfCraft review page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/pdfcraft-review/form-pdfcraft-clip.mp4
+guides/pdfcraft-review/form-pdfcraft-clip.webp
+  Recorded in PdfCraft for the PdfCraft review page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/word/contract-wordcraft-clip.mp4
+guides/word/contract-wordcraft-clip.webp
+  Recorded in WordCraft for the Word alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/word/paper-wordcraft-clip.mp4
+guides/word/paper-wordcraft-clip.webp
+  Recorded in WordCraft for the Word alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/wordcraft/report-wordcraft-clip.mp4
+guides/wordcraft/report-wordcraft-clip.webp
+  Recorded in WordCraft for the WordCraft review page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/wordcraft/table-wordcraft-clip.mp4
+guides/wordcraft/table-wordcraft-clip.webp
+  Recorded in WordCraft for the WordCraft review page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/wordcraft/letter-wordcraft-clip.mp4
+guides/wordcraft/letter-wordcraft-clip.webp
+  Recorded in WordCraft for the WordCraft review page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/premiere-pro/main-filmcraft-clip.mp4
+guides/premiere-pro/main-filmcraft-clip.webp
+  Recorded in FilmCraft for the Premiere Pro alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/premiere-pro/captions-filmcraft-clip.mp4
+guides/premiere-pro/captions-filmcraft-clip.webp
+  Recorded in FilmCraft for the Premiere Pro alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/capcut/vertical-filmcraft-clip.mp4
+guides/capcut/vertical-filmcraft-clip.webp
+  Recorded in FilmCraft for the CapCut alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/final-cut-pro/vertical-filmcraft-clip.mp4
+guides/final-cut-pro/vertical-filmcraft-clip.webp
+  Recorded in FilmCraft for the Final Cut Pro alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/filmcraft/vertical-filmcraft-clip.mp4
+guides/filmcraft/vertical-filmcraft-clip.webp
+  Recorded in FilmCraft for the FilmCraft review page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/photocraft/photocraft-brush-clip.mp4
+guides/photocraft/photocraft-brush-clip.webp
+  Recorded in PhotoCraft for the PhotoCraft review page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/photocraft/photocraft-remove-after-clip.mp4
+guides/photocraft/photocraft-remove-after-clip.webp
+  Recorded in PhotoCraft for the PhotoCraft review page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/lightroom/mask-lightcraft-clip.mp4
+guides/lightroom/mask-lightcraft-clip.webp
+  Recorded in LightCraft for the Lightroom alternatives and LightCraft review pages. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/lightroom/edit-lightcraft-clip.mp4
+guides/lightroom/edit-lightcraft-clip.webp
+  Recorded in LightCraft for the Lightroom alternatives and LightCraft review pages. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/powerpoint/edit-deckcraft-clip.mp4
+guides/powerpoint/edit-deckcraft-clip.webp
+  Recorded in DeckCraft for the PowerPoint alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/powerpoint/transitions-deckcraft-clip.mp4
+guides/powerpoint/transitions-deckcraft-clip.webp
+  Recorded in DeckCraft for the PowerPoint alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/after-effects/effectcraft-graph-clip.mp4
+guides/after-effects/effectcraft-graph-clip.webp
+  Recorded in EffectCraft for the After Effects alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/effectcraft-review/effectcraft-title-clip.mp4
+guides/effectcraft-review/effectcraft-title-clip.webp
+  Recorded in EffectCraft for the EffectCraft review page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/figma/mountain-weather-figcraft-clip.mp4
+guides/figma/mountain-weather-figcraft-clip.webp
+  Recorded in FigCraft for the Figma alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/cadcraft/plan-cadcraft-clip.mp4
+guides/cadcraft/plan-cadcraft-clip.webp
+  Recorded in CADCraft for the CADCraft review page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/onenote/page-notecraft-clip.mp4
+guides/onenote/page-notecraft-clip.webp
+  Recorded in NoteCraft for the OneNote alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/audition/soundcraft-long-recording-whole-clip.mp4
+guides/audition/soundcraft-long-recording-whole-clip.webp
+  Recorded in SoundCraft for the Audition alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+guides/dbdiagram-io/typing-drawdb-clip.mp4
+guides/dbdiagram-io/typing-drawdb-clip.webp
+  Recorded in drawDB for the dbdiagram.io alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame. Typed in the Monaco editor; no pointer overlay.
+
+guides/graphviz-review/circle-graphviz-clip.mp4
+guides/graphviz-review/circle-graphviz-clip.webp
+  Recorded in Graphviz Online for the Graphviz review page. We captured it frame by frame and sped it up. The poster is the clip's first frame.
