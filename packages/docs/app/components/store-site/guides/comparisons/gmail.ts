@@ -3,6 +3,8 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const gmail: GuideData = {
   slug: "gmail",
+  gridIntro:
+    "A question mark means we couldn’t verify that feature in Agent-Native Mail.",
   grid: {
     apps: ["Gmail", "Agent-Native Mail", "Thunderbird"],
     rows: [
