@@ -647,6 +647,65 @@ const siteClips: Record<string, ModClip> = {
       alt: "A sample material graph in MaterialCraft with a 3D cube preview. Trace impact lists the two outputs the selected node affects, then highlights the path to Height.",
     },
   },
+  "pireel-correct-all": {
+    src: "/store-preview/mods/pireel-correct-all.mp4?v=ef4363d5eb",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/pireel-correct-all-result.webp?v=6f00905960",
+      alt: "Made-up captions in Pireel with the typo “teh” in two places. Find and replace corrects both at once, then Undo brings the typos back.",
+    },
+  },
+  "excalidraw-insert-equation": {
+    src: "/store-preview/mods/excalidraw-insert-equation.mp4?v=1dbf393d8b",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-insert-equation-result.webp?v=abbe7ccc8b",
+      alt: "A standard deviation board in Excalidraw. The Equation box turns pasted LaTeX into a typeset formula on the board, then Undo removes it.",
+    },
+  },
+  "plannotator-check-overlaps": {
+    src: "/store-preview/mods/plannotator-check-overlaps.mp4?v=9ed0ca598f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/plannotator-check-overlaps-result.webp?v=e602a754bc",
+      alt: "A made-up Harbor app plan in Plannotator. One edit and one comment touch the same words, and Check overlaps marks both cards. Then both are deleted.",
+    },
+  },
+  "plannotator-check-anchors": {
+    src: "/store-preview/mods/plannotator-check-anchors.mp4?v=95aa30307d",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/plannotator-check-anchors-result.webp?v=96ed32bed5",
+      alt: "A made-up Harbor app plan in Plannotator. Check anchors selects three links that go nowhere, one after another: #budgets, crew.md and notes/old.md.",
+    },
+  },
+  "memos-split-headings": {
+    src: "/store-preview/mods/memos-split-headings.mp4?v=22d5b87557",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/memos-split-headings-result.webp?v=f936973390",
+      alt: "A Morning run note in Memos. Split headings opens a preview of three new memos, then Cancel closes it. No memo is created in this clip.",
+    },
+  },
+  "memos-carry-unfinished": {
+    src: "/store-preview/mods/memos-carry-unfinished.mp4?v=04b6d2cee3",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/memos-carry-unfinished-result.webp?v=b765646383",
+      alt: "A Harbor week note in Memos. Carry unfinished creates a new memo with its three open tasks, then the new memo is deleted.",
+    },
+  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
