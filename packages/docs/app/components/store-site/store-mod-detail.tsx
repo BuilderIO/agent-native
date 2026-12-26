@@ -172,7 +172,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       {intro && (
         <p className="m-0 max-w-3xl text-lg leading-relaxed">{intro}</p>
       )}
-      {!detail && <ModOverview mod={mod} name={name} />}
+      {!detail && <ModOverview mod={mod} name={name} benefits={benefits} />}
       {detail && video && !singleFrame && !video.alone && (
         <div className="w-full max-w-4xl rounded-xl">
           <StoreVideo
@@ -356,16 +356,28 @@ function Benefits({
 }
 
 /** The same start for a mod whose longer guide isn't written yet. */
-function ModOverview({ mod, name }: { mod: Mod; name: string }) {
+function ModOverview({
+  mod,
+  name,
+  benefits,
+}: {
+  mod: Mod;
+  name: string;
+  benefits: ReturnType<typeof modBenefits>;
+}) {
   const copy = useModCopy();
   const image = modPoster(mod);
   const video = modVideo(mod);
   const credit = video?.src ?? image;
   return (
     <>
-      <p className="m-0 max-w-3xl text-lg leading-relaxed">
-        {copy.summary(mod.id)}
-      </p>
+      {benefits ? (
+        <Benefits value={benefits} />
+      ) : (
+        <p className="m-0 max-w-3xl text-lg leading-relaxed">
+          {copy.summary(mod.id)}
+        </p>
+      )}
       {image && "width" in mod && (
         <div className="w-full max-w-4xl rounded-xl">
           {video ? (

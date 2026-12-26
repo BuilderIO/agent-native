@@ -1048,11 +1048,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/loom": {
     "Agent-Native Clips": {
-      Compatibility: {
-        sentence:
-          "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
@@ -1605,11 +1600,16 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on MuseScore Studio and LilyPond with Frescobaldi, because from one MusicXML score they share fewer than three same-work jobs: Frescobaldi opens the file as text with no engraved score, and LilyPond makes its PDF and MIDI only while engraving.",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
         status: "Not tested",
       },
     },
     Sibelius: {
+      Development: {
+        sentence:
+          "Scoring Notes dates Sibelius updates in eight of the 12 months we checked, but we couldn’t rule out a small patch in the other four, so there’s no grade.",
+        status: "No public record",
+      },
       Performance: {
         sentence:
           "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
@@ -1619,7 +1619,7 @@ export const gradeReasons: Partial<
     "LilyPond and Frescobaldi": {
       Performance: {
         sentence:
-          "We haven’t run our speed test on LilyPond with Frescobaldi and MuseScore Studio, because LilyPond builds a score from typed text: Frescobaldi opens a MusicXML file as text with no engraved score, and its PDF and MIDI come only from engraving that text.",
+          "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
         status: "Not tested",
       },
     },
@@ -1890,11 +1890,6 @@ export const gradeReasons: Partial<
       },
     },
     AFFiNE: {
-      Compatibility: {
-        sentence:
-          "We added AFFiNE on December 24, 2026, and haven’t tested how its boards transfer to or from tldraw and Excalidraw.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed AFFiNE, because its import list has no entry for tldraw boards.",
@@ -1966,6 +1961,22 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/vs-code": {
+    Cursor: {
+      Compatibility: {
+        sentence:
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
+      },
+      Development: {
+        sentence:
+          "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
+        status: "No public record",
+      },
+      Performance: {
+        sentence: "Cursor wasn’t in our speed test with VS Code.",
+        status: "Not tested",
+      },
+    },
     "VS Code (OSS)": {
       Features: {
         sentence:
@@ -2138,11 +2149,6 @@ export const gradeReasons: Partial<
   },
   "reviews/clips": {
     "Agent-Native Clips": {
-      Compatibility: {
-        sentence:
-          "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for Loom and Agent-Native Clips.",
@@ -2855,11 +2861,16 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on MuseScore Studio and LilyPond with Frescobaldi, because from one MusicXML score they share fewer than three same-work jobs: Frescobaldi opens the file as text with no engraved score, and LilyPond makes its PDF and MIDI only while engraving.",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
         status: "Not tested",
       },
     },
     Sibelius: {
+      Development: {
+        sentence:
+          "Scoring Notes dates Sibelius updates in eight of the 12 months we checked, but we couldn’t rule out a small patch in the other four, so there’s no grade.",
+        status: "No public record",
+      },
       Performance: {
         sentence:
           "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
