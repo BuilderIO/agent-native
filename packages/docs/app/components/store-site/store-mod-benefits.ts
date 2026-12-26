@@ -165,6 +165,39 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Select the table and choose Unpivot columns from the context menu. Keep Item as the identifier, check the preview and click Create sheet.",
   },
+  "zed-test-screenshot": {
+    intro:
+      "See what a failed screenshot test actually caught, right under the failing line, instead of opening the expected and actual pictures side by side yourself.",
+    points: [
+      "Drag across the picture to compare expected and actual, or show only the changed pixels so a missing button stands out.",
+      "Fix the page and run the test again, and the picture goes away when it passes.",
+      "For Playwright projects with saved reference screenshots. Apple silicon Mac only.",
+    ],
+    howTo:
+      "In a project with Playwright and saved reference screenshots, click the triangle next to a test. If the page has changed, the picture appears under the failing line.",
+  },
+  "zed-compare-syntax": {
+    intro:
+      "Read a code diff with the formatting noise taken out, so the one changed calculation is what you actually look at.",
+    points: [
+      "Indentation, line wraps, quote style, optional semicolons, trailing commas and comment reflows are ignored.",
+      "Uses Difftastic when it is installed, and otherwise falls back to a built-in structural comparison for TypeScript, JavaScript, JSON, CSS, HTML and plain text.",
+      "Turning the mod off in the Store removes its task, shortcut and helper while keeping your own Zed settings untouched.",
+    ],
+    howTo:
+      "Open a file with local edits and run Compare syntax from Zed’s task runner, or press Option+Shift+Command+D. Changes are reviewed against Git HEAD.",
+  },
+  "zed-open-workspace": {
+    intro:
+      "Open a VS Code workspace file once and get every local project folder together in one Zed window.",
+    points: [
+      "Relative paths, ~/ paths and file:// links are resolved, and duplicate folders are opened only once.",
+      "Remote folders, missing paths and VS Code-only settings are skipped, so a mixed workspace still opens its local folders.",
+      "Turning the mod off in the Store removes its task, shortcut and helper while keeping your own Zed settings untouched.",
+    ],
+    howTo:
+      "Run Open workspace from Zed’s task runner, or press Option+Shift+Command+O, then choose a .code-workspace file.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
