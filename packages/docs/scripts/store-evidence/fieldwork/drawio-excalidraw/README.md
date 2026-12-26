@@ -3,10 +3,10 @@
 December 26, 2026. draw.io scored 90.01, just above the cutoff of 90 for an A. Excalidraw was faster at all three jobs. Only Undo exceeded our allowance for small differences.
 
 | Job across eight charts | draw.io median (ms) | Excalidraw median (ms) |
-| --- | ---: | ---: |
-| Open | 2529.209 | 2280.305 |
-| Move all seats | 2573.632 | 2185.267 |
-| Undo | 2969.562 | 1365.732 |
+| ----------------------- | ------------------: | ---------------------: |
+| Open                    |            2529.209 |               2280.305 |
+| Move all seats          |            2573.632 |               2185.267 |
+| Undo                    |            2969.562 |               1365.732 |
 
 [Every round and all 144 waits](runs.csv) are in milliseconds. Each row gives the total for one job in one round and its eight individual waits. The CSV and page data retain the full precision of the timer and the sums in chart order. The table above rounds the medians to three decimal places.
 
@@ -36,11 +36,11 @@ We checked the 144 end pictures before reading the times. We inspected each dist
 
 The embedded draw.io editor still flags an edited chart as modified after Undo. Our Excalidraw page has no such warning. The draw.io opening times include 21 automatic confirmations, on charts 2 through 8 in each round. The original log counted these prompts without recording their duration. In three separate passes on the same machine we measured from Chrome reporting the prompt to Chrome reporting the next page request. This includes the automatic response, with no human reaction time.
 
-| Separate pass | Chart 2 | 3 | 4 | 5 | 6 | 7 | 8 | Total (ms) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 14.99 | 9.64 | 9.78 | 12.12 | 11.64 | 11.45 | 10.21 | 79.82 |
-| 2 | 15.42 | 11.52 | 11.29 | 11.11 | 11.56 | 11.34 | 11.24 | 83.48 |
-| 3 | 11.44 | 10.56 | 13.31 | 11.44 | 11.20 | 11.16 | 11.40 | 80.51 |
+| Separate pass | Chart 2 |     3 |     4 |     5 |     6 |     7 |     8 | Total (ms) |
+| ------------- | ------: | ----: | ----: | ----: | ----: | ----: | ----: | ---------: |
+| 1             |   14.99 |  9.64 |  9.78 | 12.12 | 11.64 | 11.45 | 10.21 |      79.82 |
+| 2             |   15.42 | 11.52 | 11.29 | 11.11 | 11.56 | 11.34 | 11.24 |      83.48 |
+| 3             |   11.44 | 10.56 | 13.31 | 11.44 | 11.20 | 11.16 | 11.40 |      80.51 |
 
 The median was 11.4 ms per prompt. Subtracting each pass’s total from the corresponding draw.io opening total as a check gave the same score of 90.01. The published times include the prompts.
 
