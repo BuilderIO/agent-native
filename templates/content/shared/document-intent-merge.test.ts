@@ -1177,6 +1177,19 @@ describe("mergeByWord", () => {
       "sharp plan Kane note",
     ],
     ["a two b", "a two b end", "a b", "a b end"],
+    ["Charlie three", "Charlie new three", "Charlie", "Charlie new"],
+    [
+      "Milk\nBread\nEggs",
+      "Milk\nRye bread\nEggs",
+      "Fresh oat milk from the farm\nBread\nEggs and two packs of butter",
+      "Fresh oat milk from the farm\nRye bread\nEggs and two packs of butter",
+    ],
+    [
+      "Call Kate today",
+      "Call Kate Smith today",
+      "Do not forget to Call Kate today at noon or later",
+      "Do not forget to Call Kate Smith today at noon or later",
+    ],
     ["中文句子很长", "中文好句子很长", "中文句子很长了", "中文好句子很长了"],
   ])("puts words side by side: %s, %s, %s", (base, agent, person, both) => {
     expect(mergeByWord(base, agent, person)).toMatchObject({

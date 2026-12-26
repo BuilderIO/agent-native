@@ -6,6 +6,7 @@ import { parseIconValue } from "@agent-native/core/icons";
 import { registerLabs } from "@agent-native/core/labs/registry";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { CREATIVE_CONTEXT_LIBRARY_LAB } from "@agent-native/creative-context";
+import { adoptedMarkerOf } from "@agent-native/toolkit/editor";
 import { asc, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import * as Y from "yjs";
@@ -4662,17 +4663,29 @@ describe("saves authored in a collaborative editor", () => {
         frontend,
       ),
     );
-    async function request(content: string) {
+    async function request(
+      content: string,
+      mergeOnServer: "first" | null = "first",
+    ) {
       const revision = (await read()).revision;
       const adoptionUpdateBase64 = Buffer.from(
         replace(await open(), content),
       ).toString("base64");
       return () =>
         runWithRequestContext(frontend, () =>
-          adopt.run({ id, revision, adoptionUpdateBase64 }, frontend),
+          adopt.run(
+            {
+              id,
+              revision,
+              adoptionUpdateBase64,
+              ...(mergeOnServer ? { mergeOnServer } : {}),
+            },
+            frontend,
+          ),
         );
     }
-    const propose = async (content: string) => (await request(content))();
+    const propose = async (content: string, ...rest: [null?]) =>
+      (await request(content, ...rest))();
     async function changeBudget(find = "Budget", replace = "Budget approved") {
       const baseRevision = (await read()).revision;
       await runWithRequestContext(frontend, () =>
@@ -4700,10 +4713,7 @@ describe("saves authored in a collaborative editor", () => {
       const saved = await read();
       const doc = await open();
       tracker.edited(content);
-      const base = tracker.base(
-        saved,
-        legacy ? null : doc.getMap("agentNativeSnapshotAdoption"),
-      );
+      const base = tracker.base(saved, legacy ? null : adoptedMarkerOf(doc));
       doc.destroy();
       const request = {
         id,
@@ -4712,6 +4722,7 @@ describe("saves authored in a collaborative editor", () => {
         authoredBaseRevision: base.revision,
         authoredBaseContent: base.content,
         authoredBaseObserved: base.observed,
+        ...(legacy ? {} : { liveCopyAware: true as const }),
         authoredCandidateContent: content,
         editorSessionId: session,
         editorEditGeneration: generation,
@@ -5597,6 +5608,59 @@ describe("saves authored in a collaborative editor", () => {
     ]);
   });
 
+  it.each(["Middle line mine", "Middle mine"])(
+    "settles in both tabs a change that only partly fits: %s",
+    async (typed) => {
+      const page = await openPage(
+        "Opening\nBudget is ten thousand euros\nMiddle line\nClosing",
+      );
+      const body = (closing: string, middle = typed) =>
+        `Opening\nBudget is euros\n${middle}\n${closing}`;
+      const saves = [];
+      for (const tab of ["a", "b"])
+        saves.push(await page.capture(body("Closing"), tab));
+      await page.type(body("Closing"));
+      const written = await page.changeBudget(
+        "ten thousand euros\nMiddle line",
+        "twelve million euros\nMiddle line agentword",
+      );
+      const outcomes = [];
+      for (const save of saves)
+        outcomes.push((await save(await page.proof())).outcome);
+      expect(outcomes).toEqual([setAsideOutcome, { status: "applied" }]);
+      const { content } = await page.read();
+      expect(content.match(/agentword/g)).toHaveLength(1);
+      expect(await page.propose(written.content)).toMatchObject({
+        status: "adopted",
+      });
+      expect(await page.shown()).toBe(content);
+      const later = content.replace("Closing", "Closing now");
+      const save = await page.capture(later, "b", 2);
+      await page.type(later);
+      expect(await save(await page.proof())).toMatchObject({
+        content: later,
+        outcome: { status: "applied" },
+      });
+    },
+  );
+
+  it("tells when a person replaces an agent's word their page never showed", async () => {
+    const page = await openPage("Names\nReview prices today\nClosing");
+    const first = await page.capture("Names\nReview prices today\nFinal", "a");
+    await page.type("Names\nReview prices today\nFinal");
+    await page.changeBudget("prices", "wages");
+    expect(await first(await page.proof())).toMatchObject({
+      content: "Names\nReview wages today\nFinal",
+      outcome: { status: "applied" },
+    });
+    const next = await page.capture("Names\nReview costs today\nFinal", "a", 2);
+    await page.type("Names\nReview costs today\nFinal");
+    expect(await next(await page.proof())).toMatchObject({
+      content: "Names\nReview costs today\nFinal",
+      outcome: setAsideOutcome,
+    });
+  });
+
   it("keeps an agent's word that a live copy without a marker never showed", async () => {
     const page = await openPage("Plan\nBudget");
     await page.changeBudget();
@@ -5630,6 +5694,9 @@ describe("saves authored in a collaborative editor", () => {
     const saved = await save(await page.proof());
     expect(saved.content).toBe("Intro\nBuy milk\nClosing now");
     expect(saved.outcome).toEqual(setAsideOutcome);
+    // The answer can get lost, so the page asks again.
+    expect((await save(await page.proof())).outcome).toEqual(saved.outcome);
+    expect(await page.history("update-document-set-aside")).toHaveLength(1);
     expect(await page.history()).toContainEqual(
       expect.stringContaining("Buy oat milk"),
     );
@@ -5670,6 +5737,35 @@ describe("saves authored in a collaborative editor", () => {
     await page.type("Plan\nBudget mine");
     await deleted();
     expect((await next(await page.proof())).content).toBe("Plan\nBudget mine");
+  });
+
+  it("saves and takes bodies in for an older page as before", async () => {
+    const page = await openPage("Plan\nBudget");
+    const tracker = {
+      ...createAuthoredContentBase(),
+      base: (saved: { revision?: string; content: string }) => saved,
+    };
+    const save = await page.capture(
+      "Plan mine\nBudget",
+      "a",
+      1,
+      tracker,
+      OWNER,
+      true,
+    );
+    await page.type("Plan mine\nBudget");
+    await page.changeBudget();
+    expect(await save()).toEqual({
+      revision: expect.stringMatching(/^body:2:/),
+      content: "Plan mine\nBudget approved",
+      outcome: { status: "applied" },
+    });
+    // It takes in what the page proposes, even over newer typing.
+    await page.type("Plan mine and more\nBudget");
+    expect(
+      await page.propose("Plan mine\nBudget approved", null),
+    ).toMatchObject({ status: "adopted" });
+    expect(await page.shown()).toBe("Plan mine\nBudget approved");
   });
 
   it("saves when the proof is too long to check", async () => {

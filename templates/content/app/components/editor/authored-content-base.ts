@@ -108,12 +108,12 @@ export function createAuthoredContentBase() {
     },
     base(
       saved: AuthoredContentBase,
-      marker?: { get(key: string): unknown } | null,
+      marker?: { revision: string | null; body: string | null } | null,
     ): AuthoredContentBase {
       // The SQL query can lead or trail this tab's shared document. Capture
       // the local marker now, before an adoption can change the pending edit.
-      const revision = marker?.get("revision");
-      const content = marker?.get("body");
+      const revision = marker?.revision;
+      const content = marker?.body;
       if (typeof revision === "string" && typeof content === "string") {
         const markerNumber = /^body:(\d+):/.exec(revision);
         const savedNumber =

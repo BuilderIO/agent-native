@@ -686,7 +686,8 @@ export default defineAction({
     adoptionUpdateBase64: z.string().min(1).max(16_000_000),
     // Lets the server take the saved body in itself, whenever it can prove what
     // the live copy hasn't seen. Otherwise "first" goes on to judge the
-    // proposal, and "only" answers "stale".
+    // proposal, and "only" answers "stale". A page loaded before this sends
+    // neither, and its proposal goes in as it always did.
     mergeOnServer: z.enum(["first", "only"]).optional(),
   }),
   run: async ({ id, revision, adoptionUpdateBase64, mergeOnServer }, ctx) => {
@@ -720,6 +721,7 @@ export default defineAction({
       base64ToUint8Array(adoptionUpdateBase64),
       revision,
       {
+        ignoreHeldMark: mergeOnServer === undefined,
         isCurrent: async () => {
           const current = await resolveDocumentAccess(id);
           return (
@@ -743,6 +745,10 @@ export default defineAction({
           isEmptyLiveDoc,
           hasPriorWrites,
         }) => {
+          if (mergeOnServer === undefined) {
+            decisionReason = "older_page";
+            return "allow";
+          }
           if (isEmptyLiveDoc && !hasPriorWrites) {
             decisionReason = "empty_live_doc";
             return "allow";
@@ -898,11 +904,8 @@ export default defineAction({
 
           // The live copy's own text plus what it hasn't seen, whenever History
           // accounts for all of that. Then nothing depends on which is newer.
-          // An older page gets a restore as the rules below have it.
           const page =
-            liveBase !== null &&
-            liveBefore.kind === "body" &&
-            (mergeOnServer || !isExplicitRestore)
+            liveBase !== null && liveBefore.kind === "body"
               ? await livePageWithUnseenWrites({
                   db: getDb(),
                   ownerEmail: doc.ownerEmail,

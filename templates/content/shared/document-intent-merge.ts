@@ -318,6 +318,62 @@ function wordCounts(body: string): Map<string, number> {
   return blockCounts(body.split(/\s+/).filter(Boolean));
 }
 
+const WORDS =
+  /\s|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]|[^\s\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]+/gu;
+
+/**
+ * The hunks between two texts in whole words, changes with only spaces between
+ * them as one. Null when there are more different words than can be told apart.
+ */
+function wordHunks(before: string, after: string): TextHunk[] | null {
+  const words = [""];
+  const codes = new Map<string, number>();
+  const encode = (text: string) =>
+    (text.match(WORDS) ?? [])
+      .map((word) => {
+        const code = codes.get(word) ?? words.length;
+        if (code === words.length) {
+          codes.set(word, code);
+          words.push(word);
+        }
+        return String.fromCharCode(code);
+      })
+      .join("");
+  const from = encode(before);
+  const to = encode(after);
+  // Codes past this are surrogates.
+  if (words.length > 0xd800) return null;
+  const differ = new DiffMatchPatch();
+  const diffs = differ.diff_main(from, to, false);
+  const hunks: TextHunk[] = [];
+  let hunk: TextHunk | null = null;
+  let offset = 0;
+  for (const [kind, coded] of diffs) {
+    const text = Array.from(
+      coded,
+      (code) => words[code.charCodeAt(0)] ?? "",
+    ).join("");
+    if (kind === DIFF_EQUAL) {
+      offset += text.length;
+      continue;
+    }
+    if (hunk && /^ *$/.test(before.slice(hunk.to, offset))) {
+      const between = before.slice(hunk.to, offset);
+      hunk.to = offset;
+      hunk.insert += between;
+    } else {
+      hunk = { from: offset, to: offset, insert: "" };
+      hunks.push(hunk);
+    }
+    if (kind === DIFF_INSERT) hunk.insert += text;
+    else {
+      offset += text.length;
+      hunk.to = offset;
+    }
+  }
+  return hunks;
+}
+
 type TextRange = { from: number; to: number };
 
 function wholeLines(text: string, range: TextRange): TextRange {
@@ -348,23 +404,20 @@ function linesInPlace(
 }
 
 /**
- * How much of the change from `before` to `after` `body` shows in the lines it
- * changed: "all" when every word it added there is there and none it took out
- * is, "some" when only some of the words it added to a line are, else "none".
- * A change that only moves words can't be told, so that is "none".
+ * What `body` shows of each piece of the change from `before` to `after`, in
+ * the lines that piece changed: "all" when every word it added there is there
+ * and none it took out is, "some" when only some of the words it added are,
+ * else "none". Moved words can't be told, so those are "none".
  */
-export function shownOfChange(
+export function shownPieces(
   body: string,
   before: string,
   after: string,
-): "all" | "some" | "none" {
-  const toAfter = textHunks(before, after);
-  if (!toAfter.length) return "none";
-  const toBody = textHunks(after, body);
+): Array<"all" | "some" | "none"> {
+  const toAfter = wordHunks(before, after) ?? textHunks(before, after);
+  const toBody = wordHunks(after, body) ?? textHunks(after, body);
   let shift = 0;
-  let every = true;
-  let some = false;
-  for (const hunk of toAfter) {
+  return toAfter.map((hunk) => {
     const now = {
       from: hunk.from + shift,
       to: hunk.from + shift + hunk.insert.length,
@@ -388,14 +441,26 @@ export function shownOfChange(
           ? of(shown, word) >= of(wanted, word)
           : of(shown, word) <= of(wanted, word),
       );
-    if (all) continue;
-    every = false;
-    some ||= changed.some(
+    if (all) return "all";
+    return changed.some(
       (word) =>
         of(wanted, word) > of(was, word) && of(shown, word) > of(was, word),
-    );
-  }
-  return every ? "all" : some ? "some" : "none";
+    )
+      ? "some"
+      : "none";
+  });
+}
+
+/** What `body` shows of the whole change from `before` to `after`. */
+export function shownOfChange(
+  body: string,
+  before: string,
+  after: string,
+): "all" | "some" | "none" {
+  const pieces = shownPieces(body, before, after);
+  if (pieces.length > 0 && pieces.every((piece) => piece === "all"))
+    return "all";
+  return pieces.includes("some") ? "some" : "none";
 }
 
 /**
@@ -661,63 +726,6 @@ export function mergeBlocksFieldEdits(
   };
 }
 
-const WORDS =
-  /\s|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]|[^\s\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]+/gu;
-
-/**
- * The hunks between two texts in whole words, changes with only spaces between
- * them as one. Null when there are more different words than can be told apart.
- */
-function wordHunks(before: string, after: string): TextHunk[] | null {
-  const words = [""];
-  const codes = new Map<string, number>();
-  const encode = (text: string) =>
-    (text.match(WORDS) ?? [])
-      .map((word) => {
-        const code = codes.get(word) ?? words.length;
-        if (code === words.length) {
-          codes.set(word, code);
-          words.push(word);
-        }
-        return String.fromCharCode(code);
-      })
-      .join("");
-  const from = encode(before);
-  const to = encode(after);
-  // Codes past this are surrogates.
-  if (words.length > 0xd800) return null;
-  const differ = new DiffMatchPatch();
-  const diffs = differ.diff_main(from, to, false);
-  differ.diff_cleanupSemantic(diffs);
-  const hunks: TextHunk[] = [];
-  let hunk: TextHunk | null = null;
-  let offset = 0;
-  for (const [kind, coded] of diffs) {
-    const text = Array.from(
-      coded,
-      (code) => words[code.charCodeAt(0)] ?? "",
-    ).join("");
-    if (kind === DIFF_EQUAL) {
-      offset += text.length;
-      continue;
-    }
-    if (hunk && /^ *$/.test(before.slice(hunk.to, offset))) {
-      const between = before.slice(hunk.to, offset);
-      hunk.to = offset;
-      hunk.insert += between;
-    } else {
-      hunk = { from: offset, to: offset, insert: "" };
-      hunks.push(hunk);
-    }
-    if (kind === DIFF_INSERT) hunk.insert += text;
-    else {
-      offset += text.length;
-      hunk.to = offset;
-    }
-  }
-  return hunks;
-}
-
 /** Whether `merged` has a word that neither text it was made of has. */
 export function makesNewWords(
   merged: string,
@@ -777,8 +785,11 @@ export function mergeByWord(
     left.from <= right.to && right.from <= left.to;
   const crossesLines = (hunk: TextHunk) =>
     `${baseText.slice(hunk.from, hunk.to)}${hunk.insert}`.includes("\n");
+  // An insertion with words of the range on both sides of it.
   const inside = (hunk: TextHunk, range: TextHunk) =>
-    hunk.from === hunk.to && range.from < hunk.from && hunk.from < range.to;
+    hunk.from === hunk.to &&
+    /\S/.test(baseText.slice(range.from, hunk.from)) &&
+    /\S/.test(baseText.slice(hunk.from, range.to));
   const acrossLines = (hunk: TextHunk, their: TextHunk) =>
     meet(hunk, their) && (crossesLines(hunk) || crossesLines(their));
   const inOneLine = (hunk: TextHunk, their: TextHunk) =>

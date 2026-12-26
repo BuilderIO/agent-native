@@ -322,6 +322,7 @@ describe("adopt-document-snapshot decision matrix", () => {
               content: BASE_BODY,
               baseRevision: revOf(d0),
               authoredBaseRevision: revOf(d0),
+              liveCopyAware: true,
               authoredBaseContent: OLDER_RESTORE_BODY,
               authoredCandidateContent: BASE_BODY,
               editorSessionId: `init-${seq}`,
@@ -352,6 +353,7 @@ describe("adopt-document-snapshot decision matrix", () => {
               content: BASE_BODY,
               baseRevision: revOf(d0),
               authoredBaseRevision: revOf(d0),
+              liveCopyAware: true,
               authoredBaseContent: "Seed line.",
               authoredCandidateContent: BASE_BODY,
               editorSessionId: `init-${seq}`,
@@ -442,6 +444,7 @@ describe("adopt-document-snapshot decision matrix", () => {
               content: priorCandidate,
               baseRevision: revBase,
               authoredBaseRevision: revBase,
+              liveCopyAware: true,
               authoredBaseContent: BASE_BODY,
               authoredCandidateContent: priorCandidate,
               editorSessionId: `tab-a-m-${seq}`,
@@ -507,6 +510,7 @@ describe("adopt-document-snapshot decision matrix", () => {
           {
             id,
             revision: revSaved,
+            mergeOnServer: "first",
             adoptionUpdateBase64: buildProposalOverState(
               stateBeforeB,
               savedContent,
@@ -525,6 +529,7 @@ describe("adopt-document-snapshot decision matrix", () => {
           {
             id,
             revision: revSaved,
+            mergeOnServer: "first",
             adoptionUpdateBase64: buildProposalOverState(
               stateBeforeB2,
               savedContent,
@@ -632,6 +637,7 @@ describe("adopt-document-snapshot decision matrix", () => {
             content: nextCandidate,
             baseRevision: nextBaseRev,
             authoredBaseRevision: nextBaseRev,
+            liveCopyAware: true,
             authoredBaseContent: nextBaseContent,
             authoredCandidateContent: nextCandidate,
             editorSessionId: `next-${seq}`,
@@ -673,21 +679,20 @@ describe("adopt-document-snapshot decision matrix", () => {
       // - old-no-history under 10s preserves Save 1 (no verifiable base).
       // - minimal block merge (4.1-4.3) returns null on delete-vs-edit
       //   (everything-cleared vs agent/merged-agent), same-block replace/delete,
-      //   and formatted/link blocks (restore vs any live edit on P1/P2).
+      //   and formatted/link blocks.
       // - removing single-block heuristic (3.2) preserves Save 1 on unmarked
       //   R0->R1 destructive live edits (word-deleted/word-replaced/link-to-text).
-      // - 3.3 refuses post-restore typing even after 30s (live-newer-after-30s).
+      // - a restore goes into the live copy beside what was typed; words deleted
+      //   or replaced there since still refuse it, even after 30s.
       const liveNewerThanSave = row.timing !== "after-30s";
       const stillPreservedOnSave1 =
         (row.savedBy === "old-no-history" && row.timing === "under-10s") ||
         (row.savedBy === "restore" &&
           liveNewerThanSave &&
-          row.liveVsBase !== "same" &&
-          !(
-            row.marker === "none" &&
-            row.firstBrowser === "gone-for-good" &&
-            row.liveVsBase !== "text-added"
-          )) ||
+          (row.liveVsBase === "word-deleted" ||
+            row.liveVsBase === "word-replaced" ||
+            row.liveVsBase === "everything-cleared") &&
+          !(row.marker === "none" && row.firstBrowser === "gone-for-good")) ||
         (row.liveVsBase === "everything-cleared" &&
           liveNewerThanSave &&
           (row.savedBy === "agent" ||
@@ -740,6 +745,7 @@ describe("adopt-document-snapshot decision matrix", () => {
                 content: candExtra,
                 baseRevision: rCur,
                 authoredBaseRevision: rCur,
+                liveCopyAware: true,
                 authoredBaseContent: dCur.content,
                 authoredCandidateContent: candExtra,
                 editorSessionId: `next-${seq}-${extraWord}`,
@@ -774,6 +780,7 @@ describe("adopt-document-snapshot decision matrix", () => {
             {
               id,
               revision: revReopen,
+              mergeOnServer: "first",
               adoptionUpdateBase64: buildProposalOverState(
                 stateBeforeReopen,
                 dBeforeReopen.content,
@@ -798,6 +805,7 @@ describe("adopt-document-snapshot decision matrix", () => {
                 content: reopenCand,
                 baseRevision: revReopen,
                 authoredBaseRevision: revReopen,
+                liveCopyAware: true,
                 authoredBaseContent: dBeforeReopen.content,
                 authoredCandidateContent: reopenCand,
                 editorSessionId: `reopen-${seq}`,
@@ -847,6 +855,7 @@ describe("adopt-document-snapshot decision matrix", () => {
         {
           id,
           revision: rev,
+          mergeOnServer: "first",
           adoptionUpdateBase64: buildProposalOverState(
             emptyState,
             BASE_BODY,
@@ -885,6 +894,7 @@ describe("adopt-document-snapshot decision matrix", () => {
           content: BASE_BODY,
           baseRevision: rev0,
           authoredBaseRevision: rev0,
+          liveCopyAware: true,
           authoredBaseContent: "Seed line.",
           authoredCandidateContent: BASE_BODY,
           editorSessionId: "clr-init",
@@ -930,6 +940,7 @@ describe("adopt-document-snapshot decision matrix", () => {
         {
           id,
           revision: rev1,
+          mergeOnServer: "first",
           adoptionUpdateBase64: buildProposalOverState(
             stateBeforeB,
             BASE_BODY,

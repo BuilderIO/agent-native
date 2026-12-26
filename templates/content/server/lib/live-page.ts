@@ -9,6 +9,7 @@ import {
   mergeBlocksFieldEdits,
   mergeByWord,
   shownOfChange,
+  shownPieces,
 } from "../../shared/document-intent-merge.js";
 import {
   compareLiveBody,
@@ -116,7 +117,7 @@ function addOutsideChange(
  * live copy was proven to hold it, or when all its words show. Null when
  * History doesn't account for every step from the marker to the saved page, or
  * when an editor's save is neither. A change with no clear place is left out,
- * and `setAside` says so until a proven save has told someone.
+ * and `setAside` says so until a proven save without it has told someone.
  */
 export async function livePageWithUnseenWrites(args: {
   db: ContentDb;
@@ -183,7 +184,8 @@ export async function livePageWithUnseenWrites(args: {
   if (!from || from.disputed || from.content !== args.marker.body) return null;
   if (saved.get(current.bodyRevision)?.content !== current.content) return null;
   let page = live;
-  let setAside = false;
+  // Pieces of outside writes with no place, until someone is told.
+  let untold: Array<{ was: string; after: string; pieces: number[] }> = [];
   let before = args.marker.body;
   for (let r = marker.revision + 1; r <= current.bodyRevision; r += 1) {
     const step = saved.get(r);
@@ -193,8 +195,17 @@ export async function livePageWithUnseenWrites(args: {
     before = after;
     if (step.fromEditor) {
       if (taken.has(r)) {
-        // Whoever saved this was told what it left out.
-        setAside = false;
+        // Whoever saved this was told what it left out. A piece it had was
+        // changed since.
+        untold = untold
+          .map((write) => {
+            const saved = shownPieces(after, write.was, write.after);
+            return {
+              ...write,
+              pieces: write.pieces.filter((piece) => saved[piece] === "all"),
+            };
+          })
+          .filter((write) => write.pieces.length > 0);
         continue;
       }
       if (shownOfChange(page, was, after) === "all") continue;
@@ -207,11 +218,20 @@ export async function livePageWithUnseenWrites(args: {
       shown === "some" || !changeHasOnePlace(page, was, after)
         ? null
         : addOutsideChange(was, after, page);
-    // What has no place stays in History, in the row of this write.
     if (merged) page = merged.content;
-    if (!merged || merged.setAside) setAside = true;
+    if (merged && !merged.setAside) continue;
+    // What has no place stays in History, in the row of this write.
+    const now = shownPieces(page, was, after);
+    const pieces = now.flatMap((piece, index) =>
+      piece === "all" ? [] : [index],
+    );
+    untold.push({
+      was,
+      after,
+      pieces: pieces.length ? pieces : [...now.keys()],
+    });
   }
-  return { content: page, setAside };
+  return { content: page, setAside: untold.length > 0 };
 }
 
 let editorSchema:

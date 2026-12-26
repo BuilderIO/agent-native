@@ -224,10 +224,7 @@ describe("authored content base", () => {
 });
 
 it("waits for a merged answer to reach the editor before treating its removal as a deletion", () => {
-  const marker = new Map([
-    ["revision", "body:1:sha256:first"],
-    ["body", "Plan"],
-  ]);
+  const marker = { revision: "body:1:sha256:first", body: "Plan" };
   const first = { revision: "body:1:sha256:first", content: "Plan" };
   const saved = {
     revision: "body:2:sha256:second",

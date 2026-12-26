@@ -40,7 +40,7 @@ import { normalizeDocumentTitle } from "@agent-native/core/shared";
 import { BlockRegistryProvider } from "@agent-native/toolkit/app/blocks";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import type { TiptapComposerHandle } from "@agent-native/toolkit/composer";
-import { SNAPSHOT_ADOPTION_MAP } from "@agent-native/toolkit/editor";
+import { adoptedMarkerOf } from "@agent-native/toolkit/editor";
 import type {
   ContentNavigationPathEntry,
   Document,
@@ -4644,7 +4644,7 @@ function PageEditorSessionBody({
     () =>
       authoredContentBaseRef.current.base(
         lastSavedContentRef.current,
-        ydoc?.getMap(SNAPSHOT_ADOPTION_MAP),
+        ydoc && adoptedMarkerOf(ydoc),
       ),
     [ydoc],
   );

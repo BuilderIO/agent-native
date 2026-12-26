@@ -152,9 +152,6 @@ export function readBrowserSaveAttempt(
       ...(result.softDeletedDatabaseIds !== undefined
         ? { softDeletedDatabaseIds: result.softDeletedDatabaseIds as string[] }
         : {}),
-      ...(typeof result.setAsideCheckpointId === "string"
-        ? { setAsideCheckpointId: result.setAsideCheckpointId }
-        : {}),
       ...(typeof result.displacedCheckpointId === "string"
         ? { displacedCheckpointId: result.displacedCheckpointId }
         : {}),
@@ -169,6 +166,9 @@ export function readBrowserSaveAttempt(
       | string[]
       | undefined,
     ...(result.bodySave ? { bodySave: result.bodySave } : {}),
+    ...(typeof result.setAsideCheckpointId === "string"
+      ? { setAsideCheckpointId: result.setAsideCheckpointId }
+      : {}),
   };
 }
 

@@ -84,13 +84,19 @@ const ADOPTION_REBASES_BEFORE_BACKOFF = 3;
 // took in, and its body; SNAPSHOT_ADOPTION_MAP in @agent-native/core/collab.
 export const SNAPSHOT_ADOPTION_MAP = "agentNativeSnapshotAdoption";
 
-function adoptedMarkerOf(doc: YDoc): {
+/** The newest saved body the live doc is known to have held. */
+export function adoptedMarkerOf(doc: YDoc): {
   revision: string | null;
   body: string | null;
 } {
   const marker = doc.getMap(SNAPSHOT_ADOPTION_MAP);
-  const revision = marker.get("revision");
-  const body = marker.get("body");
+  // The server also notes a body it found in the doc, until it takes in a
+  // newer one.
+  const held =
+    typeof marker.get("heldRevision") === "string" &&
+    marker.get("heldSince") === (marker.get("revision") ?? "");
+  const revision = marker.get(held ? "heldRevision" : "revision");
+  const body = marker.get(held ? "heldBody" : "body");
   return {
     revision: typeof revision === "string" ? revision : null,
     body: typeof body === "string" ? body : null,

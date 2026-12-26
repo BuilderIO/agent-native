@@ -101,7 +101,7 @@ import {
   mergeKeepingEditedBlocks,
   mergeMarkerFallbackBlocks,
 } from "../shared/marker-fallback-block-merge.js";
-import { inspectNfmFidelity } from "../shared/nfm.js";
+import { canonicalizeNfm, inspectNfmFidelity } from "../shared/nfm.js";
 import {
   lockPrimaryBlocksFields,
   persistBlocksFieldIdentity,
@@ -867,6 +867,9 @@ const updateDocumentAction = defineAction({
       ),
     authoredBaseRevision: z.string().optional(),
     authoredBaseObserved: z.literal(true).optional(),
+    // Sent by every page that knows a save can start from the live copy. A
+    // page loaded before that saves and takes bodies in as it always did.
+    liveCopyAware: z.literal(true).optional(),
     // The Yjs state of the editor's own doc when it read this body. The server
     // checks that its live copy holds all of it, deletions included. One that
     // is too long or can't be read proves nothing; the save still counts.
@@ -1027,6 +1030,7 @@ const updateDocumentAction = defineAction({
       ];
       if (
         (args.authoredBaseObserved ||
+          args.liveCopyAware ||
           args.authoredLiveStateBase64 !== undefined ||
           authoredFields.some((value) => value !== undefined)) &&
         (authoredFields.some((value) => value === undefined) ||
@@ -1237,7 +1241,11 @@ const updateDocumentAction = defineAction({
         ? (await favoriteDocumentIds(db, requestUserEmail, [id])).has(id)
         : parseDocumentFavorite(existing.isFavorite);
       const browserSavePayload = args.browserSaveAttemptId
-        ? browserSavePayloadDigest({ ...args, editorBlockIds: undefined })
+        ? browserSavePayloadDigest({
+            ...args,
+            editorBlockIds: undefined,
+            authoredLiveStateBase64: undefined,
+          })
         : undefined;
       const authoredMetadataHash = authoredBase
         ? browserSavePayloadDigest({
@@ -1485,8 +1493,20 @@ const updateDocumentAction = defineAction({
         args.editorEditGeneration !== undefined &&
         (args.title !== undefined || args.content !== undefined);
 
-      if (ctx?.caller === "frontend" && content !== undefined) {
+      const liveCopyAware =
+        ctx?.caller === "frontend" && args.liveCopyAware === true;
+      let olderPageLive: LiveBody | null = null;
+      if (liveCopyAware && content !== undefined) {
         await ensureCollabDocsTable();
+      } else if (
+        ctx?.caller === "frontend" &&
+        args.authoredCandidateContent !== undefined
+      ) {
+        // Only to note for newer pages that the live copy held this save.
+        olderPageLive = await readSnapshotAdoptionState(id).then(
+          (state) => state && liveBodyOf(state.state),
+          () => null,
+        );
       }
       let writeCommitted = false;
       if (anyChange || settlesPreviewDraft || args.browserSaveAttemptId) {
@@ -1886,7 +1906,7 @@ const updateDocumentAction = defineAction({
             ReturnType<typeof readSnapshotAdoptionState>
           > = null;
           if (
-            ctx?.caller === "frontend" &&
+            liveCopyAware &&
             !liveCopyBodySave &&
             content !== undefined &&
             content !== historyBefore.content
@@ -1911,8 +1931,7 @@ const updateDocumentAction = defineAction({
             args.authoredBaseRevision ??
             args.baseRevision ??
             currentDocRevisionToken;
-          const observed =
-            ctx?.caller === "frontend" && args.authoredBaseObserved === true;
+          const observed = liveCopyAware && args.authoredBaseObserved === true;
           let usedMarkerFallback = false;
           // The page shows a write whose arrival there was in doubt.
           let showsDisputedWrite = false;
@@ -2157,13 +2176,18 @@ const updateDocumentAction = defineAction({
               >
             | undefined;
           if (livePage !== null) {
-            content = livePage.content;
+            // The saved page can write the same body another way.
+            content =
+              canonicalizeNfm(livePage.content) ===
+              canonicalizeNfm(historyBefore.content)
+                ? historyBefore.content
+                : livePage.content;
             intentMerge = {
               status: "resolved",
-              content,
+              content: livePage.content,
               changedBlockIndexes: changedBlocksBetween(
                 historyBefore.content,
-                content,
+                livePage.content,
               ),
               displaced: false,
             };
@@ -2474,7 +2498,7 @@ const updateDocumentAction = defineAction({
             browserSaveMarkerState.bodyRevision =
               historyBefore.bodyRevision + 1;
             browserSaveMarkerState.cleanBrowserSave =
-              ctx?.caller === "frontend" &&
+              liveCopyAware &&
               !liveCopyBodySave &&
               authoredCandidateContent !== undefined &&
               content === authoredCandidateContent &&
@@ -2592,7 +2616,9 @@ const updateDocumentAction = defineAction({
               // so it counts only when the live copy accounts for all of it.
               liveSynced:
                 livePage !== null ||
-                (liveText !== null && liveText === content),
+                (liveText !== null && liveText === content) ||
+                (olderPageLive?.kind === "body" &&
+                  olderPageLive.markdown === content),
               displacedCheckpointId,
               now: updatedAt,
             });
