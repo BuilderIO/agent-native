@@ -26,7 +26,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   t3: [
     "T3 Code keeps your coding agent’s conversation beside the project files and Git changes. You can follow a change as the agent works and check how the result compares with your request.",
-    "Try describing a bug and asking the agent to trace the behavior through the project. Read the relevant files alongside its explanation, then ask for a fix and review the changes before you commit. You can also answer an agent from your phone.",
+    "Try describing a bug and asking the agent to trace the behavior through the project. Read the relevant files alongside its explanation, then ask for a fix and review the changes before you commit. **You can also answer an agent from your phone.**",
     "T3 Code is still a beta. The desktop app is free, but agent subscriptions are separate. There’s no hosted version, so agents stop when your computer does. Two agents can edit the same files by default. To keep them apart, give a job its own copy of the project.",
   ],
   appflowy: [
@@ -35,7 +35,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Check dates after a CSV import because they can shift a day early on a Mac set to US Pacific time. Forms and timelines need an account, and timelines in AppFlowy’s cloud also need Pro.",
   ],
   opencode: [
-    "OpenCode is a coding agent that lets you bring your own AI provider. Point it at a folder, describe the change you want and follow the work in a session you can return to later. Different helpers can run different models, including a model on your own computer or free models to start.",
+    "OpenCode is a coding agent that lets you bring your own AI provider. Point it at a folder, describe the change you want and follow the work in a session you can return to later. **Different helpers can run different models, including a model on your own computer or free models to start.**",
     "Before you give it a job, check your project instructions. If a folder has both CLAUDE.md and AGENTS.md, OpenCode gives AGENTS.md priority. When permission rules overlap, the last match wins. Set separate rules for file edits and shell commands if you want to approve both.",
     "Start with a small change, especially if you use a local model. Some developers say those can stall halfway through a job.",
   ],
@@ -45,7 +45,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You can work without an account, but editing together in real time requires a paid plan. Your diagrams stay in this Agent-Native Desktop profile, so export a copy before switching computers.",
   ],
   zen: [
-    "Zen is a free browser built on Firefox that keeps each project’s tabs in its own workspace. Put a reference beside your draft in Split View, with up to four pages in one window, or open a link in Glance for a quick look without losing your place.",
+    "Zen is a free browser built on Firefox that keeps each project’s tabs in its own workspace. **Put a reference beside your draft in Split View, with up to four pages in one window**, or open a link in Glance for a quick look without losing your place.",
     "Zen offers to install the full uBlock Origin during setup, preselected when available. Each workspace can have its own container, so work and personal sign-ins stay apart while the spaces share your history and extensions.",
     "Zen uses Firefox add-ons instead of Chrome extensions. There’s no Zen phone app, but Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account. Streaming sites had trouble in the version we reviewed. Newer versions have a fix, which we haven’t tested.",
   ],
@@ -238,48 +238,48 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The version you install here is in beta. To generate slides with AI, you’ll need to configure a model first.",
   ],
   brave: [
-    "Brave is a free browser built on the same engine as Chrome. Its Shields block third-party ads and trackers from the first page, and it installs extensions from the Chrome Web Store, including the full uBlock Origin in its own settings.",
+    "Brave is a free browser built on the same engine as Chrome. **Its Shields block third-party ads and trackers from the first page**, and it installs extensions from the Chrome Web Store, including the full uBlock Origin in its own settings.",
     "If your Chrome extensions and bookmarks matter most, import your bookmarks, keep Chrome installed for now, and check that your passwords and everyday sites work in Brave before you make it your default.",
     "Brave does not sync through your Google Account. To keep bookmarks, passwords and open tabs matching on your phone, install Brave there too and link the devices with a private code. Brave also sells optional extras such as a VPN and Brave Origin.",
   ],
   "code-server": [
-    "code-server is the open-source core of VS Code, run in a browser on a computer you host. You can change the editor itself, adapt it and share one setup across devices.",
+    "code-server is the open-source core of VS Code, run in a browser on a computer you host. You can change the editor itself, adapt it and **share one setup across devices**.",
     "Host it on a machine that stays on, then open your project from another laptop or an iPad with a keyboard and keep editing the same folders and Git repositories.",
     "If you host it yourself, you look after the server: keep the password on and use SSH or an encrypted web address from outside your home. Its extensions come from Open VSX instead of Microsoft’s Marketplace, and some popular ones are missing there, including Pylance and Live Share, so check yours first.",
   ],
   ghostty: [
     "Ghostty is a free terminal for Mac and Linux. It opens straight into your shell with tabs, panes and shortcuts that follow your system’s habits, and it works without an account.",
-    "When an error is buried in a long log, search highlights every visible match and picks out the current one in a different color. Give Ghostty a shortcut and it can drop down over your other apps for a quick command, then hide again.",
+    "When an error is buried in a long log, search highlights every visible match and picks out the current one in a different color. Give Ghostty a shortcut and **it can drop down over your other apps for a quick command, then hide again**.",
     "There is no Windows version. You change settings by editing a text file, and on Linux your tabs and panes do not reopen where you left them.",
   ],
   posthog: [
     "PostHog brings product analytics together in one place: dashboards and funnels built from your events, session recordings, and errors grouped into issues your team can assign. Most of PostHog is MIT licensed, so you can also self-host it when data must stay on your servers.",
-    "When signups dip, follow the funnel into a session recording to see where people struggle, then turn an error into an issue and assign it to an engineer. You can start on the free allowance without a card.",
+    "When signups dip, **follow the funnel into a session recording to see where people struggle**, then turn an error into an issue and assign it to an engineer. You can start on the free allowance without a card.",
     "It is a lot to learn if you only need a visitor count. Hosting your own copy makes you the administrator, with some enterprise features missing and no paid support for your own copy. Moving from Amplitude takes more than a free account: importing history needs a paid plan, and saved charts and dashboards need rebuilding.",
   ],
   rustyfiles: [
-    "RustyFiles is a free, open-source file manager for Mac with two panes side by side. Keep your photo folder beside the project folder, sort with both in view, and browse inside a ZIP without unpacking the whole archive first.",
+    "RustyFiles is a free, open-source file manager for Mac with two panes side by side. Keep your photo folder beside the project folder, sort with both in view, and **browse inside a ZIP without unpacking the whole archive first**.",
     "It is fast at zipping big folders of ordinary files, and everyday jobs like renaming many files show every new name before anything changes. Finder color tags show in its sidebar.",
     "The Mac version is still in beta. Use another tool when a ZIP has to keep linked files or programs working, because ZIPs RustyFiles creates can leave those behind. This edition needs a Mac with Apple silicon and macOS 26 or later. Nearby sharing and automatic organization are off.",
   ],
   syncthing: [
-    "Syncthing is a free, open-source way to keep folders in step across your own computers. Your files travel directly between your devices, with no account, no central server and no storage plan.",
+    "Syncthing is a free, open-source way to keep folders in step across your own computers. Your files travel directly between your devices, **with no account, no central server and no storage plan**.",
     "Share a folder between your laptop and desktop, then edit on either machine. When both are online together, each copy catches up with the other’s changes.",
     "Syncthing does not give you a link to send to other people. If you need to share files with clients or colleagues, you still need a service built for that.",
   ],
   zed: [
-    "Zed is a free, open-source code editor built for speed. It brings its own debuggers for languages including Python and TypeScript, so you can start debugging without an extension, and you choose the AI agent or none at all.",
+    "Zed is a free, open-source code editor built for speed. It brings its own debuggers for languages including Python and TypeScript, so **you can start debugging without an extension**, and you choose the AI agent or none at all.",
     "If you often fix several files at once, that is where Zed feels strongest. Expect to rebuild part of a VS Code or Cursor setup, and try your project’s language tools first.",
     "Zed uses its own extension catalog, and documented options do not include custom panels such as a database browser. There is no full notebook editor: you run code cells in an ordinary file, and merge-conflict tools are basic.",
   ],
   codeedit: [
     "CodeEdit is a free, open-source code editor written for macOS. It brings syntax highlighting, code completion, project-wide find and replace, snippets, a terminal, task running, debugging and Git tools together in a native Mac app. You can also extend it with extensions.",
-    "Open a project and work through a change with completion and find and replace across the folder, run tasks and debug from the same window, and review your Git changes beside the code.",
+    "Open a project and work through a change with completion and find and replace across the folder, **run tasks and debug from the same window**, and review your Git changes beside the code.",
     "CodeEdit is still in development, and its makers say it is not yet recommended for production use. It runs only on a Mac. This edition needs Apple silicon, and other copies of CodeEdit can share its recent projects and some macOS preferences.",
   ],
   lapce: [
     "Lapce is a free, open-source code editor written in Rust, for Windows, Linux and macOS. It has built-in language server support for completion, diagnostics and code actions, a terminal inside the workspace, and optional Vim-style modal editing.",
-    "Open a project, let the language server complete and check your code as you type, and run commands in the built-in terminal without leaving the editor. Plugins can be written in languages that compile to WebAssembly.",
+    "Open a project, let the language server complete and check your code as you type, and **run commands in the built-in terminal without leaving the editor**. Plugins can be written in languages that compile to WebAssembly.",
     "Remote development runs through servers you set up and manage, so budget time for that side before you rely on it away from your own machine. This edition needs a Mac with Apple silicon.",
   ],
   calendar: [
