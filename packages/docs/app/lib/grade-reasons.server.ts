@@ -226,20 +226,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/autocad": {
-    LibreCAD: {
-      Performance: {
-        sentence:
-          "We left LibreCAD out of the AutoCAD speed test, because its Mac app isn’t signed by its maker.",
-        status: "Not tested",
-      },
-    },
-    "QCAD Community": {
-      Performance: {
-        sentence:
-          "We left QCAD out of the AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
-        status: "Not tested",
-      },
-    },
     AutoCAD: {},
   },
   "alternatives/capcut": {
@@ -2505,15 +2491,6 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "reviews/librecad": {
-    LibreCAD: {
-      Performance: {
-        sentence:
-          "We left LibreCAD out of the AutoCAD speed test, because its Mac app isn’t signed by its maker.",
-        status: "Not tested",
-      },
-    },
-  },
   "reviews/lightcraft": {
     "Adobe Lightroom": {
       Compatibility: {
@@ -2991,15 +2968,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "Amplitude only works in a signed-in online account, so we haven’t timed Umami against it.",
-        status: "Not tested",
-      },
-    },
-  },
-  "reviews/qcad": {
-    "QCAD Community": {
-      Performance: {
-        sentence:
-          "We left QCAD out of the AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },
