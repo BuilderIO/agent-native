@@ -39,6 +39,7 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 - Cover the range of work a heading promises, not one button or one scripted action. Narrow the heading if you’ve only checked one part.
 - Keep sample sizes, exclusions and test conditions in the tables or method. In the text, give the result and what to do about it.
 - Aim for two sentences or fewer in a paragraph. Never drop a limit, failure or safety warning to get there.
+- Put the key takeaway in white with `**…**`, once in the opening text and once in each section. Mark the specific conclusion a reader should remember, usually a short sentence or phrase, and never a whole paragraph, a label or metadata. Read alone, the marked phrases should give a fair summary, limits included. Use the marks only where the page renders them with `Highlights`; elsewhere the asterisks show.
 - Back every comparison with a specific difference you checked. If the original is the safer choice, name the feature that makes it so.
 - On apps used by designers and developers, cover developer handoff. Say what each side offers, including MCP where it matters.
 - Prefer what we saw by using the app or reading its code to “according to its docs”. Keep the attribution until someone has checked, and never present a claim from the docs as something we tested.
