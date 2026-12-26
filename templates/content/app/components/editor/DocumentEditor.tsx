@@ -247,8 +247,6 @@ import {
 } from "./body-hydration";
 import {
   bodySaveFields,
-  MAX_CLOSING_SAVE_REQUEST_BYTES,
-  MAX_LIVE_STATE_CHARS,
   withLiveState,
   type AuthoredContentIntent,
 } from "./body-save-request";
@@ -4653,8 +4651,7 @@ function PageEditorSessionBody({
   // this text was read from, so both are read in one step.
   const captureLiveState = useCallback(() => {
     if (!ydoc || bodyWritesThroughLiveCopyRef.current) return undefined;
-    const state = encodeStateAsUpdate(ydoc);
-    return state.length * 4 <= MAX_LIVE_STATE_CHARS * 3 ? state : undefined;
+    return encodeStateAsUpdate(ydoc);
   }, [ydoc]);
   const flushCollabUpdatesRef = useRef(flushCollabUpdates);
   flushCollabUpdatesRef.current = flushCollabUpdates;
@@ -7147,7 +7144,7 @@ function PageEditorSessionBody({
           withLiveState(
             request,
             pending.authoredContentIntent?.liveState,
-            MAX_CLOSING_SAVE_REQUEST_BYTES,
+            "closing",
           ),
           {
             headers: {

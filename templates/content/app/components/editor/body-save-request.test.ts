@@ -1,9 +1,12 @@
+import { ACTION_KEEPALIVE_BODY_BUDGET_BYTES } from "@agent-native/core/client/hooks";
 import { describe, expect, it } from "vitest";
+import * as Y from "yjs";
 
 import {
   bodySaveFields,
   bytesToBase64,
   MAX_LIVE_STATE_CHARS,
+  MAX_SAVE_REQUEST_BYTES,
   withLiveState,
   type AuthoredContentIntent,
 } from "./body-save-request";
@@ -55,24 +58,57 @@ describe("the editor's own doc in a save", () => {
     expect(withLiveState(merged, intent.liveState)).toBe(merged);
   });
 
-  it("stays out when it is too long, and the save still says the page is new", () => {
-    const long = new Uint8Array((MAX_LIVE_STATE_CHARS / 4) * 3 + 1);
-    expect(withLiveState(request, long.subarray(1))).toHaveProperty(
-      "authoredLiveStateBase64",
-    );
-    const sent = withLiveState(request, long);
+  const docOf = (text: string) => {
+    const doc = new Y.Doc();
+    doc.getText("body").insert(0, text);
+    doc.getText("body").delete(0, 2);
+    return doc;
+  };
+  const snapshotOf = (doc: Y.Doc) =>
+    Buffer.from(Y.encodeSnapshot(Y.snapshot(doc))).toString("base64");
+
+  it("becomes a snapshot when it is too long, and the save still says the page is new", () => {
+    const doc = docOf("x".repeat(MAX_LIVE_STATE_CHARS));
+    const sent = withLiveState(request, Y.encodeStateAsUpdate(doc));
     expect(sent).not.toHaveProperty("authoredLiveStateBase64");
-    expect(sent).toMatchObject({ liveCopyAware: true });
+    expect(sent).toMatchObject({
+      liveCopyAware: true,
+      authoredLiveSnapshotBase64: snapshotOf(doc),
+    });
+  });
+
+  it("is a snapshot on a closing page, as long as the request may be that long", () => {
+    const doc = docOf("Plan today");
+    const state = Y.encodeStateAsUpdate(doc);
+    const wide = (letters: number) => ({
+      ...request,
+      content: "é".repeat(letters),
+    });
+    const sent = withLiveState(wide(20_000), state, "closing");
+    expect(sent).toMatchObject({
+      authoredLiveSnapshotBase64: snapshotOf(doc),
+    });
+    expect(sent).not.toHaveProperty("authoredLiveStateBase64");
+    expect(bytes(sent)).toBeLessThanOrEqual(ACTION_KEEPALIVE_BODY_BUDGET_BYTES);
+    // Two bytes a letter: without the snapshot this one still fits.
+    const full = wide(
+      Math.floor((ACTION_KEEPALIVE_BODY_BUDGET_BYTES - bytes(wide(0))) / 2),
+    );
+    expect(bytes(full)).toBeLessThanOrEqual(ACTION_KEEPALIVE_BODY_BUDGET_BYTES);
+    expect(withLiveState(full, state, "closing")).toBe(full);
   });
 
   it("stays out when the whole request would be too long, counted in bytes", () => {
-    const wide = { ...request, content: "é".repeat(1_000) };
-    const state = new Uint8Array(300);
-    const fits = bytes(wide) + 400;
-    expect(withLiveState(wide, state, fits)).toHaveProperty(
-      "authoredLiveStateBase64",
-    );
-    expect(withLiveState(wide, state, fits - 1)).toBe(wide);
+    const state = Y.encodeStateAsUpdate(docOf("Plan today"));
+    const full = {
+      ...request,
+      content: "é".repeat(
+        Math.floor(
+          (MAX_SAVE_REQUEST_BYTES - bytes({ ...request, content: "" })) / 2,
+        ),
+      ),
+    };
+    expect(withLiveState(full, state)).toBe(full);
   });
 
   it("encodes more bytes than one call can spread", () => {

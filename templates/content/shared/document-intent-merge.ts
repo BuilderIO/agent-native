@@ -520,6 +520,72 @@ export function shownPieces(
   });
 }
 
+function wordCounts(body: string): Map<string, number> {
+  return blockCounts(wordsOf(body));
+}
+
+/** The lines of `next` in the place `range` has in the text `hunks` change. */
+function linesInPlace(
+  hunks: readonly TextHunk[],
+  next: string,
+  range: TextRange,
+): TextRange {
+  let from = range.from;
+  let to = range.to;
+  for (const hunk of hunks) {
+    const grown = hunk.insert.length - (hunk.to - hunk.from);
+    if (hunk.to < range.from) from += grown;
+    else if (hunk.from < range.from) from += hunk.from - range.from;
+    if (hunk.to <= range.to) to += grown;
+    else if (hunk.from < range.to)
+      to += hunk.from + hunk.insert.length - range.to;
+  }
+  return wholeLines(next, { from, to: Math.max(from, to) });
+}
+
+/**
+ * Whether `body` holds what an editor saved over `before` as `after`: every
+ * word it added is in the lines it changed, and none it took out is. An
+ * editor's typing reaches the live copy by itself, and the words around it move
+ * on there, so it need not stand at the same spot as an outside change must.
+ */
+export function holdsSave(
+  body: string,
+  before: string,
+  after: string,
+): boolean {
+  const toBody = wordHunks(after, body) ?? textHunks(after, body);
+  const hunks = wordHunks(before, after) ?? textHunks(before, after);
+  let shift = 0;
+  return (
+    hunks.length > 0 &&
+    hunks.every((hunk) => {
+      const now = {
+        from: hunk.from + shift,
+        to: hunk.from + shift + hunk.insert.length,
+      };
+      shift += hunk.insert.length - (hunk.to - hunk.from);
+      const oldLines = wholeLines(before, hunk);
+      const newLines = wholeLines(after, now);
+      const bodyLines = linesInPlace(toBody, body, newLines);
+      const was = wordCounts(before.slice(oldLines.from, oldLines.to));
+      const wanted = wordCounts(after.slice(newLines.from, newLines.to));
+      const shown = wordCounts(body.slice(bodyLines.from, bodyLines.to));
+      const changed = [...new Set([...was.keys(), ...wanted.keys()])].filter(
+        (word) => was.get(word) !== wanted.get(word),
+      );
+      return (
+        changed.length > 0 &&
+        changed.every((word) => {
+          const want = wanted.get(word) ?? 0;
+          const have = shown.get(word) ?? 0;
+          return want > (was.get(word) ?? 0) ? have >= want : have <= want;
+        })
+      );
+    })
+  );
+}
+
 /** What `body` shows of the whole change from `before` to `after`. */
 export function shownOfChange(
   body: string,

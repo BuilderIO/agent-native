@@ -68,6 +68,7 @@ import {
 } from "../server/lib/live-body-writer.js";
 import {
   liveCopyHeld,
+  liveCopyHeldSnapshot,
   livePageWithUnseenWrites,
 } from "../server/lib/live-page.js";
 import {
@@ -878,6 +879,8 @@ const updateDocumentAction = defineAction({
     // checks that its live copy holds all of it, deletions included. One that
     // is too long or can't be read proves nothing; the save still counts.
     authoredLiveStateBase64: z.string().optional(),
+    // Only the Yjs snapshot of that doc, when the doc is too long to send.
+    authoredLiveSnapshotBase64: z.string().optional(),
     // Body copies take any length `content` takes. A tighter cap here refused
     // every editor save of a longer page, so the editor retried until closed.
     authoredBaseContent: z.string().optional(),
@@ -1036,6 +1039,7 @@ const updateDocumentAction = defineAction({
         (args.authoredBaseObserved ||
           args.authoredBaseReviewed ||
           args.authoredLiveStateBase64 !== undefined ||
+          args.authoredLiveSnapshotBase64 !== undefined ||
           authoredFields.some((value) => value !== undefined)) &&
         (authoredFields.some((value) => value === undefined) ||
           args.content === undefined ||
@@ -1249,6 +1253,7 @@ const updateDocumentAction = defineAction({
             ...args,
             editorBlockIds: undefined,
             authoredLiveStateBase64: undefined,
+            authoredLiveSnapshotBase64: undefined,
           })
         : undefined;
       const authoredMetadataHash = authoredBase
@@ -1978,12 +1983,16 @@ const updateDocumentAction = defineAction({
             const live = liveBodyOf(collabAdoptionState.state);
             const typed = args.authoredCandidateContent as string;
             if (live?.kind === "body") {
+              const proof =
+                args.authoredLiveStateBase64 ?? args.authoredLiveSnapshotBase64;
               const held = () =>
-                args.authoredLiveStateBase64 !== undefined &&
-                args.authoredLiveStateBase64.length <= MAX_LIVE_STATE &&
-                liveCopyHeld(
+                proof !== undefined &&
+                proof.length <= MAX_LIVE_STATE &&
+                (args.authoredLiveStateBase64 === undefined
+                  ? liveCopyHeldSnapshot
+                  : liveCopyHeld)(
                   collabAdoptionState.state,
-                  Buffer.from(args.authoredLiveStateBase64, "base64"),
+                  Buffer.from(proof, "base64"),
                   typed,
                 );
               const parity = compareLiveBody(live, typed);

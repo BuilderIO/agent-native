@@ -2447,6 +2447,9 @@ describe("an edit still waiting for its autosave", () => {
           Y.encodeStateAsUpdate(ydoc),
         ).toString("base64"),
       };
+      const snapshot = Buffer.from(Y.encodeSnapshot(Y.snapshot(ydoc))).toString(
+        "base64",
+      );
       if (delivery === "retry") {
         fixture.flushUpdates.mockResolvedValueOnce(false);
         await act(async () => vi.advanceTimersByTimeAsync(500));
@@ -2459,9 +2462,14 @@ describe("an edit still waiting for its autosave", () => {
       } else {
         await act(async () => vi.advanceTimersByTimeAsync(800));
       }
+      // A closing page has little room, so it sends a snapshot of the doc.
+      const { authoredLiveStateBase64: _, ...closing } = {
+        ...expected,
+        authoredLiveSnapshotBase64: snapshot,
+      };
       expect(
         fixture.keepalive.mock.calls.map(([, copy]) => copy),
-      ).toMatchObject(delivery === "hide" ? [expected] : []);
+      ).toMatchObject(delivery === "hide" ? [closing] : []);
       expect(mounted(fixture.save.mock.calls[0])[0]).toMatchObject(expected);
     },
   );
@@ -2477,6 +2485,9 @@ describe("an edit still waiting for its autosave", () => {
       liveCopyAware: true,
     });
     expect(sent.authoredLiveStateBase64).toBeUndefined();
+    expect(sent.authoredLiveSnapshotBase64).toBe(
+      Buffer.from(Y.encodeSnapshot(Y.snapshot(ydoc))).toString("base64"),
+    );
   });
 
   it("tells the person once when someone else's change went to History, and stays saved", async () => {

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   bodyHoldsChanges,
+  holdsSave,
   mergeBlocksFieldEdits,
   mergeByWord,
   mergeDocumentBodyIntents,
@@ -1272,5 +1273,24 @@ describe("shownOfChange", () => {
         "Outside edit.\nthe live",
       ),
     ).toBe("none");
+  });
+});
+
+describe("holdsSave", () => {
+  const was = "Alpha one\nBravo two\nEnd";
+  const saved = "Alpha one\nBravo two w1\nEnd";
+  it.each([
+    ["as saved", saved, true],
+    ["with more typed beside it", "Alpha one\nBravo two w0 w1 w2\nEnd", true],
+    ["with the word before it gone", "Alpha one\nBravo w1\nEnd", true],
+    ["without the word", "Alpha one\nBravo two\nEnd", false],
+    ["with the word in another line", "Alpha w1\nBravo two\nEnd", false],
+  ])("finds an editor's own save %s", (_, body, held) => {
+    expect(holdsSave(body, was, saved)).toBe(held);
+  });
+
+  it("misses a save whose deletion isn't there", () => {
+    expect(holdsSave(was, was, "Alpha\nBravo two\nEnd")).toBe(false);
+    expect(holdsSave(was, was, was)).toBe(false);
   });
 });

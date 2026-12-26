@@ -5,6 +5,7 @@ import { createContentEditorStructuralSchema } from "../../shared/content-editor
 import {
   changeHasOnePlace,
   changeSteps,
+  holdsSave,
   makesNewWords,
   mergeBlocksFieldEdits,
   mergeByWord,
@@ -57,6 +58,60 @@ function holdsDeletions(from: DeletedRanges, held: DeletedRanges): boolean {
   return true;
 }
 
+/** Whether `live` has everything `editor` had, deletions included. */
+function holdsAll(live: Y.Snapshot, editor: Y.Snapshot): boolean {
+  for (const [client, clock] of editor.sv)
+    if ((live.sv.get(client) ?? 0) < clock) return false;
+  return holdsDeletions(editor.ds.clients, live.ds.clients);
+}
+
+/** Whether taking characters out of `text` can leave `rest`. */
+function onlyLost(text: string, rest: string): boolean {
+  let at = 0;
+  for (const char of rest) {
+    at = text.indexOf(char, at) + char.length;
+    if (at < char.length) return false;
+  }
+  return true;
+}
+
+/**
+ * Like `liveCopyHeld`, for an editor that sent only the Yjs snapshot of its
+ * doc. The text is rebuilt from the live copy as it was then. What someone took
+ * out since can't be read any more, so the text may lack that, and only that.
+ */
+export function liveCopyHeldSnapshot(
+  state: Uint8Array,
+  snapshot: Uint8Array,
+  body: string,
+): boolean {
+  const live = new Y.Doc({ gc: false });
+  const shown = new Y.Doc();
+  try {
+    Y.applyUpdate(live, state);
+    const theirs = Y.decodeSnapshot(snapshot);
+    const ours = Y.snapshot(live);
+    if (!holdsAll(ours, theirs)) return false;
+    Y.createDocFromSnapshot(live, theirs, shown);
+    const text = materializeLiveBody(shown);
+    const parity = compareLiveBody(text, body);
+    if (parity === "match" || parity === "equivalent") return true;
+    if (holdsDeletions(ours.ds.clients, theirs.ds.clients)) return false;
+    // Someone replaced every line since.
+    if (text.kind === "uninitialized") return true;
+    if (text.kind !== "body") return false;
+    const bare = (content: string) =>
+      content.replace(/<empty-block\s*\/>/g, "");
+    return onlyLost(bare(body), bare(text.markdown));
+  } catch {
+    // coercion-ok: a proof that can't be read proves nothing, so the save merges
+    return false;
+  } finally {
+    shown.destroy();
+    live.destroy();
+  }
+}
+
 /**
  * Whether `editor`, the state of an editor's own doc, reads exactly `body`, and
  * the live copy in `state` holds all of it, deletions included.
@@ -72,11 +127,7 @@ export function liveCopyHeld(
     Y.applyUpdate(live, state);
     Y.applyUpdate(shown, editor);
     if (shown.store.pendingStructs || shown.store.pendingDs) return false;
-    const theirs = Y.snapshot(shown);
-    const ours = Y.snapshot(live);
-    for (const [client, clock] of theirs.sv)
-      if ((ours.sv.get(client) ?? 0) < clock) return false;
-    if (!holdsDeletions(theirs.ds.clients, ours.ds.clients)) return false;
+    if (!holdsAll(Y.snapshot(live), Y.snapshot(shown))) return false;
     const parity = compareLiveBody(materializeLiveBody(shown), body);
     return parity === "match" || parity === "equivalent";
   } catch {
@@ -208,7 +259,7 @@ export async function livePageWithUnseenWrites(args: {
           .filter((write) => write.pieces.length > 0);
         continue;
       }
-      if (shownOfChange(page, was, after) === "all") continue;
+      if (holdsSave(page, was, after)) continue;
       return null;
     }
     // An editor can have taken this write in itself, or part of it.
