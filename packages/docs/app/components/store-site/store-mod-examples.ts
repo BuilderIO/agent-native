@@ -235,56 +235,14 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Listen to the vocal and drum tracks together. If the first consonant sounds clipped, lower the threshold to keep more of the quiet sound at the start of each phrase.",
   },
-  "openpencil-merge-shades": {
-    intro:
-      "Merge shades cleans up small color differences across solid fills and outlines in one edit.",
-    heading: "Keep a disabled icon faint", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Most of your toolbar icons use #404040, but a few use #414141. Merge the two shades to make the toolbar consistent. A disabled icon at 50% opacity keeps its lighter appearance.",
-  },
-  "openpencil-preview-breakpoints": {
-    intro:
-      "See one auto-layout frame at phone, tablet and desktop widths side by side, without making a copy for each size.",
-    heading: "What if the phone cuts off a row?", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Four cards that are each 300 pixels wide need at least 1,200 pixels, so a row that can’t wrap won’t fit in 390. Press Escape, turn on wrapping in that row’s auto layout settings and preview again. If Preview breakpoints is grayed out, check that you’ve selected a single frame and that it uses auto layout.",
-  },
-  "openpencil-remap-fonts": {
-    intro:
-      "Remap fonts lets you choose a replacement for each weight when you switch typefaces.",
-    heading: "Try a typeface on one receipt", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Duplicate a receipt and change the typeface on just the copy. Keep the original beside it. Compare the total, the longest item name and the alignment of the prices. Even when the new family has all the same weights, its wider letters can push a price onto another line.",
-  },
-  "openpencil-simulate-colorblindness": {
-    intro:
-      "Switch between four color vision simulations while keeping your original artwork and exports unchanged.",
-    heading: "Check a calendar without relying on color", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "In a booking calendar, make available dates blue and selected dates yellow. Try Tritanopia. Can you find the selected date at a glance? Add a ring around that date and try again in Achromatopsia to see whether the ring alone makes the selection clear.",
-  },
-  "vscode-canvas": {
+          "vscode-canvas": {
     intro:
       "Canvas spreads your open tabs across a zoomable workspace. Each card is an editor.",
     heading: "Change a shared style", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Open a component and the stylesheet it imports. Follow the line to the stylesheet and edit a rule. Return to tabs with the same unsaved edits and undo history.",
   },
-  "openpencil-spacing-guides": {
-    intro:
-      "Compare gaps measures the empty space between layers in a row or column, even when you placed them by hand.",
-    heading: "Fix two gaps with one move", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "If the gaps on either side of a card measure 12 and 28 pixels, move the card 8 pixels toward the wider gap. Both gaps now measure 20 pixels, and the outer cards stay put.",
-  },
-  "openpencil-stress-test-text": {
-    intro:
-      "Stress test text expands words in a temporary copy while preserving prices and line breaks.",
-    heading: "Check a price next to a longer label", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Put “Annual membership” beside “$120” in a narrow checkout row. In the copy, the words grow while the price stays $120. If the label runs into the price, reserve a column for the amount and let the label wrap. Check the row below for overlap.",
-  },
-  "openslide-print-handouts": {
+      "openslide-print-handouts": {
     intro:
       "Turn a slide deck into A4 handouts with lined space for notes beside each slide.",
     heading: "Plan the print run for a workshop", // i18n-ignore: English exercise, gated by modExample.

@@ -1208,20 +1208,22 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "openpencil-merge-shades": {
     intro:
       "Turn near-matching shades in your selection into one consistent color. Each group takes its most used shade, so icons and shapes stop drifting apart by a few values.",
-    points: [
-      "Only visible solid fills and strokes at matching opacity change. Locked layers, gradients, shared styles and variable colors stay intact.",
-      "Colors inside a selected frame are included, so a whole set can be unified at once.",
-      "One Undo restores every original shade if a subtle difference was intentional.",
+            points: [
+      "You select a set of shapes and their near-matching solid fills and strokes become one shade: the most used one in each group.",
+      "You can include the colors inside a selected frame, so you unify a whole icon set at once.",
+      "One Undo brings back every original shade if a subtle difference was intentional.",
+      "Locked layers, gradients, shared styles and variable colors stay untouched, and only shades at matching opacity are grouped.",
     ],
     howTo: "Select layers or a frame and choose Edit → Merge shades.",
   },
   "openpencil-remap-fonts": {
     intro:
       "Replace a typeface across your selection or page in one pass, with a chosen fallback for any weight the new family lacks.",
-    points: [
-      "Matching weights stay as they are. Missing weights get the nearest available face suggested, and you can change any row before applying, so missing Semibold can map to Medium while Bold stays for headings.",
-      "The dialog shows the affected layer count to check before you apply. If a replacement fails to load, pick another or retry first.",
-      "Only fonts available in OpenPencil can be used. One Undo restores the original fonts.",
+            points: [
+      "You swap a typeface across your selection or the whole page in one pass, and matching weights stay as they are.",
+      "For any weight the new family lacks, you get the nearest available face suggested and can change any row before applying, so missing Semibold can map to Medium while Bold stays for headings.",
+      "You see the affected layer count before you apply, and if a replacement fails to load you can pick another or retry first.",
+      "Only fonts available in OpenPencil can be used, and one Undo restores the original fonts.",
     ],
     howTo:
       "Choose Text → Remap fonts, set the scope to Selection or Page, pick the new family and check the weight mappings, then click Apply.",
@@ -1229,10 +1231,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "openpencil-simulate-colorblindness": {
     intro:
       "Preview your design as it appears with different color vision, so color-only distinctions become visible before you ship.",
-    points: [
-      "Red and green chart lines that merge into similar olive and brown shades stand out immediately.",
-      "The preview changes only how the canvas looks. Fills, strokes, swatches and exports stay untouched.",
-      "Switch between Protanopia, Deuteranopia, Tritanopia and Achromatopsia, then choose Normal to bring the colors back.",
+            points: [
+      "You preview your design under Protanopia, Deuteranopia, Tritanopia or Achromatopsia, so red and green lines that merge into similar olive and brown shades stand out before you ship.",
+      "You can switch between vision types and choose Normal to bring the colors back.",
+      "The preview changes only how the canvas looks, so fills, strokes, swatches and exports stay untouched.",
     ],
     howTo:
       "Choose View → Color vision and pick a vision type. Choose Normal to restore the original view.",
@@ -1240,10 +1242,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "openpencil-spacing-guides": {
     intro:
       "See the exact pixel gap between neighboring shapes, with the odd one out flagged before you nudge anything.",
-    points: [
-      "Matching gaps show gray labels. When most gaps match, any gap that differs shows in red.",
-      "Works on freely positioned sibling layers in a row or column, or on the layers inside a frame.",
-      "Measurements hide on Escape or when you clear the selection. Nothing moves until you move it.",
+            points: [
+      "You select neighboring shapes and read the exact pixel gap between each pair before you move anything.",
+      "Matching gaps show gray labels, and when most gaps match, the one that differs shows in red so you can see which shape is out of place.",
+      "Press Escape or clear the selection to hide the measurements; nothing moves until you move it.",
+      "This works on freely positioned sibling layers in a row or column, or on the layers inside a frame.",
     ],
     howTo:
       "Select the shapes together and choose View → Compare gaps, or press Alt+Shift+R. Press Escape to hide the measurements.",
@@ -1251,10 +1254,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "openpencil-stress-test-text": {
     intro:
       "See whether your layout survives longer translated labels, using a temporary copy stretched by about 35% with accented text.",
-    points: [
-      "Clipped buttons, extra wrapped lines and spacing shifts show up on the copy before real translations arrive.",
-      "Only the copy changes. The comparison stays out of saved files, exports and undo history.",
-      "Dismiss it with Escape or the same command. Editing the document or switching pages clears it too.",
+            points: [
+      "You put accented, longer text (about 35% longer) onto a temporary copy of your frame, so clipped buttons, extra wrapped lines and spacing shifts show up before real translations arrive.",
+      "Only the copy changes, so the comparison stays out of saved files, exports and undo history.",
+      "Press Escape or use the same command to dismiss it, and editing the document or switching pages clears it too.",
     ],
     howTo:
       "Select one frame and choose Text → Stress test text, or press Alt+Shift+T.",
@@ -1262,10 +1265,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "openpencil-preview-breakpoints": {
     intro:
       "Compare one auto-layout frame at phone, tablet and desktop widths side by side, before a button wraps or stacks badly.",
-    points: [
-      "Phone at 390 px, tablet at 768 px and desktop at 1280 px use your current text, fonts and layout rules.",
-      "One row, two rows or one column at each width shows exactly where the layout breaks.",
-      "The preview leaves the file, exports and undo history unchanged. Scroll across to see all three on a smaller screen.",
+            points: [
+      "You see one auto-layout frame at phone (390 px), tablet (768 px) and desktop (1280 px) widths side by side, using your current text, fonts and layout rules.",
+      "You can see exactly where the layout wraps or stacks badly at each width before you ship it.",
+      "The preview leaves the file, exports and undo history unchanged, and you scroll across to see all three on a smaller screen.",
+      "It needs one selected auto-layout frame; press Escape to return to editing.",
     ],
     howTo:
       "Select one auto-layout frame and choose View → Preview breakpoints. Press Escape to return to editing.",
