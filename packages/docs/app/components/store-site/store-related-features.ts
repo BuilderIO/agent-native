@@ -1,8 +1,56 @@
 import type { Status } from "./store-photo-report-data";
+const gimpSource = "https://github.com/GNOME/gimp/blob/GIMP_3_2_2/";
 export const relatedFeatures: Record<
   string,
   Partial<Record<string, [Status, string, string]>>
 > = {
+  gimp: {
+    "open-psd": [
+      "partial",
+      "GIMP kept the layers and mask in our sample, but the text became pixels and the Curves layer came in empty.",
+      gimpSource + "plug-ins/file-psd/psd-load.c",
+    ],
+    masks: [
+      "verified",
+      "In GIMP we could still paint on the mask after reopening the project.",
+      gimpSource + "app/core/gimplayermask.c",
+    ],
+    curves: [
+      "partial",
+      "GIMP can apply Curves as an editable filter on a layer. It didn’t preserve the separate Curves adjustment layer in our PSD.",
+      gimpSource + "app/tools/gimpcurvestool.c",
+    ],
+    "smart-filters": [
+      "verified",
+      "After reopening our GIMP project, we could still hide, reorder and edit its filters.",
+      gimpSource + "app/core/gimpdrawablefilter.c",
+    ],
+    history: [
+      "partial",
+      "GIMP’s Undo History lets you step back and forward through edits in the current session.",
+      gimpSource + "app/widgets/gimpundoeditor.c#L416-L465",
+    ],
+    divider: [
+      "partial",
+      "GIMP’s split view compares the current filter with the picture before that filter.",
+      gimpSource + "app/tools/gimpfiltertool.c#L406-L490",
+    ],
+    "psd-handoff": [
+      "partial",
+      "GIMP can export layer masks, but the new text in our PSD came back as pixels when we reopened it in GIMP.",
+      gimpSource + "plug-ins/file-psd/psd-export.c",
+    ],
+    actions: [
+      "missing",
+      "GIMP uses its own scripts for batch jobs and has no built-in player for Photoshop action sets.",
+      gimpSource + "plug-ins/meson.build",
+    ],
+    plugins: [
+      "missing",
+      "GIMP loads its own plug-ins and has no host for Photoshop UXP panels.",
+      gimpSource + "app/plug-in/gimppluginmanager-restore.c",
+    ],
+  },
   photoshop: {
     "open-psd": [
       "partial",
