@@ -140,6 +140,7 @@ export function GradeLink({
   const anchor = useRef<HTMLAnchorElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const touch = useRef(false);
+  const hovering = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => {
@@ -189,13 +190,17 @@ export function GradeLink({
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setOpen(next), 120);
   };
+  // Scrolling can slide a grade under a resting mouse. That enters it without
+  // a move, so only a move counts, and the panel opened by Tab or a tap stays.
   const mouse = (next: boolean) => (event: React.PointerEvent) => {
-    if (event.pointerType === "mouse") later(next);
+    if (event.pointerType !== "mouse" || hovering.current === next) return;
+    hovering.current = next;
+    later(next);
   };
   return (
     <div
       className="contents"
-      onPointerEnter={mouse(true)}
+      onPointerMove={mouse(true)}
       onPointerLeave={mouse(false)}
     >
       <a
