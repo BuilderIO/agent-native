@@ -402,7 +402,6 @@ export const lucidchartAlternatives: AlternativesGuide = {
       icon: "diagram.svg",
       href: "https://www.drawio.com/",
       action: "Visit draw.io",
-      ungraded: true,
     },
   ],
   compatibility: {
