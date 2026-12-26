@@ -145,8 +145,8 @@
       "t": "Configuración de cuentas de Thunderbird para Microsoft 365"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "8297b55d5f6b",
-      "t": "MailCraft es una aplicación gratuita y de código abierto de correo y calendario para Windows, Mac y Linux. Puedes explorar su diseño clásico de Outlook en Apps & Mods.\n\nPara conectar tu propio buzón, descarga la aplicación de escritorio de MailCraft."
+      "h": "c8276d2c6df9",
+      "t": "MailCraft es una aplicación gratuita y de código abierto de correo y calendario. Puede explorar su diseño clásico de Outlook en Apps & Mods.\n\nPara conectar su propio buzón, descargue la aplicación de escritorio desde MailCraft."
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -189,8 +189,8 @@
       "t": "**La app de escritorio puede abrir un archivo antiguo de Outlook.** MailCraft dice que importa correo, contactos, entradas de calendario y tareas desde un archivo .pst."
     },
     "alt:outlook:app:mailcraft.rev.good[1]": {
-      "h": "ee0951ad045a",
-      "t": "**Puedes planificar reuniones en la app de escritorio.** Con una cuenta laboral de Microsoft 365, MailCraft dice que puedes enviar y responder invitaciones, ver cuándo están libres tus colegas y añadir un enlace de Teams."
+      "h": "f5efc8799459",
+      "t": "**Puede organizar reuniones en la aplicación de escritorio.** Con una cuenta de trabajo de Microsoft 365, MailCraft afirma que puede enviar y responder invitaciones y consultar cuándo están disponibles sus compañeros, con un enlace de Teams."
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
@@ -201,8 +201,8 @@
       "t": "**Tu empresa puede no permitirle el acceso.** La cuenta laboral de una persona la rechazó porque su empresa no permite apps externas. Pregunta antes a tu equipo de TI."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "86f168547baa",
-      "t": "**Comprueba que puedes enviar además de recibir.** Los creadores de MailCraft advierten de que el correo saliente puede quedarse atascado en la carpeta de salida en algunas cuentas de Outlook.com. Envíate un mensaje de prueba desde la app de escritorio antes de cambiar."
+      "h": "6626c434ee7f",
+      "t": "**Compruebe que puede enviar y recibir correo.** Los creadores de MailCraft advierten que el correo saliente puede quedarse atascado en la bandeja de salida en algunas cuentas de Outlook.com, así que envíese un mensaje de prueba desde la aplicación de escritorio antes de cambiarse."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "5c948ee38f15",
@@ -245,8 +245,8 @@
       "t": "¿Es MailCraft un buen hogar para archivos antiguos de Outlook?"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "5a1e21ef2b91",
-      "t": "**Quizá, pero trátalo como un traslado en un solo sentido.** Los creadores de MailCraft dicen que la app de escritorio importa archivos .pst, aunque no lo hemos probado. La importación es una copia separada, así que los cambios posteriores en Outlook no se trasladarán, y MailCraft no puede guardar tu correo de nuevo como un archivo .pst. Conserva el archivo original."
+      "h": "3059b7123f8d",
+      "t": "**Es posible, pero considérelo un traslado en un solo sentido.** Sus creadores afirman que la aplicación de escritorio importa archivos .pst (no lo hemos probado) como una copia independiente: los cambios posteriores en Outlook no se transferirán y MailCraft no puede guardar los datos de nuevo como .pst, así que conserve el archivo original."
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -257,8 +257,8 @@
       "t": "¿Qué tal funciona MailCraft fuera de tu escritorio?"
     },
     "alt:outlook:app:mailcraft.rev.qa[1].a": {
-      "h": "97cf6e1d5de6",
-      "t": "**No tan bien como Outlook.** Hay una app para Android que solo admite cuentas de Microsoft, y nada para iPhone, donde usarías la app Mail integrada. En un ordenador, las alertas de reuniones solo aparecen mientras MailCraft está en ejecución, aunque un ajuste lo mantiene activo en segundo plano al cerrar la ventana. Si no puedes perderte una reunión, mantén activadas las alertas del calendario de tu teléfono."
+      "h": "62b1c239351c",
+      "t": "**No tan bien como Outlook.** Hay una aplicación para Android solo para cuentas de Microsoft y ninguna para iPhone, donde tendría que usar la aplicación Mail integrada; en un ordenador, las alertas de reuniones solo aparecen mientras MailCraft está abierto (un ajuste lo mantiene en segundo plano), así que mantenga activadas las alertas del calendario del teléfono si no puede perderse una reunión."
     },
     "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
       "h": "176d1e0b20f8",
@@ -285,8 +285,8 @@
       "t": "Documentación de MailCraft"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a608a7a8a57b",
-      "t": "Conserva el .pst original hasta comprobar la copia y prueba el envío antes de depender de una cuenta laboral."
+      "h": "54ed1e2fad78",
+      "t": "Conserve el .pst original hasta comprobar la copia y **pruebe a enviar correo antes de confiar en una cuenta de trabajo**."
     },
     "alt:outlook:compat.table.caption": {
       "h": "3d56ce53e34a",
@@ -333,8 +333,8 @@
       "t": "Imagen de MailCraft: para importar archivos .pst necesitas la aplicación de escritorio."
     },
     "cmp:outlook:takeaway": {
-      "h": "077ad18fd1cf",
-      "t": "**Prueba primero Thunderbird si quieres una app gratuita de correo y calendario para varias cuentas. Prueba la app de escritorio de MailCraft si echas de menos el Outlook clásico o necesitas abrir un archivo .pst antiguo, y quédate con Outlook mientras tanto.** Quédate con Outlook si tu empresa no aprueba otra app de correo."
+      "h": "5d5b1b66ebed",
+      "t": "**Pruebe Thunderbird primero** si quiere una aplicación gratuita de correo y calendario para varias cuentas.\n\n**Pruebe la aplicación de escritorio de MailCraft** si echa de menos el Outlook clásico o necesita abrir un archivo .pst antiguo, y mantenga Outlook mientras tanto.\n\nSiga usando Outlook si su empresa no aprueba otra aplicación de correo."
     },
     "cmp:outlook:method": {
       "h": "72fa60aad3ba",
@@ -441,8 +441,8 @@
       "t": "**Conectarse cuando Outlook no podía.** Una persona tenía MailCraft funcionando una mañana en la que Outlook no se conectaba."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "c14009155e05",
-      "t": "**Iniciar sesión en el trabajo.** Una persona no pudo iniciar sesión porque su trabajo bloquea las apps de terceros en Microsoft 365. La mayoría de los informes proceden del propio rastreador de problemas de MailCraft, adonde va la gente cuando algo falla, así que muestran qué puede salir mal, no con qué frecuencia."
+      "h": "db02b35b8f65",
+      "t": "**Inicio de sesión en el trabajo.** Una persona no pudo iniciar sesión porque su lugar de trabajo bloquea las aplicaciones de terceros en Microsoft 365.\n\nLa mayoría de las opiniones proceden del propio rastreador de problemas de MailCraft, donde la gente acude cuando algo falla, así que muestran lo que puede salir mal, no con qué frecuencia."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",

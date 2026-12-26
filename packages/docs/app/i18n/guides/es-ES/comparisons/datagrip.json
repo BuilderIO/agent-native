@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "08289ab5f89d",
-      "t": "**DBeaver Community y DbGate Community le permiten consultar bases de datos en el trabajo gratis.** DataGrip requiere una suscripción para el trabajo remunerado, pero puede mostrar qué consultas se ven afectadas por un cambio de nombre y escribir un script para igualar dos esquemas."
+      "h": "e49e657492f9",
+      "t": "DBeaver Community y DbGate Community te permiten **consultar bases de datos en el trabajo gratis**. DataGrip requiere una suscripción para el trabajo remunerado, pero puede mostrar qué consultas se ven afectadas al cambiar un nombre y escribir un script para igualar dos esquemas."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
@@ -133,8 +133,8 @@
       "t": "DataGrip sobre guardar cambios"
     },
     "alt:datagrip:app:dbeaver.intro": {
-      "h": "5d7c59665283",
-      "t": "DBeaver Community es una app de bases de datos de código abierto que puedes usar gratis en el trabajo."
+      "h": "1b3edc007547",
+      "t": "DBeaver Community es una opción gratuita y de código abierto para escribir SQL en el trabajo. Puedes seguir una unión en un diagrama y comprobar el coste de una consulta en un árbol."
     },
     "alt:datagrip:app:dbeaver.slides[0].alt": {
       "h": "2f3552a6d774",
@@ -281,8 +281,8 @@
       "t": "DBeaver sobre barras de herramientas"
     },
     "alt:datagrip:app:dbgate.intro": {
-      "h": "550d2a1b3eab",
-      "t": "DbGate Community es una app gratuita de código abierto para bases de datos SQL y MongoDB."
+      "h": "07cbf14ea7a1",
+      "t": "DbGate Community es una opción gratuita y de código abierto si trabajas tanto con SQL como con MongoDB. Puedes revisar el SQL que hay detrás de tus cambios antes de guardarlos."
     },
     "alt:datagrip:app:dbgate.slides[0].alt": {
       "h": "140c046e9d89",
@@ -309,8 +309,8 @@
       "t": "**Escribe el join por ti.** Insert SQL Join rellena las columnas coincidentes a partir de la clave externa entre tus tablas."
     },
     "alt:datagrip:app:dbgate.rev.bad[0]": {
-      "h": "e9cc4ba7bc23",
-      "t": "**Comparar bases de datos necesita Premium.** La herramienta de comparación de DbGate pasó a su edición de pago Premium, así que contrastar dos bases de datos cuesta extra."
+      "h": "5ea162fce1a8",
+      "t": "**Comparar bases de datos tiene un coste adicional.** DbGate reserva su herramienta de comparación para Premium."
     },
     "alt:datagrip:app:dbgate.rev.bad[1]": {
       "h": "a99ab7185767",
@@ -436,9 +436,13 @@
       "h": "ab3c65b66ab1",
       "t": "No hemos comprobado si DbGate puede importar conexiones de DataGrip. Ten a mano tus direcciones de servidor, nombres de usuario y contraseñas."
     },
+    "cmp:datagrip:gridIntro": {
+      "h": "bc727812688a",
+      "t": "**DbGate incluye MongoDB gratis.** DBeaver te ofrece un plan visual de consulta. Quédate con DataGrip para cambiar el nombre de una columna en las consultas guardadas."
+    },
     "cmp:datagrip:takeaway": {
-      "h": "683c7cf8068c",
-      "t": "**Cámbiate a DBeaver** si en el trabajo usas muchos tipos de base de datos y quieres una app gratuita.\n\n**Cámbiate a DbGate** si MongoDB en el trabajo es el hueco que DBeaver deja.\n\n**Quédate con DataGrip** si escribes SQL complejo durante la mayor parte del día. Su autocompletado, el cambio de nombre seguro y las comparaciones son las partes que las apps gratuitas no igualan en conjunto. Quédate también si solo lo usas para proyectos personales, donde ya es gratis."
+      "h": "41fa3e6bcf32",
+      "t": "Cámbiate a DBeaver si trabajas con muchos tipos de bases de datos y quieres una sola aplicación gratuita.\n\nCámbiate a DbGate si lo que te falta en DBeaver es MongoDB en el trabajo.\n\nQuédate con DataGrip si pasas la mayor parte del día escribiendo consultas SQL complejas. **Su autocompletado, los cambios de nombre seguros y las comparaciones son funciones que las aplicaciones gratuitas no igualan en conjunto.** Quédate también si solo lo usas para proyectos personales, donde ya es gratis."
     },
     "cmp:datagrip:method": {
       "h": "4a2958369d36",
@@ -621,8 +625,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:datagrip:trial.summary": {
-      "h": "d92dfbd07c60",
-      "t": "En PostgreSQL, DBeaver ahorró unos 16 segundos al exportar dos millones de filas a CSV. DataGrip ahorró unos 19 segundos al cargar 50,000 filas para explorarlas."
+      "h": "6b332f63fff5",
+      "t": "**DataGrip fue más rápido al explorar y DBeaver al exportar.** DataGrip mostró un resultado grande de PostgreSQL unos 19 segundos antes. DBeaver terminó la exportación grande a CSV unos 16 segundos antes."
     },
     "cmp:datagrip:trial.method": {
       "h": "c2bfb1d13724",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "3a05a79e9fd3",
-      "t": "Typora muestra tu Markdown como una página acabada mientras escribes. ¿**MarkText** o **Zettlr** pueden darte esa misma vista gratis y dejar el resto de tu archivo intacto al editarlo?"
+      "h": "517eab8edd61",
+      "t": "Typora muestra tu Markdown como una página terminada mientras escribes. ¿Pueden MarkText o Zettlr ofrecerte esa misma vista gratis y **dejar intacto el resto del archivo al editarlo**?"
     },
     "alt:typora:overview": {
-      "h": "30908b199d15",
-      "t": "**MarkText conserva la vista de página terminada de Typora.** En Linux, al cambiar un encabezado en MarkText se perdió texto de una tabla que no se había tocado.\n\n**Zettlr mantuvo el texto intacto** y añade herramientas para citas y capítulos. Algunas tablas seguían pareciendo código en Zettlr."
+      "h": "bf756f41941d",
+      "t": "MarkText conserva la vista de página terminada de Typora. En Linux, al cambiar un encabezado en MarkText se perdió texto de una tabla que no se había tocado.\n\nZettlr mantuvo intacto el texto y añade herramientas para citas y capítulos. Algunas tablas seguían pareciendo código en Zettlr."
     },
     "alt:typora:orig.intro": {
       "h": "7ad6c9caae52",
@@ -121,8 +121,8 @@
       "t": "MarkText en un tema oscuro con archivos y encabezados de sección junto a un borrador sobre mareas"
     },
     "alt:typora:app:marktext.rev.intro": {
-      "h": "dfa627009bc2",
-      "t": "**MarkText es lo más parecido a la página con formato en vivo de Typora gratis, pero un error al guardar tablas en Linux y un posible bloqueo al arrancar en Mac significan que debes trabajar primero en copias.**"
+      "h": "a634b4afdcaf",
+      "t": "**MarkText es lo más parecido a la página con formato en tiempo real de Typora, gratis**, pero un error al guardar tablas en Linux y un posible bloqueo al abrirlo en Mac hacen recomendable trabajar primero con copias."
     },
     "alt:typora:app:marktext.rev.good[0]": {
       "h": "500f15d1384b",
@@ -137,12 +137,12 @@
       "t": "**Es gratis, sin nada que desbloquear.** No hay prueba ni licencia que mover entre ordenadores, y cualquiera puede leer o cambiar su código."
     },
     "alt:typora:app:marktext.rev.bad[0]": {
-      "h": "084f4fa51b1a",
-      "t": "**Puede perder texto de tablas sin aviso.** En Linux, MarkText 0.24.0 ocultó celdas extra en filas de tabla más anchas que sus encabezados. Guardar un cambio de título en la página con formato las borró para siempre; Deshacer no las trajo de vuelta. Trabaja primero en copias. Editar en la vista de código fuente (Ctrl+E en Linux) conservó el texto."
+      "h": "d4072a2f4c0e",
+      "t": "**Puede perder texto de las tablas sin avisar.** Al guardar después de cambiar un título, se pueden borrar para siempre celdas adicionales de las filas más anchas que sus encabezados, y Deshacer no las recupera. Trabaja primero con copias; editar primero en la vista de código fuente (Ctrl+E) conservó el texto."
     },
     "alt:typora:app:marktext.rev.bad[1]": {
-      "h": "bd0d638da922",
-      "t": "**Comprueba una página web antes de publicarla.** Una página exportada puede enlazar a una imagen que solo existe en tu propio ordenador. Quien abra esa página en otro sitio necesitará una copia de la imagen y un enlace que apunte a ella."
+      "h": "0039b8d44777",
+      "t": "**Comprueba la página web antes de publicarla.** Una página exportada puede enlazar a una imagen que solo existe en tu ordenador, así que quien la abra en otro lugar no podrá verla."
     },
     "alt:typora:app:marktext.rev.bad[2]": {
       "h": "6b121637f2fd",
@@ -173,8 +173,8 @@
       "t": "¿MarkText tiene mantenimiento activo de nuevo?"
     },
     "alt:typora:app:marktext.rev.qa[0].a": {
-      "h": "443eec6525ee",
-      "t": "**Sí, tras una larga pausa.** Tras un hueco de más de cuatro años, MarkText reanudó las versiones acabadas en mayo de 2026, con la versión 0.24.0 publicada el 1 de diciembre de 2026."
+      "h": "ebbb31ec006d",
+      "t": "**Sí, después de una larga pausa.** Los lanzamientos se reanudaron en mayo de 2026 tras una pausa de más de cuatro años. El más reciente fue en diciembre de 2026."
     },
     "alt:typora:app:marktext.rev.qa[0].sources[0]": {
       "h": "e2dacc045f5a",
@@ -217,16 +217,16 @@
       "t": "Zettlr con su menú de exportación abierto sobre un capítulo, fijado en HTML"
     },
     "alt:typora:app:zettlr.rev.intro": {
-      "h": "c47682da1de7",
-      "t": "**Zettlr es la opción más fuerte para tesis, libros y trabajo citado, aunque lleva más configuración y deja algunos símbolos Markdown y tablas como texto plano.**"
+      "h": "9d6863369074",
+      "t": "Zettlr es **la opción más completa para tesis, libros y trabajos con citas**, aunque requiere más configuración y deja algunos símbolos de Markdown y tablas con aspecto de texto sin formato."
     },
     "alt:typora:app:zettlr.rev.good[0]": {
       "h": "881f4b473caf",
       "t": "**Una carpeta puede convertirse en un libro.** La guía de Zettlr dice que puedes guardar cada capítulo en su propio archivo, convertir la carpeta en un proyecto y guardarlos en el orden que elijas como un documento acabado."
     },
     "alt:typora:app:zettlr.rev.good[1]": {
-      "h": "6bb4c1581565",
-      "t": "**Puedes citar una fuente mientras escribes.** En Linux, escribir @ y parte del nombre de una autora muestra entradas coincidentes de una biblioteca, y la guía de Zettlr explica cómo conectar una exportada desde Zotero."
+      "h": "a56484ca4905",
+      "t": "**Puedes citar una fuente mientras escribes.** Al escribir @ y parte de un nombre, aparecen las entradas coincidentes de una biblioteca que conectes desde Zotero, tal como explica su guía."
     },
     "alt:typora:app:zettlr.rev.good[2]": {
       "h": "e7199efc2915",
@@ -241,8 +241,8 @@
       "t": "**Lleva algo de aprendizaje.** Citas, proyectos y perfiles de exportación tienen cada uno sus propios ajustes. Si todo lo que quieres es una página sobre la que escribir, es mucho que pasar de largo."
     },
     "alt:typora:app:zettlr.rev.bad[2]": {
-      "h": "b5c346ea589c",
-      "t": "**Una tabla puede verse sin acabar.** En Linux, Zettlr mostró algunas tablas como texto plano."
+      "h": "c96ea3603711",
+      "t": "**Una tabla puede parecer inacabada.** Algunas tablas se mostraban como texto sin formato en Linux."
     },
     "alt:typora:app:zettlr.rev.q[0].text": {
       "h": "1b3561cd0c08",
@@ -273,8 +273,8 @@
       "t": "¿Qué tan parecida es la vista de Zettlr a la de Typora?"
     },
     "alt:typora:app:zettlr.rev.qa[0].a": {
-      "h": "75ab3332f10c",
-      "t": "**No tan fluida.** Puedes elegir qué elementos se muestran en forma acabada, pero algunos símbolos Markdown se quedaron visibles en las pruebas, y una imagen dimensionada con una etiqueta HTML apareció como código."
+      "h": "c5f16f624a02",
+      "t": "**No es tan fluido.** Puedes elegir qué elementos se muestran con formato, pero algunos símbolos siguen visibles y una imagen cuyo tamaño se define con una etiqueta HTML aparece como código."
     },
     "alt:typora:app:zettlr.rev.qa[0].sources[0]": {
       "h": "e1160b280cef",
@@ -317,16 +317,16 @@
       "t": "¿Puedo abrir mi carpeta de Typora en MarkText o Zettlr?"
     },
     "alt:typora:compat.body": {
-      "h": "1b73749c2a7d",
-      "t": "**Un archivo de Word lleva configuración extra en MarkText:** instala Pandoc y activa su menú en los ajustes, según la guía de MarkText. Trabaja primero en copias donde las tablas sean anchas."
+      "h": "cea8a0f5ccba",
+      "t": "Un archivo de Word requiere configuración adicional en MarkText: instala Pandoc y activa su menú en los ajustes, según la guía de MarkText. **Trabaja primero con copias si las tablas son anchas.**"
     },
     "alt:typora:compat.evidence": {
       "h": "1c601622487f",
       "t": "La guía de MarkText"
     },
     "alt:typora:compat.table.takeaway": {
-      "h": "9fb0e257d4ff",
-      "t": "Los archivos Markdown se mueven; los temas y algunos detalles de tablas no llegan sin cambios."
+      "h": "4801fa7653f0",
+      "t": "Los archivos Markdown se pueden trasladar; **los temas y algunos detalles de las tablas no se conservan sin cambios**."
     },
     "alt:typora:compat.table.caption": {
       "h": "930b74616ec4",

@@ -101,8 +101,8 @@
       "t": "¿Por qué VS Code se ha vuelto lento de repente?"
     },
     "alt:vs-code:orig.rev.qa[1].a": {
-      "h": "440ee02222cc",
-      "t": "Revise primero las extensiones. Ejecute “Help: Start Extension Bisect” desde la Command Palette. Desactiva la mitad cada vez y le pregunta si el problema sigue presente, hasta encontrar la culpable."
+      "h": "cb3e34013a64",
+      "t": "Compruebe primero sus extensiones. Extension Bisect de Microsoft desactiva la mitad cada vez y le pregunta si el problema sigue ahí, hasta encontrar la responsable."
     },
     "alt:vs-code:orig.rev.qa[1].sources[0]": {
       "h": "04fd36c7872a",
@@ -761,8 +761,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:vs-code:trial.summary": {
-      "h": "18995b96abce",
-      "t": "VS Code terminó antes la acción «Replace All» en archivos grandes. Zed ahorró varios segundos al ordenar más de un millón de líneas y también fue más rápido al editar varias partes a la vez. VS Code (OSS) dentro de Agent-Native tardó más en las tres pruebas."
+      "h": "32cbd392755e",
+      "t": "**VS Code terminó antes la opción Replace All en archivos grandes.** Zed ahorró varios segundos al ordenar más de un millón de líneas y también fue el más rápido en las ediciones simultáneas. VS Code (OSS) dentro de Agent-Native fue el que más tardó en las tres pruebas."
     },
     "cmp:vs-code:trial.method": {
       "h": "d2f2bfdb1b07",

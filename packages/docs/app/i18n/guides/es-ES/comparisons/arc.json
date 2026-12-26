@@ -5,12 +5,12 @@
       "t": "Arc ya no abre sitios web en Mac ni en PC con Windows, pero puede que aún tengas años de pestañas en tu ordenador. ¿Pueden **Zen** o **Brave** recuperar tu forma de trabajar?"
     },
     "alt:arc:overview": {
-      "h": "71eea09a638a",
-      "t": "Zen dice que puede importar tus espacios, carpetas y pestañas fijadas. Brave te permite usar extensiones de Chrome, pero los espacios vuelven como grupos de pestañas que tienes que reconstruir. **La lista de enlaces de Arc es la alternativa para ambos**, e incluye las pestañas que ninguno de los importadores recoge."
+      "h": "a3e0034bd980",
+      "t": "Zen afirma que puede importar tus espacios, carpetas y pestañas fijadas. Brave te permite usar extensiones de Chrome, pero **los espacios vuelven como grupos de pestañas que tienes que crear tú**. **La lista de enlaces propia de Arc sirve como alternativa para ambos** e incluye las pestañas que ninguno de los dos importadores acepta."
     },
     "alt:arc:orig.intro": {
-      "h": "2e3f3c9a629e",
-      "t": "Arc ponía las pestañas en una barra lateral y las organizaba en espacios. **Las apps para Mac y Windows dejaron de funcionar el 22 de diciembre de 2026.**"
+      "h": "b01a337216a0",
+      "t": "Arc organizaba las pestañas en una barra lateral y las agrupaba en espacios. **Las apps para Mac y Windows han dejado de funcionar.**"
     },
     "alt:arc:orig.good": {
       "h": "8d45e3499570",
@@ -137,8 +137,8 @@
       "t": "Un navegador de código abierto basado en Firefox, con barra lateral, espacios y vistas previas de enlaces que los usuarios de Arc reconocerán."
     },
     "alt:arc:app:zen.good": {
-      "h": "0a7441c86289",
-      "t": "**Tus proyectos pueden conservar sus espacios.** Zen dice que importa los espacios, las pestañas fijadas, las carpetas y los nombres de las pestañas de Arc. Puedes usar inicios de sesión distintos en cada espacio y abrir un enlace sobre la página que estás leyendo."
+      "h": "ce90a2bcaae1",
+      "t": "**Tus proyectos pueden conservar sus espacios.** Zen afirma que importa los espacios, las pestañas fijadas, las carpetas y los nombres de las pestañas de Arc. Zen dice que puedes usar credenciales distintas en cada espacio y abrir un enlace encima de la página que estás leyendo."
     },
     "alt:arc:app:zen.bad": {
       "h": "76efd4044e10",
@@ -593,8 +593,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen mostró una página de miniaturas más de tres veces más rápido que Chrome y Brave. También terminó antes el manual largo y la tabla grande. Chrome y Brave quedaron muy parejos en las tres pruebas, a pesar de sus distintas notas."
+      "h": "cbd5d6405dc1",
+      "t": "**Zen creó una página de miniaturas más de tres veces más rápido** que Chrome y Brave. También terminó primero el manual largo y la tabla grande. Chrome y Brave quedaron muy igualados en las tres pruebas, pese a sus distintas notas."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",

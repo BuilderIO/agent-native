@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:miro:lead": {
-      "h": "e9f203806780",
-      "t": "**Excalidraw permite que los invitados dibujen juntos gratis, mientras que Mermaid Live Editor convierte los pasos acordados en un diagrama.** Mantenga Miro en Starter o superior si necesita un temporizador y votaciones en el tablero."
+      "h": "e0d20472c00a",
+      "t": "**Excalidraw permite que los invitados hagan bocetos juntos gratis.** Mermaid Live Editor convierte los pasos que acordéis en un diagrama. Mantén Miro en Starter o superior para tener un temporizador y votaciones en el tablero."
     },
     "alt:miro:overview": {
       "h": "0641bbb4b7d9",
@@ -129,8 +129,8 @@
       "t": "Una publicación de Hacker News"
     },
     "alt:miro:app:excalidraw.intro": {
-      "h": "0a3fbade56bd",
-      "t": "Excalidraw es una pizarra gratuita en el navegador donde puedes empezar a dibujar sin registrarte."
+      "h": "56c263d56626",
+      "t": "Excalidraw es una pizarra gratuita para hacer bocetos con invitados. Pueden unirse mediante un enlace sin registrarse."
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -249,8 +249,8 @@
       "t": "Los planes de Excalidraw"
     },
     "alt:miro:app:mermaid.intro": {
-      "h": "0663a4cb13ce",
-      "t": "Mermaid Live Editor es una página gratuita donde tecleas una descripción y obtienes un diagrama terminado."
+      "h": "d60210103f28",
+      "t": "Usa Mermaid Live Editor para diagramas que cambian a menudo. Editas el texto y el editor gratuito organiza el diagrama."
     },
     "alt:miro:app:mermaid.slides[0].alt": {
       "h": "a21c4a3a8fa7",
@@ -392,9 +392,13 @@
       "h": "9c8e0995e489",
       "t": "Abra una exportación .mmd de Miro con Open MMD file y el diagrama se mostrará como texto para editarlo. Los 10 diagramas de flujo .mmd publicados que probamos se abrieron así. Un enlace sigue dando a cada persona una copia independiente que puede modificar por su cuenta."
     },
+    "cmp:miro:gridIntro": {
+      "h": "abec1870fc27",
+      "t": "**Miro ofrece la mayor variedad de herramientas para talleres.** Excalidraw es ideal para hacer bocetos en grupo, mientras que Mermaid mantiene los diagramas editables como texto."
+    },
     "cmp:miro:takeaway": {
-      "h": "06dabbd0f20c",
-      "t": "**Cámbiate a Excalidraw** si sobre todo esbozas, explicas y haces lluvias de ideas en grupos pequeños.\n\n**Cámbiate a Mermaid Live Editor** si tus diagramas pertenecen junto al código o los documentos y cambian a menudo.\n\n**Usa ambos** si primero piensas en voz alta y lo escribes después. Excalidraw puede abrir el texto de Mermaid.\n\n**Quédate en Miro** si diriges talleres, invitas a muchos invitados, o conservas tableros duraderos de los que depende todo un equipo. Sus votaciones, plantillas y conexiones con otras herramientas no tienen aquí un equivalente gratuito."
+      "h": "0620d723e3e3",
+      "t": "Cámbiate a Excalidraw si principalmente haces bocetos, explicas ideas y aportas ideas en grupos pequeños.\n\nCámbiate a Mermaid Live Editor si tus diagramas van junto al código o a documentos y cambian a menudo.\n\nUsa ambos si primero compartes tus ideas en voz alta y luego las escribes. Excalidraw puede abrir el texto de Mermaid.\n\n**Quédate con Miro si organizas talleres**, invitas a muchos usuarios o mantienes tableros durante mucho tiempo en los que confía todo un equipo. Sus votaciones, plantillas y conexiones con otras herramientas no tienen equivalente gratuito aquí."
     },
     "cmp:miro:method": {
       "h": "4b9827e0baf2",

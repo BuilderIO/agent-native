@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "ed1696e1cd2a",
-      "t": "**WordCraft pone al alcance las pestañas y los estilos familiares de Word, mientras que ONLYOFFICE permite que varias personas editen una misma copia en línea.** Si intercambia contratos con alguien que usa Word, ¿se conservarán todos los comentarios y cambios registrados?"
+      "h": "1091df78d980",
+      "t": "**LibreOffice Writer es ideal para informes largos**, mientras que WordCraft pone a su alcance las herramientas habituales de Word. Pruebe ONLYOFFICE para trabajar en borradores compartidos o GenOffice Docs para editar con IA, pero siga con Word si un contrato depende de saltos de página exactos o de macros de Word."
     },
     "alt:word:overview": {
-      "h": "f19174a7e59f",
-      "t": "**LibreOffice Writer** le permite gestionar un informe largo desde la barra lateral, mientras que **WordCraft** pone al alcance las pestañas y los estilos familiares. **ONLYOFFICE** permite que un equipo trabaje en una misma copia compartida en línea. **GenOffice Docs** puede mostrar los cambios de un asistente de IA como cambios registrados, según sus creadores. Los cuatro son gratis para Mac, Windows y Linux. Compruebe los cambios registrados, las notas al pie y los saltos de página en el editor que utilicen sus lectores."
+      "h": "c34e8b659a8e",
+      "t": "LibreOffice Writer le permite gestionar un informe largo desde la barra lateral, mientras que WordCraft pone a su alcance las pestañas y los estilos habituales. ONLYOFFICE permite que un equipo trabaje en una misma copia compartida en línea. Según sus creadores, GenOffice Docs puede mostrar las ediciones de un asistente de IA como cambios controlados. Los cuatro son gratuitos en Mac, Windows y Linux. **Compruebe los cambios controlados, las notas al pie y los saltos de página en el editor que utilicen sus lectores.**"
     },
     "alt:word:orig.intro": {
-      "h": "fb2bd8903666",
-      "t": "Microsoft Word combina el diseño de página, los cambios registrados y la edición en directo en un mismo documento."
+      "h": "d58a2825025c",
+      "t": "Microsoft Word combina **el diseño de página, los cambios controlados y la edición en directo en un solo documento**."
     },
     "alt:word:orig.slides[0].alt": {
       "h": "e34472ba8b5a",
@@ -105,8 +105,8 @@
       "t": "Guía de Microsoft para comparar documentos"
     },
     "alt:word:app:wordcraft.intro": {
-      "h": "1aff5f3f2ec9",
-      "t": "WordCraft es un procesador de textos gratuito y de código abierto con las pestañas familiares de Word. Es adecuado para las cartas y los informes que escribe por su cuenta."
+      "h": "b99bad8070c9",
+      "t": "WordCraft es un procesador de textos gratuito y de código abierto con las pestañas habituales de Word. **Es ideal para cartas e informes que redacta por su cuenta.**"
     },
     "alt:word:app:wordcraft.slides[0].alt": {
       "h": "573352d1e3fe",
@@ -169,12 +169,12 @@
       "t": "Cambiar el tamaño del papel de Letter a A4 y volver a Letter en un documento inventado sobre un modelo de temporada en WordCraft."
     },
     "alt:word:app:wordcraft.rev.intro": {
-      "h": "03dc1c5c683b",
-      "t": "Get instala la versión web. Abrimos en Word las copias editadas y usamos la herramienta independiente de línea de comandos para crear los PDF."
+      "h": "17eb115937c2",
+      "t": "WordCraft resulta familiar para revisar un borrador, desde los comentarios en los márgenes hasta la pestaña References. Si necesita exportar a PDF, la aplicación de escritorio nos funcionó, pero la versión que instala Get no."
     },
     "alt:word:app:wordcraft.rev.good[0]": {
-      "h": "faf58b051231",
-      "t": "**El diseño suele mantenerse bastante parecido.** En los PDF creados a partir de los mismos documentos con los cuatro editores, WordCraft fue el que más veces mantuvo las palabras cerca de su posición original. Revise los saltos de línea además de los números de página."
+      "h": "fed8a97c1921",
+      "t": "**El diseño suele mantenerse bastante fiel.** De los cuatro editores, WordCraft fue el que más veces conservó las palabras cerca de su posición original al exportar a PDF."
     },
     "alt:word:app:wordcraft.rev.good[1]": {
       "h": "88d6c2484629",
@@ -189,8 +189,8 @@
       "t": "**Es una versión preliminar.** Los creadores de WordCraft la llaman alfa. Guarde una copia antes de hacer cambios importantes, sobre todo si tiene una fecha límite."
     },
     "alt:word:app:wordcraft.rev.bad[1]": {
-      "h": "a8af10ee6572",
-      "t": "**Las tablas largas pueden añadir páginas.** Un presupuesto de las Naciones Unidas de 44 páginas pasó a tener 53 páginas en el PDF de WordCraft. Compruebe los saltos de página antes de imprimir un informe extenso."
+      "h": "bdea33e6a19c",
+      "t": "**Compruebe los saltos de página antes de imprimir.** En WordCraft, las tablas largas ampliaron en nueve páginas el presupuesto de las Naciones Unidas al exportarlo a PDF."
     },
     "alt:word:app:wordcraft.rev.bad[2]": {
       "h": "d8ad5ccda205",
@@ -253,16 +253,16 @@
       "t": "¿Cómo puedo compartir un documento si el diseño tiene que ser exacto?"
     },
     "alt:word:app:wordcraft.rev.qa[2].a": {
-      "h": "40d44204027c",
-      "t": "Si los saltos de página son importantes, compruebe el diseño final en la aplicación que vaya a usar quien lo lea. Para mantener fijas las páginas, envíe un PDF. La app para Mac de WordCraft exportó nuestro documento breve a PDF. En la edición web, la exportación a PDF no hizo nada con nuestro documento, aunque sí funcionó guardarlo como .docx."
+      "h": "8666e274eba1",
+      "t": "**Envíe un PDF y compruébelo en el lector que use quien lo reciba.** La aplicación de WordCraft para Mac exportó nuestro documento corto, mientras que el editor web guardó un .docx, pero no generó ningún PDF."
     },
     "alt:word:app:wordcraft.rev.qa[2].sources[0]": {
       "h": "b0b246d2efc7",
       "t": "La documentación de WordCraft"
     },
     "alt:word:app:libreoffice-writer.intro": {
-      "h": "b30173504410",
-      "t": "LibreOffice Writer es un procesador de textos gratuito de larga trayectoria, pensado para libros, tesis y otros trabajos extensos."
+      "h": "466ac01a0f4d",
+      "t": "LibreOffice Writer es un procesador de textos gratuito con una larga trayectoria, **ideal para libros, tesis y otros trabajos extensos**."
     },
     "alt:word:app:libreoffice-writer.slides[0].alt": {
       "h": "93730494350f",
@@ -301,8 +301,8 @@
       "t": "**Puede escribir sin iniciar sesión.** Abra un archivo en su ordenador y empiece a editar. No necesita una cuenta en la nube."
     },
     "alt:word:app:libreoffice-writer.rev.bad[0]": {
-      "h": "9d6e11866b30",
-      "t": "**Los archivos de Word pueden cambiar.** En algunos PDF creados con la herramienta de línea de comandos de Writer se movieron los saltos de página. La mayoría de los archivos editados y guardados sin abrir la ventana de Writer se veían distintos en Word. En uno, las notas al pie empezaban por 8 en vez de por 1. Compruebe las referencias a las páginas antes de imprimir."
+      "h": "4c81de502ea0",
+      "t": "**Compruebe las notas al pie y las referencias de página.** En algunos PDF exportados cambiaron los saltos de página y, en un documento que volvimos a abrir en Word, las notas al pie empezaban en 8 en vez de en 1."
     },
     "alt:word:app:libreoffice-writer.rev.bad[1]": {
       "h": "db4a4dffbcc7",
@@ -377,8 +377,8 @@
       "t": "Página de licencias de LibreOffice"
     },
     "alt:word:app:onlyoffice.intro": {
-      "h": "0427a70b2e93",
-      "t": "ONLYOFFICE es una suite ofimática gratuita basada en los formatos de archivo propios de Microsoft."
+      "h": "be211de20ea7",
+      "t": "ONLYOFFICE es una suite ofimática gratuita **basada en los formatos de archivo propios de Microsoft**."
     },
     "alt:word:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -405,8 +405,8 @@
       "t": "**Un equipo puede escribir en conjunto.** Según sus desarrolladores, una vez conectado a Dropbox, Nextcloud o a su propio servidor, varias personas pueden escribir en el mismo documento."
     },
     "alt:word:app:onlyoffice.rev.good[1]": {
-      "h": "9f426581b2ce",
-      "t": "**La mayoría de los documentos mantuvo el mismo número de páginas.** Los PDF exportados desde ONLYOFFICE coincidieron en número de páginas con los originales de Word en la mayoría de los documentos. En una prueba independiente de 1,000 archivos, el desarrollador de una herramienta de la competencia situó la edición de servidor de ONLYOFFICE en primer lugar entre estas cuatro."
+      "h": "0e7aa2fd3443",
+      "t": "**La mayoría de los documentos mantuvo el número de páginas al guardarlos como PDF.** Una comparación independiente del creador de una herramienta rival situó la edición de servidor de ONLYOFFICE en primer lugar entre estas cuatro opciones."
     },
     "alt:word:app:onlyoffice.rev.good[2]": {
       "h": "d4c9a2ddb121",
@@ -481,8 +481,8 @@
       "t": "Sitio web de ONLYOFFICE"
     },
     "alt:word:app:genoffice-docs.intro": {
-      "h": "d9405a692a3b",
-      "t": "GenOffice Docs es un procesador de textos gratuito con un asistente de IA que edita el propio documento."
+      "h": "588f3899acee",
+      "t": "GenOffice Docs es un procesador de textos gratuito con **un asistente de IA que edita el propio documento**."
     },
     "alt:word:app:genoffice-docs.slides[0].alt": {
       "h": "8aa81648c3ad",
@@ -553,8 +553,8 @@
       "t": "¿GenOffice envía mis documentos a algún sitio?"
     },
     "alt:word:app:genoffice-docs.rev.qa[1].a": {
-      "h": "6936fb158b3b",
-      "t": "No mientras solo los edite. Cuando pide ayuda a un asistente en línea, el texto que necesita se envía a esa empresa y pasa por Genspark si inició sesión allí. La aplicación también informa sobre su uso, sin incluir nombres ni contenido de archivos, y puede desactivar esa opción en Ajustes."
+      "h": "59af6ff38139",
+      "t": "GenOffice afirma que, si solo edita el documento, el archivo permanece en su ordenador. Un asistente en línea recibe el texto que necesita a través de Genspark si ha iniciado sesión allí.\n\nLos informes de uso excluyen los nombres y el contenido de los archivos, y puede desactivarlos en Settings."
     },
     "alt:word:app:genoffice-docs.rev.qa[1].sources[0]": {
       "h": "dd866e756af7",
@@ -652,13 +652,17 @@
       "h": "e24e55c803fb",
       "t": "En otro documento con el control de cambios activado, una nueva edición se guardó como texto normal. Varios PDF de las Naciones Unidas perdieron el membrete."
     },
+    "cmp:word:gridIntro": {
+      "h": "54ed2de29c15",
+      "t": "**ONLYOFFICE permite la edición en directo mediante un servicio compartido.** Con WordCraft, los revisores pueden intercambiar archivos y registrar cambios."
+    },
     "cmp:word:takeaway": {
-      "h": "91194f64e746",
-      "t": "**Para sus propios documentos, empiece con LibreOffice Writer.** Si quiere un diseño familiar, pruebe WordCraft y ONLYOFFICE en paralelo. **Siga usando Word si otras personas editan sus documentos a diario**, si depende de macros o si un número de página mal colocado puede tener consecuencias."
+      "h": "5e551bb7de48",
+      "t": "Para sus propios documentos, empiece con LibreOffice Writer. Si prefiere un diseño familiar, pruebe WordCraft y ONLYOFFICE uno al lado del otro. **Siga con Word si otras personas editan sus documentos a diario**, si depende de las macros o si las consecuencias de que un número de página esté mal colocado son importantes."
     },
     "cmp:word:method": {
-      "h": "fc5d53588aaa",
-      "t": "Word es la referencia para su propio formato, así que no lo probamos por separado. Cuenta como la nota máxima en General.\n\nLa nota de Funciones de WordCraft bajó de B a C porque ahora la exportación a PDF y la comparación de dos borradores cuentan como funciones parcialmente disponibles. La exportación a PDF funcionó con un documento corto en la aplicación para Mac, pero la edición web no nos proporcionó ningún archivo. Para comparar dos borradores se necesita la aplicación de escritorio de WordCraft.\n\nHomebrew registra una nueva versión de Word para Mac en cada uno de los 12 meses que comprobamos.\n\nEl 23 de diciembre de 2026 probamos Word 16.118 para comprobar las citas, su panel de escritura con IA, las columnas de texto y la función de buscar y reemplazar. El 24 de diciembre buscamos la opción para elegir páginas en las ventanas de impresión de Word, ONLYOFFICE 10.0.0 y GenOffice Docs 0.15.259, sin imprimir. Ese mismo día, probamos a imprimir desde la edición web de WordCraft 0.21.0 en Agent-Native Desktop 0.2.2068 y en Chrome. No pudimos confirmar si Word funciona en Linux. Eso cuenta como cero y, sea cual sea la respuesta, su nota de Funciones no cambia.\n\nPara comparar los saltos de línea y de página, probamos 22 archivos de Word publicados con las herramientas de línea de comandos de las cuatro alternativas. En WordCraft usamos la herramienta de línea de comandos de la versión 0.21.0 en un Mac. GenOffice Docs completó 21 archivos y las demás herramientas, los 22. Comparamos las páginas con los PDF que sus autores crearon en Word. WordCraft y ONLYOFFICE mantuvieron el número de páginas en 18 de 22 archivos, GenOffice Docs en 18 de los 21 que completó y LibreOffice Writer en 15 de 22. Omitimos un archivo en árabe y otro en chino porque no pudimos igualar sus fuentes. Agent-Native instala la edición web de WordCraft, que no hemos sometido a esas comprobaciones con 22 archivos. Probamos su menú Exportar por separado. También exportamos a PDF un documento corto en la aplicación para Mac de WordCraft, versión 0.21.0. En otra prueba comparativa, la edición de servidor de ONLYOFFICE quedó primera y una versión anterior de WordCraft, la 0.19.1, quedó segunda entre estas cuatro.\n\nTomamos 20 documentos de Word publicados en GOV.UK, el sitio web del Gobierno del Reino Unido. Un agente de IA eligió por sí mismo las páginas web de 18 de ellos y una regla fija eligió las otras dos. De los 12 que cuentan, el agente eligió 11. Ambas listas de páginas se fijaron antes de que ninguna aplicación guardara una copia. Más tarde, sustituimos tres documentos que contenían direcciones de correo electrónico por otros de las mismas listas de páginas que superaron nuestras comprobaciones. Para entonces, algunas aplicaciones ya habían guardado copias de esos tres, pero no los habíamos abierto en Word. Un script hizo una pequeña edición en cada documento y lo guardó. Usamos la edición web de WordCraft 0.21.0, que instala Agent-Native, la ventana propia de ONLYOFFICE 10.0.0 y LibreOffice Writer 26.8.4 sin abrir una ventana. Para GenOffice Docs 0.15.259, usamos su herramienta de línea de comandos, no la ventana en la que usted trabajaría. Abrimos las copias guardadas en Microsoft Word y comparamos sus páginas con las originales. Solo cuentan 12 de los documentos, porque los otros ocho usan fuentes que no estaban instaladas en los dos Mac de prueba.\n\nPara WordCraft, GenOffice Docs y LibreOffice Writer, el documento tenía que verse bien en el editor y volver correctamente en Word. En el caso de ONLYOFFICE, solo mostramos cuántos volvieron correctamente. Los modelos de IA compararon las páginas sin saber qué aplicación las había guardado. Después del primer recuento, añadimos otra comprobación. En ocho de esos 12 documentos, la propia edición podría haber movido algo, así que hicimos la misma edición en Word y volvimos a comparar. Un cambio que también hace Word no cuenta en contra de una aplicación. Fijamos esa regla antes de ver los nuevos resultados. Un modelo de IA, Claude Opus 5.6, hizo esta segunda comparación. Cambió cinco resultados. Un documento más volvió correctamente desde las cuatro aplicaciones y otro no volvió correctamente desde WordCraft.\n\nEn el propio WordCraft, 5 de los 12 originales tenían el mismo aspecto que en Word. De esos cinco, cuatro también volvieron correctamente. Para esta comprobación usamos un comando de WordCraft que carga las fuentes propias del Mac. Tiene que añadirlo usted a la barra de herramientas. Siete originales se veían bien en GenOffice Docs en un Mac. Seis de ellos volvieron correctamente y el séptimo perdió la edición. De los tres documentos que volvieron correctamente desde Writer, dos también se veían bien en la ventana de Writer en un Mac con las fuentes originales. En el tercero, dos elementos de una lista de comprobación pasaron de la página 10 a la página 9. La prueba de apertura independiente en Linux usó fuentes sustitutas. No comprobamos los originales en la ventana de ONLYOFFICE.\n\nEn una comprobación anterior de edición y guardado, usamos la ventana propia de ONLYOFFICE, un script que ejecutó LibreOffice Writer sin abrir una ventana y las herramientas de línea de comandos de WordCraft y GenOffice Docs. A veces, ONLYOFFICE quitaba espacios de los pies de foto o perdía el vínculo entre un comentario oculto y la página. No hemos probado la escritura en colaboración en ONLYOFFICE ni el asistente de IA de GenOffice Docs.\n\nSolo contamos una opinión para un editor cuando habla específicamente de ese editor o evalúa una función exclusiva suya. Las opiniones generales sobre el paquete de ofimática no cuentan. Encontramos 17 opiniones de primera mano sobre GenOffice Docs."
+      "h": "d6d9cbc55aea",
+      "t": "WordCraft mantuvo al menos el 95 % de las palabras a unos 2 mm o menos de su posición en Word en 13 de 22 PDF. ONLYOFFICE lo consiguió en siete, y una comparación independiente del creador de una herramienta competidora abarcó 1.000 archivos.\n\nAbrimos en Word copias editadas en el editor web de WordCraft y usamos su herramienta de línea de comandos para comparar los PDF. El presupuesto de las Naciones Unidas pasó de 44 a 53 páginas.\n\nWord es la referencia para su propio formato, así que no lo probamos por separado. En General cuenta como la nota máxima.\n\nLa nota de Funciones de WordCraft bajó de B a C porque ahora la exportación a PDF y la comparación de dos borradores cuentan como funciones parcialmente disponibles. La exportación a PDF funcionó con un documento corto en la aplicación para Mac, pero la edición web no nos dio ningún archivo. Para comparar dos borradores hace falta la aplicación de escritorio de WordCraft.\n\nHomebrew muestra una nueva versión de Word para Mac en cada uno de los 12 meses que comprobamos.\n\nProbamos Word 16.118 el 23 de diciembre de 2026 para comprobar las citas, su panel de escritura con IA, las columnas de texto y la función de buscar y reemplazar. El 24 de diciembre buscamos la opción de páginas en las ventanas de impresión de Word, ONLYOFFICE 10.0.0 y GenOffice Docs 0.15.259, sin imprimir. Ese mismo día probamos a imprimir desde la edición web de WordCraft 0.21.0 en Agent-Native Desktop 0.2.2068 y en Chrome. No pudimos confirmar si Word funciona en Linux. Eso cuenta como cero, y cualquiera de las dos respuestas deja igual su nota de Funciones.\n\nPara comparar los saltos de línea y de página, probamos 22 archivos de Word publicados con las herramientas de línea de comandos de cada una de las cuatro alternativas. En WordCraft usamos la herramienta de línea de comandos de la versión 0.21.0 en un Mac. GenOffice Docs completó 21 y las demás completaron los 22. Comparamos las páginas con los PDF que sus autores habían creado en Word. WordCraft y ONLYOFFICE conservaron el número de páginas en 18 de 22 archivos, GenOffice Docs en 18 de los 21 que completó y LibreOffice Writer en 15 de 22. Excluimos un archivo en árabe y otro en chino porque no pudimos encontrar las mismas fuentes. Agent-Native instala la edición web de WordCraft, que no hemos sometido a estas comprobaciones con 22 archivos. Probamos su menú Export por separado. También exportamos a PDF un documento corto en la aplicación de WordCraft para Mac, versión 0.21.0. Una comparación independiente situó la edición de servidor de ONLYOFFICE en primer lugar y una versión anterior de WordCraft, la 0.19.1, en segundo lugar entre estas cuatro opciones.\n\nTomamos 20 documentos de Word publicados en GOV.UK, el sitio web del Gobierno del Reino Unido. Un agente de IA eligió por su cuenta las páginas web de 18 y una regla fija eligió las otras dos. De los 12 que cuentan, el agente eligió 11. Ambas listas de páginas quedaron fijadas antes de que ninguna aplicación guardara una copia. Más tarde sustituimos tres documentos que contenían direcciones de correo electrónico por otros de las mismas listas de páginas que superaron nuestras comprobaciones. Para entonces, algunas aplicaciones ya habían guardado copias de esos tres, pero no los habíamos abierto en Word. Un script hizo una pequeña edición en cada documento y lo guardó. Usamos la edición web de WordCraft 0.21.0, que instala Agent-Native, la ventana propia de ONLYOFFICE 10.0.0 y LibreOffice Writer 26.8.4 sin abrir ninguna ventana. Para GenOffice Docs 0.15.259 usamos su herramienta de línea de comandos, no la ventana en la que trabajaría usted. Abrimos las copias guardadas en Microsoft Word y comparamos sus páginas con las originales. Solo cuentan 12 documentos, porque los otros ocho usan fuentes que no estaban instaladas en ambos Mac de prueba.\n\nEn WordCraft, GenOffice Docs y LibreOffice Writer, el documento tenía que verse bien en el editor y volver correctamente a Word. En ONLYOFFICE solo mostramos cuántos volvieron correctamente. Los modelos de IA compararon las páginas sin saber qué aplicación las había guardado. Después del primer recuento, añadimos una comprobación. En ocho de esos 12 documentos, la propia edición podría haber desplazado algún elemento, así que hicimos la misma edición en Word y volvimos a comparar. Un cambio que también hace Word no cuenta en contra de una aplicación. Fijamos esa regla antes de ver los nuevos resultados. Un modelo de IA, Claude Opus 5.6, hizo esta segunda comparación. Cambió cinco resultados. Un documento más volvió correctamente desde las cuatro aplicaciones, y otro no volvió correctamente desde WordCraft.\n\nEn el propio WordCraft, 5 de los 12 documentos originales se veían igual que en Word. De esos cinco, cuatro también volvieron correctamente. Para esta comprobación usamos un comando de WordCraft que carga las fuentes propias del Mac. Tiene que añadirlo a la barra de herramientas por su cuenta. Siete documentos originales se veían bien en GenOffice Docs en un Mac. Seis volvieron correctamente y el séptimo perdió la edición. De los tres documentos que volvieron correctamente desde Writer, dos también se veían bien en la ventana de Writer en un Mac con las fuentes originales. En el tercero, dos elementos de la lista de comprobación pasaron de la página 10 a la 9. La prueba de apertura independiente en Linux usó fuentes sustitutas. No comprobamos los originales en la ventana de ONLYOFFICE.\n\nEn una comprobación anterior de edición y guardado, usamos la ventana propia de ONLYOFFICE, un script que ejecutó LibreOffice Writer sin abrir una ventana y las herramientas de línea de comandos de WordCraft y GenOffice Docs. En ocasiones, ONLYOFFICE eliminó espacios de los pies de imagen o perdió el vínculo entre un comentario oculto y la página. No hemos probado la escritura colaborativa en ONLYOFFICE ni el asistente de IA de GenOffice Docs.\n\nSolo contamos una opinión para un editor cuando habla específicamente de ese editor o evalúa una función exclusiva. Los comentarios generales sobre la suite ofimática no cuentan. Encontramos 17 opiniones de primera mano sobre GenOffice Docs."
     },
     "cmp:word:row:word-files.note": {
       "h": "28b8d47c0b24",
@@ -917,8 +921,8 @@
       "t": "¿Cuál es la mejor alternativa gratuita a Microsoft Word?"
     },
     "cmp:word:qa[0][1]": {
-      "h": "bd918757c806",
-      "t": "**Empiece con LibreOffice Writer para sus propios documentos.** Tiene más funciones de Word que las otras tres aplicaciones. Para una interfaz familiar, pruebe WordCraft y ONLYOFFICE en paralelo. WordCraft se parece más a Word. En 13 de 22 archivos, WordCraft mantuvo al menos el 95% de las palabras a unos 2 mm de donde las colocó Word. ONLYOFFICE lo consiguió en siete. WordCraft aún está en fase alfa, así que conserve los archivos originales. La edición de servidor de ONLYOFFICE obtuvo una puntuación más alta en una prueba comparativa independiente, y ONLYOFFICE lleva años en el mercado. GenOffice Docs es una buena opción para quienes quieren un asistente de IA en la página."
+      "h": "beca12a362ae",
+      "t": "**Empiece con LibreOffice Writer para sus documentos.** Incluye más funciones de Word de las que comprobamos que las otras tres opciones.\n\nWordCraft fue el que más se pareció a Word y conservó la posición del texto con más frecuencia que ONLYOFFICE en nuestros PDF. Sigue en fase alfa, así que conserve los originales.\n\nONLYOFFICE tiene más trayectoria y su edición de servidor obtuvo una nota más alta en una comparación independiente. Pruebe GenOffice Docs si quiere tener un asistente de IA junto a la página."
     },
     "cmp:word:qa[0][2]": {
       "h": "1a409c1334c5",
@@ -929,8 +933,8 @@
       "t": "¿Se conservarán los cambios registrados?"
     },
     "cmp:word:qa[1][1]": {
-      "h": "599f605b35b3",
-      "t": "**Los cambios registrados que ya existían estaban presentes en las copias guardadas de las cuatro aplicaciones.** Con el control de cambios activado, WordCraft, LibreOffice Writer y ONLYOFFICE registraron nuestra nueva edición. La herramienta de línea de comandos de GenOffice Docs la guardó como texto sin formato. No comprobamos cómo se ven los cambios en Word. Envíe una copia editada a su colega antes de confiar en ella."
+      "h": "a89f2205f58b",
+      "t": "**Los cuatro conservaron los cambios controlados existentes en los archivos que inspeccionamos.** WordCraft, LibreOffice Writer y ONLYOFFICE registraron nuestra nueva edición, pero la herramienta de línea de comandos de GenOffice Docs la guardó como texto sin formato.\n\nNo comprobamos cómo se ven los cambios en Word. Envíe una copia editada a su colega antes de confiar en ella."
     },
     "cmp:word:qa[1][2]": {
       "h": "ec437d91e0e4",
