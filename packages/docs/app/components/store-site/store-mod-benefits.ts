@@ -522,6 +522,29 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "In the Edit menu, choose Fullscreen → Rotate dashboards, or open Fullscreen in the standard header. Select at least two dashboards, choose how long each stays up, and click Start rotation.",
   },
+  "drawdb-copy-join": {
+    intro:
+      "Get the shortest SQL join between two tables in the diagram, including through intermediate tables when needed. You copy the result to use in your own query.",
+    points: [
+      "Builds the FROM and JOIN clauses along the shortest foreign key path between the two tables.",
+      "If several shortest paths tie, choose the foreign key to follow. Parallel keys are listed separately.",
+      "Identifier quoting follows the diagram database.",
+      "If no foreign key path connects the tables, the dialog says so and offers nothing to copy.",
+    ],
+    howTo:
+      "Open Copy join, choose the From table and To table, and pick a foreign key path if asked. Click Copy SQL.",
+  },
+  "drawdb-find-unindexed-keys": {
+    intro:
+      "List foreign keys that lack a matching index, with the child columns and the parent table each one references. An index counts only if it starts with the foreign key columns, in order.",
+    points: [
+      "The header counts the gaps, for example how many of the diagram foreign keys lack a matching index.",
+      "Each gap names the child table and columns to index, and the parent table referenced.",
+      "If every key is covered, the dialog says so. If the diagram has no foreign keys, it says there is nothing to check.",
+    ],
+    howTo:
+      "Open Find unindexed keys to see the list. Create each missing index starting with the listed columns, in the listed order.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
