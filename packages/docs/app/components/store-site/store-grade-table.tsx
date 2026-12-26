@@ -1,6 +1,6 @@
 import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconArrowDown } from "@tabler/icons-react";
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import {
   customizationGrades,
@@ -16,6 +16,7 @@ import { guideScore } from "./store-file-results";
 import { Grade, gradeColors, gradeStatusLabel } from "./store-grade";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
+import { Price } from "./store-price";
 import { GuideQuestion } from "./store-question-columns";
 import {
   appValues,
@@ -314,28 +315,6 @@ const first =
   "px-4 min-[360px]:max-[400px]:px-3 min-[360px]:sticky start-0 z-10 bg-[var(--b-bg-page)] max-sm:border-e max-sm:border-e-[var(--b-border-subtle)] ";
 const line = " border-s border-s-[var(--b-border-subtle)]";
 const above = " border-t border-t-[var(--b-border-subtle)]";
-
-/** Wraps between words and after hyphens, but never inside a price such as “$9.99/mo”. */
-function Price({ label }: { label: string }) {
-  return (
-    <span>
-      {label.split(" ").map((word, i) => (
-        <Fragment key={i}>
-          {i > 0 && " "}
-          {pieces(word).map((piece, at) => (
-            <span key={at} className="whitespace-nowrap">
-              {piece}
-            </span>
-          ))}
-        </Fragment>
-      ))}
-    </span>
-  );
-}
-
-function pieces(word: string) {
-  return /\d/.test(word) ? [word] : (word.match(/[^-]*-|[^-]+/g) ?? []);
-}
 
 function Row({
   product,

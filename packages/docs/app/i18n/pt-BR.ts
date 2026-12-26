@@ -4494,6 +4494,16 @@ const ptBR = {
   },
   prices: {
     heading: "Quanto custa?",
+    free: "Grátis",
+    freeTier: "Plano grátis",
+    freeNonCommercial: "Grátis para uso não comercial",
+    freeAppHosted: "App grátis com 10 GB de hospedagem grátis",
+    freeServerExtra: "Software grátis, servidor à parte",
+    includedWithMac: "Incluído no Mac",
+    unavailable: "Indisponível",
+    perMonth: "{{price}} por mês",
+    perYear: "{{price}} por ano",
+    once: "{{price}} uma única vez",
   },
   features: {
     showAllFeatures: "Mostrar todos os {{count}} recursos",

@@ -4404,6 +4404,16 @@ const arSA = {
   },
   prices: {
     heading: "كم تكلفته؟",
+    free: "مجاني",
+    freeTier: "خطة مجانية",
+    freeNonCommercial: "مجاني للاستخدام غير التجاري",
+    freeAppHosted: "تطبيق مجاني مع استضافة 10 GB مجانًا",
+    freeServerExtra: "برنامج مجاني والخادم بتكلفة إضافية",
+    includedWithMac: "مضمّن مع Mac",
+    unavailable: "غير متاح",
+    perMonth: "{{price}} شهريًا",
+    perYear: "{{price}} سنويًا",
+    once: "{{price}} مرة واحدة",
   },
   features: {
     showAllFeatures: "إظهار جميع الميزات ({{count}})",

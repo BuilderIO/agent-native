@@ -19,6 +19,7 @@ import type { GradedProduct } from "./store-grade-table";
 import { Highlights } from "./store-highlights";
 import { StoreActions } from "./store-open";
 import { creditText } from "./store-picture-credit";
+import { Price } from "./store-price";
 import { featuresText, weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 import { SwitchingAnswer } from "./store-switching";
@@ -367,10 +368,10 @@ export function Prices({
                     />
                   )}
                 {free ? (
-                  price.label
+                  <Price label={price.label} />
                 ) : (
                   <a className="underline! underline-offset-4" href={price.url}>
-                    {price.label}
+                    <Price label={price.label} />
                   </a>
                 )}
               </dd>

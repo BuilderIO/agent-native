@@ -4520,6 +4520,16 @@ const deDE = {
   },
   prices: {
     heading: "Was kostet es?",
+    free: "Kostenlos",
+    freeTier: "Gratis-Tarif",
+    freeNonCommercial: "Kostenlos für nicht kommerzielle Nutzung",
+    freeAppHosted: "Kostenlose App, 10 GB Hosting gratis",
+    freeServerExtra: "Kostenlose Software, Server extra",
+    includedWithMac: "Bei Mac dabei",
+    unavailable: "Nicht erhältlich",
+    perMonth: "{{price}} pro Monat",
+    perYear: "{{price}} pro Jahr",
+    once: "{{price}} einmalig",
   },
   features: {
     showAllFeatures: "Alle {{count}} Funktionen anzeigen",

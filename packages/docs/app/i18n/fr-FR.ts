@@ -4541,6 +4541,16 @@ const frFR = {
   },
   prices: {
     heading: "Combien ça coûte ?",
+    free: "Gratuit",
+    freeTier: "Offre gratuite",
+    freeNonCommercial: "Gratuit pour un usage non commercial",
+    freeAppHosted: "App gratuite, 10 Go hébergés gratuitement",
+    freeServerExtra: "Logiciel gratuit, serveur en supplément",
+    includedWithMac: "Inclus avec Mac",
+    unavailable: "Indisponible",
+    perMonth: "{{price}} par mois",
+    perYear: "{{price}} par an",
+    once: "{{price}} une seule fois",
   },
   features: {
     showAllFeatures: "Afficher les {{count}} fonctionnalités",

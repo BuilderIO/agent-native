@@ -4385,6 +4385,16 @@ const hiIN = {
   },
   prices: {
     heading: "इसकी कीमत क्या है?",
+    free: "मुफ़्त",
+    freeTier: "मुफ़्त प्लान",
+    freeNonCommercial: "गैर-व्यावसायिक इस्तेमाल के लिए मुफ़्त",
+    freeAppHosted: "मुफ़्त ऐप, 10 GB होस्टिंग मुफ़्त",
+    freeServerExtra: "मुफ़्त सॉफ़्टवेयर, सर्वर का खर्च अलग",
+    includedWithMac: "Mac के साथ शामिल",
+    unavailable: "उपलब्ध नहीं",
+    perMonth: "{{price}} प्रति माह",
+    perYear: "{{price}} प्रति वर्ष",
+    once: "{{price}} एक बार",
   },
   features: {
     showAllFeatures: "सभी {{count}} सुविधाएँ दिखाएँ",

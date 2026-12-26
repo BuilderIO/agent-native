@@ -4458,6 +4458,16 @@ const jaJP = {
   },
   prices: {
     heading: "料金はいくらですか？",
+    free: "無料",
+    freeTier: "無料プランあり",
+    freeNonCommercial: "非営利目的は無料",
+    freeAppHosted: "アプリは無料、ホスティングは 10 GB まで無料",
+    freeServerExtra: "ソフトウェアは無料、サーバーは別料金",
+    includedWithMac: "Macに付属",
+    unavailable: "入手できません",
+    perMonth: "月額 {{price}}",
+    perYear: "年額 {{price}}",
+    once: "買い切り {{price}}",
   },
   features: {
     showAllFeatures: "{{count}} 件の機能をすべて表示",
