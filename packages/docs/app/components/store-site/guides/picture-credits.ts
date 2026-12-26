@@ -678,8 +678,6 @@ note(
   "/store-preview/guides/graphviz-review/picture-graphviz-clip.webp",
   "/store-preview/guides/graphviz-review/network-graphviz-clip.mp4",
   "/store-preview/guides/graphviz-review/network-graphviz-clip.webp",
-  "/store-preview/mods/figcraft-check-tap-zones.mp4",
-  "/store-preview/mods/figcraft-check-tap-zones-result.webp",
   "/store-preview/mods/wordcraft-find-repeats.mp4",
   "/store-preview/mods/wordcraft-find-repeats-result.webp",
   "/store-preview/mods/openpencil-remap-fonts.mp4",
