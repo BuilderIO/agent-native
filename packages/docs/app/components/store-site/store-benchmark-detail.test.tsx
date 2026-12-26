@@ -400,16 +400,21 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     expect(html).toContain(original + " User feedback ");
     expect(html).toContain(original + " · User feedback · ");
     const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
-    // oracle-change: At 20 reports the product links to feedback even without a grade.
+    // oracle-change: Count feedback letters separately from links to ungraded reports.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
     const editor = original === "Visual Studio Code";
-    // oracle-change: VS Code (OSS) has 40 reports and its first feedback grade.
-    expect(graded).toHaveLength(editor ? 3 : 2);
+    // oracle-change: Cursor and GIMP now show their own feedback grades.
+    expect(graded).toHaveLength(editor ? 4 : 3);
     expect(new Set(panels.map((panel) => panel[1]))).toEqual(
       new Set(
         editor
-          ? ["reports-original", "reports-zed", "reports-code-server"]
-          : ["reports-original", "reports-photocraft"],
+          ? [
+              "reports-original",
+              "reports-zed",
+              "reports-code-server",
+              "reports-cursor",
+            ]
+          : ["reports-original", "reports-photocraft", "reports-gimp"],
       ),
     );
     for (const panel of panels) expect(html).toContain('id="' + panel[1] + '"');
