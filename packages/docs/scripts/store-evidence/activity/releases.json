@@ -310,6 +310,11 @@
     "counted": 12,
     "released": 2
   },
+  "GIMP": {
+    "source": "https://www.gimp.org/news/",
+    "counted": 12,
+    "released": 5
+  },
   "Gmail": {
     "source": "https://workspaceupdates.googleblog.com/search/label/Gmail",
     "counted": 12,
@@ -386,6 +391,11 @@
     "source": "https://github.com/immich-app/immich/releases",
     "counted": 12,
     "released": 9
+  },
+  "Inkscape": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/master/Casks/i/inkscape.rb",
+    "counted": 12,
+    "released": 2
   },
   "InvokeAI": {
     "source": "https://github.com/invoke-ai/InvokeAI/releases",
@@ -644,6 +654,11 @@
     "source": "https://qcad.org/en/changelog/",
     "counted": 12,
     "released": 8
+  },
+  "RawTherapee": {
+    "source": "https://github.com/RawTherapee/RawTherapee/releases",
+    "counted": 12,
+    "released": 1
   },
   "RustyFiles": {
     "source": "https://github.com/gelenmedya/rustyfiles/releases",
