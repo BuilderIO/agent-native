@@ -40,6 +40,7 @@ export const typoraAlternatives: AlternativesGuide = {
         "**A folder of chapters stays separate.** Typora’s guide shows how to search the folder. The request to export all the chapters as one document is still open.",
         "**Connecting Zotero takes extra setup.** Typora has no built-in link. A free add-on calls for a separate plugin system and Better BibTeX in Zotero. We haven’t tried it.",
         "**Count the columns before editing a table.** In Typora’s free trial on a Mac, editing a cell and saving erased text in a row with more cells than headings. Editing the paragraph below the table left the extra text alone.",
+        "**Replace All can miss some matches.** In our test document with 5,149 matches, Typora’s Replace All left 118 unchanged until we ran it a second time. Zettlr changed them all in one go.",
       ],
       quotes: [
         {
