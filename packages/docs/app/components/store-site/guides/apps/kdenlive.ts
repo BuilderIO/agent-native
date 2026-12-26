@@ -76,7 +76,7 @@ export const kdenlive: AppGuide = {
   headline: "How does Kdenlive feel next to Premiere Pro?",
   body: "**Like Premiere Pro, Kdenlive has separate workspaces for different jobs.** You can move from sorting footage to cutting, mixing sound and grading color within the same project.",
   result:
-    "Kdenlive’s manual covers the tools you reach for all day: ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences. It says you can switch cameras while the footage plays, by clicking a picture or pressing a number. We haven’t spent long days editing in it. We’ve only looked at finished short films in Kdenlive on a Mac.",
+    "Kdenlive’s manual covers the tools you reach for all day: ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences. It says you can switch cameras while the footage plays, by clicking a picture or pressing a number. We haven’t spent long days editing in it. We’ve opened finished short films and moved individual cuts in Kdenlive on a Mac.",
   snag: "Older tutorials can send you to the wrong place, because Kdenlive reorganized its menus in December 2025. Look for one made since then. If you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first.",
   comparison: "Features",
   tradeoff:

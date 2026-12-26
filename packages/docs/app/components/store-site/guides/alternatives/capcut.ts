@@ -173,7 +173,7 @@ export const capcutAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Check the last line before exporting.** Subtitles longer than the film can keep playing over a black screen after the last shot.",
-          "**Plan to build your first layout yourself.** Concat’s template gallery starts empty. You can save your own project as a template, but we haven’t tried reusing one.",
+          "**Plan to build your first layout yourself.** On a Mac, Concat showed an empty template gallery. You can save your own project as a template, but we haven’t tried reusing one.",
           "**Check your device first.** Concat’s guide lists Android for phones and says there’s no current iPhone build.",
         ],
         quotes: [
@@ -466,7 +466,7 @@ export const capcutAlternatives: AlternativesGuide = {
           "**Keep captions editable.** In FilmCraft’s Mac app, we corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
         ],
         bad: [
-          "**Check any rough cut you import.** FilmCraft’s makers call it an alpha. In its web edition, the clips were missing from all 12 timelines we exported from Premiere. Its command-line tool did open a Kdenlive timeline with the clips in place. Check the clips, titles and transitions before you continue editing.",
+          "**Check any rough cut you import.** FilmCraft’s makers call it an alpha. Its web edition opened all 12 timelines we exported from Premiere but couldn’t link the footage. Its command-line tool did open a Kdenlive timeline with the clips in place. Check the clips, titles and transitions before you continue editing.",
           "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is disabled in version 0.21.1.",
           "**Keep a copy of your titles.** We saved an edit as XML and AAF with FilmCraft’s command-line tool. When we reopened both files there, the title was missing.",
         ],

@@ -287,7 +287,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           "**You can burn captions into the picture.** In FilmCraft’s web edition, exported MP4 and MOV files kept both the words and the sound.",
         ],
         bad: [
-          "**Check the clips before taking over an edit.** FilmCraft’s makers call it an alpha. In its web edition, the clips were missing from all 12 timelines we exported from Premiere.",
+          "**Check the clips before taking over an edit.** FilmCraft’s makers call it an alpha. Its web edition opened all 12 timelines we exported from Premiere but couldn’t link the footage.",
           "**There are no automatic captions yet.** FilmCraft 0.21.1 can’t turn speech into text. Its makers describe automatic transcription in later test builds.",
           "**Effects that rely on plug-ins stay behind.** The makers say this release can’t load VST3, Audio Units or OpenFX plug-ins, so keep a finished copy of any shot that depends on one.",
         ],
