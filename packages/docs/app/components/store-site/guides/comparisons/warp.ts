@@ -156,7 +156,7 @@ export const warp: GuideData = {
     ],
   },
   gridIntro:
-    "Terminals differ in how they handle output once a command has run. **Do you want boxes around commands, a plain shell, or settings you can click through?**",
+    "**A viewable link to your output is the loss neither alternative covers.** Ghostty can save output to a file.\n\niTerm2 lets you select one command’s output or send a link that invites someone else to run the command. Ghostty and iTerm2 do not give every command Warp’s block and text box.\n\nIf you mostly run short commands, you may not notice. If you spend your day passing results to other people, you will.",
   feedback: [
     {
       name: "Warp",

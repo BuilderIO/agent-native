@@ -9,7 +9,7 @@ export const t3: AppGuide = {
   description:
     "T3 Code brings your coding agents into one inbox. You can follow their work from your phone, but your computer has to stay on.",
   intro:
-    "T3 Code is a free inbox for coding agents, with phone apps to check in from away. **Can one inbox keep several agent jobs moving without a hosted service?**",
+    "T3 Code is a free inbox for coding agents, with phone apps to check in from away. At stake is **keeping several agent jobs moving from one inbox, with no hosted service**.",
   verdict: {
     intro:
       "**T3 Code is a good fit if you juggle several coding jobs and want to know which one needs an answer.** A busy conversation drops out of the way and comes back when the agent finishes or has a question. If you’re moving from Conductor, check where each agent will edit files.\n\nT3 Code starts in your existing project unless you choose a separate copy.",

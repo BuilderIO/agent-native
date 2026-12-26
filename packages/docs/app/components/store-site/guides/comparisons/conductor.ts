@@ -152,7 +152,7 @@ export const conductor: GuideData = {
     ],
   },
   gridIntro:
-    "Three apps put coding agents to work, each with its own way of keeping tasks apart. **Which way of juggling several agents fits how you work?**",
+    "**The main loss is Conductor Cloud.** With a Pro plan, your agents work on a hosted computer.\n\nPro users can share a workspace with each other. Live teamwork needs a Team plan, which is invite-only for now.\n\nNeither T3 Code nor Emdash runs agents on a hosted computer for you. Both need a machine of your own that stays on.\n\nIf you only run agents on your own machines, T3 Code covers nearly everything for free, and Emdash matches Conductor’s automatic separate copies.",
   feedback: [
     {
       name: "Conductor",
