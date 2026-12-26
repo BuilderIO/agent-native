@@ -1020,11 +1020,6 @@ export const gradeReasons: Partial<
           "We haven’t timed draw.io on the same diagrams as Lucidchart.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified enough firsthand reports to grade draw.io.",
-        status: "Too few reports",
-      },
     },
     drawDB: {
       "User feedback": {
