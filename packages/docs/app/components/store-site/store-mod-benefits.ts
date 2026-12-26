@@ -1436,9 +1436,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "hyperframes-linked-narration": {
     intro:
       "Audition a new take for a spoken line, then replace its caption and audio together. One Undo restores the caption and audio together.",
-    points: [
-      "Takes that run past the next cue or the end of the composition are blocked, with the overrun shown in seconds.",
-      "Pick a .wav, .mp3, .m4a, .ogg or .webm file, and choose another file if it conflicts with an existing take.",
+        points: [
+      "Takes that run past the next cue or the end of the composition are blocked, with the overrun shown in seconds, so you choose a shorter take before anything is replaced.",
+      "You pick a .wav, .mp3, .m4a, .ogg or .webm file, and choose another file if it conflicts with an existing take.",
       "Word timings under Estimated word timings are a proportional estimate, not a measured alignment.",
       "Only the selected cue changes, so neighboring clips and other assets stay as they are.",
     ],
@@ -1557,8 +1557,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "hyperframes-zoom-clicks": {
     intro:
       "Turn a recording click log into zoom keyframes that move in on each clicked control. You supply the log in a set format, and existing position, scale or rotation edits on the recording must be removed first.",
-    points: [
-      "Accept a JSON array with numeric time, x and y fields, or a CSV with header time,x,y, up to 20,000 rows.",
+        points: [
+      "You supply a JSON array with numeric time, x and y fields, or a CSV with header time,x,y, up to 20,000 rows.",
       "Times are seconds from the start of the original recording and coordinates are pixels from its top-left corner; trimmed or retimed clips use their visible source range.",
       "Rapid clicks within 0.85 seconds share one zoom centered on the first click, and clicks outside the visible range are skipped.",
       "Studio Undo removes the whole import in one step.",

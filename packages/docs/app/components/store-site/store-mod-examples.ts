@@ -169,14 +169,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Your pins read teal, indigo, red, but indigo 6366F1 is now the main brand color. Shift+click its pin and the order becomes indigo, teal, red. A plain click would only apply it. The grid holds 24 pins, so pinning a 25th drops the last one.",
   },
-    "hyperframes-linked-narration": {
-    intro:
-      "Replace a spoken line and its caption together, with one Undo for both.",
-    heading: "Fit a correction between two cues", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Suppose a line starts at 00:12 and the next one starts at 00:15. A four-second take would overlap the next cue by a second. Trim the lead-in or record a shorter line, then listen across the transition to catch a clipped final word.",
-  },
-  "lightcraft-blink-compare": {
+      "lightcraft-blink-compare": {
     intro:
       "Blink compare alternates your Select and Candidate in one pane at the same pan and zoom, so small differences catch your eye.",
     heading: "Judge focus at 100% while the shots alternate", // i18n-ignore: English exercise, gated by modExample.
