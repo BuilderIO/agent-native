@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -330,6 +331,69 @@ it("opens a grade panel on the first tap and follows the link on the second", ()
   tap();
   fireEvent.keyDown(document, { key: "Escape" });
   expect(link.getAttribute("aria-expanded")).toBe("false");
+});
+
+it("keeps the open grade panel when the page scrolls under a resting mouse", () => {
+  vi.useFakeTimers();
+  onTestFinished(() => void vi.useRealTimers());
+  Object.assign(HTMLElement.prototype, {
+    showPopover: vi.fn(),
+    hidePopover: vi.fn(),
+  });
+  render(
+    ["Overall", "Performance"].map((label) => (
+      <GradeLink
+        key={label}
+        name="App"
+        label={label}
+        href="#scoring"
+        go="See"
+        panel="Why"
+      >
+        D
+      </GradeLink>
+    )),
+  );
+  const overall = screen.getByRole("link", { name: /Overall/ });
+  const speed = screen.getByRole("link", { name: /Performance/ });
+  const open = () =>
+    [overall, speed].map((link) => link.getAttribute("aria-expanded"));
+  const wait = () => act(() => void vi.advanceTimersByTime(500));
+  const mouse = { pointerType: "mouse" };
+  fireEvent.pointerDown(speed, { pointerType: "touch" });
+  fireEvent.click(speed);
+  expect(open()).toEqual(["false", "true"]);
+  // A scroll enters and leaves the grades it slides past, without a move.
+  fireEvent.pointerOver(overall, mouse);
+  wait();
+  expect(open()).toEqual(["false", "true"]);
+  fireEvent.pointerOut(overall, { ...mouse, relatedTarget: speed });
+  fireEvent.pointerOver(speed, { ...mouse, relatedTarget: overall });
+  fireEvent.pointerOut(speed, { ...mouse, relatedTarget: document.body });
+  wait();
+  expect(open()).toEqual(["false", "true"]);
+  // Moving the mouse still opens a panel, and leaving closes it.
+  fireEvent.pointerMove(overall, mouse);
+  wait();
+  expect(open()).toEqual(["true", "false"]);
+  fireEvent.pointerOut(overall, { ...mouse, relatedTarget: document.body });
+  wait();
+  expect(open()).toEqual(["false", "false"]);
+  // A tap right after the mouse reached another grade keeps its own panel.
+  fireEvent.pointerMove(overall, mouse);
+  fireEvent.pointerDown(speed, { pointerType: "touch" });
+  fireEvent.click(speed);
+  wait();
+  expect(open()).toEqual(["false", "true"]);
+  // Coming back with the mouse opens the other panel, and a tap replaces it.
+  fireEvent.pointerOut(overall, { ...mouse, relatedTarget: document.body });
+  fireEvent.pointerMove(overall, mouse);
+  wait();
+  expect(open()).toEqual(["true", "false"]);
+  fireEvent.pointerDown(speed, { pointerType: "touch" });
+  fireEvent.click(speed);
+  wait();
+  expect(open()).toEqual(["false", "true"]);
 });
 
 it.each([

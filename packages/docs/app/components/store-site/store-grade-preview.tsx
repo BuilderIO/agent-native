@@ -108,6 +108,8 @@ function list(items: string[]) {
 
 // Only one panel is open at a time.
 let closeCurrent: (() => void) | undefined;
+// A grade the mouse has just reached, whose panel is about to open.
+let pendingHover: ReturnType<typeof setTimeout> | undefined;
 
 /**
  * A grade that links to its part of the page. A short hover or Tab shows the
@@ -140,6 +142,7 @@ export function GradeLink({
   const anchor = useRef<HTMLAnchorElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const touch = useRef(false);
+  const hovering = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => {
@@ -188,14 +191,24 @@ export function GradeLink({
   const later = (next: boolean) => {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setOpen(next), 120);
+    if (next) pendingHover = timer.current;
   };
+  // Tab or a tap wins over a hover that hasn't opened its panel yet.
+  const show = () => {
+    clearTimeout(pendingHover);
+    setOpen(true);
+  };
+  // Scrolling can slide a grade under a resting mouse. That enters it without
+  // a move, so only a move counts, and the panel opened by Tab or a tap stays.
   const mouse = (next: boolean) => (event: React.PointerEvent) => {
-    if (event.pointerType === "mouse") later(next);
+    if (event.pointerType !== "mouse" || hovering.current === next) return;
+    hovering.current = next;
+    later(next);
   };
   return (
     <div
       className="contents"
-      onPointerEnter={mouse(true)}
+      onPointerMove={mouse(true)}
       onPointerLeave={mouse(false)}
     >
       <a
@@ -209,7 +222,7 @@ export function GradeLink({
         }}
         onFocus={(event) => {
           if (!touch.current && event.currentTarget.matches(":focus-visible"))
-            setOpen(true);
+            show();
         }}
         onBlur={({ relatedTarget }) => {
           if (!box.current?.contains(relatedTarget)) later(false);
@@ -218,7 +231,7 @@ export function GradeLink({
           clearTimeout(timer.current);
           if (touch.current && !open) {
             event.preventDefault();
-            setOpen(true);
+            show();
           } else setOpen(false);
           touch.current = false;
         }}
