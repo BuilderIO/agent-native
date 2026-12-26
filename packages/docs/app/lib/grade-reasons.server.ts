@@ -794,7 +794,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "In our trial, Immich reported all 520 photos uploaded, but all 17 visible thumbnails showed errors when we reloaded the album immediately. Reloading after Immich finished making the thumbnails worked. We couldn’t tell from the upload count when the album was ready.",
+          "In our trial, Immich uploaded all 520 photos, but the album showed errors until we reloaded it after Immich finished making the thumbnails. We couldn’t compare upload speeds because the self-hosted Ente server didn’t accept the whole batch.",
         status: "Not graded",
       },
     },
@@ -806,7 +806,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We planned to compare Ente Photos with Immich, but we couldn’t tell when the album was ready in Immich. Without a fair finish for one of the three tasks, we didn’t time either app.",
+          "In one untimed trial, a self-hosted Ente server with the default rate limit accepted 400 of 520 photos in one batch. It refused the other 120 as too many requests. The web app’s code marks those uploads as failed and retries them only when asked. We couldn’t compare upload speeds with Immich.",
         status: "Not graded",
       },
     },
@@ -2210,14 +2210,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "In our trial, Immich reported all 520 photos uploaded, but all 17 visible thumbnails showed errors when we reloaded the album immediately. Reloading after Immich finished making the thumbnails worked. We couldn’t tell from the upload count when the album was ready.",
+          "In our trial, Immich uploaded all 520 photos, but the album showed errors until we reloaded it after Immich finished making the thumbnails. We couldn’t compare upload speeds because the self-hosted Ente server didn’t accept the whole batch.",
         status: "Not graded",
       },
     },
     "Ente Photos": {
       Performance: {
         sentence:
-          "We planned to compare Ente Photos with Immich, but we couldn’t tell when the album was ready in Immich. Without a fair finish for one of the three tasks, we didn’t time either app.",
+          "In one untimed trial, a self-hosted Ente server with the default rate limit accepted 400 of 520 photos in one batch. It refused the other 120 as too many requests. The web app’s code marks those uploads as failed and retries them only when asked. We couldn’t compare upload speeds with Immich.",
         status: "Not graded",
       },
     },
