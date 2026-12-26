@@ -87,8 +87,8 @@
       "en": "What changed when Cursor became Grok Build?"
     },
     "alt:cursor:orig.rev.qa[0].a": {
-      "h": "8b79d1c2a240",
-      "en": "**Not much, according to its makers.** SpaceX bought Cursor in August 2026, and it became Grok Build on November 30. The makers say the core app works as it did before. We call it Cursor here because that’s the name most people know."
+      "h": "526b4c1fd583",
+      "en": "**Not much, according to its makers.** The core app works as it did before the rename. We call it Cursor here because that’s the name most people know."
     },
     "alt:cursor:orig.rev.qa[0].sources[0]": {
       "h": "9b74160c4e98",

@@ -190,22 +190,6 @@
       "h": "6c0e060cf59d",
       "en": "Setting up Zotero"
     },
-    "rev:zettlr:story:chapters-in-zettlr.heading": {
-      "h": "998bb04d16cc",
-      "en": "Can Zettlr turn chapters into one document?"
-    },
-    "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "20d17ea8e482",
-      "en": "**Zettlr’s guide describes how to make a book from a folder of chapters.** Choose the files and their order in a project.\n\nYou can leave out notes and earlier drafts even if they’re in the same folder. If you rename a chapter or add one, update the list yourself.\n\nWe looked at the export window on a Mac but didn’t export a finished book. Typora users have asked for a way to combine files, and the request is still open."
-    },
-    "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
-      "h": "6b5b7b1870dd",
-      "en": "Zettlr in Preview with four chapters on the left and the open chapter’s table of contents on the right"
-    },
-    "rev:zettlr:story:chapters-in-zettlr.credit[0]": {
-      "h": "fe8e421e0918",
-      "en": "How to set up a project in Zettlr"
-    },
     "rev:zettlr:story:notes-in-zettlr.heading": {
       "h": "a4b220dd5433",
       "en": "Can I link and search my notes in Zettlr?"
@@ -249,6 +233,22 @@
     "rev:zettlr:story:notes-in-zettlr.credit[7]": {
       "h": "4273eadb71ce",
       "en": "Crashes when a file changes"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.heading": {
+      "h": "998bb04d16cc",
+      "en": "Can Zettlr turn chapters into one document?"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.body": {
+      "h": "20d17ea8e482",
+      "en": "**Zettlr’s guide describes how to make a book from a folder of chapters.** Choose the files and their order in a project.\n\nYou can leave out notes and earlier drafts even if they’re in the same folder. If you rename a chapter or add one, update the list yourself.\n\nWe looked at the export window on a Mac but didn’t export a finished book. Typora users have asked for a way to combine files, and the request is still open."
+    },
+    "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "en": "Zettlr in Preview with four chapters on the left and the open chapter’s table of contents on the right"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "en": "How to set up a project in Zettlr"
     },
     "rev:zettlr:story:learning-zettlr.heading": {
       "h": "efbdaf0dedce",

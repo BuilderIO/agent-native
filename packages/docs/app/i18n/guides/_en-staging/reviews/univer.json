@@ -27,8 +27,8 @@
       "en": "Will Univer Sheets feel familiar after Excel?"
     },
     "rev:univer:body": {
-      "h": "e1fc0754b7c0",
-      "en": "For a list or a budget, **the free edition includes a formula engine, sorting and filters**. You can also add comments and use color rules to highlight cells."
+      "h": "6610bcc9a3ad",
+      "en": "**Excel users will recognize the formula bar, filters and cell formatting.** You can also sort a list, add comments and use color rules to highlight cells."
     },
     "rev:univer:result": {
       "h": "6a7def53de66",
@@ -59,8 +59,8 @@
       "en": "Univer Sheets embeds a free spreadsheet in your own web app, with formulas, sorting, filtering, comments and color rules. Excel files, charts and live editing are paid features, from $99 a month."
     },
     "rev:univer:v.intro": {
-      "h": "f1db46ee934c",
-      "en": "**Choose Univer Sheets to build an Excel-style price list or order form into your app.** The free tools cover formulas and filters, but Excel files require a commercial plan starting at $99 a month."
+      "h": "15e9c5a3e928",
+      "en": "**Univer Sheets is a free spreadsheet editor developers can build into an app.** It suits price lists, quotes and order forms, but opening and saving Excel files requires a commercial plan starting at $99 a month."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -87,18 +87,22 @@
       "en": "**Saving is your job.** Univer Sheets doesn’t store anything until a developer adds that. The Agent-Native version does save your sheet, but only on that computer."
     },
     "rev:univer:method[0][0]": {
+      "h": "866cd942744b",
+      "en": "The phone report concerns Univer 1.0.4. The embedded page looks different from the version offered in Apps & Mods. All nine formulas in the separate check gave the expected results."
+    },
+    "rev:univer:method[1][0]": {
       "h": "aa002ef2757e",
       "en": "Excel is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
-    "rev:univer:method[1][0]": {
+    "rev:univer:method[2][0]": {
       "h": "9e68834c0bef",
       "en": "Homebrew lists a new version of Excel for Mac in each of the 12 months we checked."
     },
-    "rev:univer:method[2][0]": {
+    "rev:univer:method[3][0]": {
       "h": "3d205bef6aba",
       "en": "We checked Univer’s feature list, prices and documentation for the open-source edition and the paid tools. The Quick pivot details come from the mod’s notes, the phone problem from a public bug report and the way the Agent-Native version saves from its listing. A script used the free version of Univer Sheets, 1.6.3, in a browser. On a made-up list of 24 sales, it typed nine formulas, sorted the list and deleted filtered rows. It opened a comment and typed a draft, but didn’t post it. It also changed one number in a sample quote on a web page we made. We didn’t test the paid version or large sheets. In the Agent-Native version, we tried date and currency formats, a fill color and a border on December 24. We put together Univer Sheets 1.6.3 from its maker’s free packages and opened every menu. Nothing there opens or saves an Excel file. We checked in two runs, because the first one missed four small arrows. We didn’t try keyboard shortcuts, side panels or dropping a file on the sheet. The version you install with Get has four more free parts. We didn’t try Excel files in that one, but we searched the code its maker publishes for the same version and found no way to open or save Excel files there."
     },
-    "rev:univer:method[3][0]": {
+    "rev:univer:method[4][0]": {
       "h": "d4654af9e80b",
       "en": "Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change."
     },
@@ -159,20 +163,24 @@
       "en": "Univer Sheets doesn’t store anything until a developer adds that. Decide where changes are saved before customers use it."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "d65d2998674c",
-      "en": "Is Univer Sheets good for quotes and budgets?"
+      "h": "c0e0e8356268",
+      "en": "Can I build a quoting tool?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
-      "h": "b0261079c720",
-      "en": "**Univer is a good fit for a quoting tool on your website.** A furniture seller can keep the line items in a spreadsheet and show the price and deposit beside it. In our example, the total is $3,140 and the 30% deposit is $942."
+      "h": "eb2e16818277",
+      "en": "**Univer can put an editable price list beside a quote on your website.** In our furniture example the items total $3,140, with a 30% deposit of $942."
     },
     "rev:univer:story:in-your-own-page.b[1].img[0].alt": {
       "h": "a2076cf24c31",
       "en": "A furniture quote with line items in Univer Sheets and a $3,140 total, a $942 deposit and a Send quote button beside the sheet"
     },
     "rev:univer:story:in-your-own-page.b[2].t[0]": {
-      "h": "141b62137ce5",
-      "en": "Your developer still has to provide storage. The Send quote button belongs to our example page. We didn’t test sending a quote. For a personal budget, GridCraft is less work and opens Excel files for free."
+      "h": "e19e99782e54",
+      "en": "A developer still needs to add storage. The Send quote button belongs to our example page, and we didn’t try sending anything."
+    },
+    "rev:univer:story:in-your-own-page.b[3].t[0]": {
+      "h": "22e947aff5b9",
+      "en": "For a personal budget, GridCraft takes less setup and opens Excel files for free."
     },
     "rev:univer:story:in-your-own-page.credit[0]": {
       "h": "c707ee4ecc24",
@@ -186,65 +194,21 @@
       "h": "cdb4ee2aea69",
       "en": "."
     },
-    "rev:univer:story:formulas.heading": {
-      "h": "0877f17a30b9",
-      "en": "Can I rely on Univer for everyday calculations?"
-    },
-    "rev:univer:story:formulas.b[0].t[0]": {
-      "h": "972f53e81ace",
-      "en": "**The free edition covers ordinary totals and price lookups.** In our bird count, the Annual column adds up the four seasons for each place. That makes it easy to compare locations."
-    },
-    "rev:univer:story:formulas.b[1].img[0].alt": {
-      "h": "3b79e8f7175d",
-      "en": "Bird counts by place and season on our Univer Sheets test page, with =SUM(B2:E2) in the Annual column"
-    },
-    "rev:univer:story:formulas.b[2].t[0]": {
-      "h": "90e07004d254",
-      "en": "The version in Apps & Mods looks a little different. In a separate test, XLOOKUP and FILTER worked, as did the other seven formulas we tried. When we changed a quantity, the total updated. Check Univer’s list of supported formulas if you rely on a particular Excel function."
-    },
-    "rev:univer:story:formulas.credit[0]": {
-      "h": "c707ee4ecc24",
-      "en": "Source: "
-    },
-    "rev:univer:story:formulas.credit[1]": {
-      "h": "70187e2866ec",
-      "en": "Univer’s formula documentation"
-    },
-    "rev:univer:story:formulas.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "en": "."
-    },
-    "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "en": "Is Univer useful for sales reports?"
-    },
-    "rev:univer:story:filters.b[0].t[0]": {
-      "h": "6cf06d5d48c3",
-      "en": "**The free edition works well for comparing orders and checking regional totals.** Orange bars make the biggest orders stand out. The same sheet shows 22,574 in sales overall and 9,698 in the South."
-    },
-    "rev:univer:story:filters.b[1].img[0].alt": {
-      "h": "046c14e2c86c",
-      "en": "Sales with orange bars in the Total column and separate totals for all sales and the South"
-    },
-    "rev:univer:story:filters.b[2].t[0]": {
-      "h": "4929b4777f28",
-      "en": "A region filter narrows the list to the orders behind the figures. Here, just three sales in the West remain in view."
-    },
-    "rev:univer:story:filters.b[3].img[0].alt": {
-      "h": "bf00f6ad7262",
-      "en": "A sales list in Univer Sheets filtered to three rows from the West region"
-    },
-    "rev:univer:story:filters.b[4].t[0]": {
-      "h": "27fbbb2928d4",
-      "en": "SUMIF can give you a regional total for free. If you need a PivotTable or a chart for a monthly meeting, Univer charges for both."
-    },
     "rev:univer:story:what-costs-extra.heading": {
       "h": "2e50b98ff382",
       "en": "What does Univer Sheets charge for?"
     },
     "rev:univer:story:what-costs-extra.b[0].t[0]": {
-      "h": "74d8c292ec35",
-      "en": "**Much of what Excel users expect.** Univer lists Excel files, charts, PivotTables, printing, version history and live editing as commercial features. It starts at $99 a month, or $1,000 a year. The price depends on how many people edit together and how many files you export, not on how many people use your app.\n\nDevelopers can try those tools for free while they build, with up to three live connections and ten watermark-free exports a month. For a simple summary without paying, Apps & Mods has a free mod called Quick pivot. It makes a one-time copy, so run it again when your numbers change."
+      "h": "7d0e2a7a134b",
+      "en": "**Univer charges for Excel files, charts, PivotTables, printing, version history and live editing.** Plans start at $99 a month or $1,000 a year."
+    },
+    "rev:univer:story:what-costs-extra.b[1].t[0]": {
+      "h": "b7a482c5d56a",
+      "en": "Pricing depends on simultaneous editors and file exports, not the size of your audience. During development, you can try the tools with up to three live connections and ten watermark-free exports a month."
+    },
+    "rev:univer:story:what-costs-extra.b[2].t[0]": {
+      "h": "4b4e74ff1c8a",
+      "en": "For a simple summary, the free Quick pivot mod makes a one-time copy of the totals. Run it again when the numbers change."
     },
     "rev:univer:story:what-costs-extra.credit[0]": {
       "h": "949b2bad4e06",
@@ -265,6 +229,58 @@
     "rev:univer:story:what-costs-extra.credit[4]": {
       "h": "cdb4ee2aea69",
       "en": "."
+    },
+    "rev:univer:story:formulas.heading": {
+      "h": "470375676f3d",
+      "en": "Which formulas can I use?"
+    },
+    "rev:univer:story:formulas.b[0].t[0]": {
+      "h": "a0c246b07701",
+      "en": "**The free tools cover totals and price lookups.** In our bird count, the Annual column adds the four seasons so you can compare places."
+    },
+    "rev:univer:story:formulas.b[1].img[0].alt": {
+      "h": "3b79e8f7175d",
+      "en": "Bird counts by place and season on our Univer Sheets test page, with =SUM(B2:E2) in the Annual column"
+    },
+    "rev:univer:story:formulas.b[2].t[0]": {
+      "h": "73012fa48669",
+      "en": "In a separate check, XLOOKUP and FILTER worked, and changing a quantity updated the total. Check Univer’s list if you depend on a particular Excel function."
+    },
+    "rev:univer:story:formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "en": "Source: "
+    },
+    "rev:univer:story:formulas.credit[1]": {
+      "h": "70187e2866ec",
+      "en": "Univer’s formula documentation"
+    },
+    "rev:univer:story:formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
+    },
+    "rev:univer:story:filters.heading": {
+      "h": "5feb30875e19",
+      "en": "Is Univer useful for sales reports?"
+    },
+    "rev:univer:story:filters.b[0].t[0]": {
+      "h": "614ab982f2f3",
+      "en": "**Color bars make large orders stand out.** The same sheet shows 22,574 in sales overall and 9,698 in the South."
+    },
+    "rev:univer:story:filters.b[1].img[0].alt": {
+      "h": "046c14e2c86c",
+      "en": "Sales with orange bars in the Total column and separate totals for all sales and the South"
+    },
+    "rev:univer:story:filters.b[2].t[0]": {
+      "h": "4929b4777f28",
+      "en": "A region filter narrows the list to the orders behind the figures. Here, just three sales in the West remain in view."
+    },
+    "rev:univer:story:filters.b[3].img[0].alt": {
+      "h": "bf00f6ad7262",
+      "en": "A sales list in Univer Sheets filtered to three rows from the West region"
+    },
+    "rev:univer:story:filters.b[4].t[0]": {
+      "h": "27fbbb2928d4",
+      "en": "SUMIF can give you a regional total for free. If you need a PivotTable or a chart for a monthly meeting, Univer charges for both."
     },
     "rev:univer:qa[0][0]": {
       "h": "05097b899d38",
@@ -307,8 +323,8 @@
       "en": "Does Univer Sheets work on a phone?"
     },
     "rev:univer:qa[3][1]": {
-      "h": "0d89a6b6ec8c",
-      "en": "**It is untried here, so test it before counting on it.** Univer has a version of its controls for phones. A report about version 1.0.4 says that in a browser set to phone size, the cell menu left out Copy, Cut and Paste."
+      "h": "0f026392e192",
+      "en": "**Try the phone controls before relying on them.** We haven’t tested them, and one user reported a missing Copy, Cut and Paste menu in a phone-sized browser."
     },
     "rev:univer:qa[3][2]": {
       "h": "23d5d98d4bac",
@@ -375,8 +391,8 @@
       "en": "Nine formulas tried in Univer Sheets gave the right answers. Check its list of supported functions before moving a workbook."
     },
     "orig:excel:plans": {
-      "h": "ccd46cd776d7",
-      "en": "Microsoft 365 Personal costs $9.99 a month, or $99.99 a year. Excel on the web is free. Checked December 2026."
+      "h": "20a08142575a",
+      "en": "Microsoft 365 Personal costs $9.99 a month, or $99.99 a year. **Excel on the web is free.** Checked December 2026."
     },
     "orig:excel:guideLink": {
       "h": "66c77e2f27a5",
@@ -391,12 +407,12 @@
       "en": "Microsoft’s Project Planner template open in Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "f17d1ffae2ff",
-      "en": "LibreOffice Calc led on recalculating, filtering and sorting. Excel saved the workbook and refreshed a PivotTable fastest. Sorting took nearly ten seconds in Excel and under three in both Calc and GridCraft for Mac."
+      "h": "bc072fa02fc1",
+      "en": "**GridCraft and LibreOffice Calc sorted the workbook in under three seconds.** Excel took nearly ten.\n\nCalc also finished first when we changed a rate or filtered the list. Excel was fastest at saving the workbook and refreshing a PivotTable."
     },
     "orig:excel:perf.scope": {
-      "h": "b665c5e04e7b",
-      "en": "Graded on recalculating, filtering, sorting, refreshing a PivotTable and saving one large workbook, in the Mac apps on one M4 Max. We timed Excel, LibreOffice Calc and GridCraft’s Mac app. Agent-Native installs GridCraft’s web version."
+      "h": "4f06e3783db3",
+      "en": "We timed Excel, LibreOffice Calc and GridCraft on the same M4 Max."
     },
     "orig:excel:perf.method": {
       "h": "55ea758c12af",
@@ -439,8 +455,8 @@
       "en": "Will your Excel workbook look the same?"
     },
     "orig:excel:st:project-planner.body": {
-      "h": "4791c0793b02",
-      "en": "**Try your most designed workbook first.** We opened Microsoft’s own Project Planner template in LibreOffice Calc and GenOffice Sheets. Calc kept the colored bars that show how each task is going, but filled in the striped ones, as you can see in its review on this page. GenOffice Sheets kept the numbers and lost every bar. The box where you pick a period turned solid black.\n\n**A file that looks wrong on screen may still be fine underneath.** We edited 20 workbooks with GenOffice’s command-line tool, and most of the saved copies looked right in Excel. Open a copy in Excel before you decide the formatting is gone."
+      "h": "698fd15d8c7e",
+      "en": "**Check the workbook that depends most on formatting.** In Microsoft’s Project Planner, Calc kept the progress bars but filled in the striped ones.\n\nGenOffice Sheets kept the numbers but lost every bar, and the period selector turned black. Most copies saved with its command-line tool looked right in Excel, so reopen the file there before you assume the formatting is gone."
     },
     "orig:excel:st:project-planner.img[0].alt": {
       "h": "bd913c8b50ae",
@@ -455,8 +471,8 @@
       "en": "Will your charts still be right?"
     },
     "orig:excel:st:sales-dashboard.body": {
-      "h": "3cabdb29f36e",
-      "en": "**Ordinary charts came through in GenOffice Sheets.** Compare the sales dashboard in Excel’s and GenOffice’s reviews on this page. It kept its bar, line and pie charts, and the shading behind the totals. Look at the last column, though. The small trend lines are flat, so you can’t see how each region changed over the year.\n\n**Less common charts need a closer look.** A Pareto chart stayed blank in both LibreOffice Calc and GenOffice Sheets, and a funnel chart came out slanted in Calc. GridCraft’s documentation says you can’t add error bars or set where an axis starts and ends."
+      "h": "1a0264b31cae",
+      "en": "**The dashboard kept its bar, line and pie charts in GenOffice Sheets.** The shading behind totals survived too, but the tiny trend lines went flat, hiding each region’s progress.\n\n**Less common charts need a closer look.** A Pareto chart stayed blank in Calc and GenOffice Sheets, and a funnel chart came out slanted in Calc.\n\nGridCraft says you can’t add error bars or set where an axis starts and ends."
     },
     "orig:excel:st:sales-dashboard.credit[0]": {
       "h": "949b2bad4e06",
@@ -479,8 +495,8 @@
       "en": "Can you still make a PivotTable?"
     },
     "orig:excel:st:pivottable-totals.body": {
-      "h": "82d1dc0ebc35",
-      "en": "**Yes, and GridCraft’s Mac app matched Excel’s totals to the dollar.** We added up the same sales list by region and month in both. Excel grouped the dates into months for us. In GridCraft, you move the date to Columns and choose Group by Months yourself. The picture shows GridCraft’s web version, 0.20.0, which is the one Agent-Native installs.\n\n**Check the copy if it’s going back to Excel.** The PivotTable we saved in GridCraft’s Mac app opened there with the right numbers but without its dollar signs. LibreOffice Calc has PivotTables too, and refreshed one in our speed test. We haven’t tried them in GenOffice Sheets. Univer Sheets can make a one-time summary with a free mod."
+      "h": "7336d9f16cfa",
+      "en": "**GridCraft matched Excel’s sales totals by region and month on Mac.** The picture shows the web editor that Get installs.\n\nExcel grouped the dates automatically. In GridCraft, move the date to Columns and choose Group by Months.\n\n**Reopen the copy before sharing it.** Our Mac PivotTable kept the numbers in Excel but lost its dollar signs.\n\nCalc refreshed a PivotTable in our speed test, and we haven’t tried one in GenOffice Sheets. Univer’s free Quick pivot mod makes a one-time summary."
     },
     "orig:excel:st:pivottable-totals.img[0].alt": {
       "h": "0503b3f38118",

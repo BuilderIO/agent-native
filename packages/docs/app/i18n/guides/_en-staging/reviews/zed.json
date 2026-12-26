@@ -91,8 +91,8 @@
       "en": "Zed open on the scheduling project, with round-robin.ts code in the middle and the project files on the right"
     },
     "rev:zed:perf": {
-      "h": "18995b96abce",
-      "en": "VS Code finished Replace All first on large files. Zed saved several seconds when sorting more than a million lines and also led on simultaneous edits. VS Code (OSS) inside Agent-Native took longest on all three."
+      "h": "32cbd392755e",
+      "en": "**VS Code finished Replace All first on large files.** Zed saved several seconds when sorting more than a million lines and also led on simultaneous edits. VS Code (OSS) inside Agent-Native took longest on all three."
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -159,20 +159,28 @@
       "en": "Can Zed use the AI you already pay for?"
     },
     "rev:zed:story:agents.b[0].t[0]": {
-      "h": "d4b590327f8f",
-      "en": "Zed’s guide lists Claude, Codex, Copilot and OpenCode as agents you can connect without a separate connection fee from Zed. Your provider handles sign-in and billing.\n\n**Check that your plan covers the agent you want.**"
+      "h": "75759b04644d",
+      "en": "Zed’s guide lists Claude, Codex, Copilot and OpenCode as agents you can connect without a separate connection fee from Zed. Your provider handles sign-in and billing."
     },
-    "rev:zed:story:agents.b[1].img[0].alt": {
+    "rev:zed:story:agents.b[1].t[0]": {
+      "h": "b953e8721acf",
+      "en": "**Check that your plan covers the agent you want.**"
+    },
+    "rev:zed:story:agents.b[2].img[0].alt": {
       "h": "7723e22d9236",
       "en": "Zed with a list of AI conversations grouped by project, and one of them working through a plan"
     },
-    "rev:zed:story:agents.b[1].img[1].alt": {
+    "rev:zed:story:agents.b[2].img[1].alt": {
       "h": "3d1278b62e7d",
       "en": "Cursor with a list of agents on the left, a summary of finished work, and the changed files on the right"
     },
-    "rev:zed:story:agents.b[2].t[0]": {
-      "h": "5f6c9bb1982b",
-      "en": "Don’t cancel anything yet. **An agent may not behave in Zed the way it does in its own app.** One person used Codex in Zed but preferred Claude in its own app.\n\nWe haven’t connected these agents ourselves, so try your usual work first."
+    "rev:zed:story:agents.b[3].t[0]": {
+      "h": "817a2b793105",
+      "en": "Don’t cancel anything yet. **An agent may not behave in Zed the way it does in its own app.** One person used Codex in Zed but preferred Claude in its own app."
+    },
+    "rev:zed:story:agents.b[4].t[0]": {
+      "h": "98eac967a745",
+      "en": "We haven’t connected these agents ourselves, so try your usual work first."
     },
     "rev:zed:story:agents.credit[0]": {
       "h": "949b2bad4e06",
@@ -227,8 +235,12 @@
       "en": "VS Code showing one file’s old lines on the left and its new lines on the right, with additions in green"
     },
     "rev:zed:story:changes.b[2].t[0]": {
-      "h": "c0a5c2ba6888",
-      "en": "That one page can become tiring when an agent changes a lot of files. One developer found it hard going, and another who likes Zed still prefers VS Code for checking AI edits.\n\n**If that’s most of your day, try a large change in both before you switch.**"
+      "h": "7f98924835e5",
+      "en": "That one page can become tiring when an agent changes a lot of files. One developer found it hard going, and another who likes Zed still prefers VS Code for checking AI edits."
+    },
+    "rev:zed:story:changes.b[3].t[0]": {
+      "h": "55180eaca210",
+      "en": "**If that’s most of your day, try a large change in both before you switch.**"
     },
     "rev:zed:story:changes.credit[0]": {
       "h": "949b2bad4e06",
@@ -311,8 +323,12 @@
       "en": "VS Code’s merge editor on the same conflict, with the incoming and current versions side by side above the result"
     },
     "rev:zed:story:conflicts.b[2].t[0]": {
-      "h": "742b466fabd6",
-      "en": "**VS Code is better when the answer needs parts of each version.** It shows both above a separate result, so you can see what you’re combining. In Zed you have to edit that mix in the file by hand.\n\nIf your team often changes the same code, that’s a good reason to keep VS Code installed."
+      "h": "9209e671c2c9",
+      "en": "**VS Code is better when the answer needs parts of each version.** It shows both above a separate result, so you can see what you’re combining. In Zed you have to edit that mix in the file by hand."
+    },
+    "rev:zed:story:conflicts.b[3].t[0]": {
+      "h": "1e0c5aa0ca20",
+      "en": "If your team often changes the same code, that’s a good reason to keep VS Code installed."
     },
     "rev:zed:story:conflicts.credit[0]": {
       "h": "949b2bad4e06",
@@ -339,14 +355,18 @@
       "en": "Is Zed’s debugger good enough to leave VS Code?"
     },
     "rev:zed:story:debugging.b[0].t[0]": {
-      "h": "0d6d5d89a5fc",
-      "en": "**For a small TypeScript project, Zed covered the basics.** You can stop at a line, step through the code, check your variables and try an expression. The main difference from VS Code is where things sit.\n\nZed keeps them in one panel below the code, while VS Code puts the call stack and breakpoints down the left side."
+      "h": "a0ccc9c98528",
+      "en": "**For a small TypeScript project, Zed covered the basics.** You can stop at a line, step through the code, check your variables and try an expression. The main difference from VS Code is where things sit."
     },
-    "rev:zed:story:debugging.b[1].img[0].alt": {
+    "rev:zed:story:debugging.b[1].t[0]": {
+      "h": "97ff97c9128c",
+      "en": "Zed keeps them in one panel below the code, while VS Code puts the call stack and breakpoints down the left side."
+    },
+    "rev:zed:story:debugging.b[2].img[0].alt": {
       "h": "7e0db0e1f796",
       "en": "Zed paused on line 16 of a script, with the debugger’s frames, console and terminal in a row below the code"
     },
-    "rev:zed:story:debugging.b[2].t[0]": {
+    "rev:zed:story:debugging.b[3].t[0]": {
       "h": "ab366366823a",
       "en": "Your language matters more than the layout. Check that Zed has a debugger for yours, then try it on your own project."
     },
@@ -679,8 +699,8 @@
       "en": "for a desktop app built from the same open core"
     },
     "orig:vs-code:perf.summary": {
-      "h": "18995b96abce",
-      "en": "VS Code finished Replace All first on large files. Zed saved several seconds when sorting more than a million lines and also led on simultaneous edits. VS Code (OSS) inside Agent-Native took longest on all three."
+      "h": "32cbd392755e",
+      "en": "**VS Code finished Replace All first on large files.** Zed saved several seconds when sorting more than a million lines and also led on simultaneous edits. VS Code (OSS) inside Agent-Native took longest on all three."
     },
     "orig:vs-code:perf.scope": {
       "h": "fce4f140907e",

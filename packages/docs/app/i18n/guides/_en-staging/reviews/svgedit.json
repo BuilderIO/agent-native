@@ -27,8 +27,8 @@
       "en": "How does SVG-Edit feel next to Illustrator?"
     },
     "rev:svgedit:body": {
-      "h": "019a9fa7f4bc",
-      "en": "**The color strip makes a quick change easy.** The settings follow the selected shape, though some of the icons take getting used to."
+      "h": "522ebe0583b3",
+      "en": "**Illustrator users will recognize the selection tools and color strip.** The controls change with the selected shape, though some icons take getting used to."
     },
     "rev:svgedit:result": {
       "h": "8e958769a046",
@@ -43,12 +43,12 @@
       "en": "Features"
     },
     "rev:svgedit:tradeoff": {
-      "h": "df37185d8d1c",
-      "en": "SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator."
+      "h": "76c244ec1b00",
+      "en": "SVG-Edit covers shapes, curves, text, layers and gradients. **It can't cut one shape out of another**, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator."
     },
     "rev:svgedit:takeaway": {
-      "h": "001d44433fc4",
-      "en": "**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it. Pick VectorCraft for new artwork you'll keep working on, and stay with Illustrator for client files and print."
+      "h": "6d31f0c4ceca",
+      "en": "**Use SVG-Edit for occasional repairs, and avoid depending on it long term while the maintainer looks for a successor.** Choose VectorCraft for new artwork or Illustrator for client files and print."
     },
     "rev:svgedit:feedback": {
       "h": "be12ddf9acb9",
@@ -59,28 +59,28 @@
       "en": "SVG-Edit makes quick work of changing an icon or logo. See where it falls short for original illustrations, Illustrator files and print."
     },
     "rev:svgedit:v.intro": {
-      "h": "a8745ea22528",
-      "en": "SVG-Edit is a free editor that runs in your browser and changes SVG files, the kind often used for icons and logos on websites. **It’s made for small repairs**: a wrong color, a wobbly curve, a typo. You’ll learn it quickly, but you’ll also reach the end of it quickly."
+      "h": "abb1b9a662b4",
+      "en": "SVG-Edit is a free browser editor for repairing icons, logos and diagrams. **Use it to change a color, adjust a curve or fix a typo**, and choose a fuller drawing app to build a logo from scratch."
     },
     "rev:svgedit:v.good[0]": {
-      "h": "1653cc53bd26",
-      "en": "**You can fix a single color.** Open an SVG with Open to recolor one shape without changing the others."
+      "h": "bacccf70c78d",
+      "en": "**Recolor a single shape.** Open the SVG directly so you can change one part without touching the rest."
     },
     "rev:svgedit:v.good[1]": {
-      "h": "659da72be815",
-      "en": "**The code is one button away.** Press SVG at the top, change a number or a color, choose Apply Changes and look at the result. If a developer has given you an exact brand color, you can paste it straight in."
+      "h": "5fc3af7a96ef",
+      "en": "**You can edit the code.** Paste a developer’s exact brand color into the SVG and apply the change to see the result."
     },
     "rev:svgedit:v.bad[0]": {
-      "h": "6211c9c84b63",
-      "en": "**It’s the wrong place to start a logo.** You can’t cut one shape out of another, turn a picture into shapes or keep several artboards in a file. Its PDFs hold a flat picture of the drawing too, so print work belongs in Illustrator or VectorCraft."
+      "h": "02bde6cd1e30",
+      "en": "**New artwork is harder.** You can’t cut shapes from one another, trace a photo automatically or keep several artboards in one file."
     },
     "rev:svgedit:v.bad[1]": {
-      "h": "de85362d5082",
-      "en": "**Export an SVG copy from Illustrator first.** SVG-Edit can’t open .ai files. Check colors and shading when you reopen the edited copy in Illustrator. Only 13 of our 20 drawings came back right."
+      "h": "c904f00ed11c",
+      "en": "**Export an SVG copy from Illustrator first.** SVG-Edit can’t open .ai files, and colors and shading can change when you return the SVG."
     },
     "rev:svgedit:v.bad[2]": {
-      "h": "eb9ec9bea851",
-      "en": "**Nobody knows who’ll look after it next.** The maintainer said in December 2026 that they’re stepping down and would like someone to take over. That doesn’t matter much for a quick fix. It does if you’re building it into your own website or business."
+      "h": "50f19244eae4",
+      "en": "**Long-term support is uncertain.** The maintainer announced in December 2026 that they’re looking for someone to take over, so think twice before building it into your business."
     },
     "rev:svgedit:win.alt": {
       "h": "52351815a487",
@@ -99,8 +99,8 @@
       "en": "A made-up campsite drawing in SVG-Edit 7.5.0. The large green tent is selected and moves right, toward the lake, then back to its place."
     },
     "rev:svgedit:perf": {
-      "h": "611cc2a25e85",
-      "en": "Our 35 MB map opened in about 3.5 seconds in Illustrator and VectorCraft, and 4.6 seconds in SVG-Edit. Saving it as an SVG took under 2.5 seconds in all three, with VectorCraft quickest at 1.7 seconds. That’s one unusually detailed map. A simple logo may feel different. We used the web editions of VectorCraft and SVG-Edit."
+      "h": "5451df834ad6",
+      "en": "Illustrator and VectorCraft opened our detailed map in about 3.5 seconds, roughly a second ahead of SVG-Edit. On a simple logo you may notice less difference.\n\n**Saving an SVG was quick in all three.** VectorCraft finished first, and even the slowest took under 2.5 seconds."
     },
     "rev:svgedit:method[0][0]": {
       "h": "4b9fcecc5b6f",
@@ -115,8 +115,8 @@
       "en": "Can SVG-Edit open an Illustrator file?"
     },
     "rev:svgedit:compat.body": {
-      "h": "898a5698a370",
-      "en": "For print, start somewhere else."
+      "h": "8472478d89f8",
+      "en": "**For print, use Illustrator or VectorCraft** because SVG-Edit’s PDF holds a flat picture."
     },
     "rev:svgedit:compat.evidence": {
       "h": "f38c1e3ba983",
@@ -167,8 +167,8 @@
       "en": "13 of 20 passed"
     },
     "rev:svgedit:compat.table.row[3].c[1]": {
-      "h": "52fb58abae1e",
-      "en": "Check colors and shading first. Those were wrong in most of the drawings that failed. One drawing had already failed before we edited it."
+      "h": "66d21ccaca1e",
+      "en": "Most failures involved colors or shading. One drawing already looked wrong before we edited it."
     },
     "rev:svgedit:story:recolor-icon.heading": {
       "h": "9470431e392e",
@@ -211,8 +211,8 @@
       "en": "Will my text look the same in SVG-Edit?"
     },
     "rev:svgedit:qa[1][1]": {
-      "h": "a417c1b4efa4",
-      "en": "It depends on the font. If it isn’t there, you’ll see another one. For a logo, turn the letters into outlines in Illustrator before you save the SVG. You won’t be able to retype them, so keep a copy with live text."
+      "h": "1718e54923b0",
+      "en": "A missing font changes how the text looks. Outlining logo lettering in Illustrator preserves the shapes, but keep a copy with live text so you can still edit it."
     },
     "rev:svgedit:qa[1][2]": {
       "h": "426874587a52",
@@ -235,8 +235,8 @@
       "en": "Is SVG-Edit good enough to design a logo?"
     },
     "rev:svgedit:qa[3][1]": {
-      "h": "1cdb9260e916",
-      "en": "No, not from scratch. You can’t cut one shape out of another, and most logos need that sooner or later. It’s better for fixing a logo you already have. VectorCraft is free too and has the tools."
+      "h": "0e885f2d8dd8",
+      "en": "**Start in VectorCraft for logos that need one shape cut from another.** It’s free too, and SVG-Edit lacks that tool."
     },
     "rev:svgedit:qa[3][2]": {
       "h": "fe58869ef74f",
@@ -307,8 +307,8 @@
       "en": "Compare all the free Illustrator alternatives"
     },
     "orig:illustrator:perf.summary": {
-      "h": "611cc2a25e85",
-      "en": "Our 35 MB map opened in about 3.5 seconds in Illustrator and VectorCraft, and 4.6 seconds in SVG-Edit. Saving it as an SVG took under 2.5 seconds in all three, with VectorCraft quickest at 1.7 seconds. That’s one unusually detailed map. A simple logo may feel different. We used the web editions of VectorCraft and SVG-Edit."
+      "h": "5451df834ad6",
+      "en": "Illustrator and VectorCraft opened our detailed map in about 3.5 seconds, roughly a second ahead of SVG-Edit. On a simple logo you may notice less difference.\n\n**Saving an SVG was quick in all three.** VectorCraft finished first, and even the slowest took under 2.5 seconds."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -319,8 +319,8 @@
       "en": "On December 24, 2026, we timed VectorCraft 0.25.3 (web edition) and SVG-Edit 7.5.0 on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2 and Chrome 159. Both ran in Chrome from a small server on the same Mac, taking turns. On December 25, we timed Adobe Illustrator 31.0.1 on another Mac mini of the same model and with the same macOS. Each app did every job five times and the middle time counts. We timed three separate jobs on a 35 MB map, each on a fresh copy: opening it, turning one island black and saving the map as an SVG. We always clicked visible commands and didn’t time starting the apps. The map is a generated picture of islands, 8,100 × 5,400, with 19,529 irregular patches of 112 points each and four square corner marks. This map has far more detail than a typical logo or icon. The opening time runs from the first menu click through fitting the map to the window, selecting one patch and clearing the selection. We opened the test map, then a different map. Only the final opening of the test map counted. The color time runs from dragging a selection around the island through changing its fill, deselecting, selecting one changed patch and clearing it. The saving time runs from the first click on the save menu through the options to the last change to the file. The two seconds we wait to be sure the file is finished, and reopening it to check the edits, aren’t in the time. The saved copy has the original colors. We also grouped one island on the map. That took under a second in all three apps, so it doesn’t count. Opening in SVG-Edit includes two clicks to fit the drawing to the window. VectorCraft fits it by itself. We give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that."
     },
     "orig:illustrator:perf.limits": {
-      "h": "4102a34a5cb5",
-      "en": "Illustrator ran on another Mac of the same model. Making its times 5% faster or slower changes no letter. All three apps kept using the processor between steps after the result was visible. We stopped timing each step when its result appeared. Over a full round, that background work used about 28 to 30 seconds of processor time in Illustrator, 23 to 25 in VectorCraft and 10 to 11 in SVG-Edit. We give every job a tenth of a second of leeway. Counted for each click instead, all three would get an A. VectorCraft opened the map in about 2.1 seconds in two rounds and 3.5 seconds in the other three. We don’t know why. We couldn’t prove that every step had finished changing on screen. With 57 more milliseconds for those steps in only some of the apps, Illustrator or SVG-Edit could reach an A, and neither would drop below a B."
+      "h": "9d237e659277",
+      "en": "Illustrator ran on another Mac of the same model. All three apps kept using the processor between steps after the result was visible. We stopped timing each step when its result appeared. Over a full round, that background work used about 28 to 30 seconds of processor time in Illustrator, 23 to 25 in VectorCraft and 10 to 11 in SVG-Edit. We give every job a tenth of a second of leeway. Counted for each click instead, all three would get an A. VectorCraft opened the map in about 2.1 seconds in two rounds and 3.5 seconds in the other three. We don’t know why. We couldn’t prove that every step had finished changing on screen. With 57 more milliseconds for those steps in only some of the apps, Illustrator or SVG-Edit could reach an A, and neither would drop below a B."
     },
     "orig:illustrator:perf.evidence": {
       "h": "807d499e54d6",

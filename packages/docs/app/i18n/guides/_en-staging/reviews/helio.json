@@ -27,8 +27,8 @@
       "en": "**Expect a different way of working.** Every part shares one large note grid, each in its own color, so you can see how a melody moves against the bass.\n\nUse another app to record audio, mix tracks or launch clips on stage."
     },
     "rev:helio:result": {
-      "h": "b7d9819f2d63",
-      "en": "Export your melody as MIDI to finish it in another app. In a 16-note melody we exported on a Mac, every pitch, start time and note length matched what we’d written.\n\nEach note’s MIDI velocity dropped from 96 to 95. We haven’t opened the file in another app."
+      "h": "f2a58bb95092",
+      "en": "**You can write the tune here and finish it in another app.** When we exported a short melody as MIDI, the pitches and timing were just as we’d written them.\n\nThe notes came out very slightly softer, too little to matter for most songs. We haven’t opened the file in another app."
     },
     "rev:helio:snag": {
       "h": "31d6569f8216",
@@ -51,8 +51,8 @@
       "en": "Helio is a free app for writing melodies and chords on one shared note grid. Recording voices or guitar and mixing happen in another app."
     },
     "rev:helio:v.intro": {
-      "h": "564dff696ea8",
-      "en": "Helio is closer to a composer’s notebook than a studio, and shows how the parts fit together as you write. Use another app to record vocals or guitar and mix them with the tune."
+      "h": "7b65e3406fae",
+      "en": "Helio is a free app for writing melodies and chords, with every part on one grid. **It’s a good choice if you work out the tune first**, or want help staying in a scale you don’t know.\n\nIt’s more a composer’s notebook than a studio. You’ll need another app to record vocals or guitar and mix the song."
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -87,8 +87,8 @@
       "en": "Four parts in different colors in Helio’s note editor, with A Dorian and A Ionian named along the top"
     },
     "rev:helio:perf": {
-      "h": "bf0244974757",
-      "en": "Helio imported our 24,000-note MIDI song in 0.2 seconds, against openDAW’s 3.7 seconds, which includes opening the note editor. Selecting all 24,000 notes and moving them up one semitone took 0.3 seconds in Helio and 8.2 seconds in openDAW. Exporting the 125-second song as a 16-bit, 48 kHz stereo WAV with the same SoundFont took 0.6 seconds in Helio and 26.8 seconds in openDAW. We tested on Linux without a graphics card. Ableton Live wasn’t in this test."
+      "h": "3a2456c3c3cc",
+      "en": "**Helio stays quick even with a very dense song.** Opening the notes, moving them all to a new key and saving the finished audio were each done in under a second.\n\nopenDAW made us wait on the same song. Moving every note took several seconds and saving the audio took nearly half a minute, so expect pauses in a big arrangement. Smaller songs may feel quicker, but we didn’t time one.\n\nWe timed openDAW’s website, not the edition Get installs. We didn’t time Ableton Live."
     },
     "rev:helio:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -97,6 +97,14 @@
     "rev:helio:method[1][0]": {
       "h": "0b23ec5b15ad",
       "en": "Helio has no Development grade, because we couldn’t verify release dates for the versions on its change list."
+    },
+    "rev:helio:method[2][0]": {
+      "h": "99d0438fc099",
+      "en": "In a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95."
+    },
+    "rev:helio:method[3][0]": {
+      "h": "bcd65419e84b",
+      "en": "We read Helio 3.18’s source: its open dialog takes .helio and MIDI files, and no loader for a Live Set appears in the code. We built Helio 3.18 on a Mac but didn’t have a verified empty Live Set to test."
     },
     "rev:helio:cred[0].text": {
       "h": "693cd19b74b9",
@@ -139,8 +147,8 @@
       "en": "No .als loader in its code"
     },
     "rev:helio:compat.table.row[1].c[1]": {
-      "h": "074255e980a5",
-      "en": "We read Helio 3.18’s source: its open dialog takes .helio and MIDI files, and no loader for a Live Set appears in the code. We built Helio 3.18 on a Mac but didn’t have a verified empty Live Set to test. Keep the Live Set for your recordings, instruments and effects."
+      "h": "1a40da5683ce",
+      "en": "Helio opens its own projects and MIDI files. Keep the Live Set for your recordings, instruments and effects."
     },
     "rev:helio:compat.table.row[2].c[0]": {
       "h": "4351aedb968f",
@@ -179,12 +187,12 @@
       "en": "Five arpeggio patterns in a Helio menu, from Alberti to Up and down, beside the notes one of them made"
     },
     "rev:helio:story:saving.heading": {
-      "h": "0392d9aa4921",
-      "en": "How safe is your work in Helio?"
+      "h": "026f79af802b",
+      "en": "Can you go back to an earlier version?"
     },
     "rev:helio:story:saving.body": {
-      "h": "c147ddce20e2",
-      "en": "**Our edited melody was still there after we quit and reopened Helio on a Mac.** You can also save versions inside a project, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies.\n\nKeep a backup of the project somewhere else too."
+      "h": "0951c897034f",
+      "en": "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies.\n\nYour current work is kept too. We changed a melody, quit Helio on a Mac, and the edit was still there when we came back.\n\nKeep a backup of the project somewhere else too."
     },
     "rev:helio:story:saving.img[0].alt": {
       "h": "787e7380f3fc",
@@ -343,8 +351,8 @@
       "en": "Helio has a Linux edition. Ableton offers Live for Mac and Windows."
     },
     "rev:helio:note:phone": {
-      "h": "5a21ccf5965f",
-      "en": "Helio has iPhone, iPad and Android versions. The Agent-Native version is for Mac."
+      "h": "5d7a46eca228",
+      "en": "Helio has iPhone, iPad and Android versions. Get installs the Mac edition."
     },
     "rev:helio:note:arpeggios": {
       "h": "0cb0483f09eb",
@@ -367,16 +375,16 @@
       "en": "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "bf0244974757",
-      "en": "Helio imported our 24,000-note MIDI song in 0.2 seconds, against openDAW’s 3.7 seconds, which includes opening the note editor. Selecting all 24,000 notes and moving them up one semitone took 0.3 seconds in Helio and 8.2 seconds in openDAW. Exporting the 125-second song as a 16-bit, 48 kHz stereo WAV with the same SoundFont took 0.6 seconds in Helio and 26.8 seconds in openDAW. We tested on Linux without a graphics card. Ableton Live wasn’t in this test."
+      "h": "3a2456c3c3cc",
+      "en": "**Helio stays quick even with a very dense song.** Opening the notes, moving them all to a new key and saving the finished audio were each done in under a second.\n\nopenDAW made us wait on the same song. Moving every note took several seconds and saving the audio took nearly half a minute, so expect pauses in a big arrangement. Smaller songs may feel quicker, but we didn’t time one.\n\nWe timed openDAW’s website, not the edition Get installs. We didn’t time Ableton Live."
     },
     "orig:ableton-live:perf.scope": {
       "h": "5c83404ed437",
       "en": "Median times for three MIDI and WAV jobs, three rounds each · December 26, 2026"
     },
     "orig:ableton-live:perf.method": {
-      "h": "73aac1b1351c",
-      "en": "We timed Helio 3.18 (its native Linux desktop build from the official GitHub 3.18 release) and openDAW Studio (web release fd15acfc-48b9-4f13-b96c-326309ab7083 in Chrome for Testing 159.0.8154.112) on December 26, 2026, on the same Ubuntu 24.04 Linux machine (8 cores, 32 GB of memory, no graphics card). Helio rendered audio through a local 48 kHz dummy JACK server. Both apps worked on the same self-made CC0 Format 0 MIDI file (24,000 notes arranged as 2,000 twelve-note chords at 120 BPM, 125 seconds long) and the same self-made 3 KB CC0 sine-wave SoundFont loaded into each app’s built-in SoundFont player before timing started. Each app ran all three jobs three times in alternating order, one app open at a time with a fresh profile, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Importing runs from confirming the MIDI file until the piano roll stops changing for two seconds; in openDAW this adds the wait to import onto the timeline and the wait after double-clicking the region header to open the note editor. Transposing adds the wait for Ctrl+A and the wait for Up arrow in both apps until the piano roll stops changing for two seconds. Exporting times audio synthesis and writing the 24 MB WAV file to disk in both apps without counting file-dialog navigation: in Helio from clicking Render until the WAV file stops changing; in openDAW from clicking Export until the Save button appears plus from pressing Return in the save window until the WAV file stops changing."
+      "h": "dd7686f4156c",
+      "en": "We timed Helio 3.18 (its native Linux desktop build from the official GitHub 3.18 release) and openDAW Studio (web release fd15acfc-48b9-4f13-b96c-326309ab7083 in Chrome for Testing 159.0.8154.112) on December 26, 2026, on the same Ubuntu 24.04 Linux machine (8 cores, 32 GB of memory, no graphics card). Helio rendered audio through a local 48 kHz dummy JACK server. Both apps worked on the same self-made CC0 Format 0 MIDI file (24,000 notes arranged as 2,000 twelve-note chords at 120 BPM, 125 seconds long) and the same self-made 3 KB CC0 sine-wave SoundFont loaded into each app’s built-in SoundFont player before timing started. Each app ran all three jobs three times in alternating order, one app open at a time with a fresh profile, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Importing runs from confirming the MIDI file until the piano roll stops changing for two seconds; in openDAW the first job includes opening the note editor, so this adds the wait to import onto the timeline and the wait after double-clicking the region header to open the note editor. Transposing adds the wait for Ctrl+A and the wait for Up arrow in both apps until the piano roll stops changing for two seconds. Exporting times audio synthesis and writing the 24 MB WAV file to disk in both apps without counting file-dialog navigation: in Helio from clicking Render until the WAV file stops changing; in openDAW from clicking Export until the Save button appears plus from pressing Return in the save window until the WAV file stops changing."
     },
     "orig:ableton-live:perf.limits": {
       "h": "386080a5dfef",

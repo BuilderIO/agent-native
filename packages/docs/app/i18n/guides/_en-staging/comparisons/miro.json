@@ -3,8 +3,8 @@
   "id": "miro",
   "units": {
     "alt:miro:lead": {
-      "h": "e9f203806780",
-      "en": "**Excalidraw lets guests sketch together for free, while Mermaid Live Editor turns the steps you agree on into a diagram.** Keep Miro on Starter or above if you need a timer and voting on the board."
+      "h": "e0d20472c00a",
+      "en": "**Excalidraw lets guests sketch together for free.** Mermaid Live Editor turns the steps you agree on into a diagram. Keep Miro on Starter or above for a timer and voting on the board."
     },
     "alt:miro:overview": {
       "h": "0641bbb4b7d9",
@@ -131,8 +131,8 @@
       "en": "A Hacker News post"
     },
     "alt:miro:app:excalidraw.intro": {
-      "h": "0a3fbade56bd",
-      "en": "Excalidraw is a free browser whiteboard where you can start drawing without signing up."
+      "h": "56c263d56626",
+      "en": "Excalidraw is a free whiteboard for sketching with guests. They can join by link without signing up."
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -251,8 +251,8 @@
       "en": "Excalidraw’s plans"
     },
     "alt:miro:app:mermaid.intro": {
-      "h": "0663a4cb13ce",
-      "en": "Mermaid Live Editor is a free page where you type a description and get a finished diagram."
+      "h": "d60210103f28",
+      "en": "Use Mermaid Live Editor for diagrams that change often. You edit the text and the free editor lays out the diagram."
     },
     "alt:miro:app:mermaid.slides[0].alt": {
       "h": "a21c4a3a8fa7",
@@ -394,9 +394,13 @@
       "h": "9c8e0995e489",
       "en": "Open a Miro .mmd export with Open MMD file and the diagram renders for editing as text. All 10 published .mmd flowcharts we tried opened this way. A link still gives each person a separate copy to change alone."
     },
+    "cmp:miro:gridIntro": {
+      "h": "abec1870fc27",
+      "en": "**Miro has the widest range of workshop tools.** Excalidraw suits sketching together, while Mermaid keeps diagrams editable as text."
+    },
     "cmp:miro:takeaway": {
-      "h": "06dabbd0f20c",
-      "en": "**Switch to Excalidraw** if you mostly sketch, explain and brainstorm in small groups.\n\n**Switch to Mermaid Live Editor** if your diagrams belong next to code or documents and change often.\n\n**Use both** if you think out loud first and write it down later. Excalidraw can open Mermaid’s text.\n\n**Stay with Miro** if you run workshops, invite many guests, or keep long-lived boards that a whole team relies on. Its votes, templates and connections to other tools have no free match here."
+      "h": "0620d723e3e3",
+      "en": "Switch to Excalidraw if you mostly sketch, explain and brainstorm in small groups.\n\nSwitch to Mermaid Live Editor if your diagrams belong next to code or documents and change often.\n\nUse both if you think out loud first and write it down later. Excalidraw can open Mermaid’s text.\n\n**Stay with Miro if you run workshops**, invite many guests, or keep long-lived boards that a whole team relies on. Its votes, templates and connections to other tools have no free match here."
     },
     "cmp:miro:method": {
       "h": "4b9827e0baf2",

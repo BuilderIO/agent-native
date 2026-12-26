@@ -7,8 +7,8 @@
       "en": "FreeCAD review: Can it replace SOLIDWORKS?"
     },
     "rev:freecad:edition": {
-      "h": "e715b24fcbd0",
-      "en": "Tested December 2026 · FreeCAD 26.3.0 on Linux (Debian 13.7)"
+      "h": "5b8f82afd649",
+      "en": "Tested December 2026"
     },
     "rev:freecad:choice": {
       "h": "c40e4aed329f",
@@ -47,16 +47,16 @@
       "en": "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind. Before moving older FreeCAD designs, try changing a dimension and checking every feature that depends on it.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS."
     },
     "rev:freecad:feedback": {
-      "h": "0a316f331c84",
-      "en": "An AI agent worked in FreeCAD 26.3.0’s own window on Linux for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats."
+      "h": "78c295fe01f5",
+      "en": "An AI agent worked in FreeCAD 26.3.0’s own window on Linux (Debian 13.7) for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats."
     },
     "rev:freecad:desc": {
       "h": "8a43971c6863",
       "en": "FreeCAD is a free, open-source CAD app for new parts, assemblies and milling jobs. Opening a customer’s SOLIDWORKS part is the harder side, so ask for STEP first."
     },
     "rev:freecad:v.intro": {
-      "h": "bc7bf690f1e9",
-      "en": "**Start in FreeCAD if you control the design.** You can link dimensions, check how parts fit and plan cuts in the same app. For a supplier’s existing SOLIDWORKS part, agree on what needs to stay editable before you accept a STEP copy."
+      "h": "09d1604586ab",
+      "en": "**FreeCAD is a free 3D design app for people who want to model parts, check the fit and plan milling cuts in one place.** If a supplier expects you to edit a SOLIDWORKS sketch, ask whether they can accept a STEP model instead."
     },
     "rev:freecad:v.good[0]": {
       "h": "f0267045b825",
@@ -83,8 +83,8 @@
       "en": "**Allow time to set up sheet metal tools.** When FreeCAD’s Addon Manager couldn’t load its catalog, we had to install the free SheetMetal add-on and a Python package separately."
     },
     "rev:freecad:v.bad[3]": {
-      "h": "5032d200c613",
-      "en": "**On a Mac, FreeCAD 26.3.0 crashed once in four attempts to double the size of a 4,000-part model.** The retry succeeded."
+      "h": "9de0d3cc1c00",
+      "en": "**Save before resizing a large model.** FreeCAD crashed when we scaled one on a Mac, although the retry succeeded."
     },
     "rev:freecad:win.alt": {
       "h": "363fb836fc74",
@@ -123,38 +123,42 @@
       "en": "A gray bracket with two holes in FreeCAD. The view turns from an angle to straight above, then back."
     },
     "rev:freecad:perf": {
-      "h": "7f773333251b",
-      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
+      "h": "1871b17d10b2",
+      "en": "**SolidCraft saved the most time when opening a large model.** The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
     },
     "rev:freecad:method[0][0]": {
+      "h": "3dc60a2d4a71",
+      "en": "In a separate opening check on Linux, FreeCAD 26.3.0 without plugins opened the STEP control file but none of 10 verified SOLIDWORKS parts."
+    },
+    "rev:freecad:method[1][0]": {
       "h": "6932e39696ec",
       "en": "Seventeen passed the geometry checks."
     },
-    "rev:freecad:method[1][0]": {
+    "rev:freecad:method[2][0]": {
       "h": "d7b428543563",
       "en": "The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks."
     },
-    "rev:freecad:method[2][0]": {
+    "rev:freecad:method[3][0]": {
       "h": "8e8ac0425c34",
       "en": "A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation."
     },
-    "rev:freecad:method[3][0]": {
+    "rev:freecad:method[4][0]": {
       "h": "0c1dab06c6d6",
       "en": "We checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits."
     },
-    "rev:freecad:method[4][0]": {
+    "rev:freecad:method[5][0]": {
       "h": "45ad372ac0f9",
       "en": "Each app’s user feedback sources are listed with its reports."
     },
-    "rev:freecad:method[5][0]": {
+    "rev:freecad:method[6][0]": {
       "h": "b52ae681f93c",
       "en": "Most of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative."
     },
-    "rev:freecad:method[6][0]": {
+    "rev:freecad:method[7][0]": {
       "h": "d6908d497898",
       "en": "Last updated December 2026."
     },
-    "rev:freecad:method[7][0]": {
+    "rev:freecad:method[8][0]": {
       "h": "5924e05ed5cb",
       "en": "SOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
@@ -163,12 +167,12 @@
       "en": "SOLIDWORKS picture: needs the Premium plan."
     },
     "rev:freecad:compat.heading": {
-      "h": "690fd8153df9",
-      "en": "Can I send an edited part back to someone using SOLIDWORKS?"
+      "h": "391a40e5a095",
+      "en": "Can I return an edited part to SOLIDWORKS?"
     },
     "rev:freecad:compat.body": {
-      "h": "e388d72eb1ed",
-      "en": "We haven’t opened a copy saved in FreeCAD in SOLIDWORKS, so ask the other person to check theirs before you rely on it."
+      "h": "4d57c3d6a6df",
+      "en": "We haven’t opened a copy saved in FreeCAD in SOLIDWORKS, so **ask the other person to check theirs** before you rely on it."
     },
     "rev:freecad:compat.evidence": {
       "h": "d789da2fc069",
@@ -195,8 +199,8 @@
       "en": "Refused all 10 tried, opening only"
     },
     "rev:freecad:compat.table.row[0].c[1]": {
-      "h": "1664dceb16c9",
-      "en": "In a rerun on Linux, FreeCAD 26.3.0 opened none of 10 verified SOLIDWORKS parts without plugins. It opened our STEP control file. We didn’t try a native SOLIDWORKS assembly."
+      "h": "fae3a31ea07f",
+      "en": "Ask for a STEP copy. None of our native parts opened, and we didn’t try a native assembly."
     },
     "rev:freecad:compat.table.row[1].c[0]": {
       "h": "bec9d8cd1e0b",
@@ -227,8 +231,8 @@
       "en": "How easy is it to revise a part?"
     },
     "rev:freecad:story:resize-a-part.body": {
-      "h": "1db586ea8eea",
-      "en": "**FreeCAD works well for families of parts built from the same sketch.** Link a dimension to a spreadsheet and you can change sizes without redrawing the holes.\n\nIn our plate, the recess stayed put and the threaded holes still went all the way through. Switching sizes meant changing which cell controlled the thickness.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native part we tried, and we haven’t verified that sketches or assembly mates transfer."
+      "h": "f3ac0af253e6",
+      "en": "**FreeCAD works well for families of parts built from the same sketch.** Link a dimension to a spreadsheet and you can change sizes without redrawing the holes.\n\nIn our plate, the recess stayed put and the threaded holes still went all the way through. Switching sizes meant changing which cell controlled the thickness.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native parts we tried, and we haven’t verified that sketches or assembly mates transfer."
     },
     "rev:freecad:story:resize-a-part.img[0].alt": {
       "h": "6467d3256200",
@@ -307,8 +311,8 @@
       "en": "Why does a dimension change back when I edit it?"
     },
     "rev:freecad:qa[1][1]": {
-      "h": "3e2b2a94df3e",
-      "en": "**Look for a formula driving it.** On a shaft support, a direct change to the pad length reverted twice in a script. We edited the spreadsheet cell instead. The part reopened at the new length."
+      "h": "1ba1ed181258",
+      "en": "**Check whether a formula sets the length.** In a scripted check on a shaft support, two direct edits to the pad length reverted, but changing the spreadsheet cell worked even after reopening."
     },
     "rev:freecad:qa[1][2]": {
       "h": "5973af43b466",
@@ -343,8 +347,8 @@
       "en": "Can I use an existing STL or 3MF in FreeCAD?"
     },
     "rev:freecad:qa[4][1]": {
-      "h": "c738b71d9c97",
-      "en": "**Yes, for moving a mesh.** We repositioned both kinds, saved FreeCAD copies and reopened them. A script checked coordinates and facet counts. We didn’t check whether a slicer would keep its print settings."
+      "h": "b15e9ed3c313",
+      "en": "**Yes, if you need to reposition a mesh.** We moved both kinds and reopened the saved FreeCAD copies.\n\nA script checked the coordinates and facet counts. We didn’t check whether a slicer would keep its print settings."
     },
     "rev:freecad:qa[4][2]": {
       "h": "e71558569efe",
@@ -511,8 +515,8 @@
       "en": "Needs the Premium plan."
     },
     "orig:solidworks:perf.summary": {
-      "h": "7f773333251b",
-      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
+      "h": "1871b17d10b2",
+      "en": "**SolidCraft saved the most time when opening a large model.** The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -523,8 +527,8 @@
       "en": "We timed FreeCAD 26.3.0 and the SolidCraft 0.71.0 Mac app on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026, with the same file. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the practice pictures without seeing the times. After every export we opened the file again and checked all 4,000 parts. The model is a 32.6 MB STEP file with 4,000 identical drilled plates, made by our own script. Opening runs from the last click in the import window until the whole model has finished appearing. Doubling the size adds up the waits after each click or key: until the enlarged preview shows, and after OK. In FreeCAD it also includes the wait for the scale fields after you confirm the origin. Exporting runs from the click on Save until the file is completely written. FreeCAD finished doubling the size about half a second sooner. Export took 0.7 seconds in SolidCraft and 1.4 in FreeCAD. We haven’t timed SOLIDWORKS."
     },
     "orig:solidworks:perf.limits": {
-      "h": "b22af1377972",
-      "en": "FreeCAD crashed once in four timed attempts, in the second step of doubling the size. We don’t know what caused the crash. Our test script may have played a part. We left that attempt out and repeated the round, and only the repeat counts. In an earlier try that we didn’t time, FreeCAD also crashed when we clicked OK to scale a model. Separately, in other tries we didn’t time, macOS said “FreeCAD quit unexpectedly” after we had quit it normally. When we had exported a file first, the file was already complete. Without any one round, FreeCAD gets 42.2 to 42.6 and SolidCraft 96.6 to 97.5. No letter changes. SolidCraft had already done part of the export before our clock started, while its export window was open. With that work added for both apps, the grades and the fastest app in each job stay the same (FreeCAD 45.6, SolidCraft 97.5). Added for only one of the two apps, FreeCAD would get 40.8 to 47.4, still a D. In two steps of FreeCAD’s practice the reader saw the finished picture earlier than our clock, by 0.46 seconds in opening and 0.16 seconds in doubling the size. With that taken off, FreeCAD gets 43.3 and SolidCraft 96.4. No letter changes. SolidCraft kept using about 14% of one processor core while it waited in its Open window. We raised the limit for that kind of background work for both apps before any counted round. Where the enlarged model ends up differs: FreeCAD scales around the origin, SolidCraft around the middle of the model. The size is the same. We stopped or set aside twelve other attempts before scoring, none because of a fault in either app."
+      "h": "549e344e3655",
+      "en": "FreeCAD crashed once in four timed attempts, in the second step of doubling the size. We don’t know what caused the crash. Our test script may have played a part. We left that attempt out and repeated the round, and only the repeat counts. In an earlier try that we didn’t time, FreeCAD also crashed when we clicked OK to scale a model. Separately, in other tries we didn’t time, macOS said “FreeCAD quit unexpectedly” after we had quit it normally. When we had exported a file first, the file was already complete. SolidCraft had already done part of the export before our clock started, while its export window was open. With that work added for both apps, the grades and the fastest app in each job stay the same (FreeCAD 45.6, SolidCraft 97.5). Added for only one of the two apps, FreeCAD would get 40.8 to 47.4, still a D. In two steps of FreeCAD’s practice the reader saw the finished picture earlier than our clock, by 0.46 seconds in opening and 0.16 seconds in doubling the size. With that taken off, FreeCAD gets 43.3 and SolidCraft 96.4. No letter changes. SolidCraft kept using about 14% of one processor core while it waited in its Open window. We raised the limit for that kind of background work for both apps before any counted round. Where the enlarged model ends up differs: FreeCAD scales around the origin, SolidCraft around the middle of the model. The size is the same. We stopped or set aside twelve other attempts before scoring, none because of a fault in either app."
     },
     "orig:solidworks:perf.evidence": {
       "h": "807d499e54d6",

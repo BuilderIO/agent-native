@@ -43,8 +43,8 @@
       "en": "**Choose Mermaid Live Editor when the order of the steps matters more than the position of each box.** Lucidchart lists live collaboration, manual layout and PDF export, all useful if several people need to prepare a diagram for print."
     },
     "rev:mermaid:takeaway": {
-      "h": "d24132fd0b11",
-      "en": "**Switch to Mermaid Live Editor for sequences, database diagrams and small flowcharts that change often.** Keep the text with your project so the next person can update it. **Stay with Lucidchart if you need to arrange shapes by hand, exchange Visio files or edit together.**"
+      "h": "ea365b51d858",
+      "en": "**Switch to Mermaid Live Editor for sequences, database diagrams and small flowcharts that change often.** Keep the text with your project so the next person can update it.\n\n**Stay with Lucidchart if you need to arrange shapes by hand, exchange Visio files or edit together.**"
     },
     "rev:mermaid:feedback": {
       "h": "681871a2794f",
@@ -55,8 +55,8 @@
       "en": "Mermaid Live Editor turns text into sequence diagrams, flowcharts and database diagrams that rearrange themselves as you type. See where manual layout still wins."
     },
     "rev:mermaid:v.intro": {
-      "h": "02cd7341b82c",
-      "en": "When a flight runs late, who checks the crew’s hours and who tells the passengers? Type each message in order and Mermaid Live Editor lays out the diagram. Add a step and everything moves to make room. The tradeoff is placement: you can’t drag a box, and a shared link is a snapshot."
+      "h": "ee70a8eb2600",
+      "en": "**Choose Mermaid Live Editor for diagrams that change often.** Edit the text and the diagram rearranges itself, but you can’t drag boxes freely and a shared link is a snapshot."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -155,8 +155,8 @@
       "en": "."
     },
     "rev:mermaid:compat.heading": {
-      "h": "a805911bc1ba",
-      "en": "Can I move diagrams between Mermaid Live Editor and Lucidchart?"
+      "h": "1f7f935e3c8a",
+      "en": "Can I move diagrams to and from Lucidchart?"
     },
     "rev:mermaid:compat.body": {
       "h": "c8909ba77d93",
@@ -211,16 +211,16 @@
       "en": "Can Mermaid show who does what, and when?"
     },
     "rev:mermaid:story:sequence.b[0].t[0]": {
-      "h": "08034d8565b5",
-      "en": "**Mermaid makes handoffs easy to follow because events appear in the order you write them.** You can revise an approval process without moving every later step by hand."
+      "h": "69cc2f54ab98",
+      "en": "**Mermaid makes handoffs easy to follow because events appear in the order you write them.** When a flight runs late, the diagram shows who checks the crew’s hours and who tells the passengers."
     },
     "rev:mermaid:story:sequence.b[1].img[0].alt": {
       "h": "adae04593c3e",
       "en": "Mermaid Live Editor with typed lines on the left and a diagram of who tells whom about a late flight on the right"
     },
     "rev:mermaid:story:sequence.b[2].t[0]": {
-      "h": "0f12679f6d8a",
-      "en": "**Works well:** Numbered steps, notes and “either this or that” boxes each take a short line of text."
+      "h": "e23c0d64e191",
+      "en": "Add a step without moving the later messages by hand. You can number the steps, add notes or show two possible outcomes with a short line of text each."
     },
     "rev:mermaid:story:flowchart.heading": {
       "h": "5b96d4a313bc",
@@ -235,8 +235,8 @@
       "en": "The late flight plan in Mermaid Live Editor, with its text on the left and a lane each for operations, crew and passengers on the right"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "8a27d98fa8b1",
-      "en": "**Works well:** Add a step and Mermaid makes room for it."
+      "h": "56efaa70bcb9",
+      "en": "Add a step and Mermaid makes room for it."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",
@@ -283,8 +283,8 @@
       "en": "Can I save a clean picture of a Mermaid diagram?"
     },
     "rev:mermaid:story:picture.b[0].t[0]": {
-      "h": "a8e7fe516b9c",
-      "en": "**Use SVG when the diagram needs to scale, and PNG when the recipient’s software struggles with SVG.** Neither export requires a sign-in. Keep the Mermaid source so you can revise the diagram later."
+      "h": "346da026b4e5",
+      "en": "**Use SVG when the diagram needs to scale, and PNG when the recipient’s software struggles with SVG.** Neither export requires a sign-in."
     },
     "rev:mermaid:story:picture.b[1].img[0].alt": {
       "h": "c0f717ec026b",
@@ -295,8 +295,8 @@
       "en": "The late flight plan as a saved picture, with a lane each for operations, crew and passengers"
     },
     "rev:mermaid:story:picture.b[2].t[0]": {
-      "h": "5ba502edd3fa",
-      "en": "**Works well:** An SVG stays sharp at any size."
+      "h": "a71f374aefe9",
+      "en": "An SVG stays sharp at any size. Keep the Mermaid source so you can revise the diagram later."
     },
     "rev:mermaid:story:picture.b[3].t[0]": {
       "h": "b9d743e8fdcc",
@@ -430,6 +430,10 @@
       "h": "56664789fe78",
       "en": "Bluesky, March 21, 2025"
     },
+    "rev:mermaid:note:visio": {
+      "h": "eb8f6fba24eb",
+      "en": "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan. Mermaid Live Editor takes text instead."
+    },
     "rev:mermaid:note:flowcharts": {
       "h": "f9eb38809264",
       "en": "Both editors draw flowcharts."
@@ -531,8 +535,8 @@
       "en": "for precise drawings on a Mac"
     },
     "orig:lucidchart:perf.summary": {
-      "h": "2932cb5c9626",
-      "en": "Excalidraw was quicker on all three jobs. On a chart with 3,240 seats, opening took about 31 ms less and moving all the seats took about 49 ms less. Undo was the difference you’d most likely notice. It took about 0.17 seconds per chart in Excalidraw and 0.37 seconds in draw.io. Two Excalidraw undos in round one took about 0.4 seconds each. We kept both."
+      "h": "d4f91266d8ec",
+      "en": "Excalidraw was quicker on all three jobs. **Undo made the biggest difference** when we rearranged a large seating chart. It took about 0.17 seconds per chart in Excalidraw and 0.37 seconds in draw.io."
     },
     "orig:lucidchart:perf.scope": {
       "h": "289b1890d2c8",
@@ -543,8 +547,8 @@
       "en": "On December 26, 2026, we ran our own local copies of the full draw.io 33.0.9 web editor and Excalidraw 0.18.1 offline inside our test pages. We used headless Chrome 159.0.8154.113 on one M4 Mac mini with 10 CPU cores, 16 GB of memory and macOS 26.6.2. We alternated which editor went first. Each time shown is the middle of three round totals, each covering eight charts. We counted differences of up to 100 ms per chart as equal, so only Undo cost draw.io points."
     },
     "orig:lucidchart:perf.limits": {
-      "h": "8ca6560a2e5a",
-      "en": "We timed each action until the finished chart appeared and the page responded again. We selected the seats before timing the drag. Opening includes Chrome’s question about leaving an edited draw.io chart. We confirmed automatically, which took about 11 ms per prompt in a separate check and didn’t change the grade. Lucidchart wasn’t in this test. These results don’t cover the hosted services, the draw.io desktop app or diagrams with text and connectors."
+      "h": "3671d4a8d5a1",
+      "en": "On a chart with 3,240 seats, Excalidraw opened the chart about 31 ms sooner and moved all the seats about 49 ms sooner. Two Excalidraw undos in round one took about 0.4 seconds each. We kept both. We timed each action until the finished chart appeared and the page responded again. We selected the seats before timing the drag. Opening includes Chrome’s question about leaving an edited draw.io chart. We confirmed automatically, which took about 11 ms per prompt in a separate check and didn’t change the grade. Lucidchart wasn’t in this test. These results don’t cover the hosted services, the draw.io desktop app or diagrams with text and connectors."
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",

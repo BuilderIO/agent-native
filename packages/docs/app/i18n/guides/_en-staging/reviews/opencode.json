@@ -151,8 +151,8 @@
       "en": "Does your Claude Code setup work in OpenCode?"
     },
     "rev:opencode:compat.body": {
-      "h": "69c8ae47bf23",
-      "en": "Before you let OpenCode change a real project, set separate permission rules for file edits and commands. The last matching rule wins."
+      "h": "1a502c6231f7",
+      "en": "Before you let OpenCode change a real project, **set separate permission rules for file edits and commands**. The last matching rule wins."
     },
     "rev:opencode:compat.evidence": {
       "h": "4ea8976cfe6f",
@@ -343,22 +343,26 @@
       "en": "Can you check changes before you keep them?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "05d6fb26b1c1",
-      "en": "Yes, and the two desktop apps are alike here. Both makers say their apps show changed files beside the chat, let you comment on a line for the agent to fix, and include a browser.\n\n**Undo has gaps in both apps**, so commit your work before a big job."
+      "h": "873a628b153c",
+      "en": "Yes, and the two desktop apps are alike here. Both makers say their apps show changed files beside the chat, let you comment on a line for the agent to fix, and include a browser."
     },
-    "rev:opencode:story:review.b[1].img[0].alt": {
+    "rev:opencode:story:review.b[1].t[0]": {
+      "h": "29c7e58ef013",
+      "en": "**Undo has gaps in both apps**, so commit your work before a big job."
+    },
+    "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
       "en": "Changes to a file in OpenCode’s terminal app, with removed lines in red, added lines in green and five passing tests below"
     },
-    "rev:opencode:story:review.b[1].img[1].alt": {
+    "rev:opencode:story:review.b[2].img[1].alt": {
       "h": "8704cfe5a79a",
       "en": "Claude Code’s desktop app listing changes file by file, with removed lines in red and added lines in green"
     },
-    "rev:opencode:story:review.b[2].t[0]": {
+    "rev:opencode:story:review.b[3].t[0]": {
       "h": "51e4a0f44d74",
       "en": "**You can read the changes line by line.** OpenCode puts test results below the edit in the terminal. Claude Code groups the edits by file in its desktop app."
     },
-    "rev:opencode:story:review.b[3].t[0]": {
+    "rev:opencode:story:review.b[4].t[0]": {
       "h": "548c8b5b75ec",
       "en": "**Check what undo covers.** OpenCode says it needs Git and skips ignored files and new files over 2 MB. Anthropic says Claude Code misses files changed only by shell commands and most edits by helper agents."
     },

@@ -3,8 +3,8 @@
   "id": "google-calendar",
   "units": {
     "alt:google-calendar:lead": {
-      "h": "05b80083f31e",
-      "en": "Google Calendar already lets people book time with you. **Thunderbird** is a free calendar app that can show your Google events on your computer.\n\nWe make **Agent-Native Calendar**, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**"
+      "h": "26f3d15255c4",
+      "en": "Google Calendar already lets people book time with you. Thunderbird is a free calendar app that can show your Google events on your computer.\n\nWe make Agent-Native Calendar, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -187,12 +187,12 @@
       "en": "Shown with our Focus Blocks mod."
     },
     "alt:google-calendar:app:calendar.rev.intro": {
-      "h": "be444c9634cf",
-      "en": "We make Agent-Native Calendar. This page covers the newer web app.\n\nIt’s separate from the open-source version."
+      "h": "09cf945c4bfe",
+      "en": "We make Agent-Native Calendar, and this covers its **newer web app, separate from the open-source version**."
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "778839d21788",
-      "en": "**Keep your Google Calendar.** Our listing says Agent-Native Calendar syncs changes with it."
+      "h": "cbdc0218d61c",
+      "en": "**Keep your Google Calendar.** Our listing says changes sync with it."
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
@@ -243,8 +243,8 @@
       "en": "Agent-Native Calendar picture: shown with our Focus Blocks mod."
     },
     "cmp:google-calendar:takeaway": {
-      "h": "ae354d133d2a",
-      "en": "**Try Thunderbird first if you want a free desktop calendar for your Google events.** Try Agent-Native Calendar if its mods interest you and you have a Google account with nothing important in it. Stay with Google Calendar if clients book you, you charge for appointments or you plan from your phone."
+      "h": "cf761b92ade0",
+      "en": "**Try Thunderbird first** if you want a free desktop calendar for your Google events. Try Agent-Native Calendar if its mods interest you and you have a Google account with nothing important in it. Stay with Google Calendar if clients book you, you charge for appointments or you plan from your phone."
     },
     "cmp:google-calendar:method": {
       "h": "c42bc652954a",

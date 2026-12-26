@@ -47,8 +47,8 @@
       "en": "**Check what you’re sharing.** Warp says “Help improve Warp” can collect AI chats and terminal content along with usage data. Crash reports have a separate switch."
     },
     "alt:warp:orig.rev.bad[2]": {
-      "h": "232c6564bb14",
-      "en": "**Memory use put one person off.** They went back to iTerm in 2025 after seeing Warp regularly use more than 1 GB."
+      "h": "246fce923770",
+      "en": "**Memory use put one person off.** They went back to iTerm after seeing Warp regularly use more than 1 GB."
     },
     "alt:warp:orig.rev.q[0].text": {
       "h": "4a2b58be942a",
@@ -207,8 +207,8 @@
       "en": "Does Ghostty work well over SSH?"
     },
     "alt:warp:app:ghostty.rev.qa[0].a": {
-      "h": "613e861131be",
-      "en": "**Yes, after a one-time fix on some servers.** A server that lacks Ghostty’s terminal description answers with “missing or unsuitable terminal: xterm-ghostty”. In Ghostty 1.4, type ghostty +ssh -- followed by the server address. Ghostty tries to install the description and falls back to a more common terminal type if it can’t."
+      "h": "682a2f288bdf",
+      "en": "**Yes, after a one-time fix on some servers.** A server that lacks Ghostty’s terminal description answers with “missing or unsuitable terminal: xterm-ghostty”. Type ghostty +ssh -- followed by the server address: Ghostty tries to install the description and falls back to a more common terminal type if it can’t."
     },
     "alt:warp:app:ghostty.rev.qa[0].sources[0]": {
       "h": "d125f882cede",
@@ -323,8 +323,8 @@
       "en": "Can I still share output and find old commands?"
     },
     "alt:warp:compat.body": {
-      "h": "d6e33e8d8a16",
-      "en": "**Old output stays within reach in both.** Ghostty’s release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal, and iTerm2 can search one command’s output on its own."
+      "h": "95b8d182ca49",
+      "en": "**Old output stays within reach in both.** Ghostty’s release notes say the default history limit is 50 MB per terminal, and iTerm2 can search one command’s output on its own."
     },
     "alt:warp:compat.evidence": {
       "h": "a4422632d5b4",
@@ -511,8 +511,8 @@
       "en": "Hacker News, 2026"
     },
     "cmp:warp:trial.summary": {
-      "h": "d49a2e431c64",
-      "en": "Ghostty got through a huge server log in about a minute. Warp took over six minutes. Ghostty also finished the colored output and Japanese text sooner, all in full-screen mode without scrollback."
+      "h": "828dcdaa0b0b",
+      "en": "**Ghostty got through a huge server log in about a minute.** Warp took over six minutes. Ghostty also finished the colored output and Japanese text sooner, all in full-screen mode without scrollback."
     },
     "cmp:warp:trial.method": {
       "h": "40c9f253ba93",
@@ -523,8 +523,8 @@
       "en": "Warp got through all three of our huge output tests faster than iTerm2. The gap was widest with 134 million lines of Japanese text: a little over 2 minutes in Warp, about 37 in iTerm2. That matters if you send very large logs through your terminal. We didn’t time typing or starting the apps."
     },
     "cmp:warp:add[0].method": {
-      "h": "4b84bfa7b1cd",
-      "en": "We timed Warp 0.2026.12.16.08.18.00 on December 23 and iTerm2 3.7.10 on December 25, 2026, on the same Mac mini (M4, 16 GB of memory, macOS 26.6.2). Both windows showed 128 columns and 47 rows in the same font and received exactly the same text. Each app did every job three times and the middle time counts. The clock starts with the first block of text and stops when the terminal answers a question sent after the last line. Each app gets a tenth of a second per job without a deduction. Warp’s times are the ones from its test with Ghostty, and its grade comes from that test. The two comparisons are separate, so iTerm2’s score can’t be compared with Ghostty’s. One iTerm2 round was thrown out and repeated in full, because the Mac’s login log couldn’t prove that nobody else had connected during it. We never looked at its times. One Warp round was repeated because of notification activity. iTerm2 keeps up to 1,000 lines that scroll off the top. Warp doesn’t in this mode. Both were left at their defaults. We didn’t measure what that costs. Warp’s tab sidebar was hidden so that both text areas had the same size. Other programs’ load differed by less than one percentage point between the apps. We didn’t record how much our own background monitor used. It was the same monitor for both apps. iTerm2’s times would have to be about three times shorter for a better grade. Without any one round, iTerm2 gets 16.3 to 16.6, always a D."
+      "h": "d49be7403296",
+      "en": "We timed Warp 0.2026.12.16.08.18.00 on December 23 and iTerm2 3.7.10 on December 25, 2026, on the same Mac mini (M4, 16 GB of memory, macOS 26.6.2). Both windows showed 128 columns and 47 rows in the same font and received exactly the same text. Each app did every job three times and the middle time counts. The clock starts with the first block of text and stops when the terminal answers a question sent after the last line. Each app gets a tenth of a second per job without a deduction. Warp’s times are the ones from its test with Ghostty, and its grade comes from that test. The two comparisons are separate, so iTerm2’s score can’t be compared with Ghostty’s. One iTerm2 round was thrown out and repeated in full, because the Mac’s login log couldn’t prove that nobody else had connected during it. We never looked at its times. One Warp round was repeated because of notification activity. iTerm2 keeps up to 1,000 lines that scroll off the top. Warp doesn’t in this mode. Both were left at their defaults. We didn’t measure what that costs. Warp’s tab sidebar was hidden so that both text areas had the same size. Other programs’ load differed by less than one percentage point between the apps. We didn’t record how much our own background monitor used. It was the same monitor for both apps. iTerm2’s times would have to be about three times shorter for a better grade."
     },
     "cmp:warp:qa[0][0]": {
       "h": "82be352bf5a5",

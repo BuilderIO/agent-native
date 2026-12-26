@@ -7,8 +7,8 @@
       "en": "Agent-Native Calendar review 2027: Worth adding to Google Calendar?"
     },
     "rev:calendar:edition": {
-      "h": "e02841abb056",
-      "en": "Reviewed December 2026 · Alpha · Web version"
+      "h": "72f2560678de",
+      "en": "Reviewed December 2026"
     },
     "rev:calendar:choice": {
       "h": "707e54a567a8",
@@ -27,12 +27,12 @@
       "en": "The weekly grid uses colored blocks much like Google Calendar. **The suggested times below it come from Focus Blocks**, an optional mod."
     },
     "rev:calendar:result": {
-      "h": "2e8bad9faf74",
-      "en": "Connecting your Google account gives the app access to your calendar. If your calendar belongs to an employer or a school, ask them first, because they can block outside apps and may have rules about who sees your meetings."
+      "h": "173ce84fffb8",
+      "en": "Connecting your Google account gives the app access to your calendar. If it belongs to an employer or school, ask them first, because they can block outside apps and may have rules about who sees your meetings."
     },
     "rev:calendar:snag": {
-      "h": "357efb29e576",
-      "en": "If your week includes recurring meetings, keep Google Calendar handy. Agent-Native Calendar rejected all four sample files with repeating events and directed us to Google Calendar instead."
+      "h": "ef15446f1859",
+      "en": "If your week includes recurring meetings, keep Google Calendar handy. Agent-Native Calendar rejected every sample file with repeating events and directed us to Google Calendar instead."
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
@@ -55,16 +55,16 @@
       "en": "Agent-Native Calendar is a free app that works with your Google Calendar. See who it suits, what it can see and keep, and when Google Calendar already does the job."
     },
     "rev:calendar:v.intro": {
-      "h": "5cf57a2ce5bb",
-      "en": "**If you just need a booking link, start with Google Calendar.** Its free personal accounts already include one booking page.\n\nThe reason to try Agent-Native Calendar is to add tools such as Focus Blocks to your existing schedule. We make this free alpha app.\n\nWe reviewed the newer web version, which also opens in Agent-Native Desktop and is separate from the open-source version."
+      "h": "02c4c9a97d39",
+      "en": "**If you just need a booking link, start with Google Calendar.** Its free personal accounts already include one booking page.\n\nThe reason to try Agent-Native Calendar is to add tools such as Focus Blocks to your existing schedule. We make this free alpha app.\n\nWe reviewed the newer web version, separate from the open-source version."
     },
     "rev:calendar:v.good[0]": {
       "h": "8a4d12d2d804",
       "en": "**Keep your Google Calendar.** The app works with the calendar you already have, so there’s nothing to move. It’s designed to save your changes back to Google, but we haven’t checked that ourselves."
     },
     "rev:calendar:v.good[1]": {
-      "h": "578367d44b64",
-      "en": "**You can offer guests a choice of times, according to the listing.** We haven’t tested the booking page."
+      "h": "8aca4189e407",
+      "en": "**Guests can choose their own times on the booking page.** That’s according to the listing; we haven’t tested it."
     },
     "rev:calendar:v.good[2]": {
       "h": "d187e3bb1412",
@@ -95,8 +95,8 @@
       "en": "Can I bring in Outlook or iCloud calendars?"
     },
     "rev:calendar:compat.body": {
-      "h": "93a8e414c78a",
-      "en": "**Keep Google Calendar on your phone if you combine schedules.** Its phone apps can show Outlook and iCloud calendars and let you add events there.\n\nThe web version accepts only public links. Keep private calendars private.\n\nWe couldn’t confirm support for calendars outside Google in Agent-Native Calendar.\n\nImporting a file is a separate question. Agent-Native Calendar accepted two files without recurring events.\n\nIt rejected all four files with recurring events and directed imports to Google Calendar instead."
+      "h": "6f98d6974a8e",
+      "en": "**Keep Google Calendar on your phone if you combine schedules.** Its phone apps can show Outlook and iCloud calendars and let you add events there.\n\nThe web version accepts only public links. Keep private calendars private.\n\nWe couldn’t confirm support for calendars outside Google in Agent-Native Calendar.\n\nImporting a file is separate: files without recurring events were accepted, but every file with them was rejected and imports were directed to Google Calendar instead."
     },
     "rev:calendar:compat.evidence": {
       "h": "958618c766b7",
@@ -147,8 +147,8 @@
       "en": "Is Agent-Native Calendar free?"
     },
     "rev:calendar:qa[0][1]": {
-      "h": "3062a5155eb4",
-      "en": "**The app itself is.** Agent-Native has no paid plans. Its assistant needs an AI account, which may cost money. Anything you already pay Google for stays the same."
+      "h": "e5ed15a8b013",
+      "en": "**The app itself is.** Agent-Native has no paid plans, its assistant needs an AI account that may cost money, and anything you pay Google for stays the same."
     },
     "rev:calendar:qa[0][2]": {
       "h": "ad484a46b9c7",
@@ -171,8 +171,8 @@
       "en": "What does Agent-Native Calendar see and keep?"
     },
     "rev:calendar:qa[2][1]": {
-      "h": "6b3e008b1095",
-      "en": "**Our privacy policy states that the Calendar app reads your calendar list, event details and free/busy times** (without specifying which version). Data isn’t sold, used for ads or used to train general AI models, though it can be shared with infrastructure providers and deleted data may stay in backups for a while. Don’t connect a Google account holding events you couldn’t share."
+      "h": "4daa3c7d8562",
+      "en": "**Our privacy policy says the Calendar app reads your calendar list, event details and free/busy times, without specifying which version.** Data isn’t sold, used for ads or to train general AI models, though providers may share it and deleted data may linger in backups, so connect only shareable events."
     },
     "rev:calendar:qa[2][2]": {
       "h": "3b497187f026",

@@ -103,8 +103,8 @@
       "en": "Three circles on a CADCraft grid with Tool Sets, Layers and Properties open. The File menu opens, Save As… is highlighted, and the menu closes. The drawing is still marked as unsaved."
     },
     "rev:cadcraft:perf": {
-      "h": "3736a101f902",
-      "en": "CADCraft saved the most time when we moved a whole drawing. For a large plan like ours, that meant waiting about two seconds instead of eleven in AutoCAD.\n\nCADCraft also zoomed out and made a PDF sooner. It opened the file slightly faster too, but both apps were quick enough that you’d barely notice."
+      "h": "b3f0aa9540ea",
+      "en": "**CADCraft saved the most time when we moved a whole drawing.** For a large plan like ours, that meant waiting about two seconds instead of eleven in AutoCAD.\n\nCADCraft also zoomed out and made a PDF sooner. It opened the file slightly faster too, but both apps were quick enough that you’d barely notice."
     },
     "rev:cadcraft:method[0][0]": {
       "h": "b749e8e21b9f",
@@ -483,8 +483,8 @@
       "en": "An office floor plan in AutoCAD for Mac with rows of desks, green chairs selected, and a palette of repeated shapes"
     },
     "orig:autocad:perf.summary": {
-      "h": "3736a101f902",
-      "en": "CADCraft saved the most time when we moved a whole drawing. For a large plan like ours, that meant waiting about two seconds instead of eleven in AutoCAD.\n\nCADCraft also zoomed out and made a PDF sooner. It opened the file slightly faster too, but both apps were quick enough that you’d barely notice."
+      "h": "b3f0aa9540ea",
+      "en": "**CADCraft saved the most time when we moved a whole drawing.** For a large plan like ours, that meant waiting about two seconds instead of eleven in AutoCAD.\n\nCADCraft also zoomed out and made a PDF sooner. It opened the file slightly faster too, but both apps were quick enough that you’d barely notice."
     },
     "orig:autocad:perf.scope": {
       "h": "7c0e18e3d3fc",

@@ -43,12 +43,12 @@
       "en": "Features"
     },
     "rev:comfyui:tradeoff": {
-      "h": "f0648792b525",
-      "en": "Midjourney lets you start with a few words and steer the style by ranking pictures. In ComfyUI you choose the model to suit the job, whether you’re drawing a comic, enlarging a photo or making a video."
+      "h": "0c4faef78883",
+      "en": "Midjourney lets you start with a few words and steer the style by ranking pictures. **In ComfyUI you choose the model** to suit the job, whether you’re drawing a comic, enlarging a photo or making a video."
     },
     "rev:comfyui:takeaway": {
-      "h": "38619bad49b0",
-      "en": "**Choose ComfyUI if you keep doing the same job.** Set up one product photo the way you want it. Then try the next one. If you can reuse the steps, the time you spent learning them starts to pay off.\n\n**Keep Midjourney if you’d rather spend the afternoon trying out book covers than choosing a model.** Midjourney Basic costs $10 a month. Before you cancel, see if you can make a cover you like in ComfyUI on your own computer."
+      "h": "db305cf189fe",
+      "en": "**Choose ComfyUI if you repeat the same edits across a catalog.** Try setting up one product shot and reusing the steps on another.\n\n**Keep Midjourney if you’d rather try ideas than choose models.** Before cancelling the $10 monthly Basic plan, check that your own computer can make the pictures you need."
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",
@@ -59,40 +59,40 @@
       "en": "ComfyUI lets you save the steps behind a picture and reuse them for free. Is that worth the extra setup when you can start with a sentence in Midjourney?"
     },
     "rev:comfyui:v.intro": {
-      "h": "2e49671b7c74",
-      "en": "ComfyUI is for people who want a say in every step between the first idea and the finished picture. **It’s free on your own computer, but you put the steps together yourself.** Midjourney is less work if you just want to describe a scene and see what comes back."
+      "h": "ce7e36a014cd",
+      "en": "ComfyUI is a free tool for generating and editing images with steps you can save and reuse. **It suits people who repeat edits across a series**, while Midjourney is easier for trying a quick idea."
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
       "en": "**You can bring your own style.** One user made a comic with a model trained on their own drawings."
     },
     "rev:comfyui:v.good[1]": {
-      "h": "5acfdad29fc4",
-      "en": "**One recipe can handle a whole set.** Set the size you need for your shop, then use the same steps for each product photo. A script can take care of the queue."
+      "h": "29397b82988a",
+      "en": "**Use one workflow for a whole catalog.** Set the size for a product photo and use a script to queue the rest."
     },
     "rev:comfyui:v.good[2]": {
-      "h": "b9bd00e6abe5",
-      "en": "**A picture can double as a set of instructions.** Send a PNG with the recipe inside and a colleague can open the steps. If you’d rather keep those settings to yourself, remove them from the copy you send."
+      "h": "f87462f29c2e",
+      "en": "**A PNG can include the steps behind a picture.** Keep them for a teammate or remove them from the copy you share if you want the settings to stay private."
     },
     "rev:comfyui:v.good[3]": {
-      "h": "8d9223be2bea",
-      "en": "**You can work offline.** Download the model and other files you need before you leave the studio. You can keep editing on the train without a connection."
+      "h": "f3b7fc162a30",
+      "en": "**You can work offline.** Download the model and source files before leaving the studio."
     },
     "rev:comfyui:v.bad[0]": {
-      "h": "2c26b68f5eeb",
-      "en": "**There’s a lot to learn first.** Even a ready-made template may call for a model you don’t have. The download can take several gigabytes."
+      "h": "d3b1bde01f7d",
+      "en": "**Templates still take setup.** A missing model can mean downloading several gigabytes."
     },
     "rev:comfyui:v.bad[1]": {
-      "h": "444751b020f2",
-      "en": "**Your computer sets the limits.** One user ran out of graphics memory just loading a video. Try a short clip before you plan a whole project around it."
+      "h": "df554d885aed",
+      "en": "**Try a short clip before planning a video project.** One user ran out of graphics memory just loading a video."
     },
     "rev:comfyui:v.bad[2]": {
-      "h": "7ee4dc3f3868",
-      "en": "**Cloud computing costs extra.** If your computer can’t handle a job, you can pay to run it on Comfy Cloud. Compare that bill with your Midjourney subscription."
+      "h": "3958e9d000aa",
+      "en": "**Comfy Cloud costs extra.** Compare its price with your Midjourney subscription if your computer can’t handle the job."
     },
     "rev:comfyui:v.bad[3]": {
-      "h": "780a77471f28",
-      "en": "**An update can interrupt a job.** A Windows user reported problems with ComfyUI updates. If you have a deadline tomorrow, save the update for next week."
+      "h": "2c0bb1fc0a3d",
+      "en": "**Avoid updates just before a deadline.** A Windows user reported problems after updating ComfyUI."
     },
     "rev:comfyui:win.alt": {
       "h": "681f53b233c3",
@@ -107,8 +107,8 @@
       "en": "No AI model used."
     },
     "rev:comfyui:perf": {
-      "h": "fd81fc7d1269",
-      "en": "InvokeAI made the first picture in 95 seconds, about 13 seconds ahead of ComfyUI with the same model. On this Mac, each picture still took at least a minute in both. Four more took about 6½ minutes in InvokeAI and 6¾ in ComfyUI. Both took about a minute to change an existing picture. The grades compare only these two apps on the same Mac. We sent requests directly to each app, so we didn’t measure how quickly the controls respond."
+      "h": "76e28c65c12a",
+      "en": "**Allow at least a minute per picture in either app on a Mac like ours.** InvokeAI produced the first image about 13 seconds sooner than ComfyUI, but editing an existing picture took about the same time in both.\n\nWe timed image generation and edits, not how quickly the controls respond. The comparison excludes Midjourney and the modified ComfyUI copy Get installs."
     },
     "rev:comfyui:method[0][0]": {
       "h": "664ec112f2a0",
@@ -151,8 +151,8 @@
       "en": "You can edit finished Midjourney downloads in ComfyUI, but you’ll need to build the steps yourself and supply any AI models they use."
     },
     "rev:comfyui:compat.table.caption": {
-      "h": "2f968d44cf79",
-      "en": "Based on ComfyUI 0.49.0 documentation; we didn’t buy a Midjourney plan or test the Agent-Native modified copy."
+      "h": "1f8767f39d9a",
+      "en": "These file options come from ComfyUI’s documentation. We didn’t test the modified copy Get installs or buy a Midjourney plan."
     },
     "rev:comfyui:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -183,12 +183,12 @@
       "en": "Not bundled"
     },
     "rev:comfyui:compat.table.row[2].c[1]": {
-      "h": "398787a03716",
-      "en": "The Agent-Native starter example uses no model; generating pictures from words requires supplying model files separately."
+      "h": "a74482c49fc1",
+      "en": "You can run the sample without a model. Supply model files to generate a picture from words."
     },
     "rev:comfyui:story:boxes.heading": {
-      "h": "286beeef87c1",
-      "en": "How hard is it to change a workflow?"
+      "h": "25a763e93fc6",
+      "en": "How do you change a workflow?"
     },
     "rev:comfyui:story:boxes.b[0].t[0]": {
       "h": "66d22fe78835",
@@ -207,16 +207,16 @@
       "en": "This small example only resizes a photo, so it doesn’t need an AI model. Making a picture from words takes more boxes and a model file."
     },
     "rev:comfyui:story:recipe-in-picture.heading": {
-      "h": "b9ef5dbc79eb",
-      "en": "Can you pick up an old picture where you left off?"
+      "h": "f349388f5150",
+      "en": "Can you reopen an old workflow?"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "e0c109425100",
-      "en": "Yes, if the PNG still holds the recipe. **Keep the original files too.** A recipe can tell ComfyUI which photo to open, but you’ll still need that photo and any models or add-ons the recipe uses."
+      "h": "8d2ba2224f93",
+      "en": "**Yes, if the PNG still contains the workflow.** Keep the original photo, models and add-ons too, since the workflow only tells ComfyUI which files to use."
     },
     "rev:comfyui:story:many-pictures.heading": {
-      "h": "08ecbefa2d55",
-      "en": "Can you give a whole folder of photos the same treatment?"
+      "h": "e421f94f429c",
+      "en": "Can you edit a folder of photos at once?"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
       "h": "b1c9ae8d88a6",
@@ -247,8 +247,8 @@
       "en": "Will it run on my Mac?"
     },
     "rev:comfyui:qa[1][1]": {
-      "h": "1c884de63456",
-      "en": "Yes, if your Mac has an Apple chip. ComfyUI Desktop needs at least 8 GB of memory. ComfyUI recommends 16 GB, and some models need more."
+      "h": "b1a3ad67c627",
+      "en": "ComfyUI Desktop requires an Apple chip and at least 8 GB of memory. Its makers recommend 16 GB, and larger models may need more."
     },
     "rev:comfyui:qa[1][2]": {
       "h": "05c577e08e31",
@@ -271,8 +271,8 @@
       "en": "Can I keep client pictures on my computer in ComfyUI?"
     },
     "rev:comfyui:qa[3][1]": {
-      "h": "203b3aec151c",
-      "en": "Yes. With a local model you can work offline. Choose a cloud model and the work goes to a server."
+      "h": "647cb5da46e8",
+      "en": "You can work offline with a local model. If you choose a cloud model, your work goes to a server."
     },
     "rev:comfyui:qa[3][2]": {
       "h": "5c1a48900cec",
@@ -319,16 +319,16 @@
       "en": "Chikorita"
     },
     "orig:midjourney:perf.summary": {
-      "h": "fd81fc7d1269",
-      "en": "InvokeAI made the first picture in 95 seconds, about 13 seconds ahead of ComfyUI with the same model. On this Mac, each picture still took at least a minute in both. Four more took about 6½ minutes in InvokeAI and 6¾ in ComfyUI. Both took about a minute to change an existing picture. The grades compare only these two apps on the same Mac. We sent requests directly to each app, so we didn’t measure how quickly the controls respond."
+      "h": "76e28c65c12a",
+      "en": "**Allow at least a minute per picture in either app on a Mac like ours.** InvokeAI produced the first image about 13 seconds sooner than ComfyUI, but editing an existing picture took about the same time in both.\n\nWe timed image generation and edits, not how quickly the controls respond. The comparison excludes Midjourney and the modified ComfyUI copy Get installs."
     },
     "orig:midjourney:perf.scope": {
       "h": "694dea681fb9",
       "en": "Median times for three jobs, three rounds each · December 25, 2026"
     },
     "orig:midjourney:perf.method": {
-      "h": "edd2e84c3fe2",
-      "en": "We timed InvokeAI 7.0.1 and ComfyUI on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We timed ComfyUI from its maker’s own public code of Dec 16, 2026, which calls itself version 0.49.0, not the modified copy that our Get button installs. Both used the same model file (Juggernaut XL v9), the same prompt, a size of 1024 x 1024 and 20 steps for each new picture. Changing a picture took 12 steps in both. Each app did every job three times, taking turns, and the middle time counts. No job varied by more than 2% between rounds. Each app gets a tenth of a second per job without a deduction."
+      "h": "fe56da5b6f44",
+      "en": "We timed InvokeAI 7.0.1 and ComfyUI on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We timed ComfyUI from its maker’s own public code of Dec 16, 2026, which calls itself version 0.49.0, not the modified copy that our Get button installs. Both used the same model file (Juggernaut XL v9), the same prompt, a size of 1024 x 1024 and 20 steps for each new picture. Changing a picture took 12 steps in both. We sent requests directly to each app. InvokeAI took 95 seconds for the first picture, then about 6½ minutes for four more against 6¾ in ComfyUI. Changing a picture took about a minute in each. Each app did every job three times, taking turns, and the middle time counts. No job varied by more than 2% between rounds. Each app gets a tenth of a second per job without a deduction."
     },
     "orig:midjourney:perf.limits": {
       "h": "a6b22cd56b5d",

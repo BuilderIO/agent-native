@@ -39,8 +39,8 @@
       "en": "Features: can OpenClaw replace Manus?"
     },
     "rev:openclaw:tradeoff": {
-      "h": "dbca968a1c79",
-      "en": "The edition Get installs turns off schedules and chat apps, while OpenClaw’s own download includes both. Manus’s documentation also shows how to edit slides and websites in the app, but we couldn’t find a comparable editor in OpenClaw’s guide."
+      "h": "0af0e8dbda34",
+      "en": "**The edition Get installs turns schedules and chat apps off; OpenClaw’s own download includes both.** Manus documents editing slides and websites in the app, but no comparable editor appears in OpenClaw’s guide."
     },
     "rev:openclaw:takeaway": {
       "h": "419d3e40a296",
@@ -75,8 +75,8 @@
       "en": "**You can read and edit its memory.** OpenClaw keeps notes in files you control, so you can track changes in version control."
     },
     "rev:openclaw:v.bad[0]": {
-      "h": "8bc4e7a6ba61",
-      "en": "**“Ask me” still allows working-folder edits.** Documented behavior lets it modify files in its working folder, and scheduled jobs need separate permission checks."
+      "h": "ce18ab5235ce",
+      "en": "**“Ask me” still allows working-folder edits.** It can modify files there, and scheduled jobs need separate permission checks."
     },
     "rev:openclaw:v.bad[1]": {
       "h": "f2c369c8f737",
@@ -111,8 +111,8 @@
       "en": "Can you bring your work from Manus?"
     },
     "rev:openclaw:compat.body": {
-      "h": "b03da252de09",
-      "en": "Check permissions and read any third-party skill before turning it on, and test one recurring routine before moving the rest."
+      "h": "575d1fd338a3",
+      "en": "**Check permissions and read any third-party skill** before turning it on, and test one recurring routine before moving the rest."
     },
     "rev:openclaw:compat.evidence": {
       "h": "5c208aef75eb",
@@ -203,8 +203,8 @@
       "en": "."
     },
     "rev:openclaw:story:schedules.heading": {
-      "h": "8d16e9eaf43b",
-      "en": "Can OpenClaw do a job every week without being asked?"
+      "h": "7c6c7de8c905",
+      "en": "Can it run a weekly job on its own?"
     },
     "rev:openclaw:story:schedules.b[0].t[0]": {
       "h": "2d2f4721cb5f",
@@ -359,8 +359,8 @@
       "en": "Does OpenClaw cost anything?"
     },
     "rev:openclaw:qa[1][1]": {
-      "h": "df1d1038b5a9",
-      "en": "The app is free. Hosted models can charge by use. One person reported about 25¢ a week for small chores after about $10 to set up. Another reported spending about $500 on the first day. Try one job and check the bill before you put it on a schedule."
+      "h": "42516de3ff21",
+      "en": "The app is free; hosted models can charge by use. One person reported about 25¢ a week for small chores after about $10 to set up, another about $500 on the first day, so try one job and check the bill before scheduling it."
     },
     "rev:openclaw:qa[1][2]": {
       "h": "1936ea27ee84",

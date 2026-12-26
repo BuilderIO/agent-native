@@ -3,16 +3,16 @@
   "id": "illustrator",
   "units": {
     "alt:illustrator:lead": {
-      "h": "616a68a8a5e7",
-      "en": "VectorCraft feels closest to Illustrator when you draw a logo, while SVG-Edit is handy for changing an icon’s color or editing its markup. Inkscape gives you a full desktop editor built around SVG."
+      "h": "ced7f81f17a1",
+      "en": "**Choose VectorCraft for familiar logo tools**, Inkscape for drawing in SVG or SVG-Edit for a quick fix in a browser. Keep Illustrator if your client expects an editable .ai file."
     },
     "alt:illustrator:overview": {
-      "h": "5e152b91a2a6",
-      "en": "**Ask which file the recipient needs.** A developer may only need an SVG, while an agency that wants an editable .ai file is a reason to keep Illustrator."
+      "h": "571a445493c8",
+      "en": "Ask what the recipient needs before switching. A developer can use SVG code, while a printer may want a PDF with the original fonts and colors."
     },
     "alt:illustrator:orig.intro": {
-      "h": "fdab4e27d09b",
-      "en": "The standard for professional logos, packaging and print, with native support for .ai files."
+      "h": "50201d4f46a4",
+      "en": "The standard for professional logos, packaging and print, with **native support for .ai files**."
     },
     "alt:illustrator:orig.rev.good[0]": {
       "h": "aeba796d5175",
@@ -23,16 +23,16 @@
       "en": "**You can hand over the original.** If a printer or agency asks for an .ai file, Illustrator saves one directly."
     },
     "alt:illustrator:orig.rev.good[2]": {
-      "h": "2ce4007dc909",
-      "en": "**It gets on with the rest of Adobe.** Draw a shape here and animate it in After Effects, or drop it into an InDesign page. If you use two or three of those apps, that’s hard to give up."
+      "h": "edb381c03d8f",
+      "en": "**Artwork moves between Adobe apps.** Animate a shape in After Effects or place it in an InDesign layout."
     },
     "alt:illustrator:orig.rev.bad[0]": {
-      "h": "f43e5796233b",
-      "en": "**It’s easy to forget between projects.** If you open it twice a year, expect to look things up again. The screen may have changed since last time too."
+      "h": "dd846f9696c5",
+      "en": "**Occasional users may need a refresher.** Menus can change between projects, so allow time to find the tools again."
     },
     "alt:illustrator:orig.rev.bad[1]": {
-      "h": "ee551f661079",
-      "en": "**There’s no version you simply own.** You keep paying for as long as you want to edit in it. One occasional user pays the same as someone who’s in it all day."
+      "h": "7a5138429a5f",
+      "en": "**You keep paying between projects.** Occasional users pay the same subscription as someone who draws every day."
     },
     "alt:illustrator:orig.rev.q[0].text": {
       "h": "a013d7aef21c",
@@ -59,8 +59,8 @@
       "en": "Is there a free version of Illustrator?"
     },
     "alt:illustrator:orig.rev.qa[0].a": {
-      "h": "787b8c3a4183",
-      "en": "No. There’s a seven-day free trial of the full app. Put the end date in your calendar before you start it."
+      "h": "7b03cd6d4ca7",
+      "en": "The full app has a seven-day free trial. Set a reminder before it ends."
     },
     "alt:illustrator:orig.rev.qa[0].sources[0]": {
       "h": "37ed0ebc314a",
@@ -71,8 +71,8 @@
       "en": "Does it cost anything to cancel Illustrator early?"
     },
     "alt:illustrator:orig.rev.qa[1].a": {
-      "h": "7eb8bb788b66",
-      "en": "It depends which plan you picked. A yearly plan that you pay monthly has a fee after the first 14 days: half of what’s left on the year. Check which plan you’re on before you cancel."
+      "h": "0c5e9033caf5",
+      "en": "On a yearly plan paid monthly, cancelling after 14 days costs half the remaining balance. Check your plan before cancelling."
     },
     "alt:illustrator:orig.rev.qa[1].sources[0]": {
       "h": "a200603147ef",
@@ -83,16 +83,16 @@
       "en": "Will an .ai file open in other apps?"
     },
     "alt:illustrator:orig.rev.qa[2].a": {
-      "h": "07c76ed4c59d",
-      "en": "It depends how it was saved. Adobe recommends keeping a PDF copy inside the .ai file, and even then another app may not be able to edit all of it. If you’re about to leave Illustrator, save SVG and PDF copies of your work first."
+      "h": "41d04255cb11",
+      "en": "Adobe recommends keeping a PDF copy inside the .ai file, but another app may still lose editable parts. Save SVG and PDF copies before leaving Illustrator."
     },
     "alt:illustrator:orig.rev.qa[2].sources[0]": {
       "h": "f10a709eb55c",
       "en": "Adobe on .ai files"
     },
     "alt:illustrator:app:vectorcraft.intro": {
-      "h": "abfb69816b90",
-      "en": "VectorCraft puts Illustrator’s drawing tools where you expect them. Its separate command-line app lets an AI assistant draw and inspect artwork through MCP."
+      "h": "86fda1571d08",
+      "en": "**VectorCraft puts Illustrator’s drawing tools where you expect them**. Its separate command-line app lets an AI assistant draw and inspect artwork through MCP."
     },
     "alt:illustrator:app:vectorcraft.slides[0].alt": {
       "h": "5a6d68dae916",
@@ -107,16 +107,16 @@
       "en": "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy."
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
-      "h": "07882ae2f264",
-      "en": "**It has the tools you’d miss first.** Its makers list Pathfinder, gradient mesh, image tracing and several artboards in one file. The browser version means you can look around before you install anything."
+      "h": "342c1f86a0df",
+      "en": "**The drawing tools cover more than outlines.** VectorCraft lists Pathfinder, gradient mesh, tracing and multiple artboards in one file."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
       "h": "e3d2bc36c8b9",
       "en": "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[1]": {
-      "h": "a926726d51b2",
-      "en": "**It isn’t finished, and its makers say so.** They call it an alpha, about 70% ready for real work. People have reported crashes on its public bug list."
+      "h": "ae1d93a8f265",
+      "en": "**Save often.** People report crashes and the makers rate this alpha about 70% ready for professional work."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[2]": {
       "h": "a90801734f2e",
@@ -171,16 +171,16 @@
       "en": "Can I use VectorCraft without installing it?"
     },
     "alt:illustrator:app:vectorcraft.rev.qa[2].a": {
-      "h": "dd0c92d3a5b6",
-      "en": "Yes. It has a browser version. For everyday work there are apps for Mac, Windows and Linux."
+      "h": "214ba437e90d",
+      "en": "Yes, you can use VectorCraft in a browser. Its makers also offer desktop apps for Mac, Windows and Linux."
     },
     "alt:illustrator:app:vectorcraft.rev.qa[2].sources[0]": {
       "h": "602cf0448d19",
       "en": "VectorCraft’s project page"
     },
     "alt:illustrator:app:svgedit.intro": {
-      "h": "436bee7a78a2",
-      "en": "SVG-Edit lets you change an icon and edit the underlying SVG code in the browser. Ask for an SVG copy first if someone sends you an Illustrator file."
+      "h": "84c04a05e5b3",
+      "en": "SVG-Edit lets you change an icon and **edit the underlying SVG code** in the browser. Ask for an SVG copy first if someone sends you an Illustrator file."
     },
     "alt:illustrator:app:svgedit.slides[0].alt": {
       "h": "52351815a487",
@@ -199,12 +199,12 @@
       "en": "A made-up campsite drawing in SVG-Edit 7.5.0. The large green tent is selected and moves right, toward the lake, then back to its place."
     },
     "alt:illustrator:app:svgedit.rev.good[0]": {
-      "h": "82d42c01508d",
-      "en": "**You can be done in a couple of minutes.** There’s nothing to install and no account. Open the file, change a color, save, and close the tab."
+      "h": "359246862f7c",
+      "en": "**Start without installing anything or creating an account.** Open an icon, change a color and save the SVG."
     },
     "alt:illustrator:app:svgedit.rev.good[1]": {
-      "h": "146988ef459e",
-      "en": "**You can type the exact answer.** Open the code behind the drawing and change a width or a color by hand. That’s handy when a website needs one precise shade."
+      "h": "3eb8ca19dfef",
+      "en": "**Match a website’s exact shade.** You can edit a color or width directly in the SVG code."
     },
     "alt:illustrator:app:svgedit.rev.good[2]": {
       "h": "e46c3be205c5",
@@ -259,8 +259,8 @@
       "en": "Will my text look the same in SVG-Edit?"
     },
     "alt:illustrator:app:svgedit.rev.qa[0].a": {
-      "h": "a417c1b4efa4",
-      "en": "It depends on the font. If it isn’t there, you’ll see another one. For a logo, turn the letters into outlines in Illustrator before you save the SVG. You won’t be able to retype them, so keep a copy with live text."
+      "h": "999cb6c16057",
+      "en": "Missing fonts change how text looks. Outline logo lettering in Illustrator before exporting, but keep an editable copy because you can’t retype outlines."
     },
     "alt:illustrator:app:svgedit.rev.qa[0].sources[0]": {
       "h": "426874587a52",
@@ -283,8 +283,8 @@
       "en": "Is SVG-Edit good enough to design a logo?"
     },
     "alt:illustrator:app:svgedit.rev.qa[2].a": {
-      "h": "1cdb9260e916",
-      "en": "No, not from scratch. You can’t cut one shape out of another, and most logos need that sooner or later. It’s better for fixing a logo you already have. VectorCraft is free too and has the tools."
+      "h": "68ca6282cc7a",
+      "en": "Start with VectorCraft if you need to cut one shape out of another. SVG-Edit can group shapes but lacks that tool."
     },
     "alt:illustrator:app:svgedit.rev.qa[2].sources[0]": {
       "h": "fe58869ef74f",
@@ -295,12 +295,12 @@
       "en": "VectorCraft’s project page"
     },
     "alt:illustrator:app:inkscape.intro": {
-      "h": "4111840b6dd9",
-      "en": "Inkscape is a free vector drawing program for Windows, Mac and Linux that uses SVG as its native format. We tried Inkscape 1.4.3 on Linux. We haven’t tried the Mac or Windows versions."
+      "h": "ec8bbe69bab5",
+      "en": "Inkscape is a free desktop drawing app that **saves SVG files directly**. We checked the Linux version only."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "8f859b19508b",
-      "en": "**Inkscape is the long-established free choice for drawing logos, icons and diagrams as vectors.**"
+      "h": "25cdea41975a",
+      "en": "**Choose Inkscape for logos, diagrams and multi-page drawings.** It also runs on Mac and Windows, which we haven’t tried."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
       "h": "85069a0dba3a",
@@ -315,8 +315,8 @@
       "en": "**A picture can be traced into shapes.** In our test, tracing a flat picture gave separate shapes that could be recolored one at a time."
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
-      "h": "27e4117c8eb2",
-      "en": "**It doesn’t save .ai files.** Its Open window lists Adobe Illustrator files, but we had no real .ai file to try, so keep your original and exchange SVG or PDF."
+      "h": "bc02cb2c14c7",
+      "en": "**Keep the original .ai file.** Inkscape can open some Illustrator files but can’t save in that format, so exchange SVG or PDF copies."
     },
     "alt:illustrator:app:inkscape.rev.bad[1]": {
       "h": "70e2827178e3",
@@ -331,8 +331,8 @@
       "en": "What should I hand over from Inkscape?"
     },
     "alt:illustrator:app:inkscape.rev.qa[0].a": {
-      "h": "6b87eb18d7a2",
-      "en": "**An SVG, or a PDF if the receiver needs one.** SVG is Inkscape’s native format, so shapes and text stay editable there. In our test, the PDF kept live shapes and text instead of flattening to a picture. Keep your .ai original beside any copy you move."
+      "h": "b47e7b83e1c7",
+      "en": "**Send SVG for editing or PDF for viewing.** The PDF we exported kept live shapes and text, but keep the original Illustrator file for revisions."
     },
     "alt:illustrator:app:inkscape.rev.qa[0].sources[0]": {
       "h": "73066bcd8cc1",
@@ -347,16 +347,16 @@
       "en": "Will your Illustrator files open?"
     },
     "alt:illustrator:compat.body": {
-      "h": "9bf8b9eeca10",
-      "en": "**Keep the original .ai file.** Once an effect becomes a plain shape, you can’t adjust it as an effect. In VectorCraft, look for pink boxes behind text and thin lines across solid areas of maps. Those accounted for most SVG failures.\n\n**For SVG-Edit, turn logo text into outlines before exporting the SVG.** Keep a copy with editable text."
+      "h": "5c63d845e3e8",
+      "en": "Keep the original .ai file. Once an effect becomes a shape you can’t change its settings.\n\nCheck for pink boxes behind text and fine lines across solid map areas in VectorCraft. Those were the most common problems.\n\nFor SVG-Edit, outline logo lettering before exporting. Keep a separate copy with editable text."
     },
     "alt:illustrator:compat.evidence": {
       "h": "5475403f046b",
       "en": "What VectorCraft reads and writes"
     },
     "alt:illustrator:compat.table.takeaway": {
-      "h": "d91285c466ec",
-      "en": "Keep the .ai original beside any copy you move."
+      "h": "11c883a9e7d0",
+      "en": "**Keep the .ai original** beside any copy you move."
     },
     "alt:illustrator:compat.table.caption": {
       "h": "7d9230c827c4",
@@ -423,24 +423,24 @@
       "en": "SVG reopened edited; Illustrator return not tested"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "bedaa6b65d7b",
-      "en": "All 11 files with a PDF copy inside opened. An older PostScript file didn’t. Keep the original and exchange SVG or PDF."
+      "h": "6c932c2b792a",
+      "en": "Inkscape 1.2.2 on Linux opened all 11 files containing a PDF copy but rejected an older PostScript file. Our separate feature check in 1.4.3 covered the Open menu only."
     },
     "cmp:illustrator:gridIntro": {
-      "h": "571aa3689504",
-      "en": "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description. SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. Inkscape is a good fit for editable SVGs and multipage drawings. We checked it on Linux."
+      "h": "479cdc9387c1",
+      "en": "**VectorCraft covers logos, icons, posters and maps**, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description. SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. Inkscape is a good fit for editable SVGs and multipage drawings. We checked it on Linux."
     },
     "cmp:illustrator:takeaway": {
-      "h": "bfb69b201f6b",
-      "en": "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** Its makers say it can open many older .ai files. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.\n\n**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it."
+      "h": "1e727a524b61",
+      "en": "**Switch to VectorCraft if you deliver PDFs or SVGs.** It suits logos, icons, posters and maps. Its makers say it can open many older .ai files. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.\n\nUse SVG-Edit for the odd repair: a color, a curve, a word in an icon. Its maintainer is stepping down and looking for someone to take over, so don't build a business on it."
     },
     "cmp:illustrator:method": {
       "h": "6511c254f872",
       "en": "Illustrator is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nWe opened each published drawing in Illustrator and exported it as an SVG for the other apps. Fourteen of the 20 were already SVGs. Seven of the 20 exported drawings already looked different when we reopened them in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings in each app. Without that rule, SVG-Edit would keep its C and VectorCraft would have 9 of 20 passes instead of 11. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. In SVG-Edit, 15 of the 20 drawings looked right, 14 of those kept our edit, and 13 also looked right back in Illustrator. In VectorCraft, 12 looked right, all 12 kept our edit, and 11 also looked right back in Illustrator. We couldn’t tell for the twelfth, which looked right in VectorCraft but split our readers on the copy back in Illustrator, so VectorCraft has 19 clear results. The two apps ran in desktop browsers on separate Macs, so their installed fonts differed; Illustrator reopened the saved copies on one Mac. A drawing passed only if it looked right in the app, reopened in Illustrator without a repair prompt with our edit in place, and still looked right there. One drawing was left out because it is also part of another drawing in the set, leaving 20.\n\nWhat we say about VectorCraft’s .ai support comes from its makers’ documentation."
     },
     "cmp:illustrator:row:open-ai-files.note": {
-      "h": "36504148536d",
-      "en": "VectorCraft’s makers say it opens many .ai files. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG. Inkscape lists Illustrator files in its Open window, but we had no .ai file to try."
+      "h": "2e7e37fdaaa6",
+      "en": "VectorCraft’s makers say it opens many .ai files. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG. Inkscape 1.4.3 listed Illustrator files in its Open window, but we checked actual files in an older version only."
     },
     "cmp:illustrator:row:draw-and-reshape-curves.note": {
       "h": "afa72da0c7a7",
@@ -575,20 +575,20 @@
       "en": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "611cc2a25e85",
-      "en": "Our 35 MB map opened in about 3.5 seconds in Illustrator and VectorCraft, and 4.6 seconds in SVG-Edit. Saving it as an SVG took under 2.5 seconds in all three, with VectorCraft quickest at 1.7 seconds. That’s one unusually detailed map. A simple logo may feel different. We used the web editions of VectorCraft and SVG-Edit."
+      "h": "5451df834ad6",
+      "en": "Illustrator and VectorCraft opened our detailed map in about 3.5 seconds, roughly a second ahead of SVG-Edit. On a simple logo you may notice less difference.\n\n**Saving an SVG was quick in all three.** VectorCraft finished first, and even the slowest took under 2.5 seconds."
     },
     "cmp:illustrator:trial.method": {
-      "h": "99e3fde4904d",
-      "en": "On December 24, 2026, we timed VectorCraft 0.25.3 (web edition) and SVG-Edit 7.5.0 on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2 and Chrome 159. Both ran in Chrome from a small server on the same Mac, taking turns. On December 25, we timed Adobe Illustrator 31.0.1 on another Mac mini of the same model and with the same macOS. Each app did every job five times and the middle time counts. We timed three separate jobs on a 35 MB map, each on a fresh copy: opening it, turning one island black and saving the map as an SVG. We always clicked visible commands and didn’t time starting the apps. The map is a generated picture of islands, 8,100 × 5,400, with 19,529 irregular patches of 112 points each and four square corner marks. This map has far more detail than a typical logo or icon. The opening time runs from the first menu click through fitting the map to the window, selecting one patch and clearing the selection. We opened the test map, then a different map. Only the final opening of the test map counted. The color time runs from dragging a selection around the island through changing its fill, deselecting, selecting one changed patch and clearing it. The saving time runs from the first click on the save menu through the options to the last change to the file. The two seconds we wait to be sure the file is finished, and reopening it to check the edits, aren’t in the time. The saved copy has the original colors. We also grouped one island on the map. That took under a second in all three apps, so it doesn’t count. Opening in SVG-Edit includes two clicks to fit the drawing to the window. VectorCraft fits it by itself. We give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that. Illustrator ran on another Mac of the same model. Making its times 5% faster or slower changes no letter. All three apps kept using the processor between steps after the result was visible. We stopped timing each step when its result appeared. Over a full round, that background work used about 28 to 30 seconds of processor time in Illustrator, 23 to 25 in VectorCraft and 10 to 11 in SVG-Edit. We give every job a tenth of a second of leeway. Counted for each click instead, all three would get an A. VectorCraft opened the map in about 2.1 seconds in two rounds and 3.5 seconds in the other three. We don’t know why. We couldn’t prove that every step had finished changing on screen. With 57 more milliseconds for those steps in only some of the apps, Illustrator or SVG-Edit could reach an A, and neither would drop below a B."
+      "h": "a7c0448df2e2",
+      "en": "On December 24, 2026, we timed VectorCraft 0.25.3 (web edition) and SVG-Edit 7.5.0 on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2 and Chrome 159. Both ran in Chrome from a small server on the same Mac, taking turns. On December 25, we timed Adobe Illustrator 31.0.1 on another Mac mini of the same model and with the same macOS. Each app did every job five times and the middle time counts. We timed three separate jobs on a 35 MB map, each on a fresh copy: opening it, turning one island black and saving the map as an SVG. We always clicked visible commands and didn’t time starting the apps. The map is a generated picture of islands, 8,100 × 5,400, with 19,529 irregular patches of 112 points each and four square corner marks. This map has far more detail than a typical logo or icon. The opening time runs from the first menu click through fitting the map to the window, selecting one patch and clearing the selection. We opened the test map, then a different map. Only the final opening of the test map counted. The color time runs from dragging a selection around the island through changing its fill, deselecting, selecting one changed patch and clearing it. The saving time runs from the first click on the save menu through the options to the last change to the file. The two seconds we wait to be sure the file is finished, and reopening it to check the edits, aren’t in the time. The saved copy has the original colors. We also grouped one island on the map. That took under a second in all three apps, so it doesn’t count. Opening in SVG-Edit includes two clicks to fit the drawing to the window. VectorCraft fits it by itself. We give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that. Illustrator ran on another Mac of the same model. All three apps kept using the processor between steps after the result was visible. We stopped timing each step when its result appeared. Over a full round, that background work used about 28 to 30 seconds of processor time in Illustrator, 23 to 25 in VectorCraft and 10 to 11 in SVG-Edit. We give every job a tenth of a second of leeway. Counted for each click instead, all three would get an A. VectorCraft opened the map in about 2.1 seconds in two rounds and 3.5 seconds in the other three. We don’t know why. We couldn’t prove that every step had finished changing on screen. With 57 more milliseconds for those steps in only some of the apps, Illustrator or SVG-Edit could reach an A, and neither would drop below a B."
     },
     "cmp:illustrator:add[0].summary": {
-      "h": "558a3a6037b3",
-      "en": "On Linux, turning the island’s 4,562 red patches black took 23.8 seconds in Inkscape and 4.7 seconds in VectorCraft. This separate test sets Inkscape’s grade. VectorCraft keeps its Mac grade."
+      "h": "dc7fda45f51a",
+      "en": "On Linux, **changing a color across a detailed map took about 24 seconds in Inkscape and five in VectorCraft**. That wait adds up when you try several color schemes.\n\nThis comparison sets only Inkscape’s grade. VectorCraft keeps its Mac grade, and the browser blocked SVG-Edit’s Save As window on Linux."
     },
     "cmp:illustrator:add[0].method": {
-      "h": "ef85533c09bf",
-      "en": "On December 26, 2026, we timed Inkscape 1.4.3 and VectorCraft 0.25.3 in its web edition on the same Linux machine with an NVIDIA L4. VectorCraft ran in Chrome for Testing 159.0.8154.112. We alternated which app went first over three rounds and used the middle time for each job. Each app opened a fresh copy of the 35 MB map, saved it as an SVG in its original colors and then recolored the island. SVG-Edit opened the map on Linux, but the browser blocked its Save As window. We kept all three Mac grades separate from these times."
+      "h": "b35af04730bb",
+      "en": "On December 26, 2026, we timed Inkscape 1.4.3 and VectorCraft 0.25.3 in its web edition on the same Linux machine with an NVIDIA L4. VectorCraft ran in Chrome for Testing 159.0.8154.112. We alternated which app went first over three rounds and used the middle time for each job. Each app opened a fresh copy of the 35 MB map, saved it as an SVG in its original colors and then changed the island’s 4,562 red patches to black (23.8 seconds in Inkscape and 4.7 in VectorCraft). SVG-Edit opened the map on Linux, but the browser blocked its Save As window. We kept all three Mac grades separate from these times."
     },
     "cmp:illustrator:qa[0][0]": {
       "h": "c1c7515765dc",

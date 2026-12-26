@@ -7,8 +7,8 @@
       "en": "QCAD Community review: Can it replace AutoCAD?"
     },
     "rev:qcad:edition": {
-      "h": "d77e6fb7618e",
-      "en": "Tested December 2026 · QCAD Community 27.1.0.0 on Linux (Debian 13.7)"
+      "h": "5b8f82afd649",
+      "en": "Tested December 2026"
     },
     "rev:qcad:choice": {
       "h": "4ef850e4b64c",
@@ -43,20 +43,20 @@
       "en": "**The free edition covers a single drawing best.** You can trim edges, hatch a ring and rotate copies around a center. QCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy. Many of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first."
     },
     "rev:qcad:takeaway": {
-      "h": "438240d60ad3",
-      "en": "**We’d use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** It’s a good fit if you type coordinates, repeat the same details and control the final print yourself. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD for jobs that have to come back as DWG.** If you depend on attributes or sheet layouts, start with a copy and check those details in the receiving app before you commit."
+      "h": "6fc7dee7986e",
+      "en": "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** If symbols carry part numbers or the drawing has several layouts, check both in the receiving app before committing to a switch."
     },
     "rev:qcad:feedback": {
-      "h": "f155bea550cc",
-      "en": "We built QCAD Community 27.1.0.0 from source on Linux and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window."
+      "h": "0a4451d54522",
+      "en": "We built QCAD Community 27.1.0.0 from source on Linux (Debian 13.7) and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window."
     },
     "rev:qcad:desc": {
       "h": "601036b7a2da",
       "en": "QCAD Community is a free 2D drafting app for DXF drawings and scaled PDFs. Keep AutoCAD if clients need DWG files or editable sheet layouts."
     },
     "rev:qcad:v.intro": {
-      "h": "f1e0c4ee7a5e",
-      "en": "Check which edition you’re using before you commit to a project. The standard download includes a timed Professional trial, so tools you rely on at first can disappear when it ends. This review covers Community on Linux."
+      "h": "d235f51bd5bc",
+      "en": "**QCAD Community is a free 2D drafting app for precise DXF plans and single-sheet PDFs.** If you need DWG files or linked drawings, the Professional trial includes tools you’ll lose when it ends."
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -71,12 +71,12 @@
       "en": "**Share a plan at a fixed scale.** You can set the scale for a single PDF sheet rather than shrinking the drawing to fit."
     },
     "rev:qcad:v.bad[0]": {
-      "h": "00acc7c0c739",
-      "en": "**DWG needs the paid edition.** Our free build reported that it couldn’t find a DWG importer. QCAD lists DWG support under Professional, so opening a client file during the trial can give you the wrong impression."
+      "h": "39aa3d4787eb",
+      "en": "**Check the edition before accepting a client’s DWG.** QCAD lists DWG support under Professional, and Community couldn’t find a DWG importer."
     },
     "rev:qcad:v.bad[1]": {
-      "h": "8bf0aadb2ab1",
-      "en": "**Check the values attached to symbols before making a parts list.** On a build plate, all five attributes stayed in the saved DXF but lost their connection to the block."
+      "h": "cf38ec59ca22",
+      "en": "**Check the values attached to symbols before making a parts list.** Our DXF kept the values but lost their connection to the block."
     },
     "rev:qcad:v.bad[2]": {
       "h": "4be08e4478fc",
@@ -107,12 +107,12 @@
       "en": "QCAD"
     },
     "rev:qcad:perf": {
-      "h": "fd64d92ba47d",
-      "en": "On Linux, CADCraft opened the drawing in 3.4 seconds and fit it on screen four times in 1.6 seconds. LibreCAD moved everything fastest at 4.4 seconds, against 7 seconds for CADCraft and nearly 2 minutes for QCAD Community."
+      "h": "cc57d1195ccc",
+      "en": "CADCraft was quickest to open a large drawing and fit it on screen. **LibreCAD was quickest to move the whole plan.**\n\nThat matters if you often reposition large drawings. The move took about four seconds in LibreCAD, seven in CADCraft and nearly two minutes in QCAD Community."
     },
     "rev:qcad:perfText.summary": {
-      "h": "fd64d92ba47d",
-      "en": "On Linux, CADCraft opened the drawing in 3.4 seconds and fit it on screen four times in 1.6 seconds. LibreCAD moved everything fastest at 4.4 seconds, against 7 seconds for CADCraft and nearly 2 minutes for QCAD Community."
+      "h": "cc57d1195ccc",
+      "en": "CADCraft was quickest to open a large drawing and fit it on screen. **LibreCAD was quickest to move the whole plan.**\n\nThat matters if you often reposition large drawings. The move took about four seconds in LibreCAD, seven in CADCraft and nearly two minutes in QCAD Community."
     },
     "rev:qcad:perfText.scope": {
       "h": "5fb123218d91",
@@ -143,54 +143,58 @@
       "en": "Move everything"
     },
     "rev:qcad:method[0][0]": {
+      "h": "c43d58d5599a",
+      "en": "All five attributes on our build plate stayed in the saved DXF but lost their connection to the block."
+    },
+    "rev:qcad:method[1][0]": {
       "h": "8977ea487304",
       "en": "In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange."
     },
-    "rev:qcad:method[1][0]": {
+    "rev:qcad:method[2][0]": {
       "h": "116831437162",
       "en": "In one A3 PDF at 1:50, a 13.6 m span measured 272.1 mm against an expected 272 mm. We didn’t print it on paper."
     },
-    "rev:qcad:method[2][0]": {
+    "rev:qcad:method[3][0]": {
       "h": "d92684813dc8",
       "en": "Other capabilities come from QCAD’s feature list and public source code, and from Autodesk’s documentation."
     },
-    "rev:qcad:method[3][0]": {
+    "rev:qcad:method[4][0]": {
       "h": "64a1f5be22f2",
       "en": "In our first set of 20 drawings, we changed a color or layer in 18 DXFs and reopened the R15 copies in QCAD. All kept the edit."
     },
-    "rev:qcad:method[4][0]": {
+    "rev:qcad:method[5][0]": {
       "h": "3f296123c972",
       "en": "We compared the views and used a script to check the drawing data."
     },
-    "rev:qcad:method[5][0]": {
+    "rev:qcad:method[6][0]": {
       "h": "f9a1ecc8b05f",
       "en": "One file lost links to block attributes. Both DWGs failed twice."
     },
-    "rev:qcad:method[6][0]": {
+    "rev:qcad:method[7][0]": {
       "h": "b5bb09735c2f",
       "en": "For compatibility, a drawing had to look right in QCAD and again in AutoCAD with only our edit. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change."
     },
-    "rev:qcad:method[7][0]": {
+    "rev:qcad:method[8][0]": {
       "h": "bd093708c9ec",
       "en": "QCAD Community opened 18 of our 20 public drawings but couldn’t open the two DWGs, and none of the 20 passed. AutoCAD couldn’t open one of the copies QCAD saved."
     },
-    "rev:qcad:method[8][0]": {
+    "rev:qcad:method[9][0]": {
       "h": "bdc171e35f01",
       "en": "In 12, the drawing itself looked right in both apps. QCAD Community added an empty page tab to 14 copies, including those 12, and unused line types to 17 of the 18 copies it saved."
     },
-    "rev:qcad:method[9][0]": {
+    "rev:qcad:method[10][0]": {
       "h": "2897d3d2e509",
       "en": "AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
-    "rev:qcad:method[10][0]": {
+    "rev:qcad:method[11][0]": {
       "h": "d39937f04d71",
       "en": "The Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. Five rows get half a point because QCAD sells those features in Professional: DWG files, copies along a path, dimension styles, sheet viewports and linked drawings."
     },
-    "rev:qcad:method[11][0]": {
+    "rev:qcad:method[12][0]": {
       "h": "86e538899a2d",
       "en": "Community doesn’t include them. The grade doesn’t rate how well QCAD Community handles a simple 2D drawing."
     },
-    "rev:qcad:method[12][0]": {
+    "rev:qcad:method[13][0]": {
       "h": "af16ae99cc80",
       "en": "The two people quoted about QCAD didn’t say which edition they used. Last updated December 2026."
     },
@@ -247,8 +251,8 @@
       "en": "QCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing itself looked right in both apps. AutoCAD couldn’t open one copy QCAD saved. QCAD added an empty page tab to 14 copies and unused line types to 17."
     },
     "rev:qcad:story:keyboard-drafting.heading": {
-      "h": "8f3120f93e79",
-      "en": "Can I place an edge precisely without using the mouse?"
+      "h": "ed2a327819aa",
+      "en": "Can I draw precisely from the keyboard?"
     },
     "rev:qcad:story:keyboard-drafting.body": {
       "h": "dfb7187685f1",
@@ -303,8 +307,8 @@
       "en": "Can you rely on a PDF for a scale drawing?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "a28a91336370",
-      "en": "QCAD kept the scale accurate on a single-sheet PDF, but a fixed scale can push the drawing beyond the printable margins. Check the frame before sending it to print."
+      "h": "98282b40d7b4",
+      "en": "**QCAD kept the scale accurate on a single-sheet PDF**, but a fixed scale can push the drawing beyond the printable margins. Check the frame before sending it to print."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",
@@ -331,8 +335,8 @@
       "en": "Does QCAD Community have a time limit?"
     },
     "rev:qcad:qa[0][1]": {
-      "h": "bb3642755d9a",
-      "en": "**The time limit belongs to the Professional trial.** QCAD says the usual download includes that trial. Community is the free edition. Check which edition is running before deciding a tool is included."
+      "h": "e64a81a9cc11",
+      "en": "**Community has no time limit.** QCAD says the usual download includes a timed Professional trial, so check which edition is running before you rely on a tool."
     },
     "rev:qcad:qa[0][2]": {
       "h": "354222fc98bc",
@@ -527,8 +531,8 @@
       "en": "An office floor plan in AutoCAD for Mac with rows of desks, green chairs selected, and a palette of repeated shapes"
     },
     "orig:autocad:perf.summary": {
-      "h": "3736a101f902",
-      "en": "CADCraft saved the most time when we moved a whole drawing. For a large plan like ours, that meant waiting about two seconds instead of eleven in AutoCAD.\n\nCADCraft also zoomed out and made a PDF sooner. It opened the file slightly faster too, but both apps were quick enough that you’d barely notice."
+      "h": "b3f0aa9540ea",
+      "en": "**CADCraft saved the most time when we moved a whole drawing.** For a large plan like ours, that meant waiting about two seconds instead of eleven in AutoCAD.\n\nCADCraft also zoomed out and made a PDF sooner. It opened the file slightly faster too, but both apps were quick enough that you’d barely notice."
     },
     "orig:autocad:perf.scope": {
       "h": "7c0e18e3d3fc",

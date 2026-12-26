@@ -51,12 +51,12 @@
       "en": "Curves, masks and blend modes cover everyday color work. **Batch retouching is harder to move** because Photoshop plug-ins won’t load and actions can stop at an unsupported command."
     },
     "rev:photocraft:takeaway": {
-      "h": "5b86c618d3be",
-      "en": "**Try PhotoCraft for personal projects or as a second PSD editor.** It’s in early alpha, so save often, keep your originals and check the results before sharing.\\n\\n**Keep Photoshop for plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object, the new picture came out flat."
+      "h": "786c1d2d26c5",
+      "en": "**Try PhotoCraft for personal projects or as a second PSD editor.** It’s in early alpha, so save often, keep your originals and check the results before sharing.\n\n**Keep Photoshop for plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object, the new picture came out flat."
     },
     "rev:photocraft:activity": {
-      "h": "f5077761216e",
-      "en": "The activity chart includes automated code changes. It doesn’t tell you how many new features shipped."
+      "h": "fe7af1f4f9a4",
+      "en": "The activity chart includes automated code changes. **It doesn’t tell you how many new features shipped.**"
     },
     "rev:photocraft:desc": {
       "h": "08f769c42f0a",
@@ -223,8 +223,8 @@
       "en": "Will your old PSDs look the same?"
     },
     "rev:photocraft:compat.body": {
-      "h": "c14b28661735",
-      "en": "Text, Levels and Curves looked right in our small Mac samples. Check masks, pattern fills, Hue/Saturation layers, clipping with blend modes, 32-bit files and artboards before switching."
+      "h": "8ffc532706db",
+      "en": "**Text, Levels and Curves looked right in our small Mac samples.** Check masks, pattern fills, Hue/Saturation layers, clipping with blend modes, 32-bit files and artboards before switching."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",

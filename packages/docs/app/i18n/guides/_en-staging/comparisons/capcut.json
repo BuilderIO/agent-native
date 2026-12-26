@@ -3,12 +3,12 @@
   "id": "capcut",
   "units": {
     "alt:capcut:lead": {
-      "h": "fb9a52beb8ad",
-      "en": "CapCut lets you try Pro effects for free, but its help page says even one can hold up an export. Can **Concat**, **Kdenlive**, **Shotcut** or **FilmCraft** take over your next short, captions and all?"
+      "h": "63189beb065c",
+      "en": "**Concat is the closest free replacement for CapCut on a computer**, with automatic captions you can correct. Kdenlive, Shotcut and FilmCraft are more traditional editors, and none of the four has CapCut’s phone app and template gallery on an iPhone."
     },
     "alt:capcut:overview": {
-      "h": "cb4adced4f6d",
-      "en": "Concat has the most CapCut-like desktop layout, with automatic captions you can correct and save as a separate file. **Kdenlive** puts subtitles on their own track, and **Shotcut** offers smaller working copies of your clips for slower laptops, according to its guide. **FilmCraft** looks more like Premiere Pro and needs captions supplied by you. Concat can open an unencrypted CapCut project, but it leaves out much of the edit."
+      "h": "ea05809a63bd",
+      "en": "Pick Concat for captioned shorts, Kdenlive for interviews that need color and careful subtitles, Shotcut for simple edits on an older laptop, or FilmCraft if you already know Premiere Pro. **Stay with CapCut if you edit on an iPhone or start from its templates.**"
     },
     "alt:capcut:orig.intro": {
       "h": "379124848c56",
@@ -23,8 +23,8 @@
       "en": "CapCut with a caption over a woman talking and the caption list enlarged on the right"
     },
     "alt:capcut:orig.rev.intro": {
-      "h": "eff141770f8e",
-      "en": "If you start videos on your phone and finish them on a computer, check which templates and caption tools CapCut offers on each."
+      "h": "1bfab9f6b6ce",
+      "en": "**CapCut is at its best when you start from a template on your phone.** The computer version has a smaller gallery, and some tools need a Pro plan before you can export."
     },
     "alt:capcut:orig.rev.good[0]": {
       "h": "86dbc3f23531",
@@ -115,8 +115,8 @@
       "en": "When CapCut asks for Pro"
     },
     "alt:capcut:app:concat.intro": {
-      "h": "dbcc06249652",
-      "en": "Concat is a free editor for Windows, Mac, Linux and Android with automatic captions that run on your device."
+      "h": "4e2ab4c4abae",
+      "en": "Concat is a free editor for Windows, Mac, Linux and Android with **automatic captions that run on your device**."
     },
     "alt:capcut:app:concat.slides[0].alt": {
       "h": "307e849c3f2f",
@@ -151,12 +151,12 @@
       "en": "European Space Agency"
     },
     "alt:capcut:app:concat.rev.intro": {
-      "h": "edc55495516e",
-      "en": "For a voiceover-first edit, Concat lets you correct caption words beside the picture and save them as a separate subtitle file."
+      "h": "4822126054ae",
+      "en": "Concat suits captioned shorts you make on a computer. You can correct the words beside the picture and save them as a separate subtitle file."
     },
     "alt:capcut:app:concat.rev.good[0]": {
-      "h": "58c9641576d9",
-      "en": "**Speed up speech without retiming every caption.** On Linux, Concat’s Hero speed curve moved the captions along with the narration."
+      "h": "0a60baf05064",
+      "en": "**Speed up speech without retiming every caption.** When we sped up a narration in Concat, its captions moved along with it."
     },
     "alt:capcut:app:concat.rev.good[1]": {
       "h": "93ec1847abfb",
@@ -167,8 +167,8 @@
       "en": "**Check the last line before exporting.** Subtitles longer than the film can keep playing over a black screen after the last shot."
     },
     "alt:capcut:app:concat.rev.bad[1]": {
-      "h": "2e24163f8044",
-      "en": "**Plan to build your first layout yourself.** On a Mac, Concat showed an empty template gallery. You can save your own project as a template, but we haven’t tried reusing one."
+      "h": "66cc0ad00185",
+      "en": "**Plan to build your first layout yourself.** Concat’s template gallery starts empty. You can save your own project as a template, but we haven’t tried reusing one."
     },
     "alt:capcut:app:concat.rev.bad[2]": {
       "h": "970b46c15040",
@@ -227,8 +227,8 @@
       "en": "How Concat spaces letters"
     },
     "alt:capcut:app:kdenlive.intro": {
-      "h": "fbf3fdf93933",
-      "en": "Kdenlive is a desktop editor from KDE with a dedicated subtitle track and a workspace for color correction."
+      "h": "4ebf70b08f16",
+      "en": "Kdenlive is a desktop editor from KDE with **a dedicated subtitle track and a workspace for color correction**."
     },
     "alt:capcut:app:kdenlive.slides[0].alt": {
       "h": "c66df5e9f252",
@@ -319,8 +319,8 @@
       "en": "Can I hand a rough cut to someone using FilmCraft?"
     },
     "alt:capcut:app:kdenlive.rev.qa[1].a": {
-      "h": "07286bf2c0bd",
-      "en": "Kdenlive can export a timeline in OpenTimelineIO format. FilmCraft’s command-line tool opened one short film with its cuts and media links intact.\n\nThree transitions became crossfades, the titles were empty and the color adjustments were missing, so send a reference video too."
+      "h": "9bfed808713c",
+      "en": "Kdenlive can export a timeline in OpenTimelineIO format. FilmCraft opened one short film with its cuts and media links intact.\n\nThree transitions became crossfades, the titles were empty and the color adjustments were missing, so send a reference video too."
     },
     "alt:capcut:app:kdenlive.rev.qa[1].sources[0]": {
       "h": "43644d7c9469",
@@ -331,8 +331,8 @@
       "en": "FilmCraft’s exchange formats"
     },
     "alt:capcut:app:shotcut.intro": {
-      "h": "c416e20e59e0",
-      "en": "Shotcut is a desktop editor that lets you start cutting without a separate import step, according to its feature guide."
+      "h": "c480bc4f9f75",
+      "en": "Shotcut is a desktop editor that **lets you start cutting without a separate import step**, according to its feature guide."
     },
     "alt:capcut:app:shotcut.slides[0].alt": {
       "h": "550ce58f1ae5",
@@ -435,8 +435,8 @@
       "en": "CapCut’s subtitle export"
     },
     "alt:capcut:app:filmcraft.intro": {
-      "h": "1582d7c6b1e1",
-      "en": "FilmCraft uses panels much like Premiere Pro’s. Get installs the web edition. The clip and pictures here show FilmCraft 0.21.1 for Mac."
+      "h": "5411dc167fdf",
+      "en": "FilmCraft is a free editor with panels much like Premiere Pro’s. Bring a caption file or type the words, because **it doesn’t transcribe speech**."
     },
     "alt:capcut:app:filmcraft.slides[0].alt": {
       "h": "338b69e00516",
@@ -475,20 +475,20 @@
       "en": "If someone sends you a rough cut, FilmCraft lists several ways to bring it in. Its makers call it an alpha, so check the clips, titles and transitions before you take over an edit."
     },
     "alt:capcut:app:filmcraft.rev.good[0]": {
-      "h": "04895ff5ccd0",
-      "en": "**Keep captions editable.** In FilmCraft’s Mac app, we corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file."
+      "h": "28c1451b9a06",
+      "en": "**Keep captions editable.** We corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file."
     },
     "alt:capcut:app:filmcraft.rev.bad[0]": {
-      "h": "0ac5ea160de8",
-      "en": "**Check any rough cut you import.** FilmCraft’s makers call it an alpha, and its web edition couldn’t link the footage in any of the 12 timelines we exported from Premiere. Its command-line tool did open a Kdenlive timeline with the clips in place, but check titles and transitions before you continue."
+      "h": "f35933308875",
+      "en": "**Check any rough cut you import.** FilmCraft couldn’t find the footage in any timeline we exported from Premiere. A Kdenlive timeline did open with its clips in place, but check titles and transitions before you continue."
     },
     "alt:capcut:app:filmcraft.rev.bad[1]": {
-      "h": "ffb51ea2dadb",
-      "en": "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is disabled in version 0.21.1."
+      "h": "68d094ff170e",
+      "en": "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is switched off."
     },
     "alt:capcut:app:filmcraft.rev.bad[2]": {
-      "h": "810450a0ed18",
-      "en": "**Keep a copy of your titles.** We saved an edit as XML and AAF with FilmCraft’s command-line tool. When we reopened both files there, the title was missing."
+      "h": "9f73750ec69f",
+      "en": "**Keep a copy of your titles.** We saved an edit from FilmCraft as XML and AAF. When we reopened both files there, the title was missing."
     },
     "alt:capcut:app:filmcraft.rev.q[0].text": {
       "h": "59e0fe01512f",
@@ -519,8 +519,8 @@
       "en": "Can I burn subtitles into a video?"
     },
     "alt:capcut:app:filmcraft.rev.qa[0].a": {
-      "h": "3a89d3be123a",
-      "en": "In FilmCraft’s Mac app, yes. We saw the corrected caption in our silent MP4 and MOV exports.\n\nChoose the format first. Switching formats reset Captions to None, even though the preview still showed the words."
+      "h": "1243a7d45ba8",
+      "en": "Yes. We saw the corrected caption in our MP4 and MOV exports.\n\nChoose the format first. Switching formats can reset Captions to None, even though the preview still shows the words."
     },
     "alt:capcut:app:filmcraft.rev.qa[0].sources[0]": {
       "h": "af55c1df4285",
@@ -531,8 +531,8 @@
       "en": "Can I open a Premiere Pro project directly?"
     },
     "alt:capcut:app:filmcraft.rev.qa[1].a": {
-      "h": "6a2fb143adfa",
-      "en": "FilmCraft 0.21.1 lists direct Premiere project import as a gap. Ask for an XML export and a reference video.\n\nWe’ve only checked XML that FilmCraft itself had made."
+      "h": "716e3548edb3",
+      "en": "FilmCraft lists direct Premiere project import as a gap. Ask for an XML export and a reference video.\n\nWe’ve only checked XML that FilmCraft itself had made."
     },
     "alt:capcut:app:filmcraft.rev.qa[1].sources[0]": {
       "h": "c3fca236fe17",
@@ -559,8 +559,8 @@
       "en": "Can you bring your CapCut projects with you?"
     },
     "alt:capcut:compat.body": {
-      "h": "1e51185705b9",
-      "en": "**Save your subtitles separately.** CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions.\n\nKeep any files you imported, too. Text overlays and some imported captions can be left out.\n\n**Check the license before reusing music from CapCut.** Keep your original clips and export a reference video, so you can compare the rebuilt edit.\n\n**Moving from Kdenlive to FilmCraft?** FilmCraft’s command-line tool opened one Kdenlive timeline with its cuts and media links intact.\n\nThe titles were empty and the color adjustments were missing, and three transitions became crossfades."
+      "h": "6238eca1311b",
+      "en": "Save your subtitles separately. CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions.\n\nKeep any files you imported, too. **Text overlays and some imported captions can be left out.**\n\nCheck the license before reusing music from CapCut. Keep your original clips and export a reference video, so you can compare the rebuilt edit.\n\nMoving from Kdenlive to FilmCraft? FilmCraft opened one Kdenlive timeline with its cuts and media links intact.\n\nThe titles were empty and the color adjustments were missing, and three transitions became crossfades."
     },
     "alt:capcut:compat.evidence": {
       "h": "7f18f1a104d0",
@@ -595,8 +595,8 @@
       "en": "Imports and retimes"
     },
     "alt:capcut:compat.table.row[0].c[2]": {
-      "h": "037f9df0656d",
-      "en": "Choose Open project and select the project folder itself. On a Mac, Concat opened our CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut."
+      "h": "3e939784cdf2",
+      "en": "Choose Open project and select the project folder itself. Our simple project opened with its clips in order. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut."
     },
     "alt:capcut:compat.table.row[1].c[0]": {
       "h": "fd163ded0805",
@@ -631,8 +631,8 @@
       "en": "Imports and saves SRT"
     },
     "alt:capcut:compat.table.row[3].c[2]": {
-      "h": "4b826aafe77a",
-      "en": "FilmCraft’s web edition rejected the project file as an unknown format. You can still bring captions over as SRT."
+      "h": "0f8fc130e702",
+      "en": "FilmCraft rejected the project file as an unknown format. You can still bring captions over as SRT."
     },
     "alt:capcut:cred[0].text": {
       "h": "4af16dbcf78f",
@@ -651,20 +651,20 @@
       "en": "Kevin MacLeod"
     },
     "cmp:capcut:gridIntro": {
-      "h": "730e0de8a897",
-      "en": "**Concat can turn speech into captions you can correct on your device.** FilmCraft 0.21.1 needs you to supply the words, for example in an SRT file. If you start with templates, CapCut’s full gallery is on phones."
+      "h": "0f834f313683",
+      "en": "**Concat can turn speech into captions you can correct on your device.** FilmCraft needs you to supply the words, for example in an SRT file. If you start with templates, CapCut’s full gallery is on phones."
     },
     "cmp:capcut:takeaway": {
-      "h": "d97714c76c7f",
-      "en": "**Stay with CapCut** if you start edits on an iPhone or build videos around its phone templates. Check for Pro items before you finish the edit.\n\n**Switch to Concat** for captioned shorts. Its guide shows how to turn speech into styled titles on your own device.\n\nTry a short export first while the app is in beta.\n\n**Choose Kdenlive** for interviews where you want to match color between shots and time each subtitle against the audio. Allow time to learn the panels.\n\nIts manual says automatic captions also need Python.\n\n**Choose Shotcut** for basic edits on an older laptop. Some reviewers report good results on older hardware.\n\nTry a clip with the effects you plan to use before you commit to a full project.\n\n**Choose FilmCraft** if you know Premiere Pro’s layout and make short videos. Don’t count on it for timelines from other editors yet.\n\nNone of the 12 exported Premiere timelines opened correctly in FilmCraft’s web edition, and titles disappeared on an XML and AAF round trip through its command-line tool."
+      "h": "e71bb5dfc550",
+      "en": "Stay with CapCut if you start edits on an iPhone or build videos around its phone templates. Check for Pro items before you finish the edit.\n\n**Switch to Concat for captioned shorts.** Its guide shows how to turn speech into styled titles on your own device.\n\nTry a short export first while the app is in beta.\n\nChoose Kdenlive for interviews where you want to match color between shots and time each subtitle against the audio. Allow time to learn the panels.\n\nIts manual says automatic captions also need Python.\n\nChoose Shotcut for basic edits on an older laptop. Some reviewers report good results on older hardware.\n\nTry a clip with the effects you plan to use before you commit to a full project.\n\nChoose FilmCraft if you know Premiere Pro’s layout and make short videos. Don’t count on it for timelines from other editors yet.\n\nThe timelines we exported from Premiere lost their clips, and titles disappeared when FilmCraft saved an edit as XML or AAF."
     },
     "cmp:capcut:method": {
-      "h": "a0d17332efbc",
-      "en": "We used CapCut’s documentation and user reports for this comparison. The CapCut pictures are CapCut’s own, from its Mac App Store page.\n\nWe cropped out the headlines and haven’t checked them against the current version. On a Mac we opened the same three projects in Concat 0.2.14, Kdenlive 26.12, Shotcut 26.11.15 and the standalone FilmCraft 0.21.1 Mac app.\n\nScripts built them, using Concat’s assistant connection and FilmCraft’s command-line tool. We checked vertical framing and crossfades in the windows.\n\nThe subtitles shown in Concat, Kdenlive, Shotcut and FilmCraft came from Tears of Steel. We didn’t compare speech recognition accuracy.\n\nOn Mac, Concat’s gallery said “No templates yet” and offered to save a project as a template. We saw color wheels and curves in Concat’s Adjust panel and found no scopes.\n\nIn Kdenlive we saw both wheels and scopes, plus noise removal and stabilization tools. We also checked FilmCraft’s templates and edited an SRT subtitle in its Mac app.\n\nIn a separate check on Linux (Debian 13.7), we used Concat 0.2.14’s window to transcribe synthetic narration, import and export subtitles, animate a crop, add a dissolve and export a vertical video. We applied the Hero speed curve to narration and Montage to video.\n\nWe tried the color key on blue sky and switched on noise reduction, but couldn’t listen to the audio. Concat confirmed a template save on Linux.\n\nWe didn’t try reusing it.\n\nOn Linux we placed a ring over a moving pepper. The ring stayed still as the pepper moved.\n\nWe checked the title, sticker and mask controls and the published source. Tracking changed letter spacing.\n\nWe found manual position keyframes and no automatic subject tracking.\n\nA script using pycapcut generated one unencrypted CapCut-format project. We never opened it in CapCut.\n\nIn Concat on Linux, we opened the project folder, changed the title size, saved and reopened the edit. We found no way to export the editable timeline back to CapCut.\n\nWe didn’t try encrypted projects or compare the result with the original in CapCut.\n\nWe opened a CapCut 10.0.0 project folder in Concat 0.2.14 on a Mac. All three clips appeared in order, with cuts at 6 and 12 seconds.\n\nWe deleted the middle clip and saved. That left a six-second gap in the 18-second timeline.\n\nWe didn’t reopen it after the edit or test sending it back to CapCut.\n\nOn the same M4 Mac running macOS 26.6.2, we tried that three-clip project in Kdenlive 26.12.0 and FilmCraft’s web edition 0.21.1. We checked both apps’ importers and found no support for CapCut projects.\n\nNeither the folder, the project files nor a ZIP copy opened as a timeline. Both apps could open the video clip on its own.\n\nOn a Mac we tried two CapCut projects in Shotcut 26.11.15, one saved on a Mac and one on Windows. Neither opened from the Open File window or when dropped on the timeline.\n\nGet installs FilmCraft 0.21.1’s web edition. We ran it outside the desktop app in Chrome 159.0.8154.113 on macOS 26.6.2.\n\nWe also built 20 Premiere timelines with a script, exported the first 12 from Premiere Pro, and tested them in FilmCraft’s web edition and in Kdenlive. In FilmCraft none opened correctly: the timelines opened but their clips stayed missing, even after we used FilmCraft’s Locate command to find them.\n\nFor Kdenlive, we compared each timeline with Premiere’s picture as soon as it opened. Nine already looked wrong, so they failed and we didn’t open them in Premiere again.\n\nIn the others, we moved one cut in Kdenlive’s window on a Mac, exported the timeline and opened it in Premiere again. If we could see any other change there, it failed.\n\nA difference we could only find inside the file didn’t count. AI models compared the pictures.\n\nWe took three of Kdenlive’s files back to Premiere. The clip locations in Kdenlive’s files didn’t work, not even on the Mac that made them, so we had to point Premiere to the clips again.\n\nWe didn’t count that as a failure. This was OpenTimelineIO import and export in Kdenlive 26.12.0 with our 12 timelines.\n\nNone of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong when Kdenlive opened them, and the other three only failed back in Premiere, where their shots were smaller.\n\nWe gave FilmCraft half a point for timeline exchange. In our scripted check on a Mac, we imported an eight-second OpenTimelineIO file we made ourselves.\n\nFilmCraft kept the cut at four seconds but couldn’t link the two clips, even when we loaded them first. We didn’t test a round trip to Premiere in this check.\n\nFilmCraft can import SRT captions and save them as a separate SRT file. In the web edition, the exported MP4 and MOV kept both the captions and the sound.\n\nIn Concat, Kdenlive and Shotcut we checked for watermarks at the start, middle and end of the 34.8-second travel film. We also used FilmCraft’s command-line tool to open one OpenTimelineIO file from Kdenlive, and to save and reopen our edit as XML and AAF.\n\nWe timed CapCut and Shotcut separately from these feature checks. Other feature claims come from the linked documentation unless the row describes a separate check.\n\nFor Development, we counted months with a dated public release from December 2025 through November 2026. Concat has three full months on record and FilmCraft has one.\n\nWe couldn’t verify CapCut’s desktop release dates. Kdenlive has no chart of code changes, because the public copy we read on GitHub is a mirror."
+      "h": "65e3d576e964",
+      "en": "We used CapCut’s documentation and user reports for this comparison. The CapCut pictures are CapCut’s own, from its Mac App Store page.\n\nWe cropped out the headlines and haven’t checked them against the current version. On a Mac we opened the same three projects in Concat 0.2.14, Kdenlive 26.12, Shotcut 26.11.15 and the standalone FilmCraft 0.21.1 Mac app.\n\nScripts built them, using Concat’s assistant connection and FilmCraft’s command-line tool. We checked vertical framing and crossfades in the windows.\n\nThe subtitles shown in Concat, Kdenlive, Shotcut and FilmCraft came from Tears of Steel. We didn’t compare speech recognition accuracy.\n\nOn Mac, Concat’s gallery said “No templates yet” and offered to save a project as a template. We saw color wheels and curves in Concat’s Adjust panel and found no scopes.\n\nIn Kdenlive we saw both wheels and scopes, plus noise removal and stabilization tools. We also checked FilmCraft’s templates and edited an SRT subtitle in its Mac app.\n\nIn a separate check on Linux (Debian 13.7), we used Concat 0.2.14’s window to transcribe synthetic narration, import and export subtitles, animate a crop, add a dissolve and export a vertical video. We applied the Hero speed curve to narration and Montage to video.\n\nWe tried the color key on blue sky and switched on noise reduction, but couldn’t listen to the audio. Concat confirmed a template save on Linux.\n\nWe didn’t try reusing it.\n\nOn Linux we placed a ring over a moving pepper. The ring stayed still as the pepper moved.\n\nWe checked the title, sticker and mask controls and the published source. Tracking changed letter spacing.\n\nWe found manual position keyframes and no automatic subject tracking.\n\nA script using pycapcut generated one unencrypted CapCut-format project. We never opened it in CapCut.\n\nIn Concat on Linux, we opened the project folder, changed the title size, saved and reopened the edit. We found no way to export the editable timeline back to CapCut.\n\nWe didn’t try encrypted projects or compare the result with the original in CapCut.\n\nWe opened a CapCut 10.0.0 project folder in Concat 0.2.14 on a Mac. All three clips appeared in order, with cuts at 6 and 12 seconds.\n\nWe deleted the middle clip and saved. That left a six-second gap in the 18-second timeline.\n\nWe didn’t reopen it after the edit or test sending it back to CapCut.\n\nOn the same M4 Mac running macOS 26.6.2, we tried that three-clip project in Kdenlive 26.12.0 and FilmCraft’s web edition 0.21.1. We checked both apps’ importers and found no support for CapCut projects.\n\nNeither the folder, the project files nor a ZIP copy opened as a timeline. Both apps could open the video clip on its own.\n\nOn a Mac we tried two CapCut projects in Shotcut 26.11.15, one saved on a Mac and one on Windows. Neither opened from the Open File window or when dropped on the timeline.\n\nGet installs FilmCraft 0.21.1’s web edition. We ran it outside the desktop app in Chrome 159.0.8154.113 on macOS 26.6.2.\n\nWe also built 20 Premiere timelines with a script, exported the first 12 from Premiere Pro, and tested them in FilmCraft’s web edition and in Kdenlive. In FilmCraft none opened correctly: the timelines opened but their clips stayed missing, even after we used FilmCraft’s Locate command to find them.\n\nFor Kdenlive, we compared each timeline with Premiere’s picture as soon as it opened. Nine already looked wrong, so they failed and we didn’t open them in Premiere again.\n\nIn the others, we moved one cut in Kdenlive’s window on a Mac, exported the timeline and opened it in Premiere again. If we could see any other change there, it failed.\n\nA difference we could only find inside the file didn’t count. AI models compared the pictures.\n\nWe took three of Kdenlive’s files back to Premiere. The clip locations in Kdenlive’s files didn’t work, not even on the Mac that made them, so we had to point Premiere to the clips again.\n\nWe didn’t count that as a failure. This was OpenTimelineIO import and export in Kdenlive 26.12.0 with our 12 timelines.\n\nNone of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong when Kdenlive opened them, and the other three only failed back in Premiere, where their shots were smaller.\n\nWe gave FilmCraft half a point for timeline exchange. In our scripted check on a Mac, we imported an eight-second OpenTimelineIO file we made ourselves.\n\nFilmCraft kept the cut at four seconds but couldn’t link the two clips, even when we loaded them first. We didn’t test a round trip to Premiere in this check.\n\nFilmCraft can import SRT captions and save them as a separate SRT file. In the web edition, the exported MP4 and MOV kept both the captions and the sound.\n\nIn Concat, Kdenlive and Shotcut we checked for watermarks at the start, middle and end of the 34.8-second travel film. We also used FilmCraft’s command-line tool to open one OpenTimelineIO file from Kdenlive, and to save and reopen our edit as XML and AAF. The Kdenlive file opened with empty titles and without its color adjustments, and we haven’t tried the reverse.\n\nThe FilmCraft clip and pictures show the Mac app, where we also burned a caption into silent MP4 and MOV exports. The noise, green-screen, speed-change, caption file and free 720p export checks used the web edition, 0.21.1. There, a clip set to slow from 100% to 25% over eight seconds played at normal speed in the preview and the exported MOV.\n\nWe timed CapCut and Shotcut separately from these feature checks. Other feature claims come from the linked documentation unless the row describes a separate check.\n\nFor Development, we counted months with a dated public release from December 2025 through November 2026. Concat has three full months on record and FilmCraft has one.\n\nWe couldn’t verify CapCut’s desktop release dates. Kdenlive has no chart of code changes, because the public copy we read on GitHub is a mirror."
     },
     "cmp:capcut:row:captions.note": {
-      "h": "bf26faf62e2c",
-      "en": "CapCut documents automatic captions, but some options need Pro, and we haven’t verified automatic captions on its free plan. Concat transcribes on your device, with correctable words. Shotcut offers a speech model to download. Kdenlive also requires Python. FilmCraft 0.21.1 has speech recognition disabled."
+      "h": "d6629a92457a",
+      "en": "CapCut documents automatic captions, but some options need Pro, and we haven’t verified automatic captions on its free plan. Concat transcribes on your device, with correctable words. Shotcut offers a speech model to download. Kdenlive also requires Python. FilmCraft has speech recognition switched off."
     },
     "cmp:capcut:row:vertical.note": {
       "h": "623341f0f064",
@@ -675,36 +675,36 @@
       "en": "FilmCraft’s makers describe its stabilizer as two-dimensional. We saw the stabilization tool in Kdenlive but didn’t measure how much shake it removed."
     },
     "cmp:capcut:row:noise.note": {
-      "h": "3cb2c03a9a12",
-      "en": "Concat documents voice cleanup with Reduce noise; we couldn’t listen to the result. Kdenlive has a noise removal effect. FilmCraft 0.21.1’s web edition DeNoise left less hiss in pauses on synthetic sounds; real speech has not been tested there."
+      "h": "00b1488fad2d",
+      "en": "Concat documents voice cleanup with Reduce noise; we couldn’t listen to the result. Kdenlive has a noise removal effect. FilmCraft’s DeNoise left less hiss in pauses on synthetic sounds; real speech has not been tested there."
     },
     "cmp:capcut:row:cutout.note": {
-      "h": "2a1ecc8755ed",
-      "en": "Kdenlive’s manual calls for Python and a separate download. We found no automatic cutout in Shotcut’s filters. Its makers list background removal as planned. FilmCraft lists it as a gap in 0.21.1."
+      "h": "7d728ab2f273",
+      "en": "Kdenlive’s manual calls for Python and a separate download. We found no automatic cutout in Shotcut’s filters. Its makers list background removal as planned. FilmCraft lists it as a gap."
     },
     "cmp:capcut:row:dissolves.note": {
       "h": "103e2f3a1acd",
       "en": "Crossfades open and export in each alternative, with shots blending in the export. CapCut describes the effect as a dissolve."
     },
     "cmp:capcut:row:watermark.note": {
-      "h": "b2cd5f2080e1",
-      "en": "CapCut says a free 4K web export may carry a watermark. We saw none in our desktop exports from Concat, Kdenlive and Shotcut, or in a free 720p export from FilmCraft 0.21.1’s web edition."
+      "h": "6b108af6e000",
+      "en": "CapCut says a free 4K web export may carry a watermark. We saw none in our desktop exports from Concat, Kdenlive and Shotcut, or in a free 720p export from FilmCraft."
     },
     "cmp:capcut:row:templates.note": {
       "h": "352088a718c5",
       "en": "CapCut offers its full gallery on phones and official templates on desktop. Concat’s Mac gallery was empty, and saving a project as a template is confirmed on Linux; reusing one has not been tried. Kdenlive offers reusable titles, Shotcut has animated text and transitions, and FilmCraft has graphics templates."
     },
     "cmp:capcut:row:phone.note": {
-      "h": "34c820afb81b",
-      "en": "Concat’s system requirements list Android and say iPhone builds stopped after 0.2.12. We found desktop downloads only for Kdenlive, Shotcut and FilmCraft 0.21.1."
+      "h": "57bd40ce9a31",
+      "en": "Concat’s system requirements list Android and say iPhone builds stopped after 0.2.12. We found desktop downloads only for Kdenlive, Shotcut and FilmCraft."
     },
     "cmp:capcut:row:keyframes.note": {
       "h": "844f0c7989c1",
       "en": "Concat animates scale and horizontal position to change a photo crop as the shot plays."
     },
     "cmp:capcut:row:ramps.note": {
-      "h": "3185433f5d0d",
-      "en": "Concat’s Hero speed curve shortens narration and moves captions with it. The Montage curve shortens a clip and can leave a gap before the next one, so the next cut needs checking after a speed change. In our test, FilmCraft 0.21.1’s web edition didn’t slow a clip gradually from 100% to 25% over eight seconds: preview and MOV export played at normal speed."
+      "h": "9bafea1593f0",
+      "en": "Concat’s Hero speed curve shortens narration and moves captions with it. The Montage curve shortens a clip and can leave a gap before the next one, so the next cut needs checking after a speed change. When we set a clip to slow down gradually in FilmCraft, it played at normal speed."
     },
     "cmp:capcut:row:color.note": {
       "h": "8dfaf41fe184",
@@ -715,20 +715,20 @@
       "en": "Concat’s Tracking changes the space between letters; we found no way to make a sticker, title or mask follow a moving subject, so use position keyframes. FilmCraft’s code shows mask tracking, but a title following the same path is not confirmed."
     },
     "cmp:capcut:row:green.note": {
-      "h": "9e188b871d17",
-      "en": "Concat’s guide covers green screens; its color key left streaks around towers on an uneven blue sky, and a green screen itself has not been tried there. FilmCraft 0.21.1’s web edition Ultra Key removed a flat green background from a drawn shape in preview and MOV export, sharp edge intact and soft edge narrowed with a slight tint. Hair and uneven lighting have not been tested."
+      "h": "d1a7a4d7e549",
+      "en": "Concat’s guide covers green screens; its color key left streaks around towers on an uneven blue sky, and a green screen itself has not been tried there. FilmCraft’s Ultra Key removed a flat green background from a drawn shape in preview and MOV export, sharp edge intact and soft edge narrowed with a slight tint. Hair and uneven lighting have not been tested."
     },
     "cmp:capcut:row:tts.note": {
       "h": "b60c41e04d46",
       "en": "Kdenlive turns speech into text, but we found no tool for the reverse in its manual or source code."
     },
     "cmp:capcut:row:srt.note": {
-      "h": "a6dff8602cd6",
-      "en": "CapCut’s help lists SRT import on desktop and web only. Concat imports and retimes subtitles and exports corrected captions; unused lines need trimming before export, and a subtitle file longer than the footage leaves captions over black at the end. FilmCraft 0.21.1’s web edition imports captions and saves both in a new SRT file."
+      "h": "9a07514755df",
+      "en": "CapCut’s help lists SRT import on desktop and web only. Concat imports and retimes subtitles and exports corrected captions; unused lines need trimming before export, and a subtitle file longer than the footage leaves captions over black at the end. FilmCraft imports captions and saves them in a new SRT file."
     },
     "cmp:capcut:row:exchange.note": {
-      "h": "0ba93b6aaba5",
-      "en": "The makers of two video tools say CapCut can’t open a timeline from another editor or export its own. On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. We found no way to send the editable timeline back to CapCut. Shotcut exports a cut list. Kdenlive’s manual lists OpenTimelineIO import and export. None of our 12 Premiere timelines survived a small edit in Kdenlive intact, and none opened correctly in FilmCraft’s web edition, where clips stayed unlinked. A Kdenlive export opened in FilmCraft’s command-line tool with empty titles and missing color; the reverse has not been tried."
+      "h": "a005663cedeb",
+      "en": "The makers of two video tools say CapCut can’t open a timeline from another editor or export its own. Concat opened a simple CapCut project with its clips in order, but we found no way to send it back. Shotcut exports a cut list, and Kdenlive’s manual lists OpenTimelineIO import and export. None of our 12 Premiere timelines came through Kdenlive or FilmCraft intact."
     },
     "cmp:capcut:fb[0].love": {
       "h": "08c0783fff5e",
@@ -859,16 +859,16 @@
       "en": "We timed opening until the screen stopped changing. Shotcut’s “Opening” message disappeared 4.5 to 5 seconds after the project appeared. Without that wait, Shotcut showed the project in 0.39 seconds versus 1.18 seconds for CapCut. Excluding that message and a hover icon on a clip thumbnail after import in CapCut changes the grades to B for CapCut and C for Shotcut."
     },
     "cmp:capcut:trial.summary": {
-      "h": "7a8cb7e026a2",
-      "en": "CapCut was fastest at all four jobs we timed. Kdenlive took the longest to import ten clips and a soundtrack and to jump between points in a ten-minute edit. A jump took more than half a second in Kdenlive and well under a tenth of a second in CapCut. Exporting a one-minute film took about nine seconds in both Kdenlive and Shotcut and about five in CapCut. Shotcut showed the project sooner than CapCut on opening, but its “Opening” message lingered for several seconds. Shotcut’s opening time includes that message. We didn’t check when any of the editors would accept the next click."
+      "h": "717db3be5000",
+      "en": "**CapCut keeps up best while you edit.** Jumping to another moment takes well under a tenth of a second there. In Kdenlive it takes more than half a second each time, enough to notice when you’re hunting for a shot, and Shotcut sits in between.\n\nCapCut also finished a short export in about half the time of the other two. Kdenlive was the slowest to bring in footage, so expect a pause at the start of a project.\n\nShotcut shows your project before CapCut does, but its “Opening” message stays up for several seconds. Shotcut’s opening time includes that message.\n\nWe only timed these three editors."
     },
     "cmp:capcut:trial.method": {
-      "h": "fd515ad7afa2",
-      "en": "December 24, 2026 · We tested CapCut 10.0.0 and Shotcut 26.11.15 on a Mac mini with M4 and 16 GB, macOS 26.6.2. We used ten generated one-minute 1080p clips at 25 frames a second, each with its own color, white blocks and tones, plus a ten-minute WAV soundtrack: 11 files, 661.68 MB in all. In each app we built the same edit by hand, with the clips back to back, the music and one title. We exported its first minute. Three rounds. CapCut went first in rounds 1 and 3, Shotcut in round 2. Before every job we put the project and settings back and started the app again. Starting it isn’t in the times. Each time adds up the app’s own waits, without the pauses between our clicks. For opening, the clock started with the first click on the recent project. For the jumps, we add up eight waits, each from a click on the timeline until the preview stops changing. The clock ran until nothing changed any more in the area we watched. For the export, it ran until the last change to the finished file. Both previews were the same size, 628 × 353 points, at full quality and without smaller stand-in files. We used CapCut without signing in. Hardware encoding and decoding were on in both apps. CapCut has them on by default. In Shotcut both are off by default, and we turned them on. Both exports were 1080p H.264 at 25 frames a second, set to 20 Mb/s, with 44.1 kHz sound. Excluding audio, the video averaged 17.357 to 17.360 Mb/s across the three CapCut exports and 19.001 Mb/s in each Shotcut export. We checked length, pictures and sound of every file, but didn’t compare picture quality. Shotcut’s double-click to open the project included 60 ms between clicks. We chose the export settings beforehand, which may have helped Shotcut by opening its export panel in advance. In CapCut the clock started with the shortcut for the export window, in Shotcut with the click on the Export tab. The title is smaller and lower in Shotcut, because we kept each app’s default style. Shotcut’s project appeared before its “Opening” message faded. The message added 4.53 to 5.03 seconds across the three trials. In CapCut, a plus sign on an imported thumbnail stayed visible for another 55 to 67 milliseconds. We counted both changes. Excluding the “Opening” message and the hover plus gives CapCut 80.27 (B) and Shotcut 59.84 (C). In the import, we timed the file window until the list of all 11 files stood still, and the click on the first file until it was selected. Marking all 11 files wasn’t timed in either app. Both import checks watch only the 11 file rows. In CapCut, a corner of the window sometimes changed later, after the first selection, so leaving it out could favor CapCut. Two buttons in that window, “Import” in CapCut and “New Folder” in Shotcut, became active slightly after the list appeared. We didn’t count that, because the next step doesn’t use them. Shotcut crashed while closing all 13 times we quit it with a video project open during setup, so in both apps we closed the project before quitting, outside the times. We detected no crashes in the counted rounds. We can’t tell a crash while closing from a normal quit in CapCut as reliably as in Shotcut, so we may have missed some there. After the import, Shotcut’s project has to be saved by hand. That isn’t in the times. After an export, CapCut goes on by itself with a vertical version. That starts after our file is finished and isn’t in the times. During export, CapCut did 2.62, 2.61 and 2.60 seconds of background work between our steps in rounds 1, 2 and 3. That time is outside the score. We measured none in the other jobs or in Shotcut. We timed Kdenlive 26.12.0 on December 25, 2026, on the Mac mini that had run CapCut 10.0.0 and Shotcut 26.11.15 the day before, with the same project, clips and export settings. It did every job three times and the middle time counts. As for the other two apps, a tenth of a second per job is free, and for the jumps a tenth of a second per jump. We didn’t wait for Kdenlive to finish drawing the sound wave, which it does in the background. In CapCut and Shotcut it was part of the area we watched. If opening the project had counted until the sound wave was drawn, 8.4 seconds at the longest, Kdenlive would get 22.9, still a D. In the import, the clock runs until Kdenlive’s loading note is gone. The clips were in the list at least 4.6 seconds earlier. Without that note and two windows that were still moving, importing takes 4.0 seconds and exporting 8.6, and Kdenlive gets 33.2, still a D. With both changes together it gets 28.2, a D. In Kdenlive we clicked OK to import the files, and that click counts. Marking all 11 files wasn’t timed in any app. Kdenlive didn’t crash in the counted rounds. We didn’t record whether something briefly covered the window."
+      "h": "0eed5e51ff08",
+      "en": "December 24, 2026 · We tested CapCut 10.0.0 and Shotcut 26.11.15 on a Mac mini with M4 and 16 GB, macOS 26.6.2. AI agents set up and ran the test. We didn’t check when any of the editors would accept the next click. We used ten generated one-minute 1080p clips at 25 frames a second, each with its own color, white blocks and tones, plus a ten-minute WAV soundtrack: 11 files, 661.68 MB in all. In each app we built the same edit by hand, with the clips back to back, the music and one title. We exported its first minute. Three rounds. CapCut went first in rounds 1 and 3, Shotcut in round 2. Before every job we put the project and settings back and started the app again. Starting it isn’t in the times. Each time adds up the app’s own waits, without the pauses between our clicks. For opening, the clock started with the first click on the recent project. For the jumps, we add up eight waits, each from a click on the timeline until the preview stops changing. The clock ran until nothing changed any more in the area we watched. For the export, it ran until the last change to the finished file. Both previews were the same size, 628 × 353 points, at full quality and without smaller stand-in files. We used CapCut without signing in. Hardware encoding and decoding were on in both apps. CapCut has them on by default. In Shotcut both are off by default, and we turned them on. Both exports were 1080p H.264 at 25 frames a second, set to 20 Mb/s, with 44.1 kHz sound. Excluding audio, the video averaged 17.357 to 17.360 Mb/s across the three CapCut exports and 19.001 Mb/s in each Shotcut export. We checked length, pictures and sound of every file, but didn’t compare picture quality. Shotcut’s double-click to open the project included 60 ms between clicks. We chose the export settings beforehand, which may have helped Shotcut by opening its export panel in advance. In CapCut the clock started with the shortcut for the export window, in Shotcut with the click on the Export tab. The title is smaller and lower in Shotcut, because we kept each app’s default style. Shotcut’s project appeared before its “Opening” message faded. The message added 4.53 to 5.03 seconds across the three trials. In CapCut, a plus sign on an imported thumbnail stayed visible for another 55 to 67 milliseconds. We counted both changes. Excluding the “Opening” message and the hover plus gives CapCut 80.27 (B) and Shotcut 59.84 (C). In the import, we timed the file window until the list of all 11 files stood still, and the click on the first file until it was selected. Marking all 11 files wasn’t timed in either app. Both import checks watch only the 11 file rows. In CapCut, a corner of the window sometimes changed later, after the first selection, so leaving it out could favor CapCut. Two buttons in that window, “Import” in CapCut and “New Folder” in Shotcut, became active slightly after the list appeared. We didn’t count that, because the next step doesn’t use them. Shotcut crashed while closing all 13 times we quit it with a video project open during setup, so in both apps we closed the project before quitting, outside the times. We detected no crashes in the counted rounds. We can’t tell a crash while closing from a normal quit in CapCut as reliably as in Shotcut, so we may have missed some there. After the import, Shotcut’s project has to be saved by hand. That isn’t in the times. After an export, CapCut goes on by itself with a vertical version. That starts after our file is finished and isn’t in the times. During export, CapCut did 2.62, 2.61 and 2.60 seconds of background work between our steps in rounds 1, 2 and 3. That time is outside the score. We measured none in the other jobs or in Shotcut. We timed Kdenlive 26.12.0 on December 25, 2026, on the Mac mini that had run CapCut 10.0.0 and Shotcut 26.11.15 the day before, with the same project, clips and export settings. It did every job three times and the middle time counts. As for the other two apps, a tenth of a second per job is free, and for the jumps a tenth of a second per jump. We didn’t wait for Kdenlive to finish drawing the sound wave, which it does in the background. In CapCut and Shotcut it was part of the area we watched. If opening the project had counted until the sound wave was drawn, 8.4 seconds at the longest, Kdenlive would get 22.9, still a D. In the import, the clock runs until Kdenlive’s loading note is gone. The clips were in the list at least 4.6 seconds earlier. Without that note and two windows that were still moving, importing takes 4.0 seconds and exporting 8.6, and Kdenlive gets 33.2, still a D. With both changes together it gets 28.2, a D. In Kdenlive we clicked OK to import the files, and that click counts. Marking all 11 files wasn’t timed in any app. Kdenlive didn’t crash in the counted rounds. We didn’t record whether something briefly covered the window."
     },
     "cmp:capcut:trial.pgn": {
-      "h": "825229a3be01",
-      "en": "We timed opening until the screen stopped changing. Shotcut’s “Opening” message disappeared 4.5 to 5 seconds after the project appeared. Without that wait, Shotcut showed the project in 0.39 seconds versus 1.18 seconds for CapCut. Excluding that message and a hover icon on a clip thumbnail after import in CapCut changes the grades to B for CapCut and C for Shotcut. We opened a ten-minute project, imported ten clips and music, jumped to eight places in the ten-minute film and exported a one-minute film. We timed CapCut, Shotcut and Kdenlive this way."
+      "h": "6519ad5a2a5c",
+      "en": "Shotcut’s grade includes the few seconds its “Opening” message stays on screen. Without that wait, the grades would be B for CapCut and C for Shotcut."
     },
     "cmp:capcut:qa[0][0]": {
       "h": "4fcf0d417f3d",
@@ -887,8 +887,8 @@
       "en": "Which alternative makes captions automatically?"
     },
     "cmp:capcut:qa[1][1]": {
-      "h": "6727026ccf8c",
-      "en": "According to their guides, Concat and Shotcut can transcribe speech after you download a model. Kdenlive also needs Python.\n\nConcat lets you pick a caption style before it places the words on the timeline. FilmCraft 0.21.1 needs a subtitle file or typed captions."
+      "h": "9ae79d63156e",
+      "en": "According to their guides, Concat and Shotcut can transcribe speech after you download a model. Kdenlive also needs Python.\n\nConcat lets you pick a caption style before it places the words on the timeline. FilmCraft needs a subtitle file or typed captions."
     },
     "cmp:capcut:qa[1][2]": {
       "h": "d9aa5f00e4d7",
@@ -899,8 +899,8 @@
       "en": "Can I open my CapCut projects in another editor?"
     },
     "cmp:capcut:qa[2][1]": {
-      "h": "af4bc2bc880c",
-      "en": "Try Open project in Concat and select the project folder itself. On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order.\n\nOn Linux, an edited title survived reopening in a separate CapCut-format project created by a script. **Keep the original.**\n\nWe found no way to send an editable timeline back."
+      "h": "4e66dc9365b4",
+      "en": "**Only in Concat, and only the basic cut.** Choose Open project and select the project folder itself.\n\nEffects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send an editable timeline back. Keep the original."
     },
     "cmp:capcut:qa[2][2]": {
       "h": "ca3f34db12d3",

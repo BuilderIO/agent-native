@@ -23,8 +23,8 @@
       "en": "How does Memos feel next to Apple Notes?"
     },
     "rev:memos:body": {
-      "h": "ae2a4119adb9",
-      "en": "**A recipe tagged #dinner and #vegetarian appears under both headings.** Apple Notes has tags too, plus folders for recipes you want to keep together."
+      "h": "274a8e317239",
+      "en": "**Apple Notes users can keep using tags, but there are no folders to choose from.** A recipe tagged #dinner and #vegetarian appears under both headings in the same stream."
     },
     "rev:memos:result": {
       "h": "7167c002648e",
@@ -55,8 +55,8 @@
       "en": "Memos is a private stream of short notes with checklists, tables and tags, on a computer or server you run. See what moving Apple Notes over involves."
     },
     "rev:memos:v.intro": {
-      "h": "05f2774b161c",
-      "en": "**Memos puts your notes in a searchable stream instead of Apple Notes folders.** It works best as a personal notebook on a server you trust, because the operator can read even notes marked private."
+      "h": "56631a034400",
+      "en": "**Memos is a free notebook for people who save lots of short notes and find them by tag or search.** Choose it for personal lists and ideas, and keep Apple Notes if your family needs to tick off items together."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -79,26 +79,30 @@
       "en": "**Keep the family list in Apple Notes.** One Memos user reported that people they shared a checklist with couldn’t tick off items."
     },
     "rev:memos:v.bad[1]": {
-      "h": "399ed7b15efd",
-      "en": "**You do the upkeep.** Back up the database and attachments before each update, because the export leaves out accounts and settings. The Agent-Native version needs no setup, but it keeps your notes on one Mac."
+      "h": "6be491507c0b",
+      "en": "**Choose a server you trust.** Its operator can read even notes marked private, and running your own means managing updates and backups."
     },
     "rev:memos:v.bad[2]": {
       "h": "946deb57979b",
       "en": "**Keep your Apple Notes for now.** We found no way to bring them in on Memos’ import page. Try it with new notes before moving your archive."
     },
     "rev:memos:method[0][0]": {
+      "h": "005524f72f14",
+      "en": "The highlighted search results are from Agent-Native. On Linux, Memos rejected all ten published Markdown notes from Apple Notes because its importer expects a Memos ZIP file."
+    },
+    "rev:memos:method[1][0]": {
       "h": "735d8e034a69",
       "en": "We removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed."
     },
-    "rev:memos:method[1][0]": {
+    "rev:memos:method[2][0]": {
       "h": "8e939fdd8600",
       "en": "For Memos we used its documentation, published code and user reports. We tried importing files into Apple Notes and made a sample checklist on a Mac. We also used "
     },
-    "rev:memos:method[1][1]": {
+    "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
       "en": "Apple’s App Store description of Notes"
     },
-    "rev:memos:method[1][2]": {
+    "rev:memos:method[2][2]": {
       "h": "52777ad6bb10",
       "en": " and its Mac import and export guide."
     },
@@ -147,12 +151,12 @@
       "en": "The export format stores notes as Markdown files and attachments separately. It leaves out accounts and settings, so back up the database and attachments before each update."
     },
     "rev:memos:story:find-a-note.heading": {
-      "h": "96d7f237f860",
-      "en": "Is Memos good for finding an old note?"
+      "h": "a85ed7dfc746",
+      "en": "Can I find an old note quickly?"
     },
     "rev:memos:story:find-a-note.b[0].t[0]": {
-      "h": "16c9fcdae0d1",
-      "en": "**Memos is good at finding a short note from a word you remember.** In Agent-Native, matching words stand out in the results, so you can narrow down a list of similar notes at a glance."
+      "h": "eb008dbd7ea2",
+      "en": "**A word or a tag is often enough.** Search highlights matching words, so you can tell similar notes apart without opening each one."
     },
     "rev:memos:story:find-a-note.b[1].img[0].alt": {
       "h": "27c398a9584c",
@@ -182,6 +186,26 @@
       "h": "0a79c2587abf",
       "en": "Apple Notes lets you narrow a search with several tags too. If you also need separate folders for work and home, Apple Notes gives you both."
     },
+    "rev:memos:story:look-after-memos.heading": {
+      "h": "4760bfd1f298",
+      "en": "How much work is it to run Memos?"
+    },
+    "rev:memos:story:look-after-memos.b[0].t[0]": {
+      "h": "5ee07391f292",
+      "en": "**If you run Memos yourself, your phone can reach your notes only while the server is on.** Your own computer can do the job."
+    },
+    "rev:memos:story:look-after-memos.b[1].t[0]": {
+      "h": "71e3494c7540",
+      "en": "**Back up the database and attachments before updating.** A normal export leaves out accounts and settings."
+    },
+    "rev:memos:story:look-after-memos.b[2].t[0]": {
+      "h": "ba2ae9381902",
+      "en": "Read the upgrade guide before skipping a release. One user couldn’t open Memos after missing a required version."
+    },
+    "rev:memos:story:look-after-memos.b[3].t[0]": {
+      "h": "cd45be2c59a9",
+      "en": "The Agent-Native version avoids the setup, but your notes stay on one Mac. If you export them, check that the file actually arrived."
+    },
     "rev:memos:story:share-a-list.heading": {
       "h": "894d1120b76a",
       "en": "Can I use Memos for a family checklist?"
@@ -197,18 +221,6 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "en": "One Memos user said the people they shared a checklist with couldn’t tick off items. A link works better when your family only needs to read the list. You can set it to expire after a day, a week or a month."
-    },
-    "rev:memos:story:look-after-memos.heading": {
-      "h": "4760bfd1f298",
-      "en": "How much work is it to run Memos?"
-    },
-    "rev:memos:story:look-after-memos.b[0].t[0]": {
-      "h": "c59994ca9065",
-      "en": "**Running Memos yourself means looking after a server and its backups.** Your phone’s browser depends on that computer being on. When it’s off, the browser can’t reach your notes. Before an update, back up the database and attachments. The export leaves out accounts and settings. Check the upgrade guide, too. One person couldn’t open Memos after skipping a required version."
-    },
-    "rev:memos:story:look-after-memos.b[1].t[0]": {
-      "h": "cd45be2c59a9",
-      "en": "The Agent-Native version avoids the setup, but your notes stay on one Mac. If you export them, check that the file actually arrived."
     },
     "rev:memos:qa[0][0]": {
       "h": "e5003c81a339",
@@ -239,8 +251,8 @@
       "en": "Do I need a server for Memos?"
     },
     "rev:memos:qa[2][1]": {
-      "h": "63ee02f145a6",
-      "en": "You need a computer to run it on, and your own will do. You install it with Docker or as a program you start yourself. The Agent-Native version keeps notes on one Mac with nothing to set up. Its export button may not work there, so check that the file really arrived."
+      "h": "c361c40abe77",
+      "en": "**Your own computer can run Memos.** Install it with Docker or start the program yourself.\n\nThe version Get installs needs no setup but keeps your notes on one Mac. Check Downloads after exporting, because the ZIP file may never arrive."
     },
     "rev:memos:qa[2][2]": {
       "h": "4432453aa03f",
@@ -251,8 +263,8 @@
       "en": "Do Memos updates go smoothly?"
     },
     "rev:memos:qa[3][1]": {
-      "h": "5ab3a20aa8ea",
-      "en": "Not always. One person couldn’t open Memos after skipping a version it required. Back up the database and attachments, and read the upgrade guide before each update. The export button isn’t a full backup, because it leaves out accounts and settings."
+      "h": "792565db5282",
+      "en": "**Check the upgrade guide first.** One person couldn’t open Memos after skipping a required release.\n\nBack up the database and attachments before updating. The export alone leaves out accounts and settings."
     },
     "rev:memos:qa[3][2]": {
       "h": "e9f3f4d9597e",
@@ -299,8 +311,8 @@
       "en": "Apple Notes also writes out what was said. Memos can too, if its admin connects an AI service."
     },
     "orig:apple-notes:plans": {
-      "h": "525137320cbd",
-      "en": "Apple Notes is free with every Mac, iPhone and iPad. Extra iCloud storage costs more. Checked December 2026."
+      "h": "f69c7ee15bef",
+      "en": "Apple Notes is free with every Mac, iPhone and iPad. **Extra iCloud storage costs more.** Checked December 2026."
     },
     "orig:apple-notes:guideLink": {
       "h": "bcbeb5dd1d39",

@@ -55,8 +55,8 @@
       "en": "Graphviz Online is a free page that arranges a map of connections from a typed list. Floor plans, wireframes and hand-placed labels are where OmniGraffle differs."
     },
     "rev:graphviz:v.intro": {
-      "h": "8aca8668aa96",
-      "en": "Type the routes between airports into Graphviz Online and the same list can give you a circle of cities or a network of connecting flights. **You never have to line up the cities.** The tradeoff comes when a line crosses a label and you can’t drag it clear."
+      "h": "10ddc40a6570",
+      "en": "**Choose Graphviz Online when you have a list of connections and want the app to arrange them for you.** If a line crosses a label, you can’t drag it clear."
     },
     "rev:graphviz:v.good[0]": {
       "h": "4edb9a14ccd3",
@@ -155,12 +155,12 @@
       "en": "We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a Mac. Its code sends the text you enter to the DOT parser. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try."
     },
     "rev:graphviz:method[3][0]": {
-      "h": "f96c156225b2",
-      "en": "Pictures: Graphviz Online can draw a flowchart, though the lines take long detours."
+      "h": "338752ee6ef5",
+      "en": "We compared eight layouts using the same 18 locations and 51 routes. Patchwork showed all 18 locations but none of the routes. The other seven showed every route."
     },
     "rev:graphviz:compat.heading": {
-      "h": "e872888c77e1",
-      "en": "Can I move a diagram between Graphviz Online and OmniGraffle?"
+      "h": "bd90bcb10f29",
+      "en": "Can I move a diagram into OmniGraffle?"
     },
     "rev:graphviz:compat.body": {
       "h": "45eed1dbe4cf",
@@ -231,12 +231,12 @@
       "en": "The same cities in Graphviz Online, spaced out so that no two circles touch"
     },
     "rev:graphviz:story:arrange.b[2].t[0]": {
-      "h": "972eb9a6cfa6",
-      "en": "**Works well:** You never line anything up yourself."
+      "h": "a943b481d385",
+      "en": "Try a few layouts before you move on. You can switch between them without editing the list."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "0a61b1fe8581",
-      "en": "**Choose another layout if you need to see connections.** Patchwork showed all 18 locations but none of the 51 routes. The other seven layouts showed every route."
+      "h": "08d1a4661784",
+      "en": "**Avoid Patchwork if you need to see connections.** It showed the cities but left out every route."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",

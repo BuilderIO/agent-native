@@ -227,8 +227,12 @@
       "en": "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
-      "h": "4894da359e8b",
-      "en": "Check the last paragraph against the original before replacing it.\n\nStackEdit keeps notes in the browser where you wrote them. Save a Markdown copy elsewhere before you clear browser data or switch computers."
+      "h": "ba70b65a82f2",
+      "en": "Check the last paragraph against the original before replacing it."
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
+      "h": "e66f7b94a461",
+      "en": "StackEdit keeps notes in the browser where you wrote them. Save a Markdown copy elsewhere before you clear browser data or switch computers."
     },
     "rev:stackedit:qa[0][0]": {
       "h": "2fe508e79a04",

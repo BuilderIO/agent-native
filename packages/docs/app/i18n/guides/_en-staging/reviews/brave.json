@@ -103,8 +103,8 @@
       "en": "A made-up Harbor picnic notes page in Brave. The page scrolls down past colored cards, pauses, then scrolls back to the top."
     },
     "rev:brave:perf": {
-      "h": "0392e07bbe1e",
-      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+      "h": "cbd5d6405dc1",
+      "en": "**Zen drew a page of thumbnails more than three times as fast** as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",
@@ -203,10 +203,14 @@
       "en": "Can I bring everything from Chrome?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "cdb4b55ec010",
-      "en": "Not everything. Brave’s documentation covers importing bookmarks and installing extensions from the Chrome Web Store.\n\n**Your Google Account won’t keep the two browsers in sync**, though. To share tabs and passwords with your phone, install Brave there and link your devices with a private sync code."
+      "h": "704f0429bf6a",
+      "en": "Not everything. Brave’s documentation covers importing bookmarks and installing extensions from the Chrome Web Store."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+      "h": "fc07e3b73c56",
+      "en": "**Your Google Account won’t keep the two browsers in sync**, though. To share tabs and passwords with your phone, install Brave there and link your devices with a private sync code."
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
       "en": "You can keep Chrome while you try it. Start with a few sites you use every day, and check that you can sign in and that your password manager works."
     },
@@ -215,34 +219,42 @@
       "en": "Can it block ads without any setup?"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "0d9c9887e2eb",
-      "en": "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading.\n\nYou may still see ads on Brave’s own start page."
+      "h": "40fbd7dfebe8",
+      "en": "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading."
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
+      "h": "18a990319449",
+      "en": "You may still see ads on Brave’s own start page."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
       "h": "24924880501c",
       "en": "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
       "en": "Shields on"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
       "h": "46833aaba8a3",
       "en": "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
       "h": "9443ff69463e",
       "en": "Advanced options"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].t[0]": {
-      "h": "e146c4c074d2",
-      "en": "If a page stops working, turn Shields off for that site and try again. Advanced options let you change one thing at a time, such as scripts or third-party cookies.\n\nFor more control, Brave also offers its own copy of uBlock Origin, the blocker Chrome no longer runs."
-    },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
+      "h": "b6b01201d22c",
+      "en": "If a page stops working, turn Shields off for that site and try again. Advanced options let you change one thing at a time, such as scripts or third-party cookies."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[4].t[0]": {
+      "h": "05049a416874",
+      "en": "For more control, Brave also offers its own copy of uBlock Origin, the blocker Chrome no longer runs."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
       "h": "4fd522c2f398",
       "en": "One Brave user noticed more interruptions while browsing. They wrote, "
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[1]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
       "h": "7e6d88d73c57",
       "en": "“Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis.”"
     },
@@ -475,8 +487,8 @@
       "en": "Google Chrome with five tabs across the top, three of them in a blue Winter trip tab group, showing an invented Larkhollow Journal article with a coastal lighthouse photo"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "0392e07bbe1e",
-      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+      "h": "cbd5d6405dc1",
+      "en": "**Zen drew a page of thumbnails more than three times as fast** as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",

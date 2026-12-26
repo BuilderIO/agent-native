@@ -83,8 +83,8 @@
       "en": "**Check RAW colors against Lightroom.** LightCraft’s makers say it estimates color for many cameras from an embedded JPEG, so matching the sliders may give you a different picture."
     },
     "rev:lightcraft:v.bad[2]": {
-      "h": "157d27a68f24",
-      "en": "**Check what automatic masks select.** In the web app, Sky included part of a mountain and Subject picked a soft patch in the middle of the photo."
+      "h": "2702f6a212dd",
+      "en": "**Check what automatic masks select.** Sky included part of a mountain and Subject picked a soft patch in the middle of the photo."
     },
     "rev:lightcraft:v.bad[3]": {
       "h": "17caa44036f0",
@@ -139,8 +139,8 @@
       "en": "We checked catalog import and RAW exports in the 0.23.0 web edition. Of five attempts with the separate batch of 20 large photos, one ran in a visible window on an M4 Mac mini with macOS 27.2 and four ran hidden."
     },
     "rev:lightcraft:method[2][0]": {
-      "h": "a1ba25095097",
-      "en": "In LightCraft 0.23.0 for Mac, our Canon RAW photos opened. We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We placed the gradient separately in each app, so the two pictures cover slightly different areas. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. In LightCraft’s web edition, we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58."
+      "h": "ee21f6f4bf0b",
+      "en": "In LightCraft 0.23.0 for Mac, our Canon RAW photos opened. We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We placed the gradient separately in each app, so the two pictures cover slightly different areas. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. We tried Sky and Subject in LightCraft’s web edition. There we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58."
     },
     "rev:lightcraft:method[3][0]": {
       "h": "5c54986fb86f",
@@ -211,18 +211,30 @@
       "en": "Is LightCraft good for picking the best shots?"
     },
     "rev:lightcraft:story:compare-shots.b[0].t[0]": {
-      "h": "12319f5b98d7",
-      "en": "**Yes, especially for comparing focus.** In LightCraft for Mac, two photos zoom together just as they do in Lightroom, making a soft shot easier to spot.\n\nLightCraft’s makers say it groups similar shots and spots blur, but it can’t detect closed eyes. Check every face in group portraits.\n\n**Use stars if you want the rating to travel with a JPEG.** Our stars survived export, but the Pick flag didn’t.\n\nFlagging one photo can leave both selected, so select just your favorite before exporting. The optional Blink Compare mod in Agent-Native switches between two shots at the same zoom."
+      "h": "97b9b01a5c9d",
+      "en": "**Yes, especially for comparing focus.** In LightCraft for Mac, two photos zoom together just as they do in Lightroom, making a soft shot easier to spot."
     },
-    "rev:lightcraft:story:compare-shots.b[1].img[0].alt": {
+    "rev:lightcraft:story:compare-shots.b[1].t[0]": {
+      "h": "0ba405847f8b",
+      "en": "LightCraft’s makers say it groups similar shots and spots blur, but it can’t detect closed eyes. Check every face in group portraits."
+    },
+    "rev:lightcraft:story:compare-shots.b[2].t[0]": {
+      "h": "c6c603655a59",
+      "en": "Use stars if you want the rating to travel with a JPEG. Our stars survived export, but the Pick flag didn’t."
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[0]": {
+      "h": "6dbc35e35014",
+      "en": "Flagging one photo can leave both selected, so select just your favorite before exporting. The optional Blink Compare mod in Agent-Native switches between two shots at the same zoom."
+    },
+    "rev:lightcraft:story:compare-shots.b[4].img[0].alt": {
       "h": "5e2a3361dd84",
       "en": "Two sunrise photos of a heath side by side in LightCraft, with stars under each"
     },
-    "rev:lightcraft:story:compare-shots.b[1].img[1].alt": {
+    "rev:lightcraft:story:compare-shots.b[4].img[1].alt": {
       "h": "5a06ca0d7073",
       "en": "A flower picture filling LightCraft's window while the Blink Compare mod shows the second of two versions"
     },
-    "rev:lightcraft:story:compare-shots.b[1].img[1].detail": {
+    "rev:lightcraft:story:compare-shots.b[4].img[1].detail": {
       "h": "be84b228bb08",
       "en": "Blink Compare mod"
     },

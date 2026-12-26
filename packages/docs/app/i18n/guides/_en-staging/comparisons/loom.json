@@ -3,16 +3,16 @@
   "id": "loom",
   "units": {
     "alt:loom:lead": {
-      "h": "70b3f1cd3c34",
-      "en": "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos. **Cap** gives you a native recorder with a local editor, and **Agent-Native Clips** lets you connect your own storage."
+      "h": "abdb34019384",
+      "en": "**Keep Loom if you record on your phone or want your videos stored for you.** If you’ve hit its 25-video limit or don’t want to pay to trim, Cap records and edits on your own computer, and Agent-Native Clips gives you share links with storage you connect."
     },
     "alt:loom:overview": {
-      "h": "cff9e45720ff",
-      "en": "Recording for work? Agent-Native Clips is free for that too, but you set up the storage yourself. Cap’s free plan covers personal use only, so check its paid desktop license first. Neither replaces Loom on a phone."
+      "h": "e20ccfd55e33",
+      "en": "Cap has the fuller editor, but its free plan is for personal use only, so recording for work needs a paid license. Agent-Native Clips is free for work too, though it’s in beta and you set up the storage yourself. **Neither replaces Loom on a phone.**"
     },
     "alt:loom:orig.intro": {
-      "h": "1f809bd5379d",
-      "en": "Loom records your screen and camera, stores the video and gives you a link to send."
+      "h": "fa861e98ff79",
+      "en": "Loom records your screen and camera, **stores the video and gives you a link to send**."
     },
     "alt:loom:orig.rev.intro": {
       "h": "431e5deacf97",
@@ -35,8 +35,8 @@
       "en": "**Short recordings only on the free plan.** It stops at 25 videos of up to five minutes each."
     },
     "alt:loom:orig.rev.bad[1]": {
-      "h": "f73c74b1b155",
-      "en": "**Trimming and downloads need Business.** That plan costs $18 per person a month, according to a review ScreenOtter published on December 10, 2026. ScreenOtter makes a rival recorder."
+      "h": "f596f39da0bd",
+      "en": "**Trimming and downloads need Business.** That plan cost $18 per person a month in December 2026, so an occasional trim gets expensive."
     },
     "alt:loom:orig.rev.q[0].text": {
       "h": "848e6237d07c",
@@ -79,28 +79,28 @@
       "en": "ScreenOtter’s Loom review, December 10, 2026. ScreenOtter makes a rival recorder"
     },
     "alt:loom:app:cap.intro": {
-      "h": "aa8f1b8fa10a",
-      "en": "Cap is an open-source screen recorder for Mac, Windows and Linux, with a local editor and share links."
+      "h": "c4d913b6bf23",
+      "en": "Cap is an open-source screen recorder with an editor on your own computer. **It suits people who want to polish a recording before they share it.**"
     },
     "alt:loom:app:cap.slides[0].alt": {
       "h": "885993ca6ac1",
       "en": "Cap’s editor with a recording of a market’s web page, tools on the left, style settings on the right and a timeline below"
     },
     "alt:loom:app:cap.rev.intro": {
-      "h": "17faef721bd5",
-      "en": "Cap records on your computer first. Studio Mode keeps the project local until you export a file or choose a shareable link; Instant Mode uploads as you record, so the link is ready when you stop. Cap’s code is open under AGPLv3 and MIT, and a copy you build yourself needs no paid license."
+      "h": "634275d9b14d",
+      "en": "Cap gives you a choice each time you record. Studio Mode keeps the video on your computer until you export or share it, while Instant Mode uploads as you go, so the link is ready when you stop."
     },
     "alt:loom:app:cap.rev.good[0]": {
       "h": "e3effcfd2595",
       "en": "**Trim and tidy for free.** The free Studio editor includes trimming, splitting, blur masks and filler-word cleanup. Cap says local recordings have no time limit."
     },
     "alt:loom:app:cap.rev.good[1]": {
-      "h": "a085fa5ef451",
-      "en": "**A native app for your computer.** Cap runs on Mac, Windows and Linux, and a separate Chrome extension records from the browser. Its code includes an iPhone app, but its download page lists no phone download."
+      "h": "07e7e0ef6c07",
+      "en": "**It runs on most computers.** There are apps for Mac, Windows and Linux, and a Chrome extension that records from the browser. We found no phone app to download."
     },
     "alt:loom:app:cap.rev.good[2]": {
-      "h": "f5adbd42b4db",
-      "en": "**You can bring Loom videos and your own storage.** On Cap Pro you can import Loom videos, and keep recordings in storage you rent yourself or in Google Drive. You can also run Cap on a server you run yourself."
+      "h": "c5b2dd05111a",
+      "en": "**You can bring Loom videos and your own storage.** On Cap Pro you can import Loom videos, and keep recordings in storage you rent yourself or in Google Drive. You can also run Cap on your own server."
     },
     "alt:loom:app:cap.rev.bad[0]": {
       "h": "3d69cff2245d",
@@ -159,8 +159,8 @@
       "en": "Cap’s plan comparison in its code"
     },
     "alt:loom:app:clips.intro": {
-      "h": "0302bcd0bc9e",
-      "en": "We make Agent-Native Clips, a free, open-source screen recorder. It’s in beta."
+      "h": "3ba33ae06167",
+      "en": "Agent-Native Clips is a free, open-source screen recorder with share links and comments. **It suits people who only pay Loom to trim or add passwords.** We make it, and it’s in beta."
     },
     "alt:loom:app:clips.slides[0].alt": {
       "h": "45fe5ce1736e",
@@ -171,12 +171,12 @@
       "en": "The Agent-Native Clips editor with the first and last parts of a recording grayed out on the timeline"
     },
     "alt:loom:app:clips.rev.intro": {
-      "h": "615d6face418",
-      "en": "Loom stores your recordings for you; with Clips you connect your own storage. This review is based on Clips’ documentation, which shows no 25-video limit for connected storage."
+      "h": "c37770e99dd7",
+      "en": "Clips works much like Loom, with a page for each recording where people can watch and comment. The difference is that you connect the storage, so there’s no 25-video limit in its documentation."
     },
     "alt:loom:app:clips.rev.good[0]": {
-      "h": "3fa037daa848",
-      "en": "**Trim for free.** Adjust the ends of a cut on the timeline, with undo."
+      "h": "61734300559b",
+      "en": "**Trim and add passwords for free.** Adjust the ends of a cut on the timeline, and undo it if you change your mind. Loom charges for both."
     },
     "alt:loom:app:clips.rev.good[1]": {
       "h": "0e1ef26db117",
@@ -185,6 +185,10 @@
     "alt:loom:app:clips.rev.bad[0]": {
       "h": "4cf3b355f5e3",
       "en": "**Storage can cost extra.** You can connect Builder.io, which has a free tier, or use your own S3-compatible storage. Check what you’ll pay as your library grows."
+    },
+    "alt:loom:app:clips.rev.bad[1]": {
+      "h": "abfbc5aa4445",
+      "en": "**New recordings are public by default.** Anyone with the link can watch unless you or an admin change the setting, so check before you send it."
     },
     "alt:loom:app:clips.rev.qa[0].q": {
       "h": "3db9fc98c1c3",
@@ -239,8 +243,8 @@
       "en": "Keep the original in Loom until you’ve checked the copy."
     },
     "alt:loom:compat.table.caption": {
-      "h": "b94ae650be9f",
-      "en": "Clips’ beta file reader opened all 10 MP4 recordings from Microsoft’s VS Code documentation. We tried one of those recordings in Cap and it opened without a sign-in. We didn’t test either app’s Loom importer."
+      "h": "428a621674e1",
+      "en": "Clips and Cap both opened ordinary MP4 recordings from Microsoft’s VS Code documentation. We didn’t test either app’s Loom importer."
     },
     "alt:loom:compat.table.col[0]": {
       "h": "7244613426bf",
@@ -279,76 +283,76 @@
       "en": "Clips says it copies a public Loom video when Loom offers the MP4. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom’s free Starter plan includes no downloads."
     },
     "cmp:loom:takeaway": {
-      "h": "4828aac936d8",
-      "en": "**Try Cap if you want a native recorder with a full local editor, or Agent-Native Clips if you want to connect your own storage.** Stay with Loom if you record on your phone or want Loom to look after the videos.\n\nCap’s free plan is for personal use, so work recordings follow its paid desktop license or Cap Pro."
+      "h": "85f080c09948",
+      "en": "Try Cap if you want a native recorder with a full local editor, or Agent-Native Clips if you want to connect your own storage. **Stay with Loom if you record on your phone or want Loom to look after the videos.**\n\nCap’s free plan is for personal use, so work recordings follow its paid desktop license or Cap Pro."
     },
     "cmp:loom:method": {
-      "h": "0b45ec076069",
-      "en": "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026.\n\nWe haven’t graded Loom on Customization.\n\nWhat we say about Loom’s features, plans and prices comes from ScreenOtter’s review of December 10, 2026. Its author tried Loom on a trial and took the plan details from Loom’s price list and help pages.\n\nScreenOtter makes a rival recorder. We didn’t check Loom’s price list ourselves, so look at it before you pay.\n\nFor Agent-Native Clips and Cap we used their public documentation and code, including Cap’s pricing code. For the 10 published recordings, we opened each MP4 in the Clips beta file reader in Chrome 159 on Ubuntu 24.04.\n\nThe picture width and height, the duration and three preview frames matched in every file. We didn’t test audio, uploads or Loom links.\n\nFor the picture, we recorded a made-up web page in Cap 0.7.1 on a Mac on December 24, 2026, without signing in. We haven’t used a Loom or Cap account.\n\nWe left sharing a video by link out of the feature table, because we couldn’t check it in Loom. We make Agent-Native Clips."
+      "h": "0907d0ff20fa",
+      "en": "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026.\n\nWe haven’t graded Loom on Customization.\n\nWhat we say about Loom’s features, plans and prices comes from ScreenOtter’s review of December 10, 2026. Its author tried Loom on a trial and took the plan details from Loom’s price list and help pages.\n\nScreenOtter makes a rival recorder. We didn’t check Loom’s price list ourselves, so look at it before you pay.\n\nFor Agent-Native Clips and Cap we used their public documentation and code, including Cap’s pricing code. Cap’s price table lists unlimited local recordings only for paid plans, although the same page says free ones have no time limit.\n\nClips’ release notes mention recordings longer than five minutes, and an Agent-Native phone app that records camera video. Cap’s code is open under AGPLv3 and MIT, and a copy you build yourself needs no paid license.\n\nWe opened 10 MP4 recordings from Microsoft’s VS Code documentation in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. We tried one of them in Cap, and it opened without a sign-in.\n\nIn Clips, the picture width and height, the duration and three preview frames matched in every file. We didn’t test audio, uploads or Loom links.\n\nFor the picture, we recorded a made-up web page in Cap 0.7.1 on a Mac on December 24, 2026, without signing in. We haven’t used a Loom or Cap account.\n\nWe left sharing a video by link out of the feature table, because we couldn’t check it in Loom. We make Agent-Native Clips."
     },
     "cmp:loom:row:record.note": {
-      "h": "2311dfbd6300",
-      "en": "Clips can show your webcam picture over the screen you’re recording. Cap shows your webcam picture over the screen you’re recording, in any corner."
+      "h": "5545ad571935",
+      "en": "Clips and Cap can both show your webcam picture over the screen you’re recording. Cap lets you put it in any corner."
     },
     "cmp:loom:row:trim.note": {
-      "h": "fba2e9f429b3",
-      "en": "Loom needs its Business plan. In Clips you can trim a recording on the timeline for free. In Cap you can trim in the free Studio editor. You don’t need a paid plan just to trim."
+      "h": "6249008910f5",
+      "en": "Loom needs its Business plan. Clips and Cap let you trim on a timeline for free."
     },
     "cmp:loom:row:transcripts.note": {
-      "h": "295141951522",
-      "en": "Loom writes transcripts on every plan. Clips tries to transcribe on your device first. If that fails, it can use AI credits. Cap’s beta Captions tool makes captions from a Studio recording’s audio on your computer in Studio Mode. The caption text stays in the local project."
+      "h": "822d7bf4fd55",
+      "en": "Loom writes transcripts on every plan. Clips tries to transcribe on your device first. If that fails, it can use AI credits. Cap can make captions on your computer in Studio Mode, but that tool is in beta."
     },
     "cmp:loom:row:ai.note": {
-      "h": "42674ac461ad",
-      "en": "Loom’s summaries and chapters need its Business + AI plan. Clips can make a basic title from the transcript without AI credits. Its AI titles, summaries and chapters use credits by default. Builder.io includes some for free. Automatic titles, summaries and chapters are on Cap Pro. The free plan doesn’t include them."
+      "h": "0915ecb8e6fc",
+      "en": "Loom’s summaries and chapters need its Business + AI plan. In Clips they use AI credits, and Builder.io includes some for free. In Cap they need Cap Pro."
     },
     "cmp:loom:row:comments.note": {
       "h": "c79156eeb50c",
       "en": "All three let people comment at a moment in the video. In Cap, a signed-in viewer can comment at a timestamp, reply and react."
     },
     "cmp:loom:row:viewers.note": {
-      "h": "51763bbca2ea",
-      "en": "Agent-Native Clips counts views by AI apps separately from views by people. Viewer analytics need Cap Pro, and Cap counts views in aggregate rather than naming every watcher."
+      "h": "04db31db4f54",
+      "en": "Agent-Native Clips counts views by AI apps separately from views by people. Cap needs Cap Pro and shows total views, not the name of every viewer."
     },
     "cmp:loom:row:download.note": {
-      "h": "2552d355852b",
-      "en": "Loom’s free Starter plan doesn’t include downloads. Clips exports an MP4 in your browser. If the edited video runs longer than ten minutes, the browser may run out of memory. Cap’s free plan includes a 4K export at 60 frames a second to a file on your computer."
+      "h": "29b74f058b70",
+      "en": "Loom’s free Starter plan doesn’t include downloads. Clips makes the MP4 in your browser, which may run out of memory if the edited video is longer than ten minutes. Cap’s free plan exports files up to 4K."
     },
     "cmp:loom:row:join.note": {
-      "h": "935377da3e24",
-      "en": "Loom needs its Business plan. Agent-Native Clips joins the recordings you pick into one video of up to 2 GB. We haven’t tried it with longer recordings. In Cap’s Studio editor you can split and reorder clips and import another recording or MP4 into the same project to join them."
+      "h": "0ed485f7303a",
+      "en": "Loom needs its Business plan. Clips joins recordings into one video of up to 2 GB, though we haven’t tried it with long ones. In Cap’s Studio editor, you add another recording or MP4 to the project and put the pieces in order."
     },
     "cmp:loom:row:cleanup.note": {
       "h": "24bd9478e026",
       "en": "Loom needs its Business + AI plan. In Agent-Native Clips an AI assistant does it, so you need an AI account. Cap’s transcript Clean up removes filler words and shortens pauses. You can listen to each one and keep or remove it."
     },
     "cmp:loom:row:hide.note": {
-      "h": "c1bc7694aa91",
-      "en": "Loom can blur parts of a web page before you record, on a paid plan and only with its Chrome extension. In Clips you draw a box over the area after recording. Nothing is hidden until you choose Burn in, which deletes the original for good. In Cap you add a Sensitive mask after recording and choose blur or pixelate. The mask stays in one place, so if the window moves, cover every position it visits or use a separate mask for each section. Watch the whole clip before sharing."
+      "h": "dcc8734415e7",
+      "en": "Loom can blur parts of a web page before you record, on a paid plan and only with its Chrome extension. In Clips you draw a box after recording, but nothing is hidden until you choose Burn in, which deletes the original for good. Cap’s mask can blur or pixelate, but it stays in one place, so cover everywhere a moving window goes. Watch the whole video before you share it."
     },
     "cmp:loom:row:password.note": {
-      "h": "4db078658f54",
-      "en": "Loom needs a paid plan. In Agent-Native Clips you add one when you share. Cap puts password-protected shares on Cap Pro. The free plan doesn’t include them."
+      "h": "6ae8fbe25b92",
+      "en": "Loom needs a paid plan. In Agent-Native Clips you add one when you share. Cap needs Cap Pro."
     },
     "cmp:loom:row:storage.note": {
-      "h": "666397022536",
-      "en": "Loom keeps your videos for you. In Agent-Native Clips you connect Builder.io, which has a free tier, or storage of your own. Cap can keep a Studio recording on your computer, share through Cap Cloud, or use storage you rent yourself or Google Drive, but storage of your own needs Cap Pro."
+      "h": "6c5c5053e8e9",
+      "en": "Loom keeps your videos for you. In Agent-Native Clips you connect Builder.io, which has a free tier, or storage of your own. Cap keeps recordings on your computer or in Cap Cloud. Using Google Drive or your own storage needs Cap Pro."
     },
     "cmp:loom:row:length.note": {
-      "h": "d0fc732d4395",
-      "en": "Loom’s free plan stops at 25 videos of up to five minutes each. Clips’ release notes mention recordings longer than five minutes, and we found no limit on how many you can keep once you connect storage, though the storage may have its own. Cap says its free plan has no time limit on local recordings, although its price table lists unlimited ones only for paid plans. Its free cloud share links stop at 25 a month and five minutes each, and unlimited links need Cap Pro. We haven’t tried a long recording in either."
+      "h": "1740f143e5d0",
+      "en": "Loom’s free plan stops at 25 videos of up to five minutes each. Clips has no fixed limit that we could find, though your storage may. Cap says free recordings on your computer have no time limit, but free share links stop at 25 a month and five minutes each. We haven’t tried a long recording in either."
     },
     "cmp:loom:row:logs.note": {
-      "h": "3e4f28af49eb",
-      "en": "Loom needs its Business + AI or Enterprise plan and its Chrome extension. Agent-Native Clips needs its free Chrome extension. We found no way to attach browser console or network logs in Cap. Its Chrome extension is a screen recorder, and we found no log capture in its code or its docs."
+      "h": "8e905a47d114",
+      "en": "Loom needs its Business + AI or Enterprise plan and its Chrome extension. Agent-Native Clips needs its free Chrome extension. We found no way to do it in Cap."
     },
     "cmp:loom:row:phone.note": {
-      "h": "28b95baededc",
-      "en": "Loom has iPhone and Android apps. Clips’ release notes mention an Agent-Native phone app that records camera videos, but we couldn’t find one to install. Cap’s code includes an iPhone app that records camera and screen. We found no phone download to install."
+      "h": "b1423232d258",
+      "en": "Loom has iPhone and Android apps. We couldn’t find a phone app to install for Clips or Cap, though Cap’s code includes one for iPhone."
     },
     "cmp:loom:row:linux.note": {
-      "h": "5f5dac6c5521",
-      "en": "Loom has apps for Mac, Windows, iPhone, iPad and Android, and a Chrome extension, but none for Linux. The Agent-Native Clips app does run on Linux, with fewer features than on a Mac. It can’t record the computer’s own sound there, for example. Cap has a Linux app you can download, as well as Mac and Windows apps."
+      "h": "378c10f608e4",
+      "en": "Loom only has its Chrome extension there. Clips has an app, but it can’t record the computer’s own sound on Linux. Cap has a Linux app you can download."
     },
     "cmp:loom:fb[0].love": {
       "h": "0b976db87f73",

@@ -147,8 +147,8 @@
       "en": "Thunderbird account setup for Microsoft 365"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "8297b55d5f6b",
-      "en": "MailCraft is a free, open-source mail and calendar app for Windows, Mac and Linux. You can explore its classic Outlook layout in Apps & Mods.\n\nTo connect your own mailbox, download the desktop app from MailCraft."
+      "h": "c8276d2c6df9",
+      "en": "MailCraft is a free, open-source mail and calendar app. You can explore its classic Outlook layout in Apps & Mods.\n\nTo connect your own mailbox, download the desktop app from MailCraft."
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -191,8 +191,8 @@
       "en": "**The desktop app can open an old Outlook archive.** MailCraft says it imports mail, contacts, calendar entries and tasks from a .pst file."
     },
     "alt:outlook:app:mailcraft.rev.good[1]": {
-      "h": "ee0951ad045a",
-      "en": "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations, see when colleagues are free and add a Teams link."
+      "h": "f5efc8799459",
+      "en": "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations and see when colleagues are free, with a Teams link."
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
@@ -203,8 +203,8 @@
       "en": "**Your company may not let it in.** One person’s work account refused it because their employer doesn’t allow outside apps. Ask your IT team first."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "86f168547baa",
-      "en": "**Check that you can send as well as receive.** MailCraft’s makers warn that outgoing mail can get stuck in the Outbox on some Outlook.com accounts. Send yourself a test message from the desktop app before you switch."
+      "h": "6626c434ee7f",
+      "en": "**Check that you can send as well as receive.** MailCraft’s makers warn outgoing mail can get stuck in the Outbox on some Outlook.com accounts, so send yourself a test message from the desktop app before you switch."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "5c948ee38f15",
@@ -247,8 +247,8 @@
       "en": "Is MailCraft a good home for old Outlook archives?"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "5a1e21ef2b91",
-      "en": "**Possibly, but treat it as a one-way move.** MailCraft’s makers say the desktop app imports .pst files, though we haven’t tried it. The import is a separate copy, so later changes in Outlook won’t carry over, and MailCraft can’t save your mail back out as a .pst. Keep the original file."
+      "h": "3059b7123f8d",
+      "en": "**Possibly, but treat it as a one-way move.** Its makers say the desktop app imports .pst files (we haven’t tried it) as a separate copy: later Outlook changes won’t carry over and MailCraft can’t save back out as .pst, so keep the original file."
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -259,8 +259,8 @@
       "en": "How well does MailCraft work away from your desk?"
     },
     "alt:outlook:app:mailcraft.rev.qa[1].a": {
-      "h": "97cf6e1d5de6",
-      "en": "**Not as well as Outlook.** There’s an Android app that only takes Microsoft accounts, and nothing for iPhone, where you’d use the built-in Mail app. On a computer, meeting alerts only appear while MailCraft is running, though a setting keeps it going in the background when you close the window. If you can’t miss a meeting, keep your phone’s calendar alerts on."
+      "h": "62b1c239351c",
+      "en": "**Not as well as Outlook.** There’s an Android app for Microsoft accounts only and nothing for iPhone, where you’d use the built-in Mail app; on a computer, meeting alerts appear only while MailCraft runs (a setting keeps it running in the background), so keep phone calendar alerts on if you can’t miss a meeting."
     },
     "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
       "h": "176d1e0b20f8",
@@ -287,8 +287,8 @@
       "en": "MailCraft’s documentation"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a608a7a8a57b",
-      "en": "Keep the original .pst until the copy is checked, and test sending before you rely on a work account."
+      "h": "54ed1e2fad78",
+      "en": "Keep the original .pst until the copy is checked, and **test sending before you rely on a work account**."
     },
     "alt:outlook:compat.table.caption": {
       "h": "3d56ce53e34a",
@@ -335,8 +335,8 @@
       "en": "MailCraft picture: importing .pst files needs the desktop app."
     },
     "cmp:outlook:takeaway": {
-      "h": "077ad18fd1cf",
-      "en": "**Try Thunderbird first if you want a free mail and calendar app for several accounts. Try MailCraft’s desktop app if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.** Stay with Outlook if your employer won’t approve another mail app."
+      "h": "5d5b1b66ebed",
+      "en": "**Try Thunderbird first** if you want a free mail and calendar app for several accounts.\n\n**Try MailCraft’s desktop app** if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.\n\nStay with Outlook if your employer won’t approve another mail app."
     },
     "cmp:outlook:method": {
       "h": "72fa60aad3ba",
@@ -443,8 +443,8 @@
       "en": "**Connecting when Outlook couldn’t.** One person had MailCraft working on a morning when Outlook wouldn’t connect."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "c14009155e05",
-      "en": "**Signing in at work.** One person couldn’t sign in because their workplace blocks third-party apps in Microsoft 365. Most reports come from MailCraft’s own problem tracker, where people go when something breaks, so they show what can go wrong, not how often."
+      "h": "db02b35b8f65",
+      "en": "**Signing in at work.** One person couldn’t sign in because their workplace blocks third-party apps in Microsoft 365.\n\nMost reports come from MailCraft’s own problem tracker, where people go when something breaks, so they show what can go wrong, not how often."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",

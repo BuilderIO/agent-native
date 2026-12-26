@@ -3,8 +3,8 @@
   "id": "dropbox",
   "units": {
     "alt:dropbox:lead": {
-      "h": "6e629666c984",
-      "en": "Save a photo to Dropbox and you can open it on a borrowed computer or send a client a link. **Nextcloud** does that too, but you run the server yourself or pay a company to run it. If all you need is the same folder on your own laptop and desktop, **Syncthing** does that for free without a server."
+      "h": "50c00b8a944a",
+      "en": "Save a photo to Dropbox and you can open it on a borrowed computer or send a client a link. **Nextcloud** does that too, but **you run the server yourself or pay a company to run it**. If all you need is the same folder on your own laptop and desktop, **Syncthing** does that for free without a server."
     },
     "alt:dropbox:overview": {
       "h": "7cff3a0b7a54",
@@ -331,8 +331,8 @@
       "en": "How much control do you get over what syncs where?"
     },
     "alt:dropbox:app:syncthing.rev.qa[2].a": {
-      "h": "91e87da52498",
-      "en": "**Plenty, folder by folder.** You choose which devices get each folder, and a .stignore file skips files within one. A receive-only folder takes updates without sending your edits back. With two copies of Syncthing 2.2.0 on one Mac, our new draft was still missing from the other copy eleven seconds later. What you can’t do is see a file in Finder and download it only when you open it, as Dropbox’s online-only files allow."
+      "h": "4e66da232e95",
+      "en": "**Plenty, folder by folder.** You choose which devices get each folder, and a .stignore file skips files within one. A receive-only folder takes updates without sending your edits back. With two copies of Syncthing on one Mac, our new draft was still missing from the other copy eleven seconds later. What you can’t do is see a file in Finder and download it only when you open it, as Dropbox’s online-only files allow."
     },
     "alt:dropbox:app:syncthing.rev.qa[2].sources[0]": {
       "h": "66b21927ef59",
@@ -343,8 +343,8 @@
       "en": "Dropbox on online-only files"
     },
     "alt:dropbox:app:google-drive.intro": {
-      "h": "bb0ff5a5d2e3",
-      "en": "Google Drive is Google’s online storage for files, in the same Google Account as Gmail and Google Photos. All 17 files we uploaded came back unchanged, including the two in a subfolder."
+      "h": "e93560b27cba",
+      "en": "Google Drive is Google’s online storage for files, in the same Google Account as Gmail and Google Photos. Files we uploaded came back unchanged, including the ones in a subfolder."
     },
     "alt:dropbox:app:google-drive.rev.intro": {
       "h": "872f73a49671",
@@ -499,8 +499,8 @@
       "en": "Dropbox, Syncthing and Nextcloud all keep files matched across computers and work offline. **Nextcloud is the closest match to Dropbox for links and an online copy**, but you must run a server or pay a hosting company to hold it. Syncthing pulls ahead on privacy and space, with no server to run. Google Drive matches Dropbox on links and an online copy, inside Google’s own storage limits."
     },
     "cmp:dropbox:takeaway": {
-      "h": "d60200215cf0",
-      "en": "Stay with Dropbox if clients open your links every day, you work from borrowed computers, and you want everything handled for you.\n\nChoose Nextcloud if you want Dropbox-style links and an online copy, and you can run a server yourself or pay a hosting company by the month. The software is free, but the server isn’t. It isn’t in Apps & Mods.\n\nChoose Syncthing if it’s mostly you and your own computers, privacy matters most, and something at home can stay on. You don’t need a server.\n\nUse more than one if that fits: **Nextcloud for the files you share, Syncthing for the heavy folders between your own computers.**"
+      "h": "4b51e92e5d4d",
+      "en": "**Stay with Dropbox** if clients open your links every day, you work from borrowed computers, and you want everything handled for you.\n\nChoose Nextcloud if you want Dropbox-style links and an online copy, and you can run a server yourself or pay a hosting company by the month. The software is free, but the server isn’t. It isn’t in Apps & Mods.\n\nChoose Syncthing if it’s mostly you and your own computers, privacy matters most, and something at home can stay on. You don’t need a server.\n\nUse more than one if that fits: **Nextcloud for the files you share, Syncthing for the heavy folders between your own computers.**"
     },
     "cmp:dropbox:method": {
       "h": "77b2f1a011d9",

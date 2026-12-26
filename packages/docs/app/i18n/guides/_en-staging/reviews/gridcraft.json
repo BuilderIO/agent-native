@@ -59,8 +59,8 @@
       "en": "GridCraft’s user feedback sources are listed with its reports. Bug reports and its makers’ own Reddit community don’t count, because each leans one way."
     },
     "rev:gridcraft:activity": {
-      "h": "71400438f7ec",
-      "en": "GridCraft first came out in October 2026. Check the release notes before you update in the middle of important work."
+      "h": "6e9d2131b70f",
+      "en": "GridCraft first came out in October 2026. **Check the release notes before you update** in the middle of important work."
     },
     "rev:gridcraft:desc": {
       "h": "c3a6bae4d909",
@@ -107,8 +107,8 @@
       "en": "GridCraft’s web edition with a made-up Month and Trips table. Cells A1 and B1 are selected, and choosing yellow under Fill Color highlights the header row. Choosing No Fill then clears it."
     },
     "rev:gridcraft:perf": {
-      "h": "0e34fb652e48",
-      "en": "**GridCraft sorted a large workbook in under three seconds, while Excel took nearly ten.** If you often change a rate, filter a list or refresh a PivotTable, Excel made us wait less for each change."
+      "h": "3b7812ace01b",
+      "en": "**GridCraft sorted a large workbook in under three seconds, while Excel took nearly ten.** Excel made us wait less when we changed a rate, filtered a list, refreshed a PivotTable or saved the file."
     },
     "rev:gridcraft:method[0][0]": {
       "h": "13b98939eddd",
@@ -139,8 +139,8 @@
       "en": "a collection of 663 workbooks"
     },
     "rev:gridcraft:method[5][2]": {
-      "h": "ec2cfd26b6be",
-      "en": " through an early version of GridCraft’s command-line tool, 0.5.0. Excel couldn’t open some of the saved copies. The report says version 0.6.1 fixed some of these problems. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. We used GridCraft’s command-line tool to check whether saved files kept their macros. We haven’t used Flash Fill or Goal Seek. Problems with sorting from the filter menu and deleting filtered rows, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section. The speed test used GridCraft’s Mac app, not the web version in Apps & Mods."
+      "h": "7310ad88eb3c",
+      "en": " through an early version of GridCraft’s command-line tool, 0.5.0. Excel couldn’t open some of the saved copies. The report says version 0.6.1 fixed some of these problems. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. We used GridCraft’s command-line tool to check whether saved files kept their macros. We haven’t used Flash Fill or Goal Seek. Problems with sorting from the filter menu and deleting filtered rows, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section."
     },
     "rev:gridcraft:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -151,8 +151,8 @@
       "en": "Can GridCraft and Excel share the same files?"
     },
     "rev:gridcraft:compat.body": {
-      "h": "bd4be72d2e4d",
-      "en": "One person saw a repair prompt in Excel for a workbook with pictures. In someone else’s test, Excel couldn’t open some files saved by an early version of GridCraft’s command-line tool.\n\nGridCraft’s documentation says it drops slicers and timelines when it saves."
+      "h": "534f7cbdfa69",
+      "en": "One person saw **a repair prompt in Excel for a workbook with pictures**. In someone else’s test, Excel couldn’t open some files saved by an early version of GridCraft’s command-line tool.\n\nGridCraft’s documentation says it drops slicers and timelines when it saves."
     },
     "rev:gridcraft:compat.evidence": {
       "h": "dab962d7769c",
@@ -262,6 +262,42 @@
       "h": "cdb4ee2aea69",
       "en": "."
     },
+    "rev:gridcraft:story:macros.heading": {
+      "h": "1c29db2033e6",
+      "en": "Will my Excel macros still work?"
+    },
+    "rev:gridcraft:story:macros.b[0].t[0]": {
+      "h": "93ff7cb10315",
+      "en": "**Keep Excel if you rely on its macros.** GridCraft’s documentation says it can record simple macros of its own, but it can’t run Excel’s."
+    },
+    "rev:gridcraft:story:macros.b[1].t[0]": {
+      "h": "e4c26578e077",
+      "en": "Keep the original. The web edition saved our macro calculator as an .xlsx file without its macros."
+    },
+    "rev:gridcraft:story:macros.b[2].t[0]": {
+      "h": "8911ff0af55f",
+      "en": "The command-line tool preserved macros in the files we could edit but refused a protected sheet. We didn’t check whether the macros still ran in Excel or whether the desktop editor preserved them."
+    },
+    "rev:gridcraft:story:macros.credit[0]": {
+      "h": "949b2bad4e06",
+      "en": "Sources: "
+    },
+    "rev:gridcraft:story:macros.credit[1]": {
+      "h": "49c71de71f13",
+      "en": "GridCraft on file formats"
+    },
+    "rev:gridcraft:story:macros.credit[2]": {
+      "h": "6201111b83a0",
+      "en": " and "
+    },
+    "rev:gridcraft:story:macros.credit[3]": {
+      "h": "b967f55ad207",
+      "en": "on its own macros"
+    },
+    "rev:gridcraft:story:macros.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
+    },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "759894ffa10d",
       "en": "Can GridCraft make PivotTables?"
@@ -338,9 +374,17 @@
       "h": "cdb4ee2aea69",
       "en": "."
     },
+    "rev:gridcraft:story:compare-and-reshape.heading": {
+      "h": "63d8df8e1ba9",
+      "en": "Can I refresh monthly reports?"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[0].t[0]": {
+      "h": "adb273c77cab",
+      "en": "**Keep Excel for imports you repeat each month.** GridCraft has no Power Query. For a one-off job, optional Agent-Native mods can compare two sheets or turn monthly columns into rows for a PivotTable."
+    },
     "rev:gridcraft:story:charts.heading": {
-      "h": "f87f018c7ba8",
-      "en": "Can you make charts for a client in GridCraft?"
+      "h": "b5ad34a9a347",
+      "en": "Are the charts ready for clients?"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "d6e9329536ef",
@@ -366,45 +410,9 @@
       "h": "cdb4ee2aea69",
       "en": "."
     },
-    "rev:gridcraft:story:macros.heading": {
-      "h": "b4cdeb851749",
-      "en": "What happens to your Excel macros in GridCraft?"
-    },
-    "rev:gridcraft:story:macros.b[0].t[0]": {
-      "h": "93ff7cb10315",
-      "en": "**Keep Excel if you rely on its macros.** GridCraft’s documentation says it can record simple macros of its own, but it can’t run Excel’s."
-    },
-    "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "e4c26578e077",
-      "en": "Keep the original. The web edition saved our macro calculator as an .xlsx file without its macros."
-    },
-    "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "8911ff0af55f",
-      "en": "The command-line tool preserved macros in the files we could edit but refused a protected sheet. We didn’t check whether the macros still ran in Excel or whether the desktop editor preserved them."
-    },
-    "rev:gridcraft:story:macros.credit[0]": {
-      "h": "949b2bad4e06",
-      "en": "Sources: "
-    },
-    "rev:gridcraft:story:macros.credit[1]": {
-      "h": "49c71de71f13",
-      "en": "GridCraft on file formats"
-    },
-    "rev:gridcraft:story:macros.credit[2]": {
-      "h": "6201111b83a0",
-      "en": " and "
-    },
-    "rev:gridcraft:story:macros.credit[3]": {
-      "h": "b967f55ad207",
-      "en": "on its own macros"
-    },
-    "rev:gridcraft:story:macros.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "en": "."
-    },
     "rev:gridcraft:story:big-files.heading": {
-      "h": "d269ae6fb67e",
-      "en": "Can GridCraft open a really big workbook?"
+      "h": "c1b2e08ca1aa",
+      "en": "Can GridCraft handle large workbooks?"
     },
     "rev:gridcraft:story:big-files.b[0].t[0]": {
       "h": "34b6f812cc8f",
@@ -441,14 +449,6 @@
     "rev:gridcraft:story:big-files.credit[6]": {
       "h": "cdb4ee2aea69",
       "en": "."
-    },
-    "rev:gridcraft:story:compare-and-reshape.heading": {
-      "h": "1a16d22ee7f8",
-      "en": "Can GridCraft replace Power Query for monthly reports?"
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[0].t[0]": {
-      "h": "adb273c77cab",
-      "en": "**Keep Excel for imports you repeat each month.** GridCraft has no Power Query. For a one-off job, optional Agent-Native mods can compare two sheets or turn monthly columns into rows for a PivotTable."
     },
     "rev:gridcraft:qa[0][0]": {
       "h": "ec4a5d53748f",
@@ -643,8 +643,8 @@
       "en": "Both apps calculate everyday formulas. XLOOKUP found the same price in GridCraft’s Mac app and Excel."
     },
     "orig:excel:plans": {
-      "h": "ccd46cd776d7",
-      "en": "Microsoft 365 Personal costs $9.99 a month, or $99.99 a year. Excel on the web is free. Checked December 2026."
+      "h": "20a08142575a",
+      "en": "Microsoft 365 Personal costs $9.99 a month, or $99.99 a year. **Excel on the web is free.** Checked December 2026."
     },
     "orig:excel:guideLink": {
       "h": "66c77e2f27a5",
@@ -659,12 +659,12 @@
       "en": "Microsoft’s Project Planner template open in Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "f17d1ffae2ff",
-      "en": "LibreOffice Calc led on recalculating, filtering and sorting. Excel saved the workbook and refreshed a PivotTable fastest. Sorting took nearly ten seconds in Excel and under three in both Calc and GridCraft for Mac."
+      "h": "bc072fa02fc1",
+      "en": "**GridCraft and LibreOffice Calc sorted the workbook in under three seconds.** Excel took nearly ten.\n\nCalc also finished first when we changed a rate or filtered the list. Excel was fastest at saving the workbook and refreshing a PivotTable."
     },
     "orig:excel:perf.scope": {
-      "h": "b665c5e04e7b",
-      "en": "Graded on recalculating, filtering, sorting, refreshing a PivotTable and saving one large workbook, in the Mac apps on one M4 Max. We timed Excel, LibreOffice Calc and GridCraft’s Mac app. Agent-Native installs GridCraft’s web version."
+      "h": "4f06e3783db3",
+      "en": "We timed Excel, LibreOffice Calc and GridCraft on the same M4 Max."
     },
     "orig:excel:perf.method": {
       "h": "55ea758c12af",
@@ -707,8 +707,8 @@
       "en": "Will your Excel workbook look the same?"
     },
     "orig:excel:st:project-planner.body": {
-      "h": "4791c0793b02",
-      "en": "**Try your most designed workbook first.** We opened Microsoft’s own Project Planner template in LibreOffice Calc and GenOffice Sheets. Calc kept the colored bars that show how each task is going, but filled in the striped ones, as you can see in its review on this page. GenOffice Sheets kept the numbers and lost every bar. The box where you pick a period turned solid black.\n\n**A file that looks wrong on screen may still be fine underneath.** We edited 20 workbooks with GenOffice’s command-line tool, and most of the saved copies looked right in Excel. Open a copy in Excel before you decide the formatting is gone."
+      "h": "698fd15d8c7e",
+      "en": "**Check the workbook that depends most on formatting.** In Microsoft’s Project Planner, Calc kept the progress bars but filled in the striped ones.\n\nGenOffice Sheets kept the numbers but lost every bar, and the period selector turned black. Most copies saved with its command-line tool looked right in Excel, so reopen the file there before you assume the formatting is gone."
     },
     "orig:excel:st:project-planner.img[0].alt": {
       "h": "bd913c8b50ae",
@@ -723,8 +723,8 @@
       "en": "Will your charts still be right?"
     },
     "orig:excel:st:sales-dashboard.body": {
-      "h": "3cabdb29f36e",
-      "en": "**Ordinary charts came through in GenOffice Sheets.** Compare the sales dashboard in Excel’s and GenOffice’s reviews on this page. It kept its bar, line and pie charts, and the shading behind the totals. Look at the last column, though. The small trend lines are flat, so you can’t see how each region changed over the year.\n\n**Less common charts need a closer look.** A Pareto chart stayed blank in both LibreOffice Calc and GenOffice Sheets, and a funnel chart came out slanted in Calc. GridCraft’s documentation says you can’t add error bars or set where an axis starts and ends."
+      "h": "1a0264b31cae",
+      "en": "**The dashboard kept its bar, line and pie charts in GenOffice Sheets.** The shading behind totals survived too, but the tiny trend lines went flat, hiding each region’s progress.\n\n**Less common charts need a closer look.** A Pareto chart stayed blank in Calc and GenOffice Sheets, and a funnel chart came out slanted in Calc.\n\nGridCraft says you can’t add error bars or set where an axis starts and ends."
     },
     "orig:excel:st:sales-dashboard.credit[0]": {
       "h": "949b2bad4e06",
@@ -747,8 +747,8 @@
       "en": "Can you still make a PivotTable?"
     },
     "orig:excel:st:pivottable-totals.body": {
-      "h": "82d1dc0ebc35",
-      "en": "**Yes, and GridCraft’s Mac app matched Excel’s totals to the dollar.** We added up the same sales list by region and month in both. Excel grouped the dates into months for us. In GridCraft, you move the date to Columns and choose Group by Months yourself. The picture shows GridCraft’s web version, 0.20.0, which is the one Agent-Native installs.\n\n**Check the copy if it’s going back to Excel.** The PivotTable we saved in GridCraft’s Mac app opened there with the right numbers but without its dollar signs. LibreOffice Calc has PivotTables too, and refreshed one in our speed test. We haven’t tried them in GenOffice Sheets. Univer Sheets can make a one-time summary with a free mod."
+      "h": "7336d9f16cfa",
+      "en": "**GridCraft matched Excel’s sales totals by region and month on Mac.** The picture shows the web editor that Get installs.\n\nExcel grouped the dates automatically. In GridCraft, move the date to Columns and choose Group by Months.\n\n**Reopen the copy before sharing it.** Our Mac PivotTable kept the numbers in Excel but lost its dollar signs.\n\nCalc refreshed a PivotTable in our speed test, and we haven’t tried one in GenOffice Sheets. Univer’s free Quick pivot mod makes a one-time summary."
     },
     "orig:excel:st:pivottable-totals.img[0].alt": {
       "h": "0503b3f38118",

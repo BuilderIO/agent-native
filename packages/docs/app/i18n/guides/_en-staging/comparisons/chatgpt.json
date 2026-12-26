@@ -3,12 +3,12 @@
   "id": "chatgpt",
   "units": {
     "alt:chatgpt:lead": {
-      "h": "87aced7a8455",
-      "en": "ChatGPT comes with a model ready to answer your first question. **Open WebUI** covers nearly everything in our table, with a server to set up and a model to connect.\n\n**Jan** is a normal desktop app you download and open, with a model that runs on your own computer."
+      "h": "c90db42ad74f",
+      "en": "ChatGPT comes with a model ready to answer your first question. Open WebUI covers nearly everything in our table, with **a server to set up and a model to connect**.\n\nJan is a normal desktop app you download and open, with a model that runs on your own computer."
     },
     "alt:chatgpt:overview": {
-      "h": "aaf5963595a0",
-      "en": "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can **compare two models’ answers** side by side.\n\nJan’s projects let every chat in them ask about the same files."
+      "h": "86dbb8a12792",
+      "en": "OpenAI lists web search and image generation among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can compare two models’ answers side by side.\n\nJan’s projects let every chat in them ask about the same files."
     },
     "alt:chatgpt:orig.intro": {
       "h": "233c135c4c90",
@@ -383,8 +383,8 @@
       "en": "Jan’s quickstart guide"
     },
     "alt:chatgpt:compat.table.takeaway": {
-      "h": "c0d4a257ff5d",
-      "en": "Export your ChatGPT history before you leave, and upload your documents again."
+      "h": "e92a3c18043d",
+      "en": "**Export your ChatGPT history before you leave**, and upload your documents again."
     },
     "alt:chatgpt:compat.table.caption": {
       "h": "c2a8e46e297b",

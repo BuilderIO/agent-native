@@ -7,8 +7,8 @@
       "en": "**OpenCode** offers free models and a choice of providers. **Codex CLI** can use a supported ChatGPT plan, API credit or a local model."
     },
     "alt:claude-code:overview": {
-      "h": "d8f6ae57f489",
-      "en": "All three edit your project, run its tests and show what changed without leaving the conversation. Claude Code can do this beside your file in VS Code, and OpenCode in its desktop app. Codex CLI works in a terminal, and its makers say you can also continue in its desktop app or on Codex Cloud."
+      "h": "ab5eac512747",
+      "en": "**All three edit your project, run its tests and show what changed without leaving the conversation.** Claude Code can do this beside your file in VS Code, and OpenCode in its desktop app. Codex CLI works in a terminal, and its makers say you can also continue in its desktop app or on Codex Cloud."
     },
     "alt:claude-code:orig.intro": {
       "h": "7ca9666a61e1",
@@ -507,8 +507,8 @@
       "en": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "65570e41819f",
-      "en": "Claude Code and Codex CLI were neck and neck. Both saved about 19 seconds over OpenCode when reading 200 files, but searches were close across all three. Scripted replies leave out the time an AI model spends thinking."
+      "h": "0625af1a6a5a",
+      "en": "**Claude Code and Codex CLI were neck and neck.** Both saved about 19 seconds over OpenCode when reading 200 files, but searches were close across all three. Scripted replies leave out the time an AI model spends thinking."
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",

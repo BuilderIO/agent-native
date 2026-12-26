@@ -23,8 +23,8 @@
       "en": "What is ONLYOFFICE like if you know Word?"
     },
     "rev:onlyoffice:body": {
-      "h": "1b34720e1cb7",
-      "en": "**Each open document gets its own tab in the same window.** Look under Collaboration for tracked changes."
+      "h": "7ccb73c89468",
+      "en": "**Word users will recognize Home, Insert and Layout.** Each document opens in its own tab, and tracked changes are under Collaboration."
     },
     "rev:onlyoffice:result": {
       "h": "2ca0a6ce67af",
@@ -55,12 +55,12 @@
       "en": "ONLYOFFICE lets you edit Word files offline for free. We checked what happened to page breaks, comments and tracked changes when we saved a copy for someone using Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "f3faab59b1f4",
-      "en": "**ONLYOFFICE Document Editor has a familiar Word-style ribbon and works offline without an account.** Nine of 12 files looked right back in Word, so check captions and comments before you send yours."
+      "h": "c4c291841bcc",
+      "en": "**ONLYOFFICE is a free word processor for people who edit Word files offline and send them back.** Its ribbon feels familiar, but check comments and picture captions before sharing your copy."
     },
     "rev:onlyoffice:v.good[0]": {
-      "h": "96ee055ec519",
-      "en": "**Word files usually keep their length.** When we converted 22 published Word files to PDFs with ONLYOFFICE’s command-line tool, 18 kept the same page count as the publishers’ Word PDFs, though lines can still shift within a page. In a larger outside test, ONLYOFFICE’s server version scored higher than an older version of WordCraft, LibreOffice and GenOffice Docs."
+      "h": "f2e042499aa8",
+      "en": "**Most documents kept their page count** when we compared PDFs from ONLYOFFICE’s command-line tool with the publishers’ Word PDFs. Lines can still move between pages."
     },
     "rev:onlyoffice:v.good[1]": {
       "h": "37b84a6749d4",
@@ -79,8 +79,8 @@
       "en": "**Some office jobs are missing on your computer.** Mail merge is documented only for online documents, and macros use JavaScript rather than Word’s VBA, so existing Word macros need rewriting."
     },
     "rev:onlyoffice:v.bad[2]": {
-      "h": "5133449b38c4",
-      "en": "**Detailed styling may frustrate you.** One person says styles for single words or phrases don’t work properly. If you’re writing a thesis, test yours first. LibreOffice Writer has a built-in source list, and one person wrote a whole dissertation in it."
+      "h": "b3e3bd9119c0",
+      "en": "**Try your thesis styles before moving a whole document.** One person had trouble styling individual words and phrases."
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -115,32 +115,44 @@
       "en": "**LibreOffice Writer opened and saved long illustrated documents fastest, while WordCraft was quickest at replacing text throughout a draft.** That edit took over five minutes in ONLYOFFICE and just seconds in Word and the other two editors."
     },
     "rev:onlyoffice:method[0][0]": {
+      "h": "80ebfcb601cf",
+      "en": "The command-line tools kept the page count in 18 of 22 documents for ONLYOFFICE and WordCraft, 15 for LibreOffice Writer and 18 of the 21 GenOffice Docs finished. Each of the other four ONLYOFFICE PDFs differed by one page, and in three at least half the words changed pages."
+    },
+    "rev:onlyoffice:method[1][0]": {
+      "h": "f8c976e3bc54",
+      "en": "At least 95% of the words stayed within about 2 mm of their original positions in 13 WordCraft files and seven ONLYOFFICE files. We used a Mac and WordCraft 0.21.0, distinct from the web edition Get installs."
+    },
+    "rev:onlyoffice:method[2][0]": {
+      "h": "69a87232bc7d",
+      "en": "A separate 1,000-file comparison ranked ONLYOFFICE’s server edition ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs. Our long-document checks included a 336-page book and a United Nations budget that stayed at 44 pages with the command-line tool."
+    },
+    "rev:onlyoffice:method[3][0]": {
       "h": "c7ab263b670f",
       "en": "Word is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
-    "rev:onlyoffice:method[1][0]": {
+    "rev:onlyoffice:method[4][0]": {
       "h": "a17698e92bf3",
       "en": "We took 20 Word documents published on GOV.UK, the UK government’s website. An AI agent picked the web pages for 18 of them itself, and a fixed rule picked the other two. Of the 12 that count, the agent picked 11. Both lists of pages were fixed before any app saved a copy. We later replaced three documents that contained email addresses with others from the same page lists that passed our checks. Some apps had already saved copies of those three by then, but we hadn’t opened those three in Word. A script made one small edit in each document and saved it. We used ONLYOFFICE 10.0.0’s own window. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs."
     },
-    "rev:onlyoffice:method[2][0]": {
+    "rev:onlyoffice:method[5][0]": {
       "h": "5a8445774f4d",
       "en": "For WordCraft, GenOffice Docs and LibreOffice Writer, a document had to look right in the editor and come back right in Word. For ONLYOFFICE we show only how many came back right. AI models compared the pages without knowing which app had saved them. After our first count, we added a check. In eight of those 12 documents, the edit itself could have moved something, so we made the same edit in Word and compared again. A change that Word makes too doesn’t count against an app. We set that rule before we saw the new results. One AI model, Claude Opus 5.6, did this second comparison. It added one document to ONLYOFFICE’s count. We haven’t checked how the originals look in ONLYOFFICE itself."
     },
-    "rev:onlyoffice:method[3][0]": {
+    "rev:onlyoffice:method[6][0]": {
       "h": "3a4b3f76cbc0",
       "en": "Homebrew lists a new version of Word for Mac in each of the 12 months we checked."
     },
-    "rev:onlyoffice:method[4][0]": {
+    "rev:onlyoffice:method[7][0]": {
       "h": "5b4e6fd5b1e5",
       "en": "We tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. On December 24, we looked for the choice of pages in the print windows of Word, ONLYOFFICE 10.0.0 and GenOffice Docs 0.15.259, without printing. The same day, we tried printing from WordCraft 0.21.0’s web edition in Agent-Native Desktop 0.2.2068 and in Chrome. We couldn’t confirm whether Word runs on Linux. That counts as zero, and either answer leaves its Features letter the same."
     },
     "rev:onlyoffice:compat.heading": {
-      "h": "c89d41153c24",
-      "en": "Can you send ONLYOFFICE files back to someone using Word?"
+      "h": "c6fc9a768e38",
+      "en": "Can I send my edits back to Word?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "e4dbf35cbea7",
-      "en": "Body text, tables and footnotes stayed intact in published Word files saved from ONLYOFFICE’s desktop app, and one user reports editing a résumé in both apps without formatting changes."
+      "h": "c534458611ae",
+      "en": "**Body text, tables and footnotes stayed intact** in published Word files saved from ONLYOFFICE’s desktop app, and one user reports editing a résumé in both apps without formatting changes."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -187,12 +199,12 @@
       "en": "ONLYOFFICE’s help says macros use JavaScript rather than Word’s VBA, so existing macros need rewriting."
     },
     "rev:onlyoffice:story:word-files.heading": {
-      "h": "ea1535a65b6e",
-      "en": "Will the page breaks match Word’s when I make a PDF?"
+      "h": "016531a7d3b9",
+      "en": "Will my PDF match Word’s page breaks?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "9f53eb4f5565",
-      "en": "**Most PDFs kept the same page count, but passages can move.** Check the page numbers you give readers.\n\nPDFs from ONLYOFFICE’s command-line tool matched the page count of the authors’ PDFs from Word in 18 of 22 cases.\n\nEach of the other four gained or lost just one page, yet in three of those four at least half the words ended up on a different page.\n\nWordCraft also kept 18 of 22 page counts, LibreOffice Writer kept 15 and GenOffice Docs kept 18 of the 21 it finished. WordCraft did better at keeping text in place.\n\nIn 13 files, at least 95% of words stayed within about 2 mm of their original positions. ONLYOFFICE managed that in seven.\n\nWe made these PDFs with the apps’ command-line tools on a Mac, including WordCraft 0.21.0. Get installs WordCraft’s web edition.\n\nA separate test of 1,000 files ranked ONLYOFFICE’s server version ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs."
+      "h": "85587b8fc988",
+      "en": "**Check the page numbers you give readers.** Most PDFs kept the original page count, but even a difference of one page could put half the words on a different page.\n\nWordCraft matched page counts just as often and kept more text close to its original position. Those results came from command-line tools, so they don’t tell you how the web editor handles your file.\n\nA separate comparison ranked ONLYOFFICE’s server edition first among these editors. Try a chapter with illustrations before committing to a long project."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -227,8 +239,8 @@
       "en": ", whose author also makes a competing tool. Our page counts exclude one Arabic document and one Chinese document because we couldn’t match their fonts."
     },
     "rev:onlyoffice:story:reviewing.heading": {
-      "h": "cda579286626",
-      "en": "Can ONLYOFFICE handle comments and tracked changes?"
+      "h": "d771c5e6c105",
+      "en": "How easy is it to review a draft?"
     },
     "rev:onlyoffice:story:reviewing.body": {
       "h": "2a386a79dd68",
@@ -255,12 +267,12 @@
       "en": "."
     },
     "rev:onlyoffice:story:writing-together.heading": {
-      "h": "2980f0edaea1",
-      "en": "Can ONLYOFFICE replace Google Docs for writing together?"
+      "h": "32bb8d84b770",
+      "en": "Can a team write together?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "a70c2004bac5",
-      "en": "**Yes, if your team has a shared place for documents.** ONLYOFFICE’s help describes co-authoring through its free cloud, Nextcloud, Dropbox or your own server, **either live or each time someone saves.** One user praised a full year of team editing, while a 2023 update broke another team’s file-server connection.\n\nWe didn’t test it ourselves, so try it with your team before moving over."
+      "h": "060c0794c52f",
+      "en": "**Yes, if your team has a shared place for documents.** ONLYOFFICE describes editing live or exchanging changes on save through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection. We haven’t tried coauthoring ourselves, so test your setup before moving."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -283,12 +295,12 @@
       "en": "."
     },
     "rev:onlyoffice:story:long-documents.heading": {
-      "h": "6ba8209ff8ca",
-      "en": "Can ONLYOFFICE handle a thesis or a long report?"
+      "h": "d5f1fcd8ee2b",
+      "en": "Can it handle a thesis or long report?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "9d4cbeb90af7",
-      "en": "**We’d use it for a long report.** In a 336-page book, a change made with Find and Replace throughout the book and a refreshed contents list both came out right.\n\nThe command-line tool kept a United Nations budget at 44 pages, though text moved within pages.\n\n**For a thesis, try a chapter with citations first.** ONLYOFFICE documents footnotes, equations, a Headings panel and plugins for Zotero and Mendeley.\n\nOne person had trouble styling individual words and phrases.\n\nLibreOffice Writer has a built-in bibliography, and another person used it for a dissertation."
+      "h": "492ecd8b31e4",
+      "en": "**We’d use it for long reports.** A book-wide replacement and a refreshed contents list both came out right, though some text moved within pages in a budget PDF.\n\n**Try a chapter with citations first.** ONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley.\n\nOne person had trouble styling individual words. LibreOffice Writer includes a bibliography, and another person used it for a dissertation."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -323,8 +335,8 @@
       "en": "Is ONLYOFFICE really free?"
     },
     "rev:onlyoffice:qa[0][1]": {
-      "h": "c26919e79266",
-      "en": "**Yes, on your own computer.** The desktop app is free and open source for Windows, Mac and Linux. The company sells paid cloud and server plans. Microsoft Word costs $9.99 a month or $99.99 a year with Microsoft 365 Personal. Word for the web is free with a Microsoft account."
+      "h": "f0bdcd5f5a91",
+      "en": "**Yes, the desktop app is free and open source on Windows, Mac and Linux.** The company also sells cloud and server plans.\n\nWord for the web is free with a Microsoft account. Microsoft 365 Personal includes desktop Word for $9.99 a month or $99.99 a year."
     },
     "rev:onlyoffice:qa[0][2]": {
       "h": "439d6870ec55",
@@ -359,8 +371,8 @@
       "en": "Is ONLYOFFICE or LibreOffice better for Word files?"
     },
     "rev:onlyoffice:qa[3][1]": {
-      "h": "0b14b17c33ab",
-      "en": "**ONLYOFFICE, if layout fidelity matters.** In our command-line check, ONLYOFFICE kept page counts in 18 of 22 files versus 15 for LibreOffice, and its server version also ranked higher in a 1,000-file outside benchmark. LibreOffice Writer is stronger for local mail merge and built-in bibliography management."
+      "h": "6e9cfa1bfa7b",
+      "en": "**ONLYOFFICE kept the original page count more often in our PDF comparison.** Writer is stronger for local mail merge and built-in bibliography management."
     },
     "rev:onlyoffice:qa[3][2]": {
       "h": "5f5a3ecfe828",
@@ -519,8 +531,8 @@
       "en": "Both can make a PDF for readers who won’t be editing."
     },
     "orig:word:plans": {
-      "h": "20e10c7368c2",
-      "en": "Microsoft 365 Personal includes desktop Word and costs $9.99 a month or $99.99 a year for one person in the US. Word for the web is free with a Microsoft account."
+      "h": "5a5d338cf0bc",
+      "en": "Microsoft 365 Personal includes desktop Word and costs $9.99 a month or $99.99 a year for one person in the US. **Word for the web is free with a Microsoft account.**"
     },
     "orig:word:guideLink": {
       "h": "a150695a46d6",
@@ -583,8 +595,8 @@
       "en": "Will your Word files look the same?"
     },
     "orig:word:st:word-file-layout.body": {
-      "h": "7b6054fa911a",
-      "en": "**Check where the pages break.** PDFs made from the same documents in each editor were compared with the Word originals. WordCraft most often kept words close to their original positions. LibreOffice Writer moved the first line to the previous page in one document here. Some GenOffice Docs PDFs lost their letterhead, so check the first page of a letter.\n\n**An edited copy can look different when it comes back to Word.** In one document edited and saved in LibreOffice Writer, the footnotes started at 8 instead of 1. In files saved from ONLYOFFICE, hidden comments sometimes lost their links to the page and words ran together in picture captions. Keep your original if you need to pass edits back and forth."
+      "h": "48004e70d1fd",
+      "en": "**Check where the pages break.** WordCraft most often kept words near their original positions in the PDFs we compared with Word.\n\nLibreOffice Writer moved a first line to the previous page in one document. Some GenOffice Docs PDFs lost their letterhead, so check the first page too.\n\n**Keep the original when exchanging edits.** In a document saved by Writer, the footnotes started at 8 instead of 1.\n\nIn some ONLYOFFICE files, hidden comments lost their links to the page and words ran together in picture captions."
     },
     "orig:word:st:word-file-layout.img[0].alt": {
       "h": "e36c846bb8da",

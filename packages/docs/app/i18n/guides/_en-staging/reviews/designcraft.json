@@ -43,20 +43,24 @@
       "en": "Features"
     },
     "rev:designcraft:tradeoff": {
-      "h": "93a05008c58a",
-      "en": "InDesign can build one index across several chapters and collect comments through a shared link. Those are the features you’re most likely to miss when several people edit and proof a book together."
+      "h": "4786679cf323",
+      "en": "**InDesign is better for team reviews.** You can collect everyone’s comments through a shared link and build one index across several chapters."
     },
     "rev:designcraft:takeaway": {
       "h": "9f6007559920",
       "en": "**Choose DesignCraft if you control the layout and deliver a PDF.** It’s especially handy for a recurring newsletter where you can reuse the typography and quickly proof each issue.\n\n**Keep InDesign for shared production.** You’ll avoid repairing layouts after a handoff, and your team can review the same document through a link."
+    },
+    "rev:designcraft:activity": {
+      "h": "71909e09bd62",
+      "en": "DesignCraft is still **too new to judge its release pace** from a single full month."
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",
       "en": "DesignCraft is a free alternative to InDesign for newsletters, magazines and books. It shines when you publish a PDF, but sharing editable layouts is harder."
     },
     "rev:designcraft:v.intro": {
-      "h": "6f9351a21972",
-      "en": "DesignCraft makes it easy to give a whole magazine a consistent look, from the headlines to the way text wraps around photos. It’s a good fit if you publish the PDF yourself, but a risky choice if a client needs to keep editing in InDesign."
+      "h": "f1497ea07ddc",
+      "en": "DesignCraft makes it easy to give a whole magazine a consistent look, from the headlines to the way text wraps around photos. It’s **a good fit if you publish the PDF yourself**, but a risky choice if a client needs to keep editing in InDesign."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -95,8 +99,8 @@
       "en": "The cover of a sample magazine in DesignCraft. Opening the Pages panel switches to a two-page article spread, then returns to the cover."
     },
     "rev:designcraft:perf": {
-      "h": "5961d57e2750",
-      "en": "DesignCraft saves the most time when you’re sending out proofs. We could export a fresh PDF of the whole book in about 2.5 seconds, compared with nearly 15 seconds in InDesign.\n\nDesignCraft also opened the IDML file faster. The gap mattered less for small corrections, where both apps took about a second to replace a word throughout the book."
+      "h": "4d4e7318c253",
+      "en": "**DesignCraft saves the most time when you’re sending out proofs.** We could export a fresh PDF of the whole book in about 2.5 seconds, compared with nearly 15 seconds in InDesign.\n\nDesignCraft also opened the IDML file faster. The gap mattered less for small corrections, where both apps took about a second to replace a word throughout the book."
     },
     "rev:designcraft:method[0][0]": {
       "h": "9a54990ef9e8",
@@ -195,8 +199,8 @@
       "en": "How easy is it to restyle a layout?"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
-      "h": "4f9d6dfddbcb",
-      "en": "**It’s easy to change the look of a whole publication and still make exceptions.** For a newsletter, you can give every section heading a new look by editing its paragraph style."
+      "h": "9d5b1fd76de7",
+      "en": "You can **restyle a whole publication and still make exceptions.** For a newsletter, you can give every section heading a new look by editing its paragraph style."
     },
     "rev:designcraft:story:styles.b[1].img[0].alt": {
       "h": "3cacb94206b7",
@@ -383,8 +387,8 @@
       "en": "DesignCraft can flag RGB colors in PDF/X-4 files. Check gradients on a printed proof before ordering a full run."
     },
     "orig:indesign:plans": {
-      "h": "09a88feac87c",
-      "en": "InDesign costs $22.99 a month on a yearly plan in the US, with a 7-day free trial. Checked December 2026."
+      "h": "bc85f6774933",
+      "en": "**InDesign costs $22.99 a month** on a yearly plan in the US, with a 7-day free trial. Checked December 2026."
     },
     "orig:indesign:guideLink": {
       "h": "310f59afe455",
@@ -399,8 +403,8 @@
       "en": "A page of colored circles and squares in InDesign, with one square selected and its settings on the right"
     },
     "orig:indesign:perf.summary": {
-      "h": "5961d57e2750",
-      "en": "DesignCraft saves the most time when you’re sending out proofs. We could export a fresh PDF of the whole book in about 2.5 seconds, compared with nearly 15 seconds in InDesign.\n\nDesignCraft also opened the IDML file faster. The gap mattered less for small corrections, where both apps took about a second to replace a word throughout the book."
+      "h": "4d4e7318c253",
+      "en": "**DesignCraft saves the most time when you’re sending out proofs.** We could export a fresh PDF of the whole book in about 2.5 seconds, compared with nearly 15 seconds in InDesign.\n\nDesignCraft also opened the IDML file faster. The gap mattered less for small corrections, where both apps took about a second to replace a word throughout the book."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",

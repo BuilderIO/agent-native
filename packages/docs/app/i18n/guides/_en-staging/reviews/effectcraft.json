@@ -55,8 +55,8 @@
       "en": "EffectCraft gives you layers, keyframes and a Graph Editor for free. See how it handles titles and transparent exports."
     },
     "rev:effectcraft:v.intro": {
-      "h": "73a08fdcdb9e",
-      "en": "EffectCraft is a free app for animated titles and motion graphics, laid out much like After Effects. Choose it for your own videos, but keep After Effects for client work, because EffectCraft is still an alpha and projects don’t travel back safely."
+      "h": "95617b53eadc",
+      "en": "EffectCraft is a free app for **animated titles and motion graphics**, laid out much like After Effects. Choose it for your own videos, but keep After Effects for client work, because EffectCraft is still an alpha and projects don’t travel back safely."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "5692c3223b81",
@@ -286,38 +286,6 @@
       "h": "cdb4ee2aea69",
       "en": "."
     },
-    "rev:effectcraft:story:title-over-video.heading": {
-      "h": "138f393e6ce2",
-      "en": "Can you put a title over your own video?"
-    },
-    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "en": "**Yes.** Put the title above your clip in the timeline, and it shows on top of the video."
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "en": "A white title over a drawn harbor at sunset in EffectCraft, with the title’s layer above harbor.mp4 in the timeline"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "46322817538f",
-      "en": "Want to add the title in another video editor instead? Save it as ProRes 4444, which keeps the background see-through."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "56f1af5dc663",
-      "en": "That worked with EffectCraft’s command-line tool. We haven’t tried it in the edition Get installs."
-    },
-    "rev:effectcraft:story:title-over-video.credit[0]": {
-      "h": "c707ee4ecc24",
-      "en": "Source: "
-    },
-    "rev:effectcraft:story:title-over-video.credit[1]": {
-      "h": "09f982d71046",
-      "en": "what EffectCraft supports"
-    },
-    "rev:effectcraft:story:title-over-video.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "en": "."
-    },
     "rev:effectcraft:story:three-d.heading": {
       "h": "c6e60245bb69",
       "en": "Can you build a 3D scene in EffectCraft?"
@@ -349,6 +317,38 @@
     "rev:effectcraft:story:three-d.clip.alt": {
       "h": "66b20a9d0c49",
       "en": "EffectCraft’s 3D Showcase sample with its camera, lights and cards listed in the timeline. The title, reading Classic 3D, tips fifteen degrees on its X axis and back."
+    },
+    "rev:effectcraft:story:title-over-video.heading": {
+      "h": "138f393e6ce2",
+      "en": "Can you put a title over your own video?"
+    },
+    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
+      "h": "dc61d210b76f",
+      "en": "**Yes.** Put the title above your clip in the timeline, and it shows on top of the video."
+    },
+    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
+      "h": "9c31b50df739",
+      "en": "A white title over a drawn harbor at sunset in EffectCraft, with the title’s layer above harbor.mp4 in the timeline"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "46322817538f",
+      "en": "Want to add the title in another video editor instead? Save it as ProRes 4444, which keeps the background see-through."
+    },
+    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
+      "h": "56f1af5dc663",
+      "en": "That worked with EffectCraft’s command-line tool. We haven’t tried it in the edition Get installs."
+    },
+    "rev:effectcraft:story:title-over-video.credit[0]": {
+      "h": "c707ee4ecc24",
+      "en": "Source: "
+    },
+    "rev:effectcraft:story:title-over-video.credit[1]": {
+      "h": "09f982d71046",
+      "en": "what EffectCraft supports"
+    },
+    "rev:effectcraft:story:title-over-video.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
     },
     "rev:effectcraft:qa[0][0]": {
       "h": "fa94a144e1ea",

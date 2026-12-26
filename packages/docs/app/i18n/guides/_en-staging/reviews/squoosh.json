@@ -27,8 +27,8 @@
       "en": "How much control do you want over file size?"
     },
     "rev:squoosh:body": {
-      "h": "be6384e9e0c2",
-      "en": "**TinyPNG chooses the settings for you.** Squoosh lets you compare the compressed picture with the original as you adjust the quality.\n\nFor very large PNGs, try Browser PNG if OxiPNG stalls. With a 51-megapixel photo on squoosh.app, OxiPNG gave us no file within three minutes on either try."
+      "h": "cf7c7efb2c94",
+      "en": "**You can drop a photo into either app, but TinyPNG chooses the settings.** Squoosh lets you compare the compressed picture with the original as you adjust the quality."
     },
     "rev:squoosh:result": {
       "h": "2d07e863b3b6",
@@ -59,32 +59,32 @@
       "en": "Squoosh lets you shrink a photo in your browser and see how much detail you lose before you save it. TinyPNG handles up to 20 pictures per free session."
     },
     "rev:squoosh:v.intro": {
-      "h": "ea6c2b621610",
-      "en": "**Choose Squoosh for the photo at the top of your page.** You can judge how much smaller to make it while the details are still sharp. For a whole catalog of product photos, TinyPNG saves you the work of choosing settings for each one."
+      "h": "3b535ef128bc",
+      "en": "Squoosh is a free browser tool for shrinking website images. **Choose it when you want to inspect one photo closely**, or use TinyPNG to compress a catalog without choosing settings for each picture."
     },
     "rev:squoosh:v.good[0]": {
-      "h": "869fbec20f3e",
-      "en": "**You see the damage before you save.** In the web app, change the quality, format or size to see the effect on your photo. You can stop just before it starts to look bad, instead of finding out on your website."
+      "h": "dbc449ba50f8",
+      "en": "**See what you lose before saving.** Adjust quality, format or dimensions and watch for blocky edges in the preview."
     },
     "rev:squoosh:v.good[1]": {
-      "h": "3d67838123a4",
-      "en": "**Your pictures stay on your computer.** Squoosh does the work in your browser, which suits client work and family photos. TinyPNG keeps uploads for up to 48 hours. Squoosh does report file sizes to Google Analytics."
+      "h": "d5fb294957f7",
+      "en": "**Your pictures stay on your computer.** Squoosh reports file sizes to Google Analytics, while TinyPNG can keep uploaded pictures for up to 48 hours."
     },
     "rev:squoosh:v.good[2]": {
-      "h": "e1a3f113a475",
-      "en": "**Resize without leaving the picture.** In Squoosh’s web app you can set the width your page needs, then compare the original with the smaller copy."
+      "h": "e515c65625cb",
+      "en": "**Resize in the same view.** Set the width your page needs and compare the smaller picture with the original."
     },
     "rev:squoosh:v.bad[0]": {
-      "h": "68f57e62dc19",
-      "en": "**You do one picture at a time.** TinyPNG's free website takes 20 a session, and Squoosh opens one. Our free mod opens several at once, but only in the copy you run in Agent-Native, and it saves only JPEGs."
+      "h": "eeb4adfe1744",
+      "en": "**Squoosh takes one picture at a time.** The free Agent-Native batch mod saves only JPEGs."
     },
     "rev:squoosh:v.bad[1]": {
-      "h": "43a6d442cf6a",
-      "en": "**You have to pick the format.** JPEG can’t keep a logo’s background transparent. Choose OxiPNG or WebP instead. TinyPNG keeps a PNG as a PNG."
+      "h": "0db459cd1586",
+      "en": "**Choose OxiPNG or WebP for transparency.** TinyPNG keeps a PNG in its original format, but saving as JPEG in Squoosh loses the transparent background."
     },
     "rev:squoosh:v.bad[2]": {
-      "h": "fbbca8807177",
-      "en": "**AVIF can fail on some phones.** One person saw a memory error on an Android phone after switching to AVIF. Keep the original and try another format if that happens."
+      "h": "90c552f2fee5",
+      "en": "**AVIF can fail on some phones.** One Android user reported a memory error, so keep the original and try another format if that happens."
     },
     "rev:squoosh:slides[0].alt": {
       "h": "b3ad3d67bcf1",
@@ -95,8 +95,8 @@
       "en": "A made-up harbor-photo.png image open in Squoosh. Turning Resize on and changing Width from 640 to 320 updates Height to 240 and drops the output from 3.83 kB to 1.91 kB, then turning Resize off restores the start."
     },
     "rev:squoosh:perf": {
-      "h": "ee2f31209da4",
-      "en": "MAZANOKE saved a 51-megapixel photo as WebP faster than Squoosh: 2.7 seconds against 4.4 at full size. PNG is the other way round. Squoosh needed about 2 seconds, MAZANOKE about 1 minute 45 seconds. The two files aren’t the same, though: Squoosh keeps every pixel, while MAZANOKE reduces the colors and saves a file a third the size. That one job decides MAZANOKE’s D: without it, MAZANOKE would get an A and Squoosh a C. Squoosh’s PNG was 75.1 MB and MAZANOKE’s 25.1 MB. For the PNG we used Squoosh’s Browser PNG, because OxiPNG gave no file within three minutes in two of two tries with this photo."
+      "h": "c6c99b37130e",
+      "en": "**For a large WebP, MAZANOKE finished first.** For PNG, Squoosh’s Browser PNG took about two seconds against a minute and 45 seconds in MAZANOKE.\n\nSquoosh keeps every pixel, while MAZANOKE reduces the colors and saves a file a third the size. Try Browser PNG if OxiPNG stalls, as it did for us.\n\nThe slow PNG export is what pulled down MAZANOKE’s grade. We didn’t time TinyPNG’s online service."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -159,8 +159,8 @@
       "en": "JPEG cannot keep a transparent background. If Reduce palette is on, check edges and colors before saving."
     },
     "rev:squoosh:story:quality.heading": {
-      "h": "61779ba35c07",
-      "en": "How small can you make a photo before it looks blurry?"
+      "h": "1e5ec8d296b9",
+      "en": "How much detail can you keep?"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
       "h": "e7f9ae2a0302",
@@ -175,26 +175,30 @@
       "en": "Heceta Head Lighthouse open in Squoosh. Dragging the MozJPEG Quality slider from 75 down to 11 makes the right side blocky and cuts the file from 374 kB to 48.8 kB. Dragging it back to 75 restores the picture."
     },
     "rev:squoosh:story:transparent.heading": {
-      "h": "87d06d1b8b4f",
-      "en": "Can Squoosh shrink a picture with a transparent background?"
+      "h": "ab6ceea70df9",
+      "en": "Will a logo stay transparent?"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
       "h": "f7ea75bf03d3",
       "en": "**Use OxiPNG or WebP to keep a transparent background.** JPEG can’t store transparency, and reducing a PNG’s palette can change soft shadows, so check the edges before saving."
     },
     "rev:squoosh:story:many-images.heading": {
-      "h": "37739b5a357b",
-      "en": "Can Squoosh compress many images at once?"
+      "h": "7d1b5f3479af",
+      "en": "Can you shrink a whole folder?"
     },
     "rev:squoosh:story:many-images.b[0].t[0]": {
-      "h": "52537ba97ec2",
-      "en": "**TinyPNG is easier for a batch.** Its free website takes 20 pictures per session, while Squoosh’s web app takes one at a time.\n\nThe optional Compress multiple images mod in Agent-Native saves several pictures together, but only as JPEGs. Export transparent logos one at a time."
+      "h": "c60bb893ee18",
+      "en": "**TinyPNG is easier for a batch.** Its free website takes 20 pictures per session, while Squoosh takes one at a time."
     },
-    "rev:squoosh:story:many-images.b[1].img[0].alt": {
+    "rev:squoosh:story:many-images.b[1].t[0]": {
+      "h": "c4a276151111",
+      "en": "The optional Compress multiple images mod in Agent-Native saves several pictures together, but only as JPEGs. Export transparent logos one at a time."
+    },
+    "rev:squoosh:story:many-images.b[2].img[0].alt": {
       "h": "5fc056b23685",
       "en": "Two mountain photos in Squoosh with the Compress multiple images mod, each with its new size, and a button that saves all the JPEGs"
     },
-    "rev:squoosh:story:many-images.b[1].img[0].detail": {
+    "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
       "en": "with the mod"
     },
@@ -255,8 +259,8 @@
       "en": "Does Squoosh upload my pictures?"
     },
     "rev:squoosh:qa[1][1]": {
-      "h": "5ee4a12047e6",
-      "en": "No. The work happens in your browser and **the picture stays on your computer**. Squoosh does send Google Analytics the file size before and after, along with ordinary visitor data."
+      "h": "3cac064c862e",
+      "en": "**The picture stays on your computer.** Squoosh sends Google Analytics its size before and after compression along with ordinary visitor data."
     },
     "rev:squoosh:qa[1][2]": {
       "h": "c199d91be05e",
@@ -291,8 +295,8 @@
       "en": "Should I save my picture as WebP or AVIF?"
     },
     "rev:squoosh:qa[4][1]": {
-      "h": "20170dfb31f5",
-      "en": "Try both in the web app. Pick WebP on one side and AVIF on the other, then compare the detail and the file sizes. Look for changes in fine edges and smooth backgrounds before choosing the smaller file."
+      "h": "2c911754f85e",
+      "en": "Compare WebP on one side with AVIF on the other. Check fine detail before choosing the smaller file."
     },
     "rev:squoosh:qa[4][2]": {
       "h": "5e5158a9ebb4",
@@ -367,16 +371,16 @@
       "en": "Compare the free TinyPNG alternative"
     },
     "orig:tinypng:perf.summary": {
-      "h": "ee2f31209da4",
-      "en": "MAZANOKE saved a 51-megapixel photo as WebP faster than Squoosh: 2.7 seconds against 4.4 at full size. PNG is the other way round. Squoosh needed about 2 seconds, MAZANOKE about 1 minute 45 seconds. The two files aren’t the same, though: Squoosh keeps every pixel, while MAZANOKE reduces the colors and saves a file a third the size. That one job decides MAZANOKE’s D: without it, MAZANOKE would get an A and Squoosh a C. Squoosh’s PNG was 75.1 MB and MAZANOKE’s 25.1 MB. For the PNG we used Squoosh’s Browser PNG, because OxiPNG gave no file within three minutes in two of two tries with this photo."
+      "h": "c6c99b37130e",
+      "en": "**For a large WebP, MAZANOKE finished first.** For PNG, Squoosh’s Browser PNG took about two seconds against a minute and 45 seconds in MAZANOKE.\n\nSquoosh keeps every pixel, while MAZANOKE reduces the colors and saves a file a third the size. Try Browser PNG if OxiPNG stalls, as it did for us.\n\nThe slow PNG export is what pulled down MAZANOKE’s grade. We didn’t time TinyPNG’s online service."
     },
     "orig:tinypng:perf.scope": {
       "h": "694dea681fb9",
       "en": "Median times for three jobs, three rounds each · December 25, 2026"
     },
     "orig:tinypng:perf.method": {
-      "h": "ce536d7fb503",
-      "en": "We timed Squoosh (squoosh.app) and MAZANOKE 1.1.7 on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) in Chrome 159. Both got the same photo, a 51-megapixel JPEG of 10 MB, and worked without a network connection once loaded. Each app did every job three times, and the middle time counts. No job varied by more than 3% between rounds. Each app gets a tenth of a second per job without a deduction."
+      "h": "ee2479247349",
+      "en": "We timed Squoosh (squoosh.app) and MAZANOKE 1.1.7 on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) in Chrome 159. Both got the same photo, a 51-megapixel JPEG of 10 MB, and worked without a network connection once loaded. OxiPNG produced no file within three minutes in either of two tries, so we used Browser PNG. The resulting PNGs were 75.1 MB in Squoosh and 25.1 MB in MAZANOKE. Without PNG, MAZANOKE would get an A and Squoosh a C. Each app did every job three times, and the middle time counts. No job varied by more than 3% between rounds. Each app gets a tenth of a second per job without a deduction."
     },
     "orig:tinypng:perf.limits": {
       "h": "def50c244f48",

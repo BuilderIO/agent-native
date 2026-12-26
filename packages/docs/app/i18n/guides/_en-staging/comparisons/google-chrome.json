@@ -7,8 +7,8 @@
       "en": "Neither Brave nor Zen syncs through your Google Account. Keep Chrome available until you’ve checked your passwords and bookmarks in the new browser."
     },
     "alt:google-chrome:overview": {
-      "h": "ea8192e8b08f",
-      "en": "Brave uses the same extension store as Chrome and blocks third-party ads from the start. Zen gives each project its own space, but needs Firefox add-ons."
+      "h": "cd0984bc7464",
+      "en": "Brave uses the same extension store as Chrome and blocks third-party ads from the start. **Zen gives each project its own space, but needs Firefox add-ons**."
     },
     "alt:google-chrome:orig.intro": {
       "h": "2f297fc3b779",
@@ -515,12 +515,12 @@
       "en": "Brave’s Shields panel shows 0 blocked because this is our own test page."
     },
     "cmp:google-chrome:gridIntro": {
-      "h": "08275bddeb5f",
-      "en": "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. What it can’t copy is the Google Account. Zen is a different kind of browser: strong on organizing tabs, but with no phone app. Firefox brings Mozilla’s add-ons and sync, with a different interface."
+      "h": "5222df06e1fb",
+      "en": "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. **What it can’t copy is the Google Account.** Zen is a different kind of browser: strong on organizing tabs, but with no phone app. Firefox brings Mozilla’s add-ons and sync, with a different interface."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "474a0fd1b874",
-      "en": "Stay with Chrome if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs and you work mainly at a computer. If you stream video in your browser, check your services in version 1.28b or later first."
+      "h": "dcce3998f39e",
+      "en": "**Stay with Chrome** if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs and you work mainly at a computer. If you stream video in your browser, check your services in version 1.28b or later first."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -675,8 +675,8 @@
       "en": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "0392e07bbe1e",
-      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+      "h": "cbd5d6405dc1",
+      "en": "**Zen drew a page of thumbnails more than three times as fast** as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
     },
     "cmp:google-chrome:trial.method": {
       "h": "1bd078dc1e7d",
@@ -691,8 +691,8 @@
       "en": "Firefox earned an A in our separate Linux test. Its median times were within 51 milliseconds of Zen’s on all three jobs. We show the Linux times for Brave, Zen and Chromium for context. Chrome, Brave and Zen keep their Mac grades."
     },
     "cmp:google-chrome:add[0].method": {
-      "h": "6dccfbdea4d5",
-      "en": "December 26, 2026 · We ran Firefox 162.0.2, Brave 1.101.68, Zen 1.28b and Debian’s Chromium 156.0.8078.159 on one Linux machine (Ubuntu 24.04.5, 16 virtual CPUs, 64 GB of memory). Each browser went first once in four rounds per job. We timed the same three jobs on a local page in fresh profiles. The browsers drew in software without a graphics card. That can affect each browser differently, so the Linux times can’t be compared with the Mac times. Firefox drew the thumbnails in 663 to 814 milliseconds. Its grade stayed the same when we left out any one round."
+      "h": "d0d8aef890d4",
+      "en": "December 26, 2026 · We ran Firefox 162.0.2, Brave 1.101.68, Zen 1.28b and Debian’s Chromium 156.0.8078.159 on one Linux machine (Ubuntu 24.04.5, 16 virtual CPUs, 64 GB of memory). Each browser went first once in four rounds per job. We timed the same three jobs on a local page in fresh profiles. The browsers drew in software without a graphics card. That can affect each browser differently, so the Linux times can’t be compared with the Mac times. Firefox drew the thumbnails in 663 to 814 milliseconds."
     },
     "cmp:google-chrome:qa[0][0]": {
       "h": "72c3d3e5ab5c",

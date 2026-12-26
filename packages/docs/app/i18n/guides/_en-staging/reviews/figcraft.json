@@ -43,8 +43,8 @@
       "en": "Features"
     },
     "rev:figcraft:tradeoff": {
-      "h": "bf4cbe0c1450",
-      "en": "**FigCraft covers drawing, components and layout, but not every Dev Mode tool.** Its AI assistant needs the desktop app, so the Agent-Native web edition doesn’t have it."
+      "h": "8cff731f677a",
+      "en": "**FigCraft covers drawing, components and layout.** Choose Figma for live teamwork and a fuller set of developer tools."
     },
     "rev:figcraft:takeaway": {
       "h": "5dc0a15e6557",
@@ -79,20 +79,20 @@
       "en": "**A Figma copy can lose part of the design.** Icons can disappear, and FigCraft says its Figma export leaves out comments, measurements, developer notes and pattern fills."
     },
     "rev:figcraft:v.bad[1]": {
-      "h": "07bea257504e",
-      "en": "**You’ll need to take turns.** The version Get installs can’t host a live session or connect to an outside team server."
+      "h": "33953078468c",
+      "en": "**Plan to take turns.** You can’t edit a shared canvas live here, so decide who has the latest copy."
     },
     "rev:figcraft:v.bad[2]": {
       "h": "e0aa99369b10",
       "en": "**Figma’s plugins won’t run.** Before switching, check how you’d handle the jobs you use them for."
     },
     "rev:figcraft:slides[0].alt": {
-      "h": "7a6a036a9def",
-      "en": "A rectangle in FigCraft changes from sharp corners to rounded corners and back again as the corner radius changes."
+      "h": "02ce8ded400f",
+      "en": "A travel page in FigCraft with a title card and six trip cards. The page narrows, the cards wrap into fewer columns, then the page widens again."
     },
     "rev:figcraft:slides[0].clip.alt": {
-      "h": "7a6a036a9def",
-      "en": "A rectangle in FigCraft changes from sharp corners to rounded corners and back again as the corner radius changes."
+      "h": "02ce8ded400f",
+      "en": "A travel page in FigCraft with a title card and six trip cards. The page narrows, the cards wrap into fewer columns, then the page widens again."
     },
     "rev:figcraft:slides[1].alt": {
       "h": "9e1dd906a2f0",
@@ -110,9 +110,17 @@
       "h": "d2cd4e4e2472",
       "en": "The item screen, Pot of House Filter, open in FigCraft’s prototype player"
     },
+    "rev:figcraft:slides[4].alt": {
+      "h": "7a6a036a9def",
+      "en": "A rectangle in FigCraft changes from sharp corners to rounded corners and back again as the corner radius changes."
+    },
+    "rev:figcraft:slides[4].clip.alt": {
+      "h": "7a6a036a9def",
+      "en": "A rectangle in FigCraft changes from sharp corners to rounded corners and back again as the corner radius changes."
+    },
     "rev:figcraft:perf": {
-      "h": "0a64fb53a228",
-      "en": "If you switch between large files all day, FigCraft saves the most time when you open them. Our design opened in about 1.5 seconds in FigCraft and 12.6 in OpenPencil.\n\nFigCraft also copied the page faster, but the gap was smaller for a PNG export. Figma and Agent-Native Design weren’t in this test."
+      "h": "366dd32ef431",
+      "en": "If you switch between large files all day, **FigCraft saves the most time when you open them**. Our design opened in about 1.5 seconds in FigCraft and 12.6 in OpenPencil.\n\nFigCraft also copied the page faster, but the gap was smaller for a PNG export. Figma and Agent-Native Design weren’t in this test."
     },
     "rev:figcraft:method[0][0]": {
       "h": "30bef1721906",
@@ -155,8 +163,8 @@
       "en": "Figma’s MCP guide"
     },
     "rev:figcraft:method[6][4]": {
-      "h": "57271db69bb6",
-      "en": ". We didn’t run either server."
+      "h": "08fd29026448",
+      "en": ". We didn’t run either server. FigCraft’s command-line app runs the local server alongside its desktop app or without a window, separately from the web app Get installs."
     },
     "rev:figcraft:method[7][0]": {
       "h": "0c60f3900f65",
@@ -271,8 +279,8 @@
       "en": "**Change one button and its linked copies update throughout the file.** We changed the main button from white to orange, and all four product cards picked up the new color."
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
-      "h": "00fcf6a96946",
-      "en": "**For a button shared across files, choose Figma’s team libraries.** FigCraft can share a library through a server, but the Agent-Native web edition blocks that connection and refused to attach a local library file."
+      "h": "661f6548211e",
+      "en": "**For a button shared across files, choose Figma’s team libraries.** Here, linked copies update inside one design, but you can’t publish the change to other files."
     },
     "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
       "h": "e6c6596ce800",
@@ -307,8 +315,8 @@
       "en": "**Both support MCP, which lets an AI coding assistant read a design.** Figma’s server can connect designs to components in your codebase through Code Connect."
     },
     "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "07dbcdc2bd43",
-      "en": "FigCraft’s command-line app runs a local MCP server that can inspect layers and take screenshots. It works with the desktop app or without a window, and it’s separate from the web edition Get installs."
+      "h": "3293d4be8042",
+      "en": "FigCraft needs a separate MCP setup to inspect layers and take screenshots."
     },
     "rev:figcraft:story:developer-handoff.b[4].img[0].alt": {
       "h": "d633249deb5b",
@@ -427,12 +435,12 @@
       "en": "Figma’s plugins don’t run in FigCraft, which has a small plugin system of its own."
     },
     "rev:figcraft:note:libraries": {
-      "h": "c46a0e9ed928",
-      "en": "The Agent-Native edition can’t connect to a team server, so you can’t rely on it for a shared library."
+      "h": "339cedc2f9b9",
+      "en": "FigCraft supports libraries through a team server. The version Get installs blocks that connection, and we couldn’t attach a local library file."
     },
     "rev:figcraft:note:live-editing": {
-      "h": "b6a7a4b1fc0f",
-      "en": "FigCraft says the web edition can’t host a session."
+      "h": "fd0c1661bce8",
+      "en": "FigCraft says its web app can’t host a live session. The version Get installs also blocks connections to outside team servers."
     },
     "rev:figcraft:note:version-history": {
       "h": "7245e190c35c",
@@ -519,8 +527,8 @@
       "en": "for teams that want an open-source design server and prototypes"
     },
     "orig:figma:perf.summary": {
-      "h": "0a64fb53a228",
-      "en": "If you switch between large files all day, FigCraft saves the most time when you open them. Our design opened in about 1.5 seconds in FigCraft and 12.6 in OpenPencil.\n\nFigCraft also copied the page faster, but the gap was smaller for a PNG export. Figma and Agent-Native Design weren’t in this test."
+      "h": "366dd32ef431",
+      "en": "If you switch between large files all day, **FigCraft saves the most time when you open them**. Our design opened in about 1.5 seconds in FigCraft and 12.6 in OpenPencil.\n\nFigCraft also copied the page faster, but the gap was smaller for a PNG export. Figma and Agent-Native Design weren’t in this test."
     },
     "orig:figma:perf.scope": {
       "h": "4caf44f3fb55",
@@ -547,8 +555,8 @@
       "en": "Not tested"
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.s": {
-      "h": "d35216f65392",
-      "en": "We haven’t timed Agent-Native Design yet. We’re still checking that it can do the same three jobs as FigCraft and OpenPencil."
+      "h": "aa305bf95450",
+      "en": "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it."
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.st": {
       "h": "51e3a01219f2",

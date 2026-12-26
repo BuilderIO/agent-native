@@ -3,16 +3,16 @@
   "id": "pitch",
   "units": {
     "alt:pitch:lead": {
-      "h": "062ce5ea7429",
-      "en": "**Keep Pitch if you need to know who read which slide.** DeckCraft edits PowerPoint files without tracking readers, and Open Slide publishes to your own site, though we couldn’t confirm whether it tracks readers."
+      "h": "ac8e5f012e9e",
+      "en": "Choose DeckCraft to edit PowerPoint files or **Open Slide to publish a new talk on your own site**. Stay with Pitch if several people need to edit at once or you rely on knowing which slides a client read."
     },
     "alt:pitch:overview": {
-      "h": "232d44e3f0ee",
-      "en": "**DeckCraft** is for people with PowerPoint decks to keep working on. **Open Slide** is for people who already work with an AI coding agent and want the deck as files they keep."
+      "h": "2715cdfa8eb9",
+      "en": "**DeckCraft is for people with PowerPoint decks to keep working on.** Open Slide is for people who already work with an AI coding agent and want the deck as files they keep."
     },
     "alt:pitch:orig.intro": {
-      "h": "bcc60709f7f5",
-      "en": "Pitch is an online presentation app for teams that send decks to investors, clients and partners."
+      "h": "06bc005f1ca2",
+      "en": "Pitch is an online presentation app **for teams that send decks to investors, clients and partners**."
     },
     "alt:pitch:orig.slides[0].alt": {
       "h": "90200b6bdbc8",
@@ -71,8 +71,8 @@
       "en": "Can I get my decks out of Pitch if I leave?"
     },
     "alt:pitch:orig.rev.qa[0].a": {
-      "h": "5ca2eb1d6d01",
-      "en": "**Yes, one at a time.** PDF works on every plan, with a small watermark on the free one. PowerPoint needs a paid plan, so check that yours includes it. Animations are lost, and videos you uploaded turn into still pictures."
+      "h": "762a0bfd3c2b",
+      "en": "**Yes, one at a time.** Every plan allows PDF export, with a small watermark on the free plan.\n\nPowerPoint export requires a paid plan. Animations disappear and uploaded videos become still pictures."
     },
     "alt:pitch:orig.rev.qa[0].sources[0]": {
       "h": "e5e40c55ae95",
@@ -107,8 +107,8 @@
       "en": "Pitch on importing"
     },
     "alt:pitch:app:deckcraft.intro": {
-      "h": "0f2f1747b79f",
-      "en": "DeckCraft edits PowerPoint files. The pictures show the Mac app. Get installs the web edition, which can’t use your computer’s fonts to match a company template."
+      "h": "2f4008edc8e8",
+      "en": "DeckCraft is a free editor for existing PowerPoint decks. The version Get installs **can’t use your computer’s fonts**, so check company templates carefully."
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
       "h": "c0a95797c71f",
@@ -195,8 +195,8 @@
       "en": "Can Claude or ChatGPT build decks in DeckCraft?"
     },
     "alt:pitch:app:deckcraft.rev.qa[2].a": {
-      "h": "bce8ff025339",
-      "en": "**An outside agent can, if you connect one.** DeckCraft’s makers say an AI agent can use every button through MCP, a common way to connect AI to other apps. There’s no assistant built in."
+      "h": "65cade9da015",
+      "en": "**You can connect an external coding agent.** DeckCraft has no built-in assistant, but its makers say agents can use every button through an MCP connection."
     },
     "alt:pitch:app:deckcraft.rev.qa[2].sources[0]": {
       "h": "68ffa80d5725",
@@ -215,8 +215,8 @@
       "en": "DeckCraft on presenter view"
     },
     "alt:pitch:app:openslide.intro": {
-      "h": "9de0e1631fd8",
-      "en": "Open Slide is free and suits new decks. Edit by hand in Agent-Native or use the terminal edition for an AI draft."
+      "h": "82db73c6f049",
+      "en": "Open Slide is free and suits new decks. Edit by hand in Agent-Native or **use the terminal edition for an AI draft**."
     },
     "alt:pitch:app:openslide.slides[0].alt": {
       "h": "09c90eec24aa",
@@ -243,8 +243,8 @@
       "en": "Carol M. Highsmith Archive, Library of Congress"
     },
     "alt:pitch:app:openslide.rev.intro": {
-      "h": "05cd76b95aab",
-      "en": "Open Slide suits people who already work with Claude Code or Codex, and its AI side needs the terminal version, not the one Get installs."
+      "h": "81f355500693",
+      "en": "**Open Slide suits new talks and custom designs.** Edit by hand in Agent-Native or use the terminal edition to draft slides with Claude Code or Codex."
     },
     "alt:pitch:app:openslide.rev.good[0]": {
       "h": "920a85a8398f",
@@ -339,8 +339,8 @@
       "en": "Will your Pitch decks open?"
     },
     "alt:pitch:compat.body": {
-      "h": "364c155d5f8b",
-      "en": "**Only DeckCraft gives old Pitch decks somewhere to go, and only through a PowerPoint export on a paid Pitch plan.** Expect to redo animations and replace uploaded videos, which come across as still pictures."
+      "h": "0b712c523289",
+      "en": "**Keep the original in Pitch.** A paid Pitch plan can export a PowerPoint file for DeckCraft, but we haven’t tested that transfer.\n\nExpect to redo animations and replace uploaded videos, which become still pictures. Open Slide can’t import the exported deck."
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -398,13 +398,17 @@
       "h": "d2cff8144ba1",
       "en": "Open Slide picture: our Agent-Native version."
     },
+    "cmp:pitch:gridIntro": {
+      "h": "8e929c999fb0",
+      "en": "**Pitch lets several people edit a deck at once.** DeckCraft can open an existing PowerPoint file, while Open Slide lets you host a new talk on your own site."
+    },
     "cmp:pitch:takeaway": {
-      "h": "1e0defb51f5c",
-      "en": "**Stay with Pitch** if a deck is a sales tool for you. Knowing that a client reread the pricing slide is worth the subscription, and neither free option replaces it. Stay, too, if several people edit at once.\n\n**Choose DeckCraft** if you have PowerPoint decks to keep working on, want controls you know from PowerPoint, or need to send PowerPoint files without paying.\n\n**Choose Open Slide** if you make decks mostly on your own, use Claude Code or Codex already and want the deck as files you keep, published as a page on your own site.\n\n**If you mainly want to stop paying,** try Pitch’s free plan first."
+      "h": "037c91c081d8",
+      "en": "**Stay with Pitch for live editing or client follow-up.** DeckCraft doesn’t track visits, and we couldn’t confirm that Open Slide does.\n\nChoose DeckCraft if you need to edit and send PowerPoint files for free. Open Slide suits new decks you want to draft with a coding agent and publish on your own site.\n\nIf cost is your main concern, try Pitch’s free plan first."
     },
     "cmp:pitch:method": {
-      "h": "68c91229ba06",
-      "en": "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility.\n\nPitch’s Development grade fell from A to B after we excluded a yearly recap and found no releases in July or September.\n\nWe imported a public NASA PowerPoint deck into Pitch for Mac 2.158.0 and looked at its cover and one photo slide. We didn’t test a file from Pitch itself. Pitch can export PowerPoint files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. Open Slide’s other features come from its documentation and 2.6.0 source code. Pitch’s features, limits and prices come from its help center and pricing page. We haven’t judged slides an AI agent writes, in any of these apps. DeckCraft’s features come from its documentation and code for version 0.20.0, plus an unfinished change that would add live editing. We tested its web edition with 19 published PowerPoint files for our PowerPoint guide: 12 passed. We haven’t tried a deck exported from Pitch.\n\nWe quote comments from Hacker News, GitHub and the Figma Forum. Bug reports and support requests don’t count toward a grade.\n\nWe compared DeckCraft and Open Slide with each other, not with Pitch. Slides 1 to 31 are NASA’s public deck about the Roman telescope. We repeated them twice with changed pictures, so the deck has 93 slides. No added picture file is there twice. On 12 of the added slides, the menu on the left shows mirrored words. That comes from how we changed the pictures. It’s the same in both apps and isn’t a fault of either of them. The new pictures were different files in every round in both apps. All three apps ran in the same browser profile. We had already used it for an earlier test of Pitch and Open Slide, but not DeckCraft. Before timing, each app had a full rehearsal and a practice run. An earlier test with only 31 slides gave no grade, so we used a bigger deck."
+      "h": "45f27e0a6ae7",
+      "en": "The DeckCraft pictures show the Mac app. Get installs the web editor.\n\nWe found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility.\n\nPitch’s Development grade fell from A to B after we excluded a yearly recap and found no releases in July or September.\n\nWe imported a public NASA PowerPoint deck into Pitch for Mac 2.158.0 and looked at its cover and one photo slide. We didn’t test a file from Pitch itself. Pitch can export PowerPoint files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. Open Slide’s other features come from its documentation and 2.6.0 source code. Pitch’s features, limits and prices come from its help center and pricing page. We haven’t judged slides an AI agent writes, in any of these apps. DeckCraft’s features come from its documentation and code for version 0.20.0, plus an unfinished change that would add live editing. We tested its web edition with 19 published PowerPoint files for our PowerPoint guide: 12 passed. We haven’t tried a deck exported from Pitch.\n\nWe quote comments from Hacker News, GitHub and the Figma Forum. Bug reports and support requests don’t count toward a grade.\n\nFor the speed test, slides 1 to 31 are NASA’s public deck about the Roman telescope. We repeated them twice with changed pictures, so the deck has 93 slides. No added picture file is there twice. On 12 of the added slides, the menu on the left shows mirrored words. That comes from how we changed the pictures. It’s the same in all three apps and isn’t a fault of any of them. The new pictures were different files in every round. Before timing, each app did all three jobs in an untimed run and again in a practice run. An earlier test with only 31 slides gave no grade, so we used a bigger deck."
     },
     "cmp:pitch:row:live-editing.note": {
       "h": "6b847f021a11",
@@ -567,20 +571,32 @@
       "en": "GitHub, 2026 (not included in the count)"
     },
     "cmp:pitch:trial.summary": {
-      "h": "0b33c244c912",
-      "en": "Open Slide exported the 93-slide deck to PDF in about eight seconds. DeckCraft took 42. Replacing pictures was also quicker in Open Slide, but both opened the deck in about a second. We couldn’t reliably time picture changes in Pitch."
+      "h": "cbbf1a0e7df5",
+      "en": "Exporting a 93-slide deck as a PDF took about eight seconds in Open Slide, 42 in DeckCraft and 57 in Pitch. Replacing eight pictures took about one second in Open Slide, three in DeckCraft and 28 in Pitch. In Pitch, a new picture showed almost at once, but the slide took about 3.5 seconds on average to stop changing. All three opened the deck in under a second and a half."
     },
     "cmp:pitch:trial.method": {
-      "h": "5e2ba701ad34",
-      "en": "December 24, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2 and Chrome 159. We tested the Open Slide you install from a terminal, version 2.6.0, and DeckCraft’s web edition, version 0.20.0, both from a small server on the same Mac, taking turns. Three rounds count for opening and replacing pictures, and five rounds count for the PDF. The deck is NASA’s public 31-slide presentation about the Roman Space Telescope, plus two more sets of those slides with mirrored or cropped pictures. We tripled NASA’s 31-slide deck to make a heavier test than a short everyday presentation. DeckCraft opened it as a PowerPoint file of about 51 MB. Open Slide can’t open PowerPoint files, so we rebuilt the deck in its own format with the same slides, pictures and text. Opening ends with the last visible change on slide 1 or in the previews you can see beside it. We didn’t wait for all 93 previews. In Open Slide, it starts with the click on the deck. In DeckCraft, it starts when the file is chosen. DeckCraft opened the deck from an editor that was already running, which may help it. Open Slide started from its deck list, freshly loaded. For the pictures, we replaced one on each of slides 1, 3, 10, 11, 15, 19, 23 and 27. The new ones were enlarged NASA pictures with grain added, up to 4.6 MB each. We add up eight waits, each from choosing the file until the slide stops changing. Open Slide’s saving time is included, until it says “Saved”. DeckCraft exports the edited deck without a save. For the PDF, we used the edited deck and timed from the last export click until the finished 93-page file was in the Downloads folder. Open Slide uses Chrome’s own printing, and our test browser saved the file without showing the print window, where you would also click Save. The PDFs differ a lot in size, about 73 MB from Open Slide and 414 MB from DeckCraft. During the test, macOS looked for updates for up to two minutes while Pitch had its turn. It didn’t download or install anything. A separate AI reader checked the recorded pictures without seeing any times. In two of nine sequences, both from Pitch, the slide looked finished more than 50 ms before our timer stopped. That’s a fault in our measuring, not in Pitch. We first planned to give no grade at all if one of the three apps failed a check. Our timer got two of Pitch’s steps wrong, so Pitch has no grade. We then decided to compare the other two, before we looked at any times. Moving between slides and opening menus isn’t in the times. The 3 seconds we wait to be sure a slide has stopped changing aren’t in the times either, and neither is a small loading step after them. We also left out the second we take to check that the PDF has stopped growing. Our timer can miss the last faint step of a fade, about 17 ms per picture. We checked that the app was in front before our actions, but didn’t record the screen throughout, so a brief interruption could have gone unnoticed."
+      "h": "37672966638d",
+      "en": "December 26, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2 and Chrome 159.0.8154.113. We used Pitch on the web with its free plan, the Open Slide you install from a terminal, version 2.6.0, and DeckCraft’s web edition, version 0.20.0. Pitch works over the internet, so its times depend on the connection. The other two ran from a small server on the same Mac. The apps took turns for three rounds. Pitch’s opening times varied, so it got rounds 4 and 5. Open Slide and DeckCraft ran theirs afterwards, when we already knew the earlier times, and not in turn with Pitch. All five rounds count. The first three alone would give the same grades. The deck is NASA’s public 31-slide presentation about the Roman Space Telescope, plus two more sets of those slides with mirrored or cropped pictures. We tripled it to make a heavier test than a short everyday presentation. Pitch and DeckCraft got it as a PowerPoint file of about 51 MB, which we had imported into Pitch beforehand. Open Slide can’t open PowerPoint files, so we rebuilt the deck in its own format with the same slides, pictures and text. Opening ends with the last visible change on slide 1 or in the previews you can see beside it. We didn’t wait for all 93 previews. In Pitch and Open Slide, it starts with the click on the deck in the freshly loaded deck list. In DeckCraft, it starts when the file is chosen in an editor that was already running, which may help it. For the pictures, we replaced one on each of slides 1, 3, 10, 11, 15, 19, 23 and 27. The new ones were enlarged NASA pictures with grain added, up to 4.6 MB each. We add up eight waits, each from choosing the file until the slide stops changing. Pitch showed each new picture sharp, then softer, then sharp again, and our time ends with that last change. If we stopped at the first full picture instead, Pitch’s eight waits would add up to about 1.4 seconds rather than 28, and all three grades would stay the same. Open Slide’s saving time is included, until it says “Saved”. Pitch saves by itself and doesn’t show when, so no saving time is in its result. DeckCraft exports the edited deck without a save. For the PDF, we used the edited deck and timed from the last export click until the finished file was in the Downloads folder. Pitch makes the PDF on its own servers, so its time includes the download. We chose its high-quality PDF. On the free plan, it adds a page of its own after the 93 slides. Open Slide uses Chrome’s own printing, and our test browser saved the file without showing the print window, where you would also click Save. The PDFs differ a lot in size: about 73 MB from Open Slide, 307 MB from Pitch and 414 MB from DeckCraft. Before we looked at a round’s times, a script compared the last picture of every opened deck and replaced picture, and every PDF, with our own drawings of the slides. All were right. Moving between slides and opening menus isn’t in the times. The 3 seconds we wait to be sure a slide has stopped changing aren’t in the times either. Our timer can miss the last faint step of a fade, about 17 ms per picture. Our own checks used up to 12% of one of the ten processor cores, a little more with Pitch than with the others. A log kept about four times a second showed no other program in front of the browser. It could miss something shorter."
+    },
+    "cmp:pitch:trial.gn[Open Slide]": {
+      "h": "628b42a40d81",
+      "en": "A check we planned beforehand would have given Open Slide a C. We left it out because it takes off more time than some of the waits lasted."
+    },
+    "cmp:pitch:trial.gn[DeckCraft]": {
+      "h": "f4e736eb0b20",
+      "en": "DeckCraft’s D is close to a C. If our timer had stopped 57 ms too early at the opening and at every picture change in Open Slide, but not in DeckCraft, DeckCraft would get a C."
+    },
+    "cmp:pitch:trial.gn[Pitch]": {
+      "h": "6fc43ef062bc",
+      "en": "Pitch works over the internet and makes PDFs on its own servers, so its times depend on the connection. A new picture first showed in full after about 0.2 seconds, but the slide kept changing for more than three seconds after that, on average. Counted only to that first showing, Pitch would still get a D."
     },
     "cmp:pitch:qa[0][0]": {
       "h": "1ebe3189b85a",
       "en": "Is there a free alternative to Pitch?"
     },
     "cmp:pitch:qa[0][1]": {
-      "h": "efba2b5d65b6",
-      "en": "**Both free options are open source.** DeckCraft is a desktop editor that opens PowerPoint files. Open Slide is a browser editor whose terminal version works with an AI agent. Pitch also has a free plan, with a watermark on PDFs and no PowerPoint export."
+      "h": "205a5c50a7fe",
+      "en": "**Both alternatives are free and open source.** Pitch also has a free plan, but it watermarks PDFs and leaves out PowerPoint export."
     },
     "cmp:pitch:qa[0][2]": {
       "h": "58959ad513b1",
@@ -603,8 +619,8 @@
       "en": "Can I move my Pitch decks to a free option?"
     },
     "cmp:pitch:qa[2][1]": {
-      "h": "83120f7e1f92",
-      "en": "**Use DeckCraft for old decks, and keep the original in Pitch.** Export from Pitch first, checking that your plan includes PowerPoint export. DeckCraft opens PPTX files. We found no PowerPoint importer in Open Slide, so start those decks again."
+      "h": "9cd85bf9f8fb",
+      "en": "**Export a PowerPoint file for DeckCraft and keep your Pitch original.** Check that your plan includes the export, because Open Slide can’t import it and we haven’t tried a Pitch export in DeckCraft."
     },
     "cmp:pitch:qa[2][2]": {
       "h": "eda24d0c7020",
@@ -615,8 +631,8 @@
       "en": "Do I need to know how to code for either free option?"
     },
     "cmp:pitch:qa[3][1]": {
-      "h": "a17ade5a401c",
-      "en": "**No.** In DeckCraft you edit decks by hand in a familiar editor, and an outside agent is optional. With Open Slide the agent writes the deck. You do need Node.js, a free developer tool, and three short terminal commands to install and start its terminal version. The Agent-Native version needs no terminal, but you start from a ready-made deck and edit it by hand."
+      "h": "b2c83ff90ec9",
+      "en": "**No.** Both apps let you edit manually, and DeckCraft’s external agent is optional.\n\nFor an AI draft in Open Slide, you’ll need Node.js and three terminal commands to install and start the editor. In Agent-Native you start with a sample deck and edit by hand."
     },
     "cmp:pitch:qa[3][2]": {
       "h": "6f7b291941a3",
@@ -669,14 +685,6 @@
     "gr:alternatives/pitch:Pitch:Compatibility.st": {
       "h": "6cd49c0652e4",
       "en": "Can't test yet"
-    },
-    "gr:alternatives/pitch:Pitch:Performance.s": {
-      "h": "90b14ba6a5a1",
-      "en": "Pitch has no speed grade, because we couldn’t time its picture job reliably."
-    },
-    "gr:alternatives/pitch:Pitch:Performance.st": {
-      "h": "f83d298e6751",
-      "en": "Not graded"
     },
     "gr:alternatives/pitch:Pitch:User feedback.s": {
       "h": "6574cb8737c4",

@@ -7,8 +7,8 @@
       "en": "DBeaver review: Can it replace DataGrip or TablePlus?"
     },
     "rev:dbeaver:edition": {
-      "h": "4e0600d6f6c9",
-      "en": "Tested December 2026 · DBeaver Community 26.3.1 · On a Mac, with PostgreSQL"
+      "h": "5b8f82afd649",
+      "en": "Tested December 2026"
     },
     "rev:dbeaver:intro": {
       "h": "9b15c151d8ba",
@@ -23,8 +23,8 @@
       "en": "DBeaver draws the links between tables and lets you check an edit before you save it. The window is busier than TablePlus, and DataGrip offers more help with changes across queries."
     },
     "rev:dbeaver:headline": {
-      "h": "d25c9b5c21a3",
-      "en": "How does DBeaver feel next to DataGrip and TablePlus?"
+      "h": "ba000149be35",
+      "en": "Will DBeaver feel familiar?"
     },
     "rev:dbeaver:body": {
       "h": "c3ed689f37d3",
@@ -59,8 +59,8 @@
       "en": "DBeaver Community is a free SQL editor that keeps several databases in one window. It draws links between tables and previews edits as SQL before they run. Renaming a column across queries needs care, and charts of query results are a paid extra."
     },
     "rev:dbeaver:v.intro": {
-      "h": "4c2de97f79e0",
-      "en": "**Explore a PostgreSQL database, edit a row and read a query plan without leaving the app.** DBeaver Community does all three for free. The harder choice comes if you often change a database’s structure or turn query results into charts."
+      "h": "2d372174c394",
+      "en": "**DBeaver Community is a free database app for writing SQL, exploring tables and checking edits at work.** DataGrip offers more help when you rename columns across queries, and TablePlus puts charts beside your results."
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -107,12 +107,12 @@
       "en": "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back."
     },
     "rev:dbeaver:perf": {
-      "h": "d92dfbd07c60",
-      "en": "On PostgreSQL, DBeaver saved about 16 seconds exporting two million rows to CSV. DataGrip saved about 19 seconds loading 50,000 rows for browsing."
+      "h": "6b332f63fff5",
+      "en": "**DataGrip was faster for browsing, DBeaver for exports.** DataGrip showed a large PostgreSQL result about 19 seconds sooner. DBeaver finished the large CSV export about 16 seconds sooner."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "95095e49f051",
-      "en": "We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite."
+      "h": "569d8151eb0f",
+      "en": "We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite.\n\nThe waits were about 20 seconds with PostgreSQL and about eight with SQLite."
     },
     "rev:dbeaver:method[1][0]": {
       "h": "af662a5db26c",
@@ -123,12 +123,12 @@
       "en": "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community."
     },
     "rev:dbeaver:compat.heading": {
-      "h": "066b96f71f90",
-      "en": "Can you bring your DataGrip or TablePlus setup to DBeaver?"
+      "h": "ccd7053c9a42",
+      "en": "Can I bring my database connections over?"
     },
     "rev:dbeaver:compat.body": {
-      "h": "869babd4c5b0",
-      "en": "DBeaver’s guide says it can import a DataGrip project from its project folder."
+      "h": "22f0feae289c",
+      "en": "DBeaver’s guide says it can **import a DataGrip project from its project folder**."
     },
     "rev:dbeaver:compat.evidence": {
       "h": "e5783224508d",
@@ -351,8 +351,8 @@
       "en": "Can DBeaver handle everyday queries?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "f3adc272756c",
-      "en": "**You can read the results without leaving the SQL editor**, and DBeaver’s guide explains how to get suggestions for table and column names as you type.\n\n**Showing 50,000 rows can pause the app.** After we raised the row limit from its usual 200, DBeaver paused for about 20 seconds with PostgreSQL and about eight with SQLite, then recovered on its own."
+      "h": "f1a2f034aa98",
+      "en": "**You can read the results without leaving the SQL editor**, and DBeaver’s guide explains how to get suggestions for table and column names as you type.\n\n**Filter large results before loading them.** When we raised the row limit, DBeaver paused on both PostgreSQL and SQLite before recovering on its own."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -543,8 +543,8 @@
       "en": "for editing MySQL tables, if you’re comfortable saving a change as you move to the next row"
     },
     "orig:datagrip:perf.summary": {
-      "h": "d92dfbd07c60",
-      "en": "On PostgreSQL, DBeaver saved about 16 seconds exporting two million rows to CSV. DataGrip saved about 19 seconds loading 50,000 rows for browsing."
+      "h": "6b332f63fff5",
+      "en": "**DataGrip was faster for browsing, DBeaver for exports.** DataGrip showed a large PostgreSQL result about 19 seconds sooner. DBeaver finished the large CSV export about 16 seconds sooner."
     },
     "orig:datagrip:perf.scope": {
       "h": "43021d06ddcf",

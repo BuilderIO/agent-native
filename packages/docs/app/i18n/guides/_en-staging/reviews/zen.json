@@ -43,8 +43,8 @@
       "en": "Features"
     },
     "rev:zen:tradeoff": {
-      "h": "fb6ffdb132fb",
-      "en": "Zen covers spaces, folders, split view and link previews. You’ll need Firefox add-ons in place of Chrome extensions, and Zen says protected video won’t play in the Mac and Windows release we reviewed."
+      "h": "e59f22f33f32",
+      "en": "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions**, and Zen says protected video won’t play in the Mac and Windows release we reviewed."
     },
     "rev:zen:takeaway": {
       "h": "a60bfe6e17f6",
@@ -103,8 +103,8 @@
       "en": "A made-up Harbor Home page in Zen, with the tabs in a sidebar on the left. The page scrolls down through numbered notes, pauses, then returns to the top."
     },
     "rev:zen:perf": {
-      "h": "0392e07bbe1e",
-      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+      "h": "cbd5d6405dc1",
+      "en": "**Zen drew a page of thumbnails more than three times as fast** as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -254,6 +254,18 @@
       "h": "cdb4ee2aea69",
       "en": "."
     },
+    "rev:zen:story:can-it-play-netflix.heading": {
+      "h": "6a4166be7a9f",
+      "en": "Can it play Netflix?"
+    },
+    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
+      "h": "d86e815c6a65",
+      "en": "**Keep a second browser for Netflix on Mac or Windows.** Zen’s FAQ says the release we reviewed can’t play protected video from Netflix or Prime Video. Its release notes describe a fix in the preview version."
+    },
+    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
+      "h": "8886424618c6",
+      "en": "We didn’t try it."
+    },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "en": "Can links open in the right space?"
@@ -271,8 +283,12 @@
       "en": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "daa02ea3dcca",
-      "en": "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b.\n\nWe didn’t check this in 1.27.1b."
+      "h": "b06dad3d38d0",
+      "en": "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b."
+    },
+    "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
+      "h": "f83a3f7a4d77",
+      "en": "We didn’t check this in 1.27.1b."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -305,14 +321,6 @@
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
       "en": "Glance"
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "en": "Can it play Netflix?"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "101a8f0e9563",
-      "en": "**Keep a second browser for Netflix on Mac or Windows.** Zen’s FAQ says the release we reviewed can’t play protected video from Netflix or Prime Video. Its release notes describe a fix in the preview version.\n\nWe didn’t try it."
     },
     "rev:zen:qa[0][0]": {
       "h": "795aa8d4bf97",
@@ -499,8 +507,8 @@
       "en": "from Arc’s maker, for importing spaces and passwords"
     },
     "orig:arc:perf.summary": {
-      "h": "0392e07bbe1e",
-      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+      "h": "cbd5d6405dc1",
+      "en": "**Zen drew a page of thumbnails more than three times as fast** as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
     },
     "orig:arc:perf.scope": {
       "h": "57778abae4c2",

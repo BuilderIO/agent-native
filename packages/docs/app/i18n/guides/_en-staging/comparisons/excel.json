@@ -3,16 +3,16 @@
   "id": "excel",
   "units": {
     "alt:excel:lead": {
-      "h": "d5802f5bb6cb",
-      "en": "**GridCraft feels closest to Excel, while LibreOffice Calc covers more of the features we checked.** If you send a workbook back to someone using Excel, will the formulas, charts and formatting survive?"
+      "h": "4a423ebd9156",
+      "en": "Try GridCraft for a familiar spreadsheet or **LibreOffice Calc for the widest range of Excel features**. Keep Excel if you share a live workbook, run macros or refresh Power Query reports."
     },
     "alt:excel:overview": {
       "h": "904586be472f",
       "en": "**LibreOffice Calc covers the most Excel features on our list.** GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app."
     },
     "alt:excel:orig.intro": {
-      "h": "a41494d151b1",
-      "en": "The original, from Microsoft: **the spreadsheet every other one gets measured against**, and still the only one here with everything on our list."
+      "h": "382d72c2d4c9",
+      "en": "Excel brings formulas, charts and automated reports into **a workbook several people can edit together**."
     },
     "alt:excel:orig.slides[0].alt": {
       "h": "43e8eb2d0bd8",
@@ -103,8 +103,8 @@
       "en": "**It’s less eager to make dates.** In our test, the part number 1-2 stayed as text in Calc. Excel for Mac and GenOffice Sheets treated it as a date."
     },
     "alt:excel:app:libreoffice.rev.bad[0]": {
-      "h": "dd0020a349be",
-      "en": "**Check the copy in Excel.** Of 20 Excel files edited and saved in Calc, seven kept the edit and looked right in both apps."
+      "h": "abd76588c6a2",
+      "en": "**Keep the original and check your copy in Excel.** Most workbooks didn’t keep both the edit and the layout across both apps."
     },
     "alt:excel:app:libreoffice.rev.bad[1]": {
       "h": "e3c19b2ce735",
@@ -147,8 +147,8 @@
       "en": "Do Excel macros really run in LibreOffice Calc?"
     },
     "alt:excel:app:libreoffice.rev.qa[1].a": {
-      "h": "c4a6aebeda9b",
-      "en": "Some do. LibreOffice’s documentation says it supports part of Excel’s macro language. Your security settings determine which macros can run. In the one workbook a script changed and saved in LibreOffice, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel, so keep the original."
+      "h": "8ac0d7a6a5ea",
+      "en": "**Some do.** LibreOffice says it supports part of Excel’s macro language, and your security settings determine what can run.\n\nIn the one workbook a script changed and saved in LibreOffice, the macros were still there, but LibreOffice had rewritten that part of the file. Keep the original because we haven’t checked that they still run in Excel."
     },
     "alt:excel:app:libreoffice.rev.qa[1].sources[0]": {
       "h": "b7a72b8b24d8",
@@ -223,8 +223,8 @@
       "en": "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row"
     },
     "alt:excel:app:gridcraft.rev.intro": {
-      "h": "28a382a944cb",
-      "en": "**GridCraft works much like Excel**, with the Agent-Native web edition running on your computer. We timed the separate Mac app."
+      "h": "eef3321d7b09",
+      "en": "**Excel users will recognize the ribbon, formula bar and sheet tabs.** The version Get installs runs locally and downloads a copy when you save."
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
       "h": "30c6d39e3bc5",
@@ -235,8 +235,8 @@
       "en": "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it."
     },
     "alt:excel:app:gridcraft.rev.bad[0]": {
-      "h": "8e219b5a93fb",
-      "en": "**Check the saved workbook in Excel.** Of 20 files edited and saved in GridCraft’s web version, six kept the edit and looked right in both apps. One person saw a repair prompt for a workbook with pictures, so check yours, especially pictures and PivotTable fields."
+      "h": "251757a471d8",
+      "en": "**Check pictures and PivotTable fields in Excel.** Most files failed our round trip, and one person saw a repair prompt for a workbook with pictures."
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
       "h": "5389fd269812",
@@ -307,8 +307,8 @@
       "en": "Will GridCraft keep the macros in my file?"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "f4bad2bf6368",
-      "en": "**Keep the original workbook.** GridCraft’s web edition saved our calculator as an .xlsx file without its macros. Its command-line tool kept the macros in all six .xlsm files we could edit. It refused a seventh because the sheet was protected. We didn’t check the desktop window or run the saved macros in Excel."
+      "h": "c150c94f1dfa",
+      "en": "**Keep the original workbook.** The web editor saved our calculator as an .xlsx file without its macros.\n\nThe command-line tool kept macros in the files we could edit but refused a protected sheet. We didn’t check the desktop window or run the saved macros in Excel."
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -363,8 +363,8 @@
       "en": "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros."
     },
     "alt:excel:app:genoffice.rev.bad[0]": {
-      "h": "decfeee04c3a",
-      "en": "**Check the copy in Excel.** Of 20 files edited and saved with GenOffice’s command-line tool, eight kept the edit and looked right in both apps. Most saved copies looked right back in Excel, but only 9 of the 20 workbooks looked right in GenOffice Sheets itself. We haven’t tested saving from the app’s window."
+      "h": "b7fb40c2a7fb",
+      "en": "**Check the copy in Excel.** Most copies saved with GenOffice’s command-line tool looked right back in Excel, but fewer than half looked right in GenOffice Sheets itself."
     },
     "alt:excel:app:genoffice.rev.bad[1]": {
       "h": "563316fb6afa",
@@ -431,8 +431,8 @@
       "en": "GenOffice on GitHub"
     },
     "alt:excel:app:univer.intro": {
-      "h": "d3c621b0335c",
-      "en": "Developers can embed Univer Sheets in a web app for free. Opening and saving Excel files costs extra."
+      "h": "e8ff728e91f3",
+      "en": "Developers can embed Univer Sheets in a web app for free. **Opening and saving Excel files costs extra.**"
     },
     "alt:excel:app:univer.slides[0].alt": {
       "h": "351d46e28291",
@@ -507,8 +507,8 @@
       "en": "Do Excel files survive the round trip?"
     },
     "alt:excel:compat.body": {
-      "h": "00eeac6cdc33",
-      "en": "**Check a copy in Excel before sending it.** Even a one-cell edit means saving the whole workbook. We reopened copies saved by GridCraft’s web edition, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. We didn’t test saving from the GenOffice Sheets window.\n\nUniver lists Excel import and export as paid features."
+      "h": "a41cf6698634",
+      "en": "**Check the saved copy in Excel before sending it.** Even a one-cell edit means saving the whole workbook.\n\nWe reopened copies saved by GridCraft’s web edition, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. We didn’t test saving from the GenOffice Sheets window.\n\nUniver lists Excel import and export as paid features."
     },
     "alt:excel:compat.evidence": {
       "h": "ebd1e6845907",
@@ -555,16 +555,16 @@
       "en": "Excel template: Microsoft"
     },
     "cmp:excel:gridIntro": {
-      "h": "397f43b798ae",
-      "en": "For everyday work, **four of the five cover the basics**: formulas, filters, Excel files and ordinary charts. Excel pulls ahead when you need macros, Power Query or several people in one workbook."
+      "h": "cec3d1202305",
+      "en": "For everyday work, four of the five cover the basics: formulas, filters, Excel files and ordinary charts. **Excel pulls ahead when you need macros, Power Query or several people in one workbook.**"
     },
     "cmp:excel:takeaway": {
-      "h": "ce11703fd86f",
-      "en": "**Yes, for the spreadsheets you keep yourself.** Start with LibreOffice Calc. Choose GridCraft if you’d rather have something that looks like Excel and your workbooks stay with you. Keep Excel for macros, Power Query and live editing, and for any workbook you send back and forth."
+      "h": "2410e7227497",
+      "en": "Start with LibreOffice Calc for spreadsheets you manage yourself. Choose GridCraft if familiar controls matter more.\n\n**Keep Excel for shared workbooks, macros and Power Query.** A copy that looks right in another editor can still change when a colleague opens it in Excel."
     },
     "cmp:excel:method": {
-      "h": "49b26a064dff",
-      "en": "Excel is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nHomebrew lists a new version of Excel for Mac in each of the 12 months we checked.\n\nFeatures come from each project’s documentation and from using the apps. We checked formulas, sorting and filtering in Univer Sheets 1.6.3 with a script in a browser. On December 24, 2026, we formatted dates, currency, colors and borders in Excel 16.118 and Univer Sheets 1.6.3. We also looked through the print choices in Excel and GenOffice Sheets 0.15.259, without printing. We saved PDFs from GridCraft 0.20.0 with Chrome’s print window and pressed Print in its Agent-Native version. In GridCraft 0.20.0, LibreOffice Calc 26.8.4, GenOffice Sheets and Univer Sheets, we typed a new row under a table. In GenOffice Sheets, we tried lookups and totals with two conditions, and in Univer Sheets we looked for ways to open a CSV file and split a column. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more. Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change.\n\nWe replaced two of our original 20 workbooks after the first round. Someone who hadn’t seen any results picked the new ones, and every app got the same two. Two of the 20 are sample files that a software library keeps for its own tests. Ten came from their publishers’ own websites. Eight are templates from someone else’s public collection, and we can tell who made them only from the files themselves. GridCraft, LibreOffice Calc and GenOffice Sheets have file grades from 20 workbooks published by other people. GridCraft’s Development grade covers one full month and GenOffice Sheets’ covers three.\n\nWe put together Univer Sheets 1.6.3 from its maker’s free packages and opened every menu. Nothing there opens or saves an Excel file. We checked in two runs, because the first one missed four small arrows. We didn’t try keyboard shortcuts, side panels or dropping a file on the sheet. The version you install with Get has four more free parts. We didn’t try Excel files in that one, but we searched the code its maker publishes for the same version and found no way to open or save Excel files there.\n\nWe changed one cell in each workbook and saved copies in GridCraft’s web version, with a script in LibreOffice Calc and with GenOffice Sheets’ command-line tool. We opened each copy in Excel for Mac. We counted copies that opened without repairs and kept the edit, copies that also looked right in Excel, and copies that looked right in both apps. We checked values, number formats, colors, charts and pictures on the first screen. For every workbook that passed, we also looked at each sheet with a drawing, both in the app and in the saved copy in Excel. A drawing that had lost a part counted as a fault. In one workbook that passed in GridCraft and LibreOffice Calc, the bottom and right side of a picture were outside the app’s window. It was complete in the saved copies. We allowed small spacing changes, different fonts and missing bold text. At least two AI models judged each picture without being told which app it came from. Where they disagreed and it could change the result, another reader looked without seeing their answers, at least once using the same model as an earlier reader. That reader’s answer didn’t always settle it. In a few cases, we made the final decision ourselves or measured the picture. If a picture looked stretched, we measured it against Excel’s version. A picture failed if its shape was at least 20% wider or narrower for its height than in Excel, for all three apps. In two workbooks saved by LibreOffice Calc, three of four AI readers accepted the copy. We counted both as fails because a picture was clearly stretched. We set our exact limits for stretching after those readings, when we already knew they would decide the result for one of the two workbooks. In one GridCraft workbook, three of five AI readers accepted the copy. We counted it as a fail because a blue arrow had turned black, and our rule was that every color must stay the same. After we saw a count displayed as dollars, we checked number formats across the workbooks and counted that change as a failure.\n\nFor macros, we changed a cell in public workbooks using the command-line tools for GridCraft and GenOffice Sheets, then checked that the macro code inside was identical. LibreOffice Calc saved one such workbook. It kept the macros but rewrote the part of the file that holds them. We didn’t run the macros afterwards. We checked the PivotTable and XLOOKUP and measured speed in GridCraft’s Mac app.\n\nFor speed, we timed six jobs on one workbook with 120,000 rows, in the Mac apps of Excel, GridCraft and LibreOffice Calc. Five of them count toward the grade. Scripts gave every command, and we took off the time each app’s commands need to arrive. Four rounds of recalculating, filtering, sorting and saving ran in the afternoon of December 22, 2026, and a fifth that evening. The Mac was busy with other work in the afternoon, but within limits we set beforehand. Starting the app with the workbook, and refreshing the PivotTable, were timed that evening. Every app was closed before it was timed starting up. The Performance section says where each job ends and how the grade works. We didn’t time GenOffice Sheets or Univer Sheets.\n\nWe count the share of full months with a dated app release, up to the last 12 months. We need a complete record. An app with fewer than six full months also needs two public updates after its first release, at least two weeks apart. LibreOffice Calc and Univer Sheets are counted through the projects they belong to. The charts show changes to the code and don’t affect the score.\n\nEach app’s user feedback sources are listed with its reports. The grade is the share that are positive, with mixed reports counting as half. We don’t count reviews of Excel’s iPhone and iPad app. People use GitHub to report problems, so what they say there can appear among the quotes but never counts toward a grade."
+      "h": "232b5db9d11c",
+      "en": "Of 20 files per app, seven in Calc, six in GridCraft and eight in GenOffice Sheets kept our edit and looked right in both apps. Nine looked right in GenOffice Sheets itself.\n\nGridCraft’s command-line tool kept macros in all six editable .xlsm files and refused a seventh because the sheet was protected. The PivotTable picture shows GridCraft 0.20.0 in the web editor.\n\nExcel is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nHomebrew lists a new version of Excel for Mac in each of the 12 months we checked.\n\nFeatures come from each project’s documentation and from using the apps. We checked formulas, sorting and filtering in Univer Sheets 1.6.3 with a script in a browser. On December 24, 2026, we formatted dates, currency, colors and borders in Excel 16.118 and Univer Sheets 1.6.3. We also looked through the print choices in Excel and GenOffice Sheets 0.15.259, without printing. We saved PDFs from GridCraft 0.20.0 with Chrome’s print window and pressed Print in its Agent-Native version. In GridCraft 0.20.0, LibreOffice Calc 26.8.4, GenOffice Sheets and Univer Sheets, we typed a new row under a table. In GenOffice Sheets, we tried lookups and totals with two conditions, and in Univer Sheets we looked for ways to open a CSV file and split a column. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more. Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change.\n\nWe replaced two of our original 20 workbooks after the first round. Someone who hadn’t seen any results picked the new ones, and every app got the same two. Two of the 20 are sample files that a software library keeps for its own tests. Ten came from their publishers’ own websites. Eight are templates from someone else’s public collection, and we can tell who made them only from the files themselves. GridCraft, LibreOffice Calc and GenOffice Sheets have file grades from 20 workbooks published by other people. GridCraft’s Development grade covers one full month and GenOffice Sheets’ covers three.\n\nWe put together Univer Sheets 1.6.3 from its maker’s free packages and opened every menu. Nothing there opens or saves an Excel file. We checked in two runs, because the first one missed four small arrows. We didn’t try keyboard shortcuts, side panels or dropping a file on the sheet. The version you install with Get has four more free parts. We didn’t try Excel files in that one, but we searched the code its maker publishes for the same version and found no way to open or save Excel files there.\n\nWe changed one cell in each workbook and saved copies in GridCraft’s web version, with a script in LibreOffice Calc and with GenOffice Sheets’ command-line tool. We opened each copy in Excel for Mac. We counted copies that opened without repairs and kept the edit, copies that also looked right in Excel, and copies that looked right in both apps. We checked values, number formats, colors, charts and pictures on the first screen. For every workbook that passed, we also looked at each sheet with a drawing, both in the app and in the saved copy in Excel. A drawing that had lost a part counted as a fault. In one workbook that passed in GridCraft and LibreOffice Calc, the bottom and right side of a picture were outside the app’s window. It was complete in the saved copies. We allowed small spacing changes, different fonts and missing bold text. At least two AI models judged each picture without being told which app it came from. Where they disagreed and it could change the result, another reader looked without seeing their answers, at least once using the same model as an earlier reader. That reader’s answer didn’t always settle it. In a few cases, we made the final decision ourselves or measured the picture. If a picture looked stretched, we measured it against Excel’s version. A picture failed if its shape was at least 20% wider or narrower for its height than in Excel, for all three apps. In two workbooks saved by LibreOffice Calc, three of four AI readers accepted the copy. We counted both as fails because a picture was clearly stretched. We set our exact limits for stretching after those readings, when we already knew they would decide the result for one of the two workbooks. In one GridCraft workbook, three of five AI readers accepted the copy. We counted it as a fail because a blue arrow had turned black, and our rule was that every color must stay the same. After we saw a count displayed as dollars, we checked number formats across the workbooks and counted that change as a failure.\n\nFor macros, we changed a cell in public workbooks using the command-line tools for GridCraft and GenOffice Sheets, then checked that the macro code inside was identical. LibreOffice Calc saved one such workbook. It kept the macros but rewrote the part of the file that holds them. We didn’t run the macros afterwards. We checked the PivotTable and XLOOKUP and measured speed in GridCraft’s Mac app.\n\nFor speed, we timed six jobs on one workbook with 120,000 rows, in the Mac apps of Excel, GridCraft and LibreOffice Calc. Five of them count toward the grade. Scripts gave every command, and we took off the time each app’s commands need to arrive. Four rounds of recalculating, filtering, sorting and saving ran in the afternoon of December 22, 2026, and a fifth that evening. The Mac was busy with other work in the afternoon, but within limits we set beforehand. Starting the app with the workbook, and refreshing the PivotTable, were timed that evening. Every app was closed before it was timed starting up. The Performance section says where each job ends and how the grade works. We didn’t time GenOffice Sheets or Univer Sheets.\n\nWe count the share of full months with a dated app release, up to the last 12 months. We need a complete record. An app with fewer than six full months also needs two public updates after its first release, at least two weeks apart. LibreOffice Calc and Univer Sheets are counted through the projects they belong to. The charts show changes to the code and don’t affect the score.\n\nEach app’s user feedback sources are listed with its reports. The grade is the share that are positive, with mixed reports counting as half. We don’t count reviews of Excel’s iPhone and iPad app. People use GitHub to report problems, so what they say there can appear among the quotes but never counts toward a grade."
     },
     "cmp:excel:row:cell-formulas.note": {
       "h": "10ae8a6f1789",
@@ -719,24 +719,24 @@
       "en": "Hacker News, 2024"
     },
     "cmp:excel:trial.scope": {
-      "h": "a8a33b668ad5",
-      "en": "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc. We graded recalculating, filtering, sorting, refreshing a PivotTable and saving one large workbook on one M4 Max."
+      "h": "8b552bd78235",
+      "en": "We graded recalculating, filtering, sorting, refreshing a PivotTable and saving a large workbook in Excel, LibreOffice Calc and GridCraft on the same Mac."
     },
     "cmp:excel:trial.metric": {
       "h": "32b032c53ddb",
       "en": "Five everyday jobs on one large workbook"
     },
     "cmp:excel:trial.summary": {
-      "h": "92900c458869",
-      "en": "**LibreOffice Calc and GridCraft sorted the workbook in under three seconds. Excel took nearly ten.** Excel was quickest to save and refresh a PivotTable. The GridCraft times cover the Mac app only."
+      "h": "6fdca6166752",
+      "en": "**GridCraft and LibreOffice Calc sorted the workbook in under three seconds. Excel took nearly ten.**\n\nExcel beat GridCraft at recalculating and filtering, though Calc was fastest at both. Excel saved and refreshed a PivotTable fastest."
     },
     "cmp:excel:trial.method": {
-      "h": "ba6dec0087a4",
-      "en": "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Agent-Native installs GridCraft’s web version. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. Any app within a tenth of a second of the fastest gets full credit. We chose this rule about small differences after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D. We checked the front app before and after each step, not in between."
+      "h": "c865a38e07a9",
+      "en": "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. Any app within a tenth of a second of the fastest gets full credit. We chose this rule about small differences after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D. We checked the front app before and after each step, not in between."
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "8b4017cdc804",
-      "en": "We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet."
+      "h": "5fc4ee17e9d7",
+      "en": "We timed GridCraft for Mac. Get installs the web edition, which we haven’t timed."
     },
     "cmp:excel:add[0].scope": {
       "h": "27393e853a84",
@@ -747,8 +747,8 @@
       "en": "Starting the app and opening a large workbook"
     },
     "cmp:excel:add[0].summary": {
-      "h": "3b0fcdd8082e",
-      "en": "Excel opened the workbook about a second and a half sooner than GridCraft for Mac. Each app opened at its own window size, so startup doesn’t count toward the grade."
+      "h": "c998d82bae65",
+      "en": "When starting from a closed app, Excel opened the workbook about a second and a half sooner than GridCraft."
     },
     "cmp:excel:add[0].method": {
       "h": "251d558a2375",
@@ -783,8 +783,8 @@
       "en": "Will it change my codes into dates, like Excel does?"
     },
     "cmp:excel:qa[2][1]": {
-      "h": "78396b91b810",
-      "en": "Excel for Mac turned MAR1 and 1-2 into dates. GenOffice Sheets kept MAR1 as text but treated 1-2 as a date. GridCraft’s web version and Univer Sheets did the same, though Univer’s date still looks like 1-2. LibreOffice Calc kept both as text. All five dropped the leading zeros from 00123. In GridCraft’s web version and Univer Sheets, starting with an apostrophe kept 1-2 and 00123 as typed."
+      "h": "44c35ba36962",
+      "en": "**Typing a product code can change it.** All five apps dropped the leading zeros from 00123.\n\nExcel for Mac treated MAR1 and 1-2 as dates, while Calc kept both as text. GenOffice Sheets, GridCraft’s web editor and Univer converted only 1-2, even though Univer still displayed it as 1-2.\n\nStarting with an apostrophe kept 1-2 and 00123 as typed in GridCraft’s web editor and Univer."
     },
     "cmp:excel:qa[2][2]": {
       "h": "b5c5a862d815",

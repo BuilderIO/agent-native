@@ -103,8 +103,8 @@
       "en": "A TypeScript file open in VS Code (OSS). Moving to the plan function on line 6 and folding it collapses the function body on line 7. Unfolding restores line 7, then the cursor returns to line 1."
     },
     "rev:code-server:perf": {
-      "h": "18995b96abce",
-      "en": "VS Code finished Replace All first on large files. Zed saved several seconds when sorting more than a million lines and also led on simultaneous edits. VS Code (OSS) inside Agent-Native took longest on all three."
+      "h": "32cbd392755e",
+      "en": "**VS Code finished Replace All first on large files.** Zed saved several seconds when sorting more than a million lines and also led on simultaneous edits. VS Code (OSS) inside Agent-Native took longest on all three."
     },
     "rev:code-server:method[0][0]": {
       "h": "a3742b73d0e5",
@@ -395,14 +395,18 @@
       "en": "Can you see all your open files at once?"
     },
     "rev:code-server:story:open-files.b[0].t[0]": {
-      "h": "924897297952",
-      "en": "**Worth adding if you keep a lot of files open.** A row of tabs along the top soon gets too crowded to read, so the Vertical Tabs mod lists your files down the side instead, where there’s room for their full names.\n\nWith only a few files open, the ordinary tabs are fine."
+      "h": "cf8a34ab6b51",
+      "en": "**Worth adding if you keep a lot of files open.** A row of tabs along the top soon gets too crowded to read, so the Vertical Tabs mod lists your files down the side instead, where there’s room for their full names."
     },
     "rev:code-server:story:open-files.b[1].t[0]": {
+      "h": "b62fd37d931d",
+      "en": "With only a few files open, the ordinary tabs are fine."
+    },
+    "rev:code-server:story:open-files.b[2].t[0]": {
       "h": "6bb8b21d9b44",
       "en": "If you split the window, the list is grouped by side, so you can tell which file is where. You can search it too."
     },
-    "rev:code-server:story:open-files.b[2].img[0].alt": {
+    "rev:code-server:story:open-files.b[3].img[0].alt": {
       "h": "6a6b22c55235",
       "en": "VS Code (OSS) with the Vertical Tabs mod listing six open files in two groups beside the code"
     },
@@ -691,8 +695,8 @@
       "en": "for a desktop app built from the same open core"
     },
     "orig:vs-code:perf.summary": {
-      "h": "18995b96abce",
-      "en": "VS Code finished Replace All first on large files. Zed saved several seconds when sorting more than a million lines and also led on simultaneous edits. VS Code (OSS) inside Agent-Native took longest on all three."
+      "h": "32cbd392755e",
+      "en": "**VS Code finished Replace All first on large files.** Zed saved several seconds when sorting more than a million lines and also led on simultaneous edits. VS Code (OSS) inside Agent-Native took longest on all three."
     },
     "orig:vs-code:perf.scope": {
       "h": "fce4f140907e",

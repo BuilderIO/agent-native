@@ -43,8 +43,8 @@
       "en": "**Who needs to edit the diagram with you?** According to dbdiagram.io, one Personal Pro subscriber can invite up to four free editors to a diagram, at $8 a month with annual billing. Two drawDB Team Pro editors cost $28 a month on an annual plan. If you keep your design alongside your code, dbdiagram.io also offers a VS Code extension."
     },
     "rev:drawdb:takeaway": {
-      "h": "75b906721989",
-      "en": "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go. **Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. Before moving a shared design, check the links and notes in a copy."
+      "h": "e8653ceec531",
+      "en": "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go.\n\n**Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. Before moving a shared design, check the links and notes in a copy."
     },
     "rev:drawdb:feedback": {
       "h": "8d48174410f0",
@@ -55,12 +55,12 @@
       "en": "drawDB is a free, open-source database designer you can use in the browser without an account. Free diagrams stay in one browser, and live editing with colleagues costs extra."
     },
     "rev:drawdb:v.intro": {
-      "h": "e0ea606f05a6",
-      "en": "In drawDB’s web editor, **you can add a table with the mouse or type it in DBML.** Editing alongside a colleague is where the two pricing models differ: two drawDB Team Pro seats against one dbdiagram.io Personal Pro plan with guest editors included."
+      "h": "2d320a5d4d83",
+      "en": "**drawDB is a free database designer for people who want to sketch tables or write DBML without an account.** For live editing with a colleague, compare two drawDB Team Pro seats with one dbdiagram.io Personal Pro plan that includes guest editors."
     },
     "rev:drawdb:v.good[0]": {
-      "h": "93e6d957b038",
-      "en": "**You can bring your DBML.** drawDB reads the text you use in dbdiagram.io, and you can also start with the SQL that creates your tables. Check the imported design before you rely on it, because 5 of the 20 database designs from our own apps didn’t open in the drawDB edition Get installs."
+      "h": "bd75aef4afa1",
+      "en": "**Start with text or a diagram.** Import DBML from dbdiagram.io or the SQL that creates your tables, then check the result against the original."
     },
     "rev:drawdb:v.good[1]": {
       "h": "12335c091d6b",
@@ -83,12 +83,12 @@
       "en": "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs."
     },
     "rev:drawdb:v.bad[3]": {
-      "h": "763e6726b583",
-      "en": "**Check your imports.** Ten of the 16 published DBML designs we tried didn’t open. The tables in our PostgreSQL file came through, but a view was missing. A SQLite user reported the same problem."
+      "h": "c76c73fee3b5",
+      "en": "**Check for missing tables and views.** Many DBML files didn’t open, and our PostgreSQL tables came through without their view."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "4053d877325e",
-      "en": "**A large import can briefly freeze drawDB.** In all six tests of the public version of drawDB 1.9.0, the app stopped responding for about 22 seconds after we imported our large diagram, then recovered without crashing. We don’t know why it paused. We didn’t check for this pause in the modified version that Get installs."
+      "h": "70add3c3f7ea",
+      "en": "**Wait before editing a large import.** The public app stopped responding after the diagram appeared, then recovered. We didn’t check for this pause in the version Get installs."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -111,44 +111,52 @@
       "en": "drawDB export dialog for an invented harbor schema."
     },
     "rev:drawdb:perf": {
-      "h": "9241e80ca86e",
-      "en": "For a database with 2,000 tables, drawDB let us get back to work sooner after reopening the diagram (26 seconds against 34 for ChartDB) or arranging the tables (7 seconds against 30). ChartDB was quicker after importing the SQL file, taking about 10 seconds against drawDB’s 32. In drawDB the diagram appeared within two seconds each time, but the page then stopped responding for a while. Our times include that wait. Small diagrams may feel very different. dbdiagram.io wasn’t in this test."
+      "h": "00eb61796ce8",
+      "en": "For a large diagram you revisit often, **drawDB got us back to work sooner after reopening it or rearranging tables.** ChartDB was quicker after importing the SQL file, taking about 10 seconds against drawDB’s 32.\n\nIn drawDB the diagram appeared within two seconds each time, but the page then stopped responding for a while. Our times include that wait.\n\nSmaller diagrams may behave differently. We didn’t time dbdiagram.io."
     },
     "rev:drawdb:method[0][0]": {
+      "h": "7b8fafd1174b",
+      "en": "Of 20 designs from our apps, five failed to open in the edition Get installs, including all four designs with links."
+    },
+    "rev:drawdb:method[1][0]": {
+      "h": "52282138255d",
+      "en": "In all six checks of public drawDB 1.9.0, the app paused for about 22 seconds after importing the large diagram and recovered without crashing. We don’t know why, and we didn’t repeat this check in the modified version Get installs."
+    },
+    "rev:drawdb:method[2][0]": {
       "h": "776aad8130f3",
       "en": "For dbdiagram.io’s features, we used its documentation, pricing page and user reports, and tried its automatic layout ourselves."
     },
-    "rev:drawdb:method[1][0]": {
+    "rev:drawdb:method[3][0]": {
       "h": "97c794ba093d",
       "en": "We couldn’t verify whether dbdiagram.io can run on your own server, so we gave no point for that. Its Features grade is a C either way."
     },
-    "rev:drawdb:method[2][0]": {
+    "rev:drawdb:method[4][0]": {
       "h": "d2b94b2babcd",
       "en": "dbdiagram.io is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
-    "rev:drawdb:method[3][0]": {
+    "rev:drawdb:method[5][0]": {
       "h": "a6fef926528c",
       "en": "We used a script to turn 20 database designs from our own apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. In one design, a key made of three columns came back written on each column instead of on one line. dbdiagram.io still showed the same three key columns. We report the count without a letter because these files came from our script."
     },
-    "rev:drawdb:method[4][0]": {
+    "rev:drawdb:method[6][0]": {
       "h": "9ca545c48081",
       "en": "We started with 24 published designs, 19 in SQL and 5 in DBML. We took the DBML from the 16 designs dbdiagram.io opened and tried it in drawDB. For the 6 that opened, we renamed one column, exported DBML and tried to reopen each export in both editors. Only 2 of 16 came back complete. Only the published designs count toward the grade. Before loading dbdiagram.io, we blocked Sentry, Crisp and community.dbdiagram.io. Of those three, the page tried to contact only Sentry."
     },
-    "rev:drawdb:method[5][0]": {
+    "rev:drawdb:method[7][0]": {
       "h": "325e70e32e4e",
       "en": "Opening-only test, December 26, 2026: we opened the same 10 published DBML designs in drawDB and ChartDB on Linux and counted a design only when every table in the file appeared in the diagram. drawDB opened 7 and ChartDB opened 4. One published file held no tables, so we set it aside and froze a replacement schema with 4 tables before either editor was tested on it. This test opens files; it does not rename a column or export a copy back, so the round-trip counts above stay as they are."
     },
-    "rev:drawdb:method[6][0]": {
+    "rev:drawdb:method[8][0]": {
       "h": "e1224df17877",
       "en": "Features available only on a paid plan earn half a point each for both drawDB and dbdiagram.io."
     },
     "rev:drawdb:compat.heading": {
-      "h": "428671d51aae",
-      "en": "Can you edit a diagram in drawDB and take it back to dbdiagram.io?"
+      "h": "6018e58654a1",
+      "en": "Can I take my design back to dbdiagram.io?"
     },
     "rev:drawdb:compat.body": {
-      "h": "b9ceaab2449e",
-      "en": "**We couldn’t tell whether links between tables survive import.** Only four of our 20 designs had links, and drawDB couldn’t open any of those four."
+      "h": "a9491989d062",
+      "en": "**Check every link against the original.** None of the linked designs from our own apps opened, so we couldn’t tell whether drawDB preserves them."
     },
     "rev:drawdb:compat.evidence": {
       "h": "26dec76967c4",
@@ -239,16 +247,16 @@
       "en": "the MySQL report"
     },
     "rev:drawdb:story:empty-default.heading": {
-      "h": "28af15aa565d",
-      "en": "What can go missing when I import a dbdiagram.io diagram?"
+      "h": "2f368139b77b",
+      "en": "Can I trust imported column defaults?"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
       "h": "557544e987e1",
       "en": "**Even an import that opens can lose a column’s default value.** In our books table, the note column lost its empty string, while a default containing text survived."
     },
     "rev:drawdb:story:empty-default.b[1].t[0]": {
-      "h": "c1210804f849",
-      "en": "Only six of the 16 published DBML designs we tried opened. Keep your original file and check the defaults before generating SQL."
+      "h": "6233c7b4cb60",
+      "en": "Keep the original DBML beside the imported diagram. Compare the defaults before generating SQL."
     },
     "rev:drawdb:story:empty-default.b[2].img[0].alt": {
       "h": "df51fd741ffd",
@@ -423,8 +431,8 @@
       "en": "Compare dbdiagram.io alternatives"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "9241e80ca86e",
-      "en": "For a database with 2,000 tables, drawDB let us get back to work sooner after reopening the diagram (26 seconds against 34 for ChartDB) or arranging the tables (7 seconds against 30). ChartDB was quicker after importing the SQL file, taking about 10 seconds against drawDB’s 32. In drawDB the diagram appeared within two seconds each time, but the page then stopped responding for a while. Our times include that wait. Small diagrams may feel very different. dbdiagram.io wasn’t in this test."
+      "h": "00eb61796ce8",
+      "en": "For a large diagram you revisit often, **drawDB got us back to work sooner after reopening it or rearranging tables.** ChartDB was quicker after importing the SQL file, taking about 10 seconds against drawDB’s 32.\n\nIn drawDB the diagram appeared within two seconds each time, but the page then stopped responding for a while. Our times include that wait.\n\nSmaller diagrams may behave differently. We didn’t time dbdiagram.io."
     },
     "orig:dbdiagram-io:perf.scope": {
       "h": "aecd04a902a6",

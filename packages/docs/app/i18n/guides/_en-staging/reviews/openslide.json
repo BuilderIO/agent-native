@@ -19,12 +19,12 @@
       "en": "Built for new widescreen talks: the Agent-Native version edits locally by hand, while the terminal version pairs with Claude Code or Codex."
     },
     "rev:openslide:headline": {
-      "h": "470b94cca218",
-      "en": "Where do you start a talk in Open Slide?"
+      "h": "3296141e3976",
+      "en": "How does it compare with PowerPoint?"
     },
     "rev:openslide:body": {
-      "h": "ecc205c2c6ed",
-      "en": "**The two editions start differently.** The terminal version runs in a browser paired with Claude Code or Codex to draft slides, while the Agent-Native version opens locally with a sample deck and manual tools."
+      "h": "56988f9393c1",
+      "en": "**You can edit text on the slide as in PowerPoint, but the way you start a deck differs.** In Agent-Native you edit a sample deck by hand, while the terminal edition pairs a browser with Claude Code or Codex."
     },
     "rev:openslide:result": {
       "h": "e9b68e959122",
@@ -35,8 +35,8 @@
       "en": "For the version with the agent panel, install Node.js and leave a terminal window open while you work."
     },
     "rev:openslide:comparison": {
-      "h": "bcf5124bf28a",
-      "en": "Features: can Open Slide replace PowerPoint?"
+      "h": "c3cfb8ca5ffb",
+      "en": "Can it replace PowerPoint?"
     },
     "rev:openslide:tradeoff": {
       "h": "75755c8a356c",
@@ -55,8 +55,8 @@
       "en": "Open Slide builds new widescreen decks either by hand in Agent-Native or via Claude Code and Codex in a terminal, without importing existing PowerPoint (.pptx) files."
     },
     "rev:openslide:v.intro": {
-      "h": "98363cb3feda",
-      "en": "**Choose Open Slide for a new widescreen talk and keep PowerPoint for revising old decks.** In Agent-Native you edit by hand without an agent panel, while the terminal edition’s guide describes drafting slides with your Claude Code or Codex login."
+      "h": "e508c0917208",
+      "en": "**Open Slide is a free presentation editor for people building a new widescreen talk.** You can design slides by hand or draft them with a coding agent, but you’ll need another editor for existing PowerPoint decks."
     },
     "rev:openslide:v.good[0]": {
       "h": "6a84707135b5",
@@ -71,12 +71,12 @@
       "en": "**Your audience doesn’t need Open Slide.** You can export a standalone web page or a PDF. Make the PDF in Chrome, because Safari can’t."
     },
     "rev:openslide:v.bad[0]": {
-      "h": "d43b9016d5fd",
-      "en": "**Can’t import existing PowerPoint decks.** We found no PowerPoint importer in Open Slide 2.6.0’s source code, and it builds widescreen slides only."
+      "h": "d4f767ab77d7",
+      "en": "**You’ll need to rebuild old talks.** We found no PowerPoint importer in the source code, and Open Slide makes widescreen slides only."
     },
     "rev:openslide:v.bad[1]": {
-      "h": "1339409ce469",
-      "en": "**In the terminal version of Open Slide 2.6.0, you can’t add new elements by hand.** Your agent must add any new text box, shape or blank slide, though you can duplicate and edit existing slides."
+      "h": "4dc9fca462b5",
+      "en": "**In the terminal edition, your agent adds new slides, text boxes and shapes.** You can duplicate and edit existing slides by hand."
     },
     "rev:openslide:v.bad[2]": {
       "h": "1a22d395aa15",
@@ -107,12 +107,12 @@
       "en": "Agent panel picture: an earlier version of Open Slide."
     },
     "rev:openslide:compat.heading": {
-      "h": "6b125f9e5192",
-      "en": "Can you bring your old decks into Open Slide?"
+      "h": "af043b30909a",
+      "en": "Can I reuse a PowerPoint deck?"
     },
     "rev:openslide:compat.body": {
-      "h": "e750c0634c22",
-      "en": "For sharing a finished deck without PowerPoint, Open Slide’s export guide covers building a small web page or saving a PDF from Chrome (Safari can’t make the PDF)."
+      "h": "080427497098",
+      "en": "For sharing a finished deck without PowerPoint, Open Slide’s export guide covers **building a small web page or saving a PDF** from Chrome (Safari can’t make the PDF)."
     },
     "rev:openslide:compat.evidence": {
       "h": "a843832c4bfe",
@@ -155,8 +155,8 @@
       "en": "How much of the design can I leave to AI?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "450e6118edf4",
-      "en": "**The terminal edition can draft a deck, but you still need to check the layout.** You can ask for design changes in ordinary language, such as a warmer look for a cover.\n\nThe earlier version pictured here shows Claude Code working on that request.\n\nThe Agent-Native edition has no agent panel.\n\nOpen Slide’s guide says you can use your Claude Code or Codex login to draft a deck and work through revisions. We haven’t judged the slides it makes.\n\nCheck that the text fits, especially if the agent has no browser to check the layout."
+      "h": "fd53717de786",
+      "en": "**An agent can draft slides and revise the design from a plain-language request.** Open Slide’s guide describes using your Claude Code or Codex login in the terminal, and the picture shows a request for a warmer cover.\n\nWe haven’t judged the slides an agent produces. Check that the text fits, especially if your agent can’t open a browser to inspect the layout."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -174,29 +174,13 @@
       "h": "153f2b08e66b",
       "en": "How agents check their slides"
     },
-    "rev:openslide:story:pin-a-comment.heading": {
-      "h": "7e34ea173d54",
-      "en": "Is Open Slide good for reviewing a deck together?"
-    },
-    "rev:openslide:story:pin-a-comment.body": {
-      "h": "1243c8588daa",
-      "en": "**It works better for taking turns than for editing together.** In a local build of Open Slide 2.6.0 for Agent-Native, we could pin a reminder about a missing meeting point directly to the slide title.\n\nThat keeps the request beside the wording that needs work.\n\nThe Agent-Native edition keeps comments on your computer. For a team that needs to work on the same deck at once, Google Slides is a better fit.\n\nIn Open Slide’s terminal edition, comments can instead give a coding agent a batch of revisions."
-    },
-    "rev:openslide:story:pin-a-comment.img[0].alt": {
-      "h": "7547d97f1714",
-      "en": "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide"
-    },
-    "rev:openslide:story:pin-a-comment.credit[0]": {
-      "h": "3d804dca5c21",
-      "en": "Carol M. Highsmith Archive, Library of Congress"
-    },
     "rev:openslide:story:speaker-notes.heading": {
-      "h": "d4dbe3640e0a",
-      "en": "Is Open Slide a good choice for presenting?"
+      "h": "4d5f3afd5ace",
+      "en": "How well does it work for presenting?"
     },
     "rev:openslide:story:speaker-notes.b[0].t[0]": {
-      "h": "84230c2a6ca5",
-      "en": "**It suits a talk you give from speaker notes.** A launch date can stay in your notes while the audience sees a clean cover slide. If you’ll send the deck around afterwards, include the date on a slide people can read without you."
+      "h": "80da4d823559",
+      "en": "**Speaker notes let you explain a slide without crowding it.** If you’ll share the deck later, put key details like dates on the slide so readers can find them without you."
     },
     "rev:openslide:story:speaker-notes.b[1].t[0]": {
       "h": "a709fcc298b7",
@@ -210,25 +194,45 @@
       "h": "58423fb03528",
       "en": "Open Slide with the built-in Product Launch Brief sample deck. Opening the Notes bar shows speaker notes for slide 1, appends Ship Feb 18. to the end, removes that addition, and closes the Notes panel."
     },
+    "rev:openslide:story:pin-a-comment.heading": {
+      "h": "d4c27ef368b4",
+      "en": "Can a team review a deck together?"
+    },
+    "rev:openslide:story:pin-a-comment.body": {
+      "h": "789e35b7c86b",
+      "en": "**It works better for taking turns than for editing together.** In Agent-Native we pinned a comment to the slide title, keeping the request beside the words that needed work.\n\nComments stay on your computer, so choose Google Slides if everyone needs to work on the same deck at once. In the terminal edition, pinned comments can give a coding agent a batch of revisions."
+    },
+    "rev:openslide:story:pin-a-comment.img[0].alt": {
+      "h": "7547d97f1714",
+      "en": "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide"
+    },
+    "rev:openslide:story:pin-a-comment.credit[0]": {
+      "h": "3d804dca5c21",
+      "en": "Carol M. Highsmith Archive, Library of Congress"
+    },
     "rev:openslide:story:share-the-deck.heading": {
-      "h": "2fa5aee6cb30",
-      "en": "Can you give the finished deck to someone else?"
+      "h": "76e6e0579cc3",
+      "en": "What can I send a client?"
     },
     "rev:openslide:story:share-the-deck.b[0].t[0]": {
-      "h": "cce50b588311",
-      "en": "**Yes if they only need to watch it.** Open Slide’s export guide covers a small web page or a PDF, so your audience doesn’t need the app. Make the PDF in Chrome, because Safari can’t."
+      "h": "9590f466e7f8",
+      "en": "**For viewing, send a web page or a PDF.** Open Slide’s guide recommends Chrome for making the PDF because Safari can’t do it."
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "97230de27e01",
-      "en": "**Be careful if they need to edit it in PowerPoint.** Our simple text slides opened in PowerPoint. We didn’t check tables or animations. Two users report losing animations and another says tables are hard to edit. If a client expects a PPTX, build the deck in PowerPoint."
+      "h": "0a102bdf7339",
+      "en": "**For editing in PowerPoint, check the file before handing it over.** Our text slides opened with editable text, but we didn’t check tables or animations."
+    },
+    "rev:openslide:story:share-the-deck.b[2].t[0]": {
+      "h": "57ca394b6d31",
+      "en": "Two users reported missing animations and another had trouble editing tables. If a client needs those elements in a PPTX, build the deck in PowerPoint."
     },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "en": "Can I export editable PowerPoint slides?"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "a80b307fac31",
-      "en": "**Yes, for text.** Our three-slide export contained nine editable text boxes. Check tables and animations before you send the deck. Two users report losing animations, and another says tables are hard to edit."
+      "h": "9c829c4dc47d",
+      "en": "**Yes, for text.** We could edit every exported text box in PowerPoint.\n\nCheck tables and animations before you send the deck. Users have reported lost animations and tables that were hard to edit."
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",
@@ -327,16 +331,16 @@
       "en": "GitHub, 2026, on transitions and animations"
     },
     "rev:openslide:note:editable-pptx-files": {
-      "h": "7bc36b2a03d8",
-      "en": "We found no PowerPoint importer in Open Slide 2.6.0’s source code, though its release notes describe editable PowerPoint exports."
+      "h": "6b558a6914f2",
+      "en": "We found no PowerPoint importer in Open Slide’s code, though its release notes describe editable PowerPoint exports."
     },
     "rev:openslide:note:live-editing": {
       "h": "7333c09c708b",
       "en": "With Open Slide, take turns with the files."
     },
     "rev:openslide:note:macro-decks": {
-      "h": "8ebfaedb012d",
-      "en": "We found no PowerPoint importer in Open Slide 2.6.0’s source code."
+      "h": "c0cfa9d0553d",
+      "en": "We found no PowerPoint importer in Open Slide’s code."
     },
     "rev:openslide:note:slide-layouts": {
       "h": "bfc290c2f639",
@@ -371,8 +375,8 @@
       "en": "Open Slide’s Design panel changes fonts on slides built to share them."
     },
     "orig:powerpoint:plans": {
-      "h": "c9eac3d3ed07",
-      "en": "Microsoft 365 Personal includes desktop PowerPoint for $9.99 a month or $99.99 a year. PowerPoint on the web is free. Checked December 2026."
+      "h": "5a9830b3be3d",
+      "en": "Microsoft 365 Personal includes desktop PowerPoint for $9.99 a month or $99.99 a year. **PowerPoint on the web is free.** Checked December 2026."
     },
     "orig:powerpoint:guideLink": {
       "h": "e8e7e11f0674",

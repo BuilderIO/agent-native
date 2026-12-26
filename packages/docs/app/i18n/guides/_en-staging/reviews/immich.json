@@ -27,8 +27,8 @@
       "en": "What do you need to run Immich?"
     },
     "rev:immich:body": {
-      "h": "9b445c4fc972",
-      "en": "**The full version of Immich runs on a server you manage.** The Agent-Native version is for browsing copies of your pictures on one Linux computer."
+      "h": "088f5ad3e5d0",
+      "en": "**The timeline and albums look familiar, but you run the server yourself.** The Agent-Native version keeps things simpler by limiting you to copies on one Linux computer."
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -43,12 +43,12 @@
       "en": "Features"
     },
     "rev:immich:tradeoff": {
-      "h": "062511dfdbfa",
-      "en": "Immich’s guides cover phone backup, search by description, face groups and shared albums. **Google Photos goes further with editing and search.** You can remove objects from a photo or ask a question about your pictures on phones where Ask Photos is available."
+      "h": "188adc0bf485",
+      "en": "Immich’s guides cover phone backup, search by description, face groups and shared albums. **Google Photos also lets you remove objects and, on supported phones, ask questions about pictures.**"
     },
     "rev:immich:takeaway": {
-      "h": "3f03eea2d0f6",
-      "en": "**Choose Immich if you have a big library, a computer to run it on and a plan for backups.** Stay with Google Photos if you never want to think about any of that. Running both for a few months is a sensible way to find out."
+      "h": "5565b4929517",
+      "en": "**Choose Immich if you have a large library, a computer to host it and a backup plan.** Keep Google Photos if you’d rather avoid that work, or run both for a few months before deciding."
     },
     "rev:immich:feedback": {
       "h": "97d0ad13ef5e",
@@ -59,32 +59,32 @@
       "en": "The full version of Immich backs up phone photos to a server you run and lets you find them by face or description."
     },
     "rev:immich:v.intro": {
-      "h": "f9b134194414",
-      "en": "**Immich suits a family with a lot of photos and someone willing to manage storage, updates and backups.** Choose the full version for phone backup and face search, or the Agent-Native edition for browsing on one Linux computer."
+      "h": "719e2ef4b6f9",
+      "en": "Immich lets families organize photos on storage they manage themselves. **Choose the full version for phone backups and face search**, or the Agent-Native version to browse on one Linux computer."
     },
     "rev:immich:v.good[0]": {
       "h": "0047c644a081",
       "en": "**You can find a photo without remembering the date.** Immich’s guides describe how to name a face or search for a scene on your own server."
     },
     "rev:immich:v.good[1]": {
-      "h": "54806af98c46",
-      "en": "**There’s no subscription for storage on your own drive.** As your library grows, you can add more space. Allow for the cost of the computer, the drives and the electricity."
+      "h": "d69bec1c420c",
+      "en": "**Add storage without a subscription.** You still pay for the computer, drives and electricity."
     },
     "rev:immich:v.good[2]": {
-      "h": "f7ab360ff8c1",
-      "en": "**Give each person a library.** Each family member can have an account on the same server. If you turn on partner sharing in Immich, you share your whole library. Google Photos also lets you limit what a partner sees by date or by who’s in the picture."
+      "h": "2d315b571a3c",
+      "en": "**Each family member can have a separate library on the same server.** Partner sharing covers the whole library, while Google Photos lets you limit sharing by date or person."
     },
     "rev:immich:v.bad[0]": {
       "h": "014c00dbb1a2",
       "en": "**You look after updates.** One user could see their photos again only after restoring a database backup and going back to an older version of Immich."
     },
     "rev:immich:v.bad[1]": {
-      "h": "90c39ad4581f",
-      "en": "**Back up the albums, too.** Immich keeps albums and people’s names in a database. Back that up as well as the files on your drive."
+      "h": "57b24b503f88",
+      "en": "**Back up the database along with the files.** It holds your albums and people’s names."
     },
     "rev:immich:v.bad[2]": {
-      "h": "c7f702ebac0c",
-      "en": "**Editing is limited.** The web editor has crop, rotate and flip controls. Google Photos also lets you adjust light and color."
+      "h": "3aae2433f39d",
+      "en": "**Editing is limited to cropping, rotating and flipping in the web editor.** Google Photos also adjusts light and color."
     },
     "rev:immich:slides[0].alt": {
       "h": "1a77d108cf62",
@@ -115,8 +115,8 @@
       "en": "Can you move your Google Photos library to Immich?"
     },
     "rev:immich:compat.body": {
-      "h": "0f83578bc332",
-      "en": "**Check every download before you delete anything.** Takeout can split a large library into several files. Compare dates and captions on photos you edited, and look for a few older pictures you’d hate to lose."
+      "h": "2603f26eb509",
+      "en": "**Check every Takeout download before deleting anything.** Large libraries can span several files, so compare edited photos’ dates and captions and look for older pictures you’d hate to lose."
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -155,38 +155,50 @@
       "en": "We haven’t checked whether these come across. Albums and names you make in Immich live in its database, so back that up along with the photos."
     },
     "rev:immich:story:find-a-photo.heading": {
-      "h": "69b95343022f",
-      "en": "Can Immich find a photo by face or description?"
+      "h": "0fd71ae2f0e7",
+      "en": "Can you search by person or scene?"
     },
     "rev:immich:story:find-a-photo.b[0].t[0]": {
-      "h": "ca4b457939f6",
-      "en": "**The full version can find people and scenes.** Immich’s guides say you can name a face or search for a scene like “sunrise on the beach”.\n\nThe Agent-Native edition has both features turned off. On supported phones, Google’s Ask Photos can also answer questions like “Where did we eat in Lisbon?”"
+      "h": "7b7703c31334",
+      "en": "**The full version can find people and scenes.** Immich’s guides say you can name a face or search for a scene like “sunrise on the beach”."
     },
-    "rev:immich:story:find-a-photo.b[1].img[0].alt": {
+    "rev:immich:story:find-a-photo.b[1].t[0]": {
+      "h": "275e7ec10d4b",
+      "en": "The Agent-Native edition has both features turned off. On supported phones, Google’s Ask Photos can also answer questions like “Where did we eat in Lisbon?”"
+    },
+    "rev:immich:story:find-a-photo.b[2].img[0].alt": {
       "h": "b3dc0d448a93",
       "en": "A group photo in Immich with one face outlined and the names of three people listed beside it"
     },
     "rev:immich:story:phone-backup.heading": {
-      "h": "2794c297f8f3",
-      "en": "Does Immich back up phone photos automatically?"
+      "h": "2dbc44f68288",
+      "en": "Does phone backup run automatically?"
     },
     "rev:immich:story:phone-backup.b[0].t[0]": {
-      "h": "729ecdd7d6d5",
-      "en": "**Yes, but check that the latest photos have arrived before clearing your phone.** Immich’s guide says the app backs up selected albums when you open it and periodically in the background, over Wi-Fi by default.\n\nAn iPhone decides when background apps can run, and some Android phones suspend them to save power. Open Immich after a trip and check the backup count."
+      "h": "bddda964785f",
+      "en": "**Yes, but check that the latest photos have arrived before clearing your phone.** Immich’s guide says the app backs up selected albums when you open it and periodically in the background, over Wi-Fi by default."
     },
-    "rev:immich:story:phone-backup.b[1].img[0].alt": {
+    "rev:immich:story:phone-backup.b[1].t[0]": {
+      "h": "906928c7e390",
+      "en": "An iPhone decides when background apps can run, and some Android phones suspend them to save power. Open Immich after a trip and check the backup count."
+    },
+    "rev:immich:story:phone-backup.b[2].img[0].alt": {
       "h": "a05ffe85b937",
       "en": "Three Immich phone screens: the photo timeline, one photo and the backup page with every photo backed up"
     },
     "rev:immich:story:share-an-album.heading": {
-      "h": "9b2de7e3cb02",
-      "en": "Can you share an Immich album with friends and family?"
+      "h": "43a8e9055d8e",
+      "en": "How easy is album sharing?"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "244f76e03975",
-      "en": "**Easy with people on your server, harder with everyone else.** Immich’s sharing guide says people with an account can add their own photos to an album. For anyone else, you make a link with a password and an end date, and you can let them upload through it. They still need a way to reach your server, and setting that up safely takes some know-how. If you mostly send albums to relatives, Google Photos is simpler, because there’s no server to run."
+      "h": "f2ca30f6bdae",
+      "en": "**Easy with people on your server, harder with everyone else.** Immich’s sharing guide says people with an account can add their own photos to an album. "
     },
-    "rev:immich:story:share-an-album.b[1].img[0].alt": {
+    "rev:immich:story:share-an-album.b[1].t[0]": {
+      "h": "b94572d9d66c",
+      "en": "For everyone else, you can make a link with a password, an end date and optional uploads. Guests still need a secure way to reach your server, so Google Photos is simpler if you often send albums to relatives."
+    },
+    "rev:immich:story:share-an-album.b[2].img[0].alt": {
       "h": "0f4e12f4f790",
       "en": "A shared Immich album with an arrow pointing to the Share button at the top"
     },
@@ -199,8 +211,8 @@
       "en": "Is Immich really free?"
     },
     "rev:immich:qa[0][1]": {
-      "h": "182b103a31d4",
-      "en": "Yes. Immich’s makers say the software is free and contributions are optional. You supply the computer, the drives and the electricity."
+      "h": "6cf8899d851a",
+      "en": "Immich’s makers say the software is free and contributions are optional. You supply the computer, drives and electricity."
     },
     "rev:immich:qa[0][2]": {
       "h": "d21407f28600",
@@ -211,8 +223,8 @@
       "en": "What kind of computer does Immich need?"
     },
     "rev:immich:qa[1][1]": {
-      "h": "432007333b5c",
-      "en": "Immich’s makers recommend a Linux computer with 8 GB of memory. They ask for at least 6 GB, though 4 GB can work if you turn off features such as face recognition. A Mac or Windows PC can run Immich through Docker, but its makers advise against it and offer little help there."
+      "h": "5a28c53268f9",
+      "en": "Immich recommends Linux with 8 GB of memory and asks for at least 6 GB, though 4 GB can work without features such as face recognition. Docker on Mac or Windows is possible, but the makers discourage it and offer limited help."
     },
     "rev:immich:qa[1][2]": {
       "h": "ec0739761dd6",
@@ -223,8 +235,8 @@
       "en": "Do Immich updates break things?"
     },
     "rev:immich:qa[2][1]": {
-      "h": "88a316e19563",
-      "en": "They can. One user says an update left them unable to view photos. They restored a database backup and went back to the older version of Immich to get the library working again. **Read the release notes and back up your photos and database before updating.**"
+      "h": "9c3385ca093b",
+      "en": "One user had to restore a database backup and go back to an older version to see their pictures again. **Read the release notes and back up your photos and database before updating.**"
     },
     "rev:immich:qa[2][2]": {
       "h": "5edfd10c4fc6",
@@ -235,8 +247,8 @@
       "en": "What happens to my Immich photos if the computer dies?"
     },
     "rev:immich:qa[3][1]": {
-      "h": "e6440607797e",
-      "en": "You lose anything stored only on that computer. Keep another copy away from home. **Back up the database along with your photos** so that you can restore albums and people’s names, too."
+      "h": "d170eb7fcd52",
+      "en": "Keep another copy away from home because you lose anything stored only on that computer. **Back up the database too** so you can restore albums and names."
     },
     "rev:immich:qa[3][2]": {
       "h": "a64a4afe5334",
@@ -247,8 +259,8 @@
       "en": "Can I use Immich when I'm away from home?"
     },
     "rev:immich:qa[4][1]": {
-      "h": "18161c861b02",
-      "en": "Yes, if you set up remote access. Immich’s guide describes using a private network such as Tailscale. **Friends also need a way to reach your server** before they can open a shared album."
+      "h": "ade1c1ee0eae",
+      "en": "Immich describes setting up remote access through a private network such as Tailscale. **Friends also need a way to reach your server** to open a shared album."
     },
     "rev:immich:qa[4][2]": {
       "h": "0be77e0d3a5c",
@@ -259,8 +271,8 @@
       "en": "Is the Agent-Native version of Immich the full version?"
     },
     "rev:immich:qa[5][1]": {
-      "h": "90892ac49ab7",
-      "en": "No. The Agent-Native version needs Docker on an Intel or AMD Linux computer. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. **We haven’t tried phone backup or shared albums in this edition.**"
+      "h": "f7cd23cd3256",
+      "en": "**No, it needs Docker on an Intel or AMD Linux computer and doesn’t accept connections from other devices.** Search by description, face groups and the map are disabled, and we haven’t tried phone backup or shared albums in this edition."
     },
     "rev:immich:qa[5][2]": {
       "h": "5f82c8293a8e",

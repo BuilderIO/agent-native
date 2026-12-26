@@ -47,8 +47,8 @@
       "en": "**Choose PdfCraft for reading, commenting and organizing pages.** Check a saved copy and try printing before you need paper copies.\n\n**Keep Acrobat for trusted timestamps.** Adobe explains how to add one, but check cancellation terms before subscribing.\n\n**Use another tool for sensitive redactions.** A black box on the page can hide a word that’s still in the file."
     },
     "rev:pdfcraft:activity": {
-      "h": "5a9683698c35",
-      "en": "PdfCraft first came out in October 2026. Its makers still describe the desktop editor as an alpha version."
+      "h": "d394e115e481",
+      "en": "PdfCraft first came out in October 2026. Its makers **still describe the desktop editor as an alpha version**."
     },
     "rev:pdfcraft:desc": {
       "h": "e17037b0e5f6",
@@ -479,8 +479,8 @@
       "en": "We used PdfCraft’s command-line tool on a Mac for typed and certificate signatures. Its documentation lists drawn ones too."
     },
     "orig:acrobat:plans": {
-      "h": "d5afbebd330b",
-      "en": "Acrobat Pro costs $19.99 a month on a yearly plan billed monthly."
+      "h": "f099735d2c81",
+      "en": "Acrobat Pro costs **$19.99 a month on a yearly plan billed monthly**."
     },
     "orig:acrobat:guideLink": {
       "h": "5a8d91f27bf7",

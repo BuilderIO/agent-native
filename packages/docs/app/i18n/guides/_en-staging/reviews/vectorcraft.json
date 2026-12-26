@@ -35,20 +35,20 @@
       "en": "You can drag a single point to reshape a curve, and preview one ink at a time before a print job. We haven’t printed from VectorCraft."
     },
     "rev:vectorcraft:snag": {
-      "h": "ced7d9626f32",
-      "en": "Effects and some brushes arrive in VectorCraft as plain shapes. It can save .ai too, but layers and effects may not survive the trip. Its makers call it about 70% ready for professional work."
+      "h": "1d5fc47b53cc",
+      "en": "VectorCraft’s makers call it an alpha and estimate it’s about 70% ready for professional work. The first release was in October 2026."
     },
     "rev:vectorcraft:comparison": {
       "h": "5697d03daef4",
       "en": "Features"
     },
     "rev:vectorcraft:tradeoff": {
-      "h": "6992b5e1634e",
-      "en": "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description."
+      "h": "ff82464df246",
+      "en": "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has **no review links for clients** and can't draw from a written description."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "e3c6bc38165c",
-      "en": "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** Its makers say it can open many older .ai files. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet."
+      "h": "f1cde19bcfdb",
+      "en": "**Pick VectorCraft for your own artwork if you can deliver a PDF or SVG.** Keep Illustrator for editable .ai files or daily tablet work."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -59,28 +59,28 @@
       "en": "VectorCraft is a free, open-source drawing app with Illustrator’s layout, tools and shortcuts for logos, icons, posters and maps. Its makers say it opens many .ai files, but layers and live effects may not survive saving back to .ai."
     },
     "rev:vectorcraft:v.intro": {
-      "h": "419496ce39d8",
-      "en": "VectorCraft is a free drawing app for logos, icons, posters and maps, with a layout familiar to Illustrator users. **It’s at its best when you hand over a finished PDF or SVG.** Its makers warn that layers and live effects may not survive saving to .ai, and that some brushes and effects arrive as plain shapes. The first version only came out in October 2026, so keep copies of anything you care about."
+      "h": "d499204175ba",
+      "en": "VectorCraft is a free drawing app for people making logos, icons, posters and maps. **Choose it when you can deliver a PDF or SVG** and keep Illustrator if a client expects editable .ai files."
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "7af2c5b2404a",
-      "en": "**You can try your old .ai files.** VectorCraft’s makers say it opens many of them, though we haven’t tested that. Try the original before asking someone for an SVG copy."
+      "h": "f6049793ac99",
+      "en": "**Try a copy of your .ai file first.** VectorCraft says it opens many Illustrator files, though we haven’t tested that."
     },
     "rev:vectorcraft:v.good[1]": {
-      "h": "b18dc98b43fe",
-      "en": "**It goes well past basic shapes.** You can trace a photo into shapes you can edit. The makers also list gradient mesh and several artboards in one file."
+      "h": "e15b7c78f04a",
+      "en": "**You can trace a photo into editable shapes.** Its makers also list gradient mesh and multiple artboards."
     },
     "rev:vectorcraft:v.good[2]": {
       "h": "ec8a7ce83c76",
       "en": "**You can clear a busy drawing out of your way.** Switch off a layer to hide a whole scene, or a group to hide a single object."
     },
     "rev:vectorcraft:v.bad[0]": {
-      "h": "8a400844cb06",
-      "en": "**Keep the original Illustrator file.** VectorCraft can save .ai, but its makers warn that layers and live effects may be lost. On import, some brushes and effects become plain shapes you can no longer adjust as before. Of 20 drawings exported from Illustrator as SVG, 11 looked right in VectorCraft and back in Illustrator with our edit intact. Eight failed and one result was unclear."
+      "h": "372a65c455bf",
+      "en": "**Keep the original Illustrator file.** The makers warn that brushes and effects can turn into plain shapes on import and that a saved .ai can lose layers and effects."
     },
     "rev:vectorcraft:v.bad[1]": {
-      "h": "c6338b628b98",
-      "en": "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line, though one Linux user says a later update fixed theirs. Crashes come up there too. The makers call VectorCraft an alpha and put it at about 70% ready for professional work."
+      "h": "12e23b8a62e5",
+      "en": "**Back up your work and test your tablet first.** People report crashes, missed clicks and strokes that ignore pen pressure."
     },
     "rev:vectorcraft:win.alt": {
       "h": "67b4a64c74ed",
@@ -103,16 +103,16 @@
       "en": "VectorCraft contributors"
     },
     "rev:vectorcraft:perf": {
-      "h": "611cc2a25e85",
-      "en": "Our 35 MB map opened in about 3.5 seconds in Illustrator and VectorCraft, and 4.6 seconds in SVG-Edit. Saving it as an SVG took under 2.5 seconds in all three, with VectorCraft quickest at 1.7 seconds. That’s one unusually detailed map. A simple logo may feel different. We used the web editions of VectorCraft and SVG-Edit."
+      "h": "5451df834ad6",
+      "en": "Illustrator and VectorCraft opened our detailed map in about 3.5 seconds, roughly a second ahead of SVG-Edit. On a simple logo you may notice less difference.\n\n**Saving an SVG was quick in all three.** VectorCraft finished first, and even the slowest took under 2.5 seconds."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "4b9fcecc5b6f",
       "en": "Illustrator is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "930a45a52129",
-      "en": "We tried Image Trace and Expand in the web edition of VectorCraft 0.25.3. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation. We haven’t tested gradient mesh or several artboards in one file."
+      "h": "59db946fb315",
+      "en": "We tried Image Trace with 16 colors and Expand on a 2,000-pixel-wide butterfly image in VectorCraft 0.25.3 for the web. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation. We haven’t tested gradient mesh or several artboards in one file."
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -190,25 +190,29 @@
       "h": "d41b98caee40",
       "en": "Send a PDF if the client only needs to view or print the logo. If they expect an editable .ai file, do the job in Illustrator."
     },
+    "rev:vectorcraft:story:pen-tablet.heading": {
+      "h": "16240e9f2126",
+      "en": "Will your pen tablet work?"
+    },
+    "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
+      "h": "d470c1e07b02",
+      "en": "**Try your tablet before moving a lettering or illustration job.** People on VectorCraft’s bug tracker report missed clicks and lines that ignore pressure, though one Linux user says an update fixed theirs."
+    },
+    "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
+      "h": "89e15bb19bcf",
+      "en": "We haven’t tested a tablet ourselves. For logos built with a mouse, this matters much less."
+    },
     "rev:vectorcraft:story:trace-a-photo.heading": {
       "h": "3012de4c1e01",
       "en": "Is image tracing good enough to use?"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "208c222b328a",
-      "en": "**Yes for a stylized illustration, no for a faithful copy.** With 16 colors, the orange on our 2,000-pixel butterfly turned brown and the fine details looked speckled.\n\nExpand lets you recolor the shapes individually, but that’s slow on a busy photo. VectorCraft recommends starting with an image no wider than 1,500 pixels."
+      "h": "91c02a39009e",
+      "en": "**Tracing works better for stylized artwork than a faithful copy.** The orange on our butterfly turned brown and fine details looked speckled.\n\nExpand lets you recolor individual shapes, but that’s slow on a busy photo. VectorCraft recommends starting with an image no wider than 1,500 pixels."
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "en": "VectorCraft 0.25.3 showing the traced butterfly with a brown patch on its upper wing"
-    },
-    "rev:vectorcraft:story:pen-tablet.heading": {
-      "h": "f80ae884e7fc",
-      "en": "Is VectorCraft good for drawing with a pen tablet?"
-    },
-    "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
-      "h": "ab3726b3a874",
-      "en": "**Try your tablet before moving a lettering or illustration job.** People on VectorCraft’s bug tracker report missed clicks and lines that ignore pressure, though one Linux user says an update fixed theirs.\n\nWe haven’t tested a tablet ourselves. For logos built with a mouse, this matters much less."
     },
     "rev:vectorcraft:qa[0][0]": {
       "h": "610848c4fe20",
@@ -239,8 +243,8 @@
       "en": "Can I send a VectorCraft file to someone with Illustrator?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "9b330a8d84f9",
-      "en": "Send a PDF for viewing or printing. For edits, send an SVG after checking it in Illustrator. Of 20 drawings, 11 survived the trip, eight failed and one result was unclear. VectorCraft also saves .ai files, but layers and effects can go missing."
+      "h": "9499fe401c1e",
+      "en": "Send a PDF for viewing or printing, or check an SVG in Illustrator before sending it for edits. VectorCraft also saves .ai files, but layers and effects can go missing."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -263,8 +267,8 @@
       "en": "Does it work on an iPad?"
     },
     "rev:vectorcraft:qa[4][1]": {
-      "h": "1740c78c5f2d",
-      "en": "Illustrator has an iPad app. VectorCraft doesn't. It runs on Mac, Windows, Linux and in a desktop browser."
+      "h": "d6481b03a250",
+      "en": "Unlike Illustrator, VectorCraft has no iPad app. It runs on desktop computers and in a desktop browser."
     },
     "rev:vectorcraft:qa[4][2]": {
       "h": "e224b6a29cdd",
@@ -343,8 +347,8 @@
       "en": "Compare all the free Illustrator alternatives"
     },
     "orig:illustrator:perf.summary": {
-      "h": "611cc2a25e85",
-      "en": "Our 35 MB map opened in about 3.5 seconds in Illustrator and VectorCraft, and 4.6 seconds in SVG-Edit. Saving it as an SVG took under 2.5 seconds in all three, with VectorCraft quickest at 1.7 seconds. That’s one unusually detailed map. A simple logo may feel different. We used the web editions of VectorCraft and SVG-Edit."
+      "h": "5451df834ad6",
+      "en": "Illustrator and VectorCraft opened our detailed map in about 3.5 seconds, roughly a second ahead of SVG-Edit. On a simple logo you may notice less difference.\n\n**Saving an SVG was quick in all three.** VectorCraft finished first, and even the slowest took under 2.5 seconds."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -355,8 +359,8 @@
       "en": "On December 24, 2026, we timed VectorCraft 0.25.3 (web edition) and SVG-Edit 7.5.0 on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2 and Chrome 159. Both ran in Chrome from a small server on the same Mac, taking turns. On December 25, we timed Adobe Illustrator 31.0.1 on another Mac mini of the same model and with the same macOS. Each app did every job five times and the middle time counts. We timed three separate jobs on a 35 MB map, each on a fresh copy: opening it, turning one island black and saving the map as an SVG. We always clicked visible commands and didn’t time starting the apps. The map is a generated picture of islands, 8,100 × 5,400, with 19,529 irregular patches of 112 points each and four square corner marks. This map has far more detail than a typical logo or icon. The opening time runs from the first menu click through fitting the map to the window, selecting one patch and clearing the selection. We opened the test map, then a different map. Only the final opening of the test map counted. The color time runs from dragging a selection around the island through changing its fill, deselecting, selecting one changed patch and clearing it. The saving time runs from the first click on the save menu through the options to the last change to the file. The two seconds we wait to be sure the file is finished, and reopening it to check the edits, aren’t in the time. The saved copy has the original colors. We also grouped one island on the map. That took under a second in all three apps, so it doesn’t count. Opening in SVG-Edit includes two clicks to fit the drawing to the window. VectorCraft fits it by itself. We give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that."
     },
     "orig:illustrator:perf.limits": {
-      "h": "4102a34a5cb5",
-      "en": "Illustrator ran on another Mac of the same model. Making its times 5% faster or slower changes no letter. All three apps kept using the processor between steps after the result was visible. We stopped timing each step when its result appeared. Over a full round, that background work used about 28 to 30 seconds of processor time in Illustrator, 23 to 25 in VectorCraft and 10 to 11 in SVG-Edit. We give every job a tenth of a second of leeway. Counted for each click instead, all three would get an A. VectorCraft opened the map in about 2.1 seconds in two rounds and 3.5 seconds in the other three. We don’t know why. We couldn’t prove that every step had finished changing on screen. With 57 more milliseconds for those steps in only some of the apps, Illustrator or SVG-Edit could reach an A, and neither would drop below a B."
+      "h": "9d237e659277",
+      "en": "Illustrator ran on another Mac of the same model. All three apps kept using the processor between steps after the result was visible. We stopped timing each step when its result appeared. Over a full round, that background work used about 28 to 30 seconds of processor time in Illustrator, 23 to 25 in VectorCraft and 10 to 11 in SVG-Edit. We give every job a tenth of a second of leeway. Counted for each click instead, all three would get an A. VectorCraft opened the map in about 2.1 seconds in two rounds and 3.5 seconds in the other three. We don’t know why. We couldn’t prove that every step had finished changing on screen. With 57 more milliseconds for those steps in only some of the apps, Illustrator or SVG-Edit could reach an A, and neither would drop below a B."
     },
     "orig:illustrator:perf.evidence": {
       "h": "807d499e54d6",

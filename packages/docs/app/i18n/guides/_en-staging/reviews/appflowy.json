@@ -55,32 +55,32 @@
       "en": "AppFlowy suits people who like how Notion works but want their notes on their own computer. Keep Notion if other people depend on your workspace."
     },
     "rev:appflowy:v.intro": {
-      "h": "b7a63aba9872",
-      "en": "**AppFlowy gives you Notion-style pages and boards for a personal project you can start offline.** Keep your Notion originals because imported dates shifted on our Mac and none of the 12 pages we sent back looked right."
+      "h": "33915446c7b5",
+      "en": "**AppFlowy is a free workspace for people who want Notion-style pages, boards and calendars on their own computer.** You can start offline without an account, but moving an existing project can shift deadlines and break formatting."
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",
       "en": "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline."
     },
     "rev:appflowy:v.good[1]": {
-      "h": "36e725eb7e96",
-      "en": "**One list can be a table, a board and a calendar.** Add a board or a calendar to a table and it shows the same rows, so there’s only one list to keep up to date. AppFlowy’s guide says tables can also link to each other and use formulas. We haven’t tried either."
+      "h": "6cd44ab01e5a",
+      "en": "**One list can be a table, a board and a calendar.** A change to a task appears in all three views."
     },
     "rev:appflowy:v.good[2]": {
       "h": "1a00e46ac5a8",
       "en": "**AppFlowy recognizes more than text.** CSV imports pick out amounts, checkboxes and web links and turn repeated words into colored tags, though formulas arrive as plain results you’ll need to rebuild."
     },
     "rev:appflowy:v.good[3]": {
-      "h": "7e3575132196",
-      "en": "**You can get your work back out.** Save a page as a PDF, a web page or Markdown, and a table as a CSV file. The Export Markdown mod in Apps & Mods saves a folder of pages at once. Keep separate copies of attachments, chats and databases."
+      "h": "d0b445995692",
+      "en": "**You can save pages as PDF, HTML or Markdown and tables as CSV.** The Export Markdown mod saves a folder of pages at once, but keep separate copies of attachments, chats and databases."
     },
     "rev:appflowy:v.bad[0]": {
       "h": "0d2d1f41a930",
       "en": "**Try a small project before you switch.** On a Mac set to US Pacific time, every date in our imported CSV files moved a day early. Pictures stored beside Markdown pages didn’t load until we gave the full path to each file."
     },
     "rev:appflowy:v.bad[1]": {
-      "h": "1c2ad43d3088",
-      "en": "**Check each page if you move back to Notion.** AppFlowy exports Markdown with almost no blank lines. Importing its ZIP into Notion left headings below the title, quotes and tables as raw text, with marks such as ##, > and |, even though our edits came back on all 12 pages."
+      "h": "9406a98e4733",
+      "en": "**Check the formatting if you move back to Notion.** Our edits survived, but headings, quotes and tables turned into plain text with visible formatting marks."
     },
     "rev:appflowy:v.bad[2]": {
       "h": "2aafd90388e2",
@@ -115,26 +115,30 @@
       "en": "A made-up Harbor Crew checklist in AppFlowy. “Check bikes on MV Alder” is checked off, then unchecked."
     },
     "rev:appflowy:perf": {
-      "h": "ea077cb28210",
-      "en": "AppFlowy opened a page of about 90,000 words in roughly a third of a second. AFFiNE took nearly six. Importing a page that long and opening it took AppFlowy 1.5 seconds and AFFiNE 7.4. AFFiNE was faster at jumping to the end of a page, in 0.6 seconds against 1.3. We chose very long pages so the differences are big enough to time. Notion wasn’t in this test, so these times don’t show how it compares."
+      "h": "51f63282ac1b",
+      "en": "**AppFlowy opened a page of about 90,000 words in roughly a third of a second.** AFFiNE took nearly six. Importing a page that long and opening it took AppFlowy 1.5 seconds and AFFiNE 7.4. AFFiNE was faster at jumping to the end of a page, in 0.6 seconds against 1.3. We chose very long pages so the differences are big enough to time. Notion wasn’t in this test, so these times don’t show how it compares."
     },
     "rev:appflowy:method[0][0]": {
+      "h": "850ed7693d39",
+      "en": "AppFlowy added formulas in version 0.14.5 in September 2026. Its Markdown exports had almost no blank lines, and none of our 12 pages looked right back in Notion."
+    },
+    "rev:appflowy:method[1][0]": {
       "h": "efbea5169149",
       "en": "Notion’s Development grade fell from A to B after we checked its full release list and found no entries for June or November."
     },
-    "rev:appflowy:method[1][0]": {
+    "rev:appflowy:method[2][0]": {
       "h": "6a72cd715337",
       "en": "For the feature check we used AppFlowy 0.15.3 on a Mac in December 2026 without an account. We imported two Markdown pages and three CSV files we made in Notion’s format. We made a board and a calendar and exported pages and tables. We didn’t sign in to Notion or AppFlowy’s cloud for this check. For Notion’s features and AppFlowy’s cloud imports, sharing, linked tables and formulas, we used the makers’ guides, pricing pages and release notes. On December 25, 2026, AppFlowy 0.15.3 and 0.16.0 both refused the 1.4 MB Markdown file on a Mac, signed out. Both versions accepted the file split into three."
     },
-    "rev:appflowy:method[2][0]": {
+    "rev:appflowy:method[3][0]": {
       "h": "7df4036ac844",
       "en": "For the Compatibility grade, we selected ten Markdown pages together from one public Notion export of the Blendle employee handbook. We used Text & Markdown in AppFlowy 0.15.3 on an offline Mac. We checked each title and compared the beginning and end of each page with the original text. We didn’t import a ZIP or a whole workspace. The titles included file IDs. We didn’t score layout, links, pictures or databases."
     },
-    "rev:appflowy:method[3][0]": {
+    "rev:appflowy:method[4][0]": {
       "h": "5319b0d46613",
       "en": "For the separate return test, we used 12 pages we’d made in Notion and exported as Markdown. We settled on the 12 before the two judges saw any of AppFlowy’s pages. We opened them in AppFlowy 0.15.3. Eleven ran on a Mac without an account and with the app’s internet access blocked. The first ran on another Mac, which was online, and we didn’t record whether AppFlowy itself went online or was signed in. On each main page we changed a short phrase, exported the page as Markdown and imported it back into Notion. We gave Notion the ZIP file exactly as AppFlowy saved it. We didn’t try unpacking it and importing the Markdown file by itself. The browser we used for Notion ran with a stand-in keychain instead of the Mac’s own password store. One page has a database, which we brought in as CSV and judged only inside AppFlowy. Another has two subpages, and we judged only its main page. We imported those parts later than planned, so we didn’t hold it against AppFlowy that they appeared as separate pages. None of the 12 pages had pictures. A page passed if it looked right in AppFlowy and again in Notion, with our edit in place. A title that appeared twice or picked up extra text from the file’s name didn’t fail a page by itself. The judges were two different AI models. They looked at pictures of every page, which we keep private."
     },
-    "rev:appflowy:method[4][0]": {
+    "rev:appflowy:method[5][0]": {
       "h": "81c263c9cc3b",
       "en": "Pictures: Without an account, AppFlowy imports text, Markdown and CSV files."
     },
@@ -203,12 +207,12 @@
       "en": "AppFlowy’s guide describes a separate cloud import; we didn’t test it."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
-      "h": "3e7918036157",
-      "en": "Will my dates and pictures survive the move to AppFlowy?"
+      "h": "6cfe0445cb29",
+      "en": "Will my dates and pictures survive?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "3e0e5a2a6294",
-      "en": "**Moving a project with deadlines or photos takes care.** Check dates against your original calendar.\n\nEvery CSV date we imported on a Mac set to US Pacific time moved a day early.\n\nMarch 4 became March 3, and it was still wrong after we exported the table again. Pictures stored beside Markdown pages didn’t load until we gave the full path to each file.\n\nIf you track due dates or keep notes full of pictures, try a few pages before you move the rest."
+      "h": "2ddb61812fa2",
+      "en": "**Check deadlines against the original calendar.** On a Mac set to US Pacific time, every imported CSV date shifted a day early, and exporting the table again didn’t fix it.\n\n**Keep the original pictures.** AppFlowy couldn’t find files stored beside our Markdown pages until we supplied their full paths."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -223,8 +227,8 @@
       "en": "Can you get your work out of AppFlowy again?"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "6ebe2160e930",
-      "en": "**Yes, but expect to reformat pages in Notion.** All 12 pages kept our edits when we imported the Markdown ZIP files into Notion, but none looked right.\n\nNotion showed formatting marks such as ## where we expected a subheading.\n\nWe didn’t try importing the unpacked files separately.\n\nFor a copy to read, save a page as a PDF or HTML. Markdown exports put pictures in a companion folder.\n\nTables save as PDF or CSV. The Export Markdown mod saves a whole workspace as nested folders but skips attachments, chats and databases."
+      "h": "9113ddc5edb6",
+      "en": "**Yes, but expect to reformat pages in Notion.** Every edit came back in our Markdown ZIP files, but Notion showed marks like ## instead of subheadings.\n\nWe didn’t try importing the unpacked files separately. For a copy to read, save a page as PDF or HTML and a table as PDF or CSV.\n\nMarkdown exports put pictures in a companion folder. The Export Markdown mod saves a workspace as nested folders but skips attachments, chats and databases."
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",
@@ -255,8 +259,8 @@
       "en": "Is AppFlowy really free?"
     },
     "rev:appflowy:qa[0][1]": {
-      "h": "07e9ba73ca9f",
-      "en": "Yes. You can work without an account on your own computer. AppFlowy lists a free cloud plan for one person. Adding members or publishing pages in its cloud requires Pro, at $12 per person a month with annual billing."
+      "h": "214a664f3e4c",
+      "en": "**Yes, for local work and a one-person cloud workspace.** Adding members or publishing pages in AppFlowy’s cloud needs Pro at $12 per person a month with annual billing."
     },
     "rev:appflowy:qa[0][2]": {
       "h": "cca18ddc1253",
@@ -303,8 +307,8 @@
       "en": "Does AppFlowy have formulas and linked tables?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "c2d2a6e58d27",
-      "en": "Both are documented (formulas arrived in version 0.14.5 in September 2026), though we haven’t tested either feature."
+      "h": "4ee18ef91983",
+      "en": "AppFlowy lists both formulas and linked tables. We haven’t tried either."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",
@@ -367,8 +371,8 @@
       "en": "Both keep seven days in their free cloud plans."
     },
     "orig:notion:plans": {
-      "h": "055a1fc953d2",
-      "en": "Notion has a free plan. With annual billing, Plus costs $10 per person a month and Business costs $20. Checked December 2026."
+      "h": "a069b9de89f0",
+      "en": "**Notion has a free plan.** With annual billing, Plus costs $10 per person a month and Business costs $20. Checked December 2026."
     },
     "orig:notion:guideLink": {
       "h": "d03699d14626",
@@ -387,8 +391,8 @@
       "en": "for linked notes in Markdown files, if open source doesn’t matter to you"
     },
     "orig:notion:perf.summary": {
-      "h": "ea077cb28210",
-      "en": "AppFlowy opened a page of about 90,000 words in roughly a third of a second. AFFiNE took nearly six. Importing a page that long and opening it took AppFlowy 1.5 seconds and AFFiNE 7.4. AFFiNE was faster at jumping to the end of a page, in 0.6 seconds against 1.3. We chose very long pages so the differences are big enough to time. Notion wasn’t in this test, so these times don’t show how it compares."
+      "h": "51f63282ac1b",
+      "en": "**AppFlowy opened a page of about 90,000 words in roughly a third of a second.** AFFiNE took nearly six. Importing a page that long and opening it took AppFlowy 1.5 seconds and AFFiNE 7.4. AFFiNE was faster at jumping to the end of a page, in 0.6 seconds against 1.3. We chose very long pages so the differences are big enough to time. Notion wasn’t in this test, so these times don’t show how it compares."
     },
     "orig:notion:perf.scope": {
       "h": "08331165f49d",
@@ -407,12 +411,12 @@
       "en": "How we timed it, and every run"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.heading": {
-      "h": "bcad3e365409",
-      "en": "Did the deadlines and pictures make it across?"
+      "h": "e53346a53763",
+      "en": "What happens to dates and pictures?"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
-      "h": "dfd40015a3b3",
-      "en": "**Check a dated row and a page with a picture before moving the rest.** Using Notion’s file layout in US Pacific time, a March 4 loan came into AppFlowy as March 3 and stayed a day early on export. Nearby image files stayed stuck on “Loading image…” until we supplied their full paths."
+      "h": "bc6021549218",
+      "en": "**Check a deadline before moving your calendar.** In US Pacific time, AppFlowy read a March 4 loan as March 3 and kept that date when we exported it.\n\n**Keep the picture files.** Images stored beside Markdown pages stayed on “Loading image…” until we supplied their full paths."
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -447,8 +451,8 @@
       "en": "Not tested"
     },
     "gr:reviews/appflowy:Notion:Performance.s": {
-      "h": "18ebfc4a2429",
-      "en": "We timed AppFlowy and AFFiNE offline and without an account. Notion needs an account, so it wasn’t in that test."
+      "h": "4775826c9995",
+      "en": "We tried to time Notion against AFFiNE. With a 90,000-word page, too few jobs took long enough to compare. With 180,000 words of plain lines, AFFiNE didn’t finish opening the page within about five minutes in either of two tries."
     },
     "gr:reviews/appflowy:Notion:Performance.st": {
       "h": "51e3a01219f2",

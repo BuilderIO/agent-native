@@ -123,8 +123,8 @@
       "en": "Can you bring your ChatGPT history to Open WebUI?"
     },
     "rev:open-webui:compat.body": {
-      "h": "3acb5702a539",
-      "en": "Save pictures and attached files separately in either direction; another copy of Open WebUI can read an Open WebUI export."
+      "h": "63b3ad24c3fe",
+      "en": "**Save pictures and attached files separately** in either direction; another copy of Open WebUI can read an Open WebUI export."
     },
     "rev:open-webui:compat.evidence": {
       "h": "18a753992f16",

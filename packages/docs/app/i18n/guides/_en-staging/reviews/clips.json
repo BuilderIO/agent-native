@@ -31,8 +31,8 @@
       "en": "You can trim and split recordings on the timeline for free. Storage and AI features can cost extra."
     },
     "rev:clips:snag": {
-      "h": "026eb110208c",
-      "en": "We found no dedicated Clips phone app for screen recording; its release notes only describe recording camera video in the Agent-Native mobile app."
+      "h": "68c930ef2121",
+      "en": "We found no Clips phone app for recording your screen."
     },
     "rev:clips:comparison": {
       "h": "5697d03daef4",
@@ -47,16 +47,16 @@
       "en": "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim.** Record a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch."
     },
     "rev:clips:feedback": {
-      "h": "b18a2b1e3642",
-      "en": "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We haven’t used a Loom account or checked its price list ourselves. We make Agent-Native Clips, and used its public documentation and code."
+      "h": "431275d8832f",
+      "en": "One person who keeps recordings in their own Amazon S3 storage reported that none of them would play. If you plan to use your own storage, test playback before you share a link."
     },
     "rev:clips:desc": {
       "h": "9c467c9094e0",
       "en": "Agent-Native Clips lets you trim screen recordings for free. See when it’s worth setting up your own storage and when to stick with Loom."
     },
     "rev:clips:v.intro": {
-      "h": "c86a92e5a07f",
-      "en": "Agent-Native Clips records your screen and creates a shareable page with comments and reactions. **You can trim recordings and add passwords for free, but you have to connect storage for your videos yourself.** We make Agent-Native Clips; this review covers the beta based on its documentation and public code."
+      "h": "d537017a8d6c",
+      "en": "Agent-Native Clips records your screen and gives you a page to share, with comments and reactions. **It’s a good fit if you only pay Loom to trim or add passwords**, because both are free here.\n\nYou have to connect storage for your videos yourself, and it’s still in beta. We make Agent-Native Clips."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -66,27 +66,51 @@
       "h": "45f0e7acbe5e",
       "en": "**You choose where to keep your recordings.** Connect Builder.io, which has a free tier, or use your own storage, such as Amazon S3."
     },
+    "rev:clips:v.good[2]": {
+      "h": "1fe42c365ff7",
+      "en": "**Feedback stays next to the video.** People can comment at a particular moment, and you can mark each comment as resolved."
+    },
     "rev:clips:v.bad[0]": {
       "h": "4ad74d62a088",
       "en": "**New recordings are public by default** unless an admin changes the setting. You can limit a video to your team or make it private."
+    },
+    "rev:clips:v.bad[1]": {
+      "h": "e7740de70be2",
+      "en": "**You can’t record your phone’s screen.** We found no Clips phone app for that, so keep Loom for phone demos."
+    },
+    "rev:clips:v.bad[2]": {
+      "h": "58cfa46d2bf7",
+      "en": "**Transcripts aren’t as simple as in Loom.** Clips tries to make them on your device and may need AI credits when that fails."
     },
     "rev:clips:win.alt": {
       "h": "45fe5ce1736e",
       "en": "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it"
     },
     "rev:clips:method[0][0]": {
+      "h": "64a12552fa96",
+      "en": "This review covers the beta, based on its public documentation and code. We make Agent-Native Clips."
+    },
+    "rev:clips:method[1][0]": {
+      "h": "d104d76a5777",
+      "en": "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We haven’t used a Loom account or checked its price list ourselves."
+    },
+    "rev:clips:method[2][0]": {
+      "h": "940250443e04",
+      "en": "Clips’ release notes describe recording camera video in the Agent-Native mobile app, but we found no Clips phone app for screen recording."
+    },
+    "rev:clips:method[3][0]": {
       "h": "393e5634c60f",
       "en": "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026."
     },
-    "rev:clips:method[1][0]": {
+    "rev:clips:method[4][0]": {
       "h": "371f8008b5c6",
       "en": "We haven’t graded Loom on Customization."
     },
-    "rev:clips:method[2][0]": {
-      "h": "67630964cf26",
-      "en": "We opened the 10 published MP4s in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. The picture width and height, the duration and three preview frames matched in every file."
+    "rev:clips:method[5][0]": {
+      "h": "26e3fa5b97ac",
+      "en": "We opened 10 MP4s published in Microsoft’s VS Code documentation in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. The picture width and height, the duration and three preview frames matched in every file."
     },
-    "rev:clips:method[3][0]": {
+    "rev:clips:method[6][0]": {
       "h": "be94bf11e28a",
       "en": "We didn’t test audio, uploads or Loom links."
     },
@@ -111,8 +135,8 @@
       "en": "Check whether an imported Loom link copied the MP4 into your storage or only embedded a player before removing anything from Loom."
     },
     "rev:clips:compat.table.caption": {
-      "h": "7bf5af2e74f3",
-      "en": "Clips’ beta file reader opened all 10 published screen recordings we tried. They were MP4s from Microsoft’s VS Code documentation, not from Loom. The Loom options above come from the documentation, and we haven’t tried them."
+      "h": "ac8742d4b2c9",
+      "en": "Clips opened the ordinary MP4 screen recordings we tried, but none came from Loom. The Loom options above come from the documentation, and we haven’t tried them."
     },
     "rev:clips:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -247,12 +271,12 @@
       "en": "Clips’ status in its public code"
     },
     "rev:clips:qa[2][0]": {
-      "h": "99d3674275a7",
-      "en": "Does Agent-Native Clips work on Windows and Linux?"
+      "h": "1d4322b3c4b3",
+      "en": "Can I use Agent-Native Clips on Linux?"
     },
     "rev:clips:qa[2][1]": {
-      "h": "1779914fabc9",
-      "en": "**Yes, Clips has desktop apps for both.** The Linux app can record your microphone but can’t capture the computer’s own sound."
+      "h": "3de46aded865",
+      "en": "**Yes, there’s a desktop app, as there is for Windows.** The Linux app can record your microphone but can’t capture the computer’s own sound."
     },
     "rev:clips:qa[2][2]": {
       "h": "d6780072b774",

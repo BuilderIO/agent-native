@@ -87,8 +87,8 @@
       "en": "Can you bring your Amplitude history to PostHog?"
     },
     "rev:posthog:compat.body": {
-      "h": "cc7ee3a8e90d",
-      "en": "Run both services side by side before you compare totals. PostHog’s guide says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ."
+      "h": "7aab3ea48625",
+      "en": "**Run both services side by side before you compare totals.** PostHog’s guide says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ."
     },
     "rev:posthog:compat.evidence": {
       "h": "68c27a499f3a",
@@ -138,18 +138,6 @@
       "h": "a9f5c4554728",
       "en": "Amplitude’s illustration of a conversion funnel from a welcome page to an upgrade."
     },
-    "rev:posthog:story:session-replay.heading": {
-      "h": "c283cfc4df55",
-      "en": "Can PostHog show me what went wrong?"
-    },
-    "rev:posthog:story:session-replay.body": {
-      "h": "ee256c0d9b32",
-      "en": "**Yes, but check what it records before you turn it on for customers.** A recording plays beside a timed list of events, so you can see what someone did just before an error.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.\n\nTry it on a test page with made-up data first."
-    },
-    "rev:posthog:story:session-replay.img[0].alt": {
-      "h": "302749f4e56e",
-      "en": "Amplitude’s illustration of a recorded checkout beside a timed list of events."
-    },
     "rev:posthog:story:experiments.heading": {
       "h": "ef58d47ad43e",
       "en": "Can PostHog test a change before everyone gets it?"
@@ -177,6 +165,30 @@
     "rev:posthog:story:experiments.b[1].t[2]": {
       "h": "a96572c6846b",
       "en": " offer the results chart only on Growth and Enterprise. Check which results you’ll see before you move a test."
+    },
+    "rev:posthog:story:experiments.b[2].t[0]": {
+      "h": "46f3f42f759a",
+      "en": "Our picture below is PostHog’s own results screen, running locally on made-up sample data: the original checkout converted at 25.00%, a one-step variant at 32.95% and an express variant at 29.55%. The figures illustrate the screen, not real shoppers."
+    },
+    "rev:posthog:story:experiments.b[3].img[0].alt": {
+      "h": "63c43b2b368f",
+      "en": "PostHog experiment results titled Checkout layouts (sample data), comparing the original checkout at 25.00% completed with a one-step variant at 32.95% and an express variant at 29.55%"
+    },
+    "rev:posthog:story:experiments.b[3].img[0].detail": {
+      "h": "fdc93ed38984",
+      "en": "Experiment results (sample data)"
+    },
+    "rev:posthog:story:session-replay.heading": {
+      "h": "c283cfc4df55",
+      "en": "Can PostHog show me what went wrong?"
+    },
+    "rev:posthog:story:session-replay.body": {
+      "h": "ee256c0d9b32",
+      "en": "**Yes, but check what it records before you turn it on for customers.** A recording plays beside a timed list of events, so you can see what someone did just before an error.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.\n\nTry it on a test page with made-up data first."
+    },
+    "rev:posthog:story:session-replay.img[0].alt": {
+      "h": "302749f4e56e",
+      "en": "Amplitude’s illustration of a recorded checkout beside a timed list of events."
     },
     "rev:posthog:qa[0][0]": {
       "h": "659c9e3bff82",

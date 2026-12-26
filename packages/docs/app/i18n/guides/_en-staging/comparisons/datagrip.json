@@ -3,8 +3,8 @@
   "id": "datagrip",
   "units": {
     "alt:datagrip:lead": {
-      "h": "08289ab5f89d",
-      "en": "**DBeaver Community and DbGate Community let you query databases at work for free.** DataGrip needs a subscription for paid work, but it can show which queries a rename affects and write a script to bring two schemas into line."
+      "h": "e49e657492f9",
+      "en": "DBeaver Community and DbGate Community let you **query databases at work for free**. DataGrip needs a subscription for paid work, but it can show which queries a rename affects and write a script to bring two schemas into line."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
@@ -135,8 +135,8 @@
       "en": "DataGrip on saving changes"
     },
     "alt:datagrip:app:dbeaver.intro": {
-      "h": "5d7c59665283",
-      "en": "DBeaver Community is an open source database app you can use at work for free."
+      "h": "1b3edc007547",
+      "en": "DBeaver Community is a free, open source choice for writing SQL at work. You can trace a join in a diagram and check the cost of a query in a tree."
     },
     "alt:datagrip:app:dbeaver.slides[0].alt": {
       "h": "2f3552a6d774",
@@ -283,8 +283,8 @@
       "en": "DBeaver on toolbars"
     },
     "alt:datagrip:app:dbgate.intro": {
-      "h": "550d2a1b3eab",
-      "en": "DbGate Community is a free, open source database app for SQL databases and MongoDB."
+      "h": "07cbf14ea7a1",
+      "en": "DbGate Community is a free, open source choice if you work with both SQL and MongoDB. You can check the SQL behind your edits before you save."
     },
     "alt:datagrip:app:dbgate.slides[0].alt": {
       "h": "140c046e9d89",
@@ -311,8 +311,8 @@
       "en": "**It writes the join for you.** Insert SQL Join fills in the matching columns from the foreign key between your tables."
     },
     "alt:datagrip:app:dbgate.rev.bad[0]": {
-      "h": "e9cc4ba7bc23",
-      "en": "**Comparing databases needs Premium.** DbGate’s compare tool moved to its paid Premium edition, so checking two databases against each other costs extra."
+      "h": "5ea162fce1a8",
+      "en": "**Comparing databases costs extra.** DbGate reserves its comparison tool for Premium."
     },
     "alt:datagrip:app:dbgate.rev.bad[1]": {
       "h": "a99ab7185767",
@@ -438,9 +438,13 @@
       "h": "ab3c65b66ab1",
       "en": "We haven’t checked whether DbGate can import DataGrip connections. Have your server addresses, user names and passwords handy."
     },
+    "cmp:datagrip:gridIntro": {
+      "h": "bc727812688a",
+      "en": "**DbGate includes MongoDB for free.** DBeaver gives you a visual query plan. Keep DataGrip for renaming a column across saved queries."
+    },
     "cmp:datagrip:takeaway": {
-      "h": "683c7cf8068c",
-      "en": "**Switch to DBeaver** if you use many kinds of database at work and want one free app.\n\n**Switch to DbGate** if MongoDB at work is the gap DBeaver leaves.\n\n**Stay with DataGrip** if you write complex SQL for most of the day. Its completion, safe renaming and comparisons are the parts the free apps don’t match together. Stay, too, if you only use it for personal projects, where it is already free."
+      "h": "41fa3e6bcf32",
+      "en": "Switch to DBeaver if you use many kinds of database at work and want one free app.\n\nSwitch to DbGate if MongoDB at work is the gap DBeaver leaves.\n\nStay with DataGrip if you write complex SQL for most of the day. **Its completion, safe renaming and comparisons are the parts the free apps don’t match together.** Stay, too, if you only use it for personal projects, where it is already free."
     },
     "cmp:datagrip:method": {
       "h": "4a2958369d36",
@@ -623,8 +627,8 @@
       "en": "Hacker News, 2025"
     },
     "cmp:datagrip:trial.summary": {
-      "h": "d92dfbd07c60",
-      "en": "On PostgreSQL, DBeaver saved about 16 seconds exporting two million rows to CSV. DataGrip saved about 19 seconds loading 50,000 rows for browsing."
+      "h": "6b332f63fff5",
+      "en": "**DataGrip was faster for browsing, DBeaver for exports.** DataGrip showed a large PostgreSQL result about 19 seconds sooner. DBeaver finished the large CSV export about 16 seconds sooner."
     },
     "cmp:datagrip:trial.method": {
       "h": "c2bfb1d13724",

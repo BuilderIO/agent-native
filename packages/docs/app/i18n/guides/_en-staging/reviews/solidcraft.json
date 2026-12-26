@@ -19,8 +19,8 @@
       "en": "SolidCraft documents tools for designing parts to print. Its own sketches can be revised, while a STEP copy from SOLIDWORKS leaves sketches and mates behind."
     },
     "rev:solidcraft:headline": {
-      "h": "09dd4a29f2a6",
-      "en": "How familiar will SolidCraft feel if I use SOLIDWORKS?"
+      "h": "0f5dec6a7649",
+      "en": "Will SolidCraft feel familiar after SOLIDWORKS?"
     },
     "rev:solidcraft:body": {
       "h": "cc52b53715b5",
@@ -39,8 +39,8 @@
       "en": "Features"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "c1cdef9eab47",
-      "en": "**SolidCraft includes a workspace for rendering your model.** In SOLIDWORKS you need Professional or Premium for Visualize."
+      "h": "2c009763ecfa",
+      "en": "**SolidCraft says you can render a model in the same app.** In SOLIDWORKS you need Professional or Premium for Visualize."
     },
     "rev:solidcraft:takeaway": {
       "h": "efaf5797362c",
@@ -59,16 +59,16 @@
       "en": "**SolidCraft is a free 3D design app for people who want to sketch a part, adjust its dimensions and print it.** Keep SOLIDWORKS if you need to change a supplier’s original sketches or the way parts move together."
     },
     "rev:solidcraft:v.good[0]": {
-      "h": "72ccd5682e22",
-      "en": "**Use your own slicer.** SolidCraft can export STL and 3MF files."
+      "h": "4d19ae83a952",
+      "en": "**Use your own slicer.** SolidCraft says you can export STL and 3MF files."
     },
     "rev:solidcraft:v.good[1]": {
-      "h": "3e0279788b70",
-      "en": "**Give the shop a drawing.** Put several views of a part and their dimensions on one sheet."
+      "h": "18c6d1d86194",
+      "en": "**Give the shop a drawing.** SolidCraft says a sheet can show several views of a part with dimensions."
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "e4b20d700b60",
-      "en": "**Users report making parts with AI.** The desktop chat works with Claude Code and Codex."
+      "h": "10e6ecb6b1b4",
+      "en": "**Users report making parts with AI.** SolidCraft says its desktop chat works with Claude Code and Codex."
     },
     "rev:solidcraft:v.bad[0]": {
       "h": "de24b302cd43",
@@ -83,8 +83,8 @@
       "en": "**You’ll need another tool for milling.** SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists machining on its roadmap."
     },
     "rev:solidcraft:perf": {
-      "h": "7f773333251b",
-      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
+      "h": "1871b17d10b2",
+      "en": "**SolidCraft saved the most time when opening a large model.** The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "164f69e45d8c",
@@ -167,8 +167,8 @@
       "en": "In Agent-Native, ⌘S saves inside SolidCraft, so use Download design to keep a .sc file on your Mac. The solid body was still there when we reopened our file."
     },
     "rev:solidcraft:story:revise-a-part.heading": {
-      "h": "2deda87f9f81",
-      "en": "How much can I change without redrawing a part?"
+      "h": "7a39147eb2f0",
+      "en": "Can I revise a part without redrawing it?"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
       "h": "b7e291444a56",
@@ -190,9 +190,25 @@
       "h": "9f1c0635469c",
       "en": "**With an assembly, check how the parts move together.** A STEP copy gives you the shapes without the sketches or mates, so unlock the parts and add joints wherever they should slide or turn."
     },
+    "rev:solidcraft:story:inspect-a-section.heading": {
+      "h": "ea11a31f849f",
+      "en": "Can I see inside a part before I print it?"
+    },
+    "rev:solidcraft:story:inspect-a-section.b[0].t[0]": {
+      "h": "6f1abf922503",
+      "en": "**Yes, a section view lets you inspect a slice through the part.** The stripes on this bearing plate show where the cut passes through solid material."
+    },
+    "rev:solidcraft:story:inspect-a-section.b[1].img[0].alt": {
+      "h": "8606555ed4a1",
+      "en": "A section through a bearing plate in SolidCraft, with diagonal lines across the cut faces"
+    },
+    "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
+      "h": "66b9ce273cf1",
+      "en": "Use the cut to check how far a hole extends. To tell whether a bolt will fit, check the diameter too."
+    },
     "rev:solidcraft:story:build-with-ai.heading": {
-      "h": "75546da9a7de",
-      "en": "How much modeling can you hand to an AI assistant?"
+      "h": "a11990b422ad",
+      "en": "Can AI draft a part for me?"
     },
     "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
       "h": "88ce71a2ae47",
@@ -209,22 +225,6 @@
     "rev:solidcraft:story:build-with-ai.b[1].t[2]": {
       "h": "f5fcd4770774",
       "en": " lists Claude Code, Codex and local models and says you can undo a whole request. We haven’t tried the assistant ourselves, so check the dimensions before you make the part."
-    },
-    "rev:solidcraft:story:inspect-a-section.heading": {
-      "h": "ea11a31f849f",
-      "en": "Can I see inside a part before I print it?"
-    },
-    "rev:solidcraft:story:inspect-a-section.b[0].t[0]": {
-      "h": "6f1abf922503",
-      "en": "**Yes, a section view lets you inspect a slice through the part.** The stripes on this bearing plate show where the cut passes through solid material."
-    },
-    "rev:solidcraft:story:inspect-a-section.b[1].img[0].alt": {
-      "h": "8606555ed4a1",
-      "en": "A section through a bearing plate in SolidCraft, with diagonal lines across the cut faces"
-    },
-    "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
-      "h": "66b9ce273cf1",
-      "en": "Use the cut to check how far a hole extends. To tell whether a bolt will fit, check the diameter too."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
@@ -247,8 +247,8 @@
       "en": " says sending the part straight to a slicer on your computer requires the desktop app. EasyPrint uploads the part to an online slicer and needs a Printables sign-in."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "10ee8b45c687",
-      "en": "**Choose the parts you want to print together.** Only the selected body goes into this 3MF file, so select the other pieces too if you want them on the same print bed."
+      "h": "c27595a06b7c",
+      "en": "**The panel shows one body selected.** If you want several pieces on the same print bed, check the selection before exporting."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -263,8 +263,8 @@
       "en": "Can I lose work in SolidCraft’s web version?"
     },
     "rev:solidcraft:qa[0][1]": {
-      "h": "e349ed57f190",
-      "en": "**Clearing site data can delete designs saved in Firefox and Safari.** Even if you turn on the setting to keep unsaved work in the browser, use Download design to keep a separate copy."
+      "h": "ec31071ade1f",
+      "en": "**Clearing site data can delete designs saved in Firefox and Safari.** SolidCraft says a setting can keep unsaved work in the browser. Use Download design for a separate copy."
     },
     "rev:solidcraft:qa[0][2]": {
       "h": "95d7b493677c",
@@ -403,8 +403,8 @@
       "en": "SOLIDWORKS includes basic milling with a subscription and sells more advanced machining separately. SolidCraft lists machining as planned."
     },
     "rev:solidcraft:note:product-renders": {
-      "h": "9dcb8a6c8500",
-      "en": "SOLIDWORKS includes Visualize with Professional and Premium, not with the Standard plan. SolidCraft includes the Render workspace."
+      "h": "d31bd4a9e8b4",
+      "en": "SOLIDWORKS includes Visualize with Professional and Premium, not with the Standard plan. SolidCraft describes a built-in Render workspace."
     },
     "rev:solidcraft:note:interference": {
       "h": "9d6428018cc1",
@@ -431,8 +431,8 @@
       "en": "Both make drawing sheets with several views and dimensions."
     },
     "rev:solidcraft:note:step-files": {
-      "h": "5c0745baf1fa",
-      "en": "SolidCraft can read and write STEP files. You can add features to an imported shape, but it lacks the original sketches and mates."
+      "h": "c6f13110a373",
+      "en": "SolidCraft says it can read and write STEP files. You can add features to an imported shape, but it lacks the original sketches and mates."
     },
     "rev:solidcraft:note:configurations": {
       "h": "74206ed3dcb4",
@@ -483,8 +483,8 @@
       "en": "Needs the Premium plan."
     },
     "orig:solidworks:perf.summary": {
-      "h": "7f773333251b",
-      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
+      "h": "1871b17d10b2",
+      "en": "**SolidCraft saved the most time when opening a large model.** The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -495,8 +495,8 @@
       "en": "We timed FreeCAD 26.3.0 and the SolidCraft 0.71.0 Mac app on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026, with the same file. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the practice pictures without seeing the times. After every export we opened the file again and checked all 4,000 parts. The model is a 32.6 MB STEP file with 4,000 identical drilled plates, made by our own script. Opening runs from the last click in the import window until the whole model has finished appearing. Doubling the size adds up the waits after each click or key: until the enlarged preview shows, and after OK. In FreeCAD it also includes the wait for the scale fields after you confirm the origin. Exporting runs from the click on Save until the file is completely written. FreeCAD finished doubling the size about half a second sooner. Export took 0.7 seconds in SolidCraft and 1.4 in FreeCAD. We haven’t timed SOLIDWORKS."
     },
     "orig:solidworks:perf.limits": {
-      "h": "b22af1377972",
-      "en": "FreeCAD crashed once in four timed attempts, in the second step of doubling the size. We don’t know what caused the crash. Our test script may have played a part. We left that attempt out and repeated the round, and only the repeat counts. In an earlier try that we didn’t time, FreeCAD also crashed when we clicked OK to scale a model. Separately, in other tries we didn’t time, macOS said “FreeCAD quit unexpectedly” after we had quit it normally. When we had exported a file first, the file was already complete. Without any one round, FreeCAD gets 42.2 to 42.6 and SolidCraft 96.6 to 97.5. No letter changes. SolidCraft had already done part of the export before our clock started, while its export window was open. With that work added for both apps, the grades and the fastest app in each job stay the same (FreeCAD 45.6, SolidCraft 97.5). Added for only one of the two apps, FreeCAD would get 40.8 to 47.4, still a D. In two steps of FreeCAD’s practice the reader saw the finished picture earlier than our clock, by 0.46 seconds in opening and 0.16 seconds in doubling the size. With that taken off, FreeCAD gets 43.3 and SolidCraft 96.4. No letter changes. SolidCraft kept using about 14% of one processor core while it waited in its Open window. We raised the limit for that kind of background work for both apps before any counted round. Where the enlarged model ends up differs: FreeCAD scales around the origin, SolidCraft around the middle of the model. The size is the same. We stopped or set aside twelve other attempts before scoring, none because of a fault in either app."
+      "h": "549e344e3655",
+      "en": "FreeCAD crashed once in four timed attempts, in the second step of doubling the size. We don’t know what caused the crash. Our test script may have played a part. We left that attempt out and repeated the round, and only the repeat counts. In an earlier try that we didn’t time, FreeCAD also crashed when we clicked OK to scale a model. Separately, in other tries we didn’t time, macOS said “FreeCAD quit unexpectedly” after we had quit it normally. When we had exported a file first, the file was already complete. SolidCraft had already done part of the export before our clock started, while its export window was open. With that work added for both apps, the grades and the fastest app in each job stay the same (FreeCAD 45.6, SolidCraft 97.5). Added for only one of the two apps, FreeCAD would get 40.8 to 47.4, still a D. In two steps of FreeCAD’s practice the reader saw the finished picture earlier than our clock, by 0.46 seconds in opening and 0.16 seconds in doubling the size. With that taken off, FreeCAD gets 43.3 and SolidCraft 96.4. No letter changes. SolidCraft kept using about 14% of one processor core while it waited in its Open window. We raised the limit for that kind of background work for both apps before any counted round. Where the enlarged model ends up differs: FreeCAD scales around the origin, SolidCraft around the middle of the model. The size is the same. We stopped or set aside twelve other attempts before scoring, none because of a fault in either app."
     },
     "orig:solidworks:perf.evidence": {
       "h": "807d499e54d6",

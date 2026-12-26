@@ -39,8 +39,8 @@
       "en": "Features"
     },
     "rev:musescore:tradeoff": {
-      "h": "188be9c5075d",
-      "en": "**You can write for a full orchestra and export the players’ parts for free.** Avid’s reference guide lists a limit of eight staves for Sibelius First.\n\nThe advantage of Sibelius Ultimate comes at print time. It can place page breaks at rests.\n\nIn MuseScore Studio the Check page turns mod shows you where to look, and you move the breaks yourself."
+      "h": "1c04b8872e48",
+      "en": "**You can write for a full orchestra and export the players’ parts for free.** The free Sibelius stops at eight staves.\n\nThe advantage of Sibelius Ultimate comes at print time. It can place page breaks at rests.\n\nIn MuseScore Studio the Check page turns mod shows you where to look, and you move the breaks yourself."
     },
     "rev:musescore:takeaway": {
       "h": "18a5de9c5364",
@@ -51,8 +51,8 @@
       "en": "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See how to move a Sibelius score and what to check before printing."
     },
     "rev:musescore:v.intro": {
-      "h": "b2d9b2e1d58c",
-      "en": "MuseScore Studio is free even for a full orchestra, and you can prepare each player’s part from the same score. To bring a Sibelius score across, you’ll need a MusicXML export."
+      "h": "1cbc403b71aa",
+      "en": "MuseScore Studio is a free app for writing sheet music, from a song to a full orchestral score. **It’s a good choice if you teach, arrange or write for a group**, because linked parts and printing cost nothing at any size.\n\nStay with Sibelius if a publisher expects its files or you need page turns placed for you. To bring a Sibelius score across, you’ll need a MusicXML export from a paid edition."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -87,14 +87,22 @@
       "en": "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "ec90e9fbe0df",
-      "en": "**MuseScore Studio was much faster at all three jobs.** It opened our 240-measure score in 1.1 seconds, against 11.6 for LilyPond with Frescobaldi. Moving the whole score up a major third took 0.3 seconds against 13.5, and exporting it as MIDI 0.3 against 6.1. LilyPond works out every page again after a change, and that counts. We didn’t time Sibelius."
+      "h": "d5131903ea16",
+      "en": "**MuseScore Studio keeps up with you as you edit.** It opened a long score in about a second, and changed the key of the whole piece in about a third of a second.\n\nLilyPond works out every page again after a change. With the same score, the new key took more than ten seconds to appear, so expect a pause whenever you want to check a correction.\n\nShorter pieces may be quicker, but we didn’t time one. We didn’t time Sibelius."
     },
     "rev:musescore:method[0][0]": {
-      "h": "824fdd5eead9",
-      "en": "We opened 12 medieval scores exported from Sibelius 7.5.1 as MusicXML in MuseScore Studio 4.7.8 on Linux. We read the imported scores back as MusicXML and compared parts, measures, pitches, written rhythms and lyrics. We ignored rounding that left the written rhythm intact. We didn’t check layout, playback or sending edits back to Sibelius."
+      "h": "cc9d49790e90",
+      "en": "We opened 12 medieval scores exported from Sibelius 7.5.1 as MusicXML in MuseScore Studio 4.7.8 on Linux. We read the imported scores back as MusicXML and compared parts, measures, pitches, written rhythms and lyrics. We ignored rounding that left the written rhythm intact."
     },
     "rev:musescore:method[1][0]": {
+      "h": "bfbc7a9d9ba1",
+      "en": "Eight of the 12 matched. One score lost two lyric entries. MuseScore’s converter stopped on the other three. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one."
+    },
+    "rev:musescore:method[2][0]": {
+      "h": "cbebe3967d5b",
+      "en": "We didn’t check layout, playback or sending edits back to Sibelius."
+    },
+    "rev:musescore:method[3][0]": {
       "h": "86d10a2b192c",
       "en": "Sibelius is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
@@ -143,16 +151,16 @@
       "en": "No direct open"
     },
     "rev:musescore:compat.table.row[0].c[1]": {
-      "h": "b12674229856",
-      "en": "MuseScore Studio can’t open a .sib file directly. Export MusicXML from Sibelius Artist or Ultimate; Avid’s reference guide says Sibelius First can open MusicXML but can’t export it."
+      "h": "7438e7e23dbe",
+      "en": "Export MusicXML from Sibelius Artist or Ultimate first. Avid says the free edition, Sibelius First, can’t export it."
     },
     "rev:musescore:compat.table.row[1].c[0]": {
       "h": "5868a93f841a",
       "en": "8 of 12 scores matched"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "d03879f15fb4",
-      "en": "One score lost two lyric entries. MuseScore’s converter stopped on three other scores. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one. Compare lyrics with the original before rehearsal."
+      "h": "82741943c6a0",
+      "en": "One lost a few words, and three opened only when we ignored warnings, with some note lengths changed. Compare the notes and lyrics with the original before rehearsal."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -183,8 +191,8 @@
       "en": "Can MuseScore Studio fix bad page turns?"
     },
     "rev:musescore:story:page-turns.body": {
-      "h": "40377d2986e1",
-      "en": "**A mod can find them, but you move the breaks.** Run Check page turns on each player’s own part, not just the full score.\n\nJump to a flagged turn and move the break to a longer rest. Avid’s reference guide says Sibelius Ultimate can look for rests and place the breaks for you."
+      "h": "8ae28f73ce70",
+      "en": "**A mod can find them, but you move the breaks.** Run Check page turns on each player’s own part, not just the full score.\n\nJump to a flagged turn and move the break to a longer rest. Avid says Sibelius Ultimate can look for rests and place the breaks for you."
     },
     "rev:musescore:story:page-turns.img[0].alt": {
       "h": "467a86addeb2",
@@ -351,8 +359,8 @@
       "en": "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide."
     },
     "orig:sibelius:perf.summary": {
-      "h": "ec90e9fbe0df",
-      "en": "**MuseScore Studio was much faster at all three jobs.** It opened our 240-measure score in 1.1 seconds, against 11.6 for LilyPond with Frescobaldi. Moving the whole score up a major third took 0.3 seconds against 13.5, and exporting it as MIDI 0.3 against 6.1. LilyPond works out every page again after a change, and that counts. We didn’t time Sibelius."
+      "h": "d5131903ea16",
+      "en": "**MuseScore Studio keeps up with you as you edit.** It opened a long score in about a second, and changed the key of the whole piece in about a third of a second.\n\nLilyPond works out every page again after a change. With the same score, the new key took more than ten seconds to appear, so expect a pause whenever you want to check a correction.\n\nShorter pieces may be quicker, but we didn’t time one. We didn’t time Sibelius."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -363,8 +371,8 @@
       "en": "We timed MuseScore Studio 4.7.8 and LilyPond 2.24.3 with Frescobaldi 3.3.0 on December 26, 2026, on the same Linux machine (8 cores). Each app ran three rounds, alternating which app went first, after untimed practice passes, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Opening runs from the confirming input (Run in Frescobaldi’s MusicXML import, Return in MuseScore Studio’s open dialog) until the finished pages first appear in a screen recording and then stay unchanged for two seconds; those two seconds are not counted. Transposing runs from OK in the transpose dialog in both apps to the same screen end; in Frescobaldi the extra Engrave click after the rewrite is inside that time. Exporting as MIDI runs from the final click until the exported file stops changing. We checked the finished pages in every round and that every MIDI file held the same 7,680 transposed notes."
     },
     "orig:sibelius:perf.limits": {
-      "h": "7843d62e33da",
-      "en": "Transposing in Frescobaldi needs one more click (Engrave) before the new pages appear, and that click is inside the timed job. The screen was recorded during the first two jobs in both apps, which made engraving in Frescobaldi about 6% slower; without that effect its score would be 6.1, still a D. The letters stay the same without any one round. We timed this again because our first script had measured its own fixed pauses."
+      "h": "1604d52e925b",
+      "en": "Transposing in Frescobaldi needs one more click (Engrave) before the new pages appear, and that click is inside the timed job. The screen was recorded during the first two jobs in both apps, which made engraving in Frescobaldi about 6% slower; without that effect its score would be 6.1, still a D."
     },
     "orig:sibelius:perf.evidence": {
       "h": "807d499e54d6",

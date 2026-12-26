@@ -7,12 +7,12 @@
       "en": "Arc no longer opens websites on a Mac or Windows PC, but you may still have years of tabs on your computer. Can **Zen** or **Brave** bring back the way you worked?"
     },
     "alt:arc:overview": {
-      "h": "71eea09a638a",
-      "en": "Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but spaces come back as tab groups you rebuild yourself. **Arc’s own list of links is the fallback for both**, covering the tabs neither importer takes."
+      "h": "a3e0034bd980",
+      "en": "Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but **spaces come back as tab groups you rebuild yourself**. **Arc’s own list of links is the fallback for both**, covering the tabs neither importer takes."
     },
     "alt:arc:orig.intro": {
-      "h": "2e3f3c9a629e",
-      "en": "Arc put tabs in a sidebar and sorted them into spaces. **The Mac and Windows apps stopped working on December 22, 2026.**"
+      "h": "b01a337216a0",
+      "en": "Arc put tabs in a sidebar and sorted them into spaces. **The Mac and Windows apps have stopped working.**"
     },
     "alt:arc:orig.good": {
       "h": "8d45e3499570",
@@ -139,8 +139,8 @@
       "en": "An open source browser built on Firefox, with a sidebar, spaces and link previews that Arc users will recognize."
     },
     "alt:arc:app:zen.good": {
-      "h": "0a7441c86289",
-      "en": "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. You can give each space its own sign-ins and open a link over the page you’re reading."
+      "h": "ce90a2bcaae1",
+      "en": "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. Zen says you can give each space its own sign-ins and open a link over the page you’re reading."
     },
     "alt:arc:app:zen.bad": {
       "h": "76efd4044e10",
@@ -595,8 +595,8 @@
       "en": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "0392e07bbe1e",
-      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+      "h": "cbd5d6405dc1",
+      "en": "**Zen drew a page of thumbnails more than three times as fast** as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",

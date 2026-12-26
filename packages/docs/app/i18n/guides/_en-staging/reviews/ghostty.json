@@ -59,8 +59,8 @@
       "en": "Ghostty is a free terminal with tabs, split panes and search. See how it compares with Warp for everyday commands and team workflows."
     },
     "rev:ghostty:v.intro": {
-      "h": "de1c5d2aad50",
-      "en": "Ghostty suits people who already know their shell and want a terminal they can use right away. Warp offers more help writing commands and sharing the results with teammates."
+      "h": "1c9d5f94148f",
+      "en": "Ghostty suits **people who already know their shell** and want a terminal they can use right away. Warp offers more help writing commands and sharing the results with teammates."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -103,8 +103,8 @@
       "en": "Ghostty’s command palette open over a Git log, with split typed and matching actions listed"
     },
     "rev:ghostty:perf": {
-      "h": "d49a2e431c64",
-      "en": "Ghostty got through a huge server log in about a minute. Warp took over six minutes. Ghostty also finished the colored output and Japanese text sooner, all in full-screen mode without scrollback."
+      "h": "828dcdaa0b0b",
+      "en": "**Ghostty got through a huge server log in about a minute.** Warp took over six minutes. Ghostty also finished the colored output and Japanese text sooner, all in full-screen mode without scrollback."
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",
@@ -179,14 +179,18 @@
       "en": "Can Ghostty keep several jobs in view?"
     },
     "rev:ghostty:story:panes.b[0].t[0]": {
-      "h": "e0f00a733319",
-      "en": "Yes. A server, a log and a coding agent can sit side by side, and Ghostty dims the panes you aren’t typing in.\n\nSplit the window in any direction, drag a pane somewhere better and give each project its own tab. One person who runs up to 100 panes found leaving iTerm2 “much easier than I expected”."
+      "h": "8b9d5ea965a5",
+      "en": "Yes. A server, a log and a coding agent can sit side by side, and Ghostty dims the panes you aren’t typing in."
     },
-    "rev:ghostty:story:panes.b[1].img[0].alt": {
+    "rev:ghostty:story:panes.b[1].t[0]": {
+      "h": "f14471e4a19a",
+      "en": "Split the window in any direction, drag a pane somewhere better and give each project its own tab. One person who runs up to 100 panes found leaving iTerm2 “much easier than I expected”."
+    },
+    "rev:ghostty:story:panes.b[2].img[0].alt": {
       "h": "eda3fc157508",
       "en": "One Ghostty window with a Git log on the left, a list of changed files at the top right and git status below it"
     },
-    "rev:ghostty:story:panes.b[2].t[0]": {
+    "rev:ghostty:story:panes.b[3].t[0]": {
       "h": "79fae0ea32b0",
       "en": "**Getting them back after you quit takes a setting on a Mac, and isn’t possible on Linux.** On a Mac, set window-save-state to always and Ghostty restores your tabs and panes. Warp’s guide says it reopens tabs, panes and recent output by default."
     },
@@ -315,20 +319,28 @@
       "en": "Can Ghostty drop down over your other apps?"
     },
     "rev:ghostty:story:quick-terminal.b[0].t[0]": {
-      "h": "26e8edd736f7",
-      "en": "**Yes, and it’s handy if you only need a terminal for a moment.** Press a shortcut and it slides in at the edge of the screen. Run your command, press the shortcut again and it’s gone.\n\nGhostty calls this the quick terminal, and you choose the shortcut yourself in the settings file."
+      "h": "25ab9ee227d3",
+      "en": "**Yes, and it’s handy if you only need a terminal for a moment.** Press a shortcut and it slides in at the edge of the screen. Run your command, press the shortcut again and it’s gone."
     },
-    "rev:ghostty:story:quick-terminal.b[1].img[0].alt": {
+    "rev:ghostty:story:quick-terminal.b[1].t[0]": {
+      "h": "19e314dc33f5",
+      "en": "Ghostty calls this the quick terminal, and you choose the shortcut yourself in the settings file."
+    },
+    "rev:ghostty:story:quick-terminal.b[2].img[0].alt": {
       "h": "75a8264ba263",
       "en": "Ghostty’s quick terminal across the top of a Mac desktop, after three passing checks"
     },
-    "rev:ghostty:story:quick-terminal.b[1].img[0].detail": {
+    "rev:ghostty:story:quick-terminal.b[2].img[0].detail": {
       "h": "a08c3a8613d7",
       "en": "for Mac"
     },
-    "rev:ghostty:story:quick-terminal.b[2].t[0]": {
-      "h": "261fb5ca2511",
-      "en": "On Linux it depends on your desktop. Ghostty’s guide lists some Wayland desktops, including KDE, but it won’t work on GNOME or X11.\n\nWarp can do this too, with limits of its own on some Linux desktops."
+    "rev:ghostty:story:quick-terminal.b[3].t[0]": {
+      "h": "0c3df7621f57",
+      "en": "On Linux it depends on your desktop. Ghostty’s guide lists some Wayland desktops, including KDE, but it won’t work on GNOME or X11."
+    },
+    "rev:ghostty:story:quick-terminal.b[4].t[0]": {
+      "h": "0b016b2996cf",
+      "en": "Warp can do this too, with limits of its own on some Linux desktops."
     },
     "rev:ghostty:story:quick-terminal.credit[0]": {
       "h": "c707ee4ecc24",
@@ -347,18 +359,26 @@
       "en": "Do you have to edit a file to change Ghostty’s settings?"
     },
     "rev:ghostty:story:settings.b[0].t[0]": {
-      "h": "fff402a6d7ab",
-      "en": "For now, yes. A settings window is planned, but it isn’t here yet.\n\n**A change is usually one line**, such as a new font size. The slow part is finding the option’s name the first time.\n\nGhostty can print its own explanation of each one."
+      "h": "1d3808105feb",
+      "en": "For now, yes. A settings window is planned, but it isn’t here yet."
     },
-    "rev:ghostty:story:settings.b[1].img[0].alt": {
+    "rev:ghostty:story:settings.b[1].t[0]": {
+      "h": "85b8476c482f",
+      "en": "**A change is usually one line**, such as a new font size. The slow part is finding the option’s name the first time."
+    },
+    "rev:ghostty:story:settings.b[2].t[0]": {
+      "h": "03bf5e55a7f2",
+      "en": "Ghostty can print its own explanation of each one."
+    },
+    "rev:ghostty:story:settings.b[3].img[0].alt": {
       "h": "94ed09a4a371",
       "en": "A four-line Ghostty settings file, followed by Ghostty’s explanation of where the quick terminal can appear"
     },
-    "rev:ghostty:story:settings.b[1].img[0].detail": {
+    "rev:ghostty:story:settings.b[3].img[0].detail": {
       "h": "a08c3a8613d7",
       "en": "for Mac"
     },
-    "rev:ghostty:story:settings.b[2].t[0]": {
+    "rev:ghostty:story:settings.b[4].t[0]": {
       "h": "bfbc19b6f6b0",
       "en": "You may not need to change anything. Ghostty is meant to work with no settings at all, so use it for a few days before you start adjusting it."
     },
@@ -443,8 +463,8 @@
       "en": "for one terminal across Mac, Linux and Windows"
     },
     "orig:warp:perf.summary": {
-      "h": "d49a2e431c64",
-      "en": "Ghostty got through a huge server log in about a minute. Warp took over six minutes. Ghostty also finished the colored output and Japanese text sooner, all in full-screen mode without scrollback."
+      "h": "828dcdaa0b0b",
+      "en": "**Ghostty got through a huge server log in about a minute.** Warp took over six minutes. Ghostty also finished the colored output and Japanese text sooner, all in full-screen mode without scrollback."
     },
     "orig:warp:perf.scope": {
       "h": "57778abae4c2",

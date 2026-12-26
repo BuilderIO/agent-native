@@ -3,8 +3,8 @@
   "id": "manus",
   "units": {
     "alt:manus:lead": {
-      "h": "c7f0df7fbc61",
-      "en": "Manus says it can keep working on a research job in the cloud while your laptop is closed. **Hermes Agent** and **OpenClaw** run on a computer you choose, so you decide which machine stays on."
+      "h": "82fd755ea604",
+      "en": "Manus says it can keep working on a research job in the cloud while your laptop is closed. Hermes Agent and OpenClaw run on a computer you choose, so **you decide which machine stays on**."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
@@ -191,8 +191,8 @@
       "en": "OpenClaw chat with a table comparing the cost of Victoria and Vancouver and a later alert that fares dropped"
     },
     "alt:manus:app:openclaw.rev.intro": {
-      "h": "40a72f25bd17",
-      "en": "**OpenClaw can handle small recurring chores cheaply if you’re willing to tinker, though the Agent-Native edition leaves out the chat apps and schedules described below.**"
+      "h": "c7896c14db36",
+      "en": "OpenClaw can handle small recurring chores cheaply if you’re willing to tinker, though **the version Get installs leaves out its chat apps and schedules**."
     },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
@@ -215,8 +215,8 @@
       "en": "**Check its permissions before you start.** OpenClaw’s guide says even “Ask me” lets it change files in its working folder."
     },
     "alt:manus:app:openclaw.rev.bad[2]": {
-      "h": "5b729f52d06d",
-      "en": "**Big jobs can fall apart.** One person who gave up says it struggled with real work and needed too much tinkering. Another says it got muddled about its own scheduled tasks."
+      "h": "95b76e63fe87",
+      "en": "**Big jobs can fall apart.** One person who gave up says it struggled with real work and needed too much tinkering; another says it got muddled about its own scheduled tasks."
     },
     "alt:manus:app:openclaw.rev.q[0].text": {
       "h": "925ec93ae9ad",
@@ -247,8 +247,8 @@
       "en": "Can you keep track of what OpenClaw costs?"
     },
     "alt:manus:app:openclaw.rev.qa[0].a": {
-      "h": "e92385ac4e55",
-      "en": "**Roughly.** It can show an estimated cost under each reply when it knows the model’s price, which is a guide, not your bill. If you sign in with a plan you already pay for, you’ll usually see only how much text was used, counted in tokens."
+      "h": "5b1ecd4e51b3",
+      "en": "**Roughly.** It can show an estimated cost under each reply when it knows the model’s price, a guide rather than your bill; on a plan you already pay for, you’ll usually see only tokens used."
     },
     "alt:manus:app:openclaw.rev.qa[0].sources[0]": {
       "h": "b618dc1965b0",
@@ -295,8 +295,8 @@
       "en": "Hermes Agent on importing other agents"
     },
     "alt:manus:compat.table.takeaway": {
-      "h": "c5abef2727db",
-      "en": "Keep your own copies, and put self-run assistants on a machine that stays on."
+      "h": "bad8a2736b48",
+      "en": "Keep your own copies, and **put self-run assistants on a machine that stays on**."
     },
     "alt:manus:compat.table.caption": {
       "h": "9088ed47d731",
@@ -423,12 +423,12 @@
       "en": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "f2cb758a98ca",
-      "en": "Small daily chores and a memory they own. One person uses it for to-do lists and Chinese vocabulary, and “now it uses about 25¢ per week”. Another keeps it on an old MacBook for weekly summaries, and likes that you “send one message from my phone and it does something probably productive”."
+      "h": "04817b7a3843",
+      "en": "Small daily chores and a memory they own. One person uses it for to-do lists and Chinese vocabulary, and “now it uses about 25¢ per week”.\n\nAnother keeps it on an old MacBook for weekly summaries, and likes that you “send one message from my phone and it does something probably productive”."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "3b2ffa1c93ef",
-      "en": "Reliability and restraint. One person who gave up on it and on Hermes, a similar agent, says “it seems to fall apart when you give it any real work”. Of a first day with an expensive model, another says “it costs me ~$500”."
+      "h": "763de9dd0200",
+      "en": "Reliability and restraint. One person who gave up on it and on Hermes, a similar agent, says “it seems to fall apart when you give it any real work”.\n\nOf a first day with an expensive model, another says “it costs me ~$500”."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",

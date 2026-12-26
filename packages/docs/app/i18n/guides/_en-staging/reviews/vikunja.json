@@ -43,8 +43,8 @@
       "en": "Features"
     },
     "rev:vikunja:tradeoff": {
-      "h": "76afb9f0c33d",
-      "en": "Vikunja gives you unlimited projects, a timeline and tasks on your own server. You give up Todoist’s finished phone apps and its smarter repeating dates, and someone has to run the server or pay for hosting."
+      "h": "7b3f646e14f5",
+      "en": "Vikunja gives you **unlimited projects, a timeline and tasks on your own server**. You give up Todoist’s finished phone apps and its smarter repeating dates, and someone has to run the server or pay for hosting."
     },
     "rev:vikunja:takeaway": {
       "h": "8a8272ab4808",
@@ -186,6 +186,26 @@
       "h": "9d2c27d5eff0",
       "en": "Todoist’s plans"
     },
+    "rev:vikunja:story:running-vikunja.heading": {
+      "h": "db5b89b6c2bf",
+      "en": "How hard is it to run Vikunja yourself?"
+    },
+    "rev:vikunja:story:running-vikunja.body": {
+      "h": "6bbb5c368b1e",
+      "en": "**If your household relies on Vikunja, someone needs to keep the server online and up to date.** Vikunja’s guide says to back up both the database and the attached files.\n\nIf you’d rather leave that work to its maker, the hosted Family plan costs €10 a month for up to five people."
+    },
+    "rev:vikunja:story:running-vikunja.credit[0]": {
+      "h": "ca8e92035459",
+      "en": "Installing Vikunja"
+    },
+    "rev:vikunja:story:running-vikunja.credit[1]": {
+      "h": "6b4fc314ae7d",
+      "en": "What to back up"
+    },
+    "rev:vikunja:story:running-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "en": "Vikunja’s prices"
+    },
     "rev:vikunja:story:repeating-in-vikunja.heading": {
       "h": "1dc0d9748377",
       "en": "Can Vikunja repeat tasks and remind me?"
@@ -209,26 +229,6 @@
     "rev:vikunja:story:repeating-in-vikunja.credit[2]": {
       "h": "638bbc1fa3e2",
       "en": "Todoist’s reminders"
-    },
-    "rev:vikunja:story:running-vikunja.heading": {
-      "h": "db5b89b6c2bf",
-      "en": "How hard is it to run Vikunja yourself?"
-    },
-    "rev:vikunja:story:running-vikunja.body": {
-      "h": "6bbb5c368b1e",
-      "en": "**If your household relies on Vikunja, someone needs to keep the server online and up to date.** Vikunja’s guide says to back up both the database and the attached files.\n\nIf you’d rather leave that work to its maker, the hosted Family plan costs €10 a month for up to five people."
-    },
-    "rev:vikunja:story:running-vikunja.credit[0]": {
-      "h": "ca8e92035459",
-      "en": "Installing Vikunja"
-    },
-    "rev:vikunja:story:running-vikunja.credit[1]": {
-      "h": "6b4fc314ae7d",
-      "en": "What to back up"
-    },
-    "rev:vikunja:story:running-vikunja.credit[2]": {
-      "h": "30564db99b42",
-      "en": "Vikunja’s prices"
     },
     "rev:vikunja:qa[0][0]": {
       "h": "1bcd947f98c6",

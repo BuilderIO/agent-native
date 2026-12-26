@@ -131,8 +131,8 @@
       "en": "RustyFiles, what takes up the most space"
     },
     "rev:rustyfiles:perf": {
-      "h": "953fea3c63f7",
-      "en": "If you often zip big folders of ordinary files, RustyFiles is the clear pick: about 3 seconds where Finder and muCommander took more than 20. Use another tool if the ZIP has to keep linked files or programs working. Finder is the fastest at unpacking and only a few seconds behind RustyFiles at copying. muCommander took about 24 seconds to copy the folder, compared with Finder’s 13. It took about twice as long to unpack. We tested with a folder of 86,602 files, so that’s where you’d feel it."
+      "h": "a4a82cac0ab3",
+      "en": "If you often zip big folders of ordinary files, RustyFiles is the clear pick: about 3 seconds where Finder and muCommander took more than 20. **Use another tool if the ZIP has to keep linked files or programs working.** Finder is the fastest at unpacking and only a few seconds behind RustyFiles at copying. muCommander took about 24 seconds to copy the folder, compared with Finder’s 13. It took about twice as long to unpack. We tested with a folder of 86,602 files, so that’s where you’d feel it."
     },
     "rev:rustyfiles:method[0][0]": {
       "h": "539c116f48a2",
@@ -263,8 +263,12 @@
       "en": "two folders side by side"
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[1].t[0]": {
-      "h": "1872bd1eb4f5",
-      "en": "**Yes, and it’s the best reason to add it to a Mac.** Turn on the second pane and you can see where a file is going before you move it, without lining up two Finder windows. Drag it across, or send it to the other side from the menu.\n\nIf you copy the wrong thing, Undo takes it back."
+      "h": "bc01512ba884",
+      "en": "**Yes, and it’s the best reason to add it to a Mac.** Turn on the second pane and you can see where a file is going before you move it, without lining up two Finder windows. Drag it across, or send it to the other side from the menu."
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[2].t[0]": {
+      "h": "a359e77d4989",
+      "en": "If you copy the wrong thing, Undo takes it back."
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.credit[0]": {
       "h": "009f3361c346",
@@ -287,8 +291,12 @@
       "en": "**Yes, so you can check a big download before you unpack it.** Double-click a ZIP and look around as if it were a folder. RustyFiles’ public code shows it can also copy out a single file."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
-      "h": "309fd302f763",
-      "en": "**Use another tool to pack up an app or a code project.** A ZIP we made in RustyFiles left out a linked file without warning. A program in the archive wouldn’t run after unpacking.\n\nTest an unpacked copy of your own project before you hand it off."
+      "h": "cdccebc9f35a",
+      "en": "**Use another tool to pack up an app or a code project.** A ZIP we made in RustyFiles left out a linked file without warning. A program in the archive wouldn’t run after unpacking."
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
+      "h": "04ed03f7103f",
+      "en": "Test an unpacked copy of your own project before you hand it off."
     },
     "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
       "h": "63e2a395f52f",
@@ -475,8 +483,8 @@
       "en": "for a paid Mac file manager with two panes"
     },
     "orig:finder:perf.summary": {
-      "h": "953fea3c63f7",
-      "en": "If you often zip big folders of ordinary files, RustyFiles is the clear pick: about 3 seconds where Finder and muCommander took more than 20. Use another tool if the ZIP has to keep linked files or programs working. Finder is the fastest at unpacking and only a few seconds behind RustyFiles at copying. muCommander took about 24 seconds to copy the folder, compared with Finder’s 13. It took about twice as long to unpack. We tested with a folder of 86,602 files, so that’s where you’d feel it."
+      "h": "a4a82cac0ab3",
+      "en": "If you often zip big folders of ordinary files, RustyFiles is the clear pick: about 3 seconds where Finder and muCommander took more than 20. **Use another tool if the ZIP has to keep linked files or programs working.** Finder is the fastest at unpacking and only a few seconds behind RustyFiles at copying. muCommander took about 24 seconds to copy the folder, compared with Finder’s 13. It took about twice as long to unpack. We tested with a folder of 86,602 files, so that’s where you’d feel it."
     },
     "orig:finder:perf.scope": {
       "h": "ea8021da0b41",
@@ -487,8 +495,8 @@
       "en": "December 24 and 25, 2026 · We timed Finder on macOS 26.6.2 and RustyFiles 1.3.0 on December 24, five rounds each, and muCommander 1.6.2 on December 25, three rounds, on M4 Mac minis with 10 cores and 16 GB of memory. A script clicked the controls. We measured from mouse release to the last file written. We tested Finder and RustyFiles on one Mac mini and muCommander on another of the same model, on consecutive days, all with macOS 26.6.2. When we repeated Finder’s test on a second Mac of the same model, it was 5 to 9% faster in every job. Finder’s grade is close: leaving out round 2 or round 4 would make it a D instead of a C, and the scores without single rounds run from 49.1 to 54.5. The other two grades would stay the same even with a 20% difference in Finder’s times. We made the ZIP to unpack with the Mac’s own zip command. For muCommander we packed it again, with the same contents and different timestamps. The folder is the source code of Linux 6.12: 86,602 files in 5,758 folders, 1.48 GB. This folder has far more small files than most people transfer at once. For copying, we dragged it to an empty second disk image and timed from letting go of the folder. For compressing, we timed from Finder’s Compress command, RustyFiles’ Compress to ZIP or muCommander’s Pack button. For unpacking, we timed from Finder’s Open, RustyFiles’ Extract smartly or muCommander’s Unpack button. Timing ended at the last file write. Setting up, moving through menus and checking the finished files aren’t in the times. Our window checks ran in all three tests, but we didn’t record how much time they took. We repeated the first unpack for Finder and RustyFiles because other programs used different amounts of processor time. Finder went first in rounds 1, 3 and 5. In round 1, during Finder’s turn other programs used 17.2% of the Mac, and during RustyFiles’ turn 4.0%. RustyFiles’ five times for compressing ranged from 2.6 to 5.9 seconds. We don’t know why. In rounds 1 and 2, both apps also took longer to unpack than in the later rounds. For the first unpack, we used the repeat for both apps. Each time shown is the middle one of the accepted rounds."
     },
     "orig:finder:perf.limits": {
-      "h": "1558050f5249",
-      "en": "We checked names, sizes, contents and executable marks. We didn’t compare dates, other permissions or extended attributes. Finder was already running. RustyFiles was started fresh each round, signed out, with default settings and its update check off. Finder’s time for unpacking includes starting Archive Utility. RustyFiles needs one more menu step to unpack. Menus aren’t counted for either app."
+      "h": "9a25af558830",
+      "en": "We checked names, sizes, contents and executable marks. We didn’t compare dates, other permissions or extended attributes. Finder was already running. RustyFiles was started fresh each round, signed out, with default settings and its update check off. Finder’s time for unpacking includes starting Archive Utility. RustyFiles needs one more menu step to unpack. Menus aren’t counted for either app. In a separate check, all ten file copies we tried in muCommander stopped partway; we don’t know why, so we haven’t graded it."
     },
     "orig:finder:perf.evidence": {
       "h": "de8f07005af5",

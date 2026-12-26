@@ -43,8 +43,8 @@
       "en": "Features"
     },
     "rev:marktext:tradeoff": {
-      "h": "983e7611dd9d",
-      "en": "MarkText costs nothing, gives you Typora’s way of writing and can open several folders in one window, but a Mac’s check rejected its download while accepting Typora.\n\nMarkText also sometimes changes text or spacing outside the part you edited."
+      "h": "eddd05d701c4",
+      "en": "MarkText costs nothing, gives you Typora’s way of writing and **can open several folders in one window**, but a Mac’s check rejected its download while accepting Typora.\n\nMarkText also sometimes changes text or spacing outside the part you edited."
     },
     "rev:marktext:takeaway": {
       "h": "018f54fbd7bb",

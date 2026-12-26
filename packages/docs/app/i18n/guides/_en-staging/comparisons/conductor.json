@@ -3,8 +3,8 @@
   "id": "conductor",
   "units": {
     "alt:conductor:lead": {
-      "h": "f12c95b6b213",
-      "en": "**Conductor** gives each coding task a separate copy of your project. **Emdash** does that automatically for free on Mac, Windows and Linux, and **T3 Code** offers separate worktrees as an option. Working with your laptop closed needs Conductor’s paid Cloud plan; the free apps need a computer of your own that stays on."
+      "h": "52dcf5ed2111",
+      "en": "**Conductor** gives each coding task a separate copy of your project. **Emdash** does that automatically for free on Mac, Windows and Linux, and **T3 Code** offers separate worktrees as an option. Working with your laptop closed needs Conductor’s paid Cloud plan; **the free apps need a computer of your own that stays on**."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

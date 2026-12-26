@@ -167,8 +167,8 @@
       "en": "Shown with our Unanswered questions mod."
     },
     "alt:superhuman:app:mail.rev.intro": {
-      "h": "47894e720982",
-      "en": "**This page covers the newer Agent-Native Mail web app, separate from the older open-source version; treat it as an early alpha to try, not yet a full Superhuman replacement.**"
+      "h": "ee6361c225a5",
+      "en": "**This covers the newer web app, separate from the older open-source version: an early alpha to try beside Superhuman, not yet a replacement.**"
     },
     "alt:superhuman:app:mail.rev.good[0]": {
       "h": "87e25ea5e175",
@@ -203,8 +203,8 @@
       "en": "Can you cut off its access to your Gmail later?"
     },
     "alt:superhuman:app:mail.rev.qa[1].a": {
-      "h": "ecbfb1f87361",
-      "en": "**Yes, but that alone doesn’t erase anything.** Open your Google Account, find it in the list of linked apps and choose Remove access, which stops it reading your mail. Anything it has already stored stays until you ask for it to be deleted, and the privacy policy says how."
+      "h": "6c1883b90430",
+      "en": "**Yes, but that alone doesn’t erase anything.** Open your Google Account, find it in linked apps and remove access to stop it reading your mail; stored data stays until you ask for deletion, as the privacy policy describes."
     },
     "alt:superhuman:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -223,8 +223,8 @@
       "en": "Agent-Native Mail pictures: shown with our Priority Inbox and Unanswered questions mods."
     },
     "cmp:superhuman:takeaway": {
-      "h": "6dabae77975e",
-      "en": "**Try Thunderbird first if you want a free desktop inbox.** Keep Superhuman if you rely on its keyboard routine or read receipts. **Try Agent-Native Mail alongside Thunderbird or Superhuman if you use Gmail and want a free web inbox.**"
+      "h": "189a023a2816",
+      "en": "**Try Thunderbird first if you want a free desktop inbox.** Keep Superhuman if you rely on its keyboard routine or read receipts.\n\n**Try Agent-Native Mail alongside Thunderbird or Superhuman if you use Gmail and want a free web inbox.**"
     },
     "cmp:superhuman:method": {
       "h": "577fe5f19335",

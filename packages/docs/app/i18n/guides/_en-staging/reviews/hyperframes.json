@@ -27,24 +27,24 @@
       "en": "**Expect to learn a new way of working, unless you already build web pages.** There’s a preview and a timeline, but the web page behind them is the real project.\n\nIf you don’t know HTML, an AI agent can make the changes.\n\n**HyperFrames fits videos you make again and again.** Compositing work stays in After Effects."
     },
     "rev:hyperframes:result": {
-      "h": "930031311415",
-      "en": "**Plan to export from the command line.** That made MP4s in our tests.\n\nIn the editor you install with Get, both our MP4 exports failed on a Mac, because version 0.10.42 couldn’t find Chrome or download its own copy."
+      "h": "6fba847ebca0",
+      "en": "**Plan to export from the command line.** That made MP4s in our tests.\n\nIn the editor you install with Get, export failed on a Mac because it couldn’t find or download Chrome."
     },
     "rev:hyperframes:snag": {
-      "h": "02f1e55de487",
-      "en": "For command-line exports, HyperFrames lists FFmpeg and a browser as requirements."
+      "h": "a07f09ea3ec8",
+      "en": "You’ll also need FFmpeg and a browser for command-line exports. If you’ve never used a terminal, ask an AI agent to set them up."
     },
     "rev:hyperframes:comparison": {
       "h": "5697d03daef4",
       "en": "Features"
     },
     "rev:hyperframes:tradeoff": {
-      "h": "71db1c371ec0",
-      "en": "HyperFrames animates web graphics, including 3D scenes.\n\n**It has no green-screen keyer, no After Effects expressions and no way to open an .aep**, and we found tools for hands and faces but no general motion tracker. For compositing, it’s the wrong tool."
+      "h": "d77eb897d4be",
+      "en": "HyperFrames animates web graphics, including 3D scenes.\n\n**It has no green-screen keyer, no After Effects expressions and no way to open an .aep.** It can follow a hand or find a face, but not track anything you pick, so do your compositing elsewhere."
     },
     "rev:hyperframes:takeaway": {
-      "h": "60559feaf7d5",
-      "en": "**Choose HyperFrames if you keep making the same video with new words or numbers, or you already work with a coding agent.** Weekly charts, product updates and personalized intros suit it perfectly.\n\nStay with After Effects for one-off pieces you shape by hand and eye, and for anything with green screen or real compositing."
+      "h": "d5050dfadb4d",
+      "en": "**Choose HyperFrames if you keep making the same video with new words or numbers, or you already work with a coding agent.** Weekly charts, product updates and personalized intros suit it well.\n\nStay with After Effects for one-off pieces you shape by hand and eye, and for anything with green screen or real compositing."
     },
     "rev:hyperframes:feedback": {
       "h": "f511cfc824df",
@@ -55,8 +55,8 @@
       "en": "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Keep After Effects for compositing and .aep projects."
     },
     "rev:hyperframes:v.intro": {
-      "h": "a787fdabcfa8",
-      "en": "HyperFrames treats a video as a web page that you write, or describe to an AI agent, and turns it into a finished movie. If you’ve ever built a website, that will feel natural, but after years of dragging layers around it’ll feel like starting over."
+      "h": "9e49e4c11a63",
+      "en": "HyperFrames turns web pages into finished videos. **Choose it if you make the same kind of video again and again**, such as a weekly chart or a personal intro, and want a new version just by changing the words or numbers.\n\nYou write the page or describe it to an AI agent. If you shape each shot by hand on a timeline, or work with green screen, stay with After Effects."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "6bb52864095d",
@@ -87,8 +87,8 @@
       "en": "After Effects is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
     "rev:hyperframes:method[1][0]": {
-      "h": "cc77dc768b43",
-      "en": "We checked HyperFrames features against its documentation and source code. We rendered short MP4s with its command-line tool and tried MP4 export twice in the editor Get installs, version 0.10.42, on a Mac."
+      "h": "6b3274f4ce67",
+      "en": "We checked HyperFrames features against its documentation and source code. We rendered short MP4s with its command-line tool and tried MP4 export twice in the editor Get installs, version 0.10.42, on a Mac. Both tries failed because it couldn’t find Chrome or download its own copy."
     },
     "rev:hyperframes:method[2][0]": {
       "h": "445d9fc880a4",
@@ -131,8 +131,8 @@
       "en": "Cannot open"
     },
     "rev:hyperframes:compat.table.row[0].c[1]": {
-      "h": "1566a384337e",
-      "en": "HyperFrames 0.10.42, the command-line version and the Studio editor it opens, cannot open an After Effects project. On Ubuntu 24.04.5 we scanned its 762 installed files and found no .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. Render what you want to keep in After Effects and place it in HyperFrames as footage, or rebuild the animation as a page."
+      "h": "548fa44c489e",
+      "en": "HyperFrames takes video, images, audio and fonts. Render what you want to keep in After Effects and place it in HyperFrames as footage, or rebuild the animation as a page."
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
       "h": "51e3a01219f2",
@@ -147,8 +147,8 @@
       "en": "Works; editor export failed"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "2a4f82cdfd49",
-      "en": "You’ll need FFmpeg and a browser. Both MP4 exports failed on a Mac in the editor you install with Get, version 0.10.42."
+      "h": "c57328db7d8b",
+      "en": "You’ll need FFmpeg and a browser. Export failed on a Mac in the editor you install with Get."
     },
     "rev:hyperframes:story:your-footage.heading": {
       "h": "0eda39791898",
@@ -219,8 +219,8 @@
       "en": "Can you change a title without touching the code?"
     },
     "rev:hyperframes:story:without-code.b[0].t[0]": {
-      "h": "f46c7b237121",
-      "en": "Yes, for simple changes."
+      "h": "21bce795a85c",
+      "en": "Yes, for simple changes to words and type."
     },
     "rev:hyperframes:story:without-code.b[1].t[0]": {
       "h": "02e68a98dc46",
@@ -339,8 +339,8 @@
       "en": "HyperFrames uses Three.js for camera moves."
     },
     "rev:hyperframes:note:mp4": {
-      "h": "909545cca98d",
-      "en": "HyperFrames made MP4s from the command line. In the editor you install with Get, both our MP4 exports failed on a Mac because version 0.10.42 couldn’t find Chrome or download its own copy."
+      "h": "db958a88a54d",
+      "en": "HyperFrames made MP4s from the command line. In the editor you install with Get, export failed on a Mac because it couldn’t find or download Chrome."
     },
     "rev:hyperframes:note:presets": {
       "h": "213417d0e1a0",

@@ -3,8 +3,8 @@
   "id": "tableplus",
   "units": {
     "alt:tableplus:lead": {
-      "h": "d99fdc96ac8d",
-      "en": "**DBeaver Community and DbGate Community give you more room to work than free TablePlus.** You can keep two tables and the query that joins them open together, while free TablePlus stops at two tabs."
+      "h": "682af37a6eb6",
+      "en": "**Free TablePlus stops at two tabs.** DBeaver Community and DbGate Community let you keep two tables and the query that joins them open together."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -151,8 +151,8 @@
       "en": "TablePlus on database users"
     },
     "alt:tableplus:app:dbeaver.intro": {
-      "h": "5d7c59665283",
-      "en": "DBeaver Community is an open source database app you can use at work for free."
+      "h": "f5407c719d53",
+      "en": "DBeaver Community is a free, open source choice for keeping related queries and tables open together. If the table list feels crowded, DBeaver recommends Simple view."
     },
     "alt:tableplus:app:dbeaver.slides[0].alt": {
       "h": "2f3552a6d774",
@@ -255,8 +255,8 @@
       "en": "Can you make DBeaver less cluttered?"
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].a": {
-      "h": "b70bd97045a6",
-      "en": "**Yes, though it won’t be as spare as TablePlus.** DBeaver’s guide explains how to trim the database tree for each connection: right-click the database and choose Customize view, then Simple, and hide toolbar buttons you don’t need."
+      "h": "2e7fc03b82f9",
+      "en": "**Yes, though it won’t be as spare as TablePlus.** DBeaver’s guide recommends Simple view to shorten the database tree for each connection. You can also hide toolbar buttons separately."
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
       "h": "4bb9047b0474",
@@ -283,8 +283,8 @@
       "en": "TablePlus for iPhone and iPad"
     },
     "alt:tableplus:app:dbgate.intro": {
-      "h": "64b7c2d75f31",
-      "en": "DbGate Community is a free, open source database app for SQL databases, MongoDB and Redis."
+      "h": "07cbf14ea7a1",
+      "en": "DbGate Community is a free, open source choice if you work with both SQL and MongoDB. You can check the SQL behind your edits before you save."
     },
     "alt:tableplus:app:dbgate.slides[0].alt": {
       "h": "140c046e9d89",
@@ -319,8 +319,8 @@
       "en": "**There is no phone app.** DbGate runs on Mac, Windows and Linux only. A mobile web version is only planned, so keep TablePlus handy if you check a database from an iPhone."
     },
     "alt:tableplus:app:dbgate.rev.bad[2]": {
-      "h": "e9cc4ba7bc23",
-      "en": "**Comparing databases needs Premium.** DbGate’s compare tool moved to its paid Premium edition, so checking two databases against each other costs extra."
+      "h": "5ea162fce1a8",
+      "en": "**Comparing databases costs extra.** DbGate reserves its comparison tool for Premium."
     },
     "alt:tableplus:app:dbgate.rev.qa[0].q": {
       "h": "52d7ae7f7714",
@@ -434,9 +434,13 @@
       "h": "4cb990cdb5df",
       "en": "TablePlus picture: the bars don’t start at zero."
     },
+    "cmp:tableplus:gridIntro": {
+      "h": "cacfb875125b",
+      "en": "**Keep TablePlus for live dashboards.** Both free alternatives let you preview edits, but their charts cost extra."
+    },
     "cmp:tableplus:takeaway": {
-      "h": "089483dc2971",
-      "en": "**Switch to DBeaver** if you’ve outgrown TablePlus and need more depth.\n\n**Switch to DbGate** if you want MongoDB, Redis and a free diagram in one app, and you don’t need the iPhone app or live dashboards.\n\n**Stay with TablePlus** if you’ve already paid and it suits you, or if you use its iPhone app or rely on its dashboards."
+      "h": "3b6d173f958e",
+      "en": "Switch to DBeaver if you’ve outgrown TablePlus and need more depth.\n\n**Switch to DbGate if you want MongoDB, Redis and a free diagram in one app**, and you don’t need the iPhone app or live dashboards.\n\nStay with TablePlus if you’ve already paid and it suits you, or if you use its iPhone app or rely on its dashboards."
     },
     "cmp:tableplus:method": {
       "h": "4a2958369d36",
@@ -619,8 +623,8 @@
       "en": "Hacker News, 2025"
     },
     "cmp:tableplus:trial.summary": {
-      "h": "c6661f182e6a",
-      "en": "On MySQL, TablePlus loaded 50,000 rows in under a second while DBeaver took about 21 seconds. For a two-million-row CSV export, DBeaver saved about 22 seconds."
+      "h": "5cda56d6802d",
+      "en": "**TablePlus made browsing a large MySQL result much quicker.** The rows appeared in under a second, while DBeaver took about 21 seconds.\n\nFor large CSV exports the advantage switched to DBeaver, which finished about 22 seconds sooner."
     },
     "cmp:tableplus:trial.method": {
       "h": "2497bb486b07",

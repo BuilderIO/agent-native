@@ -43,8 +43,8 @@
       "en": "Features"
     },
     "rev:syncthing:tradeoff": {
-      "h": "f8d8599d845d",
-      "en": "Dropbox says it keeps an online copy you can reach from another computer. Syncthing lets you decide which devices store each folder and which can send changes back."
+      "h": "d36bf8705323",
+      "en": "Dropbox says it keeps an online copy you can reach from another computer. **Syncthing lets you decide which devices store each folder** and which can send changes back."
     },
     "rev:syncthing:takeaway": {
       "h": "fe1b3b04cb18",
@@ -299,10 +299,14 @@
       "en": "Restore Versions"
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[2].t[0]": {
-      "h": "a5beda92f19c",
-      "en": "If you delete a photo on your desktop, look for it on the laptop. The laptop can keep the photo if it had versioning on when the deletion arrived.\n\nThe desktop won’t save a copy of its own deletion."
+      "h": "e1a8a89a5dca",
+      "en": "If you delete a photo on your desktop, look for it on the laptop. The laptop can keep the photo if it had versioning on when the deletion arrived."
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[3].t[0]": {
+      "h": "82c9eba88705",
+      "en": "The desktop won’t save a copy of its own deletion."
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[4].t[0]": {
       "h": "a3759f5b1e4e",
       "en": "Dropbox says its free Basic plan keeps deleted files for 30 days automatically."
     },

@@ -175,8 +175,8 @@
       "en": "Shown with our Unanswered questions mod."
     },
     "alt:gmail:app:mail.rev.intro": {
-      "h": "a7df3ef1a82c",
-      "en": "This page covers the newer Agent-Native Mail web app. It’s separate from the older open-source version."
+      "h": "d0629f5a6629",
+      "en": "This covers Agent-Native Mail’s newer web app, **separate from its older open-source version**."
     },
     "alt:gmail:app:mail.rev.good[0]": {
       "h": "3b267525af68",
@@ -199,8 +199,8 @@
       "en": "Will using Agent-Native Mail free up my Gmail storage?"
     },
     "alt:gmail:app:mail.rev.qa[0].a": {
-      "h": "5cffb2987a5b",
-      "en": "No. Your mail stays in Gmail, so it still counts toward your Google storage. A free personal account includes up to 15 GB, shared by Gmail, Drive and Photos. To get space back, delete big messages, or files in Drive and Photos, and then empty the trash."
+      "h": "c3c05baf4c68",
+      "en": "No. Your mail stays in Gmail and counts toward your Google storage limit (15 GB free, shared with Drive and Photos), so delete big messages or files in Drive and Photos, then empty the trash."
     },
     "alt:gmail:app:mail.rev.qa[0].sources[0]": {
       "h": "8eef8af50958",
@@ -211,8 +211,8 @@
       "en": "Can I cut off its access to my Gmail later?"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "cfa6f02fc107",
-      "en": "Yes. Open your Google Account, find it in the list of linked apps and choose Remove access. That stops it reading your mail. It doesn’t delete anything the app has already stored, so ask for that too. The privacy policy says how."
+      "h": "d6aab5ce2ed0",
+      "en": "Yes. Open your Google Account, find it in linked apps and remove access to stop it reading your mail; ask for stored data to be deleted too, as the privacy policy describes."
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -231,8 +231,8 @@
       "en": "Agent-Native Mail pictures: shown with our Priority Inbox and Unanswered questions mods."
     },
     "cmp:gmail:takeaway": {
-      "h": "07d66622c079",
-      "en": "**Try Thunderbird first if you want a free desktop app for your Gmail account.** It works offline and brings accounts together. **Try Agent-Native Mail if you want a different web view of the same inbox.** Stay in Gmail if you rely on its phone apps."
+      "h": "929eba3e34fa",
+      "en": "**Try Thunderbird first if you want a free desktop app for your Gmail account.** It works offline and brings accounts together.\n\n**Try Agent-Native Mail if you want a different web view of the same inbox.** Stay in Gmail if you rely on its phone apps."
     },
     "cmp:gmail:method": {
       "h": "03d9d08dcf4e",
