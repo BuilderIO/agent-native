@@ -120,9 +120,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "This edition doesn’t connect to other devices and leaves out the map. For automatic phone backups, face groups or searches like “sunset at the beach,” use the full version on a server you manage.",
   ],
   lightcraft: [
-    "LightCraft is a free photo editor for sorting a shoot and adjusting light and color without changing the originals.",
+    "LightCraft is a free photo editor for photographers who keep their work on one computer. Sort a shoot and adjust light and color without changing the originals.",
     "On a Mac, zoom in on two shots together to see which one has the eyes in focus. Rate the sharper frame, then save your picks as a PDF contact sheet with filenames.",
-    "Get is paused because the web edition repeatedly crashed during large RAW exports. For RAW files or a Lightroom Classic catalog, use the standalone app. It’s still in alpha, and imported Smart Collections become ordinary albums that no longer update automatically.",
+    "Get is paused because the web edition repeatedly crashed during large RAW exports. For RAW files or a Lightroom Classic catalog, use the standalone app.",
+    "The standalone app is still in alpha. Imported Smart Collections become ordinary albums that no longer update automatically.",
   ],
   squoosh: [
     "Squoosh is a free image compressor for the web. It shows the original and the smaller copy side by side so you can see what you lose as the file shrinks.",
