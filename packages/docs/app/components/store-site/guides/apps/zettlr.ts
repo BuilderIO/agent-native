@@ -14,7 +14,7 @@ export const zettlr: AppGuide = {
     "Zettlr is a free Markdown editor for longer work, for writers whose drafts grow into chapters with sources to cite. Citations, linked notes and whole-document export come built in; short pieces need less machinery.",
   verdict: {
     intro:
-      "**Zettlr earns its place when a draft grows into chapters and a bibliography.** You can keep each chapter in its own file and look up a source without leaving the page.\n\nFor a short piece, Typora gives you fewer settings to think about.",
+      "Zettlr keeps a long draft in separate chapter files, with notes and a bibliography beside the page. **Is that structure worth the extra settings when a short piece would do?**",
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the reference list from a Zotero library. Typora has no Zotero link of its own.",
       "**Separate chapters become one document.** Its guide says you put them in a project, choose their order and save them all as one file.",
