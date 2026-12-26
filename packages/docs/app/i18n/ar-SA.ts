@@ -1,5 +1,6 @@
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/ar-SA/app-about.json";
+export { default as modBenefits } from "./guides/ar-SA/mod-benefits.json";
 
 const arSA = {
   alternatives: {

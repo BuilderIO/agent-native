@@ -1,5 +1,6 @@
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/es-ES/app-about.json";
+export { default as modBenefits } from "./guides/es-ES/mod-benefits.json";
 
 const esES = {
   alternatives: {

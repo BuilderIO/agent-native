@@ -1,5 +1,6 @@
 import enUS from "./en-US";
 export { default as about } from "./guides/de-DE/app-about.json";
+export { default as modBenefits } from "./guides/de-DE/mod-benefits.json";
 
 const deDE = {
   alternatives: {

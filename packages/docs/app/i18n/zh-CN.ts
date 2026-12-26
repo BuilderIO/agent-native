@@ -1,5 +1,6 @@
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/zh-CN/app-about.json";
+export { default as modBenefits } from "./guides/zh-CN/mod-benefits.json";
 
 const zhCN = {
   alternatives: {

@@ -1,4 +1,5 @@
 export { default as about } from "./guides/zh-TW/app-about.json";
+export { default as modBenefits } from "./guides/zh-TW/mod-benefits.json";
 const messages = {
   alternatives: {
     intro:

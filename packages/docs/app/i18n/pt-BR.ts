@@ -1,5 +1,6 @@
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/pt-BR/app-about.json";
+export { default as modBenefits } from "./guides/pt-BR/mod-benefits.json";
 
 const ptBR = {
   alternatives: {

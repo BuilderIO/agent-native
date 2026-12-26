@@ -1,5 +1,6 @@
 import enUS from "./en-US";
 export { default as about } from "./guides/hi-IN/app-about.json";
+export { default as modBenefits } from "./guides/hi-IN/mod-benefits.json";
 
 const hiIN = {
   alternatives: {
