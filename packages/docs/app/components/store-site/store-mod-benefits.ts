@@ -1666,9 +1666,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "comfyui-compare-workflows": {
     intro:
       "Compare the open workflow with a saved JSON file and step through the matching differences. Seeds, steps, samplers and input links are checked node by node.",
-    points: [
-      "Checks seed, steps and sampler values on nodes with the same ID and type in both files.",
-      "Reports changed input links with current value against file value.",
+        points: [
+      "The mod checks seed, steps and sampler values on nodes with the same ID and type in both files.",
+      "It reports changed input links with current value against file value, so you can see what the other file changed.",
       "Previous and Next select and center each changed node in turn.",
       "Other widget values are not compared, and nodes without a match are skipped.",
     ],
