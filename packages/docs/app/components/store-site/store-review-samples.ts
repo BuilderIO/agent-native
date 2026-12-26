@@ -41,13 +41,13 @@ export type ReviewSample = {
       };
   releases: DatedReleases | undefined;
   editionNote?: string;
-  userNote?: ReviewNote;
+  userNote?: ReviewNote | undefined;
   note: ReviewNote | undefined;
 };
 type ReviewNote = {
   heading: string;
   text: string;
-  reports?: Reports;
+  reports?: Reports | undefined;
   anchor?: string;
 };
 type DatedReleases = {
