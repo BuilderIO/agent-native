@@ -1,0 +1,728 @@
+{
+  "units": {
+    "rev:gridcraft:title": {
+      "h": "55fbe8a51a7d",
+      "t": "GridCraft 评测：2027 年能取代 Microsoft Excel 吗？"
+    },
+    "rev:gridcraft:desc": {
+      "h": "c3a6bae4d909",
+      "t": "GridCraft 是一款免费的开源电子表格软件，界面布局和 XLSX 文件都与 Excel 相似。宏、Power Query 和共享工作簿是它与 Excel 的主要区别。"
+    },
+    "rev:gridcraft:edition": {
+      "h": "90d20ad01d40",
+      "t": "评测于 2026 年 12 月 · GridCraft 0.20.0 · 与 Microsoft Excel for Mac 对比"
+    },
+    "rev:gridcraft:intro": {
+      "h": "de23c16e1501",
+      "t": "GridCraft 免费提供熟悉的电子表格体验。如果你要把工作簿发给使用 Excel 的人，对方打开你的文件时会看到什么？"
+    },
+    "rev:gridcraft:v.intro": {
+      "h": "3ccef2f24883",
+      "t": "**GridCraft 适合管理个人预算。** 把报告发给 Excel 用户前，请检查格式。我们在 Mac 应用中保存的一个 PivotTable，重新用 Excel 打开后总计正确，但美元符号不见了。Agent-Native 安装的是网页版，保存时会下载一份副本。我们测试了独立的 Mac 应用。"
+    },
+    "rev:gridcraft:v.good[0]": {
+      "h": "9f4811d473e9",
+      "t": "**你可以马上开始工作。** 选项卡、名称框和公式栏都在 Excel 中熟悉的位置，因此你学过的大部分操作仍然适用。"
+    },
+    "rev:gridcraft:v.good[1]": {
+      "h": "19a9689f5ede",
+      "t": "**你可以按地区和月份汇总销售额。** GridCraft 的 Mac 应用中的 PivotTable 得出的总计与 Excel 一致。文档还列出了 Flash Fill，可帮你补全一列数据；Goal Seek 可根据目标结果反向求解。"
+    },
+    "rev:gridcraft:v.good[2]": {
+      "h": "1ccee2592ec9",
+      "t": "**无需转换文件。** GridCraft 可以打开和保存 XLSX 文件。"
+    },
+    "rev:gridcraft:v.good[3]": {
+      "h": "a13307270dd8",
+      "t": "**它免费，可在 Windows、Mac 和 Linux 上运行。** 还有浏览器版本，你也可以添加模组，例如突出显示两个工作表之间差异的模组。"
+    },
+    "rev:gridcraft:v.bad[0]": {
+      "h": "c758de5c365d",
+      "t": "**删除筛选后的行可能会丢失数据。** GridCraft 的开发者表示，隐藏的行也会一起删除。筛选开启时请不要删除行。"
+    },
+    "rev:gridcraft:v.bad[1]": {
+      "h": "8da9d1f1765d",
+      "t": "**编辑 Excel 文件时请保留原件。** 在 GridCraft 网页版和 Excel 中都能保留编辑内容且显示正常的，只有 20 个工作簿中的 6 个。还有一位用户即使使用“另存为”也无法保存文件。"
+    },
+    "rev:gridcraft:v.bad[2]": {
+      "h": "0e12f21870e3",
+      "t": "**团队工作簿请继续用 Excel。** GridCraft 无法运行 Excel 宏、刷新 Power Query，也不支持多人同时编辑同一个文件。"
+    },
+    "rev:gridcraft:launch": {
+      "h": "27393e853a84",
+      "t": "我们计时了每款应用的启动和工作簿打开过程，但这些时间不计入评分。"
+    },
+    "rev:gridcraft:choice": {
+      "h": "1518a9e7e49a",
+      "t": "一款免费的开源 Excel 替代品"
+    },
+    "rev:gridcraft:reason": {
+      "h": "5bcb32e66449",
+      "t": "GridCraft 延续了 Excel 的界面布局，也能保存 Excel 文件，因此无需重新学习太多操作。它还是一款较新的应用，无法运行 Excel 宏、刷新 Power Query，也不支持多人同时编辑。"
+    },
+    "rev:gridcraft:slides[0].alt": {
+      "h": "a1c2fdb507c4",
+      "t": "GridCraft 网页版中打开了一个虚构的“月份和行程”表格。选中单元格 A1 和 B1 后，在“填充颜色”中选择黄色即可突出显示标题行。选择“无填充”即可清除颜色。"
+    },
+    "rev:gridcraft:slides[0].clip.alt": {
+      "h": "a1c2fdb507c4",
+      "t": "GridCraft 网页版中打开了一个虚构的“月份和行程”表格。选中单元格 A1 和 B1 后，在“填充颜色”中选择黄色即可突出显示标题行。选择“无填充”即可清除颜色。"
+    },
+    "rev:gridcraft:headline": {
+      "h": "a0cfd06d96b2",
+      "t": "你在 Excel 中熟悉的操作有多少能用在 GridCraft 中？"
+    },
+    "rev:gridcraft:body": {
+      "h": "a7a4587ab318",
+      "t": "**“条件格式”就在 Excel 用户熟悉的位置。** 文件保存在你的电脑上，也没有 Copilot 或 OneDrive。"
+    },
+    "rev:gridcraft:result": {
+      "h": "8824ba2bbe20",
+      "t": "功能区位于公式栏上方，工作表选项卡位于底部。打开精心排版的报告时，才会发现意外之处。"
+    },
+    "rev:gridcraft:snag": {
+      "h": "cb2085aa489c",
+      "t": "你可能首先会注意到字体。GridCraft 经常会显示替代字体，让文字变宽，狭窄的列中可能因此满是 # 号。可以先试着加宽列，再修改数值。字体列表也可能找不到你安装的字体。"
+    },
+    "rev:gridcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:gridcraft:tradeoff": {
+      "h": "35b93ba78d57",
+      "t": "一个人用 GridCraft 可以完成很多工作：**公式、筛选、图表和 PivotTable 都支持**。它缺少的是企业依赖的 Excel 功能。它没有 Power Query 来每周导入新数据，不支持与同事实时协作编辑，也无法运行 Excel 宏。"
+    },
+    "rev:gridcraft:takeaway": {
+      "h": "7f0974bb3824",
+      "t": "**如果你要新建并自行管理电子表格，可以选择 GridCraft。** 家庭预算或项目跟踪表用起来会很熟悉。如果要导入已有工作簿，请先编辑副本，并在切换前用 Excel 打开检查数据和布局。\n\n**共享报告请继续用 Excel。** 如果同事需要刷新查询、运行宏，或在你工作时编辑同一个文件，GridCraft 就无法满足这套流程。做决定前，也请先试试最大的工作簿。\n\n**如果需要一定程度的 Excel 宏支持，可以考虑 LibreOffice Calc。** 对从 Excel 转过来的用户来说，GridCraft 的界面布局更熟悉。"
+    },
+    "rev:gridcraft:feedback": {
+      "h": "cf585d6ccc5b",
+      "t": "GridCraft 的用户反馈来源列在其用户报告中。我们不计入漏洞报告和开发者自己的 Reddit 社区，因为这两类来源各自都有倾向性。"
+    },
+    "rev:gridcraft:activity": {
+      "h": "71400438f7ec",
+      "t": "GridCraft 于 2026 年 10 月首次发布。重要工作进行期间更新前，请先查看发行说明。"
+    },
+    "rev:gridcraft:perf": {
+      "h": "29a802621d90",
+      "t": "**GridCraft 的 Mac 应用在不到三秒内完成了工作簿排序，而 Excel 接近十秒。** Excel 打开工作簿、重新计算、筛选和刷新 PivotTable 用时更短。这些结果不包括 GridCraft 网页版。"
+    },
+    "rev:gridcraft:method[0][0]": {
+      "h": "aa002ef2757e",
+      "t": "Excel 是其自身文件格式的参照标准，因此我们没有单独测试。总体评分中，Excel 按满分计算。"
+    },
+    "rev:gridcraft:method[1][0]": {
+      "h": "9e68834c0bef",
+      "t": "我们查看的 12 个月里，Homebrew 每个月都列出了一个新版 Excel for Mac。"
+    },
+    "rev:gridcraft:method[2][0]": {
+      "h": "f040ccd39242",
+      "t": "第一轮测试后，我们替换了原来的 20 个工作簿中的两个。一位没有看过任何结果的人挑选了替换文件，所有应用都使用相同的两个文件。20 个文件中有两个是软件库为自己的测试保留的示例文件。10 个来自发布者自己的网站。8 个是其他人公开收集的模板，我们只能从文件本身判断制作者。我们测试了 GridCraft 网页版，也就是通过 Get 安装的版本。我们修改了一个单元格，保存副本，然后用 Excel for Mac 检查。文件评分统计的是既保留修改内容、又能在两款应用中正常显示的副本。GridCraft 的开发评分只涵盖它首个完整月份，即 2026 年 11 月。另有一项独立测试由其他人完成，他们将 "
+    },
+    "rev:gridcraft:method[2][1]": {
+      "h": "e0e77e8005c4",
+      "t": "663 个工作簿的集合"
+    },
+    "rev:gridcraft:method[2][2]": {
+      "h": "ec2cfd26b6be",
+      "t": "导入 GridCraft 命令行工具的早期版本 0.5.0。Excel 无法打开其中一些保存后的副本。报告称，0.6.1 版本修复了部分问题。我们分别在 Excel 和 GridCraft 的 Mac 应用中创建了相同的 PivotTable 和 XLOOKUP。我们使用 GridCraft 命令行工具检查保存后的文件是否保留宏。我们没有使用 Flash Fill 或 Goal Seek。筛选菜单中的排序和删除筛选行问题、实时编辑、Power Query 以及桌面应用问题，均来自 GridCraft 的文档和公开报告，链接列在各部分旁边。速度测试使用的是 GridCraft 的 Mac 应用，而不是“应用和模组”中的网页版。"
+    },
+    "rev:gridcraft:cred[0].text": {
+      "h": "ca0584aff9a2",
+      "t": "Excel 模板：Microsoft"
+    },
+    "rev:gridcraft:compat.heading": {
+      "h": "7d45c94ec002",
+      "t": "GridCraft 和 Excel 能共用相同的文件吗？"
+    },
+    "rev:gridcraft:compat.body": {
+      "h": "a48d1c6a2d48",
+      "t": "有用户在 Excel 中打开带图片的工作簿时看到了修复提示。另一位用户测试发现，Excel 无法打开 GridCraft 命令行工具早期版本保存的一些文件。GridCraft 文档称，保存时会移除切片器和时间线。"
+    },
+    "rev:gridcraft:compat.evidence": {
+      "h": "dab962d7769c",
+      "t": "我们如何检查工作簿"
+    },
+    "rev:gridcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你带来的内容"
+    },
+    "rev:gridcraft:compat.table.takeaway": {
+      "h": "866b68619f1e",
+      "t": "请保留 Excel 原文件，并在发送前用 Excel 检查保存后的副本。"
+    },
+    "rev:gridcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:gridcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "需要注意的情况"
+    },
+    "rev:gridcraft:compat.table.row[0].c[0]": {
+      "h": "7ae2e716479e",
+      "t": "20 个中有 6 个完好"
+    },
+    "rev:gridcraft:compat.table.row[0].c[1]": {
+      "h": "e0c4d7a4171f",
+      "t": "网页版保存的副本中，有 6 个保留了我们的修改，并且在两款应用中显示正常。我们在 Mac 应用中保存的一个 PivotTable，用 Excel 打开后总计正确，但美元符号不见了。"
+    },
+    "rev:gridcraft:compat.table.row[1].c[0]": {
+      "h": "d2975b6a34a9",
+      "t": "取决于文件格式"
+    },
+    "rev:gridcraft:compat.table.row[1].c[1]": {
+      "h": "7ad4d1dcff91",
+      "t": "运行宏请继续用 Excel。网页版将一个计算器保存为 .xlsx 副本时，宏丢失了。命令行工具在我们能够编辑的 6 个 .xlsm 文件中都保留了宏。"
+    },
+    "rev:gridcraft:compat.table.row[2].c[0]": {
+      "h": "578e75647774",
+      "t": "可以打开；保存时会丢失保护"
+    },
+    "rev:gridcraft:compat.table.row[2].c[1]": {
+      "h": "a888061a0258",
+      "t": "GridCraft 文档称，工作簿可以带密码打开，但保存后的副本会失去密码保护。分享私人内容前，请在 Excel 中重新设置密码。"
+    },
+    "rev:gridcraft:compat.table.row[3].c[0]": {
+      "h": "e51bc6bfa42d",
+      "t": "可以打开但有内容丢失，保存为 XLSX"
+    },
+    "rev:gridcraft:compat.table.row[3].c[1]": {
+      "h": "3b2bd341374e",
+      "t": "GridCraft 文档称，图表、图片和批注不会保留。"
+    },
+    "rev:gridcraft:story:formulas.heading": {
+      "h": "62eff5abe43b",
+      "t": "你的公式在 GridCraft 中能正常使用吗？"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[0]": {
+      "h": "7ffc2da148c2",
+      "t": "**GridCraft 能很好地处理日常计算。** 在一个小型价目表中，XLOOKUP 在 GridCraft 的 Mac 应用和 Excel 中查出的价格相同。SUM、IF 和 COUNTIF 也都能用。GridCraft 文档还列出了其他常用的新函数，包括 FILTER、UNIQUE 和 LET。Excel 的 523 个函数中，GridCraft 有 505 个可用。未支持的函数大多用于从工作簿外部获取数据，例如 STOCKHISTORY 和 WEBSERVICE。Excel 中的 Python 也无法运行。"
+    },
+    "rev:gridcraft:story:formulas.b[1].img[0].alt": {
+      "h": "c5526e476491",
+      "t": "GridCraft 中的 XLOOKUP 公式，可从简短列表中查出显示器支架的价格"
+    },
+    "rev:gridcraft:story:formulas.b[1].img[0].detail": {
+      "h": "6be5f445646d",
+      "t": "Mac 应用"
+    },
+    "rev:gridcraft:story:formulas.b[1].img[1].alt": {
+      "h": "6f2d0662ca73",
+      "t": "Microsoft Excel 中相同的 XLOOKUP 公式，结果也相同"
+    },
+    "rev:gridcraft:story:formulas.b[2].t[0]": {
+      "h": "c28958bc8b1a",
+      "t": "**请检查以文本形式存储的数字和日期。** 有用户反馈，GridCraft 可能会忽略地区设置，且不发出提醒。使用德国小数逗号格式时，107,689 表示 107.689，GridCraft 却将其读成大一千倍的数字。它还把 1/4 识别为 1 月 4 日，而不是 4 月 1 日。公式名称只支持英语，所以即使你平时输入 SUMME，也请使用 SUM。"
+    },
+    "rev:gridcraft:story:formulas.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "rev:gridcraft:story:formulas.credit[1]": {
+      "h": "1172f0e1e957",
+      "t": "GridCraft 的函数列表"
+    },
+    "rev:gridcraft:story:formulas.credit[2]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:gridcraft:story:formulas.credit[3]": {
+      "h": "1501c9b5a177",
+      "t": "关于欧洲数字和日期的报告"
+    },
+    "rev:gridcraft:story:formulas.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:gridcraft:story:pivottables.heading": {
+      "h": "759894ffa10d",
+      "t": "GridCraft 能创建 PivotTable 吗？"
+    },
+    "rev:gridcraft:story:pivottables.b[0].t[0]": {
+      "h": "7fed6273b08a",
+      "t": "**GridCraft 很适合制作简单的月度销售报告。**它的 Mac 应用按地区和月份汇总的金额与 Excel 完全一致。Excel 会自动按月对日期分组。GridCraft 一开始却把日期当作金额加总。按月分组需要额外操作，而且在这个版本中，拖动日期字段也不起作用。"
+    },
+    "rev:gridcraft:story:pivottables.b[1].img[0].alt": {
+      "h": "af7c18a91350",
+      "t": "GridCraft 中按地区和月份汇总销售额的 PivotTable，旁边显示字段列表"
+    },
+    "rev:gridcraft:story:pivottables.b[1].img[0].detail": {
+      "h": "2895305bfa2a",
+      "t": "网页版 0.20.0"
+    },
+    "rev:gridcraft:story:pivottables.b[1].img[1].alt": {
+      "h": "6a2d61ece145",
+      "t": "Microsoft Excel 中相同的 PivotTable，汇总金额也相同"
+    },
+    "rev:gridcraft:story:pivottables.b[2].t[0]": {
+      "h": "4aa4293b66d1",
+      "t": "图片展示的是网页版。我们在 Mac 应用中比较了汇总金额。GridCraft 的文档还列出了计算字段和 PivotCharts，但**PivotTable 不支持切片器、计算项或按值筛选。**如果 PivotTable 需要再用 Excel 打开，请留意格式问题。我们在 GridCraft Mac 应用中保存的 PivotTable 用 Excel 打开后，数字正确，但美元符号不见了。在 Excel 中刷新后，Distinct Count 会变成普通 Count，因此即使数据没变，总数也可能增加。"
+    },
+    "rev:gridcraft:story:pivottables.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "rev:gridcraft:story:pivottables.credit[1]": {
+      "h": "ccfadd78b3be",
+      "t": "PivotTable 的功能"
+    },
+    "rev:gridcraft:story:pivottables.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:gridcraft:story:pivottables.credit[3]": {
+      "h": "8ffec86c9136",
+      "t": "PivotCharts"
+    },
+    "rev:gridcraft:story:pivottables.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:gridcraft:story:pivottables.credit[5]": {
+      "h": "40d111f6881a",
+      "t": "已知问题"
+    },
+    "rev:gridcraft:story:pivottables.credit[6]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:gridcraft:story:pivottables.credit[7]": {
+      "h": "506d284d929c",
+      "t": "Distinct Count 代码"
+    },
+    "rev:gridcraft:story:pivottables.credit[8]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:gridcraft:story:charts.heading": {
+      "h": "f87f018c7ba8",
+      "t": "可以用 GridCraft 为客户制作图表吗？"
+    },
+    "rev:gridcraft:story:charts.b[0].t[0]": {
+      "h": "543707088f09",
+      "t": "**适合查看自己的数据，但给客户的图表最好在 Excel 中完成。**常见的柱形图、折线图和饼图都能用，GridCraft 的文档还列出了树状图、漏斗图和瀑布图。你无法设置坐标轴的起止位置，也不能添加误差线，因此用于比较的两张图可能刻度不一致。"
+    },
+    "rev:gridcraft:story:charts.b[1].img[0].alt": {
+      "h": "6257e6dd4f2c",
+      "t": "GridCraft 中虚构的季度销售仪表板，包含地区表格、数据条、迷你图、柱形图和饼图"
+    },
+    "rev:gridcraft:story:charts.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "来源："
+    },
+    "rev:gridcraft:story:charts.credit[1]": {
+      "h": "c4a6000a1c30",
+      "t": "GridCraft 图表文档"
+    },
+    "rev:gridcraft:story:charts.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:gridcraft:story:macros.heading": {
+      "h": "b4cdeb851749",
+      "t": "Excel 宏在 GridCraft 中会怎样？"
+    },
+    "rev:gridcraft:story:macros.b[0].t[0]": {
+      "h": "0a5390f3cd3b",
+      "t": "**如果宏承担了部分工作，请继续使用 Excel。**GridCraft 的文档称，它可以录制简单的自有宏，但无法运行 Excel 宏。请保留原文件。网页版将我们的宏计算器保存为不含宏的 .xlsx 文件。命令行工具则保留了我们能够编辑的全部六个 .xlsm 文件中的宏。第七个文件因工作表受保护而无法编辑。我们没有测试在桌面窗口中保存宏或在 Excel 中运行宏。"
+    },
+    "rev:gridcraft:story:macros.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "rev:gridcraft:story:macros.credit[1]": {
+      "h": "49c71de71f13",
+      "t": "GridCraft 支持的文件格式"
+    },
+    "rev:gridcraft:story:macros.credit[2]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:gridcraft:story:macros.credit[3]": {
+      "h": "b967f55ad207",
+      "t": "自有宏说明"
+    },
+    "rev:gridcraft:story:macros.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:gridcraft:story:big-files.heading": {
+      "h": "d269ae6fb67e",
+      "t": "GridCraft 能打开特别大的工作簿吗？"
+    },
+    "rev:gridcraft:story:big-files.b[0].t[0]": {
+      "h": "63f78332eb30",
+      "t": "**在亲自试用之前，别指望它一定能用。** GridCraft 的开发者提醒，大型或包含大量公式的文件可能需要几分钟才能打开，也可能无法打开，磁盘上的文件大小参考价值不大。有个 74 MB 的工作簿因其中一个工作表解压后超过 512 MB 而无法打开，而一个 100 MB 的工作簿却能打开。有人成功打开了一个填有 8.4 million 个单元格的工作表。决定迁移之前，先试试你最大的文件。"
+    },
+    "rev:gridcraft:story:big-files.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "rev:gridcraft:story:big-files.credit[1]": {
+      "h": "ea2ef654f714",
+      "t": "含有 8.4-million-cell 个单元格的工作簿"
+    },
+    "rev:gridcraft:story:big-files.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:gridcraft:story:big-files.credit[3]": {
+      "h": "52d0aae50cb5",
+      "t": "大小限制"
+    },
+    "rev:gridcraft:story:big-files.credit[4]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:gridcraft:story:big-files.credit[5]": {
+      "h": "40d111f6881a",
+      "t": "已知问题"
+    },
+    "rev:gridcraft:story:big-files.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:gridcraft:story:compare-and-reshape.heading": {
+      "h": "1a16d22ee7f8",
+      "t": "GridCraft 能替代用于月度报告的 Power Query 吗？"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[0].t[0]": {
+      "h": "adb273c77cab",
+      "t": "**需要每月重复导入数据时，请继续使用 Excel。**GridCraft 没有 Power Query。对于一次性任务，可选的 Agent-Native 模组可以比较两张工作表，或将按月排列的列转换为 PivotTable 所需的行。"
+    },
+    "rev:gridcraft:qa[0][0]": {
+      "h": "ec4a5d53748f",
+      "t": "筛选列表时，删除行安全吗？"
+    },
+    "rev:gridcraft:qa[0][1]": {
+      "h": "14d9b16df7d1",
+      "t": "**先清除筛选条件。**GridCraft 的开发者表示，0.20.0 版本还会删除你所选行之间的隐藏行。Excel 不会删除这些行。如果通过 GridCraft 的筛选菜单排序，请检查排序结果。有时排序不会生效。"
+    },
+    "rev:gridcraft:qa[0][2]": {
+      "h": "f5469cc93b09",
+      "t": "GridCraft 0.20.0 中的已知问题"
+    },
+    "rev:gridcraft:qa[1][0]": {
+      "h": "74e2fcff6c4a",
+      "t": "GridCraft 会把代码转换成日期吗？"
+    },
+    "rev:gridcraft:qa[1][1]": {
+      "h": "044ea872b23a",
+      "t": "**有时会。**在我们对网页版 0.20.0 的测试中，1-2 被转换成了日期，MAR1 保持为文本，而 00123 开头的零消失了。在前面加上撇号后，1-2 和 00123 会按输入内容保留。用相同代码打开 CSV 文件时，GridCraft 又改动了 1-2 和 00123。"
+    },
+    "rev:gridcraft:qa[1][2]": {
+      "h": "ca0525df069c",
+      "t": "对比电子表格应用如何处理代码"
+    },
+    "rev:gridcraft:qa[2][0]": {
+      "h": "f4101481d149",
+      "t": "GridCraft 真的免费吗？"
+    },
+    "rev:gridcraft:qa[2][1]": {
+      "h": "831c0a60500c",
+      "t": "**是的，工作和个人使用都免费。**GridCraft 是开源软件，电子表格本身无需订阅。开发者提供可选的 AI 点数，每月 $8 起，按年计费。Microsoft 365 Personal 中的 Excel 每月 $9.99；如果网页版能满足你的需求，也可以免费使用。"
+    },
+    "rev:gridcraft:qa[2][2]": {
+      "h": "72a3c264688a",
+      "t": "查看 AI 点数价格"
+    },
+    "rev:gridcraft:qa[3][0]": {
+      "h": "387e8f888ff9",
+      "t": "GridCraft 能打开受密码保护的文件和旧版 XLS 文件吗？"
+    },
+    "rev:gridcraft:qa[3][1]": {
+      "h": "0f4ebb011366",
+      "t": "**可以，但保存的副本会有所不同。**GridCraft 的文档称，你可以输入密码打开工作簿，但保存后的副本会失去密码保护。分享私人文件前，请在 Excel 中重新添加密码。GridCraft 的文档称，旧版 XLS 文件打开后会缺少图表、图片和批注，并会保存为 XLSX。"
+    },
+    "rev:gridcraft:qa[3][2]": {
+      "h": "1ab0aa3479d6",
+      "t": "GridCraft 支持的格式"
+    },
+    "rev:gridcraft:qa[4][0]": {
+      "h": "80eec72907ae",
+      "t": "GridCraft 崩溃后会丢失工作吗？"
+    },
+    "rev:gridcraft:qa[4][1]": {
+      "h": "3f18f3daae22",
+      "t": "**有可能。**请先保存一份 XLSX 副本。在 GridCraft 网页版中，检查下载内容，确认文件已保存。10 月，有人遇到 GridCraft 未经询问就关闭并丢失工作的情况。我们没有测试崩溃后它能恢复哪些内容，因此请尽早保存并经常保存。"
+    },
+    "rev:gridcraft:qa[4][2]": {
+      "h": "209012f27ef1",
+      "t": "丢失工作报告"
+    },
+    "rev:gridcraft:qa[5][0]": {
+      "h": "c32c461b7873",
+      "t": "可以在 GridCraft 中打印电子表格吗？"
+    },
+    "rev:gridcraft:qa[5][1]": {
+      "h": "090e4cf81f93",
+      "t": "**能否打印取决于版本。**我们在 Agent-Native Desktop 中按下 Print 后没有任何反应。同一网页版则在 Chrome 中打开了打印窗口。"
+    },
+    "rev:gridcraft:qa[5][2]": {
+      "h": "4d78504ace44",
+      "t": "我们的打印测试"
+    },
+    "rev:gridcraft:qa[6][0]": {
+      "h": "f970d825e7f6",
+      "t": "两个人可以使用同一个 GridCraft 文件吗？"
+    },
+    "rev:gridcraft:qa[6][1]": {
+      "h": "644767063ec8",
+      "t": "**只能轮流使用。**GridCraft 不会锁定共享驱动器上的文件，因此最后保存的人可能会覆盖其他人的更改。请约好由谁打开文件，或者继续用 Excel。"
+    },
+    "rev:gridcraft:qa[6][2]": {
+      "h": "584eb63a28b2",
+      "t": "共享文件报告"
+    },
+    "rev:gridcraft:qa[7][0]": {
+      "h": "978d81a71bad",
+      "t": "有 GridCraft 手机应用吗？"
+    },
+    "rev:gridcraft:qa[7][1]": {
+      "h": "14fd00fe7b3c",
+      "t": "**不行。** GridCraft 可在 Windows、Mac 和 Linux 上运行，也可在浏览器中使用。Excel 有 iPhone 和 Android 应用。"
+    },
+    "rev:gridcraft:qa[7][2]": {
+      "h": "bebed331b4f3",
+      "t": "获取 GridCraft"
+    },
+    "rev:gridcraft:rep:fb[0].love": {
+      "h": "cac6294e986d",
+      "t": "**日常电子表格处理没问题。**一位评测者打开了一个含公式但未保存计算结果的工作簿，发现 GridCraft 能正确计算。"
+    },
+    "rev:gridcraft:rep:fb[0].miss": {
+      "h": "1af6eefcbde5",
+      "t": "**查找字体和打印可能不太方便。**有人只看到少数已安装的字体。另一人找不到打印方法，不过 GridCraft 的文档列出了打印和导出 PDF 的功能。"
+    },
+    "rev:gridcraft:rep:fb[0].q[0].text": {
+      "h": "9b484f1bab27",
+      "t": "我用过 gridcraft，它非常符合我的需求。"
+    },
+    "rev:gridcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:gridcraft:rep:fb[0].q[1].text": {
+      "h": "226654b1712b",
+      "t": "……这次测试稍微严格了一些，因为我在工作簿中保存了 SUM、AVERAGE 和 MAX 公式，却没有保存计算结果。结果它自动重新计算了，完全没有出错！"
+    },
+    "rev:gridcraft:rep:fb[0].q[1].source": {
+      "h": "4576811d4212",
+      "t": "Korben，2026"
+    },
+    "rev:gridcraft:rep:fb[0].q[2].text": {
+      "h": "62e1c4819e4c",
+      "t": "我试用了 GridCraft，这款免费的 Excel 仿制品，但它没有打印选项，所以我又回去用 Numbers 了。"
+    },
+    "rev:gridcraft:rep:fb[0].q[2].source": {
+      "h": "ec1552f280a5",
+      "t": "jamin labs，2026"
+    },
+    "rev:gridcraft:rep:fb[0].q[3].text": {
+      "h": "c42d0fcd565b",
+      "t": "……我的系统上有将近 2000 种字体，但 GridCraft 无法列出它们。我在字体选择器里只看到几种默认字体。"
+    },
+    "rev:gridcraft:rep:fb[0].q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:gridcraft:rep:fb[1].love": {
+      "h": "5d3049e803a5",
+      "t": "**试试一个想法很方便。**有人用 Excel 管理个人预算，还会用一组数字来核对自己的假设。"
+    },
+    "rev:gridcraft:rep:fb[1].miss": {
+      "h": "b7c5196419ce",
+      "t": "**代码可能会变成日期。**有人提到输入 2-9 后，结果变成了日期，而自己并未察觉。"
+    },
+    "rev:gridcraft:rep:fb[1].q[0].text": {
+      "h": "0d2c445c4069",
+      "t": "我自己会用它处理风险不高的任务，比如个人预算，以及快速分析表格数据来验证自己的假设。"
+    },
+    "rev:gridcraft:rep:fb[1].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "rev:gridcraft:rep:fb[1].q[1].text": {
+      "h": "b544f75c40b2",
+      "t": "用起来还行，直到有人在 Excel 中打开文件，在单元格里输入 \"2-9\"，然后保存，却没发现它在后台被改成了 \"02/09/2025\"。"
+    },
+    "rev:gridcraft:rep:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:gridcraft:note:excel-macros": {
+      "h": "4f8f19abb559",
+      "t": "GridCraft 无法运行 Excel 宏。它的命令行工具在我们编辑的文件中保留了这些宏。"
+    },
+    "rev:gridcraft:note:importing-and-cleaning-data-on-repeat": {
+      "h": "ca971824075a",
+      "t": "Excel 使用 Power Query 导入和清理数据。GridCraft 无法刷新这些查询。"
+    },
+    "rev:gridcraft:note:several-people-editing-at-once": {
+      "h": "cca1301c8830",
+      "t": "Excel 会实时显示每个人的更改。在 GridCraft 中，同一时间只能有一个人处理文件。"
+    },
+    "rev:gridcraft:note:pivottables": {
+      "h": "2aa241bf6878",
+      "t": "我们在 GridCraft 的 Mac 应用中创建的 PivotTable，汇总结果与 Excel 一致。把保存后的副本用 Excel 打开时，数字没问题，但美元符号不见了。"
+    },
+    "rev:gridcraft:note:charts-that-follow-your-data": {
+      "h": "e8791e00a7d4",
+      "t": "两款应用都能创建普通图表。GridCraft 的文档说明，无法添加误差线或设置坐标轴范围。"
+    },
+    "rev:gridcraft:note:opens-and-saves-excel-files": {
+      "h": "ac3152377b00",
+      "t": "GridCraft 可以打开和保存 XLSX 文件。我们用 GridCraft 的 Mac 应用创建的 PivotTable，在 Excel 中打开后汇总结果正确，但美元符号不见了。"
+    },
+    "rev:gridcraft:note:sorting-and-filtering": {
+      "h": "49cc29b87d09",
+      "t": "两款应用都能对行排序和筛选。在 GridCraft 中删除行之前，请先清除筛选条件。开发者表示，隐藏的行也会被删除。"
+    },
+    "rev:gridcraft:note:cell-formulas": {
+      "h": "6262492a9240",
+      "t": "两款应用都能计算日常公式。在 GridCraft 的 Mac 应用和 Excel 中，XLOOKUP 查到的价格相同。"
+    },
+    "orig:excel:plans": {
+      "h": "ccd46cd776d7",
+      "t": "Microsoft 365 Personal 每月 $9.99，或每年 $99.99。Excel 网页版免费。信息核实于 December 2026。"
+    },
+    "orig:excel:guideLink": {
+      "h": "66c77e2f27a5",
+      "t": "比较 Excel 替代品"
+    },
+    "orig:excel:win.alt": {
+      "h": "43e8eb2d0bd8",
+      "t": "在 Microsoft Excel 中打开的销售仪表板，包含三个图表和数据条"
+    },
+    "orig:excel:slides[0].alt": {
+      "h": "715fb0dbb876",
+      "t": "在 Microsoft Excel 中打开的 Microsoft Project Planner 模板"
+    },
+    "orig:excel:perf.summary": {
+      "h": "f17d1ffae2ff",
+      "t": "LibreOffice Calc 在重新计算、筛选和排序方面领先。Excel 保存工作簿和刷新 PivotTable 的速度最快。在 Excel 中排序将近十秒，而在 Calc 和 GridCraft for Mac 中都不到三秒。"
+    },
+    "orig:excel:perf.scope": {
+      "h": "b665c5e04e7b",
+      "t": "在一台 M4 Max 上，使用 Mac 应用测试重新计算、筛选、排序、刷新 PivotTable 和保存一个大型工作簿，并据此评分。我们计时比较了 Excel、LibreOffice Calc 和 GridCraft 的 Mac 应用。Agent-Native 安装的是 GridCraft 网页版。"
+    },
+    "orig:excel:perf.method": {
+      "h": "55ea758c12af",
+      "t": "评分涵盖五项任务：重新计算、筛选、排序、刷新 PivotTable 和保存。每项任务至少运行三次，取中间结果，并与最快的应用比较。若所有应用完成某项任务都不到一秒，则跳过该项；距离最快结果不到十分之一秒的应用得满分，只计算超出的等待时间。我们是在这些测试之后选定小幅差异的处理规则。若没有这条规则，Excel 会得 D，LibreOffice Calc 会得 C。GridCraft 仍会得 D。我们用几何平均数计算五项比值的平均值，再用 100 除以该结果。因此，低分表示比本次测试中最快的应用慢，并不代表用起来慢。我们也计时了启动每款应用和打开工作簿的时间，但这些时间不计入评分，因为每款应用打开时的窗口大小不同。其余五项任务的窗口大小都相同。直到 December 23，启动和打开时间还计入评分。剔除这些时间后，Excel 的分数从 63.9 变为 58.4，GridCraft 从 34.3 变为 29.0，LibreOffice Calc 从 75.7 变为 77.0。字母等级都没有变化。脚本执行了每项操作：通过另一个程序中的 AppleScript 操作 Excel，通过 LibreOffice Calc 内部运行的宏操作 Calc，通过 GridCraft 自带的控制端口操作 GridCraft。每种方式都有自己的延迟，因此我们计时了一条只选择单元格的命令，并将其耗时扣除：Excel 为 0.07 秒，LibreOffice Calc 为 0.05 秒，GridCraft 为 0.04 秒。保存时，我们扣除了命令返回前的时间：Excel 为 0.03 秒，另外两款几乎为零。我们还通过手动输入来测试速度。在每款应用中，手动输入的中位数都与脚本结果相差不超过 12%。其他任务没有用这种方式检查。"
+    },
+    "orig:excel:perf.limits": {
+      "h": "a1bb2db03642",
+      "t": "计时启动和打开工作簿之前，我们先关闭了所有应用。单元格首页显示完整，且应用能回答有关最后一行的问题时，这项任务就结束。PivotTable 在完整表格显示在屏幕上时结束。两项都使用保存的屏幕截图进行比较，因为 Excel 的滚动条和 macOS 通知会在任务完成后继续改变画面。比较时忽略了肉眼难以察觉的差异、Excel 显示滚动条的区域，以及通知出现的屏幕区域。重新计算、筛选和排序在单元格最后一次发生变化时结束。保存则在命令返回且文件停止变化时结束。启动和打开运行了四次，PivotTable 运行了三次，均在晚上进行。其他任务各运行五次：四次在下午，一次在晚上。有些耗时波动很大。Excel 重新计算最快为 0.48 秒，最慢为 0.85 秒。LibreOffice Calc 的 B 等级只高出约两分；去掉任意一轮测试后，等级都不会改变。我们只在一台 Mac 上测试了一个超大工作簿，因此较小的文件可能看不出太大差别。Excel 运行时关闭了自动保存，并加载了 Adobe 的 Acrobat 加载项；我们没有测量该加载项是否会拖慢速度。文件兼容性测试使用了较新的 LibreOffice 26.8.4。每一步操作前后，我们都检查了前台应用，但操作过程中没有检查。"
+    },
+    "orig:excel:perf.evidence": {
+      "h": "97e9f32ec85e",
+      "t": "测试详情和测量结果"
+    },
+    "orig:excel:perf.short[af5abd4a9845]": {
+      "h": "bcad85e7033f",
+      "t": "启动并打开（不计分）"
+    },
+    "orig:excel:perf.short[d55cafa9ee32]": {
+      "h": "071b97585777",
+      "t": "重新计算"
+    },
+    "orig:excel:perf.short[9c6136bf73b2]": {
+      "h": "638e249f4a15",
+      "t": "筛选"
+    },
+    "orig:excel:perf.short[19c9fa319d6c]": {
+      "h": "bec69036aa27",
+      "t": "排序"
+    },
+    "orig:excel:perf.short[a49b05cacda1]": {
+      "h": "623d606d5a83",
+      "t": "PivotTable"
+    },
+    "orig:excel:perf.short[f12cc7f317d6]": {
+      "h": "1509f561f241",
+      "t": "保存"
+    },
+    "orig:excel:st:project-planner.heading": {
+      "h": "a188a7e19d18",
+      "t": "你的 Excel 工作簿显示效果会一样吗？"
+    },
+    "orig:excel:st:project-planner.body": {
+      "h": "4791c0793b02",
+      "t": "**先试试你设计感最强的工作簿。**我们在 LibreOffice Calc 和 GenOffice Sheets 中打开了 Microsoft 自家的 Project Planner 模板。Calc 保留了表示各任务进度的彩色条，但把条纹部分填满了，详情可见本页的评测。GenOffice Sheets 保留了数字，却丢失了所有进度条。选择时间段的方框变成了纯黑色。\n\n**屏幕上看起来不对的文件，底层内容可能仍然完好。**我们用 GenOffice 的命令行工具编辑了 20 个工作簿，大多数保存后的副本在 Excel 中看起来正常。决定格式是否丢失之前，先用 Excel 打开一个副本。"
+    },
+    "orig:excel:st:project-planner.img[0].alt": {
+      "h": "bd913c8b50ae",
+      "t": "GenOffice Sheets 中的同一文件，保留了任务编号但没有进度条，原本显示时间段的位置是一个黑框"
+    },
+    "orig:excel:st:project-planner.credit[0]": {
+      "h": "021cd4f27a23",
+      "t": "模板：Microsoft"
+    },
+    "orig:excel:st:sales-dashboard.heading": {
+      "h": "c8531357a7dc",
+      "t": "图表还会准确显示吗？"
+    },
+    "orig:excel:st:sales-dashboard.body": {
+      "h": "3cabdb29f36e",
+      "t": "**普通图表在 GenOffice Sheets 中显示正常。**对比本页 Excel 和 GenOffice 的评测中的销售仪表板。它保留了柱形图、折线图和饼图，也保留了总计后面的底色。不过请看最后一列。小型趋势线是平的，因此看不出各地区全年变化情况。\n\n**不太常见的图表需要仔细检查。**帕累托图在 LibreOffice Calc 和 GenOffice Sheets 中都显示为空白，漏斗图在 Calc 中则变成了倾斜的形状。GridCraft 的文档说明，无法添加误差线，也无法设置坐标轴的起点和终点。"
+    },
+    "orig:excel:st:sales-dashboard.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "orig:excel:st:sales-dashboard.credit[1]": {
+      "h": "b7a55aaab484",
+      "t": "GenOffice Sheets 支持的功能"
+    },
+    "orig:excel:st:sales-dashboard.credit[2]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "orig:excel:st:sales-dashboard.credit[3]": {
+      "h": "c4a6000a1c30",
+      "t": "GridCraft 的图表文档"
+    },
+    "orig:excel:st:pivottable-totals.heading": {
+      "h": "adcac699d696",
+      "t": "还能创建 PivotTable 吗？"
+    },
+    "orig:excel:st:pivottable-totals.body": {
+      "h": "82d1dc0ebc35",
+      "t": "**可以，而且 GridCraft 的 Mac 应用按美元精确匹配了 Excel 的汇总结果。**我们在两款应用中按地区和月份汇总了同一份销售清单。Excel 自动按月对日期分组。在 GridCraft 中，你需要先把日期移到 Columns，再自行选择 Group by Months。图中展示的是 GridCraft 网页版 0.20.0，也就是 Agent-Native 安装的版本。\n\n**如果文件要回到 Excel，请检查副本。**我们在 GridCraft 的 Mac 应用中保存的 PivotTable，用 Excel 打开后数字正确，但美元符号不见了。LibreOffice Calc 也支持 PivotTable，并且在我们的速度测试中成功刷新了一个。我们还没有在 GenOffice Sheets 中试过。Univer Sheets 可以通过免费模组创建一次性汇总。"
+    },
+    "orig:excel:st:pivottable-totals.img[0].alt": {
+      "h": "0503b3f38118",
+      "t": "Excel 中的 PivotTable，按地区和月份汇总销售额，总计为 $147,567"
+    },
+    "orig:excel:st:pivottable-totals.img[1].alt": {
+      "h": "645992b16433",
+      "t": "GridCraft 网页版中的同一个 PivotTable，总计同样为 $147,567"
+    },
+    "hl:gridcraft[0].text": {
+      "h": "783e323325be",
+      "t": "应用速度非常快，比 LibreOffice 好得多"
+    },
+    "hl:gridcraft[0].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux 应用商店评价，2026"
+    },
+    "hl:gridcraft[1].text": {
+      "h": "c603babde309",
+      "t": "Ubuntu 26.04。应用打开后是黑屏，然后……什么也没有。"
+    },
+    "hl:gridcraft[1].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux 应用商店评价，2026"
+    },
+    "hl:gridcraft[2].text": {
+      "h": "ba6509e88d7f",
+      "t": "我确实注意到，浏览较大的电子表格时有些卡顿，尤其是在选择单元格时。"
+    },
+    "hl:gridcraft[2].source": {
+      "h": "2c40a23d08c2",
+      "t": "MakeUseOf, 2026"
+    }
+  }
+}

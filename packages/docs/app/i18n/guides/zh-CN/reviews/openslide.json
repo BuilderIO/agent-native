@@ -1,0 +1,428 @@
+{
+  "units": {
+    "rev:openslide:title": {
+      "h": "50a9bd47b89c",
+      "t": "Open Slide 评测：2027 年它能取代 PowerPoint 吗？"
+    },
+    "rev:openslide:desc": {
+      "h": "6b440dc88cfa",
+      "t": "Open Slide 可以手动在 Agent-Native 中制作新的宽屏演示文稿，也可以在终端中通过 Claude Code 和 Codex 制作，无需导入现有 PowerPoint (.pptx) 文件。"
+    },
+    "rev:openslide:edition": {
+      "h": "0f362384e0c5",
+      "t": "2026 年 12 月 · Open Slide 2.6.0"
+    },
+    "rev:openslide:v.intro": {
+      "h": "3dc2f685567e",
+      "t": "Open Slide 适合制作新的宽屏演示文稿，您需要先选择一个版本。**其文档说明，终端版会使用您的 Claude Code 或 Codex 登录信息来起草幻灯片。Agent-Native 版适合手动编辑，没有智能体面板。**我们在 Open Slide 2.6.0 的源代码中没有找到 PowerPoint 导入器，因此修改旧演示文稿时请继续使用 PowerPoint。"
+    },
+    "rev:openslide:v.good[0]": {
+      "h": "6a84707135b5",
+      "t": "**您可以使用已有的编程智能体批量修改内容。**Open Slide 的文档说明，您可以在终端版中固定备注，让 Claude Code 或 Codex 一起逐条处理。"
+    },
+    "rev:openslide:v.good[1]": {
+      "h": "afc163fe6ea0",
+      "t": "**您可以在 Agent-Native 版中手动编辑。**其代码包含用于添加文本框、形状和新幻灯片的工具。"
+    },
+    "rev:openslide:v.good[2]": {
+      "h": "95191bf3b1fe",
+      "t": "**观众不需要安装 Open Slide。**您可以导出独立网页或 PDF。请用 Chrome 制作 PDF，因为 Safari 无法制作。"
+    },
+    "rev:openslide:v.bad[0]": {
+      "h": "d43b9016d5fd",
+      "t": "**无法导入现有 PowerPoint 演示文稿。**我们在 Open Slide 2.6.0 的源代码中没有找到 PowerPoint 导入器，而且它只能制作宽屏幻灯片。"
+    },
+    "rev:openslide:v.bad[1]": {
+      "h": "1339409ce469",
+      "t": "**在 Open Slide 2.6.0 终端版中，您无法手动添加新元素。**任何新文本框、形状或空白幻灯片都必须由智能体添加，不过您可以复制并编辑现有幻灯片。"
+    },
+    "rev:openslide:v.bad[2]": {
+      "h": "1a22d395aa15",
+      "t": "**导出为 PowerPoint 时还有一些问题。**发行说明列出了可编辑的 PPTX 导出功能，但有两位用户反映动画丢失，另一位用户反映表格很难编辑。"
+    },
+    "rev:openslide:v.bad[3]": {
+      "h": "f3f81324cd36",
+      "t": "**智能体版需要保持终端开启。**安装和运行终端版需要 Node.js，并且要保持终端会话运行；Agent-Native 版可在本地编辑，没有智能体面板。"
+    },
+    "rev:openslide:choice": {
+      "h": "7d3b35f3ae43",
+      "t": "免费幻灯片制作工具：在 Agent-Native 中手动编辑，在终端中用 AI 起草"
+    },
+    "rev:openslide:reason": {
+      "h": "20982bd3dd60",
+      "t": "专为新的宽屏演示文稿打造：Agent-Native 版可在本地手动编辑，终端版可搭配 Claude Code 或 Codex 使用。"
+    },
+    "rev:openslide:headline": {
+      "h": "470b94cca218",
+      "t": "在 Open Slide 中从哪里开始制作演示文稿？"
+    },
+    "rev:openslide:body": {
+      "h": "ecc205c2c6ed",
+      "t": "**两个版本的起步方式不同。**终端版在浏览器中运行，搭配 Claude Code 或 Codex 起草幻灯片；Agent-Native 版则在本地打开，提供示例演示文稿和手动编辑工具。"
+    },
+    "rev:openslide:result": {
+      "h": "e9b68e959122",
+      "t": "终端版在浏览器中运行，演示文稿保存在您电脑上的一个文件夹中。"
+    },
+    "rev:openslide:snag": {
+      "h": "3785466cffa0",
+      "t": "如果要使用带智能体面板的版本，请安装 Node.js，并在工作时保持终端窗口开启。"
+    },
+    "rev:openslide:comparison": {
+      "h": "bcf5124bf28a",
+      "t": "功能：Open Slide 能取代 PowerPoint 吗？"
+    },
+    "rev:openslide:tradeoff": {
+      "h": "c5f96fb6fd7b",
+      "t": "Open Slide 的文档介绍了新演示文稿的转场效果和演讲者视图，**但我们没有找到可用于修改现有演示文稿的 PowerPoint 导入器。**在终端版中，批注是给智能体的指令，而不是团队评审讨论串。"
+    },
+    "rev:openslide:takeaway": {
+      "h": "102e0b66e107",
+      "t": "**如果您想从示例演示文稿开始并自己修改，请选择 Agent-Native 版。** **如果您想让 Claude Code 或 Codex 起草初稿，请选择终端版。**如果您的工作大多从 PPTX 文件开始，请继续使用 PowerPoint。"
+    },
+    "rev:openslide:feedback": {
+      "h": "16c5757702c5",
+      "t": "Open Slide 的评分涵盖功能、兼容性和开发情况。功能评分会对有使用限制或需要模组的任务给予部分分数。跳过幻灯片和打印讲义的模组可在 Agent-Native 版中使用。我们在 Open Slide 2.6.0 的源代码中没有找到 PowerPoint 导入器。我们尝试在 Agent-Native 版中导入一个 PowerPoint 文件。我们还在 Agent-Native 版的本地构建中，给自己的示例幻灯片固定了一条批注。关于该版本的其他细节来自其源代码。我们根据开发者文档和 Open Slide 的代码核对了其他功能。我们没有让智能体撰写幻灯片，因此关于这方面的描述来自 Open Slide 的文档和用户反馈。开发评分统计最近 12 个完整月份中有发布日期的月份数量；对于较新的应用，则从发布后的第一个完整月份开始计算。引用内容来自 Open Slide 的公开问题列表，用户会在遇到故障时到这里反馈，且这些内容不会影响评分。"
+    },
+    "rev:openslide:method[0][0]": {
+      "h": "1f178504ca86",
+      "t": "PowerPoint 是其自身格式的参照标准，因此我们没有单独测试它。总体评分计为满分。"
+    },
+    "rev:openslide:method[1][0]": {
+      "h": "89b8ea548bc2",
+      "t": "2026 年 12 月 23 日，我们在 PowerPoint for Mac 16.118 中尝试了宏、更改字体和打印讲义。12 月 24 日，我们又在其中添加了图片和图表。Google 关于与 PowerPoint 对比的说明确认，用户可以在 SharePoint 或 OneDrive 上共同编辑演示文稿。我们没有亲自尝试这一点。"
+    },
+    "rev:openslide:method[2][0]": {
+      "h": "21beabc8319f",
+      "t": "我们没有找到将 PowerPoint 文件导入 Open Slide 的方法，因此兼容性评分为零，总评为 D。在另一个方向上，我们在 Chrome 中从 Open Slide 2.6.0 的 Agent-Native 版导出三张文字幻灯片，并在 PowerPoint for Mac 16.118 中检查文字顺序和换行。我们没有测试仅含图片的导出。"
+    },
+    "rev:openslide:method[3][0]": {
+      "h": "d122444353f7",
+      "t": "我们检查的 12 个月中，Homebrew 每个月都列出了一个新版 PowerPoint for Mac。"
+    },
+    "rev:openslide:cred[0].text": {
+      "h": "71ad4aae471b",
+      "t": "智能体面板图片：Open Slide 的早期版本。"
+    },
+    "rev:openslide:compat.heading": {
+      "h": "6b125f9e5192",
+      "t": "可以把旧演示文稿导入 Open Slide 吗？"
+    },
+    "rev:openslide:compat.body": {
+      "h": "e750c0634c22",
+      "t": "如果要在没有 PowerPoint 的情况下分享完成的演示文稿，Open Slide 的导出指南介绍了如何制作小型网页，或在 Chrome 中保存为 PDF（Safari 无法制作 PDF）。"
+    },
+    "rev:openslide:compat.evidence": {
+      "h": "a843832c4bfe",
+      "t": "Open Slide 如何加载演示文稿"
+    },
+    "rev:openslide:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您提供的内容"
+    },
+    "rev:openslide:compat.table.takeaway": {
+      "h": "dbda20773ed7",
+      "t": "修改现有演示文稿时请继续使用 PowerPoint；如果将新的 Open Slide 演示文稿发送为 PPTX，请检查导出的表格和动画。"
+    },
+    "rev:openslide:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:openslide:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:openslide:compat.table.row[0].c[0]": {
+      "h": "2c7cd0d9c0e1",
+      "t": "未找到导入器"
+    },
+    "rev:openslide:compat.table.row[0].c[1]": {
+      "h": "2f8f43ad37a8",
+      "t": "请做好重建现有幻灯片的准备。将一个 PowerPoint 文件拖入 Agent-Native 版后，只下载了一份副本，没有添加任何幻灯片。我们在 Open Slide 2.6.0 的源代码中没有找到导入器。"
+    },
+    "rev:openslide:compat.table.row[1].c[0]": {
+      "h": "4bcb4c0bc1a4",
+      "t": "仅检查文字"
+    },
+    "rev:openslide:compat.table.row[1].c[1]": {
+      "h": "6c0ecbe5e58d",
+      "t": "我们在 PowerPoint for Mac 中打开了一个包含三张幻灯片的导出文件。九个文本框都可以编辑。这并不能充分说明复杂布局、表格或动画的情况。"
+    },
+    "rev:openslide:story:agent.heading": {
+      "h": "30bb2b0d3bce",
+      "t": "有多少设计工作可以交给 AI？"
+    },
+    "rev:openslide:story:agent.body": {
+      "h": "0d187d35b032",
+      "t": "**终端版可以起草演示文稿，但您仍需要检查布局。**您可以用日常语言提出设计修改要求，例如让封面看起来更温暖。此处展示的早期版本图片中，Claude Code 正在处理这一要求。Agent-Native 版没有智能体面板。\n\nOpen Slide 的指南称，您可以使用 Claude Code 或 Codex 登录信息来起草演示文稿并处理修改。我们没有评价它生成的幻灯片。请检查文字是否放得下，尤其是在智能体无法使用浏览器检查布局时。"
+    },
+    "rev:openslide:story:agent.img[0].alt": {
+      "h": "92b2ce864315",
+      "t": "Open Slide 的智能体面板：Claude Code 正在执行让封面感觉更温暖的请求"
+    },
+    "rev:openslide:story:agent.credit[0]": {
+      "h": "216317a2a829",
+      "t": "Open Slide 的智能体如何工作"
+    },
+    "rev:openslide:story:agent.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:openslide:story:agent.credit[2]": {
+      "h": "153f2b08e66b",
+      "t": "智能体如何检查幻灯片"
+    },
+    "rev:openslide:story:pin-a-comment.heading": {
+      "h": "7e34ea173d54",
+      "t": "Open Slide 适合一起评审演示文稿吗？"
+    },
+    "rev:openslide:story:pin-a-comment.body": {
+      "h": "20f8bb3b9be0",
+      "t": "**它更适合轮流修改，不太适合共同编辑。**在 Open Slide 2.6.0 的 Agent-Native 本地构建中，我们可以直接在幻灯片标题上固定一条关于缺少集合地点的提醒。这样，修改要求就会显示在需要调整的文字旁边。\n\nAgent-Native 版会将批注保存在您的电脑上。如果团队需要同时编辑同一份演示文稿，Google Slides 更合适。在 Open Slide 的终端版中，批注则可以作为一批修改指令交给编程智能体。"
+    },
+    "rev:openslide:story:pin-a-comment.img[0].alt": {
+      "h": "7547d97f1714",
+      "t": "一条写着 Add the meeting point 的批注，固定在我们 Open Slide 中 Coast walk 幻灯片的标题上"
+    },
+    "rev:openslide:story:pin-a-comment.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith 档案，美国国会图书馆"
+    },
+    "rev:openslide:story:speaker-notes.heading": {
+      "h": "d4dbe3640e0a",
+      "t": "Open Slide 适合用来演讲吗？"
+    },
+    "rev:openslide:story:speaker-notes.b[0].t[0]": {
+      "h": "84230c2a6ca5",
+      "t": "**适合配合演讲者备注进行演讲。**您可以把发布日期留在备注中，让观众看到简洁的封面幻灯片。如果之后要把演示文稿发给别人，请把日期写在别人无需听您讲解也能看懂的幻灯片上。"
+    },
+    "rev:openslide:story:speaker-notes.b[1].t[0]": {
+      "h": "a709fcc298b7",
+      "t": "视频通话前先排练。一位演讲者反映，退出全屏会结束演讲，并建议在窗口中使用演讲者模式。"
+    },
+    "rev:openslide:story:speaker-notes.credit[0]": {
+      "h": "9dcdafe8fa18",
+      "t": "演讲者的反馈"
+    },
+    "rev:openslide:story:speaker-notes.clip.alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide 打开内置的 Product Launch Brief 示例演示文稿。打开 Notes 栏后，会显示第 1 张幻灯片的演讲者备注；在末尾添加 Ship Feb 18.，移除这段文字，然后关闭 Notes 面板。"
+    },
+    "rev:openslide:story:share-the-deck.heading": {
+      "h": "2fa5aee6cb30",
+      "t": "可以把完成的演示文稿交给别人吗？"
+    },
+    "rev:openslide:story:share-the-deck.b[0].t[0]": {
+      "h": "cce50b588311",
+      "t": "**如果对方只需要观看，就可以。**Open Slide 的导出指南介绍了如何制作小型网页或 PDF，因此观众不需要安装此应用。请用 Chrome 制作 PDF，因为 Safari 无法制作。"
+    },
+    "rev:openslide:story:share-the-deck.b[1].t[0]": {
+      "h": "97230de27e01",
+      "t": "**如果对方需要在 PowerPoint 中编辑，请谨慎。**我们的简单文字幻灯片可以在 PowerPoint 中打开。我们没有检查表格或动画。有两位用户反映动画丢失，另一位用户表示表格很难编辑。如果客户需要 PPTX，请用 PowerPoint 制作演示文稿。"
+    },
+    "rev:openslide:qa[0][0]": {
+      "h": "f3e9b810e3f7",
+      "t": "可以导出可编辑的 PowerPoint 幻灯片吗？"
+    },
+    "rev:openslide:qa[0][1]": {
+      "h": "a80b307fac31",
+      "t": "**可以，文字可以编辑。**我们导出的三张幻灯片中有九个可编辑文本框。发送演示文稿前请检查表格和动画。有两位用户反映动画丢失，另一位用户表示表格很难编辑。"
+    },
+    "rev:openslide:qa[0][2]": {
+      "h": "b4533821b7d8",
+      "t": "Open Slide 的 PowerPoint 导出"
+    },
+    "rev:openslide:qa[1][0]": {
+      "h": "c91506c3a2e3",
+      "t": "可以在视频通话中演讲吗？"
+    },
+    "rev:openslide:qa[1][1]": {
+      "h": "024191ff9c27",
+      "t": "**请先排练。**一位演讲者反映，退出全屏会结束演讲。他们建议在窗口中启动演讲者模式。"
+    },
+    "rev:openslide:qa[1][2]": {
+      "h": "9dcdafe8fa18",
+      "t": "演讲者的报告"
+    },
+    "rev:openslide:qa[2][0]": {
+      "h": "b49808f54dce",
+      "t": "使用 Open Slide 需要会编程吗？"
+    },
+    "rev:openslide:qa[2][1]": {
+      "h": "963c5e3909d7",
+      "t": "**不需要。**在终端版本中，您的智能体会根据日常语言提示编写幻灯片，您也可以直接编辑幻灯片文字。"
+    },
+    "rev:openslide:qa[2][2]": {
+      "h": "eaeb8de864a7",
+      "t": "如何开始使用 Open Slide"
+    },
+    "rev:openslide:qa[3][0]": {
+      "h": "ab4cb29196f8",
+      "t": "不用 AI 也能使用 Open Slide 吗？"
+    },
+    "rev:openslide:qa[3][1]": {
+      "h": "792c10bd85b1",
+      "t": "**可以。**在终端版本中，您可以复制并编辑现有幻灯片；Agent-Native 版本则提供手动工具，可添加页面、文字和形状。"
+    },
+    "rev:openslide:qa[3][2]": {
+      "h": "866146a28cac",
+      "t": "Open Slide 包含哪些功能"
+    },
+    "rev:openslide:qa[4][0]": {
+      "h": "03e9132208be",
+      "t": "有没有无需终端的 Open Slide 应用？"
+    },
+    "rev:openslide:qa[4][1]": {
+      "h": "4ff96507b703",
+      "t": "**有。**Agent-Native 版本可在本地打开，包含示例演示文稿、手动编辑功能和评论串，且不显示智能体面板。"
+    },
+    "rev:openslide:qa[4][2]": {
+      "h": "02da13d7fd2f",
+      "t": "Agent-Native 版本如何运作"
+    },
+    "rev:openslide:qa[5][0]": {
+      "h": "10661b8e3939",
+      "t": "可以把 Open Slide 演示文稿分享为网页吗？"
+    },
+    "rev:openslide:qa[5][1]": {
+      "h": "5875fe00612f",
+      "t": "**可以。**它会生成一个小型网站，您可以放到任何普通的网页托管服务上，也可以导出 PDF。导出 PDF 请使用 Chrome，因为 Safari 无法生成。"
+    },
+    "rev:openslide:qa[5][2]": {
+      "h": "df9e0051ef43",
+      "t": "Open Slide 的导出说明"
+    },
+    "rev:openslide:rep:fb[0].love": {
+      "h": "bcd3c91d6236",
+      "t": "一位用户喜欢**导出幻灯片的外观**，尽管表格很难编辑。"
+    },
+    "rev:openslide:rep:fb[0].miss": {
+      "h": "f0aaa3e7553f",
+      "t": "用户希望**导出的 PowerPoint 能保留表格和动画**，并希望在视频通话中获得更稳定的控制。我们引用的报告来自 Open Slide 的公开问题列表，用户会在那里报告故障。"
+    },
+    "rev:openslide:rep:fb[0].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "你好，感谢你提供这么棒的幻灯片框架。"
+    },
+    "rev:openslide:rep:fb[0].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:openslide:rep:fb[0].q[1].text": {
+      "h": "e21e7cbe98aa",
+      "t": "当前导出的视觉效果不错，只是生成 .pptx 后表格很难编辑"
+    },
+    "rev:openslide:rep:fb[0].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:openslide:rep:fb[0].q[2].text": {
+      "h": "831432535b50",
+      "t": "下载为 PPTX 后，什么都没保留下来"
+    },
+    "rev:openslide:rep:fb[0].q[2].source": {
+      "h": "059b5760536b",
+      "t": "GitHub，2026，关于切换效果和动画"
+    },
+    "rev:openslide:note:editable-pptx-files": {
+      "h": "7bc36b2a03d8",
+      "t": "我们在 Open Slide 2.6.0 的源代码中没有找到 PowerPoint 导入器，不过其发行说明提到了可编辑的 PowerPoint 导出。"
+    },
+    "rev:openslide:note:live-editing": {
+      "h": "7333c09c708b",
+      "t": "使用 Open Slide，轮流处理文件。"
+    },
+    "rev:openslide:note:macro-decks": {
+      "h": "8ebfaedb012d",
+      "t": "我们在 Open Slide 2.6.0 的源代码中没有找到 PowerPoint 导入器。"
+    },
+    "rev:openslide:note:slide-layouts": {
+      "h": "bfc290c2f639",
+      "t": "Open Slide 使用主题，而不是带占位符的版式。"
+    },
+    "rev:openslide:note:presenter-view": {
+      "h": "27b1d2067dca",
+      "t": "Open Slide 的演讲者视图包含演讲者备注。"
+    },
+    "rev:openslide:note:pdf-export": {
+      "h": "8e3422bd529c",
+      "t": "Open Slide 无法从 Safari 导出 PDF。"
+    },
+    "rev:openslide:note:hidden-slides": {
+      "h": "0f577f96ba3b",
+      "t": "Skip slides 模组可以为 Open Slide 的演讲提供精简版。适用于 Agent-Native 版本。"
+    },
+    "rev:openslide:note:print-handouts": {
+      "h": "a2f5eb47aaef",
+      "t": "Print handouts 模组会添加带有备注空间的页面。适用于 Agent-Native 版本。"
+    },
+    "rev:openslide:note:slide-comments": {
+      "h": "0d6a9cb29dfc",
+      "t": "在终端版本中，评论是给智能体的指令。Agent-Native 版本的代码显示，它支持本地评论和回复。"
+    },
+    "rev:openslide:note:slide-transitions": {
+      "h": "37d9277aacfa",
+      "t": "将 Open Slide 导出到 PowerPoint 时，切换效果不会保留。"
+    },
+    "rev:openslide:note:font-replacement": {
+      "h": "174bb0b9effd",
+      "t": "Open Slide 的 Design 面板可以更改幻灯片字体，但仅限于构建时已设置为可共享字体的幻灯片。"
+    },
+    "orig:powerpoint:plans": {
+      "h": "c9eac3d3ed07",
+      "t": "Microsoft 365 Personal 包含桌面版 PowerPoint，价格为每月 $9.99 或每年 $99.99。网页版 PowerPoint 免费。核实于 2026 年 12 月。"
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "比较 PowerPoint 替代产品"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "在 Mac 版 PowerPoint 中打开的一张 NASA 银河系幻灯片，顶部显示功能区，左侧显示缩略图"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "一张来自 NASA 演讲的银河系幻灯片，在 Mac 版 PowerPoint 中打开，顶部显示功能区，左侧显示缩略图，下方显示备注。"
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "在 Mac 版 PowerPoint 中打开的 NASA 演讲封面。"
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "在 Mac 版 PowerPoint 中选中的银河系幻灯片标题，功能区中显示其字体。"
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "在 Mac 版 PowerPoint 中以网格形式显示的 NASA 演示文稿全部 31 张幻灯片。"
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "Mac 版 PowerPoint 中的 Transitions 选项卡，银河系幻灯片已选择 Fade。"
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "适合需要打开 PowerPoint 文件的完整免费办公套件"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "适合在 Mac、iPhone 或 iPad 上制作精美演讲"
+    },
+    "gr:reviews/openslide:Microsoft PowerPoint:Performance.s": {
+      "h": "c4ac2c64c60a",
+      "t": "在我们的 PowerPoint 试用中，三项任务里有两项太快，无法可靠计时。"
+    },
+    "gr:reviews/openslide:Microsoft PowerPoint:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "gr:reviews/openslide:Open Slide:User feedback.s": {
+      "h": "7c0d7290a270",
+      "t": "我们核实到的关于 Open Slide 演示文稿编辑器的第一手评价少于 10 条，因此尚未对用户反馈评分。"
+    },
+    "gr:reviews/openslide:Open Slide:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    }
+  }
+}
