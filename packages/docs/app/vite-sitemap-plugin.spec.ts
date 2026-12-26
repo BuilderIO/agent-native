@@ -337,7 +337,7 @@ describe("docs agent web generation", () => {
           "link" in guide ? "[" + guide.link + "](https://" : undefined;
         const sources =
           page?.markdown?.match(/\[[^\]\n]+\]\(https:\/\//g) ?? [];
-        // oracle-change: Pictures with photographs by others name their source.
+        // oracle-change: A credit names its source and license, and links to the full credits.
         const credits =
           pictureCredit(
             (still && modVideo(mod)?.src) ??

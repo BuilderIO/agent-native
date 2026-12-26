@@ -147,7 +147,7 @@ export function StoreReview({
       opening && name === app.name && creditedBelow.has(app.id)
         ? pictureCredit(shot.src)?.credits.at(0)?.href
         : undefined;
-    const [own] = [opening?.credit ?? []].flat();
+    const own = [opening?.credit ?? []].flat().at(0);
     const galleryCreditHref = own?.license ? own.href : clipCreditHref;
     const clip = (name === app.name ? appClip(app) : undefined) ?? shot.clip;
     const creditsClip =

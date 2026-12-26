@@ -36,9 +36,12 @@ it("lists the source and license of every short credit in the full credits", () 
     resolve(import.meta.dirname, "../../../../public" + fullCredits),
     "utf8",
   );
+  const licenses = Object.values(works).flatMap((work) =>
+    "license" in work ? [work.license.href] : [],
+  );
+  for (const href of licenses) expect(list).toContain(href);
   for (const work of Object.values(works)) {
     expect(work.text.length).toBeLessThan(80);
     expect(list).toContain(work.href);
-    if ("license" in work) expect(list).toContain(work.license.href);
   }
 });

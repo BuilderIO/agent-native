@@ -249,7 +249,9 @@ it.each(reviews)(
       expect(study.images.length).toBeGreaterThan(1);
       expect(shown).toContain(study.heading);
       expect(md).toContain(study.heading);
-      for (const credit of study.kind === "images" ? study.credit : []) {
+      for (const credit of study.kind === "images"
+        ? (study.credit ?? [])
+        : []) {
         expect(shown).toContain(
           typeof credit === "string" ? credit : credit.text,
         );

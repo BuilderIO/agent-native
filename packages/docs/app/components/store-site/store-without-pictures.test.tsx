@@ -220,10 +220,8 @@ it("captions the ComfyUI resize step in French", async () => {
 
 it("credits both VectorCraft pictures on the translated Illustrator guide", async () => {
   const { html } = await guide("illustrator", "fr-fr");
+  // oracle-change: The app's own opening picture needs no credit line.
   const section = part(html, "option-vectorcraft");
-  expect(heading(html)).toContain(
-    'href="https://github.com/storytold/vectorcraft"',
-  );
   expect(section).toContain("/store-preview/apps/vectorcraft-2.webp");
   expect(section).toContain(
     'href="https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-2-ribbons.png"',

@@ -97,7 +97,7 @@ const trials = [
     ...captions,
     slug: "loom",
     heading: "Do both captions still line up?", // i18n-ignore: English editorial exercise
-    caption: "The clip is silent.",
+    caption: "The clip is silent.", // i18n-ignore: English editorial exercise
     instructions:
       "Open the practice clip in Clips. In the Transcript panel, choose Add transcript file and select the SRT. Check that “Choose mint” disappears at 1.75 seconds and “Follow the square” starts at 2.5 seconds.",
     check:
@@ -137,7 +137,7 @@ const trials = [
   {
     ...captions,
     slug: "final-cut-pro",
-    caption:
+    caption: // i18n-ignore: English editorial exercise
       "The diagram shows the original captions, before your edit. The clip is silent.",
     heading: "Can the next editor change a caption?", // i18n-ignore: English editorial exercise
     instructions:
@@ -178,7 +178,7 @@ const trials = [
       "Import the stereo sample into SoundCraft. Select the track and choose Track → Split into Mono. Select only the .L clip. Press ⌘⇧K for Export Clips as Files and click OK. Reopen the file. You should hear one low note followed by silence. Two high notes would mean the right channel came through too.",
     check:
       "Check for one channel, two seconds and a peak near −12 dBFS. For a separate level check, center the eight-second mono clip in SoundCraft and export a stereo mix without normalization. A 3 dB drop from the original −7.9 dBFS puts each side near −10.9 dBFS.",
-    caption:
+    caption: // i18n-ignore: English editorial exercise
       "A 3 dB drop on each side doesn’t mean the stereo mix sounds 3 dB quieter.",
     samples: [
       ["Download the stereo sample (WAV)", "split-mics.wav"],

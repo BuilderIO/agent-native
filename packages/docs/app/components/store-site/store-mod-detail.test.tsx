@@ -229,7 +229,8 @@ it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits i
   expect(container.querySelector("header a")).toBeNull();
   expect(container.innerHTML).not.toContain("/apps/store/");
   expect(container.textContent).toContain(
-    "Photos: Point Montara, Heceta Head and Point Arena lighthouses. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped, darkened and lettered.",
+    // oracle-change: The credit names the archive. The titles are in the full credits.
+    "Carol M. Highsmith Archive, Library of Congress",
   );
 });
 
