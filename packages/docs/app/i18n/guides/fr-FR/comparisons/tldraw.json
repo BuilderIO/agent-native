@@ -1,0 +1,636 @@
+{
+ "units": {
+  "alt:tldraw:lead": {
+   "h": "94c5ec83067f",
+   "t": "Ouvrez **tldraw** ou **Excalidraw** dans un navigateur et vous pourrez commencer à dessiner gratuitement. **AFFiNE** conserve le tableau dans un espace de travail avec vos documents. Qu'est-ce qui change lorsque vous invitez quelqu'un ou revenez au tableau la semaine prochaine ?"
+  },
+  "alt:tldraw:overview": {
+   "h": "d2bcfb848158",
+   "t": "**Excalidraw transforme un organigramme saisi en boîtes que vous pouvez déplacer.** Dans tldraw, vous pouvez diviser un tableau en pages. AFFiNE conserve le dessin et vos notes écrites dans un seul document."
+  },
+  "alt:tldraw:orig.intro": {
+   "h": "66e776ba53bc",
+   "t": "tldraw est un tableau blanc gratuit qui vous permet de conserver plusieurs pages dans un seul dessin."
+  },
+  "alt:tldraw:orig.rev.intro": {
+   "h": "a4ed91fafa46",
+   "t": "**Vous pouvez commencer à dessiner avant de vous connecter.**"
+  },
+  "alt:tldraw:orig.rev.good[0]": {
+   "h": "4b89ddd2d39c",
+   "t": "**Vous pouvez attribuer une page à chaque idée.** Conservez les alternatives côte à côte dans le même fichier sans effectuer de zoom arrière pour les rechercher."
+  },
+  "alt:tldraw:orig.rev.good[1]": {
+   "h": "50daa5523f37",
+   "t": "**Un compte gratuit ajoute des commentaires.** tldraw répertorie également une bibliothèque de tableaux et des liens en lecture seule qui reflètent les modifications ultérieures. Excalidraw réserve ces fonctionnalités pour Plus."
+  },
+  "alt:tldraw:orig.rev.good[2]": {
+   "h": "4fcfc0a01b74",
+   "t": "**Il existe une option hors ligne.** tldraw indique que son application de bureau gratuite fonctionne avec les fichiers sur votre ordinateur sans compte."
+  },
+  "alt:tldraw:orig.rev.bad[0]": {
+   "h": "7542278f803d",
+   "t": "** Enregistrez votre dessin avant de vous inscrire. ** Un utilisateur a signalé avoir perdu les fichiers dans le stockage du navigateur lorsqu'il a rejoint le service cloud de tldraw."
+  },
+  "alt:tldraw:orig.rev.bad[1]": {
+   "h": "e1fdcdef8923",
+   "t": "**Les tableaux de favoris que vous souhaitez revoir.** Un utilisateur a dû rechercher dans l'historique de son navigateur un projet qu'il avait oublié de mettre en signet."
+  },
+  "alt:tldraw:orig.rev.bad[2]": {
+   "h": "7cc62d31d043",
+   "t": "**Vous choisissez parmi une palette définie.** Si un diagramme nécessite les couleurs exactes de votre entreprise, Excalidraw vous permet de saisir un code couleur."
+  },
+  "alt:tldraw:orig.rev.q[0].text": {
+   "h": "f0eec77a2590",
+   "t": "Il a une belle sensation presque dessinée à la main, décontractée et accessible pour ce genre de croquis."
+  },
+  "alt:tldraw:orig.rev.q[0].source": {
+   "h": "dd17cd69c905",
+   "t": "Hacker News, 2026"
+  },
+  "alt:tldraw:orig.rev.q[1].text": {
+   "h": "ee487a0c4d23",
+   "t": "Je suis un utilisateur heureux de tldraw comme tableau blanc depuis des lustres."
+  },
+  "alt:tldraw:orig.rev.q[1].source": {
+   "h": "dd17cd69c905",
+   "t": "Hacker News, 2026"
+  },
+  "alt:tldraw:orig.rev.q[2].text": {
+   "h": "779c6672fcaa",
+   "t": "Je viens de m'inscrire sur le cloud tldraw et j'ai perdu tous les fichiers du stockage du navigateur :'("
+  },
+  "alt:tldraw:orig.rev.q[2].source": {
+   "h": "c129f189b2ed",
+   "t": "Hacker News, 2025"
+  },
+  "alt:tldraw:orig.rev.q[3].text": {
+   "h": "0744e769ea8c",
+   "t": "J'adore tldraw, mais j'avoue que plus d'une fois j'ai dû parcourir mon historique Web pour trouver un projet que j'avais oublié de mettre en favoris."
+  },
+  "alt:tldraw:orig.rev.q[3].source": {
+   "h": "1a76160646cb",
+   "t": "Hacker News, 2024"
+  },
+  "alt:tldraw:orig.rev.link": {
+   "h": "dc56654633db",
+   "t": "Visitez tldraw"
+  },
+  "alt:tldraw:orig.rev.qa[0].q": {
+   "h": "addb51ebd9cc",
+   "t": "tldraw fonctionne-t-il hors ligne ?"
+  },
+  "alt:tldraw:orig.rev.qa[0].a": {
+   "h": "5a64c01432df",
+   "t": "tldraw indique que son application de bureau gratuite fonctionne hors ligne. Si vous êtes loin du Wi-Fi, enregistrez un fichier local avant de partir."
+  },
+  "alt:tldraw:orig.rev.qa[0].sources[0]": {
+   "h": "e385447d0b7b",
+   "t": "tldraw sur son application de bureau"
+  },
+  "alt:tldraw:orig.rev.qa[1].q": {
+   "h": "9b52180f2f9a",
+   "t": "Puis-je enregistrer un tableau tldraw au format PDF ?"
+  },
+  "alt:tldraw:orig.rev.qa[1].a": {
+   "h": "f5408c0d4e66",
+   "t": "The web export menu offers SVG and PNG. Le code de tldraw répertorie également une commande Imprimer, alors recherchez Enregistrer au format PDF dans la boîte de dialogue d'impression de votre ordinateur."
+  },
+  "alt:tldraw:orig.rev.qa[1].sources[0]": {
+   "h": "f82070cd082a",
+   "t": "La demande d'export PDF"
+  },
+  "alt:tldraw:orig.rev.qa[1].sources[1]": {
+   "h": "f7d081773831",
+   "t": "La liste des commandes de tldraw"
+  },
+  "alt:tldraw:orig.rev.qa[2].q": {
+   "h": "2893b822461d",
+   "t": "Une équipe peut-elle organiser un tldraw en privé ?"
+  },
+  "alt:tldraw:orig.rev.qa[2].a": {
+   "h": "428f9de74adf",
+   "t": "tldraw décrit un serveur que les équipes peuvent exécuter sur leur propre réseau. Son annonce appelle cela une version anticipée et donne à la clé de licence gratuite une durée de 90 jours."
+  },
+  "alt:tldraw:orig.rev.qa[2].sources[0]": {
+   "h": "e385447d0b7b",
+   "t": "tldraw sur son application de bureau"
+  },
+  "alt:tldraw:app:excalidraw.intro": {
+   "h": "5b07060e7017",
+   "t": "Excalidraw est un tableau blanc de navigateur gratuit qui s'ouvre sans compte. Il obtient un C global, retenu car il ne peut pas ouvrir les fichiers tldraw."
+  },
+  "alt:tldraw:app:excalidraw.slides[0].alt": {
+   "h": "31aef7811ff5",
+   "t": "Un plan de lancement dans Excalidraw. La zone de construction est déplacée vers la droite et vers l'arrière, et ses flèches restent attachées."
+  },
+  "alt:tldraw:app:excalidraw.slides[0].caption": {
+   "h": "968eb461a96e",
+   "t": "Le plan de lancement est fictif."
+  },
+  "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
+   "h": "31aef7811ff5",
+   "t": "Un plan de lancement dans Excalidraw. La zone de construction est déplacée vers la droite et vers l'arrière, et ses flèches restent attachées."
+  },
+  "alt:tldraw:app:excalidraw.slides[0].clip.caption": {
+   "h": "968eb461a96e",
+   "t": "Le plan de lancement est fictif."
+  },
+  "alt:tldraw:app:excalidraw.slides[1].alt": {
+   "h": "9eff4aec2802",
+   "t": "Deux cases arrondies sélectionnées dans Excalidraw. Cliquer sur l'échantillon de trait bleu rend les deux contours bleus, puis cliquer sur noir les ramène."
+  },
+  "alt:tldraw:app:excalidraw.slides[1].clip.alt": {
+   "h": "9eff4aec2802",
+   "t": "Deux cases arrondies sélectionnées dans Excalidraw. Cliquer sur l'échantillon de trait bleu rend les deux contours bleus, puis cliquer sur noir les ramène."
+  },
+  "alt:tldraw:app:excalidraw.rev.good[0]": {
+   "h": "5c243b90f27d",
+   "t": "**Vous pouvez réorganiser un organigramme sans reconnecter les flèches.** Lorsque nous avons déplacé la case du milieu dans un organigramme, les deux flèches sont restées attachées."
+  },
+  "alt:tldraw:app:excalidraw.rev.good[1]": {
+   "h": "24d4a1c54982",
+   "t": "**Ses créateurs disent qu'ils ne peuvent pas lire une session en direct.** Excalidraw affirme que le dessin est crypté de bout en bout."
+  },
+  "alt:tldraw:app:excalidraw.rev.good[2]": {
+   "h": "01d75d816cd8",
+   "t": "**Vous pouvez installer l'éditeur dans votre propre produit.** Excalidraw utilise la licence MIT. Le guide des licences de tldraw nécessite une clé pour les produits en direct, y compris les projets de loisirs."
+  },
+  "alt:tldraw:app:excalidraw.rev.bad[0]": {
+   "h": "4a4fc495eb2b",
+   "t": "**Excalidraw gratuit conserve un dessin à la fois.** De plus, ajoute une liste enregistrée de tableaux. Il n'y a pas de pages. La sauvegarde de fichiers est votre travail."
+  },
+  "alt:tldraw:app:excalidraw.rev.bad[1]": {
+   "h": "100d6445e76b",
+   "t": "**Les étiquettes ont moins d'options de formatage.** tldraw documente le texte en gras, les listes et les liens au sein d'une étiquette. Dans Excalidraw, vous ne pouvez pas mettre un seul mot en gras."
+  },
+  "alt:tldraw:app:excalidraw.rev.bad[2]": {
+   "h": "81a02870916b",
+   "t": "**Continuez à modifier les tableaux existants dans tldraw.** Nous avons perdu les cases et les flèches lorsque nous avons collé les tableaux dans Excalidraw."
+  },
+  "alt:tldraw:app:excalidraw.rev.q[0].text": {
+   "h": "08e95faf9251",
+   "t": "Le style brouillon d’Excalidraw m’aide à exprimer l’idée d’informalité…"
+  },
+  "alt:tldraw:app:excalidraw.rev.q[0].source": {
+   "h": "1a76160646cb",
+   "t": "Hacker News, 2024"
+  },
+  "alt:tldraw:app:excalidraw.rev.q[1].text": {
+   "h": "e085521c5322",
+   "t": "… L'aspect sommaire indique clairement que les conceptions sont approximatives et non des plans, elles sont privées et se chargent instantanément."
+  },
+  "alt:tldraw:app:excalidraw.rev.q[1].source": {
+   "h": "dd17cd69c905",
+   "t": "Hacker News, 2026"
+  },
+  "alt:tldraw:app:excalidraw.rev.q[2].text": {
+   "h": "027e19b8d80d",
+   "t": "J'ai fermé un onglet et l'ai rouvert et mon dessin était toujours là, probablement depuis localStorage."
+  },
+  "alt:tldraw:app:excalidraw.rev.q[2].source": {
+   "h": "dd17cd69c905",
+   "t": "Hacker News, 2026"
+  },
+  "alt:tldraw:app:excalidraw.rev.q[3].text": {
+   "h": "9eb09db14953",
+   "t": "Cela aurait été formidable si Excalidraw facilitait la gestion de plusieurs scènes."
+  },
+  "alt:tldraw:app:excalidraw.rev.q[3].source": {
+   "h": "dd17cd69c905",
+   "t": "Hacker News, 2026"
+  },
+  "alt:tldraw:app:excalidraw.rev.q[4].text": {
+   "h": "9e1a29021a2f",
+   "t": "Oui, j'ai utilisé Excalidraw pendant un certain temps, mais une fois que la nouveauté du look sommaire s'est dissipée, c'est vraiment un programme de dessin très basique."
+  },
+  "alt:tldraw:app:excalidraw.rev.q[4].source": {
+   "h": "1a76160646cb",
+   "t": "Hacker News, 2024"
+  },
+  "alt:tldraw:app:excalidraw.rev.qa[0].q": {
+   "h": "74e589479b2d",
+   "t": "Puis-je envoyer un lien Excalidraw que les gens peuvent uniquement consulter ?"
+  },
+  "alt:tldraw:app:excalidraw.rev.qa[0].a": {
+   "h": "83e001086a5d",
+   "t": "Excalidraw répertorie les liens en lecture seule dans l'éditeur gratuit. Ses plans placent des liens de visualisation en direct uniquement sous Plus."
+  },
+  "alt:tldraw:app:excalidraw.rev.qa[0].sources[0]": {
+   "h": "12da60ed7771",
+   "t": "Page du projet Excalidraw"
+  },
+  "alt:tldraw:app:excalidraw.rev.qa[0].sources[1]": {
+   "h": "6ee2e474d15e",
+   "t": "Les plans d'Excalidraw"
+  },
+  "alt:tldraw:app:excalidraw.rev.qa[1].q": {
+   "h": "936225417d81",
+   "t": "Puis-je continuer à modifier un PNG que j’envoie depuis Excalidraw ?"
+  },
+  "alt:tldraw:app:excalidraw.rev.qa[1].a": {
+   "h": "b5ce5e600892",
+   "t": "Le menu PNG propose « Inclure les données de dessin ». Nous n’avons pas vérifié si le PNG serait rouvert pour édition. Conservez également votre fichier de dessin."
+  },
+  "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
+   "h": "9303c16b6f7a",
+   "t": "Comment un utilisateur d'Excalidraw garde un PNG modifiable"
+  },
+  "alt:tldraw:app:excalidraw.rev.qa[2].q": {
+   "h": "f0f21260894f",
+   "t": "Excalidraw fonctionne-t-il hors ligne ?"
+  },
+  "alt:tldraw:app:excalidraw.rev.qa[2].a": {
+   "h": "e816b40ba06d",
+   "t": "La page du projet d'Excalidraw répertorie la prise en charge hors ligne de son application Web."
+  },
+  "alt:tldraw:app:excalidraw.rev.qa[2].sources[0]": {
+   "h": "12da60ed7771",
+   "t": "Page du projet Excalidraw"
+  },
+  "alt:tldraw:app:affine.intro": {
+   "h": "10f29de47a91",
+   "t": "AFFiNE est un espace de travail gratuit dans lequel chaque document peut basculer entre une page et un tableau blanc, et le tableau conserve vos notes, images et liens ensemble."
+  },
+  "alt:tldraw:app:affine.slides[0].alt": {
+   "h": "ac91f1570ec6",
+   "t": "Un tableau intitulé Plan de lancement du printemps dans AFFiNE, avec trois notes colorées, une liste de contrôle, une photo d'un vieux bus et trois cases reliées par des flèches"
+  },
+  "alt:tldraw:app:affine.slides[0].caption": {
+   "h": "968eb461a96e",
+   "t": "Le plan de lancement est fictif."
+  },
+  "alt:tldraw:app:affine.slides[0].credit.text": {
+   "h": "a161a99eaa69",
+   "t": "Photo : Pablo García Saldaña, CC0"
+  },
+  "alt:tldraw:app:affine.rev.intro": {
+   "h": "766f42d74f05",
+   "t": "AFFiNE place le tableau dans votre espace de travail, en mode tableau blanc sans bord, avec des cadres, des flèches et des notes. Nous avons uniquement réalisé la planche sur la photo ; le reste provient de la documentation et du code de ses créateurs."
+  },
+  "alt:tldraw:app:affine.rev.good[0]": {
+   "h": "f7c63bf087c6",
+   "t": "**Les notes et les croquis partagent un seul document.** Transformez une page en tableau blanc et inversement, afin que le plan et le dessin restent ensemble."
+  },
+  "alt:tldraw:app:affine.rev.good[1]": {
+   "h": "dabe79175c1e",
+   "t": "**Vos tableaux se trouvent dans une liste d'espaces de travail.** Ils peuvent rester sur votre ordinateur, ou jusqu'à trois personnes peuvent dessiner ensemble en direct dans un espace de travail cloud gratuit."
+  },
+  "alt:tldraw:app:affine.rev.good[2]": {
+   "h": "7d6a14ece1ea",
+   "t": "**Vous pouvez l'exécuter sur votre propre serveur.** C'est gratuit pour un maximum de dix personnes. La plupart des logiciels AFFiNE sont open source sous licence MIT, y compris le tableau blanc. Le serveur et certaines parties du bureau disposent de la propre licence d’AFFiNE, et les grandes équipes ont besoin d’une licence payante."
+  },
+  "alt:tldraw:app:affine.rev.bad[0]": {
+   "h": "765cebefc06c",
+   "t": "**Les invités doivent avoir un compte pour dessiner.** Vous les invitez par e-mail. Un lien seul permet uniquement aux gens de regarder."
+  },
+  "alt:tldraw:app:affine.rev.bad[1]": {
+   "h": "679a4b6c4935",
+   "t": "**AI est un module complémentaire payant.** AFFiNE AI pour les documents et les tableaux blancs coûte $8.90 par mois, facturé annuellement."
+  },
+  "alt:tldraw:app:affine.rev.bad[2]": {
+   "h": "d61912a7faf6",
+   "t": "**Des modèles, pas des bibliothèques de formes.** AFFiNE propose des modèles de tableaux prêts à l'emploi à dupliquer. Excalidraw dispose d'une bibliothèque publique d'ensembles de formes que les gens partagent."
+  },
+  "alt:tldraw:app:affine.rev.qa[0].q": {
+   "h": "9af579f75e1d",
+   "t": "Les gens peuvent-ils dessiner sur mon tableau AFFiNE à partir d’un lien ?"
+  },
+  "alt:tldraw:app:affine.rev.qa[0].a": {
+   "h": "19eea8ade771",
+   "t": "Non sans y adhérer. Invitez des personnes par e-mail sur l'espace de travail et elles acceptent de devenir membres. Toute personne disposant du lien peut afficher une page partagée lorsqu’elle est déconnectée."
+  },
+  "alt:tldraw:app:affine.rev.qa[0].sources[0]": {
+   "h": "2a68f7d87267",
+   "t": "Comment fonctionnent les espaces de travail AFFiNE"
+  },
+  "alt:tldraw:app:affine.rev.qa[0].sources[1]": {
+   "h": "5370a8f8b0a5",
+   "t": "Suivi des problèmes AFFiNE lors de l'affichage d'un lien hors connexion"
+  },
+  "alt:tldraw:app:affine.rev.qa[1].q": {
+   "h": "5c5c9dfab3a3",
+   "t": "AFFiNE fonctionne-t-il hors ligne ?"
+  },
+  "alt:tldraw:app:affine.rev.qa[1].a": {
+   "h": "be0a5998d3f0",
+   "t": "Ses créateurs décrivent le client de bureau comme étant compatible hors ligne, avec vos données stockées sur votre appareil."
+  },
+  "alt:tldraw:app:affine.rev.qa[1].sources[0]": {
+   "h": "ee0dbfc81e94",
+   "t": "Page de téléchargement d'AFFiNE"
+  },
+  "alt:tldraw:app:affine.rev.qa[2].q": {
+   "h": "82d375a32295",
+   "t": "Puis-je enregistrer un tableau AFFiNE au format PDF ?"
+  },
+  "alt:tldraw:app:affine.rev.qa[2].a": {
+   "h": "b6ecb1f642d9",
+   "t": "Oui. L'éditeur enregistre un PDF du tableau. La page contient une image de la toile, pas des formes modifiables."
+  },
+  "alt:tldraw:app:affine.rev.qa[2].sources[0]": {
+   "h": "48bf83365c4b",
+   "t": "Code d'export de la planche de l'éditeur AFFiNE"
+  },
+  "alt:tldraw:out:affine.action": {
+   "h": "0256ce89ef2d",
+   "t": "Visitez AFFiNE"
+  },
+  "alt:tldraw:compat.heading": {
+   "h": "d2ce98efad95",
+   "t": "Puis-je continuer à éditer un tableau tldraw si je le colle dans Excalidraw ?"
+  },
+  "alt:tldraw:compat.body": {
+   "h": "e886ac5b8920",
+   "t": "**Si quelqu'un a seulement besoin de voir le tableau, envoyez une photo.** Le menu d'exportation Web de tldraw propose SVG et PNG."
+  },
+  "alt:tldraw:compat.evidence": {
+   "h": "42d3663ae8ec",
+   "t": "Comment nous évaluons les transferts sur tableau blanc"
+  },
+  "alt:tldraw:compat.table.takeaway": {
+   "h": "30c614524516",
+   "t": "Continuez à éditer le tableau d'origine dans tldraw."
+  },
+  "alt:tldraw:compat.table.col[0]": {
+   "h": "3fe4b3f5d587",
+   "t": "Tableau collé"
+  },
+  "alt:tldraw:compat.table.col[1]": {
+   "h": "7ef84dcd839c",
+   "t": "À quoi s'attendre"
+  },
+  "alt:tldraw:compat.table.row[0].c[0]": {
+   "h": "c5538b5aacb6",
+   "t": "Formes perdues"
+  },
+  "alt:tldraw:compat.table.row[0].c[1]": {
+   "h": "e4096ea31480",
+   "t": "Toutes les 20 cartes que nous avons collées à partir de tldraw sont arrivées uniquement sous forme de texte brut. Vous devrez redessiner les cases et les flèches dans Excalidraw."
+  },
+  "alt:tldraw:compat.table.row[1].c[0]": {
+   "h": "3376bd93b5d9",
+   "t": "Pas essayé"
+  },
+  "alt:tldraw:compat.table.row[1].c[1]": {
+   "h": "af3204b77718",
+   "t": "Nous n'avons pas essayé de déplacer un tableau tldraw dans AFFiNE."
+  },
+  "alt:tldraw:cred[0].text": {
+   "h": "98837f3b91e4",
+   "t": "Photo du board AFFiNE : Le plan de lancement est établi."
+  },
+  "alt:tldraw:cred[1].text": {
+   "h": "2ecfa3637935",
+   "t": "Clip du plan de lancement Excalidraw : Le plan de lancement est constitué."
+  },
+  "orig:tldraw:plans": {
+   "h": "50dac0b4cb0e",
+   "t": "tldraw répertorie ses tableaux blancs Web et de bureau comme **gratuits**. Le compte gratuit ajoute des commentaires et une liste de tableaux enregistrés. Les développeurs qui utilisent la boîte à outils dans un produit en direct ont besoin d'une licence. Vérifié en décembre 2026."
+  },
+  "orig:tldraw:guideLink": {
+   "h": "c5fb3f25f142",
+   "t": "Comparez les alternatives à tldraw"
+  },
+  "cmp:tldraw:takeaway": {
+   "h": "121669e38407",
+   "t": "**Passez à Excalidraw** si vous souhaitez dessiner avec des personnes sans compte dès maintenant, si vous ajoutez un tableau blanc à votre propre produit ou si vous aimez un vrai look crayon.\n\n**Choisissez AFFiNE** si vous souhaitez que le tableau vive avec vos notes, conservez plusieurs documents dans un seul espace de travail ou exécutez l'intégralité de l'espace de travail sur votre propre serveur (gratuit pour un maximum de dix personnes). Son IA est un module complémentaire payant et les invités ont besoin d'un compte pour dessiner avec vous.\n\n**Restez avec tldraw** si vous divisez vos tableaux en pages ou si vous envoyez souvent des liens que les gens devraient uniquement consulter. C’est gratuit, donc il n’y a aucune facture à échapper.\n\nContinuez à éditer vos tableaux tldraw existants dans tldraw. Le dessin est tout le travail d’Excalidraw, et personne n’a besoin d’un compte. AFFiNE fait légèrement mieux en termes de fonctionnalités car il propose également du texte formaté, des vidéos et une exportation PDF gratuite."
+  },
+  "cmp:tldraw:method": {
+   "h": "1e448d23be6c",
+   "t": "Nous avons testé Excalidraw avec les planches de tldraw. Nous n’avons pas évalué la propre compatibilité de tldraw, donc son ensemble provient de ses autres notes.\n\nEn 23 décembre 2026, nous avons utilisé tldraw dans un navigateur sans nous connecter. Nous avons enregistré trois boîtes étiquetées au format SVG. Le menu proposait également du PNG.\n\nNous avons utilisé Excalidraw 0.18.1, la version sur laquelle Get s'appuie. Sa commande Open a rejeté la carte tldraw originale que nous avons essayée, nous avons donc copié les 20 cartes de tldraw et les avons collées dans Excalidraw. Nous avons reconstruit nous-mêmes les 20 cartes à partir des schémas publiés. Pour la carte 18, nous avons utilisé la pièce de rechange que nous avions choisie à l'avance car nous ne pouvions pas créer l'original dans tldraw. Nous avons enregistré et rouvert tous les 20 dans Excalidraw. Nous avons recollé 19 dans tldraw et les avons vérifiés là-bas. Un menu bloquait cette étape pour la planche 11, qui avait déjà perdu ses formes dans Excalidraw. Excalidraw ne peut pas ouvrir les fichiers tldraw. La note des fonctionnalités d'Excalidraw est passée de C à B car nous accordons désormais un demi-point chacun pour les commentaires, une liste enregistrée de tableaux et l'exportation PDF, que son créateur vend en Plus. Le dessin IA est passé d'un point à la moitié, car la version gratuite le limite à dix requêtes par jour. La version gratuite n'a pas changé.\n\nLes citations renvoient aux messages originaux. Les prix proviennent de la page de chaque fabricant.\n\nNous avons utilisé AFFiNE 0.27.4 sur un Mac pour créer un tableau et avons déplacé une boîte pour voir si sa flèche suivait. Ses autres réponses proviennent des documents de ses fabricants, du code, de la page de tarification et du suivi des problèmes, vérifiés le 24 décembre 2026."
+  },
+  "cmp:tldraw:row:arrows.note": {
+   "h": "5461f54aa2b5",
+   "t": "Le guide de tldraw explique comment attacher une flèche à une forme. Dans Excalidraw, la flèche suit la case lorsque vous la déplacez. Dans AFFiNE, la flèche suivait également la case que nous avions déplacée."
+  },
+  "cmp:tldraw:row:sticky-notes.note": {
+   "h": "36d39014d835",
+   "t": "Tous les trois ont un outil de pense-bête."
+  },
+  "cmp:tldraw:row:rich-text.note": {
+   "h": "c0a741a54e6a",
+   "t": "C'est une demande ouverte pour Excalidraw. Le mod Highlight words peut marquer quelques mots en jaune. Le texte AFFiNE prend en charge le gras, les listes et les liens."
+  },
+  "cmp:tldraw:row:frames.note": {
+   "h": "0401c20d61d3",
+   "t": "Un cadre regroupe une partie du canevas afin que vous puissiez le déplacer ou l'exporter seul. AFFiNE a aussi des cadres."
+  },
+  "cmp:tldraw:row:images.note": {
+   "h": "8b07c875ca04",
+   "t": "Déposez une image sur l’une des trois toiles."
+  },
+  "cmp:tldraw:row:live.note": {
+   "h": "11e71fd3d1fa",
+   "t": "Les invités n’ont pas besoin d’un compte dans tldraw ou Excalidraw. Dans AFFiNE, jusqu'à trois personnes peuvent se réunir en direct dans un espace de travail cloud gratuit, et chacune a besoin d'un compte."
+  },
+  "cmp:tldraw:row:export-image.note": {
+   "h": "c7729b1f05f9",
+   "t": "tldraw enregistre le SVG, Excalidraw propose PNG et SVG, et l'éditeur d'exportation d'AFFiNE enregistre un PNG du tableau."
+  },
+  "cmp:tldraw:row:pen.note": {
+   "h": "f10ef5e343f2",
+   "t": "Le code d'Excalidraw inclut un réglage de pression pour les lignes à main levée. AFFiNE aussi."
+  },
+  "cmp:tldraw:row:pages.note": {
+   "h": "a85eb498aa17",
+   "t": "C'est une demande ouverte pour Excalidraw. Utilisez plutôt un cadre pour chaque sujet et le mod Present frames pour les parcourir. AFFiNE conserve plusieurs documents distincts dans un seul espace de travail, et non des pages dans un seul fichier de tableau."
+  },
+  "cmp:tldraw:row:any-color.note": {
+   "h": "3231367c0299",
+   "t": "tldraw a une palette définie. Excalidraw accepte un code couleur. Le sélecteur de couleurs de forme d'AFFiNE accepte une couleur personnalisée."
+  },
+  "cmp:tldraw:row:libraries.note": {
+   "h": "5075e104ca54",
+   "t": "Excalidraw possède une large collection publique constituée par ses utilisateurs. tldraw est toujours en train de construire le sien. AFFiNE propose des modèles de tableaux prêts à l'emploi à dupliquer, et non une bibliothèque publique d'ensembles de formes."
+  },
+  "cmp:tldraw:row:comments.note": {
+   "h": "3526f0ba689e",
+   "t": "Excalidraw conserve les commentaires pour Plus. Dans AFFiNE, activez d’abord la synchronisation."
+  },
+  "cmp:tldraw:row:view-only.note": {
+   "h": "e27b68c11c6a",
+   "t": "Les liens tldraw en lecture seule reflètent les modifications ultérieures. Excalidraw gratuit envoie une copie corrigée. AFFiNE permet à toute personne disposant du lien d'afficher une page partagée lorsqu'elle est déconnectée."
+  },
+  "cmp:tldraw:row:board-list.note": {
+   "h": "c8d1d103b5e2",
+   "t": "Excalidraw gratuit conserve un dessin dans votre navigateur. De plus, ajoute un nombre illimité de dessins et de dossiers. AFFiNE répertorie vos documents et tableaux dans un espace de travail sur votre appareil ou dans le cloud."
+  },
+  "cmp:tldraw:row:export-pdf.note": {
+   "h": "96bbcf9c0a7a",
+   "t": "C'est une demande ouverte pour tldraw. Excalidraw le garde pour Plus. AFFiNE enregistre un PDF, mais la page contient une image du tableau, pas des formes modifiables."
+  },
+  "cmp:tldraw:row:mermaid.note": {
+   "h": "d45491b9c4ad",
+   "t": "Collez le texte de Mermaid dans tldraw ou Excalidraw et modifiez le résultat. AFFiNE affiche un aperçu de Sirène dans un bloc de code, pas des cases que vous pouvez déplacer."
+  },
+  "cmp:tldraw:row:videos.note": {
+   "h": "910a17f132c5",
+   "t": "C'est une demande ouverte pour Excalidraw. AFFiNE lit un petit fichier vidéo sur la toile."
+  },
+  "cmp:tldraw:row:web-embeds.note": {
+   "h": "38eb23096e4d",
+   "t": "Tous les trois transforment les liens des sites pris en charge en fenêtres dynamiques. AFFiNE embarque également des pages web telles que YouTube et Figma."
+  },
+  "cmp:tldraw:row:ai.note": {
+   "h": "570248a9ef91",
+   "t": "Excalidraw l'a intégré, avec dix requêtes gratuites par jour. Le plus permet plus. tldraw le fait via votre propre application d'IA, telle que ChatGPT. AFFiNE AI est un module complémentaire payant pour les documents et les tableaux blancs."
+  },
+  "cmp:tldraw:row:agents.note": {
+   "h": "c08732215459",
+   "t": "Un agent peut ouvrir et modifier vos tableaux tldraw gratuitement. La connexion gratuite d'Excalidraw permet de créer de nouveaux dessins et d'atteindre ceux enregistrés nécessite Plus. AFFiNE permet à un agent IA de créer des blocs sur le canevas, mais il ne peut pas encore choisir où ils vont."
+  },
+  "cmp:tldraw:row:encrypted.note": {
+   "h": "0452cecfe56b",
+   "t": "Excalidraw crypte les sessions live de bout en bout. tldraw ne le promet pas pour son site Web, mais son application de bureau conserve les fichiers sur votre propre ordinateur. Pour AFFiNE, le cryptage des fichiers sur votre ordinateur reste une demande ouverte."
+  },
+  "cmp:tldraw:row:offline.note": {
+   "h": "592a12497da3",
+   "t": "Pour le travail hors ligne, tldraw propose une application de bureau. Les créateurs d’Excalidraw affirment que son application Web fonctionne hors ligne. L'application de bureau d'AFFiNE fonctionne hors ligne avec les fichiers sur votre appareil."
+  },
+  "cmp:tldraw:row:no-account.note": {
+   "h": "e34bd903ad9c",
+   "t": "tldraw et Excalidraw s'ouvrent directement sur une toile vierge. L'application de bureau gratuite d'AFFiNE s'ouvre dans un espace de travail local sans compte. Son application Web vous demande de vous connecter."
+  },
+  "cmp:tldraw:row:live-no-account.note": {
+   "h": "a6f6eca9dd47",
+   "t": "Le site Web de tldraw nécessite que le propriétaire se connecte. Son application de bureau peut partager avec des personnes sur le même réseau, aucun compte n'est nécessaire. Dans AFFiNE, les personnes rejoignent un espace de travail cloud par e-mail et ont besoin d'un compte."
+  },
+  "cmp:tldraw:row:self-host.note": {
+   "h": "6b0a2edbaa90",
+   "t": "Le serveur de tldraw inclut le dessin en direct mais constitue un premier aperçu avec une clé de 90 jours. Excalidraw est gratuit pour de bon mais laisse de côté le dessin en direct. Le serveur d'AFFiNE est une édition distincte que vous installez vous-même. C’est gratuit jusqu’à dix personnes."
+  },
+  "cmp:tldraw:row:in-product.note": {
+   "h": "ccb39b2c8e6d",
+   "t": "Excalidraw est gratuit dans tous les produits. tldraw a besoin d'une licence une fois votre produit en ligne, bien qu'il puisse en accorder une gratuite pour un projet non commercial. L'éditeur d'AFFiNE est sous licence MIT, mais son code serveur et certains codes de bureau natifs utilisent la propre licence d'AFFiNE."
+  },
+  "cmp:tldraw:fb[0].love": {
+   "h": "e9007bba8160",
+   "t": "**Les gens aiment la rapidité avec laquelle ils peuvent commencer à dessiner dans tldraw** et la façon dont il fonctionne avec un stylo. Deux personnes décrivent le partage d'un canevas avec des agents de codage."
+  },
+  "cmp:tldraw:fb[0].miss": {
+   "h": "5fb1c0581b84",
+   "t": "**Trouver et conserver un ancien travail est un point sensible.** Certaines personnes ont perdu leurs tableaux, dont une qui venait de créer un compte."
+  },
+  "cmp:tldraw:fb[0].q[0].text": {
+   "h": "f0eec77a2590",
+   "t": "Il a une belle sensation presque dessinée à la main, décontractée et accessible pour ce genre de croquis."
+  },
+  "cmp:tldraw:fb[0].q[0].source": {
+   "h": "dd17cd69c905",
+   "t": "Hacker News, 2026"
+  },
+  "cmp:tldraw:fb[0].q[1].text": {
+   "h": "799805cf69d4",
+   "t": "excellent support du stylet et du toucher."
+  },
+  "cmp:tldraw:fb[0].q[1].source": {
+   "h": "6c28bd25fb65",
+   "t": "Hacker News, 2023"
+  },
+  "cmp:tldraw:fb[0].q[2].text": {
+   "h": "a345b61d8c0b",
+   "t": "J'adore tldraw, mais j'avoue que plus d'une fois j'ai dû parcourir mon historique Web pour trouver un projet que j'avais oublié de mettre en favoris."
+  },
+  "cmp:tldraw:fb[0].q[2].source": {
+   "h": "1a76160646cb",
+   "t": "Hacker News, 2024"
+  },
+  "cmp:tldraw:fb[0].q[3].text": {
+   "h": "b09ae8c9ab0f",
+   "t": "Pourquoi tldraw devient-il de plus en plus centralisé/nécessite-t-il une licence spéciale..."
+  },
+  "cmp:tldraw:fb[0].q[3].source": {
+   "h": "c129f189b2ed",
+   "t": "Hacker News, 2025"
+  },
+  "cmp:tldraw:fb[1].love": {
+   "h": "bf2f8768eace",
+   "t": "**Les gens aiment le peu de choses à penser dans Excalidraw.** Certains aiment son style sommaire."
+  },
+  "cmp:tldraw:fb[1].miss": {
+   "h": "33e93e1c0687",
+   "t": "**Certains le dépassent.** D'autres ont du mal à garder une trace des dessins. Une personne a opté pour draw.io parce que le look semblait trop décontracté pour les clients."
+  },
+  "cmp:tldraw:fb[1].q[0].text": {
+   "h": "60cde23deafd",
+   "t": "son petit ensemble d'outils et ses couleurs par défaut sont parfaits pour moi lorsque j'ai besoin de dessiner un diagramme"
+  },
+  "cmp:tldraw:fb[1].q[0].source": {
+   "h": "1a76160646cb",
+   "t": "Hacker News, 2024"
+  },
+  "cmp:tldraw:fb[1].q[1].text": {
+   "h": "0cf117bb5964",
+   "t": "J'utilise beaucoup excalidraw et c'est difficile de gérer différents dessins."
+  },
+  "cmp:tldraw:fb[1].q[1].source": {
+   "h": "dd17cd69c905",
+   "t": "Hacker News, 2026"
+  },
+  "cmp:tldraw:fb[1].q[2].text": {
+   "h": "80c2dff53313",
+   "t": "Cela semble également très peu professionnel, donc si jamais vous devez écrire des diagrammes destinés aux clients, vous vous retrouverez avec une fragmentation des outils."
+  },
+  "cmp:tldraw:fb[1].q[2].source": {
+   "h": "dd17cd69c905",
+   "t": "Hacker News, 2026"
+  },
+  "gr:alternatives/tldraw:Excalidraw:Development.s": {
+   "h": "f82d7b4ce3c8",
+   "t": "Les versions datées que nous avons trouvées couvrent la bibliothèque de dessins et le service payant d'Excalidraw, ne laissant aucune trace datée de l'application Web gratuite."
+  },
+  "gr:alternatives/tldraw:Excalidraw:Development.st": {
+   "h": "987258b91c64",
+   "t": "Aucune sortie datée"
+  },
+  "gr:alternatives/tldraw:Excalidraw:Performance.s": {
+   "h": "6d63002788d1",
+   "t": "Nous n’avons pas noté Excalidraw et tldraw pour leur vitesse. Lors d'un essai avec une carte en forme de 995, les deux applications ont terminé chaque tâche en moins d'une demi-seconde, ce qui est trop rapide pour une note équitable."
+  },
+  "gr:alternatives/tldraw:Excalidraw:Performance.st": {
+   "h": "f83d298e6751",
+   "t": "Non noté"
+  },
+  "gr:alternatives/tldraw:tldraw:Compatibility.s": {
+   "h": "d5deac8cfaf7",
+   "t": "Nous avons utilisé les propres tableaux de tldraw pour tester Excalidraw et nous n'avons pas évalué tldraw dessus."
+  },
+  "gr:alternatives/tldraw:tldraw:Compatibility.st": {
+   "h": "51e3a01219f2",
+   "t": "Non testé"
+  },
+  "gr:alternatives/tldraw:tldraw:Development.s": {
+   "h": "9d63f72d1652",
+   "t": "Les notes de version que nous avons trouvées couvrent les outils destinés aux développeurs, ils ne peuvent donc pas nous dire quand l'application Web tldraw a changé."
+  },
+  "gr:alternatives/tldraw:tldraw:Development.st": {
+   "h": "987258b91c64",
+   "t": "Aucune sortie datée"
+  },
+  "gr:alternatives/tldraw:tldraw:Performance.s": {
+   "h": "6d63002788d1",
+   "t": "Nous n’avons pas noté Excalidraw et tldraw pour leur vitesse. Lors d'un essai avec une carte en forme de 995, les deux applications ont terminé chaque tâche en moins d'une demi-seconde, ce qui est trop rapide pour une note équitable."
+  },
+  "gr:alternatives/tldraw:tldraw:Performance.st": {
+   "h": "f83d298e6751",
+   "t": "Non noté"
+  },
+  "gr:alternatives/tldraw:AFFiNE:Compatibility.s": {
+   "h": "b74b76c3f995",
+   "t": "Nous avons ajouté AFFiNE le 24 décembre 2026, et n'avons pas testé la manière dont ses cartes sont transférées vers ou depuis tldraw et Excalidraw."
+  },
+  "gr:alternatives/tldraw:AFFiNE:Compatibility.st": {
+   "h": "51e3a01219f2",
+   "t": "Non testé"
+  },
+  "gr:alternatives/tldraw:AFFiNE:Performance.s": {
+   "h": "4c109e9b63e8",
+   "t": "Nous n'avons pas chronométré AFFiNE, car sa liste d'importation ne contient aucune entrée pour les tableaux tldraw."
+  },
+  "gr:alternatives/tldraw:AFFiNE:Performance.st": {
+   "h": "51e3a01219f2",
+   "t": "Non testé"
+  }
+ }
+}

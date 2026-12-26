@@ -1,0 +1,780 @@
+{
+  "units": {
+    "alt:google-chrome:lead": {
+      "h": "c579ae445546",
+      "t": "Ni Brave ni Zen se sincronizan con tu cuenta de Google. Mantén Chrome disponible hasta que hayas comprobado tus contraseñas y marcadores en el navegador nuevo."
+    },
+    "alt:google-chrome:overview": {
+      "h": "ea8192e8b08f",
+      "t": "Brave usa la misma tienda de extensiones que Chrome y bloquea los anuncios de terceros desde el principio. Zen da a cada proyecto su propio espacio, pero necesita complementos de Firefox."
+    },
+    "alt:google-chrome:orig.intro": {
+      "h": "2f297fc3b779",
+      "t": "El navegador de Google mantiene tus marcadores y contraseñas a mano en todos tus dispositivos cuando inicias sesión."
+    },
+    "alt:google-chrome:orig.good": {
+      "h": "76fe72907feb",
+      "t": "**Tus marcadores y contraseñas pueden acompañarte.** Google también te permite sincronizar las pestañas abiertas y el historial. Además, puedes poner las pestañas en un lateral o ver dos páginas una junto a la otra."
+    },
+    "alt:google-chrome:orig.bad": {
+      "h": "58d1b70eb4e7",
+      "t": "**El uBlock Origin original ya no funciona en él.** Chrome elimina por sí solo solo los anuncios más intrusivos, así que para el resto necesitas un bloqueador más nuevo y más limitado."
+    },
+    "alt:google-chrome:orig.slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome con cinco pestañas en la parte superior, tres de ellas en un grupo de pestañas azul llamado Winter trip, que muestra un artículo inventado de Larkhollow Journal con una foto de un faro costero"
+    },
+    "alt:google-chrome:orig.rev.intro": {
+      "h": "736ec854e8dd",
+      "t": "Inicia sesión en un ordenador nuevo y podrás recuperar los marcadores y las contraseñas que guardaste con Google. Si has usado Chrome durante años, irte tiene menos que ver con el navegador que con todo lo que recuerda por ti."
+    },
+    "alt:google-chrome:orig.rev.good[0]": {
+      "h": "99f2bb2120f5",
+      "t": "**Puedes continuar donde lo dejaste.** Google dice que Chrome puede guardar marcadores, contraseñas, datos de pago, extensiones y ajustes en tu cuenta. También puedes activar la sincronización de las pestañas abiertas y el historial."
+    },
+    "alt:google-chrome:orig.rev.good[1]": {
+      "h": "308a6ead3172",
+      "t": "**Es donde acude la gente cuando un sitio no funciona en otro sitio.** Algunas personas cuentan que abren Chrome porque un sitio o un vídeo les daba problemas en Firefox o Safari."
+    },
+    "alt:google-chrome:orig.rev.good[2]": {
+      "h": "4c2fb3273f2b",
+      "t": "**El trabajo y la casa pueden mantenerse separados.** Google dice que cada perfil de Chrome tiene sus propios marcadores, contraseñas e historial. Dales colores distintos para poder distinguirlos."
+    },
+    "alt:google-chrome:orig.rev.bad[0]": {
+      "h": "91358afcda8e",
+      "t": "**El uBlock Origin original ya no funciona.** Google desactivó el tipo de extensión más antiguo que utiliza. Todavía puedes instalar uBlock Origin Lite."
+    },
+    "alt:google-chrome:orig.rev.bad[1]": {
+      "h": "182a51e8e87d",
+      "t": "**Tu navegación puede influir en tus resultados de búsqueda.** Google dice que esto puede ocurrir cuando sincronizas tu historial y lo guardas en la actividad de tu cuenta. Puedes desactivarlo."
+    },
+    "alt:google-chrome:orig.rev.bad[2]": {
+      "h": "4e1dc444b2ac",
+      "t": "**La gente se queja del calor, la batería y la memoria.** Una persona se fue porque seguía calentándole el Mac."
+    },
+    "alt:google-chrome:orig.rev.q[0].text": {
+      "h": "663ef3a43d98",
+      "t": "Chrome es aburrido y fiable, que es justo lo que quiero."
+    },
+    "alt:google-chrome:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[1].text": {
+      "h": "96488a04881a",
+      "t": "Dejé Safari y me pasé a Chrome, porque también uso Windows y la sincronización viene muy bien."
+    },
+    "alt:google-chrome:orig.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:google-chrome:orig.rev.q[2].text": {
+      "h": "bf203dce4a35",
+      "t": "Espero que no, me cambié de Chrome a Edge para poder seguir usando uBlock Origin."
+    },
+    "alt:google-chrome:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[3].text": {
+      "h": "a224e9333e61",
+      "t": "Chrome calentaba mucho mi Mac y al final lo ralentiza, siempre aparece consumiendo mucha energía."
+    },
+    "alt:google-chrome:orig.rev.q[3].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:google-chrome:orig.rev.link": {
+      "h": "6957414ff5eb",
+      "t": "Visitar Google Chrome"
+    },
+    "alt:google-chrome:orig.rev.qa[0].q": {
+      "h": "6c0773e70e5f",
+      "t": "¿Es uBlock Origin Lite tan bueno como el original?"
+    },
+    "alt:google-chrome:orig.rev.qa[0].a": {
+      "h": "12c40170988b",
+      "t": "Lite sigue bloqueando anuncios. La comparación de Brave señala que Chrome limita cuántas reglas de bloqueo puede usar una extensión como Lite. Si con Lite siguen pasando anuncios, prueba un navegador que ejecute el original."
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[0]": {
+      "h": "84c2c546dfb6",
+      "t": "Cronología de Google para extensiones más antiguas"
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[1]": {
+      "h": "daf40f7e5f4f",
+      "t": "Brave sobre qué limitan las reglas nuevas"
+    },
+    "alt:google-chrome:orig.rev.qa[1].q": {
+      "h": "298b38b6dabb",
+      "t": "¿Puedes usar Chrome sin una cuenta de Google?"
+    },
+    "alt:google-chrome:orig.rev.qa[1].a": {
+      "h": "f8d5af44817f",
+      "t": "Sí. Tus marcadores y contraseñas se quedan entonces en ese único ordenador, así que no aparecerán en tu teléfono ni en tu próximo portátil."
+    },
+    "alt:google-chrome:orig.rev.qa[1].sources[0]": {
+      "h": "b9bdeebef2fb",
+      "t": "Google sobre iniciar sesión en Chrome"
+    },
+    "alt:google-chrome:orig.rev.qa[2].q": {
+      "h": "43f25155b0d5",
+      "t": "¿Puedes impedir que Google lea lo que Chrome sincroniza?"
+    },
+    "alt:google-chrome:orig.rev.qa[2].a": {
+      "h": "6ebe5897fcdd",
+      "t": "Sí, en su mayor parte. Añade una frase de contraseña en los ajustes de sincronización de Chrome y Google guardará los datos sin poder leerlos. Los métodos de pago y las direcciones de Google Wallet no están cubiertos. Necesitarás la frase de contraseña en cada dispositivo y ya no podrás consultar tus contraseñas en el sitio web de Google."
+    },
+    "alt:google-chrome:orig.rev.qa[2].sources[0]": {
+      "h": "c16a62a15a1a",
+      "t": "Google sobre las frases de contraseña de sincronización"
+    },
+    "alt:google-chrome:app:brave.intro": {
+      "h": "4f3008f7a11a",
+      "t": "Según sus guías, Brave bloquea los anuncios de terceros de forma predeterminada y te permite instalar extensiones desde la Chrome Web Store."
+    },
+    "alt:google-chrome:app:brave.good": {
+      "h": "899aeb9d68b9",
+      "t": "**Puedes seguir usando la Chrome Web Store.** Brave importa marcadores y bloquea anuncios y rastreadores de terceros de forma predeterminada. También ofrece el uBlock Origin original en sus ajustes."
+    },
+    "alt:google-chrome:app:brave.bad": {
+      "h": "95e471f77542",
+      "t": "**Brave tiene su propia sincronización.** Si quieres tus pestañas en el teléfono, necesitarás Brave también allí. Una persona también cuenta que ve más comprobaciones de que es humano."
+    },
+    "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "Brave con cinco pestañas en la barra lateral izquierda, que muestra una revista inventada llamada Larkhollow Journal con fotos de un lago, una cima de montaña y un faro costero"
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
+      "h": "77c9ffa1c576",
+      "t": "Una página inventada de notas de picnic de Harbor en Brave. La página se desplaza hacia abajo pasando tarjetas de colores, se detiene y luego vuelve arriba."
+    },
+    "alt:google-chrome:app:brave.slides[1].caption": {
+      "h": "2d35cada4411",
+      "t": "La página del picnic de Harbor es inventada."
+    },
+    "alt:google-chrome:app:brave.slides[1].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Una página inventada de notas de picnic de Harbor en Brave. La página se desplaza hacia abajo pasando tarjetas de colores, se detiene y luego vuelve arriba."
+    },
+    "alt:google-chrome:app:brave.slides[1].clip.caption": {
+      "h": "2d35cada4411",
+      "t": "La página del picnic de Harbor es inventada."
+    },
+    "alt:google-chrome:app:brave.slides[2].alt": {
+      "h": "24924880501c",
+      "t": "Brave con el panel Shields abierto sobre la página local de Larkhollow Journal, que muestra Shields activado y 0 rastreadores, anuncios y más bloqueados"
+    },
+    "alt:google-chrome:app:brave.slides[3].alt": {
+      "h": "46833aaba8a3",
+      "t": "Brave con las opciones avanzadas de Shields abiertas sobre la página local de Larkhollow Journal, que muestra controles de rastreadores y anuncios, mejoras HTTPS, scripts, huella digital y cookies de terceros"
+    },
+    "alt:google-chrome:app:brave.rev.intro": {
+      "h": "2101f5da11cc",
+      "t": "Si has organizado tu jornada laboral en torno a las extensiones de Chrome, Brave te permite seguir usando la misma tienda. El cambio mayor llega cuando coges el teléfono. Tu cuenta de Google no traerá las pestañas que abriste en Brave."
+    },
+    "alt:google-chrome:app:brave.rev.good[0]": {
+      "h": "cca238a6da02",
+      "t": "**No necesitas una extensión para bloquear anuncios.** Los Shields de Brave bloquean anuncios y rastreadores de terceros desde la primera página. Eso puede significar que menos sitios externos reciban información de tu navegador, incluso cuando la página se ve igual."
+    },
+    "alt:google-chrome:app:brave.rev.good[1]": {
+      "h": "a085ee1c80b2",
+      "t": "**Sigues pudiendo usar la Chrome Web Store.** Brave también ofrece el uBlock Origin original en sus ajustes, para que puedas conservar el bloqueador que Chrome eliminó."
+    },
+    "alt:google-chrome:app:brave.rev.good[2]": {
+      "h": "10acadd89c19",
+      "t": "**Tu teléfono y tu ordenador pueden coincidir sin una cuenta.** Brave dice que puedes enlazarlos con un código privado para compartir marcadores, contraseñas y pestañas abiertas."
+    },
+    "alt:google-chrome:app:brave.rev.bad[0]": {
+      "h": "51c5f9c28507",
+      "t": "**Aun así puedes ver anuncios en el propio navegador.** Una persona dejó Brave por los anuncios en la página de inicio."
+    },
+    "alt:google-chrome:app:brave.rev.bad[1]": {
+      "h": "50c10015e92a",
+      "t": "**Algunos sitios piden comprobaciones adicionales.** Una persona dice que sitios que antes visitaba sin problema empezaron a pedirle que demostrara que era humano."
+    },
+    "alt:google-chrome:app:brave.rev.bad[2]": {
+      "h": "988d5ed2e1a5",
+      "t": "**Comprueba tus contraseñas guardadas antes de cambiarte.** Mantén Chrome disponible hasta que puedas iniciar sesión en los sitios que necesitas desde Brave."
+    },
+    "alt:google-chrome:app:brave.rev.q[0].text": {
+      "h": "a3b2b252438c",
+      "t": "Rápido, consume poca batería, no he visto ningún anuncio desde que uso Brave. Viene integrado y ni siquiera piensas en ello."
+    },
+    "alt:google-chrome:app:brave.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "Brave es el único navegador basado en Chromium que conozco que sigue siendo compatible con Manifest V2 para uBlock Origin, lo cual es fundamental para mi caso."
+    },
+    "alt:google-chrome:app:brave.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:brave.rev.q[2].text": {
+      "h": "899461998427",
+      "t": "Muchos sitios web que no me mostraban esos captchas y capas de protección de Cloudflare ahora han empezado a aparecer con regularidad."
+    },
+    "alt:google-chrome:app:brave.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "Dejé de usar Brave cuando empezaron a meter anuncios en la pantalla de inicio."
+    },
+    "alt:google-chrome:app:brave.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].q": {
+      "h": "c8001307a855",
+      "t": "¿Bloquea Brave los anuncios de YouTube?"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].a": {
+      "h": "fcd018b887a2",
+      "t": "La gente cuenta resultados desiguales. Una persona pasó años sin ver un anuncio en YouTube. Otra vio pasar anuncios durante un día o dos, y una tercera tuvo que esperar varios segundos para que los vídeos empezaran."
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[0]": {
+      "h": "d03373aeabcc",
+      "t": "Lista de funciones integradas de Brave"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[1]": {
+      "h": "9794bb23ba74",
+      "t": "Sin anuncios durante años"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[2]": {
+      "h": "252fbd3e30bb",
+      "t": "Anuncios durante un día o dos"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[3]": {
+      "h": "31b6a0d4d340",
+      "t": "Esperando a que carguen los vídeos"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].q": {
+      "h": "723e0211f35c",
+      "t": "¿Puedes usar Brave e ignorar las criptomonedas?"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].a": {
+      "h": "f4dbd756d14b",
+      "t": "Sí. La cartera y el programa de recompensas no hacen nada hasta que los activas. Una persona que ha usado Brave durante años dice que nunca ha hecho una transacción con criptomonedas y que las funciones no estorban."
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[0]": {
+      "h": "199eda0d8bcc",
+      "t": "Brave Rewards"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[1]": {
+      "h": "e8cc0813617a",
+      "t": "Brave Wallet"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[2]": {
+      "h": "7ee23a2d8139",
+      "t": "Un usuario de hace mucho tiempo"
+    },
+    "alt:google-chrome:app:zen.intro": {
+      "h": "128625f8df2f",
+      "t": "Zen organiza las pestañas por proyecto en una barra lateral, pero necesitarás las versiones de Firefox de tus extensiones de Chrome."
+    },
+    "alt:google-chrome:app:zen.good": {
+      "h": "757960e1b2a1",
+      "t": "**Cada proyecto tiene su propio conjunto de pestañas.** Puedes poner hasta cuatro páginas en una ventana o echar un vistazo a un enlace sin perder tu sitio."
+    },
+    "alt:google-chrome:app:zen.bad": {
+      "h": "28e498a0c887",
+      "t": "**Comprueba primero tus extensiones y tus sitios de streaming.** Zen necesita complementos de Firefox y no tiene aplicación para teléfono. Los sitios de streaming daban problemas en la versión 1.27.1b, que probamos. Zen dice que la 1.28b lo soluciona."
+    },
+    "alt:google-chrome:app:zen.slides[0].alt": {
+      "h": "a5115b13e8f0",
+      "t": "Dos páginas una junto a la otra en Zen, una con una foto de toda la Tierra y otra con la Tierra sobre la Luna, y las pestañas en una barra lateral a la izquierda"
+    },
+    "alt:google-chrome:app:zen.slides[0].caption": {
+      "h": "6888454c842b",
+      "t": "Las dos páginas de esta imagen de Zen 1.27b son inventadas."
+    },
+    "alt:google-chrome:app:zen.slides[0].credit.text": {
+      "h": "992d0fa3c3a0",
+      "t": "Fotos: The Blue Marble, NASA/Apollo 17 crew. Earthrise, NASA/Bill Anders. Public domain"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve arriba."
+    },
+    "alt:google-chrome:app:zen.slides[1].caption": {
+      "h": "8465721f6c42",
+      "t": "La página de Harbor Home es inventada."
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve arriba."
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.caption": {
+      "h": "8465721f6c42",
+      "t": "La página de Harbor Home es inventada."
+    },
+    "alt:google-chrome:app:zen.rev.intro": {
+      "h": "8975e4f1aa53",
+      "t": "Zen pone tus pestañas en una barra lateral y da a cada proyecto su propio espacio de trabajo. Puedes pasar del trabajo a casa sin rebuscar entre una fila de pestañas diminutas, pero necesitarás las versiones de Firefox de las extensiones que usas."
+    },
+    "alt:google-chrome:app:zen.rev.good[0]": {
+      "h": "5ea761eeff76",
+      "t": "**Da algo de orden a una barra de pestañas abarrotada.** Da a cada proyecto un espacio de trabajo y agrupa en carpetas las pestañas que fijes."
+    },
+    "alt:google-chrome:app:zen.rev.good[1]": {
+      "h": "20b8f994decd",
+      "t": "**Puedes conservar el uBlock Origin completo.** Zen ofrece instalarlo durante la configuración. Viene preseleccionado cuando está disponible, y puedes decir que no."
+    },
+    "alt:google-chrome:app:zen.rev.good[2]": {
+      "h": "5ad44f5c9c6e",
+      "t": "**Puedes comprobar un enlace sin perder tu sitio.** Glance lo abre sobre la página en la que estás. Ciérralo o guárdalo como pestaña. Hasta cuatro páginas pueden estar también una junto a la otra."
+    },
+    "alt:google-chrome:app:zen.rev.bad[0]": {
+      "h": "33df6f3de8a5",
+      "t": "**Comprueba tus sitios de streaming después de actualizar.** Zen dice que la versión 1.28b solucionó el vídeo y la música protegidos que no se reproducían. Probamos la 1.27.1b y no hemos probado la solución."
+    },
+    "alt:google-chrome:app:zen.rev.bad[1]": {
+      "h": "21f735352c6d",
+      "t": "**No hay aplicación de Zen para teléfono.** Puedes usar Firefox en tu teléfono con la misma cuenta de Mozilla."
+    },
+    "alt:google-chrome:app:zen.rev.bad[2]": {
+      "h": "89bee1b7cd6e",
+      "t": "**Prueba primero tus sitios de todos los días.** Una persona dice que los sitios interactivos se veían mal en Zen. Otra dice que a veces consume toda su memoria."
+    },
+    "alt:google-chrome:app:zen.rev.q[0].text": {
+      "h": "ebf48108fc57",
+      "t": "Zen es por mucho mi experiencia con un navegador favorita, y uso la web desde Netscape en 1994."
+    },
+    "alt:google-chrome:app:zen.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.q[1].text": {
+      "h": "9dec1045ba05",
+      "t": "De verdad quiero que me guste Zen, pero de vez en cuando se come toda mi RAM."
+    },
+    "alt:google-chrome:app:zen.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].q": {
+      "h": "0eb0e30561cb",
+      "t": "¿Puedes mantener la sesión iniciada en dos cuentas de Google en Zen?"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].a": {
+      "h": "e6c07ba1dbac",
+      "t": "Sí. La guía de Zen dice que pongas cada cuenta en su propio contenedor y luego asignes un contenedor a cada espacio de trabajo. Los espacios siguen compartiendo tu historial y tus extensiones."
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].sources[0]": {
+      "h": "e3894d4d4404",
+      "t": "Zen sobre espacios de trabajo y contenedores"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].q": {
+      "h": "88767e86c71e",
+      "t": "¿Puede Zen compartir marcadores y contraseñas con tu teléfono?"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].a": {
+      "h": "b638835f6bd0",
+      "t": "Sí, a través de Firefox. Inicia sesión con la misma cuenta de Mozilla en Zen y en Firefox en tu teléfono para compartir marcadores, contraseñas e historial."
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].sources[0]": {
+      "h": "ae0810ba8b9b",
+      "t": "Mozilla sobre Firefox Sync"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].q": {
+      "h": "272578751d53",
+      "t": "¿De dónde vienen las actualizaciones de seguridad de Zen?"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].a": {
+      "h": "c9b01d65ffc7",
+      "t": "Las notas de la versión de Zen enumeran las correcciones de seguridad que toma de Firefox. Mantén Zen actualizado para recibir esas correcciones."
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[0]": {
+      "h": "57fe51d8efe8",
+      "t": "Preguntas frecuentes de Zen sobre seguridad"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[1]": {
+      "h": "61f1cb5a313e",
+      "t": "Notas de la versión de Zen"
+    },
+    "alt:google-chrome:app:firefox.intro": {
+      "h": "6b818860ea33",
+      "t": "Firefox es un navegador gratuito y de código abierto no creado sobre el motor de Chrome. Usa sus propios complementos, no la Chrome Web Store. Todavía no hemos probado Firefox."
+    },
+    "alt:google-chrome:app:firefox.rev.intro": {
+      "h": "0ab55c331ac0",
+      "t": "Firefox es la principal alternativa que no comparte el motor de Chrome. Sus extensiones vienen de las propias colecciones de complementos de Mozilla, así que el cambio consiste en encontrar una versión de Firefox de lo que usas."
+    },
+    "alt:google-chrome:app:firefox.rev.good[0]": {
+      "h": "4aa1a7b218d4",
+      "t": "**Puedes traerte tus marcadores, contraseñas e historial.** Mozilla ofrece una herramienta de importación cuando te cambias."
+    },
+    "alt:google-chrome:app:firefox.rev.good[1]": {
+      "h": "7a6f0fd524c6",
+      "t": "**Los rastreadores se bloquean antes de que configures nada.** Mozilla dice que los rastreadores conocidos se bloquean automáticamente, y los rastreadores de anuncios se bloquean sin necesidad de configuración."
+    },
+    "alt:google-chrome:app:firefox.rev.good[2]": {
+      "h": "84a5dfff4e37",
+      "t": "**Tu teléfono puede coincidir con tu ordenador.** Firefox tiene aplicaciones para iPhone y Android, y Mozilla dice que las pestañas, las contraseñas y los marcadores se sincronizan entre dispositivos."
+    },
+    "alt:google-chrome:app:firefox.rev.bad[0]": {
+      "h": "8db29ef4a950",
+      "t": "**Las extensiones de Chrome no se trasladan.** Firefox usa sus propios complementos, así que busca una versión de Firefox de cada extensión que uses."
+    },
+    "alt:google-chrome:app:firefox.rev.bad[1]": {
+      "h": "3c3827938b0b",
+      "t": "**Firefox bloquea rastreadores, pero aun así puedes ver anuncios.** Mozilla recomienda una extensión para bloquear anuncios."
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].q": {
+      "h": "884463e04029",
+      "t": "¿Cómo se sincroniza Firefox entre dispositivos?"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].a": {
+      "h": "0d47c02aa4fc",
+      "t": "**Inicia sesión con la misma cuenta de Mozilla en cada dispositivo.** Firefox Sync cifra tus pestañas, historial y contraseñas de forma predeterminada."
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].sources[0]": {
+      "h": "1b5a7f9f6aa4",
+      "t": "Página de Firefox de Mozilla"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].q": {
+      "h": "588a2176bc22",
+      "t": "¿Puede Firefox bloquear anuncios sin un complemento?"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].a": {
+      "h": "ae329d67abf5",
+      "t": "**Bloquea los rastreadores de anuncios automáticamente.** Mozilla dice que Firefox bloquea miles de rastreadores conocidos y más de 2,000 rastreadores de anuncios sin configuración. Para los anuncios en sí, Mozilla recomienda extensiones bloqueadoras de anuncios."
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].sources[0]": {
+      "h": "a5d5cd855742",
+      "t": "Funciones de protección de Firefox"
+    },
+    "alt:google-chrome:out:firefox.action": {
+      "h": "5976df4254bd",
+      "t": "Visitar Firefox"
+    },
+    "alt:google-chrome:compat.heading": {
+      "h": "f539879a4773",
+      "t": "¿Puedes llevarte tus marcadores y contraseñas contigo?"
+    },
+    "alt:google-chrome:compat.body": {
+      "h": "6a6cf975c11d",
+      "t": "**Puedes guardar tus contraseñas de Google en un archivo.** Cualquiera que abra ese archivo puede leerlo, así que elimínalo cuando termines."
+    },
+    "alt:google-chrome:compat.evidence": {
+      "h": "a732a82b4c33",
+      "t": "Pasos de Google para exportar contraseñas"
+    },
+    "alt:google-chrome:compat.table.takeaway": {
+      "h": "b23301611823",
+      "t": "Brave, Zen y Firefox importan los marcadores de Chrome, así que comprueba primero tus extensiones y contraseñas."
+    },
+    "alt:google-chrome:compat.table.caption": {
+      "h": "4e09510c0641",
+      "t": "Estas respuestas proceden de los sitios web y las notas de la versión de los creadores."
+    },
+    "alt:google-chrome:compat.table.col[0]": {
+      "h": "ef02b11f8d9e",
+      "t": "Marcadores desde Chrome"
+    },
+    "alt:google-chrome:compat.table.col[1]": {
+      "h": "dd5caf2a733b",
+      "t": "Se sincronizan pestañas y contraseñas"
+    },
+    "alt:google-chrome:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué esperar"
+    },
+    "alt:google-chrome:compat.table.row[0].c[0]": {
+      "h": "3a2d1142e135",
+      "t": "Importa los marcadores de Chrome"
+    },
+    "alt:google-chrome:compat.table.row[0].c[1]": {
+      "h": "d942edc35eb7",
+      "t": "Con la sincronización propia de Brave"
+    },
+    "alt:google-chrome:compat.table.row[0].c[2]": {
+      "h": "0a3ac300260b",
+      "t": "Las extensiones vienen de la misma Chrome Web Store. Para ver tus pestañas en el teléfono, necesitas Brave también allí."
+    },
+    "alt:google-chrome:compat.table.row[1].c[0]": {
+      "h": "f4c748768db1",
+      "t": "Importa marcadores e historial"
+    },
+    "alt:google-chrome:compat.table.row[1].c[1]": {
+      "h": "b644ef1eb122",
+      "t": "Contraseñas, con una cuenta de Mozilla. No hemos confirmado las pestañas abiertas."
+    },
+    "alt:google-chrome:compat.table.row[1].c[2]": {
+      "h": "987c3b6daf69",
+      "t": "Necesita complementos de Firefox en lugar de extensiones de Chrome. No hay aplicación de Zen para teléfono. Firefox en tu teléfono puede compartir marcadores, contraseñas e historial mediante la misma cuenta de Mozilla."
+    },
+    "alt:google-chrome:compat.table.row[2].c[0]": {
+      "h": "b7b8cbbd09da",
+      "t": "Importa marcadores"
+    },
+    "alt:google-chrome:compat.table.row[2].c[1]": {
+      "h": "ef8d440c95cc",
+      "t": "Con la sincronización de Firefox"
+    },
+    "alt:google-chrome:compat.table.row[2].c[2]": {
+      "h": "dd945792e500",
+      "t": "Usa complementos de Firefox en lugar de extensiones de Chrome."
+    },
+    "alt:google-chrome:cred[0].text": {
+      "h": "ba1a54435d3d",
+      "t": "Imagen de Zen: Las dos páginas de esta imagen de Zen 1.27b son inventadas."
+    },
+    "alt:google-chrome:cred[1].text": {
+      "h": "ae6cc96b7d15",
+      "t": "Imágenes de Google Chrome y Brave: tomadas en Google Chrome 159.0.8154.113 y Brave 1.101.68 en una revista local inventada llamada Larkhollow Journal (larkhollow.localhost). El panel Shields de Brave muestra 0 bloqueados porque es nuestra propia página de prueba local, no una medida de cuánto bloquea Brave."
+    },
+    "alt:google-chrome:cred[2].text": {
+      "h": "cc161fc6e9d0",
+      "t": "Foto: Sunrise Over Moraine Lake de Andrew Svk, Unsplash License"
+    },
+    "alt:google-chrome:cred[3].text": {
+      "h": "35415c5c056f",
+      "t": "Foto: Matterhorn de Tingwei Zhang, Unsplash License, recortada"
+    },
+    "alt:google-chrome:cred[4].text": {
+      "h": "2380c64b3b61",
+      "t": "Foto: Heceta Head Lighthouse, Carol M. Highsmith Archive, Library of Congress, recortada"
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome es gratuito en ordenadores y teléfonos. Algunas de sus funciones de Gemini necesitan un plan de pago de Google AI. Comprobado en diciembre de 2026."
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "Mejores alternativas a Google Chrome"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome con cinco pestañas en la parte superior, tres de ellas en un grupo de pestañas azul llamado Winter trip, que muestra un artículo inventado de Larkhollow Journal con una foto de un faro costero"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "0392e07bbe1e",
+      "t": "Zen dibujó una página de miniaturas más de tres veces más rápido que Chrome y Brave. También terminó primero el manual largo y la tabla grande. Chrome y Brave estuvieron cerca en los tres, pese a sus notas distintas."
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "Tres tareas, tres rondas cada una en un Mac mini alquilado."
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1accdc762480",
+      "t": "23 de diciembre de 2026 · Realizamos estas pruebas en un Mac alquilado, no en uno nuestro: un Mac mini con M4, 16 GB y macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 y Zen 1.27.1b abrieron nuestras propias páginas de prueba, guardadas en ese Mac, en perfiles nuevos sin sesión iniciada. Cada navegador usó una pestaña normal. La ventana de Zen era más pequeña que las otras dos, pero la parte que probamos tenía el mismo tamaño y era totalmente visible en los tres. Justo antes y después de cada tarea, comprobamos que nada cubriera la parte de la ventana que medíamos. Zen activa por sí solo un modo de desarrollador para las páginas guardadas en el Mac. Lo desactivamos para nuestra página de prueba. Probablemente había un aviso de macOS en pantalla mientras probábamos. Estaba fuera de las tres ventanas del navegador. Repetimos una ronda porque estaba en marcha un actualizador de software. Comprobamos los tres navegadores en busca de actualizadores en marcha del mismo modo. En Chrome y Brave, también comprobamos si cambiaba el registro propio del actualizador. No tuvimos esa segunda comprobación en Zen. Cronometramos estos navegadores dos veces. Solo usamos la segunda ejecución, porque en la primera Zen abrió las páginas en ventanas pequeñas y un consejo cubría parte de la página."
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "Los tiempos no cubren iniciar un navegador, cargar sitios web ni cambiar de pestaña. Una ronda se detuvo después de Chrome porque estaba en marcha un actualizador de software. No contamos su tiempo y repetimos la ronda completa."
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "Ver todos los tiempos de los navegadores"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "Abrir un manual"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "Buscar y ordenar"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "Dibujar miniaturas"
+    },
+    "cmp:google-chrome:gridIntro": {
+      "h": "2410ea3a46d1",
+      "t": "Brave cubre la mayor parte de lo que hace Chrome y añade el bloqueo que Chrome deja fuera. Lo que no puede copiar es la cuenta de Google. Zen es un tipo de navegador distinto: fuerte organizando pestañas, pero sin aplicación para teléfono. Firefox no está en esta tabla porque todavía no lo hemos comparado función por función."
+    },
+    "cmp:google-chrome:takeaway": {
+      "h": "474a0fd1b874",
+      "t": "Quédate con Chrome si tus contraseñas, tu teléfono y tu trabajo pasan todos por una cuenta de Google, o si tu empresa gestiona tu navegador.\n\nPásate a Brave si sobre todo quieres que desaparezcan los anuncios. **Instala extensiones desde la Chrome Web Store**, y puedes mantener Chrome instalado mientras compruebas los sitios que necesitas.\n\nPásate a Zen si tu problema real son demasiadas pestañas y trabajas principalmente en un ordenador. Si reproduces vídeo en streaming en tu navegador, comprueba primero tus servicios en la versión 1.28b o posterior."
+    },
+    "cmp:google-chrome:method": {
+      "h": "c482eee3cf5a",
+      "t": "Última actualización en diciembre de 2026. La tabla de funciones cubre Google Chrome, Brave y Zen. Usamos los sitios web, la documentación, las notas de la versión y el código público de los creadores, junto con guías independientes. Comprobamos nosotros mismos los perfiles de Zen en Zen 1.27.1b en un Mac. Cuando no pudimos encontrar ahí una respuesta, lo decimos.\n\nUn modelo Gemini ayudó a ordenar las opiniones de los usuarios de esta página. Su creador, Google, también crea Google Chrome.\n\nGoogle Chrome es una marca comercial de Google LLC. Esta guía no está avalada por Google ni afiliada a Google de ningún modo."
+    },
+    "cmp:google-chrome:row:chrome-web-store-extensions.note": {
+      "h": "bd31459968d5",
+      "t": "Zen: usa complementos de Firefox."
+    },
+    "cmp:google-chrome:row:google-account-passwords-bookmarks-and-tabs.note": {
+      "h": "565eb687f803",
+      "t": "Brave se sincroniza mediante su propio servicio, y Zen usa una cuenta de Mozilla."
+    },
+    "cmp:google-chrome:row:translate.note": {
+      "h": "9bc22ad38463",
+      "t": "Chrome, Brave y Zen traducen una página completa sin un complemento."
+    },
+    "cmp:google-chrome:row:profiles.note": {
+      "h": "5d73057dea34",
+      "t": "Chrome mantiene separados marcadores, historial e inicios de sesión. En Zen, cada perfil tenía sus propios marcadores e historial, y un inicio de sesión inventado en una página local se mantuvo separado en cada perfil tras reiniciar. No hemos confirmado los tres en Brave, probado los inicios de sesión de Zen en sitios reales, ni cambiado de perfil de Zen desde un menú."
+    },
+    "cmp:google-chrome:row:tab-groups.note": {
+      "h": "554897ecba1a",
+      "t": "Chrome y Brave los llaman grupos de pestañas. Zen los llama carpetas y fija las pestañas que metes en ellos."
+    },
+    "cmp:google-chrome:row:reading-list.note": {
+      "h": "756b76874a79",
+      "t": "Chrome y Brave tienen una lista de lectura separada para páginas guardadas para leer después. Zen guarda marcadores. No hemos confirmado una lista de lectura separada."
+    },
+    "cmp:google-chrome:row:ads-blocked-from-the-start.note": {
+      "h": "4b8bcca32dfe",
+      "t": "Google Chrome: solo anuncios muy intrusivos. Zen preselecciona uBlock Origin, un complemento gratuito, durante la configuración cuando está disponible. Puedes decir que no."
+    },
+    "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
+      "h": "ae780fbf9912",
+      "t": "Google dice que Chrome es compatible con Widevine, el componente que Netflix usa para el vídeo protegido. Brave dice que pide permiso antes de instalar Widevine. Zen dice que la 1.28b reproduce vídeo protegido. No lo hemos probado."
+    },
+    "cmp:google-chrome:row:private-windows.note": {
+      "h": "48a667389124",
+      "t": "Brave: con una ventana Tor opcional."
+    },
+    "cmp:google-chrome:row:sync-between-computers.note": {
+      "h": "5a279e536bb0",
+      "t": "Google Chrome: con una cuenta de Google. Brave: con un código de sincronización privado. Zen: con una cuenta de Mozilla."
+    },
+    "cmp:google-chrome:row:vertical-tabs.note": {
+      "h": "d14785e5002c",
+      "t": "Zen: es el único diseño."
+    },
+    "cmp:google-chrome:row:two-pages-side-by-side.note": {
+      "h": "a064a52c7f58",
+      "t": "Zen: hasta cuatro."
+    },
+    "cmp:google-chrome:row:the-original-ublock-origin.note": {
+      "h": "82793d97b2f8",
+      "t": "Brave: desde los propios ajustes de Brave. Zen ofrece instalar el uBlock Origin completo durante la configuración."
+    },
+    "cmp:google-chrome:row:built-in-ai-assistant.note": {
+      "h": "be3c80ec2e05",
+      "t": "Google Chrome: Gemini. Brave: Leo. Zen desactiva el chatbot que viene con Firefox."
+    },
+    "cmp:google-chrome:fb[0].love": {
+      "h": "0cb195343ca9",
+      "t": "**A la gente le gusta que los sitios simplemente funcionen.** Una persona se queda por la sincronización de contraseñas."
+    },
+    "cmp:google-chrome:fb[0].miss": {
+      "h": "af47186501af",
+      "t": "**Su bloqueador de anuncios, y un trato más ligero con tu ordenador.**"
+    },
+    "cmp:google-chrome:fb[0].q[0].text": {
+      "h": "a49e9fcc2187",
+      "t": "Hoy me quedo porque mantengo mis contraseñas sincronizadas en mi cuenta de Google"
+    },
+    "cmp:google-chrome:fb[0].q[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "cmp:google-chrome:fb[0].q[1].text": {
+      "h": "0c1e4e62baac",
+      "t": "calentaba mucho mi Mac"
+    },
+    "cmp:google-chrome:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[0].q[2].text": {
+      "h": "4cba74d31537",
+      "t": "me cambié de Chrome a Edge para poder seguir usando uBlock Origin"
+    },
+    "cmp:google-chrome:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[1].love": {
+      "h": "bb4208e0ae6f",
+      "t": "**Páginas sin anuncios, y nada que configurar.**"
+    },
+    "cmp:google-chrome:fb[1].miss": {
+      "h": "4f904624edf9",
+      "t": "**Un comienzo más sencillo.** Algunas personas desactivan primero las funciones extra."
+    },
+    "cmp:google-chrome:fb[1].q[0].text": {
+      "h": "a17f0b91c4e0",
+      "t": "No he visto ningún anuncio desde que uso Brave. Viene integrado y ni siquiera piensas en ello"
+    },
+    "cmp:google-chrome:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[1].text": {
+      "h": "65ffb2954cfa",
+      "t": "contento usando Brave tras desactivar la mayoría de sus propias funciones"
+    },
+    "cmp:google-chrome:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[2].text": {
+      "h": "9b7c9940f2b3",
+      "t": "cripto/carteras/monedas/anuncios"
+    },
+    "cmp:google-chrome:fb[1].q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[2].love": {
+      "h": "f311c9fbca04",
+      "t": "**La forma en que separa las pestañas que conservas de las que no.**"
+    },
+    "cmp:google-chrome:fb[2].miss": {
+      "h": "b842f5672d50",
+      "t": "**La gente quiere más velocidad y memoria libre.** Algunos encuentran sitios lentos o que no responden. Otros dicen que Zen usa mucha RAM."
+    },
+    "cmp:google-chrome:fb[2].q[0].text": {
+      "h": "f7374a2c7852",
+      "t": "una bocanada de aire fresco"
+    },
+    "cmp:google-chrome:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[2].q[1].text": {
+      "h": "2226ce403553",
+      "t": "De verdad quiero que me guste Zen, pero de vez en cuando se come toda mi RAM"
+    },
+    "cmp:google-chrome:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:trial.summary": {
+      "h": "0392e07bbe1e",
+      "t": "Zen dibujó una página de miniaturas más de tres veces más rápido que Chrome y Brave. También terminó primero el manual largo y la tabla grande. Chrome y Brave estuvieron cerca en los tres, pese a sus notas distintas."
+    },
+    "cmp:google-chrome:trial.method": {
+      "h": "1accdc762480",
+      "t": "23 de diciembre de 2026 · Realizamos estas pruebas en un Mac alquilado, no en uno nuestro: un Mac mini con M4, 16 GB y macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 y Zen 1.27.1b abrieron nuestras propias páginas de prueba, guardadas en ese Mac, en perfiles nuevos sin sesión iniciada. Cada navegador usó una pestaña normal. La ventana de Zen era más pequeña que las otras dos, pero la parte que probamos tenía el mismo tamaño y era totalmente visible en los tres. Justo antes y después de cada tarea, comprobamos que nada cubriera la parte de la ventana que medíamos. Zen activa por sí solo un modo de desarrollador para las páginas guardadas en el Mac. Lo desactivamos para nuestra página de prueba. Probablemente había un aviso de macOS en pantalla mientras probábamos. Estaba fuera de las tres ventanas del navegador. Repetimos una ronda porque estaba en marcha un actualizador de software. Comprobamos los tres navegadores en busca de actualizadores en marcha del mismo modo. En Chrome y Brave, también comprobamos si cambiaba el registro propio del actualizador. No tuvimos esa segunda comprobación en Zen. Cronometramos estos navegadores dos veces. Solo usamos la segunda ejecución, porque en la primera Zen abrió las páginas en ventanas pequeñas y un consejo cubría parte de la página."
+    },
+    "cmp:google-chrome:link[0]": {
+      "h": "797a6f7152ac",
+      "t": "Lista de funciones de Brave"
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "No hemos probado qué tan bien se trasladan marcadores, contraseñas, extensiones y ajustes entre estos navegadores."
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "No hemos probado qué tan bien se trasladan marcadores, contraseñas, extensiones y ajustes entre estos navegadores."
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "No hemos probado qué tan bien se trasladan marcadores, contraseñas, extensiones y ajustes entre estos navegadores."
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    }
+  }
+}

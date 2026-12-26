@@ -21,7 +21,12 @@ import { comparisonPage } from "../components/store-site/store-comparison";
 import { separateTests } from "../components/store-site/store-fieldwork";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
+import { alternativesGuide, originalGuide } from "../components/store-site/guides";
+import { guideData } from "../components/store-site/guides/comparisons";
+import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
+import { gradeReasons } from "../lib/grade-reasons.server";
+import { applyComparisonBundle, loadGuideI18nAsync } from "../lib/guides-i18n.server";
 import { localeAlternates } from "../lib/site-content-seo";
 import { socialCard } from "../lib/social-card.server";
 import { guideScores, pageOrders } from "../lib/store-report.server";
@@ -44,13 +49,67 @@ export async function loader({
     guide && locale !== "en-US"
       ? localizedFeatureRows(locale, guide.slug, report?.fieldwork?.grid)
       : {};
+  let stage2: {
+    words: ReturnType<typeof alternativesGuide>;
+    original: ReturnType<typeof originalGuide>;
+    questions?: ReturnType<typeof questionsFor>;
+    verdict?: string;
+    method?: string;
+    gridIntro?: string;
+    links?: { label: string; href: string }[];
+  } | null = null;
+  let localizedFieldwork = report?.fieldwork;
+  if (guide && locale !== "en-US") {
+    const bundle = await loadGuideI18nAsync(locale, "comparison", guide.slug);
+    const alt = alternativesGuide(guide.slug);
+    const orig = originalGuide(guide.slug);
+    const rawCmp = guideData(guide.slug);
+    const fallbackQs = !rawCmp?.questions?.length ? questionsFor(guide.slug) : undefined;
+    const cmpInput = rawCmp
+      ? rawCmp
+      : fallbackQs?.length
+        ? { slug: guide.slug, questions: fallbackQs }
+        : undefined;
+    const applied = applyComparisonBundle(bundle, guide.slug, {
+      alt,
+      orig,
+      cmp: cmpInput,
+      gr: gradeReasons["alternatives/" + guide.slug],
+    });
+    if (applied) {
+      stage2 = {
+        words: applied.alt,
+        original: applied.orig,
+        questions: applied.cmp?.questions,
+        verdict: applied.cmp?.takeaway,
+        method: applied.cmp?.method,
+        gridIntro: applied.cmp?.gridIntro,
+        links: applied.cmp?.links,
+      };
+      if (report?.fieldwork && applied.cmp) {
+        localizedFieldwork = {
+          ...report.fieldwork,
+          ...(applied.cmp.grid ? { grid: applied.cmp.grid } : {}),
+          ...(applied.cmp.feedback ? { feedback: applied.cmp.feedback } : {}),
+          ...(applied.cmp.trial ? { trial: applied.cmp.trial } : {}),
+          ...(applied.cmp.additionalTrials
+            ? { additionalTrials: applied.cmp.additionalTrials }
+            : {}),
+        };
+      }
+    } else if (report?.fieldwork) {
+      localizedFieldwork = {
+        ...report.fieldwork,
+        trial: undefined,
+        additionalTrials: [],
+      };
+    }
+  }
   return {
     card: socialCard(guide?.path ?? alternativesPath),
     ...comparisonPage(locale, messages, guide, pageOrders()),
-    fieldwork:
-      report?.fieldwork && locale !== "en-US"
-        ? { ...report.fieldwork, trial: undefined, additionalTrials: [] }
-        : report?.fieldwork,
+    stage2,
+    fieldwork: localizedFieldwork,
     scores: report?.rows,
     originalScores: report?.originalScores,
     featureNames: localized.featureNames,

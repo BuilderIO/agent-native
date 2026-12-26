@@ -1,0 +1,728 @@
+{
+  "units": {
+    "alt:warp:lead": {
+      "h": "a15f1cf8115f",
+      "t": "En **Warp**, puedes enviar a un compañero un enlace a un comando fallido y su salida. **Ghostty** cubre más en nuestra tabla y funciona en Mac y Linux, y **iTerm2** es para usuarios de Mac que quieren ajustes que puedan pulsar. Ni Ghostty ni iTerm2 envían un enlace visible a tu salida."
+    },
+    "alt:warp:overview": {
+      "h": "0d3b4e7634a8",
+      "t": "**La diferencia se nota cuando vuelves a un comando viejo.** Warp da a cada resultado su propia caja, con un menú para copiarlo o compartirlo. Con Ghostty seleccionas lo que imprimió un comando. Con iTerm2 puedes pulsar un comando y buscar solo su salida."
+    },
+    "alt:warp:orig.intro": {
+      "h": "cd874de8d922",
+      "t": "Warp es un terminal reconstruido alrededor de bloques y un editor de texto, con un agente de programación integrado."
+    },
+    "alt:warp:orig.slides[0].alt": {
+      "h": "d71ec782ea31",
+      "t": "Warp resalta el comando cat bakery-notes.txt y su salida junto al menú de bloque abierto"
+    },
+    "alt:warp:orig.slides[1].alt": {
+      "h": "b90a070ba56b",
+      "t": "Un comando find se envuelve en una segunda línea en el cuadro de texto de Warp bajo las notas de la panadería"
+    },
+    "alt:warp:orig.rev.intro": {
+      "h": "34b9258bff55",
+      "t": "**Warp hace más que los otros dos para editar comandos largos y compartir resultados, pero se está convirtiendo tanto en un espacio de trabajo de IA como en un terminal.**"
+    },
+    "alt:warp:orig.rev.good[0]": {
+      "h": "7b3c0417653c",
+      "t": "**Puedes corregir un error con el ratón.** Su guía dice que puedes pulsar en medio de un comando largo y editarlo como una frase, incluso por SSH."
+    },
+    "alt:warp:orig.rev.good[1]": {
+      "h": "279ceeef9110",
+      "t": "**Los resultados se quedan con el comando que los hizo.** Copia o busca la salida de un comando sin seleccionarla de un muro de texto."
+    },
+    "alt:warp:orig.rev.good[2]": {
+      "h": "7efde4f95808",
+      "t": "**Puedes compartir solo el error.** Warp te deja elegir qué partes de un resultado van en un enlace. Revisa el texto antes de compartirlo, porque cualquiera con el enlace puede leerlo."
+    },
+    "alt:warp:orig.rev.bad[0]": {
+      "h": "c3834934cd6f",
+      "t": "**Quiere ser más que un terminal.** Agentes, trabajos en la nube y notas compartidas rodean el prompt. La IA empieza activada, aunque un ajuste lo apaga todo."
+    },
+    "alt:warp:orig.rev.bad[1]": {
+      "h": "283e078bfcb6",
+      "t": "**Revisa lo que compartes.** Warp dice que «Help improve Warp» puede recoger chats de IA y contenido del terminal junto con datos de uso. Los informes de fallos tienen un interruptor aparte."
+    },
+    "alt:warp:orig.rev.bad[2]": {
+      "h": "232c6564bb14",
+      "t": "**El uso de memoria echó para atrás a una persona.** Volvió a iTerm en 2025 tras ver que Warp usaba regularmente más de 1 GB."
+    },
+    "alt:warp:orig.rev.q[0].text": {
+      "h": "4a2b58be942a",
+      "t": "Es el único terminal donde puedo editar de verdad un comando largo en el sitio en lugar de copiarlo a un editor y hacerlo ahí."
+    },
+    "alt:warp:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:warp:orig.rev.q[1].text": {
+      "h": "3a9d3ed9a45a",
+      "t": "Entro por SSH en mi servidor doméstico y me siento como un mago, sin tener que cambiar constantemente al navegador para buscar cosas en Google."
+    },
+    "alt:warp:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:warp:orig.rev.q[2].text": {
+      "h": "30ec97f98924",
+      "t": "Antes me gustaba mucho Warp, cuando era solo un terminal."
+    },
+    "alt:warp:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:warp:orig.rev.q[3].text": {
+      "h": "cfc5787286a2",
+      "t": "Volví a WezTerm: todas las funciones nuevas de IA y demás arruinaron Warp para mí."
+    },
+    "alt:warp:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:warp:orig.rev.link": {
+      "h": "5fd67e4d17dc",
+      "t": "Visitar Warp"
+    },
+    "alt:warp:orig.rev.qa[0].q": {
+      "h": "5a8264670eab",
+      "t": "¿Qué tal funciona Warp como terminal llano?"
+    },
+    "alt:warp:orig.rev.qa[0].a": {
+      "h": "4a388bab0945",
+      "t": "**Bien, tras un ajuste o dos.** Un interruptor apaga toda función de IA. Otro decide qué abre una pestaña nueva. El predeterminado es un terminal llano, así que si el tuyo abre el agente, cámbialo ahí."
+    },
+    "alt:warp:orig.rev.qa[0].sources[0]": {
+      "h": "93a65377a57c",
+      "t": "Los ajustes de Warp"
+    },
+    "alt:warp:orig.rev.qa[1].q": {
+      "h": "fe25f1f0af5b",
+      "t": "¿Qué tan privado es Warp?"
+    },
+    "alt:warp:orig.rev.qa[1].a": {
+      "h": "dde0f5d8e41a",
+      "t": "**Depende de tus ajustes.** Con «Help improve Warp» activado, puede recoger chats de IA y contenido del terminal además de datos de uso. Desactívalo y ambos se detienen, salvo que tu empresa gestione el ajuste. «Store AI conversations in the cloud» controla por separado tus chats del terminal. Desactivarlo deja guardados los trabajos del agente en la nube."
+    },
+    "alt:warp:orig.rev.qa[1].sources[0]": {
+      "h": "93a65377a57c",
+      "t": "Los ajustes de Warp"
+    },
+    "alt:warp:orig.rev.qa[1].sources[1]": {
+      "h": "d6a0ca9f9f94",
+      "t": "Warp sobre privacidad"
+    },
+    "alt:warp:orig.rev.qa[2].q": {
+      "h": "55e1db87193d",
+      "t": "¿Warp instala algo en tus servidores?"
+    },
+    "alt:warp:orig.rev.qa[2].a": {
+      "h": "a8af164582c5",
+      "t": "**Solo si aceptas.** La primera vez que te conectas a un servidor Mac o Linux, Warp ofrece poner un pequeño ayudante en tu carpeta personal allí. No necesita permisos de administrador ni abre puertos. Di que no y aun así obtienes una conexión más sencilla."
+    },
+    "alt:warp:orig.rev.qa[2].sources[0]": {
+      "h": "718e961a1e3c",
+      "t": "Warp por SSH"
+    },
+    "alt:warp:app:ghostty.intro": {
+      "h": "75b6a96457d4",
+      "t": "Ghostty es un terminal gratuito y de código abierto para Mac y Linux que se abre directamente a tu shell."
+    },
+    "alt:warp:app:ghostty.slides[0].alt": {
+      "h": "6bc431f42149",
+      "t": "Ghostty con una lista de archivos harbor y tres comprobaciones superadas. La ventana se divide en dos, con un prompt nuevo a la derecha. Luego el lado derecho se cierra."
+    },
+    "alt:warp:app:ghostty.slides[0].clip.alt": {
+      "h": "6bc431f42149",
+      "t": "Ghostty con una lista de archivos harbor y tres comprobaciones superadas. La ventana se divide en dos, con un prompt nuevo a la derecha. Luego el lado derecho se cierra."
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "3bcf96409152",
+      "t": "Ghostty con un cuadro de búsqueda de reftable, una de cuatro coincidencias marcada en naranja y el resto en amarillo"
+    },
+    "alt:warp:app:ghostty.slides[2].alt": {
+      "h": "655e7d347a56",
+      "t": "La paleta de comandos de Ghostty abierta sobre un registro Git, con split tecleado y cuatro acciones coincidentes"
+    },
+    "alt:warp:app:ghostty.slides[3].alt": {
+      "h": "eda3fc157508",
+      "t": "Una ventana de Ghostty con un registro Git a la izquierda, una lista de archivos cambiados arriba a la derecha y git status debajo"
+    },
+    "alt:warp:app:ghostty.rev.intro": {
+      "h": "9d7dd4230024",
+      "t": "**Ghostty es la mejor opción si quieres que tu terminal no estorbe, siempre que te vaya bien editar un archivo de texto para los ajustes.**"
+    },
+    "alt:warp:app:ghostty.rev.good[0]": {
+      "h": "5954c6082a4c",
+      "t": "**Está listo antes de que configures nada.** La fuente, los colores y los símbolos especiales ya son sensatos. El archivo de ajustes completo de un usuario diario tiene tres líneas."
+    },
+    "alt:warp:app:ghostty.rev.good[1]": {
+      "h": "bdefced87ca7",
+      "t": "**Vuelve tu propio prompt.** Ghostty no sustituye tu prompt, así que se ve como lo configuraste, y los alias de tu shell funcionan como antes."
+    },
+    "alt:warp:app:ghostty.rev.good[2]": {
+      "h": "9d05d0c3f403",
+      "t": "**Hay más sitio para la salida vieja.** Las notas de lanzamiento de Ghostty dicen que la versión 1.4 subió el límite de historial predeterminado de 10 MB a 50 MB por terminal."
+    },
+    "alt:warp:app:ghostty.rev.bad[0]": {
+      "h": "bfeb3b714a6f",
+      "t": "**Cambiar un ajuste significa editar un archivo de texto.** Todavía no hay ventana de ajustes, aunque una está planeada."
+    },
+    "alt:warp:app:ghostty.rev.bad[1]": {
+      "h": "08c0d4b2d259",
+      "t": "**Algunos servidores no lo reconocerán.** Puedes ver «missing or unsuitable terminal» la primera vez que te conectes. Es un arreglo único por servidor, pero una bienvenida confusa."
+    },
+    "alt:warp:app:ghostty.rev.bad[2]": {
+      "h": "f8896e36c062",
+      "t": "**No hay enlace a un resultado.** Copia la salida o guárdala en un archivo en su lugar."
+    },
+    "alt:warp:app:ghostty.rev.q[0].text": {
+      "h": "03ae59fca62f",
+      "t": "La mayor parte de mi día vive en terminales, y Ghostty simplemente se siente rápido, limpio y fuera del camino en el mejor sentido posible."
+    },
+    "alt:warp:app:ghostty.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:warp:app:ghostty.rev.q[1].text": {
+      "h": "e8c0856de87e",
+      "t": "Acabo de comprobarlo y el archivo de configuración de mi terminal diario tiene 3 líneas."
+    },
+    "alt:warp:app:ghostty.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:warp:app:ghostty.rev.q[2].text": {
+      "h": "7c14d6207b81",
+      "t": "Me encantaría usar Ghostty, pero renderiza las fuentes tan feas en monitores externos que es imposible de usar"
+    },
+    "alt:warp:app:ghostty.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:warp:app:ghostty.rev.qa[0].q": {
+      "h": "f0c2509166df",
+      "t": "¿Funciona bien Ghostty por SSH?"
+    },
+    "alt:warp:app:ghostty.rev.qa[0].a": {
+      "h": "613e861131be",
+      "t": "**Sí, tras un arreglo único en algunos servidores.** Un servidor sin la descripción de terminal de Ghostty responde con «missing or unsuitable terminal: xterm-ghostty». En Ghostty 1.4, teclea ghostty +ssh -- seguido de la dirección del servidor. Ghostty intenta instalar la descripción y recurre a un tipo de terminal más común si no puede."
+    },
+    "alt:warp:app:ghostty.rev.qa[0].sources[0]": {
+      "h": "d125f882cede",
+      "t": "Ghostty por SSH"
+    },
+    "alt:warp:app:ghostty.rev.qa[1].q": {
+      "h": "14ca05d90db1",
+      "t": "¿Cuánta configuración necesita Ghostty?"
+    },
+    "alt:warp:app:ghostty.rev.qa[1].a": {
+      "h": "d7b4de15081c",
+      "t": "**Muy poca.** Está pensado para funcionar sin ningún ajuste, y un cambio suele ser una línea en su archivo de ajustes, como una fuente o un color de fondo."
+    },
+    "alt:warp:app:ghostty.rev.qa[1].sources[0]": {
+      "h": "12e0df283ec9",
+      "t": "Ghostty sobre ajustes"
+    },
+    "alt:warp:app:ghostty.rev.qa[2].q": {
+      "h": "2b3f368359a1",
+      "t": "¿Qué tan cerca llega Ghostty de los bloques de Warp?"
+    },
+    "alt:warp:app:ghostty.rev.qa[2].a": {
+      "h": "78d224b5cc17",
+      "t": "**Lo bastante cerca para copiar un resultado.** Con la integración de shell, mantén Command en Mac o Ctrl en Linux y haz triple clic para seleccionar la salida de un comando, y luego cópiala. No hay una caja alrededor de cada comando con un menú para compartirlo. Si usas el Bash que trae macOS, tendrás que configurar tú la integración de shell."
+    },
+    "alt:warp:app:ghostty.rev.qa[2].sources[0]": {
+      "h": "eb4e44087202",
+      "t": "Ghostty con tu shell"
+    },
+    "alt:warp:app:iterm2.intro": {
+      "h": "50bb312ecd31",
+      "t": "iTerm2 es un terminal gratuito, de código abierto y solo para Mac, con ajustes que puedes pulsar y un historial de comandos con búsqueda."
+    },
+    "alt:warp:app:iterm2.slides[0].alt": {
+      "h": "c0a1f73301ab",
+      "t": "iTerm2 con una ejecución de pruebas terminada marcada como un bloque, con una fila de botones arriba a la derecha, y el registro Git encima atenuado"
+    },
+    "alt:warp:app:iterm2.slides[0].caption": {
+      "h": "22f2727e871a",
+      "t": "Necesita integración de shell."
+    },
+    "alt:warp:app:iterm2.slides[1].alt": {
+      "h": "a02e4a93b2a4",
+      "t": "Una ventana de iTerm2 con dos paneles, un registro Git y una ejecución de pruebas a la izquierda y los detalles de un commit a la derecha"
+    },
+    "alt:warp:app:iterm2.rev.intro": {
+      "h": "05a94ea53787",
+      "t": "**En teoría, iTerm2 se acerca más a los bloques de Warp, pero solo en un Mac y solo después de instalar su integración de shell.**"
+    },
+    "alt:warp:app:iterm2.rev.good[0]": {
+      "h": "adf28a927e70",
+      "t": "**Ajustes que puedes pulsar.** Perfiles, teclas, colores y alertas están en ventanas de Ajustes que abres con el ratón, a diferencia de Ghostty, donde un cambio significa editar un archivo de texto."
+    },
+    "alt:warp:app:iterm2.rev.good[1]": {
+      "h": "737a499823d0",
+      "t": "**Historial que sugiere, y un comando seleccionado por sí solo.** Con la integración de shell, iTerm2 registra tu historial de comandos y puede mostrar sugerencias mientras tecleas. Pulsa un comando y dibuja una línea alrededor del comando y su salida, y luego restringe Buscar, Filtrar y Seleccionar todo a esa región. Ghostty puede seleccionar la salida de un comando, pero no tiene esa región de pulsar para restringir."
+    },
+    "alt:warp:app:iterm2.rev.good[2]": {
+      "h": "218f6d6a9b52",
+      "t": "**IA opcional, desactivada hasta que digas.** iTerm2 tiene un chat de IA, y su Composer puede convertir una petición en inglés llano en un comando sugerido. Ambos necesitan tu propia clave de IA y tu consentimiento, y la sugerencia del Composer está desactivada por defecto. Ghostty no tiene IA integrada."
+    },
+    "alt:warp:app:iterm2.rev.bad[0]": {
+      "h": "689466e7bbaf",
+      "t": "**Solo Mac.** iTerm2 funciona en Mac, así que no hay versión para Linux ni Windows. Ghostty funciona en Mac y Linux, y Warp también funciona en Windows y Linux."
+    },
+    "alt:warp:app:iterm2.rev.bad[1]": {
+      "h": "93ead6a8e45a",
+      "t": "**Un enlace compartido ofrece ejecutar el comando sin mostrar tu salida.** El botón Compartir en un comando seleccionado crea un enlace como iterm2:/command?c=date. El iTerm2 de la otra persona ofrece ejecutar ese comando. Para mostrarle tu error, copia la salida en su lugar."
+    },
+    "alt:warp:app:iterm2.rev.bad[2]": {
+      "h": "d06307d0ead4",
+      "t": "**Los mejores trucos necesitan integración de shell.** Pulsar para seleccionar un comando, la selección de salida y las sugerencias al teclear dependen de instalar antes la integración de shell de iTerm2 en tu shell."
+    },
+    "alt:warp:app:iterm2.rev.qa[0].q": {
+      "h": "be33b6453ad1",
+      "t": "¿Debería un usuario de Warp elegir iTerm2 o Ghostty?"
+    },
+    "alt:warp:app:iterm2.rev.qa[0].a": {
+      "h": "a900583244f5",
+      "t": "**iTerm2 si quieres controles que puedas pulsar, Ghostty si quieres un terminal tranquilo en Mac o Linux.** Ambos marcan los prompts de shell con integración de shell. iTerm2 añade pulsar para seleccionar un comando y su salida, sugerencias del historial de comandos al teclear, una ventana de Ajustes, e IA opcional con tu propia clave. Ghostty se abre directamente a un prompt tranquilo, funciona también en Linux, y acepta cambios en un archivo de ajustes."
+    },
+    "alt:warp:app:iterm2.rev.qa[0].sources[0]": {
+      "h": "dc7254632cb2",
+      "t": "La selección de comandos de iTerm2"
+    },
+    "alt:warp:app:iterm2.rev.qa[0].sources[1]": {
+      "h": "83d391c9e116",
+      "t": "La integración de shell de iTerm2"
+    },
+    "alt:warp:app:iterm2.rev.qa[0].sources[2]": {
+      "h": "6464d40c91b1",
+      "t": "La documentación de iTerm2"
+    },
+    "alt:warp:app:iterm2.rev.qa[1].q": {
+      "h": "a8d87f18dbcb",
+      "t": "¿iTerm2 sugiere comandos mientras tecleas?"
+    },
+    "alt:warp:app:iterm2.rev.qa[1].a": {
+      "h": "1524edf56795",
+      "t": "**Sí, una vez que lo configuras.** Instala la integración de shell y activa Auto Command Completion. Muestra una ventana con sugerencias mientras tecleas, usando el historial de comandos creado con la integración de shell. También puedes pulsar Cmd+; para autocompletar una palabra desde el texto que ya está en pantalla."
+    },
+    "alt:warp:app:iterm2.rev.qa[1].sources[0]": {
+      "h": "6464d40c91b1",
+      "t": "La documentación de iTerm2"
+    },
+    "alt:warp:out:iterm2.action": {
+      "h": "a06c29a0d70b",
+      "t": "Visitar iTerm2"
+    },
+    "alt:warp:compat.heading": {
+      "h": "3d7ad6bff859",
+      "t": "¿Puedo seguir compartiendo salida y encontrar comandos viejos?"
+    },
+    "alt:warp:compat.body": {
+      "h": "d6e33e8d8a16",
+      "t": "**La salida vieja sigue a mano en ambos.** Las notas de lanzamiento de Ghostty dicen que la versión 1.4 subió el límite de historial predeterminado de 10 MB a 50 MB por terminal, e iTerm2 puede buscar por sí sola la salida de un comando."
+    },
+    "alt:warp:compat.evidence": {
+      "h": "a4422632d5b4",
+      "t": "El límite de scrollback de Ghostty 1.4"
+    },
+    "alt:warp:compat.table.takeaway": {
+      "h": "f910b5c3b567",
+      "t": "Ninguna app envía un enlace a tu salida, así que copia la salida misma para compartir un error."
+    },
+    "alt:warp:compat.table.col[0]": {
+      "h": "fe183f82232a",
+      "t": "Enlace de salida"
+    },
+    "alt:warp:compat.table.col[1]": {
+      "h": "d8e663e9cfe7",
+      "t": "Salida y comandos viejos"
+    },
+    "alt:warp:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué esperar"
+    },
+    "alt:warp:compat.table.row[0].c[0]": {
+      "h": "2909c9332eff",
+      "t": "Sin enlace visible"
+    },
+    "alt:warp:compat.table.row[0].c[1]": {
+      "h": "f88b171441da",
+      "t": "50 MB de salida por terminal por defecto"
+    },
+    "alt:warp:compat.table.row[0].c[2]": {
+      "h": "ecdcb9e1e9c2",
+      "t": "Seleccionas lo que imprimió un comando."
+    },
+    "alt:warp:compat.table.row[1].c[0]": {
+      "h": "4eca7b3cba55",
+      "t": "El enlace ofrece ejecutar el comando"
+    },
+    "alt:warp:compat.table.row[1].c[1]": {
+      "h": "1f37308de8d5",
+      "t": "Historial de comandos, con integración de shell"
+    },
+    "alt:warp:compat.table.row[1].c[2]": {
+      "h": "98120c69b790",
+      "t": "Su botón Compartir crea un enlace como iterm2:/command?c=date. El iTerm2 de la otra persona ofrece ejecutar ese comando; tu salida no va en él."
+    },
+    "alt:warp:cred[0].text": {
+      "h": "c4f6f318ecd8",
+      "t": "Imagen de iTerm2: necesita integración de shell."
+    },
+    "orig:warp:plans": {
+      "h": "3780f1b84c94",
+      "t": "El terminal de Warp es gratuito. El plan Build, con uso de IA incluido, cuesta $20 al mes o $18 al mes con pago anual. Comprobado en diciembre de 2026."
+    },
+    "orig:warp:guideLink": {
+      "h": "6cf963135322",
+      "t": "Ver alternativas a Warp"
+    },
+    "orig:warp:slides[0].alt": {
+      "h": "d71ec782ea31",
+      "t": "Warp resalta el comando cat bakery-notes.txt y su salida junto al menú de bloque abierto"
+    },
+    "orig:warp:slides[1].alt": {
+      "h": "b90a070ba56b",
+      "t": "Un comando find se envuelve en una segunda línea en el cuadro de texto de Warp bajo las notas de la panadería"
+    },
+    "orig:warp:ch[0].fit": {
+      "h": "aedd196adac1",
+      "t": "para quienes viven en el terminal en Mac o Linux"
+    },
+    "orig:warp:ch[1].fit": {
+      "h": "c4117b38f8ed",
+      "t": "para un terminal en Mac, Linux y Windows"
+    },
+    "orig:warp:perf.summary": {
+      "h": "d49a2e431c64",
+      "t": "Ghostty procesó un enorme registro de servidor en aproximadamente un minuto. Warp tardó más de seis minutos. Ghostty también terminó antes la salida con colores y el texto en japonés, todo en modo pantalla completa sin scrollback."
+    },
+    "orig:warp:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "Tres trabajos, tres rondas cada uno en un Mac mini alquilado."
+    },
+    "orig:warp:perf.method": {
+      "h": "8b296f1c4bdd",
+      "t": "23 de diciembre de 2026. Cronometramos cuánto tardaba cada terminal en procesar tres enormes flujos de texto: un registro de servidor de unos 403 millones de líneas (31.8 GB), salida de pruebas con colores (6.8 GB) y una lista de productos en japonés (12.9 GB). Ambos funcionaron en modo pantalla completa, donde el terminal no conserva las líneas anteriores para volver a ellas con scroll. Warp normalmente muestra la salida en bloques, y no cronometramos eso. No cronometramos salidas cortas, tecleo, desplazamiento ni arranque. Ejecutamos estas pruebas en un Mac alquilado, no en uno nuestro: un Mac mini con M4, 16 GB, macOS 26.6.2. Warp 0.2026.12.16.08.18.00 y Ghostty 1.4.0, sin sesión iniciada. Tres rondas, turnándose para empezar primero. Cada tiempo va desde el primer texto enviado hasta la respuesta del terminal tras la última línea, lo que no promete una imagen terminada en pantalla. Ambas apps tenían la misma área de texto, 128 columnas por 47 filas. Para ello ocultamos la barra lateral de pestañas de Warp y fijamos su tamaño de ventana; su ventana era 63 píxeles más alta. Una ronda se descartó en ambas apps y se repitió, porque macOS registró actividad en sus notificaciones durante la ronda. La práctica se repitió tras un fallo en nuestro método."
+    },
+    "orig:warp:perf.limits": {
+      "h": "bb2f3b0a872b",
+      "t": "macOS registró actividad de actualización durante la tercera ronda contada. Nuestros registros no muestran durante qué trabajo. Warp se abrió con una segunda pestaña inactiva por defecto. No medimos por separado el uso de procesador de esa pestaña. Una serie anterior de tres rondas se descartó antes de que nadie leyera sus tiempos, porque dos notificaciones de macOS se solapaban con una esquina del área de texto de Warp."
+    },
+    "orig:warp:perf.evidence": {
+      "h": "951bf020461f",
+      "t": "Ver todos los tiempos de terminales"
+    },
+    "orig:warp:perf.short[d13fe89e6130]": {
+      "h": "5d6f6973ac58",
+      "t": "Registro de servidor"
+    },
+    "orig:warp:perf.short[5fa9be506336]": {
+      "h": "36554d621d22",
+      "t": "Salida de pruebas con colores"
+    },
+    "orig:warp:perf.short[332169e4a632]": {
+      "h": "a11eea1593a6",
+      "t": "Texto en japonés"
+    },
+    "orig:warp:st:ghostty-output.heading": {
+      "h": "d3a151668403",
+      "t": "¿Puede un compañero leer el resultado sin ejecutar el comando?"
+    },
+    "orig:warp:st:ghostty-output.body": {
+      "h": "ab456702eb7a",
+      "t": "**Warp puede poner un comando y su salida en una página que cualquiera con el enlace puede leer.** Revisa primero la salida por si hay detalles privados. En Ghostty, la integración de shell te deja seleccionar y copiar la salida de un comando para enviarla tú."
+    },
+    "orig:warp:st:ghostty-output.img[0].alt": {
+      "h": "55c06dc392eb",
+      "t": "La salida de un registro Git en Ghostty, con marcas verdes y rojas junto a cada archivo cambiado y el prompt abajo"
+    },
+    "orig:warp:st:ghostty-output.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fuentes: "
+    },
+    "orig:warp:st:ghostty-output.credit[1]": {
+      "h": "243c86238fe1",
+      "t": "Seleccionar salida en Ghostty"
+    },
+    "orig:warp:st:ghostty-output.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:warp:st:ghostty-output.credit[3]": {
+      "h": "e97b7d3d6d64",
+      "t": "Copiar con colores en Ghostty"
+    },
+    "orig:warp:st:ghostty-output.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:warp:st:ghostty-output.credit[5]": {
+      "h": "de18a6c007bd",
+      "t": "Compartir un bloque desde Warp"
+    },
+    "orig:warp:st:ghostty-output.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "cmp:warp:gridIntro": {
+      "h": "0113090845d9",
+      "t": "**Un enlace visible a tu salida es la pérdida que ninguna alternativa cubre.** Ghostty puede guardar la salida en un archivo. iTerm2 te deja seleccionar la salida de un comando o enviar un enlace que invita a otra persona a ejecutar el comando. Ghostty e iTerm2 no dan a cada comando el bloque y el cuadro de texto de Warp. Si sobre todo ejecutas comandos cortos, puede que no lo notes. Si pasas el día pasando resultados a otras personas, sí."
+    },
+    "cmp:warp:takeaway": {
+      "h": "160dfd15f188",
+      "t": "**Cámbiate a Ghostty** si desactivaste la IA de Warp, quieres un terminal tranquilo sin cuenta, o ya ejecutas un agente de programación como Claude Code dentro de él. Ghostty también funciona en Linux.\n\n**Cámbiate a iTerm2** si estás en un Mac y quieres ajustes que puedas pulsar, historial de comandos con sugerencias al teclear, e IA opcional con tu propia clave.\n\n**Quédate en Warp** si usas los bloques cada día, compartes la salida misma con un equipo, escribes comandos largos en su cuadro de texto o trabajas en Windows."
+    },
+    "cmp:warp:method": {
+      "h": "d4d2fb07faba",
+      "t": "Versiones. Ghostty 1.4.0 en un Mac M2 Pro y Warp Stable, diciembre de 2026. Las funciones y precios vienen de las propias páginas de cada producto, leídas el 22 de diciembre de 2026. Usamos Ghostty nosotros mismos y cronometramos los tres terminales en un Mac alquilado. Lo que decimos de las funciones de Warp viene de su creador y de sus usuarios.\n\nPuntuación de funciones. Un punto por compatible, medio por parcial o un mod funcional, ninguno por ausente, en 13 filas. Warp obtiene 12.5. Ghostty obtiene 8.5. iTerm2 obtiene 8. iTerm2 se añadió el 24 de diciembre de 2026, desde la documentación y el código de su creador.\n\nCompatibilidad. No hay un archivo de proyecto que intercambiar. No hemos puntuado qué tal llegan los temas, atajos y ajustes.\n\nOpiniones de usuarios. Las fuentes de cada app se enumeran con sus informes. No hemos verificado las 40 opiniones de primera mano necesarias para puntuar las opiniones de usuarios sobre iTerm2. Un informe positivo vale un punto y uno mixto medio.\n\nDesarrollo. El número de meses con una versión pública con fecha, de los últimos 12 meses completos, o cada mes completo desde la primera versión si es menos. Warp tuvo versiones en 12 de 12 meses. Ghostty las tuvo en 2, marzo y octubre de 2026. iTerm2 tuvo builds estables con fecha en 7 de los últimos 12 meses completos: febrero, marzo, abril, junio, septiembre, octubre y noviembre de 2026. El código público de Ghostty cambió cada mes de junio a noviembre de 2026.\n\nImágenes. Tomamos nosotros mismos ambas imágenes de Warp en un Mac alquilado, sin sesión iniciada. Las imágenes de Ghostty son nuestras, y el repositorio en ellas es Git, GPL versión 2. Tomamos nosotros mismos ambas imágenes de iTerm2 en un Mac alquilado, en la versión 3.7.10. El proyecto de tienda en ellas y su autor son inventados.\n\nClaude redactó esta guía, GPT la editó, y modelos Gemini y Muse ayudaron a ordenar las reseñas de usuarios. Sus creadores, Anthropic, OpenAI, Google y Meta, hacen todos agentes de programación que compiten con el de Warp."
+    },
+    "cmp:warp:row:edit-commands.note": {
+      "h": "e3899d208056",
+      "t": "En Ghostty, un clic sencillo mueve el cursor por sí solo en Fish 4.1 o posterior y Nushell 0.111 o posterior. En otras shells depende de la integración de shell de Ghostty. En iTerm2, Auto Composer te da un cuadro de texto de Mac para editar el comando, pero requiere integración de shell. En caso contrario, la edición es de tu shell, y puedes activar el clic con opción para mover el cursor."
+    },
+    "cmp:warp:row:suggestions.note": {
+      "h": "3b3bbf544223",
+      "t": "Warp sugiere comandos y los completa mientras tecleas. En Ghostty, una shell como Fish puede hacer esto. No hemos confirmado si Ghostty lo hace por sí solo. iTerm2 puede sugerir comandos desde tu historial, pero solo cuando instalas su integración de shell."
+    },
+    "cmp:warp:row:command-blocks.note": {
+      "h": "b4109cbdb0ed",
+      "t": "Ghostty puede seleccionar la salida de un comando. No tiene bloques para filtrar ni compartir. Con la integración de shell instalada, iTerm2 puede seleccionar un comando y su salida y restringir Buscar y Filtrar a esa región. Es una selección, no un bloque de Warp."
+    },
+    "cmp:warp:row:search-output.note": {
+      "h": "d258f8fa9e95",
+      "t": "Warp también puede buscar dentro de un bloque. Ghostty tiene búsqueda desde la versión 1.3. iTerm2 encuentra texto en la salida anterior con Cmd+F."
+    },
+    "cmp:warp:row:split-panes.note": {
+      "h": "de101764a2b5",
+      "t": "Warp y Ghostty dividen una ventana en cualquier dirección. iTerm2 divide una pestaña en paneles con Cmd+D y Cmd+Shift+D."
+    },
+    "cmp:warp:row:plain-english.note": {
+      "h": "cbcac04665a9",
+      "t": "Ghostty lo obtiene del mod Suggest commands, solo en Mac. Con tu propia clave de IA y consentimiento, el Composer de iTerm2 puede convertir una petición en inglés llano como «find large files» en un comando sugerido. Está desactivado por defecto."
+    },
+    "cmp:warp:row:command-palette.note": {
+      "h": "88facda12368",
+      "t": "Warp y Ghostty tienen una paleta de comandos. Open Quickly de iTerm2 (Cmd+Shift+O) busca sesiones, pestañas y hosts, y una consulta que empieza con / da atajos a varios comandos. No es una búsqueda de cada acción."
+    },
+    "cmp:warp:row:finish-alerts.note": {
+      "h": "71b455f3ef5d",
+      "t": "En Ghostty, lo activas en el archivo de ajustes. Puedes pedir a iTerm2 que te avise cuando termine el comando largo actual."
+    },
+    "cmp:warp:row:any-shell.note": {
+      "h": "dceebe36028b",
+      "t": "Warp ejecuta bash, zsh, fish y PowerShell, y cambia a uno de ellos si usas otra cosa. iTerm2 arranca la shell que eliges en tu perfil."
+    },
+    "cmp:warp:row:share-output.note": {
+      "h": "06c356187426",
+      "t": "Ghostty puede guardar la salida en un archivo en su lugar. El botón Compartir de iTerm2 crea una URL de comando como iterm2:/command?c=date. Abrir el enlace deja a la otra persona revisar el comando y decidir si ejecutarlo en iTerm2. No le muestra tu salida."
+    },
+    "cmp:warp:row:hotkey-window.note": {
+      "h": "8de4ea0e91d3",
+      "t": "Ghostty llama a esto el terminal rápido. Tú eliges el atajo, y no funciona en Linux con GNOME o X11. El de Warp tiene límites en algunos escritorios Linux. iTerm2 tiene una ventana de atajo siempre disponible con una sola tecla."
+    },
+    "cmp:warp:row:windows.note": {
+      "h": "5c5b28aa54c0",
+      "t": "Sus creadores han abandonado sus planes para una versión de Windows de Ghostty. iTerm2 funciona solo en Mac."
+    },
+    "cmp:warp:row:mac-linux.note": {
+      "h": "70ccd46521d3",
+      "t": "Warp y Ghostty tienen versiones para Mac y Linux. iTerm2 tiene solo versión para Mac. No encontramos ninguna versión para Linux."
+    },
+    "cmp:warp:fb[0].love": {
+      "h": "471a2fa551fe",
+      "t": "Una persona lo llama «el único terminal donde puedo editar de verdad un comando largo en el sitio». Otra dice que conectarse a su servidor doméstico por SSH la hace «sentirse como un mago»."
+    },
+    "cmp:warp:fb[0].miss": {
+      "h": "02de4b99cab9",
+      "t": "Un arranque llano. Una persona escribe que «cuando ahora abro una pestaña nueva en Warp, por defecto va a su agente y no a mi terminal de verdad». Otras se fueron por el uso de memoria o por una antigua obligación de iniciar sesión, que Warp ha abandonado desde entonces."
+    },
+    "cmp:warp:fb[0].q[0].text": {
+      "h": "103758a1391f",
+      "t": "el único terminal donde puedo editar de verdad un comando largo en el sitio"
+    },
+    "cmp:warp:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:warp:fb[0].q[1].text": {
+      "h": "345deabc0210",
+      "t": "sentirse como un mago"
+    },
+    "cmp:warp:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:warp:fb[0].q[2].text": {
+      "h": "25fca4eb1b1b",
+      "t": "cuando ahora abro una pestaña nueva en Warp, por defecto va a su agente y no a mi terminal de verdad"
+    },
+    "cmp:warp:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:warp:fb[1].love": {
+      "h": "bb3a6e62ea7d",
+      "t": "«Ghostty simplemente se siente rápido, limpio y fuera del camino», dice una persona que lo usa como su terminal principal en el trabajo. Otra valora que su archivo de configuración tenga «3 líneas»."
+    },
+    "cmp:warp:fb[1].miss": {
+      "h": "a260b6180841",
+      "t": "Menor uso de memoria y arranques más rápidos en Linux. Una persona «volvió en su mayor parte a Konsole por un solo motivo: el uso de memoria», y otra se fue por el «horrendo tiempo de arranque en Linux». La primera persona dijo que lo reconsideraría tras leer sobre la versión 1.4."
+    },
+    "cmp:warp:fb[1].q[0].text": {
+      "h": "ea74feafe183",
+      "t": "Ghostty simplemente se siente rápido, limpio y fuera del camino"
+    },
+    "cmp:warp:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:warp:fb[1].q[1].text": {
+      "h": "c2f6457ceca5",
+      "t": "3 líneas"
+    },
+    "cmp:warp:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:warp:fb[1].q[2].text": {
+      "h": "f4d32bd49b60",
+      "t": "volví en su mayor parte a Konsole por un solo motivo: el uso de memoria"
+    },
+    "cmp:warp:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:warp:fb[1].q[3].text": {
+      "h": "d0f2f56c50e7",
+      "t": "horrendo tiempo de arranque en Linux"
+    },
+    "cmp:warp:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:warp:trial.summary": {
+      "h": "d49a2e431c64",
+      "t": "Ghostty procesó un enorme registro de servidor en aproximadamente un minuto. Warp tardó más de seis minutos. Ghostty también terminó antes la salida con colores y el texto en japonés, todo en modo pantalla completa sin scrollback."
+    },
+    "cmp:warp:trial.method": {
+      "h": "35b08f444da3",
+      "t": "23 de diciembre de 2026. Cronometramos cuánto tardaba cada terminal en procesar tres enormes flujos de texto: un registro de servidor de unos 403 millones de líneas (31.8 GB), salida de pruebas con colores (6.8 GB) y una lista de productos en japonés (12.9 GB). Ambos funcionaron en modo pantalla completa, donde el terminal no conserva las líneas anteriores para volver a ellas con scroll. Warp normalmente muestra la salida en bloques, y no cronometramos eso. No cronometramos salidas cortas, tecleo, desplazamiento ni arranque. Ejecutamos estas pruebas en un Mac alquilado, no en uno nuestro: un Mac mini con M4, 16 GB, macOS 26.6.2. Warp 0.2026.12.16.08.18.00 y Ghostty 1.4.0, sin sesión iniciada. Tres rondas, turnándose para empezar primero. Cada tiempo va desde el primer texto enviado hasta la respuesta del terminal tras la última línea, lo que no promete una imagen terminada en pantalla. Ambas apps tenían la misma área de texto, 128 columnas por 47 filas. Para ello ocultamos la barra lateral de pestañas de Warp y fijamos su tamaño de ventana; su ventana era 63 píxeles más alta. Una ronda se descartó en ambas apps y se repitió, porque macOS registró actividad en sus notificaciones durante la ronda. La práctica se repitió tras un fallo en nuestro método. macOS registró actividad de actualización durante la tercera ronda contada. Nuestros registros no muestran durante qué trabajo. Warp se abrió con una segunda pestaña inactiva por defecto. No medimos por separado el uso de procesador de esa pestaña. Una serie anterior de tres rondas se descartó antes de que nadie leyera sus tiempos, porque dos notificaciones de macOS se solapaban con una esquina del área de texto de Warp."
+    },
+    "cmp:warp:add[0].summary": {
+      "h": "1fbbde24566a",
+      "t": "Warp procesó las tres pruebas de salida enorme más rápido que iTerm2. La diferencia fue mayor con 134 millones de líneas de texto en japonés: poco más de 2 minutos en Warp, unos 37 en iTerm2. Eso importa si envías registros muy grandes por tu terminal. No cronometramos tecleo ni arranque de las apps."
+    },
+    "cmp:warp:add[0].method": {
+      "h": "4b84bfa7b1cd",
+      "t": "Cronometramos Warp 0.2026.12.16.08.18.00 el 23 de diciembre e iTerm2 3.7.10 el 25 de diciembre de 2026, en el mismo Mac mini (M4, 16 GB de memoria, macOS 26.6.2). Ambas ventanas mostraban 128 columnas y 47 filas con la misma fuente y recibieron exactamente el mismo texto. Cada app hizo cada trabajo tres veces y cuenta el tiempo del medio. El reloj empieza con el primer bloque de texto y se detiene cuando el terminal responde a una pregunta enviada tras la última línea. Cada app obtiene una décima de segundo por trabajo sin deducción. Los tiempos de Warp son los de su prueba con Ghostty, y su nota viene de esa prueba. Las dos comparaciones son separadas, así que la puntuación de iTerm2 no puede compararse con la de Ghostty. Una ronda de iTerm2 se descartó y se repitió por completo, porque el registro de inicio de sesión del Mac no podía probar que nadie más se hubiera conectado durante ella. Nunca miramos sus tiempos. Una ronda de Warp se repitió por actividad de notificaciones. iTerm2 conserva hasta 1.000 líneas que se salen por arriba con scroll. Warp no en este modo. Ambas se dejaron en sus valores predeterminados. No medimos lo que eso cuesta. La barra lateral de pestañas de Warp se ocultó para que ambas áreas de texto tuvieran el mismo tamaño. La carga de otros programas difirió en menos de un punto porcentual entre las apps. No registramos cuánto usaba nuestro propio monitor en segundo plano. Era el mismo monitor para ambas apps. Los tiempos de iTerm2 tendrían que ser unas tres veces más cortos para una mejor nota. Sin ninguna ronda, iTerm2 obtiene de 16.3 a 16.6, siempre una D."
+    },
+    "cmp:warp:qa[0][0]": {
+      "h": "82be352bf5a5",
+      "t": "¿Warp sigue siendo de código cerrado?"
+    },
+    "cmp:warp:qa[0][1]": {
+      "h": "3ce4d75b748a",
+      "t": "No. Su app es de código abierto, en su mayor parte bajo la AGPL. Sus servicios en la nube no."
+    },
+    "cmp:warp:qa[0][2]": {
+      "h": "54a7c41545d2",
+      "t": "El código fuente de Warp"
+    },
+    "cmp:warp:qa[1][0]": {
+      "h": "309823d3e635",
+      "t": "¿Necesito una cuenta de Warp?"
+    },
+    "cmp:warp:qa[1][1]": {
+      "h": "850a0a02b270",
+      "t": "No. Puedes saltar el registro y usarlo como terminal."
+    },
+    "cmp:warp:qa[1][2]": {
+      "h": "25fd8323c862",
+      "t": "Inicio rápido de Warp"
+    },
+    "cmp:warp:qa[2][0]": {
+      "h": "24c4361322e3",
+      "t": "¿Puedo tener IA en las alternativas?"
+    },
+    "cmp:warp:qa[2][1]": {
+      "h": "3283dc07a486",
+      "t": "Sí, de tres formas. Ejecuta cualquier agente de programación dentro de Ghostty, o en un Mac añade un mod que sugiere comandos. iTerm2 tiene su propio chat de IA y, con tu propia clave de IA y consentimiento, puede convertir una petición en inglés llano en su Composer en un comando sugerido. Esa sugerencia está desactivada por defecto."
+    },
+    "cmp:warp:qa[2][2]": {
+      "h": "9d1aad645598",
+      "t": "Sugerencias de comandos con IA de iTerm2"
+    },
+    "cmp:warp:qa[3][0]": {
+      "h": "4521573bcf7d",
+      "t": "¿Funcionarán mi shell y mis dotfiles?"
+    },
+    "cmp:warp:qa[3][1]": {
+      "h": "859e70025e02",
+      "t": "Normalmente. Ghostty ejecuta cualquier shell, e iTerm2 arranca tu shell de inicio de sesión o una ruta de shell que elijas. Warp ejecuta bash, zsh, fish y PowerShell, y cambia a uno de ellos si usas otra cosa, como Nushell."
+    },
+    "cmp:warp:qa[3][2]": {
+      "h": "9f7d0237e8b7",
+      "t": "Perfiles y shells de iTerm2"
+    },
+    "cmp:warp:qa[4][0]": {
+      "h": "a73dc9cf235f",
+      "t": "¿Pueden las alternativas buscar en la salida vieja?"
+    },
+    "cmp:warp:qa[4][1]": {
+      "h": "5bc7d3a4bb74",
+      "t": "Sí. Ghostty ganó búsqueda en la versión 1.3. iTerm2 ha tenido búsqueda Cmd+F, y con integración de shell su Buscar puede restringirse a la salida de un comando seleccionado. Las quejas antiguas por falta de búsqueda ya no aplican."
+    },
+    "cmp:warp:qa[4][2]": {
+      "h": "dc7254632cb2",
+      "t": "La selección de comandos de iTerm2"
+    },
+    "cmp:warp:qa[5][0]": {
+      "h": "850826687fde",
+      "t": "¿Qué pasa si envío un enlace de comando de iTerm2?"
+    },
+    "cmp:warp:qa[5][1]": {
+      "h": "b4c6250d73ca",
+      "t": "iTerm2 explica qué hará el comando y pregunta a la otra persona si ejecutarlo. No le muestra la salida que viste."
+    },
+    "cmp:warp:qa[5][2]": {
+      "h": "1e2e37fcab4c",
+      "t": "Las URL de comandos de iTerm2"
+    },
+    "gr:alternatives/warp:Ghostty:Compatibility.s": {
+      "h": "aaa748f6636f",
+      "t": "Las tres ejecutan los mismos comandos de shell. No hemos puntuado qué tal llegan los temas, atajos y ajustes."
+    },
+    "gr:alternatives/warp:Ghostty:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Sin nota"
+    },
+    "gr:alternatives/warp:Warp:Compatibility.s": {
+      "h": "aaa748f6636f",
+      "t": "Las tres ejecutan los mismos comandos de shell. No hemos puntuado qué tal llegan los temas, atajos y ajustes."
+    },
+    "gr:alternatives/warp:Warp:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Sin nota"
+    },
+    "gr:alternatives/warp:iTerm2:Compatibility.s": {
+      "h": "aaa748f6636f",
+      "t": "Las tres ejecutan los mismos comandos de shell. No hemos puntuado qué tal llegan los temas, atajos y ajustes."
+    },
+    "gr:alternatives/warp:iTerm2:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Sin nota"
+    },
+    "gr:alternatives/warp:iTerm2:User feedback.s": {
+      "h": "a7453eaca0b9",
+      "t": "No hemos verificado las 40 opiniones de primera mano necesarias para puntuar las opiniones de usuarios sobre iTerm2."
+    },
+    "gr:alternatives/warp:iTerm2:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Pocos informes"
+    }
+  }
+}

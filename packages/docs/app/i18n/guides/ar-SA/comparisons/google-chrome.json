@@ -1,0 +1,780 @@
+{
+  "units": {
+    "alt:google-chrome:lead": {
+      "h": "c579ae445546",
+      "t": "لا يزامن أي من Brave ولا Zen عبر حساب Google الخاص بك. أبقِ Chrome متاحًا حتى تتحقق من كلمات المرور والإشارات المرجعية الخاصة بك في المتصفح الجديد."
+    },
+    "alt:google-chrome:overview": {
+      "h": "ea8192e8b08f",
+      "t": "يستخدم Brave متجر الإضافات نفسه مثل Chrome ويحظر إعلانات الجهات الخارجية من البداية. يمنح Zen كل مشروع مساحته الخاصة، لكنه يحتاج إلى إضافات Firefox."
+    },
+    "alt:google-chrome:orig.intro": {
+      "h": "2f297fc3b779",
+      "t": "يحفظ متصفح Google إشاراتك المرجعية وكلمات المرور في متناول اليد عبر الأجهزة عند تسجيل الدخول."
+    },
+    "alt:google-chrome:orig.good": {
+      "h": "76fe72907feb",
+      "t": "**يمكن لإشاراتك المرجعية وكلمات المرور أن تتبعك.** تتيح لك Google أيضًا مزامنة التبويبات المفتوحة والسجل. يمكنك أيضًا وضع التبويبات على الجانب أو عرض صفحتين جنبًا إلى جنب."
+    },
+    "alt:google-chrome:orig.bad": {
+      "h": "58d1b70eb4e7",
+      "t": "**لا يعمل uBlock Origin الأصلي فيه بعد الآن.** يزيل Chrome وحده الإعلانات الأكثر تدخلًا، لذا بالنسبة للبقية تحتاج إلى نوع أحدث وأكثر محدودية من الحاجب."
+    },
+    "alt:google-chrome:orig.slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome مع خمسة تبويبات عبر الأعلى، ثلاثة منها في مجموعة تبويبات رحلة الشتاء الزرقاء، تعرض مقالًا مخترعًا من Larkhollow Journal مع صورة منارة ساحلية"
+    },
+    "alt:google-chrome:orig.rev.intro": {
+      "h": "736ec854e8dd",
+      "t": "سجّل الدخول على جهاز كمبيوتر جديد ويمكنك استعادة الإشارات المرجعية وكلمات المرور التي حفظتها لدى Google. إذا كنت تستخدم Chrome منذ سنوات، فإن المغادرة تتعلق أقل بالمتصفح وأكثر بكل ما يتذكره من أجلك."
+    },
+    "alt:google-chrome:orig.rev.good[0]": {
+      "h": "99f2bb2120f5",
+      "t": "**يمكنك المتابعة من حيث توقفت.** تقول Google إنه يمكن لـ Chrome حفظ الإشارات المرجعية وكلمات المرور وتفاصيل الدفع والإضافات والإعدادات في حسابك. يمكنك أيضًا تشغيل مزامنة التبويبات المفتوحة والسجل."
+    },
+    "alt:google-chrome:orig.rev.good[1]": {
+      "h": "308a6ead3172",
+      "t": "**إنه المكان الذي يلجأ إليه الناس عندما لا يعمل موقع في مكان آخر.** يصف بعضهم فتح Chrome لأن موقعًا أو مقطع فيديو سبب لهم مشكلة في Firefox أو Safari."
+    },
+    "alt:google-chrome:orig.rev.good[2]": {
+      "h": "4c2fb3273f2b",
+      "t": "**يمكن أن يبقى العمل والمنزل منفصلين.** تقول Google إن لكل ملف تعريف في Chrome إشاراته المرجعية وكلمات مروره وسجله الخاصة. أعطهم ألوانًا مختلفة لتتمكن من تمييزهم."
+    },
+    "alt:google-chrome:orig.rev.bad[0]": {
+      "h": "91358afcda8e",
+      "t": "**لا يعمل uBlock Origin الأصلي بعد الآن.** أوقفت Google النوع الأقدم من الإضافات الذي يستخدمه. لا يزال بإمكانك تثبيت uBlock Origin Lite."
+    },
+    "alt:google-chrome:orig.rev.bad[1]": {
+      "h": "182a51e8e87d",
+      "t": "**يمكن لتصفحك أن يشكل نتائج بحثك.** تقول Google إن هذا يمكن أن يحدث عندما تزامن سجلك وتحفظه في نشاط حسابك. يمكنك إيقاف ذلك."
+    },
+    "alt:google-chrome:orig.rev.bad[2]": {
+      "h": "4e1dc444b2ac",
+      "t": "**يشتكي الناس من الحرارة والبطارية والذاكرة.** غادر أحدهم لأنه استمر في تسخين جهاز Mac الخاص به."
+    },
+    "alt:google-chrome:orig.rev.q[0].text": {
+      "h": "663ef3a43d98",
+      "t": "Chrome ممل وموثوق وهو ما أريده حقًا."
+    },
+    "alt:google-chrome:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[1].text": {
+      "h": "96488a04881a",
+      "t": "تخليت عن Safari وانتقلت إلى Chrome، لأنني أستخدم Windows أيضًا والمزامنة مريحة."
+    },
+    "alt:google-chrome:orig.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:google-chrome:orig.rev.q[2].text": {
+      "h": "bf203dce4a35",
+      "t": "أتمنى لا، انتقلت من Chrome إلى Edge حتى أتمكن من الاستمرار في استخدام ublock origin."
+    },
+    "alt:google-chrome:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[3].text": {
+      "h": "a224e9333e61",
+      "t": "كان Chrome يسخّن جهاز Mac الخاص بي كثيرًا ويبطئه في النهاية، يظهر دائمًا وهو يستهلك طاقة كبيرة."
+    },
+    "alt:google-chrome:orig.rev.q[3].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:google-chrome:orig.rev.link": {
+      "h": "6957414ff5eb",
+      "t": "زيارة Google Chrome"
+    },
+    "alt:google-chrome:orig.rev.qa[0].q": {
+      "h": "6c0773e70e5f",
+      "t": "هل uBlock Origin Lite جيد مثل الأصلي؟"
+    },
+    "alt:google-chrome:orig.rev.qa[0].a": {
+      "h": "12c40170988b",
+      "t": "لا يزال Lite يحظر الإعلانات. تشير مقارنة Brave إلى أن Chrome يحد من عدد قواعد الحظر التي يمكن لإضافة مثل Lite استخدامها. إذا مرت إعلانات مع Lite، جرّب متصفحًا يشغّل الأصلي."
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[0]": {
+      "h": "84c2c546dfb6",
+      "t": "الجدول الزمني لـ Google للإضافات الأقدم"
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[1]": {
+      "h": "daf40f7e5f4f",
+      "t": "Brave بشأن ما تحدّه القواعد الجديدة"
+    },
+    "alt:google-chrome:orig.rev.qa[1].q": {
+      "h": "298b38b6dabb",
+      "t": "هل يمكنك استخدام Chrome دون حساب Google؟"
+    },
+    "alt:google-chrome:orig.rev.qa[1].a": {
+      "h": "f8d5af44817f",
+      "t": "نعم. عندها تبقى إشاراتك المرجعية وكلمات المرور على ذلك الكمبيوتر الواحد، لذا لن تظهر على هاتفك أو حاسوبك المحمول التالي."
+    },
+    "alt:google-chrome:orig.rev.qa[1].sources[0]": {
+      "h": "b9bdeebef2fb",
+      "t": "Google بشأن تسجيل الدخول إلى Chrome"
+    },
+    "alt:google-chrome:orig.rev.qa[2].q": {
+      "h": "43f25155b0d5",
+      "t": "هل يمكنك منع Google من قراءة ما يزامنه Chrome؟"
+    },
+    "alt:google-chrome:orig.rev.qa[2].a": {
+      "h": "6ebe5897fcdd",
+      "t": "نعم، لمعظمه. أضف عبارة مرور في إعدادات مزامنة Chrome وتخزن Google البيانات دون أن تتمكن من قراءتها. طرق الدفع والعناوين من Google Wallet ليست مشمولة. ستحتاج إلى عبارة المرور على كل جهاز، ولا يمكنك بعد الآن البحث عن كلمات المرور على موقع Google الإلكتروني."
+    },
+    "alt:google-chrome:orig.rev.qa[2].sources[0]": {
+      "h": "c16a62a15a1a",
+      "t": "Google بشأن عبارات مرور المزامنة"
+    },
+    "alt:google-chrome:app:brave.intro": {
+      "h": "4f3008f7a11a",
+      "t": "يحظر Brave إعلانات الجهات الخارجية افتراضيًا ويتيح لك تثبيت إضافات من Chrome Web Store، وفقًا لأدلته."
+    },
+    "alt:google-chrome:app:brave.good": {
+      "h": "899aeb9d68b9",
+      "t": "**يمكنك الاستمرار في استخدام Chrome Web Store.** يستورد Brave الإشارات المرجعية ويحظر إعلانات الجهات الخارجية وأجهزة التتبع افتراضيًا. كما يقدم uBlock Origin الأصلي في إعداداته."
+    },
+    "alt:google-chrome:app:brave.bad": {
+      "h": "95e471f77542",
+      "t": "**لدى Brave مزامنة خاصة به.** إذا أردت تبويباتك على هاتفك، ستحتاج إلى Brave هناك أيضًا. يبلغ أحد الأشخاص أيضًا عن رؤية المزيد من الفحوصات التي تثبت أنهم بشر."
+    },
+    "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "Brave مع خمسة تبويبات على طول الشريط الجانبي الأيسر، تعرض مجلة مخترعة تسمى Larkhollow Journal مع صور لبحيرة وقمة جبل ومنارة ساحلية"
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
+      "h": "77c9ffa1c576",
+      "t": "صفحة ملاحظات نزهة Harbor مخترعة في Brave. تمرر الصفحة لأسفل عبر بطاقات ملونة، وتتوقف، ثم تمرر للأعلى مرة أخرى."
+    },
+    "alt:google-chrome:app:brave.slides[1].caption": {
+      "h": "2d35cada4411",
+      "t": "صفحة نزهة Harbor مخترعة."
+    },
+    "alt:google-chrome:app:brave.slides[1].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "صفحة ملاحظات نزهة Harbor مخترعة في Brave. تمرر الصفحة لأسفل عبر بطاقات ملونة، وتتوقف، ثم تمرر للأعلى مرة أخرى."
+    },
+    "alt:google-chrome:app:brave.slides[1].clip.caption": {
+      "h": "2d35cada4411",
+      "t": "صفحة نزهة Harbor مخترعة."
+    },
+    "alt:google-chrome:app:brave.slides[2].alt": {
+      "h": "24924880501c",
+      "t": "Brave مع لوحة Shields مفتوحة فوق صفحة Larkhollow Journal المحلية، تعرض Shields مرفوعة و0 أجهزة تتبع وإعلانات وحظر لأكثر"
+    },
+    "alt:google-chrome:app:brave.slides[3].alt": {
+      "h": "46833aaba8a3",
+      "t": "Brave مع خيارات Shields المتقدمة مفتوحة فوق صفحة Larkhollow Journal المحلية، تعرض ضوابط لأجهزة التتبع والإعلانات، وترقيات HTTPS، والنصوص البرمجية، وبصمة المتصفح، وملفات تعريف ارتباط الجهات الخارجية"
+    },
+    "alt:google-chrome:app:brave.rev.intro": {
+      "h": "2101f5da11cc",
+      "t": "إذا كنت قد بنيت يوم عملك حول إضافات Chrome، يتيح لك Brave الاستمرار في استخدام المتجر نفسه. التغيير الأكبر يأتي عندما تصل إلى هاتفك. لن يجلب حساب Google الخاص بك التبويبات التي فتحتها في Brave."
+    },
+    "alt:google-chrome:app:brave.rev.good[0]": {
+      "h": "cca238a6da02",
+      "t": "**لا تحتاج إلى إضافة لحظر الإعلانات.** تحظر Shields في Brave إعلانات الجهات الخارجية وأجهزة التتبع من الصفحة الأولى. قد يعني ذلك أن مواقع خارجية أقل تسمع من متصفحك، حتى عندما تبدو الصفحة كما هي."
+    },
+    "alt:google-chrome:app:brave.rev.good[1]": {
+      "h": "a085ee1c80b2",
+      "t": "**لا يزال بإمكانك استخدام Chrome Web Store.** يقدم Brave أيضًا uBlock Origin الأصلي في إعداداته، لذا يمكنك الاحتفاظ بالحاجب الذي أسقطه Chrome."
+    },
+    "alt:google-chrome:app:brave.rev.good[2]": {
+      "h": "10acadd89c19",
+      "t": "**يمكن أن يتطابق هاتفك وكمبيوترك دون حساب.** يقول Brave إنه يمكنك ربطهما برمز خاص لمشاركة الإشارات المرجعية وكلمات المرور والتبويبات المفتوحة."
+    },
+    "alt:google-chrome:app:brave.rev.bad[0]": {
+      "h": "51c5f9c28507",
+      "t": "**قد لا تزال ترى إعلانات في المتصفح نفسه.** غادر أحد الأشخاص Brave بسبب إعلانات على صفحة البداية."
+    },
+    "alt:google-chrome:app:brave.rev.bad[1]": {
+      "h": "50c10015e92a",
+      "t": "**تطلب بعض المواقع فحوصات إضافية.** يقول أحد الأشخاص إن مواقع كان يزورها دون مشكلة بدأت تطلب منه إثبات أنه بشر."
+    },
+    "alt:google-chrome:app:brave.rev.bad[2]": {
+      "h": "988d5ed2e1a5",
+      "t": "**تحقق من كلمات المرور المحفوظة قبل التبديل.** أبقِ Chrome متاحًا حتى تتمكن من تسجيل الدخول إلى المواقع التي تحتاجها من Brave."
+    },
+    "alt:google-chrome:app:brave.rev.q[0].text": {
+      "h": "a3b2b252438c",
+      "t": "سريع، يعمل بخفة على البطارية، لم أرَ أي إعلانات منذ استخدام Brave. إنه مدمج ولا تفكر فيه حتى."
+    },
+    "alt:google-chrome:app:brave.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "Brave هو متصفح Chromium الوحيد الذي أعرفه الذي يستمر في دعم Manifest V2 لـ UBlock Origin، وهو أمر بالغ الأهمية لحالتي الاستخدام."
+    },
+    "alt:google-chrome:app:brave.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:brave.rev.q[2].text": {
+      "h": "899461998427",
+      "t": "بدأت العديد من المواقع التي لم تكن تعرض لي تلك اختبارات captcha وطبقات حماية Cloudflare تظهر بانتظام الآن."
+    },
+    "alt:google-chrome:app:brave.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "توقفت عن استخدام Brave بعد أن بدأوا في دفع الإعلانات إلى شاشة البداية."
+    },
+    "alt:google-chrome:app:brave.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].q": {
+      "h": "c8001307a855",
+      "t": "هل يحظر Brave إعلانات YouTube؟"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].a": {
+      "h": "fcd018b887a2",
+      "t": "يبلغ الناس عن نتائج مختلطة. مرت سنوات على أحد الأشخاص دون إعلان واحد على YouTube. ورأى آخر إعلانات تمر لمدة يوم أو يومين، واضطر ثالث إلى الانتظار عدة ثوانٍ حتى تبدأ مقاطع الفيديو."
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[0]": {
+      "h": "d03373aeabcc",
+      "t": "قائمة ميزات Brave المدمجة"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[1]": {
+      "h": "9794bb23ba74",
+      "t": "لا إعلانات منذ سنوات"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[2]": {
+      "h": "252fbd3e30bb",
+      "t": "يوم أو يومان من الإعلانات"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[3]": {
+      "h": "31b6a0d4d340",
+      "t": "انتظار مقاطع الفيديو"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].q": {
+      "h": "723e0211f35c",
+      "t": "هل يمكنك استخدام Brave وتجاهل العملات المشفرة؟"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].a": {
+      "h": "f4dbd756d14b",
+      "t": "نعم. لا تفعل المحفظة وبرنامج المكافآت شيئًا حتى تشغّلهما. يقول أحد الأشخاص الذين استخدموا Brave لسنوات إنه لم يقم أبدًا بمعاملة عملات مشفرة وأن الميزات لا تعيق الطريق."
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[0]": {
+      "h": "199eda0d8bcc",
+      "t": "Brave Rewards"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[1]": {
+      "h": "e8cc0813617a",
+      "t": "Brave Wallet"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[2]": {
+      "h": "7ee23a2d8139",
+      "t": "مستخدم منذ زمن طويل"
+    },
+    "alt:google-chrome:app:zen.intro": {
+      "h": "128625f8df2f",
+      "t": "ينظم Zen التبويبات حسب المشروع في شريط جانبي، لكنك ستحتاج إلى إصدارات Firefox من إضافات Chrome الخاصة بك."
+    },
+    "alt:google-chrome:app:zen.good": {
+      "h": "757960e1b2a1",
+      "t": "**يحصل كل مشروع على مجموعة التبويبات الخاصة به.** يمكنك وضع ما يصل إلى أربع صفحات في نافذة واحدة أو إلقاء نظرة على رابط دون فقدان موضعك."
+    },
+    "alt:google-chrome:app:zen.bad": {
+      "h": "28e498a0c887",
+      "t": "**تحقق من إضافاتك ومواقع البث أولًا.** يحتاج Zen إلى إضافات Firefox وليس لديه تطبيق هاتف. واجهت مواقع البث مشكلة في الإصدار 1.27.1b، الذي راجعناه. يقول Zen إن 1.28b يصلح ذلك."
+    },
+    "alt:google-chrome:app:zen.slides[0].alt": {
+      "h": "a5115b13e8f0",
+      "t": "صفحتان جنبًا إلى جنب في Zen، واحدة مع صورة لكوكب الأرض كله وواحدة مع الأرض فوق القمر، والتبويبات في شريط جانبي على اليسار"
+    },
+    "alt:google-chrome:app:zen.slides[0].caption": {
+      "h": "6888454c842b",
+      "t": "الصفحتان في هذه الصورة لـ Zen 1.27b مخترعتان."
+    },
+    "alt:google-chrome:app:zen.slides[0].credit.text": {
+      "h": "992d0fa3c3a0",
+      "t": "الصور: The Blue Marble، طاقم NASA/Apollo 17. Earthrise، NASA/Bill Anders. ملك عام"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "4b10f76f9bc7",
+      "t": "صفحة Harbor Home مخترعة في Zen، مع التبويبات في شريط جانبي على اليسار. تمرر الصفحة لأسفل عبر ملاحظات مرقمة، وتتوقف، ثم تعود إلى الأعلى."
+    },
+    "alt:google-chrome:app:zen.slides[1].caption": {
+      "h": "8465721f6c42",
+      "t": "صفحة Harbor Home مخترعة."
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "t": "صفحة Harbor Home مخترعة في Zen، مع التبويبات في شريط جانبي على اليسار. تمرر الصفحة لأسفل عبر ملاحظات مرقمة، وتتوقف، ثم تعود إلى الأعلى."
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.caption": {
+      "h": "8465721f6c42",
+      "t": "صفحة Harbor Home مخترعة."
+    },
+    "alt:google-chrome:app:zen.rev.intro": {
+      "h": "8975e4f1aa53",
+      "t": "يضع Zen تبويباتك في شريط جانبي ويمنح كل مشروع مساحة عمل خاصة به. يمكنك التبديل من العمل إلى المنزل دون البحث في صف من التبويبات الصغيرة، لكنك ستحتاج إلى إصدارات Firefox من الإضافات التي تعتمد عليها."
+    },
+    "alt:google-chrome:app:zen.rev.good[0]": {
+      "h": "5ea761eeff76",
+      "t": "**يمنح شريط التبويبات المزدحم بعض الترتيب.** امنح كل مشروع مساحة عمل وجمّع التبويبات التي تثبّتها في مجلدات."
+    },
+    "alt:google-chrome:app:zen.rev.good[1]": {
+      "h": "20b8f994decd",
+      "t": "**يمكنك الاحتفاظ بـ uBlock Origin الكامل.** يعرض Zen تثبيته أثناء الإعداد. إنه محدد مسبقًا عند توفره، ويمكنك الرفض."
+    },
+    "alt:google-chrome:app:zen.rev.good[2]": {
+      "h": "5ad44f5c9c6e",
+      "t": "**يمكنك التحقق من رابط دون فقدان موضعك.** يفتحه Glance فوق الصفحة التي أنت عليها. أغلقه، أو احتفظ به كتبويب. يمكن أن تجلس ما يصل إلى أربع صفحات أيضًا جنبًا إلى جنب."
+    },
+    "alt:google-chrome:app:zen.rev.bad[0]": {
+      "h": "33df6f3de8a5",
+      "t": "**تحقق من مواقع البث بعد التحديث.** يقول Zen إن الإصدار 1.28b أصلح الفيديو والموسيقى المحميين اللذين لم يكونا يعملان. راجعنا 1.27.1b ولم نختبر الإصلاح."
+    },
+    "alt:google-chrome:app:zen.rev.bad[1]": {
+      "h": "21f735352c6d",
+      "t": "**لا يوجد تطبيق هاتف لـ Zen.** يمكنك استخدام Firefox على هاتفك بنفس حساب Mozilla."
+    },
+    "alt:google-chrome:app:zen.rev.bad[2]": {
+      "h": "89bee1b7cd6e",
+      "t": "**جرّب مواقعك اليومية أولًا.** يقول أحد الأشخاص إن المواقع التفاعلية بدت خاطئة في Zen. ويقول آخر إنه يستهلك أحيانًا كل ذاكرته."
+    },
+    "alt:google-chrome:app:zen.rev.q[0].text": {
+      "h": "ebf48108fc57",
+      "t": "Zen هو تجربتي المفضلة للمتصفح على الإطلاق، وأستخدم الويب منذ Netscape في 1994."
+    },
+    "alt:google-chrome:app:zen.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.q[1].text": {
+      "h": "9dec1045ba05",
+      "t": "أريد حقًا أن أحب Zen لكنه بين الحين والآخر يأكل كل RAM الخاص بي."
+    },
+    "alt:google-chrome:app:zen.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].q": {
+      "h": "0eb0e30561cb",
+      "t": "هل يمكنك البقاء مسجل الدخول إلى حسابي Google في Zen؟"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].a": {
+      "h": "e6c07ba1dbac",
+      "t": "نعم. يقول دليل Zen أن تضع كل حساب في حاويته الخاصة، ثم تعيّن حاوية لكل مساحة عمل. لا تزال المساحات تتشارك سجلك وإضافاتك."
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].sources[0]": {
+      "h": "e3894d4d4404",
+      "t": "Zen بشأن مساحات العمل والحاويات"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].q": {
+      "h": "88767e86c71e",
+      "t": "هل يمكن لـ Zen مشاركة الإشارات المرجعية وكلمات المرور مع هاتفك؟"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].a": {
+      "h": "b638835f6bd0",
+      "t": "نعم، عبر Firefox. سجّل الدخول إلى حساب Mozilla نفسه في Zen وفي Firefox على هاتفك لمشاركة الإشارات المرجعية وكلمات المرور والسجل."
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].sources[0]": {
+      "h": "ae0810ba8b9b",
+      "t": "Mozilla بشأن Firefox Sync"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].q": {
+      "h": "272578751d53",
+      "t": "من أين تأتي تحديثات Zen الأمنية؟"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].a": {
+      "h": "c9b01d65ffc7",
+      "t": "تسرد ملاحظات إصدار Zen الإصلاحات الأمنية التي يأخذها من Firefox. حافظ على تحديث Zen للحصول على تلك الإصلاحات."
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[0]": {
+      "h": "57fe51d8efe8",
+      "t": "أسئلة Zen الشائعة بشأن السلامة"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[1]": {
+      "h": "61f1cb5a313e",
+      "t": "ملاحظات إصدار Zen"
+    },
+    "alt:google-chrome:app:firefox.intro": {
+      "h": "6b818860ea33",
+      "t": "Firefox متصفح مجاني مفتوح المصدر غير مبني على محرك Chrome. يستخدم إضافاته الخاصة، وليس Chrome Web Store. لم نجرب Firefox بعد."
+    },
+    "alt:google-chrome:app:firefox.rev.intro": {
+      "h": "0ab55c331ac0",
+      "t": "Firefox هو البديل الرئيسي الذي لا يشارك محرك Chrome. تأتي إضافاته من مجموعات إضافات Mozilla الخاصة، لذا التبديل يتعلق بإيجاد إصدار Firefox لما تستخدمه."
+    },
+    "alt:google-chrome:app:firefox.rev.good[0]": {
+      "h": "4aa1a7b218d4",
+      "t": "**يمكنك جلب إشاراتك المرجعية وكلمات المرور والسجل.** تقدم Mozilla أداة استيراد عند التبديل."
+    },
+    "alt:google-chrome:app:firefox.rev.good[1]": {
+      "h": "7a6f0fd524c6",
+      "t": "**تُحظر أجهزة التتبع قبل أن تعد أي شيء.** تقول Mozilla إن أجهزة التتبع المعروفة تُحظر تلقائيًا، وتُحظر أجهزة تتبع الإعلانات دون الحاجة إلى إعداد."
+    },
+    "alt:google-chrome:app:firefox.rev.good[2]": {
+      "h": "84a5dfff4e37",
+      "t": "**يمكن لهاتفك أن يطابق كمبيوترك.** لدى Firefox تطبيقات iPhone وAndroid، وتقول Mozilla إن التبويبات وكلمات المرور والإشارات المرجعية تتزامن عبر الأجهزة."
+    },
+    "alt:google-chrome:app:firefox.rev.bad[0]": {
+      "h": "8db29ef4a950",
+      "t": "**لا تنتقل إضافات Chrome.** يستخدم Firefox إضافاته الخاصة، لذا ابحث عن إصدار Firefox لكل إضافة تعتمد عليها."
+    },
+    "alt:google-chrome:app:firefox.rev.bad[1]": {
+      "h": "3c3827938b0b",
+      "t": "**يحظر Firefox أجهزة التتبع، لكن قد لا تزال ترى إعلانات.** توصي Mozilla بإضافة لحظر الإعلانات."
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].q": {
+      "h": "884463e04029",
+      "t": "كيف يزامن Firefox بين الأجهزة؟"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].a": {
+      "h": "0d47c02aa4fc",
+      "t": "**سجّل الدخول إلى حساب Mozilla نفسه على كل جهاز.** يشفر Firefox Sync تبويباتك وسجلك وكلمات المرور افتراضيًا."
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].sources[0]": {
+      "h": "1b5a7f9f6aa4",
+      "t": "صفحة Firefox الخاصة بـ Mozilla"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].q": {
+      "h": "588a2176bc22",
+      "t": "هل يمكن لـ Firefox حظر الإعلانات دون إضافة؟"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].a": {
+      "h": "ae329d67abf5",
+      "t": "**يحظر أجهزة تتبع الإعلانات تلقائيًا.** تقول Mozilla إن Firefox يحظر آلاف أجهزة التتبع المعروفة وأكثر من 2,000 جهاز تتبع إعلانات دون إعداد. أما بالنسبة للإعلانات نفسها، تشير Mozilla إلى إضافات حظر الإعلانات."
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].sources[0]": {
+      "h": "a5d5cd855742",
+      "t": "ميزات حماية Firefox"
+    },
+    "alt:google-chrome:out:firefox.action": {
+      "h": "5976df4254bd",
+      "t": "زيارة Firefox"
+    },
+    "alt:google-chrome:compat.heading": {
+      "h": "f539879a4773",
+      "t": "هل يمكنك أخذ إشاراتك المرجعية وكلمات المرور معك؟"
+    },
+    "alt:google-chrome:compat.body": {
+      "h": "6a6cf975c11d",
+      "t": "**يمكنك حفظ كلمات مرور Google الخاصة بك في ملف.** يمكن لأي شخص يفتح ذلك الملف قراءته، لذا احذفه عند الانتهاء."
+    },
+    "alt:google-chrome:compat.evidence": {
+      "h": "a732a82b4c33",
+      "t": "خطوات Google لتصدير كلمات المرور"
+    },
+    "alt:google-chrome:compat.table.takeaway": {
+      "h": "b23301611823",
+      "t": "يستورد Brave وZen وFirefox إشارات Chrome المرجعية، لذا تحقق من إضافاتك وكلمات المرور أولًا."
+    },
+    "alt:google-chrome:compat.table.caption": {
+      "h": "4e09510c0641",
+      "t": "تأتي هذه الإجابات من مواقع الصانعين وملاحظات الإصدار الخاصة بهم."
+    },
+    "alt:google-chrome:compat.table.col[0]": {
+      "h": "ef02b11f8d9e",
+      "t": "الإشارات المرجعية من Chrome"
+    },
+    "alt:google-chrome:compat.table.col[1]": {
+      "h": "dd5caf2a733b",
+      "t": "مزامنة التبويبات وكلمات المرور"
+    },
+    "alt:google-chrome:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:google-chrome:compat.table.row[0].c[0]": {
+      "h": "3a2d1142e135",
+      "t": "يستورد إشارات Chrome المرجعية"
+    },
+    "alt:google-chrome:compat.table.row[0].c[1]": {
+      "h": "d942edc35eb7",
+      "t": "مع مزامنة Brave الخاصة"
+    },
+    "alt:google-chrome:compat.table.row[0].c[2]": {
+      "h": "0a3ac300260b",
+      "t": "تأتي الإضافات من Chrome Web Store نفسه. لترى تبويباتك على هاتفك تحتاج إلى Brave هناك أيضًا."
+    },
+    "alt:google-chrome:compat.table.row[1].c[0]": {
+      "h": "f4c748768db1",
+      "t": "يستورد الإشارات المرجعية والسجل"
+    },
+    "alt:google-chrome:compat.table.row[1].c[1]": {
+      "h": "b644ef1eb122",
+      "t": "كلمات المرور، مع حساب Mozilla. لم نؤكد التبويبات المفتوحة."
+    },
+    "alt:google-chrome:compat.table.row[1].c[2]": {
+      "h": "987c3b6daf69",
+      "t": "يحتاج إلى إضافات Firefox بدل إضافات Chrome. لا يوجد تطبيق هاتف لـ Zen. يمكن لـ Firefox على هاتفك مشاركة الإشارات المرجعية وكلمات المرور والسجل عبر حساب Mozilla نفسه."
+    },
+    "alt:google-chrome:compat.table.row[2].c[0]": {
+      "h": "b7b8cbbd09da",
+      "t": "يستورد الإشارات المرجعية"
+    },
+    "alt:google-chrome:compat.table.row[2].c[1]": {
+      "h": "ef8d440c95cc",
+      "t": "مع مزامنة Firefox"
+    },
+    "alt:google-chrome:compat.table.row[2].c[2]": {
+      "h": "dd945792e500",
+      "t": "يستخدم إضافات Firefox بدل إضافات Chrome."
+    },
+    "alt:google-chrome:cred[0].text": {
+      "h": "ba1a54435d3d",
+      "t": "صورة Zen: الصفحتان في هذه الصورة لـ Zen 1.27b مخترعتان."
+    },
+    "alt:google-chrome:cred[1].text": {
+      "h": "ae6cc96b7d15",
+      "t": "صور Google Chrome وBrave: التُقطت في Google Chrome 159.0.8154.113 وBrave 1.101.68 على مجلة محلية مخترعة تسمى Larkhollow Journal (larkhollow.localhost). تظهر لوحة Shields في Brave 0 محظورة لأنها صفحتنا التجريبية المحلية الخاصة، وليست مقياسًا لكم يحظر Brave."
+    },
+    "alt:google-chrome:cred[2].text": {
+      "h": "cc161fc6e9d0",
+      "t": "صورة: Sunrise Over Moraine Lake بقلم Andrew Svk، ترخيص Unsplash"
+    },
+    "alt:google-chrome:cred[3].text": {
+      "h": "35415c5c056f",
+      "t": "صورة: Matterhorn بقلم Tingwei Zhang، ترخيص Unsplash، مقصوصة"
+    },
+    "alt:google-chrome:cred[4].text": {
+      "h": "2380c64b3b61",
+      "t": "صورة: Heceta Head Lighthouse، أرشيف Carol M. Highsmith، مكتبة الكونغرس، مقصوصة"
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome مجاني على أجهزة الكمبيوتر والهواتف. بعض ميزات Gemini الخاصة به تحتاج إلى خطة Google AI مدفوعة. تم التحقق في ديسمبر 2026."
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "أفضل بدائل Google Chrome"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome مع خمسة تبويبات عبر الأعلى، ثلاثة منها في مجموعة تبويبات رحلة الشتاء الزرقاء، تعرض مقالًا مخترعًا من Larkhollow Journal مع صورة منارة ساحلية"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "0392e07bbe1e",
+      "t": "رسم Zen صفحة من الصور المصغرة أسرع من Chrome وBrave بأكثر من ثلاث مرات. كما أنهى الدليل الطويل والجدول الكبير أولًا. كان Chrome وBrave قريبين في الثلاثة كلها، رغم درجاتهما المختلفة."
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "ثلاث مهام، ثلاث جولات لكل منها على Mac mini مستأجر واحد."
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1accdc762480",
+      "t": "ديسمبر 23، 2026 · أجرينا هذه الاختبارات على جهاز Mac مستأجر، وليس على أحد أجهزتنا: Mac mini مع M4 و16 GB وmacOS 26.6.2. فتح Chrome 159.0.8154.113 وBrave 1.101.68 وZen 1.27.1b صفحات الاختبار الخاصة بنا، المخزنة على ذلك الجهاز، في ملفات تعريف جديدة دون تسجيل دخول. استخدم كل متصفح تبويبًا عاديًا واحدًا. كانت نافذة Zen أصغر من الاثنين الآخرين، لكن الجزء الذي اختبرناه كان بالحجم نفسه ومرئيًا بالكامل في الثلاثة. قبل كل مهمة وبعدها مباشرة، تحققنا من أنه لا شيء يغطي جزء النافذة الذي قسناه. يشغّل Zen وضع المطور بنفسه للصفحات المخزنة على Mac. أوقفناه لصفحة الاختبار الخاصة بنا. كان إشعار macOS على الشاشة على الأرجح أثناء الاختبار. كان خارج نوافذ المتصفحات الثلاثة كلها. كررنا جولة واحدة لأن محدّث برامج كان يعمل. تحققنا من المتصفحات الثلاثة بحثًا عن محدّثات تعمل بالطريقة نفسها. بالنسبة لـ Chrome وBrave، تحققنا أيضًا مما إذا كان سجل المحدّث نفسه قد تغير. لم يكن لدينا ذلك الفحص الثاني لـ Zen. قسنا زمن هذه المتصفحات مرتين. نستخدم فقط التشغيل الثاني، لأن Zen في الأول فتح الصفحات في نوافذ صغيرة وغطت تلميح جزئيًا الصفحة."
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "لا تشمل الأزمنة بدء متصفح أو تحميل مواقع أو تبديل التبويبات. توقفت جولة واحدة بعد Chrome لأن محدّث برامج كان يعمل. لا نحتسب زمنها، وكررنا الجولة كلها."
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "راجع كل توقيتات المتصفحات"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "فتح دليل"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "بحث وفرز"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "رسم الصور المصغرة"
+    },
+    "cmp:google-chrome:gridIntro": {
+      "h": "2410ea3a46d1",
+      "t": "يغطي Brave معظم ما يفعله Chrome ويضيف الحظر الذي يتركه Chrome. ما لا يمكنه نسخه هو حساب Google. Zen نوع مختلف من المتصفحات: قوي في تنظيم التبويبات، لكن دون تطبيق هاتف. Firefox ليس في هذا الجدول لأننا لم نقارنه ميزة بميزة بعد."
+    },
+    "cmp:google-chrome:takeaway": {
+      "h": "474a0fd1b874",
+      "t": "ابقَ مع Chrome إذا كانت كلمات المرور وهاتفك وعملك كلها تعمل عبر حساب Google، أو إذا كان صاحب عمل يدير متصفحك.\n\nانتقل إلى Brave إذا أردت أساسًا اختفاء الإعلانات. **يثبّت إضافات من Chrome Web Store**، ويمكنك إبقاء Chrome مثبتًا بينما تتحقق من المواقع التي تعتمد عليها.\n\nانتقل إلى Zen إذا كانت مشكلتك الحقيقية هي كثرة التبويبات وتعمل أساسًا على كمبيوتر. إذا كنت تبث فيديو في متصفحك، تحقق من خدماتك في الإصدار 1.28b أو أحدث أولًا."
+    },
+    "cmp:google-chrome:method": {
+      "h": "c482eee3cf5a",
+      "t": "آخر تحديث ديسمبر 2026. يغطي جدول الميزات Google Chrome وBrave وZen. استخدمنا مواقع الصانعين ووثائقهم وملاحظات الإصدار والكود العام، إلى جانب أدلة مستقلة. تحققنا من ملفات تعريف Zen بأنفسنا في Zen 1.27.1b على Mac. حيث لم نجد إجابة هناك، نقول ذلك.\n\nساعد نموذج Gemini في فرز آراء المستخدمين على هذه الصفحة. صانعه، Google، يصنع أيضًا Google Chrome.\n\nGoogle Chrome علامة تجارية لشركة Google LLC. هذا الدليل ليس معتمدًا من Google ولا تابعًا لها بأي شكل."
+    },
+    "cmp:google-chrome:row:chrome-web-store-extensions.note": {
+      "h": "bd31459968d5",
+      "t": "Zen: يستخدم إضافات Firefox."
+    },
+    "cmp:google-chrome:row:google-account-passwords-bookmarks-and-tabs.note": {
+      "h": "565eb687f803",
+      "t": "يزامن Brave عبر خدمته الخاصة، ويستخدم Zen حساب Mozilla."
+    },
+    "cmp:google-chrome:row:translate.note": {
+      "h": "9bc22ad38463",
+      "t": "يترجم Chrome وBrave وZen صفحة كاملة دون إضافة."
+    },
+    "cmp:google-chrome:row:profiles.note": {
+      "h": "5d73057dea34",
+      "t": "يحفظ Chrome الإشارات المرجعية والسجل وتسجيلات الدخول منفصلة. في Zen، كان لكل ملف تعريف إشاراته المرجعية وسجله الخاصة، وبقي تسجيل دخول مخترع على صفحة محلية منفصلًا في كل ملف تعريف بعد إعادة التشغيل. لم نؤكد الثلاثة كلها في Brave، ولم نختبر تسجيلات دخول Zen على مواقع حقيقية، ولم نبدّل ملفات تعريف Zen من قائمة."
+    },
+    "cmp:google-chrome:row:tab-groups.note": {
+      "h": "554897ecba1a",
+      "t": "يسميها Chrome وBrave مجموعات تبويبات. يسميها Zen مجلدات ويثبّت التبويبات التي تضعها فيها."
+    },
+    "cmp:google-chrome:row:reading-list.note": {
+      "h": "756b76874a79",
+      "t": "لدى Chrome وBrave قائمة قراءة منفصلة للصفحات المحفوظة للقراءة لاحقًا. يحفظ Zen الإشارات المرجعية. لم نؤكد قائمة قراءة منفصلة."
+    },
+    "cmp:google-chrome:row:ads-blocked-from-the-start.note": {
+      "h": "4b8bcca32dfe",
+      "t": "Google Chrome: الإعلانات شديدة التدخل فقط. يحدد Zen مسبقًا uBlock Origin، وهو إضافة مجانية، أثناء الإعداد عند توفره. يمكنك الرفض."
+    },
+    "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
+      "h": "ae780fbf9912",
+      "t": "تقول Google إن Chrome يدعم Widevine، المكون الذي يستخدمه Netflix للفيديو المحمي. يقول Brave إنه يسأل قبل تثبيت Widevine. يقول Zen إن 1.28b يشغّل الفيديو المحمي. لم نختبره."
+    },
+    "cmp:google-chrome:row:private-windows.note": {
+      "h": "48a667389124",
+      "t": "Brave: مع نافذة Tor اختيارية."
+    },
+    "cmp:google-chrome:row:sync-between-computers.note": {
+      "h": "5a279e536bb0",
+      "t": "Google Chrome: مع حساب Google. Brave: مع رمز مزامنة خاص. Zen: مع حساب Mozilla."
+    },
+    "cmp:google-chrome:row:vertical-tabs.note": {
+      "h": "d14785e5002c",
+      "t": "Zen: إنه التخطيط الوحيد."
+    },
+    "cmp:google-chrome:row:two-pages-side-by-side.note": {
+      "h": "a064a52c7f58",
+      "t": "Zen: ما يصل إلى أربعة."
+    },
+    "cmp:google-chrome:row:the-original-ublock-origin.note": {
+      "h": "82793d97b2f8",
+      "t": "Brave: من إعدادات Brave الخاصة. يعرض Zen تثبيت uBlock Origin الكامل أثناء الإعداد."
+    },
+    "cmp:google-chrome:row:built-in-ai-assistant.note": {
+      "h": "be3c80ec2e05",
+      "t": "Google Chrome: Gemini. Brave: Leo. يوقف Zen روبوت الدردشة الذي يأتي مع Firefox."
+    },
+    "cmp:google-chrome:fb[0].love": {
+      "h": "0cb195343ca9",
+      "t": "**يحب الناس أن المواقع تعمل فقط.** يبقى أحد الأشخاص لمزامنة كلمات المرور."
+    },
+    "cmp:google-chrome:fb[0].miss": {
+      "h": "af47186501af",
+      "t": "**حاجب إعلاناتهم، ولمسة أخف على كمبيوترهم.**"
+    },
+    "cmp:google-chrome:fb[0].q[0].text": {
+      "h": "a49e9fcc2187",
+      "t": "في الوقت الحاضر أبقى لأنني أحفظ كلمات مروري متزامنة عبر حساب Google الخاص بي"
+    },
+    "cmp:google-chrome:fb[0].q[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "cmp:google-chrome:fb[0].q[1].text": {
+      "h": "0c1e4e62baac",
+      "t": "كان يسخّن جهاز Mac الخاص بي كثيرًا"
+    },
+    "cmp:google-chrome:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[0].q[2].text": {
+      "h": "4cba74d31537",
+      "t": "انتقلت من chrome إلى edge حتى أتمكن من الاستمرار في استخدام ublock origin"
+    },
+    "cmp:google-chrome:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[1].love": {
+      "h": "bb4208e0ae6f",
+      "t": "**صفحات دون إعلانات، ولا شيء لإعداده.**"
+    },
+    "cmp:google-chrome:fb[1].miss": {
+      "h": "4f904624edf9",
+      "t": "**بداية أبسط.** يوقف بعضهم الإضافات أولًا."
+    },
+    "cmp:google-chrome:fb[1].q[0].text": {
+      "h": "a17f0b91c4e0",
+      "t": "لم أرَ أي إعلانات منذ استخدام Brave. إنه مدمج ولا تفكر فيه حتى"
+    },
+    "cmp:google-chrome:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[1].text": {
+      "h": "65ffb2954cfa",
+      "t": "سعيد باستخدام brave بعد تعطيل معظم ميزاتهم الخاصة"
+    },
+    "cmp:google-chrome:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[2].text": {
+      "h": "9b7c9940f2b3",
+      "t": "العملات المشفرة/المحافظ/العملات/الإعلانات"
+    },
+    "cmp:google-chrome:fb[1].q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[2].love": {
+      "h": "f311c9fbca04",
+      "t": "**الطريقة التي يفصل بها التبويبات التي تحتفظ بها عن التبويبات التي لا تحتفظ بها.**"
+    },
+    "cmp:google-chrome:fb[2].miss": {
+      "h": "b842f5672d50",
+      "t": "**يريد الناس سرعة أكبر وذاكرة فائضة.** يجد بعضهم المواقع بطيئة أو غير مستجيبة. ويقول آخرون إن Zen يستخدم الكثير من RAM."
+    },
+    "cmp:google-chrome:fb[2].q[0].text": {
+      "h": "f7374a2c7852",
+      "t": "نسمة هواء منعش"
+    },
+    "cmp:google-chrome:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[2].q[1].text": {
+      "h": "2226ce403553",
+      "t": "أريد حقًا أن أحب zen لكنه بين الحين والآخر يأكل كل RAM الخاص بي"
+    },
+    "cmp:google-chrome:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:trial.summary": {
+      "h": "0392e07bbe1e",
+      "t": "رسم Zen صفحة من الصور المصغرة أسرع من Chrome وBrave بأكثر من ثلاث مرات. كما أنهى الدليل الطويل والجدول الكبير أولًا. كان Chrome وBrave قريبين في الثلاثة كلها، رغم درجاتهما المختلفة."
+    },
+    "cmp:google-chrome:trial.method": {
+      "h": "1accdc762480",
+      "t": "ديسمبر 23، 2026 · أجرينا هذه الاختبارات على جهاز Mac مستأجر، وليس على أحد أجهزتنا: Mac mini مع M4 و16 GB وmacOS 26.6.2. فتح Chrome 159.0.8154.113 وBrave 1.101.68 وZen 1.27.1b صفحات الاختبار الخاصة بنا، المخزنة على ذلك الجهاز، في ملفات تعريف جديدة دون تسجيل دخول. استخدم كل متصفح تبويبًا عاديًا واحدًا. كانت نافذة Zen أصغر من الاثنين الآخرين، لكن الجزء الذي اختبرناه كان بالحجم نفسه ومرئيًا بالكامل في الثلاثة. قبل كل مهمة وبعدها مباشرة، تحققنا من أنه لا شيء يغطي جزء النافذة الذي قسناه. يشغّل Zen وضع المطور بنفسه للصفحات المخزنة على Mac. أوقفناه لصفحة الاختبار الخاصة بنا. كان إشعار macOS على الشاشة على الأرجح أثناء الاختبار. كان خارج نوافذ المتصفحات الثلاثة كلها. كررنا جولة واحدة لأن محدّث برامج كان يعمل. تحققنا من المتصفحات الثلاثة بحثًا عن محدّثات تعمل بالطريقة نفسها. بالنسبة لـ Chrome وBrave، تحققنا أيضًا مما إذا كان سجل المحدّث نفسه قد تغير. لم يكن لدينا ذلك الفحص الثاني لـ Zen. قسنا زمن هذه المتصفحات مرتين. نستخدم فقط التشغيل الثاني، لأن Zen في الأول فتح الصفحات في نوافذ صغيرة وغطت تلميح جزئيًا الصفحة."
+    },
+    "cmp:google-chrome:link[0]": {
+      "h": "797a6f7152ac",
+      "t": "قائمة ميزات Brave"
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "لم نختبر بعد مدى انتقال الإشارات المرجعية وكلمات المرور والإضافات والإعدادات بين هذه المتصفحات."
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "لم نختبر بعد مدى انتقال الإشارات المرجعية وكلمات المرور والإضافات والإعدادات بين هذه المتصفحات."
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "لم نختبر بعد مدى انتقال الإشارات المرجعية وكلمات المرور والإضافات والإعدادات بين هذه المتصفحات."
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    }
+  }
+}

@@ -1,0 +1,392 @@
+{
+  "units": {
+    "rev:designcraft:title": {
+      "h": "b4bad9f40f62",
+      "t": "Reseña de DesignCraft: ¿puede sustituir a InDesign en 2027?"
+    },
+    "rev:designcraft:desc": {
+      "h": "f96981c4fc52",
+      "t": "DesignCraft es gratis para maquetar páginas. Su herramienta de línea de comandos abrió nuestros archivos de InDesign, pero a un folleto le faltaron tres encabezados porque no tenía las fuentes originales."
+    },
+    "rev:designcraft:edition": {
+      "h": "9963bb0c69ff",
+      "t": "Diciembre de 2026 · Probamos la versión web 0.22.0 que instala Get y la herramienta de línea de comandos 0.23.0 de DesignCraft."
+    },
+    "rev:designcraft:intro": {
+      "h": "af8345a9a6ce",
+      "t": "¿Puede actualizar un folleto antiguo de InDesign sin pagar otro año? DesignCraft abre archivos .indd gratis, pero tendrá que comprobar qué ha pasado con el texto."
+    },
+    "rev:designcraft:v.intro": {
+      "h": "71b891676851",
+      "t": "DesignCraft sirve para maquetaciones ocasionales: un menú, un fanzine, un boletín de un club o un folleto antiguo de InDesign al que solo hay que cambiarle una fecha. Es gratis, pero el texto importado puede desaparecer sin avisar. Compare cada página con el original."
+    },
+    "rev:designcraft:v.good[0]": {
+      "h": "72e41f9a3bef",
+      "t": "**Puede volver a abrir trabajos antiguos.** La herramienta de línea de comandos de DesignCraft abrió un folleto y un tríptico guardados en InDesign. Conserve los originales para poder comparar el texto."
+    },
+    "rev:designcraft:v.good[1]": {
+      "h": "0cc8ec22fb0f",
+      "t": "**El texto fluye entre marcos enlazados.** En la versión web, al añadir una línea al primer marco, el texto sobrante pasa al siguiente."
+    },
+    "rev:designcraft:v.good[2]": {
+      "h": "b216ec5bfbde",
+      "t": "**Puede usarlo sin suscripción.** DesignCraft es gratis y de código abierto. El plan anual de InDesign en EE. UU. cuesta $22.99 al mes."
+    },
+    "rev:designcraft:v.bad[0]": {
+      "h": "c39190f1a34a",
+      "t": "**Compruebe todos los encabezados.** Al abrir un folleto sin sus fuentes originales, la herramienta de línea de comandos de DesignCraft perdió tres encabezados. El importador también omite las notas finales sin avisar."
+    },
+    "rev:designcraft:v.bad[1]": {
+      "h": "4a4c26d124ad",
+      "t": "**Devolver el trabajo es arriesgado.** DesignCraft no puede guardar archivos .indd. Exporta a IDML para que InDesign los abra, pero solo 5 de las 16 maquetaciones que pudimos evaluar se conservaron correctamente."
+    },
+    "rev:designcraft:v.bad[2]": {
+      "h": "831a83ffae3b",
+      "t": "**Pida una prueba a la imprenta.** Un informe describe bandas grises o marrones en degradados azules en archivos PDF/X-1a. Compruebe los cielos y otras transiciones de color suaves."
+    },
+    "rev:designcraft:choice": {
+      "h": "cc3b474826ec",
+      "t": "Una alternativa gratuita y de código abierto a InDesign para Mac, Windows, Linux y el navegador"
+    },
+    "rev:designcraft:reason": {
+      "h": "c4d0e69fc370",
+      "t": "DesignCraft puede abrir una maquetación .indd antigua sin suscripción. Funciona para proyectos que pueda revisar página por página y entregar como PDF."
+    },
+    "rev:designcraft:win.alt": {
+      "h": "5438e662bd48",
+      "t": "Una página de revista titulada Ripe at last en DesignCraft, con una pintura de naturaleza muerta y columnas de texto alrededor"
+    },
+    "rev:designcraft:slides[0].alt": {
+      "h": "7107a9ec2b5b",
+      "t": "Portada de una revista de ejemplo en DesignCraft. Al abrir el panel Páginas, se muestra un artículo a doble página y luego se vuelve a la portada."
+    },
+    "rev:designcraft:slides[0].clip.alt": {
+      "h": "7107a9ec2b5b",
+      "t": "Portada de una revista de ejemplo en DesignCraft. Al abrir el panel Páginas, se muestra un artículo a doble página y luego se vuelve a la portada."
+    },
+    "rev:designcraft:headline": {
+      "h": "b0c5c29e99f0",
+      "t": "¿Qué tal se compara DesignCraft con InDesign?"
+    },
+    "rev:designcraft:body": {
+      "h": "1133f2f3a919",
+      "t": "**La forma de entregar la maquetación importa.** Si un compañero necesita editarla en InDesign, envíele una copia IDML y un PDF para que pueda comprobar la maquetación."
+    },
+    "rev:designcraft:result": {
+      "h": "d4374bac6f1e",
+      "t": "Puede volver a abrir un archivo .indd antiguo sin renovar InDesign. La herramienta de línea de comandos de DesignCraft abrió los cuatro que probamos, desde un folleto de una página hasta un cuadernillo de 28 páginas."
+    },
+    "rev:designcraft:snag": {
+      "h": "d8c933d99215",
+      "t": "A las cuatro maquetaciones les faltaba parte del texto. Incluso con las fuentes y las imágenes originales del cuadernillo, el texto quedó cortado en tres marcos."
+    },
+    "rev:designcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funciones"
+    },
+    "rev:designcraft:tradeoff": {
+      "h": "37241dc0fa3e",
+      "t": "**Para envíos personalizados, empiece en la aplicación de escritorio.** La guía de DesignCraft explica cómo Data Merge rellena una maquetación a partir de un archivo CSV. En la versión web 0.22.0, Select Data Source no abrió ningún selector de archivos, así que no pudimos elegir nuestro CSV. **Aun así, necesita InDesign para guardar archivos .indd, crear un índice único para varios capítulos o recopilar comentarios mediante un enlace.**"
+    },
+    "rev:designcraft:takeaway": {
+      "h": "ab2b37fc057c",
+      "t": "**Elija DesignCraft para sus propios folletos, menús, fanzines y cuadernillos pequeños, o para abrir un archivo .indd antiguo.** Siga con InDesign para trabajos remunerados con fecha de entrega, libros largos y cualquier proyecto del que esperen recibir un archivo .indd."
+    },
+    "rev:designcraft:perf": {
+      "h": "18e4d6f4d820",
+      "t": "DesignCraft exportó nuestro libro de 112 páginas como PDF en unos 2.5 segundos. InDesign tardó casi 15. Abrir el libro llevó unos 4 segundos en DesignCraft y 11 en InDesign. DesignCraft también terminó primero al reemplazar una palabra en 52 sitios. Usamos IDML, el formato que comparten las aplicaciones. No hemos medido el tiempo con archivos nativos de InDesign (.indd)."
+    },
+    "rev:designcraft:method[0][0]": {
+      "h": "9a54990ef9e8",
+      "t": "InDesign es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la puntuación máxima."
+    },
+    "rev:designcraft:method[1][0]": {
+      "h": "e1bcd64a83d1",
+      "t": "InDesign guardó cada maquetación como un archivo de intercambio IDML, salvo las que ya lo incluían. Abrimos ese archivo en la versión web de DesignCraft, hicimos un cambio de texto previsto y lo volvimos a guardar como IDML. InDesign abrió los archivos mediante un script; no los abrimos a mano. Exportó todas las páginas en la misma ejecución. Una comprobación automática comparó los archivos y dos modelos de IA compararon las páginas. Una maquetación solo se aprobó si la comprobación y ambos modelos detectaron únicamente el cambio previsto. Si solo uno de los modelos detectaba un problema, una tercera revisión decidía. En dos maquetaciones, esa revisión la hizo el mismo modelo que uno de los dos primeros. InDesign se cerró inesperadamente con una maquetación guardada por DesignCraft, así que no hubo páginas que comparar. Se aprobaron 5 de 16 maquetaciones."
+    },
+    "rev:designcraft:compat.heading": {
+      "h": "784d5bc876a8",
+      "t": "¿Se puede devolver a InDesign un trabajo de DesignCraft?"
+    },
+    "rev:designcraft:compat.body": {
+      "h": "fc3eb58ed2ec",
+      "t": "**Compare los colores con un PDF del original.** Tres maquetaciones cambiaron de color aunque los valores se mantuvieron iguales. Los archivos volvieron sin sus perfiles de color. No sabemos si eso causó el cambio.\n\nUsamos la versión web (0.22.0) que instala Get. De 20 maquetaciones, pudimos evaluar 16. Tres no permitían una comparación justa y excluimos una antes de la prueba.\n\n**Si su compañero necesita un archivo .indd, mantenga el trabajo en InDesign.** DesignCraft puede exportar a IDML, el formato que usa InDesign para intercambiar maquetaciones."
+    },
+    "rev:designcraft:compat.evidence": {
+      "h": "c42683ae1a25",
+      "t": "Qué puede abrir y guardar DesignCraft"
+    },
+    "rev:designcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Qué aporta"
+    },
+    "rev:designcraft:compat.table.takeaway": {
+      "h": "dd75a8ada9ad",
+      "t": "Envíe una muestra IDML con un PDF y pida que la comprueben en InDesign antes de trasladar el resto."
+    },
+    "rev:designcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:designcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puede esperar"
+    },
+    "rev:designcraft:compat.table.row[0].c[0]": {
+      "h": "531194bf8355",
+      "t": "Se aprobaron 5 de 16"
+    },
+    "rev:designcraft:compat.table.row[0].c[1]": {
+      "h": "529317cbe342",
+      "t": "De los once fallos: tres cambiaron de color, dos perdieron las páginas iniciales, dos ajustaron las líneas de forma distinta, uno movió un marco o una imagen, uno cambió palabras en cursiva a letra redonda, uno perdió el espacio entre párrafos y uno hizo que InDesign se cerrara inesperadamente las dos veces que lo abrimos. Cuatro de los cinco aprobados pertenecen al mismo proyecto."
+    },
+    "rev:designcraft:compat.table.row[1].c[0]": {
+      "h": "0855ed41239f",
+      "t": "Se aprobaron 0 de 9"
+    },
+    "rev:designcraft:compat.table.row[1].c[1]": {
+      "h": "a083042b3b51",
+      "t": "Las imágenes no siempre eran la causa. Al principio aparecían como ausentes. Al indicar una vez a DesignCraft dónde estaba su carpeta, volvían y quedaban guardadas dentro del archivo en lugar de enlazadas. Las imágenes EPS siguieron sin aparecer en nuestra prueba."
+    },
+    "rev:designcraft:story:missing-text.heading": {
+      "h": "aba7af3fdb4b",
+      "t": "¿Cómo se comporta DesignCraft con un artículo largo?"
+    },
+    "rev:designcraft:story:missing-text.b[0].t[0]": {
+      "h": "b7241833f05b",
+      "t": "**DesignCraft facilita reorganizar un artículo ilustrado.** Mueva la imagen de esta página de revista y las columnas de texto se ajustarán a su alrededor. Puede probar la imagen a ambos lados sin dividir el artículo."
+    },
+    "rev:designcraft:story:missing-text.b[1].t[0]": {
+      "h": "551cbaae4042",
+      "t": "Cuando un artículo continúa en otra página, enlace los marcos de texto. En la edición web 0.22.0, al añadir una línea al principio, el texto sobrante pasó al siguiente marco. Para un libro entero, reserve tiempo para revisar el número de páginas. Los creadores de DesignCraft advierten que añadir páginas automáticamente puede dejar algunas de más que son difíciles de eliminar."
+    },
+    "rev:designcraft:story:missing-text.clip.alt": {
+      "h": "045617fba3c2",
+      "t": "DesignCraft con una página de revista titulada Ripe at last. El puntero arrastra una pintura de fruta desde la izquierda de la página hasta la derecha y de vuelta, mientras las columnas de texto se reorganizan a su alrededor."
+    },
+    "rev:designcraft:story:styles.heading": {
+      "h": "b92c736705f9",
+      "t": "¿Es fácil cambiar el estilo de un diseño?"
+    },
+    "rev:designcraft:story:styles.b[0].t[0]": {
+      "h": "3a971bf99832",
+      "t": "**Un solo cambio de estilo puede actualizar todos los títulos que lo usan.** Así ahorra tiempo cuando un cliente quiere títulos más grandes en todo un folleto. En la edición web 0.22.0, también pudimos aplicar un estilo propio a una sola palabra sin cambiar el resto del párrafo."
+    },
+    "rev:designcraft:story:styles.b[1].img[0].alt": {
+      "h": "3cacb94206b7",
+      "t": "Diseño de notas de campo en dos columnas en DesignCraft, con el panel Estilos de párrafo junto a la página."
+    },
+    "rev:designcraft:story:styles.b[2].t[0]": {
+      "h": "4012655b24fd",
+      "t": "El inconveniente es el espacio. Los títulos más grandes desplazan el artículo hacia abajo, así que revise la última línea de cada columna antes de imprimir."
+    },
+    "rev:designcraft:story:open-indd.heading": {
+      "h": "3b32a0a83f3f",
+      "t": "¿Puedo reutilizar un diseño antiguo de InDesign?"
+    },
+    "rev:designcraft:story:open-indd.b[0].t[0]": {
+      "h": "e30555ea1dee",
+      "t": "**Sí, para un folleto que pueda revisar. Reserve más tiempo para un cuadernillo.** La herramienta de línea de comandos 0.23.0 de DesignCraft abrió los cuatro archivos .indd que probamos, pero en todos se perdió algo de texto. Sin las fuentes originales, el texto dejó de caber en 24 lugares de un folleto. Incluso con las fuentes y las imágenes correctas, tres marcos cortaron texto en un cuadernillo de 28 páginas."
+    },
+    "rev:designcraft:story:open-indd.b[1].t[0]": {
+      "h": "86773183397d",
+      "t": "Compare cada página con un PDF del original y revise las notas finales por separado. El importador las omite sin avisar. En la edición web 0.22.0 que instala Get, solo probamos archivos IDML. No hemos comprobado si abre archivos .indd."
+    },
+    "rev:designcraft:story:data-merge.heading": {
+      "h": "8c3287592cb2",
+      "t": "¿Puedo usar DesignCraft para un envío postal?"
+    },
+    "rev:designcraft:story:data-merge.b[0].t[0]": {
+      "h": "33514246cd3b",
+      "t": "**Mantenga su envío en InDesign si necesita copias personalizadas hoy.** En la edición web 0.22.0 de DesignCraft, Data Merge no nos permitió elegir el archivo CSV con nuestros datos de prueba. No creó ninguna copia."
+    },
+    "rev:designcraft:story:data-merge.b[1].t[0]": {
+      "h": "439e22c8d9a4",
+      "t": "La guía de escritorio de DesignCraft explica cómo importar un CSV. No hemos probado esa edición para un envío postal, así que pruebe algunas direcciones antes de encargar una tirada."
+    },
+    "rev:designcraft:story:print-pdf.heading": {
+      "h": "2304fc9fe75e",
+      "t": "¿Puede DesignCraft crear un PDF para una imprenta?"
+    },
+    "rev:designcraft:story:print-pdf.b[0].t[0]": {
+      "h": "18eb003dcf80",
+      "t": "**Sí, pero no envíe una tirada completa sin pedir una prueba.** Pregunte a la imprenta si acepta PDF/X-1a o PDF/X-4, porque el ajuste Commercial Printing por sí solo no selecciona ninguna de estas normas. El código de DesignCraft indica que los colores RGB de una maquetación o de un PDF colocado pueden no superar la comprobación PDF/X-4, y un usuario informó de bandas en degradados azules con PDF/X-1a. Si imprime para clientes todas las semanas, InDesign es la opción más segura."
+    },
+    "rev:designcraft:qa[0][0]": {
+      "h": "37ae24ec1512",
+      "t": "¿DesignCraft es realmente gratis?"
+    },
+    "rev:designcraft:qa[0][1]": {
+      "h": "67bd36e24b5c",
+      "t": "Sí. Es de código abierto, no tiene suscripción ni servidor de licencias y no registra el uso."
+    },
+    "rev:designcraft:qa[0][2]": {
+      "h": "a77f23e794ec",
+      "t": "Resumen de DesignCraft"
+    },
+    "rev:designcraft:qa[1][0]": {
+      "h": "0abc94c1beec",
+      "t": "¿Está listo DesignCraft para trabajos de impresión remunerados?"
+    },
+    "rev:designcraft:qa[1][1]": {
+      "h": "98ba30d8f44e",
+      "t": "Empiece con un trabajo pequeño que pueda revisar usted mismo. **Sus creadores todavía lo consideran prealfa.** Compruebe una copia impresa antes de pedir una tirada completa, sobre todo si el diseño tiene degradados."
+    },
+    "rev:designcraft:qa[1][2]": {
+      "h": "f7b8528380d0",
+      "t": "Qué le falta todavía a DesignCraft"
+    },
+    "rev:designcraft:qa[2][0]": {
+      "h": "73dbcaad558e",
+      "t": "¿Puedo abrir mis maquetaciones antiguas en DesignCraft después de cancelar InDesign?"
+    },
+    "rev:designcraft:qa[2][1]": {
+      "h": "e264b75b0dc9",
+      "t": "Sí, pero no a la perfección. DesignCraft lee archivos .indd sin que tenga InDesign en el ordenador. **Antes de cancelar, guarde un PDF de cada maquetación que le importe**, para poder ver qué se ha movido o ha desaparecido. Hágalo primero con las que tengan notas finales, porque DesignCraft las pierde."
+    },
+    "rev:designcraft:qa[2][2]": {
+      "h": "6e8cc8039d9e",
+      "t": "El informe público sobre las notas finales"
+    },
+    "rev:designcraft:qa[3][0]": {
+      "h": "94ecafe95f5b",
+      "t": "¿Por qué se ven mal mis fuentes en DesignCraft?"
+    },
+    "rev:designcraft:qa[3][1]": {
+      "h": "0ea774230a86",
+      "t": "DesignCraft sustituye una fuente por otra cuando no encuentra la suya. Instale las fuentes y luego elija Reload Fonts en el menú Type. Si InDesign empaquetó el archivo, **déjelo en la misma carpeta que Document fonts** y DesignCraft usará esas fuentes."
+    },
+    "rev:designcraft:qa[3][2]": {
+      "h": "239a2504a9b7",
+      "t": "Notas de DesignCraft sobre las fuentes"
+    },
+    "rev:designcraft:qa[4][0]": {
+      "h": "3dd542d794b6",
+      "t": "¿DesignCraft guarda mi trabajo de forma fiable?"
+    },
+    "rev:designcraft:qa[4][1]": {
+      "h": "5868415cd5f5",
+      "t": "**Solo cuando pulsa Save.** La versión que instala Get no conserva el trabajo sin guardar. Las notas de DesignCraft describen una copia de recuperación cada 30 segundos en su aplicación de escritorio. Un usuario informó de que una maquetación larga se abría, pero no se podía guardar, en una versión anterior. **Antes de trasladar un documento largo, guarde una copia, ciérrelo y vuelva a abrirlo.**"
+    },
+    "rev:designcraft:qa[4][2]": {
+      "h": "039cf9db6f6d",
+      "t": "El informe abierto sobre cómo guardar"
+    },
+    "rev:designcraft:qa[5][0]": {
+      "h": "60ba024c1323",
+      "t": "¿Puede DesignCraft crear formularios PDF que se puedan rellenar?"
+    },
+    "rev:designcraft:qa[5][1]": {
+      "h": "447296082282",
+      "t": "Sí. La documentación de DesignCraft incluye campos de texto, casillas, menús y campos de firma, y un usuario dice que es para lo que más lo usa. Los formularios no funcionan en archivos PDF/X, así que exporte un PDF normal."
+    },
+    "rev:designcraft:qa[5][2]": {
+      "h": "b43547e8d22e",
+      "t": "Qué se puede hacer con los formularios de DesignCraft"
+    },
+    "rev:designcraft:rep:fb[0].love": {
+      "h": "c5a385924212",
+      "t": "**Control sobre documentos largos y texto bien presentado.**"
+    },
+    "rev:designcraft:rep:fb[0].miss": {
+      "h": "8bae6f3e7976",
+      "t": "**Un precio razonable para un uso ocasional y menos cierres inesperados.** Una persona todavía conserva sus archivos de InDesign, pero ya no puede abrirlos."
+    },
+    "rev:designcraft:rep:fb[0].q[0].text": {
+      "h": "a89db33bc6bc",
+      "t": "Prácticamente he perdido todos los documentos que creé en InDesign. Aún tengo los archivos, pero están bloqueados por un software propietario que no podría usar aunque quisiera."
+    },
+    "rev:designcraft:rep:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:designcraft:rep:fb[1].love": {
+      "h": "bd15b7facfe4",
+      "t": "**Crear una composición sencilla o un formulario PDF rellenable** sin pagar."
+    },
+    "rev:designcraft:rep:fb[1].miss": {
+      "h": "0875ed145a91",
+      "t": "**Gestión de fuentes y edición básica que siempre funcionan.** Esto procede de su lista pública de problemas conocidos, no de los informes contabilizados aquí."
+    },
+    "rev:designcraft:rep:fb[1].q[0].text": {
+      "h": "6df9d67b3deb",
+      "t": "Lo he usado para algunas cosas, sobre todo para crear PDF rellenables con DesignCraft. Parece bastante bueno."
+    },
+    "rev:designcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:designcraft:rep:fb[1].q[1].text": {
+      "h": "9f93630ba923",
+      "t": "DesignCraft también es una aplicación portable. Funciona bien y se comporta muy bien."
+    },
+    "rev:designcraft:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:designcraft:rep:fb[1].q[2].text": {
+      "h": "a69311b34876",
+      "t": "Al insertar imágenes y texto, la aplicación empieza a bloquearse y es literalmente imposible mover los cuadros."
+    },
+    "rev:designcraft:rep:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:designcraft:note:open-and-save-idml": {
+      "h": "64e635617957",
+      "t": "IDML es el formato de intercambio para pasar una composición de una aplicación a otra. Los creadores de DesignCraft dicen que no se ha comprobado que el proceso inverso funcione con archivos reales, y que al abrir uno se pierden las notas finales."
+    },
+    "rev:designcraft:note:text-that-flows-from-frame-to-frame": {
+      "h": "8bf21e7bf368",
+      "t": "Ambas aplicaciones permiten distribuir un artículo entre marcos enlazados. Los creadores de DesignCraft dicen que la creación automática de páginas puede dejar páginas adicionales difíciles de borrar, así que enlace los marcos manualmente."
+    },
+    "rev:designcraft:note:pdf-x-files-for-printers": {
+      "h": "1749eb52b2dd",
+      "t": "La comprobación PDF/X-4 de DesignCraft puede detectar colores RGB en una composición o en un PDF insertado. Un usuario informó de bandas grises o marrones en degradados azules al usar PDF/X-1a. Pida una prueba a su imprenta."
+    },
+    "orig:indesign:plans": {
+      "h": "09a88feac87c",
+      "t": "InDesign cuesta $22.99 al mes con un plan anual en EE. UU. e incluye una prueba gratuita de 7 días. Comprobado en diciembre de 2026."
+    },
+    "orig:indesign:guideLink": {
+      "h": "310f59afe455",
+      "t": "Compara la alternativa gratuita a InDesign"
+    },
+    "orig:indesign:win.alt": {
+      "h": "d07c8f27b90e",
+      "t": "Una página de círculos y cuadrados de colores en InDesign, con un cuadrado seleccionado y sus ajustes a la derecha"
+    },
+    "orig:indesign:slides[0].alt": {
+      "h": "d07c8f27b90e",
+      "t": "Una página de círculos y cuadrados de colores en InDesign, con un cuadrado seleccionado y sus ajustes a la derecha"
+    },
+    "orig:indesign:perf.summary": {
+      "h": "18e4d6f4d820",
+      "t": "DesignCraft exportó nuestro libro de 112 páginas como PDF en unos 2.5 segundos. InDesign tardó casi 15. Abrir el libro llevó unos 4 segundos en DesignCraft y 11 en InDesign. DesignCraft también terminó primero al reemplazar una palabra en 52 lugares. Usamos IDML, el formato que comparten las apps. No hemos medido el tiempo con archivos nativos de InDesign (.indd)."
+    },
+    "orig:indesign:perf.scope": {
+      "h": "0b066cf2a6d9",
+      "t": "Tiempos medianos de tres tareas con un libro de 112 páginas, tres rondas cada una · 25 de diciembre de 2026"
+    },
+    "orig:indesign:perf.method": {
+      "h": "37fd76dfe715",
+      "t": "Medimos cada app en su propio Mac mini del mismo modelo (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2) el 25 de diciembre de 2026. En nuestra prueba de velocidad habitual, los dos Mac estuvieron a menos de un 5 % de diferencia. Usamos Adobe InDesign 2027 (22.0.1.10) y DesignCraft 0.22.0 en Google Chrome 159 con un perfil vacío. Cada app realizó cada tarea tres veces y cuenta el tiempo intermedio. El cronómetro se detiene cuando la imagen deja de cambiar o el archivo está completo. Cada app recibe una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una app tardó un segundo o más. Lectores distintos revisaron las imágenes sin ver los tiempos. El libro es un archivo IDML de 69.8 MB con las imágenes incluidas, creado a partir de un cuadernillo de 28 páginas repetido cuatro veces. La apertura se mide desde el primer clic en File > Open hasta que termina de aparecer la primera página. El reemplazo se mide desde el primer clic en Edit > Find/Change hasta que la app indica que se han hecho 52 reemplazos, se cierra su ventana y la página deja de cambiar. La exportación se mide desde el primer clic en File > Export hasta que se termina de guardar el PDF del libro con la palabra reemplazada. No se midió el inicio de las apps."
+    },
+    "orig:indesign:perf.limits": {
+      "h": "2acb19fd8f15",
+      "t": "InDesign requiere dos clics adicionales, que cuentan: OK después del reemplazo (unos 0.24 segundos) y Continue to Export en la ventana Check Document (unos 0.9 segundos). Sin ellos, InDesign obtiene 38.1, que sigue siendo una D. Las apps se ejecutaron en dos Mac, así que también probamos con ambos un 5 % más rápidos y más lentos: InDesign obtiene entre 32.9 y 36.4, que sigue siendo una D, y DesignCraft mantiene una A. Las letras tampoco cambian al excluir cualquier ronda o tarea. Nuestro cronómetro ignora un cambio de imagen de hasta 6 niveles de color de 255. Fijamos ese límite antes de la primera ronda de InDesign, cuando las rondas de DesignCraft ya habían terminado, pero nadie había visto ningún tiempo. Con el límite anterior de 1 nivel, InDesign obtiene 34.1, con las mismas letras. Revisamos todos los PDF: 112 páginas, las 52 etiquetas reemplazadas, los textos, las fuentes y las imágenes. Las imágenes se comprimieron, pero no se redujeron, y el PDF no estaba etiquetado. Ambas apps ya habían abierto una vez un archivo de 28 páginas antes de iniciar el cronómetro. Apartamos dos intentos por app, ambos por nuestra configuración o nuestros clics. InDesign: nuestra configuración falló dos veces antes del primer paso de una ronda. DesignCraft: nuestro operador detuvo un intento y, en otro, el clic de nuestro script no acertó en la casilla “Case sensitive”, así que DesignCraft también reemplazó 12 palabras en minúscula, tal como indica ese ajuste. No abrimos ni contamos los tiempos de ese intento."
+    },
+    "orig:indesign:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo medimos el tiempo y cada ejecución"
+    },
+    "gr:reviews/designcraft:DesignCraft:Compatibility.s": {
+      "h": "229be0e49e38",
+      "t": "16 composiciones tenían resultados claros."
+    },
+    "gr:reviews/designcraft:DesignCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Sin calificar"
+    }
+  }
+}

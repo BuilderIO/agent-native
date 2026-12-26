@@ -1,0 +1,1124 @@
+{
+  "units": {
+    "alt:google-docs:lead": {
+      "h": "6320b77c2217",
+      "t": "在 Google Docs 中，你能看見共同作者編輯你剛寫的那一段。哪些免費編輯器讓你繼續一起寫？把草稿移到電腦上你得到什麼？"
+    },
+    "alt:google-docs:overview": {
+      "h": "b8aa36398be6",
+      "t": "**ONLYOFFICE** 透過共用線上服務提供即時編輯。獨自工作時，**LibreOffice Writer** 能組織論文，**WordCraft** 有熟悉的 Word 分頁，**GenOffice Docs** 提供 AI 助理。四款都不需要 Google 帳號。"
+    },
+    "alt:google-docs:orig.intro": {
+      "h": "d0a06bf5f3a6",
+      "t": "Google Docs 是瀏覽器中的免費文字處理器，為多個人在同一頁上工作而製。"
+    },
+    "alt:google-docs:orig.slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "Google Docs 頁面旁邊是 Pages 和 Pageless 的選擇"
+    },
+    "alt:google-docs:orig.slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "視訊通話期間一份 Google Docs 文件中的兩個命名游標"
+    },
+    "alt:google-docs:orig.slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "只有部分付費方案有視訊通話。"
+    },
+    "alt:google-docs:orig.slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "Google Docs 中指派給隊友的一則留言"
+    },
+    "alt:google-docs:orig.slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "Google Docs 文件先前版本按作者列出"
+    },
+    "alt:google-docs:orig.slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "Google Docs 的分享視窗，含檢視者、留言者和編輯者角色"
+    },
+    "alt:google-docs:orig.rev.intro": {
+      "h": "566bebddcd6c",
+      "t": "分享連結，你共同作者的游標會出現在你旁邊。Google 保存每個修改，所以你能在另一台電腦接續同一份草稿。"
+    },
+    "alt:google-docs:orig.rev.good[0]": {
+      "h": "eb080ef1b1c0",
+      "t": "**每個人編輯同一個副本。**有人描述一位作者和編輯在一本書匯出排版前，如何在 Google Docs 中審閱它。"
+    },
+    "alt:google-docs:orig.rev.good[1]": {
+      "h": "44cad1da0694",
+      "t": "**你可以復原一整個下午。**Google 的版本歷史讓你在週二有人刪一節時，能把週一草稿帶回來。"
+    },
+    "alt:google-docs:orig.rev.good[2]": {
+      "h": "396fef41c00b",
+      "t": "**你的工作不綁在一台電腦上。**在借來的筆電或手機上登入，文件就在那裡，一如你離開時。"
+    },
+    "alt:google-docs:orig.rev.bad[0]": {
+      "h": "7e1ae7b48b66",
+      "t": "**嚴格版面可能把你推出去。**有人在 Docs 中寫了學位論文的大部分，然後為系上的格式規則搬到 Word。那是在 2015 年。2020 年，另一個人說他們定期匯出到桌面套件來格式化文件。"
+    },
+    "alt:google-docs:orig.rev.bad[1]": {
+      "h": "b3ebee93863f",
+      "t": "**你的草稿住在 Google Drive。**建立文件需要 Google 帳號。搬到另一款編輯器前先下載一份副本。"
+    },
+    "alt:google-docs:orig.rev.bad[2]": {
+      "h": "ca27f5f20712",
+      "t": "**離線工作需要計畫。**Google 的說明叫你在仍上線時，在 Chrome 或 Edge 中開啟離線存取。"
+    },
+    "alt:google-docs:orig.rev.q[0].text": {
+      "h": "40acc21566cd",
+      "t": "…我越來越喜歡 Google Docs 的留言和即時編輯功能，勝過 Word。"
+    },
+    "alt:google-docs:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-docs:orig.rev.q[1].text": {
+      "h": "26947b6956b6",
+      "t": "Google Docs 的協作功能比我見過的任何東西都更好地簡化與校對者和編輯的工作。"
+    },
+    "alt:google-docs:orig.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:google-docs:orig.rev.q[2].text": {
+      "h": "4f9686f14835",
+      "t": "我很少遇見用 Google Docs 的人，但遇見時，若你在乎保留格式，那是個大麻煩。"
+    },
+    "alt:google-docs:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:google-docs:orig.rev.qa[0].q": {
+      "h": "ecb626a5bcaa",
+      "t": "Google 文件可以太長嗎？"
+    },
+    "alt:google-docs:orig.rev.qa[0].a": {
+      "h": "288492e43ed9",
+      "t": "可以。一份文件最多容納 102 萬字元。寫論文時，嚴格頁面版面規則比長度更可能把你推出去。"
+    },
+    "alt:google-docs:orig.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 的說明頁面"
+    },
+    "alt:google-docs:orig.rev.qa[1].q": {
+      "h": "e1128b40728a",
+      "t": "我能在 Google Docs 中繼續用 Word 檔案嗎？"
+    },
+    "alt:google-docs:orig.rev.qa[1].a": {
+      "h": "e4cd4d8b570a",
+      "t": "可以。Docs 能直接編輯 Word 檔案並保持它是 Word 檔案，所以你不用轉換。搬移期間這很方便，因為這裡的應用程式開啟同一個檔案。"
+    },
+    "alt:google-docs:orig.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 的說明頁面"
+    },
+    "alt:google-docs:orig.rev.qa[2].q": {
+      "h": "6bf305e7e99e",
+      "t": "若我下載文件，它們會從 Google 消失嗎？"
+    },
+    "alt:google-docs:orig.rev.qa[2].a": {
+      "h": "c0e4443eff65",
+      "t": "不會。下載會做副本，原始檔留在原處。刪任何東西前，先確認副本在你的新應用程式中能開啟。"
+    },
+    "alt:google-docs:orig.rev.qa[2].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 的說明頁面"
+    },
+    "alt:google-docs:app:wordcraft.intro": {
+      "h": "af417ffac9a0",
+      "t": "WordCraft 是你電腦上的免費開源文字處理器，從頭寫起，外觀和用法都像 Word。"
+    },
+    "alt:google-docs:app:wordcraft.slides[0].alt": {
+      "h": "573352d1e3fe",
+      "t": "WordCraft 中一篇關於 Yosemite 的旅遊報告。頁面從標題照片向下捲動到每月訪問圖表旁邊的一則留言，再回到頂端。"
+    },
+    "alt:google-docs:app:wordcraft.slides[0].clip.alt": {
+      "h": "573352d1e3fe",
+      "t": "WordCraft 中一篇關於 Yosemite 的旅遊報告。頁面從標題照片向下捲動到每月訪問圖表旁邊的一則留言，再回到頂端。"
+    },
+    "alt:google-docs:app:wordcraft.slides[1].alt": {
+      "h": "53d14a76a0cf",
+      "t": "WordCraft 中的 Open Studio Handbook 範本。在標題中拖過「share a studio?」，點 Italic 讓選取變斜，再點 Italic 回到直立文字。"
+    },
+    "alt:google-docs:app:wordcraft.slides[1].clip.alt": {
+      "h": "53d14a76a0cf",
+      "t": "WordCraft 中的 Open Studio Handbook 範本。在標題中拖過「share a studio?」，點 Italic 讓選取變斜，再點 Italic 回到直立文字。"
+    },
+    "alt:google-docs:app:wordcraft.slides[2].alt": {
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。點 Why share a studio? 標題，選 Center align 把標題置中到頁面，再點 Left align 回到左邊距。最後一點把游標放回標題。"
+    },
+    "alt:google-docs:app:wordcraft.slides[2].clip.alt": {
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。點 Why share a studio? 標題，選 Center align 把標題置中到頁面，再點 Left align 回到左邊距。最後一點把游標放回標題。"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "557798b1e2b6",
+      "t": "WordCraft 0.21.0 中一份虛構四行 Harbor 清單備忘錄。選三行清單點 Bullets，把它們變成縮排項目清單，再點 Bullets 還原成普通行。"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
+      "h": "557798b1e2b6",
+      "t": "WordCraft 0.21.0 中一份虛構四行 Harbor 清單備忘錄。選三行清單點 Bullets，把它們變成縮排項目清單，再點 Bullets 還原成普通行。"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft 中一份帶修訂追蹤和留言的攝影合約"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft 中一篇帶方程式的研究論文"
+    },
+    "alt:google-docs:app:wordcraft.slides[6].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft 中一份帶寬幅星雲照片的電子報"
+    },
+    "alt:google-docs:app:wordcraft.rev.intro": {
+      "h": "1ca6d8ded157",
+      "t": "我們在 Mac 上以 WordCraft 命令列工具查核了檔案。Get 安裝的是網頁版。"
+    },
+    "alt:google-docs:app:wordcraft.rev.good[0]": {
+      "h": "cd1e2a6a2817",
+      "t": "**不用付費就得到 Word 的頁面工具。**它的文件列出編號說明、圖清單和可從任意數字重啟的條款。那正是人們離開 Docs 去追求的收尾工作類型。"
+    },
+    "alt:google-docs:app:wordcraft.rev.good[1]": {
+      "h": "385760a20dd7",
+      "t": "**你可以自己審閱草稿。**WordCraft 以不同顏色顯示追蹤編輯，並把留言放在邊距。每輪編輯存一份獨立副本。"
+    },
+    "alt:google-docs:app:wordcraft.rev.good[2]": {
+      "h": "ee40d36bf1ba",
+      "t": "**你可以建立參考書目。**WordCraft 的文件列出含 APA 和 MLA 的引用樣式。它也說明如何使用 Zotero 函式庫。"
+    },
+    "alt:google-docs:app:wordcraft.rev.bad[0]": {
+      "h": "ea06453819b3",
+      "t": "**它是早期發布。**WordCraft 的製作者稱它為 alpha。進行大編輯前存一份副本，尤其你有截稿日期時。"
+    },
+    "alt:google-docs:app:wordcraft.rev.bad[1]": {
+      "h": "310fddf7d7bf",
+      "t": "**長表格會增加頁數。**一份 44 頁聯合國預算在 WordCraft 的 Mac 命令列工具出的 PDF 中變成 53 頁。印大型報告前先檢查分頁。"
+    },
+    "alt:google-docs:app:wordcraft.rev.bad[2]": {
+      "h": "c92c4202afb8",
+      "t": "**你失去 Docs 的兩個安全網。**兩個人無法在一份文件中打字，也沒有版本歷史可回去。存有日期的副本。"
+    },
+    "alt:google-docs:app:wordcraft.rev.q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "還沒讓我當機，而且 90% 功能已經在了。"
+    },
+    "alt:google-docs:app:wordcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:wordcraft.rev.q[1].text": {
+      "h": "e85625e6e996",
+      "t": "…把文字改成標題直接讓我的 M4 MacBook 當機…"
+    },
+    "alt:google-docs:app:wordcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:wordcraft.rev.q[2].text": {
+      "h": "50aedac4521f",
+      "t": "Wordcraft 偵測不到段落後的間距，我無法使用「Remove spacing after paragraph」，而在 Word 中它可用。"
+    },
+    "alt:google-docs:app:wordcraft.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[0].q": {
+      "h": "cafc78df6d89",
+      "t": "我寫作時 WordCraft 當機會怎樣？"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[0].a": {
+      "h": "4a726e96c492",
+      "t": "WordCraft 的文件說，桌面應用程式保存復原副本，唯有密碼保護檔案除外。網頁版復原我們尚未檢查。重要草稿請另備份。"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "WordCraft 的文件"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[1].q": {
+      "h": "845bff32621e",
+      "t": "WordCraft 能開啟我的 Google 文件嗎？"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[1].a": {
+      "h": "ac8687628959",
+      "t": "在 Google Docs 中，依序選 File、Download、再選 Microsoft Word。在 WordCraft 中開啟那個副本。副本的修改不會出現在原始 Google 文件中。"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 的說明頁面"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[1].sources[1]": {
+      "h": "b0b246d2efc7",
+      "t": "WordCraft 的文件"
+    },
+    "alt:google-docs:app:libreoffice-writer.intro": {
+      "h": "b30173504410",
+      "t": "LibreOffice Writer 是長期存在的免費文字處理器，供書籍、論文和其他長篇工作。"
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[0].alt": {
+      "h": "93730494350f",
+      "t": "LibreOffice Writer 中開啟的 Yosemite 旅遊報告"
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[1].alt": {
+      "h": "0a2f0c55ba9a",
+      "t": "LibreOffice Writer 中一份帶修訂追蹤和留言的攝影合約"
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[2].alt": {
+      "h": "7caff1d172aa",
+      "t": "Navigator 開著時同一報告在 LibreOffice Writer 中的訪客圖表"
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[3].alt": {
+      "h": "04b1eefbb535",
+      "t": "LibreOffice Writer 中一篇帶方程式的研究論文"
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[4].alt": {
+      "h": "c4e72242c95a",
+      "t": "LibreOffice Writer 中一份帶寬幅星雲照片的電子報"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.good[0]": {
+      "h": "9b48995d860e",
+      "t": "**它撐得住幾百頁。**有人在其中寫完一整本學位論文，另一個人稱在那裡寫小說是種享受。改一個標題樣式，每個章節都跟著變。"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.good[1]": {
+      "h": "ef4b989dc9af",
+      "t": "**你可以做一疊個人化信件。**我們在 Linux 上試時，Writer 從清單填入姓名和地址。印整批前先確認地址順序。"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.good[2]": {
+      "h": "03db54a40c49",
+      "t": "**不用登入也能寫。**開啟你電腦上的檔案開始編輯。你不需要雲端帳號。"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.bad[0]": {
+      "h": "2cbd9428dce2",
+      "t": "**你要交換副本。**Writer 的桌面應用程式不讓兩個人同時在一份文件中打字。決定由誰合併編輯。"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.bad[1]": {
+      "h": "1ce14ce188f0",
+      "t": "**用過 Docs 後它看起來擁擠。**按鈕小而多。預期一開始要找半天。"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.bad[2]": {
+      "h": "45377d796e85",
+      "t": "**你要檢查校對設定。**我們在 Linux 上試時，Writer 抓到拼字錯誤，卻漏了兩個文法錯誤。它的說明解釋如何開啟 LanguageTool 做文法檢查。"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "在 Writer 中寫小說是種享受。"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[1].text": {
+      "h": "9ebc9ff4c7d6",
+      "t": "…我整本學位論文都在 LibreOffice Writer 中寫完，一點問題沒有。"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "絕大多數情況下，我能用它跟用 Word 的人交換文件而無問題。"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "…當既有文件視覺上對不齊時，他們不得不切回去。"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[4].text": {
+      "h": "e9df45f949aa",
+      "t": "…LibreOffice Writer 很笨拙，Word 也好不到哪去…"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[4].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[0].q": {
+      "h": "785dd87f8348",
+      "t": "在 LibreOffice 中該存 .docx 還是 .odt？"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[0].a": {
+      "h": "796dcb01e9fb",
+      "t": "看下一手是誰。文件只有你自己的時用它自己的格式 .odt。給用 Word 或 Google Docs 的人存 .docx 副本，或只要看內容就存 PDF。"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[0].sources[0]": {
+      "h": "89337d98578a",
+      "t": "LibreOffice 的說明頁面"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[1].q": {
+      "h": "4ba6ad9a9073",
+      "t": "LibreOffice 和 OpenOffice 一樣嗎？"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[1].a": {
+      "h": "6a97c23edbf1",
+      "t": "不一樣，雖然同族。LibreOffice 從 OpenOffice 程式碼長出來，有自己的製作者。"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[1].sources[0]": {
+      "h": "c2153697d832",
+      "t": "LibreOffice 的授權頁面"
+    },
+    "alt:google-docs:app:onlyoffice.intro": {
+      "h": "1e7818c94131",
+      "t": "ONLYOFFICE 是你電腦上的免費辦公套件，也能連接到雲端服務或你自己的伺服器。"
+    },
+    "alt:google-docs:app:onlyoffice.slides[0].alt": {
+      "h": "ef25646b1b68",
+      "t": "ONLYOFFICE 中開啟的 Yosemite 旅遊報告"
+    },
+    "alt:google-docs:app:onlyoffice.slides[1].alt": {
+      "h": "85cceb69d14d",
+      "t": "ONLYOFFICE 中一份帶修訂追蹤和留言的攝影合約"
+    },
+    "alt:google-docs:app:onlyoffice.slides[2].alt": {
+      "h": "8166dc7070dc",
+      "t": "同一報告在 ONLYOFFICE 中的目錄清單和訪客圖表"
+    },
+    "alt:google-docs:app:onlyoffice.slides[3].alt": {
+      "h": "5d77b337423a",
+      "t": "ONLYOFFICE 中一篇帶方程式的研究論文"
+    },
+    "alt:google-docs:app:onlyoffice.slides[4].alt": {
+      "h": "a9f0d9a9dff4",
+      "t": "ONLYOFFICE 中一份帶寬幅星雲照片的電子報"
+    },
+    "alt:google-docs:app:onlyoffice.rev.good[0]": {
+      "h": "ea2481a55dbb",
+      "t": "**你們仍能一起寫。**製作者說，連上 Dropbox、Nextcloud 或你自己的伺服器後，多個人能在一份文件中打字。"
+    },
+    "alt:google-docs:app:onlyoffice.rev.good[1]": {
+      "h": "db8112db756a",
+      "t": "**大多數文件保留了頁數。**ONLYOFFICE 命令列工具出的 PDF 在 22 份文件中 18 份保留了與作者 Word PDF 相同的頁數。一款競品工具製作者另做的一千檔案測試，把 ONLYOFFICE 伺服器版排在這四款中的第一。"
+    },
+    "alt:google-docs:app:onlyoffice.rev.good[2]": {
+      "h": "d4c9a2ddb121",
+      "t": "**用過 Word 後它感覺熟悉。**你會在上方找到 Home、Insert 和 Layout，Home 分頁有每種樣式的範例。"
+    },
+    "alt:google-docs:app:onlyoffice.rev.bad[0]": {
+      "h": "c14a51903535",
+      "t": "**分享不再是一下點擊。**每個人需要同一個雲端服務，或有人要照顧伺服器。在 Docs 你傳一個連結就行。"
+    },
+    "alt:google-docs:app:onlyoffice.rev.bad[1]": {
+      "h": "9131e21085f9",
+      "t": "**檢查說明和留言。**從 ONLYOFFICE 桌面視窗保存的檔案中，有些圖片說明文字黏在一起，有些隱藏留言失去了連到頁面的連結。"
+    },
+    "alt:google-docs:app:onlyoffice.rev.bad[2]": {
+      "h": "9d813d3c008a",
+      "t": "**一支團隊丟了幾天工作。**它們因檔案變化追蹤方式的錯誤而搬離它。合併多份草稿前先備份。"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[0].text": {
+      "h": "5951a45a634f",
+      "t": "我認為 onlyoffice 編輯 Word 文件比 word 更好。"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[1].text": {
+      "h": "44a15da058ba",
+      "t": "我過去一年用 OnlyOffice 滿足協作寫作需求，效果很棒。"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[2].text": {
+      "h": "d40fc055aab2",
+      "t": "OnlyOffice 基本上沒有能正常運作的字元樣式。"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[3].text": {
+      "h": "eebb2b1f859f",
+      "t": "我們幾年前搬離它，因為它處理變化和文件版本追蹤方式有嚴重、且事後看來廣為人知的錯誤，讓我們丟了幾天工作。"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[0].q": {
+      "h": "3701c2a32a7e",
+      "t": "使用 ONLYOFFICE 需要伺服器嗎？"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[0].a": {
+      "h": "5e3d1a29c445",
+      "t": "不需要。桌面應用程式免費，像其他任何應用程式一樣開啟你電腦上的檔案。只有想一起打字時，你才需要伺服器，或它能連接的雲端帳號。"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[0].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "ONLYOFFICE 網站"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[1].q": {
+      "h": "f946ec3c1031",
+      "t": "我能先隱藏編輯，等準備好再給別人看嗎？"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[1].a": {
+      "h": "e7a72ec278f7",
+      "t": "可以，當你們線上一起工作時。快速模式打字時即顯示每個變化。嚴格模式在你保存前把你的變化留給自己。"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[1].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "ONLYOFFICE 網站"
+    },
+    "alt:google-docs:app:genoffice-docs.intro": {
+      "h": "e761a4ec7303",
+      "t": "GenOffice Docs 是你電腦上的免費文字處理器，帶一個編輯文件本身的 AI 助理。"
+    },
+    "alt:google-docs:app:genoffice-docs.slides[0].alt": {
+      "h": "8aa81648c3ad",
+      "t": "GenOffice Docs 中開啟的 Yosemite 旅遊報告"
+    },
+    "alt:google-docs:app:genoffice-docs.slides[1].alt": {
+      "h": "9c98257b6b3f",
+      "t": "GenOffice Docs 中一份帶修訂追蹤和留言的攝影合約"
+    },
+    "alt:google-docs:app:genoffice-docs.slides[2].alt": {
+      "h": "65d679d25062",
+      "t": "同一報告在 GenOffice Docs 中的目錄清單和訪客圖表"
+    },
+    "alt:google-docs:app:genoffice-docs.slides[3].alt": {
+      "h": "0922adb2ea59",
+      "t": "GenOffice Docs 中一份帶寬幅星雲照片的電子報"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.intro": {
+      "h": "3e1ab22d1a5a",
+      "t": "GenOffice Docs 的製作者說，你能叫它的助理重寫一節。它是桌面應用程式，所以你的文件是你電腦上的檔案，不是連結。"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.good[0]": {
+      "h": "332c6d5328eb",
+      "t": "**AI 的編輯像同事的一樣到來。**製作者說，開啟修訂追蹤時，它們會以追蹤變化出現，很像 Docs 中的建議。你接受好的，丟掉其他。"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.good[1]": {
+      "h": "41b6f1e1f1ab",
+      "t": "**由你挑 AI 是誰的。**製作者說，你能以 Genspark 登入、加你自己的 OpenAI、Claude 或 Gemini API 金鑰，或用在你自己電腦上執行的模型。在 Docs 中，它是 Gemini。"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.good[2]": {
+      "h": "e1078e85fab4",
+      "t": "**你可以離線工作。**GenOffice 的製作者說，你能關閉助理，不用帳號編輯你電腦上的檔案。線上助理需要它處理文字的存取權。"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
+      "h": "168b9c0bc942",
+      "t": "**傳 PDF 前檢查抬頭。**幾份聯合國文件用 GenOffice 命令列工具轉換時，失去了抬頭或特殊首頁。"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
+      "h": "6fb046b9c8ea",
+      "t": "**審閱者可能漏掉你的變化。**GenOffice 命令列工具即使開啟追蹤，也把新編輯存成普通文字。"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
+      "h": "a0fcdbd50712",
+      "t": "**你們無法一起在其中寫。**一次一人編輯。助理每次變化前它保留一份副本，但你自己的編輯不保留。"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.q[0].text": {
+      "h": "f219cdd83b84",
+      "t": "MathType 方程式在我用 GenOffice 開啟 Word 文件時顯示空白，雖然在 Microsoft Word 中顯示正確。"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[0].q": {
+      "h": "cde13ffdd9df",
+      "t": "不用 AI 我能用 GenOffice 嗎？"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[0].a": {
+      "h": "2c452a06bad7",
+      "t": "可以。關閉助理，它就是不用帳號或網路連線也能運作的普通文字處理器。"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[0].sources[0]": {
+      "h": "265d95be89ef",
+      "t": "GenOffice 的文件"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[1].q": {
+      "h": "240aabc7d116",
+      "t": "GenOffice 會把我的文件傳去哪裡嗎？"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[1].a": {
+      "h": "6936fb158b3b",
+      "t": "只編輯時不會。當你叫線上助理幫忙，它需要的文字會去那家公司，若你用 Genspark 登入，則透過 Genspark。應用程式還會回報使用方式，不含檔名或內容，你能在設定中關掉。"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[1].sources[0]": {
+      "h": "dd866e756af7",
+      "t": "GenOffice 的隱私說明"
+    },
+    "alt:google-docs:out:libreoffice-writer.action": {
+      "h": "67b61773b481",
+      "t": "前往 LibreOffice Writer"
+    },
+    "alt:google-docs:out:onlyoffice.action": {
+      "h": "e34586d59bf9",
+      "t": "前往 ONLYOFFICE"
+    },
+    "alt:google-docs:out:genoffice-docs.action": {
+      "h": "561085927273",
+      "t": "GitHub 上的 GenOffice"
+    },
+    "alt:google-docs:compat.heading": {
+      "h": "e631d61e0afa",
+      "t": "草稿能移到你電腦上的檔案嗎？"
+    },
+    "alt:google-docs:compat.body": {
+      "h": "d7566a203a9d",
+      "t": "**先處理留言和建議。**它們在下載時帶過去得多好，我們尚未測試。"
+    },
+    "alt:google-docs:compat.evidence": {
+      "h": "284631ccd89c",
+      "t": "Google 談下載文件"
+    },
+    "alt:google-docs:compat.table.takeaway": {
+      "h": "c7511d3594cc",
+      "t": "把文件下載為 Word 檔案，檢查副本後再刪 Google 原始檔。"
+    },
+    "alt:google-docs:compat.table.caption": {
+      "h": "3decc57efda7",
+      "t": "計數來自用每款應用程式命令列工具轉換的 22 個已發布 Word 檔案：GenOffice Docs 完成了 21 個，其他完成了全部 22 個。Get 安裝的是 WordCraft 網頁版，它不在那次計數中。"
+    },
+    "alt:google-docs:compat.table.col[0]": {
+      "h": "55b63de0d742",
+      "t": "Word 檔案 (.docx)"
+    },
+    "alt:google-docs:compat.table.col[1]": {
+      "h": "fddb6e7bd4a7",
+      "t": "修訂追蹤"
+    },
+    "alt:google-docs:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "預期結果"
+    },
+    "alt:google-docs:compat.table.row[0].c[0]": {
+      "h": "e55ce6468643",
+      "t": "開啟 .docx"
+    },
+    "alt:google-docs:compat.table.row[0].c[1]": {
+      "h": "e3b531982922",
+      "t": "逐一接受或拒絕"
+    },
+    "alt:google-docs:compat.table.row[0].c[2]": {
+      "h": "398178f3c167",
+      "t": "網頁版把一份短文件存為 .docx，但試匯出同份文件到 PDF 時什麼都沒做。"
+    },
+    "alt:google-docs:compat.table.row[1].c[0]": {
+      "h": "e55ce6468643",
+      "t": "開啟 .docx"
+    },
+    "alt:google-docs:compat.table.row[1].c[1]": {
+      "h": "e3b531982922",
+      "t": "逐一接受或拒絕"
+    },
+    "alt:google-docs:compat.table.row[1].c[2]": {
+      "h": "c36cc6407381",
+      "t": "你來回傳副本。兩個人無法同時在一份文件中打字。"
+    },
+    "alt:google-docs:compat.table.row[2].c[0]": {
+      "h": "e55ce6468643",
+      "t": "開啟 .docx"
+    },
+    "alt:google-docs:compat.table.row[2].c[1]": {
+      "h": "e3b531982922",
+      "t": "逐一接受或拒絕"
+    },
+    "alt:google-docs:compat.table.row[2].c[2]": {
+      "h": "f3067e438f4f",
+      "t": "一起打字需要它的雲端服務或你自己的伺服器。"
+    },
+    "alt:google-docs:compat.table.row[3].c[0]": {
+      "h": "e55ce6468643",
+      "t": "開啟 .docx"
+    },
+    "alt:google-docs:compat.table.row[3].c[1]": {
+      "h": "4fd0f1bec1c4",
+      "t": "可能漏掉新編輯"
+    },
+    "alt:google-docs:compat.table.row[3].c[2]": {
+      "h": "3cba3ea36612",
+      "t": "你可以接受或拒絕修訂追蹤。命令列工具即使開啟追蹤，也把新編輯存成普通文字。"
+    },
+    "alt:google-docs:cred[0].text": {
+      "h": "86ea9fa7d2af",
+      "t": "Google Docs 圖片：只有部分付費方案有視訊通話。"
+    },
+    "orig:google-docs:plans": {
+      "h": "d8a35e160948",
+      "t": "Google Docs 用 Google 帳號免費。Gemini 等部分功能需要付費方案，它也涵蓋 Google 其他工作應用程式。已於 2026 年 12 月查核。"
+    },
+    "orig:google-docs:guideLink": {
+      "h": "5841f64642e9",
+      "t": "比較免費 Google Docs 替代品"
+    },
+    "orig:google-docs:win.alt": {
+      "h": "3d60dfe020c5",
+      "t": "Google Docs 頁面旁邊是 Pages 和 Pageless 的選擇"
+    },
+    "orig:google-docs:slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "Google Docs 頁面旁邊是 Pages 和 Pageless 的選擇"
+    },
+    "orig:google-docs:slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "視訊通話期間一份 Google Docs 文件中的兩個命名游標"
+    },
+    "orig:google-docs:slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "只有部分付費方案有視訊通話。"
+    },
+    "orig:google-docs:slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "Google Docs 中指派給隊友的一則留言"
+    },
+    "orig:google-docs:slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "Google Docs 文件先前版本按作者列出"
+    },
+    "orig:google-docs:slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "Google Docs 的分享視窗，含檢視者、留言者和編輯者角色"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.heading": {
+      "h": "f45c5a59f5eb",
+      "t": "搬論文時能保留引用嗎？"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.body": {
+      "h": "1b2daf55dd54",
+      "t": "**先確認你用哪款參考管理器。**WordCraft 的文件列出支援 Zotero，排除 EndNote 和 Mendeley。WordCraft 能從標題建立目錄清單並為註腳編號。一位閱覽者回報一本書圖表太多無法開啟，所以請用圖片在位試一章。"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
+      "h": "d981cd7d2dcb",
+      "t": "WordCraft 中一份報告的第一頁，帶一張寬照片和三個關鍵圖。"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
+      "h": "d90bd13847fb",
+      "t": "WordCraft 中一篇帶兩個方程式和一張表的短科學論文。"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
+      "h": "2916797175d1",
+      "t": ". See the "
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
+      "h": "51e1e20a39d7",
+      "t": "report about the book with figures"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "cmp:google-docs:takeaway": {
+      "h": "2a74d645dc58",
+      "t": "**看你是否獨自寫作。**獨自時，長篇選 LibreOffice Writer，Word 風格頁面選 WordCraft。一起寫時，選 ONLYOFFICE，連接到雲端服務或你自己的伺服器。**若你大多和他人一起寫，留在 Google Docs。**"
+    },
+    "cmp:google-docs:method": {
+      "h": "5f2e593ea1fc",
+      "t": "比較行和頁面斷點時，我們用四款替代品各自的命令列工具試了 22 個已發布 Word 檔案。GenOffice Docs 完成 21 個，其他完成全部 22 個。WordCraft 我們在 Mac 上用 0.21.0 版命令列工具。Agent-Native 安裝 WordCraft 網頁版，我們沒有讓它通過那 22 檔案檢查。它的 Export 選單我們另外測試了。WordCraft Mac 應用程式 0.21.0 版中我們也把一份短文件匯出到 PDF。編輯和保存方面，我們用了 ONLYOFFICE 自己的視窗、一個不在視窗開啟下執行 LibreOffice Writer 的腳本，以及 WordCraft 和 GenOffice Docs 的命令列工具。ONLYOFFICE 一起寫或 GenOffice Docs 的 AI 助理我們沒有試。Google Docs 方面我們依賴 Google 自己的文件和人們的回報。\n\n當報告專門討論一款編輯器或評估它獨有的功能時，我們才計入該編輯器。一般談辦公套件的留言不計。GenOffice Docs 我們找到 13 份第一手報告。評定使用者回饋需要 40 份，所以它的整體分數依其他已評定類別。\n\n一個 Gemini 模型協助整理此頁的使用者評論。它的製作者 Google 也是 Google Docs 的製作者。\n\nGoogle Docs 是 Google LLC 的商標。本指南未獲 Google 背書或與其有任何關聯。"
+    },
+    "cmp:google-docs:row:spelling-and-grammar.note": {
+      "h": "246e7d0e6826",
+      "t": "五款都檢查拼字。Google Docs 也檢查文法。WordCraft 為幾種語言有較簡單的文法規則。文法方面 LibreOffice Writer 能開啟 LanguageTool，ONLYOFFICE 有免費 LanguageTool 外掛，GenOffice Docs 使用其 AI 助理。"
+    },
+    "cmp:google-docs:row:styles.note": {
+      "h": "1941f3162f8e",
+      "t": "五款都能在整份文件中給標題換樣式。Google Docs 用其內建標題和標題來做。"
+    },
+    "cmp:google-docs:row:live-coauthoring.note": {
+      "h": "7da7d9f1e57c",
+      "t": "Google Docs 讓每個人在同一份文件中打字。ONLYOFFICE 透過其雲端或你自己的伺服器提供這點，不是只靠免費桌面應用程式。WordCraft、LibreOffice Writer 和 GenOffice Docs 中，你來回傳檔案。"
+    },
+    "cmp:google-docs:row:comments.note": {
+      "h": "8e589a0de871",
+      "t": "五款都顯示文字旁誰說了什麼。"
+    },
+    "cmp:google-docs:row:tracked-changes.note": {
+      "h": "6b794dd167ec",
+      "t": "Google Docs 稱它們為建議。其他四款使用 Word 式修訂追蹤。五款都能逐一接受或拒絕。"
+    },
+    "cmp:google-docs:row:tables.note": {
+      "h": "d2b68666bb3e",
+      "t": "五款都能為標題合併儲存格。"
+    },
+    "cmp:google-docs:row:find-and-replace.note": {
+      "h": "990ae175388d",
+      "t": "五款都能在整份文件中取代一個詞。"
+    },
+    "cmp:google-docs:row:pictures.note": {
+      "h": "5a71a3286497",
+      "t": "五款都能選文字如何繞圖片流動。Google Docs 需要帶頁面的文件，不是無頁面的。"
+    },
+    "cmp:google-docs:row:word-files.note": {
+      "h": "c931dd352a39",
+      "t": "五款都能編輯 Word 檔案並保持它是 Word 檔案。Google Docs 也能把它轉成自己的格式。"
+    },
+    "cmp:google-docs:row:pdf-export.note": {
+      "h": "9395d3dc5c7d",
+      "t": "WordCraft 的 Mac 應用程式把一份短文件匯出到 PDF。網頁版把同一份文件存為 .docx，但試匯出到 PDF 時什麼都沒做。GenOffice Docs 的 PDF 來自其命令列工具。"
+    },
+    "cmp:google-docs:row:headers-and-footers.note": {
+      "h": "9b8d1a3123c6",
+      "t": "五款都支援頁首和頁尾。LibreOffice Writer 透過頁面樣式處理不同的首頁。"
+    },
+    "cmp:google-docs:row:contents-list.note": {
+      "h": "b7247395d428",
+      "t": "五款都從你的標題建立清單並可刷新它。"
+    },
+    "cmp:google-docs:row:page-breaks-and-margins.note": {
+      "h": "2a397d063294",
+      "t": "五款都能開始新頁面並設定邊距。"
+    },
+    "cmp:google-docs:row:multilevel-lists.note": {
+      "h": "9f388c0ed8ef",
+      "t": "五款都能巢狀編號項目。從 Google Docs 下載 Word 檔案時編號帶過去得如何，我們尚未測試。"
+    },
+    "cmp:google-docs:row:footnotes.note": {
+      "h": "1717ee960c1a",
+      "t": "五款都幫你為註腳編號。"
+    },
+    "cmp:google-docs:row:columns.note": {
+      "h": "6d2c86c31aed",
+      "t": "五款都能像電子報一樣以欄排文字。"
+    },
+    "cmp:google-docs:row:compare-drafts.note": {
+      "h": "86b4162fd4a2",
+      "t": "當有人編輯副本而不建議修改時很有用。WordCraft 桌面應用程式能做到這點。Agent-Native 版無法開啟第二個檔案比較。"
+    },
+    "cmp:google-docs:row:version-history.note": {
+      "h": "e215543a6420",
+      "t": "Google Docs 為你保留先前版本。LibreOffice Writer 在你要求時在文件內保存版本。ONLYOFFICE 為線上儲存文件保留它們。GenOffice Docs 在助理每次變化前保留一份副本。WordCraft 在你關閉文件後不保留版本，所以存有日期副本並比較它們。"
+    },
+    "cmp:google-docs:row:document-translation.note": {
+      "h": "a1af14613bba",
+      "t": "Google Docs 能翻譯一份文件。ONLYOFFICE 的免費外掛翻譯你選取的文字。它的說明說連接 AI 後也能翻譯整份文件。GenOffice Docs 能透過其助理翻譯選取或整份文件。LibreOffice Writer 中免費 LibreThinker 擴充能翻譯選取或整篇文字，但全翻會失去格式。WordCraft 不能。"
+    },
+    "cmp:google-docs:row:dictation.note": {
+      "h": "fbad948472d9",
+      "t": "Google Docs 內建語音輸入。ONLYOFFICE 有在 Chrome 網頁版中可用、桌面應用程式不可用的外掛。WordCraft 尚不支援口述，雖然你電腦自己的口述可能在其中可用。GenOffice Docs 為其助理列出實驗性語音命令，但沒有語音打字。Mac 上 LibreOffice Writer 有選單項目用 Mac 自己的口述。"
+    },
+    "cmp:google-docs:row:mail-merge.note": {
+      "h": "e10668a75fbf",
+      "t": "LibreOffice Writer 能列印或寄合併信件。WordCraft 和 GenOffice Docs 建立信件但不傳送。Google Docs 沒有自己的郵件合併，但其他公司的附加元件能從文件製作合併信件。Gmail 在部分付費 Workspace 方案上能寄合併電子郵件。ONLYOFFICE 為線上儲存文件提供郵件合併，不是你電腦上的檔案。"
+    },
+    "cmp:google-docs:row:citations.note": {
+      "h": "390deb2a50ff",
+      "t": "Google Docs、WordCraft 和 LibreOffice Writer 內建引用工具。ONLYOFFICE 依賴 Zotero 或 Mendeley 外掛。GenOffice Docs 可搭配 Zotero。"
+    },
+    "cmp:google-docs:row:equations.note": {
+      "h": "5752555f00b2",
+      "t": "五款都有方程式編輯器。GenOffice Docs 開啟 Word 的方程式，但請檢查符號。我們的研究論文中，一個 y 上方的橫線放錯了位置。"
+    },
+    "cmp:google-docs:row:ai-writing-help.note": {
+      "h": "1d92e9c684fb",
+      "t": "Google Docs 中的 Gemini 需要符合資格的 Google Workspace 或 Google AI 方案。ONLYOFFICE 需要你自己連接的 AI 服務或自己電腦上的模型。GenOffice Docs 讓你以 Genspark 登入或連接其他 AI。部分服務按使用收費。LibreOffice Writer 的免費 LibreThinker 擴充包含你不用連接自己模型也能用的 AI 助理。WordCraft 沒有自己的，但你能以一些技術設定連接 Claude 等外部助理。"
+    },
+    "cmp:google-docs:row:offline-writing.note": {
+      "h": "0b0861dc1517",
+      "t": "Google Docs 離線工作需要 Chrome 或 Edge，你在失去連線前要開啟它。其他四款都裝在你電腦上。"
+    },
+    "cmp:google-docs:row:works-without-an-account.note": {
+      "h": "764ed270b282",
+      "t": "Google Docs 建立文件需要 Google 帳號。四款桌面應用程式不用帳號也能開啟和保存檔案。GenOffice Docs 只有助理需要 AI 帳號。"
+    },
+    "cmp:google-docs:fb[0].love": {
+      "h": "f34f141b6132",
+      "t": "**一起寫作。**有人偏好它的留言和即時編輯勝過 Word。另一個人喜歡不用來回傳檔案。"
+    },
+    "cmp:google-docs:fb[0].miss": {
+      "h": "a234b9b5c3b3",
+      "t": "**保留格式。**有人稱那是「a huge pain」。"
+    },
+    "cmp:google-docs:fb[0].q[0].text": {
+      "h": "c5b81f817644",
+      "t": "我越來越喜歡 Google Docs 的留言和即時編輯功能，勝過 Word。"
+    },
+    "cmp:google-docs:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-docs:fb[0].q[1].text": {
+      "h": "829888c78ae8",
+      "t": "不再來回傳檔案。"
+    },
+    "cmp:google-docs:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-docs:fb[0].q[2].text": {
+      "h": "a7b12fccc29c",
+      "t": "若你在乎保留格式，那是個大麻煩。"
+    },
+    "cmp:google-docs:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:google-docs:fb[1].love": {
+      "h": "eed55aa4110b",
+      "t": "有人說 WordCraft **還沒讓他們當機**，並估計已有 90% 功能。"
+    },
+    "cmp:google-docs:fb[1].miss": {
+      "h": "5989982aa5b1",
+      "t": "一位 Mac 使用者說 WordCraft 在把一行改成標題時**當機了**。"
+    },
+    "cmp:google-docs:fb[1].q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "還沒讓我當機，而且 90% 功能已經在了。"
+    },
+    "cmp:google-docs:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[1].q[1].text": {
+      "h": "6957e91690f6",
+      "t": "我一直在用套件中其他款和 PhotoCraft、WordCraft，老實說還沒發現它們缺的功能。"
+    },
+    "cmp:google-docs:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[1].q[2].text": {
+      "h": "69a34715d60f",
+      "t": "把文字改成標題直接讓我的 M4 MacBook 當機"
+    },
+    "cmp:google-docs:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[2].love": {
+      "h": "6a9c66b66505",
+      "t": "兩個人讚美 LibreOffice Writer 的**長篇工作**：一位寫小說，一位寫整本學位論文。另一個人**跟 Word 使用者交換檔案**，很少有問題。"
+    },
+    "cmp:google-docs:fb[2].miss": {
+      "h": "cba560d69a6e",
+      "t": "幾個人跟 Word **交換檔案**有麻煩。一人說他們的 Word 檔案在 LibreOffice 中看起來仍不同。一家小家庭企業因文件對不齊而切回去。Mac App Store 副本 $8.99。LibreOffice 自己網站的下載免費。"
+    },
+    "cmp:google-docs:fb[2].q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "在 Writer 中寫小說是種享受。"
+    },
+    "cmp:google-docs:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-docs:fb[2].q[1].text": {
+      "h": "8f6d8c97adc1",
+      "t": "我整本學位論文都在 LibreOffice Writer 中寫完，一點問題沒有。"
+    },
+    "cmp:google-docs:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[2].q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "絕大多數情況下，我能用它跟用 Word 的人交換文件而無問題。"
+    },
+    "cmp:google-docs:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[2].q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "…當既有文件視覺上對不齊時，他們不得不切回去。"
+    },
+    "cmp:google-docs:fb[2].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-docs:fb[3].love": {
+      "h": "d58e0b0e432b",
+      "t": "人們喜歡**它如何處理 Word 檔案**和你們能如何一起寫。"
+    },
+    "cmp:google-docs:fb[3].miss": {
+      "h": "70cd1c124d40",
+      "t": "有人幾年前因**丟了幾天工作**而離開。"
+    },
+    "cmp:google-docs:fb[3].q[0].text": {
+      "h": "6f61e63a9cee",
+      "t": "我像「my resume」那樣的東西在 word 和 onlyoffice 都編輯，沒看到格式差異。"
+    },
+    "cmp:google-docs:fb[3].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[3].q[1].text": {
+      "h": "44a15da058ba",
+      "t": "我過去一年用 OnlyOffice 滿足協作寫作需求，效果很棒。"
+    },
+    "cmp:google-docs:fb[3].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-docs:fb[3].q[2].text": {
+      "h": "8d77fec3d3a8",
+      "t": "我們幾年前搬離它，因為丟了幾天工作"
+    },
+    "cmp:google-docs:fb[3].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[4].miss": {
+      "h": "0525b877ef54",
+      "t": "一位閱覽者看到把舊 .doc 轉成 .docx 時**頁首和頁尾移位**。"
+    },
+    "cmp:google-docs:fb[4].q[0].text": {
+      "h": "d578361c59a0",
+      "t": "轉換經常弄壞版面（表格寬度、頁面設定、字型、頁首和頁尾漂移）"
+    },
+    "cmp:google-docs:fb[4].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:google-docs:qa[0][0]": {
+      "h": "30b49f83f7a5",
+      "t": "Google Docs 最好的免費替代品是什麼？"
+    },
+    "cmp:google-docs:qa[0][1]": {
+      "h": "cb78deb9e68b",
+      "t": "**看你是否獨自寫作。**獨自時，長篇選 LibreOffice Writer，Word 風格頁面選 WordCraft。一起寫時，選 ONLYOFFICE，連接到雲端服務或你自己的伺服器。"
+    },
+    "cmp:google-docs:qa[0][2]": {
+      "h": "b7173fd4e18a",
+      "t": "ONLYOFFICE 如何一起編輯"
+    },
+    "cmp:google-docs:qa[1][0]": {
+      "h": "65c86b482062",
+      "t": "我能把我的文件帶走嗎？"
+    },
+    "cmp:google-docs:qa[1][1]": {
+      "h": "f9829b5e50d7",
+      "t": "**可以。Google Docs 能把文件下載為 Word 檔案**，四款應用程式都能開啟那些。要一次搬全部，Google Takeout 能匯出你的整個 Drive。先處理未決留言和建議，因為它們帶過去得多好我們尚未測試。"
+    },
+    "cmp:google-docs:qa[1][2]": {
+      "h": "834ccb921cb1",
+      "t": "匯出你的 Google 資料"
+    },
+    "cmp:google-docs:qa[2][0]": {
+      "h": "2267652a901b",
+      "t": "離開瀏覽器我會失去什麼？"
+    },
+    "cmp:google-docs:qa[2][1]": {
+      "h": "bb4217b88ac4",
+      "t": "**那個一直都在的副本。**Google Docs 在你登入的任何電腦或手機上開啟你的文件，並在你打字時保存。有了 WordCraft、LibreOffice Writer、ONLYOFFICE 或 GenOffice Docs，檔案在你電腦上，備份它和在裝置間搬它由你自己負責。"
+    },
+    "cmp:google-docs:qa[2][2]": {
+      "h": "f29e3ff575b9",
+      "t": "Google Docs 在哪裡運作"
+    },
+    "cmp:google-docs:qa[3][0]": {
+      "h": "ff44a4bd7e31",
+      "t": "我能離線工作嗎？"
+    },
+    "cmp:google-docs:qa[3][1]": {
+      "h": "43ba7fcc090e",
+      "t": "**WordCraft、LibreOffice Writer、ONLYOFFICE 和 GenOffice Docs 都能離線工作。**Google Docs 在 Chrome 或 Edge 中也可以，一旦你開啟離線存取。"
+    },
+    "cmp:google-docs:qa[3][2]": {
+      "h": "2ee977ce06e8",
+      "t": "設定 Google Docs 離線使用"
+    },
+    "cmp:google-docs:qa[4][0]": {
+      "h": "c4c0b79856bc",
+      "t": "誰該留在 Google Docs？"
+    },
+    "cmp:google-docs:qa[4][1]": {
+      "h": "5229978e74c1",
+      "t": "**若你大多跟他人一起寫，留在 Google Docs。**四款桌面應用程式都沒有讓共用草稿這麼容易。"
+    },
+    "cmp:google-docs:qa[4][2]": {
+      "h": "b3f39a11a93e",
+      "t": "Google Docs 包含什麼"
+    },
+    "gr:alternatives/google-docs:GenOffice Docs:Compatibility.s": {
+      "h": "81dca15370a6",
+      "t": "第一次測試中，我們分不出差異來自應用程式還是取代字型。第二次測試在設定階段停下，還沒來得及檢查字型或給檔案評分。"
+    },
+    "gr:alternatives/google-docs:GenOffice Docs:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
+      "h": "b3a46b9ce833",
+      "t": "我們還沒有就此對這些編輯器和 Google Docs 計時。"
+    },
+    "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
+      "h": "81dca15370a6",
+      "t": "第一次測試中，我們分不出差異來自應用程式還是取代字型。第二次測試在設定階段停下，還沒來得及檢查字型或給檔案評分。"
+    },
+    "gr:alternatives/google-docs:Google Docs:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/google-docs:Google Docs:Development.s": {
+      "h": "8cdf31fc3d95",
+      "t": "我們無法從 Google 的公告核實網頁上 Google Docs 更新的每個月。"
+    },
+    "gr:alternatives/google-docs:Google Docs:Development.st": {
+      "h": "5f1009f86533",
+      "t": "無公開紀錄"
+    },
+    "gr:alternatives/google-docs:Google Docs:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "我們還沒有對這些應用程式計時。"
+    },
+    "gr:alternatives/google-docs:Google Docs:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/google-docs:LibreOffice Writer:Compatibility.s": {
+      "h": "81dca15370a6",
+      "t": "第一次測試中，我們分不出差異來自應用程式還是取代字型。第二次測試在設定階段停下，還沒來得及檢查字型或給檔案評分。"
+    },
+    "gr:alternatives/google-docs:LibreOffice Writer:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/google-docs:LibreOffice Writer:Performance.s": {
+      "h": "b3a46b9ce833",
+      "t": "我們還沒有就此對這些編輯器和 Google Docs 計時。"
+    },
+    "gr:alternatives/google-docs:LibreOffice Writer:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.s": {
+      "h": "81dca15370a6",
+      "t": "第一次測試中，我們分不出差異來自應用程式還是取代字型。第二次測試在設定階段停下，還沒來得及檢查字型或給檔案評分。"
+    },
+    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Performance.s": {
+      "h": "b3a46b9ce833",
+      "t": "我們還沒有就此對這些編輯器和 Google Docs 計時。"
+    },
+    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/google-docs:WordCraft:Compatibility.s": {
+      "h": "81dca15370a6",
+      "t": "第一次測試中，我們分不出差異來自應用程式還是取代字型。第二次測試在設定階段停下，還沒來得及檢查字型或給檔案評分。"
+    },
+    "gr:alternatives/google-docs:WordCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/google-docs:WordCraft:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "我們還沒有對這些應用程式計時。"
+    },
+    "gr:alternatives/google-docs:WordCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    }
+  }
+}

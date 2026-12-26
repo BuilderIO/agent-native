@@ -1,0 +1,748 @@
+{
+  "units": {
+    "alt:pitch:lead": {
+      "h": "44a18eddf251",
+      "t": "**どのスライドを誰が読んだかまでフォローアップするなら、Pitch に支払う価値があります。** DeckCraft はそれを教えてくれず、**Open Slide** でも確認できませんでしたが、どちらも無料です。**DeckCraft** は PowerPoint ファイルに留まり、Open Slide はデッキを自サイトで公開します。"
+    },
+    "alt:pitch:overview": {
+      "h": "232d44e3f0ee",
+      "t": "**DeckCraft** は、手元の PowerPoint デッキで作業し続けたい人向けです。**Open Slide** はすでに AI コーディングエージェントと作業していて、デッキを自分で保つファイルとして欲しい人向けです。"
+    },
+    "alt:pitch:orig.intro": {
+      "h": "bcc60709f7f5",
+      "t": "Pitch は、デッキを投資家、クライアント、パートナーに送るチーム向けのオンラインプレゼンテーションアプリです。"
+    },
+    "alt:pitch:orig.slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Mac 版 Pitch の NASA の銀河スライド。左にサムネイル、スライドの周りにいくつかのツールがあります。"
+    },
+    "alt:pitch:orig.slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "Pitch で選択された銀河スライドのタイトル。その上に小さなテキストツールバーがあります。"
+    },
+    "alt:pitch:orig.rev.intro": {
+      "h": "307ae7018b5f",
+      "t": "Pitch はすでにデザイン済みに見えるテンプレートで開くため、チームはそれを埋めることに時間を使い、その後リンクを送ります。"
+    },
+    "alt:pitch:orig.rev.good[0]": {
+      "h": "e8e03c252547",
+      "t": "**醜いスライドを作るのは難しいです。** できあいのスライド、グラフ、表が悪い選択から導いてくれる点が好きな人がいます。"
+    },
+    "alt:pitch:orig.rev.good[1]": {
+      "h": "8b93108b4f23",
+      "t": "**1人が全員の見た目を設定できます。** フォントと色を1回固定すれば、残りのチームは何も再デザインせずに書けます。"
+    },
+    "alt:pitch:orig.rev.good[2]": {
+      "h": "f2489a453800",
+      "t": "**送信ボタンを押した後の様子が分かります。** Team プラン以上では訪問数と各スライドに費やした時間が表示されるため、フォローアップでどのページを取り上げるか分かります。"
+    },
+    "alt:pitch:orig.rev.bad[0]": {
+      "h": "6eb56b9fa880",
+      "t": "**2人になった途端に料金が跳ね上がります。** Plus は1人をカバーします。2人に PowerPoint エクスポートや自前のフォントが必要なら Team で、米国では年払いで1人あたり月額 $19 です。"
+    },
+    "alt:pitch:orig.rev.bad[1]": {
+      "h": "315501c27928",
+      "t": "**スマートフォンはレビュー用で、作る用ではありません。** コメントやノートの変更、デッキの再生はできますが、スライドの作成や編集はできません。"
+    },
+    "alt:pitch:orig.rev.q[0].text": {
+      "h": "63dfbe022b47",
+      "t": "Pitch はまさに私が必要としていたものだった：プレゼンテーションで悪い判断をしないよう、定義済みのスライド、グラフ、表のセット"
+    },
+    "alt:pitch:orig.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News、2020年"
+    },
+    "alt:pitch:orig.rev.q[1].text": {
+      "h": "b633f6f4e638",
+      "t": "Pitch に入るとデフォルトで美しいスライドが用意されていて、美しくするのが簡単なため作業するのが楽しいです。"
+    },
+    "alt:pitch:orig.rev.q[1].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News、2020年"
+    },
+    "alt:pitch:orig.rev.link": {
+      "h": "87fbe1620b49",
+      "t": "Pitch にアクセス"
+    },
+    "alt:pitch:orig.rev.qa[0].q": {
+      "h": "b1d615a80587",
+      "t": "離れる場合、デッキを Pitch から持ち出せますか？"
+    },
+    "alt:pitch:orig.rev.qa[0].a": {
+      "h": "5ca2eb1d6d01",
+      "t": "**はい。1つずつです。** PDF はすべてのプランで機能します。無料プランでは小さな透かしが付きます。PowerPoint には有料プランが必要なため、自分のプランに含まれるか確認してください。アニメーションは失われ、アップロードした動画は静止画になります。"
+    },
+    "alt:pitch:orig.rev.qa[0].sources[0]": {
+      "h": "e5e40c55ae95",
+      "t": "PDF エクスポートに関する Pitch"
+    },
+    "alt:pitch:orig.rev.qa[0].sources[1]": {
+      "h": "474e44d79d78",
+      "t": "PowerPoint エクスポートに関する Pitch"
+    },
+    "alt:pitch:orig.rev.qa[1].q": {
+      "h": "203402c46e90",
+      "t": "スマートフォンで Pitch デッキを編集できますか？"
+    },
+    "alt:pitch:orig.rev.qa[1].a": {
+      "h": "6570d7a16a81",
+      "t": "**いいえ。スマートフォンアプリではできません。** コメント、スピーカーノート、デッキの再生向けです。"
+    },
+    "alt:pitch:orig.rev.qa[1].sources[0]": {
+      "h": "2e1d1dae8e41",
+      "t": "スマートフォンアプリに関する Pitch"
+    },
+    "alt:pitch:orig.rev.qa[2].q": {
+      "h": "778175a339cc",
+      "t": "PowerPoint デッキは Pitch に綺麗に取り込まれますか？"
+    },
+    "alt:pitch:orig.rev.qa[2].a": {
+      "h": "9909d77d1e4a",
+      "t": "**ワイドスクリーンのデッキでも写真を確認してください。** Pitch は私たちの NASA の表紙から望遠鏡の写真を落とし、背景を黒からクリーム色に変えました。Pitch はアニメーションや埋め込み動画も引き継がれないと警告しています。"
+    },
+    "alt:pitch:orig.rev.qa[2].sources[0]": {
+      "h": "87704a6dc0f3",
+      "t": "取り込みに関する Pitch"
+    },
+    "alt:pitch:app:deckcraft.intro": {
+      "h": "199585dd64b1",
+      "t": "ここの写真は Mac 版 DeckCraft です。Get はウェブ版をインストールしますが、それはコンピュータにインストールされたフォントを使えません。会社のテンプレートに合わせる必要があるなら重要です。"
+    },
+    "alt:pitch:app:deckcraft.slides[0].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft で開いた旅行スライドショー。左にサムネイル、中央にタイトルスライドがあります。"
+    },
+    "alt:pitch:app:deckcraft.slides[1].alt": {
+      "h": "781b4750a7c8",
+      "t": "DeckCraft の NASA スライドで選択されたテキストボックスです。"
+    },
+    "alt:pitch:app:deckcraft.rev.good[0]": {
+      "h": "22c692b399f9",
+      "t": "**PowerPoint ユーザーはすぐに始められます。** 見出しをクリックしてスライド上で編集し、削除せずにスライドを非表示にし、デッキにコメントを残せます。PowerPoint のとおりです。"
+    },
+    "alt:pitch:app:deckcraft.rev.good[1]": {
+      "h": "b1a5fc91b313",
+      "t": "**PowerPoint ファイルは無料です。** DeckCraft は PPTX ファイルを無料で開いて保存します。一方 Pitch では PowerPoint エクスポートに有料プランが必要です。"
+    },
+    "alt:pitch:app:deckcraft.rev.good[2]": {
+      "h": "f1607df6e68c",
+      "t": "**アカウントも組み込み AI もありません。** デスクトップアプリはあなたのコンピュータで動作し、望めば AI エージェントを接続できます。"
+    },
+    "alt:pitch:app:deckcraft.rev.bad[0]": {
+      "h": "e9851250f79b",
+      "t": "**誰がデッキを読んだか分かりません。** ホストされたリンクがないため、ファイルか PDF を送ります。それが Pitch から諦める最大のものです。"
+    },
+    "alt:pitch:app:deckcraft.rev.bad[1]": {
+      "h": "9ef82807889c",
+      "t": "**チームメイトはファイルを交代します。** DeckCraft にはまだリアルタイム編集がありません。ただし作成者は取り組んでいます。"
+    },
+    "alt:pitch:app:deckcraft.rev.bad[2]": {
+      "h": "d32ad48eba7c",
+      "t": "**アルファソフトのため、発表をリハーサルしてください。** 共有画面に非公開ノートが見えたと報告する人がいます。"
+    },
+    "alt:pitch:app:deckcraft.rev.q[0].text": {
+      "h": "c7f7d2c68726",
+      "t": "そして pptx ファイルを開くのはずっと優れています…"
+    },
+    "alt:pitch:app:deckcraft.rev.q[0].source": {
+      "h": "e3a25ff8673c",
+      "t": "Hacker News、2026年、DeckCraft と LibreOffice と OnlyOffice の比較"
+    },
+    "alt:pitch:app:deckcraft.rev.q[1].text": {
+      "h": "3bcb447be743",
+      "t": "切り替えが途切れ途切れで、遅延があり、想定より滑らかではありません。"
+    },
+    "alt:pitch:app:deckcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub、2026年（数には含まれません）"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].q": {
+      "h": "e5bf055aff2a",
+      "t": "Pitch で作ったデッキを DeckCraft で開けますか？"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].a": {
+      "h": "2055d962fca1",
+      "t": "**まず Pitch から PowerPoint ファイルとしてエクスポートし、それを開いてください。** Pitch からエクスポートしたデッキは試していないため、コピーを確認するまで元のファイルを保ってください。"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].sources[0]": {
+      "h": "474e44d79d78",
+      "t": "PowerPoint エクスポートに関する Pitch"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].sources[1]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft のドキュメント"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].q": {
+      "h": "6e6b84e7c6b7",
+      "t": "DeckCraft がない人でもデッキを見られますか？"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].a": {
+      "h": "e5f1933260f3",
+      "t": "**PDF か PowerPoint ファイルを送ってください。** DeckCraft はデッキをウェブページとして公開できません。Open Slide はでき、自分でホストしたい場合に適します。"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].sources[0]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft のドキュメント"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].sources[1]": {
+      "h": "0f6a096e17e0",
+      "t": "DeckCraft の HTML エクスポートのリクエスト"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].q": {
+      "h": "88378a7d69cf",
+      "t": "Claude や ChatGPT は DeckCraft でデッキを作れますか？"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].a": {
+      "h": "bce8ff025339",
+      "t": "**接続すれば外部エージェントが作れます。** DeckCraft の作成者によれば、AI エージェントは MCP（AI を他のアプリに接続する共通の方法）を通じてすべてのボタンを使えます。組み込みアシスタントはありません。"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].sources[0]": {
+      "h": "68ffa80d5725",
+      "t": "エージェント、CLI、MCP に関する DeckCraft"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].q": {
+      "h": "1429b6e233ef",
+      "t": "発表するとき、スピーカーノートはどこに現れますか？"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].a": {
+      "h": "23e24feddf60",
+      "t": "**別ウィンドウの発表者ウィンドウに現れます。** 自分の画面では開かない場合があるため、何か共有する前に場所を確認してください。"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].sources[0]": {
+      "h": "1d6fe63af28a",
+      "t": "発表者ビューに関する DeckCraft"
+    },
+    "alt:pitch:app:openslide.intro": {
+      "h": "b3a999706eb5",
+      "t": "Open Slide は無料のブラウザスライドエディタで、そのターミナル版では AI エージェントがスライドをコードとして書けます。"
+    },
+    "alt:pitch:app:openslide.slides[0].alt": {
+      "h": "09c90eec24aa",
+      "t": "架空の Product Launch Brief デッキを表示した Open Slide。スライド2をクリックするとトラクションスライドが開き、その後スライド1をクリックすると表紙に戻ります。"
+    },
+    "alt:pitch:app:openslide.slides[0].clip.alt": {
+      "h": "09c90eec24aa",
+      "t": "架空の Product Launch Brief デッキを表示した Open Slide。スライド2をクリックするとトラクションスライドが開き、その後スライド1をクリックすると表紙に戻ります。"
+    },
+    "alt:pitch:app:openslide.slides[1].alt": {
+      "h": "58423fb03528",
+      "t": "組み込みの Product Launch Brief サンプルデッキを表示した Open Slide。［Notes］バーを開くとスライド1のスピーカーノートが表示され、末尾に Ship Feb 18. を追加し、その追加を削除し、［Notes］パネルを閉じます。"
+    },
+    "alt:pitch:app:openslide.slides[1].clip.alt": {
+      "h": "58423fb03528",
+      "t": "組み込みの Product Launch Brief サンプルデッキを表示した Open Slide。［Notes］バーを開くとスライド1のスピーカーノートが表示され、末尾に Ship Feb 18. を追加し、その追加を削除し、［Notes］パネルを閉じます。"
+    },
+    "alt:pitch:app:openslide.slides[2].alt": {
+      "h": "7547d97f1714",
+      "t": "Open Slide の海岸ウォークスライドのタイトルに固定された、Meeting point を追加というコメント"
+    },
+    "alt:pitch:app:openslide.slides[2].credit.text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:pitch:app:openslide.rev.intro": {
+      "h": "05cd76b95aab",
+      "t": "Open Slide はすでに Claude Code や Codex と作業している人に向いています。その AI 側には、Get がインストールするものではなくターミナル版が必要です。"
+    },
+    "alt:pitch:app:openslide.rev.good[0]": {
+      "h": "920a85a8398f",
+      "t": "**デッキはファイルとしてあなたのものです。** ターミナル版はフォルダとして保存するため、以前の草案を保ち、気に入ったものを自分のサイトで公開できます。"
+    },
+    "alt:pitch:app:openslide.rev.good[1]": {
+      "h": "654b6e26317c",
+      "t": "**編集リストを一度に渡せます。** Open Slide のドキュメントによれば、ターミナル版ではスライドに注記を固定し、エージェントがまとめて作業します。"
+    },
+    "alt:pitch:app:openslide.rev.good[2]": {
+      "h": "e484e4972566",
+      "t": "**有料の壁の後ろにあるものはありません。** Google Fonts、動画、透かしなし PDF、PowerPoint エクスポートはすべて含まれます。ただし2人のユーザーは PowerPoint エクスポートでアニメーションが失われると報告し、別の1人は表の編集が難しいと語っています。"
+    },
+    "alt:pitch:app:openslide.rev.bad[0]": {
+      "h": "bd677445ebc0",
+      "t": "**古い発表は再構築が必要です。** Open Slide には PowerPoint インポーターが見つからなかったため、Pitch デッキを PowerPoint としてエクスポートしても入りません。"
+    },
+    "alt:pitch:app:openslide.rev.bad[1]": {
+      "h": "cfb0d73f4a4e",
+      "t": "**訪問追跡は自分次第です。** 何も確認できませんでした。スライドを自分のサイトで公開すれば、自分の分析を追加できます。"
+    },
+    "alt:pitch:app:openslide.rev.bad[2]": {
+      "h": "1b0333df23e8",
+      "t": "**チームレビューはぎこちないです。** セルフホスト版のユーザーは、どのコメントを誰が残したか分かりにくいと感じました。"
+    },
+    "alt:pitch:app:openslide.rev.bad[3]": {
+      "h": "0609b53a0e17",
+      "t": "**レイアウトをチェックしてくれるものはありません。** ターミナル版では、エージェントがスライドを見るにはブラウザツールが必要です。なければテキストが気づかれないまま縁をはみ出すことがあり、Pitch のテンプレートはそれを起こしにくくします。"
+    },
+    "alt:pitch:app:openslide.rev.q[0].text": {
+      "h": "0a7b1ee5b419",
+      "t": "同じセルフホスト版 Open Slide インスタンスで複数人がデッキをレビューすると、どのコメントを誰が残したか分かりにくくなります。"
+    },
+    "alt:pitch:app:openslide.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub、2026年（数には含まれません）"
+    },
+    "alt:pitch:app:openslide.rev.q[1].text": {
+      "h": "7351ae623c03",
+      "t": "現在のエクスポートは視覚的には問題ありませんが、.pptx 生成後に表を編集しづらくします…"
+    },
+    "alt:pitch:app:openslide.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub、2026年（数には含まれません）"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].q": {
+      "h": "b656a6c0e930",
+      "t": "Open Slide を持っていない人にデッキを送れますか？"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].a": {
+      "h": "9d6714d68583",
+      "t": "**はい。PDF、PowerPoint ファイル、リンクとして送れます。** リンクの場合は Netlify や Vercel のようなウェブホストに自分でデッキを置きます。リンクをコピーする Pitch より手間がかかります。"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].sources[0]": {
+      "h": "df9e0051ef43",
+      "t": "エクスポートに関する Open Slide"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].sources[1]": {
+      "h": "de839a95f23e",
+      "t": "Open Slide の変更一覧"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].q": {
+      "h": "e63dcaa81467",
+      "t": "Open Slide でブランドの見た目を保てますか？"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].a": {
+      "h": "1ca0da03b250",
+      "t": "**はい。** Open Slide のドキュメントによれば、ターミナル版ではロゴを追加し、デッキ全体のフォントと色を選び、次回エージェントが従うテーマを保存できます。"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide のドキュメント"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].sources[1]": {
+      "h": "09dc7e22a6cb",
+      "t": "テーマに関する Open Slide"
+    },
+    "alt:pitch:app:openslide.rev.qa[2].q": {
+      "h": "017394ee1fb4",
+      "t": "Open Slide を使うために AI に支払う必要がありますか？"
+    },
+    "alt:pitch:app:openslide.rev.qa[2].a": {
+      "h": "b65e4a79fb39",
+      "t": "**エージェントによります。** Open Slide 自体は無料で、AI なしでデッキを手で編集できます。スライドを作ってもらうには、ターミナル版がすでに持っている Claude Code または Codex のログインを使います。"
+    },
+    "alt:pitch:app:openslide.rev.qa[2].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide のドキュメント"
+    },
+    "alt:pitch:compat.heading": {
+      "h": "b42a53a4b05a",
+      "t": "Pitch デッキは開きますか？"
+    },
+    "alt:pitch:compat.body": {
+      "h": "364c155d5f8b",
+      "t": "**古い Pitch デッキに受け皿を用意できるのは DeckCraft だけです。しかも有料の Pitch プランでの PowerPoint エクスポートを通じてのみです。** アニメーションを作り直し、静止画として引き継がれるアップロード動画を置き換えるつもりでいてください。"
+    },
+    "alt:pitch:compat.evidence": {
+      "h": "474e44d79d78",
+      "t": "PowerPoint エクスポートに関する Pitch"
+    },
+    "alt:pitch:compat.table.takeaway": {
+      "h": "5f3a86b3f4dc",
+      "t": "DeckCraft 向けに古い Pitch デッキを PowerPoint へエクスポートし、確認するまで元のファイルを Pitch に保ってください。"
+    },
+    "alt:pitch:compat.table.caption": {
+      "h": "f2a4a83ff6e4",
+      "t": "Pitch 自身はワイドスクリーン PPTX ファイルしか取り込まず、一部が欠けることがあります。私たちの NASA の表紙は望遠鏡の写真を失い、黒い背景がクリーム色に変わりました。"
+    },
+    "alt:pitch:compat.table.col[0]": {
+      "h": "7dbd312626e6",
+      "t": "PowerPoint ファイル (.pptx)"
+    },
+    "alt:pitch:compat.table.col[1]": {
+      "h": "9bed929e81bf",
+      "t": "PowerPoint へエクスポートされた Pitch デッキ"
+    },
+    "alt:pitch:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "期待できること"
+    },
+    "alt:pitch:compat.table.row[0].c[0]": {
+      "h": "39256c69e213",
+      "t": "19件のうち12件が合格"
+    },
+    "alt:pitch:compat.table.row[0].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "未試行"
+    },
+    "alt:pitch:compat.table.row[0].c[2]": {
+      "h": "840291c4f8a0",
+      "t": "19件の PowerPoint ファイルのうち12件は、確認したスライドで DeckCraft のウェブ版でも PowerPoint に戻っても正しく見え、私たちの編集も保たれていました。Pitch からエクスポートしたデッキは試していません。"
+    },
+    "alt:pitch:compat.table.row[1].c[0]": {
+      "h": "38f12553b332",
+      "t": "方法が見つからなかった"
+    },
+    "alt:pitch:compat.table.row[1].c[1]": {
+      "h": "2c7cd0d9c0e1",
+      "t": "インポーターが見つからなかった"
+    },
+    "alt:pitch:compat.table.row[1].c[2]": {
+      "h": "243b3c3796b5",
+      "t": "Open Slide には PowerPoint インポーターが見つからなかったため、それらのデッキを再び始めるつもりでいてください。"
+    },
+    "alt:pitch:cred[0].text": {
+      "h": "d2cff8144ba1",
+      "t": "Open Slide の写真：私たちの Agent-Native 版です。"
+    },
+    "orig:pitch:plans": {
+      "h": "63b1b6346615",
+      "t": "Pitch は**最大5人まで無料**で、プレゼンテーションは無制限です。Plus は1人あたり月額 $13 です。Team は $19、Business は $25 で、いずれも1人あたり月額です。すべて年払いです。詳細な閲覧追跡は Team から始まります。料金は国によって異なり、2026年12月に確認しました。"
+    },
+    "orig:pitch:guideLink": {
+      "h": "826448302e6b",
+      "t": "Pitch の代替ソフトを比較"
+    },
+    "orig:pitch:win.alt": {
+      "h": "5c09954e6c08",
+      "t": "Mac 版 Pitch で開いた NASA の銀河スライド。左にサムネイルがあります"
+    },
+    "orig:pitch:slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Mac 版 Pitch の NASA の銀河スライド。左にサムネイル、スライドの周りにいくつかのツールがあります。"
+    },
+    "orig:pitch:slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "Pitch で選択された銀河スライドのタイトル。その上に小さなテキストツールバーがあります。"
+    },
+    "orig:pitch:ch[0].fit": {
+      "h": "0ffcd621d33d",
+      "t": "誰とでも無料でリアルタイム編集するため"
+    },
+    "orig:pitch:ch[1].fit": {
+      "h": "fed1d41c6886",
+      "t": "スライドを Markdown で書きたい開発者向け"
+    },
+    "orig:pitch:ch[2].fit": {
+      "h": "42f8dbcb7451",
+      "t": "Mac、iPhone、iPad での洗練された発表向け"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
+      "h": "2ec32c365507",
+      "t": "見出しはすべてのスライドに収まりますか？"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
+      "h": "85b332462c08",
+      "t": "窮屈な見出しがないかサムネイルをスキャンし、その後それらのスライドを全サイズで開いてください。**Mac 版 DeckCraft はインストール済みフォントを使います。** そのドキュメントでは、ウェブ版がアラビア文字やヘブライ文字の代わりにボックスを表示することがあると警告しています。アラビアフォントで問題を報告した Mac ユーザーもいます。"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
+      "h": "225bb2a7c88c",
+      "t": "DeckCraft の NASA デッキをサムネイルのグリッドとして表示したものです"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA and STScI"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "認識されないフォント"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCraft のウェブフォントと言語サポート"
+    },
+    "cmp:pitch:takeaway": {
+      "h": "1e0defb51f5c",
+      "t": "**デッキが販売ツールなら Pitch のままにしてください。** クライアントが料金スライドを読み直したと知ることはサブスクリプションに値します。無料のどちらの選択肢もそれを置き換えません。複数人が同時に編集する場合も同様です。\n\n**手元の PowerPoint デッキで作業し続けたい場合、PowerPoint から知るコントロールが欲しい場合、または支払わずに PowerPoint ファイルを送る必要がある場合は DeckCraft を選んでください。**\n\n**主に自分でデッキを作り、すでに Claude Code や Codex を使い、デッキを保つファイルとして保持し、自分のサイトにページとして公開したい場合は Open Slide を選んでください。**\n\n**主に支払いを止めたいだけなら、** まず Pitch の無料プランを試してください。"
+    },
+    "cmp:pitch:method": {
+      "h": "9b47df4c40cc",
+      "t": "Open Slide へ PowerPoint ファイルを取り込む方法は見つからなかったため、互換性にはゼロを与えました。\n\n年次まとめを除外し、7月と9月にリリースがなかったことを確認した後、Pitch の開発評価は A から B に落ちました。\n\n公開 NASA PowerPoint デッキを Mac 版 Pitch 2.158.0 に取り込み、その表紙と写真スライド1枚を確認しました。Pitch 自身からのファイルはテストしていません。Pitch は PowerPoint ファイルをエクスポートできます。Open Slide 2.6.0 のソースコードには PowerPoint インポーターは見つかりませんでした。Open Slide の他の機能はそのドキュメントと 2.6.0 のソースコードから得ています。Pitch の機能、制限、料金はそのヘルプセンターと料金ページから得ています。これらのアプリのいずれでも、AI エージェントが書くスライドは判定していません。DeckCraft の機能はバージョン 0.20.0 のドキュメントとコードから得ており、リアルタイム編集を追加する未完了の変更も含まれます。そのウェブ版を PowerPoint ガイド用に公開 PowerPoint ファイル19件でテストしました。12件が合格しました。それは評価ではなく数です。Pitch からエクスポートしたデッキは試していません。\n\nHacker News、GitHub、Figma Forum からのコメントを引用します。バグ報告やサポート依頼は評価には含まれません。\n\nDeckCraft と Open Slide は互いに比較し、Pitch とは比較しませんでした。スライド1から31は Roman 宇宙望遠鏡に関する NASA の公開デッキです。画像を変更して2回繰り返したため、デッキは93枚のスライドを持ちます。追加した画像ファイルが2回現れることはありません。追加したスライド12枚では左メニューに左右反転した単語が表示されます。それは画像の変更方法から来ています。両方のアプリで同じであり、どちらかの不具合ではありません。新しい画像は両方のアプリのすべてのラウンドで異なるファイルでした。3つのアプリすべてが同じブラウザプロファイルで動きました。Pitch と Open Slide の以前のテストではすでに使っていましたが、DeckCraft では使っていませんでした。計測前に、各アプリは本番リハーサルと練習実行を1回行いました。31枚だけの以前のテストでは評価が出なかったため、より大きなデッキを使いました。"
+    },
+    "cmp:pitch:row:live-editing.note": {
+      "h": "6b847f021a11",
+      "t": "Open Slide では開発者が行うようにファイルを共有します。DeckCraft ではファイルを交代してください。"
+    },
+    "cmp:pitch:row:slide-comments.note": {
+      "h": "7779c5022e06",
+      "t": "Open Slide はデッキと一緒にコメントを保存し、ターミナルからインストールした場合はエージェントがそれらに作用できます。DeckCraft はデッキにコメントを含みます。"
+    },
+    "cmp:pitch:row:themes.note": {
+      "h": "7910e5538919",
+      "t": "Pitch と DeckCraft は、色とフォントを設定するテーマやスライドスタイルでデッキ全体に1つの見た目を与えます。Open Slide のターミナル版ではテーマ名を指定すると、エージェントがデッキ全体でそのフォントと色を使います。"
+    },
+    "cmp:pitch:row:share-link.note": {
+      "h": "9670a76e5440",
+      "t": "Pitch の無料プランには基本的な共有リンクが含まれます。一部のリンクではメールアドレスや通行コードを求めます。DeckCraft はファイルをエクスポートします。Open Slide のターミナル版は自分でホストするサイトを作れます。"
+    },
+    "cmp:pitch:row:speaker-view.note": {
+      "h": "46f2a1151efb",
+      "t": "Open Slide はスピーカーノート付きの発表者ビューを表示します。DeckCraft は発表者ビューを別ウィンドウで開きます。始める前に右の画面へドラッグしてください。"
+    },
+    "cmp:pitch:row:powerpoint-import.note": {
+      "h": "fa1e403d42e0",
+      "t": "Pitch はワイドスクリーン PPTX ファイルしか取り込まず、一部が欠けることがあります。私たちの NASA の表紙はロゴとタイトルを保ちましたが、大きな望遠鏡の写真を失いました。黒い背景はクリーム色に変わりました。Open Slide 2.6.0 のソースコードには PowerPoint インポーターは見つかりませんでした。DeckCraft は PPTX ファイルを開いて保存します。"
+    },
+    "cmp:pitch:row:tables-and-charts.note": {
+      "h": "e20fd1ecd86c",
+      "t": "Pitch は編集可能な表と、数字を手入力する編集可能なグラフを追加します。DeckCraft は表とグラフを挿入しますが、グラフデータの編集は限定的です。Open Slide で編集可能な表やグラフは確認していません。"
+    },
+    "cmp:pitch:row:pdf-export.note": {
+      "h": "ff01cf7efc45",
+      "t": "Pitch の無料プランには透かしが追加されます。Open Slide は Safari から PDF をエクスポートできません。DeckCraft は選択可能なテキストで PDF スライド、ノートページ、配布資料をエクスポートします。"
+    },
+    "cmp:pitch:row:powerpoint-export.note": {
+      "h": "f8b015b47dcc",
+      "t": "Pitch には有料プランが必要なため、Plus に含まれるか確認してください。Open Slide のリリースノートには編集可能なテキストが説明されていますが、2人のユーザーはアニメーションを失うと報告しています。DeckCraft は PPTX ファイルを無料で保存します。"
+    },
+    "cmp:pitch:row:viewer-analytics.note": {
+      "h": "93244aa34449",
+      "t": "Pitch は Team 以上で詳細な追跡を含みます。DeckCraft ではファイルを送るため、誰が開いたかを教えてくれません。Open Slide で訪問追跡を確認できませんでした。"
+    },
+    "cmp:pitch:row:skip-slides.note": {
+      "h": "44e478cd64a7",
+      "t": "Pitch にはこれが組み込まれています。Open Slide 自身はこれを行えません。Skip slides Mod が追加しますが、Agent-Native 版でのみです。DeckCraft は削除せずにスライドを非表示にできます。"
+    },
+    "cmp:pitch:row:slide-transitions.note": {
+      "h": "5ab097ef0b4b",
+      "t": "Pitch は一致するオブジェクトの切り替えを Continuity と呼びます。Open Slide は共有要素をモーフできます。一部の効果は DeckCraft で違って見えるため、重要なものをリハーサルしてください。"
+    },
+    "cmp:pitch:row:own-website.note": {
+      "h": "8cdb5704bf13",
+      "t": "Open Slide は任意のウェブホストに置ける小さなウェブサイトを作ります。Pitch はデッキを自サービスに保ちますが、Team と Business のリンクでは自ドメインのウェブアドレスを使えます。DeckCraft はデッキをウェブサイトとして公開できません。あるユーザーが求めていました。"
+    },
+    "cmp:pitch:row:own-agent.note": {
+      "h": "2af71395d310",
+      "t": "Pitch はすべてのプランで、AI クレジットを使わずにこれを許可します。Open Slide は Claude Code、Codex、同様のエージェントと連携します。DeckCraft は MCP をサポートする AI エージェントと連携し、接続後は利用できます。"
+    },
+    "cmp:pitch:fb[0].love": {
+      "h": "56a19c0cace0",
+      "t": "人々は Pitch の**見栄えのよいテンプレート、簡単なチームワーク、シンプルなリンク**を気に入っています。"
+    },
+    "cmp:pitch:fb[0].miss": {
+      "h": "0d526770d345",
+      "t": "**より簡単な図形ツール。** キャンバスから直接矢印で2つの図形をつなぎたい人がいます。"
+    },
+    "cmp:pitch:fb[0].q[0].text": {
+      "h": "b633f6f4e638",
+      "t": "Pitch に入るとデフォルトで美しいスライドが用意されていて、美しくするのが簡単なため作業するのが楽しいです。"
+    },
+    "cmp:pitch:fb[0].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News、2020年"
+    },
+    "cmp:pitch:fb[0].q[1].text": {
+      "h": "7af9dadfb82e",
+      "t": "pitch.com は共同プレゼンテーションのやり方を変え、使いやすさのために CEO からインターンまで本当に好評でした。"
+    },
+    "cmp:pitch:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News、2022年"
+    },
+    "cmp:pitch:fb[0].q[2].text": {
+      "h": "9557551a2ff2",
+      "t": "Pitch では、1つのボタンから任意の外部当事者と共有するリンクを作れました。"
+    },
+    "cmp:pitch:fb[0].q[2].source": {
+      "h": "1eab1b91b07f",
+      "t": "Figma Forum、2025年"
+    },
+    "cmp:pitch:fb[0].q[3].text": {
+      "h": "3a29f2d438a2",
+      "t": "キャンバス上の図形から矢印／線を使って2つの図形をつなげるべきです。"
+    },
+    "cmp:pitch:fb[0].q[3].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News、2020年"
+    },
+    "cmp:pitch:fb[1].love": {
+      "h": "868cd5cf466c",
+      "t": "開発者は **Open Slide の PDF エクスポート**とその背後にある考えを褒めています。"
+    },
+    "cmp:pitch:fb[1].miss": {
+      "h": "f232e83422dd",
+      "t": "2人は **PowerPoint への途中で失われたアニメーション**を報告し、別の1人は表の編集が難しいと語っています。引用する報告は Open Slide の公開 issue 一覧から得ています。そこは壊れたときに人々が行く場所です。"
+    },
+    "cmp:pitch:fb[1].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "こんにちは、この素晴らしいスライドフレームワークに感謝します。"
+    },
+    "cmp:pitch:fb[1].q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub、2026年（数には含まれません）"
+    },
+    "cmp:pitch:fb[1].q[1].text": {
+      "h": "7bfdbb41628c",
+      "t": "open-slide の PDF エクスポーターは、これらについて本当に優れています。"
+    },
+    "cmp:pitch:fb[1].q[1].source": {
+      "h": "3ecb82319c77",
+      "t": "GitHub、2026年、フォントと影について（数には含まれません）"
+    },
+    "cmp:pitch:fb[1].q[2].text": {
+      "h": "e21e7cbe98aa",
+      "t": "現在のエクスポートは視覚的には問題ありませんが、.pptx 生成後に表を編集しづらくします。"
+    },
+    "cmp:pitch:fb[1].q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub、2026年（数には含まれません）"
+    },
+    "cmp:pitch:fb[2].love": {
+      "h": "78335dcdc0c0",
+      "t": "DeckCraft が控えめなノートPCでも PowerPoint ファイルをどう扱うか好むファンがいます。"
+    },
+    "cmp:pitch:fb[2].miss": {
+      "h": "c171427715df",
+      "t": "人々は、ぎくしゃくした切り替えから共有画面にノートが現れることまで、**発表時のトラブル**を報告しています。その多くは DeckCraft の公開 issue 一覧から得ています。そこは壊れたときに人々が行く場所です。"
+    },
+    "cmp:pitch:fb[2].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "弱いノートPCで PowerPoint プレゼンテーションを常にやらなければならず、Deckcraft は LibreOffice よりずっとよく動くと言えます。"
+    },
+    "cmp:pitch:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:pitch:fb[2].q[1].text": {
+      "h": "a754251aa254",
+      "t": "DeckCraft に、そして CLI をスクリプト化しやすくしてくれたことに感謝します。"
+    },
+    "cmp:pitch:fb[2].q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub、2026年（数には含まれません）"
+    },
+    "cmp:pitch:fb[2].q[2].text": {
+      "h": "e1524ecf4c3e",
+      "t": "発表者モードで発表し、スライド専用画面だけを共有すると、共有画面にも発表者ノートウィンドウが表示されます…"
+    },
+    "cmp:pitch:fb[2].q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub、2026年（数には含まれません）"
+    },
+    "cmp:pitch:trial.summary": {
+      "h": "0b33c244c912",
+      "t": "Open Slide は93枚のデッキを約8秒で PDF へエクスポートしました。DeckCraft は42秒でした。画像の置き換えも Open Slide の方が速かったですが、両方ともデッキを約1秒で開きました。Pitch の画像変更を信頼できる形で計測できませんでした。"
+    },
+    "cmp:pitch:trial.method": {
+      "h": "5e2ba701ad34",
+      "t": "2026年12月24日。M4 チップ、10コア、16 GB、macOS 26.6.2、Chrome 159 を搭載した Mac mini でテストしました。ターミナルからインストールする Open Slide、バージョン 2.6.0 と、DeckCraft ウェブ版、バージョン 0.20.0 を、同じ Mac 上の小さなサーバーから両方とも交互にテストしました。開く作業と画像の置き換えには3ラウンド、PDF には5ラウンドが数えられます。デッキは Roman 宇宙望遠鏡に関する NASA の公開31枚プレゼンテーションに、左右反転または切り取った画像の同スライド2セットを加えたものです。短い日常プレゼンテーションよりも重いテストにするため、NASA の31枚デッキを3倍にしました。DeckCraft はそれを約51 MB の PowerPoint ファイルとして開きました。Open Slide は PowerPoint ファイルを開けないため、同じスライド、画像、テキストで自形式にデッキを再構築しました。開く作業は、スライド1か、その横に見えるプレビューで最後に目に見える変化をもって終わります。すべての93枚のプレビューを待ちませんでした。Open Slide ではデッキへのクリックから始まります。DeckCraft ではファイルが選ばれたときに始まります。DeckCraft はすでに動いているエディタからデッキを開きましたが、それが有利になる場合があります。Open Slide は新しく読み込んだデッキ一覧から始まりました。画像については、スライド1、3、10、11、15、19、23、27のそれぞれで1枚を置き換えました。新しいものは粒子を追加した拡大 NASA 画像で、各最大4.6 MB でした。ファイルを選んでからスライドの変化が止まるまでの8つの待ち時間を合計します。Open Slide の保存時間は、「保存しました」と表示されるまで含まれます。DeckCraft は編集したデッキを保存なしでエクスポートします。PDF については編集したデッキを使い、最後のエクスポートクリックから完成ファイルが Downloads フォルダに載るまでを計測しました。Open Slide は Chrome 自身の印刷を使い、私たちのテストブラウザは印刷ウィンドウを表示せずにファイルを保存しました。そこで通常は［保存］もクリックします。PDF はサイズが大きく異なり、Open Slide から約73 MB、DeckCraft から414 MB でした。テスト中、macOS は Pitch の番のときに最大2分間アップデートを探しました。何もダウンロードやインストールはしませんでした。別の AI 読み手が時間を一切見ずに記録した写真を確認しました。9つのシーケンスのうち2つはどちらも Pitch からで、スライドは私たちのタイマーが止まる50 ms 以上前に完成して見えていました。それは Pitch ではなく私たちの測定の不具合です。最初は、3つのアプリのいずれかがチェックに失敗したら評価を付けないつもりでした。私たちのタイマーが Pitch のステップ2つを間違えたため、Pitch には評価がありません。その後、時間を見る前に、残りの2つを比較するよう決めました。スライド間の移動やメニューを開くことは時間に含まれていません。スライドの変化が止まったと確信するため待つ3秒も時間には含まれず、その後の小さな読み込みステップも含まれません。PDF の伸びが止んだことを確認する1秒も除外しました。私たちのタイマーはフェードの最後のわずかなステップ、1枚あたり約17 ms を見逃すことがあります。アクション前にアプリが前面にあることは確認しましたが、画面を終始記録していないため、短い中断に気づかなかった可能性があります。"
+    },
+    "cmp:pitch:qa[0][0]": {
+      "h": "1ebe3189b85a",
+      "t": "Pitch の無料代替ソフトはありますか？"
+    },
+    "cmp:pitch:qa[0][1]": {
+      "h": "efba2b5d65b6",
+      "t": "**無料の選択肢はどちらもオープンソースです。** DeckCraft は PowerPoint ファイルを開くデスクトップエディタです。Open Slide はターミナル版が AI エージェントと連携するブラウザエディタです。Pitch にも無料プランがあり、PDF への透かしと PowerPoint エクスポートなしが付きます。"
+    },
+    "cmp:pitch:qa[0][2]": {
+      "h": "58959ad513b1",
+      "t": "Pitch のプラン"
+    },
+    "cmp:pitch:qa[1][0]": {
+      "h": "78a3b534373c",
+      "t": "無料のどちらかで、誰がデッキを見たか示せますか？"
+    },
+    "cmp:pitch:qa[1][1]": {
+      "h": "7f7c4884997a",
+      "t": "**DeckCraft はできません。ファイルを送るためです。** Open Slide で訪問追跡を確認できませんでした。スライドを自分のサイトで公開し、自分の分析を追加することはできます。"
+    },
+    "cmp:pitch:qa[1][2]": {
+      "h": "9852b5280dc7",
+      "t": "Pitch の追跡の仕組み"
+    },
+    "cmp:pitch:qa[2][0]": {
+      "h": "c8a50ee14be2",
+      "t": "Pitch デッキを無料の選択肢へ移せますか？"
+    },
+    "cmp:pitch:qa[2][1]": {
+      "h": "83120f7e1f92",
+      "t": "**古いデッキには DeckCraft を使い、元のファイルは Pitch に保ってください。** まず Pitch からエクスポートし、プランに PowerPoint エクスポートが含まれることを確認してください。DeckCraft は PPTX ファイルを開きます。Open Slide には PowerPoint インポーターが見つからなかったため、それらのデッキを再び始めてください。"
+    },
+    "cmp:pitch:qa[2][2]": {
+      "h": "eda24d0c7020",
+      "t": "Pitch からエクスポート"
+    },
+    "cmp:pitch:qa[3][0]": {
+      "h": "bdc633b68dd5",
+      "t": "無料のどちらかを使うためにコーディングを知る必要がありますか？"
+    },
+    "cmp:pitch:qa[3][1]": {
+      "h": "a17ade5a401c",
+      "t": "**いいえ。** DeckCraft では見慣れたエディタでデッキを手で編集し、外部エージェントは任意です。Open Slide ではエージェントがデッキを書きます。ターミナル版をインストールして開始するには、無料の開発ツール Node.js と短いターミナルコマンド3つが必要です。Agent-Native 版にはターミナルは不要ですが、できあいのデッキから始めて手で編集します。"
+    },
+    "cmp:pitch:qa[3][2]": {
+      "h": "6f7b291941a3",
+      "t": "Open Slide を始める方法"
+    },
+    "cmp:pitch:qa[4][0]": {
+      "h": "06b30dd25c88",
+      "t": "複数人が無料デッキを一緒に作業できますか？"
+    },
+    "cmp:pitch:qa[4][1]": {
+      "h": "a7f175f543e8",
+      "t": "**どちらでも同時にはできません。** DeckCraft ではファイルを回してください。Open Slide では開発者が行うようにファイルを共有してください。同じスライドに一緒に入力することはできません。"
+    },
+    "cmp:pitch:qa[4][2]": {
+      "h": "cf2bf2d7232f",
+      "t": "GitHub 上の Open Slide"
+    },
+    "cmp:pitch:link[0]": {
+      "h": "508171b7da0d",
+      "t": "Pitch：グラフデータを編集"
+    },
+    "gr:alternatives/pitch:DeckCraft:Compatibility.s": {
+      "h": "a1927ee5b9f9",
+      "t": "明確な結果のあるファイルが少なくとも20件あるときにのみ文字評価を与えます。ここでは19件でした。"
+    },
+    "gr:alternatives/pitch:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価対象外"
+    },
+    "gr:alternatives/pitch:DeckCraft:User feedback.s": {
+      "h": "aa7450865ffb",
+      "t": "DeckCraft でのプレゼンテーション作成に関する直接の意見は40件未満を確認したため、ユーザーフィードバックは評価していません。"
+    },
+    "gr:alternatives/pitch:DeckCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "レポートが不足"
+    },
+    "gr:alternatives/pitch:Open Slide:User feedback.s": {
+      "h": "b740887808c6",
+      "t": "Open Slide プレゼンテーションエディタに関する直接の意見は40件未満を確認したため、ユーザーフィードバックは評価していません。"
+    },
+    "gr:alternatives/pitch:Open Slide:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "レポートが不足"
+    },
+    "gr:alternatives/pitch:Pitch:Compatibility.s": {
+      "h": "356de4bff5ad",
+      "t": "必要な PowerPoint エクスポートは有料の Pitch プランの一部であるため、これはテストしていません。"
+    },
+    "gr:alternatives/pitch:Pitch:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/pitch:Pitch:Performance.s": {
+      "h": "90b14ba6a5a1",
+      "t": "画像作業を信頼できる形で計測できなかったため、Pitch に速度評価はありません。"
+    },
+    "gr:alternatives/pitch:Pitch:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "評価対象外"
+    },
+    "gr:alternatives/pitch:Pitch:User feedback.s": {
+      "h": "57d5deab2540",
+      "t": "Pitch プレゼンテーションアプリに関する直接の意見は40件未満を確認したため、ユーザーフィードバックは評価していません。"
+    },
+    "gr:alternatives/pitch:Pitch:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "レポートが不足"
+    }
+  }
+}

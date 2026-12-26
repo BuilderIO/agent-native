@@ -1,0 +1,504 @@
+{
+  "units": {
+    "rev:compositor:title": {
+      "h": "480afb1cb765",
+      "t": "Compositor im Test: Ein kostenloses Mac-Bildbearbeitungsprogramm im Vergleich zu Photoshop"
+    },
+    "rev:compositor:desc": {
+      "h": "4d008dba801d",
+      "t": "Compositor eignet sich für alle, die einen neueren Mac haben, ein einfaches Bildbearbeitungsprogramm suchen und ihre fertigen Bilder meist teilen. Wenn Sie PSD-Dateien mit Ebenen austauschen, bleiben Sie bei Photoshop."
+    },
+    "rev:compositor:edition": {
+      "h": "9aadc6b94d87",
+      "t": "Getestet im Dezember 2026 · Compositor 2.1.1, einige Prüfungen mit 1.9.5 · Apple-Chip, macOS 26 oder neuer"
+    },
+    "rev:compositor:v.intro": {
+      "h": "adceadd1b2f1",
+      "t": "Compositor ist ein kostenloses Bildbearbeitungsprogramm für alle, denen die Arbeitsweise von Photoshop gefällt, die vielen Bedienfelder aber nicht. Es eignet sich für Poster, Podcast-Cover und andere Grafiken, die Sie auf einem neueren Mac selbst erstellen. **Wenn Sie das gesamte Projekt in Compositor behalten, lässt es sich angenehm damit arbeiten.** Wenn Sie eine Datei mit Ebenen zurück an Photoshop schicken, lassen sich manche Bestandteile nicht mehr bearbeiten."
+    },
+    "rev:compositor:v.good[0]": {
+      "h": "46418984ce1e",
+      "t": "**Ein Design lässt sich leicht überarbeiten.** Überschriften und Ebenen bleiben bearbeitbar, auch nachdem Sie ein Compositor-Projekt geschlossen und erneut geöffnet haben. Sie können ein Projekt für eine Posterreihe verwenden und für jedes Poster ein neues Bild exportieren."
+    },
+    "rev:compositor:v.good[1]": {
+      "h": "29c0d3ceff96",
+      "t": "**Die nötigen Bedienelemente sind griffbereit.** Wenn Sie eine Überschrift auswählen, sehen Sie Schriftgröße und Ausrichtung in der Leiste über der Arbeitsfläche. Es gibt deutlich weniger Bedienfelder als in Photoshop, sodass das Foto den größten Teil des Fensters einnimmt."
+    },
+    "rev:compositor:v.good[2]": {
+      "h": "f5909327d0c7",
+      "t": "**Es blieb weniger Hintergrund übrig als bei PhotoCraft.** „Remove Background“ entfernte beim Foto einer Eule fast den gesamten Hintergrund. Die Mac-App von PhotoCraft ließ einen Großteil davon stehen. Photoshop erhält feine, flauschige Federn weiterhin besser."
+    },
+    "rev:compositor:v.bad[0]": {
+      "h": "033a6632e04f",
+      "t": "**Beim Öffnen können Farben und Schrift verrutschen.** In einer Photoshop-Datei wurden grüne Schatten senfgelb. In einer anderen wurde der letzte Buchstabe eines Städtenamens abgeschnitten, sowohl auf dem Bildschirm als auch im exportierten Bild."
+    },
+    "rev:compositor:v.bad[1]": {
+      "h": "12276e4c3b62",
+      "t": "**Beim Zurücksenden einer PSD gehen die bearbeitbaren Elemente verloren.** Der Text auf dem Poster, das wir zurück an Photoshop schickten, wurde in Pixel umgewandelt. Für die Korrektur eines Tippfehlers muss der Text also neu gesetzt werden. Smart Objects werden als gewöhnliche Bilder importiert. Ein Logo, das sich über mehrere Mockups wiederholt, müssen Sie daher manuell ersetzen."
+    },
+    "rev:compositor:v.bad[2]": {
+      "h": "7073faa2d53c",
+      "t": "**Ihr Mac ist möglicherweise zu alt dafür.** Compositor benötigt einen Apple-Chip und macOS 26 oder neuer. Eine offizielle Version für Windows oder Linux gibt es nicht. Wenn das für Sie nicht infrage kommt, ist PhotoCraft kostenlos und auch im Web verfügbar."
+    },
+    "rev:compositor:choice": {
+      "h": "53a8384295ae",
+      "t": "Eine kostenlose, quelloffene Photoshop-Alternative für Mac"
+    },
+    "rev:compositor:reason": {
+      "h": "bcc662e7dd48",
+      "t": "Compositor ist stärker auf den Mac zugeschnitten. Rund um die Arbeitsfläche gibt es weniger zu lernen, und Texte und Bilder in eigenen Projekten lassen sich leicht überarbeiten. Sie benötigen einen Apple-Chip und macOS 26 oder neuer."
+    },
+    "rev:compositor:win.alt": {
+      "h": "1c11885b5099",
+      "t": "Ein Foto eines Bergsees in Compositor, mit sichtbarer Werkzeugleiste und Ebenenbedienfeld"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "19bc19607a9e",
+      "t": "In Compositor importiertes Riviera-Reiseposter mit fünf separaten Ebenen"
+    },
+    "rev:compositor:slides[0].caption": {
+      "h": "28c782d58d63",
+      "t": "Alle fünf Ebenen bleiben getrennt."
+    },
+    "rev:compositor:slides[1].alt": {
+      "h": "ec5903d2b3a0",
+      "t": "Compositor mit der Sonne, die hinter der Riviera-Küste nach links verschoben wurde"
+    },
+    "rev:compositor:headline": {
+      "h": "da1344f7ba93",
+      "t": "Wie schlägt sich Compositor neben Photoshop?"
+    },
+    "rev:compositor:body": {
+      "h": "24c3d746749a",
+      "t": "**Die Bedienung ist leichter zu lernen als bei Photoshop.** Links finden Sie eine vertraute Werkzeugleiste und rechts einen Ebenenstapel. Dazwischen gibt es deutlich weniger Bedienfelder, sodass mehr Platz für das Foto bleibt. Die Optionen über der Arbeitsfläche ändern sich je nach Werkzeug. Wenn Sie eine Überschrift auswählen, finden Sie Schriftgröße und Ausrichtung direkt dort."
+    },
+    "rev:compositor:result": {
+      "h": "f59f851be541",
+      "t": "Grafiken auf einem Poster zu verschieben fühlt sich ähnlich an wie in Photoshop, und die Ebenen sind im Bedienfeld leicht zu erkennen. Verwenden Sie „Import“ statt „Open Project“, um eine PSD-Datei zu öffnen."
+    },
+    "rev:compositor:snag": {
+      "h": "526643612ee4",
+      "t": "Smart Objects werden zu gewöhnlichen Bildebenen, aber Compositor warnt Sie vorher. Sie können die Grafik weiterhin verschieben, doch ein Logo über mehrere Mockups hinweg zu ersetzen, wird zur Handarbeit. In den zwei kleinen Beispieldateien, die wir ausprobiert haben, blieben sie in PhotoCraft erhalten."
+    },
+    "rev:compositor:proof": {
+      "h": "2c87233075bb",
+      "t": "ein-wort-in-einem-gespeicherten-compositor-projekt-aendern"
+    },
+    "rev:compositor:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:compositor:tradeoff": {
+      "h": "851712b69c2a",
+      "t": "Compositor unterstützt Text, Ebenen, Masken und Farbanpassungen. **Beim Teilen des Designs kommt es auf das Dateiformat an.** In einer Photoshop-Kopie wird Text in Pixel umgewandelt, und Anpassungsebenen wie „Curves“ fehlen."
+    },
+    "rev:compositor:takeaway": {
+      "h": "0b7e8bce003a",
+      "t": "**Compositor ist eine gute Wahl für Mac-Nutzerinnen und -Nutzer, die eigene Grafiken gestalten.** Für ein Podcast-Cover oder Tourposter können Sie ein bearbeitbares Projekt behalten und für jede Veröffentlichung ein neues Bild exportieren. Prüfen Sie jede Kunden-PSD, bevor Sie sie zurückschicken. Text wird in Pixel umgewandelt, und Farben oder Schrift können sich ändern."
+    },
+    "rev:compositor:method[0][0]": {
+      "h": "1c48a9b2eb7d",
+      "t": "Photoshop ist der Maßstab für das eigene Format. Deshalb haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
+    },
+    "rev:compositor:method[1][0]": {
+      "h": "4f8ae66179af",
+      "t": "Mit Compositor 2.1.1 prüften wir die Beispiel-PSDs und ihre gespeicherten Kopien, Freisteller, das Entfernen von Objekten, das Weltraumfoto und den Städtenamen. Unsere Version lief offline. Die Suche nach Updates sowie der Zugriff auf die Einstellungen von ChatGPT und Claude waren deaktiviert. Version 1.9.5 verwendeten wir ohne diese Einschränkungen, um die Sonne zu verschieben, das Poster zurück an Photoshop zu schicken und ein gespeichertes Projekt erneut zu öffnen."
+    },
+    "rev:compositor:method[2][0]": {
+      "h": "50bcea770e22",
+      "t": "Wir verwendeten kostenlose Photoshop-Vorlagen von zwei Design-Websites mit der Webversion von PhotoCraft, Version 0.24.6, und Compositor 1.9.5. Wir verglichen, wie jede Vorlage in der App und in Photoshop aussah. Dann bearbeiteten wir die Vorlage in der App, speicherten eine PSD und verglichen sie in Photoshop mit derselben dort vorgenommenen Änderung. Ein Skript prüfte, ob die jeweilige Änderung enthalten war. Zwei KI-Prüfer verglichen die Bilder, ohne zu wissen, mit welcher App sie erstellt wurden. Bei unterschiedlicher Einschätzung entschied ein dritter Prüfer. Wir wollten 20 Vorlagen verwenden, aber nur 19 eigneten sich für den Test. Eine Datei war größer als unser übliches Limit von 100 MB. Nachdem andere Dateien ausgeschieden waren, erhöhten wir das Limit auf 250 MB, um sie einzubeziehen. Häufigste Probleme bei Vorlagen, die in Compositor nicht richtig dargestellt wurden: fehlende oder flachere Texturen, Lichteffekte oder Schattierungen (7) und deutlich veränderte Farben (2)."
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "13bf3a279762",
+      "t": "Die kleinen Beispieldateien fließen nicht in die Bewertung ein. Compositor öffnete 23 von 26 Beispiel-PSDs. Die drei abgelehnten 32-Bit-Dateien und eine Zeichenfläche schlossen wir aus. Von den 22 verglichenen Dateien sahen zehn in Compositor richtig aus. Wir fügten diesen zehn eine leere Ebene hinzu und exportierten sie als PSD. Ein Skript öffnete sie erneut in Photoshop. Neun sahen mit der Änderung weiterhin richtig aus, fünf davon ließen sich allerdings schlechter bearbeiten. Wir ließen eine Abweichung von bis zu acht Stufen pro Farbkanal auf einer Skala von 0 bis 255 zu."
+    },
+    "rev:compositor:method[4][0]": {
+      "h": "cc1f058044a1",
+      "t": "Für das Freistellen und Entfernen von Objekten behielten wir die Standardeinstellungen bei. Beim Freistellen probierten wir außerdem „Advanced“ aus. Diese Ergebnisse fließen nicht in die Bewertung der Funktionen ein. "
+    },
+    "rev:compositor:method[4][1]": {
+      "h": "4aa70c3663f9",
+      "t": "Vorgehen und Ergebnisse"
+    },
+    "rev:compositor:method[5][0]": {
+      "h": "959e3228a011",
+      "t": "Photoshop-Bild: Der Titel liegt in dieser Datei als Bild vor. Für eine andere Formulierung müssen Sie die Schrift ersetzen."
+    },
+    "rev:compositor:compat.heading": {
+      "h": "b3f2789b3fa8",
+      "t": "Dateien mit Photoshop teilen"
+    },
+    "rev:compositor:compat.body": {
+      "h": "e153bcf28236",
+      "t": "**Prüfen Sie jede PSD-Warnung und achten Sie auf Farben und Schrift.** Vor dem Import der meisten Beispieldateien zeigte Compositor an, was ausgelassen würde. Bei einer Datei mit einer Mischung aus Füllmethoden und Beschnitt änderte sich jedoch etwas ohne Warnung. Schicken Sie eine PNG-Datei, wenn der Kunde nur das fertige Design braucht."
+    },
+    "rev:compositor:compat.evidence": {
+      "h": "c7db2f782044",
+      "t": "Alle 26 Ergebnisse ansehen"
+    },
+    "rev:compositor:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Was Sie mitnehmen"
+    },
+    "rev:compositor:compat.table.takeaway": {
+      "h": "43af229d7ceb",
+      "t": "Behalten Sie für Änderungen ein Compositor-Projekt im Originalformat, schicken Sie fertige Grafiken als PNG und prüfen Sie jede PSD, die Sie importieren oder zurück an Photoshop schicken."
+    },
+    "rev:compositor:compat.table.caption": {
+      "h": "787d5987eda5",
+      "t": "Für den Vorlagentest (19 Dateien) verwendeten wir Compositor 1.9.5. Die Prüfungen der kleinen Beispiel-PSDs (22 von 26) erfolgten mit Version 2.1.1. Die kleinen Beispiele zeigen, ob einzelne Photoshop-Funktionen richtig dargestellt werden, nicht, wie große Projekte geöffnet werden."
+    },
+    "rev:compositor:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:compositor:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "rev:compositor:compat.table.row[0].c[0]": {
+      "h": "7037899c0741",
+      "t": "10 von 19 bestanden"
+    },
+    "rev:compositor:compat.table.row[0].c[1]": {
+      "h": "041b72942535",
+      "t": "Zehn von 19 Vorlagen sahen in Compositor 1.9.5 und anschließend in Photoshop mit unserer Änderung richtig aus. Bei sieben fehlten Texturen oder Schattierungen, bei zwei änderten sich die Farben."
+    },
+    "rev:compositor:compat.table.row[1].c[0]": {
+      "h": "997503d55a90",
+      "t": "10 von 22 sahen richtig aus"
+    },
+    "rev:compositor:compat.table.row[1].c[1]": {
+      "h": "ce4371d64f9d",
+      "t": "Prüfen Sie zuerst die Farbanpassungen. Compositor 2.1.1 ließ die Ebenen „Brightness/Contrast“, „Exposure“, „Invert“ und „Threshold“ aus. „Curves“ zeigte keine sichtbare Wirkung. Drei 32-Bit-Dateien und eine Zeichenfläche schlossen wir aus."
+    },
+    "rev:compositor:compat.table.row[2].c[0]": {
+      "h": "d3405af2f065",
+      "t": "9 von 10 sahen richtig aus"
+    },
+    "rev:compositor:compat.table.row[2].c[1]": {
+      "h": "f7b45dae8268",
+      "t": "Nachdem wir in Version 2.1.1 eine leere Ebene hinzugefügt hatten, sahen neun von zehn Kopien in Photoshop weiterhin richtig aus. Fünf dieser neun ließen sich schlechter bearbeiten. Bei einem separaten Poster wandelte Version 1.9.5 den Text in Pixel um."
+    },
+    "rev:compositor:compat.table.row[3].c[0]": {
+      "h": "8cd8a2e671f9",
+      "t": "Bleibt bearbeitbar"
+    },
+    "rev:compositor:compat.table.row[3].c[1]": {
+      "h": "37126210040a",
+      "t": "Überschriften und Ebenen blieben bearbeitbar, nachdem wir das Projekt in Version 1.9.5 geschlossen und erneut geöffnet hatten."
+    },
+    "rev:compositor:story:cutouts.heading": {
+      "h": "fd2eff02ddbb",
+      "t": "Wie sauber sind die Freisteller?"
+    },
+    "rev:compositor:story:cutouts.b[0].t[0]": {
+      "h": "da2c9be31ab9",
+      "t": "**Für ein kleines Bild reicht es, aber prüfen Sie vor dem Drucken die Kanten.** „Remove Background“ entfernt beim Foto einer Eule fast den gesamten Hintergrund. Zwischen den Federn an einem Ohr bleibt eine Stelle zurück, und rund um das Gesicht ist ein dünner, leicht gezackter Rand zu sehen. „Advanced“ erzeugt einen weicheren Umriss, lässt die Stelle aber ebenfalls stehen. Photoshop erhält mehr von den feinen, flauschigen Federn und eignet sich daher weiterhin besser für Haare und Fell. Die Mac-App von PhotoCraft schnitt beim selben Foto schlechter ab und ließ einen Großteil des Hintergrunds stehen."
+    },
+    "rev:compositor:story:cutouts.b[1].img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "In Photoshop sauber freigestellte Eule, mit sichtbarer Ebenenmaske im Eigenschaftenbedienfeld"
+    },
+    "rev:compositor:story:cutouts.b[1].img[0].detail": {
+      "h": "26613805c34c",
+      "t": "ein Klick"
+    },
+    "rev:compositor:story:cutouts.b[1].img[1].alt": {
+      "h": "ba36f201fc67",
+      "t": "Dieselbe Eule, in Compositor freigestellt. Zwischen den Federn am linken Ohr ist noch ein Stück Hintergrund zu sehen."
+    },
+    "rev:compositor:story:cutouts.b[1].img[1].detail": {
+      "h": "0513b90ea655",
+      "t": "Remove Background, Basic"
+    },
+    "rev:compositor:story:cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:compositor:story:cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:compositor:story:cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:compositor:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "t": "Kann das Programm ein Objekt aus einem Foto entfernen?"
+    },
+    "rev:compositor:story:removing-objects.b[0].t[0]": {
+      "h": "78b556433e2a",
+      "t": "**Bei einem kleinen störenden Detail ja, bei einem großen Objekt bleibt Nacharbeit.** Zwei helle Sterne vor einem weichen Nebel verschwanden sauber. Nach dem Entfernen eines Busses aus einem Wüstenfoto sieht der Boden glaubwürdig aus, aber der Hügel ist scharf abgeschnitten und am Himmel bleibt ein heller, verschmierter Fleck. Die Füllfunktion von Photoshop kommt dem fertigen Ergebnis näher. Das ist wichtig, wenn Sie diese Funktion oft verwenden."
+    },
+    "rev:compositor:story:removing-objects.b[1].img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Ein verlassener Bus in der Wüste, in Compositor mit dem Lasso umrissen"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Der Bus wurde in Photoshop durch Wüstenboden ersetzt"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Der Bus wurde in Compositor durch Wüstenboden ersetzt. Ein Hügel endet abrupt, und am Himmel ist ein blasser, verwischter Fleck zu sehen"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
+      "h": "b94aaf88ff32",
+      "t": "Sollten Sie ChatGPT oder Claude verbinden?"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
+      "h": "dd6570df25fc",
+      "t": "**Das ist nicht nötig. Warten Sie also, bis Sie einen Grund dafür haben.** Laut der Compositor-Dokumentation können ChatGPT oder Claude ein geöffnetes Projekt für Sie bearbeiten, wir haben es aber nicht ausprobiert. Dafür benötigt die App Zugriff auf Ihre KI-Apps: Die Standard-App für Mac darf den Einstellungsordner von ChatGPT ändern und Teile der Claude-Einstellungen lesen"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[1]": {
+      "h": "6fe845a71c53",
+      "t": "Berechtigung zum Ändern des Einstellungsordners von ChatGPT und zum Lesen einiger Claude-Einstellungen"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[2]": {
+      "h": "d3fdb5bfee4f",
+      "t": ". Das gilt für die "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[3]": {
+      "h": "beca264a1f45",
+      "t": "„Connect“-Schaltflächen in den Einstellungen"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[4]": {
+      "h": "c87380a452e1",
+      "t": ". Wenn Sie diese Daten lieber privat halten möchten, können Sie alles andere in diesem Test auch ohne Verbindung zu ChatGPT oder Claude erledigen."
+    },
+    "rev:compositor:st:color-adjustments.heading": {
+      "h": "a45b7d1e2535",
+      "t": "Farbanpassungen"
+    },
+    "rev:compositor:st:color-adjustments.body": {
+      "h": "7cfdd4a6dd67",
+      "t": "**Schließen Sie die Farbbearbeitung in der App ab, in der Sie begonnen haben.** Compositor 1.9.5 behielt alle 12 Ebenen eines Nebelfotos aus Photoshop bei. Die grünen Schatten um die hellen Wolken wurden jedoch senfgelb. Im exportierten Bild war kein Blau mehr zu sehen. Compositor weist vor dem Import darauf hin, dass Farbanpassungen anders aussehen können. Für Layoutarbeiten sollten Sie eine abgeflachte Kopie importieren, sobald die Farben stimmen."
+    },
+    "rev:compositor:st:template-test.heading": {
+      "h": "a8665f6b4955",
+      "t": "Wird Ihre Schrift vollständig angezeigt?"
+    },
+    "rev:compositor:st:template-test.result": {
+      "h": "0b0999f9fe8f",
+      "t": "**Prüfen Sie vor der Veröffentlichung den letzten Buchstaben jeder Zeile.** Compositor 1.9.5 zeigte NICE als NIC und unseren Ersatz LYON als LYO an. Der Buchstabe fehlte auf der Arbeitsfläche und im exportierten Bild, obwohl die Schrift installiert war. Photoshop und PhotoCraft zeigten beide Wörter vollständig an. Probieren Sie PhotoCraft zuerst aus, wenn Sie Poster mit viel Text gestalten."
+    },
+    "rev:compositor:st:template-test.advice": {
+      "h": "111b73c8d6d5",
+      "t": "Wenn ein Buchstabe fehlt, ziehen Sie das Textfeld breiter. Dadurch wurde er bei uns wieder angezeigt, allerdings musste das Wort anschließend erneut zentriert werden. Bei einem einzelnen Poster ist das schnell behoben, bei einer ganzen Reihe dauert es länger."
+    },
+    "rev:compositor:st:template-test.evidence": {
+      "h": "e71770fb5ef9",
+      "t": "Text- und Exporteinstellungen vergleichen"
+    },
+    "orig:photoshop:plans": {
+      "h": "f62b7c325b25",
+      "t": "Der Photography-Tarif von Adobe umfasst Photoshop und Lightroom und kostet bei einem Jahresabo in den USA $19.99 pro Monat, zahlbar monatlich. Wenn Sie den Tarif wegen Lightroom behalten, sparen Sie durch den Wechsel des Editors nichts. Preise geprüft im Dezember 2026."
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "Kostenlose Photoshop-Alternativen vergleichen"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "Photoshop mit demselben Foto eines Bergsees geöffnet"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Ein Sonnenuntergang in Photoshop mit geöffneten Kurveneigenschaften"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Riviera-Poster mit denselben Ebenen in Photoshop"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "zum Bearbeiten im Browser, ohne etwas zu installieren"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "zum Zeichnen und digitalen Malen"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "Wie genau stimmen die Farben überein?"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "Alle drei Mac-Apps behielten die 12 Ebenen in diesem Hubble-Foto bei. Nur zwei behielten die Farben bei. Photoshop gab das Original exakt wieder, und PhotoCrafts Version war kaum davon zu unterscheiden. Compositor färbte den Nebel gelb. Jeder Pixel in der PNG-Datei hatte einen Blauwert von null."
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Grüne und goldene Wolken im Bugnebel, identisch mit dem Original in Photoshop"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "Dieselben grünen Schatten und goldenen Lichter in PhotoCraft"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Die Wolken und Schatten werden in Compositor gelb"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "Beide Farbtests ansehen"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "Können Sie eine Photoshop-Vorlage weiterbearbeiten?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "Ein Reiseplakat sollte sich leicht wiederverwenden lassen. Ändern Sie die Stadt, behalten Sie das Design bei. Als wir in den Mac-Apps Nice durch Lyon ersetzten, exportierten Photoshop und PhotoCraft den vollständigen Namen. Compositors PNG endete bei LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "Auch eine fehlende Schrift kann das Layout in Photoshop verändern. Hier war Arial Bold auf demselben Mac für alle drei Apps installiert. PhotoCrafts PSD behielt den Namen zur Bearbeitung in Photoshop bei. Compositor 1.9.5 wandelte ihn in ein Bild um, einschließlich des fehlenden Buchstabens."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "Riviera-Reiseplakat mit NICE über dem Datum, unter den Hügeln und der untergehenden Sonne"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "Bearbeitbares Poster herunterladen (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "LYON in Photoshop mittig über dem Datum"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "Alle vier Buchstaben von LYON über dem Datum in PhotoCraft"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "In Compositor erscheint über dem Datum nur LYO"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "Originalschrift und Exporte vergleichen"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "Ebenen und Smartobjekte"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "Wenn ein Kunde nächste Woche ein Produktfoto austauschen muss, bleibt das Originalbild dank eines Smartobjekts im Layout verfügbar. In den beiden kleinen Beispieldateien mit Smartobjekten behielt PhotoCraft sie als Smartobjekte bei. Compositor wandelte sie in normale Bildebenen um. Sie können die Bilder weiterhin verschieben, verlieren aber die Verknüpfung zu den Originalen."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "Dateiergebnisse ansehen"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "Bei welcher Freistellung bleiben die feinen Federn erhalten?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop behielt mit einem Klick die feinen Federn um das Gesicht der Eule bei. **PhotoCraft ließ einen großen Teil des Hintergrunds stehen.** Ein um die Eule gezogenes Rechteck half, schnitt aber feine Federn ab. Compositor entfernte fast den gesamten Hintergrund, ließ jedoch einen schmalen Rand und einen Fleck zwischen den Ohrfedern stehen. Das sind die Mac-Apps PhotoCraft 0.24.6 und Compositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Eine in Photoshop sauber freigestellte Eule, deren Ebenenmaske im Eigenschaftenbereich angezeigt wird"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "Dieselbe Eule in PhotoCraft nach einem Klick, mit dem größten Teil des Hintergrunds noch daran"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "Die Eule in PhotoCraft, nachdem ein Rechteck um sie gezogen wurde, mit zurückgebliebenem Hintergrund hinter dem Kopf und zwischen den Ohren"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "Dieselbe in Compositor freigestellte Eule, mit einem Hintergrundfleck zwischen den Federn des linken Ohrs"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "Wie viel Arbeit bleibt nach dem Entfernen eines großen Objekts?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**Sehen Sie sich den Hügel hinter dem Bus an.** Die Wüste in Photoshop wirkt größtenteils glaubwürdig. Compositor schnitt den Hügel scharf ab und verwischte den Himmel. PhotoCraft wiederholte Felsbereiche und ließ eine Kontur zurück, die bereinigt werden muss. Kleine helle Sterne vor einem weichen Hintergrund wurden in allen drei Mac-Apps sauber entfernt."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Ein verlassener Bus in der Wüste, in Compositor mit dem Lasso umrandet"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Der Bus in Photoshop durch Wüstenboden ersetzt"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Der Bus in Compositor durch Wüstenboden ersetzt, mit scharf abgeschnittenem Hügel und einem hellen, verwischten Fleck am Himmel"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "Der Bus in PhotoCraft mit grob wiederholten Felsstrukturen überdeckt"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "t": "Ein beeindruckendes Beispiel für die Leistungsfähigkeit moderner Open-Source-Entwicklung: Ich bat darum, Filterebenen hinzuzufügen (wie Einstellungsebenen, aber für Weichzeichnung und Schärfung), und schon am nächsten Tag war die Funktion in der App verfügbar."
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "t": "Offenbar hat der Entwickler ausdrücklich entschieden, Sequoia OS 15.x nicht zu unterstützen. Deshalb läuft Compositor derzeit nicht auf meinem M1 iMac, obwohl es sich um eine Universal-Binary-App handelt."
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily, 2026"
+    },
+    "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
+      "h": "2decb259da6c",
+      "t": "Wir haben die Laufzeiten dieser Apps noch nicht gemessen."
+    },
+    "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/compositor:Compositor:User feedback.s": {
+      "h": "6d03d5571f93",
+      "t": "Wir haben außerdem drei aktuelle Erfahrungsberichte gefunden, zu wenige für eine Bewertung."
+    },
+    "gr:reviews/compositor:Compositor:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Zu wenige Berichte"
+    }
+  }
+}
