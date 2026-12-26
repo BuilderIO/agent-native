@@ -550,6 +550,7 @@
     "separate": {
       "ONLYOFFICE Document Editor": {
         "method": "return",
+        "sampleLabel": "documents, return to Word only",
         "passed": 9,
         "total": 12,
         "label": "Edited documents that came back right in Word",

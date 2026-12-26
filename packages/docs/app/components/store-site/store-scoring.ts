@@ -28,7 +28,6 @@ export const filesNeeded = 10;
 export type FileResult = {
   passed: number;
   openingOnly?: boolean;
-  returnOnly?: boolean;
   separate?: boolean;
   format?: string;
   sampleLabel?: string;
@@ -735,7 +734,6 @@ export const fileSample = ({
   passed,
   total,
   openingOnly,
-  returnOnly,
   format,
   sampleLabel,
   separate,
@@ -746,13 +744,11 @@ export const fileSample = ({
     ? openingOnly
       ? "Opening only · no import"
       : undefined
-    : returnOnly
-      ? `${passed} of ${total} documents, return to Word only`
-      : format
-        ? `${passed} of ${total} · opening ${format} files only`
-        : separate
-          ? `${passed} of ${total} ${openingOnly ? "files, opening files only" : "projects, save fidelity only"}`
-          : `${passed} of ${total} files${openingOnly ? ", opening only" : ""}`;
+    : format
+      ? `${passed} of ${total} · opening ${format} files only`
+      : separate
+        ? `${passed} of ${total} ${openingOnly ? "files, opening files only" : "projects, save fidelity only"}`
+        : `${passed} of ${total} files${openingOnly ? ", opening only" : ""}`;
 };
 
 export function gradeSample({ value, fileResult, count }: GradeValue) {

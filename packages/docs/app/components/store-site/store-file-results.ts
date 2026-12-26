@@ -80,7 +80,6 @@ export function fileGrade(
       ...sample,
       separate: true,
       openingOnly: method === "open",
-      ...(method === "return" && { returnOnly: true }),
       note:
         sample.detail +
         " This separate test doesn’t count toward Overall or the rankings.",
