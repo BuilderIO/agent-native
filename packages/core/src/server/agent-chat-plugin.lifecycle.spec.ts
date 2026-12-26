@@ -20,11 +20,11 @@ vi.mock("./framework-request-handler.js", async (importOriginal) => {
   return {
     ...actual,
     awaitBootstrap: () => lifecycle.bootstrap,
-    getH3App: (nitroApp: any) =>
+    getH3App: (nitroApp: TestNitroApp) =>
       nitroApp.gate ? actual.getH3App(nitroApp.gate) : nitroApp.h3App,
     markDefaultPluginProvided: vi.fn(),
     trackPluginInit: (
-      nitroApp: any,
+      nitroApp: TestNitroApp,
       promise: Promise<void>,
       options?: { paths?: string[] },
     ) => {
@@ -106,6 +106,12 @@ vi.mock("./social-og-image.js", () => ({
 import { RECURRING_JOBS_SWEEP_PATH } from "../jobs/scheduler-dispatch.js";
 import { createAgentChatPlugin as createRootAgentChatPlugin } from "../root-server-compat.js";
 import { createAgentChatPlugin } from "./agent-chat-plugin.js";
+
+interface TestNitroApp {
+  h3App: ReturnType<typeof createApp>;
+  /** When set, routes and startup waits go through the real readiness gate. */
+  gate?: { h3: ReturnType<typeof createApp> };
+}
 
 interface TestHooks {
   hook(name: string, callback: () => void | Promise<void>): void;
@@ -229,12 +235,11 @@ describe("agent chat plugin Nitro lifecycle", () => {
       const h3App = createApp();
       const nitroApp = {
         h3App,
-        // Routes this app through the real readiness gate.
         gate: { h3: h3App },
         hooks: createTestHooks(),
       };
       openedApps.push(nitroApp);
-      createPlugin({
+      void createPlugin({
         actions: () => ({
           "list-docs": {
             tool: {
@@ -263,10 +268,12 @@ describe("agent chat plugin Nitro lifecycle", () => {
         answered = true;
         return response;
       });
-      await vi.advanceTimersByTimeAsync(10);
-      expect(answered).toBe(false);
-
-      releaseBootstrap();
+      try {
+        await vi.advanceTimersByTimeAsync(10);
+        expect(answered).toBe(false);
+      } finally {
+        releaseBootstrap();
+      }
       const response = await pending;
       expect(response.status).toBe(200);
       expect(await response.text()).toContain("list-docs");
