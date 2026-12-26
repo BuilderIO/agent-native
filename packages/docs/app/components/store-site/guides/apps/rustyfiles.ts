@@ -50,7 +50,7 @@ export const rustyfiles: AppGuide = {
   snag: "Watch the Return key. RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
   comparison: "Features",
   tradeoff:
-    "**RustyFiles saves a step when you’re looking for a file in a ZIP.** Finder unpacks the whole archive when you open it. RustyFiles lets you browse first.\n\nIts public code also shows it can open existing Smart Folders.",
+    "**RustyFiles saves a step when you’re looking for a file in a ZIP.** Finder unpacks the whole archive when you open it. RustyFiles lets you browse first.\n\nIts public code also shows it can open existing Smart Folders. Its Mac version is still in beta, and a ZIP it creates can leave out linked files, so check what arrives before deleting originals.",
   performance: finderPerformance.summary,
   compatibility: {
     heading: "Using it beside Finder",
@@ -323,7 +323,7 @@ export const rustyfiles: AppGuide = {
   ],
   verdict: {
     intro:
-      "**RustyFiles is worth keeping beside Finder if you sort a lot of photos.** Keep the whole shoot in one pane and your picks in the other. We’d use it to look inside a ZIP, but choose another tool to make one if the contents include linked files.",
+      "RustyFiles is a free file manager with two panes side by side. **Can it make sorting a big photo shoot, and peeking inside a ZIP, easier than juggling Finder windows?**",
     good: [
       "**You can see both ends of a move.** Turn on the second pane, then drag a file across or send it from the menu. If you copy the wrong thing, Undo takes it back.\n\nIn Finder you’d line up two windows.",
       "**You can look around a ZIP before you unpack it.** Double-click and browse the files inside. That’s handy when you’re trying to find which download has the photo you need.",

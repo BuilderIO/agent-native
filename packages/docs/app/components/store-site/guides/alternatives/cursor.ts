@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const cursorAlternatives: AlternativesGuide = {
   slug: "cursor",
-  lead: "If you leave Cursor, can you keep your coding agent and the shortcuts you use every day? We compared Cursor, now called Grok Build, with two free, open-source editors, **VS Code (OSS)** and **Zed**.",
+  lead: "If you leave Cursor, **can you keep your coding agent and the shortcuts you use every day?** We compared Cursor, now called Grok Build, with two free, open-source editors, **VS Code (OSS)** and **Zed**.",
   overview:
     "**Cursor puts the agent first** and lets you drop into the code. **VS Code (OSS) feels closest to it**, because both grew out of VS Code. **Zed puts the code first** and lets you bring in an agent when you want one.",
   original: {
