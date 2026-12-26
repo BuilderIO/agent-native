@@ -2774,10 +2774,10 @@ test("pruneUnusedLaunchCopies handles consecutive in-process leases, preexisting
     [
       "--input-type=module",
       "-e",
-      `import { load } from ${JSON.stringify(new URL("../src/packages.ts", import.meta.url).href)};
+      `import { localMod } from ${JSON.stringify(new URL("../src/packages.ts", import.meta.url).href)};
        import { project } from ${JSON.stringify(new URL("../src/transaction.ts", import.meta.url).href)};
        import { prepareLaunchWorktree, pruneUnusedLaunchCopies } from ${JSON.stringify(new URL("../src/apps.ts", import.meta.url).href)};
-       const mod = load(${JSON.stringify(modDir)});
+       const mod = localMod(${JSON.stringify(modDir)});
        const applied = project(${JSON.stringify(repo)}).change([mod]);
        const prep = prepareLaunchWorktree(${JSON.stringify(repo)}, applied.commit);
        prep.release();
