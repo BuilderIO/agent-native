@@ -2864,18 +2864,6 @@ for (const file of [
   });
 }
 for (const file of [
-  "/store-preview/apps/opencode-clip.mp4",
-  "/store-preview/apps/opencode-clip.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "OpenCode Desktop 2.6.7",
-    href: "https://github.com/anomalyco/opencode",
-    suffix:
-      " (MIT) on a Mac without an account, with a made-up project. Shown at real speed.",
-  });
-}
-for (const file of [
   "/store-preview/apps/dbeaver-clip.mp4",
   "/store-preview/apps/dbeaver-clip.webp",
 ]) {

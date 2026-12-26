@@ -2880,13 +2880,6 @@ effectcraft-clip-960.webp
   Recorded in EffectCraft 0.26.0 (MIT or Apache-2.0, web edition), showing its own EffectCraft Intro sample. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors. We added the pointer.
   https://github.com/storytold/effectcraft
 
-opencode-clip.mp4
-opencode-clip.webp
-opencode-clip-640.webp
-opencode-clip-960.webp
-  Recorded in OpenCode Desktop 2.6.7 (MIT) on a Mac without an account, with a made-up project. Shown at real speed.
-  https://github.com/anomalyco/opencode
-
 dbeaver-clip.mp4
 dbeaver-clip.webp
 dbeaver-clip-640.webp
