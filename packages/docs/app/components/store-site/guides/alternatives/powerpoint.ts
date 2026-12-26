@@ -18,7 +18,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     { text: "Open Slide picture: our Agent-Native version." },
   ],
-  lead: "**If your next talk is an update to last year’s slides, DeckCraft is the free app to try.** Open Slide is for starting fresh, ideally with an AI coding agent writing the slides.",
+  lead: "**DeckCraft opens your existing PowerPoint decks with the tabs and speaker notes where you expect them.** Google Slides lets colleagues edit together, while Open Slide suits a new talk you want to draft with a coding agent.",
   overview:
     "**DeckCraft** opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. **Open Slide** suits a new talk, especially if you already use Claude Code or Codex. **Google Slides** lets a team edit together in a browser and return a PowerPoint file.",
   original: {

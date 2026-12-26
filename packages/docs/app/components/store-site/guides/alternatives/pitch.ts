@@ -12,7 +12,7 @@ export const pitchAlternatives: AlternativesGuide = {
     },
     { text: "Open Slide picture: our Agent-Native version." },
   ],
-  lead: "**Pitch is worth paying for if you follow up on who read which slide.** DeckCraft can’t tell you that, and we couldn’t confirm it in **Open Slide**, but both are free: **DeckCraft** keeps you in PowerPoint files, and Open Slide publishes the deck on your own site.",
+  lead: "**Keep Pitch if you need to know who read which slide.** DeckCraft edits PowerPoint files without tracking readers, and Open Slide publishes to your own site, though we couldn’t confirm whether it tracks readers.",
   overview:
     "**DeckCraft** is for people with PowerPoint decks to keep working on. **Open Slide** is for people who already work with an AI coding agent and want the deck as files they keep.",
   original: {

@@ -13,7 +13,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
   credits: [
     { text: "Google Docs picture: only some paid plans have the video calls." },
   ],
-  lead: "In Google Docs, you can watch a co-author edit the paragraph you just wrote. Which free editors let you keep writing together, and what do you gain by moving a draft to your computer?",
+  lead: "**Google Docs lets you see a co-author’s edits as they type.** ONLYOFFICE also supports live editing online, while LibreOffice Writer lets you organize a long report on your computer without a Google Account.",
   overview:
     "**ONLYOFFICE** offers live editing through a shared online service. For solo work, **LibreOffice Writer** can organize a thesis, **WordCraft** has familiar Word tabs and **GenOffice Docs** offers an AI assistant. All four work without a Google Account.",
   original: {
