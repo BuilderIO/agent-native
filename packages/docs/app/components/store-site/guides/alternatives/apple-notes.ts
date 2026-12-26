@@ -115,7 +115,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I bring my Apple Notes into AFFiNE?",
-            a: "On a Mac, you can save notes as Markdown, one at a time. In a round trip through AFFiNE, where notes were edited and brought back, none of the 19 notes tested came back intact. A twentieth wasn’t tested. Try a few first, and keep the originals in Apple Notes.",
+            a: "On a Mac, you can save notes as Markdown, one at a time. In a round trip through AFFiNE, where notes were edited and brought back, none of the 19 notes tested came back intact. Try a few first, and keep the originals in Apple Notes.",
             sources: [
               [
                 "Apple’s guide",

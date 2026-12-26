@@ -133,7 +133,7 @@ export const midjourney: GuideData = {
         id: "run-a-job-on-many-files-by-itself",
         name: "Run a job on many files by itself",
         values: ["missing", "verified", "verified"],
-        note: "ComfyUI can be driven by a script. Midjourney’s terms don’t allow the kind of automated input our script would use. In InvokeAI a workflow can repeat the same steps for every item in a collection.",
+        note: "ComfyUI can be driven by a script. Midjourney’s terms rule out the scripted input we planned to use. In InvokeAI a workflow can repeat the same steps for every item in a collection.",
         sources: [
           "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service",
           "https://github.com/Comfy-Org/ComfyUI#readme",

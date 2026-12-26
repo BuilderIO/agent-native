@@ -192,7 +192,7 @@ export const todoist: GuideData = {
           "https://github.com/super-productivity/super-productivity/releases/tag/v20.3.2",
           "https://play.google.com/store/apps/details?id=io.vikunja.app",
         ],
-        note: "Super Productivity’s iPhone widget arrived in December 2026. Vikunja’s is in its Android test version.",
+        note: "Super Productivity has an iPhone widget. Vikunja’s is in its Android test version.",
       },
       {
         id: "focus-timer",

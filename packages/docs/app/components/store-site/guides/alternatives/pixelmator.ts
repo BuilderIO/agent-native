@@ -13,7 +13,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
     unique:
       "**You can start a poster from a template.** In the subscription app we could select a title and see the font, size and spacing beside the poster.",
     good: "The subscription app kept most of the fine feathers when we cut out an owl. Removing a bus left a second pile of rocks. **You can still buy the Mac app outright.**",
-    bad: "**The tools sit behind small icons without labels.** The $49.99 Mac app is separate from the one in Apple Creator Studio, which costs $12.99 a month or $129 a year. Apple Creator Studio includes the Warp tool.",
+    bad: "**The tools sit behind small icons without labels.** **The $49.99 Mac app is separate from the one in Apple Creator Studio.** Apple Creator Studio costs $12.99 a month or $129 a year and includes the Warp tool.",
     slides: [
       {
         src: "/store-preview/guides/pixelmator/layers-pixelmator-5.webp",
