@@ -841,14 +841,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mailcraft-split-inbox": {
     intro:
-      "Read the mail from people first and leave newsletters and automated notices for later, without either pile getting lost.",
+      "In MailCraft’s sample inbox, you can read personal messages separately from newsletters. You can import saved .eml and .mbox files, but you can’t connect a live inbox here.",
     points: [
-      "Direct and Lists tabs carry live conversation counts, and your date headings stay in place in both.",
-      "You can leave mailing lists, newsletters, billing notices and automated updates in Lists until later.",
-      "Your messages stay where they are, and Esc brings the unified inbox straight back.",
+      "Use Direct for personal conversations and Lists for newsletters, mailing lists, billing notices and automated updates.",
+      "You can see a live conversation count on each tab and keep the date headings in both views.",
+      "Press Esc to see all the sample messages together again without moving them.",
     ],
     howTo:
-      "Open the By Date menu above your messages and choose Split inbox. Switch between Direct and Lists at the top of your inbox.",
+      "In the sample inbox, open the By Date menu and choose Split inbox. Switch between Direct and Lists above the messages.",
   },
   "figcraft-original-tabs": {
     intro:
@@ -1320,7 +1320,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Review the results, since rumble and low voices can also trigger the detector. Your audio is never changed.",
     ],
     howTo:
-      "Under Analyze → Nyquist, open the publisher submenu and choose Detect plosives. Undo in Audacity removes the label track.",
+      "Under Analyze → Nyquist, open the mod submenu and choose Detect plosives. Undo in Audacity removes the label track.",
   },
   "audacity-tame-sibilance": {
     intro:
@@ -1330,7 +1330,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Set the reduction to zero to bypass processing. Undo in Audacity restores the original audio.",
     ],
     howTo:
-      "Under Effect → Nyquist, open the publisher submenu, choose Tame sibilance and click Apply.",
+      "Under Effect → Nyquist, open the mod submenu, choose Tame sibilance and click Apply.",
   },
   "lapce-review-changes": {
     intro:

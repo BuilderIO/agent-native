@@ -108,7 +108,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
+          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -125,7 +125,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
+          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
         status: "Can't test yet",
       },
     },
@@ -137,7 +137,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Umami against it.",
+          "Amplitude only works in a signed-in online account, so we haven’t timed Umami against it.",
         status: "Not tested",
       },
       "User feedback": {
@@ -183,11 +183,6 @@ export const gradeReasons: Partial<
       },
     },
     Memos: {
-      Compatibility: {
-        sentence:
-          "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
@@ -310,7 +305,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We built 10 published recipe chats in Open WebUI’s import format and checked them against its code, but we didn’t finish a live import in this round.",
+          "We made 10 sample chats from published recipes but didn’t finish importing them into Open WebUI.",
         status: "Not tested",
       },
       Performance: {
@@ -320,10 +315,20 @@ export const gradeReasons: Partial<
       },
     },
     Gemini: {
+      Compatibility: {
+        sentence:
+          "We couldn’t check whether past chats carry over because we didn’t have a Google test account for Gemini.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "We couldn’t confirm which months Google released Gemini updates to everyone.",
         status: "No public record",
+      },
+      Performance: {
+        sentence:
+          "Gemini’s answers come from AI models on Google’s servers, so a time would measure those servers, not the app.",
+        status: "Can't test yet",
       },
     },
     Jan: {
@@ -388,7 +393,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Compatibility: {
         sentence:
-          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
+          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
         status: "Not tested",
       },
       Performance: {
@@ -400,7 +405,7 @@ export const gradeReasons: Partial<
     Emdash: {
       Compatibility: {
         sentence:
-          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
+          "We couldn’t select the project folders in Emdash because the Mac’s file picker required an extra permission to control it.",
         status: "Not tested",
       },
       Performance: {
@@ -429,7 +434,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Cursor is now Grok Build. We couldn’t open its terms page, so we don’t know whether we may publish speed tests.",
+          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
         status: "Not tested",
       },
     },
@@ -446,26 +451,19 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+        status: "Not tested",
       },
     },
     Zed: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
       },
     },
   },
   "alternatives/datagrip": {
-    DBeaver: {
-      Compatibility: {
-        sentence:
-          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
-        status: "Not tested",
-      },
-    },
     DataGrip: {
       Compatibility: {
         sentence:
@@ -561,6 +559,13 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
+    "Google Drive": {
+      Performance: {
+        sentence:
+          "Google Drive syncs through Google’s servers, so a sync time would mostly measure those servers and your connection.",
+        status: "Can't test yet",
+      },
+    },
   },
   "alternatives/excel": {
     "GenOffice Sheets": {
@@ -597,7 +602,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We left Agent-Native Design out of the speed test, because its picture export failed when we checked it earlier.",
+          "Agent-Native Design’s production version needs a hosted database and sign-in settings, so we couldn’t time it running locally like FigCraft and OpenPencil.",
         status: "Not tested",
       },
       "User feedback": {
@@ -608,7 +613,7 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
+          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
       },
     },
@@ -636,21 +641,7 @@ export const gradeReasons: Partial<
     "Final Cut Pro": {
       Performance: {
         sentence:
-          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24.",
-        status: "Not graded",
-      },
-    },
-    Kdenlive: {
-      Performance: {
-        sentence:
-          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24.",
-        status: "Not graded",
-      },
-    },
-    Shotcut: {
-      Performance: {
-        sentence:
-          "In this comparison, only the export met our rules for a shared job. A speed grade needs at least three shared jobs. We graded Shotcut’s speed separately in our CapCut comparison.",
+          "We couldn’t finish a fair speed test of Final Cut Pro on December 24.",
         status: "Not graded",
       },
     },
@@ -688,7 +679,7 @@ export const gradeReasons: Partial<
     muCommander: {
       Compatibility: {
         sentence:
-          "muCommander works with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
+          "Two folder copies stalled in muCommander. When we tried again, its file panes wouldn’t open the test folders.",
         status: "Not tested",
       },
       "User feedback": {
@@ -748,11 +739,6 @@ export const gradeReasons: Partial<
       },
     },
     Thunderbird: {
-      Compatibility: {
-        sentence:
-          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed Thunderbird, because we have no test mailbox with the same mail in all the apps.",
@@ -788,7 +774,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
         status: "Not tested",
       },
       "User feedback": {
@@ -809,16 +796,12 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
         status: "Not tested",
       },
     },
     Thunderbird: {
-      Compatibility: {
-        sentence:
-          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a move to Thunderbird.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We only tried Thunderbird on Linux, so we couldn’t compare it fairly with Google Calendar on a Mac.",
@@ -1052,7 +1035,7 @@ export const gradeReasons: Partial<
     Cap: {
       Compatibility: {
         sentence:
-          "We haven’t checked yet whether Cap’s Loom imports work, or whether its exported files open cleanly in the other apps.",
+          "We couldn’t run Cap’s editor on the test machine to check whether it opened the same 10 MP4 recordings.",
         status: "Not tested",
       },
       Performance: {
@@ -1105,11 +1088,6 @@ export const gradeReasons: Partial<
       },
     },
     drawDB: {
-      Performance: {
-        sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for drawDB.",
@@ -1212,7 +1190,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -1224,7 +1202,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -1241,7 +1219,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -1313,11 +1291,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/onenote": {
     AFFiNE: {
-      Compatibility: {
-        sentence:
-          "We found a way to import OneNote sections, but no way to send an editable notebook back.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because we don’t have the same notebook set up in each app.",
@@ -1337,11 +1310,6 @@ export const gradeReasons: Partial<
       },
     },
     NoteCraft: {
-      Compatibility: {
-        sentence:
-          "We found a way to import OneNote sections, but no way to send an editable notebook back.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because we don’t have the same notebook set up in each app.",
@@ -1385,11 +1353,6 @@ export const gradeReasons: Partial<
       },
     },
     Thunderbird: {
-      Compatibility: {
-        sentence:
-          "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed Thunderbird against Outlook, because we don’t have a separate Microsoft mailbox for testing.",
@@ -1410,10 +1373,6 @@ export const gradeReasons: Partial<
       },
     },
     Compositor: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
@@ -1467,7 +1426,7 @@ export const gradeReasons: Partial<
     Compositor: {
       Compatibility: {
         sentence:
-          "We haven’t graded this. We didn’t make the set of Pixelmator Pro files we’d need to test it.",
+          "We found only three published Pixelmator Pro files to test and we need ten before we can give a grade.",
         status: "Not graded",
       },
       "User feedback": {
@@ -1478,7 +1437,7 @@ export const gradeReasons: Partial<
     PhotoCraft: {
       Compatibility: {
         sentence:
-          "We haven’t graded this. We didn’t make the set of Pixelmator Pro files we’d need to test it.",
+          "We found only three published Pixelmator Pro files to test and we need ten before we can give a grade.",
         status: "Not graded",
       },
       Performance: {
@@ -1524,11 +1483,6 @@ export const gradeReasons: Partial<
       },
     },
     "Open Slide": {
-      Performance: {
-        sentence:
-          "We haven’t timed Open Slide here, because it can’t open PowerPoint files.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
@@ -1544,12 +1498,6 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    Kdenlive: {
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not tested",
-      },
-    },
     "Premiere Pro": {
       Development: {
         sentence:
@@ -1557,15 +1505,7 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
-    },
-    Shotcut: {
-      Performance: {
-        sentence:
-          "We haven’t finished a fair speed test of Shotcut for this comparison.",
+        sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
         status: "Not graded",
       },
     },
@@ -1574,7 +1514,7 @@ export const gradeReasons: Partial<
     "MuseScore Studio": {
       Compatibility: {
         sentence:
-          "We haven’t tested whether Sibelius reopens scores edited in MuseScore Studio, because the trial didn’t activate in our setup.",
+          "We couldn’t run MuseScore Studio on the test machines, and MuseScore itself made the 20 MusicXML files we used for LilyPond.",
         status: "Not tested",
       },
       Performance: {
@@ -1749,16 +1689,6 @@ export const gradeReasons: Partial<
           "We found dated Mail updates in April and July 2026, but couldn’t verify a full year of desktop releases.",
         status: "No public record",
       },
-      Features: {
-        sentence:
-          "We couldn't confirm a few of its features, and they could change the grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t grade Superhuman’s features or development, so it has no overall grade.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing.",
@@ -1766,11 +1696,6 @@ export const gradeReasons: Partial<
       },
     },
     Thunderbird: {
-      Compatibility: {
-        sentence:
-          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed Thunderbird against Superhuman, because we don’t have a paid Superhuman account for testing.",
@@ -1784,13 +1709,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/tableplus": {
-    DBeaver: {
-      Compatibility: {
-        sentence:
-          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
-        status: "Not tested",
-      },
-    },
     TablePlus: {
       Compatibility: {
         sentence:
@@ -1953,7 +1871,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Cursor is now Grok Build. We couldn’t open its terms page, so we don’t know whether we may publish speed tests.",
+          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
         status: "Not tested",
       },
     },
@@ -1970,8 +1888,8 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+        status: "Not tested",
       },
     },
     "Visual Studio Code": {
@@ -1984,8 +1902,8 @@ export const gradeReasons: Partial<
     Zed: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
       },
     },
   },
@@ -2007,8 +1925,8 @@ export const gradeReasons: Partial<
     iTerm2: {
       Compatibility: {
         sentence:
-          "All three run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
-        status: "Not graded",
+          "We couldn’t use iTerm2’s menus on our test Mac to check all 18 colors in each theme.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2122,7 +2040,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
         status: "Not tested",
       },
     },
@@ -2173,8 +2092,8 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+        status: "Not tested",
       },
     },
     "Visual Studio Code": {
@@ -2229,10 +2148,6 @@ export const gradeReasons: Partial<
       },
     },
     Compositor: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
@@ -2377,7 +2292,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -2394,14 +2309,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
     "Mermaid Live Editor": {
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -2410,7 +2325,14 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
+          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
+        status: "Not tested",
+      },
+    },
+    "Agent-Native Design": {
+      Performance: {
+        sentence:
+          "Agent-Native Design’s production version needs a hosted database and sign-in settings, so we couldn’t time it running locally like FigCraft and OpenPencil.",
         status: "Not tested",
       },
     },
@@ -2584,13 +2506,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/kdenlive": {
-    Kdenlive: {
-      Performance: {
-        sentence:
-          "We graded Kdenlive’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
-        status: "Not graded",
-      },
-    },
     "Premiere Pro": {
       Development: {
         sentence:
@@ -2598,8 +2513,15 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
+        sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
         status: "Not tested",
+      },
+    },
+    Kdenlive: {
+      Performance: {
+        sentence:
+          "We graded Kdenlive’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
+        status: "Not graded",
       },
     },
   },
@@ -2790,11 +2712,6 @@ export const gradeReasons: Partial<
       },
     },
     Memos: {
-      Compatibility: {
-        sentence:
-          "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
@@ -2837,7 +2754,7 @@ export const gradeReasons: Partial<
     "MuseScore Studio": {
       Compatibility: {
         sentence:
-          "We haven’t tested whether Sibelius reopens scores edited in MuseScore Studio, because the trial didn’t activate in our setup.",
+          "We couldn’t run MuseScore Studio on the test machines, and MuseScore itself made the 20 MusicXML files we used for LilyPond.",
         status: "Not tested",
       },
       Performance: {
@@ -2873,11 +2790,6 @@ export const gradeReasons: Partial<
       },
     },
     NoteCraft: {
-      Compatibility: {
-        sentence:
-          "We found a way to import OneNote sections, but no way to send an editable notebook back.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because we don’t have the same notebook set up in each app.",
@@ -2909,7 +2821,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We built 10 published recipe chats in Open WebUI’s import format and checked them against its code, but we didn’t finish a live import in this round.",
+          "We made 10 sample chats from published recipes but didn’t finish importing them into Open WebUI.",
         status: "Not tested",
       },
       Performance: {
@@ -2923,6 +2835,13 @@ export const gradeReasons: Partial<
         sentence:
           "With ChatGPT running on OpenAI’s servers and Jan using a local model, we’d mostly be timing the models and the hardware.",
         status: "Not tested",
+      },
+    },
+    Gemini: {
+      Performance: {
+        sentence:
+          "Gemini’s answers come from AI models on Google’s servers, so a time would measure those servers, not the app.",
+        status: "Can't test yet",
       },
     },
   },
@@ -3005,7 +2924,7 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
+          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
       },
     },
@@ -3014,6 +2933,13 @@ export const gradeReasons: Partial<
         sentence:
           "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
         status: "Too few reports",
+      },
+    },
+    "Agent-Native Design": {
+      Performance: {
+        sentence:
+          "Agent-Native Design’s production version needs a hosted database and sign-in settings, so we couldn’t time it running locally like FigCraft and OpenPencil.",
+        status: "Not tested",
       },
     },
   },
@@ -3026,11 +2952,6 @@ export const gradeReasons: Partial<
       },
     },
     "Open Slide": {
-      Performance: {
-        sentence:
-          "We haven’t timed Open Slide here, because it can’t open PowerPoint files.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
@@ -3077,7 +2998,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
+          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -3094,7 +3015,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
+          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
         status: "Can't test yet",
       },
     },
@@ -3147,7 +3068,7 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
+        sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
         status: "Not tested",
       },
     },
@@ -3300,6 +3221,13 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
+    "Google Drive": {
+      Performance: {
+        sentence:
+          "Google Drive syncs through Google’s servers, so a sync time would mostly measure those servers and your connection.",
+        status: "Can't test yet",
+      },
+    },
   },
   "reviews/t3": {
     Conductor: {
@@ -3317,7 +3245,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Compatibility: {
         sentence:
-          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
+          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
         status: "Not tested",
       },
       Performance: {
@@ -3407,8 +3335,8 @@ export const gradeReasons: Partial<
     Zed: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
       },
     },
   },

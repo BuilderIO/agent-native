@@ -8,10 +8,10 @@ export const superhuman: GuideData = {
       {
         id: "accounts",
         name: "All your accounts in one inbox",
-        values: ["unknown", "verified", "verified"],
-        note: "Thunderbird’s Unified Folders mode brings accounts together in one list. Agent-Native Mail joins several Gmail accounts in one inbox. We haven’t confirmed this for Superhuman.",
+        values: ["missing", "verified", "verified"],
+        note: "Thunderbird’s Unified Folders mode brings accounts together in one list. Agent-Native Mail joins several Gmail accounts in one inbox. Superhuman takes several accounts, but in November 2025 its head of community wrote that it had no plans for a unified inbox.",
         sources: [
-          "",
+          "https://connect.superhuman.com/t/introducing-superhuman/57946/57",
           "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/README.md",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messenger.ftl",
         ],
@@ -270,5 +270,5 @@ export const superhuman: GuideData = {
   takeaway:
     "**Try Thunderbird first if you want a free desktop inbox.** Keep Superhuman if you rely on its keyboard routine or read receipts. **Try Agent-Native Mail alongside Thunderbird or Superhuman if you use Gmail and want a free web inbox.**",
   method:
-    "Superhuman’s answers come from its plans and help pages, and we haven’t used it. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. Each app’s user feedback sources are listed with its reports. A user feedback grade needs 10 reports. Compatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open. We left searching mail and attaching files out of the feature table, because we couldn’t check them in Superhuman.",
+    "Superhuman’s answers come from its plans and help pages and its community forum, and we haven’t used it. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. Each app’s user feedback sources are listed with its reports. A user feedback grade needs 10 reports. Compatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open. We left searching mail and attaching files out of the feature table, because we couldn’t check them in Superhuman.",
 };

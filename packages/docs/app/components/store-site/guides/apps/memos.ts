@@ -57,8 +57,8 @@ export const memos: AppGuide = {
         {
           app: "Notes from Apple Notes",
           cells: [
-            { status: "unknown", text: "No import found" },
-            "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+            { status: "missing", text: "Doesn’t open them" },
+            "Memos’ import page takes only a ZIP file exported by Memos. We tried 10 published Markdown notes from Apple Notes on Linux and it refused every one as not a ZIP file. You can paste one note at a time into its editor instead, and the text saves.",
           ],
         },
         {

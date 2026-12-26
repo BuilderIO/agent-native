@@ -2983,7 +2983,7 @@
       "id": "mailcraft-split-inbox",
       "app": "mailcraft",
       "title": "Split inbox",
-      "summary": "Separate mailing lists and automated notices from direct conversations inside your Inbox.",
+      "summary": "Try Direct and Lists tabs in MailCraft’s sample inbox. You can import saved .eml and .mbox files, but you can’t connect a live inbox here.",
       "url": "https://www.agent-native.com/apps/mods/mailcraft-split-inbox/",
       "status": "source",
       "source": {

@@ -21,8 +21,8 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Can I reschedule a meeting for someone else?", // i18n-ignore: English editorial edition only.
         detail:
-          "This edition of MailCraft shows sample appointments only. If you manage a colleague’s calendar, keep Outlook to reschedule meetings and notify guests.",
-        label: "MailCraft’s offline demo", // i18n-ignore: English editorial edition only.
+          "This edition of MailCraft opens calendar files you saved (.ics or .ical), but it doesn’t sync with a live calendar or notify guests. If you manage a colleague’s calendar, keep Outlook to reschedule meetings and notify guests.",
+        label: "MailCraft’s import file types", // i18n-ignore: English editorial edition only.
         url: "https://github.com/UCSLabs/mailcraft/tree/v0.17.1#readme",
       },
       {

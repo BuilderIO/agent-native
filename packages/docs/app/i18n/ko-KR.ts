@@ -1251,9 +1251,9 @@ const koKR = {
     modsShelf: "무료 모드",
     title: "한 사람 한 사람에게 맞춰지는 앱.",
     tagline:
-      "내 것으로 만들 수 있는 무료 오픈 소스 앱. AI 에이전트에게 바꿀 내용을 말하거나 커뮤니티 모드를 설치하세요. 사용 중인 Claude 또는 ChatGPT 요금제로 작동합니다.",
+      "내 것으로 만들 수 있는 오픈 소스 앱을 포함한 무료 앱. AI 에이전트에게 바꿀 내용을 말하거나 커뮤니티 모드를 설치하세요. 사용 중인 Claude 또는 ChatGPT 요금제로 작동합니다.",
     demo: "FigCraft에 모드 두 개를 설치하고 Claude에게 텍스트만 편집하는 도구를 요청합니다.",
-    appsPageTitle: "내 마음대로 바꿀 수 있는 무료 오픈소스 앱",
+    appsPageTitle: "대부분 오픈 소스인 무료 앱",
     browseAll: "모든 앱 보기",
     mods: "무료 모드",
     framework:
@@ -1261,7 +1261,8 @@ const koKR = {
     download: "macOS용 다운로드",
     apps: "앱",
     reviews: "리뷰",
-    intro: "어느 부분이든 맞춤 설정할 수 있는 무료 오픈 소스 앱을 둘러보세요.",
+    intro:
+      "대부분 오픈 소스인 무료 앱을 둘러보고, 모드로 바꿀 수 있는 앱을 확인하세요.",
     search: "앱 검색",
     results: "검색 결과",
     more: "다른 앱",
@@ -1332,7 +1333,8 @@ const koKR = {
       materialcraft: "블록을 연결해 3D 모델용 반복 텍스처를 만드세요.",
       solidcraft: "치수를 넣은 스케치로 3D 프린팅용 부품을 설계하세요.",
       notecraft: "노트를 쓰고 스케치하세요. 페이지는 앱 안에 남습니다.",
-      mailcraft: "오프라인에서 예제 메일과 일정 및 연락처 탐색.",
+      mailcraft:
+        "예제 메일을 살펴보거나 저장해 둔 .eml 및 .mbox 파일을 가져오세요.",
       artcraft: "AI로 이미지와 동영상 생성.",
       anicraft: "2D 벡터 애니메이션 제작.",
       fontcraft: "글꼴 비교 및 관리.",
@@ -1350,7 +1352,8 @@ const koKR = {
       jspaint: "클래식 그림판 도구로 스케치하고 픽셀 아트를 그리세요.",
       graphviz: "DOT 텍스트를 입력하는 대로 바뀌는 다이어그램으로 만드세요.",
       memos: "메모를 남기고 태그로 찾으세요.",
-      "open-webui": "연결한 AI 모델과 비공개 워크스페이스에서 대화하세요.",
+      "open-webui":
+        "내 컴퓨터에 있거나 연결한 제공업체의 AI 모델과 대화하세요.",
       zen: "워크스페이스와 분할 보기를 갖춘 Firefox 기반 브라우저입니다.",
       syncthing: "폴더를 다른 기기와 비공개로 동기화하세요.",
       openslide: "와이드스크린 슬라이드를 만들고 발표하세요.",

@@ -1278,9 +1278,9 @@ const deDE = {
     modsShelf: "Kostenlose Mods",
     title: "Apps, die sich jedem Menschen anpassen.",
     tagline:
-      "Kostenlose Open-Source-Apps, die du dir zu eigen machst. Sag deinem KI-Agenten, was er ändern soll, oder installiere Community-Mods. Funktioniert mit deinem Claude- oder ChatGPT-Abo.",
+      "Kostenlose Apps, darunter Open-Source-Apps, die du dir zu eigen machen kannst. Sag deinem KI-Agenten, was er ändern soll, oder installiere Community-Mods. Funktioniert mit deinem Claude- oder ChatGPT-Abo.",
     demo: "Installiere zwei FigCraft-Mods und bitte Claude um ein Werkzeug nur für Text.",
-    appsPageTitle: "Kostenlose Open-Source-Apps zum Anpassen",
+    appsPageTitle: "Kostenlose Apps, die meisten davon Open Source",
     browseAll: "Alle Apps ansehen",
     mods: "Kostenlose Mods",
     framework:
@@ -1289,7 +1289,7 @@ const deDE = {
     apps: "Anwendungen",
     reviews: "Testberichte",
     intro:
-      "Entdecke kostenlose Open-Source-Apps, bei denen du jeden Teil anpassen kannst.",
+      "Entdecke kostenlose Apps, die meisten davon Open Source, und sieh, welche du mit Mods ändern kannst.",
     search: "Apps suchen",
     results: "Ergebnisse",
     more: "Weitere Apps",
@@ -1370,7 +1370,8 @@ const deDE = {
       solidcraft: "Konstruiere Teile für den 3D-Druck aus bemaßten Skizzen.",
       notecraft:
         "Schreibe und skizziere Notizen. Deine Seiten bleiben in der App.",
-      mailcraft: "Erkunde Beispielpostfach, Kalender und Kontakte offline.",
+      mailcraft:
+        "Probiere Beispiel-Mails aus oder importiere gespeicherte .eml- und .mbox-Dateien.",
       artcraft: "Erstelle Bilder und Videos mit KI.",
       anicraft: "Animiere 2D-Vektorgrafiken.",
       fontcraft: "Vergleiche und ordne Schriften.",
@@ -1393,7 +1394,7 @@ const deDE = {
         "Mach aus DOT-Text Diagramme, die sich beim Tippen aktualisieren.",
       memos: "Schreibe Notizen auf und finde sie über Tags wieder.",
       "open-webui":
-        "Chatte mit KI-Modellen, die du verbindest, in einem privaten Arbeitsbereich.",
+        "Chatte mit KI-Modellen auf deinem eigenen Computer oder von einem Anbieter, den du verbindest.",
       zen: "Ein Firefox-basierter Browser mit Arbeitsbereichen und geteilten Ansichten.",
       syncthing: "Halte Ordner privat mit deinen anderen Geräten synchron.",
       openslide:
