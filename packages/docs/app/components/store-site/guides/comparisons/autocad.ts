@@ -1,10 +1,8 @@
-import { autocadTrial } from "../autocad-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const autocad: GuideData = {
   slug: "autocad",
-  trial: autocadTrial,
   feedback: [
     {
       name: "AutoCAD",

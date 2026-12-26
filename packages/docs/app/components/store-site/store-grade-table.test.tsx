@@ -1696,3 +1696,33 @@ it("says Unverified, without a grade or a link, when we have no Customization an
     view.unmount();
   }
 });
+
+it("says in the open why AutoCAD’s and CADCraft’s Overall leaves speed out", async () => {
+  const guide = alternatives.find(({ slug }) => slug === "autocad");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  const products = [
+    originalValues(originalScores),
+    ...rows.map((entry) => appValues(guideScore(entry))),
+  ];
+  const coverage = gradeCoverage(products);
+  const [note] = coverage.overallNotes;
+  assert.isDefined(note);
+  expect(coverage.overallNotes).toHaveLength(1);
+  expect(gradeNotesMarkdown(coverage).startsWith(note.english)).toBe(true);
+  const view = render(<GradeTable products={products} />);
+  expect(view.getByText(note.english).closest("details")).toBeNull();
+  cleanup();
+  const french = render(<GradeTable products={products} />, "fr-FR");
+  expect(
+    await french.findByText(/^Pour le moment, Performance ne compte pas/),
+  ).toBeDefined();
+  cleanup();
+  const graded = products.map((product) => ({
+    ...product,
+    cells: product.cells.map((cell) => ({ ...cell, value: 80 })),
+  }));
+  expect(
+    render(<GradeTable products={graded} />).queryByText(note.english),
+  ).toBeNull();
+});
