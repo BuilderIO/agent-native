@@ -4,41 +4,9 @@
       "h": "4bd2644d5c16",
       "t": "WordCraft 評測：它能取代 Microsoft Word 或 Google Docs 嗎？"
     },
-    "rev:wordcraft:desc": {
-      "h": "1bf429177df4",
-      "t": "WordCraft 是免費的文書處理程式，提供 Word 的索引標籤、樣式和校閱工具，適合自己撰寫和編輯文件。它無法執行 Word 巨集，也不能和同事即時共同編輯。"
-    },
     "rev:wordcraft:edition": {
       "h": "cdb6cd4004c6",
       "t": "評測日期：2026 年 12 月 · Mac 上的 WordCraft 0.21.0 · 使用報告、合約和已發布的 Word 檔案"
-    },
-    "rev:wordcraft:v.intro": {
-      "h": "7133a017fefd",
-      "t": "**WordCraft 適合自己撰寫的信件或報告。** 如果有人請您檢查第 12 頁的表格，建議改用表格標題搜尋。即使頁數相同，換行位置也可能和 Word 不同，因此您看到的頁面可能不一樣。"
-    },
-    "rev:wordcraft:v.good[0]": {
-      "h": "793ff3470a98",
-      "t": "**您原本使用 Word 的習慣依然適用。** 註腳在「參考資料」索引標籤，追蹤修訂在「校閱」索引標籤，方程式在「插入」索引標籤，都和您預期的一樣。Google Docs 使用者需要多花些時間熟悉，因為按鈕多得多。"
-    },
-    "rev:wordcraft:v.good[1]": {
-      "h": "9588858cd824",
-      "t": "**大多數文件的頁數都維持不變。** 在另一項測試中，我們比較了 WordCraft 命令列工具產生的 PDF，以及作者用 Word 製作的 PDF。22 份文件中有 18 份頁數相同。"
-    },
-    "rev:wordcraft:v.good[2]": {
-      "h": "9c79731218cb",
-      "t": "**您可以按章節整理論文。** WordCraft 會根據標題建立目錄。文件列出 APA 和 MLA 引用格式，並支援 Zotero。整篇論文都搬過來之前，先試試其中一章。"
-    },
-    "rev:wordcraft:v.bad[0]": {
-      "h": "18fd995f4f58",
-      "t": "**請保留自己的副本。** WordCraft 開發者稱它仍處於 alpha 階段。有人回報程式當機，而且沒有版本記錄可供還原。進行大幅編輯前，請先另存一份加上日期的副本。"
-    },
-    "rev:wordcraft:v.bad[1]": {
-      "h": "7e5c484ec2ee",
-      "t": "**它一次只能供一位作者使用。** 您無法和別人在同一份文件中協作，只能互相傳送副本，再自行合併修改內容。在 Word 中建立的巨集也無法執行。如果您需要即時共同編輯或使用 Word 巨集，請繼續使用目前的工具。"
-    },
-    "rev:wordcraft:v.bad[2]": {
-      "h": "c1dc5ff52d2d",
-      "t": "**列印前請檢查目錄。** 一份有長表格、共 44 頁的聯合國預算文件，使用 WordCraft 的 Mac 命令列工具輸出 PDF 後變成 53 頁。"
     },
     "rev:wordcraft:choice": {
       "h": "9e0aa1e40c87",
@@ -47,6 +15,70 @@
     "rev:wordcraft:reason": {
       "h": "a74ffdd2399b",
       "t": "WordCraft 將 Word 的索引標籤、樣式和校閱工具放進免費應用程式。**適合能在分享完成的草稿前檢查分頁的個人寫作者。**"
+    },
+    "rev:wordcraft:headline": {
+      "h": "6bbd98744e2b",
+      "t": "WordCraft 用起來像 Microsoft Word 嗎？"
+    },
+    "rev:wordcraft:body": {
+      "h": "f920311e3934",
+      "t": "Word 使用者會認得頁邊註解和標題清單。**如果您從 Google Docs 轉來，會看到更多按鈕，而且每份草稿都要另存成獨立檔案。**"
+    },
+    "rev:wordcraft:result": {
+      "h": "40a6c34832da",
+      "t": "您可以直接開啟 Word 文件。WordCraft 開發者表示，桌面應用程式可離線使用，檔案會保存在您的電腦上。"
+    },
+    "rev:wordcraft:snag": {
+      "h": "9702edba8073",
+      "t": "如果團隊共用一份草稿，轉換會比較麻煩。在 WordCraft 中，您得自行合併每個人的修改內容。"
+    },
+    "rev:wordcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:wordcraft:tradeoff": {
+      "h": "9c4e892ffc76",
+      "t": "根據 WordCraft 的說法，**您可以在桌面應用程式中離線檢視變更並比較草稿**。\n\n如果您會自動化處理 Word 工作，請保留 Word。WordCraft 表示，它會保留 Word 巨集，但只會執行自己的巨集。"
+    },
+    "rev:wordcraft:takeaway": {
+      "h": "578587c8710f",
+      "t": "**如果您喜歡 Word 的版面，並想使用免費桌面應用程式（包括 Linux 版），可選擇 WordCraft 進行個人寫作。** 試著使用一份熟悉文件的副本，並檢查讀者會參照的頁面。\n\n**如果您需要精確的頁碼參照或 Word 巨集，請繼續使用 Word。** 如果多人每天都要編輯同一份草稿，**Google Docs 更方便**，不必來回傳送副本。"
+    },
+    "rev:wordcraft:feedback": {
+      "h": "6afcbc811e4f",
+      "t": "我們不把錯誤追蹤器或支援論壇列入統計，因為人們通常會在那裡回報問題。WordCraft 的使用者回饋約有一半來自 X 上的貼文。"
+    },
+    "rev:wordcraft:desc": {
+      "h": "1bf429177df4",
+      "t": "WordCraft 是免費的文書處理程式，提供 Word 的索引標籤、樣式和校閱工具，適合自己撰寫和編輯文件。它無法執行 Word 巨集，也不能和同事即時共同編輯。"
+    },
+    "rev:wordcraft:v.intro": {
+      "h": "118133187155",
+      "t": "**WordCraft 是免費的文書處理程式，適合自行撰寫信件和報告的人使用。**如果您熟悉 Word，它的工具用起來也很順手，但分享完成的文件前，您需要檢查版面。"
+    },
+    "rev:wordcraft:v.good[0]": {
+      "h": "793ff3470a98",
+      "t": "**您原本使用 Word 的習慣依然適用。** 註腳在「參考資料」索引標籤，追蹤修訂在「校閱」索引標籤，方程式在「插入」索引標籤，都和您預期的一樣。Google Docs 使用者需要多花些時間熟悉，因為按鈕多得多。"
+    },
+    "rev:wordcraft:v.good[1]": {
+      "h": "70439b4fb0f0",
+      "t": "**我們比較 WordCraft 命令列工具產生的 PDF 與作者用 Word 製作的 PDF，發現大多數文件的頁數相同。**即使如此，表格仍可能移到其他頁面。"
+    },
+    "rev:wordcraft:v.good[2]": {
+      "h": "9c79731218cb",
+      "t": "**您可以按章節整理論文。** WordCraft 會根據標題建立目錄。文件列出 APA 和 MLA 引用格式，並支援 Zotero。整篇論文都搬過來之前，先試試其中一章。"
+    },
+    "rev:wordcraft:v.bad[0]": {
+      "h": "4cd5409c6f55",
+      "t": "**大幅編輯前，請先儲存一份附有日期的副本。**WordCraft 仍處於 alpha 階段，使用者曾回報程式當機，而且沒有版本記錄可供還原。"
+    },
+    "rev:wordcraft:v.bad[1]": {
+      "h": "1f840cd584dc",
+      "t": "**一次只能由一位作者使用。**如果您需要共同編輯或執行 Word 巨集，請保留 Word。"
+    },
+    "rev:wordcraft:v.bad[2]": {
+      "h": "79d0f51c49ac",
+      "t": "**列印前請檢查頁碼參照。**長表格曾讓一份預算文件多出好幾頁，所以如果同事指引您查看第 12 頁，請搜尋表格標題。"
     },
     "rev:wordcraft:win.alt": {
       "h": "334940d2daa0",
@@ -108,41 +140,9 @@
       "h": "199c9fffb533",
       "t": "在 WordCraft 中將一封虛構三行信件的日期加粗。"
     },
-    "rev:wordcraft:headline": {
-      "h": "6bbd98744e2b",
-      "t": "WordCraft 用起來像 Microsoft Word 嗎？"
-    },
-    "rev:wordcraft:body": {
-      "h": "f920311e3934",
-      "t": "Word 使用者會認得頁邊註解和標題清單。**如果您從 Google Docs 轉來，會看到更多按鈕，而且每份草稿都要另存成獨立檔案。**"
-    },
-    "rev:wordcraft:result": {
-      "h": "40a6c34832da",
-      "t": "您可以直接開啟 Word 文件。WordCraft 開發者表示，桌面應用程式可離線使用，檔案會保存在您的電腦上。"
-    },
-    "rev:wordcraft:snag": {
-      "h": "9702edba8073",
-      "t": "如果團隊共用一份草稿，轉換會比較麻煩。在 WordCraft 中，您得自行合併每個人的修改內容。"
-    },
-    "rev:wordcraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:wordcraft:tradeoff": {
-      "h": "d8e67581cadf",
-      "t": "**您可以在桌面應用程式中離線校閱修改內容。** WordCraft 表示，桌面版也能比較兩份草稿。如果您在 Word 中使用自動化功能，請先確認需要哪些巨集。WordCraft 表示會保留 Word 巨集，但只能執行自家的巨集。"
-    },
-    "rev:wordcraft:takeaway": {
-      "h": "578587c8710f",
-      "t": "**如果您喜歡 Word 的版面，並想使用免費桌面應用程式（包括 Linux 版），可選擇 WordCraft 進行個人寫作。** 試著使用一份熟悉文件的副本，並檢查讀者會參照的頁面。\n\n**如果您需要精確的頁碼參照或 Word 巨集，請繼續使用 Word。** 如果多人每天都要編輯同一份草稿，**Google Docs 更方便**，不必來回傳送副本。"
-    },
-    "rev:wordcraft:feedback": {
-      "h": "6afcbc811e4f",
-      "t": "我們不把錯誤追蹤器或支援論壇列入統計，因為人們通常會在那裡回報問題。WordCraft 的使用者回饋約有一半來自 X 上的貼文。"
-    },
     "rev:wordcraft:perf": {
-      "h": "7dfa5916f380",
-      "t": "LibreOffice Writer 開啟一份 836,000 字的圖文文件最快，約需兩秒。WordCraft 不到三秒，Microsoft Word 則約需八秒。LibreOffice 的儲存速度也最快，不過四款程式都不到兩秒。ONLYOFFICE 修改一份 1.7-million 字文件中的 5,168 處符合項目，花了五分鐘以上；另外三款都只花了幾秒。"
+      "h": "bdb5695d0c5e",
+      "t": "**LibreOffice Writer 開啟和儲存含有大量插圖的長文件最快；WordCraft 則最快完成整份草稿的文字取代。**在 ONLYOFFICE 中，這項編輯花了五分鐘以上；在 Word 和另外兩款編輯器中只花了幾秒。"
     },
     "rev:wordcraft:method[0][0]": {
       "h": "3d6fa8efe176",
@@ -193,8 +193,8 @@
       "t": "將 Word 檔案儲存時，WordCraft 會保留哪些內容？"
     },
     "rev:wordcraft:compat.body": {
-      "h": "8939ed9df25e",
-      "t": "**我們在 WordCraft 命令列工具儲存的檔案中找到了文字、註解、註腳、表格和追蹤修訂。** 我們沒有在 Word 中開啟這些檔案，因此無法保證版面相同。WordCraft 會用固定字型取代佈景主題字型，所以之後變更佈景主題時，原本的字型可能仍會保留。"
+      "h": "24234df83b57",
+      "t": "**我們在 WordCraft 命令列工具儲存的檔案中，找到了文字、留言、註腳、表格和追蹤修訂。**我們沒有在 Word 中開啟這些檔案。\n\n這不代表版面一定相同。\n\nWordCraft 會將佈景主題字型換成固定字型，因此之後變更佈景主題時，可能仍會保留舊字型。"
     },
     "rev:wordcraft:compat.evidence": {
       "h": "d5e1eb1794d6",
@@ -245,16 +245,20 @@
       "t": "WordCraft 開啟 Word 檔案時，版面會跑掉嗎？"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "b18c775c3eb2",
-      "t": "**如果版面必須和 Word 完全一致，使用 WordCraft 會有風險。**請在 Word 中檢查要傳回的檔案。12 份文件中，只有四份在兩個應用程式中看起來都正確。五份在 WordCraft 網頁版中看起來正確，九份稍微編輯後在 Word 中看起來正確。\n\n頁數可能看不出細微變動，但長表格可能改變整份文件的長度。在另一項使用 WordCraft 命令列工具的 PDF 測試中，一份 44 頁的預算文件增加到 53 頁。在 ONLYOFFICE 中則維持 44 頁。"
+      "h": "bb279ba821c1",
+      "t": "**寄出前，請先用 Word 開啟已儲存的副本。**在我們檢查網頁編輯器時，大多數檔案回到 Word 後看起來正常，但只有少數檔案在兩款應用程式中都顯示正常。"
+    },
+    "rev:wordcraft:story:word-files.b[1].t[0]": {
+      "h": "f35a2e762da1",
+      "t": "請特別檢查表格底色和分頁符號。我們使用命令列工具製作 PDF 時，一份預算文件中的長表格讓頁數在 WordCraft 中從 44 頁增加到 53 頁，而 ONLYOFFICE 則維持 44 頁。"
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
       "t": "WordCraft 能處理註解和追蹤修訂嗎？"
     },
     "rev:wordcraft:story:reviewing.body": {
-      "h": "8bd24f41e255",
-      "t": "**可以，適合有幾位審閱者的合約或文章。**每個人的編輯內容會以不同顏色標示，您可以逐一接受或拒絕變更。文件內容太密集時就比較棘手：有位審閱者表示，註解會蓋住文字，很難看出每則註解對應哪段內容。\n\n**審閱者必須輪流編輯。**在 Word 或 Google 文件中，大家可以同時編輯同一份檔案。WordCraft 則會傳遞檔案副本；如果有人忘了追蹤修訂，WordCraft 表示您需要使用桌面應用程式才能比較兩份草稿。"
+      "h": "dbeb6624c412",
+      "t": "**可以，適合有幾位審閱者的合約或論文。**每位使用者的編輯都會以不同顏色標示，您可以逐項接受或拒絕變更。\n\n內容擁擠的文件比較難處理：有位審閱者回報，留言會蓋住文字，很難看出每則留言指的是哪一段。\n\n**審閱者必須輪流編輯。**在 Word 或 Google Docs 中，他們可以一起編輯同一份檔案。\n\nWordCraft 會讓使用者互相傳送副本。它表示，如果有人忘了追蹤編輯，您需要使用桌面應用程式比較兩份草稿。"
     },
     "rev:wordcraft:story:reviewing.img[0].alt": {
       "h": "b670e409c68a",
@@ -277,8 +281,8 @@
       "t": "WordCraft 能排版圖片和表格嗎？"
     },
     "rev:wordcraft:story:pictures-and-tables.body": {
-      "h": "3b2435885831",
-      "t": "**WordCraft 能處理報告或電子報，但複雜表格需要仔細檢查。**您可以合併儲存格、排序列，並讓表格標題在每一頁重複顯示。您也可以在兩欄文字上方放置寬幅照片。WordCraft 的說明文件解釋了如何讓文字環繞圖片，並指出**您可以檢視 Word 中的圖表，但無法編輯**。有人回報更改表格樣式和固定欄寬時遇到問題。如果您大多製作宣傳冊或表單，取消任何服務前，先用 WordCraft 完成一頁實際內容。"
+      "h": "ebc210e9cf19",
+      "t": "**WordCraft 能處理報告或電子報，但複雜的表格需要仔細檢查。**您可以合併儲存格、排序列，並讓表格標題在每一頁重複顯示。\n\n您可以在兩欄文字上方放置寬幅照片。\n\nWordCraft 的說明文件介紹了如何讓文字環繞圖片，並指出 **您可以檢視來自 Word 的圖表，但無法編輯圖表**。有人回報，修改表格樣式和維持欄寬時會遇到問題。\n\n如果您的工作大多是製作手冊或表單，取消任何服務前，請先用 WordCraft 完整製作一頁。"
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
       "h": "d429b1d7cb0b",
@@ -313,8 +317,8 @@
       "t": "WordCraft 能處理論文或長篇報告嗎？"
     },
     "rev:wordcraft:story:long-documents.body": {
-      "h": "5c9669a856fc",
-      "t": "**它具備所需工具，但別把快完成的論文搬過去。**WordCraft 會根據標題建立目錄、為註腳和圖片說明編號，也能排版公式。其說明文件列出 APA、MLA、Chicago 和 IEEE 引用格式。\n\n**先確認您的文獻管理工具是否相容。**WordCraft 表示可搭配 Zotero 使用，但不支援 EndNote 或 Mendeley。文件大小也很重要，因為有位使用者表示，一本放滿圖片的書太大，無法開啟。決定前，先試試最長的一章，並保留其中的圖片。"
+      "h": "f00ae3cadd70",
+      "t": "**功能都有，但別把快完成的論文搬過來。**WordCraft 會依據標題建立目錄、編排註腳和圖片說明的編號，也能設定方程式。\n\n它的說明文件列出 APA、MLA、Chicago 和 IEEE 引用格式。\n\n**請先確認您的文獻管理工具。**WordCraft 表示可搭配 Zotero 使用，但不支援 EndNote 或 Mendeley。\n\n文件大小也很重要，因為有位使用者回報，一本收錄大量圖表的書太大而無法開啟。\n\n決定前，請先試用含有圖表的最長章節。"
     },
     "rev:wordcraft:story:long-documents.img[0].alt": {
       "h": "d981cd7d2dcb",
@@ -345,8 +349,8 @@
       "t": "WordCraft 真的免費嗎？"
     },
     "rev:wordcraft:qa[0][1]": {
-      "h": "8ebe91bdd317",
-      "t": "**工作用途也免費。**WordCraft 是開放原始碼軟體，沒有付費版本。Microsoft Word 搭配 Microsoft 365 個人版，每月 $9.99 或每年 $99.99。使用 Microsoft 帳戶可免費使用 Word 網頁版。使用 Google 帳戶可免費使用 Google 文件。"
+      "h": "927c135c400c",
+      "t": "**也適合工作用途。**WordCraft 是開放原始碼軟體，沒有付費版本。\n\nMicrosoft 365 Personal 每月 $9.99，或每年 $99.99。Word 網頁版和 Google Docs 分別可搭配各自的帳戶免費使用。"
     },
     "rev:wordcraft:qa[0][2]": {
       "h": "4a6589b88beb",
@@ -365,8 +369,8 @@
       "t": "WordCraft 如何復原您的工作"
     },
     "rev:wordcraft:qa[2][0]": {
-      "h": "77b3644310ec",
-      "t": "WordCraft 在 Linux 上好用嗎？"
+      "h": "ef13f01014d9",
+      "t": "我可以在 Linux 上複製和貼上嗎？"
     },
     "rev:wordcraft:qa[2][1]": {
       "h": "19db7d11f340",
@@ -393,8 +397,8 @@
       "t": "WordCraft 能檢查我使用的語言拼字嗎？"
     },
     "rev:wordcraft:qa[4][1]": {
-      "h": "e75a0427e9f1",
-      "t": "**內建英文拼字檢查。**WordCraft 的說明文件列出其他語言的字典和語言套件。如果您使用阿拉伯文或中文，也請檢查分頁位置。我們試用的兩份文件都無法保留原本的字型。"
+      "h": "aebe080653b1",
+      "t": "**內建英文拼字檢查。**WordCraft 也列有其他語言的字典和語言套件。\n\n阿拉伯文和中文文件也請檢查分頁符號。我們的範例無法使用原本的字型。"
     },
     "rev:wordcraft:qa[4][2]": {
       "h": "64c4134575a4",
@@ -613,16 +617,16 @@
       "t": "Microsoft Word for Mac 中，咖啡飲品表格上方開啟了表格樣式"
     },
     "orig:word:perf.summary": {
-      "h": "7dfa5916f380",
-      "t": "LibreOffice Writer 開啟一份有插圖、836,000 個字的文件速度最快，大約只花兩秒。WordCraft 不到三秒，Microsoft Word 則大約花八秒。LibreOffice 儲存速度也最快，不過四款應用程式都不到兩秒。ONLYOFFICE 將一份有 1.7 百萬個字的文件中 5,168 個符合項目全部取代，花了五分多鐘；其他三款只花了幾秒。"
+      "h": "bdb5695d0c5e",
+      "t": "**LibreOffice Writer 開啟和儲存含有大量插圖的長文件最快；WordCraft 則最快完成整份草稿的文字取代。**在 ONLYOFFICE 中，這項編輯花了五分鐘以上；在 Word 和另外兩款編輯器中只花了幾秒。"
     },
     "orig:word:perf.scope": {
-      "h": "43d17ea25372",
-      "t": "長篇插圖 Word 文件中三項工作的中位時間，每項測試三次 · 2026 年 12 月 25 日"
+      "h": "e58abafd9f4f",
+      "t": "Word 開啟這本書花的時間最長，但四款編輯器都在兩秒內完成儲存。"
     },
     "orig:word:perf.method": {
-      "h": "1ff9e8a8a81d",
-      "t": "2026 年 12 月 25 日 · 原書共 209,128 字和 13 張圖片。我們重複書中內容，製作較長的版本。開啟的文件有 836,392 字、49 張圖片，約 1,300 頁。我們加總了四段等待時間：執行 Open 指令、選取檔案、第一頁載入完成，以及輸入 Return 後文字顯示在頁面上的時間。用於取代測試的文件有 1,672,744 字。我們將 “mountain” 取代為 “icefield”，共 5,168 次，區分大小寫並包含 “mountains” 等字詞。兩個字詞都已填入欄位。我們從按下 Replace All 開始計時，直到畫面上最後一處變更完成，再檢查儲存的檔案是否包含全部 5,168 處變更。用於儲存測試的文件有 418,216 字和 25 張圖片，我們先在其中將 “glacier” 取代 708 次，這部分不計時。接著另存為新的 .docx 檔案。我們從最後一次啟動儲存的點擊或按鍵開始計時，直到檔案儲存完成。選擇名稱和資料夾的時間不計入。WordCraft 網頁版透過 Chrome 的儲存視窗存檔。我們檢查了文字、取代結果和圖片數量，但沒有檢查格式。每款應用程式都在各自的 Mac mini 上執行三次，設備配備 M4 晶片、16 GB 記憶體和 macOS 26.6.2（Word 16.118.1、Chrome 159.0.8154.113 中的 WordCraft、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0）。LibreOffice 的三次儲存測試，是另一個登入動作干擾第一次測試後，重新進行的一系列測試。"
+      "h": "c12f3cd1ca7b",
+      "t": "2026 年 12 月 25 日 · 每項工作進行三輪，並取中位數。原書有 209,128 個單字和 13 張圖片。我們使用重複原書內容製作的較長版本。開啟測試使用的版本有 836,392 個單字、49 張圖片，約 1,300 頁。我們加總四段等待時間：執行 Open 指令、選取檔案、第一頁載入完成，以及輸入 Return 後文字顯示在頁面上。取代測試使用的版本有 1,672,744 個單字。我們將 “mountain” 取代為 “icefield”，共取代 5,168 次，區分大小寫，並包含 “mountains” 等單字。兩個詞都已預先填入。我們從按下 Replace All 開始計時，到最後一項變更顯示在畫面上為止，接著檢查儲存的檔案是否完成全部 5,168 次取代。儲存測試使用的版本有 418,216 個單字和 25 張圖片，我們先在其中進行了 708 次不計時的 “glacier” 取代。我們將檔案另存為新名稱的 .docx 檔案。從最後一次啟動儲存的點擊或按鍵開始計時，直到檔案完整儲存為止。選擇檔名和資料夾的時間不計入。WordCraft 網頁版透過 Chrome 的儲存視窗儲存。我們檢查了文字、取代結果和圖片數量，但沒有檢查格式。每款應用程式都在各自的 Mac mini 上執行三次，電腦配備 M4 晶片、16 GB 記憶體和 macOS 26.6.2（Word 16.118.1、Chrome 中的 WordCraft 159.0.8154.113、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0）。LibreOffice 的三次儲存測試是在另一個登入程序干擾第一次測試後，透過重複測試取得。"
     },
     "orig:word:perf.limits": {
       "h": "f32acc7094d8",
