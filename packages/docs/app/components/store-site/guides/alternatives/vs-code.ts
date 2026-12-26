@@ -6,10 +6,10 @@ export const vsCodeAlternatives: AlternativesGuide = {
   slug: "vs-code",
   lead: "VS Code is already free. The choice is whether to keep its familiar layout or switch to a different way of reviewing changes.",
   overview:
-    "**VS Code (OSS) keeps the familiar layout** inside Agent-Native, and you can host it yourself to reach the same workspace from another device. **Zed gives more of the window to your code.**",
+    "**VS Code (OSS) keeps the familiar layout** inside Agent-Native, and you can host it yourself to reach the same workspace from another device. **Zed gives more of the window to your code.** **Cursor puts the agent first** and lets you drop into the code.",
   original: {
     intro:
-      "**Microsoft’s free editor** has a catalog that includes tools you won’t find in either alternative, such as Pylance for Python.",
+      "**Microsoft’s free editor** has a catalog that includes Microsoft’s own tools, such as Pylance for Python.",
     slides: [
       {
         src: "/store-preview/guides/vs-code/d-vs-main.webp",
@@ -261,7 +261,110 @@ export const vsCodeAlternatives: AlternativesGuide = {
         ],
       },
     },
+    cursor: {
+      intro:
+        "**Cursor lets you switch between writing code and managing agents.** Its editor grew out of VS Code, so the layout will feel familiar.",
+      slides: [
+        {
+          src: "/store-preview/guides/cursor/c-cur-main.webp",
+          alt: "Cursor with a list of agents, a chat and the changed files.",
+          source: "https://cursor.com/changelog/3-0",
+        },
+        {
+          src: "/store-preview/guides/cursor/c-cur-editor.webp",
+          alt: "A code file open in Cursor.",
+          source: "https://cursor.com/changelog/2-3",
+        },
+        {
+          src: "/store-preview/guides/cursor/c-cur-changes.webp",
+          alt: "Reviewing an agent’s changes in Cursor.",
+          source: "https://cursor.com/blog/cursor-3",
+        },
+      ],
+      review: {
+        intro:
+          "**Cursor’s Tab suggestions are the hardest thing to replace.** The bill can grow past the monthly fee. We haven’t tried Cursor signed in, so this section relies on its makers’ documentation and user reports.",
+        good: [
+          "**Tab guesses where you’re going.** One user describes it filling in names across files and adding Python imports with a tap of Tab. Some people who tried leaving missed it.",
+          "**You can take back a bad AI edit.** Cursor’s documentation says it saves a point before each big change, so you can return to it and ask again.",
+          "**You can import your VS Code setup.** One click brings over settings, shortcuts and extensions, replacing your current setup. Some Microsoft extensions aren’t available.",
+        ],
+        bad: [
+          "**The monthly fee may be only part of the bill.** On new individual plans, using third-party models in Cursor’s agent costs extra and requires Premium ($30 a month) or higher.",
+          "**Big projects can trip up the agent.** Some people build whole features with it. Others spend their time cleaning up after it.",
+          "**The agents window takes some getting used to.** One developer considered leaving when Cursor moved away from the VS Code layout. The editor is still available alongside the agents window.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "I tried Zed for a few days and loved it, but had to switch back to Cursor because I've become dependent on Cursor Tab.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=47959294",
+          },
+          {
+            kind: "good",
+            text: "… especially the inline autocomplete is like reading my mind and making the work MUCH faster.",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=43961650",
+          },
+          {
+            kind: "bad",
+            text: "I've been using Cursor for a year and struggle to get the agent to make competent changes in a medium sized code base.",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=44068819",
+          },
+        ],
+        questions: [
+          {
+            q: "What changed when Cursor became Grok Build?",
+            a: "**Not much, according to its makers.** SpaceX bought Cursor in August 2026, and it became Grok Build on November 30. The makers say the core app works as before. We call it Cursor here because that’s the name most people know.",
+            sources: [
+              [
+                "The makers’ announcement",
+                "https://grok.com/news/cursor-is-now-grok-build",
+              ],
+            ],
+          },
+          {
+            q: "What does Cursor really cost?",
+            a: "**More than the plan price if you want other companies’ models.** On new individual plans, Free and Plus give Cursor’s agent only Grok Build’s own models. Claude, GPT and other third-party models start on the $30 monthly Premium plan and draw on prepaid credit at the provider’s API rates. Older Cursor plans keep their terms.",
+            sources: [
+              [
+                "Cursor’s models and pricing",
+                "https://docs.grok.com/build/agents-window/models-and-pricing",
+              ],
+              ["Grok Build pricing", "https://grok.com/pricing"],
+            ],
+          },
+          {
+            q: "How well do the editor and the agents fit together?",
+            a: "**Well, if you’re happy with two windows.** Cursor has a separate agents window, and one developer keeps it open beside the editor on the same project, switching between the two. If you mostly write the code yourself, the editor still looks a lot like VS Code.",
+            sources: [
+              ["Cursor’s agents window", "https://cursor.com/blog/cursor-3"],
+              [
+                "Using both windows",
+                "https://news.ycombinator.com/item?id=48224036",
+              ],
+              [
+                "Missing the VS Code layout",
+                "https://news.ycombinator.com/item?id=50752154",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "cursor",
+      name: "Cursor",
+      icon: "cursor.png",
+      href: "https://cursor.com/",
+      action: "Visit Cursor",
+      ungraded: true,
+    },
+  ],
   compatibility: {
     heading: "Can I bring my VS Code setup?",
     table: {
@@ -283,6 +386,17 @@ export const vsCodeAlternatives: AlternativesGuide = {
             { status: "partial", text: "Imports the basics" },
             { status: "missing", text: "Do not come along" },
             "Zed imports font, tab size and formatting choices at setup. Extensions and customized shortcuts do not come along.",
+          ],
+        },
+        {
+          app: "Cursor",
+          cells: [
+            { status: "verified", text: "Imports from VS Code in one click" },
+            {
+              status: "partial",
+              text: "From Open VSX, and some Microsoft tools are missing",
+            },
+            "Cursor imports VS Code settings, shortcuts and extensions in one click, replacing your current setup. Some Microsoft extensions are not available.",
           ],
         },
       ],

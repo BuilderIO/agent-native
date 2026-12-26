@@ -329,7 +329,7 @@ export const vsCode: GuideData = {
     ],
   },
   gridIntro:
-    "**Zed covers most of what VS Code does without borrowing its code.** What you give up is VS Code’s extensions, a side-by-side view of merge conflicts and working in a browser, and notebooks are limited. In return, it’s better at editing many files at once. **VS Code (OSS) shares VS Code’s open-source core.** Get installs code-server 4.150.0 inside Agent-Native. Live collaboration, dev containers and shortcuts just take more setup.",
+    "**Zed covers most of what VS Code does without borrowing its code.** What you give up is VS Code’s extensions, a side-by-side view of merge conflicts and working in a browser, and notebooks are limited. In return, it’s better at editing many files at once. **VS Code (OSS) shares VS Code’s open-source core.** Get installs code-server 4.150.0 inside Agent-Native. Live collaboration, dev containers and shortcuts just take more setup. Cursor isn’t in this table because we haven’t compared it feature by feature yet.",
   feedback: [
     {
       name: "VS Code",
