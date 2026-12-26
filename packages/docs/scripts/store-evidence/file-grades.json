@@ -73,6 +73,26 @@
       "ChartDB": "3 of 9 published DBML designs opened with every table in ChartDB 1.21.0 on Linux, opening only. One design lost a table, two were refused for an invalid relationship and three failed validation. We left out a tenth file because it contained no tables."
     }
   },
+  "datagrip": {
+    "label": "Published SQL files opened in the query editor",
+    "total": 10,
+    "passed": {
+      "DbGate": 10
+    },
+    "notes": {
+      "DbGate": "10 of 10 published SQL files opened in DbGate 7.4.0 on Linux, opening only (December 26, 2026): dropping each file on the app opened it in a query tab with its full text, its first lines visible and, on the longest file, all 445 lines in the editor. Nothing was run and no database was connected. We chose the 10 files from public projects before we tested."
+    }
+  },
+  "tableplus": {
+    "label": "Published SQL files opened in the query editor",
+    "total": 10,
+    "passed": {
+      "DbGate": 10
+    },
+    "notes": {
+      "DbGate": "10 of 10 published SQL files opened in DbGate 7.4.0 on Linux, opening only (December 26, 2026): dropping each file on the app opened it in a query tab with its full text, its first lines visible and, on the longest file, all 445 lines in the editor. Nothing was run and no database was connected. We chose the 10 files from public projects before we tested."
+    }
+  },
   "audition": {
     "label": "Edited recordings that opened correctly in Audition",
     "total": 20,
@@ -476,12 +496,13 @@
     "total": 10,
     "note": "Graded on 10 published npm package folders from npm 11.20.0. In each working copy the app read the name and version, added one trailing blank line to package.json, and reread it. The rest of the project had to stay unchanged.",
     "passed": {
-      "Codex CLI": 10,
-      "OpenCode": 9
+      "Codex CLI": 10
     },
     "notes": {
-      "Codex CLI": "10 of 10 files in Codex CLI 0.180.0 on Ubuntu 24.04 on Linux, run offline with scripted replies from a local stand-in model. Every package.json kept exactly the added blank line, and the rest of each project stayed unchanged.",
-      "OpenCode": "9 of 10 files in OpenCode 1.19.6 on Ubuntu 24.04 on Linux, run offline with scripted replies from a local stand-in model. agent-base 7.1.4 was the miss: its package.json has no trailing newline, and the added blank line landed before its last line instead of at the end. The other 9 kept exactly the added blank line, and the rest of each project stayed unchanged."
+      "Codex CLI": "10 of 10 files in Codex CLI 0.180.0 on Ubuntu 24.04 on Linux, run offline with scripted replies from a local stand-in model. Every package.json kept exactly the added blank line, and the rest of each project stayed unchanged."
+    },
+    "counts": {
+      "OpenCode": "OpenCode 1.19.6 kept the edit in all 9 valid tests. Our script asked for the wrong edit in the tenth package, agent-base, leaving too few files to grade."
     }
   },
   "gmail": {

@@ -60,13 +60,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Open the menu, find Canvas background and click the current color. In dark mode, the Hex code field shows the color as it looks in the dark, so a white canvas should read 000000. You can also type a short code such as f00 or a name such as red. Very bright colors come out a little deeper in the dark, and the field shows that once you leave it. Then switch Desktop to light and check the board there too.",
   },
-  "excalidraw-export-grid": {
-    intro:
-      "Include the background grid when you export a drawing or copy it as an image.",
-    heading: "Give a floor plan a scale", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Draw a desk four squares wide and add a key that says “One square = 30 cm.” With the grid in the exported image, anyone reading the plan can see that the desk needs 120 cm of wall space.",
-  },
   "excalidraw-highlight-words": {
     intro: "Add a background color to a few words inside an editable text box.",
     heading: "Make the deadline easy to spot", // i18n-ignore: English exercise, gated by modExample.
@@ -112,13 +105,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Why does the last stop come up first?", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Until you sort them, slides follow the order you drew the frames, so a final stop drawn first opens the show. Open Slides in the sidebar and choose Sort left to right. The frames stay where they are on the board. A frame you add later goes to the end, so sort again if it belongs earlier.",
-  },
-  "excalidraw-tidy-diagram": {
-    intro:
-      "Arrange connected shapes in rows while keeping their arrows attached.",
-    heading: "Why did one shape stay put?", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "If a shape stays behind, its arrow may only touch the edge of the box. Undo the layout, drag the end of the arrow until it snaps to the shape, then choose Tidy diagram again.",
   },
   "figcraft-compare-gaps": {
     intro:
@@ -190,20 +176,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Listen to the vocal and drum tracks together. If the first consonant sounds clipped, lower the threshold to keep more of the quiet sound at the start of each phrase.",
   },
-                  "pdfcraft-compare-ocr": {
-    intro:
-      "Compare a PDF’s searchable text with a fresh local scan and correct individual mismatches while keeping the page image intact.",
-    heading: "Find a part number in a scanned PDF", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "A packing slip shows B104, but searching for it finds nothing. Compare the scanned number with the searchable text. If the scan read the digit 1 as a capital I, correct the text so you can find the part by number.",
-  },
-  "pdfcraft-find-blanks": {
-    intro:
-      "Review blank backs from a double-sided scan before discarding any pages.",
-    heading: "Keep the signed back of a form", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "If a page marked as blank has faint initials on the back, Command-click its thumbnail on Mac or Ctrl-click it on Windows to keep it. Delete the remaining blank pages together.",
-  },
   "photocraft-smooth-brush": {
     intro:
       "Smooth brush rounds out the bends in quick freehand strokes, especially with a small brush.",
@@ -217,20 +189,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Trim a halo you want gone", // i18n-ignore: English exercise, gated by modExample.
     example:
       "The list shows six of the 24 regions, and Next takes you through the rest. Click “Light halo · 1140 px”, pick the paintbrush, third from the top on the left, and the − button beside Size. Paint along that edge, then check whether the region is still listed. If you trim too much, switch to + and paint it back.",
-  },
-  "photocraft-darkroom": {
-    intro:
-      "A dark workspace gives the photo more room by floating the Layers and Color Adjustments panels over the canvas.",
-    heading: "Compare workspaces without changing the photo", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Use Darkroom when you need to see more of a wide landscape. Move the floating panels away from the horizon as you edit, then switch back to Essentials to dock them again. Your adjustments stay in place.",
-  },
-  "photocraft-separate-texture": {
-    intro:
-      "Frequency separation puts fine detail and broad areas of color on two editable layers above the original photo.",
-    heading: "Even out a patch of color without smoothing the peel", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "To brighten a shadow on an orange, edit the Tone layer and leave Texture alone. The dimples in the peel stay visible. If the outline of the fruit appears in the Texture preview, try a smaller radius.",
   },
         "svgedit-merge-shades": {
     intro:
