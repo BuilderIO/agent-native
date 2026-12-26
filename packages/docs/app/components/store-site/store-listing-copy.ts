@@ -53,13 +53,15 @@ export function listingText(id: string, copy: StoreCopy) {
   };
 }
 
-
 type AppAboutPack = { units?: Record<string, { h?: string; t?: string }> };
 const appAboutModules = import.meta.glob<AppAboutPack>(
   "../../i18n/guides/*/app-about.json",
   { eager: true, import: "default" },
 );
-const appAboutByLocale: Record<string, Record<string, { h?: string; t?: string }>> = {};
+const appAboutByLocale: Record<
+  string,
+  Record<string, { h?: string; t?: string }>
+> = {};
 for (const [filePath, mod] of Object.entries(appAboutModules)) {
   const m = filePath.match(/\/guides\/([^/]+)\/app-about\.json$/);
   if (m && mod?.units) appAboutByLocale[m[1]] = mod.units;
@@ -71,7 +73,8 @@ export function useListingCopy(id: string): Listing | undefined {
   const base = listings[id];
   if (!base) return undefined;
   const key = `store.listing.${id}`;
-  const pack = locale && locale !== "en-US" ? appAboutByLocale[locale] : undefined;
+  const pack =
+    locale && locale !== "en-US" ? appAboutByLocale[locale] : undefined;
   return {
     alternative: base.alternative,
     overview: t(`${key}.overview`, {

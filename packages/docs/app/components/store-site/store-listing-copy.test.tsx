@@ -1,6 +1,7 @@
-import { describe, expect, it } from "vitest";
-import { renderToStaticMarkup } from "react-dom/server";
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+
 import { docsI18nCatalog } from "../../i18n";
 import { useListingCopy, listingCopy } from "./store-listing-copy";
 
@@ -23,7 +24,10 @@ describe("useListingCopy localized app-about packs", () => {
     const enMailcraft = listingCopy("mailcraft")!;
     for (const locale of ["de-DE", "ja-JP", "ar-SA"] as const) {
       const html = renderToStaticMarkup(
-        <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale={locale}>
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+        >
           <Probe id="mailcraft" />
         </AgentNativeI18nProvider>,
       );
