@@ -23,7 +23,7 @@ export const freecad: AppGuide = {
       "**Check a toolpath before cutting.** The milling simulation can reveal stock the cutter will leave behind.",
     ],
     bad: [
-      "**Ask for STEP, then check the shape.** FreeCAD refused a SOLIDWORKS valve twice. In a separate scripted check, it called a motor’s shape valid but gave it a negative volume after the STEP copy was reopened.",
+      "**Ask for STEP, then check the shape.** FreeCAD refused our SOLIDWORKS valve twice. In a separate scripted check, FreeCAD called a motor’s shape valid but gave it a negative volume when we reopened the STEP copy.",
       "**Check the part as well as the number.** When we reopened a motor mount we’d changed, the new dimension was still there but a rounded edge had lost its reference. When we opened an older FreeCAD part, the conversion failed before we could edit it.",
       "**Allow time to set up sheet metal tools.** When FreeCAD’s Addon Manager couldn’t load its catalog, we had to install the free SheetMetal add-on and a Python package separately.",
       "**On a Mac, FreeCAD 26.3.0 crashed once in four attempts to double the size of a 4,000-part model.** The retry succeeded.",
@@ -97,14 +97,14 @@ export const freecad: AppGuide = {
           app: "Motor assembly saved as STEP and reopened",
           cells: [
             { status: "missing", text: "Negative volume on reopen" },
-            "The motor already had an invalid component. Neither of two attempts to cut it produced a valid model. Both times we reopened the STEP copy, FreeCAD called the shape valid despite its impossible dimensions.",
+            "A script found an invalid component before we edited it, and neither attempt to cut the motor gave a valid model. We read the STEP copy back twice. FreeCAD called the shape valid, but its dimensions were impossible both times.",
           ],
         },
         {
           app: "Sheet-metal DXF (flat pattern)",
           cells: [
             { status: "verified", text: "5 hole circles exported" },
-            "A command-line check found all five hole circles in the exported DXF. No physical part was bent, so confirm the bend allowance with your shop.",
+            "The exported DXF kept its five hole circles. We didn’t bend a physical part, so confirm the bend allowance with your shop.",
           ],
         },
       ],

@@ -160,7 +160,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           "MaterialCraft is only weeks old. Keep a backup of your Designer projects.",
         good: [
           "**Your habits carry over.** Its documentation describes the same way of working: search for a block with the space bar, connect it, and adjust it in a panel on the right.",
-          "**Most library items rendered at 1024 pixels.** MaterialCraft’s Mac command-line tool rendered 163 of 180 patterns, noises and materials at that size.",
+          "**Most of its library works.** With the Mac command-line tool, 163 of 180 patterns, noises and materials worked at 1024 pixels.",
           "**An AI agent can build a material for you.** Its commands are open to an agent, so describe a surface and then change the blocks yourself.",
         ],
         bad: [

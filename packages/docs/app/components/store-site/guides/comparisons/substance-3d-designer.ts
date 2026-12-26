@@ -70,7 +70,7 @@ export const substance3dDesigner: GuideData = {
         id: "ready-made-blocks",
         name: "Ready-made patterns and noises",
         values: ["verified", "partial", "verified"],
-        note: "MaterialCraft’s Mac command-line tool rendered 163 of 180 library items at 1024 pixels. The other 17 failed. We changed a brick pattern in Material Maker on Linux.",
+        note: "MaterialCraft has a large library. Of its 180 patterns, noises and finished materials, 163 worked with its command-line tool on a Mac at 1024 pixels. The other 17 didn't. We changed the brick pattern in Material Maker on Linux.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/node-library/texture-generators/texture-generators",
           "https://github.com/storytold/materialcraft/issues/548",
