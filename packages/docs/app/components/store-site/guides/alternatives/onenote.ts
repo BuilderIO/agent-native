@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
-  lead: "**NoteCraft suits people who want OneNote’s notebooks and sections in folders they can back up.** Try AFFiNE for a new project with sketches and text, or keep OneNote if you share notebooks or rely on precise pen marks.",
+  lead: "An underline on a lecture slide can point to a single word. If you move your OneNote notebooks to another app, **will your pen marks stay in place**?",
   overview:
     "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, so your pages stay readable without it. **Pen marks can shift in the move**, and we found no way back to an editable OneNote notebook. AFFiNE is a fresh start rather than a move: writing and whiteboard on one page, with no notebook structure to carry over. Either way, the originals stay in OneNote until a moved page checks out.",
   original: {
