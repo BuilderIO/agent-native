@@ -1,0 +1,476 @@
+{
+  "units": {
+    "rev:posthog:title": {
+      "h": "33e334bf3442",
+      "t": "PostHog 리뷰: Amplitude를 대체할 수 있을까요?"
+    },
+    "rev:posthog:desc": {
+      "h": "4702869fd8d3",
+      "t": "PostHog를 사용하면 엔지니어가 차트에서 녹화된 방문 기록으로 이동해 가입자 수 감소 원인을 추적하고 오류를 팀원에게 배정할 수 있습니다."
+    },
+    "rev:posthog:edition": {
+      "h": "5c8213bc34a7",
+      "t": "2026년 12월 검토 · PostHog Cloud · 문서 및 사용자 보고"
+    },
+    "rev:posthog:v.intro": {
+      "h": "096df9171853",
+      "t": "**가입자 수를 확인하는 사람과 가입 양식을 수정하는 사람이 같은 팀이라면 PostHog가 잘 맞습니다.** PostHog와 Amplitude 모두 퍼널에서 녹화 기록으로 이동할 수 있습니다. PostHog는 오류를 팀에 배정할 수 있는 이슈로 묶어 주기도 합니다. \n\nAmplitude에서 전환한다면 대시보드를 다시 만드는 데 시간이 걸릴 수 있습니다."
+    },
+    "rev:posthog:v.good[0]": {
+      "h": "9fc986502a5a",
+      "t": "**오류를 엔지니어에게 배정할 수 있습니다.** 두 서비스 모두 퍼널에서 세션 녹화로 이동할 수 있으며, PostHog는 오류를 배정 가능한 이슈로 묶어 주기도 합니다."
+    },
+    "rev:posthog:v.good[1]": {
+      "h": "5f719260bdbd",
+      "t": "**카드 없이 시작할 수 있습니다.** 등록된 카드가 없으면 무료 한도에 도달했을 때 수집이 중단되어 예상치 못한 요금이 청구되지 않습니다. 다만 한도가 갱신될 때까지 새 이벤트는 수집되지 않습니다."
+    },
+    "rev:posthog:v.good[2]": {
+      "h": "eb321e996ff6",
+      "t": "**대부분의 코드는 MIT 라이선스로 제공됩니다.** 데이터가 자체 서버에 있어야 한다면 PostHog를 직접 호스팅할 수 있지만, 일부 엔터프라이즈 기능은 제공되지 않습니다."
+    },
+    "rev:posthog:v.bad[0]": {
+      "h": "fd75c4d63ccc",
+      "t": "**간단한 대시보드와 긴 메뉴가 함께 제공됩니다.** 설문, 기능 플래그, 오류 추적이 차트와 함께 표시됩니다. 방문자 수만 확인하려는 경우 배울 내용이 많을 수 있습니다."
+    },
+    "rev:posthog:v.bad[1]": {
+      "h": "e13a3659470a",
+      "t": "**직접 호스팅하면 관리 책임도 직접 맡아야 합니다.** 직접 설치하고 최신 상태로 유지하며, 문제가 생기면 해결해야 합니다. PostHog는 자체 설치본에 대한 유료 지원을 제공하지 않습니다. 고객사별로 수치를 묶어 보는 기능처럼 일부 기능도 빠져 있습니다. \n\nPostHog는 대부분의 회사에 호스팅 서비스를 권장하며, 추가 작업을 많이 하지 않으면 자체 설치본이 수십만 건을 넘는 이벤트를 처리하기 어렵다고 설명합니다."
+    },
+    "rev:posthog:v.bad[2]": {
+      "h": "fd637012182e",
+      "t": "**기록을 옮기려면 무료 계정만으로는 부족합니다.** 가져오기 자체는 무료지만, PostHog에서 Amplitude 이벤트를 가져오려면 유료 요금제가 필요합니다. 저장된 차트와 대시보드도 다시 만들어야 합니다."
+    },
+    "rev:posthog:choice": {
+      "h": "116a38119d08",
+      "t": "엔지니어링 팀을 위한 대부분 오픈 소스인 Amplitude 대안"
+    },
+    "rev:posthog:reason": {
+      "h": "ba8d94436685",
+      "t": "PostHog에서는 차트 옆에서 녹화 기록, 오류, 기능 플래그를 확인할 수 있습니다. Amplitude에서 전환한다면 팀에서 사용하는 대시보드를 다시 만드는 데 걸릴 시간을 고려하세요."
+    },
+    "rev:posthog:headline": {
+      "h": "30084cdfbc10",
+      "t": "Amplitude를 쓰다가 PostHog로 바꾸면 익숙하게 느껴질까요?"
+    },
+    "rev:posthog:body": {
+      "h": "bc8007c202d5",
+      "t": "**Amplitude 사용자라면 차트가 익숙하게 느껴질 것입니다.** 더 어려운 점은 녹화 기록, 오류, 기능 플래그 도구가 있는 PostHog에서 차트를 찾는 일입니다."
+    },
+    "rev:posthog:result": {
+      "h": "a4952b6aa9aa",
+      "t": "출시 후 가입자 수가 줄었다면 퍼널부터 확인하세요. 사용자가 이탈한 단계를 찾은 다음 녹화 기록을 살펴보고 포기하기 직전에 무슨 일이 있었는지 확인하세요."
+    },
+    "rev:posthog:snag": {
+      "h": "2656fcace932",
+      "t": "간편하다는 이유로 PostHog를 추천했던 한 사용자는 나중에 설정을 찾는 것보다 Claude에 변경을 요청하는 편이 쉽다고 느꼈습니다. 매일 Amplitude를 사용하는 팀원에게 PostHog에서 차트 하나를 다시 만들어 보라고 요청해 보세요."
+    },
+    "rev:posthog:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:posthog:tradeoff": {
+      "h": "fef795d6b612",
+      "t": "**어떤 사용자를 추적할지 고려하세요.** PostHog 무료 요금제에서는 가입 페이지를 방문하고 완료하지 않은 사용자처럼, 사용자의 행동을 기준으로 그룹을 저장할 수 있습니다. Amplitude에서는 저장된 그룹을 Plus 요금제에서 제공합니다. \n\nPostHog 무료 요금제에는 기본 경로 분석이 포함됩니다. 비슷한 페이지를 묶는 기능 같은 고급 경로 기능은 유료 요금제가 필요하므로, 기본 보기에서 원하는 여정을 확인할 수 있는지 살펴보세요."
+    },
+    "rev:posthog:takeaway": {
+      "h": "d09b1e08f46a",
+      "t": "**엔지니어가 가입 과정의 문제를 조사한다면 PostHog를 선택하세요.** 녹화 기록을 확인하고, 오류를 배정하고, 기능 플래그로 수정 사항을 시험할 수 있습니다. 전환하기 전에 식별된 사용자와 연결된 이벤트 비율을 반영해 요금을 계산해 보세요.  \n\n**팀이 이미 대시보드에 의존하고 있고** 무료 요금제로 필요한 작업을 할 수 있다면 Amplitude를 계속 사용하세요. 무료로 더 많은 방문을 녹화할 수 있고 기존 차트를 다시 만들 필요가 없습니다."
+    },
+    "rev:posthog:feedback": {
+      "h": "fd39e88690c3",
+      "t": "PostHog Cloud 및 Amplitude의 기능, 가격, 이전 제한을 확인하기 위해 각 서비스의 공식 문서를 참고했습니다. 퍼널 및 결제 과정 그림은 Amplitude에서 제공했습니다. \n\n사용자 피드백에는 버그 추적 도구의 내용이 포함되지 않습니다. 마지막 업데이트: 2026년 12월."
+    },
+    "rev:posthog:compat.heading": {
+      "h": "8626329c97a6",
+      "t": "Amplitude 기록을 PostHog로 가져올 수 있나요?"
+    },
+    "rev:posthog:compat.body": {
+      "h": "cc7ee3a8e90d",
+      "t": "총계를 비교하기 전에 두 서비스를 함께 운영하세요. PostHog 가이드에 따르면 기본적으로 봇을 걸러내지만 Amplitude는 그렇지 않으므로 방문자 수가 다를 수 있습니다."
+    },
+    "rev:posthog:compat.evidence": {
+      "h": "68c27a499f3a",
+      "t": "Amplitude에서 이전하는 PostHog 가이드"
+    },
+    "rev:posthog:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져오는 항목"
+    },
+    "rev:posthog:compat.table.takeaway": {
+      "h": "6bd7c6828549",
+      "t": "기존 이벤트를 가져오려면 유료 PostHog 요금제가 필요합니다. 가져온 뒤에도 차트, 대시보드, 저장된 그룹을 다시 만들어야 합니다."
+    },
+    "rev:posthog:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:posthog:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 사항"
+    },
+    "rev:posthog:compat.table.row[0].c[0]": {
+      "h": "490298feb177",
+      "t": "유료 요금제 필요"
+    },
+    "rev:posthog:compat.table.row[0].c[1]": {
+      "h": "14b4187fe8c0",
+      "t": "PostHog 이전 가이드에 따르면 가져오기 자체는 무료이며 한 번에 최대 1년치 데이터를 처리합니다. 대규모 프로젝트는 수동 내보내기가 필요할 수 있습니다."
+    },
+    "rev:posthog:compat.table.row[1].c[0]": {
+      "h": "5a57ad10221b",
+      "t": "다시 만들어야 함"
+    },
+    "rev:posthog:compat.table.row[1].c[1]": {
+      "h": "89b513c64386",
+      "t": "PostHog에서 다시 만들어야 합니다."
+    },
+    "rev:posthog:story:funnels.heading": {
+      "h": "09548661eaee",
+      "t": "PostHog에서 사용자가 어디서 포기하는지 확인할 수 있나요?"
+    },
+    "rev:posthog:story:funnels.body": {
+      "h": "e45c0ab4d0c8",
+      "t": "**네, 이탈 지점에서 무슨 일이 있었는지 녹화 기록으로 확인할 수 있습니다.** PostHog에서는 제품 보기, 장바구니, 결제처럼 퍼널 단계에 이탈한 사용자의 세션 녹화를 연결합니다. 그러면 엔지니어가 어느 페이지를 살펴봐야 할지 추측하지 않아도 됩니다.  \n\n**처음부터 Amplitude와 수치가 일치할 것으로 기대하지 마세요.** PostHog는 차트의 종료일 이후에 완료된 단계를 제외합니다. 따라서 금요일에 가입하고 토요일에 전환한 사용자는 금요일에 끝나는 차트에서 제외됩니다. 가입자 수 감소를 보고하기 전에 날짜 범위를 확인하세요."
+    },
+    "rev:posthog:story:funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "환영 페이지에서 업그레이드까지의 전환 퍼널을 보여 주는 Amplitude 그림입니다."
+    },
+    "rev:posthog:story:session-replay.heading": {
+      "h": "c283cfc4df55",
+      "t": "PostHog에서 무엇이 잘못됐는지 확인할 수 있나요?"
+    },
+    "rev:posthog:story:session-replay.body": {
+      "h": "9d8938ba6553",
+      "t": "**네, 하지만 고객에게 켜기 전에 무엇이 기록되는지 확인하세요.** 녹화 기록 옆에 시간순 이벤트 목록이 표시되어 오류 직전에 사용자가 한 행동을 확인할 수 있습니다. PostHog와 Amplitude 모두 기본적으로 양식에 입력한 내용을 가리지만, 페이지의 다른 텍스트는 계속 표시될 수 있습니다. \n\n먼저 가상 데이터를 사용해 테스트 페이지에서 사용해 보세요."
+    },
+    "rev:posthog:story:session-replay.img[0].alt": {
+      "h": "302749f4e56e",
+      "t": "시간순 이벤트 목록 옆에 표시된 결제 과정 녹화 기록을 보여 주는 Amplitude 그림입니다."
+    },
+    "rev:posthog:story:experiments.heading": {
+      "h": "ef58d47ad43e",
+      "t": "PostHog에서 모든 사용자에게 변경 사항을 적용하기 전에 테스트할 수 있나요?"
+    },
+    "rev:posthog:story:experiments.b[0].t[0]": {
+      "h": "a13302be1542",
+      "t": "**네, PostHog 무료 요금제가 시작하기 더 편리합니다.** 기능 플래그를 사용하면 일부 방문자에게만 변경 사항을 보여 줄 수 있고, "
+    },
+    "rev:posthog:story:experiments.b[0].t[1]": {
+      "h": "15f6fbedb8f8",
+      "t": "PostHog 실험 가이드"
+    },
+    "rev:posthog:story:experiments.b[0].t[2]": {
+      "h": "4f9994adbffa",
+      "t": "에서 결과를 비교하는 방법을 확인할 수 있습니다. PostHog 무료 제공량에는 월 100만 건의 플래그 요청이 포함됩니다."
+    },
+    "rev:posthog:story:experiments.b[1].t[0]": {
+      "h": "d0c26d07ccb0",
+      "t": "Amplitude 무료 및 Plus 요금제에서는 한 번에 활성 실험 하나를 제공합니다. 실험 결과 가이드와 "
+    },
+    "rev:posthog:story:experiments.b[1].t[1]": {
+      "h": "154baa9f9bc7",
+      "t": "요금 페이지"
+    },
+    "rev:posthog:story:experiments.b[1].t[2]": {
+      "h": "a96572c6846b",
+      "t": "에서는 Growth 및 Enterprise 요금제에서만 결과 차트를 제공합니다. 테스트를 옮기기 전에 어떤 결과를 확인할 수 있는지 살펴보세요."
+    },
+    "rev:posthog:qa[0][0]": {
+      "h": "659c9e3bff82",
+      "t": "PostHog 무료 한도를 넘으면 어떻게 되나요?"
+    },
+    "rev:posthog:qa[0][1]": {
+      "h": "6165c5b5e913",
+      "t": "**카드가 없으면 PostHog가 수집을 중단하며 요금이 청구되지 않습니다.** 카드를 등록하면 초과 사용량에 대한 요금이 부과됩니다. 기능을 제공하는 각 제품에 청구 한도를 설정하세요. \n\nPostHog에 따르면 로그를 더 오래 보관하는 비용은 제한할 수 없습니다. 짧은 유예 기간이 끝나면 한도를 초과한 데이터는 영구적으로 사라집니다."
+    },
+    "rev:posthog:qa[0][2]": {
+      "h": "8ef98396f473",
+      "t": "PostHog 청구 한도"
+    },
+    "rev:posthog:qa[1][0]": {
+      "h": "9446c62b5a2d",
+      "t": "PostHog가 Amplitude보다 저렴한가요?"
+    },
+    "rev:posthog:qa[1][1]": {
+      "h": "b603acec1b0f",
+      "t": "**한 사람과 연결된 이벤트가 몇 개인지 확인하세요.** 한 달에 이벤트가 5 million개라면, PostHog가 공개한 요금 기준으로 모두 익명 이벤트일 때는 약 $153, 모두 식별된 이벤트일 때는 $560입니다. 서버 이벤트는 기본적으로 식별된 이벤트로 계산됩니다. \n\nAmplitude는 같은 양에 대해 월 $281, 연간 결제 시 월 $225로 안내합니다."
+    },
+    "rev:posthog:qa[1][2]": {
+      "h": "3c4c5396b77a",
+      "t": "PostHog 이벤트 요금"
+    },
+    "rev:posthog:qa[2][0]": {
+      "h": "7056ca2c020f",
+      "t": "PostHog는 데이터를 얼마나 오래 보관하나요?"
+    },
+    "rev:posthog:qa[2][1]": {
+      "h": "33354fb5ed05",
+      "t": "**무료 요금제에서는 이벤트를 1년, 녹화 기록을 최대 30일 동안 보관합니다.** 사용량에 따라 결제하면 이벤트는 2년, 녹화 기록은 최대 90일 동안 보관됩니다. Amplitude 무료 요금제도 데이터 1년과 녹화 기록 1개월을 제공하지만 차트는 10개만 저장할 수 있습니다. \n\nPlus 요금제에는 차트 수 제한이 없습니다."
+    },
+    "rev:posthog:qa[2][2]": {
+      "h": "6597005dd802",
+      "t": "PostHog 요금 및 한도"
+    },
+    "rev:posthog:qa[3][0]": {
+      "h": "f8fe53b56397",
+      "t": "PostHog는 전부 오픈 소스인가요?"
+    },
+    "rev:posthog:qa[3][1]": {
+      "h": "e7fd22ceb02e",
+      "t": "**대부분 오픈 소스입니다.** PostHog는 핵심 기능을 MIT 라이선스로 공개합니다. ee 폴더의 엔터프라이즈 기능에는 별도의 독점 라이선스가 적용됩니다."
+    },
+    "rev:posthog:qa[3][2]": {
+      "h": "eb998a5284de",
+      "t": "PostHog 라이선스"
+    },
+    "rev:posthog:qa[4][0]": {
+      "h": "aedd68068b23",
+      "t": "PostHog를 직접 호스팅해야 할까요?"
+    },
+    "rev:posthog:qa[4][1]": {
+      "h": "43a9d027dbcf",
+      "t": "**설치를 직접 관리할 수 있는 경우에만 선택하세요.** PostHog는 대부분의 회사에 호스팅 서비스를 권장하며, 이벤트가 수십만 건을 넘어서면 추가 작업이 많이 필요하다고 설명합니다. 자체 호스팅 버전에는 그룹 분석, 대시보드 구독 같은 기능이 빠져 있습니다."
+    },
+    "rev:posthog:qa[4][2]": {
+      "h": "dda42f9a554d",
+      "t": "PostHog 호스팅 전에 알아둘 점"
+    },
+    "rev:posthog:qa[5][0]": {
+      "h": "32919c2d7460",
+      "t": "PostHog AI가 데이터에 관한 질문에 답할 수 있나요?"
+    },
+    "rev:posthog:qa[5][1]": {
+      "h": "24190c7c3b99",
+      "t": "**관리자가 PostHog AI를 활성화하면 PostHog Cloud에서 사용할 수 있습니다.** 자연어로 질문하면 차트를 만들고, SQL을 작성하고, 녹화 영상을 찾아줍니다. 매달 크레딧 500개가 무료로 제공되며, 추가 크레딧은 개당 1¢입니다. \n\n셀프 호스팅 버전에서는 사용할 수 없습니다. Amplitude는 Free를 포함한 모든 요금제에서 AI 에이전트를 제공합니다."
+    },
+    "rev:posthog:qa[5][2]": {
+      "h": "919f89cc46e5",
+      "t": "PostHog AI로 할 수 있는 일"
+    },
+    "rev:posthog:qa[6][0]": {
+      "h": "4987f1590ac6",
+      "t": "PostHog는 AI 학습에 내 데이터를 사용하나요?"
+    },
+    "rev:posthog:qa[6][1]": {
+      "h": "36df72881eb0",
+      "t": "**미국 서버에서는 사용자가 거부하지 않는 한 사용할 수 있습니다.** 관리자는 조직 설정에서 이 기능을 끌 수 있습니다. EU 서버에서는 기본적으로 꺼져 있습니다. \n\nPostHog는 먼저 데이터를 익명화하며, 다른 회사가 이 데이터로 학습하도록 허용하지 않는다고 밝혔습니다. AI 기능을 사용하면 데이터가 Anthropic, OpenAI, Google로 전달되며, 관리자는 이 기능을 끌 수 있습니다. \n\nAmplitude는 고객 간에 공유되는 생성형 AI나 모델을 학습하는 데 사용자 데이터를 사용하지 않는다고 밝혔습니다."
+    },
+    "rev:posthog:qa[6][2]": {
+      "h": "024931c345f1",
+      "t": "AI 모델 학습에 관한 PostHog 안내"
+    },
+    "rev:posthog:qa[7][0]": {
+      "h": "8108df49add0",
+      "t": "Agent-Native 버전을 사용하려면 PostHog 계정이 필요한가요?"
+    },
+    "rev:posthog:qa[7][1]": {
+      "h": "ac5a1eb9e61b",
+      "t": "**PostHog Cloud 계정이 필요합니다.** 대시보드에서 Pin baseline 모드를 사용하면 불러온 숫자 타일을 고정했을 때의 값과 비교할 수 있습니다. 날짜를 변경하거나 대시보드를 나가면 비교 내용이 지워집니다."
+    },
+    "rev:posthog:qa[7][2]": {
+      "h": "e1659c21c01a",
+      "t": "앱 및 모드에서 PostHog 사용하기"
+    },
+    "rev:posthog:rep:fb[0].love": {
+      "h": "dc100fcf3fb3",
+      "t": "한 회사에서는 엔지니어부터 디자이너까지 **팀 전체가 Amplitude를 사용하게 됐습니다**. 다른 사용자는 넉넉한 무료 요금제를 좋게 평가했습니다."
+    },
+    "rev:posthog:rep:fb[0].miss": {
+      "h": "fd3ba4e0c4f5",
+      "t": "한 사용자는 **가격이 크게 오르는 구간**이 부담스러웠습니다. 다른 사용자는 쓸 만한 차트를 만들려고 며칠을 보냈습니다."
+    },
+    "rev:posthog:rep:fb[0].q[0].text": {
+      "h": "604cdff3bf02",
+      "t": "Amplitude는 운영 담당자, 엔지니어, 디자이너, 제품 담당자까지 팀 전체가 사용하게 된 유일한 분석 제품입니다."
+    },
+    "rev:posthog:rep:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021년"
+    },
+    "rev:posthog:rep:fb[0].q[1].text": {
+      "h": "e379e1686a06",
+      "t": "제가 찾은 유일한 단점은 가격입니다. 꽤 넉넉한 범위까지 무료라 솔직히 좋지만, 어느 순간 갑자기 정말 비싸집니다."
+    },
+    "rev:posthog:rep:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023년"
+    },
+    "rev:posthog:rep:fb[0].q[2].text": {
+      "h": "1df8de8e4d12",
+      "t": "제품 작업을 하는 대신 Amplitude에서 쓸 만한 차트를 뽑아내느라 며칠을 그대로 보냈습니다"
+    },
+    "rev:posthog:rep:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021년"
+    },
+    "rev:posthog:rep:fb[1].love": {
+      "h": "7d66d288fc23",
+      "t": "한 스타트업은 **무료 요금제**에 의존하고 있습니다. 다른 사용자는 평소 다른 제품에 AI 기능이 추가되는 걸 싫어하지만 PostHog의 AI는 마음에 들었다고 합니다."
+    },
+    "rev:posthog:rep:fb[1].miss": {
+      "h": "bde89502ea6d",
+      "t": "한 사용자는 **필요한 도구를 찾는 데** 어려움을 겪었습니다. 다른 사용자는 자체 서버에서 실행하는 데 문제가 생긴 뒤 PostHog Cloud로 전환했습니다."
+    },
+    "rev:posthog:rep:fb[1].q[0].text": {
+      "h": "8d3f75dd3325",
+      "t": "제가 참여하는 스타트업에서 사용하고 있습니다(월간 활성 사용자 약 5천 명). 핵심 기반으로 쓰고 있는데도 한 푼도 낸 적이 없어 계속 놀랍습니다."
+    },
+    "rev:posthog:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026년"
+    },
+    "rev:posthog:rep:fb[1].q[1].text": {
+      "h": "624b9928ba01",
+      "t": "보통 제품에 AI를 억지로 끼워 넣는 걸 좋아하지 않지만, PostHog에서는 정말 마음에 듭니다."
+    },
+    "rev:posthog:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026년"
+    },
+    "rev:posthog:rep:fb[1].q[2].text": {
+      "h": "8fac8d08a509",
+      "t": "마지막으로 PH를 썼을 때 필요한 기능을 찾지 못해서 MCP를 연결하고 Claude에게 대신 바꿔 달라고 했습니다."
+    },
+    "rev:posthog:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026년"
+    },
+    "rev:posthog:rep:fb[1].q[3].text": {
+      "h": "cb63fdf0cc48",
+      "t": "셀프 호스팅 솔루션(PostHog)을 써 본 경험이 정말 좋지 않아 클라우드 버전으로 전환해야 했습니다."
+    },
+    "rev:posthog:rep:fb[1].q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023년"
+    },
+    "rev:posthog:note:behavioral-cohorts": {
+      "h": "6037a0223dde",
+      "t": "Amplitude는 저장된 행동 코호트를 무료 요금제에서 제공하지 않습니다. Plus에서는 20개를 제공합니다."
+    },
+    "rev:posthog:note:error-tracking": {
+      "h": "7345e9c30be6",
+      "t": "Amplitude는 녹화 영상 안에 오류를 표시하고 차트로 만들 수 있습니다. PostHog는 오류를 이슈로 묶어 담당자를 지정하고 해결할 수도 있습니다."
+    },
+    "rev:posthog:note:source-code": {
+      "h": "47cc073dbfe0",
+      "t": "PostHog의 대부분은 MIT 라이선스가 적용됩니다. 엔터프라이즈 기능에는 별도의 독점 라이선스가 적용됩니다."
+    },
+    "rev:posthog:note:self-hosting": {
+      "h": "2dc3c87e31fe",
+      "t": "PostHog는 자체 설치본에 대한 유료 지원을 제공하지 않으며, 그룹 분석이나 대시보드 구독 같은 기능도 빠져 있습니다."
+    },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "t": "Amplitude는 **월 2백만 이벤트까지 무료**이며, 세션 리플레이 10,000개, 저장된 차트 10개를 제공하고 팀원 수에 제한이 없습니다. Plus는 카드 등록이 필요하며 처음 2백만 이벤트는 무료입니다. 월 5백만 이벤트 기준 요금은 월 $281, 연간 결제 시 월 $225입니다. Growth와 Enterprise는 견적에 따라 가격이 책정됩니다. 가격은 2026년 12월에 확인했습니다."
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "t": "Amplitude 대안 비교"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "t": "제품 관련 질문을 중심으로 설계된 또 다른 호스팅 도구"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "t": "자체 서버에서 웹사이트 통계를 확인할 수 있는 도구"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "t": "쿠키 없이 간단한 웹사이트 통계를 확인할 수 있는 도구"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "t": "전환이 퍼널에서 사라지는 이유는 무엇인가요?"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "t": "금요일에 가입하고 토요일에 업그레이드한 사용자가 있다고 가정해 보세요. **금요일에 끝나는 PostHog 퍼널에는 업그레이드가 포함되지 않습니다.** Amplitude 차트의 합계와 비교하기 전에 날짜 범위를 토요일까지 늘리세요."
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "환영 페이지에서 업그레이드까지 이어지는 전환 퍼널을 보여 주는 Amplitude 그림입니다."
+    },
+    "hl:posthog[0].text": {
+      "h": "aeebf4557278",
+      "t": "제품에 관해 질문하거나 데이터를 나눠서 분석해 달라고 하는 등 여러 가지를 요청할 수 있습니다. 이벤트를 살펴보고 분석하고 대시보드를 만드는 일을 아주 잘해 줍니다."
+    },
+    "hl:posthog[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026년"
+    },
+    "hl:posthog[1].text": {
+      "h": "cbb274e2300d",
+      "t": "PostHog를 정말 좋아하고 웹 자산과 제품 거의 전부에 사용하지만, 특히 소규모 개인 프로젝트, 웹사이트, 앱에는 대부분 과한 편입니다."
+    },
+    "hl:posthog[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024년"
+    },
+    "hl:posthog[2].text": {
+      "h": "89c8e9fab6af",
+      "t": "가장 간단한 쿼리도 십여 초씩 걸릴 수 있습니다. 봇 같지 않은 트래픽의 화면 녹화도 많이 누락되는 것 같습니다."
+    },
+    "hl:posthog[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025년"
+    },
+    "hl:posthog[3].text": {
+      "h": "888eb63e97ea",
+      "t": "최근 앱에서 posthog를 꺼야 했습니다. 필요하지 않은 정보를 너무 많이 수집해서 앱을 제대로 쓸 수 없을 정도로 느려졌습니다."
+    },
+    "hl:posthog[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026년"
+    },
+    "gr:reviews/posthog:Amplitude:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "기존 이벤트, 차트, 설정이 이 도구들 사이에서 얼마나 잘 옮겨지는지 테스트하지 않았습니다."
+    },
+    "gr:reviews/posthog:Amplitude:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/posthog:Amplitude:Performance.s": {
+      "h": "7f80c4798cba",
+      "t": "Amplitude는 로그인한 온라인 계정에서만 작동하므로 PostHog와 속도를 비교해 보지 않았습니다."
+    },
+    "gr:reviews/posthog:Amplitude:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:reviews/posthog:Amplitude:User feedback.s": {
+      "h": "addbaad9f29b",
+      "t": "사용자 피드백 등급을 매기는 데 필요한 Amplitude 실사용 의견 10건을 확인하지 못했습니다."
+    },
+    "gr:reviews/posthog:Amplitude:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "의견이 너무 적음"
+    },
+    "gr:reviews/posthog:PostHog:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "기존 이벤트, 차트, 설정이 이 도구들 사이에서 얼마나 잘 옮겨지는지 테스트하지 않았습니다."
+    },
+    "gr:reviews/posthog:PostHog:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/posthog:PostHog:Performance.s": {
+      "h": "7f80c4798cba",
+      "t": "Amplitude는 로그인한 온라인 계정에서만 작동하므로 PostHog와 속도를 비교해 보지 않았습니다."
+    },
+    "gr:reviews/posthog:PostHog:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:reviews/posthog:Umami:Performance.s": {
+      "h": "7ee2e2e4d64b",
+      "t": "Amplitude는 로그인한 온라인 계정에서만 작동하므로 Umami와 비교해 시간을 재지 못했습니다."
+    },
+    "gr:reviews/posthog:Umami:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    }
+  }
+}

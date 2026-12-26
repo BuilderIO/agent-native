@@ -1,0 +1,408 @@
+{
+  "units": {
+    "rev:open-webui:title": {
+      "h": "5d9462e4891d",
+      "t": "Open WebUI 리뷰 2027: ChatGPT를 대체할 수 있을까요?"
+    },
+    "rev:open-webui:desc": {
+      "h": "8c6b2ec30fb6",
+      "t": "Open WebUI는 사용자가 제어하는 무료 채팅 인터페이스에서 로컬 또는 호스팅 AI 모델을 실행합니다. ChatGPT에 내장된 검색, 이미지 도구, 호스팅 기능 대신 모델 선택과 오프라인 사용을 제공합니다."
+    },
+    "rev:open-webui:edition": {
+      "h": "4e8b174e218c",
+      "t": "2026년 12월 문서 검토"
+    },
+    "rev:open-webui:intro": {
+      "h": "884bac358668",
+      "t": "Open WebUI를 사용하면 채팅 기록을 한 AI 제공업체에 묶어 두지 않고, 로컬 또는 호스팅 모델을 선택할 수 있습니다."
+    },
+    "rev:open-webui:v.intro": {
+      "h": "2558d802b059",
+      "t": "Open WebUI 가이드에서는 로컬 또는 호스팅 모델과 채팅하고, 두 답변을 나란히 비교하고, 로컬 모델로 오프라인에서 작업하는 방법을 안내합니다. **앱은 무료지만, OpenAI가 모든 것을 운영해 주는 대신 모델을 직접 준비하고 설정을 관리해야 합니다.**"
+    },
+    "rev:open-webui:v.good[0]": {
+      "h": "103eeb2ef811",
+      "t": "**채팅 중에도 모델을 바꿀 수 있습니다.** /model 명령어를 사용하면 새 대화를 시작하지 않고 다음 답변을 생성할 모델을 바꿀 수 있습니다."
+    },
+    "rev:open-webui:v.good[1]": {
+      "h": "00e6bdd4545f",
+      "t": "**오프라인으로 채팅할 수 있습니다.** 앱을 로컬 모델과 함께 실행하면 인터넷 연결 없이 사용할 수 있습니다. 호스팅 모델을 사용하면 메시지가 해당 제공업체로 전송됩니다."
+    },
+    "rev:open-webui:v.good[2]": {
+      "h": "de2aa5edf085",
+      "t": "**한 번 설정하면 가족이 함께 사용할 수 있습니다.** 집에서 Open WebUI를 실행하는 한 부모가 십 대 자녀에게 별도 계정을 만들어 주었습니다. Open WebUI는 관리자가 다른 사용자의 채팅을 읽을 수도 있다고 안내합니다."
+    },
+    "rev:open-webui:v.bad[0]": {
+      "h": "5ff5903b6379",
+      "t": "**모델은 직접 준비해야 합니다.** 로컬 모델은 사용자의 하드웨어를 사용하며, OpenAI API 채팅은 ChatGPT Plus와 별도로 요금이 청구됩니다."
+    },
+    "rev:open-webui:v.bad[1]": {
+      "h": "08b5174ae3e3",
+      "t": "**웹 검색과 이미지 기능은 추가 설정이 필요합니다.** 관리자가 웹 검색을 활성화해야 하며, 이미지 생성은 외부 이미지 서비스에 연결해야 사용할 수 있습니다."
+    },
+    "rev:open-webui:v.bad[2]": {
+      "h": "68237d01d5ec",
+      "t": "**모바일 사용은 서버에 따라 달라집니다.** 휴대폰에서는 브라우저로 사용하므로, 집 밖에서 이용하려면 호스트 컴퓨터에 원격으로 접속할 수 있어야 합니다."
+    },
+    "rev:open-webui:choice": {
+      "h": "2b86dea2d16d",
+      "t": "원하는 모델을 직접 선택하고 싶은 사람을 위한 채팅 앱"
+    },
+    "rev:open-webui:reason": {
+      "h": "614c8d92cfcc",
+      "t": "**질문에 답할 모델을 직접 선택할 수 있습니다.** 컴퓨터에서 로컬로 실행하거나 호스팅 제공업체를 통해 사용할 수 있습니다."
+    },
+    "rev:open-webui:headline": {
+      "h": "7479be553ed8",
+      "t": "두 모델에 동시에 질문하면 어떻게 될까요?"
+    },
+    "rev:open-webui:body": {
+      "h": "f8e71728b530",
+      "t": "프롬프트 하나를 두 모델에 나란히 보낼 수 있습니다. 그런 다음 후속 질문을 하기 전에 **계속 이어서 사용할 답변을 선택할 수 있습니다.**"
+    },
+    "rev:open-webui:result": {
+      "h": "926bb677fd2e",
+      "t": "다음 메시지는 선택한 답변을 바탕으로 이어지므로 두 모델 모두 해당 답변을 맥락으로 받습니다."
+    },
+    "rev:open-webui:snag": {
+      "h": "f5b5540fedd7",
+      "t": "관리자는 다중 모델 채팅을 끌 수 있습니다."
+    },
+    "rev:open-webui:comparison": {
+      "h": "05a0762591c5",
+      "t": "기능: Open WebUI가 ChatGPT를 대체할 수 있을까요?"
+    },
+    "rev:open-webui:tradeoff": {
+      "h": "92f726fb493e",
+      "t": "ChatGPT는 웹 검색과 이미지 생성을 기본으로 제공하지만, Open WebUI에서는 두 기능을 직접 설정해야 합니다. **기능 표에는 Open WebUI 정식 버전의 모든 기능이 포함되어 있습니다.** Agent-Native 버전에는 문서 검색 기능이 없습니다."
+    },
+    "rev:open-webui:takeaway": {
+      "h": "4e58e628bf65",
+      "t": "**모델을 로컬에서 실행하고 싶다면 Open WebUI로 바꿔 보세요.** 채팅을 옮기기 전에 답을 알고 있는 질문을 해 보세요. Open WebUI는 공유 서버의 관리자가 채팅을 읽을 수도 있다고 안내합니다.\n\n**다른 사람이 모델을 운영해 주길 원한다면 ChatGPT를 계속 사용하세요.** OpenAI 가이드에는 웹 검색과 이미지 생성이 기본 도구로 나와 있습니다."
+    },
+    "rev:open-webui:activity": {
+      "h": "a30907adb1d0",
+      "t": "**Open WebUI는 꾸준히 개발되고 있으며, 최근에는 개발 속도가 더 빨라졌습니다.** 공개 코드가 2026년 6월부터 11월까지 매달 최소 400회 변경되었고, 10월과 11월에는 각각 1,200회 넘게 변경되었습니다. 이 집계에는 자동화된 변경도 포함됩니다."
+    },
+    "rev:open-webui:method[0][0]": {
+      "h": "981015cd512d",
+      "t": "Open WebUI의 "
+    },
+    "rev:open-webui:method[0][1]": {
+      "h": "ce7d8a880dba",
+      "t": "기본 설정 화면"
+    },
+    "rev:open-webui:method[0][2]": {
+      "h": "8dd0e4b87efd",
+      "t": "에서는 첫 사용자에게 관리자 계정을 만들도록 안내합니다. 계정을 만들지는 않았으므로 채팅 가져오기에 관한 내용은 문서를 바탕으로 작성했습니다."
+    },
+    "rev:open-webui:method[1][0]": {
+      "h": "fcb56ccd1381",
+      "t": "여기에 나온 기능과 제한 사항은 Open WebUI와 OpenAI의 문서를 참고했습니다. 사람들이 앱을 사용하는 사례는 Hacker News에서 가져왔습니다."
+    },
+    "rev:open-webui:method[2][0]": {
+      "h": "b2ebe964c5ff",
+      "t": "앱에서 제공하는 기능을 확인했습니다. 답변의 품질은 선택한 모델에 따라 달라집니다."
+    },
+    "rev:open-webui:method[3][0]": {
+      "h": "452183266835",
+      "t": "활동 차트는 코드 변경 횟수를 집계합니다. 개발 등급은 날짜가 표시된 앱 릴리스가 있었던 달의 수를 기준으로 합니다."
+    },
+    "rev:open-webui:method[4][0]": {
+      "h": "7e871e7a2efa",
+      "t": "Claude가 이 리뷰의 초안을 작성하고 GPT가 편집했으며, Gemini와 Muse가 사용자 의견을 정리하는 데 도움을 주었습니다. GPT와 ChatGPT는 OpenAI가, 경쟁 AI 비서는 Anthropic, Google, Meta가 만듭니다."
+    },
+    "rev:open-webui:compat.heading": {
+      "h": "6ccd99195477",
+      "t": "ChatGPT 기록을 Open WebUI로 가져올 수 있나요?"
+    },
+    "rev:open-webui:compat.body": {
+      "h": "3acb5702a539",
+      "t": "어느 방향으로 옮기든 사진과 첨부 파일은 따로 저장하세요. Open WebUI 내보내기 파일은 다른 Open WebUI에서 읽을 수 있습니다."
+    },
+    "rev:open-webui:compat.evidence": {
+      "h": "18a753992f16",
+      "t": "Open WebUI의 채팅 가져오기 가이드"
+    },
+    "rev:open-webui:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져오는 항목"
+    },
+    "rev:open-webui:compat.table.takeaway": {
+      "h": "4bec88348399",
+      "t": "개인 ChatGPT 채팅을 옮기기 전에 사진과 첨부 파일을 따로 저장하세요."
+    },
+    "rev:open-webui:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:open-webui:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 결과"
+    },
+    "rev:open-webui:compat.table.row[0].c[0]": {
+      "h": "3f083d0a0463",
+      "t": "문서에 설명되어 있지만 테스트하지 않음"
+    },
+    "rev:open-webui:compat.table.row[0].c[1]": {
+      "h": "6ba71d0f41ae",
+      "t": "문서에 따르면 ZIP 파일 가져오기는 수정된 메시지와 다시 생성한 답변을 분기로 만듭니다. 사진과 첨부 파일은 옮겨지지 않습니다."
+    },
+    "rev:open-webui:compat.table.row[1].c[0]": {
+      "h": "e34d04022186",
+      "t": "내보내기 불가"
+    },
+    "rev:open-webui:compat.table.row[1].c[1]": {
+      "h": "da7271c27ced",
+      "t": "ChatGPT Business와 Enterprise 계정에서는 사용자가 직접 채팅을 내보낼 수 없습니다."
+    },
+    "rev:open-webui:compat.table.row[2].c[0]": {
+      "h": "b7d31ce7540c",
+      "t": "가져오기 방법 안내 없음"
+    },
+    "rev:open-webui:compat.table.row[2].c[1]": {
+      "h": "3e9a552b4ecd",
+      "t": "Open WebUI는 모든 메시지를 파일로 내보내지만, ChatGPT에는 해당 파일을 가져오는 방법이 문서에 안내되어 있지 않습니다."
+    },
+    "rev:open-webui:story:another-try.heading": {
+      "h": "5d917b27bc56",
+      "t": "Open WebUI에서 더 나은 답변을 받을 수 있나요?"
+    },
+    "rev:open-webui:story:another-try.b[0].t[0]": {
+      "h": "48cdc9932638",
+      "t": "**네, 처음 답변을 잃지 않고 새 답변과 비교할 수 있습니다.** 답변을 다시 생성한 다음 횟수 옆의 화살표로 버전 사이를 이동하세요. 개요 지도에서 대화가 분기된 위치를 확인할 수 있습니다."
+    },
+    "rev:open-webui:story:another-try.b[1].img[0].alt": {
+      "h": "eb697c6f9058",
+      "t": "Open WebUI의 ‘Suggest a change’ 메뉴. Try Again, Add Details, More Concise가 표시됨"
+    },
+    "rev:open-webui:story:another-try.b[1].img[0].detail": {
+      "h": "d5530ea87440",
+      "t": "다시 질문하기"
+    },
+    "rev:open-webui:story:another-try.b[1].img[1].alt": {
+      "h": "ce3056acc2a7",
+      "t": "Open WebUI의 두 번째 답변 아래에 표시된 2/2 카운터와 양옆의 화살표. 첫 번째 답변은 보이지 않음"
+    },
+    "rev:open-webui:story:another-try.b[1].img[1].detail": {
+      "h": "7d29844cc6ef",
+      "t": "두 버전 모두 보존"
+    },
+    "rev:open-webui:story:another-try.b[2].t[0]": {
+      "h": "ecae76fc5fae",
+      "t": "**좋은 점:** 다른 방향으로 시도한 뒤 이전 답변을 그대로 다시 확인할 수 있습니다. 한 꾸준한 사용자는 분기 기능 때문에 “다른 인터페이스 대부분을 쓰기 싫어졌다”고 말합니다."
+    },
+    "rev:open-webui:story:another-try.b[3].t[0]": {
+      "h": "ababc1a09a46",
+      "t": "**아쉬운 점:** 같은 사용자는 지도에서 이동할 때 위치가 항상 정확하게 맞지는 않는다고 말합니다. 같은 모델에 다시 시켜도 같은 오류가 반복될 수 있고, 두 모델이 같은 답을 내도 사실이 확인된 것은 아니므로 중요한 내용은 출처를 찾아 확인하세요."
+    },
+    "rev:open-webui:story:another-try.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:open-webui:story:another-try.credit[1]": {
+      "h": "d985e4035a9d",
+      "t": "분기 기능에 관한 꾸준한 사용자 의견"
+    },
+    "rev:open-webui:story:another-try.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "; "
+    },
+    "rev:open-webui:story:another-try.credit[3]": {
+      "h": "eb652eaee0b4",
+      "t": "Open WebUI 채팅 가이드"
+    },
+    "rev:open-webui:story:another-try.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:open-webui:story:documents.heading": {
+      "h": "81f88483d517",
+      "t": "Open WebUI가 내 문서를 읽을 수 있나요?"
+    },
+    "rev:open-webui:story:documents.b[0].t[0]": {
+      "h": "66a6bfb19d7f",
+      "t": "**파일 검색은 정식 버전에서만 사용할 수 있습니다.** Get으로 설치하는 Agent-Native 버전에는 문서 검색 기능이 없습니다. 정식 버전에서는 파일을 첨부해 질문하거나, 자주 사용하는 문서를 재사용 가능한 모음에 넣어 두고 한꺼번에 검색할 수 있습니다."
+    },
+    "rev:open-webui:story:documents.b[1].t[0]": {
+      "h": "3c03a36d2380",
+      "t": "**좋은 점:** 인라인 인용을 누르면 원문 구절로 이동해 답변을 확인할 수 있습니다."
+    },
+    "rev:open-webui:story:documents.b[2].t[0]": {
+      "h": "33b78a977ef8",
+      "t": "**아쉬운 점:** 긴 파일에서는 검색이 필요한 구절을 찾지 못할 수 있습니다. 문서 전체를 보내려면 Preload files를 활성화해야 하며, 그래도 전체 텍스트가 모델의 메모리에 들어가야 합니다."
+    },
+    "rev:open-webui:story:documents.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:open-webui:story:documents.credit[1]": {
+      "h": "ecf6ce7a100e",
+      "t": "Open WebUI의 문서 가이드"
+    },
+    "rev:open-webui:story:documents.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:open-webui:qa[0][0]": {
+      "h": "714b4fb3cca6",
+      "t": "Open WebUI는 정말 무료인가요?"
+    },
+    "rev:open-webui:qa[0][1]": {
+      "h": "87ae933e009f",
+      "t": "**네, 무료로 호스팅할 수 있습니다.** 호스팅 모델과 임대 서버는 추가 비용이 들 수 있습니다. 30일 동안 50명이 넘게 사용한다면, 서면 허가나 엔터프라이즈 라이선스가 없는 한 Open WebUI 이름과 로고를 유지해야 합니다."
+    },
+    "rev:open-webui:qa[0][2]": {
+      "h": "0394042439e1",
+      "t": "Open WebUI 라이선스 설명"
+    },
+    "rev:open-webui:qa[1][0]": {
+      "h": "f2ff8ae0fa82",
+      "t": "Open WebUI는 비공개인가요?"
+    },
+    "rev:open-webui:qa[1][1]": {
+      "h": "56bfa9c3ac59",
+      "t": "**어디에서 실행하느냐에 따라 다릅니다.** 앱과 모델을 내 컴퓨터에서 실행하면 채팅을 오프라인으로 유지할 수 있습니다. 호스팅 모델은 전송한 내용을 받으며, 공유 서버 관리자는 채팅을 읽을 수도 있습니다."
+    },
+    "rev:open-webui:qa[1][2]": {
+      "h": "0be522089fd6",
+      "t": "Open WebUI의 채팅 개인정보 보호"
+    },
+    "rev:open-webui:qa[2][0]": {
+      "h": "cd947812c694",
+      "t": "Open WebUI를 사용하려면 어떤 컴퓨터가 필요한가요?"
+    },
+    "rev:open-webui:qa[2][1]": {
+      "h": "423872dd8bde",
+      "t": "**필요한 메모리 용량은 모델에 따라 다릅니다.** 데스크톱 앱에는 디스크 공간 5 GB와 macOS 12 이상, Windows 10 이상 또는 Linux가 필요합니다. 호스팅 모델은 제공업체 서버에서 실행됩니다."
+    },
+    "rev:open-webui:qa[2][2]": {
+      "h": "930ffac2fb13",
+      "t": "Open WebUI 데스크톱 앱"
+    },
+    "rev:open-webui:qa[3][0]": {
+      "h": "2f72ca47fb27",
+      "t": "Open WebUI에서 ChatGPT 요금제를 사용할 수 있나요?"
+    },
+    "rev:open-webui:qa[3][1]": {
+      "h": "5a4b62b1bb46",
+      "t": "**일반 채팅에는 사용할 수 없습니다.** Open WebUI에서 OpenAI 모델을 사용하려면 개발자 계정이 필요하며, 요금은 ChatGPT Plus와 별도로 청구됩니다. 코딩에는 OpenAI의 Codex 에이전트와 Open WebUI의 Open Terminal 애드온을 설정하면 요금제가 적용됩니다."
+    },
+    "rev:open-webui:qa[3][2]": {
+      "h": "a5897d39b135",
+      "t": "Open WebUI에서 Codex 사용하기"
+    },
+    "rev:open-webui:qa[4][0]": {
+      "h": "b45865727f5b",
+      "t": "나중에 ChatGPT로 돌아갈 수 있나요?"
+    },
+    "rev:open-webui:qa[4][1]": {
+      "h": "d49ae5248624",
+      "t": "**채팅을 Open WebUI에서 내보낼 수 있지만, ChatGPT에는 가져오는 방법이 안내되어 있지 않습니다.** 모든 메시지가 담긴 파일을 받을 수 있습니다. 사진과 첨부 파일은 포함되지 않으므로 따로 저장하세요. Open WebUI의 다른 사본에서는 이 파일을 읽을 수 있습니다."
+    },
+    "rev:open-webui:qa[4][2]": {
+      "h": "0184e73ee6ff",
+      "t": "Open WebUI에서 채팅 내보내기"
+    },
+    "orig:chatgpt:plans": {
+      "h": "91a4a5147187",
+      "t": "ChatGPT는 사용량 제한이 있는 무료 버전을 제공합니다. 미국에서는 Go가 월 $8이며 광고가 표시될 수 있습니다. Plus는 $20, Pro는 월 $100부터입니다. 2026년 12월 확인."
+    },
+    "orig:chatgpt:guideLink": {
+      "h": "6f087ec9dafd",
+      "t": "ChatGPT 대안 살펴보기"
+    },
+    "orig:chatgpt:slides[0].alt": {
+      "h": "373852c23402",
+      "t": "스페인어 메뉴 사진을 올리고 번역을 요청한 뒤, 첫 번째 요리들이 영어로 표시된 ChatGPT 대화"
+    },
+    "orig:chatgpt:slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "생성된 외계 풍경 아래에 두 번째 요청으로 만든 열대 해변이 표시된 ChatGPT 대화"
+    },
+    "orig:chatgpt:ch[0].fit": {
+      "h": "a416696adc3d",
+      "t": "여러 모델 회사의 서비스를 한곳에 모아 그룹용 채팅 앱을 호스팅하는 데 적합합니다"
+    },
+    "hl:open-webui[0].text": {
+      "h": "331ddcf0de52",
+      "t": "Open WebUI를 써 왔는데 정말 놀랐습니다. ChatGPT보다 더 나은 ChatGPT 인터페이스예요!"
+    },
+    "hl:open-webui[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025년"
+    },
+    "hl:open-webui[1].text": {
+      "h": "355a5a8b7469",
+      "t": "기능이 다양하고 MCP를 잘 지원하며, 설정하고 유지하기도 쉽습니다."
+    },
+    "hl:open-webui[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025년"
+    },
+    "hl:open-webui[2].text": {
+      "h": "2f84ae791bb7",
+      "t": "십 대 자녀가 AI에 큰 관심은 없지만, 가끔 궁금해할 때면 집 네트워크에서 쓸 수 있는 계정이 따로 있습니다."
+    },
+    "hl:open-webui[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026년"
+    },
+    "hl:open-webui[3].text": {
+      "h": "5e23505469ea",
+      "t": "Open WebUI를 자주 사용하지만 몇 가지 아쉬운 점(UI, 지나치게 큰 Docker 이미지)이 있고, 상용화에 집중하는 방향은 기여 의욕을 북돋우지 않습니다."
+    },
+    "hl:open-webui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025년"
+    },
+    "gr:reviews/open-webui:ChatGPT:Compatibility.s": {
+      "h": "a3121b18696f",
+      "t": "이 앱들 사이에서 이전 채팅, 지침, 설정이 얼마나 잘 옮겨지는지는 테스트하지 않았습니다."
+    },
+    "gr:reviews/open-webui:ChatGPT:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/open-webui:ChatGPT:Performance.s": {
+      "h": "b8b57c21fc3d",
+      "t": "두 앱은 서로 다른 AI 모델과 서버를 사용할 수 있어 답변을 기다리는 시간이 달라집니다."
+    },
+    "gr:reviews/open-webui:ChatGPT:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:reviews/open-webui:Open WebUI:Compatibility.s": {
+      "h": "1f2f336c33f9",
+      "t": "Open WebUI의 기본 설정에서는 관리자 계정을 만들도록 안내합니다. 계정을 만들지 않아 샘플 채팅 10개를 가져오는지 테스트할 수 없었습니다."
+    },
+    "gr:reviews/open-webui:Open WebUI:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/open-webui:Open WebUI:Performance.s": {
+      "h": "89796262c4e4",
+      "t": "ChatGPT 답변은 OpenAI 서버에서 생성되고, Open WebUI는 연결한 모델을 사용하므로 시간을 재면 앱이 아니라 해당 모델의 속도를 측정하게 됩니다."
+    },
+    "gr:reviews/open-webui:Open WebUI:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:reviews/open-webui:Jan:Performance.s": {
+      "h": "e5b8095568df",
+      "t": "ChatGPT는 OpenAI 서버에서 실행하고 Jan은 로컬 모델을 사용하므로, 대부분 모델과 하드웨어의 속도를 재게 됩니다."
+    },
+    "gr:reviews/open-webui:Jan:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/open-webui:Gemini:Performance.s": {
+      "h": "c8f8fea7ec23",
+      "t": "Gemini 답변은 Google 서버의 AI 모델에서 생성되므로 시간을 재면 앱이 아니라 해당 서버의 속도를 측정하게 됩니다."
+    },
+    "gr:reviews/open-webui:Gemini:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    }
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "units": {
+    "rev:audacity:title": {
+      "h": "b0f10a1ea5a8",
+      "t": "Audacity 리뷰: 2027년에 Audition을 대신할 만한 무료 앱일까요?"
+    },
+    "rev:audacity:desc": {
+      "h": "b4d2ab3e24c3",
+      "t": "녹음한 음성을 다듬고 비용을 아끼고 싶은 분께 Audacity가 잘 맞습니다. 파일을 폴더 단위로 처리하거나 세션을 주고받는다면 Audition을 계속 사용하세요."
+    },
+    "rev:audacity:edition": {
+      "h": "c93231461f5f",
+      "t": "2026년 12월 · Mac, Windows, Linux용 Audacity 4.0.2 · Agent-Native 버전은 Apple silicon이 탑재된 Mac이 필요합니다"
+    },
+    "rev:audacity:v.intro": {
+      "h": "e92b19216df9",
+      "t": "Audacity에서는 녹음이 길게 이어진 파형으로 표시됩니다. 테이프를 다루듯 잘라 내고, 옮기고, 다듬을 수 있습니다. 녹음한 음성을 정리해 내보내는 1~2인 대화 작업에 잘 맞습니다. 버전 4에서 화면이 바뀌었고, 한 사용자는 새로운 파형 색상에 익숙해지기 어려웠습니다."
+    },
+    "rev:audacity:v.good[0]": {
+      "h": "bfb81fcfe2d0",
+      "t": "**일정하게 나는 잡음을 줄일 수 있습니다.** 말소리가 없는 상태에서 팬 소리나 테이프 잡음을 몇 초간 샘플링하면, 잡음 감소 필터가 그 프로필을 사용해 나머지 트랙을 정리합니다(문서에 설명되어 있으며, 테스트하지 않았습니다)."
+    },
+    "rev:audacity:v.good[1]": {
+      "h": "a6c35ac35fd2",
+      "t": "**함께 작업하는 누구나 사용할 수 있습니다.** Audacity는 Windows, Mac, Linux에서 무료로 쓸 수 있어 공동 진행자나 학급 전체가 Audition 비용을 내지 않고 같은 프로그램을 사용할 수 있습니다."
+    },
+    "rev:audacity:v.good[2]": {
+      "h": "ab970bd73904",
+      "t": "**여러 클립을 함께 옮길 수 있습니다.** 버전 4에서는 클립 그룹을 선택하고 다듬을 수 있어 인터뷰와 배경 음악을 함께 옮기기 편합니다."
+    },
+    "rev:audacity:v.bad[0]": {
+      "h": "c24ce05a8549",
+      "t": "**버전 4에는 아직 일부 도구가 없습니다.** 여러 파일에 같은 효과를 적용하는 매크로와 타임 트랙, MIDI 트랙이 없습니다. 이런 기능에 의존한다면 버전 3을 계속 사용하세요."
+    },
+    "rev:audacity:v.bad[1]": {
+      "h": "e6c2a39b371a",
+      "t": "**믹서 창이 없습니다.** 각 트랙에서 개별적으로 볼륨과 효과를 조절합니다. 인터뷰에는 충분하지만, 트랙이 스무 개 있는 프로그램 작업에는 Audition이 더 적합합니다."
+    },
+    "rev:audacity:v.bad[2]": {
+      "h": "ce13fb65e3f8",
+      "t": "**사용자들은 여전히 앱이 충돌하고 작업물이 사라진다고 보고합니다.** Audacity 4.0.2에서는 녹음 중 자동 저장이 다시 지원됩니다. 충돌 후 자동 복구 기능은 4.1 테스트 버전에만 있습니다. 다시 만들기 어려운 작업은 WAV로 내보내 백업하세요."
+    },
+    "rev:audacity:choice": {
+      "h": "4759a02edfdd",
+      "t": "음성을 녹음하고 정리하고 자를 수 있는 무료 오디오 편집기"
+    },
+    "rev:audacity:reason": {
+      "h": "640a19c01bab",
+      "t": "Audacity로 음성을 녹음하고, 일정한 잡음을 정리하고, MP3로 무료 내보내기를 할 수 있습니다. Audacity 3 프로젝트는 버전 4에서 열기 전에 백업해 두세요."
+    },
+    "rev:audacity:win.alt": {
+      "h": "8b090cb3aba5",
+      "t": "Audacity 4에서 내레이션, 테마 음악, 배경 음악, 마무리 음악을 각각 다른 색상의 트랙으로 구성한 에피소드"
+    },
+    "rev:audacity:slides[0].alt": {
+      "h": "a83f4a770119",
+      "t": "잡음만 있는 프로필을 선택해 합성 테스트 오디오에 Noise Reduction을 적용하는 Audacity 4.0.2 화면입니다."
+    },
+    "rev:audacity:slides[0].caption": {
+      "h": "85bbe9e64092",
+      "t": "합성 테스트 오디오입니다. 묵음 구간을 다듬었으며 실제보다 빠르게 재생됩니다."
+    },
+    "rev:audacity:slides[0].clip.alt": {
+      "h": "a83f4a770119",
+      "t": "잡음만 있는 프로필을 선택해 합성 테스트 오디오에 Noise Reduction을 적용하는 Audacity 4.0.2 화면입니다."
+    },
+    "rev:audacity:slides[0].clip.caption": {
+      "h": "85bbe9e64092",
+      "t": "합성 테스트 오디오입니다. 묵음 구간을 다듬었으며 실제보다 빠르게 재생됩니다."
+    },
+    "rev:audacity:headline": {
+      "h": "f39783fc2043",
+      "t": "Adobe Audition과 비교하면 Audacity는 어떤가요?"
+    },
+    "rev:audacity:body": {
+      "h": "d4a21ff99b49",
+      "t": "**Audacity는 팟캐스트, 성우 녹음, 인터뷰의 기본 작업을 지원합니다.** 음성을 녹음하고, 일정한 잡음을 줄이고, 클립에서 내레이션 아래에 배경 음악을 깔고, MP3로 내보낼 수 있습니다."
+    },
+    "rev:audacity:result": {
+      "h": "e4d98cd57bed",
+      "t": "두 앱 모두 스펙트로그램에서 불필요한 소리를 찾아 선택할 수 있습니다. Audacity에는 Spectral Delete 도구도 포함되어 있지만(테스트하지 않음), 말소리와 같은 음높이에서 겹치는 잡음은 여전히 단어를 망가뜨릴 수 있습니다."
+    },
+    "rev:audacity:snag": {
+      "h": "0135ca452338",
+      "t": "버전 4에서는 이전 프로젝트를 복사본으로 변환하며, 이 복사본은 버전 3에서 열 수 없습니다. 버전 3 사용자와 공유해야 하는 프로젝트는 버전 4로 옮기기 전에 마무리하세요."
+    },
+    "rev:audacity:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:audacity:tradeoff": {
+      "h": "9555333c8a05",
+      "t": "Audacity는 대부분의 음성 작업에 필요한 잡음 정리와 편집을 지원합니다. **여러 파일을 한꺼번에 처리하거나 복잡하게 믹싱할 때는 여전히 Audition이 더 적합합니다.** Audition은 폴더 안의 파일에 같은 효과를 일괄 적용할 수 있지만, Audacity 4에는 아직 매크로가 없습니다. Audacity 4에는 믹서 창도 없어 타임라인 옆에서 트랙별로 균형을 맞춰야 합니다."
+    },
+    "rev:audacity:takeaway": {
+      "h": "83f903e12500",
+      "t": "**사람들의 대화를 녹음하고 Audition 비용을 아끼고 싶다면 Audacity를 선택하세요.** 구독을 취소하기 전에 실제 에피소드 하나를 Audacity에서 정리하고 편집해 보세요. **폴더 단위로 파일을 처리하거나**, 전체 믹서에서 여러 트랙으로 긴 프로그램을 만들거나, Audition을 사용하는 사람들과 세션을 주고받는다면 Audition을 계속 사용하세요. Audacity 3를 잘 쓰고 있다면 서두를 필요는 없습니다. 버전 4.1이 곧 출시될 예정이며 매크로가 다시 추가되지만, 직접 만든 매크로는 다시 만들어야 합니다."
+    },
+    "rev:audacity:perf": {
+      "h": "d405afa48f46",
+      "t": "SoundCraft에서 30분 녹음을 리미터 처리하고 내보낼 때는 더 오래 걸릴 수 있습니다. 약 49초가 걸렸고, Audition과 Audacity는 각각 약 7초였습니다. 30분 녹음을 여는 데는 Audition 약 2.5초, SoundCraft 약 2.8초, Audacity 약 3.2초가 걸렸습니다. 2분 길이 트랙 12개를 믹싱하는 데는 Audacity 약 2.8초, Audition 약 3.2초, SoundCraft 약 4.7초가 걸렸습니다."
+    },
+    "rev:audacity:method[0][0]": {
+      "h": "a1193554d096",
+      "t": "녹음 파일 20개는 음향 인식 연구용으로 공개된 컬렉션에서 가져온 5초 발췌본입니다. 편집한 녹음 파일 20개 모두 Audition에서 편집 내용이 그대로 유지된 채 열렸습니다. Linux에서 Audacity 4.0.2를 사용해 5초짜리 모노 녹음 파일 20개 각각의 1초 구간을 3 dB 낮춘 다음 WAV 복사본을 Audition에서 열었습니다."
+    },
+    "rev:audacity:method[1][0]": {
+      "h": "4a94a8442762",
+      "t": "Audition에서 같은 20개 녹음에 똑같이 수정했습니다. 1초 구간을 3 dB 낮추고 WAV로 저장한 뒤 닫았다가 다시 열었습니다. 20개 중 20개가 제대로 열렸습니다. 모든 파일에서 편집한 1초 구간 외에는 바뀐 부분이 없었고, 편집한 구간은 20개 모두 3 dB 낮아졌습니다. 짧은 모노 녹음에 한 가지 편집을 적용한 결과이므로 멀티트랙 프로젝트, 효과, 스테레오 또는 긴 파일에 대해서는 알 수 없습니다. AI 모델은 소리가 아니라 파형 이미지를 판단했고, 파일을 직접 들은 사람은 없습니다. 파일 1개는 3표 중 2표를 받아 통과했습니다."
+    },
+    "rev:audacity:cred[0].text": {
+      "h": "cba01306d651",
+      "t": "Karol J. Piczak"
+    },
+    "rev:audacity:cred[1].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:audacity:compat.heading": {
+      "h": "a411f62c892d",
+      "t": "Audition 세션을 Audacity에서 열 수 있나요?"
+    },
+    "rev:audacity:compat.body": {
+      "h": "44815b9598c5",
+      "t": "**내보낸 Audition 트랙을 새 Audacity 프로젝트의 시작 부분에 놓으면** 트랙을 맞출 수 있습니다. Audacity에서 추가된 희미한 잡음은 같은 방식으로 편집한 SoundCraft 복사본에서는 나타나지 않았습니다."
+    },
+    "rev:audacity:compat.evidence": {
+      "h": "0318f19e95bb",
+      "t": "Audacity 3과 4의 차이"
+    },
+    "rev:audacity:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져올 내용"
+    },
+    "rev:audacity:compat.table.takeaway": {
+      "h": "53dd0efa6501",
+      "t": "나중에 편집할 수 있도록 원본 Audition 세션을 보관하세요. 잘라 내기와 효과 설정은 Audacity에서 편집 가능한 상태로 유지되지 않습니다."
+    },
+    "rev:audacity:compat.table.caption": {
+      "h": "d206563c9db7",
+      "t": "이 결과는 Linux에서 Audacity 4.0.2로 편집한 5초짜리 모노 WAV 파일 20개를 대상으로 합니다. 소리가 아니라 Audition에서 어떻게 보이는지 확인했습니다."
+    },
+    "rev:audacity:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:audacity:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 점"
+    },
+    "rev:audacity:compat.table.row[0].c[0]": {
+      "h": "795a3c694927",
+      "t": "트랙을 오디오로 내보내기"
+    },
+    "rev:audacity:compat.table.row[0].c[1]": {
+      "h": "c1a19f335808",
+      "t": "Audition에서 이 방식으로 옮기는 것은 테스트하지 않았습니다. 각 트랙을 별도의 오디오 파일로 내보내세요."
+    },
+    "rev:audacity:compat.table.row[1].c[0]": {
+      "h": "38fb0906fed7",
+      "t": "20개 중 20개 통과"
+    },
+    "rev:audacity:compat.table.row[1].c[1]": {
+      "h": "037a2591e5ca",
+      "t": "Audition에서 짧은 모노 WAV 파일 20개를 모두 열었을 때 편집 내용이 그대로 유지되었습니다. Audacity는 편집한 1초 구간 밖에 매우 희미한 잡음을 추가했지만, Audition의 기본 보기에서는 확인하기 어려울 정도였습니다."
+    },
+    "rev:audacity:compat.table.row[2].c[0]": {
+      "h": "95437deb43c9",
+      "t": "4에서 열림(한 방향)"
+    },
+    "rev:audacity:compat.table.row[2].c[1]": {
+      "h": "08ba3f5fb75b",
+      "t": "버전 4에서는 버전 3에서 열 수 없는 복사본이 만들어지며, 아직 타임 트랙이나 MIDI 트랙은 지원하지 않습니다."
+    },
+    "rev:audacity:story:voice-and-music.heading": {
+      "h": "d5ed35a14027",
+      "t": "Audacity에서 음성과 음악을 믹싱할 수 있나요?"
+    },
+    "rev:audacity:story:voice-and-music.b[0].t[0]": {
+      "h": "fdea99724e77",
+      "t": "네. 음성은 한 트랙에, 음악은 각각 별도의 트랙에 넣으세요. 이 페이지 위쪽에 나온 에피소드에서는 내레이터, 테마 음악, 배경 음악, 마무리 음악을 각각 다른 트랙과 색상으로 표시했습니다. **클립에서 바로 음성 아래로 음악 볼륨을 낮췄다가** 말소리가 끝나면 다시 높일 수 있습니다."
+    },
+    "rev:audacity:story:voice-and-music.b[1].t[0]": {
+      "h": "ef0541312179",
+      "t": "Audacity 4에는 믹서 창이 없어 트랙별로 볼륨과 효과를 설정해야 합니다. 인터뷰에는 괜찮습니다. 트랙이 스무 개 있는 프로그램이라면 Audition에서 관리하기가 더 쉽습니다."
+    },
+    "rev:audacity:story:steady-noise.heading": {
+      "h": "2b7a91685078",
+      "t": "Audacity로 녹음의 잡음을 정리할 수 있나요?"
+    },
+    "rev:audacity:story:steady-noise.b[0].t[0]": {
+      "h": "4c07972d4c45",
+      "t": "**Audacity에는 팬 소리나 윙윙거리는 소리처럼 일정하게 나는 잡음을 줄이는 무료 도구가 있습니다.** 아무도 말하지 않는 구간에서 소리를 학습한 다음 나머지 부분에서 제거합니다. 제거될 소리를 미리 들어 볼 수 있어 누군가의 목소리까지 잘리고 있는지 확인할 수 있습니다."
+    },
+    "rev:audacity:story:steady-noise.b[1].img[0].alt": {
+      "h": "7394e107a6a3",
+      "t": "Audacity의 Noise reduction 창입니다. 잡음을 학습하는 버튼과 제거량을 조절하는 슬라이더가 있습니다."
+    },
+    "rev:audacity:story:steady-noise.b[1].img[0].detail": {
+      "h": "0416f3ae2693",
+      "t": "Mac용 버전 4.0.2"
+    },
+    "rev:audacity:story:steady-noise.b[2].t[0]": {
+      "h": "68bcb10e9d42",
+      "t": "Audition도 같은 방식으로 작동합니다. Audacity 가이드에 나온 내용입니다. 두 앱의 잡음 정리 결과가 얼마나 깨끗한지는 비교하지 않았습니다."
+    },
+    "rev:audacity:story:steady-noise.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "출처: "
+    },
+    "rev:audacity:story:steady-noise.credit[1]": {
+      "h": "8c9e082c6527",
+      "t": "Audacity의 잡음 감소 작동 방식"
+    },
+    "rev:audacity:story:steady-noise.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:audacity:story:beep.heading": {
+      "h": "a9b88a627273",
+      "t": "주변 단어를 자르지 않고 삐 소리만 제거할 수 있나요?"
+    },
+    "rev:audacity:story:beep.b[0].t[0]": {
+      "h": "26ec906e8db9",
+      "t": "**시간뿐 아니라 음높이로도 소리를 선택할 수 있어** 삐 소리 하나를 제거하려고 해당 구간 전체를 잘라 낼 필요가 없습니다. Audacity와 Audition에서 모두 이렇게 선택해 보았습니다."
+    },
+    "rev:audacity:story:beep.b[1].img[0].alt": {
+      "h": "1fdfc29859d5",
+      "t": "Audacity 스펙트로그램에 밝은 막대 다섯 개로 표시된 삐 소리. 세 번째 소리가 선택되어 있습니다."
+    },
+    "rev:audacity:story:beep.b[1].img[0].detail": {
+      "h": "0416f3ae2693",
+      "t": "Mac용 버전 4.0.2"
+    },
+    "rev:audacity:story:beep.b[2].t[0]": {
+      "h": "68cb3c1dae66",
+      "t": "Audacity 가이드에는 소리를 제거하는 Spectral Delete 도구가 설명되어 있습니다. 이 단계는 직접 시도하지 않았습니다. 삐 소리가 같은 음높이의 단어 일부와 겹치면 단어 일부도 함께 사라질 수 있습니다."
+    },
+    "rev:audacity:story:beep.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "출처: "
+    },
+    "rev:audacity:story:beep.credit[1]": {
+      "h": "7ae0ffcbc5c5",
+      "t": "Audacity의 스펙트럼 삭제"
+    },
+    "rev:audacity:story:beep.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:audacity:story:sibilance.heading": {
+      "h": "168d5913a953",
+      "t": "Audacity에서 거슬리는 치찰음을 줄일 수 있나요?"
+    },
+    "rev:audacity:story:sibilance.body": {
+      "h": "771d917cff89",
+      "t": "**앱 및 모드의 Tame sibilance 모드로 가능합니다.** 목소리나 마이크에 따라 S 소리가 유독 거슬리게 들릴 수 있습니다. 이 모드는 높은 주파수가 튀는 순간에만 거슬리는 소리를 줄여 목소리의 나머지 부분은 그대로 유지합니다. **여기 보이는 것처럼 처음에는 효과가 최대로 설정되어 있으므로 적용하기 전에 Reduction을 낮추고** 결과를 들어 보세요. 이 모드는 Agent-Native 버전의 Audacity에서 실행되며, Apple Silicon Mac이 필요하고 자체 폴더 안의 파일만 열 수 있습니다. Audition에는 디에서가 기본으로 포함되어 있습니다."
+    },
+    "rev:audacity:story:sibilance.img[0].alt": {
+      "h": "dcc78f07e86d",
+      "t": "5,500헤르츠에서 시작하도록 설정한 Audacity의 Tame sibilance"
+    },
+    "rev:audacity:qa[0][0]": {
+      "h": "d8e5203dcac8",
+      "t": "Audacity에서 마이크나 오래된 테이프로 녹음할 수 있나요?"
+    },
+    "rev:audacity:qa[0][1]": {
+      "h": "df03eafff285",
+      "t": "네. Audacity는 컴퓨터가 인식하는 모든 마이크로 녹음할 수 있으며, 컴퓨터의 오디오 입력이나 USB 오디오 어댑터를 통해 테이프를 디지털 파일로 변환할 수도 있습니다. 녹음하려면 Audacity 공식 사이트에서 받으세요. Agent-Native 버전에서 마이크 녹음이 되는지는 확인하지 않았습니다."
+    },
+    "rev:audacity:qa[0][2]": {
+      "h": "8331dfc80bcb",
+      "t": "Audacity에서 녹음하기"
+    },
+    "rev:audacity:qa[1][0]": {
+      "h": "40b851694f6a",
+      "t": "Audacity가 녹음을 안전하게 보관해 주나요?"
+    },
+    "rev:audacity:qa[1][1]": {
+      "h": "2e70f835a6a3",
+      "t": "대체로 그렇지만, 이것만 믿지는 마세요. 먼저 4.0.2로 업데이트하세요. 녹음 중 자동 저장 기능이 다시 추가되었습니다. 충돌 후 자동 복구 기능은 아직 테스트 버전인 4.1에만 있습니다. 충돌과 작업 손실을 겪었다는 보고가 계속 있으니 녹음을 마치자마자 저장하고, 다시 녹음할 수 없는 내용은 WAV 파일로 내보낸 뒤 재생해 확인하세요."
+    },
+    "rev:audacity:qa[1][2]": {
+      "h": "f0eed38ad345",
+      "t": "Audacity 4.0.2에서 수정된 점"
+    },
+    "rev:audacity:qa[2][0]": {
+      "h": "50f357c2d947",
+      "t": "Audacity에서 목소리의 음높이는 바꾸지 않고 속도만 조절할 수 있나요?"
+    },
+    "rev:audacity:qa[2][1]": {
+      "h": "d9eada13514a",
+      "t": "네. 타임라인에서 클립 길이를 늘이거나 정확한 속도 비율을 입력할 수 있고, 음높이는 별도로 유지할 수 있습니다. Audacity 4.0에서는 듣기만 빠르게 재생하는 기능을 사용할 수 없으며, 4.1에서 다시 제공됩니다."
+    },
+    "rev:audacity:qa[2][2]": {
+      "h": "2cc0389905a9",
+      "t": "Audacity에서 속도 조절하기"
+    },
+    "rev:audacity:qa[3][0]": {
+      "h": "982c58570e66",
+      "t": "Audacity는 앱 및 모드에서 받을까요, 공식 사이트에서 받을까요?"
+    },
+    "rev:audacity:qa[3][1]": {
+      "h": "748d813b14a6",
+      "t": "녹음하려는 경우, 녹음 파일이 이미 컴퓨터에 있는 경우, Windows나 Linux를 사용하는 경우, 또는 직접 플러그인을 추가하려는 경우에는 공식 사이트에서 받으세요. Agent-Native 버전은 Apple Silicon이 탑재된 Mac용이며 저희 모드가 추가되어 있습니다. Mac의 다른 영역과 분리되어 있어 자체 폴더 밖의 파일을 열거나 외부 플러그인을 불러오거나 클라우드에 저장할 수 없습니다. 이 버전에서 녹음이 되는지는 확인하지 않았습니다."
+    },
+    "rev:audacity:qa[3][2]": {
+      "h": "5d4d69fa9cf3",
+      "t": "Agent-Native 버전 Audacity의 차이점"
+    },
+    "rev:audacity:rep:fb[0].love": {
+      "h": "686083ab779e",
+      "t": "**한 편집자는 손상된 녹음을 복구할 때 여전히 Audition을 사용합니다.**"
+    },
+    "rev:audacity:rep:fb[0].miss": {
+      "h": "dd9aa0857f6e",
+      "t": "**한 베타 테스트 사용자는 구독 요금에 의문을 제기했습니다.** 2022년에도 CS6을 사용하고 있었습니다."
+    },
+    "rev:audacity:rep:fb[1].love": {
+      "h": "1d65dd1526f7",
+      "t": "**사람들은 빠르게 편집할 수 있다는 점을 좋아합니다.** 한 사용자는 큰 프로그램에서 내보낸 파일을 Audacity로 간단히 편집합니다. 또 다른 사용자는 음성 클립 편집에 REAPER보다 Audacity를 선호합니다."
+    },
+    "rev:audacity:rep:fb[1].miss": {
+      "h": "03637090166b",
+      "t": "**안정적으로 믿고 쓸 수 있던 점이 그립다고 합니다.** 녹음 파일을 잃었다는 보고도 있습니다. 버전 3에 만족했던 일부 사용자는 버전 4 출시 후 사용을 미뤘습니다. Audacity를 사용하기 불편하다고 오랫동안 느껴 온 사람들도 있습니다."
+    },
+    "rev:audacity:note:noise-reduction": {
+      "h": "df9015402b71",
+      "t": "두 앱 모두 조용한 부분의 소음을 학습한 다음 나머지 구간에서 제거합니다."
+    },
+    "rev:audacity:note:spectral-selection": {
+      "h": "1cbf89127402",
+      "t": "두 앱에서 시간과 주파수로 삐 소리를 선택해 봤습니다. 제거는 시도하지 않았습니다."
+    },
+    "rev:audacity:note:multitrack": {
+      "h": "46915439c07f",
+      "t": "Audacity 4에는 믹서 창이 없습니다. 각 트랙에서 볼륨과 효과를 개별적으로 조절합니다."
+    },
+    "rev:audacity:note:recording": {
+      "h": "388fe32b1c36",
+      "t": "일반 앱의 마이크 녹음 방법은 안내되어 있지만, Agent-Native 버전에서 녹음이 되는지는 확인하지 않았습니다."
+    },
+    "rev:audacity:note:wav-mix": {
+      "h": "5068b08859e7",
+      "t": "모노로 녹음한 음성 하나를 내보낼 때는 Audacity 내보내기 설정에서 모노를 선택하세요."
+    },
+    "rev:audacity:note:omf": {
+      "h": "533742888d89",
+      "t": "Audacity에서는 각 트랙을 별도의 오디오 파일로 내보낼 수도 있지만, 편집한 부분과 페이드 효과를 다시 편집할 수는 없습니다."
+    },
+    "rev:audacity:note:macros": {
+      "h": "ce1777d34ffa",
+      "t": "Audacity 3에서는 이를 매크로라고 부릅니다. Audacity 4.1 테스트 버전에서 다시 사용할 수 있습니다."
+    },
+    "rev:audacity:note:sibilance": {
+      "h": "9c22ea2c0dfe",
+      "t": "Audition에는 디에서가 기본으로 내장되어 있습니다. Audacity에는 Tame sibilance 모드로 추가할 수 있습니다."
+    },
+    "orig:audition:plans": {
+      "h": "9153fc28e867",
+      "t": "Audition은 Adobe 구독에 포함되어 있으며, 단독으로 또는 다른 Adobe 앱과 함께 사용할 수 있습니다. 영구 라이선스는 구매할 수 없습니다. 최신 가격은 Adobe 요금제 페이지에서 확인하세요."
+    },
+    "orig:audition:guideLink": {
+      "h": "6fdfaea49b33",
+      "t": "Audition의 모든 대안 보기"
+    },
+    "orig:audition:slides[0].alt": {
+      "h": "f395cf94894f",
+      "t": "Audition의 멀티트랙 보기에서 내레이션이 들어간 에피소드를 편집하는 모습. 한 트랙에는 음성 클립이 있고 다른 세 트랙에는 음악이 있습니다"
+    },
+    "orig:audition:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:slides[1].alt": {
+      "h": "a2ab6a725072",
+      "t": "Audition에서 음성 녹음의 스펙트럼을 표시한 모습. 밝은 막대 두 개 중 하나가 선택되어 있습니다"
+    },
+    "orig:audition:slides[2].alt": {
+      "h": "1a4209a4241d",
+      "t": "에피소드 재생 중인 Audition 믹서. 내레이터의 레벨 미터는 높고 음악은 낮습니다"
+    },
+    "orig:audition:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:perf.summary": {
+      "h": "d405afa48f46",
+      "t": "30분 녹음을 제한하고 내보내면 SoundCraft에서는 약 49초가 걸려 두 Audition과 Audacity의 약 7초보다 더 오래 기다려야 합니다. 30분 녹음을 여는 데는 Audition 약 2.5초, SoundCraft 2.8초, Audacity 3.2초가 걸렸습니다. 2분짜리 트랙 12개를 믹싱하는 데는 Audacity 약 2.8초, Audition 3.2초, SoundCraft 4.7초가 걸렸습니다."
+    },
+    "orig:audition:perf.scope": {
+      "h": "171f83ad8584",
+      "t": "30분 녹음 파일 하나와 짧은 트랙 12개로 세 작업을 수행한 중앙값. 각 작업 5회 측정 · 2026년 12월 25일~26일"
+    },
+    "orig:audition:perf.method": {
+      "h": "8a33e6697b18",
+      "t": "같은 모델의 Mac mini 세 대(M4, 메모리 16 GB, macOS 26.6.2)에서 앱을 측정했습니다. Adobe Audition 27.0.1, Audacity 4.0.2, Chrome에서 실행한 SoundCraft 0.21.0을 각각 한 대씩 사용했습니다. 각 앱에서 모든 작업을 5회 수행하고 중앙값을 사용했습니다. 주요 수치는 세 앱 모두 타이머 자체의 종료 지점을 기준으로 합니다. 화면 변화가 멈추거나 파일 생성이 끝날 때 측정을 중단했습니다. 작업별로 앱에 0.1초를 허용하고 감점하지 않으며, 앱 중 하나라도 1초 이상 걸린 작업만 점수에 반영합니다. 별도 검토자가 시간을 보지 않고 화면을 확인해 타이머 종료 지점을 검증했습니다. 앱이 기다린 시간을 합산합니다. 열기 작업은 File 메뉴를 처음 클릭한 시점부터 전체 파형이 표시될 때까지 측정하며 클릭 2회가 포함됩니다. 제한 작업은 전체 녹음을 선택한 뒤 리미터와 내보내기 창을 거쳐 새 WAV 파일이 완전히 작성될 때까지 측정합니다. 믹싱 작업은 File 메뉴를 처음 클릭한 시점부터 새 파일이 완전히 작성될 때까지 측정합니다. 트랙 가져오기와 정렬은 측정에 포함하지 않으며, 입력이나 포인터 이동에 걸린 시간도 제외합니다. 녹음 파일은 길이 30분, 용량 518 MB, 48 kHz, 24비트의 스테레오 WAV 파일입니다. 믹스에는 각각 35 MB인 스테레오 WAV 파일 12개를 사용합니다."
+    },
+    "orig:audition:perf.limits": {
+      "h": "0a6ec6e6be20",
+      "t": "주요 수치는 세 앱 모두 타이머 자체의 종료 지점을 기준으로 합니다. macOS의 확인된 열기 및 저장 창 예외를 적용해 두 번째 수치를 계산해도 모든 작업의 등급과 가장 빠른 앱은 같습니다(Audition 97.7, A; Audacity 94.1, A; SoundCraft 43.3, D). Audacity의 제한 및 믹스 작업에서는 예외를 확인할 수 없어 타이머 종료 지점을 사용했습니다. 제한 작업에서 Audition과 Audacity의 차이는 0.03초(6.93초와 6.95초)라 더 빠른 앱을 지정하지 않습니다. 어느 기계든 5% 더 빠르거나 느렸다면 Audacity 점수는 87.2(B)에서 95.9(A) 사이로 달라졌을 수 있습니다. Audition은 A(92.1~100), SoundCraft는 D(39.2~47.4)를 유지합니다. 어느 한 번의 측정을 제외해도 세 앱의 등급은 바뀌지 않습니다. Audition에서는 측정 중 스크립트가 화면의 빠른 확인 질문에 응답했고 화면을 열어 보지는 않았습니다. 측정 후 각 회차의 화면을 연습 측정과 픽셀 수로 비교했습니다. 별도 검토자가 5회 모두의 완료 화면과 저장 단계를 확인했으며 실패는 없었습니다. Audition은 5회차에서 열기에 5.38초, 믹싱에 6.51초가 걸렸고 1회차에서 제한에 8.96초가 걸렸습니다. 중앙값을 사용했습니다. 세 앱 모두 리미터는 미리 −6 dB로 설정했습니다. SoundCraft는 빈 세션에 녹음을 가져왔고 Audition과 Audacity는 파일을 바로 열었습니다. SoundCraft의 제한 작업과 믹스 작업에는 채점 전에 0.11초를 더했습니다. 진행 표시가 저장 창이 나타나기 직전에 끝나며, 타이머는 이 표시를 기준으로 작동합니다. 첫 번째 연습 측정 전에 이 방식을 정했습니다. 표에는 측정 시간을 표시했습니다. SoundCraft의 D 등급은 대부분 제한 작업에서 비롯됩니다. 이 작업을 제외하면 75.5점으로 B를 받습니다. Audacity의 한 회차는 집계 전에 제외했습니다. 자체 출력 폴더 확인이 입력 단계 전에 측정을 멈췄기 때문입니다. Audition과 SoundCraft에서는 회차를 제외하지 않았으며, 세 앱 모두 집계된 회차에서 충돌이 발생하지 않았습니다."
+    },
+    "orig:audition:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행 기록"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.heading": {
+      "h": "af2f04872760",
+      "t": "내레이션보다 음악을 작게 유지하려면 어떻게 하나요?"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.body": {
+      "h": "fcaee2a2cf0f",
+      "t": "흰색 선은 내레이션이 나오는 동안 음악이 작아지는 구간을 보여줍니다. **SoundCraft에서 점을 움직여 페이드 효과를 조절하세요.**"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.img[0].alt": {
+      "h": "2cbea8efae76",
+      "t": "SoundCraft에서 내레이터 목소리에 맞춰 볼륨 선이 내려가는 모습. 두 트랙에 음악이 있습니다"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[0]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "gr:reviews/audacity:Adobe Audition:Development.s": {
+      "h": "34df1488d852",
+      "t": "Adobe의 릴리스 노트를 열 수 없었고, Adobe Audition의 모든 업데이트 날짜를 정리한 다른 목록도 찾지 못했습니다."
+    },
+    "gr:reviews/audacity:Adobe Audition:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    }
+  }
+}

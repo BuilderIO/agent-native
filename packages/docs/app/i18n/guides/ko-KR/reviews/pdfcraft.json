@@ -1,0 +1,556 @@
+{
+  "units": {
+    "rev:pdfcraft:title": {
+      "h": "30214362b79b",
+      "t": "PdfCraft 리뷰: 2027년에 Acrobat 구독을 취소해도 될까요?"
+    },
+    "rev:pdfcraft:desc": {
+      "h": "e17037b0e5f6",
+      "t": "PdfCraft는 파일을 합치고, 페이지 순서를 바꾸고, 양식을 작성할 수 있는 무료 PDF 편집기입니다. 테스트에서 단어 하나를 바꾸자 레이아웃이 밀렸고, 삭제 표시를 한 숨겨진 텍스트도 남아 있었습니다."
+    },
+    "rev:pdfcraft:edition": {
+      "h": "ecbda568ae8f",
+      "t": "2026년 12월 테스트 · Mac용 PdfCraft 0.23.2, 명령줄 도구 및 웹 버전"
+    },
+    "rev:pdfcraft:v.intro": {
+      "h": "cfa058a1ad0d",
+      "t": "**페이지 전체를 옮겨야 할 때 PdfCraft가 가장 유용합니다.** 페이지 내용을 바꾸는 작업은 결과를 예측하기 어렵습니다. PdfCraft 명령줄 도구로 단어 하나를 수정했더니 주변 텍스트가 밀렸습니다. Get을 선택하면 컴퓨터에서 실행되는 웹 버전이 설치됩니다."
+    },
+    "rev:pdfcraft:v.good[0]": {
+      "h": "21ca66072289",
+      "t": "**긴 PDF도 쉽게 살펴볼 수 있습니다.** Mac 앱은 페이지를 축소판으로 보여 줍니다. 명령줄 도구로 PDF 두 개를 합치면 각각에 책갈피가 생기고, 원래 책갈피는 그 아래에 표시됩니다."
+    },
+    "rev:pdfcraft:v.good[1]": {
+      "h": "a51980df508e",
+      "t": "**일반적인 양식은 작성할 수 있습니다.** Mac에서 PdfCraft 명령줄 도구로 저장한 답변은 다른 뷰어에서도 표시됐습니다. 양식 세 개를 테스트했으며 Acrobat에서는 확인하지 않았습니다. 받는 사람이 Acrobat을 사용한다면 그곳에서도 확인하세요."
+    },
+    "rev:pdfcraft:v.good[2]": {
+      "h": "900918efc807",
+      "t": "**데스크톱 앱은 오프라인에서도 작동합니다.** 계정이 필요 없고, 제작사는 사용 데이터를 수집하지 않는다고 합니다. Mac, Windows, Linux용 버전이 있습니다."
+    },
+    "rev:pdfcraft:v.good[3]": {
+      "h": "52011b3dbaed",
+      "t": "**웹 버전은 원본을 그대로 둡니다.** 저장하면 다운로드 폴더에 새 사본이 만들어집니다. Agent-Native Desktop 0.2.2099에서 PdfCraft 0.23.2로 확인했습니다."
+    },
+    "rev:pdfcraft:v.bad[0]": {
+      "h": "23f8b83a6bfb",
+      "t": "**민감한 정보의 삭제 표시에는 믿고 맡기지 마세요.** Mac 앱에서 작은 라벨을 검게 가렸더니 그 뒤의 사진이 지워졌습니다. 명령줄 도구에서는 화면 읽기 프로그램이 읽을 수 있는 숨겨진 이미지 설명에 해당 단어가 남았습니다."
+    },
+    "rev:pdfcraft:v.bad[1]": {
+      "h": "c5b956adabe1",
+      "t": "**작은 수정도 레이아웃을 밀 수 있습니다.** 명령줄 도구로 단어 하나를 바꾸자 페이지의 글머리 기호와 들여쓰기가 이동했습니다. 제작사도 Word로 내보내면 레이아웃이 손실된다고 안내합니다."
+    },
+    "rev:pdfcraft:v.bad[2]": {
+      "h": "6738bc2dfa8d",
+      "t": "**종이로 출력해야 하기 전에 미리 인쇄해 보세요.** Agent-Native Desktop에서는 인쇄를 눌러도 아무 일도 일어나지 않았습니다. 같은 웹 버전은 Chrome에서 인쇄 창을 열었습니다. 사용자들은 회색조를 선택해도 컬러로 인쇄되거나 A4 대신 A3로 인쇄된다는 문제도 보고합니다."
+    },
+    "rev:pdfcraft:v.bad[3]": {
+      "h": "af3bd532ee4b",
+      "t": "**명령줄 도구에서는 새 파일 이름을 지정하세요.** 기본 설정은 원본을 덮어쓰며, 파일 이름 없이 저장했을 때 실제로 그렇게 됐습니다."
+    },
+    "rev:pdfcraft:choice": {
+      "h": "01b692a07a81",
+      "t": "Acrobat처럼 쓸 수 있는 무료 PDF 편집기"
+    },
+    "rev:pdfcraft:reason": {
+      "h": "7013e9bf3a5f",
+      "t": "PdfCraft로 PDF를 무료로 합치고 페이지 순서를 바꿀 수 있습니다. 텍스트를 수정하거나 비공개 정보를 지웠다면 결과를 꼼꼼히 확인하세요."
+    },
+    "rev:pdfcraft:win.alt": {
+      "h": "9d671fbf382f",
+      "t": "PdfCraft에서 연 여행 가이드 페이지. 왼쪽에 도구가 있고, 가운데 축소판 중 한 페이지가 선택되어 있습니다."
+    },
+    "rev:pdfcraft:slides[0].alt": {
+      "h": "021490284b6d",
+      "t": "가상의 3페이지 PDF를 연 PdfCraft의 Organize pages 화면입니다. 2페이지 아래의 회전 버튼을 클릭하면 시계 방향으로 90도씩 네 번 회전해 원래 방향으로 돌아옵니다."
+    },
+    "rev:pdfcraft:slides[0].clip.alt": {
+      "h": "021490284b6d",
+      "t": "가상의 3페이지 PDF를 연 PdfCraft의 Organize pages 화면입니다. 2페이지 아래의 회전 버튼을 클릭하면 시계 방향으로 90도씩 네 번 회전해 원래 방향으로 돌아옵니다."
+    },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "가상의 2페이지 PDF를 연 PdfCraft의 Organize pages 화면입니다. 2페이지 축소판을 클릭하면 해당 페이지가 선택되고 Pages selected가 1에서 2로 바뀝니다. 이어서 1페이지를 클릭하면 다시 해당 페이지가 선택됩니다."
+    },
+    "rev:pdfcraft:slides[1].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "가상의 2페이지 PDF를 연 PdfCraft의 Organize pages 화면입니다. 2페이지 축소판을 클릭하면 해당 페이지가 선택되고 Pages selected가 1에서 2로 바뀝니다. 이어서 1페이지를 클릭하면 다시 해당 페이지가 선택됩니다."
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "4636059a8485",
+      "t": "그림만 있는 가상의 페이지를 연 PdfCraft의 텍스트 수정 화면입니다. OCR을 실행하면 Harbor ferry at nine 문장을 인식하고 단어 네 개 각각에 상자를 표시합니다."
+    },
+    "rev:pdfcraft:slides[2].caption": {
+      "h": "0f07397b7d54",
+      "t": "페이지는 가상으로 만든 것입니다."
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "4636059a8485",
+      "t": "그림만 있는 가상의 페이지를 연 PdfCraft의 텍스트 수정 화면입니다. OCR을 실행하면 Harbor ferry at nine 문장을 인식하고 단어 네 개 각각에 상자를 표시합니다."
+    },
+    "rev:pdfcraft:slides[2].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "페이지는 가상으로 만든 것입니다."
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "9998b5e8c7fc",
+      "t": "PdfCraft에서 연 NASA의 Earth at Night. 왼쪽에 도구 목록, 가운데에 두 페이지 펼침 보기, 오른쪽에 책갈피가 표시되어 있습니다."
+    },
+    "rev:pdfcraft:slides[3].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[4].alt": {
+      "h": "05f1fb7959f0",
+      "t": "Mount Etna에 관한 페이지를 선택한 Mac용 PdfCraft의 페이지 축소판입니다."
+    },
+    "rev:pdfcraft:slides[4].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[5].alt": {
+      "h": "23884d1c08c4",
+      "t": "PdfCraft에서 PDF 페이지 일부에 삭제 표시를 하는 모습입니다."
+    },
+    "rev:pdfcraft:slides[5].clip.alt": {
+      "h": "23884d1c08c4",
+      "t": "PdfCraft에서 PDF 페이지 일부에 삭제 표시를 하는 모습입니다."
+    },
+    "rev:pdfcraft:slides[6].alt": {
+      "h": "a813b78ade76",
+      "t": "Mount Etna 사진 위의 단락을 선택한 Mac용 PdfCraft입니다."
+    },
+    "rev:pdfcraft:slides[6].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:headline": {
+      "h": "70954e1bd173",
+      "t": "Acrobat과 비교하면 PdfCraft는 어떤가요?"
+    },
+    "rev:pdfcraft:body": {
+      "h": "5175e1479d45",
+      "t": "**문서를 보면서 책갈피를 살펴볼 수 있습니다.** Mac용 PdfCraft는 Acrobat Pro와 비슷하게 편집, 변환, 서명 도구를 상단에 배치합니다."
+    },
+    "rev:pdfcraft:result": {
+      "h": "f8ff450b8b46",
+      "t": "두 앱 모두 페이지 두 장을 나란히 볼 수 있어 지도나 사진이 접히는 부분을 가로지를 때 편리합니다."
+    },
+    "rev:pdfcraft:snag": {
+      "h": "f9498565c402",
+      "t": "Mac용 PdfCraft는 일부 도구에 “Ready”라고 표시하고 다른 도구는 회색으로 비활성화합니다. 익숙한 버튼이 있다고 해서 해당 기능을 쓸 수 있는 것은 아닙니다."
+    },
+    "rev:pdfcraft:comparison": {
+      "h": "a29d70e0a4bc",
+      "t": "기능: PdfCraft가 Acrobat을 대체할 수 있을까요?"
+    },
+    "rev:pdfcraft:tradeoff": {
+      "h": "eeae212024fa",
+      "t": "PdfCraft는 읽기, 주석 달기, 페이지 순서 바꾸기를 지원하지만, Acrobat처럼 **신뢰할 수 있는 서명 타임스탬프를 추가할 수 없고** 별도 앱 없이 종이 스캐너에서 바로 스캔할 수도 없습니다."
+    },
+    "rev:pdfcraft:takeaway": {
+      "h": "c03a31122cc9",
+      "t": "**PDF를 읽고 주석을 달고 정리할 때 PdfCraft를 사용해 보세요.** 사용하려는 버전에서 사본을 저장한 뒤 평소 쓰는 뷰어에서 확인하세요. 종이로 출력해야 한다면 인쇄도 시험해 보세요. Agent-Native Desktop에서는 인쇄를 눌러도 아무 일도 일어나지 않았습니다.\n\n**신뢰할 수 있는 타임스탬프가 필요하다면 Acrobat을 계속 사용하세요.** Adobe 안내에서 타임스탬프를 추가하는 방법을 확인할 수 있습니다. 구독을 시작하기 전에 취소 조건을 확인하세요.\n\n**민감한 정보의 삭제 표시에는 다른 도구를 사용하세요.** 페이지의 검은 상자 아래에 파일에 남아 있는 단어가 있을 수 있습니다."
+    },
+    "rev:pdfcraft:activity": {
+      "h": "5a9683698c35",
+      "t": "PdfCraft는 2026년 10월에 처음 출시됐습니다. 제작사는 데스크톱 편집기를 아직 알파 버전이라고 설명합니다."
+    },
+    "rev:pdfcraft:perf": {
+      "h": "6ffe368e0588",
+      "t": "600페이지 PDF에서 PdfCraft는 56페이지를 새 파일로 저장하는 데 1.7초가 걸렸고 Acrobat은 4.8초가 걸렸습니다. 31페이지 PDF를 끝에 추가하는 데는 각각 2.6초와 7.0초가 걸렸습니다. 계산 방법을 어떻게 잡아도 두 작업 모두 PdfCraft가 더 빨랐습니다. 페이지 회전, 삭제, 이동은 두 앱 모두 약 7초가 걸려 어느 앱이 더 빠른지 판단하기 어려웠습니다. 두 성능 등급 모두 근소한 차이입니다."
+    },
+    "rev:pdfcraft:method[0][0]": {
+      "h": "587805e33202",
+      "t": "2026년 12월 23일에 Acrobat Pro 26.003.22210에서 텍스트 편집, Word 내보내기, 양식 작성을 시험했으며 세 가지 모두 작동했습니다. 서명 기능은 확인하지 못했습니다. 점수는 0으로 처리되며 어느 답이든 기능 등급에는 영향이 없습니다."
+    },
+    "rev:pdfcraft:method[1][0]": {
+      "h": "3fa7b4612c15",
+      "t": "Mac용 PdfCraft 0.23.2와 Mac용 Acrobat Pro 26.003.22210을 시험했습니다. 파일 수 계산과 별도로 텍스트 편집, 양식, 서명, 주석, 스캔 읽기를 확인할 때 Mac에서 PdfCraft 명령줄 도구를 사용했습니다. 두 Mac 앱과 PdfCraft 명령줄 도구로 삭제 표시를 시험했습니다. 그 밖의 기능은 제작사 문서를 참고했습니다. PdfCraft의 공개 이슈 목록에 있는 문제는 등급에 반영하지 않습니다."
+    },
+    "rev:pdfcraft:method[2][0]": {
+      "h": "24d4e56f60da",
+      "t": "호환성을 확인하기 위해 PdfCraft 웹 버전에서 첫 페이지를 회전하고 두 번째 페이지를 삭제했습니다. 23개 파일 모두 두 편집 내용을 유지했습니다. 10개는 페이지가 제대로 보였고, 6개는 실패했으며, 7개는 AI 리더가 페이지가 일치하는지 판단하지 못했습니다. 이 7개는 통과로 계산하지 않았습니다. 결과가 명확한 파일은 16개였습니다. 이전에는 PdfCraft 명령줄 도구에 A 등급을 줬지만 이제 웹 버전을 시험하므로 그 등급을 제외했습니다. 원본과 비교한 페이지는 886개 중 91개였습니다. 일부 페이지 가장자리에 최대 2픽셀 너비의 흰 선이 PdfCraft에 나타났지만 Acrobat에는 없었습니다. 평가 전에 이 선만으로는 페이지를 실패 처리하지 않기로 했습니다. 이 선 때문에 통과한 파일은 없지만, 세 파일은 실패 대신 “판단할 수 없음”으로 처리됐습니다. 각 문서에서 첫 페이지, 세 번째 페이지, 가운데 페이지, 마지막 페이지를 골랐고 가장 짧은 문서는 세 페이지를 골랐습니다. AI 리더가 PdfCraft와 Acrobat에서 원본끼리, 원본과 수정본끼리 비교했습니다. Adobe가 PDF를 만들었으므로 Acrobat의 호환성은 100으로 계산합니다. 호환성은 별도로 시험하지 않았습니다."
+    },
+    "rev:pdfcraft:method[3][0]": {
+      "h": "7cc5f653725f",
+      "t": "스캔 확인에서는 Mac의 PdfCraft 명령줄 도구로 그림으로 변환한 영어 페이지 열 장을 읽었습니다. 단어 순서와 관계없이 일치하는 단어를 계산했습니다. 손글씨나 스캐너는 시험하지 않았습니다."
+    },
+    "rev:pdfcraft:cred[0].text": {
+      "h": "1a24c6a6758b",
+      "t": "클립에는 PdfCraft 웹 버전이 나오고, 이미지는 Mac 앱 화면입니다."
+    },
+    "rev:pdfcraft:compat.heading": {
+      "h": "743675d4633d",
+      "t": "PdfCraft에서 PDF를 저장하면 어떤 변화가 생기나요?"
+    },
+    "rev:pdfcraft:compat.body": {
+      "h": "94459f096c6e",
+      "t": "**이 결과는 페이지 회전과 삭제만 다룹니다.** 원본 PDF 세 개와 공개된 프레젠테이션으로 만든 PDF 20개를 사용했습니다."
+    },
+    "rev:pdfcraft:compat.evidence": {
+      "h": "9fdb26421f37",
+      "t": "Government Publishing Office가 PDF에 서명하는 방식"
+    },
+    "rev:pdfcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "준비할 것"
+    },
+    "rev:pdfcraft:compat.table.takeaway": {
+      "h": "e28a2730cc24",
+      "t": "편집 후 저장된 페이지를 눈으로 확인하고, 서명된 원본은 그대로 보관하며, 텍스트 수정, 양식, 삭제 표시는 각각 따로 확인하세요."
+    },
+    "rev:pdfcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:pdfcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 결과"
+    },
+    "rev:pdfcraft:compat.table.row[0].c[0]": {
+      "h": "7b84413a45f1",
+      "t": "23개 중 10개가 제대로 표시됨"
+    },
+    "rev:pdfcraft:compat.table.row[0].c[1]": {
+      "h": "c3f1e4510036",
+      "t": "PDF 23개 모두 첫 페이지가 회전되고 두 번째 페이지가 삭제된 상태로 저장됐습니다. 전체 886페이지 중 91페이지를 확인한 결과, 10개 파일은 제대로 표시됐고 6개는 차이가 있었으며 7개는 판단하기 어려웠습니다."
+    },
+    "rev:pdfcraft:compat.table.row[1].c[0]": {
+      "h": "d9c19d970804",
+      "t": "인증 무효"
+    },
+    "rev:pdfcraft:compat.table.row[1].c[1]": {
+      "h": "26f4fc9cc5f0",
+      "t": "누군가 서명하기 전에 페이지를 수정하세요. 명령줄 도구로 인증된 PDF 한 개의 페이지를 수정했더니 Acrobat에서 인증이 무효로 표시됐습니다."
+    },
+    "rev:pdfcraft:compat.table.row[2].c[0]": {
+      "h": "c195ff7084a2",
+      "t": "레이아웃 손실"
+    },
+    "rev:pdfcraft:compat.table.row[2].c[1]": {
+      "h": "9cbe1fd818ee",
+      "t": "PdfCraft 제작사는 Word로 내보내면 레이아웃이 손실된다고 안내하므로 결과를 다듬어야 할 수 있습니다."
+    },
+    "rev:pdfcraft:story:pages.heading": {
+      "h": "92a3b3c9533b",
+      "t": "PdfCraft로 페이지를 합치고, 나누고, 순서를 바꿀 수 있나요?"
+    },
+    "rev:pdfcraft:story:pages.body": {
+      "h": "aa18e390aded",
+      "t": "**페이지 순서를 바꾸기는 쉽지만, 완성된 PDF가 어떻게 보이는지 확인하세요.** Mac 앱에서는 모든 페이지가 축소판으로 표시되어 순서가 잘못된 페이지를 쉽게 찾을 수 있습니다. XDA 리뷰어는 Organize pages를 “아마도 제가 가장 많이 사용하는 도구 중 하나”라고 말합니다. 웹 버전에서는 PDF 23개 모두 페이지 수정 내용을 유지했지만, 제대로 보인다고 확실히 판단한 파일은 10개뿐이었습니다. 6개는 차이가 있었고 나머지 7개는 판단할 수 없었습니다.\n\n**사람들이 문서에서 검색하거나 텍스트를 복사할 예정이라면 텍스트도 확인하세요.** 명령줄 도구로 책을 파일 열 개로 나눴습니다. 페이지는 똑같이 보였지만 제목이 사라지거나 하이픈이 바뀌는 등 일부 숨은 텍스트가 달라졌습니다."
+    },
+    "rev:pdfcraft:story:pages.img[0].alt": {
+      "h": "7b65abc66796",
+      "t": "페이지 미리보기와 선택된 페이지, 삽입, 바꾸기, 분할 버튼이 있는 PdfCraft의 페이지 구성 화면"
+    },
+    "rev:pdfcraft:story:pages.img[1].alt": {
+      "h": "67f7dec532c1",
+      "t": "같은 책의 페이지 미리보기와 선택된 페이지가 있는 Acrobat Pro의 페이지 구성 화면"
+    },
+    "rev:pdfcraft:story:pages.credit[0]": {
+      "h": "5ec7049ca8a3",
+      "t": "PdfCraft에 대한 XDA 리뷰"
+    },
+    "rev:pdfcraft:story:pages.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:pages.credit[2]": {
+      "h": "b245d9910006",
+      "t": "페이지 구성에 관한 PdfCraft"
+    },
+    "rev:pdfcraft:story:pages.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:pages.credit[4]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:story:forms.heading": {
+      "h": "a311c6ddb274",
+      "t": "PdfCraft에서 양식을 작성하고 서명할 수 있나요?"
+    },
+    "rev:pdfcraft:story:forms.body": {
+      "h": "f11a5007e62b",
+      "t": "**일반적인 양식이라면 가능합니다.** PdfCraft의 Mac 명령줄 도구로 작성한 양식 세 가지 모두에서 MuPDF로 답변이 표시되는 것을 확인했습니다. Acrobat에서는 확인하지 않았습니다. PdfCraft 개발자는 오래된 정부 양식 일부는 지원이 제한적이라고 안내합니다.\n\n**일부 서명에는 추가 기능이 필요합니다.** 서명과 날짜를 입력할 수 있지만, PdfCraft는 서명 시점을 확인하는 신뢰할 수 있는 타임스탬프를 추가할 수 없습니다."
+    },
+    "rev:pdfcraft:story:forms.img[0].alt": {
+      "h": "5724f9b03b61",
+      "t": "Fill & Sign 패널 옆에 있는 PdfCraft의 미국 세금 양식. 가상의 이름과 주소를 입력한 모습"
+    },
+    "rev:pdfcraft:story:forms.img[1].alt": {
+      "h": "cf9b7c6a50d3",
+      "t": "명령줄 도구로 가상의 서명과 날짜를 추가한 PdfCraft for Mac의 같은 세금 양식"
+    },
+    "rev:pdfcraft:story:forms.credit[0]": {
+      "h": "1dbc97ae9592",
+      "t": "양식과 서명 기능의 제한 사항을 정리한 PdfCraft 목록"
+    },
+    "rev:pdfcraft:story:edit-text.heading": {
+      "h": "0ffea60ca8d0",
+      "t": "PdfCraft에서 PDF의 텍스트를 편집할 수 있나요?"
+    },
+    "rev:pdfcraft:story:edit-text.body": {
+      "h": "d2229689f975",
+      "t": "**원본 문서가 있다면 그 문서에서 편집한 뒤 새 PDF를 만드세요.** PdfCraft의 명령줄 도구로 단어 하나만 바꿨더니 글꼴은 그대로였지만 한 페이지의 글머리 기호와 들여쓰기가 밀렸습니다.\n\nPdfCraft for Mac에서는 편집할 수 있는 텍스트가 상자로 표시됩니다. 앱은 컴퓨터에 설치된 공개 라이선스 글꼴만 사용하므로 새 텍스트의 모양이 달라질 수 있습니다."
+    },
+    "rev:pdfcraft:story:edit-text.img[0].alt": {
+      "h": "ca8eb72e99b9",
+      "t": "에트나산 설명 페이지 옆에 표시된 PdfCraft의 Edit a PDF 패널. 한 문단이 선택되어 있고 다른 텍스트에는 상자가 표시됨"
+    },
+    "rev:pdfcraft:story:edit-text.img[1].alt": {
+      "h": "acd55f556492",
+      "t": "같은 에트나산 설명 페이지 옆에 표시된 Acrobat Pro의 Edit 패널. 각 텍스트 블록 주위에 점선 상자가 표시됨"
+    },
+    "rev:pdfcraft:story:edit-text.credit[0]": {
+      "h": "0a4da10b5850",
+      "t": "준비된 기능과 아직 준비되지 않은 기능에 관한 PdfCraft"
+    },
+    "rev:pdfcraft:story:edit-text.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:edit-text.credit[2]": {
+      "h": "808eebeceb77",
+      "t": "텍스트와 글꼴 편집에 관한 PdfCraft"
+    },
+    "rev:pdfcraft:story:edit-text.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:edit-text.credit[4]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:story:redaction.heading": {
+      "h": "a53b0d50597e",
+      "t": "PdfCraft에서 비공개 정보를 검은색으로 가릴 수 있나요?"
+    },
+    "rev:pdfcraft:story:redaction.body": {
+      "h": "a3913348781d",
+      "t": "**민감한 정보를 제거할 때 PdfCraft에 의존하지 마세요.** PdfCraft for Mac에서 NASA 책의 단어 하나를 검은색으로 가렸더니 뒤에 있던 사진 전체가 지워졌습니다. Acrobat Pro에서는 사진은 남았지만 다른 페이지의 주변 단어가 삭제됐습니다.\n\n**가린 단어가 보이지 않는 곳에 남아 있을 수도 있습니다.** Mac 앱은 해당 단어가 북마크에 남아 있다고 경고했습니다. 명령줄 도구로 숨겨진 정보를 제거한 뒤에도 숨겨진 그림 설명에는 그대로 남아 있었습니다. Acrobat Pro는 기본 정리 기능으로 확인한 모든 곳에서 해당 단어를 지웠지만, 대부분의 페이지에서 텍스트를 선택할 수 없게 됐습니다."
+    },
+    "rev:pdfcraft:story:redaction.img[0].alt": {
+      "h": "c3dac168bd72",
+      "t": "PdfCraft에서 정보 가리기를 적용한 뒤의 에트나산 페이지. 이름은 검은색으로 가려졌고 사진 전체가 사라져 흰 배경에 몇몇 지명만 남음"
+    },
+    "rev:pdfcraft:story:redaction.img[1].alt": {
+      "h": "8bd9279815d6",
+      "t": "같은 정보 가리기를 적용한 뒤의 Acrobat Pro 에트나산 페이지. 이름은 가려졌고 밤 사진은 그대로 남음"
+    },
+    "rev:pdfcraft:story:redaction.credit[0]": {
+      "h": "9f805cdefa48",
+      "t": "사진과 스캔 문서의 해결되지 않은 문제"
+    },
+    "rev:pdfcraft:story:redaction.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:redaction.credit[2]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:qa[0][0]": {
+      "h": "40748f7dd6a7",
+      "t": "PdfCraft는 정말 무료인가요?"
+    },
+    "rev:pdfcraft:qa[0][1]": {
+      "h": "e144e60f5893",
+      "t": "**네.** 계정을 만들지 않고도 편집기를 무료로 사용할 수 있습니다."
+    },
+    "rev:pdfcraft:qa[0][2]": {
+      "h": "c563750ff734",
+      "t": "PdfCraft 프로젝트 페이지"
+    },
+    "rev:pdfcraft:qa[1][0]": {
+      "h": "49631a238cf7",
+      "t": "PdfCraft는 비공개 문서에 사용해도 안전한가요?"
+    },
+    "rev:pdfcraft:qa[1][1]": {
+      "h": "e5223a5c8a55",
+      "t": "**데스크톱 앱은 로컬에서 작동하며, 개발자는 사용 데이터를 수집하지 않는다고 안내합니다.** 하지만 테스트에서 정보 가리기를 적용해도 숨겨진 텍스트가 남았으므로, 공유 전에 민감한 정보를 완전히 삭제하는 용도로는 믿고 사용하지 않는 것이 좋습니다."
+    },
+    "rev:pdfcraft:qa[1][2]": {
+      "h": "057a240dcad4",
+      "t": "개인 정보 보호에 관한 PdfCraft"
+    },
+    "rev:pdfcraft:qa[2][0]": {
+      "h": "74c2272a6f9c",
+      "t": "PdfCraft에서 스캔한 문서를 읽을 수 있나요?"
+    },
+    "rev:pdfcraft:qa[2][1]": {
+      "h": "d144e12d5862",
+      "t": "**깨끗하게 인쇄된 영어 문서라면 검색에 도움이 됩니다.** Mac에서 PdfCraft의 명령줄 도구로 페이지를 이미지로 바꿔 스캔 문서처럼 만든 뒤 테스트한 결과, 단어 100개 중 약 95개를 인식했습니다. 복사하기 전에 이름과 숫자를 확인하세요. 악센트 문자가 물음표로 표시될 수 있습니다."
+    },
+    "rev:pdfcraft:qa[2][2]": {
+      "h": "ac87d36371cc",
+      "t": "스캔 문서 읽기에 관한 PdfCraft"
+    },
+    "rev:pdfcraft:qa[3][0]": {
+      "h": "7731e6569b22",
+      "t": "PdfCraft에서 PDF를 Word 문서로 바꿀 수 있나요?"
+    },
+    "rev:pdfcraft:qa[3][1]": {
+      "h": "78ac86807e7e",
+      "t": "**네. 다만 레이아웃은 유지되지 않으므로** 결과물을 정리해야 합니다."
+    },
+    "rev:pdfcraft:qa[3][2]": {
+      "h": "dfb1c87e479e",
+      "t": "PdfCraft의 알려진 제한 사항"
+    },
+    "rev:pdfcraft:qa[4][0]": {
+      "h": "28b6a75c5ae0",
+      "t": "PdfCraft는 Windows와 Linux에서 작동하나요?"
+    },
+    "rev:pdfcraft:qa[4][1]": {
+      "h": "92cce2a04a52",
+      "t": "**네, Mac에서도 사용할 수 있습니다.** Mac에서 테스트했습니다. 인쇄 관련 불만 중 몇 가지는 Windows에서 나온 것입니다."
+    },
+    "rev:pdfcraft:qa[4][2]": {
+      "h": "74d7a3749087",
+      "t": "PdfCraft 다운로드"
+    },
+    "rev:pdfcraft:rep:fb[0].love": {
+      "h": "0553efcf0795",
+      "t": "사용자들은 **구독을 끊을 수 있다는 점**을 좋아합니다. 이미 Acrobat 구독을 취소한 사용자도 있습니다."
+    },
+    "rev:pdfcraft:rep:fb[0].miss": {
+      "h": "ceaf1702b3bd",
+      "t": "사용자들은 **믿고 사용할 수 있는 인쇄 기능과 선명한 텍스트**를 아쉬워합니다. 이런 불만은 문제가 생겼을 때 사람들이 찾는 PdfCraft 공개 이슈 목록에서 확인할 수 있습니다."
+    },
+    "rev:pdfcraft:rep:fb[0].q[0].text": {
+      "h": "091afdad6c38",
+      "t": "PdfCraft가 충분히 잘 작동해서 구독을 취소했습니다"
+    },
+    "rev:pdfcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:pdfcraft:rep:fb[0].q[1].text": {
+      "h": "f6e616835cce",
+      "t": "그리고 pdfCraft는 인터넷에 있는 모든 pdf 사이트보다 훨씬 낫습니다."
+    },
+    "rev:pdfcraft:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:pdfcraft:rep:fb[0].q[2].text": {
+      "h": "1d1c4f6d65e2",
+      "t": "컬러로 인쇄돼요"
+    },
+    "rev:pdfcraft:rep:fb[0].q[2].source": {
+      "h": "3545bd92a00f",
+      "t": "GitHub, 2026, 회색조 상자를 선택했는데도"
+    },
+    "rev:pdfcraft:rep:fb[0].q[3].text": {
+      "h": "fba9b39a0f0b",
+      "t": "0.23.0부터 페이지 콘텐츠가 흐릿하게 렌더링됩니다."
+    },
+    "rev:pdfcraft:rep:fb[0].q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:pdfcraft:rep:fb[0].q[4].text": {
+      "h": "7f037fa5fd1e",
+      "t": "스캔한 독일어 페이지를 인식하면 악센트가 붙은 문자가 모두 „?“로 바뀝니다"
+    },
+    "rev:pdfcraft:rep:fb[0].q[4].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:pdfcraft:note:sign-documents": {
+      "h": "6ad735c0b522",
+      "t": "Mac에서 PdfCraft의 명령줄 도구로 입력식 서명과 인증서 서명을 사용해 봤습니다. 설명서에는 그린 서명도 나와 있습니다."
+    },
+    "orig:acrobat:plans": {
+      "h": "d5afbebd330b",
+      "t": "Acrobat Pro는 연간 요금제를 매월 결제하면 월 $19.99입니다."
+    },
+    "orig:acrobat:guideLink": {
+      "h": "5a8d91f27bf7",
+      "t": "Acrobat 대안 비교"
+    },
+    "orig:acrobat:win.alt": {
+      "h": "5729ff6059c8",
+      "t": "Acrobat Pro for Mac에서 열린 NASA의 Earth at Night 두 페이지. 오른쪽에 북마크가 표시됨"
+    },
+    "orig:acrobat:slides[0].alt": {
+      "h": "d30a60ef3d49",
+      "t": "Acrobat Pro for Mac에서 열린 NASA의 Earth at Night에 나오는 나폴리 야경 두 페이지. 오른쪽에 북마크가 표시됨"
+    },
+    "orig:acrobat:slides[1].alt": {
+      "h": "02f43366b834",
+      "t": "Acrobat Pro for Mac에서 연 《Earth at Night》의 표지."
+    },
+    "orig:acrobat:slides[2].alt": {
+      "h": "9b193550c53f",
+      "t": "Mount Etna에 관한 페이지에서 텍스트와 레이블 주위에 상자가 표시된 Acrobat Pro 편집 모드 화면."
+    },
+    "orig:acrobat:slides[3].alt": {
+      "h": "480e82375573",
+      "t": "Acrobat Pro의 페이지 구성 보기에서 본 《Earth at Night》 페이지 썸네일."
+    },
+    "orig:acrobat:ch[0].fit": {
+      "h": "a3f3e2cfbf5c",
+      "t": "이미 가지고 있는 Mac에서 PDF에 서명하고 주석을 달고 합치려는 경우"
+    },
+    "orig:acrobat:ch[1].fit": {
+      "h": "f35bb9e91396",
+      "t": "자체 서버에서 PDF 도구를 실행하려는 경우"
+    },
+    "orig:acrobat:perf.summary": {
+      "h": "6ffe368e0588",
+      "t": "600페이지 PDF에서 PdfCraft는 56페이지를 새 파일로 저장하는 데 1.7초가 걸렸고, Acrobat은 4.8초가 걸렸습니다. 31페이지 PDF를 끝에 추가하는 데는 PdfCraft가 2.6초, Acrobat이 7.0초 걸렸습니다. 어떻게 계산하든 두 작업 모두 PdfCraft가 더 빨랐습니다. 페이지 회전, 삭제, 이동은 두 앱 모두 약 7초가 걸려 어느 앱이 더 빠른지 가리기 어려웠습니다. 두 성능 등급 모두 아슬아슬한 차이입니다."
+    },
+    "orig:acrobat:perf.scope": {
+      "h": "a67d4a36111a",
+      "t": "600페이지 PDF에서 세 가지 작업을 각각 세 차례 수행한 중간 시간 · 2026년 12월 26일"
+    },
+    "orig:acrobat:perf.method": {
+      "h": "2c97cb273cba",
+      "t": "2026년 12월 26일, 600페이지 PDF에서 세 가지 작업의 시간을 쟀습니다. 56페이지를 새 파일로 저장하기, 31페이지 PDF를 끝에 추가하기, 페이지를 회전하고 삭제하고 이동하기입니다. 두 앱은 모두 10코어, 메모리 16 GB, macOS 26.6.2가 설치된 동일한 Mac mini에서 실행했습니다. Adobe Acrobat 26.003.22210은 생성형 AI 기능을 끈 Mac 앱으로 실행했습니다. PdfCraft 0.23.2는 해당 Mac에 저장한 사본을 Google Chrome 159에서 로그아웃 상태로 실행했습니다. 각 앱에서 모든 작업을 세 차례씩 수행했고, 먼저 실행하는 앱을 번갈아 바꿨습니다. 중간 시간을 사용했습니다. 작업별로 0.1초까지는 감점하지 않으며, 두 앱 중 하나라도 1초 이상 걸린 작업만 계산에 포함합니다. 클릭한 순간부터 결과가 화면에 표시되고 더 이상 바뀌지 않을 때까지 측정했습니다. 두 앱에서 늦게 나타나는 작은 변화도 포함했습니다. 저장은 파일 저장이 끝나고 더 이상 바뀌지 않을 때 완료된 것으로 봤습니다. 그 뒤에도 앱이 화면에서 계속 처리한 작업은 세지 않았습니다. 직접 입력하거나 마우스를 움직인 시간도 제외했습니다. Acrobat은 새 페이지를 넣을 위치를 묻습니다. 시간을 재기 전에 앱을 실행할 때마다 “Last”로 설정했습니다. PdfCraft는 위치를 묻지 않습니다. 선택한 페이지 뒤에 새 페이지를 추가하므로 먼저 “All pages”를 선택했고, 이 두 번의 클릭에 대한 반응 시간도 포함했습니다. 20페이지를 옮길 때 PdfCraft에서는 페이지 썸네일을 작게 만드는 데 두 번 클릭하고 Tab 키를 한 번 눌러야 했습니다. 그에 대한 반응 시간도 포함했습니다. 별도의 AI 판독기가 측정 시간을 보지 않고 녹화된 화면을 확인했습니다. 파일 열기, 스크롤, 검색, 텍스트 편집, 양식, 서명은 측정하지 않았습니다. PDF는 NASA의 “Earth at Night”와 “Expanding Our View”입니다. NASA는 이 테스트를 보증하지 않습니다."
+    },
+    "orig:acrobat:perf.limits": {
+      "h": "a469640d1e6d",
+      "t": "이 두 앱을 테스트한 것은 이번이 두 번째입니다. 첫 테스트에서는 등급을 매기지 않았습니다. 두 가지를 어떻게 계산하느냐에 따라 결과가 달라졌기 때문입니다. 하나는 단계 사이에 앱이 처리한 작업이고, 다른 하나는 화면에 늦게 나타나는 작은 변화였습니다. 이후 계산 규칙을 바꿨습니다. 규칙을 바꿀 당시 첫 테스트의 시간은 이미 알고 있었습니다. 두 번째 테스트 전에 새 규칙을 기록하고 두 앱 모두 처음부터 다시 실행했습니다. 첫 테스트 시간은 사용하지 않았습니다. 두 앱은 우리가 기다리는 동안 단계 사이에 자체 작업도 처리했습니다. 이 시간은 측정값에 더하지 않았습니다. 페이지 저장 중 Acrobat은 약 3.3초, 페이지 구성 중에는 최대 1.7초였고, PdfCraft는 페이지 구성 중 약 3.3초였습니다. 이 시간을 더하면 Acrobat은 D를 받고 PdfCraft는 A를 유지합니다. 타이머는 화면 이미지를 비교해 작동합니다. 측정 라운드 전에 PdfCraft의 모든 비교가 11천분의 1초 이내에 끝나도록 했습니다. 두 비교는 더 오래 걸려 각각 11.4와 13이었습니다. 초기 Acrobat 연습 중 한 번은 24.6이 걸렸습니다. 측정 라운드가 시작되기 전에, 시간을 확인하지 않은 상태에서 규칙을 바꿨습니다. 중단하는 대신 느린 비교가 각 단계에 더할 수 있는 시간을 계산하고, 그 시간을 빼고 등급을 다시 산출하기로 했습니다. 추가될 수 있는 시간은 Acrobat에서 단계당 최대 0.06초, PdfCraft에서 0.08초입니다. 이 시간을 빼면 Acrobat은 C 또는 D를 받고 PdfCraft는 A를 유지합니다. 그러면 페이지 회전, 삭제, 이동 작업에서 PdfCraft가 Acrobat보다 약간 빠르거나 느려지므로 어느 앱이 더 빠른지 가리기 어렵습니다. Acrobat의 파일 창은 테스트 결과 파일을 저장하는 폴더에서 열렸기 때문에 목록이 1라운드의 9개 항목에서 15개, 21개로 늘었습니다. 2라운드부터는 목록이 창 안에 다 들어가지 않았습니다. PdfCraft 목록에는 항상 5개 항목이 있었습니다. 목록이 길어지면 Acrobat의 시간만 늘어날 수 있습니다. 1라운드 뒤 이 점을 알아차렸고, 여전히 시간을 확인하지 않은 채 해당 단계의 시간을 제외해 다시 계산하기로 했습니다. 두 앱의 등급은 그대로였습니다. 로그인된 계정에서 캡처한 이미지가 있어 판독기가 보기 전에 회색 상자로 개인 정보를 가렸습니다. Acrobat의 105단계 중 9단계와 PdfCraft의 96단계 중 3단계에서는 상자가 결과를 가렸습니다. 해당 단계에서는 스크립트가 가려지지 않은 이미지를 비교해 타이머가 멈춘 시점을 확인했습니다. 판독 전에 Acrobat의 9단계는 알고 있었습니다. PdfCraft의 3단계는 판독 중에야 발견했고, 시간이 공개되기 전에 처리 방법을 정했습니다. 다른 14단계에서는 상자가 변화의 일부를 가려 스크립트가 이미지 변화가 멈춘 시점을 판단했습니다. 첫 판독기가 판단하지 못한 6단계는 이유를 모르는 두 번째 판독기에 한 차례 전달했습니다. 판독기에게 이미 완성된 것으로 보이는 첫 이미지가 나온 시점으로도 등급을 계산했습니다. 그 뒤 작은 변화가 계속됐더라도 마찬가지입니다. 가려진 12단계는 타이머가 멈춘 시점과 가장 처음 이미지가 나온 시점을 모두 적용해 계산했습니다. 여덟 가지 계산 모두에서 PdfCraft는 B를, Acrobat은 B 또는 C를 받습니다. 처음 계획했던 대로 클릭이나 키 입력마다 0.1초를 허용해도 두 앱의 등급은 그대로입니다. 세 라운드 중 하나를 빼도 등급은 같습니다. 타이머가 작동하는 동안 두 앱 위에 다른 창이 뜨지 않았고, macOS는 라운드 중 업데이트를 확인하지 않았으며, 제외한 라운드는 없습니다. 이 등급은 두 앱만 비교한 결과입니다. ONLYOFFICE의 시간은 측정하지 않았습니다."
+    },
+    "orig:acrobat:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 전체 실행 기록"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.heading": {
+      "h": "9a4f4124dd5d",
+      "t": "페이지를 검게 지우면 무엇이 사라질까요?"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.body": {
+      "h": "7d22d5cd4036",
+      "t": "**이름을 검게 가린 뒤 무엇이 남는지 확인하세요.** PdfCraft Mac 앱에서 “Etna”를 지웠을 때 레이블 뒤의 사진 전체가 사라졌습니다. Acrobat Pro는 사진은 남겨 두었지만 책의 다른 곳에 있던 주변 단어 일부를 지웠습니다.\n\n**PdfCraft 명령줄 도구로 만든 사본에서는 숨겨진 이미지 설명에 단어가 남았습니다.** 정리 작업을 한 뒤에도 마찬가지였습니다. Acrobat Pro도 정리 기능을 끄면 단어를 남겼습니다. 기본 설정인 정리 기능을 켜면 Acrobat은 확인한 모든 곳에서 단어를 제거했지만, 책 200페이지 중 155페이지에서 선택 가능한 텍스트가 사라졌습니다."
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[0].alt": {
+      "h": "9fca459605cb",
+      "t": "Mount Etna에 관한 페이지. 용암과 도시의 불빛이 보이는 밤 사진이 있습니다."
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[1].alt": {
+      "h": "8f743e45c4ca",
+      "t": "PdfCraft for Mac에서 지운 뒤 같은 페이지. 이름은 검게 가려졌고 사진은 사라졌습니다."
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[2].alt": {
+      "h": "81c79600ee31",
+      "t": "Acrobat Pro에서 지운 뒤 같은 페이지. 이름은 검게 가려졌고 사진은 그대로 남아 있습니다."
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
+      "h": "f624ec9eb981",
+      "t": "사진 관련 PdfCraft 공개 이슈"
+    }
+  }
+}
