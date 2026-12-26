@@ -9,7 +9,7 @@ export const superhumanAlternatives: AlternativesGuide = {
   ],
   lead: "Superhuman lets you split your inbox and work through it from the keyboard. **How much of that routine can you keep for free, on your computer or in the browser?**",
   overview:
-    "Thunderbird is the free desktop inbox, for Gmail and Microsoft 365 alike. Agent-Native Mail is the lighter web option for Gmail and still in alpha. If you rely on Superhuman’s read receipts or keyboard routine, check those first.",
+    "Thunderbird is the free desktop inbox, for Gmail and Microsoft 365 alike. Agent-Native Mail is the lighter web option for Gmail and still in alpha.\n\nIf you rely on Superhuman’s read receipts or keyboard routine, check those first.",
   original: {
     intro:
       "Superhuman is a premium mail app for Gmail and Microsoft 365 that’s designed to be driven from the keyboard.",
