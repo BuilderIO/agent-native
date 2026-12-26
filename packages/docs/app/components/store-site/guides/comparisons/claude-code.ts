@@ -3,6 +3,17 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const claudeCode: GuideData = {
   slug: "claude-code",
+  links: [
+    {
+      label: "Claude Code setup",
+      href: "https://code.claude.com/docs/en/setup",
+    },
+    { label: "Codex CLI", href: "https://learn.chatgpt.com/docs/codex/cli" },
+    {
+      label: "ChatGPT desktop app for Windows",
+      href: "https://learn.chatgpt.com/docs/windows/windows-app",
+    },
+  ],
   grid: {
     apps: ["Claude Code", "OpenCode", "Codex CLI"],
     rows: [
@@ -136,7 +147,7 @@ export const claudeCode: GuideData = {
     summary:
       "Claude Code and Codex CLI were neck and neck. Both saved about 19 seconds over OpenCode when reading 200 files, but searches were close across all three. Scripted replies leave out the time an AI model spends thinking.",
     method:
-      "December 25, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 ran in a terminal, one after the other on the same Mac mini. Three rounds per app, no round thrown out. Each app read 40 TypeScript files from VS Code in full, added “and contributors” to one copyright line in each, and ran git diff --stat to sum up the changes. In two more jobs, each app read 200 other VS Code files in full, one at a time, and searched Git’s source code for the same 100 phrases in five batches of 20. We checked the searches against 1,066 expected matches. These batches are larger than most individual coding requests. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A server on that same Mac sent scripted replies. We subtracted the time each app spent waiting for those replies. We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies, so the difference will feel smaller. This test says nothing about how fast or how good a model’s answers are. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. We timed Codex CLI after the other two and worked out all three grades again. That moved Claude Code from 100 to 99.",
+      "December 25, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 ran in a terminal, one after the other on the same Mac mini. Three rounds per app, no round thrown out. Each app read 40 TypeScript files from VS Code in full, added “and contributors” to one copyright line in each, and ran git diff --stat to sum up the changes. In two more jobs, each app read 200 other VS Code files in full, one at a time, and searched Git’s source code for the same 100 phrases in five batches of 20. We checked the searches against 1,066 expected matches. These batches are larger than most individual coding requests. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A server on that same Mac sent scripted replies. We subtracted the time each app spent waiting for those replies. We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies. We haven’t measured how much time you’d save on a real coding job. This test says nothing about how fast or how good a model’s answers are. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. We timed Codex CLI after the other two and worked out all three grades again. That moved Claude Code from 100 to 99.",
     source:
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/coding-agents/README.md",
     runs: [
@@ -284,7 +295,7 @@ export const claudeCode: GuideData = {
       "Does it work on Windows?",
       "All three do, in the terminal and as a desktop app.",
       "OpenCode downloads",
-      "https://opencode.ai/",
+      "https://opencode.ai/download",
     ],
     [
       "Can I use Codex CLI without an OpenAI account?",

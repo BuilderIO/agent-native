@@ -289,6 +289,8 @@ export type ProductGrades = {
   cells: GradeValue[];
   /** The app the others are compared with. */
   original?: boolean | undefined;
+  /** An app we cover without grading it. */
+  ungraded?: boolean | undefined;
 };
 export const gradeColumns: (keyof GradeReasons)[] = [
   "Overall",
@@ -473,6 +475,21 @@ export function appValues(
     result?.reasons,
   );
 }
+
+/** An app we cover without grading it. Nothing we know about it becomes a grade. */
+export const ungradedValues = (name: string): ProductGrades => ({
+  name,
+  ungraded: true,
+  overall: null,
+  overallReason: {
+    status: "Not graded",
+    sentence:
+      "We haven’t graded this app. It comes after the graded apps and has no rank.", // i18n-ignore: English comparison guides.
+  },
+  cells: gradeColumns
+    .slice(1)
+    .map(() => ({ value: null, reason: { status: "Not graded" } })),
+});
 
 const listed = (names: readonly string[]) =>
   [names.slice(0, -1).join(", "), names.at(-1)].filter(Boolean).join(" and ");
@@ -680,6 +697,7 @@ export const referenceNote =
   "Reference app (—). This app defines the file format. Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.";
 
 export function gradeNotesMarkdown({
+  overallNotes,
   files,
   reasons,
   note,
@@ -687,6 +705,7 @@ export function gradeNotesMarkdown({
   reference,
 }: ReturnType<typeof gradeCoverage>) {
   return [
+    ...overallNotes.map(({ english }) => english),
     reference && referenceNote,
     ...files,
     ...reasons.map(({ label, sentence }) => `**${label}:** ${sentence}`),
@@ -724,8 +743,10 @@ const withOriginal = ["Overall", "User feedback"];
  */
 export function gradeCoverage(products: ProductGrades[]) {
   const lead = products.find(({ original }) => original);
+  // An app we don’t grade can’t add a column.
+  const comparable = products.filter(({ ungraded }) => !ungraded);
   const columns = gradeColumns.map((label, i) => {
-    const items = products.map((product) => ({
+    const items = comparable.map((product) => ({
       ...everyGrade(product)[i],
       original: product.original,
     }));
@@ -777,6 +798,18 @@ export function gradeCoverage(products: ProductGrades[]) {
         ({ value, standard }, i) => shown[i] && value != null && standard,
       ),
     ),
+    /** Why Overall leaves out a grade we withdrew. */
+    overallNotes: [
+      ...new Map(
+        products.flatMap(({ cells }) =>
+          cells.flatMap(({ value, reason }) =>
+            value == null && reason?.overallNote
+              ? [[reason.overallNote.key, reason.overallNote] as const]
+              : [],
+          ),
+        ),
+      ).values(),
+    ],
     files: fileNotes(products),
     details: gradeDetails(products, shown),
     reasons: gradeReasons(products),

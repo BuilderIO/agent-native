@@ -87,7 +87,7 @@ export const afterEffects: GuideData = {
         id: "mp4",
         name: "MP4 export",
         values: ["verified", "partial", "partial"],
-        note: "EffectCraft’s source code lists H.264 MP4 export, but all three of our tries failed in the web edition, version 0.26.0. HyperFrames’ rendering guide describes how to make an MP4 from the command line. We couldn’t confirm MP4 export in the HyperFrames editor Get installs.",
+        note: "EffectCraft’s source code lists H.264 MP4 export, but all three of our tries failed in the web edition, version 0.26.0. HyperFrames’ rendering guide describes how to make an MP4 from the command line. In the 0.10.42 editor from Get, both of our MP4 exports failed on a Mac because it couldn’t find or download Chrome.",
         sources: [
           "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
           "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/project/src/render_queue.rs#L518-L522",
@@ -217,7 +217,7 @@ export const afterEffects: GuideData = {
     ],
     [
       "Can I send an EffectCraft project back to someone using After Effects?",
-      "**You can save an .aep, but check it in After Effects before you send it.** When we chose the missing clips again and saved our 20 test projects, every one lost video layers or showed color bars in After Effects.",
+      "**You can save an .aep, but check it in After Effects before you send it.** When we chose the missing clips again and saved our 20 test projects, eight lost video layers in EffectCraft and the other 12 showed color bars in After Effects.",
       "What EffectCraft writes to an .aep",
       "https://github.com/storytold/effectcraft/blob/main/docs/aep-export.md",
     ],
@@ -229,7 +229,7 @@ export const afterEffects: GuideData = {
     ],
     [
       "Which one can export a title with a transparent background?",
-      "**All three can.** We hid the background layers and used EffectCraft 0.27.0’s Mac command-line tool to export a transparent ProRes 4444 title. HyperFrames’ rendering guide says to leave the background empty and export a MOV for a video editor or a WebM for a web page. Use those formats instead of the standard H.264 MP4 if you need transparency.",
+      "**All three can.** In EffectCraft, hide the background layers and export ProRes 4444. That worked with the 0.27.0 Mac command-line tool, but we haven’t tried it in the web edition Get installs. HyperFrames’ rendering guide says to leave the background empty and export a MOV for a video editor or a WebM for a web page. Use those formats instead of the standard H.264 MP4 if you need transparency.",
       "HyperFrames export formats",
       "https://hyperframes.heygen.com/guides/rendering",
     ],

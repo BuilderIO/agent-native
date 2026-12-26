@@ -1,5 +1,7 @@
 # FigCraft and OpenPencil speed test
 
+We’re checking this test again. Its times don’t count toward any grade for now.
+
 We timed OpenPencil 0.18.0 (its Mac app) and FigCraft 0.20.0 (in Chrome 159) on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2), without an internet connection. Both opened the same public design with 9,704 layers and 36 pictures. Each app did every job three times. OpenPencil’s times for opening were far apart, so both apps opened the design twice more. The middle time counts. Each app gets a tenth of a second per job without a deduction.
 
 Figma and Agent-Native Design weren’t in this test.
@@ -18,11 +20,11 @@ Figma and Agent-Native Design weren’t in this test.
 
 For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the three results.
 
-Scores: FigCraft A (100.0) and OpenPencil D (22.9).
+Previously published scores (withdrawn): FigCraft A (100.0) and OpenPencil D (22.9).
 
 ## Details
 
-- FigCraft ran in the browser from a copy on our own Mac, so its times don’t include loading the web app.
+- FigCraft ran in the browser from a copy on a rented Mac, so its times don’t include loading the web app.
 - OpenPencil’s first opening took 15.8 seconds, the four after it 12.4 to 12.7.
 - OpenPencil replaced five fonts that weren’t on the Mac. FigCraft approximated some vector line styles and image filters.
 - Five of the design’s 75 objects are hidden. OpenPencil duplicates them too, FigCraft leaves them out. FigCraft would also have skipped 23 locked objects, so we unlocked them first, outside the timed part.

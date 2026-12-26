@@ -1,10 +1,8 @@
-import { lightroomTrial } from "../lightroom-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroom: GuideData = {
   slug: "lightroom",
-  trial: lightroomTrial,
   grid: {
     apps: ["Adobe Lightroom", "LightCraft", "darktable"],
     rows: [
@@ -23,7 +21,7 @@ export const lightroom: GuideData = {
         id: "import-photos",
         name: "Import photos from a folder or memory card",
         values: ["verified", "verified", "verified"],
-        note: "All three desktop apps can bring in a shoot from a folder or card. LightCraft and darktable can also catalog files where they are on disk. We haven’t checked this in LightCraft’s web edition, the one Get installs.",
+        note: "All three desktop apps can bring in a shoot from a folder or card. LightCraft and darktable can also catalog files where they are on disk. We haven’t checked this in LightCraft’s web edition.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/add-import-and-capture-photos/add-photos.html",
           "https://github.com/storytold/lightcraft/blob/cc863a3bbc2bb9f8e79f25f10393299d09614f2d/docs/user/guides/import-photos.md",
@@ -33,11 +31,11 @@ export const lightroom: GuideData = {
       {
         id: "light-and-color",
         name: "Adjust light and color",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "verified", "verified"],
         note: "In Lightroom and LightCraft, you can change exposure, contrast, highlights, shadows and saturation for the whole photo. We set exposure, highlights, shadows and vibrance in both of their Mac apps. In LightCraft’s web edition, version 0.23.0, we raised the exposure of nine RAW photos, one at a time. In darktable, exposure, contrast and saturation sit in separate modules.",
         sources: [
           "https://www.agent-native.com/store-preview/guides/lightroom/edit-lightroom.webp",
-          "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L187",
+          "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/parity-checklist.md?plain=1#L188-L204",
           "https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/filmic-rgb/",
         ],
         tested: [0, 1],
@@ -45,11 +43,11 @@ export const lightroom: GuideData = {
       {
         id: "white-balance",
         name: "Fix white balance",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "verified", "verified"],
         note: "In Lightroom and LightCraft, you can change the temperature and tint, or pick a neutral point with the eyedropper. The Temp slider was tried in the 0.22.0 web edition, not 0.23.0. darktable has sliders for both, plus presets.",
         sources: [
           "https://www.agent-native.com/store-preview/guides/lightroom/edit-lightroom.webp",
-          "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L200",
+          "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/parity-checklist.md?plain=1#L199-L202",
           "https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/white-balance/",
         ],
       },
@@ -114,7 +112,7 @@ export const lightroom: GuideData = {
         id: "compare-two-photos",
         name: "Compare two photos side by side",
         values: ["verified", "verified", "verified"],
-        note: "Adobe Lightroom and LightCraft can both zoom the two photos together, which helps when you're checking focus. We compared two photos in both of their Mac apps. darktable's manual describes the same: all the photos in view zoom and move together.",
+        note: "Lightroom and LightCraft for Mac can zoom two photos together to compare focus. In darktable, the manual says all photos in view zoom and move together.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/organize-photos/compare-photos.html",
           "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
@@ -148,7 +146,7 @@ export const lightroom: GuideData = {
         id: "find-by-date-or-keyword",
         name: "Find photos by date or keyword",
         values: ["verified", "verified", "verified"],
-        note: "All three desktop apps can narrow the library to a date or a keyword. Lightroom and darktable also let you filter by camera model. LightCraft’s desktop library has Keywords and By Date views. We haven’t checked this in its web edition, the one Get installs.",
+        note: "All three desktop apps can narrow the library to a date or a keyword. Lightroom and darktable also let you filter by camera model. LightCraft’s desktop library has Keywords and By Date views. We haven’t checked this in its web edition.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html",
           "https://github.com/storytold/lightcraft/blob/cc863a3bbc2bb9f8e79f25f10393299d09614f2d/docs/library-shortcuts.md?plain=1#L114",
@@ -203,7 +201,7 @@ export const lightroom: GuideData = {
         id: "merge-photos",
         name: "Merge photos into an HDR or panorama",
         values: ["verified", "partial", "partial"],
-        note: "LightCraft does both. Its one-switch noise cleanup won't run on the merged photo, so clean up grain with the ordinary sliders. darktable can merge bracketed RAW photos into one HDR photo. For panoramas, you need a separate app.",
+        note: "LightCraft does both, but its makers list gaps in HDR merging. Its one-switch noise cleanup won't run on the merged photo, so clean up grain with the ordinary sliders. If your JPEGs don't record their exposure times, it merges them without undoing the brightness changes your camera made. darktable can merge bracketed RAW photos into one HDR photo. For panoramas, you need a separate app.",
         sources: [
           "https://helpx.adobe.com/lightroom-cc/using/hdr-panorama.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L364",
@@ -345,7 +343,7 @@ export const lightroom: GuideData = {
     ],
   },
   gridIntro:
-    "All three cover the everyday jobs on one computer: ratings, albums, comparing shots, hand-drawn masks and copying edits across a shoot. **Lightroom pulls ahead when you edit on a phone, share albums online or want it to pick out a person's hair or skin.** LightCraft and darktable work without an account and both run on Linux. darktable is the steadier long-running app of the two free ones, and the steeper one to learn. LightCraft’s features grade is for its desktop app. Get installs the web edition, and we’ve only checked part of it there.",
+    "All three cover the everyday jobs on one computer: ratings, albums, comparing shots, hand-drawn masks and copying edits across a shoot. **Lightroom pulls ahead when you edit on a phone, share albums online or want it to pick out a person's hair or skin.** LightCraft and darktable work without an account and both run on Linux. darktable has been around longer and takes more time to learn. LightCraft’s Features grade covers its desktop app. We checked only some features in the web edition. Get is paused because large RAW exports crashed that edition.",
   feedback: [
     {
       name: "Adobe Lightroom",

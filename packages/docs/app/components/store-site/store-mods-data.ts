@@ -280,12 +280,12 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "squoosh-presets": {
-    src: "/store-preview/mods/squoosh-presets.mp4?v=9ae3950a90",
+    src: "/store-preview/mods/squoosh-presets.mp4?v=19c5afa727",
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/squoosh-presets-result.webp?v=438fc9035b",
-      alt: "A lighthouse photo in Squoosh goes through the Web hero, Avatar and Tiny PNG compression recipes in turn. The format, settings and file size shown change with each recipe, then it returns to Web hero.",
+      poster: "/store-preview/mods/squoosh-presets-result.webp?v=23a468eca6",
+      alt: "Squoosh opens a lighthouse photo. Web hero shows a 221 kB AVIF and Avatar shows a 406 kB WebP. The clip switches back to Web hero, then returns to the start page.",
     },
   },
   "super-productivity-focus3": {
@@ -861,7 +861,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/mermaid-rename-node-result.webp?v=91cf302fcc",
-      alt: "A made-up online shop flowchart in Mermaid Live Editor. Preview rename shows all five places where pay would become payment and leaves the labels alone. Then it closes without renaming anything.",
+      alt: "A made-up online shop flowchart in Mermaid Live Editor. Preview rename shows all five places where pay would become payment and leaves the labels alone. The editor applies the rename, then restores the original node ID.",
     },
   },
   "stackedit-check-anchors": {

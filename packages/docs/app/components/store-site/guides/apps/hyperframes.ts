@@ -7,8 +7,9 @@ export const hyperframes: AppGuide = {
   path: "/apps/reviews/hyperframes/",
   title: "HyperFrames review: Can it replace After Effects in 2027?",
   description:
-    "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Compositing and .aep projects are where After Effects differs.",
-  edition: "December 2026 · Based on HyperFrames documentation and source code",
+    "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Keep After Effects for compositing and .aep projects.",
+  edition:
+    "December 2026 · Based on HyperFrames documentation, source code and short MP4 exports",
   choice:
     "A free, open-source video tool for people who’d rather change a number than move a keyframe",
   reason:
@@ -18,7 +19,7 @@ export const hyperframes: AppGuide = {
   headline: "Can HyperFrames replace After Effects?",
   body: "**HyperFrames fits videos you make again and again.** Its guide shows how to select a title and change its size or font on the canvas, but the web page behind it is the real project. If you know HTML, that is freeing. If you do not, an AI agent can make the changes, and HyperFrames is built for that too. Compositing work stays in After Effects.",
   result:
-    "HyperFrames’ rendering guide describes how to make an MP4 from the command line. We couldn’t confirm MP4 export in the HyperFrames editor Get installs.",
+    "**Plan to export from the command line.** That made MP4s in our tests. In the editor you install with Get, both our MP4 exports failed on a Mac, because version 0.10.42 couldn’t find Chrome or download its own copy.",
   snag: "For command-line exports, HyperFrames lists FFmpeg and a browser as requirements.",
   comparison: "Features",
   tradeoff:
@@ -48,8 +49,8 @@ export const hyperframes: AppGuide = {
         {
           app: "Project out as MP4 (command line)",
           cells: [
-            { status: "partial", text: "Guide describes MP4" },
-            "You’ll need FFmpeg and a browser. We couldn’t confirm MP4 export in the editor Get installs.",
+            { status: "partial", text: "Works; editor export failed" },
+            "You’ll need FFmpeg and a browser. Both MP4 exports failed on a Mac in the editor you install with Get, version 0.10.42.",
           ],
         },
       ],
@@ -80,7 +81,6 @@ export const hyperframes: AppGuide = {
           images: [
             {
               label: "2025 numbers",
-              detail: "HyperFrames 0.10.42",
               src: "/store-preview/guides/hyperframes-review/hyperframes-chart-2025.webp",
               alt: "A bar chart titled Harbor ferry riders in HyperFrames, rising from 310 in January to 780 in June 2025",
               width: 2880,
@@ -88,7 +88,6 @@ export const hyperframes: AppGuide = {
             },
             {
               label: "2026 numbers",
-              detail: "HyperFrames 0.10.42",
               src: "/store-preview/guides/hyperframes-review/hyperframes-chart-2026.webp",
               alt: "The same bar chart with 2026 numbers, going from 520 in January to 870 in June",
               width: 2880,
@@ -125,7 +124,6 @@ export const hyperframes: AppGuide = {
           images: [
             {
               label: "HyperFrames",
-              detail: "Version 0.10.42",
               src: "/store-preview/guides/hyperframes-review/hyperframes-title.webp",
               alt: "The title Harbor ferry riders selected in the HyperFrames preview, with its words, font, size and weight in the panel on the right",
               width: 2880,
@@ -151,7 +149,7 @@ export const hyperframes: AppGuide = {
       "After Effects is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We checked HyperFrames features against its documentation and source code.",
+      "We checked HyperFrames features against its documentation and source code. We rendered short MP4s with its command-line tool and tried MP4 export twice in the editor Get installs, version 0.10.42, on a Mac.",
     ],
   ],
   verdict: {
@@ -177,7 +175,7 @@ export const hyperframes: AppGuide = {
     easing:
       "Use easing presets or the speed curve in the editor, or set the timing in code.",
     cameras: "HyperFrames uses Three.js for camera moves.",
-    mp4: "HyperFrames’ rendering guide describes how to make an MP4 from the command line. We couldn’t confirm MP4 export in the HyperFrames editor Get installs.",
+    mp4: "HyperFrames made MP4s from the command line. In the editor you install with Get, both our MP4 exports failed on a Mac because version 0.10.42 couldn’t find Chrome or download its own copy.",
     presets:
       "HyperFrames has ready-made titles, transitions and effects. It can’t load After Effects .ffx presets.",
     "plug-ins":

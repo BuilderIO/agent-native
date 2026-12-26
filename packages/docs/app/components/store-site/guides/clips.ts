@@ -47,11 +47,11 @@ export const lightcraftNightfall: StudyClip = {
 };
 
 export const effectcraftIntro: StudyClip = {
-  src: "/store-preview/apps/effectcraft-clip.mp4?v=a502d90cad",
-  poster: "/store-preview/apps/effectcraft-clip.webp?v=47755f5771",
+  src: "/store-preview/apps/effectcraft-clip.mp4?v=da61dd9737",
+  poster: "/store-preview/apps/effectcraft-clip.webp?v=08a1c73cd4",
   width: 1280,
   height: 800,
-  alt: "EffectCraft with its own intro title. Dragging the playhead back shows the letters and rings still coming in, then dragging it forward brings back the finished title.",
+  alt: "EffectCraft with its own intro title. Dragging the playhead forward brings in the letters, rings and tagline, then dragging it back shows them still coming in.",
 };
 
 export const hyperframesFilm: StudyClip = {
@@ -289,6 +289,24 @@ export const gridcraftFill: StudyClip = {
   alt: "GridCraft’s web edition with a made-up Month and Trips table. Cells A1 and B1 are selected, and choosing yellow under Fill Color highlights the header row. Choosing No Fill then clears it.",
 };
 
+export const gridcraftPivot: StudyClip = {
+  src: "/store-preview/guides/gridcraft/pivot-gridcraft-clip.mp4?v=c76c73ea4d",
+  poster:
+    "/store-preview/guides/gridcraft/pivot-gridcraft-clip.webp?v=abe1487cd2",
+  width: 1280,
+  height: 800,
+  alt: "A PivotTable in GridCraft’s web edition with made-up sales for four regions. Moving Month from Rows to Columns turns the long list into a small table with one column per month, then Month moves back.",
+};
+
+export const gridcraftFormula: StudyClip = {
+  src: "/store-preview/guides/gridcraft/formula-gridcraft-clip.mp4?v=8a8afd5d53",
+  poster:
+    "/store-preview/guides/gridcraft/formula-gridcraft-clip.webp?v=53a1cef33a",
+  width: 1280,
+  height: 800,
+  alt: "A made-up equipment list in GridCraft’s web edition. Changing the Item ID from EQ-101 to EQ-102 updates the XLOOKUP price from 129 to 179, the price cell opens to show the formula, then EQ-101 returns.",
+};
+
 export const superProductivityPriority: StudyClip = {
   src: "/store-preview/guides/super-productivity/super-productivity-priority-clip.mp4?v=970af3d388",
   poster:
@@ -304,7 +322,7 @@ export const syncthingFolder: StudyClip = {
   poster: "/store-preview/apps/syncthing-clip.webp?v=dd578f4b04",
   width: 1280,
   height: 800,
-  alt: "Syncthing 2.2.0 on Studio Mac with no folders yet. Adding a made-up Harbor notes folder at /tmp/harbor-notes shows the new folder card, expands its details, then removes it to return to the start.",
+  alt: "In Syncthing 2.2.0 on a Mac, a sample folder called Harbor notes appears, opens to show its details, then is removed from Syncthing.",
 };
 
 export const drawdbEdit: StudyClip = {
@@ -329,7 +347,16 @@ export const soundcraftZoom: StudyClip = {
     "/store-preview/guides/audition/soundcraft-zoom-clip.webp?v=3f62a2b33e",
   width: 1280,
   height: 800,
-  alt: "SoundCraft 0.21.0 with the Midnight Groove session and a made-up harbor-arpeggio.wav track. Zooming in around 0:10.41 on the timeline shows the new track’s sound as a smooth wave, then zooming back out returns to the wider view.",
+  alt: "SoundCraft with the Midnight Groove session and a made-up harbor arpeggio track. Zooming in on the timeline shows the new track’s sound as a smooth wave, then zooming back out returns to the wider view.",
+};
+
+export const soundcraftMixer: StudyClip = {
+  src: "/store-preview/guides/audition/soundcraft-mixer-clip.mp4?v=bbe45c7db9",
+  poster:
+    "/store-preview/guides/audition/soundcraft-mixer-clip.webp?v=201c73252b",
+  width: 1280,
+  height: 800,
+  alt: "The mixer in SoundCraft’s web edition with ten channels. In the Maximizer on the master channel, the threshold is dragged from 0 down to −17 dB, then back to 0.",
 };
 
 export const figcraftRadius: StudyClip = {
@@ -338,7 +365,7 @@ export const figcraftRadius: StudyClip = {
     "/store-preview/guides/figcraft/figcraft-radius-clip.webp?v=7f0cc8e578",
   width: 1280,
   height: 800,
-  alt: "A 300 by 220 rectangle selected in FigCraft. Setting Corner radius to 28 rounds all four corners, then setting it back to 0 restores sharp corners.",
+  alt: "A rectangle in FigCraft changes from sharp corners to rounded corners and back again as the corner radius changes.",
 };
 
 export const lightcraftExposure: StudyClip = {
@@ -588,4 +615,13 @@ export const dbeaverFerries: StudyClip = {
   height: 800,
   alt: "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back.",
   caption: "The ferry table is made up. The recording is sped up.",
+};
+
+export const svgeditCampground: StudyClip = {
+  src: "/store-preview/guides/illustrator/campground-selection-svgedit-clip.mp4?v=5a2956816e",
+  poster:
+    "/store-preview/guides/illustrator/campground-selection-svgedit-clip.webp?v=f8f1fb9145",
+  width: 1280,
+  height: 800,
+  alt: "A made-up campsite drawing in SVG-Edit 7.5.0. The large green tent is selected and moves right, toward the lake, then back to its place.",
 };

@@ -37,9 +37,9 @@ Clip on the DeckCraft app page, recorded by us on Dec 24, 2026. The poster is th
   Photo by Tingwei Zhang on Unsplash. Cropped.
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
 
-Clip on the PdfCraft app page, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+Clip on the PdfCraft app page, recorded by us on Dec 26, 2026. The poster is the clip's first frame.
   /store-preview/apps/pdfcraft-clip.mp4, pdfcraft-clip.webp
-  Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0, web edition). We trimmed static pauses, sped it up and added the pointer.
+  Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) web edition organizing the TravelGuide photo pages. We captured it frame by frame, sped it up and added the pointer.
   https://github.com/storytold/pdfcraft
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630340/
@@ -2876,7 +2876,7 @@ effectcraft-clip.mp4
 effectcraft-clip.webp
 effectcraft-clip-640.webp
 effectcraft-clip-960.webp
-  Recorded in EffectCraft 0.26.0 (MIT or Apache-2.0, web edition), showing its own EffectCraft Intro sample. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors. We added the pointer.
+  Recorded in EffectCraft 0.26.0 (MIT or Apache-2.0) web edition scrubbing the built-in EffectCraft Intro composition. We captured it frame by frame, sped it up and added the pointer. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors.
   https://github.com/storytold/effectcraft
 
 dbeaver-clip.mp4
@@ -2885,6 +2885,26 @@ dbeaver-clip-640.webp
 dbeaver-clip-960.webp
   Recorded in DBeaver Community 26.3.1 (Apache-2.0) on a Mac, with a made-up ferry table. We trimmed static pauses and sped it up.
   https://github.com/dbeaver/dbeaver
+
+Clip of moving a PivotTable field in GridCraft. The poster is the clip's first frame.
+  /store-preview/guides/gridcraft/pivot-gridcraft-clip.mp4, pivot-gridcraft-clip.webp
+  Recorded in GridCraft 0.20.0 (MIT or Apache-2.0) web edition moving Month between Rows and Columns in an invented PivotTable. We captured it frame by frame, sped it up and added the pointer.
+  https://github.com/storytold/gridcraft
+
+Clip of the SoundCraft mixer. The poster is the clip's first frame.
+  /store-preview/guides/audition/soundcraft-mixer-clip.mp4, soundcraft-mixer-clip.webp
+  Recorded in SoundCraft 0.21.0 (MIT or Apache-2.0) web edition lowering the Master Maximizer threshold on an invented mixer track. We captured it frame by frame, sped it up and added the pointer.
+  https://github.com/storytold/soundcraft
+
+Clip of moving a tent in SVG-Edit. The drawing is made up. The poster is the clip's first frame.
+  /store-preview/guides/illustrator/campground-selection-svgedit-clip.mp4, campground-selection-svgedit-clip.webp
+  Recorded in SVG-Edit 7.5.0 (MIT) web edition dragging the front tent beside the lake in an invented campsite scene. We captured it frame by frame and sped it up.
+  https://github.com/SVG-Edit/svgedit
+
+Clip of an XLOOKUP price in GridCraft. The poster is the clip's first frame.
+  /store-preview/guides/gridcraft/formula-gridcraft-clip.mp4, formula-gridcraft-clip.webp
+  Recorded in GridCraft 0.20.0 (MIT or Apache-2.0) web edition looking up a price with an XLOOKUP formula in an invented equipment catalog. We captured it frame by frame, sped it up and added the pointer.
+  https://github.com/storytold/gridcraft
 
 texturecraft-clip.mp4
 texturecraft-clip.webp

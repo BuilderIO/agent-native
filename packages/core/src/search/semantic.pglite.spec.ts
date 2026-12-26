@@ -274,9 +274,15 @@ const setupPromise = (async () => {
 // phase from reporting it as an unhandled rejection first.
 setupPromise.catch(() => undefined);
 
+// This file's boot (dynamic imports, PGlite WASM first query, tables,
+// seeds, two migrations) stretches several-fold under CI runner contention
+// and exceeded the 30s hook budget even starting at module load, because
+// evaluation finishes almost immediately and the clock measures nearly the
+// whole remaining boot. Give this one hook 4x the global budget so a true
+// hang still fails instead of every contended run timing out.
 beforeAll(async () => {
   await setupPromise;
-});
+}, 120_000);
 
 afterAll(async () => {
   search.configureSemanticSearch({});

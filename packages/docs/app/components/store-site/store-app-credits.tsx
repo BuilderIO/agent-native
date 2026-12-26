@@ -3,7 +3,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { pictureCredit } from "./guides/picture-credits";
 import type { AppPicture } from "./store-app-pictures";
 import { CreditLine } from "./store-guide-parts";
-import { PictureCredit } from "./store-picture-credit";
+import { creditText, PictureCredit } from "./store-picture-credit";
 
 /**
  * The credits for an app page’s pictures, which show no text themselves. Each
@@ -41,11 +41,15 @@ export function AppCredits({
   }
   if (!lines.size) return null;
   return (
-    <section className="text-sm leading-relaxed text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
+    <section className="text-sm leading-relaxed text-[var(--b-text-secondary)]">
       <h2 className="m-0 text-sm font-medium">
         {t("templateLanding.assets.imageCredits")}
       </h2>
-      <ul className="m-0 mt-1 max-w-[100ch] list-none space-y-1 p-0">
+      <ul
+        className={
+          "m-0 mt-1 max-w-[100ch] list-none space-y-1 p-0 " + creditText
+        }
+      >
         {[...lines].map(([key, { credit, shared, note, places }]) => (
           <li key={key}>
             {pictures.length > 1 && <bdi>{places.join(", ")}</bdi>}{" "}

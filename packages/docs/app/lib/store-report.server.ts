@@ -282,11 +282,6 @@ function sharedSpeed(slug: string, name: string) {
       source: "vs-code",
       note: "VS Code (OSS) and Zed got their speed letters in our test with VS Code. Cursor wasn’t in that test.",
     };
-  if (slug === "google-sheets" && name === "GridCraft")
-    return {
-      source: "excel",
-      note: "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test.",
-    };
   // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
   if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))
     return { source: "datagrip" };
@@ -314,9 +309,12 @@ const comparedApps = new Set(
   [
     ...alternatives.flatMap(({ apps, slug }) => [
       ...apps.flatMap(({ aliases = [] }) => aliases),
-      ...[...apps, ...(alternativesGuide(slug)?.outside ?? [])].flatMap(
-        ({ id, name }) => [id, name],
-      ),
+      ...[
+        ...apps,
+        ...(alternativesGuide(slug)?.outside ?? []).filter(
+          ({ ungraded }) => !ungraded,
+        ),
+      ].flatMap(({ id, name }) => [id, name]),
     ]),
     ...reviews.flatMap(({ id, name }) => [id, name]),
   ].map(identity),
@@ -394,7 +392,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
       ({ name }) => name === row.app,
     );
     const id = app?.id ?? outside?.id;
-    if (!id) return [];
+    if (!id || outside?.ungraded) return [];
     const sources = products[index]?.sources ?? [];
     const feedback = benchmarkFeedback(sources);
     return [

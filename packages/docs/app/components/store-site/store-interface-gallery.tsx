@@ -278,7 +278,7 @@ export function InterfaceGallery({
             (attribution.href
               ? attribution.href !== slide.credit.href
               : attribution.maker !== slide.credit.text)) ? (
-            <span className="mt-1 block">
+            <span className={"mt-1 block " + creditText}>
               <PictureCredit src={credited} />
             </span>
           ) : (

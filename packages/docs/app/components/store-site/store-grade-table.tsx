@@ -2,6 +2,7 @@ import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconArrowDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
+import type { OutsideApp } from "./guides/types";
 import {
   customizationGrades,
   options,
@@ -26,6 +27,7 @@ import {
   originalValues,
   overallValue,
   pendingText,
+  ungradedValues,
   type GradeTextCopy,
   type GradeValue,
   type OriginalScores,
@@ -109,7 +111,15 @@ export function originalGrades(
 }
 
 function linked(
-  { overall, overallReason, pending, measured, original, cells }: ProductGrades,
+  {
+    overall,
+    overallReason,
+    pending,
+    measured,
+    original,
+    ungraded,
+    cells,
+  }: ProductGrades,
   anchors: string[],
 ) {
   return {
@@ -118,12 +128,13 @@ function linked(
     pending,
     measured,
     original,
+    ungraded,
     cells: cells.map((item, i) => ({ ...item, href: anchors[i] ?? "scoring" })),
   };
 }
 
 export function appGrades(
-  app: Pick<App, "id" | "name" | "icon">,
+  app: Pick<App, "id" | "name" | "icon"> & Pick<OutsideApp, "ungraded">,
   listed: string,
   row: RankingRows[number] | undefined,
   fieldwork: Fieldwork | undefined,
@@ -136,13 +147,18 @@ export function appGrades(
     listed,
     href,
     icon: <EvenIcon src={appIcon(app)} size={28} />,
-    ...linked(appValues(row && guideScore(row), development(app.name)?.score), [
-      "matrix",
-      row ? filesAnchor(row) : "scoring",
-      row && isTimed(row, fieldwork) ? "performance" : "scoring",
-      feedbackId,
-      "development",
-    ]),
+    ...linked(
+      app.ungraded
+        ? ungradedValues(app.name)
+        : appValues(row && guideScore(row), development(app.name)?.score),
+      [
+        "matrix",
+        row ? filesAnchor(row) : "scoring",
+        row && isTimed(row, fieldwork) ? "performance" : "scoring",
+        feedbackId,
+        "development",
+      ],
+    ),
   };
 }
 
@@ -205,7 +221,7 @@ export function GradeTable({
         ? t(statusTextKeys[status])
         : gradeStatusLabel(status),
   };
-  const { shown, files, details, note, reasons, reference } =
+  const { shown, overallNotes, files, details, note, reasons, reference } =
     gradeCoverage(products);
   const lines = (notes: typeof reasons) =>
     notes.map(({ label, sentence }) => (
@@ -297,11 +313,20 @@ export function GradeTable({
                 columnLabels={columnLabels}
                 unverified={t("features.unverified")}
                 matrixLive={matrixLive}
+                reference={reference}
               />
             ))}
           </tbody>
         </table>
       </div>
+      {overallNotes.map(({ key }) => (
+        <p
+          key={key}
+          className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+        >
+          {t(key)}
+        </p>
+      ))}
       {((english && about) || everyNote.length > 0) && (
         <GuideQuestion question={t("grades.about")}>
           <div className="pb-6">
@@ -362,6 +387,7 @@ function Row({
   columnLabels,
   unverified,
   matrixLive,
+  reference,
 }: {
   product: GradedProduct;
   shown: boolean[];
@@ -373,6 +399,7 @@ function Row({
   columnLabels: string[];
   unverified: string;
   matrixLive?: boolean;
+  reference: boolean;
 }) {
   const { id, name, listed, icon, href, pending, cells } = product;
   const price = prices[listed];
@@ -442,22 +469,31 @@ function Row({
                 </p>
               ),
             });
-          const grade =
-            value == null ? (
-              <span
-                className={
-                  plain + (english && column === "Features" ? besideEdge : "")
-                }
-              >
-                {text}
-              </span>
-            ) : (
-              <Grade
-                value={value}
-                field={column}
-                reference={item.standard && textCopy.reference}
-              />
-            );
+          // Where the reference app has a dash too, this one says “Not graded” in words.
+          const dash =
+            product.ungraded &&
+            i > 0 &&
+            !(reference && column === "Compatibility");
+          const grade = dash ? (
+            <span className={plain}>
+              <span aria-hidden>—</span>
+              <span className="sr-only">{text}</span>
+            </span>
+          ) : value == null ? (
+            <span
+              className={
+                plain + (english && column === "Features" ? besideEdge : "")
+              }
+            >
+              {text}
+            </span>
+          ) : (
+            <Grade
+              value={value}
+              field={column}
+              reference={item.standard && textCopy.reference}
+            />
+          );
           return (
             <td
               key={columnKeys[i]}

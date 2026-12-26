@@ -1,4 +1,10 @@
-import { clipSlide, gridcraftEdit, gridcraftFill } from "../clips";
+import {
+  clipSlide,
+  gridcraftEdit,
+  gridcraftFill,
+  gridcraftPivot,
+  gridcraftFormula,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -9,7 +15,7 @@ export const excelAlternatives: AlternativesGuide = {
       text: "Univer Sheets bird-counts picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
     },
     {
-      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
+      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable clip is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
     },
     {
       text: "Excel Project Planner picture: This is Microsoft’s own Project Planner template.",
@@ -170,6 +176,8 @@ export const excelAlternatives: AlternativesGuide = {
       slides: [
         clipSlide(gridcraftEdit),
         clipSlide(gridcraftFill),
+        clipSlide(gridcraftPivot),
+        clipSlide(gridcraftFormula),
         {
           src: "/store-preview/interfaces/local-gridcraft.webp",
           alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",
@@ -180,7 +188,7 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**GridCraft works much like Excel**, with the Agent-Native web edition running on your computer. We timed the separate Mac app.",
+          "**GridCraft works much like Excel**, with the Agent-Native web edition running on your computer.",
         good: [
           "**It goes well past the basics.** Our PivotTable in GridCraft’s Mac app matched Excel’s totals. GridCraft’s documentation also lists Flash Fill and Forecast Sheet.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
@@ -238,7 +246,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Will GridCraft keep the macros in my file?",
-            a: "GridCraft’s command-line tool kept the macros in the files we edited. That result doesn’t tell us what the web version in Apps & Mods or the desktop app will save. **Keep the original workbook.**",
+            a: "**Keep the original workbook.** GridCraft’s web edition saved our calculator as an .xlsx file without its macros. Its command-line tool kept the macros in all six .xlsm files we could edit. It refused a seventh because the sheet was protected. We didn’t check the desktop window or run the saved macros in Excel.",
             sources: [
               [
                 "GridCraft’s file format notes",

@@ -45,27 +45,19 @@
     }
   ],
   "speedGrades": [
-    "excel",
     "midjourney",
-    "tinypng",
     "vs-code",
     "claude-code",
     "google-chrome",
     "arc",
     "audition",
     "warp",
-    "datagrip",
-    "tableplus",
     "finder",
-    "capcut",
-    "pitch",
     "indesign",
     "pixelmator",
     "solidworks",
     "illustrator",
     "word",
-    "autocad",
-    "lightroom",
-    "figma"
+    "dbdiagram-io"
   ]
 }

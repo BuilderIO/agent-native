@@ -113,7 +113,7 @@ export const warp: GuideData = {
         id: "share-output",
         name: "Share output as a link",
         values: ["verified", "missing", "missing"],
-        note: "Ghostty can save output to a file instead. iTerm2’s Share button makes a command URL such as iterm2:/command?c=date. Opening it runs that command in the other person’s iTerm2. It does not show them your output.",
+        note: "Ghostty can save output to a file instead. iTerm2’s Share button makes a command URL such as iterm2:/command?c=date. Opening the link lets the other person review the command and decide whether to run it in iTerm2. It does not show them your output.",
         sources: [
           "https://docs.warp.dev/terminal/blocks/block-sharing/",
           "https://ghostty.org/docs/config/keybind/reference",
@@ -156,7 +156,7 @@ export const warp: GuideData = {
     ],
   },
   gridIntro:
-    "**A viewable link to your output is the loss neither alternative covers.** Ghostty can save output to a file, and iTerm2 can send a command as a link that runs elsewhere and select one command’s output. Ghostty and iTerm2 do not give every command Warp’s block and text box. If you mostly run short commands, you may not notice. If you spend your day passing results to other people, you will.",
+    "**A viewable link to your output is the loss neither alternative covers.** Ghostty can save output to a file. iTerm2 lets you select one command’s output or send a link that invites someone else to run the command. Ghostty and iTerm2 do not give every command Warp’s block and text box. If you mostly run short commands, you may not notice. If you spend your day passing results to other people, you will.",
   feedback: [
     {
       name: "Warp",
@@ -242,7 +242,7 @@ export const warp: GuideData = {
     ],
     [
       "What happens if I send an iTerm2 command link?",
-      "It runs the command. A command URL such as iterm2:/command?c=date asks the other person’s iTerm2 to run that command, after a window describes what will happen. It does not show them the output you saw.",
+      "iTerm2 explains what the command will do and asks the other person whether to run it. It doesn’t show them the output you saw.",
       "iTerm2 command URLs",
       "https://iterm2.com/documentation-command-selection.html",
     ],
@@ -250,5 +250,5 @@ export const warp: GuideData = {
   takeaway:
     "**Switch to Ghostty** if you turned Warp’s AI off, want a quiet terminal with no account, or already run a coding agent such as Claude Code inside it. Ghostty also runs on Linux.\n\n**Switch to iTerm2** if you’re on a Mac and want settings you can click through, command history with suggestions as you type, and optional AI with your own key.\n\n**Stay with Warp** if you use blocks every day, share output itself with a team, write long commands in its text box or work on Windows.",
   method:
-    "Versions. Ghostty 1.4.0 on an M2 Pro Mac and Warp Stable, December 2026. Features and prices come from each product’s own pages, read December 22, 2026. We used Ghostty ourselves and timed all three terminals on a rented Mac. What we say about Warp’s features comes from its maker and its users.\n\nFeature score. One point for supported, half for partial or a working mod, none for missing, across 13 rows. Warp scores 12.5. Ghostty scores 8.5. iTerm2 scores 8. iTerm2 was added on December 24, 2026, from its maker’s documentation and code.\n\nCompatibility. We haven’t graded how well themes, shortcuts and settings come across.\n\nUser feedback. Each app’s sources are listed with its reports. We haven’t verified the 40 firsthand opinions needed to grade user feedback for iTerm2. A positive report is worth one point and a mixed one half.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Warp had releases in 12 of 12 months. Ghostty had them in 2, March and October 2026. iTerm2 had dated stable builds in 7 of the last 12 full months: February, March, April, June, September, October and November 2026. Ghostty’s public code changed every month from June through November 2026.\n\nPictures. We took both Warp pictures ourselves on a rented Mac, while signed out. The pictures of Ghostty are ours, and the repository in them is Git, GPL version 2. We took both iTerm2 pictures ourselves on a rented Mac, in version 3.7.10. The shop project in them and its author are made up.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with the one in Warp.",
+    "Versions. Ghostty 1.4.0 on an M2 Pro Mac and Warp Stable, December 2026. Features and prices come from each product’s own pages, read December 22, 2026. We used Ghostty ourselves and timed all three terminals on a rented Mac. What we say about Warp’s features comes from its maker and its users.\n\nFeature score. One point for supported, half for partial or a working mod, none for missing, across 13 rows. Warp scores 12.5. Ghostty scores 8.5. iTerm2 scores 8. iTerm2 was added on December 24, 2026, from its maker’s documentation and code.\n\nCompatibility. There’s no project file to exchange. We haven’t graded how well themes, shortcuts and settings come across.\n\nUser feedback. Each app’s sources are listed with its reports. We haven’t verified the 40 firsthand opinions needed to grade user feedback for iTerm2. A positive report is worth one point and a mixed one half.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Warp had releases in 12 of 12 months. Ghostty had them in 2, March and October 2026. iTerm2 had dated stable builds in 7 of the last 12 full months: February, March, April, June, September, October and November 2026. Ghostty’s public code changed every month from June through November 2026.\n\nPictures. We took both Warp pictures ourselves on a rented Mac, while signed out. The pictures of Ghostty are ours, and the repository in them is Git, GPL version 2. We took both iTerm2 pictures ourselves on a rented Mac, in version 3.7.10. The shop project in them and its author are made up.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with the one in Warp.",
 };

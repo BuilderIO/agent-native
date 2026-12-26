@@ -1,5 +1,4 @@
 import { clipSlide, squooshQuality, squooshResize } from "../clips";
-import { tinypngPerformance } from "../tinypng-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -37,7 +36,6 @@ export const squoosh: AppGuide = {
   comparison: "Features",
   tradeoff:
     "Squoosh gives you control over quality, dimensions and format. **TinyPNG can also remove backgrounds and compress pictures as you add them to WordPress.**",
-  performance: tinypngPerformance.summary,
   compatibility: {
     heading: "Can Squoosh open iPhone photos and other formats?",
     table: {

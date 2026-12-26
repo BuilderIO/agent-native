@@ -141,7 +141,7 @@ export const chatgpt: GuideData = {
     ],
   },
   gridIntro:
-    "ChatGPT has **more that simply works**. Open WebUI has **more that you control** on a server you run. Jan has **the simplest start**: download the app, and a default model arrives with it.\n\nNot compared: ChatGPT also has a deep research mode, and Open WebUI can send one question to several models at once. We couldn’t confirm a match for either in the other apps.",
+    "ChatGPT has **more that simply works**. Open WebUI has **more that you control** on a server you run. Jan has **the simplest start**: download the app, and a default model arrives with it.\n\nWe didn’t compare ChatGPT’s deep research mode or Open WebUI’s ability to send one question to several models at once. Gemini isn’t in this table because we haven’t compared it feature by feature yet.",
   feedback: [
     {
       name: "ChatGPT",
@@ -237,7 +237,7 @@ export const chatgpt: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to Open WebUI** if you want most of ChatGPT’s everyday tools on a server you run, including voice, memory across chats and prompts on a schedule, or chat for a family or team. \n\n**Switch to Jan** if you want to download an app and chat with a model on your own computer, with no server to run. Chats with its own model stay on your computer, but that model is small, so check the facts it gives you.\n\n**Stay with ChatGPT** if you want a model ready to use, or you rely on image making, live video or a phone app.\n\nYou can also use ChatGPT for built-in tools and either of the other two for chats that stay on computers you control.",
+    "**Switch to Open WebUI** if you want most of ChatGPT’s everyday tools on a server you run, including voice, memory across chats and prompts on a schedule, or chat for a family or team. \n\n**Switch to Jan** if you want to download an app and chat with a model on your own computer, with no server to run. Chats with its own model stay on your computer, but that model is small, so check the facts it gives you.\n\n**Stay with ChatGPT** if you want a model ready to use, or you rely on image making, live video or a phone app.\n\nYou can also use ChatGPT for built-in tools and run Open WebUI or Jan with a local model for chats you want to keep on your computer.",
   method:
     "We checked features and limits in OpenAI’s, Open WebUI’s and Jan’s documentation. The feature table covers the full version of Open WebUI and the stable Jan desktop app. We also tried Jan 0.8.8 with its own model on a Mac mini with 16 GB of memory.\n\nUser feedback. Each app’s sources are listed with its reports. A positive report is worth one point and a mixed one half.\n\nDevelopment counts months with a dated release of the app.\n\nPictures. The pictures of ChatGPT are OpenAI’s own, from its App Store page. Both pictures of Jan are ours.\n\nOpenAI makes ChatGPT and the GPT model that edited this guide. Anthropic’s Claude drafted it, and two other competing assistants, Google’s Gemini and Meta’s Muse, helped sort user reports.",
 };

@@ -40,7 +40,7 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "**WordCraft suits a letter or report you write on your own.** If someone asks you to check a table on page 12, though, you might be looking at a different page. Even documents that kept their page count could have different line breaks.",
+      "**WordCraft suits a letter or report you write on your own.** If someone asks you to check the table on page 12, search for its title instead. Line breaks can differ from Word’s even when the page count is the same, so you may be looking at different pages.",
     good: [
       "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons.",
       "**Most documents kept their page count.** In a separate test, we compared PDFs from WordCraft’s command-line tool with the authors’ PDFs from Word. The page counts matched for 18 of 22 documents.",
@@ -49,7 +49,7 @@ export const wordcraft: AppGuide = {
     bad: [
       "**Keep your own copies.** WordCraft’s makers call it an alpha. People have reported crashes, and there’s no version history to fall back on. Save a dated copy before a big edit.",
       "**It’s for one writer at a time.** You can’t join someone in the same document, so you’d swap copies and combine the changes. Macros made in Word won’t run either. If you rely on live editing or Word macros, stay with what you have.",
-      "**Long tables can add pages.** A 44-page United Nations budget became a 53-page PDF. Check the page numbers in your contents list before you print.",
+      "**Check your table of contents before printing.** A 44-page United Nations budget with long tables grew to 53 pages in the PDF from WordCraft’s Mac command-line tool.",
     ],
   },
   headline: "Does WordCraft feel like Microsoft Word?",
@@ -73,7 +73,7 @@ export const wordcraft: AppGuide = {
           app: "Word file saved by WordCraft, reopened in Word",
           cells: [
             { status: "partial", text: "9 of 12 came back right" },
-            "One small edit was made in each of 12 GOV.UK documents with the web edition. Nine came back right in Word. In one that didn’t, a table lost its black shading, so white headings came back to Word black on white.",
+            "After a small edit in WordCraft’s web edition, nine of 12 GOV.UK documents looked right back in Word. In one that didn’t, a table lost its black shading, so its white headings turned black on white.",
           ],
         },
         {
@@ -84,15 +84,15 @@ export const wordcraft: AppGuide = {
           ],
         },
         {
-          app: "Long, table-heavy document (our PDF test)",
+          app: "Long tables in a PDF",
           cells: [
             { status: "partial", text: "44 pages became 53" },
-            "A 44-page United Nations budget became a 53-page PDF. Check the page numbers in your contents list.",
+            "A 44-page United Nations budget became 53 pages when WordCraft’s Mac command-line tool made the PDF. Check references to page numbers.",
           ],
         },
       ],
     },
-    body: "**The text, comments, footnotes, tables and tracked changes were all found inside files saved by WordCraft’s command-line tool.** The layout can still change. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.",
+    body: "**We found the text, comments, footnotes, tables and tracked changes inside files saved by WordCraft’s command-line tool.** We didn’t open those files in Word. That doesn’t guarantee the same layout. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.",
     evidence: {
       label: "WordCraft’s own list of what it can’t do yet",
       href: "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -146,7 +146,7 @@ export const wordcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check the layout twice, once in WordCraft and again in Word.** Of 12 documents we could compare, only five looked right in WordCraft’s web edition. Nine looked right back in Word after a small edit. Just four looked right in both.\n\nA page count can hide smaller shifts, but long tables can change the length of the whole document. In a separate PDF test with WordCraft’s command-line tool, a 44-page budget grew to 53 pages. It stayed at 44 in ONLYOFFICE.",
+            "**Check the copy you send back in Word.** Only four of 12 documents looked right in both apps. Five looked right in WordCraft’s web edition and nine looked right back in Word after a small edit.\n\nA page count can hide smaller shifts, but long tables can change the length of the whole document. In a separate PDF test with WordCraft’s command-line tool, a 44-page budget grew to 53 pages. It stayed at 44 in ONLYOFFICE.",
           ],
         },
       ],

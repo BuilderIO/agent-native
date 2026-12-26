@@ -189,6 +189,7 @@ describe("builder-gateway-models", () => {
             label: "Gemini 5 Nova",
             provider: "Google",
           },
+          { publicId: "deepseek-v4-pro", label: "DeepSeek V4 Pro" },
         ],
       }),
     );
@@ -203,8 +204,12 @@ describe("builder-gateway-models", () => {
     });
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(builderEntry.supportedModels).toContain("gemini-5-nova");
+    expect(builderEntry.supportedModels).not.toContain("deepseek-v4-pro");
     expect(normalizeModelForEngine(builderEntry, "gemini-5-nova")).toBe(
       "gemini-5-nova",
+    );
+    expect(normalizeModelForEngine(builderEntry, "deepseek-v4-pro")).toBe(
+      BUILDER_MODEL_CONFIG.defaultModel,
     );
   });
 

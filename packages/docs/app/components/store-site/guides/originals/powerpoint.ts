@@ -47,11 +47,6 @@ export const powerpoint: OriginalGuide = {
       fit: "for a full free office suite that opens PowerPoint files",
     },
     {
-      name: "Google Slides",
-      href: "https://workspace.google.com/products/slides/",
-      fit: "for editing together in a browser",
-    },
-    {
       name: "Keynote",
       href: "https://www.apple.com/keynote/",
       fit: "for polished talks on a Mac, iPhone or iPad",

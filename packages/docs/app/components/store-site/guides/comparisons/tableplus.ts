@@ -1,10 +1,8 @@
-import { tableplusTrial } from "../tableplus-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tableplus: GuideData = {
   slug: "tableplus",
-  trial: tableplusTrial,
   grid: {
     apps: ["TablePlus", "DBeaver", "DbGate"],
     rows: [
@@ -393,5 +391,5 @@ export const tableplus: GuideData = {
   takeaway:
     "**Switch to DBeaver** if you’ve outgrown TablePlus and need more depth.\n\n**Switch to DbGate** if you want MongoDB, Redis and a free diagram in one app, and you don’t need the iPhone app or live dashboards.\n\n**Stay with TablePlus** if you’ve already paid and it suits you, or if you use its iPhone app or rely on its dashboards.",
   method:
-    "DBeaver’s Features and Overall grades both went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",
+    "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community.",
 };

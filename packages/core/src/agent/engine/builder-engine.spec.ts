@@ -276,6 +276,24 @@ describe("createBuilderEngine", () => {
     );
   });
 
+  it("moves a saved DeepSeek V4 Pro selection the gateway rejects to the default", () => {
+    const engine = createBuilderEngine();
+    expect(normalizeModelForEngine(engine, "deepseek-v4-pro")).toBe(
+      BUILDER_DEFAULT_MODEL,
+    );
+    expect(
+      normalizeModelForEngine(
+        {
+          name: "ai-sdk:openrouter",
+          defaultModel: BUILDER_DEFAULT_MODEL,
+          supportedModels: [BUILDER_DEFAULT_MODEL],
+          acceptsCustomModels: true,
+        },
+        "deepseek-v4-pro",
+      ),
+    ).toBe("deepseek-v4-pro");
+  });
+
   it("exposes metadata matching the gateway catalog", () => {
     const engine = createBuilderEngine();
     expect(engine.name).toBe("builder");
@@ -310,7 +328,7 @@ describe("createBuilderEngine", () => {
     expect(engine.supportedModels).not.toContain("gpt-6.1-sol");
     expect(engine.supportedModels).toContain("gemini-3-1-flash-lite");
     expect(engine.supportedModels).toContain("grok-code-fast");
-    expect(engine.supportedModels).toContain("deepseek-v4-pro");
+    expect(engine.supportedModels).not.toContain("deepseek-v4-pro");
     expect(engine.supportedModels).toContain("deepseek-v4-1-flash");
     expect(engine.supportedModels).toContain("z-ai-glm-4-5");
     expect(engine.supportedModels).toContain("z-ai-glm-5-3-flash");

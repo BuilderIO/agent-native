@@ -485,12 +485,7 @@ export function Credits({ items }: { items: Credit[] }) {
   return (
     <section id="credits" className={"grid gap-4 " + section}>
       <h2 className={heading}>{t("nav.credits")}</h2>
-      <ul
-        className={
-          "m-0 list-none space-y-1.5 p-0 text-[var(--b-text-secondary)] " +
-          creditText
-        }
-      >
+      <ul className={"m-0 list-none space-y-1.5 p-0 " + creditText}>
         {items.map((item) => (
           <li key={item.text}>
             <CreditLine {...item} />
