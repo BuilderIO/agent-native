@@ -290,11 +290,36 @@ index 716e75c..f424fbc 100644
              let origin = if as_copy && origin != crate::SaveOrigin::PrintPdf { crate::SaveOrigin::Export } else { origin };
              // The browser's picker writes the file later (#1315): until it says how that went
              // (`settle_saves` reads the ticket), the document's save isn't confirmed.
+diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
+index 51e0ba0..8795dd1 100644
+--- a/crates/ui-egui/src/app/files.rs
++++ b/crates/ui-egui/src/app/files.rs
+@@ -667,6 +667,11 @@ impl WordApp {
+ 
+     /// Whether a save before New/Open/Close counts: it happened, and kept everything.
+     pub(crate) fn safely_saved(&mut self, saved: bool) -> bool {
++        // A keeps-everything save still in flight keeps dirty until settle_saves confirms
++        // it; that pending write, not a lossy format, is why the document is dirty.
++        if saved && self.save_unconfirmed() {
++            return true;
++        }
+         if saved && self.session.dirty {
+             self.status(tl!("That format doesn't keep everything, so the document is still open. Save it as a Word document (.docx) to go on."));
+             return false;
 diff --git a/crates/ui-egui/src/file_dialogs/tests.rs b/crates/ui-egui/src/file_dialogs/tests.rs
-index f14c50d..fcd9799 100644
+index f14c50d..cd8d40c 100644
 --- a/crates/ui-egui/src/file_dialogs/tests.rs
 +++ b/crates/ui-egui/src/file_dialogs/tests.rs
-@@ -1480,6 +1480,26 @@ fn web_export_and_print_pdf_and_save_as_dialogs_save_through_browser_files() {
+@@ -540,6 +540,8 @@ fn failed_web_saves_restore_the_save_stamps() {
+         assert_eq!(a.session.doc.core.revision, revision_before.saturating_add(1));
+         assert_eq!(a.session.doc.core.last_modified_by, a.session.author);
+         assert!(!a.session.doc.core.created.is_empty() && !a.session.doc.core.modified.is_empty());
++        assert!(a.session.dirty, "dirty until settle_saves confirms the download");
++        a.settle_saves();
+         assert!(!a.session.dirty);
+     }
+ }
+@@ -1480,6 +1482,26 @@ fn web_export_and_print_pdf_and_save_as_dialogs_save_through_browser_files() {
      assert!(!a.session.dirty, "Save As marks the document saved once settled");
  }
  
@@ -321,7 +346,7 @@ index f14c50d..fcd9799 100644
  #[test]
  fn web_one_open_save_rule_timeout_and_encryption_guard() {
      // 1. While a browser save is open, a second Save / Save As / Copy / Export starts nothing,
-@@ -1977,7 +1997,7 @@ fn web_inactive_document_failed_save_restores_its_own_stamps_and_dirty() {
+@@ -1977,7 +1999,7 @@ fn web_inactive_document_failed_save_restores_its_own_stamps_and_dirty() {
      let core_before = a.session.doc.core.clone();
  
      let pending = PickId(a.run("file.saveAs", json!({"path": "Doc1.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
@@ -330,3 +355,37 @@ index f14c50d..fcd9799 100644
      assert_ne!(a.session.doc.core.revision, core_before.revision, "save stamped revision");
  
      // Switch to a second document so Doc 1 becomes inactive while its save settles.
+diff --git a/crates/ui-egui/src/tests.rs b/crates/ui-egui/src/tests.rs
+index 3a31377..d122d86 100644
+--- a/crates/ui-egui/src/tests.rs
++++ b/crates/ui-egui/src/tests.rs
+@@ -2633,8 +2633,11 @@ fn web_downloads_that_drop_content_leave_the_document_unsaved() {
+         assert!(a.session.dirty, "{name}");
+     }
+     for name in ["novel.docx", "novel.docm", "novel.DOTX", "novel.dotm", "novel.odt", "novel.rtf"] {
+-        let (mut a, _saves) = web_picker_app();
++        let (mut a, saves) = web_picker_app();
+         a.execute("file.saveAs", json!({"path": name})).unwrap();
++        assert!(a.session.dirty, "{name}: pending until the picker answers");
++        saves.finish(saves.last(), Ended::Saved);
++        a.settle_saves();
+         assert!(!a.session.dirty, "{name}");
+     }
+ }
+@@ -2692,12 +2695,15 @@ fn host_saves_go_back_to_the_opened_file() {
+     let (mut a, got) = host_app(false);
+     host_open(&mut a, "report.odt");
+     a.execute("file.save", json!({})).unwrap();
++    assert!(a.session.dirty, "pending until the save settles");
++    a.settle_saves();
+     assert!(!a.session.dirty);
+     a.run("text.insert", json!({"text": "More "})).unwrap();
+     a.execute("file.saveAs", json!({"path": "report copy.docx"})).unwrap();
+-    assert!(!a.session.dirty);
++    assert!(a.session.dirty, "pending until the save settles");
+     // The page answers after the hand-over (S-L159): the answer makes the copy the file the next Save writes.
+     a.settle_saves();
++    assert!(!a.session.dirty);
+     a.run("text.insert", json!({"text": "Again "})).unwrap();
+     a.execute("file.save", json!({})).unwrap();
+     let got = got.borrow();
