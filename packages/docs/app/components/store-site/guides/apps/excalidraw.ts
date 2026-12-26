@@ -1,9 +1,4 @@
-import {
-  clipSlide,
-  excalidrawMermaid,
-  excalidrawPlan,
-  excalidrawStroke,
-} from "../clips";
+import { excalidrawMermaid, excalidrawPlan, excalidrawStroke } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -36,7 +31,7 @@ export const excalidraw: AppGuide = {
       "**Keep your Miro originals.** If you still need to change a board, keep it in Miro and start your next sketch in Excalidraw.",
     ],
   },
-  slides: [clipSlide(excalidrawStroke)],
+  slides: [],
   headline: "How does Excalidraw feel next to Miro?",
   body: "**Excalidraw keeps the canvas clear until you select a shape to edit.** Miro lists tables and documents among its board tools. In Excalidraw you’ll need another place to track tasks after the meeting.",
   result:
@@ -158,7 +153,7 @@ export const excalidraw: AppGuide = {
         },
         {
           text: [
-            "Use a different outline or color to draw attention to the part you need the client to review.",
+            "To show a client which two steps need feedback, select both boxes and choose blue for the outline. Both change together. Choose black to put them back.",
           ],
         },
         {
@@ -167,6 +162,7 @@ export const excalidraw: AppGuide = {
           ],
         },
       ],
+      clip: excalidrawStroke,
       credit: [
         "Sources: ",
         {
