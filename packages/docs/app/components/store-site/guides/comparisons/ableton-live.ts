@@ -255,7 +255,7 @@ export const abletonLive: GuideData = {
     ],
     [
       "Can I record vocals in openDAW or Helio?",
-      "**On the openDAW website, yes. In Helio, no.** The openDAW website can use your microphone and keeps every take on its own track. The Agent-Native version of openDAW can’t record. Helio works with notes, not recordings.",
+      "**On the openDAW website, yes. In Helio, no.**\n\nThe openDAW website can use your microphone and keeps every take on its own track. The Agent-Native version of openDAW can’t record.\n\nHelio works with notes, not recordings.",
       "Recording in openDAW",
       "https://opendaw.studio/manuals/recording",
     ],
@@ -263,5 +263,5 @@ export const abletonLive: GuideData = {
   takeaway:
     "**Choose openDAW** if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer.\n\n**Choose Helio** if you write melodies first and worry about production later.\n\n**Stay with Ableton Live** if you build a performance from the best parts of several takes.",
   method:
-    "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nHelio has no Development grade, because we couldn’t verify release dates for the versions on its change list.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages. A feedback score needs 10 firsthand reports. Bug trackers attract people with problems, so they’re quoted and never scored.",
+    "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nHelio has no Development grade, because we couldn’t verify release dates for the versions on its change list.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages.\n\nA feedback score needs 10 firsthand reports. Bug trackers attract people with problems, so they’re quoted and never scored.",
 };

@@ -31,13 +31,13 @@ export const clips: AppGuide = {
   },
   slides: [],
   headline: "Does Agent-Native Clips feel like Loom?",
-  body: "As in Loom, you record your screen, stop and send a link. **Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
+  body: "As in Loom, you record your screen, stop and send a link.\n\n**Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
   result:
     "You can trim and split recordings on the timeline for free. Storage and AI features can cost extra.",
   snag: "We found no dedicated Clips phone app for screen recording; its release notes only describe recording camera video in the Agent-Native mobile app.",
   comparison: "Features",
   tradeoff:
-    "Loom stores your videos for you. **Clips lets you trim recordings and add passwords for free.**\n\nIts free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\nLoom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup.",
+    "Loom stores your videos for you.\n\n**Clips lets you trim recordings and add passwords for free.**\n\nIts free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\nLoom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup.",
   compatibility: {
     heading: "Can I move my Loom videos to Agent-Native Clips?",
     table: {
@@ -80,7 +80,7 @@ export const clips: AppGuide = {
   takeaway:
     "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim.** Record a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch.",
   feedback:
-    "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We didn’t check Loom’s price list ourselves. For Agent-Native Clips we used its public documentation and code. We haven’t used a Loom account. We make Agent-Native Clips.",
+    "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We haven’t used a Loom account or checked its price list ourselves. We make Agent-Native Clips, and used its public documentation and code.",
   method: [
     [
       "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026.",
@@ -111,17 +111,16 @@ export const clips: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back. Loom charges for trimming.",
+            "**Yes, and trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back.",
           ],
         },
+        { text: ["Loom charges for trimming."] },
         {
           text: [
             "**A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that.",
           ],
         },
-        {
-          text: ["The editor is still a preview that you have to switch on."],
-        },
+        { text: ["The editor is still a preview that you have to switch on."] },
         {
           images: [
             {
@@ -150,9 +149,7 @@ export const clips: AppGuide = {
             "Burning it in makes a new video and deletes the original for good, so check that the box covers every address first. Watch the finished video before you share it.",
           ],
         },
-        {
-          text: ["If you can, hide private details before you record."],
-        },
+        { text: ["If you can, hide private details before you record."] },
         {
           images: [
             {
@@ -227,13 +224,13 @@ export const clips: AppGuide = {
   questions: [
     [
       "Is Agent-Native Clips free?",
-      "**The app is, but storage and AI may not be.** You connect Builder.io, which has a free tier, or storage of your own. Transcripts and summaries can use AI credits.",
+      "**The app is, but storage and AI may not be.** You connect Builder.io, which has a free tier, or storage of your own.\n\nTranscripts and summaries can use AI credits.",
       "Setting up storage in Clips",
       "https://www.agent-native.com/docs/template-clips-developers",
     ],
     [
       "Is Agent-Native Clips finished?",
-      "**Not yet. It’s in beta**, so expect some rough edges. Record something short first and check the result before you rely on it.",
+      "**Not yet. It’s in beta**, so expect some rough edges.\n\nRecord something short first and check the result before you rely on it.",
       "Clips’ status in its public code",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/core/src/shared/app-status.ts",
     ],
@@ -245,13 +242,13 @@ export const clips: AppGuide = {
     ],
     [
       "Can people watch without an account?",
-      "**Yes.** New recordings are public by default unless an admin changes the setting. Check the Share panel before sending. You can add a password or limit access to your team.",
+      "**Yes.** New recordings are public by default unless an admin changes the setting.\n\nCheck the Share panel before sending. You can add a password or limit access to your team.",
       "Sharing in Clips",
       "https://www.agent-native.com/docs/template-clips-features#share",
     ],
     [
       "Is there a limit on how long I can record?",
-      "**We found no fixed limit, but your storage may have one.** Clips’ release notes mention recordings longer than five minutes. We haven’t tried a long one, so test a full-length recording and download before you rely on it.",
+      "**We found no fixed limit, but your storage may have one.** Clips’ release notes mention recordings longer than five minutes.\n\nWe haven’t tried a long one, so test a full-length recording and download before you rely on it.",
       "Setting up storage in Clips",
       "https://www.agent-native.com/docs/template-clips-developers",
     ],

@@ -204,7 +204,7 @@ export const loom: GuideData = {
   questions: [
     [
       "Can I bring my Loom videos to Agent-Native Clips?",
-      "**Yes, one public link at a time.** Clips copies the video when Loom makes the file available, along with any public transcript. When Loom doesn’t, the video still plays from Loom but can’t be edited in Clips, so keep the original there. We haven’t tried this ourselves.",
+      "**Yes, one public link at a time.** Clips copies the video when Loom makes the file available, along with any public transcript.\n\nWhen Loom doesn’t, the video still plays from Loom but can’t be edited in Clips, so keep the original there. We haven’t tried this ourselves.",
       "How Clips imports from Loom",
       "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/.agents/skills/recording/SKILL.md",
     ],
@@ -234,13 +234,13 @@ export const loom: GuideData = {
     ],
     [
       "Can I record on my phone with Agent-Native Clips?",
-      "**Not your phone’s screen.** On a phone, Clips’ website leaves out screen recording, and we couldn’t find a Clips phone app to install. We haven’t tried recording on a phone. If you do that often, stay with Loom.",
+      "**Not your phone’s screen.** On a phone, Clips’ website leaves out screen recording, and we couldn’t find a Clips phone app to install.\n\nWe haven’t tried recording on a phone. If you do that often, stay with Loom.",
       "Recording options on a phone in Clips",
       "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/changelog/2026-06-27-recorder-setup-mobile-capture-options.md",
     ],
   ],
   takeaway:
-    "**Try Cap if you want a native recorder with a full local editor, or Agent-Native Clips if you want to connect your own storage.** Stay with Loom if you record on your phone or want Loom to look after the videos. Cap’s free plan is for personal use, so work recordings follow its paid desktop license or Cap Pro.",
+    "**Try Cap if you want a native recorder with a full local editor, or Agent-Native Clips if you want to connect your own storage.** Stay with Loom if you record on your phone or want Loom to look after the videos.\n\nCap’s free plan is for personal use, so work recordings follow its paid desktop license or Cap Pro.",
   method:
-    "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. We haven’t graded Loom on Customization.\n\nWhat we say about Loom’s features, plans and prices comes from ScreenOtter’s review of December 10, 2026. Its author tried Loom on a trial and took the plan details from Loom’s price list and help pages. ScreenOtter makes a rival recorder. We didn’t check Loom’s price list ourselves, so look at it before you pay. For Agent-Native Clips and Cap we used their public documentation and code, including Cap’s pricing code. For the 10 published recordings, we opened each MP4 in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. The picture width and height, the duration and three preview frames matched in every file. We didn’t test audio, uploads or Loom links. For the picture, we recorded a made-up web page in Cap 0.7.1 on a Mac on December 24, 2026, without signing in. We haven’t used a Loom or Cap account. We left sharing a video by link out of the feature table, because we couldn’t check it in Loom. We make Agent-Native Clips.",
+    "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026.\n\nWe haven’t graded Loom on Customization.\n\nWhat we say about Loom’s features, plans and prices comes from ScreenOtter’s review of December 10, 2026. Its author tried Loom on a trial and took the plan details from Loom’s price list and help pages.\n\nScreenOtter makes a rival recorder. We didn’t check Loom’s price list ourselves, so look at it before you pay.\n\nFor Agent-Native Clips and Cap we used their public documentation and code, including Cap’s pricing code. For the 10 published recordings, we opened each MP4 in the Clips beta file reader in Chrome 159 on Ubuntu 24.04.\n\nThe picture width and height, the duration and three preview frames matched in every file. We didn’t test audio, uploads or Loom links.\n\nFor the picture, we recorded a made-up web page in Cap 0.7.1 on a Mac on December 24, 2026, without signing in. We haven’t used a Loom or Cap account.\n\nWe left sharing a video by link out of the feature table, because we couldn’t check it in Loom. We make Agent-Native Clips.",
 };

@@ -58,7 +58,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Does Ableton Live crash a lot?",
-          a: "**One report can’t tell you how often Live crashes.** A musician reports crashes in almost every session. Try a demanding set with your own plug-ins before you rely on Live on stage.",
+          a: "**One report can’t tell you how often Live crashes.** A musician reports crashes in almost every session.\n\nTry a demanding set with your own plug-ins before you rely on Live on stage.",
           sources: [
             [
               "A user on Live crashing",
@@ -69,7 +69,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I pay for Ableton Live monthly?",
-          a: "**Yes, for Suite.** With Ableton’s rent-to-own plan you can use Suite while you pay. You own it after the last payment.",
+          a: "**Yes, for Suite.** With Ableton’s rent-to-own plan you can use Suite while you pay.\n\nYou own it after the last payment.",
           sources: [
             [
               "Ableton’s prices and rent-to-own",
@@ -136,7 +136,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I start a song in openDAW and finish it in Ableton Live?",
-            a: "**Bring a mix into Live as audio.** You can record a vocal over it in Live. Keep the openDAW project if you want to change the notes or rebalance the instruments.",
+            a: "**Bring a mix into Live as audio.** You can record a vocal over it in Live.\n\nKeep the openDAW project if you want to change the notes or rebalance the instruments.",
             sources: [["openDAW’s manual", "https://opendaw.studio/manuals/"]],
           },
           {
@@ -218,7 +218,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Do I need to read music to use Helio?",
-            a: "**No.** You draw notes as bars on a grid, much like Live’s own note editor. If you do read music, you may miss the staff, because there isn’t one.",
+            a: "**No.** You draw notes as bars on a grid, much like Live’s own note editor.\n\nIf you do read music, you may miss the staff, because there isn’t one.",
             sources: [
               ["Helio’s documentation", "https://docs.helio.fm/print.html"],
               [
@@ -229,7 +229,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my songs sync between Helio on my phone and my computer?",
-            a: "**Move the file yourself.** Helio’s guide describes working offline. If you only want the notes on the other device, you can export them as MIDI.",
+            a: "**Move the file yourself.** Helio’s guide describes working offline.\n\nIf you only want the notes on the other device, you can export them as MIDI.",
             sources: [
               ["Helio’s documentation", "https://docs.helio.fm/print.html"],
             ],
@@ -258,7 +258,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "No .als loader in its code" },
             { status: "partial", text: "MIDI for parts to rewrite" },
-            "Helio 3.18’s code opens .helio and MIDI files. We found no Live Set reader. We built the app on a Mac but didn’t have a verified empty Live Set to try. Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio for use in an app such as openDAW.",
+            "Helio 3.18’s code opens .helio and MIDI files, and we found no Live Set reader. We built the app on a Mac but didn’t have a verified empty Live Set to try. Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio for use in an app such as openDAW.",
           ],
         },
       ],

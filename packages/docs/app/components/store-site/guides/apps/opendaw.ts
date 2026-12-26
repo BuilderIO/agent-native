@@ -95,9 +95,10 @@ export const opendaw: AppGuide = {
       id: "beats",
       heading: "Can I make a beat without buying sounds?",
       blocks: [
+        { text: ["**Yes. Drums, synths and effects come with openDAW.**"] },
         {
           text: [
-            "**Yes. Drums, synths and effects come with openDAW.** Here drums, sub bass and keys sit on the timeline, with the drum notes open in the editor below.",
+            "Here drums, sub bass and keys sit on the timeline, with the drum notes open in the editor below.",
           ],
         },
         {
@@ -245,7 +246,7 @@ export const opendaw: AppGuide = {
     ],
     [
       "Does openDAW work without the internet?",
-      "The Agent-Native version runs locally with software instruments and your own audio files. It blocks online samples and cloud services. One person who tried the website without a connection got a blank page.",
+      "The Agent-Native version runs locally with software instruments and your own audio files. It blocks online samples and cloud services.\n\nOne person who tried the website without a connection got a blank page.",
       "What the Agent-Native version changes",
       "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
     ],
