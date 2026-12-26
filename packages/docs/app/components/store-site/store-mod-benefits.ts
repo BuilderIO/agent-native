@@ -73,7 +73,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-highlight-words": {
     intro:
-      "Mark a deadline in yellow without splitting the sentence into separate text boxes.",
+      "Highlight “Friday at noon” in yellow and keep the whole sentence in one text box.",
     points: [
       "The mark follows the words as you edit the sentence.",
       "Resizing the box keeps the highlight on the same words even when the line breaks move.",
@@ -243,7 +243,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Find blank backs in a double-sided scan without deleting anything automatically.",
     points: [
-      "PDFCraft checks the pages locally and selects likely blanks for review.",
+      "PdfCraft checks the pages locally and selects likely blanks for review.",
       "Check the thumbnails for faint initials or pencil marks before deleting pages.",
     ],
     howTo:
@@ -318,9 +318,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "dbeaver-copy-mermaid": {
     intro:
-      "Turn database tables and their foreign keys into an editable Mermaid diagram for a README.",
+      "Show how your tables fit together without drawing every connection by hand.",
     points: [
-      "You can paste the diagram into a README and edit its text as your schema changes.",
+      "Paste a Mermaid diagram of the tables and their foreign keys into a README. You can edit the text as the schema changes.",
       "DBeaver reads column and constraint metadata from the connection. It doesn’t query the rows or send the schema to an assistant.",
     ],
     howTo:
