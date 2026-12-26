@@ -48,7 +48,7 @@ export const vectorcraft: AppGuide = {
       "**You can clear a busy drawing out of your way.** Switch off a layer to hide a whole scene, or a group to hide a single object.",
     ],
     bad: [
-      "**Keep the original Illustrator file.** VectorCraft can save .ai, but its makers warn that layers and live effects may be lost. On import, some brushes and effects become plain shapes you can no longer adjust as before. Of 20 SVGs, 11 passed, eight failed and one result was unclear.",
+      "**Keep the original Illustrator file.** VectorCraft can save .ai, but its makers warn that layers and live effects may be lost. On import, some brushes and effects become plain shapes you can no longer adjust as before. Of 20 drawings exported from Illustrator as SVG, 11 looked right in VectorCraft and back in Illustrator with our edit intact. Eight failed and one result was unclear.",
       "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line, though one Linux user says a later update fixed theirs. Crashes come up there too. The makers call VectorCraft an alpha and put it at about 70% ready for professional work.",
     ],
   },
@@ -178,7 +178,7 @@ export const vectorcraft: AppGuide = {
       kind: "images",
       id: "trace-a-photo",
       heading: "Is image tracing good enough to use?",
-      body: "**Use tracing for a stylized illustration.** Our butterfly photo was 2,000 pixels wide. At 16 colors, the orange turned brown and fine details looked speckled. Expand lets you recolor individual shapes, but that’s slow on a busy photo. Start with a simple picture. VectorCraft recommends a width of 1,500 pixels or less.",
+      body: "**Yes for a stylized illustration, no for a faithful copy.** Our butterfly photo was 2,000 pixels wide. At 16 colors, the orange turned brown and fine details looked speckled. Expand lets you recolor individual shapes, but that’s slow on a busy photo. Start with a simple picture. VectorCraft recommends a width of 1,500 pixels or less.",
       images: [
         {
           label: "After Image Trace",

@@ -223,7 +223,7 @@ export const figmaAlternatives: AlternativesGuide = {
         bad: [
           "**Clients can’t click through a flow.** Screens can’t be linked into a prototype yet. If you present flows, that decides it.",
           "**Check complex designs before handing them back.** OpenPencil’s guide says colors, text and parts of components can change.",
-          "**Check every picture after import.** OpenPencil showed gray boxes in place of two pictures and left out the Figma logo in a separate, untimed design.",
+          "**Check every picture after import.** In one design we opened, OpenPencil showed gray boxes in place of two pictures and left out the Figma logo.",
           "**You can’t make a new text or color style.** You can use the ones already in a file, and you can still make variables for colors and sizes. There’s no find and replace either. Building a design system here would be slow going.",
         ],
         quotes: [

@@ -265,7 +265,7 @@ export const illustratorAlternatives: AlternativesGuide = {
     },
     inkscape: {
       intro:
-        "Inkscape is a free vector drawing program for Windows, Mac and Linux that uses SVG as its native format. We tried Inkscape 1.4.3 on Linux. The Mac and Windows versions weren’t tried.",
+        "Inkscape is a free vector drawing program for Windows, Mac and Linux that uses SVG as its native format. We tried Inkscape 1.4.3 on Linux. We haven’t tried the Mac or Windows versions.",
       review: {
         intro:
           "**Inkscape is the long-established free choice for drawing logos, icons and diagrams as vectors.**",
