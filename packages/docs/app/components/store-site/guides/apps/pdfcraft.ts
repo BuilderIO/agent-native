@@ -140,7 +140,7 @@ export const pdfcraft: AppGuide = {
     },
   ],
   activity:
-    "PdfCraft first came out in October 2026. Its makers still describe the desktop editor as an alpha version.",
+    "PdfCraft first came out in October 2026. Its makers **still describe the desktop editor as an alpha version**.",
   original: "acrobat",
   stories: [
     {

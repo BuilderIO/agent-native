@@ -280,7 +280,7 @@ export const effectcraft: AppGuide = {
   studies: {},
   verdict: {
     intro:
-      "EffectCraft is a free app for animated titles and motion graphics, laid out much like After Effects. Choose it for your own videos, but keep After Effects for client work, because EffectCraft is still an alpha and projects don’t travel back safely.",
+      "EffectCraft is a free app for **animated titles and motion graphics**, laid out much like After Effects. Choose it for your own videos, but keep After Effects for client work, because EffectCraft is still an alpha and projects don’t travel back safely.",
     good: [
       "**You can shape the movement of a title.** EffectCraft’s documentation lists Easy Ease and a Graph Editor for adjusting how a layer speeds up and slows down.",
       "**You can use it where After Effects isn’t an option.** It opens in a browser and runs on Linux, though one person on Linux had to wait for every drag. Another turned to it because their version of macOS is too old for the latest After Effects.",

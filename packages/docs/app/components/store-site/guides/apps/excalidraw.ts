@@ -44,7 +44,7 @@ export const excalidraw: AppGuide = {
   snag: "One user reports arrows attaching to the wrong box. Excalidraw’s own tool hint suggests holding Ctrl to stop that.",
   comparison: "Features",
   tradeoff:
-    "Excalidraw’s shape libraries give you a starting point for a sketch. Miro goes further with templates, task boards and slides, so a team can run more of the project on the same board.",
+    "Excalidraw’s shape libraries give you a starting point for a sketch. **Miro goes further with templates, task boards and slides**, so a team can run more of the project on the same board.",
   compatibility: {
     heading: "Can a teammate pick up your Excalidraw drawing?",
     table: {

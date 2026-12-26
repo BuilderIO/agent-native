@@ -85,7 +85,7 @@ export const notecraft: AppGuide = {
         },
       ],
     },
-    body: "Keep a copy in OneNote, especially if you annotate by hand, use password-protected sections or need the original page dates.",
+    body: "**Keep a copy in OneNote**, especially if you annotate by hand, use password-protected sections or need the original page dates.",
     evidence: {
       label: "What NoteCraft brings in from OneNote",
       href: "https://github.com/AlienTechSoftware/notecraft#readme",

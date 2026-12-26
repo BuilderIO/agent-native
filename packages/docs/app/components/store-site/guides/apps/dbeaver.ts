@@ -89,7 +89,7 @@ export const dbeaver: AppGuide = {
         },
       ],
     },
-    body: "DBeaver’s guide says it can import a DataGrip project from its project folder.",
+    body: "DBeaver’s guide says it can **import a DataGrip project from its project folder**.",
     evidence: {
       label: "How DBeaver imports connections",
       href: "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",

@@ -9,7 +9,7 @@ export const browserTrial: Trial = {
       "Firefox’s grade comes from a separate Linux test with Brave, Zen and Chromium. Brave and Zen keep their Mac grades.",
   },
   summary:
-    "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades.",
+    "**Zen drew a page of thumbnails more than three times as fast** as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades.",
   method:
     "December 23, 2026 · We ran these tests on a Mac mini with M4, 16 GB and macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 and Zen 1.27.1b opened our own test pages, stored on that Mac, in new signed-out profiles. Each browser used one normal tab. Zen’s window was smaller than the other two, but the part we tested was the same size and fully visible in all three. Right before and after each job, we checked that nothing covered the part of the window we measured. Zen turns on a developer mode by itself for pages stored on the Mac. We turned it off for our test page. A macOS notice was probably on screen while we tested. It was outside all three browser windows. We repeated one round because a software updater was running. We checked all three browsers for running updaters the same way. For Chrome and Brave, we also checked whether the updater’s own log changed. We didn’t have that second check for Zen. We timed these browsers twice. We only use the second run, because in the first one Zen opened the pages in small windows and a tip covered part of the page.",
   fullGroup: true,
