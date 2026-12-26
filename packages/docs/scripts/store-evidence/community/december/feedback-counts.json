@@ -4273,6 +4273,21 @@
         "label": "X",
         "counts": [1, 0, 0],
         "href": "https://x.com/"
+      },
+      {
+        "label": "Product Hunt",
+        "counts": [1, 0, 0],
+        "href": "https://www.producthunt.com/products/openpencil-2"
+      },
+      {
+        "label": "Medium",
+        "counts": [0, 1, 0],
+        "href": "https://medium.com/%40suchetana.bauri/openpencil-cleared-40-contrast-findings-the-design-decision-remained-d6efb68c6eb6"
+      },
+      {
+        "label": "Samwize",
+        "counts": [0, 1, 0],
+        "href": "https://samwize.com/2026/12/19/trying-openpencil-as-a-free-design-mcp-tool/"
       }
     ],
     "bugReports": {
@@ -5511,6 +5526,16 @@
         "label": "X",
         "counts": [1, 0, 0],
         "href": "https://x.com/"
+      },
+      {
+        "label": "note",
+        "counts": [0, 1, 0],
+        "href": "https://note.com/yue_fuzuki/n/nef1535cceae8?hl=en"
+      },
+      {
+        "label": "DroidKernel",
+        "counts": [0, 1, 0],
+        "href": "https://droidkernel.com/posts/droidkernel-diy-home-drive-sheets-docs-slides/"
       }
     ],
     "bugReports": {
