@@ -85,8 +85,8 @@
       "t": "Cursor가 Grok Build가 되면서 무엇이 바뀌었나요?"
     },
     "alt:cursor:orig.rev.qa[0].a": {
-      "h": "8b79d1c2a240",
-      "t": "**만든 쪽에 따르면 별로 없습니다.** SpaceX가 2026년 8월에 Cursor를 샀고 11월 30일에 Grok Build가 됐습니다. 만든 쪽은 핵심 앱이 이전처럼 동작한다고 말합니다. 대부분 사람이 아는 이름이라 여기서 Cursor라고 부릅니다."
+      "h": "526b4c1fd583",
+      "t": "**제작사에 따르면 크게 달라진 점은 없습니다.** 이름이 바뀌기 전과 핵심 앱은 동일하게 작동합니다. 대부분의 사람이 아는 이름이라 여기서는 Cursor라고 부릅니다."
     },
     "alt:cursor:orig.rev.qa[0].sources[0]": {
       "h": "9b74160c4e98",
@@ -236,17 +236,9 @@
       "h": "947f92e90511",
       "t": "오른쪽에 프로젝트 파일이 있는, 항구에 대한 TypeScript 파일이 Zed에 열려 있습니다. 두 번째 줄 끝에 짧은 구가 입력된 뒤 실행 취소됩니다."
     },
-    "alt:cursor:app:zed.slides[1].caption": {
-      "h": "a913007757bb",
-      "t": "항구 프로젝트는 가상의 자료입니다."
-    },
     "alt:cursor:app:zed.slides[1].clip.alt": {
       "h": "947f92e90511",
       "t": "오른쪽에 프로젝트 파일이 있는, 항구에 대한 TypeScript 파일이 Zed에 열려 있습니다. 두 번째 줄 끝에 짧은 구가 입력된 뒤 실행 취소됩니다."
-    },
-    "alt:cursor:app:zed.slides[1].clip.caption": {
-      "h": "a913007757bb",
-      "t": "항구 프로젝트는 가상의 자료입니다."
     },
     "alt:cursor:app:zed.slides[2].alt": {
       "h": "5b851b84de2d",
@@ -412,94 +404,6 @@
       "h": "361ae7465fb0",
       "t": "Zed 카탈로그는 자체 것이고 확장은 맞춤 패널을 더할 수 없어 일부 VS Code 확장은 아예 다시 만들 수 없습니다."
     },
-    "orig:cursor:plans": {
-      "h": "40f902672f8b",
-      "t": "Cursor에는 제한이 있는 무료 요금제가 있습니다. 새 개인 요금제에서는 클라우드 에이전트가 Premium 월 $30에서 시작합니다. Cursor 에이전트의 타사 모델에는 추가 요금이 듭니다. 2026년 12월에 확인했습니다."
-    },
-    "orig:cursor:guideLink": {
-      "h": "eb9c4c28917c",
-      "t": "Cursor 대안 비교"
-    },
-    "orig:cursor:slides[0].alt": {
-      "h": "22c6bc7eccec",
-      "t": "에이전트 목록, 채팅, 바뀐 파일이 있는 Cursor 화면."
-    },
-    "orig:cursor:slides[1].alt": {
-      "h": "a79ec9e507c6",
-      "t": "Cursor에 열린 코드 파일."
-    },
-    "orig:cursor:slides[2].alt": {
-      "h": "55b2fc7d50cb",
-      "t": "Cursor에서 에이전트 변경 검토하기."
-    },
-    "orig:cursor:ch[0].fit": {
-      "h": "57478d024f27",
-      "t": "주로 에이전트를 원한다면, 데스크톱 앱이나 터미널에서 어울립니다"
-    },
-    "orig:cursor:st:agents.heading": {
-      "h": "279b44d2ab4b",
-      "t": "에이전트"
-    },
-    "orig:cursor:st:agents.body": {
-      "h": "5f1ef74ed1e7",
-      "t": "Cursor는 에이전트, 채팅, 변경을 한 창에 둡니다. Zed는 에이전트와 코드를 함께 열어 둡니다."
-    },
-    "orig:cursor:st:agents.img[0].alt": {
-      "h": "da49ed6e773f",
-      "t": "Cursor의 에이전트."
-    },
-    "orig:cursor:st:agents.img[1].alt": {
-      "h": "62009340a0ed",
-      "t": "Zed의 에이전트."
-    },
-    "orig:cursor:st:agents.credit[0]": {
-      "h": "2c014f8f8986",
-      "t": "Cursor"
-    },
-    "orig:cursor:st:agents.credit[1]": {
-      "h": "a90e4dc68558",
-      "t": "Zed"
-    },
-    "orig:cursor:st:reviewing-changes.heading": {
-      "h": "5c07a12954c0",
-      "t": "변경 검토"
-    },
-    "orig:cursor:st:reviewing-changes.body": {
-      "h": "62ba3e02fb96",
-      "t": "Cursor는 커밋 버튼 아래에 변경을 나열합니다. Zed는 README와 TypeScript 파일 변경을 하나의 스크롤 보기에서 쌓습니다."
-    },
-    "orig:cursor:st:reviewing-changes.img[0].alt": {
-      "h": "6e38d4647aec",
-      "t": "Cursor에서 변경 검토."
-    },
-    "orig:cursor:st:reviewing-changes.img[1].alt": {
-      "h": "99a6a61d621d",
-      "t": "Zed에서 변경 검토."
-    },
-    "orig:cursor:st:reviewing-changes.credit[0]": {
-      "h": "2c014f8f8986",
-      "t": "Cursor"
-    },
-    "orig:cursor:st:writing-code.heading": {
-      "h": "b11d78ed4924",
-      "t": "코드 쓰기"
-    },
-    "orig:cursor:st:writing-code.body": {
-      "h": "a08e3e5c9c48",
-      "t": "Cursor 편집기는 주변 것이 적은 VS Code와 많이 비슷합니다."
-    },
-    "orig:cursor:st:writing-code.img[0].alt": {
-      "h": "736fa70a0be3",
-      "t": "Cursor의 코드 파일."
-    },
-    "orig:cursor:st:writing-code.img[1].alt": {
-      "h": "de2f5eb929c4",
-      "t": "Zed의 코드 파일."
-    },
-    "orig:cursor:st:writing-code.credit[0]": {
-      "h": "2c014f8f8986",
-      "t": "Cursor"
-    },
     "cmp:cursor:gridIntro": {
       "h": "44c80848e80e",
       "t": "**Cursor를 쓰면 페이지 일부를 클릭해 에이전트에게 바꾸게 할 수 있습니다.** Tab 제안은 사람들이 남는 이유 중 하나입니다. **Zed는 에이전트를 고르게 하지만** 노트북과 테스트에서는 덜합니다. VS Code (OSS)에 대해서는 Get이 code-server 4.150.0을 Agent-Native 안에 설치합니다. Copilot 포함 여부는 확인할 수 없었습니다."
@@ -509,20 +413,20 @@
       "t": "Cursor 청구서가 계속 커지거나 어차피 주로 Claude Code나 Codex를 쓴다면 **Zed부터 시험하세요**. 에이전트를 유지하고 그 주변에 무료 오픈 소스 편집기를 얻습니다. 익숙한 레이아웃에는 **VS Code (OSS)를 시험하고** 전환 전에 확장을 확인하세요. 몇 분마다 Tab이 그리워질 것 같으면 **Cursor에 남으세요**.\n\n**주로 에이전트만 원하시나요?** 다른 편집기가 필요 없을 수 있습니다. OpenCode는 데스크톱 앱이나 터미널에서 실행되는 무료 오픈 소스 코딩 에이전트이며 많은 회사 모델과 연동됩니다.\n\n첫날에 선택할 필요는 없습니다. 이 모두 같은 프로젝트를 열 수 있으니 아무것도 취소하기 전에 **일주일간 하나를 시험하세요**."
     },
     "cmp:cursor:method": {
-      "h": "89bddec69b4e",
-      "t": "VS Code (OSS)에 대해서는 code-server 4.150.0을 실행하는 Agent-Native 버전을 비교했습니다. Get이 설치하는 버전에서 기능을 충분히 확인할 수 없어 VS Code (OSS)의 Features와 Overall 등급을 철회했습니다. 알 수 없음으로 표시한 기능은 여전히 동작할 수 있습니다. Cursor 클라우드 에이전트는 더 비싼 요금제가 필요해 0.5점으로 셉니다.\n\n기능은 각 제품의 문서, 소스 코드, 확장 페이지에서 왔습니다. 셋 모두 댓글에서 사람들이 요청하는 것을 포함해 같은 기능 36개로 확인합니다. 편집기는 무료 확장이 더해도 각 기능에 만점을 받고, 부분 지원에는 0.5점을 받습니다.\n\nCursor 그림은 웹사이트에서 왔습니다. Zed 병렬 에이전트 그림은 Zed 웹사이트에서 왔습니다. 다른 Zed 그림은 저희가 찍었습니다. VS Code (OSS) 그림은 Vertical Tabs 모드 목록에서 왔습니다. VS Code (OSS)에 대해서는 Open VSX 목록을 확인했습니다.\n\n개발은 2025년 12월부터 2026년 11월까지 날짜가 찍힌 공개 출시가 있는 달을 추적합니다. Cursor 변경 로그와 VS Code (OSS), Zed의 공개 출시를 확인했습니다. 차트는 코드 변경을 보여 주며 이는 평가하지 않습니다.\n\n사용자 피드백은 공개 게시글과 댓글에서 자신의 사용을 설명한 사람들에서 옵니다. 긍정적인 것은 만점으로, 섞인 것은 절반으로 셉니다. 편집기는 등급을 받으려면 총 보고서가 최소 40개 필요합니다.\n\nClaude가 이 가이드를 썼고 GPT가 편집했으며 Gemini와 Muse가 사용자 보고서 정리를 도왔습니다. 그 만든 회사인 Anthropic, OpenAI, Google, Meta는 모두 Cursor와 경쟁하는 코딩 에이전트를 만듭니다."
+      "h": "d6f97a2b97f3",
+      "t": "VS Code (OSS)는 code-server 4.150.0을 실행하는 Agent-Native 버전을 비교했습니다. 설치 시 Get으로 받는 버전에서 기능을 충분히 확인할 수 없어 VS Code (OSS)의 기능 및 종합 등급은 철회했습니다. 알 수 없음으로 표시된 기능도 작동할 수 있습니다. Cursor의 클라우드 에이전트는 더 비싼 요금제가 필요하므로 0.5점으로 계산합니다.\n\n기능 정보는 각 제품의 문서, 소스 코드, 확장 프로그램 페이지를 참고했습니다. 댓글에서 자주 언급된 항목을 포함해 세 제품 모두 같은 36개 기능을 확인했습니다. 무료 확장 프로그램으로 추가할 수 있는 기능도 지원하면 1점, 일부만 지원하면 0.5점을 부여합니다.\n\nCursor 이미지는 웹사이트에서 가져왔습니다. Zed의 병렬 에이전트 이미지는 Zed 웹사이트에서 가져왔고, 나머지 Zed 이미지는 직접 촬영했습니다. VS Code (OSS) 이미지는 Vertical Tabs 모드의 목록에서 가져왔습니다. VS Code (OSS)는 Open VSX 목록을 확인했습니다.\n\n개발 항목은 2025년 12월부터 2026년 11월까지 날짜가 표시된 공개 릴리스가 있었던 달을 집계합니다. Cursor의 변경 기록과 VS Code (OSS), Zed의 공개 릴리스를 확인했습니다. 차트에는 코드 변경 내역이 표시되며 등급에는 반영되지 않습니다.\n\n사용자 피드백은 공개 게시물과 댓글에서 자신의 사용 경험을 설명한 내용을 바탕으로 합니다. 긍정적인 의견은 1건, 긍정과 부정이 섞인 의견은 0.5건으로 계산합니다. 등급을 받으려면 편집기별로 보고가 10건 이상 있어야 합니다.\n\nClaude가 이 가이드 초안을 작성했고 GPT가 편집했으며, Gemini와 Muse가 사용자 보고를 정리하는 데 도움을 줬습니다. 이들의 제작사인 Anthropic, OpenAI, Google, Meta는 모두 Cursor와 경쟁하는 코딩 에이전트를 만듭니다."
     },
     "cmp:cursor:row:ai.note": {
-      "h": "0dd742a5a870",
-      "t": "Cursor와 Zed에는 프로젝트를 읽고 파일 여럿을 편집할 수 있는 에이전트가 있습니다. VS Code (OSS)의 Agent-Native 버전에 Copilot이 포함됐는지는 확인할 수 없었습니다."
+      "h": "2fdce071550e",
+      "t": "Cursor와 Zed에는 프로젝트를 읽고 여러 파일을 수정할 수 있는 에이전트가 있습니다. VS Code (OSS)에는 Copilot이 포함되어 있지 않습니다. Microsoft는 Copilot 백엔드 서비스를 오픈소스로 공개하지 않으며, OSS 빌드에서는 해당 서비스를 이용할 Microsoft 로그인이 제공되지 않습니다."
     },
     "cmp:cursor:row:predictions.note": {
-      "h": "4627c08e200d",
-      "t": "Cursor Tab은 다른 파일에서도 다음 편집을 추측합니다. Zed는 제공자를 고르게 합니다."
+      "h": "eb7057f91049",
+      "t": "Cursor Tab은 다른 파일에서도 다음에 수정할 부분을 예측합니다. Zed에서는 제공업체를 선택할 수 있습니다. VS Code (OSS)에는 Copilot이 없으므로 자체 편집 예측 기능도 없습니다."
     },
     "cmp:cursor:row:review-ai.note": {
-      "h": "49eb99c1ece0",
-      "t": "Cursor와 Zed는 에이전트 변경 하나를 유지하고 나머지를 버리게 합니다."
+      "h": "57ae7d1df9cf",
+      "t": "Cursor와 Zed에서는 에이전트가 만든 변경 사항 중 하나만 적용하고 나머지는 취소할 수 있습니다. VS Code (OSS)에서는 Claude Code나 Codex 같은 에이전트 확장 프로그램을 사용하면 같은 방식으로 검토할 수 있습니다."
     },
     "cmp:cursor:row:terminal.note": {
       "h": "d6636d37a356",
@@ -533,48 +437,48 @@
       "t": "셋 중 어느 것도 떠나지 않고 변경을 검토하고 커밋할 수 있습니다."
     },
     "cmp:cursor:row:debugging.note": {
-      "h": "44958a7e710a",
-      "t": "Cursor와 Zed에는 디버거가 있습니다. Open VSX는 Python 디버거를 나열하지만 VS Code (OSS)에서 디버깅은 확인할 수 없었습니다."
+      "h": "d2eab1c5d759",
+      "t": "Cursor와 Zed에는 디버거가 있습니다. Open VSX에는 Python 디버거가 등록되어 있습니다,. VS Code (OSS)에서도 언어별 디버거를 확장 프로그램으로 설치해 같은 방식으로 디버깅할 수 있습니다."
     },
     "cmp:cursor:row:vscode-extensions.note": {
       "h": "fd7a6599cf33",
       "t": "Cursor와 VS Code (OSS) 모두 Open VSX라는 열린 카탈로그에서 인기 있는 것 대부분을 얻습니다. Cursor는 Microsoft가 VS Code에 묶어 두는 것 일부의 자체 버전을 만듭니다. Zed는 실행할 수 없습니다."
     },
     "cmp:cursor:row:tests.note": {
-      "h": "b38c333f00c5",
-      "t": "Cursor에서는 무료 DotRush 확장이 C# 테스트와 결과를 나열합니다. Zed에서는 코드 옆에서 테스트를 시작합니다. VS Code (OSS)의 Agent-Native 버전이 테스트를 실행하고 디버깅할 수 있는지는 확인할 수 없었습니다."
+      "h": "79cab78d92c7",
+      "t": "Cursor에서는 무료 DotRush 확장 프로그램으로 C# 테스트와 결과를 확인할 수 있습니다. Zed에서는 코드 옆에서 테스트를 시작합니다. VS Code (OSS)에서도 같은 방식으로 테스트를 실행하고 디버깅할 수 있습니다."
     },
     "cmp:cursor:row:multi-file.note": {
-      "h": "61104179af62",
-      "t": "Zed는 검색 결과를 포함해 파일을 한 번에 여럿 편집하게 합니다. Cursor 문서는 바뀐 파일에 대해서만 이를 설명합니다."
+      "h": "6987fee99953",
+      "t": "Zed에서는 검색 결과를 포함해 여러 파일을 한 번에 수정할 수 있습니다. Cursor 문서에는 변경된 파일에 대해서만 이 기능이 설명되어 있습니다. VS Code (OSS)도 같은 방식입니다."
     },
     "cmp:cursor:row:refactoring.note": {
-      "h": "5ea55f27364f",
-      "t": "Cursor와 Zed는 심볼 이름을 프로젝트 전체에 바꾸거나 코드 블록을 함수로 바꿀 수 있습니다. 옵션은 언어에 따라 다릅니다. Cursor에서는 Red Hat 무료 Java 확장이 Java에 이를 더합니다."
+      "h": "abf48d8d4317",
+      "t": "Cursor, VS Code (OSS), Zed에서는 프로젝트 전체에서 기호 이름을 바꾸거나 코드 블록을 함수로 만들 수 있습니다. 사용할 수 있는 옵션은 언어에 따라 다릅니다. Cursor에서는 Red Hat의 무료 Java 확장 프로그램으로 Java에서도 이 기능을 사용할 수 있습니다."
     },
     "cmp:cursor:row:compare.note": {
-      "h": "b4575ee6e562",
-      "t": "Zed는 파일 둘을 비교할 수 있습니다. Cursor에서는 무료 Partial Diff 확장이 이를 합니다."
+      "h": "8b5c7d887481",
+      "t": "Zed와 VS Code (OSS)에서는 파일 두 개를 비교할 수 있습니다. Cursor에서는 무료 Partial Diff 확장 프로그램으로 같은 작업을 할 수 있습니다."
     },
     "cmp:cursor:row:checkpoints.note": {
-      "h": "4628d7ad048c",
-      "t": "Cursor는 큰 변경마다 돌아갈 수 있는 지점을 저장합니다. Zed는 에이전트 편집을 거부할 수 있지만 저장 지점 목록은 유지하지 않습니다."
+      "h": "97e854a98b0c",
+      "t": "Cursor는 큰 변경을 하기 전에 되돌아갈 수 있는 시점을 저장합니다. Zed에서는 에이전트의 편집 내용을 거부할 수 있지만 저장된 시점 목록은 유지되지 않습니다. VS Code (OSS)에는 Cursor와 같은 에이전트 체크포인트가 없습니다."
     },
     "cmp:cursor:row:plan.note": {
-      "h": "ec6796ac3714",
-      "t": "Cursor는 편집할 수 있는 계획을 쓰고 말하면 그때 만듭니다. Zed에서는 Ask 모드에서 계획을 묻고 스스로 모드를 전환합니다."
+      "h": "59f33bc7f8d4",
+      "t": "Cursor는 편집할 수 있는 계획을 작성하고, 요청하면 실행합니다. Zed에서는 Ask 모드에서 계획을 요청한 다음 직접 모드를 전환해야 합니다. VS Code (OSS)에서는 편집기 자체가 아니라 에이전트 확장 프로그램이 계획을 제공합니다."
     },
     "cmp:cursor:row:code-search.note": {
-      "h": "1eaa6593e96d",
-      "t": "Cursor와 Zed에서는 파일을 가리키지 않고 코드에 대해 물을 수 있습니다. 에이전트가 프로젝트를 대신 검색합니다."
+      "h": "e97b0c34c584",
+      "t": "Cursor와 Zed에서는 파일을 지정하지 않고도 코드에 관해 질문할 수 있습니다. 에이전트가 프로젝트에서 관련 내용을 찾아줍니다. VS Code (OSS)에서는 에이전트 확장 프로그램이 검색을 담당합니다."
     },
     "cmp:cursor:row:extensions.note": {
       "h": "7de3a0ff67b2",
       "t": "Cursor와 VS Code (OSS)는 훨씬 더 큰 Open VSX를 씁니다. Zed에는 자체 카탈로그가 있습니다."
     },
     "cmp:cursor:row:panels.note": {
-      "h": "3b3024531c92",
-      "t": "Cursor 확장은 데이터베이스 브라우저나 라이브 미리보기 같은 패널을 더할 수 있습니다. Zed 확장은 패널을 더할 수 없습니다."
+      "h": "6086cfadf3d9",
+      "t": "Cursor와 VS Code (OSS) 확장 프로그램은 데이터베이스 브라우저나 실시간 미리보기 같은 패널을 추가할 수 있습니다. Zed 확장 프로그램은 패널을 추가할 수 없습니다."
     },
     "cmp:cursor:row:shortcuts.note": {
       "h": "82d0f85c2cc0",
@@ -585,32 +489,32 @@
       "t": "Cursor Plus는 Grok Build 자체 모델 선택을 제공합니다. 새 개인 요금제에서는 Cursor 에이전트의 다른 제공자에게 월 $30 Premium에 사용량이 더 필요합니다. Cursor와 VS Code (OSS)의 제안에는 무료 Twinny 확장이 Mistral, DeepSeek, OpenRouter를 지원합니다. Zed도 여러 제공자를 지원합니다. 제공자는 사용 요금을 부과할 수 있습니다."
     },
     "cmp:cursor:row:rules.note": {
-      "h": "02f1bc3c6933",
-      "t": "Cursor와 Zed는 AGENTS.md 파일에 쓴 프로젝트 지침을 따를 수 있습니다."
+      "h": "4bcaaa54fd4b",
+      "t": "Cursor, Zed, VS Code (OSS)는 AGENTS.md 파일에 작성한 프로젝트 지침을 따를 수 있습니다."
     },
     "cmp:cursor:row:mcp.note": {
-      "h": "747dd3eb4266",
-      "t": "Cursor와 Zed는 데이터베이스나 티켓 트래커 같은 도구에 에이전트가 접근하게 하는 방법인 MCP를 지원합니다."
+      "h": "961795d0943d",
+      "t": "Cursor와 Zed는 에이전트가 데이터베이스나 티켓 추적기 같은 도구에 접근하도록 하는 방법인 MCP를 지원합니다. VS Code (OSS)도 MCP 서버 설정을 읽을 수 있으며, 에이전트는 확장 프로그램을 통해 MCP 서버에 접근합니다."
     },
     "cmp:cursor:row:agents.note": {
-      "h": "a537b335e698",
-      "t": "Cursor와 Zed는 Claude Code와 Codex를 지원합니다. Open VSX는 확장 둘 다를 나열하지만 VS Code (OSS)에서는 확인할 수 없었습니다."
+      "h": "46594bba7650",
+      "t": "Cursor와 Zed는 Claude Code와 Codex를 지원합니다. Open VSX에는 두 확장 프로그램이 모두 등록되어 있습니다,. VS Code (OSS)는 Microsoft Marketplace 대신 Open VSX에서 설치합니다."
     },
     "cmp:cursor:row:parallel.note": {
-      "h": "11c7bcdcd305",
-      "t": "Cursor와 Zed는 한 번에 에이전트 하나 이상을 실행할 수 있습니다."
+      "h": "dfe4ad7cfcc1",
+      "t": "Cursor와 Zed에서는 에이전트를 여러 개 동시에 실행할 수 있습니다. VS Code (OSS)에서는 확장 프로그램으로 에이전트를 제공하므로 여러 에이전트를 실행할 수 있습니다."
     },
     "cmp:cursor:row:merge.note": {
-      "h": "93bcdaba7637",
-      "t": "Cursor에서는 파일의 충돌 하나나 전부를 해결해 달라고 에이전트에게 물을 수 있습니다. 문서는 나란히 보기를 언급하지 않습니다. Zed는 어느 쪽이든 둘 다 가져가게 합니다."
+      "h": "af4d3ab329e0",
+      "t": "Cursor에서는 파일의 충돌 하나 또는 전체를 에이전트에게 해결해 달라고 요청할 수 있습니다. 문서에는 나란히 비교하는 화면이 언급되어 있지 않습니다. VS Code (OSS)는 결과 위에 두 버전을 표시합니다. Zed에서는 어느 한쪽이나 양쪽 모두를 적용할 수 있습니다."
     },
     "cmp:cursor:row:notebooks.note": {
-      "h": "800f25fe1504",
-      "t": "Cursor는 무료 확장으로 Jupyter 노트북을 엽니다. Open VSX는 Jupyter를 나열하지만 VS Code (OSS)에서 동작하는지는 확인할 수 없었습니다. Zed는 일반 파일에서 셀을 실행할 수 있지만 전체 노트북 편집기는 부족합니다."
+      "h": "b2c673fb608e",
+      "t": "Cursor에서는 무료 확장 프로그램으로 Jupyter 노트북을 열 수 있습니다. VS Code (OSS)에는 Jupyter 노트북 파일 편집기가 포함되어 있습니다. 셀을 실행할 수 있는지는 확인하지 못했습니다. Zed에서는 일반 파일의 셀을 실행할 수 있지만, 완전한 노트북 편집기는 없습니다."
     },
     "cmp:cursor:row:web-requests.note": {
-      "h": "c38a231fd250",
-      "t": "Cursor에는 무료 httpYac 확장이 있습니다. Open VSX도 나열하지만 VS Code (OSS)에서는 확인할 수 없었습니다. Zed의 Kulala HTTP 확장에는 별도 도구가 필요합니다."
+      "h": "d29794cee235",
+      "t": "Cursor에는 무료 httpYac 확장 프로그램이 있습니다. Open VSX에도 등록되어 있습니다,, VS Code (OSS)에서도 같은 방식으로 작동합니다. Zed의 Kulala HTTP 확장 프로그램은 별도 도구가 필요합니다."
     },
     "cmp:cursor:row:containers.note": {
       "h": "c40a0533ceaf",
@@ -629,16 +533,16 @@
       "t": "Zed에는 라이브 협업이 내장되어 있습니다. Cursor는 공개 서버가 오픈 소스 프로젝트와 시험용인 Open Collaboration Tools를 제공합니다. Coder 가이드는 code-server에서 CodeTogether 설정법을 설명합니다. 무료 세션은 최대 한 시간입니다."
     },
     "cmp:cursor:row:cloud-agents.note": {
-      "h": "1674a0d66bf7",
-      "t": "Cursor의 새 Free와 Plus 요금제는 클라우드 에이전트를 제외합니다. Zed 에이전트는 자신의 컴퓨터나 연결한 기계에서 실행됩니다. VS Code (OSS)의 Agent-Native 버전이 클라우드 에이전트를 지원하는지는 확인할 수 없었습니다."
+      "h": "75744b1f3038",
+      "t": "Cursor의 새 Free 및 Plus 요금제에는 클라우드 에이전트가 포함되지 않습니다. Zed의 에이전트는 컴퓨터 또는 연결한 다른 컴퓨터에서 실행됩니다. VS Code (OSS)에서는 확장 프로그램을 통해 에이전트를 컴퓨터에서 실행합니다. 자체 클라우드 에이전트는 없습니다."
     },
     "cmp:cursor:row:design-mode.note": {
-      "h": "2ef9999c9005",
-      "t": "Cursor에서는 사이트를 열고 바꾸려는 부분을 클릭해 변경을 설명할 수 있습니다. Zed에서는 말로 설명하거나 스크린샷을 붙여 넣습니다."
+      "h": "2bd4cf7e094a",
+      "t": "Cursor에서는 사이트를 열고 바꾸려는 부분을 클릭한 다음 변경 내용을 설명할 수 있습니다. Zed에서는 말로 설명하거나 스크린샷을 붙여 넣습니다. VS Code (OSS)에는 가리키고 설명하는 디자인 모드가 없습니다."
     },
     "cmp:cursor:row:vim.note": {
-      "h": "0909bf577c97",
-      "t": "Zed에는 Vim 모드가 내장되어 있습니다. Cursor에는 무료 확장이 있습니다. Open VSX는 Vim을 나열하지만 VS Code (OSS)에서는 확인할 수 없었습니다."
+      "h": "5e32be6dd2cc",
+      "t": "Zed에는 Vim 모드가 기본으로 포함되어 있습니다. Cursor에서는 무료 확장 프로그램을 사용할 수 있습니다. Open VSX에 Vim이 등록되어 있고,, VS Code (OSS)는 Open VSX에서 설치합니다."
     },
     "cmp:cursor:row:own-keys.note": {
       "h": "07f176df3177",
@@ -649,8 +553,8 @@
       "t": "Zed는 Ollama 같은 도구를 통해 스스로 합니다. Cursor와 VS Code (OSS)에서는 Cline이라는 무료 확장이 합니다. VS Code (OSS)에서는 이를 호스팅하는 컴퓨터를 뜻합니다. Cursor 자체 에이전트는 할 수 없습니다."
     },
     "cmp:cursor:row:ai-off.note": {
-      "h": "0b930ff462f7",
-      "t": "Zed에는 AI 도구를 숨기는 설정이 하나 있습니다. Cursor는 Tab 제안을 끌 수 있지만 전부 끄는 스위치는 하나 없습니다."
+      "h": "61da5ea5f17d",
+      "t": "Zed에는 AI 도구를 숨기는 설정이 하나 있습니다. Cursor에서는 Tab 제안을 끌 수 있지만 모든 기능을 한 번에 끄는 설정은 없습니다. VS Code (OSS)에는 Copilot이 포함되지 않아 숨길 기본 AI 기능이 없으며, 설정에서 채팅 화면을 끌 수 있습니다."
     },
     "cmp:cursor:row:browser.note": {
       "h": "995dfae8cfa0",
@@ -756,6 +660,78 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
+    "cmp:cursor:qa[0][0]": {
+      "h": "dc946fefa23b",
+      "t": "Cursor는 Grok Build와 같은 앱인가요?"
+    },
+    "cmp:cursor:qa[0][1]": {
+      "h": "88c7a235a73b",
+      "t": "네. Cursor는 2026년 11월 30일에 Grok Build가 되었습니다."
+    },
+    "cmp:cursor:qa[0][2]": {
+      "h": "4aa51c748ac1",
+      "t": "Cursor가 이제 Grok Build입니다"
+    },
+    "cmp:cursor:qa[1][0]": {
+      "h": "c33c3e8c378a",
+      "t": "Zed에서 Cursor 에이전트를 계속 사용할 수 있나요?"
+    },
+    "cmp:cursor:qa[1][1]": {
+      "h": "162cda41e15f",
+      "t": "네. Cursor 에이전트는 Claude Code, Codex와 함께 Zed의 에이전트 패널에서 실행할 수 있습니다. 이 방법으로는 Cursor의 Tab 제안을 사용할 수 없습니다."
+    },
+    "cmp:cursor:qa[1][2]": {
+      "h": "132fae682a06",
+      "t": "Zed에서 실행되는 에이전트"
+    },
+    "cmp:cursor:qa[2][0]": {
+      "h": "36beb40fb5ab",
+      "t": "다른 편집기에도 Cursor Tab 같은 기능이 있나요?"
+    },
+    "cmp:cursor:qa[2][1]": {
+      "h": "7149ec2d71ac",
+      "t": "Zed에서는 편집 예측을 제공하는 곳을 선택할 수 있습니다. VS Code (OSS)에서 다음 편집 예측 기능을 확인하지 못했습니다."
+    },
+    "cmp:cursor:qa[2][2]": {
+      "h": "da042ffe25b3",
+      "t": "Zed의 편집 예측"
+    },
+    "cmp:cursor:qa[3][0]": {
+      "h": "7a5eae97a635",
+      "t": "VS Code 확장 프로그램을 사용할 수 있나요?"
+    },
+    "cmp:cursor:qa[3][1]": {
+      "h": "2f034c6c5bfb",
+      "t": "Cursor와 VS Code (OSS)는 모두 Open VSX를 사용합니다. 가장 많이 설치된 VS Code 확장 프로그램 50개 중 36개가 여기에 등록된 것을 확인했습니다. VS Code 확장 프로그램은 자체 카탈로그가 더 작은 Zed에서 실행되지 않지만, 디버깅, Vim 모드, 실시간 공유 기능은 기본으로 제공됩니다."
+    },
+    "cmp:cursor:qa[3][2]": {
+      "h": "f595d7e37167",
+      "t": "Zed의 확장 프로그램"
+    },
+    "cmp:cursor:qa[4][0]": {
+      "h": "f950b716ba3d",
+      "t": "AI 없이 코딩할 수 있나요?"
+    },
+    "cmp:cursor:qa[4][1]": {
+      "h": "39be9ecbb75d",
+      "t": "Zed에서는 설정 하나로 AI 도구를 숨길 수 있습니다. VS Code (OSS)에 같은 기능이 있는지는 확인하지 못했습니다. Cursor에서는 제안을 끌 수 있지만 에이전트는 앱의 핵심 기능입니다."
+    },
+    "cmp:cursor:qa[4][2]": {
+      "h": "122804bec589",
+      "t": "Zed에서 AI 끄기"
+    },
+    "cmp:cursor:qa[5][0]": {
+      "h": "9822cf378e6b",
+      "t": "Cursor 설정을 그대로 가져갈 수 있나요?"
+    },
+    "cmp:cursor:qa[5][1]": {
+      "h": "b284059feb8d",
+      "t": "**대부분은 VS Code (OSS)로 옮기면 가능합니다.** 같은 Open VSX 카탈로그에서 확장 프로그램을 가져오지만 Cursor 전용 단축키와 일부 Microsoft 확장 프로그램을 대체하는 기능은 따라오지 않습니다. Zed에서는 확장 프로그램을 실행할 수 없지만 Cursor 단축키는 다시 설정할 수 있습니다."
+    },
+    "cmp:cursor:qa[5][2]": {
+      "h": "510aff26ef80",
+      "t": "Cursor에서 확장 프로그램 사용하기"
+    },
     "gr:alternatives/cursor:Cursor:Compatibility.s": {
       "h": "aa5e2824ccb1",
       "t": "이 편집기들은 소스 파일에서 바로 동작합니다. 프로젝트와 설정이 얼마나 잘 넘어오는지는 평가하지 않았습니다. 확장 지원은 기능 아래에 셉니다."
@@ -773,8 +749,8 @@
       "t": "공개 기록 없음"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "a9f767e835fd",
-      "t": "Cursor는 이제 Grok Build입니다. 이용약관 페이지를 열 수 없어 속도 시험을 게시할 수 있는지 모릅니다."
+      "h": "99703a5e9b19",
+      "t": "Cursor는 이제 Grok Build입니다. 사용하려면 로그인이 필요해 실행 시간을 측정할 수 없었습니다."
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
       "h": "51e3a01219f2",
@@ -795,22 +771,6 @@
     "gr:alternatives/cursor:VS Code (OSS):Overall.st": {
       "h": "6cd49c0652e4",
       "t": "아직 시험할 수 없음"
-    },
-    "gr:alternatives/cursor:VS Code (OSS):Compatibility.s": {
-      "h": "aa5e2824ccb1",
-      "t": "이 편집기들은 소스 파일에서 바로 동작합니다. 프로젝트와 설정이 얼마나 잘 넘어오는지는 평가하지 않았습니다. 확장 지원은 기능 아래에 셉니다."
-    },
-    "gr:alternatives/cursor:VS Code (OSS):Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
-    },
-    "gr:alternatives/cursor:Zed:Compatibility.s": {
-      "h": "aa5e2824ccb1",
-      "t": "이 편집기들은 소스 파일에서 바로 동작합니다. 프로젝트와 설정이 얼마나 잘 넘어오는지는 평가하지 않았습니다. 확장 지원은 기능 아래에 셉니다."
-    },
-    "gr:alternatives/cursor:Zed:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
     }
   }
 }

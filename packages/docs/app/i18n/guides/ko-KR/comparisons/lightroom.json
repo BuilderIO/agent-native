@@ -1,0 +1,888 @@
+{
+  "units": {
+    "alt:lightroom:lead": {
+      "h": "364c939c5984",
+      "t": "**한 번의 촬영분을 정리하고 편집하려면 darktable**을, 폴더에서 바로 사진을 보정하려면 RawTherapee를 선택하세요. LightCraft는 Lightroom과 가장 비슷하지만, 대용량 RAW 파일을 내보내는 동안 웹 앱이 충돌했습니다."
+    },
+    "alt:lightroom:overview": {
+      "h": "e47e2a8f1ea3",
+      "t": "세 앱 모두 사진을 컴퓨터에 보관할 수 있습니다. 휴대폰 편집이나 온라인 공유 앨범을 자주 이용한다면 Lightroom을 계속 사용하세요. 라이브러리를 옮기기 전에 평점, 앨범, 색상이 잘 옮겨지는지 확인하세요."
+    },
+    "alt:lightroom:orig.intro": {
+      "h": "fb862f49392f",
+      "t": "Adobe Lightroom은 간단한 휴대폰 보정부터 결혼식 사진 전체까지, 많은 사진가가 **사진을 정리하고 편집하고 보관하는** 앱입니다."
+    },
+    "alt:lightroom:orig.slides[0].alt": {
+      "h": "86a8ed973d5f",
+      "t": "Lightroom에서 오른쪽에 밝기 및 색상 슬라이더가 표시된, 해 뜰 무렵 안개 낀 보라색 황야 사진"
+    },
+    "alt:lightroom:orig.slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:lightroom:orig.slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "유럽 우주국, NASA, J. Hester(애리조나 주립대학교)"
+    },
+    "alt:lightroom:orig.slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 및 Albert Zijlstra"
+    },
+    "alt:lightroom:orig.slides[1].alt": {
+      "h": "727fb8fd4e74",
+      "t": "Lightroom에서 나란히 표시된 해 뜰 무렵 황야 사진 두 장"
+    },
+    "alt:lightroom:orig.slides[2].alt": {
+      "h": "c90402500d4a",
+      "t": "Lightroom에서 하늘에 빨간색 오버레이가 표시되고 마스크 목록이 열린 황야 사진"
+    },
+    "alt:lightroom:orig.slides[3].alt": {
+      "h": "be6a8b6f0a13",
+      "t": "Assisted Culling 컨트롤 옆에 스튜디오 인물 사진이 격자로 표시된 Lightroom 화면"
+    },
+    "alt:lightroom:orig.slides[4].alt": {
+      "h": "b702e4a10ff2",
+      "t": "데스크톱, 태블릿, 휴대폰에서 Lightroom으로 열어 둔 같은 조개 사진"
+    },
+    "alt:lightroom:orig.rev.intro": {
+      "h": "de50008f3c9a",
+      "t": "Lightroom에서는 사진 정리와 편집을 한곳에서 할 수 있습니다. 촬영분을 살펴보고 마음에 드는 사진에 별점을 매긴 뒤, 한 사진의 밝기를 조정하고 그 느낌을 나머지 사진에도 적용하세요."
+    },
+    "alt:lightroom:orig.rev.good[0]": {
+      "h": "a7d2b211133b",
+      "t": "**사진을 여러 기기에서 이어서 볼 수 있습니다.** 집에 가는 길에 휴대폰으로 가장 좋은 사진에 별점을 매기고 노트북에서 편집하세요."
+    },
+    "alt:lightroom:orig.rev.good[1]": {
+      "h": "c4a9bb793e95",
+      "t": "**선택 기능이 번거로운 작업을 대신합니다.** Adobe에 따르면 Lightroom은 하늘이나 사람, 머리카락만 찾아낼 수 있어, 뒤쪽 벽을 밝히지 않고 얼굴만 밝게 보정할 수 있습니다."
+    },
+    "alt:lightroom:orig.rev.good[2]": {
+      "h": "3c0618a917fa",
+      "t": "**노이즈 제거 기능으로 오래된 저조도 사진을 살릴 수 있습니다.** 한 사진가는 몇 년 전에 촬영한 RAW 사진의 거친 입자를 줄이는 데 이 기능을 사용합니다."
+    },
+    "alt:lightroom:orig.rev.bad[0]": {
+      "h": "fbc0c6a95998",
+      "t": "**촬영하지 않는 기간에도 요금이 나갑니다.** Adobe의 미국 연간 요금제는 1년에 몇 번만 편집하더라도 월 $11.99입니다."
+    },
+    "alt:lightroom:orig.rev.bad[1]": {
+      "h": "7855f2726543",
+      "t": "**충돌로 편집 내용이 사라질 수 있습니다.** 일부 Mac 사용자는 Lightroom이 충돌하면서 변경 사항을 잃었다고 합니다."
+    },
+    "alt:lightroom:orig.rev.bad[2]": {
+      "h": "46829ea484ff",
+      "t": "**일부 작업은 Lightroom Classic에 남습니다.** Adobe의 이전 안내에 따르면 Lightroom으로 옮길 때 폴더 구조, 편집 기록, 스마트 컬렉션은 가져오지 못합니다."
+    },
+    "alt:lightroom:orig.rev.q[0].text": {
+      "h": "cc277fbdf9ef",
+      "t": "몇 년 전에 촬영한 RAW 사진에도 오늘의 Lightroom 노이즈 제거를 적용할 수 있습니다."
+    },
+    "alt:lightroom:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:lightroom:orig.rev.link": {
+      "h": "fbe68b1f7a2a",
+      "t": "Adobe Lightroom 방문하기"
+    },
+    "alt:lightroom:orig.rev.qa[0].q": {
+      "h": "2764a3b2e875",
+      "t": "Lightroom과 Lightroom Classic은 어떻게 다른가요?"
+    },
+    "alt:lightroom:orig.rev.qa[0].a": {
+      "h": "74a49f7712a4",
+      "t": "**Lightroom은 사진을 온라인에 보관해 여러 기기에서 편집할 수 있고, Classic은 카탈로그를 컴퓨터에 보관합니다.** Adobe의 Lightroom 요금제에는 두 앱이 모두 포함됩니다."
+    },
+    "alt:lightroom:orig.rev.qa[0].sources[0]": {
+      "h": "fd6407f706b0",
+      "t": "Adobe의 Lightroom 페이지"
+    },
+    "alt:lightroom:orig.rev.qa[0].sources[1]": {
+      "h": "71045e245eb3",
+      "t": "Lightroom 요금제 및 가격"
+    },
+    "alt:lightroom:orig.rev.qa[1].q": {
+      "h": "1bad44387028",
+      "t": "사진을 업로드하지 않고 Lightroom을 사용할 수 있나요?"
+    },
+    "alt:lightroom:orig.rev.qa[1].a": {
+      "h": "7ac3dd455c89",
+      "t": "**네, 컴퓨터의 로컬 보기에서 폴더를 업로드하지 않고 편집할 수 있습니다.** 무료 사용 기간이 끝난 뒤에는 요금제가 필요합니다."
+    },
+    "alt:lightroom:orig.rev.qa[1].sources[0]": {
+      "h": "e86bdaa3c08a",
+      "t": "폴더에서 사진을 여는 방법에 관한 Adobe 안내"
+    },
+    "alt:lightroom:orig.rev.qa[1].sources[1]": {
+      "h": "a888b20490a3",
+      "t": "Mac App Store의 Lightroom"
+    },
+    "alt:lightroom:orig.rev.qa[2].q": {
+      "h": "8d7d601c9c55",
+      "t": "휴대폰에서 Lightroom을 무료로 사용할 수 있나요?"
+    },
+    "alt:lightroom:orig.rev.qa[2].a": {
+      "h": "589ae39b1ea7",
+      "t": "**네, 기본 편집 기능은 무료입니다.** 앱은 무료로 다운로드할 수 있으며, 일부 도구와 추가 저장 공간을 이용하려면 유료 요금제가 필요합니다."
+    },
+    "alt:lightroom:orig.rev.qa[2].sources[0]": {
+      "h": "b12ae26d25b3",
+      "t": "App Store의 Lightroom"
+    },
+    "alt:lightroom:app:darktable.intro": {
+      "h": "7c472b271d91",
+      "t": "darktable은 **촬영분 전체를 세밀하게 제어하고 싶은** 사진가를 위한 무료 오픈 소스 정리 및 RAW 편집 앱입니다. 익히는 데 시간이 걸릴 수 있습니다."
+    },
+    "alt:lightroom:app:darktable.slides[0].alt": {
+      "h": "bd303dda5a1e",
+      "t": "darktable에서 해 뜰 무렵 안개 낀 황야 사진. 경계선이 사진 위를 앞뒤로 움직이며, 왼쪽에는 더 어두운 모습이, 오른쪽에는 더 밝은 모습이 표시됩니다."
+    },
+    "alt:lightroom:app:darktable.slides[0].clip.alt": {
+      "h": "bd303dda5a1e",
+      "t": "darktable에서 해 뜰 무렵 안개 낀 황야 사진. 경계선이 사진 위를 앞뒤로 움직이며, 왼쪽에는 더 어두운 모습이, 오른쪽에는 더 밝은 모습이 표시됩니다."
+    },
+    "alt:lightroom:app:darktable.slides[1].alt": {
+      "h": "a48c16d13627",
+      "t": "darktable에서 하늘에 노란색 오버레이가 표시되고 오른쪽에 마스크 패널이 열린 황야 사진"
+    },
+    "alt:lightroom:app:darktable.slides[1].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:lightroom:app:darktable.slides[1].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "유럽 우주국, NASA, J. Hester(애리조나 주립대학교)"
+    },
+    "alt:lightroom:app:darktable.slides[1].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 및 Albert Zijlstra"
+    },
+    "alt:lightroom:app:darktable.slides[2].alt": {
+      "h": "475309da4d64",
+      "t": "darktable 격자에 사진 7장이 표시되고 각 사진 아래에 별점이 있습니다"
+    },
+    "alt:lightroom:app:darktable.slides[2].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:lightroom:app:darktable.slides[2].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "유럽 우주국, NASA, J. Hester(애리조나 주립대학교)"
+    },
+    "alt:lightroom:app:darktable.slides[2].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 및 Albert Zijlstra"
+    },
+    "alt:lightroom:app:darktable.rev.intro": {
+      "h": "fb757851276f",
+      "t": "Mac, Windows, Linux에서 darktable은 로컬 라이브러리를 관리하고 편집 내용을 원본 사진과 함께 저장합니다. 사진과 함께 용량이 작은 XMP 파일도 백업하세요."
+    },
+    "alt:lightroom:app:darktable.rev.good[0]": {
+      "h": "0c913d1275db",
+      "t": "**테스트한 카메라 파일을 모두 처리했습니다.** 모든 RAW 사진을 열어 전체 크기로 내보낼 수 있었고, 프로젝트도 일 년에 여러 차례 업데이트를 배포하고 있습니다."
+    },
+    "alt:lightroom:app:darktable.rev.good[1]": {
+      "h": "f1ecab101ce4",
+      "t": "**원본은 그대로 보존됩니다.** XMP 파일에는 편집 내용뿐 아니라 평점과 태그도 저장됩니다."
+    },
+    "alt:lightroom:app:darktable.rev.good[2]": {
+      "h": "6c67d82c0fe1",
+      "t": "**일상적인 작업에 필요한 기능을 갖췄습니다.** 설명서에는 별점, 자동으로 채워지는 앨범, 사진 나란히 비교하기, 촬영분 전체에 편집 내용 복사하기, HDR, 인쇄 기능이 소개되어 있습니다."
+    },
+    "alt:lightroom:app:darktable.rev.bad[0]": {
+      "h": "367a3c27adb0",
+      "t": "**확인한 Mac 다운로드에는 개발자 서명이 없었습니다.** 제작자 사이트에서만 다운로드하고, macOS에서 실행을 차단하면 설치 안내를 확인하세요."
+    },
+    "alt:lightroom:app:darktable.rev.bad[1]": {
+      "h": "ee7166702b97",
+      "t": "**편집을 마친 촬영분부터 사용해 보세요.** 도구가 많고 이름도 익숙하지 않아 첫 주에는 작업 속도가 느려질 수 있습니다."
+    },
+    "alt:lightroom:app:darktable.rev.bad[2]": {
+      "h": "9e843d19dd08",
+      "t": "**AI 도구는 설정이 필요합니다.** 피사체 선택, 노이즈 감소, 사진 확대 등 각 작업에 모델을 다운로드해야 하며, 하늘이나 피사체를 바로 선택하는 전용 버튼은 없습니다."
+    },
+    "alt:lightroom:app:darktable.rev.bad[3]": {
+      "h": "014030289380",
+      "t": "**휴대폰 앱이나 온라인 저장 공간은 없습니다.** 다른 컴퓨터에서도 사용하려면 폴더를 직접 동기화해야 합니다."
+    },
+    "alt:lightroom:app:darktable.rev.qa[0].q": {
+      "h": "ed4420b5ec7b",
+      "t": "Lightroom 편집 내용을 darktable에서 열 수 있나요?"
+    },
+    "alt:lightroom:app:darktable.rev.qa[0].a": {
+      "h": "8040b1c3d40c",
+      "t": "**사진 옆에 Lightroom의 XMP 파일이 저장되어 있으면 일부 내용을 가져올 수 있습니다.** 제작자에 따르면 darktable은 평점, 라벨, 태그와 노출 및 자르기 같은 편집 내용을 읽을 수 있지만 결과가 다르게 보일 수 있습니다."
+    },
+    "alt:lightroom:app:darktable.rev.qa[0].sources[0]": {
+      "h": "814fbfa5bc1d",
+      "t": "다른 앱의 사이드카 파일 가져오기에 관한 darktable 설명서"
+    },
+    "alt:lightroom:app:darktable.rev.qa[1].q": {
+      "h": "5839ffbe2beb",
+      "t": "darktable에서 RAW 사진이 똑같이 보이나요?"
+    },
+    "alt:lightroom:app:darktable.rev.qa[1].a": {
+      "h": "000342ac0886",
+      "t": "**먼저 밝기를 조정해야 할 수 있습니다.** 대부분의 사진이 카메라 미리보기보다 어둡게 보여서, 촬영분 전체에 편집 내용을 복사하기 전에 한 장을 확인하세요."
+    },
+    "alt:lightroom:app:darktable.rev.qa[1].sources[0]": {
+      "h": "fe1cea5e56c3",
+      "t": "RAW 사진 출처"
+    },
+    "alt:lightroom:app:darktable.rev.qa[2].q": {
+      "h": "206223cd7426",
+      "t": "darktable에서 하늘이나 사람을 자동으로 선택할 수 있나요?"
+    },
+    "alt:lightroom:app:darktable.rev.qa[2].a": {
+      "h": "47331b21023f",
+      "t": "**네, AI를 활성화하고 모델을 다운로드한 다음 하늘이나 사람을 클릭하면 윤곽을 선택할 수 있습니다.** 이 방식으로 머리카락, 피부, 치아만 따로 선택할 수는 없습니다."
+    },
+    "alt:lightroom:app:darktable.rev.qa[2].sources[0]": {
+      "h": "f02509977e7d",
+      "t": "darktable AI 마스킹 페이지"
+    },
+    "alt:lightroom:app:darktable.rev.qa[2].sources[1]": {
+      "h": "1679e712d2a4",
+      "t": "darktable의 AI 기능 개요"
+    },
+    "alt:lightroom:app:darktable.rev.qa[3].q": {
+      "h": "cb93b4a5b0a6",
+      "t": "macOS에서 차단할 때 Mac에서 darktable을 어떻게 열 수 있나요?"
+    },
+    "alt:lightroom:app:darktable.rev.qa[3].a": {
+      "h": "3ff44c35d282",
+      "t": "제작진은 **시스템 설정을 열고, 개인정보 보호 및 보안으로 이동한 다음, 아래로 스크롤해 보안 항목에서 darktable을 허용하라고 안내합니다.** 2026년 12월 24일에 Mac용 5.8.0 다운로드를 확인했으며, 개발자 서명이 없었습니다. 제작진의 공식 사이트에서만 다운로드하세요."
+    },
+    "alt:lightroom:app:darktable.rev.qa[3].sources[0]": {
+      "h": "b0e11e2c01c4",
+      "t": "darktable 설치 페이지"
+    },
+    "alt:lightroom:app:darktable.rev.qa[4].q": {
+      "h": "1234e95fb3ee",
+      "t": "darktable은 유료인가요, 계정이 필요한가요?"
+    },
+    "alt:lightroom:app:darktable.rev.qa[4].a": {
+      "h": "9de584097f51",
+      "t": "**아니요.** 제작진의 사이트에서 Mac, Windows 또는 Linux용으로 무료 다운로드할 수 있으며, 라이브러리 데이터베이스는 사용자 컴퓨터에 저장됩니다. "
+    },
+    "alt:lightroom:app:darktable.rev.qa[4].sources[0]": {
+      "h": "b0e11e2c01c4",
+      "t": "darktable 설치 페이지"
+    },
+    "alt:lightroom:app:darktable.rev.qa[4].sources[1]": {
+      "h": "0869fb48b2d3",
+      "t": "여러 컴퓨터에서 사용하는 방법에 관한 darktable 설명서"
+    },
+    "alt:lightroom:app:lightcraft.intro": {
+      "h": "63b40f2662c6",
+      "t": "LightCraft는 Lightroom 사용자가 익숙하게 느낄 위치에 필름 스트립과 편집 슬라이더를 배치합니다. **대용량 RAW 내보내기 중 웹 앱이 충돌해 다운로드가 중단되었습니다.** 다만 편집 내용은 유지되었습니다."
+    },
+    "alt:lightroom:app:lightcraft.slides[0].alt": {
+      "h": "939bdff5231e",
+      "t": "오른쪽에 밝기 및 색상 슬라이더가 있는 LightCraft의 안개 낀 황야"
+    },
+    "alt:lightroom:app:lightcraft.slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:lightroom:app:lightcraft.slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "유럽우주국, NASA, J. Hester(애리조나 주립대학교)"
+    },
+    "alt:lightroom:app:lightcraft.slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 및 Albert Zijlstra"
+    },
+    "alt:lightroom:app:lightcraft.slides[1].alt": {
+      "h": "74cc23636793",
+      "t": "LightCraft에서 나란히 표시한 황야의 일출 사진 두 장. 각 사진 아래에 별점이 보임"
+    },
+    "alt:lightroom:app:lightcraft.slides[2].alt": {
+      "h": "bc8fb765869e",
+      "t": "LightCraft의 바닷가 풍경. 흰 등대와 나무집, 바람에 휘어진 나무가 보입니다. 그라데이션이 사진 아래로 이동하며 하늘부터 울타리까지 어둡게 만든 뒤 다시 위로 올라갑니다."
+    },
+    "alt:lightroom:app:lightcraft.slides[2].clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "LightCraft의 바닷가 풍경. 흰 등대와 나무집, 바람에 휘어진 나무가 보입니다. 그라데이션이 사진 아래로 이동하며 하늘부터 울타리까지 어둡게 만든 뒤 다시 위로 올라갑니다."
+    },
+    "alt:lightroom:app:lightcraft.slides[3].alt": {
+      "h": "e0cd53414bd6",
+      "t": "내장된 LC01347 샘플 풍경을 연 LightCraft. 노출 슬라이더를 0.00에서 +2.34로 끌면 이미지가 밝아지고 히스토그램이 오른쪽으로 이동합니다. 슬라이더를 두 번 클릭하면 노출이 0.00으로 초기화됩니다."
+    },
+    "alt:lightroom:app:lightcraft.slides[3].clip.alt": {
+      "h": "e0cd53414bd6",
+      "t": "내장된 LC01347 샘플 풍경을 연 LightCraft. 노출 슬라이더를 0.00에서 +2.34로 끌면 이미지가 밝아지고 히스토그램이 오른쪽으로 이동합니다. 슬라이더를 두 번 클릭하면 노출이 0.00으로 초기화됩니다."
+    },
+    "alt:lightroom:app:lightcraft.rev.intro": {
+      "h": "758ad6c649b3",
+      "t": "Mac용 LightCraft에서는 앱을 나가지 않고도 사진 두 장을 비교한 뒤 밝기를 조정할 수 있습니다. 사진 전체를 라이브러리로 옮기기 전에 색상을 꼼꼼히 확인하세요."
+    },
+    "alt:lightroom:app:lightcraft.rev.good[0]": {
+      "h": "071f8a027924",
+      "t": "**데스크톱 앱에서는 Classic 카탈로그를 가져올 수 있습니다.** 제작진은 등급, 플래그, 컬렉션, 여러 편집 내용이 가져와진다고 안내합니다. 웹 앱에서는 카탈로그를 가져오거나 프리셋 파일을 선택할 수 없었습니다."
+    },
+    "alt:lightroom:app:lightcraft.rev.good[1]": {
+      "h": "f13f660c42d8",
+      "t": "**원본은 그대로 보관됩니다.** LightCraft 제작진에 따르면 데스크톱 앱은 변경 사항을 컴퓨터에 별도로 저장합니다."
+    },
+    "alt:lightroom:app:lightcraft.rev.good[2]": {
+      "h": "004af33b43a6",
+      "t": "**사진을 나란히 비교하세요.** Mac용 LightCraft에서는 두 사진에 등급을 매기고 마음에 드는 사진에 플래그를 표시할 수 있었습니다."
+    },
+    "alt:lightroom:app:lightcraft.rev.bad[0]": {
+      "h": "38963ac4b612",
+      "t": "**촬영을 맡기기 전에 내보내기를 시험해 보세요.** 웹 앱은 대용량 RAW 사진을 한 장씩 내보낼 때와 일괄 내보낼 때 모두 충돌했습니다."
+    },
+    "alt:lightroom:app:lightcraft.rev.bad[1]": {
+      "h": "320c41e37549",
+      "t": "**전환하기 전에 RAW 색상을 비교하세요.** PHLEARN과 Manuel Rossi는 모두 이전 버전에서 Lightroom보다 색감이 밋밋했다고 평가했습니다."
+    },
+    "alt:lightroom:app:lightcraft.rev.bad[2]": {
+      "h": "bdac523f4258",
+      "t": "**자동 마스크를 확인하세요.** 호수 사진에서 Sky가 산 일부까지 포함해, 더 세밀하게 조정하려면 그라데이션을 직접 그려야 합니다."
+    },
+    "alt:lightroom:app:lightcraft.rev.bad[3]": {
+      "h": "d70ad85c9cfa",
+      "t": "**백업을 보관하세요.** 제작진은 알파 소프트웨어라고 안내하며, 온라인에 사본을 따로 보관하지 않습니다."
+    },
+    "alt:lightroom:app:lightcraft.rev.q[0].text": {
+      "h": "86bfc202cfee",
+      "t": "마스킹을 해보기 전에는 LightCraft가 멋지다고 생각했어요. 정말 형편없었어요."
+    },
+    "alt:lightroom:app:lightcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:lightroom:app:lightcraft.rev.clip.alt": {
+      "h": "353ac53682c5",
+      "t": "텍사스 들판의 말 네 마리가 보이는 LightCraft 사진 편집기. 온도 슬라이더가 차가운 파란색에서 따뜻한 색으로 이동했다가 다시 돌아옵니다."
+    },
+    "alt:lightroom:app:lightcraft.rev.qa[0].q": {
+      "h": "c71563a4f26a",
+      "t": "LightCraft는 제 카메라와 호환되나요?"
+    },
+    "alt:lightroom:app:lightcraft.rev.qa[0].a": {
+      "h": "5f6a6e675a72",
+      "t": "**카메라로 찍은 사진을 전체 크기로 내보내 보세요.** Mac 앱에서는 Canon 파일이 열렸지만, 웹 앱은 일부 고해상도 사진에서 충돌했습니다.\n\nLightCraft는 Nikon High Efficiency 파일, 일부 Nikon 모델의 비압축 파일, Olympus 및 OM System의 압축 파일을 미리 보기만 지원한다고 안내합니다."
+    },
+    "alt:lightroom:app:lightcraft.rev.qa[0].sources[0]": {
+      "h": "5b00265a51e3",
+      "t": "LightCraft 카메라 안내"
+    },
+    "alt:lightroom:app:lightcraft.rev.qa[1].q": {
+      "h": "2904c8810c7b",
+      "t": "카탈로그를 가져오면 Lightroom의 내용이 바뀌나요?"
+    },
+    "alt:lightroom:app:lightcraft.rev.qa[1].a": {
+      "h": "616ecc6d13ca",
+      "t": "LightCraft 데스크톱 안내서에 따르면 Classic 카탈로그는 변경 없이 읽으며 사진은 원래 위치에 그대로 둡니다. **스마트 컬렉션은 일반 앨범으로 바뀌며** 자동 업데이트되지 않습니다."
+    },
+    "alt:lightroom:app:lightcraft.rev.qa[1].sources[0]": {
+      "h": "2de86659fad2",
+      "t": "Lightroom Classic에서 LightCraft로 가져오는 항목"
+    },
+    "alt:lightroom:app:lightcraft.rev.qa[2].q": {
+      "h": "d5cdc5a2d943",
+      "t": "Lightroom 프리셋이 LightCraft에서도 제대로 보이나요?"
+    },
+    "alt:lightroom:app:lightcraft.rev.qa[2].a": {
+      "h": "1e9f3f394d4a",
+      "t": "**익숙한 사진으로 결과를 확인하세요.** LightCraft 데스크톱 앱에서는 프리셋 파일을 가져올 수 있지만, 사진작가 Manuel Rossi는 슬라이더 값이 같아도 어두운 사진이 회색빛에 뿌연 느낌으로 보였다고 평가했습니다."
+    },
+    "alt:lightroom:app:lightcraft.rev.qa[2].sources[0]": {
+      "h": "9cb1796e50a6",
+      "t": "사진작가의 나란히 비교한 테스트"
+    },
+    "alt:lightroom:app:lightcraft.rev.qa[3].q": {
+      "h": "a59e6d045932",
+      "t": "LightCraft에서 인쇄할 수 있나요?"
+    },
+    "alt:lightroom:app:lightcraft.rev.qa[3].a": {
+      "h": "ff311d50c123",
+      "t": "LightCraft 제작진에 따르면 **데스크톱 앱에서 인쇄 레이아웃을 PDF로 저장할 수 있습니다.** PDF를 다른 앱에서 열어 인쇄하세요."
+    },
+    "alt:lightroom:app:lightcraft.rev.qa[3].sources[0]": {
+      "h": "c6e1f5e663d1",
+      "t": "LightCraft 기능 목록"
+    },
+    "alt:lightroom:app:rawtherapee.intro": {
+      "h": "a8b57d898e04",
+      "t": "RawTherapee는 **카탈로그보다 폴더를 선호하는** 사진작가를 위한 무료 RAW 편집기입니다. Lightroom 라이브러리는 테스트하지 않았습니다."
+    },
+    "alt:lightroom:app:rawtherapee.rev.intro": {
+      "h": "16a8ca6325d8",
+      "t": "RawTherapee는 Mac, Windows, Linux에서 실행됩니다. 제작진은 사진 현상에 중점을 두며 정리, 인쇄, 업로드는 다른 앱에 맡깁니다."
+    },
+    "alt:lightroom:app:rawtherapee.rev.good[0]": {
+      "h": "43aaa11f4337",
+      "t": "**바로 폴더를 열 수 있습니다.** 다시 만들 카탈로그가 없으며, GNU General Public License 버전 3에 따라 공개된 오픈 소스 소프트웨어입니다."
+    },
+    "alt:lightroom:app:rawtherapee.rev.good[1]": {
+      "h": "26fc1ac81d2e",
+      "t": "**RAW 현상에 집중한 앱입니다.** RAW 파일을 사진으로 만드는 과정을 세밀하게 조정할 수 있으며, 기본적으로 열리지 않는 일부 카메라 모델도 추가로 지원합니다."
+    },
+    "alt:lightroom:app:rawtherapee.rev.good[2]": {
+      "h": "699e08c36061",
+      "t": "**촬영한 사진에 보정을 한 번에 적용하세요.** 노출 변경을 여러 사진에 붙여 넣고 전체 크기의 JPEG로 내보냈습니다."
+    },
+    "alt:lightroom:app:rawtherapee.rev.bad[0]": {
+      "h": "e25e1092cc66",
+      "t": "**RawTherapee는 Lightroom처럼 카탈로그를 관리하지 않습니다.** 사진에 별점을 매길 수는 있지만, darktable은 컴퓨터에 컬렉션이 포함된 라이브러리 데이터베이스도 저장합니다."
+    },
+    "alt:lightroom:app:rawtherapee.rev.bad[1]": {
+      "h": "ae2e0a0ff074",
+      "t": "**인쇄와 업로드 기능은 포함되어 있지 않습니다.** 완성된 사진을 내보낸 뒤 다른 앱에서 인쇄하거나 공유하세요."
+    },
+    "alt:lightroom:app:rawtherapee.rev.bad[2]": {
+      "h": "efbd7bb66775",
+      "t": "**사용법을 익힐 시간을 마련하세요.** 제작진은 배우려는 의지가 있고 설명서를 읽을 준비가 된 사용자를 대상으로 합니다. 중요한 촬영에 사용하기 전에 익숙해지는 데 시간을 들이세요."
+    },
+    "alt:lightroom:app:rawtherapee.rev.q[0].text": {
+      "h": "f859e2c46213",
+      "t": "RawTherapee를 정말 많이 썼지만, 노이즈 제거가 훨씬 좋아서 Lightroom으로 바꿨어요."
+    },
+    "alt:lightroom:app:rawtherapee.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:lightroom:app:rawtherapee.rev.qa[0].q": {
+      "h": "b558d62c4a83",
+      "t": "RawTherapee는 darktable과 어떻게 다른가요?"
+    },
+    "alt:lightroom:app:rawtherapee.rev.qa[0].a": {
+      "h": "b8055d4a1ef7",
+      "t": "**darktable은 라이브러리를 관리하고 RawTherapee는 폴더를 엽니다.** darktable은 사진과 함께 XMP 파일에 등급, 태그, 편집 내용도 저장합니다."
+    },
+    "alt:lightroom:app:rawtherapee.rev.qa[0].sources[0]": {
+      "h": "317aa2896496",
+      "t": "RawTherapee GitHub 페이지"
+    },
+    "alt:lightroom:app:rawtherapee.rev.qa[0].sources[1]": {
+      "h": "3217de0029f2",
+      "t": "RAW 사진 테스트"
+    },
+    "alt:lightroom:app:rawtherapee.rev.qa[1].q": {
+      "h": "a7ba9d110ea3",
+      "t": "Lightroom 카탈로그와 편집 내용이 RawTherapee에서 열리나요?"
+    },
+    "alt:lightroom:app:rawtherapee.rev.qa[1].a": {
+      "h": "5f13e9f9d64d",
+      "t": "**둘 중 어느 것도 가져올 수 있는 방법을 확인하지 못했습니다.** 프로젝트는 RAW 현상을 설명하지만 Lightroom 카탈로그나 XMP 가져오기는 안내하지 않습니다. 완성된 사진과 결과가 일치할 때까지 라이브러리를 보관하세요."
+    },
+    "alt:lightroom:app:rawtherapee.rev.qa[1].sources[0]": {
+      "h": "317aa2896496",
+      "t": "RawTherapee GitHub 페이지"
+    },
+    "alt:lightroom:app:rawtherapee.rev.qa[2].q": {
+      "h": "b691a085b343",
+      "t": "RawTherapee는 제 카메라와 호환되나요?"
+    },
+    "alt:lightroom:app:rawtherapee.rev.qa[2].a": {
+      "h": "1ff2ac1a31ae",
+      "t": "**먼저 카메라로 찍은 RAW 파일 몇 개를 시험해 보세요.** 제작진은 다양한 카메라를 지원한다고 안내하며, 파일을 열 때 추가 설정이 필요한 일부 카메라도 포함됩니다."
+    },
+    "alt:lightroom:app:rawtherapee.rev.qa[2].sources[0]": {
+      "h": "317aa2896496",
+      "t": "RawTherapee의 GitHub 페이지"
+    },
+    "alt:lightroom:out:darktable.action": {
+      "h": "b2b07d0199b6",
+      "t": "darktable 방문"
+    },
+    "alt:lightroom:out:rawtherapee.action": {
+      "h": "f56d13121c5c",
+      "t": "RawTherapee 방문"
+    },
+    "alt:lightroom:compat.heading": {
+      "h": "35023b46e7df",
+      "t": "Lightroom 라이브러리를 열 수 있나요?"
+    },
+    "alt:lightroom:compat.body": {
+      "h": "254d6b3dc2b6",
+      "t": "나머지를 옮기기 전에 사진 한 장을 원본 크기로 내보내세요. 피부 톤과 밝은 하늘을 완성된 버전과 비교해 보세요. Lightroom 프리셋 값이 같아도 LightCraft에서는 색이 다르게 표현될 수 있습니다."
+    },
+    "alt:lightroom:compat.evidence": {
+      "h": "0c2a1dda8e8d",
+      "t": "다른 앱의 사이드카 파일을 가져오는 방법에 대한 darktable 설명서"
+    },
+    "alt:lightroom:compat.table.takeaway": {
+      "h": "33c8ff8a24aa",
+      "t": "**먼저 완성된 촬영본을 옮기고**, 복사본이 일치할 때까지 Lightroom 라이브러리를 보관하세요."
+    },
+    "alt:lightroom:compat.table.caption": {
+      "h": "2a1d37db23f6",
+      "t": "카탈로그와 XMP 읽기 기능은 제작자 문서를 바탕으로 정리했으며 직접 테스트하지 않았습니다. RAW 결과는 직접 확인했습니다. Nikon, Olympus 및 OM System 파일 중 일부는 LightCraft에서 미리 보기로만 열립니다."
+    },
+    "alt:lightroom:compat.table.col[0]": {
+      "h": "40e61e1c37af",
+      "t": "가져올 Lightroom 카탈로그 / XMP"
+    },
+    "alt:lightroom:compat.table.col[1]": {
+      "h": "97f811842445",
+      "t": "RAW 파일"
+    },
+    "alt:lightroom:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 결과"
+    },
+    "alt:lightroom:compat.table.row[0].c[0]": {
+      "h": "3593373f7973",
+      "t": "XMP 사이드카 파일 읽기"
+    },
+    "alt:lightroom:compat.table.row[0].c[1]": {
+      "h": "b7cb3c9f789d",
+      "t": "20장 중 20장 열림"
+    },
+    "alt:lightroom:compat.table.row[0].c[2]": {
+      "h": "ec3c58572c48",
+      "t": "20장 모두 원본 크기로 내보냈습니다. XMP에는 등급, 라벨, 태그, 노출 및 자르기 정보가 담기지만 Classic 카탈로그는 열리지 않습니다. +0.7 대신 +0.5로 설정했을 때 20장 중 19장이 미리 보기보다 어둡게 보였고(한 장은 훨씬 어두웠습니다), 두 장은 색감이 더 차가웠습니다."
+    },
+    "alt:lightroom:compat.table.row[1].c[0]": {
+      "h": "470e7dfc7529",
+      "t": "데스크톱 앱에서 Classic 카탈로그 가져오기"
+    },
+    "alt:lightroom:compat.table.row[1].c[1]": {
+      "h": "03503d5da6ad",
+      "t": "큰 파일은 웹 버전에서 충돌 발생"
+    },
+    "alt:lightroom:compat.table.row[1].c[2]": {
+      "h": "d498bf0c6980",
+      "t": "스마트 컬렉션은 일반 앨범으로 바뀝니다. 웹 앱(0.23.0)에서는 최대 42 MP인 개별 사진 다섯 장 모두 원본 크기로 내보냈지만, 45~60 MP 사진 네 장은 모두 충돌이 발생했습니다. 42 MP 사진이 포함된 일괄 내보내기도 8회 중 6회 충돌했습니다."
+    },
+    "alt:lightroom:compat.table.row[2].c[0]": {
+      "h": "e5326f9e8e28",
+      "t": "카탈로그 이전 여부 미확인"
+    },
+    "alt:lightroom:compat.table.row[2].c[1]": {
+      "h": "b7cb3c9f789d",
+      "t": "20장 중 20장 열림"
+    },
+    "alt:lightroom:compat.table.row[2].c[2]": {
+      "h": "29f9de769d99",
+      "t": "RawTherapee에서 폴더의 RAW 사진 20장을 열고 노출을 조정한 뒤, 20장 모두 원본 크기의 JPEG로 내보냈습니다. 카탈로그와 편집 내용 이전은 테스트하지 않았습니다."
+    },
+    "alt:lightroom:cred[0].text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:lightroom:cred[1].text": {
+      "h": "94d6a11f3fd4",
+      "t": "유럽우주국, NASA, J. Hester(애리조나 주립대학교)"
+    },
+    "alt:lightroom:cred[2].text": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 및 Albert Zijlstra"
+    },
+    "alt:lightroom:cred[3].text": {
+      "h": "c85389da36bd",
+      "t": "비교 이미지는 LightCraft Mac 앱의 화면입니다."
+    },
+    "cmp:lightroom:gridIntro": {
+      "h": "a198888ad618",
+      "t": "Lightroom, LightCraft, darktable은 한 컴퓨터에서 하는 일상적인 작업을 지원합니다. 등급 지정, 앨범 관리, 사진 비교, 직접 그리는 마스크, 촬영본 전체에 편집 내용 복사하기가 가능합니다. **휴대폰에서도 편집하려면 Lightroom이 더 앞섭니다.** 온라인으로 앨범을 공유하거나 사람의 머리카락이나 피부를 자동으로 골라내고 싶을 때도 그렇습니다. LightCraft와 darktable은 계정 없이 사용할 수 있고 Linux에서도 실행됩니다. darktable은 더 오래 개발되어 왔으며 익히는 데 시간이 더 걸립니다. LightCraft의 기능 등급은 데스크톱 앱을 기준으로 합니다. 웹 버전에서는 일부 기능만 확인했습니다. 큰 RAW 파일을 내보낼 때 웹 버전에서 충돌이 발생해 Get이 일시 중지되었습니다. RawTherapee는 카탈로그 없이 사진 폴더를 현상하는 데 적합합니다."
+    },
+    "cmp:lightroom:takeaway": {
+      "h": "23ff99b651c2",
+      "t": "한 컴퓨터에서 사진을 정리하고 편집한다면 좋습니다. darktable은 오랜 기간 꾸준히 개발되어 깊이 있는 제어 기능을 제공하고, LightCraft는 바로 익숙하게 사용할 수 있습니다. 두 앱 모두 무료이며 사진을 내 컴퓨터에 보관합니다. 이미 작업을 마친 촬영본의 복사본으로 시작하고 백업을 유지하세요. 결과를 믿을 수 있을 때까지 기존 라이브러리는 그대로 두세요. LightCraft로 전환하기 전에 원본 크기로 내보내 보세요. 42메가픽셀 RAW 사진이 포함된 일괄 내보내기는 8회 중 6회 충돌했고, 45메가픽셀 이상의 단일 RAW 사진은 내보낼 때마다 충돌했습니다.\n\n**사진을 어디서나 확인해야 한다면 Lightroom을 계속 사용하세요.** 두 무료 앱 모두 휴대폰 앱이나 호스팅 공유 앨범을 제공하지 않습니다. 사람을 한 번에 선택하는 기능에 의존하거나, 수년간의 편집 결과가 그대로 유지되어야 하는 경우에도 Lightroom을 계속 사용하세요.\n\n구독을 취소하기 전에 색을 비교해 보세요. 같은 설정도 앱마다 다르게 보일 수 있고, LightCraft는 아직 알파 소프트웨어입니다. 선호하는 앱에서 해당 촬영본을 편집한 다음 결정하세요."
+    },
+    "cmp:lightroom:method": {
+      "h": "d4cf1e28efc8",
+      "t": "기능 목록의 대부분은 제작사가 공개한 자료를 바탕으로 했습니다. LightCraft 자체 문서와 Adobe의 Lightroom 도움말 페이지, 제품 페이지, Mac App Store 목록을 참고했습니다. RawTherapee의 소스와 조작 항목을 확인했고, Mac 앱으로 RAW 사진 20장을 열고 밝기를 조정한 뒤 내보냈습니다. 다른 항목 대부분은 직접 테스트하지 않았습니다. Lightroom과 LightCraft에서 네 가지 항목을 직접 확인했습니다. 빛과 색 조정, 그라데이션으로 한 영역 조정, 별점과 플래그, 사진 두 장을 나란히 비교하기입니다. 화이트 밸런스와 내보내기에 관한 Lightroom 정보는 2026년 12월 22일에 설정 화면을 직접 촬영한 사진을 바탕으로 했습니다. 점수는 앱이 목록의 기능을 지원하는 비율이며, 부분 지원은 절반으로 계산했습니다. A는 90 이상, B는 75 이상, C는 50 이상이며 그보다 낮으면 D입니다.\n\n2026년 12월에 Mac용 Lightroom 10.1과 LightCraft 0.23.0을 사용했습니다. 두 앱에서 같은 Canon RAW 사진을 열고, 두 장을 나란히 비교하고, 빛과 색 슬라이더를 같은 값으로 설정한 다음, 그라데이션으로 하늘을 어둡게 했습니다. 이 페이지의 해당 사진은 저희가 촬영한 것입니다. Lightroom 사진 두 장은 Adobe에서 제공한 것입니다. 별점과 플래그는 Mac용 LightCraft 0.22.0으로 별도로 확인했습니다. 그라데이션이 적용되는 영역이 조금씩 다르므로 색상 비교에는 사용하지 마세요. LightCraft 웹 버전도 사용해 봤습니다. 0.22.0 버전에서 데모 사진 두 장으로 테스트했습니다. 호수 사진에서는 직선 그라데이션으로 하늘을 밝게 하고 Sky와 Subject 버튼을 사용했습니다. 오로라 사진에서는 노이즈 슬라이더를 움직였습니다. 2026년 12월 24일에는 Chrome에서 RAW 사진으로도 9회 실행했습니다. 사진 20장으로 5회, 12장으로 1회, 한 장씩 3회 실행했습니다. 스크립트로 파일을 불러왔습니다. 매번 가져오는 도중이나 노출을 조정할 때까지 앱이 충돌했습니다. 추가 실행 한 번에서는 JPEG 5장을 가져와 밝기를 조정하고 내보냈습니다. Agent-Native Desktop 0.2.2068 안에서도 RAW 사진을 한 장씩 테스트했습니다. Nikon 사진은 두 번, Sony와 Canon 사진은 각각 한 번 시도했습니다. Exposure 슬라이더를 움직이자 LightCraft가 네 번 모두 충돌했습니다. 그날 늦게는 Agent-Native Desktop 0.2.2099 안에서 버전 0.23.0 웹 버전도 테스트했습니다. 카메라 9종의 RAW 사진을 한 장씩 불러와 노출을 1스톱 높이고 원본 크기로 내보냈습니다. 24~42메가픽셀 사진 5장은 내보내기에 성공했습니다. 45~60메가픽셀 사진 4장은 내보내는 도중 LightCraft가 충돌했습니다. 테스트에서 LightCraft 0.23.0은 최대 30메가픽셀 RAW 사진 12장과 20장 묶음을 내보냈습니다. 42메가픽셀 사진이 포함된 묶음은 8회 중 6회 충돌했고, 45메가픽셀 이상인 사진 한 장은 매번 충돌했습니다.\n\n저희가 언급한 색상 테스트는 사진작가 두 명, PHLEARN과 Manuel Rossi가 진행했습니다. 이전 버전의 LightCraft를 사용했으며, 저희는 다시 테스트하지 않았습니다.\n\n지난 1년 동안 날짜가 표시된 릴리스가 나온 달을 계산했습니다. 릴리스 이력이 6개월 미만인 앱은 첫 릴리스 이후 공개 업데이트가 2주 이상 간격으로 두 번 이상 있어야 합니다.\n\ndarktable 기능에 관한 설명은 제작사의 설명서를 바탕으로 했으며, 2026년 12월 24일에 확인했습니다. 같은 사진으로 Linux에서 버전 5.8.0을 열어 스크린샷을 촬영했습니다. 이 버전에서 RAW 사진 20장도 테스트했습니다. Canon, Nikon, Sony, Fujifilm 카메라 사진을 각각 5장씩 사용했습니다. 노출을 +0.5로 설정하고 원본 크기 JPEG로 내보낸 다음, 앱을 다시 시작해도 설정이 유지되는지 확인했습니다. 4장은 직접 작업했고 나머지는 스크립트를 사용했습니다. 20장 모두 열렸고 설정이 유지됐으며 내보내기도 완료됐습니다. JPEG를 파일에 카메라가 저장한 미리보기와 비교했습니다. 20장 모두 가로 사진이어서 세로 사진은 확인하지 않았습니다. 다른 기능은 테스트하지 않았습니다. Mac용 다운로드 버전 5.8.0도 확인했으며 개발자 서명이 없었습니다.\n\n각 앱의 사용자 피드백 출처는 해당 앱의 보고서에 적었습니다. 등급은 긍정적인 보고서의 비율이며, 엇갈린 평가는 절반으로 계산합니다. 등급을 받으려면 앱에 보고서가 최소 10개 있어야 합니다. Lightroom의 iPhone 및 iPad 앱 리뷰, 버그 추적기, LightCraft 프로젝트가 직접 운영하는 커뮤니티는 제외했습니다."
+    },
+    "cmp:lightroom:row:open-raw-photos.note": {
+      "h": "cc70ca2eb0c4",
+      "t": "LightCraft 웹 버전 0.23.0에서는 최대 42메가픽셀인 개별 사진 다섯 장 모두 원본 크기로 내보냈습니다. 42메가픽셀 RAW 사진이 포함된 일괄 내보내기는 8회 중 6회 충돌했고, 45메가픽셀 이상의 단일 RAW 사진은 내보낼 때마다 충돌했습니다. 다시 열어도 편집 내용은 그대로 남아 있었습니다. LightCraft Mac 앱 버전 0.23.0은 저희 Canon RAW 사진을 열었습니다. 제작자에 따르면 LightCraft는 대부분의 Canon, Nikon, Sony, Fujifilm 및 Panasonic 파일을 처리합니다. 압축된 Olympus 및 OM System 파일, Nikon High Efficiency 파일, 일부 Nikon의 비압축 파일은 파일 안에 저장된 JPEG 미리 보기로만 열리므로 전체 RAW 파일을 편집할 수 없습니다. darktable 제작자는 대부분의 최신 카메라를 지원한다고 합니다. 테스트한 Canon, Nikon, Sony 및 Fujifilm 카메라의 RAW 사진 20장은 모두 열렸습니다. 촬영본을 옮기기 전에 제작자 목록에서 사용 중인 카메라를 확인하세요. RawTherapee는 내보내기 테스트에서 RAW 파일 20개를 모두 열었습니다."
+    },
+    "cmp:lightroom:row:import-photos.note": {
+      "h": "901249e02965",
+      "t": "Lightroom과 LightCraft에서는 폴더나 카드에서 촬영본을 가져올 수 있습니다. LightCraft와 darktable은 디스크의 현재 위치에 있는 파일도 카탈로그로 관리할 수 있습니다. LightCraft 웹 버전에서는 확인하지 않았습니다. RawTherapee는 사진을 라이브러리에 추가하지 않고 폴더를 열었습니다."
+    },
+    "cmp:lightroom:row:light-and-color.note": {
+      "h": "1afb64906e8c",
+      "t": "Lightroom과 LightCraft에서는 사진 전체의 노출, 대비, 밝은 영역, 어두운 영역 및 채도를 조정할 수 있습니다. 두 Mac 앱에서 노출, 밝은 영역, 어두운 영역 및 생동감을 설정했습니다. LightCraft 웹 버전 0.23.0에서는 RAW 사진 아홉 장의 노출을 한 장씩 높였습니다. darktable에서는 노출, 대비 및 채도를 별도 모듈에서 조정합니다. RawTherapee에서는 촬영본 전체를 1스톱 밝게 했습니다."
+    },
+    "cmp:lightroom:row:white-balance.note": {
+      "h": "8c7aa05846d7",
+      "t": "Lightroom과 LightCraft에서는 색온도와 색조를 조정하거나 스포이트로 중성점을 지정할 수 있습니다. Temp 슬라이더는 0.23.0이 아닌 0.22.0 웹 버전에서 테스트했습니다. darktable에는 두 항목의 슬라이더와 프리셋이 있습니다. RawTherapee에는 색온도 및 색조 조절 기능과 스포이트가 있습니다."
+    },
+    "cmp:lightroom:row:hand-drawn-masks.note": {
+      "h": "ebee771f00df",
+      "t": "Adobe Lightroom과 LightCraft에는 모두 브러시, 하늘용 직선 그라데이션, 얼굴이나 빛을 위한 원형 그라데이션이 있습니다. 두 Mac 앱과 LightCraft 웹 버전에서 직선 그라데이션을 테스트했습니다. darktable에는 브러시, 원, 타원, 자유형 도형 및 그라데이션이 있습니다. RawTherapee에서는 제어점을 놓고 그 안의 밝기를 조정합니다."
+    },
+    "cmp:lightroom:row:straighten.note": {
+      "h": "bc5c7e6a8c6f",
+      "t": "Adobe Lightroom과 LightCraft에는 모두 자르기 기능과 기울어진 벽을 보정하는 슬라이더가 있습니다. LightCraft 제작자에 따르면 실제 건물에서는 자동 수평 보정이 정확하지 않을 수 있어 슬라이더를 사용해야 할 수 있습니다. darktable은 수렴하는 수직선과 수평선을 자동으로 찾아 보정할 수 있습니다. 직접 선을 그어 슬라이더를 조정할 수도 있습니다. RawTherapee에는 자르기 기능과 안내선을 사용하는 원근 보정 기능이 있습니다."
+    },
+    "cmp:lightroom:row:bring-lightroom-presets.note": {
+      "h": "39e8b7da93a1",
+      "t": "LightCraft 제작자에 따르면 데스크톱 앱에서 파일을 가져올 수 있지만 Adobe 전용 색상 프로필 파일은 읽을 수 없습니다. 사용 전에 몇 개를 확인해 보세요. darktable은 Lightroom 프리셋 파일을 프리셋으로 가져오지 않습니다. Lightroom이 사진 옆에 저장하는 작은 설정 파일(XMP)에서 노출과 자르기 등의 일부 편집 내용을 읽을 수 있습니다. 제작자는 결과가 정확히 일치하지 않을 수 있다고 안내합니다. RawTherapee는 자체 PP3 프로필을 불러옵니다. Lightroom 프리셋을 불러오는 방법은 찾지 못했습니다."
+    },
+    "cmp:lightroom:row:export-photo.note": {
+      "h": "856ca541801e",
+      "t": "Lightroom과 LightCraft에서는 편집한 사진을 JPEG로 저장하고 크기와 화질을 선택할 수 있습니다. LightCraft 웹 버전 0.23.0에서는 최대 42메가픽셀 RAW 사진 다섯 장을 한 장씩 원본 크기로 내보냈습니다. 42메가픽셀 RAW 사진이 포함된 일괄 내보내기는 8회 중 6회 충돌했고, 45메가픽셀 이상의 단일 RAW 사진은 내보낼 때마다 충돌했습니다. darktable에서도 크기와 화질을 선택할 수 있습니다. RawTherapee는 사진 20장 모두를 원본 크기의 JPEG로 내보냈습니다."
+    },
+    "cmp:lightroom:row:ratings-and-flags.note": {
+      "h": "db9e923e187e",
+      "t": "Lightroom, LightCraft, darktable에서는 마음에 드는 사진에 등급을 매기고 마음에 들지 않는 사진을 제외할 수 있습니다. Lightroom과 Mac용 LightCraft의 단축키 중 일부는 다릅니다. darktable은 사진마다 별 0~5개와 제외 표시를 지정할 수 있고, 등급별로 라이브러리를 필터링할 수 있습니다. RawTherapee에는 별점과 색상 라벨이 있지만 별도의 선택 플래그는 없습니다."
+    },
+    "cmp:lightroom:row:compare-two-photos.note": {
+      "h": "6c1a50d2bd15",
+      "t": "Lightroom과 Mac용 LightCraft에서는 두 사진을 함께 확대해 초점을 비교할 수 있습니다. darktable 설명서에 따르면 화면에 표시된 모든 사진이 함께 확대되고 이동합니다. RawTherapee의 분할 보기에서는 사진 한 장의 편집 전후를 비교합니다. 서로 다른 사진 두 장을 연동해서 보는 기능은 찾지 못했습니다."
+    },
+    "cmp:lightroom:row:copy-edits.note": {
+      "h": "99720ee078a1",
+      "t": "사진 한 장을 보정한 뒤 설정을 나머지 사진에 붙여 넣으세요. darktable에서는 사진 한 장의 편집 내역 전체를 복사해 선택한 모든 사진에 붙여 넣거나, 원하는 단계만 골라 붙여 넣을 수 있습니다. RawTherapee에서는 노출 조정 한 번을 사진 20장에 붙여 넣었습니다."
+    },
+    "cmp:lightroom:row:albums.note": {
+      "h": "5c89a8cc8bce",
+      "t": "Adobe Lightroom과 LightCraft에서는 등급이나 카메라 같은 규칙에 따라 앨범을 자동으로 채울 수 있습니다. darktable에서는 이를 컬렉션이라고 합니다. 폴더, 등급, 태그 및 카메라 필터를 조합해 만든 컬렉션은 관련 정보가 바뀌면 자동으로 업데이트되며, 태그를 직접 추가할 수도 있습니다. RawTherapee는 폴더를 탐색하며 앨범 카탈로그는 없습니다."
+    },
+    "cmp:lightroom:row:find-by-date-or-keyword.note": {
+      "h": "3fb839036c2e",
+      "t": "Lightroom, LightCraft, darktable에서는 날짜나 키워드로 라이브러리를 좁혀 볼 수 있습니다. Lightroom과 darktable에서는 카메라 모델별 필터링도 가능합니다. LightCraft 데스크톱 라이브러리에는 Keywords 및 By Date 보기가 있습니다. 웹 버전에서는 확인하지 않았습니다. RawTherapee에서는 폴더를 날짜순으로 정렬할 수 있지만 라이브러리 전체를 대상으로 키워드를 검색할 수는 없습니다."
+    },
+    "cmp:lightroom:row:clean-up-noise.note": {
+      "h": "f8319b64b1fd",
+      "t": "LightCraft 데스크톱 앱에는 대부분의 카메라 RAW 파일을 한 번의 설정으로 정리하는 기능이 있지만 Fujifilm X-Trans 파일과 JPEG는 지원하지 않습니다. 모델을 추가하지 않는 한 AI 모델을 사용하지 않습니다. Lightroom과 LightCraft에는 직접 조정하는 노이즈 슬라이더도 있습니다. darktable은 300개가 넘는 카메라 모델에 맞춘 설정으로 노이즈를 자동으로 정리하며, 설정을 조정할 수도 있습니다. AI 정리 기능도 있지만 먼저 켜고 모델을 다운로드해야 합니다. RawTherapee에는 입자와 색상 얼룩을 조절하는 별도 기능이 있습니다."
+    },
+    "cmp:lightroom:row:remove-objects.note": {
+      "h": "9752c09159b2",
+      "t": "LightCraft는 사진 주변의 영역을 바탕으로 빈 부분을 채우므로 먼지와 작은 자국에 적합합니다. Lightroom은 더 큰 빈 곳을 채울 새 디테일도 생성할 수 있습니다. darktable의 보정 모듈은 사진의 다른 부분을 복제하거나 치유해 자국을 덮습니다. 따라서 큰 영역을 지우려면 복사할 깨끗한 부분이 필요합니다. RawTherapee에서는 흠집에서 깨끗한 영역으로 드래그해 덮습니다."
+    },
+    "cmp:lightroom:row:select-sky-or-subject.note": {
+      "h": "4166de996cf9",
+      "t": "대부분의 사진에서 LightCraft의 Sky 및 Subject 버튼은 AI 모델 대신 간단한 규칙을 적용합니다. 웹 버전에서 호수 사진을 사용했을 때 하늘 선택 영역에 산도 포함되었습니다. 데스크톱 앱에서는 클릭하거나 설명한 대상을 선택할 수도 있지만, 먼저 큰 AI 모델을 직접 가져와 설정해야 합니다. darktable에는 클릭해서 선택하는 AI 객체 마스크가 있습니다. 하늘이나 피사체를 클릭하면 모델이 윤곽을 표시합니다. 한 번에 하늘이나 피사체를 선택하는 버튼은 없으며, AI 기능은 사용자가 켜고 모델을 다운로드하기 전까지 꺼져 있습니다. RawTherapee에서는 조정 영역을 직접 지정합니다. 하늘이나 피사체를 한 번에 선택하는 기능은 찾지 못했습니다."
+    },
+    "cmp:lightroom:row:select-parts-of-a-person.note": {
+      "h": "20e8a1275621",
+      "t": "Lightroom은 사람마다 영역을 찾아 조정할 부분을 선택할 수 있게 합니다. LightCraft에서는 해당 부분을 직접 브러시로 칠해야 합니다. darktable은 머리카락, 피부 또는 치아를 자동으로 찾아내지 않습니다. AI 객체 도구로 해당 부분을 클릭하거나, 경우에 따라 여러 번 클릭하거나, 직접 브러시로 칠해야 합니다. 먼저 AI 기능을 켜야 합니다. RawTherapee에는 부분 조정 기능이 있지만 얼굴의 개별 요소를 자동으로 선택하지는 않습니다."
+    },
+    "cmp:lightroom:row:merge-photos.note": {
+      "h": "a6cce87151d9",
+      "t": "LightCraft는 두 기능을 모두 지원하지만, 제작자는 HDR 병합에 한계가 있다고 안내합니다. 한 번에 적용하는 노이즈 정리 기능은 병합한 사진에서 실행되지 않으므로 일반 슬라이더로 입자를 정리하세요. JPEG에 노출 시간이 기록되어 있지 않으면 카메라가 적용한 밝기 변화를 되돌리지 않은 채 병합합니다. darktable은 노출을 다르게 설정해 촬영한 RAW 사진을 하나의 HDR 사진으로 병합할 수 있습니다. 파노라마에는 별도 앱이 필요합니다. RawTherapee는 DNG로 저장된 HDR 이미지를 현상할 수 있지만 원본 사진들을 병합하지는 않습니다."
+    },
+    "cmp:lightroom:row:help-picking-the-best.note": {
+      "h": "9c4a2271b094",
+      "t": "Adobe Lightroom과 LightCraft에서는 비슷한 사진을 묶고 흐릿한 사진을 찾아낼 수 있습니다. LightCraft는 사람의 눈이 감겼는지 알아내지 못합니다. darktable의 선별 모드에서는 사진을 원본 크기로 나란히 보여 주므로 초점을 직접 확인할 수 있습니다. 흐림이나 감긴 눈을 자동으로 찾아내지는 않습니다. RawTherapee의 Inspector에서는 선명도를 직접 확인할 수 있습니다. 가장 좋은 사진을 자동으로 골라 주지는 않습니다."
+    },
+    "cmp:lightroom:row:find-people.note": {
+      "h": "68c2963b0a32",
+      "t": "LightCraft 데스크톱 앱에서 얼굴을 찾고 이름을 제안하려면 추가 파일을 다운로드해야 합니다. darktable은 얼굴을 직접 찾지 않습니다. 제작자가 함께 제공하는 스크립트로 사람 이름을 얼굴에 태그할 수 있지만, 추가 얼굴 인식 소프트웨어를 설치하고 각 사람의 예시 사진을 설정해야 합니다. RawTherapee는 얼굴별로 사진을 묶지 않습니다."
+    },
+    "cmp:lightroom:row:move-a-classic-catalog.note": {
+      "h": "dfd30ecfa0d8",
+      "t": "여기 소개한 앱 중 모든 항목을 그대로 가져오는 앱은 없습니다. Lightroom에서는 스마트 컬렉션, 폴더 구조 및 편집 내역이 이어지지 않습니다. LightCraft 데스크톱 앱은 스마트 컬렉션을 일반 앨범으로 바꾸며, 편집한 사진의 모양이 달라질 수 있습니다. darktable은 Classic 카탈로그 파일을 읽지 않습니다. Lightroom이 각 사진 옆에 작은 설정 파일(XMP)을 저장했다면 darktable은 그 파일에서 태그, 등급, 색상 라벨 및 일부 편집 내용을 읽습니다. 제작자는 결과가 달라 보일 수 있다고 안내합니다. RawTherapee는 원본 사진 폴더에서 작업합니다. Lightroom 카탈로그 가져오기 기능은 찾지 못했습니다."
+    },
+    "cmp:lightroom:row:print-photos.note": {
+      "h": "30b981af327d",
+      "t": "Adobe에서 구매할 때 포함되는 Lightroom Classic은 앱에서 바로 인쇄할 수 있습니다. LightCraft 데스크톱 앱에서는 페이지를 배치하고 인쇄용 PDF를 저장할 수 있습니다. darktable은 인쇄 보기에서 인쇄할 수 있으며, 시스템에서 지원하는 경우 프린터 프로필을 사용할 수 있습니다. 설명서에서 컨택트 시트 모드는 찾지 못했습니다. RawTherapee에서는 사진을 내보낸 다음 다른 앱에서 인쇄하세요."
+    },
+    "cmp:lightroom:row:enlarge-with-ai.note": {
+      "h": "b9d089e3c0e0",
+      "t": "Lightroom의 Super Resolution은 사진의 가로와 세로 크기를 두 배로 늘립니다. LightCraft에는 이에 해당하는 기능이 없습니다. darktable은 AI로 사진을 2배 또는 4배 확대해 새 TIFF 파일로 저장할 수 있습니다. 먼저 AI 기능을 켜고 모델을 다운로드해야 합니다. RawTherapee에서는 사진 크기를 조정할 수 있지만 AI 확대 기능은 없습니다."
+    },
+    "cmp:lightroom:row:shoot-while-connected.note": {
+      "h": "8a87c840f3bf",
+      "t": "Lightroom에서는 촬영하는 동안 사진을 컴퓨터에 바로 저장할 수 있습니다. LightCraft에서는 나중에 카드에서 가져와야 합니다. darktable도 USB 케이블로 같은 작업을 할 수 있습니다. 연결된 카메라의 이미지를 테더링 보기에서 darktable로 바로 가져옵니다. RawTherapee에서는 카메라 촬영 제어 기능을 찾지 못했습니다. 사진을 전송한 뒤 폴더를 여세요."
+    },
+    "cmp:lightroom:row:edit-video.note": {
+      "h": "ca9862d7e4f9",
+      "t": "LightCraft에서는 클립 목록을 볼 수 있지만 재생하거나 편집할 수는 없습니다. darktable은 사진용 앱입니다. 가져올 수 있는 파일 형식 목록에 동영상 형식이 없으므로 동영상 클립은 다른 곳에서 자르고 색상을 조정하세요. RawTherapee는 정지 사진을 현상하며 동영상 타임라인은 없습니다."
+    },
+    "cmp:lightroom:row:use-without-an-account.note": {
+      "h": "8d75d0661436",
+      "t": "무료 체험 기간이 끝나면 Lightroom을 사용하려면 Adobe 요금제가 필요합니다. LightCraft는 로그인을 요구하지 않습니다. darktable도 로그인을 요구하지 않습니다. 컴퓨터에 라이브러리 데이터베이스를 저장하며 제작자 사이트에서 무료로 다운로드할 수 있습니다. RawTherapee는 로그인 없이 로컬 파일을 처리합니다."
+    },
+    "cmp:lightroom:row:linux.note": {
+      "h": "7cce1ac93d75",
+      "t": "Adobe Lightroom과 LightCraft는 Mac과 Windows에서 실행됩니다. LightCraft는 Linux 버전도 있습니다. darktable도 Linux에서 실행되며, Mac과 Windows용 다운로드와 함께 AppImage 또는 패키지 관리자로 설치할 수 있습니다. RawTherapee는 Linux, Mac 및 Windows에서 실행됩니다."
+    },
+    "cmp:lightroom:row:share-web-galleries.note": {
+      "h": "ab653ffbddb9",
+      "t": "Lightroom에서는 친구나 고객에게 앨범 링크를 보낼 수 있습니다. LightCraft에서는 사진을 내보낸 뒤 다른 방법으로 공유해야 합니다. darktable은 자체 웹 앨범으로 완성된 사진을 내보낼 수 있습니다. 앨범 폴더를 개인 웹 공간에 올리고 주소를 보내면 됩니다. Lightroom처럼 바로 쓸 수 있는 링크를 만들어 주지는 않습니다. RawTherapee에서는 온라인 게시를 다른 앱에서 해야 합니다."
+    },
+    "cmp:lightroom:row:cloud-sync.note": {
+      "h": "67c6b65ee657",
+      "t": "Lightroom은 원본을 온라인에 저장해 모든 기기에서 보여 줍니다. LightCraft는 라이브러리를 한 컴퓨터에 보관하므로 직접 백업해야 합니다. darktable도 마찬가지입니다. 제작자에 따르면 컴퓨터 간에 라이브러리를 공유하는 기능이 내장되어 있지 않습니다. 따라서 Syncthing이나 Dropbox 같은 서비스를 사용해 사진과 편집 파일을 직접 동기화해야 합니다. RawTherapee는 편집 내용을 사진 옆에 저장할 수 있지만, 해당 파일은 직접 동기화해야 합니다."
+    },
+    "cmp:lightroom:row:edit-on-a-phone.note": {
+      "h": "06e4933e7c8c",
+      "t": "Lightroom에는 iPhone, iPad 및 Android용 앱이 있습니다. LightCraft는 컴퓨터용입니다. darktable도 컴퓨터용이며 Mac, Windows 및 Linux용 다운로드를 제공하고 휴대폰 앱은 없습니다. RawTherapee는 데스크톱 편집기입니다."
+    },
+    "cmp:lightroom:fb[0].love": {
+      "h": "9505939502a2",
+      "t": "**대규모 촬영본 정리하기.** 한 사용자는 별점과 제외 플래그를 활용하면 흐릿한 사진을 쉽게 골라내고 보관할 사진을 표시할 수 있다고 합니다."
+    },
+    "cmp:lightroom:fb[0].miss": {
+      "h": "846e5032f3de",
+      "t": "**한 번만 결제하는 방법.** 한 사용자는 Lightroom이 구독 전용이 된 뒤 Capture One으로 옮겼습니다."
+    },
+    "cmp:lightroom:fb[0].q[0].text": {
+      "h": "9d5192cc9dbd",
+      "t": "제외 및 별점 평가 작업 흐름을 사용하면 초점이 맞지 않거나 흐릿한 사진, 그 밖에 품질이 부족한 사진을 쉽게 삭제하고 현상할 사진을 표시할 수 있습니다."
+    },
+    "cmp:lightroom:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:lightroom:fb[0].q[1].text": {
+      "h": "88649ca90cc9",
+      "t": "Lightroom이 구독 전용으로 바뀐 뒤 몇 년 전에 Capture One으로 옮겼어요"
+    },
+    "cmp:lightroom:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:lightroom:fb[1].love": {
+      "h": "e253ad573d6e",
+      "t": "**금방 익숙하게 느껴져요.** 한 사용자는 “기본적으로 Lightroom 복제품”이라고 합니다."
+    },
+    "cmp:lightroom:fb[1].miss": {
+      "h": "b718f1603d8d",
+      "t": "**마스킹 기능이 더 나아요.** 한 사용자는 LightCraft를 써 보기 전까지 괜찮다고 생각했어요. 또 다른 사용자는 아직 빠진 기능이 많고 버그도 많다고 합니다."
+    },
+    "cmp:lightroom:fb[1].q[0].text": {
+      "h": "f21906d551f9",
+      "t": "LightCraft는 기본적으로 Lightroom 복제품이라 모든 것이 익숙하고 표준적으로 느껴집니다. 문제는 아직 빠진 기능이 많고 버그도 많다는 점입니다."
+    },
+    "cmp:lightroom:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:lightroom:fb[1].q[1].text": {
+      "h": "86bfc202cfee",
+      "t": "LightCraft가 괜찮아 보여서 써 봤는데, 마스킹 기능은 정말 형편없었어요."
+    },
+    "cmp:lightroom:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:lightroom:trial.summary": {
+      "h": "63b2390185d8",
+      "t": "**납품 작업에서 Lightroom Classic이 가장 많은 시간을 절약했습니다.** 촬영한 사진을 원본 크기 JPEG로 내보내는 데 Lightroom Classic은 약 8초, darktable은 두 배, RawTherapee는 1분 넘게 걸렸습니다.\n\nLightCraft는 내보내기 중 멈추는 문제를 해결한 패치를 적용해도 약 6분 30초가 걸렸습니다. 제작사 버전에는 이 패치가 없습니다.\n\n사진 정리에서는 darktable과 RawTherapee가 사진을 거의 바로 보여 줬지만, RawTherapee는 폴더만 열었습니다. LightCraft는 Lightroom Classic보다 먼저 전체 썸네일을 표시했고, 일괄 사진 밝히기는 darktable이 가장 빨랐습니다."
+    },
+    "cmp:lightroom:trial.method": {
+      "h": "e6dcb463e38b",
+      "t": "2026년 12월 25일에 같은 모델의 Mac mini 세 대(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 darktable 5.8.0과 Lightroom Classic 16.1을 측정했고, 2026년 12월 24일에 RawTherapee 5.13을 측정했습니다. 대용량 RAW 내보내기 중 멈추는 문제를 해결한 패치가 포함된 자체 Agent-Native 웹 빌드 LightCraft 0.23.0(Agent-Native Desktop 0.2.2233에 게시됨)도 측정했습니다. LightCraft 제작사의 정식 버전에는 이 수정 사항이 없으며, 이 페이지의 Get은 아직 중지된 상태입니다. 같은 모델의 네 번째 Mac mini에서 2026년 12월 26일 Google Chrome 159.0.8154.113으로 실행했습니다. 네 대의 Mac에서 표준 속도 점검을 진행한 결과, 프로세서 속도 차이는 0.6% 이내(싱글 코어 0.05%, 멀티 코어 0.59%), 디스크 쓰기 속도 차이는 8.0% 이내였습니다. 각각 프로세서 5%, 디스크 25%라는 허용 범위 안에 들었습니다. RawTherapee는 같은 규칙을 적용해 이전 버전의 타이머로 측정했습니다. 각 앱에는 Canon, Sony, Nikon, Fujifilm 카메라로 촬영한 동일한 RAW 사진 20장을 사용했습니다. 중간값을 기록했습니다. 네 앱 모두 각 작업을 5회씩 수행했습니다. JPEG는 sRGB, 품질 90으로 저장했습니다. 사진이 더 이상 바뀌지 않거나 마지막 파일 저장이 끝나면 시간을 멈췄습니다. 각 앱에는 감점 없이 작업당 0.1초를 허용했습니다. 별도의 검토자가 시간을 모른 채 사진을 확인했습니다. 새 사진 표시 시간은 썸네일 20개가 모두 완성될 때까지 측정했습니다. RawTherapee는 폴더만 엽니다. darktable과 Lightroom Classic은 사진을 라이브러리에 추가합니다. Lightroom Classic은 폴더를 직접 열지 않으므로 타이머가 폴더를 전달하는 시점부터 시간을 쟀습니다. 전달 시간도 측정에 포함했습니다. RawTherapee는 폴더를 클릭할 때, darktable은 “add to library...”를 클릭할 때 측정을 시작했습니다. 폴더 전달에는 0.05초가 걸렸습니다. 이 시간을 빼도 Lightroom Classic 점수는 32.3으로 여전히 D입니다. 사진 밝히기는 사진 20장 모두에 +1.00을 붙여넣고 모든 썸네일에 새 버전이 표시될 때까지 측정했습니다. darktable은 RAW 사진마다 자체적으로 0.70을 적용하므로 밝아진 사진을 1.70으로 표시합니다. 매 회차 전에 RawTherapee에 저장된 썸네일을 비웠습니다. Lightroom Classic과 darktable은 매 회차 라이브러리를 비운 상태로 시작했습니다. LightCraft는 Google Chrome 159.0.8154.113에서 웹 버전으로 실행했고, 파일 이름순 정렬을 사용하는 Square Grid에서 빈 라이브러리로 시작했습니다. 사진 한 장의 노출을 +1.00으로 조정한 다음 20장 모두에 붙여넣었습니다. 샤프닝 없이 원본 크기 sRGB JPEG를 품질 90으로 내보냈습니다. 버튼 위에 포인터를 올려두면 표시되는 Lightroom Classic과 darktable의 툴팁은 껐습니다. 화면에 사진 20장이 모두 보이도록 darktable에서는 기본값인 5장 대신 연속된 사진 8장을 선택했습니다. 앱마다 JPEG 품질 척도가 달라서 품질 90 설정이 네 앱에서 완전히 같지는 않습니다. Mac 중 하나라도 5% 더 빠르거나 느렸다면 등급 문자는 모두 그대로입니다. 다른 앱이 포커스를 가져가면 타이머가 멈추도록 설정했지만, 창을 잠시 가린 요소가 있었는지는 기록하지 않았습니다. Lightroom Classic의 가져오기 설정은 실제로 확인했지만, 매 회차마다 다시 확인하지는 않았습니다."
+    },
+    "cmp:lightroom:trial.urn": {
+      "h": "9d9ca3d9a36d",
+      "t": "이 속도 등급은 darktable 및 RawTherapee와 함께 측정한 Lightroom Classic에 대한 것입니다. Lightroom의 종합 점수에 반영됩니다."
+    },
+    "cmp:lightroom:trial.gn[Lightroom Classic]": {
+      "h": "8fa580e62da1",
+      "t": "darktable은 C를 받았고 Lightroom Classic, RawTherapee, LightCraft는 D를 받았습니다. 사진 밝히기는 darktable이 가장 빨랐고, 내보내기는 Lightroom Classic이 가장 빨랐습니다. 새 폴더 표시에는 Lightroom Classic이 가장 오래 걸렸고, 사진 밝히기에는 RawTherapee가, 내보내기에는 LightCraft가 훨씬 더 오래 걸렸습니다. Adobe의 동일한 요금제에 포함된 데스크톱 앱인 Lightroom Classic을 측정했습니다. 새 Lightroom 앱은 로그인한 계정의 개인 라이브러리를 열기 때문에 측정하지 않았습니다. Lightroom Classic의 속도 등급은 Lightroom 종합 점수에 반영됩니다."
+    },
+    "cmp:lightroom:trial.gn[darktable]": {
+      "h": "070c95e42937",
+      "t": "darktable은 RAW 사진 20장을 가장 빠르게 밝게 만들었지만, 내보내는 데는 Lightroom Classic보다 약 두 배 오래 걸렸습니다."
+    },
+    "cmp:lightroom:trial.gn[LightCraft]": {
+      "h": "4cd65ec2768d",
+      "t": "LightCraft는 Lightroom Classic보다 새 사진을 빨리 표시했고 RawTherapee보다 빠르게 사진을 밝게 만들었습니다. 하지만 Google Chrome 159.0.8154.113에서 원본 크기 JPEG 20장을 내보내는 데 약 6분 30초가 걸렸습니다. 대용량 RAW 내보내기 중 멈추는 문제를 해결한 패치가 포함된 자체 Agent-Native 웹 빌드 LightCraft 0.23.0(Agent-Native Desktop 0.2.2233에 게시됨)을 측정했습니다. LightCraft 제작사의 정식 버전에는 이 수정 사항이 없으며, 이 페이지의 Get은 아직 중지된 상태입니다."
+    },
+    "cmp:lightroom:qa[0][0]": {
+      "h": "a6a781d50690",
+      "t": "Lightroom 라이브러리를 LightCraft로 옮길 수 있나요?"
+    },
+    "cmp:lightroom:qa[0][1]": {
+      "h": "cc05c1334549",
+      "t": "**Lightroom Classic 카탈로그라면 가능합니다.** 제작사가 제공하는 LightCraft 데스크톱 앱을 사용하세요. 안내 문서에서 이전 방법을 확인할 수 있습니다. 웹 버전에는 카탈로그 가져오기 기능이 없습니다. 사전 설정 가져오기를 선택해도 파일 선택 창이 뜨지 않았습니다. 원본 파일은 기존 위치에 그대로 남습니다. LightCraft는 Adobe 클라우드의 라이브러리를 가져올 수 없습니다. 사진은 다운로드할 수 있지만 앨범을 다시 만들고 편집 내용을 확인해야 합니다."
+    },
+    "cmp:lightroom:qa[0][2]": {
+      "h": "2de86659fad2",
+      "t": "LightCraft가 Lightroom Classic에서 가져오는 항목"
+    },
+    "cmp:lightroom:qa[1][0]": {
+      "h": "7aa356f9ece2",
+      "t": "Lightroom을 해지하면 사진은 어떻게 되나요?"
+    },
+    "cmp:lightroom:qa[1][1]": {
+      "h": "86ecdc653405",
+      "t": "**Adobe는 원본을 약 1년 동안 온라인에 보관한다고 안내합니다.** 그동안 Lightroom을 열어 사진을 다운로드할 수 있습니다. 해지하기 전에 다운로드하고, 다운로드가 완료됐는지 확인하세요."
+    },
+    "cmp:lightroom:qa[1][2]": {
+      "h": "f6735e83d8ab",
+      "t": "해지 후 보관되는 항목에 대한 Adobe 안내"
+    },
+    "cmp:lightroom:qa[2][0]": {
+      "h": "b8f61170113d",
+      "t": "LightCraft에서 사진이 똑같이 보이나요?"
+    },
+    "cmp:lightroom:qa[2][1]": {
+      "h": "ba4d35dc8ec4",
+      "t": "**처음에는 아마 다를 수 있어요.** 두 앱은 RAW 파일을 다르게 읽기 때문에 같은 설정을 사용해도 색상과 대비가 달라질 수 있습니다. Lightroom에서 편집을 마친 사진을 내보내고 LightCraft에서 색과 대비를 맞출 때 옆에 두고 비교하세요."
+    },
+    "cmp:lightroom:qa[2][2]": {
+      "h": "9887cb390e9b",
+      "t": "사진작가의 나란히 비교한 테스트"
+    },
+    "cmp:lightroom:qa[3][0]": {
+      "h": "9a40f20c2094",
+      "t": "LightCraft를 고객 작업에 사용할 수 있나요?"
+    },
+    "cmp:lightroom:qa[3][1]": {
+      "h": "36be4441bb0f",
+      "t": "**라이선스상 사용할 수 있지만, 아직 유일한 작업 도구로 삼지는 마세요.** 제작사는 알파 소프트웨어라고 안내합니다. 이전 작업 하나를 먼저 마무리해 보고 사진과 라이브러리를 백업해 두세요."
+    },
+    "cmp:lightroom:qa[3][2]": {
+      "h": "13fc5ad5f9fd",
+      "t": "LightCraft의 현재 상태"
+    },
+    "cmp:lightroom:qa[4][0]": {
+      "h": "47a74f362c3b",
+      "t": "darktable은 Lightroom을 대체하기에 괜찮나요?"
+    },
+    "cmp:lightroom:qa[4][1]": {
+      "h": "d627db2978ac",
+      "t": "**이 페이지에 나온 일상적인 작업 대부분을 할 수 있지만, 익히는 데 시간이 더 걸립니다.** Lightroom에서 사진 옆에 저장할 수 있는 설정 파일에서 일부 별점, 태그, 편집 내용을 읽습니다. 제작사는 사진 표현이 달라질 수 있다고 안내합니다. 휴대폰 앱은 없습니다."
+    },
+    "cmp:lightroom:qa[4][2]": {
+      "h": "814fbfa5bc1d",
+      "t": "다른 앱의 사이드카 파일 가져오기에 관한 darktable 설명서"
+    },
+    "cmp:lightroom:qa[5][0]": {
+      "h": "5ed3bfd0e861",
+      "t": "무료 Lightroom이 있나요?"
+    },
+    "cmp:lightroom:qa[5][1]": {
+      "h": "0e07cc22c556",
+      "t": "**휴대폰에서는 일부 기능을 무료로 사용할 수 있어요.** 모바일 앱은 무료로 다운로드할 수 있지만 일부 도구는 유료 요금제가 필요합니다. 데스크톱 앱 전체 기능을 사용하려면 무료 체험 기간인 1주일이 지난 후 요금제가 필요합니다."
+    },
+    "cmp:lightroom:qa[5][2]": {
+      "h": "b12ae26d25b3",
+      "t": "App Store의 Lightroom"
+    },
+    "gr:alternatives/lightroom:Adobe Lightroom:Compatibility.s": {
+      "h": "fc6f02fe9c28",
+      "t": "내보낸 RAW 사진을 다시 열었을 때 Lightroom에서 조정 내용을 편집 가능한 상태로 유지하는지 확인하지 않았습니다."
+    },
+    "gr:alternatives/lightroom:Adobe Lightroom:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/lightroom:LightCraft:Compatibility.s": {
+      "h": "bd28fdc496e0",
+      "t": "LightCraft 설명서에 따르면 Lightroom 편집 내용 일부를 읽을 수 있지만, 자체 편집 내용은 다른 형식으로 저장합니다. LightCraft 파일을 Lightroom에서 열어 보지는 않았습니다."
+    },
+    "gr:alternatives/lightroom:LightCraft:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/lightroom:darktable:Compatibility.s": {
+      "h": "1735f9dae127",
+      "t": "다른 앱에서 사진을 다시 열었을 때 darktable에서 조정 내용을 편집 가능한 상태로 유지하는지 확인하지 않았습니다."
+    },
+    "gr:alternatives/lightroom:darktable:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/lightroom:darktable:User feedback.s": {
+      "h": "b528c9d4ff94",
+      "t": "darktable 사용자 피드백 등급을 매기는 데 필요한 실제 사용 의견 10건을 확인하지 못했습니다."
+    },
+    "gr:alternatives/lightroom:darktable:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "의견이 너무 적음"
+    }
+  }
+}
