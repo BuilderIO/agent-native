@@ -548,7 +548,7 @@ export const gradeReasons: Partial<
     drawDB: {
       Compatibility: {
         sentence:
-          "Compatibility is ungraded because the SQL came from our own sample designs.",
+          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
       },
       "User feedback": {
@@ -560,7 +560,7 @@ export const gradeReasons: Partial<
     ChartDB: {
       Compatibility: {
         sentence:
-          "Compatibility is ungraded because the SQL came from our own sample designs.",
+          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
       },
       "User feedback": {
@@ -2597,7 +2597,7 @@ export const gradeReasons: Partial<
     drawDB: {
       Compatibility: {
         sentence:
-          "Compatibility is ungraded because the SQL came from our own sample designs.",
+          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
       },
       "User feedback": {
