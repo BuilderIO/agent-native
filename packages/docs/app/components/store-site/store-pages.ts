@@ -288,6 +288,7 @@ export function storeAppPage(
   app: Pick<HostApp, "id" | "name">,
   copy = enUS.store,
 ) {
+  const listed = storeApps.some((entry) => entry.id === app.id);
   const { comparison, description } = listingText(app.id, copy);
   return {
     path: sitePathForLocale("/apps/store/" + app.id),
@@ -296,8 +297,8 @@ export function storeAppPage(
         ? app.name
         : [app.name, comparison, "Agent-Native"].filter(Boolean).join(" · "),
     ),
-    description: stripHighlights(description),
-    listed: storeApps.some((entry) => entry.id === app.id),
+    description: listed ? stripHighlights(description) : app.name,
+    listed,
   };
 }
 

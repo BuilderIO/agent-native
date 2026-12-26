@@ -604,7 +604,6 @@ export function pageOrders() {
   return orders;
 }
 
-/** A row without its speed grade, for a page that can’t show what limits it. */
 export function withoutSpeed<
   T extends {
     performance: number | null;
