@@ -45,12 +45,14 @@ export const arcAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "It's so conducive to the way my brain works, it's not an exaggeration when I say it was a revelation when I first discovered it.",
+          emphasis: "it was a revelation when I first discovered it",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50202097",
         },
         {
           kind: "good",
           text: "…I like how you can just drag tabs up and they will be saved (like Bookmarks, but I actually use it)",
+          emphasis: "drag tabs up and they will be saved",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45130715",
         },
@@ -63,6 +65,7 @@ export const arcAlternatives: AlternativesGuide = {
         {
           kind: "bad",
           text: "I just couldn't get used to the layout with the tabs on the side instead of the top.",
+          emphasis: "couldn't get used to the layout",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=37755051",
         },
@@ -131,24 +134,28 @@ export const arcAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "Can highly recommend it as a near drop-in replacement for Arc, albeit built on Firefox.",
+            emphasis: "near drop-in replacement for Arc",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50201028",
           },
           {
             kind: "good",
             text: "…I switched to Zen and it was almost feature complete for what I needed and haven't looked back.",
+            emphasis: "almost feature complete for what I needed",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50755100",
           },
           {
             kind: "bad",
             text: "I really want to like zen but every so often it eats all my RAM.",
+            emphasis: "every so often it eats all my RAM",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48558610",
           },
           {
             kind: "bad",
             text: "I've been trying zen browser as an alternative but many features are missing.",
+            emphasis: "many features are missing",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50202021",
           },
@@ -230,12 +237,14 @@ export const arcAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "Fast, runs light on battery, i've seen zero ads since using Brave. it's baked in you don't even think about it.",
+            emphasis: "i've seen zero ads since using Brave",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=43262727",
           },
           {
             kind: "good",
             text: "Brave is the only chromium-based browser that I'm aware of that continues to support Manifest V2 for UBlock Origin, which is critical for my use case.",
+            emphasis: "continues to support Manifest V2 for UBlock Origin",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=49884015",
           },
@@ -248,6 +257,7 @@ export const arcAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "I stopped using Brave after they began to shove ads into the splash screen.",
+            emphasis: "began to shove ads into the splash screen",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=46299219",
           },

@@ -30,24 +30,29 @@ export const amplitudeAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "Amplitude has been the only analytics product that we've gotten the whole team using (operators, engineers, designers, product).",
+          emphasis:
+            "the whole team using (operators, engineers, designers, product)",
           source: "Hacker News, 2021",
           url: "https://news.ycombinator.com/item?id=28371579",
         },
         {
           kind: "good",
           text: "We’ve gotten great mileage out of Amplitude’s support for feature flags and experiments.",
+          emphasis: "support for feature flags and experiments",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=41100777",
         },
         {
           kind: "bad",
           text: "Literally spent days on Amplitude trying to get out a useful chart instead of working on my product…",
+          emphasis: "Literally spent days on Amplitude",
           source: "Hacker News, 2021",
           url: "https://news.ycombinator.com/item?id=26159583",
         },
         {
           kind: "bad",
           text: "Partial or prefix searches (e.g., first name or email prefix) return no results, even when matching users exist.",
+          emphasis: "return no results, even when matching users exist",
           source: "Amplitude community, 2026, on finding a person",
           url: "https://community.amplitude.com/discussion/16983/support-partial-matching-in-user-profile-search",
         },
@@ -108,12 +113,14 @@ export const amplitudeAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "I'm normally not a fan of AI being shoved into products but I love it in PostHog.",
+            emphasis: "I love it in PostHog",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48848707",
           },
           {
             kind: "bad",
             text: "…I used to love the simplicity of PostHog and that's why I pushed my team moving to it from Google Analytics. That has changed though.",
+            emphasis: "That has changed though",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48848623",
           },

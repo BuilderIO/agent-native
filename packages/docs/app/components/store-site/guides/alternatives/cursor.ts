@@ -44,18 +44,21 @@ export const cursorAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "I tried Zed for a few days and loved it, but had to switch back to Cursor because I've become dependent on Cursor Tab.",
+          emphasis: "I've become dependent on Cursor Tab",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=47959294",
         },
         {
           kind: "good",
           text: "… especially the inline autocomplete is like reading my mind and making the work MUCH faster.",
+          emphasis: "inline autocomplete is like reading my mind",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43961650",
         },
         {
           kind: "bad",
           text: "I've been using Cursor for a year and struggle to get the agent to make competent changes in a medium sized code base.",
+          emphasis: "struggle to get the agent",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=44068819",
         },
@@ -122,18 +125,21 @@ export const cursorAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "If you offload the computer to the cloud, and don't need to do anything graphically intense, it makes daily driving an underpowered tablet very easy.",
+            emphasis: "makes daily driving an underpowered tablet very easy",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=41366672",
           },
           {
             kind: "good",
             text: "I use it a lot on my Boox tablet with a bluetooth keyboard and it works great.",
+            emphasis: "use it a lot on my Boox tablet",
             source: "Hacker News, 2023",
             url: "https://news.ycombinator.com/item?id=37278264",
           },
           {
             kind: "bad",
             text: "So when you switch from editor to webpage, it will often suspend your editor, forcing it to refresh when you flip back to it and you lose the ssh connection, debugger, or whatever else you have running.",
+            emphasis: "you lose the ssh connection, debugger",
             source: "Hacker News, 2023",
             url: "https://news.ycombinator.com/item?id=36533442",
           },
@@ -211,12 +217,14 @@ export const cursorAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "… the way the agent and editor are integrated still feels a bit lacking, and tab completion is the big one for me.",
+            emphasis: "still feels a bit lacking",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48190863",
           },
           {
             kind: "good",
             text: "I switched to Zed about three months ago, and honestly, I’m loving it. It just works, it doesn’t lag, and it doesn’t eat all my RAM.",
+            emphasis: "It just works, it doesn’t lag",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47952818",
           },
