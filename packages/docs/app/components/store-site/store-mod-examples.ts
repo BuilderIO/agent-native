@@ -337,7 +337,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Check fringes previews a cutout on dark and light mattes and outlines edge halos, so you can inspect them before clicking OK.",
     heading: "Trim a halo you want gone", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Regions are shown six at a time, with Next for the remaining 18. To trim a halo such as “Light halo · 1140 px”, paint along its edge with the paintbrush at a small Size, then check whether the region leaves the list. If you trim too much, switch to + and paint it back.",
+      "If the list has 24 regions, use Next to see six at a time. To trim a halo, select its row, choose the paintbrush, select − beside Size and paint along the edge. Check whether the region leaves the list. If you trim too much, switch to + and paint it back.",
   },
   "photocraft-darkroom": {
     intro:
@@ -435,7 +435,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Compare gaps marks the spacing that stands out in a selected row or column and shows its size beside the typical one.",
     heading: "Close the space, then measure again", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "If one gap is 48 px where the rest are 24 px, select the two badges to its right and lower X by 24, taking the row from 912 to 888 px wide. Select all six and run Compare Gaps again: it should report “Gaps are even: 24 px”. Otherwise, recheck the X value.",
+      "If one gap is 48 px where the rest are 24 px, select the two badges to its right and lower X by 24. Select all six and run Compare Gaps again: it should report “Gaps are even: 24 px”. Otherwise, recheck the X value.",
   },
   "vectorcraft-flag-fractional-edges": {
     intro:
