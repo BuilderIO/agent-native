@@ -6,6 +6,10 @@ import DiffMatchPatch, {
 
 import { docToNfm, nfmToDoc, type PMNode } from "./nfm.js";
 
+const MAX_LCS_DP_CELLS = 4_000_000;
+const WORD_CHAR_RE = /[\p{L}\p{N}_]/u;
+const HAS_WORD_CHAR_RE = /[\p{L}\p{N}]/u;
+
 function atIndex<T>(list: readonly T[], index: number): T | undefined {
   return index >= 0 && index < list.length ? list[index] : undefined;
 }
@@ -14,39 +18,125 @@ function blockKey(block: PMNode): string {
   return JSON.stringify(block);
 }
 
+function isWordChar(ch: string | undefined): boolean {
+  return ch !== undefined && WORD_CHAR_RE.test(ch);
+}
+
+function isWordBoundary(text: string, index: number): boolean {
+  if (index <= 0 || index >= text.length) return true;
+  return !isWordChar(text[index - 1]) || !isWordChar(text[index]);
+}
+
+/**
+ * Combines two pure insertions made at the exact same offset. Only deduplicates
+ * when the overlap is one or more WHOLE words on both sides (word boundary
+ * before and after on both left and right); otherwise keeps both insertions
+ * complete, inserting a space if two word characters would otherwise be glued.
+ */
+function combineSamePointInsertions(left: string, right: string): string {
+  if (!left) return right;
+  if (!right) return left;
+  if (left === right) return left;
+
+  // If right starts with left on a whole-word boundary (e.g. " wordA" + " wordA wordG"),
+  // right already contains left intact.
+  if (
+    right.startsWith(left) &&
+    HAS_WORD_CHAR_RE.test(left) &&
+    isWordBoundary(right, left.length)
+  ) {
+    return right;
+  }
+  // If left ends with right on a whole-word boundary (e.g. " wordA2 wordA" + " wordA"),
+  // left already contains right intact.
+  if (
+    left.endsWith(right) &&
+    HAS_WORD_CHAR_RE.test(right) &&
+    isWordBoundary(left, left.length - right.length)
+  ) {
+    return left;
+  }
+
+  let overlap = 0;
+  const maxOverlap = Math.min(left.length, right.length);
+  for (let len = maxOverlap; len > 0; len -= 1) {
+    const sub = right.slice(0, len);
+    if (!left.endsWith(sub)) continue;
+    if (!HAS_WORD_CHAR_RE.test(sub)) continue;
+    if (isWordBoundary(left, left.length - len) && isWordBoundary(right, len)) {
+      overlap = len;
+      break;
+    }
+  }
+  if (overlap > 0) {
+    return left + right.slice(overlap);
+  }
+  const needsSpace = isWordChar(left[left.length - 1]) && isWordChar(right[0]);
+  return needsSpace ? `${left} ${right}` : left + right;
+}
+
+/**
+ * Computes LCS matching indices from `baseKeys` into `otherKeys`.
+ * Trims common prefix and suffix first in O(n) and returns `null` if the
+ * remaining middle DP table exceeds `MAX_LCS_DP_CELLS` so callers fall back
+ * to History preservation instead of allocating huge tables in a transaction.
+ */
 function lcsMatchIndexes(
   baseKeys: readonly string[],
   otherKeys: readonly string[],
-): number[] {
+): number[] | null {
   const n = baseKeys.length;
   const m = otherKeys.length;
-  const dp: number[][] = Array.from({ length: n + 1 }, () =>
-    new Array<number>(m + 1).fill(0),
-  );
-  for (let i = n - 1; i >= 0; i -= 1) {
-    const row = atIndex(dp, i);
-    const nextRow = atIndex(dp, i + 1);
-    if (!row || !nextRow) continue;
-    const bKey = baseKeys[i];
-    for (let j = m - 1; j >= 0; j -= 1) {
-      if (bKey === otherKeys[j]) {
-        row[j] = (nextRow[j + 1] ?? 0) + 1;
+  const match = new Array<number>(n).fill(-1);
+
+  let prefix = 0;
+  while (prefix < n && prefix < m && baseKeys[prefix] === otherKeys[prefix]) {
+    match[prefix] = prefix;
+    prefix += 1;
+  }
+
+  let suffix = 0;
+  while (
+    prefix + suffix < n &&
+    prefix + suffix < m &&
+    baseKeys[n - 1 - suffix] === otherKeys[m - 1 - suffix]
+  ) {
+    match[n - 1 - suffix] = m - 1 - suffix;
+    suffix += 1;
+  }
+
+  const remN = n - prefix - suffix;
+  const remM = m - prefix - suffix;
+  if (remN === 0 || remM === 0) return match;
+  if (remN * remM > MAX_LCS_DP_CELLS) return null;
+
+  const stride = remM + 1;
+  const dp = new Int32Array((remN + 1) * stride);
+  for (let i = remN - 1; i >= 0; i -= 1) {
+    const bKey = baseKeys[prefix + i];
+    const rowOff = i * stride;
+    const nextRowOff = (i + 1) * stride;
+    for (let j = remM - 1; j >= 0; j -= 1) {
+      if (bKey === otherKeys[prefix + j]) {
+        dp[rowOff + j] = (dp[nextRowOff + j + 1] ?? 0) + 1;
       } else {
-        const down = nextRow[j] ?? 0;
-        const right = row[j + 1] ?? 0;
-        row[j] = down >= right ? down : right;
+        const down = dp[nextRowOff + j] ?? 0;
+        const right = dp[rowOff + j + 1] ?? 0;
+        dp[rowOff + j] = down >= right ? down : right;
       }
     }
   }
-  const match = new Array<number>(n).fill(-1);
+
   let i = 0;
   let j = 0;
-  while (i < n && j < m) {
-    if (baseKeys[i] === otherKeys[j]) {
-      match[i] = j;
+  while (i < remN && j < remM) {
+    if (baseKeys[prefix + i] === otherKeys[prefix + j]) {
+      match[prefix + i] = prefix + j;
       i += 1;
       j += 1;
-    } else if ((dp[i + 1]?.[j] ?? 0) >= (dp[i]?.[j + 1] ?? 0)) {
+    } else if (
+      (dp[(i + 1) * stride + j] ?? 0) >= (dp[i * stride + (j + 1)] ?? 0)
+    ) {
       i += 1;
     } else {
       j += 1;
@@ -170,27 +260,11 @@ function mergeSamePlainParagraph(
     ) {
       for (const other of overlaps) applied.delete(other);
       const currIns = overlaps.map((other) => other.insert).join("");
-      if (currIns.startsWith(hunk.insert)) {
-        placed.push({ from: hunk.from, to: hunk.to, insert: currIns });
-      } else if (hunk.insert.startsWith(currIns)) {
-        placed.push(hunk);
-      } else {
-        // Put candidate's insertion before current's so bodyHoldsChanges(base, merged, live) is true,
-        // deduplicating any overlapping suffix/prefix when a queued save extends an already-merged word.
-        let overlap = 0;
-        const maxOverlap = Math.min(hunk.insert.length, currIns.length);
-        for (let len = maxOverlap; len > 0; len -= 1) {
-          if (hunk.insert.endsWith(currIns.slice(0, len))) {
-            overlap = len;
-            break;
-          }
-        }
-        placed.push({
-          from: hunk.from,
-          to: hunk.to,
-          insert: hunk.insert + currIns.slice(overlap),
-        });
-      }
+      placed.push({
+        from: hunk.from,
+        to: hunk.to,
+        insert: combineSamePointInsertions(hunk.insert, currIns),
+      });
       continue;
     }
     // Destructive overlap on the same span -> keep both blocks at the caller.
@@ -218,14 +292,41 @@ function sameBlockList(
 }
 
 /**
+ * Appends every block from `first` untouched, then appends blocks from
+ * `second` deduplicating ONLY across the two sides by count (so a block
+ * appearing n times in `first` and m times in `second` appears max(n, m)
+ * times total, never dropping intentional duplicates within one side).
+ */
+function appendBothSidesDedupAcross(
+  out: PMNode[],
+  first: readonly { block: PMNode; key: string }[],
+  second: readonly { block: PMNode; key: string }[],
+) {
+  const firstCounts = new Map<string, number>();
+  for (const item of first) {
+    out.push(item.block);
+    firstCounts.set(item.key, (firstCounts.get(item.key) ?? 0) + 1);
+  }
+  for (const item of second) {
+    const shared = firstCounts.get(item.key) ?? 0;
+    if (shared > 0) {
+      firstCounts.set(item.key, shared - 1);
+      continue;
+    }
+    out.push(item.block);
+  }
+}
+
+/**
  * Block-level 3-way merge used ONLY on the marker-fallback path when
  * `mergeDocumentBodyIntents` cannot resolve structural divergence after a
  * snapshot adoption refusal:
  * - Non-overlapping block changes and additions combine in place.
  * - A block is removed only if the other side left it unchanged.
  * - Where both sides changed or added blocks in the same place, both are kept
- *   without duplicating identical blocks (placing candidate's pure additions
- *   before current's so the live editor immediately adopts the merged page).
+ *   without duplicating blocks shared across the two sides (placing candidate's
+ *   pure additions before current's so the live editor immediately adopts the
+ *   merged page).
  */
 export function mergeMarkerFallbackBlocks(args: {
   baseContent: string;
@@ -250,9 +351,11 @@ export function mergeMarkerFallbackBlocks(args: {
 
   const currMatch = lcsMatchIndexes(baseKeys, currKeys);
   const candMatch = lcsMatchIndexes(baseKeys, candKeys);
+  if (!currMatch || !candMatch) return null;
 
   const out: PMNode[] = [];
   const changedIndexes: number[] = [];
+
   let bi = 0;
   let ci = 0;
   let ki = 0;
@@ -326,28 +429,24 @@ export function mergeMarkerFallbackBlocks(args: {
       }
     } else if (nb === bi) {
       // Pure addition in the same gap by both sides: place candidate's additions
-      // before current's (deduped) so bodyHoldsChanges(base, merged, live) is true.
-      const seenKeys = new Set<string>();
+      // before current's (deduped across sides by count) so bodyHoldsChanges(base, merged, live) is true.
+      const kItems: Array<{ block: PMNode; key: string }> = [];
       for (let idx = 0; idx < kBlocks.length; idx += 1) {
         const blk = atIndex(kBlocks, idx);
         const key = atIndex(kKeys, idx);
-        if (blk && key !== undefined && !seenKeys.has(key)) {
-          seenKeys.add(key);
-          out.push(blk);
-        }
+        if (blk && key !== undefined) kItems.push({ block: blk, key });
       }
+      const cItems: Array<{ block: PMNode; key: string }> = [];
       for (let idx = 0; idx < cBlocks.length; idx += 1) {
         const blk = atIndex(cBlocks, idx);
         const key = atIndex(cKeys, idx);
-        if (blk && key !== undefined && !seenKeys.has(key)) {
-          seenKeys.add(key);
-          out.push(blk);
-        }
+        if (blk && key !== undefined) cItems.push({ block: blk, key });
       }
+      appendBothSidesDedupAcross(out, kItems, cItems);
     } else {
       // Conflict over a non-empty base span:
       // Drop blocks that one side left unchanged and the other side deleted,
-      // and keep every changed/added block from both sides (deduped).
+      // and keep every changed/added block from both sides (deduped across sides by count).
       const unchangedCurrIdx = new Set<number>();
       const unchangedCandIdx = new Set<number>();
       for (let idx = bi; idx < nb; idx += 1) {
@@ -356,27 +455,21 @@ export function mergeMarkerFallbackBlocks(args: {
         if (cm >= ci && cm < nc) unchangedCurrIdx.add(cm);
         if (km >= ki && km < nk) unchangedCandIdx.add(km);
       }
-      const seenKeys = new Set<string>();
+      const cItems: Array<{ block: PMNode; key: string }> = [];
       for (let idx = 0; idx < cBlocks.length; idx += 1) {
         if (unchangedCurrIdx.has(ci + idx)) continue;
         const blk = atIndex(cBlocks, idx);
         const key = atIndex(cKeys, idx);
-        if (blk && key !== undefined && !seenKeys.has(key)) {
-          seenKeys.add(key);
-          out.push(blk);
-        }
+        if (blk && key !== undefined) cItems.push({ block: blk, key });
       }
+      const kItems: Array<{ block: PMNode; key: string }> = [];
       for (let idx = 0; idx < kBlocks.length; idx += 1) {
         if (unchangedCandIdx.has(ki + idx)) continue;
         const blk = atIndex(kBlocks, idx);
         const key = atIndex(kKeys, idx);
-        if (blk && key !== undefined && !seenKeys.has(key)) {
-          seenKeys.add(key);
-          out.push(blk);
-        }
+        if (blk && key !== undefined) kItems.push({ block: blk, key });
       }
-      // If filtering dropped everything (e.g. both sides deleted different subsets),
-      // keep non-empty changed/remaining blocks if any exist; empty doc is valid.
+      appendBothSidesDedupAcross(out, cItems, kItems);
     }
 
     for (let idx = startOut; idx < out.length; idx += 1) {

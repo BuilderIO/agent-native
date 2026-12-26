@@ -34,6 +34,26 @@ const EXPLICIT_RESTORE_OPERATIONS = new Set([
   "undo-document-change",
 ]);
 export const HISTORY_BACKUP_FAILED_ERROR_CODE = "history_backup_failed";
+function safeBackupErrorKind(error: unknown): string {
+  if (!error || typeof error !== "object") return typeof error;
+  const record = error as { name?: unknown; code?: unknown; cause?: unknown };
+  const name = typeof record.name === "string" ? record.name : "Error";
+  const directCode =
+    typeof record.code === "string" || typeof record.code === "number"
+      ? String(record.code)
+      : null;
+  const cause =
+    record.cause && typeof record.cause === "object"
+      ? (record.cause as { code?: unknown })
+      : null;
+  const causeCode =
+    cause && (typeof cause.code === "string" || typeof cause.code === "number")
+      ? String(cause.code)
+      : null;
+  const code = directCode ?? causeCode;
+  return code ? `${name}(${code})` : name;
+}
+
 export const HISTORY_BACKUP_FAILED_MESSAGE =
   "We couldn't back up your latest text, so the newer version isn't shown yet. Your text is still here. We'll keep trying.";
 
@@ -672,8 +692,8 @@ export default defineAction({
               });
             } catch (error) {
               console.error(
-                "adopt-document-snapshot: failed to back up live text to History before adoption",
-                error,
+                "adopt-document-snapshot: history_backup_failed",
+                safeBackupErrorKind(error),
               );
               fail(HISTORY_BACKUP_FAILED_MESSAGE, {
                 statusCode: 503,

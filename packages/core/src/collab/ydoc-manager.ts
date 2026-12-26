@@ -1255,7 +1255,7 @@ function refusedRevisionsOf(doc: Y.Doc): string[] {
       // coercion-ok: malformed refusedRevisions metadata falls back to legacy key / empty list
       console.warn(
         "collab: ignoring malformed refusedRevisions metadata",
-        error,
+        error instanceof Error ? error.name : typeof error,
       );
     }
   }
@@ -1301,7 +1301,7 @@ function everRefusedRevisionsOf(doc: Y.Doc): string[] {
       // coercion-ok: malformed everRefusedRevisions metadata falls back to active refused list
       console.warn(
         "collab: ignoring malformed everRefusedRevisions metadata",
-        error,
+        error instanceof Error ? error.name : typeof error,
       );
     }
   }

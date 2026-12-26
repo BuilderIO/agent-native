@@ -1,3 +1,4 @@
+import { measureCpuMs } from "@agent-native/core/testing/cpu-time";
 import { describe, expect, it } from "vitest";
 
 import { bodyHoldsChanges } from "./document-intent-merge.js";
@@ -87,5 +88,90 @@ describe("mergeMarkerFallbackBlocks (Item 5)", () => {
     });
     expect(res).not.toBeNull();
     expect(res?.content).toBe("P1 alpha\nP2 beta wordA2 wordA wordG");
+  });
+
+  it("Point 1: preserves duplicate identical blocks added within one side while deduping across sides by max count", () => {
+    // Same-gap pure addition: person adds two identical dividers/lines while agent adds one divider + one new line
+    const base = "Intro\nOutro";
+    const cand = "Intro\n---\n---\nOutro";
+    const curr = "Intro\n---\nAgent line\nOutro";
+    const gapRes = mergeMarkerFallbackBlocks({
+      baseContent: base,
+      candidateContent: cand,
+      currentContent: curr,
+    });
+    expect(gapRes).not.toBeNull();
+    const dividerCount = (gapRes?.content.match(/^---$/gm) ?? []).length;
+    expect(dividerCount).toBe(2);
+    expect(gapRes?.content).toContain("Agent line");
+
+    // Non-empty base conflict span: person replaces Middle with two identical lines while agent replaces Middle with another line
+    const base2 = "Top\nMiddle\nBottom";
+    const cand2 = "Top\nSame line\nSame line\nBottom";
+    const curr2 = "Top\nAgent replaced\nBottom";
+    const spanRes = mergeMarkerFallbackBlocks({
+      baseContent: base2,
+      candidateContent: cand2,
+      currentContent: curr2,
+    });
+    expect(spanRes).not.toBeNull();
+    const sameCount = (spanRes?.content.match(/^Same line$/gm) ?? []).length;
+    expect(sameCount).toBe(2);
+    expect(spanRes?.content).toContain("Agent replaced");
+  });
+
+  it("Point 2: only deduplicates whole-word overlaps and never glues or swallows partial words", () => {
+    const res1 = mergeMarkerFallbackBlocks({
+      baseContent: "Plan now ",
+      candidateContent: "Plan now go",
+      currentContent: "Plan now on top",
+    });
+    expect(res1?.content).toBe("Plan now go on top");
+
+    const res2 = mergeMarkerFallbackBlocks({
+      baseContent: "Plan now ",
+      candidateContent: "Plan now a",
+      currentContent: "Plan now also",
+    });
+    expect(res2?.content).toBe("Plan now a also");
+
+    const res3 = mergeMarkerFallbackBlocks({
+      baseContent: "Plan now ",
+      candidateContent: "Plan now also",
+      currentContent: "Plan now a",
+    });
+    expect(res3?.content).toBe("Plan now also a");
+  });
+
+  it("Point 6: trims common prefix/suffix so 5,000 blocks with 1 edit per side merges under 200 ms, and returns null past 4M remaining cells", () => {
+    const baseLines = Array.from({ length: 5000 }, (_, i) => `Block ${i}`);
+    const candLines = [...baseLines];
+    candLines[10] = "Block 10 HUMAN_EDIT";
+    const currLines = [...baseLines];
+    currLines[4990] = "Block 4990 AGENT_EDIT";
+    let res: ReturnType<typeof mergeMarkerFallbackBlocks> = null;
+    const cpuMs = measureCpuMs(() => {
+      res = mergeMarkerFallbackBlocks({
+        baseContent: baseLines.join("\n"),
+        candidateContent: candLines.join("\n"),
+        currentContent: currLines.join("\n"),
+      });
+    });
+    expect(res).not.toBeNull();
+    expect(res?.content).toContain("Block 10 HUMAN_EDIT");
+    expect(res?.content).toContain("Block 4990 AGENT_EDIT");
+    expect(cpuMs).toBeLessThan(200);
+
+    // > 4,000,000 remaining cells (2,100 x 2,100 = 4,410,000) -> returns null safely
+    const bigBase = Array.from({ length: 2100 }, (_, i) => `B${i}`).join("\n");
+    const bigCand = Array.from({ length: 2100 }, (_, i) => `C${i}`).join("\n");
+    const bigCurr = Array.from({ length: 2100 }, (_, i) => `A${i}`).join("\n");
+    expect(
+      mergeMarkerFallbackBlocks({
+        baseContent: bigBase,
+        candidateContent: bigCand,
+        currentContent: bigCurr,
+      }),
+    ).toBeNull();
   });
 });

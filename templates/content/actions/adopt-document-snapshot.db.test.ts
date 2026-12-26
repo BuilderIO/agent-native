@@ -2706,4 +2706,643 @@ describe("adopt-document-snapshot", () => {
     expect(afterSave.content).toContain("AGENT_FRESH");
     expect(afterSave.content).toContain("HUMAN_FRESH");
   });
+
+  it("Point 3: deliberate deletion after adoption of a previously-refused revision stays deleted at 1s, 30s, and 5min", async () => {
+    for (const delayLabel of ["1s", "30s", "5min"]) {
+      DOCUMENT_ID = `point3-${delayLabel}-${++testRun}`;
+      const nowIso = new Date().toISOString();
+      await getDb()
+        .insert(schema.documents)
+        .values({
+          id: DOCUMENT_ID,
+          ownerEmail: OWNER,
+          title: `Point 3 ${delayLabel}`,
+          content: "Alpha line\nBeta line",
+          bodyRevision: 1,
+          visibility: "private",
+          createdAt: nowIso,
+          updatedAt: nowIso,
+        });
+      await runWithRequestContext({ userEmail: OWNER }, () =>
+        seedDocumentCollab.run(
+          {
+            id: DOCUMENT_ID,
+            seedUpdateBase64: updateFromParagraphs(920, [
+              "Alpha line",
+              "Beta line",
+            ]),
+          },
+          { caller: "frontend", userEmail: OWNER } as never,
+        ),
+      );
+      const rev1 = await currentRevision();
+      // Live typing so R2 adoption is refused first (puts R2 into everRefusedRevisions)
+      await collab.applyUpdate(
+        DOCUMENT_ID,
+        Buffer.from(
+          buildBlindOverwriteProposal(
+            await collab.getState(DOCUMENT_ID),
+            ["Alpha line LIVE_TYPING", "Beta line"],
+            921,
+          ),
+          "base64",
+        ),
+      );
+      await runWithRequestContext({ userEmail: OWNER }, () =>
+        editDocument.run(
+          {
+            id: DOCUMENT_ID,
+            baseRevision: rev1,
+            idempotencyKey: `ag-p3-${delayLabel}-${testRun}`,
+            contextModeOverride: "off",
+            edits: [
+              { find: "Beta line", replace: "Beta line AGENT_REMOVE_ME" },
+            ],
+          },
+          { caller: "mcp", userEmail: OWNER } as never,
+        ),
+      );
+      const [d2] = await getDb()
+        .select()
+        .from(schema.documents)
+        .where(eq(schema.documents.id, DOCUMENT_ID));
+      const rev2 = documentRevisionToken(d2.bodyRevision, d2.content);
+      const ref = await adopt({
+        revision: rev2,
+        adoptionUpdateBase64: buildBlindOverwriteProposal(
+          await collab.getState(DOCUMENT_ID),
+          ["Alpha line", "Beta line AGENT_REMOVE_ME"],
+          922,
+        ),
+      });
+      expect(ref.status).toBe("stale");
+      // Now adopt R2 cleanly into live
+      const adopted = await adopt({
+        revision: rev2,
+        adoptionUpdateBase64: buildBlindOverwriteProposal(
+          await collab.getState(DOCUMENT_ID),
+          ["Alpha line LIVE_TYPING", "Beta line AGENT_REMOVE_ME"],
+          923,
+        ),
+      });
+      expect(adopted.status).toBe("adopted");
+
+      // Simulate user seeing AGENT_REMOVE_ME and deliberately deleting it in editor (live no longer holds it)
+      const deletedBody = "Alpha line LIVE_TYPING\nBeta line";
+      await collab.applyUpdate(
+        DOCUMENT_ID,
+        Buffer.from(
+          buildBlindOverwriteProposal(
+            await collab.getState(DOCUMENT_ID),
+            ["Alpha line LIVE_TYPING", "Beta line"],
+            924,
+          ),
+          "base64",
+        ),
+      );
+      await runWithRequestContext({ userEmail: OWNER }, () =>
+        updateDocument.run(
+          {
+            id: DOCUMENT_ID,
+            content: deletedBody,
+            baseRevision: rev2,
+            authoredBaseRevision: rev2,
+            authoredBaseContent: d2.content,
+            authoredCandidateContent: deletedBody,
+            editorSessionId: `p3-del-${delayLabel}-${testRun}`,
+            editorEditGeneration: 1,
+            historySessionId: `h-p3-del-${delayLabel}-${testRun}`,
+            browserSaveAttemptId: `att-p3-del-${delayLabel}-${testRun}`,
+          },
+          { caller: "frontend", userEmail: OWNER } as never,
+        ),
+      );
+      const [afterDel] = await getDb()
+        .select()
+        .from(schema.documents)
+        .where(eq(schema.documents.id, DOCUMENT_ID));
+      expect(
+        afterDel.content,
+        `SQL (${delayLabel}) must keep deletion`,
+      ).not.toContain("AGENT_REMOVE_ME");
+      expect(
+        body(
+          Buffer.from(await collab.getState(DOCUMENT_ID)).toString("base64"),
+        ),
+        `Live (${delayLabel}) must keep deletion`,
+      ).not.toContain("AGENT_REMOVE_ME");
+    }
+  });
+
+  it("Point 4: 100 old bodyRevision=null history rows do not crowd out real revisions in Item 3, everRefused, fresh-adoption, or rangeAfterRows, and missing marker row does not match ancient restores", async () => {
+    DOCUMENT_ID = `point4-nulls-${++testRun}`;
+    const baseTime = Date.now() - 3_600_000;
+    await getDb()
+      .insert(schema.documents)
+      .values({
+        id: DOCUMENT_ID,
+        ownerEmail: OWNER,
+        title: "Point 4 Old Page",
+        content: "P1 alpha\nP2 beta",
+        bodyRevision: 1,
+        visibility: "private",
+        createdAt: new Date(baseTime).toISOString(),
+        updatedAt: new Date(baseTime).toISOString(),
+      });
+    // Insert 100 legacy bodyRevision=null rows older than current edits
+    const legacyRows = Array.from({ length: 100 }, (_, i) => ({
+      id: `legacy-null-${testRun}-${i}`,
+      ownerEmail: OWNER,
+      documentId: DOCUMENT_ID,
+      title: "Point 4 Old Page",
+      content: `Legacy snapshot ${i}`,
+      bodyRevision: null,
+      groupId: `legacy-grp-${testRun}-${i}`,
+      groupKind: "human_session" as const,
+      actorKind: "human" as const,
+      origin: "frontend" as const,
+      operation: i === 0 ? "restore-document-version" : "update-document",
+      checkpointKind: "after" as const,
+      createdAt: new Date(baseTime - 1_000_000 + i * 1000).toISOString(),
+    }));
+    await getDb().insert(schema.documentVersions).values(legacyRows);
+
+    // Seed collab with marker at rev 1
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      seedDocumentCollab.run(
+        {
+          id: DOCUMENT_ID,
+          seedUpdateBase64: updateFromParagraphs(930, ["P1 alpha", "P2 beta"]),
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const rev1 = await currentRevision();
+
+    // Agent writes R2 (Item 3 test: claimed base R2 > marker R1 with 100 null rows present)
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocument.run(
+        {
+          id: DOCUMENT_ID,
+          baseRevision: rev1,
+          idempotencyKey: `ag-p4-${testRun}`,
+          contextModeOverride: "off",
+          edits: [{ find: "P1 alpha", replace: "P1 alpha AGENT_P4" }],
+        },
+        { caller: "mcp", userEmail: OWNER } as never,
+      ),
+    );
+    const [d2] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    const rev2 = documentRevisionToken(d2.bodyRevision, d2.content);
+
+    // Browser autosave claims base R2 before adoption, lacking AGENT_P4 -> Item 3 must still find R2 despite 100 null rows!
+    const candItem3 = "P1 alpha\nP2 beta HUMAN_P4";
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocument.run(
+        {
+          id: DOCUMENT_ID,
+          content: candItem3,
+          baseRevision: rev2,
+          authoredBaseRevision: rev2,
+          authoredBaseContent: d2.content,
+          authoredCandidateContent: candItem3,
+          editorSessionId: `p4-item3-${testRun}`,
+          editorEditGeneration: 1,
+          historySessionId: `h-p4-item3-${testRun}`,
+          browserSaveAttemptId: `att-p4-item3-${testRun}`,
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const [afterItem3] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    expect(afterItem3.content).toContain("AGENT_P4");
+    expect(afterItem3.content).toContain("HUMAN_P4");
+
+    // Also test missing marker row: browser-only edit R4 on a doc with an ancient null restore must NOT trigger Item 3
+    DOCUMENT_ID = `point4-no-marker-row-${++testRun}`;
+    await getDb()
+      .insert(schema.documents)
+      .values({
+        id: DOCUMENT_ID,
+        ownerEmail: OWNER,
+        title: "Point 4 No Marker Row",
+        content: "Keep me\nDelete me",
+        bodyRevision: 1,
+        visibility: "private",
+        createdAt: new Date(baseTime).toISOString(),
+        updatedAt: new Date(baseTime).toISOString(),
+      });
+    await getDb()
+      .insert(schema.documentVersions)
+      .values({
+        id: `ancient-restore-${testRun}`,
+        ownerEmail: OWNER,
+        documentId: DOCUMENT_ID,
+        title: "Point 4 No Marker Row",
+        content: "Ancient restored words",
+        bodyRevision: null,
+        groupId: `ancient-grp-${testRun}`,
+        groupKind: "restore",
+        actorKind: "human",
+        origin: "frontend",
+        operation: "restore-document-version",
+        checkpointKind: "after",
+        createdAt: new Date(baseTime - 5_000_000).toISOString(),
+      });
+    // Seed collab with marker at rev 1 (no rev 1 row exists in document_versions!)
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      seedDocumentCollab.run(
+        {
+          id: DOCUMENT_ID,
+          seedUpdateBase64: updateFromParagraphs(931, ["Keep me", "Delete me"]),
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const r1NoRow = await currentRevision();
+    // Browser saves R2 (adds "Added by browser"), then browser immediately saves R3 claiming R2 deleting "Added by browser"
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocument.run(
+        {
+          id: DOCUMENT_ID,
+          content: "Keep me\nDelete me\nAdded by browser",
+          baseRevision: r1NoRow,
+          authoredBaseRevision: r1NoRow,
+          authoredBaseContent: "Keep me\nDelete me",
+          authoredCandidateContent: "Keep me\nDelete me\nAdded by browser",
+          editorSessionId: `p4-br1-${testRun}`,
+          editorEditGeneration: 1,
+          historySessionId: `h-p4-br1-${testRun}`,
+          browserSaveAttemptId: `att-p4-br1-${testRun}`,
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const [dBr2] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    const r2Br = documentRevisionToken(dBr2.bodyRevision, dBr2.content);
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocument.run(
+        {
+          id: DOCUMENT_ID,
+          content: "Keep me",
+          baseRevision: r2Br,
+          authoredBaseRevision: r2Br,
+          authoredBaseContent: dBr2.content,
+          authoredCandidateContent: "Keep me",
+          editorSessionId: `p4-br2-${testRun}`,
+          editorEditGeneration: 1,
+          historySessionId: `h-p4-br2-${testRun}`,
+          browserSaveAttemptId: `att-p4-br2-${testRun}`,
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const [afterBrDel] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    expect(afterBrDel.content).toBe("Keep me");
+
+    // Also test everRefused, fresh-adoption, and rangeAfterRows with 100 null rows!
+    const make100Nulls = (docId: string) =>
+      Array.from({ length: 100 }, (_, i) => ({
+        id: `null100-${docId}-${i}`,
+        ownerEmail: OWNER,
+        documentId: docId,
+        title: "Old",
+        content: `Old ${i}`,
+        bodyRevision: null,
+        groupId: `null100-g-${docId}-${i}`,
+        groupKind: "human_session" as const,
+        actorKind: "human" as const,
+        origin: "frontend" as const,
+        operation: "update-document",
+        checkpointKind: "after" as const,
+        createdAt: new Date(baseTime - 2_000_000 + i * 1000).toISOString(),
+      }));
+
+    // (a) rangeAfterRows with 100 null rows (same-paragraph human + agent edit from R1)
+    DOCUMENT_ID = `point4-rangeafter-${++testRun}`;
+    await getDb()
+      .insert(schema.documents)
+      .values({
+        id: DOCUMENT_ID,
+        ownerEmail: OWNER,
+        title: "RangeAfter",
+        content: "P1 alpha\nP2 beta",
+        bodyRevision: 1,
+        visibility: "private",
+        createdAt: new Date(baseTime).toISOString(),
+        updatedAt: new Date(baseTime).toISOString(),
+      });
+    await getDb()
+      .insert(schema.documentVersions)
+      .values(make100Nulls(DOCUMENT_ID));
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      seedDocumentCollab.run(
+        {
+          id: DOCUMENT_ID,
+          seedUpdateBase64: updateFromParagraphs(932, ["P1 alpha", "P2 beta"]),
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const rRange1 = await currentRevision();
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocument.run(
+        {
+          id: DOCUMENT_ID,
+          baseRevision: rRange1,
+          idempotencyKey: `ag-ra-${testRun}`,
+          contextModeOverride: "off",
+          edits: [{ find: "P2 beta", replace: "P2 beta AGENT_RA" }],
+        },
+        { caller: "mcp", userEmail: OWNER } as never,
+      ),
+    );
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocument.run(
+        {
+          id: DOCUMENT_ID,
+          content: "P1 alpha\nP2 beta HUMAN_RA",
+          baseRevision: rRange1,
+          authoredBaseRevision: rRange1,
+          authoredBaseContent: "P1 alpha\nP2 beta",
+          authoredCandidateContent: "P1 alpha\nP2 beta HUMAN_RA",
+          editorSessionId: `ra-${testRun}`,
+          editorEditGeneration: 1,
+          historySessionId: `h-ra-${testRun}`,
+          browserSaveAttemptId: `att-ra-${testRun}`,
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const [afterRa] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    expect(afterRa.content).toContain("AGENT_RA");
+    expect(afterRa.content).toContain("HUMAN_RA");
+
+    // (b) fresh-adoption with 100 null rows
+    DOCUMENT_ID = `point4-fresh-${++testRun}`;
+    await getDb()
+      .insert(schema.documents)
+      .values({
+        id: DOCUMENT_ID,
+        ownerEmail: OWNER,
+        title: "Fresh100",
+        content: "P1 alpha\nP2 beta",
+        bodyRevision: 1,
+        visibility: "private",
+        createdAt: new Date(baseTime).toISOString(),
+        updatedAt: new Date(baseTime).toISOString(),
+      });
+    await getDb()
+      .insert(schema.documentVersions)
+      .values(make100Nulls(DOCUMENT_ID));
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      seedDocumentCollab.run(
+        {
+          id: DOCUMENT_ID,
+          seedUpdateBase64: updateFromParagraphs(933, ["P1 alpha", "P2 beta"]),
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const rFresh1 = await currentRevision();
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocument.run(
+        {
+          id: DOCUMENT_ID,
+          baseRevision: rFresh1,
+          idempotencyKey: `ag-fr-${testRun}`,
+          contextModeOverride: "off",
+          edits: [{ find: "P1 alpha", replace: "P1 alpha AGENT_FR" }],
+        },
+        { caller: "mcp", userEmail: OWNER } as never,
+      ),
+    );
+    const [dFr2] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    const rFresh2 = documentRevisionToken(dFr2.bodyRevision, dFr2.content);
+    const adFr = await adopt({
+      revision: rFresh2,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        await collab.getState(DOCUMENT_ID),
+        ["P1 alpha HUMAN_FR AGENT_FR", "P2 beta"],
+        934,
+      ),
+    });
+    expect(adFr.status).toBe("adopted");
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocument.run(
+        {
+          id: DOCUMENT_ID,
+          content: "P1 alpha HUMAN_FR\nP2 beta",
+          baseRevision: rFresh2,
+          authoredBaseRevision: rFresh2,
+          authoredBaseContent: dFr2.content,
+          authoredCandidateContent: "P1 alpha HUMAN_FR\nP2 beta",
+          editorSessionId: `fr-${testRun}`,
+          editorEditGeneration: 1,
+          historySessionId: `h-fr-${testRun}`,
+          browserSaveAttemptId: `att-fr-${testRun}`,
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const [afterFr] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    expect(afterFr.content).toContain("AGENT_FR");
+    expect(afterFr.content).toContain("HUMAN_FR");
+
+    // (c) everRefused with 100 null rows (delayed save while live still holds agent edit)
+    DOCUMENT_ID = `point4-everref-${++testRun}`;
+    await getDb()
+      .insert(schema.documents)
+      .values({
+        id: DOCUMENT_ID,
+        ownerEmail: OWNER,
+        title: "EverRef100",
+        content: "P1 alpha\nP2 beta",
+        bodyRevision: 1,
+        visibility: "private",
+        createdAt: new Date(baseTime).toISOString(),
+        updatedAt: new Date(baseTime).toISOString(),
+      });
+    await getDb()
+      .insert(schema.documentVersions)
+      .values(make100Nulls(DOCUMENT_ID));
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      seedDocumentCollab.run(
+        {
+          id: DOCUMENT_ID,
+          seedUpdateBase64: updateFromParagraphs(935, ["P1 alpha", "P2 beta"]),
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const rEv1 = await currentRevision();
+    await collab.applyUpdate(
+      DOCUMENT_ID,
+      Buffer.from(
+        buildBlindOverwriteProposal(
+          await collab.getState(DOCUMENT_ID),
+          ["P1 alpha LIVE_EV", "P2 beta"],
+          936,
+        ),
+        "base64",
+      ),
+    );
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocument.run(
+        {
+          id: DOCUMENT_ID,
+          baseRevision: rEv1,
+          idempotencyKey: `ag-ev-${testRun}`,
+          contextModeOverride: "off",
+          edits: [{ find: "P2 beta", replace: "P2 beta AGENT_EV" }],
+        },
+        { caller: "mcp", userEmail: OWNER } as never,
+      ),
+    );
+    const [dEv2] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    const rEv2 = documentRevisionToken(dEv2.bodyRevision, dEv2.content);
+    const refEv = await adopt({
+      revision: rEv2,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        await collab.getState(DOCUMENT_ID),
+        ["P1 alpha", "P2 beta AGENT_EV"],
+        937,
+      ),
+    });
+    expect(refEv.status).toBe("stale");
+    const adEv = await adopt({
+      revision: rEv2,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        await collab.getState(DOCUMENT_ID),
+        ["P1 alpha LIVE_EV", "P2 beta AGENT_EV"],
+        938,
+      ),
+    });
+    expect(adEv.status).toBe("adopted");
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocument.run(
+        {
+          id: DOCUMENT_ID,
+          content: "P1 alpha LIVE_EV\nP2 beta",
+          baseRevision: rEv2,
+          authoredBaseRevision: rEv2,
+          authoredBaseContent: dEv2.content,
+          authoredCandidateContent: "P1 alpha LIVE_EV\nP2 beta",
+          editorSessionId: `ev-${testRun}`,
+          editorEditGeneration: 1,
+          historySessionId: `h-ev-${testRun}`,
+          browserSaveAttemptId: `att-ev-${testRun}`,
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const [afterEv] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    expect(afterEv.content).toContain("AGENT_EV");
+    expect(afterEv.content).toContain("LIVE_EV");
+  });
+
+  it("Point 5: failed History backup error log contains neither page text, title, nor document id", async () => {
+    const secretId = `secret-doc-id-${++testRun}`;
+    const secretTitle = `TOP_SECRET_TITLE_${testRun}`;
+    const secretBody = `PRIVATE_CUSTOMER_SENTENCE_${testRun}`;
+    DOCUMENT_ID = secretId;
+    const oldIso = new Date(Date.now() - 60_000).toISOString();
+    await getDb().insert(schema.documents).values({
+      id: secretId,
+      ownerEmail: OWNER,
+      title: secretTitle,
+      content: "Older saved body",
+      bodyRevision: 1,
+      visibility: "private",
+      createdAt: oldIso,
+      updatedAt: oldIso,
+    });
+    await collab.applyUpdate(
+      secretId,
+      Buffer.from(updateFromParagraphs(940, [secretBody]), "base64"),
+    );
+    await getDbExec().execute({
+      sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
+      args: [new Date(Date.now() - 30_000).toISOString(), secretId],
+    });
+    const rev1 = await currentRevision();
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const origInsert = getDb().insert.bind(getDb());
+    const insertSpy = vi.spyOn(getDb(), "insert").mockImplementation(((
+      table: unknown,
+    ) => {
+      if (table === schema.documentVersions) {
+        return {
+          values: () => ({
+            onConflictDoNothing: () => ({
+              returning: async () => {
+                throw Object.assign(
+                  new Error(
+                    `Failed query: insert into document_versions params: ${secretId}, ${secretTitle}, ${secretBody}`,
+                  ),
+                  { code: "23505" },
+                );
+              },
+            }),
+          }),
+        } as never;
+      }
+      return origInsert(table as never);
+    }) as never);
+    try {
+      await expect(
+        adopt({
+          revision: rev1,
+          adoptionUpdateBase64: buildBlindOverwriteProposal(
+            await collab.getState(secretId),
+            ["Older saved body"],
+            941,
+          ),
+        }),
+      ).rejects.toMatchObject({
+        statusCode: 503,
+        errorCode: "history_backup_failed",
+      });
+    } finally {
+      insertSpy.mockRestore();
+    }
+    const logged = errorSpy.mock.calls
+      .flat()
+      .map((arg) =>
+        arg instanceof Error ? `${arg.name}: ${arg.message}` : String(arg),
+      )
+      .join("\n");
+    errorSpy.mockRestore();
+    expect(logged).toContain("history_backup_failed");
+    expect(logged).not.toContain(secretBody);
+    expect(logged).not.toContain(secretTitle);
+    expect(logged).not.toContain(secretId);
+  });
 });

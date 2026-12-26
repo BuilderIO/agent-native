@@ -33,7 +33,18 @@ import {
 } from "@agent-native/creative-context/server";
 import type { CreativeContextReuseLabel } from "@agent-native/creative-context/types";
 import DiffMatchPatch, { DIFF_INSERT } from "diff-match-patch";
-import { and, asc, desc, eq, gt, inArray, isNull, lte, or } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gt,
+  gte,
+  inArray,
+  isNull,
+  lte,
+  or,
+} from "drizzle-orm";
 import * as Y from "yjs";
 import { z } from "zod";
 
@@ -253,6 +264,78 @@ function documentUpdateResponse(
           }
         : {}),
   };
+}
+
+const RESTORE_OR_UNDO_OPERATIONS = [
+  "restore-document-version",
+  "undo-document-change",
+] as const;
+
+function firstItem<T>(rows: readonly T[]): T | undefined {
+  return rows.length > 0 ? rows[0] : undefined;
+}
+
+function safeErrorKind(error: unknown): string {
+  if (!error || typeof error !== "object") return typeof error;
+  const record = error as { name?: unknown; code?: unknown; cause?: unknown };
+  const name = typeof record.name === "string" ? record.name : "Error";
+  const directCode =
+    typeof record.code === "string" || typeof record.code === "number"
+      ? String(record.code)
+      : null;
+  const cause =
+    record.cause && typeof record.cause === "object"
+      ? (record.cause as { code?: unknown })
+      : null;
+  const causeCode =
+    cause && (typeof cause.code === "string" || typeof cause.code === "number")
+      ? String(cause.code)
+      : null;
+  const code = directCode ?? causeCode;
+  return code ? `${name}(${code})` : name;
+}
+
+/**
+ * Shared live-copy check for both `everRefusedRevisions` and fresh-adoption
+ * guards: returns true only when the server's live Y.Doc still holds the
+ * outside write (either via `bodyHoldsChanges` or because every inserted span
+ * from `beforeContent -> afterContent` is still in live and absent from
+ * `candidateContent`). When the user deliberately deleted the outside write,
+ * live no longer holds it and this returns false.
+ */
+function liveHoldsOutsideWrite(
+  collabState: Uint8Array,
+  beforeContent: string,
+  afterContent: string,
+  candidateContent: string,
+): boolean {
+  const liveDoc = new Y.Doc();
+  try {
+    Y.applyUpdate(liveDoc, collabState);
+    const liveBody = materializeLiveBody(liveDoc);
+    if (liveBody.kind !== "body") return false;
+    if (bodyHoldsChanges(beforeContent, liveBody.markdown, afterContent)) {
+      return true;
+    }
+    const dmp = new DiffMatchPatch();
+    const diffs = dmp.diff_main(beforeContent, afterContent, true);
+    dmp.diff_cleanupSemantic(diffs);
+    const insertedSpans = diffs
+      .filter(([op, text]) => op === DIFF_INSERT && text.trim().length > 0)
+      .map(([, text]) => text.trim());
+    return (
+      insertedSpans.length > 0 &&
+      insertedSpans.every(
+        (span) =>
+          liveBody.markdown.includes(span) && !candidateContent.includes(span),
+      )
+    );
+  } catch {
+    // coercion-ok: undecodable live snapshot treated as not holding outside write
+    return false;
+  } finally {
+    liveDoc.destroy();
+  }
 }
 
 function documentConflictResponse(
@@ -1671,7 +1754,7 @@ const updateDocumentAction = defineAction({
               if (error instanceof CollabStateMalformedError) {
                 console.warn(
                   "update-document: malformed collab adoption state; preserving candidate in History",
-                  error,
+                  safeErrorKind(error),
                 );
                 await preserveUnmergedContent(
                   authoredCandidateContent ?? content,
@@ -1744,10 +1827,13 @@ const updateDocumentAction = defineAction({
                 claimedBaseRevisionToken,
               )
             ) {
-              // Item 4: a revision that was refused before later being adopted
-              // cannot let a delayed/retried save claiming that base strip the
-              // outside edit that caused the earlier refusal.
-              const versionRows = await (tx as ReturnType<typeof getDb>)
+              // Item 4 + Point 3 + Point 4: a revision refused before later being
+              // adopted cannot let a delayed/retried save strip the outside edit
+              // while the live copy STILL holds that outside edit. Query the
+              // bounded revision window separately from null-revision restore/undo
+              // rows so legacy null rows never crowd out real revisions.
+              const windowMinRev = Math.max(0, claimedBaseRevNum - 5);
+              const revRows = await (tx as ReturnType<typeof getDb>)
                 .select({
                   content: schema.documentVersions.content,
                   bodyRevision: schema.documentVersions.bodyRevision,
@@ -1763,16 +1849,15 @@ const updateDocumentAction = defineAction({
                   and(
                     eq(schema.documentVersions.ownerEmail, ownerEmail),
                     eq(schema.documentVersions.documentId, id),
-                    or(
-                      lte(
-                        schema.documentVersions.bodyRevision,
-                        claimedBaseRevNum,
-                      ),
-                      isNull(schema.documentVersions.bodyRevision),
+                    gte(schema.documentVersions.bodyRevision, windowMinRev),
+                    lte(
+                      schema.documentVersions.bodyRevision,
+                      claimedBaseRevNum,
                     ),
                   ),
                 )
                 .orderBy(
+                  desc(schema.documentVersions.bodyRevision),
                   desc(schema.documentVersions.createdAt),
                   desc(schema.documentVersions.id),
                 )
@@ -1782,7 +1867,8 @@ const updateDocumentAction = defineAction({
                 { content: string; bodyRevision: number | null }
               >();
               const bodyByRev = new Map<number, string>();
-              for (const row of versionRows) {
+              let anchorCreatedAt: string | null = null;
+              for (const row of revRows) {
                 if (row.checkpointKind === "before" && row.groupId) {
                   if (!beforeByGroup.has(row.groupId)) {
                     beforeByGroup.set(row.groupId, {
@@ -1797,20 +1883,85 @@ const updateDocumentAction = defineAction({
                 ) {
                   bodyByRev.set(row.bodyRevision, row.content);
                 }
+                if (
+                  anchorCreatedAt === null &&
+                  row.bodyRevision !== null &&
+                  row.bodyRevision >= Math.max(0, claimedBaseRevNum - 1)
+                ) {
+                  anchorCreatedAt = row.createdAt;
+                }
               }
-              const outsideAtOrBefore = versionRows.find(
+              let outsideAtOrBefore:
+                | {
+                    content: string;
+                    bodyRevision: number | null;
+                    groupId: string | null;
+                  }
+                | undefined = revRows.find(
                 (row) =>
                   row.checkpointKind === "after" &&
                   isOutsideWrite(row) &&
-                  (row.bodyRevision === claimedBaseRevNum ||
-                    row.bodyRevision === null ||
-                    (row.bodyRevision < claimedBaseRevNum &&
-                      row.bodyRevision >= Math.max(0, claimedBaseRevNum - 4))),
+                  row.bodyRevision !== null &&
+                  row.bodyRevision >= Math.max(0, claimedBaseRevNum - 4) &&
+                  row.bodyRevision <= claimedBaseRevNum,
               );
+              if (!outsideAtOrBefore && anchorCreatedAt !== null) {
+                const nullRestoreRows = await (tx as ReturnType<typeof getDb>)
+                  .select({
+                    content: schema.documentVersions.content,
+                    bodyRevision: schema.documentVersions.bodyRevision,
+                    groupId: schema.documentVersions.groupId,
+                    groupKind: schema.documentVersions.groupKind,
+                    actorKind: schema.documentVersions.actorKind,
+                    origin: schema.documentVersions.origin,
+                    checkpointKind: schema.documentVersions.checkpointKind,
+                  })
+                  .from(schema.documentVersions)
+                  .where(
+                    and(
+                      eq(schema.documentVersions.ownerEmail, ownerEmail),
+                      eq(schema.documentVersions.documentId, id),
+                      isNull(schema.documentVersions.bodyRevision),
+                      eq(schema.documentVersions.checkpointKind, "after"),
+                      inArray(schema.documentVersions.operation, [
+                        ...RESTORE_OR_UNDO_OPERATIONS,
+                      ]),
+                      gte(schema.documentVersions.createdAt, anchorCreatedAt),
+                    ),
+                  )
+                  .orderBy(
+                    desc(schema.documentVersions.createdAt),
+                    desc(schema.documentVersions.id),
+                  )
+                  .limit(8);
+                outsideAtOrBefore = nullRestoreRows.find(isOutsideWrite);
+              }
               if (outsideAtOrBefore) {
-                const groupBefore = outsideAtOrBefore.groupId
+                let groupBefore = outsideAtOrBefore.groupId
                   ? beforeByGroup.get(outsideAtOrBefore.groupId)
                   : undefined;
+                if (!groupBefore && outsideAtOrBefore.groupId) {
+                  const beforeLookups = await (tx as ReturnType<typeof getDb>)
+                    .select({
+                      content: schema.documentVersions.content,
+                      bodyRevision: schema.documentVersions.bodyRevision,
+                    })
+                    .from(schema.documentVersions)
+                    .where(
+                      and(
+                        eq(schema.documentVersions.ownerEmail, ownerEmail),
+                        eq(schema.documentVersions.documentId, id),
+                        eq(
+                          schema.documentVersions.groupId,
+                          outsideAtOrBefore.groupId,
+                        ),
+                        eq(schema.documentVersions.checkpointKind, "before"),
+                      ),
+                    )
+                    .limit(1);
+                  const beforeRowLookup = firstItem(beforeLookups);
+                  if (beforeRowLookup) groupBefore = beforeRowLookup;
+                }
                 const priorRevNum =
                   groupBefore?.bodyRevision ??
                   (outsideAtOrBefore.bodyRevision !== null &&
@@ -1831,6 +1982,12 @@ const updateDocumentAction = defineAction({
                     beforeContent,
                     authoredCandidateContent,
                     outsideAtOrBefore.content,
+                  ) &&
+                  liveHoldsOutsideWrite(
+                    collabAdoptionState.state,
+                    beforeContent,
+                    outsideAtOrBefore.content,
+                    authoredCandidateContent,
                   )
                 ) {
                   if (priorRevNum !== null && priorRevNum < claimedBaseRevNum) {
@@ -1863,13 +2020,11 @@ const updateDocumentAction = defineAction({
               fallbackAdoptedBody !== null &&
               fallbackAdopted.revision < claimedBaseRevNum
             ) {
-              // Item 3: claimed base is newer than the collab marker (e.g.
-              // autosave fired before the first adoption answer arrived). Fall
-              // back to the marker base ONLY when History shows an outside
-              // write (agent, API, restore) in (marker, claimed] that the
-              // candidate does not hold. Browser-only writes keep today's
-              // behaviour so a person's own deletion is never undone.
-              const markerAndRangeRows = await (tx as ReturnType<typeof getDb>)
+              // Item 3 + Point 4: claimed base is newer than the collab marker.
+              // Query the revision range newest-first separately from
+              // null-revision restore/undo rows (and only check null rows when
+              // the marker's own row timestamp is found).
+              const rangeRows = await (tx as ReturnType<typeof getDb>)
                 .select({
                   content: schema.documentVersions.content,
                   bodyRevision: schema.documentVersions.bodyRevision,
@@ -1886,28 +2041,20 @@ const updateDocumentAction = defineAction({
                   and(
                     eq(schema.documentVersions.ownerEmail, ownerEmail),
                     eq(schema.documentVersions.documentId, id),
-                    or(
-                      and(
-                        gt(
-                          schema.documentVersions.bodyRevision,
-                          fallbackAdopted.revision,
-                        ),
-                        lte(
-                          schema.documentVersions.bodyRevision,
-                          claimedBaseRevNum,
-                        ),
-                      ),
-                      eq(
-                        schema.documentVersions.bodyRevision,
-                        fallbackAdopted.revision,
-                      ),
-                      isNull(schema.documentVersions.bodyRevision),
+                    gte(
+                      schema.documentVersions.bodyRevision,
+                      fallbackAdopted.revision,
+                    ),
+                    lte(
+                      schema.documentVersions.bodyRevision,
+                      claimedBaseRevNum,
                     ),
                   ),
                 )
                 .orderBy(
-                  asc(schema.documentVersions.createdAt),
-                  asc(schema.documentVersions.id),
+                  desc(schema.documentVersions.bodyRevision),
+                  desc(schema.documentVersions.createdAt),
+                  desc(schema.documentVersions.id),
                 )
                 .limit(48);
 
@@ -1915,39 +2062,43 @@ const updateDocumentAction = defineAction({
               const beforeByGroup = new Map<string, string>();
               const bodyByRev = new Map<number, string>();
               bodyByRev.set(fallbackAdopted.revision, fallbackAdoptedBody);
-              for (const row of markerAndRangeRows) {
+              for (const row of rangeRows) {
                 if (
+                  markerCreatedAt === null &&
                   row.bodyRevision === fallbackAdopted.revision &&
                   row.checkpointKind === "after"
                 ) {
                   markerCreatedAt = row.createdAt;
                 }
-                if (row.checkpointKind === "before" && row.groupId) {
+                if (
+                  row.checkpointKind === "before" &&
+                  row.groupId &&
+                  !beforeByGroup.has(row.groupId)
+                ) {
                   beforeByGroup.set(row.groupId, row.content);
                 }
-                if (row.bodyRevision !== null) {
+                if (
+                  row.bodyRevision !== null &&
+                  !bodyByRev.has(row.bodyRevision)
+                ) {
                   bodyByRev.set(row.bodyRevision, row.content);
                 }
               }
 
               let lacksOutsideWrite = false;
-              for (const row of markerAndRangeRows) {
+              for (const row of rangeRows) {
                 if (row.checkpointKind !== "after") continue;
                 if (!isOutsideWrite(row)) continue;
-                const inRange =
-                  row.bodyRevision !== null
-                    ? row.bodyRevision > fallbackAdopted.revision &&
-                      row.bodyRevision <= claimedBaseRevNum
-                    : (row.operation === "restore-document-version" ||
-                        row.operation === "undo-document-change") &&
-                      (markerCreatedAt === null ||
-                        row.createdAt >= markerCreatedAt);
-                if (!inRange) continue;
+                if (
+                  row.bodyRevision === null ||
+                  row.bodyRevision <= fallbackAdopted.revision ||
+                  row.bodyRevision > claimedBaseRevNum
+                ) {
+                  continue;
+                }
                 const beforeContent =
                   (row.groupId ? beforeByGroup.get(row.groupId) : undefined) ??
-                  (row.bodyRevision !== null
-                    ? bodyByRev.get(row.bodyRevision - 1)
-                    : undefined) ??
+                  bodyByRev.get(row.bodyRevision - 1) ??
                   fallbackAdoptedBody;
                 if (beforeContent === row.content) continue;
                 if (
@@ -1959,6 +2110,68 @@ const updateDocumentAction = defineAction({
                 ) {
                   lacksOutsideWrite = true;
                   break;
+                }
+              }
+              if (!lacksOutsideWrite && markerCreatedAt !== null) {
+                const nullRestoreRows = await (tx as ReturnType<typeof getDb>)
+                  .select({
+                    content: schema.documentVersions.content,
+                    groupId: schema.documentVersions.groupId,
+                    groupKind: schema.documentVersions.groupKind,
+                    actorKind: schema.documentVersions.actorKind,
+                    origin: schema.documentVersions.origin,
+                    operation: schema.documentVersions.operation,
+                  })
+                  .from(schema.documentVersions)
+                  .where(
+                    and(
+                      eq(schema.documentVersions.ownerEmail, ownerEmail),
+                      eq(schema.documentVersions.documentId, id),
+                      isNull(schema.documentVersions.bodyRevision),
+                      eq(schema.documentVersions.checkpointKind, "after"),
+                      inArray(schema.documentVersions.operation, [
+                        ...RESTORE_OR_UNDO_OPERATIONS,
+                      ]),
+                      gte(schema.documentVersions.createdAt, markerCreatedAt),
+                    ),
+                  )
+                  .orderBy(
+                    desc(schema.documentVersions.createdAt),
+                    desc(schema.documentVersions.id),
+                  )
+                  .limit(16);
+                for (const row of nullRestoreRows) {
+                  if (!isOutsideWrite(row)) continue;
+                  let beforeContent = row.groupId
+                    ? beforeByGroup.get(row.groupId)
+                    : undefined;
+                  if (beforeContent === undefined && row.groupId) {
+                    const beforeLookups = await (tx as ReturnType<typeof getDb>)
+                      .select({ content: schema.documentVersions.content })
+                      .from(schema.documentVersions)
+                      .where(
+                        and(
+                          eq(schema.documentVersions.ownerEmail, ownerEmail),
+                          eq(schema.documentVersions.documentId, id),
+                          eq(schema.documentVersions.groupId, row.groupId),
+                          eq(schema.documentVersions.checkpointKind, "before"),
+                        ),
+                      )
+                      .limit(1);
+                    beforeContent = firstItem(beforeLookups)?.content;
+                  }
+                  const effectiveBefore = beforeContent ?? fallbackAdoptedBody;
+                  if (effectiveBefore === row.content) continue;
+                  if (
+                    !bodyHoldsChanges(
+                      effectiveBefore,
+                      authoredCandidateContent,
+                      row.content,
+                    )
+                  ) {
+                    lacksOutsideWrite = true;
+                    break;
+                  }
                 }
               }
               if (lacksOutsideWrite) {
@@ -1973,13 +2186,10 @@ const updateDocumentAction = defineAction({
               collabAdoptionState.adoptedViaSnapshotAtMs !== null &&
               Date.now() - collabAdoptionState.adoptedViaSnapshotAtMs <= 10_000
             ) {
-              // Fresh adoption race: adopt-document-snapshot just adopted an
-              // outside write (R1) into the live doc milliseconds before an
-              // in-flight pre-adoption browser save (authored on R0, claiming
-              // base R1) reached update-document. If the live Y.Doc still holds
-              // R1's change while candidate lacks it, this save was not a
-              // deliberate deletion — rebase it onto R0 and merge both sides.
-              const recentRows = await (tx as ReturnType<typeof getDb>)
+              // Fresh adoption race + Point 3 + Point 4: query revision rows
+              // separately from null-revision restore/undo rows, and use the
+              // shared liveHoldsOutsideWrite helper.
+              const recentRevRows = await (tx as ReturnType<typeof getDb>)
                 .select({
                   content: schema.documentVersions.content,
                   bodyRevision: schema.documentVersions.bodyRevision,
@@ -1988,48 +2198,111 @@ const updateDocumentAction = defineAction({
                   actorKind: schema.documentVersions.actorKind,
                   origin: schema.documentVersions.origin,
                   checkpointKind: schema.documentVersions.checkpointKind,
+                  createdAt: schema.documentVersions.createdAt,
                 })
                 .from(schema.documentVersions)
                 .where(
                   and(
                     eq(schema.documentVersions.ownerEmail, ownerEmail),
                     eq(schema.documentVersions.documentId, id),
-                    or(
-                      eq(
-                        schema.documentVersions.bodyRevision,
-                        claimedBaseRevNum,
-                      ),
-                      eq(
-                        schema.documentVersions.bodyRevision,
-                        Math.max(0, claimedBaseRevNum - 1),
-                      ),
-                      isNull(schema.documentVersions.bodyRevision),
-                    ),
+                    inArray(schema.documentVersions.bodyRevision, [
+                      claimedBaseRevNum,
+                      Math.max(0, claimedBaseRevNum - 1),
+                    ]),
                   ),
                 )
-                .orderBy(desc(schema.documentVersions.createdAt))
+                .orderBy(
+                  desc(schema.documentVersions.bodyRevision),
+                  desc(schema.documentVersions.createdAt),
+                  desc(schema.documentVersions.id),
+                )
                 .limit(24);
-              const outsideAtClaimed = recentRows.find(
+              let outsideAtClaimed:
+                | {
+                    content: string;
+                    bodyRevision: number | null;
+                    groupId: string | null;
+                  }
+                | undefined = recentRevRows.find(
                 (row) =>
                   row.checkpointKind === "after" &&
                   isOutsideWrite(row) &&
-                  (row.bodyRevision === claimedBaseRevNum ||
-                    row.bodyRevision === null),
+                  row.bodyRevision === claimedBaseRevNum,
               );
+              const anchorRow = recentRevRows.find(
+                (row) =>
+                  row.bodyRevision === claimedBaseRevNum ||
+                  row.bodyRevision === Math.max(0, claimedBaseRevNum - 1),
+              );
+              if (!outsideAtClaimed && anchorRow) {
+                const nullRestoreRows = await (tx as ReturnType<typeof getDb>)
+                  .select({
+                    content: schema.documentVersions.content,
+                    bodyRevision: schema.documentVersions.bodyRevision,
+                    groupId: schema.documentVersions.groupId,
+                    groupKind: schema.documentVersions.groupKind,
+                    actorKind: schema.documentVersions.actorKind,
+                    origin: schema.documentVersions.origin,
+                  })
+                  .from(schema.documentVersions)
+                  .where(
+                    and(
+                      eq(schema.documentVersions.ownerEmail, ownerEmail),
+                      eq(schema.documentVersions.documentId, id),
+                      isNull(schema.documentVersions.bodyRevision),
+                      eq(schema.documentVersions.checkpointKind, "after"),
+                      inArray(schema.documentVersions.operation, [
+                        ...RESTORE_OR_UNDO_OPERATIONS,
+                      ]),
+                      gte(
+                        schema.documentVersions.createdAt,
+                        anchorRow.createdAt,
+                      ),
+                    ),
+                  )
+                  .orderBy(
+                    desc(schema.documentVersions.createdAt),
+                    desc(schema.documentVersions.id),
+                  )
+                  .limit(8);
+                outsideAtClaimed = nullRestoreRows.find(isOutsideWrite);
+              }
               if (outsideAtClaimed) {
-                const beforeRow =
+                let beforeRow =
                   (outsideAtClaimed.groupId
-                    ? recentRows.find(
+                    ? recentRevRows.find(
                         (row) =>
                           row.checkpointKind === "before" &&
                           row.groupId === outsideAtClaimed.groupId,
                       )
                     : undefined) ??
-                  recentRows.find(
+                  recentRevRows.find(
                     (row) =>
                       row.bodyRevision !== null &&
                       row.bodyRevision === claimedBaseRevNum - 1,
                   );
+                if (!beforeRow && outsideAtClaimed.groupId) {
+                  const beforeLookups = await (tx as ReturnType<typeof getDb>)
+                    .select({
+                      content: schema.documentVersions.content,
+                      bodyRevision: schema.documentVersions.bodyRevision,
+                    })
+                    .from(schema.documentVersions)
+                    .where(
+                      and(
+                        eq(schema.documentVersions.ownerEmail, ownerEmail),
+                        eq(schema.documentVersions.documentId, id),
+                        eq(
+                          schema.documentVersions.groupId,
+                          outsideAtClaimed.groupId,
+                        ),
+                        eq(schema.documentVersions.checkpointKind, "before"),
+                      ),
+                    )
+                    .limit(1);
+                  if (beforeLookups.length > 0)
+                    beforeRow = beforeLookups[0] as never;
+                }
                 const beforeContent = beforeRow?.content ?? null;
                 const priorRevNum =
                   beforeRow?.bodyRevision ??
@@ -2041,75 +2314,22 @@ const updateDocumentAction = defineAction({
                     beforeContent,
                     authoredCandidateContent,
                     outsideAtClaimed.content,
+                  ) &&
+                  liveHoldsOutsideWrite(
+                    collabAdoptionState.state,
+                    beforeContent,
+                    outsideAtClaimed.content,
+                    authoredCandidateContent,
                   )
                 ) {
-                  let liveHoldsOutside = false;
-                  const liveDoc = new Y.Doc();
-                  try {
-                    Y.applyUpdate(liveDoc, collabAdoptionState.state);
-                    const liveBody = materializeLiveBody(liveDoc);
-                    if (liveBody.kind === "body") {
-                      liveHoldsOutside = bodyHoldsChanges(
-                        beforeContent,
-                        liveBody.markdown,
-                        outsideAtClaimed.content,
-                      );
-                      if (!liveHoldsOutside) {
-                        // When Yjs merges peer typing at the exact same position
-                        // before the adopted outside insertion (e.g. "wordC wordG"),
-                        // bodyHoldsChanges returns false even though every outside
-                        // inserted span is still present in live and absent from
-                        // the pre-adoption candidate.
-                        const dmp = new DiffMatchPatch();
-                        const diffs = dmp.diff_main(
-                          beforeContent,
-                          outsideAtClaimed.content,
-                          true,
-                        );
-                        dmp.diff_cleanupSemantic(diffs);
-                        const insertedSpans = diffs
-                          .filter(
-                            ([op, text]) =>
-                              op === DIFF_INSERT && text.trim().length > 0,
-                          )
-                          .map(([, text]) => text.trim());
-                        if (
-                          insertedSpans.length > 0 &&
-                          insertedSpans.every(
-                            (span) =>
-                              liveBody.markdown.includes(span) &&
-                              !authoredCandidateContent.includes(span),
-                          )
-                        ) {
-                          liveHoldsOutside = true;
-                        }
-                      }
-                    }
-                  } catch {
-                    // coercion-ok: undecodable live snapshot skips recent-adoption heuristic
-                    liveHoldsOutside = false;
-                  } finally {
-                    liveDoc.destroy();
-                  }
-                  if (liveHoldsOutside) {
-                    if (
-                      priorRevNum !== null &&
-                      priorRevNum < claimedBaseRevNum
-                    ) {
-                      const parsedPrior = parseDocumentRevisionToken(
-                        documentRevisionToken(priorRevNum, beforeContent),
-                      );
-                      if (parsedPrior) {
-                        effectiveAuthoredBase = parsedPrior;
-                        effectiveAuthoredBaseContent = beforeContent;
-                        usedMarkerFallback = true;
-                      } else {
-                        await preserveUnmergedContent(
-                          authoredCandidateContent,
-                          "provenance",
-                        );
-                        return;
-                      }
+                  if (priorRevNum !== null && priorRevNum < claimedBaseRevNum) {
+                    const parsedPrior = parseDocumentRevisionToken(
+                      documentRevisionToken(priorRevNum, beforeContent),
+                    );
+                    if (parsedPrior) {
+                      effectiveAuthoredBase = parsedPrior;
+                      effectiveAuthoredBaseContent = beforeContent;
+                      usedMarkerFallback = true;
                     } else {
                       await preserveUnmergedContent(
                         authoredCandidateContent,
@@ -2117,6 +2337,12 @@ const updateDocumentAction = defineAction({
                       );
                       return;
                     }
+                  } else {
+                    await preserveUnmergedContent(
+                      authoredCandidateContent,
+                      "provenance",
+                    );
+                    return;
                   }
                 }
               }
@@ -2233,8 +2459,6 @@ const updateDocumentAction = defineAction({
                       groupKind: schema.documentVersions.groupKind,
                       actorKind: schema.documentVersions.actorKind,
                       origin: schema.documentVersions.origin,
-                      operation: schema.documentVersions.operation,
-                      bodyRevision: schema.documentVersions.bodyRevision,
                     })
                     .from(schema.documentVersions)
                     .where(
@@ -2242,20 +2466,20 @@ const updateDocumentAction = defineAction({
                         eq(schema.documentVersions.ownerEmail, ownerEmail),
                         eq(schema.documentVersions.documentId, id),
                         eq(schema.documentVersions.checkpointKind, "after"),
-                        or(
-                          and(
-                            gt(
-                              schema.documentVersions.bodyRevision,
-                              parsedMarker.revision,
-                            ),
-                            lte(
-                              schema.documentVersions.bodyRevision,
-                              historyBefore.bodyRevision,
-                            ),
-                          ),
-                          isNull(schema.documentVersions.bodyRevision),
+                        gt(
+                          schema.documentVersions.bodyRevision,
+                          parsedMarker.revision,
+                        ),
+                        lte(
+                          schema.documentVersions.bodyRevision,
+                          historyBefore.bodyRevision,
                         ),
                       ),
+                    )
+                    .orderBy(
+                      desc(schema.documentVersions.bodyRevision),
+                      desc(schema.documentVersions.createdAt),
+                      desc(schema.documentVersions.id),
                     )
                     .limit(32);
                   allowMarkerBlockMerge = rangeAfterRows.some(
@@ -2266,6 +2490,67 @@ const updateDocumentAction = defineAction({
                         row.origin === "frontend"
                       ),
                   );
+                  if (!allowMarkerBlockMerge) {
+                    const markerRows = await (tx as ReturnType<typeof getDb>)
+                      .select({ createdAt: schema.documentVersions.createdAt })
+                      .from(schema.documentVersions)
+                      .where(
+                        and(
+                          eq(schema.documentVersions.ownerEmail, ownerEmail),
+                          eq(schema.documentVersions.documentId, id),
+                          eq(schema.documentVersions.checkpointKind, "after"),
+                          eq(
+                            schema.documentVersions.bodyRevision,
+                            parsedMarker.revision,
+                          ),
+                        ),
+                      )
+                      .orderBy(
+                        desc(schema.documentVersions.createdAt),
+                        desc(schema.documentVersions.id),
+                      )
+                      .limit(1);
+                    const markerRow = firstItem(markerRows);
+                    if (markerRow) {
+                      const nullRestoreAfterRows = await (
+                        tx as ReturnType<typeof getDb>
+                      )
+                        .select({
+                          groupKind: schema.documentVersions.groupKind,
+                          actorKind: schema.documentVersions.actorKind,
+                          origin: schema.documentVersions.origin,
+                        })
+                        .from(schema.documentVersions)
+                        .where(
+                          and(
+                            eq(schema.documentVersions.ownerEmail, ownerEmail),
+                            eq(schema.documentVersions.documentId, id),
+                            isNull(schema.documentVersions.bodyRevision),
+                            eq(schema.documentVersions.checkpointKind, "after"),
+                            inArray(schema.documentVersions.operation, [
+                              ...RESTORE_OR_UNDO_OPERATIONS,
+                            ]),
+                            gte(
+                              schema.documentVersions.createdAt,
+                              markerRow.createdAt,
+                            ),
+                          ),
+                        )
+                        .orderBy(
+                          desc(schema.documentVersions.createdAt),
+                          desc(schema.documentVersions.id),
+                        )
+                        .limit(8);
+                      allowMarkerBlockMerge = nullRestoreAfterRows.some(
+                        (row) =>
+                          !(
+                            row.groupKind === "human_session" &&
+                            row.actorKind === "human" &&
+                            row.origin === "frontend"
+                          ),
+                      );
+                    }
+                  }
                 }
               }
               const blockMerged =
@@ -2776,7 +3061,7 @@ const updateDocumentAction = defineAction({
               ).catch((error) => {
                 console.warn(
                   "update-document: failed to stamp proven base adoption marker",
-                  error,
+                  safeErrorKind(error),
                 );
               });
             }
@@ -2858,7 +3143,7 @@ const updateDocumentAction = defineAction({
           }).catch((error) => {
             console.warn(
               "update-document: failed to stamp collab adoption marker",
-              error,
+              safeErrorKind(error),
             );
           });
         } else if (browserSaveMarkerState.provenBaseFallback) {
@@ -2887,7 +3172,7 @@ const updateDocumentAction = defineAction({
           ).catch((error) => {
             console.warn(
               "update-document: failed to stamp proven base adoption marker",
-              error,
+              safeErrorKind(error),
             );
           });
         }
