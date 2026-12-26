@@ -201,7 +201,17 @@ export function communitySample(id: Id) {
 }
 
 /** Search findings apply only while the sample still matches the search. */
-export function feedbackFinding(name: string | undefined, total: number) {
+export function feedbackFinding(
+  name: string | undefined,
+  total: number,
+):
+  | "twoRecent"
+  | "threeRecent"
+  | "fiveRecent"
+  | "noneFound"
+  | "graphvizSearch"
+  | "designSearch"
+  | undefined {
   if (
     total === 2 &&
     (name === "muCommander" ||

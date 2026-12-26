@@ -1,3 +1,4 @@
+import { clipSlide, deckcraftSorterClip } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -21,6 +22,7 @@ export const deckcraft: AppGuide = {
     alt: "A travel slideshow in DeckCraft, with slide thumbnails on the left and the title slide open in the middle",
   },
   slides: [
+    clipSlide(deckcraftSorterClip),
     {
       src: "/store-preview/guides/powerpoint/cover-deckcraft.webp",
       alt: "The NASA cover slide in DeckCraft.",

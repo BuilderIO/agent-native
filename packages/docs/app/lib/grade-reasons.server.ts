@@ -199,7 +199,7 @@ export const gradeReasons: Partial<
     Arc: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+          "We haven’t tested moving bookmarks, passwords, extensions or settings from Arc. It stopped working on December 22, 2026, and we had no installed copy to try an import from.",
         status: "Not tested",
       },
       Development: {
@@ -226,14 +226,14 @@ export const gradeReasons: Partial<
     Brave: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+          "We haven’t tested moving bookmarks, passwords, extensions or settings from Arc. It stopped working on December 22, 2026, and we had no installed copy to try an import from.",
         status: "Not tested",
       },
     },
     Zen: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+          "We haven’t tested moving bookmarks, passwords, extensions or settings from Arc. It stopped working on December 22, 2026, and we had no installed copy to try an import from.",
         status: "Not tested",
       },
     },
@@ -376,7 +376,7 @@ export const gradeReasons: Partial<
     Conductor: {
       Compatibility: {
         sentence:
-          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+          "All three work directly on your code. We didn’t use a Conductor account, so we haven’t tested whether its instructions, past sessions and settings come across.",
         status: "Not tested",
       },
       Performance: {
@@ -388,7 +388,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Compatibility: {
         sentence:
-          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+          "All three work directly on your code. We didn’t use a Conductor account, so we haven’t tested whether its instructions, past sessions and settings come across.",
         status: "Not tested",
       },
       Performance: {
@@ -400,7 +400,7 @@ export const gradeReasons: Partial<
     Emdash: {
       Compatibility: {
         sentence:
-          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+          "All three work directly on your code. We didn’t use a Conductor account, so we haven’t tested whether its instructions, past sessions and settings come across.",
         status: "Not tested",
       },
       Performance: {
@@ -3327,7 +3327,7 @@ export const gradeReasons: Partial<
     Conductor: {
       Compatibility: {
         sentence:
-          "Both work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+          "Both work directly on your code. We didn’t use a Conductor account, so we haven’t tested whether its instructions, past sessions and settings come across.",
         status: "Not tested",
       },
       Performance: {
@@ -3339,7 +3339,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Compatibility: {
         sentence:
-          "Both work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+          "Both work directly on your code. We didn’t use a Conductor account, so we haven’t tested whether its instructions, past sessions and settings come across.",
         status: "Not tested",
       },
       Performance: {
@@ -3438,7 +3438,7 @@ export const gradeReasons: Partial<
     Arc: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+          "We haven’t tested moving bookmarks, passwords, extensions or settings from Arc. It stopped working on December 22, 2026, and we had no installed copy to try an import from.",
         status: "Not tested",
       },
       Development: {
@@ -3465,7 +3465,7 @@ export const gradeReasons: Partial<
     Zen: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+          "We haven’t tested moving bookmarks, passwords, extensions or settings from Arc. It stopped working on December 22, 2026, and we had no installed copy to try an import from.",
         status: "Not tested",
       },
     },
