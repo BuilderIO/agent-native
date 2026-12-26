@@ -33,6 +33,224 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "In the History panel, choose a step, click Pin Wipe and drag the divider. Press Escape to close the comparison.",
   },
+  "figcraft-compare-gaps": {
+    intro:
+      "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
+    points: [
+      "When most gaps are the same size, the odd ones out turn red, so the one wide gap in a row is obvious at a glance.",
+      "Select the frame around the layers and every gap inside it is measured, not just layers picked out one by one.",
+      "If no two gaps match, nothing turns red and every measurement stays neutral.",
+    ],
+    howTo:
+      "Select sibling layers, or the frame around them, and choose View → Compare gaps (Alt+Shift+R). Press Escape to hide the measurements.",
+  },
+  "figcraft-export-presets": {
+    intro:
+      "Export the same layer or frame at 1x, 2x and 3x together, instead of adding and naming each size by hand.",
+    points: [
+      "The larger sizes get @2x and @3x suffixes set for you.",
+      "SVG and WebP can sit in the same set, and a check mark shows which presets are active.",
+      "Choose a checked preset again, or Undo once, to take the whole set back out.",
+    ],
+    howTo:
+      "Select a layer or frame, click + beside Export, then open Presets and choose PNG 1x, 2x, 3x. Click Export to save them.",
+  },
+  "figcraft-merge-shades": {
+    intro:
+      "Collapse a pile of near-identical colors into one shade per group, so a file stops carrying five versions of the same gray.",
+    points: [
+      "Each group starts with its most-used shade selected, and you can pick a different swatch where your design system specifies one.",
+      "Leave a group unchecked to keep its colors as they are.",
+      "Opacity and blend modes are preserved, and hidden or locked layers, linked styles, color variables and gradients are skipped.",
+    ],
+    howTo:
+      "Select the frame you want to clean up and choose Edit → Merge shades. Review the groups, then click Merge shades. Escape cancels.",
+  },
+  "figcraft-simulate-colorblindness": {
+    intro:
+      "Preview a page the way readers with color vision differences may see it, and catch anything that makes sense only by color.",
+    points: [
+      "Four simulations are available: Protanopia, Deuteranopia, Tritanopia and Achromatopsia, plus Normal for the original colors.",
+      "If two chart lines blend together, give them different patterns or label each line directly.",
+      "The simulations approximate full severity, and switching modes never adds an undo step.",
+    ],
+    howTo:
+      "Open View → Color vision and choose a simulation. Choose Normal to return to the original palette.",
+  },
+  "figcraft-explode-layers": {
+    intro:
+      "Pull a frame’s layers apart in space so you can select the one hidden behind the others, without changing the document.",
+    points: [
+      "The picked layer and its children stay on top for a moment, and your layer order stays the same.",
+      "Inspecting layers adds nothing to Undo, and Escape or Close leaves with your selection.",
+      "With no selection, it uses the frame at the center of the canvas or the nearest frame.",
+    ],
+    howTo:
+      "Select something in a frame and press Shift+3 (or Shift+U on keyboard layouts where Shift+3 has another job), or choose View → Explode layers.",
+  },
+  "figcraft-stress-test-text": {
+    intro:
+      "See whether a button or label still fits when translation makes it roughly a third longer, before you design the space too tight.",
+    points: [
+      "A temporary copy beside your frame has accented and repeated letters, so labels come out about 35% longer.",
+      "Clipped letters, second lines and spacing changes are easy to spot side by side.",
+      "The copy never reaches saved files, exports or undo history, and editing also clears it.",
+    ],
+    howTo:
+      "Select a frame with text and choose Text → Stress test text (Alt+Shift+T). Press Escape to remove the copy.",
+  },
+  "figcraft-swatch-pinning": {
+    intro:
+      "Keep your brand colors at the front of every color picker, in every file, instead of hunting them down again.",
+    points: [
+      "Pinned swatches lead the grid with an outline, ahead of the current, page and recent colors.",
+      "Pins stay after you reload and follow you between files.",
+      "Up to 24 colors can be pinned, and duplicates are treated as one color.",
+    ],
+    howTo:
+      "Right-click a swatch in the Fill color picker and choose Pin swatch. Right-click a pinned swatch to unpin it.",
+  },
+  "univer-compare-sheets": {
+    intro:
+      "See every value that changed between two versions of a sheet, with added and removed rows kept apart from plain price changes.",
+    points: [
+      "Rows are paired by an identifier you choose, such as a product code, and repeated identifiers pair up in order.",
+      "The comparison uses calculated values and ignores formatting, and no new sheet is added when the values match.",
+      "Both source sheets stay intact, and one Undo removes the comparison sheet.",
+    ],
+    howTo:
+      "Right-click the original sheet tab and choose Compare sheets, then pick the revised sheet and the column that identifies each row.",
+  },
+  "univer-formula-auditor": {
+    intro:
+      "Trace a wrong total back to the first input that went wrong, instead of guessing which cell in the chain to change.",
+    points: [
+      "The sidebar shows the formula, its result and intermediate calculations, and Precedents and Dependents highlight the cells feeding or using the formula.",
+      "Choose any address to follow the calculation across sheets, and edit a value to watch the result update.",
+      "Auditing leaves values and formatting untouched. Highlights cover up to 64 references per group on the current sheet, with up to 24 intermediate steps; some expressions have no separate step.",
+    ],
+    howTo:
+      "Select a cell and choose Formulas → Audit formulas, or right-click the cell and choose Audit formulas. Press Esc to clear the highlights.",
+  },
+  "univer-match-names": {
+    intro:
+      "Pair the same company across two lists even when the names are spelled differently, and keep the uncertain pairs aside for a human look.",
+    points: [
+      "Suffixes such as Inc. and LLC, punctuation, case and ampersands are normalized before names are scored against each other.",
+      "Clear matches, confidence percentages and borderline pairs marked Needs review, with their top candidates, land on a new Matched Names sheet.",
+      "Neither source list is overwritten, and a single Undo removes the generated sheet.",
+    ],
+    howTo:
+      "Select the first list, right-click and choose Match names, then pick the second list. Review the pairs marked Needs review before relying on them.",
+  },
+  "univer-split-rows": {
+    intro:
+      "Turn a cell holding a whole list of names into one row per person, with the rest of the row repeated beside each name.",
+    points: [
+      "Commas, semicolons and line breaks separate items, and double quotes keep a name like “Lee, Kim” together.",
+      "Rows without lists are kept once, and calculated values are copied beside each item.",
+      "The original sheet stays intact, and Undo once removes the new sheet.",
+    ],
+    howTo:
+      "Select the column with the lists, right-click and choose Split rows. If several selected columns hold lists, pick the column to split.",
+  },
+  "univer-unpivot-columns": {
+    intro:
+      "Turn twelve monthly columns into one clean row per month, with each customer’s details still attached to every row.",
+    points: [
+      "Columns left of the ones you unpivot stay attached as identifiers by default, and any column can be toggled before you create the sheet.",
+      "A live preview shows the shape of the result before anything is written.",
+      "The new sheet has a frozen header row and keeps your number formats, the source sheet stays untouched, and one Undo removes the result.",
+    ],
+    howTo:
+      "Select the table and choose Unpivot columns from the context menu. Keep Item as the identifier, check the preview and click Create sheet.",
+  },
+  "zed-test-screenshot": {
+    intro:
+      "See what a failed screenshot test actually caught, right under the failing line, instead of opening the expected and actual pictures side by side yourself.",
+    points: [
+      "Drag across the picture to compare expected and actual, or show only the changed pixels so a missing button stands out.",
+      "Fix the page and run the test again, and the picture goes away when it passes.",
+      "For Playwright projects with saved reference screenshots. Apple silicon Mac only.",
+    ],
+    howTo:
+      "In a project with Playwright and saved reference screenshots, click the triangle next to a test. If the page has changed, the picture appears under the failing line.",
+  },
+  "zed-compare-syntax": {
+    intro:
+      "Read a code diff with the formatting noise taken out, so the one changed calculation is what you actually look at.",
+    points: [
+      "Indentation, line wraps, quote style, optional semicolons, trailing commas and comment reflows are ignored.",
+      "Uses Difftastic when it is installed, and otherwise falls back to a built-in structural comparison for TypeScript, JavaScript, JSON, CSS, HTML and plain text.",
+      "Turning the mod off in the Store removes its task, shortcut and helper while keeping your own Zed settings untouched.",
+    ],
+    howTo:
+      "Open a file with local edits and run Compare syntax from Zed’s task runner, or press Option+Shift+Command+D. Changes are reviewed against Git HEAD.",
+  },
+  "zed-open-workspace": {
+    intro:
+      "Open a VS Code workspace file once and get every local project folder together in one Zed window.",
+    points: [
+      "Relative paths, ~/ paths and file:// links are resolved, and duplicate folders are opened only once.",
+      "Remote folders, missing paths and VS Code-only settings are skipped, so a mixed workspace still opens its local folders.",
+      "Turning the mod off in the Store removes its task, shortcut and helper while keeping your own Zed settings untouched.",
+    ],
+    howTo:
+      "Run Open workspace from Zed’s task runner, or press Option+Shift+Command+O, then choose a .code-workspace file.",
+  },
+  "code-server-modern-workbench": {
+    intro:
+      "Ask an agent about the code you are looking at without leaving it, and work in a window with the toolbar above the sidebar.",
+    points: [
+      "The question box opens right over your selection with a label naming the file and lines, so the agent knows exactly what you mean.",
+      "Press Return to send the question to the Agents panel, and Esc closes the box without sending anything.",
+    ],
+    howTo:
+      "Select code and press Cmd+K (Ctrl+K on Windows and Linux). Type your question, check the file and line label, then press Return.",
+  },
+  "code-server-vertical-tabs": {
+    intro:
+      "Find the file you already have open from a vertical list in the sidebar, grouped by editor pane, instead of hunting through the editor tabs.",
+    points: [
+      "Type part of a filename in the filter and only matching open files stay in the list.",
+      "Select an entry to jump straight to that file, with its editor group kept visible.",
+    ],
+    howTo:
+      "Open the Tabs view in the sidebar, or toggle it with Option+Shift+V. Type in Filter open tabs to narrow the list, then select a file.",
+  },
+  "zen-snooze-tabs": {
+    intro:
+      "Send a research tab away until tomorrow morning and have it back in its workspace when you are ready for it.",
+    points: [
+      "Choose Tomorrow 9 AM, Next week, or a custom date and time, and the tab leaves your workspace until it is due.",
+      "If you need the page sooner, find it in the snoozed list and choose Wake now.",
+      "Only an active, unpinned web page can be snoozed, to a time in the future.",
+    ],
+    howTo:
+      "Open Snooze tabs on the page you want to revisit and pick when it should come back.",
+  },
+  "appflowy-export-markdown": {
+    intro:
+      "Take a page, a space or the whole workspace out of AppFlowy as ordinary Markdown files you can keep, search and edit anywhere.",
+    points: [
+      "Each export makes its own folder with one Markdown file per document and subfolders for nested pages.",
+      "Headings, lists, checkboxes, simple tables and code stay editable as text.",
+      "Databases, chats and attachments stay in AppFlowy, and your pages are not moved or deleted.",
+    ],
+    howTo:
+      "Open the menu beside a page or space and choose Export Markdown, then pick a destination. For the whole workspace, use Settings → Manage data.",
+  },
+  "mailcraft-split-inbox": {
+    intro:
+      "Read the mail from people first and leave newsletters and automated notices for later, without either pile getting lost.",
+    points: [
+      "Direct and Lists tabs carry live conversation counts, and your date headings stay in place in both.",
+      "Lists holds mailing lists, newsletters, billing notices and automated updates.",
+      "Your messages stay where they are, and Esc brings the unified inbox straight back.",
+    ],
+    howTo:
+      "Open the By Date menu above your messages and choose Split inbox. Switch between Direct and Lists at the top of your inbox.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
