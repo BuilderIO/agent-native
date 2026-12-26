@@ -1,14 +1,6 @@
-import DiffMatchPatch, {
-  DIFF_DELETE,
-  DIFF_EQUAL,
-  DIFF_INSERT,
-} from "diff-match-patch";
-
 import { docToNfm, nfmToDoc, type PMNode } from "./nfm.js";
 
-const MAX_LCS_DP_CELLS = 4_000_000;
-const WORD_CHAR_RE = /[\p{L}\p{N}_]/u;
-const HAS_WORD_CHAR_RE = /[\p{L}\p{N}]/u;
+const MAX_MERGE_BLOCKS = 25_000;
 
 function atIndex<T>(list: readonly T[], index: number): T | undefined {
   return index >= 0 && index < list.length ? list[index] : undefined;
@@ -18,79 +10,38 @@ function blockKey(block: PMNode): string {
   return JSON.stringify(block);
 }
 
-function isWordChar(ch: string | undefined): boolean {
-  return ch !== undefined && WORD_CHAR_RE.test(ch);
+function isPlainParagraph(block: PMNode): boolean {
+  if (block.type !== "paragraph" || block.attrs) return false;
+  if (!block.content?.length) return true;
+  return block.content.every(
+    (node) => node.type === "text" && !node.marks && !node.attrs,
+  );
 }
 
-function isWordBoundary(text: string, index: number): boolean {
-  if (index <= 0 || index >= text.length) return true;
-  return !isWordChar(text[index - 1]) || !isWordChar(text[index]);
-}
-
-/**
- * Combines two pure insertions made at the exact same offset. Only deduplicates
- * when the overlap is one or more WHOLE words on both sides (word boundary
- * before and after on both left and right); otherwise keeps both insertions
- * complete, inserting a space if two word characters would otherwise be glued.
- */
-function combineSamePointInsertions(left: string, right: string): string {
-  if (!left) return right;
-  if (!right) return left;
-  if (left === right) return left;
-
-  // If right starts with left on a whole-word boundary (e.g. " wordA" + " wordA wordG"),
-  // right already contains left intact.
-  if (
-    right.startsWith(left) &&
-    HAS_WORD_CHAR_RE.test(left) &&
-    isWordBoundary(right, left.length)
-  ) {
-    return right;
+function countKeys(keys: readonly string[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const key of keys) {
+    counts.set(key, (counts.get(key) ?? 0) + 1);
   }
-  // If left ends with right on a whole-word boundary (e.g. " wordA2 wordA" + " wordA"),
-  // left already contains right intact.
-  if (
-    left.endsWith(right) &&
-    HAS_WORD_CHAR_RE.test(right) &&
-    isWordBoundary(left, left.length - right.length)
-  ) {
-    return left;
-  }
-
-  let overlap = 0;
-  const maxOverlap = Math.min(left.length, right.length);
-  for (let len = maxOverlap; len > 0; len -= 1) {
-    const sub = right.slice(0, len);
-    if (!left.endsWith(sub)) continue;
-    if (!HAS_WORD_CHAR_RE.test(sub)) continue;
-    if (isWordBoundary(left, left.length - len) && isWordBoundary(right, len)) {
-      overlap = len;
-      break;
-    }
-  }
-  if (overlap > 0) {
-    return left + right.slice(overlap);
-  }
-  const needsSpace = isWordChar(left[left.length - 1]) && isWordChar(right[0]);
-  return needsSpace ? `${left} ${right}` : left + right;
+  return counts;
 }
 
 /**
- * Computes LCS matching indices from `baseKeys` into `otherKeys`.
- * Trims common prefix and suffix first in O(n) and returns `null` if the
- * remaining middle DP table exceeds `MAX_LCS_DP_CELLS` so callers fall back
- * to History preservation instead of allocating huge tables in a transaction.
+ * Computes strictly monotonic O(N) block matches from `baseKeys` into
+ * `sideKeys` by trimming common prefix/suffix and matching interior blocks
+ * that are unique in both remaining slices. Returns `null` if any unique
+ * interior block was moved out of order.
  */
-function lcsMatchIndexes(
+function matchSideBlocks(
   baseKeys: readonly string[],
-  otherKeys: readonly string[],
+  sideKeys: readonly string[],
 ): number[] | null {
   const n = baseKeys.length;
-  const m = otherKeys.length;
+  const m = sideKeys.length;
   const match = new Array<number>(n).fill(-1);
 
   let prefix = 0;
-  while (prefix < n && prefix < m && baseKeys[prefix] === otherKeys[prefix]) {
+  while (prefix < n && prefix < m && baseKeys[prefix] === sideKeys[prefix]) {
     match[prefix] = prefix;
     prefix += 1;
   }
@@ -99,234 +50,49 @@ function lcsMatchIndexes(
   while (
     prefix + suffix < n &&
     prefix + suffix < m &&
-    baseKeys[n - 1 - suffix] === otherKeys[m - 1 - suffix]
+    baseKeys[n - 1 - suffix] === sideKeys[m - 1 - suffix]
   ) {
     match[n - 1 - suffix] = m - 1 - suffix;
     suffix += 1;
   }
 
-  const remN = n - prefix - suffix;
-  const remM = m - prefix - suffix;
-  if (remN === 0 || remM === 0) return match;
-  if (remN * remM > MAX_LCS_DP_CELLS) return null;
+  const baseEnd = n - suffix;
+  const sideEnd = m - suffix;
+  if (prefix >= baseEnd || prefix >= sideEnd) return match;
 
-  const stride = remM + 1;
-  const dp = new Int32Array((remN + 1) * stride);
-  for (let i = remN - 1; i >= 0; i -= 1) {
-    const bKey = baseKeys[prefix + i];
-    const rowOff = i * stride;
-    const nextRowOff = (i + 1) * stride;
-    for (let j = remM - 1; j >= 0; j -= 1) {
-      if (bKey === otherKeys[prefix + j]) {
-        dp[rowOff + j] = (dp[nextRowOff + j + 1] ?? 0) + 1;
-      } else {
-        const down = dp[nextRowOff + j] ?? 0;
-        const right = dp[rowOff + j + 1] ?? 0;
-        dp[rowOff + j] = down >= right ? down : right;
-      }
-    }
+  const baseMidCount = new Map<string, number>();
+  for (let i = prefix; i < baseEnd; i += 1) {
+    const k = atIndex(baseKeys, i);
+    if (k !== undefined) baseMidCount.set(k, (baseMidCount.get(k) ?? 0) + 1);
+  }
+  const sideMidIdx = new Map<string, number>();
+  for (let j = prefix; j < sideEnd; j += 1) {
+    const k = atIndex(sideKeys, j);
+    if (k === undefined) continue;
+    sideMidIdx.set(k, sideMidIdx.has(k) ? -2 : j);
   }
 
-  let i = 0;
-  let j = 0;
-  while (i < remN && j < remM) {
-    if (baseKeys[prefix + i] === otherKeys[prefix + j]) {
-      match[prefix + i] = prefix + j;
-      i += 1;
-      j += 1;
-    } else if (
-      (dp[(i + 1) * stride + j] ?? 0) >= (dp[i * stride + (j + 1)] ?? 0)
-    ) {
-      i += 1;
-    } else {
-      j += 1;
-    }
+  let lastMatchedSide = prefix - 1;
+  for (let i = prefix; i < baseEnd; i += 1) {
+    const k = atIndex(baseKeys, i);
+    if (k === undefined || baseMidCount.get(k) !== 1) continue;
+    const j = sideMidIdx.get(k);
+    if (j === undefined || j < 0) continue;
+    // Out-of-order match means a block moved -> refuse to merge.
+    if (j <= lastMatchedSide) return null;
+    match[i] = j;
+    lastMatchedSide = j;
   }
   return match;
 }
 
-type TextHunk = { from: number; to: number; insert: string };
-
-function textHunks(before: string, after: string): TextHunk[] {
-  const differ = new DiffMatchPatch();
-  const diffs = differ.diff_main(before, after, true);
-  differ.diff_cleanupSemantic(diffs);
-  const hunks: TextHunk[] = [];
-  let offset = 0;
-  let pending: TextHunk | null = null;
-  const flush = () => {
-    if (pending && (pending.from !== pending.to || pending.insert.length > 0)) {
-      hunks.push(pending);
-    }
-    pending = null;
-  };
-  for (const [kind, text] of diffs) {
-    if (kind === DIFF_EQUAL) {
-      flush();
-      offset += text.length;
-      continue;
-    }
-    if (!text) continue;
-    pending ??= { from: offset, to: offset, insert: "" };
-    if (kind === DIFF_DELETE) {
-      pending.to += text.length;
-      offset += text.length;
-    } else if (kind === DIFF_INSERT) {
-      pending.insert += text;
-    }
-  }
-  flush();
-  return hunks;
-}
-
-function hunksOverlap(left: TextHunk, right: TextHunk): boolean {
-  if (left.from === left.to && right.from === right.to) {
-    return left.from === right.from;
-  }
-  if (left.from === left.to) {
-    return right.from < left.from && left.from < right.to;
-  }
-  if (right.from === right.to) {
-    return left.from < right.from && right.from < left.to;
-  }
-  return left.from < right.to && right.from < left.to;
-}
-
-function plainParagraphText(block: PMNode): string | null {
-  if (block.type !== "paragraph" || block.attrs) return null;
-  if (!block.content?.length) return "";
-  if (
-    block.content.some(
-      (node) => node.type !== "text" || node.marks || node.attrs,
-    )
-  ) {
-    return null;
-  }
-  return block.content.map((node) => node.text ?? "").join("");
-}
-
-function makePlainParagraph(text: string): PMNode {
-  return text.length > 0
-    ? { type: "paragraph", content: [{ type: "text", text }] }
-    : { type: "paragraph" };
-}
-
 /**
- * Merges two edits to the same plain paragraph. Non-overlapping edits combine
- * in place; pure insertions at the exact same position keep both with
- * candidate's text first so `bodyHoldsChanges(base, merged, candidate)` holds
- * and the live editor adopts the merged result immediately. Destructive
- * overlaps return null so the caller keeps both blocks.
- */
-function mergeSamePlainParagraph(
-  baseBlock: PMNode,
-  candBlock: PMNode,
-  currBlock: PMNode,
-): PMNode | null {
-  const baseText = plainParagraphText(baseBlock);
-  const candText = plainParagraphText(candBlock);
-  const currText = plainParagraphText(currBlock);
-  if (baseText === null || candText === null || currText === null) return null;
-  if (candText === currText) return currBlock;
-  if (candText === baseText) return currBlock;
-  if (currText === baseText) return candBlock;
-
-  const currHunks = textHunks(baseText, currText);
-  const candHunks = textHunks(baseText, candText);
-  const applied = new Set<TextHunk>(currHunks);
-  const placed: TextHunk[] = [];
-
-  for (const hunk of candHunks) {
-    const overlaps = currHunks.filter((other) => hunksOverlap(hunk, other));
-    if (overlaps.length === 0) {
-      placed.push(hunk);
-      continue;
-    }
-    if (
-      overlaps.every(
-        (other) =>
-          other.from === hunk.from &&
-          other.to === hunk.to &&
-          other.insert === hunk.insert,
-      )
-    ) {
-      continue;
-    }
-    if (
-      hunk.from === hunk.to &&
-      overlaps.every(
-        (other) => other.from === hunk.from && other.from === other.to,
-      )
-    ) {
-      for (const other of overlaps) applied.delete(other);
-      const currIns = overlaps.map((other) => other.insert).join("");
-      placed.push({
-        from: hunk.from,
-        to: hunk.to,
-        insert: combineSamePointInsertions(hunk.insert, currIns),
-      });
-      continue;
-    }
-    // Destructive overlap on the same span -> keep both blocks at the caller.
-    return null;
-  }
-
-  let merged = baseText;
-  for (const hunk of [...applied, ...placed].sort(
-    (left, right) => right.from - left.from || right.to - left.to,
-  )) {
-    merged = `${merged.slice(0, hunk.from)}${hunk.insert}${merged.slice(hunk.to)}`;
-  }
-  return makePlainParagraph(merged);
-}
-
-function sameBlockList(
-  left: readonly string[],
-  right: readonly string[],
-): boolean {
-  if (left.length !== right.length) return false;
-  for (let i = 0; i < left.length; i += 1) {
-    if (left[i] !== right[i]) return false;
-  }
-  return true;
-}
-
-/**
- * Appends every block from `first` untouched, then appends blocks from
- * `second` deduplicating ONLY across the two sides by count (so a block
- * appearing n times in `first` and m times in `second` appears max(n, m)
- * times total, never dropping intentional duplicates within one side).
- */
-function appendBothSidesDedupAcross(
-  out: PMNode[],
-  first: readonly { block: PMNode; key: string }[],
-  second: readonly { block: PMNode; key: string }[],
-) {
-  const firstCounts = new Map<string, number>();
-  for (const item of first) {
-    out.push(item.block);
-    firstCounts.set(item.key, (firstCounts.get(item.key) ?? 0) + 1);
-  }
-  for (const item of second) {
-    const shared = firstCounts.get(item.key) ?? 0;
-    if (shared > 0) {
-      firstCounts.set(item.key, shared - 1);
-      continue;
-    }
-    out.push(item.block);
-  }
-}
-
-/**
- * Block-level 3-way merge used ONLY on the marker-fallback path when
- * `mergeDocumentBodyIntents` cannot resolve structural divergence after a
- * snapshot adoption refusal:
- * - Non-overlapping block changes and additions combine in place.
- * - A block is removed only if the other side left it unchanged.
- * - Where both sides changed or added blocks in the same place, both are kept
- *   without duplicating blocks shared across the two sides (placing candidate's
- *   pure additions before current's so the live editor immediately adopts the
- *   merged page).
+ * Strictly bounded block-level 3-way merge for the marker-fallback path.
+ * Merges ONLY when both sides changed clearly separate plain-paragraph blocks
+ * and every touched block is unique across base, candidate, and current.
+ * Any repeated touched block, moved block, same-block edit, deletion vs edit,
+ * structured/formatted block (lists, tables, headings, marks), or document
+ * exceeding the work limit returns `null` so the caller preserves safely.
  */
 export function mergeMarkerFallbackBlocks(args: {
   baseContent: string;
@@ -345,13 +111,66 @@ export function mergeMarkerFallbackBlocks(args: {
     return null;
   }
 
+  if (
+    baseBlocks.length > MAX_MERGE_BLOCKS ||
+    candBlocks.length > MAX_MERGE_BLOCKS ||
+    currBlocks.length > MAX_MERGE_BLOCKS
+  ) {
+    return null;
+  }
+
   const baseKeys = baseBlocks.map(blockKey);
   const candKeys = candBlocks.map(blockKey);
   const currKeys = currBlocks.map(blockKey);
 
-  const currMatch = lcsMatchIndexes(baseKeys, currKeys);
-  const candMatch = lcsMatchIndexes(baseKeys, candKeys);
+  const baseCount = countKeys(baseKeys);
+  const candCount = countKeys(candKeys);
+  const currCount = countKeys(currKeys);
+
+  const currMatch = matchSideBlocks(baseKeys, currKeys);
+  const candMatch = matchSideBlocks(baseKeys, candKeys);
   if (!currMatch || !candMatch) return null;
+
+  const isUniqueTouchedKey = (key: string): boolean =>
+    (baseCount.get(key) ?? 0) <= 1 &&
+    (candCount.get(key) ?? 0) <= 1 &&
+    (currCount.get(key) ?? 0) <= 1;
+
+  const validateFreshInsertions = (
+    blocks: readonly PMNode[],
+    keys: readonly string[],
+    otherKeysCount: Map<string, number>,
+  ): boolean => {
+    for (let idx = 0; idx < blocks.length; idx += 1) {
+      const blk = atIndex(blocks, idx);
+      const key = atIndex(keys, idx);
+      if (!blk || key === undefined) return false;
+      if (!isPlainParagraph(blk)) return false;
+      if (!isUniqueTouchedKey(key)) return false;
+      if ((baseCount.get(key) ?? 0) !== 0) return false;
+      if ((otherKeysCount.get(key) ?? 0) !== 0) return false;
+    }
+    return true;
+  };
+
+  const validateReplacedBase = (
+    start: number,
+    end: number,
+    survivingSideCount: Map<string, number>,
+    editingSideCount: Map<string, number>,
+  ): boolean => {
+    for (let idx = start; idx < end; idx += 1) {
+      const blk = atIndex(baseBlocks, idx);
+      const key = atIndex(baseKeys, idx);
+      if (!blk || key === undefined) return false;
+      if (!isPlainParagraph(blk)) return false;
+      if (!isUniqueTouchedKey(key)) return false;
+      if ((survivingSideCount.get(key) ?? 0) !== 1) return false;
+      // If the editing side still contains this key elsewhere, it was moved.
+      if ((editingSideCount.get(key) ?? 0) !== 0) return false;
+    }
+    return true;
+  };
 
   const out: PMNode[] = [];
   const changedIndexes: number[] = [];
@@ -359,17 +178,11 @@ export function mergeMarkerFallbackBlocks(args: {
   let bi = 0;
   let ci = 0;
   let ki = 0;
+  const n = baseBlocks.length;
 
-  while (
-    bi < baseBlocks.length ||
-    ci < currBlocks.length ||
-    ki < candBlocks.length
-  ) {
-    if (
-      bi < baseBlocks.length &&
-      currMatch[bi] === ci &&
-      candMatch[bi] === ki
-    ) {
+  while (bi < n || ci < currBlocks.length || ki < candBlocks.length) {
+    // 1. Both sides hold base[bi] at their current cursors -> untouched anchor.
+    if (bi < n && currMatch[bi] === ci && candMatch[bi] === ki) {
       const b = atIndex(baseBlocks, bi);
       if (b) out.push(b);
       bi += 1;
@@ -378,107 +191,114 @@ export function mergeMarkerFallbackBlocks(args: {
       continue;
     }
 
-    // Find the earliest sync point where both sides still hold base[nb] in order.
-    let nb = bi;
-    let nc = currBlocks.length;
-    let nk = candBlocks.length;
-    while (nb < baseBlocks.length) {
-      const cm = currMatch[nb] ?? -1;
-      const km = candMatch[nb] ?? -1;
-      if (cm >= ci && km >= ki) {
-        nc = cm;
-        nk = km;
-        break;
-      }
-      nb += 1;
-    }
-
-    const bKeys = baseKeys.slice(bi, nb);
-    const cKeys = currKeys.slice(ci, nc);
-    const kKeys = candKeys.slice(ki, nk);
-    const cBlocks = currBlocks.slice(ci, nc);
-    const kBlocks = candBlocks.slice(ki, nk);
-
-    const startOut = out.length;
-
-    if (sameBlockList(cKeys, bKeys)) {
-      // Current left this region unchanged -> take candidate's edit/addition/deletion.
-      for (const blk of kBlocks) out.push(blk);
-    } else if (sameBlockList(kKeys, bKeys)) {
-      // Candidate left this region unchanged -> take current's edit/addition/deletion.
-      for (const blk of cBlocks) out.push(blk);
-    } else if (sameBlockList(cKeys, kKeys)) {
-      // Both sides produced the exact same blocks.
-      for (const blk of cBlocks) out.push(blk);
-    } else if (nb - bi === 1 && cBlocks.length === 1 && kBlocks.length === 1) {
-      const baseSingle = atIndex(baseBlocks, bi);
-      const currSingle = atIndex(cBlocks, 0);
-      const candSingle = atIndex(kBlocks, 0);
-      if (baseSingle && currSingle && candSingle) {
-        const mergedSingle = mergeSamePlainParagraph(
-          baseSingle,
-          candSingle,
-          currSingle,
-        );
-        if (mergedSingle) {
-          out.push(mergedSingle);
-        } else {
-          out.push(currSingle);
-          if (cKeys[0] !== kKeys[0]) out.push(candSingle);
+    // 2. Pure gap insertion(s) before an anchor (or at document end).
+    const currAtAnchor =
+      bi < n ? (currMatch[bi] ?? -1) >= ci : ci <= currBlocks.length;
+    const candAtAnchor =
+      bi < n ? (candMatch[bi] ?? -1) >= ki : ki <= candBlocks.length;
+    if (currAtAnchor && candAtAnchor) {
+      const targetC =
+        bi < n ? (currMatch[bi] ?? currBlocks.length) : currBlocks.length;
+      const targetK =
+        bi < n ? (candMatch[bi] ?? candBlocks.length) : candBlocks.length;
+      if (targetC > ci || targetK > ki) {
+        const cIns = currBlocks.slice(ci, targetC);
+        const cInsKeys = currKeys.slice(ci, targetC);
+        const kIns = candBlocks.slice(ki, targetK);
+        const kInsKeys = candKeys.slice(ki, targetK);
+        if (
+          !validateFreshInsertions(kIns, kInsKeys, currCount) ||
+          !validateFreshInsertions(cIns, cInsKeys, candCount)
+        ) {
+          return null;
         }
+        const startOut = out.length;
+        // Candidate insertions before current insertions so bodyHoldsChanges(base, merged, live) holds.
+        for (const blk of kIns) out.push(blk);
+        for (const blk of cIns) out.push(blk);
+        for (let idx = startOut; idx < out.length; idx += 1) {
+          changedIndexes.push(idx);
+        }
+        ci = targetC;
+        ki = targetK;
+        continue;
       }
-    } else if (nb === bi) {
-      // Pure addition in the same gap by both sides: place candidate's additions
-      // before current's (deduped across sides by count) so bodyHoldsChanges(base, merged, live) is true.
-      const kItems: Array<{ block: PMNode; key: string }> = [];
-      for (let idx = 0; idx < kBlocks.length; idx += 1) {
-        const blk = atIndex(kBlocks, idx);
-        const key = atIndex(kKeys, idx);
-        if (blk && key !== undefined) kItems.push({ block: blk, key });
-      }
-      const cItems: Array<{ block: PMNode; key: string }> = [];
-      for (let idx = 0; idx < cBlocks.length; idx += 1) {
-        const blk = atIndex(cBlocks, idx);
-        const key = atIndex(cKeys, idx);
-        if (blk && key !== undefined) cItems.push({ block: blk, key });
-      }
-      appendBothSidesDedupAcross(out, kItems, cItems);
-    } else {
-      // Conflict over a non-empty base span:
-      // Drop blocks that one side left unchanged and the other side deleted,
-      // and keep every changed/added block from both sides (deduped across sides by count).
-      const unchangedCurrIdx = new Set<number>();
-      const unchangedCandIdx = new Set<number>();
-      for (let idx = bi; idx < nb; idx += 1) {
-        const cm = currMatch[idx] ?? -1;
-        const km = candMatch[idx] ?? -1;
-        if (cm >= ci && cm < nc) unchangedCurrIdx.add(cm);
-        if (km >= ki && km < nk) unchangedCandIdx.add(km);
-      }
-      const cItems: Array<{ block: PMNode; key: string }> = [];
-      for (let idx = 0; idx < cBlocks.length; idx += 1) {
-        if (unchangedCurrIdx.has(ci + idx)) continue;
-        const blk = atIndex(cBlocks, idx);
-        const key = atIndex(cKeys, idx);
-        if (blk && key !== undefined) cItems.push({ block: blk, key });
-      }
-      const kItems: Array<{ block: PMNode; key: string }> = [];
-      for (let idx = 0; idx < kBlocks.length; idx += 1) {
-        if (unchangedCandIdx.has(ki + idx)) continue;
-        const blk = atIndex(kBlocks, idx);
-        const key = atIndex(kKeys, idx);
-        if (blk && key !== undefined) kItems.push({ block: blk, key });
-      }
-      appendBothSidesDedupAcross(out, cItems, kItems);
     }
 
-    for (let idx = startOut; idx < out.length; idx += 1) {
-      changedIndexes.push(idx);
+    if (bi >= n) return null;
+
+    // 3. Only candidate touched base[bi..] (current holds base[bi] at ci).
+    if (currMatch[bi] === ci && candMatch[bi] === -1) {
+      let nb = bi + 1;
+      while (nb < n && (candMatch[nb] ?? -1) < ki) {
+        nb += 1;
+      }
+      const nk =
+        nb < n ? (candMatch[nb] ?? candBlocks.length) : candBlocks.length;
+      // Current must have left every base block in [bi..nb) completely untouched
+      // with no interleaved edits/insertions.
+      for (let x = bi; x < nb; x += 1) {
+        if (currMatch[x] !== ci + (x - bi)) return null;
+      }
+      if (nb < n && currMatch[nb] !== -1 && currMatch[nb] !== ci + (nb - bi)) {
+        return null;
+      }
+      const kRepl = candBlocks.slice(ki, nk);
+      const kReplKeys = candKeys.slice(ki, nk);
+      if (
+        !validateReplacedBase(bi, nb, currCount, candCount) ||
+        !validateFreshInsertions(kRepl, kReplKeys, currCount)
+      ) {
+        return null;
+      }
+      const startOut = out.length;
+      for (const blk of kRepl) out.push(blk);
+      for (let idx = startOut; idx < out.length; idx += 1) {
+        changedIndexes.push(idx);
+      }
+      ci += nb - bi;
+      bi = nb;
+      ki = nk;
+      continue;
     }
 
-    bi = nb;
-    ci = nc;
-    ki = nk;
+    // 4. Only current touched base[bi..] (candidate holds base[bi] at ki).
+    if (candMatch[bi] === ki && currMatch[bi] === -1) {
+      let nb = bi + 1;
+      while (nb < n && (currMatch[nb] ?? -1) < ci) {
+        nb += 1;
+      }
+      const nc =
+        nb < n ? (currMatch[nb] ?? currBlocks.length) : currBlocks.length;
+      // Candidate must have left every base block in [bi..nb) completely untouched.
+      for (let x = bi; x < nb; x += 1) {
+        if (candMatch[x] !== ki + (x - bi)) return null;
+      }
+      if (nb < n && candMatch[nb] !== -1 && candMatch[nb] !== ki + (nb - bi)) {
+        return null;
+      }
+      const cRepl = currBlocks.slice(ci, nc);
+      const cReplKeys = currKeys.slice(ci, nc);
+      if (
+        !validateReplacedBase(bi, nb, candCount, currCount) ||
+        !validateFreshInsertions(cRepl, cReplKeys, candCount)
+      ) {
+        return null;
+      }
+      const startOut = out.length;
+      for (const blk of cRepl) out.push(blk);
+      for (let idx = startOut; idx < out.length; idx += 1) {
+        changedIndexes.push(idx);
+      }
+      ki += nb - bi;
+      bi = nb;
+      ci = nc;
+      continue;
+    }
+
+    // Both sides touched the same block, or one deleted what the other kept
+    // editing -> null. Same-paragraph typing is merged by document-intent-merge.
+    return null;
   }
 
   const mergedContent =

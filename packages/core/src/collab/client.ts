@@ -1963,10 +1963,55 @@ class CollabDocConnection {
     void this.flushPendingUpdates();
   };
 
+  // A remote deletion can hide an unsent insertion inside a removed block.
+  // Its update still has to be delivered to avoid a gap in the Yjs clock.
+  private keepPendingTyping = (transaction: Y.Transaction): void => {
+    if (
+      transaction.origin !== "remote" ||
+      !this.keepsLocalCopy ||
+      !this.serverStateReady ||
+      !this.pendingUpdates.length ||
+      this.hasStrictSubscriber
+    )
+      return;
+    const client = this.ydoc.clientID;
+    for (const pending of this.pendingUpdates) {
+      const from = Y.parseUpdateMeta(pending.update).from.get(client);
+      if (from === undefined) continue;
+      transaction.meta.set(this, {
+        from,
+        client,
+        state: Y.encodeStateAsUpdate(this.ydoc),
+      });
+      break;
+    }
+  };
+
+  private handOffDeletedTyping = (transaction: Y.Transaction): void => {
+    const before = transaction.meta.get(this) as
+      | { from: number; client: number; state: Uint8Array }
+      | undefined;
+    if (!before || !transaction.deleteSet.clients.has(before.client)) return;
+    const loss = { detected: false };
+    Y.iterateDeletedStructs(transaction, transaction.deleteSet, (item) => {
+      if (
+        item instanceof Y.Item &&
+        item.countable &&
+        item.parentSub === null &&
+        item.id.client === before.client &&
+        item.id.clock + item.length > before.from
+      )
+        loss.detected = true;
+    });
+    if (loss.detected) this.handOffDisplacedTyping(before.state, "deleted");
+  };
+
   private attachUpdateHandler(): void {
     if (this.updateHandlerAttached || this.docMissing) return;
     this.updateHandlerAttached = true;
     this.ydoc.on("update", this.handleDocUpdate);
+    this.ydoc.on("beforeTransaction", this.keepPendingTyping);
+    this.ydoc.on("afterTransaction", this.handOffDeletedTyping);
     if (typeof window !== "undefined") {
       window.addEventListener("pagehide", this.handlePageHide);
       window.addEventListener("online", this.handleOnline);
@@ -1978,6 +2023,8 @@ class CollabDocConnection {
     if (!this.updateHandlerAttached) return;
     this.updateHandlerAttached = false;
     this.ydoc.off("update", this.handleDocUpdate);
+    this.ydoc.off("beforeTransaction", this.keepPendingTyping);
+    this.ydoc.off("afterTransaction", this.handOffDeletedTyping);
     if (typeof window !== "undefined") {
       window.removeEventListener("pagehide", this.handlePageHide);
       window.removeEventListener("online", this.handleOnline);

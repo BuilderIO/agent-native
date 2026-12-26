@@ -8,6 +8,7 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { CREATIVE_CONTEXT_LIBRARY_LAB } from "@agent-native/creative-context";
 import { asc, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import * as Y from "yjs";
 
 import { createAuthoredContentBase } from "../app/components/editor/authored-content-base";
 
@@ -4611,4 +4612,337 @@ describe("update-document save outcome counts", () => {
       }
     },
   );
+});
+
+describe("saves authored in a collaborative editor", () => {
+  async function openPage(initial = "Plan\nBudget") {
+    const collab = await import("@agent-native/core/collab");
+    const { default: seed } = await import("./seed-document-collab.js");
+    const { default: adopt } = await import("./adopt-document-snapshot.js");
+    const id = await createDocument({ content: initial });
+    const frontend = { caller: "frontend", userEmail: OWNER } as const;
+    const read = async () => {
+      const { bodyRevision, content } = await documentRow(id);
+      return {
+        revision: documentRevisionToken(bodyRevision, content),
+        content,
+      };
+    };
+    const open = async () => {
+      const doc = new Y.Doc();
+      Y.applyUpdate(doc, await collab.getState(id));
+      return doc;
+    };
+    function replace(doc: Y.Doc, content: string) {
+      const body = doc.getXmlFragment("default");
+      body.delete(0, body.length);
+      for (const line of content.split("\n")) {
+        const paragraph = new Y.XmlElement("paragraph");
+        paragraph.insert(0, [new Y.XmlText(line)]);
+        body.insert(body.length, [paragraph]);
+      }
+      const update = Y.encodeStateAsUpdate(doc);
+      doc.destroy();
+      return update;
+    }
+    await runWithRequestContext(frontend, () =>
+      seed.run(
+        {
+          id,
+          seedUpdateBase64: Buffer.from(replace(new Y.Doc(), initial)).toString(
+            "base64",
+          ),
+        },
+        frontend,
+      ),
+    );
+    async function propose(content: string) {
+      const revision = (await read()).revision;
+      const adoptionUpdateBase64 = Buffer.from(
+        replace(await open(), content),
+      ).toString("base64");
+      return runWithRequestContext(frontend, () =>
+        adopt.run({ id, revision, adoptionUpdateBase64 }, frontend),
+      );
+    }
+    async function changeBudget() {
+      const baseRevision = (await read()).revision;
+      await runWithRequestContext(frontend, () =>
+        editDocumentAction.run(
+          {
+            id,
+            baseRevision,
+            idempotencyKey: nextId("budget"),
+            contextModeOverride: "off",
+            edits: [{ find: "Budget", replace: "Budget approved" }],
+          },
+          { caller: "mcp", userEmail: OWNER },
+        ),
+      );
+      return read();
+    }
+    async function capture(
+      content: string,
+      session: string,
+      generation = 1,
+      tracker = createAuthoredContentBase(),
+      userEmail = OWNER,
+      legacy = false,
+    ) {
+      const saved = await read();
+      const doc = await open();
+      tracker.edited(content);
+      const base = tracker.base(
+        saved,
+        legacy ? null : doc.getMap("agentNativeSnapshotAdoption"),
+      );
+      doc.destroy();
+      const request = {
+        id,
+        content,
+        baseRevision: saved.revision,
+        authoredBaseRevision: base.revision,
+        authoredBaseContent: base.content,
+        authoredBaseObserved: base.observed,
+        authoredCandidateContent: content,
+        editorSessionId: session,
+        editorEditGeneration: generation,
+        historySessionId: session,
+        browserSaveAttemptId: nextId("attempt"),
+      };
+      return async () => {
+        await runWithRequestContext({ userEmail }, () =>
+          updateDocumentAction.run(request, { caller: "frontend", userEmail }),
+        );
+        return read();
+      };
+    }
+    return {
+      id,
+      read,
+      open,
+      propose,
+      changeBudget,
+      capture,
+      type: async (content: string) =>
+        collab.applyUpdate(id, replace(await open(), content)),
+    };
+  }
+
+  it.each([false, true])(
+    "keeps an acknowledged writer's deletion through refusal, save and reopen (legacy %s)",
+    async (legacy) => {
+      const page = await openPage("Plan");
+      const tracker = createAuthoredContentBase();
+      const first = await page.read();
+      const saved = await (
+        await page.capture("Plan now please", "writer", 1, tracker)
+      )();
+      tracker.saved({
+        saved,
+        sentContent: "Plan now please",
+        authoredOn: first,
+      });
+      await page.type("Plan now");
+      expect(await page.propose(saved.content)).toMatchObject({
+        status: "stale",
+      });
+      const result = await (
+        await page.capture("Plan now", "writer", 2, tracker, OWNER, legacy)
+      )();
+      expect(result.content).toBe("Plan now");
+      const reopened = await page.open();
+      expect(reopened.getXmlFragment("default").toJSON()).toBe(
+        "<paragraph>Plan now</paragraph>",
+      );
+      reopened.destroy();
+    },
+  );
+
+  it("allows deletion minutes after a previously refused revision was displayed", async () => {
+    const page = await openPage();
+    const saved = await page.changeBudget();
+    await page.type("Plan today\nBudget");
+    expect(await page.propose(saved.content)).toMatchObject({
+      status: "stale",
+    });
+    expect(await page.propose("Plan today\nBudget approved")).toMatchObject({
+      status: "adopted",
+    });
+    const now = Date.now();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now + 180_000);
+    try {
+      await page.type("Plan today\nBudget");
+      const result = await (
+        await page.capture("Plan today\nBudget", "later")
+      )();
+      expect(result.content).toBe("Plan today\nBudget");
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it("keeps a different person's browser save before adoption answers", async () => {
+    const page = await openPage();
+    await getDb()
+      .insert(schema.documentShares)
+      .values({
+        id: nextId("share"),
+        resourceId: page.id,
+        principalType: "user",
+        principalId: EDITOR,
+        role: "editor",
+        createdBy: OWNER,
+        createdAt: new Date().toISOString(),
+      });
+    await (
+      await page.capture("Plan\nBudget approved", "first")
+    )();
+    const submit = await page.capture(
+      "Plan today\nBudget",
+      "second",
+      1,
+      undefined,
+      EDITOR,
+    );
+    expect((await submit()).content).toBe("Plan today\nBudget approved");
+  });
+
+  it.each([0, 11_000])(
+    "keeps the captured base when adoption beats delivery by %i ms",
+    async (delay) => {
+      const page = await openPage();
+      const saved = await page.changeBudget();
+      const deliver = await page.capture("Plan today\nBudget", "early");
+      expect(await page.propose(saved.content)).toMatchObject({
+        status: "adopted",
+      });
+      const clock = vi.spyOn(Date, "now").mockReturnValue(Date.now() + delay);
+      try {
+        expect((await deliver()).content).toBe("Plan today\nBudget approved");
+      } finally {
+        clock.mockRestore();
+      }
+    },
+  );
+
+  it.each([false, true])(
+    "keeps a deliberate deletion when the save beats the collaboration update (legacy %s)",
+    async (legacy) => {
+      const page = await openPage();
+      const saved = await page.changeBudget();
+      expect(await page.propose(saved.content)).toMatchObject({
+        status: "adopted",
+      });
+      const deliver = await page.capture(
+        "Plan\nBudget",
+        "after",
+        1,
+        undefined,
+        OWNER,
+        legacy,
+      );
+      expect((await deliver()).content).toBe("Plan\nBudget");
+    },
+  );
+
+  it.each([
+    ["a", "z"],
+    ["z", "a"],
+  ])(
+    "preserves an unseen replacement for writers %s then %s",
+    async (first, second) => {
+      const page = await openPage("X");
+      const saveFirst = await page.capture("Y", first);
+      const saveSecond = await page.capture("Z", second);
+      await saveFirst();
+      expect(await page.propose("Y")).toMatchObject({ status: "stale" });
+      const saved = await saveSecond();
+      expect(saved.content).toContain("Y");
+      const versions = await getDb()
+        .select()
+        .from(schema.documentVersions)
+        .where(eq(schema.documentVersions.documentId, page.id));
+      expect([
+        saved.content,
+        ...versions.map((v: { content: string }) => v.content),
+      ]).toContainEqual(expect.stringContaining("Z"));
+    },
+  );
+
+  it("keeps queued same-position insertions exactly once", async () => {
+    const block = await import("../shared/marker-fallback-block-merge.js");
+    const fallback = vi
+      .spyOn(block, "mergeMarkerFallbackBlocks")
+      .mockReturnValue(null);
+    try {
+      const page = await openPage();
+      await page.changeBudget();
+      const first = await page.capture("Plan\nBudget today", "writer");
+      const second = await page.capture(
+        "Plan\nBudget tomorrow today",
+        "writer",
+        2,
+      );
+      expect((await first()).content).toBe("Plan\nBudget today approved");
+      expect((await second()).content).toBe(
+        "Plan\nBudget tomorrow today approved",
+      );
+      expect(fallback).not.toHaveBeenCalled();
+    } finally {
+      fallback.mockRestore();
+    }
+  });
+
+  it.each(["Plan now", "Plan now!"])(
+    "keeps %s when a word is deleted and typed again during a save",
+    async (retyped) => {
+      const page = await openPage("Plan now");
+      const remove = await page.capture("Plan", "writer");
+      const restore = await page.capture(retyped, "writer", 2);
+      expect((await remove()).content).toBe("Plan");
+      expect((await restore()).content).toBe(retyped);
+    },
+  );
+
+  it("does not bring back the writer's replaced words when a keepalive arrives last", async () => {
+    const page = await openPage("Plan");
+    const late = await page.capture("Plan tomorrow", "writer");
+    const latest = await page.capture("Plan today", "writer", 2);
+    expect((await latest()).content).toBe("Plan today");
+    expect((await late()).content).toBe("Plan today");
+  });
+
+  it("keeps a replacement typed while the previous save is in flight", async () => {
+    const page = await openPage();
+    await page.changeBudget();
+    const first = await page.capture("Plan\nBudget today", "writer");
+    const second = await page.capture("Plan\nBudget tomorrow", "writer", 2);
+    expect((await first()).content).toBe("Plan\nBudget today approved");
+    expect((await second()).content).toBe("Plan\nBudget tomorrow approved");
+  });
+
+  it("includes each of two outside edits in a save captured on the original marker", async () => {
+    const page = await openPage("Plan\nBudget\nSchedule");
+    const saved = await page.changeBudget();
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocumentAction.run(
+        {
+          id: page.id,
+          baseRevision: saved.revision,
+          idempotencyKey: nextId("schedule"),
+          contextModeOverride: "off",
+          edits: [{ find: "Schedule", replace: "Schedule confirmed" }],
+        },
+        { caller: "mcp", userEmail: OWNER },
+      ),
+    );
+    const deliver = await page.capture("Plan today\nBudget\nSchedule", "early");
+    expect(await page.propose((await page.read()).content)).toMatchObject({
+      status: "adopted",
+    });
+    expect((await deliver()).content).toBe(
+      "Plan today\nBudget approved\nSchedule confirmed",
+    );
+  });
 });

@@ -467,6 +467,7 @@ function mergePlainParagraph(
   current: PMNode,
   incomingWins: boolean,
   appendStaleSameWriterInsertions = false,
+  keepBothInsertions = false,
 ): { block: PMNode; displaced: boolean } | null {
   const before = plainParagraphText(base);
   const desired = plainParagraphText(candidate);
@@ -489,17 +490,25 @@ function mergePlainParagraph(
         acceptedIncoming.push(hunk);
       }
     } else if (
-      appendStaleSameWriterInsertions &&
+      (appendStaleSameWriterInsertions || keepBothInsertions) &&
       hunk.from === hunk.to &&
       overlaps.length === 1 &&
       overlaps[0].from === overlaps[0].to &&
       hunk.from === overlaps[0].from
     ) {
+      const other = overlaps[0]?.insert ?? "";
+      // Keep independent words whole. A matching prefix or suffix alone
+      // gives no evidence that either insertion is a replay.
+      const space =
+        /[\p{L}\p{N}_]$/u.test(hunk.insert) && /^[\p{L}\p{N}_]/u.test(other)
+          ? " "
+          : "";
       acceptedCurrent.delete(overlaps[0]);
       acceptedIncoming.push({
-        from: hunk.from,
-        to: hunk.to,
-        insert: `${overlaps[0].insert}${hunk.insert}`,
+        ...hunk,
+        insert: appendStaleSameWriterInsertions
+          ? other + hunk.insert
+          : hunk.insert + space + other,
       });
     } else if (!overlaps.length) {
       acceptedIncoming.push(hunk);
@@ -545,7 +554,28 @@ export function mergeDocumentBodyIntents(args: {
   currentRevision: number;
   incoming: DocumentBodyIntent;
   priorIntents: PriorDocumentBodyIntent[];
+  protectConcurrent?: boolean;
 }): DocumentIntentMerge {
+  // A teardown copy may arrive after a later edit by the same writer.
+  // It is an earlier draft, even when both edits insert at the same offset.
+  const generation = args.incoming.generation;
+  if (
+    args.protectConcurrent &&
+    generation !== undefined &&
+    args.priorIntents.some(
+      (prior) =>
+        prior.writerId === args.incoming.writerId &&
+        prior.generation !== undefined &&
+        prior.generation > generation,
+    )
+  ) {
+    return {
+      status: "resolved",
+      content: args.currentContent,
+      changedBlockIndexes: [],
+      displaced: args.currentContent !== args.authoredCandidateContent,
+    };
+  }
   if (
     args.currentRevision === args.incoming.authoredBaseRevision &&
     args.currentContent === args.authoredBaseContent
@@ -680,7 +710,8 @@ export function mergeDocumentBodyIntents(args: {
     }
     const incomingWins = orders.every(
       (order) =>
-        order === "incoming-after" || order === "incoming-concurrent-wins",
+        order === "incoming-after" ||
+        (!args.protectConcurrent && order === "incoming-concurrent-wins"),
     );
     const appendStaleSameWriterInsertions = touching.every(
       (prior) =>
@@ -696,6 +727,7 @@ export function mergeDocumentBodyIntents(args: {
       current[index],
       incomingWins,
       appendStaleSameWriterInsertions,
+      args.protectConcurrent,
     );
     if (paragraph) {
       merged[index] = paragraph.block;

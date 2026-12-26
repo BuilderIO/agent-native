@@ -5909,6 +5909,200 @@ describe("VisualEditor markdown round-tripping", () => {
       );
     });
 
+  it("5.2: suppresses late 503 toast after unmount, clears on terminal 403, and clears on revision supersession", async () => {
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const ydoc = new Y.Doc();
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    const onChange = vi.fn();
+    let toastSeq = 0;
+    const errorSpy = vi
+      .spyOn(toast, "error")
+      .mockImplementation(() => `backup-toast-${++toastSeq}`);
+    const dismissSpy = vi
+      .spyOn(toast, "dismiss")
+      .mockImplementation((id) => id ?? "");
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    const seedEditor = createMarkdownEditor("Live unsaved text");
+    const seeded = prosemirrorToYDoc(seedEditor.state.doc, "default");
+    Y.applyUpdate(ydoc, Y.encodeStateAsUpdate(seeded));
+    seeded.destroy();
+    seedEditor.destroy();
+
+    type PendingRes = { resolve: (res: Response) => void };
+    const pendingAdopts: PendingRes[] = [];
+    let nextResponses: Array<() => Response> = [];
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(async (input) => {
+        if (!String(input).includes("adopt-document-snapshot")) {
+          return new Response(JSON.stringify({}), {
+            headers: { "content-type": "application/json" },
+          });
+        }
+        const canned = nextResponses.shift();
+        if (canned) return canned();
+        return await new Promise<Response>((resolve) => {
+          pendingAdopts.push({ resolve });
+        });
+      });
+
+    const renderDoc = (
+      docId: string,
+      rev: string,
+      body: string,
+      updatedAt: string,
+    ) =>
+      createElement(
+        MemoryRouter,
+        null,
+        createElement(
+          TooltipProviderWithoutChildren,
+          { delayDuration: 0 },
+          createElement(
+            QueryClientProvider,
+            { client: queryClient },
+            createElement(VisualEditor, {
+              key: docId,
+              documentId: docId,
+              content: body,
+              contentUpdatedAt: updatedAt,
+              contentRevision: rev,
+              onChange,
+              ydoc,
+              collabSynced: true,
+              editable: true,
+            }),
+          ),
+        ),
+      );
+
+    try {
+      // Case 1: 503 followed by terminal 403 clears the toast
+      nextResponses = [
+        () =>
+          new Response(
+            JSON.stringify({
+              error: "backup failed",
+              errorCode: "history_backup_failed",
+            }),
+            { status: 503, headers: { "content-type": "application/json" } },
+          ),
+        () =>
+          new Response(
+            JSON.stringify({ error: "Forbidden", errorCode: "forbidden" }),
+            { status: 403, headers: { "content-type": "application/json" } },
+          ),
+      ];
+      await act(async () => {
+        root.render(
+          renderDoc(
+            "doc-52-a",
+            "body:2:rev2",
+            "Server v2",
+            "2026-12-25T20:00:00.000Z",
+          ),
+        );
+      });
+      await vi.waitFor(() => expect(errorSpy).toHaveBeenCalledTimes(1), {
+        timeout: 4_000,
+      });
+      await vi.waitFor(
+        () => expect(dismissSpy).toHaveBeenCalledWith("backup-toast-1"),
+        { timeout: 5_000 },
+      );
+
+      // Case 2: Revision supersession during backoff clears old toast
+      errorSpy.mockClear();
+      dismissSpy.mockClear();
+      nextResponses = [
+        () =>
+          new Response(
+            JSON.stringify({
+              error: "backup failed",
+              errorCode: "history_backup_failed",
+            }),
+            { status: 503, headers: { "content-type": "application/json" } },
+          ),
+      ];
+      await act(async () => {
+        root.render(
+          renderDoc(
+            "doc-52-b",
+            "body:3:rev3",
+            "Server v3",
+            "2026-12-25T20:01:00.000Z",
+          ),
+        );
+      });
+      await vi.waitFor(() => expect(errorSpy).toHaveBeenCalledTimes(1), {
+        timeout: 4_000,
+      });
+      await act(async () => {
+        root.render(
+          renderDoc(
+            "doc-52-b",
+            "body:4:rev4",
+            "Server v4",
+            "2026-12-25T20:02:00.000Z",
+          ),
+        );
+      });
+      expect(dismissSpy).toHaveBeenCalledWith("backup-toast-2");
+
+      // Case 3: Late 503 resolving AFTER unmount must NOT create a new toast
+      errorSpy.mockClear();
+      dismissSpy.mockClear();
+      pendingAdopts.length = 0;
+      nextResponses = [];
+      await act(async () => {
+        root.render(
+          renderDoc(
+            "doc-52-c",
+            "body:5:rev5",
+            "Server v5",
+            "2026-12-25T20:03:00.000Z",
+          ),
+        );
+      });
+      await vi.waitFor(
+        () => expect(pendingAdopts.length).toBeGreaterThanOrEqual(1),
+        {
+          timeout: 4_000,
+        },
+      );
+      await act(async () => {
+        root.unmount();
+      });
+      await act(async () => {
+        pendingAdopts.shift()?.resolve(
+          new Response(
+            JSON.stringify({
+              error: "backup failed late",
+              errorCode: "history_backup_failed",
+            }),
+            { status: 503, headers: { "content-type": "application/json" } },
+          ),
+        );
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+      expect(errorSpy).toHaveBeenCalledTimes(0);
+    } finally {
+      fetchSpy.mockRestore();
+      errorSpy.mockRestore();
+      dismissSpy.mockRestore();
+      warnSpy.mockRestore();
+      queryClient.clear();
+      ydoc.destroy();
+      container.remove();
+    }
+  });
+
   it("shows history_backup_failed toast once across retries, dismisses on success, and stays silent for other 503s", async () => {
     const container = document.createElement("div");
     document.body.appendChild(container);

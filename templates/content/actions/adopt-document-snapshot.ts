@@ -7,7 +7,7 @@ import {
   loadYDocUpdatedAt,
   uint8ArrayToBase64,
 } from "@agent-native/core/collab";
-import { and, asc, desc, eq, lte } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, lt } from "drizzle-orm";
 import * as Y from "yjs";
 import { z } from "zod";
 
@@ -20,7 +20,6 @@ import {
   type LiveBody,
   materializeLiveBody,
 } from "../shared/live-body.js";
-import { canonicalizeNfm, docToNfm, nfmToDoc } from "../shared/nfm.js";
 import { isSoftDeletedDatabaseDocument } from "./_database-utils.js";
 import { resolveDocumentAccess } from "./_document-access.js";
 
@@ -34,23 +33,34 @@ const EXPLICIT_RESTORE_OPERATIONS = new Set([
   "undo-document-change",
 ]);
 export const HISTORY_BACKUP_FAILED_ERROR_CODE = "history_backup_failed";
+const ALLOWED_ERROR_NAMES = new Set([
+  "Error",
+  "TypeError",
+  "RangeError",
+  "SyntaxError",
+  "DatabaseError",
+  "PostgresError",
+  "NeonDbError",
+  "ActionContractError",
+  "CollabStateMalformedError",
+]);
+const SAFE_SQLSTATE_CODE_RE = /^(?:[0-9A-Z]{5}|SQLITE_[A-Z_]{1,24})$/;
+
 function safeBackupErrorKind(error: unknown): string {
-  if (!error || typeof error !== "object") return typeof error;
+  if (!error || typeof error !== "object") return "unknown";
   const record = error as { name?: unknown; code?: unknown; cause?: unknown };
-  const name = typeof record.name === "string" ? record.name : "Error";
-  const directCode =
-    typeof record.code === "string" || typeof record.code === "number"
-      ? String(record.code)
-      : null;
+  const rawName = typeof record.name === "string" ? record.name : "";
+  const name = ALLOWED_ERROR_NAMES.has(rawName) ? rawName : "Error";
+  const pickCode = (value: unknown): string | null => {
+    if (typeof value !== "string") return null;
+    return SAFE_SQLSTATE_CODE_RE.test(value) ? value : null;
+  };
+  const directCode = pickCode(record.code);
   const cause =
     record.cause && typeof record.cause === "object"
       ? (record.cause as { code?: unknown })
       : null;
-  const causeCode =
-    cause && (typeof cause.code === "string" || typeof cause.code === "number")
-      ? String(cause.code)
-      : null;
-  const code = directCode ?? causeCode;
+  const code = directCode ?? (cause ? pickCode(cause.code) : null);
   return code ? `${name}(${code})` : name;
 }
 
@@ -136,60 +146,43 @@ function liveMatchesSaved(live: LiveBody, expected: string): boolean {
   return parity === "match" || parity === "equivalent";
 }
 
-function serializedNonEmptyBlocks(markdown: string): string[] | null {
-  try {
-    const parsed = nfmToDoc(markdown);
-    const out: string[] = [];
-    for (const block of parsed.content) {
-      const text = docToNfm({ type: "doc", content: [block] })
-        .replace(/<empty-block\s*\/>/g, "")
-        .trim();
-      if (text.length > 0) out.push(text);
-    }
-    return out;
-  } catch {
-    // coercion-ok: unparseable NFM falls back to false in block-membership check
-    return null;
-  }
-}
-
-/**
- * For a browser save `prev -> cand` (never an outside write), checks whether
- * `live` holds at least one non-empty block introduced by `cand` that was not
- * in `prev` — proving live received `cand` even if the user later edited or
- * deleted text in another block of `cand`.
- */
-function liveHoldsAddedBrowserBlocks(
-  prevBody: string,
-  liveMarkdown: string,
-  candBody: string,
-): boolean {
-  const prevBlocks = serializedNonEmptyBlocks(prevBody);
-  const candBlocks = serializedNonEmptyBlocks(candBody);
-  const liveBlocks = serializedNonEmptyBlocks(liveMarkdown);
-  if (!prevBlocks || !candBlocks || !liveBlocks) return false;
-  if (liveBlocks.length === 0) return false;
-  const prevSet = new Set(prevBlocks);
-  const liveSet = new Set(liveBlocks);
-  const addedInCand = candBlocks.filter((block) => !prevSet.has(block));
-  if (addedInCand.length === 0) return false;
-  return addedInCand.some((block) => liveSet.has(block));
-}
-
 function isNonEmptyMarkdown(markdown: string): boolean {
   return markdown.replace(/<empty-block\s*\/>/g, "").trim().length > 0;
 }
 
-function isOutsideWriteRow(row: {
-  groupKind: string | null;
-  actorKind: string | null;
-  origin: string | null;
-}): boolean {
-  return !(
-    row.groupKind === "human_session" &&
-    row.actorKind === "human" &&
-    row.origin === "frontend"
-  );
+function nonEmptyBodyLines(markdown: string): string[] {
+  return markdown
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && line !== "<empty-block/>");
+}
+
+/**
+ * Checks whether `liveMarkdown` contains every non-empty line of `targetBody`
+ * in exact order (pure additions only) and none of the lines replaced out of
+ * `prevBody`. Used ONLY for stepping from an initial root (rev 0 or earliest
+ * non-empty rev with no older history) where diff(R0, R1) is a single hunk.
+ */
+function liveHoldsAllLinesFromRoot(
+  prevBody: string,
+  liveMarkdown: string,
+  targetBody: string,
+): boolean {
+  const targetLines = nonEmptyBodyLines(targetBody);
+  if (targetLines.length === 0) return true;
+  const targetSet = new Set(targetLines);
+  for (const oldLine of nonEmptyBodyLines(prevBody)) {
+    if (!targetSet.has(oldLine) && liveMarkdown.includes(oldLine)) {
+      return false;
+    }
+  }
+  let cursor = 0;
+  for (const line of targetLines) {
+    const idx = liveMarkdown.indexOf(line, cursor);
+    if (idx === -1) return false;
+    cursor = idx + line.length;
+  }
+  return true;
 }
 
 interface VerifiedBaseMatch {
@@ -218,88 +211,142 @@ async function readBodyCreationMetadata(args: {
   hasPriorWrites: boolean;
 }): Promise<BodyCreationMetadata | null> {
   const db = getDb();
-  const [creatingRows, intentRows, recentVersions] = await Promise.all([
-    db
-      .select({
-        groupId: schema.documentVersions.groupId,
-        groupKind: schema.documentVersions.groupKind,
-        actorKind: schema.documentVersions.actorKind,
-        origin: schema.documentVersions.origin,
-        operation: schema.documentVersions.operation,
-        createdAt: schema.documentVersions.createdAt,
-      })
-      .from(schema.documentVersions)
-      .where(
-        and(
-          eq(schema.documentVersions.ownerEmail, args.ownerEmail),
-          eq(schema.documentVersions.documentId, args.documentId),
-          eq(schema.documentVersions.bodyRevision, args.bodyRevision),
-          eq(schema.documentVersions.checkpointKind, "after"),
-        ),
-      )
-      .orderBy(
-        asc(schema.documentVersions.createdAt),
-        asc(schema.documentVersions.id),
-      )
-      .limit(1),
-    db
-      .select({
-        writerId: schema.documentBodyIntents.writerId,
-        authoredBaseRevision: schema.documentBodyIntents.authoredBaseRevision,
-      })
-      .from(schema.documentBodyIntents)
-      .where(
-        and(
-          eq(schema.documentBodyIntents.ownerEmail, args.ownerEmail),
-          eq(schema.documentBodyIntents.documentId, args.documentId),
-          eq(schema.documentBodyIntents.committedRevision, args.bodyRevision),
-        ),
-      )
-      .limit(4),
-    db
-      .select({
-        id: schema.documentVersions.id,
-        content: schema.documentVersions.content,
-        bodyRevision: schema.documentVersions.bodyRevision,
-        groupId: schema.documentVersions.groupId,
-        groupKind: schema.documentVersions.groupKind,
-        actorKind: schema.documentVersions.actorKind,
-        origin: schema.documentVersions.origin,
-        operation: schema.documentVersions.operation,
-        checkpointKind: schema.documentVersions.checkpointKind,
-        createdAt: schema.documentVersions.createdAt,
-      })
-      .from(schema.documentVersions)
-      .where(
-        and(
-          eq(schema.documentVersions.ownerEmail, args.ownerEmail),
-          eq(schema.documentVersions.documentId, args.documentId),
-          lte(schema.documentVersions.bodyRevision, args.bodyRevision),
-        ),
-      )
-      .orderBy(
-        desc(schema.documentVersions.bodyRevision),
-        asc(schema.documentVersions.createdAt),
-        asc(schema.documentVersions.id),
-      )
-      .limit(64),
-  ]);
+  const minWindowRev = Math.max(0, args.bodyRevision - MAX_VERIFIED_BASE_STEPS);
+  const windowRevs: number[] = [];
+  for (let r = minWindowRev; r <= args.bodyRevision; r += 1) {
+    windowRevs.push(r);
+  }
 
-  let creating:
+  // 3.1: Query each distinct revision in the small bounded window (<= 9 revs)
+  // individually with deterministic ordering and checkpointKind filtering so
+  // 64+ same-revision checkpoints or recovery rows never crowd out earlier
+  // revisions.
+  const [creatingRows, intentRows, perRevResults, olderRevRows] =
+    await Promise.all([
+      db
+        .select({
+          groupId: schema.documentVersions.groupId,
+          groupKind: schema.documentVersions.groupKind,
+          actorKind: schema.documentVersions.actorKind,
+          origin: schema.documentVersions.origin,
+          operation: schema.documentVersions.operation,
+          createdAt: schema.documentVersions.createdAt,
+        })
+        .from(schema.documentVersions)
+        .where(
+          and(
+            eq(schema.documentVersions.ownerEmail, args.ownerEmail),
+            eq(schema.documentVersions.documentId, args.documentId),
+            eq(schema.documentVersions.bodyRevision, args.bodyRevision),
+            eq(schema.documentVersions.checkpointKind, "after"),
+          ),
+        )
+        .orderBy(
+          asc(schema.documentVersions.createdAt),
+          asc(schema.documentVersions.id),
+        )
+        .limit(1),
+      db
+        .select({
+          writerId: schema.documentBodyIntents.writerId,
+          authoredBaseRevision: schema.documentBodyIntents.authoredBaseRevision,
+        })
+        .from(schema.documentBodyIntents)
+        .where(
+          and(
+            eq(schema.documentBodyIntents.ownerEmail, args.ownerEmail),
+            eq(schema.documentBodyIntents.documentId, args.documentId),
+            eq(schema.documentBodyIntents.committedRevision, args.bodyRevision),
+          ),
+        )
+        .limit(2),
+      Promise.all(
+        windowRevs.map(async (rev) => {
+          const [afterRows, beforeRows] = await Promise.all([
+            db
+              .select({
+                bodyRevision: schema.documentVersions.bodyRevision,
+                content: schema.documentVersions.content,
+                groupId: schema.documentVersions.groupId,
+                groupKind: schema.documentVersions.groupKind,
+                actorKind: schema.documentVersions.actorKind,
+                origin: schema.documentVersions.origin,
+                createdAt: schema.documentVersions.createdAt,
+              })
+              .from(schema.documentVersions)
+              .where(
+                and(
+                  eq(schema.documentVersions.ownerEmail, args.ownerEmail),
+                  eq(schema.documentVersions.documentId, args.documentId),
+                  eq(schema.documentVersions.bodyRevision, rev),
+                  eq(schema.documentVersions.checkpointKind, "after"),
+                ),
+              )
+              .orderBy(
+                asc(schema.documentVersions.createdAt),
+                asc(schema.documentVersions.id),
+              )
+              .limit(1),
+            db
+              .select({
+                bodyRevision: schema.documentVersions.bodyRevision,
+                content: schema.documentVersions.content,
+                groupId: schema.documentVersions.groupId,
+                createdAt: schema.documentVersions.createdAt,
+              })
+              .from(schema.documentVersions)
+              .where(
+                and(
+                  eq(schema.documentVersions.ownerEmail, args.ownerEmail),
+                  eq(schema.documentVersions.documentId, args.documentId),
+                  eq(schema.documentVersions.bodyRevision, rev),
+                  eq(schema.documentVersions.checkpointKind, "before"),
+                ),
+              )
+              .orderBy(
+                asc(schema.documentVersions.createdAt),
+                asc(schema.documentVersions.id),
+              )
+              .limit(1),
+          ]);
+          return {
+            rev,
+            after: afterRows.length > 0 ? afterRows[0] : null,
+            before: beforeRows.length > 0 ? beforeRows[0] : null,
+          };
+        }),
+      ),
+      minWindowRev > 0
+        ? db
+            .select({ id: schema.documentVersions.id })
+            .from(schema.documentVersions)
+            .where(
+              and(
+                eq(schema.documentVersions.ownerEmail, args.ownerEmail),
+                eq(schema.documentVersions.documentId, args.documentId),
+                lt(schema.documentVersions.bodyRevision, minWindowRev),
+              ),
+            )
+            .limit(1)
+        : Promise.resolve([]),
+    ]);
+
+  let creatingRow:
     | {
         groupId: string | null;
         groupKind: string | null;
         actorKind: string | null;
-        origin?: string | null;
+        origin: string | null;
         operation: string | null;
         createdAt: string;
       }
     | undefined = creatingRows.length > 0 ? creatingRows[0] : undefined;
+  const intentRow = intentRows.length > 0 ? intentRows[0] : undefined;
 
-  if (!creating) {
-    // Legacy restores wrote after checkpoints without bodyRevision; match the
-    // newest after checkpoint whose content matches the saved body.
-    const recentAfter = await db
+  if (!creatingRow) {
+    // Legacy restore-document-version rows wrote checkpointKind="after" with
+    // bodyRevision=null; query only non-recovery after rows with bounded limit.
+    const legacyAfterRows = await db
       .select({
         groupId: schema.documentVersions.groupId,
         groupKind: schema.documentVersions.groupKind,
@@ -314,6 +361,7 @@ async function readBodyCreationMetadata(args: {
         and(
           eq(schema.documentVersions.ownerEmail, args.ownerEmail),
           eq(schema.documentVersions.documentId, args.documentId),
+          isNull(schema.documentVersions.bodyRevision),
           eq(schema.documentVersions.checkpointKind, "after"),
         ),
       )
@@ -321,26 +369,18 @@ async function readBodyCreationMetadata(args: {
         desc(schema.documentVersions.createdAt),
         desc(schema.documentVersions.id),
       )
-      .limit(4);
-    const canonicalSaved = canonicalizeNfm(args.currentSavedBody);
-    creating = recentAfter.find(
-      (row) =>
-        row.content === args.currentSavedBody ||
-        canonicalizeNfm(row.content) === canonicalSaved,
+      .limit(8);
+    const matchingLegacy = legacyAfterRows.find(
+      (row) => row.content === args.currentSavedBody,
     );
+    if (matchingLegacy) {
+      creatingRow = matchingLegacy;
+    }
   }
-  if (!creating) return null;
 
-  const browserIntent = intentRows.find((r) =>
-    r.writerId.startsWith("browser:"),
-  );
-  const isCleanOwnBrowserSave =
-    creating.groupKind === "human_session" &&
-    browserIntent !== undefined &&
-    browserIntent.authoredBaseRevision === args.bodyRevision - 1;
-
-  let previousSavedBody: string | null = null;
-  if (creating.groupId) {
+  let groupBeforeContent: string | null = null;
+  let groupBeforeRev: number | null = null;
+  if (creatingRow?.groupId) {
     const beforeRows = await db
       .select({
         content: schema.documentVersions.content,
@@ -351,136 +391,158 @@ async function readBodyCreationMetadata(args: {
         and(
           eq(schema.documentVersions.ownerEmail, args.ownerEmail),
           eq(schema.documentVersions.documentId, args.documentId),
-          eq(schema.documentVersions.groupId, creating.groupId),
+          eq(schema.documentVersions.groupId, creatingRow.groupId),
           eq(schema.documentVersions.checkpointKind, "before"),
         ),
       )
       .orderBy(
-        desc(schema.documentVersions.createdAt),
-        desc(schema.documentVersions.id),
+        asc(schema.documentVersions.createdAt),
+        asc(schema.documentVersions.id),
       )
       .limit(1);
-    const beforeRow: (typeof beforeRows)[number] | undefined =
-      beforeRows.length > 0 ? beforeRows[0] : undefined;
-    if (beforeRow) {
-      previousSavedBody = beforeRow.content;
-    }
-  }
-  if (previousSavedBody === null && args.bodyRevision > 0) {
-    const prevRow = recentVersions.find(
-      (row) =>
-        row.bodyRevision === args.bodyRevision - 1 &&
-        (row.checkpointKind === "before" || row.checkpointKind === "after"),
-    );
-    if (prevRow) {
-      previousSavedBody = prevRow.content;
+    if (beforeRows.length > 0 && beforeRows[0]) {
+      groupBeforeContent = beforeRows[0].content;
+      groupBeforeRev = beforeRows[0].bodyRevision;
     }
   }
 
-  // Build revision map (newest first, up to MAX_VERIFIED_BASE_STEPS below
-  // bodyRevision) and ONLY verify a base that the live copy can be shown to
-  // hold. This prevents stamping an unreceived intermediate revision (e.g. R2
-  // after two quick agent edits R2 + R3 while live still holds R1 + typing).
-  type RevEntry = {
-    revNum: number;
-    body: string;
-    groupId: string | null;
-    isOutsideWrite: boolean;
-    fromAfter: boolean;
-  };
-  const revMap = new Map<number, RevEntry>();
-  const groupBeforeBody = new Map<string, string>();
-  for (const row of recentVersions) {
-    if (row.checkpointKind === "before" && row.groupId) {
-      groupBeforeBody.set(row.groupId, row.content);
-    }
-    if (
-      row.bodyRevision === null ||
-      row.bodyRevision >= args.bodyRevision ||
-      (row.checkpointKind !== "before" && row.checkpointKind !== "after")
-    ) {
-      continue;
-    }
-    const existing = revMap.get(row.bodyRevision);
-    // Prefer the `after` row that created this revision; fall back to `before`
-    // (such as rev 0 recorded only as the `before` checkpoint of rev 1).
-    if (!existing || (!existing.fromAfter && row.checkpointKind === "after")) {
-      revMap.set(row.bodyRevision, {
-        revNum: row.bodyRevision,
-        body: row.content,
-        groupId: row.groupId,
-        isOutsideWrite:
-          row.checkpointKind === "after" ? isOutsideWriteRow(row) : false,
-        fromAfter: row.checkpointKind === "after",
+  const revMap = new Map<
+    number,
+    { body: string; createdAt: string; fromAfter: boolean }
+  >();
+  for (const entry of perRevResults) {
+    if (entry.rev >= args.bodyRevision) continue;
+    if (entry.after) {
+      revMap.set(entry.rev, {
+        body: entry.after.content,
+        createdAt: entry.after.createdAt,
+        fromAfter: true,
+      });
+    } else if (entry.before) {
+      revMap.set(entry.rev, {
+        body: entry.before.content,
+        createdAt: entry.before.createdAt,
+        fromAfter: false,
       });
     }
   }
+  if (
+    groupBeforeContent !== null &&
+    groupBeforeRev !== null &&
+    groupBeforeRev < args.bodyRevision &&
+    !revMap.has(groupBeforeRev)
+  ) {
+    revMap.set(groupBeforeRev, {
+      body: groupBeforeContent,
+      createdAt: creatingRow?.createdAt ?? "",
+      fromAfter: false,
+    });
+  }
 
-  const candidateRevs = [...revMap.keys()]
-    .sort((a, b) => b - a)
-    .slice(0, MAX_VERIFIED_BASE_STEPS);
+  const sortedRevs = [...revMap.keys()].sort((a, b) => a - b);
+  const earliestRev = sortedRevs.length > 0 ? sortedRevs[0] : undefined;
+  const earliestEntry =
+    earliestRev !== undefined ? revMap.get(earliestRev) : undefined;
 
+  const hasOlderHistory = olderRevRows.length > 0;
+
+  // 3.2: Certify verifiedBase ONLY with cumulative evidence from a known
+  // common base (or exact live match) — never from a single matching delta
+  // or a single matching block.
   let verifiedBase: VerifiedBaseMatch | null = null;
-  if (args.liveBefore.kind === "body") {
+  if (args.liveBefore.kind === "body" && sortedRevs.length > 0) {
     const liveMarkdown = args.liveBefore.markdown;
     const liveHasText = isNonEmptyMarkdown(liveMarkdown);
-    for (const revNum of candidateRevs) {
-      const cand = revMap.get(revNum);
-      if (!cand) continue;
-      if (liveMatchesSaved(args.liveBefore, cand.body)) {
+
+    // 1. Exact equality with a saved revision (newest first).
+    for (const revNum of [...sortedRevs].reverse()) {
+      const entry = revMap.get(revNum);
+      if (entry && liveMatchesSaved(args.liveBefore, entry.body)) {
         verifiedBase = {
           revNum,
-          revision: documentRevisionToken(revNum, cand.body),
-          body: cand.body,
-        };
-        break;
-      }
-      const prevEntry = revMap.get(revNum - 1);
-      const prevBody =
-        prevEntry?.body ??
-        (cand.groupId ? (groupBeforeBody.get(cand.groupId) ?? null) : null);
-      if (
-        prevBody !== null &&
-        prevBody !== cand.body &&
-        bodyHoldsChanges(prevBody, liveMarkdown, cand.body)
-      ) {
-        verifiedBase = {
-          revNum,
-          revision: documentRevisionToken(revNum, cand.body),
-          body: cand.body,
-        };
-        break;
-      }
-      if (
-        !cand.isOutsideWrite &&
-        prevBody !== null &&
-        prevBody !== cand.body &&
-        liveHoldsAddedBrowserBlocks(prevBody, liveMarkdown, cand.body)
-      ) {
-        verifiedBase = {
-          revNum,
-          revision: documentRevisionToken(revNum, cand.body),
-          body: cand.body,
-        };
-        break;
-      }
-      if (revNum === 0 && (liveHasText || args.hasPriorWrites)) {
-        verifiedBase = {
-          revNum: 0,
-          revision: documentRevisionToken(0, cand.body),
-          body: cand.body,
+          revision: documentRevisionToken(revNum, entry.body),
+          body: entry.body,
         };
         break;
       }
     }
+
+    // 2. Cumulative forward walk from a proven root (rev 0, or earliest
+    // revision on a page with no older numbered history rows whose entire
+    // body live holds in order).
+    if (
+      verifiedBase === null &&
+      earliestRev !== undefined &&
+      earliestEntry &&
+      (earliestRev === 0 || !hasOlderHistory)
+    ) {
+      const rootHeld =
+        liveMatchesSaved(args.liveBefore, earliestEntry.body) ||
+        (earliestRev === 0 && (liveHasText || args.hasPriorWrites)) ||
+        (liveHasText &&
+          liveHoldsAllLinesFromRoot("", liveMarkdown, earliestEntry.body));
+      if (rootHeld) {
+        let bestRev = earliestRev;
+        let bestBody = earliestEntry.body;
+        for (let r = earliestRev + 1; r < args.bodyRevision; r += 1) {
+          const nextEntry = revMap.get(r);
+          if (!nextEntry) break;
+          const stepHeld =
+            bestRev === 0
+              ? liveHoldsAllLinesFromRoot(
+                  bestBody,
+                  liveMarkdown,
+                  nextEntry.body,
+                )
+              : bodyHoldsChanges(bestBody, liveMarkdown, nextEntry.body);
+          const rootStepHeld =
+            earliestRev === 0
+              ? liveHoldsAllLinesFromRoot(
+                  earliestEntry.body,
+                  liveMarkdown,
+                  nextEntry.body,
+                )
+              : bodyHoldsChanges(
+                  earliestEntry.body,
+                  liveMarkdown,
+                  nextEntry.body,
+                );
+          if (stepHeld && rootStepHeld) {
+            bestRev = r;
+            bestBody = nextEntry.body;
+          } else {
+            break;
+          }
+        }
+        verifiedBase = {
+          revNum: bestRev,
+          revision: documentRevisionToken(bestRev, bestBody),
+          body: bestBody,
+        };
+      }
+    }
   }
 
+  const prevRevEntry = revMap.get(args.bodyRevision - 1);
+  const previousSavedBody = groupBeforeContent ?? prevRevEntry?.body ?? null;
+
+  if (!creatingRow && !intentRow) return null;
+
+  const isCleanOwnBrowserSave =
+    creatingRow !== undefined &&
+    creatingRow.groupKind === "human_session" &&
+    creatingRow.actorKind === "human" &&
+    creatingRow.origin === "frontend" &&
+    intentRow !== undefined &&
+    intentRow.writerId.startsWith("browser:") &&
+    intentRow.authoredBaseRevision === args.bodyRevision - 1;
+
   return {
-    groupId: creating.groupId,
-    groupKind: creating.groupKind,
-    actorKind: creating.actorKind,
-    operation: creating.operation,
-    createdAt: creating.createdAt,
+    groupId: creatingRow?.groupId ?? null,
+    groupKind: creatingRow?.groupKind ?? null,
+    actorKind: creatingRow?.actorKind ?? null,
+    operation: creatingRow?.operation ?? null,
+    createdAt: creatingRow?.createdAt ?? "",
     isCleanOwnBrowserSave,
     previousSavedBody,
     verifiedBase,
@@ -739,19 +801,29 @@ export default defineAction({
             return "stale";
           }
 
+          const hasVerifiedBase =
+            adoptedRevision !== null || verifiedBase !== null;
+
           // Clean own browser save runs BEFORE marker_proposal_preserves_live so
           // a person's post-save deletion (e.g. "Plan now please" -> "Plan now")
-          // is never undone, while a save that never reached live (live still
-          // at R0 after A closed) is not refused forever.
+          // is never undone, while a save that never reached live (or an old
+          // unmarked page with no verifiable base after 10 s idle — 3.4) is not
+          // refused forever.
           if (bodyMeta?.isCleanOwnBrowserSave) {
             const liveHoldsThisSave =
               liveBefore.kind === "body" &&
               previousSavedBody !== null &&
-              bodyHoldsChanges(
+              (bodyHoldsChanges(
                 previousSavedBody,
                 liveBefore.markdown,
                 currentSavedBody,
-              );
+              ) ||
+                (doc.bodyRevision === 1 &&
+                  liveHoldsAllLinesFromRoot(
+                    previousSavedBody,
+                    liveBefore.markdown,
+                    currentSavedBody,
+                  )));
             if (liveHoldsThisSave) {
               decisionReason = "browser_save_live_active";
               return "stale";
@@ -765,7 +837,10 @@ export default defineAction({
               decisionReason = "browser_save_live_active";
               return "stale";
             }
-            if (collabYoungerThanSave || collabRecentlyEdited) {
+            const mustRefuseBrowserSave = hasVerifiedBase
+              ? collabYoungerThanSave || collabRecentlyEdited
+              : collabRecentlyEdited;
+            if (mustRefuseBrowserSave) {
               return refuseWithVerifiedBase("browser_save_live_diverged");
             }
             if (liveChangesOnProposal && !liveMatchesMarker) {
@@ -780,11 +855,12 @@ export default defineAction({
             liveBefore.kind === "body" &&
             liveAfter.kind === "body"
           ) {
-            if (liveMatchesMarker) {
+            if (liveMatchesMarker && !collabStrictlyAfterSave) {
               decisionReason = "marker_live_matches_adopted";
               return "allow";
             }
             if (
+              !liveMatchesMarker &&
               bodyHoldsChanges(
                 adoptedBody,
                 liveAfter.markdown,
@@ -799,11 +875,17 @@ export default defineAction({
             }
           }
 
+          // 3.3: Historical equality only applies when live was NOT edited
+          // after the save (preventing a post-save revert to an older revision
+          // from being overwritten).
           if (
             adoptedRevision === null &&
+            !collabStrictlyAfterSave &&
             ((previousSavedBody !== null &&
               liveMatchesSaved(liveBefore, previousSavedBody)) ||
               (verifiedBase !== null &&
+                !collabYoungerThanSave &&
+                !collabRecentlyEdited &&
                 liveMatchesSaved(liveBefore, verifiedBase.body)))
           ) {
             if (liveChangesOnProposal) {
@@ -813,8 +895,14 @@ export default defineAction({
             return "allow";
           }
 
+          // 3.3: Restore adopts with a History backup when live predates the
+          // restore, and refuses typing made strictly AFTER the restore when a
+          // base is verified (even past the 10 s idle window).
           if (isExplicitRestore) {
-            if (collabStrictlyAfterSave && collabRecentlyEdited) {
+            const mustRefuseRestore = hasVerifiedBase
+              ? collabStrictlyAfterSave
+              : collabStrictlyAfterSave && collabRecentlyEdited;
+            if (mustRefuseRestore) {
               return refuseWithVerifiedBase("restore_live_active");
             }
             await backupLiveBeforeAllow();
@@ -828,8 +916,6 @@ export default defineAction({
           // at refusal lets the next save merge base + live + outside edit.
           // Only when NO base can be verified does the 10 s idle window allow
           // adopting with a History backup first.
-          const hasVerifiedBase =
-            adoptedRevision !== null || verifiedBase !== null;
           const mustRefuseForLive = hasVerifiedBase
             ? collabYoungerThanSave || collabRecentlyEdited
             : collabRecentlyEdited;

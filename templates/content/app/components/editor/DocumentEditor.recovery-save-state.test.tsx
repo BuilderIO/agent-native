@@ -2412,6 +2412,45 @@ describe("an edit still waiting for its autosave", () => {
     });
   });
 
+  it.each(["hide", "retry"])(
+    "captures the marker at edit time through %s",
+    async (delivery) => {
+      const marker = ydoc.getMap("agentNativeSnapshotAdoption");
+      marker.set("revision", "body:1:sha256:first");
+      marker.set("body", "Plan");
+      fixture.page = {
+        ...mounted(fixture.page),
+        content: "Plan approved",
+        bodyRevision: 2,
+        revision: "body:2:sha256:second",
+      };
+      acknowledgeCurrentSaves();
+      await typeBody("Plan today");
+      const expected = {
+        authoredBaseObserved: true,
+        authoredBaseRevision: "body:1:sha256:first",
+        authoredBaseContent: "Plan",
+        authoredCandidateContent: "Plan today",
+      };
+      if (delivery === "retry") {
+        fixture.flushUpdates.mockResolvedValueOnce(false);
+        await act(async () => vi.advanceTimersByTimeAsync(500));
+      }
+      expect(fixture.save).not.toHaveBeenCalled();
+      marker.set("revision", "body:2:sha256:second");
+      marker.set("body", "Plan approved");
+      if (delivery === "hide") {
+        await act(async () => hideTab());
+      } else {
+        await act(async () => vi.advanceTimersByTimeAsync(800));
+      }
+      expect(
+        fixture.keepalive.mock.calls.map(([, copy]) => copy),
+      ).toMatchObject(delivery === "hide" ? [expected] : []);
+      expect(mounted(fixture.save.mock.calls[0])[0]).toMatchObject(expected);
+    },
+  );
+
   it("sends the unload-safe copy the base its words were typed on", async () => {
     fixture.page = { ...mounted(fixture.page), content: "" };
     let answer: () => void = () => {

@@ -3345,4 +3345,674 @@ describe("adopt-document-snapshot", () => {
     expect(logged).not.toContain(secretTitle);
     expect(logged).not.toContain(secretId);
   });
+
+  it("3.1 (Astra): 64 same-revision checkpoints, 24 newer recovery rows, and 48 older null rows do not hide previous revisions in adopt-document-snapshot", async () => {
+    DOCUMENT_ID = `astra-31-${++testRun}`;
+    const baseMs = Date.now() - 120_000;
+    await getDb()
+      .insert(schema.documents)
+      .values({
+        id: DOCUMENT_ID,
+        ownerEmail: OWNER,
+        title: "Astra 3.1",
+        content: "P1 alpha\nP2 beta",
+        bodyRevision: 1,
+        visibility: "private",
+        createdAt: new Date(baseMs).toISOString(),
+        updatedAt: new Date(baseMs).toISOString(),
+      });
+    // Record R1 after row
+    await getDb()
+      .insert(schema.documentVersions)
+      .values({
+        id: `a31-r1-${testRun}`,
+        ownerEmail: OWNER,
+        documentId: DOCUMENT_ID,
+        title: "Astra 3.1",
+        content: "P1 alpha\nP2 beta",
+        bodyRevision: 1,
+        groupId: `a31-g1-${testRun}`,
+        groupKind: "human_session",
+        actorKind: "human",
+        origin: "frontend",
+        operation: "update-document",
+        checkpointKind: "after",
+        createdAt: new Date(baseMs).toISOString(),
+      });
+    const rev1 = await currentRevision();
+    // Unmarked live doc holds R1 + typing
+    await collab.applyUpdate(
+      DOCUMENT_ID,
+      Buffer.from(
+        updateFromParagraphs(950, ["P1 alpha", "P2 beta LIVE_31"]),
+        "base64",
+      ),
+    );
+    // Agent writes R2
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocument.run(
+        {
+          id: DOCUMENT_ID,
+          baseRevision: rev1,
+          idempotencyKey: `a31-ag2-${testRun}`,
+          contextModeOverride: "off",
+          edits: [{ find: "P1 alpha", replace: "P1 alpha AGENT_31" }],
+        },
+        { caller: "mcp", userEmail: OWNER } as never,
+      ),
+    );
+    const [d2] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    const rev2 = documentRevisionToken(d2.bodyRevision, d2.content);
+
+    // Flood 64 same-revision checkpoints on R2 + 24 newer recovery rows
+    const noiseRows = [
+      ...Array.from({ length: 64 }, (_, i) => ({
+        id: `a31-same-${testRun}-${i}`,
+        ownerEmail: OWNER,
+        documentId: DOCUMENT_ID,
+        title: `Title ${i}`,
+        content: d2.content,
+        bodyRevision: 2,
+        groupId: `a31-sg-${testRun}-${i}`,
+        groupKind: "human_session" as const,
+        actorKind: "human" as const,
+        origin: "frontend" as const,
+        operation: "update-document",
+        checkpointKind: "after" as const,
+        createdAt: new Date(baseMs + 20_000 + i * 100).toISOString(),
+      })),
+      ...Array.from({ length: 24 }, (_, i) => ({
+        id: `a31-rec-${testRun}-${i}`,
+        ownerEmail: OWNER,
+        documentId: DOCUMENT_ID,
+        title: "Astra 3.1",
+        content: `Recovery ${i}`,
+        bodyRevision: null,
+        groupId: `a31-rg-${testRun}-${i}`,
+        groupKind: "operation" as const,
+        actorKind: "system" as const,
+        origin: "collab" as const,
+        operation: "collab-before-adopt",
+        checkpointKind: "recovery" as const,
+        createdAt: new Date(baseMs + 50_000 + i * 100).toISOString(),
+      })),
+    ];
+    await getDb().insert(schema.documentVersions).values(noiseRows);
+
+    // Refusing R2 must STILL find and stamp verified base R1 despite 64+24 noise rows!
+    const ref = await adopt({
+      revision: rev2,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        await collab.getState(DOCUMENT_ID),
+        ["P1 alpha AGENT_31", "P2 beta"],
+        951,
+      ),
+    });
+    expect(ref.status).toBe("stale");
+    const st = await collab.readSnapshotAdoptionState(DOCUMENT_ID);
+    expect(st?.adoptedRevision).toBe(rev1);
+  });
+
+  it("3.2 (Astra): four-paragraph unmarked live holding coincidentally matching R3 edit without R2 G must NOT stamp R3", async () => {
+    DOCUMENT_ID = `astra-32-${++testRun}`;
+    const t0 = Date.now() - 120_000;
+    const r1 = "Para one\nPara two\nPara three\nPara four";
+    await getDb()
+      .insert(schema.documents)
+      .values({
+        id: DOCUMENT_ID,
+        ownerEmail: OWNER,
+        title: "Astra 3.2",
+        content: r1,
+        bodyRevision: 1,
+        visibility: "private",
+        createdAt: new Date(t0).toISOString(),
+        updatedAt: new Date(t0).toISOString(),
+      });
+    await getDb()
+      .insert(schema.documentVersions)
+      .values({
+        id: `a32-r1-${testRun}`,
+        ownerEmail: OWNER,
+        documentId: DOCUMENT_ID,
+        title: "Astra 3.2",
+        content: r1,
+        bodyRevision: 1,
+        groupId: `a32-g1-${testRun}`,
+        groupKind: "human_session",
+        actorKind: "human",
+        origin: "frontend",
+        operation: "update-document",
+        checkpointKind: "after",
+        createdAt: new Date(t0).toISOString(),
+      });
+    const rev1 = await currentRevision();
+
+    // R2 adds G in paragraph 1
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocument.run(
+        {
+          id: DOCUMENT_ID,
+          baseRevision: rev1,
+          idempotencyKey: `a32-r2-${testRun}`,
+          contextModeOverride: "off",
+          edits: [{ find: "Para one", replace: "Para one G_OUTSIDE" }],
+        },
+        { caller: "mcp", userEmail: OWNER } as never,
+      ),
+    );
+    const rev2 = await currentRevision();
+
+    // R3 adds ! in paragraph 3
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocument.run(
+        {
+          id: DOCUMENT_ID,
+          baseRevision: rev2,
+          idempotencyKey: `a32-r3-${testRun}`,
+          contextModeOverride: "off",
+          edits: [{ find: "Para three", replace: "Para three!" }],
+        },
+        { caller: "mcp", userEmail: OWNER } as never,
+      ),
+    );
+    const rev3 = await currentRevision();
+
+    // R4 edits paragraph 4
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocument.run(
+        {
+          id: DOCUMENT_ID,
+          baseRevision: rev3,
+          idempotencyKey: `a32-r4-${testRun}`,
+          contextModeOverride: "off",
+          edits: [{ find: "Para four", replace: "Para four R4_EDIT" }],
+        },
+        { caller: "mcp", userEmail: OWNER } as never,
+      ),
+    );
+    const [d4] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    const rev4 = documentRevisionToken(d4.bodyRevision, d4.content);
+
+    // Unmarked live independently has "Para three!" and typing in Para two, but LACKS G_OUTSIDE!
+    await collab.applyUpdate(
+      DOCUMENT_ID,
+      Buffer.from(
+        updateFromParagraphs(952, [
+          "Para one",
+          "Para two LIVE_P2",
+          "Para three!",
+          "Para four",
+        ]),
+        "base64",
+      ),
+    );
+
+    const ref = await adopt({
+      revision: rev4,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        await collab.getState(DOCUMENT_ID),
+        d4.content.split("\n"),
+        953,
+      ),
+    });
+    expect(ref.status).toBe("stale");
+    const st = await collab.readSnapshotAdoptionState(DOCUMENT_ID);
+    // Must stamp R1 (NOT R3!), because live never held R2's G_OUTSIDE.
+    expect(st?.adoptedRevision).toBe(rev1);
+    expect(st?.adoptedRevision).not.toBe(rev3);
+
+    // Next save claiming R4 must fall back to R1 and keep G_OUTSIDE, R4_EDIT, and LIVE_P2!
+    const nextCand = "Para one\nPara two LIVE_P2 NEXT\nPara three!\nPara four";
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocument.run(
+        {
+          id: DOCUMENT_ID,
+          content: nextCand,
+          baseRevision: rev4,
+          authoredBaseRevision: rev4,
+          authoredBaseContent: d4.content,
+          authoredCandidateContent: nextCand,
+          editorSessionId: `a32-save-${testRun}`,
+          editorEditGeneration: 1,
+          historySessionId: `h-a32-save-${testRun}`,
+          browserSaveAttemptId: `att-a32-save-${testRun}`,
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const [afterSave] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    expect(afterSave.content).toContain("G_OUTSIDE");
+    expect(afterSave.content).toContain("R4_EDIT");
+    expect(afterSave.content).toContain("LIVE_P2 NEXT");
+  });
+
+  it("3.3 (Astra): restore refuses post-restore typing even after 35 s idle on verified base, and historical-equality shortcut refuses post-save revert", async () => {
+    // Part A: Restore at T, live typed at T + 1s, reopened at T + 36s (verified base present) -> REFUSE!
+    DOCUMENT_ID = `astra-33-restore-${++testRun}`;
+    const now = Date.now();
+    const tRestore = new Date(now - 36_000).toISOString();
+    const tLiveAfter = new Date(now - 35_000).toISOString();
+    const tLiveBefore = new Date(now - 39_000).toISOString();
+    await getDb()
+      .insert(schema.documents)
+      .values({
+        id: DOCUMENT_ID,
+        ownerEmail: OWNER,
+        title: "Restore 3.3",
+        content: "Restored body",
+        bodyRevision: 2,
+        visibility: "private",
+        createdAt: new Date(now - 90_000).toISOString(),
+        updatedAt: tRestore,
+      });
+    await getDb()
+      .insert(schema.documentVersions)
+      .values({
+        id: `a33-rest-${testRun}`,
+        ownerEmail: OWNER,
+        documentId: DOCUMENT_ID,
+        title: "Restore 3.3",
+        content: "Restored body",
+        bodyRevision: 2,
+        groupId: `a33-g-${testRun}`,
+        groupKind: "restore",
+        actorKind: "human",
+        origin: "frontend",
+        operation: "restore-document-version",
+        checkpointKind: "after",
+        createdAt: tRestore,
+      });
+    const revRest = await currentRevision();
+    // Seed marked live doc (verified base R1) with typing made +1s AFTER restore
+    const seedDoc = new Y.Doc();
+    seedDoc.clientID = 955;
+    const frag = seedDoc.getXmlFragment("default");
+    const pNode = new Y.XmlElement("paragraph");
+    const txt = new Y.XmlText();
+    txt.insert(0, "Typed AFTER restore");
+    pNode.insert(0, [txt]);
+    frag.insert(0, [pNode]);
+    const marker = seedDoc.getMap("agentNativeSnapshotAdoption");
+    marker.set("revision", documentRevisionToken(1, "Pre-restore body"));
+    marker.set("body", "Pre-restore body");
+    await collab.applyUpdate(DOCUMENT_ID, Y.encodeStateAsUpdate(seedDoc));
+    seedDoc.destroy();
+    await getDbExec().execute({
+      sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
+      args: [tLiveAfter, DOCUMENT_ID],
+    });
+
+    const refAfter = await adopt({
+      revision: revRest,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        await collab.getState(DOCUMENT_ID),
+        ["Restored body"],
+        956,
+      ),
+    });
+    expect(refAfter.status).toBe("stale");
+    expect(
+      body(Buffer.from(await collab.getState(DOCUMENT_ID)).toString("base64")),
+    ).toContain("Typed AFTER restore");
+
+    // Same restore when live was typed -3s BEFORE restore and is now >35s idle -> ALLOW with History backup!
+    await getDbExec().execute({
+      sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
+      args: [tLiveBefore, DOCUMENT_ID],
+    });
+    const allowBefore = await adopt({
+      revision: revRest,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        await collab.getState(DOCUMENT_ID),
+        ["Restored body"],
+        957,
+      ),
+    });
+    expect(allowBefore.status).toBe("adopted");
+
+    // Part B: Historical-equality shortcut — R1 "Plan", R2 "Plan now", R3 edits para 2;
+    // user deletes "now" in unmarked live AFTER R3 so live equals R1 -> must REFUSE R3!
+    DOCUMENT_ID = `astra-33-eq-${++testRun}`;
+    const tR1 = new Date(now - 90_000).toISOString();
+    const tR2 = new Date(now - 60_000).toISOString();
+    const tR3 = new Date(now - 30_000).toISOString();
+    const tRevert = new Date(now - 25_000).toISOString();
+    await getDb().insert(schema.documents).values({
+      id: DOCUMENT_ID,
+      ownerEmail: OWNER,
+      title: "Eq 3.3",
+      content: "Plan now\nPara two R3",
+      bodyRevision: 3,
+      visibility: "private",
+      createdAt: tR1,
+      updatedAt: tR3,
+    });
+    await getDb()
+      .insert(schema.documentVersions)
+      .values([
+        {
+          id: `a33-eq1-${testRun}`,
+          ownerEmail: OWNER,
+          documentId: DOCUMENT_ID,
+          title: "Eq 3.3",
+          content: "Plan\nPara two",
+          bodyRevision: 1,
+          groupId: `a33-eqg1-${testRun}`,
+          groupKind: "human_session",
+          actorKind: "human",
+          origin: "frontend",
+          operation: "update-document",
+          checkpointKind: "after",
+          createdAt: tR1,
+        },
+        {
+          id: `a33-eq2-${testRun}`,
+          ownerEmail: OWNER,
+          documentId: DOCUMENT_ID,
+          title: "Eq 3.3",
+          content: "Plan now\nPara two",
+          bodyRevision: 2,
+          groupId: `a33-eqg2-${testRun}`,
+          groupKind: "human_session",
+          actorKind: "human",
+          origin: "frontend",
+          operation: "update-document",
+          checkpointKind: "after",
+          createdAt: tR2,
+        },
+        {
+          id: `a33-eq3-${testRun}`,
+          ownerEmail: OWNER,
+          documentId: DOCUMENT_ID,
+          title: "Eq 3.3",
+          content: "Plan now\nPara two R3",
+          bodyRevision: 3,
+          groupId: `a33-eqg3-${testRun}`,
+          groupKind: "operation",
+          actorKind: "agent",
+          origin: "mcp",
+          operation: "edit-document",
+          checkpointKind: "after",
+          createdAt: tR3,
+        },
+      ]);
+    const revEq3 = await currentRevision();
+    await collab.applyUpdate(
+      DOCUMENT_ID,
+      Buffer.from(updateFromParagraphs(958, ["Plan", "Para two"]), "base64"),
+    );
+    await getDbExec().execute({
+      sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
+      args: [tRevert, DOCUMENT_ID],
+    });
+    const refEq = await adopt({
+      revision: revEq3,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        await collab.getState(DOCUMENT_ID),
+        ["Plan now", "Para two R3"],
+        959,
+      ),
+    });
+    expect(refEq.status).toBe("stale");
+    expect(
+      body(Buffer.from(await collab.getState(DOCUMENT_ID)).toString("base64")),
+    ).toBe("<paragraph>Plan</paragraph><paragraph>Para two</paragraph>");
+  });
+
+  it("3.4 (Astra): unmarked legacy page with R9 before-checkpoint and clean browser R10 recovers via History backup after 10 s idle instead of staying History-only forever", async () => {
+    DOCUMENT_ID = `astra-34-${++testRun}`;
+    const now = Date.now();
+    const tNull = new Date(now - 300_000).toISOString();
+    const tR10 = new Date(now - 40_000).toISOString();
+    const tLiveNewerButIdle = new Date(now - 25_000).toISOString();
+    await getDb().insert(schema.documents).values({
+      id: DOCUMENT_ID,
+      ownerEmail: OWNER,
+      title: "Astra 3.4",
+      content: "R9 base\nR10 browser save",
+      bodyRevision: 10,
+      visibility: "private",
+      createdAt: tNull,
+      updatedAt: tR10,
+    });
+    await getDb()
+      .insert(schema.documentVersions)
+      .values([
+        {
+          id: `a34-oldnull-${testRun}`,
+          ownerEmail: OWNER,
+          documentId: DOCUMENT_ID,
+          title: "Astra 3.4",
+          content: "Older legacy body",
+          bodyRevision: null,
+          groupId: `a34-gn-${testRun}`,
+          groupKind: "human_session",
+          actorKind: "human",
+          origin: "frontend",
+          operation: "update-document",
+          checkpointKind: "after",
+          createdAt: tNull,
+        },
+        {
+          id: `a34-r9b-${testRun}`,
+          ownerEmail: OWNER,
+          documentId: DOCUMENT_ID,
+          title: "Astra 3.4",
+          content: "R9 base",
+          bodyRevision: 9,
+          groupId: `a34-g10-${testRun}`,
+          groupKind: "human_session",
+          actorKind: "human",
+          origin: "frontend",
+          operation: "update-document",
+          checkpointKind: "before",
+          createdAt: tR10,
+        },
+        {
+          id: `a34-r10a-${testRun}`,
+          ownerEmail: OWNER,
+          documentId: DOCUMENT_ID,
+          title: "Astra 3.4",
+          content: "R9 base\nR10 browser save",
+          bodyRevision: 10,
+          groupId: `a34-g10-${testRun}`,
+          groupKind: "human_session",
+          actorKind: "human",
+          origin: "frontend",
+          operation: "update-document",
+          checkpointKind: "after",
+          createdAt: tR10,
+        },
+      ]);
+    await getDb()
+      .insert(schema.documentBodyIntents)
+      .values({
+        id: `a34-int10-${testRun}`,
+        ownerEmail: OWNER,
+        documentId: DOCUMENT_ID,
+        writerId: "browser:legacy-tab",
+        operationId: `a34-op10-${testRun}`,
+        candidateHash: "a34-cand-hash",
+        metadataHash: "a34-meta-hash",
+        generation: 1,
+        authoredBaseRevision: 9,
+        committedRevision: 10,
+        createdAt: tR10,
+      });
+    const rev10 = await currentRevision();
+    // Unmarked live has R9 + L_UNSAVED, younger than R10, but idle 25 s (> 10 s)!
+    await collab.applyUpdate(
+      DOCUMENT_ID,
+      Buffer.from(
+        updateFromParagraphs(960, ["Older legacy body", "L_UNSAVED"]),
+        "base64",
+      ),
+    );
+    await getDbExec().execute({
+      sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
+      args: [tLiveNewerButIdle, DOCUMENT_ID],
+    });
+
+    // Must back up L_UNSAVED to History and ADOPT R10 (never stay stuck forever!)
+    const recovered = await adopt({
+      revision: rev10,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        await collab.getState(DOCUMENT_ID),
+        ["R9 base", "R10 browser save"],
+        961,
+      ),
+    });
+    expect(recovered.status).toBe("adopted");
+    const versions = await getDb()
+      .select()
+      .from(schema.documentVersions)
+      .where(eq(schema.documentVersions.documentId, DOCUMENT_ID));
+    expect(versions.some((v) => v.content.includes("L_UNSAVED"))).toBe(true);
+    const st = await collab.readSnapshotAdoptionState(DOCUMENT_ID);
+    expect(st?.adoptedRevision).toBe(rev10);
+  });
+
+  it("5.1 & 5.3 (Astra): strict error allowlist redacts poisoned error.name/code/cause and exact same-byte replay handles retry, intervening update (rebase), and lost response (already-adopted)", async () => {
+    const secretId = `sentinel-id-${++testRun}`;
+    const secretTitle = `SENTINEL_TITLE_${testRun}`;
+    const secretBody = `SENTINEL_BODY_${testRun}`;
+    DOCUMENT_ID = secretId;
+    const oldIso = new Date(Date.now() - 60_000).toISOString();
+    await getDb().insert(schema.documents).values({
+      id: secretId,
+      ownerEmail: OWNER,
+      title: secretTitle,
+      content: "Saved snapshot",
+      bodyRevision: 1,
+      visibility: "private",
+      createdAt: oldIso,
+      updatedAt: oldIso,
+    });
+    await collab.applyUpdate(
+      secretId,
+      Buffer.from(updateFromParagraphs(965, [secretBody]), "base64"),
+    );
+    await getDbExec().execute({
+      sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
+      args: [new Date(Date.now() - 30_000).toISOString(), secretId],
+    });
+    const rev1 = await currentRevision();
+    // Build ONE exact proposal byte buffer and replay it across failure -> success -> lost response
+    const exactProposalB64 = buildBlindOverwriteProposal(
+      await collab.getState(secretId),
+      ["Saved snapshot"],
+      966,
+    );
+
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const origInsert = getDb().insert.bind(getDb());
+    const insertSpy = vi.spyOn(getDb(), "insert").mockImplementation(((
+      table: unknown,
+    ) => {
+      if (table === schema.documentVersions) {
+        return {
+          values: () => ({
+            onConflictDoNothing: () => ({
+              returning: async () => {
+                const poisoned = new Error(
+                  `SQL params: ${secretId} ${secretTitle} ${secretBody}`,
+                );
+                poisoned.name = `BadName_${secretTitle}`;
+                Object.assign(poisoned, {
+                  code: `BAD_${secretBody}`,
+                  cause: { message: secretBody, code: `CAUSE_${secretId}` },
+                });
+                throw poisoned;
+              },
+            }),
+          }),
+        } as never;
+      }
+      return origInsert(table as never);
+    }) as never);
+    try {
+      await expect(
+        adopt({ revision: rev1, adoptionUpdateBase64: exactProposalB64 }),
+      ).rejects.toMatchObject({
+        statusCode: 503,
+        errorCode: "history_backup_failed",
+      });
+    } finally {
+      insertSpy.mockRestore();
+    }
+    const logged = errorSpy.mock.calls.flat().map(String).join("\n");
+    errorSpy.mockRestore();
+    expect(logged).toContain("history_backup_failed");
+    expect(logged).not.toContain(secretId);
+    expect(logged).not.toContain(secretTitle);
+    expect(logged).not.toContain(secretBody);
+
+    // 5.3a: Replay the EXACT same bytes once DB recovers -> adopted
+    const retryOk = await adopt({
+      revision: rev1,
+      adoptionUpdateBase64: exactProposalB64,
+    });
+    expect(retryOk.status).toBe("adopted");
+
+    // 5.3b: Lost successful response -> replaying the EXACT same bytes returns already-adopted (no duplication)
+    const replayAfterSuccess = await adopt({
+      revision: rev1,
+      adoptionUpdateBase64: exactProposalB64,
+    });
+    expect(replayAfterSuccess.status).toBe("already-adopted");
+    expect(body(replayAfterSuccess.stateBase64)).toBe(
+      "<paragraph>Saved snapshot</paragraph>",
+    );
+
+    // 5.3c: Intervening collab update before exact-byte replay on a fresh doc -> rebase
+    DOCUMENT_ID = `astra-53-rebase-${++testRun}`;
+    await getDb().insert(schema.documents).values({
+      id: DOCUMENT_ID,
+      ownerEmail: OWNER,
+      title: "Rebase 5.3",
+      content: "Snapshot B",
+      bodyRevision: 1,
+      visibility: "private",
+      createdAt: oldIso,
+      updatedAt: oldIso,
+    });
+    await collab.applyUpdate(
+      DOCUMENT_ID,
+      Buffer.from(updateFromParagraphs(967, ["Live A"]), "base64"),
+    );
+    const revB = await currentRevision();
+    const staleProposalB64 = buildBlindOverwriteProposal(
+      await collab.getState(DOCUMENT_ID),
+      ["Snapshot B"],
+      968,
+    );
+    // Intervening peer update arrives on server before proposal
+    await collab.applyUpdate(
+      DOCUMENT_ID,
+      Buffer.from(
+        buildBlindOverwriteProposal(
+          await collab.getState(DOCUMENT_ID),
+          ["Live A plus peer"],
+          969,
+        ),
+        "base64",
+      ),
+    );
+    const rebaseRes = await adopt({
+      revision: revB,
+      adoptionUpdateBase64: staleProposalB64,
+    });
+    expect(rebaseRes.status).toBe("rebase");
+    expect(body(rebaseRes.stateBase64)).toContain("Live A plus peer");
+  });
 });

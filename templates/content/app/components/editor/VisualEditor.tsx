@@ -5907,18 +5907,36 @@ export function VisualEditor({
     key: string;
     toastId: string | number;
   } | null>(null);
+  const adoptMountedRef = useRef(true);
+  const adoptAttemptGenRef = useRef(0);
+  const dismissAdoptBackupToast = useCallback(() => {
+    if (adoptBackupToastRef.current) {
+      toast.dismiss(adoptBackupToastRef.current.toastId);
+      adoptBackupToastRef.current = null;
+    }
+  }, []);
   useEffect(() => {
+    adoptMountedRef.current = true;
+    adoptAttemptGenRef.current += 1;
+    dismissAdoptBackupToast();
     return () => {
-      if (adoptBackupToastRef.current) {
-        toast.dismiss(adoptBackupToastRef.current.toastId);
-        adoptBackupToastRef.current = null;
-      }
+      adoptMountedRef.current = false;
+      adoptAttemptGenRef.current += 1;
+      dismissAdoptBackupToast();
     };
-  }, [documentId]);
+  }, [documentId, contentRevision, dismissAdoptBackupToast]);
   const requestSnapshotAdoption = useCallback(
     async ({ revision, update }: { revision: string; update: Uint8Array }) => {
       if (!documentId)
         throw new Error("A document ID is required to adopt a snapshot.");
+      const toastKey = `${documentId}:${revision}`;
+      const attemptGen = ++adoptAttemptGenRef.current;
+      if (
+        adoptBackupToastRef.current &&
+        adoptBackupToastRef.current.key !== toastKey
+      ) {
+        dismissAdoptBackupToast();
+      }
       let binary = "";
       for (const byte of update) binary += String.fromCharCode(byte);
       try {
@@ -5932,9 +5950,11 @@ export function VisualEditor({
           revision,
           adoptionUpdateBase64: btoa(binary),
         });
-        if (adoptBackupToastRef.current) {
-          toast.dismiss(adoptBackupToastRef.current.toastId);
-          adoptBackupToastRef.current = null;
+        if (
+          adoptMountedRef.current &&
+          adoptAttemptGenRef.current === attemptGen
+        ) {
+          dismissAdoptBackupToast();
         }
         return {
           status: result.status,
@@ -5945,6 +5965,12 @@ export function VisualEditor({
           ),
         };
       } catch (error) {
+        if (
+          !adoptMountedRef.current ||
+          adoptAttemptGenRef.current !== attemptGen
+        ) {
+          throw error;
+        }
         const errCode =
           error && typeof error === "object"
             ? "errorCode" in error && typeof error.errorCode === "string"
@@ -5954,22 +5980,21 @@ export function VisualEditor({
                 : null
             : null;
         if (errCode === "history_backup_failed") {
-          const toastKey = `${documentId}:${revision}`;
           if (adoptBackupToastRef.current?.key !== toastKey) {
-            if (adoptBackupToastRef.current) {
-              toast.dismiss(adoptBackupToastRef.current.toastId);
-            }
+            dismissAdoptBackupToast();
             const toastId = toast.error(
               "We couldn't back up your latest text, so the newer version isn't shown yet. Your text is still here. We'll keep trying.",
               { duration: Infinity },
             );
             adoptBackupToastRef.current = { key: toastKey, toastId };
           }
+        } else {
+          dismissAdoptBackupToast();
         }
         throw error;
       }
     },
-    [documentId],
+    [documentId, dismissAdoptBackupToast],
   );
   const onInitialSeedError = useCallback(
     (error: unknown) => {

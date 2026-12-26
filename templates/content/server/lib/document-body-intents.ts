@@ -44,7 +44,7 @@ export async function findDocumentBodyIntent(args: {
   documentId: string;
   writerId: string;
   operationId: string;
-}) {
+}): Promise<typeof schema.documentBodyIntents.$inferSelect | null> {
   const [intent] = await args.db
     .select()
     .from(schema.documentBodyIntents)

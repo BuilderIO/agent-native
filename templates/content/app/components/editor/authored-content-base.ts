@@ -3,6 +3,7 @@ import { bodyHoldsChanges } from "@shared/document-intent-merge";
 export interface AuthoredContentBase {
   revision?: string;
   content: string;
+  observed?: true;
 }
 
 // Forgetting an older observation only keeps the base held, which keeps text.
@@ -17,6 +18,7 @@ const MAX_SEEN = 16;
  * deletion of the other writer's text as an edit that never touched it.
  */
 export function createAuthoredContentBase() {
+  let held: AuthoredContentBase | null = null;
   let unheld: { revision: string; base: AuthoredContentBase } | null = null;
   let acknowledged: {
     saved: AuthoredContentBase;
@@ -57,6 +59,7 @@ export function createAuthoredContentBase() {
         !shown.some((content) => holds(content, saved, authoredOn))
           ? { revision: saved.revision, base: authoredOn }
           : null;
+      if (authoredOn && !unheld) held = saved;
     },
     /** A newer SQL snapshot is not an authored base until the editor holds it. */
     adopted(saved: AuthoredContentBase, authoredOn: AuthoredContentBase) {
@@ -73,7 +76,10 @@ export function createAuthoredContentBase() {
     },
     /** The editor merged the saved body at `revision` into its own text. */
     merged(revision: string) {
-      if (acknowledged?.saved.revision === revision) acknowledged = null;
+      if (acknowledged?.saved.revision === revision) {
+        held = acknowledged.saved;
+        acknowledged = null;
+      }
       if (unheld?.revision === revision) unheld = null;
     },
     /** The editor's text changed without an edit here, as a peer's arrives. */
@@ -91,17 +97,44 @@ export function createAuthoredContentBase() {
         unheld = holds(content, ack.saved, ack.base)
           ? null
           : { revision: acknowledgedRevision, base: ack.base };
+        if (!unheld) held = ack.saved;
         return;
       }
       if (!unheld || unheld.revision !== saved.revision) return;
       if (holds(content, saved, unheld.base)) unheld = null;
     },
-    base(saved: AuthoredContentBase): AuthoredContentBase {
+    base(
+      saved: AuthoredContentBase,
+      marker?: { get(key: string): unknown } | null,
+    ): AuthoredContentBase {
+      // The SQL query can lead or trail this tab's shared document. Capture
+      // the local marker now, before an adoption can change the pending edit.
+      const revision = marker?.get("revision");
+      const content = marker?.get("body");
+      if (typeof revision === "string" && typeof content === "string") {
+        const markerNumber = /^body:(\d+):/.exec(revision);
+        const heldNumber = held?.revision && /^body:(\d+):/.exec(held.revision);
+        if (
+          held?.revision &&
+          heldNumber &&
+          markerNumber &&
+          Number(heldNumber[1]) > Number(markerNumber[1]) &&
+          unheld?.revision !== held.revision
+        ) {
+          return {
+            revision: held.revision,
+            content: held.content,
+            observed: true,
+          };
+        }
+        if (markerNumber) return { revision, content, observed: true };
+      }
       return unheld && unheld.revision === saved.revision
         ? unheld.base
         : { revision: saved.revision, content: saved.content };
     },
     reset() {
+      held = null;
       unheld = null;
       acknowledged = null;
       editorContent = null;

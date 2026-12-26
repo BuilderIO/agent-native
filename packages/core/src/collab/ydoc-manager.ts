@@ -1237,6 +1237,11 @@ const SNAPSHOT_ADOPTION_EVER_REFUSED_KEY = "everRefusedRevisions";
 const SNAPSHOT_ADOPTION_AT_MS_KEY = "adoptedViaSnapshotAtMs";
 const MAX_REFUSED_REVISIONS = 16;
 
+function safeCollabErrorName(error: unknown): string {
+  if (!(error instanceof Error)) return typeof error;
+  return /^[A-Za-z][A-Za-z0-9_]{0,39}$/.test(error.name) ? error.name : "Error";
+}
+
 function refusedRevisionsOf(doc: Y.Doc): string[] {
   const marker = doc.getMap(SNAPSHOT_ADOPTION_MAP);
   const out: string[] = [];
@@ -1255,7 +1260,7 @@ function refusedRevisionsOf(doc: Y.Doc): string[] {
       // coercion-ok: malformed refusedRevisions metadata falls back to legacy key / empty list
       console.warn(
         "collab: ignoring malformed refusedRevisions metadata",
-        error instanceof Error ? error.name : typeof error,
+        safeCollabErrorName(error),
       );
     }
   }
@@ -1301,7 +1306,7 @@ function everRefusedRevisionsOf(doc: Y.Doc): string[] {
       // coercion-ok: malformed everRefusedRevisions metadata falls back to active refused list
       console.warn(
         "collab: ignoring malformed everRefusedRevisions metadata",
-        error instanceof Error ? error.name : typeof error,
+        safeCollabErrorName(error),
       );
     }
   }

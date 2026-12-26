@@ -40,6 +40,7 @@ import { normalizeDocumentTitle } from "@agent-native/core/shared";
 import { BlockRegistryProvider } from "@agent-native/toolkit/app/blocks";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import type { TiptapComposerHandle } from "@agent-native/toolkit/composer";
+import { SNAPSHOT_ADOPTION_MAP } from "@agent-native/toolkit/editor";
 import type {
   ContentNavigationPathEntry,
   Document,
@@ -2710,6 +2711,7 @@ type DocumentSaveOptions = {
 type AuthoredContentIntent = {
   editGeneration: number;
   baseRevision?: string;
+  baseObserved?: true;
   baseContent: string;
   candidateContent: string;
 };
@@ -4201,10 +4203,6 @@ function PageEditorSessionBody({
   const confirmedEditGenerationRef = useRef(0);
   const authoredContentIntentRef = useRef<AuthoredContentIntent | null>(null);
   const authoredContentBaseRef = useRef(createAuthoredContentBase());
-  const authoredContentBase = useCallback(
-    () => authoredContentBaseRef.current.base(lastSavedContentRef.current),
-    [],
-  );
   // Whether a body is the saved one. Another writer's body can spell the same
   // page differently, as an agent's write keeps a blank line between blocks,
   // and the editor holds what it adopts one block per line.
@@ -4642,6 +4640,14 @@ function PageEditorSessionBody({
       : {}),
     onEvent: handleFlushRequestEvent,
   });
+  const authoredContentBase = useCallback(
+    () =>
+      authoredContentBaseRef.current.base(
+        lastSavedContentRef.current,
+        ydoc?.getMap(SNAPSHOT_ADOPTION_MAP),
+      ),
+    [ydoc],
+  );
   const flushCollabUpdatesRef = useRef(flushCollabUpdates);
   flushCollabUpdatesRef.current = flushCollabUpdates;
   useEffect(() => {
@@ -5109,6 +5115,8 @@ function PageEditorSessionBody({
                 options.authoredContentIntent.candidateContent,
               )
                 ? {
+                    authoredBaseObserved:
+                      options.authoredContentIntent.baseObserved,
                     authoredBaseRevision:
                       options.authoredContentIntent.baseRevision,
                     authoredBaseContent:
@@ -7121,6 +7129,8 @@ function PageEditorSessionBody({
               pending.authoredContentIntent?.candidateContent,
             )
               ? {
+                  authoredBaseObserved:
+                    pending.authoredContentIntent.baseObserved,
                   authoredBaseRevision:
                     pending.authoredContentIntent.baseRevision,
                   authoredBaseContent:
@@ -9212,11 +9222,16 @@ function PageEditorSessionBody({
       // keeping it is the choice, so the server isn't asked to merge it with
       // what the draft replaces.
       const authoredBase = reconcileBase
-        ? { revision: reconcileBase.revision, content: reconcileBase.content }
+        ? {
+            revision: reconcileBase.revision,
+            content: reconcileBase.content,
+            observed: true as const,
+          }
         : authoredContentBase();
       authoredContentIntentRef.current = {
         editGeneration: editorEditGenerationRef.current,
         baseRevision: authoredBase.revision,
+        baseObserved: authoredBase.observed,
         baseContent: authoredBase.content,
         candidateContent: recovery.localDraft,
       };
@@ -9288,6 +9303,7 @@ function PageEditorSessionBody({
       authoredContentIntentRef.current = {
         editGeneration: editorEditGenerationRef.current,
         baseRevision: authoredBase.revision,
+        baseObserved: authoredBase.observed,
         baseContent: authoredBase.content,
         candidateContent: newContent,
       };

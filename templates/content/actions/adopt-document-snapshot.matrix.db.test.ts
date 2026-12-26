@@ -669,19 +669,38 @@ describe("adopt-document-snapshot decision matrix", () => {
         (row.savedBy === "restore" &&
           row.timing === "under-10s" &&
           row.liveVsBase !== "same");
+      // After Commit 6 tightening:
+      // - old-no-history under 10s preserves Save 1 (no verifiable base).
+      // - minimal block merge (4.1-4.3) returns null on delete-vs-edit
+      //   (everything-cleared vs agent/merged-agent), same-block replace/delete,
+      //   and formatted/link blocks (restore vs any live edit on P1/P2).
+      // - removing single-block heuristic (3.2) preserves Save 1 on unmarked
+      //   R0->R1 destructive live edits (word-deleted/word-replaced/link-to-text).
+      // - 3.3 refuses post-restore typing even after 30s (live-newer-after-30s).
+      const liveNewerThanSave = row.timing !== "after-30s";
       const stillPreservedOnSave1 =
         (row.savedBy === "old-no-history" && row.timing === "under-10s") ||
+        (row.savedBy === "restore" &&
+          liveNewerThanSave &&
+          row.liveVsBase !== "same" &&
+          !(
+            row.marker === "none" &&
+            row.firstBrowser === "gone-for-good" &&
+            row.liveVsBase !== "text-added"
+          )) ||
+        (row.liveVsBase === "everything-cleared" &&
+          liveNewerThanSave &&
+          (row.savedBy === "agent" ||
+            row.savedBy === "this-editor-merged-agent")) ||
         (row.marker === "none" &&
-          row.firstBrowser === "returns-with-save" &&
-          ((row.liveVsBase === "everything-cleared" &&
-            (row.savedBy === "agent" ||
-              row.savedBy === "this-editor-merged-agent") &&
-            row.timing === "under-10s") ||
-            (row.savedBy === "restore" &&
-              row.timing === "under-10s" &&
-              (row.liveVsBase === "word-deleted" ||
-                row.liveVsBase === "word-replaced" ||
-                row.liveVsBase === "everything-cleared"))));
+          liveNewerThanSave &&
+          (row.liveVsBase === "word-deleted" ||
+            row.liveVsBase === "word-replaced" ||
+            row.liveVsBase === "link-to-text") &&
+          (row.savedBy === "this-editor" ||
+            (row.firstBrowser === "gone-for-good" &&
+              (row.savedBy === "agent" ||
+                row.savedBy === "this-editor-merged-agent"))));
       expect(
         Boolean(nextSave.preservationRequired),
         "Check 4: Save 1 preservationRequired matches exact outcome",
@@ -708,7 +727,7 @@ describe("adopt-document-snapshot decision matrix", () => {
       // continue through 3 saves, then reopen after 35 s and verify the page
       // is saving again and all words are in live or the saved page!
       let recoveryOk = true;
-      if (wasInPrevious44Rows) {
+      if (wasInPrevious44Rows || stillPreservedOnSave1) {
         // Saves 2 & 3 during active window
         for (const extraWord of ["SAVE_2_WORD", "SAVE_3_WORD"]) {
           const dCur = await getCurrentDoc();

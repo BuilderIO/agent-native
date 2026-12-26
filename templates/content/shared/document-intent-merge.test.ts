@@ -1089,3 +1089,43 @@ describe("Blocks field edit merge", () => {
     });
   });
 });
+
+describe("collaborative saves based on the displayed revision", () => {
+  it.each([
+    ["Ship", "Ship red car", "Ship cartoon", "Ship red car cartoon"],
+    ["X", "Xcat", "Xtree", "Xcat tree"],
+    ["Plan", "Plan mine", "Plan theirs", "Plan mine theirs"],
+  ])(
+    "keeps independent insertions intact after %s",
+    (base, candidate, current, expected) => {
+      expect(
+        mergeDocumentBodyIntents({
+          protectConcurrent: true,
+          authoredBaseContent: base,
+          authoredCandidateContent: candidate,
+          currentContent: current,
+          currentRevision: 2,
+          incoming: {
+            writerId: "browser:z",
+            operationId: "z",
+            authoredBaseRevision: 1,
+          },
+          priorIntents: [
+            {
+              writerId: "browser:a",
+              operationId: "a",
+              authoredBaseRevision: 1,
+              committedRevision: 2,
+              affectedBlockIndexes: [0],
+              canonicalChanged: true,
+            },
+          ],
+        }),
+      ).toMatchObject({
+        status: "resolved",
+        content: expected,
+        displaced: false,
+      });
+    },
+  );
+});

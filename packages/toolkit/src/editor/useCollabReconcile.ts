@@ -71,6 +71,7 @@ const CATCH_UP_RETRY_MS = 2000;
 const ADOPTION_RETRY_MS = 1000;
 const ADOPTION_RETRY_MAX_MS = 30_000;
 const ADOPTION_WARN_AFTER_FAILURES = 3;
+const STALE_UNMARKED_RECHECK_MS = 11_000;
 // Each rebase follows a change another editor made first. Past a few in a
 // row, the doc is busy, so rebuilds back off like failures.
 const ADOPTION_REBASES_BEFORE_BACKOFF = 3;
@@ -683,6 +684,7 @@ export function useCollabReconcile({
   // The adoption marker this editor last read from its doc. One that changes
   // under it came from another editor, and the doc holds that saved body.
   const seenAdoptionRef = useRef<string | null | undefined>(undefined);
+  const staleUnmarkedRecheckRef = useRef<string | null>(null);
   const peerReconcileWaitRef = useRef<{
     editor: Editor;
     ydoc: YDoc | null;
@@ -1387,7 +1389,29 @@ export function useCollabReconcile({
                 }
                 // A newer body was saved meanwhile; it arrives as its own
                 // snapshot, measured against the base this one would replace.
-                if (result.status === "stale") return;
+                // When an unmarked page still has no marker (adoptedRevision === null),
+                // schedule ONE bounded re-check after the 10 s idle backup window so an
+                // open editor can recover without waiting for a reload (3.4).
+                if (result.status === "stale") {
+                  if (
+                    result.adoptedRevision === null &&
+                    staleUnmarkedRecheckRef.current !== contentRevision
+                  ) {
+                    staleUnmarkedRecheckRef.current = contentRevision;
+                    const abandon = () => {
+                      backoffs.delete(abandon);
+                      clearTimeout(recheckTimer);
+                    };
+                    const recheckTimer = setTimeout(() => {
+                      backoffs.delete(abandon);
+                      if (!cancelled && !editor.isDestroyed) {
+                        apply(deferred);
+                      }
+                    }, STALE_UNMARKED_RECHECK_MS);
+                    backoffs.add(abandon);
+                  }
+                  return;
+                }
                 if (result.status === "rebase") {
                   if (
                     (markerMoved && !adopted) ||
