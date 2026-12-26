@@ -364,7 +364,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
           "**It can export by script.** The desktop app can export diagram files and folders from the command line without opening a window, which suits keeping finished diagrams with your documentation.",
         ],
         bad: [
-          "**The open-source edition doesn’t support simultaneous editing.**",
+          "**Live teamwork depends on where you save.** draw.io’s makers say people can edit together in real time on some platforms. The open-source edition on GitHub can’t do that.",
           "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards.",
           "**SVG exports are for embedding, not for editing elsewhere.** draw.io’s makers warn that it is not an SVG editor and that SVG export is intended for embedding in web pages.",
         ],
@@ -463,7 +463,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
       caption:
         "What we say about Lucidchart comes from Lucid’s documentation. We haven’t tried moving a Lucidchart diagram into any of the four.",
     },
-    body: "**Moving either way usually means redrawing or exporting static pictures.** With draw.io, you can try copying and pasting the diagram. Going back with Mermaid requires a paid Lucidchart plan, whose 11 listed Mermaid types don’t include swimlanes.",
+    body: "**Expect some rework when you move.** With draw.io, you can try copying and pasting the diagram. Going back, Lucidchart can import draw.io files, but editing them requires a paid plan. Going back with Mermaid also requires a paid plan, and Lucidchart’s 11 listed Mermaid types don’t include swimlanes.",
     evidence: {
       label: "Lucidchart on Mermaid",
       href: "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
