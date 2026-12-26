@@ -33,6 +33,83 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "In the History panel, choose a step, click Pin Wipe and drag the divider. Press Escape to close the comparison.",
   },
+  "figcraft-compare-gaps": {
+    intro:
+      "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
+    points: [
+      "When most gaps are the same size, the odd ones out turn red, so the one wide gap in a row is obvious at a glance.",
+      "Select the frame around the layers and every gap inside it is measured, not just layers picked out one by one.",
+      "If no two gaps match, nothing turns red and every measurement stays neutral.",
+    ],
+    howTo:
+      "Select sibling layers, or the frame around them, and choose View → Compare gaps (Alt+Shift+R). Press Escape to hide the measurements.",
+  },
+  "figcraft-export-presets": {
+    intro:
+      "Export the same layer or frame at 1x, 2x and 3x together, instead of adding and naming each size by hand.",
+    points: [
+      "The larger sizes get @2x and @3x suffixes set for you.",
+      "SVG and WebP can sit in the same set, and a check mark shows which presets are active.",
+      "Choose a checked preset again, or Undo once, to take the whole set back out.",
+    ],
+    howTo:
+      "Select a layer or frame, click + beside Export, then open Presets and choose PNG 1x, 2x, 3x. Click Export to save them.",
+  },
+  "figcraft-merge-shades": {
+    intro:
+      "Collapse a pile of near-identical colors into one shade per group, so a file stops carrying five versions of the same gray.",
+    points: [
+      "Each group starts with its most-used shade selected, and you can pick a different swatch where your design system specifies one.",
+      "Leave a group unchecked to keep its colors as they are.",
+      "Opacity and blend modes are preserved, and hidden or locked layers, linked styles, color variables and gradients are skipped.",
+    ],
+    howTo:
+      "Select the frame you want to clean up and choose Edit → Merge shades. Review the groups, then click Merge shades. Escape cancels.",
+  },
+  "figcraft-simulate-colorblindness": {
+    intro:
+      "Preview a page the way readers with color vision differences may see it, and catch anything that makes sense only by color.",
+    points: [
+      "Four simulations are available: Protanopia, Deuteranopia, Tritanopia and Achromatopsia, plus Normal for the original colors.",
+      "If two chart lines blend together, give them different patterns or label each line directly.",
+      "The simulations approximate full severity, and switching modes never adds an undo step.",
+    ],
+    howTo:
+      "Open View → Color vision and choose a simulation. Choose Normal to return to the original palette.",
+  },
+  "figcraft-explode-layers": {
+    intro:
+      "Pull a frame’s layers apart in space so you can select the one hidden behind the others, without changing the document.",
+    points: [
+      "The picked layer and its children stay on top for a moment, and your layer order stays the same.",
+      "Inspecting layers adds nothing to Undo, and Escape or Close leaves with your selection.",
+      "With no selection, it uses the frame at the center of the canvas or the nearest frame.",
+    ],
+    howTo:
+      "Select something in a frame and press Shift+3 (or Shift+U on keyboard layouts where Shift+3 has another job), or choose View → Explode layers.",
+  },
+  "figcraft-stress-test-text": {
+    intro:
+      "See whether a button or label still fits when translation makes it roughly a third longer, before you design the space too tight.",
+    points: [
+      "A temporary copy beside your frame has accented and repeated letters, so labels come out about 35% longer.",
+      "Clipped letters, second lines and spacing changes are easy to spot side by side.",
+      "The copy never reaches saved files, exports or undo history, and editing also clears it.",
+    ],
+    howTo:
+      "Select a frame with text and choose Text → Stress test text (Alt+Shift+T). Press Escape to remove the copy.",
+  },
+  "figcraft-swatch-pinning": {
+    intro:
+      "Keep your brand colors at the front of every color picker, in every file, instead of hunting them down again.",
+    points: [
+      "Pinned swatches lead the grid with an outline, ahead of the current, page and recent colors.",
+      "Pins stay after you reload and follow you between files.",
+      "Up to 24 colors can be pinned, and duplicates are treated as one color.",
+    ],
+    howTo:
+      "Right-click a swatch in the Fill color picker and choose Pin swatch. Right-click a pinned swatch to unpin it.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
