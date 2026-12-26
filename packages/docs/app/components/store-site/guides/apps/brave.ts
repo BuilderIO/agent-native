@@ -45,7 +45,7 @@ export const brave: AppGuide = {
   },
   comparison: "Features",
   tradeoff:
-    "**The biggest difference is what happens before you install an ad blocker.** Chrome filters out the most intrusive ads. Brave says Shields blocks third-party ads and trackers by default.",
+    "**The biggest difference is what happens before you install an ad blocker.** Chrome filters out the most intrusive ads. Shields blocks third-party ads and trackers by default.",
   compatibility: {
     heading: "Moving over from Chrome",
     table: {
@@ -93,14 +93,14 @@ export const brave: AppGuide = {
     },
   },
   takeaway:
-    "**Try Brave if you like Chrome’s layout and want fewer ads.** Keep Chrome installed while you check your sign-ins and the sites you use at work.\n\nStay with Chrome if your employer manages it or if you want your phone and computer to keep sharing tabs through Google.\n\nTry Zen if you want a separate space for each project and can use Firefox add-ons.",
+    "**Try Brave if you like Chrome’s layout and want fewer ads.** Keep Chrome installed while you check your sign-ins and the sites you use at work.  Stay with Chrome if your employer manages it or if you want your phone and computer to keep sharing tabs through Google.  \n\nTry Zen if you want a separate space for each project and can use Firefox add-ons.",
   feedback:
     "This review compares Brave with Google Chrome. The Arc guide uses a different checklist.",
   original: "google-chrome",
   studies: {},
   method: [
     [
-      "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes. Our answers about importing bookmarks, syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account.",
+      "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes. \n\nOur answers about importing bookmarks, syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.",
@@ -123,7 +123,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "Not everything. Brave’s documentation covers importing bookmarks and installing extensions from the Chrome Web Store. **Your Google Account won’t keep the two browsers in sync**, though. To share tabs and passwords with your phone, install Brave there and link your devices with a private sync code.",
+            "Not everything. Brave’s documentation covers importing bookmarks and installing extensions from the Chrome Web Store. \n\n**Your Google Account won’t keep the two browsers in sync**, though. To share tabs and passwords with your phone, install Brave there and link your devices with a private sync code.",
           ],
         },
         {
@@ -140,7 +140,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading. You may still see ads on Brave’s own start page.",
+            "**There’s nothing extra to install.** Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading. \n\nYou may still see ads on Brave’s own start page.",
           ],
         },
         {
@@ -165,7 +165,7 @@ export const brave: AppGuide = {
         },
         {
           text: [
-            "If a page stops working, turn Shields off for that site and try again. Advanced options let you change one thing at a time, such as scripts or third-party cookies. For more control, Brave also offers its own copy of uBlock Origin, the blocker Chrome no longer runs.",
+            "If a page stops working, turn Shields off for that site and try again. Advanced options let you change one thing at a time, such as scripts or third-party cookies. \n\nFor more control, Brave also offers its own copy of uBlock Origin, the blocker Chrome no longer runs.",
           ],
         },
         {
@@ -255,7 +255,7 @@ export const brave: AppGuide = {
     ],
     [
       "Which ads does Brave block?",
-      "Brave says Shields blocks third-party ads and trackers by default. Not every ad disappears: one user left Brave over ads on its start page.",
+      "Shields blocks third-party ads and trackers by default. Not every ad disappears: one user left Brave over ads on its start page.",
       "How Brave Shields work",
       "https://brave.com/shields/",
     ],
@@ -322,7 +322,7 @@ export const brave: AppGuide = {
     intro:
       "**Brave is worth trying if you want fewer ads and like the way Chrome works.** Before you make it your default, open a page on your computer and see if you can pick up where you left off on your phone. Signing in to Google alone won’t do it.",
     good: [
-      "**Ad blocking is on from the start.** Brave says Shields blocks third-party ads and trackers without any setup.",
+      "**Ad blocking is on from the start.** Shields blocks third-party ads and trackers without any setup.",
       "**You can still use the full uBlock Origin.** Chrome no longer runs it, while Brave keeps its own copy in extension settings for finer control alongside the Chrome Web Store.",
       "**You can bring your bookmarks.** Brave’s documentation covers importing them from Chrome. Keep both browsers while you check the sites you depend on.",
       "**Your phone can keep up without an account.** Install Brave there and link your devices with a private code. Brave says that syncs bookmarks, passwords and open tabs.",
