@@ -2,8 +2,8 @@
   "slug": "solidworks",
   "units": {
     "alt:solidworks:lead": {
-      "h": "f0ad4207dc35",
-      "en": "**Keep SOLIDWORKS if you need to edit the sketches or mates in an existing assembly.** For new parts, SolidCraft lets you model in a browser and FreeCAD can also plan the cuts for a CNC mill."
+      "h": "a467593a1dcc",
+      "en": "SolidCraft and FreeCAD both let you design parts for free. **Which fits your workshop** when you need to revise a SOLIDWORKS assembly, print a prototype or machine the final part?"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
@@ -62,20 +62,20 @@
       "en": "Hacker News, 2026"
     },
     "alt:solidworks:orig.rev.q[1].text": {
-      "h": "2c0d2f03aa57",
-      "en": "I've used both FreeCad and solidworks for hobby stuff. Solidworks will take you perhaps only one quarter of the time to produce parts of similar complexity."
+      "h": "e844461cbb16",
+      "en": "SolidWorks can be very handy if you need to flatten shapes for cutting with a CNC."
     },
     "alt:solidworks:orig.rev.q[1].source": {
-      "h": "1a76160646cb",
-      "en": "Hacker News, 2024"
+      "h": "eb1185922011",
+      "en": "Graphic Design Forum, March 14, 2026"
     },
     "alt:solidworks:orig.rev.q[2].text": {
-      "h": "a94a23fbd538",
-      "en": "Solidworks crashing and losing my work or fiddling with file versioning with coworkers is super annoying."
+      "h": "81aeaa222978",
+      "en": "Solidworks is an extremely difficult CAD system to learn."
     },
     "alt:solidworks:orig.rev.q[2].source": {
-      "h": "1a76160646cb",
-      "en": "Hacker News, 2024"
+      "h": "dc4a84613fd5",
+      "en": "Family Woodworking, March 13, 2026"
     },
     "alt:solidworks:orig.rev.link": {
       "h": "2862330ad1ac",
@@ -162,12 +162,12 @@
       "en": "Hacker News, 2026"
     },
     "alt:solidworks:app:solidcraft.rev.q[1].text": {
-      "h": "55f15056e6ba",
-      "en": "SolidCraft was a godsend for my use case - mostly 3D printed solutions for problems around the house."
+      "h": "4afb8e3a20a1",
+      "en": "Editing stl files isn’t easy from most cad programs, but the convert options in solidcraft are the first that have made it somewhat easy."
     },
     "alt:solidworks:app:solidcraft.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "82ba6e847eec",
+      "en": "Family Woodworking, November 29, 2026"
     },
     "alt:solidworks:app:solidcraft.rev.q[2].text": {
       "h": "65f706c1050f",
@@ -370,8 +370,8 @@
       "en": "Own timeline, rigid imports"
     },
     "alt:solidworks:compat.table.row[1].c[2]": {
-      "h": "6f4f03e971eb",
-      "en": "Its file guide lists no native SOLIDWORKS reader. Imported assemblies start rigid until you unlock them and add joints."
+      "h": "592e3384d0ea",
+      "en": "Its file guide lists no native SOLIDWORKS reader. **Imported assemblies start rigid** until you unlock them and add joints."
     },
     "alt:solidworks:compat.table.row[2].c[0]": {
       "h": "1a93d356aa60",
@@ -382,8 +382,8 @@
       "en": "17 of 20 files passed"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "d7777ff00e4c",
-      "en": "After a script saved and reopened 20 files in six formats in FreeCAD on Linux, 17 passed the geometry checks. Both IGES files opened as surfaces, so we couldn’t edit them as solid parts."
+      "h": "ff2ab8e5e6c9",
+      "en": "After a script saved and reopened 20 files in six formats in FreeCAD on Linux, **17 passed the geometry checks**. Both IGES files opened as surfaces, so we couldn’t edit them as solid parts."
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -418,8 +418,8 @@
       "en": "Needs the Premium plan."
     },
     "orig:solidworks:perf.summary": {
-      "h": "1871b17d10b2",
-      "en": "**SolidCraft saved the most time when opening a large model.** The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
+      "h": "0aa6b1dbffed",
+      "en": "**SolidCraft felt quick next to FreeCAD**, especially when opening our large model. We could see the whole model in about a second in SolidCraft, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported the model in about half the time. FreeCAD resized it half a second faster, though it crashed once during that task.\n\nWe tested one large model on a Mac. We haven’t timed SOLIDWORKS, which runs on Windows."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -590,20 +590,20 @@
       "en": "Hacker News, 2026"
     },
     "cmp:solidworks:fb[0].q[1].text": {
-      "h": "2c0d2f03aa57",
-      "en": "I've used both FreeCad and solidworks for hobby stuff. Solidworks will take you perhaps only one quarter of the time to produce parts of similar complexity."
+      "h": "e844461cbb16",
+      "en": "SolidWorks can be very handy if you need to flatten shapes for cutting with a CNC."
     },
     "cmp:solidworks:fb[0].q[1].source": {
-      "h": "1a76160646cb",
-      "en": "Hacker News, 2024"
+      "h": "eb1185922011",
+      "en": "Graphic Design Forum, March 14, 2026"
     },
     "cmp:solidworks:fb[0].q[2].text": {
-      "h": "a94a23fbd538",
-      "en": "Solidworks crashing and losing my work or fiddling with file versioning with coworkers is super annoying."
+      "h": "81aeaa222978",
+      "en": "Solidworks is an extremely difficult CAD system to learn."
     },
     "cmp:solidworks:fb[0].q[2].source": {
-      "h": "1a76160646cb",
-      "en": "Hacker News, 2024"
+      "h": "dc4a84613fd5",
+      "en": "Family Woodworking, March 13, 2026"
     },
     "cmp:solidworks:fb[1].love": {
       "h": "449d767da81c",
@@ -622,12 +622,12 @@
       "en": "Hacker News, 2026"
     },
     "cmp:solidworks:fb[1].q[1].text": {
-      "h": "55f15056e6ba",
-      "en": "SolidCraft was a godsend for my use case - mostly 3D printed solutions for problems around the house."
+      "h": "4afb8e3a20a1",
+      "en": "Editing stl files isn’t easy from most cad programs, but the convert options in solidcraft are the first that have made it somewhat easy."
     },
     "cmp:solidworks:fb[1].q[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "82ba6e847eec",
+      "en": "Family Woodworking, November 29, 2026"
     },
     "cmp:solidworks:fb[1].q[2].text": {
       "h": "65f706c1050f",
@@ -678,8 +678,8 @@
       "en": "Hacker News, 2025, on version 1.0"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "1871b17d10b2",
-      "en": "**SolidCraft saved the most time when opening a large model.** The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
+      "h": "0aa6b1dbffed",
+      "en": "**SolidCraft felt quick next to FreeCAD**, especially when opening our large model. We could see the whole model in about a second in SolidCraft, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported the model in about half the time. FreeCAD resized it half a second faster, though it crashed once during that task.\n\nWe tested one large model on a Mac. We haven’t timed SOLIDWORKS, which runs on Windows."
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",
@@ -766,8 +766,8 @@
       "en": "Can't test yet"
     },
     "gr:alternatives/solidworks:SOLIDWORKS:Development.s": {
-      "h": "c94f4e22f19e",
-      "en": "We couldn’t open the SOLIDWORKS service pack calendar and found no other complete list of its update dates."
+      "h": "a14ce57ca7fb",
+      "en": "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade."
     },
     "gr:alternatives/solidworks:SOLIDWORKS:Development.st": {
       "h": "5f1009f86533",

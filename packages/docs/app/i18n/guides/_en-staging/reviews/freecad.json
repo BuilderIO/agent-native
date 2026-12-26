@@ -122,8 +122,8 @@
       "en": "A gray bracket with two holes in FreeCAD. The view turns from an angle to straight above, then back."
     },
     "rev:freecad:perf": {
-      "h": "1871b17d10b2",
-      "en": "**SolidCraft saved the most time when opening a large model.** The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
+      "h": "0aa6b1dbffed",
+      "en": "**SolidCraft felt quick next to FreeCAD**, especially when opening our large model. We could see the whole model in about a second in SolidCraft, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported the model in about half the time. FreeCAD resized it half a second faster, though it crashed once during that task.\n\nWe tested one large model on a Mac. We haven’t timed SOLIDWORKS, which runs on Windows."
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -198,16 +198,16 @@
       "en": "Refused all 10 tried, opening only"
     },
     "rev:freecad:compat.table.row[0].c[1]": {
-      "h": "fae3a31ea07f",
-      "en": "Ask for a STEP copy. None of our native parts opened, and we didn’t try a native assembly."
+      "h": "4001b9f8e0b6",
+      "en": "**Ask for a STEP copy.** None of our native parts opened, and we didn’t try a native assembly."
     },
     "rev:freecad:compat.table.row[1].c[0]": {
       "h": "bec9d8cd1e0b",
       "en": "Editable, but colors can change"
     },
     "rev:freecad:compat.table.row[1].c[1]": {
-      "h": "8833168c605b",
-      "en": "Specify finishes on a drawing. Of three STEP parts we reopened after rounding their edges in FreeCAD, a motor horn lost its gold finish and a bearing insert turned gray. We didn’t test transferring sketches or assembly mates."
+      "h": "b11614d38cad",
+      "en": "**Specify finishes on a drawing.** Of three STEP parts we reopened after rounding their edges in FreeCAD, a motor horn lost its gold finish and a bearing insert turned gray. We didn’t test transferring sketches or assembly mates."
     },
     "rev:freecad:compat.table.row[2].c[0]": {
       "h": "22e9e3d9b980",
@@ -370,12 +370,12 @@
       "en": "Hacker News, 2026"
     },
     "rev:freecad:rep:fb[0].q[1].text": {
-      "h": "a94a23fbd538",
-      "en": "Solidworks crashing and losing my work or fiddling with file versioning with coworkers is super annoying."
+      "h": "81aeaa222978",
+      "en": "Solidworks is an extremely difficult CAD system to learn."
     },
     "rev:freecad:rep:fb[0].q[1].source": {
-      "h": "1a76160646cb",
-      "en": "Hacker News, 2024"
+      "h": "dc4a84613fd5",
+      "en": "Family Woodworking, March 13, 2026"
     },
     "rev:freecad:rep:fb[1].love": {
       "h": "b62fe34bac69",
@@ -514,8 +514,8 @@
       "en": "Needs the Premium plan."
     },
     "orig:solidworks:perf.summary": {
-      "h": "1871b17d10b2",
-      "en": "**SolidCraft saved the most time when opening a large model.** The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
+      "h": "0aa6b1dbffed",
+      "en": "**SolidCraft felt quick next to FreeCAD**, especially when opening our large model. We could see the whole model in about a second in SolidCraft, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported the model in about half the time. FreeCAD resized it half a second faster, though it crashed once during that task.\n\nWe tested one large model on a Mac. We haven’t timed SOLIDWORKS, which runs on Windows."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -590,8 +590,8 @@
       "en": "Can't test yet"
     },
     "gr:reviews/freecad:SOLIDWORKS:Development.s": {
-      "h": "c94f4e22f19e",
-      "en": "We couldn’t open the SOLIDWORKS service pack calendar and found no other complete list of its update dates."
+      "h": "a14ce57ca7fb",
+      "en": "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade."
     },
     "gr:reviews/freecad:SOLIDWORKS:Development.st": {
       "h": "5f1009f86533",
