@@ -75,13 +75,6 @@ it("shows the file results of the PhotoCraft review", () => {
   expect(files.at(-1)).toBe(psdGrade.total - psdGrade.passed);
 });
 
-it("says which FigCraft version Get installs", () => {
-  const app = storeApps.find(({ id }) => id === "figcraft");
-  expect(sampleOf("figcraft").releases.installed).toContain(
-    `version ${app?.version},`,
-  );
-});
-
 it.each(Object.keys(reviewSamples))(
   "links %s to its full review and its whole feature table",
   (id) => {

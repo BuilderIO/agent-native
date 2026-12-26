@@ -20,24 +20,17 @@ export type ReviewSample = {
     id: string;
     name: string;
     values: readonly [Status, Status];
-    note?: string;
   }[];
-  featuresNote: string;
   chart: {
     title: string;
     label: string;
     /** Parts of one whole, best result first. */
     bars: readonly Bar[];
-    note: string;
   };
   releases: {
     since: string;
-    checked: string;
-    source: string;
     /** Every dated release, without previews and nightly builds. */
     dates: readonly string[];
-    /** When Get installs an older version than the newest one. */
-    installed?: string;
   };
 };
 
@@ -55,31 +48,24 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
         id: "open-figma",
         name: "Open Figma files",
         values: ["partial", "verified"],
-        note: "Parts of a design can change, so keep the original",
       },
       {
         id: "libraries",
         name: "Shared libraries",
         values: ["partial", "verified"],
-        note: "Needs a server, and isn’t in the version you get here",
       },
     ],
-    featuresNote:
-      "Mostly based on each app’s documentation. Checked in December 2026.",
     chart: {
       title: "Working with Figma files",
       label: "How 21 Figma designs came through FigCraft",
       bars: [
-        { label: "Matched apart from our edit", value: 5, tone: "good" },
+        { label: "Matched", value: 5, tone: "good" },
         { label: "Looked different", value: 14, tone: "fair" },
         { label: "Crashed on import", value: 2, tone: "poor" },
       ],
-      note: "We changed one heading in each of the 19 designs that opened. All 19 copies opened in Figma with the heading still editable. The match covers only the views we checked.",
     },
     releases: {
-      since: "October 10, 2026",
-      checked: "December 26",
-      source: "https://github.com/storytold/figcraft/releases",
+      since: "October 2026",
       dates: [
         "2026-10-10",
         "2026-10-11",
@@ -105,8 +91,6 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
         "2026-12-06",
         "2026-12-16",
       ],
-      installed:
-        "Get installs version 0.20.0, the release before the newest one.",
     },
   },
   photocraft: {
@@ -121,17 +105,13 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
         id: "psd-handoff",
         name: "Text and masks in saved PSDs",
         values: ["partial", "verified"],
-        note: "Text stayed editable in Photoshop. We haven’t checked painted masks",
       },
       {
         id: "plugins",
         name: "Photoshop UXP panels",
         values: ["missing", "verified"],
-        note: "PhotoCraft has its own plug-in format",
       },
     ],
-    featuresNote:
-      "Based on our Mac tests and both apps’ documentation, December 2026. Get installs the web edition.",
     chart: {
       title: "PSD compatibility",
       label: "How 22 small PSDs looked in PhotoCraft compared with Photoshop",
@@ -140,12 +120,9 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
         { label: "Small differences", value: 5, tone: "fair" },
         { label: "Larger differences", value: 5, tone: "poor" },
       ],
-      note: "The chart shows how the files looked in PhotoCraft for Mac. After we added an empty layer to each file and saved it, all 22 copies looked like the originals in Photoshop.",
     },
     releases: {
-      since: "October 2, 2026",
-      checked: "December 26",
-      source: "https://github.com/storytold/photocraft/releases",
+      since: "October 2026",
       dates: [
         "2026-10-02",
         "2026-10-03",
@@ -189,9 +166,8 @@ export const reviewSampleCopy = {
   all: (count: number) => `See all ${count} features`,
   features: "Features",
   development: "Active development",
-  notes: "Release notes",
-  count: ({ dates, since, checked }: ReviewSample["releases"]) =>
-    `${dates.length} releases since ${since}, as of ${checked}`,
+  count: ({ dates, since }: ReviewSample["releases"]) =>
+    `${dates.length} releases since ${since}`,
 };
 
 /** How many releases came out in each month, oldest first. */
@@ -221,7 +197,7 @@ export const allFeaturesPath = (review: string) => review + "#feature-table";
 
 /** The same sample for the page's Markdown edition. */
 export function reviewSampleMarkdown(
-  { apps, features, featuresNote, chart, releases }: ReviewSample,
+  { apps, features, chart, releases }: ReviewSample,
   labels: Record<Status, string>,
   all: { path: string; count: number },
 ) {
@@ -232,24 +208,19 @@ export function reviewSampleMarkdown(
     `| ${[copy.features, ...apps].join(" | ")} |`,
     "| --- | --- | --- |",
     ...features.map(
-      ({ name, values, note }) =>
-        `| ${[name + (note ? `. ${note}` : ""), ...values.map((value) => labels[value])].join(" | ")} |`,
+      ({ name, values }) =>
+        `| ${[name, ...values.map((value) => labels[value])].join(" | ")} |`,
     ),
     "",
     `[${copy.all(all.count)}](${allFeaturesPath(all.path)})`,
-    "",
-    featuresNote,
     "",
     "### " + chart.title,
     "",
     `${chart.label}: ${chart.bars.map((bar) => `${bar.label} ${bar.value}`).join(", ")}`,
     "",
-    chart.note,
-    "",
     "### " + copy.development,
     "",
-    `${copy.count(releases)}. [${copy.notes}](${releases.source})`,
+    copy.count(releases),
     "",
-    ...(releases.installed ? [releases.installed, ""] : []),
   ];
 }

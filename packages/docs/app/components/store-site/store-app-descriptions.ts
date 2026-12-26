@@ -14,8 +14,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "PhotoCraft is in early alpha. Save often and keep your original PSDs, because some files look different in PhotoCraft than in Photoshop.",
   ],
   figcraft: [
-    "FigCraft is a free, open-source design tool for websites and apps. Lay out screens, design icons and bring your typography, colors and spacing together on one canvas.",
-    "See how an entire product fits together, from a sign-up form to the dashboard people use every day. FigCraft works offline, and your designs live on your computer. You can start without an account.",
+    "FigCraft is a free, open-source design tool for websites and apps. Lay out a whole page on one canvas, and use auto layout to keep photos, headings and buttons evenly spaced as the content changes.",
+    "Say you’re designing a travel page. Give each trip its own card, turn on wrapping, then narrow the page to see the cards fall into fewer columns. Make the Book button a component, and a new color on the main one reaches every copy.",
+    "FigCraft works offline, and you can start without an account. Keep your original Figma files, because some designs look different in FigCraft than in Figma.",
   ],
   hyperframes: [
     "HyperFrames combines video, sound and captions with motion graphics you build in HTML, CSS and JavaScript. If you make a product demo every release, you can reuse the animation and change the data behind it.",

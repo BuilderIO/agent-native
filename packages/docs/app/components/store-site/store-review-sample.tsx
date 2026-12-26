@@ -13,7 +13,6 @@ import {
 } from "./store-review-samples";
 
 const muted = "text-[var(--b-text-secondary)]";
-const small = "m-0 text-sm leading-relaxed " + muted;
 const line = "border-[var(--b-border-subtle)]";
 const heading = "m-0 text-lg font-medium leading-snug";
 const link =
@@ -44,7 +43,7 @@ function Features({
                 scope="col"
                 className={
                   "py-2 text-start text-sm font-medium " +
-                  (i ? "w-[27%] sm:w-[24%]" : "")
+                  (i ? "w-[30%] sm:w-[24%] lg:max-xl:w-[30%]" : "")
                 }
               >
                 {name}
@@ -53,29 +52,19 @@ function Features({
           </tr>
         </thead>
         <tbody>
-          {sample.features.map(({ id, name, values, note }) => (
+          {sample.features.map(({ id, name, values }) => (
             <tr key={id} className={"border-b " + line}>
               <th
                 scope="row"
                 className="py-2 pe-4 text-start align-top font-normal"
               >
                 {name}
-                {note && (
-                  <span className={"block text-sm leading-snug " + muted}>
-                    {note}
-                  </span>
-                )}
               </th>
               {values.map((status, i) => (
                 <td key={sample.apps[i]} className="py-2 align-top">
-                  <span className="inline-flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1 max-sm:text-[13px] sm:gap-2 lg:max-xl:gap-1 lg:max-xl:text-[13px]">
                     <Mark status={status} />
-                    <span
-                      aria-hidden
-                      className="max-sm:hidden lg:max-xl:hidden"
-                    >
-                      {labels[status]}
-                    </span>
+                    <span aria-hidden>{labels[status]}</span>
                   </span>
                 </td>
               ))}
@@ -89,7 +78,6 @@ function Features({
       >
         {copy.all(count)}
       </Link>
-      <p className={small}>{sample.featuresNote}</p>
     </div>
   );
 }
@@ -116,7 +104,6 @@ function Chart({ chart }: Pick<ReviewSample, "chart">) {
           </li>
         ))}
       </ul>
-      <p className={small}>{chart.note}</p>
     </div>
   );
 }
@@ -128,26 +115,25 @@ function Releases({ releases }: Pick<ReviewSample, "releases">) {
     <div className="grid content-start gap-3">
       <h3 className={heading}>{copy.development}</h3>
       <p className="m-0 text-[15px] leading-snug">{copy.count(releases)}</p>
-      <ul className="m-0 flex max-w-64 list-none items-end gap-3 p-0">
-        {months.map(({ month, count }) => (
-          <li key={month} className="grid flex-1 gap-1 text-center text-sm">
-            <span className="tabular-nums">{count}</span>
-            <span
-              aria-hidden
-              className="block rounded-t-sm bg-[var(--b-text-primary)]"
-              style={{ height: (2.5 * count) / most + "rem" }}
-            />
-            <span className={muted}>{month}</span>
-          </li>
-        ))}
-      </ul>
-      {releases.installed && <p className={small}>{releases.installed}</p>}
-      <a
-        className={"w-fit text-sm " + muted + " " + link}
-        href={releases.source}
+      <div
+        role="img"
+        aria-label={months
+          .map(({ month, count }) => `${month} ${count}`)
+          .join(", ")}
+        className={"flex items-end gap-2 text-xs leading-none " + muted}
       >
-        {copy.notes}
-      </a>
+        {months.at(0)?.month}
+        <span className="flex h-7 items-end gap-1">
+          {months.map(({ month, count }) => (
+            <span
+              key={month}
+              className="w-2.5 rounded-t-xs bg-[var(--b-text-primary)]"
+              style={{ height: `${(100 * count) / most}%` }}
+            />
+          ))}
+        </span>
+        {months.at(-1)?.month}
+      </div>
     </div>
   );
 }

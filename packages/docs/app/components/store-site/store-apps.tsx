@@ -464,7 +464,12 @@ export function AppDetail({ app }: { app: App }) {
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
-        <GridInner className={storePanel}>
+        <GridInner
+          className={
+            storePanel +
+            (sample ? " [&>section]:mt-6 md:[&>section]:mt-10" : "")
+          }
+        >
           <div id="overview" className="flex scroll-mt-36 flex-col gap-6">
             <Link
               data-an-prefetch="viewport"
