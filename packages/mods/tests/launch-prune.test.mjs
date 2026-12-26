@@ -185,11 +185,12 @@ test("removing the last mod prunes launcher-owned unused launch copies and state
     "launch-owners",
     added.commit + ".json",
   );
+  const receiptData = JSON.parse(readFileSync(receiptFile, "utf8"));
   const artifactManifestFile = join(
     common,
     "agent-native",
     "launch-owners",
-    added.commit + ".artifacts.json",
+    added.commit + "-" + receiptData.generation + ".artifacts.json",
   );
   assert.equal(existsSync(launchDir), true);
   assert.equal(existsSync(receiptFile), true);
@@ -1057,15 +1058,7 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
   assert.equal(existsSync(userDuringRepeat), true);
   rmSync(userDuringRepeat);
 
-  // Recreate a clean launcher copy for subsequent checks (same-size write replaced inode on some FS).
-  rmSync(
-    join(
-      common,
-      "agent-native",
-      "launch-owners",
-      added.commit + ".artifacts.json",
-    ),
-  );
+  // Recreate a clean launcher copy for subsequent checks (new generation gets its own manifest).
   git(repo, "worktree", "remove", "--force", launchDir);
   const cleanLaunchDir = createLauncherCopy(added.commit);
   assert.equal(cleanLaunchDir, launchDir);

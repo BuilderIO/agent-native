@@ -1419,7 +1419,10 @@ function recordLauncherArtifacts(
       !verifyAdminOwnerMarker(gitDir, generation, commit, cwd, dirIdentity)
     )
       return;
-    const manifestPath = join(liveOwnersRoot, commit + ".artifacts.json");
+    const manifestPath = join(
+      liveOwnersRoot,
+      commit + "-" + generation + ".artifacts.json",
+    );
     if (probeExactEnoent(manifestPath) !== "enoent") return;
     const tracked = trackedPathIndex(cwd);
     if (!tracked) return;
@@ -1531,7 +1534,10 @@ function readArtifactManifest(
   expected: { generation: string; launchDir: string },
   commit: string,
 ): { manifest: LaunchArtifactManifest; dirSet: Set<string> } | undefined {
-  const file = ownedRegularFile(ownersRoot, commit + ".artifacts.json");
+  const file = ownedRegularFile(
+    ownersRoot,
+    commit + "-" + expected.generation + ".artifacts.json",
+  );
   if (!file) return undefined;
   let fd: number | undefined;
   try {
@@ -2439,7 +2445,7 @@ export function pruneUnusedLaunchCopies(
             });
             retireOwnedArtifactManifest(
               ownersRoot,
-              commit + ".artifacts.json",
+              commit + "-" + info.generation + ".artifacts.json",
               slot,
               {
                 generation: info.generation,
