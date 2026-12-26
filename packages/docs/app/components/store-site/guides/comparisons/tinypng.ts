@@ -66,7 +66,7 @@ export const tinypng: GuideData = {
         id: "convert-to-webp",
         name: "Convert to WebP",
         values: ["verified", "verified", "verified"],
-        note: "The free TinyPNG plan includes three conversions a session. MAZANOKE can save a whole batch as WebP.",
+        note: "The free TinyPNG plan includes three conversions a session. MAZANOKE can save a whole batch as WebP. In Squoosh, with a very large photo (51 megapixels), choosing WebP before the photo had finished loading gave us no file and no message, three times out of three. Our script was faster than most people would be, and it worked every time once the photo had loaded. In MAZANOKE, with the same photo, choosing WebP right after adding it gave us a JPEG with a .webp name in 2 of 8 tries. Our script was faster than most people would be. Choose the format before you add the photo.",
         sources: [
           "https://tinypng.com/pricing/web",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/webP/shared/meta.ts",
