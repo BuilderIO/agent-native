@@ -70,6 +70,13 @@ credit(
 );
 credit(
   {
+    text: "PostHog, running locally on sample data",
+    href: "https://posthog.com/docs/experiments/analyzing-results",
+  },
+  "/store-preview/guides/posthog/posthog-experiment.png",
+);
+credit(
+  {
     text: "Anthropic",
     href: "https://claude.com/resources/articles/preview-review-and-merge-with-claude-code",
   },
