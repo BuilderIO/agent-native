@@ -59,8 +59,10 @@ Clip on the Compositor app page, recorded by us on Dec 23, 2026. The poster is t
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630340/
 
-Clip on the FigCraft app page, recorded by us on Dec 24, 2026, in our own build with mods in it. The poster is the clip's first frame.
+Clip on the FigCraft app page, recorded by us on Dec 26, 2026, in our own build with mods in it. The poster is the clip's first frame.
   /store-preview/apps/figcraft-clip.mp4, figcraft-clip.webp
+  Recorded in FigCraft (MIT or Apache-2.0) web edition dragging the Desert trip card across the Where to next travel cards. We captured it frame by frame, sped it up and added the pointer.
+  https://github.com/storytold/figcraft
   Photo: Sunset silhouettes a saguaro cactus in the Sonoran Desert, near Marana, north of Tucson, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2018703803/
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
@@ -2903,3 +2905,17 @@ Clip of an XLOOKUP price in GridCraft. The poster is the clip's first frame.
   /store-preview/guides/gridcraft/formula-gridcraft-clip.mp4, formula-gridcraft-clip.webp
   Recorded in GridCraft 0.20.0 (MIT or Apache-2.0) web edition looking up a price with an XLOOKUP formula in an invented equipment catalog. We captured it frame by frame, sped it up and added the pointer.
   https://github.com/storytold/gridcraft
+
+texturecraft-clip.mp4
+texturecraft-clip.webp
+texturecraft-clip-640.webp
+texturecraft-clip-960.webp
+  Recorded in TextureCraft 0.7.3 (MIT or Apache-2.0) web edition orbiting an invented vase model and changing a material slider. We captured it frame by frame, sped it up and added the pointer. The poster is the clip’s first frame.
+  https://github.com/storytold/texturecraft
+
+mailcraft-clip.mp4
+mailcraft-clip.webp
+mailcraft-clip-640.webp
+mailcraft-clip-960.webp
+  Recorded in MailCraft 0.17.1 (MIT or Apache-2.0) web edition replying to a message in MailCraft’s built-in demo mailbox. We captured it frame by frame, sped it up and added the pointer. The poster is the clip’s first frame.
+  https://github.com/UCSLabs/mailcraft

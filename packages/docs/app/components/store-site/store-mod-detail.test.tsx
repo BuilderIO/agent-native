@@ -469,7 +469,8 @@ it.each(credited)("shows the photo credit of $id once", ({ id, credit }) => {
 it.each([
   [
     "squoosh-batch-compression",
-    "Photos: snapdragons, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division; mountain by Tingwei Zhang on Unsplash. Both cropped. Butterfly drawn by us.",
+    // oracle-change: The new clip shows a photo of a butterfly instead of our drawing.
+    "Recorded in Squoosh (Apache-2.0) web edition running the Batch compression mod on three sample photos: Snapdragons, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division; Matterhorn by Tingwei Zhang on Unsplash; Chlosyne lacinia butterfly by Wilfredo Rodríguez, CC0. We captured it frame by frame, sped it up and added the pointer.",
   ],
   ["mail-split-pane", undefined],
 ])("credits the clip or picture of %s", (id, text) => {
