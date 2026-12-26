@@ -1409,7 +1409,7 @@ export const gradeReasons: Partial<
     Compositor: {
       Compatibility: {
         sentence:
-          "We haven’t graded this. We didn’t make the set of Pixelmator Pro files we’d need to test it.",
+          "We found only three published Pixelmator Pro files to test and we need ten before we can give a grade.",
         status: "Not graded",
       },
       "User feedback": {
@@ -1420,7 +1420,7 @@ export const gradeReasons: Partial<
     PhotoCraft: {
       Compatibility: {
         sentence:
-          "We haven’t graded this. We didn’t make the set of Pixelmator Pro files we’d need to test it.",
+          "We found only three published Pixelmator Pro files to test and we need ten before we can give a grade.",
         status: "Not graded",
       },
       Performance: {
