@@ -335,8 +335,7 @@ Agent-Native Desktop supplied the mod previews and icons. The icons
 are original artwork under the MIT license. See ../apps/CREDITS.txt for
 the applications, their authors, source links and license notices.
 
-Audacity 4.0.2 · Tame sibilance shows our own sample narration in a computer
-voice (eSpeak NG). Detect plosives uses a synthetic voice recording with
+Audacity 4.0.2 · Tame sibilance shows synthetic harmonic voice tones with synthesized harsh sibilant bursts. Detect plosives uses a synthetic voice recording with
 harmonics, thumps and noise bursts. MuseScore Studio 4.7.8 shows scores we wrote out ourselves,
 among them the Prelude in C major, BWV 846, by Johann Sebastian Bach. Both
 were captured in isolated profiles on Apple silicon Macs.

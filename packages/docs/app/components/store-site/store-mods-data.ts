@@ -1166,6 +1166,17 @@ const siteClips: Record<string, ModClip> = {
       spedUp: true,
     },
   },
+  "audacity-tame-sibilance": {
+    src: "/store-preview/mods/audacity-tame-sibilance.mp4?v=6a07be4158",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/audacity-tame-sibilance-result.webp?v=c1bb960a4b",
+      alt: "In Audacity, Tame sibilance softens three harsh sibilant bursts in synthetic harmonic voice tones. Undo restores the original waveform.",
+      spedUp: true,
+    },
+  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
