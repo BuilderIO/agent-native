@@ -491,7 +491,7 @@ const jaJP = {
           "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Gitが必要です。非公開のプルリクエストは、アドレスからは開けません。その場合は、Mac上でブランチを比較してください。",
         task: "大きなプルリクエストの全体をつかむ",
         workflow:
-          "コマンドパレットで Pull Request Map: Open Comparison を選び、公開プルリクエストのアドレスを貼り付けます。Control＋Command＋M を押すとマップが表示されます。タイルをクリックすると差分が開きます。Option＋Command＋R を押すと、そのファイルを確認済みにできます。",
+          "コマンドパレットで Pull Request Map: Open Comparison を選び、公開プルリクエストのアドレスを貼り付けます。比較を開いた状態で Canvas をオフにし、パレットから Pull Request Map: Toggle Map を選びます。タイルをクリックすると差分が開きます。Option＋Command＋R を押すと、そのファイルを確認済みにできます。",
         alt: "VS Codeのプルリクエストで変更された192個のファイルが、フォルダーごとにマップに並んでいます。throwIfCanceledという名前が選ばれ、それを使うファイルだけが明るいままです。そのうちの1つが差分として開き、その後マップに戻ります。",
       },
       "vscode-peel-stack": {
@@ -509,7 +509,7 @@ const jaJP = {
           "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
         task: "インポート先のファイルをたどる",
         workflow:
-          "Control＋Command＋M を押します。線をたどってインポート先のカードでファイルを編集します。同じショートカットでタブ表示に戻ります。",
+          "View → Appearance → Toggle Canvas を選びます。線をたどってインポート先のカードでファイルを編集します。もう一度 Toggle Canvas を選ぶとタブ表示に戻ります。",
         alt: "VS Codeで、灯台のポスター3枚とコードファイル3つが1つのキャンバスに並んでいます。index.htmlと、そこから読み込まれる2つのファイルが線で結ばれています。Heceta Headのポスターにズームインし、また元の表示に戻ります。",
       },
       "openpencil-spacing-guides": {
@@ -1054,7 +1054,7 @@ const jaJP = {
       "figcraft-export-presets":
         "レイヤーやフレームに1x、2x、3xのPNG書き出しをまとめて追加できます。",
       "figcraft-merge-shades":
-        "選択範囲内の、ほぼ同じ6つのグレーを1つの塗りに統一します。",
+        "選択範囲内の似た塗りの色をまとめ、意図した色の違いは残します。",
       "figcraft-stress-test-text":
         "ラベルを35%伸ばして、デザインを翻訳したときにどのボタンが崩れるかを確認します。",
       "figcraft-swatch-pinning":

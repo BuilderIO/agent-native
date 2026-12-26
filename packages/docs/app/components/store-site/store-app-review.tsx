@@ -100,7 +100,6 @@ function Points({
   );
 }
 
-/** The app’s questions in one list, lined up with the text column. */
 function Questions({ items }: { items: AppReviewText["questions"] }) {
   return (
     <div className={"min-w-0 pt-5 lg:col-start-1 " + rule}>
@@ -223,11 +222,6 @@ export function MoreQuotes({
   );
 }
 
-/**
- * One app as a short review: its grades, words and quotes on the left beside
- * a picture on the right. The questions line up below the text column. On a
- * phone the text comes first, then the picture, questions, and buttons last.
- */
 export function AppReview({
   text,
   slides,
@@ -304,11 +298,6 @@ export function AppReview({
         "lg:items-start lg:gap-x-11"
       }
     >
-      {/* On desktop the text stays on the left and the picture sticks on the
-          right, below the 64px header and 54px section bar (plus a gap),
-          bounded by this app and only while its measured height fits the
-          window. On a phone the wrappers are contents, so the order is grades,
-          words, feedback, picture, questions, buttons. */}
       {hasGallery ? (
         <div className="contents lg:col-start-1 lg:row-start-1 lg:block">
           {gradesBlock}

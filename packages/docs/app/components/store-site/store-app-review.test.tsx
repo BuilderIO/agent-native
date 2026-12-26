@@ -511,8 +511,7 @@ it.each([
   expect(container.textContent).toBe("0123".slice(0, count));
 });
 
-// oracle-change: Text stays on the left throughout comparisons; without a
-// picture, grades and quotes sit on the right beside the words.
+// oracle-change: Without a picture, grades and quotes sit to the right of the text.
 it("keeps words on the left and grades and quote on the right when there is no picture", () => {
   const view = render(
     <AppReview
