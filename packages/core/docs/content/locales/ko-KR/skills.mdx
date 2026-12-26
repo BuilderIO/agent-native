@@ -1,54 +1,32 @@
 ---
-title: "Claude Code나 Codex로 오픈소스 앱 맞춤 설정하기"
-description: "이 스킬을 사용하면 코딩 에이전트에게 내 앱 사본에 기능을 추가할 모드를 찾아 설치해 달라고 요청할 수 있습니다."
+title: "코딩 에이전트로 오픈소스 앱 맞춤 설정하기"
+description: "Agent-Native 스킬을 설치해 오픈소스 앱 사본에서 모드를 찾고 추가하고 제거하세요."
 ---
 
-# Claude Code나 Codex로 오픈소스 앱 맞춤 설정하기 {#skills-for-your-coding-agent}
+# 코딩 에이전트로 오픈소스 앱 맞춤 설정하기 {#skills-for-your-coding-agent}
 
-이 스킬을 사용하면 코딩 에이전트에게 내 앱 사본에 기능을 추가할 [모드](/apps/mods/)를 찾아 설치해 달라고 요청할 수 있습니다.
-
-예를 들어 Excalidraw에 **Paste table**을 추가해 달라고 요청하세요. `an-mod` 스킬이 연 사본에서는 스프레드시트의 셀을 붙여넣고 캔버스에서 바로 편집할 수 있습니다.
+Agent-Native 스킬은 코딩 에이전트에게 [모드](/apps/mods/)를 찾고 내 앱 사본에 적용한 뒤 열어 주는 방법을 알려 줍니다. 예를 들어 **Paste table**을 사용하면 스프레드시트의 셀을 Excalidraw에 붙여넣고 캔버스에서 편집할 수 있습니다.
 
 ## 스킬 설치하기 {#skills}
 
-[Node.js](https://nodejs.org/) 22.18 이상과 [Git](https://git-scm.com/)이 설치되어 있고 Git에 이름과 이메일이 설정되어 있는지 에이전트에게 확인해 달라고 하세요.
-
-에이전트와 채팅할 폴더를 선택하세요. 빈 폴더를 새로 만들어도 됩니다. 해당 폴더의 터미널에서 아래 명령 중 하나를 직접 실행하거나 에이전트에게 실행을 요청하세요. `an-mod` 설치 여부를 묻는 메시지가 표시되면 **Enter**를 누르세요.
-
-**Claude Code**
+[Node.js](https://nodejs.org/) 22.18 이상과 [Git](https://git-scm.com/)이 설치되어 있고 Git에 이름과 이메일이 설정되어 있어야 합니다. 에이전트를 사용하는 폴더에서 다음 명령을 실행하세요:
 
 ```bash
-npx an-mod@latest skills install --agent claude-code --yes
+npx an-mod@latest skills install
 ```
 
-**Codex**
-
-```bash
-npx an-mod@latest skills install --agent codex --yes
-```
-
-다른 에이전트를 사용한다면 `npx an-mod@latest skills install`을 실행하세요. **Space**로 에이전트를 선택하고 **Enter**로 확정하세요. **Project**를 선택한 다음 **Yes**를 선택하세요. **find-skills**는 건너뛰어도 됩니다.
-
-그러면 `.claude/skills/` (Claude Code) 또는 `.agents/skills/` (Codex)에 스킬 다섯 개가 추가됩니다. Finder는 이름이 점으로 시작하는 폴더를 숨기므로 에이전트에게 스킬이 있는지 확인해 달라고 하세요. 앱은 나중에 내려받습니다.
+**Space**로 에이전트를 선택하고 **Enter**로 확정하세요. 설치 프로그램은 OpenCode, Antigravity, Claude Code, Codex 및 [다른 에이전트](https://github.com/vercel-labs/skills#supported-agents)를 지원합니다. **Project**를 선택하면 스킬 다섯 개가 이 폴더에 설치됩니다. **find-skills**는 건너뛰어도 됩니다.
 
 ## Paste table 사용해 보기 {#try-paste-table}
 
-같은 폴더에서 새 채팅을 시작하세요. Claude Code에서는 다음과 같이 입력하세요.
-
-```text
-/an-mod excalidraw excalidraw-paste-table
-```
-
-Codex나 다른 에이전트에서는 다음과 같이 요청해 보세요.
+같은 폴더에서 새 채팅을 시작하고 에이전트에게 다음과 같이 요청하세요:
 
 ```text
 Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
 Tell me where my copy is and how to stop it.
 ```
 
-에이전트가 변경 사항을 확인합니다. Excalidraw를 어디에서 실행할지 물으면 새 사본을 선택하세요. 기본 폴더는 `~/.agent-native/apps/excalidraw`이며 `~`는 홈 폴더를 뜻합니다.
-
-에이전트가 모드를 추가하고 사본을 엽니다. 이때 컴퓨터에서 코드가 실행되므로 신뢰할 수 있는 앱과 모드를 선택하세요.
+에이전트가 Excalidraw를 어디에서 실행할지 물으면 새 사본을 선택하세요. 그러면 에이전트가 모드를 추가하고 사본을 엽니다.
 
 아래 두 줄을 복사해 캔버스에 붙여넣고 **Table**을 선택하세요. 셀을 두 번 클릭한 다음 **Enter**를 누르면 편집할 수 있습니다.
 
@@ -57,7 +35,7 @@ Name,Team
 Lee,Blue
 ```
 
-다른 모드를 사용해 보려면 에이전트에게 앱 이름을 알려 주고 모드를 찾아 달라고 하세요. 그런 다음 위 예시처럼 `/an-mod` 뒤에 앱과 모드를 순서대로 입력하세요.
+다른 모드를 사용해 보려면 에이전트에게 앱 이름을 알려 주고 모드를 찾아 달라고 하세요. 추가할 모드를 에이전트에게 알려 주세요.
 
 ## 내 사본 다시 열기 {#open-your-copy-again}
 
@@ -82,16 +60,16 @@ excalidraw-paste-table from it. Reopen it and check it's gone.
 ### 모두 제거하기 {#remove-everything}
 
 1. 에이전트에게 Excalidraw를 중지하고 사본을 삭제해 달라고 하세요. 사본의 코드에 직접 적용한 변경 사항도 삭제됩니다.
-2. 위의 스킬 폴더에서 `an-mod`, `an-install`, `an-mod-search`, `an-mod-add`, `an-mod-publish` 폴더를 삭제하세요.
+2. 프로젝트의 스킬 폴더(예: `.agents/skills/` 또는 `.claude/skills/`)에서 `an-mod`, `an-install`, `an-mod-search`, `an-mod-add`, `an-mod-publish` 폴더를 삭제하세요.
 
 ## 다른 스킬 {#other-skills}
 
-에이전트에게 스킬 이름을 말하고 사용해 달라고 하세요. 각 링크에서 스킬이 실행하는 명령을 확인할 수 있습니다. 직접 입력할 필요는 없습니다.
+에이전트에게 스킬 이름을 말하고 사용해 달라고 하세요.
 
 - [`an-install`](/docs/mod-cli-install/)은 편집 가능한 앱 사본을 준비합니다.
 - [`an-mod-search`](/docs/mod-cli-stack/#target)는 앱에 맞는 모드를 찾습니다.
 - [`an-mod-add`](/docs/mod-cli-stack/#stack)는 기존 사본에 모드를 추가하거나 사본에서 모드를 제거합니다.
-- [`an-mod-publish`](/docs/mod-cli-publish/)는 편집한 내용을 모드로 패키징하고 GitHub의 어느 위치에 올라갈지 보여 줍니다. 이 스킬은 에이전트가 업로드 전에 먼저 허락을 구하도록 지시합니다.
+- [`an-mod-publish`](/docs/mod-cli-publish/)는 변경한 내용을 모드로 패키징합니다. 이 스킬은 에이전트가 업로드 전에 먼저 허락을 구하도록 지시합니다.
 
 ## 문제가 생기면 {#if-something-goes-wrong}
 

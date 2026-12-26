@@ -1,13 +1,14 @@
 ---
-title: "Publique um app de chat com IA na Netlify"
-description: "Conecte um banco de dados de produção e use a CLI da Netlify para publicar o app em um endereço HTTPS."
+title: "Implante um aplicativo Agent-Native na Netlify"
+description: "Implante um aplicativo Agent-Native independente com a CLI da Netlify. Conecte seu banco de dados de produção, defina variáveis de ambiente e publique atualizações."
+search: "Netlify implantação app independente Nitro preset netlify CLI funções produção migrar build deploy keep-warm A2A_SECRET automações ocioso banco de dados suspensão Windows"
 ---
 
-# Publique um app de chat com IA na Netlify {#netlify}
+# Implante um aplicativo Agent-Native na Netlify {#netlify}
 
-O [modelo Chat do Agent-Native](/docs/template-chat) inclui login, histórico de conversas e uma ação de exemplo que seu agente de IA pode executar.
+Implante um aplicativo Agent-Native independente a partir do terminal com a CLI da Netlify. A Netlify serve seus arquivos estáticos por HTTPS e executa o código do servidor como funções.
 
-Conecte um banco de dados de produção e use a CLI da Netlify para publicar o app em um endereço HTTPS. A Netlify serve os arquivos estáticos e executa o código do servidor como funções.
+Já implantou este aplicativo na Netlify? [Implante uma atualização](#deploy-updates).
 
 <Callout tone="info">
 
@@ -16,30 +17,29 @@ Conecte um banco de dados de produção e use a CLI da Netlify para publicar o a
 </Callout>
 
 Você também precisa de uma conta da Netlify. Execute os comandos deste guia no seu próprio
-computador. A Netlify CLI envia o build finalizado para a Netlify para você.
-
-Os comandos foram escritos para um shell bash, como o Terminal no macOS ou no
+computador. A Netlify CLI envia o build finalizado para a Netlify para você. Os
+comandos foram escritos para um shell bash, como o Terminal no macOS ou no
 Linux. No Windows, execute-os no Git Bash ou no WSL, não no PowerShell.
 
-## Passo 1: Crie o app {#step-1-create-the-app}
+## Passo 1: Abra ou crie seu aplicativo {#step-1-create-the-app}
 
-Crie o seu novo app independente. O exemplo abaixo cria um app a partir do template Chat,
-mas você pode começar de qualquer template. Entre na pasta do app e
-instale as dependências. `corepack enable` ativa a versão do `pnpm` que o app
-espera, então você não precisa instalar o `pnpm` por conta própria.
+**Aplicativo existente:** Abra um terminal na pasta do seu aplicativo independente. Se as dependências estiverem instaladas, [continue para o Passo 2](#step-2-configure-environment-secrets).
+
+**Aplicativo novo:** Crie um aplicativo independente a partir de qualquer template. Este exemplo usa o [Chat](/docs/template-chat).
 
 ```bash
 npx --yes @agent-native/core@latest create my-app --standalone --template chat
 
 cd my-app
+```
 
+Na pasta do aplicativo, instale as dependências se necessário.
+
+```bash
 corepack enable
 
 pnpm install
 ```
-
-Se quiser, substitua `my-app` pelo nome do seu app. O restante deste guia
-considera que você está dentro da pasta do app.
 
 <Callout tone="info">
 
@@ -194,13 +194,11 @@ npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-i
 ```
 
 `--dir` e `--functions` informam à CLI onde encontrar os arquivos estáticos e as
-funções que você acabou de gerar. `--prod` os publica no seu endereço de produção
-em vez de em uma prévia de rascunho.
-
-`--no-build` envia esse build como está, sem gerar o build de novo.
+funções que você acabou de gerar. `--no-build` envia esse build como está, sem gerar o build de novo.
+`--prod` os publica no seu endereço de produção em vez de em uma prévia de rascunho.
 
 Quando o comando termina, ele mostra o endereço de produção do app. Abra-o e
-crie a primeira conta.
+confira se o aplicativo carrega e faça login se o aplicativo exigir.
 
 ## Implante atualizações {#deploy-updates}
 

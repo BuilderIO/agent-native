@@ -1,13 +1,14 @@
 ---
-title: "AI チャットアプリを Netlify にデプロイする"
-description: "本番データベースに接続し、Netlify CLI を使って HTTPS アドレスでアプリを公開します。Netlify は静的ファイルを配信し、サーバーコードを関数として実行します。"
+title: "Agent-Native アプリを Netlify にデプロイする"
+description: "Netlify CLI を使ってスタンドアロン Agent-Native アプリをデプロイします。本番データベースに接続し、環境変数を設定して、更新を公開します。"
+search: "Netlify デプロイ スタンドアロンアプリ Nitro netlify preset CLI 関数 本番環境 マイグレーション ビルド デプロイ keep-warm A2A_SECRET 自動化 アイドル データベース スリープ Windows"
 ---
 
-# AI チャットアプリを Netlify にデプロイする {#netlify}
+# Agent-Native アプリを Netlify にデプロイする {#netlify}
 
-[Agent-Native の Chat テンプレート](/docs/template-chat) には、ログイン、会話履歴の保存、AI エージェントが実行できるサンプルアクションが含まれています。
+Netlify CLI を使って、ターミナルからスタンドアロン Agent-Native アプリをデプロイします。Netlify は静的ファイルを HTTPS で配信し、サーバーコードを関数として実行します。
 
-本番データベースに接続し、Netlify CLI を使って HTTPS アドレスでアプリを公開します。Netlify は静的ファイルを配信し、サーバーコードを関数として実行します。
+すでにこのアプリを Netlify にデプロイ済みですか？[更新をデプロイする](#deploy-updates)を参照してください。
 
 <Callout tone="info">
 
@@ -15,25 +16,27 @@ Node.js `22.22+` が必要です。
 
 </Callout>
 
-Netlify アカウントも必要です。このガイドのコマンドは自分のコンピューター上で実行してください。完成したビルドは Netlify CLI が Netlify にアップロードします。
+Netlify アカウントも必要です。このガイドのコマンドは自分のコンピューター上で実行してください。完成したビルドは Netlify CLI が Netlify にアップロードします。コマンドは、macOS や Linux のターミナルなどの bash シェル向けに書かれています。Windows では、PowerShell ではなく Git Bash または WSL で実行してください。
 
-コマンドは、macOS や Linux のターミナルなどの bash シェル向けに書かれています。Windows では、PowerShell ではなく Git Bash または WSL で実行してください。
+## ステップ 1: アプリを開くか作成する {#step-1-create-the-app}
 
-## ステップ 1: アプリを作成する {#step-1-create-the-app}
+**既存のアプリ:** スタンドアロン アプリのフォルダーでターミナルを開きます。依存関係がインストール済みであれば、[ステップ 2 に進みます](#step-2-configure-environment-secrets)。
 
-新しいスタンドアロン アプリを作成します。以下の例では Chat テンプレートからアプリを作成していますが、どのテンプレートから始めてもかまいません。アプリのフォルダーに移動し、依存関係をインストールします。`corepack enable` はアプリが想定する `pnpm` のバージョンを有効にするため、`pnpm` を自分でインストールする必要はありません。
+**新しいアプリ:** 任意のテンプレートからスタンドアロン アプリを作成します。この例では [Chat](/docs/template-chat) を使います。
 
 ```bash
 npx --yes @agent-native/core@latest create my-app --standalone --template chat
 
 cd my-app
+```
 
+アプリのフォルダーから、必要に応じて依存関係をインストールします。
+
+```bash
 corepack enable
 
 pnpm install
 ```
-
-必要に応じて、`my-app` を自分のアプリ名に置き換えてください。このガイドの以降の手順は、アプリのフォルダー内にいることを前提としています。
 
 <Callout tone="info">
 
@@ -152,11 +155,9 @@ NITRO_PRESET=netlify pnpm build
 npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-internal
 ```
 
-`--dir` と `--functions` は、作成したばかりの静的ファイルと関数の場所を CLI に伝えます。`--prod` は、それらを下書きのプレビューではなく本番アドレスに公開します。
+`--dir` と `--functions` は、作成したばかりの静的ファイルと関数の場所を CLI に伝えます。`--no-build` は、もう一度ビルドせずにそのビルドをそのままアップロードします。`--prod` は、それらを下書きのプレビューではなく本番アドレスに公開します。
 
-`--no-build` は、もう一度ビルドせずにそのビルドをそのままアップロードします。
-
-コマンドが完了すると、アプリの本番アドレスが表示されます。そのアドレスを開き、最初のアカウントを作成します。
+コマンドが完了すると、アプリの本番アドレスが表示されます。そのアドレスを開き、アプリが読み込まれることを確認します。アプリでサインインが必要な場合はサインインしてください。
 
 ## 更新をデプロイする {#deploy-updates}
 

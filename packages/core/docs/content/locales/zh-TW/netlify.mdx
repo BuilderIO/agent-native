@@ -1,13 +1,14 @@
 ---
-title: "將 AI 聊天應用程式部署到 Netlify"
-description: "連接正式環境資料庫，然後用 Netlify CLI 將應用程式發佈到 HTTPS 網址。Netlify 會提供靜態檔案，並以函式的形式執行伺服器端程式碼。"
+title: "將 Agent-Native 應用程式部署到 Netlify"
+description: "使用 Netlify CLI 部署獨立的 Agent-Native 應用程式。連接你的正式環境資料庫，設定環境變數，並發佈更新。"
+search: "Netlify 部署 獨立應用程式 Nitro netlify preset CLI 函式 正式環境 遷移 建置 部署 keep-warm A2A_SECRET 自動化 閒置 資料庫 睡眠 Windows"
 ---
 
-# 將 AI 聊天應用程式部署到 Netlify {#netlify}
+# 將 Agent-Native 應用程式部署到 Netlify {#netlify}
 
-[Agent-Native Chat 範本](/docs/template-chat)提供登入、儲存對話紀錄的功能，以及 AI 代理程式可執行的範例動作。
+在終端機中使用 Netlify CLI 部署獨立的 Agent-Native 應用程式。Netlify 會透過 HTTPS 提供你的靜態檔案，並以函式的形式執行你的伺服器端程式碼。
 
-連接正式環境資料庫，然後用 Netlify CLI 將應用程式發佈到 HTTPS 網址。Netlify 會提供靜態檔案，並以函式的形式執行伺服器端程式碼。
+已經把這個應用程式部署到 Netlify 了嗎？請[部署更新](#deploy-updates)。
 
 <Callout tone="info">
 
@@ -15,29 +16,27 @@ description: "連接正式環境資料庫，然後用 Netlify CLI 將應用程�
 
 </Callout>
 
-你還需要一個 Netlify 帳號。請在你自己的電腦上執行本指南中的指令。Netlify CLI 會替你
-把完成的建置上傳到 Netlify。
+你還需要一個 Netlify 帳號。請在你自己的電腦上執行本指南中的指令。Netlify CLI 會替你把完成的建置上傳到 Netlify。這些指令是為 bash shell 撰寫的，例如 macOS 或 Linux 上的終端機。在 Windows 上，請在 Git Bash 或 WSL 中執行，而不是在 PowerShell 中。
 
-這些指令是為 bash shell 撰寫的，例如 macOS 或 Linux 上的終端機。在 Windows 上，請在 Git Bash 或 WSL 中執行，而不是在 PowerShell 中。
+## 步驟 1：開啟或建立你的應用程式 {#step-1-create-the-app}
 
-## 步驟 1：建立應用程式 {#step-1-create-the-app}
+**現有應用程式：** 在你的獨立應用程式資料夾中開啟終端機。如果相依套件已安裝，請[繼續步驟 2](#step-2-configure-environment-secrets)。
 
-建立新的獨立應用程式。下面的範例以 Chat 範本建立應用程式，但你可以從任何範本開始。
-進入應用程式的資料夾並安裝相依套件。`corepack enable` 會啟用應用程式所需的 `pnpm`
-版本，因此你不需要自行安裝 `pnpm`。
+**新應用程式：** 從任何範本建立獨立應用程式。本範例使用 [Chat](/docs/template-chat)。
 
 ```bash
 npx --yes @agent-native/core@latest create my-app --standalone --template chat
 
 cd my-app
+```
 
+從你的應用程式資料夾安裝相依套件（如果需要的話）。
+
+```bash
 corepack enable
 
 pnpm install
 ```
-
-如果你想要，可以把 `my-app` 換成你自己的應用程式名稱。本指南的其餘部分假設你位於
-應用程式的資料夾中。
 
 <Callout tone="info">
 
@@ -56,15 +55,11 @@ pnpm install
 | `A2A_SECRET`         | 是   | 為執行自動化的排程呼叫簽章                 |
 | `BETTER_AUTH_URL`    | 否   | 設定使用者連到你的應用程式時使用的公開網址 |
 
-下面的 export 指令讓後續指令能在目前的 shell 中正常運作。部署之前，請把這些變數
-同樣儲存到主機的專案或服務環境設定中。下一個步驟會說明如何在 Netlify 中儲存它們。
+下面的 export 指令讓後續指令能在目前的 shell 中正常運作。部署之前，請把這些變數同樣儲存到主機的專案或服務環境設定中。下一個步驟會說明如何在 Netlify 中儲存它們。
 
 ### 資料庫 URL {#database-url}
 
-在本機開發期間，如果未設定 `DATABASE_URL`，應用程式會把資料儲存在本機資料庫中。
-已部署的應用程式需要一個真正的 PostgreSQL 資料庫，在每次部署之間保留資料。Netlify
-不會在請求之間保留檔案，因此資料庫必須位於 Netlify 的函式之外。從你的提供者複製
-連線字串並匯出它：
+在本機開發期間，如果未設定 `DATABASE_URL`，應用程式會把資料儲存在本機資料庫中。已部署的應用程式需要一個真正的 PostgreSQL 資料庫，在每次部署之間保留資料。Netlify 不會在請求之間保留檔案，因此資料庫必須位於 Netlify 的函式之外。從你的提供者複製連線字串並匯出它：
 
 ```bash
 export DATABASE_URL='your-postgres-url-string'
@@ -82,8 +77,7 @@ export DATABASE_URL='your-postgres-url-string'
 
 只需要產生一次，並在每次部署之間保持不變。
 
-應用程式使用 `BETTER_AUTH_SECRET` 為使用者工作階段簽章。如果它變更了，所有已登入的
-使用者都會被登出。下面的指令會產生一個隨機值：
+應用程式使用 `BETTER_AUTH_SECRET` 為使用者工作階段簽章。如果它變更了，所有已登入的使用者都會被登出。下面的指令會產生一個隨機值：
 
 ```bash
 export BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
@@ -103,9 +97,7 @@ export A2A_SECRET="$(openssl rand -hex 32)"
 
 選用。在使用自訂網域、反向代理，或需要固定公開來源的驗證/OAuth 流程時設定它。
 
-`BETTER_AUTH_URL` 是使用者連到你的應用程式時使用的公開網址。如果沒有設定，應用程式
-會根據每個傳入的請求推斷自己的網址。在 Netlify 提供給你的網址上，這通常沒有問題，
-但當你連接自訂網域時，請設定它，讓登入連結和 OAuth 重新導向使用該網域。
+`BETTER_AUTH_URL` 是使用者連到你的應用程式時使用的公開網址。如果沒有設定，應用程式會根據每個傳入的請求推斷自己的網址。在 Netlify 提供給你的網址上，這通常沒有問題，但當你連接自訂網域時，請設定它，讓登入連結和 OAuth 重新導向使用該網域。
 
 ```bash
 export BETTER_AUTH_URL='https://your-domain.example'
@@ -113,8 +105,7 @@ export BETTER_AUTH_URL='https://your-domain.example'
 
 ## 步驟 3：連結網站並儲存密鑰 {#step-3-link-the-site-and-save-the-secrets}
 
-從命令列登入 Netlify，然後為應用程式建立一個新網站。專案名稱可以保留預設值，GitHub
-存放庫目前可以先留空。
+從命令列登入 Netlify，然後為應用程式建立一個新網站。專案名稱可以保留預設值，GitHub 存放庫目前可以先留空。
 
 ```bash
 npx netlify login
@@ -122,10 +113,7 @@ npx netlify login
 npx netlify sites:create --name my-app
 ```
 
-`sites:create` 會建立網站並把它連結到應用程式的資料夾，讓後續指令知道要使用哪個
-網站。這個名稱也會成為網站的網址，例如 `my-app.netlify.app`。網站名稱在整個
-Netlify 中共用，因此如果 `my-app` 已經被使用，請選擇其他名稱。你不需要 GitHub
-存放庫，因為你會在步驟 5 中從自己的電腦部署應用程式。
+`sites:create` 會建立網站並把它連結到應用程式的資料夾，讓後續指令知道要使用哪個網站。這個名稱也會成為網站的網址，例如 `my-app.netlify.app`。網站名稱在整個 Netlify 中共用，因此如果 `my-app` 已經被使用，請選擇其他名稱。你不需要 GitHub 存放庫，因為你會在步驟 5 中從自己的電腦部署應用程式。
 
 把三個必要變數儲存到網站的環境中：
 
@@ -137,9 +125,7 @@ npx netlify env:set BETTER_AUTH_SECRET "$BETTER_AUTH_SECRET"
 npx netlify env:set A2A_SECRET "$A2A_SECRET"
 ```
 
-每個指令都會讀取你在步驟 2 中匯出的值並儲存到 Netlify，因此你不需要手動貼上密鑰。
-如果你有設定 `BETTER_AUTH_URL`，請用同樣的方式儲存它。之後你也可以在 Netlify
-資訊主頁的網站設定中查看和變更這些值。
+每個指令都會讀取你在步驟 2 中匯出的值並儲存到 Netlify，因此你不需要手動貼上密鑰。如果你有設定 `BETTER_AUTH_URL`，請用同樣的方式儲存它。之後你也可以在 Netlify 資訊主頁的網站設定中查看和變更這些值。
 
 接著確認網站是公開的。有些 Netlify 團隊會把新網站建立為私人網站，只有已登入的團隊成員才能開啟。排程函式也會透過公開網址連到應用程式，所以在私人網站上，每次自動化呼叫都會被拒絕。在 Netlify 控制台中開啟網站，前往 **Project configuration** > **General** > **Visitor access**。如果網站是私人的，請把它改為公開。
 
@@ -151,8 +137,7 @@ npx netlify env:set A2A_SECRET "$A2A_SECRET"
 pnpm migrate:production
 ```
 
-這個指令會在你的電腦上執行，並使用你在步驟 2 中匯出的 `DATABASE_URL` 連線到正式
-環境資料庫。升級應用程式之後、部署新版本之前，請再執行一次。
+這個指令會在你的電腦上執行，並使用你在步驟 2 中匯出的 `DATABASE_URL` 連線到正式環境資料庫。升級應用程式之後、部署新版本之前，請再執行一次。
 
 ## 步驟 5：部署 {#step-5-deploy}
 
@@ -162,9 +147,7 @@ pnpm migrate:production
 NITRO_PRESET=netlify pnpm build
 ```
 
-`NITRO_PRESET=netlify` 會依照 Netlify 預期的格式建置應用程式。建置會把應用程式的
-靜態檔案寫入 `dist` 資料夾，並把它的伺服器函式寫入 `.netlify/functions-internal`
-資料夾。
+`NITRO_PRESET=netlify` 會依照 Netlify 預期的格式建置應用程式。建置會把應用程式的靜態檔案寫入 `dist` 資料夾，並把它的伺服器函式寫入 `.netlify/functions-internal` 資料夾。
 
 上傳建置並發布它：
 
@@ -172,12 +155,9 @@ NITRO_PRESET=netlify pnpm build
 npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-internal
 ```
 
-`--dir` 和 `--functions` 會告訴 CLI 在哪裡找到你剛剛建置的靜態檔案和函式。`--prod`
-會把它們發布到你的正式環境網址，而不是草稿預覽。
+`--dir` 和 `--functions` 會告訴 CLI 在哪裡找到你剛剛建置的靜態檔案和函式。`--no-build` 會直接上傳這份建置，而不會重新建置。`--prod` 會把它們發布到你的正式環境網址，而不是草稿預覽。
 
-`--no-build` 會直接上傳這份建置，而不會重新建置。
-
-指令完成後，會輸出應用程式的正式環境網址。開啟它並建立第一個帳號。
+指令完成後，會輸出應用程式的正式環境網址。開啟它，確認你的應用程式可以載入，如果你的應用程式需要登入，請登入。
 
 ## 部署更新 {#deploy-updates}
 
@@ -203,17 +183,11 @@ npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-i
 
 ## Keep-warm 與縮減至零資料庫 {#netlify-keep-warm}
 
-閒置一段時間之後，第一個請求可能會比較慢，因為 Netlify 需要啟動函式，而縮減至零
-資料庫（例如 Neon 的免費方案）也需要喚醒。Agent-Native 可以透過 keep-warm 縮短這段
-等待時間。啟用後，建置會加入一個 Netlify 排程函式，**每分鐘**呼叫一次應用程式的
-`/_agent-native/health` 端點，讓伺服器函式及其資料庫保持喚醒狀態。
+閒置一段時間之後，第一個請求可能會比較慢，因為 Netlify 需要啟動函式，而縮減至零資料庫（例如 Neon 的免費方案）也需要喚醒。Agent-Native 可以透過 keep-warm 縮短這段等待時間。啟用後，建置會加入一個 Netlify 排程函式，**每分鐘**呼叫一次應用程式的 `/_agent-native/health` 端點，讓伺服器函式及其資料庫保持喚醒狀態。
 
-Keep-warm **預設為停用**。讓資料庫保持喚醒會阻止它暫停，進而耗用免費或按用量計費
-方案的計算配額。如果配額用完，資料庫會拒絕**所有**讀取，應用程式也會停止運作。當更快
-的第一次造訪值得額外的資料庫運作時間時，請設定 `AGENT_NATIVE_ENABLE_KEEP_WARM=1`。
+Keep-warm **預設為停用**。讓資料庫保持喚醒會阻止它暫停，進而耗用免費或按用量計費方案的計算配額。如果配額用完，資料庫會拒絕**所有**讀取，應用程式也會停止運作。當更快的第一次造訪值得額外的資料庫運作時間時，請設定 `AGENT_NATIVE_ENABLE_KEEP_WARM=1`。
 
-以下變數控制 keep-warm。排程和背景設定只有在你啟用 `AGENT_NATIVE_ENABLE_KEEP_WARM`
-之後才會生效：
+以下變數控制 keep-warm。排程和背景設定只有在你啟用 `AGENT_NATIVE_ENABLE_KEEP_WARM` 之後才會生效：
 
 | 變數                                        | 效果                                                                                                                                    |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -229,13 +203,9 @@ Keep-warm **預設為停用**。讓資料庫保持喚醒會阻止它暫停，進
 
 Netlify 函式實例一次只處理一個請求，而開啟應用程式會同時送出一批平行的框架請求。每個找不到閒置實例的請求都會冷啟動一個新實例，所以只有一個喚醒的實例對頁面載入幫助不大。設定 `AGENT_NATIVE_KEEP_WARM_CONCURRENCY` 可為每個應用程式送出相應數量的重疊健康檢查請求，藉此讓相應數量的實例保持喚醒。每次執行會送出 `應用程式數 x 並行數` 個請求，因此較高的值應搭配較慢的排程，例如 `*/3 * * * *`。
 
-如果你的資料庫使用的是免費方案或其他有限制的方案，請讓 `AGENT_NATIVE_ENABLE_KEEP_WARM`
-保持未設定。如果你啟用了它，請選擇較慢的排程，或設定
-`AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND=1` 來略過成本較高的背景喚醒。
+如果你的資料庫使用的是免費方案或其他有限制的方案，請讓 `AGENT_NATIVE_ENABLE_KEEP_WARM` 保持未設定。如果你啟用了它，請選擇較慢的排程，或設定 `AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND=1` 來略過成本較高的背景喚醒。
 
-讀取這些變數的是建置，而不是執行中的應用程式。因為你在步驟 5 中是在自己的電腦上
-建置的，請在建置之前於同一個 shell 中設定它們。把它們儲存在 Netlify 的網站設定中，
-對在本機執行的建置沒有任何作用。例如，若要啟用 keep-warm 並使用每五分鐘一次的排程：
+讀取這些變數的是建置，而不是執行中的應用程式。因為你在步驟 5 中是在自己的電腦上建置的，請在建置之前於同一個 shell 中設定它們。把它們儲存在 Netlify 的網站設定中，對在本機執行的建置沒有任何作用。例如，若要啟用 keep-warm 並使用每五分鐘一次的排程：
 
 ```bash
 export AGENT_NATIVE_ENABLE_KEEP_WARM=1
