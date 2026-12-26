@@ -53,8 +53,8 @@
       "t": "FilmCraft est un éditeur vidéo gratuit avec une timeline inspirée de Premiere. Découvrez comment il gère les montages existants, les sous-titres SRT et les exports 4K."
     },
     "rev:filmcraft:v.intro": {
-      "h": "a44b7c76f65f",
-      "t": "FilmCraft est un éditeur vidéo gratuit destiné aux personnes qui connaissent déjà Premiere Pro. Choisissez-le pour les nouvelles vidéos que vous finaliserez vous-même, pas pour les projets Premiere sur lesquels vous devez encore travailler, car il ne peut pas les ouvrir."
+      "h": "5d47fa652516",
+      "t": "FilmCraft est un éditeur vidéo gratuit pour les personnes qui connaissent déjà bien Premiere Pro. Choisissez-le pour **vos nouvelles vidéos que vous terminerez vous-même**, pas pour les projets Premiere que vous devez encore retravailler, car il ne peut pas les ouvrir."
     },
     "rev:filmcraft:v.good[0]": {
       "h": "6daaae64db10",
@@ -565,8 +565,8 @@
       "t": "Le titre et le sujet tiendront-ils tous les deux sur l’écran d’un téléphone ?"
     },
     "orig:premiere-pro:st:filmcraft-vertical.body": {
-      "h": "7ae689a3aab7",
-      "t": "**Remplir un cadre vertical avec un plan large recadre environ les deux tiers de sa largeur.** Dans FilmCraft pour Mac, l’espace de travail Vertical vous permet de voir si le titre tient toujours. Les créateurs qualifient le recadrage automatique d’approximatif. Vérifiez donc que le sujet reste visible tout au long de la vidéo."
+      "h": "91355b06c92b",
+      "t": "**Remplir un cadre vertical avec un plan large en coupe environ les deux tiers de sa largeur.** Dans FilmCraft, l’espace de travail Vertical permet de vérifier si le titre tient toujours dans le cadre. Les créateurs précisent que le recadrage automatique est approximatif : vérifiez donc que le sujet reste visible du début à la fin."
     },
     "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
       "h": "f67b3716fdb5",

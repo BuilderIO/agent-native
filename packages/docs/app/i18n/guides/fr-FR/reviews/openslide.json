@@ -4,17 +4,57 @@
       "h": "50a9bd47b89c",
       "t": "Avis sur Open Slide : peut-il remplacer PowerPoint en 2027 ?"
     },
-    "rev:openslide:desc": {
-      "h": "6b440dc88cfa",
-      "t": "Open Slide crée de nouvelles présentations au format large, soit manuellement dans Agent-Native, soit avec Claude Code et Codex dans un terminal, sans importer de fichiers PowerPoint (.pptx) existants."
-    },
     "rev:openslide:edition": {
       "h": "0f362384e0c5",
       "t": "Décembre 2026 · Open Slide 2.6.0"
     },
+    "rev:openslide:choice": {
+      "h": "7d3b35f3ae43",
+      "t": "Un outil de création de diapositives gratuit, avec modification manuelle dans Agent-Native et rédaction assistée par IA dans le terminal"
+    },
+    "rev:openslide:reason": {
+      "h": "20982bd3dd60",
+      "t": "Conçu pour créer de nouvelles présentations au format large : la version Agent-Native permet de modifier les diapositives manuellement en local, tandis que la version pour terminal fonctionne avec Claude Code ou Codex."
+    },
+    "rev:openslide:headline": {
+      "h": "3296141e3976",
+      "t": "Comment se compare-t-il à PowerPoint ?"
+    },
+    "rev:openslide:body": {
+      "h": "56988f9393c1",
+      "t": "**Vous pouvez modifier le texte sur la diapositive comme dans PowerPoint, mais la façon de commencer une présentation est différente.** Dans Agent-Native, vous modifiez à la main une présentation modèle, tandis que l’édition terminal associe un navigateur à Claude Code ou Codex."
+    },
+    "rev:openslide:result": {
+      "h": "e9b68e959122",
+      "t": "La version pour terminal s’exécute dans votre navigateur et enregistre votre présentation dans un dossier sur votre ordinateur."
+    },
+    "rev:openslide:snag": {
+      "h": "3785466cffa0",
+      "t": "Pour utiliser la version avec le panneau d’agent, installez Node.js et laissez une fenêtre de terminal ouverte pendant votre travail."
+    },
+    "rev:openslide:comparison": {
+      "h": "c3cfb8ca5ffb",
+      "t": "Peut-il remplacer PowerPoint ?"
+    },
+    "rev:openslide:tradeoff": {
+      "h": "75755c8a356c",
+      "t": "**Choisissez votre méthode de travail avant de commencer.** Un développeur peut travailler sur les fichiers source d’Open Slide avec un agent de codage, tandis qu’une personne qui souhaite modifier une présentation PowerPoint existante a besoin de PowerPoint ou d’une autre application capable de l’ouvrir.\n\nLe guide d’Open Slide décrit les transitions et un mode présentateur. Dans l’édition terminal, les commentaires donnent des instructions à votre agent : ils ne fonctionnent donc pas comme les fils de discussion de révision de PowerPoint."
+    },
+    "rev:openslide:takeaway": {
+      "h": "8212355fc38a",
+      "t": "**Choisissez la version Agent-Native** pour partir d’une présentation modèle et la modifier vous-même. **Choisissez la version terminal** pour demander à Claude Code ou Codex de rédiger une première version.\n\nGardez PowerPoint si la plupart de vos projets commencent par un fichier PPTX."
+    },
+    "rev:openslide:feedback": {
+      "h": "16c5757702c5",
+      "t": "Les notes d’Open Slide couvrent les fonctionnalités, la compatibilité et le développement. La note des fonctionnalités accorde des points partiels aux tâches limitées ou qui nécessitent un mod. Les mods pour ignorer des diapositives et imprimer des documents à distribuer fonctionnent dans la version Agent-Native. Nous n’avons trouvé aucun importateur PowerPoint dans le code source d’Open Slide 2.6.0. Nous avons essayé d’importer un fichier PowerPoint dans la version Agent-Native. Nous avons aussi épinglé un commentaire sur notre propre diapositive exemple dans une version locale de l’édition Agent-Native. Les autres détails sur cette version proviennent de son code source. Nous avons vérifié les autres fonctionnalités à l’aide de la documentation des créateurs et du code d’Open Slide. Nous n’avons pas demandé à un agent de créer des diapositives. Nos remarques à ce sujet s’appuient donc sur la documentation d’Open Slide et sur ses utilisateurs. Pour le Développement, nous comptons le nombre de mois complets sur les 12 derniers ayant une version publiée et datée. Pour les applications plus récentes, le décompte commence au premier mois complet après le lancement. Les citations proviennent de la liste publique des problèmes d’Open Slide, où les utilisateurs signalent les dysfonctionnements, et n’influencent pas les notes."
+    },
+    "rev:openslide:desc": {
+      "h": "6b440dc88cfa",
+      "t": "Open Slide crée de nouvelles présentations au format large, soit manuellement dans Agent-Native, soit avec Claude Code et Codex dans un terminal, sans importer de fichiers PowerPoint (.pptx) existants."
+    },
     "rev:openslide:v.intro": {
-      "h": "3dc2f685567e",
-      "t": "Open Slide est conçu pour créer de nouvelles présentations au format large, et vous devez d’abord choisir une édition. **Sa documentation indique que l’édition pour terminal utilise votre compte Claude Code ou Codex pour créer un brouillon de diapositives. L’édition Agent-Native permet de modifier les diapositives manuellement, sans panneau d’agent.** Nous n’avons trouvé aucun importateur PowerPoint dans le code source d’Open Slide 2.6.0. Gardez donc PowerPoint pour modifier vos anciennes présentations."
+      "h": "e508c0917208",
+      "t": "**Open Slide est un éditeur de présentations gratuit pour les personnes qui créent une nouvelle présentation au format panoramique.** Vous pouvez concevoir les diapositives à la main ou en préparer une première version avec un agent de codage, mais il vous faudra un autre éditeur pour les présentations PowerPoint existantes."
     },
     "rev:openslide:v.good[0]": {
       "h": "6a84707135b5",
@@ -29,12 +69,12 @@
       "t": "**Votre public n’a pas besoin d’Open Slide.** Vous pouvez exporter une page web autonome ou un PDF. Créez le PDF dans Chrome, car Safari ne le permet pas."
     },
     "rev:openslide:v.bad[0]": {
-      "h": "d43b9016d5fd",
-      "t": "**Impossible d’importer des présentations PowerPoint existantes.** Nous n’avons trouvé aucun importateur PowerPoint dans le code source d’Open Slide 2.6.0, et l’application crée uniquement des diapositives au format large."
+      "h": "d4f767ab77d7",
+      "t": "**Vous devrez recréer vos anciennes présentations.** Nous n’avons trouvé aucun outil d’importation PowerPoint dans le code source, et Open Slide ne crée que des diapositives panoramiques."
     },
     "rev:openslide:v.bad[1]": {
-      "h": "1339409ce469",
-      "t": "**Dans la version pour terminal d’Open Slide 2.6.0, vous ne pouvez pas ajouter de nouveaux éléments manuellement.** Votre agent doit ajouter toute nouvelle zone de texte, forme ou diapositive vierge. Vous pouvez toutefois dupliquer et modifier des diapositives existantes."
+      "h": "4dc9fca462b5",
+      "t": "**Dans l’édition terminal, votre agent ajoute des diapositives, des zones de texte et des formes.** Vous pouvez dupliquer et modifier les diapositives existantes à la main."
     },
     "rev:openslide:v.bad[2]": {
       "h": "1a22d395aa15",
@@ -43,46 +83,6 @@
     "rev:openslide:v.bad[3]": {
       "h": "f3f81324cd36",
       "t": "**L’édition avec agent nécessite de garder un terminal ouvert.** Pour installer et lancer la version pour terminal, vous avez besoin de Node.js et d’une session de terminal active. La version Agent-Native permet de modifier les diapositives en local, sans panneau d’agent."
-    },
-    "rev:openslide:choice": {
-      "h": "7d3b35f3ae43",
-      "t": "Un outil de création de diapositives gratuit, avec modification manuelle dans Agent-Native et rédaction assistée par IA dans le terminal"
-    },
-    "rev:openslide:reason": {
-      "h": "20982bd3dd60",
-      "t": "Conçu pour créer de nouvelles présentations au format large : la version Agent-Native permet de modifier les diapositives manuellement en local, tandis que la version pour terminal fonctionne avec Claude Code ou Codex."
-    },
-    "rev:openslide:headline": {
-      "h": "470b94cca218",
-      "t": "Par où commencer une présentation dans Open Slide ?"
-    },
-    "rev:openslide:body": {
-      "h": "ecc205c2c6ed",
-      "t": "**Les deux éditions démarrent différemment.** La version pour terminal s’exécute dans un navigateur associé à Claude Code ou Codex pour créer des diapositives. La version Agent-Native s’ouvre en local avec une présentation exemple et des outils de modification manuelle."
-    },
-    "rev:openslide:result": {
-      "h": "e9b68e959122",
-      "t": "La version pour terminal s’exécute dans votre navigateur et enregistre votre présentation dans un dossier sur votre ordinateur."
-    },
-    "rev:openslide:snag": {
-      "h": "3785466cffa0",
-      "t": "Pour utiliser la version avec le panneau d’agent, installez Node.js et laissez une fenêtre de terminal ouverte pendant votre travail."
-    },
-    "rev:openslide:comparison": {
-      "h": "bcf5124bf28a",
-      "t": "Fonctionnalités : Open Slide peut-il remplacer PowerPoint ?"
-    },
-    "rev:openslide:tradeoff": {
-      "h": "c5f96fb6fd7b",
-      "t": "La documentation d’Open Slide présente les transitions et un mode présentateur pour les nouvelles présentations, **mais nous n’avons trouvé aucun importateur PowerPoint pour modifier des présentations existantes.** Dans la version pour terminal, les commentaires servent d’instructions à votre agent plutôt que de fils de discussion pour la révision en équipe."
-    },
-    "rev:openslide:takeaway": {
-      "h": "102e0b66e107",
-      "t": "**Choisissez la version Agent-Native** pour partir d’une présentation exemple et la modifier vous-même. **Choisissez la version pour terminal** pour demander à Claude Code ou Codex d’en créer un premier brouillon. Gardez PowerPoint si la plupart de vos projets commencent par un fichier PPTX."
-    },
-    "rev:openslide:feedback": {
-      "h": "16c5757702c5",
-      "t": "Les notes d’Open Slide couvrent les fonctionnalités, la compatibilité et le développement. La note des fonctionnalités accorde des points partiels aux tâches limitées ou qui nécessitent un mod. Les mods pour ignorer des diapositives et imprimer des documents à distribuer fonctionnent dans la version Agent-Native. Nous n’avons trouvé aucun importateur PowerPoint dans le code source d’Open Slide 2.6.0. Nous avons essayé d’importer un fichier PowerPoint dans la version Agent-Native. Nous avons aussi épinglé un commentaire sur notre propre diapositive exemple dans une version locale de l’édition Agent-Native. Les autres détails sur cette version proviennent de son code source. Nous avons vérifié les autres fonctionnalités à l’aide de la documentation des créateurs et du code d’Open Slide. Nous n’avons pas demandé à un agent de créer des diapositives. Nos remarques à ce sujet s’appuient donc sur la documentation d’Open Slide et sur ses utilisateurs. Pour le Développement, nous comptons le nombre de mois complets sur les 12 derniers ayant une version publiée et datée. Pour les applications plus récentes, le décompte commence au premier mois complet après le lancement. Les citations proviennent de la liste publique des problèmes d’Open Slide, où les utilisateurs signalent les dysfonctionnements, et n’influencent pas les notes."
     },
     "rev:openslide:method[0][0]": {
       "h": "1f178504ca86",
@@ -105,12 +105,12 @@
       "t": "Image du panneau Agent : une version antérieure d’Open Slide."
     },
     "rev:openslide:compat.heading": {
-      "h": "6b125f9e5192",
-      "t": "Peut-on importer ses anciennes présentations dans Open Slide ?"
+      "h": "af043b30909a",
+      "t": "Puis-je réutiliser une présentation PowerPoint ?"
     },
     "rev:openslide:compat.body": {
-      "h": "e750c0634c22",
-      "t": "Pour partager une présentation terminée sans PowerPoint, le guide d’export d’Open Slide explique comment créer une petite page web ou enregistrer un PDF depuis Chrome (Safari ne peut pas créer le PDF)."
+      "h": "080427497098",
+      "t": "Pour partager une présentation terminée sans PowerPoint, le guide d’exportation d’Open Slide explique comment **créer une petite page Web ou enregistrer un PDF** depuis Chrome (Safari ne permet pas de créer le PDF)."
     },
     "rev:openslide:compat.evidence": {
       "h": "a843832c4bfe",
@@ -153,8 +153,8 @@
       "t": "Quelle part de la conception puis-je confier à l’IA ?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "0d187d35b032",
-      "t": "**L’édition terminal peut préparer une présentation, mais vous devez encore vérifier la mise en page.** Vous pouvez demander des changements de design en langage courant, par exemple un aspect plus chaleureux pour une diapositive de couverture. La version précédente illustrée ici montre Claude Code en train de traiter cette demande. L’édition Agent-Native n’a pas de panneau d’agent.\n\nLe guide d’Open Slide indique que vous pouvez utiliser votre compte Claude Code ou Codex pour préparer une présentation et la réviser. Nous n’avons pas évalué les diapositives qu’il crée. Vérifiez que le texte tient bien, surtout si l’agent ne dispose pas d’un navigateur pour contrôler la mise en page."
+      "h": "fd53717de786",
+      "t": "**Un agent peut préparer des diapositives et revoir leur conception à partir d’une demande en langage courant.** Le guide d’Open Slide explique comment utiliser votre compte Claude Code ou Codex dans le terminal, et l’image montre une demande pour une couverture plus chaleureuse.\n\nNous n’avons pas évalué les diapositives produites par un agent. Vérifiez que le texte tient bien, surtout si votre agent ne peut pas ouvrir de navigateur pour examiner la mise en page."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -172,29 +172,13 @@
       "h": "153f2b08e66b",
       "t": "Comment les agents vérifient leurs diapositives"
     },
-    "rev:openslide:story:pin-a-comment.heading": {
-      "h": "7e34ea173d54",
-      "t": "Open Slide est-il adapté pour relire une présentation à plusieurs ?"
-    },
-    "rev:openslide:story:pin-a-comment.body": {
-      "h": "20f8bb3b9be0",
-      "t": "**Il convient mieux pour travailler à tour de rôle que pour modifier une présentation ensemble.** Dans une version locale d’Open Slide 2.6.0 pour Agent-Native, nous avons pu épingler un rappel concernant un lieu de rendez-vous manquant directement au titre de la diapositive. La demande reste ainsi à côté du texte à retravailler.\n\nL’édition Agent-Native conserve les commentaires sur votre ordinateur. Pour une équipe qui doit travailler en même temps sur la même présentation, Google Slides convient mieux. Dans l’édition terminal d’Open Slide, les commentaires peuvent plutôt servir à transmettre un lot de révisions à un agent de programmation."
-    },
-    "rev:openslide:story:pin-a-comment.img[0].alt": {
-      "h": "7547d97f1714",
-      "t": "Un commentaire indiquant « Ajouter le lieu de rendez-vous », épinglé au titre de notre diapositive Coast walk dans Open Slide"
-    },
-    "rev:openslide:story:pin-a-comment.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "Carol M. Highsmith Archive, Library of Congress"
-    },
     "rev:openslide:story:speaker-notes.heading": {
-      "h": "d4dbe3640e0a",
-      "t": "Open Slide est-il un bon choix pour faire une présentation ?"
+      "h": "4d5f3afd5ace",
+      "t": "Est-ce adapté aux présentations orales ?"
     },
     "rev:openslide:story:speaker-notes.b[0].t[0]": {
-      "h": "84230c2a6ca5",
-      "t": "**Il convient aux présentations que vous faites en vous aidant des notes du présentateur.** Une date de lancement peut rester dans vos notes tandis que le public voit une diapositive de couverture épurée. Si vous comptez ensuite partager la présentation, indiquez la date sur une diapositive que les personnes pourront lire sans vous."
+      "h": "80da4d823559",
+      "t": "**Les notes du présentateur vous permettent d’expliquer une diapositive sans la surcharger.** Si vous comptez partager la présentation ensuite, indiquez les détails importants, comme les dates, sur la diapositive afin que les lecteurs puissent les retrouver sans vous."
     },
     "rev:openslide:story:speaker-notes.b[1].t[0]": {
       "h": "a709fcc298b7",
@@ -208,25 +192,45 @@
       "h": "58423fb03528",
       "t": "Open Slide avec l’exemple de présentation Product Launch Brief intégré. Ouvrir la barre Notes affiche les notes du présentateur de la diapositive 1, ajoute Ship Feb 18. à la fin, supprime cet ajout et ferme le panneau Notes."
     },
+    "rev:openslide:story:pin-a-comment.heading": {
+      "h": "d4c27ef368b4",
+      "t": "Une équipe peut-elle examiner une présentation ensemble ?"
+    },
+    "rev:openslide:story:pin-a-comment.body": {
+      "h": "789e35b7c86b",
+      "t": "**L’application convient mieux à un travail à tour de rôle qu’à une modification simultanée.** Dans Agent-Native, nous avons épinglé un commentaire au titre de la diapositive, de sorte que la demande restait à côté des mots à retravailler.\n\nLes commentaires restent sur votre ordinateur. Choisissez donc Google Slides si tout le monde doit travailler en même temps sur la même présentation. Dans l’édition terminal, les commentaires épinglés peuvent fournir à un agent de codage un ensemble de modifications à effectuer."
+    },
+    "rev:openslide:story:pin-a-comment.img[0].alt": {
+      "h": "7547d97f1714",
+      "t": "Un commentaire indiquant « Ajouter le lieu de rendez-vous », épinglé au titre de notre diapositive Coast walk dans Open Slide"
+    },
+    "rev:openslide:story:pin-a-comment.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
     "rev:openslide:story:share-the-deck.heading": {
-      "h": "2fa5aee6cb30",
-      "t": "Peut-on partager la présentation terminée avec quelqu’un d’autre ?"
+      "h": "76e6e0579cc3",
+      "t": "Que puis-je envoyer à un client ?"
     },
     "rev:openslide:story:share-the-deck.b[0].t[0]": {
-      "h": "cce50b588311",
-      "t": "**Oui, si la personne veut seulement la regarder.** Le guide d’export d’Open Slide explique comment créer une petite page web ou un PDF. Votre public n’a donc pas besoin de l’application. Créez le PDF dans Chrome, car Safari ne le permet pas."
+      "h": "9590f466e7f8",
+      "t": "**Pour la consultation, envoyez une page Web ou un PDF.** Le guide d’Open Slide recommande Chrome pour créer le PDF, car Safari ne le permet pas."
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "97230de27e01",
-      "t": "**Soyez prudent si la personne doit modifier la présentation dans PowerPoint.** Nos diapositives simples contenant du texte se sont ouvertes dans PowerPoint. Nous n’avons pas vérifié les tableaux ni les animations. Deux utilisateurs signalent la perte d’animations, et un autre indique que les tableaux sont difficiles à modifier. Si votre client attend un fichier PPTX, créez la présentation dans PowerPoint."
+      "h": "0a102bdf7339",
+      "t": "**Pour permettre la modification dans PowerPoint, vérifiez le fichier avant de le transmettre.** Nos diapositives contenant du texte se sont ouvertes avec du texte modifiable, mais nous n’avons pas vérifié les tableaux ni les animations."
+    },
+    "rev:openslide:story:share-the-deck.b[2].t[0]": {
+      "h": "57ca394b6d31",
+      "t": "Deux utilisateurs ont signalé des animations manquantes, et un autre a eu du mal à modifier les tableaux. Si un client a besoin de ces éléments dans un PPTX, créez la présentation dans PowerPoint."
     },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "Peut-on exporter des diapositives PowerPoint modifiables ?"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "a80b307fac31",
-      "t": "**Oui, pour le texte.** Notre export de trois diapositives contenait neuf zones de texte modifiables. Vérifiez les tableaux et les animations avant d’envoyer la présentation. Deux utilisateurs signalent la perte d’animations, et un autre indique que les tableaux sont difficiles à modifier."
+      "h": "9c829c4dc47d",
+      "t": "**Oui, pour le texte.** Nous avons pu modifier dans PowerPoint chaque zone de texte exportée.\n\nVérifiez les tableaux et les animations avant d’envoyer la présentation. Des utilisateurs ont signalé des animations perdues et des tableaux difficiles à modifier."
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",
@@ -325,16 +329,16 @@
       "t": "GitHub, 2026, à propos des transitions et des animations"
     },
     "rev:openslide:note:editable-pptx-files": {
-      "h": "7bc36b2a03d8",
-      "t": "Nous n’avons trouvé aucun importateur PowerPoint dans le code source d’Open Slide 2.6.0, même si ses notes de version décrivent des exportations PowerPoint modifiables."
+      "h": "6b558a6914f2",
+      "t": "Nous n’avons trouvé aucun outil d’importation PowerPoint dans le code d’Open Slide, même si ses notes de version décrivent l’exportation de fichiers PowerPoint modifiables."
     },
     "rev:openslide:note:live-editing": {
       "h": "7333c09c708b",
       "t": "Avec Open Slide, modifiez les fichiers à tour de rôle."
     },
     "rev:openslide:note:macro-decks": {
-      "h": "8ebfaedb012d",
-      "t": "Nous n’avons trouvé aucun importateur PowerPoint dans le code source d’Open Slide 2.6.0."
+      "h": "c0cfa9d0553d",
+      "t": "Nous n’avons trouvé aucun outil d’importation PowerPoint dans le code d’Open Slide."
     },
     "rev:openslide:note:slide-layouts": {
       "h": "bfc290c2f639",
@@ -369,8 +373,8 @@
       "t": "Le panneau Design d’Open Slide modifie les polices des diapositives conçues pour partager ces polices."
     },
     "orig:powerpoint:plans": {
-      "h": "c9eac3d3ed07",
-      "t": "Microsoft 365 Personal comprend la version de bureau de PowerPoint pour $9.99 par mois ou $99.99 par an. PowerPoint sur le web est gratuit. Vérifié en décembre 2026."
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personnel inclut la version de bureau de PowerPoint pour $9.99 par mois ou $99.99 par an. **PowerPoint sur le Web est gratuit.** Vérifié en décembre 2026."
     },
     "orig:powerpoint:guideLink": {
       "h": "e8e7e11f0674",

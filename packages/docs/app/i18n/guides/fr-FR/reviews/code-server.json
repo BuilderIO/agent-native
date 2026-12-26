@@ -101,8 +101,8 @@
       "t": "Un fichier TypeScript ouvert dans VS Code (OSS). Le curseur est placé sur la fonction plan à la ligne 6, puis le repli masque le corps de la fonction à la ligne 7. Le dépliage réaffiche la ligne 7, puis le curseur revient à la ligne 1."
     },
     "rev:code-server:perf": {
-      "h": "18995b96abce",
-      "t": "VS Code a terminé Replace All en premier sur les fichiers volumineux. Zed a gagné plusieurs secondes lors du tri de plus d’un million de lignes et a aussi pris la tête pour les modifications simultanées. VS Code (OSS) dans Agent-Native a été le plus lent sur les trois tests."
+      "h": "32cbd392755e",
+      "t": "**VS Code a terminé Remplacer tout en premier sur les fichiers volumineux.** Zed a gagné plusieurs secondes lors du tri de plus d’un million de lignes et s’est aussi montré le plus rapide pour les modifications simultanées. VS Code (OSS) dans Agent-Native a été le plus lent sur les trois opérations."
     },
     "rev:code-server:method[0][0]": {
       "h": "a3742b73d0e5",
@@ -393,14 +393,18 @@
       "t": "Peut-on voir tous ses fichiers ouverts en même temps ?"
     },
     "rev:code-server:story:open-files.b[0].t[0]": {
-      "h": "924897297952",
-      "t": "**Utile si vous gardez beaucoup de fichiers ouverts.** Une rangée d’onglets en haut se remplit vite et devient difficile à lire. Le mod Vertical Tabs affiche plutôt vos fichiers sur le côté, où leurs noms complets ont la place de s’afficher.\n\nAvec seulement quelques fichiers ouverts, les onglets habituels conviennent."
+      "h": "cf8a34ab6b51",
+      "t": "**À ajouter si vous gardez beaucoup de fichiers ouverts.** Une rangée d’onglets en haut devient vite trop chargée pour être lisible. Le mod Vertical Tabs affiche plutôt vos fichiers dans la barre latérale, où leurs noms complets ont la place de s’afficher."
     },
     "rev:code-server:story:open-files.b[1].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "Si vous divisez la fenêtre, la liste est regroupée par côté, ce qui vous permet de voir où se trouve chaque fichier. Vous pouvez aussi y faire une recherche."
+      "h": "b62fd37d931d",
+      "t": "Avec seulement quelques fichiers ouverts, les onglets habituels conviennent très bien."
     },
-    "rev:code-server:story:open-files.b[2].img[0].alt": {
+    "rev:code-server:story:open-files.b[2].t[0]": {
+      "h": "6bb8b21d9b44",
+      "t": "Si vous divisez la fenêtre, la liste est regroupée par côté, ce qui vous permet de repérer chaque fichier. Vous pouvez aussi y faire une recherche."
+    },
+    "rev:code-server:story:open-files.b[3].img[0].alt": {
       "h": "6a6b22c55235",
       "t": "VS Code (OSS) avec le mod Vertical Tabs affichant six fichiers ouverts en deux groupes à côté du code"
     },
@@ -689,8 +693,8 @@
       "t": "pour une application de bureau construite à partir du même cœur ouvert"
     },
     "orig:vs-code:perf.summary": {
-      "h": "18995b96abce",
-      "t": "VS Code a terminé Remplacer tout en premier sur les fichiers volumineux. Zed a gagné plusieurs secondes lors du tri de plus d’un million de lignes et est aussi arrivé en tête pour les modifications simultanées. VS Code (OSS) dans Agent-Native a été le plus lent pour les trois tâches."
+      "h": "32cbd392755e",
+      "t": "**VS Code a terminé Remplacer tout en premier sur les fichiers volumineux.** Zed a gagné plusieurs secondes lors du tri de plus d’un million de lignes et s’est aussi montré le plus rapide pour les modifications simultanées. VS Code (OSS) dans Agent-Native a été le plus lent sur les trois opérations."
     },
     "orig:vs-code:perf.scope": {
       "h": "fce4f140907e",

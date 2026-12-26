@@ -149,8 +149,8 @@
       "t": "Votre configuration Claude Code fonctionne-t-elle dans OpenCode ?"
     },
     "rev:opencode:compat.body": {
-      "h": "69c8ae47bf23",
-      "t": "Avant de laisser OpenCode modifier un vrai projet, définissez des règles d’autorisation distinctes pour les modifications de fichiers et les commandes. La dernière règle correspondante l’emporte."
+      "h": "1a502c6231f7",
+      "t": "Avant de laisser OpenCode modifier un vrai projet, **définissez des règles d’autorisation distinctes pour les modifications de fichiers et les commandes**. La dernière règle correspondante s’applique."
     },
     "rev:opencode:compat.evidence": {
       "h": "4ea8976cfe6f",
@@ -341,24 +341,28 @@
       "t": "Peut-on vérifier les modifications avant de les conserver ?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "05d6fb26b1c1",
-      "t": "Oui, et les deux applications de bureau se ressemblent sur ce point. Les deux éditeurs indiquent que leurs applications affichent les fichiers modifiés à côté de la conversation, permettent de commenter une ligne pour que l’agent la corrige et incluent un navigateur.\n\n**L’annulation a ses limites dans les deux applications**, alors validez votre travail avant une grosse tâche."
+      "h": "873a628b153c",
+      "t": "Oui, et les deux applications de bureau se ressemblent sur ce point. Les éditeurs indiquent que leurs applications affichent les fichiers modifiés à côté de la conversation, permettent de commenter une ligne pour demander à l’agent de la corriger et intègrent un navigateur."
     },
-    "rev:opencode:story:review.b[1].img[0].alt": {
+    "rev:opencode:story:review.b[1].t[0]": {
+      "h": "29c7e58ef013",
+      "t": "**L’annulation a ses limites dans les deux applications**, alors validez votre travail avant une tâche importante."
+    },
+    "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
-      "t": "Modifications d’un fichier dans l’application terminal d’OpenCode, avec les lignes supprimées en rouge, les lignes ajoutées en vert et cinq tests réussis en dessous"
+      "t": "Modifications d’un fichier dans l’application de terminal OpenCode, avec les lignes supprimées en rouge, les lignes ajoutées en vert et cinq tests réussis en dessous"
     },
-    "rev:opencode:story:review.b[1].img[1].alt": {
+    "rev:opencode:story:review.b[2].img[1].alt": {
       "h": "8704cfe5a79a",
-      "t": "L’application de bureau de Claude Code affiche les modifications fichier par fichier, avec les lignes supprimées en rouge et les lignes ajoutées en vert"
-    },
-    "rev:opencode:story:review.b[2].t[0]": {
-      "h": "51e4a0f44d74",
-      "t": "**Vous pouvez lire les modifications ligne par ligne.** OpenCode affiche les résultats des tests sous la modification dans le terminal. Dans son application de bureau, Claude Code regroupe les modifications par fichier."
+      "t": "Liste des modifications fichier par fichier dans l’application de bureau Claude Code, avec les lignes supprimées en rouge et les lignes ajoutées en vert"
     },
     "rev:opencode:story:review.b[3].t[0]": {
+      "h": "51e4a0f44d74",
+      "t": "**Vous pouvez lire les modifications ligne par ligne.** OpenCode affiche les résultats des tests sous la modification dans le terminal. Claude Code regroupe les modifications par fichier dans son application de bureau."
+    },
+    "rev:opencode:story:review.b[4].t[0]": {
       "h": "548c8b5b75ec",
-      "t": "**Vérifiez ce que couvre la fonction d’annulation.** OpenCode indique qu’elle nécessite Git et ignore les fichiers exclus ainsi que les nouveaux fichiers de plus de 2 MB. Anthropic précise que Claude Code ne prend pas en compte les fichiers modifiés uniquement par des commandes shell ni la plupart des modifications apportées par des agents auxiliaires."
+      "t": "**Vérifiez ce que l’annulation prend en charge.** OpenCode indique qu’il faut utiliser Git et que les fichiers ignorés ainsi que les nouveaux fichiers de plus de 2 MB ne sont pas pris en charge. Anthropic indique que Claude Code ne prend pas en compte les fichiers modifiés uniquement par des commandes shell ni la plupart des modifications effectuées par des agents auxiliaires."
     },
     "rev:opencode:story:review.credit[0]": {
       "h": "949b2bad4e06",
