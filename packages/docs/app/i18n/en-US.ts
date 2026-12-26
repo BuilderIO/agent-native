@@ -4404,15 +4404,15 @@ const enUS = {
     lightroomClassicGrade:
       "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D. darktable was quickest at brightening the photos, and Lightroom Classic at exporting them. Lightroom Classic took the longest to show a new folder, RawTherapee the longest to brighten the photos, and LightCraft by far the longest to export them.",
     designAppsTimed:
-      "Our speed grades for FigCraft and OpenPencil compare those two apps only, with one large design of 9,704 layers. With a small file, they may feel much closer. FigCraft ran in the browser from a copy on a rented Mac, so its times don’t include loading the web app. Figma and Agent-Native Design weren’t in that test.",
+      "Our speed grades for FigCraft and OpenPencil compare those two apps only, with one large design of 9,704 layers. With a small file, they may feel much closer. FigCraft ran in the browser from a copy on a Mac, so its times don’t include loading the web app. Figma and Agent-Native Design weren’t in that test.",
     whiteboardAppsTimed:
       "We tested local copies of tldraw and Excalidraw inside our own test pages, with 3,240 seats per chart. AFFiNE wasn’t in this test.",
     drawioTimed:
       "draw.io barely earned an A. Without round one it would get a B. Leaving out one round at a time gave scores from 89.9 to 93.0. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
     databaseAppsTimed:
-      "Our speed grades for drawDB and ChartDB compare those two apps only, with one made-up database of 2,000 tables. Both ran in the browser from copies on a rented Mac. dbdiagram.io wasn’t in that test.",
+      "Our speed grades for drawDB and ChartDB compare those two apps only, with one made-up database of 2,000 tables. Both ran in the browser from copies on a Mac. dbdiagram.io wasn’t in that test.",
     noteAppsTimed:
-      "Our speed grades for AppFlowy and AFFiNE compare those two apps only, with long made-up documents on the same rented Mac. Notion wasn’t in that test.",
+      "Our speed grades for AppFlowy and AFFiNE compare those two apps only, with long made-up documents on the same Mac. Notion wasn’t in that test.",
   },
   grades: {
     app: "App",

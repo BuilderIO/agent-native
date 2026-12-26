@@ -92,8 +92,8 @@ export const gradeReasons: Partial<
     PostHog: {
       Performance: {
         sentence:
-          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
-        status: "Can't test yet",
+          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
+        status: "Not graded",
       },
     },
     Umami: {
@@ -104,8 +104,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Amplitude only works in a signed-in online account, so we haven’t timed Umami against it.",
-        status: "Not tested",
+          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -556,13 +556,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "FilmCraft gets no speed grade. Its web edition stopped working twice with 4K files while we prepared the test.",
-        status: "Not graded",
-      },
-    },
-    "Final Cut Pro": {
-      Performance: {
-        sentence:
-          "We haven’t finished a fair speed test of Final Cut Pro and Kdenlive yet.",
         status: "Not graded",
       },
     },
@@ -2737,15 +2730,15 @@ export const gradeReasons: Partial<
     PostHog: {
       Performance: {
         sentence:
-          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
-        status: "Can't test yet",
+          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
+        status: "Not graded",
       },
     },
     Umami: {
       Performance: {
         sentence:
-          "Amplitude only works in a signed-in online account, so we haven’t timed Umami against it.",
-        status: "Not tested",
+          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
+        status: "Not graded",
       },
     },
   },

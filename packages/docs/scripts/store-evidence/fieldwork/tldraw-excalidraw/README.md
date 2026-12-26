@@ -12,7 +12,7 @@ December 26, 2026. Both editors scored 100 (A). Excalidraw opened the charts soo
 
 ## Setup
 
-We embedded the full editors from [tldraw 5.7.0](https://www.npmjs.com/package/tldraw/v/5.7.0) and [Excalidraw 0.18.1](https://www.npmjs.com/package/@excalidraw/excalidraw/v/0.18.1) in separate production builds of a React 19.2.7 test page. We served both locally and blocked outside requests. We used headless Chrome 159.0.8154.113 on one rented Mac mini with an Apple M4, 10 CPU cores, 16 GB of memory and macOS 26.6.2. The viewport was 1,600 by 1,000 pixels at 100% zoom and a device scale of 1.
+We embedded the full editors from [tldraw 5.7.0](https://www.npmjs.com/package/tldraw/v/5.7.0) and [Excalidraw 0.18.1](https://www.npmjs.com/package/@excalidraw/excalidraw/v/0.18.1) in separate production builds of a React 19.2.7 test page. We served both locally and blocked outside requests. We used headless Chrome 159.0.8154.113 on one Mac mini with an Apple M4, 10 CPU cores, 16 GB of memory and macOS 26.6.2. The viewport was 1,600 by 1,000 pixels at 100% zoom and a device scale of 1.
 
 Each editor started its turn with a fresh signed-out browser profile and an untimed 60-seat chart. Excalidraw went first in rounds 1 and 3, tldraw in round 2. Within each turn we opened, moved and undid on chart 1, then repeated those steps on charts 2 through 8. Each job’s total includes only the eight waits for that action.
 

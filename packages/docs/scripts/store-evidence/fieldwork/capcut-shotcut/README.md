@@ -44,7 +44,7 @@ Both apps got the same ten generated one-minute 1080p clips, at 25 frames a seco
 
 ## How we measured
 
-December 24, 2026 · We tested CapCut 10.0.0 and Shotcut 26.11.15 on a rented Mac mini with M4 and 16 GB, macOS 26.6.2. AI agents set up and ran the test.
+December 24, 2026 · We tested CapCut 10.0.0 and Shotcut 26.11.15 on a Mac mini with M4 and 16 GB, macOS 26.6.2. AI agents set up and ran the test.
 
 Three rounds. CapCut went first in rounds 1 and 3, Shotcut in round 2. Before every job we put the project and settings back and started the app again. Starting it isn’t in the times.
 
@@ -88,7 +88,7 @@ Before anyone opened the counted times, a second AI model reviewed the test prog
 
 The timer ignores very small color differences, up to 6 of 255 levels. We checked what would happen if each visual step took another 17 or 57 milliseconds in either app or both. Neither grade changed.
 
-We switched off automatic updates in the Mac’s own settings, but the rental company’s management keeps update checks and downloads on. No update check ran during the counted rounds.
+We switched off automatic updates in the Mac’s own settings, but a management program on the Mac keeps update checks and downloads on. No update check ran during the counted rounds.
 
 During export, CapCut did 2.62, 2.61 and 2.60 seconds of background work between our steps in rounds 1, 2 and 3. That time is outside the score. We measured none in the other jobs or in Shotcut.
 

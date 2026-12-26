@@ -1,6 +1,6 @@
 # drawDB and ChartDB: speed with one large database
 
-We timed the open-source versions of both, running locally on a rented Mac. ChartDB’s website asks you to sign in partway through longer work. We used drawDB 1.9.0 and ChartDB 1.21.0, both built from their public source code, on Dec 26, 2026, in Chrome 159 without a visible window, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 27.0.1), without an internet connection. Both got the same made-up database with 2,000 tables, 7,999 columns and 1,999 links. Each app did every job three times; the middle time counts. Each app gets a tenth of a second per job without a deduction. We timed drawDB’s own public version 1.9.0, not the slightly changed copy that Get installs.
+We timed the open-source versions of both, running locally on a Mac. ChartDB’s website asks you to sign in partway through longer work. We used drawDB 1.9.0 and ChartDB 1.21.0, both built from their public source code, on Dec 26, 2026, in Chrome 159 without a visible window, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 27.0.1), without an internet connection. Both got the same made-up database with 2,000 tables, 7,999 columns and 1,999 links. Each app did every job three times; the middle time counts. Each app gets a tenth of a second per job without a deduction. We timed drawDB’s own public version 1.9.0, not the slightly changed copy that Get installs.
 
 dbdiagram.io wasn’t in this test.
 
