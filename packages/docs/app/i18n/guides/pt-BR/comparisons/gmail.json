@@ -5,8 +5,8 @@
       "t": "O Gmail organiza promoções e atualizações sociais em abas. **Um app gratuito no seu computador combina mais com você, ou uma caixa de entrada mais tranquila no navegador?**"
     },
     "alt:gmail:overview": {
-      "h": "f8bc3c964f5e",
-      "t": "O Thunderbird é um app de desktop gratuito que se conecta à sua conta do Gmail, funciona offline e reúne várias contas. O Agent-Native Mail é a opção web mais leve, e ainda está em alpha. Se você depende dos apps do Gmail para celular, há menos motivos para trocar."
+      "h": "ae0f644a424d",
+      "t": "O Thunderbird é um aplicativo gratuito para desktop que se conecta à sua conta do Gmail, funciona offline e reúne várias contas. O Agent-Native Mail é uma opção web mais leve e ainda está em alfa.\n\nSe você depende dos aplicativos do Gmail no celular, há menos motivos para mudar."
     },
     "alt:gmail:orig.intro": {
       "h": "93ef853db50b",
@@ -89,8 +89,8 @@
       "t": "Janela de regras de filtro do Thunderbird, configurada para mover mensagens sobre pedidos para uma pasta e marcá-las"
     },
     "alt:gmail:app:thunderbird.rev.intro": {
-      "h": "cab9e3f93d57",
-      "t": "O Thunderbird roda no Windows, Mac e Linux. Você mantém seu endereço do Gmail: ele se conecta à sua conta do Gmail e lê seus marcadores do Gmail. Suas próprias etiquetas, filtros e pastas de pesquisa salva são como você organiza os e-mails."
+      "h": "9073e51b7560",
+      "t": "O Thunderbird funciona no Windows, Mac e Linux. Você continua usando seu endereço do Gmail: ele se conecta à sua conta do Gmail e lê seus marcadores do Gmail.\n\nAs próprias tags, os filtros e as pastas de pesquisa salvas do Thunderbird ajudam você a organizar os e-mails."
     },
     "alt:gmail:app:thunderbird.rev.good[0]": {
       "h": "3b320dab987d",
@@ -173,8 +173,8 @@
       "t": "Mostrado com nosso mod Unanswered questions."
     },
     "alt:gmail:app:mail.rev.intro": {
-      "h": "a7df3ef1a82c",
-      "t": "Esta página cobre o novo app web Agent-Native Mail. Ele é separado da versão antiga de código aberto."
+      "h": "d0629f5a6629",
+      "t": "Esta avaliação é do aplicativo web mais recente do Agent-Native Mail, **separado da versão de código aberto mais antiga**."
     },
     "alt:gmail:app:mail.rev.good[0]": {
       "h": "3b267525af68",
@@ -197,8 +197,8 @@
       "t": "Usar o Agent-Native Mail vai liberar meu armazenamento do Gmail?"
     },
     "alt:gmail:app:mail.rev.qa[0].a": {
-      "h": "5cffb2987a5b",
-      "t": "Não. Seus e-mails ficam no Gmail, então continuam contando para seu armazenamento do Google. Uma conta pessoal gratuita inclui até 15 GB, divididos entre Gmail, Drive e Photos. Para recuperar espaço, apague mensagens grandes, ou arquivos no Drive e no Photos, e depois esvazie a lixeira."
+      "h": "c3c05baf4c68",
+      "t": "Não. Seus e-mails continuam no Gmail e contam para o limite de armazenamento do Google (15 GB gratuitos, compartilhados com o Drive e o Fotos). Por isso, apague mensagens grandes ou arquivos no Drive e no Fotos e depois esvazie a lixeira."
     },
     "alt:gmail:app:mail.rev.qa[0].sources[0]": {
       "h": "8eef8af50958",
@@ -209,8 +209,8 @@
       "t": "Posso cortar o acesso dele ao meu Gmail depois?"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "cfa6f02fc107",
-      "t": "Sim. Abra sua Conta Google, encontre-o na lista de apps conectados e escolha Remover acesso. Isso impede que ele leia seus e-mails. Não apaga nada que o app já tenha guardado, então peça isso também. A política de privacidade explica como."
+      "h": "d6aab5ce2ed0",
+      "t": "Sim. Abra sua Conta do Google, encontre o aplicativo em apps vinculados e remova o acesso para impedir que ele leia seus e-mails. Peça também a exclusão dos dados armazenados, conforme descrito na política de privacidade."
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -228,105 +228,69 @@
       "h": "25c23df5bcad",
       "t": "Imagens do Agent-Native Mail: mostradas com nossos mods Priority Inbox e Unanswered questions."
     },
-    "orig:gmail:plans": {
-      "h": "d1ad841e7c71",
-      "t": "O Gmail é gratuito com 15 GB de armazenamento, divididos com o Google Drive e o Google Photos. 100 GB custam $1.99 por mês. Para trabalho, o Google Workspace começa em $7 por pessoa por mês, cobrado anualmente. Preços nos EUA, conferidos em dezembro de 2026."
-    },
-    "orig:gmail:guideLink": {
-      "h": "88db2fcfc664",
-      "t": "Veja alternativas gratuitas ao Gmail"
-    },
-    "orig:gmail:slides[0].alt": {
-      "h": "948dadb090a2",
-      "t": "Ilustração do Google da janela de composição do Gmail com uma mensagem sendo escrita"
-    },
-    "orig:gmail:ch[0].fit": {
-      "h": "edc5b7b278c2",
-      "t": "para uma nova caixa de entrada em um novo endereço"
-    },
-    "orig:gmail:ch[0].cmp": {
-      "h": "5fb15128907e",
-      "t": "Se você quer continuar usando seu endereço do Gmail, o Thunderbird e o Agent-Native Mail abrem sua caixa de entrada existente."
-    },
-    "orig:gmail:ch[0].free": {
-      "h": "16bea21c0e71",
-      "t": "O plano gratuito tem um endereço e permite 150 mensagens por dia. O armazenamento começa em 500 MB e pode crescer para 1 GB se você completar as etapas de configuração do Mail."
-    },
-    "orig:gmail:ch[0].chk": {
-      "h": "7c05274264fb",
-      "t": "Dezembro de 2026"
-    },
-    "orig:gmail:ch[0].src": {
-      "h": "37961931c4a7",
-      "t": "Detalhes dos planos do Proton"
-    },
-    "orig:gmail:ch[1].fit": {
-      "h": "66d8e1089bea",
-      "t": "para e-mail pago sem anúncios"
-    },
     "cmp:gmail:takeaway": {
-      "h": "07d66622c079",
-      "t": "**Experimente o Thunderbird primeiro se você quer um app de desktop gratuito para sua conta do Gmail.** Ele funciona offline e reúne contas. **Experimente o Agent-Native Mail se você quer uma visão web diferente da mesma caixa de entrada.** Fique no Gmail se você depende dos apps dele para celular."
+      "h": "929eba3e34fa",
+      "t": "**Experimente o Thunderbird primeiro se você quer um aplicativo gratuito para desktop para sua conta do Gmail.** Ele funciona offline e reúne contas.\n\n**Experimente o Agent-Native Mail se você quer uma visualização web diferente da mesma caixa de entrada.** Continue no Gmail se você depende dos aplicativos dele no celular."
     },
     "cmp:gmail:method": {
-      "h": "db842dba3f05",
-      "t": "Removemos a nota de Desenvolvimento do Gmail porque posts em blog, atualizações para celular e um lançamento limitado não formam um registro completo de lançamentos web.\n\nAs respostas do Gmail vêm das páginas de ajuda do Google. Esta página cobre o novo app web Agent-Native Mail. Usamos sua descrição em Apps & Mods e imagens publicadas dos mods. O que não conseguimos confirmar está marcado como desconhecido, e há desconhecidos demais para avaliar seus recursos ainda. Nós fazemos o Agent-Native Mail.\n\nAs respostas do Thunderbird vêm de seu código público e datas de lançamento. Para as imagens, abrimos o Thunderbird 153.9, seu lançamento de longo prazo, no Linux com e-mails e eventos inventados. Não conectamos uma conta nem testamos seus recursos.\n\nCompatibilidade não se aplica aqui. Os três apps abrem a mesma caixa de entrada e nenhum tem um formato de arquivo próprio para outro app abrir.\n\nUm modelo Gemini ajudou a organizar as avaliações de usuários desta página. Seu criador, o Google, também faz o Gmail.\n\nGmail é uma marca registrada da Google LLC. Este guia não é endossado nem afiliado ao Google de forma alguma."
+      "h": "03d9d08dcf4e",
+      "t": "Removemos a avaliação de Desenvolvimento do Gmail porque publicações em blogs, atualizações para celular e uma disponibilização limitada não oferecem um histórico completo de lançamentos na web.\n\nAs respostas sobre o Gmail vêm das páginas de ajuda do Google. Esta página aborda o aplicativo web mais recente do Agent-Native Mail. Usamos a listagem dele em Apps & Mods e imagens publicadas do mod. O que não conseguimos confirmar está marcado como desconhecido. Nós desenvolvemos o Agent-Native Mail.\n\nAs respostas sobre o Thunderbird vêm do código público e das datas de lançamento. Para as imagens, abrimos o Thunderbird 153.9, sua versão de suporte de longo prazo, no Linux com e-mails e eventos fictícios. Não conectamos uma conta nem testamos os recursos.\n\nCompatibilidade não se aplica aqui. Os três aplicativos abrem a mesma caixa de entrada, e nenhum tem um formato de arquivo próprio que outro aplicativo possa abrir.\n\nUm modelo Gemini ajudou a organizar as avaliações de usuários nesta página. A empresa que o desenvolve, o Google, também desenvolve o Gmail.\n\nGmail é uma marca registrada da Google LLC. Este guia não é endossado nem afiliado ao Google de nenhuma forma."
     },
     "cmp:gmail:row:accounts.note": {
-      "h": "d7fb0ad4e9c6",
-      "t": "O app do Gmail para celular tem uma visão Todas as caixas de entrada. No computador, você alterna entre contas. Não confirmamos isso no Agent-Native Mail. O modo Pastas unificadas do Thunderbird reúne as contas em uma lista só."
+      "h": "a4ba24ad75c3",
+      "t": "O aplicativo do Gmail para celular tem uma visualização Todas as caixas de entrada. No computador, você alterna entre contas. O Agent-Native Mail reúne várias contas do Gmail em uma caixa de entrada. O modo Pastas unificadas do Thunderbird reúne as contas em uma só lista."
     },
     "cmp:gmail:row:search-mail.note": {
-      "h": "a5e7ee88590e",
-      "t": "O Gmail pesquisa por remetente, por linha de assunto e por palavras dentro das mensagens. Não confirmamos isso no Agent-Native Mail. O Thunderbird filtra a pasta aberta por remetente, destinatários, assunto ou corpo, e a mesma pesquisa pode continuar por todas as pastas."
+      "h": "a9bc1a2066ce",
+      "t": "O Gmail permite pesquisar por remetente, assunto e palavras dentro das mensagens. O Agent-Native Mail pesquisa em todas as caixas de entrada conectadas com uma única consulta. O Thunderbird filtra a pasta aberta por remetente, destinatários, assunto ou corpo da mensagem, e a mesma pesquisa pode continuar em todas as pastas."
     },
     "cmp:gmail:row:attach-files.note": {
-      "h": "47564ce2f7cc",
-      "t": "No Gmail você anexa arquivos ao compor e pode baixar anexos que recebe. Não confirmamos isso no Agent-Native Mail. O Thunderbird anexa arquivos enquanto você escreve."
+      "h": "2789f56231f9",
+      "t": "No Gmail, você anexa arquivos ao escrever uma mensagem e pode baixar os anexos recebidos. O Agent-Native Mail permite anexar arquivos enquanto você escreve e baixar os que recebe. O Thunderbird permite anexar arquivos enquanto você escreve."
     },
     "cmp:gmail:row:reading-pane.note": {
       "h": "a1af5c45e812",
       "t": "No Gmail, ative o painel de leitura nas configurações da Caixa de entrada. No Agent-Native Mail, há o mod Split Reading Pane. Uma imagem publicada o mostra, mas não o testamos. O Thunderbird mostra a mensagem aberta ao lado da lista, com um divisor que você pode mover."
     },
     "cmp:gmail:row:labels.note": {
-      "h": "f13f8468c34d",
-      "t": "Não confirmamos isso no Agent-Native Mail. O Thunderbird lê seus marcadores do Gmail. Ele também tem etiquetas próprias, como Importante e Trabalho."
+      "h": "321d8fdb1761",
+      "t": "O Agent-Native Mail mantém seus marcadores do Gmail e adiciona marcadores próprios, cada um em sua própria guia. O Thunderbird lê seus marcadores do Gmail. Ele também tem tags próprias, como Importante e Trabalho."
     },
     "cmp:gmail:row:tabs.note": {
       "h": "e4a508df354e",
       "t": "O Gmail tem abas fixas como Promoções e Social. O Agent-Native Mail tem um botão Add Split para criar as suas. O Thunderbird não tem abas automáticas de Promoções. Suas pastas de pesquisa salva e etiquetas dividem os e-mails nos grupos que você configura."
     },
     "cmp:gmail:row:rules.note": {
-      "h": "72081ed2aa96",
-      "t": "O Gmail usa filtros. Não confirmamos isso no Agent-Native Mail. Os filtros de mensagens do Thunderbird podem rodar quando novos e-mails chegam."
+      "h": "e60a016b3c93",
+      "t": "O Gmail usa filtros. O Agent-Native Mail organiza os e-mails com regras descritas em palavras simples, incluindo adicionar marcadores e arquivar. Os filtros de mensagens do Thunderbird podem ser executados quando chegam novos e-mails."
     },
     "cmp:gmail:row:snooze.note": {
-      "h": "2b485ca152f1",
-      "t": "Não confirmamos isso no Agent-Native Mail. Não encontramos soneca para uma mensagem no Thunderbird. Você pode arquivá-la ou deixá-la não lida."
+      "h": "2c85a5726382",
+      "t": "O Agent-Native Mail adia uma mensagem até o horário que você escolher. Não encontramos uma opção para adiar mensagens no Thunderbird. Você pode arquivá-las ou deixá-las como não lidas."
     },
     "cmp:gmail:row:send-later.note": {
-      "h": "5a513ef2bb0d",
-      "t": "Não confirmamos isso no Agent-Native Mail. O Enviar depois do Thunderbird salva uma mensagem para enviar mais tarde em vez de enviar agora. Não encontramos uma opção de escolher o horário no app incluído."
+      "h": "c18e7fd91c21",
+      "t": "O Agent-Native Mail envia mensagens mais tarde, no horário que você escolher. O recurso Send Later do Thunderbird salva uma mensagem para enviá-la depois, em vez de enviá-la agora. Não encontramos uma opção para escolher o horário no aplicativo integrado."
     },
     "cmp:gmail:row:offline.note": {
-      "h": "198ce0cbc262",
-      "t": "O Gmail funciona offline no Chrome depois que você ativa. Não confirmamos isso no Agent-Native Mail. O Thunderbird pode iniciar offline e mantém cópias dos seus e-mails no computador."
+      "h": "d40a69b2594c",
+      "t": "O Gmail funciona offline no Chrome depois que você ativa esse recurso. O Agent-Native Mail precisa de conexão. Não encontramos um modo offline nele. O Thunderbird pode iniciar offline e mantém cópias dos seus e-mails no computador."
     },
     "cmp:gmail:row:summaries.note": {
-      "h": "335cda3843e2",
-      "t": "O Gmail resume conversas longas de graça em idiomas com suporte, com os recursos inteligentes ativados. Não confirmamos isso no Agent-Native Mail. Não encontramos resumos escritos incluídos no Thunderbird. Seu painel Message Summary apenas lista as mensagens que você selecionou."
+      "h": "25eccebb2be0",
+      "t": "O Gmail resume conversas longas gratuitamente nos idiomas compatíveis, com os recursos inteligentes ativados. O Agent-Native Mail resume uma conversa quando você pede. Não encontramos resumos escritos integrados no Thunderbird. O painel Message Summary apenas lista as mensagens selecionadas."
     },
     "cmp:gmail:row:shortcuts.note": {
       "h": "09a707bb526c",
       "t": "Muitos atalhos do Gmail ficam desligados até você ativá-los em Configurações. Nossa descrição diz que você pode percorrer sua caixa de entrada pelo teclado. O Thunderbird lista Atalhos de teclado em seu menu do app."
     },
     "cmp:gmail:row:share.note": {
-      "h": "75ccc1a7870e",
-      "t": "Não confirmamos isso no Agent-Native Mail. O Thunderbird pode copiar um link para uma mensagem, mas ele abre em um app de e-mail, não em uma página web."
+      "h": "388363c948d7",
+      "t": "O Agent-Native Mail pode copiar um link para uma conversa. O Thunderbird pode copiar um link para uma mensagem, mas ele abre em um aplicativo de e-mail, não em uma página da web."
     },
     "cmp:gmail:row:phone.note": {
-      "h": "f8a3278837e1",
-      "t": "O Gmail tem seus próprios apps para Android e iPhone. Não confirmamos isso no Agent-Native Mail. O Thunderbird tem um app para Android, mas seu app para iPhone ainda está sendo desenvolvido."
+      "h": "3c4752ff12fb",
+      "t": "O Gmail tem aplicativos próprios para Android e iPhone. O Agent-Native Mail não tem aplicativo próprio para celular. O Thunderbird tem um aplicativo para Android, mas o aplicativo para iPhone ainda está em desenvolvimento."
     },
     "cmp:gmail:row:address.note": {
       "h": "eb7ff5be40bc",
@@ -449,8 +413,8 @@
       "t": "Não testado"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
-      "h": "26a9fce3cdf2",
-      "t": "Não verificamos as 40 opiniões em primeira mão necessárias para avaliar o feedback dos usuários do Agent-Native Mail."
+      "h": "66cf4d9d547e",
+      "t": "Ainda não verificamos as 10 opiniões em primeira mão necessárias para avaliar o feedback dos usuários sobre o Agent-Native Mail."
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -480,14 +444,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:alternatives/gmail:Thunderbird:Compatibility.s": {
-      "h": "c5858f312fc8",
-      "t": "Os três abrem a mesma caixa de entrada. Não testamos quão bem regras, assinaturas e configurações são transferidas."
-    },
-    "gr:alternatives/gmail:Thunderbird:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:alternatives/gmail:Thunderbird:Performance.s": {
       "h": "5e22f8c4f504",
       "t": "Não cronometramos o Thunderbird, porque não temos uma caixa de entrada de teste com os mesmos e-mails em todos os apps."
@@ -497,8 +453,8 @@
       "t": "Não testado"
     },
     "gr:alternatives/gmail:Thunderbird:User feedback.s": {
-      "h": "73700a6d5bf0",
-      "t": "Não verificamos as 40 opiniões em primeira mão necessárias para avaliar o feedback dos usuários do Thunderbird."
+      "h": "91f8ff25b070",
+      "t": "Ainda não verificamos as 10 opiniões em primeira mão necessárias para avaliar o feedback dos usuários sobre o Thunderbird."
     },
     "gr:alternatives/gmail:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",

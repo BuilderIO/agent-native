@@ -1,0 +1,604 @@
+{
+  "units": {
+    "alt:manus:lead": {
+      "h": "82fd755ea604",
+      "t": "O Manus diz que consegue continuar trabalhando em uma pesquisa na nuvem enquanto seu laptop está fechado. O Hermes Agent e o OpenClaw rodam no computador que você escolher, então **você decide qual máquina fica ligada**."
+    },
+    "alt:manus:overview": {
+      "h": "42053d4035a4",
+      "t": "O Manus é a opção hospedada: ele funciona em um navegador na nuvem, você pode acompanhar ou assumir o controle e editar os slides antes de baixá-los. O Hermes Agent e o OpenClaw rodam no computador que você escolher, então qualquer tarefa programada só acontece enquanto essa máquina estiver ligada.\n\nNo dia a dia, o que muda é quem mantém a máquina ligada, quem paga pelo modelo e quanto da configuração fica por sua conta."
+    },
+    "alt:manus:orig.intro": {
+      "h": "55e3d517734e",
+      "t": "O Manus é um assistente hospedado. O guia mostra como ele planeja uma tarefa e a executa em um computador na nuvem."
+    },
+    "alt:manus:orig.slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "t": "Manus com uma lista de arquivos concluídos à esquerda e um vídeo de duas pessoas em um jardim à direita"
+    },
+    "alt:manus:orig.slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "t": "O menu de modelos do Manus com quatro opções, ao lado de uma lista de provedores de modelos externos que você pode conectar"
+    },
+    "alt:manus:orig.slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Tela de automação do Manus com opções para uma programação, uma tarefa acionada por evento e uma automação avançada"
+    },
+    "alt:manus:orig.rev.intro": {
+      "h": "288955338cdf",
+      "t": "**O Manus é o mais fácil dos três para pesquisas que terminam em slides ou em um site, mas seus créditos podem acabar mais rápido do que você espera.**"
+    },
+    "alt:manus:orig.rev.good[0]": {
+      "h": "690c2364c484",
+      "t": "**Você pode editar os números por trás de um gráfico.** O Manus diz que o modo do PowerPoint, lançado em beta, mantém os dados do gráfico na apresentação."
+    },
+    "alt:manus:orig.rev.good[1]": {
+      "h": "14e06d22f678",
+      "t": "**Você pode assumir o controle quando ele travar.** O Manus diz que você pode assumir o controle do navegador se um site pedir um código ou uma verificação humana."
+    },
+    "alt:manus:orig.rev.good[2]": {
+      "h": "3fbb15ae2f2b",
+      "t": "**Uma pequena instituição de caridade criou seu próprio site.** Uma pessoa que ajuda a instituição diz que o site feito com o Manus economiza tempo nas tarefas do dia a dia."
+    },
+    "alt:manus:orig.rev.bad[0]": {
+      "h": "c44c009011f8",
+      "t": "**Experimente primeiro uma tarefa pequena.** Uma pessoa percebeu que até tarefas simples demoravam demais e consumiam muitos créditos."
+    },
+    "alt:manus:orig.rev.bad[1]": {
+      "h": "0c76d8d2b018",
+      "t": "**Confira as referências.** Uma pessoa disse que o Manus acertou algumas fontes, mas outras pareciam inventadas."
+    },
+    "alt:manus:orig.rev.bad[2]": {
+      "h": "654184d4c927",
+      "t": "**Guarde suas próprias cópias.** Quando o Manus se separou da Meta em 2026, avisou alguns usuários para fazerem backup do trabalho e restaurá-lo para mantê-lo."
+    },
+    "alt:manus:orig.rev.q[0].text": {
+      "h": "ff7f1ea87a39",
+      "t": "Peço ao Manus que escreva um script para demonstrar minha ferramenta de linha de comando e uso o asciinema para gravar. É perfeito"
+    },
+    "alt:manus:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:manus:orig.rev.q[1].text": {
+      "h": "d2e17031e4ae",
+      "t": "É claro que o Manus tem uma camada em cima disso com um sistema de tokens, mas acaba ficando caro"
+    },
+    "alt:manus:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:manus:orig.rev.link": {
+      "h": "8830017e9756",
+      "t": "Visite o Manus"
+    },
+    "alt:manus:orig.rev.qa[0].q": {
+      "h": "07be1cfa6737",
+      "t": "O sistema de créditos do Manus é justo?"
+    },
+    "alt:manus:orig.rev.qa[0].a": {
+      "h": "0900f4a85562",
+      "t": "**É justo em caso de falhas, mas não quando o resultado decepciona.** Se uma tarefa falhar por um problema técnico no Manus, todos os créditos são devolvidos. Essa promessa não cobre um resultado de que você simplesmente não goste."
+    },
+    "alt:manus:orig.rev.qa[0].sources[0]": {
+      "h": "e7a487e46d13",
+      "t": "Manus sobre créditos"
+    },
+    "alt:manus:orig.rev.qa[1].q": {
+      "h": "30f090b88514",
+      "t": "É possível editar no PowerPoint os slides feitos pelo Manus?"
+    },
+    "alt:manus:orig.rev.qa[1].a": {
+      "h": "f9b5d9d8f185",
+      "t": "**O Manus diz que sim, no modo do PowerPoint.** As apresentações feitas nesse modo mantêm os dados por trás dos gráficos, então mudar um número no PowerPoint atualiza o gráfico. O Manus lançou esse modo em beta, por isso confira a apresentação antes de apresentá-la."
+    },
+    "alt:manus:orig.rev.qa[1].sources[0]": {
+      "h": "e089bff4a0e7",
+      "t": "Manus sobre arquivos do PowerPoint"
+    },
+    "alt:manus:app:hermes-agent.intro": {
+      "h": "3a70524bdead",
+      "t": "O Hermes Agent é um assistente de código aberto que você executa por conta própria. Seus criadores dizem que ele pode executar um modelo no seu próprio computador, sem precisar criar uma conta nem configurar uma chave paga antes."
+    },
+    "alt:manus:app:hermes-agent.slides[0].alt": {
+      "h": "7ecb3a4558fb",
+      "t": "Hermes Agent com um pedido para comparar três fornecedores de padaria à esquerda e o resumo concluído com uma tabela à direita"
+    },
+    "alt:manus:app:hermes-agent.slides[1].alt": {
+      "h": "e11924cb875e",
+      "t": "Uma rotina do Hermes Agent chamada Monday supplier check, programada para toda segunda-feira às 8:00 AM e ainda não executada"
+    },
+    "alt:manus:app:hermes-agent.slides[1].caption": {
+      "h": "5495b361cb18",
+      "t": "Exemplo de rotina, nunca executada."
+    },
+    "alt:manus:app:hermes-agent.rev.intro": {
+      "h": "05386e37d470",
+      "t": "**O Hermes Agent dá conta de mais tarefas do Manus do que o OpenClaw, incluindo programações e aplicativos de chat, mas você fornece a máquina e o modelo.**"
+    },
+    "alt:manus:app:hermes-agent.rev.good[0]": {
+      "h": "5b6c6acd820b",
+      "t": "**Você pode executar um modelo no seu próprio computador.** Seus criadores dizem que o Hermes Agent pode executar modelos abertos inteiramente na sua máquina, sem precisar criar uma conta nem pagar por uma chave. Você também pode mudar para um provedor hospedado quando quiser."
+    },
+    "alt:manus:app:hermes-agent.rev.good[1]": {
+      "h": "de89cc9165cd",
+      "t": "**Você pode fazer pedidos por aplicativos de chat e programar tarefas.** Seus criadores dizem que você pode conversar com o Hermes Agent pelo Telegram, Discord, Slack, WhatsApp, Signal ou e-mail, além de programar tarefas para serem executadas automaticamente e enviarem os resultados de volta para esses chats."
+    },
+    "alt:manus:app:hermes-agent.rev.good[2]": {
+      "h": "5ec447bf493e",
+      "t": "**Você pode delegar uma tarefa grande a assistentes.** Seus criadores dizem que o Hermes Agent pode iniciar agentes auxiliares separados para trabalharem em paralelo, cada um por conta própria, e reunir tudo em um resumo."
+    },
+    "alt:manus:app:hermes-agent.rev.bad[0]": {
+      "h": "a122b51163e7",
+      "t": "**Não há um editor visual de slides como o do Manus.** A skill de slides dos criadores gera um arquivo do PowerPoint no disco para você entregar, em vez de editar os slides na tela do aplicativo. Você finaliza a apresentação no PowerPoint."
+    },
+    "alt:manus:app:hermes-agent.rev.bad[1]": {
+      "h": "25d1b99cd8ea",
+      "t": "**Os assistentes podem aumentar sua conta.** Em um modelo pré-pago por uso, as execuções programadas e o trabalho de cada assistente contam no seu consumo. Um modelo executado no seu computador não cobra por solicitação."
+    },
+    "alt:manus:app:hermes-agent.rev.bad[2]": {
+      "h": "570467f5f5b1",
+      "t": "**Se o laptop entrar em suspensão, tudo para, inclusive as tarefas programadas.** Uma tarefa marcada para 8:00 só é executada se o computador estiver acordado às 8:00. Se tarefas com horário definido forem importantes, deixe o Hermes Agent em uma máquina que fique ligada."
+    },
+    "alt:manus:app:hermes-agent.rev.qa[0].q": {
+      "h": "f29deef5ec3b",
+      "t": "É possível trazer uma configuração do OpenClaw para o Hermes Agent?"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[0].a": {
+      "h": "b6b45a845c1c",
+      "t": "**Sim, segundo seus criadores.** O Hermes Agent pode importar uma configuração do OpenClaw e mostrar uma prévia antes, incluindo instruções, regras, conexões com ferramentas externas, skills e memórias. Chaves e tokens de bots só são transferidos se você escolher essa opção."
+    },
+    "alt:manus:app:hermes-agent.rev.qa[0].sources[0]": {
+      "h": "db6ff49a2110",
+      "t": "Hermes Agent sobre importar outros agentes"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[1].q": {
+      "h": "d8d05af8111c",
+      "t": "Quanto o Hermes Agent custa de verdade?"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[1].a": {
+      "h": "24d2a074e805",
+      "t": "**O aplicativo é gratuito, então o custo vem do modelo.** Depois de baixar, você pode executar um modelo no seu próprio computador sem pagar nada e sem criar uma conta. Modelos hospedados geralmente cobram pelo uso, e tarefas longas, execuções programadas e agentes auxiliares aumentam o custo. Os criadores também oferecem uma assinatura opcional que reúne vários provedores, ou você pode usar suas próprias chaves."
+    },
+    "alt:manus:app:hermes-agent.rev.qa[1].sources[0]": {
+      "h": "29a45c575560",
+      "t": "Hermes Agent sobre modelos e provedores"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[2].q": {
+      "h": "f9c4c5bef17a",
+      "t": "Ele pode usar sites em que você já fez login?"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[2].a": {
+      "h": "1ae6b602c091",
+      "t": "**Sim, se você permitir.** Seus criadores dizem que ele pode usar uma cópia gerenciada do perfil do seu navegador habitual, com os logins incluídos, ou se conectar ao seu navegador aberto. Por padrão, ele abre uma instância própria e separada do Chromium."
+    },
+    "alt:manus:app:hermes-agent.rev.qa[2].sources[0]": {
+      "h": "856556baf26c",
+      "t": "Hermes Agent sobre automação do navegador"
+    },
+    "alt:manus:app:openclaw.intro": {
+      "h": "51e1a7d917a6",
+      "t": "O OpenClaw é um assistente de código aberto que você executa por conta própria. A documentação lista o WhatsApp entre os aplicativos de chat compatíveis com a versão completa."
+    },
+    "alt:manus:app:openclaw.slides[0].alt": {
+      "h": "a14abee8aca8",
+      "t": "OpenClaw com uma conversa sobre faturas vencidas à esquerda e um painel com um gráfico e uma lista de clientes à direita"
+    },
+    "alt:manus:app:openclaw.slides[1].alt": {
+      "h": "90cd7585fb80",
+      "t": "Conversa no OpenClaw com uma tabela que compara os custos de Victoria e Vancouver e, mais tarde, um alerta de que as tarifas caíram"
+    },
+    "alt:manus:app:openclaw.rev.intro": {
+      "h": "c7896c14db36",
+      "t": "O OpenClaw pode cuidar de pequenas tarefas recorrentes por um custo baixo se você estiver disposto a mexer na configuração, mas **a versão instalada pelo Get não inclui os aplicativos de chat nem as tarefas programadas**."
+    },
+    "alt:manus:app:openclaw.rev.good[0]": {
+      "h": "a0986c2dd412",
+      "t": "**Você pode fazer pedidos pelo celular.** Uma pessoa usou o OpenClaw para publicar o roteiro diário em um grupo do WhatsApp durante uma viagem."
+    },
+    "alt:manus:app:openclaw.rev.good[1]": {
+      "h": "09e77d01d451",
+      "t": "**Você pode editar a memória dele.** Uma pessoa guarda as anotações do OpenClaw em arquivos que pode ler, alterar e acompanhar ao longo do tempo."
+    },
+    "alt:manus:app:openclaw.rev.good[2]": {
+      "h": "e60adcfb76dd",
+      "t": "**Pequenas tarefas podem custar muito pouco.** Uma pessoa gastou cerca de $10 para configurar o dela. Agora, ele cuida das listas de tarefas e ensina palavras em chinês por cerca de 25 centavos por semana, usando um modelo de baixo custo."
+    },
+    "alt:manus:app:openclaw.rev.bad[0]": {
+      "h": "8c87df1ebf5a",
+      "t": "**Os custos com modelos podem subir rápido.** A primeira tentativa de uma pessoa com um modelo de ponta custou cerca de $500. Defina um limite de gastos antes."
+    },
+    "alt:manus:app:openclaw.rev.bad[1]": {
+      "h": "333429f9f846",
+      "t": "**Confira as permissões antes de começar.** O guia do OpenClaw diz que até a opção “Ask me” permite que ele altere arquivos na pasta de trabalho."
+    },
+    "alt:manus:app:openclaw.rev.bad[2]": {
+      "h": "95b76e63fe87",
+      "t": "**Tarefas grandes podem dar errado.** Uma pessoa que desistiu diz que ele teve dificuldades com trabalho real e exigiu ajustes demais; outra diz que ele se confundiu com as próprias tarefas programadas."
+    },
+    "alt:manus:app:openclaw.rev.q[0].text": {
+      "h": "925ec93ae9ad",
+      "t": "Ele publicou um roteiro diário para todo mundo no nosso grupo do WhatsApp e cuidou de todo o \"trabalho chato\" que eu odeio fazer como a pessoa que organiza a viagem do \"grupo de amigos\"."
+    },
+    "alt:manus:app:openclaw.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:manus:app:openclaw.rev.q[1].text": {
+      "h": "a91a7a94e5c6",
+      "t": "Usei o OpenClaw uma vez para uma pesquisa de mercado personalizada. Funcionou perfeitamente."
+    },
+    "alt:manus:app:openclaw.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:manus:app:openclaw.rev.q[2].text": {
+      "h": "e619becf9268",
+      "t": "bem, ainda quero usar, mas no primeiro dia em que testei openclaw + opus, me custou ~$500..."
+    },
+    "alt:manus:app:openclaw.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:manus:app:openclaw.rev.qa[0].q": {
+      "h": "27419b8e5105",
+      "t": "Dá para acompanhar quanto custa o OpenClaw?"
+    },
+    "alt:manus:app:openclaw.rev.qa[0].a": {
+      "h": "5b1ecd4e51b3",
+      "t": "**Mais ou menos.** Ele pode mostrar uma estimativa de custo abaixo de cada resposta quando sabe o preço do modelo. É uma referência, não a sua conta. Em um plano que você já paga, geralmente só aparece o uso de tokens."
+    },
+    "alt:manus:app:openclaw.rev.qa[0].sources[0]": {
+      "h": "b618dc1965b0",
+      "t": "OpenClaw sobre custos"
+    },
+    "alt:manus:app:openclaw.rev.qa[1].q": {
+      "h": "5a2836927c43",
+      "t": "O OpenClaw funciona com um modelo no seu próprio computador?"
+    },
+    "alt:manus:app:openclaw.rev.qa[1].a": {
+      "h": "513830c0aed6",
+      "t": "**Sim, mas um modelo pequeno pode decepcionar.** Você precisa de 8 GB de memória para o menor modelo que ele sugere, e de mais para modelos melhores. Um modelo que responde a uma pergunta rápida ainda pode falhar em uma tarefa de verdade, então teste uma tarefa sua antes de confiar nele."
+    },
+    "alt:manus:app:openclaw.rev.qa[1].sources[0]": {
+      "h": "d0a93d84d60a",
+      "t": "OpenClaw sobre modelos locais"
+    },
+    "alt:manus:app:openclaw.rev.qa[2].q": {
+      "h": "93b87d6bc5dc",
+      "t": "Uma atualização pode estragar sua configuração?"
+    },
+    "alt:manus:app:openclaw.rev.qa[2].a": {
+      "h": "384aeac4a565",
+      "t": "**Pode, então faça um backup antes.** O OpenClaw tem um comando para isso. Se a nova versão não iniciar, ele restaura a antiga automaticamente, mas isso não desfaz as alterações que a atualização já fez nos seus dados."
+    },
+    "alt:manus:app:openclaw.rev.qa[2].sources[0]": {
+      "h": "fe96c4a3027b",
+      "t": "OpenClaw sobre atualizações"
+    },
+    "alt:manus:out:hermes-agent.action": {
+      "h": "080d95c612d3",
+      "t": "Visite o Hermes Agent"
+    },
+    "alt:manus:compat.heading": {
+      "h": "6336045ed17f",
+      "t": "Dá para levar sua configuração e seus slides com você?"
+    },
+    "alt:manus:compat.body": {
+      "h": "2c59ef8965e9",
+      "t": "**Comece com uma tarefa pequena em um modelo barato ou local** e confira a cobrança do provedor antes de agendar qualquer coisa."
+    },
+    "alt:manus:compat.evidence": {
+      "h": "db6ff49a2110",
+      "t": "Hermes Agent sobre importar outros agentes"
+    },
+    "alt:manus:compat.table.takeaway": {
+      "h": "bad8a2736b48",
+      "t": "Guarde suas próprias cópias e **use assistentes executados por você em uma máquina que fique ligada**."
+    },
+    "alt:manus:compat.table.caption": {
+      "h": "9088ed47d731",
+      "t": "Esses assistentes trabalham nas tarefas, então não há um arquivo de projeto compartilhado para editar e devolver."
+    },
+    "alt:manus:compat.table.col[0]": {
+      "h": "3c7bbb78bccf",
+      "t": "Configuração do OpenClaw"
+    },
+    "alt:manus:compat.table.col[1]": {
+      "h": "ad1996793541",
+      "t": "Continua funcionando com o laptop fechado"
+    },
+    "alt:manus:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "alt:manus:compat.table.row[0].c[0]": {
+      "h": "cf64f0f86af9",
+      "t": "Importações com prévia (segundo os criadores)"
+    },
+    "alt:manus:compat.table.row[0].c[1]": {
+      "h": "6fdec4085494",
+      "t": "Somente em uma máquina que fique ligada"
+    },
+    "alt:manus:compat.table.row[0].c[2]": {
+      "h": "2bb3a991f559",
+      "t": "As chaves e os tokens de bot só são transferidos se você escolher. Os agendamentos e as tarefas de chat param quando a máquina host entra em suspensão."
+    },
+    "alt:manus:compat.table.row[1].c[0]": {
+      "h": "1f3665534e93",
+      "t": "Configuração própria"
+    },
+    "alt:manus:compat.table.row[1].c[1]": {
+      "h": "6fdec4085494",
+      "t": "Somente em uma máquina que fique ligada"
+    },
+    "alt:manus:compat.table.row[1].c[2]": {
+      "h": "eed0b118d041",
+      "t": "A versão completa se conecta a apps de chat e permite agendamentos; a versão Agent-Native não inclui esses recursos."
+    },
+    "cmp:manus:gridIntro": {
+      "h": "14d91b7a0155",
+      "t": "O Manus pode pesquisar um assunto, transformar os resultados em slides ou em um site e hospedar o trabalho pronto. O OpenClaw e o Hermes Agent podem criar os arquivos, mas você termina o layout em outro editor. Os dois podem usar um modelo no seu próprio computador.\n\n**Para receber um relatório no chat todas as manhãs**, você precisa de um computador que fique ligado e do Hermes Agent dos próprios criadores ou da versão completa do OpenClaw. A versão do OpenClaw instalada pelo Agent-Native funciona quando solicitada e não inclui agendamentos nem apps de chat."
+    },
+    "cmp:manus:takeaway": {
+      "h": "c21931ed93c7",
+      "t": "**Troque primeiro para o Hermes Agent** se quiser instalar por conta própria e já ter agendamentos e apps de chat, usar um modelo no seu próprio computador ou importar uma configuração existente do OpenClaw.\n\n**Troque para o OpenClaw** se você se sente à vontade para configurar software, quer automatizar tarefas pequenas e recorrentes gastando pouco ou precisa manter o modelo e os arquivos no seu próprio computador. A versão do Agent-Native é mais simples e vem com agendamentos e apps de chat desativados.\n\n**Continue com o Manus** se quiser relatórios, slides ou sites bem-acabados sem configuração, ou tarefas que continuem depois que você fechar o laptop.\n\nSe o seu principal problema é ficar sem créditos, experimente a mesma tarefa no Hermes Agent ou no OpenClaw com um modelo barato ou local antes de cancelar."
+    },
+    "cmp:manus:method": {
+      "h": "28aceda4f38c",
+      "t": "O 9to5Mac noticiou o lançamento do Manus para desktop em 17 de março de 2026. O Homebrew registrou atualizações de maio a novembro. Não conseguimos verificar outros quatro meses, então deixamos Desenvolvimento sem nota.\n\nConferimos recursos e preços nas páginas dos próprios criadores e verificamos as configurações da versão Agent-Native no código público. As informações sobre o Hermes Agent vêm da documentação e do código publicados pelos criadores, que consultamos. Fizemos uma tarefa no app, mas não testamos os recursos da tabela. As imagens do Manus e do OpenClaw vêm dos próprios criadores. Tiramos as duas imagens do Hermes Agent em 24 de dezembro de 2026, com a versão 1.1.0, em dois Macs. Para o resumo, usamos o modelo hospedado gratuito dos criadores, sem uma conta. Foram necessárias três solicitações porque esquecemos de anexar a pasta de arquivos às duas primeiras. Um arquivo nessa pasta descrevia o resumo que queríamos, então o exemplo não mostra como o Hermes Agent funciona sem essa ajuda.\n\nNota de recursos. O Manus recebeu 11 de 12 pontos, sem ponto na linha que não conseguimos confirmar. O Hermes Agent recebeu 11, e o OpenClaw, 10. O OpenClaw recebe metade dos pontos em agendamentos e apps de chat porque a versão que oferecemos desativa os dois. O Hermes Agent recebe metade dos pontos por continuar trabalhando com o laptop fechado e por permitir editar slides e sites, pois precisa de uma máquina ligada e não tem editor visual de slides.\n\nFeedback dos usuários. Contamos 74 relatos sobre o Manus, 50 sobre o OpenClaw e 138 sobre o Hermes Agent. Mostramos comentários selecionados sobre o Manus e o OpenClaw.\n\nO OpenClaw publicou uma versão em cada um dos últimos 12 meses completos. O Hermes Agent publicou versões estáveis todos os meses de março a novembro de 2026.\n\nClaude preparou este guia, GPT o editou, e Gemini e Muse ajudaram a organizar os relatos dos usuários. Seus criadores, Anthropic, OpenAI, Google e Meta, oferecem assistentes de IA que concorrem com Manus, OpenClaw e Hermes Agent."
+    },
+    "cmp:manus:row:research-many.note": {
+      "h": "4fa58df26916",
+      "t": "Os três dividem tarefas grandes entre assistentes."
+    },
+    "cmp:manus:row:local-files.note": {
+      "h": "8460bac1f4ab",
+      "t": "O Manus precisa do app para desktop para isso. O Hermes Agent pode agir no computador em que o app para desktop está aberto."
+    },
+    "cmp:manus:row:signed-in-sites.note": {
+      "h": "97ac5fdcb00a",
+      "t": "O Manus usa uma extensão de navegador e pede sua aprovação para cada sessão. O OpenClaw pode usar seu próprio Chrome de duas maneiras, e só uma delas pede aprovação antes. O Hermes Agent pode usar uma cópia gerenciada do seu perfil real, incluindo seus logins, somente se você autorizar."
+    },
+    "cmp:manus:row:slides-websites.note": {
+      "h": "faae4cf9a551",
+      "t": "O OpenClaw e o Hermes Agent podem criar os arquivos, mas nenhum dos dois tem um editor visual para eles."
+    },
+    "cmp:manus:row:schedules.note": {
+      "h": "ae4072a33862",
+      "t": "O plano gratuito do Manus permite dois agendamentos. O OpenClaw do próprio site pode executar tarefas agendadas. A versão do Agent-Native vem com agendamentos desativados. O Hermes Agent agenda tarefas automaticamente nos horários que você definir."
+    },
+    "cmp:manus:row:chat-apps.note": {
+      "h": "6201cf6b4840",
+      "t": "O Manus recebe solicitações pelo Telegram, Slack e e-mail. O OpenClaw do próprio site pode receber solicitações por apps de chat. A versão do OpenClaw do Agent-Native vem com apps de chat desativados. O Hermes Agent recebe solicitações pelo Telegram, Discord, Slack, WhatsApp, Signal e e-mail."
+    },
+    "cmp:manus:row:laptop-closed.note": {
+      "h": "28fd08c18ab8",
+      "t": "O OpenClaw e o Hermes Agent precisam de uma máquina que fique ligada. Execute qualquer um deles em um servidor ou em outro computador."
+    },
+    "cmp:manus:row:separate-browser.note": {
+      "h": "c9453bcf118e",
+      "t": "O Manus navega no computador em nuvem dele. O OpenClaw usa o próprio perfil de navegador. Por padrão, o Hermes Agent inicia o próprio Chromium."
+    },
+    "cmp:manus:row:skills.note": {
+      "h": "986e79d853e5",
+      "t": "O Manus e o OpenClaw salvam skills no mesmo formato aberto, e o Hermes Agent segue o mesmo padrão aberto de skills. Uma skill que dependa de uma ferramenta do Manus precisa ser editada."
+    },
+    "cmp:manus:row:mcp.note": {
+      "h": "365484799462",
+      "t": "Os três podem se conectar a ferramentas externas pelo MCP, um padrão compartilhado para isso."
+    },
+    "cmp:manus:row:other-models.note": {
+      "h": "99d4f0ba71b7",
+      "t": "No Manus, você adiciona sua própria chave de desenvolvedor, que está em beta. No Hermes Agent, você troca de modelos e provedores com um único comando."
+    },
+    "cmp:manus:row:local-model.note": {
+      "h": "82f779583e6f",
+      "t": "O Manus funciona na nuvem. Não conseguimos confirmar se ele pode usar um modelo no seu próprio computador."
+    },
+    "cmp:manus:fb[0].love": {
+      "h": "921313c7f15e",
+      "t": "Explorar ideias e criar relatórios. Uma pessoa usou o app para isso “por meses”."
+    },
+    "cmp:manus:fb[0].miss": {
+      "h": "afda06865f21",
+      "t": "Um preço mais baixo. Uma pessoa diz que “acaba ficando caro”."
+    },
+    "cmp:manus:fb[0].q[0].text": {
+      "h": "7a3a4301c4aa",
+      "t": "usou por meses para explorar ideias e criar relatórios"
+    },
+    "cmp:manus:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:fb[0].q[1].text": {
+      "h": "d2e17031e4ae",
+      "t": "É claro que o Manus tem uma camada em volta disso com um sistema de tokens, mas acaba ficando caro"
+    },
+    "cmp:manus:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:fb[1].love": {
+      "h": "04817b7a3843",
+      "t": "Tarefas pequenas do dia a dia e uma memória que controlam. Uma pessoa usa o app para listas de tarefas e vocabulário em chinês e diz que “agora ele usa cerca de 25¢ por semana”.\n\nOutra pessoa o mantém em um MacBook antigo para fazer resumos semanais e gosta de poder “mandar uma mensagem do celular e ele fazer algo provavelmente produtivo”."
+    },
+    "cmp:manus:fb[1].miss": {
+      "h": "763de9dd0200",
+      "t": "Confiabilidade e cautela. Uma pessoa que desistiu dele e do Hermes, um agente parecido, diz que “parece desmoronar quando você pede qualquer trabalho de verdade”.\n\nSobre o primeiro dia usando um modelo caro, outra pessoa diz: “me custou ~$500”."
+    },
+    "cmp:manus:fb[1].q[0].text": {
+      "h": "4107fe4e7e36",
+      "t": "agora ele usa cerca de 25¢ por semana"
+    },
+    "cmp:manus:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:fb[1].q[1].text": {
+      "h": "decfa811fd28",
+      "t": "mandar uma mensagem do celular e ele fazer algo provavelmente produtivo"
+    },
+    "cmp:manus:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:fb[1].q[2].text": {
+      "h": "2e3462a3fd6c",
+      "t": "parece desmoronar quando você pede qualquer trabalho de verdade"
+    },
+    "cmp:manus:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:fb[1].q[3].text": {
+      "h": "29eb125bf29a",
+      "t": "me custou ~$500"
+    },
+    "cmp:manus:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:qa[0][0]": {
+      "h": "6971de0f5613",
+      "t": "O OpenClaw é mesmo gratuito?"
+    },
+    "cmp:manus:qa[0][1]": {
+      "h": "02bd1e07dd14",
+      "t": "O app é gratuito. Um modelo hospedado pode cobrar pelo uso. Ao executar um modelo no seu próprio computador, você evita essa cobrança."
+    },
+    "cmp:manus:qa[0][2]": {
+      "h": "94c548706ca2",
+      "t": "Documentação do OpenClaw"
+    },
+    "cmp:manus:qa[1][0]": {
+      "h": "b347f550498e",
+      "t": "É seguro dar acesso ao meu e-mail para o OpenClaw?"
+    },
+    "cmp:manus:qa[1][1]": {
+      "h": "534cab9beb0e",
+      "t": "Tenha cuidado. Uma página da web ou uma mensagem pode conter instruções feitas para enganar uma IA. Comece com uma conta separada, sem nada importante, e não permita que ela faça pagamentos."
+    },
+    "cmp:manus:qa[1][2]": {
+      "h": "6acd1f1ad09b",
+      "t": "Segurança do OpenClaw"
+    },
+    "cmp:manus:qa[2][0]": {
+      "h": "649012565e28",
+      "t": "É seguro dar ao Hermes Agent acesso ao meu computador?"
+    },
+    "cmp:manus:qa[2][1]": {
+      "h": "8af066532828",
+      "t": "O Hermes Agent pode executar comandos e editar arquivos. Uma página ou mensagem pode enganá-lo e levá-lo a fazer algo que você não pediu. Mantenha as aprovações de comandos ativadas e limite o acesso aos arquivos necessários para a tarefa."
+    },
+    "cmp:manus:qa[2][2]": {
+      "h": "97141e35a878",
+      "t": "Segurança no Hermes Agent"
+    },
+    "cmp:manus:qa[3][0]": {
+      "h": "bce9cddd609c",
+      "t": "O OpenClaw funciona enquanto meu laptop está em modo de repouso?"
+    },
+    "cmp:manus:qa[3][1]": {
+      "h": "5f974c6bdee1",
+      "t": "Não nesse laptop. Execute-o em um computador ou servidor que fique ligado."
+    },
+    "cmp:manus:qa[3][2]": {
+      "h": "624a8a419ac1",
+      "t": "Como executar o OpenClaw em outra máquina"
+    },
+    "cmp:manus:qa[4][0]": {
+      "h": "3ef16a4d9442",
+      "t": "O OpenClaw usa meus logins do Chrome?"
+    },
+    "cmp:manus:qa[4][1]": {
+      "h": "7867be307a3b",
+      "t": "Só se você escolher. Por padrão, ele usa um navegador separado. Se você conectar seu Chrome pela extensão, ele não pedirá confirmação a cada vez."
+    },
+    "cmp:manus:qa[4][2]": {
+      "h": "fb15251283c6",
+      "t": "Perfis de navegador do OpenClaw"
+    },
+    "cmp:manus:qa[5][0]": {
+      "h": "e5f2fdf49a1e",
+      "t": "O Manus ainda pertence à Meta?"
+    },
+    "cmp:manus:qa[5][1]": {
+      "h": "6a44a605a4a9",
+      "t": "Não. Em 1º de setembro de 2026, o Manus confirmou que voltou a ser uma empresa independente."
+    },
+    "cmp:manus:qa[5][2]": {
+      "h": "3d9552bea55a",
+      "t": "Anúncio do Manus"
+    },
+    "cmp:manus:qa[6][0]": {
+      "h": "2803c98d3f6e",
+      "t": "É possível levar seu trabalho?"
+    },
+    "cmp:manus:qa[6][1]": {
+      "h": "d7501a17ef0c",
+      "t": "Arquivos concluídos, sim. Baixe seus relatórios, slides e notas de referência do Manus e coloque-os na pasta usada pelo novo assistente. **Skills são o que é mais fácil de transferir**, porque Manus, OpenClaw e Hermes Agent seguem o mesmo formato aberto de skills, embora uma skill que dependa de uma ferramenta do Manus precise ser editada. Agendamentos, contas conectadas e tarefas anteriores precisam ser configurados novamente."
+    },
+    "cmp:manus:qa[6][2]": {
+      "h": "ca79eeab946e",
+      "t": "Skills no OpenClaw"
+    },
+    "gr:alternatives/manus:Manus:Compatibility.s": {
+      "h": "81cd52d8fc8c",
+      "t": "Não testamos como tarefas anteriores, instruções e configurações são transferidas entre esses assistentes."
+    },
+    "gr:alternatives/manus:Manus:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/manus:Manus:Development.s": {
+      "h": "76616b6aff40",
+      "t": "O 9to5Mac noticiou o lançamento para desktop em março, e o Homebrew lista atualizações de maio a novembro. Não conseguimos verificar os outros quatro meses."
+    },
+    "gr:alternatives/manus:Manus:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sem registro público"
+    },
+    "gr:alternatives/manus:Manus:Performance.s": {
+      "h": "0c259b1045f5",
+      "t": "O Manus funciona na nuvem, enquanto o OpenClaw é executado em um computador escolhido por você, usando um modelo fornecido por você. Por isso, uma medição de tempo refletiria o computador e o modelo, não o aplicativo."
+    },
+    "gr:alternatives/manus:Manus:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não é possível testar"
+    },
+    "gr:alternatives/manus:OpenClaw:Compatibility.s": {
+      "h": "47af779912ed",
+      "t": "O OpenClaw só importa sessões anteriores de outra instalação do OpenClaw por meio do gateway em execução. Por isso, não conseguimos testar a transferência de conversas sobre receitas nesta rodada."
+    },
+    "gr:alternatives/manus:OpenClaw:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/manus:OpenClaw:Performance.s": {
+      "h": "0c259b1045f5",
+      "t": "O Manus funciona na nuvem, enquanto o OpenClaw é executado em um computador escolhido por você, usando um modelo fornecido por você. Por isso, uma medição de tempo refletiria o computador e o modelo, não o aplicativo."
+    },
+    "gr:alternatives/manus:OpenClaw:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não é possível testar"
+    },
+    "gr:alternatives/manus:Hermes Agent:Compatibility.s": {
+      "h": "1af6adff0803",
+      "t": "O Hermes Agent só importa sessões anteriores do Claude Code ou do Codex. Por isso, não conseguimos testar a transferência de conversas sobre receitas para ele."
+    },
+    "gr:alternatives/manus:Hermes Agent:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/manus:Hermes Agent:Performance.s": {
+      "h": "b99d0ea80cb5",
+      "t": "O Manus e o Hermes Agent podem seguir etapas diferentes a cada vez que realizam uma tarefa, e o tempo que levam também depende do modelo de IA usado."
+    },
+    "gr:alternatives/manus:Hermes Agent:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    }
+  }
+}

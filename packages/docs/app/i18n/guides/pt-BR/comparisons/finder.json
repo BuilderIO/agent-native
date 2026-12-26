@@ -121,14 +121,22 @@
       "t": "RustyFiles, olhando dentro de um ZIP sem descompactá-lo"
     },
     "alt:finder:app:rustyfiles.slides[2].alt": {
-      "h": "7dd16a640e21",
-      "t": "RustyFiles, conferindo novos nomes antes de mudá-los"
+      "h": "7a7fb652d280",
+      "t": "Navegação no RustyFiles 1.3.3 dentro de um arquivo FieldKit.zip fictício, sem extraí-lo. A gravação está acelerada."
+    },
+    "alt:finder:app:rustyfiles.slides[2].clip.alt": {
+      "h": "7a7fb652d280",
+      "t": "Navegação no RustyFiles 1.3.3 dentro de um arquivo FieldKit.zip fictício, sem extraí-lo. A gravação está acelerada."
     },
     "alt:finder:app:rustyfiles.slides[3].alt": {
-      "h": "8d53c2209c61",
-      "t": "RustyFiles, o que ocupa mais espaço em uma pasta"
+      "h": "7dd16a640e21",
+      "t": "RustyFiles, conferindo os novos nomes antes de alterá-los"
     },
     "alt:finder:app:rustyfiles.slides[4].alt": {
+      "h": "8d53c2209c61",
+      "t": "RustyFiles, mostrando o que ocupa mais espaço em uma pasta"
+    },
+    "alt:finder:app:rustyfiles.slides[5].alt": {
       "h": "1c4e2a0bb076",
       "t": "RustyFiles mostrando fotos da NASA como miniaturas"
     },
@@ -153,8 +161,8 @@
       "t": "**Seus ZIPs deixam arquivos vinculados de fora, e não vimos nenhuma mensagem.** Esses links apontam para outros arquivos ou pastas. Sem eles, um app ou um projeto de código pode parar de funcionar."
     },
     "alt:finder:app:rustyfiles.rev.bad[1]": {
-      "h": "9cafa59310fa",
-      "t": "**Confira o destino depois de mover.** Arrastar funcionou no nosso Mac. Você também pode copiar arquivos para o outro painel pelo menu."
+      "h": "084eb721fe84",
+      "t": "**Confira o destino depois de mover os arquivos.** Arrastar funcionou nos nossos testes. Você também pode copiar arquivos para o outro painel pelo menu."
     },
     "alt:finder:app:rustyfiles.rev.bad[2]": {
       "h": "6af4e50ac137",
@@ -249,16 +257,20 @@
       "t": "**Você pode navegar em um ZIP antes de descompactá-lo.** O muCommander abre um ZIP como uma pasta, e também pode criar um ZIP a partir dos arquivos que você marca."
     },
     "alt:finder:app:mucommander.rev.bad[0]": {
-      "h": "0bd4999c4c25",
-      "t": "**A barra de espaço marca o arquivo em vez de visualizá-lo.** A lista de atalhos do muCommander dá Espaço para marcar um arquivo e F3 para seu visualizador."
+      "h": "cab60aacb249",
+      "t": "**As cópias de arquivos pararam no meio nos nossos testes.** Não sabemos por quê, então não demos uma nota."
     },
     "alt:finder:app:mucommander.rev.bad[1]": {
-      "h": "9f9be7d6cb50",
-      "t": "**Você define etiquetas coloridas no Finder.** O código do muCommander mostra que ele pode copiar etiquetas coloridas existentes do Mac, mas você ainda as define no Finder."
+      "h": "0bd4999c4c25",
+      "t": "**A barra de espaço marca o arquivo em vez de mostrar uma prévia.** A lista de atalhos do muCommander atribui Espaço a marcar um arquivo e F3 ao visualizador."
     },
     "alt:finder:app:mucommander.rev.bad[2]": {
+      "h": "9f9be7d6cb50",
+      "t": "**Você define as etiquetas de cor no Finder.** O código do muCommander mostra que ele pode copiar etiquetas de cor existentes do Mac, mas você ainda precisa defini-las no Finder."
+    },
+    "alt:finder:app:mucommander.rev.bad[3]": {
       "h": "cc8712ab5b14",
-      "t": "**Ele tem uma árvore de pastas, não colunas do Finder.** A árvore mostra sua hierarquia de pastas ao lado da lista."
+      "t": "**Ele tem uma árvore de pastas, não as colunas do Finder.** A árvore mostra a hierarquia de pastas ao lado da lista."
     },
     "alt:finder:app:mucommander.rev.qa[0].q": {
       "h": "b614a9392a78",
@@ -312,46 +324,6 @@
       "h": "5c1edfd0340e",
       "t": "Fotos do RustyFiles: NASA. Cosmic Cliffs: NASA, ESA, CSA e STScI"
     },
-    "orig:finder:plans": {
-      "h": "f55277071a8e",
-      "t": "O Finder vem com todo Mac. Não há nada para comprar."
-    },
-    "orig:finder:guideLink": {
-      "h": "996c61a205da",
-      "t": "Melhores alternativas ao Finder"
-    },
-    "orig:finder:win.alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder na visão em lista com Sample1 e cópia de Sample1 na pasta Run1"
-    },
-    "orig:finder:slides[0].alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder na visão em lista com Sample1 e cópia de Sample1 na pasta Run1"
-    },
-    "orig:finder:ch[0].fit": {
-      "h": "03ff28c4b748",
-      "t": "para um gerenciador de arquivos pago para Mac com dois painéis"
-    },
-    "orig:finder:perf.summary": {
-      "h": "953fea3c63f7",
-      "t": "Se você frequentemente comprime pastas grandes de arquivos comuns, o RustyFiles é a escolha clara: cerca de 3 segundos onde o Finder e o muCommander levaram mais de 20. Use outra ferramenta se o ZIP precisa manter arquivos vinculados ou programas funcionando. O Finder é o mais rápido para descompactar e fica só alguns segundos atrás do RustyFiles ao copiar. O muCommander levou cerca de 24 segundos para copiar a pasta, contra 13 do Finder. Levou cerca do dobro para descompactar. Testamos com uma pasta de 86.602 arquivos, então é aí que você sentiria."
-    },
-    "orig:finder:perf.scope": {
-      "h": "ea8021da0b41",
-      "t": "Cinco rodadas para Finder e RustyFiles, três para muCommander · 24 e 25 de dezembro de 2026"
-    },
-    "orig:finder:perf.method": {
-      "h": "3c64c0bf3341",
-      "t": "24 e 25 de dezembro de 2026 · Cronometramos o Finder no macOS 26.6.2 e o RustyFiles 1.3.0 em 24 de dezembro, cinco rodadas cada, e o muCommander 1.6.2 em 25 de dezembro, três rodadas, em Mac minis M4 com 10 núcleos e 16 GB de memória. Um script clicou nos controles. Medimos da soltura do mouse até o último arquivo escrito. Testamos o Finder e o RustyFiles em um Mac mini e o muCommander em outro do mesmo modelo, em dias consecutivos, todos com macOS 26.6.2. Mostramos os tempos do Finder sem uma nota. Quando repetimos o teste do Finder no segundo Mac, ele foi de 5 a 9% mais rápido em cada tarefa, mais que nosso limite de 5%. As outras duas notas ficariam iguais mesmo com uma diferença de 20%. Fizemos o ZIP para descompactar com o comando zip próprio do Mac. Para o muCommander, compactamos de novo, com o mesmo conteúdo e carimbos de data diferentes. A pasta é o código-fonte do Linux 6.12: 86.602 arquivos em 5.758 pastas, 1.48 GB. Essa pasta tem bem mais arquivos pequenos do que a maioria das pessoas transfere de uma vez. Para copiar, arrastamos para uma segunda imagem de disco vazia e cronometramos a partir de soltar a pasta. Para compactar, cronometramos a partir do comando Compactar do Finder, do Compactar para ZIP do RustyFiles ou do botão Empacotar do muCommander. Para descompactar, cronometramos a partir de Abrir do Finder, Extrair com inteligência do RustyFiles ou do botão Descompactar do muCommander. A cronometragem terminou na última escrita de arquivo. Preparar, mover pelos menus e conferir os arquivos finalizados não estão nos tempos. Nossas checagens de janela rodaram nos três testes, mas não registramos quanto tempo levaram. Repetimos a primeira descompactação para Finder e RustyFiles porque outros programas usaram quantidades diferentes de tempo de processador. O Finder foi primeiro nas rodadas 1, 3 e 5. Na rodada 1, durante a vez do Finder outros programas usaram 17.2% do Mac, e durante a vez do RustyFiles 4.0%. Os cinco tempos do RustyFiles para compactar variaram de 2.6 a 5.9 segundos. Não sabemos por quê. Nas rodadas 1 e 2, os dois apps também demoraram mais para descompactar do que nas rodadas seguintes. Para a primeira descompactação, usamos a repetição para os dois apps. Cada tempo mostrado é o do meio das rodadas aceitas."
-    },
-    "orig:finder:perf.limits": {
-      "h": "1558050f5249",
-      "t": "Conferimos nomes, tamanhos, conteúdos e marcas de executável. Não comparamos datas, outras permissões ou atributos estendidos. O Finder já estava rodando. O RustyFiles foi iniciado de novo em cada rodada, desconectado, com configurações padrão e sua verificação de atualização desligada. O tempo do Finder para descompactar inclui iniciar o Archive Utility. O RustyFiles precisa de mais uma etapa de menu para descompactar. Menus não contam para nenhum dos apps."
-    },
-    "orig:finder:perf.evidence": {
-      "h": "de8f07005af5",
-      "t": "Veja todas as cronometragens"
-    },
     "cmp:finder:gridIntro": {
       "h": "fe3188815c8d",
       "t": "Os três cobrem o trabalho do dia a dia. **O RustyFiles é melhor para lidar com muitos arquivos de uma vez. O muCommander é melhor para mover arquivos entre duas pastas e conectar a um servidor. O Finder é mais bem conectado ao iCloud e ao resto do seu Mac.**"
@@ -361,8 +333,8 @@
       "t": "Qual é o melhor depende do que você faz com seus arquivos.\n\nFique com o Finder se ele faz o que você precisa, você vive no iCloud, ou seu Mac roda qualquer coisa anterior ao macOS 26.\n\nAdicione o RustyFiles se você organiza fotos, entrega projetos ou frequentemente trabalha entre duas pastas. **Adicione-o, não troque para ele.**\n\nAdicione o muCommander se você move arquivos entre pastas o dia todo ou se conecta a servidores. **Comparar duas pastas está incluído.** Ele não está em Apps & Mods.\n\nOlhe o ForkLift se você quer dois painéis de um app para Mac mais estabelecido e não se importa em pagar. Ele não está em Apps & Mods e não o avaliamos."
     },
     "cmp:finder:method": {
-      "h": "7083770095df",
-      "t": "Removemos a nota de Desenvolvimento do Finder porque as atualizações de segurança da Apple datam os lançamentos do macOS sem dizer quando o Finder mudou.\n\nÚltima atualização em dezembro de 2026. Usamos o guia e as páginas de suporte da Apple para os recursos do Finder. Também testamos quatro coisas nós mesmos no Finder 26.3 no macOS 26.3.1. Ativamos Calcular todos os tamanhos e ordenamos pastas por tamanho, e abrimos pastas aninhadas em colunas. Também demos uma etiqueta verde a um arquivo. A etiqueta Verde na barra lateral não mostrou nada de início e listou o arquivo depois que o copiamos para a área de trabalho. Na área de trabalho, visualizamos um arquivo e o movemos para uma nova pasta, mas não reorganizamos ícones. Em 24 de dezembro de 2026, no Finder 27.3, movemos um arquivo para a Lixeira e encontramos outro pelo nome e por uma palavra dentro dele. Também digitamos o endereço de um servidor em Conectar ao servidor, mas não conectamos. Os comentários sobre a visão em colunas vêm de usuários de Mac. As respostas do RustyFiles vêm de sua documentação, código público e relatórios de erro abertos, e do uso da versão 1.3.3 em um Mac. O Agent-Native instala a 1.3.0. Conferimos seu código e documentação para os recursos da tabela. O RustyFiles 1.3.3 pula arquivos vinculados ao criar um ZIP, como seu código público mostra. A versão do Agent-Native, 1.3.0, tem o mesmo código. O relatório de erro aberto sobre ZIPs e arquivos pulados é o problema 4021 na página do RustyFiles no GitHub. Uma nota precisa de pelo menos 40 relatos no total, e relatórios de erro não contam. Os relatos incluem versões antigas. A imagem do Finder vem de um teste anterior de cópia de pasta no Finder 26.4. As fotografias nas imagens do RustyFiles são da NASA. Para o muCommander, lemos seu site e o código-fonte da versão 1.6.2. Abrimos a versão 1.6.2 em 24 de dezembro de 2026 só para tirar suas duas imagens. Nelas marcamos arquivos e abrimos um ZIP, mas não testamos seus outros recursos. Algumas datas em suas listas de arquivos são inventadas.\n\nTambém copiamos e compactamos quatro arquivos pequenos com cada app, e descompactamos um ZIP deles feito com o comando zip próprio do macOS. O RustyFiles perdeu um link e a marca que torna um arquivo executável, tanto ao criar um ZIP quanto ao descompactar um. Ao descompactar, ele também renomeou aux.c para aux_.c. O Finder manteve tudo. Ao copiar, os dois apps mantiveram tudo. É por isso que removemos links, marcas de executável e três arquivos da pasta de teste, para os dois apps. Com a pasta original, o RustyFiles teria falhado na nossa checagem. Esta checagem separada não contou para as notas de velocidade.\n\nAs janelas de teste do Finder estavam na visão em lista, as do RustyFiles em sua visão padrão própria. O Finder mostra brevemente uma janelinha própria quando abre um arquivo. Achamos que é o efeito de abertura. Não pode mudar um tempo. Os dois ZIPs diferem um pouco em tamanho: 300.1 MB do Finder e 296.7 MB do RustyFiles. Desligamos as atualizações automáticas nas próprias configurações do Mac, mas o gerenciamento da empresa de locação mantém verificações e downloads de atualização ligados. O registro do macOS não mostra verificação nem download de atualização durante as rodadas cronometradas.\n\nEste é um segundo teste, completamente novo. O primeiro parou em 24 de dezembro depois de duas rodadas completas e não tem nota. Nosso script descartou sua terceira rodada três vezes e depois parou pela própria regra: duas vezes porque a janela de progresso do Finder tinha uma largura que a rodada de prática não tinha mostrado, e uma vez porque a quantidade de outro trabalho no Mac diferia demais entre os dois apps. Ninguém leu os tempos do primeiro teste, e não usamos nada dele.\n\nAntes do segundo teste mudamos dois limites, iguais para os dois apps. Uma janela de progresso agora pode ter qualquer largura até 600 por 220 pontos. E o DesktopServicesHelper, o programa que o macOS usa para copiar arquivos para o Finder, não conta mais como outro trabalho. Nossas regras sempre o contaram como trabalho próprio do Finder, mas nosso script o procurou em um caminho errado. Foi nosso erro.\n\nEncontramos isso em uma rodada de prática sem cronometragem. Lá o helper usou 12.2% de todo o Mac durante a cópia do Finder e quase nada antes e depois. Mesmo com o helper contado, a diferença entre os dois apps nessa cópia era de 6.7 pontos, abaixo do nosso limite de 10. Nas rodadas cronometradas o helper usou de 12.6 a 16.0% durante as cópias do Finder.\n\nDuas checagens são mais rigorosas do que no primeiro teste. Se o macOS corrige seu relógio durante uma tarefa, todas as leituras de relógio ao redor do fim precisam concordar dentro de 10 milissegundos. E antes da checagem de estabilidade, precisam existir dez minutos seguidos sem atividade de atualização da Apple. Ambas só podem parar um teste, nunca salvá-lo.\n\nAntes do primeiro teste, várias tentativas neste Mac pararam antes que qualquer rodada fosse cronometrada: por falhas no nosso próprio script, por uma pergunta do macOS de outro trabalho que ainda estava aberta, por um horário que nossa própria nota tinha deixado longo demais, e uma vez em nossa checagem de estabilidade, porque o macOS estava ocupado com atividade de atualização da Apple."
+      "h": "e3e3c7282269",
+      "t": "Removemos a nota de Desenvolvimento do Finder porque as atualizações de segurança da Apple informam as datas das versões do macOS, mas não dizem quando o Finder mudou.\n\nÚltima atualização: dezembro de 2026. Usamos o guia e as páginas de suporte da Apple para conhecer os recursos do Finder. Também testamos quatro coisas no Finder 26.3, no macOS 26.3.1. Ativamos Calcular todos os tamanhos e ordenamos as pastas por tamanho, além de abrirmos pastas aninhadas em colunas. Também aplicamos uma etiqueta verde a um arquivo. A etiqueta Verde na barra lateral não mostrou nada no início e exibiu o arquivo depois que o copiamos para a mesa. Na mesa, mostramos uma prévia de um arquivo e o movemos para uma nova pasta, mas não reorganizamos os ícones. Em 24 de dezembro de 2026, no Finder 27.3, movemos um arquivo para o Lixo e encontramos outro pelo nome e por uma palavra dentro dele. Também digitamos o endereço de um servidor em Conectar ao Servidor, mas não nos conectamos. Os comentários sobre a visualização em colunas vêm de usuários de Mac. As informações sobre o RustyFiles vêm da documentação, do código-fonte público e dos relatos públicos de bugs, além do uso da versão 1.3.3 em um Mac. O Agent-Native instala a versão 1.3.0. Conferimos o código e a documentação dos recursos da tabela. O RustyFiles 1.3.3 ignora arquivos vinculados ao criar um ZIP, como mostra seu código público. A versão do Agent-Native, 1.3.0, tem o mesmo código. O relato de bug aberto sobre ZIPs e arquivos ignorados é o issue 4021 na página do RustyFiles no GitHub. Uma nota exige pelo menos 10 relatos no total, e relatos de bugs não contam. Os relatos incluem versões antigas. A imagem do Finder vem de um teste anterior de cópia de pasta no Finder 26.4. As fotos nas imagens do RustyFiles são da NASA. Para o muCommander, lemos o site e o código-fonte da versão 1.6.2. Abrimos a versão 1.6.2 em 24 de dezembro de 2026, apenas para tirar as duas imagens. Nelas, marcamos arquivos e abrimos um ZIP. Em 26 de dezembro, também tentamos copiar pastas, mas não conseguimos concluir o teste. Algumas datas nas listas de arquivos são inventadas.\n\nTambém copiamos e compactamos quatro arquivos pequenos com cada app e extraímos um ZIP deles criado com o próprio comando zip do macOS. O RustyFiles perdeu um link e a marca que torna um arquivo executável, tanto ao criar um ZIP quanto ao extrair um. Ao extrair, também renomeou aux.c para aux_.c. O Finder manteve tudo. Ao copiar, os dois apps mantiveram tudo. Por isso, removemos links, marcas de executável e três arquivos da pasta de teste dos dois apps. Com a pasta original, o RustyFiles teria falhado na nossa verificação. Essa verificação separada não contou para as notas de velocidade.\n\nAs janelas de teste do Finder estavam na visualização em lista; as do RustyFiles, na visualização padrão do próprio app. O Finder mostra brevemente uma pequena janela própria ao abrir um arquivo. Achamos que é o efeito de abertura. Isso não pode alterar um tempo. Os dois ZIPs têm tamanhos um pouco diferentes: 300.1 MB no Finder e 296.7 MB no RustyFiles. Desativamos as atualizações automáticas nos ajustes do próprio Mac, mas um programa de gerenciamento no Mac mantém as verificações e os downloads de atualizações ativados. O registro do macOS não mostra nenhuma verificação ou download de atualização durante as rodadas cronometradas.\n\nEste é um segundo teste completamente novo. O primeiro foi interrompido em 24 de dezembro, depois de duas rodadas completas, e não tem nota. Nosso script descartou a terceira rodada três vezes e depois parou, conforme sua própria regra: duas vezes porque a janela de progresso do Finder tinha uma largura que não apareceu na rodada de prática e uma vez porque a quantidade de outras tarefas no Mac diferiu demais entre os dois apps. Ninguém leu os tempos do primeiro teste, e não usamos nada dele.\n\nAntes do segundo teste, alteramos dois limites, iguais para os dois apps. Agora, uma janela de progresso pode ter qualquer largura de até 600 por 220 pontos. Além disso, o DesktopServicesHelper, programa que o macOS usa para copiar arquivos para o Finder, não conta mais como outra tarefa. Nossas regras sempre o consideraram parte do trabalho do Finder, mas nosso script o procurava em um caminho errado. O erro foi nosso.\n\nEncontramos o problema em uma rodada de prática sem cronometragem. Nela, o auxiliar usou 12.2% de todo o Mac durante a cópia do Finder e quase nada antes e depois. Mesmo contando o auxiliar, a diferença entre os dois apps nessa cópia foi de 6.7 pontos, abaixo do nosso limite de 10. Nas rodadas cronometradas, o auxiliar usou de 12.6 a 16.0% durante as cópias do Finder.\n\nDuas verificações são mais rigorosas que no primeiro teste. Se o macOS corrigir o relógio durante uma tarefa, todas as leituras do relógio perto do fim precisam concordar dentro de 10 milissegundos. E, antes da verificação de estabilidade, precisam passar dez minutos seguidos sem atividade de atualização da Apple. Ambas só podem interromper um teste, nunca salvá-lo.\n\nAntes do primeiro teste, várias tentativas de prática foram interrompidas antes de qualquer rodada cronometrada, inclusive uma vez quando o macOS estava ocupado com atividade de atualização da Apple, que nossa verificação de estabilidade trata como motivo para parar. Essas tentativas não geraram tempos."
     },
     "cmp:finder:row:copy-move-delete.note": {
       "h": "4d47e47b7a8c",
@@ -489,12 +461,12 @@
       "t": "GitHub, 2026, no Windows 11"
     },
     "cmp:finder:trial.summary": {
-      "h": "953fea3c63f7",
-      "t": "Se você frequentemente comprime pastas grandes de arquivos comuns, o RustyFiles é a escolha clara: cerca de 3 segundos onde o Finder e o muCommander levaram mais de 20. Use outra ferramenta se o ZIP precisa manter arquivos vinculados ou programas funcionando. O Finder é o mais rápido para descompactar e fica só alguns segundos atrás do RustyFiles ao copiar. O muCommander levou cerca de 24 segundos para copiar a pasta, contra 13 do Finder. Levou cerca do dobro para descompactar. Testamos com uma pasta de 86.602 arquivos, então é aí que você sentiria."
+      "h": "a4a82cac0ab3",
+      "t": "Se você costuma compactar pastas grandes com arquivos comuns, o RustyFiles é a escolha certa: cerca de 3 segundos, enquanto Finder e muCommander levaram mais de 20. **Use outra ferramenta se o ZIP precisar manter arquivos vinculados ou programas funcionando.** O Finder é o mais rápido para extrair e fica apenas alguns segundos atrás do RustyFiles na cópia. O muCommander levou cerca de 24 segundos para copiar a pasta, contra 13 do Finder. Também levou cerca do dobro do tempo para extrair. Testamos com uma pasta de 86,602 arquivos, então é nesse tipo de tarefa que você notaria a diferença."
     },
     "cmp:finder:trial.method": {
-      "h": "2cfd82f4c545",
-      "t": "24 e 25 de dezembro de 2026 · Cronometramos o Finder no macOS 26.6.2 e o RustyFiles 1.3.0 em 24 de dezembro, cinco rodadas cada, e o muCommander 1.6.2 em 25 de dezembro, três rodadas, em Mac minis M4 com 10 núcleos e 16 GB de memória. Um script clicou nos controles. Medimos da soltura do mouse até o último arquivo escrito. Testamos o Finder e o RustyFiles em um Mac mini e o muCommander em outro do mesmo modelo, em dias consecutivos, todos com macOS 26.6.2. Mostramos os tempos do Finder sem uma nota. Quando repetimos o teste do Finder no segundo Mac, ele foi de 5 a 9% mais rápido em cada tarefa, mais que nosso limite de 5%. As outras duas notas ficariam iguais mesmo com uma diferença de 20%. Fizemos o ZIP para descompactar com o comando zip próprio do Mac. Para o muCommander, compactamos de novo, com o mesmo conteúdo e carimbos de data diferentes. A pasta é o código-fonte do Linux 6.12: 86.602 arquivos em 5.758 pastas, 1.48 GB. Essa pasta tem bem mais arquivos pequenos do que a maioria das pessoas transfere de uma vez. Para copiar, arrastamos para uma segunda imagem de disco vazia e cronometramos a partir de soltar a pasta. Para compactar, cronometramos a partir do comando Compactar do Finder, do Compactar para ZIP do RustyFiles ou do botão Empacotar do muCommander. Para descompactar, cronometramos a partir de Abrir do Finder, Extrair com inteligência do RustyFiles ou do botão Descompactar do muCommander. A cronometragem terminou na última escrita de arquivo. Preparar, mover pelos menus e conferir os arquivos finalizados não estão nos tempos. Nossas checagens de janela rodaram nos três testes, mas não registramos quanto tempo levaram. Repetimos a primeira descompactação para Finder e RustyFiles porque outros programas usaram quantidades diferentes de tempo de processador. O Finder foi primeiro nas rodadas 1, 3 e 5. Na rodada 1, durante a vez do Finder outros programas usaram 17.2% do Mac, e durante a vez do RustyFiles 4.0%. Os cinco tempos do RustyFiles para compactar variaram de 2.6 a 5.9 segundos. Não sabemos por quê. Nas rodadas 1 e 2, os dois apps também demoraram mais para descompactar do que nas rodadas seguintes. Para a primeira descompactação, usamos a repetição para os dois apps. Cada tempo mostrado é o do meio das rodadas aceitas. Conferimos nomes, tamanhos, conteúdos e marcas de executável. Não comparamos datas, outras permissões ou atributos estendidos. O Finder já estava rodando. O RustyFiles foi iniciado de novo em cada rodada, desconectado, com configurações padrão e sua verificação de atualização desligada. O tempo do Finder para descompactar inclui iniciar o Archive Utility. O RustyFiles precisa de mais uma etapa de menu para descompactar. Menus não contam para nenhum dos apps."
+      "h": "9badfbbaf347",
+      "t": "24 e 25 de dezembro de 2026 · Cronometramos o Finder no macOS 26.6.2 e o RustyFiles 1.3.0 em 24 de dezembro, com cinco rodadas cada, e o muCommander 1.6.2 em 25 de dezembro, com três rodadas, em Mac minis M4 com 10 núcleos e 16 GB de memória. Um script clicou nos controles. Medimos do momento em que soltamos o mouse até a gravação do último arquivo. Testamos Finder e RustyFiles em um Mac mini e muCommander em outro do mesmo modelo, em dias seguidos, todos com macOS 26.6.2. Quando repetimos o teste do Finder em um segundo Mac do mesmo modelo, ele foi de 5 a 9% mais rápido em todas as tarefas. A nota do Finder está no limite: sem a rodada 2 ou a rodada 4, seria D em vez de C, e as notas sem rodadas individuais variam de 49.1 a 54.5. As notas dos outros dois continuariam iguais mesmo com uma diferença de 20% nos tempos do Finder. Criamos o ZIP para extração com o próprio comando zip do Mac. Para o muCommander, compactamos de novo, com o mesmo conteúdo e horários diferentes. A pasta contém o código-fonte do Linux 6.12: 86,602 arquivos em 5,758 pastas, 1.48 GB. Essa pasta tem muito mais arquivos pequenos do que a maioria das pessoas transfere de uma vez. Para copiar, arrastamos a pasta até uma segunda imagem de disco vazia e cronometramos desde que soltamos a pasta. Para compactar, começamos a cronometrar ao selecionar o comando Comprimir do Finder, Comprimir para ZIP do RustyFiles ou o botão Compactar do muCommander. Para extrair, começamos ao selecionar Abrir no Finder, Extrair de forma inteligente no RustyFiles ou o botão Descompactar no muCommander. A contagem terminou com a gravação do último arquivo. A preparação, a navegação pelos menus e a verificação dos arquivos concluídos não entram nos tempos. Nossas verificações das janelas foram executadas nos três testes, mas não registramos quanto tempo levaram. Repetimos a primeira extração do Finder e do RustyFiles porque outros programas usaram quantidades diferentes de tempo do processador. O Finder foi primeiro nas rodadas 1, 3 e 5. Na rodada 1, durante a vez do Finder, outros programas usaram 17.2% do Mac; durante a vez do RustyFiles, usaram 4.0%. Os cinco tempos do RustyFiles para compactar variaram de 2.6 a 5.9 segundos. Não sabemos por quê. Nas rodadas 1 e 2, os dois apps também levaram mais tempo para extrair do que nas rodadas seguintes. Para a primeira extração, usamos a repetição nos dois apps. Cada tempo mostrado é o valor intermediário das rodadas aceitas. Conferimos nomes, tamanhos, conteúdo e marcas de executável. Não comparamos datas, outras permissões ou atributos estendidos. O Finder já estava aberto. O RustyFiles foi iniciado do zero em cada rodada, desconectado, com os ajustes padrão e a verificação de atualizações desativada. O tempo do Finder para extrair inclui a inicialização do Utilitário de Arquivamento. O RustyFiles exige mais uma etapa no menu para extrair. Os menus não entram na contagem de nenhum dos apps. Em uma verificação separada, todas as dez cópias de arquivos que tentamos no muCommander pararam no meio; não sabemos por quê, então não demos uma nota."
     },
     "cmp:finder:qa[0][0]": {
       "h": "7e255535901b",
@@ -596,14 +568,6 @@
       "h": "5f1009f86533",
       "t": "Sem registro público"
     },
-    "gr:alternatives/finder:Finder:Performance.s": {
-      "h": "bd8126d7dfb6",
-      "t": "Mostramos os tempos do Finder sem uma nota. Quando repetimos o teste do Finder no segundo Mac, ele foi de 5 a 9% mais rápido em cada tarefa, mais que nosso limite de 5%."
-    },
-    "gr:alternatives/finder:Finder:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliado"
-    },
     "gr:alternatives/finder:RustyFiles:Compatibility.s": {
       "h": "7ca8c1f83565",
       "t": "Os três funcionam com seus arquivos existentes. Não testamos quão bem favoritos, atalhos e configurações são transferidos."
@@ -621,16 +585,16 @@
       "t": "Novo"
     },
     "gr:alternatives/finder:muCommander:Compatibility.s": {
-      "h": "c7177e947996",
-      "t": "O muCommander funciona com seus arquivos existentes. Não testamos quão bem favoritos, atalhos e configurações são transferidos."
+      "h": "1bab8edbe2a5",
+      "t": "Todas as dez cópias de arquivos que tentamos no muCommander pararam no meio. Não sabemos por quê, então não demos uma nota."
     },
     "gr:alternatives/finder:muCommander:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
     "gr:alternatives/finder:muCommander:User feedback.s": {
-      "h": "ee6075b64532",
-      "t": "Não verificamos as 40 opiniões em primeira mão necessárias para avaliar o feedback dos usuários do muCommander."
+      "h": "efd76d68fb17",
+      "t": "Encontramos também dois relatos recentes em primeira mão, poucos demais para dar uma nota."
     },
     "gr:alternatives/finder:muCommander:User feedback.st": {
       "h": "a1854e1350e4",
