@@ -1531,7 +1531,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               : undefined
           }
           notes={[
-            page.fieldwork?.trial?.pairedGradeNotice,
+            page.locale === "en-US"
+              ? undefined
+              : page.fieldwork?.trial?.pairedGradeNotice,
             ...(page.timedVersions ?? []).flatMap(({ others, ...version }) => {
               if (!others) return [t("speed.timedVersion", version)];
               if (page.locale === "en-US") return [];
