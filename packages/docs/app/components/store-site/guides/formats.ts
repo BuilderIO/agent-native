@@ -68,5 +68,5 @@ export function standardFor(slug: string, name: string) {
   const reason =
     files.reason ??
     `${files.format} is ${possessive(name)} own format, so we count its Compatibility as 100.`;
-  return reason + " We didn’t test it.";
+  return reason + " We didn’t test compatibility separately.";
 }
