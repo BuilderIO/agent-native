@@ -335,6 +335,15 @@ it("grades FigCraft and OpenPencil from one design, and not Figma", () => {
   );
 });
 
+it("grades the two embedded whiteboards across eight charts and leaves AFFiNE untimed", () => {
+  const guide = alternatives.find((page) => page.slug === "tldraw");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBe(100);
+  expect(rows.find((row) => row.app === "Excalidraw")?.performance).toBe(100);
+  expect(rows.find((row) => row.app === "AFFiNE")?.performance).toBeNull();
+});
+
 // oracle-change: drawDB and ChartDB have been timed. dbdiagram.io wasn’t in that test, so it stays untimed.
 it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
   const guide = alternatives.find((page) => page.slug === "dbdiagram-io");
