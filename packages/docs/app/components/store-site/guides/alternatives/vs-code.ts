@@ -263,7 +263,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
     },
     cursor: {
       intro:
-        "**Cursor lets you switch between writing code and managing agents.** Its editor grew out of VS Code, so the layout will feel familiar.",
+        "**Cursor lets you switch between writing code and managing agents.** Its editor grew out of VS Code, so the layout will feel familiar. We haven’t tried Cursor signed in, so this section relies on its makers’ documentation and user reports.",
       slides: [
         {
           src: "/store-preview/guides/cursor/c-cur-main.webp",
@@ -283,7 +283,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Cursor’s Tab suggestions are the hardest thing to replace.** The bill can grow past the monthly fee. We haven’t tried Cursor signed in, so this section relies on its makers’ documentation and user reports.",
+          "**Cursor’s Tab suggestions are the hardest thing to replace.** The bill can grow past the monthly fee.",
         good: [
           "**Tab guesses where you’re going.** One user describes it filling in names across files and adding Python imports with a tap of Tab. Some people who tried leaving missed it.",
           "**You can take back a bad AI edit.** Cursor’s documentation says it saves a point before each big change, so you can return to it and ask again.",
