@@ -140,6 +140,33 @@ export const memos: AppGuide = {
     },
     {
       kind: "story",
+      id: "look-after-memos",
+      heading: "How much work is it to run Memos?",
+      blocks: [
+        {
+          text: [
+            "**If you run Memos yourself, your phone can reach your notes only while the server is on.** Your own computer can do the job.",
+          ],
+        },
+        {
+          text: [
+            "**Back up the database and attachments before updating.** A normal export leaves out accounts and settings.",
+          ],
+        },
+        {
+          text: [
+            "Read the upgrade guide before skipping a release. One user couldn’t open Memos after missing a required version.",
+          ],
+        },
+        {
+          text: [
+            "The Agent-Native version avoids the setup, but your notes stay on one Mac. If you export them, check that the file actually arrived.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "share-a-list",
       heading: "Can I use Memos for a family checklist?",
       blocks: [
@@ -162,33 +189,6 @@ export const memos: AppGuide = {
         {
           text: [
             "One Memos user said the people they shared a checklist with couldn’t tick off items. A link works better when your family only needs to read the list. You can set it to expire after a day, a week or a month.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "story",
-      id: "look-after-memos",
-      heading: "How much work is it to run Memos?",
-      blocks: [
-        {
-          text: [
-            "**If you run Memos yourself, your phone can reach your notes only while the server is on.** Your own computer can do the job.",
-          ],
-        },
-        {
-          text: [
-            "**Back up the database and attachments before updating.** A normal export leaves out accounts and settings.",
-          ],
-        },
-        {
-          text: [
-            "Read the upgrade guide before skipping a release. One user couldn’t open Memos after missing a required version.",
-          ],
-        },
-        {
-          text: [
-            "The Agent-Native version avoids the setup, but your notes stay on one Mac. If you export them, check that the file actually arrived.",
           ],
         },
       ],

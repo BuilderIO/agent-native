@@ -324,6 +324,8 @@ export const datagrip: GuideData = {
       },
     ],
   },
+  gridIntro:
+    "**DbGate includes MongoDB for free.** DBeaver gives you a visual query plan. Keep DataGrip for renaming a column across saved queries.",
   feedback: [
     {
       name: "DataGrip",
@@ -397,7 +399,7 @@ export const datagrip: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to DBeaver** if you use many kinds of database at work and want one free app.\n\n**Switch to DbGate** if MongoDB at work is the gap DBeaver leaves.\n\n**Stay with DataGrip** if you write complex SQL for most of the day. Its completion, safe renaming and comparisons are the parts the free apps don’t match together. Stay, too, if you only use it for personal projects, where it is already free.",
+    "Switch to DBeaver if you use many kinds of database at work and want one free app.\n\nSwitch to DbGate if MongoDB at work is the gap DBeaver leaves.\n\nStay with DataGrip if you write complex SQL for most of the day. **Its completion, safe renaming and comparisons are the parts the free apps don’t match together.** Stay, too, if you only use it for personal projects, where it is already free.",
   method:
     "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community.",
 };

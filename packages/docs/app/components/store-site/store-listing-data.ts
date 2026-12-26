@@ -234,7 +234,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "Open Slide is a free, open-source presentation editor for new talks. Edit on the canvas here, or use the terminal edition to draft slides with a coding agent.",
     features: [
-      "Write a slide as a React component",
+      "Arrange text and shapes on a slide",
       "Edit slides directly on the canvas",
       "Rearrange the story of your deck",
       "Add speaker notes to any slide",
@@ -305,7 +305,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Mark up a draft with comments",
       "Collect feedback beside the relevant passages",
       "Combine several documents into one packet",
-      "Install free mods or ask your agent for changes",
+      "Rotate sideways pages and delete blanks",
     ],
   },
   notecraft: {
@@ -350,7 +350,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Calculate with formulas",
       "Format cells to organize your data",
       "Filter and sort rows",
-      "Ask @Claude or @ChatGPT about a cell in a comment",
+      "Compare amounts with color bars",
       "Save each finished edit on your Mac",
     ],
   },
