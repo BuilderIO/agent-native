@@ -1135,6 +1135,36 @@ it("says which edition of Pixelmator Pro has the grade", async () => {
   expect(originalValues(page.originalScores).cells[0]?.value).not.toBeNull();
   expect(html.split('id="interface"')[0]).toContain(edition);
   expect(markdown).toContain(edition);
+  const timed =
+    "We timed Compositor 1.9.5. We haven’t timed 2.1.1, the version used for most checks on this page.";
+  expect(html.split('id="interface"')[0]).toContain(timed);
+  expect(markdown?.split("## Top alternatives")[0]).toContain(timed);
+});
+
+it("names the version we timed in the reader’s language", async () => {
+  const page = await loader({
+    params: { slug: "pixelmator", locale: "de-de" },
+    request: new Request(siteUrl + "/de-de/apps/alternatives/pixelmator/"),
+  });
+  if (!("title" in page)) throw new Error("Missing Pixelmator Pro guide");
+  const messages = await loadDocsMessages("de-DE");
+  if (!messages) throw new Error("Missing German catalog");
+  const html = decodeHtml(
+    renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="de-DE"
+        initialMessages={messages}
+      >
+        <MemoryRouter initialEntries={["/de-de/apps/alternatives/pixelmator/"]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    ),
+  );
+  expect(html).toContain(
+    "Wir haben die Geschwindigkeit von Compositor 1.9.5 gemessen.",
+  );
 });
 
 it("shows the alternatives first and the original app last", async () => {

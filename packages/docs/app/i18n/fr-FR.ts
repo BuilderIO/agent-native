@@ -4481,6 +4481,8 @@ const frFR = {
   speed: {
     separateTests:
       "{{shared}} figure dans deux comparaisons. Sa note vient du test avec {{other}}. La note pour {{extra}} vient d'un test distinct contre {{shared}}.",
+    timedVersion:
+      "Nous avons chronométré {{app}} {{timed}}. Nous n’avons pas chronométré la version {{checked}}, utilisée pour la plupart des vérifications de cette page.",
   },
   grades: {
     app: "Application",

@@ -630,6 +630,35 @@ it("grades InDesign and DesignCraft on one long book and leaves Scribus ungraded
   ]);
 });
 
+// oracle-change: Pixelmator Pro and Compositor completed the December 25 test. PhotoCraft wasn’t in it.
+it("grades Pixelmator Pro and Compositor on one large picture and names the version timed", () => {
+  const guide = alternatives.find((page) => page.slug === "pixelmator");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(86.008, 3);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("Compositor")).toBeCloseTo(85.26, 3);
+  expect(speed("PhotoCraft")).toBeNull();
+  assert(fieldwork?.trial);
+  expect(fieldwork.trial.timedVersions).toEqual([
+    { app: "Compositor", timed: "1.9.5", checked: "2.1.1" },
+  ]);
+  expect(
+    matchedTasks(["Pixelmator Pro", "Compositor"], fieldwork.trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [1805.8, 2643.4],
+    [2728.1, 1635.7],
+    [1191.1, 1501.9],
+  ]);
+  // Compositor’s own review and rank come from the Photoshop comparison.
+  const review = reviews.find(({ id }) => id === "compositor");
+  assert(review);
+  expect(reviewReport(review).score.performance).toBeNull();
+});
+
 it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {
   // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
   const trial = recordedFieldwork("tldraw")?.trial;

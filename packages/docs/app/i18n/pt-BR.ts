@@ -4434,6 +4434,8 @@ const ptBR = {
   speed: {
     separateTests:
       "{{shared}} aparece em duas comparações. Sua nota vem do teste com {{other}}. A nota de {{extra}} vem de um teste separado contra {{shared}}.",
+    timedVersion:
+      "Cronometramos {{app}} {{timed}}. Não cronometramos a versão {{checked}}, usada na maioria das verificações desta página.",
   },
   grades: {
     app: "App",

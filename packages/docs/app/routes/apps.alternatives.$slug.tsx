@@ -61,6 +61,7 @@ export async function loader({
           report.fieldwork.additionalTrials ?? [],
         )
       : null,
+    timedVersions: report?.fieldwork?.trial?.timedVersions ?? [],
   };
 }
 

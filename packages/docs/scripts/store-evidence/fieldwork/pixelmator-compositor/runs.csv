@@ -1,0 +1,19 @@
+app,task,round,ms
+Pixelmator Pro,"Open a 10,240 × 7,680 PSD with two layers",1,1814.1
+Pixelmator Pro,"Open a 10,240 × 7,680 PSD with two layers",2,1805.8
+Pixelmator Pro,"Open a 10,240 × 7,680 PSD with two layers",3,1802.6
+Pixelmator Pro,"Export it as a PNG",1,2724.1
+Pixelmator Pro,"Export it as a PNG",2,2728.1
+Pixelmator Pro,"Export it as a PNG",3,2763
+Pixelmator Pro,"Shrink it to half its width and height",1,1191.1
+Pixelmator Pro,"Shrink it to half its width and height",2,1205.6
+Pixelmator Pro,"Shrink it to half its width and height",3,1183.8
+Compositor,"Open a 10,240 × 7,680 PSD with two layers",1,2662.5
+Compositor,"Open a 10,240 × 7,680 PSD with two layers",2,2601.4
+Compositor,"Open a 10,240 × 7,680 PSD with two layers",3,2643.4
+Compositor,"Export it as a PNG",1,1667.8
+Compositor,"Export it as a PNG",2,1631.8
+Compositor,"Export it as a PNG",3,1635.7
+Compositor,"Shrink it to half its width and height",1,1491.9
+Compositor,"Shrink it to half its width and height",2,1522.6
+Compositor,"Shrink it to half its width and height",3,1501.9

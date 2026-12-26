@@ -4169,6 +4169,8 @@ const zhCN = {
   speed: {
     separateTests:
       "{{shared}} 出现在两项对比中。它的评分来自与 {{other}} 的测试。{{extra}} 的评分来自与 {{shared}} 对比的单独测试。",
+    timedVersion:
+      "我们对 {{app}} {{timed}} 进行了测速，尚未对本页大多数检查所用的 {{checked}} 版本测速。",
   },
   grades: {
     app: "应用",

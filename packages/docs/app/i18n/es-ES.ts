@@ -4454,6 +4454,8 @@ const esES = {
   speed: {
     separateTests:
       "{{shared}} aparece en dos comparaciones. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
+    timedVersion:
+      "Medimos la velocidad de {{app}} {{timed}}. No hemos medido la versión {{checked}}, usada en la mayoría de las comprobaciones de esta página.",
   },
   grades: {
     app: "App",

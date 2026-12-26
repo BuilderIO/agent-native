@@ -4398,6 +4398,8 @@ const jaJP = {
   speed: {
     separateTests:
       "{{shared}}は2つの比較に含まれています。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
+    timedVersion:
+      "速度を計測したのは{{app}} {{timed}}です。このページのほとんどの確認に使ったバージョン{{checked}}は計測していません。",
   },
   grades: {
     app: "アプリ",

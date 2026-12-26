@@ -1,3 +1,4 @@
+import { pixelmatorPerformance } from "../pixelmator-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -68,6 +69,7 @@ export const pixelmator: OriginalGuide = {
     },
   ],
   guideLink: "Compare free Pixelmator Pro alternatives",
+  performance: pixelmatorPerformance,
   studies: [
     {
       kind: "images",
