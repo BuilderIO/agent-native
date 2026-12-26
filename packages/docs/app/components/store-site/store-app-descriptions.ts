@@ -128,7 +128,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   squoosh: [
     "Squoosh is a free image compressor for the web. It shows the original and the smaller copy side by side so you can see what you lose as the file shrinks.",
-    "For a photo at the top of a page, set the width to match the page. Drag the divider across fine details like hair or leaves as you lower the quality. Stop while the edges still look sharp.",
+    "Resize a photo to fit your page, then drag the divider across hair or leaves as you lower the quality. Stop before edges break up.",
     "The web app handles one picture at a time. Your pictures stay in the browser, though Squoosh reports file sizes to Google Analytics.",
   ],
   svgedit: [

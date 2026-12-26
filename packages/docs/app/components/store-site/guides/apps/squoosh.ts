@@ -15,16 +15,16 @@ export const squoosh: AppGuide = {
     "Squoosh lets you shrink a photo in your browser and see how much detail you lose before you save it. TinyPNG handles up to 20 pictures per free session.",
   verdict: {
     intro:
-      "**Choose Squoosh for the photo at the top of your page.** You can judge how much smaller to make it while the details are still sharp. For a whole catalog of product photos, TinyPNG saves you the work of choosing settings for each one.",
+      "Squoosh is a free browser tool for shrinking website images. **Choose it when you want to inspect one photo closely**, or use TinyPNG to compress a catalog without choosing settings for each picture.",
     good: [
-      "**You see the damage before you save.** In the web app, change the quality, format or size to see the effect on your photo. You can stop just before it starts to look bad, instead of finding out on your website.",
-      "**Your pictures stay on your computer.** Squoosh does the work in your browser, which suits client work and family photos. TinyPNG keeps uploads for up to 48 hours. Squoosh does report file sizes to Google Analytics.",
-      "**Resize without leaving the picture.** In Squoosh’s web app you can set the width your page needs, then compare the original with the smaller copy.",
+      "**See what you lose before saving.** Adjust quality, format or dimensions and watch for blocky edges in the preview.",
+      "**Your pictures stay on your computer.** Squoosh reports file sizes to Google Analytics, while TinyPNG can keep uploaded pictures for up to 48 hours.",
+      "**Resize in the same view.** Set the width your page needs and compare the smaller picture with the original.",
     ],
     bad: [
-      "**You do one picture at a time.** TinyPNG's free website takes 20 a session, and Squoosh opens one. Our free mod opens several at once, but only in the copy you run in Agent-Native, and it saves only JPEGs.",
-      "**You have to pick the format.** JPEG can’t keep a logo’s background transparent. Choose OxiPNG or WebP instead. TinyPNG keeps a PNG as a PNG.",
-      "**AVIF can fail on some phones.** One person saw a memory error on an Android phone after switching to AVIF. Keep the original and try another format if that happens.",
+      "**Squoosh takes one picture at a time.** The free Agent-Native batch mod saves only JPEGs.",
+      "**Choose OxiPNG or WebP for transparency.** TinyPNG keeps a PNG in its original format, but saving as JPEG in Squoosh loses the transparent background.",
+      "**AVIF can fail on some phones.** One Android user reported a memory error, so keep the original and try another format if that happens.",
     ],
   },
   edition: "December 2026 · Squoosh web app",
@@ -33,7 +33,7 @@ export const squoosh: AppGuide = {
     "Squoosh shows what you lose before you save, and your picture stays on your computer. One picture at a time is the price of that control.",
   slides: [clipSlide(squooshResize)],
   headline: "How much control do you want over file size?",
-  body: "**TinyPNG chooses the settings for you.** Squoosh lets you compare the compressed picture with the original as you adjust the quality.\n\nFor very large PNGs, try Browser PNG if OxiPNG stalls. With a 51-megapixel photo on squoosh.app, OxiPNG gave us no file within three minutes on either try.",
+  body: "**You can drop a photo into either app, but TinyPNG chooses the settings.** Squoosh lets you compare the compressed picture with the original as you adjust the quality.",
   result:
     "If a photo is wider than your page needs, try resizing it before lowering the quality. Check fine details at the size people will see.",
   snag: "Squoosh opens one picture at a time, so a folder of fifty means fifty rounds of the same clicks.",
@@ -99,7 +99,7 @@ export const squoosh: AppGuide = {
     {
       kind: "story",
       id: "quality",
-      heading: "How small can you make a photo before it looks blurry?",
+      heading: "How much detail can you keep?",
       clip: squooshQuality,
       blocks: [
         {
@@ -117,7 +117,7 @@ export const squoosh: AppGuide = {
     {
       kind: "story",
       id: "transparent",
-      heading: "Can Squoosh shrink a picture with a transparent background?",
+      heading: "Will a logo stay transparent?",
       blocks: [
         {
           text: [
@@ -129,11 +129,16 @@ export const squoosh: AppGuide = {
     {
       kind: "story",
       id: "many-images",
-      heading: "Can Squoosh compress many images at once?",
+      heading: "Can you shrink a whole folder?",
       blocks: [
         {
           text: [
-            "**TinyPNG is easier for a batch.** Its free website takes 20 pictures per session, while Squoosh’s web app takes one at a time.\n\nThe optional Compress multiple images mod in Agent-Native saves several pictures together, but only as JPEGs. Export transparent logos one at a time.",
+            "**TinyPNG is easier for a batch.** Its free website takes 20 pictures per session, while Squoosh’s web app takes one at a time.",
+          ],
+        },
+        {
+          text: [
+            "The optional Compress multiple images mod in Agent-Native saves several pictures together, but only as JPEGs. Export transparent logos one at a time.",
           ],
         },
         {
@@ -169,7 +174,7 @@ export const squoosh: AppGuide = {
     ],
     [
       "Does Squoosh upload my pictures?",
-      "No. The work happens in your browser and **the picture stays on your computer**. Squoosh does send Google Analytics the file size before and after, along with ordinary visitor data.",
+      "**The picture stays on your computer.** Squoosh sends Google Analytics its size before and after compression along with ordinary visitor data.",
       "Squoosh's privacy notes",
       "https://github.com/GoogleChromeLabs/squoosh#privacy",
     ],
@@ -187,7 +192,7 @@ export const squoosh: AppGuide = {
     ],
     [
       "Should I save my picture as WebP or AVIF?",
-      "Try both in the web app. Pick WebP on one side and AVIF on the other, then compare the detail and the file sizes. Look for changes in fine edges and smooth backgrounds before choosing the smaller file.",
+      "Compare WebP on one side with AVIF on the other. Check fine detail before choosing the smaller file.",
       "Squoosh’s web editor",
       "https://squoosh.app/editor",
     ],

@@ -71,6 +71,17 @@ export function EditorPerformance({
   };
   const gradedExtras = separateTestExtras(trial, extras);
   const hasGradedExtras = gradedExtras.length > 0;
+  // One link per method page, naming the apps of every test written up there.
+  const methodLinks = new Map<string, Set<string>>();
+  for (const extra of extras) {
+    if (extra.source.split("#")[0] === trial.source) continue;
+    const apps = methodLinks.get(extra.source) ?? new Set<string>();
+    for (const run of extra.runs) apps.add(run.app);
+    methodLinks.set(extra.source, apps);
+  }
+  const nameLinks = hasGradedExtras || methodLinks.size > 0;
+  const linkText = (apps: Iterable<string>) =>
+    nameLinks ? listed.format(apps) + " " + text.evidence : text.evidence;
   const roundsOf = (t: Trial) => t.runs[0]?.tasks[0]?.ms.length ?? 0;
   return (
     <section
@@ -217,22 +228,12 @@ export function EditorPerformance({
           })}
 
           <div className="flex flex-wrap gap-x-5 gap-y-2 underline underline-offset-4">
-            <a href={trial.source}>
-              {hasGradedExtras
-                ? listed.format(names) + " " + text.evidence
-                : text.evidence}
-            </a>
-            {extras
-              .filter((t) => t.source.split("#")[0] !== trial.source)
-              .map((extra) => (
-                <a key={extra.source} href={extra.source}>
-                  {gradedExtras.includes(extra)
-                    ? listed.format(extra.runs.map((r) => r.app)) +
-                      " " +
-                      text.evidence
-                    : text.evidence}
-                </a>
-              ))}
+            <a href={trial.source}>{linkText(names)}</a>
+            {[...methodLinks].map(([source, apps]) => (
+              <a key={source} href={source}>
+                {linkText(apps)}
+              </a>
+            ))}
             <MeasurementsDownload
               fieldwork={{ trial, additionalTrials: extras }}
               slug={slug}
