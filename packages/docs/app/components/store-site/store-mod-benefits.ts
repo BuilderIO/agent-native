@@ -1560,7 +1560,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "squoosh-limit-size": {
     intro:
-      "**Set a file-size ceiling and Squoosh lowers quality until the export fits.**",
+      "**Set a file-size ceiling** and Squoosh lowers quality until the export fits.",
     points: [
       "Squoosh picks the highest quality that still fits your limit, for MozJPEG, lossy WebP or AVIF below quality 100.",
       "You set the limit in whole KB from 1 KB, where 1 KB is 1,000 bytes, and each side keeps its own target.",
@@ -1571,7 +1571,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "squoosh-presets": {
     intro:
-      "**Start from a named compression recipe instead of setting format and quality by hand.**",
+      "**Start from a named compression recipe** instead of setting format and quality by hand.",
     points: [
       "You start from a named recipe instead of setting format and quality by hand.",
       "Web hero means AVIF at quality 48, Avatar means WebP at 80, Social JPG means MozJPEG at 82 and Retina WebP means WebP at 90, while Tiny PNG uses OxiPNG with palette quantization on.",
@@ -1856,6 +1856,15 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo:
       "Open the session menu and choose Copy a handoff, or press Alt+Shift+E, edit the excerpt, and choose Copy.",
+  },
+  "comfyui-trace-inputs": {
+    intro:
+      "In a crowded workflow, **see which steps feed a node** without following each connection by hand.",
+    points: [
+      "For example, trace a finished image back to the steps that supplied its inputs.",
+    ],
+    howTo:
+      "Right-click a node to select everything that feeds it. Press Esc to clear the selection.",
   },
   "comfyui-compare-workflows": {
     intro:
