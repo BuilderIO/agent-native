@@ -107,7 +107,7 @@ import {
 import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { modIntro } from "./store-mod-ideas";
-import { AppModList, ModPreview, ModPreviewLink, ModRows } from "./store-mods";
+import { AppModList, ModCards } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, StoreActions } from "./store-open";
@@ -125,10 +125,15 @@ import {
   type OriginalScores,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
-import { FeatureCard, rowGrid, Shelf, StoreScreenshot } from "./store-tiles";
+import {
+  FeatureCard,
+  rowGrid,
+  Shelf,
+  StoreScreenshot,
+  StoreRow,
+} from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
-const promoSizes = "(min-width: 1024px) 290px, 48vw";
 type Page = ReturnType<typeof comparisonPage> & {
   fieldwork?: Fieldwork | undefined;
   scores?: RankingRows | undefined;
@@ -204,8 +209,6 @@ function GuideIcon({ guide }: { guide: Comparison }) {
   );
 }
 
-const resourceRow =
-  "flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline";
 export function GuideLinks({
   list,
   orders = {},
@@ -216,26 +219,19 @@ export function GuideLinks({
 }) {
   const titleFor = useGuideTitle();
   const path = useStorePath();
+  const t = useT();
   const { locale } = useLocale();
   return (
     <div className={rowGrid}>
       {list.map((guide) => (
-        <Link key={guide.slug} className={resourceRow} to={path(guide.path)}>
-          <GuideIcon guide={guide} />
-          <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-semibold [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
-              {titleFor(guide)}
-            </span>
-            <span className="block text-sm text-[var(--b-text-secondary)]">
-              {guideAppNames(guide, locale, orders)}
-            </span>
-          </span>
-          <IconArrowRight
-            size={17}
-            className="shrink-0 rtl:rotate-180"
-            aria-hidden
-          />
-        </Link>
+        <StoreRow
+          key={guide.slug}
+          to={path(guide.path)}
+          icon={<GuideIcon guide={guide} />}
+          name={titleFor(guide)}
+          summary={guideAppNames(guide, locale, orders)}
+          action={t("alternatives.compare")}
+        />
       ))}
     </div>
   );
@@ -262,7 +258,7 @@ function GuideCards({
           <FeatureCard
             key={item.slug}
             name={titleFor(item)}
-            badge={<GuideIcon guide={item} />}
+            icon={<GuideIcon guide={item} />}
             action={t("alternatives.compare")}
             image={clip?.poster ?? item.shot.src}
             video={clip}
@@ -1835,60 +1831,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               list={tasks.map((task) => task.mod)}
               summaries={summaries}
               few={
-                <>
-                  {promos.length > 0 && (
-                    <div
-                      data-mods="large"
-                      className="grid gap-6 lg:grid-cols-2 lg:gap-8"
-                    >
-                      {promos.map(({ mod, summary }) => (
-                        <ModPreviewLink
-                          mod={mod}
-                          label={modName(mod.id)}
-                          key={mod.id}
-                          to={modHref(path, mod)}
-                          className="group flex min-w-0 scroll-mt-36 items-center gap-4 rounded-xl text-[var(--b-text-primary)] no-underline! sm:gap-6"
-                        >
-                          <span className="relative w-[42%] shrink-0 rounded-lg sm:w-[48%]">
-                            <ModPreview mod={mod} sizes={promoSizes}>
-                              <StoreScreenshot
-                                hero={false}
-                                sizes={promoSizes}
-                                src={modImage(mod)}
-                                {...("width" in mod
-                                  ? { width: mod.width, height: mod.height }
-                                  : {})}
-                                className="block w-full rounded-lg border border-[var(--b-border-subtle)]"
-                                alt=""
-                              />
-                            </ModPreview>
-                            <span className="absolute -bottom-1 start-1 rounded-lg bg-[var(--b-bg-page)] p-0.5 shadow-sm">
-                              <EvenIcon src={appIcon(app)} size={28} />
-                            </span>
-                          </span>
-                          <span className="flex min-w-0 flex-col items-start gap-1.5 [overflow-wrap:anywhere]">
-                            <span className="text-base leading-snug font-medium tracking-tight sm:text-lg">
-                              {modName(mod.id)}
-                            </span>
-                            <span className="text-sm leading-snug text-[var(--b-text-secondary)]">
-                              {summary}
-                            </span>
-                            <span className="mt-1 text-sm underline underline-offset-4 group-hover:decoration-2">
-                              {t("store.viewMod")}
-                            </span>
-                          </span>
-                        </ModPreviewLink>
-                      ))}
-                    </div>
-                  )}
-                  {compact.length > 0 && (
-                    <ModRows
-                      thumbnails
-                      list={compact.map((task) => task.mod)}
-                      summaries={summaries}
-                    />
-                  )}
-                </>
+                <ModCards
+                  large={promos.map((task) => task.mod)}
+                  small={compact.map((task) => task.mod)}
+                  summaries={summaries}
+                />
               }
             />
             {!decision && prompt && (

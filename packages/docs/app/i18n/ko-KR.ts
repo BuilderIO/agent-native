@@ -1237,7 +1237,7 @@ const koKR = {
     media: "오디오 및 동영상",
     popularMods: "인기 모드",
     searchMods: "모드 검색",
-    viewMod: "모드 보기",
+    viewDetails: "보기",
     linuxOnly: "Linux 전용",
     overview: "개요",
     sort: "정렬 기준",

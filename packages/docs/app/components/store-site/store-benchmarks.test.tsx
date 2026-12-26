@@ -314,8 +314,8 @@ it("says a file count without a letter is not part of the Overall", () => {
 // oracle-change: These 19 apps had no place before December 24, 2026. Steve approved showing every app with a grade that counts.
 it("ranks the apps whose scores were on hold", () => {
   const { ranked, ungraded } = rankApps(benchmarkRows().map(guideScore));
-  // oracle-change: Development alone doesn’t make an Overall. Brave and Umami joined VS Code (OSS) when their Features grades were withdrawn.
-  expect(ungraded).toEqual(["Brave", "Umami", "VS Code (OSS)"]);
+  // oracle-change: Brave, Umami and VS Code (OSS) now have Features grades.
+  expect(ungraded).toEqual([]);
   expect(ranked.map(({ app }) => app)).toEqual(
     expect.arrayContaining([
       "AFFiNE",
@@ -498,8 +498,8 @@ it("filters the ranking and the chart, and links to the methodology", () => {
     view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
   ).toBe("/oss-benchmarks/methodology/");
   const all = ranking(view).map(({ app }) => app);
-  // oracle-change: Development alone doesn’t make an Overall, so VS Code (OSS) has no place.
-  expect(all).not.toContain("VS Code (OSS)");
+  // oracle-change: VS Code (OSS) now has a Features grade and an Overall.
+  expect(all).toContain("VS Code (OSS)");
   const seen: string[] = [];
   for (const [tab, includes, excludes] of [
     // oracle-change: Zed still has a Features grade and appears under Coding tools.
@@ -961,9 +961,10 @@ it("shows 20 apps first, then all of them in place", () => {
   expect(view.queryByRole("button", { name: /^Show all/ })).toBeNull();
   // The first new app takes the focus, and the page doesn’t scroll to it.
   expect(focus.mock.calls).toEqual([[{ preventScroll: true }]]);
-  expect(
-    document.activeElement?.closest("tr")?.cells.item(0)?.textContent,
-  ).toBe("21");
+  // oracle-change: Tied scores can give the 21st app the same rank as the 20th.
+  expect(document.activeElement).toBe(
+    view.container.querySelectorAll("tbody th a").item(20),
+  );
   focus.mockRestore();
   // Another weight changes the order and keeps every app in view.
   fireEvent.change(view.getByRole("slider", { name: "Development" }), {

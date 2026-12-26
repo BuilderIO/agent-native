@@ -1,4 +1,5 @@
 import { finderNotes, finderPerformance } from "../finder-performance";
+import { clipSlide, rustyfilesRename } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -20,6 +21,7 @@ export const rustyfiles: AppGuide = {
     alt: "RustyFiles, a folder of photographs beside the whole project",
   },
   slides: [
+    clipSlide(rustyfilesRename),
     {
       src: "/store-preview/guides/finder/rustyfiles-dual.webp",
       alt: "RustyFiles, a folder of photographs beside the whole project",
