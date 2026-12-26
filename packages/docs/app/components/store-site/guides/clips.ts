@@ -329,7 +329,7 @@ export const soundcraftZoom: StudyClip = {
     "/store-preview/guides/audition/soundcraft-zoom-clip.webp?v=3f62a2b33e",
   width: 1280,
   height: 800,
-  alt: "SoundCraft 0.21.0 with the Midnight Groove session and a made-up harbor-arpeggio.wav track. Zooming in around 0:10.41 on the timeline shows the new track’s sound as a smooth wave, then zooming back out returns to the wider view.",
+  alt: "SoundCraft with the Midnight Groove session and a made-up harbor arpeggio track. Zooming in on the timeline shows the new track’s sound as a smooth wave, then zooming back out returns to the wider view.",
 };
 
 export const figcraftRadius: StudyClip = {
