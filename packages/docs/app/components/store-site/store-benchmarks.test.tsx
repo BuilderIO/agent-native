@@ -747,6 +747,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
       performance === null ? [] : [[app, performance.toFixed(1)]],
     ),
   ).toEqual([
+    // oracle-change: DesignCraft was timed against InDesign on December 25.
+    ["DesignCraft", "100.0"],
     // oracle-change: VectorCraft and SVG-Edit were timed on one map in Chrome on December 24. With a tenth of a second of leeway per job, SVG-Edit is a B at 80.895, shown rounded.
     ["SVG-Edit", "80.9"],
     ["VectorCraft", "100.0"],
