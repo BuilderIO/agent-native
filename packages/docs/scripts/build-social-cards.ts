@@ -12,12 +12,7 @@ import { fileURLToPath } from "node:url";
 import { makerWindows } from "../app/components/store-site/guides/maker-windows";
 import { buildAgentWebPages } from "../app/vite-sitemap-plugin";
 import { cardVersion, renderCard } from "./render-social-card";
-import {
-  maxTextSubtitle,
-  socialCardPaths,
-  socialCards,
-  textOnlyKeys,
-} from "./social-cards";
+import { socialCardPaths, socialCards } from "./social-cards";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicDir = join(root, "public");
@@ -33,10 +28,6 @@ let bytes = 0;
 let count = 0;
 
 const cards = Array.from(socialCards(publicDir));
-const keys = new Set(cards.map((card) => card.key));
-for (const key of textOnlyKeys) {
-  if (!keys.has(key)) throw new Error("Unknown text-only social card: " + key);
-}
 for (const card of cards) {
   try {
     if (card.kept) {
@@ -49,15 +40,8 @@ for (const card of cards) {
       console.log("Kept card", card.path);
       continue;
     }
-    if (card.pictures === null) {
-      if (!card.subtitle?.trim() || card.subtitle.length > maxTextSubtitle) {
-        throw new Error(
-          `Expected a subtitle of 1–${maxTextSubtitle} characters for ${card.path}`,
-        );
-      }
-    }
-    const sources = card.pictures ?? [];
-    const maker = sources.find((src) => makerWindows.has(src));
+    const sources = card.pictures;
+    const maker = sources.find((src) => makerWindows.has(src.split("?")[0]!));
     if (maker) throw new Error("Maker picture on a share card: " + maker);
     const pictures = sources.map(read);
     const icon = card.icon ? read(card.icon) : undefined;

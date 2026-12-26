@@ -1,7 +1,7 @@
 import { expect, it, vi } from "vitest";
 
 import { cardVersion, fitText } from "../../../scripts/render-social-card";
-import { socialCards, titleOnlyGuides } from "../../../scripts/social-cards";
+import { socialCards } from "../../../scripts/social-cards";
 import { loader, meta } from "../../routes/apps.alternatives.$slug";
 import { canonicalPathForPath } from "../docs-seo";
 import {
@@ -40,17 +40,27 @@ it("invalidates the URL when picture bytes change and rejects unbreakable titles
   expect(() => fitText("W".repeat(40), 600)).toThrow("Cannot fit");
 });
 
-it("gives every guide a picture card except the listed title-only ones", () => {
-  const cards = new Map(
-    Array.from(socialCards("public"), (card) => [card.key, card]),
-  );
-  const withoutPicture = alternatives
-    .map(({ slug }) => slug)
-    .filter((slug) => {
-      const card = cards.get(slug);
-      return !card?.pictures && !card?.kept;
-    });
-  expect(withoutPicture.sort()).toEqual([...titleOnlyGuides].sort());
+// oracle-change: All generated product cards now require screenshots, including former title-only guides.
+it("pairs product icons with real screenshots on every generated detail card", () => {
+  const cards = Array.from(socialCards("public"));
+  for (const card of cards) {
+    expect(card.pictures.length, card.path).toBeGreaterThan(0);
+    if (
+      card.kept ||
+      card.key.endsWith("/index") ||
+      card.key === "index" ||
+      card.key === "framework"
+    )
+      continue;
+    if (card.key.startsWith("benchmarks/")) continue;
+    expect(card.icon, card.path).toBeTruthy();
+    expect(() => fitText(card.title, 600), card.path).not.toThrow();
+  }
+  const shots = new Map(cards.map((card) => [card.key, card.pictures[0]]));
+  expect(shots.get("apps/ghostty")).toContain("ghostty-splits.webp");
+  expect(shots.get("mods/figcraft-classic-tools")).toContain("classic-tools");
+  expect(shots.get("word")).toBe(shots.get("apps/wordcraft"));
+  expect(shots.get("reviews/audacity")).toContain("spectrogram");
 });
 
 it("shares the Apps gallery and the Mods before and after on both networks", () => {
@@ -92,10 +102,6 @@ it("shares the Apps gallery and the Mods before and after on both networks", () 
       tags.filter((tag) => "name" in tag && tag.name === "twitter:image"),
     ).toEqual([{ name: "twitter:image", content: url }]);
     expect(JSON.stringify(tags)).not.toContain("private-text");
-  }
-  for (const card of cards.filter((item) => !item.pictures && !item.kept)) {
-    expect(card.icon).toBeTruthy();
-    expect(() => fitText(card.title, 600, 580)).not.toThrow();
   }
 });
 

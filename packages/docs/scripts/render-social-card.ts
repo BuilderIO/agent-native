@@ -9,7 +9,7 @@ import { resolveOgFontFiles } from "../../core/src/server/og-fonts";
 import { Logo } from "../app/components/website-redesign/ds/logo";
 import type { SocialCard } from "./social-cards";
 
-const version = 3;
+const version = 4;
 const logo = renderToStaticMarkup(
   createElement(Logo, { width: 188, height: 22 }),
 ).replaceAll("currentColor", "#FAF9F5");
@@ -137,42 +137,13 @@ export async function renderCard(
   pictures: Buffer[],
   icon?: Buffer,
 ) {
-  // Where no shareable screenshot exists, make the product mark the hero.
-  const emblem = pictures.length === 0;
-  const column = emblem ? 580 : 340;
-  const title = fitText(card.title, 600, column);
-  const subtitle = card.subtitle
-    ? fitText(card.subtitle, 400, column)
-    : undefined;
-  const height =
-    (icon && !emblem ? 102 : 0) +
-    title.height +
-    (subtitle ? 26 + subtitle.height : 0);
-  const top = Math.max(116, (630 - height) / 2);
-  if (top + height > 630) throw new Error("Text overflows card");
-  const y = top + (icon && !emblem ? 102 : 0);
+  if (!pictures.length) throw new Error("Missing screenshot for " + card.path);
+  const title = fitText(card.title, 600);
+  const subtitle = card.subtitle ? fitText(card.subtitle, 400) : undefined;
+  const height = title.height + (subtitle ? 26 + subtitle.height : 0);
+  const y = Math.max(116, (630 - height) / 2);
+  if (y + height > 630) throw new Error("Text overflows card");
   const layers: OverlayOptions[] = [];
-  let artwork = "";
-  if (emblem) {
-    if (!icon) throw new Error("Missing product mark for " + card.path);
-    const { data, info } = await fitPicture(icon, 246, 246);
-    artwork = `<g fill="none" stroke="#353535">
-      <circle cx="902" cy="315" r="272"/><circle cx="902" cy="315" r="224"/>
-      <rect x="730" y="143" width="344" height="344" rx="78" fill="#f6f5f1"/>
-    </g>`;
-    layers.push({
-      input: data,
-      left: 902 - Math.round(info.width / 2),
-      top: 315 - Math.round(info.height / 2),
-    });
-  } else if (icon) {
-    const { data, info } = await fitPicture(icon, 72, 72);
-    layers.push({
-      input: data,
-      left: 56 + Math.round((72 - info.width) / 2),
-      top: Math.round(top + (72 - info.height) / 2),
-    });
-  }
   let shadows = "";
   const grid = pictures.length === 4;
   const pair = pictures.length === 2;
@@ -215,11 +186,56 @@ export async function renderCard(
         .toBuffer(),
     });
   }
+  if (pair) {
+    // Trace the change in the open space between the two windows.
+    layers.push({
+      left: 957,
+      top: 72,
+      input: svg(
+        `<path d="M10 12 Q104 8 112 104 M83 83 L112 104 L134 75"
+          fill="none" stroke="#FAF9F5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
+        146,
+        118,
+      )
+        .render()
+        .asPng(),
+    });
+  } else if (icon && !grid) {
+    // Straddle the window edge so the badge leaves the working area visible.
+    const { data, info } = await fitPicture(icon, 86, 86);
+    const mask = svg(
+      `<rect width="${info.width}" height="${info.height}" rx="18"/>`,
+      info.width,
+      info.height,
+    )
+      .render()
+      .asPng();
+    const mark = await sharp(data)
+      .composite([{ input: mask, blend: "dest-in" }])
+      .png()
+      .toBuffer();
+    const tile = svg(
+      '<rect x="2" y="2" width="104" height="104" rx="25" fill="white" stroke="#171717" stroke-width="4"/>',
+      108,
+      108,
+    )
+      .render()
+      .asPng();
+    const shot = layers[0]!;
+    layers.push({
+      left: shot.left! - 22,
+      top: shot.top! - 28,
+      input: await sharp(tile)
+        .composite([{ input: mark, gravity: "centre" }])
+        .png()
+        .toBuffer(),
+    });
+  }
   const background = svg(`<defs>
  <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
  </defs><rect width="1200" height="630" fill="#0A0A0A"/>
  <g transform="translate(56 52) scale(1.12)">${logo}</g>
- ${artwork}${title.draw(y)}${subtitle?.draw(y + title.height + 26) ?? ""}${shadows}`).render();
+ ${title.draw(y)}${subtitle?.draw(y + title.height + 26) ?? ""}${shadows}`).render();
   return sharp(background.pixels, {
     raw: { width: 1200, height: 630, channels: 4 },
   })
