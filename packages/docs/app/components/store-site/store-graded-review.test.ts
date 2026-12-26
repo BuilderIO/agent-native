@@ -10,7 +10,10 @@ import type { Trial } from "./store-fieldwork";
 vi.mock("../../../scripts/store-evidence/ranking.json", async (original) => {
   const { default: ranking } = await original<{ default: object }>();
   return {
-    default: { ...ranking, speedGrades: ["excel", "tableplus", "datagrip"] },
+    default: {
+      ...ranking,
+      speedGrades: ["excel", "tableplus", "datagrip", "typora"],
+    },
   };
 });
 
@@ -104,4 +107,36 @@ it("keeps DBeaver’s DataGrip grade and range beside separate TablePlus times",
   expect(db?.performanceRange).toBeDefined();
   expect(dbeaver(page)?.performance).toBe(db?.performance);
   expect(dbeaver(page)?.performanceRange).toEqual(db?.performanceRange);
+});
+
+it("shows MarkText and Zettlr D grades on both reviews and the Typora guide", () => {
+  const letter = (v: number | null) =>
+    v === null ? null : v >= 90 ? "A" : v >= 75 ? "B" : v >= 50 ? "C" : "D";
+  for (const [id, name] of [
+    ["marktext", "MarkText"],
+    ["zettlr", "Zettlr"],
+  ] as const) {
+    const review = reviewFor(id);
+    assert(review);
+    const report = reviewReport(review);
+    expect(report.score.performance).not.toBeNull();
+    expect(letter(report.score.performance)).toBe("D");
+    expect(report.score.performanceNote).toContain("Linux");
+    expect(report.score.performanceNote).toContain("Typora wasn't in this test");
+    expect(report.originalScores.performance).toBeNull();
+    expect(report.trials[0]?.runs.map(({ app }) => app)).toEqual([name]);
+    expect(report.trials[0]?.scope).toContain("Linux");
+  }
+  const guide = alternatives.find(({ slug }) => slug === "typora");
+  assert(guide);
+  const scores = guideScores(guide);
+  const byApp = Object.fromEntries(
+    scores.rows.map((row) => [row.app, row.performance]),
+  );
+  expect(letter(byApp.MarkText ?? null)).toBe("D");
+  expect(letter(byApp.Zettlr ?? null)).toBe("D");
+  expect(scores.originalScores.performance).toBeNull();
+  expect(scores.order).toEqual(
+    scores.rows.map((row) => row.id),
+  );
 });

@@ -439,11 +439,18 @@ it("grades MailCraft and Thunderbird from one mailbox, and not Outlook", () => {
 });
 
 // oracle-change: The Typora guide has its own page now, without the ungraded StackEdit timings.
-it("leaves speed ungraded on the Typora guide", () => {
+it("grades MarkText and Zettlr on the Typora guide, leaving Typora ungraded", () => {
   const data = storeFieldwork("en-US", "typora");
   assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null, null]);
+  assert.isDefined(data?.trial);
+  const ratios = speedRatios(data.grid.apps, data.trial);
+  const byApp = Object.fromEntries(
+    data.grid.apps.map((app, i) => [app, ratios.at(i) ?? null]),
+  );
+  expect(byApp.Typora).toBeNull();
+  expect(byApp.MarkText).toBeGreaterThan(1);
+  expect(byApp.Zettlr).toBeGreaterThan(1);
+  expect(storeFieldwork("fr-FR", "typora")).toBeUndefined();
 });
 
 // oracle-change: The paired query study has only two tasks, so it earns no grade. CSV export remains a separate diagnostic.

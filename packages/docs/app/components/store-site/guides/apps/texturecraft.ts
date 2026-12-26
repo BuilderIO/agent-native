@@ -62,13 +62,13 @@ export const texturecraft: AppGuide = {
   originalLead:
     "/store-preview/guides/substance-3d-painter/paint-machine-painter.webp",
   headline: "What feels familiar in TextureCraft?",
-  body: "**Painter users will recognize the layer stack and the flat texture beside the model.** TextureCraft’s guide says dropping a material on the model creates a fill layer you can mask to cover just the leather on a camera body.",
+  body: "**Painter users will recognize the layer stack and the flat texture beside the model.** Drop a material on the model to create a fill layer, then mask it to cover just the leather on a camera body.",
   result:
-    "TextureCraft’s file guide lists OBJ, FBX, glTF and USD. On our Mac, starting a new project let us use an OBJ that wouldn’t open directly.",
-  snag: "TextureCraft’s guide says desktop browsers lack pen pressure and can’t adjust materials linked from MaterialCraft, a separate app for building materials.",
+    "You can import OBJ, FBX, glTF and USD files. On our Mac, starting a new project let us use an OBJ that wouldn’t open directly.",
+  snag: "In a desktop browser, you lose pen pressure and can’t adjust materials linked from MaterialCraft, a separate app for building materials.",
   comparison: "Features",
   tradeoff:
-    "**The gap is in the files a studio shares.** Adobe documents support for SPP projects, adjustable SBSAR materials from Designer and OpenColorIO color settings. TextureCraft’s guide lists its own project format and shows OpenColorIO as disabled.",
+    "**Keep Painter if your studio shares SPP projects or adjustable SBSAR materials from Designer.** TextureCraft uses its own project format.\n\nPainter also supports OpenColorIO color settings. TextureCraft shows the setting but leaves it disabled.",
   performance: substance3dPainterPerformance.summary,
   compatibility: {
     heading: "Can I carry on with my Painter projects?",
@@ -244,7 +244,7 @@ export const texturecraft: AppGuide = {
     "studio-color":
       "TextureCraft shows the OpenColorIO setting but doesn’t let you use it.",
     "pen-pressure":
-      "Adobe documents pressure for brush size and flow. TextureCraft’s guide says desktop browsers lack pen pressure. The Mac and Linux apps added it in 0.7.3. We haven’t tried a pen.",
+      "Adobe documents pressure for brush size and flow. In TextureCraft, desktop browsers lack pen pressure. The Mac and Linux apps added it in 0.7.3. We haven’t tried a pen.",
     "alembic-models":
       "Adobe documents Alembic mesh import. Painter and TextureCraft bring in a single frame. TextureCraft rules out older HDF5 files. Whether Painter opens that older format is unknown.",
     "layer-masks":
@@ -258,7 +258,7 @@ export const texturecraft: AppGuide = {
     "udim-tiles":
       "Painter and TextureCraft let you set the resolution separately for each UV tile.",
     "auto-unwrap":
-      "TextureCraft’s guide says it creates a flat layout if the model has none. Adobe also documents automatic unwrapping.",
+      "TextureCraft creates a flat layout if the model has none. Adobe also documents automatic unwrapping.",
     "path-tracing":
       "Adobe documents the Iray renderer. TextureCraft’s command-line tool rendered the camera.",
     "channel-blending":
@@ -286,13 +286,13 @@ export const texturecraft: AppGuide = {
     ],
     [
       "Can I use my SBSAR materials in TextureCraft?",
-      "**Keep Painter for adjustable SBSAR files.** TextureCraft doesn’t list an SBSAR importer. Exporting a material as images leaves its sliders behind. TextureCraft’s guide says materials made in the separate MaterialCraft app can keep their controls on desktop if you install both apps.",
+      "**Keep Painter for adjustable SBSAR files.** TextureCraft doesn’t list an SBSAR importer. Exporting a material as images leaves its sliders behind. On desktop, materials made in MaterialCraft can keep their controls if you install both apps.",
       "What TextureCraft can import",
       "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md",
     ],
     [
       "Can Claude or another AI agent do the texturing?",
-      "**TextureCraft’s guide says an agent can bake maps, add layers, paint and export.** Its command-line tool textured the camera here, without handing the job to an agent. Adobe documents Python scripting for Painter.",
+      "**An agent can bake maps, add layers, paint and export.** We used TextureCraft’s command-line tool to texture the camera without an agent. Adobe documents Python scripting for Painter.",
       "How agents control TextureCraft",
       "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/control-protocol.md",
     ],

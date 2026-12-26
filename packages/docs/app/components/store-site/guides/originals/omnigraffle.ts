@@ -29,7 +29,7 @@ export const omnigraffle: OriginalGuide = {
     },
   ],
   plans:
-    "OmniGraffle for Mac costs $149.99 once for Standard or $249.99 for Pro, and later versions are sold at a discount. The iPhone and iPad app is separate, at $59.99 or $119.99 once. A subscription costs $129.99 a year and includes Pro on Mac, iPhone and iPad. There’s a free 14-day trial. Checked December 2026.",
+    "**You can buy OmniGraffle for Mac outright** for $149.99 for Standard or $249.99 for Pro. Upgrades are discounted.\n\nThe iPhone and iPad app is separate, at $59.99 or $119.99 once. A subscription costs $129.99 a year and includes Pro on Mac, iPhone and iPad.\n\nThere’s a free 14-day trial. Checked December 2026.",
   choices: [
     {
       name: "draw.io",

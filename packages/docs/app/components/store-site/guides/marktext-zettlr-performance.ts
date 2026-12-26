@@ -16,9 +16,9 @@ export const marktextZettlrTrial: Trial = {
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/marktext-zettlr/README.md",
   gradeNotes: {
     MarkText:
-      "We timed MarkText against Zettlr on Linux. Typora wasn't in this test.",
+      "We timed MarkText against Zettlr on Linux, three rounds each. Typora wasn't in this test.",
     Zettlr:
-      "We timed Zettlr against MarkText on Linux, using the Pandoc it comes with. This grade compares only MarkText and Zettlr. Zettlr may also have a separate Mac grade from its test with Typora.",
+      "We timed Zettlr against MarkText on Linux, three rounds each, using the Pandoc it comes with. Typora wasn't in this test.",
   },
   images: [],
   runs: [
@@ -63,4 +63,15 @@ export const marktextZettlrTrial: Trial = {
       ],
     },
   ],
+};
+
+export const typoraPerformance = {
+  summary:
+    "MarkText and Zettlr were timed against each other on Linux. Typora has no grade from this test.",
+  scope:
+    "MarkText and Zettlr on Linux, three rounds each. Typora wasn't in this test.",
+  method,
+  limits:
+    "Only MarkText and Zettlr were timed, on Linux. Typora wasn't in this test, so it has no speed grade here.",
+  evidence: "How we timed it, and every run",
 };

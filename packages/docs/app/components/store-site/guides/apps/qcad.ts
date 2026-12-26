@@ -54,7 +54,7 @@ export const qcad: AppGuide = {
   snag: "Ctrl+Z left our lines in place while the cursor was in the command box. Clicking back on the drawing let us undo them.",
   comparison: "Features",
   tradeoff:
-    "**The free edition covers a single drawing best.** You can trim edges, hatch a ring and rotate copies around a center. QCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy. Many of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
+    "**The free edition covers a single drawing best.** You can trim edges, hatch a ring and rotate copies around a center.\n\nQCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy.\n\nMany of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
   performance: linuxCadPerformance.summary,
   performanceText: linuxCadPerformance,
   compatibility: {

@@ -189,7 +189,7 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can move the build step in this launch plan without reconnecting the arrows.** Miro is a better fit if the team also needs to track the resulting tasks on the board.",
+            "**Move a step in a flowchart without reconnecting the arrows.** Miro is a better fit if the team also needs to track the resulting tasks on the board.",
           ],
         },
       ],

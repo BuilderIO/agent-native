@@ -7,7 +7,7 @@ export const autocad: OriginalGuide = {
   name: "AutoCAD",
   icon: "/store-preview/brands/autocad.png",
   plans:
-    "Autodesk lists AutoCAD at $2,095 a year or $260 a month for one US seat, with a 15-day trial. Checked December 2026.",
+    "AutoCAD costs **$2,095 a year or $260 a month** for one US seat, with a 15-day trial. Checked December 2026.",
   guideLink: "See free AutoCAD alternatives",
   performance: autocadPerformance,
   slides: [

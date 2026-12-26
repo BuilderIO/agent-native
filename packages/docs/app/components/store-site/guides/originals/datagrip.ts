@@ -32,7 +32,7 @@ export const datagrip: OriginalGuide = {
     },
   ],
   plans:
-    "DataGrip is **free for non-commercial use**. For commercial work, an individual subscription costs $109 for the first year, $87 for the second and $65 a year after that, or $10.90 a month. JetBrains announced new prices starting February 1, 2027. Prices checked December 2026.",
+    "DataGrip is **free for non-commercial use**. For commercial work, an individual subscription costs $109 for the first year, $87 for the second and $65 a year after that, or $10.90 a month.\n\nJetBrains announced new prices starting February 1, 2027. Prices checked December 2026.",
   choices: [
     {
       name: "Beekeeper Studio",

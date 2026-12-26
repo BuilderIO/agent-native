@@ -42,7 +42,7 @@ export const materialcraft: AppGuide = {
   snag: "Try a detailed pattern at the size you need before building the rest of the material. Some library blocks failed to render.",
   comparison: "Features",
   tradeoff:
-    "**MaterialCraft has the basic tools and a big library of ready-made parts.** Designer still wins on what happens afterward. Its SBSAR files carry your sliders into other apps. It also gives you more freedom with fonts.",
+    "**Choose Designer if you need to adjust a material in another app.** Its SBSAR files carry your sliders with them.\n\nMaterialCraft covers the basics with a large library of ready-made parts. Designer gives you more freedom with fonts.",
   performance: substance3dDesignerPerformance.summary,
   compatibility: {
     heading: "Can it open my Designer projects?",
@@ -222,7 +222,7 @@ export const materialcraft: AppGuide = {
     "value-functions": "Calculate a single value and use it anywhere.",
     "fx-maps": "Scatter and repeat shapes by rule.",
     "frames-and-comments":
-      "Label parts of a large project. MaterialCraft’s guide describes frames and comments.",
+      "Use frames and comments to label parts of a large project.",
     "navigation-pins": "Jump between marked spots.",
   },
   questions: [
