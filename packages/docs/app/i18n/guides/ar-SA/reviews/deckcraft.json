@@ -1,0 +1,484 @@
+{
+  "units": {
+    "rev:deckcraft:title": {
+      "h": "803db76ddbc5",
+      "t": "مراجعة DeckCraft: هل يمكنه أن يحل محل PowerPoint في 2027؟"
+    },
+    "rev:deckcraft:desc": {
+      "h": "04cc0bda0961",
+      "t": "DeckCraft محرر مجاني ومفتوح المصدر للعروض التقديمية التي تكتبها بنفسك، ويضم علامات تبويب وصورًا مصغرة وملاحظات للمتحدث في أماكنها المعتادة في PowerPoint. تحتاج مقاطع الفيديو في العرض التقديمي والرسوم المتحركة المعقدة إلى تجربة مسبقة، ولا يمكن لإصدار الويب استخدام الخطوط المثبتة على جهازك."
+    },
+    "rev:deckcraft:edition": {
+      "h": "f3b0e4b2d611",
+      "t": "DeckCraft 0.20.0 لنظام Mac، اختبرناه في ديسمبر 2026. يثبّت Get إصدار الويب."
+    },
+    "rev:deckcraft:v.intro": {
+      "h": "4fdda6c05d11",
+      "t": "**يناسب DeckCraft لنظام Mac عرضًا تقديميًا تكتبه وتقدّمه بنفسك.** إذا أرسل إليك زميل شرائح لتحديثها، فقد يكون أكبر خطر هو مخطط يبدو مكتملًا. تُظهر اختبارات DeckCraft نفسها أن تعديله قد يؤدي إلى حذف مصنف Excel الذي يستند إليه."
+    },
+    "rev:deckcraft:v.good[0]": {
+      "h": "75872dd19e03",
+      "t": "**لا تحتاج التعديلات اليومية إلى بحث طويل.** في تطبيق Mac، يمكنك تعديل العناوين مباشرةً وإعادة ترتيب الشرائح في أداة الفرز."
+    },
+    "rev:deckcraft:v.good[1]": {
+      "h": "2cfc522709f8",
+      "t": "**ملاحظاتك للمتحدث في متناول يدك.** تظهر أسفل الشريحة أثناء الكتابة، لتتمكن من نقل الشرح المطوّل بعيدًا عن الشاشة."
+    },
+    "rev:deckcraft:v.good[2]": {
+      "h": "32add595bd5f",
+      "t": "**لا حاجة إلى إنشاء حساب.** لا تحتاج إلى حساب أو اشتراك، ولا يتضمن التطبيق مساعدًا مدمجًا بالذكاء الاصطناعي، ويعمل تطبيق سطح المكتب دون اتصال على Mac وWindows وLinux."
+    },
+    "rev:deckcraft:v.bad[0]": {
+      "h": "3812b63c52fe",
+      "t": "**تحقّق من الخطوط التي تحتاج إليها.** يثبّت Get إصدار الويب، الذي لا يمكنه استخدام الخطوط المثبتة على جهازك. لاستخدام خط الشركة، استخدم تطبيق سطح المكتب بعد تثبيت الخط."
+    },
+    "rev:deckcraft:v.bad[1]": {
+      "h": "6c7871e41c76",
+      "t": "**قد تظهر المفاجآت أثناء التقديم.** أبلغ مستخدمون عن تعطل العرض عند بدء التقديم على MacBook Pro مزوّد بشريط Touch Bar، وعن مقطع فيديو لم يبدأ، وعن ظهور ملاحظات خاصة على شاشة مشتركة. تستبعد وثائق DeckCraft مقاطع فيديو WMV وتسرد 64 تأثيرًا للرسوم المتحركة."
+    },
+    "rev:deckcraft:v.bad[2]": {
+      "h": "252e6cb76583",
+      "t": "**عليك تذكّر حفظ عملك.** يستطيع DeckCraft استعادة العمل بعد التعطل، لكنه لا يحفظ تلقائيًا أثناء عملك."
+    },
+    "rev:deckcraft:choice": {
+      "h": "bd88493990fb",
+      "t": "بديل مجاني ومفتوح المصدر لـ PowerPoint"
+    },
+    "rev:deckcraft:reason": {
+      "h": "5f857641f884",
+      "t": "يضع DeckCraft لنظام Mac علامات التبويب وملاحظات المتحدث في الأماكن التي يتوقعها مستخدمو PowerPoint. **تحقّق من الخطوط أولًا.** لا يمكن لإصدار الويب استخدام الخطوط المثبتة على جهازك."
+    },
+    "rev:deckcraft:win.alt": {
+      "h": "f24d973fbb98",
+      "t": "عرض شرائح عن السفر في DeckCraft، مع صور مصغرة للشرائح على اليسار وشريحة العنوان مفتوحة في الوسط"
+    },
+    "rev:deckcraft:slides[0].alt": {
+      "h": "c2d15887bf5c",
+      "t": "أداة فرز DeckCraft ترتّب شرائح عبّارات خيالية بترتيب جديد."
+    },
+    "rev:deckcraft:slides[0].clip.alt": {
+      "h": "c2d15887bf5c",
+      "t": "أداة فرز DeckCraft ترتّب شرائح عبّارات خيالية بترتيب جديد."
+    },
+    "rev:deckcraft:slides[1].alt": {
+      "h": "4ffa4094d973",
+      "t": "شريحة غلاف NASA في DeckCraft."
+    },
+    "rev:deckcraft:headline": {
+      "h": "7c9489c58624",
+      "t": "كيف يبدو DeckCraft إذا كنت تعرف PowerPoint؟"
+    },
+    "rev:deckcraft:body": {
+      "h": "ad962d806f76",
+      "t": "**يمكنك العمل على العرض كله أو على شريحة واحدة في كل مرة.** في DeckCraft لنظام Mac، استخدم أداة فرز الشرائح لترتيب الأفكار، ثم انقر على عنوان في شريحة لإعادة صياغته."
+    },
+    "rev:deckcraft:result": {
+      "h": "4de137bf3d89",
+      "t": "عندما تختصر العرض لتوفير الوقت، يمكنك إخفاء شريحة بدلًا من حذفها. احتفظ بالشرح الأطول في الملاحظات أسفل الشريحة."
+    },
+    "rev:deckcraft:snag": {
+      "h": "39824da3da93",
+      "t": "تدرّب على العرض باستخدام الإصدار الذي ستقدّم منه. في إصدار DeckCraft على الويب، بدت 12 مجموعة من أصل 19 صحيحة في الشرائح التي فحصناها. واحتفظت المجموعات الـ19 كلها بتعديلنا عند إعادة فتحها في PowerPoint."
+    },
+    "rev:deckcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:deckcraft:tradeoff": {
+      "h": "94952387edb4",
+      "t": "يتضمن DeckCraft لنظام Mac تخطيطات للشرائح وجداول ومخططات وتعليقات. **تدرّب على أي شريحة تظهر عناصرها تدريجيًا.** لا تسرد وثائق DeckCraft سوى بعض تأثيرات الرسوم المتحركة المتوفرة في PowerPoint."
+    },
+    "rev:deckcraft:takeaway": {
+      "h": "d0e5f19804b5",
+      "t": "**اختر DeckCraft إذا كنت تكتب عروضك بنفسك** وكان بإمكانك التدرّب على الكمبيوتر الذي ستستخدمه. لاستخدام خط الشركة، استخدم تطبيق سطح المكتب بعد تثبيت الخط.\n\n**احتفظ بـ PowerPoint لمقاطع الفيديو والرسوم المتحركة المعقدة والمخططات التي يحتاج زميلك إلى تحديثها.** يمكن للتدريب المسبق أن يبيّن لك ما إذا كان الفيديو يعمل، لكنه لا يبيّن لك ما إذا كان جدول البيانات الذي يستند إليه المخطط لا يزال موجودًا."
+    },
+    "rev:deckcraft:feedback": {
+      "h": "e6627c3c88ed",
+      "t": "تأتي معظم آراء مستخدمي DeckCraft من متتبع المشكلات، حيث يبلّغ الناس عن الأعطال. اقتباسات مشكلات GitHub المعروضة هنا غير مشمولة في عدد آراء المستخدمين."
+    },
+    "rev:deckcraft:method[0][0]": {
+      "h": "1f178504ca86",
+      "t": "يُعد PowerPoint المرجع لتنسيقه، لذلك لم نختبره بشكل منفصل. ويُحتسب على أنه حقق العلامة الكاملة في الإجمالي."
+    },
+    "rev:deckcraft:method[1][0]": {
+      "h": "89b8ea548bc2",
+      "t": "في 23 ديسمبر 2026، جرّبنا وحدات الماكرو وتغيير الخطوط وطباعة النشرات في PowerPoint لنظام Mac 16.118. وفي 24 ديسمبر، أضفنا صورة ومخططًا فيه. تؤكد مقارنة Google مع PowerPoint أن بإمكان الأشخاص تعديل عرض تقديمي معًا على SharePoint أو OneDrive. لم نجرّب ذلك بأنفسنا."
+    },
+    "rev:deckcraft:method[2][0]": {
+      "h": "d122444353f7",
+      "t": "يسرد Homebrew إصدارًا جديدًا من PowerPoint لنظام Mac في كل شهر من الأشهر الـ12 التي فحصناها."
+    },
+    "rev:deckcraft:method[3][0]": {
+      "h": "56024dd3216f",
+      "t": "اجتاز إصدار DeckCraft على الويب الخطوات الثلاث كلها مع 12 ملفًا من أصل 19 ملف PowerPoint منشورًا: بدت 12 مجموعة صحيحة في DeckCraft، وفتحت المجموعات الـ19 كلها في PowerPoint مع بقاء تعديلنا، وبدت 18 نسخة صحيحة في PowerPoint."
+    },
+    "rev:deckcraft:method[4][0]": {
+      "h": "205a8c521444",
+      "t": "قيّم نموذجان للذكاء الاصطناعي صور خمس شرائح في كل مجموعة، لا كل الشرائح. وعندما اختلفا، حسم نموذج ثالث النتيجة. فشلت مجموعتان من المجموعات السبع، كل منهما بسبب صورة واحدة فقط، بقرار من النموذجين بنتيجة 2 مقابل 1. خططنا لفحص 20 مجموعة، لكن عددًا قليلًا جدًا منها اجتاز فحوص حقوق الصور والتفاصيل الخاصة. استبدل إصدار الويب بعض الخطوط المثبتة، مثل Arial، ولم يحمّل زر Rescan Installed Fonts أي شيء في اختبارنا. لم نعدّ اختلاف الخط وحده خللًا، ولم نتمكن من معرفة ما إذا كانت الخطوط قد تسببت في أي من حالات الفشل."
+    },
+    "rev:deckcraft:compat.heading": {
+      "h": "6930125afdf6",
+      "t": "ما الذي ينبغي أن أتحقق منه قبل إعادة إرسال العرض التقديمي؟"
+    },
+    "rev:deckcraft:compat.evidence": {
+      "h": "23ca45dc6421",
+      "t": "اختبارات DeckCraft للمصنفات المضمّنة"
+    },
+    "rev:deckcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي تحضره"
+    },
+    "rev:deckcraft:compat.table.takeaway": {
+      "h": "bdac0fb27183",
+      "t": "قبل إعادة إرسال العرض التقديمي، تأكد من أن الشخص التالي لا يزال بإمكانه تعديل بيانات المخطط. احتفظ بالأصل إلى أن يؤكد ذلك."
+    },
+    "rev:deckcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:deckcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "rev:deckcraft:compat.table.row[0].c[0]": {
+      "h": "c8795a37c27d",
+      "t": "بدت 12 ملفًا من أصل 19 صحيحة"
+    },
+    "rev:deckcraft:compat.table.row[0].c[1]": {
+      "h": "ca70d386fb6b",
+      "t": "فحصنا خمس شرائح في كل مجموعة باستخدام إصدار DeckCraft على الويب. وعند فتحها مجددًا في PowerPoint، احتفظت المجموعات الـ19 كلها بتعديلنا، وبدت 18 منها صحيحة."
+    },
+    "rev:deckcraft:compat.table.row[1].c[0]": {
+      "h": "0b44a98dd0f8",
+      "t": "اختبارات DeckCraft نفسها: قد تفقد البيانات"
+    },
+    "rev:deckcraft:compat.table.row[1].c[1]": {
+      "h": "08ce51fb919c",
+      "t": "قد تؤدي تعديلات المخطط إلى حذف مصنف Excel الذي يستند إليه، فتتوقف إمكانية تعديل البيانات."
+    },
+    "rev:deckcraft:compat.table.row[2].c[0]": {
+      "h": "9c6a87fea701",
+      "t": "يفتح مع فقدان بعض العناصر"
+    },
+    "rev:deckcraft:compat.table.row[2].c[1]": {
+      "h": "e5980c581da7",
+      "t": "قد تُفقد الرسوم المتحركة والروابط. حوّل العناصر المهمة في PowerPoint أولًا."
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.heading": {
+      "h": "6f8886d84190",
+      "t": "هل يمكنني الاعتماد على DeckCraft في عرض تقديمي مباشر؟"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.body": {
+      "h": "a6645d14e045",
+      "t": "**نعم، إذا كان العرض بسيطًا. تدرّب على جهاز العرض إذا كنت ستستخدم الفيديو أو الرسوم المتحركة.** تسهّل أدوات الانتقال المألوفة التخطيط لكيفية الانتقال من شريحة إلى أخرى. تذكر وثائق DeckCraft وجود 64 تأثيرًا للرسوم المتحركة، وتوضح أن فيديو WMV غير مدعوم. وأفاد مستخدمون بتعطّل التطبيق على MacBook Pro مزوّد بـ Touch Bar، وبأن فيديو لم يبدأ على Linux. **تحقّق مما يراه جمهورك.** أفاد أحد مقدّمي العروض بأنه شارك ملاحظاته عن طريق الخطأ عندما ظهرت النافذتان على الشاشة نفسها. انقل الملاحظات إلى شاشتك قبل أن تبدأ."
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
+      "h": "3b351f54d371",
+      "t": "علامة التبويب Transitions في PowerPoint لنظام Mac فوق شريحة NASA"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[1].alt": {
+      "h": "f87a77330838",
+      "t": "علامة التبويب Transitions في DeckCraft فوق شريحة NASA"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA وSTScI"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[2]": {
+      "h": "31a0ecf047e1",
+      "t": "تعطل مع Touch Bar"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[4]": {
+      "h": "8bacbeeb60b7",
+      "t": "الفيديو على Linux"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[6]": {
+      "h": "c07da86e2686",
+      "t": "الملاحظات على شاشة مشتركة"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[8]": {
+      "h": "9a6c37e5ef94",
+      "t": "تأثيرات الرسوم المتحركة"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[9]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[10]": {
+      "h": "057eb0eb6e7f",
+      "t": "مقاطع الفيديو وطريقة عرض مقدّم العرض"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.heading": {
+      "h": "70886989e0a2",
+      "t": "هل ستبدو شرائح PowerPoint كما هي في DeckCraft؟"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.body": {
+      "h": "2429a4a3f3e0",
+      "t": "**قد يغيّر إصدار الويب التنسيق، خصوصًا إذا كان العرض يستخدم خطوطًا مخصّصة.** تظهر العناوين المتزاحمة بوضوح في عارض الشرائح، لكن الملصقات الصغيرة تحتاج إلى تدقيق أكثر. لا يمكن لعمليات التثبيت عبر Get في إصدار الويب استخدام الخطوط الموجودة على جهازك، وتحذّر وثائق DeckCraft من احتمال ظهور مربعات بدلًا من الحروف العربية أو العبرية. يستخدم DeckCraft for Mac الخطوط المثبّتة، مع أن أحد المستخدمين أبلغ عن مشكلة في خط عربي."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
+      "h": "9c9ffee6b34b",
+      "t": "مجموعة NASA على شكل شبكة من الصور المصغرة في PowerPoint لنظام Mac"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[1].alt": {
+      "h": "225bb2a7c88c",
+      "t": "مجموعة NASA على شكل شبكة من الصور المصغرة في DeckCraft"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA وSTScI"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "خط لا يتعرّف عليه التطبيق"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "خطوط DeckCraft على الويب ودعم اللغات"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
+      "h": "025cf040af31",
+      "t": "ما مدى سهولة إعادة استخدام مواد من عروض أخرى؟"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
+      "h": "038ca1b28438",
+      "t": "**تعديل عنوان أسهل من إعداد عرض جديد باستخدام شرائح قديمة.** عند نسخ نص من تطبيق آخر، يكون اختصار لوحة المفاتيح أكثر موثوقية من زر Paste أو النقر بزر الماوس الأيمن ثم Paste. في DeckCraft 0.20، قد يمحو كلا الخيارين النص المحدد من دون إدراج النص الذي نسخته من تطبيق آخر. إذا حدث ذلك، اضغط على Undo.\n\nلا يمكن نسخ الشرائح والأشكال بين نافذتي DeckCraft. وما زال هناك بلاغ مفتوح عن عدم ظهور الصور المنسوخة على عدة أنظمة، لذا استخدم زر Picture إذا لم تظهر صورتك. لم نختبر بأنفسنا اللصق من تطبيقات أخرى."
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
+      "h": "12cb577f2986",
+      "t": "مربع نص محدد على شريحة من NASA في PowerPoint for Mac"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[1].alt": {
+      "h": "8a353c306673",
+      "t": "مربع نص محدد على شريحة من NASA في DeckCraft"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA وSTScI"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[2]": {
+      "h": "8d7adf36bf54",
+      "t": "زر اللصق"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[4]": {
+      "h": "00d7d3399c20",
+      "t": "لصق الصور"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[6]": {
+      "h": "e9a3afdc7471",
+      "t": "النسخ بين النوافذ"
+    },
+    "rev:deckcraft:qa[0][0]": {
+      "h": "1f45734bdd94",
+      "t": "هل يمكنني استخدام DeckCraft بلغتي؟"
+    },
+    "rev:deckcraft:qa[0][1]": {
+      "h": "5e3a077ecdc6",
+      "t": "يمكنك كتابة الشرائح بلغات أخرى، لكن القوائم في الإصدار 0.20 متاحة باللغة الإنجليزية فقط. أُضيفت الألمانية منذ ذلك الحين، ومن المفترض أن تتوفر في إصدار لاحق."
+    },
+    "rev:deckcraft:qa[0][2]": {
+      "h": "7fed4aa166b0",
+      "t": "اللغات في DeckCraft 0.20"
+    },
+    "rev:deckcraft:qa[1][0]": {
+      "h": "ce2c253754b7",
+      "t": "هل يعمل DeckCraft دون اتصال بالإنترنت؟"
+    },
+    "rev:deckcraft:qa[1][1]": {
+      "h": "38d2354f61d7",
+      "t": "نعم، يعمل تطبيق سطح المكتب دون اتصال. أما إصدار المتصفح فلا يمكنه استخدام الخطوط الموجودة على جهازك، ولا يتضمن سوى خطين خاصين به، لذلك قد تظهر النصوص بالخطوط العربية والعبرية على شكل مربعات."
+    },
+    "rev:deckcraft:qa[1][2]": {
+      "h": "d142cfd974f3",
+      "t": "قائمة اللغات غير المدعومة في DeckCraft"
+    },
+    "rev:deckcraft:qa[2][0]": {
+      "h": "1c72abafe87b",
+      "t": "هل يمكن لـ DeckCraft فتح ملفات .ppt القديمة؟"
+    },
+    "rev:deckcraft:qa[2][1]": {
+      "h": "628e9a8f69e7",
+      "t": "نعم، لكنها تفقد مزيدًا من المحتوى مقارنة بالملفات الأحدث، بما في ذلك الحركات والروابط. حوّل الملفات المهمة باستخدام PowerPoint أولًا، واعمل على نسخة منها."
+    },
+    "rev:deckcraft:qa[2][2]": {
+      "h": "f7e5c90dae83",
+      "t": "ما الذي لا يحتفظ به DeckCraft من ملفات .ppt"
+    },
+    "rev:deckcraft:rep:fb[0].love": {
+      "h": "9d4c81f6f0d3",
+      "t": "يعجب أحد المستخدمين أداء DeckCraft على حاسوب محمول ضعيف. ويقدّر مستخدم آخر إمكانية كتابة سكربتات له."
+    },
+    "rev:deckcraft:rep:fb[0].miss": {
+      "h": "00e89386db36",
+      "t": "ظهرت أيضًا نافذة ملاحظات أحد مقدّمي العرض على الشاشة المشتركة. هذا البلاغ مأخوذ من متتبّع المشكلات في DeckCraft. لم يُحتسب بلاغ GitHub هذا ضمن العدد أعلاه."
+    },
+    "rev:deckcraft:rep:fb[0].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "أضطر إلى إعداد عروض PowerPoint طوال الوقت على حاسوب محمول ضعيف، وأستطيع القول إن Deckcraft يعمل أفضل بكثير من LibreOffice"
+    },
+    "rev:deckcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "rev:deckcraft:rep:fb[0].q[1].text": {
+      "h": "a754251aa254",
+      "t": "شكرًا لكم على DeckCraft، وعلى جعل CLI سهل الاستخدام مع السكربتات."
+    },
+    "rev:deckcraft:rep:fb[0].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].text": {
+      "h": "81420e651c05",
+      "t": "عندما أقدّم عرضًا باستخدام وضع مقدّم العرض وأشارك الشاشة المخصصة للشرائح فقط، تظهر أيضًا نافذة ملاحظات مقدّم العرض على الشاشة المشتركة"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "rev:deckcraft:note:editable-pptx-files": {
+      "h": "fde81b151fe7",
+      "t": "يفتح DeckCraft ملفات PPTX ويحفظها. اعمل على نسخة إذا كنت بحاجة إلى إرسال التغييرات مجددًا."
+    },
+    "rev:deckcraft:note:live-editing": {
+      "h": "8bea2a5a4be1",
+      "t": "تبادلوا الأدوار في تحرير ملف DeckCraft."
+    },
+    "rev:deckcraft:note:macro-decks": {
+      "h": "c7a0d98355e5",
+      "t": "لا يدعم DeckCraft ملفات PPTM."
+    },
+    "rev:deckcraft:note:slide-layouts": {
+      "h": "9a38bdd348f9",
+      "t": "استخدم تخطيط شريحة في DeckCraft للحفاظ على البنية نفسها في الشرائح المتتالية."
+    },
+    "rev:deckcraft:note:presenter-view": {
+      "h": "4088403b535c",
+      "t": "يفتح DeckCraft for Mac ملاحظاتك في نافذة منفصلة. انقلها إلى شاشتك قبل أن تبدأ."
+    },
+    "rev:deckcraft:note:pdf-export": {
+      "h": "0d7d9a259835",
+      "t": "يتيح لك DeckCraft for Mac إضافة ملاحظات المتحدث."
+    },
+    "rev:deckcraft:note:hidden-slides": {
+      "h": "f8c82c14131e",
+      "t": "أخفِ شريحة في DeckCraft لاستبعادها من العرض دون حذفها."
+    },
+    "rev:deckcraft:note:print-handouts": {
+      "h": "9caa93e8349b",
+      "t": "في DeckCraft for Mac، اختر تخطيطًا وأكمل الطباعة في عارض الملفات الذي يفتح."
+    },
+    "rev:deckcraft:note:slide-comments": {
+      "h": "48279729e64d",
+      "t": "أضف تعليقًا على شريحة في DeckCraft."
+    },
+    "rev:deckcraft:note:slide-transitions": {
+      "h": "e0c18ba317c2",
+      "t": "تبدو بعض التأثيرات مختلفة في DeckCraft. تدرّب على التأثيرات المهمة."
+    },
+    "rev:deckcraft:note:font-replacement": {
+      "h": "253f2389037f",
+      "t": "يغيّر DeckCraft for Mac نوع خط واحدًا في كل مرة. تحقّق من التسميات الصغيرة بعد كل تغيير."
+    },
+    "orig:powerpoint:plans": {
+      "h": "c9eac3d3ed07",
+      "t": "تتضمن Microsoft 365 Personal إصدار PowerPoint لسطح المكتب بسعر $9.99 شهريًا أو $99.99 سنويًا. PowerPoint على الويب مجاني. تم التحقق في ديسمبر 2026."
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "قارن بدائل PowerPoint"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "شريحة مجرة من NASA مفتوحة في PowerPoint for Mac، مع الشريط في الأعلى والصور المصغّرة على اليسار"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "شريحة مجرة من عرض لـ NASA في PowerPoint for Mac، مع الشريط في الأعلى والصور المصغّرة على اليسار والملاحظات في الأسفل."
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "غلاف عرض NASA التقديمي في PowerPoint for Mac."
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "عنوان شريحة المجرة محدد في PowerPoint for Mac، مع ظهور الخط في الشريط."
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "شرائح عرض NASA البالغ عددها 31، معروضة كشبكة في PowerPoint for Mac."
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "علامة التبويب Transitions في PowerPoint for Mac، مع اختيار Fade لشريحة المجرة."
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "لحزمة مكتبية مجانية متكاملة تفتح ملفات PowerPoint"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "لعروض تقديمية أنيقة على Mac أو iPhone أو iPad"
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.s": {
+      "h": "d5e8c8bf4cdc",
+      "t": "كانت نتائج 19 ملفًا واضحة."
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيَّم"
+    },
+    "gr:reviews/deckcraft:DeckCraft:User feedback.s": {
+      "h": "2a72e78bc7cd",
+      "t": "تحققنا من أقل من 10 آراء مباشرة حول إنشاء العروض التقديمية في DeckCraft، لذلك لم نقيّم آراء المستخدمين."
+    },
+    "gr:reviews/deckcraft:DeckCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "عدد البلاغات قليل جدًا"
+    },
+    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.s": {
+      "h": "1f2aaa9cc3aa",
+      "t": "لم نقيّم سرعة PowerPoint. في تجربة أولية، كان إنجاز مهمتين من أصل ثلاث سريعًا جدًا بحيث تعذّر قياسهما بدقة."
+    },
+    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيَّم"
+    }
+  }
+}

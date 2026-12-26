@@ -1,0 +1,504 @@
+{
+  "units": {
+    "rev:compositor:title": {
+      "h": "480afb1cb765",
+      "t": "Compositor レビュー：Photoshopと比較する無料のMac用写真編集アプリ"
+    },
+    "rev:compositor:desc": {
+      "h": "4d008dba801d",
+      "t": "新しいMacを使っていて、シンプルな写真編集アプリを探している方や、完成した画像を主に共有する方にはCompositorが向いています。レイヤー付きPSDをやり取りするなら、Photoshopを使い続けましょう。"
+    },
+    "rev:compositor:edition": {
+      "h": "9aadc6b94d87",
+      "t": "テスト実施：2026年12月 · Compositor 2.1.1、一部の確認には1.9.5を使用 · Appleシリコン、macOS 26以降"
+    },
+    "rev:compositor:v.intro": {
+      "h": "adceadd1b2f1",
+      "t": "Compositorは、Photoshopの操作感は好きでも、画面がごちゃごちゃしているのは苦手という方に向いた無料の写真編集アプリです。最近のMacで自分で作るポスターやポッドキャストのカバーなど、さまざまな画像制作に適しています。**プロジェクトをCompositor内で完結させれば、快適に作業できます。** レイヤー付きファイルをPhotoshopに戻すと、編集できなくなる部分があります。"
+    },
+    "rev:compositor:v.good[0]": {
+      "h": "46418984ce1e",
+      "t": "**デザインを簡単に作り直せます。** Compositorのプロジェクトを閉じて開き直しても、見出しとレイヤーは編集できます。シリーズもののポスターを1つのプロジェクトにまとめ、それぞれの画像を新たに書き出せます。"
+    },
+    "rev:compositor:v.good[1]": {
+      "h": "29c0d3ceff96",
+      "t": "**必要な操作はすぐ手の届くところにあります。** 見出しを選ぶと、サイズや配置がキャンバス上部のバーに表示されます。Photoshopよりパネルがずっと少ないので、ウィンドウの大部分を写真に使えます。"
+    },
+    "rev:compositor:v.good[2]": {
+      "h": "f5909327d0c7",
+      "t": "**PhotoCraftより背景がきれいに残りました。** Remove Backgroundを使うとフクロウの背景はほぼ取り除けましたが、PhotoCraftのMacアプリでは背景の大部分が残りました。細くふわふわした羽をよりきれいに残せるのは、今もPhotoshopです。"
+    },
+    "rev:compositor:v.bad[0]": {
+      "h": "033a6632e04f",
+      "t": "**読み込むと色や文字が変わることがあります。** Photoshopのファイル1つでは緑の影が黄土色に変わりました。別のファイルでは、街の名前の最後の文字が画面上でも書き出した画像でも切れていました。"
+    },
+    "rev:compositor:v.bad[1]": {
+      "h": "12276e4c3b62",
+      "t": "**PSDを戻すと、編集する部分が失われます。** Photoshopに戻したポスターの文字はピクセル画像になっていたため、誤字を直すには文字を入力し直す必要があります。スマートオブジェクトは通常の画像として読み込まれるので、モックアップに繰り返し配置したロゴは手作業で差し替えることになります。"
+    },
+    "rev:compositor:v.bad[2]": {
+      "h": "7073faa2d53c",
+      "t": "**お使いのMacでは動かない場合があります。** CompositorにはAppleシリコンとmacOS 26以降が必要で、Windows版とLinux版は公式にはありません。条件に合わない場合は、無料でWeb版もあるPhotoCraftを検討できます。"
+    },
+    "rev:compositor:choice": {
+      "h": "53a8384295ae",
+      "t": "Mac向けの無料オープンソースPhotoshop代替アプリ"
+    },
+    "rev:compositor:reason": {
+      "h": "bcc662e7dd48",
+      "t": "Compositorは、よりMacらしい操作を取り入れています。キャンバス周りの操作を覚えやすく、独自のプロジェクトでは文字や画像を簡単に修正できます。AppleシリコンとmacOS 26以降が必要です。"
+    },
+    "rev:compositor:win.alt": {
+      "h": "1c11885b5099",
+      "t": "ツールバーとレイヤーパネルを表示したCompositorで、アルプスの湖の写真を開いた画面"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "19bc19607a9e",
+      "t": "5つのレイヤーに分かれたリヴィエラの旅行ポスターをCompositorに読み込んだ画面"
+    },
+    "rev:compositor:slides[0].caption": {
+      "h": "28c782d58d63",
+      "t": "5つのレイヤーはすべて分かれたままです。"
+    },
+    "rev:compositor:slides[1].alt": {
+      "h": "ec5903d2b3a0",
+      "t": "Compositorで太陽をリヴィエラの海岸線の背後、左側に移動した画面"
+    },
+    "rev:compositor:headline": {
+      "h": "da1344f7ba93",
+      "t": "Photoshopと比べて、Compositorの使い心地はどうですか？"
+    },
+    "rev:compositor:body": {
+      "h": "24c3d746749a",
+      "t": "**Photoshopより覚えることが少なくて済みます。** 左側におなじみのツールバー、右側にレイヤー一覧があり、その間のパネルはずっと少ないので、写真を広く表示できます。キャンバス上部のオプションはツールに合わせて変わるため、見出しを選ぶと文字サイズや配置をすぐ調整できます。"
+    },
+    "rev:compositor:result": {
+      "h": "f59f851be541",
+      "t": "ポスター上の画像を動かす操作はPhotoshopとよく似ていて、パネル内のレイヤーも見分けやすいです。PSDファイルを開くときは、Open ProjectではなくImportを使います。"
+    },
+    "rev:compositor:snag": {
+      "h": "526643612ee4",
+      "t": "スマートオブジェクトは通常の画像レイヤーに変換されますが、Compositorが事前に知らせてくれます。画像を移動することはできますが、複数のモックアップに配置したロゴを差し替えるには手作業が必要です。試した小さなサンプルファイル2つでは、PhotoCraftはスマートオブジェクトを保持しました。"
+    },
+    "rev:compositor:proof": {
+      "h": "2c87233075bb",
+      "t": "保存したCompositorプロジェクトの単語を変更する"
+    },
+    "rev:compositor:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:compositor:tradeoff": {
+      "h": "851712b69c2a",
+      "t": "Compositorでは文字、レイヤー、マスク、色調整を扱えます。**デザインを共有するときはファイル形式が重要です。** Photoshop用に書き出すと文字はピクセル画像になり、Curvesを含む調整レイヤーも含まれません。"
+    },
+    "rev:compositor:takeaway": {
+      "h": "0b7e8bce003a",
+      "t": "**自分で画像をデザインするMacユーザーにはCompositorが向いています。** ポッドキャストのカバーやツアーポスターなら、編集できるプロジェクトを1つ保存し、リリースごとに新しい画像を書き出せます。クライアントのPSDを返す前に、必ず確認してください。文字はピクセル画像になり、色や文字の見え方が変わることがあります。"
+    },
+    "rev:compositor:method[0][0]": {
+      "h": "1c48a9b2eb7d",
+      "t": "Photoshopは自社形式の基準となるため、個別のテストは行いませんでした。「総合」では満点として扱います。"
+    },
+    "rev:compositor:method[1][0]": {
+      "h": "4f8ae66179af",
+      "t": "サンプルPSDと保存したコピー、背景の切り抜き、オブジェクトの削除、宇宙の写真、街の名前にはCompositor 2.1.1を使いました。使用したアプリはオフラインで動作し、アップデートの確認とChatGPTおよびClaudeの設定へのアクセスを無効にしました。太陽の移動、ポスターのPhotoshopへの返送、保存したプロジェクトの開き直しには、こうした制限のないバージョン1.9.5を使いました。"
+    },
+    "rev:compositor:method[2][0]": {
+      "h": "50bcea770e22",
+      "t": "デザインサイト2つの無料Photoshopテンプレートを、PhotoCraftのWeb版バージョン0.24.6とCompositor 1.9.5で使いました。各テンプレートをアプリとPhotoshopで開き、見た目を比べました。続いてアプリ内で1か所編集してPSDを保存し、Photoshopで開いて同じ編集をPhotoshopで行ったものと比べました。スクリプトで編集内容が反映されていることを確認しました。どのアプリで作成したかを知らないAIレビュアー2人が画像を比較し、意見が分かれた場合は3人目が判定しました。テンプレート20個を使う予定でしたが、テスト条件を満たしたのは19個でした。1つのダウンロードが通常の上限である100 MBを超えていました。他の候補が対象外になったあと、上限を250 MBに上げてそのファイルを含めました。Compositorで正しく表示されなかった主な問題は、テクスチャ、光、陰影が欠けるか平坦になること（7件）と、色が明らかに違うこと（2件）でした。"
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "13bf3a279762",
+      "t": "小さなサンプルファイルは評価に含めていません。CompositorはサンプルPSD 26個中23個を開きました。開けなかった32ビットファイル3個とアートボード1つは対象外にしました。比較した22個のうち、Compositorで正しく表示されたのは10個でした。その10個に空のレイヤーを追加してPSDを書き出し、スクリプトでPhotoshopに再度読み込みました。編集を加えた状態でも9個は正しく表示されましたが、そのうち5個は編集しにくくなっていました。色の各チャンネルで0から255までの範囲に対し、最大8段階の差を許容しました。"
+    },
+    "rev:compositor:method[4][0]": {
+      "h": "cc1f058044a1",
+      "t": "背景の切り抜きとオブジェクトの削除には初期設定を使い、切り抜きではAdvancedも試しました。これらは機能の評価に含めていません。 "
+    },
+    "rev:compositor:method[4][1]": {
+      "h": "4aa70c3663f9",
+      "t": "手順と結果"
+    },
+    "rev:compositor:method[5][0]": {
+      "h": "959e3228a011",
+      "t": "Photoshopの画像：このファイルではタイトルが画像になっているため、文言を変えるには文字を置き換える必要があります。"
+    },
+    "rev:compositor:compat.heading": {
+      "h": "b3f2789b3fa8",
+      "t": "Photoshopとのファイル共有"
+    },
+    "rev:compositor:compat.body": {
+      "h": "e153bcf28236",
+      "t": "**PSDの警告をすべて確認し、色と文字に注意してください。** ほとんどのサンプルファイルを読み込む前に、Compositorは読み込まれない要素を表示しました。ただし、描画モードとクリッピングを組み合わせたファイル1つは、警告なしで見た目が変わりました。クライアントが完成デザインだけを必要としている場合は、PNGを送りましょう。"
+    },
+    "rev:compositor:compat.evidence": {
+      "h": "c7db2f782044",
+      "t": "26件すべての結果を見る"
+    },
+    "rev:compositor:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "確認すること"
+    },
+    "rev:compositor:compat.table.takeaway": {
+      "h": "43af229d7ceb",
+      "t": "修正にはCompositorのネイティブプロジェクトを使い、完成した画像はPNGで送り、Photoshopとの間でやり取りするPSDはすべて確認してください。"
+    },
+    "rev:compositor:compat.table.caption": {
+      "h": "787d5987eda5",
+      "t": "テンプレートの確認（19ファイル）にはCompositor 1.9.5を使用し、小さなサンプルPSDの確認（26個中22個）には2.1.1を使用しました。小さなサンプルでは、Photoshopの個別機能が正しく表示されるかを確認しており、大きなプロジェクトの読み込み具合は調べていません。"
+    },
+    "rev:compositor:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:compositor:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "結果の見方"
+    },
+    "rev:compositor:compat.table.row[0].c[0]": {
+      "h": "7037899c0741",
+      "t": "19個中10個が合格"
+    },
+    "rev:compositor:compat.table.row[0].c[1]": {
+      "h": "041b72942535",
+      "t": "19個中10個のテンプレートはCompositor 1.9.5で正しく表示され、編集内容を保ったままPhotoshopに戻せました。7個ではテクスチャや陰影が失われ、2個では色が変わりました。"
+    },
+    "rev:compositor:compat.table.row[1].c[0]": {
+      "h": "997503d55a90",
+      "t": "22個中10個が正しく表示"
+    },
+    "rev:compositor:compat.table.row[1].c[1]": {
+      "h": "ce4371d64f9d",
+      "t": "まず色調整を確認してください。Compositor 2.1.1では、Brightness/Contrast、Exposure、Invert、Thresholdのレイヤーが読み込まれませんでした。Curvesを使っても見た目に変化はありませんでした。32ビットファイル3個とアートボード1つは対象外にしました。"
+    },
+    "rev:compositor:compat.table.row[2].c[0]": {
+      "h": "d3405af2f065",
+      "t": "10個中9個が正しく表示"
+    },
+    "rev:compositor:compat.table.row[2].c[1]": {
+      "h": "f7b45dae8268",
+      "t": "2.1.1で空のレイヤーを追加したあとも、10個中9個のコピーはPhotoshopで正しく表示されました。その9個のうち5個は編集しにくくなっていました。別のポスターでは、バージョン1.9.5で文字がピクセル画像になりました。"
+    },
+    "rev:compositor:compat.table.row[3].c[0]": {
+      "h": "8cd8a2e671f9",
+      "t": "編集可能な状態を維持"
+    },
+    "rev:compositor:compat.table.row[3].c[1]": {
+      "h": "37126210040a",
+      "t": "1.9.5では、見出しとレイヤーはプロジェクトを閉じて開き直したあとも編集できました。"
+    },
+    "rev:compositor:story:cutouts.heading": {
+      "h": "fd2eff02ddbb",
+      "t": "背景の切り抜きはどのくらいきれいですか？"
+    },
+    "rev:compositor:story:cutouts.b[0].t[0]": {
+      "h": "da2c9be31ab9",
+      "t": "**小さな画像なら十分ですが、印刷する前に縁を確認してください。** Remove Backgroundを使うと、フクロウの背景はほぼ取り除けます。片方の耳の羽の間に背景が少し残り、顔の周りには細く少しギザギザした縁が残ります。Advancedでは輪郭がより柔らかくなりますが、背景の残りは同じです。Photoshopは細くふわふわした羽をより多く残せるため、髪や毛皮の切り抜きには今も適しています。同じ写真ではPhotoCraftのMacアプリの結果が悪く、背景の大部分が残りました。"
+    },
+    "rev:compositor:story:cutouts.b[1].img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Photoshopでフクロウをきれいに切り抜き、Propertiesパネルにレイヤーマスクを表示した画面"
+    },
+    "rev:compositor:story:cutouts.b[1].img[0].detail": {
+      "h": "26613805c34c",
+      "t": "ワンクリック"
+    },
+    "rev:compositor:story:cutouts.b[1].img[1].alt": {
+      "h": "ba36f201fc67",
+      "t": "Compositorで同じフクロウを切り抜いた画像。左耳の羽の間に背景が残っています"
+    },
+    "rev:compositor:story:cutouts.b[1].img[1].detail": {
+      "h": "0513b90ea655",
+      "t": "Remove Background、Basic"
+    },
+    "rev:compositor:story:cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:compositor:story:cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:compositor:story:cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:compositor:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "t": "写真からオブジェクトを削除できますか？"
+    },
+    "rev:compositor:story:removing-objects.b[0].t[0]": {
+      "h": "78b556433e2a",
+      "t": "**小さな不要物なら削除できますが、大きな物を消すと修復が必要です。** やわらかな星雲を背景にした明るい星2つは、きれいに消えました。砂漠の写真からバスを消すと地面は自然に見えますが、丘の輪郭が急に切れ、空には薄くぼやけた跡が残ります。Photoshopの塗りつぶしのほうが完成に近い仕上がりです。この作業をよくするなら、違いが出ます。"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Compositorで投げ縄ツールを使い、砂漠の放置バスを囲んだ画面"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Photoshopでバスを砂漠の地面に置き換えた画像"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Compositorでは、バスが砂漠の地面に置き換わっています。丘は不自然に切れており、空には白っぽくぼやけた跡が残っています"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
+      "h": "b94aaf88ff32",
+      "t": "ChatGPT や Claude に接続する必要はありますか？"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
+      "h": "dd6570df25fc",
+      "t": "**接続は不要なので、必要になるまでそのままにしておきましょう。** Compositor のドキュメントによると、ChatGPT や Claude を使って開いているプロジェクトを編集できますが、こちらでは試していません。AI アプリへのアクセス権が一部必要です。標準の Mac アプリには、"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[1]": {
+      "h": "6fe845a71c53",
+      "t": "ChatGPT の設定フォルダを変更し、Claude の設定の一部を読み取る権限があります"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[2]": {
+      "h": "d3fdb5bfee4f",
+      "t": "。これは、"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[3]": {
+      "h": "beca264a1f45",
+      "t": "設定の「Connect」ボタン"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[4]": {
+      "h": "c87380a452e1",
+      "t": "を使うためです。設定を非公開にしておきたい場合は、どちらにも接続せずに、このレビューで紹介するほかの機能をすべて使えます。"
+    },
+    "rev:compositor:st:color-adjustments.heading": {
+      "h": "a45b7d1e2535",
+      "t": "色の調整"
+    },
+    "rev:compositor:st:color-adjustments.body": {
+      "h": "7cfdd4a6dd67",
+      "t": "**色の作業は、最初に使ったアプリで仕上げましょう。** Compositor 1.9.5 では、Photoshop の星雲写真のレイヤー 12 枚はすべて保持されましたが、明るい雲の周りにあった緑の影が黄土色に変わりました。書き出した画像には青がまったくありませんでした。Compositor は、読み込み前に色の調整結果が異なる場合があると警告します。レイアウト作業では、色を整えてから統合した画像を読み込みましょう。"
+    },
+    "rev:compositor:st:template-test.heading": {
+      "h": "a8665f6b4955",
+      "t": "文字は正しく表示されますか？"
+    },
+    "rev:compositor:st:template-test.result": {
+      "h": "0b0999f9fe8f",
+      "t": "**公開する前に、各行の最後の文字を確認しましょう。** Compositor 1.9.5 では NICE が NIC に、置き換えた LYON が LYO と表示されました。フォントをインストールしていても、キャンバス上でも書き出した画像でも最後の文字が欠けていました。Photoshop と PhotoCraft では、どちらの単語もすべて表示されました。文字の多いポスターには、まず PhotoCraft を試してみましょう。"
+    },
+    "rev:compositor:st:template-test.advice": {
+      "h": "111b73c8d6d5",
+      "t": "文字が欠けていたら、テキストボックスの幅を広げてください。これで文字は戻りましたが、単語をもう一度中央揃えにする必要がありました。ポスター 1 枚ならすぐ直せますが、複数枚では時間がかかります。"
+    },
+    "rev:compositor:st:template-test.evidence": {
+      "h": "e71770fb5ef9",
+      "t": "テキストレイヤーと書き出し結果を比較"
+    },
+    "orig:photoshop:plans": {
+      "h": "f62b7c325b25",
+      "t": "Adobe の Photography プランには Photoshop と Lightroom が含まれ、米国の年間プランでは月額 $19.99 で毎月請求されます。Lightroom を使うためにこのプランを続けるなら、エディターを乗り換えても節約にはなりません。料金は 2026年12月に確認しました。"
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "Photoshop の無料代替アプリを比較"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "同じアルプスの湖の写真を開いた Photoshop"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "「Curves」のプロパティを開いた Photoshop の夕焼け画像"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Photoshop で同じレイヤーを使った Riviera のポスター"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "何もインストールせずにブラウザーで編集するなら"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "描画やデジタルペイントをするなら"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "色はどのくらい一致しますか？"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "3 つの Mac アプリはすべて、このハッブル宇宙望遠鏡の写真のレイヤー 12 枚を保持しました。色も保ったのは 2 つだけです。Photoshop は元の画像を正確に再現し、PhotoCraft の画像もほとんど見分けがつかないほどでした。Compositor では星雲が黄色に変わりました。PNG のすべてのピクセルで青の値がゼロでした。"
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Photoshop では元の画像と同じ、Bug Nebula の緑と金色の雲"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "PhotoCraft でも同じ緑の影と金色のハイライト"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Compositor では雲と影が黄色に変化"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "2 つの色のテストを見る"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "Photoshop のテンプレートを編集し続けられますか？"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "旅行ポスターは簡単に使い回せると便利です。デザインはそのままに、都市名だけを変えられます。Mac アプリで Nice を Lyon に変更したところ、Photoshop と PhotoCraft では名前全体が書き出されました。Compositor の PNG では LYO までしか表示されませんでした。"
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "Photoshop でも、フォントがないとレイアウトが変わることがあります。ここでは、3 つのアプリすべてで同じ Mac に Arial Bold をインストールしました。PhotoCraft の PSD では、Photoshop で名前を編集できる状態が保たれました。Compositor 1.9.5 では画像に変換され、最後の文字も欠けていました。"
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "日付の上、丘と沈む夕日の下に NICE と入った Riviera の旅行ポスター"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "編集可能なポスターをダウンロード（PSD）"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "Photoshop では日付の上に LYON が中央揃えで表示"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "PhotoCraft では日付の上に LYON の 4 文字すべてが表示"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "Compositor では日付の上に LYO だけが表示"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "元のテキストと書き出し結果を比較"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "レイヤーと Smart Objects"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "来週、クライアントが商品写真を差し替える必要がある場合、Smart Object を使えば元の素材をレイアウト内に保持できます。Smart Object を含む 2 つの小さなサンプルファイルでは、PhotoCraft は Smart Object のまま保持しました。Compositor では通常の画像レイヤーに変換されました。画像を移動することはできますが、元の素材とのリンクは失われます。"
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "ファイルの結果を見る"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "細かな羽毛まで残る切り抜きはどれですか？"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop ではワンクリックで、フクロウの顔の周りの細い羽毛まで残りました。**PhotoCraft では背景の多くが残りました。** フクロウを囲むように範囲を指定すると改善しましたが、細い羽毛が切れました。Compositor では背景のほとんどが取り除かれましたが、細い縁取りと耳の羽毛の間に背景の一部が残りました。これらは Mac アプリで、PhotoCraft 0.24.6 と Compositor 2.1.1 です。"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Photoshop でフクロウをきれいに切り抜いた画像。プロパティパネルにはレイヤーマスクが表示"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "PhotoCraft でワンクリック後の同じフクロウ。背景の大部分が残った状態"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "PhotoCraft でフクロウを囲むように範囲指定した後の画像。頭の後ろと耳の間に背景が残った状態"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "Compositor で切り抜いた同じフクロウ。左耳の羽毛の間に背景の一部が残った状態"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "大きなオブジェクトを削除した後、どれくらい修正が必要ですか？"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**バスの後ろにある丘を見てください。** Photoshop では、砂漠の背景がほぼ自然に仕上がりました。Compositor では丘が不自然に切れ、空がぼやけました。PhotoCraft では岩の模様が繰り返され、輪郭を修正する必要がありました。柔らかな背景にある小さく明るい星は、3 つの Mac アプリすべてできれいに切り抜けました。"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Compositor で投げなわツールを使い、輪郭を囲んだ砂漠の放置バス"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Photoshop でバスが砂漠の地面に置き換わった画像"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Compositorでは、バスが砂漠の地面に置き換わっています。丘は不自然に切れており、空には白っぽくぼやけた跡が残っています"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "PhotoCraft でバスが粗く繰り返された岩の模様に覆われた画像"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "t": "現代のオープンソース開発の力を示す素晴らしい例として、Filter Layers（ぼかしやシャープ化に使う調整レイヤーのような機能）の追加をリクエストしたところ、1 日以内にアプリに追加されました。"
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "t": "開発者は Sequoia OS 15.x をサポートしないことを明確に決めたようです。そのため、Universal バイナリであるにもかかわらず、現在 Compositor は私の M1 iMac では動きません。"
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily、2026年"
+    },
+    "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
+      "h": "2decb259da6c",
+      "t": "これらのアプリの時間計測はまだ終わっていません。"
+    },
+    "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/compositor:Compositor:User feedback.s": {
+      "h": "6d03d5571f93",
+      "t": "最近の実体験に基づくレビューが3件見つかりましたが、評価を付けるには不十分です。"
+    },
+    "gr:reviews/compositor:Compositor:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "レビューが少なすぎます"
+    }
+  }
+}

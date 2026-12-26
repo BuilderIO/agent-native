@@ -1,0 +1,364 @@
+{
+  "units": {
+    "rev:materialcraft:title": {
+      "h": "ec66648da2dc",
+      "t": "MaterialCraft 리뷰: Substance 3D Designer와 비교한 무료 3D 재질 제작 앱"
+    },
+    "rev:materialcraft:desc": {
+      "h": "c009a38cdeaf",
+      "t": "MaterialCraft는 슬라이더로 조정할 수 있는 블록을 연결해 반복되는 3D 재질을 만들고 완성된 이미지를 렌더링합니다. 다른 앱으로 넘길 수 없는 부분을 확인해 보세요."
+    },
+    "rev:materialcraft:edition": {
+      "h": "a2877238ff94",
+      "t": "2026년 12월 테스트 · 웹, Mac 및 명령줄 도구에서 MaterialCraft 0.5.0"
+    },
+    "rev:materialcraft:v.intro": {
+      "h": "5a95b568d7ed",
+      "t": "MaterialCraft는 블록을 연결하고 슬라이더로 조정해 표면을 만든 다음 완성된 이미지를 렌더링합니다. 패턴이 너무 세밀하면 오류가 발생할 수 있으며, 다른 앱에서 조정할 수 있는 SBSAR 출력 기능은 없습니다."
+    },
+    "rev:materialcraft:v.good[0]": {
+      "h": "cdd0e17d9cd3",
+      "t": "**모든 부분을 직접 만들 필요는 없습니다.** MaterialCraft에는 연결하고 조정할 수 있는 완성된 구성 요소가 많이 포함되어 있습니다."
+    },
+    "rev:materialcraft:v.good[1]": {
+      "h": "58b3dcc933f8",
+      "t": "**슬라이더 하나로 벽 전체를 바꿀 수 있습니다.** 돌 크기를 줄이면 모델의 패턴도 함께 바뀝니다."
+    },
+    "rev:materialcraft:v.good[2]": {
+      "h": "46c6d5042d1b",
+      "t": "**앱을 구매하지 않아도 재질을 공유할 수 있습니다.** 누구나 계정 없이 Windows, Mac, Linux 또는 브라우저에서 프로젝트를 열 수 있습니다."
+    },
+    "rev:materialcraft:v.bad[0]": {
+      "h": "9c7581695919",
+      "t": "**세밀한 재질은 오류와 함께 중단될 수 있습니다.** 패턴이 너무 촘촘해지면 일부 블록에서 처리가 멈춥니다. 코드를 살펴본 한 사용자는 제한을 높이는 설정을 찾지 못했습니다."
+    },
+    "rev:materialcraft:v.bad[1]": {
+      "h": "af47e540252b",
+      "t": "**Designer 사용자와 함께 작업할 때는 위험이 따릅니다.** Designer 프로젝트 12개를 수정해 다시 보냈을 때, 수정 사항이 반영된 상태로 제대로 보인 것은 4개뿐이었습니다. MaterialCraft는 SBSAR도 만들 수 없습니다. 따라서 팀에서 Painter나 게임 엔진의 Substance 플러그인으로 파일을 여는 경우 Designer를 대체할 수 없습니다."
+    },
+    "rev:materialcraft:choice": {
+      "h": "207860f8b712",
+      "t": "무료 오픈 소스 Substance 3D Designer 대안"
+    },
+    "rev:materialcraft:reason": {
+      "h": "730c7bc53372",
+      "t": "**표면을 한 번 만든 다음 슬라이더로 바꿔 보세요.** Get을 선택하면 MaterialCraft 웹 버전이 설치되며, 누구나 계정 없이 브라우저에서 프로젝트를 열 수 있습니다."
+    },
+    "rev:materialcraft:win.alt": {
+      "h": "2217bb9b3095",
+      "t": "Mac의 MaterialCraft에서 연결된 블록과 둥근 큐브 위에 표시된 유약 처리 녹색 타일"
+    },
+    "rev:materialcraft:headline": {
+      "h": "e434f78749c6",
+      "t": "Designer와 비교하면 어떤가요?"
+    },
+    "rev:materialcraft:body": {
+      "h": "a1e021558f97",
+      "t": "**블록 하나를 바꾸면 표면 전체에 영향을 줄 수 있습니다.** 모델에서 결과를 확인하고 설정을 슬라이더로 만들어 나중에 조정할 수 있습니다."
+    },
+    "rev:materialcraft:result": {
+      "h": "e04179f2a42c",
+      "t": "간단한 벽이나 페인트 표면이라면 MaterialCraft로 작업을 모두 마칠 수 있습니다. 패턴을 만들고, 모델에 적용해 확인하고, 슬라이더로 조정한 다음 게임이나 3D 앱에 필요한 이미지를 저장할 수 있습니다."
+    },
+    "rev:materialcraft:snag": {
+      "h": "8f2e6083abce",
+      "t": "필요한 크기에서 패턴을 확인하세요. Mac 명령줄 도구에서 1024픽셀로 Dirt 4를 실행했을 때 오류가 발생했습니다. 나머지 재질을 만들기 전에 더 작은 크기나 다른 패턴을 시도해 보세요."
+    },
+    "rev:materialcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:materialcraft:tradeoff": {
+      "h": "c5253ad03b3f",
+      "t": "**MaterialCraft에는 기본 도구와 완성된 구성 요소 라이브러리가 다양하게 있습니다.** 이후 작업에서는 Designer가 더 뛰어납니다. SBSAR 파일을 사용하면 다른 앱에서도 슬라이더를 조정할 수 있습니다. 글꼴 사용의 자유도도 더 큽니다."
+    },
+    "rev:materialcraft:takeaway": {
+      "h": "1bb1a925f85c",
+      "t": "**직접 재질을 만들고 완성된 이미지만 필요하다면 전환해 보세요.** MaterialCraft는 게임 프로젝트, 3D 장면, 재질 제작을 배우는 분에게 잘 맞습니다. 이미 Designer 프로젝트가 있다면 취소하기 전에 가장 중요한 프로젝트의 복사본을 열어 보세요.\n\n**다른 사람이 재질을 조정한다면 Designer를 계속 사용하세요.** 재질을 판매하거나 세밀한 재질을 기한에 맞춰 완성해야 하는 경우도 마찬가지입니다. MaterialCraft에서 블록 처리가 멈추면 단순화하거나 재질 크기를 줄여야 합니다. 그렇게 해도 항상 해결되는 것은 아닙니다."
+    },
+    "rev:materialcraft:feedback": {
+      "h": "b17d125d65ce",
+      "t": "기능 등급은 Designer와 MaterialCraft를 같은 18가지 도구로 비교합니다. Get을 선택하면 MaterialCraft 웹 버전이 설치됩니다. 사용해 본 기능은 Designer 프로젝트에 웹 버전을, 나머지에는 Mac 앱과 명령줄 도구를 사용했습니다. 제작사의 문서와 소스 코드도 참고했습니다. Designer 관련 내용은 모두 Adobe 문서를 바탕으로 합니다. Mac에서 MaterialCraft 웹 버전(0.5.0)과 Designer 16.1.2로 Designer 프로젝트 12개를 사용해 봤습니다. 12개 모두 다른 사람들이 만들어 공개한 프로젝트입니다. 그중 5개는 같은 6개 블록으로 만들고 값만 다르게 설정한 금속 재질입니다. 각 프로젝트를 MaterialCraft에서 열어 15분 안에 값 하나를 바꾸고 SBS로 저장한 뒤, Designer에서 원본 옆에 복사본을 열어 같은 변경 사항을 확인했습니다. 진행 중에 변경 후 재계산 시간 제한을 30분으로 정했습니다. 프로젝트 2개는 첫 번째 시도에서 결과 없이 끝나 다시 시도했으며, 두 번째 결과만 반영했습니다. 12개 모두 MaterialCraft에서 열렸고, 복사본 12개 중 7개가 Designer에서 수정 사항이 적용된 상태로 복구 과정 없이 열렸습니다. 이 7개 중 4개는 AI 판독기 2개 모두 보기에 적절했습니다. 7개 중 돌과 녹슨 재질 2개는 원본보다 세부 표현이 더 풍부했습니다. MaterialCraft는 복사본에 그림 크기 1024px를 저장합니다. 원본에는 크기가 지정되지 않아 Designer에서 256px로 표시됩니다. 마지막 나무 판자 세트에 대해서는 판독기들의 의견이 달랐습니다. 나머지 복사본 5개는 금속 재질입니다. Designer에서 블록 간 연결이 빠진 채 열렸고, 변경 사항도 적용되지 않았습니다. MaterialCraft에서는 금속광과 광택 그림이 검은색이었지만, Designer에서 원본은 색이 표시됩니다. 나머지 7개가 MaterialCraft 안에서 어떻게 보이는지는 점수에 반영하지 않았습니다. 두 앱의 그림 크기와 3D 조명을 동일하게 설정하지 않았기 때문입니다. 이는 저희의 실수였고, 판독기들의 답변을 확인한 뒤 해당 비교는 제외하기로 했습니다. SBS는 Designer 전용 형식이므로 호환성은 100점으로 계산합니다. 호환성은 별도로 테스트하지 않았습니다. 버그 보고서는 구체적인 문제를 보여 주는 자료이며 사용자 피드백 등급에는 반영하지 않습니다."
+    },
+    "rev:materialcraft:perf": {
+      "h": "d713f2f0fea3",
+      "t": "Linux와 NVIDIA L4 그래픽 카드에서 Material Maker가 세 작업 모두 더 빨랐습니다. 4096픽셀 재질 그래프를 512픽셀 미리보기로 여는 데 Material Maker는 3.9초, MaterialCraft는 6.5초가 걸렸습니다. 2048픽셀에서 Levels 경계 하나를 바꾸는 데 Material Maker는 GPU에서 0.04초가 걸렸고, WebAssembly에서 프로세서 스레드 하나로 재질을 계산하는 MaterialCraft는 8.7초가 걸렸습니다. 4096픽셀 맵 3개를 내보내는 데 Material Maker는 25.4초, MaterialCraft는 37.8초가 걸렸습니다. 로그인된 사본이 하나 더 없어 Substance 3D Designer는 시간을 측정하지 않았습니다."
+    },
+    "rev:materialcraft:compat.heading": {
+      "h": "40b7de4932a7",
+      "t": "Designer 프로젝트를 열 수 있나요?"
+    },
+    "rev:materialcraft:compat.body": {
+      "h": "6e5e964a5089",
+      "t": "**원본 Designer 프로젝트를 보관하세요.** MaterialCraft 제작자는 모든 변경 사항이 다시 전달된다고 보장하지 않습니다. 필요한 크기에서 패턴을 확인하세요. Mac 명령줄 도구에서 1024픽셀로 Dirt 4를 실행했을 때 오류가 발생했습니다."
+    },
+    "rev:materialcraft:compat.evidence": {
+      "h": "f34447b469e4",
+      "t": "MaterialCraft의 파일 형식"
+    },
+    "rev:materialcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져올 파일"
+    },
+    "rev:materialcraft:compat.table.takeaway": {
+      "h": "6c93ad5d4228",
+      "t": "원본 .sbs 프로젝트와 리소스 폴더를 함께 보관하고, 복사본을 Designer에서 다시 확인하세요."
+    },
+    "rev:materialcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:materialcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 결과"
+    },
+    "rev:materialcraft:compat.table.row[0].c[0]": {
+      "h": "a645794e7947",
+      "t": "12개 중 7개는 변경 사항 유지, 4개는 제대로 표시"
+    },
+    "rev:materialcraft:compat.table.row[0].c[1]": {
+      "h": "5d209a68e744",
+      "t": "12개 프로젝트 모두 MaterialCraft 웹 버전에서 열렸습니다. 복사본 7개는 Designer에서 수정 없이 다시 열렸고 변경 사항도 유지됐습니다. 두 AI 판독기 모두 그중 4개가 제대로 표시된다고 평가했습니다. 변경 사항이 사라진 5개는 같은 블록으로 만든 금속 재질이었습니다."
+    },
+    "rev:materialcraft:compat.table.row[1].c[0]": {
+      "h": "8a160fdb8a84",
+      "t": "열 수 없음"
+    },
+    "rev:materialcraft:compat.table.row[1].c[1]": {
+      "h": "b2d325c53565",
+      "t": "MaterialCraft는 SBSAR을 열거나 Painter 또는 게임 엔진의 Substance 플러그인용 SBSAR을 만들 수 없습니다. SBSAR 파일만 있다면 블록을 수정할 수 있도록 SBS 프로젝트를 요청하세요."
+    },
+    "rev:materialcraft:story:ready-made-parts.heading": {
+      "h": "27338a62a6c7",
+      "t": "타일을 하나씩 직접 그려야 하나요?"
+    },
+    "rev:materialcraft:story:ready-made-parts.body": {
+      "h": "3385ac2b0a17",
+      "t": "**아니요. 타일 색을 한 번에 모두 바꿀 수 있습니다.** 이 유약 패턴에서는 블록 하나가 색을 제어하고 다른 블록이 가장자리를 부드럽게 만듭니다. MaterialCraft Mac 명령줄 도구(0.5.0)로 패턴을 만들고 렌더링한 다음 Mac 앱에서 프로젝트를 열었습니다.\n\n더 빠르게 시작하려면 라이브러리 패턴을 필요한 크기로 사용해 보세요. Mac 명령줄 도구는 라이브러리 항목 180개 중 163개를 1024픽셀로 렌더링했습니다. 나머지 17개는 실패했습니다."
+    },
+    "rev:materialcraft:story:ready-made-parts.img[0].alt": {
+      "h": "f46c83da3c61",
+      "t": "Mac의 MaterialCraft에서 연결된 블록과 둥근 큐브 위에 표시된 유약 처리 녹색 타일"
+    },
+    "rev:materialcraft:story:ready-made-parts.img[1].alt": {
+      "h": "2b23198f4728",
+      "t": "둥근 표면에 유약 처리를 한 녹색 타일"
+    },
+    "rev:materialcraft:story:check-the-finish.heading": {
+      "h": "799569e01c2a",
+      "t": "모서리에서 마감이 어떻게 보일까요?"
+    },
+    "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
+      "h": "0ea853ef0586",
+      "t": "**3D 미리보기로 모서리의 광택을 쉽게 확인할 수 있습니다.** MaterialCraft 웹 버전에서는 같은 재질을 평면과 둥근 큐브에 적용해 볼 수 있습니다. 큐브가 회전하면서 빛이 모서리에 비치는 모습을 확인할 수 있습니다."
+    },
+    "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
+      "h": "8fe7c1f1d65e",
+      "t": "패턴을 확인할 때는 평면 보기가 더 좋습니다. 최종 판단을 내리기 전에 직접 만든 모델에 재질을 적용하고 장면의 조명 아래에서 확인해 보세요."
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "73148ce02f05",
+      "t": "MaterialCraft에 열린 기본 Atomic 노드 그래프, 3D Rounded 큐브 및 2D 미리보기. 3D 보기에서 드래그하면 음영 처리된 큐브가 회전하고 다시 드래그하면 시작 각도로 돌아옵니다."
+    },
+    "rev:materialcraft:story:share-a-material.heading": {
+      "h": "e93e100255f6",
+      "t": "나중에 다른 사람이 재질을 조정할 수 있나요?"
+    },
+    "rev:materialcraft:story:share-a-material.b[0].t[0]": {
+      "h": "5d6700fd7fa3",
+      "t": "**팀원은 MaterialCraft나 TextureCraft 데스크톱 앱에서 재질을 조정할 수 있습니다.** 누구나 계정 없이 브라우저에서 프로젝트를 열 수 있습니다. TextureCraft에서 슬라이더를 사용하려면 두 데스크톱 앱을 모두 설치해야 합니다."
+    },
+    "rev:materialcraft:story:share-a-material.b[1].t[0]": {
+      "h": "4745a9399f15",
+      "t": "이 돌벽은 프로젝트를 공유하면 좋은 이유를 보여 줍니다. 슬라이더 3개로 팀원이 벽의 돌 개수, 표면 결, 돌 사이 간격을 조정할 수 있습니다."
+    },
+    "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
+      "h": "748949bf1687",
+      "t": "원통에 적용된 돌벽과 그래프 옆 평면 미리보기. Stones across는 11, Surface grain은 0.55, Gap width는 2.50으로 설정됨"
+    },
+    "rev:materialcraft:story:share-a-material.b[3].t[0]": {
+      "h": "24e807714acd",
+      "t": "MaterialCraft는 SBSAR 파일을 내보낼 수 없으므로 Substance 3D Painter나 게임 엔진 플러그인을 사용하는 사람에게 슬라이더를 전달할 수 없습니다. 대신 완성된 텍스처 이미지를 보낼 수 있습니다."
+    },
+    "rev:materialcraft:qa[0][0]": {
+      "h": "2a5b60a42237",
+      "t": "MaterialCraft는 정말 무료인가요?"
+    },
+    "rev:materialcraft:qa[0][1]": {
+      "h": "00652b6857dc",
+      "t": "**네, 계정도 필요하지 않습니다.** MIT 또는 Apache 2.0 라이선스로 공개된 오픈 소스입니다. Designer는 Adobe의 월 $59.99 Substance 3D Collection에 포함되어 있습니다. Steam에서도 판매하며 Indie 요금제는 월 $24.99, 2026 버전은 한 번만 $199.99를 내면 됩니다."
+    },
+    "rev:materialcraft:qa[0][2]": {
+      "h": "77ad4c539476",
+      "t": "Adobe Substance 3D 가격"
+    },
+    "rev:materialcraft:qa[1][0]": {
+      "h": "3fed46142496",
+      "t": "MaterialCraft 재질을 Blender나 게임 엔진에서 사용할 수 있나요?"
+    },
+    "rev:materialcraft:qa[1][1]": {
+      "h": "acd621e32caa",
+      "t": "**네, 이미지로 사용할 수 있습니다.** base color, normal, roughness, metallic 및 height를 내보낸 다음 3D 앱에서 연결하세요. MaterialCraft는 MaterialX도 내보낼 수 있어 이를 읽는 앱에서 사용할 수 있습니다."
+    },
+    "rev:materialcraft:qa[1][2]": {
+      "h": "da3bc1b6358c",
+      "t": "MaterialCraft에서 내보내는 항목"
+    },
+    "rev:materialcraft:qa[2][0]": {
+      "h": "7bfee6dba687",
+      "t": "MaterialCraft에서 SBSAR을 열 수 있나요?"
+    },
+    "rev:materialcraft:qa[2][1]": {
+      "h": "71432b4ac87e",
+      "t": "**아니요. 대신 SBS 프로젝트를 요청하세요.** SBSAR에는 완성된 재질과 제작자가 선택한 슬라이더가 들어 있으며, 재질을 만든 블록은 들어 있지 않습니다."
+    },
+    "rev:materialcraft:qa[2][2]": {
+      "h": "681317bd2c7b",
+      "t": "Adobe의 SBSAR 파일 안내"
+    },
+    "rev:materialcraft:qa[3][0]": {
+      "h": "86b626dc4c32",
+      "t": "다른 사람에게 보낼 MaterialCraft 파일은 무엇인가요?"
+    },
+    "rev:materialcraft:qa[3][1]": {
+      "h": "7393f6126015",
+      "t": "**MaterialCraft를 사용하는 사람에게는 MCRAFT 파일을 보내세요.** 프로젝트와 이미지를 함께 보관합니다. SBS 프로젝트는 이미지를 별도 폴더에 저장하므로 SBS 파일과 해당 폴더를 함께 압축하세요."
+    },
+    "rev:materialcraft:qa[3][2]": {
+      "h": "dd2966c06874",
+      "t": "MaterialCraft 프로젝트 저장 방법"
+    },
+    "rev:materialcraft:qa[4][0]": {
+      "h": "1d6f3f6128ff",
+      "t": "MaterialCraft에 기능을 추가할 수 있나요?"
+    },
+    "rev:materialcraft:qa[4][1]": {
+      "h": "16fd6a5d46c0",
+      "t": "**네, Apps & Mods에서 작은 추가 기능인 모드를 설치하면 됩니다.** “Find dead ends”는 이어지는 곳이 없는 블록을 알려 주고, “Trace impact”는 변경 사항이 어디에 영향을 주는지 보여 줍니다. 둘 다 재질을 수정하지는 않습니다."
+    },
+    "rev:materialcraft:qa[4][2]": {
+      "h": "06b335fd52c4",
+      "t": "모드 둘러보기"
+    },
+    "rev:materialcraft:rep:fb[0].miss": {
+      "h": "f08b71928f0b",
+      "t": "한 사용자는 **일부 노이즈 패턴이 큰 크기에서 제대로 작동하지 않는다**고 제보했습니다."
+    },
+    "rev:materialcraft:rep:fb[0].q[0].text": {
+      "h": "b2b0894225b4",
+      "t": "일부 라이브러리 노이즈는 배율이 높을 때 제대로 작동하지 않습니다"
+    },
+    "rev:materialcraft:rep:fb[0].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:materialcraft:note:publish-sbsar": {
+      "h": "c2f12ac8de71",
+      "t": "대신 MaterialCraft는 자체 MCMAT 파일로 저장합니다. 제작자는 이 파일을 읽는 앱으로 TextureCraft를 안내합니다."
+    },
+    "rev:materialcraft:note:outside-fonts": {
+      "h": "3feff16122e0",
+      "t": "MaterialCraft는 프로젝트에 저장된 글꼴을 사용하지만, 글꼴을 추가하는 명령은 없습니다. 글꼴이 없으면 보통 알림 없이 Liberation Mono로 대체됩니다."
+    },
+    "rev:materialcraft:note:sbs-projects": {
+      "h": "94101ad8a3da",
+      "t": "MaterialCraft 웹 버전에서 Designer 프로젝트 12개를 테스트했습니다. 12개 모두 MaterialCraft에서 열렸고, 복사본 12개 중 7개는 변경 사항이 반영된 상태로 복구 없이 Designer에서 열렸습니다. 그 7개 중 4개는 AI 판독기 2개 모두에서 제대로 보였습니다. MaterialCraft 제작사는 모든 변경 사항을 되돌릴 수 있다고 보장하지 않으므로 원본은 보관하고 복사본에서 작업하세요."
+    },
+    "rev:materialcraft:note:adjust-in-painter": {
+      "h": "673d0ac308d7",
+      "t": "Designer의 슬라이더는 Substance 3D Painter에서 작동합니다. 두 앱을 모두 설치하면 MaterialCraft의 슬라이더는 TextureCraft 데스크톱 앱에서 작동합니다. 웹 버전에서는 슬라이더가 표시만 됩니다."
+    },
+    "rev:materialcraft:note:ready-made-blocks": {
+      "h": "488a4285ac7a",
+      "t": "Mac에서 MaterialCraft 명령줄 도구를 사용했을 때 라이브러리 항목 180개 중 163개가 1024픽셀에서 작동했습니다. 나머지 17개는 작동하지 않았습니다."
+    },
+    "rev:materialcraft:note:svg-artwork": {
+      "h": "c3f4e52400d8",
+      "t": "Designer와 MaterialCraft에서는 먼저 SVG 텍스트를 도형으로 바꾸지 않으면 텍스트가 포함되지 않습니다. Designer는 그라데이션도 지원하지 않고, MaterialCraft에서는 링크된 그림이 포함되지 않습니다."
+    },
+    "rev:materialcraft:note:image-export": {
+      "h": "ef7b5c724323",
+      "t": "Designer와 MaterialCraft는 PNG, TGA, EXR 등으로 저장합니다. Mac 앱에서 높이 맵을 16비트 PNG로 내보냈습니다."
+    },
+    "rev:materialcraft:note:connected-blocks": {
+      "h": "118031331b5b",
+      "t": "두 앱 모두 블록을 연결해 머티리얼을 만듭니다."
+    },
+    "rev:materialcraft:note:3d-preview": {
+      "h": "0886aead9de7",
+      "t": "두 앱 모두 작업 중 모델에 머티리얼을 표시합니다."
+    },
+    "rev:materialcraft:note:value-functions": {
+      "h": "f5eaef58783f",
+      "t": "값 하나를 계산해 원하는 곳에서 사용하세요."
+    },
+    "rev:materialcraft:note:fx-maps": {
+      "h": "630b990a3716",
+      "t": "규칙에 따라 도형을 흩뿌리고 반복하세요."
+    },
+    "rev:materialcraft:note:frames-and-comments": {
+      "h": "0a4a0ccb0905",
+      "t": "대규모 프로젝트의 부분에 라벨을 붙이세요. MaterialCraft 가이드에는 프레임과 댓글이 설명되어 있습니다."
+    },
+    "rev:materialcraft:note:navigation-pins": {
+      "h": "6b1eff67c9e4",
+      "t": "표시해 둔 위치 사이를 이동하세요."
+    },
+    "orig:substance-3d-designer:plans": {
+      "h": "8c4e2d30e16c",
+      "t": "Adobe는 Substance 3D Collection에서 Designer를 월 $59.99에 판매합니다. Steam에서는 Designer와 Painter가 포함된 Indie 요금제가 월 $24.99입니다. 또는 2026 버전을 $199.99에 한 번 구매할 수 있으며, 2027년 3월까지 업데이트가 제공됩니다. 2026년 12월 확인."
+    },
+    "orig:substance-3d-designer:guideLink": {
+      "h": "2a1c9e1c98de",
+      "t": "Substance 3D Designer 대안 모두 보기"
+    },
+    "orig:substance-3d-designer:slides[0].alt": {
+      "h": "60277c905aa5",
+      "t": "연결된 블록, 원기둥 위의 머티리얼, 평면 이미지로 표시한 Substance 3D Designer의 돌 머티리얼"
+    },
+    "orig:substance-3d-designer:perf.summary": {
+      "h": "d713f2f0fea3",
+      "t": "Linux에서 NVIDIA L4 그래픽 카드로 수행한 세 작업 모두 Material Maker가 더 빨랐습니다. 4096픽셀 머티리얼 그래프를 열어 512픽셀 미리보기를 표시하는 데 Material Maker는 3.9초, MaterialCraft는 6.5초가 걸렸습니다. 2048픽셀에서 Levels 경계 하나를 바꾸는 데 GPU를 사용하는 Material Maker는 0.04초가 걸렸고, WebAssembly에서 프로세서 스레드 하나로 머티리얼을 계산하는 MaterialCraft는 8.7초가 걸렸습니다. 4096픽셀 맵 세 개를 내보내는 데 Material Maker는 25.4초, MaterialCraft는 37.8초가 걸렸습니다. 로그인된 두 번째 사본이 없어 Substance 3D Designer는 시간을 측정하지 않았습니다."
+    },
+    "orig:substance-3d-designer:perf.scope": {
+      "h": "f30e6dc7a6d3",
+      "t": "Linux(NVIDIA L4)에서 4096픽셀 머티리얼 작업 세 가지의 중앙값, 각 5회 · 2026년 12월 26일"
+    },
+    "orig:substance-3d-designer:perf.method": {
+      "h": "743ebf1d62cc",
+      "t": "2026년 12월 26일, 동일한 Ubuntu 24.04 Linux 컴퓨터(가상 CPU 16개, 메모리 64 GB, NVIDIA L4 GPU)에서 Material Maker 1.8(NVIDIA L4에서 Vulkan을 사용하는 기본 Linux 빌드)과 MaterialCraft 웹 0.5.0(동일한 NVIDIA L4에서 --use-angle=gl을 통해 하드웨어 OpenGL을 사용하는 Chrome for Testing 159.0.8154.112)을 측정했습니다. 두 앱에서 자체 제작한 동일한 그래프를 사용했습니다. 그래프는 4096x4096 8비트 PNG 비트맵 두 개를 Levels/Tones와 Multiply 블렌드로 처리해 BaseColour, Height, Roughness 맵을 생성합니다. MaterialCraft는 WebAssembly의 CPU 스레드 하나에서 채널당 16비트로 내부 계산을 하고, 압축되지 않은 ZIP 파일 하나에 8비트 Raw PNG를 내보냅니다. Material Maker는 기본적으로 GPU에서 노드 그래프를 채널당 16비트 부동 소수점(rgba16f)으로 렌더링하고 8비트 PNG 파일 세 개를 따로 내보냅니다. 각 앱에서 세 작업을 번갈아 가며 5회씩 실행했습니다. 한 번에 앱 하나만 열고 매번 새 프로세스에서 실행했으며, 중앙값을 사용했습니다. 앱마다 작업당 0.1초는 감점 없이 허용하고, 적어도 한 앱에서 1초 이상 걸린 작업만 집계합니다. 열기 시간은 프로젝트 파일을 확인한 순간부터 512픽셀 미리보기가 그려지고 2초 동안 더 이상 바뀌지 않을 때까지입니다. Levels 경계 변경은 2048픽셀 미리보기에서 색상 입력의 Red 출력 최댓값을 0.90에서 0.00으로 바꾸고, 미리보기가 색이 바뀐 결과를 표시한 뒤 2초 동안 안정될 때까지 측정합니다. 내보내기 시간은 이전 내보내기가 없는 새 세션에서 Export/Open을 클릭한 순간부터 출력 파일이 2초 동안 더 이상 바뀌지 않을 때까지입니다."
+    },
+    "orig:substance-3d-designer:perf.limits": {
+      "h": "19779db06a89",
+      "t": "NVIDIA L4 그래픽 카드가 장착된 Linux에서 테스트했으며 macOS나 Windows에서는 테스트하지 않았습니다. 로그인된 두 번째 사본이 없어 Substance 3D Designer는 시간을 측정하지 않았습니다. 사전 테스트 규칙에 따라 측정 횟수를 3회에서 5회로 늘렸습니다. Material Maker의 GPU Levels 편집 시간은 측정 회차에 따라 35.2~55.7밀리초로, 편차 20.5밀리초가 50fps 녹화의 한 프레임(58.2%, 100ms 미만)에 해당했기 때문입니다. 다른 모든 작업은 5회 전체에서 편차가 1.9% 이내였습니다. 시간을 확인하기 전에 집계 대상인 결과 이미지 30개를 모두 직접 평가했습니다. 또한 내보낸 4096x4096 맵을 모두 자체 스크립트와 픽셀 단위로 비교했습니다. 모든 회차에서 4096x4096 맵은 스크립트의 반올림된 8비트 계산 결과와 전체 150,994,944개 RGB 채널 모두에서 255단계 중 1단계 이내로 일치했습니다. 반올림하지 않은 부동 소수점 계산과 비교했을 때 최대 차이는 MaterialCraft에서 0.503단계, Material Maker에서 1.24단계였습니다. 3회차 두 번째 작업 중 앱과 무관한 이유로 시작을 한 번 중단한 뒤 해당 회차 전체를 다시 실행했습니다. 어느 한 회차를 제외해도 Material Maker는 A(100~100), MaterialCraft는 D(18.6~19.0)였습니다. 이미지로 시간을 측정한 두 작업의 시간을 17ms 또는 57ms씩 바꿔도 MaterialCraft는 16.7~21.0으로 여전히 D였으며, 세 작업 모두 Material Maker가 가장 빨랐습니다. 이 테스트는 비트맵을 기반으로 한 Levels 및 Multiply 그래프 하나만 다룹니다. 절차적 노이즈, FX-Maps, 더 큰 다중 그래프 프로젝트에서는 결과가 달라질 수 있습니다."
+    },
+    "orig:substance-3d-designer:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 전체 실행 기록"
+    },
+    "gr:reviews/materialcraft:MaterialCraft:Development.s": {
+      "h": "6c968f0b846d",
+      "t": "MaterialCraft는 2026년 11월에 처음 출시되어 아직 확인할 수 있는 전체 출시 월이 없습니다."
+    },
+    "gr:reviews/materialcraft:MaterialCraft:Development.st": {
+      "h": "18fdd549b2ed",
+      "t": "신규"
+    },
+    "gr:reviews/materialcraft:MaterialCraft:User feedback.s": {
+      "h": "2b19445fa344",
+      "t": "등급을 매길 수 있는 직접 사용 후기를 찾지 못했습니다."
+    },
+    "gr:reviews/materialcraft:MaterialCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "후기가 너무 적음"
+    },
+    "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
+      "h": "062100bd5fc4",
+      "t": "공정하게 테스트할 로그인된 두 번째 사본이 없어 Substance 3D Designer의 시간을 측정하지 않았습니다."
+    },
+    "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트 안 함"
+    }
+  }
+}

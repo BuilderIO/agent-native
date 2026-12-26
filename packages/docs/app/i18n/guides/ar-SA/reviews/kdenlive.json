@@ -1,0 +1,564 @@
+{
+  "units": {
+    "rev:kdenlive:title": {
+      "h": "c7e22a3ea2a8",
+      "t": "مراجعة Kdenlive: هل يمكنه أن يحل محل Premiere Pro في 2027؟"
+    },
+    "rev:kdenlive:desc": {
+      "h": "fece2b1ceaca",
+      "t": "Kdenlive محرر فيديو مجاني يضم عجلات ألوان ونطاقات وترجمات. تعرّف على ما يحدث للجدول الزمني في Premiere عند فتحه فيه."
+    },
+    "rev:kdenlive:edition": {
+      "h": "b2160867afb6",
+      "t": "ديسمبر 2026 · Kdenlive 26.12 · جُرّب على Mac، ومتوفر أيضًا لـ Windows وLinux"
+    },
+    "rev:kdenlive:intro": {
+      "h": "f93c0e8a166c",
+      "t": "إذا كان محررك التالي يحتاج إلى مشروع Premiere Pro، فخطط لنقل المشروع قبل التبديل. لا يستطيع Kdenlive 26.12.0 على Mac فتح ملفات .prproj مباشرة."
+    },
+    "rev:kdenlive:v.intro": {
+      "h": "dde9591fdb00",
+      "t": "**يجمع Kdenlive بين التحرير والألوان والصوت دون اشتراك.** لكن إعادة جدول زمني قابل للتحرير إلى Premiere تنطوي على مخاطر: لم يعد أي من الجداول الزمنية الـ12 التي تبادلناها عبر OpenTimelineIO سليمًا."
+    },
+    "rev:kdenlive:v.good[0]": {
+      "h": "024dd0f5aba0",
+      "t": "**يغطي جميع مراحل التحرير.** يرشدك دليل Kdenlive إلى قص المقاطع والتبديل بين الكاميرات وضبط الألوان وإضافة الترجمات ومزج الصوت، كل ذلك في تطبيق مجاني واحد. لا يتطلب أي شيء إصدارًا مدفوعًا."
+    },
+    "rev:kdenlive:v.good[1]": {
+      "h": "96915c3b2bd4",
+      "t": "**يمكنك تغيير الكمبيوتر ومتابعة العمل.** يعمل Kdenlive على Windows وMac وLinux. لا يعمل Premiere Pro على Linux، بينما يعمل Final Cut Pro على أجهزة Apple فقط."
+    },
+    "rev:kdenlive:v.good[2]": {
+      "h": "9f6e2876ffb6",
+      "t": "**يحظى بتحديثات منتظمة.** أصدر Kdenlive تحديثًا كل شهر من ديسمبر 2025 حتى نوفمبر 2026."
+    },
+    "rev:kdenlive:v.bad[0]": {
+      "h": "76aa16757e3c",
+      "t": "**احتفظ بنسخة احتياطية خاصة بك.** أفاد بعض المحررين بتعطل التطبيق أو تقطع المعاينة عند إضافة المؤثرات. يذكر الدليل أن Kdenlive يحتفظ بنسخ أقدم من مشروعك، لكن احتفظ بنسخة أخرى في مكان مختلف أيضًا."
+    },
+    "rev:kdenlive:v.bad[1]": {
+      "h": "30c662648f02",
+      "t": "**لا يناسب المشاريع المشتركة.** لا يستطيع Kdenlive 26.12.0 على Mac فتح مشروع Premiere Pro مباشرة. وقد تفقد الجداول الزمنية الخاصة به بعض العمل عند فتحها في محررات أخرى. فُتح أحد ملفات OpenTimelineIO المصدّرة باستخدام أداة FilmCraft لسطر الأوامر، لكن العناوين كانت فارغة ولم يتضمن الملف تعديلات الألوان التي أجراها Kdenlive."
+    },
+    "rev:kdenlive:v.bad[2]": {
+      "h": "7cd6d800f6c8",
+      "t": "**يتطلب إعداد اثنتين من أذكى أدواته.** قبل أن يتمكن Kdenlive من تحويل الكلام إلى ترجمات أو عزل شخص عن اللقطة، يطلب منك دليله تثبيت Python، وهي أداة برمجة مجانية، ثم تنزيل ملفات إضافية. ولا يشرح خطوات تثبيت Python على Mac."
+    },
+    "rev:kdenlive:choice": {
+      "h": "1cdf22cd0534",
+      "t": "بديل مجاني ومفتوح المصدر لـ Premiere Pro لإنتاج فيديوهاتك بنفسك"
+    },
+    "rev:kdenlive:reason": {
+      "h": "50f52871a1e2",
+      "t": "يوفر لك Kdenlive عجلات ألوان ونطاقات وترجمات دون اشتراك، على Mac وWindows وLinux. أبلغ بعض المحررين عن أعطال، لذا احتفظ بنسخة ثانية من مشروعك."
+    },
+    "rev:kdenlive:win.alt": {
+      "h": "e4c5037343b6",
+      "t": "فيلم سفر مفتوح في Kdenlive، مقاطعه في أعلى اليسار، ومضيق ثلجي في المعاينة، وعناوين ولقطات وموسيقى على الجدول الزمني"
+    },
+    "rev:kdenlive:slides[0].alt": {
+      "h": "f0029c11d44a",
+      "t": "الجدول الزمني في Kdenlive مع ترجمات متزامنة على مقطع عبّارة متخيّل."
+    },
+    "rev:kdenlive:slides[0].clip.alt": {
+      "h": "f0029c11d44a",
+      "t": "الجدول الزمني في Kdenlive مع ترجمات متزامنة على مقطع عبّارة متخيّل."
+    },
+    "rev:kdenlive:slides[1].alt": {
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive على Mac مع مقطع غروب ومقطع منارة على مساري فيديو. يتحرك مؤشر التشغيل على الجدول الزمني بينما يدور ضوء المنارة في المعاينة، ثم يتوقف ويعود إلى نقطة البداية."
+    },
+    "rev:kdenlive:slides[1].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive على Mac مع مقطع غروب ومقطع منارة على مساري فيديو. يتحرك مؤشر التشغيل على الجدول الزمني بينما يدور ضوء المنارة في المعاينة، ثم يتوقف ويعود إلى نقطة البداية."
+    },
+    "rev:kdenlive:slides[2].alt": {
+      "h": "7ecbd63bad8e",
+      "t": "Kdenlive وأدوات الألوان بجانب شلال متجمّد"
+    },
+    "rev:kdenlive:slides[2].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Kdenlive مع ترجمات على مشهد من Tears of Steel"
+    },
+    "rev:kdenlive:slides[3].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "rev:kdenlive:slides[4].alt": {
+      "h": "b1a9adefe3ee",
+      "t": "Kdenlive مع فتح أداة مزج الصوت"
+    },
+    "rev:kdenlive:headline": {
+      "h": "cc338ef7d0ce",
+      "t": "كيف تبدو تجربة استخدام Kdenlive مقارنةً بـ Premiere Pro؟"
+    },
+    "rev:kdenlive:body": {
+      "h": "9c1261ffbc89",
+      "t": "**مثل Premiere Pro، يضم Kdenlive مساحات عمل منفصلة لمهام مختلفة.** يمكنك الانتقال بين تنظيم اللقطات والقص ومزج الصوت وضبط الألوان ضمن المشروع نفسه."
+    },
+    "rev:kdenlive:result": {
+      "h": "edb127129f67",
+      "t": "يغطي دليل Kdenlive الأدوات التي تستخدمها طوال اليوم: قص ripple وslip، والتلاشي المتبادل، والحركة المتحركة، والتسلسلات التي يمكنك وضعها داخل تسلسلات أخرى. ويذكر أنه يمكنك التبديل بين الكاميرات أثناء تشغيل اللقطات بالنقر على صورة أو الضغط على رقم. لم نقضِ أيامًا طويلة في التحرير باستخدامه. فتحنا أفلامًا قصيرة مكتملة ونقلنا قصات منفردة في Kdenlive على Mac."
+    },
+    "rev:kdenlive:snag": {
+      "h": "556cebfd096e",
+      "t": "قد ترشدك الشروحات القديمة إلى المكان الخطأ، لأن Kdenlive أعاد تنظيم قوائمه في ديسمبر 2025. ابحث عن شرح أُعدّ بعد ذلك. إذا كنت تنتقل من Final Cut Pro، فتذكّر أن العناوين والموسيقى لن تتحرك مع اللقطة ما لم تجمعها معها أولًا."
+    },
+    "rev:kdenlive:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:kdenlive:tradeoff": {
+      "h": "ca44d733ebb9",
+      "t": "على الورق، يطابق Kdenlive Premiere Pro في معظم قائمة المهام اليومية، بما فيها تعدد الكاميرات والملفات البديلة وتثبيت اللقطات المهتزة. تتوفر أيضًا ترجمات تُنشأ من الكلام وأداة لعزل الأشخاص، لكن عليك إعدادها أولًا. **تظهر الفجوات عند العمل مع الآخرين.** لا يستطيع Kdenlive 26.12.0 على Mac فتح مشاريع Premiere Pro. تتيح لك أداة المزج ضبط مستوى صوت كل مسار، لكننا لم نجد طريقة لتسجيل تحركات أشرطة التحكم. يستطيع Kdenlive ضبط المزيج وفق معيار مستوى الصوت للبث، لكننا لم نجد مقياسًا للتحقق منه."
+    },
+    "rev:kdenlive:takeaway": {
+      "h": "e7077137a8e5",
+      "t": "**اختر Kdenlive إذا كنت تصنع فيديوهاتك بنفسك من البداية إلى النهاية** وتريد التوقف عن استئجار محرر. وهو أيضًا الخطوة التالية المناسبة عندما يبدأ محرر بسيط في تقييدك. أنجز به فيديو حقيقيًا قبل إلغاء أي اشتراك.\n\n**استمر مع Premiere Pro إذا كان العملاء أو زملاء العمل يرسلون إليك مشاريعه**، أو إذا كان عملك يعتمد على After Effects. **استمر مع Final Cut Pro إذا كنت تحب جدوله الزمني المغناطيسي**، لأن Kdenlive لا يقدم ميزة مشابهة. **استمر مع CapCut إذا كنت تحرر على هاتفك** أو تبدأ من فيديوهاته الجاهزة."
+    },
+    "rev:kdenlive:feedback": {
+      "h": "45ad372ac0f9",
+      "t": "تُدرج مصادر آراء المستخدمين لكل تطبيق مع تقاريره."
+    },
+    "rev:kdenlive:method[0][0]": {
+      "h": "f362275f2191",
+      "t": "يُعد Premiere Pro المرجع لتنسيقه الخاص، لذلك لم نختبره بشكل منفصل. ويُحتسب له التقييم الكامل في الإجمالي."
+    },
+    "rev:kdenlive:method[1][0]": {
+      "h": "f10c1df59c49",
+      "t": "لتقييم التوافق في Kdenlive، جرّبنا ثلاثة مشاريع Premiere منشورة لاختبار محوّل ملفات، باستخدام لقطات بديلة من إعدادنا، في Kdenlive 26.12.0 على macOS 26.6.2. وفي كل مرة، ظهرت رسالة تفيد بتعذر فتح الملف. فُتح مشروع Kdenlive وفيديو بشكل طبيعي. لا تدخل الجداول الزمنية الـ12 المصدّرة في التقييم."
+    },
+    "rev:kdenlive:method[2][0]": {
+      "h": "f89a3fbb9716",
+      "t": "تستند معظم صفوف جدول الميزات إلى دليل Kdenlive 26.12 وصفحات Adobe أو Frame.io، ويرتبط كل صف بمصدره. شاهدنا في Kdenlive عجلات الألوان والنطاقات ومسار الترجمات والجداول الزمنية المكتملة على Mac. لم نجرّب بأنفسنا ترجمات الكلام أو Object Mask أو تعدد الكاميرات أو النسخ الاحتياطية. خططنا لـ20 جدولًا زمنيًا مختلفًا باستخدام مقاطع فيديو متاحة للعامة وأنشأناها عبر نص برمجي. وبترتيب حددناه مسبقًا، صدّرنا جداول زمنية من Premiere Pro واختبرنا أول 12 منها. هذه ليست مشاريع نزّلناها من أشخاص آخرين. بالنسبة إلى Kdenlive، قارنا كل جدول زمني بصورة Premiere فور فتحه. بدت تسعة منها غير صحيحة من البداية، فاعتبرناها غير ناجحة ولم نفتحها مجددًا في Premiere. وفي الجداول الأخرى، نقلنا قصًا واحدًا في نافذة Kdenlive على Mac، وصدّرنا الجدول الزمني وفتحناه مجددًا في Premiere. وإذا لاحظنا أي تغيير آخر، اعتبرناه غير ناجح. لم نحتسب اختلافًا لا يظهر إلا داخل الملف. قارنت نماذج الذكاء الاصطناعي الصور. أعدنا ثلاثة ملفات من Kdenlive إلى Premiere. لم تعمل مواقع المقاطع في ملفات Kdenlive، حتى على جهاز Mac الذي أنشأها، لذلك اضطررنا إلى تحديد مواقع المقاطع في Premiere مجددًا. لم نحتسب ذلك إخفاقًا. كان هذا اختبار الاستيراد والتصدير عبر OpenTimelineIO في Kdenlive 26.12.0 باستخدام جداولنا الزمنية الـ12. لم يعد أي من الجداول الزمنية الـ12 التي صدّرناها من Premiere سليمًا بعد تعديل بسيط في Kdenlive. بدت تسعة منها غير صحيحة فور فتحها في Kdenlive. افتقدت خمسة عناوينها، وافتقد ثلاثة منها أحد تأثيرات التلاشي، وظهر أحدها بصورة أصغر وبحجم أو موضع غير صحيح. بدت الجداول الثلاثة الأخرى صحيحة في Kdenlive، وعادت لقطاتها وتوقيتها وتعديلنا البسيط سليمة. لكن عند الرجوع إلى Premiere، كانت لقطاتها أصغر من نظيرتها في إصدار Premiere الأصلي: جميع اللقطات في جدولين وبعضها في الثالث. تحققنا مما إذا كان تحديد مواقع المقاطع في Premiere قد تسبب في ذلك. لم يكن السبب؛ فعندما عثرنا على المقاطع منذ البداية، كانت الصور متطابقة."
+    },
+    "rev:kdenlive:method[3][0]": {
+      "h": "9b9d16cb1016",
+      "t": "في مثال OpenTimelineIO، استخدمنا فيلمًا واحدًا مدته 35 ثانية. حفظناه من Kdenlive 26.12 بتنسيق OpenTimelineIO وفتحناه باستخدام أداة سطر الأوامر في FilmCraft 0.21.1، من دون نافذته."
+    },
+    "rev:kdenlive:method[4][0]": {
+      "h": "ef02d567ba8d",
+      "t": "قِسنا مدة التصدير في Kdenlive 26.12.0 وFinal Cut Pro 13.0.1 على جهاز MacBook Pro واحد بشريحة M5 Pro في ديسمبر 2026، عبر ثلاث جولات لكل منهما. جهّزنا مشاريع الاختبار مسبقًا. خُصصت هذه المشاريع لاختبار السرعة فقط، ولا توضح مدى جودة انتقال الملفات بين التطبيقات. "
+    },
+    "rev:kdenlive:method[4][1]": {
+      "h": "1052a52cad97",
+      "t": "اطّلع على طريقة قياسنا للمدة"
+    },
+    "rev:kdenlive:method[4][2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:kdenlive:method[5][0]": {
+      "h": "385c0fcd048d",
+      "t": "تستند تقارير الأعطال إلى منشورات ومراجعات عامة. لم نتمكن من تكرارها."
+    },
+    "rev:kdenlive:compat.heading": {
+      "h": "fe8f109548d9",
+      "t": "هل يمكنني نقل مشاريع Premiere Pro أو Final Cut Pro إلى Kdenlive؟"
+    },
+    "rev:kdenlive:compat.body": {
+      "h": "92b36ca70c1c",
+      "t": "**احتفظ بالمشروع الأصلي وملفات الفيديو.** يمكن لـ Premiere Pro تصدير جدول زمني بتنسيق OpenTimelineIO، ويذكر دليل Kdenlive هذا التنسيق ضمن خيارات الاستيراد. أرسل الفيديو المكتمل أيضًا إلى العميل."
+    },
+    "rev:kdenlive:compat.evidence": {
+      "h": "3b47e28dd47e",
+      "t": "طريقة فتح Kdenlive للجداول الزمنية وحفظها"
+    },
+    "rev:kdenlive:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي تنقله"
+    },
+    "rev:kdenlive:compat.table.takeaway": {
+      "h": "28c18e8744dd",
+      "t": "جرّب مشهدًا قصيرًا أولًا، وقارن القصات والعناوين والصوت بفيديو مرجعي قبل نقل مشروع كامل."
+    },
+    "rev:kdenlive:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:kdenlive:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما المتوقع"
+    },
+    "rev:kdenlive:compat.table.row[0].c[0]": {
+      "h": "80620436df89",
+      "t": "غير مدعوم على Mac"
+    },
+    "rev:kdenlive:compat.table.row[0].c[1]": {
+      "h": "6a04351a9838",
+      "t": "لا يدعم Kdenlive 26.12.0 على Mac ملفات .prproj. صدّر جدولًا زمنيًا من Premiere أولًا."
+    },
+    "rev:kdenlive:compat.table.row[1].c[0]": {
+      "h": "b7d31ce7540c",
+      "t": "لا توجد طريقة استيراد موثّقة"
+    },
+    "rev:kdenlive:compat.table.row[1].c[1]": {
+      "h": "c2c10c467367",
+      "t": "لم نعثر على طريقة موثّقة لفتح مكتبة Final Cut Pro مباشرةً في Kdenlive."
+    },
+    "rev:kdenlive:compat.table.row[2].c[0]": {
+      "h": "a76a252a7df6",
+      "t": "لا يفتح"
+    },
+    "rev:kdenlive:compat.table.row[2].c[1]": {
+      "h": "acee6285703d",
+      "t": "لم يفتح Kdenlive 26.12.0 مشروع الاختبار FCPXML 1.13 عبر خيارات Open أو استيراد OpenTimelineIO أو Add Clip أو السحب والإفلات. يذكر دليله أن خيار Open مخصص لمشاريع .kdenlive، وأن استيراد OpenTimelineIO خيار منفصل."
+    },
+    "rev:kdenlive:compat.table.row[3].c[0]": {
+      "h": "13c94cdae329",
+      "t": "0 من أصل 12 سليمة"
+    },
+    "rev:kdenlive:compat.table.row[3].c[1]": {
+      "h": "2ad0fe9d1d20",
+      "t": "فُتحت تسعة منها مع عنوان مفقود أو تأثير تلاشي مفقود أو صورة بحجم أو موضع غير صحيح. وعادت الثلاثة الأخرى إلى Premiere بلقطات أصغر بعد تعديل بسيط في Kdenlive."
+    },
+    "rev:kdenlive:compat.table.row[4].c[0]": {
+      "h": "ecb803ee6597",
+      "t": "فُقدت العناوين والألوان"
+    },
+    "rev:kdenlive:compat.table.row[4].c[1]": {
+      "h": "e9b1c893cead",
+      "t": "في الفيلم القصير الوحيد الذي اختبرناه باستخدام أداة سطر الأوامر في FilmCraft، كانت المقاطع والموسيقى في مواضعها وتحولت ثلاثة انتقالات إلى تلاشي متبادل. كانت العناوين فارغة، ولم يتضمن الملف تعديلات الألوان التي أجراها Kdenlive."
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.heading": {
+      "h": "35e0bdbd1abf",
+      "t": "هل يمكنك الوثوق بـ Kdenlive في مشروع مهم؟"
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
+      "h": "b15fda6ae8c2",
+      "t": "**احتفظ بنسخة احتياطية يمكنك فتحها.** أنجز أحد المحررين أفلامًا وثائقية باستخدام Kdenlive على مدى سبع سنوات. وأفاد آخر بأنه فقد عملًا أقل مما فقده في Premiere Pro. وأبلغ ثالث عن أعطال في إصدارات أقدم."
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
+      "h": "6970b8ef4396",
+      "t": "يذكر الدليل أن Kdenlive ينشئ نسخة احتياطية عند كل عملية حفظ، ويحتفظ بنسخ أقدم من الساعة واليوم والأسبوع الماضي. للعودة إلى إحداها، اختر Open Backup File من قائمة File."
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
+      "h": "f7bcead39194",
+      "t": "**لا تعتمد على الحفظ التلقائي وحده.** لم نختبر استعادة العمل بعد التعطل. احفظ كثيرًا، وانسخ المشروع إلى محرك أقراص آخر عند التوقف في نهاية اليوم."
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.heading": {
+      "h": "29a463a50421",
+      "t": "هل يستطيع Kdenlive إضافة الترجمة النصية نيابةً عنك؟"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[0].img[0].alt": {
+      "h": "29a861298471",
+      "t": "ترجمة نصية محددة في Kdenlive، تظهر فوق شخصين على جسر، وعلى المخطط الزمني وفي مربع نص على اليمين"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[0]": {
+      "h": "edd6bfdc7630",
+      "t": "**نعم، لكن إعدادها يتطلب بعض الصبر.** يذكر دليل Kdenlive أنه يستطيع الاستماع إلى الفيديو وكتابة الترجمة على جهازك. لم نجرّب هذه الميزة. يمكنك أيضًا كتابة الترجمة بنفسك أو فتح ملف ترجمة أرسله إليك أحدهم."
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[2].t[0]": {
+      "h": "f174917ab7b4",
+      "t": "ما يعمل جيدًا: **يمكنك رؤية كل مقطع ترجمة نصية مصطفًّا مع اللقطات.** حدّد أحدها لتظهر كلماته وتوقيته بجانب المخطط الزمني، وجاهزين للتعديل."
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[3].t[0]": {
+      "h": "cddd024908d9",
+      "t": "ما لا ينجح: تحتاج إلى Python ونموذج للتعرّف على الكلام. ويشرح الدليل خطوات استخدام Python على Windows وLinux، لكنه لا يشرحها على Mac. حوّل Premiere Pro مقطعنا إلى نص، لكننا اضطررنا إلى تصحيح بعض الكلمات."
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
+      "h": "20cfaaf45ce3",
+      "t": "هل يستطيع Kdenlive إجراء تصحيح ألوان احترافي؟"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[0].img[0].alt": {
+      "h": "7c1fc24982ce",
+      "t": "تخطيط Color في Kdenlive، مع مخططات نطاقات الأحمر والأخضر والأزرق ومخطط متجهات بجانب شلال متجمّد، وعجلات ألوان ثلاث على اليمين"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
+      "h": "d857e478464e",
+      "t": "**نعم، مع معظم مقاطع الفيديو، لكن انتبه إلى اللقطات المصوّرة بنظام 10-bit.** تتيح لك عجلات منفصلة تعديل الظلال والدرجات اللونية المتوسطة والإضاءات، وتوضح نطاقات القياس أثر كل تعديل على الصورة. إذا وصلت الأجزاء الأشد سطوعًا إلى الحد الأعلى، فستعرف أن تفتيح اللقطة بأكملها قد يجعل السماء الباهتة باهتة أكثر."
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
+      "h": "0fb906f14805",
+      "t": "ما يعمل جيدًا: **يمكنك مطابقة لقطتين بالنظر إلى المخططات بدلًا من التخمين.** يذكر موقع Kdenlive أنه يمكنك أيضًا تحميل مظهر جاهز يُسمى LUT."
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[3].t[0]": {
+      "h": "aed800debda8",
+      "t": "ما لا يعمل جيدًا: **فكّر جيدًا إذا كنت تصوّر بعمق 10-bit لتعديل الألوان لاحقًا.** يذكر الدليل أن الفيديو النهائي يحتفظ بعمق الألوان الإضافي فقط إذا لم تستخدم أي تأثيرات أو انتقالات، باستثناء بعض الخيارات التي يحددها على أنها آمنة. وهذا قيد فعلي عند العمل المدفوع بالكاميرا."
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.heading": {
+      "h": "c8765538070b",
+      "t": "هل يستطيع Kdenlive عزل شخص من دون شاشة خضراء؟"
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
+      "h": "732a17782559",
+      "t": "يذكر دليله أن ذلك ممكن باستخدام أداة تُسمى Object Mask. انقر على الشخص أو ارسم مربعًا حوله، وسيُنشئ Kdenlive قناعًا لذلك الجزء من المقطع. لم نجرّبها، لذا اختبرها على لقطاتك قبل أن تخطط للتصوير اعتمادًا عليها."
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
+      "h": "a3ec93db92b8",
+      "t": "يذكر الدليل أنه يمكنك إضافة جزء فاتك أو استبعاد جزء قبل إنشاء القناع. وإذا كانت لديك شاشة خضراء، فهو يذكر أدوات منفصلة لذلك."
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
+      "h": "72ca548f10f9",
+      "t": "المشكلة في الإعداد. مثل الترجمة النصية، تتطلب الأداة Python وتنزيلًا إضافيًا أولًا، ولا يتضمن الدليل خطوات إعداد Python على Mac. استطاع Premiere Pro تحديد محيط شخص في إطار واحد، لكننا لم نجرّب تتبّعه خلال اللقطة."
+    },
+    "rev:kdenlive:qa[0][0]": {
+      "h": "9b2f3f1b238b",
+      "t": "هل Kdenlive مجاني فعلًا؟"
+    },
+    "rev:kdenlive:qa[0][1]": {
+      "h": "02e3f9cab5ed",
+      "t": "نعم. إنه مفتوح المصدر، ويطوّره فريق صغير يعتمد في معظمه على المتطوعين، ويُموّل بالتبرعات. لا توجد نسخة مدفوعة. تبلغ تكلفة Premiere Pro في الولايات المتحدة US$22.99 شهريًا ضمن خطة سنوية، أي نحو $276 سنويًا."
+    },
+    "rev:kdenlive:qa[0][2]": {
+      "h": "4166e74dc350",
+      "t": "سعر Premiere من Adobe"
+    },
+    "rev:kdenlive:qa[1][0]": {
+      "h": "b3e8f42901a1",
+      "t": "هل يعمل Kdenlive على Mac؟"
+    },
+    "rev:kdenlive:qa[1][1]": {
+      "h": "6149afe7e780",
+      "t": "نعم، على macOS 14.4 أو أحدث، مع تنزيلات منفصلة لأجهزة Mac المزودة بشرائح Apple وأجهزة Mac المزودة بمعالجات Intel. يذكر دليل Kdenlive أن جهاز Mac قد يحذّرك عند فتحه للمرة الأولى، ويوضح ما عليك فعله."
+    },
+    "rev:kdenlive:qa[1][2]": {
+      "h": "0881edbad773",
+      "t": "تنزيلات Kdenlive"
+    },
+    "rev:kdenlive:qa[2][0]": {
+      "h": "726ba798ec0b",
+      "t": "هل يستطيع Kdenlive تحرير فيديو HDR؟"
+    },
+    "rev:kdenlive:qa[2][1]": {
+      "h": "d7ffc1f4b5bd",
+      "t": "لم نختبر HDR. يوضح دليل Kdenlive القيود المتعلقة بالتأثيرات والانتقالات التي تحافظ على ألوان 10-bit. تحقّق من تصدير مقطع قصير قبل أن تعد بتسليم فيديو HDR."
+    },
+    "rev:kdenlive:qa[2][2]": {
+      "h": "e59c9136fddd",
+      "t": "ما يقوله الدليل عن فيديو 10-bit"
+    },
+    "rev:kdenlive:qa[3][0]": {
+      "h": "eab7b5e1e011",
+      "t": "هل Kdenlive بديل جيد لـ Final Cut Pro؟"
+    },
+    "rev:kdenlive:qa[3][1]": {
+      "h": "0cc5d720fcb3",
+      "t": "نعم، إذا كنت ستغادر Mac أو تريد برنامجًا مجانيًا. ستفتقد المخطط الزمني المغناطيسي، والبحث عن لقطة بوصفها، وإعادة التأطير التلقائي للفيديو العمودي. شاهدنا عجلات الألوان في Kdenlive على Mac. ويشرح دليله تحرير زوايا كاميرات متعددة وتتبع الأجسام. على جهاز Mac لدينا، استغرق تصدير فيلم مدته خمس دقائق 99 ثانية في Kdenlive و43 ثانية في Final Cut Pro."
+    },
+    "rev:kdenlive:qa[3][2]": {
+      "h": "53f703dd9dd4",
+      "t": "كيف يعمل التحرير في Kdenlive"
+    },
+    "rev:kdenlive:qa[4][0]": {
+      "h": "38cf804fc4f4",
+      "t": "هل Kdenlive بديل جيد لـ CapCut؟"
+    },
+    "rev:kdenlive:qa[4][1]": {
+      "h": "f81d6ac03f84",
+      "t": "على الكمبيوتر، نعم، إذا كنت تريد تحكمًا أكبر ولا تمانع في التعلّم. فيه تخطيط للفيديو العمودي، مع أدلة تساعد على إبقاء النص ظاهرًا. لا يوجد تطبيق للهاتف أو فيديوهات جاهزة لتعديلها، ولم نجد طريقة لإنشاء صوت من نص."
+    },
+    "rev:kdenlive:qa[4][2]": {
+      "h": "602d315630cc",
+      "t": "الفيديو العمودي في Kdenlive"
+    },
+    "rev:kdenlive:qa[5][0]": {
+      "h": "b7cac0a7c434",
+      "t": "هل من الآمن فتح مشروع Kdenlive من شخص آخر؟"
+    },
+    "rev:kdenlive:qa[5][1]": {
+      "h": "a37b7ebf77da",
+      "t": "حدّث البرنامج أولًا. أصلح الإصدار 26.12 ثغرتين أمنيتين كان من الممكن أن يستغلهما ملف مشروع ضار لإتلاف ملفاتك أو تشغيل تعليمات برمجية على جهازك. وحتى بعد التحديث، افتح المشاريع التي تأتي من أشخاص تثق بهم فقط."
+    },
+    "rev:kdenlive:qa[5][2]": {
+      "h": "8760d711bd1d",
+      "t": "ما الجديد في Kdenlive 26.12"
+    },
+    "rev:kdenlive:note:prproj": {
+      "h": "78919899db43",
+      "t": "لا يدعم Kdenlive 26.12.0 على Mac فتح ملفات مشاريع Premiere Pro (.prproj) مباشرةً."
+    },
+    "rev:kdenlive:note:exchange": {
+      "h": "0a1206322e6e",
+      "t": "لم يبقَ أي من المخططات الزمنية الـ12 التي صدّرناها من Premiere سليمًا بعد تعديل بسيط في Kdenlive. بدت تسعة منها غير صحيحة عند فتحها في Kdenlive، وعادت الثلاثة الأخرى إلى Premiere مع لقطات أقصر. تحقّق من تسلسل قصير قبل نقل مشروع كامل."
+    },
+    "rev:kdenlive:note:multicam": {
+      "h": "aec0254fe792",
+      "t": "يوضح دليل Kdenlive كيفية التبديل بين الكاميرات أثناء التشغيل. لم نجرّب تبديل الزوايا."
+    },
+    "rev:kdenlive:note:nest": {
+      "h": "5279781fee9a",
+      "t": "يوضح دليل Kdenlive كيفية استخدام تسلسل واحد كمقطع داخل تسلسل آخر."
+    },
+    "rev:kdenlive:note:captions": {
+      "h": "5d2b21988d86",
+      "t": "حوّل Premiere Pro الكلام إلى نص، مع الحاجة إلى بعض التصحيحات. يذكر دليل Kdenlive ضرورة استخدام Python ونموذج للتعرّف على الكلام، ويعرض خطوات إعداد Python على Windows وLinux."
+    },
+    "rev:kdenlive:note:steady": {
+      "h": "05f25330e2a5",
+      "t": "يذكر دليل Kdenlive أمر Stabilize. لم نختبره على لقطات مهزوزة."
+    },
+    "rev:kdenlive:note:cutout": {
+      "h": "d91cbce8fa36",
+      "t": "حدّد Premiere Pro محيط شخص في إطار واحد. لم نختبر التتبّع. يذكر دليل Kdenlive أن Object Mask تتطلب Python وتنزيلًا منفصلًا."
+    },
+    "rev:kdenlive:note:mixer": {
+      "h": "194c5cdc06db",
+      "t": "يحتوي Kdenlive على خلاط للمسارات، لكننا لم نجد طريقة لتسجيل تغييرات مستويات الصوت."
+    },
+    "rev:kdenlive:note:srt": {
+      "h": "4460aeeef341",
+      "t": "استوردنا ملفات SRT وصدّرناها في Premiere Pro. وفي Kdenlive شاهدنا ترجمة الفيلم نفسه على المخطط الزمني."
+    },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "يبلغ سعر Premiere Pro في الولايات المتحدة $22.99 شهريًا ضمن خطة سنوية تُحصّل رسومها شهريًا. تم التحقق في ديسمبر 2026."
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "أفضل بدائل Premiere Pro المجانية في 2027"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "Premiere Pro مفتوح على فيلم سفر عن القطب الشمالي في النرويج"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "Premiere Pro مع أدوات الألوان بجوار شلال متجمد"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Premiere Pro مع ترجمة على مشهد من Tears of Steel"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro مع أداة مزج الصوت مفتوحة"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "t": "للحصول على محرر متكامل على Linux"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "t": "لقص التسجيلات الطويلة من دون فقدان الجودة"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "هل سيتّسع العنوان والشخص داخل شاشة الهاتف؟"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "7ae689a3aab7",
+      "t": "**ملء إطار عمودي بلقطة عريضة يقتطع نحو ثلثي عرضها.** في FilmCraft لنظام Mac، توضح مساحة العمل العمودية ما إذا كان العنوان لا يزال ملائمًا. ويصف المطوّرون إعادة التأطير التلقائية بأنها تقريبية، لذا تحقّق من بقاء الشخص ظاهرًا طوال المقطع."
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "فيديو عمودي للشفق القطبي في FilmCraft مع عنوان من ثلاثة أسطر"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "وكالة الفضاء الأوروبية"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "hl:kdenlive[0].text": {
+      "h": "6eca5aee47c4",
+      "t": "أرغب فعلًا في استخدام Kdenlive، لكنني انتقلت إليه من Shotcut ولم أجد واجهته سهلة الاستخدام، خصوصًا عند التعامل مع المخطط الزمني..."
+    },
+    "hl:kdenlive[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:kdenlive[1].text": {
+      "h": "4e49b9941177",
+      "t": "أستخدم Kdenlive منذ 7 سنوات الآن، ولا يمكنني أن أكون أكثر سعادة به. أنجزت به بضعة أفلام وثائقية كل عام، وهو يتحسن باستمرار."
+    },
+    "hl:kdenlive[1].source": {
+      "h": "b285d44b8bbf",
+      "t": "متجر تطبيقات Linux، يناير 2026"
+    },
+    "hl:kdenlive[2].text": {
+      "h": "3743298fb2d2",
+      "t": "إنه أكثر قدرة بكثير من برامج التحرير الأساسية مثل iMovie، لكن منحنى تعلّمه ليس صعبًا جدًا"
+    },
+    "hl:kdenlive[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "gr:reviews/kdenlive:Premiere Pro:Development.s": {
+      "h": "0de17dbb2dc9",
+      "t": "تسرد ملاحظات المطورين العامة من Adobe إصدارات Premiere الجديدة من دون تواريخ إصدار، لذلك لا يمكننا احتساب تحديثاته الشهرية."
+    },
+    "gr:reviews/kdenlive:Premiere Pro:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا توجد معلومات عامة مسجلة"
+    },
+    "gr:reviews/kdenlive:Premiere Pro:Performance.s": {
+      "h": "097bb4efb9ff",
+      "t": "لم نتمكن من إكمال اختبار سرعة منصف لـ Premiere Pro."
+    },
+    "gr:reviews/kdenlive:Premiere Pro:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يخضع للاختبار"
+    },
+    "gr:reviews/kdenlive:Kdenlive:Performance.s": {
+      "h": "1bcd84994b19",
+      "t": "قيّمنا سرعة Kdenlive في [مقارنة CapCut](/apps/alternatives/capcut/#performance)."
+    },
+    "gr:reviews/kdenlive:Kdenlive:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "لم يخضع للتقييم"
+    }
+  }
+}

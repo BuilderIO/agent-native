@@ -1,0 +1,504 @@
+{
+  "units": {
+    "rev:compositor:title": {
+      "h": "480afb1cb765",
+      "t": "مراجعة Compositor: محرر صور مجاني لأجهزة Mac مقارنةً بـ Photoshop"
+    },
+    "rev:compositor:desc": {
+      "h": "4d008dba801d",
+      "t": "يناسب Compositor من لديهم جهاز Mac أحدث ويريدون محرر صور بسيطًا ويشاركون الصور النهائية غالبًا. احتفظوا بـ Photoshop إذا كنتم تتبادلون ملفات PSD ذات الطبقات."
+    },
+    "rev:compositor:edition": {
+      "h": "9aadc6b94d87",
+      "t": "اختُبر في ديسمبر 2026 · Compositor 2.1.1، مع بعض الفحوصات على الإصدار 1.9.5 · Apple silicon، وmacOS 26 أو أحدث"
+    },
+    "rev:compositor:v.intro": {
+      "h": "adceadd1b2f1",
+      "t": "Compositor محرر صور مجاني لمن تعجبهم طريقة عمل Photoshop، لكنهم لا يحبون ازدحام واجهته. يناسب تصميم الملصقات وأغلفة البودكاست وغيرها من الرسومات بأنفسكم على جهاز Mac حديث. **احتفظوا بالمشروع كاملًا في Compositor وستجدون تجربة العمل فيه مريحة.** عند إرسال ملف بطبقات إلى Photoshop، قد يتعذر تعديل بعض أجزائه."
+    },
+    "rev:compositor:v.good[0]": {
+      "h": "46418984ce1e",
+      "t": "**من السهل تعديل التصميم مجددًا.** تظل العناوين والطبقات قابلة للتحرير بعد إغلاق مشروع Compositor وإعادة فتحه. يمكنكم الاحتفاظ بمشروع واحد لسلسلة من الملصقات وتصدير صورة جديدة لكل منها."
+    },
+    "rev:compositor:v.good[1]": {
+      "h": "29c0d3ceff96",
+      "t": "**عناصر التحكم التي تحتاجون إليها قريبة.** اختاروا عنوانًا لتظهر خيارات حجمه ومحاذاته في الشريط أعلى لوحة الرسم. عدد اللوحات أقل بكثير من Photoshop، لذلك تشغل الصورة معظم مساحة النافذة."
+    },
+    "rev:compositor:v.good[2]": {
+      "h": "f5909327d0c7",
+      "t": "**أزال خلفية أكثر مما أزاله PhotoCraft.** أزالت أداة Remove Background معظم الخلفية خلف بومة، بينما أبقى تطبيق PhotoCraft على Mac جزءًا كبيرًا منها. مع ذلك، يحافظ Photoshop على الريش الناعم أفضل."
+    },
+    "rev:compositor:v.bad[0]": {
+      "h": "033a6632e04f",
+      "t": "**قد تتغير الألوان والحروف عند الاستيراد.** في أحد ملفات Photoshop، تحولت الظلال الخضراء إلى أصفر خردلي. وفي ملف آخر، قُطع الحرف الأخير من اسم مدينة، سواء على الشاشة أو في الصورة المصدّرة."
+    },
+    "rev:compositor:v.bad[1]": {
+      "h": "12276e4c3b62",
+      "t": "**إرسال ملف PSD مجددًا يفقد الأجزاء التي تحتاجون إلى تعديلها.** تحول النص على الملصق الذي أرسلناه إلى Photoshop إلى بكسلات، لذا يتطلب تصحيح خطأ مطبعي إعادة تنضيد النص. وتُستورد Smart Objects كصور عادية، لذلك يجب استبدال الشعار المكرر في نموذج التصميم يدويًا."
+    },
+    "rev:compositor:v.bad[2]": {
+      "h": "7073faa2d53c",
+      "t": "**قد يكون جهاز Mac لديكم قديمًا جدًا.** يتطلب Compositor معالج Apple silicon ونظام macOS 26 أو أحدث، ولا يتوفر إصدار رسمي منه لنظامي Windows أو Linux. إذا لم يكن جهازكم مدعومًا، فإن PhotoCraft مجاني ويتوفر بإصدار ويب."
+    },
+    "rev:compositor:choice": {
+      "h": "53a8384295ae",
+      "t": "بديل مجاني ومفتوح المصدر لـ Photoshop على Mac"
+    },
+    "rev:compositor:reason": {
+      "h": "bcc662e7dd48",
+      "t": "يعتمد Compositor أسلوبًا أقرب إلى تطبيقات Mac. ستحتاجون إلى تعلّم أقل حول لوحة الرسم، وتبقى النصوص والصور سهلة التعديل في مشاريعه. يتطلب Apple silicon ونظام macOS 26 أو أحدث."
+    },
+    "rev:compositor:win.alt": {
+      "h": "1c11885b5099",
+      "t": "صورة بحيرة في جبال الألب مفتوحة في Compositor مع ظهور شريط الأدوات ولوحة Layers"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "19bc19607a9e",
+      "t": "ملصق سفر عن الريفييرا مستورد في Compositor مع خمس طبقات منفصلة"
+    },
+    "rev:compositor:slides[0].caption": {
+      "h": "28c782d58d63",
+      "t": "تظل الطبقات الخمس منفصلة."
+    },
+    "rev:compositor:slides[1].alt": {
+      "h": "ec5903d2b3a0",
+      "t": "Compositor مع نقل الشمس إلى اليسار خلف ساحل الريفييرا"
+    },
+    "rev:compositor:headline": {
+      "h": "da1344f7ba93",
+      "t": "كيف تبدو تجربة استخدام Compositor مقارنةً بـ Photoshop؟"
+    },
+    "rev:compositor:body": {
+      "h": "24c3d746749a",
+      "t": "**ما تحتاجون إلى تعلّمه أقل مما في Photoshop.** ستجدون شريط أدوات مألوفًا على اليسار ومكدس الطبقات على اليمين، مع عدد أقل بكثير من اللوحات بينهما، ما يترك مساحة أكبر للصورة. تتغير الخيارات أعلى لوحة الرسم بحسب الأداة، فتجدون حجم النص ومحاذاته فور تحديد عنوان."
+    },
+    "rev:compositor:result": {
+      "h": "f59f851be541",
+      "t": "يشبه تحريك الرسومات على الملصق ما في Photoshop إلى حد كبير، ويسهل تمييز الطبقات في اللوحة. استخدموا Import بدلًا من Open Project لفتح ملف PSD."
+    },
+    "rev:compositor:snag": {
+      "h": "526643612ee4",
+      "t": "تتحول Smart Objects إلى طبقات صور عادية، لكن Compositor ينبهكم قبل ذلك. يمكنكم مواصلة تحريك الرسومات، لكن استبدال شعار في مجموعة من نماذج التصميم يصبح عملًا يدويًا. حافظ PhotoCraft عليها في ملفَي العينة الصغيرين اللذين جرّبناهما."
+    },
+    "rev:compositor:proof": {
+      "h": "2c87233075bb",
+      "t": "changing-a-word-in-a-saved-compositor-project"
+    },
+    "rev:compositor:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:compositor:tradeoff": {
+      "h": "851712b69c2a",
+      "t": "يدعم Compositor النصوص والطبقات والأقنعة وتعديلات الألوان. **يهم تنسيق الملف عند مشاركة التصميم.** تؤدي نسخة Photoshop إلى تحويل النص إلى بكسلات وإسقاط طبقات التعديل، بما فيها Curves."
+    },
+    "rev:compositor:takeaway": {
+      "h": "0b7e8bce003a",
+      "t": "**يناسب Compositor مستخدمي Mac الذين يصممون رسوماتهم بأنفسهم.** يمكنكم الاحتفاظ بمشروع قابل للتعديل وتصدير صورة جديدة لكل إصدار، سواء لغلاف بودكاست أو ملصق جولة. افحصوا كل ملف PSD من العميل قبل إرساله مجددًا. يتحول النص إلى بكسلات، وقد تتغير الألوان أو الحروف."
+    },
+    "rev:compositor:method[0][0]": {
+      "h": "1c48a9b2eb7d",
+      "t": "يُعد Photoshop المعيار لتنسيقه الخاص، لذا لم نختبره بشكل منفصل. ويُحتسب له التقييم الكامل في الإجمالي."
+    },
+    "rev:compositor:method[1][0]": {
+      "h": "4f8ae66179af",
+      "t": "استخدمنا Compositor 2.1.1 لملفات PSD التجريبية ونسخها المحفوظة، والقص من الصور، وإزالة العناصر، وصورة الفضاء، واسم المدينة. عمل إصدارنا دون اتصال، مع إيقاف البحث عن التحديثات والوصول إلى إعدادات ChatGPT وClaude. واستخدمنا الإصدار 1.9.5 دون هذه القيود لتحريك الشمس وإرسال الملصق مجددًا إلى Photoshop وإعادة فتح مشروع محفوظ."
+    },
+    "rev:compositor:method[2][0]": {
+      "h": "50bcea770e22",
+      "t": "استخدمنا قوالب Photoshop مجانية من موقعي تصميم، مع إصدار الويب من PhotoCraft، الإصدار 0.24.6، وCompositor 1.9.5. قارنا مظهر كل قالب في التطبيق وفي Photoshop. ثم أجرينا تعديلًا واحدًا في التطبيق، وحفظنا ملف PSD، وقارناه في Photoshop بالملف نفسه بعد إجراء التعديل هناك. تحقّق نص برمجي من وجود كل تعديل. وقارن مراجعان يعملان بالذكاء الاصطناعي الصور من دون معرفة التطبيق الذي أنشأها. وعندما اختلفا، حسم مراجع ثالث النتيجة. خططنا لاستخدام 20 قالبًا، لكن 19 فقط استوفى شروط الاختبار. تجاوز حجم أحد التنزيلات حدنا المعتاد البالغ 100 MB. وبعد استبعاد ملفات أخرى، رفعنا الحد إلى 250 MB لإدراجه. أبرز المشكلات في القوالب التي لم تنجح في Compositor: فقدان الملمس أو الإضاءة أو التظليل، أو ظهورها بشكل مسطح (7)، واختلاف الألوان بوضوح (2)."
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "13bf3a279762",
+      "t": "لا تدخل ملفات العينة الصغيرة في التقييم. فتح Compositor 23 ملف PSD من أصل 26. استبعدنا الملفات الثلاثة ذات عمق 32 بت التي تعذر عليه فتحها ولوحة رسم واحدة. ومن بين الملفات الـ22 التي قارناها، بدا عشرة منها سليمة في Compositor. أضفنا طبقة فارغة إلى هذه الملفات العشرة وصدّرناها بصيغة PSD. ثم أعاد نص برمجي فتحها في Photoshop. وظلت تسعة منها تبدو سليمة بعد التعديل، رغم أن خمسة منها أصبحت أصعب في التعديل. سمحنا بفارق يصل إلى ثماني درجات لكل قناة لونية على مقياس من 0 إلى 255."
+    },
+    "rev:compositor:method[4][0]": {
+      "h": "cc1f058044a1",
+      "t": "أبقينا الإعدادات الافتراضية عند قص الصور وإزالة العناصر، ثم جرّبنا الإعداد Advanced للقص أيضًا. لا تدخل هذه النتائج في تقييم الميزات. "
+    },
+    "rev:compositor:method[4][1]": {
+      "h": "4aa70c3663f9",
+      "t": "الخطوات والنتائج"
+    },
+    "rev:compositor:method[5][0]": {
+      "h": "959e3228a011",
+      "t": "صورة Photoshop: العنوان صورة في هذا الملف، لذا يتطلب تغيير النص استبدال الحروف."
+    },
+    "rev:compositor:compat.heading": {
+      "h": "b3f2789b3fa8",
+      "t": "مشاركة الملفات مع Photoshop"
+    },
+    "rev:compositor:compat.body": {
+      "h": "e153bcf28236",
+      "t": "**تحققوا من كل تحذير لملفات PSD وانتبهوا إلى الألوان والنصوص.** قبل استيراد معظم ملفات العينة، عرض Compositor قائمة بالعناصر التي سيتجاوزها، لكن أحد الملفات التي تجمع بين أوضاع المزج والأقنعة تغيّر من دون تحذير. أرسلوا ملف PNG إذا كان العميل يحتاج إلى التصميم النهائي فقط."
+    },
+    "rev:compositor:compat.evidence": {
+      "h": "c7db2f782044",
+      "t": "عرض النتائج الـ26 كاملة"
+    },
+    "rev:compositor:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما تحتاجون إليه"
+    },
+    "rev:compositor:compat.table.takeaway": {
+      "h": "43af229d7ceb",
+      "t": "احتفظوا بمشروع Compositor الأصلي لإجراء التعديلات، وأرسلوا ملفات PNG للرسومات النهائية، وافحصوا كل ملف PSD تستوردونه أو ترسلونه مجددًا إلى Photoshop."
+    },
+    "rev:compositor:compat.table.caption": {
+      "h": "787d5987eda5",
+      "t": "استُخدم Compositor 1.9.5 لفحص القوالب (19 ملفًا)، واستُخدم الإصدار 2.1.1 لفحص عينات PSD الصغيرة (22 من أصل 26). توضح العينات الصغيرة ما إذا كانت ميزات Photoshop المنفردة تظهر بشكل صحيح، ولا توضح طريقة فتح المشاريع الكبيرة."
+    },
+    "rev:compositor:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:compositor:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما يمكنكم توقعه"
+    },
+    "rev:compositor:compat.table.row[0].c[0]": {
+      "h": "7037899c0741",
+      "t": "نجح 10 من أصل 19"
+    },
+    "rev:compositor:compat.table.row[0].c[1]": {
+      "h": "041b72942535",
+      "t": "بدت عشرة قوالب من أصل 19 سليمة في Compositor 1.9.5 وبعد فتحها في Photoshop مع بقاء تعديلنا. فقدت سبعة قوالب الملمس أو التظليل، وتغيرت ألوان قالبين."
+    },
+    "rev:compositor:compat.table.row[1].c[0]": {
+      "h": "997503d55a90",
+      "t": "بدا 10 من أصل 22 سليمًا"
+    },
+    "rev:compositor:compat.table.row[1].c[1]": {
+      "h": "ce4371d64f9d",
+      "t": "افحصوا تعديلات الألوان أولًا. تجاوز Compositor 2.1.1 طبقات Brightness/Contrast وExposure وInvert وThreshold. ولم يظهر أي فرق مرئي عند استخدام Curves. استبعدنا ثلاثة ملفات بعمق 32 بت ولوحة رسم واحدة."
+    },
+    "rev:compositor:compat.table.row[2].c[0]": {
+      "h": "d3405af2f065",
+      "t": "بدا 9 من أصل 10 سليمة"
+    },
+    "rev:compositor:compat.table.row[2].c[1]": {
+      "h": "f7b45dae8268",
+      "t": "بعد أن أضفنا طبقة فارغة في الإصدار 2.1.1، ظلت تسع نسخ من أصل عشر تبدو سليمة في Photoshop. وأصبح تعديل خمس من هذه النسخ التسع أصعب. وفي ملصق منفصل، حوّل الإصدار 1.9.5 النص إلى بكسلات."
+    },
+    "rev:compositor:compat.table.row[3].c[0]": {
+      "h": "8cd8a2e671f9",
+      "t": "يظل قابلًا للتعديل"
+    },
+    "rev:compositor:compat.table.row[3].c[1]": {
+      "h": "37126210040a",
+      "t": "ظلت العناوين والطبقات قابلة للتعديل بعد إغلاق الملف وإعادة فتحه في الإصدار 1.9.5."
+    },
+    "rev:compositor:story:cutouts.heading": {
+      "h": "fd2eff02ddbb",
+      "t": "ما مدى دقة القص؟"
+    },
+    "rev:compositor:story:cutouts.b[0].t[0]": {
+      "h": "da2c9be31ab9",
+      "t": "**جيد بما يكفي لصورة صغيرة، لكن افحصوا الحواف قبل طباعتها.** تزيل أداة Remove Background معظم الخلفية خلف البومة. لكنها تفوّت رقعة بين ريش إحدى الأذنين وتترك حافة رفيعة خشنة قليلًا حول الوجه. يمنح الإعداد Advanced محيطًا أنعم، لكنه يُبقي الرقعة نفسها. يحافظ Photoshop على مزيد من الريش الناعم، لذلك يظل الخيار الأفضل للشعر والفراء. وكان أداء تطبيق PhotoCraft على Mac أسوأ مع الصورة نفسها، إذ أبقى جزءًا كبيرًا من الخلفية."
+    },
+    "rev:compositor:story:cutouts.b[1].img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "بومة مقصوصة بدقة في Photoshop، مع ظهور قناع طبقتها في لوحة Properties"
+    },
+    "rev:compositor:story:cutouts.b[1].img[0].detail": {
+      "h": "26613805c34c",
+      "t": "بنقرة واحدة"
+    },
+    "rev:compositor:story:cutouts.b[1].img[1].alt": {
+      "h": "ba36f201fc67",
+      "t": "البومة نفسها مقصوصة في Compositor، مع بقاء رقعة من الخلفية بين ريش الأذن اليسرى"
+    },
+    "rev:compositor:story:cutouts.b[1].img[1].detail": {
+      "h": "0513b90ea655",
+      "t": "Remove Background, Basic"
+    },
+    "rev:compositor:story:cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:compositor:story:cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:compositor:story:cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:compositor:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "t": "هل يمكنه إزالة عنصر من صورة؟"
+    },
+    "rev:compositor:story:removing-objects.b[0].t[0]": {
+      "h": "78b556433e2a",
+      "t": "**نعم، إذا كان عنصرًا صغيرًا مشتتًا، لكن إزالة عنصر كبير تترك عملًا لإصلاح الصورة.** اختفت نجمتان ساطعتان على خلفية سديم ناعم دون أثر. وعند إزالة حافلة من صورة صحراوية، تبدو الأرض مقنعة، لكن التل ينقطع بحدة وتظهر في السماء رقعة باهتة وممسوحة. تبدو أداة الملء في Photoshop أقرب إلى نتيجة جاهزة، وهذا مهم إذا كنتم تستخدمونها كثيرًا."
+    },
+    "rev:compositor:story:removing-objects.b[1].img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "حافلة مهجورة في الصحراء، محددة بأداة Lasso في Compositor"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "استُبدلت الحافلة بأرض صحراوية في Photoshop"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "استُبدلت الحافلة بأرض صحراوية في Compositor، مع قطع حاد عند التل وبقعة باهتة ومموّهة من السماء"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
+      "h": "b94aaf88ff32",
+      "t": "هل ينبغي أن تربط ChatGPT أو Claude؟"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
+      "h": "dd6570df25fc",
+      "t": "**لا حاجة إلى ذلك، لذا اترك الأمر إلى أن تحتاج إليه.** توضح وثائق Compositor أن ChatGPT أو Claude يمكنه تعديل مشروع مفتوح نيابةً عنك، لكننا لم نجرّب ذلك. والثمن هو منح بعض الصلاحيات لتطبيقات الذكاء الاصطناعي لديك: يملك تطبيق Mac القياسي "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[1]": {
+      "h": "6fe845a71c53",
+      "t": "إذنًا بتغيير مجلد إعدادات ChatGPT وقراءة بعض إعدادات Claude"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[2]": {
+      "h": "d3fdb5bfee4f",
+      "t": ". وهذا مطلوب لأزرار "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[3]": {
+      "h": "beca264a1f45",
+      "t": "Connect في Settings"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[4]": {
+      "h": "c87380a452e1",
+      "t": ". إذا كنت تفضّل إبقاء هذه الإعدادات خاصة، فيمكنك إجراء كل ما عدا ذلك في هذه المراجعة دون ربط أيٍّ منهما."
+    },
+    "rev:compositor:st:color-adjustments.heading": {
+      "h": "a45b7d1e2535",
+      "t": "تعديلات الألوان"
+    },
+    "rev:compositor:st:color-adjustments.body": {
+      "h": "7cfdd4a6dd67",
+      "t": "**أكمل ضبط الألوان في التطبيق الذي بدأت العمل فيه.** احتفظ Compositor 1.9.5 بالطبقات الـ12 كلها لصورة سديم من Photoshop، لكن الظلال الخضراء حول السحب الساطعة تحولت إلى أصفر خردلي. ولم تحتوِ الصورة المصدّرة على أي لون أزرق. يحذّر Compositor قبل الاستيراد من احتمال اختلاف تعديلات الألوان. لأعمال التخطيط، أدرج نسخة مسطحة بعد ضبط الألوان."
+    },
+    "rev:compositor:st:template-test.heading": {
+      "h": "a8665f6b4955",
+      "t": "هل ستظهر كتابتك كاملة؟"
+    },
+    "rev:compositor:st:template-test.result": {
+      "h": "0b0999f9fe8f",
+      "t": "**تحقّق من آخر حرف في كل سطر قبل النشر.** عرض Compositor 1.9.5 كلمة NICE على شكل NIC، وكلمة LYON التي استبدلناها على شكل LYO. كان الحرف مفقودًا على اللوحة وفي الصورة المصدّرة، حتى مع تثبيت الخط. عرض Photoshop وPhotoCraft الكلمتين كاملتين. جرّب PhotoCraft أولًا للملصقات التي تحتوي على نصوص كثيرة."
+    },
+    "rev:compositor:st:template-test.advice": {
+      "h": "111b73c8d6d5",
+      "t": "إذا كان أحد الأحرف مفقودًا، فاسحب مربع النص لتوسيعه. أعاد ذلك الحرف إلى مكانه، لكن احتجنا بعدها إلى توسيط الكلمة مجددًا. هذا حل سريع لملصق واحد، لكنه يستغرق وقتًا عند تطبيقه على مجموعة."
+    },
+    "rev:compositor:st:template-test.evidence": {
+      "h": "e71770fb5ef9",
+      "t": "قارن طبقات النص والصور المصدّرة"
+    },
+    "orig:photoshop:plans": {
+      "h": "f62b7c325b25",
+      "t": "تتضمن باقة التصوير من Adobe تطبيقي Photoshop وLightroom مقابل $19.99 شهريًا ضمن باقة سنوية في الولايات المتحدة، تُحصّل رسومها شهريًا. إذا أبقيت على هذه الباقة من أجل Lightroom، فلن توفّر شيئًا عند الانتقال إلى محرر آخر. تم التحقق من الأسعار في ديسمبر 2026."
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "قارن بدائل Photoshop المجانية"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "صورة البحيرة الألبية نفسها مفتوحة في Photoshop"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "غروب الشمس في Photoshop مع فتح خصائص Curves"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "ملصق ريفييرا مع الطبقات نفسها في Photoshop"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "للتحرير في المتصفح دون تثبيت أي شيء"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "للرسم والتلوين الرقمي"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "إلى أي مدى تتطابق الألوان؟"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "احتفظت تطبيقات Mac الثلاثة بطبقات صورة هابل الـ12. لكن تطبيقين فقط حافظا على ألوانها. أعاد Photoshop إنتاج الصورة الأصلية كما هي تمامًا، وبالكاد استطعنا تمييز نسخة PhotoCraft عنها. حوّل Compositor السديم إلى اللون الأصفر. وكانت قيمة الأزرق صفرًا في كل بكسل من ملف PNG الخاص به."
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "سحب خضراء وذهبية في سديم الحشرة، مطابقة للأصل في Photoshop"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "الظلال الخضراء والإضاءات الذهبية نفسها في PhotoCraft"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "تحوّلت السحب والظلال إلى اللون الأصفر في Compositor"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "شاهد اختباري الألوان كليهما"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "هل يمكنك مواصلة تحرير قالب Photoshop؟"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "من المفترض أن يكون من السهل إعادة استخدام ملصق سفر. غيّر المدينة وأبقِ التصميم كما هو. عندما غيّرنا Nice إلى Lyon في تطبيقات Mac، صدّر Photoshop وPhotoCraft الاسم كاملًا. أما ملف PNG من Compositor فتوقف عند LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "قد يؤدي الخط المفقود إلى تغيير التخطيط في Photoshop أيضًا. هنا، ثبّتنا Arial Bold على جهاز Mac نفسه للتطبيقات الثلاثة. أبقى ملف PSD من PhotoCraft الاسم قابلًا للتحرير في Photoshop. أما Compositor 1.9.5 فحوّله إلى صورة، مع بقاء الحرف الناقص كما هو."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "ملصق سفر ريفييرا، تظهر فيه NICE فوق التاريخ وأسفل التلال وغروب الشمس"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "نزّل الملصق القابل للتحرير (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "كلمة LYON كاملة في المنتصف فوق التاريخ في Photoshop"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "أحرف LYON الأربعة كاملة فوق التاريخ في PhotoCraft"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "لا يظهر فوق التاريخ في Compositor سوى LYO"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "قارن الخط الأصلي والملفات المصدّرة"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "الطبقات والكائنات الذكية"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "إذا احتاج عميل إلى استبدال صورة منتج الأسبوع المقبل، يتيح الكائن الذكي الاحتفاظ بالعمل الفني الأصلي داخل التخطيط. في ملفي العيّنة الصغيرين اللذين يحتويان على كائنات ذكية، أبقاها PhotoCraft ككائنات ذكية. أما Compositor فحوّلها إلى طبقات صور عادية. ما زال بإمكانك تحريك الصور، لكنك تفقد ارتباطها بالأصول."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "اطّلع على نتائج الملفات"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "أي قصّ يحافظ على الريش الناعم؟"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "حافظ Photoshop بنقرة واحدة على الريش الخفيف حول وجه البومة. **أبقى PhotoCraft جزءًا كبيرًا من الخلفية.** ساعد رسم مربع حول البومة، لكنه قصّ الريش الناعم. أزال Compositor معظم الخلفية، لكنه ترك حافة رفيعة وبقعة بين ريش الأذن. هذه هي تطبيقات Mac، PhotoCraft 0.24.6 وCompositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "بومة مقصوصة بعناية في Photoshop، مع ظهور قناع طبقتها في لوحة Properties"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "البومة نفسها في PhotoCraft بعد نقرة واحدة، وما زال معظم الخلفية حولها"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "البومة في PhotoCraft بعد رسم مربع حولها، مع بقاء الخلفية خلف الرأس وبين الأذنين"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "البومة نفسها بعد قصّها في Compositor، مع بقاء بقعة من الخلفية بين ريش الأذن اليسرى"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "ما مقدار العمل المتبقي بعد إزالة عنصر كبير؟"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**انظر إلى سفح التل خلف الحافلة.** تبدو الصحراء التي أنشأها Photoshop مقنعة في معظمها. قصّ Compositor التل بحدّة وطمس السماء. كرّر PhotoCraft أجزاءً من الصخور وترك حواف تحتاج إلى تنظيف. ظهرت النجوم الصغيرة الساطعة على خلفية ناعمة بوضوح في تطبيقات Mac الثلاثة."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "حافلة مهجورة في الصحراء، محددة بأداة Lasso في Compositor"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "استُبدلت الحافلة بأرض صحراوية في Photoshop"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "استُبدلت الحافلة بأرض صحراوية في Compositor، مع قصّ حاد للتل وبقعة باهتة ومطموسة في السماء"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "غُطّيت الحافلة بصخور خشنة ومتكررة في PhotoCraft"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "t": "في مثال مذهل على قوة التطوير الحديث مفتوح المصدر، طلبت إضافة Filter Layers (مثل طبقات الضبط لكن للتمويه وزيادة الحدة)، وأُضيفت إلى التطبيق خلال يوم."
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition، 2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "t": "يبدو أن المطوّر قرر تحديدًا عدم دعم Sequoia OS 15.x، لذا لن يعمل Compositor على جهاز M1 iMac لديّ حاليًا، رغم كونه إصدارًا Universal binary."
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily، 2026"
+    },
+    "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
+      "h": "2decb259da6c",
+      "t": "لم ننتهِ بعد من قياس أوقات هذه التطبيقات."
+    },
+    "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:reviews/compositor:Compositor:User feedback.s": {
+      "h": "6d03d5571f93",
+      "t": "وجدنا أيضًا ثلاثة تقارير حديثة من مستخدمين لديهم تجربة مباشرة، وهذا عدد قليل جدًا للتقييم."
+    },
+    "gr:reviews/compositor:Compositor:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدًا"
+    }
+  }
+}

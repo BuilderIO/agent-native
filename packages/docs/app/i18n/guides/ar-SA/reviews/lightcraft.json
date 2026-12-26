@@ -1,0 +1,548 @@
+{
+  "units": {
+    "rev:lightcraft:title": {
+      "h": "f6f6a28fad85",
+      "t": "مراجعة LightCraft: هل يمكنه أن يحل محل Lightroom في 2027؟"
+    },
+    "rev:lightcraft:desc": {
+      "h": "187905c3ab23",
+      "t": "تخطيط LightCraft مألوف لمستخدمي Lightroom. تعطّلت نسخة الويب التي اختبرناها عند تصدير ملفات RAW كبيرة، لذلك أوقفنا Get مؤقتًا."
+    },
+    "rev:lightcraft:edition": {
+      "h": "7d2cefcb230d",
+      "t": "ديسمبر 2026 · جرّبنا الإصدارين 0.22.0 و0.23.0 من نسخة الويب وتطبيق Mac."
+    },
+    "rev:lightcraft:intro": {
+      "h": "59746518ff85",
+      "t": "يعرض LightCraft الصور والتقييمات وأشرطة التمرير في أماكن يتوقعها مستخدم Lightroom. لكن هل ستظل ملفات RAW المفضلة لديك تبدو كما هي؟"
+    },
+    "rev:lightcraft:v.intro": {
+      "h": "eaa8c05957af",
+      "t": "يحفظ LightCraft الصور الأصلية على جهازك ولا يتطلب اشتراكًا. توقّع اختلاف ألوان بعض ملفات RAW عن Lightroom. **أوقفنا Get مؤقتًا لأن نسخة الويب تعطّلت أثناء تصدير ملفات RAW كبيرة.** ظلت تعديلاتنا محفوظة عندما أعدنا فتحه."
+    },
+    "rev:lightcraft:v.good[0]": {
+      "h": "13ddecaed905",
+      "t": "**يمكنك التحقق من التركيز في صورتين في الوقت نفسه.** في LightCraft لنظام Mac، كبّر إحدى الصورتين وستتحرك الأخرى معها. ويمكنك تقييم اختيارك من دون مغادرة المقارنة."
+    },
+    "rev:lightcraft:v.good[1]": {
+      "h": "e62657a2560c",
+      "t": "**يمكن لتطبيق سطح المكتب قراءة إعدادات Lightroom المسبقة.** يقول مطوّروه إنه يقبل ملفات .xmp و.lrtemplate. تحقّق من الألوان بعد ذلك، خاصةً إذا كان الإعداد المسبق يحتاج إلى ملف تعريف منفصل."
+    },
+    "rev:lightcraft:v.good[2]": {
+      "h": "0a46269af543",
+      "t": "**تبقى صورك الأصلية في مكانها.** يقول مطوّرو LightCraft إن تطبيق سطح المكتب يحفظ تعديلاتك بشكل منفصل على جهازك."
+    },
+    "rev:lightcraft:v.bad[0]": {
+      "h": "55958cd659a7",
+      "t": "**جرّب تصدير نسخة قبل نقل جلسة تصوير.** في نسخة الويب، تعطّلت 6 من أصل 8 دفعات تضمنت صورة بدقة 42 ميغابكسل. كما تعطّلت جميع عمليات التصدير الفردية الأربع لصور بدقة تتراوح بين 45 و60 ميغابكسل. وفي دفعة منفصلة من 20 صورة RAW كبيرة، لم ينتج عن أي من محاولات التصدير الخمس ملفات. نجحت دفعة من 14 صورة أصغر في المرتين."
+    },
+    "rev:lightcraft:v.bad[1]": {
+      "h": "c61d1738030d",
+      "t": "**تحقّق من ألوان صور RAW.** يقول مطوّرو LightCraft إنه يقدّر الألوان لكثير من الكاميرات اعتمادًا على صورة JPEG المضمّنة في ملف RAW. وقد تعطيك مطابقة إعدادات أشرطة التمرير في Lightroom صورة مختلفة."
+    },
+    "rev:lightcraft:v.bad[2]": {
+      "h": "14e0a0944c09",
+      "t": "**تحقّق مما تحدده الأقنعة التلقائية.** في نسخة الويب، حدّد Sky جزءًا من الجبال فوق بحيرة. أما Subject فحدّد بقعة غير واضحة في وسط الصورة."
+    },
+    "rev:lightcraft:v.bad[3]": {
+      "h": "8b3982401f16",
+      "t": "**ستحتاج إلى نسخة احتياطية خاصة بك.** لا يتضمن LightCraft مكتبة سحابية أو ألبومات ويب مشتركة. احتفظ بـ Lightroom إذا كنت تريد بدء تعديل على هاتفك وإكماله على حاسوب محمول."
+    },
+    "rev:lightcraft:choice": {
+      "h": "69d707d2fa31",
+      "t": "بديل مجاني ومفتوح المصدر لـ Lightroom على Mac وWindows وLinux"
+    },
+    "rev:lightcraft:reason": {
+      "h": "39a649d61bea",
+      "t": "يعمل LightCraft بطريقة شبيهة جدًا بـ Lightroom، ويحفظ صورك على جهازك، ولا يكلّف شيئًا. يقول مطوّروه إنه يقدّر ألوان RAW لكثير من الكاميرات، لذا قد لا تطابق صورك ما يظهر في Lightroom."
+    },
+    "rev:lightcraft:win.alt": {
+      "h": "413757304d04",
+      "t": "صورة لأرض خلنجية أرجوانية ضبابية عند الشروق في LightCraft لنظام Mac، مع صور مصغّرة في الأسفل وأشرطة تمرير الإضاءة والألوان على اليمين"
+    },
+    "rev:lightcraft:slides[0].alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "صورة ثابتة داكنة للفواكه والنبيذ في LightCraft. تتحرك بيضاوية مضيئة من الكأس والتفاحة المقطوعة إلى العنب، ثم تعود."
+    },
+    "rev:lightcraft:slides[0].clip.alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "صورة ثابتة داكنة للفواكه والنبيذ في LightCraft. تتحرك بيضاوية مضيئة من الكأس والتفاحة المقطوعة إلى العنب، ثم تعود."
+    },
+    "rev:lightcraft:slides[1].alt": {
+      "h": "74cc23636793",
+      "t": "صورتان لشروق الشمس فوق أرض خلنجية جنبًا إلى جنب في LightCraft، مع نجوم أسفل كل منهما"
+    },
+    "rev:lightcraft:slides[2].alt": {
+      "h": "bc8fb765869e",
+      "t": "منارة بيضاء وبيت خشبي وشجرة تعصف بها الرياح قرب البحر في LightCraft. يتدرج تأثير داكن نزولًا على الصورة من السماء إلى السياج، ثم يصعد مجددًا."
+    },
+    "rev:lightcraft:slides[2].clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "منارة بيضاء وبيت خشبي وشجرة تعصف بها الرياح قرب البحر في LightCraft. يتدرج تأثير داكن نزولًا على الصورة من السماء إلى السياج، ثم يصعد مجددًا."
+    },
+    "rev:lightcraft:slides[3].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft مع فتح صورة المناظر الطبيعية التجريبية المضمّنة LC01347. يؤدي سحب شريط Exposure من 0.00 إلى +2.34 إلى تفتيح الصورة وتحريك الرسم البياني نحو اليمين، ثم تؤدي النقرة المزدوجة على شريط التمرير إلى إعادة Exposure إلى 0.00."
+    },
+    "rev:lightcraft:slides[3].clip.alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft مع فتح صورة المناظر الطبيعية التجريبية المضمّنة LC01347. يؤدي سحب شريط Exposure من 0.00 إلى +2.34 إلى تفتيح الصورة وتحريك الرسم البياني نحو اليمين، ثم تؤدي النقرة المزدوجة على شريط التمرير إلى إعادة Exposure إلى 0.00."
+    },
+    "rev:lightcraft:clip.alt": {
+      "h": "4b54470b166b",
+      "t": "تعرض شبكة الصور في LightCraft زهور فم التنين وماترهورن ومنارة على الساحل. تُفتح صورة ماترهورن بحجم كبير فوق شريط من الصور الصغيرة، ثم تعود الشبكة."
+    },
+    "rev:lightcraft:headline": {
+      "h": "254fb6981b14",
+      "t": "كيف تبدو تجربة LightCraft مقارنةً بـ Lightroom؟"
+    },
+    "rev:lightcraft:body": {
+      "h": "9ccbbc3b9981",
+      "t": "**لن تحتاج إلى تعلّم الأساسيات من جديد.** في LightCraft لنظام Mac، تأتي الإضاءة والألوان والتأثيرات والتفاصيل بترتيب يشبه إلى حد كبير Lightroom. ومع ذلك، ما زال مطوّروه يصفونه بأنه برنامج ألفا، لذا احتفظ بنسخة ثانية من أي صورة لا يمكنك إعادة التقاطها."
+    },
+    "rev:lightcraft:result": {
+      "h": "70ff25b58446",
+      "t": "تبقى التقييمات بالنجوم محفوظة بعد إعادة تشغيل LightCraft لنظام Mac، وتظهر أيضًا في ملف JPEG المُصدّر."
+    },
+    "rev:lightcraft:snag": {
+      "h": "29d359daaed7",
+      "t": "استخدم النجوم إذا أردت أن ينتقل التقييم مع ملف JPEG. وجدنا النجوم في التصدير من تطبيق Mac، لكننا لم نعثر على علامة Pick."
+    },
+    "rev:lightcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:lightcraft:tradeoff": {
+      "h": "efbbceb7baaa",
+      "t": "**اختر Lightroom لتحرير الصور على الهاتف أو مزامنتها سحابيًا أو مشاركة ألبومات الويب.** يتيح لك LightCraft لنظام Mac مقارنة الصور وتقييمها وتطويرها على حاسوب واحد. تشمل درجة الميزات تطبيق سطح المكتب. أوقفنا Get مؤقتًا لنسخة الويب، حيث تحققنا من بعض الميزات فقط."
+    },
+    "rev:lightcraft:takeaway": {
+      "h": "24362d49ffd2",
+      "t": "**جرّب LightCraft إذا كنت ترتّب الصور وتحررها على حاسوب واحد.** ابدأ بنسخة من جلسة تصوير مكتملة. احتفظ بـ Lightroom إذا كنت تحرر الصور على هاتفك أو تشارك ألبومات ويب أو تحتاج إلى أن تظل تعديلاتك المكتملة على مر السنين بالمظهر نفسه."
+    },
+    "rev:lightcraft:feedback": {
+      "h": "463db13fb849",
+      "t": "وجد أحد المستخدمين أن تخطيط LightCraft قريب جدًا من Lightroom. ولم يتمكن مستخدم آخر من جعل صوره تبدو جيدة، بينما خاب أمل مستخدم ثالث من أدوات الإخفاء."
+    },
+    "rev:lightcraft:method[0][0]": {
+      "h": "a1ba25095097",
+      "t": "في LightCraft 0.23.0 لنظام Mac، فُتحت صور RAW من Canon. قارنّا الصور وغمّقنا السماء في Lightroom 10.1 وLightCraft 0.23.0 لنظام Mac. وضعنا التدرج بشكل منفصل في كل تطبيق، لذا تغطي الصورتان مساحتين مختلفتين قليلًا. تحققنا من التقييمات والعلامات في Lightroom وLightCraft 0.22.0 لنظام Mac. في نسخة الويب من LightCraft، رسمنا تدرجًا فوق السماء في صورة بحيرة وضبطنا Exposure على +2.34. وفي صورة JPEG للشفق القطبي، ضبطنا Noise Reduction على 58."
+    },
+    "rev:lightcraft:method[1][0]": {
+      "h": "5c54986fb86f",
+      "t": "للتحقق من التقييم بالنجوم، صدّرنا ملف JPEG من LightCraft 0.22.0 لنظام Mac مع ضبط Metadata على All. ظهرت النجوم الخمس في بيانات EXIF وXMP. لم نعثر على علامة Pick في أي منهما، ولم نفتح ملف JPEG هذا في Lightroom. "
+    },
+    "rev:lightcraft:method[1][1]": {
+      "h": "6a91b2367555",
+      "t": "كيف تحققنا من ملف JPEG"
+    },
+    "rev:lightcraft:cred[0].text": {
+      "h": "c85389da36bd",
+      "t": "تُظهر صورة المقارنة تطبيق LightCraft لنظام Mac."
+    },
+    "rev:lightcraft:compat.heading": {
+      "h": "cdad062b6eab",
+      "t": "هل ستبدو صور RAW لديك مناسبة في LightCraft؟"
+    },
+    "rev:lightcraft:compat.body": {
+      "h": "72da0a30fc34",
+      "t": "**توقّع أن تعيد ضبط بعض الألوان.** أعطتنا إعدادات أشرطة التمرير في Lightroom صورة مختلفة عن ملفات RAW نفسها من Canon في LightCraft. إذا كان العملاء يتوقعون تطابق مظهر كل جلسة تصوير، أو كان أسلوبك يعتمد على مظهر نهائي محدد، فهذا سبب يدعوك إلى البقاء مع Lightroom.\n\nتحقّق أيضًا من توافق كاميرتك. بالنسبة إلى LightCraft 0.23.0، تحقّق مطوّروه من ملفات 557 طرازًا من أصل 1,446 طراز كاميرا في قائمة Adobe. ويقولون إن بعض ملفات Nikon وOlympus وOM System لا تُفتح إلا كمعاينات، لذا لا يمكنك تعديل ملف RAW كاملًا."
+    },
+    "rev:lightcraft:compat.evidence": {
+      "h": "6a7992a3fd0a",
+      "t": "ما يقوله مطوّرو LightCraft عن ملفات RAW"
+    },
+    "rev:lightcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما لديك"
+    },
+    "rev:lightcraft:compat.table.takeaway": {
+      "h": "f4150ccb4af8",
+      "t": "جرّب أولًا تصدير صور RAW الخاصة بك واحدة تلو الأخرى، واحتفظ بتعديلات Lightroom إلى أن ترضى عن الألوان."
+    },
+    "rev:lightcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:lightcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "rev:lightcraft:compat.table.row[0].c[0]": {
+      "h": "b4e0d6264cd6",
+      "t": "الحجم الكامل حتى 42 MP"
+    },
+    "rev:lightcraft:compat.table.row[0].c[1]": {
+      "h": "f9dffab40b68",
+      "t": "في نسخة الويب من LightCraft 0.23.0، صُدّرت الصور الخمس التي تصل دقتها إلى 42 ميغابكسل بشكل فردي بالحجم الكامل. أما الصور الأربع التي تتراوح دقتها بين 45 و60 ميغابكسل، فتعطّل التطبيق عند تصديرها دون سابق إنذار. وكانت من كاميرات Nikon D850 وCanon EOS R5 وFujifilm GFX 50R وSony a7R IV."
+    },
+    "rev:lightcraft:compat.table.row[1].c[0]": {
+      "h": "ee28f82fe6a1",
+      "t": "تعطّلت 6 من أصل 8 دفعات تضم صورة بدقة 42 MP"
+    },
+    "rev:lightcraft:compat.table.row[1].c[1]": {
+      "h": "a0684f1f5add",
+      "t": "أبعد الملفات الأكبر حجمًا عن الدفعة. تمكّنا من تصدير مجموعات تضم 12 و20 صورة عندما لم تتجاوز دقة أي منها 30 ميغابكسل."
+    },
+    "rev:lightcraft:compat.table.row[2].c[0]": {
+      "h": "60288ffb87d5",
+      "t": "يقرأها تطبيق سطح المكتب، بحسب مطوّريه"
+    },
+    "rev:lightcraft:compat.table.row[2].c[1]": {
+      "h": "fd86e20b11d8",
+      "t": "يذكر المطوّرون كلا التنسيقين لتطبيق سطح المكتب. أما في نسخة الويب، فلم تُفتح نافذة اختيار الملفات عند النقر على Import Profiles & Presets. تحقّق من الألوان بعد الاستيراد، خاصةً إذا كان الإعداد المسبق يحتاج إلى ملف تعريف منفصل."
+    },
+    "rev:lightcraft:story:compare-shots.heading": {
+      "h": "aa134ac7778a",
+      "t": "هل LightCraft مناسب لاختيار أفضل الصور؟"
+    },
+    "rev:lightcraft:story:compare-shots.b[0].t[0]": {
+      "h": "e50aad40fc69",
+      "t": "**نعم، إذا كنت تفضّل الاختيار بالنظر.** ضع صورتين متشابهتين جنبًا إلى جنب في LightCraft لنظام Mac وكبّرهما. تتحركان معًا، لذا ستلاحظ أيهما أقل وضوحًا، تمامًا كما في Lightroom. ويقول مطوّرو LightCraft إنه يستطيع أيضًا تجميع الصور المتشابهة واكتشاف الصور الضبابية، لكنه لا يستطيع معرفة ما إذا كانت عينا شخص ما مغمضتين. في حفلات الزفاف والصور الجماعية، ستظل بحاجة إلى التحقق من كل وجه.\n\n**ضع نجومًا على اختياراتك.** تظهر النجوم في ملف JPEG المُصدّر، بينما لم تظهر علامة Pick التي استخدمناها فيه. قبل التصدير، انقر على الصورة التي تريدها وحدها، لأن وضع علامة على صورة مفضلة قد يُبقي الصورتين محددتين. في إصدار Agent-Native، تبدّل إضافة Blink Compare الاختيارية بين صورتين عند مستوى التكبير نفسه."
+    },
+    "rev:lightcraft:story:compare-shots.b[1].img[0].alt": {
+      "h": "5e2a3361dd84",
+      "t": "صورتان لشروق الشمس فوق أرض خلنجية جنبًا إلى جنب في LightCraft، مع نجوم أسفل كل منهما"
+    },
+    "rev:lightcraft:story:compare-shots.b[1].img[1].alt": {
+      "h": "5a06ca0d7073",
+      "t": "صورة زهرة تملأ نافذة LightCraft بينما تعرض إضافة Blink Compare النسخة الثانية من صورتين"
+    },
+    "rev:lightcraft:story:compare-shots.b[1].img[1].detail": {
+      "h": "be84b228bb08",
+      "t": "إضافة Blink Compare"
+    },
+    "rev:lightcraft:story:compare-shots.credit[0]": {
+      "h": "91ba5444f5a8",
+      "t": "معروضة باستخدام إضافة "
+    },
+    "rev:lightcraft:story:compare-shots.credit[1]": {
+      "h": "b86bf4d55870",
+      "t": "Blink Compare"
+    },
+    "rev:lightcraft:story:compare-shots.credit[2]": {
+      "h": "ee51623ea85c",
+      "t": " ."
+    },
+    "rev:lightcraft:story:darken-the-sky.heading": {
+      "h": "d74ac2afb0f2",
+      "t": "هل يمكنك تعديل جزء واحد من الصورة في LightCraft؟"
+    },
+    "rev:lightcraft:story:darken-the-sky.body": {
+      "h": "bdae7b254b5e",
+      "t": "**يعمل التدرج جيدًا مع السماء.** اسحب إلى الأسفل من أعلى الصورة لتخفيف التأثير قبل وصوله إلى الأرض. تُظهر طبقة حمراء المناطق التي ستتغير.\n\n**تحقّق من القناع قبل تطبيقه.** شملت نسخة الويب من LightCraft جزءًا من الجبال عندما حددنا السماء فوق بحيرة. في الصور الشخصية، يستطيع Lightroom تحديد شعر شخص واحد أو بشرته. أما في LightCraft، فستحتاج إلى تمرير الفرشاة فوق تلك المناطق يدويًا، وهذا يستغرق وقتًا عند تطبيقه على جلسة تصوير كاملة."
+    },
+    "rev:lightcraft:story:darken-the-sky.img[0].alt": {
+      "h": "76a8fb44a96a",
+      "t": "صورة الأرض الخلنجية في LightCraft مع طبقة حمراء فوق السماء ولوحة أدوات القناع"
+    },
+    "rev:lightcraft:story:darken-the-sky.img[1].alt": {
+      "h": "c90402500d4a",
+      "t": "صورة الأرض الخلنجية في Lightroom مع طبقة حمراء فوق السماء وقائمة الأقنعة"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "وكالة الفضاء الأوروبية وNASA وJ. Hester (جامعة ولاية أريزونا)"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA وAlbert Zijlstra"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:qa[0][0]": {
+      "h": "273396ee0d19",
+      "t": "هل LightCraft مجاني فعلًا؟"
+    },
+    "rev:lightcraft:qa[0][1]": {
+      "h": "bf7943f3e0d8",
+      "t": "نعم. البرنامج مفتوح المصدر ولا تحتاج إلى اشتراك. كما يبيع مطوّروه خططًا اختيارية لإنشاء صور وفيديوهات بالذكاء الاصطناعي، ويمكنك تعديل الصور من دونها."
+    },
+    "rev:lightcraft:qa[0][2]": {
+      "h": "88cc977aa506",
+      "t": "ما الذي يتقاضى المطوّرون رسومًا مقابله؟"
+    },
+    "rev:lightcraft:qa[1][0]": {
+      "h": "0da90bfa2112",
+      "t": "هل يمكنني نقل مكتبة Lightroom Classic إلى LightCraft؟"
+    },
+    "rev:lightcraft:qa[1][1]": {
+      "h": "296a66c13b66",
+      "t": "يذكر دليل LightCraft لسطح المكتب أن التطبيق يقرأ الكتالوج من دون تغييره، وينقل التقييمات والعلامات والكلمات المفتاحية والمجموعات والتعديلات المدعومة. **قد تبدو التعديلات مختلفة**، وتتحول المجموعات الذكية إلى ألبومات عادية. لا يتوفر أمر لذلك في إصدار الويب."
+    },
+    "rev:lightcraft:qa[1][2]": {
+      "h": "3b2e358c1e54",
+      "t": "ما الذي ينقله LightCraft من Lightroom"
+    },
+    "rev:lightcraft:qa[2][0]": {
+      "h": "0589bb2990c8",
+      "t": "هل تعمل إعدادات Lightroom المسبقة في LightCraft؟"
+    },
+    "rev:lightcraft:qa[2][1]": {
+      "h": "e5ca4f24cd9e",
+      "t": "يقول مطوّرو LightCraft إن تطبيق سطح المكتب يقرأ إعدادات Lightroom المسبقة ويستبدل Adobe Color بنسخته الخاصة. **قد لا يظهر أي تأثير لإعداد مسبق يعتمد على ملف تعريف منفصل في 0.23.0.** في إصدار الويب، لم تفتح ميزة Import Profiles & Presets نافذة اختيار الملفات."
+    },
+    "rev:lightcraft:qa[2][2]": {
+      "h": "381faac36c0f",
+      "t": "ما ورد في التقرير عن الإعدادات المسبقة"
+    },
+    "rev:lightcraft:qa[3][0]": {
+      "h": "d52052b50dd4",
+      "t": "هل يمكن أن يحل LightCraft محل Pixelmator Pro؟"
+    },
+    "rev:lightcraft:qa[3][1]": {
+      "h": "bb23b84e10c0",
+      "t": "لترتيب الصور وتطويرها فقط. لا يحتوي LightCraft على طبقات أو نصوص يمكنك تعديلها لاحقًا، وتوضح وثائقه أنه يفتح ملف Photoshop كصورة مسطحة واحدة. **لإنشاء الملصقات أو الصور المجمّعة أو القصاصات، واصل استخدام Pixelmator Pro.**"
+    },
+    "rev:lightcraft:qa[3][2]": {
+      "h": "ef16e4557728",
+      "t": "مقارنة LightCraft وPixelmator Pro"
+    },
+    "rev:lightcraft:qa[4][0]": {
+      "h": "9ef90f8245d1",
+      "t": "ما الفرق بين إصدار الويب من LightCraft وتطبيق Mac؟"
+    },
+    "rev:lightcraft:qa[4][1]": {
+      "h": "d3d2ff130b91",
+      "t": "لا يمكن لإصدار الويب من LightCraft 0.23.0 استيراد كتالوج Lightroom، ولم تظهر نافذة اختيار الملفات عند اختيار Import Profiles & Presets. تعطل إصدار الويب في 6 من أصل 8 عمليات تصدير دفعي تضمنت صورة RAW بدقة 42 ميغابكسل، وفي كل مرة صدّرنا فيها صورة RAW واحدة بدقة 45 ميغابكسل أو أكثر. استُخدم إصدار الويب 0.23.0 أيضًا في الاختبار المنفصل لدفعة من 20 صورة. نُفذت محاولة واحدة من أصل خمس في نافذة ظاهرة على جهاز M4 Mac mini يعمل بنظام macOS 27.2، ونُفذت المحاولات الأربع الأخرى في الخلفية. للحصول على تطبيق Mac، نزّل LightCraft من مطوّريه. الصور التي التقطناها في منطقة الخلنج باستخدام LightCraft أُنجزت بتطبيق Mac."
+    },
+    "rev:lightcraft:qa[4][2]": {
+      "h": "5f82c8293a8e",
+      "t": "كيف يختلف إصدار Agent-Native"
+    },
+    "rev:lightcraft:rep:fb[0].love": {
+      "h": "0c16ef8d9df6",
+      "t": "حصل شخص واحد على **نتائج جيدة من دون حاجة إلى تعلّم الكثير**. وأشاد شخصان بتقليل Lightroom للتشويش في الصور الملتقطة بحساسية ISO عالية."
+    },
+    "rev:lightcraft:rep:fb[0].miss": {
+      "h": "db8a97c3252c",
+      "t": "**الدفع مرة واحدة.** لا يرغب من يعدّلون الصور بضع مرات في السنة في دفع رسوم شهرية."
+    },
+    "rev:lightcraft:rep:fb[0].q[0].text": {
+      "h": "b0ecba5bd98c",
+      "t": "قلّص Lightroom الوقت الذي أستغرقه لتعديل مجموعة من الصور من ساعات طويلة إلى أقل من ساعة، مع نتائج أفضل ومن دون حاجة تقريبًا إلى تعلّم استخدامه."
+    },
+    "rev:lightcraft:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "rev:lightcraft:rep:fb[0].q[1].text": {
+      "h": "f859e2c46213",
+      "t": "استخدمت RawTherapee كثيرًا، لكنني انتقلت إلى Lightroom لأن تقليل التشويش فيه أفضل بكثير."
+    },
+    "rev:lightcraft:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "rev:lightcraft:rep:fb[0].q[2].text": {
+      "h": "0be67c44b170",
+      "t": "أستخدمه لتعديل بعض الصور مرة كل شهرين وتحسينها باستخدام lightroom. لا معنى حقًا لدفع رسوم شهرية في حالتي."
+    },
+    "rev:lightcraft:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "rev:lightcraft:rep:fb[1].love": {
+      "h": "e974b207ec88",
+      "t": "**عناصر تحكم مألوفة لتعديل الألوان.** وجد شخص جرّب تصحيح الألوان أن التصميم يشبه Lightroom كثيرًا."
+    },
+    "rev:lightcraft:rep:fb[1].miss": {
+      "h": "66abe1a20342",
+      "t": "**ألوان أفضل من ملفات RAW وأقنعة يمكن الوثوق بها.**"
+    },
+    "rev:lightcraft:rep:fb[1].q[0].text": {
+      "h": "3ed2dc50e334",
+      "t": "جرّبت Lightcraft (بديل Lightroom) لتصحيح بعض الألوان. عمل جيدًا، وواجهة المستخدم تشبه Lightroom كثيرًا."
+    },
+    "rev:lightcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "rev:lightcraft:rep:fb[1].q[1].text": {
+      "h": "d590a734211b",
+      "t": "لم أتمكن من جعل أي من صوري يبدو جميلًا باستخدام أساليب العمل التي اعتدت عليها في Lightroom. بدا البرنامج رخيصًا وغير مكتمل، وصعب الاستخدام بالكاد"
+    },
+    "rev:lightcraft:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "rev:lightcraft:rep:fb[1].q[2].text": {
+      "h": "86bfc202cfee",
+      "t": "ظننت أن LightCraft رائع إلى أن جرّبت الأقنعة. كانت سيئة جدًا."
+    },
+    "rev:lightcraft:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "orig:lightroom:plans": {
+      "h": "451ef1dad60b",
+      "t": "تكلفة الخطة السنوية الأمريكية من Adobe هي **11.99 دولارًا شهريًا**، وتشمل Lightroom وLightroom Classic ومساحة تخزين سحابية بسعة 1 TB. يمكنك تنزيل تطبيق الهاتف مجانًا، مع توفر ترقيات مدفوعة. تم التحقق من الأسعار في ديسمبر 2026."
+    },
+    "orig:lightroom:guideLink": {
+      "h": "ee8612879576",
+      "t": "قارن بدائل Lightroom المجانية"
+    },
+    "orig:lightroom:win.alt": {
+      "h": "86a8ed973d5f",
+      "t": "مرج أرجواني ضبابي عند شروق الشمس في Lightroom، مع منزلقات الإضاءة والألوان على اليمين"
+    },
+    "orig:lightroom:slides[0].alt": {
+      "h": "86a8ed973d5f",
+      "t": "مرج أرجواني ضبابي عند شروق الشمس في Lightroom، مع منزلقات الإضاءة والألوان على اليمين"
+    },
+    "orig:lightroom:slides[1].alt": {
+      "h": "727fb8fd4e74",
+      "t": "صورتان للمرج عند شروق الشمس، جنبًا إلى جنب في Lightroom"
+    },
+    "orig:lightroom:slides[2].alt": {
+      "h": "c90402500d4a",
+      "t": "صورة المرج في Lightroom مع تراكب أحمر على السماء وقائمة بالأقنعة"
+    },
+    "orig:lightroom:slides[3].alt": {
+      "h": "be6a8b6f0a13",
+      "t": "شبكة من صور استوديو شخصية في Lightroom بجوار عناصر التحكم في Assisted Culling"
+    },
+    "orig:lightroom:slides[4].alt": {
+      "h": "b702e4a10ff2",
+      "t": "الصورة نفسها لصدفة مفتوحة في Lightroom على جهاز كمبيوتر مكتبي وجهاز لوحي وهاتف"
+    },
+    "orig:lightroom:ch[0].fit": {
+      "h": "e6437b3ed5f9",
+      "t": "لتنظيم مجموعة كبيرة من الصور"
+    },
+    "orig:lightroom:perf.summary": {
+      "h": "440e001a6a71",
+      "t": "حسّن darktable إضاءة 20 صورة raw في نحو ثانية ونصف، أي أسرع من Lightroom Classic بثانية. استغرق تصديرها كصور JPEG بالحجم الكامل نحو 16 ثانية في darktable ونحو ثماني ثوانٍ في Lightroom Classic. كان أداء RawTherapee أبطأ بكثير في المهمتين، إذ استغرق نحو 16.5 ثانية وما يزيد قليلًا على دقيقة. استغرق Lightroom Classic نحو 5.5 ثوانٍ لعرض الصور الجديدة. أما RawTherapee وdarktable فاستغرقا نصف ثانية أو أقل. يفتح RawTherapee المجلد فقط، بينما يضيف darktable وLightroom Classic الصور إلى مكتبتهما. عند تصدير عدد كبير من الصور، يوفر Lightroom Classic أكبر قدر من الوقت."
+    },
+    "orig:lightroom:perf.scope": {
+      "h": "88906e3a4010",
+      "t": "الأوقات الوسيطة لثلاث مهام باستخدام 20 صورة raw، خمس جولات لكل مهمة · 24 و25 ديسمبر 2026"
+    },
+    "orig:lightroom:perf.method": {
+      "h": "0a4bb5899821",
+      "t": "قِسنا زمن تنفيذ المهام في darktable 5.8.0 وLightroom Classic 16.1 بتاريخ 25 ديسمبر 2026، وفي RawTherapee 5.13 بتاريخ 24 ديسمبر 2026، على 3 أجهزة Mac mini من الطراز نفسه (M4، و10 أنوية، وذاكرة بسعة 16 GB، ونظام macOS 26.6.2). في اختبار سرعة قياسي، لم يتجاوز الفرق بين الأجهزة الثلاثة 4%. استخدم كل تطبيق الصور الخام الـ20 نفسها من كاميرات Canon وSony وNikon وFujifilm، ونفّذ كل مهمة 5 مرات، واعتمدنا الزمن الأوسط. حُفظت الصور بصيغة JPEG بجودة 90 وبنظام sRGB. يتوقف المؤقت عندما تتوقف الصورة عن التغيّر أو عند اكتمال آخر ملف. يُمنح كل تطبيق عُشر ثانية لكل مهمة من دون خصم. وفحص مراجع مستقل الصور من دون الاطلاع على الأزمنة."
+    },
+    "orig:lightroom:perf.limits": {
+      "h": "abfc6cdcf2bc",
+      "t": "يستمر عرض الصور الجديدة حتى اكتمال الصور المصغّرة الـ20. يفتح RawTherapee المجلد فقط. أما darktable وLightroom Classic فيضيفان الصور إلى مكتبتهما. يبدأ احتساب زمن Lightroom Classic عندما نسلّمه المجلد عبر المؤقت، لأنه لا يفتح المجلد بنفسه. ويُحتسب وقت التسليم ضمن زمنه. يبدأ احتساب زمن RawTherapee عند النقر على مجلده، وزمن darktable عند اختيار “add to library...”. استغرق التسليم 0.05 ثانية. ومن دون احتسابه، تكون نتيجة Lightroom Classic هي 32.3، وتبقى ضمن التقدير D. تعني زيادة السطوع تطبيق +1.00 على الصور الـ20 كلها، حتى تظهر النسخة المعدّلة في كل صورة مصغّرة. يعرض darktable الصور الأكثر سطوعًا بقيمة 1.70، لأنه يضيف تلقائيًا 0.70 إلى كل صورة خام. أفرغنا الصور المصغّرة المحفوظة في RawTherapee قبل كل جولة. وبدأ Lightroom Classic وdarktable كل جولة بمكتبة فارغة. أوقفنا تلميحات الأدوات في Lightroom Classic وdarktable، التي تظهر عادةً عند ترك المؤشر فوق أحد الأزرار. اخترنا 8 صور متتالية في darktable بدلًا من 5 عادةً، لتظهر الصور الـ20 كلها على الشاشة. تختلف مقاييس جودة JPEG بين التطبيقات، لذا لا تعني الجودة 90 الإعداد نفسه تمامًا في التطبيقات الثلاثة. لو كان أي جهاز Mac أسرع أو أبطأ بنسبة 5%، لبقيت كل التقديرات كما هي. أعددنا المؤقت ليتوقف إذا انتقل التركيز إلى تطبيق آخر، لكننا لم نسجّل ما إذا كان شيء قد غطّى النافذة لوقت قصير. تحققنا عمليًا من إعدادات الاستيراد في Lightroom Classic، لكننا لم نتحقق منها مجددًا في كل جولة."
+    },
+    "orig:lightroom:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "طريقة قياس الوقت وكل جولة"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.heading": {
+      "h": "a319afab01c1",
+      "t": "هل يمكنك تعتيم السماء دون التأثير على الأزهار؟"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.body": {
+      "h": "70aeb19b08d2",
+      "t": "**يتيح لك التدرج تخفيف التعديل تدريجيًا فوق الأزهار.** يوضح التراكب الأحمر في LightCraft for Mac موضع تعتيم السماء."
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.img[0].alt": {
+      "h": "76a8fb44a96a",
+      "t": "صورة المرج في LightCraft مع تراكب أحمر على السماء ولوحة أدوات الأقنعة"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "وكالة الفضاء الأوروبية وNASA وJ. Hester (جامعة ولاية أريزونا)"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA وAlbert Zijlstra"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "gr:reviews/lightcraft:Adobe Lightroom:Compatibility.s": {
+      "h": "fc6f02fe9c28",
+      "t": "لم نتحقق مما إذا كان Lightroom يُبقي التعديلات قابلة للتحرير عند إعادة فتح الصور المصدّرة بصيغة RAW."
+    },
+    "gr:reviews/lightcraft:Adobe Lightroom:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:reviews/lightcraft:LightCraft:Compatibility.s": {
+      "h": "bd28fdc496e0",
+      "t": "توضح وثائق LightCraft أنه يقرأ بعض تعديلات Lightroom، لكنه يحفظ تعديلاته بتنسيق مختلف. لم نختبر ملفاته في Lightroom."
+    },
+    "gr:reviews/lightcraft:LightCraft:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:reviews/lightcraft:LightCraft:Performance.s": {
+      "h": "f6ed21f6ebfd",
+      "t": "في Chrome، توقف إصدار الويب من LightCraft (0.23.0) أثناء تصدير دفعة من 20 صورة RAW، ثم توقف مجددًا مع 12 صورة. لم نتمكن من تقييم سرعته."
+    },
+    "gr:reviews/lightcraft:LightCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيّم"
+    }
+  }
+}

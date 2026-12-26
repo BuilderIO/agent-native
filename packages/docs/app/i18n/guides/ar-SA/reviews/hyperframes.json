@@ -1,0 +1,376 @@
+{
+  "units": {
+    "rev:hyperframes:title": {
+      "h": "01174ae71f25",
+      "t": "مراجعة HyperFrames: هل يمكنه أن يحل محل After Effects في 2027؟"
+    },
+    "rev:hyperframes:desc": {
+      "h": "cc94f5c54688",
+      "t": "يحوّل HyperFrames صفحة ويب إلى فيديو جاهز، لذا يمكنك إعادة تصيير القالب المتحرك نفسه بكلمات أو أرقام جديدة. احتفظ بـ After Effects لأعمال التركيب ومشاريع .aep."
+    },
+    "rev:hyperframes:edition": {
+      "h": "f26c72b56df8",
+      "t": "ديسمبر 2026 · استنادًا إلى وثائق HyperFrames ورمزه المصدري وملفات MP4 قصيرة مصدّرة"
+    },
+    "rev:hyperframes:v.intro": {
+      "h": "64c5e3c3f990",
+      "t": "يتعامل HyperFrames مع الفيديو كأنه صفحة ويب تتحرك. تكتب الصفحة، أو تصف ما تريده وتدع وكيل ذكاء اصطناعي يكتبها، ثم يحوّلها HyperFrames إلى فيلم جاهز. إذا سبق لك إنشاء موقع ويب، فسيبدو ذلك مألوفًا. أما إذا أمضيت سنوات في تحريك الطبقات، فسيشعرك الأمر كأنك تبدأ من جديد."
+    },
+    "rev:hyperframes:v.good[0]": {
+      "h": "6bb52864095d",
+      "t": "**أعد استخدام مخطط كل أسبوع.** يشرح دليل HyperFrames كيفية تمرير قيم جديدة إلى قالب. يمكنك تغيير الأرقام والإبقاء على الحركة."
+    },
+    "rev:hyperframes:v.good[1]": {
+      "h": "009e3c4b2cfa",
+      "t": "**يمكن لوكيل ذكاء اصطناعي أن ينجز لك الكثير دفعة واحدة.** ترك أحد الأشخاص وكيله يتصفح تطبيقه وطلب منه إنشاء فيديو تجريبي. احتاج الفيديو إلى كثير من التحسين، لكن المحاولة الأولى جعلت إنجازه يبدو ممكنًا."
+    },
+    "rev:hyperframes:v.good[2]": {
+      "h": "1e11ae746719",
+      "t": "**يمكنك العمل على جهازك.** تقول HeyGen إن أداة سطر الأوامر مفتوحة المصدر ومحرر المتصفح الذي تفتحه مجانيان للاستخدام دون تسجيل الدخول. ستحتاج إلى حساب لاستخدام HyperFrames Studio، سواء على موقع HeyGen أو بعد تنزيل التطبيق. وستحتاج أيضًا إلى حساب لاستخدام أصوات HeyGen وصوره الرمزية."
+    },
+    "rev:hyperframes:v.bad[0]": {
+      "h": "4eb10cb7c946",
+      "t": "**قد تظل بحاجة إلى محرر متكامل.** لا توجد أداة للشاشة الخضراء لأعمال التركيب."
+    },
+    "rev:hyperframes:v.bad[1]": {
+      "h": "4030c70ccc52",
+      "t": "**تتطلب بعض التعديلات كتابة التعليمات البرمجية.** إذا كنت تنقل تعبيرات After Effects مثل wiggle، فعليك إعادة كتابتها بلغة JavaScript."
+    },
+    "rev:hyperframes:v.bad[2]": {
+      "h": "d57ea1a4f4ae",
+      "t": "**قد يصبح القص اليدوي متعبًا.** وجد أحد الأشخاص الذي حرّر فيديو كاملًا أن المخطط الزمني بطيء للغاية على جهاز Linux قوي."
+    },
+    "rev:hyperframes:choice": {
+      "h": "1b147e594793",
+      "t": "أداة فيديو مجانية ومفتوحة المصدر لمن يفضّلون تغيير رقم على تحريك إطار مفتاحي"
+    },
+    "rev:hyperframes:reason": {
+      "h": "0d2144d6aa2f",
+      "t": "HyperFrames مناسب للفيديوهات التي ستنشئها مجددًا. يمكن لقالب واحد إنشاء نسخة جديدة كلما تغيّرت الكلمات أو الأرقام."
+    },
+    "rev:hyperframes:headline": {
+      "h": "7690197683cb",
+      "t": "هل يمكن لـ HyperFrames أن يحل محل After Effects؟"
+    },
+    "rev:hyperframes:body": {
+      "h": "562eed5ffed4",
+      "t": "**يناسب HyperFrames الفيديوهات التي تنشئها مرارًا.** يوضح دليله كيفية تحديد عنوان وتغيير حجمه أو خطه على اللوحة، لكن صفحة الويب التي تقف خلفه هي المشروع الفعلي. إذا كنت تعرف HTML، فسيمنحك ذلك حرية أكبر. وإذا لم تكن تعرفه، فيمكن لوكيل ذكاء اصطناعي إجراء التعديلات، وقد صُمم HyperFrames لهذا الغرض أيضًا. أما أعمال التركيب فتبقى في After Effects."
+    },
+    "rev:hyperframes:result": {
+      "h": "6caf85ed1a7c",
+      "t": "**خطط للتصدير من سطر الأوامر.** نجح ذلك في إنشاء ملفات MP4 في اختباراتنا. أما في المحرر الذي يثبّته Get، فقد فشلت عمليتا تصدير MP4 على جهاز Mac، لأن الإصدار 0.10.42 لم يتمكن من العثور على Chrome أو تنزيل نسخة منه."
+    },
+    "rev:hyperframes:snag": {
+      "h": "02f1e55de487",
+      "t": "يذكر HyperFrames أن FFmpeg ومتصفحًا من متطلبات التصدير عبر سطر الأوامر."
+    },
+    "rev:hyperframes:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:hyperframes:tradeoff": {
+      "h": "88566dfa7ff6",
+      "t": "يحرّك HyperFrames رسومات الويب، بما فيها مشاهد 3D. **لا يتضمن أداة لإزالة الخلفية الخضراء، ولا تعبيرات After Effects، ولا طريقة لفتح ملف .aep**، ووجدنا أدوات لتتبّع اليدين والوجوه، لكننا لم نجد أداة عامة لتتبّع الحركة. لذا فهو غير مناسب للتركيب."
+    },
+    "rev:hyperframes:takeaway": {
+      "h": "af93647aa25a",
+      "t": "**اختر HyperFrames إذا كنت تنشئ الفيديو نفسه مرارًا بكلمات أو أرقام جديدة، أو إذا كنت تستخدم وكيلًا لكتابة التعليمات البرمجية بالفعل.** فهو مناسب تمامًا للمخططات الأسبوعية وتحديثات المنتجات والمقدمات المخصصة. واصل استخدام After Effects للأعمال الفريدة التي تشكّلها يدويًا وبعينك، ولأي شيء يتضمن شاشة خضراء أو تركيبًا فعليًا."
+    },
+    "rev:hyperframes:feedback": {
+      "h": "f511cfc824df",
+      "t": "حصل أحد المطورين على نسخة أولية من فيديو تجريبي باستخدام وكيل ذكاء اصطناعي. ووجد مستخدم آخر أن تحرير اللقطات على Linux بطيء للغاية."
+    },
+    "rev:hyperframes:method[0][0]": {
+      "h": "b9f27fe36549",
+      "t": "يُعد After Effects المرجع لتنسيقه الخاص، لذا لم نختبره بشكل منفصل. واحتُسبت له الدرجة الكاملة في الإجمالي."
+    },
+    "rev:hyperframes:method[1][0]": {
+      "h": "146079b8109c",
+      "t": "تحققنا من ميزات HyperFrames بمقارنتها بوثائقه ورمزه المصدري. وصيّرنا ملفات MP4 قصيرة باستخدام أداة سطر الأوامر، وحاولنا تصدير MP4 مرتين من المحرر الذي يثبّته Get، الإصدار 0.10.42، على جهاز Mac. للتحقق من مشاريع After Effects، فحصنا الملفات الـ 762 المثبّتة للإصدار 0.10.42 على Ubuntu 24.04.5 (x86_64)، ولم نجد مستوردًا لملفات .aep. وتأكدنا من أن FFmpeg لا يقرأ ملفات .aep، وفتحنا محرر Studio، الذي يقبل استيراد الفيديو والصور والصوت والخطوط فقط ضمن Assets. يشمل ذلك إصدار سطر الأوامر ومحرر Studio الذي يفتحه، ولا يشمل تطبيق سطح المكتب المنفصل. يستطيع HyperFrames تشغيل رسوم Lottie المتحركة المصدّرة من After Effects، وهي ملف منفصل."
+    },
+    "rev:hyperframes:compat.heading": {
+      "h": "7fb692c301b4",
+      "t": "هل يستطيع HyperFrames فتح مشاريع After Effects؟"
+    },
+    "rev:hyperframes:compat.body": {
+      "h": "cbc424515d70",
+      "t": "**إذا أردت أن يتمكن العميل من تغيير الحركة، فأرسل إليه مشروع الويب مع الفيلم.**"
+    },
+    "rev:hyperframes:compat.evidence": {
+      "h": "311465a43222",
+      "t": "تعرّف على طريقة إعداد مشروع HyperFrames"
+    },
+    "rev:hyperframes:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي تقدمه"
+    },
+    "rev:hyperframes:compat.table.takeaway": {
+      "h": "4c9050bdb76a",
+      "t": "صيّر اللقطات التي تريد الاحتفاظ بها، ثم جرّب ملف MP4 قصيرًا قبل الالتزام بمشروع أطول."
+    },
+    "rev:hyperframes:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:hyperframes:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "rev:hyperframes:compat.table.row[0].c[0]": {
+      "h": "a022ebaf779e",
+      "t": "لا يمكن فتحه"
+    },
+    "rev:hyperframes:compat.table.row[0].c[1]": {
+      "h": "1566a384337e",
+      "t": "لا يستطيع HyperFrames 0.10.42، إصدار سطر الأوامر ومحرر Studio الذي يفتحه، فتح مشروع After Effects. فحصنا ملفاته الـ 762 المثبّتة على Ubuntu 24.04.5 ولم نجد مستوردًا لملفات .aep، كما أن FFmpeg لا يقرأ ملفات .aep، ويقبل استيراد Assets في Studio الفيديو والصور والصوت والخطوط فقط. صيّر في After Effects ما تريد الاحتفاظ به وضعه في HyperFrames كلقطات، أو أعد إنشاء الحركة كصفحة."
+    },
+    "rev:hyperframes:compat.table.row[1].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "rev:hyperframes:compat.table.row[1].c[1]": {
+      "h": "a790dcdc51c6",
+      "t": "ملف Bodymovin المصدّر ملف منفصل. لم نختبر هذه الطريقة."
+    },
+    "rev:hyperframes:compat.table.row[2].c[0]": {
+      "h": "93cae3201cfe",
+      "t": "يعمل؛ تعذّر التصدير من المحرر"
+    },
+    "rev:hyperframes:compat.table.row[2].c[1]": {
+      "h": "2a4f82cdfd49",
+      "t": "ستحتاج إلى FFmpeg ومتصفح. فشلت عمليتا تصدير MP4 على جهاز Mac في المحرر الذي يثبّته Get، الإصدار 0.10.42."
+    },
+    "rev:hyperframes:story:new-numbers.heading": {
+      "h": "f969d68c0c49",
+      "t": "هل يمكنك إنشاء الفيديو نفسه مجددًا بأرقام جديدة؟"
+    },
+    "rev:hyperframes:story:new-numbers.b[0].t[0]": {
+      "h": "39f806350309",
+      "t": "نعم، إذا أنشأت المخطط كقالب يستمد أرقامه من البيانات. أدخل أرقام العام المقبل، فتتغير الأرقام والأعمدة والسنة. **يبقى التنسيق كما هو**، فلا تحتاج إلى إنشاء المخطط مجددًا. أما الفيديو العادي فلن يتحدّث بهذه الطريقة."
+    },
+    "rev:hyperframes:story:new-numbers.b[1].img[0].alt": {
+      "h": "d2245d07ee33",
+      "t": "مخطط أعمدة بعنوان ركاب عبّارة الميناء في HyperFrames، يرتفع من 310 في يناير إلى 780 في يونيو 2025"
+    },
+    "rev:hyperframes:story:new-numbers.b[1].img[1].alt": {
+      "h": "38d07b539b6f",
+      "t": "المخطط نفسه بأرقام 2026، من 520 في يناير إلى 870 في يونيو"
+    },
+    "rev:hyperframes:story:new-numbers.b[2].t[0]": {
+      "h": "d9ea51097aea",
+      "t": "يناسب ذلك تقرير مبيعات أسبوعيًا أو مقدمة تنشئها لكل شخص في قائمة. إذا كنت تحتاج إلى الفيديو مرة واحدة فقط، فإعداد قالب عمل إضافي."
+    },
+    "rev:hyperframes:story:new-numbers.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "المصدر: "
+    },
+    "rev:hyperframes:story:new-numbers.credit[1]": {
+      "h": "33835d31b546",
+      "t": "طريقة إعداد مشروع HyperFrames"
+    },
+    "rev:hyperframes:story:new-numbers.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:hyperframes:story:without-code.heading": {
+      "h": "4850acdd2127",
+      "t": "هل يمكنك تغيير عنوان دون لمس التعليمات البرمجية؟"
+    },
+    "rev:hyperframes:story:without-code.b[0].t[0]": {
+      "h": "a04bd627cdad",
+      "t": "نعم، للتغييرات البسيطة. **انقر على العنوان في المعاينة، وستظهر إعداداته على اليمين.** ستجد هناك النص، إلى جانب الخط والحجم والسماكة وتباعد الأحرف."
+    },
+    "rev:hyperframes:story:without-code.b[1].img[0].alt": {
+      "h": "303164d7c7c8",
+      "t": "عنوان ركاب عبّارة الميناء محدد في معاينة HyperFrames، وتظهر كلماته وخطه وحجمه وسماكته في اللوحة على اليمين"
+    },
+    "rev:hyperframes:story:without-code.b[2].t[0]": {
+      "h": "27635213470d",
+      "t": "قد يتطلب تغيير حركة العناصر فتح التعليمات البرمجية."
+    },
+    "rev:hyperframes:story:without-code.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "المصدر: "
+    },
+    "rev:hyperframes:story:without-code.credit[1]": {
+      "h": "ceccb346cad0",
+      "t": "التحرير على لوحة HyperFrames"
+    },
+    "rev:hyperframes:story:without-code.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:hyperframes:qa[0][0]": {
+      "h": "f18a2193b73a",
+      "t": "هل HyperFrames مجاني؟"
+    },
+    "rev:hyperframes:qa[0][1]": {
+      "h": "649723b6e1c4",
+      "t": "**الجزء الذي ينشئ الفيديوهات على جهازك مجاني.** وهو مفتوح المصدر بموجب ترخيص Apache."
+    },
+    "rev:hyperframes:qa[0][2]": {
+      "h": "ddf36ab40d73",
+      "t": "خطط HyperFrames"
+    },
+    "rev:hyperframes:qa[1][0]": {
+      "h": "748a297e5b04",
+      "t": "هل أحتاج إلى معرفة البرمجة لاستخدام HyperFrames؟"
+    },
+    "rev:hyperframes:qa[1][1]": {
+      "h": "d592fee0e236",
+      "t": "**لا، لكنها مفيدة.** يمكنك وصف فيديو لوكيل ذكاء اصطناعي والحصول على مشروع يعمل. وستوفر عليك معرفة كيفية قراءة الصفحة وتغيير كلمة بنفسك كثيرًا من المراسلات."
+    },
+    "rev:hyperframes:qa[1][2]": {
+      "h": "f9b90d6c8ff2",
+      "t": "البدء باستخدام HyperFrames"
+    },
+    "rev:hyperframes:qa[2][0]": {
+      "h": "a24e752808b5",
+      "t": "هل يمكنني استخدام HyperFrames دون تسجيل الدخول؟"
+    },
+    "rev:hyperframes:qa[2][1]": {
+      "h": "a01b1736827d",
+      "t": "**نعم، باستخدام أداة سطر الأوامر.** فهي تنشئ الفيديوهات على جهازك وتفتح محررًا محليًا دون الحاجة إلى حساب. أما تطبيق Studio فيطلب حساب HeyGen مجانيًا."
+    },
+    "rev:hyperframes:qa[2][2]": {
+      "h": "61bd0f0c2372",
+      "t": "طرق استخدام HyperFrames"
+    },
+    "rev:hyperframes:qa[3][0]": {
+      "h": "532bef66d62b",
+      "t": "هل يستطيع HyperFrames تصدير عنوان بخلفية شفافة؟"
+    },
+    "rev:hyperframes:qa[3][1]": {
+      "h": "cb10ef84fe7a",
+      "t": "**يسرد دليل العرض في HyperFrames تنسيقي MOV وWebM للفيديو الشفاف.** اترك الخلفية فارغة، واختر MOV إذا كنت ستستخدمه في Premiere Pro أو Final Cut Pro أو DaVinci Resolve. يملأ MP4 الخلفية بلون معتم."
+    },
+    "rev:hyperframes:qa[3][2]": {
+      "h": "33d427a3b2a4",
+      "t": "تنسيقات التصدير في HyperFrames"
+    },
+    "rev:hyperframes:qa[4][0]": {
+      "h": "6ab12536bfbf",
+      "t": "ما الذي أحتاج إليه قبل التصدير الأول؟"
+    },
+    "rev:hyperframes:qa[4][1]": {
+      "h": "b1111bcf9c60",
+      "t": "**يسرد HyperFrames متطلبات تشمل FFmpeg ومتصفحًا.** جرّب مقطعًا قصيرًا قبل أن تبدأ مشروعًا أطول."
+    },
+    "rev:hyperframes:qa[4][2]": {
+      "h": "1424141e62d1",
+      "t": "متطلبات HyperFrames"
+    },
+    "rev:hyperframes:qa[5][0]": {
+      "h": "237eb3694cac",
+      "t": "هل يمكنني الحصول على أوقات الفصول لوصف الفيديو؟"
+    },
+    "rev:hyperframes:qa[5][1]": {
+      "h": "1cbd9974644a",
+      "t": "**نعم، باستخدام تعديل Copy chapters في HyperFrames.** يوفّر لك قائمة بالعناوين والأوقات لتلصقها أسفل الفيديو."
+    },
+    "rev:hyperframes:qa[5][2]": {
+      "h": "1eda23bbf34b",
+      "t": "تعديلات HyperFrames"
+    },
+    "rev:hyperframes:note:open-aep": {
+      "h": "75cdd775f811",
+      "t": "لا يمكن لـ HyperFrames فتح ملف .aep. صدّر اللقطات التي تحتاج إليها من After Effects أولًا، أو أعد إنشاء الحركة كصفحة ويب."
+    },
+    "rev:hyperframes:note:tracking": {
+      "h": "18298470822b",
+      "t": "يمكن لـ HyperFrames تتبّع يد والعثور على وجه. لم نجد متعقّب حركة عامًّا."
+    },
+    "rev:hyperframes:note:titles": {
+      "h": "48a24dd37731",
+      "t": "يحرّك HyperFrames النص على صفحة ويب باستخدام برنامج نصي."
+    },
+    "rev:hyperframes:note:easing": {
+      "h": "4679335249ef",
+      "t": "استخدم إعدادات التدرّج المسبقة أو منحنى السرعة في المحرر، أو حدّد التوقيت في التعليمات البرمجية."
+    },
+    "rev:hyperframes:note:cameras": {
+      "h": "23bf6fd713bc",
+      "t": "يستخدم HyperFrames مكتبة Three.js لتحريك الكاميرا."
+    },
+    "rev:hyperframes:note:mp4": {
+      "h": "909545cca98d",
+      "t": "أنشأ HyperFrames ملفات MP4 من سطر الأوامر. أما في المحرر الذي تثبّته باستخدام Get، فقد فشل تصدير MP4 لدينا على جهاز Mac لأن الإصدار 0.10.42 لم يتمكن من العثور على Chrome أو تنزيل نسخة منه."
+    },
+    "rev:hyperframes:note:presets": {
+      "h": "213417d0e1a0",
+      "t": "يتضمن HyperFrames عناوين وانتقالات وتأثيرات جاهزة. لكنه لا يستطيع تحميل إعدادات .ffx المسبقة في After Effects."
+    },
+    "rev:hyperframes:note:plug-ins": {
+      "h": "c719a9b63eed",
+      "t": "لا يمكن لـ HyperFrames تشغيل إضافات After Effects. صدّر اللقطة من After Effects وأدرجها كلقطات فيديو."
+    },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "يتوفر After Effects ضمن اشتراك Adobe، إما منفردًا أو مع بقية تطبيقات Adobe. لا يمكنك شراءه شراءً نهائيًا. تعرض صفحة خطط Adobe الأسعار الحالية."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "استعرض كل بدائل After Effects"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "فيلم عن القطب الشمالي في النرويج مفتوح في After Effects، مع عناصر التحكم بالتأثيرات على اليسار، والعنوان فوق نهر تغطيه الثلوج، والطبقات في الأسفل"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "رسم بياني لساعات النهار في After Effects مع فتح محرر الرسوم البيانية أسفله"
+    },
+    "hl:hyperframes[0].text": {
+      "h": "a9f0580528c3",
+      "t": "احتاج الأمر إلى كثير من التحسين بعد ذلك، لكن البداية كانت الـ 80% التي احتجتها لأشعر أن هذا ممكن."
+    },
+    "hl:hyperframes[0].source": {
+      "h": "ecacd9ea577e",
+      "t": "Hacker News، 2026، عن فيديو لتطبيقهم الخاص"
+    },
+    "hl:hyperframes[1].text": {
+      "h": "48c85652167a",
+      "t": "…التحرير على الخط الزمني بطيء جدًا، ومع ذلك يظل مفيدًا للتعديلات الصغيرة كما تعلم."
+    },
+    "hl:hyperframes[1].source": {
+      "h": "c96148755742",
+      "t": "GitHub، 2026، عن Linux"
+    },
+    "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
+      "h": "6fd4aec0e81c",
+      "t": "تؤرّخ قائمة الميزات العامة من Adobe تحديثات After Effects في يناير وأبريل ويونيو وسبتمبر 2026، لكن آخر تعديل عليها كان في سبتمبر، لذلك لا يمكننا احتساب العام كاملًا."
+    },
+    "gr:reviews/hyperframes:Adobe After Effects:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا يوجد سجل عام"
+    },
+    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
+      "h": "4f6025597c52",
+      "t": "لم نقس الوقت، لأنه ليس لدينا مشروع واحد يفتحه كلا التطبيقين."
+    },
+    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
+      "h": "812d8622d20c",
+      "t": "لم يتوفر لدينا ملحق Bodymovin المدفوع لتصدير الرسوم المتحركة من After Effects واختبارها في HyperFrames."
+    },
+    "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار بعد"
+    },
+    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
+      "h": "4f6025597c52",
+      "t": "لم نقس الوقت، لأنه ليس لدينا مشروع واحد يفتحه كلا التطبيقين."
+    },
+    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    }
+  }
+}

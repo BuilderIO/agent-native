@@ -341,8 +341,8 @@
       "t": "Dropbox zu Nur-online-Dateien"
     },
     "alt:dropbox:app:google-drive.intro": {
-      "h": "9ae8e1577783",
-      "t": "Google Drive ist Googles Online-Speicher für Dateien, im selben Google-Konto wie Gmail und Google Photos. Wir haben Google Drive noch nicht ausprobiert."
+      "h": "bb0ff5a5d2e3",
+      "t": "Google Drive ist der Onlinespeicher von Google für Dateien und gehört zum selben Google-Konto wie Gmail und Google Fotos. Alle 17 Dateien, die wir hochgeladen haben, kamen unverändert zurück, auch die beiden in einem Unterordner."
     },
     "alt:dropbox:app:google-drive.rev.intro": {
       "h": "872f73a49671",
@@ -489,92 +489,68 @@
       "t": "30 Tage im Papierkorb"
     },
     "alt:dropbox:compat.table.row[3].c[2]": {
-      "h": "d4da6ac9d83e",
-      "t": "Gestreamte Dateien zählen immer noch zu Ihrem Google-Speicherplatz, wenn Sie sie besitzen. Gelöschte Dateien bleiben 30 Tage im Papierkorb, dann werden sie für immer gelöscht. Stellen Sie sie vorher aus dem Papierkorb wieder her."
-    },
-    "orig:dropbox:plans": {
-      "h": "6330249a3be0",
-      "t": "Dropbox führt 2 GB kostenlos mit Basic auf. Für eine Person enthält Plus 2 TB zum regulären US-Preis von $11.99 pro Monat oder $9.99 pro Monat bei jährlicher Abrechnung. Geprüft im Dezember 2026."
-    },
-    "orig:dropbox:guideLink": {
-      "h": "890f04dc57b5",
-      "t": "Beste Dropbox-Alternativen"
-    },
-    "orig:dropbox:slides[0].alt": {
-      "h": "45f1fd908c96",
-      "t": "Ein Dropbox-Ordner in einem Webbrowser, mit einem Team-Ordner, einem Foto eines rosa Hibiskus und einem PDF"
-    },
-    "orig:dropbox:slides[1].alt": {
-      "h": "57d991258527",
-      "t": "Dropbox auf einem Mac verschiebt einen Ordner online, um Platz freizugeben"
-    },
-    "orig:dropbox:slides[2].alt": {
-      "h": "37a937173a7d",
-      "t": "Dropbox teilt per Rechtsklick"
-    },
-    "orig:dropbox:slides[3].alt": {
-      "h": "efb9fa6cf311",
-      "t": "Dropbox bringt eine gelöschte Datei zurück"
+      "h": "dd61197b1d1a",
+      "t": "Gestreamte Dateien zählen weiterhin zu Ihrem Google-Speicher, wenn sie Ihnen gehören. Gelöschte Dateien bleiben 30 Tage im Papierkorb und werden danach endgültig gelöscht. Stellen Sie sie vorher aus dem Papierkorb wieder her. Als wir unseren Testordner als ZIP heruntergeladen haben, behielten alle 17 Dateien ihre Namen, Speicherorte und Inhalte."
     },
     "cmp:dropbox:gridIntro": {
-      "h": "304eebc29cf5",
-      "t": "Dropbox, Syncthing und Nextcloud halten alle Dateien über Computer hinweg abgeglichen und arbeiten offline. **Nextcloud ist die nächste Wahl zu Dropbox für Links und eine Online-Kopie**, aber Sie müssen einen Server betreiben oder eine Hosting-Firma zahlen, um ihn zu halten. Syncthing liegt bei Privatsphäre und Platz vorn, ohne einen zu betreibenden Server. Google Drive ist nicht in dieser Tabelle, weil wir es noch nicht Funktion für Funktion verglichen haben."
+      "h": "8849ce16c017",
+      "t": "Dropbox, Syncthing und Nextcloud halten Dateien auf mehreren Computern auf dem gleichen Stand und funktionieren offline. **Nextcloud kommt Dropbox bei Links und einer Online-Kopie am nächsten**, aber Sie müssen einen Server betreiben oder für das Hosting bei einem Anbieter bezahlen. Syncthing punktet bei Datenschutz und Speicherplatz, ohne dass Sie einen Server betreiben müssen. Google Drive bietet wie Dropbox Links und eine Online-Kopie, innerhalb der Speicherlimits von Google."
     },
     "cmp:dropbox:takeaway": {
       "h": "d60200215cf0",
       "t": "Bleiben Sie bei Dropbox, wenn Kunden Ihre Links jeden Tag öffnen, Sie von geliehenen Computern arbeiten und Sie möchten, dass alles für Sie erledigt wird.\n\nWählen Sie Nextcloud, wenn Sie Links im Dropbox-Stil und eine Online-Kopie möchten und selbst einen Server betreiben oder eine Hosting-Firma monatlich zahlen können. Die Software ist kostenlos, der Server nicht. Es ist nicht in Apps & Mods.\n\nWählen Sie Syncthing, wenn es meist Sie und Ihre eigenen Computer sind, Privatsphäre am meisten zählt und etwas zu Hause eingeschaltet bleiben kann. Sie brauchen keinen Server.\n\nNutzen Sie mehr als eines, wenn das passt: **Nextcloud für die Dateien, die Sie teilen, Syncthing für die schweren Ordner zwischen Ihren eigenen Computern.**"
     },
     "cmp:dropbox:method": {
-      "h": "c5a716de9fe0",
-      "t": "Wir haben Dropboxs Entwicklungsnote entfernt, weil wir nicht bestätigen konnten, ob seine Dateisynchronisierungs-App sich im Juli, August oder September änderte.\n\nZuletzt aktualisiert im Dezember 2026. Wir stützten die Funktionstabelle auf Dropboxs Hilfe- und Preisseiten und auf Syncthings und Nextclouds Dokumentation, gelesen am 24. Dezember 2026. Wir ließen Arbeiten in einem gemeinsamen Ordner und Durchsuchen von Dateien aus der Funktionstabelle heraus, weil wir sie in Dropbox nicht prüfen konnten. Wir haben Nextcloud 35.0.4 zweimal betrieben, um die Bilder aufzunehmen. Seine Antworten stammen aus den Handbüchern seiner Hersteller. Wir zogen Nutzerberichte heran für das, was geschieht, wenn Geräte offline sind oder zwei Personen dieselbe Datei bearbeiten."
+      "h": "77b2f1a011d9",
+      "t": "Zuletzt aktualisiert im Dezember 2026. Für die Funktionstabelle haben wir die Hilfeseiten und Dokumentation der Anbieter herangezogen, die wir am 24. Dezember 2026 gelesen haben. Gemeinsame Ordner und die Dateisuche haben wir aus der Funktionstabelle ausgelassen, weil wir beides in Dropbox nicht prüfen konnten. Wir haben Nextcloud 35.0.4 zweimal ausgeführt, um die Bilder aufzunehmen. Die Angaben dazu stammen aus den Handbüchern des Anbieters. Für das Verhalten bei offline geschalteten Geräten und wenn zwei Personen dieselbe Datei bearbeiten, haben wir Nutzerberichte herangezogen."
     },
     "cmp:dropbox:row:a-copy-online-even-with-your-computers-off.note": {
-      "h": "ce759ac03456",
-      "t": "Nextcloud: Ja, auf dem von Ihnen gewählten Server. Halten Sie diesen Server eingeschaltet oder zahlen Sie eine Hosting-Firma für einen."
+      "h": "a48c7505cfa2",
+      "t": "Nextcloud: Ja, auf dem Server Ihrer Wahl. Lassen Sie diesen Server eingeschaltet oder bezahlen Sie einen Hosting-Anbieter dafür. Google Drive: Dateien werden in der Google-Cloud gespeichert und mit Ihrem Computer synchronisiert."
     },
     "cmp:dropbox:row:a-download-link-for-anyone.note": {
-      "h": "ce33ae2cac35",
-      "t": "Syncthing teilt Ordner zwischen gekoppelten Geräten. Ein Kunde kann keine Datei herunterladen, nur indem er einen Link öffnet. Nextcloud: Ein öffentlicher Link lässt jeden ansehen und herunterladen, ohne Konto auf Ihrem Server."
+      "h": "a1cf87059ac1",
+      "t": "Syncthing teilt Ordner zwischen gekoppelten Geräten. Ein Client kann eine Datei nicht einfach durch Öffnen eines Links herunterladen. Nextcloud: Über einen öffentlichen Link kann jeder die Datei ansehen und herunterladen, ohne ein Konto auf Ihrem Server zu haben. Google Drive: Jeder mit dem Link kann eine Datei öffnen und erhält dafür Zugriff als Betrachter, Kommentator oder Bearbeiter."
     },
     "cmp:dropbox:row:work-offline.note": {
-      "h": "63173d252035",
-      "t": "Syncthing behält eine lokale Kopie. Sie können offline daran arbeiten und Änderungen synchronisieren, wenn die Geräte sich wieder verbinden. Nextcloud: Heruntergeladen behaltete Dateien bleiben offline verfügbar, und klassische Synchronisierung behält eine lokale Kopie."
+      "h": "6148e71821cb",
+      "t": "Syncthing speichert eine lokale Kopie. Sie können offline daran arbeiten und Änderungen synchronisieren, sobald die Geräte wieder verbunden sind. Nextcloud: Heruntergeladene Dateien sind offline verfügbar, und die klassische Synchronisierung speichert eine lokale Kopie. Google Drive: Gespiegelte Dateien sind offline verfügbar; gestreamte Dateien können ebenfalls offline verfügbar gemacht werden."
     },
     "cmp:dropbox:row:earlier-versions-and-deleted-files.note": {
-      "h": "c65f408bde66",
-      "t": "Dropbox: 30 Tage bei Basic. Syncthing: Sie schalten es ein, und es speichert nur Änderungen, die von anderen Geräten kommen. Nextcloud: Gelöschte Dateien gehen in einen Papierkorb, aus dem Sie wiederherstellen können, und der Server behält frühere Versionen geänderter Dateien."
+      "h": "fd179906bb9f",
+      "t": "Dropbox: 30 Tage bei Basic. Syncthing: Sie schalten die Funktion ein; gespeichert werden nur Änderungen, die von anderen Geräten kommen. Nextcloud: Gelöschte Dateien landen in einem Papierkorb, aus dem Sie sie wiederherstellen können. Der Server speichert außerdem frühere Versionen geänderter Dateien. Google Drive: Gelöschte Dateien bleiben 30 Tage im Papierkorb, und hochgeladene Dateien behalten frühere Versionen, sofern Sie nicht „Für immer behalten“ auswählen."
     },
     "cmp:dropbox:row:share-without-letting-others-make-changes.note": {
-      "h": "47414f8c9307",
-      "t": "Syncthing: Stellen Sie Ihren Ordner auf Nur senden ein, um Änderungen von gekoppelten Geräten aus Ihrer Kopie herauszuhalten. Nextcloud: Ein öffentlicher Ordnerlink kann nur-lesbar sein, zum Ansehen und Herunterladen."
+      "h": "3a5de6886fa9",
+      "t": "Syncthing: Stellen Sie Ihren Ordner auf „Nur senden“, damit Änderungen von gekoppelten Geräten nicht in Ihre Kopie übernommen werden. Nextcloud: Ein öffentlicher Link zu einem Ordner kann nur Lesezugriff zum Ansehen und Herunterladen erlauben. Google Drive: Betrachter können die Datei weder ändern noch kommentieren oder weitergeben."
     },
     "cmp:dropbox:row:files-that-stay-online-until-you-open-them.note": {
-      "h": "5b921f238598",
-      "t": "Syncthing: Keine Nur-online-Dateien. Synctrain, eine separate Mac-App, lässt Sie nur die von Ihnen gewählten Dateien herunterladen. Wir haben sie nicht ausprobiert. Nextcloud: Auf einem Mac zeigt File Provider Dateien online an und lädt sie herunter, wenn Sie sie öffnen. Klassische Synchronisierung kopiert die von Ihnen gewählten Ordner."
+      "h": "84abd339df71",
+      "t": "Syncthing: Keine Dateien, die nur online verfügbar sind. Mit Synctrain, einer separaten Mac-App, können Sie nur die gewünschten Dateien herunterladen. Wir haben sie nicht ausprobiert. Nextcloud: Auf einem Mac zeigt File Provider Dateien online an und lädt sie herunter, wenn Sie sie öffnen. Bei der klassischen Synchronisierung werden die ausgewählten Ordner kopiert. Google Drive: Beim Streamen einer Datei wird fast kein Speicherplatz auf dem Computer belegt; beim Spiegeln wird eine vollständige Kopie heruntergeladen."
     },
     "cmp:dropbox:row:choose-what-each-computer-keeps.note": {
-      "h": "2429ade69a87",
-      "t": "Syncthing: mit einer Liste von Regeln. Nextcloud: Wählen Sie, was auf jedem Computer synchronisiert wird, oder nutzen Sie File Provider auf einem Mac, um Dateien online zu behalten, bis sie geöffnet werden."
+      "h": "5fe2851fba61",
+      "t": "Syncthing: mit einer Liste von Regeln. Nextcloud: Wählen Sie auf jedem Computer aus, was synchronisiert werden soll, oder nutzen Sie File Provider auf einem Mac, damit Dateien bis zum Öffnen online bleiben. Google Drive: Spiegeln Sie ganze Ordner oder machen Sie bestimmte gestreamte Dateien offline verfügbar."
     },
     "cmp:dropbox:row:iphone-and-ipad-app.note": {
-      "h": "bbbb890a3a2b",
-      "t": "Syncthing: Von anderen Entwicklern erstellt. Nextcloud: Es erstellt die iPhone- und iPad-App."
+      "h": "55f1c68f406f",
+      "t": "Syncthing: Von anderen Entwicklern erstellt. Nextcloud: Der Anbieter entwickelt die App für iPhone und iPad. Google Drive: Der Anbieter entwickelt Apps für iPhone und iPad."
     },
     "cmp:dropbox:row:android-app.note": {
-      "h": "0a27191ae7bc",
-      "t": "Syncthing: Von anderen Entwicklern erstellt. Nextcloud: Es erstellt die Android-App, aber sein Handbuch sagt, die Zwei-Wege-Synchronisierung auf Android sei noch nicht vollständig umgesetzt."
+      "h": "6b4e1274b9d8",
+      "t": "Syncthing: Von anderen Entwicklern erstellt. Nextcloud: Der Anbieter entwickelt die Android-App, aber laut Handbuch ist die bidirektionale Synchronisierung auf Android noch nicht vollständig umgesetzt. Google Drive: Der Anbieter entwickelt eine Android-App."
     },
     "cmp:dropbox:row:straight-across-your-home-or-office-network.note": {
-      "h": "48c573aed9da",
-      "t": "Dropbox: Nicht in der Mac-Version, die Dropbox empfiehlt. Nextcloud: Computer synchronisieren mit Ihrem Server, nicht direkt miteinander. Ein Server zu Hause hält diese Übertragungen in Ihrem Netzwerk."
+      "h": "e0e6cd250639",
+      "t": "Dropbox: Nicht in der Mac-Version, die Dropbox empfiehlt. Nextcloud: Computer synchronisieren sich mit Ihrem Server, nicht direkt miteinander. Ein Server zu Hause hält diese Übertragungen in Ihrem Netzwerk. Wir konnten nicht bestätigen, ob Google Drive direkt zwischen Computern in Ihrem Netzwerk synchronisiert."
     },
     "cmp:dropbox:row:no-storage-limit.note": {
-      "h": "df52dd2d44c9",
-      "t": "Nextcloud: Mit Ihrem eigenen Server setzt Ihre Festplatte die Grenze, und ein Administrator kann ein Kontingent setzen, eine Größengrenze für Ihr Konto. Bei einer Hosting-Firma setzt ihr Tarif die Grenze."
+      "h": "e64b4fe54bf9",
+      "t": "Nextcloud: Bei einem selbst betriebenen Server setzt Ihr Speicherplatz das Limit; ein Administrator kann außerdem ein Kontingent festlegen, also eine Größenbegrenzung für Ihr Konto. Bei einem Hosting-Anbieter bestimmt dessen Tarif das Limit. Google Drive: 15 GB kostenlos, gemeinsam für Drive, Gmail und Fotos; mehr Speicherplatz erfordert einen kostenpflichtigen Tarif."
     },
     "cmp:dropbox:row:files-stay-off-a-companys-servers.note": {
-      "h": "3a6f9b179aaf",
-      "t": "Nextcloud: Auf einem selbst betriebenen Server bleiben Dateien von Nextclouds Servern fern. Bei einer Hosting-Firma hält dieses Unternehmen sie stattdessen."
+      "h": "e7cac0e99832",
+      "t": "Nextcloud speichert Dateien auf einem Server, den Sie selbst betreiben oder bezahlen. Bei einem selbst betriebenen Server bleiben die Dateien außerhalb der Server von Nextcloud. Bei einem Hosting-Anbieter speichert stattdessen dieser Ihre Dateien. Google Drive: Dateien werden grundsätzlich in der Google-Cloud gespeichert."
     },
     "cmp:dropbox:fb[0].love": {
       "h": "837603795218",
@@ -817,20 +793,28 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/dropbox:Nextcloud:Performance.s": {
-      "h": "e2e4acb7e987",
-      "t": "Wir haben Nextcloud nicht zeitlich gemessen, weil eine Synchronisierungszeit meist die Server und die Internetverbindung messen würde."
+      "h": "bc543bc32349",
+      "t": "Nextcloud speichert seine Kopie auf einem Server, den Sie selbst betreiben oder bezahlen. Eine Synchronisierungszeit würde daher hauptsächlich von diesem Server und Ihrer Verbindung abhängen."
     },
     "gr:alternatives/dropbox:Nextcloud:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
     "gr:alternatives/dropbox:Nextcloud:User feedback.s": {
-      "h": "b68ebfa7ed80",
-      "t": "Wir haben die 40 aus erster Hand stammenden Meinungen, die für die Bewertung des Nutzer-Feedbacks für Nextcloud nötig sind, noch nicht überprüft."
+      "h": "6a3005237c0c",
+      "t": "Wir haben noch nicht die 10 Erfahrungsberichte aus erster Hand geprüft, die für die Bewertung des Nutzer-Feedbacks zu Nextcloud erforderlich sind."
     },
     "gr:alternatives/dropbox:Nextcloud:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
+    },
+    "gr:alternatives/dropbox:Google Drive:Performance.s": {
+      "h": "3c227610b22c",
+      "t": "Google Drive synchronisiert über die Server von Google. Eine Synchronisierungszeit würde daher hauptsächlich von diesen Servern und Ihrer Verbindung abhängen."
+    },
+    "gr:alternatives/dropbox:Google Drive:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Noch nicht testbar"
     }
   }
 }

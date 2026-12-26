@@ -1602,7 +1602,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "hyperframes-linked-narration": {
     intro:
-      "Swap in a better take of a spoken line, and its caption changes with it. One Undo brings both back.",
+      "Listen to a new take of a spoken line, then swap it in along with its caption. One Undo brings both back.",
     points: [
       "Takes that run past the next cue or the end of the composition are blocked, with the overrun shown in seconds, so you choose a shorter take before anything is replaced.",
       "You pick a .wav, .mp3, .m4a, .ogg or .webm file, and choose another file if it conflicts with an existing take.",
@@ -1725,8 +1725,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Zoom in on each click in a screen recording, so viewers can see what you’re pointing at.",
     points: [
-      "You need a log of the clicks, and you must remove any position, scale or rotation edits on the recording first.",
-      "You supply a JSON array with numeric time, x and y fields, or a CSV with header time,x,y, up to 20,000 rows.",
+      "You need a log of the clicks, and you must remove any position, scale or rotation edits on the recording first. The log can be a JSON array with numeric time, x and y fields, or a CSV with header time,x,y, up to 20,000 rows.",
       "Times are seconds from the start of the original recording and coordinates are pixels from its top-left corner; trimmed or retimed clips use their visible source range.",
       "Rapid clicks within 0.85 seconds share one zoom centered on the first click, and clicks outside the visible range are skipped.",
       "Studio Undo removes the whole import in one step.",
@@ -1950,8 +1949,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Zoom in on each click in a screen recording, so viewers can see what you’re pointing at.",
     points: [
-      "You paste in the click times and positions. The zooms stay as Scale and Position keyframes you can edit in Motion, and one undo removes them all.",
-      "The preview shows the numbered click path and counts for clicks and keyframes before you apply.",
+      "You see the numbered click path before you apply it. The zooms stay as Scale and Position keyframes you can edit in Motion, and one undo removes them all.",
       "Paste CSV rows as seconds,x,y with the header optional, with x and y from 0 to 1 starting at the top left. Use up to 500 clicks at least 0.1 seconds apart.",
       "The clip must be the only selected video clip on an unlocked track, with Motion enabled, Uniform Scale on, and no existing Scale or Position keyframes.",
       "Choose a zoom from 110% to 250%, then select Add keyframes.",

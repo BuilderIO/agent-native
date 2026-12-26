@@ -1,0 +1,508 @@
+{
+  "units": {
+    "rev:univer:title": {
+      "h": "d6c4bc730aa8",
+      "t": "Univer Sheets レビュー: 自分のアプリに組み込める無料のスプレッドシート"
+    },
+    "rev:univer:desc": {
+      "h": "44c77d8584b5",
+      "t": "Univer Sheets は、数式、並べ替え、フィルター、コメント、色のルールを使える無料のスプレッドシートを自分の Web アプリに組み込めます。Excel ファイル、グラフ、リアルタイム編集は有料機能で、料金は月額 $99 からです。"
+    },
+    "rev:univer:edition": {
+      "h": "532711d6fbe5",
+      "t": "2026年12月レビュー · Univer Sheets 1.6.3 · Microsoft Excel と比較"
+    },
+    "rev:univer:intro": {
+      "h": "f4d4a9493aec",
+      "t": "Univer Sheets を使うと、自分の Web アプリ内にスプレッドシートを設置できます。無料で使える機能と、**普段使いの Excel 機能で有料になるもの**を紹介します。"
+    },
+    "rev:univer:v.intro": {
+      "h": "af6576cc6ed7",
+      "t": "**Univer Sheets は、自分のアプリにスプレッドシートを組み込むためのものです。** 無料の機能で、注文フォームや価格表を作れます。Excel ファイルへの対応は有料で、商用プランは月額 $99 からです。"
+    },
+    "rev:univer:v.good[0]": {
+      "h": "0b20bb5c386a",
+      "t": "**自分のページ内で動作します。** 開発者は Web ページにスプレッドシートを埋め込み、データの保存先を選べます。"
+    },
+    "rev:univer:v.good[1]": {
+      "h": "4657d1f9a2a4",
+      "t": "**製品を販売する場合も、基本機能は無料です。** 数式、並べ替え、フィルター、コメント、色のルールを利用できます。"
+    },
+    "rev:univer:v.bad[0]": {
+      "h": "0dd18f6fb111",
+      "t": "**Univer は、完成した製品での Excel のインポートとエクスポートを有料機能として案内しています。** 商用プランは月額 $99 からです。"
+    },
+    "rev:univer:v.bad[1]": {
+      "h": "1a295d8c1980",
+      "t": "**グラフと PivotTables も追加料金がかかります。** Univer は印刷、バージョン履歴、リアルタイム編集も有料機能として案内しています。"
+    },
+    "rev:univer:v.bad[2]": {
+      "h": "2fb4555ef414",
+      "t": "**十分に活用するにはコードを書く必要があります。** 利用している開発者の一人は、非常に高機能だが使いにくく、ドキュメントも少ないと評価しています。"
+    },
+    "rev:univer:v.bad[3]": {
+      "h": "08aff48e8102",
+      "t": "**保存は開発者が実装する必要があります。** 開発者が機能を追加するまで、Univer Sheets は何も保存しません。Agent-Native 版ではシートを保存できますが、そのコンピューター内に限られます。"
+    },
+    "rev:univer:choice": {
+      "h": "c7f4a4910bd1",
+      "t": "開発者向けの無料オープンソース・スプレッドシート"
+    },
+    "rev:univer:reason": {
+      "h": "dbd983688f45",
+      "t": "Univer Sheets は、商用利用も無料で、自分の Web アプリに実用的なスプレッドシートを組み込めます。Excel ファイル、グラフ、PivotTables、リアルタイム編集は商用機能です。"
+    },
+    "rev:univer:headline": {
+      "h": "4e827d8f70cc",
+      "t": "Univer Sheets は Excel のように使えますか？"
+    },
+    "rev:univer:body": {
+      "h": "e1fc0754b7c0",
+      "t": "一覧表や予算表なら、**無料版に数式エンジン、並べ替え、フィルターが含まれます**。コメントを追加したり、色のルールでセルを強調したりすることもできます。"
+    },
+    "rev:univer:result": {
+      "h": "6a7def53de66",
+      "t": "グループごとの集計が必要な場合、無料の Quick pivot mod で合計のコピーを作れます。数値が変わったら、もう一度実行してください。"
+    },
+    "rev:univer:snag": {
+      "h": "c7569e645153",
+      "t": "グラフ、リアルタイム編集、Excel ファイルは Univer の有料版に含まれます。"
+    },
+    "rev:univer:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:univer:tradeoff": {
+      "h": "6b01275fc8b3",
+      "t": "Univer Sheets の無料版では、**数式、並べ替え、フィルター、コメント、色のルール**を利用できます。Excel ファイル、グラフ、リアルタイム編集は商用版の機能です。製品を作る場合には妥当な分け方です。スプレッドシートだけが必要な場合は物足りないでしょう。LibreOffice Calc、GenOffice Sheets、GridCraft なら Excel ファイルを無料で開けます。"
+    },
+    "rev:univer:takeaway": {
+      "h": "902cbbe4ca83",
+      "t": "**アプリを開発していて、利用者がその中で行や数値を扱うなら、Univer Sheets を選びましょう。** 見積もりフォーム、価格表、注文シートに適しています。グラフや Excel ファイルが必要になりそうなら、商用版の費用を見込んでください。\n\n**スプレッドシートだけが必要なら、Excel を使い続けましょう。** Univer では Excel ファイルの読み込みと保存は有料機能です。Excel の利用料をやめたい場合は、まず Excel 代替ソフトのガイドをご覧ください。"
+    },
+    "rev:univer:feedback": {
+      "h": "b85965741210",
+      "t": "ここではバグ報告を評価対象にしていません。"
+    },
+    "rev:univer:method[0][0]": {
+      "h": "aa002ef2757e",
+      "t": "Excel は自社形式の基準となるため、個別のテストは行っていません。「総合」では満点として扱っています。"
+    },
+    "rev:univer:method[1][0]": {
+      "h": "9e68834c0bef",
+      "t": "Homebrew には、確認した12か月すべてで Mac 用 Excel の新しいバージョンが掲載されています。"
+    },
+    "rev:univer:method[2][0]": {
+      "h": "3d205bef6aba",
+      "t": "オープンソース版と有料ツールについて、Univer の機能一覧、料金、ドキュメントを確認しました。Quick pivot の詳細は mod の説明、スマートフォンの問題は公開バグ報告、Agent-Native 版の保存方法は掲載情報を参照しました。スクリプトを使い、ブラウザーで無料版の Univer Sheets 1.6.3 をテストしました。架空の売上24件の一覧に数式を9つ入力し、並べ替え、フィルターをかけた行の削除を行いました。コメントを開いて下書きを入力しましたが、投稿はしていません。また、作成した Web ページの見積もり例で数値を1つ変更しました。有料版や大きなシートはテストしていません。12月24日に Agent-Native 版で日付と通貨の表示形式、塗りつぶし色、罫線を試しました。作成元が無料で公開しているパッケージから Univer Sheets 1.6.3 を組み立て、すべてのメニューを開きました。Excel ファイルを開いたり保存したりする項目はありません。最初の実行で小さな矢印を4つ見落としたため、2回確認しました。キーボードショートカット、サイドパネル、シートへのファイルのドロップは試していません。「Get」からインストールするバージョンには、無料の機能がさらに4つあります。そちらでは Excel ファイルを試していませんが、同じバージョンについて作成元が公開しているコードを調べたところ、Excel ファイルを開いたり保存したりする方法は見つかりませんでした。"
+    },
+    "rev:univer:method[3][0]": {
+      "h": "d4654af9e80b",
+      "t": "Univer の「機能」評価は D から C に上がりました。作成元が有料の商用版で販売している機能に、今回から0.5点を加えるようにしたためです。無料版に変更はありません。"
+    },
+    "rev:univer:cred[0].text": {
+      "h": "ca0584aff9a2",
+      "t": "Excel テンプレート: Microsoft"
+    },
+    "rev:univer:compat.heading": {
+      "h": "e0f895a49d34",
+      "t": "Univer Sheets で Excel ブックを開けますか？"
+    },
+    "rev:univer:compat.body": {
+      "h": "58f5f6e08d16",
+      "t": "料金をかけずにブック全体を扱うなら、**LibreOffice Calc を検討してください**。送る前に Excel でファイルを確認しましょう。"
+    },
+    "rev:univer:compat.evidence": {
+      "h": "540a951cf8e7",
+      "t": "各バージョンの機能を見る"
+    },
+    "rev:univer:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "持ち込むデータ"
+    },
+    "rev:univer:compat.table.takeaway": {
+      "h": "36cd7a31c138",
+      "t": "Excel ファイルを持ち込む場合は、商用版の費用を見込んでください。"
+    },
+    "rev:univer:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:univer:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "利用時のポイント"
+    },
+    "rev:univer:compat.table.row[0].c[0]": {
+      "h": "6b22b55f4125",
+      "t": "有料機能"
+    },
+    "rev:univer:compat.table.row[0].c[1]": {
+      "h": "b3e9e40a1693",
+      "t": "Univer では Excel のインポートとエクスポートは商用機能で、料金は月額 $99 からです。商用版は試していません。"
+    },
+    "rev:univer:compat.table.row[1].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "rev:univer:compat.table.row[1].c[1]": {
+      "h": "a71af021a140",
+      "t": "セルをコピーできますが、結果はご自身で確認してください。"
+    },
+    "rev:univer:compat.table.row[2].c[0]": {
+      "h": "91bfd82ecb8b",
+      "t": "保存機能は自分で追加"
+    },
+    "rev:univer:compat.table.row[2].c[1]": {
+      "h": "389b10c2ad7d",
+      "t": "開発者が機能を追加するまで、Univer Sheets は何も保存しません。顧客が使い始める前に、変更の保存先を決めてください。"
+    },
+    "rev:univer:story:in-your-own-page.heading": {
+      "h": "d65d2998674c",
+      "t": "Univer Sheets は見積もりや予算表に向いていますか？"
+    },
+    "rev:univer:story:in-your-own-page.b[0].t[0]": {
+      "h": "b0261079c720",
+      "t": "**Univer は、Web サイトに見積もりツールを組み込むのに適しています。** 家具販売店なら、品目をスプレッドシートに並べ、その横に価格と手付金を表示できます。この例では合計が $3,140、30% の手付金が $942 です。"
+    },
+    "rev:univer:story:in-your-own-page.b[1].img[0].alt": {
+      "h": "a2076cf24c31",
+      "t": "Univer Sheets に品目を並べた家具の見積もり。シートの横に合計 $3,140、手付金 $942、「見積もりを送信」ボタンを表示"
+    },
+    "rev:univer:story:in-your-own-page.b[2].t[0]": {
+      "h": "141b62137ce5",
+      "t": "保存機能は開発者が用意する必要があります。「見積もりを送信」ボタンはこの例のページに設置したものです。見積もりの送信はテストしていません。個人の予算管理には、手間が少なく Excel ファイルも無料で開ける GridCraft が向いています。"
+    },
+    "rev:univer:story:in-your-own-page.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "出典: "
+    },
+    "rev:univer:story:in-your-own-page.credit[1]": {
+      "h": "0d5818bc09fa",
+      "t": "Univer Sheets をページに追加する方法"
+    },
+    "rev:univer:story:in-your-own-page.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:univer:story:formulas.heading": {
+      "h": "0877f17a30b9",
+      "t": "日常的な計算に Univer を使っても大丈夫ですか？"
+    },
+    "rev:univer:story:formulas.b[0].t[0]": {
+      "h": "972f53e81ace",
+      "t": "**無料版で一般的な合計計算や価格の検索に対応できます。** 鳥の数をまとめた表では、「年間」列で各地域の四季の数を合計しています。地域を簡単に比較できます。"
+    },
+    "rev:univer:story:formulas.b[1].img[0].alt": {
+      "h": "3b79e8f7175d",
+      "t": "Univer Sheets のテストページで、場所と季節ごとの鳥の数を表示。「年間」列には =SUM(B2:E2) を入力"
+    },
+    "rev:univer:story:formulas.b[2].t[0]": {
+      "h": "90e07004d254",
+      "t": "「アプリと Mod」にあるバージョンは、見た目が少し異なります。別のテストでは、XLOOKUP と FILTER を含め、試した数式9つすべてが動作しました。数量を変更すると合計も更新されました。特定の Excel 関数を使う場合は、Univer の対応数式一覧をご確認ください。"
+    },
+    "rev:univer:story:formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "出典: "
+    },
+    "rev:univer:story:formulas.credit[1]": {
+      "h": "70187e2866ec",
+      "t": "Univer の数式ドキュメント"
+    },
+    "rev:univer:story:formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:univer:story:filters.heading": {
+      "h": "5feb30875e19",
+      "t": "Univer は売上レポートに役立ちますか？"
+    },
+    "rev:univer:story:filters.b[0].t[0]": {
+      "h": "6cf06d5d48c3",
+      "t": "**無料版は、注文の比較や地域別の合計確認に便利です。** オレンジ色のバーで、注文額の大きいものがひと目でわかります。同じシートには売上総額 22,574、南部の売上 9,698 も表示されています。"
+    },
+    "rev:univer:story:filters.b[1].img[0].alt": {
+      "h": "046c14e2c86c",
+      "t": "「合計」列にオレンジ色のバーを表示し、全売上と南部の合計を別々に示した売上表"
+    },
+    "rev:univer:story:filters.b[2].t[0]": {
+      "h": "4929b4777f28",
+      "t": "地域フィルターを使うと、数値のもとになった注文だけを表示できます。この例では、西部の売上3件だけが表示されています。"
+    },
+    "rev:univer:story:filters.b[3].img[0].alt": {
+      "h": "bf00f6ad7262",
+      "t": "Univer Sheets で西部地域の3行に絞り込んだ売上一覧"
+    },
+    "rev:univer:story:filters.b[4].t[0]": {
+      "h": "27fbbb2928d4",
+      "t": "SUMIF なら地域別の合計を無料で計算できます。月次会議で PivotTable やグラフが必要な場合は、どちらも有料です。"
+    },
+    "rev:univer:story:what-costs-extra.heading": {
+      "h": "2e50b98ff382",
+      "t": "Univer Sheets の有料機能は何ですか？"
+    },
+    "rev:univer:story:what-costs-extra.b[0].t[0]": {
+      "h": "74d8c292ec35",
+      "t": "**Excelユーザーが期待する機能の多くを備えています。** Univer では、Excel ファイル、グラフ、ピボットテーブル、印刷、バージョン履歴、リアルタイム編集が有料機能として案内されています。料金は月額 $99、または年額 $1,000 からです。アプリを使う人数ではなく、同時に編集する人数とエクスポートするファイル数によって料金が決まります。\n\n開発者は、開発中ならこれらのツールを無料で試せます。リアルタイム接続は最大 3 件、透かしなしのエクスポートは月 10 回までです。料金をかけずに簡単な集計をするなら、「アプリと Mod」にある無料の Mod「Quick pivot」を使えます。一度だけ集計をコピーするため、数値が変わったら再度実行してください。"
+    },
+    "rev:univer:story:what-costs-extra.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典: "
+    },
+    "rev:univer:story:what-costs-extra.credit[1]": {
+      "h": "72ec454057a4",
+      "t": "Univer の料金"
+    },
+    "rev:univer:story:what-costs-extra.credit[2]": {
+      "h": "6201111b83a0",
+      "t": "、"
+    },
+    "rev:univer:story:what-costs-extra.credit[3]": {
+      "h": "bf560ca19b31",
+      "t": "Quick pivot の使い方"
+    },
+    "rev:univer:story:what-costs-extra.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:univer:qa[0][0]": {
+      "h": "05097b899d38",
+      "t": "Univer Sheets は本当に無料ですか？"
+    },
+    "rev:univer:qa[0][1]": {
+      "h": "b71085b306e2",
+      "t": "**基本機能は、販売する製品に組み込む場合も無料です。** Apache 2.0 ライセンスのオープンソースです。Excel ファイル、グラフ、ピボットテーブル、印刷、リアルタイム編集には月額 $99 からの商用版が必要です。"
+    },
+    "rev:univer:qa[0][2]": {
+      "h": "72ec454057a4",
+      "t": "Univer の料金"
+    },
+    "rev:univer:qa[1][0]": {
+      "h": "e1794132175a",
+      "t": "コードを書かずに Univer Sheets を使えますか？"
+    },
+    "rev:univer:qa[1][1]": {
+      "h": "464146d7b3a7",
+      "t": "**簡単な用途なら使えます。** Agent-Native 版は通常のスプレッドシートとして開き、パソコンに保存できます。Excel ファイルとグラフは有料機能として案内されています。"
+    },
+    "rev:univer:qa[1][2]": {
+      "h": "c17c11ee8f82",
+      "t": "Univer Sheets を入手"
+    },
+    "rev:univer:qa[2][0]": {
+      "h": "5286ede38a0b",
+      "t": "複数人で同じ Univer シートを編集できますか？"
+    },
+    "rev:univer:qa[2][1]": {
+      "h": "fef0e9cfd710",
+      "t": "**商用版でのみ可能です。** 自分で運用する Univer のサーバーが必要です。無料でリアルタイム編集したい場合は、Google Sheets のほうが手軽です。"
+    },
+    "rev:univer:qa[2][2]": {
+      "h": "72ec454057a4",
+      "t": "Univer の料金"
+    },
+    "rev:univer:qa[3][0]": {
+      "h": "bae0aaeac364",
+      "t": "Univer Sheets はスマートフォンで使えますか？"
+    },
+    "rev:univer:qa[3][1]": {
+      "h": "0d89a6b6ec8c",
+      "t": "**ここでは試していないため、頼りにする前に確認してください。** Univer にはスマートフォン向けのコントロール版があります。バージョン 1.0.4 のレポートによると、ブラウザーをスマートフォンサイズにすると、セルのメニューに「コピー」「切り取り」「貼り付け」が表示されませんでした。"
+    },
+    "rev:univer:qa[3][2]": {
+      "h": "23d5d98d4bac",
+      "t": "スマートフォンに関するレポート"
+    },
+    "rev:univer:qa[4][0]": {
+      "h": "ce60f3904045",
+      "t": "Univer Sheets に機能を追加できますか？"
+    },
+    "rev:univer:qa[4][1]": {
+      "h": "a4f41a99809b",
+      "t": "**できます。** ソースコードを変更したり、独自のプラグインを書いたり、「アプリと Mod」の無料 Mod を使ったりできます。たとえば、2 つのシートを比較する Mod があります。"
+    },
+    "rev:univer:qa[4][2]": {
+      "h": "0a0253568185",
+      "t": "Univer Sheets の Mod を見る"
+    },
+    "rev:univer:rep:fb[0].love": {
+      "h": "885598f6cf7b",
+      "t": "Univer を使って開発しているある開発者は、**とても高機能**だと評価しています。"
+    },
+    "rev:univer:rep:fb[0].miss": {
+      "h": "89e671744d23",
+      "t": "同じ開発者は、使いにくく、**もっと良いドキュメントが必要**だと感じています。"
+    },
+    "rev:univer:rep:fb[0].q[0].text": {
+      "h": "95f8e9cd4306",
+      "t": "使ってみた感想としては、とても高機能ですが、定型コードが多く、ドキュメントが不足していて、主に中国市場向けに開発されているように見えるため、かなり使いにくいです。"
+    },
+    "rev:univer:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024 年"
+    },
+    "rev:univer:note:excel-macros": {
+      "h": "637c6df8bc7b",
+      "t": "Univer Sheets では Excel マクロを実行できません。開発者は独自のコードで自動化できます。"
+    },
+    "rev:univer:note:importing-and-cleaning-data-on-repeat": {
+      "h": "e138d437d717",
+      "t": "Excel では Power Query を使います。Univer のドキュメントには同様の機能は見つかりませんでした。"
+    },
+    "rev:univer:note:several-people-editing-at-once": {
+      "h": "a383e6b85e1d",
+      "t": "Univer Sheets では商用版でのみ利用できます。"
+    },
+    "rev:univer:note:pivottables": {
+      "h": "8605c58ac401",
+      "t": "ピボットテーブルは商用版の機能です。無料 Mod「Quick pivot」では、グループごとの集計を一度だけ作成できます。"
+    },
+    "rev:univer:note:charts-that-follow-your-data": {
+      "h": "258760736be8",
+      "t": "Univer Sheets ではグラフは商用版でのみ利用できます。"
+    },
+    "rev:univer:note:opens-and-saves-excel-files": {
+      "h": "23a1894f07ce",
+      "t": "Univer では Excel のインポートとエクスポートは有料機能として案内されています。"
+    },
+    "rev:univer:note:sorting-and-filtering": {
+      "h": "c6d69fd48dc5",
+      "t": "どちらのアプリにも並べ替えとフィルターがあります。Univer Sheets で 24 件の売上リストを並べ替えても各行のデータは一緒に保たれ、フィルターで絞り込んだ行を削除しても非表示の行には影響しませんでした。"
+    },
+    "rev:univer:note:cell-formulas": {
+      "h": "1c5c9b303ab9",
+      "t": "Univer Sheets で試した 9 個の数式は正しい結果を返しました。ブックを移行する前に、対応関数の一覧を確認してください。"
+    },
+    "orig:excel:plans": {
+      "h": "ccd46cd776d7",
+      "t": "Microsoft 365 Personal は月額 $9.99、または年額 $99.99 です。Excel for the web は無料です。2026 年 12 月確認。"
+    },
+    "orig:excel:guideLink": {
+      "h": "66c77e2f27a5",
+      "t": "Excel の代替アプリを比較"
+    },
+    "orig:excel:win.alt": {
+      "h": "43e8eb2d0bd8",
+      "t": "3 つのグラフとデータバーを使った売上ダッシュボードを Microsoft Excel で開いた画面"
+    },
+    "orig:excel:slides[0].alt": {
+      "h": "715fb0dbb876",
+      "t": "Microsoft の Project Planner テンプレートを Microsoft Excel で開いた画面"
+    },
+    "orig:excel:perf.summary": {
+      "h": "f17d1ffae2ff",
+      "t": "再計算、フィルター、並べ替えでは LibreOffice Calc が最速でした。Excel はブックの保存とピボットテーブルの更新が最速でした。並べ替えには Excel で約 10 秒かかり、Calc と GridCraft for Mac ではどちらも 3 秒未満でした。"
+    },
+    "orig:excel:perf.scope": {
+      "h": "b665c5e04e7b",
+      "t": "1 台の M4 Max で、Mac アプリを使い、再計算、フィルター、並べ替え、ピボットテーブルの更新、大きなブックの保存を評価しました。Excel、LibreOffice Calc、GridCraft の Mac アプリで時間を計測しました。Agent-Native がインストールするのは GridCraft のウェブ版です。"
+    },
+    "orig:excel:perf.method": {
+      "h": "55ea758c12af",
+      "t": "評価対象は、再計算、フィルター、並べ替え、ピボットテーブルの更新、保存の 5 つです。各作業を 3 回以上実行し、中央の結果を最速アプリの結果と比較します。どのアプリでも 1 秒未満で終わる作業は除外し、最速との差が 0.1 秒以内なら満点とします。それを超えた場合は、余分にかかった時間だけを数えます。この小さな差を考慮するルールは、今回の計測結果を見て決めました。このルールがなければ Excel は D、LibreOffice Calc は C になります。GridCraft は引き続き D です。5 つの比率を幾何平均し、100 をその値で割ってスコアを出します。スコアが低いほど、この比較で最速のアプリより時間がかかったという意味で、使いにくさを示すものではありません。各アプリ固有のウィンドウサイズで起動とブックを開く時間も計測しましたが、評価には含めていません。ほかの 5 つの作業では、すべてのウィンドウサイズをそろえました。12 月 23 日までは起動とブックを開く時間も評価に含めていました。除外すると、Excel のスコアは 63.9 から 58.4 に、GridCraft は 34.3 から 29.0 に、LibreOffice Calc は 75.7 から 77.0 に変わりました。いずれも評価文字は変わりませんでした。すべての操作はスクリプトで実行しました。Excel には別のプログラムから AppleScript を使い、LibreOffice Calc にはアプリ内で動くマクロを使い、GridCraft には専用の制御ポートを使いました。それぞれの方法には固有の遅延があるため、セルを選択するだけの操作にかかる時間を計測して差し引きました。Excel は 0.07 秒、LibreOffice Calc は 0.05 秒、GridCraft は 0.04 秒です。保存では、コマンドが返るまでの時間も差し引きました。Excel は 0.03 秒、ほかの 2 つはほぼ 0 秒です。入力でレートを変更する方法でも計測しました。すべてのアプリで中央値はスクリプトの計測値から 12% 以内でした。ほかの作業では、この方法で確認していません。"
+    },
+    "orig:excel:perf.limits": {
+      "h": "a1bb2db03642",
+      "t": "起動とブックを開く時間を計測する前に、すべてのアプリを終了しました。セルの最初の画面が表示され、最終行について質問に答えられる状態になった時点で計測を終了します。ピボットテーブルは完成した表が画面に表示された時点で終了です。作業完了後も Excel のスクロールバーや macOS の通知で画面が変わり続けたため、どちらも保存した画像を使いました。比較では、ほとんど見えない差、Excel のスクロールバーが表示される部分、通知が表示される画面部分を無視しています。再計算、フィルター、並べ替えはセルの最終変更時点で終了します。保存は、コマンドが返り、ファイルの変更が止まった時点で終了します。起動とブックを開く作業は夕方に 4 回、ピボットテーブルは夕方に 3 回実行しました。ほかの作業は 5 回で、午後に 4 回、夕方に 1 回です。時間に大きなばらつきがあったものもあります。Excel の再計算は最速で 0.48 秒、最遅で 0.85 秒でした。LibreOffice Calc の B 評価は約 2 ポイント差で、どの 1 回分を除外しても評価は変わりません。大きなブック 1 つを Mac 1 台で試したため、小さなファイルでは差があまり出ない可能性があります。Excel は AutoSave をオフにし、Adobe の Acrobat アドインを読み込んだ状態で実行しました。アドインによる速度低下は計測していません。ファイル互換性は、より新しい LibreOffice 26.8.4 で確認しました。各手順の前後に操作対象のアプリを確認しましたが、手順の途中では確認していません。"
+    },
+    "orig:excel:perf.evidence": {
+      "h": "97e9f32ec85e",
+      "t": "テストの詳細と計測結果"
+    },
+    "orig:excel:perf.short[af5abd4a9845]": {
+      "h": "bcad85e7033f",
+      "t": "起動とブックを開く（評価対象外）"
+    },
+    "orig:excel:perf.short[d55cafa9ee32]": {
+      "h": "071b97585777",
+      "t": "再計算"
+    },
+    "orig:excel:perf.short[9c6136bf73b2]": {
+      "h": "638e249f4a15",
+      "t": "フィルター"
+    },
+    "orig:excel:perf.short[19c9fa319d6c]": {
+      "h": "bec69036aa27",
+      "t": "並べ替え"
+    },
+    "orig:excel:perf.short[a49b05cacda1]": {
+      "h": "623d606d5a83",
+      "t": "ピボットテーブル"
+    },
+    "orig:excel:perf.short[f12cc7f317d6]": {
+      "h": "1509f561f241",
+      "t": "保存"
+    },
+    "orig:excel:st:project-planner.heading": {
+      "h": "a188a7e19d18",
+      "t": "Excel のブックは同じ見た目で表示されますか？"
+    },
+    "orig:excel:st:project-planner.body": {
+      "h": "4791c0793b02",
+      "t": "**まず、デザインを多く使ったブックを試してください。** Microsoft の Project Planner テンプレートを LibreOffice Calc と GenOffice Sheets で開きました。Calc では各タスクの進捗を示す色付きのバーが残りましたが、斜線のバーは塗りつぶされました。このページにある Calc のレビューで確認できます。GenOffice Sheets では数値は残りましたが、バーはすべて消えました。期間を選ぶボックスは黒く塗りつぶされました。\n\n**画面で見た目が崩れていても、ファイルの中身は問題ない場合があります。** GenOffice のコマンドラインツールで 20 個のブックを編集したところ、保存したコピーの大半は Excel で正しく表示されました。書式が失われたと判断する前に、コピーを Excel で開いてください。"
+    },
+    "orig:excel:st:project-planner.img[0].alt": {
+      "h": "bd913c8b50ae",
+      "t": "同じファイルを GenOffice Sheets で表示した画面。タスク番号はありますがバーはなく、期間を表示する箇所は黒いボックスになっています"
+    },
+    "orig:excel:st:project-planner.credit[0]": {
+      "h": "021cd4f27a23",
+      "t": "テンプレート: Microsoft"
+    },
+    "orig:excel:st:sales-dashboard.heading": {
+      "h": "c8531357a7dc",
+      "t": "グラフは正しく表示されますか？"
+    },
+    "orig:excel:st:sales-dashboard.body": {
+      "h": "3cabdb29f36e",
+      "t": "**一般的なグラフは GenOffice Sheets でも表示されました。** このページにある Excel と GenOffice のレビューで、売上ダッシュボードを比べてください。棒グラフ、折れ線グラフ、円グラフに加え、合計の背景色も保たれていました。ただし、最後の列を見てください。小さなスパークラインが平らになっており、各地域の年間推移が分かりません。\n\n**あまり一般的でないグラフは、詳しく確認してください。** パレート図は LibreOffice Calc と GenOffice Sheets のどちらでも空白のままで、ファネルチャートは Calc で斜めになりました。GridCraft のドキュメントによると、誤差範囲を追加したり、軸の開始位置と終了位置を設定したりすることはできません。"
+    },
+    "orig:excel:st:sales-dashboard.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典: "
+    },
+    "orig:excel:st:sales-dashboard.credit[1]": {
+      "h": "b7a55aaab484",
+      "t": "GenOffice Sheets の対応機能"
+    },
+    "orig:excel:st:sales-dashboard.credit[2]": {
+      "h": "6201111b83a0",
+      "t": "、"
+    },
+    "orig:excel:st:sales-dashboard.credit[3]": {
+      "h": "c4a6000a1c30",
+      "t": "GridCraft のグラフに関するドキュメント"
+    },
+    "orig:excel:st:pivottable-totals.heading": {
+      "h": "adcac699d696",
+      "t": "ピボットテーブルは引き続き作成できますか？"
+    },
+    "orig:excel:st:pivottable-totals.body": {
+      "h": "82d1dc0ebc35",
+      "t": "**できます。GridCraft の Mac アプリでは、Excel と合計金額が 1 ドル単位まで一致しました。** 同じ売上リストを地域別、月別に集計しました。Excel は日付を自動で月ごとにまとめました。GridCraft では日付を「列」に移動し、「月ごとにグループ化」を自分で選びます。画像は GridCraft のウェブ版 0.20.0 で、Agent-Native がインストールするバージョンです。\n\n**Excel に戻す場合は、保存したコピーを確認してください。** GridCraft の Mac アプリで保存したピボットテーブルを Excel で開くと、数値は正しく表示されましたが、ドル記号は表示されませんでした。LibreOffice Calc にもピボットテーブルがあり、速度テストでは更新できました。GenOffice Sheets ではまだ試していません。Univer Sheets では無料 Mod を使って一度だけ集計を作成できます。"
+    },
+    "orig:excel:st:pivottable-totals.img[0].alt": {
+      "h": "0503b3f38118",
+      "t": "地域別、月別に売上を集計した Excel のピボットテーブル。総計は $147,567"
+    },
+    "orig:excel:st:pivottable-totals.img[1].alt": {
+      "h": "645992b16433",
+      "t": "同じピボットテーブルを GridCraft の Web 版で表示。総計も同じく $147,567"
+    },
+    "gr:reviews/univer:Univer Sheets:Performance.s": {
+      "h": "0b55850977f4",
+      "t": "Univer Sheets の無料版では Excel ファイルを開いたり保存したりできないため、Excel と同じ作業はできません。"
+    },
+    "gr:reviews/univer:Univer Sheets:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/univer:Univer Sheets:User feedback.s": {
+      "h": "ced0289ac6a9",
+      "t": "Univer のスプレッドシートエディターについて、実際に確認できた意見が10件未満のため、ユーザーからの評価は採点していません。"
+    },
+    "gr:reviews/univer:Univer Sheets:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告件数が少なすぎます"
+    }
+  }
+}

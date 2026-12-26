@@ -1,0 +1,484 @@
+{
+  "units": {
+    "rev:deckcraft:title": {
+      "h": "803db76ddbc5",
+      "t": "DeckCraft レビュー：2027年に PowerPoint の代わりになる？"
+    },
+    "rev:deckcraft:desc": {
+      "h": "04cc0bda0961",
+      "t": "DeckCraft は、自分で作成するプレゼン向けの無料オープンソースエディターです。タブ、サムネイル、発表者ノートの配置は PowerPoint と同じです。プレゼン内の動画や複雑なアニメーションはリハーサルが必要です。また、Web 版ではパソコンにインストールされたフォントを使えません。"
+    },
+    "rev:deckcraft:edition": {
+      "h": "f3b0e4b2d611",
+      "t": "Mac 版 DeckCraft 0.20.0 を2026年12月にテストしました。Get でインストールされるのは Web 版です。"
+    },
+    "rev:deckcraft:v.intro": {
+      "h": "4fdda6c05d11",
+      "t": "**DeckCraft for Mac は、自分でプレゼンを作成して発表する人に向いています。** 同僚から更新用のスライドを受け取った場合、完成しているように見えるグラフが残っていることが大きなリスクかもしれません。DeckCraft のテストによると、グラフを編集すると、背後にある Excel ブックが削除されることがあります。"
+    },
+    "rev:deckcraft:v.good[0]": {
+      "h": "75872dd19e03",
+      "t": "**普段の編集で探し回ることはあまりありません。** Mac アプリでは見出しをその場で編集でき、スライド一覧で順序を入れ替えられます。"
+    },
+    "rev:deckcraft:v.good[1]": {
+      "h": "2cfc522709f8",
+      "t": "**発表者ノートをすぐ確認できます。** 作成中はスライドのすぐ下に表示されるので、長い説明を画面から移せます。"
+    },
+    "rev:deckcraft:v.good[2]": {
+      "h": "32add595bd5f",
+      "t": "**登録は不要です。** アカウントもサブスクリプションも必要ありません。AI アシスタントは内蔵されておらず、デスクトップアプリは Mac、Windows、Linux でオフラインでも使えます。"
+    },
+    "rev:deckcraft:v.bad[0]": {
+      "h": "3812b63c52fe",
+      "t": "**必要なフォントを確認しましょう。** Get でインストールされる Web 版では、パソコンにインストールされたフォントを使えません。会社指定のフォントを使う場合は、そのフォントをインストールしたデスクトップアプリを使ってください。"
+    },
+    "rev:deckcraft:v.bad[1]": {
+      "h": "6c7871e41c76",
+      "t": "**発表時に予想外のことが起きる場合があります。** MacBook Pro の Touch Bar で発表を始めたときにクラッシュした、動画が再生されなかった、共有画面に非公開のノートが表示されたという報告があります。DeckCraft のドキュメントでは WMV 動画は使えないとされ、アニメーション効果は64種類と記載されています。"
+    },
+    "rev:deckcraft:v.bad[2]": {
+      "h": "252e6cb76583",
+      "t": "**自分で保存する必要があります。** クラッシュ後に作業を復元できる場合がありますが、編集中に自動保存はされません。"
+    },
+    "rev:deckcraft:choice": {
+      "h": "bd88493990fb",
+      "t": "無料のオープンソース PowerPoint 代替アプリ"
+    },
+    "rev:deckcraft:reason": {
+      "h": "5f857641f884",
+      "t": "DeckCraft for Mac は、PowerPoint を使う人になじみのある位置にタブと発表者ノートがあります。**まずフォントを確認してください。** Web 版ではパソコンにインストールされたフォントを使えません。"
+    },
+    "rev:deckcraft:win.alt": {
+      "h": "f24d973fbb98",
+      "t": "DeckCraft で作成した旅行のスライドショー。左にスライドのサムネイル、中央にタイトルスライドが表示されています"
+    },
+    "rev:deckcraft:slides[0].alt": {
+      "h": "c2d15887bf5c",
+      "t": "DeckCraft のスライド一覧で、架空のフェリーのスライドを新しい順序に並べ替えています。"
+    },
+    "rev:deckcraft:slides[0].clip.alt": {
+      "h": "c2d15887bf5c",
+      "t": "DeckCraft のスライド一覧で、架空のフェリーのスライドを新しい順序に並べ替えています。"
+    },
+    "rev:deckcraft:slides[1].alt": {
+      "h": "4ffa4094d973",
+      "t": "DeckCraft の NASA 表紙スライド。"
+    },
+    "rev:deckcraft:headline": {
+      "h": "7c9489c58624",
+      "t": "PowerPoint を知っている人にとって、DeckCraft の使い心地は？"
+    },
+    "rev:deckcraft:body": {
+      "h": "ad962d806f76",
+      "t": "**プレゼン全体を見ながら作業することも、スライドを1枚ずつ編集することもできます。** DeckCraft for Mac では、スライド一覧で話の流れを整えてから、スライド上の見出しをクリックして書き直せます。"
+    },
+    "rev:deckcraft:result": {
+      "h": "4de137bf3d89",
+      "t": "時間に合わせてプレゼンを短くするときは、スライドを削除せずに非表示にできます。詳しい説明はスライド下のノートに残せます。"
+    },
+    "rev:deckcraft:snag": {
+      "h": "39824da3da93",
+      "t": "本番で使う版でリハーサルしましょう。DeckCraft の Web 版では、確認した19個のデッキのうち、見た目が正しかったのは12個だけでした。PowerPoint で開き直したところ、19個すべてで編集内容が保たれていました。"
+    },
+    "rev:deckcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:deckcraft:tradeoff": {
+      "h": "94952387edb4",
+      "t": "DeckCraft for Mac には、スライドレイアウト、表、グラフ、コメント機能があります。**段階的に表示されるスライドは、必ずリハーサルしてください。** DeckCraft のドキュメントに記載されているアニメーション効果は、PowerPoint の一部に限られます。"
+    },
+    "rev:deckcraft:takeaway": {
+      "h": "d0e5f19804b5",
+      "t": "**自分でプレゼンを作成し、実際に使うパソコンでリハーサルできるなら、DeckCraft を選びましょう。** 会社指定のフォントを使う場合は、そのフォントをインストールしたデスクトップアプリを使ってください。\n\n**動画、複雑なアニメーション、同僚が更新する必要のあるグラフには PowerPoint を使い続けましょう。** リハーサルで動画が再生されるかは確認できます。グラフの元になったスプレッドシートが残っているかまでは確認できません。"
+    },
+    "rev:deckcraft:feedback": {
+      "h": "e6627c3c88ed",
+      "t": "DeckCraft のユーザー報告の多くは、問題が起きたときに利用される課題トラッカーに投稿されています。ここに掲載した GitHub の課題の引用は、ユーザー報告の件数に含めていません。"
+    },
+    "rev:deckcraft:method[0][0]": {
+      "h": "1f178504ca86",
+      "t": "PowerPoint は独自の形式の基準となるため、個別のテストはしていません。総合評価では満点として扱っています。"
+    },
+    "rev:deckcraft:method[1][0]": {
+      "h": "89b8ea548bc2",
+      "t": "2026年12月23日に PowerPoint for Mac 16.118 でマクロ、フォントの変更、配布資料の印刷を試しました。12月24日には画像とグラフを追加しました。Google の PowerPoint との比較情報によると、SharePoint または OneDrive でデッキを共同編集できます。こちらでは試していません。"
+    },
+    "rev:deckcraft:method[2][0]": {
+      "h": "d122444353f7",
+      "t": "確認した12か月すべてで、Homebrew に PowerPoint for Mac の新しいバージョンが掲載されていました。"
+    },
+    "rev:deckcraft:method[3][0]": {
+      "h": "56024dd3216f",
+      "t": "DeckCraft の Web 版では、公開されている PowerPoint ファイル19個のうち12個で、3つの手順すべてに合格しました。12個は DeckCraft で正しく表示され、19個すべてが編集内容を保ったまま PowerPoint で開き、18個は PowerPoint でも正しく表示されました。"
+    },
+    "rev:deckcraft:method[4][0]": {
+      "h": "205a8c521444",
+      "t": "2つの AI モデルが、各デッキから5枚ずつ選んだスライドの画像を評価しました。すべてのスライドを評価したわけではありません。評価が分かれた場合は、3つ目のモデルが判定しました。不合格だった7個のデッキのうち2個は、画像1枚だけが不合格の理由で、その判定は2対1でした。予定していた20個のデッキは、画像の権利と非公開情報に関する確認を通過した数が少なかったため、すべては使えませんでした。Web 版では Arial など一部のインストール済みフォントが置き換えられ、テストでは Rescan Installed Fonts ボタンを押しても何も読み込まれませんでした。フォントが違うだけでは問題と見なしませんでした。また、フォントが不合格の原因だったかどうかは判断できませんでした。"
+    },
+    "rev:deckcraft:compat.heading": {
+      "h": "6930125afdf6",
+      "t": "デッキを返す前に確認することは？"
+    },
+    "rev:deckcraft:compat.evidence": {
+      "h": "23ca45dc6421",
+      "t": "埋め込みブックに関する DeckCraft のテスト"
+    },
+    "rev:deckcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "用意するもの"
+    },
+    "rev:deckcraft:compat.table.takeaway": {
+      "h": "bdac0fb27183",
+      "t": "デッキを返す前に、次の人がグラフのデータを編集できることを確認してください。相手が確認するまでは元のファイルを保管しておきましょう。"
+    },
+    "rev:deckcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:deckcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想されること"
+    },
+    "rev:deckcraft:compat.table.row[0].c[0]": {
+      "h": "c8795a37c27d",
+      "t": "19個中12個のファイルが正しく表示"
+    },
+    "rev:deckcraft:compat.table.row[0].c[1]": {
+      "h": "ca70d386fb6b",
+      "t": "DeckCraft の Web 版で各デッキのスライドを5枚ずつ確認しました。PowerPoint に戻すと、19個すべてで編集内容が保たれ、18個が正しく表示されました。"
+    },
+    "rev:deckcraft:compat.table.row[1].c[0]": {
+      "h": "0b44a98dd0f8",
+      "t": "DeckCraft のテストでは、データが失われる可能性があります"
+    },
+    "rev:deckcraft:compat.table.row[1].c[1]": {
+      "h": "08ce51fb919c",
+      "t": "グラフを編集すると、背後にある Excel ブックが削除され、データを編集できなくなることがあります。"
+    },
+    "rev:deckcraft:compat.table.row[2].c[0]": {
+      "h": "9c6a87fea701",
+      "t": "一部の情報が失われて開く"
+    },
+    "rev:deckcraft:compat.table.row[2].c[1]": {
+      "h": "e5980c581da7",
+      "t": "アニメーションやリンクが失われることがあります。重要なものは、先に PowerPoint で変換してください。"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.heading": {
+      "h": "6f8886d84190",
+      "t": "DeckCraft は本番のプレゼンで安心して使えますか？"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.body": {
+      "h": "a6645d14e045",
+      "t": "**シンプルなプレゼンなら使えます。動画やアニメーションを使う場合は、本番用のパソコンでリハーサルしてください。** 見慣れた画面切り替えの操作で、スライド間の移り変わりを簡単に計画できます。DeckCraft のドキュメントにはアニメーション効果が64種類と記載され、WMV 動画は使えないとされています。MacBook Pro の Touch Bar でクラッシュした、Linux で動画が再生されなかったという報告があります。**聴衆に見える画面を確認してください。** ある発表者は、2つのウィンドウが同じ画面に表示されていたため、誤ってノートを共有してしまいました。始める前にノートを自分の画面へ移してください。"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
+      "h": "3b351f54d371",
+      "t": "NASA のスライドの上に表示された PowerPoint for Mac の Transitions タブ"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[1].alt": {
+      "h": "f87a77330838",
+      "t": "NASA のスライドの上に表示された DeckCraft の Transitions タブ"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA と STScI"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[2]": {
+      "h": "31a0ecf047e1",
+      "t": "Touch Bar でクラッシュ"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[4]": {
+      "h": "8bacbeeb60b7",
+      "t": "Linux での動画"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[6]": {
+      "h": "c07da86e2686",
+      "t": "共有画面に表示されたノート"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[8]": {
+      "h": "9a6c37e5ef94",
+      "t": "アニメーション効果"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[9]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[10]": {
+      "h": "057eb0eb6e7f",
+      "t": "動画と発表者ビュー"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.heading": {
+      "h": "70886989e0a2",
+      "t": "PowerPoint のスライドは DeckCraft でも同じ見た目になりますか？"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.body": {
+      "h": "2429a4a3f3e0",
+      "t": "**Web 版ではレイアウトが変わることがあります。特に、カスタムフォントを使ったデッキでは注意が必要です。** スライド一覧では、見出しが詰まっていると気づきやすい一方、小さなラベルはよく確認する必要があります。Get でインストールされる Web 版ではパソコン上のフォントを使えません。また、DeckCraft のドキュメントでは、アラビア文字やヘブライ文字の代わりに四角が表示されることがあると注意されています。DeckCraft for Mac はインストール済みフォントを使いますが、アラビア語フォントで問題があったという報告が1件あります。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
+      "h": "9c9ffee6b34b",
+      "t": "PowerPoint for Mac でサムネイル一覧として表示した NASA のデッキ"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[1].alt": {
+      "h": "225bb2a7c88c",
+      "t": "DeckCraft でサムネイル一覧として表示した NASA のデッキ"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA と STScI"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "認識されないフォント"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCraft の Web フォントと言語サポート"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
+      "h": "025cf040af31",
+      "t": "ほかのプレゼン資料の内容を再利用しやすいですか？"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
+      "h": "038ca1b28438",
+      "t": "**見出しを修正するほうが、古いスライドを使って新しいプレゼンを組み立てるより簡単です。**ほかのアプリからテキストを貼り付ける場合は、「貼り付け」ボタンや右クリックの「貼り付け」より、キーボードショートカットを使うほうが安全です。DeckCraft 0.20 では、どちらを使っても選択中のテキストが消え、ほかのアプリでコピーした内容が挿入されないことがあります。その場合は「元に戻す」を押してください。\n\n2 つの DeckCraft ウィンドウ間では、スライドや図形をコピーできません。複数のシステムで、コピーした画像が貼り付け先に表示されないという報告も未解決のため、画像が表示されない場合は「画像」ボタンを使ってください。ほかのアプリからの貼り付けは、こちらではテストしていません。"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
+      "h": "12cb577f2986",
+      "t": "Mac 版 PowerPoint で NASA のスライド上のテキストボックスを選択した状態"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[1].alt": {
+      "h": "8a353c306673",
+      "t": "DeckCraft で NASA のスライド上のテキストボックスを選択した状態"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA と STScI"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[2]": {
+      "h": "8d7adf36bf54",
+      "t": "「貼り付け」ボタン"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[4]": {
+      "h": "00d7d3399c20",
+      "t": "画像の貼り付け"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[6]": {
+      "h": "e9a3afdc7471",
+      "t": "ウィンドウ間のコピー"
+    },
+    "rev:deckcraft:qa[0][0]": {
+      "h": "1f45734bdd94",
+      "t": "DeckCraft を自分の言語で使えますか？"
+    },
+    "rev:deckcraft:qa[0][1]": {
+      "h": "5e3a077ecdc6",
+      "t": "ほかの言語でスライドを作成できますが、バージョン 0.20 のメニューは英語のみです。その後ドイツ語が追加されており、今後のバージョンで利用できるようになる予定です。"
+    },
+    "rev:deckcraft:qa[0][2]": {
+      "h": "7fed4aa166b0",
+      "t": "DeckCraft 0.20 の言語"
+    },
+    "rev:deckcraft:qa[1][0]": {
+      "h": "ce2c253754b7",
+      "t": "DeckCraft はオフラインで使えますか？"
+    },
+    "rev:deckcraft:qa[1][1]": {
+      "h": "38d2354f61d7",
+      "t": "はい。デスクトップアプリはオフラインで使えます。ブラウザー版ではパソコンにインストールされたフォントを使えず、内蔵フォントも 2 種類だけなので、アラビア語やヘブライ語などの文字が四角で表示されることがあります。"
+    },
+    "rev:deckcraft:qa[1][2]": {
+      "h": "d142cfd974f3",
+      "t": "DeckCraft で対応していない言語の一覧"
+    },
+    "rev:deckcraft:qa[2][0]": {
+      "h": "1c72abafe87b",
+      "t": "DeckCraft で古い .ppt ファイルを開けますか？"
+    },
+    "rev:deckcraft:qa[2][1]": {
+      "h": "628e9a8f69e7",
+      "t": "はい。ただし、新しいファイルよりも多くの要素が失われ、アニメーションやリンクも含まれます。大切なファイルは先に PowerPoint で変換し、コピーを使って作業してください。"
+    },
+    "rev:deckcraft:qa[2][2]": {
+      "h": "f7e5c90dae83",
+      "t": "DeckCraft で .ppt ファイルから失われる要素"
+    },
+    "rev:deckcraft:rep:fb[0].love": {
+      "h": "9d4c81f6f0d3",
+      "t": "あるユーザーは、性能の低いノートパソコンでも DeckCraft が快適に動くと評価しています。別のユーザーは、スクリプトで操作できる点を気に入っています。"
+    },
+    "rev:deckcraft:rep:fb[0].miss": {
+      "h": "00e89386db36",
+      "t": "ある発表者のノートウィンドウが共有画面にも表示されたという報告もあります。この報告は DeckCraft の課題管理ページにあります。上の件数には、この GitHub の報告は含まれていません。"
+    },
+    "rev:deckcraft:rep:fb[0].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "性能の低いノートパソコンでいつも PowerPoint のプレゼンをしなければならないのですが、DeckCraft は LibreOffice よりずっと快適に動きます"
+    },
+    "rev:deckcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026 年"
+    },
+    "rev:deckcraft:rep:fb[0].q[1].text": {
+      "h": "a754251aa254",
+      "t": "DeckCraft を作ってくれてありがとうございます。CLI もスクリプトから簡単に使えて助かります。"
+    },
+    "rev:deckcraft:rep:fb[0].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026 年"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].text": {
+      "h": "81420e651c05",
+      "t": "発表者モードでスライド専用の画面だけを共有しているのに、共有画面に発表者ノートのウィンドウも表示されます"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026 年"
+    },
+    "rev:deckcraft:note:editable-pptx-files": {
+      "h": "fde81b151fe7",
+      "t": "DeckCraft では PPTX ファイルを開いて保存できます。変更を送り返す必要がある場合は、コピーを使って作業してください。"
+    },
+    "rev:deckcraft:note:live-editing": {
+      "h": "8bea2a5a4be1",
+      "t": "DeckCraft のファイルを交代で編集します。"
+    },
+    "rev:deckcraft:note:macro-decks": {
+      "h": "c7a0d98355e5",
+      "t": "DeckCraft は PPTM ファイルに対応していません。"
+    },
+    "rev:deckcraft:note:slide-layouts": {
+      "h": "9a38bdd348f9",
+      "t": "DeckCraft でスライドレイアウトを使うと、続くスライドに同じ構成を適用できます。"
+    },
+    "rev:deckcraft:note:presenter-view": {
+      "h": "4088403b535c",
+      "t": "Mac 版 DeckCraft ではノートが別ウィンドウで開きます。開始前に自分の画面へ移動してください。"
+    },
+    "rev:deckcraft:note:pdf-export": {
+      "h": "0d7d9a259835",
+      "t": "Mac 版 DeckCraft では発表者ノートを追加できます。"
+    },
+    "rev:deckcraft:note:hidden-slides": {
+      "h": "f8c82c14131e",
+      "t": "DeckCraft でスライドを非表示にすると、削除せずにプレゼンから除外できます。"
+    },
+    "rev:deckcraft:note:print-handouts": {
+      "h": "9caa93e8349b",
+      "t": "Mac 版 DeckCraft ではレイアウトを選び、開いたビューアーで印刷を完了します。"
+    },
+    "rev:deckcraft:note:slide-comments": {
+      "h": "48279729e64d",
+      "t": "DeckCraft でスライドにコメントを残します。"
+    },
+    "rev:deckcraft:note:slide-transitions": {
+      "h": "e0c18ba317c2",
+      "t": "DeckCraft では一部の効果の見え方が変わります。重要な効果はリハーサルで確認してください。"
+    },
+    "rev:deckcraft:note:font-replacement": {
+      "h": "253f2389037f",
+      "t": "Mac 版 DeckCraft では書体を 1 つずつ変更します。変更するたびに小さなラベルを確認してください。"
+    },
+    "orig:powerpoint:plans": {
+      "h": "c9eac3d3ed07",
+      "t": "Microsoft 365 Personal にはデスクトップ版 PowerPoint が含まれ、料金は月額 $9.99 または年額 $99.99 です。Web 版 PowerPoint は無料です。2026 年 12 月確認。"
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "PowerPoint の代替アプリを比較"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "Mac 版 PowerPoint で開いた NASA の銀河のスライド。上部にリボン、左側にサムネイルが表示されています"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "Mac 版 PowerPoint で開いた NASA のプレゼン資料の銀河のスライド。上部にリボン、左側にサムネイル、下部にノートが表示されています。"
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "Mac 版 PowerPoint で開いた NASA のプレゼン資料の表紙。"
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "Mac 版 PowerPoint で銀河のスライドのタイトルを選択した状態。リボンにフォントが表示されています。"
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "Mac 版 PowerPoint で NASA のプレゼン資料の全 31 枚のスライドをグリッド表示。"
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "Mac 版 PowerPoint の「画面切り替え」タブ。銀河のスライドに「フェード」が選択されています。"
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "PowerPoint ファイルを開ける、無料の総合オフィススイートをお探しの方に"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "Mac、iPhone、iPad で洗練されたプレゼンを作りたい方に"
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.s": {
+      "h": "d5e8c8bf4cdc",
+      "t": "明確な結果が得られたファイルは 19 件でした。"
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:reviews/deckcraft:DeckCraft:User feedback.s": {
+      "h": "2a72e78bc7cd",
+      "t": "DeckCraft でのプレゼン作成について、実際に使った人の意見を 10 件未満しか確認できなかったため、ユーザーからの評価は採点していません。"
+    },
+    "gr:reviews/deckcraft:DeckCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    },
+    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.s": {
+      "h": "1f2aaa9cc3aa",
+      "t": "PowerPoint の速度は採点していません。試用では 3 つの作業のうち 2 つが速すぎて、正確に時間を測れませんでした。"
+    },
+    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    }
+  }
+}

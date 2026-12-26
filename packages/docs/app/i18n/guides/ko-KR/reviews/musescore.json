@@ -1,0 +1,408 @@
+{
+  "units": {
+    "rev:musescore:title": {
+      "h": "037b948b8bf4",
+      "t": "MuseScore Studio 리뷰: 2027년에 Sibelius를 대체할 수 있을까요?"
+    },
+    "rev:musescore:desc": {
+      "h": "32b526e76d3f",
+      "t": "MuseScore Studio에서는 인쇄하거나 무료로 내보낼 수 있는 전체 악보와 연결된 파트를 오케스트라 편성까지 작성할 수 있습니다. Sibelius 악보를 옮기는 방법과 인쇄 전에 확인할 사항을 알아보세요."
+    },
+    "rev:musescore:edition": {
+      "h": "93125a42bb32",
+      "t": "2026년 12월 테스트 · Apple 실리콘 Mac에서 MuseScore Studio 4.7.8 사용"
+    },
+    "rev:musescore:v.intro": {
+      "h": "42a1cb2ecb98",
+      "t": "MuseScore Studio는 전체 오케스트라 악보도 무료로 작성할 수 있습니다. 같은 악보에서 연주자별 파트를 만들 수 있습니다. Sibelius 악보를 가져오려면 MusicXML로 내보내야 합니다."
+    },
+    "rev:musescore:v.good[0]": {
+      "h": "537daeb7d7a4",
+      "t": "**유료 버전에서만 쓸 수 있는 기능이 없습니다.** 오케스트라 편성 악보, 연결된 파트, PDF, 오디오, MusicXML을 모두 하나의 무료 앱에서 사용할 수 있습니다. Sibelius 무료 버전은 오선 8개까지만 지원하고 PDF로 내보낼 수 없습니다."
+    },
+    "rev:musescore:v.good[1]": {
+      "h": "40e4993e0d79",
+      "t": "**작성하면서 악보를 들어볼 수 있습니다.** 한 음악가는 음표를 입력할 때 소리가 나는 점이 특히 마음에 들었습니다. 리허설 전에 음이 잘못 입력됐는지 확인하는 데 유용합니다."
+    },
+    "rev:musescore:v.good[2]": {
+      "h": "5b83bbce182b",
+      "t": "**Windows와 Mac뿐 아니라 Linux에서도 실행됩니다.** 학교나 합창단에서 보유한 모든 컴퓨터에 같은 앱을 설치할 수 있습니다. Sibelius는 Linux에서 사용할 수 없습니다."
+    },
+    "rev:musescore:v.bad[0]": {
+      "h": "fb1c60d78700",
+      "t": "**.sib 파일을 직접 열 수 없습니다.** Sibelius Artist 또는 Ultimate에 접근할 수 있을 때 MusicXML로 내보내세요. 새 레이아웃을 확인할 수 있도록 인쇄한 파트도 보관해 두세요."
+    },
+    "rev:musescore:v.bad[1]": {
+      "h": "a88aee258818",
+      "t": "**페이지 넘김 위치는 직접 조정해야 합니다.** Sibelius Ultimate는 쉼표에 맞춰 페이지를 나눌 수 있습니다. MuseScore Studio에서는 잘못된 페이지 넘김을 알려주는 모드를 설치한 뒤 직접 위치를 옮겨야 합니다."
+    },
+    "rev:musescore:v.bad[2]": {
+      "h": "beb1cb900467",
+      "t": "**아이디어를 스케치할 때 답답할 수 있습니다.** 한 음악가는 마디마다 박자 수를 맞추면서 아이디어를 적어 두기가 어렵다고 했습니다."
+    },
+    "rev:musescore:choice": {
+      "h": "af0aba454246",
+      "t": "규모에 상관없이 사용할 수 있는 무료 오픈 소스 Sibelius 대안"
+    },
+    "rev:musescore:reason": {
+      "h": "6010feec13a7",
+      "t": "MuseScore Studio에서는 유료 버전 없이도 Mac, Windows, Linux에서 전체 악보와 연결된 파트를 만들고 필요한 형식으로 내보낼 수 있습니다."
+    },
+    "rev:musescore:win.alt": {
+      "h": "1d912aa7ae51",
+      "t": "MuseScore Studio에서 열린 베토벤의 현악 4중주를 위한 Grosse Fuge 1페이지. 악보 위쪽에는 음표 길이가, 왼쪽에는 팔레트가 표시되어 있습니다"
+    },
+    "rev:musescore:slides[0].alt": {
+      "h": "503bb56c872c",
+      "t": "MuseScore Studio에서 열린 베토벤의 현악 4중주를 위한 Grosse Fuge 1페이지"
+    },
+    "rev:musescore:slides[1].alt": {
+      "h": "6e7f330976f8",
+      "t": "MuseScore Studio의 Check page turns 창에 쉼표가 짧거나 없는 페이지 넘김이 목록으로 표시되어 있습니다"
+    },
+    "rev:musescore:slides[1].caption": {
+      "h": "fb0af05d969c",
+      "t": "Check page turns 모드를 사용한 화면입니다."
+    },
+    "rev:musescore:headline": {
+      "h": "dca7a2f2ee73",
+      "t": "Sibelius를 사용해 봤다면 MuseScore Studio는 어떻게 느껴질까요?"
+    },
+    "rev:musescore:body": {
+      "h": "04c463c9b7fb",
+      "t": "키보드 단축키는 다시 익혀야 합니다. **Sibelius처럼 4를 눌러 4분음표를 입력하면 MuseScore Studio에서는 8분음표가 입력됩니다.** 4분음표는 5에 지정되어 있습니다. 불편하다면 키를 다시 지정할 수 있습니다."
+    },
+    "rev:musescore:result": {
+      "h": "893df94e8ce8",
+      "t": "각 연주자의 파트는 전체 악보와 연결된 별도 탭에 표시됩니다. 인쇄하기 전에 여기서 확인하세요. 전체 악보에서 페이지 넘김이 적절해 보여도 첼로 파트의 넘김 위치가 좋은지는 알 수 없습니다."
+    },
+    "rev:musescore:snag": {
+      "h": "32a02bb22a7d",
+      "t": "가져온 악보를 인쇄하기 전에 표현 기호를 확대해서 확인하세요. 텍스트와 셈여림표가 겹칠 수 있어 전체 페이지를 보는 동안에는 놓치기 쉽습니다."
+    },
+    "rev:musescore:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:musescore:tradeoff": {
+      "h": "db0ced43656f",
+      "t": "**전체 오케스트라 악보를 작성하고 연주자별 파트를 무료로 내보낼 수 있습니다.** Avid의 참고 가이드에 따르면 Sibelius First는 오선 8개로 제한됩니다. Sibelius Ultimate의 장점은 인쇄할 때 드러납니다. 쉼표에 맞춰 페이지를 나눌 수 있습니다. MuseScore Studio에서는 Check page turns 모드로 확인할 위치를 찾은 다음 직접 페이지 나눔을 옮겨야 합니다."
+    },
+    "rev:musescore:takeaway": {
+      "h": "5cac92e6fd41",
+      "t": "**가르치거나 학교, 교회, 지역 단체를 위해 편곡하거나 새 작업을 시작한다면 MuseScore Studio를 선택하세요.** 파트를 나눠 주는 데 필요한 기능을 모두 사용할 수 있습니다. **출판사나 사보 담당자가 Sibelius 파일을 요구하거나**, 자동 페이지 배치 기능에 의존하거나, 공연이 임박해 파트가 이미 보면대에 올라가 있다면 Sibelius를 계속 사용하세요. 오래된 악보가 많다면 한동안 두 앱을 함께 사용하고, 다음에 필요할 때 곡마다 옮기세요."
+    },
+    "rev:musescore:method[0][0]": {
+      "h": "86d10a2b192c",
+      "t": "Sibelius는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 항목에서는 만점으로 계산합니다."
+    },
+    "rev:musescore:cred[0].text": {
+      "h": "f8ebc97a41e0",
+      "t": "MuseScore Studio 화면: Check page turns 모드를 사용했습니다."
+    },
+    "rev:musescore:cred[1].text": {
+      "h": "a2cb0c4b69b5",
+      "t": "Sibelius 화면: 유료 Ultimate 버전입니다."
+    },
+    "rev:musescore:cred[2].text": {
+      "h": "fe6cd8d8370b",
+      "t": "Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
+    },
+    "rev:musescore:compat.heading": {
+      "h": "8c3e3b7603e9",
+      "t": "Sibelius 악보를 가져올 수 있나요?"
+    },
+    "rev:musescore:compat.body": {
+      "h": "ad7f5bb11496",
+      "t": "**.sib 파일과 각 파트의 인쇄본을 보관하세요.** MusicXML 파일을 연 다음, 사본을 나눠 주기 전에 음표와 표현 기호, 페이지 넘김을 인쇄본과 비교하세요."
+    },
+    "rev:musescore:compat.evidence": {
+      "h": "e992bc0478d4",
+      "t": "MuseScore Studio에서 MusicXML 파일의 내용을 어떻게 유지하나요?"
+    },
+    "rev:musescore:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져오는 방법"
+    },
+    "rev:musescore:compat.table.takeaway": {
+      "h": "61765869f315",
+      "t": "Sibelius Artist 또는 Ultimate에 접근할 수 있을 때 MusicXML로 내보내세요."
+    },
+    "rev:musescore:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:musescore:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "확인할 사항"
+    },
+    "rev:musescore:compat.table.row[0].c[0]": {
+      "h": "12a9f99d6545",
+      "t": "직접 열 수 없음"
+    },
+    "rev:musescore:compat.table.row[0].c[1]": {
+      "h": "b12674229856",
+      "t": "MuseScore Studio에서는 .sib 파일을 직접 열 수 없습니다. Sibelius Artist 또는 Ultimate에서 MusicXML로 내보내세요. Avid의 참고 가이드에 따르면 Sibelius First에서는 MusicXML을 열 수 있지만 내보낼 수는 없습니다."
+    },
+    "rev:musescore:compat.table.row[1].c[0]": {
+      "h": "91c735bae783",
+      "t": "인쇄본과 비교"
+    },
+    "rev:musescore:compat.table.row[1].c[1]": {
+      "h": "9a7e9d3c1829",
+      "t": "인쇄하기 전에 표현 기호와 페이지 넘김을 확인하세요. 테스트 환경에서 Sibelius 체험판이 활성화되지 않아 Sibelius에서 내보내거나 편집한 악보를 다시 보내는 작업은 해보지 못했습니다."
+    },
+    "rev:musescore:compat.table.row[2].c[0]": {
+      "h": "5367d621b6d4",
+      "t": "파트, PDF, MusicXML 포함"
+    },
+    "rev:musescore:compat.table.row[2].c[1]": {
+      "h": "4ae28b396acc",
+      "t": "전체 악보에서 연주자별 연결 파트를 만들 수 있으며, 무료 앱에서 PDF, 오디오, MusicXML로 내보낼 수 있습니다."
+    },
+    "rev:musescore:story:opening-an-imported-score.heading": {
+      "h": "701358c6cac4",
+      "t": "MuseScore Studio에서 다른 앱의 악보를 열 수 있나요?"
+    },
+    "rev:musescore:story:opening-an-imported-score.body": {
+      "h": "d9f2b23765c5",
+      "t": "**네, MusicXML을 사용하면 됩니다. 다만 결과를 꼼꼼히 확인하세요.** 가져온 베토벤 현악 4중주 악보에서는 이음줄과 셈여림표가 유지됐지만, “sempre”가 “pp” 위에 겹쳐 표시됐습니다. 이 악보는 이전 버전의 MuseScore에서 작성되어 Sibelius에서 내보낸 악보에서는 다른 문제가 생길 수 있습니다. **인쇄하기 전에 각 연주자 파트의 기호를 실제 크기로 확인하세요.**"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "MuseScore Studio의 Grosse Fuge 1페이지"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "MuseScore Studio에서 “sempre”와 “pp” 기호가 겹쳐 표시된 모습"
+    },
+    "rev:musescore:story:page-turns.heading": {
+      "h": "49913c5a2415",
+      "t": "MuseScore Studio에서 잘못된 페이지 넘김을 수정할 수 있나요?"
+    },
+    "rev:musescore:story:page-turns.body": {
+      "h": "df522674e645",
+      "t": "**모드로 위치를 찾을 수 있지만 페이지 나눔은 직접 옮겨야 합니다.** 전체 악보만 확인하지 말고 각 연주자의 파트에서 Check page turns를 실행하세요. 표시된 위치로 이동한 다음 더 긴 쉼표가 있는 곳으로 페이지 나눔을 옮기세요. Avid의 참고 가이드에 따르면 Sibelius Ultimate는 쉼표를 찾아 페이지 나눔 위치를 자동으로 정할 수 있습니다."
+    },
+    "rev:musescore:story:page-turns.img[0].alt": {
+      "h": "467a86addeb2",
+      "t": "MuseScore Studio에서 Check page turns를 실행한 화면. 쉼표 4박 기준으로 설정했으며 전체 악보의 제1바이올린 페이지 넘김이 표시되어 있습니다"
+    },
+    "rev:musescore:story:parallel-octaves.heading": {
+      "h": "21835d2b9fc5",
+      "t": "MuseScore Studio에서 병행 5도와 8도를 확인할 수 있나요?"
+    },
+    "rev:musescore:story:parallel-octaves.body": {
+      "h": "d9a6c729054e",
+      "t": "**Find parallels 모드를 사용하면 됩니다.** 한 번에 한 음씩 연주하는 두 파트를 선택하세요. 모드가 일치하는 음정을 차례로 살펴보고 악보를 수정하지 않은 채 해당 음표를 강조 표시합니다. 바꾸기 전에 그 부분을 들어보세요. 병행 8도가 의도된 선택일 수도 있습니다."
+    },
+    "rev:musescore:story:parallel-octaves.img[0].alt": {
+      "h": "6a3b03fe319e",
+      "t": "MuseScore Studio의 Find parallels에 제1바이올린과 제2바이올린 사이의 병행 8도가 표시되어 있습니다"
+    },
+    "rev:musescore:story:parallel-octaves.img[1].alt": {
+      "h": "75d9a5614aaf",
+      "t": "MuseScore Studio에서 두 바이올린 파트의 첫 번째 병행 8도가 파란색으로 강조 표시되어 있습니다"
+    },
+    "rev:musescore:qa[0][0]": {
+      "h": "88c8273f43ab",
+      "t": "MuseScore Studio를 사용하려면 musescore.com 구독이 필요한가요?"
+    },
+    "rev:musescore:qa[0][1]": {
+      "h": "ebea4d405aa0",
+      "t": "**아니요.** MuseScore Studio는 무료 앱입니다. 구독은 악보를 찾고 공유하는 웹사이트 musescore.com에 대한 것입니다. 앱에서 Muse Hub의 유료 음원 안내가 표시될 수 있지만 닫을 수 있습니다."
+    },
+    "rev:musescore:qa[0][2]": {
+      "h": "5e9b912ed106",
+      "t": "MuseScore Studio의 소스와 라이선스"
+    },
+    "rev:musescore:qa[1][0]": {
+      "h": "dae4699d4ab7",
+      "t": "MuseScore Studio에서 파일이 손상되었다고 표시되는 이유는 무엇인가요?"
+    },
+    "rev:musescore:qa[1][1]": {
+      "h": "5ea01b32596f",
+      "t": "**가능한 원인 중 하나는 마디의 박자 수가 너무 많거나 적은 경우입니다.** 메시지에 마디와 오선이 표시되면 변경 사항을 저장하기 전에 해당 부분을 원본이나 백업과 비교하세요."
+    },
+    "rev:musescore:qa[1][2]": {
+      "h": "3f9da244642b",
+      "t": "MuseScore Studio에서 악보를 열 때 확인하는 항목"
+    },
+    "rev:musescore:qa[2][0]": {
+      "h": "dfe8d9d31ead",
+      "t": "MuseScore Studio에서 Sibelius처럼 키보드로 음표를 입력할 수 있나요?"
+    },
+    "rev:musescore:qa[2][1]": {
+      "h": "8ea52e0c6646",
+      "t": "**대부분 가능합니다.** 두 앱 모두 길이를 선택한 다음 음높이를 지정할 수 있습니다. 숫자 키 지정은 서로 다르므로 4를 4분음표로 사용해야 한다면 MuseScore Studio의 단축키 설정에서 바꾸세요."
+    },
+    "rev:musescore:qa[2][2]": {
+      "h": "70974f2e7d77",
+      "t": "MuseScore Studio의 키보드 단축키"
+    },
+    "rev:musescore:qa[3][0]": {
+      "h": "646fe2b73ae2",
+      "t": "플루트 두 대가 한 오선보를 공유하면서 각자 파트를 가질 수 있나요?"
+    },
+    "rev:musescore:qa[3][1]": {
+      "h": "dae4d9f525c0",
+      "t": "**네.** 공유 오선보에 플루트마다 별도의 성부를 지정하세요. MuseScore Studio에서 파트를 복제한 다음, 복사본마다 표시할 성부를 선택하세요."
+    },
+    "rev:musescore:qa[3][2]": {
+      "h": "59666c06589e",
+      "t": "MuseScore Studio의 파트"
+    },
+    "rev:musescore:qa[4][0]": {
+      "h": "735223aead58",
+      "t": "MuseScore Studio에서 더 좋은 소리를 내려면 어떻게 해야 하나요?"
+    },
+    "rev:musescore:qa[4][1]": {
+      "h": "2b82d200a53d",
+      "t": "**Muse Sounds를 설치하세요.** 무료로 다운로드할 수 있으며 MuseScore Studio가 악기에 맞춰 자동으로 지정합니다. Mac과 Windows에서는 Muse Hub라는 별도 앱을 통해 설치하며, 이 앱에서는 다른 사운드도 판매합니다."
+    },
+    "rev:musescore:qa[4][2]": {
+      "h": "2884bcc8a86e",
+      "t": "Muse Sounds 설치 방법"
+    },
+    "rev:musescore:rep:fb[0].love": {
+      "h": "f037aed5b27d",
+      "t": "**한 음악가는 Finale를 수년간 사용한 뒤 Sibelius가 더 쉽다고 느꼈습니다.**"
+    },
+    "rev:musescore:rep:fb[0].miss": {
+      "h": "e0fcea4e6131",
+      "t": "**악보를 옮기는 일은 어려울 수 있습니다.** 한 음악가는 Sibelius와 MuseScore 사이에서 MusicXML 파일을 양방향으로 주고받는 데 문제가 있었다고 전했습니다."
+    },
+    "rev:musescore:rep:fb[1].love": {
+      "h": "d11d161fd04f",
+      "t": "**입력하는 음을 바로 들어볼 수 있습니다.** 한 음악가는 즉시 재생되는 점과 음표가 악보에 빠르게 표시되는 점을 좋게 평가했습니다."
+    },
+    "rev:musescore:rep:fb[1].miss": {
+      "h": "e75917739d85",
+      "t": "**박자를 세다 보면 스케치가 끊길 수 있습니다.** 한 음악가는 마디마다 음표 길이를 정확히 맞추면서 자유롭게 시도하기가 어렵다고 느꼈습니다."
+    },
+    "rev:musescore:rep:fb[1].q[0].text": {
+      "h": "82bf0b0f0525",
+      "t": "각 마디의 음표 수와 길이를 정확히 맞추는 데 정말 고집스럽습니다"
+    },
+    "rev:musescore:rep:fb[1].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:musescore:note:musicxml": {
+      "h": "5f0d21f38a43",
+      "t": "Sibelius First에서 MusicXML을 열 수 있습니다. Artist와 Ultimate에서는 MusicXML로 내보낼 수도 있습니다. 가져온 뒤 음표와 간격, 페이지 넘김을 확인하세요."
+    },
+    "rev:musescore:note:parts": {
+      "h": "3d49f7462f5d",
+      "t": "MuseScore Studio는 악기마다 파트를 자동으로 만듭니다. Sibelius Ultimate에는 파트를 나누고 관리하는 가장 다양한 제어 기능이 있습니다."
+    },
+    "rev:musescore:note:pdf-parts": {
+      "h": "e16479030eb5",
+      "t": "MuseScore Studio에서는 한 번에 각 파트를 별도의 PDF로 내보낼 수 있습니다. Sibelius First에서는 PDF로 내보낼 수 없습니다. Avid 웹페이지마다 Artist에 대한 설명이 다르므로 구매 전에 확인하세요."
+    },
+    "rev:musescore:note:midi-export": {
+      "h": "805aa46b3c8a",
+      "t": "Sibelius 유료 버전에서 이 기능을 사용할 수 있습니다."
+    },
+    "rev:musescore:note:audio-export": {
+      "h": "805aa46b3c8a",
+      "t": "Sibelius 유료 버전에서 이 기능을 사용할 수 있습니다."
+    },
+    "rev:musescore:note:sib-files": {
+      "h": "8b805d099c9d",
+      "t": "Sibelius Artist 또는 Ultimate에서 MusicXML로 내보낸 다음 MuseScore Studio에서 여세요."
+    },
+    "rev:musescore:note:free-staves": {
+      "h": "22f3c1acb6d7",
+      "t": "Sibelius First에서는 최대 8개 오선보까지 편집할 수 있습니다. MuseScore Studio에서는 더 큰 편성의 악보도 무료로 작성할 수 있습니다."
+    },
+    "rev:musescore:note:page-turns": {
+      "h": "be21f4b56ace",
+      "t": "Sibelius Ultimate에서는 쉼표가 있는 곳에서 페이지를 나눌 수도 있습니다. MuseScore Studio의 Check page turns 모드는 잘못된 페이지 넘김을 찾아주지만 수정은 직접 해야 합니다."
+    },
+    "rev:musescore:note:parallels": {
+      "h": "2d867642d8b9",
+      "t": "Sibelius Ultimate는 검사 결과를 악보에 표시합니다. MuseScore Studio의 Find parallels 모드는 단선율 파트 두 개 사이에서 해당 구간을 차례로 보여줍니다."
+    },
+    "orig:sibelius:plans": {
+      "h": "917b9d8b7c60",
+      "t": "Sibelius First는 오선보가 최대 8개인 악보라면 무료입니다. 더 큰 악보를 편집하려면 유료 버전이 필요하며, 현재 가격은 Avid 공식 페이지에서 확인할 수 있습니다. 2026년 12월 확인."
+    },
+    "orig:sibelius:guideLink": {
+      "h": "dd0235db5035",
+      "t": "Sibelius 무료 대안 보기"
+    },
+    "orig:sibelius:slides[0].alt": {
+      "h": "188dcc5afcc9",
+      "t": "두 대의 기타 악보를 연 Sibelius Ultimate 화면. Notations 도구 아래에 음표와 타블라추어가 표시되어 있습니다"
+    },
+    "orig:sibelius:slides[0].caption": {
+      "h": "7d42e899bc6f",
+      "t": "유료 Ultimate 버전입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
+      "h": "18655a7998ac",
+      "t": "파트를 인쇄하기 전에 무엇을 확인해야 하나요?"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.body": {
+      "h": "0dc4330a06d8",
+      "t": "**가사와 셈여림표를 확대해서 확인하세요.** MuseScore Studio로 MusicXML을 가져왔을 때 슬러와 셈여림표는 유지됐지만, “sempre”가 “pp” 위에 겹쳐 표시됐습니다. 이 악보는 이전 버전의 MuseScore에서 만들어졌습니다. Sibelius에서 만든 악보는 시험해 보지 않았습니다."
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "MuseScore Studio에 표시된 Grosse Fuge 1페이지"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "MuseScore Studio에서 서로 겹친 sempre와 pp 표시"
+    },
+    "hl:musescore[0].text": {
+      "h": "0b88937225ce",
+      "t": "Lilypond 사용도 생각해 봤지만, Musescore의 자동 재생 기능이 정말 마음에 들고 음표를 놓은 뒤 결과가 보일 때까지 지연이 없는 점도 좋습니다."
+    },
+    "hl:musescore[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:musescore[1].text": {
+      "h": "daa4698185e5",
+      "t": "…muse score는 각 마디의 음표 수와 길이를 정확히 맞추는 데 정말 고집스럽습니다."
+    },
+    "hl:musescore[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "gr:reviews/musescore:MuseScore Studio:Compatibility.s": {
+      "h": "940273956bac",
+      "t": "테스트 기기에서 MuseScore Studio를 실행할 수 없었고, LilyPond에 사용한 MusicXML 파일 20개는 MuseScore 자체에서 만들었습니다."
+    },
+    "gr:reviews/musescore:MuseScore Studio:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/musescore:MuseScore Studio:Performance.s": {
+      "h": "57a55ebf7910",
+      "t": "Sibelius 체험판이 테스트 환경에서 활성화되지 않아 Sibelius와 MuseScore Studio에서 속도 테스트를 실행하지 못했습니다."
+    },
+    "gr:reviews/musescore:MuseScore Studio:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/musescore:Sibelius:Development.s": {
+      "h": "6d6b93637c29",
+      "t": "Scoring Notes에 따르면 확인한 12개월 중 8개월에 Sibelius 업데이트가 있었습니다. 나머지 4개월에 소규모 패치가 있었을 가능성을 배제할 수 없어 등급을 매기지 않았습니다."
+    },
+    "gr:reviews/musescore:Sibelius:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:reviews/musescore:Sibelius:Performance.s": {
+      "h": "57a55ebf7910",
+      "t": "Sibelius 체험판이 테스트 환경에서 활성화되지 않아 Sibelius와 MuseScore Studio에서 속도 테스트를 실행하지 못했습니다."
+    },
+    "gr:reviews/musescore:Sibelius:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    }
+  }
+}

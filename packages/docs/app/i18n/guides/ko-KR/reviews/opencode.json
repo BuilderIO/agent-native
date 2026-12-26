@@ -1,0 +1,632 @@
+{
+  "units": {
+    "rev:opencode:title": {
+      "h": "3d7c67cfb98b",
+      "t": "OpenCode 리뷰 2027: Claude Code를 대체할 수 있을까요?"
+    },
+    "rev:opencode:desc": {
+      "h": "b3c595609e18",
+      "t": "OpenCode를 사용하면 터미널이나 데스크톱 앱에서 로컬 AI 모델과 호스팅 AI 모델을 바꿔가며 쓸 수 있습니다. Claude Code를 떠나기 전에 OpenCode가 어떤 프로젝트 지침을 읽는지 확인하세요."
+    },
+    "rev:opencode:edition": {
+      "h": "a4719df383df",
+      "t": "2026년 12월 · OpenCode 2.6.7 및 Claude Code 2.1.355 · 터미널 및 데스크톱"
+    },
+    "rev:opencode:intro": {
+      "h": "eb383c658a40",
+      "t": "OpenCode를 사용하면 같은 프로젝트에서 한 코딩 작업에는 로컬 모델을, 다음 작업에는 호스팅 모델을 사용할 수 있습니다."
+    },
+    "rev:opencode:v.intro": {
+      "h": "df94aaefe202",
+      "t": "**OpenCode로 전환할 가장 큰 이유는 모델을 직접 고를 수 있다는 점입니다.** 작업을 맡기기 전에 프로젝트 지침을 확인하세요. 폴더에 CLAUDE.md와 AGENTS.md가 모두 있으면 Claude Code는 CLAUDE.md를 우선합니다. \n\nOpenCode는 AGENTS.md를 우선합니다."
+    },
+    "rev:opencode:v.good[0]": {
+      "h": "6b2956f61b22",
+      "t": "**작업마다 다른 모델을 지정할 수 있습니다.** 각 도우미는 자체 모델을 실행할 수 있지만, Claude Code는 게이트웨이를 통해 연결하지 않는 한 Claude 모델을 중심으로 작동합니다."
+    },
+    "rev:opencode:v.good[1]": {
+      "h": "c4cd19b94199",
+      "t": "**비용을 내지 않고 시작할 수 있습니다.** 무료 모델이 포함되어 있으며, 기존 ChatGPT Plus 또는 Pro 요금제에 연결할 수도 있습니다."
+    },
+    "rev:opencode:v.good[2]": {
+      "h": "30ea3c5f6de2",
+      "t": "**컴퓨터에서 모델을 실행할 수 있습니다.** 개발자들은 Ollama와 함께 OpenCode를 사용한다고 합니다. 한 개발자는 로컬 모델이 작업 도중 멈췄다고 했으니, 먼저 작은 변경 작업으로 시험해 보세요."
+    },
+    "rev:opencode:v.bad[0]": {
+      "h": "cc115a7c914d",
+      "t": "**권한 규칙이 다르게 작동합니다.** OpenCode에서는 마지막으로 일치하는 규칙이 적용됩니다. 파일 수정과 셸 명령을 모두 승인하려면 각각 별도의 규칙을 설정하세요."
+    },
+    "rev:opencode:v.bad[1]": {
+      "h": "84753b0e05e9",
+      "t": "**소형 서버에서는 문제가 생길 수 있습니다.** 사용자들은 CPU 사용량이 높고, 작은 서버가 실행 중 멈춘다고 합니다."
+    },
+    "rev:opencode:v.bad[2]": {
+      "h": "840feb2d47c3",
+      "t": "**밤새 작업하려면 설정이 더 필요합니다.** 예약 실행을 하려면 직접 관리하는 컴퓨터에서 OpenCode 서버를 계속 실행해야 합니다. 반면 Anthropic은 Claude Code의 클라우드 작업을 호스팅합니다."
+    },
+    "rev:opencode:choice": {
+      "h": "23c8f5e61967",
+      "t": "모델 제공업체를 선택할 수 있는 무료 오픈 소스 Claude Code 대안"
+    },
+    "rev:opencode:reason": {
+      "h": "75a990122ee2",
+      "t": "OpenCode는 호스팅 모델과 로컬 모델을 지원하며, **비용을 내기 전에 공개 프로젝트에서 무료 모델을 시험해 볼 수 있습니다**."
+    },
+    "rev:opencode:win.alt": {
+      "h": "2cd7c71c0190",
+      "t": "터미널에서 실행 중인 OpenCode. 추가된 줄은 녹색으로 표시되고, 테스트 5개가 통과했으며, 옆 패널에는 대화의 3%를 사용했다고 표시됩니다"
+    },
+    "rev:opencode:slides[0].alt": {
+      "h": "36e71bdcf016",
+      "t": "OpenCode 데스크톱 앱. 왼쪽에는 통과한 테스트와 요약이, 오른쪽에는 변경된 파일 2개가 표시됩니다"
+    },
+    "rev:opencode:headline": {
+      "h": "2eaa79dd19d5",
+      "t": "Claude Code와 비교하면 OpenCode는 어떤가요?"
+    },
+    "rev:opencode:body": {
+      "h": "4edf79bd039b",
+      "t": "**OpenCode 데스크톱 앱에서는 변경한 파일과 테스트 결과를 나란히 볼 수 있습니다.** Claude Code는 VS Code 안에서도 사용할 수 있으며, 새 테스트가 원래 함수 옆에 표시됩니다."
+    },
+    "rev:opencode:result": {
+      "h": "e3aac5e03aea",
+      "t": "OpenCode에서는 메시지 입력란 아래에 모델 이름이 표시됩니다. 요청을 보내기 전에 확인하세요."
+    },
+    "rev:opencode:snag": {
+      "h": "395b38d59c1d",
+      "t": "선택지가 많아지면 결정할 것도 늘어납니다. 처음으로 실제 작업을 맡기기 전에 모델을 고르고, 이용 약관을 읽고, 권한을 설정해야 합니다."
+    },
+    "rev:opencode:comparison": {
+      "h": "b499dfb1eb5f",
+      "t": "기능: OpenCode가 Claude Code를 대체할 수 있을까요?"
+    },
+    "rev:opencode:tradeoff": {
+      "h": "114a896212c6",
+      "t": "두 개발사 모두 프로젝트 지침, 권한, 스킬, 도우미 에이전트에 관한 문서를 제공합니다. **밤새 작업할 때 가장 큰 차이는 컴퓨터를 계속 켜 두는 사람이 누구냐는 점입니다.** Anthropic은 Claude Code의 클라우드 예약 작업을 호스팅합니다. \n\n데스크톱 예약 작업과 /loop를 사용하려면 컴퓨터를 켜 둬야 합니다. 프로젝트에 접근할 수 있도록 설정하면 OpenCode 서버는 다른 곳에서 실행할 수 있습니다."
+    },
+    "rev:opencode:takeaway": {
+      "h": "169cdc4ed403",
+      "t": "작업마다 다른 모델을 고르거나 로컬에서 모델을 실행하고 싶다면 **OpenCode로 전환하세요**. 공개 프로젝트에서 작은 변경 작업을 시험한 다음, 수정 내용을 확인하고 테스트를 실행해 보세요.  \n\n현재 Claude 설정을 그대로 쓰고 싶거나 컴퓨터가 꺼져 있을 때 Anthropic이 작업을 실행해 주길 원한다면 **Claude Code를 계속 사용하세요**."
+    },
+    "rev:opencode:activity": {
+      "h": "277c54d47c05",
+      "t": "**두 앱 모두 2025년 12월부터 2026년 11월까지 매달 번호가 붙은 버전을 출시했습니다**."
+    },
+    "rev:opencode:perf": {
+      "h": "2d3b8e9c1d68",
+      "t": "**OpenCode는 파일 40개를 읽고 수정하는 데 Claude Code나 Codex CLI보다 약 9초 더 걸렸습니다.** 세 앱의 검색 속도는 비슷했습니다. 이 비교에서는 미리 작성한 응답을 사용했으므로, 실제 모델의 추론 시간은 별도로 더해집니다."
+    },
+    "rev:opencode:method[0][0]": {
+      "h": "25f02d7c3f2d",
+      "t": "두 개발사의 문서와 OpenCode의 공개 코드를 바탕으로 기능을 확인했습니다. 등급은 어느 앱이 더 나은 코드를 작성하는지 평가하지 않습니다."
+    },
+    "rev:opencode:method[1][0]": {
+      "h": "01d5f1a5a698",
+      "t": "터미널에서 미리 작성한 작업 3개의 시간을 측정했습니다. AI 모델은 실행하지 않았습니다. 속도 등급에는 각 응답에 추가한 대기 시간이 포함되지 않습니다."
+    },
+    "rev:opencode:method[2][0]": {
+      "h": "59594645f548",
+      "t": "개발 항목은 지난 12개월 전체(2025년 12월부터 2026년 11월까지) 동안 날짜가 표시된 공개 버전을 출시한 달의 수를 셉니다."
+    },
+    "rev:opencode:method[3][0]": {
+      "h": "3932a1e6f862",
+      "t": "컴퓨터가 꺼져 있을 때 실행되는 예약 작업은 OpenCode에 0.5점을 줍니다. "
+    },
+    "rev:opencode:method[3][1]": {
+      "h": "55c11e24e911",
+      "t": "항상 켜져 있는 서버"
+    },
+    "rev:opencode:method[3][2]": {
+      "h": "1a56d327ae0b",
+      "t": "를 직접 실행해야 하기 때문입니다. OpenCode의 "
+    },
+    "rev:opencode:method[3][3]": {
+      "h": "a02ba163f3a0",
+      "t": "스케줄러"
+    },
+    "rev:opencode:method[3][4]": {
+      "h": "30ded064bcd0",
+      "t": "는 해당 컴퓨터에서 작업이 있는지 확인합니다. Anthropic은 Claude Code의 "
+    },
+    "rev:opencode:method[3][5]": {
+      "h": "6978d4cc6d37",
+      "t": "클라우드 예약 작업"
+    },
+    "rev:opencode:method[3][6]": {
+      "h": "cdb4ee2aea69",
+      "t": "을 호스팅합니다."
+    },
+    "rev:opencode:method[4][0]": {
+      "h": "f91bbb028ddb",
+      "t": "Anthropic은 Claude Code와 이 리뷰 초안을 작성한 Claude 모델을 개발합니다. OpenAI의 GPT가 리뷰를 수정했습니다. \n\nGoogle의 Gemini와 Meta의 Muse는 사용자 의견을 분류하는 데 도움을 줬습니다. OpenAI, Google, Meta는 코딩 도구도 개발합니다."
+    },
+    "rev:opencode:cred[0].text": {
+      "h": "3c9ec0c36f59",
+      "t": "이미지에는 서로 다른 프로젝트가 표시되어 있으며, 일부는 이전 모델로 만든 것입니다."
+    },
+    "rev:opencode:compat.heading": {
+      "h": "143475756ca3",
+      "t": "Claude Code 설정을 OpenCode에서도 사용할 수 있나요?"
+    },
+    "rev:opencode:compat.body": {
+      "h": "69c8ae47bf23",
+      "t": "OpenCode가 실제 프로젝트를 변경하도록 하기 전에 파일 수정과 명령에 대한 권한 규칙을 각각 설정하세요. 마지막으로 일치하는 규칙이 적용됩니다."
+    },
+    "rev:opencode:compat.evidence": {
+      "h": "4ea8976cfe6f",
+      "t": "OpenCode가 프로젝트 지침을 읽는 방식"
+    },
+    "rev:opencode:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져오는 항목"
+    },
+    "rev:opencode:compat.table.takeaway": {
+      "h": "74c04abcc480",
+      "t": "같은 폴더에 AGENTS.md가 없으면 OpenCode는 일반적으로 CLAUDE.md를 읽습니다. Claude Agent 모드로 로그인하면 CLAUDE.md를 전혀 읽지 않습니다."
+    },
+    "rev:opencode:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:opencode:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 동작"
+    },
+    "rev:opencode:compat.table.row[0].c[0]": {
+      "h": "3f083d0a0463",
+      "t": "문서에 설명되어 있으나 테스트하지 않음"
+    },
+    "rev:opencode:compat.table.row[0].c[1]": {
+      "h": "583f821d09b4",
+      "t": "OpenCode 안내서에 따르면 AGENTS.md가 같은 폴더에 없는 경우 CLAUDE.md를 읽고, .claude 폴더에서 스킬을 찾을 수 있습니다."
+    },
+    "rev:opencode:compat.table.row[1].c[0]": {
+      "h": "efc368feb67f",
+      "t": "Claude Code 설정은 건너뜀"
+    },
+    "rev:opencode:compat.table.row[1].c[1]": {
+      "h": "7726091eec09",
+      "t": "OpenCode 안내서에 따르면 Claude Agent는 로그인 후 Claude Code를 실행하지만, Claude Code 설정, CLAUDE.md, 훅, 스킬, 메모리, MCP 서버는 건너뜁니다."
+    },
+    "rev:opencode:compat.table.row[2].c[0]": {
+      "h": "1116ff3e6b61",
+      "t": "컴퓨터를 켜 둬야 함"
+    },
+    "rev:opencode:compat.table.row[2].c[1]": {
+      "h": "fbce9a23b626",
+      "t": "OpenCode 안내서에는 계속 켜져 있는 컴퓨터에서 서버를 실행하는 방법이 설명되어 있습니다. Anthropic은 Claude Code의 클라우드 작업을 대신 실행합니다."
+    },
+    "rev:opencode:story:models.heading": {
+      "h": "5ccd3fe20124",
+      "t": "OpenCode에서 모델을 선택할 수 있나요?"
+    },
+    "rev:opencode:story:models.b[0].t[0]": {
+      "h": "40fa97ea56f0",
+      "t": "**요금제 한도에 도달하면 모델을 바꿀 수 있습니다.** 한 개발자는 작업을 계속하기 위해 모델을 바꾸거나, 작업에 맞는 모델을 고릅니다. 코드를 보내기 전에 어떤 모델이 선택되어 있는지 확인하세요."
+    },
+    "rev:opencode:story:models.b[1].img[0].alt": {
+      "h": "a2ed153d654a",
+      "t": "현재 모델로 Claude Opus 5.5가 표시된 OpenCode 메시지 입력란"
+    },
+    "rev:opencode:story:models.b[2].t[0]": {
+      "h": "ff9461c7ba5d",
+      "t": "**작업마다 로컬 모델과 호스팅 모델을 함께 사용할 수 있습니다.** 개인정보 보호와 예산에 따라 선택하세요."
+    },
+    "rev:opencode:story:models.b[3].t[0]": {
+      "h": "478b7bd685b1",
+      "t": "**주의할 점은** 제공업체마다 약관이 다르다는 것입니다. 비공개 프로젝트에서 무료 모델을 사용하기 전에 코드가 어떻게 처리되는지 확인하세요."
+    },
+    "rev:opencode:story:models.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:opencode:story:models.credit[1]": {
+      "h": "5e63f1937bcc",
+      "t": "OpenCode에서 사용할 수 있는 모델"
+    },
+    "rev:opencode:story:models.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:models.credit[3]": {
+      "h": "79a71c2071f8",
+      "t": "Claude Code에서 사용할 수 있는 모델"
+    },
+    "rev:opencode:story:models.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:models.credit[5]": {
+      "h": "46bc7ba7e86a",
+      "t": "한 사용자의 로컬 설정"
+    },
+    "rev:opencode:story:models.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:models.credit[7]": {
+      "h": "5fa20bfe5798",
+      "t": "한 사람의 여러 계획"
+    },
+    "rev:opencode:story:models.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:models.credit[9]": {
+      "h": "07459456d98e",
+      "t": "한 개발자가 로컬 모델을 사용해 본 경험"
+    },
+    "rev:opencode:story:models.credit[10]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:models.credit[11]": {
+      "h": "bb5da23f0127",
+      "t": "OpenCode가 직접 보여 주는 화면"
+    },
+    "rev:opencode:story:models.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:opencode:story:several.heading": {
+      "h": "317c808f777a",
+      "t": "OpenCode로 여러 작업을 동시에 진행할 수 있나요?"
+    },
+    "rev:opencode:story:several.b[0].t[0]": {
+      "h": "0595da1aadf0",
+      "t": "**네, Claude Code에서도 가능하므로 전환할 이유는 되지 않습니다.** OpenCode 데스크톱 앱은 작업을 화면 한쪽에 목록으로 표시하거나 각각 탭으로 보여 줍니다. Claude Code 터미널 화면에서는 답변이 필요한 작업과 완료된 작업 등을 구분해 보여 주므로 여러 작업이 한꺼번에 끝날 때 편리합니다."
+    },
+    "rev:opencode:story:several.b[1].img[0].alt": {
+      "h": "a2009b18eb84",
+      "t": "OpenCode 데스크톱 앱 왼쪽에 작업 6개가 목록으로 표시되고 오른쪽에는 보도 자료 문구 요청이 표시된 화면"
+    },
+    "rev:opencode:story:several.b[1].img[1].alt": {
+      "h": "2ecbdb95dae4",
+      "t": "터미널에서 입력 대기, 진행 중, 완료로 구분해 표시된 Claude Code 작업 목록"
+    },
+    "rev:opencode:story:several.b[2].t[0]": {
+      "h": "f00437859cd5",
+      "t": "**휴대폰으로 작업 진행 상황을 확인할 수 있습니다.** 두 회사 모두 휴대폰 앱을 제공합니다."
+    },
+    "rev:opencode:story:several.b[3].t[0]": {
+      "h": "a0a95cb3058a",
+      "t": "**각 작업에 프로젝트 복사본을 하나씩 할당하세요.** 그러면 두 작업이 같은 파일을 수정하지 않습니다. 두 데스크톱 앱 모두 이를 지원합니다. Claude Code 터미널 화면에서는 Git 저장소에서 새 백그라운드 작업을 시작할 때 보통 복사본을 자동으로 만들어 줍니다."
+    },
+    "rev:opencode:story:several.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:opencode:story:several.credit[1]": {
+      "h": "22cc221ef1e3",
+      "t": "OpenCode 데스크톱 앱과 화면"
+    },
+    "rev:opencode:story:several.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:several.credit[3]": {
+      "h": "7cfaf538027c",
+      "t": "Claude Code 작업 목록과 화면"
+    },
+    "rev:opencode:story:several.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:several.credit[5]": {
+      "h": "258c6f07722e",
+      "t": "Claude Code 데스크톱 앱"
+    },
+    "rev:opencode:story:several.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:several.credit[7]": {
+      "h": "acd0317eca27",
+      "t": "모바일에서 사용하는 OpenCode"
+    },
+    "rev:opencode:story:several.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:several.credit[9]": {
+      "h": "de1a5b513b22",
+      "t": "모바일에서 사용하는 Claude Code"
+    },
+    "rev:opencode:story:several.credit[10]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:opencode:story:review.heading": {
+      "h": "bee64938d510",
+      "t": "변경 사항을 확인한 뒤 적용할 수 있나요?"
+    },
+    "rev:opencode:story:review.b[0].t[0]": {
+      "h": "2366e9d52eda",
+      "t": "네. 이 부분에서는 두 데스크톱 앱이 비슷합니다. 두 회사 모두 앱에서 채팅 옆에 변경된 파일을 표시하고, 특정 줄에 댓글을 달아 에이전트에게 수정하도록 할 수 있으며, 브라우저도 제공한다고 안내합니다. \n\n**두 앱 모두 실행 취소 기능에 제한이 있으므로** 큰 작업을 시작하기 전에 커밋하세요."
+    },
+    "rev:opencode:story:review.b[1].img[0].alt": {
+      "h": "814fb8bcc426",
+      "t": "OpenCode 터미널 앱에서 파일 변경 사항을 보여 주는 화면. 삭제된 줄은 빨간색, 추가된 줄은 초록색으로 표시되고 아래에 테스트 5개 통과가 표시됨"
+    },
+    "rev:opencode:story:review.b[1].img[1].alt": {
+      "h": "8704cfe5a79a",
+      "t": "Claude Code 데스크톱 앱에서 파일별 변경 사항을 보여 주는 화면. 삭제된 줄은 빨간색, 추가된 줄은 초록색으로 표시됨"
+    },
+    "rev:opencode:story:review.b[2].t[0]": {
+      "h": "51e4a0f44d74",
+      "t": "**변경 사항을 한 줄씩 확인할 수 있습니다.** OpenCode는 터미널에서 수정 내용 아래에 테스트 결과를 표시합니다. Claude Code 데스크톱 앱은 수정 내용을 파일별로 묶어 보여 줍니다."
+    },
+    "rev:opencode:story:review.b[3].t[0]": {
+      "h": "548c8b5b75ec",
+      "t": "**실행 취소 기능이 어디까지 적용되는지 확인하세요.** OpenCode는 Git이 필요하며, 무시된 파일과 2 MB가 넘는 새 파일은 제외한다고 안내합니다. Anthropic은 Claude Code가 셸 명령으로만 변경된 파일과 헬퍼 에이전트가 수정한 대부분의 내용을 놓친다고 안내합니다."
+    },
+    "rev:opencode:story:review.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:opencode:story:review.credit[1]": {
+      "h": "028a2feaf329",
+      "t": "OpenCode 데스크톱 앱"
+    },
+    "rev:opencode:story:review.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:review.credit[3]": {
+      "h": "258c6f07722e",
+      "t": "Claude Code 데스크톱 앱"
+    },
+    "rev:opencode:story:review.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:review.credit[5]": {
+      "h": "9b27d0109b7e",
+      "t": "OpenCode의 실행 취소 기능"
+    },
+    "rev:opencode:story:review.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:review.credit[7]": {
+      "h": "b120bbb47af2",
+      "t": "Claude Code의 실행 취소 기능"
+    },
+    "rev:opencode:story:review.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:review.credit[9]": {
+      "h": "bb5da23f0127",
+      "t": "OpenCode가 직접 보여 주는 화면"
+    },
+    "rev:opencode:story:review.credit[10]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:review.credit[11]": {
+      "h": "12e24fd410f1",
+      "t": "Claude Code가 직접 보여 주는 화면"
+    },
+    "rev:opencode:story:review.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:opencode:qa[0][0]": {
+      "h": "1423f72a6b16",
+      "t": "OpenCode는 정말 무료인가요?"
+    },
+    "rev:opencode:qa[0][1]": {
+      "h": "07cdeefa8d7e",
+      "t": "**앱은 무료이며 오픈 소스입니다.** 일부 모델도 무료입니다. OpenCode의 Go 요금제는 세금 별도로 월 $10입니다. \n\nClaude Pro에는 월 $20에 Claude Code가 포함되며, API 사용료는 별도로 청구됩니다."
+    },
+    "rev:opencode:qa[0][2]": {
+      "h": "ea77a4915db3",
+      "t": "OpenCode 요금제 및 가격"
+    },
+    "rev:opencode:qa[1][0]": {
+      "h": "ee1a692b5aca",
+      "t": "OpenCode에서 Claude 요금제를 사용할 수 있나요?"
+    },
+    "rev:opencode:qa[1][1]": {
+      "h": "9705f810bdd0",
+      "t": "**네, Claude Agent 모드에서 사용할 수 있습니다.** Claude Code에 로그인한 뒤 이용하세요. 내부적으로 Claude Code를 실행하지만 Claude Code 설정, CLAUDE.md, 훅, 스킬, 메모리, MCP 서버는 사용하지 않습니다."
+    },
+    "rev:opencode:qa[1][2]": {
+      "h": "18bdf2bf097a",
+      "t": "OpenCode의 Claude Agent"
+    },
+    "rev:opencode:qa[2][0]": {
+      "h": "b7675b7409b7",
+      "t": "OpenCode의 무료 모델은 어떤 점을 주의해야 하나요?"
+    },
+    "rev:opencode:qa[2][1]": {
+      "h": "bc69fdea763f",
+      "t": "**제공업체가 코드를 어떻게 사용하는지 확인하세요.** OpenCode는 보낸 내용을 모델 개선에 사용할 수 있는 모델을 안내합니다. 비공개 작업물을 공유하기 전에 선택한 모델의 약관을 확인하세요."
+    },
+    "rev:opencode:qa[2][2]": {
+      "h": "00f8d2cca42b",
+      "t": "OpenCode 모델별 개인정보 보호"
+    },
+    "rev:opencode:qa[3][0]": {
+      "h": "6f5ec9a00d17",
+      "t": "OpenCode를 VS Code에서 사용할 수 있나요?"
+    },
+    "rev:opencode:qa[3][1]": {
+      "h": "01e443030c72",
+      "t": "OpenCode 확장 프로그램 설명에 따르면 VS Code용 채팅 패널을 제공합니다. 베타 버전이므로 전환하기 전에 작업 방식에 맞게 지원되는지 확인하세요."
+    },
+    "rev:opencode:qa[3][2]": {
+      "h": "bb37199e4982",
+      "t": "VS Code용 OpenCode 채팅 패널"
+    },
+    "rev:opencode:qa[4][0]": {
+      "h": "e93105385f7c",
+      "t": "노트북을 닫은 채 밤새 작업을 실행할 수 있나요?"
+    },
+    "rev:opencode:qa[4][1]": {
+      "h": "09a75e8409d8",
+      "t": "**다른 컴퓨터가 켜져 있다면 가능합니다.** 프로젝트에 접근할 수 있는 다른 컴퓨터에서 OpenCode 독립형 서버를 실행하고 /automation으로 반복 작업을 관리하세요."
+    },
+    "rev:opencode:qa[4][2]": {
+      "h": "058c7e8ff5dd",
+      "t": "OpenCode 독립형 서버"
+    },
+    "orig:claude-code:plans": {
+      "h": "97cec41bb633",
+      "t": "Claude Code는 월 $20 또는 연 $200인 Claude Pro와 $100 및 $200 요금제에 포함됩니다. API 계정은 사용량에 따라 요금을 냅니다. 2026년 12월 확인."
+    },
+    "orig:claude-code:guideLink": {
+      "h": "ae756f08eeef",
+      "t": "Claude Code 대안 보기"
+    },
+    "orig:claude-code:slides[0].alt": {
+      "h": "ee6e11ac2cda",
+      "t": "가운데에는 TypeScript 파일이 열려 있고, 오른쪽 Claude Code 대화창에는 테스트 파일이 작성되어 있습니다"
+    },
+    "orig:claude-code:slides[1].alt": {
+      "h": "0d598f781cf4",
+      "t": "터미널의 Claude Code에서 세션 하나는 입력을 기다리고, 하나는 작업 중이며, 두 개는 완료되었습니다"
+    },
+    "orig:claude-code:ch[0].fit": {
+      "h": "9d248eeb598a",
+      "t": "터미널에서 Google 모델을 사용해 작업할 때"
+    },
+    "orig:claude-code:perf.summary": {
+      "h": "65570e41819f",
+      "t": "Claude Code와 Codex CLI는 막상막하였습니다. 두 앱 모두 200개 파일을 읽을 때 OpenCode보다 약 19초 빨랐지만, 검색 속도는 세 앱이 비슷했습니다. 스크립트로 작성된 응답에는 AI 모델이 생각하는 시간이 포함되지 않습니다."
+    },
+    "orig:claude-code:perf.scope": {
+      "h": "5894715ae997",
+      "t": "세 가지 스크립트 터미널 작업에서 앱 자체가 걸린 시간입니다. 작업마다 세 번씩 실행했습니다. AI 모델은 실행하지 않았습니다."
+    },
+    "orig:claude-code:perf.method": {
+      "h": "b2ccb821d580",
+      "t": "2026년 12월 25일, macOS 26.6.2를 실행하는 M4 칩, 10코어, 16 GB 메모리의 동일한 Mac mini에서 Codex CLI 0.180.0, Claude Code 2.1.355, OpenCode 2.6.7을 차례로 터미널에서 실행했습니다. 앱마다 세 번씩 실행했고, 제외한 결과는 없습니다. 각 앱은 VS Code의 TypeScript 파일 40개를 전부 읽고, 각 파일의 저작권 문구 한 줄에 “and contributors”를 추가한 다음, git diff --stat을 실행해 변경 사항을 요약했습니다. 추가 작업 두 가지에서는 각 앱이 VS Code의 다른 파일 200개를 한 번에 하나씩 전부 읽고, Git 소스 코드에서 동일한 문구 100개를 20개씩 다섯 묶음으로 검색했습니다. 검색 결과는 예상 일치 항목 1,066개와 비교해 확인했습니다. 이 묶음은 일반적인 코딩 요청보다 큽니다. 매번 새 프로필과 프로젝트 사본을 사용했습니다. Return 키를 누른 순간부터 마지막 응답이 끝날 때까지 시간을 쟀습니다. 같은 Mac의 서버가 스크립트로 작성된 응답을 보냈습니다. 앱이 해당 응답을 기다린 시간은 측정 시간에서 뺐습니다. 매번 새 프로필로 시작했기 때문에 Claude Code의 플러그인 목록 자동 다운로드를 껐습니다. 모든 앱에서 1초 미만으로 걸리는 작업은 제외합니다. 가장 빠른 앱과 차이가 0.1초 이내인 앱은 만점을 받고, 그보다 더 기다린 시간만 추가 시간으로 계산합니다."
+    },
+    "orig:claude-code:perf.limits": {
+      "h": "ad81603d335f",
+      "t": "앱을 시작하거나 프롬프트를 입력하는 시간은 측정하지 않았습니다. 실제 AI 모델을 사용하면 응답을 기다리는 시간도 듭니다. 실제 코딩 작업에서 얼마나 시간을 절약할 수 있는지는 측정하지 않았습니다. 이 테스트로는 모델 응답의 속도나 품질을 알 수 없습니다. Codex CLI는 나머지 두 앱 다음에 측정했고, 세 앱의 등급을 다시 계산했습니다. 그 결과 Claude Code의 등급은 100에서 99로 내려갔습니다."
+    },
+    "orig:claude-code:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행 결과"
+    },
+    "orig:claude-code:st:opencode-review.heading": {
+      "h": "a0fb374d4194",
+      "t": "대규모 편집에서 변경 사항을 모두 되돌릴 수 있나요?"
+    },
+    "orig:claude-code:st:opencode-review.body": {
+      "h": "e4e044560c2c",
+      "t": "**대규모 편집을 넘기기 전에 커밋하세요.** OpenCode는 되돌리기에 Git이 필요하며, 무시된 파일과 2 MB가 넘는 새 파일은 제외한다고 안내합니다. Anthropic은 Claude Code가 셸 명령으로만 이루어진 변경 사항과 보조 에이전트의 편집 대부분을 놓칠 수 있다고 안내합니다."
+    },
+    "orig:claude-code:st:opencode-review.img[0].alt": {
+      "h": "814fb8bcc426",
+      "t": "OpenCode 터미널 앱의 파일 변경 사항입니다. 삭제된 줄은 빨간색, 추가된 줄은 초록색으로 표시되고, 아래에는 통과한 테스트 다섯 개가 있습니다"
+    },
+    "orig:claude-code:st:opencode-review.img[1].alt": {
+      "h": "8704cfe5a79a",
+      "t": "Claude Code 데스크톱 앱에서 파일별로 변경 사항을 보여 줍니다. 삭제된 줄은 빨간색, 추가된 줄은 초록색으로 표시됩니다"
+    },
+    "orig:claude-code:st:opencode-review.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "orig:claude-code:st:opencode-review.credit[1]": {
+      "h": "028a2feaf329",
+      "t": "OpenCode 데스크톱 앱"
+    },
+    "orig:claude-code:st:opencode-review.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[3]": {
+      "h": "258c6f07722e",
+      "t": "Claude Code 데스크톱 앱"
+    },
+    "orig:claude-code:st:opencode-review.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[5]": {
+      "h": "9b27d0109b7e",
+      "t": "OpenCode에서 되돌리기가 작동하는 방식"
+    },
+    "orig:claude-code:st:opencode-review.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[7]": {
+      "h": "b120bbb47af2",
+      "t": "Claude Code에서 되돌리기가 작동하는 방식"
+    },
+    "orig:claude-code:st:opencode-review.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[9]": {
+      "h": "bb5da23f0127",
+      "t": "OpenCode 제공 이미지"
+    },
+    "orig:claude-code:st:opencode-review.credit[10]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[11]": {
+      "h": "12e24fd410f1",
+      "t": "Claude Code 제공 이미지"
+    },
+    "orig:claude-code:st:opencode-review.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "hl:opencode[0].text": {
+      "h": "7e4c9a4bf4d4",
+      "t": "llama.cpp에서 실행되는 로컬 Qwen 3.6 또는 GLM 4.7 모델과 함께 opencode를 사용하고 있는데, 다양한 코딩과 코드 분석 작업에 매우 만족하고 있습니다."
+    },
+    "hl:opencode[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[1].text": {
+      "h": "2a32ed584c4b",
+      "t": "OpenCode 무료 모델만 사용하고, OpenAi나 Anthropic에서 가끔 20$ 구독을 합니다. 그걸로 완성되어 작동하는 제품을 만들 수 있습니다."
+    },
+    "hl:opencode[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[2].text": {
+      "h": "19cd7d8ea04b",
+      "t": "API를 사용할 때 OpenCode를 쓰곤 했는데, 해결되지 않은 문제가 너무 많고 우회해야 하는 이상한 문제도 너무 많아서 지쳐 Oh my Pi로 바꿨습니다."
+    },
+    "hl:opencode[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[3].text": {
+      "h": "2618a4cab086",
+      "t": "지난번 OpenCode를 써 봤을 때는 작은 VPS에서 실행했는데, 시작하자마자 OpenCode가 RAM을 2GB 넘게 사용하려고 하자 응답이 멈췄습니다."
+    },
+    "hl:opencode[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:reviews/opencode:Claude Code:Compatibility.s": {
+      "h": "5883fa868369",
+      "t": "두 앱 모두 코드에 직접 작업합니다. 지침, 이전 세션, 설정이 얼마나 잘 이어지는지는 테스트하지 않았습니다."
+    },
+    "gr:reviews/opencode:Claude Code:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/opencode:OpenCode:Compatibility.s": {
+      "h": "5883fa868369",
+      "t": "두 앱 모두 코드에 직접 작업합니다. 지침, 이전 세션, 설정이 얼마나 잘 이어지는지는 테스트하지 않았습니다."
+    },
+    "gr:reviews/opencode:OpenCode:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    }
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "units": {
+    "rev:openslide:title": {
+      "h": "50a9bd47b89c",
+      "t": "Open Slide レビュー：2027年にPowerPointの代わりになる？"
+    },
+    "rev:openslide:desc": {
+      "h": "6b440dc88cfa",
+      "t": "Open Slideでは、Agent-Nativeで手作業するか、ターミナルでClaude CodeやCodexを使って、新しいワイド画面向けスライドを作成できます。既存のPowerPoint（.pptx）ファイルは読み込めません。"
+    },
+    "rev:openslide:edition": {
+      "h": "0f362384e0c5",
+      "t": "2026年12月 · Open Slide 2.6.0"
+    },
+    "rev:openslide:v.intro": {
+      "h": "3dc2f685567e",
+      "t": "Open Slideは新しいワイド画面向けのプレゼン用です。まずエディションを選ぶ必要があります。**ドキュメントによると、ターミナル版ではClaude CodeまたはCodexのログイン情報を使ってスライドの下書きを作成します。Agent-Native版は手作業で編集するためのもので、エージェントパネルはありません。** Open Slide 2.6.0のソースコードにはPowerPointインポーターが見つからなかったため、古いプレゼンの修正にはPowerPointを使いましょう。"
+    },
+    "rev:openslide:v.good[0]": {
+      "h": "6a84707135b5",
+      "t": "**使い慣れたコーディングエージェントで、まとめて修正できます。** Open Slideのドキュメントによると、ターミナル版ではメモをピン留めし、Claude CodeやCodexにまとめて対応させることができます。"
+    },
+    "rev:openslide:v.good[1]": {
+      "h": "afc163fe6ea0",
+      "t": "**Agent-Native版では手作業で編集できます。** ソースコードには、テキストボックスや図形、新しいスライドを追加するツールが含まれています。"
+    },
+    "rev:openslide:v.good[2]": {
+      "h": "95191bf3b1fe",
+      "t": "**プレゼンを見る人はOpen Slideを使う必要がありません。** 単体で表示できるウェブページかPDFに書き出せます。PDFはSafariでは作れないため、Chromeで作成してください。"
+    },
+    "rev:openslide:v.bad[0]": {
+      "h": "d43b9016d5fd",
+      "t": "**既存のPowerPointプレゼンは読み込めません。** Open Slide 2.6.0のソースコードにはPowerPointインポーターが見つからず、ワイド画面向けのスライドしか作成できません。"
+    },
+    "rev:openslide:v.bad[1]": {
+      "h": "1339409ce469",
+      "t": "**Open Slide 2.6.0のターミナル版では、新しい要素を手作業で追加できません。** 新しいテキストボックスや図形、空白のスライドを追加するにはエージェントが必要です。ただし、既存のスライドを複製して編集することはできます。"
+    },
+    "rev:openslide:v.bad[2]": {
+      "h": "1a22d395aa15",
+      "t": "**PowerPointへの書き出しには注意点があります。** リリースノートには編集可能なPPTXへの書き出しが記載されていますが、アニメーションが失われたというユーザーが2人、表の編集が難しいというユーザーが1人います。"
+    },
+    "rev:openslide:v.bad[3]": {
+      "h": "f3f81324cd36",
+      "t": "**エージェント版ではターミナルを開いたままにする必要があります。** ターミナル版のインストールと実行にはNode.jsと起動中のターミナルセッションが必要です。Agent-Native版はエージェントパネルなしで、ローカルで編集できます。"
+    },
+    "rev:openslide:choice": {
+      "h": "7d3b35f3ae43",
+      "t": "Agent-Nativeで手作業編集、ターミナルでAIによる下書きができる無料のスライド作成アプリ"
+    },
+    "rev:openslide:reason": {
+      "h": "20982bd3dd60",
+      "t": "新しいワイド画面向けプレゼン用です。Agent-Native版はローカルで手作業編集でき、ターミナル版はClaude CodeまたはCodexと連携します。"
+    },
+    "rev:openslide:headline": {
+      "h": "470b94cca218",
+      "t": "Open Slideでプレゼンを始めるには？"
+    },
+    "rev:openslide:body": {
+      "h": "ecc205c2c6ed",
+      "t": "**2つのエディションでは始め方が異なります。** ターミナル版はClaude CodeまたはCodexと連携してブラウザー上でスライドの下書きを作成します。Agent-Native版はサンプルのプレゼンと手作業用のツールを備え、ローカルで開きます。"
+    },
+    "rev:openslide:result": {
+      "h": "e9b68e959122",
+      "t": "ターミナル版はブラウザー上で動作し、プレゼンはパソコン内のフォルダに保存されます。"
+    },
+    "rev:openslide:snag": {
+      "h": "3785466cffa0",
+      "t": "エージェントパネル付きのバージョンを使うには、Node.jsをインストールし、作業中はターミナルウィンドウを開いたままにしてください。"
+    },
+    "rev:openslide:comparison": {
+      "h": "bcf5124bf28a",
+      "t": "機能：Open SlideはPowerPointの代わりになる？"
+    },
+    "rev:openslide:tradeoff": {
+      "h": "c5f96fb6fd7b",
+      "t": "Open Slideのドキュメントには、新しいプレゼン向けの画面切り替え効果と発表者ビューについて記載されています。**ただし、既存のプレゼンを修正するためのPowerPointインポーターは見つかりませんでした。** ターミナル版では、コメントはチームで確認するためのスレッドではなく、エージェントへの指示として使います。"
+    },
+    "rev:openslide:takeaway": {
+      "h": "102e0b66e107",
+      "t": "サンプルのプレゼンから始めて自分で変更するなら、**Agent-Native版を選びましょう**。Claude CodeまたはCodexに最初の下書きを作らせるなら、**ターミナル版を選びましょう**。作業の大半がPPTXファイルから始まるなら、PowerPointを使い続けてください。"
+    },
+    "rev:openslide:feedback": {
+      "h": "16c5757702c5",
+      "t": "Open Slideの評価は、機能、互換性、開発状況を対象としています。機能の評価では、制限がある作業やModが必要な作業にも部分点を付けています。スライドのスキップと配布資料の印刷用Modは、Agent-Native版で動作します。Open Slide 2.6.0のソースコードにPowerPointインポーターは見つかりませんでした。Agent-Native版でPowerPointファイルを1つ読み込んでみました。また、Agent-Native版のローカルビルドで、自作のサンプルスライドにコメントを1つピン留めしました。このバージョンに関するその他の詳細は、ソースコードに基づいています。ほかの機能は、開発元のドキュメントとOpen Slideのコードで確認しました。エージェントにスライドを書かせていないため、その機能についての説明はOpen Slideのドキュメントとユーザーの声に基づいています。開発状況の評価では、リリースから12か月に満たない新しいアプリの場合は最初の通年の月から、それ以外は直近の12か月のうち日付入りのリリースがあった月数を数えています。引用は、問題が起きたときにユーザーが投稿するOpen Slideの公開課題一覧から集めたもので、評価には影響しません。"
+    },
+    "rev:openslide:method[0][0]": {
+      "h": "1f178504ca86",
+      "t": "PowerPointは自社形式の基準となるため、個別にはテストしていません。総合評価では満点として扱っています。"
+    },
+    "rev:openslide:method[1][0]": {
+      "h": "89b8ea548bc2",
+      "t": "2026年12月23日に、PowerPoint for Mac 16.118でマクロ、フォント変更、配布資料の印刷を試しました。12月24日には、画像とグラフを追加しました。GoogleのPowerPointとの比較情報によると、SharePointまたはOneDrive上で複数人が一緒にプレゼンを編集できます。こちらでは実際に試していません。"
+    },
+    "rev:openslide:method[2][0]": {
+      "h": "21beabc8319f",
+      "t": "Open SlideにPowerPointファイルを読み込む方法は見つからなかったため、互換性は0点、総合評価はDとしました。反対に、Open Slide 2.6.0のAgent-Native版からテキストだけのスライド3枚を書き出し、Chromeで開いて、PowerPoint for Mac 16.118でテキストの順序と改行を確認しました。画像だけの書き出しはテストしていません。"
+    },
+    "rev:openslide:method[3][0]": {
+      "h": "d122444353f7",
+      "t": "Homebrewの一覧では、確認した12か月すべてでPowerPoint for Macの新しいバージョンが公開されていました。"
+    },
+    "rev:openslide:cred[0].text": {
+      "h": "71ad4aae471b",
+      "t": "エージェントパネルの画像：以前のバージョンのOpen Slide。"
+    },
+    "rev:openslide:compat.heading": {
+      "h": "6b125f9e5192",
+      "t": "以前作ったプレゼンをOpen Slideに取り込める？"
+    },
+    "rev:openslide:compat.body": {
+      "h": "e750c0634c22",
+      "t": "PowerPointなしで完成したプレゼンを共有する場合、Open Slideの書き出しガイドでは、小さなウェブページを作る方法か、ChromeからPDFとして保存する方法が紹介されています（SafariではPDFを作成できません）。"
+    },
+    "rev:openslide:compat.evidence": {
+      "h": "a843832c4bfe",
+      "t": "Open Slideがプレゼンを読み込む仕組み"
+    },
+    "rev:openslide:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "用意するもの"
+    },
+    "rev:openslide:compat.table.takeaway": {
+      "h": "dbda20773ed7",
+      "t": "既存のプレゼンの修正にはPowerPointを使いましょう。新しいOpen SlideのプレゼンをPPTXで送る場合は、書き出した表とアニメーションを確認してください。"
+    },
+    "rev:openslide:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:openslide:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "知っておきたいこと"
+    },
+    "rev:openslide:compat.table.row[0].c[0]": {
+      "h": "2c7cd0d9c0e1",
+      "t": "インポーターは見つからず"
+    },
+    "rev:openslide:compat.table.row[0].c[1]": {
+      "h": "2f8f43ad37a8",
+      "t": "既存のスライドは作り直す必要があります。Agent-Native版にPowerPointファイルを1つドラッグすると、スライドは追加されず、コピーがダウンロードされました。Open Slide 2.6.0のソースコードにもインポーターは見つかりませんでした。"
+    },
+    "rev:openslide:compat.table.row[1].c[0]": {
+      "h": "4bcb4c0bc1a4",
+      "t": "確認したのはテキストのみ"
+    },
+    "rev:openslide:compat.table.row[1].c[1]": {
+      "h": "6c0ecbe5e58d",
+      "t": "スライド3枚の書き出しファイルをPowerPoint for Macで開きました。9個のテキストボックスは編集できました。複雑なレイアウトや表、アニメーションについては、これだけではほとんど分かりません。"
+    },
+    "rev:openslide:story:agent.heading": {
+      "h": "30bb2b0d3bce",
+      "t": "デザインをどこまでAIに任せられる？"
+    },
+    "rev:openslide:story:agent.body": {
+      "h": "0d187d35b032",
+      "t": "**ターミナル版ではプレゼンの下書きを作れますが、レイアウトは自分で確認する必要があります。** 表紙をもう少し温かみのある印象にするなど、普段の言葉でデザイン変更を依頼できます。ここに掲載した以前のバージョンの画像では、Claude Codeがその依頼に対応しています。Agent-Native版にはエージェントパネルがありません。\n\nOpen Slideのガイドによると、Claude CodeまたはCodexのログイン情報を使ってプレゼンの下書きを作成し、修正を進められます。生成されるスライドの評価はしていません。特にエージェントがブラウザーでレイアウトを確認できない場合は、テキストが収まっているか確認してください。"
+    },
+    "rev:openslide:story:agent.img[0].alt": {
+      "h": "92b2ce864315",
+      "t": "Open Slideのエージェントパネル。表紙をもっと温かみのある印象にする依頼にClaude Codeが対応しています"
+    },
+    "rev:openslide:story:agent.credit[0]": {
+      "h": "216317a2a829",
+      "t": "Open Slideのエージェントの仕組み"
+    },
+    "rev:openslide:story:agent.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:openslide:story:agent.credit[2]": {
+      "h": "153f2b08e66b",
+      "t": "エージェントによるスライドの確認方法"
+    },
+    "rev:openslide:story:pin-a-comment.heading": {
+      "h": "7e34ea173d54",
+      "t": "Open Slideは、みんなでプレゼンを確認するのに向いている？"
+    },
+    "rev:openslide:story:pin-a-comment.body": {
+      "h": "20f8bb3b9be0",
+      "t": "**一緒に編集するより、順番に作業する使い方に向いています。** Agent-Native版のOpen Slide 2.6.0をローカルでビルドして試したところ、タイトルに「集合場所が抜けている」といったメモをピン留めできました。修正が必要な文言のそばに依頼を残せます。\n\nAgent-Native版では、コメントはパソコン内に保存されます。同じプレゼンを複数人で同時に編集するチームには、Google Slidesのほうが適しています。Open Slideのターミナル版では、コーディングエージェントにまとめて修正を指示するためにコメントを使えます。"
+    },
+    "rev:openslide:story:pin-a-comment.img[0].alt": {
+      "h": "7547d97f1714",
+      "t": "Open Slideの「Coast walk」スライドのタイトルにピン留めした「集合場所を追加」というコメント"
+    },
+    "rev:openslide:story:pin-a-comment.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "rev:openslide:story:speaker-notes.heading": {
+      "h": "d4dbe3640e0a",
+      "t": "Open Slideはプレゼンに使いやすい？"
+    },
+    "rev:openslide:story:speaker-notes.b[0].t[0]": {
+      "h": "84230c2a6ca5",
+      "t": "**発表者ノートを見ながら話すプレゼンに向いています。** 発売日をノートに記載しておけば、聞き手にはすっきりした表紙だけを見せられます。あとでプレゼンを共有するなら、発表者がいなくても読めるように、日付をスライドにも記載してください。"
+    },
+    "rev:openslide:story:speaker-notes.b[1].t[0]": {
+      "h": "a709fcc298b7",
+      "t": "ビデオ通話の前にリハーサルをしましょう。全画面表示を終了するとプレゼンが終わってしまうという発表者の報告があり、ウィンドウ内で発表者モードを使うことを勧めています。"
+    },
+    "rev:openslide:story:speaker-notes.credit[0]": {
+      "h": "9dcdafe8fa18",
+      "t": "発表者からの報告"
+    },
+    "rev:openslide:story:speaker-notes.clip.alt": {
+      "h": "58423fb03528",
+      "t": "組み込みの「Product Launch Brief」サンプルプレゼンを開いたOpen Slide。「Notes」バーを開くとスライド1の発表者ノートが表示され、末尾に「Ship Feb 18.」を追加し、その追加分を削除してから「Notes」パネルを閉じます。"
+    },
+    "rev:openslide:story:share-the-deck.heading": {
+      "h": "2fa5aee6cb30",
+      "t": "完成したプレゼンをほかの人に渡せる？"
+    },
+    "rev:openslide:story:share-the-deck.b[0].t[0]": {
+      "h": "cce50b588311",
+      "t": "**見るだけなら渡せます。** Open Slideの書き出しガイドでは、小さなウェブページまたはPDFを作る方法が紹介されているため、見る人はアプリを使う必要がありません。SafariではPDFを作成できないため、Chromeで作成してください。"
+    },
+    "rev:openslide:story:share-the-deck.b[1].t[0]": {
+      "h": "97230de27e01",
+      "t": "**PowerPointで編集してもらう場合は注意してください。** シンプルなテキストスライドはPowerPointで開けました。表やアニメーションは確認していません。アニメーションが失われたというユーザーが2人、表の編集が難しいというユーザーが1人います。クライアントがPPTXを必要としているなら、PowerPointでプレゼンを作成してください。"
+    },
+    "rev:openslide:qa[0][0]": {
+      "h": "f3e9b810e3f7",
+      "t": "編集可能なPowerPointスライドを書き出せる？"
+    },
+    "rev:openslide:qa[0][1]": {
+      "h": "a80b307fac31",
+      "t": "**テキストなら書き出せます。** 3枚のスライドを書き出したところ、9個のテキストボックスが編集可能でした。送る前に、表とアニメーションを確認してください。アニメーションが失われたというユーザーが2人、表の編集が難しいというユーザーが1人います。"
+    },
+    "rev:openslide:qa[0][2]": {
+      "h": "b4533821b7d8",
+      "t": "Open SlideのPowerPoint書き出し"
+    },
+    "rev:openslide:qa[1][0]": {
+      "h": "c91506c3a2e3",
+      "t": "ビデオ通話でプレゼンできる？"
+    },
+    "rev:openslide:qa[1][1]": {
+      "h": "024191ff9c27",
+      "t": "**事前にリハーサルしましょう。** 全画面表示を終了するとプレゼンが終わるという発表者の報告があります。ウィンドウ内で発表者モードを開始することを勧めています。"
+    },
+    "rev:openslide:qa[1][2]": {
+      "h": "9dcdafe8fa18",
+      "t": "プレゼンターの報告"
+    },
+    "rev:openslide:qa[2][0]": {
+      "h": "b49808f54dce",
+      "t": "Open Slide を使うには、プログラミングの知識が必要ですか？"
+    },
+    "rev:openslide:qa[2][1]": {
+      "h": "963c5e3909d7",
+      "t": "**いいえ。** ターミナル版では、エージェントが自然な言葉で書いた指示をもとにスライドを作成します。スライドのテキストは直接編集できます。"
+    },
+    "rev:openslide:qa[2][2]": {
+      "h": "eaeb8de864a7",
+      "t": "Open Slide の始め方"
+    },
+    "rev:openslide:qa[3][0]": {
+      "h": "ab4cb29196f8",
+      "t": "AI を使わずに Open Slide を使えますか？"
+    },
+    "rev:openslide:qa[3][1]": {
+      "h": "792c10bd85b1",
+      "t": "**はい。** ターミナル版では既存のスライドを複製して編集できます。Agent-Native 版には、ページやテキスト、図形を追加する手動ツールが用意されています。"
+    },
+    "rev:openslide:qa[3][2]": {
+      "h": "866146a28cac",
+      "t": "Open Slide の機能"
+    },
+    "rev:openslide:qa[4][0]": {
+      "h": "03e9132208be",
+      "t": "ターミナルを使わずに Open Slide アプリを使えますか？"
+    },
+    "rev:openslide:qa[4][1]": {
+      "h": "4ff96507b703",
+      "t": "**はい。** Agent-Native 版は、サンプルのスライドデッキ、手動編集機能、コメントスレッドを備え、エージェントパネルなしでローカルに開きます。"
+    },
+    "rev:openslide:qa[4][2]": {
+      "h": "02da13d7fd2f",
+      "t": "Agent-Native 版の使い方"
+    },
+    "rev:openslide:qa[5][0]": {
+      "h": "10661b8e3939",
+      "t": "Open Slide のスライドデッキをウェブページとして共有できますか？"
+    },
+    "rev:openslide:qa[5][1]": {
+      "h": "5875fe00612f",
+      "t": "**はい。** 一般的なウェブホストに置ける小さなウェブサイトを作成できます。また、PDF に書き出すこともできます。PDF の作成には Safari ではなく Chrome をお使いください。"
+    },
+    "rev:openslide:qa[5][2]": {
+      "h": "df9e0051ef43",
+      "t": "Open Slide の書き出しについて"
+    },
+    "rev:openslide:rep:fb[0].love": {
+      "h": "bcd3c91d6236",
+      "t": "表の編集は難しいものの、**書き出したスライドの見た目**を気に入っているユーザーがいます。"
+    },
+    "rev:openslide:rep:fb[0].miss": {
+      "h": "f0aaa3e7553f",
+      "t": "ユーザーは、**表やアニメーションを保持した PowerPoint 書き出し**と、ビデオ通話でより安定した操作を求めています。引用した報告は、問題が起きたときにユーザーが投稿する Open Slide の公開 issue 一覧から引用しています。"
+    },
+    "rev:openslide:rep:fb[0].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "こんにちは。素晴らしいスライドフレームワークをありがとうございます。"
+    },
+    "rev:openslide:rep:fb[0].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "rev:openslide:rep:fb[0].q[1].text": {
+      "h": "e21e7cbe98aa",
+      "t": "現在の書き出しは見た目には問題ありませんが、.pptx を作成した後に表を編集しにくくなります"
+    },
+    "rev:openslide:rep:fb[0].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "rev:openslide:rep:fb[0].q[2].text": {
+      "h": "831432535b50",
+      "t": "PPTX をダウンロードすると、何も残りません"
+    },
+    "rev:openslide:rep:fb[0].q[2].source": {
+      "h": "059b5760536b",
+      "t": "GitHub、2026年、画面切り替えとアニメーションについて"
+    },
+    "rev:openslide:note:editable-pptx-files": {
+      "h": "7bc36b2a03d8",
+      "t": "Open Slide 2.6.0 のソースコードに PowerPoint のインポーターは見つかりませんでした。一方、リリースノートには編集可能な PowerPoint 書き出しについて記載されています。"
+    },
+    "rev:openslide:note:live-editing": {
+      "h": "7333c09c708b",
+      "t": "Open Slide では、ファイルを交代で編集します。"
+    },
+    "rev:openslide:note:macro-decks": {
+      "h": "8ebfaedb012d",
+      "t": "Open Slide 2.6.0 のソースコードに PowerPoint のインポーターは見つかりませんでした。"
+    },
+    "rev:openslide:note:slide-layouts": {
+      "h": "bfc290c2f639",
+      "t": "Open Slide では、プレースホルダー付きのレイアウトではなくテーマを使います。"
+    },
+    "rev:openslide:note:presenter-view": {
+      "h": "27b1d2067dca",
+      "t": "Open Slide のプレゼンタービューにはスピーカーノートがあります。"
+    },
+    "rev:openslide:note:pdf-export": {
+      "h": "8e3422bd529c",
+      "t": "Open Slide では Safari から PDF を書き出せません。"
+    },
+    "rev:openslide:note:hidden-slides": {
+      "h": "0f577f96ba3b",
+      "t": "Skip slides Mod を使うと、Open Slide で短縮版のプレゼンを作れます。Agent-Native 版向けです。"
+    },
+    "rev:openslide:note:print-handouts": {
+      "h": "a2f5eb47aaef",
+      "t": "Print handouts Mod を使うと、メモを書き込めるスペース付きのページを追加できます。Agent-Native 版向けです。"
+    },
+    "rev:openslide:note:slide-comments": {
+      "h": "0d6a9cb29dfc",
+      "t": "ターミナル版では、コメントはエージェントへの指示です。Agent-Native 版のコードには、返信付きのローカルコメント機能が示されています。"
+    },
+    "rev:openslide:note:slide-transitions": {
+      "h": "37d9277aacfa",
+      "t": "Open Slide の画面切り替え効果は、PowerPoint に書き出すと引き継がれません。"
+    },
+    "rev:openslide:note:font-replacement": {
+      "h": "174bb0b9effd",
+      "t": "Open Slide の「Design」パネルでは、共有用に作成されたスライドのフォントを変更できます。"
+    },
+    "orig:powerpoint:plans": {
+      "h": "c9eac3d3ed07",
+      "t": "Microsoft 365 Personal にはデスクトップ版 PowerPoint が含まれており、料金は月額 $9.99 または年額 $99.99 です。ウェブ版 PowerPoint は無料です。2026年12月確認。"
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "PowerPoint の代替アプリを比較"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "上部にリボン、左側にサムネイルが表示された PowerPoint for Mac で開いた、NASA の銀河スライド"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "上部にリボン、左側にサムネイル、下部にノートが表示された PowerPoint for Mac の、NASA の講演で使われた銀河スライド。"
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "PowerPoint for Mac に表示された NASA の講演の表紙。"
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "PowerPoint for Mac で選択された銀河スライドのタイトルと、リボンに表示されたフォント。"
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "PowerPoint for Mac でグリッド表示された NASA のスライドデッキ全31枚。"
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "PowerPoint for Mac の「Transitions」タブで、銀河スライドに「Fade」が選択されています。"
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "PowerPoint ファイルを開ける、無料の総合オフィススイートをお探しの方に"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "Mac、iPhone、iPad で洗練されたプレゼンを作りたい方に"
+    },
+    "gr:reviews/openslide:Microsoft PowerPoint:Performance.s": {
+      "h": "c4ac2c64c60a",
+      "t": "PowerPoint の試用では、3つの作業のうち2つは短時間で終わったため、所要時間を正確に計測できませんでした。"
+    },
+    "gr:reviews/openslide:Microsoft PowerPoint:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "評価対象外"
+    },
+    "gr:reviews/openslide:Open Slide:User feedback.s": {
+      "h": "7c0d7290a270",
+      "t": "Open Slide のプレゼンテーションエディターについて、実体験に基づく意見を10件未満しか確認できなかったため、ユーザーからの評価は採点していません。"
+    },
+    "gr:reviews/openslide:Open Slide:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    }
+  }
+}

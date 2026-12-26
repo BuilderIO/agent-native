@@ -1,0 +1,336 @@
+{
+  "units": {
+    "rev:super-productivity:title": {
+      "h": "1916a5dad4e5",
+      "t": "Super Productivity 리뷰: Todoist는 하루가 얼마나 긴지 알까요?"
+    },
+    "rev:super-productivity:desc": {
+      "h": "dd264397e2c8",
+      "t": "Super Productivity는 타이머와 예상 시간을 합산하는 일일 플래너가 있는 무료 할 일 목록 앱입니다. 하루 종일 휴대폰으로 작업을 추가하거나 공유 프로젝트를 사용하는 경우에는 Todoist가 다릅니다."
+    },
+    "rev:super-productivity:edition": {
+      "h": "b6e9386a5b09",
+      "t": "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android 및 웹"
+    },
+    "rev:super-productivity:v.intro": {
+      "h": "f30774f04e86",
+      "t": "**하루를 마칠 때 시간이 어디로 갔는지 궁금해하는 사람에게 Super Productivity가 잘 맞습니다.** 가이드에 따르면 각 작업에 타이머를 연결해 계획한 시간과 실제로 들인 시간을 비교할 수 있습니다.\n\n마감일 목록만 필요하다면 Todoist가 더 간편합니다."
+    },
+    "rev:super-productivity:v.good[0]": {
+      "h": "f6288d9b6604",
+      "t": "**예상 시간과 실제로 들인 시간을 비교할 수 있습니다.** Super Productivity 가이드에서 작업 시간을 기록하는 방법을 안내합니다. 시간 단위로 비용을 청구한다면 유용합니다."
+    },
+    "rev:super-productivity:v.good[1]": {
+      "h": "0b3ece728d88",
+      "t": "**할 일을 시간 안에 끝낼 수 있는지 알 수 있습니다.** 플래너는 하루에 예상한 작업 시간을 모두 합산합니다. 작업에 시간을 예상해 두지 않으면 직접 감안해야 합니다."
+    },
+    "rev:super-productivity:v.good[2]": {
+      "h": "36740073df1d",
+      "t": "**추가 비용이 들지 않습니다.** 유료 버전도 광고도 계정도 없습니다. 작업마다 알림 시간을 정할 수도 있습니다. Todoist 무료 요금제에서는 하나의 설정으로 시간 지정 작업의 알림 시점을 정하며, 특정 작업에 별도 알림을 설정하려면 Pro가 필요합니다."
+    },
+    "rev:super-productivity:v.good[3]": {
+      "h": "826bf7a5edbd",
+      "t": "**Todoist 전용 가져오기 기능이 있습니다.** 가이드에 따르면 프로젝트, 작업, 라벨, 마감일을 가져오며 영어로 작성된 대부분의 반복 작업은 반복 설정이 유지됩니다. 섹션, 알림, 완료된 작업은 가져오지 않습니다. Todoist를 해지하기 전에 프로젝트 한두 개를 확인해 보세요."
+    },
+    "rev:super-productivity:v.bad[0]": {
+      "h": "bed6e3ebaad4",
+      "t": "**Agent-Native 버전에서는 작업이 한 대의 컴퓨터에 저장됩니다.** 휴대폰에서도 같은 목록을 보려면 제작사에서 Super Productivity를 받아 각 기기에서 동기화를 설정하세요."
+    },
+    "rev:super-productivity:v.bad[1]": {
+      "h": "76377e3ac66b",
+      "t": "**iPhone 알림이 늦게 올 수 있습니다.** Super Productivity 가이드에 따르면 다른 기기에서 설정한 알림을 받으려면 먼저 휴대폰에서 앱을 열어야 합니다."
+    },
+    "rev:super-productivity:v.bad[2]": {
+      "h": "b5b7413b8326",
+      "t": "**공유 프로젝트용 앱은 아닙니다.** 팀 기능은 별도 서비스에 의존하는 테스트 버전이므로, 다른 사람과 함께 작업할 계획이라면 Todoist를 계속 사용하세요."
+    },
+    "rev:super-productivity:choice": {
+      "h": "08de31679f00",
+      "t": "타이머가 있는 무료 오픈 소스 Todoist 대안"
+    },
+    "rev:super-productivity:reason": {
+      "h": "ce34abd5ae21",
+      "t": "각 작업에 예상 시간을 입력하면 플래너가 합산해 하루가 시작되기 전에 할 일이 너무 많은지 확인할 수 있습니다."
+    },
+    "rev:super-productivity:slides[0].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity의 Today 화면에 있는 임의로 만든 작업 세 개. Draft field report의 세부 정보 패널을 열어 우선순위를 High로 설정한 다음 None으로 되돌리고 패널을 닫습니다."
+    },
+    "rev:super-productivity:slides[0].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity의 Today 화면에 있는 임의로 만든 작업 세 개. Draft field report의 세부 정보 패널을 열어 우선순위를 High로 설정한 다음 None으로 되돌리고 패널을 닫습니다."
+    },
+    "rev:super-productivity:headline": {
+      "h": "5ac0303f8b3f",
+      "t": "작업 목록만으로는 알 수 없는 어떤 정보를 타이머로 확인할 수 있나요?"
+    },
+    "rev:super-productivity:body": {
+      "h": "f8bbd88ea1b0",
+      "t": "**작업을 제시간에 끝내도 예상보다 두 배나 오래 걸릴 수 있습니다.** 예를 들어 제안서를 검토하는 데 30분을 예상했다고 해 보세요.\n\n타이머가 1시간을 가리키면 추가로 든 30분이 어디에 쓰였는지 알 수 있습니다."
+    },
+    "rev:super-productivity:result": {
+      "h": "dcfdf08851d7",
+      "t": "다음에 제안서가 들어오면 그 1시간을 예상 시간의 기준으로 삼으세요."
+    },
+    "rev:super-productivity:snag": {
+      "h": "479fde5eb56b",
+      "t": "작업 시간을 거의 예상하거나 기록하지 않는다면 플래너가 참고할 정보가 많지 않습니다."
+    },
+    "rev:super-productivity:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:super-productivity:tradeoff": {
+      "h": "580a97cb9d98",
+      "t": "Super Productivity에는 타이머, 일일 계획, 무료 알림 기능이 있습니다. Todoist는 로그인하면 동기화되며 다른 사람에게 작업을 할당할 수 있습니다."
+    },
+    "rev:super-productivity:takeaway": {
+      "h": "fc74cd7588a9",
+      "t": "**시간 단위로 비용을 청구하거나, 하루 일정을 지나치게 많이 잡거나, 주로 한 대의 컴퓨터로 작업한다면 Super Productivity로 전환하세요.** 하루 종일 휴대폰으로 작업을 추가하거나 다른 사람과 프로젝트를 공유한다면 Todoist를 계속 사용하세요."
+    },
+    "rev:super-productivity:method[0][0]": {
+      "h": "8f73792b6b9c",
+      "t": "Super Productivity에 관한 설명은 가이드를 바탕으로 작성했습니다. 실제 Todoist 계정을 이전해 보지는 않았습니다."
+    },
+    "rev:super-productivity:compat.heading": {
+      "h": "c679699442dc",
+      "t": "Todoist 작업을 Super Productivity로 가져올 수 있나요?"
+    },
+    "rev:super-productivity:compat.body": {
+      "h": "d1a5d055b9bb",
+      "t": "가져오기 기능을 사용하려면 Todoist 설정에서 복사한 키로 계정에 연결해야 합니다. **이 키는 비밀번호처럼 취급하세요.**\n\nSuper Productivity는 항목을 추가하기 전에 가져올 내용을 보여 줍니다."
+    },
+    "rev:super-productivity:compat.evidence": {
+      "h": "ec2e2d8646d8",
+      "t": "Todoist에서 Super Productivity로 가져오는 항목"
+    },
+    "rev:super-productivity:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져오는 항목"
+    },
+    "rev:super-productivity:compat.table.takeaway": {
+      "h": "1c228903bfd7",
+      "t": "먼저 프로젝트 하나만 사용해 보세요. Todoist 사용을 중단하기 전에 반복 날짜를 확인하고 알림을 다시 설정하세요."
+    },
+    "rev:super-productivity:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:super-productivity:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "확인할 내용"
+    },
+    "rev:super-productivity:compat.table.row[0].c[0]": {
+      "h": "9c4e1702c712",
+      "t": "대부분 가져옴"
+    },
+    "rev:super-productivity:compat.table.row[0].c[1]": {
+      "h": "ba790b1760d1",
+      "t": "Super Productivity 가이드에 따르면 섹션, 알림, 첨부 파일, 완료된 작업, 하위 작업의 라벨은 가져오지 않습니다. 우선순위는 설정 방법을 선택한 경우에만 가져옵니다. 가져오기 기능은 CSV 파일을 읽을 수 없습니다."
+    },
+    "rev:super-productivity:compat.table.row[1].c[0]": {
+      "h": "ce6cddc89cb0",
+      "t": "대부분 반복 유지"
+    },
+    "rev:super-productivity:compat.table.row[1].c[1]": {
+      "h": "aea2ea2307b1",
+      "t": "Super Productivity 가이드에는 영어로 작성된 반복 작업에 대해 설명되어 있습니다. Todoist 계정으로 확인해 보지는 않았습니다."
+    },
+    "rev:super-productivity:compat.table.row[2].c[0]": {
+      "h": "3376bd93b5d9",
+      "t": "확인하지 않음"
+    },
+    "rev:super-productivity:compat.table.row[2].c[1]": {
+      "h": "866dda2052a8",
+      "t": "실제 계정을 이전해 보지는 않았습니다. 이전되는 항목 목록은 Super Productivity 가이드를 바탕으로 작성했습니다."
+    },
+    "rev:super-productivity:story:plan-a-day.heading": {
+      "h": "c23b110939bd",
+      "t": "계획을 너무 많이 세우지 않도록 도와주나요?"
+    },
+    "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
+      "h": "03489847047a",
+      "t": "**작업 시간을 예상한다면 도움이 됩니다.** 8시간 근무일에 작업 시간이 9시간으로 잡혔다면 일부를 내일로 미루는 것이 좋습니다. 예상 시간을 입력하지 않은 작업은 오후 내내 걸려도 합계에 반영되지 않습니다."
+    },
+    "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
+      "h": "004ea8d7199a",
+      "t": "Todoist는 시간을 덜 들여도 됩니다. 얼마나 걸릴지 추측하지 않고 마감할 일을 적을 수 있지만, 작업 시간을 설정하려면 Pro가 필요합니다."
+    },
+    "rev:super-productivity:story:plan-a-day.clip.alt": {
+      "h": "17036628513b",
+      "t": "Super Productivity의 Today 화면에 있는 임의로 만든 작업 세 개와 약 9시간의 예상 작업 시간. Order supplies를 내일로 계획해 목록에서 제외하면 작업이 두 개, 예상 시간이 약 7시간으로 줄어듭니다."
+    },
+    "rev:super-productivity:story:track-time.heading": {
+      "h": "b0674261b1cf",
+      "t": "시간 단위로 비용을 청구한다면 유용한가요?"
+    },
+    "rev:super-productivity:story:track-time.b[0].t[0]": {
+      "h": "ad036d079267",
+      "t": "**네, 이 점이 Todoist보다 나은 부분입니다.** Super Productivity 가이드에 따르면 타이머가 기본으로 포함되어 있어 작업과 시간이 한곳에 기록됩니다. Todoist에서는 Toggl Track 브라우저 확장 프로그램과 계정을 추가해야 하며, Todoist 웹 앱에서만 작동합니다."
+    },
+    "rev:super-productivity:story:use-on-a-phone.heading": {
+      "h": "0513e6033d1a",
+      "t": "휴대폰에서도 사용할 수 있나요?"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[0].t[0]": {
+      "h": "9fb4f70d67b0",
+      "t": "**대부분의 작업을 휴대폰에서 추가한다면 Todoist를 선택하세요.** Super Productivity에는 휴대폰 앱이 있지만, 각 기기에서 직접 동기화를 설정해야 합니다. 가이드에 따르면 iPhone에서는 다른 기기에서 설정한 알림을 받으려면 앱을 열어야 하므로 알림이 늦게 올 수 있습니다."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
+      "h": "a51021b084cc",
+      "t": "Agent-Native 버전에서는 작업이 한 대의 컴퓨터에 저장되며 동기화 서비스에 연결할 수 없습니다. 휴대폰에서도 같은 내용을 보려면 제작사에서 전체 버전을 받으세요."
+    },
+    "rev:super-productivity:qa[0][0]": {
+      "h": "26793fb8b3f2",
+      "t": "Super Productivity는 정말 무료인가요?"
+    },
+    "rev:super-productivity:qa[0][1]": {
+      "h": "dccc122ad556",
+      "t": "네. 유료 버전도 광고도 계정도 없습니다. 마음에 들면 후원할 수 있습니다."
+    },
+    "rev:super-productivity:qa[0][2]": {
+      "h": "5a6b4c6a1ee7",
+      "t": "Super Productivity 가격"
+    },
+    "rev:super-productivity:qa[1][0]": {
+      "h": "ee0f81a478fb",
+      "t": "Super Productivity는 인터넷 없이 작동하나요?"
+    },
+    "rev:super-productivity:qa[1][1]": {
+      "h": "61a5aeb2f369",
+      "t": "네. 데스크톱 앱은 작업을 컴퓨터에 저장합니다. 동기화하거나 GitHub 같은 서비스에서 작업을 가져올 때만 인터넷 연결이 필요합니다."
+    },
+    "rev:super-productivity:qa[1][2]": {
+      "h": "ec018a238ea7",
+      "t": "데스크톱과 브라우저에서 사용하는 Super Productivity"
+    },
+    "rev:super-productivity:qa[2][0]": {
+      "h": "ac5606c6a786",
+      "t": "Super Productivity는 Jira와 GitHub를 지원하나요?"
+    },
+    "rev:super-productivity:qa[2][1]": {
+      "h": "f86392dca43b",
+      "t": "네. 두 서비스와 비슷한 여러 도구에서 이슈를 가져올 수 있습니다."
+    },
+    "rev:super-productivity:qa[2][2]": {
+      "h": "0b231b93ddc4",
+      "t": "Super Productivity가 연결되는 서비스"
+    },
+    "rev:super-productivity:qa[3][0]": {
+      "h": "f1c4c9091266",
+      "t": "Super Productivity에서 작업 알림을 받을 수 있나요?"
+    },
+    "rev:super-productivity:qa[3][1]": {
+      "h": "bc92a575ea55",
+      "t": "네, 무료이며 알림 시간을 직접 정할 수 있습니다. iPhone에서는 다른 기기에서 설정한 알림을 받으려면 앱을 열어야 합니다. Todoist에서는 무료로 하나의 설정을 모든 작업에 적용할 수 있으며, 특정 작업에 별도 알림을 설정하려면 Pro가 필요합니다."
+    },
+    "rev:super-productivity:qa[3][2]": {
+      "h": "224bb1be9799",
+      "t": "Super Productivity 알림"
+    },
+    "rev:super-productivity:qa[4][0]": {
+      "h": "976fde135be3",
+      "t": "Super Productivity Agent-Native 버전은 무엇이 다른가요?"
+    },
+    "rev:super-productivity:qa[4][1]": {
+      "h": "039052a7ad8d",
+      "t": "Agent-Native 버전에서는 작업이 설치한 컴퓨터에 저장되며 동기화 서비스에 연결할 수 없습니다. 휴대폰에서도 같은 내용을 보려면 전체 버전을 사용하세요."
+    },
+    "rev:super-productivity:qa[4][2]": {
+      "h": "471f3512531c",
+      "t": "앱 및 모드의 Super Productivity"
+    },
+    "rev:super-productivity:note:time-tracking": {
+      "h": "e7a26a72dca3",
+      "t": "이를 사용하려면 Todoist와 Toggl Track 브라우저 확장 프로그램 계정이 필요하며, Todoist 웹 앱에서만 작동합니다. Toggl에 따르면 유료 요금제는 필요하지 않습니다."
+    },
+    "rev:super-productivity:note:plan-day": {
+      "h": "9f2acbe1488d",
+      "t": "Super Productivity는 매일의 예상 시간을 합산합니다. Todoist Pro에서는 작업에 소요 시간을 지정하고 캘린더에 배치할 수 있습니다."
+    },
+    "rev:super-productivity:note:focus-timer": {
+      "h": "a9d75332e1fb",
+      "t": "Todoist의 2day 추가 기능은 작업에서 25분 집중 세션을 시작하고 휴식 시간을 알려줍니다. Super Productivity에서는 먼저 설정에서 Focus mode를 켜세요."
+    },
+    "rev:super-productivity:note:calendar": {
+      "h": "9508ffc7b85d",
+      "t": "Todoist에서 캘린더를 사용하려면 Pro가 필요합니다. Super Productivity에서는 먼저 설정에서 Schedule을 켜세요."
+    },
+    "rev:super-productivity:note:custom-reminders": {
+      "h": "b3c1c1458acd",
+      "t": "Todoist 무료 요금제에서는 시간이 지정된 모든 작업에 알림이 설정되며, 하나의 설정으로 모든 알림의 사전 알림 시간을 정합니다. 특정 작업에 별도의 알림을 설정하려면 Pro가 필요합니다."
+    },
+    "rev:super-productivity:note:share-project": {
+      "h": "2f952ece7ed2",
+      "t": "Todoist 무료 요금제에서는 개인 프로젝트에 5명, 팀 프로젝트 5개에는 각각 최대 250명까지 참여할 수 있습니다. Super Productivity의 팀 기능은 별도 서비스가 필요한 테스트 버전입니다."
+    },
+    "rev:super-productivity:note:widget": {
+      "h": "996b71b525f9",
+      "t": "Super Productivity의 iPhone 위젯은 2026년 12월에 출시되었습니다."
+    },
+    "rev:super-productivity:note:import": {
+      "h": "2af2637db8cd",
+      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 엽니다. Super Productivity 가이드에는 Todoist에서 가져오는 방법이 설명되어 있습니다."
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist는 개인 프로젝트 5개와 팀 프로젝트 5개를 무료로 사용할 수 있습니다. Pro는 연간 결제 시 월 $5, 월별 결제 시 $7입니다. Business는 연간 결제 시 사용자당 월 $8, 월별 결제 시 $10입니다. 세금은 별도입니다. 모든 요금제에서 프로젝트당 미완료 작업을 300개까지 저장할 수 있습니다. 2026년 12월 확인."
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "Todoist 대안 보기"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "Todoist 웹사이트에서 보기"
+    },
+    "hl:super-productivity[0].text": {
+      "h": "c16c57cdf797",
+      "t": "시간을 기록하고 하루를 계획하기가 훨씬 쉬워졌어요."
+    },
+    "hl:super-productivity[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux 앱 스토어, 2026년"
+    },
+    "hl:super-productivity[1].text": {
+      "h": "8eb8abd96e88",
+      "t": "여러 고객과 프로젝트의 업무를 계획하고 집중하는 데 도움이 되는 가벼운 프로젝트 관리 도구로 사용하고 있어요."
+    },
+    "hl:super-productivity[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux 앱 스토어, 2026년"
+    },
+    "hl:super-productivity[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "집중 모드에서 앱을 최소화하면 앱이 충돌하고 숨겨집니다."
+    },
+    "hl:super-productivity[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux 앱 스토어, 2026년"
+    },
+    "gr:reviews/super-productivity:Super Productivity:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "이 앱들의 실행 시간을 측정하지 않았습니다."
+    },
+    "gr:reviews/super-productivity:Super Productivity:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/super-productivity:Todoist:Compatibility.s": {
+      "h": "206d362d470f",
+      "t": "등급을 산정하지 않았습니다. Todoist에서 파일을 저장하고 다시 여는 기능은 테스트하지 않았습니다."
+    },
+    "gr:reviews/super-productivity:Todoist:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/super-productivity:Todoist:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "이 앱들의 실행 시간을 측정하지 않았습니다."
+    },
+    "gr:reviews/super-productivity:Todoist:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    }
+  }
+}

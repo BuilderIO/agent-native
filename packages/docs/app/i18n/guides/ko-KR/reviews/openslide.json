@@ -1,0 +1,428 @@
+{
+  "units": {
+    "rev:openslide:title": {
+      "h": "50a9bd47b89c",
+      "t": "Open Slide 리뷰: 2027년에 PowerPoint를 대체할 수 있을까요?"
+    },
+    "rev:openslide:desc": {
+      "h": "6b440dc88cfa",
+      "t": "Open Slide는 Agent-Native에서 직접 만들거나 터미널에서 Claude Code 및 Codex를 사용해 새 와이드스크린 프레젠테이션을 만듭니다. 기존 PowerPoint(.pptx) 파일은 가져올 수 없습니다."
+    },
+    "rev:openslide:edition": {
+      "h": "0f362384e0c5",
+      "t": "2026년 12월 · Open Slide 2.6.0"
+    },
+    "rev:openslide:v.intro": {
+      "h": "3dc2f685567e",
+      "t": "Open Slide는 새 와이드스크린 발표 자료를 만들 때 적합하며, 먼저 버전을 선택해야 합니다. **문서에 따르면 터미널 버전은 Claude Code 또는 Codex 로그인 정보를 사용해 슬라이드 초안을 작성합니다. Agent-Native 버전은 직접 편집하는 용도이며 에이전트 패널이 없습니다.** Open Slide 2.6.0의 소스 코드에서 PowerPoint 가져오기 기능을 찾지 못했으므로, 기존 발표 자료를 수정할 때는 PowerPoint를 사용하세요."
+    },
+    "rev:openslide:v.good[0]": {
+      "h": "6a84707135b5",
+      "t": "**이미 사용 중인 코딩 에이전트로 여러 슬라이드를 한 번에 수정할 수 있습니다.** Open Slide 문서에 따르면 터미널 버전에서 메모를 고정한 다음 Claude Code 또는 Codex가 함께 수정하도록 할 수 있습니다."
+    },
+    "rev:openslide:v.good[1]": {
+      "h": "afc163fe6ea0",
+      "t": "**Agent-Native 버전에서는 직접 편집할 수 있습니다.** 코드에 텍스트 상자와 도형, 새 슬라이드를 추가하는 도구가 포함되어 있습니다."
+    },
+    "rev:openslide:v.good[2]": {
+      "h": "95191bf3b1fe",
+      "t": "**청중은 Open Slide를 설치할 필요가 없습니다.** 독립 실행형 웹 페이지나 PDF로 내보낼 수 있습니다. Safari에서는 PDF를 만들 수 없으니 Chrome을 사용하세요."
+    },
+    "rev:openslide:v.bad[0]": {
+      "h": "d43b9016d5fd",
+      "t": "**기존 PowerPoint 발표 자료는 가져올 수 없습니다.** Open Slide 2.6.0의 소스 코드에서 PowerPoint 가져오기 기능을 찾지 못했으며, 와이드스크린 슬라이드만 만들 수 있습니다."
+    },
+    "rev:openslide:v.bad[1]": {
+      "h": "1339409ce469",
+      "t": "**Open Slide 2.6.0의 터미널 버전에서는 새 요소를 직접 추가할 수 없습니다.** 새 텍스트 상자, 도형 또는 빈 슬라이드는 에이전트가 추가해야 합니다. 기존 슬라이드는 복제한 뒤 수정할 수 있습니다."
+    },
+    "rev:openslide:v.bad[2]": {
+      "h": "1a22d395aa15",
+      "t": "**PowerPoint로 내보낼 때 일부 문제가 있습니다.** 릴리스 노트에는 편집 가능한 PPTX 내보내기가 안내되어 있지만, 사용자 두 명은 애니메이션이 사라졌다고 했고 다른 한 명은 표를 편집하기 어렵다고 했습니다."
+    },
+    "rev:openslide:v.bad[3]": {
+      "h": "f3f81324cd36",
+      "t": "**에이전트 버전을 사용하려면 터미널을 계속 열어 두어야 합니다.** 터미널 버전을 설치하고 실행하려면 Node.js와 활성 터미널 세션이 필요합니다. Agent-Native 버전은 에이전트 패널 없이 로컬에서 편집합니다."
+    },
+    "rev:openslide:choice": {
+      "h": "7d3b35f3ae43",
+      "t": "Agent-Native에서 직접 편집하고 터미널에서 AI 초안을 만들 수 있는 무료 슬라이드 제작 도구"
+    },
+    "rev:openslide:reason": {
+      "h": "20982bd3dd60",
+      "t": "새 와이드스크린 발표 자료 제작에 적합합니다. Agent-Native 버전에서는 로컬에서 직접 편집하고, 터미널 버전에서는 Claude Code 또는 Codex를 함께 사용합니다."
+    },
+    "rev:openslide:headline": {
+      "h": "470b94cca218",
+      "t": "Open Slide에서 발표 자료는 어디서 시작하나요?"
+    },
+    "rev:openslide:body": {
+      "h": "ecc205c2c6ed",
+      "t": "**두 버전은 시작 방식이 다릅니다.** 터미널 버전은 Claude Code 또는 Codex와 연결된 브라우저에서 슬라이드 초안을 작성합니다. Agent-Native 버전은 예제 발표 자료와 직접 편집 도구를 갖춘 로컬 앱으로 열립니다."
+    },
+    "rev:openslide:result": {
+      "h": "e9b68e959122",
+      "t": "터미널 버전은 브라우저에서 실행되며 발표 자료는 컴퓨터의 폴더에 저장됩니다."
+    },
+    "rev:openslide:snag": {
+      "h": "3785466cffa0",
+      "t": "에이전트 패널이 있는 버전을 사용하려면 Node.js를 설치하고 작업하는 동안 터미널 창을 열어 두세요."
+    },
+    "rev:openslide:comparison": {
+      "h": "bcf5124bf28a",
+      "t": "기능: Open Slide가 PowerPoint를 대체할 수 있을까요?"
+    },
+    "rev:openslide:tradeoff": {
+      "h": "c5f96fb6fd7b",
+      "t": "Open Slide 문서에는 새 발표 자료를 위한 전환 효과와 발표자 보기가 안내되어 있지만, **기존 자료를 수정할 PowerPoint 가져오기 기능은 찾지 못했습니다.** 터미널 버전에서 댓글은 팀 검토용 대화가 아니라 에이전트에게 전달하는 지시로 사용됩니다."
+    },
+    "rev:openslide:takeaway": {
+      "h": "102e0b66e107",
+      "t": "예제 발표 자료를 바탕으로 직접 수정하려면 **Agent-Native 버전을 선택하세요.** Claude Code 또는 Codex가 초안을 작성하게 하려면 **터미널 버전을 선택하세요.** 대부분의 작업이 PPTX 파일에서 시작된다면 PowerPoint를 계속 사용하세요."
+    },
+    "rev:openslide:feedback": {
+      "h": "16c5757702c5",
+      "t": "Open Slide 등급은 기능, 호환성, 개발을 평가합니다. 기능 등급은 제한이 있거나 모드가 필요한 작업에 부분 점수를 줍니다. 슬라이드 건너뛰기와 유인물 인쇄 모드는 Agent-Native 버전에서 작동합니다. Open Slide 2.6.0 소스 코드에서 PowerPoint 가져오기 기능을 찾지 못했습니다. Agent-Native 버전에서 PowerPoint 파일 하나를 가져와 보았습니다. 또한 Agent-Native 버전의 로컬 빌드에서 직접 만든 예제 슬라이드에 댓글을 고정해 보았습니다. 해당 버전에 관한 나머지 세부 정보는 소스 코드에서 확인했습니다. 다른 기능은 제작사 문서와 Open Slide 코드에 대조해 확인했습니다. 에이전트에게 슬라이드 작성을 요청하지 않았으므로, 에이전트 작성 기능에 관한 내용은 Open Slide 문서와 사용자 의견을 바탕으로 했습니다. 개발 등급은 출시 후 첫 12개월이 채워지지 않은 앱의 경우 출시 다음 달부터, 그 외 앱은 최근 12개월 동안 날짜가 표시된 릴리스가 나온 달의 수를 기준으로 산정합니다. 인용한 의견은 문제가 생겼을 때 사람들이 찾는 Open Slide 공개 이슈 목록에서 가져왔으며 등급에는 반영하지 않습니다."
+    },
+    "rev:openslide:method[0][0]": {
+      "h": "1f178504ca86",
+      "t": "PowerPoint는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 등급에서는 만점을 받습니다."
+    },
+    "rev:openslide:method[1][0]": {
+      "h": "89b8ea548bc2",
+      "t": "2026년 12월 23일, PowerPoint for Mac 16.118에서 매크로, 글꼴 변경, 유인물 인쇄를 시도했습니다. 12월 24일에는 그림과 차트를 추가해 보았습니다. Google의 PowerPoint 비교 안내를 통해 SharePoint나 OneDrive에서 여러 사람이 함께 발표 자료를 편집할 수 있음을 확인했습니다. 직접 시험해 보지는 않았습니다."
+    },
+    "rev:openslide:method[2][0]": {
+      "h": "21beabc8319f",
+      "t": "Open Slide에서 PowerPoint 파일을 가져오는 방법을 찾지 못해 호환성은 0점, 종합 등급은 D를 부여했습니다. 반대로 Open Slide 2.6.0의 Agent-Native 버전에서 텍스트 슬라이드 세 장을 Chrome으로 내보낸 뒤 PowerPoint for Mac 16.118에서 텍스트 순서와 줄바꿈을 확인했습니다. 이미지만 내보내는 기능은 테스트하지 않았습니다."
+    },
+    "rev:openslide:method[3][0]": {
+      "h": "d122444353f7",
+      "t": "Homebrew 목록을 확인한 결과, 살펴본 12개월 모두 PowerPoint for Mac의 새 버전이 있었습니다."
+    },
+    "rev:openslide:cred[0].text": {
+      "h": "71ad4aae471b",
+      "t": "에이전트 패널 이미지: Open Slide의 이전 버전입니다."
+    },
+    "rev:openslide:compat.heading": {
+      "h": "6b125f9e5192",
+      "t": "기존 발표 자료를 Open Slide로 가져올 수 있나요?"
+    },
+    "rev:openslide:compat.body": {
+      "h": "e750c0634c22",
+      "t": "PowerPoint 없이 완성된 발표 자료를 공유하려면 Open Slide 내보내기 안내에 따라 작은 웹 페이지를 만들거나 Chrome에서 PDF로 저장할 수 있습니다. Safari에서는 PDF를 만들 수 없습니다."
+    },
+    "rev:openslide:compat.evidence": {
+      "h": "a843832c4bfe",
+      "t": "Open Slide에서 발표 자료를 불러오는 방식"
+    },
+    "rev:openslide:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져오는 항목"
+    },
+    "rev:openslide:compat.table.takeaway": {
+      "h": "dbda20773ed7",
+      "t": "기존 발표 자료를 수정할 때는 PowerPoint를 사용하고, 새 Open Slide 발표 자료를 PPTX로 보낸다면 내보낸 표와 애니메이션을 확인하세요."
+    },
+    "rev:openslide:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:openslide:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 내용"
+    },
+    "rev:openslide:compat.table.row[0].c[0]": {
+      "h": "2c7cd0d9c0e1",
+      "t": "가져오기 기능을 찾지 못함"
+    },
+    "rev:openslide:compat.table.row[0].c[1]": {
+      "h": "2f8f43ad37a8",
+      "t": "기존 슬라이드는 다시 만들 준비를 하세요. PowerPoint 파일 하나를 Agent-Native 버전으로 끌어 놓았더니 슬라이드가 추가되지 않고 사본만 다운로드되었습니다. Open Slide 2.6.0 소스 코드에서도 가져오기 기능을 찾지 못했습니다."
+    },
+    "rev:openslide:compat.table.row[1].c[0]": {
+      "h": "4bcb4c0bc1a4",
+      "t": "텍스트만 확인함"
+    },
+    "rev:openslide:compat.table.row[1].c[1]": {
+      "h": "6c0ecbe5e58d",
+      "t": "슬라이드 세 장으로 된 내보내기 파일을 PowerPoint for Mac에서 열었습니다. 텍스트 상자 아홉 개를 편집할 수 있었습니다. 복잡한 레이아웃, 표, 애니메이션에 대해서는 알 수 있는 내용이 많지 않습니다."
+    },
+    "rev:openslide:story:agent.heading": {
+      "h": "30bb2b0d3bce",
+      "t": "디자인을 AI에 얼마나 맡길 수 있나요?"
+    },
+    "rev:openslide:story:agent.body": {
+      "h": "0d187d35b032",
+      "t": "**터미널 버전은 발표 자료 초안을 만들 수 있지만, 레이아웃은 직접 확인해야 합니다.** 표지를 더 따뜻한 느낌으로 바꾸는 것처럼 일상적인 표현으로 디자인 변경을 요청할 수 있습니다. 여기에 나온 이전 버전 이미지에서는 Claude Code가 요청을 처리하고 있습니다. Agent-Native 버전에는 에이전트 패널이 없습니다.\n\nOpen Slide 안내에 따르면 Claude Code 또는 Codex 로그인 정보를 사용해 발표 자료 초안을 만들고 수정 작업을 이어갈 수 있습니다. AI가 만든 슬라이드의 완성도는 평가하지 않았습니다. 특히 에이전트가 브라우저에서 레이아웃을 확인할 수 없는 경우 텍스트가 잘 들어가는지 확인하세요."
+    },
+    "rev:openslide:story:agent.img[0].alt": {
+      "h": "92b2ce864315",
+      "t": "표지를 더 따뜻한 느낌으로 바꾸라는 요청을 Claude Code가 처리 중인 Open Slide 에이전트 패널"
+    },
+    "rev:openslide:story:agent.credit[0]": {
+      "h": "216317a2a829",
+      "t": "Open Slide 에이전트의 작동 방식"
+    },
+    "rev:openslide:story:agent.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:openslide:story:agent.credit[2]": {
+      "h": "153f2b08e66b",
+      "t": "에이전트가 슬라이드를 확인하는 방법"
+    },
+    "rev:openslide:story:pin-a-comment.heading": {
+      "h": "7e34ea173d54",
+      "t": "Open Slide는 여러 사람이 함께 발표 자료를 검토하기에 적합한가요?"
+    },
+    "rev:openslide:story:pin-a-comment.body": {
+      "h": "20f8bb3b9be0",
+      "t": "**함께 편집하기보다는 번갈아 수정할 때 더 적합합니다.** Agent-Native용 Open Slide 2.6.0 로컬 빌드에서 회의 장소가 빠졌다는 알림을 슬라이드 제목에 직접 고정할 수 있었습니다. 수정할 문구 옆에 요청 사항을 남길 수 있습니다.\n\nAgent-Native 버전에서는 댓글이 내 컴퓨터에 저장됩니다. 여러 사람이 같은 발표 자료를 동시에 수정해야 하는 팀이라면 Google Slides가 더 적합합니다. Open Slide 터미널 버전에서는 댓글을 코딩 에이전트에 전달할 수정 지시 모음으로 사용할 수 있습니다."
+    },
+    "rev:openslide:story:pin-a-comment.img[0].alt": {
+      "h": "7547d97f1714",
+      "t": "Open Slide의 Coast walk 슬라이드 제목에 고정한 Add the meeting point 댓글"
+    },
+    "rev:openslide:story:pin-a-comment.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "rev:openslide:story:speaker-notes.heading": {
+      "h": "d4dbe3640e0a",
+      "t": "Open Slide는 발표에 적합한가요?"
+    },
+    "rev:openslide:story:speaker-notes.b[0].t[0]": {
+      "h": "84230c2a6ca5",
+      "t": "**발표자 노트를 보며 진행하는 발표에 잘 맞습니다.** 청중에게는 깔끔한 표지 슬라이드를 보여 주면서 출시 날짜는 노트에 적어 둘 수 있습니다. 발표 후 자료를 공유할 예정이라면 발표자 없이도 읽을 수 있도록 날짜를 슬라이드에 넣으세요."
+    },
+    "rev:openslide:story:speaker-notes.b[1].t[0]": {
+      "h": "a709fcc298b7",
+      "t": "화상 통화 전에 리허설하세요. 한 발표자는 전체 화면을 나가면 발표가 끝났다고 했으며, 창 모드에서 발표자 모드를 사용하라고 제안했습니다."
+    },
+    "rev:openslide:story:speaker-notes.credit[0]": {
+      "h": "9dcdafe8fa18",
+      "t": "발표자 의견"
+    },
+    "rev:openslide:story:speaker-notes.clip.alt": {
+      "h": "58423fb03528",
+      "t": "기본 제공되는 Product Launch Brief 예제 발표 자료를 연 Open Slide. Notes 바를 열어 1번 슬라이드 발표자 노트를 확인하고, 끝에 Ship Feb 18.을 추가한 뒤 추가 내용을 삭제하고 Notes 패널을 닫습니다."
+    },
+    "rev:openslide:story:share-the-deck.heading": {
+      "h": "2fa5aee6cb30",
+      "t": "완성된 발표 자료를 다른 사람에게 줄 수 있나요?"
+    },
+    "rev:openslide:story:share-the-deck.b[0].t[0]": {
+      "h": "cce50b588311",
+      "t": "**보기만 하면 되는 경우에는 가능합니다.** Open Slide 내보내기 안내에 작은 웹 페이지나 PDF를 만드는 방법이 나와 있어 청중이 앱을 설치할 필요가 없습니다. Safari에서는 PDF를 만들 수 없으니 Chrome을 사용하세요."
+    },
+    "rev:openslide:story:share-the-deck.b[1].t[0]": {
+      "h": "97230de27e01",
+      "t": "**PowerPoint에서 편집해야 하는 경우에는 주의하세요.** 간단한 텍스트 슬라이드는 PowerPoint에서 열렸습니다. 표와 애니메이션은 확인하지 않았습니다. 사용자 두 명은 애니메이션이 사라졌다고 했고 다른 한 명은 표를 편집하기 어렵다고 했습니다. 고객이 PPTX를 기대한다면 PowerPoint에서 발표 자료를 만드세요."
+    },
+    "rev:openslide:qa[0][0]": {
+      "h": "f3e9b810e3f7",
+      "t": "편집 가능한 PowerPoint 슬라이드로 내보낼 수 있나요?"
+    },
+    "rev:openslide:qa[0][1]": {
+      "h": "a80b307fac31",
+      "t": "**텍스트는 가능합니다.** 세 장짜리 내보내기 파일에는 편집 가능한 텍스트 상자가 아홉 개 있었습니다. 발표 자료를 보내기 전에 표와 애니메이션을 확인하세요. 사용자 두 명은 애니메이션이 사라졌다고 했고 다른 한 명은 표를 편집하기 어렵다고 했습니다."
+    },
+    "rev:openslide:qa[0][2]": {
+      "h": "b4533821b7d8",
+      "t": "Open Slide의 PowerPoint 내보내기"
+    },
+    "rev:openslide:qa[1][0]": {
+      "h": "c91506c3a2e3",
+      "t": "화상 통화에서 발표할 수 있나요?"
+    },
+    "rev:openslide:qa[1][1]": {
+      "h": "024191ff9c27",
+      "t": "**먼저 리허설하세요.** 한 발표자는 전체 화면을 나가면 발표가 끝난다고 했습니다. 창 모드에서 발표자 모드를 시작하라고 제안했습니다."
+    },
+    "rev:openslide:qa[1][2]": {
+      "h": "9dcdafe8fa18",
+      "t": "발표자의 보고서"
+    },
+    "rev:openslide:qa[2][0]": {
+      "h": "b49808f54dce",
+      "t": "Open Slide를 사용하려면 코딩을 알아야 하나요?"
+    },
+    "rev:openslide:qa[2][1]": {
+      "h": "963c5e3909d7",
+      "t": "**아니요.** 터미널 버전에서는 에이전트가 일상적인 문장으로 된 프롬프트를 바탕으로 슬라이드를 작성하며, 슬라이드 텍스트는 직접 수정할 수 있어요."
+    },
+    "rev:openslide:qa[2][2]": {
+      "h": "eaeb8de864a7",
+      "t": "Open Slide 시작하기"
+    },
+    "rev:openslide:qa[3][0]": {
+      "h": "ab4cb29196f8",
+      "t": "AI 없이 Open Slide를 사용할 수 있나요?"
+    },
+    "rev:openslide:qa[3][1]": {
+      "h": "792c10bd85b1",
+      "t": "**네.** 터미널 버전에서는 기존 슬라이드를 복제하고 수정할 수 있으며, Agent-Native 버전에는 페이지, 텍스트, 도형을 추가하는 수동 도구가 포함되어 있어요."
+    },
+    "rev:openslide:qa[3][2]": {
+      "h": "866146a28cac",
+      "t": "Open Slide의 기능"
+    },
+    "rev:openslide:qa[4][0]": {
+      "h": "03e9132208be",
+      "t": "터미널 없이 사용할 수 있는 Open Slide 앱이 있나요?"
+    },
+    "rev:openslide:qa[4][1]": {
+      "h": "4ff96507b703",
+      "t": "**네.** Agent-Native 버전은 에이전트 패널 없이 샘플 프레젠테이션, 수동 편집 기능, 댓글 스레드를 갖춘 로컬 앱으로 열려요."
+    },
+    "rev:openslide:qa[4][2]": {
+      "h": "02da13d7fd2f",
+      "t": "Agent-Native 버전 사용 방법"
+    },
+    "rev:openslide:qa[5][0]": {
+      "h": "10661b8e3939",
+      "t": "Open Slide 프레젠테이션을 웹페이지로 공유할 수 있나요?"
+    },
+    "rev:openslide:qa[5][1]": {
+      "h": "5875fe00612f",
+      "t": "**네.** 일반 웹 호스팅 서비스에 올릴 수 있는 작은 웹사이트를 만들거나 PDF로 내보낼 수 있어요. Safari에서는 PDF를 만들 수 없으니 Chrome을 사용하세요."
+    },
+    "rev:openslide:qa[5][2]": {
+      "h": "df9e0051ef43",
+      "t": "Open Slide의 내보내기 기능"
+    },
+    "rev:openslide:rep:fb[0].love": {
+      "h": "bcd3c91d6236",
+      "t": "한 사용자는 표를 수정하기 어렵다고 했지만 **내보낸 슬라이드의 모양**은 마음에 들어 해요."
+    },
+    "rev:openslide:rep:fb[0].miss": {
+      "h": "f0aaa3e7553f",
+      "t": "사용자들은 **표와 애니메이션이 유지되는 PowerPoint 내보내기 기능**과 화상 통화 중 더 안정적인 제어 기능을 원해요. 인용한 보고서는 문제가 생겼을 때 사용자들이 찾는 Open Slide 공개 이슈 목록에서 가져왔어요."
+    },
+    "rev:openslide:rep:fb[0].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "안녕하세요. 훌륭한 슬라이드 프레임워크를 만들어 주셔서 감사합니다."
+    },
+    "rev:openslide:rep:fb[0].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:openslide:rep:fb[0].q[1].text": {
+      "h": "e21e7cbe98aa",
+      "t": ".pptx를 만든 뒤에는 표를 수정하기 어려워지지만, 현재 내보낸 결과물의 시각적 품질은 괜찮아요"
+    },
+    "rev:openslide:rep:fb[0].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:openslide:rep:fb[0].q[2].text": {
+      "h": "831432535b50",
+      "t": "PPTX로 다운로드하면 아무것도 남지 않아요"
+    },
+    "rev:openslide:rep:fb[0].q[2].source": {
+      "h": "059b5760536b",
+      "t": "GitHub, 2026, 전환 효과와 애니메이션 관련"
+    },
+    "rev:openslide:note:editable-pptx-files": {
+      "h": "7bc36b2a03d8",
+      "t": "Open Slide 2.6.0의 소스 코드에서는 PowerPoint 가져오기 기능을 찾지 못했지만, 릴리스 노트에는 수정 가능한 PowerPoint 내보내기 기능이 설명되어 있어요."
+    },
+    "rev:openslide:note:live-editing": {
+      "h": "7333c09c708b",
+      "t": "Open Slide에서는 파일을 번갈아 사용해 보세요."
+    },
+    "rev:openslide:note:macro-decks": {
+      "h": "8ebfaedb012d",
+      "t": "Open Slide 2.6.0의 소스 코드에서는 PowerPoint 가져오기 기능을 찾지 못했어요."
+    },
+    "rev:openslide:note:slide-layouts": {
+      "h": "bfc290c2f639",
+      "t": "Open Slide는 자리 표시자가 있는 레이아웃 대신 테마를 사용해요."
+    },
+    "rev:openslide:note:presenter-view": {
+      "h": "27b1d2067dca",
+      "t": "Open Slide의 발표자 보기에는 발표자 노트가 포함되어 있어요."
+    },
+    "rev:openslide:note:pdf-export": {
+      "h": "8e3422bd529c",
+      "t": "Open Slide는 Safari에서 PDF를 내보낼 수 없어요."
+    },
+    "rev:openslide:note:hidden-slides": {
+      "h": "0f577f96ba3b",
+      "t": "Skip slides 모드를 사용하면 Open Slide에서 짧은 발표 버전을 만들 수 있어요. Agent-Native 버전용이에요."
+    },
+    "rev:openslide:note:print-handouts": {
+      "h": "a2f5eb47aaef",
+      "t": "Print handouts 모드를 사용하면 메모 공간이 있는 페이지를 추가할 수 있어요. Agent-Native 버전용이에요."
+    },
+    "rev:openslide:note:slide-comments": {
+      "h": "0d6a9cb29dfc",
+      "t": "터미널 버전에서 댓글은 에이전트에게 전달하는 지시사항이에요. Agent-Native 버전의 코드에는 답글을 주고받을 수 있는 로컬 댓글 기능이 표시되어 있어요."
+    },
+    "rev:openslide:note:slide-transitions": {
+      "h": "37d9277aacfa",
+      "t": "Open Slide의 전환 효과는 PowerPoint로 내보낼 때 유지되지 않아요."
+    },
+    "rev:openslide:note:font-replacement": {
+      "h": "174bb0b9effd",
+      "t": "Open Slide의 Design 패널에서는 글꼴을 함께 사용하도록 만든 슬라이드의 글꼴을 변경할 수 있어요."
+    },
+    "orig:powerpoint:plans": {
+      "h": "c9eac3d3ed07",
+      "t": "Microsoft 365 Personal에는 데스크톱 PowerPoint가 포함되어 있으며, 요금은 월 $9.99 또는 연 $99.99예요. 웹용 PowerPoint는 무료예요. 2026년 12월 확인."
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "PowerPoint 대안 비교"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "PowerPoint for Mac에서 열린 NASA 은하 슬라이드. 위쪽에는 리본 메뉴가 있고 왼쪽에는 축소판이 있어요"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "PowerPoint for Mac에서 열린 NASA 발표 자료의 은하 슬라이드. 위쪽에는 리본 메뉴가 있고 왼쪽에는 축소판, 아래쪽에는 노트가 있어요."
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "PowerPoint for Mac에서 NASA 발표 자료의 표지."
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "PowerPoint for Mac에서 선택한 은하 슬라이드의 제목. 리본 메뉴에 글꼴이 표시되어 있어요."
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "PowerPoint for Mac에서 격자 형태로 표시한 NASA 프레젠테이션의 슬라이드 31개 전체."
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "PowerPoint for Mac의 전환 탭에서 은하 슬라이드에 페이드 효과를 선택한 모습."
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "PowerPoint 파일을 여는 무료 오피스 제품군 전체를 원한다면"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "Mac, iPhone 또는 iPad에서 세련된 발표 자료를 만들고 싶다면"
+    },
+    "gr:reviews/openslide:Microsoft PowerPoint:Performance.s": {
+      "h": "c4ac2c64c60a",
+      "t": "PowerPoint 테스트에서는 세 가지 작업 중 두 가지가 너무 빨리 끝나 시간을 안정적으로 측정하기 어려웠어요."
+    },
+    "gr:reviews/openslide:Microsoft PowerPoint:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "등급 미산정"
+    },
+    "gr:reviews/openslide:Open Slide:User feedback.s": {
+      "h": "7c0d7290a270",
+      "t": "Open Slide 프레젠테이션 편집기에 대한 직접 경험담을 10개 미만으로 확인했기 때문에 사용자 피드백 등급을 산정하지 않았어요."
+    },
+    "gr:reviews/openslide:Open Slide:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고가 너무 적어요"
+    }
+  }
+}
