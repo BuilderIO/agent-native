@@ -553,16 +553,49 @@ it("grades iTerm2 against Warp without changing the Warp and Ghostty grades", ()
   expect(speedRatios(["Warp", "iTerm2"], extra)[0]).toBe(1);
 });
 
-// oracle-change: VectorCraft and SVG-Edit completed the December 24 map test; Illustrator has not been timed yet.
-it("grades VectorCraft and SVG-Edit on Illustrator and leaves Illustrator ungraded", () => {
+// oracle-change: Illustrator joined the map test on December 25, so all three scores were worked out again.
+it("grades Illustrator, VectorCraft and SVG-Edit on one map", () => {
   const guide = alternatives.find((page) => page.slug === "illustrator");
   assert(guide);
-  const { originalScores, rows } = guideScores(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(84.0653, 4);
+  const speed = (app: string) => rows.find((row) => row.app === app);
+  expect(speed("VectorCraft")?.performance).toBe(100);
+  expect(speed("SVG-Edit")?.performance).toBeCloseTo(80.731, 4);
+  // The work between steps is told for all three apps, never for one alone.
+  expect(fieldwork?.trial?.method).toContain(
+    "All three apps kept using the processor between steps",
+  );
+  expect(fieldwork?.trial?.method).not.toContain("SVG-Edit also kept working");
+});
+
+// oracle-change: SolidCraft and FreeCAD completed the December 25 test. SOLIDWORKS only runs on Windows and wasn’t in it.
+it("grades SolidCraft and FreeCAD on one model and leaves SOLIDWORKS ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "solidworks");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
   expect(originalScores.performance).toBeNull();
-  const timed = rows.filter((row) => row.performance !== null);
-  expect(timed.map((row) => row.app)).toEqual(["VectorCraft", "SVG-Edit"]);
-  expect(timed[0]?.performance).toBe(100);
-  expect(timed[1]?.performance).toBeCloseTo(80.895, 2);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("SolidCraft")).toBeCloseTo(97.476, 2);
+  expect(speed("FreeCAD")).toBeCloseTo(42.466, 2);
+  assert(fieldwork?.trial);
+  expect(
+    matchedTasks(["SolidCraft", "FreeCAD"], fieldwork.trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [1023.5, 7943.2],
+    [5126.8, 4648.3],
+    [657, 1398.1],
+  ]);
+  for (const id of ["solidcraft", "freecad"]) {
+    const review = reviews.find((item) => item.id === id);
+    assert(review);
+    expect(reviewReport(review).score.performanceNote).toMatch(
+      /^We timed (SolidCraft 0\.71\.0|FreeCAD 26\.3\.0) on a Mac\./,
+    );
+  }
 });
 
 // oracle-change: Audacity and SoundCraft completed the December 25 test; Audition has not been timed yet.
@@ -587,7 +620,7 @@ it("grades Audacity and SoundCraft on Audition with the wait our timer misses, a
   ]);
 });
 
-// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD left this list when it was timed on December 25.
+// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25.
 it.each([
   "acrobat",
   "amplitude",
@@ -595,7 +628,6 @@ it.each([
   "notion",
   "onenote",
   "powerpoint",
-  "solidworks",
   "substance-3d-painter",
   "todoist",
 ])("publishes no timing or speed grade for %s", (slug) => {

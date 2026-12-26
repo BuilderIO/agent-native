@@ -1,3 +1,4 @@
+import { solidworksPerformance } from "../solidworks-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -8,6 +9,7 @@ export const solidworks: OriginalGuide = {
   plans:
     "SOLIDWORKS lists Design Standard at $2,820 a year for one US user before local tax. Professional adds photorealistic rendering at $3,456 a year. Premium adds cable routing at $4,716 a year. For personal projects, SOLIDWORKS for Makers costs $48 a year. Commercial SOLIDWORKS can’t open native Makers files. Checked December 2026.",
   guideLink: "See free SOLIDWORKS alternatives",
+  performance: solidworksPerformance,
   slides: [
     {
       src: "/store-preview/guides/solidworks/control-panel-solidworks.webp",

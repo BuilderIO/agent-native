@@ -1,3 +1,4 @@
+import { solidworksPerformance } from "../solidworks-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -66,6 +67,7 @@ export const freecad: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**FreeCAD can take a new design well beyond the sketch.** You can make moving joints, draw the part and plan milling cuts. SOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place.",
+  performance: solidworksPerformance.summary,
   compatibility: {
     heading: "Can I send an edited part back to someone using SOLIDWORKS?",
     table: {

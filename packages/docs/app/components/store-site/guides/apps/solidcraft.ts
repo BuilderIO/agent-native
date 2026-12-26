@@ -1,3 +1,4 @@
+import { solidworksPerformance } from "../solidworks-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -37,6 +38,7 @@ export const solidcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**What happens after you model the part?** SolidCraft’s documentation lists a built-in workspace for rendering. SOLIDWORKS lists photorealistic rendering on Professional and Premium. For machining, SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists it on its roadmap.",
+  performance: solidworksPerformance.summary,
   compatibility: {
     heading: "Can I bring my SOLIDWORKS parts with me?",
     table: {

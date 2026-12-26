@@ -1,8 +1,10 @@
+import { solidworksTrial } from "../solidworks-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const solidworks: GuideData = {
   slug: "solidworks",
+  trial: solidworksTrial,
   grid: {
     apps: ["SOLIDWORKS", "SolidCraft", "FreeCAD"],
     rows: [

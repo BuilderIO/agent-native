@@ -1095,13 +1095,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/illustrator": {
-    "Adobe Illustrator": {
-      Performance: {
-        sentence:
-          "We haven’t timed Illustrator yet. When we do, we’ll work out all the scores again.",
-        status: "Not tested",
-      },
-    },
     "SVG-Edit": {
       "User feedback": {
         sentence:
@@ -1874,11 +1867,6 @@ export const gradeReasons: Partial<
           "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
-        status: "Can't test yet",
-      },
     },
     SOLIDWORKS: {
       Development: {
@@ -1896,11 +1884,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
-        status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
         status: "Can't test yet",
       },
     },
@@ -2780,11 +2763,6 @@ export const gradeReasons: Partial<
           "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD.",
-        status: "Can't test yet",
-      },
     },
     SOLIDWORKS: {
       Development: {
@@ -3604,11 +3582,6 @@ export const gradeReasons: Partial<
           "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as SolidCraft.",
-        status: "Can't test yet",
-      },
     },
   },
   "reviews/soundcraft": {
@@ -3700,13 +3673,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/svgedit": {
-    "Adobe Illustrator": {
-      Performance: {
-        sentence:
-          "We haven’t timed Illustrator yet. When we do, we’ll work out all the scores again.",
-        status: "Not tested",
-      },
-    },
     "SVG-Edit": {
       "User feedback": {
         sentence:
@@ -3819,13 +3785,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/vectorcraft": {
-    "Adobe Illustrator": {
-      Performance: {
-        sentence:
-          "We haven’t timed Illustrator yet. When we do, we’ll work out all the scores again.",
-        status: "Not tested",
-      },
-    },
     VectorCraft: {},
   },
   "reviews/vikunja": {

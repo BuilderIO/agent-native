@@ -4188,6 +4188,8 @@ const messages = {
       "{{shared}} 出現在兩項比較中。它的評分來自與 {{other}} 的測試。{{extra}} 的評分來自與 {{shared}} 比較的獨立測試。",
     timedVersion:
       "我們對 {{app}} {{timed}} 進行了測速，尚未對本頁多數檢查所使用的 {{checked}} 版本測速。",
+    timedMacDocs:
+      "我們在 Mac 上對 {{app}} {{timed}} 進行了測速。本頁其餘檢查大多來自其 {{checked}} 版本文件。",
   },
   grades: {
     app: "應用程式",
@@ -4207,6 +4209,8 @@ const messages = {
     referenceNote:
       "基準應用程式（—）：檔案格式由這款應用程式定義。它在「相容性」一項的 100 分會計入「整體」，但這不是測試結果，也不計入已測試的百分比。",
     borderline: "臨界",
+    borderlineNote:
+      "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",
     roundOmitted: "略去一輪",
     rangeTo: "至",
   },

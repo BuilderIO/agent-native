@@ -1494,9 +1494,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 other: page.separateTests.other,
                 extra: page.separateTests.extra,
               }),
-            ...(page.timedVersions ?? []).map((version) =>
-              t("speed.timedVersion", version),
-            ),
+            ...(page.timedVersions ?? []).flatMap(({ others, ...version }) => {
+              if (!others) return [t("speed.timedVersion", version)];
+              if (page.locale === "en-US") return [];
+              return [t("speed.timedMacDocs", version)];
+            }),
           ].filter((note) => typeof note === "string")}
         />
       )}

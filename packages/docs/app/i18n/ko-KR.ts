@@ -4358,6 +4358,8 @@ const koKR = {
       "{{shared}} 앱은 두 가지 비교에 포함됩니다. 이 앱의 등급은 {{other}} 테스트에서 나온 것입니다. {{extra}}의 등급은 {{shared}} 대비 별도 테스트에서 나온 것입니다.",
     timedVersion:
       "{{app}} {{timed}} 버전의 속도를 측정했습니다. 이 페이지에서 대부분의 확인에 사용한 {{checked}} 버전은 측정하지 않았습니다.",
+    timedMacDocs:
+      "Mac에서 {{app}} {{timed}} 버전의 속도를 측정했습니다. 이 페이지의 다른 확인 항목은 대부분 {{checked}} 버전 문서를 바탕으로 합니다.",
   },
   grades: {
     app: "앱",
@@ -4377,6 +4379,8 @@ const koKR = {
     referenceNote:
       "기준 앱(—): 이 앱이 파일 형식을 정합니다. 호환성 점수 100점은 종합에 반영되지만, 테스트 결과가 아니므로 테스트한 비율에는 포함되지 않습니다.",
     borderline: "경계선상",
+    borderlineNote:
+      "{{column}}({{app}}): 이 등급은 경계선상에 있습니다. 한 회차를 제외하면 점수는 {{low}}~{{high}}입니다.",
     roundOmitted: "한 회차를 제외함",
     rangeTo: "~",
   },
