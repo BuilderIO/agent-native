@@ -1357,12 +1357,17 @@ it.each([
         const column = [
           ...headers.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g),
         ].findIndex(([, label]) => label?.includes(messages.col.performance));
-        const cells = html.split('id="score-' + id + '"')[1]?.split("</tr>")[0];
+        const cells = html
+          .split('id="score-' + id + '"')
+          .at(1)
+          ?.split("</tr>")
+          .at(0);
         assert(cells || column === -1, path + id);
         const cell = [
           ...(cells ?? "").matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g),
-        ][column - 1]?.[1];
-        expect(Boolean(cell?.includes("<strong"))).toBe(
+        ];
+        const value = column > 0 ? cell.at(column - 1)?.at(1) : undefined;
+        expect(Boolean(value?.includes("<strong"))).toBe(
           row.performance !== null,
         );
         expect(html).not.toContain("FilmCraft got its speed letter");
