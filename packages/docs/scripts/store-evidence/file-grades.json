@@ -166,14 +166,11 @@
   },
   "loom": {
     "label": "Local MP4 previews, opening only",
-    "total": 10,
+    "total": 12,
     "openingOnly": true,
-    "passed": {
-      "Agent-Native Clips": 10
-    },
-    "note": "Graded on 10 published MP4 screen recordings from Microsoft’s Visual Studio Code documentation (vscode-docs, Code Basics, CC BY 3.0 US). We checked local opening only. We didn’t test audio, uploads, Loom links or sending edited files back.",
-    "notes": {
-      "Agent-Native Clips": "In Chrome 159 on Ubuntu 24.04, the Clips beta file reader (bb9dbbb4) read every video’s dimensions and duration correctly. Three preview frames per video matched FFmpeg within our tolerance. In a separate check, 11 of 12 recordings we made passed. One preview frame differed. Those recordings don’t count toward the grade."
+    "passed": {},
+    "counts": {
+      "Agent-Native Clips": "11 of 12 MP4 recordings passed our preview check. Clips read the size and length of all 12, but one preview frame differed from the original. We made these recordings ourselves, so they don’t earn a letter."
     }
   },
   "capcut": {
