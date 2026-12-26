@@ -1474,6 +1474,94 @@ describe("integrations plugin routes", () => {
     );
   });
 
+  describe("an unowned bot set by environment variables", () => {
+    const telegram = { ...adapter, platform: "telegram", label: "Telegram" };
+    const telegramKeys = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_WEBHOOK_SECRET"];
+    const savedKeys = new Map<string, string | undefined>();
+
+    beforeEach(() => {
+      for (const key of telegramKeys) {
+        savedKeys.set(key, process.env[key]);
+        delete process.env[key];
+      }
+      process.env.TELEGRAM_BOT_TOKEN = "fake-telegram-bot-token";
+      getSessionMock.mockResolvedValue({ email: "org-admin@example.test" });
+      getOrgContextMock.mockResolvedValue({ orgId: "org-b", role: "owner" });
+      readOrgMemberRoleMock.mockResolvedValue("owner");
+      resolveOrgScopeForEmailMock.mockResolvedValue({
+        status: "organization",
+        orgId: "org-b",
+      });
+    });
+
+    afterEach(() => {
+      for (const [key, value] of savedKeys) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+    });
+
+    it.each(["enable", "disable"])(
+      "cannot be claimed by an organization admin who can %s channels",
+      async (action) => {
+        const nitroApp = createNitroApp();
+        await createIntegrationsPlugin({ adapters: [telegram] })(nitroApp);
+
+        const result = await dispatch(
+          nitroApp,
+          `/_agent-native/integrations/telegram/${action}`,
+          "POST",
+        );
+
+        expect(result.status).toBe(403);
+        expect(saveIntegrationConfigMock).not.toHaveBeenCalled();
+        expect(canManageDeploymentWithoutOrgMock).toHaveBeenCalledWith(
+          "org-admin@example.test",
+        );
+      },
+    );
+
+    it("can be claimed by a deployment admin", async () => {
+      canManageDeploymentWithoutOrgMock.mockReturnValue(true);
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({ adapters: [telegram] })(nitroApp);
+
+      const result = await dispatch(
+        nitroApp,
+        "/_agent-native/integrations/telegram/enable",
+        "POST",
+      );
+
+      expect(result.status).toBe(200);
+      expect(saveIntegrationConfigMock).toHaveBeenCalledWith(
+        "telegram",
+        { enabled: true, ownerOrgId: "org-b" },
+        "default",
+        "org-admin@example.test",
+      );
+    });
+
+    it("can still be claimed by an organization admin when no bot is set in the environment", async () => {
+      delete process.env.TELEGRAM_BOT_TOKEN;
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({ adapters: [telegram] })(nitroApp);
+
+      const result = await dispatch(
+        nitroApp,
+        "/_agent-native/integrations/telegram/enable",
+        "POST",
+      );
+
+      expect(result.status).toBe(200);
+      expect(saveIntegrationConfigMock).toHaveBeenCalledWith(
+        "telegram",
+        { enabled: true, ownerOrgId: "org-b" },
+        "default",
+        "org-admin@example.test",
+      );
+    });
+  });
+
   it("needs a current admin of the recorded organization, even for the previous owner", async () => {
     getSessionMock.mockResolvedValue({ email: "first-admin@example.test" });
     getOrgContextMock.mockResolvedValue({ orgId: "org-second", role: "owner" });
@@ -3366,6 +3454,73 @@ describe("integrations plugin routes", () => {
     expect(markTaskRetryableMock).not.toHaveBeenCalled();
     expect(markTaskCompletedMock).not.toHaveBeenCalled();
   });
+
+  it.each(["telegram", "whatsapp", "microsoft-teams"])(
+    "restores the stored %s service scope for a reply retry",
+    async (platform) => {
+      process.env.NODE_ENV = "production";
+      process.env.A2A_SECRET = "fake-task-signing-key";
+      const context = await vi.importActual<
+        typeof import("../server/request-context.js")
+      >("../server/request-context.js");
+      const { getRequestContext } =
+        await import("../server/request-context.js");
+      vi.mocked(getRequestContext).mockImplementation(
+        context.getRequestContext,
+      );
+      onTestFinished(() => {
+        vi.mocked(getRequestContext).mockReset();
+      });
+      runWithRequestContextMock.mockImplementation((ctx, fn) =>
+        context.runWithRequestContext(
+          ctx as import("../server/request-context.js").RequestContext,
+          fn,
+        ),
+      );
+      const task = {
+        ...claimedTask(2),
+        platform,
+        ownerEmail: `integration@${platform}`,
+      };
+      task.payload = JSON.stringify({
+        kind: "response-delivery",
+        principalType: "service",
+        incoming: { ...JSON.parse(task.payload).incoming, platform },
+        message: { text: "retry", platformContext: {} },
+      });
+      claimPendingTaskMock.mockResolvedValueOnce(task);
+      let seen;
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({
+        adapters: [
+          {
+            ...adapter,
+            platform,
+            async sendResponse() {
+              seen = getRequestContext();
+              return { status: "delivered" };
+            },
+          },
+        ],
+      })(nitroApp);
+      const result = await dispatch(
+        nitroApp,
+        "/_agent-native/integrations/process-task",
+        "POST",
+        { taskId: task.id },
+        signedTaskHeaders(task.id),
+      );
+      expect(result.status).toBe(200);
+      expect(seen).toMatchObject({
+        userEmail: task.ownerEmail,
+        defaultAgentEngineScope: "deployment",
+        isIntegrationCaller: true,
+        integrationReplyPlatform: platform,
+      });
+      expect(processIntegrationTaskMock).not.toHaveBeenCalled();
+      expect(markTaskCompletedMock).toHaveBeenCalledWith(task.id);
+    },
+  );
 
   it("delivers a response checkpoint without rerunning the mutation", async () => {
     process.env.NODE_ENV = "development";

@@ -19,6 +19,12 @@ const mockGetRequestContext = vi.fn<
   | {
       isSyntheticTraffic?: boolean;
       isIntegrationCaller?: boolean;
+      integrationReplyPlatform?: string;
+      integration?: {
+        taskId?: string;
+        principalType?: "user" | "service";
+        incoming: { platform: string };
+      };
       agentRunAnonymous?: boolean;
       orgScope?: "personal";
       providerKeyOrg?: { orgId: string; userEmail: string };
@@ -87,6 +93,15 @@ vi.mock("./request-context.js", () => ({
   getRequestBuilderStorageCredentialOrgId: () =>
     mockGetRequestBuilderStorageCredentialOrgId(),
 }));
+const mockGetIntegrationConfig = vi.fn();
+const mockIsOrgMember = vi.fn();
+vi.mock("../org/membership.js", () => ({
+  isOrgMember: (orgId: string, email: string) => mockIsOrgMember(orgId, email),
+}));
+vi.mock("../integrations/config-store.js", () => ({
+  getIntegrationConfig: (platform: string) =>
+    mockGetIntegrationConfig(platform),
+}));
 vi.mock("../org/context.js", () => ({
   resolveOrgIdForEmail: (...args: any[]) => mockResolveOrgIdForEmail(...args),
 }));
@@ -130,6 +145,7 @@ import {
   recordBuilderGatewayAuthFailure,
   recordProviderCredentialAuthFailure,
   resolveCredentialWriteScope,
+  hasDeploymentMessagingBotCredentials,
   writeBuilderCredentials,
   deleteBuilderCredentials,
   resolveBuilderCredential,
@@ -225,6 +241,19 @@ beforeEach(() => {
   delete process.env.ZOOM_CLIENT_SECRET;
   delete process.env.SLACK_SIGNING_SECRET;
   delete process.env.SLACK_BOT_TOKEN;
+  delete process.env.TELEGRAM_BOT_TOKEN;
+  delete process.env.TELEGRAM_WEBHOOK_SECRET;
+  delete process.env.WHATSAPP_ACCESS_TOKEN;
+  delete process.env.WHATSAPP_PHONE_NUMBER_ID;
+  delete process.env.MICROSOFT_TEAMS_APP_ID;
+  delete process.env.MICROSOFT_TEAMS_APP_PASSWORD;
+  delete process.env.MICROSOFT_TEAMS_APP_TENANT_ID;
+  delete process.env.WHATSAPP_VERIFY_TOKEN;
+  delete process.env.WHATSAPP_APP_SECRET;
+  delete process.env.MICROSOFT_TEAMS_ALLOWED_TENANT_IDS;
+  mockGetIntegrationConfig.mockReset();
+  mockIsOrgMember.mockReset().mockResolvedValue(false);
+  mockGetIntegrationConfig.mockResolvedValue(null);
   delete process.env.GITHUB_TOKEN;
   delete process.env.GITHUB_INTEGRATION_CLIENT_ID;
   delete process.env.GITHUB_INTEGRATION_CLIENT_SECRET;
@@ -2359,6 +2388,261 @@ describe("resolveSecret (generic)", () => {
         resolveSecret("SLACK_SIGNING_SECRET"),
       ).rejects.toBeInstanceOf(CredentialStoreUnavailableError);
     });
+  });
+
+  const MESSAGING_BOT_KEYS = [
+    ["TELEGRAM_BOT_TOKEN", "telegram"],
+    ["TELEGRAM_WEBHOOK_SECRET", "telegram"],
+    ["WHATSAPP_ACCESS_TOKEN", "whatsapp"],
+    ["WHATSAPP_PHONE_NUMBER_ID", "whatsapp"],
+    ["WHATSAPP_VERIFY_TOKEN", "whatsapp"],
+    ["WHATSAPP_APP_SECRET", "whatsapp"],
+    ["MICROSOFT_TEAMS_APP_ID", "microsoft-teams"],
+    ["MICROSOFT_TEAMS_APP_PASSWORD", "microsoft-teams"],
+    ["MICROSOFT_TEAMS_APP_TENANT_ID", "microsoft-teams"],
+    ["MICROSOFT_TEAMS_ALLOWED_TENANT_IDS", "microsoft-teams"],
+  ] as const;
+
+  function deployBotKey(key: string) {
+    process.env.NODE_ENV = "production";
+    process.env[key] = `fake-deploy-${key}`;
+    mockIsLocalDatabase.mockReturnValue(false);
+    mockReadAppSecret.mockResolvedValue(null);
+  }
+
+  function integrationOwnedBy(
+    platform: string,
+    owner: string | null,
+    ownerOrgId: string | null,
+  ) {
+    mockGetIntegrationConfig.mockImplementation(async (requested: string) =>
+      requested === platform
+        ? {
+            platform,
+            configKey: "default",
+            configData: { enabled: true, ownerOrgId },
+            owner,
+            updatedAt: 1,
+          }
+        : null,
+    );
+  }
+
+  it.each(MESSAGING_BOT_KEYS)(
+    "uses the deployed %s to answer a message the %s bot received, whoever the run acts for",
+    async (key, platform) => {
+      deployBotKey(key);
+      integrationOwnedBy(platform, "owner@a.example", "org-a");
+      mockGetRequestUserEmail.mockReturnValue(`integration@${platform}`);
+      mockGetRequestContext.mockReturnValue({
+        isIntegrationCaller: true,
+        integrationReplyPlatform: platform,
+      });
+      expect(await resolveSecret(key)).toBe(`fake-deploy-${key}`);
+
+      mockGetRequestUserEmail.mockReturnValue("linked-member@b.example");
+      mockGetRequestOrgId.mockReturnValue("org-b");
+      expect(await resolveSecret(key)).toBe(`fake-deploy-${key}`);
+    },
+  );
+
+  it.each(MESSAGING_BOT_KEYS)(
+    "uses the deployed %s for a member of the organization that owns the %s integration",
+    async (key, platform) => {
+      deployBotKey(key);
+      integrationOwnedBy(platform, "owner@a.example", "org-a");
+      mockGetRequestUserEmail.mockReturnValue("member@a.example");
+      mockGetRequestOrgId.mockReturnValue("org-a");
+      mockIsOrgMember.mockResolvedValue(true);
+
+      expect(await resolveSecret(key)).toBe(`fake-deploy-${key}`);
+      expect(mockIsOrgMember).toHaveBeenCalledWith("org-a", "member@a.example");
+    },
+  );
+
+  it.each(MESSAGING_BOT_KEYS)(
+    "does not give the deployed %s to another organization on the deployment",
+    async (key, platform) => {
+      deployBotKey(key);
+      integrationOwnedBy(platform, "owner@a.example", "org-a");
+      mockGetRequestUserEmail.mockReturnValue("admin@b.example");
+      mockGetRequestOrgId.mockReturnValue("org-b");
+
+      expect(await resolveSecret(key)).toBeNull();
+    },
+  );
+
+  it("does not treat a Slack service principal or a former member as a bot owner", async () => {
+    deployBotKey("TELEGRAM_BOT_TOKEN");
+    integrationOwnedBy("telegram", "owner@a.example", "org-a");
+    mockGetRequestOrgId.mockReturnValue("org-a");
+    mockGetRequestUserEmail.mockReturnValue("integration@slack");
+    mockGetRequestContext.mockReturnValue({
+      isIntegrationCaller: true,
+      integrationReplyPlatform: "slack",
+      integration: {
+        principalType: "service",
+        incoming: { platform: "slack" },
+      },
+    });
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+
+    mockGetRequestContext.mockReturnValue({});
+    mockGetRequestUserEmail.mockReturnValue("former@a.example");
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+    mockIsOrgMember.mockRejectedValue(new Error("membership unavailable"));
+    await expect(resolveSecret("TELEGRAM_BOT_TOKEN")).rejects.toThrow();
+  });
+
+  it("uses the deployed Telegram token for the owner of a personal Telegram integration only", async () => {
+    deployBotKey("TELEGRAM_BOT_TOKEN");
+    integrationOwnedBy("telegram", " Owner@Example.test ", null);
+    mockGetRequestUserEmail.mockReturnValue(" OWNER@example.test ");
+
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBe(
+      "fake-deploy-TELEGRAM_BOT_TOKEN",
+    );
+
+    mockGetRequestUserEmail.mockReturnValue("someone@b.example");
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+  });
+
+  it("does not give the deployed Telegram token when the saved integration has no owner", async () => {
+    deployBotKey("TELEGRAM_BOT_TOKEN");
+    integrationOwnedBy("telegram", null, null);
+    mockGetRequestUserEmail.mockReturnValue("admin@b.example");
+
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+  });
+
+  it("does not give the deployed Telegram token to a signed-in user before the integration has an owner", async () => {
+    deployBotKey("TELEGRAM_BOT_TOKEN");
+    mockGetRequestUserEmail.mockReturnValue("admin@b.example");
+    mockGetRequestOrgId.mockReturnValue("org-b");
+
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+    expect(mockGetIntegrationConfig).toHaveBeenCalledWith("telegram");
+  });
+
+  it("keeps the deployed bot credentials from signed-in requests in a hosted workspace", async () => {
+    deployBotKey("TELEGRAM_BOT_TOKEN");
+    process.env.AGENT_NATIVE_WORKSPACE = "1";
+    integrationOwnedBy("telegram", "owner@a.example", "org-a");
+    mockGetRequestUserEmail.mockReturnValue("member@a.example");
+    mockGetRequestOrgId.mockReturnValue("org-a");
+
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+
+    mockGetRequestUserEmail.mockReturnValue("integration@telegram");
+    mockGetRequestOrgId.mockReturnValue(undefined);
+    mockGetRequestContext.mockReturnValue({
+      isIntegrationCaller: true,
+      integrationReplyPlatform: "telegram",
+    });
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+  });
+
+  it("reports which platforms have a bot set by environment variables, except in a hosted workspace", () => {
+    for (const [key] of MESSAGING_BOT_KEYS) delete process.env[key];
+    deployBotKey("TELEGRAM_BOT_TOKEN");
+
+    expect(hasDeploymentMessagingBotCredentials("telegram")).toBe(true);
+    expect(hasDeploymentMessagingBotCredentials("whatsapp")).toBe(false);
+    expect(hasDeploymentMessagingBotCredentials("slack")).toBe(false);
+
+    process.env.AGENT_NATIVE_WORKSPACE = "1";
+    expect(hasDeploymentMessagingBotCredentials("telegram")).toBe(false);
+  });
+
+  it("treats only a run of the same platform as the bot", async () => {
+    deployBotKey("TELEGRAM_BOT_TOKEN");
+    integrationOwnedBy("telegram", "owner@a.example", "org-a");
+    mockGetRequestUserEmail.mockReturnValue("integration@telegram");
+    mockGetRequestOrgId.mockReturnValue("org-b");
+    mockGetRequestContext.mockReturnValue({});
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+
+    mockGetRequestContext.mockReturnValue({
+      isIntegrationCaller: true,
+      integrationReplyPlatform: "whatsapp",
+    });
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+  });
+
+  it("does not give the deployed bot token to another organization's integration run that is not answering the bot", async () => {
+    deployBotKey("TELEGRAM_BOT_TOKEN");
+    integrationOwnedBy("telegram", "owner@a.example", "org-a");
+    mockGetRequestUserEmail.mockReturnValue("member@b.example");
+    mockGetRequestOrgId.mockReturnValue("org-b");
+
+    mockGetRequestContext.mockReturnValue({ isIntegrationCaller: true });
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+
+    mockGetRequestContext.mockReturnValue({
+      isIntegrationCaller: true,
+      integration: {
+        taskId: "job:daily:1",
+        incoming: { platform: "telegram" },
+      },
+    });
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+
+    mockGetRequestContext.mockReturnValue({
+      integrationReplyPlatform: "telegram",
+    });
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+  });
+
+  it("keeps synthetic and anonymous runs away from the deployed bot credentials", async () => {
+    deployBotKey("TELEGRAM_BOT_TOKEN");
+    integrationOwnedBy("telegram", "owner@a.example", "org-a");
+    mockGetRequestUserEmail.mockReturnValue("member@a.example");
+    mockGetRequestOrgId.mockReturnValue("org-a");
+
+    mockGetRequestContext.mockReturnValue({ isSyntheticTraffic: true });
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+
+    mockGetRequestContext.mockReturnValue({ agentRunAnonymous: true });
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+  });
+
+  it("looks up the integration owner only for deployed bot credentials", async () => {
+    process.env.NODE_ENV = "production";
+    process.env.GITHUB_TOKEN = "fake-deploy-github-token";
+    mockIsLocalDatabase.mockReturnValue(false);
+    mockReadAppSecret.mockResolvedValue(null);
+    mockGetRequestUserEmail.mockReturnValue("member@a.example");
+    mockGetRequestOrgId.mockReturnValue("org-a");
+
+    expect(await resolveSecret("GITHUB_TOKEN")).toBeNull();
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+    expect(mockGetIntegrationConfig).not.toHaveBeenCalled();
+  });
+
+  it("fails the lookup instead of using the deployed bot token when the integration owner cannot be read", async () => {
+    deployBotKey("TELEGRAM_BOT_TOKEN");
+    mockGetRequestUserEmail.mockReturnValue("member@a.example");
+    mockGetRequestOrgId.mockReturnValue("org-a");
+    mockGetIntegrationConfig.mockRejectedValue(
+      new Error("database unavailable"),
+    );
+
+    await expect(resolveSecret("TELEGRAM_BOT_TOKEN")).rejects.toThrow();
+  });
+
+  it("keeps a saved Telegram bot token ahead of the deployed one", async () => {
+    process.env.NODE_ENV = "production";
+    process.env.TELEGRAM_BOT_TOKEN = "fake-deploy-telegram-token";
+    mockIsLocalDatabase.mockReturnValue(false);
+    mockGetRequestUserEmail.mockReturnValue("a@b.com");
+    mockGetRequestOrgId.mockReturnValue("test-org");
+    mockReadAppSecret.mockImplementation(async (query) =>
+      query.scope === "org" ? { value: "fake-saved-telegram-token" } : null,
+    );
+
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBe(
+      "fake-saved-telegram-token",
+    );
   });
 
   it("uses app-provided meeting-recorder OAuth client env in a signed-in production shared-database request", async () => {
