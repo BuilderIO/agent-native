@@ -903,3 +903,9 @@ super-productivity-freshstart.mp4
 super-productivity-freshstart-result.webp
 super-productivity-freshstart-result-800.webp
   Recorded in Super Productivity 20.3.2 (MIT) with the Reschedule overdue tasks mod, using made-up tasks dated the day before. We trimmed static pauses, sped it up and added the pointer.
+
+syncthing-sync-help.mp4
+syncthing-sync-help-result.webp
+syncthing-sync-help-result-800.webp
+  Recorded in Syncthing 2.2.0 (MPL-2.0) with the Copy a sync report mod, using a made-up device and folder. We slowed the app’s animations while recording and added the pointer.
+  https://github.com/syncthing/syncthing

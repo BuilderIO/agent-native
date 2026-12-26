@@ -1,3 +1,4 @@
+import { clipSlide, zettlrPier } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -48,6 +49,7 @@ export const zettlr: AppGuide = {
       src: "/store-preview/guides/zettlr/transect-zettlr.webp",
       alt: "Zettlr with a drawing, a diagram and a ring that shows 46 of 50 words written",
     },
+    clipSlide(zettlrPier),
   ],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",
   headline: "How does Zettlr feel next to Typora?",
