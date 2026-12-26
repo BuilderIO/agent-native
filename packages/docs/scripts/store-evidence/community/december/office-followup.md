@@ -49,3 +49,12 @@ We also searched Hacker News, Reddit, AlternativeTo and independent blogs. We ex
 - Mixed · [DroidKernel](https://droidkernel.com/posts/droidkernel-diy-home-drive-sheets-docs-slides/). The developer got working formulas with little setup but needed a workaround for React’s double initialization in development.
 
 We searched English, Japanese and Chinese write-ups, Reddit, Hacker News, V2EX and developer blogs. We left out general SDK recommendations, Luckysheet reports and the Hacker News discussion already sampled.
+
+## Open Slide
+
+- Positive · [LinkedIn](https://www.linkedin.com/posts/pavel-efremov-analyst_for-the-last-couple-of-years-ive-been-periodically-activity-7462430599333429248-oLUl). A user found it easy to refine a theme from brand references before generating slides.
+
+## DeckCraft and MailCraft
+
+- **DeckCraft**. We checked PowerPoint comparisons, reviews and public hands-on guides. We held out [Cosmocat](https://craft.cosmocat.dev/en/t/deckcraft) and [ArtCraft Tutorial](https://artcrafttutorial.com/deckcraft/) because we couldn’t separate a personal assessment from a directory entry or checklist. We also skipped syndicated excerpts where we couldn’t read the original.
+- **MailCraft**. We searched for the UCSLabs Outlook client by publisher, domain and product name, including Reddit, MyBroadband, MacRumors and German and French discussions. We found links and feature descriptions, a different client with the same name, and reports in product and support communities outside the sample. We added none.

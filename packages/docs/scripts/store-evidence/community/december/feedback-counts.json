@@ -4122,6 +4122,11 @@
         "label": "X",
         "counts": [14, 0, 1],
         "href": "https://x.com/"
+      },
+      {
+        "label": "LinkedIn",
+        "counts": [1, 0, 0],
+        "href": "https://www.linkedin.com/posts/pavel-efremov-analyst_for-the-last-couple-of-years-ive-been-periodically-activity-7462430599333429248-oLUl"
       }
     ],
     "bugReports": {
