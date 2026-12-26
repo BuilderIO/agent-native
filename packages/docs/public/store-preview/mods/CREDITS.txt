@@ -267,7 +267,8 @@ lightcraft-blink-compare-result.webp
 
 squoosh-presets.mp4
 squoosh-presets-result.webp
-  Squoosh with the Presets mod. The poster is the first frame of the clip, with Web hero selected.
+  Squoosh with the Presets mod. The poster is a frame from the clip, with Avatar selected.
+  Recorded in Squoosh (Apache-2.0) web edition running the Compression recipes mod on the Heceta Head Lighthouse photo (Carol M. Highsmith Archive, Library of Congress, https://www.loc.gov/item/2011630340/). We captured it frame by frame, sped it up and added the pointer.
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630340/
 
