@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "4a423ebd9156",
-      "t": "Prueba GridCraft si buscas una hoja de cálculo familiar, o **LibreOffice Calc, que ofrece la mayor variedad de funciones de Excel**. Sigue usando Excel si compartes un libro en tiempo real, ejecutas macros o actualizas informes de Power Query."
+      "h": "db5c1c8ff66d",
+      "t": "Tu informe mensual incorpora las cifras de ventas y ejecuta una macro antes de que se lo envíes a un compañero. El coste real de dejar Excel depende de **cuánto de ese trabajo tendrías que hacer a mano**."
     },
     "alt:excel:overview": {
       "h": "904586be472f",
@@ -552,13 +552,129 @@
       "h": "ca0584aff9a2",
       "t": "Plantilla de Excel: Microsoft"
     },
+    "orig:excel:plans": {
+      "h": "20a08142575a",
+      "t": "Microsoft 365 Personal cuesta $9.99 al mes o $99.99 al año. **Excel en la web es gratis.** Comprobado en diciembre de 2026."
+    },
+    "orig:excel:guideLink": {
+      "h": "66c77e2f27a5",
+      "t": "Compara alternativas a Excel"
+    },
+    "orig:excel:win.alt": {
+      "h": "43e8eb2d0bd8",
+      "t": "Un panel de ventas con tres gráficos y barras de datos abierto en Microsoft Excel"
+    },
+    "orig:excel:slides[0].alt": {
+      "h": "715fb0dbb876",
+      "t": "La plantilla Project Planner de Microsoft abierta en Microsoft Excel"
+    },
+    "orig:excel:perf.summary": {
+      "h": "bc072fa02fc1",
+      "t": "**GridCraft y LibreOffice Calc ordenaron el libro en menos de tres segundos.** Excel tardó casi diez.\n\nCalc también terminó primero al cambiar una tasa o filtrar la lista. Excel fue el más rápido al guardar el libro y actualizar una tabla dinámica."
+    },
+    "orig:excel:perf.scope": {
+      "h": "4f06e3783db3",
+      "t": "Medimos Excel, LibreOffice Calc y GridCraft en el mismo M4 Max."
+    },
+    "orig:excel:perf.method": {
+      "h": "55ea758c12af",
+      "t": "Cinco tareas cuentan para la nota: recalcular, filtrar, ordenar, actualizar una tabla dinámica y guardar. Para cada tarea, tomamos el resultado intermedio de al menos tres pruebas y lo comparamos con el de la aplicación más rápida. Omitimos las tareas que tardan menos de un segundo en todas las aplicaciones y damos la puntuación completa a cualquier aplicación que quede a una décima de segundo o menos de la más rápida; solo contamos la espera adicional por encima de ese margen. Elegimos esta regla para las diferencias pequeñas después de hacer estas pruebas. Sin ella, Excel sacaría un D y LibreOffice Calc, un C. GridCraft seguiría sacando un D. Calculamos la media geométrica de las cinco proporciones y la puntuación es 100 dividido por ese resultado. Así que una puntuación baja significa que es más lenta que la aplicación más rápida de esta comparación, no que sea lenta de usar. También medimos cuánto tardaba cada aplicación en iniciarse y abrir el libro, pero esos tiempos no cuentan para la nota, porque cada aplicación se abrió con un tamaño de ventana distinto. Para las otras cinco tareas, todas las ventanas tenían el mismo tamaño. Hasta el 23 de diciembre, los tiempos de apertura sí contaban. Al excluirlos, la puntuación de Excel pasó de 63.9 a 58.4, la de GridCraft de 34.3 a 29.0 y la de LibreOffice Calc de 75.7 a 77.0. Ninguna nota cambió. Los scripts ejecutaron todos los comandos: en Excel, mediante AppleScript desde otro programa; en LibreOffice Calc, mediante una macro ejecutada dentro de la aplicación; y en GridCraft, mediante su propio puerto de control. Cada método tiene su propio retraso, así que medimos un comando que solo selecciona una celda y lo restamos: 0.07 segundos para Excel, 0.05 para LibreOffice Calc y 0.04 para GridCraft. Al guardar, restamos el tiempo hasta que el comando terminaba: 0.03 segundos para Excel y casi nada para las otras dos. También cambiamos la tasa escribiéndola a mano. En todas las aplicaciones, la mediana quedó a menos de un 12% de la del script. No comprobamos así las demás tareas."
+    },
+    "orig:excel:perf.limits": {
+      "h": "a1bb2db03642",
+      "t": "Cerramos todas las aplicaciones antes de medir el inicio y la apertura del libro. Esa tarea termina cuando aparece la primera pantalla de celdas y la aplicación puede responder a una consulta sobre la última fila. La tarea de la tabla dinámica termina cuando la tabla completa aparece en pantalla. Usamos capturas guardadas para ambas, porque la barra de desplazamiento de Excel y las notificaciones de macOS seguían cambiando la pantalla una vez terminado el trabajo. La comparación no tiene en cuenta diferencias demasiado tenues para ver, la franja donde aparece la barra de desplazamiento de Excel ni la parte de la pantalla donde aparecen las notificaciones. Recalcular, filtrar y ordenar terminan con el último cambio en las celdas. Guardar termina cuando el comando ha respondido y el archivo deja de cambiar. Hicimos cuatro pruebas de inicio y apertura y tres de la tabla dinámica, todas por la tarde noche. Las demás tareas tuvieron cinco pruebas: cuatro por la tarde y una por la tarde noche. Algunos tiempos variaron mucho. Excel recalculó en 0.48 segundos en el mejor caso y en 0.85 en el peor. LibreOffice Calc obtiene su B por unos dos puntos, y ninguna nota cambia si omitimos una sola ronda. Probamos un libro muy grande en un Mac, así que en archivos más pequeños puede que apenas haya diferencias. Excel se ejecutó con AutoSave desactivado y el complemento de Acrobat de Adobe cargado; no medimos si ese complemento lo ralentiza. Comprobamos la compatibilidad de archivos con una versión más reciente de LibreOffice, 26.8.4. Revisamos la aplicación principal antes y después de cada paso, pero no durante el proceso."
+    },
+    "orig:excel:perf.evidence": {
+      "h": "97e9f32ec85e",
+      "t": "Detalles y mediciones de las pruebas"
+    },
+    "orig:excel:perf.short[af5abd4a9845]": {
+      "h": "bcad85e7033f",
+      "t": "Inicio y apertura (sin nota)"
+    },
+    "orig:excel:perf.short[d55cafa9ee32]": {
+      "h": "071b97585777",
+      "t": "Recalcular"
+    },
+    "orig:excel:perf.short[9c6136bf73b2]": {
+      "h": "638e249f4a15",
+      "t": "Filtrar"
+    },
+    "orig:excel:perf.short[19c9fa319d6c]": {
+      "h": "bec69036aa27",
+      "t": "Ordenar"
+    },
+    "orig:excel:perf.short[a49b05cacda1]": {
+      "h": "623d606d5a83",
+      "t": "Tabla dinámica"
+    },
+    "orig:excel:perf.short[f12cc7f317d6]": {
+      "h": "1509f561f241",
+      "t": "Guardar"
+    },
+    "orig:excel:st:project-planner.heading": {
+      "h": "a188a7e19d18",
+      "t": "¿Tu libro de Excel se verá igual?"
+    },
+    "orig:excel:st:project-planner.body": {
+      "h": "698fd15d8c7e",
+      "t": "**Comprueba el libro que más depende del formato.** En Project Planner de Microsoft, Calc conservó las barras de progreso, pero rellenó las que tenían rayas.\n\nGenOffice Sheets conservó los números, pero perdió todas las barras, y el selector de periodo se volvió negro. La mayoría de las copias guardadas con su herramienta de línea de comandos se veían bien en Excel, así que vuelve a abrir el archivo allí antes de dar por hecho que se ha perdido el formato."
+    },
+    "orig:excel:st:project-planner.img[0].alt": {
+      "h": "bd913c8b50ae",
+      "t": "El mismo archivo en GenOffice Sheets, con los números de las tareas pero sin barras, y un cuadro negro donde debería aparecer el periodo"
+    },
+    "orig:excel:st:project-planner.credit[0]": {
+      "h": "021cd4f27a23",
+      "t": "Plantilla: Microsoft"
+    },
+    "orig:excel:st:sales-dashboard.heading": {
+      "h": "c8531357a7dc",
+      "t": "¿Seguirán viéndose bien tus gráficos?"
+    },
+    "orig:excel:st:sales-dashboard.body": {
+      "h": "1a0264b31cae",
+      "t": "**El panel conservó sus gráficos de barras, líneas y sectores en GenOffice Sheets.** También se mantuvo el sombreado detrás de los totales, pero las minigráficas se aplanaron y dejaron de mostrar el progreso de cada región.\n\n**Conviene revisar con más cuidado los gráficos menos habituales.** Un gráfico de Pareto quedó en blanco en Calc y GenOffice Sheets, y un gráfico de embudo apareció inclinado en Calc.\n\nGridCraft indica que no se pueden añadir barras de error ni definir dónde empiezan y terminan los ejes."
+    },
+    "orig:excel:st:sales-dashboard.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fuentes: "
+    },
+    "orig:excel:st:sales-dashboard.credit[1]": {
+      "h": "b7a55aaab484",
+      "t": "lo que admite GenOffice Sheets"
+    },
+    "orig:excel:st:sales-dashboard.credit[2]": {
+      "h": "6201111b83a0",
+      "t": " y "
+    },
+    "orig:excel:st:sales-dashboard.credit[3]": {
+      "h": "c4a6000a1c30",
+      "t": "documentación de gráficos de GridCraft"
+    },
+    "orig:excel:st:pivottable-totals.heading": {
+      "h": "adcac699d696",
+      "t": "¿Puedes seguir creando tablas dinámicas?"
+    },
+    "orig:excel:st:pivottable-totals.body": {
+      "h": "7336d9f16cfa",
+      "t": "**GridCraft coincidió con los totales de ventas por región y mes de Excel en Mac.** La imagen muestra el editor web que instala Get.\n\nExcel agrupó las fechas automáticamente. En GridCraft, mueve la fecha a Columns y elige Group by Months.\n\n**Vuelve a abrir la copia antes de compartirla.** Nuestra tabla dinámica de Mac conservó los números en Excel, pero perdió los símbolos de dólar.\n\nCalc actualizó una tabla dinámica en nuestra prueba de velocidad, y no hemos probado ninguna en GenOffice Sheets. El mod Quick pivot gratuito de Univer crea un resumen de una sola vez."
+    },
+    "orig:excel:st:pivottable-totals.img[0].alt": {
+      "h": "0503b3f38118",
+      "t": "Una tabla dinámica en Excel que suma las ventas por región y mes, con un total general de $147,567"
+    },
+    "orig:excel:st:pivottable-totals.img[1].alt": {
+      "h": "645992b16433",
+      "t": "La misma tabla dinámica en la versión web de GridCraft, con el mismo total general de $147,567"
+    },
     "cmp:excel:gridIntro": {
       "h": "cec3d1202305",
       "t": "Para el trabajo diario, cuatro de las cinco aplicaciones cubren lo básico: fórmulas, filtros, archivos de Excel y gráficos habituales. **Excel destaca cuando necesitas macros, Power Query o que varias personas trabajen en un mismo libro.**"
     },
     "cmp:excel:takeaway": {
-      "h": "2410e7227497",
-      "t": "Empieza con LibreOffice Calc para las hojas de cálculo que gestionas tú. Elige GridCraft si prefieres controles familiares.\n\n**Sigue usando Excel para libros compartidos, macros y Power Query.** Una copia que se ve bien en otro editor puede cambiar cuando un compañero la abre en Excel."
+      "h": "f58394a024cc",
+      "t": "Para las hojas de cálculo que gestionas tú, LibreOffice Calc cubre la mayoría de las funciones de Excel de nuestra lista. Elige GridCraft si para ti es más importante tener controles familiares.\n\n**Sigue usando Excel para libros compartidos, macros y Power Query.** Aunque una copia se vea bien en otro editor, puede cambiar cuando un compañero la abra en Excel."
     },
     "cmp:excel:method": {
       "h": "232b5db9d11c",

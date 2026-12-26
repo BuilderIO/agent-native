@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "660792e3217e",
-      "t": "El plan gratuito de Amplitude cubre el doble de eventos que el de **PostHog**, y Umami no cobra nada cuando lo ejecutas tú mismo. Cuando caen los registros, ¿cuál te ayuda a averiguar si un error se interpuso?"
+      "h": "cc6a070dcde5",
+      "t": "El plan gratuito de Amplitude incluye el doble de eventos que el de PostHog, y Umami no cobra nada si lo ejecuta usted mismo. Si bajan los registros, **¿cuál le ayuda a averiguar si un error se interpuso?**"
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
@@ -13,8 +13,8 @@
       "t": "Amplitude es un servicio de analítica de producto para equipos que quieren saber qué hace la gente antes de registrarse, quedarse o irse."
     },
     "alt:amplitude:orig.rev.intro": {
-      "h": "4a17b3998433",
-      "t": "**Amplitude encaja en equipos donde los product managers y el marketing se dedican a indagar, pero el límite de gráficos del plan gratuito puede morder antes de que te quedes sin eventos.**"
+      "h": "8836905e2cf1",
+      "t": "**Amplitude es adecuado para equipos en los que los responsables de producto y marketing hacen la mayor parte del análisis**, pero el límite de gráficos del plan gratuito puede alcanzarse antes que el de eventos."
     },
     "alt:amplitude:orig.rev.good[0]": {
       "h": "f0050e327a68",
@@ -121,8 +121,8 @@
       "t": "Datos de ejemplo."
     },
     "alt:amplitude:app:posthog.rev.intro": {
-      "h": "ab5902887d50",
-      "t": "**PostHog es la opción más cercana para la mayoría de equipos que dejan Amplitude, sobre todo si lo ejecutan los ingenieros, pero sus menús y su facturación necesitan más cuidado.**"
+      "h": "d5de2cd781f9",
+      "t": "**PostHog es la alternativa más parecida para la mayoría de los equipos que dejan Amplitude, sobre todo si lo van a gestionar los ingenieros**, pero hay que prestar más atención a sus menús y a la facturación."
     },
     "alt:amplitude:app:posthog.rev.good[0]": {
       "h": "14feaba0c2f5",
@@ -245,8 +245,8 @@
       "t": "Datos de ejemplo."
     },
     "alt:amplitude:app:umami.rev.intro": {
-      "h": "84d0f6ac034b",
-      "t": "**Umami encaja en un sitio que quiere embudos y grabaciones en su propio servidor sin factura por eventos, pero sus informes de retención y recorridos son básicos junto a los de Amplitude.**"
+      "h": "58bebc307e78",
+      "t": "**Umami es adecuado para un sitio que quiere embudos y grabaciones en su propio servidor sin pagar por eventos**, pero sus informes de retención y recorridos son básicos en comparación con los de Amplitude."
     },
     "alt:amplitude:app:umami.rev.good[0]": {
       "h": "58b4b6d6fe6b",
@@ -383,6 +383,38 @@
     "alt:amplitude:cred[0].text": {
       "h": "0d29ce9f9480",
       "t": "Imágenes de PostHog: la versión autoalojada, no PostHog Cloud."
+    },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "t": "Amplitude es **gratis hasta 2 millones de eventos al mes**, con 10.000 reproducciones de sesiones, 10 gráficos guardados y colaboradores ilimitados. Plus requiere una tarjeta y mantiene gratis los primeros 2 millones de eventos. Con 5 millones de eventos al mes, cuesta $281 al mes o $225 al mes con pago anual. Los precios de Growth y Enterprise se ofrecen bajo presupuesto. Precios consultados en diciembre de 2026."
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "t": "Compara alternativas a Amplitude"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "t": "para otra herramienta alojada centrada en cuestiones de producto"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "t": "para estadísticas web en su propio servidor"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "t": "para consultar cifras sencillas de un sitio web sin cookies"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "t": "¿Por qué podría desaparecer una conversión de un embudo?"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "t": "Supongamos que alguien se registra el viernes y se pasa a un plan superior el sábado. **Un embudo de PostHog que termine el viernes no refleja la mejora de plan.** Amplía el intervalo de fechas para incluir el sábado antes de comparar los totales con el gráfico de Amplitude."
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "Ilustración de Amplitude de un embudo de conversión desde una página de bienvenida hasta una mejora de plan."
     },
     "cmp:amplitude:gridIntro": {
       "h": "2176e0aaf616",

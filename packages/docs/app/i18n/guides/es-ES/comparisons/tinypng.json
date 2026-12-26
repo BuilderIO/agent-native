@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "13c8f211ba0a",
-      "t": "**Elige MAZANOKE para comprimir una carpeta de tu ordenador** o Squoosh para ajustar una sola foto. Ambas funcionan sin subir tus imágenes, y MAZANOKE evita el límite de 5 MB de TinyPNG."
+      "h": "7e23603c9bae",
+      "t": "Una tienda necesita cientos de fotos pequeñas de productos y una imagen de portada nítida. El reto es **conservar los detalles que hacen que el producto se venda** sin ralentizar la página."
     },
     "alt:tinypng:overview": {
       "h": "a9387df443bc",
@@ -81,16 +81,16 @@
       "t": "¿El complemento gratuito de WordPress de TinyPNG cubre todo mi sitio?"
     },
     "alt:tinypng:orig.rev.qa[2].a": {
-      "h": "387b72b5abaf",
-      "t": "Según TinyPNG, los 500 créditos gratuitos al mes sirven para unas 100 imágenes o 50 si las conviertes. Cada tamaño que crea WordPress consume un crédito, así que desactiva los tamaños que no necesites."
+      "h": "43f66f30ba4f",
+      "t": "TinyPNG calcula que los 500 créditos gratuitos al mes permiten procesar unas 100 imágenes, o 50 si se convierten de formato. Cada tamaño que genera WordPress consume un crédito, así que desactiva los tamaños que no necesites."
     },
     "alt:tinypng:orig.rev.qa[2].sources[0]": {
       "h": "657bb9729d35",
       "t": "Complemento de WordPress de TinyPNG"
     },
     "alt:tinypng:app:mazanoke.intro": {
-      "h": "43c940e0d8fb",
-      "t": "Una app web gratuita que **reduce el tamaño de varias imágenes en tu navegador**, en tu dispositivo, sin cuenta ni necesidad de subir nada."
+      "h": "722562eb5092",
+      "t": "MAZANOKE **reduce el tamaño de un lote de imágenes en el navegador**. No hace falta registrarse ni subir nada."
     },
     "alt:tinypng:app:mazanoke.slides[0].alt": {
       "h": "156404b54a3a",
@@ -181,8 +181,8 @@
       "t": "Conversión predeterminada de SVG en MAZANOKE"
     },
     "alt:tinypng:app:squoosh.intro": {
-      "h": "6e5985f258f6",
-      "t": "Una app web gratuita que reduce el tamaño de una imagen en tu ordenador y te permite **comparar el antes y el después**."
+      "h": "8813ba6e36a6",
+      "t": "Squoosh te permite **comparar el antes y el después** mientras comprimes una imagen cada vez en tu ordenador."
     },
     "alt:tinypng:app:squoosh.slides[0].alt": {
       "h": "870a5b37ee15",
@@ -376,13 +376,41 @@
       "h": "0eabe156eddc",
       "t": "Mariposa en Squoosh: hemos configurado intencionadamente el lado derecho con ocho colores."
     },
+    "orig:tinypng:plans": {
+      "h": "cb1cef0f6381",
+      "t": "La web gratuita de TinyPNG permite procesar **hasta 20 imágenes por sesión, de hasta 5 MB cada una**, e incluye tres conversiones de formato.\n\nWeb Pro cuesta $3.25 al mes y Web Ultra, $12.42 al mes. Ambos se pagan anualmente. Comprobado en diciembre de 2026."
+    },
+    "orig:tinypng:guideLink": {
+      "h": "3b3fe13070f7",
+      "t": "Compara la alternativa gratuita a TinyPNG"
+    },
+    "orig:tinypng:perf.summary": {
+      "h": "c6c99b37130e",
+      "t": "**MAZANOKE fue la más rápida con una imagen WebP grande.** Para PNG, Browser PNG de Squoosh tardó unos dos segundos, frente a un minuto y 45 segundos en MAZANOKE.\n\nSquoosh conserva todos los píxeles, mientras que MAZANOKE reduce los colores y guarda un archivo de un tercio del tamaño. Prueba Browser PNG si OxiPNG se queda bloqueado, como nos pasó a nosotros.\n\nLa lenta exportación a PNG es lo que bajó la nota de MAZANOKE. No medimos el servicio online de TinyPNG."
+    },
+    "orig:tinypng:perf.scope": {
+      "h": "694dea681fb9",
+      "t": "Tiempos medianos de tres tareas, tres rondas cada una · 25 de diciembre de 2026"
+    },
+    "orig:tinypng:perf.method": {
+      "h": "ee2479247349",
+      "t": "Medimos Squoosh (squoosh.app) y MAZANOKE 1.1.7 el 25 de dic. de 2026 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2) con Chrome 159. Ambas recibieron la misma foto, un JPEG de 51 megapíxeles y 10 MB, y funcionaron sin conexión a la red una vez cargadas. OxiPNG no generó ningún archivo en tres minutos en ninguno de los dos intentos, así que usamos Browser PNG. Los PNG resultantes ocuparon 75.1 MB en Squoosh y 25.1 MB en MAZANOKE. Sin PNG, MAZANOKE obtendría una A y Squoosh una C. Cada app realizó cada tarea tres veces y contamos el tiempo intermedio. Ninguna tarea varió más de un 3% entre rondas. Cada app recibe una décima de segundo por tarea sin penalización."
+    },
+    "orig:tinypng:perf.limits": {
+      "h": "def50c244f48",
+      "t": "Cada tarea va desde que se entrega la foto hasta que el archivo terminado queda guardado en el disco. En las dos tareas a tamaño completo, la foto conserva sus dimensiones de 8,256 x 6,192 píxeles. La tercera la reduce a 6,000 x 4,500. Ambas tareas WebP usan calidad 80. Los dos archivos PNG no son el resultado del mismo proceso: Squoosh conserva todos los píxeles y MAZANOKE reduce los colores. Si conviertes a WebP, los tiempos de PNG no te afectan. Squoosh olvida sus ajustes con cada foto nueva, así que elegirlos forma parte del tiempo. Nuestro script lo hizo en cuanto apareció la foto. MAZANOKE conserva los ajustes y empieza de inmediato, así que los configuramos antes. Las comprobaciones del propio script ocuparon unos 0.2 segundos de cada tiempo de Squoosh. Sin ellas, ambas notas seguirían igual. Para PNG usamos “Browser PNG” de Squoosh. La calidad 80 no significa lo mismo en las dos apps. Los archivos WebP quedaron casi del mismo tamaño: 2.9 MB a tamaño completo y 1.6 MB a 6,000 píxeles. También comprobamos que las imágenes terminadas se vieran parecidas. Las capturas que hicimos no mostraban los ajustes de MAZANOKE, así que nuestro script los leyó antes de cada tarea. Elegimos estas tareas más grandes después de que la mayoría de las tareas de una versión anterior terminaran en menos de un segundo. Ya sabíamos, sin medirlo, que el PNG de MAZANOKE tardaba mucho. En una prueba anterior, Squoosh esperó más de lo que tendría que esperar una persona. Descartamos esos tiempos y repetimos la prueba. Comprobamos que la app estuviera en primer plano antes de actuar, pero no grabamos la pantalla durante todo el proceso, así que podría haber pasado inadvertida una breve interrupción."
+    },
+    "orig:tinypng:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo medimos y cada ejecución"
+    },
     "cmp:tinypng:gridIntro": {
-      "h": "54326d1cae57",
-      "t": "MAZANOKE admite JPG, PNG, WebP e ICO para procesar varias imágenes a la vez, y también abre imágenes HEIC, AVIF y TIFF. Squoosh admite JPEG, PNG, WebP, AVIF y JPEG XL para una sola imagen, además de permitir cambiar el tamaño. **TinyPNG también ofrece eliminación de fondos y un complemento para WordPress.**"
+      "h": "e15070e37334",
+      "t": "**TinyPNG añade la eliminación del fondo y un complemento para WordPress.** MAZANOKE procesa lotes de archivos JPG, PNG, WebP e ICO, y también abre imágenes HEIC, AVIF y TIFF.\n\nSquoosh cambia el tamaño y comprime una imagen cada vez en formatos como JPEG, PNG, WebP, AVIF y JPEG XL."
     },
     "cmp:tinypng:takeaway": {
-      "h": "099743a84c15",
-      "t": "**Usa MAZANOKE para reducir el tamaño de varias imágenes en tu dispositivo.** Usa Squoosh para la foto grande de la parte superior de una página, cuando quieras ver qué pierdes antes de guardar. Usa TinyPNG cuando quieras que un sitio web reduzca el tamaño de sus propias imágenes subidas o necesites quitar un fondo. El código principal de Squoosh se modificó por última vez en agosto de 2024, y la última versión estable de MAZANOKE es de septiembre de 2026."
+      "h": "79343f191fce",
+      "t": "**Usa MAZANOKE para reducir el tamaño de una carpeta en tu ordenador** sin el límite de 5 MB de TinyPNG. Elige Squoosh para revisar los detalles de una sola foto antes de guardarla.\n\nAmbas funcionan sin subir los originales. Quédate con TinyPNG si quieres que tu sitio web comprima automáticamente las nuevas imágenes o necesitas eliminar fondos.\n\nEl código principal de Squoosh se modificó por última vez en agosto de 2024, y la última versión estable de MAZANOKE es de septiembre de 2026."
     },
     "cmp:tinypng:method": {
       "h": "e83dd6f60d5a",

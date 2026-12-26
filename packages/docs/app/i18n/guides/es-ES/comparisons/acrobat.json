@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:acrobat:lead": {
-      "h": "39c938c2c55c",
-      "t": "PdfCraft y ONLYOFFICE son editores de PDF gratuitos para combinar archivos, rellenar formularios y reorganizar páginas. Conserva Acrobat para las marcas de tiempo de firma de confianza y revisa bien las redacciones, porque **un nombre oculto puede seguir en el archivo**."
+      "h": "fbdac9c9e8b8",
+      "t": "Tienes que quitar el nombre de un cliente de un PDF antes de enviarlo para que lo firme. Con un editor gratuito, **¿puedes estar seguro de que el nombre ha desaparecido**?"
     },
     "alt:acrobat:overview": {
       "h": "c7ea2925d30b",
@@ -400,13 +400,101 @@
       "h": "1a24c6a6758b",
       "t": "Los vídeos muestran la versión web de PdfCraft; las imágenes, su aplicación para Mac."
     },
+    "orig:acrobat:plans": {
+      "h": "f099735d2c81",
+      "t": "Acrobat Pro cuesta **$19.99 al mes con un plan anual de pago mensual**."
+    },
+    "orig:acrobat:guideLink": {
+      "h": "5a8d91f27bf7",
+      "t": "Compara alternativas a Acrobat"
+    },
+    "orig:acrobat:win.alt": {
+      "h": "5729ff6059c8",
+      "t": "Dos páginas de Earth at Night de la NASA abiertas en Acrobat Pro para Mac, con marcadores a la derecha"
+    },
+    "orig:acrobat:slides[0].alt": {
+      "h": "d30a60ef3d49",
+      "t": "Dos páginas sobre Nápoles de noche de Earth at Night de la NASA en Acrobat Pro para Mac, con marcadores a la derecha."
+    },
+    "orig:acrobat:slides[1].alt": {
+      "h": "02f43366b834",
+      "t": "La portada de Earth at Night en Acrobat Pro para Mac."
+    },
+    "orig:acrobat:slides[2].alt": {
+      "h": "9b193550c53f",
+      "t": "Acrobat Pro en modo de edición, con recuadros alrededor del texto y etiquetas en una página sobre el monte Etna."
+    },
+    "orig:acrobat:slides[3].alt": {
+      "h": "480e82375573",
+      "t": "Miniaturas de las páginas de Earth at Night en la vista Organize pages de Acrobat Pro."
+    },
+    "orig:acrobat:ch[0].fit": {
+      "h": "a3f3e2cfbf5c",
+      "t": "para firmar, anotar y combinar PDF en un Mac que ya tienes"
+    },
+    "orig:acrobat:ch[1].fit": {
+      "h": "f35bb9e91396",
+      "t": "para ejecutar herramientas de PDF en tu propio servidor"
+    },
+    "orig:acrobat:perf.summary": {
+      "h": "de6b6e9e35f9",
+      "t": "**PdfCraft guardó extractos por separado y combinó archivos más rápido que Acrobat.** Añadir un documento llevó unos tres segundos en PdfCraft y siete en Acrobat, una diferencia que se nota al preparar varios paquetes."
+    },
+    "orig:acrobat:perf.scope": {
+      "h": "badbb3513825",
+      "t": "Girar, mover y eliminar páginas llevó más o menos lo mismo en ambas apps. Las notas de velocidad de ambas están muy igualadas."
+    },
+    "orig:acrobat:perf.method": {
+      "h": "94021aeb46a3",
+      "t": "Los tiempos intermedios para extraer páginas fueron de 1.7 segundos en PdfCraft y 4.8 en Acrobat. Añadir páginas al final llevó 2.6 y 7.0 segundos, respectivamente, y reorganizarlas llevó unos siete segundos en ambas. Cronometramos tres tareas en un PDF de 600 páginas el 26 de diciembre de 2026: guardar 56 páginas como archivo nuevo, añadir al final un PDF de 31 páginas y girar, eliminar y mover páginas. Ambas apps se ejecutaron en el mismo Mac mini con 10 núcleos, 16 GB de memoria y macOS 26.6.2. Adobe Acrobat 26.003.22210 se ejecutó como app para Mac, con las funciones de IA generativa desactivadas. PdfCraft 0.23.2 se ejecutó en Google Chrome 159, sin iniciar sesión, desde una copia guardada en ese Mac. Cada app realizó cada tarea tres veces, alternando cuál empezaba, y usamos el tiempo intermedio. Cada app recibe una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una app tardó un segundo o más. El tiempo empieza al hacer clic y termina cuando el resultado aparece en pantalla y deja de cambiar. Los pequeños cambios finales cuentan en ambas apps. El guardado termina cuando el archivo guardado deja de cambiar y está completo. No contamos lo que la app siguió haciendo en pantalla después de eso. No contamos lo que tardamos en escribir ni en mover el ratón. Acrobat pregunta dónde colocar las páginas nuevas. Después de cada vez que la iniciamos y antes de empezar a cronometrar, seleccionamos “Last”. PdfCraft no pregunta. Añade páginas nuevas después de las que hayas seleccionado, así que primero elegimos “All pages”; su respuesta a esos dos clics cuenta. Para mover 20 páginas, PdfCraft necesitó dos clics para reducir el tamaño de las miniaturas y una pulsación de Tab. Su respuesta a esas acciones cuenta. Un lector de IA independiente revisó las imágenes grabadas sin ver ningún tiempo. No cronometramos la apertura de archivos, el desplazamiento, las búsquedas, la edición de texto, los formularios ni las firmas. Los PDF son “Earth at Night” y “Expanding Our View” de la NASA. La NASA no avala esta prueba."
+    },
+    "orig:acrobat:perf.limits": {
+      "h": "a469640d1e6d",
+      "t": "Esta es nuestra segunda prueba de estas dos apps. La primera no tuvo nota porque el resultado cambiaba según cómo contáramos dos cosas: el trabajo que hacían las apps entre pasos y los pequeños cambios finales en pantalla. Después cambiamos nuestra regla de recuento. Ya conocíamos los tiempos de la primera prueba cuando lo hicimos. Anotamos la nueva regla antes de la segunda prueba y volvimos a ejecutar ambas apps desde cero. No usamos ningún tiempo de la primera prueba. Ambas apps también hicieron parte de su trabajo entre nuestros pasos, cuando no estábamos esperando. No lo sumamos a los tiempos: unos 3.3 segundos en Acrobat al guardar páginas y hasta 1.7 segundos al organizarlas, y unos 3.3 segundos en PdfCraft al organizarlas. Si sumáramos ese tiempo, Acrobat sacaría una D y PdfCraft conservaría su A. Nuestro cronómetro observa la pantalla comparando imágenes. Antes de las rondas cronometradas, queríamos que cada comparación en PdfCraft tardara 11 milésimas de segundo o menos. Dos fueron más lentas: 11.4 y 13. Una comparación en una prueba inicial de Acrobat tardó 24.6. Antes de la primera ronda cronometrada cambiamos esa regla, sin haber visto ningún tiempo: en vez de detenernos, calculamos cuánto podían añadir a cada paso las comparaciones lentas y volvimos a calcular las notas sin ese tiempo. Lo máximo que podían añadir era 0.06 segundos por paso en Acrobat y 0.08 en PdfCraft. Al descontarlo, Acrobat saca una C o una D y PdfCraft conserva su A. PdfCraft podría ser un poco más rápido o más lento que Acrobat al girar, eliminar y mover páginas, así que la diferencia en esa tarea es demasiado pequeña para decidir qué app es más rápida. La ventana de archivos de Acrobat se abrió en la carpeta donde nuestra prueba guarda sus propios archivos, así que la lista pasó de 9 elementos en la ronda 1 a 15 y 21. A partir de la ronda 2, la lista ya no cabía en la ventana. La lista de PdfCraft siempre tuvo 5 elementos. Una lista más larga solo puede hacer que Acrobat tarde más. Nos dimos cuenta después de la ronda 1 y decidimos volver a calcular sin ese paso, aún sin ver los tiempos. Las letras no cambian. Algunas imágenes se tomaron en una cuenta con sesión iniciada, así que cubrimos los datos privados con recuadros grises antes de que el lector las viera. En 9 de los 105 pasos de Acrobat y en 3 de los 96 de PdfCraft, un recuadro ocultó el resultado. En esos casos, un script comparó las imágenes sin cubrir y confirmó cuándo se detenía nuestro cronómetro. Ya sabíamos lo de los nueve casos de Acrobat antes de la revisión. Los tres de PdfCraft solo aparecieron durante la revisión, y decidimos cómo tratarlos mientras los tiempos seguían ocultos. En otros 14 pasos, un recuadro cubrió parte de un cambio, así que el script determinó cuándo dejaba de cambiar la imagen. Seis pasos que el primer lector no pudo evaluar se enviaron una vez a un segundo lector, a quien no le dijimos por qué. También calculamos las notas usando la primera imagen que ya parecía terminada para el lector, aunque después aún hubiera algún pequeño cambio. En los 12 pasos ocultos, probamos tanto el momento en que se detenía nuestro cronómetro como la primera imagen. En los ocho cálculos, PdfCraft saca una B y Acrobat saca una B o una C. Con 0.1 segundos libres por cada clic o pulsación de tecla, como habíamos previsto al principio, las letras tampoco cambian. También se mantienen iguales al excluir cualquiera de las tres rondas. No vimos ninguna otra ventana sobre ninguna de las apps mientras cronometrábamos, macOS no buscó actualizaciones durante las rondas y no descartamos ninguna ronda. Las letras solo comparan estas dos apps. No hemos cronometrado ONLYOFFICE."
+    },
+    "orig:acrobat:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo cronometramos las tareas y cada ejecución"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.heading": {
+      "h": "9a4f4124dd5d",
+      "t": "¿Qué desaparece al censurar una página?"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.body": {
+      "h": "7d22d5cd4036",
+      "t": "**Comprueba qué queda después de tapar un nombre.** Al eliminar “Etna” en la app para Mac de PdfCraft, desapareció toda la foto que había detrás de la etiqueta. Acrobat Pro conservó la foto, pero eliminó algunas palabras cercanas en otra parte del libro.\n\n**La palabra seguía en descripciones ocultas de las imágenes** en una copia creada con la herramienta de línea de comandos de PdfCraft, incluso después de la limpieza. Acrobat Pro también la dejó ahí con la limpieza desactivada. Con la limpieza predeterminada activada, Acrobat eliminó la palabra de todos los sitios que revisamos, pero 155 de las 200 páginas del libro perdieron el texto seleccionable."
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[0].alt": {
+      "h": "9fca459605cb",
+      "t": "Una página sobre el monte Etna con una foto nocturna de lava y luces de la ciudad"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[1].alt": {
+      "h": "8f743e45c4ca",
+      "t": "La misma página después de censurarla en PdfCraft para Mac. El nombre está tapado en negro y falta la foto"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[2].alt": {
+      "h": "81c79600ee31",
+      "t": "La misma página después de censurarla en Acrobat Pro. El nombre está tapado en negro y la foto sigue ahí"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
+      "h": "f624ec9eb981",
+      "t": "El problema abierto de PdfCraft sobre las imágenes"
+    },
     "cmp:acrobat:gridIntro": {
       "h": "f98214fe5c95",
       "t": "Los dos editores gratuitos permiten reorganizar páginas y rellenar formularios. **Solo Acrobat puede añadir una marca de tiempo de confianza** que indique cuándo firmaste."
     },
     "cmp:acrobat:takeaway": {
-      "h": "cf5f67318cfb",
-      "t": "Elige PdfCraft para leer, comentar, combinar archivos y rellenar formularios normales. Sigue en fase alfa, así que prueba a imprimir y guardar tus propios documentos antes de cambiarte.\n\nElige ONLYOFFICE para editar texto, rellenar formularios y reorganizar páginas en una sola aplicación gratuita. Su lector de documentos escaneados funciona en Document Editor y no hará que un PDF escaneado se pueda buscar.\n\n**Conserva Acrobat para las marcas de tiempo de firma de confianza.** No uses PdfCraft para redactar información confidencial, sobre todo en documentos escaneados o páginas con fotos."
+      "h": "e67fe8b263d2",
+      "t": "Elige PdfCraft para leer, comentar, combinar archivos y rellenar formularios normales. Sigue en fase alfa, así que prueba a imprimir y guardar tus propios documentos antes de cambiarte.\n\nElige ONLYOFFICE para editar texto, rellenar formularios y reorganizar páginas en una sola app gratuita. Su lector de documentos escaneados funciona en Document Editor y no permite buscar en un PDF escaneado.\n\n**Conserva Acrobat para obtener marcas de tiempo de firma fiables.** No uses PdfCraft para censurar información confidencial, especialmente en documentos escaneados o páginas con fotos. En Acrobat, comprueba también si hay texto oculto, porque un nombre puede permanecer en la descripción de una imagen."
     },
     "cmp:acrobat:method": {
       "h": "cc9e3b6ff34f",
