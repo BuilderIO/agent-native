@@ -2422,7 +2422,7 @@ export function pruneUnusedLaunchCopies(
             continue;
 
           if (process.platform === "win32") {
-            pinnedQuarantine.close();
+            pinnedQuarantine?.close();
             pinnedQuarantine = undefined;
           }
           git(repoRoot, ["worktree", "remove", "--force", quarantinedDir]);
