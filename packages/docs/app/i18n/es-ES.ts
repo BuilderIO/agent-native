@@ -4484,7 +4484,6 @@ const esES = {
     levelExtensions: "Extensiones",
     levelSettings: "Ajustes",
     fileCount: "{{passed}} de {{total}} archivos",
-    reportCount: "Informes: {{count}}",
     notYetGraded: "Aún sin nota",
     noLongerAvailable: "Ya no está disponible",
     doesNotApply: "No se aplica",

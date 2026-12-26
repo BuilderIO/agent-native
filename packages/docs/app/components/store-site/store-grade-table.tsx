@@ -471,7 +471,12 @@ function Row({
           const sample = english
             ? gradeSample(item)
             : item.count
-              ? t("grades.reportCount", { count: item.count })
+              ? t(
+                  item.count === 1
+                    ? "feedback.reportsCountOne"
+                    : "feedback.reportsCount",
+                  { total: item.count },
+                )
               : gradeSample(item) && item.fileResult
                 ? t("grades.fileCount", {
                     passed: item.fileResult.passed,

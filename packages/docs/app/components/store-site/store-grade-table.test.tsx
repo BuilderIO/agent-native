@@ -403,7 +403,7 @@ it("gives an unfinished score its letter, and says what it’s missing", () => {
   expect(text).toContain("Development20% of the scoreA100");
 });
 
-it("excludes incomplete Office release histories on guides and their reviews", () => {
+it("counts the twelve verified Office release months on guides and their reviews", () => {
   const office = [
     "Microsoft Word",
     "Microsoft Excel",
@@ -420,15 +420,15 @@ it("excludes incomplete Office release histories on guides and their reviews", (
     ]) {
       const { originalScores } = guideScores(guide, review);
       const product = originalValues(originalScores);
-      expect(originalScores.development).toBeNull();
-      expect(product.cells.at(-1)?.reason?.status).toBe("No public record");
+      // oracle-change: The stable Mac histories now cover all twelve months.
+      expect(originalScores.development).toBe(100);
+      expect(product.cells.at(-1)?.reason).toBeUndefined();
       expect(gradeText(product.cells.at(-1) ?? { value: null })).toBe(
-        "Couldn’t check",
+        "A · 100/100",
       );
-      // oracle-change: Without a Features grade, Overall comes from the app’s own file format, if it has one.
       const withheld = originalScores.features === null;
       // oracle-change: Performance and user feedback count now, so the score is worked out here from the grades on the page.
-      const parts = [40, 20, 20, 10].flatMap((weight, i) => {
+      const parts = [40, 20, 20, 10, 10].flatMap((weight, i) => {
         const value = product.cells.at(i)?.value;
         return value == null ? [] : [{ weight, value }];
       });
@@ -530,10 +530,10 @@ it("gives every app and original with a grade that counts an Overall", () => {
   expect(checked).toBeGreaterThan(200);
   const rows = benchmarkRows();
   const { ranked, ungraded } = rankApps(rows.map(guideScore));
-  // oracle-change: Brave and Umami lost their Features grades, so Development alone isn’t enough for an Overall.
-  expect(ungraded).toEqual(["Brave", "Umami", "VS Code (OSS)"]);
-  // oracle-change: Three apps have no Overall now, not one.
-  expect(ranked).toHaveLength(rows.length - 3);
+  // oracle-change: Brave and Umami now have verified Features scores.
+  expect(ungraded).toEqual([]);
+  // oracle-change: VS Code (OSS) also has a Features score now.
+  expect(ranked).toHaveLength(rows.length);
   for (const { rank, score } of ranked) {
     expect(rank).not.toBeNull();
     expect(score).not.toBeNull();

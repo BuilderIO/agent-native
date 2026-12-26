@@ -4466,7 +4466,6 @@ const ptBR = {
     levelExtensions: "Extensões",
     levelSettings: "Configurações",
     fileCount: "{{passed}} de {{total}} arquivos",
-    reportCount: "Relatos: {{count}}",
     notYetGraded: "Ainda sem nota",
     noLongerAvailable: "Não está mais disponível",
     doesNotApply: "Não se aplica",

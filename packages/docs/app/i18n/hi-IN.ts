@@ -4355,7 +4355,6 @@ const hiIN = {
     levelExtensions: "एक्सटेंशन",
     levelSettings: "सेटिंग्स",
     fileCount: "{{total}} में से {{passed}} फ़ाइलें",
-    reportCount: "रिपोर्ट: {{count}}",
     notYetGraded: "अभी ग्रेड नहीं दिया गया",
     noLongerAvailable: "अब उपलब्ध नहीं",
     doesNotApply: "लागू नहीं होता",

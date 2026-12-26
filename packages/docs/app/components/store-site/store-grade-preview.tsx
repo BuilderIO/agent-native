@@ -830,7 +830,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
                     />
                   )}
                 </span>
-                {sample && (
+                {sample && !(own && sources.button) && (
                   <span className={"block text-xs " + muted}>{sample}</span>
                 )}
               </GradeLink>
