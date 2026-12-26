@@ -177,7 +177,7 @@ const ptBR = {
       intro:
         "Os mods adicionam recursos a um app ou mudam a aparência dele. Escolha um abaixo ou diga ao seu agente de IA o que você quer.",
       all: "Todos",
-      title: "Os mods mudam a aparência e o funcionamento de um app",
+      title: "Personalize apps de código aberto com mods",
       body: "Adicione um mod feito por outra pessoa ou descreva a mudança que você quer e peça ao seu agente para fazê-la. Você pode remover um mod quando quiser ou compartilhar o seu para que outros usem. Os mods funcionam com muitos dos apps gratuitos e de código aberto de Apps e mods.",
       developers:
         "Para desenvolvedores, é como um gerenciador de pacotes para edições no código-fonte de um app.",
@@ -964,6 +964,8 @@ const ptBR = {
         "Fixe as ferramentas no topo, com as camadas à esquerda e as opções de design à direita.",
       "photocraft-history-wipe":
         "Arraste a divisória para comparar a tela com uma versão fixada no histórico.",
+      "photocraft-clean-cutout":
+        "Recorte o objeto com o Mac. Se os pelos ocuparem a foto toda e o Mac não detectar o assunto, o PhotoCraft usará o recorte padrão.",
       "pdfcraft-compare-ocr":
         "Compare o texto de um PDF digitalizado com um novo OCR e aplique só as correções que escolher.",
       "hyperframes-linked-narration":
@@ -1274,6 +1276,7 @@ const ptBR = {
     tagline:
       "Apps gratuitos de código aberto que você pode deixar com a sua cara. Diga ao seu agente de IA o que mudar ou instale mods da comunidade. Funciona com seu plano do Claude ou do ChatGPT.",
     demo: "Instale dois mods no FigCraft e peça ao Claude uma ferramenta para editar só o texto.",
+    appsPageTitle: "Apps gratuitos de código aberto que você pode personalizar",
     browseAll: "Ver todos os aplicativos",
     mods: "Mods gratuitos",
     framework:
@@ -1403,6 +1406,8 @@ const ptBR = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "Guias práticos para trabalhar com agentes de IA",
+    articlesPage: "Página {{page}}",
     recipeWhen: "Quando",
     howOften: "Com que frequência",
     filterRole: "Função",
@@ -1512,9 +1517,9 @@ const ptBR = {
     sourcesMethod: "Metodologia e fontes",
     evidence: "Ler os relatos",
     countedOne:
-      "Contamos o relato de uma pessoa. Uma nota precisa de {{reportsNeeded}}.",
+      "O relato de uma pessoa. Uma nota precisa de {{reportsNeeded}}.",
     countedMany:
-      "Contamos os relatos de {{count}} pessoas. Uma nota precisa de {{reportsNeeded}}.",
+      "{{count}} relatos em primeira mão. Uma nota precisa de {{reportsNeeded}}.",
     reportsCount: "{{total}} relatos",
     reportsCountOne: "{{total}} relato",
     noReports: "Nenhum relato contado nesta amostra.",
@@ -1534,6 +1539,7 @@ const ptBR = {
     label: "Tema: {{theme}}",
   },
   docs: {
+    app: "App",
     navigateAria: "Navegar pelos docs",
     pages: "Páginas",
     onThisPage: "Nesta página",
@@ -3700,6 +3706,9 @@ const ptBR = {
     },
   },
   downloadPage: {
+    metaTitle: "Baixe o Agent-Native para desktop",
+    metaDescription:
+      "Instale apps de código aberto e personalize-os com mods. Confira a disponibilidade do aplicativo para Mac, Windows e Linux.",
     getApp: "Obter {{app}}",
     alreadyInstalled: "Já tem o Agent-Native?",
     makeMod: "Crie seu próprio mod",
@@ -4427,7 +4436,11 @@ const ptBR = {
   },
   speed: {
     separateTests:
-      "Testamos {{shared}} duas vezes. Sua nota vem do teste com {{other}}. A nota de {{extra}} vem de um teste separado contra {{shared}}.",
+      "{{shared}} aparece em duas comparações. Sua nota vem do teste com {{other}}. A nota de {{extra}} vem de um teste separado contra {{shared}}.",
+    timedVersion:
+      "Cronometramos {{app}} {{timed}}. Não cronometramos a versão {{checked}}, usada na maioria das verificações desta página.",
+    timedMacDocs:
+      "Cronometramos {{app}} {{timed}} em um Mac. A maioria das demais verificações desta página vem da documentação da versão {{checked}}.",
   },
   grades: {
     app: "App",
@@ -4447,6 +4460,8 @@ const ptBR = {
     referenceNote:
       "App de referência (—): este app define o formato de arquivo. Os 100 pontos dele em Compatibilidade contam em Geral, mas não são resultado de um teste e não entram na porcentagem testada.",
     borderline: "no limite",
+    borderlineNote:
+      "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",
     roundOmitted: "com uma rodada omitida",
     rangeTo: "a",
   },
@@ -4472,12 +4487,12 @@ const ptBR = {
   },
   section: {
     interface: "Os apps",
-    recommendation: "Nós trocaríamos?",
+    recommendation: "Vale a pena trocar?",
     questions: "Perguntas frequentes",
     matrix: "Recursos",
     fileCompatibility: "Compatibilidade",
     performance: "Desempenho",
-    workflows: "Fluxos de trabalho",
+    workflows: "Como é usar?",
     prices: "Preço",
     reports: "Feedback dos usuários",
     development: "Desenvolvimento",
@@ -4488,6 +4503,16 @@ const ptBR = {
   },
   prices: {
     heading: "Quanto custa?",
+    free: "Grátis",
+    freeTier: "Plano grátis",
+    freeNonCommercial: "Grátis para uso não comercial",
+    freeAppHosted: "App grátis com 10 GB de hospedagem grátis",
+    freeServerExtra: "Software grátis, servidor à parte",
+    includedWithMac: "Incluído no Mac",
+    unavailable: "Indisponível",
+    perMonth: "{{price}} por mês",
+    perYear: "{{price}} por ano",
+    once: "{{price}} uma única vez",
   },
   features: {
     showAllFeatures: "Mostrar todos os {{count}} recursos",
@@ -4500,11 +4525,11 @@ const ptBR = {
     unverified: "Não verificado",
     withMod: "Com mod",
     showSummary: "Mostrar resumo",
-    seeFullReport: "Ver o relatório completo",
+    seeFullReport: "Ver todos os recursos",
     permalink: "Link para este recurso",
     scroll: "Deslize sobre a tabela para ver todos os apps.",
-    method: "Como verificamos os recursos",
-    diagramTests: "Testes da biblioteca de diagramas",
+    method: "Como verificamos o suporte aos recursos",
+    diagramTests: "Resultados da biblioteca de diagramas",
     handsOn: "Teste prático",
     source: "Fonte",
     mod: "Mod",

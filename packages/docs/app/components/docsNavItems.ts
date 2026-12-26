@@ -1335,7 +1335,7 @@ export function getDocsNavSections(
   return [
     {
       id: "apps",
-      title: t("store.apps"),
+      title: t("docs.app"),
       to: docsPathForSlug("desktop", docsLocale),
       items: toNavItems(APPS_ITEMS, docsLocale, t),
     },

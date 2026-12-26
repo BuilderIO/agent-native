@@ -388,7 +388,7 @@ export const concat: AppGuide = {
     ],
     [
       "Does Concat run on my phone or computer?",
-      "Concat lists Windows, Mac, Linux and Android. **There’s no current iPhone version.** On our Mac, the system initially blocked Concat during its signing check, so try opening it before you have a deadline.",
+      "Concat lists Windows, Mac, Linux and Android. **There’s no current iPhone version.**",
       "Concat’s system requirements",
       "https://concatapp.com/guides/system-requirements",
     ],

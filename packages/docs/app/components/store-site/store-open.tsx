@@ -19,12 +19,15 @@ export function StoreActions({
   align,
   hidePublisherLink,
   outline,
+  link,
   ...target
 }: StoreTarget & {
   align?: "start" | "end";
   hidePublisherLink?: boolean;
   /** Every Get below the one that opens the page. */
   outline?: boolean;
+  /** Get as a text link, for the end of an app’s section. */
+  link?: boolean;
 }) {
   const t = useT();
   const mobile = useMobileDevice();
@@ -69,6 +72,7 @@ export function StoreActions({
       key={destination.hash}
       hash={destination.hash}
       outline={outline}
+      link={link}
       label={
         mod
           ? t("store.modDetail.get")
@@ -82,6 +86,7 @@ export function StoreActions({
       mod={mod}
       hidePublisherLink={hidePublisherLink}
       outline={outline}
+      link={link}
       search={search}
       desktop={destination.desktop}
       download={download}

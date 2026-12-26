@@ -396,7 +396,10 @@ function PerformancePanel({
   );
   const original = timed.find(({ id }) => !id);
   const other = timed.find((item) => item !== original);
-  const group = trials.find((trial) => trial.fullGroup);
+  // Four names don’t fit in the panel, so it then shows this app and the original.
+  const group = trials.find(
+    (trial) => trial.fullGroup && trial.runs.length < 4,
+  );
   const columns = group
     ? group.runs.map(({ app }) => ({
         name: app,
@@ -436,7 +439,10 @@ function PerformancePanel({
         <tbody>
           {rows.map(({ task, values }) => (
             <tr key={task}>
-              <th scope="row" className="py-1 text-start font-normal">
+              <th
+                scope="row"
+                className="py-1 text-start font-normal whitespace-pre-line"
+              >
                 {taskLabels[task] ?? task}
               </th>
               {values.map((ms, i) => (

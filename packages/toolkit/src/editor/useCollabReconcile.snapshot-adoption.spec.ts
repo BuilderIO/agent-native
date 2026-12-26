@@ -1338,6 +1338,38 @@ describe("useCollabReconcile — snapshot adoption", () => {
     }
   });
 
+  it("leaves an unreadable snapshot alone until the revision changes", async () => {
+    vi.useFakeTimers();
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const tabs = makeTabs(1, { visible: true, adoption: "server" });
+    try {
+      tabs.render(FIRST);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      tabs.failNextAdoptions(1, 422);
+      tabs.saveRevision(SECOND.revision);
+      tabs.render(SECOND);
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      tabs.settleAdoptions();
+      await act(async () => vi.advanceTimersByTimeAsync(60_000));
+      expect(tabs.adoptionCalls).toHaveLength(1);
+      expect(tabs.markdown()).toEqual([BASELINE]);
+      const third = "Alpha paragraph.\n\nThird paragraph.\n\nBravo paragraph.";
+      tabs.saveRevision("revision-3");
+      tabs.render({
+        value: third,
+        revision: "revision-3",
+        updatedAt: "2024-01-01T00:00:03.000Z",
+      });
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      tabs.settleAdoptions();
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      expect(tabs.markdown()).toEqual([third]);
+    } finally {
+      warn.mockRestore();
+      tabs.dispose();
+    }
+  });
+
   it("leaves a snapshot the server calls stale for the newer one", async () => {
     vi.useFakeTimers();
     const tabs = makeTabs(1, { visible: true, adoption: "server" });

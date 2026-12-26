@@ -8,7 +8,7 @@ export const rustyfiles: AppGuide = {
   path: "/apps/reviews/rustyfiles/",
   title: "RustyFiles review 2027: Should your Mac have a second Finder?",
   description:
-    "RustyFiles suits people who move files between two folders or browse ZIPs before unpacking them. Its Mac version is a beta, so keep using Finder too.",
+    "RustyFiles puts two folders side by side on a Mac and lets you browse a ZIP before unpacking it, but a ZIP it creates can leave out linked files.",
   edition: "Tested December 2026 · RustyFiles 1.3.3 · macOS 26 or later",
   choice: "A free, open-source file manager with two panes",
   reason:
@@ -49,7 +49,7 @@ export const rustyfiles: AppGuide = {
   snag: "Watch the Return key. RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
   comparison: "Features",
   tradeoff:
-    "RustyFiles lets you check a whole batch of new names before applying them. Its public code shows it can open existing Smart Folders.",
+    "**RustyFiles saves a step when you’re looking for a file in a ZIP.** Finder unpacks the whole archive when you open it. RustyFiles lets you browse first. Its public code also shows it can open existing Smart Folders.",
   performance: finderPerformance.summary,
   compatibility: {
     heading: "Using it beside Finder",
@@ -69,7 +69,7 @@ export const rustyfiles: AppGuide = {
           app: "ZIP made in RustyFiles",
           cells: [
             { status: "partial", text: "Linked files left out" },
-            "RustyFiles left a linked file out of our ZIP, and we saw no message. A program in the same ZIP wouldn’t run after unpacking, so check apps and code projects before handing them off.",
+            "RustyFiles 1.3.3 left out a linked file without warning. A program in the same ZIP wouldn’t run after unpacking. The version Agent-Native installs, 1.3.0, has the same code for skipping links.",
           ],
         },
         {
@@ -95,9 +95,6 @@ export const rustyfiles: AppGuide = {
     ...finderNotes.map((note) => [note]),
     [
       "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.",
-    ],
-    [
-      "We’ve counted 39 user reports about RustyFiles, one short of a grade. Of those, 28 are YouTube comments, and 27 of the comments are under a single video.",
     ],
     [
       "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. Agent-Native installs 1.3.0. In 1.3.3, we copied, moved, renamed and compressed files, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and our Finder notes draw on Apple’s Mac User Guide and reports from Mac users. We also tried four things ourselves in Finder 26.3 on macOS 26.3.1: sorting folders by size, opening nested folders in columns, giving a file a color tag, and previewing a file on the desktop and moving it into a new folder. On December 24, 2026, in Finder 27.3, we moved a file to the Trash and found another by its name and by a word inside it. We also typed a server’s address into Connect to Server, but didn’t connect. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as ",
@@ -143,12 +140,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "Yes. Turn on the second pane and the window splits into two folders, each with its own place. Drag a file across, or send it to the other side from the menu. Copy the wrong thing and Undo takes it back.",
-          ],
-        },
-        {
-          text: [
-            "What works well: **You can see where a file is going before you move it.**",
+            "**Yes, and it’s the best reason to add it to a Mac.** Turn on the second pane and you can see where a file is going before you move it, without lining up two Finder windows. Drag it across, or send it to the other side from the menu. If you copy the wrong thing, Undo takes it back.",
           ],
         },
       ],
@@ -173,17 +165,12 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "Yes. Double-click a ZIP and look around. RustyFiles’ public code shows it can also copy out a single file.",
+            "**Yes, so you can check a big download before you unpack it.** Double-click a ZIP and look around as if it were a folder. RustyFiles’ public code shows it can also copy out a single file.",
           ],
         },
         {
           text: [
-            "What works well: You can browse a big download without making a second copy of everything inside.",
-          ],
-        },
-        {
-          text: [
-            "What doesn’t: **A ZIP made in RustyFiles on our Mac left out a linked file.** A program in the same ZIP wouldn’t run after unpacking. Check any app or code project before you hand it off.",
+            "**Use another tool to pack up an app or a code project.** A ZIP we made in RustyFiles 1.3.3 on a Mac left out a linked file without warning. A program in the archive wouldn’t run after unpacking. Test an unpacked copy of your own project before you hand it off.",
           ],
         },
       ],
@@ -208,16 +195,13 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "Yes. Replace a word, add a number, change the case or put something in front of every name. New names appear beside the old ones as you type.",
+            "**You can check every new name before you commit to the batch.** Replace a word, add a number, change the case or put something in front of each name. The new names appear beside the old ones as you type, and one Undo puts them all back.",
           ],
         },
         {
           text: [
-            "What works well: **You see every new name before you commit, and one undo puts them all back.**",
+            "It works in one folder at a time, so a shoot spread over several folders takes several rounds.",
           ],
-        },
-        {
-          text: ["What doesn’t: Names change in only one folder at a time."],
         },
       ],
       credit: ["Photographs: NASA"],
@@ -241,17 +225,12 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "Yes. Choose a folder and RustyFiles draws its contents as blocks. Bigger blocks take up more space.",
+            "**Yes, for finding one big folder quickly.** RustyFiles draws a folder’s contents as blocks, and the biggest block takes up the most space.",
           ],
         },
         {
           text: [
-            "What works well: **The biggest folder is the first thing you see.**",
-          ],
-        },
-        {
-          text: [
-            "What doesn’t: RustyFiles’ public code shows it skips folders it can’t open. Check the count of skipped folders before trusting the total.",
+            "**Don’t trust the total straight away.** RustyFiles’ public code shows it skips folders it can’t open, so check the count of skipped folders before you decide what to delete.",
           ],
         },
       ],
@@ -338,7 +317,7 @@ export const rustyfiles: AppGuide = {
   ],
   verdict: {
     intro:
-      "If you sort photos for a client, **RustyFiles lets you keep the whole shoot in one pane and your picks in the other.** It works alongside Finder, but can you trust the ZIP you send?",
+      "**RustyFiles is worth keeping beside Finder if you sort a lot of photos.** Keep the whole shoot in one pane and your picks in the other. We’d use it to look inside a ZIP, but choose another tool to make one if the contents include linked files.",
     good: [
       "**You can see both ends of a move.** Turn on the second pane, then drag a file across or send it from the menu. If you copy the wrong thing, Undo takes it back. In Finder you’d line up two windows.",
       "**You can look around a ZIP before you unpack it.** Double-click and browse the files inside. That’s handy when you’re trying to find which download has the photo you need.",

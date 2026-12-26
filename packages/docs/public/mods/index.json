@@ -215,7 +215,7 @@
       "recipe": [
         {
           "file": "001-native.patch",
-          "digest": "8b7c819e874c95e7b7f6ac362b1f36ace572ef71059d573f7062655212c8e1db"
+          "digest": "08bc255940ec2b91bc65bdbfd7177965b321b91eb0ca20261d8a3e95eef406f5"
         },
         {
           "file": "002-variables.patch",
@@ -231,7 +231,11 @@
       "recipe": [
         {
           "file": "001-native.patch",
-          "digest": "64e01cd51f9f613d721dfb510579ecc3c4d603fc51298f657cb5f4aad07cdafa"
+          "digest": "09a0e7bf7b642319f691278c7bcf2ce88a9766c73d37a1f51a7b94a87a9a1673"
+        },
+        {
+          "file": "002-ai-fill.patch",
+          "digest": "ef342a92281ab6856afc91f5d174fabb7f0686f8b6342e9906462771826724b9"
         }
       ]
     },
@@ -3169,15 +3173,7 @@
       "title": "Smooth brush",
       "summary": "Make fast brush strokes rounder, less jagged.",
       "url": "https://www.agent-native.com/apps/mods/photocraft-smooth-brush/",
-      "status": "source",
-      "source": {
-        "id": "photocraft-smooth-brush",
-        "version": 1,
-        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
-        "manifest": "92576825ba9048b89d6b9a4e7e4561370e35f64f2ed553c97bb1965f68a053f5",
-        "patch": "93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb",
-        "identity": "93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb"
-      }
+      "status": "desktop"
     },
     {
       "id": "posthog-rotate-dashboards",
@@ -3385,6 +3381,22 @@
         "manifest": "4aa24fb4b2c08cfc6ab281f22ba8e25ce7ccafc7d9072139ab8a54ff4b631f25",
         "patch": "c425043513ea890093539fddb28cc6c7f9efe514aa1574359f3a8d472cb35e11",
         "identity": "c425043513ea890093539fddb28cc6c7f9efe514aa1574359f3a8d472cb35e11"
+      }
+    },
+    {
+      "id": "photocraft-clean-cutout",
+      "app": "photocraft",
+      "title": "Clean cutout",
+      "summary": "Cut out a subject on your Mac. If your Mac finds no subject, PhotoCraft’s normal cutout runs instead.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/photocraft/photocraft-clean-cutout",
+      "status": "source",
+      "source": {
+        "id": "photocraft-clean-cutout",
+        "version": 1,
+        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+        "manifest": "707aa1c22f686669b58dc345ee1486d09c0693c7cccd3a8f5b52a16cc4573016",
+        "patch": "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761",
+        "identity": "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761"
       }
     },
     {

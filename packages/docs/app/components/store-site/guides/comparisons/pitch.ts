@@ -207,17 +207,18 @@ export const pitch: GuideData = {
       quotes: [
         {
           text: "Hello, thanks for this great slide framework.",
-          source: "GitHub, 2026",
+          source: "GitHub, 2026 (not included in the count)",
           href: "https://github.com/open-slide/open-slide/issues/65",
         },
         {
           text: "open-slide's PDF exporter is genuinely good at these",
-          source: "GitHub, 2026, on fonts and shadows",
+          source:
+            "GitHub, 2026, on fonts and shadows (not included in the count)",
           href: "https://github.com/open-slide/open-slide/issues/404",
         },
         {
           text: "Current export is fine visually, it just makes tables hard to edit after .pptx generation",
-          source: "GitHub, 2026",
+          source: "GitHub, 2026 (not included in the count)",
           href: "https://github.com/open-slide/open-slide/issues/731",
         },
       ],
@@ -234,12 +235,12 @@ export const pitch: GuideData = {
         },
         {
           text: "Thank you for DeckCraft, and for making the CLI so easy to script.",
-          source: "GitHub, 2026",
+          source: "GitHub, 2026 (not included in the count)",
           href: "https://github.com/storytold/deckcraft/issues/1595",
         },
         {
           text: "When I am presenting with presenter mode and share only the screen dedicated for my slides, it also shows in the shared screen the presenter notes window…",
-          source: "GitHub, 2026",
+          source: "GitHub, 2026 (not included in the count)",
           href: "https://github.com/storytold/deckcraft/issues/2377",
         },
       ],

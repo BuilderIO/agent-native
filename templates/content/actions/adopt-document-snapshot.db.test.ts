@@ -125,11 +125,13 @@ function body(stateBase64: string): string {
 }
 
 async function currentRevision(): Promise<string> {
-  const [row] = await getDb()
+  const rows = await getDb()
     .select()
     .from(schema.documents)
     .where(eq(schema.documents.id, DOCUMENT_ID));
-  return documentRevisionToken(row!.bodyRevision, row!.content ?? "");
+  const row = rows.shift();
+  if (!row) throw new Error("Expected a saved page");
+  return documentRevisionToken(row.bodyRevision, row.content);
 }
 
 function adopt(
@@ -1333,7 +1335,8 @@ describe("adopt-document-snapshot", () => {
         .where(eq(schema.documentVersions.documentId, DOCUMENT_ID))
     ).filter((v) => v.operation === "collab-before-adopt");
     expect(backups).toHaveLength(1);
-    expect(backups[0]?.id).toMatch(/^collab-before-adopt:[a-f0-9]{32}$/);
+    // oracle-change: Use the deployed checkpoint ID so mixed servers deduplicate the same recovery.
+    expect(backups[0]?.id).toMatch(/^collab-before-adopt:[a-f0-9]{64}$/);
   });
 
   it("Rule (d): clean browser save whose text live already holds is NOT marked refused, so A's next save succeeds cleanly", async () => {

@@ -18,7 +18,7 @@ export const superProductivity: AppGuide = {
   slides: [clipSlide(superProductivityPriority)],
   verdict: {
     intro:
-      "Super Productivity plans your day in hours as well as tasks. You guess how long each job will take, time it as you work and see whether the plan fits. It’s free, but it asks more of you than Todoist does.",
+      "**Super Productivity suits someone who finishes the day wondering where the hours went.** Its guide describes a timer attached to each task, so you can compare the time you planned with the time you spent. Todoist takes less effort if all you need is a list of deadlines.",
     good: [
       "**You can compare your estimate with the time you spent.** Super Productivity’s guide explains how to track time on a task. That helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up the time you estimate for each day. Leave a task without an estimate and you’ll need to allow for it yourself.",
@@ -31,11 +31,11 @@ export const superProductivity: AppGuide = {
       "**It isn’t for shared projects.** The team feature is a test version that relies on a separate service, so stay with Todoist if you plan work with other people.",
     ],
   },
-  headline: "How does Super Productivity help you plan a day?",
-  body: "Give each task an estimate and compare the total with the time you have. **If you’ve planned nine hours of work for an eight-hour day, decide what can wait.**",
+  headline: "What does the timer tell you that a task list can’t?",
+  body: "**A task can be on time and still take twice as long as you expected.** Say you allowed half an hour to review a proposal. When the timer reaches an hour, you know where the extra half hour went.",
   result:
-    "Use the timer to see how long a task takes and adjust your next estimate.",
-  snag: "The total only covers tasks you’ve estimated.",
+    "Use that hour as your starting estimate the next time a proposal comes in.",
+  snag: "If you rarely estimate or time your work, the planner has little to go on.",
   comparison: "Features",
   tradeoff:
     "Super Productivity adds a timer, a daily plan and free reminders. Todoist syncs when you sign in and lets you assign tasks to other people.",
@@ -44,7 +44,7 @@ export const superProductivity: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Check a small project first, and keep Todoist until the importer result looks right.",
+        "Try one project first. Check recurring dates and set up reminders again before you stop using Todoist.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -58,14 +58,14 @@ export const superProductivity: AppGuide = {
           app: "Repeating tasks written in English",
           cells: [
             { status: "partial", text: "Most keep repeating" },
-            "That’s what the guide says. It is untried here.",
+            "Super Productivity’s guide describes this for English repeats. We haven’t verified it with a Todoist account.",
           ],
         },
         {
-          app: "A real Todoist account moved",
+          app: "Direct import from Todoist",
           cells: [
             { status: "unknown", text: "Not tried" },
-            "No real account has been moved here.",
+            "We haven’t moved a real account. The list of what transfers comes from Super Productivity’s guide.",
           ],
         },
       ],
@@ -79,6 +79,54 @@ export const superProductivity: AppGuide = {
   takeaway:
     "**Switch to Super Productivity if you bill by the hour, overfill your days or work mostly at one computer.** Stay with Todoist if you add tasks from your phone all day, or share projects with other people.",
   original: "todoist",
+  stories: [
+    {
+      kind: "story",
+      id: "plan-a-day",
+      heading: "Will it stop you planning too much?",
+      blocks: [
+        {
+          text: [
+            "**It can, provided you estimate the work.** Nine hours of tasks in an eight-hour day is a good reason to move something to tomorrow. A task without an estimate adds nothing to the total, even if it takes all afternoon.",
+          ],
+        },
+        {
+          text: [
+            "Todoist asks for less. You can list what’s due without guessing how long it takes, but giving tasks a length there needs Pro.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "track-time",
+      heading: "Is it useful if you bill by the hour?",
+      blocks: [
+        {
+          text: [
+            "**Yes, that’s where it has the edge over Todoist.** The timer is built in, according to Super Productivity’s guide, so the task and the hours stay in one place. In Todoist, you’d add the Toggl Track browser extension and an account for it, and it works only in Todoist’s web app.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "use-on-a-phone",
+      heading: "Can you use it from your phone?",
+      blocks: [
+        {
+          text: [
+            "**Choose Todoist if your phone is where you add most tasks.** Super Productivity has phone apps, but you set up syncing on each device yourself. Its guide says an iPhone picks up a reminder set on another device only after you open the app, so it can arrive too late.",
+          ],
+        },
+        {
+          text: [
+            "The Agent-Native version keeps your tasks on one computer and can’t connect to a sync service. Get the full version from its maker if you want your phone to match.",
+          ],
+        },
+      ],
+    },
+  ],
   studies: {},
   questions: [
     [

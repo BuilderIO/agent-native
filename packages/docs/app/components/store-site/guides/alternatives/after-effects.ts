@@ -9,9 +9,9 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       text: "EffectCraft Speed Graph picture: EffectCraft 0.26.0, our own motion with the Speed Graph open.",
     },
   ],
-  lead: "EffectCraft puts layers and keyframes on a timeline much like the one in After Effects, while HyperFrames builds the animation from a web page. **What happens when a client wants the project file as well as the finished film?**",
+  lead: "**After Effects is still the app to keep if clients send you project files or your look depends on plug-ins.** For titles and graphics you make for yourself, EffectCraft offers a familiar timeline for free, and HyperFrames builds videos from web pages that an AI agent can write.",
   overview:
-    "EffectCraft makes titles and layered graphics on a timeline like After Effects. HyperFrames builds a video from a web page, so the same video can be remade with new words or numbers. **Neither opens a client’s .aep file back into editable layers you can trust, and neither runs After Effects plug-ins**, so a project file from a client still points you to After Effects and its plug-ins, fonts and footage.",
+    "**EffectCraft** works like After Effects on a timeline, with layers, keyframes and a speed graph. **HyperFrames** turns a web page into a video, so one template can be remade with new words or numbers. **Neither runs After Effects plug-ins or reopens a client’s .aep as layers you can trust.**",
   original: {
     intro:
       "After Effects is Adobe’s compositing and motion graphics app for Mac and Windows. **Its real advantage is everything other people have built for it**: plug-ins, templates, tutorials and clients who expect the project file.",
@@ -34,14 +34,14 @@ export const afterEffectsAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "In After Effects you stack footage, text and shapes in layers, then make each one move. If a client needs to change the timing later, you can hand over the layers and keyframes along with the finished movie.",
+        "After Effects is the standard that clients and templates assume, so its layers and keyframes can travel with the finished movie when someone needs to change the timing later.",
       good: [
-        "**Someone has probably made what you need.** One user says the plug-ins, tutorials and templates are too useful to give up.",
-        "**You can fine-tune a movement.** In the Graph Editor, you can see exactly where a chart bar speeds up and slows down.",
+        "**Someone has probably made what you need.** One user says the plug-ins, tutorials and templates are too useful to give up, and nothing here comes close to that library.",
+        "**Timing can be shaped precisely.** In the Graph Editor, you can see exactly where a chart bar speeds up and slows down.",
       ],
       bad: [
-        "**The subscription keeps running between jobs.** If you make an occasional title for your own channel, try rebuilding one in EffectCraft before you renew.",
-        "**A project file alone may leave you with missing pieces.** Ask for the footage, fonts and plug-ins before you promise a delivery date.",
+        "**The subscription keeps running between jobs**, which is hard to justify for an occasional title on your own channel.",
+        "**It’s slow, even by its fans’ account.** One person who still relies on it calls it super slow and says newer computers don’t seem to help much.",
       ],
       quotes: [
         {
@@ -104,38 +104,40 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "EffectCraft works like After Effects on a timeline, and its makers still call it an alpha.",
+          "EffectCraft is the closest free match for After Effects’ way of working, and the place to start a new project rather than finish a client’s.",
         good: [
-          "**You can put a title over other footage.** EffectCraft’s command-line tool exports a transparent ProRes 4444 title that can sit over a finished clip.",
-          "**It gives an older Mac something to run.** One person uses it because their macOS is too old for newer versions of After Effects.",
+          "**Titles can sit over other footage.** EffectCraft’s command-line tool exports a transparent ProRes 4444 title that you can lay over a finished clip in your editor.",
+          "**Its documented toolset is broad.** EffectCraft’s documentation lists track mattes, motion blur, tracking, keying and 3D cameras.",
+          "**It runs where After Effects won’t.** One person uses it because their macOS is too old for newer versions of After Effects.",
         ],
         bad: [
-          "**Check your delivery format first.** All three H.264 exports failed in EffectCraft’s web edition 0.26.0. ProRes worked.",
-          "**Large exports can use a lot of memory.** Our one-minute 1080p export peaked at about 8 GB with software rendering on the Mac command line.",
-          "**Check which plug-ins a project needs.** EffectCraft can’t run After Effects plug-ins, so you may need to render those shots in After Effects first.",
+          "**H.264 failed in the edition Get installs.** All three H.264 exports failed in EffectCraft’s web edition 0.26.0, while ProRes worked, so check your delivery format before you start.",
+          "**Long renders need plenty of memory.** Our one-minute 1080p export peaked at about 8 GB with software rendering on the Mac command line.",
+          "**Plug-in looks don’t come along.** EffectCraft can’t run After Effects plug-ins, so a shot that depends on one has to be rendered in After Effects first.",
         ],
         quotes: [
           {
             text: "I am really liking EffectCraft! It works great for me.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/effectcraft/issues/1845",
             kind: "good",
           },
           {
             text: "EffectCraft has been a game changer for those of us working on older macOS versions who can't run newer versions of After Effects.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/effectcraft/issues/1542",
             kind: "good",
           },
           {
             text: "When rendering with the GPU, VRAM use climbs with every frame rendered and is not released.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/effectcraft/issues/879",
             kind: "bad",
           },
           {
             text: "In windows it performs just like AE or even better it's fast and snappy but in linux oh lord there is always a delay when draging around…",
-            source: "GitHub, 2026, from someone who finds it snappy on Windows",
+            source:
+              "GitHub, 2026, from someone who finds it snappy on Windows (not included in the count)",
             url: "https://github.com/storytold/effectcraft/issues/3378",
             kind: "bad",
           },
@@ -174,14 +176,14 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       slides: [clipSlide(hyperframesFilm)],
       review: {
         intro:
-          "HyperFrames turns a web page into a video, written by you or an AI agent and filmed frame by frame, with a timeline app for manual edits.",
+          "HyperFrames is less an After Effects replacement than a way to automate videos you make again and again.",
         good: [
-          "**Reuse a chart every week.** HyperFrames’ documentation shows how to give a template new values. You can update the numbers and keep the layout and motion.",
-          "**You can edit the project as text.** The animation lives in a web page, so a coding agent can change a title or adjust its timing.",
+          "**A weekly chart becomes one template.** HyperFrames’ documentation shows how to give a template new values, so the numbers change while the layout and motion stay.",
+          "**An AI agent can do the editing.** The animation lives in a web page, so a coding agent can change a title or adjust its timing.",
         ],
         bad: [
-          "**You’ll have to rewrite After Effects expressions.** HyperFrames uses JavaScript to control motion.",
-          "**Check your export setup first.** MP4 export is described for the command line, and it is not confirmed in the HyperFrames editor Get installs.",
+          "**After Effects expressions need rewriting.** HyperFrames uses JavaScript to control motion.",
+          "**MP4 export isn’t confirmed in the edition Get installs.** It’s described for the command line, not for the HyperFrames editor.",
           "**HyperFrames Studio asks you to sign in.** That goes for both the website and the desktop app. HeyGen says its free command line tool and the browser editor it opens work without an account.",
         ],
         quotes: [
@@ -193,7 +195,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           },
           {
             text: "…editing in timeline is painfully slow - and it is still useful for small edits as you know.",
-            source: "GitHub, 2026, on Linux",
+            source: "GitHub, 2026, on Linux (not included in the count)",
             url: "https://github.com/heygen-com/hyperframes/issues/6927",
             kind: "bad",
           },

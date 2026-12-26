@@ -409,7 +409,7 @@ export const lucidchart: GuideData = {
     ],
     [
       "Who should switch, and who should stay with Lucidchart?",
-      "**Switch to Excalidraw if your diagrams start as conversations**, to Mermaid Live Editor if they belong in documents or code, and to drawDB if you mostly design databases. **Stay with Lucidchart if your team shares formal diagrams**, needs its business icons or trades Visio files.",
+      "**Leave Lucidchart if you only need one kind of diagram and don’t trade Visio files.** Pick Excalidraw for live sketching, Mermaid for text-based diagrams in docs or code, or drawDB for database tables. **Stay with Lucidchart** when a whole team needs one tool for client-ready decks, business icons and Visio exchange.",
       "Everything in Lucidchart’s plans",
       "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
     ],

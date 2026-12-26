@@ -68,7 +68,7 @@ export const meta = ({
           params?.locale,
           undefined,
           undefined,
-          enUS.siteContent.articles,
+          enUS.siteContent.articlesMetaTitle,
         ),
         ...localeAlternates(`${ARTICLES_BASE}/`, content.locales),
       ]

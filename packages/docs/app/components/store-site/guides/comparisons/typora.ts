@@ -276,7 +276,7 @@ export const typora: GuideData = {
     ],
     [
       "What is the best free Typora alternative?",
-      "MarkText is the closest match, with the same single, clean page. Try it on copies first. On Linux, changing just a heading and saving the file cost us part of a table. Zettlr is the better choice for long or academic work.",
+      "**MarkText is the closest match** for the same single, clean page, though on Linux changing a heading and saving lost part of a table, so try it on copies first. **Zettlr is the better choice** for long or academic work.",
       "Zettlr",
       "https://www.zettlr.com/",
     ],

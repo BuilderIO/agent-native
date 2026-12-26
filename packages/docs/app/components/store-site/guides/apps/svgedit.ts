@@ -1,3 +1,4 @@
+import { illustratorPerformance } from "../illustrator-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -76,8 +77,7 @@ export const svgedit: AppGuide = {
   },
   tradeoff:
     "SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
-  performance:
-    "**VectorCraft was faster at opening the map and at saving it. Turning one island black took similar times.** Opening the map took VectorCraft 3.5 seconds and SVG-Edit 4.6. Turning one island black took VectorCraft 1.1 seconds and SVG-Edit 1.3. Saving the map as an SVG took 1.7 and 2.3 seconds. Both ran in Chrome.",
+  performance: illustratorPerformance.summary,
   compatibility: {
     heading: "Can SVG-Edit open an Illustrator file?",
     table: {
@@ -141,7 +141,7 @@ export const svgedit: AppGuide = {
       kind: "images",
       id: "recolor-icon",
       heading: "Can SVG-Edit recolor an icon?",
-      body: "Yes, and it's the best reason to use it. Click a part, then click a color along the bottom. **Use Open for your file, not Import.**",
+      body: "**Yes, and it’s the best reason to use it.** Click a part, then click a color along the bottom. For one icon, that’s quicker than installing Illustrator or learning VectorCraft. Use Open for your file, not Import.",
       images: [
         {
           label: "SVG-Edit",
@@ -164,7 +164,7 @@ export const svgedit: AppGuide = {
       kind: "images",
       id: "edit-code",
       heading: "Can you edit the SVG code in SVG-Edit?",
-      body: "Yes. **Paste in an exact color code and choose Apply Changes to see it.** That’s handy when you need to match a brand color. The view returns to 100% afterward, so use Fit to see the whole icon again.",
+      body: "**Yes, and it’s handy when a brand color has to be exact.** Paste in the color code and choose Apply Changes to see it. You’ll need to recognize the right line in the code, so pick from the color strip if close is good enough. The view returns to 100% afterward, so use Fit to see the whole icon again.",
       images: [
         {
           label: "SVG-Edit",

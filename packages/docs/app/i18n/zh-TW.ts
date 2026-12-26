@@ -135,7 +135,7 @@ const messages = {
       intro:
         "模組可以為應用程式新增功能或改變外觀。在下方取得一個，或告訴你的 AI 代理程式你想要什麼。",
       all: "全部",
-      title: "模組可以改變應用程式的外觀和操作方式",
+      title: "用模組自訂開放原始碼應用程式",
       body: "加入別人製作的模組，或描述你想要的變更，讓代理程式來完成。你可以隨時移除模組，也可以分享自己的模組供他人使用。「應用程式與模組」中的許多免費開源應用程式都支援模組。",
       developers:
         "對開發者來說，它就像一個管理應用程式原始碼變更的套件管理工具。",
@@ -883,6 +883,8 @@ const messages = {
         "將工具固定在頂端，左側顯示圖層，右側顯示設計選項。",
       "photocraft-history-wipe":
         "拖曳分隔線，比較目前的畫布與釘選在歷史記錄中的版本。",
+      "photocraft-clean-cutout":
+        "用 Mac 為主體去背。如果動物毛髮占滿畫面，Mac 無法辨識主體，PhotoCraft 就會使用一般去背功能。",
       "pdfcraft-compare-ocr":
         "將掃描版 PDF 的文字與新的 OCR 結果比較，只套用你選擇的修正。",
       "hyperframes-linked-narration": "試聽新錄音，一次替換字幕和對應的音訊。",
@@ -1153,6 +1155,7 @@ const messages = {
     tagline:
       "免費開源應用程式，打造成你自己的樣子。告訴你的 AI 代理要改什麼，或安裝社群模組。可搭配你現有的 Claude 或 ChatGPT 方案。",
     demo: "安裝兩個 FigCraft 模組，再請 Claude 加入只編輯文字的工具。",
+    appsPageTitle: "可自訂的免費開放原始碼應用程式",
     browseAll: "瀏覽所有應用程式",
     mods: "免費模組",
     framework:
@@ -1268,6 +1271,8 @@ const messages = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "AI 代理程式實用指南",
+    articlesPage: "第 {{page}} 頁",
     recipeWhen: "何時使用",
     howOften: "使用頻率",
     filterRole: "角色",
@@ -1367,10 +1372,9 @@ const messages = {
     barPositive: "正面",
     barMixed: "正面與負面混合",
     barNegative: "負面",
-    countedOne:
-      "我們已計算一人的使用者貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
+    countedOne: "1 位使用者的貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     countedMany:
-      "我們已計算 {{count}} 人的使用者貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
+      "{{count}} 則親身使用貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     reportsCount: "{{total}} 則使用者貼文",
     reportsCountOne: "{{total}} 則使用者貼文",
     noReports: "此樣本中沒有計入任何使用者貼文。",
@@ -1390,6 +1394,7 @@ const messages = {
     label: "主題：{{theme}}",
   },
   docs: {
+    app: "應用程式",
     navigateAria: "瀏覽檔案",
     pages: "頁面",
     onThisPage: "本頁面內容",
@@ -3473,6 +3478,9 @@ const messages = {
     },
   },
   downloadPage: {
+    metaTitle: "下載 Agent-Native 桌面版",
+    metaDescription:
+      "安裝開放原始碼應用程式，使用模組自訂功能與外觀。查看 Mac、Windows 和 Linux 桌面版的發布情況。",
     getApp: "取得 {{app}}",
     alreadyInstalled: "已安裝 Agent-Native？",
     makeMod: "製作自己的模組",
@@ -4178,7 +4186,11 @@ const messages = {
   },
   speed: {
     separateTests:
-      "我們測試了 {{shared}} 兩次。它的評分來自與 {{other}} 的測試。{{extra}} 的評分來自與 {{shared}} 比較的獨立測試。",
+      "{{shared}} 出現在兩項比較中。它的評分來自與 {{other}} 的測試。{{extra}} 的評分來自與 {{shared}} 比較的獨立測試。",
+    timedVersion:
+      "我們對 {{app}} {{timed}} 進行了測速，尚未對本頁多數檢查所使用的 {{checked}} 版本測速。",
+    timedMacDocs:
+      "我們在 Mac 上對 {{app}} {{timed}} 進行了測速。本頁其餘檢查大多來自其 {{checked}} 版本文件。",
   },
   grades: {
     app: "應用程式",
@@ -4198,6 +4210,8 @@ const messages = {
     referenceNote:
       "基準應用程式（—）：檔案格式由這款應用程式定義。它在「相容性」一項的 100 分會計入「整體」，但這不是測試結果，也不計入已測試的百分比。",
     borderline: "臨界",
+    borderlineNote:
+      "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",
     roundOmitted: "略去一輪",
     rangeTo: "至",
   },
@@ -4226,19 +4240,29 @@ const messages = {
     matrix: "功能",
     fileCompatibility: "相容性",
     performance: "效能",
-    workflows: "工作流程",
+    workflows: "用起來如何？",
     prices: "價格",
     reports: "使用者回饋",
     development: "開發",
     customization: "自訂",
     editorMods: "模組",
     mods: "模組",
-    recommendation: "我們會換嗎？",
+    recommendation: "該換用嗎？",
     questions: "常見問題",
     scoring: "我們的評分方式",
   },
   prices: {
     heading: "價格如何？",
+    free: "免費",
+    freeTier: "有免費版",
+    freeNonCommercial: "非商業用途免費",
+    freeAppHosted: "應用程式免費，含 10 GB 免費託管空間",
+    freeServerExtra: "軟體免費，伺服器另外收費",
+    includedWithMac: "Mac 內建",
+    unavailable: "無法取得",
+    perMonth: "每月 {{price}}",
+    perYear: "每年 {{price}}",
+    once: "單次付費 {{price}}",
   },
   features: {
     showAllFeatures: "顯示全部 {{count}} 個功能",
@@ -4251,11 +4275,11 @@ const messages = {
     unverified: "未驗證",
     withMod: "可透過模組",
     showSummary: "顯示摘要",
-    seeFullReport: "查看完整報告",
+    seeFullReport: "查看所有功能",
     permalink: "連結至此功能",
     scroll: "左右滑動表格以查看所有應用程式。",
-    method: "我們如何驗證功能",
-    diagramTests: "圖表庫測試",
+    method: "我們如何檢查功能支援情況",
+    diagramTests: "圖表庫結果",
     handsOn: "親自實測",
     source: "來源",
     mod: "模組",

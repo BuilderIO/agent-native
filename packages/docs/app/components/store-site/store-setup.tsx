@@ -33,9 +33,13 @@ type SetupProps = (
 ) & {
   hidePublisherLink?: boolean | undefined;
   outline?: boolean | undefined;
+  link?: boolean | undefined;
   desktop: string;
   download: string;
 };
+/** A Get that reads as a link. */
+export const getLink =
+  "inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] underline! underline-offset-4 max-sm:min-h-11";
 const secondary =
   "text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline";
 
@@ -462,10 +466,14 @@ export function StoreSetup(props: SetupProps) {
         onFocus={() => setWarm(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={buttonClassName({
-          variant: props.makeMod || props.outline ? "secondary" : "cta",
-          className: "max-w-full whitespace-normal! text-center",
-        })}
+        className={
+          props.link
+            ? getLink
+            : buttonClassName({
+                variant: props.makeMod || props.outline ? "secondary" : "cta",
+                className: "max-w-full whitespace-normal! text-center",
+              })
+        }
         href={props.download}
         onClick={(event) => {
           if (
