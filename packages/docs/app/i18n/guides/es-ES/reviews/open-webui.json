@@ -121,8 +121,8 @@
       "t": "¿Puedes llevar tu historial de ChatGPT a Open WebUI?"
     },
     "rev:open-webui:compat.body": {
-      "h": "3acb5702a539",
-      "t": "Guarda las imágenes y los archivos adjuntos por separado en ambos sentidos; otra copia de Open WebUI puede leer una exportación de Open WebUI."
+      "h": "63b3ad24c3fe",
+      "t": "**Guarde las imágenes y los archivos adjuntos por separado** en ambos sentidos; otra copia de Open WebUI puede leer una exportación de Open WebUI."
     },
     "rev:open-webui:compat.evidence": {
       "h": "18a753992f16",

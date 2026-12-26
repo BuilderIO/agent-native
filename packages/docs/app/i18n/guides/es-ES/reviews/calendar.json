@@ -4,33 +4,9 @@
       "h": "a79714bd6092",
       "t": "Reseña de Agent-Native Calendar 2027: ¿merece la pena añadirlo a Google Calendar?"
     },
-    "rev:calendar:desc": {
-      "h": "3bee13f96d9a",
-      "t": "Agent-Native Calendar es una aplicación gratuita que funciona con tu Google Calendar. Descubre para quién es, qué puede ver y guardar, y cuándo Google Calendar ya es suficiente."
-    },
     "rev:calendar:edition": {
-      "h": "e02841abb056",
-      "t": "Reseña de diciembre de 2026 · Alfa · Versión web"
-    },
-    "rev:calendar:v.intro": {
-      "h": "5cf57a2ce5bb",
-      "t": "**Si solo necesita un enlace para reservar, empiece con Google Calendar.** Sus cuentas personales gratuitas ya incluyen una página de reservas.\n\nEl motivo para probar Agent-Native Calendar es añadir herramientas como Focus Blocks a su agenda actual. Esta aplicación alfa es gratuita.\n\nHemos revisado la versión web más reciente, que también se abre en Agent-Native Desktop y es distinta de la versión de código abierto."
-    },
-    "rev:calendar:v.good[0]": {
-      "h": "8a4d12d2d804",
-      "t": "**Conserva tu Google Calendar.** La aplicación funciona con el calendario que ya tienes, así que no hay nada que trasladar. Está diseñada para guardar tus cambios en Google, pero no lo hemos comprobado personalmente."
-    },
-    "rev:calendar:v.good[1]": {
-      "h": "578367d44b64",
-      "t": "**Según la ficha, puedes ofrecer a tus invitados varias horas para elegir.** No hemos probado la página de reservas."
-    },
-    "rev:calendar:v.good[2]": {
-      "h": "d187e3bb1412",
-      "t": "**La aplicación de Google sigue funcionando junto a esta.** Mantenla en tu teléfono, con las notificaciones activadas, para recibir avisos."
-    },
-    "rev:calendar:v.bad[0]": {
-      "h": "66238042b524",
-      "t": "**Compruébalo antes de aceptar reservas de pago.** No pudimos confirmar si Agent-Native Calendar permite cobrar o hacer tus propias preguntas a los invitados."
+      "h": "72f2560678de",
+      "t": "Reseñado en diciembre de 2026"
     },
     "rev:calendar:choice": {
       "h": "707e54a567a8",
@@ -39,10 +15,6 @@
     "rev:calendar:reason": {
       "h": "b1e9de2d4485",
       "t": "Agent-Native Calendar es adecuada para quienes usan Google Calendar y disfrutan probando herramientas nuevas antes que los demás. **Puedes probarla sin cambiar de calendario.** Si otras personas dependen de tus reservas, por ahora sigue con Google Calendar."
-    },
-    "rev:calendar:win.alt": {
-      "h": "f00538e19e98",
-      "t": "Una semana laboral en Agent-Native Calendar con tres bloques de concentración sugeridos en la parte inferior"
     },
     "rev:calendar:headline": {
       "h": "9852ea4602ec",
@@ -53,28 +25,56 @@
       "t": "La vista semanal usa bloques de colores, muy parecidos a los de Google Calendar. **Las horas sugeridas que aparecen debajo proceden de Focus Blocks**, un mod opcional."
     },
     "rev:calendar:result": {
-      "h": "2e8bad9faf74",
-      "t": "Al conectar tu cuenta de Google, das acceso a tu calendario a la aplicación. Si el calendario pertenece a tu empresa o centro de estudios, consúltalo antes, porque pueden bloquear aplicaciones externas y tener normas sobre quién puede ver tus reuniones."
+      "h": "173ce84fffb8",
+      "t": "Al conectar tu cuenta de Google, la app obtiene acceso a tu calendario. Si pertenece a tu empresa o centro educativo, consúltalo antes, porque pueden bloquear apps externas y tener normas sobre quién puede ver tus reuniones."
     },
     "rev:calendar:snag": {
-      "h": "357efb29e576",
-      "t": "Si tu semana incluye reuniones periódicas, ten Google Calendar a mano. Agent-Native Calendar rechazó los cuatro archivos de prueba con eventos recurrentes y nos indicó que los importáramos en Google Calendar."
+      "h": "ef15446f1859",
+      "t": "Si tienes reuniones recurrentes durante la semana, ten Google Calendar a mano. Agent-Native Calendar rechazó todos los archivos de ejemplo con eventos repetidos y nos indicó que usáramos Google Calendar."
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
       "t": "Funciones"
     },
     "rev:calendar:tradeoff": {
-      "h": "b22cee3cffc3",
-      "t": "**Google permite hacer preguntas a los invitados cuando reservan.** No pudimos confirmar que Agent-Native Calendar ofrezca esa opción ni que permita cobrar. Google reserva los recordatorios, los pagos y la comprobación de varios calendarios para determinados planes de pago. La ubicación de trabajo y el tiempo de concentración requieren una cuenta apta de Google Workspace para el trabajo o los estudios."
+      "h": "aafd1124cb9e",
+      "t": "**Google te permite hacer preguntas a los invitados cuando reservan.** No pudimos confirmar que Agent-Native Calendar ofrezca esa opción ni la posibilidad de cobrar.\n\nGoogle reserva los recordatorios, los pagos y las comprobaciones en varios calendarios para los planes de pago que cumplen los requisitos. La ubicación de trabajo y el tiempo de concentración requieren una cuenta de Google Workspace de trabajo o centro educativo que cumpla los requisitos."
     },
     "rev:calendar:takeaway": {
-      "h": "aab8a7b57f47",
-      "t": "**Prueba Agent-Native Calendar si ya usas Google Calendar, te gusta probar herramientas nuevas y tienes una cuenta de Google aparte para hacer pruebas.** Empieza con eventos que no te importe perder o compartir con otra empresa.\n\n**Sigue con Google Calendar si aceptas reservas de clientes, cobras por las citas, dependes de una aplicación para el teléfono o usas principalmente un calendario familiar.** Su página de reservas gratuita es la opción más segura para empezar. Algunos planes de pago añaden recordatorios y algunos de ellos también permiten cobrar."
+      "h": "e9907a8618f6",
+      "t": "**Prueba Agent-Native Calendar si ya usas Google Calendar, te gusta probar herramientas nuevas y tienes una cuenta de Google secundaria para hacer pruebas.** Empieza con eventos que no te importe perder o compartir con otra empresa.\n\n**Quédate con Google Calendar si aceptas reservas de clientes, cobras por las citas, dependes de una app para el móvil o usas sobre todo un calendario familiar.** Su página de reservas gratuita es la opción más segura para empezar.\n\nAlgunos planes de pago añaden recordatorios, y algunos de ellos también permiten cobrar."
     },
     "rev:calendar:feedback": {
       "h": "ad808efb04e7",
       "t": "Builder.io crea Agent-Native Calendar y administra este sitio. Evaluamos nuestras propias aplicaciones con las mismas reglas que las demás. En los informes de cada aplicación se indican las fuentes de las opiniones de sus usuarios."
+    },
+    "rev:calendar:desc": {
+      "h": "3bee13f96d9a",
+      "t": "Agent-Native Calendar es una aplicación gratuita que funciona con tu Google Calendar. Descubre para quién es, qué puede ver y guardar, y cuándo Google Calendar ya es suficiente."
+    },
+    "rev:calendar:v.intro": {
+      "h": "02c4c9a97d39",
+      "t": "**Si solo necesitas un enlace para reservar, empieza con Google Calendar.** Sus cuentas personales gratuitas ya incluyen una página de reservas.\n\nEl motivo para probar Agent-Native Calendar es añadir herramientas como Focus Blocks a tu agenda actual. Esta app alfa gratuita es nuestra.\n\nHemos analizado la versión web más reciente, que es independiente de la versión de código abierto."
+    },
+    "rev:calendar:v.good[0]": {
+      "h": "8a4d12d2d804",
+      "t": "**Conserva tu Google Calendar.** La aplicación funciona con el calendario que ya tienes, así que no hay nada que trasladar. Está diseñada para guardar tus cambios en Google, pero no lo hemos comprobado personalmente."
+    },
+    "rev:calendar:v.good[1]": {
+      "h": "8aca4189e407",
+      "t": "**Los invitados pueden elegir sus propios horarios en la página de reservas.** Así lo indica la ficha; no lo hemos probado."
+    },
+    "rev:calendar:v.good[2]": {
+      "h": "d187e3bb1412",
+      "t": "**La aplicación de Google sigue funcionando junto a esta.** Mantenla en tu teléfono, con las notificaciones activadas, para recibir avisos."
+    },
+    "rev:calendar:v.bad[0]": {
+      "h": "66238042b524",
+      "t": "**Compruébalo antes de aceptar reservas de pago.** No pudimos confirmar si Agent-Native Calendar permite cobrar o hacer tus propias preguntas a los invitados."
+    },
+    "rev:calendar:win.alt": {
+      "h": "f00538e19e98",
+      "t": "Una semana laboral en Agent-Native Calendar con tres bloques de concentración sugeridos en la parte inferior"
     },
     "rev:calendar:method[0][0]": {
       "h": "11859dd9c403",
@@ -93,8 +93,8 @@
       "t": "¿Puedo añadir calendarios de Outlook o iCloud?"
     },
     "rev:calendar:compat.body": {
-      "h": "93a8e414c78a",
-      "t": "**Mantenga Google Calendar en el móvil si combina varias agendas.** Sus aplicaciones para móviles pueden mostrar calendarios de Outlook e iCloud y permiten añadir eventos en ellos.\n\nLa versión web solo acepta enlaces públicos. Mantenga privados sus calendarios privados.\n\nNo hemos podido confirmar la compatibilidad con calendarios ajenos a Google en Agent-Native Calendar.\n\nImportar un archivo es otra cuestión. Agent-Native Calendar aceptó dos archivos sin eventos recurrentes.\n\nRechazó los cuatro archivos con eventos recurrentes y dirigió las importaciones a Google Calendar."
+      "h": "6f98d6974a8e",
+      "t": "**Mantén Google Calendar en el móvil si combinas agendas.** Sus apps para el móvil pueden mostrar calendarios de Outlook e iCloud y permiten añadir eventos.\n\nLa versión web solo acepta enlaces públicos. Mantén privados los calendarios privados.\n\nNo pudimos confirmar que Agent-Native Calendar sea compatible con calendarios ajenos a Google.\n\nLa importación de archivos es independiente: se aceptaron los archivos sin eventos recurrentes, pero se rechazaron todos los que los contenían y se indicó que se importaran desde Google Calendar."
     },
     "rev:calendar:compat.evidence": {
       "h": "958618c766b7",
@@ -145,8 +145,8 @@
       "t": "¿Agent-Native Calendar es gratis?"
     },
     "rev:calendar:qa[0][1]": {
-      "h": "3062a5155eb4",
-      "t": "**La aplicación sí.** Agent-Native no tiene planes de pago. Su asistente necesita una cuenta de IA, que puede tener un coste. Todo lo que ya pagas a Google sigue igual."
+      "h": "e5ed15a8b013",
+      "t": "**La app en sí es gratuita.** Agent-Native no tiene planes de pago, su asistente necesita una cuenta de IA que puede tener un coste y lo que pagues a Google no cambia."
     },
     "rev:calendar:qa[0][2]": {
       "h": "ad484a46b9c7",
@@ -169,8 +169,8 @@
       "t": "¿Qué puede ver y guardar Agent-Native Calendar?"
     },
     "rev:calendar:qa[2][1]": {
-      "h": "6b3e008b1095",
-      "t": "**Nuestra política de privacidad indica que la aplicación Calendar lee tu lista de calendarios, los detalles de los eventos y las horas de disponibilidad y ocupación** (sin especificar qué versión). Los datos no se venden, no se usan para anuncios ni para entrenar modelos generales de IA, aunque pueden compartirse con proveedores de infraestructura y los datos eliminados podrían permanecer un tiempo en copias de seguridad. No conectes una cuenta de Google que contenga eventos que no puedas compartir."
+      "h": "4daa3c7d8562",
+      "t": "**Nuestra política de privacidad indica que la app Calendar lee tu lista de calendarios, los detalles de los eventos y los horarios de disponibilidad, sin especificar qué versión.** Los datos no se venden, no se usan para mostrar anuncios ni para entrenar modelos de IA de uso general, aunque los proveedores pueden compartirlos y los datos eliminados pueden permanecer en las copias de seguridad. Por eso, conecta solo eventos que puedas compartir."
     },
     "rev:calendar:qa[2][2]": {
       "h": "3b497187f026",

@@ -53,8 +53,8 @@
       "t": "FilmCraft es un editor de vídeo gratuito con una línea de tiempo al estilo de Premiere. Descubra cómo gestiona ediciones existentes, subtítulos SRT y exportaciones en 4K."
     },
     "rev:filmcraft:v.intro": {
-      "h": "a44b7c76f65f",
-      "t": "FilmCraft es un editor de vídeo gratuito para quienes ya conocen Premiere Pro. Elígelo para crear vídeos nuevos que vayas a terminar tú, no para seguir trabajando en proyectos de Premiere, porque no puede abrirlos."
+      "h": "5d47fa652516",
+      "t": "FilmCraft es un editor de vídeo gratuito para quienes ya saben manejar Premiere Pro. Elígelo para **vídeos nuevos que terminarás por tu cuenta**, no para proyectos de Premiere en los que aún tengas que trabajar, porque no puede abrirlos."
     },
     "rev:filmcraft:v.good[0]": {
       "h": "6daaae64db10",
@@ -565,8 +565,8 @@
       "t": "¿Cabrán el título y el sujeto en la pantalla de un teléfono?"
     },
     "orig:premiere-pro:st:filmcraft-vertical.body": {
-      "h": "7ae689a3aab7",
-      "t": "**Al llenar un fotograma vertical con un plano ancho, se recorta alrededor de dos tercios del ancho.** En FilmCraft para Mac, el espacio de trabajo Vertical muestra si el título sigue cabiendo. Los creadores describen el reencuadre automático como aproximado, así que comprueba que el sujeto se mantenga a la vista durante todo el vídeo."
+      "h": "91355b06c92b",
+      "t": "**Al llenar un encuadre vertical con un plano horizontal, se recortan aproximadamente dos tercios de su anchura.** En FilmCraft, el espacio de trabajo Vertical permite comprobar si el título sigue encajando. Sus creadores califican el reencuadre automático de aproximado, así que comprueba que el sujeto permanezca a la vista durante todo el vídeo."
     },
     "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
       "h": "f67b3716fdb5",

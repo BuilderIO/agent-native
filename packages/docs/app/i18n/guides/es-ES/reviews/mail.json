@@ -4,57 +4,17 @@
       "h": "d0f478912613",
       "t": "Análisis de Agent-Native Mail 2027: ¿Puede sustituir la bandeja de entrada de Gmail?"
     },
-    "rev:mail:desc": {
-      "h": "e387b69b7230",
-      "t": "Agent-Native Mail ofrece una bandeja de entrada más despejada para la cuenta de Gmail que ya usa. Puede moverse por las conversaciones con el teclado. Descubra qué puede hacer y qué no frente a Gmail."
-    },
     "rev:mail:edition": {
-      "h": "e02841abb056",
-      "t": "Analizado en diciembre de 2026 · Alfa · Versión web"
-    },
-    "rev:mail:v.intro": {
-      "h": "29c3f906b3ba",
-      "t": "**Prueba Agent-Native Mail si quieres una vista más sencilla de una cuenta de Gmail.** Puedes conservar tu dirección, pero conectar otra aplicación significa darle acceso a tu correo.\n\nCreamos Agent-Native Mail.\n\nEsta reseña trata sobre la aplicación web más reciente, distinta de la versión anterior de código abierto, y se basa en nuestra ficha y en ejemplos publicados."
-    },
-    "rev:mail:v.good[0]": {
-      "h": "b9e5fbe29f28",
-      "t": "**Puede conservar su dirección.** Nuestra página de Mail indica que puede usar la cuenta de Gmail que ya tiene."
-    },
-    "rev:mail:v.good[1]": {
-      "h": "70738c709809",
-      "t": "**Puede trabajar con el teclado.** Según nuestra ficha, puede moverse por las conversaciones con el teclado y ver el hilo mientras responde."
-    },
-    "rev:mail:v.bad[0]": {
-      "h": "9ef6f9cfcc00",
-      "t": "**Puede que no sustituya la app de Gmail en su teléfono.** No hemos confirmado que haya una app para el teléfono, correo sin conexión ni varias cuentas en una sola lista."
-    },
-    "rev:mail:v.bad[1]": {
-      "h": "3002039e8972",
-      "t": "**Desconectarla no elimina lo que ya ha guardado.** Si le quitas el acceso en tu cuenta de Google, dejará de leer tu correo."
-    },
-    "rev:mail:v.bad[2]": {
-      "h": "a3daeebce549",
-      "t": "**El correo guardado se conserva hasta que lo solicites.** La política de privacidad indica que tienes que pedir que se elimine cualquier contenido que ya se haya guardado."
+      "h": "72f2560678de",
+      "t": "Revisado en diciembre de 2026"
     },
     "rev:mail:choice": {
       "h": "fca984d77133",
       "t": "Una bandeja de entrada gratuita y en fase inicial para la cuenta de Gmail que ya tiene"
     },
     "rev:mail:reason": {
-      "h": "db4436b41b34",
-      "t": "**Funciona con la cuenta de Gmail que ya tiene, así que puede seguir usando Gmail a la vez.** Una cuenta, una lista más despejada y conversaciones por las que puede moverse con el teclado."
-    },
-    "rev:mail:win.alt": {
-      "h": "474389cc801d",
-      "t": "Agent-Native Mail con el mod Priority Inbox, que muestra las pestañas All, Important, Other y Studio sobre mensajes ficticios ordenados en High, Medium y Low"
-    },
-    "rev:mail:slides[0].alt": {
-      "h": "c81159ba8829",
-      "t": "Una respuesta en Agent-Native Mail con una lista que indica que una de tres preguntas sigue sin respuesta"
-    },
-    "rev:mail:slides[0].caption": {
-      "h": "2c4be0a54110",
-      "t": "Se muestra con nuestro mod Unanswered questions."
+      "h": "a6de646c2b64",
+      "t": "Agent-Native Mail es una bandeja de entrada gratuita y aún en fase inicial para la cuenta de Gmail que ya tienes. Está pensada para quienes encuentran demasiado recargada la página de Gmail y quieren moverse por las conversaciones con el teclado. Mantén Gmail abierto a su lado: aún no hemos confirmado que haya una app para el móvil, correo sin conexión o varias cuentas en una misma lista, y es una app nuestra."
     },
     "rev:mail:headline": {
       "h": "aaec1702d1d7",
@@ -81,12 +41,52 @@
       "t": "**Gmail tiene filtros, un panel de lectura, aplicaciones para el móvil y correo sin conexión en Chrome.** Algunas de estas funciones hay que activarlas. Además, Gmail resume gratis las conversaciones largas en algunos idiomas.\n\nEl signo de interrogación en Agent-Native Mail significa que no hemos confirmado esa función. La información sobre Gmail procede de las páginas de ayuda de Google."
     },
     "rev:mail:takeaway": {
-      "h": "ce88737ee5b3",
-      "t": "**Prueba Agent-Native Mail si tienes una sola cuenta de Gmail, la página de Gmail te parece demasiado recargada y te gusta probar herramientas nuevas.** Si tienes una cuenta de Gmail secundaria, empieza por ahí y mantén Gmail abierto al lado mientras decides.\n\n**Quédate con Gmail si necesitas reunir varias cuentas en el móvil, usar el correo sin conexión o tener una aplicación para el móvil.** No hemos confirmado ninguna de esas funciones aquí. Quédate también si tienes correos a los que no querrías que accediera otra empresa.\n\nSi lo que te molesta es la IA de Gmail, prueba a desactivarla en los ajustes de Gmail antes de cambiar nada."
+      "h": "9164607ee1f8",
+      "t": "**Prueba Agent-Native Mail si tienes una cuenta de Gmail, encuentras demasiado recargada su página y te gusta probar herramientas nuevas.** Empieza con una cuenta de Gmail secundaria si tienes una y mantén Gmail abierto a su lado mientras decides.\n\n**Sigue con Gmail si necesitas tener varias cuentas juntas en el móvil, usar el correo sin conexión o contar con una app para el móvil.** No hemos confirmado ninguna de esas opciones aquí. También te conviene seguir con Gmail si tienes correos a los que no querrías que otra empresa tuviera acceso.\n\nSi lo que te molesta es la IA en Gmail, prueba a desactivarla en la configuración de Gmail antes de cambiar nada."
     },
     "rev:mail:feedback": {
-      "h": "e1094845505b",
-      "t": "Builder.io crea Agent-Native Mail y gestiona este sitio. Aún hay demasiadas funciones de la tabla que no conocemos, así que todavía no las puntuamos.\n\nLas imágenes muestran cómo los mods Split Reading Pane y Priority Inbox cambian la bandeja de entrada. No hemos probado esos mods. Evaluamos nuestras propias aplicaciones con las mismas reglas que las demás. Las descripciones de las funciones de Gmail proceden de las páginas de ayuda de Google. El primer plano del mod Unanswered questions está recortado de una imagen nuestra y muestra correo ficticio."
+      "h": "708754e8693e",
+      "t": "Builder.io desarrolla Agent-Native Mail y administra este sitio. Aún se desconocen demasiadas funciones de la tabla, así que todavía no las puntuamos.\n\nLas imágenes muestran cómo los mods Split Reading Pane y Priority Inbox cambian la bandeja de entrada. No hemos probado esos mods. Evaluamos nuestras apps con los mismos criterios que las demás. Las descripciones de las funciones de Gmail proceden de las páginas de ayuda de Google. El primer plano del mod Unanswered questions está recortado de una imagen nuestra y muestra correos inventados."
+    },
+    "rev:mail:desc": {
+      "h": "e387b69b7230",
+      "t": "Agent-Native Mail ofrece una bandeja de entrada más despejada para la cuenta de Gmail que ya usa. Puede moverse por las conversaciones con el teclado. Descubra qué puede hacer y qué no frente a Gmail."
+    },
+    "rev:mail:v.intro": {
+      "h": "d4a91b5999cb",
+      "t": "**Prueba Agent-Native Mail si quieres una vista más sencilla de una cuenta de Gmail.** Puedes conservar tu dirección, pero conectar otra app implica darle acceso a tu correo.\n\nDesarrollamos Agent-Native Mail.\n\nEsta reseña trata sobre la nueva app web, independiente de la versión anterior de código abierto."
+    },
+    "rev:mail:v.good[0]": {
+      "h": "b9e5fbe29f28",
+      "t": "**Puede conservar su dirección.** Nuestra página de Mail indica que puede usar la cuenta de Gmail que ya tiene."
+    },
+    "rev:mail:v.good[1]": {
+      "h": "70738c709809",
+      "t": "**Puede trabajar con el teclado.** Según nuestra ficha, puede moverse por las conversaciones con el teclado y ver el hilo mientras responde."
+    },
+    "rev:mail:v.bad[0]": {
+      "h": "9ef6f9cfcc00",
+      "t": "**Puede que no sustituya la app de Gmail en su teléfono.** No hemos confirmado que haya una app para el teléfono, correo sin conexión ni varias cuentas en una sola lista."
+    },
+    "rev:mail:v.bad[1]": {
+      "h": "3002039e8972",
+      "t": "**Desconectarla no elimina lo que ya ha guardado.** Si le quitas el acceso en tu cuenta de Google, dejará de leer tu correo."
+    },
+    "rev:mail:v.bad[2]": {
+      "h": "a3daeebce549",
+      "t": "**El correo guardado se conserva hasta que lo solicites.** La política de privacidad indica que tienes que pedir que se elimine cualquier contenido que ya se haya guardado."
+    },
+    "rev:mail:win.alt": {
+      "h": "474389cc801d",
+      "t": "Agent-Native Mail con el mod Priority Inbox, que muestra las pestañas All, Important, Other y Studio sobre mensajes ficticios ordenados en High, Medium y Low"
+    },
+    "rev:mail:slides[0].alt": {
+      "h": "c81159ba8829",
+      "t": "Una respuesta en Agent-Native Mail con una lista que indica que una de tres preguntas sigue sin respuesta"
+    },
+    "rev:mail:slides[0].caption": {
+      "h": "2c4be0a54110",
+      "t": "Se muestra con nuestro mod Unanswered questions."
     },
     "rev:mail:method[0][0]": {
       "h": "758d614867c4",
@@ -149,8 +149,8 @@
       "t": "Solo Gmail"
     },
     "rev:mail:compat.table.row[1].c[1]": {
-      "h": "2ac1200125bc",
-      "t": "La versión disponible el 23 de diciembre de 2026 solo se conecta a Gmail, no a Outlook, iCloud ni Yahoo."
+      "h": "8b7584a6d9bd",
+      "t": "Solo se conecta a Gmail, no a Outlook, iCloud ni Yahoo."
     },
     "rev:mail:compat.table.row[2].c[0]": {
       "h": "bc1c29a467ae",
@@ -189,8 +189,8 @@
       "t": "¿Puedo leer el correo junto a la lista?"
     },
     "rev:mail:story:reading-pane.body": {
-      "h": "99b3a3fbd9da",
-      "t": "**Sí, y Gmail ya permite hacerlo.** Activa el panel de lectura en los ajustes de la bandeja de entrada de Gmail si eso es lo único que necesitas.\n\nEn nuestro ejemplo publicado, el mod opcional Split Reading Pane mantiene la bandeja de entrada de Agent-Native Mail a la izquierda y abre una conversación a la derecha. El remitente y el asunto ocupan dos líneas cortas en la lista.\n\nNo hemos probado el mod."
+      "h": "b4a4c3eda658",
+      "t": "**Sí, y Gmail ya puede hacerlo.** Activa el panel de lectura en la configuración de la bandeja de entrada de Gmail si eso es todo lo que necesitas.\n\nEn nuestro ejemplo publicado, el mod opcional Split Reading Pane mantiene la bandeja de entrada de Agent-Native Mail a la izquierda y abre una conversación a la derecha. El remitente y el asunto ocupan dos líneas breves en la lista.\n\nNo hemos probado el mod."
     },
     "rev:mail:story:reading-pane.img[0].alt": {
       "h": "9d304311e419",
@@ -201,8 +201,8 @@
       "t": "¿Seguirán funcionando mis filtros de Gmail?"
     },
     "rev:mail:qa[0][1]": {
-      "h": "2c37316c1dfb",
-      "t": "**Deberían funcionar.** Se configuran en Gmail y Google los usa para ordenar el correo nuevo. Nuestra política de privacidad indica que nuestra aplicación Mail puede cambiar los ajustes de Gmail, incluidos los filtros.\n\nNo hemos probado los filtros con la aplicación, así que revísalos después de conectarla."
+      "h": "c777777b1d37",
+      "t": "**Deberían funcionar.** Se configuran en Gmail y Google los usa para clasificar los correos nuevos. Nuestra política de privacidad indica que nuestra app Mail puede cambiar la configuración de Gmail, incluidos los filtros.\n\nNo hemos probado los filtros con la app, así que revísalos después de conectarla."
     },
     "rev:mail:qa[0][2]": {
       "h": "8ef1387ccb17",
@@ -213,8 +213,8 @@
       "t": "¿A qué puede acceder Agent-Native Mail y qué puede guardar?"
     },
     "rev:mail:qa[1][1]": {
-      "h": "59fd95e2db03",
-      "t": "**Nuestra política de privacidad indica que nuestra aplicación Mail puede leer tus mensajes y archivos adjuntos, enviar los correos que redactes y cambiar las etiquetas y los ajustes de Gmail, como los filtros.** No especifica a qué versión se refiere. Indica que esa información no se vende, no se usa para mostrar anuncios ni para entrenar modelos generales de IA.\n\nTambién indica que Mail consulta tus contactos, que los datos de Google pueden compartirse con empresas que ayudan a prestar el servicio y que la información eliminada puede permanecer un tiempo en las copias de seguridad. No conectes una cuenta que contenga correos que no puedas compartir."
+      "h": "74d812b1a918",
+      "t": "**Nuestra política de privacidad indica que nuestra app Mail puede leer tus mensajes y archivos adjuntos, enviar los correos que escribas y cambiar etiquetas y ajustes de Gmail, como los filtros.** No especifica a qué versión se refiere. La información no se vende, no se usa para publicidad ni para entrenar modelos generales de IA, y Mail también consulta tus contactos.\n\nLos datos de Google pueden compartirse con empresas que ayudan a prestar el servicio, y la información eliminada puede permanecer un tiempo en las copias de seguridad. Por eso, no conectes una cuenta con correos que no pudieras compartir."
     },
     "rev:mail:qa[1][2]": {
       "h": "3b497187f026",
@@ -237,8 +237,8 @@
       "t": "¿Liberará espacio de almacenamiento en Gmail?"
     },
     "rev:mail:qa[3][1]": {
-      "h": "09f8b5c853bb",
-      "t": "**No.** Su correo seguirá contando para el límite de almacenamiento de su cuenta de Google, que es de hasta 15 GB en una cuenta gratuita. Para recuperar espacio, elimine los mensajes grandes o archivos de Google Drive y Google Photos; después, vacíe la papelera de cada servicio."
+      "h": "ac0d24162224",
+      "t": "**No.** Tus correos siguen contando para el límite de almacenamiento de tu cuenta de Google (15 GB gratis). Elimina los mensajes grandes o los archivos de Drive y Fotos y, después, vacía la papelera de cada servicio."
     },
     "rev:mail:qa[3][2]": {
       "h": "6a0bad338dd6",
