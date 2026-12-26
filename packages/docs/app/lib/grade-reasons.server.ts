@@ -1043,7 +1043,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Homebrew lists new Manus versions from May 2026, but we couldn’t verify the five months before that.",
+          "9to5Mac reported the March desktop launch and Homebrew lists updates from May through November. We couldn’t verify the other four months.",
         status: "No public record",
       },
       Performance: {
@@ -2696,7 +2696,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Homebrew lists new Manus versions from May 2026, but we couldn’t verify the five months before that.",
+          "9to5Mac reported the March desktop launch and Homebrew lists updates from May through November. We couldn’t verify the other four months.",
         status: "No public record",
       },
       Performance: {
