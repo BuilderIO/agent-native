@@ -11,7 +11,8 @@ export const audacity: AppGuide = {
     "Audacity suits people who record and clean up speech and want to stop paying. Keep Audition if you process files by the folder or trade sessions.",
   edition:
     "December 2026 · Audacity 4.0.2 for Mac, Windows and Linux · The Agent-Native version requires a Mac with Apple silicon",
-  choice: "A free audio editor for recording, cleaning up and cutting speech",
+  choice:
+    "A free Audition alternative for recording, cleaning up and cutting speech",
   reason:
     "Audacity handles recording, cleaning up steady noise and exporting MP3s for free. Keep a backup of any Audacity 3 project before opening it in version 4.",
   window: {
@@ -117,7 +118,7 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Give the voice one track and each piece of music its own. In the episode pictured near the top of this page, the narrator, the theme, the background music and the closing music each have a track and a color. **You can turn the music down under the voice right on the clip**, then bring it back up when the talking stops.",
+            "Yes. Give the voice one track and each piece of music its own track, so the narrator, theme, background music and closing music stay separately editable. **You can turn the music down under the voice right on the clip**, then bring it back up when the talking stops.",
           ],
         },
         {
@@ -171,7 +172,7 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "You can select it. Switch a track to the spectrogram, a picture of the sound with low notes at the bottom, and a beep shows up as a bright bar. **We selected one by time and pitch in both Audacity and Audition.** This test file has five beeps, and the third is selected.",
+            "Switch the track to a spectrogram, a picture of the sound with low notes at the bottom. A beep appears as a bright bar. **We selected a single beep by time and pitch in both Audacity and Audition.**",
           ],
         },
         {
@@ -205,7 +206,7 @@ export const audacity: AppGuide = {
       kind: "images",
       id: "sibilance",
       heading: "Can Audacity soften harsh S sounds?",
-      body: "**Yes, with the Tame sibilance mod from Apps & Mods.** Some voices and microphones make every S hiss. The mod lowers only the harsh high frequencies when they spike, leaving the rest of the voice intact. **It starts at full strength, as shown here, so turn Reduction down before applying it** and listen back. The mod runs in the Agent-Native version of Audacity, which requires an Apple silicon Mac and only opens files inside its own folder. Audition includes a de-esser out of the box.",
+      body: "**Yes, with the Tame sibilance mod from Apps & Mods.** Some voices and microphones make every S hiss. The mod lowers only the harsh high frequencies when they spike, leaving the rest of the voice intact. **It starts at full strength, so turn Reduction down before applying it** and listen back. The mod runs in the Agent-Native version of Audacity, which requires an Apple silicon Mac and only opens files inside its own folder. Audition includes a de-esser out of the box.",
       images: [
         {
           label: "Audacity with the Tame sibilance mod",
@@ -220,7 +221,7 @@ export const audacity: AppGuide = {
     "noise-reduction":
       "Both learn the noise from a quiet moment, then take it out of the rest.",
     "spectral-selection":
-      "We selected a beep by time and frequency in both apps. We didn’t try removing it.",
+      "Both apps let you select a beep by time and frequency. We didn’t try removing it.",
     multitrack:
       "Audacity 4 has no mixer window. Each track has its own volume and effects.",
     recording:
