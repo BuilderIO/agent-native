@@ -1,3 +1,4 @@
+import { solidworksPerformance } from "../solidworks-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -24,6 +25,7 @@ export const freecad: AppGuide = {
       "**Ask for STEP, then check the shape.** FreeCAD refused our SOLIDWORKS valve twice. In a separate scripted check, FreeCAD called a motor’s shape valid but gave it a negative volume when we reopened the STEP copy.",
       "**Check the part as well as the number.** When we reopened a motor mount we’d changed, the new dimension was still there but a rounded edge had lost its reference. When we opened an older FreeCAD part, the conversion failed before we could edit it.",
       "**Sheet metal took extra setup.** FreeCAD’s Addon Manager couldn’t load its catalog on our machine. We had to install the free SheetMetal add-on and a Python package separately.",
+      "**In four timed attempts on our Mac, FreeCAD 26.3.0 crashed once while we were doubling the size of a model with 4,000 parts.** We repeated that round and it finished normally.",
     ],
   },
   window: {
@@ -66,6 +68,7 @@ export const freecad: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**FreeCAD can take a new design well beyond the sketch.** You can make moving joints, draw the part and plan milling cuts. SOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place.",
+  performance: solidworksPerformance.summary,
   compatibility: {
     heading: "Can I send an edited part back to someone using SOLIDWORKS?",
     table: {

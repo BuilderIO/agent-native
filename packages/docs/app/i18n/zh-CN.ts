@@ -4173,6 +4173,8 @@ const zhCN = {
       "{{shared}} 出现在两项对比中。它的评分来自与 {{other}} 的测试。{{extra}} 的评分来自与 {{shared}} 对比的单独测试。",
     timedVersion:
       "我们对 {{app}} {{timed}} 进行了测速，尚未对本页大多数检查所用的 {{checked}} 版本测速。",
+    timedMacDocs:
+      "我们在 Mac 上对 {{app}} {{timed}} 进行了测速。本页其余检查大多来自其 {{checked}} 版本文档。",
   },
   grades: {
     app: "应用",
@@ -4192,6 +4194,8 @@ const zhCN = {
     referenceNote:
       "基准应用（—）：文件格式由这款应用定义。它在“兼容性”一项的 100 分会计入“总体”，但这不是测试结果，也不计入已测试的百分比。",
     borderline: "处于临界",
+    borderlineNote:
+      "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",
     roundOmitted: "省略一轮计时",
     rangeTo: "至",
   },

@@ -782,8 +782,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   ).toEqual([
     // oracle-change: DesignCraft was timed against InDesign on December 25.
     ["DesignCraft", "100.0"],
-    // oracle-change: VectorCraft and SVG-Edit were timed on one map in Chrome on December 24. With a tenth of a second of leeway per job, SVG-Edit is a B at 80.895, shown rounded.
-    ["SVG-Edit", "80.9"],
+    // oracle-change: Illustrator joined the map test on December 25, which moved SVG-Edit from 80.9 to 80.7.
+    ["SVG-Edit", "80.7"],
     ["VectorCraft", "100.0"],
     // oracle-change: Codex CLI joined the December 25 test and all three grades were worked out again. OpenCode stayed a D at 48.53, shown rounded.
     ["OpenCode", "48.5"],
@@ -810,6 +810,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["SoundCraft", "44.4"],
     // oracle-change: CADCraft was timed against AutoCAD on December 25.
     ["CADCraft", "100.0"],
+    // oracle-change: SolidCraft and FreeCAD were timed on December 25.
+    ["SolidCraft", "97.5"],
+    ["FreeCAD", "42.5"],
     // oracle-change: iTerm2 was timed against Warp on December 25, in its own comparison.
     ["iTerm2", "16.5"],
     // oracle-change: The December 25 test timed Codex CLI for the first time.

@@ -4438,6 +4438,8 @@ const ptBR = {
       "{{shared}} aparece em duas comparações. Sua nota vem do teste com {{other}}. A nota de {{extra}} vem de um teste separado contra {{shared}}.",
     timedVersion:
       "Cronometramos {{app}} {{timed}}. Não cronometramos a versão {{checked}}, usada na maioria das verificações desta página.",
+    timedMacDocs:
+      "Cronometramos {{app}} {{timed}} em um Mac. A maioria das demais verificações desta página vem da documentação da versão {{checked}}.",
   },
   grades: {
     app: "App",
@@ -4457,6 +4459,8 @@ const ptBR = {
     referenceNote:
       "App de referência (—): este app define o formato de arquivo. Os 100 pontos dele em Compatibilidade contam em Geral, mas não são resultado de um teste e não entram na porcentagem testada.",
     borderline: "no limite",
+    borderlineNote:
+      "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",
     roundOmitted: "com uma rodada omitida",
     rangeTo: "a",
   },

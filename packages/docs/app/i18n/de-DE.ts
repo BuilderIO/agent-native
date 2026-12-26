@@ -4464,6 +4464,8 @@ const deDE = {
       "{{shared}} kommt in zwei Vergleichen vor. Die Bewertung stammt aus dem Test mit {{other}}. Die Bewertung von {{extra}} stammt aus einem separaten Test gegen {{shared}}.",
     timedVersion:
       "Wir haben die Geschwindigkeit von {{app}} {{timed}} gemessen. Version {{checked}}, die für die meisten Prüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen.",
+    timedMacDocs:
+      "Wir haben die Geschwindigkeit von {{app}} {{timed}} auf einem Mac gemessen. Die meisten übrigen Prüfungen auf dieser Seite stammen aus der Dokumentation zu Version {{checked}}.",
   },
   grades: {
     app: "App",
@@ -4483,6 +4485,8 @@ const deDE = {
     referenceNote:
       "Referenz-App (—): Diese App gibt das Dateiformat vor. Ihre 100 Punkte bei Kompatibilität zählen in „Gesamt“ mit. Sie sind aber kein Testergebnis und zählen nicht zum getesteten Anteil in Prozent.",
     borderline: "Grenzfall",
+    borderlineNote:
+      "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",
     roundOmitted: "mit einer ausgelassenen Runde",
     rangeTo: "bis",
   },

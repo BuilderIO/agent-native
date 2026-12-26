@@ -4485,6 +4485,8 @@ const frFR = {
       "{{shared}} figure dans deux comparaisons. Sa note vient du test avec {{other}}. La note pour {{extra}} vient d'un test distinct contre {{shared}}.",
     timedVersion:
       "Nous avons chronométré {{app}} {{timed}}. Nous n’avons pas chronométré la version {{checked}}, utilisée pour la plupart des vérifications de cette page.",
+    timedMacDocs:
+      "Nous avons chronométré {{app}} {{timed}} sur Mac. La plupart des autres vérifications de cette page proviennent de sa documentation pour la version {{checked}}.",
   },
   grades: {
     app: "Application",
@@ -4504,6 +4506,8 @@ const frFR = {
     referenceNote:
       "Application de référence (—) : c’est elle qui définit le format de fichier. Son score de 100 en Compatibilité compte dans Global, mais ce n’est pas un résultat de test et il n’entre pas dans le pourcentage testé.",
     borderline: "limite",
+    borderlineNote:
+      "{{column}} ({{app}}): Cette note est limite. Le score va de {{low}} à {{high}} avec une série exclue.",
     roundOmitted: "avec une série exclue",
     rangeTo: "à",
   },

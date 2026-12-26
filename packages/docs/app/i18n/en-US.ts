@@ -4384,6 +4384,8 @@ const enUS = {
       "{{shared}} appears in two comparisons. Its grade comes from the {{other}} test. {{extra}}’s grade comes from a separate test against {{shared}}.",
     timedVersion:
       "We timed {{app}} {{timed}}. We haven’t timed {{checked}}, the version used for most checks on this page.",
+    timedMacDocs:
+      "We timed {{app}} {{timed}} on a Mac. Most other checks on this page come from its {{checked}} documentation.",
   },
   grades: {
     app: "App",
@@ -4403,6 +4405,8 @@ const enUS = {
     referenceNote:
       "Reference app (—). This app defines the file format. Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.",
     borderline: "borderline",
+    borderlineNote:
+      "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",
     roundOmitted: "with one round left out",
     rangeTo: "to",
   },

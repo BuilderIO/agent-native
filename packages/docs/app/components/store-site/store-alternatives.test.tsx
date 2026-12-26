@@ -1257,3 +1257,40 @@ it.each([
     expect(section?.split("</section>")[0]).toContain(poster);
   },
 );
+
+it.each([
+  [
+    "arc",
+    "Leistung (Brave Browser): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen 49.5 und 50.3.",
+  ],
+  [
+    "solidworks",
+    "Wir haben die Geschwindigkeit von SolidCraft 0.71.0 auf einem Mac gemessen.",
+  ],
+])(
+  "says what readers need to know about the speed grades on the German %s page",
+  async (slug, note) => {
+    const path = "/de-de/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug, locale: "de-de" },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error("Missing guide: " + slug);
+    const messages = await loadDocsMessages("de-DE");
+    if (!messages) throw new Error("Missing German catalog");
+    const html = decodeHtml(
+      renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="de-DE"
+          initialMessages={messages}
+        >
+          <MemoryRouter initialEntries={[path]}>
+            <StoreAlternatives page={page} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      ),
+    );
+    expect(html).toContain(note);
+  },
+);

@@ -13,7 +13,7 @@ import { development } from "./store-development";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
-import { Grade, gradeColors, gradeStatusLabel } from "./store-grade";
+import { display, Grade, gradeColors, gradeStatusLabel } from "./store-grade";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
 import { Price } from "./store-price";
@@ -207,10 +207,6 @@ export function GradeTable({
   };
   const { shown, files, details, note, reasons, reference } =
     gradeCoverage(products);
-  const everyNote = [
-    ...(reference ? [t("grades.referenceNote")] : []),
-    ...notes,
-  ];
   const lines = (notes: typeof reasons) =>
     notes.map(({ label, sentence }) => (
       <p
@@ -224,6 +220,29 @@ export function GradeTable({
   const about = details.length + files.length + reasons.length > 0 || note;
   const labels = columnKeys.filter((_, i) => shown[i] ?? true);
   const columnLabels = columnKeys.map((key) => t(columnTextKeys[key] ?? key));
+  // The English notes under the table already name a borderline score’s range.
+  const ranges = english
+    ? []
+    : products.flatMap((product) =>
+        [overallValue(product), ...product.cells].flatMap(
+          ({ value, range }, i) =>
+            shown[i] && value != null && range
+              ? [
+                  t("grades.borderlineNote", {
+                    column: columnLabels[i] ?? "",
+                    app: product.name,
+                    low: display(range[0]),
+                    high: display(range[1]),
+                  }),
+                ]
+              : [],
+        ),
+      );
+  const everyNote = [
+    ...(reference ? [t("grades.referenceNote")] : []),
+    ...ranges,
+    ...notes,
+  ];
   return (
     <div>
       <div

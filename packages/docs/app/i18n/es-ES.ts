@@ -4458,6 +4458,8 @@ const esES = {
       "{{shared}} aparece en dos comparaciones. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
     timedVersion:
       "Medimos la velocidad de {{app}} {{timed}}. No hemos medido la versión {{checked}}, usada en la mayoría de las comprobaciones de esta página.",
+    timedMacDocs:
+      "Medimos la velocidad de {{app}} {{timed}} en un Mac. La mayoría de las demás comprobaciones de esta página proceden de su documentación de la versión {{checked}}.",
   },
   grades: {
     app: "App",
@@ -4477,6 +4479,8 @@ const esES = {
     referenceNote:
       "App de referencia (—): esta app define el formato de archivo. Sus 100 puntos en Compatibilidad cuentan en General, pero no son el resultado de una prueba y no cuentan en el porcentaje probado.",
     borderline: "en el límite",
+    borderlineNote:
+      "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",
     roundOmitted: "con una ronda omitida",
     rangeTo: "a",
   },
