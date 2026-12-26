@@ -1350,13 +1350,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/sibelius": {
-    "MuseScore Studio": {
-      Performance: {
-        sentence:
-          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
-        status: "Not tested",
-      },
-    },
     Sibelius: {
       Development: {
         sentence:
@@ -1366,13 +1359,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
-        status: "Not tested",
-      },
-    },
-    "LilyPond and Frescobaldi": {
-      Performance: {
-        sentence:
-          "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
         status: "Not tested",
       },
     },
@@ -2479,13 +2465,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/musescore": {
-    "MuseScore Studio": {
-      Performance: {
-        sentence:
-          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
-        status: "Not tested",
-      },
-    },
     Sibelius: {
       Development: {
         sentence:
