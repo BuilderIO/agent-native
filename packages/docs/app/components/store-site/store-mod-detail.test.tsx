@@ -100,16 +100,9 @@ it.each(mods.filter((mod) => modDetail(mod) && !needsTerminal(mod)))(
         .queryByRole("link", { name: "store.modDetail.get" })
         ?.getAttribute("href"),
     ).toBe(isReleasedMod(mod) ? "/download/#store=mod/" + mod.id : undefined);
-    // oracle-change: The note about simulated audio is gone. The new pictures show the whole editor with narration files that play.
-    const narration = ["", "-after"].map((step) =>
-      modPicture(`hyperframes-linked-narration${step}`),
-    );
-    const shown = [...heroes].map((hero) => hero.getAttribute("src") ?? "");
-    const expected =
-      mod.id === "hyperframes-linked-narration"
-        ? narration
-        : shown.filter((src) => !narration.includes(src));
-    expect(shown).toEqual(expected);
+    // oracle-change: Linked narration plays its clip in place of its two pictures.
+    const alone = modVideo(mod)?.alone;
+    if (alone) expect(heroes[0]?.getAttribute("src")).toBe(alone.poster);
   },
 );
 
