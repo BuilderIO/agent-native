@@ -23,7 +23,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "photocraft-history-wipe": {
     intro:
-      "See what your edits changed without flipping back and forth. An earlier version and your current picture share the canvas, with a divider you drag between them.",
+      "**See what your edits changed** without flipping back and forth. An earlier version and your current picture share the canvas, with a divider you drag between them.",
     points: [
       "Compare the same spot in both versions. The two sides stay lined up when you zoom in or move around.",
       "Choose any step or snapshot in the History panel to find the edit that went too far.",
@@ -35,7 +35,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-code-window": {
     intro:
-      "Put a readable code sample next to the part of a diagram it explains.",
+      "Put a **readable code sample** next to the part of a diagram it explains.",
     points: [
       "Choose a language to color the syntax.",
       "Change the window’s title or switch between light and dark code themes.",
@@ -45,7 +45,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-slides": {
     intro:
-      "Present a whiteboard one frame at a time, with the drawing tools out of sight.",
+      "Present a whiteboard **one frame at a time**, with the drawing tools out of sight.",
     points: [
       "Start with a selected frame to skip straight to the section you need.",
       "Sort the slides from left to right without moving anything on the board.",
@@ -54,7 +54,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Choose Present frames from the main menu. Use the arrow keys to move between slides and Escape to finish.",
   },
   "excalidraw-dark": {
-    intro: "Give your board a black canvas when Desktop switches to dark mode.",
+    intro:
+      "Give your board **a black canvas** when Desktop switches to dark mode.",
     points: [
       "Photos keep their original colors.",
       "The color picker shows the hex value you see on the dark canvas, so you can match a color on screen.",
@@ -64,7 +65,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-export-grid": {
     intro:
-      "Keep the scale visible when you share a floor plan drawn on graph paper.",
+      "**Keep the scale visible** when you share a floor plan drawn on graph paper.",
     points: [
       "A desk four squares wide measures 120 cm if your key says each square stands for 30 cm.",
       "Check the grid in the preview before saving a PNG or SVG or copying the PNG.",
@@ -73,7 +74,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-highlight-words": {
     intro:
-      "Highlight “Friday at noon” in yellow and keep the whole sentence in one text box.",
+      "**Highlight “Friday at noon”** in yellow and keep the whole sentence in one text box.",
     points: [
       "The mark follows the words as you edit the sentence.",
       "Resizing the box keeps the highlight on the same words even when the line breaks move.",
@@ -83,7 +84,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-insert-equation": {
     intro:
-      "Put a typeset equation on the board and keep the LaTeX you need to change it later.",
+      "Put a typeset equation on the board and **keep the LaTeX** you need to change it later.",
     points: [
       "A fraction stays sharp as you zoom in.",
       "Reopen a formula to change a single term without typing the whole expression again.",
@@ -92,7 +93,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Choose More tools → Equation, replace the example with the sample below and press Enter. To revise it, right-click the result and choose Edit equation.",
   },
   "excalidraw-paste-table": {
-    intro: "Bring a spreadsheet range onto the board as a table you can edit.",
+    intro:
+      "Bring a spreadsheet range onto the board as **a table you can edit**.",
     points: [
       "Rows and columns stay together when you move the table.",
       "Correct a figure in one cell without pasting the range again.",
@@ -102,7 +104,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-run-diagram": {
     intro:
-      "Follow a pulse through a flowchart to see where each decision leads.",
+      "**Follow a pulse through a flowchart** to see where each decision leads.",
     points: [
       "At a fork, the pulse follows both paths.",
       "Each shape passes the pulse on only once, so a loop won’t keep the animation running.",
@@ -112,7 +114,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-select-branch": {
     intro:
-      "Move one branch of a flowchart without pulling the rest of the diagram along.",
+      "**Move one branch of a flowchart** without pulling the rest of the diagram along.",
     points: [
       "Attached arrows lead the selection from one box to the next.",
       "The selection stops before a box shared with another branch.",
@@ -122,7 +124,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-tidy-diagram": {
     intro:
-      "Straighten a tangled flowchart into rows without reconnecting its arrows by hand.",
+      "**Straighten a tangled flowchart into rows** without reconnecting its arrows by hand.",
     points: [
       "Arrow direction tells the layout which shapes come first.",
       "If a box stays behind, undo the change and snap the arrow end to the box before trying again.",
@@ -132,7 +134,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-agent-mentions": {
     intro:
-      "Pin a request to the exact part of a diagram you want an agent to change.",
+      "**Pin a request** to the exact part of a diagram you want an agent to change.",
     points: [
       "Ask the agent to add a missing step beside the shape it belongs to. Posting the mention sends your request to that assistant.",
       "Comments stay on this device and don’t appear in shared sessions or exported drawings.",
@@ -142,7 +144,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "photocraft-darkroom": {
     intro:
-      "Give a wide photo more room by floating the editing panels over a dark canvas.",
+      "**Give a wide photo more room** by floating the editing panels over a dark canvas.",
     points: [
       "Move Layers and Color Adjustments away from the part you’re retouching.",
       "The layout opens automatically the first time. You can dock the panels again without losing your adjustments.",
@@ -151,7 +153,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Choose Window → Workspace → Essentials to return to the docked layout.",
   },
   "photocraft-separate-texture": {
-    intro: "Retouch broad areas of color without smoothing away fine detail.",
+    intro:
+      "Retouch broad areas of color **without smoothing away fine detail**.",
     points: [
       "Brighten a shadow on the Tone layer while the Texture layer keeps the dimples in an orange peel.",
       "The command works on the whole visible pixel layer in an 8-bit RGB photo. It leaves the original underneath.",
@@ -161,7 +164,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "photocraft-check-fringes": {
     intro:
-      "Spot pale or dark outlines around a cutout before you accept the mask.",
+      "**Spot pale or dark outlines** around a cutout before you accept the mask.",
     points: [
       "A dark background makes light fringes easier to see. A light one reveals dark edges.",
       "The colored outlines flag places to inspect in the preview. They don’t change the mask.",
@@ -171,7 +174,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "photocraft-keep-the-warp": {
     intro:
-      "Swap the artwork on a curved label without bending the new design by hand.",
+      "Swap the artwork on a curved label **without bending the new design by hand**.",
     points: [
       "The replacement follows the smart object’s existing curve, even if the picture dimensions differ.",
       "Undo the swap to compare the new design with the original.",
@@ -181,7 +184,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "photocraft-smooth-brush": {
     intro:
-      "Round off the corners that can appear when you draw a quick curve with a small brush.",
+      "**Round off the corners** that can appear when you draw a quick curve with a small brush.",
     points: [
       "Compare a fast loop with a slow one to see where the stroke changes.",
       "The Pencil keeps its own stroke behavior.",
@@ -191,7 +194,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "photocraft-agent-mentions": {
     intro:
-      "Ask an assistant about the layer you’re working on without copying its dimensions into a chat.",
+      "Ask an assistant **about the layer you’re working on** without copying its dimensions into a chat.",
     points: [
       "A tagged comment sends your words and the layer’s name, size, opacity and visibility to the assistant.",
       "The request describes the layer without including its image pixels.",
@@ -201,7 +204,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-compare-ocr": {
     intro:
-      "Fix searchable text that doesn’t match a scanned page without changing the picture of the page.",
+      "**Fix searchable text** that doesn’t match a scanned page without changing the picture of the page.",
     points: [
       "Compare the PDF’s text with a fresh local OCR reading. A packing slip might show B104 where the text says BI04.",
       "Zoom in on a mismatch and choose which corrections to apply. You can undo the batch in one step.",
@@ -211,7 +214,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-find-duplicates": {
     intro:
-      "PdfCraft compares pages on your computer and selects later copies for review, leaving the first one alone.",
+      "PdfCraft compares pages on your computer and **selects later copies for review**, leaving the first one alone.",
     points: [
       "Pages can look alike even when hidden text or fine print differs. Separate scans usually don’t match.",
       "PdfCraft skips pages with links, comments or form fields, as well as pages it can’t display.",
@@ -221,7 +224,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "photocraft-layer-names": {
     intro:
-      "Change Spring to Summer in five layer names at once, keeping the rest of each name and the words on the canvas intact.",
+      "**Change Spring to Summer in five layer names at once**, keeping the rest of each name and the words on the canvas intact.",
     points: [
       "Only selected layers and groups change. The search is case-sensitive and replaces every exact match.",
       "Check the match count and an example before you apply the change. One Undo restores all the names.",
@@ -231,7 +234,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-copy-all-text": {
     intro:
-      "Copy a whole card, from the heading to the button label, and paste it as plain text.",
+      "Copy a whole card, from the heading to the button label, and **paste it as plain text**.",
     points: [
       "Text is copied from top to bottom, then left to right for layers that start at the same height. Nested text appears once.",
       "Hidden layers and fully transparent text are skipped, but clipped or covered text is included. Check the pasted text before sharing it.",
@@ -241,7 +244,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-find-blanks": {
     intro:
-      "Find blank backs in a double-sided scan without deleting anything automatically.",
+      "**Find blank backs** in a double-sided scan without deleting anything automatically.",
     points: [
       "PdfCraft checks the pages locally and selects likely blanks for review.",
       "Check the thumbnails for faint initials or pencil marks before deleting pages.",
@@ -251,7 +254,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-agent-mentions": {
     intro:
-      "Ask a question beside the clause it concerns and keep the answer in the comment thread.",
+      "Ask a question beside the clause it concerns and **keep the answer in the comment thread**.",
     points: [
       "Highlight a renewal clause and ask when the notice period starts.",
       "Posting a tagged comment sends its text, a short page excerpt and, for a reply, the parent comment to the assistant.",
@@ -261,7 +264,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-interleave-scans": {
     intro:
-      "Turn separate scans of the fronts and backs into one PDF in reading order.",
+      "Turn separate scans of the fronts and backs into **one PDF in reading order**.",
     points: [
       "If the backs came out last page first, the default setting reverses them for you.",
       "Check the alternating thumbnails before combining. Extra pages from the longer stack go at the end.",
@@ -271,7 +274,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-split-spreads": {
     intro:
-      "Turn a scan of an open book into a PDF you can read one page at a time.",
+      "Turn a scan of an open book into a PDF you can read **one page at a time**.",
     points: [
       "Drag the divider onto the binding and check the same cut on several spreads.",
       "Pick left-to-right or right-to-left reading order. The original PDF stays intact.",
@@ -281,7 +284,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "actual-budget-check-balances": {
     intro:
-      "Catch an account balance that doesn’t match its transactions before importing a YNAB budget.",
+      "**Catch an account balance that doesn’t match its transactions** before importing a YNAB budget.",
     points: [
       "The check reads a full plan JSON file up to 50 MB locally. It doesn’t import the plan.",
       "You see accounts with differences first. The totals include opening balances and future transactions and count a split only once.",
@@ -291,7 +294,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "actual-budget-find-repeats": {
     intro:
-      "Find payments and deposits you may have entered twice without deleting anything.",
+      "Find **payments and deposits you may have entered twice** without deleting anything.",
     points: [
       "Matches share an account, date, payee and amount.",
       "Two identical payments can both be real. Check your receipts or bank statement before removing either one.",
@@ -300,7 +303,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Clear the search and filters, then choose Find possible duplicates in the account menu.",
   },
   "lightcraft-focus-peaking": {
-    intro: "See where to zoom in to check the focus of a photo.",
+    intro: "See **where to zoom in** to check the focus of a photo.",
     points: [
       "Amber marks pick out sharp edges in the Loupe preview without changing the photo.",
       "Each photo is judged against its own edges. Even a soft shot can light up, so compare the same detail at 100%.",
@@ -309,7 +312,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "lightcraft-blink-compare": {
     intro:
-      "Spot small differences in focus or exposure by alternating two photos in the same spot.",
+      "**Spot small differences in focus or exposure** by alternating two photos in the same spot.",
     points: [
       "Both photos share the same zoom and position, so you can compare one edge without moving your eyes.",
       "A label tells you whether you’re looking at the Select or the Candidate.",
@@ -318,7 +321,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "dbeaver-copy-mermaid": {
     intro:
-      "Show how your tables fit together without drawing every connection by hand.",
+      "Show **how your tables fit together** without drawing every connection by hand.",
     points: [
       "Paste a Mermaid diagram of the tables and their foreign keys into a README. You can edit the text as the schema changes.",
       "DBeaver reads column and constraint metadata from the connection. It doesn’t query the rows or send the schema to an assistant.",
@@ -327,7 +330,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "After restarting DBeaver, right-click the tables in the database navigator and choose Copy Mermaid.",
   },
   "dbeaver-assistant": {
-    intro: "Ask an assistant to explain one part of a long SQL query.",
+    intro: "Ask an assistant to **explain one part of a long SQL query**.",
     points: [
       "The request includes the selected SQL, the dialect and your question. It doesn’t automatically include results or connection details.",
       "Check the selection for private values, including passwords and personal data, before sending it.",
@@ -337,7 +340,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "dbeaver-query-studio": {
     intro:
-      "Make more room for SQL and its results by hiding extra toolbar controls and icons.",
+      "Make **more room for SQL and its results** by hiding extra toolbar controls and icons.",
     points: [
       "Alternating row shading helps you follow one record across a wide grid.",
       "Right-aligned numbers make it easier to compare amounts down a column.",
@@ -346,7 +349,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "dbeaver-compare-results": {
     intro:
-      "Find added, removed and changed values across two open query results without running either query again.",
+      "**Find added, removed and changed values** across two open query results without running either query again.",
     points: [
       "Match rows by a column whose values are unique and never empty in either result.",
       "The comparison is read-only. If a grid has loaded only some rows, the comparison covers only those rows.",
@@ -356,7 +359,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "opendaw-strip-silence": {
     intro:
-      "Cut quiet gaps out of a recording while keeping each phrase in time with the other tracks.",
+      "**Cut quiet gaps** out of a recording while keeping each phrase in time with the other tracks.",
     points: [
       "The shaded parts show what will go. Lower Threshold if a quiet syllable would be cut.",
       "Raise Min gap to keep short pauses and use Fade to soften the cuts.",
@@ -366,7 +369,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "opendaw-select-alternates": {
     intro:
-      "Soften every other hi-hat hit without picking out the offbeats one by one.",
+      "**Soften every other hi-hat hit** without picking out the offbeats one by one.",
     points: [
       "Start with one note to count hits of that pitch, or select a passage to limit the pattern.",
       "Drag one selected point down in the Velocity lane to soften the selected hits together.",
@@ -376,7 +379,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "immich-library-shortcuts": {
     intro:
-      "Jump between Photos, Albums and Favorites without reaching for the sidebar.",
+      "**Jump between Photos, Albums and Favorites** without reaching for the sidebar.",
     points: [
       "You can also jump back to these views from Archive or Explore.",
       "The shortcuts pause while you type, use a dialog or have photos selected.",
@@ -385,7 +388,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Press Alt + Shift with 1 for Photos, 2 for Albums or 3 for Favorites.",
   },
   "immich-selection-focus": {
-    intro: "See which photos you’ve picked in a crowded grid.",
+    intro: "See **which photos you’ve picked** in a crowded grid.",
     points: [
       "Unselected thumbnails fade as soon as you select a photo.",
       "You can still see a dimmed photo clearly by pointing at it or moving keyboard focus to it.",
@@ -395,7 +398,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "immich-thumbnail-privacy": {
     intro:
-      "Blur thumbnails while sharing your screen so you can reveal one photo at a time.",
+      "**Blur thumbnails** while sharing your screen so you can reveal one photo at a time.",
     points: [
       "You can browse the grid without showing every picture at once.",
       "The blur only covers thumbnails. It doesn’t change or protect the original files.",
@@ -405,7 +408,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "immich-compare-details": {
     intro:
-      "Compare the same detail in two photos side by side, even when you zoom in.",
+      "**Compare the same detail in two photos** side by side, even when you zoom in.",
     points: [
       "You can check whether a face is in focus in both shots by moving the two views together.",
       "Double-click either photo to reset the view.",
@@ -415,7 +418,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "immich-rank-sharpness": {
     intro:
-      "Find a promising shot in a group of similar photos before you decide which ones to keep.",
+      "**Find a promising shot** in a group of similar photos before you decide which ones to keep.",
     points: [
       "You can put the sharpest-looking previews first, then restore the original order.",
       "The ranking uses thumbnails, so check fine details in the full photos before deleting anything.",
@@ -425,7 +428,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "calendar-conflict-preview": {
     intro:
-      "See what a proposed meeting would overlap before you send invitations.",
+      "See **what a proposed meeting would overlap** before you send invitations.",
     points: [
       "You can check which events clash and try up to two alternative times on the calendar.",
       "Previewing a time doesn’t save the event or notify guests. Anyone whose availability is unknown stays marked that way.",
@@ -435,7 +438,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "calendar-focus-blocks": {
     intro:
-      "Find an uninterrupted hour or two in a busy calendar without checking each gap yourself.",
+      "**Find an uninterrupted hour or two** in a busy calendar without checking each gap yourself.",
     points: [
       "You can look for 60, 90 or 120 minutes in the dates you’re viewing.",
       "Review the suggested block as a draft before you put it on your calendar.",
@@ -445,7 +448,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "calendar-meeting-briefs": {
     intro:
-      "Prepare for a meeting with a private brief you can read right in the event.",
+      "Prepare for a meeting with **a private brief** you can read right in the event.",
     points: [
       "You can choose which bot prepares the brief and refresh it when plans change.",
       "The brief stays private and isn’t sent to attendees.",
@@ -453,9 +456,39 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open Prep brief in the event, choose a bot and select Generate prep brief.",
   },
+  "chrome-devtools-quick-ports": {
+    intro:
+      "Fill in **your local server address in one click** instead of remembering its port.",
+    points: [
+      "Choose a preset for Vite, Next.js, Astro or Storybook.",
+      "You can edit the address before connecting. The presets don’t scan for running servers.",
+    ],
+    howTo:
+      "Choose a preset under Local page URL, check the port and select Open DevTools.",
+  },
+  "storybook-story-jump": {
+    intro:
+      "Open **another example of a component** from the top bar of your local Storybook.",
+    points: [
+      "Each entry pairs the title with the story name so you can tell examples apart.",
+      "The menu shows which story is open and appears only when Storybook supplies a list.",
+    ],
+    howTo:
+      "Connect to your local Storybook and choose an example from Jump to story.",
+  },
+  "codeedit-review-changes": {
+    intro:
+      "Step through a Git project and **skip changes you’ve already reviewed**.",
+    points: [
+      "Your marks stay with the project in your Store profile. Editing a marked section clears its mark.",
+      "You’ll need the Git command line tools on your Mac.",
+    ],
+    howTo:
+      "With the Store copy of CodeEdit active, open Review changes in the menu bar and choose a Git project. Mark each change as you go and choose Next Unreviewed to continue.",
+  },
   "chrome-devtools-responsive-bar": {
     intro:
-      "Catch pages that need sideways scrolling before you share a local build.",
+      "**Catch pages that need sideways scrolling** before you share a local build.",
     points: [
       "You can switch between 390 pixels, 768 pixels and the full window without resizing it.",
       "Check all three widths together, then open the narrow view to see what sticks out.",
@@ -465,7 +498,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "storybook-viewport-bar": {
     intro:
-      "Find a component that spills past the edge of a narrow screen before it reaches your app.",
+      "**Find a component that spills past the edge** of a narrow screen before it reaches your app.",
     points: [
       "You can preview one story at 390 pixels, 768 pixels and full width without resizing the window.",
       "Check all three sizes for sideways scrolling, then switch to the size that needs work.",
@@ -474,7 +507,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Open a story in your local Storybook and choose Check fit in the toolbar.",
   },
   "clips-copy-chapters": {
-    intro: "Copy a chapter list with timestamps that match the edited video.",
+    intro:
+      "Copy a chapter list with **timestamps that match the edited video**.",
     points: [
       "You can paste the list straight into a video description without calculating new times after cuts.",
       "The list skips hidden chapters and adds an introduction at zero if the first chapter starts later.",
@@ -483,7 +517,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "clips-loop-selection": {
     intro:
-      "Replay a tricky line of speech without dragging the playhead back each time.",
+      "**Replay a tricky line of speech** without dragging the playhead back each time.",
     points: [
       "You can mark the passage by selecting its words in the transcript.",
       "Playback returns to the first selected word each time the passage ends.",
@@ -492,7 +526,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "stackedit-paste-table": {
     intro:
-      "Paste spreadsheet cells into a Markdown document without typing the table separators.",
+      "**Paste spreadsheet cells** into a Markdown document without typing the table separators.",
     points: [
       "The first row becomes the header and line breaks stay inside their cells.",
       "Ordinary text stays as it is. For a table, copy a rectangle with at least two rows and two columns.",
@@ -501,7 +535,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Copy the range from a spreadsheet and paste it into the StackEdit editor.",
   },
   "stackedit-check-anchors": {
-    intro: "Find links that stopped working after you renamed a heading.",
+    intro: "**Find links that stopped working** after you renamed a heading.",
     points: [
       "You can jump from a broken link in the list to the spot that needs editing.",
       "The check only covers links to sections in the current preview.",
@@ -510,7 +544,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Right-click a section link in the preview and choose Check anchors.",
   },
   "open-webui-compare-answers": {
-    intro: "See exactly what changed between two answers to the same prompt.",
+    intro:
+      "See exactly **what changed between two answers** to the same prompt.",
     points: [
       "Compare words to spot a small wording change or switch to lines to review a longer rewrite.",
       "You can pick which other reply to compare without copying either answer out of the chat.",
@@ -519,7 +554,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Save the chat, choose Compare answers beside a reply and pick another reply under Compare with.",
   },
   "open-webui-collect-code": {
-    intro: "Save all the code blocks in one reply as a single Markdown file.",
+    intro:
+      "**Save all the code blocks** in one reply as a single Markdown file.",
     points: [
       "The blocks stay in the order you read them, so setup commands and examples stay together.",
       "Numbered headings help you find each block, with file extensions based on the language labels.",
@@ -528,7 +564,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "gridcraft-compare-sheets": {
     intro:
-      "Spot what changed between two versions of a worksheet without scanning them row by row.",
+      "Spot **what changed between two versions** of a worksheet without scanning them row by row.",
     points: [
       "You can see how many cells differ before you confirm the comparison.",
       "The grid highlights added, removed and changed values without changing the data. Hover over a difference to inspect it.",
@@ -538,7 +574,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "gridcraft-unpivot-columns": {
     intro:
-      "Turn a wide table into a list you can filter. For example, turn January and February sales columns into rows with a month and an amount.",
+      "**Turn a wide table into a list** you can filter. For example, turn January and February sales columns into rows with a month and an amount.",
     points: [
       "You can keep a product name beside every amount and name the two new columns Month and Sales.",
       "The list opens on a new sheet. One undo removes it and leaves the original intact.",
@@ -547,7 +583,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Select the columns and choose Data → Unpivot Columns. Check which columns to keep as identifiers before you continue.",
   },
   "jspaint-mirror-brush": {
-    intro: "Draw both wings of a butterfly with one brush stroke.",
+    intro: "Draw **both wings of a butterfly** with one brush stroke.",
     points: [
       "You can mirror left to right, top to bottom or both at once for a four-way pattern.",
       "A dashed guide shows where the strokes will meet. One undo removes all the copies of a stroke.",
@@ -557,7 +593,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "jspaint-tile-preview": {
     intro:
-      "See where the edges of a repeating pattern fail to line up while you paint.",
+      "See **where the edges of a repeating pattern fail to line up** while you paint.",
     points: [
       "Paint on the center tile and watch all eight neighbors update.",
       "The preview leaves the canvas size alone, so saving gives you the original tile with your edits.",
@@ -567,7 +603,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "designcraft-size-cover": {
     intro:
-      "Work out how wide to make a book cover so the front, spine and back fit together.",
+      "Work out **how wide to make a book cover** so the front, spine and back fit together.",
     points: [
       "You can copy the full dimensions and fold positions for your printer without changing the book interior.",
       "The estimate assumes a perfect-bound book with one trim size. Confirm the binding allowances with your printer.",
@@ -577,7 +613,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "designcraft-weigh-copies": {
     intro:
-      "Estimate how much paper you’ll carry for one booklet or a whole print run.",
+      "Estimate **how much paper you’ll carry** for one booklet or a whole print run.",
     points: [
       "You can compare one-sided and two-sided printing using the actual page sizes. An odd final page still uses a sheet.",
       "The estimate leaves out ink, binding and packaging.",
@@ -587,7 +623,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "soundcraft-select-alternates": {
     intro:
-      "Give a steady MIDI beat a softer offbeat without selecting each note by hand.",
+      "Give a steady MIDI beat **a softer offbeat** without selecting each note by hand.",
     points: [
       "SoundCraft counts each pitch separately, so a kick between two hi-hat hits won’t throw off the pattern.",
       "Press Escape before editing to get your previous selection back, or undo a velocity change afterward.",
@@ -597,7 +633,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "soundcraft-strum-chords": {
     intro:
-      "Make a MIDI chord sound more like a strum by spreading its notes a little apart.",
+      "**Make a MIDI chord sound more like a strum** by spreading its notes a little apart.",
     points: [
       "Choose whether the low or high note starts first and set the gap in ticks.",
       "Select notes to limit the edit. With no selection, the edit applies to all chords in the clip.",
@@ -606,7 +642,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Choose Event → Strum chords in the MIDI editor. Choose Apply strum to commit the change or press Escape to cancel.",
   },
   "notecraft-show-backlinks": {
-    intro: "See where you’ve mentioned a page elsewhere in your notebooks.",
+    intro: "See **where you’ve mentioned a page** elsewhere in your notebooks.",
     points: [
       "Read the referring paragraph to see why you linked to the page, then jump back to that paragraph.",
       "The list covers local links across open notebooks and leaves out web links.",
@@ -615,7 +651,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Right-click a page in the notebook tree or a paragraph on the canvas and choose Show backlinks.",
   },
   "notecraft-find-broken-links": {
-    intro: "Find links to missing notebook pages before you share your notes.",
+    intro:
+      "**Find links to missing notebook pages** before you share your notes.",
     points: [
       "You can check one page or section, a notebook or all open notebooks and jump to a link that needs repair.",
       "The scan doesn’t create pages or check external websites.",
@@ -625,7 +662,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "opendesign-comments": {
     intro:
-      "Get feedback on a design comment without losing the thread it came from.",
+      "**Get feedback on a design comment** without losing the thread it came from.",
     points: [
       "You can review the exact text before sending it to a connected assistant or cancel to keep it local.",
       "The assistant’s reply comes back to the comment you asked about.",
@@ -634,7 +671,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "On your comment, choose Ask @Claude. Review the text before choosing Send to @Claude.",
   },
   "opendesign-check-tap-targets": {
-    intro: "Find buttons and links that may be hard to tap in a narrow layout.",
+    intro:
+      "Find **buttons and links that may be hard to tap** in a narrow layout.",
     points: [
       "You can step through the highlighted controls at the current preview width, then resize to check another layout.",
       "The 24 and 44 pixel guides check size only. You’ll still need to judge spacing and other ways to reach the same action.",
@@ -644,7 +682,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "musescore-find-parallels": {
     intro:
-      "Find possible parallel fifths and octaves without coloring the notes in your score.",
+      "**Find possible parallel fifths and octaves** without coloring the notes in your score.",
     points: [
       "Step through the flagged pairs in the score and decide which passages need another look.",
       "The check compares notes that start together in two single-note parts. Without a selection it uses the first two staves.",
@@ -654,7 +692,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "musescore-check-page-turns": {
     intro:
-      "Find page turns that leave a player too little time to turn the sheet.",
+      "Find **page turns that leave a player too little time** to turn the sheet.",
     points: [
       "You can choose how many beats of rest you need and jump to the awkward turns in the part.",
       "The check adds the rests on both sides of a break. A note tied across the break leaves no free beats.",
