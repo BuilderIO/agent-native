@@ -135,7 +135,7 @@ export const arcAlternatives: AlternativesGuide = {
           "**Zen is the closest thing to Arc you can still install, as long as you can live without your Chrome extensions.**",
         good: [
           "**Your pinned tabs can come with you.** Zen’s release notes and code describe an import for spaces, pinned tabs, folders and tab names, though we couldn’t try it ourselves.",
-          "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",
+          "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control. The example is from Zen 1.28b, a later version than the 1.27.1b we reviewed.",
           "**You can still peek at a link.** In a pinned tab, a link to another site opens over the page. Close the panel to return to what you were reading.",
           "**You can start with an ad blocker.** The full uBlock Origin can be installed during setup, preselected when available.",
         ],
