@@ -4,10 +4,7 @@ import type { Credit, Inline } from "./types";
 import { libraryOfCongress, works } from "./works";
 
 /** A few words for a picture that would mislead without them. */
-export type PictureNote =
-  | "store.exampleAnswer"
-  | "store.modDetail.spedUp"
-  | "store.ownBuild";
+export type PictureNote = "store.exampleAnswer" | "store.modDetail.spedUp";
 type PictureCredit = { credits: Credit[]; note?: PictureNote };
 
 /**
@@ -569,20 +566,6 @@ for (const picture of Object.values(publisherScreens))
   if (picture && !pictures.has(picture.src))
     credit({ text: picture.maker, href: picture.source }, picture.src);
 
-note(
-  "store.ownBuild",
-  "/store-preview/apps/figcraft-clip.mp4",
-  "/store-preview/apps/openpencil-clip.mp4",
-  "/store-preview/apps/openpencil-clip.webp",
-  "/store-preview/apps/actual-budget-clip.mp4",
-  "/store-preview/apps/actual-budget-clip.webp",
-  "/store-preview/guides/squoosh/squoosh-resize-clip.mp4",
-  "/store-preview/guides/squoosh/squoosh-resize-clip.webp",
-  "/store-preview/guides/hyperframes-review/hyperframes-chart-2025.webp",
-  "/store-preview/guides/hyperframes-review/hyperframes-chart-2026.webp",
-  "/store-preview/guides/hyperframes-review/hyperframes-title.webp",
-  "/store-preview/guides/effectcraft-review/effectcraft-title.webp",
-);
 note(
   "store.modDetail.spedUp",
   "/store-preview/mods/squoosh-batch-compression.mp4",

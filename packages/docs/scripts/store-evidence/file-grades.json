@@ -335,7 +335,7 @@
       "Excalidraw": 10,
       "Mermaid Live Editor": 10
     },
-    "note": "Opening only. 10 of 10 published Mermaid flowchart files (.mmd, the format Miro exports for Mermaid diagrams) opened with their boxes and arrows right. We didn’t export boards from Miro itself, because our test account could only join an existing Miro team, and we didn’t check the return trip."
+    "note": "Opening only. 10 of 10 published Mermaid flowchart files (.mmd, the format Miro exports for Mermaid diagrams) opened with their boxes and arrows right. We didn’t export boards from Miro itself, and we didn’t check the return trip."
   },
   "lucidchart": {
     "openingOnly": true,
@@ -541,14 +541,21 @@
       "GenOffice Docs": 6,
       "LibreOffice Writer": 2
     },
-    "counts": {
-      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself."
-    },
     "note": "Graded on 12 Word documents published on GOV.UK. We checked the layout in each editor and reopened the edited copies in Word 16.118 on a Mac.",
     "notes": {
       "WordCraft": "Five documents looked right in WordCraft 0.21.0’s web edition on a Mac. Four of those also came back right in Word. Nine copies looked right back in Word overall.",
       "GenOffice Docs": "Seven documents looked right in GenOffice Docs 0.15.259 on a Mac. Six also came back right in Word. Its command-line tool missed the edit in a text box in the seventh.",
       "LibreOffice Writer": "Three edited copies came back right in Word. Two of those also looked right when we opened the originals in Writer 26.8.4 on a Mac. In the third, two checklist items moved from page 10 to page 9. A script made the edits without opening Writer’s window."
+    },
+    "separate": {
+      "ONLYOFFICE Document Editor": {
+        "method": "return",
+        "sampleLabel": "documents, return to Word only",
+        "passed": 9,
+        "total": 12,
+        "label": "Edited documents that came back right in Word",
+        "detail": "In 9 of 12 GOV.UK documents, the edit survived and the layout looked right when we reopened the file in Word 16.118. A script made one small edit in ONLYOFFICE 10.0.0 on a Mac. We couldn’t check how the originals looked in ONLYOFFICE. The PDF test was separate."
+      }
     }
   },
   "google-docs": {
@@ -756,8 +763,15 @@
     "passed": {
       "Umami": 0
     },
-    "counts": {
-      "PostHog": "10 of 10 events we made in Amplitude's Export API format passed through PostHog's own importer parser on Linux, keeping their names, times and properties (page views became $pageview events). We made the events ourselves, so we show only the count, and we did not run a PostHog server to check them stored there. PostHog's cloud import needs a paid plan, and charts and cohorts have to be made again."
+    "separate": {
+      "PostHog": {
+        "method": "open",
+        "sampleLabel": "events, parser only",
+        "passed": 10,
+        "total": 10,
+        "label": "Amplitude events converted by PostHog’s parser",
+        "detail": "We made 10 events in Amplitude’s Export API format. PostHog’s parser converted all 10 on Linux, keeping their names, times and properties, with page views renamed to $pageview. We didn’t run a PostHog server or check whether it stored the events."
+      }
     },
     "instead": {
       "Umami": "Umami has no way to import Amplitude events"
@@ -813,6 +827,13 @@
     "total": 10,
     "passed": {},
     "separate": {
+      "Zed": {
+        "method": "save",
+        "passed": 0,
+        "total": 10,
+        "label": "Projects that kept the added blank line",
+        "detail": "Zed 1.33.0 on Ubuntu 24.04 kept the extra blank line at the end of package.json in 0 of 10 published npm projects. We required an exact match after saving. Every file matched its original byte for byte, so the only missing change was the blank line. We didn’t test reopening the projects in another editor."
+      },
       "VS Code (OSS)": {
         "method": "save",
         "passed": 10,

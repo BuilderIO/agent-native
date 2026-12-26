@@ -163,7 +163,6 @@ const ptBR = {
     cliTerminal: "Terminal",
     cliSkills: "Habilidades do agente",
     macApp: "App para Mac.",
-    ownBuild: "Nossa própria compilação com mods.",
     exampleAnswer: "Resposta de exemplo.",
     fullComparison: "Ler a comparação completa",
     modsIntro:

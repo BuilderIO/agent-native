@@ -31,7 +31,7 @@ export const miroAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Opening only: we tested published .mmd flowcharts, the format Miro exports for Mermaid diagrams, in both apps. We didn’t export boards from Miro itself, because our test account could only join an existing Miro team, and we didn’t check the return trip. General Miro boards still have no moving-over tool.",
+        "Opening only: we tested published .mmd flowcharts, the format Miro exports for Mermaid diagrams, in both apps. We didn’t export boards from Miro itself, and we didn’t check the return trip. General Miro boards still have no moving-over tool.",
     },
     body: "**Save a copy of the finished board for sharing**, then start the live drawing again in the new tool.",
     evidence: {
