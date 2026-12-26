@@ -317,9 +317,11 @@ export function StoreReview({
             slug={review.original}
             intro={
               <div className="grid gap-3">
-                <p className={text}>
-                  <Highlights text={review.tradeoff} />
-                </p>
+                {review.tradeoff.split("\n\n").map((part) => (
+                  <p key={part} className={text}>
+                    <Highlights text={part} />
+                  </p>
+                ))}
                 <Link
                   to={`/apps/alternatives/${review.original}/`}
                   className={link}
