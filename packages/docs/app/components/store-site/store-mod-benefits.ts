@@ -1334,6 +1334,30 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Select one unlocked video clip, choose Zoom clicks in the Timeline panel menu, paste the CSV and select Add keyframes, or press Escape to cancel.",
   },
+  "effectcraft-find-gaps": {
+    intro:
+      "List the frame ranges in the work area where no enabled visual layer is timed on. Select a range to jump to its first frame.",
+    points: [
+      "Each result shows the frame range and how many frames are uncovered.",
+      "The check follows layer timing plus enabled and solo switches only. It does not inspect pixels or opacity, so a fully transparent layer still counts as covering its frames.",
+      "Guide, adjustment and environment layers do not count as visual coverage.",
+      "No edits are made, and Escape restores the original playhead position.",
+    ],
+    howTo:
+      "Right-click the work area bar in the timeline and choose Find gaps, then step through results with Previous and Next. Press Escape to return to your original playhead position.",
+  },
+  "effectcraft-find-busy-frames": {
+    intro:
+      "List the spans in the work area where at least two visual layers overlap, ranked from busiest to quietest. Select a span to jump to its first frame and see which layers are active there.",
+    points: [
+      "Each result shows the frame range, the layer count, and the overlapping layer names.",
+      "Spans are ranked by simultaneous layer count, with ties in time order, so the first result is the peak.",
+      "This measures layer timing only. It does not inspect pixels or opacity.",
+      "No edits are made, and Escape restores the original playhead position.",
+    ],
+    howTo:
+      "Right-click the work area bar in the timeline and choose Find busy frames, then step through results with Previous and Next. Press Escape to return to your original playhead position.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
