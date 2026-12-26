@@ -610,3 +610,23 @@ it("unsticks when a smaller window no longer fits the gallery", () => {
   expect(sticky.className).not.toContain("lg:sticky");
   delete (sticky as { scrollHeight?: number }).scrollHeight;
 });
+
+it("emphasizes exact words and favors a second source for the other viewpoint", () => {
+  const first = {
+    ...quote("good", "The export worked perfectly."),
+    emphasis: "worked perfectly",
+  };
+  const other = {
+    ...quote("bad", "It dropped a layer."),
+    source: "Forum, 2026",
+    url: "https://example.org/report",
+  };
+  const view = render(review([first, quote("bad", "It stalled."), other]));
+  const visible = within(view.container).getAllByRole("blockquote");
+  expect(visible[0]?.textContent).toContain(first.text);
+  expect(visible[0]?.querySelector("strong")?.textContent).toBe(first.emphasis);
+  expect(visible[0]?.querySelector("a")?.className).toContain(
+    "b-text-secondary",
+  );
+  expect(visible[1]?.textContent).toContain(other.text);
+});
