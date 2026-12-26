@@ -1,4 +1,5 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it, vi } from "vitest";
@@ -15,6 +16,8 @@ import {
   alternativesForApp,
   guideAppNames,
 } from "./store-alternatives-data";
+import { gradePanels, PreviewGrades } from "./store-grade-preview";
+import { appGrades, type GradedProduct, GradeTable } from "./store-grade-table";
 import { listingGuides } from "./store-pages";
 
 const path = "/apps/alternatives/typora/";
@@ -228,4 +231,59 @@ it("puts an app we don’t grade last and leaves every score and rank as it was"
   expect(markdown.lastIndexOf(heading)).toBeGreaterThan(
     markdown.lastIndexOf("### [Zed]"),
   );
+});
+
+it("shows no releases or grades for an app we don’t grade, even when we have its history", () => {
+  const graded = (id: string, name: string, ungraded?: true) =>
+    appGrades(
+      { id, name, icon: "", ...(ungraded && { ungraded }) },
+      name,
+      undefined,
+      undefined,
+      "reports",
+    );
+  const show = (ui: ReactNode) =>
+    renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>{ui}</MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+  const text = (html: string) => html.replace(/<[^>]*>/g, "");
+  const releases = (product: GradedProduct, products: GradedProduct[]) =>
+    show(
+      gradePanels({ product, products }).find(
+        ({ label }) => label === "Development",
+      )?.panel,
+    );
+  const zed = graded("zed", "Zed");
+  const mailcraft = graded("mailcraft", "MailCraft", true);
+  const active = graded("mailcraft", "MailCraft");
+  // MailCraft’s history is long enough to change the scale of Zed’s chart.
+  expect(releases(zed, [zed, active])).not.toBe(releases(zed, [zed]));
+  expect(releases(zed, [zed, mailcraft])).toBe(releases(zed, [zed]));
+  const preview = (product: GradedProduct) =>
+    text(show(<PreviewGrades product={product} products={[zed, product]} />));
+  expect(preview(active)).toContain("Development");
+  expect(preview(mailcraft)).toContain("OverallNot graded");
+  expect(preview(mailcraft)).not.toMatch(/Development|release|six full months/);
+  // The reference app has a dash under Compatibility, so there this one says it in words.
+  const compatibility = (standard?: string) => {
+    const files = (product: GradedProduct, standard?: string) => ({
+      ...product,
+      cells: product.cells.map((cell, i) =>
+        i === 1 ? { ...cell, value: 100, standard } : cell,
+      ),
+    });
+    const products = [
+      files(graded("lapce", "Lapce"), standard),
+      files(zed),
+      mailcraft,
+    ];
+    const html = show(<GradeTable products={products} />);
+    const row = html.split('id="score-mailcraft"')[1] ?? "";
+    // Features comes first, because nothing here has an Overall.
+    return text(row.split("<td")[2] ?? "").replace(/^[^>]*>/, "");
+  };
+  expect(compatibility()).toBe("—Not graded");
+  expect(compatibility("Lapce defines this format.")).toBe("Not graded");
 });

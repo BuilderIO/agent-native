@@ -313,6 +313,7 @@ export function GradeTable({
                 columnLabels={columnLabels}
                 unverified={t("features.unverified")}
                 matrixLive={matrixLive}
+                reference={reference}
               />
             ))}
           </tbody>
@@ -378,6 +379,7 @@ function Row({
   columnLabels,
   unverified,
   matrixLive,
+  reference,
 }: {
   product: GradedProduct;
   shown: boolean[];
@@ -389,6 +391,7 @@ function Row({
   columnLabels: string[];
   unverified: string;
   matrixLive?: boolean;
+  reference: boolean;
 }) {
   const { id, name, listed, icon, href, pending, cells } = product;
   const price = prices[listed];
@@ -458,27 +461,31 @@ function Row({
                 </p>
               ),
             });
-          const grade =
-            product.ungraded && i > 0 ? (
-              <span className={plain}>
-                <span aria-hidden>—</span>
-                <span className="sr-only">{text}</span>
-              </span>
-            ) : value == null ? (
-              <span
-                className={
-                  plain + (english && column === "Features" ? besideEdge : "")
-                }
-              >
-                {text}
-              </span>
-            ) : (
-              <Grade
-                value={value}
-                field={column}
-                reference={item.standard && textCopy.reference}
-              />
-            );
+          // Where the reference app has a dash too, this one says “Not graded” in words.
+          const dash =
+            product.ungraded &&
+            i > 0 &&
+            !(reference && column === "Compatibility");
+          const grade = dash ? (
+            <span className={plain}>
+              <span aria-hidden>—</span>
+              <span className="sr-only">{text}</span>
+            </span>
+          ) : value == null ? (
+            <span
+              className={
+                plain + (english && column === "Features" ? besideEdge : "")
+              }
+            >
+              {text}
+            </span>
+          ) : (
+            <Grade
+              value={value}
+              field={column}
+              reference={item.standard && textCopy.reference}
+            />
+          );
           return (
             <td
               key={columnKeys[i]}
