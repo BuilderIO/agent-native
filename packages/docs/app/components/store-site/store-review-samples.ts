@@ -25,13 +25,10 @@ export type ReviewSample = {
   featuresNote: string;
   chart: {
     title: string;
-    groups: readonly { label: string; bars: readonly Bar[] }[];
+    label: string;
+    /** Parts of one whole, best result first. */
+    bars: readonly Bar[];
     note: string;
-  };
-  pictures?: {
-    title: string;
-    images: readonly { label: string; src: string; alt: string }[];
-    credit: readonly { text: string; href?: string }[];
   };
   releases: {
     since: string;
@@ -39,9 +36,8 @@ export type ReviewSample = {
     source: string;
     /** Every dated release, without previews and nightly builds. */
     dates: readonly string[];
-    /** When Get installs an older version than the newest change. */
+    /** When Get installs an older version than the newest one. */
     installed?: string;
-    changes: readonly { date: string; version: string; text: string }[];
   };
 };
 
@@ -56,21 +52,10 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
         values: ["verified", "verified"],
       },
       {
-        id: "prototypes",
-        name: "Clickable prototypes",
-        values: ["verified", "verified"],
-      },
-      {
         id: "open-figma",
         name: "Open Figma files",
         values: ["partial", "verified"],
         note: "Parts of a design can change, so keep the original",
-      },
-      {
-        id: "handoff",
-        name: "Developer handoff",
-        values: ["partial", "verified"],
-        note: "Measurements, notes and code, but not every Dev Mode tool",
       },
       {
         id: "libraries",
@@ -83,23 +68,13 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
       "Mostly based on each app’s documentation. Checked in December 2026.",
     chart: {
       title: "Working with Figma files",
-      groups: [
-        {
-          label: "Figma files imported",
-          bars: [
-            { label: "Imported", value: 19, tone: "good" },
-            { label: "Crashed", value: 2, tone: "poor" },
-          ],
-        },
-        {
-          label: "Copies sent back to Figma",
-          bars: [
-            { label: "Matched apart from our edit", value: 5, tone: "good" },
-            { label: "Looked different", value: 14, tone: "fair" },
-          ],
-        },
+      label: "How 21 Figma designs came through FigCraft",
+      bars: [
+        { label: "Matched apart from our edit", value: 5, tone: "good" },
+        { label: "Looked different", value: 14, tone: "fair" },
+        { label: "Crashed on import", value: 2, tone: "poor" },
       ],
-      note: "We tried 21 designs. In the 19 that opened, we changed one heading and saved a Figma copy. All 19 copies opened in Figma with the heading still editable. The match covers only the views we checked.",
+      note: "We changed one heading in the 19 designs that opened, then opened our copies in Figma. The match covers only the views we checked.",
     },
     releases: {
       since: "October 10, 2026",
@@ -131,45 +106,22 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
         "2026-12-16",
       ],
       installed:
-        "Get installs version 0.20.0, which doesn’t include the December 16 changes.",
-      changes: [
-        {
-          date: "Dec 16",
-          version: "0.21.0",
-          text: "Set the quality of JPG exports and add annotations from a button in Developer Mode.",
-        },
-        {
-          date: "Dec 6",
-          version: "0.20.0",
-          text: "Change keyboard shortcuts to suit the way you work.",
-        },
-        {
-          date: "Nov 30",
-          version: "0.19.0",
-          text: "Import and export design tokens.",
-        },
-      ],
+        "Get installs version 0.20.0, the release before the newest one.",
     },
   },
   photocraft: {
     apps: ["PhotoCraft", "Photoshop"],
     features: [
-      { id: "masks", name: "Layer masks", values: ["verified", "verified"] },
       {
         id: "curves",
         name: "Curves adjustment layers",
         values: ["verified", "verified"],
       },
       {
-        id: "smart-filters",
-        name: "Editable filters",
-        values: ["verified", "verified"],
-      },
-      {
         id: "psd-handoff",
         name: "Text and masks in saved PSDs",
         values: ["partial", "verified"],
-        note: "Text stayed editable in Photoshop. We haven’t checked painted masks",
+        note: "Text stayed editable. We haven’t checked painted masks",
       },
       {
         id: "plugins",
@@ -179,49 +131,16 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
       },
     ],
     featuresNote:
-      "Based on our tests with PhotoCraft’s Mac app and on each app’s documentation. Checked in December 2026. Get installs the web edition.",
+      "From our tests of the Mac app and each app’s documentation, December 2026. Get installs the web edition.",
     chart: {
       title: "PSD compatibility",
-      groups: [
-        {
-          label:
-            "How 22 small PSDs looked in PhotoCraft compared with Photoshop",
-          bars: [
-            { label: "Looked identical", value: 12, tone: "good" },
-            { label: "Small differences", value: 5, tone: "fair" },
-            { label: "Larger differences", value: 5, tone: "poor" },
-          ],
-        },
+      label: "How 22 small PSDs looked in PhotoCraft compared with Photoshop",
+      bars: [
+        { label: "Looked identical", value: 12, tone: "good" },
+        { label: "Small differences", value: 5, tone: "fair" },
+        { label: "Larger differences", value: 5, tone: "poor" },
       ],
-      note: "The chart shows how the files looked in PhotoCraft for Mac. After we added an empty layer to each file and saved it, all 22 copies looked like the originals when reopened in Photoshop.",
-    },
-    pictures: {
-      title: "One-click background removal",
-      images: [
-        {
-          label: "PhotoCraft for Mac",
-          src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
-          alt: "An owl in PhotoCraft after one click, with most of the background still attached",
-        },
-        {
-          label: "Photoshop",
-          src: "/store-preview/guides/photocraft/photoshop-cutout.webp",
-          alt: "The same owl cut out cleanly in Photoshop",
-        },
-      ],
-      credit: [
-        { text: "Photo: " },
-        {
-          text: "Bubo bubo portrait",
-          href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-        },
-        { text: " by indygnome, " },
-        {
-          text: "CC BY 2.0",
-          href: "https://creativecommons.org/licenses/by/2.0/",
-        },
-        { text: ". Background removed." },
-      ],
+      note: "Opened in PhotoCraft for Mac. After we added an empty layer and saved, all 22 copies looked like the originals in Photoshop.",
     },
     releases: {
       since: "October 2, 2026",
@@ -260,30 +179,12 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
         "2026-12-10",
         "2026-12-10",
       ],
-      changes: [
-        {
-          date: "Dec 10",
-          version: "0.24.6",
-          text: "Copy and paste RAW settings, and adjust Content-Aware Patch with sliders.",
-        },
-        {
-          date: "Dec 9",
-          version: "0.24.4",
-          text: "Add to or subtract from a Quick Selection with buttons.",
-        },
-        {
-          date: "Dec 6",
-          version: "0.24.2",
-          text: "Paint a selection with the Selection Brush, and space objects evenly with smart guides.",
-        },
-      ],
     },
   },
 };
 
 export const reviewSampleCopy = {
   heading: (name: string) => `Inside our full ${name} review`,
-  link: (name: string) => `Read our full ${name} review`,
   more: (name: string) => `Read the full ${name} review`,
   all: (count: number) => `See all ${count} features`,
   features: "Features",
@@ -341,20 +242,13 @@ export function reviewSampleMarkdown(
     "",
     "### " + chart.title,
     "",
-    ...chart.groups.map(
-      ({ label, bars }) =>
-        `- ${label}: ${bars.map((bar) => `${bar.label} ${bar.value}`).join(", ")}`,
-    ),
+    `${chart.label}: ${chart.bars.map((bar) => `${bar.label} ${bar.value}`).join(", ")}`,
     "",
     chart.note,
     "",
     "### " + copy.development,
     "",
     `${copy.count(releases)}. [${copy.notes}](${releases.source})`,
-    "",
-    ...releases.changes.map(
-      ({ date, version, text }) => `- ${date}, ${version}: ${text}`,
-    ),
     "",
     ...(releases.installed ? [releases.installed, ""] : []),
   ];

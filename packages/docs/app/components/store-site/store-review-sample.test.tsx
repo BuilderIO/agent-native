@@ -70,9 +70,7 @@ it.each([
 });
 
 it("shows the file results of the PhotoCraft review", () => {
-  const files = sampleOf("photocraft").chart.groups.flatMap(({ bars }) =>
-    bars.map(({ value }) => value),
-  );
+  const files = sampleOf("photocraft").chart.bars.map(({ value }) => value);
   expect(files.reduce((sum, value) => sum + value, 0)).toBe(psdGrade.total);
   expect(files.at(-1)).toBe(psdGrade.total - psdGrade.passed);
 });
@@ -91,7 +89,6 @@ it.each(Object.keys(reviewSamples))(
     const path = `/apps/reviews/${id}/`;
     const href = (label: string | RegExp) =>
       screen.getByRole("link", { name: label }).getAttribute("href");
-    expect(href(reviewSampleCopy.link(name))).toBe(path);
     expect(href(reviewSampleCopy.more(name))).toBe(path);
     expect(href(/^See all \d+ features$/)).toBe(path + "#feature-table");
   },

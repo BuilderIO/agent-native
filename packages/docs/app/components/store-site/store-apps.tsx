@@ -52,7 +52,7 @@ import { listingGuides } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { Rail } from "./store-rail";
 import { reviewLinkLabel } from "./store-review-data";
-import { InsideReview, ReviewTextLink } from "./store-review-sample";
+import { InsideReview } from "./store-review-sample";
 import { reviewFeatureCount, reviewSamples } from "./store-review-samples";
 import { matchesSearch, useModSearch } from "./store-search";
 import { StoreSearchBox } from "./store-search-box";
@@ -581,9 +581,6 @@ export function AppDetail({ app }: { app: App }) {
                   </ul>
                 )}
               </div>
-              {readingPath && sample && (
-                <ReviewTextLink name={app.name} to={storePath(readingPath)} />
-              )}
               {readingPath && !sample && (
                 <Link
                   to={storePath(readingPath)}
