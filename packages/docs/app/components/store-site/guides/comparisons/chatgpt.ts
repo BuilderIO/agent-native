@@ -184,8 +184,8 @@ export const chatgpt: GuideData = {
     },
     {
       name: "Open WebUI",
-      love: "One person calls it “a better ChatGPT interface than ChatGPT”. A parent who runs it at home says their teenager has “their own account they can use on our home network”. A team that uses it with its own models says it “is easy to stand up and maintain”.",
-      miss: "It is heavy for a chat window. One person gave up “after the first 12 gigabytes” of downloads. Another saw it use “a whopping 960 MB” of memory with every model hosted elsewhere.",
+      love: "One person calls it “a better ChatGPT interface than ChatGPT”. A parent who runs it at home says their teenager has “their own account they can use on our home network”.\n\nA team that uses it with its own models says it “is easy to stand up and maintain”.",
+      miss: "It is heavy for a chat window. One person gave up “after the first 12 gigabytes” of downloads.\n\nAnother saw it use “a whopping 960 MB” of memory with every model hosted elsewhere.",
       quotes: [
         {
           text: "a better ChatGPT interface than ChatGPT",
