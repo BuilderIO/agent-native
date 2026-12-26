@@ -59,7 +59,7 @@ export const librecad: AppGuide = {
   tradeoff:
     "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes. Our saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
   compatibility: {
-    heading: "Can someone using AutoCAD pick up my drawing?",
+    heading: "Opening and returning AutoCAD drawings",
     table: {
       rowLabel: "AutoCAD round trip (18 DXFs, 2 DWGs)",
       takeaway:
@@ -67,7 +67,7 @@ export const librecad: AppGuide = {
       columns: ["Result", "What to expect"],
       rows: [
         {
-          app: "DWG files",
+          app: "Opening five DWGs",
           cells: [
             { status: "missing", text: "0 of 5 opened" },
             "We tried each of the five DWGs at least twice. None opened, including two older R14 DWGs.",
