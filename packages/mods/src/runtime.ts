@@ -9,10 +9,9 @@ import {
   realpathSync,
   renameSync,
   rmSync,
-  statSync,
   writeFileSync,
 } from "node:fs";
-import { homedir, hostname, uptime } from "node:os";
+import { homedir, hostname } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
 export class Failure extends Error {
@@ -147,10 +146,7 @@ function boot() {
   if (process.platform === "linux")
     return readFileSync("/proc/sys/kernel/random/boot_id", "utf8").trim();
   if (process.platform === "darwin")
-    return command("/", "/usr/sbin/sysctl", [
-      "-n",
-      "kern.bootsessionuuid",
-    ]).trim();
+    return command("/", "/usr/sbin/sysctl", ["-n", "kern.boottime"]).trim();
   return null;
 }
 // Publish a populated directory. A contender cannot rename over a nonempty lease.
@@ -174,25 +170,15 @@ function acquireLease(common: string) {
         if (
           old.host === owner.host &&
           old.boot &&
+          old.boot === owner.boot &&
           Number.isSafeInteger(old.pid) &&
           old.pid > 0
         ) {
-          const gone = () => {
-            try {
-              process.kill(old.pid, 0);
-              return false;
-            } catch (err) {
-              return (err as NodeJS.ErrnoException).code === "ESRCH";
-            }
-          };
-          // A restart ends every process, and its ID can belong to a new one. The lease must also be
-          // older than this start, in case another machine has the same name.
-          const started = Date.now() - uptime() * 1000;
-          dead =
-            old.boot === owner.boot
-              ? gone()
-              : statSync(join(lock, "owner")).mtimeMs < started &&
-                (/^[\da-f-]{36}$/i.test(old.boot) || gone());
+          try {
+            process.kill(old.pid, 0);
+          } catch (err) {
+            dead = (err as NodeJS.ErrnoException).code === "ESRCH";
+          }
         }
         if (dead) {
           // All contenders for a dead generation use the same destination.

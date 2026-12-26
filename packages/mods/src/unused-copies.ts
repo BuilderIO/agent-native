@@ -93,6 +93,7 @@ function opening(common: string, commit: string) {
 /**
  * Read `ps -o pid=,uid=,stat=`. It has no command text, so nothing a program calls itself can
  * imitate a row. Returns this user's running processes, or undefined if any line is unclear.
+ * This process counts too, because its output can be redirected into the copy.
  */
 export function processTable(text: string, self: number, uid: number) {
   if (!text.endsWith("\n")) return undefined;
@@ -107,7 +108,7 @@ export function processTable(text: string, self: number, uid: number) {
     seen.add(pid);
     // "l" means other threads of an ended main thread may still run.
     const ended = state.startsWith("Z") && !state.includes("l");
-    if (pid !== self && Number(user) === uid && !ended) mine.push(pid);
+    if (Number(user) === uid && !ended) mine.push(pid);
   }
   return seen.has(self) ? mine : undefined;
 }

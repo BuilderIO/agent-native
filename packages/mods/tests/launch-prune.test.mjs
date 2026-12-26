@@ -437,6 +437,31 @@ test(
   },
 );
 
+test("the cleanup's own output file in the copy keeps it", posix, (t) => {
+  const f = setup(t);
+  const log = join(f.open(), "target/cleanup.log");
+  const script =
+    "const { runningPrograms } = await import(process.argv[1]);" +
+    "const found = runningPrograms()?.includes(process.argv[2] + process.argv[3]) ?? true;" +
+    "process.exitCode = found ? 0 : 9";
+  // After exec, no command has the copy's name in one piece, and no other process has the file.
+  const { status } = spawnSync(
+    "/bin/sh",
+    [
+      "-c",
+      'exec "$0" --input-type=module -e "$1" "$2" "$3" "$4" > "$5"',
+      process.execPath,
+      script,
+      source,
+      f.commit.slice(0, 20),
+      f.commit.slice(20),
+      log,
+    ],
+    { cwd: f.home, env: f.env },
+  );
+  assert.equal(status, 0);
+});
+
 test("an app that starts during the move gets its copy back", posix, (t) => {
   const f = setup(t);
   const path = f.open();
@@ -520,47 +545,11 @@ test("a copy whose app is kept elsewhere stays and opens again", posix, (t) => {
   assert.equal("trashed" in f.tidy()[0], true);
 });
 
-test("a lease that a restart left behind blocks nothing", posix, (t) => {
+test("opening an app needs no lease, but moving its copy does", posix, (t) => {
   const f = setup(t);
-  const lease = join(f.repo, ".git/agent-native/writer");
-  const owner = join(lease, "owner");
-  let id = "11111111-1111-4111-8111-111111111111";
-  // This process ID is running, as a reused one would be.
-  const leave = (boot, time, pid = process.pid) => {
-    mkdirSync(lease, { recursive: true });
-    const data = { id, pid, host: hostname(), boot };
-    writeFileSync(owner, JSON.stringify(data));
-    utimesSync(owner, time, time);
-  };
-  const other = "22222222-2222-4222-8222-222222222222";
-  const boot = withLease(join(f.repo, ".git"), (_, directory) =>
-    JSON.parse(readFileSync(join(directory, "owner"), "utf8")),
-  ).boot;
-  // Opening needs no lease, whoever holds it.
-  leave(boot, new Date());
-  const path = f.open();
-  assert.equal(JSON.parse(readFileSync(owner, "utf8")).id, id);
-  const { pid: ended } = spawnSync(process.execPath, ["-e", ""]);
-  // This start, or another machine with this name, may still be running.
-  for (const [value, time, pid] of [
-    [boot, new Date(0)],
-    [other, new Date()],
-    [other, new Date(), ended],
-    ["unknown", new Date(0)],
-  ]) {
-    leave(value, time, pid);
-    assertKept(f, path, /Repository is busy/);
-    assert.equal(JSON.parse(readFileSync(owner, "utf8")).id, id);
-  }
-  leave(other, new Date(0));
-  assert.equal("trashed" in f.tidy()[0], true);
-  assert.equal(existsSync(lease), false);
-  id = other;
-  leave(boot, new Date(), ended);
-  assert.equal(
-    withLease(join(f.repo, ".git"), () => true),
-    true,
-  );
+  withLease(join(f.repo, ".git"), () => {
+    assertKept(f, f.open(), /Repository is busy/);
+  });
 });
 
 test("a move is reported even if ending the lease fails", posix, (t) => {
@@ -580,7 +569,7 @@ test("a move is reported even if ending the lease fails", posix, (t) => {
 test("an unclear process list means not certain", () => {
   const good =
     "    1     0 Ss\n    2    -2 S\n   50  1000 S+\n   60  1000 R<l\n   70  1000 Z\n";
-  assert.deepEqual(processTable(good, 50, 1000), [60]);
+  assert.deepEqual(processTable(good, 50, 1000), [50, 60]);
   for (const extra of [
     "999 1000 Z done\n",
     "999 1000\n",
@@ -594,7 +583,7 @@ test("an unclear process list means not certain", () => {
   assert.equal(processTable(good, 51, 1000), undefined);
   assert.equal(processTable("", 50, 1000), undefined);
   // The main thread ended, but others can still run.
-  assert.deepEqual(processTable("50 1000 S\n70 1000 Zl\n", 50, 1000), [70]);
+  assert.deepEqual(processTable("50 1000 S\n70 1000 Zl\n", 50, 1000), [50, 70]);
 });
 
 test("a process that lsof can't fully read means not certain", () => {
