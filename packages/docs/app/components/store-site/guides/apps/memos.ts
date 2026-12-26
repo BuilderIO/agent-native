@@ -82,7 +82,7 @@ export const memos: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, if you remember a word from the note.** In Memos for Agent-Native, searching for “notebook” brings up matching notes from a stationery shop and highlights the word in each one.",
+            "**Memos is good at finding a short note from a word you remember.** In Agent-Native, matching words stand out in the results, so you can narrow down a list of similar notes at a glance.",
           ],
         },
         {
@@ -106,11 +106,11 @@ export const memos: AppGuide = {
     {
       kind: "story",
       id: "organize-by-tag",
-      heading: "Can one note belong to two groups?",
+      heading: "How well does Memos keep notes organized?",
       blocks: [
         {
           text: [
-            "**Yes. Give it two tags.** The balcony garden checklist in Memos has two ways in. Look under #garden when you’re planning outdoor jobs or #spring when you’re deciding what to do this season.",
+            "**Memos works well when a note belongs in more than one place.** A garden checklist can sit under both the project and the season. You only have one list to keep up to date.",
           ],
         },
         {
@@ -133,7 +133,7 @@ export const memos: AppGuide = {
         },
         {
           text: [
-            "If you already use Apple Notes, you can do this there too. On our Mac, selecting #coast and #packing together narrowed the list to two notes. You can keep your folders as well.",
+            "Apple Notes lets you narrow a search with several tags too. If you also need separate folders for work and home, Apple Notes gives you both.",
           ],
         },
       ],
@@ -145,7 +145,7 @@ export const memos: AppGuide = {
       blocks: [
         {
           text: [
-            "**Use Memos for your own checklist. Keep a shared one in Apple Notes.** If two of you are packing for a trip, you both need to tick things off as you go. Apple Notes lets you keep a photo of your destination right under the list.",
+            "**Keep a shared packing list in Apple Notes.** Memos is fine for your own errands, but a family needs to see what someone else has already packed.",
           ],
         },
         {
@@ -173,7 +173,7 @@ export const memos: AppGuide = {
       blocks: [
         {
           text: [
-            "**If you run Memos yourself, your phone’s browser depends on that computer being on.** When it’s off, the browser can’t reach your notes. Before an update, back up the database and attachments. The export leaves out accounts and settings. Check the upgrade guide, too. One person couldn’t open Memos after skipping a required version.",
+            "**Running Memos yourself means looking after a server and its backups.** Your phone’s browser depends on that computer being on. When it’s off, the browser can’t reach your notes. Before an update, back up the database and attachments. The export leaves out accounts and settings. Check the upgrade guide, too. One person couldn’t open Memos after skipping a required version.",
           ],
         },
         {

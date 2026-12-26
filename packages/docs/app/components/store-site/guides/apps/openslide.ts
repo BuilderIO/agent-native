@@ -94,8 +94,8 @@ export const openslide: AppGuide = {
     {
       kind: "images",
       id: "agent",
-      heading: "Can I ask AI to revise a slide?",
-      body: "**Yes, in the terminal edition.** You can ask for a change in plain language, like making a cover feel warmer. The Agent panel in this earlier version shows Claude Code working on that request. The edition you get in Agent-Native has no agent panel.\n\nOpen Slide’s guide says you can use your Claude Code or Codex login to draft a deck and work through revisions. We haven’t judged the slides it makes. Check that the text fits, especially if the agent has no browser to check the layout.",
+      heading: "How much of the design can I leave to AI?",
+      body: "**The terminal edition can draft a deck, but you still need to check the layout.** You can ask for design changes in ordinary language, such as a warmer look for a cover. The earlier version pictured here shows Claude Code working on that request. The Agent-Native edition has no agent panel.\n\nOpen Slide’s guide says you can use your Claude Code or Codex login to draft a deck and work through revisions. We haven’t judged the slides it makes. Check that the text fits, especially if the agent has no browser to check the layout.",
       images: [
         {
           label: "Open Slide · earlier version",
@@ -120,8 +120,8 @@ export const openslide: AppGuide = {
     {
       kind: "images",
       id: "pin-a-comment",
-      heading: "How do I mark a slide that still needs work?",
-      body: "**Pin a comment to the part you want to change.** In our local build of Open Slide 2.6.0 for Agent-Native, we pinned “Add the meeting point” to the title of a slide about a coast walk. Now we know exactly where to add the address.\n\nIn this edition, you make the change yourself. If you want an agent to work through a batch of comments, use the terminal edition.",
+      heading: "Is Open Slide good for reviewing a deck together?",
+      body: "**It works better for taking turns than for editing together.** In a local build of Open Slide 2.6.0 for Agent-Native, we could pin a reminder about a missing meeting point directly to the slide title. That keeps the request beside the wording that needs work.\n\nThe Agent-Native edition keeps comments on your computer. For a team that needs to work on the same deck at once, Google Slides is a better fit. In Open Slide’s terminal edition, comments can instead give a coding agent a batch of revisions.",
       images: [
         {
           label: "Open Slide 2.6.0 · Agent-Native version",
@@ -138,20 +138,26 @@ export const openslide: AppGuide = {
     {
       kind: "story",
       id: "speaker-notes",
-      heading: "Where can I put a reminder for my talk?",
+      heading: "Is Open Slide a good choice for presenting?",
       blocks: [
         {
           text: [
-            "**Put it in the slide’s speaker notes.** In the sample launch deck, opening Notes under the first slide gives you room to add “Ship Feb 18.” without putting the date on the cover.",
+            "**It suits a talk you give from speaker notes.** A launch date can stay in your notes while the audience sees a clean cover slide. If you’ll send the deck around afterwards, include the date on a slide people can read without you.",
           ],
         },
         {
           text: [
-            "That works for a cue you’ll say aloud. If people need the date when they read the deck on their own, put it on the slide too.",
+            "Rehearse before a video call. One presenter reported that leaving full screen ended the talk and suggested using presenter mode in a window.",
           ],
         },
       ],
       clip: openslideNotes,
+      credit: [
+        {
+          text: "A presenter’s report",
+          href: "https://github.com/open-slide/open-slide/issues/661",
+        },
+      ],
     },
     {
       kind: "story",

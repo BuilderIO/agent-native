@@ -49,7 +49,7 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**XLOOKUP gave the same price in GridCraft’s Mac app and in Excel** on a small price list. SUM, IF and COUNTIF also work. GridCraft’s documentation lists other newer favorites too, including FILTER, UNIQUE and LET. It counts 505 of Excel’s 523 functions as working. The ones left out mostly fetch something from outside the workbook, such as STOCKHISTORY and WEBSERVICE. Python in Excel doesn’t run either.",
+            "**GridCraft handles everyday calculations well.** On a small price list, XLOOKUP gave the same price in GridCraft’s Mac app and in Excel. SUM, IF and COUNTIF also work. GridCraft’s documentation lists other newer favorites too, including FILTER, UNIQUE and LET. It counts 505 of Excel’s 523 functions as working. The ones left out mostly fetch something from outside the workbook, such as STOCKHISTORY and WEBSERVICE. Python in Excel doesn’t run either.",
           ],
         },
         {
@@ -98,7 +98,7 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, for a plain summary. **GridCraft’s Mac app gave us the same sales totals by region and month as Excel, to the dollar.** Setting it up takes more steps. Excel groups dates by month for you. In GridCraft, ticking a date field adds the dates up as if they were amounts, so you have to move it to Columns and choose Group by Months. You do that from the field’s menu, because dragging doesn’t work in this version.",
+            "**GridCraft works well for a simple monthly sales report.** Its Mac app gave us the same totals by region and month as Excel, to the dollar. Excel groups dates by month automatically. GridCraft initially added up the dates as if they were amounts. Grouping them by month takes extra work, and dragging the date field didn’t work in this version.",
           ],
         },
         {
@@ -239,31 +239,11 @@ export const gridcraft: AppGuide = {
     {
       kind: "story",
       id: "compare-and-reshape",
-      heading: "Can you compare two sheets or reshape wide columns?",
+      heading: "Can GridCraft replace Power Query for monthly reports?",
       blocks: [
         {
           text: [
-            "GridCraft has no Power Query, so repeating imports stay in Excel. **For one-off cleanup and review, optional Agent-Native mods can compare two sheets or unpivot monthly columns** into flat rows ready for a PivotTable.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "GridCraft",
-              detail: "Compare sheets mod",
-              src: "/store-preview/mods/gridcraft-compare-sheets.webp",
-              alt: "GridCraft with our Compare sheets mod highlighting 7 changed, 5 added and 5 removed cells against an earlier Q1 Quote sheet",
-              width: 704,
-              height: 440,
-            },
-            {
-              label: "GridCraft",
-              detail: "Unpivot columns mod",
-              src: "/store-preview/mods/gridcraft-unpivot-columns.webp",
-              alt: "GridCraft with our Unpivot columns mod turning wide monthly columns into flat Customer, Region, Month and Revenue rows",
-              width: 720,
-              height: 450,
-            },
+            "**Keep Excel for imports you repeat each month.** GridCraft has no Power Query. For a one-off job, optional Agent-Native mods can compare two sheets or turn monthly columns into rows for a PivotTable.",
           ],
         },
       ],
