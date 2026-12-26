@@ -1,920 +1,704 @@
 {
- "units": {
-  "alt:datagrip:lead": {
-   "h": "a9c094fa8478",
-   "t": "**DataGrip** est gratuit pour une utilisation non commerciale, mais un abonnement s'ajoute si vous n'en avez besoin que pour des requêtes occasionnelles au travail. **DBeaver Community** ou **DbGate Community** pourraient-ils prendre leur place lorsque vous devez modifier une table ou démêler une requête ?"
-  },
-  "alt:datagrip:overview": {
-   "h": "f8c7ee618871",
-   "t": "**Les deux alternatives sont gratuites et peuvent être utilisées dans le cadre d'un travail rémunéré.** DBeaver couvre la plupart des types de bases de données et vous pouvez vérifier le code SQL derrière une modification avant de l'enregistrer. DbGate inclut MongoDB gratuitement et écrit la jointure correspondante à partir des liens de votre table. DataGrip lui-même a besoin d'un abonnement pour le travail rémunéré, et son avantage réside dans le changement de schéma : il répertorie les requêtes touchées par un changement de nom et écrit le script qui met en ligne deux schémas."
-  },
-  "alt:datagrip:orig.intro": {
-   "h": "172a34f1b3ce",
-   "t": "DataGrip est l'éditeur SQL de JetBrains, gratuit pour une utilisation non commerciale et disponible sur abonnement pour un travail payant."
-  },
-  "alt:datagrip:orig.slides[0].alt": {
-   "h": "e69f03441dfc",
-   "t": "DataGrip affichant une requête qui classe les routes aériennes par chiffre d'affaires, avec les résultats ci-dessous."
-  },
-  "alt:datagrip:orig.slides[1].alt": {
-   "h": "988bedd08304",
-   "t": "DataGrip suggère quatre colonnes correspondantes pendant la saisie d'une condition."
-  },
-  "alt:datagrip:orig.slides[2].alt": {
-   "h": "0915f242cc9a",
-   "t": "Un statut de vol est devenu Retardé et mis en surbrillance dans l'éditeur de tableau de DataGrip."
-  },
-  "alt:datagrip:orig.slides[3].alt": {
-   "h": "8948693df838",
-   "t": "Les tableaux d'une base de données de compagnies aériennes et les liens entre eux, dessinés par DataGrip."
-  },
-  "alt:datagrip:orig.slides[4].alt": {
-   "h": "d324fe5ba657",
-   "t": "Un plan de requête affiché sous forme d'arborescence avec des coûts dans DataGrip."
-  },
-  "alt:datagrip:orig.rev.intro": {
-   "h": "01d77ae5ebaa",
-   "t": "**DataGrip est le plus puissant des trois pour les personnes qui écrivent du SQL toute la journée, et plus d'applications que ce dont vous avez besoin pour une recherche occasionnelle.**"
-  },
-  "alt:datagrip:orig.rev.good[0]": {
-   "h": "f4f78cea8957",
-   "t": "**Il suggère des colonnes au fur et à mesure que vous tapez.** Démarrez une condition et DataGrip propose des noms correspondants à partir de vos tables. JetBrains indique qu'il peut également remplir une jointure lorsqu'une clé étrangère connecte les tables."
-  },
-  "alt:datagrip:orig.rev.good[1]": {
-   "h": "aeab4aa06fa4",
-   "t": "**Vous pouvez vérifier un changement de nom avant de le faire.** Le guide de JetBrains montre comment examiner les emplacements qui utilisent un nom de colonne et laisser les références individuelles seules."
-  },
-  "alt:datagrip:orig.rev.good[2]": {
-   "h": "d2bbf1509903",
-   "t": "**Cela vous aide à aligner deux bases de données.** JetBrains montre comment comparer deux schémas, générer un script pour les aligner et comparer les lignes de deux tables."
-  },
-  "alt:datagrip:orig.rev.bad[0]": {
-   "h": "be46c608df1c",
-   "t": "**Cela peut sembler lourd pour une recherche rapide.** Un utilisateur compare le démarrage de DataGrip au démarrage d'une vieille voiture. Un autre attribue les plantages à des problèmes de mémoire."
-  },
-  "alt:datagrip:orig.rev.bad[1]": {
-   "h": "ba531835e2dc",
-   "t": "**Le travail rémunéré nécessite un abonnement.** Un particulier paie $109 pour la première année. DBeaver Community est gratuit pour le même travail."
-  },
-  "alt:datagrip:orig.rev.bad[2]": {
-   "h": "b9d70d6409f5",
-   "t": "**La prise en charge varie selon la base de données.** JetBrains répertorie Firebird et Teradata sous prise en charge de base. Vérifiez l'aide SQL sur laquelle vous comptez avant de déplacer l'une ou l'autre vers DataGrip."
-  },
-  "alt:datagrip:orig.rev.q[0].text": {
-   "h": "29c2c6b51325",
-   "t": "J'ai utilisé tellement d'interfaces graphiques SQL et DataGrip est meilleur que toutes à tous égards."
-  },
-  "alt:datagrip:orig.rev.q[0].source": {
-   "h": "6c28bd25fb65",
-   "t": "Hacker News, 2023"
-  },
-  "alt:datagrip:orig.rev.q[1].text": {
-   "h": "113347075695",
-   "t": "100%… pour tout nouveau projet dans lequel je m'implique, j'utilise DataGrip pour créer une visualisation afin de parcourir rapidement le modèle de données"
-  },
-  "alt:datagrip:orig.rev.q[1].source": {
-   "h": "c129f189b2ed",
-   "t": "Hacker News, 2025"
-  },
-  "alt:datagrip:orig.rev.q[2].text": {
-   "h": "7ca20947c3fd",
-   "t": "J'aime toujours beaucoup DataGrip, mais c'est le dernier de leurs IDE que j'utilise, après avoir été un passionné de Webstorm et d'IntelliJ pendant dix ans."
-  },
-  "alt:datagrip:orig.rev.q[2].source": {
-   "h": "dd17cd69c905",
-   "t": "Hacker News, 2026"
-  },
-  "alt:datagrip:orig.rev.q[3].text": {
-   "h": "db2d0973ea3a",
-   "t": "… cela m'a toujours semblé exagéré (et c'est une application lourde)."
-  },
-  "alt:datagrip:orig.rev.q[3].source": {
-   "h": "c129f189b2ed",
-   "t": "Hacker News, 2025"
-  },
-  "alt:datagrip:orig.rev.q[4].text": {
-   "h": "ee92e5d73a7b",
-   "t": "Le seul que j'utilisais encore était datagrip, au cours des derniers mois, il est devenu insupportablement lent et a commencé à planter à cause de la mémoire."
-  },
-  "alt:datagrip:orig.rev.q[4].source": {
-   "h": "dd17cd69c905",
-   "t": "Hacker News, 2026"
-  },
-  "alt:datagrip:orig.rev.link": {
-   "h": "40a3ecac79f2",
-   "t": "Visitez DataGrip"
-  },
-  "alt:datagrip:orig.rev.qa[0].q": {
-   "h": "6958212fd97a",
-   "t": "La DataGrip gratuite est-elle l'application complète ?"
-  },
-  "alt:datagrip:orig.rev.qa[0].a": {
-   "h": "874ced008872",
-   "t": "**Oui, pour une utilisation non commerciale.** JetBrains propose une licence gratuite pour les projets d'apprentissage et de loisirs qui inclut l'éditeur complet. Il nécessite des statistiques d'utilisation anonymes, que seule une licence payante vous permet de désactiver, et le travail commercial nécessite une licence payante."
-  },
-  "alt:datagrip:orig.rev.qa[0].sources[0]": {
-   "h": "2517ead22635",
-   "t": "Réponses en matière de licences de JetBrains"
-  },
-  "alt:datagrip:orig.rev.qa[0].sources[1]": {
-   "h": "5fbfc6d8fa5a",
-   "t": "JetBrains sur DataGrip gratuit"
-  },
-  "alt:datagrip:orig.rev.qa[1].q": {
-   "h": "b62a2fef8b51",
-   "t": "Dans quelle mesure DataGrip protège-t-il les données en direct ?"
-  },
-  "alt:datagrip:orig.rev.qa[1].a": {
-   "h": "d82a322e1373",
-   "t": "**Raisonnablement, mais ne comptez pas uniquement sur l'application.** Les modifications dans le tableau attendent que vous les soumettiez. JetBrains documente également un paramètre en lecture seule, mais prévient que certaines bases de données peuvent toujours accepter des modifications via SQL. Par conséquent, pour une connexion que vous utilisez uniquement pour rechercher des informations, vérifiez également les autorisations du compte de base de données."
-  },
-  "alt:datagrip:orig.rev.qa[1].sources[0]": {
-   "h": "7ddff3e07b7c",
-   "t": "DataGrip sur l'enregistrement des modifications"
-  },
-  "alt:datagrip:app:dbeaver.intro": {
-   "h": "5d7c59665283",
-   "t": "DBeaver Community est une application de base de données open source que vous pouvez utiliser gratuitement au travail."
-  },
-  "alt:datagrip:app:dbeaver.slides[0].alt": {
-   "h": "2f3552a6d774",
-   "t": "La même requête sur les revenus des compagnies aériennes et ses résultats dans DBeaver."
-  },
-  "alt:datagrip:app:dbeaver.slides[1].alt": {
-   "h": "9fcdf009850a",
-   "t": "La base de données des compagnies aériennes dessinée sous forme de diagramme dans DBeaver."
-  },
-  "alt:datagrip:app:dbeaver.slides[2].alt": {
-   "h": "7fef52dee7ce",
-   "t": "Un statut de vol modifié mis en évidence dans l'éditeur de table de DBeaver."
-  },
-  "alt:datagrip:app:dbeaver.slides[3].alt": {
-   "h": "b2f6be2e463d",
-   "t": "Une fenêtre dans DBeaver affichant le SQL pour une modification en attente."
-  },
-  "alt:datagrip:app:dbeaver.slides[4].alt": {
-   "h": "92b9c0aebd29",
-   "t": "Un plan de requête affiché sous forme d'arborescence avec des coûts dans DBeaver."
-  },
-  "alt:datagrip:app:dbeaver.rev.intro": {
-   "h": "28ea92fd8b81",
-   "t": "**DBeaver Community est ici le choix gratuit le plus large si vous travaillez avec de nombreux types de bases de données, à condition que vous puissiez vivre avec une fenêtre occupée.**"
-  },
-  "alt:datagrip:app:dbeaver.rev.good[0]": {
-   "h": "cb02719a8d03",
-   "t": "**Vous pouvez travailler sur des fichiers avec SQL.** Un utilisateur de DBeaver décrit la connexion à DuckDB pour joindre des fichiers CSV et Excel comme s'il s'agissait de tableaux."
-  },
-  "alt:datagrip:app:dbeaver.rev.good[1]": {
-   "h": "d5c095960e7e",
-   "t": "**Un diagramme vous aide à trouver les bonnes tables.** Suivez les liens des réservations aux billets avant d'écrire une inscription. Vous pouvez voir quelles colonnes les relient."
-  },
-  "alt:datagrip:app:dbeaver.rev.good[2]": {
-   "h": "381e98d7819b",
-   "t": "**Vous pouvez vérifier exactement ce que vous êtes sur le point de modifier.** Modifiez une cellule et prévisualisez le code SQL avant de l'enregistrer. Vérifiez la clause WHERE pour voir quelle ligne DBeaver sera mise à jour."
-  },
-  "alt:datagrip:app:dbeaver.rev.bad[0]": {
-   "h": "00d2e5fda8d4",
-   "t": "**La fenêtre est occupée.** Des barres d'outils entourent l'éditeur et les résultats. Si vous souhaitez uniquement une liste de tableaux, essayez la vue simple, abordée dans les questions ci-dessous."
-  },
-  "alt:datagrip:app:dbeaver.rev.bad[1]": {
-   "h": "3b3849700412",
-   "t": "**Les comparaisons gratuites s'arrêtent à la structure.** La communauté peut répertorier les différences entre les schémas. La comparaison des lignes de deux tableaux entiers prend Enterprise ou Ultimate."
-  },
-  "alt:datagrip:app:dbeaver.rev.bad[2]": {
-   "h": "80d39491d224",
-   "t": "**Un changement de nom laisse le SQL enregistré derrière.** DataGrip répertorie les requêtes qui utilisent une colonne avant de la renommer. Nous n’avons trouvé aucune liste équivalente dans DBeaver."
-  },
-  "alt:datagrip:app:dbeaver.rev.q[0].text": {
-   "h": "2175fe278c1e",
-   "t": "DBeaver peut afficher un diagramme de relations entre les tables. C’est la principale raison pour laquelle je l’ai utilisé."
-  },
-  "alt:datagrip:app:dbeaver.rev.q[0].source": {
-   "h": "dd17cd69c905",
-   "t": "Hacker News, 2026"
-  },
-  "alt:datagrip:app:dbeaver.rev.q[1].text": {
-   "h": "9bcf86b83e30",
-   "t": "Avec une session duckdb dans dbeaver, je peux littéralement sélectionner, projeter et joindre les fichiers sur le disque comme s'il s'agissait de tables. Cela fait gagner beaucoup de temps et de tracas"
-  },
-  "alt:datagrip:app:dbeaver.rev.q[1].source": {
-   "h": "dd17cd69c905",
-   "t": "Hacker News, 2026"
-  },
-  "alt:datagrip:app:dbeaver.rev.q[2].text": {
-   "h": "6bad4233cc9c",
-   "t": "Il possède toutes les fonctionnalités auxquelles vous pouvez penser et est assez bien organisé."
-  },
-  "alt:datagrip:app:dbeaver.rev.q[2].source": {
-   "h": "6c28bd25fb65",
-   "t": "Hacker News, 2023"
-  },
-  "alt:datagrip:app:dbeaver.rev.q[3].text": {
-   "h": "ec525f810602",
-   "t": "…le simple fait d'accéder aux données me fait percer les niveaux 3-4 en profondeur dans un arbre et c'est assez ennuyeux…"
-  },
-  "alt:datagrip:app:dbeaver.rev.q[3].source": {
-   "h": "1a76160646cb",
-   "t": "Hacker News, 2024"
-  },
-  "alt:datagrip:app:dbeaver.rev.q[4].text": {
-   "h": "f11b7d214504",
-   "t": "J'ai utilisé DBeaver pendant quelques années jusqu'à ce que j'en ai assez de lui donner 50% des ressources de ma machine, puis je suis passé à TablePlus et j'en ai été très satisfait."
-  },
-  "alt:datagrip:app:dbeaver.rev.q[4].source": {
-   "h": "e8a31ec03d5c",
-   "t": "Hacker News, 2021"
-  },
-  "alt:datagrip:app:dbeaver.rev.qa[0].q": {
-   "h": "3eef2d0d0858",
-   "t": "Dans quelle mesure le passage de DataGrip à DBeaver est-il facile ?"
-  },
-  "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-   "h": "388b79a61515",
-   "t": "**Facile pour les connexions, tant que vous avez vos mots de passe.** Choisissez Fichier, puis Importer et sélectionnez votre dossier de projet DataGrip. Les mots de passe et les clés SSH ne sont pas visibles, alors gardez-les à portée de main."
-  },
-  "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
-   "h": "3761412b9347",
-   "t": "DBeaver sur l'importation de connexions"
-  },
-  "alt:datagrip:app:dbeaver.rev.qa[1].q": {
-   "h": "e0794c2169fc",
-   "t": "À quelle part des outils de comparaison de DataGrip le DBeaver gratuit correspond-il ?"
-  },
-  "alt:datagrip:app:dbeaver.rev.qa[1].a": {
-   "h": "6ca6049dc86f",
-   "t": "**Uniquement la première étape.** La communauté peut montrer en quoi les tables et les colonnes diffèrent, mais générer un script pour faire correspondre les structures ou comparer les données de deux tables entières nécessite Enterprise ou Ultimate."
-  },
-  "alt:datagrip:app:dbeaver.rev.qa[1].sources[0]": {
-   "h": "4abde20c30db",
-   "t": "Comparaison gratuite de DBeaver"
-  },
-  "alt:datagrip:app:dbeaver.rev.qa[1].sources[1]": {
-   "h": "d78173d154b5",
-   "t": "DBeaver sur la comparaison des bases de données"
-  },
-  "alt:datagrip:app:dbeaver.rev.qa[1].sources[2]": {
-   "h": "c5e07746af33",
-   "t": "DBeaver sur la comparaison des données"
-  },
-  "alt:datagrip:app:dbeaver.rev.qa[2].q": {
-   "h": "1441d50199ba",
-   "t": "Pouvez-vous rendre DBeaver moins encombré ?"
-  },
-  "alt:datagrip:app:dbeaver.rev.qa[2].a": {
-   "h": "f3d0361eb3e4",
-   "t": "**Un peu.** L'affichage simple raccourcit la liste des tableaux pour chaque connexion et vous pouvez masquer les boutons de la barre d'outils."
-  },
-  "alt:datagrip:app:dbeaver.rev.qa[2].sources[0]": {
-   "h": "4bb9047b0474",
-   "t": "Vue simple de DBeaver"
-  },
-  "alt:datagrip:app:dbeaver.rev.qa[2].sources[1]": {
-   "h": "70082b3bd58a",
-   "t": "DBeaver sur les barres d'outils"
-  },
-  "alt:datagrip:app:dbgate.intro": {
-   "h": "550d2a1b3eab",
-   "t": "DbGate Community est une application de base de données open source gratuite pour les bases de données SQL et MongoDB."
-  },
-  "alt:datagrip:app:dbgate.slides[0].alt": {
-   "h": "140c046e9d89",
-   "t": "Routes aériennes classées par chiffre d'affaires dans DbGate, avec la requête au-dessus des résultats."
-  },
-  "alt:datagrip:app:dbgate.slides[1].alt": {
-   "h": "5f7969872ca2",
-   "t": "Un plan de requête sous forme de texte dans DbGate, en exécutant EXPLAIN ANALYZE vous-même."
-  },
-  "alt:datagrip:app:dbgate.slides[1].caption": {
-   "h": "59b7fadcabd2",
-   "t": "DbGate affiche un plan de requête sous forme de texte après avoir exécuté EXPLAIN vous-même. DataGrip et DBeaver le dessinent comme un arbre avec des coûts."
-  },
-  "alt:datagrip:app:dbgate.rev.intro": {
-   "h": "15c69935b21e",
-   "t": "**DbGate est le choix si vous avez besoin de MongoDB gratuitement au travail, mais les comparaisons, les graphiques et son assistant IA coûtent plus cher.**"
-  },
-  "alt:datagrip:app:dbgate.rev.good[0]": {
-   "h": "4c6986cccf8f",
-   "t": "**MongoDB est gratuit.** DbGate répertorie MongoDB, DuckDB et Firebird parmi les bases de données prises en charge par son édition gratuite, où DBeaver conserve MongoDB pour les éditions payantes."
-  },
-  "alt:datagrip:app:dbgate.rev.good[1]": {
-   "h": "2d0791877216",
-   "t": "**Vous pouvez vérifier une modification avant son exécution.** Les modifications suspendues se trouvent dans une liste de modifications et DbGate prévisualise le script SQL avant de l'enregistrer."
-  },
-  "alt:datagrip:app:dbgate.rev.good[2]": {
-   "h": "8ec8ced38583",
-   "t": "**Il écrit la jointure pour vous.** Insert SQL Join remplit les colonnes correspondantes de la clé étrangère entre vos tables."
-  },
-  "alt:datagrip:app:dbgate.rev.bad[0]": {
-   "h": "e9cc4ba7bc23",
-   "t": "**La comparaison de bases de données nécessite Premium.** L'outil de comparaison de DbGate a été déplacé vers son édition Premium payante, donc la vérification de deux bases de données l'une par rapport à l'autre coûte plus cher."
-  },
-  "alt:datagrip:app:dbgate.rev.bad[1]": {
-   "h": "a99ab7185767",
-   "t": "**Il n'y a pas de vue en plan propre.** Exécutez EXPLAIN vous-même et lisez le résultat sous forme de texte, comme le montre l'image. Pour lire un plan de requête sous forme d'arborescence avec des coûts, utilisez DataGrip ou DBeaver."
-  },
-  "alt:datagrip:app:dbgate.rev.bad[2]": {
-   "h": "aac688b1b8f0",
-   "t": "**Renommer ne met pas à jour votre code SQL enregistré.** Nous n'avons trouvé aucun moyen de mettre à jour les requêtes enregistrées qui utilisent l'ancien nom de colonne."
-  },
-  "alt:datagrip:app:dbgate.rev.qa[0].q": {
-   "h": "52d7ae7f7714",
-   "t": "Qu’est-ce que DbGate gratuit laisse de côté ?"
-  },
-  "alt:datagrip:app:dbgate.rev.qa[0].a": {
-   "h": "a7342ba552af",
-   "t": "**Plusieurs outils sur lesquels les utilisateurs de DataGrip s'appuient.** DbGate Community est GPL-3.0 et gratuit pour tout usage, mais son créateur a déplacé l'outil de comparaison, le concepteur de requêtes visuelles et les graphiques vers Premium, qui ajoute également l'assistant IA."
-  },
-  "alt:datagrip:app:dbgate.rev.qa[0].sources[0]": {
-   "h": "449f726d13cd",
-   "t": "README de DbGate"
-  },
-  "alt:datagrip:app:dbgate.rev.qa[0].sources[1]": {
-   "h": "6d500c76fa6a",
-   "t": "Téléchargements de la communauté DbGate"
-  },
-  "alt:datagrip:app:dbgate.rev.qa[0].sources[2]": {
-   "h": "66bb6fd5f699",
-   "t": "Journal des modifications de DbGate"
-  },
-  "alt:datagrip:app:dbgate.rev.qa[0].sources[3]": {
-   "h": "e2efed59d048",
-   "t": "Le composant graphique de DbGate"
-  },
-  "alt:datagrip:app:dbgate.rev.qa[1].q": {
-   "h": "d9c2a143921d",
-   "t": "Quelles bases de données sont couvertes par DbGate gratuit ?"
-  },
-  "alt:datagrip:app:dbgate.rev.qa[1].a": {
-   "h": "73e0f606f505",
-   "t": "**La plupart des plus courants, MongoDB inclus.** Son créateur répertorie PostgreSQL, MySQL, MariaDB, CockroachDB, SQL Server, Oracle, SQLite, DuckDB, Firebird, ClickHouse, Cassandra, MongoDB et Redis. Amazon Redshift et quelques autres ont besoin de Premium."
-  },
-  "alt:datagrip:app:dbgate.rev.qa[1].sources[0]": {
-   "h": "64f8ae24630c",
-   "t": "Bases de données prises en charge par DbGate"
-  },
-  "alt:datagrip:app:dbgate.rev.qa[2].q": {
-   "h": "1c3f647d6392",
-   "t": "Un agent de codage peut-il utiliser ma base de données via DbGate ?"
-  },
-  "alt:datagrip:app:dbgate.rev.qa[2].a": {
-   "h": "7688b98f94d3",
-   "t": "**Oui, mais uniquement à lire dans l'édition gratuite.** MCP est un moyen courant de connecter un agent IA à d'autres applications, et dans DbGate gratuit, l'agent peut consulter vos données mais pas les modifier. Le laisser apporter des modifications nécessite Team Premium."
-  },
-  "alt:datagrip:app:dbgate.rev.qa[2].sources[0]": {
-   "h": "66bb6fd5f699",
-   "t": "Journal des modifications de DbGate"
-  },
-  "alt:datagrip:out:dbgate.action": {
-   "h": "612c712d4639",
-   "t": "Visitez DbGate"
-  },
-  "alt:datagrip:compat.heading": {
-   "h": "ea9324300675",
-   "t": "DBeaver ou DbGate peuvent-ils ouvrir mon travail DataGrip ?"
-  },
-  "alt:datagrip:compat.body": {
-   "h": "4f6737caab9d",
-   "t": "**Après un changement de nom, recherchez votre SQL enregistré.** DataGrip répertorie les requêtes qui utilisent une colonne avant de la renommer. Nous n'avons trouvé aucune liste de ce type dans DBeaver ou DbGate."
-  },
-  "alt:datagrip:compat.evidence": {
-   "h": "e5783224508d",
-   "t": "Comment DBeaver importe les connexions"
-  },
-  "alt:datagrip:compat.table.takeaway": {
-   "h": "c9cd6bcd6a51",
-   "t": "Vos données restent dans votre base de données ; quels changements concernent la gestion de la connexion et quelles fonctionnalités de comparaison sont gratuites."
-  },
-  "alt:datagrip:compat.table.col[0]": {
-   "h": "946497bec32e",
-   "t": "Connexions et fichiers SQL"
-  },
-  "alt:datagrip:compat.table.col[1]": {
-   "h": "8eac3975ebf0",
-   "t": "Comparaison des schémas et des données"
-  },
-  "alt:datagrip:compat.table.col[2]": {
-   "h": "7ef84dcd839c",
-   "t": "À quoi s'attendre"
-  },
-  "alt:datagrip:compat.table.row[0].c[0]": {
-   "h": "0e570ca6fabe",
-   "t": "Source"
-  },
-  "alt:datagrip:compat.table.row[0].c[1]": {
-   "h": "932eaee7b77a",
-   "t": "Comparer et écrire un script"
-  },
-  "alt:datagrip:compat.table.row[0].c[2]": {
-   "h": "a656ef49f18a",
-   "t": "Répertorie les requêtes touchées par un changement de nom avant de renommer et écrit le script qui met en ligne deux schémas. Abonnement pour travail rémunéré."
-  },
-  "alt:datagrip:compat.table.row[1].c[0]": {
-   "h": "f306840407b9",
-   "t": "Les deux ouverts"
-  },
-  "alt:datagrip:compat.table.row[1].c[1]": {
-   "h": "f3e7615e2f8e",
-   "t": "Structure répertoriée gratuitement"
-  },
-  "alt:datagrip:compat.table.row[1].c[2]": {
-   "h": "024fd47be0c3",
-   "t": "Importez le dossier du projet DataGrip (Fichier, puis Importer) ; les mots de passe et les clés SSH sont fournis séparément. Le script correspondant et la comparaison des données de table entière nécessitent Enterprise ou Ultimate."
-  },
-  "alt:datagrip:compat.table.row[2].c[0]": {
-   "h": "8c3e12edb678",
-   "t": "Fichiers SQL ouverts ; connexions inconnues"
-  },
-  "alt:datagrip:compat.table.row[2].c[1]": {
-   "h": "8f19e9cb65d3",
-   "t": "Comparer est Premium"
-  },
-  "alt:datagrip:compat.table.row[2].c[2]": {
-   "h": "ab3c65b66ab1",
-   "t": "Nous n'avons pas vérifié si DbGate peut importer des connexions DataGrip. Ayez à portée de main les adresses de vos serveurs, vos noms d’utilisateur et vos mots de passe."
-  },
-  "alt:datagrip:cred[0].text": {
-   "h": "3385fdfd54b6",
-   "t": "Image DbGate : DbGate affiche un plan de requête sous forme de texte après avoir exécuté EXPLAIN vous-même. DataGrip et DBeaver le dessinent comme un arbre avec des coûts."
-  },
-  "orig:datagrip:plans": {
-   "h": "7857affc0efc",
-   "t": "DataGrip est **gratuit pour une utilisation non commerciale**. Pour les œuvres commerciales, un abonnement individuel coûte $109 la première année, $87 la seconde et $65 un an après, ou $10.90 par mois. JetBrains a annoncé de nouveaux prix à partir de 1 février 2027. Prix ​​vérifiés en décembre 2026."
-  },
-  "orig:datagrip:guideLink": {
-   "h": "2a2e35c569ee",
-   "t": "Comparez les alternatives DataGrip"
-  },
-  "orig:datagrip:win.alt": {
-   "h": "a2cc1bf54d36",
-   "t": "Une requête classant les routes aériennes par chiffre d'affaires dans DataGrip, avec ses résultats ci-dessous"
-  },
-  "orig:datagrip:slides[0].alt": {
-   "h": "988bedd08304",
-   "t": "DataGrip suggère quatre colonnes correspondantes pendant la saisie d'une condition."
-  },
-  "orig:datagrip:slides[1].alt": {
-   "h": "0915f242cc9a",
-   "t": "Un statut de vol est devenu Retardé et mis en surbrillance dans l'éditeur de tableau de DataGrip."
-  },
-  "orig:datagrip:slides[2].alt": {
-   "h": "8948693df838",
-   "t": "Les tableaux d'une base de données de compagnies aériennes et les liens entre eux, dessinés par DataGrip."
-  },
-  "orig:datagrip:slides[3].alt": {
-   "h": "d324fe5ba657",
-   "t": "Un plan de requête affiché sous forme d'arborescence avec des coûts dans DataGrip."
-  },
-  "orig:datagrip:ch[0].fit": {
-   "h": "ccb0de48650e",
-   "t": "pour une vue simple de votre requête et des lignes qu'elle renvoie"
-  },
-  "orig:datagrip:ch[1].fit": {
-   "h": "a02ffa75ab4b",
-   "t": "pour une image de la façon dont PostgreSQL exécute une requête"
-  },
-  "orig:datagrip:ch[2].fit": {
-   "h": "5a9b8e653fc9",
-   "t": "pour modifier les tables MySQL, si vous êtes à l'aise pour enregistrer une modification lorsque vous passez à la ligne suivante"
-  },
-  "orig:datagrip:perf.summary": {
-   "h": "d92dfbd07c60",
-   "t": "Sur PostgreSQL, DBeaver a économisé environ 16 secondes en exportant deux millions de lignes au format CSV. DataGrip a économisé environ des 19 secondes en chargeant les 50,000 lignes pour la navigation."
-  },
-  "orig:datagrip:perf.scope": {
-   "h": "43021d06ddcf",
-   "t": "Quatre tâches, cinq tours chacune sur un Mac."
-  },
-  "orig:datagrip:perf.method": {
-   "h": "31dc2503f59b",
-   "t": "24 décembre 2026 · Nous avons chronométré quatre tâches sur la même base de données PostgreSQL 16.4 : exécuter une jointure, charger les 50,000 lignes, exporter les 2,000,000 lignes au format CSV et lister les 5,000 tables. Nous n’avons pas pris le temps de démarrer les applications, de saisir des requêtes, de modifier des données ou d’autres bases de données. DataGrip 2026.3.2 et DBeaver 26.3.1 fonctionnaient sur un MacBook Pro avec M2 Pro, 16 GB, macOS 26.5.2. Cinq tours, à tour de rôle pour commencer. Chaque temps s'étend de notre clic ou appui sur une touche jusqu'à ce que le résultat soit à l'écran, et pour l'exportation jusqu'à ce que le fichier soit complet."
-  },
-  "orig:datagrip:perf.limits": {
-   "h": "abac97792b47",
-   "t": "DataGrip a d'abord chargé les 500 lignes dans la jointure et DBeaver jusqu'à 50,000. Pour le travail de ligne 50,000, les deux ont été définis sur 50,000. Lister 5,000 tables inclut la connexion à la base de données, dans les deux applications. Le choix des options d'exportation et la saisie du nom de fichier ne figurent pas dans les temps. Cela a laissé de côté environ 8 secondes par exportation dans DataGrip et environ 14 dans DBeaver, y compris nos propres contrôles. L'exportation se termine lorsque le fichier est terminé, et non lorsque l'application affiche son message. La taille des deux fichiers diffère d'environ 3%, car DataGrip écrit les temps avec six décimales et DBeaver avec trois. Les deux avaient les bonnes 2,000,000 lignes. Le plugin IA fourni par DataGrip a été désactivé. Après trois tours, l'exportation la plus lente de DBeaver était 17% (1.0 secondes) au-dessus de sa plus rapide. Au-delà de 15% et de 0.25 secondes, notre règle demande deux tours supplémentaires. Les cinq comptent. Nous avons ordonné les deux tours supplémentaires après avoir vu les temps des trois premiers tours. La règle elle-même a été écrite avant le tour 1. Entre les tours 3 et 4, nous avons lancé un autre test de base de données sur le même Mac. Deux tours précédents se sont arrêtés en raison d'un défaut dans notre propre kit de test. Nous avons abandonné les deux tours pour les deux applications sans regarder leurs temps. Un élément masquait une petite partie des résultats de DBeaver dans nos images de contrôle. Les lecteurs d'images acceptaient toujours toutes les 40 images. Nous n'avons vérifié qu'une seule fois au cours d'une étape."
-  },
-  "orig:datagrip:perf.evidence": {
-   "h": "de8f07005af5",
-   "t": "Voir tous les chronométrages"
-  },
-  "orig:datagrip:perf.short[883847275f48]": {
-   "h": "883847275f48",
-   "t": "Exécuter une jointure"
-  },
-  "orig:datagrip:perf.short[a3a0b2397fe2]": {
-   "h": "a3a0b2397fe2",
-   "t": "Charger les 50,000 lignes"
-  },
-  "orig:datagrip:perf.short[73194761249a]": {
-   "h": "73194761249a",
-   "t": "Exporter au format CSV"
-  },
-  "orig:datagrip:perf.short[5731ce858107]": {
-   "h": "5731ce858107",
-   "t": "Liste des 5,000 tables"
-  },
-  "orig:datagrip:st:everyday-query.heading": {
-   "h": "fc574aa632e5",
-   "t": "À quoi ressemble une journée de travail dans chaque application ?"
-  },
-  "orig:datagrip:st:everyday-query.body": {
-   "h": "8d2b850cbbb0",
-   "t": "**Vous pouvez garder les tables, le SQL et le résultat en vue ensemble.** Sur un Mac, DataGrip et DBeaver Community placent tous deux la requête au-dessus des lignes qu'elle renvoie. Beekeeper Studio laisse plus d’espace autour d’eux. L'exemple HeidiSQL utilise une copie MySQL plus petite et classe les itinéraires par vols plutôt que par revenus."
-  },
-  "orig:datagrip:st:everyday-query.img[0].alt": {
-   "h": "db0cd099ef40",
-   "t": "Routes aériennes classées par chiffre d'affaires dans DataGrip"
-  },
-  "orig:datagrip:st:everyday-query.img[1].alt": {
-   "h": "fac8731ed34e",
-   "t": "Liaisons aériennes classées par chiffre d’affaires dans DBeaver"
-  },
-  "orig:datagrip:st:everyday-query.img[2].alt": {
-   "h": "6d293cbc06de",
-   "t": "Liaisons aériennes classées par chiffre d'affaires dans Beekeeper Studio"
-  },
-  "orig:datagrip:st:everyday-query.img[3].alt": {
-   "h": "aba7bc54dea5",
-   "t": "Routes aériennes classées par chiffre d'affaires dans DbGate"
-  },
-  "orig:datagrip:st:everyday-query.img[4].alt": {
-   "h": "32f951960b82",
-   "t": "Routes aériennes classées par chiffre d'affaires dans pgAdmin"
-  },
-  "orig:datagrip:st:everyday-query.img[5].alt": {
-   "h": "5e183cf8b5b9",
-   "t": "Routes aériennes classées par nombre de vols dans HeidiSQL"
-  },
-  "orig:datagrip:st:everyday-query.credit[0]": {
-   "h": "a1e0bccdacd7",
-   "t": "La compagnie aérienne est la base de données de démonstration Airlines par "
-  },
-  "orig:datagrip:st:everyday-query.credit[1]": {
-   "h": "e1f83fe3a8d2",
-   "t": "Postgres Professional"
-  },
-  "orig:datagrip:st:everyday-query.credit[2]": {
-   "h": "f435a0332168",
-   "t": ", utilisé sous licence MIT. Ses passagers sont inventés."
-  },
-  "orig:datagrip:st:fixing-data.heading": {
-   "h": "4e6aeb2bd1dc",
-   "t": "Puis-je réparer les données sans rien casser ?"
-  },
-  "orig:datagrip:st:fixing-data.body": {
-   "h": "8c21128996af",
-   "t": "**DataGrip et DBeaver Community vous donnent la possibilité d'attraper un bordereau.** Modifiez un statut de vol dans le tableau et la modification reste en surbrillance jusqu'à ce que vous la soumettiez ou l'enregistriez. Beekeeper Studio, DbGate et pgAdmin détiennent également des modifications. Dans HeidiSQL, passer à une autre ligne enregistre la modification."
-  },
-  "orig:datagrip:st:fixing-data.img[0].alt": {
-   "h": "73eef96b2a08",
-   "t": "Un vol modifié en attente d'être soumis dans DataGrip"
-  },
-  "orig:datagrip:st:fixing-data.img[1].alt": {
-   "h": "74fb9bfdf4a9",
-   "t": "Un vol modifié en attente d'être enregistré dans DBeaver"
-  },
-  "orig:datagrip:st:fixing-data.img[2].alt": {
-   "h": "d5959b35e7aa",
-   "t": "Un vol modifié en attente de postuler dans Beekeeper Studio"
-  },
-  "orig:datagrip:st:fixing-data.img[3].alt": {
-   "h": "266fa515699f",
-   "t": "Un vol modifié en attente d'être enregistré dans DbGate"
-  },
-  "orig:datagrip:st:fixing-data.img[4].alt": {
-   "h": "9f0e48519187",
-   "t": "Un vol modifié en attente d'être enregistré dans pgAdmin"
-  },
-  "orig:datagrip:st:fixing-data.img[5].alt": {
-   "h": "29b6fd6fedf1",
-   "t": "Un vol modifié dans HeidiSQL, juste avant de passer à la ligne suivante, l'enregistre"
-  },
-  "orig:datagrip:st:fixing-data.credit[0]": {
-   "h": "a1e0bccdacd7",
-   "t": "La compagnie aérienne est la base de données de démonstration Airlines par "
-  },
-  "orig:datagrip:st:fixing-data.credit[1]": {
-   "h": "e1f83fe3a8d2",
-   "t": "Postgres Professional"
-  },
-  "orig:datagrip:st:fixing-data.credit[2]": {
-   "h": "f435a0332168",
-   "t": ", utilisé sous licence MIT. Ses passagers sont inventés."
-  },
-  "orig:datagrip:st:database-diagram.heading": {
-   "h": "fee1b9b48b11",
-   "t": "Puis-je voir comment ma base de données s’articule ?"
-  },
-  "orig:datagrip:st:database-diagram.body": {
-   "h": "057b5d03b979",
-   "t": "**Commencez avec un diagramme lorsque vous héritez d'une base de données.** DataGrip, DBeaver Community, DbGate et pgAdmin tracent des lignes entre les tables associées. Les fenêtres gratuites Beekeeper Studio et HeidiSQL ci-dessous affichent à la place les colonnes d'une seule table."
-  },
-  "orig:datagrip:st:database-diagram.img[0].alt": {
-   "h": "118194652ce7",
-   "t": "La base de données des compagnies aériennes sous forme de diagramme dans DataGrip"
-  },
-  "orig:datagrip:st:database-diagram.img[1].alt": {
-   "h": "dd2bd06c7553",
-   "t": "La base de données des compagnies aériennes sous forme de diagramme dans DBeaver"
-  },
-  "orig:datagrip:st:database-diagram.img[2].alt": {
-   "h": "f66a8d998288",
-   "t": "La base de données des compagnies aériennes sous forme de diagramme dans DbGate"
-  },
-  "orig:datagrip:st:database-diagram.img[3].alt": {
-   "h": "77fa644435fa",
-   "t": "La base de données des compagnies aériennes sous forme de diagramme dans pgAdmin"
-  },
-  "orig:datagrip:st:database-diagram.img[4].alt": {
-   "h": "1a067fd3ee95",
-   "t": "Les colonnes d'une table répertoriée dans Beekeeper Studio"
-  },
-  "orig:datagrip:st:database-diagram.img[5].alt": {
-   "h": "6e8e27889c43",
-   "t": "La table des vols ouverte dans l'éditeur de tables de HeidiSQL"
-  },
-  "orig:datagrip:st:database-diagram.credit[0]": {
-   "h": "a1e0bccdacd7",
-   "t": "La compagnie aérienne est la base de données de démonstration Airlines par "
-  },
-  "orig:datagrip:st:database-diagram.credit[1]": {
-   "h": "e1f83fe3a8d2",
-   "t": "Postgres Professional"
-  },
-  "orig:datagrip:st:database-diagram.credit[2]": {
-   "h": "f435a0332168",
-   "t": ", utilisé sous licence MIT. Ses passagers sont inventés."
-  },
-  "orig:datagrip:st:slow-query.heading": {
-   "h": "c843b92f96ee",
-   "t": "Puis-je savoir pourquoi une requête est lente ?"
-  },
-  "orig:datagrip:st:slow-query.body": {
-   "h": "2f8dcd18efa0",
-   "t": "**DataGrip et DBeaver Community affichent un plan de requête sous forme d'arborescence.** Les estimations à côté de chaque étape vous aident à décider où enquêter. pgAdmin dessine un diagramme, tandis que DbGate et Beekeeper Studio affichent le plan sous forme de texte. Les requêtes diffèrent, utilisez donc ces images pour comparer les vues, pas les coûts."
-  },
-  "orig:datagrip:st:slow-query.img[0].alt": {
-   "h": "60bb04c54825",
-   "t": "Un plan de requête sous forme d'arborescence dans DataGrip"
-  },
-  "orig:datagrip:st:slow-query.img[1].alt": {
-   "h": "859044ef03ba",
-   "t": "Un plan de requête sous forme d'arborescence dans DBeaver"
-  },
-  "orig:datagrip:st:slow-query.img[2].alt": {
-   "h": "f8961fc7df79",
-   "t": "Un plan de requête dessiné sous forme d'étapes connectées dans pgAdmin"
-  },
-  "orig:datagrip:st:slow-query.img[3].alt": {
-   "h": "8eee56f02578",
-   "t": "Un plan de requête sous forme de texte dans DbGate"
-  },
-  "orig:datagrip:st:slow-query.img[4].alt": {
-   "h": "ce3b4309f0f8",
-   "t": "Un plan de requête sous forme de texte dans Beekeeper Studio"
-  },
-  "orig:datagrip:st:slow-query.credit[0]": {
-   "h": "a1e0bccdacd7",
-   "t": "La compagnie aérienne est la base de données de démonstration Airlines par "
-  },
-  "orig:datagrip:st:slow-query.credit[1]": {
-   "h": "e1f83fe3a8d2",
-   "t": "Postgres Professional"
-  },
-  "orig:datagrip:st:slow-query.credit[2]": {
-   "h": "f435a0332168",
-   "t": ", utilisé sous licence MIT. Ses passagers sont inventés."
-  },
-  "cmp:datagrip:takeaway": {
-   "h": "683c7cf8068c",
-   "t": "**Passez à DBeaver** si vous utilisez plusieurs types de bases de données au travail et souhaitez une application gratuite.\n\n**Passez à DbGate** si MongoDB au travail est le vide laissé par DBeaver.\n\n**Restez avec DataGrip** si vous écrivez du SQL complexe pendant la majeure partie de la journée. Son achèvement, son renommage sécurisé et ses comparaisons sont les éléments que les applications gratuites ne correspondent pas. Restez aussi si vous ne l'utilisez que pour des projets personnels, où il est déjà gratuit."
-  },
-  "cmp:datagrip:method": {
-   "h": "4a2958369d36",
-   "t": "Chaque fonctionnalité disponible uniquement dans une édition payante de DBeaver rapporte un demi-point à DBeaver Community."
-  },
-  "cmp:datagrip:row:browse-tables.note": {
-   "h": "1d9351da7011",
-   "t": "Dans DBeaver et DbGate, vous pouvez ouvrir une table, faire défiler ses lignes, les trier et les filtrer sans écrire de SQL. Dans DataGrip, les flèches dans un en-tête de colonne trient la colonne (cliquer sur le nom ne fait que la sélectionner) et le menu Filtrer par d'une cellule filtre l'ensemble du tableau sans taper SQL. L'icône de filtre dans l'en-tête recherche uniquement les lignes déjà chargées. Dans notre exemple, cela signifiait uniquement les 500 lignes."
-  },
-  "cmp:datagrip:row:completion.note": {
-   "h": "9700da55cf19",
-   "t": "DataGrip et DBeaver suggèrent tous deux des tables, des colonnes et des mots-clés. L'éditeur de DbGate complète les noms des tables et des colonnes au fur et à mesure que vous tapez."
-  },
-  "cmp:datagrip:row:pending-edits.note": {
-   "h": "ecd886bec672",
-   "t": "Une cellule modifiée attend dans DataGrip et DBeaver, et les deux peuvent vous montrer le SQL en premier. DbGate conserve les modifications de table dans une liste de modifications jusqu'à ce que vous les enregistriez."
-  },
-  "cmp:datagrip:row:manual-commit.note": {
-   "h": "df8ef6901690",
-   "t": "DataGrip et DBeaver ont tous deux un mode manuel qui maintient les modifications ouvertes jusqu'à ce que vous les validiez ou les annuliez. L'éditeur de requêtes de DbGate dispose des commandes de transaction Begin, Commit et Rollback."
-  },
-  "cmp:datagrip:row:protect-production.note": {
-   "h": "111019cb86ec",
-   "t": "DataGrip et DBeaver peuvent tous deux établir une connexion en lecture seule. DBeaver peut également demander avant chaque changement. DbGate peut marquer une connexion en lecture seule."
-  },
-  "cmp:datagrip:row:common-databases.note": {
-   "h": "7beb9756973a",
-   "t": "DataGrip et DBeaver se connectent tous deux aux six. DBeaver le fait gratuitement. DbGate répertorie les six, et aucun d'entre eux n'a besoin de Premium."
-  },
-  "cmp:datagrip:row:import-csv.note": {
-   "h": "b0d8034c4a9e",
-   "t": "DataGrip et DBeaver chargent tous deux un CSV dans une table. DbGate importe également des fichiers CSV."
-  },
-  "cmp:datagrip:row:export-text.note": {
-   "h": "403f9f92a660",
-   "t": "DataGrip et DBeaver exportent tous deux une table ou un résultat de requête. DbGate exporte également CSV et JSON."
-  },
-  "cmp:datagrip:row:safe-rename.note": {
-   "h": "e869ec24fbee",
-   "t": "DataGrip met à jour les lieux qui utilisent l'ancien nom et vous montre d'abord la liste. DBeaver n'a pas de solution pour renommer un alias dans un script enregistré ; c'est toujours une demande ouverte. DbGate peut renommer une colonne, mais nous n'avons trouvé aucun moyen de mettre à jour les requêtes enregistrées qui utilisent l'ancien nom."
-  },
-  "cmp:datagrip:row:join-completion.note": {
-   "h": "0f36ab16e589",
-   "t": "DataGrip et DBeaver peuvent tous deux écrire les colonnes correspondantes d'une jointure à partir des liens entre vos tables. Insert SQL Join de DbGate écrit la clause ON à partir de la clé étrangère entre vos tables."
-  },
-  "cmp:datagrip:row:diagrams.note": {
-   "h": "b2c72851cfac",
-   "t": "DataGrip et DBeaver dessinent tous deux vos tables et les liens entre elles, et tous deux peuvent exporter l'image. DbGate dessine un diagramme ER de vos tables et de leurs liens."
-  },
-  "cmp:datagrip:row:query-plans.note": {
-   "h": "58103de66dea",
-   "t": "DataGrip et DBeaver affichent tous deux un arbre avec les coûts, et DataGrip peut également dessiner un diagramme. La version gratuite de DBeaver laisse de côté les plans pour certaines bases de données, notamment SQL Server et ClickHouse. DbGate n'a pas de vue en plan intégrée. Exécutez EXPLAIN vous-même et lisez le résultat sous forme de texte, comme le montre l'image."
-  },
-  "cmp:datagrip:row:compare-data.note": {
-   "h": "15fedfecfca7",
-   "t": "La comparaison de tables entières nécessite DBeaver Enterprise ou Ultimate. Pour DBeaver gratuit, le mod Compare results couvre deux résultats ouverts, en utilisant uniquement les lignes déjà chargées. La comparaison de tables entières nécessite DbGate Premium."
-  },
-  "cmp:datagrip:row:compare-structure.note": {
-   "h": "dced3b368214",
-   "t": "DataGrip et DBeaver répertorient tous deux les différences. DataGrip écrit également le script qui les fait correspondre, que DBeaver conserve pour Enterprise et Ultimate. L'outil de comparaison de bases de données de DbGate fait partie de Premium, donc DbGate gratuit n'a pas de comparaison de structure."
-  },
-  "cmp:datagrip:row:result-charts.note": {
-   "h": "7b9fcf34d65d",
-   "t": "Les graphiques de DBeaver pour les résultats des requêtes commencent par son édition Lite payante. Les graphiques de DbGate font partie de son édition Premium payante."
-  },
-  "cmp:datagrip:row:export-excel.note": {
-   "h": "09f0eeecc642",
-   "t": "DataGrip et DBeaver enregistrent tous deux un tableau ou un résultat de requête sous forme de fichier Excel, et DBeaver le fait gratuitement. DbGate exporte également des fichiers Excel."
-  },
-  "cmp:datagrip:row:copy-tables.note": {
-   "h": "7d1870464ee5",
-   "t": "DataGrip et DBeaver peuvent tous deux copier entre deux connexions. La copie directe entre les connexions est le déployeur de données payant de DbGate. Copies DbGate gratuites en exportant depuis une base de données et en important vers l'autre."
-  },
-  "cmp:datagrip:row:ssh.note": {
-   "h": "27e5b91fb723",
-   "t": "DataGrip et DBeaver atteignent tous deux une base de données privée via un tunnel SSH. DbGate se connecte également via un tunnel SSH."
-  },
-  "cmp:datagrip:row:backups.note": {
-   "h": "886657dcf454",
-   "t": "DataGrip couvre PostgreSQL et MySQL, en utilisant leurs propres outils de sauvegarde. DBeaver possède sa propre liste de bases de données prises en charge. DbGate possède son propre écran de sauvegarde pour vos bases de données. Le choix de tables individuelles à sauvegarder fait partie de Premium."
-  },
-  "cmp:datagrip:row:git.note": {
-   "h": "379fef0f61fb",
-   "t": "La version gratuite de DBeaver a besoin d'une extension pour Git. DataGrip l'a intégré. DbGate n'a pas de Git intégré. Vos fichiers SQL enregistrés sont des fichiers simples, vous pouvez donc les conserver vous-même dans un dossier Git."
-  },
-  "cmp:datagrip:row:visual-query-builder.note": {
-   "h": "121ab5db9b45",
-   "t": "C'est une demande de longue date pour DataGrip. DBeaver en a un dans les éditions Lite et supérieures. Le concepteur de requêtes visuelles de DbGate fait partie de Premium."
-  },
-  "cmp:datagrip:row:plugins.note": {
-   "h": "24e01c73478a",
-   "t": "DataGrip et DBeaver acceptent tous deux les plug-ins. DBeaver vient du monde Eclipse. Les plug-ins de DbGate ajoutent des pilotes de base de données, des formats de fichiers et des exportations."
-  },
-  "cmp:datagrip:row:scheduled-tasks.note": {
-   "h": "2624758f5478",
-   "t": "DataGrip n'a pas de planificateur intégré pour une requête. DBeaver conserve son planificateur pour Enterprise et Ultimate. DbGate planifie vos propres scripts depuis son serveur, avec une ligne cron en haut du script."
-  },
-  "cmp:datagrip:row:ai-chat.note": {
-   "h": "166c2636f1e7",
-   "t": "L'assistant de DataGrip est un plug-in qui nécessite un plan JetBrains AI, votre propre clé AI ou un modèle sur votre ordinateur. Le chat gratuit de DBeaver fonctionne avec OpenAI, GitHub Copilot ou un modèle sur votre ordinateur via Ollama. L'assistant IA de DbGate fait partie de Premium."
-  },
-  "cmp:datagrip:row:coding-agents.note": {
-   "h": "cd3406768350",
-   "t": "DataGrip peut laisser un agent tel que Claude Code travailler dessus. La version gratuite de DBeaver le fait via DataDam, un service en ligne auquel vous vous connectez. Le faire sur votre propre ordinateur est une fonctionnalité payante. Le serveur MCP de la version gratuite de DbGate est en lecture seule. La modification des données via un agent nécessite le serveur Team Premium avancé."
-  },
-  "cmp:datagrip:row:mongodb.note": {
-   "h": "eef024698b7d",
-   "t": "DBeaver se connecte à MongoDB dans les éditions Lite et supérieures. DbGate inclut MongoDB dans son édition gratuite."
-  },
-  "cmp:datagrip:row:less-common-databases.note": {
-   "h": "fb20beeb9aa5",
-   "t": "DataGrip se connecte aux deux avec un support de base. La version gratuite de DBeaver répertorie les deux. DbGate répertorie Firebird, mais pas Teradata."
-  },
-  "cmp:datagrip:row:postgres-debugger.note": {
-   "h": "fd38a975cf4a",
-   "t": "DataGrip n'a pas de débogueur PostgreSQL. La version gratuite de DBeaver a besoin d’une extension, et votre serveur en a également besoin. Nous n'avons trouvé aucun débogueur PostgreSQL dans DbGate."
-  },
-  "cmp:datagrip:fb[0].love": {
-   "h": "3975a7898cde",
-   "t": "**Un changement bienvenu.** Une personne est passée de DBeaver à DataGrip et « ne pourrait pas être plus heureuse »."
-  },
-  "cmp:datagrip:fb[0].miss": {
-   "h": "d4cf3a9d87af",
-   "t": "**Un démarrage plus rapide.** Une personne déteste ouvrir DataGrip et le compare au démarrage d'une voiture à manivelle."
-  },
-  "cmp:datagrip:fb[0].q[0].text": {
-   "h": "737f51d6d168",
-   "t": "Je suis passé de DBeaver à DataGrip et je ne pourrais pas être plus heureux."
-  },
-  "cmp:datagrip:fb[0].q[0].source": {
-   "h": "dd17cd69c905",
-   "t": "Hacker News, 2026"
-  },
-  "cmp:datagrip:fb[0].q[1].text": {
-   "h": "b7618a3cdc4e",
-   "t": "Mais je déteste absolument ouvrir DataGrip, c'est comme si vous essayiez de démarrer une voiture à manivelle à partir des 40."
-  },
-  "cmp:datagrip:fb[0].q[1].source": {
-   "h": "dd17cd69c905",
-   "t": "Hacker News, 2026"
-  },
-  "cmp:datagrip:fb[1].love": {
-   "h": "55295985fec4",
-   "t": "**Les gens aiment cette application gratuite qui ouvre la base de données qui leur est fournie.** Plusieurs font l'éloge de ses diagrammes, et quelques-uns aiment la façon dont elle protège les données en direct."
-  },
-  "cmp:datagrip:fb[1].miss": {
-   "h": "17b344128cba",
-   "t": "**DBeaver peut sembler encombré.** Les gens se plaignent des popups et du trop grand nombre de clics. Une personne le trouve daté."
-  },
-  "cmp:datagrip:fb[1].q[0].text": {
-   "h": "015f05e9dd2e",
-   "t": "Sur un projet avec très peu de documentation, il était extrêmement agréable de le pointer vers la base de données de staging et de pouvoir visualiser les relations entre les différentes entités."
-  },
-  "cmp:datagrip:fb[1].q[0].source": {
-   "h": "1a76160646cb",
-   "t": "Hacker News, 2024"
-  },
-  "cmp:datagrip:fb[1].q[1].text": {
-   "h": "df3b1d3690c0",
-   "t": "J'ai en quelque sorte arrêté de faire des erreurs irrécupérables."
-  },
-  "cmp:datagrip:fb[1].q[1].source": {
-   "h": "6c28bd25fb65",
-   "t": "Hacker News, 2023"
-  },
-  "cmp:datagrip:fb[1].q[2].text": {
-   "h": "7a5c9de539f1",
-   "t": "Il faut un million de clics pour faire des choses de base"
-  },
-  "cmp:datagrip:fb[1].q[2].source": {
-   "h": "6c28bd25fb65",
-   "t": "Hacker News, 2023"
-  },
-  "cmp:datagrip:fb[1].q[3].text": {
-   "h": "227c20f09665",
-   "t": "Je ne peux absolument pas arrêter toutes les fenêtres contextuelles frustrantes."
-  },
-  "cmp:datagrip:fb[1].q[3].source": {
-   "h": "c129f189b2ed",
-   "t": "Hacker News, 2025"
-  },
-  "cmp:datagrip:trial.summary": {
-   "h": "d92dfbd07c60",
-   "t": "Sur PostgreSQL, DBeaver a économisé environ 16 secondes en exportant deux millions de lignes au format CSV. DataGrip a économisé environ des 19 secondes en chargeant les 50,000 lignes pour la navigation."
-  },
-  "cmp:datagrip:trial.method": {
-   "h": "c2bfb1d13724",
-   "t": "24 décembre 2026 · Nous avons chronométré quatre tâches sur la même base de données PostgreSQL 16.4 : exécuter une jointure, charger les 50,000 lignes, exporter les 2,000,000 lignes au format CSV et lister les 5,000 tables. Nous n’avons pas pris le temps de démarrer les applications, de saisir des requêtes, de modifier des données ou d’autres bases de données. DataGrip 2026.3.2 et DBeaver 26.3.1 fonctionnaient sur un MacBook Pro avec M2 Pro, 16 GB, macOS 26.5.2. Cinq tours, à tour de rôle pour commencer. Chaque temps s'étend de notre clic ou appui sur une touche jusqu'à ce que le résultat soit à l'écran, et pour l'exportation jusqu'à ce que le fichier soit complet. DataGrip a d'abord chargé les 500 lignes dans la jointure et DBeaver jusqu'à 50,000. Pour le travail de ligne 50,000, les deux ont été définis sur 50,000. La liste des 5,000 tables inclut la connexion à la base de données, dans les deux applications. Le choix des options d'exportation et la saisie du nom de fichier ne figurent pas dans les temps. Cela a laissé de côté environ 8 secondes par exportation dans DataGrip et environ 14 dans DBeaver, y compris nos propres contrôles. L'exportation se termine lorsque le fichier est terminé, et non lorsque l'application affiche son message. La taille des deux fichiers diffère d'environ 3%, car DataGrip écrit les temps avec six décimales et DBeaver avec trois. Les deux avaient les bonnes 2,000,000 lignes. Le plugin IA fourni par DataGrip a été désactivé. Après trois tours, l'exportation la plus lente de DBeaver était 17% (1.0 secondes) au-dessus de sa plus rapide. Au-delà de 15% et de 0.25 secondes, notre règle demande deux tours supplémentaires. Les cinq comptent. Nous avons ordonné les deux tours supplémentaires après avoir vu les temps des trois premiers tours. La règle elle-même a été écrite avant le tour 1. Entre les tours 3 et 4, nous avons effectué un autre test de base de données sur le même Mac. Deux tours précédents se sont arrêtés en raison d'un défaut dans notre propre kit de test. Nous avons abandonné les deux tours pour les deux applications sans regarder leurs temps. Un élément dans nos images de contrôle masquait une petite partie des résultats de DBeaver. Les lecteurs d'images acceptaient toujours toutes les 40 images. Nous n'avons vérifié qu'une seule fois au cours d'une étape."
-  },
-  "cmp:datagrip:add[0].summary": {
-   "h": "fa201cb563e9",
-   "t": "DbGate a terminé les quatre tâches PostgreSQL plus tôt que DataGrip. La plus grande différence s'est produite lors de l'exportation de deux millions de lignes, où DbGate a économisé environ 13 secondes."
-  },
-  "cmp:datagrip:add[0].method": {
-   "h": "1ecf5765c3f7",
-   "t": "24 décembre 2026 · Nous avons chronométré quatre tâches sur la même base de données PostgreSQL 16.4 : exécuter une jointure, charger les 50,000 lignes, exporter les 2,000,000 lignes au format CSV et lister les 5,000 tables. Nous n’avons pas pris le temps de démarrer les applications, de saisir des requêtes, de modifier des données ou d’autres bases de données. DataGrip 2026.3.2 et DbGate Community 7.4.0 fonctionnaient sur un MacBook Pro avec M2 Pro, 16 GB, macOS 26.5.2. Trois tours, à tour de rôle pour commencer. Chaque temps s'étend de notre clic ou appui sur une touche jusqu'à ce que le résultat soit à l'écran, et pour l'exportation jusqu'à ce que le fichier soit complet. La note de DataGrip provient de notre test avec DBeaver. Nous avons réexécuté DataGrip ici uniquement pour le comparer avec DbGate. DataGrip a d'abord chargé les 500 lignes dans la jointure. La barre d'état de DbGate indiquait 2,880. La liste des tables inclut la connexion à la base de données, dans les deux applications. DataGrip a répertorié les 5,000 tables d'un schéma et DbGate toutes les 5,006 tables de la base de données. DbGate affiche les prénoms pendant le chargement. Nous avons chronométré les deux jusqu'à ce que la liste soit complète. Le choix des options d'exportation et la saisie du nom de fichier ne figurent pas dans les temps. Cela a laissé de côté environ 8 secondes par exportation dans DataGrip et environ 4 dans DbGate, y compris nos propres contrôles. L'exportation se termine lorsque le fichier est terminé, et non lorsque l'application affiche son message. Le fichier de DataGrip était environ 7% plus grand. Les deux avaient les bonnes 2,000,000 lignes. DbGate demande avant de charger toutes les lignes. Nous avons coché « Ne plus demander » une fois avant le test, tout comme nous avons défini DataGrip sur les 50,000 lignes. Le plugin IA fourni par DataGrip, ainsi que les mises à jour et les statistiques d'utilisation de DbGate, ont été désactivés. Notre minuterie ignore les différences de couleur d'un niveau par rapport au 255. Environ une seconde après son dernier changement visible, l'image de DbGate se décale d'un niveau à la fin de deux tâches, les 50,000 lignes et la liste des tableaux. Compter ce dernier quart de travail ajouterait environ une seconde à chacun. DbGate conserverait son A et disposerait toujours du temps le plus court dans les quatre tâches. Avant le décompte des tours, nous avons lancé une première pratique, car notre lecteur d'images a pris les premiers noms de tables de DbGate pour la liste finale. Nous avons rendu la question plus claire pour les deux applications et répété la pratique. Nous n'avons vérifié qu'une seule fois au cours d'une étape."
-  },
-  "gr:alternatives/datagrip:DBeaver:Compatibility.s": {
-   "h": "82b2f67a1c1f",
-   "t": "Tous les trois se connectent à la base de données que vous possédez déjà. Nous n’avons pas testé la qualité des connexions, requêtes et paramètres enregistrés."
-  },
-  "gr:alternatives/datagrip:DBeaver:Compatibility.st": {
-   "h": "51e3a01219f2",
-   "t": "Non testé"
-  },
-  "gr:alternatives/datagrip:DataGrip:Compatibility.s": {
-   "h": "82b2f67a1c1f",
-   "t": "Tous les trois se connectent à la base de données que vous possédez déjà. Nous n’avons pas testé la qualité des connexions, requêtes et paramètres enregistrés."
-  },
-  "gr:alternatives/datagrip:DataGrip:Compatibility.st": {
-   "h": "51e3a01219f2",
-   "t": "Non testé"
-  },
-  "gr:alternatives/datagrip:DbGate:Compatibility.s": {
-   "h": "82b2f67a1c1f",
-   "t": "Tous les trois se connectent à la base de données que vous possédez déjà. Nous n’avons pas testé la qualité des connexions, requêtes et paramètres enregistrés."
-  },
-  "gr:alternatives/datagrip:DbGate:Compatibility.st": {
-   "h": "51e3a01219f2",
-   "t": "Non testé"
-  },
-  "gr:alternatives/datagrip:DbGate:User feedback.s": {
-   "h": "7440e7dc8f18",
-   "t": "Nous n’avons pas vérifié les opinions de première main de 40 nécessaires pour évaluer les commentaires des utilisateurs sur DbGate."
-  },
-  "gr:alternatives/datagrip:DbGate:User feedback.st": {
-   "h": "a1854e1350e4",
-   "t": "Trop peu d'avis"
+  "units": {
+    "alt:datagrip:lead": {
+      "h": "08289ab5f89d",
+      "t": "**DBeaver Community et DbGate Community vous permettent d’interroger gratuitement des bases de données dans le cadre de votre travail.** DataGrip nécessite un abonnement pour les usages professionnels payants, mais il peut afficher les requêtes affectées par un renommage et écrire un script pour harmoniser deux schémas."
+    },
+    "alt:datagrip:overview": {
+      "h": "402a820c396f",
+      "t": "DBeaver prend en charge le plus grand nombre de bases de données et affiche le SQL correspondant à une modification avant que vous l’enregistriez. DbGate inclut MongoDB gratuitement et crée une jointure à partir des liens entre les tables."
+    },
+    "alt:datagrip:orig.intro": {
+      "h": "172a34f1b3ce",
+      "t": "DataGrip est l'éditeur SQL de JetBrains, gratuit pour une utilisation non commerciale et disponible sur abonnement pour un travail payant."
+    },
+    "alt:datagrip:orig.slides[0].alt": {
+      "h": "e69f03441dfc",
+      "t": "DataGrip affichant une requête qui classe les routes aériennes par chiffre d'affaires, avec les résultats ci-dessous."
+    },
+    "alt:datagrip:orig.slides[1].alt": {
+      "h": "988bedd08304",
+      "t": "DataGrip suggère quatre colonnes correspondantes pendant la saisie d'une condition."
+    },
+    "alt:datagrip:orig.slides[2].alt": {
+      "h": "0915f242cc9a",
+      "t": "Un statut de vol est devenu Retardé et mis en surbrillance dans l'éditeur de tableau de DataGrip."
+    },
+    "alt:datagrip:orig.slides[3].alt": {
+      "h": "8948693df838",
+      "t": "Les tableaux d'une base de données de compagnies aériennes et les liens entre eux, dessinés par DataGrip."
+    },
+    "alt:datagrip:orig.slides[4].alt": {
+      "h": "d324fe5ba657",
+      "t": "Un plan de requête affiché sous forme d'arborescence avec des coûts dans DataGrip."
+    },
+    "alt:datagrip:orig.rev.intro": {
+      "h": "01d77ae5ebaa",
+      "t": "**DataGrip est le plus puissant des trois pour les personnes qui écrivent du SQL toute la journée, et plus d'applications que ce dont vous avez besoin pour une recherche occasionnelle.**"
+    },
+    "alt:datagrip:orig.rev.good[0]": {
+      "h": "f4f78cea8957",
+      "t": "**Il suggère des colonnes au fur et à mesure que vous tapez.** Démarrez une condition et DataGrip propose des noms correspondants à partir de vos tables. JetBrains indique qu'il peut également remplir une jointure lorsqu'une clé étrangère connecte les tables."
+    },
+    "alt:datagrip:orig.rev.good[1]": {
+      "h": "aeab4aa06fa4",
+      "t": "**Vous pouvez vérifier un changement de nom avant de le faire.** Le guide de JetBrains montre comment examiner les emplacements qui utilisent un nom de colonne et laisser les références individuelles seules."
+    },
+    "alt:datagrip:orig.rev.good[2]": {
+      "h": "d2bbf1509903",
+      "t": "**Cela vous aide à aligner deux bases de données.** JetBrains montre comment comparer deux schémas, générer un script pour les aligner et comparer les lignes de deux tables."
+    },
+    "alt:datagrip:orig.rev.bad[0]": {
+      "h": "be46c608df1c",
+      "t": "**Cela peut sembler lourd pour une recherche rapide.** Un utilisateur compare le démarrage de DataGrip au démarrage d'une vieille voiture. Un autre attribue les plantages à des problèmes de mémoire."
+    },
+    "alt:datagrip:orig.rev.bad[1]": {
+      "h": "ba531835e2dc",
+      "t": "**Le travail rémunéré nécessite un abonnement.** Un particulier paie $109 pour la première année. DBeaver Community est gratuit pour le même travail."
+    },
+    "alt:datagrip:orig.rev.bad[2]": {
+      "h": "b9d70d6409f5",
+      "t": "**La prise en charge varie selon la base de données.** JetBrains répertorie Firebird et Teradata sous prise en charge de base. Vérifiez l'aide SQL sur laquelle vous comptez avant de déplacer l'une ou l'autre vers DataGrip."
+    },
+    "alt:datagrip:orig.rev.q[0].text": {
+      "h": "29c2c6b51325",
+      "t": "J'ai utilisé tellement d'interfaces graphiques SQL et DataGrip est meilleur que toutes à tous égards."
+    },
+    "alt:datagrip:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:datagrip:orig.rev.q[1].text": {
+      "h": "113347075695",
+      "t": "100%… pour tout nouveau projet dans lequel je m'implique, j'utilise DataGrip pour créer une visualisation afin de parcourir rapidement le modèle de données"
+    },
+    "alt:datagrip:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:datagrip:orig.rev.q[2].text": {
+      "h": "7ca20947c3fd",
+      "t": "J'aime toujours beaucoup DataGrip, mais c'est le dernier de leurs IDE que j'utilise, après avoir été un passionné de Webstorm et d'IntelliJ pendant dix ans."
+    },
+    "alt:datagrip:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:datagrip:orig.rev.q[3].text": {
+      "h": "db2d0973ea3a",
+      "t": "… cela m'a toujours semblé exagéré (et c'est une application lourde)."
+    },
+    "alt:datagrip:orig.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:datagrip:orig.rev.q[4].text": {
+      "h": "ee92e5d73a7b",
+      "t": "Le seul que j'utilisais encore était datagrip, au cours des derniers mois, il est devenu insupportablement lent et a commencé à planter à cause de la mémoire."
+    },
+    "alt:datagrip:orig.rev.q[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:datagrip:orig.rev.link": {
+      "h": "40a3ecac79f2",
+      "t": "Visitez DataGrip"
+    },
+    "alt:datagrip:orig.rev.qa[0].q": {
+      "h": "6958212fd97a",
+      "t": "La DataGrip gratuite est-elle l'application complète ?"
+    },
+    "alt:datagrip:orig.rev.qa[0].a": {
+      "h": "874ced008872",
+      "t": "**Oui, pour une utilisation non commerciale.** JetBrains propose une licence gratuite pour les projets d'apprentissage et de loisirs qui inclut l'éditeur complet. Il nécessite des statistiques d'utilisation anonymes, que seule une licence payante vous permet de désactiver, et le travail commercial nécessite une licence payante."
+    },
+    "alt:datagrip:orig.rev.qa[0].sources[0]": {
+      "h": "2517ead22635",
+      "t": "Réponses en matière de licences de JetBrains"
+    },
+    "alt:datagrip:orig.rev.qa[0].sources[1]": {
+      "h": "5fbfc6d8fa5a",
+      "t": "JetBrains sur DataGrip gratuit"
+    },
+    "alt:datagrip:orig.rev.qa[1].q": {
+      "h": "b62a2fef8b51",
+      "t": "Dans quelle mesure DataGrip protège-t-il les données en direct ?"
+    },
+    "alt:datagrip:orig.rev.qa[1].a": {
+      "h": "d82a322e1373",
+      "t": "**Raisonnablement, mais ne comptez pas uniquement sur l'application.** Les modifications dans le tableau attendent que vous les soumettiez. JetBrains documente également un paramètre en lecture seule, mais prévient que certaines bases de données peuvent toujours accepter des modifications via SQL. Par conséquent, pour une connexion que vous utilisez uniquement pour rechercher des informations, vérifiez également les autorisations du compte de base de données."
+    },
+    "alt:datagrip:orig.rev.qa[1].sources[0]": {
+      "h": "7ddff3e07b7c",
+      "t": "DataGrip sur l'enregistrement des modifications"
+    },
+    "alt:datagrip:app:dbeaver.intro": {
+      "h": "5d7c59665283",
+      "t": "DBeaver Community est une application de base de données open source que vous pouvez utiliser gratuitement au travail."
+    },
+    "alt:datagrip:app:dbeaver.slides[0].alt": {
+      "h": "2f3552a6d774",
+      "t": "La même requête sur les revenus des compagnies aériennes et ses résultats dans DBeaver."
+    },
+    "alt:datagrip:app:dbeaver.slides[1].alt": {
+      "h": "9fcdf009850a",
+      "t": "La base de données des compagnies aériennes dessinée sous forme de diagramme dans DBeaver."
+    },
+    "alt:datagrip:app:dbeaver.slides[2].alt": {
+      "h": "7fef52dee7ce",
+      "t": "Un statut de vol modifié mis en évidence dans l'éditeur de table de DBeaver."
+    },
+    "alt:datagrip:app:dbeaver.slides[3].alt": {
+      "h": "b2f6be2e463d",
+      "t": "Une fenêtre dans DBeaver affichant le SQL pour une modification en attente."
+    },
+    "alt:datagrip:app:dbeaver.slides[4].alt": {
+      "h": "92b9c0aebd29",
+      "t": "Un plan de requête affiché sous forme d'arborescence avec des coûts dans DBeaver."
+    },
+    "alt:datagrip:app:dbeaver.slides[5].alt": {
+      "h": "303db7330aa7",
+      "t": "Un tableau de ferries fictif dans DBeaver. Une requête ne conserve que les lignes où la colonne bikes_left contient 3 ou plus. Une deuxième requête affiche de nouveau tous les ferries."
+    },
+    "alt:datagrip:app:dbeaver.slides[5].clip.alt": {
+      "h": "303db7330aa7",
+      "t": "Un tableau de ferries fictif dans DBeaver. Une requête ne conserve que les lignes où la colonne bikes_left contient 3 ou plus. Une deuxième requête affiche de nouveau tous les ferries."
+    },
+    "alt:datagrip:app:dbeaver.rev.intro": {
+      "h": "28ea92fd8b81",
+      "t": "**DBeaver Community est ici le choix gratuit le plus large si vous travaillez avec de nombreux types de bases de données, à condition que vous puissiez vivre avec une fenêtre occupée.**"
+    },
+    "alt:datagrip:app:dbeaver.rev.good[0]": {
+      "h": "cb02719a8d03",
+      "t": "**Vous pouvez travailler sur des fichiers avec SQL.** Un utilisateur de DBeaver décrit la connexion à DuckDB pour joindre des fichiers CSV et Excel comme s'il s'agissait de tableaux."
+    },
+    "alt:datagrip:app:dbeaver.rev.good[1]": {
+      "h": "d5c095960e7e",
+      "t": "**Un diagramme vous aide à trouver les bonnes tables.** Suivez les liens des réservations aux billets avant d'écrire une inscription. Vous pouvez voir quelles colonnes les relient."
+    },
+    "alt:datagrip:app:dbeaver.rev.good[2]": {
+      "h": "381e98d7819b",
+      "t": "**Vous pouvez vérifier exactement ce que vous êtes sur le point de modifier.** Modifiez une cellule et prévisualisez le code SQL avant de l'enregistrer. Vérifiez la clause WHERE pour voir quelle ligne DBeaver sera mise à jour."
+    },
+    "alt:datagrip:app:dbeaver.rev.bad[0]": {
+      "h": "00d2e5fda8d4",
+      "t": "**La fenêtre est occupée.** Des barres d'outils entourent l'éditeur et les résultats. Si vous souhaitez uniquement une liste de tableaux, essayez la vue simple, abordée dans les questions ci-dessous."
+    },
+    "alt:datagrip:app:dbeaver.rev.bad[1]": {
+      "h": "3b3849700412",
+      "t": "**Les comparaisons gratuites s'arrêtent à la structure.** La communauté peut répertorier les différences entre les schémas. La comparaison des lignes de deux tableaux entiers prend Enterprise ou Ultimate."
+    },
+    "alt:datagrip:app:dbeaver.rev.bad[2]": {
+      "h": "80d39491d224",
+      "t": "**Un changement de nom laisse le SQL enregistré derrière.** DataGrip répertorie les requêtes qui utilisent une colonne avant de la renommer. Nous n’avons trouvé aucune liste équivalente dans DBeaver."
+    },
+    "alt:datagrip:app:dbeaver.rev.q[0].text": {
+      "h": "2175fe278c1e",
+      "t": "DBeaver peut afficher un diagramme de relations entre les tables. C’est la principale raison pour laquelle je l’ai utilisé."
+    },
+    "alt:datagrip:app:dbeaver.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:datagrip:app:dbeaver.rev.q[1].text": {
+      "h": "9bcf86b83e30",
+      "t": "Avec une session duckdb dans dbeaver, je peux littéralement sélectionner, projeter et joindre les fichiers sur le disque comme s'il s'agissait de tables. Cela fait gagner beaucoup de temps et de tracas"
+    },
+    "alt:datagrip:app:dbeaver.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:datagrip:app:dbeaver.rev.q[2].text": {
+      "h": "6bad4233cc9c",
+      "t": "Il possède toutes les fonctionnalités auxquelles vous pouvez penser et est assez bien organisé."
+    },
+    "alt:datagrip:app:dbeaver.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:datagrip:app:dbeaver.rev.q[3].text": {
+      "h": "ec525f810602",
+      "t": "…le simple fait d'accéder aux données me fait percer les niveaux 3-4 en profondeur dans un arbre et c'est assez ennuyeux…"
+    },
+    "alt:datagrip:app:dbeaver.rev.q[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:datagrip:app:dbeaver.rev.q[4].text": {
+      "h": "f11b7d214504",
+      "t": "J'ai utilisé DBeaver pendant quelques années jusqu'à ce que j'en ai assez de lui donner 50% des ressources de ma machine, puis je suis passé à TablePlus et j'en ai été très satisfait."
+    },
+    "alt:datagrip:app:dbeaver.rev.q[4].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[0].q": {
+      "h": "3eef2d0d0858",
+      "t": "Dans quelle mesure le passage de DataGrip à DBeaver est-il facile ?"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[0].a": {
+      "h": "388b79a61515",
+      "t": "**Facile pour les connexions, tant que vous avez vos mots de passe.** Choisissez Fichier, puis Importer et sélectionnez votre dossier de projet DataGrip. Les mots de passe et les clés SSH ne sont pas visibles, alors gardez-les à portée de main."
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
+      "h": "3761412b9347",
+      "t": "DBeaver sur l'importation de connexions"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[1].q": {
+      "h": "e0794c2169fc",
+      "t": "À quelle part des outils de comparaison de DataGrip le DBeaver gratuit correspond-il ?"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[1].a": {
+      "h": "6ca6049dc86f",
+      "t": "**Uniquement la première étape.** La communauté peut montrer en quoi les tables et les colonnes diffèrent, mais générer un script pour faire correspondre les structures ou comparer les données de deux tables entières nécessite Enterprise ou Ultimate."
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[1].sources[0]": {
+      "h": "4abde20c30db",
+      "t": "Comparaison gratuite de DBeaver"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[1].sources[1]": {
+      "h": "d78173d154b5",
+      "t": "DBeaver sur la comparaison des bases de données"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[1].sources[2]": {
+      "h": "c5e07746af33",
+      "t": "DBeaver sur la comparaison des données"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[2].q": {
+      "h": "1441d50199ba",
+      "t": "Pouvez-vous rendre DBeaver moins encombré ?"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[2].a": {
+      "h": "f3d0361eb3e4",
+      "t": "**Un peu.** L'affichage simple raccourcit la liste des tableaux pour chaque connexion et vous pouvez masquer les boutons de la barre d'outils."
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[2].sources[0]": {
+      "h": "4bb9047b0474",
+      "t": "Vue simple de DBeaver"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[2].sources[1]": {
+      "h": "70082b3bd58a",
+      "t": "DBeaver sur les barres d'outils"
+    },
+    "alt:datagrip:app:dbgate.intro": {
+      "h": "550d2a1b3eab",
+      "t": "DbGate Community est une application de base de données open source gratuite pour les bases de données SQL et MongoDB."
+    },
+    "alt:datagrip:app:dbgate.slides[0].alt": {
+      "h": "140c046e9d89",
+      "t": "Routes aériennes classées par chiffre d'affaires dans DbGate, avec la requête au-dessus des résultats."
+    },
+    "alt:datagrip:app:dbgate.slides[1].alt": {
+      "h": "5f7969872ca2",
+      "t": "Un plan de requête sous forme de texte dans DbGate, en exécutant EXPLAIN ANALYZE vous-même."
+    },
+    "alt:datagrip:app:dbgate.rev.intro": {
+      "h": "15c69935b21e",
+      "t": "**DbGate est le choix si vous avez besoin de MongoDB gratuitement au travail, mais les comparaisons, les graphiques et son assistant IA coûtent plus cher.**"
+    },
+    "alt:datagrip:app:dbgate.rev.good[0]": {
+      "h": "4c6986cccf8f",
+      "t": "**MongoDB est gratuit.** DbGate répertorie MongoDB, DuckDB et Firebird parmi les bases de données prises en charge par son édition gratuite, où DBeaver conserve MongoDB pour les éditions payantes."
+    },
+    "alt:datagrip:app:dbgate.rev.good[1]": {
+      "h": "2d0791877216",
+      "t": "**Vous pouvez vérifier une modification avant son exécution.** Les modifications suspendues se trouvent dans une liste de modifications et DbGate prévisualise le script SQL avant de l'enregistrer."
+    },
+    "alt:datagrip:app:dbgate.rev.good[2]": {
+      "h": "8ec8ced38583",
+      "t": "**Il écrit la jointure pour vous.** Insert SQL Join remplit les colonnes correspondantes de la clé étrangère entre vos tables."
+    },
+    "alt:datagrip:app:dbgate.rev.bad[0]": {
+      "h": "e9cc4ba7bc23",
+      "t": "**La comparaison de bases de données nécessite Premium.** L'outil de comparaison de DbGate a été déplacé vers son édition Premium payante, donc la vérification de deux bases de données l'une par rapport à l'autre coûte plus cher."
+    },
+    "alt:datagrip:app:dbgate.rev.bad[1]": {
+      "h": "a99ab7185767",
+      "t": "**Il n'y a pas de vue en plan propre.** Exécutez EXPLAIN vous-même et lisez le résultat sous forme de texte, comme le montre l'image. Pour lire un plan de requête sous forme d'arborescence avec des coûts, utilisez DataGrip ou DBeaver."
+    },
+    "alt:datagrip:app:dbgate.rev.bad[2]": {
+      "h": "aac688b1b8f0",
+      "t": "**Renommer ne met pas à jour votre code SQL enregistré.** Nous n'avons trouvé aucun moyen de mettre à jour les requêtes enregistrées qui utilisent l'ancien nom de colonne."
+    },
+    "alt:datagrip:app:dbgate.rev.qa[0].q": {
+      "h": "52d7ae7f7714",
+      "t": "Qu’est-ce que DbGate gratuit laisse de côté ?"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[0].a": {
+      "h": "a7342ba552af",
+      "t": "**Plusieurs outils sur lesquels les utilisateurs de DataGrip s'appuient.** DbGate Community est GPL-3.0 et gratuit pour tout usage, mais son créateur a déplacé l'outil de comparaison, le concepteur de requêtes visuelles et les graphiques vers Premium, qui ajoute également l'assistant IA."
+    },
+    "alt:datagrip:app:dbgate.rev.qa[0].sources[0]": {
+      "h": "449f726d13cd",
+      "t": "README de DbGate"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[0].sources[1]": {
+      "h": "6d500c76fa6a",
+      "t": "Téléchargements de la communauté DbGate"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[0].sources[2]": {
+      "h": "66bb6fd5f699",
+      "t": "Journal des modifications de DbGate"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[0].sources[3]": {
+      "h": "e2efed59d048",
+      "t": "Le composant graphique de DbGate"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[1].q": {
+      "h": "d9c2a143921d",
+      "t": "Quelles bases de données sont couvertes par DbGate gratuit ?"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[1].a": {
+      "h": "73e0f606f505",
+      "t": "**La plupart des plus courants, MongoDB inclus.** Son créateur répertorie PostgreSQL, MySQL, MariaDB, CockroachDB, SQL Server, Oracle, SQLite, DuckDB, Firebird, ClickHouse, Cassandra, MongoDB et Redis. Amazon Redshift et quelques autres ont besoin de Premium."
+    },
+    "alt:datagrip:app:dbgate.rev.qa[1].sources[0]": {
+      "h": "64f8ae24630c",
+      "t": "Bases de données prises en charge par DbGate"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[2].q": {
+      "h": "1c3f647d6392",
+      "t": "Un agent de codage peut-il utiliser ma base de données via DbGate ?"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[2].a": {
+      "h": "7688b98f94d3",
+      "t": "**Oui, mais uniquement à lire dans l'édition gratuite.** MCP est un moyen courant de connecter un agent IA à d'autres applications, et dans DbGate gratuit, l'agent peut consulter vos données mais pas les modifier. Le laisser apporter des modifications nécessite Team Premium."
+    },
+    "alt:datagrip:app:dbgate.rev.qa[2].sources[0]": {
+      "h": "66bb6fd5f699",
+      "t": "Journal des modifications de DbGate"
+    },
+    "alt:datagrip:out:dbgate.action": {
+      "h": "612c712d4639",
+      "t": "Visitez DbGate"
+    },
+    "alt:datagrip:compat.heading": {
+      "h": "ea9324300675",
+      "t": "DBeaver ou DbGate peuvent-ils ouvrir mon travail DataGrip ?"
+    },
+    "alt:datagrip:compat.body": {
+      "h": "4f6737caab9d",
+      "t": "**Après un changement de nom, recherchez votre SQL enregistré.** DataGrip répertorie les requêtes qui utilisent une colonne avant de la renommer. Nous n'avons trouvé aucune liste de ce type dans DBeaver ou DbGate."
+    },
+    "alt:datagrip:compat.evidence": {
+      "h": "e5783224508d",
+      "t": "Comment DBeaver importe les connexions"
+    },
+    "alt:datagrip:compat.table.takeaway": {
+      "h": "c9cd6bcd6a51",
+      "t": "Vos données restent dans votre base de données ; quels changements concernent la gestion de la connexion et quelles fonctionnalités de comparaison sont gratuites."
+    },
+    "alt:datagrip:compat.table.col[0]": {
+      "h": "946497bec32e",
+      "t": "Connexions et fichiers SQL"
+    },
+    "alt:datagrip:compat.table.col[1]": {
+      "h": "8eac3975ebf0",
+      "t": "Comparaison des schémas et des données"
+    },
+    "alt:datagrip:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi s'attendre"
+    },
+    "alt:datagrip:compat.table.row[0].c[0]": {
+      "h": "0e570ca6fabe",
+      "t": "Source"
+    },
+    "alt:datagrip:compat.table.row[0].c[1]": {
+      "h": "932eaee7b77a",
+      "t": "Comparer et écrire un script"
+    },
+    "alt:datagrip:compat.table.row[0].c[2]": {
+      "h": "a656ef49f18a",
+      "t": "Répertorie les requêtes touchées par un changement de nom avant de renommer et écrit le script qui met en ligne deux schémas. Abonnement pour travail rémunéré."
+    },
+    "alt:datagrip:compat.table.row[1].c[0]": {
+      "h": "f306840407b9",
+      "t": "Les deux ouverts"
+    },
+    "alt:datagrip:compat.table.row[1].c[1]": {
+      "h": "f3e7615e2f8e",
+      "t": "Structure répertoriée gratuitement"
+    },
+    "alt:datagrip:compat.table.row[1].c[2]": {
+      "h": "024fd47be0c3",
+      "t": "Importez le dossier du projet DataGrip (Fichier, puis Importer) ; les mots de passe et les clés SSH sont fournis séparément. Le script correspondant et la comparaison des données de table entière nécessitent Enterprise ou Ultimate."
+    },
+    "alt:datagrip:compat.table.row[2].c[0]": {
+      "h": "8c3e12edb678",
+      "t": "Fichiers SQL ouverts ; connexions inconnues"
+    },
+    "alt:datagrip:compat.table.row[2].c[1]": {
+      "h": "8f19e9cb65d3",
+      "t": "Comparer est Premium"
+    },
+    "alt:datagrip:compat.table.row[2].c[2]": {
+      "h": "ab3c65b66ab1",
+      "t": "Nous n'avons pas vérifié si DbGate peut importer des connexions DataGrip. Ayez à portée de main les adresses de vos serveurs, vos noms d’utilisateur et vos mots de passe."
+    },
+    "cmp:datagrip:takeaway": {
+      "h": "683c7cf8068c",
+      "t": "**Passez à DBeaver** si vous utilisez plusieurs types de bases de données au travail et souhaitez une application gratuite.\n\n**Passez à DbGate** si MongoDB au travail est le vide laissé par DBeaver.\n\n**Restez avec DataGrip** si vous écrivez du SQL complexe pendant la majeure partie de la journée. Son achèvement, son renommage sécurisé et ses comparaisons sont les éléments que les applications gratuites ne correspondent pas. Restez aussi si vous ne l'utilisez que pour des projets personnels, où il est déjà gratuit."
+    },
+    "cmp:datagrip:method": {
+      "h": "4a2958369d36",
+      "t": "Chaque fonctionnalité disponible uniquement dans une édition payante de DBeaver rapporte un demi-point à DBeaver Community."
+    },
+    "cmp:datagrip:row:browse-tables.note": {
+      "h": "1d9351da7011",
+      "t": "Dans DBeaver et DbGate, vous pouvez ouvrir une table, faire défiler ses lignes, les trier et les filtrer sans écrire de SQL. Dans DataGrip, les flèches dans un en-tête de colonne trient la colonne (cliquer sur le nom ne fait que la sélectionner) et le menu Filtrer par d'une cellule filtre l'ensemble du tableau sans taper SQL. L'icône de filtre dans l'en-tête recherche uniquement les lignes déjà chargées. Dans notre exemple, cela signifiait uniquement les 500 lignes."
+    },
+    "cmp:datagrip:row:completion.note": {
+      "h": "9700da55cf19",
+      "t": "DataGrip et DBeaver suggèrent tous deux des tables, des colonnes et des mots-clés. L'éditeur de DbGate complète les noms des tables et des colonnes au fur et à mesure que vous tapez."
+    },
+    "cmp:datagrip:row:pending-edits.note": {
+      "h": "ecd886bec672",
+      "t": "Une cellule modifiée attend dans DataGrip et DBeaver, et les deux peuvent vous montrer le SQL en premier. DbGate conserve les modifications de table dans une liste de modifications jusqu'à ce que vous les enregistriez."
+    },
+    "cmp:datagrip:row:manual-commit.note": {
+      "h": "df8ef6901690",
+      "t": "DataGrip et DBeaver ont tous deux un mode manuel qui maintient les modifications ouvertes jusqu'à ce que vous les validiez ou les annuliez. L'éditeur de requêtes de DbGate dispose des commandes de transaction Begin, Commit et Rollback."
+    },
+    "cmp:datagrip:row:protect-production.note": {
+      "h": "111019cb86ec",
+      "t": "DataGrip et DBeaver peuvent tous deux établir une connexion en lecture seule. DBeaver peut également demander avant chaque changement. DbGate peut marquer une connexion en lecture seule."
+    },
+    "cmp:datagrip:row:common-databases.note": {
+      "h": "7beb9756973a",
+      "t": "DataGrip et DBeaver se connectent tous deux aux six. DBeaver le fait gratuitement. DbGate répertorie les six, et aucun d'entre eux n'a besoin de Premium."
+    },
+    "cmp:datagrip:row:import-csv.note": {
+      "h": "b0d8034c4a9e",
+      "t": "DataGrip et DBeaver chargent tous deux un CSV dans une table. DbGate importe également des fichiers CSV."
+    },
+    "cmp:datagrip:row:export-text.note": {
+      "h": "403f9f92a660",
+      "t": "DataGrip et DBeaver exportent tous deux une table ou un résultat de requête. DbGate exporte également CSV et JSON."
+    },
+    "cmp:datagrip:row:safe-rename.note": {
+      "h": "e869ec24fbee",
+      "t": "DataGrip met à jour les lieux qui utilisent l'ancien nom et vous montre d'abord la liste. DBeaver n'a pas de solution pour renommer un alias dans un script enregistré ; c'est toujours une demande ouverte. DbGate peut renommer une colonne, mais nous n'avons trouvé aucun moyen de mettre à jour les requêtes enregistrées qui utilisent l'ancien nom."
+    },
+    "cmp:datagrip:row:join-completion.note": {
+      "h": "0f36ab16e589",
+      "t": "DataGrip et DBeaver peuvent tous deux écrire les colonnes correspondantes d'une jointure à partir des liens entre vos tables. Insert SQL Join de DbGate écrit la clause ON à partir de la clé étrangère entre vos tables."
+    },
+    "cmp:datagrip:row:diagrams.note": {
+      "h": "b2c72851cfac",
+      "t": "DataGrip et DBeaver dessinent tous deux vos tables et les liens entre elles, et tous deux peuvent exporter l'image. DbGate dessine un diagramme ER de vos tables et de leurs liens."
+    },
+    "cmp:datagrip:row:query-plans.note": {
+      "h": "58103de66dea",
+      "t": "DataGrip et DBeaver affichent tous deux un arbre avec les coûts, et DataGrip peut également dessiner un diagramme. La version gratuite de DBeaver laisse de côté les plans pour certaines bases de données, notamment SQL Server et ClickHouse. DbGate n'a pas de vue en plan intégrée. Exécutez EXPLAIN vous-même et lisez le résultat sous forme de texte, comme le montre l'image."
+    },
+    "cmp:datagrip:row:compare-data.note": {
+      "h": "15fedfecfca7",
+      "t": "La comparaison de tables entières nécessite DBeaver Enterprise ou Ultimate. Pour DBeaver gratuit, le mod Compare results couvre deux résultats ouverts, en utilisant uniquement les lignes déjà chargées. La comparaison de tables entières nécessite DbGate Premium."
+    },
+    "cmp:datagrip:row:compare-structure.note": {
+      "h": "dced3b368214",
+      "t": "DataGrip et DBeaver répertorient tous deux les différences. DataGrip écrit également le script qui les fait correspondre, que DBeaver conserve pour Enterprise et Ultimate. L'outil de comparaison de bases de données de DbGate fait partie de Premium, donc DbGate gratuit n'a pas de comparaison de structure."
+    },
+    "cmp:datagrip:row:result-charts.note": {
+      "h": "7b9fcf34d65d",
+      "t": "Les graphiques de DBeaver pour les résultats des requêtes commencent par son édition Lite payante. Les graphiques de DbGate font partie de son édition Premium payante."
+    },
+    "cmp:datagrip:row:export-excel.note": {
+      "h": "09f0eeecc642",
+      "t": "DataGrip et DBeaver enregistrent tous deux un tableau ou un résultat de requête sous forme de fichier Excel, et DBeaver le fait gratuitement. DbGate exporte également des fichiers Excel."
+    },
+    "cmp:datagrip:row:copy-tables.note": {
+      "h": "7d1870464ee5",
+      "t": "DataGrip et DBeaver peuvent tous deux copier entre deux connexions. La copie directe entre les connexions est le déployeur de données payant de DbGate. Copies DbGate gratuites en exportant depuis une base de données et en important vers l'autre."
+    },
+    "cmp:datagrip:row:ssh.note": {
+      "h": "27e5b91fb723",
+      "t": "DataGrip et DBeaver atteignent tous deux une base de données privée via un tunnel SSH. DbGate se connecte également via un tunnel SSH."
+    },
+    "cmp:datagrip:row:backups.note": {
+      "h": "886657dcf454",
+      "t": "DataGrip couvre PostgreSQL et MySQL, en utilisant leurs propres outils de sauvegarde. DBeaver possède sa propre liste de bases de données prises en charge. DbGate possède son propre écran de sauvegarde pour vos bases de données. Le choix de tables individuelles à sauvegarder fait partie de Premium."
+    },
+    "cmp:datagrip:row:git.note": {
+      "h": "379fef0f61fb",
+      "t": "La version gratuite de DBeaver a besoin d'une extension pour Git. DataGrip l'a intégré. DbGate n'a pas de Git intégré. Vos fichiers SQL enregistrés sont des fichiers simples, vous pouvez donc les conserver vous-même dans un dossier Git."
+    },
+    "cmp:datagrip:row:visual-query-builder.note": {
+      "h": "121ab5db9b45",
+      "t": "C'est une demande de longue date pour DataGrip. DBeaver en a un dans les éditions Lite et supérieures. Le concepteur de requêtes visuelles de DbGate fait partie de Premium."
+    },
+    "cmp:datagrip:row:plugins.note": {
+      "h": "24e01c73478a",
+      "t": "DataGrip et DBeaver acceptent tous deux les plug-ins. DBeaver vient du monde Eclipse. Les plug-ins de DbGate ajoutent des pilotes de base de données, des formats de fichiers et des exportations."
+    },
+    "cmp:datagrip:row:scheduled-tasks.note": {
+      "h": "2624758f5478",
+      "t": "DataGrip n'a pas de planificateur intégré pour une requête. DBeaver conserve son planificateur pour Enterprise et Ultimate. DbGate planifie vos propres scripts depuis son serveur, avec une ligne cron en haut du script."
+    },
+    "cmp:datagrip:row:ai-chat.note": {
+      "h": "166c2636f1e7",
+      "t": "L'assistant de DataGrip est un plug-in qui nécessite un plan JetBrains AI, votre propre clé AI ou un modèle sur votre ordinateur. Le chat gratuit de DBeaver fonctionne avec OpenAI, GitHub Copilot ou un modèle sur votre ordinateur via Ollama. L'assistant IA de DbGate fait partie de Premium."
+    },
+    "cmp:datagrip:row:coding-agents.note": {
+      "h": "cd3406768350",
+      "t": "DataGrip peut laisser un agent tel que Claude Code travailler dessus. La version gratuite de DBeaver le fait via DataDam, un service en ligne auquel vous vous connectez. Le faire sur votre propre ordinateur est une fonctionnalité payante. Le serveur MCP de la version gratuite de DbGate est en lecture seule. La modification des données via un agent nécessite le serveur Team Premium avancé."
+    },
+    "cmp:datagrip:row:mongodb.note": {
+      "h": "eef024698b7d",
+      "t": "DBeaver se connecte à MongoDB dans les éditions Lite et supérieures. DbGate inclut MongoDB dans son édition gratuite."
+    },
+    "cmp:datagrip:row:less-common-databases.note": {
+      "h": "fb20beeb9aa5",
+      "t": "DataGrip se connecte aux deux avec un support de base. La version gratuite de DBeaver répertorie les deux. DbGate répertorie Firebird, mais pas Teradata."
+    },
+    "cmp:datagrip:row:postgres-debugger.note": {
+      "h": "fd38a975cf4a",
+      "t": "DataGrip n'a pas de débogueur PostgreSQL. La version gratuite de DBeaver a besoin d’une extension, et votre serveur en a également besoin. Nous n'avons trouvé aucun débogueur PostgreSQL dans DbGate."
+    },
+    "cmp:datagrip:fb[0].love": {
+      "h": "3975a7898cde",
+      "t": "**Un changement bienvenu.** Une personne est passée de DBeaver à DataGrip et « ne pourrait pas être plus heureuse »."
+    },
+    "cmp:datagrip:fb[0].miss": {
+      "h": "d4cf3a9d87af",
+      "t": "**Un démarrage plus rapide.** Une personne déteste ouvrir DataGrip et le compare au démarrage d'une voiture à manivelle."
+    },
+    "cmp:datagrip:fb[0].q[0].text": {
+      "h": "737f51d6d168",
+      "t": "Je suis passé de DBeaver à DataGrip et je ne pourrais pas être plus heureux."
+    },
+    "cmp:datagrip:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:datagrip:fb[0].q[1].text": {
+      "h": "b7618a3cdc4e",
+      "t": "Mais je déteste absolument ouvrir DataGrip, c'est comme si vous essayiez de démarrer une voiture à manivelle à partir des 40."
+    },
+    "cmp:datagrip:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:datagrip:fb[1].love": {
+      "h": "55295985fec4",
+      "t": "**Les gens aiment cette application gratuite qui ouvre la base de données qui leur est fournie.** Plusieurs font l'éloge de ses diagrammes, et quelques-uns aiment la façon dont elle protège les données en direct."
+    },
+    "cmp:datagrip:fb[1].miss": {
+      "h": "17b344128cba",
+      "t": "**DBeaver peut sembler encombré.** Les gens se plaignent des popups et du trop grand nombre de clics. Une personne le trouve daté."
+    },
+    "cmp:datagrip:fb[1].q[0].text": {
+      "h": "015f05e9dd2e",
+      "t": "Sur un projet avec très peu de documentation, il était extrêmement agréable de le pointer vers la base de données de staging et de pouvoir visualiser les relations entre les différentes entités."
+    },
+    "cmp:datagrip:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:datagrip:fb[1].q[1].text": {
+      "h": "df3b1d3690c0",
+      "t": "J'ai en quelque sorte arrêté de faire des erreurs irrécupérables."
+    },
+    "cmp:datagrip:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:datagrip:fb[1].q[2].text": {
+      "h": "7a5c9de539f1",
+      "t": "Il faut un million de clics pour faire des choses de base"
+    },
+    "cmp:datagrip:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:datagrip:fb[1].q[3].text": {
+      "h": "227c20f09665",
+      "t": "Je ne peux absolument pas arrêter toutes les fenêtres contextuelles frustrantes."
+    },
+    "cmp:datagrip:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:datagrip:trial.summary": {
+      "h": "d92dfbd07c60",
+      "t": "Sur PostgreSQL, DBeaver a économisé environ 16 secondes en exportant deux millions de lignes au format CSV. DataGrip a économisé environ des 19 secondes en chargeant les 50,000 lignes pour la navigation."
+    },
+    "cmp:datagrip:trial.method": {
+      "h": "c2bfb1d13724",
+      "t": "24 décembre 2026 · Nous avons chronométré quatre tâches sur la même base de données PostgreSQL 16.4 : exécuter une jointure, charger les 50,000 lignes, exporter les 2,000,000 lignes au format CSV et lister les 5,000 tables. Nous n’avons pas pris le temps de démarrer les applications, de saisir des requêtes, de modifier des données ou d’autres bases de données. DataGrip 2026.3.2 et DBeaver 26.3.1 fonctionnaient sur un MacBook Pro avec M2 Pro, 16 GB, macOS 26.5.2. Cinq tours, à tour de rôle pour commencer. Chaque temps s'étend de notre clic ou appui sur une touche jusqu'à ce que le résultat soit à l'écran, et pour l'exportation jusqu'à ce que le fichier soit complet. DataGrip a d'abord chargé les 500 lignes dans la jointure et DBeaver jusqu'à 50,000. Pour le travail de ligne 50,000, les deux ont été définis sur 50,000. La liste des 5,000 tables inclut la connexion à la base de données, dans les deux applications. Le choix des options d'exportation et la saisie du nom de fichier ne figurent pas dans les temps. Cela a laissé de côté environ 8 secondes par exportation dans DataGrip et environ 14 dans DBeaver, y compris nos propres contrôles. L'exportation se termine lorsque le fichier est terminé, et non lorsque l'application affiche son message. La taille des deux fichiers diffère d'environ 3%, car DataGrip écrit les temps avec six décimales et DBeaver avec trois. Les deux avaient les bonnes 2,000,000 lignes. Le plugin IA fourni par DataGrip a été désactivé. Après trois tours, l'exportation la plus lente de DBeaver était 17% (1.0 secondes) au-dessus de sa plus rapide. Au-delà de 15% et de 0.25 secondes, notre règle demande deux tours supplémentaires. Les cinq comptent. Nous avons ordonné les deux tours supplémentaires après avoir vu les temps des trois premiers tours. La règle elle-même a été écrite avant le tour 1. Entre les tours 3 et 4, nous avons effectué un autre test de base de données sur le même Mac. Deux tours précédents se sont arrêtés en raison d'un défaut dans notre propre kit de test. Nous avons abandonné les deux tours pour les deux applications sans regarder leurs temps. Un élément dans nos images de contrôle masquait une petite partie des résultats de DBeaver. Les lecteurs d'images acceptaient toujours toutes les 40 images. Nous n'avons vérifié qu'une seule fois au cours d'une étape."
+    },
+    "cmp:datagrip:add[0].summary": {
+      "h": "fa201cb563e9",
+      "t": "DbGate a terminé les quatre tâches PostgreSQL plus tôt que DataGrip. La plus grande différence s'est produite lors de l'exportation de deux millions de lignes, où DbGate a économisé environ 13 secondes."
+    },
+    "cmp:datagrip:add[0].method": {
+      "h": "1ecf5765c3f7",
+      "t": "24 décembre 2026 · Nous avons chronométré quatre tâches sur la même base de données PostgreSQL 16.4 : exécuter une jointure, charger les 50,000 lignes, exporter les 2,000,000 lignes au format CSV et lister les 5,000 tables. Nous n’avons pas pris le temps de démarrer les applications, de saisir des requêtes, de modifier des données ou d’autres bases de données. DataGrip 2026.3.2 et DbGate Community 7.4.0 fonctionnaient sur un MacBook Pro avec M2 Pro, 16 GB, macOS 26.5.2. Trois tours, à tour de rôle pour commencer. Chaque temps s'étend de notre clic ou appui sur une touche jusqu'à ce que le résultat soit à l'écran, et pour l'exportation jusqu'à ce que le fichier soit complet. La note de DataGrip provient de notre test avec DBeaver. Nous avons réexécuté DataGrip ici uniquement pour le comparer avec DbGate. DataGrip a d'abord chargé les 500 lignes dans la jointure. La barre d'état de DbGate indiquait 2,880. La liste des tables inclut la connexion à la base de données, dans les deux applications. DataGrip a répertorié les 5,000 tables d'un schéma et DbGate toutes les 5,006 tables de la base de données. DbGate affiche les prénoms pendant le chargement. Nous avons chronométré les deux jusqu'à ce que la liste soit complète. Le choix des options d'exportation et la saisie du nom de fichier ne figurent pas dans les temps. Cela a laissé de côté environ 8 secondes par exportation dans DataGrip et environ 4 dans DbGate, y compris nos propres contrôles. L'exportation se termine lorsque le fichier est terminé, et non lorsque l'application affiche son message. Le fichier de DataGrip était environ 7% plus grand. Les deux avaient les bonnes 2,000,000 lignes. DbGate demande avant de charger toutes les lignes. Nous avons coché « Ne plus demander » une fois avant le test, tout comme nous avons défini DataGrip sur les 50,000 lignes. Le plugin IA fourni par DataGrip, ainsi que les mises à jour et les statistiques d'utilisation de DbGate, ont été désactivés. Notre minuterie ignore les différences de couleur d'un niveau par rapport au 255. Environ une seconde après son dernier changement visible, l'image de DbGate se décale d'un niveau à la fin de deux tâches, les 50,000 lignes et la liste des tableaux. Compter ce dernier quart de travail ajouterait environ une seconde à chacun. DbGate conserverait son A et disposerait toujours du temps le plus court dans les quatre tâches. Avant le décompte des tours, nous avons lancé une première pratique, car notre lecteur d'images a pris les premiers noms de tables de DbGate pour la liste finale. Nous avons rendu la question plus claire pour les deux applications et répété la pratique. Nous n'avons vérifié qu'une seule fois au cours d'une étape."
+    },
+    "cmp:datagrip:qa[0][0]": {
+      "h": "e0575efcce52",
+      "t": "DataGrip est-il gratuit ?"
+    },
+    "cmp:datagrip:qa[0][1]": {
+      "h": "2c90c6032c51",
+      "t": "**DataGrip est gratuit pour un usage non commercial.** Pour une activité professionnelle payante, un abonnement est nécessaire. Il commence à $109 par an pour une personne et coûte moins cher la deuxième et la troisième année. DBeaver Community est aussi gratuit dans le cadre professionnel."
+    },
+    "cmp:datagrip:qa[0][2]": {
+      "h": "b0446f725ef9",
+      "t": "Les tarifs de DataGrip"
+    },
+    "cmp:datagrip:qa[1][0]": {
+      "h": "d817f000a81f",
+      "t": "Quelle alternative gratuite à DataGrip est compatible avec MongoDB ?"
+    },
+    "cmp:datagrip:qa[1][1]": {
+      "h": "c9ad02a81964",
+      "t": "**DbGate, l’une des deux alternatives gratuites présentées ici.** DbGate prend en charge MongoDB dans son édition gratuite. DBeaver réserve MongoDB à ses éditions payantes."
+    },
+    "cmp:datagrip:qa[1][2]": {
+      "h": "64f8ae24630c",
+      "t": "Bases de données prises en charge par DbGate"
+    },
+    "cmp:datagrip:qa[2][0]": {
+      "h": "38b2bec7bb89",
+      "t": "Vais-je perdre mes données si je quitte DataGrip ?"
+    },
+    "cmp:datagrip:qa[2][1]": {
+      "h": "78b015edabdf",
+      "t": "**Non. Vos données restent dans votre base de données, quelle que soit l’application que vous utilisez pour l’ouvrir.** DBeaver peut importer vos connexions DataGrip, mais pas les mots de passe ni les clés SSH. Gardez donc vos identifiants et noms d’utilisateur à portée de main. Vos fichiers SQL s’ouvrent aussi dans DBeaver et DbGate, et vous pouvez utiliser les applications en parallèle le temps de vous décider."
+    },
+    "cmp:datagrip:qa[2][2]": {
+      "h": "e5783224508d",
+      "t": "Comment DBeaver importe les connexions"
+    },
+    "cmp:datagrip:qa[3][0]": {
+      "h": "2ec65580bb24",
+      "t": "Qui devrait rester sur DataGrip ?"
+    },
+    "cmp:datagrip:qa[3][1]": {
+      "h": "e2d72d932177",
+      "t": "**Restez-y si vous comparez des bases de données, créez des graphiques à partir des résultats et renommez souvent des éléments.** Aucune des applications gratuites présentées ici ne fait tout cela. Passez à une autre application si vous cherchez surtout des informations et corrigez parfois une ligne."
+    },
+    "cmp:datagrip:qa[3][2]": {
+      "h": "0565ea5c57e7",
+      "t": "Comment DataGrip compare deux bases de données"
+    },
+    "gr:alternatives/datagrip:DataGrip:Compatibility.s": {
+      "h": "82b2f67a1c1f",
+      "t": "Tous les trois se connectent à la base de données que vous possédez déjà. Nous n’avons pas testé la qualité des connexions, requêtes et paramètres enregistrés."
+    },
+    "gr:alternatives/datagrip:DataGrip:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    },
+    "gr:alternatives/datagrip:DbGate:User feedback.s": {
+      "h": "832c29386b4a",
+      "t": "Nous n’avons pas vérifié les 10 avis de première main nécessaires pour évaluer les retours des utilisateurs sur DbGate."
+    },
+    "gr:alternatives/datagrip:DbGate:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Trop peu d'avis"
+    }
   }
- }
 }

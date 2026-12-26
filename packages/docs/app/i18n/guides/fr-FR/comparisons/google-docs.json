@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "6320b77c2217",
-      "t": "Dans Google Docs, vous pouvez regarder un co-auteur modifier le paragraphe que vous venez d’écrire. Quels éditeurs gratuits vous permettent de continuer à écrire ensemble, et que gagnez-vous en déplaçant un brouillon sur votre ordinateur ?"
+      "h": "5850746c86e7",
+      "t": "**Google Docs vous permet de voir les modifications d’un coauteur au fur et à mesure qu’il les saisit.** ONLYOFFICE permet aussi de modifier des documents en ligne en temps réel, tandis que LibreOffice Writer vous permet d’organiser un long rapport sur votre ordinateur sans compte Google."
     },
     "alt:google-docs:overview": {
       "h": "b8aa36398be6",
@@ -125,8 +125,8 @@
       "t": "La page d’aide de Google"
     },
     "alt:google-docs:app:wordcraft.intro": {
-      "h": "af417ffac9a0",
-      "t": "WordCraft est un traitement de texte gratuit et open source pour votre ordinateur, écrit de zéro pour ressembler à Word et fonctionner comme lui."
+      "h": "c164aa6e0dc1",
+      "t": "WordCraft est un traitement de texte gratuit et open source pour écrire sur votre propre ordinateur. Les évaluateurs éditent à tour de rôle des copies."
     },
     "alt:google-docs:app:wordcraft.slides[0].alt": {
       "h": "573352d1e3fe",
@@ -644,81 +644,13 @@
       "h": "86ea9fa7d2af",
       "t": "Image Google Docs : seuls certains plans payants ont les appels vidéo."
     },
-    "orig:google-docs:plans": {
-      "h": "d8a35e160948",
-      "t": "Google Docs est gratuit avec un compte Google. Certaines fonctionnalités, dont Gemini, exigent un plan payant, qui couvre aussi les autres applications de travail de Google. Vérifié en décembre 2026."
-    },
-    "orig:google-docs:guideLink": {
-      "h": "5841f64642e9",
-      "t": "Comparer les alternatives gratuites à Google Docs"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "Une page Google Docs à côté du choix entre Pages et Pageless"
-    },
-    "orig:google-docs:slides[0].alt": {
-      "h": "3d60dfe020c5",
-      "t": "Une page Google Docs à côté du choix entre Pages et Pageless"
-    },
-    "orig:google-docs:slides[1].alt": {
-      "h": "cc76423e072f",
-      "t": "Deux curseurs nommés dans un même document Google Docs pendant un appel vidéo"
-    },
-    "orig:google-docs:slides[1].caption": {
-      "h": "58defe1e306a",
-      "t": "Seuls certains plans payants ont les appels vidéo."
-    },
-    "orig:google-docs:slides[2].alt": {
-      "h": "8618ccfafa38",
-      "t": "Un commentaire dans Google Docs assigné à un coéquipier"
-    },
-    "orig:google-docs:slides[3].alt": {
-      "h": "efeb18158eec",
-      "t": "Des versions antérieures d’un document Google Docs listées par auteur"
-    },
-    "orig:google-docs:slides[4].alt": {
-      "h": "02283cac0eb0",
-      "t": "La fenêtre de partage dans Google Docs avec les rôles lecteur, commentateur et éditeur"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.heading": {
-      "h": "f45c5a59f5eb",
-      "t": "Pouvez-vous garder vos citations lorsque vous déplacez une thèse ?"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.body": {
-      "h": "1b2daf55dd54",
-      "t": "**Vérifiez d’abord quel gestionnaire de références vous utilisez.** La documentation de WordCraft mentionne la prise en charge de Zotero et exclut EndNote et Mendeley. WordCraft peut construire une liste du contenu à partir des titres et numéroter les notes de bas de page. Un lecteur a signalé un livre avec trop de figures pour s’ouvrir, alors essayez un chapitre avec les images en place."
-    },
-    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
-      "h": "d981cd7d2dcb",
-      "t": "La première page d’un rapport dans WordCraft, avec une large photo et trois figures clés."
-    },
-    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
-      "h": "d90bd13847fb",
-      "t": "Un court article scientifique dans WordCraft avec deux équations et un tableau."
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "Carol M. Highsmith Archive, Library of Congress"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
-      "h": "2916797175d1",
-      "t": ". Voir le "
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
-      "h": "51e1e20a39d7",
-      "t": "rapport sur le livre avec des figures"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
     "cmp:google-docs:takeaway": {
       "h": "2a74d645dc58",
       "t": "**Cela dépend si vous écrivez seul.** Seul, choisissez LibreOffice Writer pour les longs travaux ou WordCraft pour des pages façon Word. Ensemble, choisissez ONLYOFFICE, connecté à un service cloud ou à votre propre serveur. **Restez avec Google Docs si vous écrivez avec d’autres personnes la plupart des jours.**"
     },
     "cmp:google-docs:method": {
-      "h": "5f2e593ea1fc",
-      "t": "Pour comparer les sauts de ligne et de page, nous avons essayé 22 fichiers Word publiés avec les outils en ligne de commande de chacune des quatre alternatives. GenOffice Docs en a terminé 21, et les autres ont terminé les 22. Pour WordCraft, nous avons utilisé l’outil en ligne de commande de la version 0.21.0 sur un Mac. Agent-Native installe l’édition web de WordCraft, que nous n’avons pas soumise à ces vérifications sur 22 fichiers. Nous avons testé son menu Export séparément. Nous avons aussi exporté un court document en PDF dans l’application Mac de WordCraft, version 0.21.0. Pour la modification et l’enregistrement, nous avons utilisé la propre fenêtre d’ONLYOFFICE, un script qui exécutait LibreOffice Writer sans ouvrir de fenêtre, et les outils en ligne de commande pour WordCraft et GenOffice Docs. Nous n’avons pas essayé d’écrire ensemble dans ONLYOFFICE ni l’assistant IA dans GenOffice Docs. Pour Google Docs, nous nous sommes appuyés sur la documentation propre de Google et sur ce que les gens rapportent.\n\nNous comptons un rapport pour un éditeur uniquement lorsqu’il concerne cet éditeur spécifiquement ou évalue une fonctionnalité qui lui est propre. Les commentaires généraux sur la suite bureautique ne comptent pas. Nous avons trouvé 13 rapports de première main sur GenOffice Docs. Il nous en faut 40 pour noter les avis des utilisateurs, son score global repose donc sur les autres catégories notées.\n\nUn modèle Gemini a aidé à trier les avis utilisateurs sur cette page. Son créateur, Google, fabrique aussi Google Docs.\n\nGoogle Docs est une marque déposée de Google LLC. Ce guide n’est ni approuvé ni affilié à Google d’aucune manière."
+      "h": "e3154dca48a7",
+      "t": "Pour la compatibilité, nous avons uniquement vérifié l’ouverture des fichiers. Nous avons utilisé 12 fichiers DOCX publiés par GOV.UK et comparé leur mise en page à celle de Word. Google Docs peut télécharger un document dans ce format, mais nous n’avons pas fait passer ces fichiers par Google Docs. Nous avons utilisé l’édition web de WordCraft 0.21.0 et GenOffice Docs 0.15.259 sur Mac. Pour LibreOffice Writer 26.8.4.1, nous avons vérifié les PDF qu’il a créés sous Linux sans ouvrir de fenêtre. Les polices de remplacement utilisées peuvent expliquer certains changements dans les sauts de ligne et de page.\n\nLes notes de version de Google n’indiquent pas toujours quand une mise à jour a été déployée auprès de tout le monde. Nous n’avons donc pas pu confirmer les dates de sortie de Google Docs sur une année complète.\n\nPour comparer les sauts de ligne et de page, nous avons essayé 22 fichiers Word publiés avec les outils en ligne de commande de chacune des quatre solutions. GenOffice Docs en a traité 21, et les autres en ont traité 22. Pour WordCraft, nous avons utilisé l’outil en ligne de commande de la version 0.21.0 sur Mac. Agent-Native installe l’édition web de WordCraft, que nous n’avons pas soumise à ces vérifications sur 22 fichiers. Nous avons testé séparément son menu Export. Nous avons aussi exporté un court document au format PDF dans l’application Mac de WordCraft, version 0.21.0. Pour modifier et enregistrer des documents, nous avons utilisé la fenêtre de ONLYOFFICE, un script qui exécutait LibreOffice Writer sans ouvrir de fenêtre, ainsi que les outils en ligne de commande de WordCraft et GenOffice Docs. Nous n’avons pas essayé la rédaction collaborative dans ONLYOFFICE ni l’assistant IA de GenOffice Docs. Pour Google Docs, nous nous sommes appuyés sur la documentation de Google et les témoignages des utilisateurs.\n\nNous ne comptons un témoignage pour un éditeur que s’il porte spécifiquement sur cet éditeur ou évalue une fonctionnalité qui lui est propre. Les commentaires généraux sur la suite bureautique ne sont pas pris en compte. Nous avons trouvé 17 témoignages de première main sur GenOffice Docs.\n\nUn modèle Gemini a aidé à trier les avis des utilisateurs sur cette page. Google, qui a créé ce modèle, édite aussi Google Docs.\n\nGoogle Docs est une marque commerciale de Google LLC. Ce guide n’est ni approuvé par Google ni affilié à Google de quelque manière que ce soit."
     },
     "cmp:google-docs:row:spelling-and-grammar.note": {
       "h": "246e7d0e6826",
@@ -1032,17 +964,9 @@
       "h": "b3f39a11a93e",
       "t": "Ce qu’inclut Google Docs"
     },
-    "gr:alternatives/google-docs:GenOffice Docs:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "Lors de notre premier test, nous n’avons pas pu dire si les différences venaient des applications ou des polices de substitution. Le second test s’est arrêté pendant la configuration, avant que nous puissions vérifier les polices ou noter des fichiers."
-    },
-    "gr:alternatives/google-docs:GenOffice Docs:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "b3a46b9ce833",
-      "t": "Nous n’avons pas chronométré ces éditeurs par rapport à Google Docs."
+      "h": "543232642982",
+      "t": "Nous avons exclu GenOffice Docs du test de vitesse, car nous n’avons pas pu mesurer de manière fiable la durée des trois tâches en pratique."
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
       "h": "51e3a01219f2",
@@ -1065,60 +989,20 @@
       "t": "Aucun historique public"
     },
     "gr:alternatives/google-docs:Google Docs:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "Nous n’avons chronométré aucune de ces applications."
+      "h": "36f321eeb748",
+      "t": "Nous n’avons pas trouvé de méthode équitable pour mesurer la durée de ces applications et les comparer. Google Docs fonctionne avec les serveurs de Google. Nos mesures auraient donc aussi dépendu de la connexion Internet."
     },
     "gr:alternatives/google-docs:Google Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "Lors de notre premier test, nous n’avons pas pu dire si les différences venaient des applications ou des polices de substitution. Le second test s’est arrêté pendant la configuration, avant que nous puissions vérifier les polices ou noter des fichiers."
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Performance.s": {
-      "h": "b3a46b9ce833",
-      "t": "Nous n’avons pas chronométré ces éditeurs par rapport à Google Docs."
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "6cd49c0652e4",
+      "t": "Pas encore testable"
     },
     "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "Lors de notre premier test, nous n’avons pas pu dire si les différences venaient des applications ou des polices de substitution. Le second test s’est arrêté pendant la configuration, avant que nous puissions vérifier les polices ou noter des fichiers."
+      "h": "086ba879a6c0",
+      "t": "Nous n’avons pas vérifié la mise en page d’origine dans la fenêtre de ONLYOFFICE sur les mêmes 12 documents."
     },
     "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Non noté"
-    },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Performance.s": {
-      "h": "b3a46b9ce833",
-      "t": "Nous n’avons pas chronométré ces éditeurs par rapport à Google Docs."
-    },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
-    "gr:alternatives/google-docs:WordCraft:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "Lors de notre premier test, nous n’avons pas pu dire si les différences venaient des applications ou des polices de substitution. Le second test s’est arrêté pendant la configuration, avant que nous puissions vérifier les polices ou noter des fichiers."
-    },
-    "gr:alternatives/google-docs:WordCraft:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
-    "gr:alternatives/google-docs:WordCraft:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "Nous n’avons chronométré aucune de ces applications."
-    },
-    "gr:alternatives/google-docs:WordCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
     }
   }
 }

@@ -5,8 +5,8 @@
       "t": "Typora affiche votre Markdown comme une page finie pendant que vous écrivez. **MarkText** ou **Zettlr** peuvent-ils vous donner cette même vue gratuitement et laisser le reste de votre fichier intact lorsque vous le modifiez ?"
     },
     "alt:typora:overview": {
-      "h": "460c116564c6",
-      "t": "**MarkText conserve la vue page finie de Typora.** Sur Linux, changer un titre dans MarkText a perdu du texte dans un tableau non touché. **Zettlr a gardé le texte intact** et ajoute des outils pour citations et chapitres. Certains tableaux paraissaient toujours comme du code dans Zettlr."
+      "h": "30908b199d15",
+      "t": "**MarkText conserve l’affichage final de Typora.** Sous Linux, la modification d’un titre dans MarkText a fait disparaître du texte dans un tableau qui n’avait pas été modifié.\n\n**Zettlr a conservé le texte intact** et ajoute des outils pour les citations et les chapitres. Certains tableaux ressemblaient encore à du code dans Zettlr."
     },
     "alt:typora:orig.intro": {
       "h": "7ad6c9caae52",
@@ -368,50 +368,6 @@
       "h": "f86a07f3ecce",
       "t": "Sur Linux, changer un titre a laissé le reste du fichier intact. Essayez un chapitre avec images et tableaux avant de changer."
     },
-    "orig:typora:plans": {
-      "h": "fd15f2ce8c29",
-      "t": "Typora coûte $14.99 une fois avant taxe, pour une personne sur trois appareils. C’est gratuit pendant 15 jours. Vérifié en décembre 2026."
-    },
-    "orig:typora:guideLink": {
-      "h": "f38709af67de",
-      "t": "Voir les alternatives à Typora"
-    },
-    "orig:typora:slides[0].alt": {
-      "h": "4a71db8827be",
-      "t": "Typora avec un plan d’exposition intitulé Thirty-six Views of Mount Fuji, la Grande Vague d’Hokusai et une liste de contrôle"
-    },
-    "orig:typora:slides[1].alt": {
-      "h": "06e5a5b4f8db",
-      "t": "Typora avec un tableau de huit estampes Hokusai, leurs tailles, salles et statuts"
-    },
-    "orig:typora:slides[2].alt": {
-      "h": "962357b188f1",
-      "t": "Typora avec le Fuji rouge d’Hokusai au-dessus de son cartel et une liste numérotée des salles"
-    },
-    "orig:typora:slides[3].alt": {
-      "h": "b1a86566b33c",
-      "t": "Typora avec des fichiers correspondants dans la barre latérale et le mot recherché mis en évidence dans le document ouvert"
-    },
-    "orig:typora:ch[0].fit": {
-      "h": "0334991a353c",
-      "t": "pour des notes liées, si l’open source ne compte pas pour vous"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
-      "h": "76e6ee85709f",
-      "t": "Pouvez-vous exporter plusieurs chapitres comme un seul document ?"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
-      "h": "48e3a5b75606",
-      "t": "**Zettlr vous laisse choisir les chapitres et leur ordre.** Les notes peuvent rester dans le même dossier sans apparaître dans l’export. Si vous ajoutez ou renommez un chapitre, mettez la liste à jour à la main. La demande de cette fonctionnalité dans Typora est toujours ouverte."
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
-      "h": "6b5b7b1870dd",
-      "t": "Zettlr en Preview avec quatre chapitres à gauche et la table des matières du chapitre ouvert à droite"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
-      "h": "fe8e421e0918",
-      "t": "Comment configurer un projet dans Zettlr"
-    },
     "cmp:typora:takeaway": {
       "h": "c8fc48c5aae7",
       "t": "**Passez à MarkText** si vous aimez la façon dont Typora fonctionne et voulez de l’open source. Essayez-le d’abord sur des copies si vos fichiers ont des tableaux.\n\n**Passez à Zettlr** si vous écrivez une thèse, un livre ou tout ce qui a des sources.\n\n**Qui devrait rester avec Typora ?** Restez si vous l’avez acheté et l’appréciez. Il est soigné, toujours mis à jour, et vos fichiers ne sont jamais verrouillés. Vous pouvez changer d’avis n’importe quel jour."
@@ -545,8 +501,8 @@
       "t": "Où tourne Typora"
     },
     "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "901377a7ebb1",
-      "t": "Les notes de version de MarkText indiquent que le téléchargement Mac n’est pas signé, et une vérification en ligne de commande propre au Mac a rejeté notre copie, nous ne l’avons donc pas chronométré."
+      "h": "8f4e771be97e",
+      "t": "Les notes de version de MarkText indiquent que le téléchargement pour Mac n’est pas signé. La vérification en ligne de commande d’un Mac l’a rejeté, nous ne l’avons donc pas chronométré."
     },
     "gr:alternatives/typora:MarkText:Performance.st": {
       "h": "51e3a01219f2",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "8472fe8f4320",
-      "t": "Certains utilisateurs d’AutoCAD ont besoin de plus qu’un dessin à imprimer. CADCraft, LibreCAD ou QCAD Community peuvent-ils modifier un plan et le renvoyer dans un format utilisable par le dessinateur suivant ?"
+      "h": "77a0a73693ef",
+      "t": "**Si un client a besoin de récupérer un DWG modifiable, gardez AutoCAD.** CADCraft, LibreCAD et QCAD Community ouvrent les dessins DXF, mais aucun ne nous a rendu un dessin inchangé, à part notre modification."
     },
     "alt:autocad:overview": {
-      "h": "109d5884ff14",
-      "t": "Les trois ouvrent des dessins DXF, mais aucun ne les a restitués inchangés, hormis notre modification. La version Agent-Native de CADCraft ne peut ni ouvrir les fichiers DWG ni joindre des dessins liés, bien que la documentation de CADCraft indique que l’application de bureau fait les deux. Sur Linux, LibreCAD et QCAD Community n’ont pas pu ouvrir les fichiers DWG que nous avons essayés, et tous deux ont perdu du contenu de feuilles lorsque nous avons enregistré un DXF."
+      "h": "d018850a2c08",
+      "t": "La version web de CADCraft ne peut pas ouvrir les DWG ni joindre des dessins liés, même si sa documentation indique que l’application de bureau peut faire les deux. Sous Linux, LibreCAD et QCAD Community n’ont pas pu ouvrir les DWG que nous avons essayés, et les deux ont perdu du contenu de la feuille lors de l’enregistrement d’un DXF."
     },
     "alt:autocad:orig.intro": {
       "h": "c6b0b2b43fa7",
@@ -125,12 +125,12 @@
       "t": "Notre plaque d’exemple dans CADCraft avec le cercle de gauche sélectionné et son rayon de 49 affiché à droite"
     },
     "alt:autocad:app:cadcraft.slides[1].alt": {
-      "h": "a7308acc73ed",
-      "t": "Trois cercles sur une grille CADCraft avec Tool Sets, Layers et Properties ouverts. Le pointeur ouvre le menu File, descend jusqu’à Save, puis clique à nouveau sur File pour fermer le menu sans enregistrer."
+      "h": "f17806278a58",
+      "t": "Trois cercles sur une grille CADCraft, avec Tool Sets, Layers et Properties ouverts. Le menu File s’ouvre, Save As… est en surbrillance, puis le menu se ferme. Le dessin est toujours indiqué comme non enregistré."
     },
     "alt:autocad:app:cadcraft.slides[1].clip.alt": {
-      "h": "a7308acc73ed",
-      "t": "Trois cercles sur une grille CADCraft avec Tool Sets, Layers et Properties ouverts. Le pointeur ouvre le menu File, descend jusqu’à Save, puis clique à nouveau sur File pour fermer le menu sans enregistrer."
+      "h": "f17806278a58",
+      "t": "Trois cercles sur une grille CADCraft, avec Tool Sets, Layers et Properties ouverts. Le menu File s’ouvre, Save As… est en surbrillance, puis le menu se ferme. Le dessin est toujours indiqué comme non enregistré."
     },
     "alt:autocad:app:cadcraft.slides[2].alt": {
       "h": "c6613d3983ac",
@@ -372,6 +372,14 @@
       "h": "ceee1c461c78",
       "t": "Une plaque de clavier dans QCAD Community avec un bord orange au-dessus des ouvertures des interrupteurs"
     },
+    "alt:autocad:app:qcad.slides[1].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "alt:autocad:app:qcad.slides[1].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
     "alt:autocad:app:qcad.slides[2].alt": {
       "h": "7650d8ca33c2",
       "t": "QCAD montre le plan Garden House en noir sur une feuille A3 marquée 1:50"
@@ -536,58 +544,6 @@
       "h": "08d534af8a92",
       "t": "Douze dessins avaient le bon aspect dans les deux applications, mais aucun n’est revenu avec seulement notre modification. Sur les 18 copies enregistrées par QCAD, 14 ont gagné un onglet de page vide et 17 ont gagné des types de ligne inutilisés. AutoCAD n’a pas pu ouvrir une copie."
     },
-    "orig:autocad:plans": {
-      "h": "a86823428aaa",
-      "t": "Autodesk annonce AutoCAD à $2,095 par an ou $260 par mois pour un poste US, avec un essai de 15 jours. Vérifié en décembre 2026."
-    },
-    "orig:autocad:guideLink": {
-      "h": "3f41a83d8f70",
-      "t": "Voir les alternatives gratuites à AutoCAD"
-    },
-    "orig:autocad:slides[0].alt": {
-      "h": "9e414883459a",
-      "t": "Un plan de bureau dans AutoCAD pour Mac avec des rangées de bureaux, des chaises vertes sélectionnées, et une palette de formes répétées"
-    },
-    "orig:autocad:perf.summary": {
-      "h": "ed32492c5f41",
-      "t": "CADCraft a été plus rapide qu’AutoCAD sur les quatre tâches comptées sur un dessin lourd de 300,000 lignes et formes. Celle que vous sentiriez vraiment est le déplacement du dessin entier : environ deux secondes dans CADCraft, environ onze dans AutoCAD. Le dézoom et la création d’un PDF ont pris à AutoCAD environ une seconde de plus chacun, et l’ouverture du fichier a pris environ une seconde dans les deux."
-    },
-    "orig:autocad:perf.scope": {
-      "h": "7c0e18e3d3fc",
-      "t": "Temps médians pour quatre tâches dans un dessin de 300,000 objets, trois séries chacun · 25 décembre 2026"
-    },
-    "orig:autocad:perf.method": {
-      "h": "cb00ee5391cf",
-      "t": "Nous avons chronométré les deux applications sur le même MacBook Pro (M5 Pro, 48 GB de mémoire, macOS 27.2) le 25 décembre 2026 : AutoCAD 2027 (26.0.119.246, version d’essai) et CADCraft 0.21.0 dans une version de test de Chrome avec un profil vide. Le dessin est un fichier DXF de 28.8 MB avec 300,000 lignes, cercles, arcs et cadres fermés sur six calques, créé par notre propre script. Chaque application a fait chaque tâche trois fois et le temps médian compte. Le chronomètre s’arrête lorsque l’image a cessé de changer ou que le fichier est complet. Chaque application obtient un dixième de seconde par tâche sans déduction, et une tâche ne compte que si au moins une application a mis une seconde ou plus. Un lecteur séparé a vérifié les images sans voir les temps et a confirmé où notre chronomètre s’arrêtait. L’ouverture va de l’appui sur Open dans la fenêtre de fichier jusqu’à ce que tout le dessin ait fini d’apparaître. Le dézoom va d’un clic sur la commande zoom-to-everything jusqu’à ce que l’image ait fini de changer. Pour le déplacement, nous additionnons les attentes après chaque entrée : tout sélectionner, choisir Move, cliquer un point de départ et cliquer la cible. Le PDF montre le dessin déplacé, et son temps va du dernier clic ou de Return jusqu’à ce que le fichier soit complètement écrit. Nous avons aussi enregistré le dessin déplacé au format DXF. Les deux applications ont mis bien moins d’une seconde, cela ne compte donc pas."
-    },
-    "orig:autocad:perf.limits": {
-      "h": "02e232df93a4",
-      "t": "La longue attente d’AutoCAD lors du déplacement vient après le clic sur le point de départ : environ neuf de ses onze secondes. Tout sélectionner a pris à AutoCAD environ une demi-seconde et à CADCraft une seconde. Nous ne savons pas pourquoi le point de départ prend si longtemps. Nous avons choisi Move dans le menu d’AutoCAD, car son bouton de barre d’outils affichait une boîte d’astuce sur le dessin lors de notre premier essai. Ouvrir ce menu a pris moins d’un millième de seconde, et la note d’AutoCAD est la même sans lui. Lorsque vous dézoomez, AutoCAD glisse vers la nouvelle vue, ce qui prend l’essentiel de ses 1.2 secondes. CADCraft y saute en une étape. Nous avons laissé ce réglage tel que nous l’avons trouvé. Même sans temps compté pour le glissement, AutoCAD obtiendrait toujours un D. CADCraft n’affichait pas tout le dessin juste après l’ouverture. Il fallait un clic de plus pour l’adapter à l’écran, et ce clic est compté. AutoCAD affichait tout le dessin d’un coup. CADCraft a continué à travailler entre les étapes du déplacement dans la série 2, pendant 1.9 secondes. Inclure ces 1.9 secondes dans la série 2 laisserait la médiane et les deux notes inchangées. Un autre programme a supprimé des fichiers sur ce Mac jusqu’à 30 secondes avant la série 2 de CADCraft. La charge des autres programmes est restée dans notre limite, la série compte donc. Nos propres vérifications ont tourné pendant une partie de l’ouverture dans les deux applications, environ 8% du temps dans AutoCAD et 5% dans CADCraft. Retirées, les notes sont les mêmes. Aucune série n’a été rejetée et aucune application n’a planté dans une série comptée. Les lettres comparent uniquement ces deux applications. Dans les trois séries AutoCAD, le test de zoom a commencé zoomé sur la partie du dessin juste au-dessus de celle prévue. Nous n’avons pas mesuré si cela change le temps. La liste des fenêtres n’a été enregistrée qu’au début du test dans chaque série, pas pendant."
-    },
-    "orig:autocad:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "Comment nous avons chronométré, et chaque exécution"
-    },
-    "orig:autocad:perf.short[e282ff9a505c]": {
-      "h": "ed12b0a84a6e",
-      "t": "Ouvrir un dessin de 300,000 objets"
-    },
-    "orig:autocad:st:librecad-stretch-dimensions.heading": {
-      "h": "40b12433c04e",
-      "t": "Une nouvelle mesure signifie-t-elle que la pièce tient toujours ?"
-    },
-    "orig:autocad:st:librecad-stretch-dimensions.body": {
-      "h": "41b6fed6cbdd",
-      "t": "**Vérifiez le contour ainsi que le nombre.** Notre premier étirement dans LibreCAD a laissé l’ancienne mesure en place. Le suivant a changé 37 en 47, mais les bords verticaux pendaient en pente. Incluez les points qui définissent la cote lorsque vous sélectionnez ce qui doit être étiré."
-    },
-    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
-      "h": "ff59c1498ae5",
-      "t": "La section à droite dans LibreCAD a une marche verticale et une cote de 37"
-    },
-    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
-      "h": "bdcb1f29f260",
-      "t": "La section dans LibreCAD indique maintenant 47, avec des épaules en pente là où la marche était carrée"
-    },
     "cmp:autocad:gridIntro": {
       "h": "ba36d315ef70",
       "t": "**Vérifiez d’abord les formats de fichier, puis les outils pour finir une feuille.** La version Agent-Native de CADCraft ne peut ni ouvrir de DWG ni charger de dessins liés. Les scores DWG, tableaux liés et dessins liés incluent l’application de bureau (0.22.1). QCAD Community obtient un demi-crédit pour cinq outils qui exigent QCAD Professional. Ceux-ci couvrent les fichiers DWG, les copies le long d’un chemin, les styles de cote, les fenêtres de présentation et les dessins liés. Ces lignes mesurent chaque application par rapport aux outils professionnels d’AutoCAD. Pour des plans 2D simples, regardez d’abord les calques, les blocs, les accrochages et DXF."
@@ -597,8 +553,8 @@
       "t": "**Gardez AutoCAD** si des clients attendent des DWG modifiables, si vous modélisez en 3D ou si vous gérez des feuilles entre plusieurs dessins.\n\n**Essayez CADCraft** pour des plans 2D personnels qui n’ont pas à retourner dans AutoCAD. Les fichiers DXF sont la voie d’entrée depuis un navigateur, et enregistrer souvent compte car l’application web n’a pas d’enregistrement automatique.\n\n**Essayez LibreCAD** pour un travail DXF sur une seule feuille, surtout si vous réutilisez des symboles ou avez besoin d’un PDF à l’échelle. Gardez une copie des présentations originales.\n\n**Essayez QCAD Community** pour le dessin au clavier si votre équipe accepte DXF 2000. Gardez l’original si vous recevez des dessins plus récents, et vérifiez les feuilles après l’enregistrement."
     },
     "cmp:autocad:method": {
-      "h": "313530ff3b85",
-      "t": "Nous avons utilisé la documentation d’Autodesk pour AutoCAD. Nous avons utilisé CADCraft web 0.21.0 pour remplir le panneau arrière Jubilee de Joshua Vasquez (CC BY 4.0), imprimer un PDF monochrome et modifier le hachurage après la réouverture du DXF. Nous avons aussi essayé de joindre un DWG et un DXF comme références. Nous avons utilisé les sources web 0.21.0 pour DWG, hachurages, styles de tracé, modélisation 3D, présentations de feuilles et DXF. Nous avons aussi lu la documentation de bureau 0.22.1 pour DWG, liens CSV et dessins liés. Les autres lignes utilisent les sources 0.22.1.\n\nNous avons testé LibreCAD 2.2.1.6 et QCAD Community 27.1.0.0 dans leurs fenêtres sur Linux. Nous avons construit l’édition gratuite de QCAD depuis les sources avec de petits changements de code pour la compatibilité Linux et Qt.\n\nPour nos vérifications de fonctionnalités sur Linux, nous avons essayé chaque DWG au moins deux fois. LibreCAD n’a pu ouvrir aucun des cinq DWG, y compris deux dessins R14. QCAD Community n’a pu ouvrir aucun des trois fichiers R14 que nous avons essayés. Nous avons vérifié les DXF enregistrés dans chaque application et utilisé des scripts pour inspecter le contenu des feuilles. Dans les deux, nous avons aussi essayé les accrochages, les calques, les blocs, les hachurages, les notes mises en forme, les PDF noir et blanc et les copies circulaires. Les autres détails de fonctionnalités proviennent de la documentation des créateurs et du code source public.\n\nChaque fonctionnalité compte pour le même poids, avec un demi-crédit pour une prise en charge partielle. Pour LibreCAD et QCAD Community, nous avons marqué une fonctionnalité manquante lorsque nous ne l’avons trouvée ni dans la documentation du créateur ni dans le code source public pour la version testée. Si QCAD ne vend une de ces fonctionnalités que dans Professional, elle compte comme une prise en charge partielle, même si Community ne l’inclut pas.\n\nPour la compatibilité, nous avons utilisé le même ensemble de 20 dessins pour CADCraft web 0.21.0, QCAD Community et LibreCAD. Les 20 dessins sont des fichiers publics montrant des pièces de machines, des panneaux et des composants de bâtiment, publiés par sept entreprises et projets de matériel ouvert. La plupart montrent une pièce unique, et huit comportent moins de 20 formes. Ils ne montrent pas comment une application traite un jeu complet de feuilles de construction. Un dessin devait avoir le bon aspect dans l’application testée et à nouveau dans AutoCAD. Nous n’avons compté que les copies qui conservaient notre modification sans aucun autre changement. Les entrées inutilisées qu’une application ajoute ou supprime, comme un calque vide ou un type de ligne superflu, comptent comme un changement. LibreCAD a ajouté des types de ligne inutilisés aux 18 copies enregistrées et n’a pas pu ouvrir les deux DWG, aucun des 20 n’a donc réussi. Dans 12 cas, le dessin lui-même avait le bon aspect dans les deux applications. LibreCAD a aussi changé les unités dans trois de ces 12 et perdu des onglets de page dans quatre des 18 copies. Notre première vue de deux autres ne montrait qu’un coin, nous n’avons donc pas pu juger leur aspect. QCAD Community n’a pas non plus pu ouvrir les deux DWG, et aucun des 20 n’a réussi. Dans 12 cas, le dessin lui-même avait le bon aspect dans les deux applications. QCAD Community a ajouté un onglet de page vide à 14 copies, y compris ces 12, et des types de ligne inutilisés à 17 des 18 copies enregistrées. CADCraft a ajouté un calque vide à 17 copies. Dans une autre, deux lignes sous les notes de perçage ont été raccourcies. Il n’a pas pu ouvrir les deux DWG, et aucun des 20 n’a réussi. Dans 14 cas, le dessin lui-même avait le bon aspect dans les deux applications. AutoCAD n’a pas pu ouvrir une des copies de chacune de ces trois applications. AutoCAD est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il compte pour la note maximale dans Global.\n\nNous n’avons pas mesuré la vitesse. Développement mesure la part des mois complets avec une version publique depuis le lancement, jusqu’à douze mois. Les rapports de bogues ne comptent pas pour les avis des utilisateurs. Dernière mise à jour décembre 2026."
+      "h": "397c72d34b80",
+      "t": "Nous avons utilisé la documentation d’Autodesk pour AutoCAD. Nous avons utilisé CADCraft web 0.21.0 pour remplir le panneau arrière Jubilee de Joshua Vasquez (CC BY 4.0), imprimer un PDF monochrome et modifier le hachurage après avoir rouvert le DXF. Nous avons aussi essayé d’ajouter un DWG et un DXF comme références. Nous avons utilisé les sources de web 0.21.0 pour le DWG, les hachurages, les styles de tracé, la modélisation 3D, les mises en page et le DXF. Nous avons également consulté la documentation de la version de bureau 0.22.1 sur le DWG, les liens CSV et les dessins liés. Les autres lignes s’appuient sur les sources de la version 0.22.1.\n\nNous avons testé LibreCAD 2.2.1.6 et QCAD Community 27.1.0.0 dans leurs fenêtres sous Linux. Nous avons compilé l’édition gratuite de QCAD à partir du code source, en apportant de petits changements pour la compatibilité avec Linux et Qt.\n\nPour nos vérifications des fonctionnalités sous Linux, nous avons essayé chaque DWG au moins deux fois. LibreCAD n’a pu ouvrir aucun des cinq DWG, dont deux dessins R14. QCAD Community n’a pu ouvrir aucun des trois fichiers R14 que nous avons essayés. Nous avons vérifié les DXF enregistrés dans chaque application et utilisé des scripts pour examiner le contenu des feuilles. Dans les deux applications, nous avons aussi essayé les accrochages, les calques, les blocs, les hachurages, les notes mises en forme, les PDF en noir et blanc et les copies circulaires. Les autres détails sur les fonctionnalités proviennent de la documentation des éditeurs et du code source public.\n\nToutes les fonctionnalités ont le même poids, avec une demi-note pour la prise en charge partielle. Pour LibreCAD et QCAD Community, nous avons considéré une fonctionnalité comme absente lorsque nous ne la trouvions ni dans la documentation de l’éditeur ni dans le code source public de la version testée. Si QCAD propose une de ces fonctionnalités uniquement dans Professional, elle compte comme une prise en charge partielle, même si Community ne l’inclut pas.\n\nPour la compatibilité, nous avons utilisé le même ensemble de 20 dessins avec CADCraft web 0.21.0, QCAD Community et LibreCAD. Ces 20 dessins sont des fichiers publics représentant des pièces mécaniques, des panneaux et des composants de bâtiment, publiés par sept entreprises et projets de matériel libre. La plupart représentent une seule pièce, et huit comptent moins de 20 formes. Ils ne montrent pas comment une application gère un ensemble complet de plans de construction. Un dessin devait avoir le bon aspect dans l’application testée, puis dans AutoCAD. Nous n’avons compté que les copies qui conservaient notre modification sans autre changement. Les éléments inutilisés ajoutés ou supprimés par une application, comme un calque vide ou un type de ligne inutilisé, comptent comme une modification. LibreCAD a ajouté des types de ligne inutilisés aux 18 copies enregistrées et n’a pas pu ouvrir les deux DWG : aucune des 20 copies n’a donc réussi le test. Dans 12 cas, le dessin lui-même avait le bon aspect dans les deux applications. LibreCAD a aussi modifié les unités dans trois de ces 12 copies et supprimé des onglets de page dans quatre des 18 copies. Dans deux autres, le premier affichage ne montrait qu’un coin, ce qui nous a empêchés d’en évaluer l’aspect. QCAD Community n’a pas pu ouvrir les deux DWG non plus, et aucune des 20 copies n’a réussi le test. Dans 12 cas, le dessin lui-même avait le bon aspect dans les deux applications. QCAD Community a ajouté un onglet de page vide à 14 copies, y compris ces 12, ainsi que des types de ligne inutilisés à 17 des 18 copies enregistrées. CADCraft a ajouté un calque vide à 17 copies. Dans une autre, deux lignes sous les notes de perçage étaient raccourcies. L’application n’a pas pu ouvrir les deux DWG, et aucune des 20 copies n’a réussi le test. Dans 14 cas, le dessin lui-même avait le bon aspect dans les deux applications. AutoCAD n’a pas pu ouvrir l’une des copies issues de chacune de ces trois applications. AutoCAD sert de référence pour son propre format : nous ne l’avons donc pas testé séparément. Il obtient la note maximale en Global.\n\nLe développement mesure la part des mois complets ayant donné lieu à une version publique depuis le lancement, jusqu’à un maximum de douze mois. Les rapports de bogues ne comptent pas dans les avis des utilisateurs. Dernière mise à jour : décembre 2026."
     },
     "cmp:autocad:row:dwg-files.note": {
       "h": "3e8c6cc80181",
@@ -745,16 +701,24 @@
       "t": "GitHub, 2026, sur le dézoom"
     },
     "cmp:autocad:trial.summary": {
-      "h": "ed32492c5f41",
-      "t": "CADCraft a été plus rapide qu’AutoCAD sur les quatre tâches comptées sur un dessin lourd de 300,000 lignes et formes. Celle que vous sentiriez vraiment est le déplacement du dessin entier : environ deux secondes dans CADCraft, environ onze dans AutoCAD. Le dézoom et la création d’un PDF ont pris à AutoCAD environ une seconde de plus chacun, et l’ouverture du fichier a pris environ une seconde dans les deux."
+      "h": "3736a101f902",
+      "t": "CADCraft nous a fait gagner le plus de temps lors du déplacement d’un dessin entier. Pour un grand plan comme le nôtre, il fallait attendre environ deux secondes, contre onze dans AutoCAD.\n\nCADCraft a aussi dézoomé et créé un PDF plus rapidement. Il a ouvert le fichier un peu plus vite également, mais les deux applications étaient assez rapides pour que vous le remarquiez à peine."
     },
     "cmp:autocad:trial.method": {
       "h": "d893dfb9ae25",
       "t": "Nous avons chronométré les deux applications sur le même MacBook Pro (M5 Pro, 48 GB de mémoire, macOS 27.2) le 25 décembre 2026 : AutoCAD 2027 (26.0.119.246, version d’essai) et CADCraft 0.21.0 dans une version de test de Chrome avec un profil vide. Le dessin est un fichier DXF de 28.8 MB avec 300,000 lignes, cercles, arcs et cadres fermés sur six calques, créé par notre propre script. Chaque application a fait chaque tâche trois fois et le temps médian compte. Le chronomètre s’arrête lorsque l’image a cessé de changer ou que le fichier est complet. Chaque application obtient un dixième de seconde par tâche sans déduction, et une tâche ne compte que si au moins une application a mis une seconde ou plus. Un lecteur séparé a vérifié les images sans voir les temps et a confirmé où notre chronomètre s’arrêtait. L’ouverture va de l’appui sur Open dans la fenêtre de fichier jusqu’à ce que tout le dessin ait fini d’apparaître. Le dézoom va d’un clic sur la commande zoom-to-everything jusqu’à ce que l’image ait fini de changer. Pour le déplacement, nous additionnons les attentes après chaque entrée : tout sélectionner, choisir Move, cliquer un point de départ et cliquer la cible. Le PDF montre le dessin déplacé, et son temps va du dernier clic ou de Return jusqu’à ce que le fichier soit complètement écrit. Nous avons aussi enregistré le dessin déplacé au format DXF. Les deux applications ont mis bien moins d’une seconde, cela ne compte donc pas. La longue attente d’AutoCAD lors du déplacement vient après le clic sur le point de départ : environ neuf de ses onze secondes. Tout sélectionner a pris à AutoCAD environ une demi-seconde et à CADCraft une seconde. Nous ne savons pas pourquoi le point de départ prend si longtemps. Nous avons choisi Move dans le menu d’AutoCAD, car son bouton de barre d’outils affichait une boîte d’astuce sur le dessin lors de notre premier essai. Ouvrir ce menu a pris moins d’un millième de seconde, et la note d’AutoCAD est la même sans lui. Lorsque vous dézoomez, AutoCAD glisse vers la nouvelle vue, ce qui prend l’essentiel de ses 1.2 secondes. CADCraft y saute en une étape. Nous avons laissé ce réglage tel que nous l’avons trouvé. Même sans temps compté pour le glissement, AutoCAD obtiendrait toujours un D. CADCraft n’affichait pas tout le dessin juste après l’ouverture. Il fallait un clic de plus pour l’adapter à l’écran, et ce clic est compté. AutoCAD affichait tout le dessin d’un coup. CADCraft a continué à travailler entre les étapes du déplacement dans la série 2, pendant 1.9 secondes. Inclure ces 1.9 secondes dans la série 2 laisserait la médiane et les deux notes inchangées. Un autre programme a supprimé des fichiers sur ce Mac jusqu’à 30 secondes avant la série 2 de CADCraft. La charge des autres programmes est restée dans notre limite, la série compte donc. Nos propres vérifications ont tourné pendant une partie de l’ouverture dans les deux applications, environ 8% du temps dans AutoCAD et 5% dans CADCraft. Retirées, les notes sont les mêmes. Aucune série n’a été rejetée et aucune application n’a planté dans une série comptée. Les lettres comparent uniquement ces deux applications. Dans les trois séries AutoCAD, le test de zoom a commencé zoomé sur la partie du dessin juste au-dessus de celle prévue. Nous n’avons pas mesuré si cela change le temps. La liste des fenêtres n’a été enregistrée qu’au début du test dans chaque série, pas pendant."
     },
-    "cmp:autocad:trial.urn": {
-      "h": "7c70241e7cf9",
-      "t": "La note de vitesse d’AutoCAD vient de notre comparaison avec CADCraft. Nous n’avons chronométré ni LibreCAD ni QCAD."
+    "cmp:autocad:add[0].summary": {
+      "h": "fd64d92ba47d",
+      "t": "Sous Linux, CADCraft a ouvert le dessin en 3.4 secondes et l’a ajusté à l’écran quatre fois en 1.6 secondes. LibreCAD a déplacé l’ensemble le plus rapidement, en 4.4 secondes, contre 7 secondes pour CADCraft et près de 2 minutes pour QCAD Community."
+    },
+    "cmp:autocad:add[0].method": {
+      "h": "751693cc7acf",
+      "t": "Le 26 décembre 2026, nous avons exécuté chaque tâche trois fois sur un ordinateur cloud Ubuntu 24.04 avec 16 processeurs virtuels et un NVIDIA L4. Nous avons compilé LibreCAD 2.2.1.7 et QCAD Community 3.33.1 à partir du code public de leurs éditeurs. Les deux utilisaient Qt 5.15.13. Nous avons utilisé le même DXF de 28.8 MB, avec 300,000 objets répartis sur six calques. Nous avons chronométré l’ouverture jusqu’à l’affichage complet du dessin, y compris la commande supplémentaire Zoom Auto de LibreCAD. Pour ajuster le dessin à l’écran à partir de vues rapprochées, nous avons additionné les temps de quatre attentes. Pour le déplacement, nous avons additionné les attentes nécessaires pour tout sélectionner, choisir Move, saisir les points de départ et d’arrivée et confirmer, y compris l’ouverture du menu de LibreCAD. Nous avons déplacé l’ensemble de 420 unités vers la droite et de 297 vers le haut. Nous avons chronométré l’apparition du dernier changement visible après chaque commande. Nous avons exécuté CADCraft 0.21.0 dans Chrome for Testing 159.0.8154.112 sur la même machine Linux. QCAD et CADCraft affichaient le dessin entier à l’ouverture. Les trois essais ont été pris en compte. Cette mesure porte sur un seul grand dessin."
+    },
+    "cmp:autocad:add[0].gn[CADCraft]": {
+      "h": "73c6e2130f71",
+      "t": "CADCraft obtient un B ici et un A sur sa propre page. Nous avons testé CADCraft sous Linux dans Chrome for Testing, en le comparant à LibreCAD et à QCAD Community. Sur Mac, nous l’avons testé face à AutoCAD : les deux notes ne sont donc pas comparables."
     },
     "cmp:autocad:qa[0][0]": {
       "h": "1f17388fe4d1",
@@ -815,22 +779,6 @@
     "cmp:autocad:qa[4][2]": {
       "h": "6e95123e96bd",
       "t": "La feuille de route de CADCraft"
-    },
-    "gr:alternatives/autocad:LibreCAD:Performance.s": {
-      "h": "bafcc833beb8",
-      "t": "Nous avons laissé LibreCAD hors du test de vitesse AutoCAD, car son application Mac n’est pas signée par son créateur."
-    },
-    "gr:alternatives/autocad:LibreCAD:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
-    "gr:alternatives/autocad:QCAD Community:Performance.s": {
-      "h": "e74de45ee6ea",
-      "t": "Nous avons laissé QCAD hors du test de vitesse AutoCAD, car son téléchargement s’ouvre sur un essai de la version payante Professional."
-    },
-    "gr:alternatives/autocad:QCAD Community:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
     }
   }
 }
