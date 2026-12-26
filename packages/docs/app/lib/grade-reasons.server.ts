@@ -48,14 +48,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
         status: "Not compared",
       },
     },
     EffectCraft: {
       Performance: {
         sentence:
-          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
         status: "Not compared",
       },
     },
@@ -1924,14 +1924,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
         status: "Not compared",
       },
     },
     EffectCraft: {
       Performance: {
         sentence:
-          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
         status: "Not compared",
       },
     },
