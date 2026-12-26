@@ -49,7 +49,7 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**GridCraft for Mac and Excel returned the same price with XLOOKUP on a small price list.** SUM, IF and COUNTIF also work. GridCraft’s documentation lists other newer favorites too, including FILTER, UNIQUE and LET. It counts 505 of Excel’s 523 functions as working. The ones left out mostly fetch something from outside the workbook, such as STOCKHISTORY and WEBSERVICE. Python in Excel doesn’t run either.",
+            "**XLOOKUP gave the same price in GridCraft’s Mac app and in Excel** on a small price list. SUM, IF and COUNTIF also work. GridCraft’s documentation lists other newer favorites too, including FILTER, UNIQUE and LET. It counts 505 of Excel’s 523 functions as working. The ones left out mostly fetch something from outside the workbook, such as STOCKHISTORY and WEBSERVICE. Python in Excel doesn’t run either.",
           ],
         },
         {
@@ -188,7 +188,7 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Keep Excel if a macro does part of your work.** GridCraft’s documentation says it can record simple macros of its own, but it can’t run Excel’s. Its command-line tool kept Excel macros in the files we edited. We don’t know whether the web or desktop app would keep them.",
+            "**Keep Excel if a macro does part of your work.** GridCraft’s documentation says it can record simple macros of its own, but it can’t run Excel’s. Keep the original. The web edition saved our macro calculator as an .xlsx file without its macros. The command-line tool kept the macros in all six .xlsm files we could edit. It refused a seventh because the sheet was protected. We didn’t test saving macros in the desktop window or running them in Excel.",
           ],
         },
       ],
@@ -260,7 +260,7 @@ export const gridcraft: AppGuide = {
           app: "Excel macros in an edited file",
           cells: [
             { status: "partial", text: "Kept, cannot run" },
-            "Keep Excel for running macros. GridCraft’s command-line tool preserved them in the files we edited. We don’t know whether the web or desktop app would.",
+            "Keep Excel for running macros. The web edition’s .xlsx copy of one calculator lost its macros. The command-line tool kept them in all six .xlsm files we could edit.",
           ],
         },
         {
@@ -279,7 +279,7 @@ export const gridcraft: AppGuide = {
         },
       ],
     },
-    body: "One person saw a repair prompt in Excel for a workbook with pictures. Excel couldn’t open some files saved by an early version of GridCraft’s command-line tool. GridCraft’s documentation says it drops slicers and timelines when it saves.",
+    body: "One person saw a repair prompt in Excel for a workbook with pictures. In someone else’s test, Excel couldn’t open some files saved by an early version of GridCraft’s command-line tool. GridCraft’s documentation says it drops slicers and timelines when it saves.",
     evidence: {
       label: "How we checked the workbooks",
       href: "#scoring",

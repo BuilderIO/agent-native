@@ -56,9 +56,9 @@ export const pdfcraft: AppGuide = {
       "**PdfCraft is most useful when you need to move whole pages.** Changing what’s on a page is less predictable. A one-word correction with PdfCraft’s command-line tool shifted the surrounding text. Get installs the web edition, which runs on your computer.",
     good: [
       "**Long PDFs are easy to navigate.** The Mac app lays out pages as thumbnails. Combine two PDFs with the command-line tool and each gets a bookmark, with its original bookmarks underneath.",
-      "**You can fill in ordinary forms.** Forms filled with PdfCraft’s Mac command-line tool kept their answers in another reader. Check them in Acrobat if that’s what the recipient uses.",
+      "**You can fill in ordinary forms.** Three forms filled in with PdfCraft’s Mac command-line tool kept their answers in another reader. We didn’t check them in Acrobat, so do that if it’s what the recipient uses.",
       "**The desktop app works offline.** You don’t need an account, and the makers say they collect no usage data. There are versions for Mac, Windows and Linux.",
-      "**The web edition leaves your original alone.** In Agent-Native Desktop 0.2.2099, Save put a new copy in Downloads with PdfCraft 0.23.2.",
+      "**The web edition leaves your original alone.** Save puts a new copy in Downloads. We checked this with PdfCraft 0.23.2 in Agent-Native Desktop 0.2.2099.",
     ],
     bad: [
       "**Don’t trust it with sensitive redactions.** Blacking out a small label in the Mac app erased the photo behind it. With the command-line tool, the word survived in hidden picture descriptions that screen readers can read.",
@@ -86,7 +86,7 @@ export const pdfcraft: AppGuide = {
         {
           app: "PDF page edits (web edition)",
           cells: [
-            { status: "partial", text: "10 of 23 passed" },
+            { status: "partial", text: "10 of 23 looked right" },
             "All 23 PDFs kept the first page rotated and the second page removed. Across 91 of 886 pages, 10 files looked right, six showed differences and seven were inconclusive.",
           ],
         },
@@ -122,7 +122,7 @@ export const pdfcraft: AppGuide = {
       "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments and reading scans, as separate checks that are not part of the file count. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.",
     ],
     [
-      "For compatibility we rotated the first page and deleted the second in PdfCraft’s web edition. All 23 kept both edits. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell whether the pages matched. Those seven don’t count as passed. We give a letter only when at least 20 files have a clear result. Here 16 did. The previous A was for the command-line tool. It doesn’t tell you how the web edition handles these files. We compared 91 of the 886 pages against the originals. PdfCraft showed a white line up to two pixels wide at the edge of some pages, and Acrobat didn’t. We had decided before counting that this line alone doesn’t fail a page. No file passed because of that, but three ended as “couldn’t tell” instead of failing. We chose the first, third, middle and last page of each document, and three pages of the shortest one. AI readers compared the originals in PdfCraft and Acrobat, and the originals with the changed copies. Acrobat’s A is for setting the PDF standard, because Adobe created PDF. We didn’t measure it.",
+      "For compatibility we rotated the first page and deleted the second in PdfCraft’s web edition. All 23 kept both edits. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell whether the pages matched. Those seven don’t count as passed. We give a letter only when at least 20 files have a clear result. Here 16 did. An earlier A came off because it was for PdfCraft’s command-line tool, and we now test the web edition. We compared 91 of the 886 pages against the originals. PdfCraft showed a white line up to two pixels wide at the edge of some pages, and Acrobat didn’t. We had decided before counting that this line alone doesn’t fail a page. No file passed because of that, but three ended as “couldn’t tell” instead of failing. We chose the first, third, middle and last page of each document, and three pages of the shortest one. AI readers compared the originals in PdfCraft and Acrobat, and the originals with the changed copies. Acrobat’s A is for setting the PDF standard, because Adobe created PDF. We didn’t measure it.",
     ],
     [
       "For the scan check, PdfCraft’s command-line tool on a Mac read ten English pages converted to pictures. We counted matching words regardless of order. We didn’t test handwriting or a scanner.",

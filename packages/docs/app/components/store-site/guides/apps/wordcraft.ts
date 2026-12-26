@@ -40,7 +40,7 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "**WordCraft suits a letter or report you write on your own.** If you’re checking a table with a colleague, search for its title. Different line breaks can move it off the page they’re looking at, even when the page count stays the same.",
+      "**WordCraft suits a letter or report you write on your own.** If someone asks you to check the table on page 12, search for its title instead. Line breaks can differ from Word’s even when the page count is the same, so you may be looking at different pages.",
     good: [
       "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons.",
       "**Most documents kept their page count.** In a separate comparison, PDFs from WordCraft’s Mac command-line tool matched the length of the authors’ PDFs from Word in 18 of 22 cases.",
@@ -73,7 +73,7 @@ export const wordcraft: AppGuide = {
           app: "Word file saved by WordCraft, reopened in Word",
           cells: [
             { status: "partial", text: "9 of 12 came back right" },
-            "After a small edit in WordCraft’s web edition, nine of 12 GOV.UK documents looked right back in Word. One table lost its black shading and its white headings turned black on white.",
+            "After a small edit in WordCraft’s web edition, nine of 12 GOV.UK documents looked right back in Word. In one that didn’t, a table lost its black shading, so its white headings turned black on white.",
           ],
         },
         {
@@ -87,12 +87,12 @@ export const wordcraft: AppGuide = {
           app: "Long tables in a PDF",
           cells: [
             { status: "partial", text: "44 pages became 53" },
-            "The extra nine pages in a United Nations budget came from converting it with WordCraft’s Mac command-line tool. Check references to page numbers.",
+            "A 44-page United Nations budget became 53 pages when WordCraft’s Mac command-line tool made the PDF. Check references to page numbers.",
           ],
         },
       ],
     },
-    body: "**WordCraft’s command-line tool kept the text, comments, footnotes, tables and tracked changes in the saved files.** That doesn’t guarantee the same layout. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.",
+    body: "**We found the text, comments, footnotes, tables and tracked changes inside files saved by WordCraft’s command-line tool.** We didn’t open those files in Word. That doesn’t guarantee the same layout. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.",
     evidence: {
       label: "WordCraft’s own list of what it can’t do yet",
       href: "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",

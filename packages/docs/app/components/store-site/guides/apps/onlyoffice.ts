@@ -66,8 +66,8 @@ export const onlyoffice: AppGuide = {
         {
           app: "Edited Word files back in Word (.docx)",
           cells: [
-            { status: "partial", text: "9 of 12 passed" },
-            "Nine of 12 documents looked right back in Word after editing in ONLYOFFICE’s desktop app. One picked up hyphens throughout. We didn’t check the layout in ONLYOFFICE itself. In other files we saved, words ran together in some captions, tracked changes were split into smaller pieces and some hidden comments lost their links, so Word may not show them.",
+            { status: "partial", text: "9 of 12 looked right" },
+            "Nine of 12 documents looked right back in Word after editing in ONLYOFFICE’s desktop app. In one that didn’t, words were newly hyphenated throughout. We didn’t check the layout in ONLYOFFICE itself. In other files we saved, words ran together in some captions, tracked changes were split into smaller pieces and some hidden comments lost their links, so Word may not show them.",
           ],
         },
         {

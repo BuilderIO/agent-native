@@ -46,7 +46,7 @@ export const appflowy: AppGuide = {
       "**You can get your work back out.** Save a page as a PDF, a web page or Markdown, and a table as a CSV file. The Export Markdown mod in Apps & Mods saves a folder of pages at once. Keep separate copies of attachments, chats and databases.",
     ],
     bad: [
-      "**Try a small project before you switch.** On a Mac set to US Pacific time, every date in our imported CSV files moved a day early. Pictures stored beside Markdown pages didn’t load.",
+      "**Try a small project before you switch.** On a Mac set to US Pacific time, every date in our imported CSV files moved a day early. Pictures stored beside Markdown pages didn’t load until we gave the full path to each file.",
       "**Check each page if you move back to Notion.** AppFlowy exports Markdown with almost no blank lines. Importing its ZIP into Notion left headings below the title, quotes and tables as raw text, with marks such as ##, > and |, even though our edits came back on all 12 pages.",
       "**A team pays more than on Notion Plus.** AppFlowy lists Pro at $12 per person a month with annual billing. Notion Plus costs $10 on the same terms. AppFlowy’s cloud requires Pro to add members or use a timeline.",
       "**You need a second copy of important work.** In June 2026, one Linux user said AppFlowy “completely broke” after an update, and reinstalling didn’t help. Export any page you couldn’t replace.",
@@ -57,7 +57,7 @@ export const appflowy: AppGuide = {
   body: "**A project can start as a page of notes.** Nest a page for each part of the work and put a checklist beside a picture, just as you would in Notion.",
   result:
     "When the checklist needs deadlines, a table gives you a calendar view as well as a place to record each task.",
-  snag: "If you need a timeline or forms, plan on signing in. We couldn’t use either without an account.",
+  snag: "If you need a timeline or forms, plan on signing in. We couldn’t use either without an account, and in AppFlowy’s cloud a timeline also requires Pro.",
   comparison: "Features",
   tradeoff:
     "**Decide who needs access before you move.** Notion’s free plan lets you invite up to ten guests. AppFlowy’s free cloud plan is for one person. Its separate free server allows up to three guests, but it doesn’t work with the desktop or mobile apps.",
