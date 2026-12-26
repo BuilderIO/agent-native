@@ -4418,6 +4418,12 @@
         "label": "YouTube",
         "counts": [1, 0, 0],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Capterra",
+        "counts": [4, 14, 0],
+        "href": "https://www.capterra.com/p/186431/Pitch/reviews/",
+        "reviewYears": "2020 to 2023"
       }
     ],
     "bugReports": {
@@ -4709,6 +4715,17 @@
     "bugReports": {
       "GitHub": 57
     }
+  },
+  "Scribus": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Capterra",
+        "counts": [3, 13, 0],
+        "href": "https://www.capterra.com/p/230120/Scribus/reviews/",
+        "reviewYears": "2021 to 2024"
+      }
+    ]
   },
   "Shotcut": {
     "finalCheck": true,
