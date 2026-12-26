@@ -19,8 +19,8 @@ export const cadcraft: AppGuide = {
       "**CADCraft is a free, open-source drafting app for making 2D plans you can share as DXF or PDF.** The early web edition that Agent-Native installs lacks DWG support, linked drawings and autosave, so keep AutoCAD for client work that depends on them.",
     good: [
       "**Keep cutouts clear when you hatch a panel.** Our hatch stayed editable when we reopened the DXF and printed in black without filling the holes.",
-      "**Walls can line up precisely.** CADCraft’s documentation lists snaps for endpoints, midpoints and line intersections.",
-      "**You can lay out a drawing at scale.** CADCraft’s documentation describes sheet views that do this while the model stays at full size.",
+      "**Walls can line up precisely.** Snap to endpoints, midpoints and line intersections.",
+      "**You can lay out a drawing at scale.** Scale the view on the sheet while keeping the model at full size.",
     ],
     bad: [
       "**Ask for one DXF with the background included.** The separate desktop app supports DWGs and linked drawings, but saving a DWG can drop objects.",
@@ -42,7 +42,7 @@ export const cadcraft: AppGuide = {
   snag: "**Check notes that point to several places.** CADCraft’s documentation warns that separate arrows leading to the same note can merge.",
   comparison: "Features",
   tradeoff:
-    "**A sheet and a sheet set are different jobs.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager for organizing sheets across drawings and eTransmit for collecting linked files. Scores for DWG, linked tables and linked drawings include CADCraft’s desktop app; the web edition can’t attach linked drawings.",
+    "**Keep AutoCAD if you manage sheets across several drawings.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager and eTransmit for collecting linked files.\n\nScores for DWG, linked tables and linked drawings include CADCraft’s desktop app. The web edition can’t attach linked drawings.",
   performance: autocadPerformance.summary,
   compatibility: {
     heading: "Can a colleague carry on in AutoCAD?",
@@ -70,7 +70,7 @@ export const cadcraft: AppGuide = {
           app: "DXF versions",
           cells: [
             { status: "partial", text: "DXF 2000 to 2018" },
-            "CADCraft’s documentation says it can’t save R12. It also warns that separate lines connecting several arrows to one note can merge.",
+            "CADCraft can’t save R12. Separate lines connecting several arrows to one note can merge.",
           ],
         },
         {

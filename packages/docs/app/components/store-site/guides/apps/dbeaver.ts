@@ -56,7 +56,7 @@ export const dbeaver: AppGuide = {
   snag: "If you usually turn the result into a chart, TablePlus puts that option beside the grid. DBeaver reserves charts of query results for its paid editions.",
   comparison: "Features",
   tradeoff:
-    "**Look closely at what you need to compare.** DBeaver’s guide says Community can show where two schemas differ. Generating a script to make them match or checking whether the tables hold the same rows requires Enterprise or Ultimate. JetBrains documents both tools in DataGrip.",
+    "**DBeaver Community compares schemas for free.** To generate a script that makes them match or check whether two tables hold the same rows, you need Enterprise or Ultimate.\n\nDataGrip includes both tools.",
   performance: datagripPerformance.summary,
   compatibility: {
     heading: "Can I bring my database connections over?",
@@ -89,7 +89,7 @@ export const dbeaver: AppGuide = {
         },
       ],
     },
-    body: "DBeaver’s guide says it can **import a DataGrip project from its project folder**.",
+    body: "Keep the project folder so you can **import your DataGrip project into DBeaver**.",
     evidence: {
       label: "How DBeaver imports connections",
       href: "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
@@ -97,7 +97,8 @@ export const dbeaver: AppGuide = {
   },
   takeaway:
     "**Switch to DBeaver Community** if you need more than two tabs for everyday queries and edits, or want a free way to explore databases at work.\n\n**Keep DataGrip** if you often rename columns across queries or compare whole tables. It’s free for non-commercial use.\n\n**Keep TablePlus** if you like its simpler layout or often turn query results into charts.",
-  feedback: "This review covers DBeaver Community for Mac.",
+  feedback:
+    "This review covers DBeaver Community for Mac. We used the makers’ documentation for project imports, comparison tools, SQL suggestions, toolbar settings and AI chat.",
   method: [
     [
       "We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite.\n\nThe waits were about 20 seconds with PostgreSQL and about eight with SQLite.",
@@ -113,7 +114,7 @@ export const dbeaver: AppGuide = {
   studies: {
     "everyday-query": {
       heading: "Can DBeaver handle everyday queries?",
-      body: "**You can read the results without leaving the SQL editor**, and DBeaver’s guide explains how to get suggestions for table and column names as you type.\n\n**Filter large results before loading them.** When we raised the row limit, DBeaver paused on both PostgreSQL and SQLite before recovering on its own.",
+      body: "**You can read the results without leaving the SQL editor**. DBeaver can suggest table and column names as you type.\n\n**Filter large results before loading them.** When we raised the row limit, DBeaver paused on both PostgreSQL and SQLite before recovering on its own.",
       images: [
         {
           label: "DBeaver",
@@ -270,13 +271,13 @@ export const dbeaver: AppGuide = {
     ],
     [
       "Can I make DBeaver less cluttered?",
-      "**Yes. You can hide toolbar buttons you don’t use.** DBeaver’s guide shows where to find Customize Perspective in the Window menu.",
+      "**Yes. You can hide toolbar buttons you don’t use.** Choose Customize Perspective in the Window menu.",
       "Customizing DBeaver’s toolbar",
       "https://github.com/dbeaver/dbeaver/wiki/Toolbar-Customization",
     ],
     [
       "Can DBeaver write SQL for me?",
-      "**Yes, if you connect an AI service or a local model.** DBeaver’s guide lists OpenAI, GitHub Copilot and Ollama as options for turning a question into SQL.",
+      "**Yes, if you connect an AI service or a local model.** OpenAI, GitHub Copilot and Ollama are options for turning a question into SQL.",
       "DBeaver’s AI chat",
       "https://github.com/dbeaver/dbeaver/wiki/AI-chat",
     ],
