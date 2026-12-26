@@ -529,7 +529,7 @@ const article = {
   gradeMethod: "How we checked these files",
   compareCode: "Pixel comparison code",
   comparison:
-    "Can you keep editing a PSD in Photoshop? We tried the same 26 small files in PhotoCraft 0.24.6 and Compositor 2.1.1 for Mac. Each isolates one feature, such as a blend mode or color adjustment. The picture had to look right in the app and again in Photoshop, with our edit intact.",
+    "Will a PSD still look right back in Photoshop? We tried the same 26 small files in PhotoCraft 0.24.6 and Compositor 2.1.1 for Mac. Each isolates one feature, such as a blend mode or color adjustment. Our only edit was adding an empty layer. To pass, a file had to look right in the app and again in Photoshop, with that layer in place.",
   compositor:
     "Compositor opened 23 of the same 26 files and turned down the three 32-bit ones. Before importing most of them, it listed what it would change or leave out. Color adjustments caused most of its misses. It skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
   psdMethod:

@@ -180,7 +180,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my RAW photos look the same in darktable?",
-            a: "**Expect to adjust brightness first.** In darktable, 19 of 20 photos looked darker than their embedded previews, one much darker. We set exposure to +0.5 instead of darktable’s starting +0.7, which accounts for some of the difference. Two photos also looked noticeably cooler. Adjust one photo before copying edits to the rest of the shoot.",
+            a: "**Expect to adjust brightness first.** In darktable, 19 of 20 photos looked darker than the preview saved in the file, one much darker. We set exposure to +0.5 instead of darktable’s starting +0.7, which accounts for some of the difference. Two photos also looked noticeably cooler. Adjust one photo before copying edits to the rest of the shoot.",
             sources: [
               ["Where our RAW photos came from", "https://raw.pixls.us/"],
             ],
@@ -228,7 +228,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
     lightcraft: {
       intro:
-        "LightCraft is a free photo editor and organizer. We’ve paused Get because large RAW exports crash the web edition. In version 0.23.0, all five individual photos up to 42 megapixels exported at full size, but every photo of 45 megapixels or more crashed on export. Our edits survived. The Mac app opened our Canon RAW files.",
+        "LightCraft is a free photo editor and organizer. We’ve paused Get because large RAW exports crash the web edition. In version 0.23.0, all five individual photos up to 42 megapixels exported at full size, but all four from 45 to 60 megapixels crashed on export. Our edits survived. The Mac app opened our Canon RAW files.",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
@@ -259,7 +259,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           "**Compare photos side by side.** In LightCraft for Mac, we could rate the two shots and flag a favorite.",
         ],
         bad: [
-          "**Exporting RAW photos can crash the web edition.** It happened in 6 of 8 batches with a 42-megapixel photo and every export of one photo of 45 megapixels or more.",
+          "**Exporting RAW photos can crash the web edition.** It happened in 6 of 8 batches with a 42-megapixel photo, and in all four single exports from 45 to 60 megapixels.",
           "**Check the color of your RAW files.** PHLEARN and Manuel Rossi both found that older versions of LightCraft gave their photos a flatter look than Lightroom. Compare a few of your own pictures before switching.",
           "**Check the edges of automatic masks.** On a lake photo in the web edition, Sky selected part of the mountains too. For more control, draw a gradient by hand.",
           "**Keep a backup.** LightCraft’s makers call it alpha software. It doesn’t keep a second copy of your library online.",
@@ -355,7 +355,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Desktop imports Classic catalogs" },
             { status: "partial", text: "Large files crash the web edition" },
-            "Smart Collections become ordinary albums. In the 0.23.0 web edition, batches with a 42-megapixel photo crashed in 6 of 8 tries, and single photos of 45 megapixels or more crashed every time. The Mac app opened our Canon RAW photos.",
+            "Smart Collections become ordinary albums. In the 0.23.0 web edition, batches with a 42-megapixel photo crashed in 6 of 8 tries, and all four single photos from 45 to 60 megapixels crashed. The Mac app opened our Canon RAW photos.",
           ],
         },
       ],
