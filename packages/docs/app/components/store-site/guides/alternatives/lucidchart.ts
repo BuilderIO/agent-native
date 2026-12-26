@@ -287,7 +287,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         bad: [
           "**It does databases and nothing else.** Flowcharts, org charts and architecture diagrams need another tool.",
           "**Large schemas get crowded.** Users say navigating many tables is hard and the left sidebar gets cluttered.",
-          "**Imports can skip views.** A PostgreSQL file’s two tables came in without its view, and a SQLite user reported the same.",
+          "**Check for missing views after import.** drawDB imported both tables from our PostgreSQL file but left out the view without warning. A SQLite user also reported missing views.",
         ],
         quotes: [
           {

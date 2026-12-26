@@ -191,7 +191,7 @@ const omegaNebula: FileView = {
   source: "https://esahubble.org/projects/fits_liberator/m17data/",
   sourceLabel: "Download the Hubble project",
   result:
-    "We hid the adjustment on the red exposure. The warm dust clouds turned blue in both editors. The two exports differed by at most six levels per color channel.",
+    "Hiding the adjustment on the red exposure turned the warm dust clouds blue in both editors. The two exports differed by no more than six levels per color channel.",
   credit: works.omegaNebula,
   images: [
     { label: "Original", src: "/store-preview/samples/psd/m17-embedded.webp" },
@@ -523,7 +523,7 @@ const article = {
   gradeMethod: "How we checked these files",
   compareCode: "Pixel comparison code",
   comparison:
-    "We also tried the same 26 small PSDs in the PhotoCraft 0.24.6 and Compositor 2.1.1 Mac apps. Each isolates a feature such as a blend mode or a color adjustment. To pass, a file has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right.",
+    "Will a PSD still look right back in Photoshop? We tried the same 26 small files in PhotoCraft 0.24.6 and Compositor 2.1.1 for Mac. Each isolates one feature, such as a blend mode or color adjustment. Our only edit was adding an empty layer. To pass, a file had to look right in the app and again in Photoshop, with that layer in place.",
   compositor:
     "Compositor opened 23 of the same 26 files and turned down the three 32-bit ones. Before importing most of them, it listed what it would change or leave out. Color adjustments caused most of its misses. It skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
   psdMethod:

@@ -86,14 +86,14 @@ export const figcraft: AppGuide = {
           app: "Figma .fig file in",
           cells: [
             { status: "partial", text: "19 of 21 imported" },
-            "FigCraft crashed while importing the other two. We could judge the first view for only 6 of the 19, and all six showed differences.",
+            "Check the layout before you start editing. All six designs we could compare on opening looked different. We couldn’t judge the other 13 imports, and two more files crashed FigCraft on import.",
           ],
         },
         {
           app: "Figma design edited in FigCraft and saved as .fig",
           cells: [
             { status: "partial", text: "5 of 19 matched apart from our edit" },
-            "In all 19, the heading we edited stayed exact and editable. The match covers only the views we checked. FigCraft’s notes say comments, developer notes, measurements and pattern fills are left out.",
+            "Our heading stayed editable and read exactly as we wrote it in all 19 copies. The comparison covers only the views we checked. FigCraft says it leaves out comments, developer notes, measurements and pattern fills.",
           ],
         },
         {
@@ -183,7 +183,7 @@ export const figcraft: AppGuide = {
         },
         {
           text: [
-            "If you’re bringing over a Figma design, check its layout before reusing it. We only checked wrapping on a page made in FigCraft.",
+            "Check imported Figma layouts at each width you need. We tried wrapping only on a page built in FigCraft.",
           ],
         },
       ],

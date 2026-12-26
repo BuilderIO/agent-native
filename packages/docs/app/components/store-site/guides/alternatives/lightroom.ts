@@ -50,6 +50,7 @@ export const lightroomAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**You keep paying between shoots.** Adobe’s US annual plan costs $11.99 a month, even if you only edit a few times a year.",
+        "**Crashes can cost you edits.** Some Mac users report losing changes when Lightroom crashed.",
         "**Some work stays in Lightroom Classic.** Adobe’s migration guide says Lightroom leaves behind your folder structure, edit history and Smart Collections.",
       ],
       quotes: [
@@ -159,7 +160,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my RAW photos look the same in darktable?",
-            a: "**Not exactly.** Photos came out darker than the preview saved in the file in 19 of 20 cases, one much darker. Part of that was our choice: we set exposure to +0.5, while darktable itself started at +0.7. Two also looked clearly less warm. Adjust one photo to your taste, then copy those edits to the rest of the shoot.",
+            a: "**Expect to adjust brightness first.** In darktable, 19 of 20 photos looked darker than the preview saved in the file, one much darker. We set exposure to +0.5 instead of darktable’s starting +0.7, which accounts for some of the difference. Two photos also looked noticeably cooler. Adjust one photo before copying edits to the rest of the shoot.",
             sources: [
               ["Where our RAW photos came from", "https://raw.pixls.us/"],
             ],
@@ -207,7 +208,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
     lightcraft: {
       intro:
-        "LightCraft is a free photo editor and organizer. We’ve paused Get because large RAW exports crash the web edition. In version 0.23.0, all five individual photos up to 42 megapixels exported at full size, but every photo of 45 megapixels or more crashed on export. Our edits survived. The Mac app opened our Canon RAW files.",
+        "LightCraft is a free photo editor and organizer. We’ve paused Get because large RAW exports crash the web edition. In version 0.23.0, all five individual photos up to 42 megapixels exported at full size, but all four from 45 to 60 megapixels crashed on export. Our edits survived. The Mac app opened our Canon RAW files.",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
@@ -230,7 +231,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           "**Compare photos side by side.** In LightCraft for Mac, we could rate the two shots and flag a favorite.",
         ],
         bad: [
-          "**Exporting RAW photos can crash the web edition.** It happened in 6 of 8 batches with a 42-megapixel photo and every export of one photo of 45 megapixels or more.",
+          "**Exporting RAW photos can crash the web edition.** It happened in 6 of 8 batches with a 42-megapixel photo, and in all four single exports from 45 to 60 megapixels.",
           "**Check the color of your RAW files.** PHLEARN and Manuel Rossi both found that older versions of LightCraft gave their photos a flatter look than Lightroom. Compare a few of your own pictures before switching.",
           "**Check the edges of automatic masks.** On a lake photo in the web edition, Sky selected part of the mountains too. For more control, draw a gradient by hand.",
           "**Keep a backup.** LightCraft’s makers call it alpha software. It doesn’t keep a second copy of your library online.",
@@ -254,7 +255,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does LightCraft work with my camera?",
-            a: "**Check the edition, the camera model and the file format.** In LightCraft’s 0.23.0 web edition, 6 of 8 batches with a 42-megapixel RAW photo crashed, as did every export of a single RAW photo of 45 megapixels or more. Five smaller ones, up to 42 megapixels, exported one at a time. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
+            a: "**Try your camera’s RAW files before moving a shoot.** LightCraft for Mac opened our Canon files. In the web edition (0.23.0), five photos up to 42 megapixels exported individually, but all four from 45 to 60 megapixels crashed the app. Even at 42 megapixels, six of eight batches containing that photo crashed. LightCraft lists only preview support for Nikon High Efficiency files, uncompressed files from some Nikon models and compressed Olympus and OM System files.",
             sources: [
               [
                 "LightCraft’s camera notes",
@@ -325,7 +326,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Desktop imports Classic catalogs" },
             { status: "partial", text: "Large files crash the web edition" },
-            "Smart Collections become ordinary albums. In the 0.23.0 web edition, batches with a 42-megapixel photo crashed in 6 of 8 tries, and single photos of 45 megapixels or more crashed every time. The Mac app opened our Canon RAW photos.",
+            "Smart Collections become ordinary albums. In the 0.23.0 web edition, batches with a 42-megapixel photo crashed in 6 of 8 tries, and all four single photos from 45 to 60 megapixels crashed. The Mac app opened our Canon RAW photos.",
           ],
         },
       ],

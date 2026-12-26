@@ -36,7 +36,7 @@ export const svgedit: AppGuide = {
     ],
     bad: [
       "**It’s the wrong place to start a logo.** You can’t cut one shape out of another, turn a picture into shapes or keep several artboards in a file. Its PDFs hold a flat picture of the drawing too, so print work belongs in Illustrator or VectorCraft.",
-      "**Illustrator files need an extra step.** You have to export an SVG first, because SVG-Edit can’t open .ai. Check colors and shading when the drawing goes back to Illustrator. In our test, 13 of 20 edited drawings came back right.",
+      "**Export an SVG copy from Illustrator first.** SVG-Edit can’t open .ai files. Check colors and shading when you reopen the edited copy in Illustrator. Only 13 of our 20 drawings came back right.",
       "**Nobody knows who’ll look after it next.** The maintainer said in December 2026 that they’re stepping down and would like someone to take over. That doesn’t matter much for a quick fix. It does if you’re building it into your own website or business.",
     ],
   },
@@ -108,7 +108,7 @@ export const svgedit: AppGuide = {
           app: "Exported SVGs edited and returned to Illustrator",
           cells: [
             { status: "partial", text: "13 of 20 passed" },
-            "On exported SVGs, most failures were wrong colors or shading. One drawing had already failed before editing.",
+            "Check colors and shading first. Those were wrong in most of the drawings that failed. One drawing had already failed before we edited it.",
           ],
         },
       ],

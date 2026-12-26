@@ -58,21 +58,21 @@ export const compositor: AppGuide = {
           app: "Photoshop templates (19 checked)",
           cells: [
             { status: "partial", text: "10 of 19 passed" },
-            "In Compositor 1.9.5, 10 of 19 templates looked right and returned to Photoshop with our edit intact; others lost texture or shading (7) or shifted color (2).",
+            "Ten of 19 templates looked right in Compositor 1.9.5 and back in Photoshop with our edit intact. Seven lost texture or shading and two changed color.",
           ],
         },
         {
           app: "Sample PSDs (22 compared)",
           cells: [
             { status: "partial", text: "10 of 22 looked right" },
-            "In 2.1.1, 10 of 22 looked right (three 32-bit files and one artboard excluded); Brightness/Contrast, Exposure, Invert and Threshold layers were skipped, and Curves made no visible difference.",
+            "Check color adjustments first. Compositor 2.1.1 skipped Brightness/Contrast, Exposure, Invert and Threshold layers. Curves made no visible difference. We excluded three 32-bit files and one artboard.",
           ],
         },
         {
           app: "Sample PSDs sent back to Photoshop",
           cells: [
             { status: "partial", text: "9 of 10 looked right" },
-            "Of the 10 that looked right in 2.1.1 (with an empty layer added), five came back less editable; a separate 1.9.5 poster flattened its type to pixels.",
+            "After we added an empty layer in 2.1.1, nine of ten copies still looked right in Photoshop. Five of those nine were harder to edit. In a separate poster, version 1.9.5 turned type into pixels.",
           ],
         },
         {
@@ -111,7 +111,7 @@ export const compositor: AppGuide = {
       "We used Compositor 2.1.1 for the sample PSDs and their saved copies, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. We used version 1.9.5 without those limits to move the sun, send the poster back to Photoshop and reopen a saved project.",
     ],
     [
-      "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. A grade needs 20, so this is only a count. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2). Compositor no longer has a grade for compatibility. Its D came from small sample files. A count of 19 templates replaced it, and that’s too few for a grade.",
+      "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We planned to use 20 templates, but only 19 qualified for the test. A grade needs 20, so this is only a count. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2). Compositor no longer has a grade for compatibility. Its D came from small sample files. A count of 19 templates replaced it, and that’s too few for a grade.",
     ],
     [
       "The small sample files don’t count toward a grade. Compositor opened 23 of 26 sample PSDs. We excluded the three 32-bit files it refused and one artboard. Of the 22 we compared, ten looked right in Compositor. We added an empty layer to those ten and exported PSDs. A script reopened them in Photoshop. Nine still looked right with the edit in place, though five came back less editable. We allowed a difference of up to eight levels per color channel on a scale of 0 to 255.",
@@ -225,12 +225,12 @@ export const compositor: AppGuide = {
   studies: {
     "color-adjustments": {
       heading: "Color adjustments",
-      body: "**Finish color work in the app where you started it.** A layered space photo from Photoshop kept all 12 of its layers in Compositor, but the green shadows around the bright clouds turned mustard yellow, and the exported picture had no blue in it at all. Compositor warns you before importing that its color adjustments may not match. For a photo that’s already graded, bring in a flat copy instead and do the layout in Compositor.",
+      body: "**Finish color work in the app where you started it.** Compositor 1.9.5 kept all 12 layers of a Photoshop nebula photo, yet green shadows around the bright clouds turned mustard yellow. The exported picture contained no blue at all. Compositor warns before import that color adjustments may differ. For layout work, bring in a flat copy once the colors are right.",
     },
     "template-test": {
       heading: "Will your lettering come through?",
       result:
-        "**Proofread the end of every line before you publish.** On one poster, the last letter of a word vanished from the canvas and from the exported picture, even with the font installed. Photoshop and PhotoCraft showed the whole word, so try PhotoCraft first for a Photoshop poster with a lot of type.",
+        "**Check the last letter of every line before you publish.** Compositor 1.9.5 showed NICE as NIC and our replacement, LYON, as LYO. The letter was missing on the canvas and in the exported picture even with the font installed. Photoshop and PhotoCraft showed both words in full. Try PhotoCraft first for posters with lots of type.",
       advice:
         "If a letter is missing, drag the text box wider. That brought ours back, though the word then needed centering again. It’s a quick fix on one poster and a slow one across a set.",
       evidence: {
