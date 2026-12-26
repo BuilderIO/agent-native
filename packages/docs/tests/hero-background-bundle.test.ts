@@ -43,8 +43,10 @@ describeBuilt("client bundle", () => {
       (name) => /^manifest-.*\.js$/.test(name),
     );
     expect(manifests).toHaveLength(1);
+    const [filename] = manifests;
+    if (!filename) throw new Error("Missing route manifest");
     const manifest = readFileSync(
-      path.join(CLIENT_DIR, "assets", manifests[0]!),
+      path.join(CLIENT_DIR, "assets", filename),
       "utf8",
     );
     const { routes } = JSON.parse(
@@ -52,7 +54,7 @@ describeBuilt("client bundle", () => {
         .replace(/^window\.__reactRouterManifest\s*=\s*/, "")
         .replace(/;\s*$/, ""),
     ) as {
-      routes: Record<string, { module: string; imports?: string[] }>;
+      routes: Partial<Record<string, { module: string; imports?: string[] }>>;
     };
     const homepage = routes["routes/_index"];
     if (!homepage) throw new Error("Missing homepage route");
