@@ -1,4 +1,4 @@
-import { clipSlide, openslideNotes } from "../clips";
+import { openslideNotes } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, libraryOfCongress } from "../works";
 
@@ -16,16 +16,7 @@ export const openslide: AppGuide = {
     "A free slide maker with manual editing in Agent-Native and AI drafting in the terminal",
   reason:
     "Built for new widescreen talks: the Agent-Native version edits locally by hand, while the terminal version pairs with Claude Code or Codex.",
-  slides: [
-    clipSlide(openslideNotes),
-    {
-      src: "/store-preview/guides/openslide-review/agent-openslide.webp",
-      alt: "Open Slide’s Agent panel, where a request to make the cover feel warmer is being carried out by Claude Code",
-      caption: "An earlier version.",
-      width: 2000,
-      height: 1268,
-    },
-  ],
+  slides: [],
   verdict: {
     intro:
       "Open Slide is for new widescreen talks, and you’ll need to pick an edition first. **Its documentation says the terminal edition uses your Claude Code or Codex login to draft slides. The Agent-Native edition is for editing by hand, with no agent panel.** We found no PowerPoint importer in Open Slide 2.6.0’s source code, so keep PowerPoint for revising old decks.",
@@ -103,15 +94,15 @@ export const openslide: AppGuide = {
     {
       kind: "images",
       id: "agent",
-      heading: "Can AI build the whole deck for you?",
-      body: "**It can write a first draft, but you still have to check every slide.** In the terminal version, you describe a deck, the agent drafts it slide by slide, and you pin notes for revisions. It uses your existing Claude Code or Codex login, so there’s no separate AI bill. That’s from Open Slide’s documentation, because we haven’t judged the slides it makes.\n\nText can run off a slide if the agent has no browser tool to check the layout with. The Agent-Native version has no agent panel, though you can pin your own comments to parts of a slide and save changes on your Mac.",
+      heading: "Can I ask AI to revise a slide?",
+      body: "**Yes, in the terminal edition.** You can ask for a change in plain language, like making a cover feel warmer. The Agent panel in this earlier version shows Claude Code working on that request. The edition you get in Agent-Native has no agent panel.\n\nOpen Slide’s guide says you can use your Claude Code or Codex login to draft a deck and work through revisions. We haven’t judged the slides it makes. Check that the text fits, especially if the agent has no browser to check the layout.",
       images: [
         {
-          label: "Open Slide 2.6.0 · Agent-Native version",
-          src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
-          alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
-          width: 1440,
-          height: 900,
+          label: "Open Slide · earlier version",
+          src: "/store-preview/guides/openslide-review/agent-openslide.webp",
+          alt: "Open Slide’s Agent panel, where a request to make the cover feel warmer is being carried out by Claude Code",
+          width: 2000,
+          height: 1268,
         },
       ],
       credit: [
@@ -124,11 +115,43 @@ export const openslide: AppGuide = {
           text: "How agents check their slides",
           href: "https://github.com/open-slide/open-slide/pull/546",
         },
-        " · ",
-        ...creditParts([
-          libraryOfCongress("https://www.loc.gov/item/2013632217/"),
-        ]),
       ],
+    },
+    {
+      kind: "images",
+      id: "pin-a-comment",
+      heading: "How do I mark a slide that still needs work?",
+      body: "**Pin a comment to the part you want to change.** In our local build of Open Slide 2.6.0 for Agent-Native, we pinned “Add the meeting point” to the title of a slide about a coast walk. Now we know exactly where to add the address.\n\nIn this edition, you make the change yourself. If you want an agent to work through a batch of comments, use the terminal edition.",
+      images: [
+        {
+          label: "Open Slide 2.6.0 · Agent-Native version",
+          src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
+          alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
+          width: 1440,
+          height: 900,
+        },
+      ],
+      credit: creditParts([
+        libraryOfCongress("https://www.loc.gov/item/2013632217/"),
+      ]),
+    },
+    {
+      kind: "story",
+      id: "speaker-notes",
+      heading: "Where can I put a reminder for my talk?",
+      blocks: [
+        {
+          text: [
+            "**Put it in the slide’s speaker notes.** In the sample launch deck, opening Notes under the first slide gives you room to add “Ship Feb 18.” without putting the date on the cover.",
+          ],
+        },
+        {
+          text: [
+            "That works for a cue you’ll say aloud. If people need the date when they read the deck on their own, put it on the slide too.",
+          ],
+        },
+      ],
+      clip: openslideNotes,
     },
     {
       kind: "story",
