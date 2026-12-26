@@ -841,14 +841,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mailcraft-split-inbox": {
     intro:
-      "Read the mail from people first and leave newsletters and automated notices for later, without either pile getting lost.",
+      "In MailCraft’s sample inbox, you can read personal messages separately from newsletters. MailCraft can import saved .eml and .mbox files locally, but this edition can’t sync with Gmail or Outlook.",
     points: [
-      "Direct and Lists tabs carry live conversation counts, and your date headings stay in place in both.",
-      "You can leave mailing lists, newsletters, billing notices and automated updates in Lists until later.",
-      "Your messages stay where they are, and Esc brings the unified inbox straight back.",
+      "Use Direct for personal conversations and Lists for newsletters, mailing lists, billing notices and automated updates.",
+      "You can see a live conversation count on each tab and keep the date headings in both views.",
+      "Press Esc to see all the sample messages together again without moving them.",
     ],
     howTo:
-      "Open the By Date menu above your messages and choose Split inbox. Switch between Direct and Lists at the top of your inbox.",
+      "In the sample inbox, open the By Date menu and choose Split inbox. Switch between Direct and Lists above the messages.",
   },
   "figcraft-original-tabs": {
     intro:
@@ -2022,17 +2022,6 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "You open a row to answer or review the request in its original chat, and nothing is approved for you.",
       "Settled chats stay out even if a request is still pending, each waiting chat appears once, and Inbox disappears when nothing is waiting.",
       "Clear from Inbox hides only that request, and Show brings cleared requests back.",
-    ],
-    howTo:
-      "Open a row in Inbox and respond in that chat, or use Clear from Inbox to hide that one request and Show to bring it back.",
-  },
-  inbox: {
-    intro:
-      "Inbox sits above Pinned and Recents and gathers questions, approvals and plan reviews waiting across projects. Each waiting chat appears once, and answering it in its own chat returns it to its usual place.",
-    points: [
-      "Open a row to answer or review in the original chat. Nothing is approved for you.",
-      "Settled chats stay out even if a request is still pending, and Inbox disappears when nothing is waiting.",
-      "Clear from Inbox hides only that request. Show brings cleared requests back.",
     ],
     howTo:
       "Open a row in Inbox and respond in that chat, or use Clear from Inbox to hide that one request and Show to bring it back.",

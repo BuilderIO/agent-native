@@ -14,7 +14,7 @@
     "label": "Photoshop templates that kept our edit and looked right",
     "total": 19,
     "counts": {
-      "GIMP": "6 of 12 published PSDs from psd-tools matched our canvas size and average color checks in GIMP 2.10.36 on Ubuntu 24.04. Two wouldn’t open, two were cropped and two differed in color. We didn’t take these files back to Photoshop."
+      "GIMP": "6 of 12 published PSDs from psd-tools matched our canvas size and average color checks in GIMP 2.10.36 on Ubuntu 24.04. Two wouldn’t open, two were cropped and two differed in color. We couldn’t grade these results because we didn’t reopen edited copies in Photoshop."
     },
     "passed": {
       "PhotoCraft": 16,
@@ -374,7 +374,7 @@
     "label": "Drawings that opened, kept our edit and reopened correctly",
     "total": 20,
     "counts": {
-      "Inkscape": "11 of 12 published Illustrator files opened in Inkscape 1.2.2 on Ubuntu 24.04. Six matched the reference dimensions exactly and five differed by one pixel. All 11 passed our average color check. An older PostScript file wouldn’t open. We didn’t take these files back to Illustrator."
+      "Inkscape": "11 of 12 published Illustrator files opened in Inkscape 1.2.2 on Ubuntu 24.04. Six matched the reference dimensions exactly and five differed by one pixel. All 11 passed our average color check. An older PostScript file wouldn’t open. We couldn’t grade these results because we didn’t reopen edited copies in Illustrator."
     },
     "passed": {
       "SVG-Edit": 13,
