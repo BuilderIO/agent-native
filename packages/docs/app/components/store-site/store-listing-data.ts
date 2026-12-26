@@ -333,7 +333,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   gridcraft: {
     alternative: "Microsoft Excel",
     overview:
-      "GridCraft is a free, open-source alternative to Microsoft Excel for organizing data and calculating results. Build a budget or compare sales across months, with formulas and charts tied to the cells behind them.",
+      "GridCraft is a free, open-source spreadsheet editor for personal budgets and sales reports. It opens Excel workbooks with familiar tools for formulas and charts, but it can’t run Excel macros.",
     features: [
       "Organize data in a spreadsheet",
       "Calculate results with formulas",

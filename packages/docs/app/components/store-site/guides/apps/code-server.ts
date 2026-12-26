@@ -14,7 +14,7 @@ export const codeServer: AppGuide = {
     "December 2026 · VS Code (OSS) in Agent-Native · code-server 4.150.0",
   choice: "An open-source VS Code you can customize down to the layout",
   reason:
-    "VS Code (OSS) looks and works like the editor you know because it’s built from the same open code. The Agent-Native version runs on your computer.\n\nIf you host code-server yourself, you can reach the same files, terminal and extensions from a laptop or tablet.",
+    "VS Code (OSS) is the open-source editor behind VS Code, for people who want the same editor without Microsoft’s own build. Your projects and Git repositories carry over, but extensions come from Open VSX, which lacks some of Microsoft’s most popular tools. Run it inside Agent-Native, or host code-server yourself and use it in a browser.",
   verdict: {
     intro:
       "**Your code is easy to move. Your tools may be harder to replace.** Both editors open the same folders and Git repositories.\n\nVS Code (OSS) lets you change the layout with mods, but it gets extensions from Open VSX instead of Microsoft’s Marketplace.",
@@ -24,7 +24,7 @@ export const codeServer: AppGuide = {
       "**You can change the editor itself.** Coder publishes the source for code-server, so you can adapt it and host your own copy.",
     ],
     bad: [
-      "**Check your extensions first.** Open VSX listed 36 of the 50 most installed VS Code extensions we looked up. Pylance, Live Share and Microsoft’s C# and C++ tools were missing.",
+      "**Check your extensions first.** Open VSX is missing some of Microsoft’s most popular VS Code extensions, including Pylance, Live Share and Microsoft’s C# and C++ tools.",
       "**If you host it yourself, you look after the server.** Anyone who gets in can run commands on that computer. Keep the password on, and use SSH or an encrypted web address to reach it from outside your home.",
       "**A browser tab can get in the way.** If you host code-server yourself, the browser may intercept some shortcuts. On an iPad, Safari can pause the editor when you switch away.",
     ],
@@ -53,7 +53,7 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "**This is the likeliest reason to stay with VS Code.** VS Code (OSS) gets its extensions from Open VSX, a separate catalog from Microsoft’s. It listed 36 of the 50 most installed VS Code extensions we checked, including GitLens, Prettier and ESLint.",
+            "**This is the likeliest reason to stay with VS Code.** VS Code (OSS) gets its extensions from Open VSX, a separate catalog from Microsoft’s. It lists many popular extensions, including GitLens, Prettier and ESLint.",
           ],
         },
         {
@@ -170,7 +170,7 @@ export const codeServer: AppGuide = {
         },
         {
           text: [
-            "To start, install code-server on a Windows, Mac or Linux computer, open its address in a browser and enter the password it created for you. Several people keep it on a home server or a rented one, and some run it in a container.",
+            "Setup means installing code-server on a computer you look after and opening it in a browser. Several people keep it on a home server or a rented one, and some run it in a container.",
           ],
         },
         {
@@ -424,7 +424,7 @@ export const codeServer: AppGuide = {
     ],
     [
       "Can I host code-server on Windows?",
-      "**Yes.** Coder added Windows downloads in September 2026. Look for the Windows download on Coder’s GitHub releases page.\n\nYou can also connect from Windows to a host running macOS or Linux.",
+      "**Yes.** Coder offers a Windows download from its GitHub releases page.\n\nYou can also connect from Windows to a host running macOS or Linux.",
       "The first Windows release",
       "https://github.com/coder/code-server/releases/tag/v4.137.0",
     ],
