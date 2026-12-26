@@ -616,8 +616,8 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Compatibility: {
         sentence:
-          "We haven’t tested Figma designs in the edition of Agent-Native Design that Get installs.",
-        status: "Not tested",
+          "Agent-Native Design opened all 21 published Figma designs with their heading text intact, but we didn’t check how they looked or send copies back to Figma, so there is no grade.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -629,13 +629,6 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    FigCraft: {
-      Compatibility: {
-        sentence:
-          "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. We couldn’t check the other nine designs.",
-        status: "Not graded",
-      },
-    },
     Figma: {
       Performance: {
         sentence: "We haven’t timed Figma.",
@@ -643,11 +636,6 @@ export const gradeReasons: Partial<
       },
     },
     OpenPencil: {
-      Compatibility: {
-        sentence:
-          "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. We couldn’t check the other nine designs.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
@@ -2534,13 +2522,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/figcraft": {
-    FigCraft: {
-      Compatibility: {
-        sentence:
-          "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. We couldn’t check the other nine designs.",
-        status: "Not graded",
-      },
-    },
     Figma: {
       Performance: {
         sentence: "We haven’t timed Figma.",
@@ -3146,11 +3127,6 @@ export const gradeReasons: Partial<
       },
     },
     OpenPencil: {
-      Compatibility: {
-        sentence:
-          "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. We couldn’t check the other nine designs.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",

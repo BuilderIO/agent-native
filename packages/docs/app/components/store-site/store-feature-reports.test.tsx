@@ -798,15 +798,18 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
     }
   },
 );
-// oracle-change: The picture-only .fig test is gone, because it says nothing about what stays editable. Nobody but Figma has a grade for .fig files.
-it.each(["FigCraft", "OpenPencil"])(
-  "leaves %s’s Compatibility ungraded after its .fig files were tried",
-  async (name) => {
+// oracle-change: Count the clear outcomes from the same 21 published designs (full return, never opening only).
+it.each([
+  ["FigCraft", 18],
+  ["OpenPencil", 12],
+] as const)(
+  "grades %s on the files with a clear result",
+  async (name, total) => {
     const { benchmarkRows, guideScores } =
       await import("../../lib/store-report.server");
     const { alternatives } = await import("./store-alternatives-data");
     const { guideScore } = await import("./store-file-results");
-    const { appValues, gradeText } = await import("./store-scoring");
+    const { appValues, gradeSample } = await import("./store-scoring");
     const rows = [
       ...benchmarkRows(),
       ...alternatives.flatMap((guide) => guideScores(guide).rows),
@@ -815,8 +818,9 @@ it.each(["FigCraft", "OpenPencil"])(
     for (const row of rows) {
       const cell = appValues(guideScore(row)).cells[1];
       ok(cell);
-      // oracle-change: The .fig files have now been tried, with too few first views to grade, so the status is Not graded.
-      expect(gradeText(cell)).toMatch(/^(Not graded)$/);
+      expect(cell.value).toBe(0);
+      expect(cell.fileResult?.detail).toContain("0 of " + total + " designs passed");
+      expect(gradeSample(cell)).toBe("0 of " + total + " files");
     }
   },
 );
@@ -861,11 +865,10 @@ it("gives the Office apps no Compatibility grade without tests on real files", a
   const { fileResult } = await import("./store-file-results");
   // oracle-change: GridCraft has an Excel file grade from 20 published workbooks.
   expect(["WordCraft", "DeckCraft"].filter(fileResult)).toEqual(["DeckCraft"]);
-  // oracle-change: FigCraft has no file result now that the picture-only test is gone.
   expect(
     ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
-    // oracle-change: PhotoCraft has 19 published templates.
-  ).toEqual(["PhotoCraft", "VS Code (OSS)"]);
+    // oracle-change: FigCraft has a result from the edit and return test. PhotoCraft has 19 published templates.
+  ).toEqual(["PhotoCraft", "FigCraft", "VS Code (OSS)"]);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {

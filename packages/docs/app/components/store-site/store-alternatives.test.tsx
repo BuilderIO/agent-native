@@ -410,14 +410,15 @@ it("includes the editable drawing pairs in every translated edition and keeps th
   ).toEqual([]);
 });
 
-it("leads the Figma guide with FigCraft, its mods and everyone’s price", async () => {
+// oracle-change: FigCraft and OpenPencil now have measured Compatibility grades of 0, so Agent-Native Design (no Compatibility grade) leads the Figma guide.
+it("leads the Figma guide with Agent-Native Design, FigCraft’s mods and everyone’s price", async () => {
   const path = "/apps/alternatives/figma/";
   const page = await loader({
     params: { slug: "figma" },
     request: new Request(siteUrl + path),
   });
   if (!("title" in page)) throw new Error("Expected a comparison");
-  expect(page.items[0]?.path).toBe("/apps/store/figcraft/");
+  expect(page.items[0]?.path).toBe("/apps/store/design/");
   expect(
     page.tasks.filter((t) => t.mod.app === "figcraft").map((t) => t.mod.id),
   ).toEqual(modsForApp("figcraft").map((m) => m.id));

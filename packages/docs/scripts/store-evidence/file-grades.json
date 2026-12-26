@@ -22,6 +22,22 @@
       "Compositor": "10 of 19 templates looked right in Compositor 1.9.5, opened in Photoshop with our edit in place, and still looked right there. All 10 came back less editable, because their Smart Objects had become ordinary pictures. Based on 19 free Photoshop templates from two design sites. None had a separate text layer, and we didn’t test photo edits or paintings."
     }
   },
+  "figma": {
+    "label": "Designs that looked right in both editors and kept the edit",
+    "total": 21,
+    "totals": {
+      "FigCraft": 18,
+      "OpenPencil": 12
+    },
+    "passed": {
+      "FigCraft": 0,
+      "OpenPencil": 0
+    },
+    "notes": {
+      "FigCraft": "0 of 18 designs passed. We tried 21. For three, the copy looked right in Figma but we couldn’t check the first view in FigCraft.",
+      "OpenPencil": "0 of 12 designs passed. We tried 21. For nine, the copy looked right in Figma but we couldn’t check the first view in OpenPencil."
+    }
+  },
   "after-effects": {
     "label": "Projects that opened correctly",
     "total": 20,
