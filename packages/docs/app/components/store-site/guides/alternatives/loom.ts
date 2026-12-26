@@ -12,7 +12,7 @@ export const loomAlternatives: AlternativesGuide = {
   ],
   lead: "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos. **Cap** gives you a native recorder with a local editor, and **Agent-Native Clips** lets you connect your own storage.",
   overview:
-    "Cap is a native app with a full local editor, and Agent-Native Clips is free for commercial use with storage you connect yourself. Neither replaces Loom on a phone, and Loom still looks after the videos for you. Cap’s free plan is for personal use, so check its paid desktop license before recording work.",
+    "Recording for work? Agent-Native Clips is free for that too, but you set up the storage yourself. Cap’s free plan covers personal use only, so check its paid desktop license first. Neither replaces Loom on a phone.",
   original: {
     intro:
       "Loom records your screen and camera, stores the video and gives you a link to send.",
@@ -209,16 +209,16 @@ export const loomAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Copies when Loom offers the MP4" },
             "Storage you connect",
-            "This works for public Loom videos. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom's free Starter plan includes no downloads.",
+            "This works for public Loom videos. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom’s free Starter plan includes no downloads.",
           ],
         },
       ],
       caption:
-        "Import behavior comes from Cap's and Clips' documentation. We haven’t tried either import.",
+        "This comes from Cap’s and Clips’ documentation. We haven’t tried either import.",
     },
     body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim. If it still plays from Loom, you don’t have your own copy yet.",
     evidence: {
-      label: "Cap's guide to moving from Loom",
+      label: "Cap’s guide to moving from Loom",
       href: "https://cap.so/docs/migrating-to-cap",
     },
   },

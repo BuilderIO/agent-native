@@ -1181,7 +1181,7 @@ export const gradeReasons: Partial<
     Cap: {
       Compatibility: {
         sentence:
-          "We added Cap on December 24, 2026, and haven’t checked whether its Loom imports and exported files open cleanly in the other apps yet.",
+          "We haven’t checked yet whether Cap’s Loom imports work, or whether its exported files open cleanly in the other apps.",
         status: "Not tested",
       },
       Performance: {

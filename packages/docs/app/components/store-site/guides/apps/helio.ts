@@ -27,7 +27,7 @@ export const helio: AppGuide = {
   ],
   verdict: {
     intro:
-      "Helio is closer to a composer’s notebook than a studio. You can see how the parts fit together as you write. Recording and mixing happen elsewhere.",
+      "Helio is closer to a composer’s notebook than a studio. You can see how the parts fit together as you write. Use another app to record vocals or guitar and mix them with the tune.",
     good: [
       "**It helps you stay in key.** Name a scale and its rows turn lighter, so a wrong note stands out before you hear it. Helio’s chord menu also starts with chords that fit.",
       "**You can sketch on a phone.** Helio has mobile and desktop editions. If you start a tune on your phone, you’ll need to move the file to your computer yourself.",
@@ -40,9 +40,9 @@ export const helio: AppGuide = {
     ],
   },
   headline: "Can Helio replace Ableton Live?",
-  body: "**Helio lets you see how a melody moves against the bass.** Each part has its own color on the same grid. You’ll still need another app to record, perform or mix.",
+  body: "**Helio lets you see how a melody moves against the bass.** Each part has its own color on the same grid. Use another app to record audio, mix tracks or launch clips on stage.",
   result:
-    "Check the accents if you export a melody as MIDI. In a short exercise on the Mac, the edited pitches, start times and lengths all came through, but Helio lowered the velocity of each note from 96 to 95.",
+    "Export your melody as MIDI to finish it in another app. In a 16-note melody we exported on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95. We haven’t opened the file in another app.",
   snag: "The same note can have different names in two editors. Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything.",
   comparison: "Features",
   tradeoff:
@@ -59,7 +59,7 @@ export const helio: AppGuide = {
           app: "Live melody exported as MIDI, into Helio",
           cells: [
             { status: "unknown", text: "Not tried with a file from Live" },
-            "Helio can open a MIDI file, so export the clip from Live as MIDI. Our Mac exercise used a separate MIDI file.",
+            "Helio opens MIDI files, so export the clip from Live as MIDI.",
           ],
         },
         {
@@ -73,25 +73,25 @@ export const helio: AppGuide = {
           app: "Edited melody out as MIDI",
           cells: [
             { status: "partial", text: "Pitches carry; velocity shifts" },
-            "That’s what we saw in our Mac exercise. Each note’s velocity went from 96 to 95.",
+            "In a short melody on a Mac, pitches and timing survived the export. Each note’s velocity went from 96 to 95.",
           ],
         },
       ],
     },
     body: "",
     evidence: {
-      label: "The separate MIDI exercise in Helio for Mac",
+      label: "How we checked MIDI export in Helio for Mac",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#editing-a-midi-note-in-opendaw-and-helio",
     },
   },
   takeaway:
-    "**Choose Helio if you think in melodies and chords and want somewhere quiet to work them out**, if you use Linux, or if you’re curious about scales you’ve never played in. It’s free, so it costs nothing to use it beside Ableton Live. **Stay with Ableton Live for anything you have to record, perform or mix.** If you want beats and built-in sounds without paying, openDAW is the better free choice.",
+    "**Choose Helio if you think in melodies and chords and want somewhere quiet to work them out**, if you use Linux, or if you’re curious about scales you’ve never played in. It’s free, so it costs nothing to use it beside Ableton Live. **Stay with Ableton Live for audio recording, live performance or mixing.** If you want beats and built-in sounds without paying, openDAW is the better free choice.",
   method: [
     [
       "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We removed Helio’s Development grade because we couldn’t verify release dates for the versions on its change list.",
+      "Helio has no Development grade, because we couldn’t verify release dates for the versions on its change list.",
     ],
   ],
   credits: [
@@ -141,7 +141,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "saving",
       heading: "Does Helio keep my work when I close it?",
-      body: "**Yes. An edited melody was still there when we reopened Helio on the Mac.** Before you rewrite a passage, save a version in the project. Then you can return to the earlier idea without keeping a folder full of copies. Keep a backup of the project somewhere else too.",
+      body: "**Yes. On a Mac, our edited melody was still there after we quit and reopened Helio.** Before you rewrite a passage, save a version in the project. Then you can return to the earlier idea without keeping a folder full of copies. Keep a backup of the project somewhere else too.",
       images: [
         {
           label: "Helio, before we closed it",
