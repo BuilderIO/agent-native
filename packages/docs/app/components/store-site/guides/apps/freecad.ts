@@ -17,7 +17,7 @@ export const freecad: AppGuide = {
     "FreeCAD is a good fit for designing parts you expect to resize. The harder question is whether your next revision starts from a FreeCAD sketch or a customer’s SOLIDWORKS file.",
   verdict: {
     intro:
-      "**FreeCAD is a free 3D design app for people who want to model parts, check the fit and plan milling cuts in one place.** If a supplier expects you to edit a SOLIDWORKS sketch, ask whether they can accept a STEP model instead.",
+      "FreeCAD combines 3D design and milling tools in a free app. When a supplier asks you to move one hole, it matters **how much of the original sketch you can edit**.",
     good: [
       "**Make several sizes from one design.** A spreadsheet can control a part’s thickness while its recess and threaded holes stay in place.",
       "**Show someone how it goes together.** Save a view with the parts pulled clear, and you can bring it back after closing the assembly.",
