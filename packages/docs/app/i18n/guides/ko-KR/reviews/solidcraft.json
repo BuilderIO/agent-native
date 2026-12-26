@@ -4,41 +4,9 @@
       "h": "c542097d9808",
       "t": "SolidCraft 리뷰: SOLIDWORKS와 비교한 무료 3D 설계 앱"
     },
-    "rev:solidcraft:desc": {
-      "h": "1ec5cc8b0ec7",
-      "t": "SolidCraft는 새로 설계한 부품을 출력할 수 있는 무료 오픈 소스 CAD 앱입니다. 기존 SOLIDWORKS 스케치와 어셈블리를 편집하거나 가공을 계획하는 기능은 제공하지 않습니다."
-    },
     "rev:solidcraft:edition": {
-      "h": "3c9d631f1884",
-      "t": "2026년 12월 리뷰 · SolidCraft 0.69.1 문서 및 사용자 보고"
-    },
-    "rev:solidcraft:v.intro": {
-      "h": "6a88f87ca3a2",
-      "t": "**출력할 새 부품을 설계한다면 SolidCraft가 잘 맞습니다.** 공급업체가 만든 원본 스케치나 어셈블리 메이트를 편집해야 한다면 SOLIDWORKS를 계속 사용하세요."
-    },
-    "rev:solidcraft:v.good[0]": {
-      "h": "b0eac0a67c8e",
-      "t": "**SolidCraft의 파일 안내에는 STL 및 3MF 내보내기가 나와 있습니다.** 출력하기 전에 슬라이서에서 치수를 확인하세요."
-    },
-    "rev:solidcraft:v.good[1]": {
-      "h": "0bf87b3bf57a",
-      "t": "**작업장에 도면을 전달하세요.** SolidCraft에서는 여러 뷰와 치수가 포함된 도면 시트를 만들 수 있습니다."
-    },
-    "rev:solidcraft:v.good[2]": {
-      "h": "d4a2f39cd7db",
-      "t": "**사용자들은 AI로 부품을 만들었다고 합니다.** SolidCraft 문서에 따르면 데스크톱 채팅은 Claude Code 및 Codex와 함께 사용할 수 있습니다."
-    },
-    "rev:solidcraft:v.bad[0]": {
-      "h": "874dfe7ccb00",
-      "t": "**STEP 사본이 필요합니다.** SolidCraft의 파일 안내에는 SOLIDWORKS 기본 부품이나 어셈블리를 여는 방법이 나와 있지 않습니다."
-    },
-    "rev:solidcraft:v.bad[1]": {
-      "h": "9729b57a3886",
-      "t": "**필요한 에디션을 확인하세요.** SolidCraft 문서에 따르면 AI 채팅과 컴퓨터의 슬라이서로 부품을 바로 보내는 기능은 데스크톱 앱에서 사용할 수 있습니다."
-    },
-    "rev:solidcraft:v.bad[2]": {
-      "h": "9bce0d6c6ce4",
-      "t": "**밀링에는 다른 도구가 필요합니다.** SOLIDWORKS는 구독 시 기본 밀링 기능을 제공하지만, SolidCraft는 가공 기능을 로드맵에 포함하고 있습니다."
+      "h": "72f2560678de",
+      "t": "2026년 12월 검토"
     },
     "rev:solidcraft:choice": {
       "h": "7a73f460387d",
@@ -69,28 +37,68 @@
       "t": "기능"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "77d31461a1c6",
-      "t": "**SolidCraft 문서에는 렌더링을 위한 내장 작업 공간이 안내되어 있습니다.** SOLIDWORKS에서는 사실적인 렌더링 기능을 Professional 및 Premium에 제공합니다."
+      "h": "c1cdef9eab47",
+      "t": "**SolidCraft에는 모델을 렌더링하는 작업 공간이 포함되어 있습니다.** SOLIDWORKS에서 Visualize를 사용하려면 Professional 또는 Premium이 필요합니다."
     },
     "rev:solidcraft:takeaway": {
       "h": "efaf5797362c",
       "t": "**출력할 새 부품을 설계한다면 SolidCraft를 사용해 보세요.** 케이스나 브래킷부터 시작해 치수를 바꾸고, 외부로 보내기 전에 도면을 확인하세요.\n\n취미 프로젝트에는 SOLIDWORKS의 연간 $48 Makers 에디션도 있습니다. 상용 SOLIDWORKS에서는 기본 Makers 파일을 열 수 없습니다.\n\n**고객이 스케치나 어셈블리를 수정해야 한다면 SOLIDWORKS를 계속 사용하세요.** STEP 사본에는 설계 이력이 남지 않습니다.\n\n밀링용 절삭 계획이 필요하다면 SOLIDWORKS에서 구독 시 기본 밀링 기능을 제공합니다. FreeCAD는 이 작업에 사용할 수 있는 무료 옵션입니다."
     },
     "rev:solidcraft:feedback": {
-      "h": "9018c5c3f5f4",
-      "t": "SolidCraft 0.69.1 및 SOLIDWORKS Design Standard 제작사의 문서를 비교했습니다. 또한 Mac에서 웹 버전의 .sc 설계를 다시 열어 보고, Linux의 SolidCraft 0.73.0에서 부품 파일을 확인했습니다."
+      "h": "76adf49df468",
+      "t": "SolidCraft 0.69.1과 SOLIDWORKS Design Standard의 제작사 문서를 비교했습니다. 웹 버전에서 만든 .sc 디자인도 Mac에서 다시 열어 봤습니다."
+    },
+    "rev:solidcraft:desc": {
+      "h": "a94af6c76380",
+      "t": "SolidCraft는 출력할 부품을 만드는 무료 오픈 소스 3D 디자인 앱입니다. 기본 어셈블리를 편집하거나 가공 계획을 세워야 한다면 SOLIDWORKS를 선택하세요."
+    },
+    "rev:solidcraft:v.intro": {
+      "h": "4b8f0713d670",
+      "t": "**SolidCraft는 부품을 스케치하고 치수를 조정한 뒤 출력하려는 분을 위한 무료 3D 디자인 앱입니다.** 공급업체의 원본 스케치나 부품 간 움직임을 수정해야 한다면 SOLIDWORKS를 계속 사용하세요."
+    },
+    "rev:solidcraft:v.good[0]": {
+      "h": "72ccd5682e22",
+      "t": "**사용 중인 슬라이서를 이용하세요.** SolidCraft에서는 STL 및 3MF 파일을 내보낼 수 있습니다."
+    },
+    "rev:solidcraft:v.good[1]": {
+      "h": "3e0279788b70",
+      "t": "**작업장에 도면을 전달하세요.** 한 장에 부품의 여러 뷰와 치수를 배치하세요."
+    },
+    "rev:solidcraft:v.good[2]": {
+      "h": "e4b20d700b60",
+      "t": "**사용자들은 AI로 부품을 만든다고 합니다.** 데스크톱 채팅은 Claude Code 및 Codex와 함께 사용할 수 있습니다."
+    },
+    "rev:solidcraft:v.bad[0]": {
+      "h": "de24b302cd43",
+      "t": "**STEP 사본이 필요합니다.** SOLIDWORKS 기본 형식의 부품은 하나도 열리지 않았고, SolidCraft에서 어셈블리를 여는 방법도 문서에 안내되어 있지 않습니다."
+    },
+    "rev:solidcraft:v.bad[1]": {
+      "h": "f866485e25ef",
+      "t": "**AI 채팅이나 슬라이서 직접 연결을 사용하려면 데스크톱 앱이 필요합니다.** 브라우저에서는 슬라이서에 사용할 파일을 내보내세요."
+    },
+    "rev:solidcraft:v.bad[2]": {
+      "h": "9bce0d6c6ce4",
+      "t": "**밀링에는 다른 도구가 필요합니다.** SOLIDWORKS는 구독 시 기본 밀링 기능을 제공하지만, SolidCraft는 가공 기능을 로드맵에 포함하고 있습니다."
     },
     "rev:solidcraft:perf": {
-      "h": "167b17a479e4",
-      "t": "Mac에서 SolidCraft는 대형 모델을 약 7초 더 빨리 열었습니다. 구멍이 뚫린 동일한 플레이트 4,000개로 만든 STEP 모델은 SolidCraft에서 약 1초, FreeCAD에서 8초 만에 열렸습니다. FreeCAD는 모델 크기를 약 0.5초 더 빨리 두 배로 늘렸습니다. 내보내기에는 SolidCraft에서 0.7초, FreeCAD에서 1.4초가 걸렸습니다. macOS에서 SolidCraft 0.71.0 및 FreeCAD 26.3.0을 사용했습니다. 다른 설계에서는 결과가 다를 수 있습니다."
+      "h": "7f773333251b",
+      "t": "대형 모델을 열 때 SolidCraft가 가장 많은 시간을 절약했습니다. 전체 모델이 약 1초 만에 표시된 반면 FreeCAD에서는 8초가 걸렸습니다.\n\nSolidCraft는 내보내기도 더 빨랐습니다. FreeCAD는 크기 조정은 더 빨리 마쳤지만, 작업 도중 한 번 충돌했습니다.\n\n공급업체에서 대형 모델을 자주 받는다면 여는 속도에 더 큰 비중을 두세요. 대형 모델 하나만 시간을 쟀으므로 단일 브래킷에서도 같은 시간 절약을 기대하지 마세요."
     },
     "rev:solidcraft:method[0][0]": {
-      "h": "992d40bf72fb",
-      "t": "종합 등급에서 SOLIDWORKS는 자체 형식 항목에서 만점을 받습니다. 별도로 테스트하지는 않았습니다."
+      "h": "164f69e45d8c",
+      "t": "플러그인 없이 Linux에서 SolidCraft 0.73.0은 STEP 테스트 파일을 열었지만 검증된 .sldprt 부품 10개는 하나도 열지 못했습니다. 파일 열기만 확인했습니다."
     },
     "rev:solidcraft:method[1][0]": {
+      "h": "c849887e3564",
+      "t": "SolidCraft 0.62.0에서 단면 뷰를 저장했습니다. 메시 내보내기 이미지는 0.69.1의 옵션을 보여 줍니다. 두 이미지는 모두 웹 앱에서 가져왔습니다."
+    },
+    "rev:solidcraft:method[2][0]": {
+      "h": "992d40bf72fb",
+      "t": "종합 등급에서 SOLIDWORKS는 자체 형식으로 만점을 받습니다. 별도로 테스트하지는 않았습니다."
+    },
+    "rev:solidcraft:method[3][0]": {
       "h": "43fcab7af548",
-      "t": "각 앱의 사용자 피드백 출처는 해당 보고와 함께 표시했습니다. SolidCraft의 버그 추적기는 포함하지 않았습니다."
+      "t": "각 앱의 사용자 피드백 출처는 해당 앱의 보고서에 나와 있습니다. SolidCraft의 버그 트래커는 포함하지 않습니다."
     },
     "rev:solidcraft:cred[0].text": {
       "h": "a25a28ec6ca2",
@@ -113,8 +121,8 @@
       "t": "가져오는 항목"
     },
     "rev:solidcraft:compat.table.takeaway": {
-      "h": "f2ba8f595dfc",
-      "t": "SOLIDWORKS 원본은 보관하고, SolidCraft에서는 STEP 사본으로 작업하세요."
+      "h": "067c06184813",
+      "t": "SOLIDWORKS 원본은 보관하고 SolidCraft에서는 STEP 사본으로 작업하세요."
     },
     "rev:solidcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -129,8 +137,8 @@
       "t": "시도한 10개 파일 모두 거부, 열기만 시도"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "92f6fc127096",
-      "t": "플러그인 없이 Linux에서 SolidCraft 0.73.0은 STEP 테스트 파일을 열었지만, 시도한 검증된 .sldprt 부품 10개는 하나도 열지 못했습니다. SolidCraft 안내에는 .sldasm 어셈블리 지원이 나와 있지 않으므로 SOLIDWORKS를 사용할 수 있을 때 STEP 사본으로 저장하세요."
+      "h": "a51ab502f0c8",
+      "t": "SolidCraft는 부품(.sldprt) 10개를 하나도 열지 못했습니다. 부품과 어셈블리(.sldasm)는 SOLIDWORKS를 사용할 수 있을 때 STEP 사본으로 저장하세요."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -145,8 +153,8 @@
       "t": "문서에 안내된 내보내기"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "2134d1c3668a",
-      "t": "SolidCraft의 파일 안내에는 STL 및 3MF 내보내기가 나와 있습니다. 출력하기 전에 슬라이서에서 치수를 확인하세요."
+      "h": "d18b4c25d64e",
+      "t": "출력하기 전에 슬라이서에서 크기를 확인하세요. 두 내보내기 형식 모두 테스트하지 않았습니다."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -155,6 +163,30 @@
     "rev:solidcraft:compat.table.row[3].c[1]": {
       "h": "55e8b55d3d1b",
       "t": "Agent-Native에서는 ⌘S를 누르면 SolidCraft 안에 저장되므로, Mac에 .sc 파일을 보관하려면 Download design을 사용하세요. 파일을 다시 열었을 때 솔리드 바디가 그대로 있었습니다."
+    },
+    "rev:solidcraft:story:revise-a-part.heading": {
+      "h": "2deda87f9f81",
+      "t": "부품을 다시 그리지 않고 얼마나 수정할 수 있나요?"
+    },
+    "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
+      "h": "b7e291444a56",
+      "t": "**SolidCraft에서 설계한 부품이라면 스케치의 치수를 바꾸면 부품이 다시 만들어집니다.** 장착 플레이트의 경우 볼트 구멍을 넓히거나 가장자리에서 더 멀리 옮길 수 있습니다."
+    },
+    "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
+      "h": "c384287f897e",
+      "t": "SolidCraft의 "
+    },
+    "rev:solidcraft:story:revise-a-part.b[1].t[1]": {
+      "h": "58bd1231b549",
+      "t": "모델링 가이드"
+    },
+    "rev:solidcraft:story:revise-a-part.b[1].t[2]": {
+      "h": "3bdc193f60f3",
+      "t": "에서는 나사산의 나선 모양을 모델링하고 표면에 두께를 줘 솔리드로 만드는 방법을 설명합니다. 브래킷을 여러 크기로 판매한다면 하나의 디자인에서 서로 다른 치수 세트를 관리할 수 있습니다."
+    },
+    "rev:solidcraft:story:revise-a-part.b[2].t[0]": {
+      "h": "9f1c0635469c",
+      "t": "**어셈블리에서는 부품들이 서로 어떻게 움직이는지 확인하세요.** STEP 사본에는 스케치나 메이트 없이 형상만 포함되므로, 부품을 잠금 해제하고 미끄러지거나 회전해야 하는 곳에 조인트를 추가하세요."
     },
     "rev:solidcraft:story:build-with-ai.heading": {
       "h": "75546da9a7de",
@@ -189,16 +221,16 @@
       "t": "SolidCraft에서 베어링 플레이트를 자른 단면 뷰. 절단면에 대각선이 표시되어 있음"
     },
     "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
-      "h": "0adc35ec57fc",
-      "t": "이 뷰는 SolidCraft 웹 에디션(0.62.0)에서 저장했습니다. 볼트가 들어가야 한다면 구멍의 지름도 확인하세요."
+      "h": "66b9ce273cf1",
+      "t": "절단 기능으로 구멍이 얼마나 깊이 이어지는지 확인하세요. 볼트가 맞는지 확인하려면 지름도 살펴보세요."
     },
     "rev:solidcraft:story:3d-printing.heading": {
-      "h": "20a192fb804d",
-      "t": "출력 작업을 내 컴퓨터에서 진행할 수 있나요?"
+      "h": "6127fee7e1e3",
+      "t": "출력할 부품은 어떻게 준비하나요?"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "516bc3fd5c8f",
-      "t": "**네, 내보낸 STL 또는 3MF 파일을 직접 사용하는 슬라이서에서 열 수 있습니다.** 출력하기 전에 그곳에서 치수를 확인하세요."
+      "h": "14033a6e2cb7",
+      "t": "**STL 또는 3MF 파일로 내보낸 다음 슬라이서에서 치수를 확인하세요.** SolidCraft 문서에서 내보내기 옵션을 확인했지만 두 형식 모두 직접 사용해 보지는 않았습니다."
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "c384287f897e",
@@ -213,8 +245,8 @@
       "t": "에 따르면 컴퓨터의 슬라이서로 부품을 바로 보내려면 데스크톱 앱이 필요합니다. EasyPrint는 부품을 온라인 슬라이서에 업로드하며 Printables 로그인이 필요합니다."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "a4248d1ca31b",
-      "t": "부품이 여러 개인 모델에서는 슬라이서로 보낼 부품을 확인하세요. 여기서는 3MF 파일에 바디 하나만 선택되어 있습니다."
+      "h": "10ee8b45c687",
+      "t": "**함께 출력할 부품을 선택하세요.** 이 3MF 파일에는 선택한 바디만 포함되므로 같은 출력 베드에 올릴 부품이 더 있다면 그것들도 선택하세요."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -229,8 +261,8 @@
       "t": "SolidCraft 웹 버전에서 작업물이 사라질 수 있나요?"
     },
     "rev:solidcraft:qa[0][1]": {
-      "h": "9fd660ba63e8",
-      "t": "**사이트 데이터를 지우면 Firefox 및 Safari에 저장된 설계가 삭제될 수 있습니다.** SolidCraft의 파일 안내에는 저장하지 않은 작업을 브라우저에 보관하는 설정이 설명되어 있지만, 별도 사본을 보관하려면 Download design을 사용하세요."
+      "h": "e349ed57f190",
+      "t": "**사이트 데이터를 지우면 Firefox 및 Safari에 저장된 디자인이 삭제될 수 있습니다.** 브라우저에 저장하지 않은 작업을 보관하는 설정을 켜더라도, 별도 사본을 남기려면 Download design을 사용하세요."
     },
     "rev:solidcraft:qa[0][2]": {
       "h": "95d7b493677c",
@@ -265,8 +297,8 @@
       "t": "SolidCraft를 설치할 때 Windows에서 경고가 표시되는 이유는 무엇인가요?"
     },
     "rev:solidcraft:qa[3][1]": {
-      "h": "8d8165dae30e",
-      "t": "**0.69.1 버전의 Windows 빌드는 서명되지 않았습니다.** 회사에서 서명되지 않은 앱을 차단한다면 설치가 필요 없는 웹 버전을 사용하세요."
+      "h": "274d13fc6612",
+      "t": "**SolidCraft 0.69.1의 Windows 빌드는 서명되지 않았습니다.** 회사에서 서명되지 않은 앱을 차단한다면 설치가 필요 없는 웹 버전을 사용하세요."
     },
     "rev:solidcraft:qa[3][2]": {
       "h": "40142dc3b9d6",
@@ -357,8 +389,8 @@
       "t": "Hacker News, 2026"
     },
     "rev:solidcraft:note:solidworks-files": {
-      "h": "593ab84e4e69",
-      "t": "SolidCraft의 파일 안내에는 기본 SLDPRT 또는 SLDASM 리더가 없습니다. STEP 파일로 요청하세요."
+      "h": "daed8c61daed",
+      "t": "SLDPRT 부품이나 SLDASM 어셈블리의 STEP 사본을 요청하세요."
     },
     "rev:solidcraft:note:ai-assistant": {
       "h": "d4ab61caf59c",
@@ -369,8 +401,8 @@
       "t": "SOLIDWORKS는 구독에 기본 밀링 기능을 포함하고, 더 고급 가공 기능은 별도로 판매합니다. SolidCraft는 가공 기능을 개발 예정으로 표시합니다."
     },
     "rev:solidcraft:note:product-renders": {
-      "h": "e2a9c11a146b",
-      "t": "SOLIDWORKS의 Visualize는 Professional 및 Premium에 포함되며 Standard 플랜에는 포함되지 않습니다. SolidCraft는 내장 Render 작업 공간을 안내합니다."
+      "h": "9dcb8a6c8500",
+      "t": "SOLIDWORKS의 Visualize는 Standard 요금제에 포함되지 않으며 Professional 및 Premium에 포함됩니다. SolidCraft에는 Render 작업 공간이 포함되어 있습니다."
     },
     "rev:solidcraft:note:interference": {
       "h": "9d6428018cc1",
@@ -397,8 +429,8 @@
       "t": "두 앱 모두 여러 뷰와 치수가 있는 도면 시트를 만들 수 있습니다."
     },
     "rev:solidcraft:note:step-files": {
-      "h": "e969f9b6aa02",
-      "t": "SolidCraft의 파일 안내에는 STEP 가져오기와 내보내기가 나와 있습니다. 가져온 형상에 피처를 추가할 수 있지만, 원래 스케치와 메이트는 없습니다."
+      "h": "5c0745baf1fa",
+      "t": "SolidCraft는 STEP 파일을 읽고 쓸 수 있습니다. 가져온 형상에 피처를 추가할 수 있지만 원본 스케치와 메이트는 포함되지 않습니다."
     },
     "rev:solidcraft:note:configurations": {
       "h": "74206ed3dcb4",
@@ -449,16 +481,16 @@
       "t": "Premium 플랜이 필요합니다."
     },
     "orig:solidworks:perf.summary": {
-      "h": "167b17a479e4",
-      "t": "Mac에서 SolidCraft는 대형 모델을 약 7초 더 빨리 열었습니다. 구멍이 뚫린 동일한 플레이트 4,000개로 이루어진 STEP 모델은 SolidCraft에서 약 1초, FreeCAD에서 8초 만에 열렸습니다. FreeCAD는 모델 크기를 두 배로 만드는 데 약 0.5초 더 빨랐습니다. 내보내기는 SolidCraft에서 0.7초, FreeCAD에서 1.4초 걸렸습니다. macOS에서 SolidCraft 0.71.0과 FreeCAD 26.3.0을 사용했습니다. 다른 디자인에서는 결과가 다를 수 있습니다."
+      "h": "7f773333251b",
+      "t": "대형 모델을 열 때 SolidCraft가 가장 많은 시간을 절약했습니다. 전체 모델이 약 1초 만에 표시된 반면 FreeCAD에서는 8초가 걸렸습니다.\n\nSolidCraft는 내보내기도 더 빨랐습니다. FreeCAD는 크기 조정은 더 빨리 마쳤지만, 작업 도중 한 번 충돌했습니다.\n\n공급업체에서 대형 모델을 자주 받는다면 여는 속도에 더 큰 비중을 두세요. 대형 모델 하나만 시간을 쟀으므로 단일 브래킷에서도 같은 시간 절약을 기대하지 마세요."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
       "t": "모델 1개, 부품 4,000개로 작업 3가지를 각각 세 번 수행한 중앙값 · 2026년 12월 25일"
     },
     "orig:solidworks:perf.method": {
-      "h": "d1c6870e79b6",
-      "t": "2026년 12월 25일 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 같은 파일로 FreeCAD 26.3.0과 SolidCraft 0.71.0 Mac 앱의 시간을 측정했습니다. 각 앱에서 작업마다 세 번 실행하고 가운데 시간을 기록했습니다. 화면 변화가 멈추거나 파일이 완성되면 시간을 멈췄습니다. 감점 없이 작업마다 앱에 0.1초를 부여했습니다. 별도의 검토자가 시간을 모르는 상태에서 연습 화면을 확인했습니다. 내보낸 파일은 매번 다시 열어 부품 4,000개를 모두 확인했습니다. 모델은 자체 스크립트로 만든 32.6 MB STEP 파일이며 구멍이 뚫린 플레이트 4,000개로 구성됩니다. 열기 시간은 가져오기 창에서 마지막으로 클릭한 순간부터 전체 모델이 나타날 때까지 측정했습니다. 크기 두 배 작업은 클릭이나 키 입력 후 확대 미리보기가 나타날 때까지 기다린 시간과 OK를 누른 뒤 기다린 시간을 더했습니다. FreeCAD에서는 원점을 확인한 뒤 크기 입력란이 나타날 때까지 기다린 시간도 포함했습니다. 내보내기는 Save를 클릭한 순간부터 파일이 완전히 기록될 때까지 측정했습니다. SOLIDWORKS는 측정하지 않았습니다."
+      "h": "9a01649e6e0b",
+      "t": "2026년 12월 25일, 같은 파일을 사용해 동일한 Mac mini(M4, 10코어, 메모리 16GB, macOS 26.6.2)에서 FreeCAD 26.3.0과 SolidCraft 0.71.0 Mac 앱의 시간을 쟀습니다. 각 앱에서 모든 작업을 세 번 수행했고 중간 시간을 기준으로 삼았습니다. 화면 표시가 멈추거나 파일 저장이 끝나면 시간을 멈췄습니다. 감점 없이 각 작업에 0.1초를 부여했습니다. 별도의 검토자가 시간을 모르는 상태에서 연습용 이미지를 확인했습니다. 내보내기 후마다 파일을 다시 열어 부품 4,000개가 모두 있는지 확인했습니다. 모델은 자체 스크립트로 만든 32.6MB STEP 파일이며, 구멍이 뚫린 동일한 플레이트 4,000개로 구성되어 있습니다. 열기 시간은 가져오기 창에서 마지막으로 클릭한 순간부터 전체 모델이 표시될 때까지 측정했습니다. 크기 두 배 조정 시간에는 클릭이나 키 입력 후 기다리는 시간이 모두 포함됩니다. 즉 확대된 미리보기가 나타날 때까지의 시간과 OK를 누른 뒤의 시간입니다. FreeCAD에서는 원점을 확인한 뒤 크기 입력란이 나타날 때까지 기다리는 시간도 포함했습니다. 내보내기 시간은 Save를 클릭한 순간부터 파일이 완전히 기록될 때까지 측정했습니다. FreeCAD는 크기를 두 배로 조정하는 작업을 약 0.5초 더 빨리 마쳤습니다. 내보내기는 SolidCraft에서 0.7초, FreeCAD에서 1.4초 걸렸습니다. SOLIDWORKS는 시간을 재지 않았습니다."
     },
     "orig:solidworks:perf.limits": {
       "h": "b22af1377972",

@@ -196,7 +196,7 @@
       "h": "f62a7c101105",
       "t": "不能全部带过来。Brave 的文档介绍了如何导入书签，以及如何从 Chrome Web Store 安装扩展程序。\n\n**您的 Google Account 无法让两个浏览器保持同步**。要与手机共享标签页和密码，请在手机上安装 Brave，再用私人同步代码关联设备。"
     },
-    "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
       "t": "试用期间可以继续使用 Chrome。先从几个每天常用的网站开始，确认可以登录，并检查密码管理器是否正常工作。"
     },
@@ -208,19 +208,19 @@
       "h": "24ab24cb1846",
       "t": "**无需额外安装任何东西。**Shields 默认拦截第三方广告和跟踪器。点击地址栏中的狮子图标，即可查看它在当前页面拦截了哪些内容。\n\nBrave 自带的起始页上仍可能出现广告。"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
       "h": "24924880501c",
       "t": "Brave 打开 Shields 面板并覆盖在本地 Larkhollow Journal 页面上，显示 Shields 已启用，拦截的跟踪器、广告等数量为 0"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
       "t": "Shields 已启用"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
       "h": "46833aaba8a3",
       "t": "Brave 打开 Shields 高级选项并覆盖在本地 Larkhollow Journal 页面上，显示跟踪器和广告、HTTPS 升级、脚本、指纹识别及第三方 Cookie 的控制选项"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
       "h": "9443ff69463e",
       "t": "高级选项"
     },
@@ -228,11 +228,11 @@
       "h": "88d8b3b41d9a",
       "t": "如果页面无法正常使用，请针对该网站关闭 Shields 后再试。高级选项可以让您一次调整一项设置，例如脚本或第三方 Cookie。\n\n如果您需要更多控制，Brave 还提供自己的 uBlock Origin 版本，Chrome 已无法运行该扩展。"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
       "h": "4fd522c2f398",
       "t": "一位 Brave 用户发现，浏览网页时遇到的中断变多了。他写道："
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[1]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
       "h": "7e6d88d73c57",
       "t": "“以前不会向我显示验证码和 Cloudflare 防护页面的许多网站，现在开始频繁弹出这些内容。”"
     },
