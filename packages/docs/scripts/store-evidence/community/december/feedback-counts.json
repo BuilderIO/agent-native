@@ -2136,6 +2136,26 @@
         "label": "X",
         "counts": [7, 5, 1],
         "href": "https://x.com/"
+      },
+      {
+        "label": "Heo",
+        "counts": [0, 1, 0],
+        "href": "https://blog.zhheo.com/p/mbroswpd.html"
+      },
+      {
+        "label": "GeekPark",
+        "counts": [0, 1, 0],
+        "href": "https://www.geekpark.net/news/368744"
+      },
+      {
+        "label": "Hidden Logic Lab",
+        "counts": [1, 0, 0],
+        "href": "https://www.hiddenlogiclab.com/reviews/genoffice"
+      },
+      {
+        "label": "note",
+        "counts": [1, 0, 0],
+        "href": "https://note.com/happy_hound3166/n/nfdba731cefbf"
       }
     ],
     "bugReports": {
@@ -2149,6 +2169,21 @@
         "label": "YouTube",
         "counts": [0, 1, 3],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Heo",
+        "counts": [1, 0, 0],
+        "href": "https://blog.zhheo.com/p/mbroswpd.html"
+      },
+      {
+        "label": "Hidden Logic Lab",
+        "counts": [0, 1, 0],
+        "href": "https://www.hiddenlogiclab.com/reviews/genoffice"
+      },
+      {
+        "label": "note",
+        "counts": [1, 1, 0],
+        "href": "https://note.com/"
       }
     ],
     "bugReports": {
