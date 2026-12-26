@@ -280,6 +280,11 @@
     "released": 0,
     "unknown": 12
   },
+  "Firefox": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/f/firefox.rb",
+    "counted": 12,
+    "released": 12
+  },
   "FreeCAD": {
     "source": "https://github.com/FreeCAD/FreeCAD/releases",
     "counted": 12,
@@ -305,16 +310,16 @@
     "released": 2
   },
   "Gmail": {
-    "source": "https://workspaceupdates.googleblog.com/",
+    "source": "https://workspaceupdates.googleblog.com/search/label/Gmail",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 5,
+    "unknown": 4
   },
   "Google Calendar": {
     "source": "https://workspaceupdates.googleblog.com/search/label/Google%20Calendar",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 4,
+    "unknown": 5
   },
   "Google Chrome": {
     "source": "https://chromereleases.googleblog.com/",
