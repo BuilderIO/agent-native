@@ -343,6 +343,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Turn on Cursor mode in the Store. Your previous theme, base keymap and personal edits are preserved underneath it.",
   },
+  "code-server-ask-selection": {
+    intro:
+      "Copy the code you selected, with its file name, in one step, ready to paste into a chat.",
+    points: [
+      "Works from the editor context menu or the Command Palette, and only runs when you have a selection.",
+      "If copying fails, a message tells you to check clipboard access and try again.",
+    ],
+    howTo:
+      "Select code, then run Ask about selected code from the context menu or Command Palette. Paste the result into chat.",
+  },
+  "code-server-route-comments": {
+    intro:
+      "Let an agent act on a review note you already wrote in the code, and inspect its targeted edit before it touches your file.",
+    points: [
+      "A // @Claude or // @ChatGPT note becomes a proposed edit scoped with document symbols, shown in a diff preview.",
+      "Apply reviewed edit accepts it and Discard reviewed edit throws it away, both from the editor title bar while reviewing.",
+    ],
+    howTo:
+      "Write a // @Claude or // @ChatGPT note with your request, run it, then choose Apply reviewed edit or Discard reviewed edit.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
