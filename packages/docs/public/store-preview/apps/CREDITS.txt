@@ -17,7 +17,7 @@ Video and pictures from films
   Tears of Steel, (CC) Blender Foundation, mango.blender.org, CC BY 3.0
   https://mango.blender.org/
   https://creativecommons.org/licenses/by/3.0/
-  Changes: trimmed and color corrected. The FilmCraft pictures show the film’s own subtitles.
+  Changes: trimmed and color corrected. Some pictures show the film’s own subtitles.
   "Alexander Gerst's Earth timelapses (2017 reissue)" by the European Space Agency, CC BY-SA 3.0 IGO
   https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm
   https://creativecommons.org/licenses/by-sa/3.0/igo/
