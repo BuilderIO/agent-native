@@ -4226,7 +4226,7 @@ const messages = {
     recheckAutoCAD:
       "目前，「效能」不計入 AutoCAD和CADCraft 的「整體」評分，因為我們正在重新核對這項測試。這就是 AutoCAD 的等級上升、而 CADCraft 的等級下降的唯一原因。",
     recheckDatabases:
-      "目前，「效能」不計入 TablePlus、DataGrip、DBeaver和DbGate 的「整體」評分，因為我們正在重新核對這項測試。這是它們的整體等級改變的唯一原因。",
+      "目前，「效能」不計入 TablePlus、DataGrip、DBeaver 和 DbGate 的「整體」評分，因為我們正在重新核對這項測試。這是它們的整體分數改變的唯一原因。",
     borderline: "臨界",
     borderlineNote:
       "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",

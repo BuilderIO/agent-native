@@ -4397,7 +4397,7 @@ const koKR = {
     recheckAutoCAD:
       "해당 테스트를 다시 확인하고 있어 현재 AutoCAD 및 CADCraft에서는 성능이 종합에 반영되지 않습니다. AutoCAD의 등급이 올라가고 CADCraft의 등급이 내려간 이유는 그것뿐입니다.",
     recheckDatabases:
-      "해당 테스트를 다시 확인하고 있어 현재 TablePlus, DataGrip, DBeaver 및 DbGate에서는 성능이 종합에 반영되지 않습니다. 종합 등급이 바뀐 이유는 그것뿐입니다.",
+      "해당 테스트를 다시 확인하고 있어 현재 TablePlus, DataGrip, DBeaver 및 DbGate에서는 성능이 종합에 반영되지 않습니다. 종합 점수가 바뀐 이유는 그것뿐입니다.",
     borderline: "경계선상",
     borderlineNote:
       "{{column}}({{app}}): 이 등급은 경계선상에 있습니다. 한 회차를 제외하면 점수는 {{low}}~{{high}}입니다.",

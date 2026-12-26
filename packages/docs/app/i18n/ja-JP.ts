@@ -4439,7 +4439,7 @@ const jaJP = {
     recheckAutoCAD:
       "このテストを再確認しているため、現在AutoCAD、CADCraftでは「パフォーマンス」が「総合」に反映されていません。AutoCADのグレードが上がり、CADCraftのグレードが下がった理由はそれだけです。",
     recheckDatabases:
-      "このテストを再確認しているため、現在TablePlus、DataGrip、DBeaver、DbGateでは「パフォーマンス」が「総合」に反映されていません。総合グレードが変わった理由はそれだけです。",
+      "このテストを再確認しているため、現在TablePlus、DataGrip、DBeaver、DbGateでは「パフォーマンス」が「総合」に反映されていません。総合スコアが変わった理由はそれだけです。",
     borderline: "ボーダーライン",
     borderlineNote:
       "{{column}}（{{app}}）：このグレードはボーダーラインです。1ラウンドを除くとスコアは {{low}} 〜 {{high}} です。",

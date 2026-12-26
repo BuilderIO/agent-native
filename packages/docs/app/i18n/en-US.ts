@@ -4421,7 +4421,7 @@ const enUS = {
     recheckAutoCAD:
       "Speed doesn’t count toward Overall for AutoCAD and CADCraft right now, because we’re checking that test again. That’s the only reason AutoCAD’s grade went up and CADCraft’s went down.",
     recheckDatabases:
-      "Speed doesn’t count toward Overall for TablePlus, DataGrip, DBeaver and DbGate right now, because we’re checking that test again. That’s the only reason their overall grades changed.",
+      "Speed doesn’t count toward Overall for TablePlus, DataGrip, DBeaver and DbGate right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
     borderline: "borderline",
     borderlineNote:
       "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",

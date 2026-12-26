@@ -3864,7 +3864,7 @@ function checkingDatabases(): NonNullable<GradeReasons["Performance"]> {
     overallNote: {
       key: "grades.recheckDatabases",
       english:
-        "Speed doesn’t count toward Overall for TablePlus, DataGrip, DBeaver and DbGate right now, because we’re checking that test again. That’s the only reason their overall grades changed.",
+        "Speed doesn’t count toward Overall for TablePlus, DataGrip, DBeaver and DbGate right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
     },
   };
 }
