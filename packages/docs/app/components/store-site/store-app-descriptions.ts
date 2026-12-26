@@ -2,7 +2,7 @@
 export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   excalidraw: [
     "Excalidraw is a shared whiteboard for sketches, flowcharts and wireframes. Its hand-drawn lines give even a neatly organized diagram the feel of a work in progress.",
-    "In a design review, teammates can draw over a screen, suggest a different path or move a whole section while everyone watches. You can keep an editable copy after the session ends.",
+    "In a design review, teammates can rearrange a flowchart together and the arrows follow the boxes. Save an editable copy if you’ll need it after the session.",
   ],
   openpencil: [
     "OpenPencil is a design editor that opens Figma files on your computer. You can explore a new direction in a local copy while your team keeps working in the original.",
@@ -159,7 +159,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Agent-Native installs the pre-alpha web edition, which can’t open DWGs or link other drawings. Ask for a DXF and save before closing the tab because there’s no autosave.",
   ],
   graphviz: [
-    "Graphviz Online draws diagrams of connections, such as the dependencies in a software project. You describe the connections in a text language called DOT, and Graphviz arranges the boxes and arrows.",
+    "Graphviz Online maps connections automatically, which is handy for tracing dependencies in a software project. You describe the connections in DOT text, and Graphviz decides where the boxes and arrows go.",
     "To map a software release, connect the build step to the tests and the tests to the release. If two sets of tests can run in parallel, give each its own arrow from the build step.",
     "Keep a copy of your DOT text. Fix any error before reloading or you can lose your latest changes without warning.",
   ],
@@ -175,7 +175,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   solidcraft: [
     "SolidCraft is a free, open-source CAD app for designing mechanical parts to 3D print. Start with a measured sketch and give it thickness to make a solid.",
-    "If the mounting holes in a bracket are too close together, change the spacing in the sketch. The model updates, so you can export a new STL or 3MF file and check the dimensions in your slicer.",
+    "If a bracket’s mounting holes are too close together, change the spacing in the sketch and the model updates. SolidCraft lists STL and 3MF export, so check the dimensions in your slicer before printing.",
     "Keep a copy with Download design in the File menu. In Firefox and Safari, clearing browser data can erase saved designs.",
   ],
   texturecraft: [
