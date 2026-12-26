@@ -185,9 +185,9 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
       groups: [
         {
           label:
-            "How closely 22 small PSDs matched Photoshop when opened in PhotoCraft",
+            "How 22 small PSDs looked in PhotoCraft compared with Photoshop",
           bars: [
-            { label: "Identical", value: 12, tone: "good" },
+            { label: "Looked identical", value: 12, tone: "good" },
             { label: "Small differences", value: 5, tone: "fair" },
             { label: "Larger differences", value: 5, tone: "poor" },
           ],
