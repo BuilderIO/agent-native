@@ -216,9 +216,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "For help drafting slides with Claude Code or Codex, you’ll need the separate terminal edition, Node.js and a terminal that stays open while you work.",
   ],
   pdfcraft: [
-    "PdfCraft is a free PDF editor for assembling documents to share. This web edition saves a new copy in Downloads.",
-    "Combine a cover letter and scanned receipts, rotate a sideways receipt and delete blank pages. Keep signed originals because editing can invalidate a signature.",
-    "Don’t rely on PdfCraft to redact sensitive information. The command-line tool can leave hidden text in picture descriptions, and the Mac app can erase a whole photo. Give the command-line tool a new filename or it will overwrite the original.",
+    "PdfCraft is a free PDF editor for assembling documents to share. Saving puts a new copy in Downloads.",
+    "Combine files, rotate sideways pages and delete blanks. Keep signed originals because editing can invalidate a signature.",
+    "Don’t rely on PdfCraft to redact sensitive information. Its Mac app can erase an entire photo and its command-line tool can leave hidden text in picture descriptions.",
+    "Give the command-line tool a new filename or it will overwrite the original.",
   ],
   univer: [
     "Univer Sheets is a free spreadsheet for lists and calculations you keep on one Mac. It saves each edit as you finish it.",
