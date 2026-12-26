@@ -13,7 +13,7 @@ export const rustyfiles: AppGuide = {
   edition: "Tested December 2026 · RustyFiles 1.3.3 · macOS 26 or later",
   choice: "A free, open-source file manager with two panes",
   reason:
-    "RustyFiles puts two folders side by side and opens ZIP files like folders. Its Mac version is still in beta.",
+    "RustyFiles is a free, open-source file manager for Mac, for sorting files between two folders side by side and looking inside ZIPs without unpacking them first. The Mac version is still in beta, and a ZIP it creates can leave out linked files, so check what arrives before deleting originals.",
   window: {
     src: "/store-preview/guides/finder/rustyfiles-dual.webp",
     width: 2560,
@@ -70,7 +70,7 @@ export const rustyfiles: AppGuide = {
           app: "ZIP made in RustyFiles",
           cells: [
             { status: "partial", text: "Linked files left out" },
-            "RustyFiles 1.3.3 left out a linked file without warning. A program in the same ZIP wouldn’t run after unpacking.\n\nThe version Agent-Native installs, 1.3.0, has the same code for skipping links.",
+            "RustyFiles left out a linked file without warning, and a program in the same ZIP wouldn’t run after unpacking.\n\nThe version Agent-Native installs has the same code for skipping links.",
           ],
         },
         {
@@ -171,7 +171,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "**Use another tool to pack up an app or a code project.** A ZIP we made in RustyFiles 1.3.3 on a Mac left out a linked file without warning. A program in the archive wouldn’t run after unpacking.\n\nTest an unpacked copy of your own project before you hand it off.",
+            "**Use another tool to pack up an app or a code project.** A ZIP we made in RustyFiles left out a linked file without warning. A program in the archive wouldn’t run after unpacking.\n\nTest an unpacked copy of your own project before you hand it off.",
           ],
         },
       ],
