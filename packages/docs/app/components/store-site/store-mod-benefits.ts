@@ -198,6 +198,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Run Open workspace from Zed’s task runner, or press Option+Shift+Command+O, then choose a .code-workspace file.",
   },
+  "code-server-modern-workbench": {
+    intro:
+      "Ask an agent about the code you are looking at without leaving it, and work in a window with the toolbar above the sidebar.",
+    points: [
+      "The question box opens right over your selection with a label naming the file and lines, so the agent knows exactly what you mean.",
+      "Press Return to send the question to the Agents panel, and Esc closes the box without sending anything.",
+    ],
+    howTo:
+      "Select code and press Cmd+K (Ctrl+K on Windows and Linux). Type your question, check the file and line label, then press Return.",
+  },
+  "code-server-vertical-tabs": {
+    intro:
+      "Find the file you already have open from a vertical list in the sidebar, grouped by editor pane, instead of hunting through the editor tabs.",
+    points: [
+      "Type part of a filename in the filter and only matching open files stay in the list.",
+      "Select an entry to jump straight to that file, with its editor group kept visible.",
+    ],
+    howTo:
+      "Open the Tabs view in the sidebar, or toggle it with Option+Shift+V. Type in Filter open tabs to narrow the list, then select a file.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
