@@ -1,0 +1,518 @@
+{
+  "kind": "review",
+  "id": "concat",
+  "units": {
+    "rev:concat:title": {
+      "h": "16bb1d8c37c2",
+      "en": "Concat review 2027: Can it replace CapCut for captioned shorts?"
+    },
+    "rev:concat:desc": {
+      "h": "01c19b2547ee",
+      "en": "Concat suits people who cut and caption their own videos for free. Keep CapCut if you edit on an iPhone or start with ready-made templates."
+    },
+    "rev:concat:edition": {
+      "h": "a05840673254",
+      "en": "Tested December 2026 · Concat 0.2.14 beta on Debian 13.7 Linux and Mac"
+    },
+    "rev:concat:v.intro": {
+      "h": "e51dbeae2050",
+      "en": "Concat is a free desktop editor for cutting and captioning short videos, and **you can change the pace of a voiceover without moving each caption by hand**. If your workflow starts with ready-made templates on an iPhone, CapCut’s mobile gallery gives you a head start."
+    },
+    "rev:concat:v.good[0]": {
+      "h": "b45d0b8a2937",
+      "en": "**You can take your captions with you.** Fix mistakes in the caption list beside the video and export the corrected words and timings as an SRT file you can reuse outside Concat."
+    },
+    "rev:concat:v.good[1]": {
+      "h": "f8a3ac2f448a",
+      "en": "**You can finish a video without paying.** Concat’s documentation says you don’t need an account, and a video we exported on a Mac with the default settings had no watermark. We didn’t check 4K. In CapCut, some caption options can trigger a Pro prompt at export."
+    },
+    "rev:concat:v.good[2]": {
+      "h": "35b63c79413a",
+      "en": "**Moving a file doesn’t mean rebuilding the edit.** Concat flags the clips that use a video you’ve moved, and locating it once reconnects them."
+    },
+    "rev:concat:v.bad[0]": {
+      "h": "77b54c5b7b1c",
+      "en": "**Subtitles can run past the last shot.** If an imported subtitle file is longer than your edit, the export can keep going over black: one 36-second edit came out at 140 seconds. Remove any lines past the last shot before exporting."
+    },
+    "rev:concat:v.bad[1]": {
+      "h": "f47aafdca90a",
+      "en": "**Automatic captions need proofreading.** Even with a clear computer voice, the Tiny English speech model wrote “university” for “universe” and “weights” for “waits.” Read the whole list before posting."
+    },
+    "rev:concat:v.bad[2]": {
+      "h": "11db9fe15a91",
+      "en": "**Plan to build your first layout yourself.** Concat’s template gallery starts empty, though you can save your own projects as templates (we didn’t test reusing one). CapCut’s full gallery lives on phones, while Concat lists Android and has no current iPhone build."
+    },
+    "rev:concat:choice": {
+      "h": "629fdc8d90b4",
+      "en": "A free, open-source CapCut alternative for captioned shorts"
+    },
+    "rev:concat:reason": {
+      "h": "dfd9ab29781d",
+      "en": "Concat can turn a voiceover into captions on your computer. You can correct the words, change their timing and save a separate subtitle file for free."
+    },
+    "rev:concat:win.alt": {
+      "h": "29ac68a539f3",
+      "en": "Concat on Linux with a caption over a store aisle and five video clips on the timeline"
+    },
+    "rev:concat:slides[0].alt": {
+      "h": "bdad3e1496d6",
+      "en": "Concat shows a warehouse worker from behind, pink captions, blue shots and two green sound effects"
+    },
+    "rev:concat:slides[1].alt": {
+      "h": "9779903ce01d",
+      "en": "A caption reads “From stockroom to shelf” over rows of white dishes in Concat"
+    },
+    "rev:concat:slides[1].credit.text": {
+      "h": "a89cfb4e586d",
+      "en": "Intel IoT DevKit"
+    },
+    "rev:concat:slides[2].alt": {
+      "h": "77f77531749b",
+      "en": "The words IN TRANSIT above a yellow hard hat, with Concat’s title styles at left"
+    },
+    "rev:concat:slides[2].credit.text": {
+      "h": "a89cfb4e586d",
+      "en": "Intel IoT DevKit"
+    },
+    "rev:concat:slides[3].alt": {
+      "h": "59362b753bac",
+      "en": "A red pepper has rolled left of a white ring in Concat. Diamonds beside Position X and Y let you set keyframes for the ring."
+    },
+    "rev:concat:slides[3].credit.text": {
+      "h": "a89cfb4e586d",
+      "en": "Intel IoT DevKit"
+    },
+    "rev:concat:slides[4].alt": {
+      "h": "353ec0239e04",
+      "en": "Concat on a Mac with a frozen waterfall beside the Lift, Gamma and Gain color wheels"
+    },
+    "rev:concat:headline": {
+      "h": "49928a1466df",
+      "en": "What’s it like to cut a short in Concat?"
+    },
+    "rev:concat:body": {
+      "h": "ec466e64d1b9",
+      "en": "You can see an entire short at once. **Captions, sound and video each have their own color**, so it’s easy to see when the words come in. Select a sound and its volume and fades appear beside the picture. Hide that panel when you want to judge how easy a caption is to read."
+    },
+    "rev:concat:result": {
+      "h": "90a4002ef509",
+      "en": "Once you split a clip, color adjustments stay isolated to the side you edited."
+    },
+    "rev:concat:snag": {
+      "h": "f272630824c8",
+      "en": "Watch which block is selected before pressing Delete. It is easy to mean to remove a transition and delete a title instead; Undo brings it back, though the mistake is easy to miss until export."
+    },
+    "rev:concat:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:concat:tradeoff": {
+      "h": "8e9ecd745321",
+      "en": "CapCut’s guide shows how to make a label follow a moving subject automatically. In Concat, **you have to keyframe the position yourself**, or the label stays put while the subject moves away. The Tracking setting under Text only changes the space between letters."
+    },
+    "rev:concat:takeaway": {
+      "h": "6c5557cbc706",
+      "en": "**We’d switch for a new short built around a voiceover.** Concat lets you correct the captions, put the words on screen and keep a separate subtitle file for the next version. Try a recording of your own voice first, because we haven’t listened to a finished mix, judged noise reduction by ear or checked lip sync.\n\n**Keep CapCut if you edit on an iPhone, rely on its phone templates, need automatic motion tracking or share editable projects with other CapCut users.** If you’re midway through a series, try Concat on one new episode before moving the rest."
+    },
+    "rev:concat:feedback": {
+      "h": "b023c41e06fe",
+      "en": "We used Concat’s desktop window on Debian 13.7 Linux for the edits and file checks. We tried automatic captions, subtitle files, speed curves, keyframes, a dissolve and vertical export. On a Mac we opened projects built by script, checked the template gallery and color wheels and exported a travel film. We used the makers’ documentation for the remaining features and for CapCut."
+    },
+    "rev:concat:activity": {
+      "h": "7b5aeea2a083",
+      "en": "Concat first came out in August 2026. It had a public release in September, October and November, its first three full months. That’s a short history for a beta."
+    },
+    "rev:concat:method[0][0]": {
+      "h": "fd0efa54d649",
+      "en": "On Linux, a tool sent mouse clicks and keystrokes to Concat. We moved one source file in a separate sample project and reconnected both uses with Locate. For the 20 public files, we reopened both edits and inspected the exports in the app. Scripts checked individual frames, the duration of each export and the waveforms of the four sound effects. Six video excerpts had no audio track and six had silent tracks. The Linux machine had no audio output. We set fades, mixed music with narration and enabled Reduce noise, but couldn’t listen to the mix or judge noise reduction."
+    },
+    "rev:concat:method[1][0]": {
+      "h": "6f7fe7e2992b",
+      "en": "On Linux, we checked the controls for titles, stickers and masks against Concat’s published source. Concat confirmed a template save. We also imported one unencrypted CapCut-format project made by a script with pycapcut. We never opened it in CapCut. The one-way import counts partly toward Features. We then checked one rendered trip on a Mac with Concat 0.2.14 and CapCut 10.0.0: Concat’s MP4 into CapCut with a caption file we supplied, a one-second trim and a volume change, and the returned MP4 back into Concat. The captions were supplied separately, so that trip shows nothing about a caption export from Concat, and no editable project went either way."
+    },
+    "rev:concat:method[2][0]": {
+      "h": "dfcb3a963bff",
+      "en": "The Mac app showed “No templates yet” and offered to save a project as one. We used the default export settings and checked the beginning, middle and end for a watermark. User feedback is still ungraded. GitHub issues and discussions don’t count toward User feedback."
+    },
+    "rev:concat:method[3][0]": {
+      "h": "42224031d599",
+      "en": "We wrote and imported the caption lines for In Transit. It uses trimmed and color-adjusted footage from "
+    },
+    "rev:concat:method[3][1]": {
+      "h": "a89cfb4e586d",
+      "en": "Intel IoT DevKit"
+    },
+    "rev:concat:method[3][2]": {
+      "h": "32ebb1abcc1c",
+      "en": " ("
+    },
+    "rev:concat:method[3][3]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
+    },
+    "rev:concat:method[3][4]": {
+      "h": "d734478fe7a5",
+      "en": "). The helicopter recording by senorstudy and rain by cognito perceptu came from "
+    },
+    "rev:concat:method[3][5]": {
+      "h": "e0d92170fd62",
+      "en": "Karol J. Piczak’s ESC-10 collection"
+    },
+    "rev:concat:method[3][6]": {
+      "h": "32ebb1abcc1c",
+      "en": " ("
+    },
+    "rev:concat:method[3][7]": {
+      "h": "afce57636292",
+      "en": "CC BY 3.0"
+    },
+    "rev:concat:method[3][8]": {
+      "h": "a024fc155a92",
+      "en": "). We split both sounds in the first edit. Arctic Norway uses edited footage by anotherview (CC BY 3.0) and "
+    },
+    "rev:concat:method[3][9]": {
+      "h": "235fec2440bf",
+      "en": "Frost Waltz by Kevin MacLeod"
+    },
+    "rev:concat:method[3][10]": {
+      "h": "042c1f12d0d8",
+      "en": " (CC BY 4.0)."
+    },
+    "rev:concat:compat.heading": {
+      "h": "318dc01cc810",
+      "en": "Can I keep working on a CapCut project in Concat?"
+    },
+    "rev:concat:compat.body": {
+      "h": "19e426e892eb",
+      "en": "**Keep the original CapCut project.** Only the basic cut is likely to come across. Concat’s import code skips effects, filters, transitions, stickers, keyframes and masks. On a Mac, all three clips from a simple CapCut 10.0.0 project arrived in order. Deleting the middle one left a gap in the timeline.\n\n**Select the individual project folder.** Choosing its parent folder gives an error."
+    },
+    "rev:concat:compat.evidence": {
+      "h": "c2e260c1f9ba",
+      "en": "What Concat leaves out on import"
+    },
+    "rev:concat:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:concat:compat.table.takeaway": {
+      "h": "1a90c634a0bf",
+      "en": "A finished video can move between the two apps, but we found no way to send an editable timeline back to CapCut."
+    },
+    "rev:concat:compat.table.caption": {
+      "h": "025c13918602",
+      "en": "We didn’t grade the MP4 exchange or test encrypted or complex CapCut projects, real vertical phone footage, 4K camera footage or HDR. Concat has no Compatibility grade for CapCut projects because we found no set of 10 independently published CapCut projects we may use for this test."
+    },
+    "rev:concat:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:concat:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:concat:compat.table.row[0].c[0]": {
+      "h": "608334939b99",
+      "en": "One-way import"
+    },
+    "rev:concat:compat.table.row[0].c[1]": {
+      "h": "1a7df0e3d30a",
+      "en": "On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. Its five shots, two sound clips and six text blocks came in too."
+    },
+    "rev:concat:compat.table.row[1].c[0]": {
+      "h": "01aa68a7f543",
+      "en": "20 of 20"
+    },
+    "rev:concat:compat.table.row[1].c[1]": {
+      "h": "5ee6e52ca20d",
+      "en": "Edits to 12 videos, three photos, four audio files and one subtitle file were still there after reopening and in the exported MP4s. The videos had no usable audio, so check sync with your own footage."
+    },
+    "rev:concat:compat.table.row[2].c[0]": {
+      "h": "bffc39ae5c8b",
+      "en": "Worked once"
+    },
+    "rev:concat:compat.table.row[2].c[1]": {
+      "h": "431012641c3d",
+      "en": "On a Mac, a 22-second Concat video opened in CapCut, and Concat opened it again after a trim and a volume change there. Concat’s video export window has no option for a separate caption file, so we brought our own into CapCut."
+    },
+    "rev:concat:story:correct-captions.heading": {
+      "h": "ce9095107f25",
+      "en": "Can I fix automatic captions without generating them again?"
+    },
+    "rev:concat:story:correct-captions.body": {
+      "h": "d4ae3efa6eb1",
+      "en": "Yes. **Replace all lets you fix a repeated mistake once**, and you can export the corrected words and timings as a separate SRT file.\n\nIf a line is hard to read, enlarge it or add a translucent background in the Text panel. Do it there, because changing the style in the caption-generation panel leaves the captions you already have unchanged."
+    },
+    "rev:concat:story:correct-captions.img[0].alt": {
+      "h": "25ab5a0ec1f0",
+      "en": "Four corrected captions beside the rocket, with Replace all above them and Export SRT at left"
+    },
+    "rev:concat:story:correct-captions.img[1].alt": {
+      "h": "01b75c0dab6b",
+      "en": "The corrected word “universe” in larger type on a dark translucent strip across the rocket"
+    },
+    "rev:concat:story:correct-captions.credit[0]": {
+      "h": "06552eff6885",
+      "en": "NASA"
+    },
+    "rev:concat:story:speed-curves.heading": {
+      "h": "6e5fe90420e1",
+      "en": "What moves when I speed up a clip?"
+    },
+    "rev:concat:story:speed-curves.body": {
+      "h": "09c07dd777fa",
+      "en": "**Captions move with the voiceover, but the next clip may not.** Concat’s Hero speed curve speeds up the start and end and slows the middle. When we used it on a narration, the captions shifted to match, though we haven’t checked the timing by ear.\n\nThe next clip doesn’t close up by itself. The Montage curve made one of our clips shorter and left an empty gap after it. Drag the next clip left if you want it to start right away."
+    },
+    "rev:concat:story:speed-curves.img[0].alt": {
+      "h": "e1fb65883fb8",
+      "en": "The Hero speed curve dips in the middle beside a highlighted caption over the launch pad"
+    },
+    "rev:concat:story:speed-curves.img[1].alt": {
+      "h": "9bdd275f90d9",
+      "en": "The selected blue video ends before the final purple photo starts, with the Montage curve open at right"
+    },
+    "rev:concat:story:speed-curves.credit[0]": {
+      "h": "06552eff6885",
+      "en": "NASA"
+    },
+    "rev:concat:story:vertical-video.heading": {
+      "h": "4c28cb1845f3",
+      "en": "Can I use one edit for vertical and wide video?"
+    },
+    "rev:concat:story:vertical-video.body": {
+      "h": "d6aa71b55f59",
+      "en": "Yes, but **check the framing shot by shot.** In a wide layout, vertical clips get black bars at the sides unless you enlarge them.\n\nKeyframes on Scale and Position let you zoom and pan to reframe a shot. We’ve only exported a vertical version, and it was made from animated photos, so try a recording from your own phone before you switch."
+    },
+    "rev:concat:story:vertical-video.img[0].alt": {
+      "h": "f5648d129376",
+      "en": "A narrow view of the galaxies with diamonds beside Scale and Position X and two keyframes on the timeline"
+    },
+    "rev:concat:story:vertical-video.img[1].alt": {
+      "h": "68f7dfdc3d18",
+      "en": "The enlarged galaxy photo fills the wide frame, with Reduce noise enabled for the selected voice track"
+    },
+    "rev:concat:story:vertical-video.credit[0]": {
+      "h": "06552eff6885",
+      "en": "NASA"
+    },
+    "rev:concat:story:background-removal.heading": {
+      "h": "9a95bc4d87f4",
+      "en": "Can I replace a background?"
+    },
+    "rev:concat:story:background-removal.body": {
+      "h": "274252533da2",
+      "en": "Test a few frames before relying on color keying. Removing an uneven blue sky with Concat’s eyedropper cleared most of it, but **streaks remained around the launch towers**. We didn’t test an actual green screen or Concat’s automatic cutout for people.\n\nIf you just want to show a second picture over the first, a mask is simpler. Our circular inset stayed in place after we reopened the project."
+    },
+    "rev:concat:story:background-removal.img[0].alt": {
+      "h": "3c84f964edc5",
+      "en": "A circle of galaxies layered over the top of the rocket with the blue sky still in place"
+    },
+    "rev:concat:story:background-removal.credit[0]": {
+      "h": "06552eff6885",
+      "en": "NASA"
+    },
+    "rev:concat:qa[0][0]": {
+      "h": "250ffbbaae8d",
+      "en": "Can I bring my CapCut captions into Concat?"
+    },
+    "rev:concat:qa[0][1]": {
+      "h": "4156077ec881",
+      "en": "**Export your CapCut captions as an SRT file** (where available on desktop) and import that SRT into Concat’s Captions panel. Keep your original subtitle files too, because CapCut can leave out text overlays and some imported tracks."
+    },
+    "rev:concat:qa[0][2]": {
+      "h": "e4b69b94dc6b",
+      "en": "CapCut’s guide to saving subtitles"
+    },
+    "rev:concat:qa[1][0]": {
+      "h": "01ac77985bcf",
+      "en": "Can Concat caption a video offline?"
+    },
+    "rev:concat:qa[1][1]": {
+      "h": "c5a94d377bd1",
+      "en": "**Yes, after downloading a speech model** to transcribe locally on your device (documented). In our test, the Tiny English model misheard two words from a clear synthetic voice, so proofread names and similar-sounding words before posting."
+    },
+    "rev:concat:qa[1][2]": {
+      "h": "bc672dce0bfd",
+      "en": "How Concat makes captions"
+    },
+    "rev:concat:qa[2][0]": {
+      "h": "9b8fc7e1846c",
+      "en": "How do I fit a wide shot into a vertical short?"
+    },
+    "rev:concat:qa[2][1]": {
+      "h": "5bc9ed8e6405",
+      "en": "Use **Fill** if you can crop the edges, or fit the entire shot inside the vertical frame with a blurred background. Check whether anyone walks out of the crop."
+    },
+    "rev:concat:qa[2][2]": {
+      "h": "07c5a689e2d7",
+      "en": "Concat’s vertical video guide"
+    },
+    "rev:concat:qa[3][0]": {
+      "h": "1bc24589a117",
+      "en": "Will I lose my Concat edits if I move the footage?"
+    },
+    "rev:concat:qa[3][1]": {
+      "h": "7ace03988c24",
+      "en": "**No, as long as you still have the moved file.** Relocating a moved video once restored both clips that used it in our test, and the links held after saving and reopening the project."
+    },
+    "rev:concat:qa[3][2]": {
+      "h": "bbb6989ae972",
+      "en": "How we checked the edit"
+    },
+    "rev:concat:qa[4][0]": {
+      "h": "4c6cdc53bbb9",
+      "en": "Does Concat run on my phone or computer?"
+    },
+    "rev:concat:qa[4][1]": {
+      "h": "da51fcd1d720",
+      "en": "Concat lists Windows, Mac, Linux and Android. **There’s no current iPhone version.**"
+    },
+    "rev:concat:qa[4][2]": {
+      "h": "284a6c61cab8",
+      "en": "Concat’s system requirements"
+    },
+    "rev:concat:rep:fb[0].love": {
+      "h": "ba885aa28d7b",
+      "en": "One desktop editor especially liked **the interface**."
+    },
+    "rev:concat:rep:fb[0].miss": {
+      "h": "390600153c5d",
+      "en": "Another wanted **more of the phone app’s tools on desktop**. CapCut’s own help describes a smaller template selection there."
+    },
+    "rev:concat:rep:fb[0].q[0].text": {
+      "h": "f0a39a9f37c4",
+      "en": "IMO it has the best UI of any video editing software I've used"
+    },
+    "rev:concat:rep:fb[0].q[0].source": {
+      "h": "99ffa7c937f3",
+      "en": "Hacker News, July 2025"
+    },
+    "rev:concat:rep:fb[0].q[1].text": {
+      "h": "bc81440d8b69",
+      "en": "their desktop app is missing a bunch of features the mobile app has"
+    },
+    "rev:concat:rep:fb[0].q[1].source": {
+      "h": "27d663b72438",
+      "en": "Hacker News, October 2025"
+    },
+    "rev:concat:rep:fb[1].love": {
+      "h": "79808b25a23d",
+      "en": "One editor praised **how smoothly Concat ran on an older computer**."
+    },
+    "rev:concat:rep:fb[1].miss": {
+      "h": "56f5599f756c",
+      "en": "The same editor wanted **more ready-made animations** for social videos."
+    },
+    "rev:concat:rep:fb[1].q[0].text": {
+      "h": "eca8f1422328",
+      "en": "super fast, lightweight, and runs smoothly even on older hardware"
+    },
+    "rev:concat:rep:fb[1].q[0].source": {
+      "h": "ffeace8ab3c9",
+      "en": "GitHub, December 2026"
+    },
+    "rev:concat:note:captions": {
+      "h": "a08f05ce39db",
+      "en": "Concat’s automatic captions needed two word corrections on a synthetic voice. CapCut says some caption options require Pro; we haven’t verified CapCut’s automatic captions on a free plan."
+    },
+    "rev:concat:note:templates": {
+      "h": "625bc0997088",
+      "en": "CapCut offers its full gallery on phones and official templates on desktop. Concat’s gallery starts empty; you can save a project as a template, though we didn’t test reusing one."
+    },
+    "rev:concat:note:ramps": {
+      "h": "760ba8c557cf",
+      "en": "Concat’s Hero speed curve shortened narration and shifted captions automatically. The Montage curve shortened a clip and left a gap before the next photo."
+    },
+    "rev:concat:note:green": {
+      "h": "0c3437668c47",
+      "en": "Both list green-screen removal. Concat’s color key left streaks on an uneven blue sky; we didn’t test an actual green screen."
+    },
+    "rev:concat:note:cutout": {
+      "h": "5f5d1bea6259",
+      "en": "Both list automatic background removal (untested on people)."
+    },
+    "rev:concat:note:color": {
+      "h": "9d864435b8e2",
+      "en": "Both list color wheels (Concat includes Lift, Gamma and Gain in Adjust); scopes couldn’t be confirmed in either app."
+    },
+    "rev:concat:note:noise": {
+      "h": "ea66bdaa507b",
+      "en": "Both list noise removal; we turned on Reduce noise in Concat but haven’t listened to the result."
+    },
+    "rev:concat:note:steady": {
+      "h": "14f30d5dc7d0",
+      "en": "Both list stabilization (untested on handheld footage)."
+    },
+    "rev:concat:note:tracking": {
+      "h": "854e537594cb",
+      "en": "Concat’s Tracking setting only changes letter spacing. We found no automatic motion tracking for stickers, titles or masks, so use position keyframes instead."
+    },
+    "rev:concat:note:tts": {
+      "h": "54ca0fcfdc59",
+      "en": "Both list text-to-speech (untested in either app)."
+    },
+    "rev:concat:note:phone": {
+      "h": "9e6242e1445c",
+      "en": "CapCut offers iPhone and Android versions. Concat’s guide lists Android and says iPhone builds stopped after 0.2.12."
+    },
+    "rev:concat:note:watermark": {
+      "h": "07231c758841",
+      "en": "CapCut says a free 4K web export may carry a watermark. We saw none at the start, middle or end of a film exported from Concat on a Mac with the default settings. We didn’t check a 4K export for one."
+    },
+    "rev:concat:note:exchange": {
+      "h": "61f264cbaa77",
+      "en": "On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. We found no way to send an editable timeline back to CapCut."
+    },
+    "rev:concat:note:srt": {
+      "h": "2442a43181a3",
+      "en": "CapCut documents SRT import on desktop and web. Concat imports and exports edited SRT files; remove lines past the last shot or export continues over black."
+    },
+    "rev:concat:note:vertical": {
+      "h": "027ce7bac7f3",
+      "en": "Concat switches between vertical, square and wide layouts and exports vertical video; check framing shot by shot."
+    },
+    "rev:concat:note:dissolves": {
+      "h": "eb525868b357",
+      "en": "Both support dissolves (verified in Concat)."
+    },
+    "rev:concat:note:keyframes": {
+      "h": "f453991593b0",
+      "en": "Both support position and scale keyframes to zoom and pan across shots (verified in Concat)."
+    },
+    "gr:reviews/concat:CapCut:Compatibility.s": {
+      "h": "a1031b091935",
+      "en": "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut."
+    },
+    "gr:reviews/concat:CapCut:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/concat:CapCut:Performance.s": {
+      "h": "154d7688d836",
+      "en": "We haven’t timed Concat against CapCut."
+    },
+    "gr:reviews/concat:CapCut:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/concat:Concat:Compatibility.s": {
+      "h": "c8e59c57accc",
+      "en": "We tried one MP4 from Concat in CapCut with captions we supplied separately, too little to give a grade."
+    },
+    "gr:reviews/concat:Concat:Compatibility.st": {
+      "h": "f83d298e6751",
+      "en": "Not graded"
+    },
+    "gr:reviews/concat:Concat:Performance.s": {
+      "h": "154d7688d836",
+      "en": "We haven’t timed Concat against CapCut."
+    },
+    "gr:reviews/concat:Concat:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/concat:Concat:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    }
+  }
+}

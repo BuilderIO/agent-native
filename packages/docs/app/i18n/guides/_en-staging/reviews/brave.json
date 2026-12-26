@@ -1,0 +1,490 @@
+{
+  "kind": "review",
+  "id": "brave",
+  "units": {
+    "rev:brave:title": {
+      "h": "96d3bf12df9d",
+      "en": "Brave Browser review 2027: Is it worth switching from Chrome?"
+    },
+    "rev:brave:desc": {
+      "h": "c4864ca7decb",
+      "en": "Brave suits Chrome users who want built-in ad blocking and access to the Chrome Web Store. Keep Chrome if you rely on Google to sync your devices."
+    },
+    "rev:brave:edition": {
+      "h": "1798002edeb1",
+      "en": "December 2026 · Brave 1.101.67 for Mac · Based on documentation, plus our speed test of 1.101.68"
+    },
+    "rev:brave:intro": {
+      "h": "fe6ba23a0b63",
+      "en": "Brave offers Chrome users built-in ad blocking, but to share tabs and passwords with your phone through Brave Sync you’ll need Brave on both devices."
+    },
+    "rev:brave:v.intro": {
+      "h": "bf7441191557",
+      "en": "**Brave is worth trying if you want fewer ads and like the way Chrome works.** Before you make it your default, open a page on your computer and see if you can pick up where you left off on your phone. Signing in to Google alone won’t do it."
+    },
+    "rev:brave:v.good[0]": {
+      "h": "1de928c44e5f",
+      "en": "**Ad blocking is on from the start.** Brave says Shields blocks third-party ads and trackers without any setup."
+    },
+    "rev:brave:v.good[1]": {
+      "h": "efb7b182cb0e",
+      "en": "**You can still use the full uBlock Origin.** Chrome no longer runs it, while Brave keeps its own copy in extension settings for finer control alongside the Chrome Web Store."
+    },
+    "rev:brave:v.good[2]": {
+      "h": "cb266c26f7c8",
+      "en": "**You can bring your bookmarks.** Brave’s documentation covers importing them from Chrome. Keep both browsers while you check the sites you depend on."
+    },
+    "rev:brave:v.good[3]": {
+      "h": "1a8ddc064137",
+      "en": "**Your phone can keep up without an account.** Install Brave there and link your devices with a private code. Brave says that syncs bookmarks, passwords and open tabs."
+    },
+    "rev:brave:v.bad[0]": {
+      "h": "32f3f07b899d",
+      "en": "**You may still see ads on the start page.** One person says that’s why they left. Its crypto wallet and rewards program stay off unless you turn them on."
+    },
+    "rev:brave:v.bad[1]": {
+      "h": "42646f2b0a0e",
+      "en": "**Some sites ask for extra checks.** One user says sites that used to open straight away now ask them to prove they’re human."
+    },
+    "rev:brave:v.bad[2]": {
+      "h": "0e63101752b2",
+      "en": "**Your Google Account won’t keep the two browsers in sync.** Make sure you can sign in to your work sites before you make Brave your main browser."
+    },
+    "rev:brave:v.bad[3]": {
+      "h": "c0305b399838",
+      "en": "**Tab groups only go so far.** You get named tab groups, along the top or down the side. If you want a separate place for each project, look at Zen."
+    },
+    "rev:brave:choice": {
+      "h": "e08cc72466cb",
+      "en": "A free, open-source browser that works like Chrome, with ad blocking"
+    },
+    "rev:brave:reason": {
+      "h": "28d579500d3f",
+      "en": "Brave blocks third-party ads from the start and takes Chrome extensions."
+    },
+    "rev:brave:headline": {
+      "h": "7a46078a3a15",
+      "en": "What can I keep from Chrome?"
+    },
+    "rev:brave:body": {
+      "h": "d3e35f5ecd0b",
+      "en": "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side."
+    },
+    "rev:brave:result": {
+      "h": "d9b705a72b16",
+      "en": "Brave says you can install extensions from the Chrome Web Store. Try the ones you rely on before you move your whole setup."
+    },
+    "rev:brave:snag": {
+      "h": "2297df2ec097",
+      "en": "Brave won’t sync your passwords or tabs through your Google Account. It uses its own sync service."
+    },
+    "rev:brave:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:brave:tradeoff": {
+      "h": "91ff1df2b280",
+      "en": "**The biggest difference is what happens before you install an ad blocker.** Chrome filters out the most intrusive ads. Brave says Shields blocks third-party ads and trackers by default."
+    },
+    "rev:brave:takeaway": {
+      "h": "a095106f0021",
+      "en": "**Try Brave if you like Chrome’s layout and want fewer ads.** Keep Chrome installed while you check your sign-ins and the sites you use at work.\n\nStay with Chrome if your employer manages it or if you want your phone and computer to keep sharing tabs through Google.\n\nTry Zen if you want a separate space for each project and can use Firefox add-ons."
+    },
+    "rev:brave:feedback": {
+      "h": "2f465d2421f3",
+      "en": "This review compares Brave with Google Chrome. The Arc guide uses a different checklist."
+    },
+    "rev:brave:perf": {
+      "h": "0392e07bbe1e",
+      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+    },
+    "rev:brave:method[0][0]": {
+      "h": "4fb5c0d30a0c",
+      "en": "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes. Our answers about importing bookmarks, syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account."
+    },
+    "rev:brave:method[1][0]": {
+      "h": "36e091155fba",
+      "en": "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome."
+    },
+    "rev:brave:method[2][0]": {
+      "h": "c6255beb4b62",
+      "en": "Google Chrome is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way."
+    },
+    "rev:brave:cred[0].text": {
+      "h": "3d804dca5c21",
+      "en": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "rev:brave:cred[1].text": {
+      "h": "2a3cf956b3d0",
+      "en": "Brave’s Shields panel shows 0 blocked because this is our own test page."
+    },
+    "rev:brave:compat.heading": {
+      "h": "778f0f17cfb3",
+      "en": "Moving over from Chrome"
+    },
+    "rev:brave:compat.body": {
+      "h": "c331f34fd633",
+      "en": "**Keep Chrome installed until you can open your saved sites and sign in to them from Brave.**"
+    },
+    "rev:brave:compat.evidence": {
+      "h": "a732a82b4c33",
+      "en": "Google’s steps for exporting passwords"
+    },
+    "rev:brave:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:brave:compat.table.takeaway": {
+      "h": "69253ca8f5ac",
+      "en": "Your Google Account won’t carry your passwords and tabs into Brave, so plan for that before you switch."
+    },
+    "rev:brave:compat.table.caption": {
+      "h": "4c935c30d17a",
+      "en": "Based on Brave 1.101.67 and Google Chrome documentation; we didn’t try moving a Chrome profile."
+    },
+    "rev:brave:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:brave:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:brave:compat.table.row[0].c[0]": {
+      "h": "8c53bee43430",
+      "en": "Import documented"
+    },
+    "rev:brave:compat.table.row[0].c[1]": {
+      "h": "5c693c8c0f11",
+      "en": "Brave’s documentation says it imports Chrome bookmarks; we didn’t test importing them."
+    },
+    "rev:brave:compat.table.row[1].c[0]": {
+      "h": "d168ccf21c47",
+      "en": "Documented, not tested"
+    },
+    "rev:brave:compat.table.row[1].c[1]": {
+      "h": "360acbc2d208",
+      "en": "Brave says you can install extensions from the Chrome Web Store. It also offers its own copy of uBlock Origin."
+    },
+    "rev:brave:compat.table.row[2].c[0]": {
+      "h": "ff52fa105c22",
+      "en": "Export from Chrome"
+    },
+    "rev:brave:compat.table.row[2].c[1]": {
+      "h": "4794c96a9eac",
+      "en": "Google’s guide explains how to export passwords from Chrome. Anyone who opens the file can read them, so delete it when you’re done."
+    },
+    "rev:brave:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "en": "Not supported"
+    },
+    "rev:brave:compat.table.row[3].c[1]": {
+      "h": "9713d7b8a4ad",
+      "en": "Brave uses its own private sync code instead of Google; install Brave on your phone to share tabs and passwords."
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
+      "h": "e0ad109b6952",
+      "en": "Can I bring everything from Chrome?"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
+      "h": "ca297d5dd4e1",
+      "en": "Not everything. Brave’s documentation covers importing bookmarks and installing extensions from the Chrome Web Store. **Your Google Account won’t keep the two browsers in sync**, though. To share tabs and passwords with your phone, install Brave there and link your devices with a private sync code."
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+      "h": "68785a721717",
+      "en": "You can keep Chrome while you try it. Start with a few sites you use every day, and check that you can sign in and that your password manager works."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
+      "h": "f7aab2348dd4",
+      "en": "Can it block ads without any setup?"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
+      "h": "09f2e41764a9",
+      "en": "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading. You may still see ads on Brave’s own start page."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
+      "h": "24924880501c",
+      "en": "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].detail": {
+      "h": "106bd5433860",
+      "en": "Shields on"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].alt": {
+      "h": "46833aaba8a3",
+      "en": "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].detail": {
+      "h": "9443ff69463e",
+      "en": "Advanced options"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].t[0]": {
+      "h": "4e846f2ddd45",
+      "en": "If a page stops working, turn Shields off for that site and try again. Advanced options let you change one thing at a time, such as scripts or third-party cookies. For more control, Brave also offers its own copy of uBlock Origin, the blocker Chrome no longer runs."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
+      "h": "4fd522c2f398",
+      "en": "One Brave user noticed more interruptions while browsing. They wrote, "
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[1]": {
+      "h": "7e6d88d73c57",
+      "en": "“Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis.”"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.heading": {
+      "h": "6715b3dc8346",
+      "en": "Do I have to use the crypto features?"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[0].t[0]": {
+      "h": "f4b6861fbb1d",
+      "en": "No. Brave says its wallet and rewards program stay off until you turn them on."
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[0]": {
+      "h": "cb34d10fc239",
+      "en": "One person says turning off unwanted extras took "
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[1]": {
+      "h": "394f2c2d4b54",
+      "en": "“like 20 seconds”"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[2]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[2].t[0]": {
+      "h": "45fe48114449",
+      "en": "**The browser itself can still show ads.** One person left Brave over ads on the start page."
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.heading": {
+      "h": "a54e54b30dc7",
+      "en": "Can I put my tabs down the side?"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[0].t[0]": {
+      "h": "4ab7198c895a",
+      "en": "**You can try a sidebar without giving up the top row for good.** Brave lets you switch back. Chrome offers both layouts too, so vertical tabs alone are a poor reason to move."
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[1].img[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "en": "Brave with five tabs down the left sidebar, showing an invented magazine called Larkhollow Journal with photos of a lake, a mountain peak and a coastal lighthouse"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[0]": {
+      "h": "f22fb44b5cc8",
+      "en": "If you want a separate set of tabs for each project, see the "
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[1]": {
+      "h": "f4eb42636513",
+      "en": "Zen review"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
+    },
+    "rev:brave:qa[0][0]": {
+      "h": "c79ac0535f03",
+      "en": "Does Brave sync through Google?"
+    },
+    "rev:brave:qa[0][1]": {
+      "h": "cfd7c3f61cde",
+      "en": "No. Brave uses its own sync for bookmarks, passwords and open tabs, linking devices with a private code instead of a Google Account."
+    },
+    "rev:brave:qa[0][2]": {
+      "h": "be1c23558fab",
+      "en": "How Brave Sync works"
+    },
+    "rev:brave:qa[1][0]": {
+      "h": "231bac2adf15",
+      "en": "How do I move passwords saved in Chrome?"
+    },
+    "rev:brave:qa[1][1]": {
+      "h": "06bf2ae5f64a",
+      "en": "Export your saved passwords from Chrome’s Password Manager as a plain-text file, import them into Brave, then delete the file right away since anyone who opens it can read every password."
+    },
+    "rev:brave:qa[1][2]": {
+      "h": "a732a82b4c33",
+      "en": "Google’s steps for exporting passwords"
+    },
+    "rev:brave:qa[2][0]": {
+      "h": "a42981acb529",
+      "en": "Which ads does Brave block?"
+    },
+    "rev:brave:qa[2][1]": {
+      "h": "ef7c4b4570e8",
+      "en": "Brave says Shields blocks third-party ads and trackers by default. Not every ad disappears: one user left Brave over ads on its start page."
+    },
+    "rev:brave:qa[2][2]": {
+      "h": "a9fd1524e655",
+      "en": "How Brave Shields work"
+    },
+    "rev:brave:qa[3][0]": {
+      "h": "10ec572c9bbc",
+      "en": "Will my Chrome extensions work?"
+    },
+    "rev:brave:qa[3][1]": {
+      "h": "04c2f6bb8118",
+      "en": "**You can install them from the Chrome Web Store, according to Brave.** We didn’t test individual extensions. Check the ones you use for work, especially your password manager."
+    },
+    "rev:brave:qa[3][2]": {
+      "h": "148dd6e284c7",
+      "en": "Brave’s comparison with Chrome"
+    },
+    "rev:brave:qa[4][0]": {
+      "h": "dd6cda23fa25",
+      "en": "Does Netflix work?"
+    },
+    "rev:brave:qa[4][1]": {
+      "h": "f13d4ea3627c",
+      "en": "Brave asks to install Widevine, the add-on that protected video needs. We didn’t test playback with a Netflix account."
+    },
+    "rev:brave:qa[4][2]": {
+      "h": "49309385a3e5",
+      "en": "Brave on how it installs Widevine"
+    },
+    "rev:brave:rep:fb[0].love": {
+      "h": "9e6e50514c6f",
+      "en": "**How little they have to think about it.**"
+    },
+    "rev:brave:rep:fb[0].miss": {
+      "h": "b948cf04d165",
+      "en": "**Fewer ads and interruptions.** One person left over ads on the splash screen. Another saw more checks that they were human."
+    },
+    "rev:brave:rep:fb[0].q[0].text": {
+      "h": "897ae0565cdf",
+      "en": "i've seen zero ads since using Brave. it's baked in you don't even think about it."
+    },
+    "rev:brave:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "rev:brave:rep:fb[0].q[1].text": {
+      "h": "899461998427",
+      "en": "Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis."
+    },
+    "rev:brave:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "rev:brave:rep:fb[0].q[2].text": {
+      "h": "ddc98a9e3d26",
+      "en": "after they began to shove ads into the splash screen"
+    },
+    "rev:brave:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "rev:brave:rep:fb[1].love": {
+      "h": "0cb195343ca9",
+      "en": "**People like that sites just work.** One person stays for password sync."
+    },
+    "rev:brave:rep:fb[1].miss": {
+      "h": "af47186501af",
+      "en": "**Their ad blocker, and a lighter touch on their computer.**"
+    },
+    "rev:brave:rep:fb[1].q[0].text": {
+      "h": "a49e9fcc2187",
+      "en": "Nowadays I stay because I keep my passwords synced over my Google Account"
+    },
+    "rev:brave:rep:fb[1].q[0].source": {
+      "h": "26b65dbf458d",
+      "en": "Hacker News, 2019"
+    },
+    "rev:brave:rep:fb[1].q[1].text": {
+      "h": "0c1e4e62baac",
+      "en": "would heat up my Mac a lot"
+    },
+    "rev:brave:rep:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "en": "Hacker News, 2022"
+    },
+    "rev:brave:rep:fb[1].q[2].text": {
+      "h": "4cba74d31537",
+      "en": "switched from chrome to edge so I can continue using ublock origin"
+    },
+    "rev:brave:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:brave:note:chrome-web-store-extensions": {
+      "h": "544ec56dffdd",
+      "en": "Brave lets you install extensions from the Chrome Web Store."
+    },
+    "rev:brave:note:google-account-passwords-bookmarks-and-tabs": {
+      "h": "d36aeeda95f6",
+      "en": "Brave links devices with a private code."
+    },
+    "rev:brave:note:ads-blocked-from-the-start": {
+      "h": "200e22f4ef7d",
+      "en": "Chrome blocks only very intrusive ads. Brave blocks third-party ads."
+    },
+    "rev:brave:note:the-original-ublock-origin": {
+      "h": "2d07649b41e2",
+      "en": "Brave supplies its own copy of the extension."
+    },
+    "rev:brave:note:built-in-ai-assistant": {
+      "h": "423e0a91bd33",
+      "en": "Chrome has Gemini. Brave has Leo."
+    },
+    "rev:brave:note:netflix-and-other-protected-video": {
+      "h": "7e1040821a9f",
+      "en": "Prompts to install Widevine for protected video such as Netflix (documented; not tested with a Netflix account)."
+    },
+    "rev:brave:note:sync-between-computers": {
+      "h": "65b6ed1294a4",
+      "en": "Chrome uses a Google Account. Brave uses a private sync code."
+    },
+    "rev:brave:note:vertical-tabs": {
+      "h": "780e98056b77",
+      "en": "Both browsers offer a sidebar for tabs."
+    },
+    "rev:brave:note:two-pages-side-by-side": {
+      "h": "4c87ebba7fe6",
+      "en": "Both browsers support split view."
+    },
+    "hl:brave[0].text": {
+      "h": "b24d82db8f8d",
+      "en": "Fast, runs light on battery, i've seen zero ads since using Brave."
+    },
+    "hl:brave[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "hl:brave[1].text": {
+      "h": "638b5c4d80ca",
+      "en": "Brave is the only chromium-based browser that I'm aware of that continues to support Manifest V2 for UBlock Origin, which is critical for my use case."
+    },
+    "hl:brave[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:brave[2].text": {
+      "h": "899461998427",
+      "en": "Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis."
+    },
+    "hl:brave[2].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "hl:brave[3].text": {
+      "h": "a6ac9c4c3623",
+      "en": "I stopped using Brave after they began to shove ads into the splash screen."
+    },
+    "hl:brave[3].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "gr:reviews/brave:Brave:Compatibility.s": {
+      "h": "c5973820b517",
+      "en": "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers."
+    },
+    "gr:reviews/brave:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/brave:Google Chrome:Compatibility.s": {
+      "h": "c5973820b517",
+      "en": "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers."
+    },
+    "gr:reviews/brave:Google Chrome:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    }
+  }
+}

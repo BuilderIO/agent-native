@@ -1,0 +1,402 @@
+{
+  "kind": "review",
+  "id": "appflowy",
+  "units": {
+    "rev:appflowy:title": {
+      "h": "df17417f613c",
+      "en": "AppFlowy review: can you have Notion without the cloud?"
+    },
+    "rev:appflowy:desc": {
+      "h": "22dc58eb7f39",
+      "en": "AppFlowy suits people who like how Notion works but want their notes on their own computer. Keep Notion if other people depend on your workspace."
+    },
+    "rev:appflowy:edition": {
+      "h": "04ec6a7399fe",
+      "en": "Tested December 2026 · AppFlowy 0.15.3 on a Mac, without an account (also runs on Windows, Linux, iPhone, iPad, Android and in a browser)"
+    },
+    "rev:appflowy:intro": {
+      "h": "9ddec777a807",
+      "en": "AppFlowy lets you keep a project on your computer and see the same tasks on a board or a calendar. How much of a Notion workspace can you bring with you?"
+    },
+    "rev:appflowy:v.intro": {
+      "h": "376269a408b0",
+      "en": "**Choose AppFlowy for a personal project you can start offline.** Keep a copy in Notion if you might move back. Dates shifted in our local spreadsheet imports, and none of the 12 pages we sent back to Notion looked right there, even though every edit survived."
+    },
+    "rev:appflowy:v.good[0]": {
+      "h": "b5c413de5de2",
+      "en": "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline."
+    },
+    "rev:appflowy:v.good[1]": {
+      "h": "36e725eb7e96",
+      "en": "**One list can be a table, a board and a calendar.** Add a board or a calendar to a table and it shows the same rows, so there’s only one list to keep up to date. AppFlowy’s guide says tables can also link to each other and use formulas. We haven’t tried either."
+    },
+    "rev:appflowy:v.good[2]": {
+      "h": "1a00e46ac5a8",
+      "en": "**AppFlowy recognizes more than text.** CSV imports pick out amounts, checkboxes and web links and turn repeated words into colored tags, though formulas arrive as plain results you’ll need to rebuild."
+    },
+    "rev:appflowy:v.good[3]": {
+      "h": "7e3575132196",
+      "en": "**You can get your work back out.** Save a page as a PDF, a web page or Markdown, and a table as a CSV file. The Export Markdown mod in Apps & Mods saves a folder of pages at once. Keep separate copies of attachments, chats and databases."
+    },
+    "rev:appflowy:v.bad[0]": {
+      "h": "0d2d1f41a930",
+      "en": "**Try a small project before you switch.** On a Mac set to US Pacific time, every date in our imported CSV files moved a day early. Pictures stored beside Markdown pages didn’t load until we gave the full path to each file."
+    },
+    "rev:appflowy:v.bad[1]": {
+      "h": "1c2ad43d3088",
+      "en": "**Check each page if you move back to Notion.** AppFlowy exports Markdown with almost no blank lines. Importing its ZIP into Notion left headings below the title, quotes and tables as raw text, with marks such as ##, > and |, even though our edits came back on all 12 pages."
+    },
+    "rev:appflowy:v.bad[2]": {
+      "h": "2aafd90388e2",
+      "en": "**A team pays more than on Notion Plus.** AppFlowy lists Pro at $12 per person a month with annual billing. Notion Plus costs $10 on the same terms. AppFlowy’s cloud requires Pro to add members or use a timeline."
+    },
+    "rev:appflowy:v.bad[3]": {
+      "h": "f39bc7426e4e",
+      "en": "**You need a second copy of important work.** In June 2026, one Linux user said AppFlowy “completely broke” after an update, and reinstalling didn’t help. Export any page you couldn’t replace."
+    },
+    "rev:appflowy:v.bad[4]": {
+      "h": "16cb2514abf2",
+      "en": "**You may need to split long pages.** AppFlowy rejected a 1.4 MB Markdown guide with “This request isn’t valid.” It accepted the same guide in three parts."
+    },
+    "rev:appflowy:choice": {
+      "h": "a7a733769c64",
+      "en": "A free, open-source workspace much like Notion"
+    },
+    "rev:appflowy:reason": {
+      "h": "93b032afae56",
+      "en": "AppFlowy suits people who like how Notion works but want their notes on their own computer. **Its tables turn into boards and calendars, as Notion’s do.**"
+    },
+    "rev:appflowy:win.alt": {
+      "h": "6d5ed1a7534c",
+      "en": "AppFlowy with eight Hokusai prints in a table, with colored tags for room and status"
+    },
+    "rev:appflowy:slides[0].alt": {
+      "h": "7b7a1f54bc94",
+      "en": "AppFlowy with part of Hokusai’s Great Wave, a checklist and a table of prints on one page"
+    },
+    "rev:appflowy:slides[1].alt": {
+      "h": "6b7fd5c528f1",
+      "en": "AppFlowy’s import window with two choices, Text & Markdown and CSV"
+    },
+    "rev:appflowy:slides[2].alt": {
+      "h": "6e6ad6bb7bc1",
+      "en": "A made-up Harbor Crew checklist in AppFlowy. “Check bikes on MV Alder” is checked off, then unchecked."
+    },
+    "rev:appflowy:slides[2].clip.alt": {
+      "h": "6e6ad6bb7bc1",
+      "en": "A made-up Harbor Crew checklist in AppFlowy. “Check bikes on MV Alder” is checked off, then unchecked."
+    },
+    "rev:appflowy:headline": {
+      "h": "5722dbf77b2b",
+      "en": "How does AppFlowy feel next to Notion?"
+    },
+    "rev:appflowy:body": {
+      "h": "92d073420cd7",
+      "en": "**A project can start as a page of notes.** Nest a page for each part of the work and put a checklist beside a picture, just as you would in Notion."
+    },
+    "rev:appflowy:result": {
+      "h": "2d4e2d150aa4",
+      "en": "When the checklist needs deadlines, a table gives you a calendar view as well as a place to record each task."
+    },
+    "rev:appflowy:snag": {
+      "h": "6f67e5cb1857",
+      "en": "If you need a timeline or forms, plan on signing in. We couldn’t use either without an account, and in AppFlowy’s cloud a timeline also requires Pro."
+    },
+    "rev:appflowy:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:appflowy:tradeoff": {
+      "h": "7f50af6e58eb",
+      "en": "**Decide who needs access before you move.** Notion’s free plan lets you invite up to ten guests. AppFlowy’s free cloud plan is for one person. Its separate free server allows up to three guests, but it doesn’t work with the desktop or mobile apps."
+    },
+    "rev:appflowy:takeaway": {
+      "h": "c4b822d29d7c",
+      "en": "**Choose AppFlowy if you mostly work alone and want to keep your pages, boards and calendars on your own computer.** Try one project first and check its dates and pictures. Stay with Notion if your team already shares databases and sets permissions page by page."
+    },
+    "rev:appflowy:method[0][0]": {
+      "h": "efbea5169149",
+      "en": "Notion’s Development grade fell from A to B after we checked its full release list and found no entries for June or November."
+    },
+    "rev:appflowy:method[1][0]": {
+      "h": "6a72cd715337",
+      "en": "For the feature check we used AppFlowy 0.15.3 on a Mac in December 2026 without an account. We imported two Markdown pages and three CSV files we made in Notion’s format. We made a board and a calendar and exported pages and tables. We didn’t sign in to Notion or AppFlowy’s cloud for this check. For Notion’s features and AppFlowy’s cloud imports, sharing, linked tables and formulas, we used the makers’ guides, pricing pages and release notes. On December 25, 2026, AppFlowy 0.15.3 and 0.16.0 both refused the 1.4 MB Markdown file on a Mac, signed out. Both versions accepted the file split into three."
+    },
+    "rev:appflowy:method[2][0]": {
+      "h": "8df1097d5f3f",
+      "en": "For the file test, we used 12 pages we’d made in Notion and exported as Markdown. We settled on the 12 before the two judges saw any of AppFlowy’s pages. We opened them in AppFlowy 0.15.3. Eleven ran on a rented Mac, without an account and with the app’s internet access blocked. The first ran on our own Mac, which was online, and we didn’t record whether AppFlowy itself went online or was signed in. On each main page we changed a short phrase, exported the page as Markdown and imported it back into Notion. We gave Notion the ZIP file exactly as AppFlowy saved it. We didn’t try unpacking it and importing the Markdown file by itself. The browser we used for Notion ran with a stand-in keychain instead of the Mac’s own password store. One page has a database, which we brought in as CSV and judged only inside AppFlowy. Another has two subpages, and we judged only its main page. We imported those parts later than planned, so we didn’t hold it against AppFlowy that they appeared as separate pages. None of the 12 pages had pictures. A page passed if it looked right in AppFlowy and again in Notion, with our edit in place. A title that appeared twice or picked up extra text from the file’s name didn’t fail a page by itself. The judges were two different AI models. They looked at pictures of every page, which we keep private."
+    },
+    "rev:appflowy:method[3][0]": {
+      "h": "81c263c9cc3b",
+      "en": "Pictures: Without an account, AppFlowy imports text, Markdown and CSV files."
+    },
+    "rev:appflowy:compat.heading": {
+      "h": "917442460809",
+      "en": "Can you bring your Notion pages into AppFlowy?"
+    },
+    "rev:appflowy:compat.body": {
+      "h": "37ccad36d2c8",
+      "en": "**For a local copy, export Markdown and CSV from Notion**, unzip the download and import the pages and tables separately. In our test, the dates were still a day early when we exported the table again, so check deadlines before moving a live schedule."
+    },
+    "rev:appflowy:compat.evidence": {
+      "h": "f4d8162b1f86",
+      "en": "How to move from Notion to AppFlowy’s cloud"
+    },
+    "rev:appflowy:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:appflowy:compat.table.takeaway": {
+      "h": "b80db96edae7",
+      "en": "Try one small project first. Check deadlines and pictures in AppFlowy, then open an exported page in Notion to see whether the formatting holds."
+    },
+    "rev:appflowy:compat.table.caption": {
+      "h": "71f7f6ce9d43",
+      "en": "We used AppFlowy 0.15.3 on a Mac without an account. The 12 pages we sent back to Notion contained no pictures. AppFlowy has no grade here, because we don’t have 10 published Notion exports by other people that we’re allowed to use."
+    },
+    "rev:appflowy:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:appflowy:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:appflowy:compat.table.row[0].c[0]": {
+      "h": "5b2d84732cc7",
+      "en": "Opens; images missing"
+    },
+    "rev:appflowy:compat.table.row[0].c[1]": {
+      "h": "97c9466de7ee",
+      "en": "Give each picture its full file path. Our local pictures stayed on “Loading image…” until we did."
+    },
+    "rev:appflowy:compat.table.row[1].c[0]": {
+      "h": "763601539b0d",
+      "en": "Imports; dates shifted"
+    },
+    "rev:appflowy:compat.table.row[1].c[1]": {
+      "h": "9cb375eef2d9",
+      "en": "Check deadlines. On a Mac set to US Pacific time, March 4 became March 3. Formulas arrive as results, so you’ll need to rebuild them."
+    },
+    "rev:appflowy:compat.table.row[2].c[0]": {
+      "h": "b5a84181bc9d",
+      "en": "0 of 12 looked right"
+    },
+    "rev:appflowy:compat.table.row[2].c[1]": {
+      "h": "ac7ae4c7c0e7",
+      "en": "All 12 pages kept our edits, but Notion showed ##, > and | in place of subheadings, quotes and tables."
+    },
+    "rev:appflowy:compat.table.row[3].c[0]": {
+      "h": "53e01425f846",
+      "en": "Cloud import documented"
+    },
+    "rev:appflowy:compat.table.row[3].c[1]": {
+      "h": "ad9eabff11fc",
+      "en": "AppFlowy’s guide describes a separate cloud import; we didn’t test it."
+    },
+    "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
+      "h": "3e7918036157",
+      "en": "Will my dates and pictures survive the move to AppFlowy?"
+    },
+    "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
+      "h": "02c5a3d4c4f9",
+      "en": "**Check deadlines against your original calendar.** Every CSV date we imported on a Mac set to US Pacific time moved a day early. March 4 became March 3, and it was still wrong after we exported the table again. Pictures stored beside Markdown pages didn’t load until we gave the full path to each file. If you track due dates or keep notes full of pictures, try a few pages before you move the rest."
+    },
+    "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
+      "h": "4bddff653c4e",
+      "en": "AppFlowy with a table of loans. The Great Wave is due on March 3, and our file says March 4"
+    },
+    "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[1].alt": {
+      "h": "3646844d6885",
+      "en": "AppFlowy with an imported page that says “Loading image…” where a print should be"
+    },
+    "rev:appflowy:story:getting-work-out-of-appflowy.heading": {
+      "h": "96889b222bfc",
+      "en": "Can you get your work out of AppFlowy again?"
+    },
+    "rev:appflowy:story:getting-work-out-of-appflowy.body": {
+      "h": "88ea2c598add",
+      "en": "**Yes, but expect to reformat pages in Notion.** All 12 pages kept our edits when we imported the Markdown ZIP files into Notion, but none looked right. Notion showed formatting marks such as ## where we expected a subheading. We didn’t try importing the unpacked files separately.\n\nFor a copy to read, save a page as a PDF or HTML. Markdown exports put pictures in a companion folder. Tables save as PDF or CSV. The Export Markdown mod saves a whole workspace as nested folders but skips attachments, chats and databases."
+    },
+    "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
+      "h": "6cdcc6f19fa2",
+      "en": "AppFlowy’s export menu with PDF, HTML, Markdown and Copy to clipboard"
+    },
+    "rev:appflowy:story:getting-work-out-of-appflowy.credit[0]": {
+      "h": "65d03244e1f5",
+      "en": "What each AppFlowy plan can export"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.heading": {
+      "h": "d0bbda8b475f",
+      "en": "Can one AppFlowy table be a board and a calendar too?"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.body": {
+      "h": "796b9020da38",
+      "en": "**Yes. Put a task on the board by status and find it on the calendar by deadline.** Both views use the same row, so you only have to update it once. We could use both without an account. A timeline is a separate view that requires Pro in AppFlowy’s cloud."
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.img[0].alt": {
+      "h": "32cda113d190",
+      "en": "AppFlowy with the same prints as cards, grouped by framed, at conservation and to frame"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.img[1].alt": {
+      "h": "1cbd062cdc0b",
+      "en": "AppFlowy with exhibition tasks on a calendar for March 2027"
+    },
+    "rev:appflowy:qa[0][0]": {
+      "h": "e0cb867c34d3",
+      "en": "Is AppFlowy really free?"
+    },
+    "rev:appflowy:qa[0][1]": {
+      "h": "07e9ba73ca9f",
+      "en": "Yes. You can work without an account on your own computer. AppFlowy lists a free cloud plan for one person. Adding members or publishing pages in its cloud requires Pro, at $12 per person a month with annual billing."
+    },
+    "rev:appflowy:qa[0][2]": {
+      "h": "cca18ddc1253",
+      "en": "AppFlowy pricing"
+    },
+    "rev:appflowy:qa[1][0]": {
+      "h": "e63247e74af1",
+      "en": "Can AppFlowy import from Notion?"
+    },
+    "rev:appflowy:qa[1][1]": {
+      "h": "a1cd4fb668d0",
+      "en": "AppFlowy’s guide describes a cloud import for the whole workspace. To keep your files local, export Markdown and CSV from Notion and bring the files into AppFlowy separately."
+    },
+    "rev:appflowy:qa[1][2]": {
+      "h": "ad7eec554108",
+      "en": "Moving from Notion to AppFlowy’s cloud"
+    },
+    "rev:appflowy:qa[2][0]": {
+      "h": "c88c0e300a69",
+      "en": "Does AppFlowy work without the internet?"
+    },
+    "rev:appflowy:qa[2][1]": {
+      "h": "7c1d68b466aa",
+      "en": "Yes. Local pages work offline without an account; you only need a connection to sync or share them."
+    },
+    "rev:appflowy:qa[2][2]": {
+      "h": "756d2ce7a72c",
+      "en": "AppFlowy on GitHub"
+    },
+    "rev:appflowy:qa[3][0]": {
+      "h": "93ee8736a061",
+      "en": "Does AppFlowy work on iPhone and iPad?"
+    },
+    "rev:appflowy:qa[3][1]": {
+      "h": "20e11a061d22",
+      "en": "Yes. AppFlowy offers mobile apps for iPhone, iPad and Android."
+    },
+    "rev:appflowy:qa[3][2]": {
+      "h": "756d2ce7a72c",
+      "en": "AppFlowy on GitHub"
+    },
+    "rev:appflowy:qa[4][0]": {
+      "h": "11e1db2c09d2",
+      "en": "Does AppFlowy have formulas and linked tables?"
+    },
+    "rev:appflowy:qa[4][1]": {
+      "h": "c2d2a6e58d27",
+      "en": "Both are documented (formulas arrived in version 0.14.5 in September 2026), though we haven’t tested either feature."
+    },
+    "rev:appflowy:qa[4][2]": {
+      "h": "cc83c343eeb3",
+      "en": "AppFlowy 0.14.5, which added formulas"
+    },
+    "rev:appflowy:rep:fb[0].love": {
+      "h": "1761d8d3bf3a",
+      "en": "**Working together.** One person finds Notion’s collaboration tools “really powerful”."
+    },
+    "rev:appflowy:rep:fb[0].miss": {
+      "h": "96f6e667b133",
+      "en": "**An easier way around.** One person finds Notion clunky to move through once pages sit under other pages."
+    },
+    "rev:appflowy:rep:fb[0].q[0].text": {
+      "h": "f958423d3eef",
+      "en": "The collaborative components feel really powerful."
+    },
+    "rev:appflowy:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "rev:appflowy:rep:fb[0].q[1].text": {
+      "h": "0d2b84ce40ad",
+      "en": "Everything is in your face and navigation seems clunky when you organise things one under the other."
+    },
+    "rev:appflowy:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "rev:appflowy:note:page-access": {
+      "h": "69718f994458",
+      "en": "In AppFlowy’s cloud, sharing pages with other people needs Pro. Its free server allows it for up to three guests."
+    },
+    "rev:appflowy:note:own-server": {
+      "h": "d362bbff6af0",
+      "en": "AppFlowy’s free server takes one person and up to three guests, and doesn’t work with the desktop or phone apps."
+    },
+    "rev:appflowy:note:open-source": {
+      "h": "738afa85c3af",
+      "en": "AppFlowy’s app is open source. The server that syncs and shares has a commercial license."
+    },
+    "rev:appflowy:note:publish": {
+      "h": "bce5112bbdf8",
+      "en": "In AppFlowy’s cloud, publishing needs Pro. Its free server includes it."
+    },
+    "rev:appflowy:note:whiteboard": {
+      "h": "7741ec81f04c",
+      "en": "Notion can show a board from another app, such as Miro."
+    },
+    "rev:appflowy:note:import-files": {
+      "h": "98e309479879",
+      "en": "AppFlowy’s cloud can also take a whole Notion export."
+    },
+    "rev:appflowy:note:invite-free": {
+      "h": "43f52e8f2edf",
+      "en": "Notion’s free plan lets you invite up to ten guests. AppFlowy’s free cloud plan is for one person, and its free server takes one person and up to three guests."
+    },
+    "rev:appflowy:note:history": {
+      "h": "c5ab437d6c88",
+      "en": "Both keep seven days in their free cloud plans."
+    },
+    "hl:appflowy[0].text": {
+      "h": "51e35c7e288b",
+      "en": "Good for making plans, todo lists, orginize project and so on."
+    },
+    "hl:appflowy[0].source": {
+      "h": "9ba3cbbb17ad",
+      "en": "Linux app store, 2024"
+    },
+    "hl:appflowy[1].text": {
+      "h": "da065c900e6a",
+      "en": "It used to work well, but after the most recent update it completely broke on my system, and doing a purge and reinstall did not solve the problem."
+    },
+    "hl:appflowy[1].source": {
+      "h": "f8d8d3ab1734",
+      "en": "Linux app store, 2026"
+    },
+    "gr:reviews/appflowy:AppFlowy:Performance.s": {
+      "h": "e4dbec604b01",
+      "en": "We haven’t timed Notion or AppFlowy, because we don’t have a Notion test account signed in on a Mac we can use for timing."
+    },
+    "gr:reviews/appflowy:AppFlowy:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/appflowy:Notion:Compatibility.s": {
+      "h": "4dece492197c",
+      "en": "We haven’t graded this, because we don’t have 10 pages by other people that we’re allowed to use."
+    },
+    "gr:reviews/appflowy:Notion:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/appflowy:Notion:Performance.s": {
+      "h": "e4dbec604b01",
+      "en": "We haven’t timed Notion or AppFlowy, because we don’t have a Notion test account signed in on a Mac we can use for timing."
+    },
+    "gr:reviews/appflowy:Notion:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    }
+  }
+}

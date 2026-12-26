@@ -1,0 +1,458 @@
+{
+  "kind": "review",
+  "id": "openclaw",
+  "units": {
+    "rev:openclaw:title": {
+      "h": "13f7ce8431c4",
+      "en": "OpenClaw review: Should you run your own assistant in 2027?"
+    },
+    "rev:openclaw:desc": {
+      "h": "371fec7b3272",
+      "en": "OpenClaw runs an AI assistant on a computer you manage, and the edition you choose determines whether it can work on a schedule."
+    },
+    "rev:openclaw:edition": {
+      "h": "4e8b174e218c",
+      "en": "Documentation reviewed December 2026"
+    },
+    "rev:openclaw:v.intro": {
+      "h": "2e9e5b109c9a",
+      "en": "**For recurring jobs, choose OpenClaw’s own download.** The edition you get in Agent-Native has schedules and chat apps turned off. With either edition you choose the model, pay any usage charges and decide what the assistant can reach. Manus takes care of the computer for you."
+    },
+    "rev:openclaw:v.good[0]": {
+      "h": "0b5ad8bb01c5",
+      "en": "**The full version can send updates to chat apps.** OpenClaw documents connections to WhatsApp, iMessage and Discord."
+    },
+    "rev:openclaw:v.good[1]": {
+      "h": "83442c2e0078",
+      "en": "**You choose where the model runs.** OpenClaw’s guide covers models on your own computer and ones a provider hosts for you."
+    },
+    "rev:openclaw:v.good[2]": {
+      "h": "45f59c2c2ca2",
+      "en": "**You can read and edit its memory.** OpenClaw keeps notes in files you control, so you can track changes in version control."
+    },
+    "rev:openclaw:v.bad[0]": {
+      "h": "8bc4e7a6ba61",
+      "en": "**“Ask me” still allows working-folder edits.** Documented behavior lets it modify files in its working folder, and scheduled jobs need separate permission checks."
+    },
+    "rev:openclaw:v.bad[1]": {
+      "h": "f2c369c8f737",
+      "en": "**You maintain the machine and updates.** Scheduled jobs need a computer that stays on, and one user who gave up reported “every update something broke.”"
+    },
+    "rev:openclaw:v.bad[2]": {
+      "h": "eca4f1ad92ce",
+      "en": "**You do the finishing yourself.** Manus includes on-screen slide and website editors, while we found no equivalent visual editor in OpenClaw’s documentation."
+    },
+    "rev:openclaw:choice": {
+      "h": "b316594cb25f",
+      "en": "A free assistant you run yourself"
+    },
+    "rev:openclaw:reason": {
+      "h": "0ae887527ab7",
+      "en": "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. The Agent-Native edition turns both features off."
+    },
+    "rev:openclaw:win.alt": {
+      "h": "a14abee8aca8",
+      "en": "OpenClaw with a chat about overdue invoices on the left and a dashboard with a chart and customer list on the right"
+    },
+    "rev:openclaw:slides[0].alt": {
+      "h": "a14abee8aca8",
+      "en": "OpenClaw with a chat about overdue invoices on the left and a dashboard with a chart and customer list on the right"
+    },
+    "rev:openclaw:headline": {
+      "h": "c61323bdc6e5",
+      "en": "What does the finished work look like?"
+    },
+    "rev:openclaw:body": {
+      "h": "8c04f29f7e1a",
+      "en": "**OpenClaw can keep the result beside the conversation.** In its invoice example, you can check the customer list and chart against what you asked for."
+    },
+    "rev:openclaw:result": {
+      "h": "cbd7d2fbab1b",
+      "en": "Manus shows a finished video alongside the files it made. For slides and websites, it also gives you an editor to make changes yourself."
+    },
+    "rev:openclaw:snag": {
+      "h": "e666a1007ce8",
+      "en": "We couldn’t find a similar editor in OpenClaw’s documentation. If you often make the final changes by hand, Manus is the better fit."
+    },
+    "rev:openclaw:comparison": {
+      "h": "a13f72e12506",
+      "en": "Features: can OpenClaw replace Manus?"
+    },
+    "rev:openclaw:tradeoff": {
+      "h": "dbca968a1c79",
+      "en": "The edition Get installs turns off schedules and chat apps, while OpenClaw’s own download includes both. Manus’s documentation also shows how to edit slides and websites in the app, but we couldn’t find a comparable editor in OpenClaw’s guide."
+    },
+    "rev:openclaw:takeaway": {
+      "h": "a257cb997928",
+      "en": "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Try one routine and check the bill before adding others. **Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Its guide explains how tasks run in the cloud."
+    },
+    "rev:openclaw:feedback": {
+      "h": "c82eea3608d0",
+      "en": "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides and blog."
+    },
+    "rev:openclaw:activity": {
+      "h": "3f78e3363905",
+      "en": "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026. The chart includes automated changes to the original project. The Development grade counts months with a dated release."
+    },
+    "rev:openclaw:method[0][0]": {
+      "h": "468ae623f73c",
+      "en": "OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off."
+    },
+    "rev:openclaw:method[1][0]": {
+      "h": "b3a41c80b1f3",
+      "en": "We left Development ungraded for Manus because its update list omits the years and Homebrew’s version history starts in May 2026."
+    },
+    "rev:openclaw:method[2][0]": {
+      "h": "650742775936",
+      "en": "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer assistants that compete with OpenClaw and Manus."
+    },
+    "rev:openclaw:compat.heading": {
+      "h": "43650bdaa11b",
+      "en": "Can you bring your work from Manus?"
+    },
+    "rev:openclaw:compat.body": {
+      "h": "b03da252de09",
+      "en": "Check permissions and read any third-party skill before turning it on, and test one recurring routine before moving the rest."
+    },
+    "rev:openclaw:compat.evidence": {
+      "h": "5c208aef75eb",
+      "en": "How OpenClaw skills work"
+    },
+    "rev:openclaw:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:openclaw:compat.table.takeaway": {
+      "h": "068a04b499d7",
+      "en": "You can keep the files Manus made. To run the same jobs on a schedule, you’ll need OpenClaw’s own download and time to set them up again."
+    },
+    "rev:openclaw:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:openclaw:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:openclaw:compat.table.row[0].c[0]": {
+      "h": "8addc0ccba60",
+      "en": "Manual download"
+    },
+    "rev:openclaw:compat.table.row[0].c[1]": {
+      "h": "e04bc0017823",
+      "en": "Download files from Manus into OpenClaw’s working folder; a finished report doesn’t carry over the task that made it."
+    },
+    "rev:openclaw:compat.table.row[1].c[0]": {
+      "h": "d168ccf21c47",
+      "en": "Documented, not tested"
+    },
+    "rev:openclaw:compat.table.row[1].c[1]": {
+      "h": "5f3f1545804a",
+      "en": "Both makers document the same format. We haven’t tested moving skills between the two. Expect to edit any that use a Manus tool."
+    },
+    "rev:openclaw:compat.table.row[2].c[0]": {
+      "h": "5a57ad10221b",
+      "en": "Must rebuild"
+    },
+    "rev:openclaw:compat.table.row[2].c[1]": {
+      "h": "8de8d1964c77",
+      "en": "Reconnect accounts and set up schedules again; the Agent-Native version turns schedules and chat apps off."
+    },
+    "rev:openclaw:story:research.heading": {
+      "h": "6ff2876045f4",
+      "en": "Can OpenClaw research something for you?"
+    },
+    "rev:openclaw:story:research.b[0].t[0]": {
+      "h": "a331f8102993",
+      "en": "**It can gather the facts, but Manus is better for presenting them.** One example in OpenClaw’s documentation compares the cost of visiting two cities, then tracks the fares. Manus’s guide shows how to edit slides in the app, and we couldn’t find an editor like that in OpenClaw’s guide."
+    },
+    "rev:openclaw:story:research.b[1].img[0].alt": {
+      "h": "90cd7585fb80",
+      "en": "OpenClaw chat with a table comparing the cost of Victoria and Vancouver and a later alert that fares dropped"
+    },
+    "rev:openclaw:story:research.b[2].t[0]": {
+      "h": "d1fddd5b386f",
+      "en": "If you want the follow-up fare alerts in a chat app, you’ll need OpenClaw’s own download and a computer that stays on."
+    },
+    "rev:openclaw:story:research.b[3].t[0]": {
+      "h": "813e21fa8f13",
+      "en": "Quality depends on the model you connect. Check prices yourself before you book."
+    },
+    "rev:openclaw:story:research.credit[0]": {
+      "h": "949b2bad4e06",
+      "en": "Sources: "
+    },
+    "rev:openclaw:story:research.credit[1]": {
+      "h": "df54d2ca3089",
+      "en": "A person who used OpenClaw for market research"
+    },
+    "rev:openclaw:story:research.credit[2]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:openclaw:story:research.credit[3]": {
+      "h": "4508749a11f9",
+      "en": "OpenClaw’s own example, comparing two trips and then watching the fares"
+    },
+    "rev:openclaw:story:research.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
+    },
+    "rev:openclaw:story:schedules.heading": {
+      "h": "8d16e9eaf43b",
+      "en": "Can OpenClaw do a job every week without being asked?"
+    },
+    "rev:openclaw:story:schedules.b[0].t[0]": {
+      "h": "2d2f4721cb5f",
+      "en": "The full version can schedule recurring tasks and send results to chat, while **the Agent-Native version turns schedules off.** Manus’s free plan includes two schedules."
+    },
+    "rev:openclaw:story:schedules.b[1].img[0].alt": {
+      "h": "1c81b2cfd8ba",
+      "en": "Manus automation screen with choices for a schedule, a triggered task and an advanced automation"
+    },
+    "rev:openclaw:story:schedules.b[2].t[0]": {
+      "h": "2badb642bff2",
+      "en": "One person uses OpenClaw to get the price of silver each morning."
+    },
+    "rev:openclaw:story:schedules.b[3].t[0]": {
+      "h": "bc3317f81b22",
+      "en": "OpenClaw recommends a computer that stays on for scheduled work."
+    },
+    "rev:openclaw:story:schedules.credit[0]": {
+      "h": "949b2bad4e06",
+      "en": "Sources: "
+    },
+    "rev:openclaw:story:schedules.credit[1]": {
+      "h": "12793a046705",
+      "en": "A person who gets a daily price from OpenClaw"
+    },
+    "rev:openclaw:story:schedules.credit[2]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:openclaw:story:schedules.credit[3]": {
+      "h": "cd706bda4b53",
+      "en": "How OpenClaw schedules work"
+    },
+    "rev:openclaw:story:schedules.credit[4]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:openclaw:story:schedules.credit[5]": {
+      "h": "af9acd4bba4a",
+      "en": "Manus offers three ways to start a job by itself"
+    },
+    "rev:openclaw:story:schedules.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
+    },
+    "rev:openclaw:story:permissions.heading": {
+      "h": "17aabdb88d41",
+      "en": "How much can OpenClaw do without asking?"
+    },
+    "rev:openclaw:story:permissions.b[0].t[0]": {
+      "h": "54337547e17a",
+      "en": "With Full access, the assistant can change files and run commands without asking. **Choose “Read only” to restrict file tools to reading without edits.**"
+    },
+    "rev:openclaw:story:permissions.b[1].t[0]": {
+      "h": "f6d8630fb828",
+      "en": "**“Ask me” still allows some changes.** OpenClaw’s guide says it can edit files in the working folder and run commands you’ve already allowed. Check scheduled jobs separately. One owner said the assistant spent a marketing budget on fake followers within minutes. We can’t say which permissions were in effect."
+    },
+    "rev:openclaw:story:permissions.credit[0]": {
+      "h": "949b2bad4e06",
+      "en": "Sources: "
+    },
+    "rev:openclaw:story:permissions.credit[1]": {
+      "h": "b711128ff3bd",
+      "en": "OpenClaw’s permission settings"
+    },
+    "rev:openclaw:story:permissions.credit[2]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:openclaw:story:permissions.credit[3]": {
+      "h": "6ca98a2c1cb8",
+      "en": "OpenClaw on trick instructions"
+    },
+    "rev:openclaw:story:permissions.credit[4]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:openclaw:story:permissions.credit[5]": {
+      "h": "ee293b9ef79a",
+      "en": "One owner’s experience with a marketing budget"
+    },
+    "rev:openclaw:story:permissions.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
+    },
+    "rev:openclaw:story:skills.heading": {
+      "h": "1c3e36c16894",
+      "en": "Can you teach OpenClaw something new?"
+    },
+    "rev:openclaw:story:skills.b[0].t[0]": {
+      "h": "f46c5ba45d68",
+      "en": "**Yes, if you’re comfortable writing instructions in a text file.** OpenClaw and Manus both document a file called SKILL.md. A simple set of instructions is a good place to start. If a step calls a tool only Manus has, you’ll need to rewrite it."
+    },
+    "rev:openclaw:story:skills.b[1].img[0].alt": {
+      "h": "e620d33fb7e1",
+      "en": "Manus Skills page with a menu offering Build with Manus, Upload a skill, Add from official and Import from GitHub"
+    },
+    "rev:openclaw:story:skills.b[2].t[0]": {
+      "h": "2958d85eec79",
+      "en": "With Manus, you can also build one by describing it, which is easier if you’ve never written instructions like these."
+    },
+    "rev:openclaw:story:skills.b[3].t[0]": {
+      "h": "4cbc5c30c92d",
+      "en": "Anyone can publish one. OpenClaw’s own advice is to read other people’s before you turn them on."
+    },
+    "rev:openclaw:story:skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "en": "Sources: "
+    },
+    "rev:openclaw:story:skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "en": "How OpenClaw skills work"
+    },
+    "rev:openclaw:story:skills.credit[2]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:openclaw:story:skills.credit[3]": {
+      "h": "3412a3eee184",
+      "en": "Manus lets you build a skill by describing it, or upload one"
+    },
+    "rev:openclaw:story:skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
+    },
+    "rev:openclaw:qa[0][0]": {
+      "h": "2dd7bcde5c4f",
+      "en": "Is OpenClaw safe?"
+    },
+    "rev:openclaw:qa[0][1]": {
+      "h": "0db937a009f1",
+      "en": "Use a separate computer or user account and expose only the files it needs. “Read only” is documented to block file edits and commands in that chat, while scheduled jobs require separate checks."
+    },
+    "rev:openclaw:qa[0][2]": {
+      "h": "6acd1f1ad09b",
+      "en": "OpenClaw security"
+    },
+    "rev:openclaw:qa[1][0]": {
+      "h": "55ed67ce237d",
+      "en": "Does OpenClaw cost anything?"
+    },
+    "rev:openclaw:qa[1][1]": {
+      "h": "df1d1038b5a9",
+      "en": "The app is free. Hosted models can charge by use. One person reported about 25¢ a week for small chores after about $10 to set up. Another reported spending about $500 on the first day. Try one job and check the bill before you put it on a schedule."
+    },
+    "rev:openclaw:qa[1][2]": {
+      "h": "1936ea27ee84",
+      "en": "The 25¢ a week report"
+    },
+    "rev:openclaw:qa[2][0]": {
+      "h": "b7fb55e70e74",
+      "en": "Can OpenClaw run on Windows?"
+    },
+    "rev:openclaw:qa[2][1]": {
+      "h": "3c44f32141e0",
+      "en": "Yes. It also runs on Mac and Linux."
+    },
+    "rev:openclaw:qa[2][2]": {
+      "h": "94c548706ca2",
+      "en": "OpenClaw’s documentation"
+    },
+    "rev:openclaw:qa[3][0]": {
+      "h": "d5fda842c11f",
+      "en": "Will OpenClaw work while my computer sleeps?"
+    },
+    "rev:openclaw:qa[3][1]": {
+      "h": "f563751a48da",
+      "en": "No. Run it on a computer or rented server that stays on."
+    },
+    "rev:openclaw:qa[3][2]": {
+      "h": "624a8a419ac1",
+      "en": "Running OpenClaw on another machine"
+    },
+    "hl:openclaw[0].text": {
+      "h": "925ec93ae9ad",
+      "en": "It posted a daily itinerary for everyone in our WhatsApp group and handled all of the \"busy work\" I hate doing as the person who books the \"friend group\" trip."
+    },
+    "hl:openclaw[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:openclaw[1].text": {
+      "h": "2ea6dfc9f9f5",
+      "en": "Mainly, it's just my main day-to-day LLM that I access via WhatsApp, but instead of the memory being locked away with a specific vendor, it's stored in version control that I can read and edit."
+    },
+    "hl:openclaw[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:openclaw[2].text": {
+      "h": "a91a7a94e5c6",
+      "en": "I used OpenClaw for a bespoke market research task once, it worked flawlessly."
+    },
+    "hl:openclaw[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:openclaw[3].text": {
+      "h": "e619becf9268",
+      "en": "well, I still want to use it but the first day i tried openclaw + opus, it costs me ~$500..."
+    },
+    "hl:openclaw[3].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "gr:reviews/openclaw:Manus:Compatibility.s": {
+      "h": "81cd52d8fc8c",
+      "en": "We haven’t tested how well past tasks, instructions and settings move between these assistants."
+    },
+    "gr:reviews/openclaw:Manus:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/openclaw:Manus:Development.s": {
+      "h": "2ec00d30fd67",
+      "en": "Homebrew lists new Manus versions from May 2026, but we couldn’t verify the five months before that."
+    },
+    "gr:reviews/openclaw:Manus:Development.st": {
+      "h": "5f1009f86533",
+      "en": "No public record"
+    },
+    "gr:reviews/openclaw:Manus:Performance.s": {
+      "h": "0c259b1045f5",
+      "en": "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app."
+    },
+    "gr:reviews/openclaw:Manus:Performance.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:reviews/openclaw:OpenClaw:Compatibility.s": {
+      "h": "47af779912ed",
+      "en": "OpenClaw imports past sessions only from another OpenClaw setup through its running gateway, so we couldn’t test moving recipe chats into it in this round."
+    },
+    "gr:reviews/openclaw:OpenClaw:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/openclaw:OpenClaw:Performance.s": {
+      "h": "0c259b1045f5",
+      "en": "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app."
+    },
+    "gr:reviews/openclaw:OpenClaw:Performance.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:reviews/openclaw:Hermes Agent:Performance.s": {
+      "h": "b99d0ea80cb5",
+      "en": "Manus and Hermes Agent can take different steps each time they tackle a task, and how long they take also depends on the AI model used."
+    },
+    "gr:reviews/openclaw:Hermes Agent:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    }
+  }
+}

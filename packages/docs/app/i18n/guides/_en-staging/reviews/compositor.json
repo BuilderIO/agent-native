@@ -1,0 +1,374 @@
+{
+  "kind": "review",
+  "id": "compositor",
+  "units": {
+    "rev:compositor:title": {
+      "h": "480afb1cb765",
+      "en": "Compositor review: A free Mac photo editor compared with Photoshop"
+    },
+    "rev:compositor:desc": {
+      "h": "4d008dba801d",
+      "en": "Compositor suits people with a newer Mac who want a simple photo editor and mostly share finished images. Keep Photoshop if you trade layered PSDs."
+    },
+    "rev:compositor:edition": {
+      "h": "9aadc6b94d87",
+      "en": "Tested December 2026 · Compositor 2.1.1, with some checks from 1.9.5 · Apple silicon, macOS 26 or later"
+    },
+    "rev:compositor:v.intro": {
+      "h": "adceadd1b2f1",
+      "en": "Compositor is a free photo editor for people who like how Photoshop works but not how crowded it gets. It suits posters, podcast covers and other graphics you make yourself on a recent Mac. **Keep the whole project in Compositor and it’s a pleasant place to work.** When you send a layered file back to Photoshop, some parts can’t be edited anymore."
+    },
+    "rev:compositor:v.good[0]": {
+      "h": "46418984ce1e",
+      "en": "**A design is easy to rework.** Headlines and layers stay editable after you close and reopen a Compositor project. You can keep one project for a series of posters and export a fresh image for each."
+    },
+    "rev:compositor:v.good[1]": {
+      "h": "29c0d3ceff96",
+      "en": "**The controls you need are close by.** Pick a headline and its size and alignment appear in the bar above the canvas. There are far fewer panels than in Photoshop, so the photo gets most of the window."
+    },
+    "rev:compositor:v.good[2]": {
+      "h": "f5909327d0c7",
+      "en": "**It left less background than PhotoCraft did.** Remove Background took away nearly all of the background behind an owl, while PhotoCraft’s Mac app left much of it attached. Photoshop still keeps wispy feathers better."
+    },
+    "rev:compositor:v.bad[0]": {
+      "h": "033a6632e04f",
+      "en": "**Colors and letters can go wrong on the way in.** In one Photoshop file, green shadows turned mustard yellow. In another, the last letter of a city name was cut off, both on screen and in the exported picture."
+    },
+    "rev:compositor:v.bad[1]": {
+      "h": "12276e4c3b62",
+      "en": "**Sending a PSD back loses the parts people edit.** Text on the poster we sent back to Photoshop had turned into pixels, so fixing a typo means setting the type again. Smart Objects come in as ordinary images, so a logo repeated across a mockup has to be replaced by hand."
+    },
+    "rev:compositor:v.bad[2]": {
+      "h": "7073faa2d53c",
+      "en": "**Your Mac may be too old for it.** Compositor needs Apple silicon and macOS 26 or later, and there’s no official version for Windows or Linux. If that rules you out, PhotoCraft is free and has a web version."
+    },
+    "rev:compositor:choice": {
+      "h": "53a8384295ae",
+      "en": "A free, open-source Photoshop alternative for Mac"
+    },
+    "rev:compositor:reason": {
+      "h": "bcc662e7dd48",
+      "en": "Compositor takes a more Mac-like approach. There’s less to learn around the canvas, and its own projects keep text and images easy to revise. You’ll need Apple silicon and macOS 26 or later."
+    },
+    "rev:compositor:win.alt": {
+      "h": "1c11885b5099",
+      "en": "The alpine lake photograph open in Compositor with the toolbar and Layers panel visible"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "19bc19607a9e",
+      "en": "Riviera travel poster imported with five separate layers in Compositor"
+    },
+    "rev:compositor:slides[0].caption": {
+      "h": "28c782d58d63",
+      "en": "All five layers remain separate."
+    },
+    "rev:compositor:slides[1].alt": {
+      "h": "ec5903d2b3a0",
+      "en": "Compositor with the sun moved to the left behind the Riviera coastline"
+    },
+    "rev:compositor:headline": {
+      "h": "da1344f7ba93",
+      "en": "How does Compositor feel next to Photoshop?"
+    },
+    "rev:compositor:body": {
+      "h": "24c3d746749a",
+      "en": "**There’s less to learn than in Photoshop.** You get a familiar strip of tools on the left and a layer stack on the right, with far fewer panels in between, so the photo has more room. The options above the canvas change with the tool, so type size and alignment are right there when you select a headline."
+    },
+    "rev:compositor:result": {
+      "h": "f59f851be541",
+      "en": "Moving artwork around a poster feels much like Photoshop, and layers are easy to pick out in the panel. Use Import rather than Open Project to open a PSD file."
+    },
+    "rev:compositor:snag": {
+      "h": "526643612ee4",
+      "en": "Smart Objects turn into ordinary image layers, though Compositor warns you first. You can still move the artwork, but replacing a logo across a set of mockups becomes a manual job. PhotoCraft kept them in the two small sample files we tried."
+    },
+    "rev:compositor:proof": {
+      "h": "2c87233075bb",
+      "en": "changing-a-word-in-a-saved-compositor-project"
+    },
+    "rev:compositor:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:compositor:tradeoff": {
+      "h": "851712b69c2a",
+      "en": "Compositor covers type, layers, masks and color adjustments. **The file format matters when you share the design.** A Photoshop copy turns text into pixels and leaves out adjustment layers, including Curves."
+    },
+    "rev:compositor:takeaway": {
+      "h": "0b7e8bce003a",
+      "en": "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. Check every client PSD before you send it back. Text turns into pixels, and colors or lettering can change."
+    },
+    "rev:compositor:method[0][0]": {
+      "h": "1c48a9b2eb7d",
+      "en": "Photoshop is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
+    },
+    "rev:compositor:method[1][0]": {
+      "h": "4f8ae66179af",
+      "en": "We used Compositor 2.1.1 for the sample PSDs and their saved copies, cutouts, object removal, the space photo and the city name. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. We used version 1.9.5 without those limits to move the sun, send the poster back to Photoshop and reopen a saved project."
+    },
+    "rev:compositor:method[2][0]": {
+      "h": "50bcea770e22",
+      "en": "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We planned to use 20 templates, but only 19 qualified for the test. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2)."
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "13bf3a279762",
+      "en": "The small sample files don’t count toward a grade. Compositor opened 23 of 26 sample PSDs. We excluded the three 32-bit files it refused and one artboard. Of the 22 we compared, ten looked right in Compositor. We added an empty layer to those ten and exported PSDs. A script reopened them in Photoshop. Nine still looked right with the edit in place, though five came back less editable. We allowed a difference of up to eight levels per color channel on a scale of 0 to 255."
+    },
+    "rev:compositor:method[4][0]": {
+      "h": "cc1f058044a1",
+      "en": "We kept the default settings for the cutout and object removal, then tried Advanced on the cutout too. They don’t count toward the features grade. "
+    },
+    "rev:compositor:method[4][1]": {
+      "h": "4aa70c3663f9",
+      "en": "Steps and results"
+    },
+    "rev:compositor:method[5][0]": {
+      "h": "959e3228a011",
+      "en": "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering."
+    },
+    "rev:compositor:compat.heading": {
+      "h": "b3f2789b3fa8",
+      "en": "Sharing files with Photoshop"
+    },
+    "rev:compositor:compat.body": {
+      "h": "e153bcf28236",
+      "en": "**Check every PSD warning and watch color and type.** Before importing most sample files, Compositor listed what it would skip, though one file mixing blend modes with clipping changed with no warning. Send a PNG when a client only needs the finished design."
+    },
+    "rev:compositor:compat.evidence": {
+      "h": "c7db2f782044",
+      "en": "See all 26 results"
+    },
+    "rev:compositor:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:compositor:compat.table.takeaway": {
+      "h": "43af229d7ceb",
+      "en": "Keep a native Compositor project for revisions, send PNGs for finished graphics, and check every PSD you import or send back to Photoshop."
+    },
+    "rev:compositor:compat.table.caption": {
+      "h": "787d5987eda5",
+      "en": "Template check (19 files) used Compositor 1.9.5; small-sample PSD checks (22 of 26) used 2.1.1. The small samples show whether single Photoshop features look right, not how large projects open."
+    },
+    "rev:compositor:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:compositor:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:compositor:compat.table.row[0].c[0]": {
+      "h": "7037899c0741",
+      "en": "10 of 19 passed"
+    },
+    "rev:compositor:compat.table.row[0].c[1]": {
+      "h": "041b72942535",
+      "en": "Ten of 19 templates looked right in Compositor 1.9.5 and back in Photoshop with our edit intact. Seven lost texture or shading and two changed color."
+    },
+    "rev:compositor:compat.table.row[1].c[0]": {
+      "h": "997503d55a90",
+      "en": "10 of 22 looked right"
+    },
+    "rev:compositor:compat.table.row[1].c[1]": {
+      "h": "ce4371d64f9d",
+      "en": "Check color adjustments first. Compositor 2.1.1 skipped Brightness/Contrast, Exposure, Invert and Threshold layers. Curves made no visible difference. We excluded three 32-bit files and one artboard."
+    },
+    "rev:compositor:compat.table.row[2].c[0]": {
+      "h": "d3405af2f065",
+      "en": "9 of 10 looked right"
+    },
+    "rev:compositor:compat.table.row[2].c[1]": {
+      "h": "f7b45dae8268",
+      "en": "After we added an empty layer in 2.1.1, nine of ten copies still looked right in Photoshop. Five of those nine were harder to edit. In a separate poster, version 1.9.5 turned type into pixels."
+    },
+    "rev:compositor:compat.table.row[3].c[0]": {
+      "h": "8cd8a2e671f9",
+      "en": "Stays editable"
+    },
+    "rev:compositor:compat.table.row[3].c[1]": {
+      "h": "37126210040a",
+      "en": "Headlines and layers stayed editable after closing and reopening in 1.9.5."
+    },
+    "rev:compositor:story:cutouts.heading": {
+      "h": "fd2eff02ddbb",
+      "en": "How clean are the cutouts?"
+    },
+    "rev:compositor:story:cutouts.b[0].t[0]": {
+      "h": "da2c9be31ab9",
+      "en": "**Good enough for a small picture, but check the edges before you print one.** Remove Background takes away nearly all of the background behind an owl. It misses a patch between the feathers of one ear and leaves a thin, slightly jagged rim around the face. Advanced gives a softer outline but keeps the same patch. Photoshop holds on to more of the wispy feathers, so it’s still the better choice for hair and fur. PhotoCraft’s Mac app did worse on the same photo, leaving much of the background attached."
+    },
+    "rev:compositor:story:cutouts.b[1].img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "en": "An owl cut out cleanly in Photoshop, with its layer mask showing in the Properties panel"
+    },
+    "rev:compositor:story:cutouts.b[1].img[0].detail": {
+      "h": "26613805c34c",
+      "en": "one click"
+    },
+    "rev:compositor:story:cutouts.b[1].img[1].alt": {
+      "h": "ba36f201fc67",
+      "en": "The same owl cut out in Compositor, with a patch of background left between the feathers of the left ear"
+    },
+    "rev:compositor:story:cutouts.b[1].img[1].detail": {
+      "h": "0513b90ea655",
+      "en": "Remove Background, Basic"
+    },
+    "rev:compositor:story:cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "en": "indygnome"
+    },
+    "rev:compositor:story:cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:compositor:story:cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "en": "CC BY 2.0"
+    },
+    "rev:compositor:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "en": "Can it remove an object from a photo?"
+    },
+    "rev:compositor:story:removing-objects.b[0].t[0]": {
+      "h": "78b556433e2a",
+      "en": "**Yes for a small distraction, but a large object leaves a repair job.** Two bright stars against a soft nebula disappeared cleanly. Take a bus out of a desert photo and the ground looks believable, but the hill is cut off sharply and the sky has a pale, smudged patch. Photoshop’s fill is closer to finished, which matters if you do this often."
+    },
+    "rev:compositor:story:removing-objects.b[1].img[0].alt": {
+      "h": "04a1b65e6e11",
+      "en": "An abandoned bus in the desert, outlined with the Lasso in Compositor"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[1].alt": {
+      "h": "f99ab609f39c",
+      "en": "The bus replaced with desert ground in Photoshop"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[2].alt": {
+      "h": "a534ea626cee",
+      "en": "The bus replaced with desert ground in Compositor, with a hill cut off sharply and a pale, smudged patch of sky"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
+      "h": "b94aaf88ff32",
+      "en": "Should you connect ChatGPT or Claude?"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
+      "h": "dd6570df25fc",
+      "en": "**You don’t need to, so leave it until you have a reason.** Compositor’s documentation says ChatGPT or Claude can edit an open project for you, but we haven’t tried it. The price is some access to your AI apps: the standard Mac app has "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[1]": {
+      "h": "6fe845a71c53",
+      "en": "permission to change ChatGPT’s settings folder and read some of Claude’s settings"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[2]": {
+      "h": "d3fdb5bfee4f",
+      "en": ". That’s for the "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[3]": {
+      "h": "beca264a1f45",
+      "en": "Connect buttons in Settings"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[4]": {
+      "h": "c87380a452e1",
+      "en": ". If you’d rather keep those private, you can do everything else in this review without connecting either one."
+    },
+    "rev:compositor:st:color-adjustments.heading": {
+      "h": "a45b7d1e2535",
+      "en": "Color adjustments"
+    },
+    "rev:compositor:st:color-adjustments.body": {
+      "h": "7cfdd4a6dd67",
+      "en": "**Finish color work in the app where you started it.** Compositor 1.9.5 kept all 12 layers of a Photoshop nebula photo, yet green shadows around the bright clouds turned mustard yellow. The exported picture contained no blue at all. Compositor warns before import that color adjustments may differ. For layout work, bring in a flat copy once the colors are right."
+    },
+    "rev:compositor:st:template-test.heading": {
+      "h": "a8665f6b4955",
+      "en": "Will your lettering come through?"
+    },
+    "rev:compositor:st:template-test.result": {
+      "h": "0b0999f9fe8f",
+      "en": "**Check the last letter of every line before you publish.** Compositor 1.9.5 showed NICE as NIC and our replacement, LYON, as LYO. The letter was missing on the canvas and in the exported picture even with the font installed. Photoshop and PhotoCraft showed both words in full. Try PhotoCraft first for posters with lots of type."
+    },
+    "rev:compositor:st:template-test.advice": {
+      "h": "111b73c8d6d5",
+      "en": "If a letter is missing, drag the text box wider. That brought ours back, though the word then needed centering again. It’s a quick fix on one poster and a slow one across a set."
+    },
+    "rev:compositor:st:template-test.evidence": {
+      "h": "e71770fb5ef9",
+      "en": "Compare the type layers and exports"
+    },
+    "rev:compositor:qa[0][0]": {
+      "h": "78393e6132a2",
+      "en": "Which format should I use for a design I’ll update?"
+    },
+    "rev:compositor:qa[0][1]": {
+      "h": "cbf507f38e33",
+      "en": "**Keep the Compositor project.** A PSD export can turn a headline into a picture, so a designer in Photoshop may have to typeset it again."
+    },
+    "rev:compositor:qa[0][2]": {
+      "h": "d5da11772fce",
+      "en": "Compare the lettering"
+    },
+    "rev:compositor:qa[1][0]": {
+      "h": "220b89ba2dc6",
+      "en": "Why did the colors change when I imported a PSD?"
+    },
+    "rev:compositor:qa[1][1]": {
+      "h": "97d3bdf0797d",
+      "en": "**An adjustment layer can behave differently in another editor.** Our Hubble image kept all its layers, yet the colors shifted as soon as we opened it. Check your design against a reference export from Photoshop."
+    },
+    "rev:compositor:qa[1][2]": {
+      "h": "9c93f552decf",
+      "en": "Compare the colors"
+    },
+    "rev:compositor:qa[2][0]": {
+      "h": "50e2260fe6b1",
+      "en": "Can Compositor open a Photoshop file on a Mac?"
+    },
+    "rev:compositor:qa[2][1]": {
+      "h": "d5875a5dcf6b",
+      "en": "**Use Import for a PSD.** Compositor brought in all five layers of the original travel poster, but more complex designs lost adjustment layers and editable Smart Objects."
+    },
+    "rev:compositor:qa[2][2]": {
+      "h": "842b1fbc9649",
+      "en": "See the imported poster"
+    },
+    "rev:compositor:qa[3][0]": {
+      "h": "7a9ddb92784c",
+      "en": "Do I need a new Mac for Compositor?"
+    },
+    "rev:compositor:qa[3][1]": {
+      "h": "bb6c24924b7d",
+      "en": "**You need Apple silicon and macOS 26 or later.** That rules out Intel Macs, even if an older version of Photoshop still runs on yours."
+    },
+    "rev:compositor:qa[3][2]": {
+      "h": "0dafc069d962",
+      "en": "Check the app requirements"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "en": "In an amazing example of the power of modern open source development, I requested the addition of Filter Layers, (like adjustment layers but for blurs and sharpening) and it was added to the app within a day."
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "en": "ProVideo Coalition, 2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "en": "It appears that the developer has specifically decided not to support Sequoia OS 15.x, so Compositor will not run on my M1 iMac right now, in spite of it’s being Universal binary."
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "en": "OSXDaily, 2026"
+    },
+    "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
+      "h": "2decb259da6c",
+      "en": "We haven’t finished timing these apps yet."
+    },
+    "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/compositor:Compositor:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    }
+  }
+}

@@ -1,0 +1,810 @@
+{
+  "kind": "comparison",
+  "slug": "arc",
+  "units": {
+    "alt:arc:lead": {
+      "h": "589bc693873f",
+      "en": "Arc no longer opens websites on a Mac or Windows PC, but you may still have years of tabs on your computer. Can **Zen** or **Brave** bring back the way you worked?"
+    },
+    "alt:arc:overview": {
+      "h": "71eea09a638a",
+      "en": "Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but spaces come back as tab groups you rebuild yourself. **Arc’s own list of links is the fallback for both**, covering the tabs neither importer takes."
+    },
+    "alt:arc:orig.intro": {
+      "h": "2e3f3c9a629e",
+      "en": "Arc put tabs in a sidebar and sorted them into spaces. **The Mac and Windows apps stopped working on December 22, 2026.**"
+    },
+    "alt:arc:orig.good": {
+      "h": "8d45e3499570",
+      "en": "**It made a tab something you keep or let go.** Pinned tabs stayed, the rest cleared themselves away, and each part of your life had its own space."
+    },
+    "alt:arc:orig.bad": {
+      "h": "ca3d25420063",
+      "en": "**It needed an account, and its maker moved on.** Active development stopped long before the end. A few people never got past the sign-up screen."
+    },
+    "alt:arc:orig.slides[0].alt": {
+      "h": "e56aea1988b0",
+      "en": "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar"
+    },
+    "alt:arc:orig.rev.intro": {
+      "h": "312e80f30f1d",
+      "en": "**Arc’s self-tidying sidebar and spaces are what people miss, and with the apps shut down, the job now is getting your tabs out.**"
+    },
+    "alt:arc:orig.rev.good[0]": {
+      "h": "a01cc2e870cd",
+      "en": "**Old tabs tidied themselves.** Drag a tab above the line and it stayed. Leave it below and Arc put it away after a time you chose."
+    },
+    "alt:arc:orig.rev.good[1]": {
+      "h": "b09ab17c0cda",
+      "en": "**Links knew where to open.** You could send every GitHub link to your work space, for example, and it would always open there."
+    },
+    "alt:arc:orig.rev.good[2]": {
+      "h": "c1bc974b46d5",
+      "en": "**A quick look didn’t become another tab.** A link from your mail or another app opened in a small separate window, which you could keep or close."
+    },
+    "alt:arc:orig.rev.bad[0]": {
+      "h": "32cfabfc4a4d",
+      "en": "**Your account is closed.** The Browser Company says it deletes personal data tied to an account within 30 days. That leaves you with what Arc saved on your computer."
+    },
+    "alt:arc:orig.rev.bad[1]": {
+      "h": "237055c22938",
+      "en": "**You needed an account just to browse.** Some people gave up at the sign-up screen, and one person who used it as their main browser left when it became required."
+    },
+    "alt:arc:orig.rev.bad[2]": {
+      "h": "ddc45ce8c38d",
+      "en": "**It stopped growing long before it closed.** The company had turned to its next browser. The Windows version lagged behind the Mac one, and Linux never got one."
+    },
+    "alt:arc:orig.rev.q[0].text": {
+      "h": "a719a5fb23de",
+      "en": "It's so conducive to the way my brain works, it's not an exaggeration when I say it was a revelation when I first discovered it."
+    },
+    "alt:arc:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:arc:orig.rev.q[1].text": {
+      "h": "e6e45b1151e8",
+      "en": "…I like how you can just drag tabs up and they will be saved (like Bookmarks, but I actually use it)"
+    },
+    "alt:arc:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:arc:orig.rev.q[2].text": {
+      "h": "aad564832d0d",
+      "en": "I was using Arc as my main browser until they added the mandatory account requirement."
+    },
+    "alt:arc:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:arc:orig.rev.q[3].text": {
+      "h": "e3052413b0a9",
+      "en": "I just couldn't get used to the layout with the tabs on the side instead of the top."
+    },
+    "alt:arc:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "alt:arc:orig.rev.link": {
+      "h": "25f0914b735e",
+      "en": "Visit Arc"
+    },
+    "alt:arc:orig.rev.qa[0].q": {
+      "h": "64e753f0693a",
+      "en": "Can you rescue the passwords you saved in Arc?"
+    },
+    "alt:arc:orig.rev.qa[0].a": {
+      "h": "59347e28bc85",
+      "en": "**Possibly, but not from Arc’s list of links, which leaves them out.** The Browser Company says Dia can import them from an installed copy of Arc. Zen’s import code also covers passwords, but we haven’t tried that import. Check your sign-ins before you remove Arc."
+    },
+    "alt:arc:orig.rev.qa[0].sources[0]": {
+      "h": "7fa7125cb937",
+      "en": "Arc’s farewell page"
+    },
+    "alt:arc:orig.rev.qa[0].sources[1]": {
+      "h": "d42488e0b3b4",
+      "en": "Zen’s import code"
+    },
+    "alt:arc:orig.rev.qa[0].sources[2]": {
+      "h": "c8996740fcd9",
+      "en": "Firefox’s import code, which Zen uses"
+    },
+    "alt:arc:orig.rev.qa[1].q": {
+      "h": "cf36800f3f56",
+      "en": "Can you ask for a copy of your Arc data?"
+    },
+    "alt:arc:orig.rev.qa[1].a": {
+      "h": "a1ea145aab01",
+      "en": "**No.** The company says it can no longer identify or retrieve Arc users’ data, so what’s left is whatever Arc saved on your own computer."
+    },
+    "alt:arc:orig.rev.qa[1].sources[0]": {
+      "h": "7fa7125cb937",
+      "en": "Arc’s farewell page"
+    },
+    "alt:arc:orig.rev.qa[2].q": {
+      "h": "3e991aa1f73c",
+      "en": "Is Dia just Arc with a new name?"
+    },
+    "alt:arc:orig.rev.qa[2].a": {
+      "h": "aadde30e9590",
+      "en": "**No.** The Browser Company says Dia turns Arc spaces into profiles and folders into tab groups, and it brings over your rules for opening links. You can turn on a sidebar if you prefer it."
+    },
+    "alt:arc:orig.rev.qa[2].sources[0]": {
+      "h": "7fa7125cb937",
+      "en": "Arc’s farewell page"
+    },
+    "alt:arc:app:zen.intro": {
+      "h": "427ff51c69de",
+      "en": "An open source browser built on Firefox, with a sidebar, spaces and link previews that Arc users will recognize."
+    },
+    "alt:arc:app:zen.good": {
+      "h": "0a7441c86289",
+      "en": "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. You can give each space its own sign-ins and open a link over the page you’re reading."
+    },
+    "alt:arc:app:zen.bad": {
+      "h": "76efd4044e10",
+      "en": "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Zen says protected video such as Netflix won’t play in the Mac and Windows release we reviewed."
+    },
+    "alt:arc:app:zen.slides[0].alt": {
+      "h": "a5115b13e8f0",
+      "en": "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left"
+    },
+    "alt:arc:app:zen.slides[1].alt": {
+      "h": "4b10f76f9bc7",
+      "en": "A made-up Harbor Home page in Zen, with the tabs in a sidebar on the left. The page scrolls down through numbered notes, pauses, then returns to the top."
+    },
+    "alt:arc:app:zen.slides[1].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "en": "A made-up Harbor Home page in Zen, with the tabs in a sidebar on the left. The page scrolls down through numbered notes, pauses, then returns to the top."
+    },
+    "alt:arc:app:zen.rev.intro": {
+      "h": "293d103534f6",
+      "en": "**Zen is the closest thing to Arc you can still install, as long as you can live without your Chrome extensions.**"
+    },
+    "alt:arc:app:zen.rev.good[0]": {
+      "h": "124cbbeef774",
+      "en": "**Your pinned tabs can come with you.** Zen’s release notes and code describe an import for spaces, pinned tabs, folders and tab names, though we couldn’t try it ourselves."
+    },
+    "alt:arc:app:zen.rev.good[1]": {
+      "h": "d1f40e73c8c8",
+      "en": "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control. The example is from Zen 1.28b, a later version than the 1.27.1b we reviewed."
+    },
+    "alt:arc:app:zen.rev.good[2]": {
+      "h": "f18999c6c27e",
+      "en": "**You can still peek at a link.** In a pinned tab, a link to another site opens over the page. Close the panel to return to what you were reading."
+    },
+    "alt:arc:app:zen.rev.good[3]": {
+      "h": "2fa5b4277217",
+      "en": "**You can start with an ad blocker.** The full uBlock Origin can be installed during setup, preselected when available."
+    },
+    "alt:arc:app:zen.rev.bad[0]": {
+      "h": "9726e070b367",
+      "en": "**Your Chrome extensions stay behind.** Many have a Firefox version, but not all. One person who moved and stayed says the extensions are sometimes worse."
+    },
+    "alt:arc:app:zen.rev.bad[1]": {
+      "h": "d44aa1be3e37",
+      "en": "**Keep a second browser for Netflix.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed. Its notes put the fix in the preview version."
+    },
+    "alt:arc:app:zen.rev.bad[2]": {
+      "h": "06bbaf6b1ce2",
+      "en": "**Check the sites you use every day.** One person went back to Arc because interactive sites looked wrong in Zen. Another says Zen sometimes uses up their memory."
+    },
+    "alt:arc:app:zen.rev.q[0].text": {
+      "h": "8d4bd6b2db00",
+      "en": "Can highly recommend it as a near drop-in replacement for Arc, albeit built on Firefox."
+    },
+    "alt:arc:app:zen.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:arc:app:zen.rev.q[1].text": {
+      "h": "b80b16b55b99",
+      "en": "…I switched to Zen and it was almost feature complete for what I needed and haven't looked back."
+    },
+    "alt:arc:app:zen.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:arc:app:zen.rev.q[2].text": {
+      "h": "9dec1045ba05",
+      "en": "I really want to like zen but every so often it eats all my RAM."
+    },
+    "alt:arc:app:zen.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:arc:app:zen.rev.q[3].text": {
+      "h": "c9f837c67544",
+      "en": "I've been trying zen browser as an alternative but many features are missing."
+    },
+    "alt:arc:app:zen.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:arc:app:zen.rev.qa[0].q": {
+      "h": "0d09a4e5cdf6",
+      "en": "Does Zen clear away old tabs like Arc did?"
+    },
+    "alt:arc:app:zen.rev.qa[0].a": {
+      "h": "5379bb348973",
+      "en": "**Not by itself.** Pinned tabs and loose tabs are kept apart, but the loose ones stay until you close them. Our Archive idle tabs mod finds the ones you haven’t used and puts them away once you agree."
+    },
+    "alt:arc:app:zen.rev.qa[0].sources[0]": {
+      "h": "8d7cdb40a9ed",
+      "en": "Archive idle tabs"
+    },
+    "alt:arc:app:zen.rev.qa[1].q": {
+      "h": "c5ff586d1913",
+      "en": "How well does Zen keep work and personal browsing apart?"
+    },
+    "alt:arc:app:zen.rev.qa[1].a": {
+      "h": "2e3538350063",
+      "en": "**Well enough for sign-ins, but plan to sign in again.** Zen’s import code shows that choosing “All profiles” gives each extra Arc profile its own container. That keeps sign-ins separate, but the containers share history and extensions."
+    },
+    "alt:arc:app:zen.rev.qa[1].sources[0]": {
+      "h": "d42488e0b3b4",
+      "en": "Zen’s import code"
+    },
+    "alt:arc:app:zen.rev.qa[1].sources[1]": {
+      "h": "e3894d4d4404",
+      "en": "Zen on workspaces and containers"
+    },
+    "alt:arc:app:zen.rev.qa[2].q": {
+      "h": "f2fada78b60d",
+      "en": "How does Zen fit with your phone?"
+    },
+    "alt:arc:app:zen.rev.qa[2].a": {
+      "h": "843341d1ac7c",
+      "en": "**Only through Firefox.** Zen has no phone app, but its FAQ says you can share bookmarks, passwords and history with Firefox on your phone by using the same Mozilla account in both."
+    },
+    "alt:arc:app:zen.rev.qa[2].sources[0]": {
+      "h": "77abc0e987b6",
+      "en": "Zen’s FAQ on syncing"
+    },
+    "alt:arc:app:brave.intro": {
+      "h": "9ca472970945",
+      "en": "An open source browser on the same engine as Arc and Chrome, with ad blocking built in."
+    },
+    "alt:arc:app:brave.good": {
+      "h": "4eb82e8b043a",
+      "en": "**You can install Chrome extensions again.** Brave also lets you put tabs down the side and open two pages side by side."
+    },
+    "alt:arc:app:brave.bad": {
+      "h": "cf1a47a0e3da",
+      "en": "**You’ll need to rebuild your spaces on Mac.** Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. You can group your tabs by project instead."
+    },
+    "alt:arc:app:brave.slides[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "en": "Brave with five tabs down the left sidebar, showing an invented magazine called Larkhollow Journal with photos of a lake, a mountain peak and a coastal lighthouse"
+    },
+    "alt:arc:app:brave.slides[1].alt": {
+      "h": "24924880501c",
+      "en": "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked"
+    },
+    "alt:arc:app:brave.slides[2].alt": {
+      "h": "46833aaba8a3",
+      "en": "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies"
+    },
+    "alt:arc:app:brave.rev.intro": {
+      "h": "26f7996529f2",
+      "en": "**Brave is the better choice if you can’t give up a Chrome extension or want the same browser on your phone, but you’ll rebuild your spaces by hand.**"
+    },
+    "alt:arc:app:brave.rev.good[0]": {
+      "h": "2c049c22e41d",
+      "en": "**You can use the Chrome Web Store.** Brave also offers the original uBlock Origin in its own extension settings."
+    },
+    "alt:arc:app:brave.rev.good[1]": {
+      "h": "8b516d1e738c",
+      "en": "**You can use Brave on your phone too.** Brave says linked devices can share bookmarks, history, passwords and open tabs."
+    },
+    "alt:arc:app:brave.rev.good[2]": {
+      "h": "bc34b2dbfda6",
+      "en": "**You don’t need an extension to block ads.** Brave says Shields blocks third-party ads and trackers by default."
+    },
+    "alt:arc:app:brave.rev.bad[0]": {
+      "h": "ee7585caecbd",
+      "en": "**Check how you open work links.** Brave can send a link to a container, but only after you turn on its experimental “Enable Traffic Control” flag, which is off by default."
+    },
+    "alt:arc:app:brave.rev.bad[1]": {
+      "h": "227a38a4af9c",
+      "en": "**Arc spaces don’t come across.** Arc’s list of links is the way back to the pages you need, rebuilt into Brave tab groups."
+    },
+    "alt:arc:app:brave.rev.bad[2]": {
+      "h": "f63fc3769200",
+      "en": "**You may still see ads on the start page.** One person says that was enough to make them leave."
+    },
+    "alt:arc:app:brave.rev.q[0].text": {
+      "h": "a3b2b252438c",
+      "en": "Fast, runs light on battery, i've seen zero ads since using Brave. it's baked in you don't even think about it."
+    },
+    "alt:arc:app:brave.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:arc:app:brave.rev.q[1].text": {
+      "h": "638b5c4d80ca",
+      "en": "Brave is the only chromium-based browser that I'm aware of that continues to support Manifest V2 for UBlock Origin, which is critical for my use case."
+    },
+    "alt:arc:app:brave.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:arc:app:brave.rev.q[2].text": {
+      "h": "899461998427",
+      "en": "Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis."
+    },
+    "alt:arc:app:brave.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:arc:app:brave.rev.q[3].text": {
+      "h": "a6ac9c4c3623",
+      "en": "I stopped using Brave after they began to shove ads into the splash screen."
+    },
+    "alt:arc:app:brave.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:arc:app:brave.rev.qa[0].q": {
+      "h": "9eef978d0471",
+      "en": "Do you need an account to use Brave?"
+    },
+    "alt:arc:app:brave.rev.qa[0].a": {
+      "h": "a8868b97b566",
+      "en": "**No, not even to sync.** Brave says a private code links your devices, and each one encrypts what it shares before sending it."
+    },
+    "alt:arc:app:brave.rev.qa[0].sources[0]": {
+      "h": "04a264695208",
+      "en": "How Brave’s sync works"
+    },
+    "alt:arc:app:brave.rev.qa[1].q": {
+      "h": "723e0211f35c",
+      "en": "Can you use Brave and ignore the crypto?"
+    },
+    "alt:arc:app:brave.rev.qa[1].a": {
+      "h": "2713dd34cd4b",
+      "en": "**Yes.** The wallet and the rewards program do nothing until you turn them on. One person who has used Brave for years says they’ve never made a crypto transaction and the features don’t get in the way."
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[0]": {
+      "h": "199eda0d8bcc",
+      "en": "Brave Rewards"
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[1]": {
+      "h": "e8cc0813617a",
+      "en": "Brave Wallet"
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[2]": {
+      "h": "7ee23a2d8139",
+      "en": "A longtime user"
+    },
+    "alt:arc:compat.heading": {
+      "h": "58d67c21934f",
+      "en": "Can you bring your Arc tabs and setup?"
+    },
+    "alt:arc:compat.body": {
+      "h": "68849c4dc888",
+      "en": "**Keep Arc installed until you’ve checked your new browser.** Zen imports from an installed copy of Arc."
+    },
+    "alt:arc:compat.evidence": {
+      "h": "9b6ac96df1f5",
+      "en": "Zen’s migration code"
+    },
+    "alt:arc:compat.table.takeaway": {
+      "h": "aa509eb2df24",
+      "en": "Save Arc’s list of links before switching, and check sign-ins before removing Arc."
+    },
+    "alt:arc:compat.table.col[0]": {
+      "h": "0fa3af097843",
+      "en": "Spaces and pinned tabs"
+    },
+    "alt:arc:compat.table.col[1]": {
+      "h": "5570a59ade33",
+      "en": "Passwords and saved links"
+    },
+    "alt:arc:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "alt:arc:compat.table.row[0].c[0]": {
+      "h": "a40124bd38c9",
+      "en": "Described by Zen, not tried"
+    },
+    "alt:arc:compat.table.row[0].c[1]": {
+      "h": "7f7e83305f1b",
+      "en": "In its import code, not tried"
+    },
+    "alt:arc:compat.table.row[0].c[2]": {
+      "h": "6aa11924c0fd",
+      "en": "Zen’s release notes and code describe importing spaces, pinned tabs, folders and tab names. Unpinned tabs are skipped, and Arc’s list of links covers them."
+    },
+    "alt:arc:compat.table.row[1].c[0]": {
+      "h": "a945af4a0097",
+      "en": "Spaces aren’t imported"
+    },
+    "alt:arc:compat.table.row[1].c[1]": {
+      "h": "bc1c29a467ae",
+      "en": "Not confirmed"
+    },
+    "alt:arc:compat.table.row[1].c[2]": {
+      "h": "136be1465d58",
+      "en": "Open the pages you need from Arc’s list of links and put them into tab groups yourself. The list leaves passwords out. You can install your Chrome extensions again from the same store."
+    },
+    "alt:arc:cred[0].text": {
+      "h": "3d804dca5c21",
+      "en": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:arc:cred[1].text": {
+      "h": "2a3cf956b3d0",
+      "en": "Brave’s Shields panel shows 0 blocked because this is our own test page."
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "en": "Arc was free. The Browser Company says it stopped working on Mac and Windows on December 22, 2026."
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "en": "Best Arc alternatives"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "en": "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "en": "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "en": "from Arc’s maker, for importing spaces and passwords"
+    },
+    "orig:arc:perf.summary": {
+      "h": "0392e07bbe1e",
+      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+    },
+    "orig:arc:perf.scope": {
+      "h": "7e2b39bc003a",
+      "en": "Three jobs, three rounds each on one rented Mac mini."
+    },
+    "orig:arc:perf.method": {
+      "h": "1accdc762480",
+      "en": "December 23, 2026 · We ran these tests on a rented Mac, not on one of our own: a Mac mini with M4, 16 GB and macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 and Zen 1.27.1b opened our own test pages, stored on that Mac, in new signed-out profiles. Each browser used one normal tab. Zen’s window was smaller than the other two, but the part we tested was the same size and fully visible in all three. Right before and after each job, we checked that nothing covered the part of the window we measured. Zen turns on a developer mode by itself for pages stored on the Mac. We turned it off for our test page. A macOS notice was probably on screen while we tested. It was outside all three browser windows. We repeated one round because a software updater was running. We checked all three browsers for running updaters the same way. For Chrome and Brave, we also checked whether the updater’s own log changed. We didn’t have that second check for Zen. We timed these browsers twice. We only use the second run, because in the first one Zen opened the pages in small windows and a tip covered part of the page."
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "en": "The times don’t cover starting a browser, loading websites or switching tabs. One round stopped after Chrome because a software updater was running. We don’t count its time, and we repeated the whole round."
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "en": "See all browser timings"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "en": "Open a manual"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "en": "Search and sort"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "en": "Draw thumbnails"
+    },
+    "cmp:arc:gridIntro": {
+      "h": "014e91e6ce88",
+      "en": "**Zen feels closer to Arc.** Brave runs Chrome extensions and has phone apps."
+    },
+    "cmp:arc:takeaway": {
+      "h": "e3b1a11e7023",
+      "en": "Choose Zen if spaces were the reason you used Arc. **It’s the one we’d try first.**\n\nChoose Brave if you depend on a Chrome extension or want the same browser on your phone.\n\nChoose Dia if you want to bring passwords and extensions over from Arc and prefer to stay with the same company."
+    },
+    "cmp:arc:method": {
+      "h": "e8be60c7d0dd",
+      "en": "Last updated December 2026. The feature table covers Arc, Zen and Brave. Its answers come from the makers’ websites, documentation, release notes and public code, and from published reports about Arc. We tested Brave 1.101.68 ourselves on December 23, 2026 for old tabs, link previews and opening links in a chosen space. We tried Zen’s Glance in Zen 1.27.1b ourselves on December 23, 2026: Shift-click opened our test link over the page. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. We couldn’t use Arc or try importing into Zen, because Arc had already closed. We left bookmarks and syncing between computers out of the feature table, because we couldn’t check them in Arc. What Zen imports comes from its release notes and source code. The list reflects what some Arc users want, like bringing Arc spaces over, so these grades differ from the ones on our Chrome page. Zen’s video answer is for Mac and Windows. Brave’s no for Arc spaces comes from the Mac import code in version 1.101.67. One of the 13 features above is still unknown for Brave and counts as zero until we know."
+    },
+    "cmp:arc:row:a-space-for-each-project.note": {
+      "h": "7954db48262c",
+      "en": "Brave: Named tab groups."
+    },
+    "cmp:arc:row:different-sign-ins-side-by-side.note": {
+      "h": "add0aaf0ff88",
+      "en": "Brave has containers, but they’re off by default. You can also use a second profile window."
+    },
+    "cmp:arc:row:folders-for-tabs.note": {
+      "h": "adf266bb1cbc",
+      "en": "Brave: Tab groups."
+    },
+    "cmp:arc:row:peek-at-a-link-without-leaving-the-page.note": {
+      "h": "936e242f632f",
+      "en": "Zen: It’s called Glance. In Brave, we saw no preview when hovering, in the right-click menu or with Shift-click, but Brave can open a link beside the page in split view. We didn’t test Option-click or middle-click."
+    },
+    "cmp:arc:row:chrome-extensions.note": {
+      "h": "bd31459968d5",
+      "en": "Zen: It uses Firefox add-ons."
+    },
+    "cmp:arc:row:old-tabs-cleared-away.note": {
+      "h": "744c8f5e2c02",
+      "en": "Zen: Archive idle tabs. We searched Brave’s settings for “archive”, “close” and “inactive” and found no option that closes or archives old tabs by itself. Memory Saver frees a tab’s memory but keeps the tab."
+    },
+    "cmp:arc:row:pinned-tabs-that-stay-put.note": {
+      "h": "b2fd40a25209",
+      "en": "Brave: The close shortcut also closes a pinned tab. A change is on the way."
+    },
+    "cmp:arc:row:links-that-open-in-the-right-space.note": {
+      "h": "6f612cf8e7c5",
+      "en": "Brave: only behind an experimental flag that’s off by default. One rule sent our test link to the right container."
+    },
+    "cmp:arc:row:two-pages-side-by-side.note": {
+      "h": "a064a52c7f58",
+      "en": "Zen: up to four."
+    },
+    "cmp:arc:row:change-how-a-site-looks.note": {
+      "h": "973de7061c7b",
+      "en": "Zen: It’s also called Boosts. Brave: with an extension."
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.note": {
+      "h": "939586de33a7",
+      "en": "Zen says version 1.28b plays protected video. We haven’t tested it. Brave says it asks before installing Widevine, the component Netflix uses for protected video. We couldn’t confirm this for Arc."
+    },
+    "cmp:arc:row:your-arc-spaces-imported.note": {
+      "h": "d3ef42d8b295",
+      "en": "Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. Arc: this was about leaving Arc, so it doesn’t apply."
+    },
+    "cmp:arc:fb[0].love": {
+      "h": "bd22666ddc63",
+      "en": "**The way it thought about tabs.**"
+    },
+    "cmp:arc:fb[0].miss": {
+      "h": "381f383c96dc",
+      "en": "**One person dislikes tabs disappearing during long projects.**"
+    },
+    "cmp:arc:fb[0].q[0].text": {
+      "h": "27dca654fec0",
+      "en": "It was a revelation when I first discovered it"
+    },
+    "cmp:arc:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:arc:fb[0].q[1].text": {
+      "h": "e323376c7b4e",
+      "en": "missed it's tab management features so much"
+    },
+    "cmp:arc:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "cmp:arc:fb[0].q[2].text": {
+      "h": "1017d716fb9c",
+      "en": "I have too many long running projects"
+    },
+    "cmp:arc:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "cmp:arc:fb[1].love": {
+      "h": "e77e7460b690",
+      "en": "**It feels like Arc.**"
+    },
+    "cmp:arc:fb[1].miss": {
+      "h": "b9e7e0fb0d2b",
+      "en": "**Speed, and sites that look right.** Zen runs on Firefox’s engine, which some sites handle less well."
+    },
+    "cmp:arc:fb[1].q[0].text": {
+      "h": "ee82122657af",
+      "en": "a near drop-in replacement for Arc, albeit built on Firefox"
+    },
+    "cmp:arc:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:arc:fb[1].q[1].text": {
+      "h": "c394c82bf621",
+      "en": "I like the UX, even more than Arc in many places. But it is just too slow for me on an M1 Max"
+    },
+    "cmp:arc:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "cmp:arc:fb[1].q[2].text": {
+      "h": "69bbcfce49bb",
+      "en": "almost all interactive websites look bad on the Firefox engine"
+    },
+    "cmp:arc:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "cmp:arc:fb[2].love": {
+      "h": "9ef2668987ba",
+      "en": "**Familiar ground**, and extensions that keep working."
+    },
+    "cmp:arc:fb[2].miss": {
+      "h": "a272b568ea13",
+      "en": "**A simpler start.**"
+    },
+    "cmp:arc:fb[2].q[0].text": {
+      "h": "dd1682fd0eff",
+      "en": "I settled on Brave for now because I won't give up uBlock Origin"
+    },
+    "cmp:arc:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "cmp:arc:fb[2].q[1].text": {
+      "h": "65ffb2954cfa",
+      "en": "happy using brave after disabling most of their own features"
+    },
+    "cmp:arc:fb[2].q[1].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "cmp:arc:trial.summary": {
+      "h": "0392e07bbe1e",
+      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+    },
+    "cmp:arc:trial.method": {
+      "h": "1accdc762480",
+      "en": "December 23, 2026 · We ran these tests on a rented Mac, not on one of our own: a Mac mini with M4, 16 GB and macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 and Zen 1.27.1b opened our own test pages, stored on that Mac, in new signed-out profiles. Each browser used one normal tab. Zen’s window was smaller than the other two, but the part we tested was the same size and fully visible in all three. Right before and after each job, we checked that nothing covered the part of the window we measured. Zen turns on a developer mode by itself for pages stored on the Mac. We turned it off for our test page. A macOS notice was probably on screen while we tested. It was outside all three browser windows. We repeated one round because a software updater was running. We checked all three browsers for running updaters the same way. For Chrome and Brave, we also checked whether the updater’s own log changed. We didn’t have that second check for Zen. We timed these browsers twice. We only use the second run, because in the first one Zen opened the pages in small windows and a tip covered part of the page."
+    },
+    "cmp:arc:trial.gn[Zen]": {
+      "h": "0ecaab76f49a",
+      "en": "We timed Chrome, Brave and Zen against each other. Arc wasn’t in this test, so the grades don’t say how they compare with Arc."
+    },
+    "cmp:arc:trial.gn[Brave]": {
+      "h": "0ecaab76f49a",
+      "en": "We timed Chrome, Brave and Zen against each other. Arc wasn’t in this test, so the grades don’t say how they compare with Arc."
+    },
+    "cmp:arc:qa[0][0]": {
+      "h": "131ffde6f024",
+      "en": "What should I do before I delete Arc?"
+    },
+    "cmp:arc:qa[0][1]": {
+      "h": "de833232ed99",
+      "en": "**Keep Arc installed while you move.** The maker has closed every account and says it deletes personal data within 30 days, but what Arc saved on your device stays there. Import into your new browser, choosing “All profiles” in Zen if you kept separate Arc profiles. Then open Arc once: its signed-out screen can still export your tabs as a list of links, so save that too.\n\n**Anything that lived only in your Arc account may already be out of reach.** If your work was in Easels, look for copies you shared or saved elsewhere, because the list of links may not include them."
+    },
+    "cmp:arc:qa[0][2]": {
+      "h": "cd8666522215",
+      "en": "The Browser Company’s notice"
+    },
+    "cmp:arc:qa[1][0]": {
+      "h": "5b66b0614b01",
+      "en": "Will my spaces really come across?"
+    },
+    "cmp:arc:qa[1][1]": {
+      "h": "255d46eb11eb",
+      "en": "Zen says it can import them from an installed copy of Arc, along with pinned tabs, folders and renamed tabs. We couldn’t try it, because Arc had already closed. **Tabs you hadn’t pinned stay behind**, so pick those up from the list of links. Folders more than five levels deep get flattened, and Favorites become Essentials, Zen’s row of sites that stay at the top.\n\nBrave’s Mac importer doesn’t bring Arc spaces over, so rebuild each project as a tab group from Arc’s list of links. Set aside some time. It’s a fair moment to let old tabs go."
+    },
+    "cmp:arc:qa[1][2]": {
+      "h": "61f1cb5a313e",
+      "en": "Zen’s release notes"
+    },
+    "cmp:arc:qa[2][0]": {
+      "h": "9d134953a0cd",
+      "en": "What about Dia?"
+    },
+    "cmp:arc:qa[2][1]": {
+      "h": "81bb859806e5",
+      "en": "Dia is the browser Arc’s maker built to replace it. The Browser Company says Dia can import passwords, history, spaces, folders, pinned tabs and extensions, on Mac and Windows. Your spaces become profiles there. It’s free without its AI features, and paid plans start at $10 a month. It isn’t open source, so it isn’t graded here."
+    },
+    "cmp:arc:qa[2][2]": {
+      "h": "b47bdeea7e86",
+      "en": "Dia’s plans"
+    },
+    "cmp:arc:qa[3][0]": {
+      "h": "1c03096eef57",
+      "en": "Can I still use Arc?"
+    },
+    "cmp:arc:qa[3][1]": {
+      "h": "fd2096aa42df",
+      "en": "No. It stopped working on Mac and Windows on December 22, 2026, and accounts are closed. Arc Search still runs on iPhone as a basic browser. The Android version has left the Play Store. If you still have it, export your open tabs from its settings."
+    },
+    "cmp:arc:qa[3][2]": {
+      "h": "cd8666522215",
+      "en": "The Browser Company’s notice"
+    },
+    "cmp:arc:qa[4][0]": {
+      "h": "6614f57f3412",
+      "en": "Can I still get my tabs out?"
+    },
+    "cmp:arc:qa[4][1]": {
+      "h": "c461bf271979",
+      "en": "Yes, if Arc is still installed. Import into Zen or Dia, then open Arc and export its list of links too."
+    },
+    "cmp:arc:qa[4][2]": {
+      "h": "cd8666522215",
+      "en": "The Browser Company’s notice"
+    },
+    "cmp:arc:qa[5][0]": {
+      "h": "61fe29e6ee31",
+      "en": "Is Zen made by the same people as Arc?"
+    },
+    "cmp:arc:qa[5][1]": {
+      "h": "e6cbb7bb3c18",
+      "en": "No. It’s an independent open source project built on Firefox. Dia comes from Arc’s maker."
+    },
+    "cmp:arc:qa[5][2]": {
+      "h": "9390977bb7e4",
+      "en": "Zen’s source"
+    },
+    "cmp:arc:qa[6][0]": {
+      "h": "151762d330e0",
+      "en": "Will Zen close too?"
+    },
+    "cmp:arc:qa[6][1]": {
+      "h": "e1d390ea000e",
+      "en": "Nobody can promise it won’t. But its source is public, so others could carry it on, which was never possible with Arc."
+    },
+    "cmp:arc:qa[6][2]": {
+      "h": "9390977bb7e4",
+      "en": "Zen’s source"
+    },
+    "cmp:arc:qa[7][0]": {
+      "h": "c10f34e7c353",
+      "en": "What replaces Boosts?"
+    },
+    "cmp:arc:qa[7][1]": {
+      "h": "31f53ec8f1e1",
+      "en": "Zen’s release notes describe its own feature called Boosts, for changing how a site looks. Expect to make yours again, because Boosts aren’t in the list of what Zen imports from Arc."
+    },
+    "cmp:arc:qa[7][2]": {
+      "h": "61f1cb5a313e",
+      "en": "Zen’s release notes"
+    },
+    "gr:alternatives/arc:Arc:Compatibility.s": {
+      "h": "f20d76e81929",
+      "en": "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from."
+    },
+    "gr:alternatives/arc:Arc:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/arc:Arc:Development.s": {
+      "h": "2f877c021dc4",
+      "en": "Arc stopped working on Mac and Windows on December 22, 2026."
+    },
+    "gr:alternatives/arc:Arc:Development.st": {
+      "h": "4bc7f76d36ad",
+      "en": "No longer available"
+    },
+    "gr:alternatives/arc:Arc:Features.s": {
+      "h": "2f877c021dc4",
+      "en": "Arc stopped working on Mac and Windows on December 22, 2026."
+    },
+    "gr:alternatives/arc:Arc:Features.st": {
+      "h": "4bc7f76d36ad",
+      "en": "No longer available"
+    },
+    "gr:alternatives/arc:Arc:Overall.s": {
+      "h": "2f877c021dc4",
+      "en": "Arc stopped working on Mac and Windows on December 22, 2026."
+    },
+    "gr:alternatives/arc:Arc:Overall.st": {
+      "h": "4bc7f76d36ad",
+      "en": "No longer available"
+    },
+    "gr:alternatives/arc:Arc:Performance.s": {
+      "h": "ba844dc90fd0",
+      "en": "Arc stopped working on Mac and Windows on December 22, 2026, so we couldn't time it."
+    },
+    "gr:alternatives/arc:Arc:Performance.st": {
+      "h": "4bc7f76d36ad",
+      "en": "No longer available"
+    },
+    "gr:alternatives/arc:Brave:Compatibility.s": {
+      "h": "f20d76e81929",
+      "en": "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from."
+    },
+    "gr:alternatives/arc:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/arc:Zen:Compatibility.s": {
+      "h": "f20d76e81929",
+      "en": "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from."
+    },
+    "gr:alternatives/arc:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    }
+  }
+}

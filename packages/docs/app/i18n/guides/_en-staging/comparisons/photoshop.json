@@ -1,0 +1,690 @@
+{
+  "kind": "comparison",
+  "slug": "photoshop",
+  "units": {
+    "alt:photoshop:lead": {
+      "h": "50c0895e4ec1",
+      "en": "PhotoCraft and Compositor open layered PSDs, but layers can look right and still lose editability. GIMP is the free desktop option with its own plug-in system."
+    },
+    "alt:photoshop:overview": {
+      "h": "1f699f899f0d",
+      "en": "Compositor flattened the Smart Objects in both small sample files that had them. Photoshop remains the stronger choice for plug-ins, actions and fine hair selections."
+    },
+    "alt:photoshop:heroNote": {
+      "h": "9c8c21f6ae24",
+      "en": "Get installs PhotoCraft’s web edition. Most examples below show what you can do in its Mac app."
+    },
+    "alt:photoshop:orig.intro": {
+      "h": "985ff150cf80",
+      "en": "Photoshop is worth keeping if clients expect layered files back with Smart Objects they can still edit."
+    },
+    "alt:photoshop:orig.rev.intro": {
+      "h": "bf6e44c734db",
+      "en": "If a client sends you a layered design and wants it back ready to edit, **Photoshop keeps the most options open**. The question is whether you use enough of them to keep paying each month."
+    },
+    "alt:photoshop:orig.rev.good[0]": {
+      "h": "76876d8dc06f",
+      "en": "**Cutouts and removing large objects are where it pulls ahead of PhotoCraft.** One click separated an owl from its background, wispy feathers and all. Content-Aware Fill replaced a whole bus with mostly believable desert."
+    },
+    "alt:photoshop:orig.rev.good[1]": {
+      "h": "dff7aa05b745",
+      "en": "**Your PSDs keep everything you can edit.** Text, adjustment layers and Smart Objects (artwork you can swap in one place) all stay that way, so a new logo across a set of mockups can be one change."
+    },
+    "alt:photoshop:orig.rev.good[2]": {
+      "h": "975d920935f8",
+      "en": "**It runs your plug-ins and actions.** Photoshop’s panels won’t load in PhotoCraft, and an action can stop there at a step it doesn’t support."
+    },
+    "alt:photoshop:orig.rev.good[3]": {
+      "h": "df4dbbe79f9a",
+      "en": "**A small brush follows a fast stroke.** The same mouse movement drew smooth loops in Photoshop and short straight lines in PhotoCraft’s Mac app."
+    },
+    "alt:photoshop:orig.rev.bad[0]": {
+      "h": "2884b53c97fe",
+      "en": "**You never finish paying for it.** Photoshop alone is $22.99 a month in the US with a year’s commitment, or $19.99 in a plan with Lightroom. Cancel an annual plan early and you may still owe a fee."
+    },
+    "alt:photoshop:orig.rev.bad[1]": {
+      "h": "288f1f17e3d5",
+      "en": "**A crash can cost you work.** Photoshop tries to recover your file, but you can lose the changes since the last recovery copy."
+    },
+    "alt:photoshop:orig.rev.bad[2]": {
+      "h": "e056d517cf82",
+      "en": "**A simple edit can mean a lot of menus.** If you mostly add captions and adjust colors, Compositor leaves more room for your picture."
+    },
+    "alt:photoshop:orig.rev.q[0].text": {
+      "h": "443a3fdd20df",
+      "en": "I'm really tired of shelling out $90/month for Photoshop, Illustrator and Acrobat..."
+    },
+    "alt:photoshop:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:photoshop:orig.rev.link": {
+      "h": "31dbf74a4463",
+      "en": "Visit Adobe Photoshop"
+    },
+    "alt:photoshop:orig.rev.qa[0].q": {
+      "h": "d573db15624a",
+      "en": "Is there a fee to cancel Photoshop early?"
+    },
+    "alt:photoshop:orig.rev.qa[0].a": {
+      "h": "c95890abe9ff",
+      "en": "Usually, yes. The common plan is a year’s commitment that you pay for monthly. If you end it after the first 14 days, Adobe says the US fee may be half of what’s left on that year. With three months to go on the $22.99 plan, that would be about $34. Terms can vary in California and outside the US, so check the fee Adobe shows you before you confirm."
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[0]": {
+      "h": "ad19cc3e52b1",
+      "en": "Adobe’s Acrobat FAQ on cancellation fees"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[1]": {
+      "h": "e994f11fa3eb",
+      "en": "Adobe’s subscription terms"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[2]": {
+      "h": "69c4aa8868ec",
+      "en": "Photoshop plans and prices"
+    },
+    "alt:photoshop:orig.rev.qa[1].q": {
+      "h": "03920927574b",
+      "en": "Can you still buy Photoshop once?"
+    },
+    "alt:photoshop:orig.rev.qa[1].a": {
+      "h": "0660545926d9",
+      "en": "No, only by subscription. Adobe does sell Photoshop Elements for one payment, but it’s a simpler photo editor, not the full Photoshop. The license also runs out after three years, and then the editor stops opening."
+    },
+    "alt:photoshop:orig.rev.qa[1].sources[0]": {
+      "h": "1c61dbee8aaa",
+      "en": "Adobe’s Photoshop Elements questions"
+    },
+    "alt:photoshop:orig.rev.qa[2].q": {
+      "h": "70b0ccf75d0f",
+      "en": "Can you turn off the AI features in Photoshop?"
+    },
+    "alt:photoshop:orig.rev.qa[2].a": {
+      "h": "b71000651caa",
+      "en": "Yes, from version 28.1. On a Mac, open Settings, then Generative AI, and uncheck Enable Generative AI features. On Windows it’s under Preferences. Tools like Generative Fill stay in the menus, but they’re grayed out. It only covers Adobe’s own features, so any AI plug-ins you’ve installed keep working."
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[0]": {
+      "h": "2138844a4a51",
+      "en": "Adobe’s steps"
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[1]": {
+      "h": "c9203324ae2c",
+      "en": "Adobe on what it turns off"
+    },
+    "alt:photoshop:orig.rev.qa[3].q": {
+      "h": "71f440ecfc79",
+      "en": "Can you get your work back after Photoshop crashes?"
+    },
+    "alt:photoshop:orig.rev.qa[3].a": {
+      "h": "47b7a92ebb75",
+      "en": "Often, yes. Photoshop saves a recovery copy every ten minutes unless you change that, and tries to open it the next time you start. You can still lose whatever you did since the last copy. You can set it to save every five minutes under File Handling, in Settings on a Mac or Preferences on Windows."
+    },
+    "alt:photoshop:orig.rev.qa[3].sources[0]": {
+      "h": "e587154e1d3d",
+      "en": "Adobe on preventing lost work"
+    },
+    "alt:photoshop:app:photocraft.intro": {
+      "h": "af33a7e21a75",
+      "en": "PhotoCraft keeps Photoshop’s panels, shortcuts and layer controls but is an early alpha without plug-ins."
+    },
+    "alt:photoshop:app:photocraft.rev.intro": {
+      "h": "ce8383a22b42",
+      "en": "Open PhotoCraft and **you’ll find most things where Photoshop puts them**. Try one of your own layered projects first and keep the original: Get installs the web edition, most of our examples come from the Mac app, and PhotoCraft is still in early alpha."
+    },
+    "alt:photoshop:app:photocraft.rev.good[0]": {
+      "h": "747a77dd5058",
+      "en": "**A teammate can carry on in Photoshop.** We changed the city name on a poster in PhotoCraft’s Mac app and saved a PSD. Photoshop could still edit the text, with its font, size and spacing intact."
+    },
+    "alt:photoshop:app:photocraft.rev.good[1]": {
+      "h": "fa2bfb2dc3cc",
+      "en": "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline."
+    },
+    "alt:photoshop:app:photocraft.rev.good[2]": {
+      "h": "6b2943f8863a",
+      "en": "**You can refine a cutout later.** The mask stayed editable when we reopened the project in PhotoCraft’s Mac app, so we could paint on it again."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[0]": {
+      "h": "db81cb04ef75",
+      "en": "**Bugs can cost you time or work.** People report crashes, and one found that menus took seconds to open. Save often and keep the original."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[1]": {
+      "h": "f652fb86cb79",
+      "en": "**Quick strokes with a small, hard brush can have corners.** In the Mac app, a fast mouse stroke came out as short straight lines. Try your favorite brushes before you switch."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[2]": {
+      "h": "2bd6f3c5fc01",
+      "en": "**Cutouts need cleaning up.** In its Mac app, one click left much of the background around an owl. Photoshop’s came out clean. For hair, fur or feathers, you’d be finishing the mask by hand."
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].text": {
+      "h": "0d2117d7eff4",
+      "en": "…I downloaded PhotoCraft… and haven’t looked back."
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].text": {
+      "h": "eae2c4cc403a",
+      "en": "I opened up the program, and it is very much like the program I know and love. However, the bugs make it unusable."
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].text": {
+      "h": "69e480d7fc33",
+      "en": "PhotoCraft is very unstable and closes unexpectedly while I work. It happens most often when I select two layers and merge them."
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].text": {
+      "h": "1ccc861e6edf",
+      "en": "The way the brushes behave makes them impossible to work with. This is critical for my workflow."
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.clip.alt": {
+      "h": "a4eb6e095a81",
+      "en": "Matterhorn photo layered over the Heceta Head coast in PhotoCraft. Choosing Screen in the blend mode menu lets the coast and lighthouse show through, then the layer goes back to Normal."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].q": {
+      "h": "1f1d973f2113",
+      "en": "Can I bring my Photoshop brushes to PhotoCraft?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].a": {
+      "h": "a3beb8aef223",
+      "en": "Yes, according to its documentation. Choose Import Brushes in the Brushes panel and pick your ABR file. We haven’t compared how imported brushes paint, so try your favorites before you rely on them."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
+      "h": "5d1da77c6790",
+      "en": "PhotoCraft’s file format notes"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[1]": {
+      "h": "8e3a53d371c7",
+      "en": "Its feature checklist"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].q": {
+      "h": "8d86dbc7897c",
+      "en": "Does PhotoCraft work with a drawing tablet?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].a": {
+      "h": "60af48790061",
+      "en": "It depends on your tablet and your system, and we haven’t tried one. Its documentation lists pen pressure on Mac, Windows and Linux. One Windows user reported sudden jumps in pressure. Tilt on Windows needs a mode called WinTab, which you turn on yourself, and a tablet that supports it. One person says their tablet’s buttons stopped working in version 0.24.6. Try yours before you switch."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
+      "h": "73501bcb3d0f",
+      "en": "PhotoCraft’s tablet support"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[1]": {
+      "h": "a5c8e90d6fb1",
+      "en": "The report about pressure on Windows"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[2]": {
+      "h": "751a7a3e5fd3",
+      "en": "The report about buttons"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].q": {
+      "h": "4755ed95d737",
+      "en": "Is there a Generative Fill for PhotoCraft?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].a": {
+      "h": "2ca71126ea62",
+      "en": "Not in the app itself. According to its guide, a free add-on called OpenFill lets you select an area and type what you want there. It’s still in beta. It runs on a recent graphics card or an Apple silicon Mac. Without one, you can connect a paid cloud service, which gets a copy of your picture. We haven’t tried it, and its notes only list PhotoCraft versions up to 0.23."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].sources[0]": {
+      "h": "bddc34516569",
+      "en": "OpenFill on GitHub"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].q": {
+      "h": "64604fc016a5",
+      "en": "Will PhotoCraft run on an older Mac or on Linux?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].a": {
+      "h": "dc4261077f8a",
+      "en": "Usually. The Mac app covers both Apple silicon and Intel, and there are several Linux downloads, including Flatpak and AppImage. Several people with older Intel Macs patched to run macOS 15 couldn’t start the separate Mac app, including version 0.24.6."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
+      "h": "0d5e57808362",
+      "en": "PhotoCraft’s downloads"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[1]": {
+      "h": "fac47862c478",
+      "en": "The reports from older Macs"
+    },
+    "alt:photoshop:app:compositor.intro": {
+      "h": "c619c5f4f576",
+      "en": "Compositor gives the canvas more room, but you need an Apple silicon Mac running macOS 26 or later."
+    },
+    "alt:photoshop:app:compositor.rev.intro": {
+      "h": "3d6919f9744d",
+      "en": "Compositor is free, and one person maintains it."
+    },
+    "alt:photoshop:app:compositor.rev.good[0]": {
+      "h": "0a6b19bcaa1a",
+      "en": "**There’s less to learn.** Far fewer panels compete for space. Its documentation says many shortcuts match Photoshop’s, and that ⌘F finds any tool or command by name."
+    },
+    "alt:photoshop:app:compositor.rev.good[1]": {
+      "h": "1ecaaa26f28d",
+      "en": "**It cut out an owl better than PhotoCraft did.** Compositor 2.1.1 removed nearly all of the background, while PhotoCraft’s Mac app left much of it attached. You’d still want to clean up the edges."
+    },
+    "alt:photoshop:app:compositor.rev.good[2]": {
+      "h": "ab9ce86acfee",
+      "en": "**Requests do get built.** Trim and layered PSD export were both asked for on GitHub, and both are now in the app."
+    },
+    "alt:photoshop:app:compositor.rev.bad[0]": {
+      "h": "7064367b1902",
+      "en": "**Check colors and line endings after import.** Compositor 2.1.1 turned parts of a Hubble photo yellow and cut off the last letter of a city name on a poster."
+    },
+    "alt:photoshop:app:compositor.rev.bad[1]": {
+      "h": "9270d3fcc31f",
+      "en": "**Keep the Compositor project for revisions.** A PSD can look right in Photoshop yet lose an adjustment or turn a shape into pixels. Smart Objects in two small sample files became ordinary pictures. Compositor 1.9.5 turned a poster headline into pixels too, so correcting a spelling meant retyping it."
+    },
+    "alt:photoshop:app:compositor.rev.bad[2]": {
+      "h": "7f47506fb417",
+      "en": "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that."
+    },
+    "alt:photoshop:app:compositor.rev.q[0].text": {
+      "h": "946d81c4af0e",
+      "en": "I especially like the native Apple Silicon experience, non-destructive workflow, layer-based editing, and the overall Photoshop-like approach."
+    },
+    "alt:photoshop:app:compositor.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "alt:photoshop:app:compositor.rev.q[1].text": {
+      "h": "b833b3b6eb19",
+      "en": "I keep trying it out (because it starts fast and looks clean) yet always stumble upon workflow issues."
+    },
+    "alt:photoshop:app:compositor.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "alt:photoshop:app:compositor.rev.q[2].text": {
+      "h": "7dce843aa285",
+      "en": "I'm currently running the updated Mac OS of Sequoia 15.8.1, and Compositor will not open at all."
+    },
+    "alt:photoshop:app:compositor.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].q": {
+      "h": "8c1c6b9ec678",
+      "en": "Is there a Compositor for Windows?"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].a": {
+      "h": "3bb2d2f68f3a",
+      "en": "Not an official one. Other people have made versions for Windows and Linux, but Compositor’s author hasn’t reviewed them and doesn’t support them. PhotoCraft is the easier choice if you aren’t on a Mac."
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].sources[0]": {
+      "h": "f3026040e2f6",
+      "en": "Compositor on other platforms"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].q": {
+      "h": "51c1c3cf21e9",
+      "en": "Will Compositor open all my PSDs?"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].a": {
+      "h": "d06b8be314c8",
+      "en": "Some PSDs won’t open, and others may look different. Version 2.1.1 turned down our 32-bit files. Its code accepts 8-bit and 16-bit files in RGB or CMYK, but not grayscale, though its README still says 8-bit RGB only. Before importing most of our files, it listed what it would change or leave out, so read that list. In the two sample files with Smart Objects, they became ordinary pictures."
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
+      "h": "c847bd470969",
+      "en": "What Compositor imports"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[1]": {
+      "h": "f24eb01fbce4",
+      "en": "The code that reads PSDs"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[2]": {
+      "h": "c4d992d36b72",
+      "en": "Our PSD tests"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].q": {
+      "h": "1a6359da26cd",
+      "en": "Can Compositor edit RAW photos?"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].a": {
+      "h": "04aa11822d3a",
+      "en": "Yes, according to its documentation. A RAW photo opens in a develop step first, and a Camera Raw filter covers light, color, detail and lens corrections. We haven’t tried it."
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
+      "h": "699856419c03",
+      "en": "Opening RAW photos"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[1]": {
+      "h": "f27e3c08f750",
+      "en": "The Camera Raw filter"
+    },
+    "alt:photoshop:app:gimp.intro": {
+      "h": "0781ea050aa2",
+      "en": "GIMP is a free photo editor for Linux, Windows and macOS with its own plug-ins and scripting. We tried GIMP 3.2.2 on Linux. The Mac and Windows versions weren’t tried."
+    },
+    "alt:photoshop:app:gimp.rev.intro": {
+      "h": "5bf33622ecb0",
+      "en": "**GIMP is the established free choice if you want a desktop photo editor and do not want a subscription.**"
+    },
+    "alt:photoshop:app:gimp.rev.good[0]": {
+      "h": "7a9990c48fb5",
+      "en": "**There is no editor subscription to keep paying.** GIMP is community-driven free software under the GPL, and its makers list it for Linux, Windows and macOS."
+    },
+    "alt:photoshop:app:gimp.rev.good[1]": {
+      "h": "cdee78e66402",
+      "en": "**Masks and filters stay editable in GIMP’s own format.** In our test, a painted mask could be painted again after saving and reopening, and filters could still be hidden, reordered and edited."
+    },
+    "alt:photoshop:app:gimp.rev.good[2]": {
+      "h": "8d31dd8a7310",
+      "en": "**You can extend it and automate repetitive work.** Its makers describe GIMP as expandable with plug-ins and extensions, with a scripting interface for batch jobs and conversion, in GIMP’s own system rather than Photoshop’s."
+    },
+    "alt:photoshop:app:gimp.rev.bad[0]": {
+      "h": "139febadc106",
+      "en": "**Expect to relearn some familiar edits.** One Photoshop user still found basic tasks difficult in GIMP after years of use."
+    },
+    "alt:photoshop:app:gimp.rev.bad[1]": {
+      "h": "fd115300c531",
+      "en": "**Check your Photoshop automations before switching.** GIMP has its own plug-ins and scripts. We couldn’t test Photoshop actions or panels."
+    },
+    "alt:photoshop:app:gimp.rev.bad[2]": {
+      "h": "8ccfa71e45c3",
+      "en": "**Keep your original PSD.** In our hand-built test file, GIMP preserved the layers and mask, but text became pixels and the Curves layer came through empty. New text we added in GIMP also came back as pixels after we exported and reopened the PSD."
+    },
+    "alt:photoshop:app:gimp.rev.q[0].text": {
+      "h": "17c19626ff0b",
+      "en": "Years pass and some simple things that are a no-brainer in Photoshop are still a nightmare to do in GIMP."
+    },
+    "alt:photoshop:app:gimp.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].q": {
+      "h": "2d0cb3a68e30",
+      "en": "Can I script GIMP for batch jobs instead of doing each file by hand?"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].a": {
+      "h": "8673eb9457a5",
+      "en": "**Yes, with your own short Python script.** In our test on Linux, one short Python script turned three large PNGs into smaller JPGs in a single run. We found no ready-made batch-convert menu item, so expect to write or find a script first."
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
+      "h": "6b43dccbb671",
+      "en": "GIMP’s project metadata"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].q": {
+      "h": "06cfdd3f7beb",
+      "en": "Is GIMP still being released, or is it old software?"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].a": {
+      "h": "4e7d21b3ccea",
+      "en": "**It is still released.** Its release list runs through the 3.2 series in 2026, with bugfix releases that include macOS and Windows fixes. Check the maker’s download page for the current build for your computer."
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
+      "h": "cf313684d75f",
+      "en": "GIMP’s release list"
+    },
+    "alt:photoshop:out:gimp.action": {
+      "h": "741ba3f8fe80",
+      "en": "Visit GIMP"
+    },
+    "alt:photoshop:cred[0].text": {
+      "h": "4c5ca9c8d695",
+      "en": "PhotoCraft picture: the web edition."
+    },
+    "orig:photoshop:plans": {
+      "h": "f62b7c325b25",
+      "en": "Adobe’s Photography plan includes Photoshop and Lightroom for $19.99 a month on an annual US plan, billed monthly. If you keep that plan for Lightroom, switching editors saves you nothing. Prices checked in December 2026."
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "en": "Compare free Photoshop alternatives"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "en": "Photoshop with the same alpine lake photograph open"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "en": "A sunset in Photoshop with the Curves properties open"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "en": "Riviera poster with the same layers in Photoshop"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "en": "for editing in a browser without installing anything"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "en": "for drawing and digital painting"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "en": "How closely do the colors match?"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "en": "All three Mac apps kept the 12 layers in this Hubble photograph. Only two kept its colors. Photoshop reproduced the original exactly, and we could barely tell PhotoCraft’s version apart. Compositor turned the nebula yellow. Every pixel in its PNG had a blue value of zero."
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "en": "Green and gold clouds in the Bug Nebula, identical to the original in Photoshop"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "en": "The same green shadows and gold highlights in PhotoCraft"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "en": "The clouds and shadows turn yellow in Compositor"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "en": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "en": "See both color tests"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "en": "Can you keep editing a Photoshop template?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "en": "A travel poster ought to be easy to reuse. Change the city, keep the design. When we changed Nice to Lyon in the Mac apps, Photoshop and PhotoCraft exported the full name. Compositor’s PNG stopped at LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "en": "A missing font can change a layout in Photoshop, too. Here, Arial Bold was installed on the same Mac for all three apps. PhotoCraft’s PSD kept the name editable in Photoshop. Compositor 1.9.5 turned it into an image, missing letter and all."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "en": "Riviera travel poster with NICE above the date, below the hills and setting sun"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "en": "Download the editable poster (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "en": "LYON centered above the date in Photoshop"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "en": "All four letters of LYON above the date in PhotoCraft"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "en": "Only LYO appears above the date in Compositor"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "en": "Compare the original type and exports"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "en": "Layers and Smart Objects"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "en": "If a client needs to swap a product shot next week, a Smart Object keeps the original artwork available inside the layout. In the two small sample files with Smart Objects, PhotoCraft kept them as Smart Objects. Compositor turned them into ordinary image layers. You can still move the pictures, but you lose the link to the originals."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "en": "See the file results"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "en": "Which cutout keeps the fine feathers?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "en": "Photoshop kept the wispy feathers around the owl’s face in one click. **PhotoCraft left much of the background in place.** Drawing a box around the owl helped but clipped fine feathers. Compositor removed nearly all the background, leaving a thin rim and a patch between the ear feathers. These are the Mac apps, PhotoCraft 0.24.6 and Compositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "en": "An owl cut out cleanly in Photoshop, with its layer mask showing in the Properties panel"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "en": "The same owl in PhotoCraft after one click, with most of the background still attached"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "en": "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "en": "The same owl cut out in Compositor, with a patch of background left between the feathers of the left ear"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "en": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "en": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "en": "How much work is left after removing a large object?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "en": "**Look at the hillside behind the bus.** Photoshop’s desert is mostly believable. Compositor cut the hill off sharply and smudged the sky. PhotoCraft repeated patches of rock and left an outline to clean up. Small bright stars against a soft background came out cleanly in all three Mac apps."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "en": "An abandoned bus in the desert, outlined with the Lasso in Compositor"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "en": "The bus replaced with desert ground in Photoshop"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "en": "The bus replaced with desert ground in Compositor, with a hill cut off sharply and a pale, smudged patch of sky"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "en": "The bus covered with rough, repeated rock in PhotoCraft"
+    },
+    "cmp:photoshop:qa[0][0]": {
+      "h": "3000c23fa363",
+      "en": "Can I send a PhotoCraft PSD back to someone using Photoshop?"
+    },
+    "cmp:photoshop:qa[0][1]": {
+      "h": "3e98d5f3e3e2",
+      "en": "**Yes, for the revision we tried.** In PhotoCraft’s Mac app, we changed the city name on a poster and saved a PSD. Photoshop could still edit the text. If your client needs to replace a photo inside a Smart Object, try that separately before committing to the switch."
+    },
+    "cmp:photoshop:qa[0][2]": {
+      "h": "c4a99c2c2b9e",
+      "en": "Read our PhotoCraft review"
+    },
+    "cmp:photoshop:qa[1][0]": {
+      "h": "e24fd204a32f",
+      "en": "Is there a free editor that does everything Photoshop does?"
+    },
+    "cmp:photoshop:qa[1][1]": {
+      "h": "8c99ad23a86c",
+      "en": "**Neither PhotoCraft nor Compositor covers every Photoshop workflow.** For example, PhotoCraft can’t run Photoshop’s UXP panels, and Compositor turns imported Smart Objects into pixels. If you rely on a particular plug-in or reusable mockup, that’s the first thing to check."
+    },
+    "cmp:photoshop:qa[1][2]": {
+      "h": "4ed20bc1fbf3",
+      "en": "Compare editing features"
+    },
+    "cmp:photoshop:qa[2][0]": {
+      "h": "7319fab13192",
+      "en": "Can I keep editing a Compositor headline in Photoshop?"
+    },
+    "cmp:photoshop:qa[2][1]": {
+      "h": "4e6d406cc7bd",
+      "en": "**Save the .comp project for future revisions.** Compositor exports type as pixels in a PSD. If someone on your team needs to rewrite the headline in Photoshop, keep a Photoshop version with an editable text layer."
+    },
+    "cmp:photoshop:qa[2][2]": {
+      "h": "6e400aba60d1",
+      "en": "Read our Compositor review"
+    },
+    "cmp:photoshop:qa[3][0]": {
+      "h": "4bb262245762",
+      "en": "Why does my PSD look different if all the layers are still there?"
+    },
+    "cmp:photoshop:qa[3][1]": {
+      "h": "4c79f5279d5d",
+      "en": "The editor can preserve a layer while **drawing its effects differently**. We saw this with patterns and color adjustments. Compare an exported PNG with the original before you flatten a file or send it to print."
+    },
+    "cmp:photoshop:qa[3][2]": {
+      "h": "3d0b3e78297c",
+      "en": "Inspect the pixel differences"
+    },
+    "cmp:photoshop:qa[4][0]": {
+      "h": "65dfaedfe3ba",
+      "en": "Can I reuse my Photoshop actions in PhotoCraft?"
+    },
+    "cmp:photoshop:qa[4][1]": {
+      "h": "ad973a4f6d36",
+      "en": "**Some actions need changes.** PhotoCraft stops at a step it can’t run and names that step. Try your action on a copy of one photo before applying it to a whole shoot."
+    },
+    "cmp:photoshop:qa[4][2]": {
+      "h": "5e500dbb9da0",
+      "en": "Check action support"
+    },
+    "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
+      "h": "2decb259da6c",
+      "en": "We haven’t finished timing these apps yet."
+    },
+    "gr:alternatives/photoshop:Adobe Photoshop:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/photoshop:Compositor:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    },
+    "gr:alternatives/photoshop:PhotoCraft:Performance.s": {
+      "h": "2decb259da6c",
+      "en": "We haven’t finished timing these apps yet."
+    },
+    "gr:alternatives/photoshop:PhotoCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    }
+  }
+}

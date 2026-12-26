@@ -1,0 +1,834 @@
+{
+  "kind": "comparison",
+  "slug": "google-chrome",
+  "units": {
+    "alt:google-chrome:lead": {
+      "h": "c579ae445546",
+      "en": "Neither Brave nor Zen syncs through your Google Account. Keep Chrome available until you’ve checked your passwords and bookmarks in the new browser."
+    },
+    "alt:google-chrome:overview": {
+      "h": "ea8192e8b08f",
+      "en": "Brave uses the same extension store as Chrome and blocks third-party ads from the start. Zen gives each project its own space, but needs Firefox add-ons."
+    },
+    "alt:google-chrome:orig.intro": {
+      "h": "2f297fc3b779",
+      "en": "Google’s browser keeps your bookmarks and passwords handy across devices when you sign in."
+    },
+    "alt:google-chrome:orig.good": {
+      "h": "76fe72907feb",
+      "en": "**Your bookmarks and passwords can follow you.** Google lets you sync open tabs and history too. You can also put tabs down the side or view two pages side by side."
+    },
+    "alt:google-chrome:orig.bad": {
+      "h": "58d1b70eb4e7",
+      "en": "**The original uBlock Origin no longer runs in it.** Chrome removes only the most intrusive ads by itself, so for the rest you need a newer, more limited kind of blocker."
+    },
+    "alt:google-chrome:orig.slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "en": "Google Chrome with five tabs across the top, three of them in a blue Winter trip tab group, showing an invented Larkhollow Journal article with a coastal lighthouse photo"
+    },
+    "alt:google-chrome:orig.rev.intro": {
+      "h": "736ec854e8dd",
+      "en": "Sign in on a new computer and you can get back the bookmarks and passwords you saved with Google. If you’ve used Chrome for years, leaving is less about the browser than about everything it remembers for you."
+    },
+    "alt:google-chrome:orig.rev.good[0]": {
+      "h": "99f2bb2120f5",
+      "en": "**You can pick up where you left off.** Google says Chrome can save bookmarks, passwords, payment details, extensions and settings to your account. You can turn on syncing for open tabs and history too."
+    },
+    "alt:google-chrome:orig.rev.good[1]": {
+      "h": "308a6ead3172",
+      "en": "**It’s where people go when a site won’t work elsewhere.** Some describe opening Chrome because a site or a video gave them trouble in Firefox or Safari."
+    },
+    "alt:google-chrome:orig.rev.good[2]": {
+      "h": "4c2fb3273f2b",
+      "en": "**Work and home can stay apart.** Google says each Chrome profile has its own bookmarks, passwords and history. Give them different colors so you can tell them apart."
+    },
+    "alt:google-chrome:orig.rev.bad[0]": {
+      "h": "91358afcda8e",
+      "en": "**The original uBlock Origin no longer runs.** Google turned off the older kind of extension it uses. You can still install uBlock Origin Lite."
+    },
+    "alt:google-chrome:orig.rev.bad[1]": {
+      "h": "182a51e8e87d",
+      "en": "**Your browsing can shape your search results.** Google says this can happen when you sync your history and save it to your account’s activity. You can switch that off."
+    },
+    "alt:google-chrome:orig.rev.bad[2]": {
+      "h": "4e1dc444b2ac",
+      "en": "**People complain about heat, battery and memory.** One left because it kept warming up their Mac."
+    },
+    "alt:google-chrome:orig.rev.q[0].text": {
+      "h": "663ef3a43d98",
+      "en": "Chrome is boring and reliable which is really what I want."
+    },
+    "alt:google-chrome:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[1].text": {
+      "h": "96488a04881a",
+      "en": "I gave up on safari and switched to chrome, because I also use windows and the sync is convenient."
+    },
+    "alt:google-chrome:orig.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "alt:google-chrome:orig.rev.q[2].text": {
+      "h": "bf203dce4a35",
+      "en": "I hope not, I switched from chrome to edge so I can continue using ublock origin."
+    },
+    "alt:google-chrome:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[3].text": {
+      "h": "a224e9333e61",
+      "en": "Chrome would heat up my Mac a lot and slows eventually, it always shows up eating lots of power."
+    },
+    "alt:google-chrome:orig.rev.q[3].source": {
+      "h": "a19bd6d1c9ee",
+      "en": "Hacker News, 2022"
+    },
+    "alt:google-chrome:orig.rev.link": {
+      "h": "6957414ff5eb",
+      "en": "Visit Google Chrome"
+    },
+    "alt:google-chrome:orig.rev.qa[0].q": {
+      "h": "6c0773e70e5f",
+      "en": "Is uBlock Origin Lite as good as the original?"
+    },
+    "alt:google-chrome:orig.rev.qa[0].a": {
+      "h": "12c40170988b",
+      "en": "Lite still blocks ads. Brave’s comparison points out that Chrome limits how many blocking rules an extension like Lite can use. If ads still get through with Lite, try a browser that runs the original."
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[0]": {
+      "h": "84c2c546dfb6",
+      "en": "Google’s timeline for older extensions"
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[1]": {
+      "h": "daf40f7e5f4f",
+      "en": "Brave on what the new rules limit"
+    },
+    "alt:google-chrome:orig.rev.qa[1].q": {
+      "h": "298b38b6dabb",
+      "en": "Can you use Chrome without a Google Account?"
+    },
+    "alt:google-chrome:orig.rev.qa[1].a": {
+      "h": "f8d5af44817f",
+      "en": "Yes. Your bookmarks and passwords then stay on that one computer, so they won’t appear on your phone or your next laptop."
+    },
+    "alt:google-chrome:orig.rev.qa[1].sources[0]": {
+      "h": "b9bdeebef2fb",
+      "en": "Google on signing in to Chrome"
+    },
+    "alt:google-chrome:orig.rev.qa[2].q": {
+      "h": "43f25155b0d5",
+      "en": "Can you stop Google reading what Chrome syncs?"
+    },
+    "alt:google-chrome:orig.rev.qa[2].a": {
+      "h": "6ebe5897fcdd",
+      "en": "Yes, for most of it. Add a passphrase in Chrome’s sync settings and Google stores the data without being able to read it. Payment methods and addresses from Google Wallet aren’t covered. You’ll need the passphrase on each device, and you can’t look up your passwords on Google’s website any more."
+    },
+    "alt:google-chrome:orig.rev.qa[2].sources[0]": {
+      "h": "c16a62a15a1a",
+      "en": "Google on sync passphrases"
+    },
+    "alt:google-chrome:app:brave.intro": {
+      "h": "4f3008f7a11a",
+      "en": "Brave blocks third-party ads by default and lets you install extensions from the Chrome Web Store, according to its guides."
+    },
+    "alt:google-chrome:app:brave.good": {
+      "h": "899aeb9d68b9",
+      "en": "**You can keep using the Chrome Web Store.** Brave imports bookmarks and blocks third-party ads and trackers by default. It also offers the original uBlock Origin in its settings."
+    },
+    "alt:google-chrome:app:brave.bad": {
+      "h": "95e471f77542",
+      "en": "**Brave has its own sync.** If you want your tabs on your phone, you’ll need Brave there too. One person also reports seeing more checks that they’re human."
+    },
+    "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "en": "Brave with five tabs down the left sidebar, showing an invented magazine called Larkhollow Journal with photos of a lake, a mountain peak and a coastal lighthouse"
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
+      "h": "77c9ffa1c576",
+      "en": "A made-up Harbor picnic notes page in Brave. The page scrolls down past colored cards, pauses, then scrolls back to the top."
+    },
+    "alt:google-chrome:app:brave.slides[1].clip.alt": {
+      "h": "77c9ffa1c576",
+      "en": "A made-up Harbor picnic notes page in Brave. The page scrolls down past colored cards, pauses, then scrolls back to the top."
+    },
+    "alt:google-chrome:app:brave.slides[2].alt": {
+      "h": "24924880501c",
+      "en": "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked"
+    },
+    "alt:google-chrome:app:brave.slides[3].alt": {
+      "h": "46833aaba8a3",
+      "en": "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies"
+    },
+    "alt:google-chrome:app:brave.rev.intro": {
+      "h": "2101f5da11cc",
+      "en": "If you’ve built your workday around Chrome extensions, Brave lets you keep using the same store. The bigger change comes when you reach for your phone. Your Google Account won’t bring over the tabs you opened in Brave."
+    },
+    "alt:google-chrome:app:brave.rev.good[0]": {
+      "h": "cca238a6da02",
+      "en": "**You don’t need an extension to block ads.** Brave’s Shields block third-party ads and trackers from the first page. That can mean fewer outside sites hear from your browser, even when the page looks the same."
+    },
+    "alt:google-chrome:app:brave.rev.good[1]": {
+      "h": "a085ee1c80b2",
+      "en": "**You can still use the Chrome Web Store.** Brave also offers the original uBlock Origin in its settings, so you can keep the blocker Chrome dropped."
+    },
+    "alt:google-chrome:app:brave.rev.good[2]": {
+      "h": "10acadd89c19",
+      "en": "**Your phone and computer can match without an account.** Brave says you can link them with a private code to share bookmarks, passwords and open tabs."
+    },
+    "alt:google-chrome:app:brave.rev.bad[0]": {
+      "h": "51c5f9c28507",
+      "en": "**You may still see ads in the browser itself.** One person left Brave over ads on the start page."
+    },
+    "alt:google-chrome:app:brave.rev.bad[1]": {
+      "h": "50c10015e92a",
+      "en": "**Some sites ask for extra checks.** One person says sites they used to visit without trouble started asking them to prove they were human."
+    },
+    "alt:google-chrome:app:brave.rev.bad[2]": {
+      "h": "988d5ed2e1a5",
+      "en": "**Check your saved passwords before you switch.** Keep Chrome available until you can sign in to the sites you need from Brave."
+    },
+    "alt:google-chrome:app:brave.rev.q[0].text": {
+      "h": "a3b2b252438c",
+      "en": "Fast, runs light on battery, i've seen zero ads since using Brave. it's baked in you don't even think about it."
+    },
+    "alt:google-chrome:app:brave.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[1].text": {
+      "h": "638b5c4d80ca",
+      "en": "Brave is the only chromium-based browser that I'm aware of that continues to support Manifest V2 for UBlock Origin, which is critical for my use case."
+    },
+    "alt:google-chrome:app:brave.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:brave.rev.q[2].text": {
+      "h": "899461998427",
+      "en": "Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis."
+    },
+    "alt:google-chrome:app:brave.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[3].text": {
+      "h": "a6ac9c4c3623",
+      "en": "I stopped using Brave after they began to shove ads into the splash screen."
+    },
+    "alt:google-chrome:app:brave.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].q": {
+      "h": "c8001307a855",
+      "en": "Does Brave block YouTube ads?"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].a": {
+      "h": "fcd018b887a2",
+      "en": "People report mixed results. One person went years without an ad on YouTube. Another saw ads get through for a day or two, and a third had to wait several seconds for videos to start."
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[0]": {
+      "h": "d03373aeabcc",
+      "en": "Brave’s list of built-in features"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[1]": {
+      "h": "9794bb23ba74",
+      "en": "No ads in years"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[2]": {
+      "h": "252fbd3e30bb",
+      "en": "A day or two of ads"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[3]": {
+      "h": "31b6a0d4d340",
+      "en": "Waiting for videos"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].q": {
+      "h": "723e0211f35c",
+      "en": "Can you use Brave and ignore the crypto?"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].a": {
+      "h": "f4dbd756d14b",
+      "en": "Yes. The wallet and the rewards program do nothing until you turn them on. One person who has used Brave for years says they’ve never made a crypto transaction and the features don’t get in the way."
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[0]": {
+      "h": "199eda0d8bcc",
+      "en": "Brave Rewards"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[1]": {
+      "h": "e8cc0813617a",
+      "en": "Brave Wallet"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[2]": {
+      "h": "7ee23a2d8139",
+      "en": "A longtime user"
+    },
+    "alt:google-chrome:app:zen.intro": {
+      "h": "128625f8df2f",
+      "en": "Zen organizes tabs by project in a sidebar, but you’ll need Firefox versions of your Chrome extensions."
+    },
+    "alt:google-chrome:app:zen.good": {
+      "h": "757960e1b2a1",
+      "en": "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place."
+    },
+    "alt:google-chrome:app:zen.bad": {
+      "h": "28e498a0c887",
+      "en": "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Streaming sites had trouble in version 1.27.1b, which we reviewed. Zen says 1.28b fixes that."
+    },
+    "alt:google-chrome:app:zen.slides[0].alt": {
+      "h": "a5115b13e8f0",
+      "en": "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "4b10f76f9bc7",
+      "en": "A made-up Harbor Home page in Zen, with the tabs in a sidebar on the left. The page scrolls down through numbered notes, pauses, then returns to the top."
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "en": "A made-up Harbor Home page in Zen, with the tabs in a sidebar on the left. The page scrolls down through numbered notes, pauses, then returns to the top."
+    },
+    "alt:google-chrome:app:zen.rev.intro": {
+      "h": "8975e4f1aa53",
+      "en": "Zen puts your tabs in a sidebar and gives each project its own workspace. You can switch from work to home without picking through a row of tiny tabs, but you’ll need Firefox versions of the extensions you rely on."
+    },
+    "alt:google-chrome:app:zen.rev.good[0]": {
+      "h": "5ea761eeff76",
+      "en": "**It gives a crowded tab bar some order.** Give each project a workspace and group the tabs you pin into folders."
+    },
+    "alt:google-chrome:app:zen.rev.good[1]": {
+      "h": "20b8f994decd",
+      "en": "**You can keep the full uBlock Origin.** Zen offers to install it during setup. It’s preselected when available, and you can say no."
+    },
+    "alt:google-chrome:app:zen.rev.good[2]": {
+      "h": "5ad44f5c9c6e",
+      "en": "**You can check a link without losing your place.** Glance opens it over the page you’re on. Close it, or keep it as a tab. Up to four pages can also sit side by side."
+    },
+    "alt:google-chrome:app:zen.rev.bad[0]": {
+      "h": "33df6f3de8a5",
+      "en": "**Check your streaming sites after updating.** Zen says version 1.28b fixed protected video and music that wouldn’t play. We reviewed 1.27.1b and haven’t tested the fix."
+    },
+    "alt:google-chrome:app:zen.rev.bad[1]": {
+      "h": "21f735352c6d",
+      "en": "**There’s no Zen phone app.** You can use Firefox on your phone with the same Mozilla account."
+    },
+    "alt:google-chrome:app:zen.rev.bad[2]": {
+      "h": "89bee1b7cd6e",
+      "en": "**Try your everyday sites first.** One person says interactive sites looked wrong in Zen. Another says it sometimes uses up their memory."
+    },
+    "alt:google-chrome:app:zen.rev.q[0].text": {
+      "h": "ebf48108fc57",
+      "en": "Zen is my favorite browser experience by far, and I've been using the web since Netscape in 1994."
+    },
+    "alt:google-chrome:app:zen.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.q[1].text": {
+      "h": "9dec1045ba05",
+      "en": "I really want to like zen but every so often it eats all my RAM."
+    },
+    "alt:google-chrome:app:zen.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].q": {
+      "h": "0eb0e30561cb",
+      "en": "Can you stay signed in to two Google accounts in Zen?"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].a": {
+      "h": "e6c07ba1dbac",
+      "en": "Yes. Zen’s guide says to put each account in its own container, then assign a container to each workspace. The spaces still share your history and extensions."
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].sources[0]": {
+      "h": "e3894d4d4404",
+      "en": "Zen on workspaces and containers"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].q": {
+      "h": "88767e86c71e",
+      "en": "Can Zen share bookmarks and passwords with your phone?"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].a": {
+      "h": "b638835f6bd0",
+      "en": "Yes, through Firefox. Sign in to the same Mozilla account in Zen and in Firefox on your phone to share bookmarks, passwords and history."
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].sources[0]": {
+      "h": "ae0810ba8b9b",
+      "en": "Mozilla on Firefox Sync"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].q": {
+      "h": "272578751d53",
+      "en": "Where do Zen’s security updates come from?"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].a": {
+      "h": "c9b01d65ffc7",
+      "en": "Zen’s release notes list the security fixes it takes from Firefox. Keep Zen up to date to get those fixes."
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[0]": {
+      "h": "57fe51d8efe8",
+      "en": "Zen’s FAQ on safety"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[1]": {
+      "h": "61f1cb5a313e",
+      "en": "Zen’s release notes"
+    },
+    "alt:google-chrome:app:firefox.intro": {
+      "h": "ce7aec175141",
+      "en": "Firefox is a free open-source browser not built on Chrome’s engine. It uses its own add-ons, not the Chrome Web Store."
+    },
+    "alt:google-chrome:app:firefox.rev.intro": {
+      "h": "0ab55c331ac0",
+      "en": "Firefox is the main alternative that does not share Chrome’s engine. Its extensions come from Mozilla’s own add-on collections, so the move is about finding a Firefox version of what you use."
+    },
+    "alt:google-chrome:app:firefox.rev.good[0]": {
+      "h": "4aa1a7b218d4",
+      "en": "**You can bring your bookmarks, passwords and history.** Mozilla offers an import tool when you switch."
+    },
+    "alt:google-chrome:app:firefox.rev.good[1]": {
+      "h": "7a6f0fd524c6",
+      "en": "**Trackers are blocked before you set anything up.** Mozilla says known trackers are blocked automatically, and ad trackers are blocked with no setup required."
+    },
+    "alt:google-chrome:app:firefox.rev.good[2]": {
+      "h": "84a5dfff4e37",
+      "en": "**Your phone can match your computer.** Firefox has iPhone and Android apps, and Mozilla says tabs, passwords and bookmarks sync across devices."
+    },
+    "alt:google-chrome:app:firefox.rev.bad[0]": {
+      "h": "8db29ef4a950",
+      "en": "**Chrome extensions do not carry over.** Firefox uses its own add-ons, so look for a Firefox version of each extension you rely on."
+    },
+    "alt:google-chrome:app:firefox.rev.bad[1]": {
+      "h": "3c3827938b0b",
+      "en": "**Firefox blocks trackers, but you may still see ads.** Mozilla recommends an extension to block ads."
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].q": {
+      "h": "884463e04029",
+      "en": "How does Firefox sync between devices?"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].a": {
+      "h": "0d47c02aa4fc",
+      "en": "**Sign in to the same Mozilla account on each device.** Firefox Sync encrypts your tabs, history and passwords by default."
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].sources[0]": {
+      "h": "1b5a7f9f6aa4",
+      "en": "Mozilla’s Firefox page"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].q": {
+      "h": "588a2176bc22",
+      "en": "Can Firefox block ads without an add-on?"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].a": {
+      "h": "ae329d67abf5",
+      "en": "**It blocks ad trackers automatically.** Mozilla says Firefox blocks thousands of known trackers and over 2,000 ad trackers with no setup. For the ads themselves, Mozilla points to ad-blocking extensions."
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].sources[0]": {
+      "h": "a5d5cd855742",
+      "en": "Firefox protection features"
+    },
+    "alt:google-chrome:out:firefox.action": {
+      "h": "5976df4254bd",
+      "en": "Visit Firefox"
+    },
+    "alt:google-chrome:compat.heading": {
+      "h": "f539879a4773",
+      "en": "Can you take your bookmarks and passwords with you?"
+    },
+    "alt:google-chrome:compat.body": {
+      "h": "6a6cf975c11d",
+      "en": "**You can save your Google passwords to a file.** Anyone who opens that file can read it, so delete it once you’re done."
+    },
+    "alt:google-chrome:compat.evidence": {
+      "h": "a732a82b4c33",
+      "en": "Google’s steps for exporting passwords"
+    },
+    "alt:google-chrome:compat.table.takeaway": {
+      "h": "b23301611823",
+      "en": "Brave, Zen and Firefox import Chrome bookmarks, so check your extensions and passwords first."
+    },
+    "alt:google-chrome:compat.table.caption": {
+      "h": "4e09510c0641",
+      "en": "These answers come from the makers’ websites and release notes."
+    },
+    "alt:google-chrome:compat.table.col[0]": {
+      "h": "ef02b11f8d9e",
+      "en": "Bookmarks from Chrome"
+    },
+    "alt:google-chrome:compat.table.col[1]": {
+      "h": "dd5caf2a733b",
+      "en": "Tabs and passwords sync"
+    },
+    "alt:google-chrome:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "alt:google-chrome:compat.table.row[0].c[0]": {
+      "h": "3a2d1142e135",
+      "en": "Imports Chrome bookmarks"
+    },
+    "alt:google-chrome:compat.table.row[0].c[1]": {
+      "h": "d942edc35eb7",
+      "en": "With Brave’s own sync"
+    },
+    "alt:google-chrome:compat.table.row[0].c[2]": {
+      "h": "0a3ac300260b",
+      "en": "Extensions come from the same Chrome Web Store. To see your tabs on your phone, you need Brave there too."
+    },
+    "alt:google-chrome:compat.table.row[1].c[0]": {
+      "h": "f4c748768db1",
+      "en": "Imports bookmarks and history"
+    },
+    "alt:google-chrome:compat.table.row[1].c[1]": {
+      "h": "b644ef1eb122",
+      "en": "Passwords, with a Mozilla account. We haven’t confirmed open tabs."
+    },
+    "alt:google-chrome:compat.table.row[1].c[2]": {
+      "h": "987c3b6daf69",
+      "en": "Needs Firefox add-ons instead of Chrome extensions. There’s no Zen phone app. Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account."
+    },
+    "alt:google-chrome:compat.table.row[2].c[0]": {
+      "h": "b7b8cbbd09da",
+      "en": "Imports bookmarks"
+    },
+    "alt:google-chrome:compat.table.row[2].c[1]": {
+      "h": "ef8d440c95cc",
+      "en": "With Firefox sync"
+    },
+    "alt:google-chrome:compat.table.row[2].c[2]": {
+      "h": "dd945792e500",
+      "en": "Uses Firefox add-ons instead of Chrome extensions."
+    },
+    "alt:google-chrome:cred[0].text": {
+      "h": "3d804dca5c21",
+      "en": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:google-chrome:cred[1].text": {
+      "h": "2a3cf956b3d0",
+      "en": "Brave’s Shields panel shows 0 blocked because this is our own test page."
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "en": "Google Chrome is free on computers and phones. Some of its Gemini features need a paid Google AI plan. Checked in December 2026."
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "en": "Best Google Chrome alternatives"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "en": "Google Chrome with five tabs across the top, three of them in a blue Winter trip tab group, showing an invented Larkhollow Journal article with a coastal lighthouse photo"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "0392e07bbe1e",
+      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "7e2b39bc003a",
+      "en": "Three jobs, three rounds each on one rented Mac mini."
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1accdc762480",
+      "en": "December 23, 2026 · We ran these tests on a rented Mac, not on one of our own: a Mac mini with M4, 16 GB and macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 and Zen 1.27.1b opened our own test pages, stored on that Mac, in new signed-out profiles. Each browser used one normal tab. Zen’s window was smaller than the other two, but the part we tested was the same size and fully visible in all three. Right before and after each job, we checked that nothing covered the part of the window we measured. Zen turns on a developer mode by itself for pages stored on the Mac. We turned it off for our test page. A macOS notice was probably on screen while we tested. It was outside all three browser windows. We repeated one round because a software updater was running. We checked all three browsers for running updaters the same way. For Chrome and Brave, we also checked whether the updater’s own log changed. We didn’t have that second check for Zen. We timed these browsers twice. We only use the second run, because in the first one Zen opened the pages in small windows and a tip covered part of the page."
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "en": "The times don’t cover starting a browser, loading websites or switching tabs. One round stopped after Chrome because a software updater was running. We don’t count its time, and we repeated the whole round."
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "en": "See all browser timings"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "en": "Open a manual"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "en": "Search and sort"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "en": "Draw thumbnails"
+    },
+    "cmp:google-chrome:gridIntro": {
+      "h": "08275bddeb5f",
+      "en": "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. What it can’t copy is the Google Account. Zen is a different kind of browser: strong on organizing tabs, but with no phone app. Firefox brings Mozilla’s add-ons and sync, with a different interface."
+    },
+    "cmp:google-chrome:takeaway": {
+      "h": "474a0fd1b874",
+      "en": "Stay with Chrome if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs and you work mainly at a computer. If you stream video in your browser, check your services in version 1.28b or later first."
+    },
+    "cmp:google-chrome:method": {
+      "h": "bbb7fa4a7171",
+      "en": "Last updated December 2026. The feature table covers Google Chrome, Brave, Zen and Firefox. We used the makers’ websites, documentation, release notes and public code, along with independent guides. We checked Zen’s profiles ourselves in Zen 1.27.1b on a Mac. Where we couldn’t find an answer there, we say so.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way."
+    },
+    "cmp:google-chrome:row:chrome-web-store-extensions.note": {
+      "h": "6f17571866a4",
+      "en": "Zen: It uses Firefox add-ons. Firefox: its own add-ons, not the Chrome Web Store."
+    },
+    "cmp:google-chrome:row:google-account-passwords-bookmarks-and-tabs.note": {
+      "h": "8916ba8a621e",
+      "en": "Brave syncs through its own service, and Zen uses a Mozilla account. Firefox: with a Mozilla account instead."
+    },
+    "cmp:google-chrome:row:translate.note": {
+      "h": "b3b652cada9a",
+      "en": "Chrome, Brave, Zen and Firefox translate a whole page without an add-on. Firefox translates on your device."
+    },
+    "cmp:google-chrome:row:import-your-bookmarks.note": {
+      "h": "c9f248a01458",
+      "en": "Firefox imports bookmarks from Chrome with its import wizard."
+    },
+    "cmp:google-chrome:row:profiles.note": {
+      "h": "9e48a8cebe4b",
+      "en": "Chrome keeps bookmarks, history and sign-ins separate. Brave profiles each keep their own bookmarks, history and sign-ins too. We couldn’t confirm how Firefox profiles keep bookmarks, history and sign-ins apart. In Zen, each profile had its own bookmarks and history, and a made-up sign-in on a local page stayed separate in each profile after a restart. We haven’t tested Zen sign-ins on real sites or switched Zen profiles from a menu."
+    },
+    "cmp:google-chrome:row:tab-groups.note": {
+      "h": "7557cabb23c6",
+      "en": "Chrome and Brave call them tab groups. Zen calls them folders and pins the tabs you put in them. Firefox: named, color-coded groups, built in."
+    },
+    "cmp:google-chrome:row:reading-list.note": {
+      "h": "b42092409cf0",
+      "en": "Chrome and Brave have a separate reading list for pages saved to read later. Zen’s manual covers bookmarks only, with no separate reading list. Firefox has no separate reading list: its Pocket service shut down on July 8, 2025, so use bookmarks."
+    },
+    "cmp:google-chrome:row:ads-blocked-from-the-start.note": {
+      "h": "5f1c67b0ff00",
+      "en": "Google Chrome: Only very intrusive ads. Firefox: known trackers are blocked automatically, but the ads themselves need an add-on. Zen preselects uBlock Origin, a free add-on, during setup when it’s available. You can say no."
+    },
+    "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
+      "h": "2d3270403785",
+      "en": "Google says Chrome supports Widevine, the component Netflix uses for protected video. Brave says it asks before installing Widevine. Zen says 1.28b plays protected video. We couldn’t confirm whether Firefox plays protected video, and we haven’t tested playback in any of them."
+    },
+    "cmp:google-chrome:row:private-windows.note": {
+      "h": "dd23d59fb0de",
+      "en": "Brave: with an optional Tor window. Firefox: private windows erase your history and tracking cookies when you close them."
+    },
+    "cmp:google-chrome:row:sync-between-computers.note": {
+      "h": "7bb1679eaa57",
+      "en": "Google Chrome: with a Google Account. Brave: with a private sync code. Zen: with a Mozilla account. Firefox: with a free Mozilla account; synced data is encrypted on Mozilla’s servers."
+    },
+    "cmp:google-chrome:row:vertical-tabs.note": {
+      "h": "6a5da51402ad",
+      "en": "Zen: It’s the only layout. Firefox: in the sidebar."
+    },
+    "cmp:google-chrome:row:two-pages-side-by-side.note": {
+      "h": "b55e363466e9",
+      "en": "Zen: up to four. Firefox: Split View, in Firefox 149 and later."
+    },
+    "cmp:google-chrome:row:the-original-ublock-origin.note": {
+      "h": "b9138f477d56",
+      "en": "Brave: from Brave’s own settings. Zen offers to install the full uBlock Origin during setup. We couldn’t confirm whether the original uBlock Origin is available for Firefox."
+    },
+    "cmp:google-chrome:row:built-in-ai-assistant.note": {
+      "h": "3a73f8347b7c",
+      "en": "Google Chrome: Gemini. Brave: Leo. Zen turns off the chatbot that comes with Firefox. Firefox: choose ChatGPT, Claude, Gemini or another provider in the sidebar, and turn it off in settings."
+    },
+    "cmp:google-chrome:fb[0].love": {
+      "h": "0cb195343ca9",
+      "en": "**People like that sites just work.** One person stays for password sync."
+    },
+    "cmp:google-chrome:fb[0].miss": {
+      "h": "af47186501af",
+      "en": "**Their ad blocker, and a lighter touch on their computer.**"
+    },
+    "cmp:google-chrome:fb[0].q[0].text": {
+      "h": "a49e9fcc2187",
+      "en": "Nowadays I stay because I keep my passwords synced over my Google Account"
+    },
+    "cmp:google-chrome:fb[0].q[0].source": {
+      "h": "26b65dbf458d",
+      "en": "Hacker News, 2019"
+    },
+    "cmp:google-chrome:fb[0].q[1].text": {
+      "h": "0c1e4e62baac",
+      "en": "would heat up my Mac a lot"
+    },
+    "cmp:google-chrome:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "en": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[0].q[2].text": {
+      "h": "4cba74d31537",
+      "en": "switched from chrome to edge so I can continue using ublock origin"
+    },
+    "cmp:google-chrome:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[1].love": {
+      "h": "bb4208e0ae6f",
+      "en": "**Pages without ads, and nothing to set up.**"
+    },
+    "cmp:google-chrome:fb[1].miss": {
+      "h": "4f904624edf9",
+      "en": "**A simpler start.** Some turn off the extras first."
+    },
+    "cmp:google-chrome:fb[1].q[0].text": {
+      "h": "a17f0b91c4e0",
+      "en": "I’ve seen zero ads since using Brave. it’s baked in you don’t even think about it"
+    },
+    "cmp:google-chrome:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[1].text": {
+      "h": "65ffb2954cfa",
+      "en": "happy using brave after disabling most of their own features"
+    },
+    "cmp:google-chrome:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[2].text": {
+      "h": "9b7c9940f2b3",
+      "en": "crypto/wallets/coins/ads"
+    },
+    "cmp:google-chrome:fb[1].q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "en": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[2].love": {
+      "h": "f311c9fbca04",
+      "en": "**The way it separates tabs you keep from tabs you don’t.**"
+    },
+    "cmp:google-chrome:fb[2].miss": {
+      "h": "b842f5672d50",
+      "en": "**People want more speed and memory to spare.** Some find sites slow or unresponsive. Others say Zen uses a lot of RAM."
+    },
+    "cmp:google-chrome:fb[2].q[0].text": {
+      "h": "f7374a2c7852",
+      "en": "a breath of fresh air"
+    },
+    "cmp:google-chrome:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[2].q[1].text": {
+      "h": "2226ce403553",
+      "en": "I really want to like zen but every so often it eats all my RAM"
+    },
+    "cmp:google-chrome:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:trial.summary": {
+      "h": "0392e07bbe1e",
+      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+    },
+    "cmp:google-chrome:trial.method": {
+      "h": "1accdc762480",
+      "en": "December 23, 2026 · We ran these tests on a rented Mac, not on one of our own: a Mac mini with M4, 16 GB and macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 and Zen 1.27.1b opened our own test pages, stored on that Mac, in new signed-out profiles. Each browser used one normal tab. Zen’s window was smaller than the other two, but the part we tested was the same size and fully visible in all three. Right before and after each job, we checked that nothing covered the part of the window we measured. Zen turns on a developer mode by itself for pages stored on the Mac. We turned it off for our test page. A macOS notice was probably on screen while we tested. It was outside all three browser windows. We repeated one round because a software updater was running. We checked all three browsers for running updaters the same way. For Chrome and Brave, we also checked whether the updater’s own log changed. We didn’t have that second check for Zen. We timed these browsers twice. We only use the second run, because in the first one Zen opened the pages in small windows and a tip covered part of the page."
+    },
+    "cmp:google-chrome:qa[0][0]": {
+      "h": "72c3d3e5ab5c",
+      "en": "Can I bring everything with me?"
+    },
+    "cmp:google-chrome:qa[0][1]": {
+      "h": "5e7820b2a0e5",
+      "en": "Brave’s makers say it imports bookmarks from Chrome. Zen’s release notes say it imports Chrome bookmarks and history.\n\nIf you choose Zen, look for a Firefox version of each extension before you decide. **Start with your password manager and any work sign-in tool**, since those are the ones that can stop you.\n\nYou can also save the passwords in your Google Account to a file. In Chrome, open Google Password Manager, then Settings, and choose Download file beside Export Passwords. Anyone who opens that file can read it, so delete it once you’re done.\n\nYour phone is the part people forget. **If you want bookmarks and tabs to match everywhere, use the same browser on both.** Brave’s makers say it syncs with phones. Zen has no phone app, but its makers say it syncs through a free Mozilla account, which Firefox on your phone can use too."
+    },
+    "cmp:google-chrome:qa[0][2]": {
+      "h": "a732a82b4c33",
+      "en": "Google’s steps for exporting passwords"
+    },
+    "cmp:google-chrome:qa[1][0]": {
+      "h": "6a41d0e53ad1",
+      "en": "What do they cost?"
+    },
+    "cmp:google-chrome:qa[1][1]": {
+      "h": "f8513743480a",
+      "en": "All four browsers are free. Brave sells optional extras, including a VPN at $9.99 a month and Brave Origin for $59.99 once (free on Linux). Some Gemini features in Chrome need a paid Google AI plan."
+    },
+    "cmp:google-chrome:qa[1][2]": {
+      "h": "c2bca65324a6",
+      "en": "What Brave Origin costs"
+    },
+    "cmp:google-chrome:qa[2][0]": {
+      "h": "ac3d600c7673",
+      "en": "Will my Chrome extensions work in Brave?"
+    },
+    "cmp:google-chrome:qa[2][1]": {
+      "h": "2298e0c52814",
+      "en": "Yes. Brave installs them from the Chrome Web Store, and says any extension that works in Chrome works there too."
+    },
+    "cmp:google-chrome:qa[2][2]": {
+      "h": "148dd6e284c7",
+      "en": "Brave’s comparison with Chrome"
+    },
+    "cmp:google-chrome:qa[3][0]": {
+      "h": "ebb188668dbc",
+      "en": "Can I still use uBlock Origin?"
+    },
+    "cmp:google-chrome:qa[3][1]": {
+      "h": "c819a1fc10c7",
+      "en": "Not the original in Chrome. Brave offers it in its extension settings. Zen offers to install the full uBlock Origin during setup. Chrome users can install uBlock Origin Lite, which does less."
+    },
+    "cmp:google-chrome:qa[3][2]": {
+      "h": "84c2c546dfb6",
+      "en": "Google’s timeline for older extensions"
+    },
+    "cmp:google-chrome:qa[4][0]": {
+      "h": "6e0ee5d7f708",
+      "en": "What if a site breaks in Brave?"
+    },
+    "cmp:google-chrome:qa[4][1]": {
+      "h": "ecac08a66619",
+      "en": "Click the lion in the address bar and turn Shields off for that site. Turn them back on when you’re done."
+    },
+    "cmp:google-chrome:qa[4][2]": {
+      "h": "a9fd1524e655",
+      "en": "How Brave Shields work"
+    },
+    "cmp:google-chrome:qa[5][0]": {
+      "h": "7973b525d9b6",
+      "en": "Is Brave more private than Chrome?"
+    },
+    "cmp:google-chrome:qa[5][1]": {
+      "h": "f0b4d24f83dc",
+      "en": "By default, yes. Brave says Shields blocks third-party ads and trackers by default and helps prevent fingerprinting. You’re still visible to any site you sign in to."
+    },
+    "cmp:google-chrome:qa[5][2]": {
+      "h": "a9fd1524e655",
+      "en": "How Brave Shields work"
+    },
+    "cmp:google-chrome:qa[6][0]": {
+      "h": "c14183e83482",
+      "en": "Can I use Chrome and Brave together?"
+    },
+    "cmp:google-chrome:qa[6][1]": {
+      "h": "117dfe74c114",
+      "en": "Yes. They keep separate profiles, so trying one doesn’t change the other."
+    },
+    "cmp:google-chrome:qa[6][2]": {
+      "h": "148dd6e284c7",
+      "en": "Brave’s comparison with Chrome"
+    },
+    "cmp:google-chrome:link[0]": {
+      "h": "797a6f7152ac",
+      "en": "Brave's feature list"
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.s": {
+      "h": "c5973820b517",
+      "en": "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers."
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.s": {
+      "h": "c5973820b517",
+      "en": "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers."
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.s": {
+      "h": "c5973820b517",
+      "en": "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers."
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    }
+  }
+}

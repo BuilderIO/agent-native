@@ -1,0 +1,738 @@
+{
+  "kind": "comparison",
+  "slug": "google-photos",
+  "units": {
+    "alt:google-photos:lead": {
+      "h": "b4082ac3d5b8",
+      "en": "**Google Photos is still the easiest way to keep a family’s pictures backed up and searchable.** **Ente Photos** and **Immich** offer the same kind of search with more control: Ente encrypts your library and can store it for you, and Immich keeps everything on a server you look after."
+    },
+    "alt:google-photos:overview": {
+      "h": "9e48470bc3ff",
+      "en": "**Ente is the easier move, because it can host your library for you, with 10 GB free.** Immich always needs your own server and suits big libraries kept by someone comfortable looking after one."
+    },
+    "alt:google-photos:orig.intro": {
+      "h": "08445a376195",
+      "en": "Google's photo library for your phone and the web, with search that can find a picture from a half-remembered detail."
+    },
+    "alt:google-photos:orig.slides[0].alt": {
+      "h": "edff80f58fc6",
+      "en": "The Google Photos home screen on a phone, with memories above recent photos"
+    },
+    "alt:google-photos:orig.slides[1].alt": {
+      "h": "326060a33b96",
+      "en": "The Documents page in Google Photos, with groups for receipts, notes and recipes"
+    },
+    "alt:google-photos:orig.rev.intro": {
+      "h": "61b509383518",
+      "en": "Google Photos asks almost nothing of you: once backup is on, new pictures leave your phone on their own, and **you can search them without sorting a single album.**"
+    },
+    "alt:google-photos:orig.rev.good[0]": {
+      "h": "00d641a6b19f",
+      "en": "**Search is the reason people stay.** Type a place or a subject like “beach” and it finds the picture. Where face groups are available, you can name a face and search for that person."
+    },
+    "alt:google-photos:orig.rev.good[1]": {
+      "h": "3f946885a324",
+      "en": "**Old moments come back on their own.** Open the app and it may show you what you were doing this same week years ago."
+    },
+    "alt:google-photos:orig.rev.good[2]": {
+      "h": "4367a574bcf1",
+      "en": "**Family sharing can run itself.** One parent shares an album that adds pictures of their daughter automatically and sends them to her grandparents’ picture frames."
+    },
+    "alt:google-photos:orig.rev.bad[0]": {
+      "h": "60419a7c44bd",
+      "en": "**Running out of space can stop your email.** Photos share 15 free gigabytes with Gmail and Drive. Fill it and backups stop, and Gmail can too."
+    },
+    "alt:google-photos:orig.rev.bad[1]": {
+      "h": "8fe774b78011",
+      "en": "**Leaving is harder than arriving.** Google Takeout can split your library across several downloads and put comments in separate files, and one person found photos missing."
+    },
+    "alt:google-photos:orig.rev.bad[2]": {
+      "h": "1c7d152788c6",
+      "en": "**Your library hangs on one account.** If you lose access to your Google account, you’ll want a copy of your photos you can open without signing in."
+    },
+    "alt:google-photos:orig.rev.q[0].text": {
+      "h": "eb38345999ad",
+      "en": "…on google photos I can scroll back all the way to 2007 when my digital photo collection started (I uploaded everything I had manually), and it's as if all those photos are local on my device."
+    },
+    "alt:google-photos:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:google-photos:orig.rev.q[1].text": {
+      "h": "8f86588b0442",
+      "en": "I have a Google Photos album (shared with a few close family members) that automatically adds photos of my daughter and syncs them with the Aura frames her grandparents have. We've had this setup for the last two years and it works really well."
+    },
+    "alt:google-photos:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "alt:google-photos:orig.rev.q[2].text": {
+      "h": "1c4974099ff5",
+      "en": "I've been trying to get my photos off Google Photos to backup elsewhere, but takeout misses something like 20%-30% of them."
+    },
+    "alt:google-photos:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:google-photos:orig.rev.q[3].text": {
+      "h": "b54d4819cb22",
+      "en": "I hate how Google Photos seems to no longer have the ability to auto sync to your computer."
+    },
+    "alt:google-photos:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "alt:google-photos:orig.rev.link": {
+      "h": "f7f18d0e812f",
+      "en": "Visit Google Photos"
+    },
+    "alt:google-photos:orig.rev.qa[0].q": {
+      "h": "012ecb8812a4",
+      "en": "If I delete a photo from my phone, is it still in Google Photos?"
+    },
+    "alt:google-photos:orig.rev.qa[0].a": {
+      "h": "f2c6d5c703d1",
+      "en": "To clear space on your phone and keep the pictures in your account, Google recommends “Free up space on this device”. Check that backup has finished first. Deleting a picture in the Google Photos app can remove it from both places."
+    },
+    "alt:google-photos:orig.rev.qa[0].sources[0]": {
+      "h": "a79c369b995f",
+      "en": "Google on deleting photos"
+    },
+    "alt:google-photos:orig.rev.qa[0].sources[1]": {
+      "h": "a42812ac9050",
+      "en": "Google on freeing up space"
+    },
+    "alt:google-photos:orig.rev.qa[1].q": {
+      "h": "5b5bc6d2ffa5",
+      "en": "Will Google delete my photos if I stop paying for storage?"
+    },
+    "alt:google-photos:orig.rev.qa[1].a": {
+      "h": "ed7a5eaecb26",
+      "en": "It depends how much you’ve stored. If you’re over the free 15 GB, new photos stop backing up. Stay over for two years and Google may remove what’s there. It says it’ll warn you at least three months before."
+    },
+    "alt:google-photos:orig.rev.qa[1].sources[0]": {
+      "h": "4bd2d4396d3a",
+      "en": "Google on storage"
+    },
+    "alt:google-photos:orig.rev.qa[2].q": {
+      "h": "19e08f1d67fc",
+      "en": "Can I download everything from Google Photos at once?"
+    },
+    "alt:google-photos:orig.rev.qa[2].a": {
+      "h": "dc6b4cedcce9",
+      "en": "Yes. Select Google Photos in Google Takeout. One person got their whole library back and another reported missing pictures."
+    },
+    "alt:google-photos:orig.rev.qa[2].sources[0]": {
+      "h": "aafc93253ae5",
+      "en": "Google on downloading your data"
+    },
+    "alt:google-photos:orig.rev.qa[2].sources[1]": {
+      "h": "59f844abd57e",
+      "en": "A Hacker News post"
+    },
+    "alt:google-photos:orig.rev.qa[2].sources[2]": {
+      "h": "fb6db672f32b",
+      "en": "Another Hacker News post"
+    },
+    "alt:google-photos:app:ente.intro": {
+      "h": "183de27b4966",
+      "en": "An encrypted photo library with phone backup, face groups and shared albums, hosted by Ente or run on your own server."
+    },
+    "alt:google-photos:app:ente.slides[0].alt": {
+      "h": "fe8a84cb08c2",
+      "en": "The photo library in Ente Photos in a web browser, with 18 photos of animals, landscapes, plants and nebulas sorted by date"
+    },
+    "alt:google-photos:app:ente.slides[1].alt": {
+      "h": "6b1fdbbb19ef",
+      "en": "An open album in Ente Photos in a web browser, with five photos of a fox, an owl, an old bus and two nebulas"
+    },
+    "alt:google-photos:app:ente.rev.intro": {
+      "h": "4a2865827662",
+      "en": "Ente Photos comes closest to Google Photos’ hands-off feel, because **Ente can host your library for you and keep it encrypted.**"
+    },
+    "alt:google-photos:app:ente.rev.good[0]": {
+      "h": "e0d3b961a2e5",
+      "en": "**You can choose which albums to back up.** Ente says it uploads new photos in original quality in the background. On iPhones and some Android phones, those uploads can be inconsistent."
+    },
+    "alt:google-photos:app:ente.rev.good[1]": {
+      "h": "3cbd2b9edf15",
+      "en": "**Search feels like Google’s.** Magic search finds objects, scenes and colors from a description you type, and similar faces are grouped so you can name people. Both start with a setting you turn on in the phone or desktop app."
+    },
+    "alt:google-photos:app:ente.rev.good[2]": {
+      "h": "0dd5ebad6a98",
+      "en": "**Family can add to an album.** People with Ente accounts can contribute their own photos to a shared album as collaborators, and anyone else can view it from a link."
+    },
+    "alt:google-photos:app:ente.rev.bad[0]": {
+      "h": "9c0321c94fee",
+      "en": "**Free space is limited.** The free plan holds 10 GB in total. Past that you pay, or run your own server and drive."
+    },
+    "alt:google-photos:app:ente.rev.bad[1]": {
+      "h": "7f3d90d08afe",
+      "en": "**The web app does less.** Face groups and Magic search run in the phone and desktop apps, not on the hosted web app."
+    },
+    "alt:google-photos:app:ente.rev.bad[2]": {
+      "h": "fafbeeb7b0a1",
+      "en": "**Editing is basic.** You can crop, straighten, adjust light and color, and add drawings, text or stickers, saved as a copy. There’s no tool to blur just part of a photo."
+    },
+    "alt:google-photos:app:ente.rev.qa[0].q": {
+      "h": "a3d9c9338a5f",
+      "en": "Can I share a photo with someone who has no Ente account?"
+    },
+    "alt:google-photos:app:ente.rev.qa[0].a": {
+      "h": "ce0acb3053bd",
+      "en": "Yes. Ente lets you share photos by a link that anyone can open in a browser, with no app and no account. You can also add a password to the link and set an end date, after which the link stops working."
+    },
+    "alt:google-photos:app:ente.rev.qa[0].sources[0]": {
+      "h": "76006d8657c9",
+      "en": "Ente Photos on public links"
+    },
+    "alt:google-photos:app:ente.rev.qa[1].q": {
+      "h": "268e8801a823",
+      "en": "Can I search Ente by description in a web browser?"
+    },
+    "alt:google-photos:app:ente.rev.qa[1].a": {
+      "h": "5b0e27311212",
+      "en": "No. Magic search by description and face groups run in the phone and desktop apps, not in the hosted web app. Both are off until you turn them on in the app’s settings and let them finish going through your photos on the device."
+    },
+    "alt:google-photos:app:ente.rev.qa[1].sources[0]": {
+      "h": "e5cf5f32873f",
+      "en": "Ente Photos on Magic search"
+    },
+    "alt:google-photos:app:ente.rev.qa[1].sources[1]": {
+      "h": "93cfc541735e",
+      "en": "Ente Photos on face recognition"
+    },
+    "alt:google-photos:app:ente.rev.qa[2].q": {
+      "h": "4013f1731009",
+      "en": "Who sees what I search for, or my face groups?"
+    },
+    "alt:google-photos:app:ente.rev.qa[2].a": {
+      "h": "bee077fa3cbb",
+      "en": "Magic search and face recognition run on your device after you turn on the recognition features in the phone or desktop app and let them finish going through your photos on the device. They are not in the web app. Ente’s guides say your photos and search words never leave your device in unencrypted form."
+    },
+    "alt:google-photos:app:ente.rev.qa[2].sources[0]": {
+      "h": "e5cf5f32873f",
+      "en": "Ente Photos on Magic search"
+    },
+    "alt:google-photos:app:ente.rev.qa[2].sources[1]": {
+      "h": "93cfc541735e",
+      "en": "Ente Photos on face recognition"
+    },
+    "alt:google-photos:app:ente.rev.qa[3].q": {
+      "h": "2922150ed87b",
+      "en": "Can I move my Google Photos library into Ente Photos?"
+    },
+    "alt:google-photos:app:ente.rev.qa[3].a": {
+      "h": "ed9b0b088d5f",
+      "en": "Yes, in Ente’s desktop app or on its website, but not in its phone apps. Unzip every part of your Google Takeout download into one folder and keep the subfolders as they are. Ente needs each photo beside the detail file Google made for it."
+    },
+    "alt:google-photos:app:ente.rev.qa[3].sources[0]": {
+      "h": "75445a775127",
+      "en": "Ente Photos on Google Takeout metadata"
+    },
+    "alt:google-photos:app:immich.intro": {
+      "h": "aa4d0245ffb7",
+      "en": "A free photo library you run on your own server, with phone apps, face search and shared albums. This guide covers the full version from immich.app. The Agent-Native version runs on one Intel or AMD Linux computer with Docker. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. We haven’t tried phone backup or shared albums in the Agent-Native version."
+    },
+    "alt:google-photos:app:immich.slides[0].alt": {
+      "h": "1a77d108cf62",
+      "en": "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar"
+    },
+    "alt:google-photos:app:immich.slides[1].alt": {
+      "h": "6824363fc8da",
+      "en": "A Travel highlights album in Immich with lighthouse and desert photos grouped by day"
+    },
+    "alt:google-photos:app:immich.slides[2].alt": {
+      "h": "e9213fdc05d7",
+      "en": "A lighthouse on a wooded headland open in Immich’s photo viewer"
+    },
+    "alt:google-photos:app:immich.rev.intro": {
+      "h": "3864b3c2a07b",
+      "en": "Immich gives you Google Photos’ comforts on a drive you control, but **you become the person who keeps the server running.**"
+    },
+    "alt:google-photos:app:immich.rev.good[0]": {
+      "h": "85ee7f7cece1",
+      "en": "**Finding photos feels familiar.** Immich’s guides describe searching by face or subject and browsing a map. One user keeps Google Photos around just for editing."
+    },
+    "alt:google-photos:app:immich.rev.good[1]": {
+      "h": "d2f5eb1ebbcf",
+      "en": "**You can add storage without a new subscription.** Immich charges no monthly fee for space on your own drives. Budget for the computer, electricity and a second copy of your library."
+    },
+    "alt:google-photos:app:immich.rev.good[2]": {
+      "h": "c17ed9a3cecc",
+      "en": "**Friends can add their photos without joining.** Immich’s sharing guide says you can turn on guest uploads for an album link."
+    },
+    "alt:google-photos:app:immich.rev.bad[0]": {
+      "h": "94ec7d5c7959",
+      "en": "**You look after the software.** Immich recommends Linux, and you install updates yourself after reading the release notes. Several users found updates tricky."
+    },
+    "alt:google-photos:app:immich.rev.bad[1]": {
+      "h": "53160140b46e",
+      "en": "**A failed drive can take your library with it.** Unlike Google Photos, nobody keeps a second copy for you, and Immich recommends backing up the database as well as the photos."
+    },
+    "alt:google-photos:app:immich.rev.bad[2]": {
+      "h": "1bc88a1a095e",
+      "en": "**Sharing outside your home takes setup.** Anyone opening your link needs a way to reach your server, even if they don’t have an Immich account."
+    },
+    "alt:google-photos:app:immich.rev.q[0].text": {
+      "h": "5032ee64c954",
+      "en": "The peace of mind of backing up to my NAS and not having to juggle my 15GB of free storage (or pay Google for more) is amazing."
+    },
+    "alt:google-photos:app:immich.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:google-photos:app:immich.rev.q[1].text": {
+      "h": "4d21181f5ade",
+      "en": "One of the coolest things I've discovered with Immich is you can share an album link with a group of friends and they can all upload and download photos to/from that album without creating an account."
+    },
+    "alt:google-photos:app:immich.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:google-photos:app:immich.rev.q[2].text": {
+      "h": "4ec8e24315bc",
+      "en": "When I first switched to Immich the mobile apps were kind of janky, but they recently improved them and now they're great."
+    },
+    "alt:google-photos:app:immich.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:google-photos:app:immich.rev.q[3].text": {
+      "h": "8f77a922b5d1",
+      "en": "Yeah, sharing is one of the big problems with Immich."
+    },
+    "alt:google-photos:app:immich.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:google-photos:app:immich.rev.q[4].text": {
+      "h": "90791c865f94",
+      "en": "Synology Photos completed the initial sync in a few hours, while Immich took several days."
+    },
+    "alt:google-photos:app:immich.rev.q[4].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:google-photos:app:immich.rev.qa[0].q": {
+      "h": "667d362ac6ef",
+      "en": "Can I move my Google Photos library into Immich?"
+    },
+    "alt:google-photos:app:immich.rev.qa[0].a": {
+      "h": "86f0a77fd67b",
+      "en": "Immich recommends a separate tool called immich-go for Google Takeout downloads. It runs from the command line and can read the extra files Google puts beside the photos."
+    },
+    "alt:google-photos:app:immich.rev.qa[0].sources[0]": {
+      "h": "aeaefd20ea67",
+      "en": "immich-go"
+    },
+    "alt:google-photos:app:immich.rev.qa[1].q": {
+      "h": "1dc294329a3d",
+      "en": "Do I need an expensive computer for Immich?"
+    },
+    "alt:google-photos:app:immich.rev.qa[1].a": {
+      "h": "a42ddfbdb01f",
+      "en": "Immich’s makers recommend 8 GB of memory. They ask for at least 6 GB, though 4 GB can work with features like face recognition turned off. Allow space for a backup, too."
+    },
+    "alt:google-photos:app:immich.rev.qa[1].sources[0]": {
+      "h": "b1ceb1d77bab",
+      "en": "Immich’s requirements"
+    },
+    "alt:google-photos:app:immich.rev.qa[2].q": {
+      "h": "0175aeb87794",
+      "en": "Does the Agent-Native version of Immich back up my phone?"
+    },
+    "alt:google-photos:app:immich.rev.qa[2].a": {
+      "h": "e507d51cc7e3",
+      "en": "We haven’t tried phone backup in the Agent-Native version. It runs on one computer and isn’t set up to accept connections from your phone."
+    },
+    "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
+      "h": "5d96070bf410",
+      "en": "Network settings for the bundled server"
+    },
+    "alt:google-photos:app:immich.rev.qa[2].sources[1]": {
+      "h": "f5abf10f7f5a",
+      "en": "Immich’s phone backup code"
+    },
+    "alt:google-photos:out:ente.action": {
+      "h": "288f27b2f01d",
+      "en": "Visit Ente Photos"
+    },
+    "alt:google-photos:compat.heading": {
+      "h": "d7e160fadc30",
+      "en": "Can you bring your Google Photos library with you?"
+    },
+    "alt:google-photos:compat.body": {
+      "h": "1ee33a929f01",
+      "en": "**Ente is the easier move, since its desktop app or website imports a Takeout download itself.** Immich needs a separate command-line tool, which suits people already comfortable running a server."
+    },
+    "alt:google-photos:compat.evidence": {
+      "h": "589bd0d31ed8",
+      "en": "Immich on importing with immich-go"
+    },
+    "alt:google-photos:compat.table.takeaway": {
+      "h": "2426b2c29278",
+      "en": "Keep the Google copy until dates, captions and albums check out in the new library."
+    },
+    "alt:google-photos:compat.table.caption": {
+      "h": "eb307b0c1bed",
+      "en": "Outcomes follow each maker's import guidance. We did not run a full Takeout import in either app for this guide."
+    },
+    "alt:google-photos:compat.table.col[0]": {
+      "h": "0595bf97573a",
+      "en": "Google Takeout library"
+    },
+    "alt:google-photos:compat.table.col[1]": {
+      "h": "190ae754e263",
+      "en": "Albums and details"
+    },
+    "alt:google-photos:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "alt:google-photos:compat.table.row[0].c[0]": {
+      "h": "7b5b8b7bcd14",
+      "en": "Via immich-go"
+    },
+    "alt:google-photos:compat.table.row[0].c[1]": {
+      "h": "cba5a6f6a482",
+      "en": "Albums live in its database"
+    },
+    "alt:google-photos:compat.table.row[0].c[2]": {
+      "h": "8e35fa871013",
+      "en": "immich-go is a separate community tool that reads the detail files beside your photos. Back up the database with the photos."
+    },
+    "alt:google-photos:compat.table.row[1].c[0]": {
+      "h": "e73e62123f59",
+      "en": "Desktop or website import"
+    },
+    "alt:google-photos:compat.table.row[1].c[1]": {
+      "h": "de87513d464c",
+      "en": "Desktop exports albums as folders"
+    },
+    "alt:google-photos:compat.table.row[1].c[2]": {
+      "h": "86c2bff66b6d",
+      "en": "Each photo needs the detail file Google made for it beside it. The web app can’t export albums."
+    },
+    "alt:google-photos:cred[0].text": {
+      "h": "351cb7e54b99",
+      "en": "Immich photos: Library of Congress"
+    },
+    "orig:google-photos:plans": {
+      "h": "7339c4a85fec",
+      "en": "Google gives you 15 GB free, shared with Gmail and Drive. In the US, 100 GB costs $1.99 a month and 5 TB costs $19.99. Checked December 2026."
+    },
+    "orig:google-photos:guideLink": {
+      "h": "28c8b507fe05",
+      "en": "Compare the free Google Photos alternative"
+    },
+    "orig:google-photos:win.alt": {
+      "h": "edff80f58fc6",
+      "en": "The Google Photos home screen on a phone, with memories above recent photos"
+    },
+    "orig:google-photos:slides[0].alt": {
+      "h": "edff80f58fc6",
+      "en": "The Google Photos home screen on a phone, with memories above recent photos"
+    },
+    "orig:google-photos:slides[1].alt": {
+      "h": "326060a33b96",
+      "en": "The Documents page in Google Photos, with groups for receipts, notes and recipes"
+    },
+    "orig:google-photos:st:immich-share-an-album.heading": {
+      "h": "10c01521622e",
+      "en": "Can relatives add pictures without an account?"
+    },
+    "orig:google-photos:st:immich-share-an-album.body": {
+      "h": "2a656ff65d1a",
+      "en": "Immich’s guide says you can let guests upload through a shared link. **Guest uploads start off, and everyone needs a way to reach your server.** You can give the link a password and an end date. The Agent-Native edition isn’t set up for other devices to connect, so relatives can’t use it that way."
+    },
+    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
+      "h": "0f4e12f4f790",
+      "en": "A shared Immich album with an arrow pointing to the Share button at the top"
+    },
+    "orig:google-photos:st:immich-share-an-album.credit[0]": {
+      "h": "9412e72e0be9",
+      "en": "Immich"
+    },
+    "cmp:google-photos:gridIntro": {
+      "h": "2acb5cd3d2b1",
+      "en": "**Searching for a face or a phrase like “red car” depends on the edition.** Both features are turned off in the Agent-Native version of Immich. Ente Photos offers both in its phone and desktop apps once recognition is enabled, and Google Photos doesn’t offer face grouping in every region."
+    },
+    "cmp:google-photos:takeaway": {
+      "h": "d4b6d0ea3a65",
+      "en": "**Stay with Google Photos if you want to forget about it.** If the family relies on you and you don't want to be the one who fixes things at night, a couple of dollars a month is a fair trade.\n\n**Choose Ente Photos if you want your phone backed up without running a server on day one.** Its hosted plan starts with 10 GB free, and you can move to your own server later. **Choose Immich if you have a lot of photos and you're comfortable with computers.** Large libraries, many videos or a wish to own your memories all point here. Plan for a second copy in another place from day one.\n\n**Use Google Photos alongside one of them for a while.** Let the app you open most make the decision."
+    },
+    "cmp:google-photos:method": {
+      "h": "d6f027bd6f41",
+      "en": "We compared the full version of Immich and Ente Photos with Google Photos using the makers’ guides, public code and plan details. Ente Photos is not offered in Agent-Native, so its full hosted and self-hosted versions count in full where they do the job. For Immich, Get installs a smaller edition that we make. A feature that only the full version has counts as partly. Phone backup and shared albums each get half credit because the bundled server accepts connections only from the same computer. We checked the server settings without uploading photos from a phone or inviting anyone.\n\nThe Google Photos pictures are Google’s own, from its Google Photos page. We cropped the main one. We took both pictures of Ente Photos on December 24, 2026, in its web app, connected to a copy of Ente’s server that we ran ourselves. The photos in them have open licenses.\n\nFor Development, we counted months with a dated release from December 2025 through November 2026. Immich had releases in 9 of those 12 months. Ente Photos desktop releases appeared in 11 of those 12 months.\n\nFor features, a full yes counts as one, partly as half and no as nothing. Google Photos scores 13.5 of 16. Immich scores 9.5 of 16. Ente Photos scores 12.5 of 16.\n\nEach app’s user feedback sources are listed with its reports. A product only gets a grade when we have at least 10 of them in total. We don't turn public bug lists into scores, because people go there to report problems.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.\n\nGoogle Photos is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.\n\nFor the feature list on this page, we confirmed 13 of 16 features in full for Google Photos, five in full and nine in part for Immich, and nine in full and seven in part for Ente Photos."
+    },
+    "cmp:google-photos:row:automatic-phone-backup.note": {
+      "h": "b527b9429e96",
+      "en": "Google Photos and the full version of Immich can back up photos automatically on iPhone and Android once you turn on backup. In Immich, you choose which albums to include. Your phone can’t connect to the copy of Immich that Get installs. Ente Photos backs up selected phone albums in the background in original quality, but Ente says background sync is not currently consistent on iOS and some Android phones, and a large first iPhone backup may need the app kept open."
+    },
+    "cmp:google-photos:row:timeline.note": {
+      "h": "20fe233009e4",
+      "en": "Immich groups photos by month and day in date order, and its scrubber jumps to a month or year. In Google Photos, search for the date the picture was taken. A scan may have the date it was scanned instead. In Ente Photos, type a date, month or year in the search bar."
+    },
+    "cmp:google-photos:row:search-by-what-s-in-the-photo.note": {
+      "h": "34a9f367a850",
+      "en": "Type “beach” or “red car” in Google Photos or in Ente Photos. The Agent-Native version of Immich has this turned off, so you need the full version. Typing works in Ente Photos Magic search in the phone and desktop apps, once you turn on its recognition features in Settings and let them finish going through your photos. It is not in the web app."
+    },
+    "cmp:google-photos:row:group-photos-by-face.note": {
+      "h": "92c0f32776a5",
+      "en": "Google doesn’t offer this in every region. The Agent-Native version of Immich has this turned off, so you need the full version. Ente Photos groups similar faces in its phone and desktop apps once you turn on its recognition features and let them finish going through your photos, then lets you name each person. It is not in the web app."
+    },
+    "cmp:google-photos:row:albums-that-several-people-add-to.note": {
+      "h": "220ca3f8aab5",
+      "en": "In the full version of Immich, people you invite as editors can add photos. You can also let guests upload through a link. The copy that Get installs doesn’t accept connections from other devices. Ente Photos lets collaborators add photos to a shared album, and a public link can allow adding photos too."
+    },
+    "cmp:google-photos:row:editing.note": {
+      "h": "208053046959",
+      "en": "Google has light, color and object-removal tools. Immich can crop, rotate and flip. Ente Photos crops, straightens, rotates, flips, filters, adjusts light and color and adds drawings, text or stickers, and saves the edit as a copy. It has no tool to blur part of a photo."
+    },
+    "cmp:google-photos:row:share-an-album-with-someone-who-has-no-account.note": {
+      "h": "37fce099c476",
+      "en": "Immich can protect a link with a password and an end date, but anyone opening the link must be able to reach your server. We haven’t tried this in the Agent-Native version of Immich. Ente Photos public links open in a browser without an Ente account, with an optional password and end date."
+    },
+    "cmp:google-photos:row:memories-from-past-years.note": {
+      "h": "f7955ed01f29",
+      "en": "Google Photos and Immich bring back photos from earlier years. Ente Photos shows collections from past years on the same date."
+    },
+    "cmp:google-photos:row:map-of-where-photos-were-taken.note": {
+      "h": "a1effe5d3dd9",
+      "en": "Google’s map is in the phone app, not on the website. The Agent-Native version of Immich has its map turned off, so you need the full version. Ente Photos shows photos with location data on a map in its phone, desktop and web apps."
+    },
+    "cmp:google-photos:row:share-automatically-with-a-partner.note": {
+      "h": "b4d3a30a9fd6",
+      "en": "Google lets you limit sharing to certain people, or to photos from a certain date on. Immich shares the whole library. We haven’t tried this in the Agent-Native version of Immich. Ente Photos can share your albums with a family plan member in its phone apps and share new albums automatically. We found no start-date choice for sharing."
+    },
+    "cmp:google-photos:row:question-in-own-words.note": {
+      "h": "e624f8c57075",
+      "en": "Google’s Ask Photos answers full questions on phones, where it’s available. Immich needs a short description instead. Ente Photos can search by a description you type, such as a red car, in its phone and desktop apps once you turn on its on-device recognition. It does not answer questions the way Ask Photos does."
+    },
+    "cmp:google-photos:row:locked-folder.note": {
+      "h": "e2537fc1745e",
+      "en": "Google opens it with your phone’s lock or your password. Immich uses a PIN. Ente Photos hides photos and albums behind a face or fingerprint check or a passcode on mobile, or your Ente password on the web."
+    },
+    "cmp:google-photos:row:photos-stay-on-your-own-drive.note": {
+      "h": "3a9a06bf5c92",
+      "en": "Immich keeps your originals unchanged, but gives the files random names unless you turn on its Storage Template. Ente Photos keeps originals on your own server only if you self-host."
+    },
+    "cmp:google-photos:row:no-monthly-storage-limit.note": {
+      "h": "61f8a79bbbbd",
+      "en": "With Immich, the limit is the size of your drive. Self-hosted Ente Photos has no subscription limit beyond your own drive. Hosted plans are sold in fixed sizes."
+    },
+    "cmp:google-photos:row:easy-to-take-everything-with-you.note": {
+      "h": "25767073a058",
+      "en": "Google sends zip files, with extras such as comments in separate files. Immich’s originals are already on your drive, but albums and people’s names stay in its database. Ente Photos exports whole albums as folders from its desktop app, with photo details in separate files. The web app cannot export."
+    },
+    "cmp:google-photos:row:works-without-looking-after-a-server.note": {
+      "h": "d4794714b5ec",
+      "en": "With Immich, you or someone you trust installs updates and makes backups. Ente Photos also runs as a hosted service with 10 GB free, so you can skip looking after a server. Self-hosting is the other choice."
+    },
+    "cmp:google-photos:fb[0].love": {
+      "h": "494f60eec7eb",
+      "en": "**Finding old photos and sharing with family.** One parent’s album adds pictures of their daughter automatically."
+    },
+    "cmp:google-photos:fb[0].miss": {
+      "h": "29cfff7044f7",
+      "en": "**A clean way out.** Large libraries leave as piles of zip files, sometimes with photos missing."
+    },
+    "cmp:google-photos:fb[0].q[0].text": {
+      "h": "37177798052b",
+      "en": "I have a Google Photos album (shared with a few close family members) that automatically adds photos of my daughter and syncs them with the Aura frames her grandparents have."
+    },
+    "cmp:google-photos:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "cmp:google-photos:fb[0].q[1].text": {
+      "h": "649b447d7238",
+      "en": "on google photos I can scroll back all the way to 2007 when my digital photo collection started"
+    },
+    "cmp:google-photos:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:google-photos:fb[0].q[2].text": {
+      "h": "1c4974099ff5",
+      "en": "I've been trying to get my photos off Google Photos to backup elsewhere, but takeout misses something like 20%-30% of them."
+    },
+    "cmp:google-photos:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:google-photos:fb[1].love": {
+      "h": "47c01d74203d",
+      "en": "**Owning their files without losing the comforts of Google Photos.** One user says the phone apps have improved."
+    },
+    "cmp:google-photos:fb[1].miss": {
+      "h": "f67fe739a601",
+      "en": "**Sharing with friends took some know-how for one person.** Several found updates tricky, and some were wary of upgrading again."
+    },
+    "cmp:google-photos:fb[1].q[0].text": {
+      "h": "ec9fb30b3f9b",
+      "en": "I still keep the Google Photos app around for it's editing features but other than that, the Immich app does everything I need."
+    },
+    "cmp:google-photos:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:google-photos:fb[1].q[1].text": {
+      "h": "4ec8e24315bc",
+      "en": "When I first switched to Immich the mobile apps were kind of janky, but they recently improved them and now they're great."
+    },
+    "cmp:google-photos:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:google-photos:fb[1].q[2].text": {
+      "h": "f6584e73ecb6",
+      "en": "sharing is one of the big problems with Immich."
+    },
+    "cmp:google-photos:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:google-photos:qa[0][0]": {
+      "h": "3e569e738b4e",
+      "en": "Is Immich really free?"
+    },
+    "cmp:google-photos:qa[0][1]": {
+      "h": "280443ed4d16",
+      "en": "Yes. Every feature works without paying. You supply the computer, the drives and the electricity."
+    },
+    "cmp:google-photos:qa[0][2]": {
+      "h": "5d8676d8b9c9",
+      "en": "What Immich costs"
+    },
+    "cmp:google-photos:qa[1][0]": {
+      "h": "64028e5874a9",
+      "en": "Can I use Immich on my iPhone and my partner's Android?"
+    },
+    "cmp:google-photos:qa[1][1]": {
+      "h": "146310dcab8e",
+      "en": "Yes, with the full version on a server both phones can reach. The version Get installs accepts connections only from the same computer."
+    },
+    "cmp:google-photos:qa[1][2]": {
+      "h": "f5abf10f7f5a",
+      "en": "Immich’s phone backup code"
+    },
+    "cmp:google-photos:qa[2][0]": {
+      "h": "fddadbb3fbdb",
+      "en": "What happens if my Immich computer dies?"
+    },
+    "cmp:google-photos:qa[2][1]": {
+      "h": "93cf3e28f982",
+      "en": "You lose anything that exists only there. Keep one copy on another drive and one away from home, and back up Immich's database along with the photos."
+    },
+    "cmp:google-photos:qa[2][2]": {
+      "h": "ed7095d2d3dd",
+      "en": "Backing up Immich"
+    },
+    "cmp:google-photos:qa[3][0]": {
+      "h": "adf54f4808b0",
+      "en": "Does Immich work when I'm out of the house?"
+    },
+    "cmp:google-photos:qa[3][1]": {
+      "h": "05f64c96d59c",
+      "en": "Yes, once you've set up a safe way in. If your server is only available on your home network, new photos can wait until you reconnect. A private connection such as Tailscale lets you reach it while you’re away."
+    },
+    "cmp:google-photos:qa[3][2]": {
+      "h": "0be77e0d3a5c",
+      "en": "Reaching Immich away from home"
+    },
+    "cmp:google-photos:qa[4][0]": {
+      "h": "d77fef578b7c",
+      "en": "Can I run Immich on my Mac?"
+    },
+    "cmp:google-photos:qa[4][1]": {
+      "h": "543ed098f4fd",
+      "en": "You can try it there. Immich’s makers recommend Linux and offer limited help with Macs. Your server needs to be running when someone wants to reach it."
+    },
+    "cmp:google-photos:qa[4][2]": {
+      "h": "ec0739761dd6",
+      "en": "Immich's requirements"
+    },
+    "cmp:google-photos:qa[5][0]": {
+      "h": "1975bb44e8e7",
+      "en": "Do I need my own server for Ente Photos?"
+    },
+    "cmp:google-photos:qa[5][1]": {
+      "h": "b0eecdb62db6",
+      "en": "No. Ente Photos runs as a hosted service with 10 GB free, and bigger plans are paid. You can also run the same server on your own computer for free."
+    },
+    "cmp:google-photos:qa[5][2]": {
+      "h": "8d97611f93e8",
+      "en": "Ente Photos storage plans"
+    },
+    "cmp:google-photos:qa[6][0]": {
+      "h": "5c73a598a92a",
+      "en": "Will Ente Photos back up a new phone for me?"
+    },
+    "cmp:google-photos:qa[6][1]": {
+      "h": "6e88c4d5e530",
+      "en": "Day to day, yes, once backup is on: new photos in selected albums upload in the background in original quality. Ente says background sync is not currently consistent on iOS and some Android phones, and a large first iPhone backup may need the app kept open in Backup mode."
+    },
+    "cmp:google-photos:qa[6][2]": {
+      "h": "c3e9019665a4",
+      "en": "Ente Photos on backup"
+    },
+    "gr:alternatives/google-photos:Google Photos:Compatibility.s": {
+      "h": "8b14a03eeb66",
+      "en": "We haven’t checked whether Google Photos keeps dates and captions when exported photos are added back."
+    },
+    "gr:alternatives/google-photos:Google Photos:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/google-photos:Google Photos:Development.s": {
+      "h": "d9a62324b4c7",
+      "en": "Mobile release dates don’t tell us when Google Photos changed on the web, and we couldn’t verify a complete web history."
+    },
+    "gr:alternatives/google-photos:Google Photos:Development.st": {
+      "h": "5f1009f86533",
+      "en": "No public record"
+    },
+    "gr:alternatives/google-photos:Google Photos:Performance.s": {
+      "h": "0ebb75d23793",
+      "en": "We haven’t timed these two because we don’t have the same photo library set up in both."
+    },
+    "gr:alternatives/google-photos:Google Photos:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/google-photos:Immich:Compatibility.s": {
+      "h": "ceeb718f9fb5",
+      "en": "We couldn’t set up an isolated Immich library for the Google Photos import test."
+    },
+    "gr:alternatives/google-photos:Immich:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/google-photos:Immich:Performance.s": {
+      "h": "0ebb75d23793",
+      "en": "We haven’t timed these two because we don’t have the same photo library set up in both."
+    },
+    "gr:alternatives/google-photos:Immich:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/google-photos:Ente Photos:Compatibility.s": {
+      "h": "0ba97ad02c8c",
+      "en": "We saw thumbnails in Ente Photos, but the test library was removed before we could check each full-size picture."
+    },
+    "gr:alternatives/google-photos:Ente Photos:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/google-photos:Ente Photos:Performance.s": {
+      "h": "c5427337f2f6",
+      "en": "We haven’t timed Ente Photos, because we don’t have the same photo library set up in both apps."
+    },
+    "gr:alternatives/google-photos:Ente Photos:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    }
+  }
+}

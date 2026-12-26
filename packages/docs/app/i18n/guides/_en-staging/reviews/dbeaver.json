@@ -1,0 +1,542 @@
+{
+  "kind": "review",
+  "id": "dbeaver",
+  "units": {
+    "rev:dbeaver:title": {
+      "h": "f904bd4ea88a",
+      "en": "DBeaver review: Can it replace DataGrip or TablePlus?"
+    },
+    "rev:dbeaver:desc": {
+      "h": "1d4d89ebaefd",
+      "en": "DBeaver Community is a free SQL editor that keeps several databases in one window. It draws links between tables and previews edits as SQL before they run. Renaming a column across queries needs care, and charts of query results are a paid extra."
+    },
+    "rev:dbeaver:edition": {
+      "h": "4e0600d6f6c9",
+      "en": "Tested December 2026 · DBeaver Community 26.3.1 · On a Mac, with PostgreSQL"
+    },
+    "rev:dbeaver:intro": {
+      "h": "9b15c151d8ba",
+      "en": "DBeaver Community has room for two tables and the query that joins them. That’s one tab more than free TablePlus allows. If you’re switching from DataGrip, what happens when you need to rename a column across several queries?"
+    },
+    "rev:dbeaver:v.intro": {
+      "h": "4c2de97f79e0",
+      "en": "**Explore a PostgreSQL database, edit a row and read a query plan without leaving the app.** DBeaver Community does all three for free. The harder choice comes if you often change a database’s structure or turn query results into charts."
+    },
+    "rev:dbeaver:v.good[0]": {
+      "h": "07918c6c7162",
+      "en": "**You can keep related tables open.** Check both sides of a join while you work on the query in a third tab. Free TablePlus stops at two tabs."
+    },
+    "rev:dbeaver:v.good[1]": {
+      "h": "0e755735458d",
+      "en": "**You can find your way around a new database.** DBeaver draws a line between related tables. On PostgreSQL you can also see the steps the database plans to take when it runs your query."
+    },
+    "rev:dbeaver:v.good[2]": {
+      "h": "73965435af4b",
+      "en": "**You can catch a mistake before you save.** In the SQL preview, SET shows the new value and WHERE identifies the row. You can check both before the change reaches the database."
+    },
+    "rev:dbeaver:v.bad[0]": {
+      "h": "bce333bebbb5",
+      "en": "**The screen is busy.** Toolbars surround both the SQL editor and the results. If you like the space TablePlus leaves for your query, try hiding the buttons you rarely use."
+    },
+    "rev:dbeaver:v.bad[1]": {
+      "h": "7fc033bc4362",
+      "en": "**Some familiar tools cost extra.** DBeaver lists charts of query results and MongoDB support in Lite, at $113 a year. Comparing the rows in two whole tables takes Enterprise, at $255 a year, or Ultimate."
+    },
+    "rev:dbeaver:v.bad[2]": {
+      "h": "e75aff11cf34",
+      "en": "**Renaming a column takes more care.** JetBrains shows how DataGrip lists the queries a rename would affect. We couldn’t find an equivalent in DBeaver, so check your saved SQL for the old name."
+    },
+    "rev:dbeaver:choice": {
+      "h": "b969bf86b8b2",
+      "en": "A free, open-source DataGrip and TablePlus alternative for Mac, Windows and Linux"
+    },
+    "rev:dbeaver:reason": {
+      "h": "e9f6cacf8610",
+      "en": "DBeaver draws the links between tables and lets you check an edit before you save it. The window is busier than TablePlus, and DataGrip offers more help with changes across queries."
+    },
+    "rev:dbeaver:win.alt": {
+      "h": "9c2f70b2998c",
+      "en": "A query ranking airline routes by revenue in DBeaver, with its results below."
+    },
+    "rev:dbeaver:slides[0].alt": {
+      "h": "9f1e4d3c35be",
+      "en": "Nine tables of an airline database in DBeaver, with lines between the linked ones."
+    },
+    "rev:dbeaver:slides[1].alt": {
+      "h": "619bbab5e782",
+      "en": "A window in DBeaver showing the SQL that will change one flight to Delayed."
+    },
+    "rev:dbeaver:slides[2].alt": {
+      "h": "303db7330aa7",
+      "en": "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back."
+    },
+    "rev:dbeaver:slides[2].clip.alt": {
+      "h": "303db7330aa7",
+      "en": "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back."
+    },
+    "rev:dbeaver:headline": {
+      "h": "d25c9b5c21a3",
+      "en": "How does DBeaver feel next to DataGrip and TablePlus?"
+    },
+    "rev:dbeaver:body": {
+      "h": "c3ed689f37d3",
+      "en": "**You can keep your query and its results in view together.** DBeaver gives each its own controls, so the window feels busier than TablePlus."
+    },
+    "rev:dbeaver:result": {
+      "h": "ad3262a6a76f",
+      "en": "The diagram is a good place to start with a database you don’t know. Follow the line between two tables and you can see which columns to use in a join."
+    },
+    "rev:dbeaver:snag": {
+      "h": "016f65c5228b",
+      "en": "If you usually turn the result into a chart, TablePlus puts that option beside the grid. DBeaver reserves charts of query results for its paid editions."
+    },
+    "rev:dbeaver:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:dbeaver:tradeoff": {
+      "h": "e5a96e7430bb",
+      "en": "**Look closely at what you need to compare.** DBeaver’s guide says Community can show where two schemas differ. Generating a script to make them match or checking whether the tables hold the same rows requires Enterprise or Ultimate. JetBrains documents both tools in DataGrip."
+    },
+    "rev:dbeaver:takeaway": {
+      "h": "6310a5f6dfd3",
+      "en": "**Switch to DBeaver Community** if you need more than two tabs for everyday queries and edits, or want a free way to explore databases at work.\n\n**Keep DataGrip** if you often rename columns across queries or compare whole tables. It’s free for non-commercial use.\n\n**Keep TablePlus** if you like its simpler layout or often turn query results into charts."
+    },
+    "rev:dbeaver:feedback": {
+      "h": "d141e59bd007",
+      "en": "This review covers DBeaver Community for Mac. We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite. The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News."
+    },
+    "rev:dbeaver:perf": {
+      "h": "d92dfbd07c60",
+      "en": "On PostgreSQL, DBeaver saved about 16 seconds exporting two million rows to CSV. DataGrip saved about 19 seconds loading 50,000 rows for browsing."
+    },
+    "rev:dbeaver:method[0][0]": {
+      "h": "4a2958369d36",
+      "en": "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community."
+    },
+    "rev:dbeaver:compat.heading": {
+      "h": "066b96f71f90",
+      "en": "Can you bring your DataGrip or TablePlus setup to DBeaver?"
+    },
+    "rev:dbeaver:compat.body": {
+      "h": "869babd4c5b0",
+      "en": "DBeaver’s guide says it can import a DataGrip project from its project folder."
+    },
+    "rev:dbeaver:compat.evidence": {
+      "h": "e5783224508d",
+      "en": "How DBeaver imports connections"
+    },
+    "rev:dbeaver:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:dbeaver:compat.table.takeaway": {
+      "h": "131e030bb62d",
+      "en": "Your data stays in the database, so DBeaver can run alongside your current app until the connections are set up."
+    },
+    "rev:dbeaver:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:dbeaver:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:dbeaver:compat.table.row[0].c[0]": {
+      "h": "e872bdd3db14",
+      "en": "Listed in DBeaver’s import guide"
+    },
+    "rev:dbeaver:compat.table.row[0].c[1]": {
+      "h": "6450af89c13c",
+      "en": "The guide covers connections. You’ll need to supply passwords and SSH keys separately. We haven’t tried the import."
+    },
+    "rev:dbeaver:compat.table.row[1].c[0]": {
+      "h": "7623b3d1fa6b",
+      "en": "Not on the import list"
+    },
+    "rev:dbeaver:compat.table.row[1].c[1]": {
+      "h": "ad7154e5d23e",
+      "en": "Plan to set up those connections again in DBeaver."
+    },
+    "rev:dbeaver:compat.table.row[2].c[0]": {
+      "h": "3c906fe83e60",
+      "en": "No affected-queries list found"
+    },
+    "rev:dbeaver:compat.table.row[2].c[1]": {
+      "h": "1384bc6f2223",
+      "en": "Search your saved SQL for the old name yourself."
+    },
+    "rev:dbeaver:qa[0][0]": {
+      "h": "554cbe80a9a0",
+      "en": "Is DBeaver really free for work?"
+    },
+    "rev:dbeaver:qa[0][1]": {
+      "h": "02a3d3693d15",
+      "en": "**Yes. DBeaver Community is free and open source, including for commercial use.** The paid editions add tools such as charts of query results. You can keep using Community without a subscription."
+    },
+    "rev:dbeaver:qa[0][2]": {
+      "h": "ec8678a81bf0",
+      "en": "DBeaver’s editions and prices"
+    },
+    "rev:dbeaver:qa[1][0]": {
+      "h": "a83676d0cdd8",
+      "en": "Can I use DBeaver with MongoDB or Redis?"
+    },
+    "rev:dbeaver:qa[1][1]": {
+      "h": "27edf9a17c2b",
+      "en": "**DBeaver lists both in Lite and higher editions.** If you use MongoDB in DataGrip or either database in TablePlus, allow for a paid DBeaver license before switching."
+    },
+    "rev:dbeaver:qa[1][2]": {
+      "h": "a7dd111f914d",
+      "en": "DBeaver’s editions"
+    },
+    "rev:dbeaver:qa[2][0]": {
+      "h": "b5b809fb9854",
+      "en": "Is DBeaver good for SQLite and DuckDB files?"
+    },
+    "rev:dbeaver:qa[2][1]": {
+      "h": "9533b81912b2",
+      "en": "**DBeaver Community opens both.** One user describes connecting to DuckDB to join CSV and Excel files with SQL. For SQLite, one user reports having to refresh the connection to see changes."
+    },
+    "rev:dbeaver:qa[2][2]": {
+      "h": "c5e90b0c1539",
+      "en": "A user’s experience with SQLite"
+    },
+    "rev:dbeaver:qa[3][0]": {
+      "h": "5eba7380abbc",
+      "en": "Can I make DBeaver less cluttered?"
+    },
+    "rev:dbeaver:qa[3][1]": {
+      "h": "58646df7eba5",
+      "en": "**Yes. You can hide toolbar buttons you don’t use.** DBeaver’s guide shows where to find Customize Perspective in the Window menu."
+    },
+    "rev:dbeaver:qa[3][2]": {
+      "h": "ad872c01678b",
+      "en": "Customizing DBeaver’s toolbar"
+    },
+    "rev:dbeaver:qa[4][0]": {
+      "h": "eb7095dd905b",
+      "en": "Can DBeaver write SQL for me?"
+    },
+    "rev:dbeaver:qa[4][1]": {
+      "h": "30431ff06d67",
+      "en": "**Yes, if you connect an AI service or a local model.** DBeaver’s guide lists OpenAI, GitHub Copilot and Ollama as options for turning a question into SQL."
+    },
+    "rev:dbeaver:qa[4][2]": {
+      "h": "73c89f0891d6",
+      "en": "DBeaver’s AI chat"
+    },
+    "rev:dbeaver:qa[5][0]": {
+      "h": "388afddf8d3c",
+      "en": "What can mods add to DBeaver?"
+    },
+    "rev:dbeaver:qa[5][1]": {
+      "h": "6aa6cc5ba1ab",
+      "en": "**Compare results shows what changed between two open results.** It checks only the rows already loaded. Choose a column with unique values and no nulls in either result. Copy Mermaid turns selected tables and their links into a diagram you can paste into a README."
+    },
+    "rev:dbeaver:qa[5][2]": {
+      "h": "1347c93b2abc",
+      "en": "Mods for DBeaver"
+    },
+    "rev:dbeaver:rep:fb[0].love": {
+      "h": "af9cc54a3a75",
+      "en": "**DataGrip gets praise for its SQL suggestions.**"
+    },
+    "rev:dbeaver:rep:fb[0].miss": {
+      "h": "1b79e35003dc",
+      "en": "**One user compares starting DataGrip to cranking an old car.**"
+    },
+    "rev:dbeaver:rep:fb[0].q[0].text": {
+      "h": "737f51d6d168",
+      "en": "Switched from DBeaver to DataGrip and I couldn't be happier."
+    },
+    "rev:dbeaver:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:dbeaver:rep:fb[0].q[1].text": {
+      "h": "b7618a3cdc4e",
+      "en": "But I absolutely hate opening DataGrip it feels like you're trying to start a crank car from the 40's."
+    },
+    "rev:dbeaver:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:dbeaver:rep:fb[1].love": {
+      "h": "a6ad2c77df0f",
+      "en": "**One user praises TablePlus for its design and how fast it feels.**"
+    },
+    "rev:dbeaver:rep:fb[1].miss": {
+      "h": "d37013cccf48",
+      "en": "**One user finds the free version’s tab limit annoying.**"
+    },
+    "rev:dbeaver:rep:fb[1].q[0].text": {
+      "h": "65a167ec0b46",
+      "en": "I've been using TablePlus for some years now and really like it. Well designed and fast."
+    },
+    "rev:dbeaver:rep:fb[1].q[0].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "rev:dbeaver:rep:fb[1].q[1].text": {
+      "h": "a9de117e1683",
+      "en": "the free version has annoying limitations (how many tabs you can open at the same time) but it’s more than enough if you’re just getting started."
+    },
+    "rev:dbeaver:rep:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "rev:dbeaver:rep:fb[2].love": {
+      "h": "4d1735fab123",
+      "en": "**One user likes being able to connect to different databases in DBeaver.**"
+    },
+    "rev:dbeaver:rep:fb[2].miss": {
+      "h": "d35b8c57071e",
+      "en": "**DBeaver can feel cluttered.** People complain about popups and too many clicks."
+    },
+    "rev:dbeaver:rep:fb[2].q[0].text": {
+      "h": "f1c0bc1c6401",
+      "en": "Datagrip was and probably still is very powerful with top intellisense. Now I'm using DBeaver and it's very solid."
+    },
+    "rev:dbeaver:rep:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "rev:dbeaver:rep:fb[2].q[1].text": {
+      "h": "8c40f6518eb9",
+      "en": "DBeaver is somewhat clunky, yes, but for me that's a minor downside since it acts as a Swiss army knife, regardless of what DB I'm trying to access."
+    },
+    "rev:dbeaver:rep:fb[2].q[1].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "rev:dbeaver:rep:fb[2].q[2].text": {
+      "h": "7a5c9de539f1",
+      "en": "It takes a million clicks to do basic things"
+    },
+    "rev:dbeaver:rep:fb[2].q[2].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "rev:dbeaver:rep:fb[2].q[3].text": {
+      "h": "227c20f09665",
+      "en": "Absolutely cannot stop all the frustrating popups."
+    },
+    "rev:dbeaver:rep:fb[2].q[3].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "rev:dbeaver:st:everyday-query.heading": {
+      "h": "12aaa773da4a",
+      "en": "Can DBeaver handle everyday queries?"
+    },
+    "rev:dbeaver:st:everyday-query.body": {
+      "h": "23ea51d8dc59",
+      "en": "Yes. **You can read the results without leaving the SQL editor**, and DBeaver’s guide explains how to get suggestions for table and column names as you type. **Showing 50,000 rows can pause the app.** After we raised the row limit from its usual 200, DBeaver paused for about 20 seconds with PostgreSQL and about eight with SQLite, then recovered on its own. Raise the limit only as far as you need."
+    },
+    "rev:dbeaver:st:everyday-query.img[0].alt": {
+      "h": "ea0e567894db",
+      "en": "Airline routes ranked by revenue in DBeaver."
+    },
+    "rev:dbeaver:st:everyday-query.img[1].alt": {
+      "h": "a7516eeb28f1",
+      "en": "The same routes ranked by revenue in DataGrip."
+    },
+    "rev:dbeaver:st:everyday-query.img[2].alt": {
+      "h": "26e67a69308b",
+      "en": "The same routes ranked by revenue in TablePlus."
+    },
+    "rev:dbeaver:st:everyday-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "en": "Postgres Professional"
+    },
+    "rev:dbeaver:st:everyday-query.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:dbeaver:st:everyday-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "en": "MIT"
+    },
+    "rev:dbeaver:st:everyday-query.credit[3]": {
+      "h": "83c109bee29f",
+      "en": ". Single runs, not a comparison."
+    },
+    "rev:dbeaver:st:fixing-data.heading": {
+      "h": "888e7d893508",
+      "en": "Can DBeaver stop me breaking live data?"
+    },
+    "rev:dbeaver:st:fixing-data.body": {
+      "h": "64d27bd47c74",
+      "en": "It helps a lot, once you tell it which database is live. A changed cell waits until you save, and you can read the SQL first. **DBeaver’s guide says the Production setting marks the connection in red and asks you to confirm changes.** One person who works this way says, “I sorta stopped making unrecoverable mistakes.” Check the connection type before you edit live data. DataGrip and TablePlus also hold table edits until you submit them."
+    },
+    "rev:dbeaver:st:fixing-data.img[0].alt": {
+      "h": "6221ed6a6099",
+      "en": "A flight changed to Delayed in DBeaver, not saved yet."
+    },
+    "rev:dbeaver:st:fixing-data.img[1].alt": {
+      "h": "ab7b7385d9a0",
+      "en": "The SQL for the same change in DBeaver, before it runs."
+    },
+    "rev:dbeaver:st:fixing-data.img[2].alt": {
+      "h": "867a73d6c44b",
+      "en": "A flight changed to Delayed in DataGrip, not submitted yet."
+    },
+    "rev:dbeaver:st:fixing-data.img[3].alt": {
+      "h": "03f4abb8164f",
+      "en": "A flight changed to Delayed in TablePlus, not committed yet."
+    },
+    "rev:dbeaver:st:fixing-data.credit[0]": {
+      "h": "8fd614114cb6",
+      "en": "The quote is from "
+    },
+    "rev:dbeaver:st:fixing-data.credit[1]": {
+      "h": "392b53c9669d",
+      "en": "a comment on Hacker News"
+    },
+    "rev:dbeaver:st:fixing-data.credit[2]": {
+      "h": "a641ebf185e0",
+      "en": ". The Production and Development settings are in "
+    },
+    "rev:dbeaver:st:fixing-data.credit[3]": {
+      "h": "316c78f67dd0",
+      "en": "DBeaver’s guide to connection types"
+    },
+    "rev:dbeaver:st:fixing-data.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "en": ". "
+    },
+    "rev:dbeaver:st:fixing-data.credit[5]": {
+      "h": "a1e0bccdacd7",
+      "en": "The airline is the Airlines demo database by "
+    },
+    "rev:dbeaver:st:fixing-data.credit[6]": {
+      "h": "e1f83fe3a8d2",
+      "en": "Postgres Professional"
+    },
+    "rev:dbeaver:st:fixing-data.credit[7]": {
+      "h": "f435a0332168",
+      "en": ", used under the MIT license. Its passengers are invented."
+    },
+    "rev:dbeaver:st:database-diagram.heading": {
+      "h": "9366763f3502",
+      "en": "Can DBeaver show how my tables connect?"
+    },
+    "rev:dbeaver:st:database-diagram.body": {
+      "h": "36ab3b75524e",
+      "en": "Yes. **Follow the lines to see which columns connect two tables.** That saves guesswork when you write a join. DataGrip and TablePlus draw those links too."
+    },
+    "rev:dbeaver:st:database-diagram.img[0].alt": {
+      "h": "0b1014596609",
+      "en": "The airline’s tables and their links in DBeaver."
+    },
+    "rev:dbeaver:st:database-diagram.img[1].alt": {
+      "h": "ee6dc3cf36b9",
+      "en": "The airline’s tables and their links in DataGrip."
+    },
+    "rev:dbeaver:st:database-diagram.img[2].alt": {
+      "h": "70d135a62082",
+      "en": "A TablePlus diagram with lines connecting the airline’s tables."
+    },
+    "rev:dbeaver:st:database-diagram.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "en": "Postgres Professional"
+    },
+    "rev:dbeaver:st:database-diagram.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:dbeaver:st:database-diagram.credit[2]": {
+      "h": "e5dcffe836b6",
+      "en": "MIT"
+    },
+    "rev:dbeaver:st:slow-query.heading": {
+      "h": "187dfcb437f4",
+      "en": "Can DBeaver tell me why a query is slow?"
+    },
+    "rev:dbeaver:st:slow-query.body": {
+      "h": "18032fb78739",
+      "en": "It can show you where to look. DBeaver displays the plan PostgreSQL intends to use, but **the costs beside the steps are estimates.** DataGrip shows a similar tree. A visual query plan is still an open request in TablePlus. DBeaver’s guide says SQL Server and ClickHouse plans require a paid edition."
+    },
+    "rev:dbeaver:st:slow-query.img[0].alt": {
+      "h": "b16871462549",
+      "en": "The steps of a query and their costs in DBeaver."
+    },
+    "rev:dbeaver:st:slow-query.img[1].alt": {
+      "h": "5d3e4473bb48",
+      "en": "The steps of another query and their costs in DataGrip."
+    },
+    "rev:dbeaver:st:slow-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "en": "Postgres Professional"
+    },
+    "rev:dbeaver:st:slow-query.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:dbeaver:st:slow-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "en": "MIT"
+    },
+    "rev:dbeaver:st:slow-query.credit[3]": {
+      "h": "9a15cf4e0b78",
+      "en": ". Two different queries, so don’t compare the numbers."
+    },
+    "hl:dbeaver[0].text": {
+      "h": "9bcf86b83e30",
+      "en": "With a duckdb session in dbeaver, I can literally select, project, and join the files on disk as if they were tables. It saves so much time and fuss"
+    },
+    "hl:dbeaver[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:dbeaver[1].text": {
+      "h": "2175fe278c1e",
+      "en": "DBeaver can show a relationship diagram between tables. It's the main reason I've used it at all."
+    },
+    "hl:dbeaver[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:dbeaver[2].text": {
+      "h": "6bad4233cc9c",
+      "en": "It has every feature you can think of, and pretty well organized to."
+    },
+    "hl:dbeaver[2].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "hl:dbeaver[3].text": {
+      "h": "ec525f810602",
+      "en": "…simply getting to the data makes me drill 3-4 levels deep in a tree and it's quite annoying…"
+    },
+    "hl:dbeaver[3].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "hl:dbeaver[4].text": {
+      "h": "f11b7d214504",
+      "en": "I used DBeaver for a few years until I got tired of giving 50% of my machine's resources to it, then switched to TablePlus and have been quite happy."
+    },
+    "hl:dbeaver[4].source": {
+      "h": "e8a31ec03d5c",
+      "en": "Hacker News, 2021"
+    },
+    "gr:reviews/dbeaver:DBeaver:Compatibility.s": {
+      "h": "fa8ef19e4319",
+      "en": "Both connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across."
+    },
+    "gr:reviews/dbeaver:DBeaver:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/dbeaver:DataGrip:Compatibility.s": {
+      "h": "fa8ef19e4319",
+      "en": "Both connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across."
+    },
+    "gr:reviews/dbeaver:DataGrip:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    }
+  }
+}

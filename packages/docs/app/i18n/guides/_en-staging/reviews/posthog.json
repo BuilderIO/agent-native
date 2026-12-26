@@ -1,0 +1,438 @@
+{
+  "kind": "review",
+  "id": "posthog",
+  "units": {
+    "rev:posthog:title": {
+      "h": "33e334bf3442",
+      "en": "PostHog review: Can it replace Amplitude?"
+    },
+    "rev:posthog:desc": {
+      "h": "4702869fd8d3",
+      "en": "PostHog helps engineers trace a drop in signups from a chart to a recorded visit and assign an error to a teammate."
+    },
+    "rev:posthog:edition": {
+      "h": "5c8213bc34a7",
+      "en": "Reviewed December 2026 · PostHog Cloud · Documentation and user reports"
+    },
+    "rev:posthog:v.intro": {
+      "h": "3e684a3b0e9c",
+      "en": "**PostHog is a good fit if the people who watch your signup numbers also fix the signup form.** Both PostHog and Amplitude let you go from a funnel to a recording. PostHog also groups errors into issues your team can assign. If you’re moving from Amplitude, budget time to rebuild your dashboards."
+    },
+    "rev:posthog:v.good[0]": {
+      "h": "9fc986502a5a",
+      "en": "**You can assign an error to an engineer.** Both services let you jump from a funnel to session recordings, and PostHog also groups errors into assignable issues."
+    },
+    "rev:posthog:v.good[1]": {
+      "h": "5f719260bdbd",
+      "en": "**You can start without a card.** Collection stops at the free limit with no card on file, preventing surprise bills (though new events are dropped until the allowance renews)."
+    },
+    "rev:posthog:v.good[2]": {
+      "h": "eb321e996ff6",
+      "en": "**Most of the code is MIT licensed.** You can self-host PostHog if data must stay on your servers, though several enterprise features are excluded."
+    },
+    "rev:posthog:v.bad[0]": {
+      "h": "fd75c4d63ccc",
+      "en": "**A simple dashboard comes with a long menu.** Charts share space with surveys, feature flags and error tracking. If you only need a visitor count, that can be a lot to learn."
+    },
+    "rev:posthog:v.bad[1]": {
+      "h": "cbe4021d110f",
+      "en": "**Hosting it yourself makes you the administrator.** You install it, keep it updated and fix it when it breaks, because PostHog doesn’t offer paid support for your own copy. Some features are missing too, such as grouping your numbers by customer company. PostHog recommends its hosted service for most companies and says your own copy is unlikely to cope with more than a few hundred thousand events without a lot of extra work."
+    },
+    "rev:posthog:v.bad[2]": {
+      "h": "fd637012182e",
+      "en": "**Moving your history takes more than a free account.** PostHog requires a paid plan to import Amplitude events, even though the import itself is free. You’ll need to rebuild saved charts and dashboards."
+    },
+    "rev:posthog:choice": {
+      "h": "116a38119d08",
+      "en": "A mostly open source Amplitude alternative for engineering teams"
+    },
+    "rev:posthog:reason": {
+      "h": "ba8d94436685",
+      "en": "PostHog puts recordings, errors and feature flags beside your charts. If you move from Amplitude, plan time to rebuild the dashboards your team uses."
+    },
+    "rev:posthog:headline": {
+      "h": "30084cdfbc10",
+      "en": "Will PostHog feel like home after Amplitude?"
+    },
+    "rev:posthog:body": {
+      "h": "bc8007c202d5",
+      "en": "**The charts will look familiar to Amplitude users.** The harder part is finding them among PostHog’s tools for recordings, errors and feature flags."
+    },
+    "rev:posthog:result": {
+      "h": "a4952b6aa9aa",
+      "en": "If signups fall after a release, start with the funnel. Find the step where people left, then watch a recording to see what happened just before they gave up."
+    },
+    "rev:posthog:snag": {
+      "h": "2656fcace932",
+      "en": "One user who had recommended PostHog for its simplicity later found it easier to ask Claude to make changes than to find the controls. Ask a teammate who uses Amplitude every day to try rebuilding one chart in PostHog."
+    },
+    "rev:posthog:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:posthog:tradeoff": {
+      "h": "07e1f4d3fa73",
+      "en": "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus. PostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see."
+    },
+    "rev:posthog:takeaway": {
+      "h": "e3862a948f7a",
+      "en": "**Choose PostHog if engineers investigate problems in your signup flow.** They can check recordings, assign errors and try a fix with a feature flag. Before switching, estimate the bill using the share of events tied to identified people.\n\n**Stay with Amplitude if the team already relies on its dashboards** and the free plan covers your needs. You can record more visits for free, and you won’t have to rebuild those charts."
+    },
+    "rev:posthog:feedback": {
+      "h": "5490af30f0f3",
+      "en": "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. Amplitude published the funnel and checkout illustrations. User feedback excludes bug trackers. Last updated December 2026."
+    },
+    "rev:posthog:compat.heading": {
+      "h": "8626329c97a6",
+      "en": "Can you bring your Amplitude history to PostHog?"
+    },
+    "rev:posthog:compat.body": {
+      "h": "cc7ee3a8e90d",
+      "en": "Run both services side by side before you compare totals. PostHog’s guide says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ."
+    },
+    "rev:posthog:compat.evidence": {
+      "h": "68c27a499f3a",
+      "en": "PostHog’s guide to moving from Amplitude"
+    },
+    "rev:posthog:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:posthog:compat.table.takeaway": {
+      "h": "6bd7c6828549",
+      "en": "You’ll need a paid PostHog plan to bring over past events. Even then, you’ll have to rebuild charts, dashboards and saved groups."
+    },
+    "rev:posthog:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:posthog:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:posthog:compat.table.row[0].c[0]": {
+      "h": "490298feb177",
+      "en": "Paid plan required"
+    },
+    "rev:posthog:compat.table.row[0].c[1]": {
+      "h": "14b4187fe8c0",
+      "en": "PostHog’s migration guide says the import itself is free and covers up to a year at a time. Large projects may need a manual export."
+    },
+    "rev:posthog:compat.table.row[1].c[0]": {
+      "h": "5a57ad10221b",
+      "en": "Must rebuild"
+    },
+    "rev:posthog:compat.table.row[1].c[1]": {
+      "h": "89b513c64386",
+      "en": "You’ll need to build these again in PostHog."
+    },
+    "rev:posthog:story:funnels.heading": {
+      "h": "09548661eaee",
+      "en": "Can PostHog show me where people give up?"
+    },
+    "rev:posthog:story:funnels.body": {
+      "h": "b98f962205aa",
+      "en": "**Yes, and you can go from the drop-off to a recording of what happened.** PostHog links a funnel, such as product view to cart to checkout, to session recordings of the people who left. That saves an engineer from guessing which page to look at.\n\n**Don’t expect your numbers to match Amplitude’s at first.** PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts on Saturday drops out of a chart ending Friday. Check the date range before anyone reports a fall in signups."
+    },
+    "rev:posthog:story:funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "en": "Amplitude’s illustration of a conversion funnel from a welcome page to an upgrade."
+    },
+    "rev:posthog:story:session-replay.heading": {
+      "h": "c283cfc4df55",
+      "en": "Can PostHog show me what went wrong?"
+    },
+    "rev:posthog:story:session-replay.body": {
+      "h": "61edd6455ee5",
+      "en": "**Yes, but check what it records before you turn it on for customers.** A recording plays beside a timed list of events, so you can see what someone did just before an error.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear. Try it on a test page with made-up data first."
+    },
+    "rev:posthog:story:session-replay.img[0].alt": {
+      "h": "302749f4e56e",
+      "en": "Amplitude’s illustration of a recorded checkout beside a timed list of events."
+    },
+    "rev:posthog:story:experiments.heading": {
+      "h": "ef58d47ad43e",
+      "en": "Can PostHog test a change before everyone gets it?"
+    },
+    "rev:posthog:story:experiments.b[0].t[0]": {
+      "h": "a13302be1542",
+      "en": "**Yes, and PostHog’s free plan is the easier place to start.** A feature flag shows a change to just some visitors, and "
+    },
+    "rev:posthog:story:experiments.b[0].t[1]": {
+      "h": "15f6fbedb8f8",
+      "en": "PostHog’s experiment guide"
+    },
+    "rev:posthog:story:experiments.b[0].t[2]": {
+      "h": "4f9994adbffa",
+      "en": " shows how to compare results. PostHog’s free allowance covers a million flag requests a month."
+    },
+    "rev:posthog:story:experiments.b[1].t[0]": {
+      "h": "d0c26d07ccb0",
+      "en": "Amplitude lists one active experiment at a time on Free and Plus. Its guide to experiment results and its "
+    },
+    "rev:posthog:story:experiments.b[1].t[1]": {
+      "h": "154baa9f9bc7",
+      "en": "pricing page"
+    },
+    "rev:posthog:story:experiments.b[1].t[2]": {
+      "h": "a96572c6846b",
+      "en": " offer the results chart only on Growth and Enterprise. Check which results you’ll see before you move a test."
+    },
+    "rev:posthog:qa[0][0]": {
+      "h": "659c9e3bff82",
+      "en": "What happens when I pass PostHog’s free limit?"
+    },
+    "rev:posthog:qa[0][1]": {
+      "h": "2c226056310a",
+      "en": "**Without a card, PostHog stops collecting and you aren’t charged.** With a card, you pay for extra usage. Set a billing limit for each product that allows one. PostHog says you can’t cap the cost of keeping logs longer. Anything over your limit is lost for good once a short grace period ends."
+    },
+    "rev:posthog:qa[0][2]": {
+      "h": "8ef98396f473",
+      "en": "PostHog’s billing limits"
+    },
+    "rev:posthog:qa[1][0]": {
+      "h": "9446c62b5a2d",
+      "en": "Will PostHog cost less than Amplitude?"
+    },
+    "rev:posthog:qa[1][1]": {
+      "h": "08cfeb47c583",
+      "en": "**Check how many events are tied to a person.** At 5 million events a month, PostHog’s published rates work out to about $153 if all are anonymous or $560 if all are identified. Server events count as identified by default. Amplitude lists $281 per month for the same volume, or $225 a month billed yearly."
+    },
+    "rev:posthog:qa[1][2]": {
+      "h": "3c4c5396b77a",
+      "en": "PostHog’s event rates"
+    },
+    "rev:posthog:qa[2][0]": {
+      "h": "7056ca2c020f",
+      "en": "How long does PostHog keep my data?"
+    },
+    "rev:posthog:qa[2][1]": {
+      "h": "9e1a21eefffd",
+      "en": "**A year of events and up to 30 days of recordings on the free plan.** Paying as you go raises that to two years and up to 90 days. Amplitude’s free plan also gives you a year of data and a month of recordings, but saves only 10 charts. Its Plus plan has no chart limit."
+    },
+    "rev:posthog:qa[2][2]": {
+      "h": "6597005dd802",
+      "en": "PostHog’s prices and limits"
+    },
+    "rev:posthog:qa[3][0]": {
+      "h": "f8fe53b56397",
+      "en": "Is all of PostHog open source?"
+    },
+    "rev:posthog:qa[3][1]": {
+      "h": "e7fd22ceb02e",
+      "en": "**Most of it is.** PostHog publishes its core under the MIT license. The enterprise features in its ee folder have a separate, proprietary license."
+    },
+    "rev:posthog:qa[3][2]": {
+      "h": "eb998a5284de",
+      "en": "PostHog’s license"
+    },
+    "rev:posthog:qa[4][0]": {
+      "h": "aedd68068b23",
+      "en": "Should I host PostHog myself?"
+    },
+    "rev:posthog:qa[4][1]": {
+      "h": "43a9d027dbcf",
+      "en": "**Only if you can look after the installation.** PostHog recommends its hosted service for most companies and says growing past a few hundred thousand events takes a lot of extra work. Its self-hosted version leaves out features such as group analytics and dashboard subscriptions."
+    },
+    "rev:posthog:qa[4][2]": {
+      "h": "dda42f9a554d",
+      "en": "What to know before hosting PostHog"
+    },
+    "rev:posthog:qa[5][0]": {
+      "h": "32919c2d7460",
+      "en": "Can PostHog’s AI answer questions about my data?"
+    },
+    "rev:posthog:qa[5][1]": {
+      "h": "962134cb05fa",
+      "en": "**Yes, on PostHog Cloud** once an administrator enables PostHog AI. It builds charts, writes SQL and finds recordings from plain-English questions, with 500 free credits a month and 1¢ per extra credit. It isn’t available in the self-hosted edition. Amplitude includes AI agents on every plan, including Free."
+    },
+    "rev:posthog:qa[5][2]": {
+      "h": "919f89cc46e5",
+      "en": "What PostHog AI can do"
+    },
+    "rev:posthog:qa[6][0]": {
+      "h": "4987f1590ac6",
+      "en": "Does PostHog train AI on my data?"
+    },
+    "rev:posthog:qa[6][1]": {
+      "h": "78a3668f28d9",
+      "en": "**On its US servers it can, unless you opt out.** An administrator can turn that off in the organization’s settings. It’s off by default on the EU servers. PostHog says it makes that data anonymous first and doesn’t let other companies train on it. Its AI features do pass your data to Anthropic, OpenAI and Google, and an administrator can turn them off. Amplitude says it doesn’t use your data to train generative AI or models shared between customers."
+    },
+    "rev:posthog:qa[6][2]": {
+      "h": "024931c345f1",
+      "en": "PostHog on training AI models"
+    },
+    "rev:posthog:qa[7][0]": {
+      "h": "8108df49add0",
+      "en": "Do I need a PostHog account to use the Agent-Native version?"
+    },
+    "rev:posthog:qa[7][1]": {
+      "h": "ac5a1eb9e61b",
+      "en": "**Yes, a PostHog Cloud account.** On a dashboard, the Pin baseline mod lets you compare loaded number tiles with their values when you pinned them. Changing dates or leaving the dashboard clears the comparison."
+    },
+    "rev:posthog:qa[7][2]": {
+      "h": "e1659c21c01a",
+      "en": "PostHog in Apps & Mods"
+    },
+    "rev:posthog:rep:fb[0].love": {
+      "h": "dc100fcf3fb3",
+      "en": "One company got **the whole team using Amplitude**, from engineers to designers. Another user liked the generous free plan."
+    },
+    "rev:posthog:rep:fb[0].miss": {
+      "h": "fd3ba4e0c4f5",
+      "en": "One person found the **jump in price** steep. Another spent days trying to make a useful chart."
+    },
+    "rev:posthog:rep:fb[0].q[0].text": {
+      "h": "604cdff3bf02",
+      "en": "Amplitude has been the only analytics product that we've gotten the whole team using (operators, engineers, designers, product)."
+    },
+    "rev:posthog:rep:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "en": "Hacker News, 2021"
+    },
+    "rev:posthog:rep:fb[0].q[1].text": {
+      "h": "e379e1686a06",
+      "en": "The only negative I have found is their pricing which is free up to quite a generous level to be honest but then it suddenly becomes really expensive."
+    },
+    "rev:posthog:rep:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "rev:posthog:rep:fb[0].q[2].text": {
+      "h": "1df8de8e4d12",
+      "en": "Literally spent days on Amplitude trying to get out a useful chart instead of working on my product"
+    },
+    "rev:posthog:rep:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "en": "Hacker News, 2021"
+    },
+    "rev:posthog:rep:fb[1].love": {
+      "h": "7d66d288fc23",
+      "en": "One startup relies on **the free plan**. Another user liked PostHog’s AI despite usually disliking AI additions to other products."
+    },
+    "rev:posthog:rep:fb[1].miss": {
+      "h": "bde89502ea6d",
+      "en": "One person struggled to **find the tools they needed**. Another switched to PostHog Cloud after trouble running it on their own servers."
+    },
+    "rev:posthog:rep:fb[1].q[0].text": {
+      "h": "8d3f75dd3325",
+      "en": "We use it at a startup I'm involved in (~5k MAU) and we have never paid a penny which I am constantly surprised by since it's such a backbone for us."
+    },
+    "rev:posthog:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:posthog:rep:fb[1].q[1].text": {
+      "h": "624b9928ba01",
+      "en": "I'm normally not a fan of AI being shoved into products but I love it in PostHog."
+    },
+    "rev:posthog:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:posthog:rep:fb[1].q[2].text": {
+      "h": "8fac8d08a509",
+      "en": "Last time I used PH, I found myself not finding the things I needed so ended up connecting the mcp and asking claude to change things for me."
+    },
+    "rev:posthog:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:posthog:rep:fb[1].q[3].text": {
+      "h": "cb63fdf0cc48",
+      "en": "My experience with self-hosted solution (Posthog) was really bad and we had to switch to their cloud-based option."
+    },
+    "rev:posthog:rep:fb[1].q[3].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "rev:posthog:note:behavioral-cohorts": {
+      "h": "6037a0223dde",
+      "en": "Amplitude leaves saved behavioral cohorts out of its free plan. Plus includes 20."
+    },
+    "rev:posthog:note:error-tracking": {
+      "h": "7345e9c30be6",
+      "en": "Amplitude shows errors inside a recording and lets you chart them. PostHog also groups them into issues you can assign and resolve."
+    },
+    "rev:posthog:note:source-code": {
+      "h": "47cc073dbfe0",
+      "en": "Most of PostHog is MIT licensed. Its enterprise features have a separate, proprietary license."
+    },
+    "rev:posthog:note:self-hosting": {
+      "h": "2dc3c87e31fe",
+      "en": "PostHog offers no paid support for your own copy, and leaves out features such as group analytics and dashboard subscriptions."
+    },
+    "hl:posthog[0].text": {
+      "h": "aeebf4557278",
+      "en": "I can ask it a product question, ask it to slice and dice data, etc and it does a really good job of sifting through my events, doing analysis, building dashboards, etc."
+    },
+    "hl:posthog[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:posthog[1].text": {
+      "h": "cbb274e2300d",
+      "en": "I love PostHog (and using in almost all of our web assets/products) but it is overkill for most usage, especially small and personal projects/websites/apps."
+    },
+    "hl:posthog[1].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "hl:posthog[2].text": {
+      "h": "89c8e9fab6af",
+      "en": "Like the simplest queries can take a dozen seconds or so. Also, I seem to be losing a lot of screen recording for non-bot like traffic."
+    },
+    "hl:posthog[2].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "hl:posthog[3].text": {
+      "h": "888eb63e97ea",
+      "en": "I recently had to turn off posthog on my app, it was collecting so much information that wasn't needed that it was making my app unusably slow."
+    },
+    "hl:posthog[3].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "gr:reviews/posthog:Amplitude:Compatibility.s": {
+      "h": "88915e9462cc",
+      "en": "We haven’t tested how well past events, charts and settings move between these tools."
+    },
+    "gr:reviews/posthog:Amplitude:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/posthog:Amplitude:Performance.s": {
+      "h": "7f80c4798cba",
+      "en": "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog."
+    },
+    "gr:reviews/posthog:Amplitude:Performance.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:reviews/posthog:Amplitude:User feedback.s": {
+      "h": "addbaad9f29b",
+      "en": "We couldn’t verify the 10 firsthand opinions about Amplitude needed for a user feedback grade."
+    },
+    "gr:reviews/posthog:Amplitude:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    },
+    "gr:reviews/posthog:PostHog:Compatibility.s": {
+      "h": "88915e9462cc",
+      "en": "We haven’t tested how well past events, charts and settings move between these tools."
+    },
+    "gr:reviews/posthog:PostHog:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/posthog:PostHog:Performance.s": {
+      "h": "7f80c4798cba",
+      "en": "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog."
+    },
+    "gr:reviews/posthog:PostHog:Performance.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    }
+  }
+}

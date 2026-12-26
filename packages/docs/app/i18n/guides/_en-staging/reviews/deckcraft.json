@@ -1,0 +1,454 @@
+{
+  "kind": "review",
+  "id": "deckcraft",
+  "units": {
+    "rev:deckcraft:title": {
+      "h": "803db76ddbc5",
+      "en": "DeckCraft review: Can it replace PowerPoint in 2027?"
+    },
+    "rev:deckcraft:desc": {
+      "h": "04cc0bda0961",
+      "en": "DeckCraft is a free, open-source editor for talks you write yourself, with tabs, thumbnails and speaker notes where PowerPoint puts them. Video in a talk and complex animations need rehearsal, and the web edition can’t use fonts installed on your computer."
+    },
+    "rev:deckcraft:edition": {
+      "h": "f3b0e4b2d611",
+      "en": "DeckCraft 0.20.0 for Mac, tested in December 2026. Get installs the web edition."
+    },
+    "rev:deckcraft:v.intro": {
+      "h": "4fdda6c05d11",
+      "en": "**DeckCraft for Mac suits a talk you write and present yourself.** If a colleague sends you slides to update, the biggest risk may be a chart that still looks finished. DeckCraft’s own tests show that editing it can remove the Excel workbook behind it."
+    },
+    "rev:deckcraft:v.good[0]": {
+      "h": "75872dd19e03",
+      "en": "**Everyday edits take little searching.** In the Mac app, you can edit headings in place and rearrange slides in the sorter."
+    },
+    "rev:deckcraft:v.good[1]": {
+      "h": "2cfc522709f8",
+      "en": "**Your speaking notes are in reach.** They sit just below the slide as you write, so you can move a long explanation off the screen."
+    },
+    "rev:deckcraft:v.good[2]": {
+      "h": "32add595bd5f",
+      "en": "**There’s nothing to sign up for.** You don’t need an account or a subscription, there’s no built-in AI assistant, and the desktop app works offline on Mac, Windows and Linux."
+    },
+    "rev:deckcraft:v.bad[0]": {
+      "h": "3812b63c52fe",
+      "en": "**Check which fonts you need.** Get installs the web edition, which can’t use fonts installed on your computer. For a company typeface, use the desktop app with that font installed."
+    },
+    "rev:deckcraft:v.bad[1]": {
+      "h": "6c7871e41c76",
+      "en": "**Presenting is where surprises happen.** People have reported a crash as the show starts on a MacBook Pro with a Touch Bar, a video that didn’t start and private notes showing in a shared screen. DeckCraft’s documentation rules out WMV video and lists 64 animation effects."
+    },
+    "rev:deckcraft:v.bad[2]": {
+      "h": "252e6cb76583",
+      "en": "**You have to remember to save.** DeckCraft can recover work after a crash, but it doesn’t save as you go."
+    },
+    "rev:deckcraft:choice": {
+      "h": "bd88493990fb",
+      "en": "A free, open-source PowerPoint alternative"
+    },
+    "rev:deckcraft:reason": {
+      "h": "5f857641f884",
+      "en": "DeckCraft for Mac puts the tabs and speaker notes where PowerPoint users expect them. **Check your fonts first.** The web edition can’t use fonts installed on your computer."
+    },
+    "rev:deckcraft:win.alt": {
+      "h": "f24d973fbb98",
+      "en": "A travel slideshow in DeckCraft, with slide thumbnails on the left and the title slide open in the middle"
+    },
+    "rev:deckcraft:slides[0].alt": {
+      "h": "c2d15887bf5c",
+      "en": "DeckCraft sorter arranging invented ferry slides into a new order."
+    },
+    "rev:deckcraft:slides[0].clip.alt": {
+      "h": "c2d15887bf5c",
+      "en": "DeckCraft sorter arranging invented ferry slides into a new order."
+    },
+    "rev:deckcraft:slides[1].alt": {
+      "h": "4ffa4094d973",
+      "en": "The NASA cover slide in DeckCraft."
+    },
+    "rev:deckcraft:headline": {
+      "h": "7c9489c58624",
+      "en": "What is DeckCraft like if you know PowerPoint?"
+    },
+    "rev:deckcraft:body": {
+      "h": "ad962d806f76",
+      "en": "**You can work on the whole talk or one slide at a time.** In DeckCraft for Mac, use the slide sorter to put the argument in order, then click a heading on a slide to rewrite it."
+    },
+    "rev:deckcraft:result": {
+      "h": "4de137bf3d89",
+      "en": "When you’re cutting a talk for time, you can hide a slide without deleting it. Keep the longer explanation in the notes below the slide."
+    },
+    "rev:deckcraft:snag": {
+      "h": "39824da3da93",
+      "en": "Rehearse in the edition you’ll present from. In DeckCraft’s web edition, only 12 of 19 decks looked right on the slides we checked. All 19 kept our edit when we reopened them in PowerPoint."
+    },
+    "rev:deckcraft:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:deckcraft:tradeoff": {
+      "h": "94952387edb4",
+      "en": "DeckCraft for Mac has slide layouts, tables, charts and comments. **Rehearse any slide that builds up one step at a time.** DeckCraft’s documentation lists only some of PowerPoint’s animation effects."
+    },
+    "rev:deckcraft:takeaway": {
+      "h": "d0e5f19804b5",
+      "en": "**Choose DeckCraft if you write your own talks** and can rehearse on the computer you’ll use. For a company typeface, use the desktop app with the font installed.\n\n**Keep PowerPoint for video, complex animations or charts a colleague needs to update.** A rehearsal can tell you whether the video plays. It won’t tell you whether the spreadsheet behind a chart is still there."
+    },
+    "rev:deckcraft:feedback": {
+      "h": "e6627c3c88ed",
+      "en": "Most of DeckCraft’s user reports come from its issue tracker, where people go when something breaks. The GitHub issue quotes shown here are not included in the user-report count."
+    },
+    "rev:deckcraft:method[0][0]": {
+      "h": "1f178504ca86",
+      "en": "PowerPoint is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
+    },
+    "rev:deckcraft:method[1][0]": {
+      "h": "89b8ea548bc2",
+      "en": "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. Google’s comparison with PowerPoint confirms that people can edit a deck together on SharePoint or OneDrive. We didn’t try that ourselves."
+    },
+    "rev:deckcraft:method[2][0]": {
+      "h": "d122444353f7",
+      "en": "Homebrew lists a new version of PowerPoint for Mac in each of the 12 months we checked."
+    },
+    "rev:deckcraft:method[3][0]": {
+      "h": "56024dd3216f",
+      "en": "DeckCraft’s web edition passed all three steps with 12 of 19 published PowerPoint files: 12 looked right in DeckCraft, all 19 opened in PowerPoint with our edit in place, and 18 copies looked right in PowerPoint."
+    },
+    "rev:deckcraft:method[4][0]": {
+      "h": "205a8c521444",
+      "en": "Two AI models each judged pictures of five slides in each deck, not every slide. Where they disagreed, a third model decided. Two of the seven failing decks each failed only because of one picture that was decided 2 to 1. We’d planned 20 decks, but too few passed our checks for picture rights and private details. The web edition replaced some installed fonts, such as Arial, and its Rescan Installed Fonts button loaded nothing in our test. A different font alone didn’t count as a fault, and we couldn’t tell whether fonts caused any of the failures."
+    },
+    "rev:deckcraft:compat.heading": {
+      "h": "6930125afdf6",
+      "en": "What should I check before sending a deck back?"
+    },
+    "rev:deckcraft:compat.evidence": {
+      "h": "23ca45dc6421",
+      "en": "DeckCraft’s tests for embedded workbooks"
+    },
+    "rev:deckcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:deckcraft:compat.table.takeaway": {
+      "h": "bdac0fb27183",
+      "en": "Before you send the deck back, make sure the next person can still edit the chart data. Keep the original until they confirm."
+    },
+    "rev:deckcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:deckcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:deckcraft:compat.table.row[0].c[0]": {
+      "h": "c8795a37c27d",
+      "en": "12 of 19 files looked right"
+    },
+    "rev:deckcraft:compat.table.row[0].c[1]": {
+      "h": "ca70d386fb6b",
+      "en": "We checked five slides in each deck in DeckCraft’s web edition. Back in PowerPoint, all 19 decks kept our edit and 18 looked right."
+    },
+    "rev:deckcraft:compat.table.row[1].c[0]": {
+      "h": "0b44a98dd0f8",
+      "en": "DeckCraft’s own tests: data can be lost"
+    },
+    "rev:deckcraft:compat.table.row[1].c[1]": {
+      "h": "08ce51fb919c",
+      "en": "Editing the chart can remove the Excel workbook behind it, so the data stops being editable."
+    },
+    "rev:deckcraft:compat.table.row[2].c[0]": {
+      "h": "9c6a87fea701",
+      "en": "Opens with losses"
+    },
+    "rev:deckcraft:compat.table.row[2].c[1]": {
+      "h": "e5980c581da7",
+      "en": "Animations and links can be lost. Convert important ones in PowerPoint first."
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.heading": {
+      "h": "f3da32aa6136",
+      "en": "Does DeckCraft work well for giving a presentation?"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.body": {
+      "h": "fa24d52c9235",
+      "en": "It can, but **rehearse on the computer you’ll use.** DeckCraft’s documentation lists 64 animation effects and rules out WMV video. Users have reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux. **Check what your audience sees.** One presenter shared their notes by mistake when the two windows appeared on the same screen. Move the notes to your own screen before you start."
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
+      "h": "3b351f54d371",
+      "en": "The Transitions tab in PowerPoint for Mac above a NASA slide"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[1].alt": {
+      "h": "f87a77330838",
+      "en": "The Transitions tab in DeckCraft above a NASA slide"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "en": "NASA and STScI"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[2]": {
+      "h": "31a0ecf047e1",
+      "en": "Crash with a Touch Bar"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[4]": {
+      "h": "8bacbeeb60b7",
+      "en": "Video on Linux"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[6]": {
+      "h": "c07da86e2686",
+      "en": "Notes in a shared screen"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[7]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[8]": {
+      "h": "9a6c37e5ef94",
+      "en": "Animation effects"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[9]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[10]": {
+      "h": "057eb0eb6e7f",
+      "en": "Videos and presenter view"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.heading": {
+      "h": "08ccbd9b29d1",
+      "en": "Does DeckCraft show fonts correctly?"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.body": {
+      "h": "2cd7657d3ac2",
+      "en": "**It depends on the edition.** The web edition Get installs can’t use the fonts on your computer, and DeckCraft’s documentation warns that it can show boxes in place of Arabic or Hebrew letters. DeckCraft for Mac uses installed fonts, though one user reported trouble with an Arabic one. Whichever you use, look through the slide sorter for crowded headings, then open those slides to check the smaller labels."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
+      "h": "9c9ffee6b34b",
+      "en": "The NASA deck as a grid of thumbnails in PowerPoint for Mac"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[1].alt": {
+      "h": "225bb2a7c88c",
+      "en": "The NASA deck as a grid of thumbnails in DeckCraft"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "en": "NASA and STScI"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "en": "A font that isn’t recognized"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "en": "DeckCraft’s web fonts and language support"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
+      "h": "2503885f3e12",
+      "en": "Can I copy and paste text, pictures and shapes in DeckCraft?"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
+      "h": "a7b496024e39",
+      "en": "**Use the keyboard, and don’t trust the Paste button.** In version 0.20, the Paste button and right-click Paste don’t bring in what you copied from another app, and can erase text you had selected. Text should paste with Ctrl+V or Cmd+V. If something disappears, press Undo.\n\n**Building a talk from old decks is slow.** Slides and shapes can’t be copied between two DeckCraft windows. A report of copied pictures not arriving, on several systems, is still open too, so use the Picture button if yours doesn’t. We haven’t tested pasting from other apps ourselves."
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
+      "h": "12cb577f2986",
+      "en": "A text box selected on a NASA slide in PowerPoint for Mac"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[1].alt": {
+      "h": "8a353c306673",
+      "en": "A text box selected on a NASA slide in DeckCraft"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "en": "NASA and STScI"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[2]": {
+      "h": "8d7adf36bf54",
+      "en": "The Paste button"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[4]": {
+      "h": "00d7d3399c20",
+      "en": "Pasting pictures"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[6]": {
+      "h": "e9a3afdc7471",
+      "en": "Copying between windows"
+    },
+    "rev:deckcraft:qa[0][0]": {
+      "h": "1f45734bdd94",
+      "en": "Can I use DeckCraft in my own language?"
+    },
+    "rev:deckcraft:qa[0][1]": {
+      "h": "5e3a077ecdc6",
+      "en": "You can write slides in other languages, but in version 0.20 the menus are only in English. German has been added since and should come in a later version."
+    },
+    "rev:deckcraft:qa[0][2]": {
+      "h": "7fed4aa166b0",
+      "en": "Languages in DeckCraft 0.20"
+    },
+    "rev:deckcraft:qa[1][0]": {
+      "h": "ce2c253754b7",
+      "en": "Does DeckCraft work offline?"
+    },
+    "rev:deckcraft:qa[1][1]": {
+      "h": "38d2354f61d7",
+      "en": "Yes, the desktop app does. The browser version can’t use the fonts on your computer and comes with only two of its own, so scripts like Arabic and Hebrew can show as boxes."
+    },
+    "rev:deckcraft:qa[1][2]": {
+      "h": "d142cfd974f3",
+      "en": "DeckCraft’s list of language gaps"
+    },
+    "rev:deckcraft:qa[2][0]": {
+      "h": "1c72abafe87b",
+      "en": "Can DeckCraft open old .ppt files?"
+    },
+    "rev:deckcraft:qa[2][1]": {
+      "h": "628e9a8f69e7",
+      "en": "Yes, but they lose more than newer files do, including animations and links. Convert important ones in PowerPoint first, and work on a copy."
+    },
+    "rev:deckcraft:qa[2][2]": {
+      "h": "f7e5c90dae83",
+      "en": "What DeckCraft leaves out of .ppt files"
+    },
+    "rev:deckcraft:rep:fb[0].love": {
+      "h": "9d4c81f6f0d3",
+      "en": "One user likes how DeckCraft runs on a weak laptop. Another appreciates being able to script it."
+    },
+    "rev:deckcraft:rep:fb[0].miss": {
+      "h": "00e89386db36",
+      "en": "One presenter’s notes window also appeared on the shared screen. That report comes from DeckCraft’s issue tracker. This GitHub report isn’t included in the count above."
+    },
+    "rev:deckcraft:rep:fb[0].q[0].text": {
+      "h": "dd504ca20d23",
+      "en": "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice"
+    },
+    "rev:deckcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:deckcraft:rep:fb[0].q[1].text": {
+      "h": "a754251aa254",
+      "en": "Thank you for DeckCraft, and for making the CLI so easy to script."
+    },
+    "rev:deckcraft:rep:fb[0].q[1].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].text": {
+      "h": "81420e651c05",
+      "en": "When I am presenting with presenter mode and share only the screen dedicated for my slides, it also shows in the shared screen the presenter notes window"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "rev:deckcraft:note:editable-pptx-files": {
+      "h": "fde81b151fe7",
+      "en": "DeckCraft opens and saves PPTX files. Work on a copy if you need to send changes back."
+    },
+    "rev:deckcraft:note:live-editing": {
+      "h": "8bea2a5a4be1",
+      "en": "Take turns editing the DeckCraft file."
+    },
+    "rev:deckcraft:note:macro-decks": {
+      "h": "c7a0d98355e5",
+      "en": "DeckCraft doesn’t support PPTM files."
+    },
+    "rev:deckcraft:note:slide-layouts": {
+      "h": "9a38bdd348f9",
+      "en": "Use a slide layout in DeckCraft to give successive slides the same structure."
+    },
+    "rev:deckcraft:note:presenter-view": {
+      "h": "4088403b535c",
+      "en": "DeckCraft for Mac opens your notes in a separate window. Move it to your own screen before you start."
+    },
+    "rev:deckcraft:note:pdf-export": {
+      "h": "0d7d9a259835",
+      "en": "DeckCraft for Mac lets you include speaker notes."
+    },
+    "rev:deckcraft:note:hidden-slides": {
+      "h": "f8c82c14131e",
+      "en": "Hide a slide in DeckCraft to leave it out of the talk without deleting it."
+    },
+    "rev:deckcraft:note:print-handouts": {
+      "h": "9caa93e8349b",
+      "en": "In DeckCraft for Mac, choose a layout and finish printing in the viewer that opens."
+    },
+    "rev:deckcraft:note:slide-comments": {
+      "h": "48279729e64d",
+      "en": "Leave a comment on a slide in DeckCraft."
+    },
+    "rev:deckcraft:note:slide-transitions": {
+      "h": "e0c18ba317c2",
+      "en": "Some effects look different in DeckCraft. Rehearse the ones that matter."
+    },
+    "rev:deckcraft:note:font-replacement": {
+      "h": "253f2389037f",
+      "en": "DeckCraft for Mac changes one typeface at a time. Check small labels after each change."
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.s": {
+      "h": "d5e8c8bf4cdc",
+      "en": "19 files had clear results."
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "en": "Not graded"
+    },
+    "gr:reviews/deckcraft:DeckCraft:Performance.s": {
+      "h": "082c607f281d",
+      "en": "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably."
+    },
+    "gr:reviews/deckcraft:DeckCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "en": "Not graded"
+    },
+    "gr:reviews/deckcraft:DeckCraft:User feedback.s": {
+      "h": "2a72e78bc7cd",
+      "en": "We verified fewer than 10 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback."
+    },
+    "gr:reviews/deckcraft:DeckCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    },
+    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.s": {
+      "h": "082c607f281d",
+      "en": "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably."
+    },
+    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
+      "h": "f83d298e6751",
+      "en": "Not graded"
+    }
+  }
+}

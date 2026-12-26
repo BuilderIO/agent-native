@@ -1,0 +1,390 @@
+{
+  "kind": "review",
+  "id": "cadcraft",
+  "units": {
+    "rev:cadcraft:title": {
+      "h": "43315a520856",
+      "en": "CADCraft review: A free 2D drafting app compared with AutoCAD"
+    },
+    "rev:cadcraft:desc": {
+      "h": "9a7c81006fd5",
+      "en": "CADCraft’s free web app suits DXF plans that won’t go back to AutoCAD. Keep AutoCAD if clients need editable drawings back, 3D models or linked sheet sets."
+    },
+    "rev:cadcraft:edition": {
+      "h": "987ffdd017c9",
+      "en": "Tested December 2026 · CADCraft 0.21.0 web and 0.22.1 documentation · Pre-alpha"
+    },
+    "rev:cadcraft:v.intro": {
+      "h": "70dec9972b60",
+      "en": "CADCraft is a pre-alpha, open-source 2D drafting app that will feel familiar to AutoCAD users. **Agent-Native installs its web edition, which handles DXF drafting but leaves out DWG support, autosave and linked drawings.**"
+    },
+    "rev:cadcraft:v.good[0]": {
+      "h": "34abcabb2637",
+      "en": "**Keep cutouts clear when you hatch a panel.** In the web edition, we could still adjust the hatch after reopening the DXF. The holes stayed clear and the pattern printed in black on one A4 PDF page."
+    },
+    "rev:cadcraft:v.good[1]": {
+      "h": "af23637cba05",
+      "en": "**Walls can line up precisely.** CADCraft’s documentation lists snaps for endpoints, midpoints and line intersections."
+    },
+    "rev:cadcraft:v.good[2]": {
+      "h": "0016fe9f142b",
+      "en": "**You can lay out a drawing at scale.** CADCraft’s documentation describes sheet views that do this while the model stays at full size."
+    },
+    "rev:cadcraft:v.bad[0]": {
+      "h": "ae705b2bf66a",
+      "en": "**The web edition can’t open DWG files or attach linked drawings.** It refused our DWGs, and linking a DXF just opened it in a separate tab. CADCraft says its desktop app reads DWGs and links drawings, though saving a DWG can drop objects."
+    },
+    "rev:cadcraft:v.bad[1]": {
+      "h": "8494efcb5da8",
+      "en": "**Save before closing the tab.** The web edition has no autosave, so closing a tab can lose unsaved changes."
+    },
+    "rev:cadcraft:v.bad[2]": {
+      "h": "290ee227ba56",
+      "en": "**Sending a drawing back to an AutoCAD office is risky.** None of the 20 public drawings we tried passed our test, though in 14 the drawing itself looked right in both apps. Visual LISP support has gaps too, and CADCraft can’t import AutoCAD’s binary plot styles."
+    },
+    "rev:cadcraft:choice": {
+      "h": "8221b1f957b3",
+      "en": "A free, open-source AutoCAD alternative for 2D drafting"
+    },
+    "rev:cadcraft:reason": {
+      "h": "0be064168815",
+      "en": "CADCraft’s web app is an option for a 2D plan that won’t go back to AutoCAD, if you can get a DXF. **Keep AutoCAD if a client needs an editable drawing back.**"
+    },
+    "rev:cadcraft:win.alt": {
+      "h": "3bd69a56820d",
+      "en": "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right"
+    },
+    "rev:cadcraft:slides[0].alt": {
+      "h": "3bd69a56820d",
+      "en": "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right"
+    },
+    "rev:cadcraft:slides[1].alt": {
+      "h": "a7308acc73ed",
+      "en": "Three circles on a CADCraft grid with Tool Sets, Layers and Properties open. The pointer opens the File menu, moves down to Save, then clicks File again to close the menu without saving."
+    },
+    "rev:cadcraft:slides[1].clip.alt": {
+      "h": "a7308acc73ed",
+      "en": "Three circles on a CADCraft grid with Tool Sets, Layers and Properties open. The pointer opens the File menu, moves down to Save, then clicks File again to close the menu without saving."
+    },
+    "rev:cadcraft:headline": {
+      "h": "a8dde1d9c0c4",
+      "en": "Which DXF version should I ask for?"
+    },
+    "rev:cadcraft:body": {
+      "h": "2f0b0c574c9b",
+      "en": "**Agree on a DXF version with the shop before you draw.** CADCraft lists DXF 2000 through 2018 as save options. If the shop needs R12, you’ll need another way to supply it."
+    },
+    "rev:cadcraft:result": {
+      "h": "31c45006ef74",
+      "en": "For a drawing you’ll send back, ask for a PDF of each sheet too. It gives you a reference for checking the scale and placement of notes."
+    },
+    "rev:cadcraft:snag": {
+      "h": "76a591b2e907",
+      "en": "**Check notes that point to several places.** CADCraft’s documentation warns that separate arrows leading to the same note can merge."
+    },
+    "rev:cadcraft:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:cadcraft:tradeoff": {
+      "h": "13801ab32b2c",
+      "en": "**A sheet and a sheet set are different jobs.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager for organizing sheets across drawings and eTransmit for collecting linked files. Scores for DWG, linked tables and linked drawings include CADCraft’s desktop app; the web edition can’t attach linked drawings."
+    },
+    "rev:cadcraft:takeaway": {
+      "h": "9ab7658eb8fb",
+      "en": "**Consider CADCraft for personal 2D plans that don’t need to go back to AutoCAD.** Ask for DXF files if you start from someone else’s drawing. Save often and keep a backup.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** Keep it too if a routine you depend on needs Visual LISP."
+    },
+    "rev:cadcraft:feedback": {
+      "h": "a5c522b03a31",
+      "en": "We used CADCraft web 0.21.0 to fill the Jubilee back panel by Joshua Vasquez (CC BY 4.0), print a monochrome PDF and edit the hatch after reopening the DXF. We also tried attaching a DWG and a DXF as references. Other features come from CADCraft’s documentation and public code. For DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF, we read the sources for the Agent-Native version, 0.21.0. We also used 0.22.1 documentation and code, including the desktop app for DWG, CSV links and linked drawings. We used Autodesk’s documentation for AutoCAD.\n\nFor compatibility, we used CADCraft web 0.21.0 and 20 public drawings. A drawing had to look right in CADCraft and again in AutoCAD, with the same page tabs and units. We counted only copies that kept our edit without any other changes. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change. CADCraft added an empty layer to 17 copies. In another, two lines under the drill notes were cut short. It couldn’t open the two DWGs, and none of the 20 passed. AutoCAD couldn’t open one of the copies CADCraft saved. In 14, the drawing itself looked right in both apps. The 20 drawings are public files showing machine parts, panels and building components, published by seven companies and open hardware projects. Most show a single part, and eight have fewer than 20 shapes. They don’t show how an app handles a full set of construction sheets. AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nEach feature counts equally, with half credit for partial support. Last updated December 2026."
+    },
+    "rev:cadcraft:perf": {
+      "h": "ed32492c5f41",
+      "en": "CADCraft was faster than AutoCAD at all four jobs we counted on a heavy drawing with 300,000 lines and shapes. The one you’d really feel is moving the whole drawing: about two seconds in CADCraft, about eleven in AutoCAD. Zooming out and making a PDF took AutoCAD about a second longer each, and opening the file took about a second in both."
+    },
+    "rev:cadcraft:compat.heading": {
+      "h": "7a8bf9aa90ee",
+      "en": "Can a colleague carry on in AutoCAD?"
+    },
+    "rev:cadcraft:compat.body": {
+      "h": "96a71ce65411",
+      "en": "**Check layouts on desktop too.** One user reported that a DWG saved by CADCraft’s desktop app opened in AutoCAD but let them switch layouts only once."
+    },
+    "rev:cadcraft:compat.evidence": {
+      "h": "a64636727e44",
+      "en": "Read the report about switching layouts in AutoCAD"
+    },
+    "rev:cadcraft:compat.table.rowLabel": {
+      "h": "166cdf6620cd",
+      "en": "AutoCAD round trip (18 DXFs, 2 DWGs)"
+    },
+    "rev:cadcraft:compat.table.takeaway": {
+      "h": "dca5324ea2ab",
+      "en": "Keep the original DWG and ask colleagues to check a sample DXF, one edit and every layout tab in AutoCAD before relying on it."
+    },
+    "rev:cadcraft:compat.table.caption": {
+      "h": "b2ab9ddd2c53",
+      "en": "File round-trip test used CADCraft web 0.21.0 on 20 public drawings (18 DXF, 2 DWG); desktop notes come from 0.22.1 documentation."
+    },
+    "rev:cadcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:cadcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:cadcraft:compat.table.row[0].c[0]": {
+      "h": "0da0cf103706",
+      "en": "0 of 2 in web edition"
+    },
+    "rev:cadcraft:compat.table.row[0].c[1]": {
+      "h": "8fc17ff6944a",
+      "en": "CADCraft web 0.21.0 refused DWGs and suggested DXF. CADCraft says its desktop app reads DWGs, though saving can drop objects."
+    },
+    "rev:cadcraft:compat.table.row[1].c[0]": {
+      "h": "a64bbacd8c75",
+      "en": "0 of 20 passed"
+    },
+    "rev:cadcraft:compat.table.row[1].c[1]": {
+      "h": "e2e8eb69117a",
+      "en": "CADCraft web 0.21.0 opened all 18 DXFs and neither DWG. Fourteen drawings looked right in both apps. Even so, 17 copies gained an empty layer. Two lines under the drill notes were cut short in one drawing. AutoCAD couldn’t open one saved copy."
+    },
+    "rev:cadcraft:compat.table.row[2].c[0]": {
+      "h": "ecaf4b6fcb42",
+      "en": "DXF 2000 to 2018"
+    },
+    "rev:cadcraft:compat.table.row[2].c[1]": {
+      "h": "6415bcf5fb64",
+      "en": "CADCraft’s documentation says it can’t save R12. It also warns that separate lines connecting several arrows to one note can merge."
+    },
+    "rev:cadcraft:compat.table.row[3].c[0]": {
+      "h": "9382d6a72f8f",
+      "en": "Not in web edition"
+    },
+    "rev:cadcraft:compat.table.row[3].c[1]": {
+      "h": "8c471aa1d5d4",
+      "en": "In our web test, trying to link a DXF opened a separate tab with no reference; CADCraft documents links on desktop, but it forgets which ones you unloaded when you close the file."
+    },
+    "rev:cadcraft:story:floor-plan.heading": {
+      "h": "576e30476020",
+      "en": "Is CADCraft a good fit for floor plans?"
+    },
+    "rev:cadcraft:story:floor-plan.b[0].t[0]": {
+      "h": "76a261234c66",
+      "en": "**Yes, for a standalone plan you can deliver as a DXF or PDF.** AutoCAD users can keep drafting with typed commands. Put furniture and dimensions on separate layers to print a clean outline for one trade and a furnished plan for another."
+    },
+    "rev:cadcraft:story:floor-plan.b[1].img[0].alt": {
+      "h": "f97237dbb74e",
+      "en": "A small studio floor plan in CADCraft with its dimensions, and the list of layers beside it"
+    },
+    "rev:cadcraft:story:floor-plan.b[2].t[0]": {
+      "h": "723d5920142b",
+      "en": "The web edition has no autosave. Save a DXF as you work so closing the tab won’t cost you the drawing."
+    },
+    "rev:cadcraft:qa[0][0]": {
+      "h": "323c019a25fd",
+      "en": "Does CADCraft save my work automatically?"
+    },
+    "rev:cadcraft:qa[0][1]": {
+      "h": "be0f33f66a33",
+      "en": "**Only the desktop app lists automatic DXF saves.** In the browser, save a copy as you work."
+    },
+    "rev:cadcraft:qa[0][2]": {
+      "h": "656818c11195",
+      "en": "CADCraft's known gaps"
+    },
+    "rev:cadcraft:qa[1][0]": {
+      "h": "33ac95677105",
+      "en": "Does CADCraft run on Linux?"
+    },
+    "rev:cadcraft:qa[1][1]": {
+      "h": "4802e42050a4",
+      "en": "**Yes.** Linux desktop builds are available. If you work in a browser instead, ask for a DXF copy of any DWG you receive."
+    },
+    "rev:cadcraft:qa[1][2]": {
+      "h": "723b7163f2c8",
+      "en": "CADCraft’s desktop downloads"
+    },
+    "rev:cadcraft:qa[2][0]": {
+      "h": "f6789610a6bb",
+      "en": "Can I use my AutoCAD fonts in CADCraft?"
+    },
+    "rev:cadcraft:qa[2][1]": {
+      "h": "f86845fbec54",
+      "en": "**Check for missing fonts.** CADCraft says its desktop app can load SHX fonts stored beside the drawing. Compare the labels with a reference PDF before printing."
+    },
+    "rev:cadcraft:qa[2][2]": {
+      "h": "f38a4769ca25",
+      "en": "CADCraft’s font support"
+    },
+    "rev:cadcraft:qa[3][0]": {
+      "h": "d0b2a541d7a4",
+      "en": "What does pre-alpha mean for CADCraft?"
+    },
+    "rev:cadcraft:qa[3][1]": {
+      "h": "da8483a0d0d6",
+      "en": "**Its makers don't think it's ready for real work yet.** They keep a public list of what has to be fixed first. Opening and saving DWG safely is on it."
+    },
+    "rev:cadcraft:qa[3][2]": {
+      "h": "17bbb49ca38b",
+      "en": "What CADCraft still has to fix"
+    },
+    "rev:cadcraft:qa[4][0]": {
+      "h": "a310cfb3203c",
+      "en": "Can I add a missing tool to CADCraft?"
+    },
+    "rev:cadcraft:qa[4][1]": {
+      "h": "cbf1ef2b0822",
+      "en": "**A mod adds a tool to the app.** Group circles sorts holes by size and layer. Total paths adds up line lengths for an estimate."
+    },
+    "rev:cadcraft:qa[4][2]": {
+      "h": "545a1701f224",
+      "en": "What mods are"
+    },
+    "rev:cadcraft:rep:fb[0].love": {
+      "h": "7deb7eecac5b",
+      "en": "One user likes **typing commands** while drawing."
+    },
+    "rev:cadcraft:rep:fb[0].miss": {
+      "h": "d7755201afb4",
+      "en": "One beginner still felt **overwhelmed after two days** of tutorials."
+    },
+    "rev:cadcraft:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "en": "I personally love the keyboard/commandline integration of AutoCAD, makes for an efficient and 'tactile' workflow"
+    },
+    "rev:cadcraft:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "rev:cadcraft:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "en": "I tried learning the basics of AutoCAD but after 2 days of tutorials I still felt overwhelmed."
+    },
+    "rev:cadcraft:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "rev:cadcraft:rep:fb[1].love": {
+      "h": "21d06e843ac7",
+      "en": "A CADCraft user chose it for personal projects. Another describes drawing through an AI agent."
+    },
+    "rev:cadcraft:rep:fb[1].miss": {
+      "h": "11db2c1f1c37",
+      "en": "One user could open a DWG saved by CADCraft in AutoCAD but could switch layouts only once. Another reported trouble reading labels when zoomed out in CADCraft."
+    },
+    "rev:cadcraft:rep:fb[1].q[0].text": {
+      "h": "01a433e00a87",
+      "en": "It's now my daily driver for my own projects"
+    },
+    "rev:cadcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:cadcraft:rep:fb[1].q[1].text": {
+      "h": "d7aad936b177",
+      "en": "I drive it through the MCP bridge, and the agent-first approach is exactly what our profession is missing."
+    },
+    "rev:cadcraft:rep:fb[1].q[1].source": {
+      "h": "52f27b8ed201",
+      "en": "GitHub, 2026, on using an AI agent"
+    },
+    "rev:cadcraft:rep:fb[1].q[2].text": {
+      "h": "dc2ddee48ac9",
+      "en": "Drawings with several layouts saved by CADCraft as DWG open in AutoCAD 2026, but switching between layouts stops working. In CADCraft the same file works."
+    },
+    "rev:cadcraft:rep:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "rev:cadcraft:rep:fb[1].q[3].text": {
+      "h": "dd09ebbff68e",
+      "en": "A lack of anti-aliasing makes the text labels quite illegible quite quickly."
+    },
+    "rev:cadcraft:rep:fb[1].q[3].source": {
+      "h": "da3b80a980be",
+      "en": "GitHub, 2026, on zooming out"
+    },
+    "rev:cadcraft:note:dwg-files": {
+      "h": "8c1610b5d963",
+      "en": "The web edition rejected our DWGs. CADCraft documents DWG support on desktop, but objects can disappear when you save back to DWG."
+    },
+    "rev:cadcraft:note:hatches": {
+      "h": "b4e444700260",
+      "en": "In our web test, an ANSI31 hatch left interior holes clear. CADCraft lists 23 patterns but shows no preview in the hatch dialog."
+    },
+    "rev:cadcraft:note:formatted-notes": {
+      "h": "65cd6c2c54e9",
+      "en": "You can’t preview final tab, indent or column placement while typing."
+    },
+    "rev:cadcraft:note:linked-tables": {
+      "h": "3cf88fa169f3",
+      "en": "Desktop links CSV files only; you can’t link an Excel cell range or write changes back."
+    },
+    "rev:cadcraft:note:plot-styles": {
+      "h": "42cabf07535e",
+      "en": "In our web test, monochrome plotting turned a cyan hatch black in a one-page PDF, but CADCraft can’t import AutoCAD’s binary CTB or STB files."
+    },
+    "rev:cadcraft:note:path-arrays": {
+      "h": "8e595cd33e43",
+      "en": "Copies along a path don’t follow if you change the path later."
+    },
+    "rev:cadcraft:note:reusable-blocks": {
+      "h": "78a13de0d166",
+      "en": "Editing a block updates all copies; you can adjust an existing dynamic block, but only AutoCAD can create one."
+    },
+    "rev:cadcraft:note:object-snaps": {
+      "h": "660e2f71a2c7",
+      "en": "Both cover endpoints, midpoints, centers and intersections; only AutoCAD adds 3D snaps."
+    },
+    "rev:cadcraft:note:sheet-set-manager": {
+      "h": "8ca080804364",
+      "en": "Supports individual sheets, but lacks AutoCAD’s Sheet Set Manager for multi-drawing sets."
+    },
+    "rev:cadcraft:note:trace-overlays": {
+      "h": "b1b666fb3cbf",
+      "en": "No AutoCAD Trace equivalent; marking up a separate layer still changes the drawing."
+    },
+    "rev:cadcraft:note:drawing-packages": {
+      "h": "f7cad574afe7",
+      "en": "No eTransmit equivalent; collect linked files yourself before sending a drawing."
+    },
+    "rev:cadcraft:note:3d-modeling": {
+      "h": "b22a963f0bf2",
+      "en": "No 3D solids or surfaces."
+    },
+    "rev:cadcraft:note:layer-controls": {
+      "h": "55fb53cd3e5f",
+      "en": "Both support hiding, isolating and locking layers."
+    },
+    "rev:cadcraft:note:dimension-styles": {
+      "h": "f9dad105cbb0",
+      "en": "Both support saving named dimension styles."
+    },
+    "rev:cadcraft:note:geometric-constraints": {
+      "h": "60aa0e32e592",
+      "en": "Both can keep two lines parallel when you rotate one."
+    },
+    "rev:cadcraft:note:sheet-layouts": {
+      "h": "56870e0be789",
+      "en": "Both support scaled views on a sheet."
+    },
+    "rev:cadcraft:note:linked-drawings": {
+      "h": "9b873d0576b9",
+      "en": "In our web test, trying to link a DXF opened a second tab with no reference. Desktop supports attaching, reloading and unloading drawings, but forgets unloaded state when you close the file."
+    },
+    "rev:cadcraft:note:dxf-files": {
+      "h": "fb804fecb259",
+      "en": "In our web test, a saved DXF reopened with editable hatch scale. CADCraft saves DXF 2000 through 2018 but not R12, and separate leader lines on multi-arrow callouts can merge."
+    },
+    "rev:cadcraft:note:grid-and-circle-copies": {
+      "h": "f66e7f07b544",
+      "en": "Both support changing the count and spacing of grid and circular copies."
+    },
+    "rev:cadcraft:note:drawing-comparison": {
+      "h": "4b29bef0e661",
+      "en": "AutoCAD compares model space; CADCraft compares the current tab, so check each layout separately."
+    }
+  }
+}

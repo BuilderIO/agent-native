@@ -1,0 +1,982 @@
+{
+  "kind": "comparison",
+  "slug": "lucidchart",
+  "units": {
+    "alt:lucidchart:lead": {
+      "h": "8a71945b6e78",
+      "en": "**Lucidchart covers meetings, formal docs and databases in one app, while the free choices here each do one of those jobs well.** Existing diagrams take work to move, so these apps suit new diagrams best."
+    },
+    "alt:lucidchart:overview": {
+      "h": "d7da3a91db7f",
+      "en": "**Excalidraw** is for quick sketching together, **Mermaid Live Editor** turns plain text into diagrams you can track in code, and **drawDB** is built solely for database tables. **draw.io** is for formal diagrams that go to customers. Keep **Lucidchart** if you need its paid Visio export."
+    },
+    "alt:lucidchart:orig.intro": {
+      "h": "fbc0c9dfda71",
+      "en": "Lucidchart is a web app for polished diagrams of almost every kind, built for teams."
+    },
+    "alt:lucidchart:orig.rev.intro": {
+      "h": "33b8950fdd71",
+      "en": "Lucidchart is the polished all-rounder here, with formal icon packs and live team editing, though everything we note about it comes from Lucid’s own pages and users."
+    },
+    "alt:lucidchart:orig.rev.good[0]": {
+      "h": "40a8d8e1bcbf",
+      "en": "**Polished icons are ready to drag in.** Lucidchart lists libraries for flowcharts and cloud systems, and one user praises its built-in AWS icons. Some libraries need a paid plan."
+    },
+    "alt:lucidchart:orig.rev.good[1]": {
+      "h": "d684fa7529a4",
+      "en": "**Data can draw the diagram for you.** Lucid’s guide says even the free plan can import a spreadsheet into an org chart or read a database structure into tables."
+    },
+    "alt:lucidchart:orig.rev.good[2]": {
+      "h": "bcfaa9a87474",
+      "en": "**Teams can comment on the exact step.** Lucid’s guide describes live editing and comments pinned to shapes, which suits formal review."
+    },
+    "alt:lucidchart:orig.rev.bad[0]": {
+      "h": "22bf4c692b9c",
+      "en": "**The free plan stops at three editable diagrams**, so regular use pushes you to pay."
+    },
+    "alt:lucidchart:orig.rev.bad[1]": {
+      "h": "983ff7e0b82a",
+      "en": "**Version history costs extra.** Lucid’s plan table lists it only from the Team plan up."
+    },
+    "alt:lucidchart:orig.rev.bad[2]": {
+      "h": "739b93e11bab",
+      "en": "**Offline work takes planning.** Lucid says to open a diagram before disconnecting and keep its tab open, and you can’t open another while offline."
+    },
+    "alt:lucidchart:orig.rev.q[0].text": {
+      "h": "0d2c2c42fee0",
+      "en": "Legible text as opposed to whiteboard scribble. Easily rearrange block diagrams."
+    },
+    "alt:lucidchart:orig.rev.q[0].source": {
+      "h": "e8a31ec03d5c",
+      "en": "Hacker News, 2021"
+    },
+    "alt:lucidchart:orig.rev.q[1].text": {
+      "h": "d6ec858557df",
+      "en": "Lucidchart has worked well for me in the past, with built in AWS icon packs."
+    },
+    "alt:lucidchart:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:lucidchart:orig.rev.q[2].text": {
+      "h": "a2351ebbe3d3",
+      "en": "Now a single tab of Lucidchart takes more memory than my old PC could even address…"
+    },
+    "alt:lucidchart:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:lucidchart:orig.rev.q[3].text": {
+      "h": "e0622ff8e500",
+      "en": "Making heavy changes to a Visio/Lucidchart diag is a pain."
+    },
+    "alt:lucidchart:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "alt:lucidchart:orig.rev.link": {
+      "h": "657576f8f9bf",
+      "en": "Visit Lucidchart"
+    },
+    "alt:lucidchart:orig.rev.qa[0].q": {
+      "h": "f766b6c68d95",
+      "en": "Can I send a Visio file back to a colleague?"
+    },
+    "alt:lucidchart:orig.rev.qa[0].a": {
+      "h": "76c2762c913f",
+      "en": "Lucid lists Visio import on every plan. To export a Visio file, you need a paid plan."
+    },
+    "alt:lucidchart:orig.rev.qa[0].sources[0]": {
+      "h": "4f272d4cec59",
+      "en": "Lucid’s plan comparison"
+    },
+    "alt:lucidchart:orig.rev.qa[1].q": {
+      "h": "78219a19dee4",
+      "en": "Can Lucidchart draw my database for me?"
+    },
+    "alt:lucidchart:orig.rev.qa[1].a": {
+      "h": "cf88086eeef1",
+      "en": "Lucid says you can import the structure of a database to draw its tables on Free. Its SQL export leaves out relationships, so save the diagram as a reference for reconnecting them."
+    },
+    "alt:lucidchart:orig.rev.qa[1].sources[0]": {
+      "h": "d25c56f5460d",
+      "en": "Lucidchart on database diagrams"
+    },
+    "alt:lucidchart:orig.rev.qa[2].q": {
+      "h": "968328b4ee9d",
+      "en": "Is Lucidchart the same as Lucidspark?"
+    },
+    "alt:lucidchart:orig.rev.qa[2].a": {
+      "h": "efeb0c0b5c6f",
+      "en": "No. Lucidchart is for finished diagrams, and Lucidspark is the same company’s whiteboard for brainstorming. If sticky notes are what you’re after, compare Lucidspark with Excalidraw instead."
+    },
+    "alt:lucidchart:orig.rev.qa[2].sources[0]": {
+      "h": "81c76c30f8ac",
+      "en": "Lucid’s guide to Lucidchart"
+    },
+    "alt:lucidchart:app:excalidraw.intro": {
+      "h": "6308c2b6548a",
+      "en": "Excalidraw is a free browser whiteboard for sketching a process together."
+    },
+    "alt:lucidchart:app:excalidraw.slides[0].alt": {
+      "h": "31aef7811ff5",
+      "en": "A launch plan in Excalidraw. The Build box is dragged to the right and back, and its arrows stay attached."
+    },
+    "alt:lucidchart:app:excalidraw.slides[0].clip.alt": {
+      "h": "31aef7811ff5",
+      "en": "A launch plan in Excalidraw. The Build box is dragged to the right and back, and its arrows stay attached."
+    },
+    "alt:lucidchart:app:excalidraw.slides[1].alt": {
+      "h": "9eff4aec2802",
+      "en": "Two selected rounded boxes in Excalidraw. Clicking the blue stroke swatch turns both outlines blue, then clicking black turns them back."
+    },
+    "alt:lucidchart:app:excalidraw.slides[1].clip.alt": {
+      "h": "9eff4aec2802",
+      "en": "Two selected rounded boxes in Excalidraw. Clicking the blue stroke swatch turns both outlines blue, then clicking black turns them back."
+    },
+    "alt:lucidchart:app:excalidraw.rev.intro": {
+      "h": "1df2192f5f40",
+      "en": "Excalidraw is the quickest way here to sketch a flow with someone else, at the cost of a casual, hand-drawn look."
+    },
+    "alt:lucidchart:app:excalidraw.rev.good[0]": {
+      "h": "45084eb0546b",
+      "en": "**There’s no login in the way.** People use it for interviews and quick meetings, and Excalidraw lists live collaboration on its free plan."
+    },
+    "alt:lucidchart:app:excalidraw.rev.good[1]": {
+      "h": "fecea2512b39",
+      "en": "**Rearranging stays easy.** Arrows stay attached when you drag a box, so you can reshape a flow as people talk."
+    },
+    "alt:lucidchart:app:excalidraw.rev.good[2]": {
+      "h": "904142d852a8",
+      "en": "**It can start from Mermaid text.** Pasting a Mermaid flowchart gives you boxes and arrows you can then drag into place."
+    },
+    "alt:lucidchart:app:excalidraw.rev.bad[0]": {
+      "h": "da49151f51b0",
+      "en": "**The look can feel too informal for clients.** One user keeps Lucidchart for formal presentations, though you can straighten lines and switch to a plain font."
+    },
+    "alt:lucidchart:app:excalidraw.rev.bad[1]": {
+      "h": "a257bc38fe01",
+      "en": "**Managing multiple drawings is clumsy.** The free editor holds one drawing at a time in your browser, and clearing browser data can erase it."
+    },
+    "alt:lucidchart:app:excalidraw.rev.bad[2]": {
+      "h": "eefdcbd65bf0",
+      "en": "**Shapes carry no data.** Unlike Lucidchart or drawDB, it can’t build an org chart from a spreadsheet or turn tables into SQL."
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[0].text": {
+      "h": "f8f8e8f69086",
+      "en": "It has an excellent UI, selections work way better than Lucid or Figma etc…"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[1].text": {
+      "h": "bca7e4bb8847",
+      "en": "In excalidraw I can be satisfied with good-enough design."
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[2].text": {
+      "h": "8e545af6db08",
+      "en": "Not suitable for proper technical diagrams (which to be fair it isn't intended to be)."
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[3].text": {
+      "h": "9eb09db14953",
+      "en": "It would have been great if Excalidraw made it easier to do manage multiple scenes."
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[0].q": {
+      "h": "86b7ee16a5f4",
+      "en": "Can I get AWS or Azure icons in Excalidraw?"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[0].a": {
+      "h": "28c75a2e8010",
+      "en": "Yes. Excalidraw’s library directory lists sets for AWS, Azure and business process diagrams."
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[0].sources[0]": {
+      "h": "86bf690d97a4",
+      "en": "Excalidraw’s shape libraries"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[0].sources[1]": {
+      "h": "3b8c43e7c8f4",
+      "en": "How the shape libraries work"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[1].q": {
+      "h": "d8e7863057a9",
+      "en": "Can I save an Excalidraw drawing as a PDF for free?"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[1].a": {
+      "h": "ec7ac8fd7de3",
+      "en": "No, not directly. The free editor offers PNG and SVG. Excalidraw lists PDF export under Plus. You can put the picture in a document and save that as a PDF instead."
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[1].sources[0]": {
+      "h": "6ee2e474d15e",
+      "en": "Excalidraw’s plans"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[2].q": {
+      "h": "c8049976ff21",
+      "en": "Can I present from Excalidraw?"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[2].a": {
+      "h": "5b456959298d",
+      "en": "Yes, with Plus, which turns parts of your drawing into slides. It costs $6 a month per person, billed yearly. On the free version, share your screen and zoom in as you talk. In the Agent-Native version, the Present frames mod lets you step through frames."
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[2].sources[0]": {
+      "h": "6ee2e474d15e",
+      "en": "Excalidraw’s plans"
+    },
+    "alt:lucidchart:app:mermaid.intro": {
+      "h": "0663a4cb13ce",
+      "en": "Mermaid Live Editor is a free page where you type a description and get a finished diagram."
+    },
+    "alt:lucidchart:app:mermaid.slides[0].alt": {
+      "h": "004050f73a27",
+      "en": "The late flight plan in Mermaid Live Editor, with its text on the left and a lane each for operations, crew and passengers on the right"
+    },
+    "alt:lucidchart:app:mermaid.slides[1].alt": {
+      "h": "a21c4a3a8fa7",
+      "en": "A Mermaid Live Editor diagram of who tells whom when a flight is late, in order"
+    },
+    "alt:lucidchart:app:mermaid.slides[2].alt": {
+      "h": "5c941b93d1d9",
+      "en": "The tables of an airline database and their links in Mermaid Live Editor"
+    },
+    "alt:lucidchart:app:mermaid.slides[2].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "en": "Postgres Professional"
+    },
+    "alt:lucidchart:app:mermaid.slides[3].alt": {
+      "h": "2148a93b1cd2",
+      "en": "Mermaid Live Editor’s buttons for saving a diagram as a picture or text"
+    },
+    "alt:lucidchart:app:mermaid.rev.intro": {
+      "h": "759b41aacf4c",
+      "en": "Mermaid Live Editor is best for diagrams that live alongside code or docs and change often, because you edit text instead of dragging boxes."
+    },
+    "alt:lucidchart:app:mermaid.rev.good[0]": {
+      "h": "a30b2f6556b2",
+      "en": "**Adding a step rearranges the diagram automatically.** Type the new step and the layout adjusts to make room, and you can track changes in version control like code."
+    },
+    "alt:lucidchart:app:mermaid.rev.good[1]": {
+      "h": "4ac9dc017d2a",
+      "en": "**Swimlane flowcharts are built in.** Start with the word “swimlane” and Mermaid sorts steps by team, covering a job many people open Lucidchart for."
+    },
+    "alt:lucidchart:app:mermaid.rev.good[2]": {
+      "h": "d4914af26c98",
+      "en": "**No account is needed to export.** You can save a PNG or SVG for a document and keep the text for later revisions."
+    },
+    "alt:lucidchart:app:mermaid.rev.bad[0]": {
+      "h": "288daf168083",
+      "en": "**You give up fine visual control.** You can’t drag boxes into place, and a large flowchart can come out tangled, so skip it for anything you plan to print."
+    },
+    "alt:lucidchart:app:mermaid.rev.bad[1]": {
+      "h": "9808961016f8",
+      "en": "**Sharing sends a snapshot, not a live doc.** Mermaid Live Editor’s documentation describes shared links as snapshots, so a team has to agree where the current text lives."
+    },
+    "alt:lucidchart:app:mermaid.rev.bad[2]": {
+      "h": "70ed54881721",
+      "en": "**Styling takes reading.** Colors and icons are written in text, with no styling panel like Lucidchart’s."
+    },
+    "alt:lucidchart:app:mermaid.rev.q[0].text": {
+      "h": "89c7bcd97e60",
+      "en": "…it lets me generate my diagrams in code rather than drawing them out by hand, which means I can version control them…"
+    },
+    "alt:lucidchart:app:mermaid.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[0].q": {
+      "h": "43d50b90d428",
+      "en": "Is Mermaid Live Editor the same as mermaid.ai?"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[0].a": {
+      "h": "b642cac53a03",
+      "en": "No. Mermaid Live Editor is free and open source, and it needs no account. mermaid.ai is a separate service with accounts, shared editing and AI. Its free plan stops at three diagrams, so check which one a button is taking you to."
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[0].sources[0]": {
+      "h": "36cafbb58500",
+      "en": "Mermaid Live Editor’s project page"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[0].sources[1]": {
+      "h": "02849bf07d7f",
+      "en": "mermaid.ai’s prices"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[1].q": {
+      "h": "a6e5e04e181c",
+      "en": "Do I need to know how to code to use Mermaid?"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[1].a": {
+      "h": "749e97b1e49a",
+      "en": "No. You learn a few symbols, such as an arrow made from dashes. The page has a sample of every kind of diagram, so you can load one and swap in your own words."
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[1].sources[0]": {
+      "h": "36cafbb58500",
+      "en": "Mermaid Live Editor’s project page"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[1].sources[1]": {
+      "h": "2545b05b3227",
+      "en": "Mermaid’s flowchart guide"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].q": {
+      "h": "6edac87aaf24",
+      "en": "Can I paste a Mermaid diagram into Lucidchart?"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].a": {
+      "h": "53bc5971a9a9",
+      "en": "Lucid’s documentation lists 11 kinds of Mermaid diagram on paid plans. Edit the text to change the diagram or choose “Disconnect from code” to move the shapes yourself. Swimlanes aren’t on the list."
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].sources[0]": {
+      "h": "4ef987618562",
+      "en": "Lucidchart on Mermaid"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].sources[1]": {
+      "h": "055792552268",
+      "en": "Lucid on its Mermaid diagrams"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].sources[2]": {
+      "h": "ab78ae7f381a",
+      "en": "Lucid’s plans"
+    },
+    "alt:lucidchart:app:drawdb.intro": {
+      "h": "f1f86fc5d1e9",
+      "en": "drawDB is a free editor for database diagrams."
+    },
+    "alt:lucidchart:app:drawdb.slides[0].alt": {
+      "h": "7011cd84bfa8",
+      "en": "drawDB with its built-in twelve-table database schema. The hosts table card is dragged down and left while its relationship lines redraw live, then dragged back to its starting spot."
+    },
+    "alt:lucidchart:app:drawdb.slides[0].clip.alt": {
+      "h": "7011cd84bfa8",
+      "en": "drawDB with its built-in twelve-table database schema. The hosts table card is dragged down and left while its relationship lines redraw live, then dragged back to its starting spot."
+    },
+    "alt:lucidchart:app:drawdb.slides[1].alt": {
+      "h": "2337ff22bc11",
+      "en": "The made-up Botanic garden schema in drawDB. Expanding the gardens table in the sidebar and clicking Add column adds a fifth row to the table card and raises Problems from 0 to 2, then undoing and collapsing returns the schema to the start."
+    },
+    "alt:lucidchart:app:drawdb.slides[1].clip.alt": {
+      "h": "2337ff22bc11",
+      "en": "The made-up Botanic garden schema in drawDB. Expanding the gardens table in the sidebar and clicking Add column adds a fifth row to the table card and raises Problems from 0 to 2, then undoing and collapsing returns the schema to the start."
+    },
+    "alt:lucidchart:app:drawdb.slides[2].alt": {
+      "h": "335205aac0b4",
+      "en": "Eleven linked tables of a made-up botanic garden database in drawDB, with a list of the tables on the left and the diagram on the right"
+    },
+    "alt:lucidchart:app:drawdb.slides[3].alt": {
+      "h": "fe4b6d92eb6a",
+      "en": "A made-up flights database in drawDB as DBML text beside the diagram, with a crew_members table typed at the bottom"
+    },
+    "alt:lucidchart:app:drawdb.rev.intro": {
+      "h": "19783366cc44",
+      "en": "drawDB replaces only the database side of Lucidchart, and does that one job cleanly with SQL export included for free."
+    },
+    "alt:lucidchart:app:drawdb.rev.good[0]": {
+      "h": "088bdd275809",
+      "en": "**Documentation travels with the tables.** Table and column notes come through when a sample database design is imported."
+    },
+    "alt:lucidchart:app:drawdb.rev.good[1]": {
+      "h": "bd468f76bbdb",
+      "en": "**Crowded schemas can be tidied automatically.** Its layered layout arranges the tables for you, and hiding line labels makes connections easier to read."
+    },
+    "alt:lucidchart:app:drawdb.rev.good[2]": {
+      "h": "3f221f77da33",
+      "en": "**It writes SQL as well as pictures.** drawDB’s free plan includes SQL export, plus PNGs for colleagues who only need to see the design."
+    },
+    "alt:lucidchart:app:drawdb.rev.bad[0]": {
+      "h": "ae122f92a5d3",
+      "en": "**It does databases and nothing else.** Flowcharts, org charts and architecture diagrams need another tool."
+    },
+    "alt:lucidchart:app:drawdb.rev.bad[1]": {
+      "h": "79ac27e6d2d6",
+      "en": "**Large schemas get crowded.** Users say navigating many tables is hard and the left sidebar gets cluttered."
+    },
+    "alt:lucidchart:app:drawdb.rev.bad[2]": {
+      "h": "be8d58e6c78e",
+      "en": "**Check for missing views after import.** drawDB imported both tables from our PostgreSQL file but left out the view without warning. A SQLite user also reported missing views."
+    },
+    "alt:lucidchart:app:drawdb.rev.q[0].text": {
+      "h": "e16782555c1c",
+      "en": "Navigating large diagrams is hard currently."
+    },
+    "alt:lucidchart:app:drawdb.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "alt:lucidchart:app:drawdb.rev.q[1].text": {
+      "h": "38903a779181",
+      "en": "When there are a large number of tables in the diagram, the table list on the left sidebar becomes cluttered and hard to navigate."
+    },
+    "alt:lucidchart:app:drawdb.rev.q[1].source": {
+      "h": "816df8a68d4a",
+      "en": "GitHub, 2025"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[0].q": {
+      "h": "e39416fa1970",
+      "en": "Can drawDB draw a database I already have?"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[0].a": {
+      "h": "557a2361be20",
+      "en": "Open a SQL file in drawDB. Its documentation also describes a query you can run yourself, then paste the results into the editor."
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[0].sources[0]": {
+      "h": "33bd3f8e4d58",
+      "en": "drawDB’s prices and questions"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[1].q": {
+      "h": "00afa81a3100",
+      "en": "Is it safe to share a private design from drawDB?"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[1].a": {
+      "h": "f6589cbfa0b3",
+      "en": "For a private design, send the file through a channel your team trusts. drawDB’s code shows that opening Share can put a copy online before you send the link."
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[1].sources[0]": {
+      "h": "b43dcd967102",
+      "en": "drawDB’s Share window code"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[2].q": {
+      "h": "06e8752aee61",
+      "en": "Can I bring a Lucidchart database diagram into drawDB?"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[2].a": {
+      "h": "006c51f71f03",
+      "en": "Lucidchart can export SQL and drawDB can open SQL files, but no Lucidchart-made export was tested. We opened 5 of 10 published sample-database SQL files in drawDB; the rest stopped with a syntax error. Lucid says its export omits relationships, so keep a copy of the diagram to reconnect the tables."
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
+      "h": "d25c56f5460d",
+      "en": "Lucidchart on database diagrams"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[2].sources[1]": {
+      "h": "33bd3f8e4d58",
+      "en": "drawDB’s prices and questions"
+    },
+    "alt:lucidchart:app:drawio.intro": {
+      "h": "f7459d370df3",
+      "en": "draw.io is a free diagram app with shape libraries and templates. We haven’t tried draw.io yet, so what follows comes from its makers’ own project pages."
+    },
+    "alt:lucidchart:app:drawio.rev.intro": {
+      "h": "3529dd2de574",
+      "en": "**draw.io is the closest fit here for finished diagrams.** We haven’t tried draw.io yet, so what follows comes from its makers’ own project pages."
+    },
+    "alt:lucidchart:app:drawio.rev.good[0]": {
+      "h": "97040ce879ae",
+      "en": "**Formal shapes that look finished.** draw.io is built around shape libraries and templates, so a flowchart or architecture diagram can look made for customers."
+    },
+    "alt:lucidchart:app:drawio.rev.good[1]": {
+      "h": "6429cacb667f",
+      "en": "**Free, with the source open.** The desktop app is free to use, and the editor source is open, so you can run draw.io on your own computer instead of keeping every diagram in Lucidchart’s cloud."
+    },
+    "alt:lucidchart:app:drawio.rev.good[2]": {
+      "h": "5e57d571ffc7",
+      "en": "**It can export by script.** The desktop app can export diagram files and folders from the command line without opening a window, which suits keeping finished diagrams with your documentation."
+    },
+    "alt:lucidchart:app:drawio.rev.bad[0]": {
+      "h": "54cde3c802ad",
+      "en": "**Live teamwork depends on where you save.** draw.io’s makers say people can edit together in real time on some platforms. The open-source edition on GitHub can’t do that."
+    },
+    "alt:lucidchart:app:drawio.rev.bad[1]": {
+      "h": "4b2db64da29a",
+      "en": "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards."
+    },
+    "alt:lucidchart:app:drawio.rev.bad[2]": {
+      "h": "dc9f2646aae4",
+      "en": "**SVG exports are for embedding, not for editing elsewhere.** draw.io’s makers warn that it is not an SVG editor and that SVG export is intended for embedding in web pages."
+    },
+    "alt:lucidchart:app:drawio.rev.q[0].text": {
+      "h": "10f4b9ea5185",
+      "en": "I love lucidchart but draw provides the same functionality for free"
+    },
+    "alt:lucidchart:app:drawio.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[0].q": {
+      "h": "71a97be26452",
+      "en": "What is really free in draw.io, and where does it stop?"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[0].a": {
+      "h": "f2fbfdb910bd",
+      "en": "**The desktop app and the editor source are free to use.** Its makers sell a paid version to organizations that run draw.io as their own production service."
+    },
+    "alt:lucidchart:app:drawio.rev.qa[0].sources[0]": {
+      "h": "74b9ca453877",
+      "en": "draw.io editor collaboration and license"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[0].sources[1]": {
+      "h": "7f053f9485c3",
+      "en": "draw.io Desktop license"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[1].q": {
+      "h": "bd81fc15976d",
+      "en": "Should I use the web app or the desktop app?"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[1].a": {
+      "h": "5dcbb656cae1",
+      "en": "**Both run the same editor.** The makers run the web version, and Desktop wraps the core editor for Windows, Mac and Linux. Choose Desktop to keep working in files on your computer."
+    },
+    "alt:lucidchart:app:drawio.rev.qa[1].sources[0]": {
+      "h": "f1a1ad677464",
+      "en": "draw.io editor project"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[1].sources[1]": {
+      "h": "58e50318ce16",
+      "en": "draw.io Desktop project"
+    },
+    "alt:lucidchart:out:drawio.action": {
+      "h": "845cc0c9ff54",
+      "en": "Visit draw.io"
+    },
+    "alt:lucidchart:compat.heading": {
+      "h": "f6b5ce7e1811",
+      "en": "Will your Lucidchart diagrams open?"
+    },
+    "alt:lucidchart:compat.body": {
+      "h": "bfa74c35412d",
+      "en": "**Expect some rework when you move.** With draw.io, you can try copying and pasting the diagram. Going back, Lucidchart can import draw.io files, but editing them requires a paid plan. Going back with Mermaid also requires a paid plan, and Lucidchart’s 11 listed Mermaid types don’t include swimlanes."
+    },
+    "alt:lucidchart:compat.evidence": {
+      "h": "4ef987618562",
+      "en": "Lucidchart on Mermaid"
+    },
+    "alt:lucidchart:compat.table.takeaway": {
+      "h": "86ff03c54a5b",
+      "en": "Keep the original and check anything you move. draw.io’s makers recommend copying and pasting the diagram."
+    },
+    "alt:lucidchart:compat.table.caption": {
+      "h": "43e5ccf2d960",
+      "en": "What we say about Lucidchart comes from Lucid’s documentation. We tested opening published Mermaid .mmd files in Excalidraw and Mermaid Live Editor, and published SQL files in drawDB (opening only). We haven’t moved a Lucidchart-made diagram into any of the four, and we didn’t use Lucid’s MCP conversion."
+    },
+    "alt:lucidchart:compat.table.col[0]": {
+      "h": "826fe93f12fe",
+      "en": "Lucidchart diagram in"
+    },
+    "alt:lucidchart:compat.table.col[1]": {
+      "h": "b8de4c677cf7",
+      "en": "Database / SQL transfer"
+    },
+    "alt:lucidchart:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "alt:lucidchart:compat.table.row[0].c[0]": {
+      "h": "34e371ba3581",
+      "en": "Mermaid text opens, Lucid route not tested"
+    },
+    "alt:lucidchart:compat.table.row[0].c[1]": {
+      "h": "6584f6fe9571",
+      "en": "Can’t write SQL"
+    },
+    "alt:lucidchart:compat.table.row[0].c[2]": {
+      "h": "8125cd10858b",
+      "en": "Lucid’s MCP server can export a diagram as Mermaid code, which you could paste into Excalidraw for plain boxes and lines. We tested the opening step with 10 published .mmd flowcharts, all of which opened as editable shapes. We didn’t use the MCP route, so no Lucidchart-made file was tested."
+    },
+    "alt:lucidchart:compat.table.row[1].c[0]": {
+      "h": "34e371ba3581",
+      "en": "Mermaid text opens, Lucid route not tested"
+    },
+    "alt:lucidchart:compat.table.row[1].c[1]": {
+      "h": "bf6ce4e3bdf8",
+      "en": "Draws tables, can’t write SQL"
+    },
+    "alt:lucidchart:compat.table.row[1].c[2]": {
+      "h": "8ccd42fcd48e",
+      "en": "The same Mermaid text opens here with Open MMD file. All 10 published .mmd flowcharts we tried rendered. You change the diagram by editing the text, and you can’t drag the shapes. We didn’t use Lucid’s MCP route, so no Lucidchart-made file was tested."
+    },
+    "alt:lucidchart:compat.table.row[2].c[0]": {
+      "h": "2c9804abf58c",
+      "en": "SQL opens in part, Lucid route not tested"
+    },
+    "alt:lucidchart:compat.table.row[2].c[1]": {
+      "h": "bab5637b388c",
+      "en": "Reads SQL files"
+    },
+    "alt:lucidchart:compat.table.row[2].c[2]": {
+      "h": "a2b2b2887828",
+      "en": "Lucidchart's SQL export omits relationships, so keep the diagram to reconnect tables. We opened 5 of 10 published sample-database SQL files here, choosing each file's matching database type (opening only). The other five stopped with a syntax error, often on statements beyond CREATE TABLE. No Lucidchart-made SQL export was tested. Check for missing views too. A PostgreSQL file's view was left out after import."
+    },
+    "alt:lucidchart:compat.table.row[3].c[0]": {
+      "h": "535c9e2be028",
+      "en": "Copy and paste from Lucidchart"
+    },
+    "alt:lucidchart:compat.table.row[3].c[1]": {
+      "h": "d16948e73a68",
+      "en": "Not checked"
+    },
+    "alt:lucidchart:compat.table.row[3].c[2]": {
+      "h": "5dc69f193890",
+      "en": "draw.io’s makers say you can copy a Lucidchart diagram and paste it straight in. Keep the Lucidchart original until you have checked the shapes and connectors."
+    },
+    "orig:lucidchart:plans": {
+      "h": "6cb25b758301",
+      "en": "Lucidchart’s free plan lets you edit three diagrams."
+    },
+    "orig:lucidchart:guideLink": {
+      "h": "41918947e2aa",
+      "en": "See Lucidchart alternatives"
+    },
+    "orig:lucidchart:ch[0].fit": {
+      "h": "2323f7304df6",
+      "en": "for offices that trade Visio files every day"
+    },
+    "orig:lucidchart:ch[1].fit": {
+      "h": "da34e12f32ef",
+      "en": "for precise drawings on a Mac"
+    },
+    "cmp:lucidchart:gridIntro": {
+      "h": "8fc930579056",
+      "en": "draw.io isn’t in this table because we haven’t compared it feature by feature yet."
+    },
+    "cmp:lucidchart:takeaway": {
+      "h": "f8913a32b849",
+      "en": "**Switch to Excalidraw** if your diagrams start as conversations and speed matters more than polish.\n\n**Switch to Mermaid Live Editor** if your diagrams belong in documents or code and change often.\n\n**Switch to drawDB** if you mostly design databases.\n\n**Stay with Lucidchart** if your team shares a library of formal diagrams, needs its cloud and business icons, or trades Visio files."
+    },
+    "cmp:lucidchart:method": {
+      "h": "33d624624870",
+      "en": "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.\n\nIn drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We haven’t used Lucidchart ourselves. We relied on Lucid’s documentation and reports from people who use it."
+    },
+    "cmp:lucidchart:row:flowcharts.note": {
+      "h": "48959d3ac42b",
+      "en": "drawDB only draws databases."
+    },
+    "cmp:lucidchart:row:place-shapes.note": {
+      "h": "593f7ba5ea0e",
+      "en": "In Mermaid Live Editor, you can type a row and column for a box, but you can’t drag it. In drawDB, you drag a table where you want it, and its position is saved."
+    },
+    "cmp:lucidchart:row:templates.note": {
+      "h": "ab2c47592d05",
+      "en": "Lucidchart’s premium templates need a paid plan. Excalidraw has shape libraries, Mermaid Live Editor has a sample of each diagram type, and drawDB has about 100 example databases."
+    },
+    "cmp:lucidchart:row:keep-many.note": {
+      "h": "9b205f69fd34",
+      "en": "Free Lucidchart lets you edit three diagrams. Free Excalidraw holds one at a time, and Mermaid Live Editor has a history in your browser. drawDB has no limit, but keeps them in one browser."
+    },
+    "cmp:lucidchart:row:together.note": {
+      "h": "ed0310fa6e40",
+      "en": "In Mermaid Live Editor, a link opens a copy. drawDB’s live editing needs its Team Pro plan."
+    },
+    "cmp:lucidchart:row:comments.note": {
+      "h": "5b4e64a6ba5c",
+      "en": "Excalidraw’s comments need Plus. In drawDB’s open-source version, you can add notes to a diagram and a comment to a table, but there are no replies."
+    },
+    "cmp:lucidchart:row:pdf.note": {
+      "h": "4d16f5b38ac7",
+      "en": "Excalidraw’s PDF export needs Plus."
+    },
+    "cmp:lucidchart:row:swimlanes.note": {
+      "h": "c94f08fb183e",
+      "en": "Excalidraw has no lane tool. Draw the lanes yourself. Mermaid Live Editor builds the lanes from your text."
+    },
+    "cmp:lucidchart:row:sequence.note": {
+      "h": "1a6fb16d2d5b",
+      "en": "These show who tells whom, in order. Excalidraw makes one from Mermaid text."
+    },
+    "cmp:lucidchart:row:timelines.note": {
+      "h": "d44077e4d0db",
+      "en": "Lucidchart’s timeline tool needs a paid plan. Excalidraw can import a Gantt chart written as Mermaid text."
+    },
+    "cmp:lucidchart:row:database.note": {
+      "h": "0cd47885e46d",
+      "en": "Excalidraw can turn Mermaid text into tables, but it treats them as plain shapes."
+    },
+    "cmp:lucidchart:row:svg.note": {
+      "h": "e50e211a059e",
+      "en": "An SVG stays sharp at any size."
+    },
+    "cmp:lucidchart:row:spreadsheet.note": {
+      "h": "536960aaf0c2",
+      "en": "Lucidchart brings the data in once. Keeping it up to date needs the Enterprise plan. Excalidraw can turn a pasted table into a simple chart, but not a diagram."
+    },
+    "cmp:lucidchart:row:from-text.note": {
+      "h": "512340564cb0",
+      "en": "Lucidchart needs a paid plan for this. drawDB can save a diagram as Mermaid text, but it can’t turn Mermaid text into a diagram. It opens SQL, DBML and JSON instead."
+    },
+    "cmp:lucidchart:row:icons.note": {
+      "h": "20cd416d6158",
+      "en": "Lucidchart’s premium shape sets need a paid plan. Excalidraw has libraries people share. In Mermaid Live Editor, you type an icon’s name, such as fa:plane."
+    },
+    "cmp:lucidchart:row:history.note": {
+      "h": "4210c12c7676",
+      "en": "Lucidchart needs the Team plan, and drawDB lists it under Solo Pro. Mermaid Live Editor has a history in your browser. In Excalidraw, you can reopen a snapshot if you saved a link to it before making changes."
+    },
+    "cmp:lucidchart:row:sql.note": {
+      "h": "7a4a5375ed96",
+      "en": "Lucidchart’s SQL leaves out the links between tables. drawDB’s PostgreSQL export code writes foreign keys for links between tables."
+    },
+    "cmp:lucidchart:row:visio.note": {
+      "h": "6455b71e768c",
+      "en": "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan."
+    },
+    "cmp:lucidchart:row:ai.note": {
+      "h": "cc08d814c345",
+      "en": "Lucidchart includes AI on every plan for now. Excalidraw allows ten free requests a day, Mermaid Live Editor asks you to make an account, and drawDB’s assistant needs Solo Pro."
+    },
+    "cmp:lucidchart:row:confluence.note": {
+      "h": "a214d9138bae",
+      "en": "Lucidchart needs the Team plan. Mermaid’s makers have a separate Confluence app that asks for an account, and other companies make them for Excalidraw. We found none for drawDB."
+    },
+    "cmp:lucidchart:row:phone.note": {
+      "h": "e4cd9c81d814",
+      "en": "Lucidchart’s iPhone and iPad app needs the Team plan. Excalidraw’s code lets you select and drag shapes on phones and tablets. Mermaid Live Editor lets you edit the diagram text on a phone. In our simulated-touch test of drawDB, we could drag a table at tablet size but not at phone size. A table renamed by a script kept its new name after a reload on both."
+    },
+    "cmp:lucidchart:row:offline.note": {
+      "h": "cd7ec89ef6a8",
+      "en": "In Lucidchart, open the diagram before you lose the connection and keep the tab open. Excalidraw’s makers say its web app works offline. Mermaid Live Editor and drawDB need their own copy running on your computer."
+    },
+    "cmp:lucidchart:row:no-account.note": {
+      "h": "a18f22a07b82",
+      "en": "Lucidchart asks you to sign in before you can draw."
+    },
+    "cmp:lucidchart:row:open-source.note": {
+      "h": "c6f57cfa453c",
+      "en": "Excalidraw and Mermaid Live Editor use the MIT license. drawDB uses the AGPL."
+    },
+    "cmp:lucidchart:fb[0].love": {
+      "h": "b61361f542fa",
+      "en": "**Finished-looking diagrams.** One user praises the built-in AWS icons. Another uses Lucidchart for formal presentations."
+    },
+    "cmp:lucidchart:fb[0].miss": {
+      "h": "0668f8d36f54",
+      "en": "**The same thing for less.** One user says a free app covers the same work."
+    },
+    "cmp:lucidchart:fb[0].q[0].text": {
+      "h": "d6ec858557df",
+      "en": "Lucidchart has worked well for me in the past, with built in AWS icon packs."
+    },
+    "cmp:lucidchart:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "cmp:lucidchart:fb[0].q[1].text": {
+      "h": "10f4b9ea5185",
+      "en": "I love lucidchart but draw provides the same functionality for free"
+    },
+    "cmp:lucidchart:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "cmp:lucidchart:fb[0].q[2].text": {
+      "h": "41edf5eaa8b3",
+      "en": "I use Excalidraw for live diagramming and use LucidChart for our external docs or more formal presentations."
+    },
+    "cmp:lucidchart:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "cmp:lucidchart:fb[1].love": {
+      "h": "43b0e2768bce",
+      "en": "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up."
+    },
+    "cmp:lucidchart:fb[1].miss": {
+      "h": "b56f54c7131a",
+      "en": "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows."
+    },
+    "cmp:lucidchart:fb[1].q[0].text": {
+      "h": "f9f1c28a823a",
+      "en": "No login required, so I've used it a lot for remote job interviews."
+    },
+    "cmp:lucidchart:fb[1].q[0].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "cmp:lucidchart:fb[1].q[1].text": {
+      "h": "bca7e4bb8847",
+      "en": "In excalidraw I can be satisfied with good-enough design."
+    },
+    "cmp:lucidchart:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "cmp:lucidchart:fb[1].q[2].text": {
+      "h": "0cf117bb5964",
+      "en": "I use excalidraw a lot and it's hard to manage different drawings."
+    },
+    "cmp:lucidchart:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:lucidchart:fb[1].q[3].text": {
+      "h": "80c2dff53313",
+      "en": "It also looks very unprofessional so if you ever have to write customer-facing diagrams, you have tool fragmentation."
+    },
+    "cmp:lucidchart:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:lucidchart:fb[2].take": {
+      "h": "d208caee45d5",
+      "en": "**Edit the text and the diagram updates.** Save the text as well as the picture."
+    },
+    "cmp:lucidchart:fb[3].love": {
+      "h": "03f6574d30dc",
+      "en": "**Importing tables.** One user’s SQLite tables came through intact."
+    },
+    "cmp:lucidchart:fb[3].miss": {
+      "h": "5b5fc7b18972",
+      "en": "**Smoother imports.** The same import left out the views."
+    },
+    "cmp:lucidchart:fb[3].q[0].text": {
+      "h": "2a099e8ddb43",
+      "en": "when I uploaded the schema for one of our SQLite databases, the tables came out perfectly, but the views were ignored."
+    },
+    "cmp:lucidchart:fb[3].q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "cmp:lucidchart:qa[0][0]": {
+      "h": "1004f8544c3c",
+      "en": "Is Lucidchart free?"
+    },
+    "cmp:lucidchart:qa[0][1]": {
+      "h": "85b55eb92ad1",
+      "en": "Yes, you can edit three diagrams on the free plan."
+    },
+    "cmp:lucidchart:qa[0][2]": {
+      "h": "ba011578c33c",
+      "en": "Lucidchart’s free plan"
+    },
+    "cmp:lucidchart:qa[1][0]": {
+      "h": "2e7bbdad7eeb",
+      "en": "Which free app is closest to Lucidchart?"
+    },
+    "cmp:lucidchart:qa[1][1]": {
+      "h": "fd7d1da736d8",
+      "en": "**draw.io**, because it’s built around formal shapes and templates, and it’s free too. We haven’t tried it yet. Excalidraw is the pick when you want to sketch a flow together live, and its look is much more casual."
+    },
+    "cmp:lucidchart:qa[1][2]": {
+      "h": "ee7c29805d77",
+      "en": "draw.io"
+    },
+    "cmp:lucidchart:qa[2][0]": {
+      "h": "7dfc0d4de223",
+      "en": "Can I open my Lucidchart files in a free app?"
+    },
+    "cmp:lucidchart:qa[2][1]": {
+      "h": "ffb3574235d9",
+      "en": "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards. Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Mermaid Live Editor or Excalidraw. We haven’t tested copying into draw.io or converting diagrams to Mermaid. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. Lucidchart exports SQL without relationships and drawDB reads SQL, but we haven’t verified the transfer."
+    },
+    "cmp:lucidchart:qa[2][2]": {
+      "h": "22a19c726843",
+      "en": "How to move Lucidchart diagrams to draw.io"
+    },
+    "cmp:lucidchart:qa[3][0]": {
+      "h": "e1f00bb0676b",
+      "en": "Can AI draw the diagram for me?"
+    },
+    "cmp:lucidchart:qa[3][1]": {
+      "h": "792963246a0e",
+      "en": "**Lucidchart includes AI on every plan, and says that could change.** Excalidraw allows ten free requests a day. You can also ask any AI assistant for Mermaid text, then paste it into Mermaid Live Editor or Excalidraw."
+    },
+    "cmp:lucidchart:qa[3][2]": {
+      "h": "2c39fa88c5ff",
+      "en": "AI in each Lucid plan"
+    },
+    "cmp:lucidchart:qa[4][0]": {
+      "h": "d24b6ce4fa32",
+      "en": "Which app is best for designing a database?"
+    },
+    "cmp:lucidchart:qa[4][1]": {
+      "h": "4df87456d9be",
+      "en": "**Try drawDB first.** Its free plan includes SQL export, and you can draw tables without an account. Mermaid Live Editor is good for showing tables in a document, but it doesn’t write SQL."
+    },
+    "cmp:lucidchart:qa[4][2]": {
+      "h": "2ef08c53d9fc",
+      "en": "What drawDB’s free plan includes"
+    },
+    "cmp:lucidchart:qa[5][0]": {
+      "h": "22e5d2ac0afb",
+      "en": "Can I keep my diagrams private?"
+    },
+    "cmp:lucidchart:qa[5][1]": {
+      "h": "78666aac86ae",
+      "en": "Lucidchart keeps your work in its own cloud. **You can run Excalidraw, Mermaid Live Editor or drawDB on your own computer or server** instead. Excalidraw also encrypts shared sessions."
+    },
+    "cmp:lucidchart:qa[5][2]": {
+      "h": "134f3ba42437",
+      "en": "Running drawDB yourself"
+    },
+    "cmp:lucidchart:qa[6][0]": {
+      "h": "606240070a1d",
+      "en": "Who should switch, and who should stay with Lucidchart?"
+    },
+    "cmp:lucidchart:qa[6][1]": {
+      "h": "7a3cd306c360",
+      "en": "**Leave Lucidchart if you only need one kind of diagram and don’t trade Visio files.** Pick Excalidraw for live sketching, Mermaid for text-based diagrams in docs or code, or drawDB for database tables. **Stay with Lucidchart** when a whole team needs one tool for client-ready diagrams, business icons and Visio exchange."
+    },
+    "cmp:lucidchart:qa[6][2]": {
+      "h": "fa69c8d48d13",
+      "en": "Everything in Lucidchart’s plans"
+    },
+    "gr:alternatives/lucidchart:Excalidraw:Development.s": {
+      "h": "f82d7b4ce3c8",
+      "en": "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app."
+    },
+    "gr:alternatives/lucidchart:Excalidraw:Development.st": {
+      "h": "987258b91c64",
+      "en": "No dated releases"
+    },
+    "gr:alternatives/lucidchart:Excalidraw:Performance.s": {
+      "h": "b233c296bfc6",
+      "en": "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job."
+    },
+    "gr:alternatives/lucidchart:Excalidraw:Performance.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
+      "h": "3b19ec672af9",
+      "en": "We haven’t tested this, because we don’t have a separate Lucidchart test account."
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Development.s": {
+      "h": "685125390abc",
+      "en": "The release notes cover several Lucid apps, so we couldn’t verify which months brought updates to Lucidchart."
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Development.st": {
+      "h": "5f1009f86533",
+      "en": "No public record"
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Performance.s": {
+      "h": "b233c296bfc6",
+      "en": "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job."
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Performance.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
+      "h": "7d8d5f6f4b7c",
+      "en": "We couldn’t find dated releases for Mermaid Live Editor itself, separate from the diagram language it uses."
+    },
+    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
+      "h": "987258b91c64",
+      "en": "No dated releases"
+    },
+    "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
+      "h": "b233c296bfc6",
+      "en": "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job."
+    },
+    "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:alternatives/lucidchart:drawDB:User feedback.s": {
+      "h": "e32377c60c4a",
+      "en": "We haven’t verified the 10 firsthand opinions needed to grade user feedback for drawDB."
+    },
+    "gr:alternatives/lucidchart:drawDB:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    }
+  }
+}

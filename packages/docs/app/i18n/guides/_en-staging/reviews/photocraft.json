@@ -1,0 +1,522 @@
+{
+  "kind": "review",
+  "id": "photocraft",
+  "units": {
+    "rev:photocraft:title": {
+      "h": "b3dbda7cd380",
+      "en": "PhotoCraft review 2027: Can it replace Photoshop?"
+    },
+    "rev:photocraft:desc": {
+      "h": "08f769c42f0a",
+      "en": "PhotoCraft brings Photoshop’s layout, shortcuts and PSD workflow to a free early-alpha editor, without Photoshop plug-ins, Generative Fill or clean one-click cutouts."
+    },
+    "rev:photocraft:edition": {
+      "h": "cb4708307641",
+      "en": "Tested December 2026 · PhotoCraft 0.24.6 (web and Mac) · Early alpha"
+    },
+    "rev:photocraft:intro": {
+      "h": "409dea1e3f80",
+      "en": "PhotoCraft mirrors Photoshop’s panels and shortcuts in a free editor, with early-alpha tradeoffs in plug-ins, cutouts, hard-brush curves and complex PSD layers."
+    },
+    "rev:photocraft:v.intro": {
+      "h": "13acb7c5bf7b",
+      "en": "Photoshop users will recognize the panels and shortcuts. **PhotoCraft covers everyday edits, but lacks Photoshop plug-ins and Generative Fill.** Its makers call it early alpha. Get installs the web edition. Most editing examples here use the Mac app."
+    },
+    "rev:photocraft:v.good[0]": {
+      "h": "0e051d7a384b",
+      "en": "**A teammate can still edit your poster text in Photoshop.** The city name we changed in PhotoCraft’s Mac app stayed editable in the PSD. Photoshop also reopened all 26 small sample files, where our only edit was an empty layer. Of the 22 we could compare, 17 looked right in both apps and kept that layer. Check masks, pattern fills, Hue/Saturation layers, artboards, 32-bit color and clipped layers with blend modes. PhotoCraft may show them differently."
+    },
+    "rev:photocraft:v.good[1]": {
+      "h": "f433f6b7ffbe",
+      "en": "**It costs nothing, and you don’t need an account.** With a year’s commitment, Photoshop is $22.99 a month in the US, or $19.99 in a plan with Lightroom. PhotoCraft is open source, with versions for Mac, Windows and Linux. Its documentation says it works offline too."
+    },
+    "rev:photocraft:v.bad[0]": {
+      "h": "6397ab0ed431",
+      "en": "**Crashes and slowdowns still happen.** People report it closing while they work, including one on Windows who was merging layers in version 0.24.6. Save often and keep the original file. If it feels slow, check that it’s using your graphics card and has enough memory."
+    },
+    "rev:photocraft:v.bad[1]": {
+      "h": "b1eda40c2869",
+      "en": "**Cutouts and big removals take handwork.** In PhotoCraft’s Mac app, one click left most of the background around an owl, while Photoshop’s cutout came out clean. Removing a bus left a rough patch you’d have to rebuild with the Clone Stamp. A small star on a soft background disappeared cleanly."
+    },
+    "rev:photocraft:v.bad[2]": {
+      "h": "41170a37e23e",
+      "en": "**Fast lines with a small, hard brush can look jagged.** A quick mouse stroke that was smooth in Photoshop came out as short, straight pieces in PhotoCraft’s Mac app. Big soft brushes were fine. We haven’t tested a pen, so try yours first if you draw for a living."
+    },
+    "rev:photocraft:choice": {
+      "h": "8b24839d118a",
+      "en": "A free, open-source alternative to Photoshop"
+    },
+    "rev:photocraft:reason": {
+      "h": "c3a867c4834a",
+      "en": "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, keyboard shortcuts and layer controls cover much of the same ground. Photoshop plug-ins are the biggest exception."
+    },
+    "rev:photocraft:win.alt": {
+      "h": "df83bf45bd30",
+      "en": "The Bug Nebula in PhotoCraft with the red adjustment hidden"
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "0d9b4467aa8f",
+      "en": "A made-up harbor scene open in PhotoCraft with a Brightness and Contrast adjustment layer. Dragging Brightness from 0 to 64 lightens the image, then dragging it back to 0 restores the start."
+    },
+    "rev:photocraft:slides[0].clip.alt": {
+      "h": "0d9b4467aa8f",
+      "en": "A made-up harbor scene open in PhotoCraft with a Brightness and Contrast adjustment layer. Dragging Brightness from 0 to 64 lightens the image, then dragging it back to 0 restores the start."
+    },
+    "rev:photocraft:slides[1].alt": {
+      "h": "71c70eb396e8",
+      "en": "Loops with visible corners above a smooth wave in PhotoCraft"
+    },
+    "rev:photocraft:slides[2].alt": {
+      "h": "06dad348b9e9",
+      "en": "An owl with much of its background still visible in PhotoCraft"
+    },
+    "rev:photocraft:pw[0].alt": {
+      "h": "cb4479621696",
+      "en": "A layered space poster open in PhotoCraft with the Layers panel visible"
+    },
+    "rev:photocraft:pw[1].alt": {
+      "h": "94f4f1c51d70",
+      "en": "The same layered space poster open in Photoshop"
+    },
+    "rev:photocraft:ps[0].alt": {
+      "h": "71c70eb396e8",
+      "en": "Loops with visible corners above a smooth wave in PhotoCraft"
+    },
+    "rev:photocraft:ps[1].alt": {
+      "h": "f06e94cf71f2",
+      "en": "Smooth loops above a soft wave in Photoshop"
+    },
+    "rev:photocraft:headline": {
+      "h": "7cb207ee3157",
+      "en": "How much Photoshop muscle memory carries over?"
+    },
+    "rev:photocraft:body": {
+      "h": "b4d2eadf1fc1",
+      "en": "**The brush and move shortcuts are the same as Photoshop’s, and each layer sits beside its mask.** You can start editing without relearning the basics."
+    },
+    "rev:photocraft:result": {
+      "h": "7d424380ffae",
+      "en": "Masks stay editable after you close a PhotoCraft project in the Mac app. If you cut away too much hair today, you can paint it back tomorrow without starting over."
+    },
+    "rev:photocraft:snag": {
+      "h": "0fb62d1553e0",
+      "en": "The picture on screen can lag behind your edit. In the Mac app, a mask we’d turned off still looked switched on, though the exported picture was right. Reopening the project fixes the view."
+    },
+    "rev:photocraft:proof": {
+      "h": "e2f90bee2916",
+      "en": "painting-on-a-saved-photocraft-mask"
+    },
+    "rev:photocraft:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:photocraft:tradeoff": {
+      "h": "2f9f63703fac",
+      "en": "Curves, masks and blend modes cover most everyday color work. **Batch retouching is harder to move.** Photoshop plug-ins won’t load, and actions can stop at a command PhotoCraft doesn’t support."
+    },
+    "rev:photocraft:takeaway": {
+      "h": "a5c0b2b9b1cd",
+      "en": "**Switch if you edit photos for yourself and can live with an early alpha.** Save often, because people still report crashes. PhotoCraft can also be a second editor for PSDs. Keep the original and check how each one looks first.\n\n**Stay with Photoshop if you depend on plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object in PhotoCraft’s Mac app, the new picture came out flat. A free editor gets expensive quickly if you have to redo that work by hand."
+    },
+    "rev:photocraft:activity": {
+      "h": "f5077761216e",
+      "en": "The activity chart includes automated code changes. It doesn’t tell you how many new features shipped."
+    },
+    "rev:photocraft:method[0][0]": {
+      "h": "1c48a9b2eb7d",
+      "en": "Photoshop is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
+    },
+    "rev:photocraft:method[1][0]": {
+      "h": "930322083d34",
+      "en": "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We planned to use 20 templates, but only 19 qualified for the test. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop."
+    },
+    "rev:photocraft:method[2][0]": {
+      "h": "a500be5de97d",
+      "en": "We also tried 26 small sample files. They don’t count toward a grade. We used scripts to open and save all 26 in the Mac app and reopen the copies in Photoshop. Of the 22 files we could compare, 17 passed. We left out three 32-bit files and an artboard we couldn’t compare at the same size. To pass, a file has to look right in PhotoCraft, then open in Photoshop from a saved copy with our edit in place and still look right. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. "
+    },
+    "rev:photocraft:method[2][1]": {
+      "h": "71ed0d84539a",
+      "en": "All 26 results"
+    },
+    "rev:photocraft:method[3][0]": {
+      "h": "be1ef7a44426",
+      "en": "Get installs the web edition packaged by Agent-Native. We opened the Photoshop templates in the web edition, and the small sample files and posters in PhotoCraft’s Mac app. We developed one RAW photo in the web edition and ten with the Mac app’s command-line tool. For the color check, we switched off one Hue/Saturation layer in a layered Hubble photo in both Mac apps and compared the two pictures. The feature table links to our tests and to the makers’ documentation."
+    },
+    "rev:photocraft:method[4][0]": {
+      "h": "ebe6f4c9cad8",
+      "en": "We used the Mac app for the brush strokes, cutouts, object removal and Smart Object swaps. We kept the default settings for cutouts, object removal and swaps. "
+    },
+    "rev:photocraft:method[4][1]": {
+      "h": "4aa70c3663f9",
+      "en": "Steps and results"
+    },
+    "rev:photocraft:method[5][0]": {
+      "h": "f8b74d54423d",
+      "en": "Cutouts, object removal, Smart Object swaps, brush strokes and Generative Fill don’t count toward the features grade. If you rely on them, weigh them yourself."
+    },
+    "rev:photocraft:method[6][0]": {
+      "h": "42b2b046748a",
+      "en": "The crash and slowdown reports are on GitHub: "
+    },
+    "rev:photocraft:method[6][1]": {
+      "h": "1dc86319e0cb",
+      "en": "merging layers on Windows"
+    },
+    "rev:photocraft:method[6][2]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:photocraft:method[6][3]": {
+      "h": "df60acd8c857",
+      "en": "clicking one of two selected text fields"
+    },
+    "rev:photocraft:method[6][4]": {
+      "h": "6201111b83a0",
+      "en": " and "
+    },
+    "rev:photocraft:method[6][5]": {
+      "h": "a596e69b571a",
+      "en": "slow menus and level adjustments in version 0.24.6"
+    },
+    "rev:photocraft:method[6][6]": {
+      "h": "06171afe85d5",
+      "en": ". We haven’t reproduced them ourselves."
+    },
+    "rev:photocraft:method[7][0]": {
+      "h": "44d93ce0c6cd",
+      "en": "We count months with a dated release over the past 12 full months, starting with the first full month the app was available. PhotoCraft has had only one so far, November 2026. An app with fewer than six also needs two public updates after its first release, at least two weeks apart. "
+    },
+    "rev:photocraft:method[7][1]": {
+      "h": "91cba5ac5c49",
+      "en": "PhotoCraft releases"
+    },
+    "rev:photocraft:method[8][0]": {
+      "h": "69db6b40e753",
+      "en": "PhotoCraft’s Compatibility grade covers 19 published templates."
+    },
+    "rev:photocraft:method[9][0]": {
+      "h": "14199c9f22e4",
+      "en": "Pictures: A hard brush left corners in the loops we drew quickly; with a soft brush the stroke looked smooth. One click left much of the background around the owl; drawing a box helped, but we still had to clean up the edges. Photoshop kept the loops smooth even when we drew quickly with a small hard brush."
+    },
+    "rev:photocraft:method[10][0]": {
+      "h": "959e3228a011",
+      "en": "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering."
+    },
+    "rev:photocraft:cred[0].text": {
+      "h": "27fc02f7fe23",
+      "en": "The hue and brightness clips show PhotoCraft’s web edition."
+    },
+    "rev:photocraft:compat.heading": {
+      "h": "5142c9bd3efd",
+      "en": "Will your old PSDs look the same?"
+    },
+    "rev:photocraft:compat.body": {
+      "h": "c8c46c8bca0b",
+      "en": "Not always. In small sample files, text, Levels and Curves looked right in PhotoCraft’s Mac app. Check pattern fills, Hue/Saturation layers, masks, and layers that combine blend modes with clipping, along with 32-bit files and artboards. Try a few of your own files before you switch."
+    },
+    "rev:photocraft:compat.evidence": {
+      "h": "c7db2f782044",
+      "en": "See all 26 results"
+    },
+    "rev:photocraft:story:brush-strokes.heading": {
+      "h": "ba9aacabe0b5",
+      "en": "Are the brush strokes smooth?"
+    },
+    "rev:photocraft:story:brush-strokes.b[0].t[0]": {
+      "h": "556d914d9ee4",
+      "en": "Big soft brushes are as smooth as Photoshop’s. **Quick curves with a small hard brush can come out as short, straight pieces**, while Photoshop keeps them smooth. That matters most if you ink or letter by hand. We only used a mouse, so try your own pen before you switch."
+    },
+    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
+      "h": "a3deba6c417a",
+      "en": "A smooth stroke with three loops above a soft wave in Photoshop"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
+      "h": "893b52e96699",
+      "en": "The same loops with visible corners above an equally soft wave in PhotoCraft"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
+      "h": "d41af8499c65",
+      "en": "A close view of the PhotoCraft loops, made of short straight segments"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
+      "h": "949eb4bfafb9",
+      "en": "up close"
+    },
+    "rev:photocraft:story:brush-strokes.credit[0]": {
+      "h": "4dabf5d903d5",
+      "en": "A mouse or pen that sends more positions may draw smoother curves."
+    },
+    "rev:photocraft:story:cutouts.heading": {
+      "h": "fd2eff02ddbb",
+      "en": "How clean are the cutouts?"
+    },
+    "rev:photocraft:story:cutouts.b[0].t[0]": {
+      "h": "15d54a67872b",
+      "en": "This is the feature we’d miss most. Photoshop’s one click separates the owl from the background and keeps the wispy feathers. **PhotoCraft’s Mac app left much of the background attached.** Drawing a box around the owl helps, but it trims the fine feathers along the face, and you’d still have to erase what’s behind the head and between the ears. For hair, fur or feathers, expect to paint the mask by hand. If you mostly need cutouts and have a recent Mac, try "
+    },
+    "rev:photocraft:story:cutouts.b[0].t[1]": {
+      "h": "2348fb633b0b",
+      "en": "Compositor"
+    },
+    "rev:photocraft:story:cutouts.b[0].t[2]": {
+      "h": "6cf9d90c6866",
+      "en": ", which is also free. It took away nearly all of the background behind the same owl."
+    },
+    "rev:photocraft:story:cutouts.b[1].img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "en": "An owl cut out cleanly in Photoshop, with its layer mask showing in the Properties panel"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[0].detail": {
+      "h": "26613805c34c",
+      "en": "one click"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[1].alt": {
+      "h": "1f98bc2940c9",
+      "en": "The same owl in PhotoCraft after one click, with most of the background still attached"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[1].detail": {
+      "h": "26613805c34c",
+      "en": "one click"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[2].alt": {
+      "h": "69afae2c877d",
+      "en": "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[2].detail": {
+      "h": "498b3f19aa47",
+      "en": "with a box"
+    },
+    "rev:photocraft:story:cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "en": "indygnome"
+    },
+    "rev:photocraft:story:cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:photocraft:story:cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "en": "CC BY 2.0"
+    },
+    "rev:photocraft:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "en": "Can it remove an object from a photo?"
+    },
+    "rev:photocraft:story:removing-objects.b[0].t[0]": {
+      "h": "4f5ed579cfbb",
+      "en": "Small ones, yes. **For large objects, expect to finish the repair by hand.** Where Photoshop filled the gap with convincing ground, PhotoCraft left a visible outline and a repeating texture."
+    },
+    "rev:photocraft:story:removing-objects.b[1].img[0].alt": {
+      "h": "21786ee1ce0e",
+      "en": "An abandoned bus in the desert, outlined with the Lasso in PhotoCraft"
+    },
+    "rev:photocraft:story:removing-objects.b[1].img[1].alt": {
+      "h": "f99ab609f39c",
+      "en": "The bus replaced with desert ground in Photoshop"
+    },
+    "rev:photocraft:story:removing-objects.b[1].img[2].alt": {
+      "h": "005e74d618b4",
+      "en": "The bus covered with rough, repeated rock in PhotoCraft"
+    },
+    "rev:photocraft:story:removing-objects.b[2].t[0]": {
+      "h": "28e18d377046",
+      "en": "A small spot on a plain background is much easier. In both Mac apps, a bright star against a soft nebula disappears cleanly."
+    },
+    "rev:photocraft:story:removing-objects.b[3].img[0].alt": {
+      "h": "7a71b19bc307",
+      "en": "A bright star against a soft nebula"
+    },
+    "rev:photocraft:story:removing-objects.b[3].img[1].alt": {
+      "h": "a59746f6843f",
+      "en": "The star removed in Photoshop"
+    },
+    "rev:photocraft:story:removing-objects.b[3].img[2].alt": {
+      "h": "967d93465ef6",
+      "en": "The star removed in PhotoCraft"
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[0]": {
+      "h": "54ff74c97711",
+      "en": "PhotoCraft has no Generative Fill of its own, so you can’t type a prompt to add an object or extend a scene. The "
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[1]": {
+      "h": "06471c99e112",
+      "en": "request for it"
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[2]": {
+      "h": "ebc0c9edfa30",
+      "en": " was still open in December 2026. "
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[3]": {
+      "h": "cbccc3ad7aa2",
+      "en": "OpenFill"
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[4]": {
+      "h": "ea35374a3718",
+      "en": ", a free add-on in beta, says it can do both on a recent graphics card or an Apple silicon Mac. We haven’t tried it, and its guide only lists PhotoCraft versions up to 0.23."
+    },
+    "rev:photocraft:story:removing-objects.credit[0]": {
+      "h": "94d6a11f3fd4",
+      "en": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "rev:photocraft:story:removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:photocraft:story:removing-objects.credit[2]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
+    },
+    "rev:photocraft:st:color-adjustments.heading": {
+      "h": "a45b7d1e2535",
+      "en": "Color adjustments"
+    },
+    "rev:photocraft:st:color-adjustments.body": {
+      "h": "4f677ffdb0cf",
+      "en": "**Check adjustment layers before handing a PSD back.** In the Mac apps, one Hue/Saturation adjustment looked nearly identical, but another file showed a visible color difference."
+    },
+    "rev:photocraft:st:color-adjustments.img[0].alt": {
+      "h": "d849865cbf24",
+      "en": "The Bug Nebula with gold clouds in PhotoCraft, before switching off the Hue/Saturation layer"
+    },
+    "rev:photocraft:st:color-adjustments.img[1].alt": {
+      "h": "ecc1b77ea21a",
+      "en": "The Bug Nebula in turquoise in Photoshop, with one Hue/Saturation layer switched off"
+    },
+    "rev:photocraft:st:color-adjustments.img[2].alt": {
+      "h": "32e25d784682",
+      "en": "The same turquoise nebula in PhotoCraft, with the same layer switched off"
+    },
+    "rev:photocraft:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "en": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:photocraft:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:photocraft:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
+    },
+    "rev:photocraft:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:photocraft:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "en": "See both color tests"
+    },
+    "rev:photocraft:st:color-adjustments.clip.alt": {
+      "h": "ab75d9df8d83",
+      "en": "Snapdragon flowers and leaves in a photo editor; rotating hue by -90 turns orange and yellow flowers violet and pink and browns the green leaves, then returns to the original colors."
+    },
+    "rev:photocraft:st:template-test.heading": {
+      "h": "778d5d28b0ab",
+      "en": "Could a teammate pick up the PSD in Photoshop?"
+    },
+    "rev:photocraft:st:template-test.result": {
+      "h": "c425c380964a",
+      "en": "Yes, for simple text. A word changed in PhotoCraft for Mac stays editable in Photoshop, with its font, size and letter spacing intact. On the poster we checked, it sat a hair farther left than the same change made in Photoshop."
+    },
+    "rev:photocraft:st:template-test.advice": {
+      "h": "ffbfcaa13447",
+      "en": "You’d never notice on a travel poster, but you might on a business card. Editing the type in Photoshop settles it into place. For a print job, proof the final layout in the app that will produce it."
+    },
+    "rev:photocraft:st:template-test.evidence": {
+      "h": "4c067a4c65ac",
+      "en": "See the typography comparison"
+    },
+    "rev:photocraft:qa[0][0]": {
+      "h": "c7027f0d1464",
+      "en": "Can I send a PhotoCraft file to someone who uses Photoshop?"
+    },
+    "rev:photocraft:qa[0][1]": {
+      "h": "bdd9391b26a6",
+      "en": "**Send a PSD and a reference image.** The PSD gives your colleague layers to edit. A PNG gives them a way to spot a shifted headline or a change in color before they start."
+    },
+    "rev:photocraft:qa[0][2]": {
+      "h": "77223535879a",
+      "en": "See the travel poster"
+    },
+    "rev:photocraft:qa[1][0]": {
+      "h": "572f883c0dd3",
+      "en": "Can I keep using my Photoshop plug-ins?"
+    },
+    "rev:photocraft:qa[1][1]": {
+      "h": "d869bab0790a",
+      "en": "**Photoshop plug-ins won’t load in PhotoCraft.** If you depend on one for retouching or batch exports, check whether PhotoCraft has an equivalent tool before switching."
+    },
+    "rev:photocraft:qa[1][2]": {
+      "h": "48909e38b5f7",
+      "en": "Compare the tools"
+    },
+    "rev:photocraft:qa[2][0]": {
+      "h": "938db79a3fac",
+      "en": "Can I change a mask after reopening a project?"
+    },
+    "rev:photocraft:qa[2][1]": {
+      "h": "ace4fa0f68a1",
+      "en": "**Yes.** In PhotoCraft’s Mac app, we reopened a saved project and painted on the same mask again. If the canvas looks out of date, reopen the project to refresh it."
+    },
+    "rev:photocraft:qa[2][2]": {
+      "h": "617f846ce27b",
+      "en": "See how the editors compare"
+    },
+    "rev:photocraft:qa[3][0]": {
+      "h": "40c4166c32a2",
+      "en": "Can PhotoCraft remove a background?"
+    },
+    "rev:photocraft:qa[3][1]": {
+      "h": "3885535f91ff",
+      "en": "In PhotoCraft’s Mac app, one click left much of the background around our owl. Drawing a box helped, but we still had to clean up the edges."
+    },
+    "rev:photocraft:qa[3][2]": {
+      "h": "df6c6447ef65",
+      "en": "Compare the cutouts"
+    },
+    "rev:photocraft:qa[4][0]": {
+      "h": "0d1739c18369",
+      "en": "Can I swap the picture inside a Smart Object?"
+    },
+    "rev:photocraft:qa[4][1]": {
+      "h": "5a78ed52349e",
+      "en": "**Yes, in the layered poster we tried.** In PhotoCraft’s Mac app, one swap updated both copies and kept the mask and blur. If the picture is bent into a shape, such as a waving flag, PhotoCraft can put the new one in flat with no warning. Keep Photoshop for those files."
+    },
+    "rev:photocraft:qa[4][2]": {
+      "h": "565c47e8d8d9",
+      "en": "See how the features compare"
+    },
+    "hl:photocraft[0].text": {
+      "h": "0e6a6dd56e5a",
+      "en": "…I downloaded PhotoCraft… and haven’t looked back. It’s free, it’s familiar, and it does everything I need."
+    },
+    "hl:photocraft[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:photocraft[1].text": {
+      "h": "3736f65a8ee1",
+      "en": "Tried with PhotoCraft do a select based upon color range, to have part removed / alpha channel for transparency. Got so fed up that I ended up reinstalling Gimp."
+    },
+    "hl:photocraft[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
+      "h": "2decb259da6c",
+      "en": "We haven’t finished timing these apps yet."
+    },
+    "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/photocraft:PhotoCraft:Performance.s": {
+      "h": "2decb259da6c",
+      "en": "We haven’t finished timing these apps yet."
+    },
+    "gr:reviews/photocraft:PhotoCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    }
+  }
+}

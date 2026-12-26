@@ -1,0 +1,490 @@
+{
+  "kind": "review",
+  "id": "rustyfiles",
+  "units": {
+    "rev:rustyfiles:title": {
+      "h": "3fb7077b140a",
+      "en": "RustyFiles review 2027: Should your Mac have a second Finder?"
+    },
+    "rev:rustyfiles:desc": {
+      "h": "e289b6a879e2",
+      "en": "RustyFiles puts two folders side by side on a Mac and lets you browse a ZIP before unpacking it, but a ZIP it creates can leave out linked files."
+    },
+    "rev:rustyfiles:edition": {
+      "h": "8923cd7b2905",
+      "en": "Tested December 2026 · RustyFiles 1.3.3 · macOS 26 or later"
+    },
+    "rev:rustyfiles:v.intro": {
+      "h": "0dcc080ef759",
+      "en": "**RustyFiles is worth keeping beside Finder if you sort a lot of photos.** Keep the whole shoot in one pane and your picks in the other. We’d use it to look inside a ZIP, but choose another tool to make one if the contents include linked files."
+    },
+    "rev:rustyfiles:v.good[0]": {
+      "h": "dea3169abba4",
+      "en": "**You can see both ends of a move.** Turn on the second pane, then drag a file across or send it from the menu. If you copy the wrong thing, Undo takes it back. In Finder you’d line up two windows."
+    },
+    "rev:rustyfiles:v.good[1]": {
+      "h": "5f9c55558f47",
+      "en": "**You can look around a ZIP before you unpack it.** Double-click and browse the files inside. That’s handy when you’re trying to find which download has the photo you need."
+    },
+    "rev:rustyfiles:v.good[2]": {
+      "h": "247fd5d57baf",
+      "en": "**You can check a batch of new names before they’re used.** Swap a word, add numbers or change the case, and each new name shows beside the old one. One undo brings all the old names back."
+    },
+    "rev:rustyfiles:v.good[3]": {
+      "h": "bc67dd45856e",
+      "en": "**You can find what’s filling your disk.** Pick a folder and RustyFiles draws what’s inside as blocks, so the biggest stands out. You can see which folders are worth opening first."
+    },
+    "rev:rustyfiles:v.good[4]": {
+      "h": "528eb637052b",
+      "en": "**There’s nothing to move, and nothing to pay.** It shows the same folders and color tags as Finder, so you can go back at any time. It’s free and doesn’t need an account."
+    },
+    "rev:rustyfiles:v.bad[0]": {
+      "h": "290bca984178",
+      "en": "**RustyFiles left a linked file out of our ZIP, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working. An open report lists other actions that miss a file or stop partway. After a big copy, check the files at the destination before you delete the originals."
+    },
+    "rev:rustyfiles:v.bad[1]": {
+      "h": "bdc47343946f",
+      "en": "**The Mac app is still in beta.** It needs macOS 26 or later."
+    },
+    "rev:rustyfiles:v.bad[2]": {
+      "h": "7781845b117e",
+      "en": "**AirDrop lives in Finder here.** The Agent-Native version turns off nearby sharing. In the maker’s Mac download, AirDrop shows under Send with Ferry when you right-click a file. We didn’t try sending a file."
+    },
+    "rev:rustyfiles:v.bad[3]": {
+      "h": "de11e7de4dbd",
+      "en": "**Be careful where you download it.** Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner. Use Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Check Apps & Mods (called Store in older versions) for updates."
+    },
+    "rev:rustyfiles:choice": {
+      "h": "c5663e1c55fe",
+      "en": "A free, open-source file manager with two panes"
+    },
+    "rev:rustyfiles:reason": {
+      "h": "491e04bd23dc",
+      "en": "RustyFiles puts two folders side by side and opens ZIP files like folders. Its Mac version is still in beta."
+    },
+    "rev:rustyfiles:win.alt": {
+      "h": "0f3067becb57",
+      "en": "RustyFiles, a folder of photographs beside the whole project"
+    },
+    "rev:rustyfiles:slides[0].alt": {
+      "h": "d1a4d8a174fc",
+      "en": "Rusty Files with an invented ferry schedule file renamed in the file list."
+    },
+    "rev:rustyfiles:slides[0].clip.alt": {
+      "h": "d1a4d8a174fc",
+      "en": "Rusty Files with an invented ferry schedule file renamed in the file list."
+    },
+    "rev:rustyfiles:slides[1].alt": {
+      "h": "0f3067becb57",
+      "en": "RustyFiles, a folder of photographs beside the whole project"
+    },
+    "rev:rustyfiles:slides[2].alt": {
+      "h": "df6c649e54ce",
+      "en": "RustyFiles, a folder of NASA photographs as large pictures"
+    },
+    "rev:rustyfiles:slides[3].alt": {
+      "h": "0bc6cb1a9fe3",
+      "en": "RustyFiles, inside a ZIP without unpacking it"
+    },
+    "rev:rustyfiles:slides[4].alt": {
+      "h": "0b226081f238",
+      "en": "RustyFiles, every new name before anything changes"
+    },
+    "rev:rustyfiles:slides[5].alt": {
+      "h": "45391d986eab",
+      "en": "RustyFiles, what takes up the most space"
+    },
+    "rev:rustyfiles:headline": {
+      "h": "cfdf392f90d2",
+      "en": "Does it feel at home on a Mac?"
+    },
+    "rev:rustyfiles:body": {
+      "h": "bc15d47bd2f2",
+      "en": "**Two panes keep both folders in view** while you sort files. Tabs let you keep other folders open too."
+    },
+    "rev:rustyfiles:result": {
+      "h": "c5ee8dac97b5",
+      "en": "Finder’s color tags showed up in the RustyFiles sidebar."
+    },
+    "rev:rustyfiles:snag": {
+      "h": "40b76d40ebbb",
+      "en": "Watch the Return key. RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename."
+    },
+    "rev:rustyfiles:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:rustyfiles:tradeoff": {
+      "h": "b8adf521c6be",
+      "en": "**RustyFiles saves a step when you’re looking for a file in a ZIP.** Finder unpacks the whole archive when you open it. RustyFiles lets you browse first. Its public code also shows it can open existing Smart Folders."
+    },
+    "rev:rustyfiles:takeaway": {
+      "h": "abd9fffba4cd",
+      "en": "**Add RustyFiles if you often sort photos between folders or look inside ZIP files.** Keep a backup and check what arrived before deleting the originals.\n\n**Stick with Finder if you rely on iCloud or use a Mac running anything older than macOS 26.** For apps and code projects, check that your archive preserves links and lets programs run before you hand it off."
+    },
+    "rev:rustyfiles:perf": {
+      "h": "953fea3c63f7",
+      "en": "If you often zip big folders of ordinary files, RustyFiles is the clear pick: about 3 seconds where Finder and muCommander took more than 20. Use another tool if the ZIP has to keep linked files or programs working. Finder is the fastest at unpacking and only a few seconds behind RustyFiles at copying. muCommander took about 24 seconds to copy the folder, compared with Finder’s 13. It took about twice as long to unpack. We tested with a folder of 86,602 files, so that’s where you’d feel it."
+    },
+    "rev:rustyfiles:method[0][0]": {
+      "h": "539c116f48a2",
+      "en": "We also copied and zipped four small files with each app, and unpacked a ZIP of them made with macOS’ own zip command. RustyFiles lost a link and the mark that makes a file executable, both when making a ZIP and when unpacking one. When unpacking, it also renamed aux.c to aux_.c. Finder kept everything. When copying, both apps kept everything. That’s why we removed links, executable marks and three files from the test folder, for both apps. With the original folder, RustyFiles would have failed our check. This separate check did not count toward the speed grades."
+    },
+    "rev:rustyfiles:method[1][0]": {
+      "h": "20d94e142b67",
+      "en": "Finder’s test windows were in list view, RustyFiles’ in its own default view. Finder briefly shows a small window of its own when it opens a file. We think it’s the opening effect. It can’t change a time. The two ZIPs differ a little in size: 300.1 MB from Finder and 296.7 MB from RustyFiles. We switched off automatic updates in the Mac’s own settings, but the rental company’s management keeps update checks and downloads on. macOS’ log shows no update check or download during the timed rounds."
+    },
+    "rev:rustyfiles:method[2][0]": {
+      "h": "82293fa94b57",
+      "en": "This is a second, completely new test. The first one stopped on December 24 after two complete rounds and has no grade. Our script threw out its third round three times and then stopped by its own rule: twice because Finder’s progress window had a width the practice round hadn’t shown, and once because the amount of other work on the Mac differed too much between the two apps. Nobody has read the first test’s times, and we used nothing from it."
+    },
+    "rev:rustyfiles:method[3][0]": {
+      "h": "22c9cb315ac1",
+      "en": "Before the second test we changed two limits, the same for both apps. A progress window may now have any width up to 600 by 220 points. And DesktopServicesHelper, the program macOS uses to copy files for Finder, no longer counts as other work. Our rules had always counted it as Finder’s own work, but our script looked for it under a wrong path. That was our mistake."
+    },
+    "rev:rustyfiles:method[4][0]": {
+      "h": "885a0e8eb167",
+      "en": "We found it in an untimed practice round. There the helper used 12.2% of the whole Mac during Finder’s copy and almost nothing before and after. Even with the helper counted, the gap between the two apps in that copy was 6.7 points, under our limit of 10. In the timed rounds the helper used 12.6 to 16.0% during Finder’s copies."
+    },
+    "rev:rustyfiles:method[5][0]": {
+      "h": "53335253f6d0",
+      "en": "Two checks are stricter than in the first test. If macOS corrects its clock during a job, all clock readings around the end have to agree within 10 milliseconds. And before the steadiness check, there have to be ten minutes in a row without Apple update activity. Both can only stop a test, never save one."
+    },
+    "rev:rustyfiles:method[6][0]": {
+      "h": "9b7a6ac396ee",
+      "en": "Before the first test, several practice starts stopped before any round was timed, including once when macOS was busy with Apple update activity, which our steadiness check treats as a stop. Those starts produced no times."
+    },
+    "rev:rustyfiles:method[7][0]": {
+      "h": "f6c020920deb",
+      "en": "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed."
+    },
+    "rev:rustyfiles:method[8][0]": {
+      "h": "1131aae77976",
+      "en": "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. Agent-Native installs 1.3.0. In 1.3.3, we copied, moved, renamed and compressed files, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and our Finder notes draw on Apple’s Mac User Guide and reports from Mac users. We also tried four things ourselves in Finder 26.3 on macOS 26.3.1: sorting folders by size, opening nested folders in columns, giving a file a color tag, and previewing a file on the desktop and moving it into a new folder. On December 24, 2026, in Finder 27.3, we moved a file to the Trash and found another by its name and by a word inside it. We also typed a server’s address into Connect to Server, but didn’t connect. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as "
+    },
+    "rev:rustyfiles:method[8][1]": {
+      "h": "eb220947eaa0",
+      "en": "its public code"
+    },
+    "rev:rustyfiles:method[8][2]": {
+      "h": "68b4bf723038",
+      "en": " shows. The Agent-Native version, 1.3.0, has "
+    },
+    "rev:rustyfiles:method[8][3]": {
+      "h": "7493d3cac4dd",
+      "en": "the same code"
+    },
+    "rev:rustyfiles:method[8][4]": {
+      "h": "ecfa7eae9256",
+      "en": ". The open report about ZIPs and skipped files is "
+    },
+    "rev:rustyfiles:method[8][5]": {
+      "h": "6a5b990ee0b8",
+      "en": "issue 4021"
+    },
+    "rev:rustyfiles:method[8][6]": {
+      "h": "97bc95966510",
+      "en": ". Reports include older versions."
+    },
+    "rev:rustyfiles:cred[0].text": {
+      "h": "5c1edfd0340e",
+      "en": "RustyFiles photos: NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI"
+    },
+    "rev:rustyfiles:compat.heading": {
+      "h": "77a9b077262b",
+      "en": "Using it beside Finder"
+    },
+    "rev:rustyfiles:compat.body": {
+      "h": "a41de15b4ea3",
+      "en": "**Keep a backup.** The Mac app is still in beta and needs macOS 26 or later."
+    },
+    "rev:rustyfiles:compat.evidence": {
+      "h": "c91df2b7c053",
+      "en": "RustyFiles’ documentation"
+    },
+    "rev:rustyfiles:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:rustyfiles:compat.table.takeaway": {
+      "h": "97d09cffd62c",
+      "en": "Check what arrived before deleting the originals."
+    },
+    "rev:rustyfiles:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:rustyfiles:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:rustyfiles:compat.table.row[0].c[0]": {
+      "h": "c89f7d4c69c3",
+      "en": "Same in both apps"
+    },
+    "rev:rustyfiles:compat.table.row[0].c[1]": {
+      "h": "e3ee9fa4fb71",
+      "en": "Nothing to import, and Finder stays usable at any time."
+    },
+    "rev:rustyfiles:compat.table.row[1].c[0]": {
+      "h": "dd3357430f7f",
+      "en": "Linked files left out"
+    },
+    "rev:rustyfiles:compat.table.row[1].c[1]": {
+      "h": "56982936ccb1",
+      "en": "RustyFiles 1.3.3 left out a linked file without warning. A program in the same ZIP wouldn’t run after unpacking. The version Agent-Native installs, 1.3.0, has the same code for skipping links."
+    },
+    "rev:rustyfiles:compat.table.row[2].c[0]": {
+      "h": "5c62db0012fb",
+      "en": "Drag or menu"
+    },
+    "rev:rustyfiles:compat.table.row[2].c[1]": {
+      "h": "02252b7d90c5",
+      "en": "Undo takes a wrong copy back. An open report lists actions that miss a file or stop partway."
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.heading": {
+      "h": "3fa86b3fe86c",
+      "en": "Can I work in two folders at once?"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[0].img[0].alt": {
+      "h": "5f77fdade891",
+      "en": "RustyFiles, two folders side by side"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[0].img[0].detail": {
+      "h": "2953414a172e",
+      "en": "two folders side by side"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[1].t[0]": {
+      "h": "338675d26e6f",
+      "en": "**Yes, and it’s the best reason to add it to a Mac.** Turn on the second pane and you can see where a file is going before you move it, without lining up two Finder windows. Drag it across, or send it to the other side from the menu. If you copy the wrong thing, Undo takes it back."
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.credit[0]": {
+      "h": "009f3361c346",
+      "en": "NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.heading": {
+      "h": "8b3a2d3c5a99",
+      "en": "Can I look inside a ZIP without unpacking it?"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].alt": {
+      "h": "0bc6cb1a9fe3",
+      "en": "RustyFiles, inside a ZIP without unpacking it"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].detail": {
+      "h": "4fb503593528",
+      "en": "inside a ZIP without unpacking it"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[1].t[0]": {
+      "h": "a2f922dd5e03",
+      "en": "**Yes, so you can check a big download before you unpack it.** Double-click a ZIP and look around as if it were a folder. RustyFiles’ public code shows it can also copy out a single file."
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
+      "h": "fde0799cc4e6",
+      "en": "**Use another tool to pack up an app or a code project.** A ZIP we made in RustyFiles 1.3.3 on a Mac left out a linked file without warning. A program in the archive wouldn’t run after unpacking. Test an unpacked copy of your own project before you hand it off."
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
+      "h": "63e2a395f52f",
+      "en": "Can I rename many files at once?"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[0].img[0].alt": {
+      "h": "0b226081f238",
+      "en": "RustyFiles, every new name before anything changes"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[0].img[0].detail": {
+      "h": "746d1d93a2b8",
+      "en": "every new name before anything changes"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[1].t[0]": {
+      "h": "96c4c041d930",
+      "en": "**You can check every new name before you commit to the batch.** Replace a word, add a number, change the case or put something in front of each name. The new names appear beside the old ones as you type, and one Undo puts them all back."
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[2].t[0]": {
+      "h": "233b77972637",
+      "en": "It works in one folder at a time, so a shoot spread over several folders takes several rounds."
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.heading": {
+      "h": "d18124a568d2",
+      "en": "Can it show what’s filling my disk?"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[0].img[0].alt": {
+      "h": "45391d986eab",
+      "en": "RustyFiles, what takes up the most space"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[0].img[0].detail": {
+      "h": "891593d3bb16",
+      "en": "what takes up the most space"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[1].t[0]": {
+      "h": "07ced353f5f4",
+      "en": "**Yes, for finding one big folder quickly.** RustyFiles draws a folder’s contents as blocks, and the biggest block takes up the most space."
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
+      "h": "769d7ed127a6",
+      "en": "**Don’t trust the total straight away.** RustyFiles’ public code shows it skips folders it can’t open, so check the count of skipped folders before you decide what to delete."
+    },
+    "rev:rustyfiles:qa[0][0]": {
+      "h": "a997689714e0",
+      "en": "Is RustyFiles safe?"
+    },
+    "rev:rustyfiles:qa[0][1]": {
+      "h": "34fff94631ad",
+      "en": "Its source is public and it doesn’t need an account. The Mac version is a beta, so keep a backup. Download it only from Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner."
+    },
+    "rev:rustyfiles:qa[0][2]": {
+      "h": "5b3be13b29bd",
+      "en": "The maker’s warning about the lookalike site"
+    },
+    "rev:rustyfiles:qa[1][0]": {
+      "h": "5d1c69e2479e",
+      "en": "How do I install it?"
+    },
+    "rev:rustyfiles:qa[1][1]": {
+      "h": "3aae36fa9f16",
+      "en": "Get it from Apps & Mods (called Store in older versions), or open the download and drag it to Applications, like any other Mac app. RustyFiles’ guide says its Mac download checks for updates. The Agent-Native version disables those checks."
+    },
+    "rev:rustyfiles:qa[1][2]": {
+      "h": "75f061af1310",
+      "en": "How Agent-Native starts RustyFiles"
+    },
+    "rev:rustyfiles:qa[2][0]": {
+      "h": "751a95a0cbcb",
+      "en": "Can I keep using Finder?"
+    },
+    "rev:rustyfiles:qa[2][1]": {
+      "h": "cf65a42e02e6",
+      "en": "Yes. Both apps show the same folders and color tags. You don’t have to import anything."
+    },
+    "rev:rustyfiles:qa[2][2]": {
+      "h": "c91df2b7c053",
+      "en": "RustyFiles’ documentation"
+    },
+    "rev:rustyfiles:qa[3][0]": {
+      "h": "3fcdc4e27f9d",
+      "en": "Can I use RustyFiles on an older Mac?"
+    },
+    "rev:rustyfiles:qa[3][1]": {
+      "h": "3daf3069543c",
+      "en": "You need macOS 26 or later. Agent-Native offers RustyFiles on Macs with Apple silicon."
+    },
+    "rev:rustyfiles:qa[3][2]": {
+      "h": "5ea563a13662",
+      "en": "Mac requirements for the Agent-Native version"
+    },
+    "rev:rustyfiles:qa[4][0]": {
+      "h": "746c0cf620e2",
+      "en": "Does it work on Windows?"
+    },
+    "rev:rustyfiles:qa[4][1]": {
+      "h": "c6e325e4932c",
+      "en": "Yes. There’s a Windows version too. This page covers the Mac version."
+    },
+    "rev:rustyfiles:qa[4][2]": {
+      "h": "c91df2b7c053",
+      "en": "RustyFiles’ documentation"
+    },
+    "rev:rustyfiles:rep:fb[0].love": {
+      "h": "2b9b9054350c",
+      "en": "A Windows reviewer liked **how quickly photo thumbnails appeared** while scrolling."
+    },
+    "rev:rustyfiles:rep:fb[0].miss": {
+      "h": "d7865753d03c",
+      "en": "On Windows 11, one person sometimes couldn’t **start dragging a file or folder**."
+    },
+    "rev:rustyfiles:rep:fb[0].q[0].text": {
+      "h": "ecd655053235",
+      "en": "I opened one of my photo folders, and the thumbnails appeared almost instantly as I scrolled through the large collection."
+    },
+    "rev:rustyfiles:rep:fb[0].q[0].source": {
+      "h": "17effa2bb5f2",
+      "en": "How-To Geek, 2026, on Windows"
+    },
+    "rev:rustyfiles:rep:fb[0].q[1].text": {
+      "h": "b925fa0c106a",
+      "en": "Initiating a drag operation on files or folders intermittently fails."
+    },
+    "rev:rustyfiles:rep:fb[0].q[1].source": {
+      "h": "54f75c55f31e",
+      "en": "GitHub, 2026, on Windows 11"
+    },
+    "rev:rustyfiles:rep:fb[1].love": {
+      "h": "c57d8ad18455",
+      "en": "**Columns, and an app that behaves like the rest of the Mac.**"
+    },
+    "rev:rustyfiles:rep:fb[1].miss": {
+      "h": "6f62eb30a095",
+      "en": "**A search they can trust, and simple things kept simple.**"
+    },
+    "rev:rustyfiles:rep:fb[1].q[0].text": {
+      "h": "feade28551fa",
+      "en": "Finder does have Miller columns, which to me is the best way to manage and explore files."
+    },
+    "rev:rustyfiles:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "rev:rustyfiles:rep:fb[1].q[1].text": {
+      "h": "902219343da7",
+      "en": "it's consistent, and works the way macOS works"
+    },
+    "rev:rustyfiles:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:rustyfiles:rep:fb[1].q[2].text": {
+      "h": "5e60e5929e3c",
+      "en": "Search in Finder sucks"
+    },
+    "rev:rustyfiles:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:rustyfiles:rep:fb[1].q[3].text": {
+      "h": "f39de896d502",
+      "en": "Until the day when I can right-click on a folder and create a folder inside that folder, I'll consider the Finder inferior to the Windows 98 explorer."
+    },
+    "rev:rustyfiles:rep:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "gr:reviews/rustyfiles:Finder:Compatibility.s": {
+      "h": "c310d0e5efa2",
+      "en": "Both work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across."
+    },
+    "gr:reviews/rustyfiles:Finder:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/rustyfiles:Finder:Development.s": {
+      "h": "1bc7f1d73168",
+      "en": "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed."
+    },
+    "gr:reviews/rustyfiles:Finder:Development.st": {
+      "h": "5f1009f86533",
+      "en": "No public record"
+    },
+    "gr:reviews/rustyfiles:Finder:Performance.s": {
+      "h": "bd8126d7dfb6",
+      "en": "We show Finder’s times without a grade. When we repeated Finder’s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%."
+    },
+    "gr:reviews/rustyfiles:Finder:Performance.st": {
+      "h": "f83d298e6751",
+      "en": "Not graded"
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Compatibility.s": {
+      "h": "c310d0e5efa2",
+      "en": "Both work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across."
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Development.s": {
+      "h": "00c370b630af",
+      "en": "RustyFiles first came out in November 2026, so it has no full month of releases to check yet."
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Development.st": {
+      "h": "18fdd549b2ed",
+      "en": "New"
+    }
+  }
+}

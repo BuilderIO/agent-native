@@ -1,0 +1,598 @@
+{
+  "kind": "comparison",
+  "slug": "outlook",
+  "units": {
+    "alt:outlook:lead": {
+      "h": "9d9d2b9ec529",
+      "en": "Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook. **Can Thunderbird or MailCraft handle your work mail and your old Outlook archives?**"
+    },
+    "alt:outlook:overview": {
+      "h": "fee425006ff0",
+      "en": "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too. MailCraft recreates the classic Outlook layout, and its makers say the desktop app imports old .pst archives. "
+    },
+    "alt:outlook:orig.intro": {
+      "h": "5aa73f64427a",
+      "en": "Outlook is Microsoft’s mail and calendar app, with contacts and tasks in the same place."
+    },
+    "alt:outlook:orig.slides[0].alt": {
+      "h": "430be78d7f48",
+      "en": "Microsoft Outlook’s Message List settings with Focused and Other selected"
+    },
+    "alt:outlook:orig.rev.intro": {
+      "h": "6feaccfa6343",
+      "en": "**Outlook is hard to beat if your day runs on meeting invitations, but its search and syncing draw complaints.**"
+    },
+    "alt:outlook:orig.rev.good[0]": {
+      "h": "3f45788e8955",
+      "en": "**Mail and calendar live together.** An invitation arrives, you see what else is on that day, and you answer it. One person moved their phone over for just that reason and wouldn’t go back."
+    },
+    "alt:outlook:orig.rev.good[1]": {
+      "h": "d8805bbcd987",
+      "en": "**You can separate important mail from the rest.** Focused Inbox puts messages in two groups, Focused and Other."
+    },
+    "alt:outlook:orig.rev.good[2]": {
+      "h": "16263b905c63",
+      "en": "**One click can do several jobs.** Outlook’s Quick Steps let you group actions you repeat."
+    },
+    "alt:outlook:orig.rev.bad[0]": {
+      "h": "6b94400b4db1",
+      "en": "**Important mail can be out of sight.** If you use Focused Inbox and can’t find a message, look in Other before you assume it never arrived."
+    },
+    "alt:outlook:orig.rev.bad[1]": {
+      "h": "fad4c4327081",
+      "en": "**Finding an old email can be a struggle.** People say search misses messages they know are there."
+    },
+    "alt:outlook:orig.rev.bad[2]": {
+      "h": "628f8eb937b4",
+      "en": "**Mail can stop arriving.** Some reviewers describe trouble signing in or syncing. If a message seems to be missing, check your inbox on the web before you reinstall Outlook."
+    },
+    "alt:outlook:orig.rev.q[0].text": {
+      "h": "54579989defb",
+      "en": "I hate having my mail and calendar apps separated, so on the phone moved from Apple Mail+Calendar to the Outlook iOS app. Been using it for a couple of years. Can’t imagine going back."
+    },
+    "alt:outlook:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:outlook:orig.rev.qa[0].q": {
+      "h": "8eb3b91ff7f8",
+      "en": "What do you give up by leaving Outlook?"
+    },
+    "alt:outlook:orig.rev.qa[0].a": {
+      "h": "36ee908fa74d",
+      "en": "**Mostly the shortcuts that save clicks.** MailCraft has no Quick Steps, so a job you run with one click becomes several, and we found no one-click equivalent in Thunderbird either. MailCraft has no automatic Focused Inbox, and Thunderbird relies on filters you set yourself. Try those jobs by hand for a few days before you switch."
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "33c0973e5020",
+      "en": "MailCraft’s list of missing features"
+    },
+    "alt:outlook:orig.rev.qa[1].q": {
+      "h": "220ada3e8f8a",
+      "en": "Can you keep Outlook while you try something else?"
+    },
+    "alt:outlook:orig.rev.qa[1].a": {
+      "h": "0a6952d14d8b",
+      "en": "**Yes, and that’s the safest way to switch.** Mail kept on a server, as it is with Microsoft 365 and Gmail, shows up in Outlook and in MailCraft’s desktop app at the same time. Run both for a while before you decide."
+    },
+    "alt:outlook:orig.rev.qa[1].sources[0]": {
+      "h": "d6d8def42958",
+      "en": "MailCraft’s documentation"
+    },
+    "alt:outlook:app:thunderbird.intro": {
+      "h": "fa5071c146c4",
+      "en": "Thunderbird is a free, open-source mail and calendar app for Windows, Mac and Linux. Its calendar can show Google Calendar and calendars from other services."
+    },
+    "alt:outlook:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "en": "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right"
+    },
+    "alt:outlook:app:thunderbird.slides[1].alt": {
+      "h": "b7021eff9ee4",
+      "en": "A working week in Thunderbird’s calendar with events from three calendars in three colors"
+    },
+    "alt:outlook:app:thunderbird.slides[2].alt": {
+      "h": "6a76a8f6b778",
+      "en": "Thunderbird’s Filter Rules window, set to move messages about orders to a folder and tag them"
+    },
+    "alt:outlook:app:thunderbird.rev.intro": {
+      "h": "fc801845b100",
+      "en": "**Thunderbird suits anyone who juggles several accounts and a Google calendar, but it won’t sort your mail for you.**"
+    },
+    "alt:outlook:app:thunderbird.rev.good[0]": {
+      "h": "4591fcb5ae5c",
+      "en": "**One list can hold several accounts.** Unified Folders can show every inbox in one list, including Gmail and work mail."
+    },
+    "alt:outlook:app:thunderbird.rev.good[1]": {
+      "h": "b478e7750088",
+      "en": "**Calendar invitations work by email.** Thunderbird can email guests when you make an event, and save invitations people send you to a synced calendar."
+    },
+    "alt:outlook:app:thunderbird.rev.good[2]": {
+      "h": "6da2edd35cba",
+      "en": "**It costs nothing and needs no new account.** The app is free. You only need the mail and calendar accounts you already have."
+    },
+    "alt:outlook:app:thunderbird.rev.bad[0]": {
+      "h": "341e0477e79d",
+      "en": "**An old .pst file is not enough.** Thunderbird imports Outlook mail only through Outlook itself, on the same Windows computer. Keep the original file until you have checked the copy."
+    },
+    "alt:outlook:app:thunderbird.rev.bad[1]": {
+      "h": "962853f86be7",
+      "en": "**Sorting mail is up to you.** Thunderbird has filters you set yourself. We found no automatic Focused Inbox like Outlook’s, and we found no snooze for a message."
+    },
+    "alt:outlook:app:thunderbird.rev.bad[2]": {
+      "h": "88730fbb1d46",
+      "en": "**Your phone still needs help.** Thunderbird has an Android app, but its iPhone app is still being built. Keep phone calendar alerts set up in another app too."
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].q": {
+      "h": "0fef4cea4ca8",
+      "en": "How well does Thunderbird handle your calendar?"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].a": {
+      "h": "139bec9675e9",
+      "en": "**It’s a good fit if you use Google Calendar.** Thunderbird can show and change your Google events in its own calendar, and they stay in Google Calendar. For invitations, it can email guests when you make an event."
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "8895db7ff26f",
+      "en": "Thunderbird’s code for Google calendars"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].q": {
+      "h": "003db7a26a85",
+      "en": "Will Thunderbird work with your work account?"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].a": {
+      "h": "ac55992dcec8",
+      "en": "**Yes, if your employer allows another mail app.** Thunderbird can set up Microsoft 365 work accounts and show them in one list beside Gmail and Outlook.com. Receiving mail doesn’t prove that sending works, so send a test message before you rely on it."
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "4c12479b4fe9",
+      "en": "Thunderbird account setup for Microsoft 365"
+    },
+    "alt:outlook:app:mailcraft.intro": {
+      "h": "ea070b7d15be",
+      "en": "MailCraft is a free, open-source mail and calendar app for Windows, Mac and Linux. You can explore its classic Outlook layout in Apps & Mods. To connect your own mailbox, download the desktop app from MailCraft."
+    },
+    "alt:outlook:app:mailcraft.slides[0].alt": {
+      "h": "8fab026ebd3d",
+      "en": "MailCraft’s sample inbox with the ribbon across the top, folders on the left and a message open on the right"
+    },
+    "alt:outlook:app:mailcraft.slides[1].alt": {
+      "h": "13aea84086d6",
+      "en": "MailCraft’s import window with choices for where an old Outlook file’s contents go"
+    },
+    "alt:outlook:app:mailcraft.slides[1].caption": {
+      "h": "6df3371c41eb",
+      "en": "To import your own .pst file, use the desktop app."
+    },
+    "alt:outlook:app:mailcraft.slides[2].alt": {
+      "h": "574a3d03d394",
+      "en": "A week of invented meetings in MailCraft’s calendar"
+    },
+    "alt:outlook:app:mailcraft.rev.intro": {
+      "h": "a3dabaa9a1cf",
+      "en": "**MailCraft is for people who miss classic Outlook, and the real test is whether your workplace lets it sign in.**"
+    },
+    "alt:outlook:app:mailcraft.rev.good[0]": {
+      "h": "bd0ccdf84c57",
+      "en": "**The desktop app can open an old Outlook archive.** MailCraft says it imports mail, contacts, calendar entries and tasks from a .pst file."
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "ee0951ad045a",
+      "en": "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations, see when colleagues are free and add a Teams link."
+    },
+    "alt:outlook:app:mailcraft.rev.good[2]": {
+      "h": "6f341c10bade",
+      "en": "**It’s an escape from the new Outlook.** It keeps the classic layout, costs nothing and runs on Windows, Mac and Linux."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[0]": {
+      "h": "d99ad76daa3e",
+      "en": "**Your company may not let it in.** One person’s work account refused it because their employer doesn’t allow outside apps. Ask your IT team first."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[1]": {
+      "h": "86f168547baa",
+      "en": "**Check that you can send as well as receive.** MailCraft’s makers warn that outgoing mail can get stuck in the Outbox on some Outlook.com accounts. Send yourself a test message from the desktop app before you switch."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[2]": {
+      "h": "5c948ee38f15",
+      "en": "**Some everyday tools are missing.** There’s no Snooze button, Quick Steps or Focused Inbox, and it can’t save your mail back out as a .pst."
+    },
+    "alt:outlook:app:mailcraft.rev.q[0].text": {
+      "h": "330ad7bd855a",
+      "en": "This morning, Outlook was stuck on “Trying to connect,” while MailCraft connected and worked without any issues."
+    },
+    "alt:outlook:app:mailcraft.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "en": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:outlook:app:mailcraft.rev.q[1].text": {
+      "h": "89e4395288e0",
+      "en": "My organisation’s Microsoft 365 tenant does not allow custom (third-party) applications, so I cannot sign in to MailCraft with my work account."
+    },
+    "alt:outlook:app:mailcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "en": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:outlook:app:mailcraft.rev.q[2].text": {
+      "h": "240a868c25a5",
+      "en": "Been using it for some time as an user on several different email accounts and I’m genuinely impressed by performance, clean UI and overall approach."
+    },
+    "alt:outlook:app:mailcraft.rev.q[2].source": {
+      "h": "6e2708e77086",
+      "en": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:outlook:app:mailcraft.rev.q[3].text": {
+      "h": "5664ff7ef715",
+      "en": "I wanted to configure all my pop3 accounts ( I only have pop3 ) in mailcraft, but it seems to be impossible."
+    },
+    "alt:outlook:app:mailcraft.rev.q[3].source": {
+      "h": "6e2708e77086",
+      "en": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].q": {
+      "h": "cc6fd15eb4b5",
+      "en": "Is MailCraft a good home for old Outlook archives?"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].a": {
+      "h": "5a1e21ef2b91",
+      "en": "**Possibly, but treat it as a one-way move.** MailCraft’s makers say the desktop app imports .pst files, though we haven’t tried it. The import is a separate copy, so later changes in Outlook won’t carry over, and MailCraft can’t save your mail back out as a .pst. Keep the original file."
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
+      "h": "d6d8def42958",
+      "en": "MailCraft’s documentation"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].q": {
+      "h": "4f621a806852",
+      "en": "How well does MailCraft work away from your desk?"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].a": {
+      "h": "97cf6e1d5de6",
+      "en": "**Not as well as Outlook.** There’s an Android app that only takes Microsoft accounts, and nothing for iPhone, where you’d use the built-in Mail app. On a computer, meeting alerts only appear while MailCraft is running, though a setting keeps it going in the background when you close the window. If you can’t miss a meeting, keep your phone’s calendar alerts on."
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
+      "h": "176d1e0b20f8",
+      "en": "MailCraft on Google Play"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].sources[1]": {
+      "h": "d6d8def42958",
+      "en": "MailCraft’s documentation"
+    },
+    "alt:outlook:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "en": "Visit Thunderbird"
+    },
+    "alt:outlook:compat.heading": {
+      "h": "4ab6841756c0",
+      "en": "Can you move your Outlook mail and archives?"
+    },
+    "alt:outlook:compat.body": {
+      "h": "f97f33c357be",
+      "en": "**Mail on a server moves itself.** When you connect a Microsoft 365 or Gmail account, that mail comes down on its own, so a .pst file only matters for mail stored on your computer."
+    },
+    "alt:outlook:compat.evidence": {
+      "h": "d6d8def42958",
+      "en": "MailCraft’s documentation"
+    },
+    "alt:outlook:compat.table.takeaway": {
+      "h": "a608a7a8a57b",
+      "en": "Keep the original .pst until the copy is checked, and test sending before you rely on a work account."
+    },
+    "alt:outlook:compat.table.caption": {
+      "h": "3d56ce53e34a",
+      "en": "We haven’t tried MailCraft’s desktop .pst import. The Agent-Native version opens a sample inbox; importing your own .pst needs the desktop app."
+    },
+    "alt:outlook:compat.table.col[0]": {
+      "h": "8afea86dc948",
+      "en": "Old .pst archive"
+    },
+    "alt:outlook:compat.table.col[1]": {
+      "h": "aeaab58fd2a7",
+      "en": "Server mail (Microsoft 365 / Gmail)"
+    },
+    "alt:outlook:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "alt:outlook:compat.table.row[0].c[0]": {
+      "h": "5a94064aabc7",
+      "en": "Only through Outlook on the same Windows PC"
+    },
+    "alt:outlook:compat.table.row[0].c[1]": {
+      "h": "9d09144691ef",
+      "en": "Several accounts in one list"
+    },
+    "alt:outlook:compat.table.row[0].c[2]": {
+      "h": "82c10e9aef56",
+      "en": "Your employer may still need to allow another mail app, and a work account must be able to send, not just receive."
+    },
+    "alt:outlook:compat.table.row[1].c[0]": {
+      "h": "2a97b62fa263",
+      "en": "Not tested by us; makers say the desktop app imports it"
+    },
+    "alt:outlook:compat.table.row[1].c[1]": {
+      "h": "bfcc14cf4248",
+      "en": "Desktop app can show the same server mail (documentation)"
+    },
+    "alt:outlook:compat.table.row[1].c[2]": {
+      "h": "216ec6e05ae4",
+      "en": "An imported .pst is a separate copy, so later changes won’t carry over. Quick Steps have no equivalent."
+    },
+    "alt:outlook:cred[0].text": {
+      "h": "4b34b9f76eec",
+      "en": "MailCraft picture: importing .pst files needs the desktop app."
+    },
+    "orig:outlook:plans": {
+      "h": "82727664e8c6",
+      "en": "Outlook for Mac is free for personal use. Microsoft offers ad-free email for a fee. Microsoft 365 Personal includes Word and Excel and costs $9.99 a month or $99.99 a year in the US. Prices checked December 2026."
+    },
+    "orig:outlook:guideLink": {
+      "h": "e4093939fba2",
+      "en": "See free Outlook alternatives"
+    },
+    "orig:outlook:slides[0].alt": {
+      "h": "430be78d7f48",
+      "en": "Microsoft Outlook’s Message List settings with Focused and Other selected"
+    },
+    "orig:outlook:ch[0].fit": {
+      "h": "943d52a602bf",
+      "en": "for mail and calendar with its own phone apps"
+    },
+    "orig:outlook:ch[1].fit": {
+      "h": "1c1c61bbc167",
+      "en": "for moving a small company’s mail off Microsoft"
+    },
+    "cmp:outlook:takeaway": {
+      "h": "077ad18fd1cf",
+      "en": "**Try Thunderbird first if you want a free mail and calendar app for several accounts. Try MailCraft’s desktop app if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.** Stay with Outlook if your employer won’t approve another mail app."
+    },
+    "cmp:outlook:method": {
+      "h": "72fa60aad3ba",
+      "en": "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. We relied on documentation and user reports for sign-in, sending mail and arranging meetings. Thunderbird’s answers come from its makers’ code in the current stable release. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. The comparison doesn’t cover searching mail or attaching files."
+    },
+    "cmp:outlook:row:all-inboxes.note": {
+      "h": "4d8516cdd836",
+      "en": "New Outlook for Windows gained this in late 2026. In MailCraft it’s called All Inboxes. Thunderbird’s Unified Folders mode brings accounts together in one list."
+    },
+    "cmp:outlook:row:focused.note": {
+      "h": "52a3e5d19a26",
+      "en": "Outlook calls this Focused Inbox. We couldn’t confirm which accounts have it. MailCraft can show Gmail’s own groups, such as Promotions, but only for Gmail accounts. We found no automatic sort like this in Thunderbird. You can sort mail yourself with filters you set."
+    },
+    "cmp:outlook:row:invites.note": {
+      "h": "e888fc8a126b",
+      "en": "MailCraft sends invitations and tracks replies with Microsoft 365 work accounts. Exchange servers are a preview, invitations from Outlook.com accounts may not arrive, and it won’t email them from a calendar kept on your computer. Thunderbird emails guests when you make an event, and saves invitations people send you."
+    },
+    "cmp:outlook:row:rules.note": {
+      "h": "9d4296505ed4",
+      "en": "In MailCraft, a Microsoft account’s rules stay on Microsoft’s server when it can run them. Others run on your computer, so leave the app open. Thunderbird’s message filters can run when new mail arrives."
+    },
+    "cmp:outlook:row:snooze.note": {
+      "h": "7054bfec02b8",
+      "en": "On a Mac, Outlook can bring a message back to the inbox at a time you choose. MailCraft has no snooze button yet, though you can set a reminder on a message. We found no snooze for a message in Thunderbird. You can archive it or leave it unread."
+    },
+    "cmp:outlook:row:send-later.note": {
+      "h": "85ea2e968b11",
+      "en": "Outlook for Mac calls this Schedule Send. MailCraft keeps the message on your computer until it’s due. If the app is closed then, the message goes out late, the next time you open MailCraft. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app."
+    },
+    "cmp:outlook:row:other-mail.note": {
+      "h": "cdab5eab1b26",
+      "en": "MailCraft works with Gmail, Yahoo and other mail that uses IMAP, a common standard for mail apps. Drafts you write there stay on that computer, so you won’t find them on your phone. Thunderbird works with Gmail and other mail that uses IMAP too."
+    },
+    "cmp:outlook:row:google-calendar.note": {
+      "h": "ade9a0f62e4c",
+      "en": "Outlook for Mac syncs Google calendars. On Windows, Google’s sync tool requires a Workspace account. MailCraft can only show one from a web link, so you can’t change it there. Thunderbird can show and change your Google events, with no add-on. The events stay in Google Calendar."
+    },
+    "cmp:outlook:row:shared.note": {
+      "h": "4d4bced7ed9e",
+      "en": "Outlook for Mac lets you open a shared mailbox if you have permission. In MailCraft you need a work or school account for this. It works with Microsoft 365, not with an Exchange server yet. Thunderbird can show shared folders that your mail server gives you access to. Whether that includes a shared mailbox depends on the server."
+    },
+    "cmp:outlook:row:rooms.note": {
+      "h": "16bb2cc8ee28",
+      "en": "Outlook’s Room Finder uses your organization’s room lists. MailCraft can show when people are free, but not rooms. In Thunderbird you can add a room as a guest, but there is no room list to browse and book from."
+    },
+    "cmp:outlook:row:encrypted.note": {
+      "h": "4f7d24d4c88d",
+      "en": "Outlook for Mac supports S/MIME with a certificate. MailCraft’s desktop app can sign and encrypt mail, but you can’t open or save the files attached to an encrypted message yet. Thunderbird can sign and encrypt mail. You set up your own key or certificate first."
+    },
+    "cmp:outlook:row:pst.note": {
+      "h": "105adee04cda",
+      "en": "Outlook for Mac offers an import command for Windows .pst archives. MailCraft’s desktop app imports the file but can’t save one. The Agent-Native version can’t import it. Thunderbird imports through Outlook itself, on the same Windows computer. A .pst file on its own is not enough."
+    },
+    "cmp:outlook:row:m365.note": {
+      "h": "86cff8cd373b",
+      "en": "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The Agent-Native version can’t. You can set up a Microsoft 365 account in Thunderbird. We haven’t confirmed that sending works, so check that before you rely on it for work."
+    },
+    "cmp:outlook:row:outlook-com.note": {
+      "h": "dbd2374a1458",
+      "en": "MailCraft can receive this mail. For many newer accounts Microsoft has switched off sending from other apps, so messages wait in the Outbox. Meeting invitations and replies you send may not arrive. Thunderbird can sign in to Outlook.com and Hotmail accounts with Microsoft sign-in. Check that sending works with your account before you rely on it."
+    },
+    "cmp:outlook:row:phone.note": {
+      "h": "135640f155b4",
+      "en": "MailCraft has an Android app for Microsoft accounts only, and nothing for iPhone. Thunderbird has an Android app, but its iPhone app is still being built. Keep phone alerts set up in another app too."
+    },
+    "cmp:outlook:row:linux.note": {
+      "h": "688002d5e2b0",
+      "en": "On Linux, use Outlook in a browser. The unofficial Linux app wraps the web version. MailCraft has its own Linux app. Thunderbird does too, as it does for Windows and the Mac."
+    },
+    "cmp:outlook:fb[0].love": {
+      "h": "9cf1cdc45f87",
+      "en": "**Mail and calendar in one place.** One person switched to Outlook on their phone for that reason and can’t imagine going back."
+    },
+    "cmp:outlook:fb[0].miss": {
+      "h": "c176f863f5c7",
+      "en": "**Mail and search you can count on.** One person couldn’t get new Outlook to sync with some of their accounts. Another says search doesn’t find messages even when they type the exact words."
+    },
+    "cmp:outlook:fb[0].q[0].text": {
+      "h": "54579989defb",
+      "en": "I hate having my mail and calendar apps separated, so on the phone moved from Apple Mail+Calendar to the Outlook iOS app. Been using it for a couple of years. Can’t imagine going back."
+    },
+    "cmp:outlook:fb[0].q[0].source": {
+      "h": "27d663b72438",
+      "en": "Hacker News, October 2025"
+    },
+    "cmp:outlook:fb[0].q[1].text": {
+      "h": "5976ec85d59c",
+      "en": "I couldn’t even get new Outlook to sync with some email accounts."
+    },
+    "cmp:outlook:fb[0].q[1].source": {
+      "h": "65fb754378fe",
+      "en": "Hacker News, June 2026"
+    },
+    "cmp:outlook:fb[0].q[2].text": {
+      "h": "b12e40d4141e",
+      "en": "I have the pro Microsoft copilot subscription at work just so I can search Outlook and teams since the native search doesn’t turn up things when I search exact strings that are in the messages or use filters for other things like sender or recipient."
+    },
+    "cmp:outlook:fb[0].q[2].source": {
+      "h": "648ef51ac3d6",
+      "en": "Hacker News, November 2026"
+    },
+    "cmp:outlook:fb[1].love": {
+      "h": "ec9e631c5ecb",
+      "en": "**Connecting when Outlook couldn’t.** One person had MailCraft working on a morning when Outlook wouldn’t connect."
+    },
+    "cmp:outlook:fb[1].miss": {
+      "h": "c14009155e05",
+      "en": "**Signing in at work.** One person couldn’t sign in because their workplace blocks third-party apps in Microsoft 365. Most reports come from MailCraft’s own problem tracker, where people go when something breaks, so they show what can go wrong, not how often."
+    },
+    "cmp:outlook:fb[1].q[0].text": {
+      "h": "4e6741bf202f",
+      "en": "This morning, Outlook was stuck on “Trying to connect,” while MailCraft connected and worked without any issues. One feature preventing us from switching is the lack of support for the KnowBe4 Phish Alert Button (PAB)."
+    },
+    "cmp:outlook:fb[1].q[0].source": {
+      "h": "bac57ac38f0c",
+      "en": "GitHub, December 2026 (not included in the count)"
+    },
+    "cmp:outlook:fb[1].q[1].text": {
+      "h": "89e4395288e0",
+      "en": "My organisation’s Microsoft 365 tenant does not allow custom (third-party) applications, so I cannot sign in to MailCraft with my work account."
+    },
+    "cmp:outlook:fb[1].q[1].source": {
+      "h": "bac57ac38f0c",
+      "en": "GitHub, December 2026 (not included in the count)"
+    },
+    "cmp:outlook:qa[0][0]": {
+      "h": "acba0bea31ee",
+      "en": "Will MailCraft work with my work account?"
+    },
+    "cmp:outlook:qa[0][1]": {
+      "h": "08b4fff05488",
+      "en": "**Maybe, in the desktop app.** Try signing in there before you plan anything else. Some companies block mail apps they haven’t approved, and an administrator has to allow MailCraft. If yours says no, no setting in MailCraft will get around it."
+    },
+    "cmp:outlook:qa[0][2]": {
+      "h": "e0fe5948aef3",
+      "en": "MailCraft’s account setup"
+    },
+    "cmp:outlook:qa[1][0]": {
+      "h": "a6394bee67df",
+      "en": "Can I bring my old Outlook mail to MailCraft?"
+    },
+    "cmp:outlook:qa[1][1]": {
+      "h": "aa0126ba4c28",
+      "en": "**Yes, in the desktop app.** Its makers say it imports .pst files. We haven’t tried it."
+    },
+    "cmp:outlook:qa[1][2]": {
+      "h": "050e37712135",
+      "en": "What MailCraft can import"
+    },
+    "cmp:outlook:qa[2][0]": {
+      "h": "63d0a051756a",
+      "en": "Will my Outlook rules keep sorting mail if I stop using Outlook?"
+    },
+    "cmp:outlook:qa[2][1]": {
+      "h": "730d53d7ff86",
+      "en": "**Server rules keep running.** Rules marked “on this computer only” in classic Outlook for Windows depend on that app. Check any rule that moves mail into a local folder before you stop using it."
+    },
+    "cmp:outlook:qa[2][2]": {
+      "h": "385200905e9c",
+      "en": "Microsoft’s guide to client and server rules"
+    },
+    "cmp:outlook:qa[3][0]": {
+      "h": "6e4218424472",
+      "en": "Does the Agent-Native version of MailCraft work with my email?"
+    },
+    "cmp:outlook:qa[3][1]": {
+      "h": "2825e4b222b2",
+      "en": "**It opens sample mail, and it can read mail you saved on this computer.** You can import local .eml or .mbox files to read them here. It can’t connect to a live inbox, send or receive mail, or open .pst files; for a live account, download the free MailCraft desktop app."
+    },
+    "cmp:outlook:qa[3][2]": {
+      "h": "b41f2610de6c",
+      "en": "Download MailCraft"
+    },
+    "cmp:outlook:qa[4][0]": {
+      "h": "54c5834f98b2",
+      "en": "Can I use Thunderbird instead of Outlook?"
+    },
+    "cmp:outlook:qa[4][1]": {
+      "h": "fe049be25bc4",
+      "en": "**Yes, for mail and synced calendars.** You can set up Gmail, Outlook.com and Microsoft 365 work accounts in one app. An old .pst file still needs Outlook itself on Windows to import."
+    },
+    "cmp:outlook:qa[4][2]": {
+      "h": "4c12479b4fe9",
+      "en": "Thunderbird account setup for Microsoft 365"
+    },
+    "cmp:outlook:qa[5][0]": {
+      "h": "a86cbbc322da",
+      "en": "Will leaving Outlook delete my mail?"
+    },
+    "cmp:outlook:qa[5][1]": {
+      "h": "46c1f04f67eb",
+      "en": "**Check that you can see your mail in MailCraft before you remove Outlook.** Back up anything stored only on your computer."
+    },
+    "cmp:outlook:qa[5][2]": {
+      "h": "e0fe5948aef3",
+      "en": "MailCraft’s account setup"
+    },
+    "gr:alternatives/outlook:MailCraft:Compatibility.s": {
+      "h": "fe143b860de8",
+      "en": "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use."
+    },
+    "gr:alternatives/outlook:MailCraft:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:alternatives/outlook:MailCraft:Performance.s": {
+      "h": "deeb0c1836c4",
+      "en": "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test."
+    },
+    "gr:alternatives/outlook:MailCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/outlook:MailCraft:User feedback.s": {
+      "h": "35611fa40088",
+      "en": "We verified fewer than 10 firsthand opinions about the MailCraft email app, so we haven’t graded user feedback."
+    },
+    "gr:alternatives/outlook:MailCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Compatibility.s": {
+      "h": "fe143b860de8",
+      "en": "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use."
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
+      "h": "deeb0c1836c4",
+      "en": "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test."
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/outlook:Thunderbird:Performance.s": {
+      "h": "18dc1f47e490",
+      "en": "We haven’t timed Thunderbird against Outlook, because we don’t have a separate Microsoft mailbox for testing."
+    },
+    "gr:alternatives/outlook:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/outlook:Thunderbird:User feedback.s": {
+      "h": "91f8ff25b070",
+      "en": "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird."
+    },
+    "gr:alternatives/outlook:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    }
+  }
+}

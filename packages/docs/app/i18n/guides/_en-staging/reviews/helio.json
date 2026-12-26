@@ -1,0 +1,406 @@
+{
+  "kind": "review",
+  "id": "helio",
+  "units": {
+    "rev:helio:title": {
+      "h": "14cd706263d4",
+      "en": "Helio review: A free, calm place to write music in 2027"
+    },
+    "rev:helio:desc": {
+      "h": "2bed4b41d73a",
+      "en": "Helio is a free app for writing melodies and chords on one shared note grid. Recording voices or guitar and mixing happen in another app."
+    },
+    "rev:helio:edition": {
+      "h": "97d95cf1cd1b",
+      "en": "Tested December 2026 · Helio 3.18 for Mac"
+    },
+    "rev:helio:v.intro": {
+      "h": "a5281615efce",
+      "en": "Helio is closer to a composer’s notebook than a studio. You can see how the parts fit together as you write. Use another app to record vocals or guitar and mix them with the tune."
+    },
+    "rev:helio:v.good[0]": {
+      "h": "6f358b664f83",
+      "en": "**It helps you stay in key.** Name a scale and its rows turn lighter, so a wrong note stands out before you hear it. Helio’s chord menu also starts with chords that fit."
+    },
+    "rev:helio:v.good[1]": {
+      "h": "18440011e32e",
+      "en": "**You can sketch on a phone.** Helio has mobile and desktop editions. If you start a tune on your phone, you’ll need to move the file to your computer yourself."
+    },
+    "rev:helio:v.good[2]": {
+      "h": "0c5b0a3b9072",
+      "en": "**You can change your mind.** Helio keeps saved versions inside the project, so you can try a bolder ending and still go back to yesterday’s."
+    },
+    "rev:helio:v.bad[0]": {
+      "h": "84185d9a68b4",
+      "en": "**You’ll need a separate recorder.** Helio takes notes from a MIDI keyboard, but you can’t record a voice or guitar alongside them."
+    },
+    "rev:helio:v.bad[1]": {
+      "h": "896a00cdd861",
+      "en": "**There are no preset arpeggios.** Helio’s Arpeggiate menu starts empty. You can make a pattern from a selection or add five with the mod from Apps & Mods."
+    },
+    "rev:helio:v.bad[2]": {
+      "h": "3e16f0cbfdec",
+      "en": "**Check your instruments before you commit.** One musician reported that the VST version of the Vital synth crashed Helio."
+    },
+    "rev:helio:choice": {
+      "h": "ca2a16317713",
+      "en": "A free, quiet app for writing melodies and chords"
+    },
+    "rev:helio:reason": {
+      "h": "cabb79d3a9ba",
+      "en": "Helio puts the melody and bass on the same grid, with the notes of your scale lit up. Vocals and guitar recordings happen elsewhere."
+    },
+    "rev:helio:win.alt": {
+      "h": "4581436f383a",
+      "en": "Helio’s example tune, with four colored parts on one large note grid and the scale named above each section"
+    },
+    "rev:helio:slides[0].alt": {
+      "h": "b3583e79aa76",
+      "en": "Four parts in different colors in Helio’s note editor, with A Dorian and A Ionian named along the top"
+    },
+    "rev:helio:headline": {
+      "h": "6420aaab0e8c",
+      "en": "Can Helio replace Ableton Live?"
+    },
+    "rev:helio:body": {
+      "h": "89b687b839c9",
+      "en": "**Helio lets you see how a melody moves against the bass.** Each part has its own color on the same grid. Use another app to record audio, mix tracks or launch clips on stage."
+    },
+    "rev:helio:result": {
+      "h": "ed1492b27786",
+      "en": "Export your melody as MIDI to finish it in another app. In a 16-note melody we exported on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95. We haven’t opened the file in another app."
+    },
+    "rev:helio:snag": {
+      "h": "31d6569f8216",
+      "en": "The same note can have different names in two editors. Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything."
+    },
+    "rev:helio:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:helio:tradeoff": {
+      "h": "2c07ec762484",
+      "en": "**Helio can repeat a passage while you work on it.** Live lets you launch different groups of clips as you play. If you’re trying a new ending at your desk, Helio’s version history lets you keep the old one too."
+    },
+    "rev:helio:takeaway": {
+      "h": "58c3911ca4d4",
+      "en": "**Choose Helio if you think in melodies and chords and want somewhere quiet to work them out**, if you use Linux, or if you’re curious about scales you’ve never played in. It’s free, so it costs nothing to use it beside Ableton Live. **Stay with Ableton Live for audio recording, live performance or mixing.** If you want beats and built-in sounds without paying, openDAW is the better free choice."
+    },
+    "rev:helio:method[0][0]": {
+      "h": "8e84ecfc1894",
+      "en": "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
+    },
+    "rev:helio:method[1][0]": {
+      "h": "0b23ec5b15ad",
+      "en": "Helio has no Development grade, because we couldn’t verify release dates for the versions on its change list."
+    },
+    "rev:helio:cred[0].text": {
+      "h": "693cd19b74b9",
+      "en": "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide."
+    },
+    "rev:helio:compat.heading": {
+      "h": "1150f2badf0f",
+      "en": "Can I open my Ableton Live songs in Helio?"
+    },
+    "rev:helio:compat.evidence": {
+      "h": "45f2c238c406",
+      "en": "How we checked MIDI export in Helio for Mac"
+    },
+    "rev:helio:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:helio:compat.table.takeaway": {
+      "h": "af7e70ec756d",
+      "en": "Move notes as MIDI, and keep the Live Set for everything recorded."
+    },
+    "rev:helio:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:helio:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:helio:compat.table.row[0].c[0]": {
+      "h": "2bc8e8952d2f",
+      "en": "Not tried with a file from Live"
+    },
+    "rev:helio:compat.table.row[0].c[1]": {
+      "h": "56afd6cf1d66",
+      "en": "Helio opens MIDI files, so export the clip from Live as MIDI."
+    },
+    "rev:helio:compat.table.row[1].c[0]": {
+      "h": "ac55aeba9dea",
+      "en": "No .als loader in its code"
+    },
+    "rev:helio:compat.table.row[1].c[1]": {
+      "h": "bba6035998f9",
+      "en": "We read Helio 3.18’s source: its open dialog takes .helio and MIDI files, and no loader for a Live Set appears in the code. We could not try a .als file ourselves, because the maker publishes no release build we may use. Keep the Live Set for your recordings, instruments and effects."
+    },
+    "rev:helio:compat.table.row[2].c[0]": {
+      "h": "4351aedb968f",
+      "en": "Pitches carry; velocity shifts"
+    },
+    "rev:helio:compat.table.row[2].c[1]": {
+      "h": "c069ef97fcbf",
+      "en": "In a short melody on a Mac, pitches and timing survived the export. Each note’s velocity went from 96 to 95."
+    },
+    "rev:helio:story:scales.heading": {
+      "h": "be31add4f4cd",
+      "en": "Can Helio help me write in a scale I don’t know?"
+    },
+    "rev:helio:story:scales.body": {
+      "h": "9127a871475c",
+      "en": "**Yes. Helio lights up the rows that belong to your scale**, so it’s easier to spot a note that doesn’t fit. A tune can change scale partway through, and the lighter rows change with it. The Custom scale mod adds Studio Blues, a scale you can edit yourself. Listen through the passage again after changing its scale, because some notes can move."
+    },
+    "rev:helio:story:scales.img[0].alt": {
+      "h": "05c970186158",
+      "en": "A Dorian section followed by an A Ionian section in Helio, with different rows highlighted in each"
+    },
+    "rev:helio:story:scales.img[1].alt": {
+      "h": "8c44f1b72488",
+      "en": "Helio’s example with its first section changed to a scale called Studio Blues, so some of the notes have moved"
+    },
+    "rev:helio:story:arpeggios.heading": {
+      "h": "51263509dbe7",
+      "en": "Can Helio turn chords into arpeggios?"
+    },
+    "rev:helio:story:arpeggios.body": {
+      "h": "4e77b8806fbb",
+      "en": "**Yes, once you give Helio a pattern.** Create one from selected notes or use the Arpeggio patterns mod to add five. Select a chord of at least three notes, open Arpeggiate and press A to hear the choices. Undo brings the chord back. Live’s arpeggiator comes with the app."
+    },
+    "rev:helio:story:arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "en": "Five arpeggio patterns in a Helio menu, from Alberti to Up and down, beside the notes one of them made"
+    },
+    "rev:helio:story:saving.heading": {
+      "h": "a3805fcf7ca7",
+      "en": "Does Helio keep my work when I close it?"
+    },
+    "rev:helio:story:saving.body": {
+      "h": "6e13132ab6d4",
+      "en": "**Yes. On a Mac, our edited melody was still there after we quit and reopened Helio.** Before you rewrite a passage, save a version in the project. Then you can return to the earlier idea without keeping a folder full of copies. Keep a backup of the project somewhere else too."
+    },
+    "rev:helio:story:saving.img[0].alt": {
+      "h": "787e7380f3fc",
+      "en": "A sixteen-note melody in Helio with the highest note raised and selected"
+    },
+    "rev:helio:qa[0][0]": {
+      "h": "bab29552cb68",
+      "en": "Is Helio really free?"
+    },
+    "rev:helio:qa[0][1]": {
+      "h": "429bd3aa309f",
+      "en": "Yes. Helio is free and open source. Ableton Live Intro normally costs $99 and allows up to 16 tracks."
+    },
+    "rev:helio:qa[0][2]": {
+      "h": "616de3ffaca3",
+      "en": "Ableton’s prices"
+    },
+    "rev:helio:qa[1][0]": {
+      "h": "8aa132aab986",
+      "en": "Can Helio use my VST plug-ins?"
+    },
+    "rev:helio:qa[1][1]": {
+      "h": "561781eec8f3",
+      "en": "On a computer, yes. Try the instruments you rely on before moving a whole piece. One musician reported that the VST version of Vital crashed Helio."
+    },
+    "rev:helio:qa[1][2]": {
+      "h": "1c97ac5be326",
+      "en": "Plug-in reports for Helio"
+    },
+    "rev:helio:qa[2][0]": {
+      "h": "0c81a7e3e0ab",
+      "en": "Can Helio export a finished song?"
+    },
+    "rev:helio:qa[2][1]": {
+      "h": "38bfe965bca7",
+      "en": "Yes, as WAV, FLAC or OGG, and as MIDI if you’ll finish it elsewhere. We haven’t exported sound from Helio ourselves, so listen to the whole file before you share it."
+    },
+    "rev:helio:qa[2][2]": {
+      "h": "1bd41fef4564",
+      "en": "Helio’s export menu, in its code"
+    },
+    "rev:helio:qa[3][0]": {
+      "h": "1f151e00dcdc",
+      "en": "Can I write music on my phone with Helio?"
+    },
+    "rev:helio:qa[3][1]": {
+      "h": "7c20df0ccaad",
+      "en": "Yes. Helio has versions for iPhone, iPad and Android. You’ll need to move the file yourself when you switch devices."
+    },
+    "rev:helio:qa[3][2]": {
+      "h": "1565c5abb206",
+      "en": "Helio’s downloads"
+    },
+    "rev:helio:qa[4][0]": {
+      "h": "3324c99147c2",
+      "en": "Does Helio work with a MIDI keyboard?"
+    },
+    "rev:helio:qa[4][1]": {
+      "h": "06c04a50ef89",
+      "en": "Yes. Helio’s guide says to choose your keyboard in the audio settings and press F12 to record. This records the notes you play. To capture the sound of the keyboard itself, use an audio recorder."
+    },
+    "rev:helio:qa[4][2]": {
+      "h": "9aa5024fdad1",
+      "en": "Helio’s guide"
+    },
+    "rev:helio:rep:fb[0].love": {
+      "h": "49bca77b56cc",
+      "en": "**One group changed how they write songs.** They try ideas in Session View and leave the order of the song until mixdown."
+    },
+    "rev:helio:rep:fb[0].miss": {
+      "h": "98e3f98ff03b",
+      "en": "**Stability matters on stage.** One musician reports crashes in almost every session. Another had trouble running Live on Linux."
+    },
+    "rev:helio:rep:fb[0].q[0].text": {
+      "h": "228922e2b354",
+      "en": "I love Ableton and use it a ton, but man does it crash almost every session for me"
+    },
+    "rev:helio:rep:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "rev:helio:rep:fb[0].q[1].text": {
+      "h": "13f1b7027d87",
+      "en": "I do music production as a hobby and Ableton Live doesn't play nice with Linux"
+    },
+    "rev:helio:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "rev:helio:rep:fb[1].love": {
+      "h": "a996785ba9cc",
+      "en": "**The chord suggestions stand out.** One musician singled out the wheel that suggests chords. Another liked how smoothly the interface responds."
+    },
+    "rev:helio:rep:fb[1].miss": {
+      "h": "887bab38d5fd",
+      "en": "**The note names can take getting used to.** One musician wanted to see E-flat where Helio showed D-sharp."
+    },
+    "rev:helio:rep:fb[1].q[0].text": {
+      "h": "8b5367b83f20",
+      "en": "I really liked the UI of this app. It feels very smooth and looks amazing"
+    },
+    "rev:helio:rep:fb[1].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "en": "Hacker News, 2021"
+    },
+    "rev:helio:rep:fb[1].q[1].text": {
+      "h": "79e8ac2974ea",
+      "en": "I'm trying to get Vital to work with Helio, but this seems to crash the application when I try to run the VST version of the plugin from the app"
+    },
+    "rev:helio:rep:fb[1].q[1].source": {
+      "h": "816df8a68d4a",
+      "en": "GitHub, 2025"
+    },
+    "rev:helio:note:loops": {
+      "h": "39098eb5be96",
+      "en": "Helio can repeat a stretch of the piece while you work on it."
+    },
+    "rev:helio:note:microphone": {
+      "h": "9f814f216123",
+      "en": "Helio works with notes, not recordings."
+    },
+    "rev:helio:note:midi-keyboard": {
+      "h": "a9754f49044b",
+      "en": "Press F12 to record in Helio."
+    },
+    "rev:helio:note:warping": {
+      "h": "aedbe4474f7e",
+      "en": "Ableton Live calls this warping. Helio has no recordings to stretch."
+    },
+    "rev:helio:note:takes": {
+      "h": "67b0f4bdb7f3",
+      "en": "Ableton Live lets you build one performance from the best parts of each take."
+    },
+    "rev:helio:note:controller": {
+      "h": "3af45e88ab29",
+      "en": "We couldn’t confirm that turning a knob can control a setting in Helio."
+    },
+    "rev:helio:note:notes": {
+      "h": "68ebaa038f34",
+      "en": "Helio highlights the notes in your scale behind the parts on the grid."
+    },
+    "rev:helio:note:automation": {
+      "h": "b7b4bea91409",
+      "en": "Draw the curve by hand in Helio."
+    },
+    "rev:helio:note:mix-export": {
+      "h": "2dafa79324d3",
+      "en": "Helio saves WAV, FLAC and OGG."
+    },
+    "rev:helio:note:vst": {
+      "h": "8738ce78d493",
+      "en": "Helio can host VST plug-ins on a computer. One musician reported a crash with the Vital synth."
+    },
+    "rev:helio:note:linux": {
+      "h": "a893818a7f76",
+      "en": "Helio has a Linux edition. Ableton offers Live for Mac and Windows."
+    },
+    "rev:helio:note:phone": {
+      "h": "5a21ccf5965f",
+      "en": "Helio has iPhone, iPad and Android versions. The Agent-Native version is for Mac."
+    },
+    "rev:helio:note:arpeggios": {
+      "h": "0cb0483f09eb",
+      "en": "The Arpeggio patterns mod for Helio adds five patterns to a tool that comes empty."
+    },
+    "hl:helio[0].text": {
+      "h": "285936d831de",
+      "en": "I must say, my favourite feature so far is the chord suggestion wheel (dunno if this interface has a name)."
+    },
+    "hl:helio[0].source": {
+      "h": "449545b8d69d",
+      "en": "Hacker News, 2017"
+    },
+    "hl:helio[1].text": {
+      "h": "40fb4d6ae3b2",
+      "en": "I really liked the UI of this app. It feels very smooth and looks amazing."
+    },
+    "hl:helio[1].source": {
+      "h": "e8a31ec03d5c",
+      "en": "Hacker News, 2021"
+    },
+    "hl:helio[2].text": {
+      "h": "cebc42bc5828",
+      "en": "Even with all these esoteric features, there is no such thing as, say, Eb. There is only D#."
+    },
+    "hl:helio[2].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "hl:helio[3].text": {
+      "h": "8fd8a95db4bf",
+      "en": "Though it seem quite capable and polished, the Android version was a bit annoying to use."
+    },
+    "hl:helio[3].source": {
+      "h": "e8a31ec03d5c",
+      "en": "Hacker News, 2021"
+    },
+    "gr:reviews/helio:Ableton Live:Performance.s": {
+      "h": "56f1335bdbb1",
+      "en": "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app."
+    },
+    "gr:reviews/helio:Ableton Live:Performance.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:reviews/helio:Helio:Compatibility.s": {
+      "h": "a3127c032b51",
+      "en": "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up."
+    },
+    "gr:reviews/helio:Helio:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:reviews/helio:Helio:Performance.s": {
+      "h": "56f1335bdbb1",
+      "en": "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app."
+    },
+    "gr:reviews/helio:Helio:Performance.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    }
+  }
+}

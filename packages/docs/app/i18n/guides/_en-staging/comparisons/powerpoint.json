@@ -1,0 +1,806 @@
+{
+  "kind": "comparison",
+  "slug": "powerpoint",
+  "units": {
+    "alt:powerpoint:lead": {
+      "h": "a49ef0a6ee1a",
+      "en": "**If your next talk is an update to last year’s slides, DeckCraft is the free app to try.** Open Slide is for starting fresh, ideally with an AI coding agent writing the slides."
+    },
+    "alt:powerpoint:overview": {
+      "h": "aa1441b15cc9",
+      "en": "**DeckCraft** opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. **Open Slide** suits a new talk, especially if you already use Claude Code or Codex. **Google Slides** lets a team edit together in a browser and return a PowerPoint file."
+    },
+    "alt:powerpoint:orig.intro": {
+      "h": "71928f0db42d",
+      "en": "PowerPoint is Microsoft’s presentation app for writing, arranging and presenting slides."
+    },
+    "alt:powerpoint:orig.slides[0].alt": {
+      "h": "5e31bd86f758",
+      "en": "A galaxy slide from a NASA talk in PowerPoint for Mac, with the ribbon on top, thumbnails on the left and notes below."
+    },
+    "alt:powerpoint:orig.slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "en": "The cover of the NASA talk in PowerPoint for Mac."
+    },
+    "alt:powerpoint:orig.slides[2].alt": {
+      "h": "38fa750a84e7",
+      "en": "The title of the galaxy slide selected in PowerPoint for Mac, with its font shown in the ribbon."
+    },
+    "alt:powerpoint:orig.slides[3].alt": {
+      "h": "236c9d34aea2",
+      "en": "All 31 slides of the NASA deck as a grid in PowerPoint for Mac."
+    },
+    "alt:powerpoint:orig.slides[4].alt": {
+      "h": "9a03c3f63006",
+      "en": "The Transitions tab in PowerPoint for Mac with Fade chosen for the galaxy slide."
+    },
+    "alt:powerpoint:orig.rev.intro": {
+      "h": "837693e5d5a6",
+      "en": "PowerPoint is the reference for its own files, so a deck from a colleague or client looks the way its author meant."
+    },
+    "alt:powerpoint:orig.rev.good[0]": {
+      "h": "cf4fb97b95c4",
+      "en": "**It doubles as a quick diagram tool.** One user draws business and technical diagrams right on the slide, without opening another app."
+    },
+    "alt:powerpoint:orig.rev.good[1]": {
+      "h": "884360e71302",
+      "en": "**Research talks are its home ground.** One person who has worked in computer vision labs for years calls it the best tool for research presentations."
+    },
+    "alt:powerpoint:orig.rev.bad[0]": {
+      "h": "a356271795cb",
+      "en": "**Some settings take hunting.** One user describes checking three or four places for options like the space around text in a table."
+    },
+    "alt:powerpoint:orig.rev.bad[1]": {
+      "h": "5e148151b078",
+      "en": "**Copilot’s slides need fixing by hand.** One user found misaligned bullets and parts of the slide running off the screen."
+    },
+    "alt:powerpoint:orig.rev.q[0].text": {
+      "h": "b4d1ae3f1a71",
+      "en": "MS PowerPoint is the best for making slides for talks/classes. Used Keynote and Impress seriously, too."
+    },
+    "alt:powerpoint:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "alt:powerpoint:orig.rev.q[1].text": {
+      "h": "4569bf0f9e71",
+      "en": "Sometimes I find myself hunting through 3 or 4 of these places for some obscure (e.g. table padding) option."
+    },
+    "alt:powerpoint:orig.rev.q[1].source": {
+      "h": "33361c4b5831",
+      "en": "Hacker News, 2020"
+    },
+    "alt:powerpoint:orig.rev.q[2].text": {
+      "h": "836a6f85eb24",
+      "en": "Bullet points were out of alignment, and several things just went off-screen."
+    },
+    "alt:powerpoint:orig.rev.q[2].source": {
+      "h": "f7b5c1db13a2",
+      "en": "Hacker News, 2025, on slides made by Copilot"
+    },
+    "alt:powerpoint:orig.rev.link": {
+      "h": "fdca6f3587c0",
+      "en": "Visit Microsoft PowerPoint"
+    },
+    "alt:powerpoint:orig.rev.qa[0].q": {
+      "h": "3f65dae18275",
+      "en": "How can I see all my slides at once in PowerPoint for Mac?"
+    },
+    "alt:powerpoint:orig.rev.qa[0].a": {
+      "h": "1c7273d68a86",
+      "en": "**Use Slide Sorter.** It puts the whole deck in a grid so you can check the order without paging through the talk."
+    },
+    "alt:powerpoint:orig.rev.qa[0].sources[0]": {
+      "h": "1211fee59248",
+      "en": "Our screenshot of Slide Sorter in PowerPoint for Mac"
+    },
+    "alt:powerpoint:app:deckcraft.intro": {
+      "h": "4f184d4328bb",
+      "en": "DeckCraft opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them."
+    },
+    "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "c0a95797c71f",
+      "en": "DeckCraft open on a travel slideshow, with thumbnails on the left and the title slide in the middle."
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+      "h": "4ffa4094d973",
+      "en": "The NASA cover slide in DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
+      "h": "781b4750a7c8",
+      "en": "A text box selected on a NASA slide in DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[3].alt": {
+      "h": "f443db4604c4",
+      "en": "The NASA deck as a grid of thumbnails in DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[4].alt": {
+      "h": "f2a76993e3df",
+      "en": "The Transitions tab in DeckCraft above a NASA slide."
+    },
+    "alt:powerpoint:app:deckcraft.rev.intro": {
+      "h": "a217481367ab",
+      "en": "DeckCraft is the closest free match for PowerPoint’s window, though the web edition Get installs can’t use your computer’s fonts, and the pictures here show the Mac app."
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[0]": {
+      "h": "0fbb41159d47",
+      "en": "**PowerPoint users can start right away.** In DeckCraft for Mac, you click a heading to edit it on the slide, with your notes underneath."
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[1]": {
+      "h": "8e411996602a",
+      "en": "**Reordering a talk is quick.** On the Mac, open the slide sorter and drag a slide to its new spot."
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[0]": {
+      "h": "2f1596fbcca9",
+      "en": "**The show itself is the weak spot.** People have reported video that won’t start, a space bar that stops moving the slides on, and private notes visible in a shared screen. Rehearse on the computer you’ll present from."
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[1]": {
+      "h": "1b61a6ff4c4e",
+      "en": "**Expect to fix some slides.** When published decks failed in the web edition, the usual faults were text wrapping onto an extra line and symbols showing as empty boxes."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].text": {
+      "h": "c7f7d2c68726",
+      "en": "And it's much better at opening pptx files…"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].source": {
+      "h": "e3a25ff8673c",
+      "en": "Hacker News, 2026, comparing DeckCraft with LibreOffice and OnlyOffice"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].text": {
+      "h": "3bcb447be743",
+      "en": "Transitions appear stuttery, laggy, and less fluid than expected."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "en": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].text": {
+      "h": "47824299be04",
+      "en": "I wanted to display a presentation from my university lecturer but it does not display correctly in DeckCraft, whereas in MS Powerpoint it is perfect."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].source": {
+      "h": "6e2708e77086",
+      "en": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].q": {
+      "h": "18be10b366af",
+      "en": "Will my PowerPoint decks look the same in DeckCraft?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].a": {
+      "h": "bb20ba127123",
+      "en": "**Check the fonts first.** The web edition can’t use your computer’s fonts. If a heading no longer fits, try the desktop app with the original font installed."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[0]": {
+      "h": "66914afce769",
+      "en": "A bug report about a lecturer’s slides"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[1]": {
+      "h": "bbb33b2f76dc",
+      "en": "DeckCraft’s documentation"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].q": {
+      "h": "169f1d990842",
+      "en": "Will my PowerPoint animations play in DeckCraft?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].a": {
+      "h": "c5847235360c",
+      "en": "**It depends on the effect.** DeckCraft’s documentation lists 64 animation effects. Click through any slide that builds up in steps before the day."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].sources[0]": {
+      "h": "a242b8731887",
+      "en": "DeckCraft on what’s missing"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].q": {
+      "h": "1c72abafe87b",
+      "en": "Can DeckCraft open old .ppt files?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].a": {
+      "h": "d75b36e48b14",
+      "en": "**Yes, but they lose a lot.** Animations, sound and video are dropped, and tables and charts can’t be edited normally. If you can, save them as PPTX in PowerPoint first."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].sources[0]": {
+      "h": "a242b8731887",
+      "en": "DeckCraft on what’s missing"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].q": {
+      "h": "4b557525846a",
+      "en": "Can I turn a DeckCraft deck into a video?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].a": {
+      "h": "1cf1e5e9ee63",
+      "en": "**No, not as a normal video file.** It saves an animated GIF with one picture per slide, without transitions. For a real video, record your screen while you present."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].sources[0]": {
+      "h": "a242b8731887",
+      "en": "DeckCraft on what’s missing"
+    },
+    "alt:powerpoint:app:openslide.intro": {
+      "h": "b3a999706eb5",
+      "en": "Open Slide is a free browser slide editor whose terminal version lets an AI agent write the slides as code."
+    },
+    "alt:powerpoint:app:openslide.slides[0].alt": {
+      "h": "09c90eec24aa",
+      "en": "Open Slide with a made-up Product Launch Brief deck. Clicking slide two opens the traction slide, then clicking slide one returns to the cover."
+    },
+    "alt:powerpoint:app:openslide.slides[0].clip.alt": {
+      "h": "09c90eec24aa",
+      "en": "Open Slide with a made-up Product Launch Brief deck. Clicking slide two opens the traction slide, then clicking slide one returns to the cover."
+    },
+    "alt:powerpoint:app:openslide.slides[1].alt": {
+      "h": "58423fb03528",
+      "en": "Open Slide with the built-in Product Launch Brief sample deck. Opening the Notes bar shows speaker notes for slide 1, appends Ship Feb 18. to the end, removes that addition, and closes the Notes panel."
+    },
+    "alt:powerpoint:app:openslide.slides[1].clip.alt": {
+      "h": "58423fb03528",
+      "en": "Open Slide with the built-in Product Launch Brief sample deck. Opening the Notes bar shows speaker notes for slide 1, appends Ship Feb 18. to the end, removes that addition, and closes the Notes panel."
+    },
+    "alt:powerpoint:app:openslide.slides[2].alt": {
+      "h": "7547d97f1714",
+      "en": "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide"
+    },
+    "alt:powerpoint:app:openslide.slides[2].credit.text": {
+      "h": "3d804dca5c21",
+      "en": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:powerpoint:app:openslide.rev.intro": {
+      "h": "40a2e8bb4e55",
+      "en": "Open Slide makes most sense if you already work with Claude Code or Codex, and its AI side needs the terminal version, not the one Get installs."
+    },
+    "alt:powerpoint:app:openslide.rev.good[0]": {
+      "h": "654b6e26317c",
+      "en": "**You can hand over a list of edits at once.** Open Slide’s documentation says that in the terminal version you pin notes to slides and your agent works through them together."
+    },
+    "alt:powerpoint:app:openslide.rev.good[1]": {
+      "h": "eceb66cd1ff8",
+      "en": "**Your notes stay in view.** The presenter window shows your speaker notes while you present."
+    },
+    "alt:powerpoint:app:openslide.rev.good[2]": {
+      "h": "a4ba9ec9954a",
+      "en": "**A finished deck can be a web page.** Put it on any web host and send a link, so nobody needs PowerPoint to see it."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[0]": {
+      "h": "1fccb9ce7577",
+      "en": "**Your old decks stay behind.** We found no PowerPoint importer in Open Slide 2.6.0, so an existing talk has to be rebuilt or kept in PowerPoint."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[1]": {
+      "h": "be19959fbe34",
+      "en": "**PowerPoint copies need tidying.** Two users report lost animations in its exports, and another says tables are hard to edit."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[2]": {
+      "h": "e6a5f7398813",
+      "en": "**Nothing checks the layout for you.** In the terminal version, your agent needs a browser tool to see its slides. Without one, text can run past the edge and nobody notices until you present."
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].text": {
+      "h": "7351ae623c03",
+      "en": "Current export is fine visually, it just makes tables hard to edit after .pptx generation…"
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "en": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].text": {
+      "h": "0a7b1ee5b419",
+      "en": "When several people review a deck on the same self-hosted Open Slide instance, it’s hard to tell who left each comment."
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "en": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].q": {
+      "h": "017394ee1fb4",
+      "en": "Do I have to pay for AI to use Open Slide?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].a": {
+      "h": "c812db89d5b7",
+      "en": "**It depends on your agent.** Open Slide itself is free. The terminal version uses your Claude Code or Codex login, so there’s no separate key to set up. Without an agent you can still edit a deck by hand."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].sources[0]": {
+      "h": "2ac7aabe8add",
+      "en": "Open Slide’s documentation"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].q": {
+      "h": "e6e049b169f0",
+      "en": "Can Open Slide make portrait or 4:3 slides?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].a": {
+      "h": "4f34ecd29300",
+      "en": "**No.** Every slide is widescreen, 1920 by 1080. There have been requests for other slide shapes."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[0]": {
+      "h": "365edbaca906",
+      "en": "Open Slide issue 404"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[1]": {
+      "h": "2ac7aabe8add",
+      "en": "Open Slide’s documentation"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].q": {
+      "h": "ae9ff9c86769",
+      "en": "Can I present from Open Slide on a video call?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].a": {
+      "h": "dd56012f3b28",
+      "en": "**Yes, but rehearse the call.** One presenter reports that if the shared tab drops out of full screen, the show ends and your presenter window stops controlling the slides."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].sources[0]": {
+      "h": "e324884418ac",
+      "en": "Open Slide issue 661"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].q": {
+      "h": "efd1b04e3c87",
+      "en": "Is Open Slide good for slides with code or math?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].a": {
+      "h": "48292b67273d",
+      "en": "**It depends. Code works, but formulas are a weak spot.** Your agent has to color code by hand, and a teacher who needs real fractions and sums found them close to impossible."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].sources[0]": {
+      "h": "19f1dad96a16",
+      "en": "Open Slide issue 467"
+    },
+    "alt:powerpoint:app:google-slides.intro": {
+      "h": "4fad2bb4d142",
+      "en": "Google Slides is Google’s presentation app in the browser, for editing together with other people. It opened all 11 PowerPoint decks we tried."
+    },
+    "alt:powerpoint:app:google-slides.rev.intro": {
+      "h": "305439029729",
+      "en": "**Slides is where a deck gets built together in a browser, then saved as a PowerPoint file.**"
+    },
+    "alt:powerpoint:app:google-slides.rev.good[0]": {
+      "h": "bf5a4a11aecd",
+      "en": "**Your PowerPoint file stays a PowerPoint file.** Upload it to Drive and edit it in Slides: Google says changes auto-save to the file in its original Office format, so a colleague in PowerPoint still gets a .pptx, not a conversion."
+    },
+    "alt:powerpoint:app:google-slides.rev.good[1]": {
+      "h": "b78e6d7a4e52",
+      "en": "**Several people can build it at once, with comments and a way back.** Collaborators can edit, comment and take assigned tasks in real time, and version history shows who changed what, in color, with one-click restore of an earlier version."
+    },
+    "alt:powerpoint:app:google-slides.rev.good[2]": {
+      "h": "613535338ae7",
+      "en": "**It presents with live captions, and works offline once set up.** Present from Slides with captions from your voice in Chrome, Edge or Safari, type speaker notes by voice, and turn on offline access beforehand to create and edit with no connection."
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[0]": {
+      "h": "a026f40af78f",
+      "en": "**Embedded charts and videos become pictures.** SmartArt becomes a Google Drawing, and macros don’t work. That happens when you edit the PowerPoint file in Slides, not only if you convert it."
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[1]": {
+      "h": "4a0c4442d09c",
+      "en": "**Presenting extras sit behind paid plans.** Recording a presentation inside Slides, presenting from Meet with Slides controls in one place, and speaker spotlight are premium features on some Workspace Business and Enterprise plans."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].q": {
+      "h": "64914bcac78f",
+      "en": "Can I keep working in PowerPoint format?"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].a": {
+      "h": "f28e4599e181",
+      "en": "**Yes, without converting.** Double-click the .pptx in Drive, choose Open with Google Slides, and edits save back to the original Office file. Editing it in Slides turns embedded charts and videos into pictures and SmartArt into a Drawing, and macros do not work there. Convert it to a Slides copy only when you need add-ons or Apps Script."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[0]": {
+      "h": "ef463e862257",
+      "en": "Google on working with Office files"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[1]": {
+      "h": "3f1ee7d6313e",
+      "en": "Google on switching from PowerPoint to Slides"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].q": {
+      "h": "e15961a4d08e",
+      "en": "What happens when my Google storage fills up?"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].a": {
+      "h": "dd8b4f4c0149",
+      "en": "**You can’t create new presentations or edit affected files until you free up space or buy more storage.** The free 15 GB is shared across Gmail, Drive and Photos."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].sources[0]": {
+      "h": "c67cbd48b40d",
+      "en": "Google on how your storage works"
+    },
+    "alt:powerpoint:out:google-slides.action": {
+      "h": "ab7554be4826",
+      "en": "Visit Google Slides"
+    },
+    "alt:powerpoint:compat.heading": {
+      "h": "6e4dce29bee4",
+      "en": "Will your PowerPoint decks open?"
+    },
+    "alt:powerpoint:compat.body": {
+      "h": "f93ac1fee980",
+      "en": "**DeckCraft opened our PowerPoint files, but 7 of 19 published decks had layout or symbol problems in the web edition.** Open Slide can’t import them. Google Slides opened a separate set of 11 decks, and we could reach the last slide in each. We didn’t check the layout or reopen edits in PowerPoint, so we haven’t graded Slides."
+    },
+    "alt:powerpoint:compat.evidence": {
+      "h": "bbb33b2f76dc",
+      "en": "DeckCraft’s documentation"
+    },
+    "alt:powerpoint:compat.table.takeaway": {
+      "h": "94bf35520031",
+      "en": "Keep your PowerPoint originals until DeckCraft’s copy has been opened and checked."
+    },
+    "alt:powerpoint:compat.table.caption": {
+      "h": "96c4760e2321",
+      "en": "DeckCraft’s web edition cannot use your computer’s fonts. In a separate comparison with its command-line tool, the words matched in 25 of 26 decks and speaker notes matched in all 26. All 1,108 animations remained, but the files stored some of them differently in five decks."
+    },
+    "alt:powerpoint:compat.table.col[0]": {
+      "h": "7dbd312626e6",
+      "en": "PowerPoint file (.pptx)"
+    },
+    "alt:powerpoint:compat.table.col[1]": {
+      "h": "9413fbd35a7c",
+      "en": "Old .ppt file"
+    },
+    "alt:powerpoint:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "alt:powerpoint:compat.table.row[0].c[0]": {
+      "h": "39256c69e213",
+      "en": "12 of 19 passed"
+    },
+    "alt:powerpoint:compat.table.row[0].c[1]": {
+      "h": "47a13a5b9272",
+      "en": "Opens, with losses"
+    },
+    "alt:powerpoint:compat.table.row[0].c[2]": {
+      "h": "c8e26b00adac",
+      "en": "In DeckCraft’s web edition 0.20.0, 12 of 19 decks looked right on the slides we checked. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files lose animations, sound and video in DeckCraft."
+    },
+    "alt:powerpoint:compat.table.row[1].c[0]": {
+      "h": "38f12553b332",
+      "en": "No way found"
+    },
+    "alt:powerpoint:compat.table.row[1].c[1]": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "alt:powerpoint:compat.table.row[1].c[2]": {
+      "h": "5f62b32e42ed",
+      "en": "Start those talks again, or keep them in PowerPoint or DeckCraft."
+    },
+    "alt:powerpoint:compat.table.row[2].c[0]": {
+      "h": "7b68d0b8f824",
+      "en": "11 of 11 opened"
+    },
+    "alt:powerpoint:compat.table.row[2].c[1]": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "alt:powerpoint:compat.table.row[2].c[2]": {
+      "h": "cc7304a774bb",
+      "en": "Google says edits save back to the original Office file, embedded charts and videos become pictures, SmartArt becomes a Drawing, and macros do not work."
+    },
+    "alt:powerpoint:cred[0].text": {
+      "h": "5d7631a1b57c",
+      "en": "Galaxy pictures: NASA and STScI"
+    },
+    "alt:powerpoint:cred[1].text": {
+      "h": "d2cff8144ba1",
+      "en": "Open Slide picture: our Agent-Native version."
+    },
+    "orig:powerpoint:plans": {
+      "h": "c9eac3d3ed07",
+      "en": "Microsoft 365 Personal includes desktop PowerPoint for $9.99 a month or $99.99 a year. PowerPoint on the web is free. Checked December 2026."
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "en": "Compare PowerPoint alternatives"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "en": "A NASA galaxy slide open in PowerPoint for Mac, with the ribbon on top and thumbnails on the left"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "en": "A galaxy slide from a NASA talk in PowerPoint for Mac, with the ribbon on top, thumbnails on the left and notes below."
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "en": "The cover of the NASA talk in PowerPoint for Mac."
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "en": "The title of the galaxy slide selected in PowerPoint for Mac, with its font shown in the ribbon."
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "en": "All 31 slides of the NASA deck as a grid in PowerPoint for Mac."
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "en": "The Transitions tab in PowerPoint for Mac with Fade chosen for the galaxy slide."
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "en": "for a full free office suite that opens PowerPoint files"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "en": "for polished talks on a Mac, iPhone or iPad"
+    },
+    "cmp:powerpoint:gridIntro": {
+      "h": "a192d6f19e07",
+      "en": "**Of the two alternatives we tested, only DeckCraft opens and saves PowerPoint files.** Open Slide has no PowerPoint importer, so start it from a blank deck or from slides your agent writes as code. Google Slides lets several people edit a deck at once. Its feature ratings come from Google’s help pages."
+    },
+    "cmp:powerpoint:takeaway": {
+      "h": "c2e88ef01c33",
+      "en": "**Stay with PowerPoint** if you depend on video. If you only present now and then, try the free web version before paying.\n\n**Choose DeckCraft** if you want to stop paying and keep your existing decks. Check each deck before you present, because 7 of 19 didn’t come through right in our test. It suits people who write their own slides and present from their own computer.\n\n**Choose Open Slide** if you start most decks from scratch, already use an AI coding agent and care more about design than about PowerPoint files."
+    },
+    "cmp:powerpoint:method": {
+      "h": "4bbb4a695f00",
+      "en": "Google’s release notes don’t always say when an update reached everyone, so we couldn’t confirm a full year of release dates for Google Slides.\n\nPowerPoint is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nOn December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. Google’s comparison with PowerPoint confirms that people can edit a deck together on SharePoint or OneDrive. We didn’t try that ourselves.\n\nWe found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall.\n\nHomebrew lists a new version of PowerPoint for Mac in each of the 12 months we checked.\n\nAgent-Native installs DeckCraft’s web edition, version 0.20.0. We tested it in Chrome with 19 published PowerPoint files: 12 passed. A file passed only if it looked right in DeckCraft, PowerPoint opened DeckCraft’s saved copy with our edit in place, and that copy looked right in PowerPoint. By step, 12 of 19 looked right in DeckCraft, all 19 opened in PowerPoint with the edit in place, and 18 of the 19 copies looked right in PowerPoint. Every failing deck failed the first step. The most common faults were text that wrapped onto extra lines and overlapped something else, and symbols that showed as empty boxes. A different font alone didn’t count as a fault. The web edition replaced some fonts even when they were installed, such as Arial, and its Rescan Installed Fonts button loaded nothing in our test. We didn’t prove that fonts caused any fail. Two AI models each judged pictures of five slides in each deck, not every slide. Where they disagreed, a third model decided. Two of the seven failing decks each failed only because of one picture that was decided 2 to 1. We’d planned 20 decks, but too few passed our checks for picture rights and private details. When we joined the two sets, the results of 8 earlier decks were already known, and four of them had used an older edit list. One deck ran on a second Mac.\n\nIn an earlier, separate check, we saved 26 PowerPoint decks with DeckCraft 0.20.0’s command-line tool and compared their contents before and after. It didn’t test the web edition, so it doesn’t count toward the grade. The decks came from NASA and public GitHub projects, including lectures, conference talks and Chinese-language slides. Words matched in 25, notes in all 26, and all 1,108 animations were still there, though in five decks some had changed inside. Three decks saved again from DeckCraft’s window matched the tool’s files exactly. We then opened all 26 in PowerPoint for Mac and looked closely at a few slides in one deck. In 24 we also changed a word, saved and opened the deck again. That worked in 23. In a Chinese-language deck, PowerPoint removed content it couldn’t read. These totals leave out four other decks we also ran, because we can’t share those files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried one file in the Agent-Native version using Chrome. We haven’t judged slides an AI agent writes.\n\nEach app’s user feedback sources are listed with its reports. We also quote GitHub issues to illustrate problems, but they don’t count toward a grade. Prices were checked on each maker’s site."
+    },
+    "cmp:powerpoint:row:slide-layouts.note": {
+      "h": "da2b700a8d64",
+      "en": "Open Slide has themes instead of layouts with placeholders. Your agent builds each page."
+    },
+    "cmp:powerpoint:row:pictures-and-charts.note": {
+      "h": "99ab593385c3",
+      "en": "In PowerPoint for Mac, we put a picture and a chart on a slide, and the chart changed when we changed its numbers. DeckCraft inserts pictures and charts, but editing a chart’s data is only partly done. Open Slide’s terminal version inserts pictures, and its charts are written as code. Inserting pictures is turned off in the Agent-Native version."
+    },
+    "cmp:powerpoint:row:themes.note": {
+      "h": "a06bacd38ec1",
+      "en": "Microsoft PowerPoint and DeckCraft give a whole deck one look with a theme or master that sets colors, fonts and layouts. In Open Slide’s terminal version, name a theme and the agent uses its fonts and colors throughout the deck."
+    },
+    "cmp:powerpoint:row:editable-pptx-files.note": {
+      "h": "872c3bab1ce9",
+      "en": "DeckCraft opens and saves PPTX. Open Slide can’t open PowerPoint files, so keep a copy in PowerPoint, DeckCraft or Google Slides. Slides turns embedded charts and videos into pictures."
+    },
+    "cmp:powerpoint:row:shapes.note": {
+      "h": "6b68b2e93271",
+      "en": "Microsoft PowerPoint and DeckCraft add shapes with text, align them, and change which is in front. Open Slide lets you add, line up and stack rectangles, rounded rectangles, ellipses and lines. Its instructions don’t mention typing inside a shape."
+    },
+    "cmp:powerpoint:row:tables.note": {
+      "h": "a5e157617917",
+      "en": "Microsoft PowerPoint and DeckCraft insert an editable table on a slide. Open Slide has no button for adding a table, but you or a coding agent can write one in the slide’s code."
+    },
+    "cmp:powerpoint:row:presenter-view.note": {
+      "h": "8a369a245873",
+      "en": "DeckCraft opens presenter view as a separate window. Drag it to the right screen before you start."
+    },
+    "cmp:powerpoint:row:pdf-export.note": {
+      "h": "98d7f8595f2f",
+      "en": "DeckCraft can add notes or handouts. Open Slide can’t export a PDF from Safari."
+    },
+    "cmp:powerpoint:row:slide-comments.note": {
+      "h": "25818b95f5ac",
+      "en": "Open Slide pins comments to an element so your agent can act on them."
+    },
+    "cmp:powerpoint:row:hidden-slides.note": {
+      "h": "5df000cb946d",
+      "en": "Open Slide can’t do this itself. The Skip slides mod adds it, but only in the Agent-Native version of Open Slide."
+    },
+    "cmp:powerpoint:row:slide-transitions.note": {
+      "h": "e0c18ba317c2",
+      "en": "Some effects look different in DeckCraft. Rehearse the ones that matter."
+    },
+    "cmp:powerpoint:row:print-handouts.note": {
+      "h": "272f0dca8b9e",
+      "en": "DeckCraft prints through a PDF. Choose handouts, then pick your printer in the PDF viewer that opens. Open Slide can’t do this itself. The Print handouts mod adds a page with room for notes, but only in the Agent-Native version. In PowerPoint for Mac, File > Print offers handouts with 2, 3, 4, 6 or 9 slides per page. We saved a three-per-page handout as a PDF, with lines for notes beside each slide. We didn’t print on paper or try the other layouts."
+    },
+    "cmp:powerpoint:row:live-editing.note": {
+      "h": "2f58d9e33f9c",
+      "en": "In PowerPoint, save the deck to SharePoint or OneDrive to edit it together. In Google Slides, you can see your teammates’ changes as they work. With DeckCraft and Open Slide, take turns with the file."
+    },
+    "cmp:powerpoint:row:font-replacement.note": {
+      "h": "600834089359",
+      "en": "DeckCraft changes only the font you name, so repeat it for each one. Open Slide does it in the Design panel. In PowerPoint for Mac, Replace Fonts changed one font to another throughout our six-slide test deck in one step. The deck had no notes, charts or grouped shapes. In Google Slides, changing the theme changes its fonts. We couldn’t confirm a way to replace one font everywhere."
+    },
+    "cmp:powerpoint:row:macro-decks.note": {
+      "h": "ea7f4eb814b6",
+      "en": "DeckCraft and Google Slides don’t support PPTM files. If you have a PPTX copy without macros, use that instead. In PowerPoint for Mac, a macro we wrote ourselves ran after the usual warning and was still there after saving. We didn’t try macros made on Windows."
+    },
+    "cmp:powerpoint:fb[0].love": {
+      "h": "31353397a24e",
+      "en": "People like PowerPoint for **quick diagrams** and for lining things up. One person in academia calls it “the best tool to prepare research presentations”."
+    },
+    "cmp:powerpoint:fb[0].miss": {
+      "h": "ef1d8ebda256",
+      "en": "People complain about **fiddly controls**, weak slides from Copilot and a web version that falls short."
+    },
+    "cmp:powerpoint:fb[0].q[0].text": {
+      "h": "d1cb37fdbb23",
+      "en": "I am a fan of Microsoft's Powerpoint because I can use it quickly draw any kind of business or technical diagram I want."
+    },
+    "cmp:powerpoint:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "en": "Hacker News, 2022"
+    },
+    "cmp:powerpoint:fb[0].q[1].text": {
+      "h": "e14e51497d3c",
+      "en": "I’ve worked in academia for years (in computer vision labs) and I can confidently say that PowerPoint is the best tool to prepare research presentations."
+    },
+    "cmp:powerpoint:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].love": {
+      "h": "78335dcdc0c0",
+      "en": "One fan likes **how DeckCraft handles PowerPoint files** on a modest laptop."
+    },
+    "cmp:powerpoint:fb[1].miss": {
+      "h": "c171427715df",
+      "en": "People report **trouble at showtime**, from choppy transitions to notes showing up in a shared screen. Most of these come from DeckCraft’s public issue list, where people go when something breaks."
+    },
+    "cmp:powerpoint:fb[1].q[0].text": {
+      "h": "dd504ca20d23",
+      "en": "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice"
+    },
+    "cmp:powerpoint:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[1].text": {
+      "h": "a754251aa254",
+      "en": "Thank you for DeckCraft, and for making the CLI so easy to script."
+    },
+    "cmp:powerpoint:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[2].text": {
+      "h": "81420e651c05",
+      "en": "When I am presenting with presenter mode and share only the screen dedicated for my slides, it also shows in the shared screen the presenter notes window"
+    },
+    "cmp:powerpoint:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].love": {
+      "h": "0d438eecf3d3",
+      "en": "Developers praise **Open Slide’s PDF export** and the idea behind it. The praise we quote comes from its public issue list."
+    },
+    "cmp:powerpoint:fb[2].miss": {
+      "h": "8c2f5d39ba59",
+      "en": "Two people report **animations lost on the way to PowerPoint**, and another says tables are hard to edit there. These reports come from Open Slide’s public issue list, where people go when something breaks."
+    },
+    "cmp:powerpoint:fb[2].q[0].text": {
+      "h": "00f1420728a2",
+      "en": "Hello, thanks for this great slide framework."
+    },
+    "cmp:powerpoint:fb[2].q[0].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].q[1].text": {
+      "h": "7bfdbb41628c",
+      "en": "open-slide's PDF exporter is genuinely good at these"
+    },
+    "cmp:powerpoint:fb[2].q[1].source": {
+      "h": "33fb81a7a720",
+      "en": "GitHub, 2026, on fonts and shadows"
+    },
+    "cmp:powerpoint:fb[2].q[2].text": {
+      "h": "e21e7cbe98aa",
+      "en": "Current export is fine visually, it just makes tables hard to edit after .pptx generation"
+    },
+    "cmp:powerpoint:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "cmp:powerpoint:qa[0][0]": {
+      "h": "b5b48604891f",
+      "en": "What is the best free alternative to PowerPoint?"
+    },
+    "cmp:powerpoint:qa[0][1]": {
+      "h": "e03e52c0ec7e",
+      "en": "**DeckCraft and Google Slides can open PowerPoint files.** Try Microsoft’s own free web version first if you only need basic editing. LibreOffice Impress and Keynote open PowerPoint files too."
+    },
+    "cmp:powerpoint:qa[0][2]": {
+      "h": "4a5a757134ee",
+      "en": "DeckCraft’s features"
+    },
+    "cmp:powerpoint:qa[1][0]": {
+      "h": "a4e32205eee2",
+      "en": "Can I open a PPTX without PowerPoint?"
+    },
+    "cmp:powerpoint:qa[1][1]": {
+      "h": "e1d6b3a8ad14",
+      "en": "**Yes.** DeckCraft opens PPTX files on Mac, Windows and Linux. It has a browser version too, but that one is short of fonts, so use the desktop app. We found no way to open them in Open Slide."
+    },
+    "cmp:powerpoint:qa[1][2]": {
+      "h": "24f934d6f921",
+      "en": "Formats DeckCraft opens"
+    },
+    "cmp:powerpoint:qa[2][0]": {
+      "h": "45948fbc5dfc",
+      "en": "Will my animations and speaker notes survive?"
+    },
+    "cmp:powerpoint:qa[2][1]": {
+      "h": "3a0b6233302d",
+      "en": "**In DeckCraft, notes and transitions stay in the file.** So do animations, but DeckCraft doesn’t play every effect the way PowerPoint does. Run through the show once."
+    },
+    "cmp:powerpoint:qa[2][2]": {
+      "h": "269d625ba0c9",
+      "en": "How DeckCraft plays animations"
+    },
+    "cmp:powerpoint:qa[3][0]": {
+      "h": "0fc565a2f45a",
+      "en": "Can Open Slide make a PowerPoint file for my team?"
+    },
+    "cmp:powerpoint:qa[3][1]": {
+      "h": "ac8ae2657817",
+      "en": "**Yes, editable ones**, according to Open Slide’s release notes. People report that animations and tables don’t always come through cleanly."
+    },
+    "cmp:powerpoint:qa[3][2]": {
+      "h": "3cdca098e62c",
+      "en": "Open Slide’s release notes"
+    },
+    "cmp:powerpoint:qa[4][0]": {
+      "h": "e2e7d7ab0ac0",
+      "en": "Can I present without an internet connection?"
+    },
+    "cmp:powerpoint:qa[4][1]": {
+      "h": "9d02c67f6e5b",
+      "en": "**DeckCraft’s desktop app runs on your computer.** Open Slide runs locally too, though its AI agent needs a connection."
+    },
+    "cmp:powerpoint:qa[4][2]": {
+      "h": "cfc2a6905f2e",
+      "en": "DeckCraft downloads"
+    },
+    "cmp:powerpoint:qa[5][0]": {
+      "h": "4954df25a035",
+      "en": "Will switching get me away from Copilot?"
+    },
+    "cmp:powerpoint:qa[5][1]": {
+      "h": "3c0f3b59d86c",
+      "en": "**Copilot goes away in both, but only DeckCraft keeps AI out of the way.** It has no built-in assistant, and an outside agent can use it only if you connect one. Open Slide is built around your own AI agent, so expect more AI there, not less. You can still edit its slides by hand."
+    },
+    "cmp:powerpoint:qa[5][2]": {
+      "h": "4a5a757134ee",
+      "en": "DeckCraft’s features"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Compatibility.s": {
+      "h": "d5e8c8bf4cdc",
+      "en": "19 files had clear results."
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "en": "Not graded"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Performance.s": {
+      "h": "082c607f281d",
+      "en": "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably."
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "en": "Not graded"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:User feedback.s": {
+      "h": "2a72e78bc7cd",
+      "en": "We verified fewer than 10 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback."
+    },
+    "gr:alternatives/powerpoint:DeckCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    },
+    "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
+      "h": "6be35a4f58bd",
+      "en": "We couldn’t open the PowerPoint files in Google Slides because we didn’t have a Google test account signed in."
+    },
+    "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:alternatives/powerpoint:Google Slides:Development.s": {
+      "h": "6defb4c19cc4",
+      "en": "Google’s announcements don’t show when Slides updates reached everyone in each of the 12 months."
+    },
+    "gr:alternatives/powerpoint:Google Slides:Development.st": {
+      "h": "5f1009f86533",
+      "en": "No public record"
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
+      "h": "082c607f281d",
+      "en": "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably."
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
+      "h": "f83d298e6751",
+      "en": "Not graded"
+    },
+    "gr:alternatives/powerpoint:Open Slide:User feedback.s": {
+      "h": "7c0d7290a270",
+      "en": "We verified fewer than 10 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback."
+    },
+    "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    }
+  }
+}

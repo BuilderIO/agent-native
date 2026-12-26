@@ -1,0 +1,358 @@
+{
+  "kind": "review",
+  "id": "notecraft",
+  "units": {
+    "rev:notecraft:title": {
+      "h": "f3081482104a",
+      "en": "NoteCraft review: can it replace OneNote?"
+    },
+    "rev:notecraft:desc": {
+      "h": "738a37003861",
+      "en": "NoteCraft’s desktop app saves notes in ordinary folders. We tried moving five OneNote notebooks and checked what happened to pictures, handwriting and page dates."
+    },
+    "rev:notecraft:edition": {
+      "h": "ec8d5f8dc84d",
+      "en": "Tested December 2026 · NoteCraft 0.0.42 on a Mac (also runs on Windows and Linux, with an Android test version)"
+    },
+    "rev:notecraft:intro": {
+      "h": "1c44cd391e95",
+      "en": "If you like writing anywhere on a OneNote page but want files you can open outside the app, which version of NoteCraft should you get?"
+    },
+    "rev:notecraft:v.intro": {
+      "h": "b8788cda8956",
+      "en": "**Choose NoteCraft’s own desktop app if you want a folder you can back up or move.** It saves each page with its pictures. The version we tried in Agent-Native kept notes inside the app, and we couldn’t export a notebook. If you share a notebook or write on an iPad, OneNote is the better fit."
+    },
+    "rev:notecraft:v.good[0]": {
+      "h": "80ee82fbb760",
+      "en": "**You can bring in old notebooks.** NoteCraft’s Mac tool converted all five OneNote notebooks we tried. It warned of missing pictures or files in two, so keep the originals and check the pages that matter to you."
+    },
+    "rev:notecraft:v.good[1]": {
+      "h": "8654a0469452",
+      "en": "**You can type anywhere on the page.** Text sits in movable boxes alongside pictures, with notebooks, sections and the ribbon where OneNote users expect them."
+    },
+    "rev:notecraft:v.good[2]": {
+      "h": "aec15daed914",
+      "en": "**One search covers every notebook.** The results stay beside your page while you read, so you don’t lose your place."
+    },
+    "rev:notecraft:v.good[3]": {
+      "h": "8b9132e04092",
+      "en": "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures. To use a second computer, keep the notebook in a folder you sync through Dropbox or iCloud."
+    },
+    "rev:notecraft:v.bad[0]": {
+      "h": "e2661b18efef",
+      "en": "**An underline can point to the wrong sentence.** In the Mac app, underlines and highlights sat about two lines above the words they marked on both pages we checked in one imported notebook."
+    },
+    "rev:notecraft:v.bad[1]": {
+      "h": "46d22e78f163",
+      "en": "**Keep a backup.** The makers call NoteCraft an early version. Your computer may warn you about the download because it isn’t signed with a trusted certificate."
+    },
+    "rev:notecraft:v.bad[2]": {
+      "h": "576f4d50992a",
+      "en": "**It’s hard to share or take with you.** In NoteCraft’s own desktop app, two people can use the same folder, but they have to take turns. There’s no iPhone or iPad app, and the Android one is a test version."
+    },
+    "rev:notecraft:v.bad[3]": {
+      "h": "f09f3f42d245",
+      "en": "**Sending a notebook back is a problem.** We found a way to import OneNote sections, but no way to send an editable notebook back."
+    },
+    "rev:notecraft:choice": {
+      "h": "aafafb1f0acb",
+      "en": "A free, open-source notebook much like OneNote"
+    },
+    "rev:notecraft:reason": {
+      "h": "97637a842a15",
+      "en": "**NoteCraft’s own desktop app turns OneNote notebooks into ordinary files.** Keep the originals, especially if you write by hand."
+    },
+    "rev:notecraft:win.alt": {
+      "h": "1abf500756b4",
+      "en": "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page"
+    },
+    "rev:notecraft:slides[0].alt": {
+      "h": "cb40366ef979",
+      "en": "NoteCraft checklist with invented ferry launch tasks."
+    },
+    "rev:notecraft:slides[0].clip.alt": {
+      "h": "cb40366ef979",
+      "en": "NoteCraft checklist with invented ferry launch tasks."
+    },
+    "rev:notecraft:slides[1].alt": {
+      "h": "85041ae6079e",
+      "en": "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints"
+    },
+    "rev:notecraft:headline": {
+      "h": "654a223719c2",
+      "en": "How does NoteCraft feel next to OneNote?"
+    },
+    "rev:notecraft:body": {
+      "h": "cb23c9749daf",
+      "en": "**You can put a label beside a picture and move it later.** NoteCraft organizes pages into notebook sections and lets you start without an account."
+    },
+    "rev:notecraft:result": {
+      "h": "34a58d177117",
+      "en": "On a Mac, colored sections separate the pages. Search results stay beside the open page so you can follow a topic across notebooks."
+    },
+    "rev:notecraft:snag": {
+      "h": "30e21685e79b",
+      "en": "Don’t keep your only copy in the Agent-Native version. There, NoteCraft 0.0.34 froze when we opened File, failed to export a notebook and showed a recycle bin error when we deleted a page or section. The File menu worked in web version 0.0.42."
+    },
+    "rev:notecraft:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:notecraft:tradeoff": {
+      "h": "9c607b0b3485",
+      "en": "**A shared folder works if you take turns.** NoteCraft’s desktop app can’t combine simultaneous edits. OneNote lets you share a notebook through OneDrive. There’s no NoteCraft app for iPhone or iPad."
+    },
+    "rev:notecraft:takeaway": {
+      "h": "3823a8c114bb",
+      "en": "**Try NoteCraft’s own desktop app if you mostly type and want local files.** Keep the OneNote originals. NoteCraft skips password-protected sections and page dates, and we found no way to send an editable notebook back.\n\n**Stay with OneNote if you annotate slides or edit together.** An underline that moves by two lines can change the meaning of a note."
+    },
+    "rev:notecraft:feedback": {
+      "h": "2322e6686da7",
+      "en": "NoteCraft gets a C for Features. In Agent-Native Desktop, NoteCraft 0.0.34 gave an error when we tried to export from Send Page, so we couldn’t get a notebook out. The edition we offer also lacks audio recording and section locks.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks. Bug-report quotes are not included in the user-report count."
+    },
+    "rev:notecraft:method[0][0]": {
+      "h": "95b2a67b849d",
+      "en": "We used university guides and documentation for importing OneNote notebooks. We couldn’t confirm whether you can start the current version without an account."
+    },
+    "rev:notecraft:method[1][0]": {
+      "h": "167830bcaf85",
+      "en": "Homebrew lists a new version of OneNote for Mac in each of the 12 months we checked."
+    },
+    "rev:notecraft:method[2][0]": {
+      "h": "ae8e694cd403",
+      "en": "For other file formats, see "
+    },
+    "rev:notecraft:method[2][1]": {
+      "h": "e9ef3b8c4c4c",
+      "en": "what NoteCraft can export"
+    },
+    "rev:notecraft:method[2][2]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
+    },
+    "rev:notecraft:method[3][0]": {
+      "h": "348e87f7b6f5",
+      "en": "We used NoteCraft 0.0.42 on a Mac in December 2026 with notes of our own. We also ran its import tool on five course notebooks that students had shared publicly, and opened one of them in NoteCraft. On December 24, 2026, we tried NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 on a Mac. We quit and reopened it, clicked File and tried to export a notebook. We didn’t sign in to OneNote."
+    },
+    "rev:notecraft:compat.heading": {
+      "h": "71e076d9887b",
+      "en": "Can NoteCraft open my OneNote notebooks?"
+    },
+    "rev:notecraft:compat.body": {
+      "h": "60a70166934d",
+      "en": "Keep a copy in OneNote, especially if you annotate by hand, use password-protected sections or need the original page dates."
+    },
+    "rev:notecraft:compat.evidence": {
+      "h": "9c7185926fd1",
+      "en": "What NoteCraft brings in from OneNote"
+    },
+    "rev:notecraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:notecraft:compat.table.takeaway": {
+      "h": "ef6a825ea637",
+      "en": "Check the pages that matter to you, especially pictures and handwriting, before you rely on an imported notebook."
+    },
+    "rev:notecraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:notecraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:notecraft:compat.table.row[0].c[0]": {
+      "h": "96d6b0cfe8ea",
+      "en": "5 of 5 converted"
+    },
+    "rev:notecraft:compat.table.row[0].c[1]": {
+      "h": "64b7e2105ba7",
+      "en": "Check pictures and pen marks after importing. The Mac tool flagged missing pictures or files in two of five notebooks. Two notebooks had over 1,000 pictures each. We opened one notebook in the Mac app. On both pages we checked, pen marks sat about two lines too high."
+    },
+    "rev:notecraft:compat.table.row[1].c[0]": {
+      "h": "12698ce1ea5c",
+      "en": "Skipped"
+    },
+    "rev:notecraft:compat.table.row[1].c[1]": {
+      "h": "5bc4edb44b10",
+      "en": "Neither password-protected sections nor original page dates come across on import."
+    },
+    "rev:notecraft:compat.table.row[2].c[0]": {
+      "h": "66d2c65a4ede",
+      "en": "None found"
+    },
+    "rev:notecraft:compat.table.row[2].c[1]": {
+      "h": "ee18767a89f3",
+      "en": "We found no way to send an editable notebook back to OneNote. NoteCraft’s Mac desktop app keeps each page in a local folder."
+    },
+    "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
+      "h": "d52bb576f282",
+      "en": "Can I type anywhere on a NoteCraft page?"
+    },
+    "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
+      "h": "b1ce0fd69b73",
+      "en": "Yes. **Text boxes and pictures can go anywhere on a page, and you can move them later.** That’s handy for a plan where each label belongs beside a picture. In the Agent-Native version (0.0.34 web edition), typed notes were still there after a restart."
+    },
+    "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
+      "h": "9659fad838c5",
+      "en": "NoteCraft with a new text box in an empty part of a page of prints"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.heading": {
+      "h": "4f3b77f63122",
+      "en": "Can I write with a pen in NoteCraft?"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.body": {
+      "h": "5d75ecf0401c",
+      "en": "Yes, for quick marks such as an arrow or an underline. They were still there after we restarted NoteCraft’s own Mac app. **If you take handwritten notes all day, stay with OneNote for now.** NoteCraft can’t sense pen pressure on a Mac. One person using an earlier Windows version reported that their palm left marks and the pen button did nothing."
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.img[0].alt": {
+      "h": "6afc8badcf1e",
+      "en": "NoteCraft with “hang higher” and an arrow in red pen beside a print, and the pen tools open above"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.credit[0]": {
+      "h": "04932ce559b1",
+      "en": "Pens and pressure in NoteCraft"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.credit[2]": {
+      "h": "af4c833d4e3e",
+      "en": "The report about palm and pen button trouble"
+    },
+    "rev:notecraft:story:searching-in-notecraft.heading": {
+      "h": "cb2d07518861",
+      "en": "Can NoteCraft find my notes again?"
+    },
+    "rev:notecraft:story:searching-in-notecraft.body": {
+      "h": "9ab99acda65e",
+      "en": "Yes. **Results stay beside your page while you read**, so you can check several pages without starting over. On a Mac, our search found every page that mentioned the word. NoteCraft’s makers say it can also read printed words in Latin letters inside pictures after setup. We haven’t tried that."
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
+      "h": "131bdfcd44c9",
+      "en": "NoteCraft with five search results for “mountain” beside a page"
+    },
+    "rev:notecraft:qa[0][0]": {
+      "h": "2702748a567b",
+      "en": "Is NoteCraft free?"
+    },
+    "rev:notecraft:qa[0][1]": {
+      "h": "b45228a4e935",
+      "en": "Yes. It’s open source, with no paid version and no account."
+    },
+    "rev:notecraft:qa[0][2]": {
+      "h": "90e754cb0768",
+      "en": "NoteCraft on GitHub"
+    },
+    "rev:notecraft:qa[1][0]": {
+      "h": "5f99f15b9e17",
+      "en": "Can two people edit a NoteCraft notebook together?"
+    },
+    "rev:notecraft:qa[1][1]": {
+      "h": "24f34992a9d6",
+      "en": "Not at the same time. In NoteCraft’s own desktop app, you can share a folder and take turns. In OneNote you can share a notebook through OneDrive."
+    },
+    "rev:notecraft:qa[1][2]": {
+      "h": "dc7878a10b1e",
+      "en": "How NoteCraft compares, feature by feature"
+    },
+    "rev:notecraft:qa[2][0]": {
+      "h": "37fdf12516c0",
+      "en": "Is NoteCraft ready for important notes?"
+    },
+    "rev:notecraft:qa[2][1]": {
+      "h": "dd19a346164c",
+      "en": "Not on its own. Its makers call it an early version and tell you to keep a backup. Its downloads aren’t signed with a trusted certificate either, so your computer may warn you when you open it."
+    },
+    "rev:notecraft:qa[2][2]": {
+      "h": "6108bf063147",
+      "en": "NoteCraft on what’s missing"
+    },
+    "rev:notecraft:qa[3][0]": {
+      "h": "9d4ee1854913",
+      "en": "Does NoteCraft work with a drawing pen?"
+    },
+    "rev:notecraft:qa[3][1]": {
+      "h": "d47bb2853165",
+      "en": "Yes, but it senses pressure only on Windows and some Linux computers, not on a Mac."
+    },
+    "rev:notecraft:qa[3][2]": {
+      "h": "4b55559b24d0",
+      "en": "Drawing with a pen in NoteCraft"
+    },
+    "rev:notecraft:qa[4][0]": {
+      "h": "bb7590321010",
+      "en": "What’s different about the Agent-Native version of NoteCraft?"
+    },
+    "rev:notecraft:qa[4][1]": {
+      "h": "973015a1833c",
+      "en": "In our Mac tests with Agent-Native Desktop 0.2.2099, NoteCraft kept text and pen lines between restarts, inside the app rather than as folders you can open. If you type in the built-in Welcome notebook, look for your text under Welcome notes the next time you start. If you want your notes as files you can open, get the full app from NoteCraft’s GitHub page."
+    },
+    "rev:notecraft:qa[4][2]": {
+      "h": "1d5771df80e7",
+      "en": "NoteCraft in Apps & Mods"
+    },
+    "rev:notecraft:note:open-onenote": {
+      "h": "056f9bf40b5d",
+      "en": "NoteCraft’s Mac import tool converted all five notebooks but flagged missing pictures or files in two. Pen marks sat about two lines too high on both pages we checked in the Mac app."
+    },
+    "rev:notecraft:note:take-out": {
+      "h": "a47676f31ba0",
+      "en": "OneNote’s web export works only for notebooks in a personal OneDrive. NoteCraft’s own desktop app already keeps each page in a folder. In Agent-Native Desktop, NoteCraft 0.0.34 gave an error when we tried to export from Send Page."
+    },
+    "rev:notecraft:note:ink-to-text": {
+      "h": "6eb92eccf87b",
+      "en": "NoteCraft’s text reader needs setup and is designed for print. We haven’t tried it on handwriting."
+    },
+    "rev:notecraft:note:search-pictures": {
+      "h": "97f7f61be6af",
+      "en": "NoteCraft’s makers say it can find printed words in Latin letters after you set up its text reader. We haven’t tried it."
+    },
+    "rev:notecraft:note:password": {
+      "h": "f142642f7060",
+      "en": "NoteCraft skips password-protected OneNote sections during import."
+    },
+    "rev:notecraft:note:edit-together": {
+      "h": "c96719d72315",
+      "en": "NoteCraft can’t merge two people’s edits."
+    },
+    "rev:notecraft:note:handwriting": {
+      "h": "80f559e14d22",
+      "en": "On a Mac, NoteCraft doesn’t sense how hard you press."
+    },
+    "gr:reviews/notecraft:Microsoft OneNote:Compatibility.s": {
+      "h": "f565e2a806c5",
+      "en": "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use."
+    },
+    "gr:reviews/notecraft:Microsoft OneNote:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
+      "h": "d449fa7bcba4",
+      "en": "We haven’t timed this, because we don’t have the same notebook set up in each app."
+    },
+    "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:reviews/notecraft:NoteCraft:Performance.s": {
+      "h": "d449fa7bcba4",
+      "en": "We haven’t timed this, because we don’t have the same notebook set up in each app."
+    },
+    "gr:reviews/notecraft:NoteCraft:Performance.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:reviews/notecraft:NoteCraft:User feedback.s": {
+      "h": "566b62c448fb",
+      "en": "We haven’t verified the 10 firsthand opinions needed to grade user feedback for NoteCraft."
+    },
+    "gr:reviews/notecraft:NoteCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    }
+  }
+}

@@ -1,0 +1,450 @@
+{
+  "kind": "review",
+  "id": "filmcraft",
+  "units": {
+    "rev:filmcraft:title": {
+      "h": "ae07ac369c0d",
+      "en": "FilmCraft review: Can a free editor replace Premiere Pro in 2027?"
+    },
+    "rev:filmcraft:desc": {
+      "h": "fac5414a511c",
+      "en": "FilmCraft is a free video editor with a Premiere-style timeline. See how it handles existing edits, SRT captions and 4K exports."
+    },
+    "rev:filmcraft:edition": {
+      "h": "da41f3f2d015",
+      "en": "FilmCraft 0.21.1 · December 2026 · Get installs the web edition, shown in the clip. The pictures show the standalone Mac app."
+    },
+    "rev:filmcraft:intro": {
+      "h": "1cabb6f8ff60",
+      "en": "FilmCraft puts a familiar pair of monitors above the timeline and lets you edit for free. If you already cut in Premiere Pro, how much of your work can you bring with you?"
+    },
+    "rev:filmcraft:v.intro": {
+      "h": "ed32d5f5ae89",
+      "en": "FilmCraft’s trim tools should look familiar if you know Premiere. The web edition can’t open Premiere projects directly, and timelines exported from Premiere open with their footage offline."
+    },
+    "rev:filmcraft:v.good[0]": {
+      "h": "6daaae64db10",
+      "en": "**Your source and your cut stay in view.** FilmCraft has separate monitors for both, with the timeline below. The makers list familiar ripple, roll, slip and slide tools."
+    },
+    "rev:filmcraft:v.good[1]": {
+      "h": "4084abe59721",
+      "en": "**Keep a separate subtitle file.** FilmCraft’s web edition can import and save SRT subtitles. In the standalone Mac app, you can reopen the project and keep editing your corrections."
+    },
+    "rev:filmcraft:v.good[2]": {
+      "h": "2af4c2190762",
+      "en": "**You can adjust the mix as you listen.** FilmCraft’s guide describes recording fader moves during playback, then editing them on the timeline."
+    },
+    "rev:filmcraft:v.bad[0]": {
+      "h": "022ef0a9dd27",
+      "en": "**A timeline export can leave you rebuilding the edit.** FilmCraft’s web edition (0.21.1) can’t open .prproj files, and the clips stayed offline in all 12 timelines we exported from Premiere. Save a reference movie while you still have access to Premiere."
+    },
+    "rev:filmcraft:v.bad[1]": {
+      "h": "1f5a599dafa7",
+      "en": "**Check your camera settings.** FilmCraft’s makers list camera RAW as unsupported. They say 10-bit 4:2:2 H.264 and HEVC files need a compatible Mac in this release."
+    },
+    "rev:filmcraft:v.bad[2]": {
+      "h": "4e28dcedad19",
+      "en": "**The makers still call it an alpha.** Try a complete video with your own footage before taking on paid work."
+    },
+    "rev:filmcraft:choice": {
+      "h": "ed6722e8598b",
+      "en": "A free, open-source video editor for people who already know Premiere Pro"
+    },
+    "rev:filmcraft:reason": {
+      "h": "9438a9250e5b",
+      "en": "FilmCraft gives you separate views of your footage and your edit. Moving a timeline from Premiere can leave you reconnecting shots by hand."
+    },
+    "rev:filmcraft:win.alt": {
+      "h": "f5c4c8b1f063",
+      "en": "FilmCraft’s editing workspace with the Arctic Norway travel film on the timeline"
+    },
+    "rev:filmcraft:slides[0].alt": {
+      "h": "07e19a6aa281",
+      "en": "FilmCraft color controls grading an invented ferry clip."
+    },
+    "rev:filmcraft:slides[0].clip.alt": {
+      "h": "07e19a6aa281",
+      "en": "FilmCraft color controls grading an invented ferry clip."
+    },
+    "rev:filmcraft:slides[1].alt": {
+      "h": "3e57a138fa6b",
+      "en": "FilmCraft with its color tools beside a frozen waterfall"
+    },
+    "rev:filmcraft:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "en": "anotherview"
+    },
+    "rev:filmcraft:slides[2].alt": {
+      "h": "85349a30a4f4",
+      "en": "FilmCraft with captions on a scene from Tears of Steel"
+    },
+    "rev:filmcraft:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "en": "(CC) Blender Foundation"
+    },
+    "rev:filmcraft:headline": {
+      "h": "62aa22a599e2",
+      "en": "What will feel familiar from Premiere Pro?"
+    },
+    "rev:filmcraft:body": {
+      "h": "3e4397c8ee81",
+      "en": "**You can compare the source clip with your edit side by side, just as in Premiere.** The Vertical workspace gives phone footage more room, and the Color workspace lets you check the scopes alongside the shot."
+    },
+    "rev:filmcraft:result": {
+      "h": "7b867f102c8c",
+      "en": "**Leave time to retry a 4K export.** FilmCraft’s web edition 0.21.1 stopped twice while we worked with 4K clips: once as we jumped along the timeline, and once at the end of an H.264 export that left no file. Both worked on another try."
+    },
+    "rev:filmcraft:snag": {
+      "h": "00f2b2932cc9",
+      "en": "We haven’t cut a full film by hand in FilmCraft or tested how it recovers after a crash, so start with a short project and keep copies."
+    },
+    "rev:filmcraft:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:filmcraft:tradeoff": {
+      "h": "4ccb358f5c48",
+      "en": "FilmCraft’s documentation covers multicam editing, nested sequences and mixing. **Bring your own captions and check your plug-ins.** The makers say version 0.21.1 can’t transcribe speech or load VST3, Audio Units or OpenFX plug-ins."
+    },
+    "rev:filmcraft:takeaway": {
+      "h": "7ceb2f15e052",
+      "en": "**Try FilmCraft for a new short video** if you know Premiere’s layout and can deliver a finished movie. Open a clip from each camera, finish the edit and watch the export with sound before you cancel anything. **Keep Premiere Pro** if clients send editable projects back and forth or you rely on After Effects or plug-ins."
+    },
+    "rev:filmcraft:method[0][0]": {
+      "h": "e4c20b18bcd6",
+      "en": "For Compatibility, we checked the formats FilmCraft web 0.21.1 accepts and tried three public Premiere projects on macOS 26.6.2. The importer doesn’t support .prproj files. All three gave a format error before any clips appeared. The separate OpenTimelineIO results below don’t affect it."
+    },
+    "rev:filmcraft:method[1][0]": {
+      "h": "99405f86e2c2",
+      "en": "Get installs FilmCraft 0.21.1’s web edition. We ran it in Chrome on a Mac outside the desktop app. We planned 20 different timelines using public video clips and built them with a script. In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12 in FilmCraft. They aren’t projects downloaded from other people. None of the 12 opened correctly in FilmCraft’s web edition: the timelines opened but their clips stayed missing, even after we used FilmCraft’s Locate command to find them. You can replace a missing shot by hand, one at a time. FilmCraft has two commands for that, and From Bin started the third shot of one project at the clip’s start instead of 16 seconds, while Match Frame got all four shots right after we set each position in the app. We gave FilmCraft half a point for timeline exchange. In our scripted check on a Mac, we imported an eight-second OpenTimelineIO file we made ourselves. FilmCraft kept the cut at four seconds but couldn’t link the two clips, even when we loaded them first. We didn’t test a round trip to Premiere in this check. That half point, instead of a full point, dropped FilmCraft’s Features grade here from B to C. FilmCraft can import SRT captions and save them as a separate SRT file. In the web edition, the exported MP4 and MOV kept both the captions and the sound. The two 4K interruptions were in the web edition of FilmCraft 0.21.1, on an M5 Pro MacBook with 48 GB of memory and macOS 27.2. All eight jumps along the timeline worked in a fresh session, and another H.264 export with the same settings succeeded. We also checked Ultra Key in the preview and exported MOV. We edited a caption in the standalone FilmCraft 0.21.1 Mac app and checked its silent MP4 and MOV exports. We built the pictured projects with FilmCraft’s command-line tool and opened them in the Mac app. We used that tool to enlarge and reposition the aurora footage. It also opened one short film exported from Kdenlive as OpenTimelineIO and treated three unrecognized transitions as crossfades. Separately, we used it to export one FilmCraft edit as Final Cut Pro 7 XML and AAF and reopen both files. We checked the other FilmCraft features in its workspaces and versioned documentation. In Premiere Pro 27.0.1 we tried captions, SRT files, color controls, keyframes, a mask on one frame and timeline import. We checked its other controls in menus and documentation."
+    },
+    "rev:filmcraft:method[2][0]": {
+      "h": "827810bd124c",
+      "en": "Premiere Pro is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall. The command-line examples show what survived in FilmCraft itself."
+    },
+    "rev:filmcraft:compat.heading": {
+      "h": "2c3e66bee86d",
+      "en": "Can I bring my Premiere Pro projects with me?"
+    },
+    "rev:filmcraft:compat.body": {
+      "h": "03e84a85ab87",
+      "en": "**Check where each replacement shot starts.** Replacing a missing clip with From Bin can start it at the beginning instead of at your cut. FilmCraft’s Match Frame command gets it right once you set the position.\n\n**Save a reference movie alongside the original footage.** FilmCraft lists Final Cut Pro 7 XML, AAF and OpenTimelineIO for moving edits. But a title disappeared when FilmCraft’s own command-line tool saved an edit as XML or AAF and reopened it. XML kept the cuts, dissolves, speed change, zoom, music level and basic color adjustments. AAF also lost the speed change, zoom and color adjustments.\n\n**Watch the transitions if you’re coming from Kdenlive.** In the one Kdenlive film we tried, FilmCraft’s command-line tool turned three unfamiliar transitions into crossfades. The footage and music came through, but the titles were missing and Kdenlive had already left out the color adjustments."
+    },
+    "rev:filmcraft:compat.evidence": {
+      "h": "f45c18b9eaf6",
+      "en": "FilmCraft’s timeline formats"
+    },
+    "rev:filmcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:filmcraft:compat.table.takeaway": {
+      "h": "6e3e2104988d",
+      "en": "Keep the Premiere project and its footage until you’ve checked each cut against a reference movie."
+    },
+    "rev:filmcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:filmcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:filmcraft:compat.table.row[0].c[0]": {
+      "h": "74e8477e28e0",
+      "en": "Not supported"
+    },
+    "rev:filmcraft:compat.table.row[0].c[1]": {
+      "h": "045eac379551",
+      "en": "FilmCraft’s web edition 0.21.1 doesn’t recognize Premiere projects. Its makers describe partial support in a later test build we haven’t tried."
+    },
+    "rev:filmcraft:compat.table.row[1].c[0]": {
+      "h": "13c94cdae329",
+      "en": "0 of 12 intact"
+    },
+    "rev:filmcraft:compat.table.row[1].c[1]": {
+      "h": "8ec53d5ec018",
+      "en": "All 12 timelines opened, but the web edition couldn’t link the footage. The timelines are our own, so they don’t count toward the grade."
+    },
+    "rev:filmcraft:compat.table.row[2].c[0]": {
+      "h": "2b4c8c6d38db",
+      "en": "Works"
+    },
+    "rev:filmcraft:compat.table.row[2].c[1]": {
+      "h": "43ce080f1b99",
+      "en": "The web edition can import and save subtitles. In the standalone Mac app, corrections stayed editable after reopening the project."
+    },
+    "rev:filmcraft:story:captions.heading": {
+      "h": "871b86f0fc4c",
+      "en": "Can FilmCraft caption an interview?"
+    },
+    "rev:filmcraft:story:captions.body": {
+      "h": "cba792a3df0d",
+      "en": "**Yes, but it needs the words from you.** Type them or import an SRT file. Premiere Pro can transcribe the interview, though we had to correct some words, so it saves a lot of typing on a long one. In the standalone FilmCraft Mac app, corrections and their timing carry over to a separate SRT file. **Check the caption setting after changing formats.** It can reset to None while the preview still shows the words."
+    },
+    "rev:filmcraft:story:captions.img[0].alt": {
+      "h": "c206ff8cb947",
+      "en": "FilmCraft showing subtitles beside a scene from Tears of Steel and on the timeline"
+    },
+    "rev:filmcraft:story:captions.img[1].alt": {
+      "h": "ef14b4ed9e78",
+      "en": "Premiere Pro showing the same subtitled scene from Tears of Steel"
+    },
+    "rev:filmcraft:story:captions.credit[0]": {
+      "h": "1e549c5316aa",
+      "en": "(CC) Blender Foundation"
+    },
+    "rev:filmcraft:story:captions.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:filmcraft:story:captions.credit[2]": {
+      "h": "afce57636292",
+      "en": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:color.heading": {
+      "h": "f9149fe4e729",
+      "en": "Can FilmCraft grade a shot without plug-ins?"
+    },
+    "rev:filmcraft:story:color.body": {
+      "h": "bfbbfb9b7cda",
+      "en": "**For basic correction, yes.** The scopes sit beside the shot, as they do in Premiere, so you can watch the highlights while you adjust the picture. The makers document separate wheels for shadows, midtones and highlights. **A look that depends on an OpenFX plug-in needs rebuilding.** FilmCraft’s makers say this release can’t load it."
+    },
+    "rev:filmcraft:story:color.img[0].alt": {
+      "h": "573734d267fc",
+      "en": "FilmCraft’s scopes beside a shot of a frozen waterfall"
+    },
+    "rev:filmcraft:story:color.img[1].alt": {
+      "h": "1bf507add5f3",
+      "en": "Premiere Pro’s color controls and scopes beside the same frozen waterfall"
+    },
+    "rev:filmcraft:story:color.credit[0]": {
+      "h": "4af16dbcf78f",
+      "en": "anotherview"
+    },
+    "rev:filmcraft:story:color.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:filmcraft:story:color.credit[2]": {
+      "h": "afce57636292",
+      "en": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:vertical.heading": {
+      "h": "f82264354917",
+      "en": "Can FilmCraft make vertical videos for TikTok and Reels?"
+    },
+    "rev:filmcraft:story:vertical.body": {
+      "h": "1a3dd2d9557d",
+      "en": "**Yes, but plan to check the framing yourself.** The Vertical workspace gives the picture a tall panel of its own, so you can see whether a title still fits on a phone screen. Filling a 9:16 frame with 16:9 footage crops away about two thirds of the width. FilmCraft’s makers describe Auto Reframe as approximate, so make sure your subject stays in view."
+    },
+    "rev:filmcraft:story:vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "en": "A vertical aurora video in FilmCraft with a three-line title"
+    },
+    "rev:filmcraft:story:vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "en": "European Space Agency"
+    },
+    "rev:filmcraft:story:vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:filmcraft:story:vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "en": "CC BY-SA 3.0 IGO"
+    },
+    "rev:filmcraft:story:audio.heading": {
+      "h": "f2ac3b2a0a93",
+      "en": "Can FilmCraft mix sound while the video plays?"
+    },
+    "rev:filmcraft:story:audio.body": {
+      "h": "b0d049de9a2b",
+      "en": "**Ride the music under a voice as it plays.** FilmCraft’s guide describes recording fader moves during playback, then editing them on the timeline. **Premiere Pro puts its mixer beside the timeline too.** FilmCraft 0.21.1 can’t load VST3, Audio Units or OpenFX plug-ins, so a mix that depends on them needs rebuilding."
+    },
+    "rev:filmcraft:story:audio.img[0].alt": {
+      "h": "876f51a69c01",
+      "en": "FilmCraft with its audio mixer open"
+    },
+    "rev:filmcraft:story:audio.img[1].alt": {
+      "h": "3326713c8e62",
+      "en": "Premiere Pro with its audio mixer open"
+    },
+    "rev:filmcraft:story:audio.credit[0]": {
+      "h": "4af16dbcf78f",
+      "en": "anotherview"
+    },
+    "rev:filmcraft:story:audio.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:filmcraft:story:audio.credit[2]": {
+      "h": "afce57636292",
+      "en": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:audio.credit[3]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:filmcraft:story:audio.credit[4]": {
+      "h": "ccb21f20e016",
+      "en": "Kevin MacLeod"
+    },
+    "rev:filmcraft:story:audio.credit[5]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:filmcraft:story:audio.credit[6]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
+    },
+    "rev:filmcraft:qa[0][0]": {
+      "h": "e36c18527d53",
+      "en": "Is FilmCraft free?"
+    },
+    "rev:filmcraft:qa[0][1]": {
+      "h": "b30fe5369fb5",
+      "en": "Yes. FilmCraft is open source and has no subscription. Adobe’s US individual Premiere plan costs $22.99 a month with a yearly commitment, billed monthly."
+    },
+    "rev:filmcraft:qa[0][2]": {
+      "h": "15b73ecde154",
+      "en": "Adobe’s Premiere plans"
+    },
+    "rev:filmcraft:qa[1][0]": {
+      "h": "99e1c2e7420b",
+      "en": "Can I keep my Premiere shortcuts?"
+    },
+    "rev:filmcraft:qa[1][1]": {
+      "h": "bfc6ca2de579",
+      "en": "FilmCraft’s guide lists familiar keys such as Q and W for ripple trims. Its shortcut editor lets you change assignments and check for conflicts."
+    },
+    "rev:filmcraft:qa[1][2]": {
+      "h": "2dcd6b479687",
+      "en": "FilmCraft’s editing controls"
+    },
+    "rev:filmcraft:qa[2][0]": {
+      "h": "43ddd11d03d0",
+      "en": "Can I recover an edit after a crash?"
+    },
+    "rev:filmcraft:qa[2][1]": {
+      "h": "0ba790c97d64",
+      "en": "FilmCraft’s makers say it keeps automatic saves and a journal of recent changes. We haven’t forced a crash to check recovery. Keep a separate copy of important projects."
+    },
+    "rev:filmcraft:qa[2][2]": {
+      "h": "f15928b0e461",
+      "en": "FilmCraft’s saving and recovery notes"
+    },
+    "rev:filmcraft:qa[3][0]": {
+      "h": "0cbc871fe37d",
+      "en": "Will my camera footage open on Windows or Linux?"
+    },
+    "rev:filmcraft:qa[3][1]": {
+      "h": "848c411cefdf",
+      "en": "Check your recording settings. The makers say 10-bit 4:2:2 H.264 and HEVC require a compatible Mac in version 0.21.1. Try a clip from each camera before committing to the edit."
+    },
+    "rev:filmcraft:qa[3][2]": {
+      "h": "da505dafc6e6",
+      "en": "FilmCraft’s camera format limits"
+    },
+    "rev:filmcraft:qa[4][0]": {
+      "h": "70f21d5e7e69",
+      "en": "Can I bring a Final Cut Pro timeline into FilmCraft?"
+    },
+    "rev:filmcraft:qa[4][1]": {
+      "h": "d581709211ab",
+      "en": "Check the XML version first. Apple lists FCPXML 1.13 through 1.15 for export. FilmCraft 0.21.1 lists 1.9 through 1.11. Keep your library and original footage."
+    },
+    "rev:filmcraft:qa[4][2]": {
+      "h": "f45c18b9eaf6",
+      "en": "FilmCraft’s timeline formats"
+    },
+    "rev:filmcraft:note:prproj": {
+      "h": "8b8a70ab789f",
+      "en": "FilmCraft web 0.21.1 doesn’t support Premiere project files. Its makers describe partial import in a later test build we haven’t tried."
+    },
+    "rev:filmcraft:note:multicam": {
+      "h": "28968540b9fc",
+      "en": "FilmCraft’s documentation describes multicam editing. We found the multicam controls in Premiere but didn’t cut between cameras."
+    },
+    "rev:filmcraft:note:nest": {
+      "h": "f552db1ad90a",
+      "en": "FilmCraft’s guide describes nested sequences. In Premiere we checked the controls for nesting clips."
+    },
+    "rev:filmcraft:note:mixer": {
+      "h": "51d4fba362f7",
+      "en": "FilmCraft’s guide describes recording fader moves during playback. We found the recording controls in Premiere but didn’t record a mix."
+    },
+    "rev:filmcraft:note:loudness": {
+      "h": "7f4801634032",
+      "en": "FilmCraft lists loudness meters in its mixer. We found the meters in Premiere but didn’t measure a mix."
+    },
+    "rev:filmcraft:note:captions": {
+      "h": "9c29522ac4ee",
+      "en": "Premiere transcribed speech, with some corrections needed. FilmCraft 0.21.1 needs typed or imported captions. Its makers describe transcription in later test builds."
+    },
+    "rev:filmcraft:note:cutout": {
+      "h": "fba8e8c27b6b",
+      "en": "Premiere’s Object Mask outlined a person in one frame. We didn’t check tracking. FilmCraft lacks that tool. Its web edition’s Ultra Key removed a flat green background from a drawn shape, but the soft edge narrowed and picked up a slight tint."
+    },
+    "rev:filmcraft:note:steady": {
+      "h": "d83bdab4760b",
+      "en": "FilmCraft’s makers describe its stabilizer as two-dimensional. Test it on your own handheld footage before you rely on it."
+    },
+    "rev:filmcraft:note:linux": {
+      "h": "66228b4c5cf7",
+      "en": "FilmCraft’s makers say Windows and Linux get less testing than macOS."
+    },
+    "rev:filmcraft:note:exchange": {
+      "h": "892995a26565",
+      "en": "None of the 12 timelines we exported from Premiere opened correctly in FilmCraft’s web edition. It opened them but couldn’t link their clips. Premiere reopened its own OpenTimelineIO and AAF exports without their color adjustments. When FilmCraft’s command-line tool reopened its own Final Cut Pro 7 XML and AAF exports, both were missing a title."
+    },
+    "rev:filmcraft:note:srt": {
+      "h": "4aff05524945",
+      "en": "Premiere and FilmCraft’s web edition can import and save SRT subtitles. The web edition also burned the words into MP4 and MOV exports with sound."
+    },
+    "rev:filmcraft:note:color": {
+      "h": "63ec8fc82029",
+      "en": "We tried Premiere’s wheels and scopes. We saw the scopes in FilmCraft and checked its color wheels in the documentation."
+    },
+    "hl:filmcraft[0].text": {
+      "h": "59e0fe01512f",
+      "en": "I've been using filmcraft for video editing and I've had no issues."
+    },
+    "hl:filmcraft[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:filmcraft[1].text": {
+      "h": "f9af7c0eca67",
+      "en": "But try as I might, I could not make FilmCraft relink the media, despite a very familiar-looking Relink dialog box."
+    },
+    "hl:filmcraft[1].source": {
+      "h": "703348293bad",
+      "en": "ProVideo Coalition, 2026"
+    },
+    "gr:reviews/filmcraft:FilmCraft:Performance.s": {
+      "h": "782e86679fa1",
+      "en": "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs."
+    },
+    "gr:reviews/filmcraft:FilmCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "en": "Not graded"
+    },
+    "gr:reviews/filmcraft:Premiere Pro:Development.s": {
+      "h": "0de17dbb2dc9",
+      "en": "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates."
+    },
+    "gr:reviews/filmcraft:Premiere Pro:Development.st": {
+      "h": "5f1009f86533",
+      "en": "No public record"
+    },
+    "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
+      "h": "782e86679fa1",
+      "en": "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs."
+    },
+    "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
+      "h": "f83d298e6751",
+      "en": "Not graded"
+    }
+  }
+}

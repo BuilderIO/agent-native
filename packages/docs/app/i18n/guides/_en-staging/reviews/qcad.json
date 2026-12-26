@@ -1,0 +1,430 @@
+{
+  "kind": "review",
+  "id": "qcad",
+  "units": {
+    "rev:qcad:title": {
+      "h": "287113129276",
+      "en": "QCAD Community review: Can it replace AutoCAD?"
+    },
+    "rev:qcad:desc": {
+      "h": "601036b7a2da",
+      "en": "QCAD Community is a free 2D drafting app for DXF drawings and scaled PDFs. Keep AutoCAD if clients need DWG files or editable sheet layouts."
+    },
+    "rev:qcad:edition": {
+      "h": "d77e6fb7618e",
+      "en": "Tested December 2026 · QCAD Community 27.1.0.0 on Linux (Debian 13.7)"
+    },
+    "rev:qcad:v.intro": {
+      "h": "f1e0c4ee7a5e",
+      "en": "Check which edition you’re using before you commit to a project. The standard download includes a timed Professional trial, so tools you rely on at first can disappear when it ends. This review covers Community on Linux."
+    },
+    "rev:qcad:v.good[0]": {
+      "h": "a5fb853fda42",
+      "en": "**Draft from measurements.** Enter lengths and angles directly instead of lining up each corner by eye."
+    },
+    "rev:qcad:v.good[1]": {
+      "h": "39261f9c189e",
+      "en": "**Keep repeated details consistent.** A single change to a block updates every copy of that block."
+    },
+    "rev:qcad:v.good[2]": {
+      "h": "7ac52987f4d0",
+      "en": "**Share a plan at a fixed scale.** You can set the scale for a single PDF sheet rather than shrinking the drawing to fit."
+    },
+    "rev:qcad:v.bad[0]": {
+      "h": "00acc7c0c739",
+      "en": "**DWG needs the paid edition.** Our free build reported that it couldn’t find a DWG importer. QCAD lists DWG support under Professional, so opening a client file during the trial can give you the wrong impression."
+    },
+    "rev:qcad:v.bad[1]": {
+      "h": "8bf0aadb2ab1",
+      "en": "**Check the values attached to symbols before making a parts list.** On a build plate, all five attributes stayed in the saved DXF but lost their connection to the block."
+    },
+    "rev:qcad:v.bad[2]": {
+      "h": "4be08e4478fc",
+      "en": "**Keep the original sheets.** Plan images disappeared from both paper spaces after saving and reopening the DXF. Sheet viewports require Professional."
+    },
+    "rev:qcad:choice": {
+      "h": "4ef850e4b64c",
+      "en": "A free, open-source AutoCAD alternative for 2D drawings in DXF"
+    },
+    "rev:qcad:reason": {
+      "h": "a4b73de8d06f",
+      "en": "QCAD Community suits 2D work you can deliver as a DXF drawing or a scaled PDF. If a client needs an editable DWG or a set of linked sheets, keep AutoCAD for that job."
+    },
+    "rev:qcad:win.alt": {
+      "h": "f0f7287d8f08",
+      "en": "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list"
+    },
+    "rev:qcad:slides[0].alt": {
+      "h": "f0f7287d8f08",
+      "en": "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list"
+    },
+    "rev:qcad:slides[0].credit.text": {
+      "h": "70bf126df001",
+      "en": "QCAD"
+    },
+    "rev:qcad:slides[1].alt": {
+      "h": "ceee1c461c78",
+      "en": "A keyboard plate in QCAD Community with an orange edge above the switch openings"
+    },
+    "rev:qcad:headline": {
+      "h": "3f1e6e17e8d2",
+      "en": "How much of my AutoCAD routine carries over?"
+    },
+    "rev:qcad:body": {
+      "h": "5e655bf2d2cc",
+      "en": "**Hide layers to clear the view or lock them to protect finished parts of the drawing.** The Property Editor lets you check a selected line’s dimensions before you make the next cut."
+    },
+    "rev:qcad:result": {
+      "h": "156c33301360",
+      "en": "**AutoCAD shortcuts don’t always carry over.** TR starts a rectangular selection instead of trimming a line. Use the Trim tool for the cut, C2 for a circle and LP for a parallel line."
+    },
+    "rev:qcad:snag": {
+      "h": "bb1ef9e7f575",
+      "en": "Click back on the drawing if Ctrl+Z seems to do nothing. With the cursor in the command box, our lines stayed put. Clicking the drawing let us undo them."
+    },
+    "rev:qcad:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:qcad:tradeoff": {
+      "h": "97a2a1a006db",
+      "en": "**The free edition covers a single drawing best.** You can trim edges, hatch a ring and rotate copies around a center. QCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy. Many of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first."
+    },
+    "rev:qcad:takeaway": {
+      "h": "438240d60ad3",
+      "en": "**We’d use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** It’s a good fit if you type coordinates, repeat the same details and control the final print yourself. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD for jobs that have to come back as DWG.** If you depend on attributes or sheet layouts, start with a copy and check those details in the receiving app before you commit."
+    },
+    "rev:qcad:feedback": {
+      "h": "656820ae877a",
+      "en": "We built QCAD Community 27.1.0.0 from source on Linux and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window. In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange. In one A3 PDF at 1:50, a 13.6 m span measured 272.1 mm against an expected 272 mm. We didn’t print it on paper. Other capabilities come from QCAD’s feature list and public source code, and from Autodesk’s documentation.\n\nIn our first set of 20 drawings, we changed a color or layer in 18 DXFs and reopened the R15 copies in QCAD. All kept the edit. We compared the views and used a script to check the drawing data. One file lost links to block attributes. Both DWGs failed twice.\n\nFor compatibility, a drawing had to look right in QCAD and again in AutoCAD with only our edit. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change. QCAD Community opened 18 of our 20 public drawings but couldn’t open the two DWGs, and none of the 20 passed. AutoCAD couldn’t open one of the copies QCAD saved. In 12, the drawing itself looked right in both apps. QCAD Community added an empty page tab to 14 copies, including those 12, and unused line types to 17 of the 18 copies it saved. AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nThe Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. Five rows get half a point because QCAD sells those features in Professional: DWG files, copies along a path, dimension styles, sheet viewports and linked drawings. Community doesn’t include them. The grade doesn’t rate how well QCAD Community handles a simple 2D drawing. The two people quoted about QCAD didn’t say which edition they used. Last updated December 2026."
+    },
+    "rev:qcad:compat.heading": {
+      "h": "badbf9f61a15",
+      "en": "Can I send an edited drawing back to AutoCAD?"
+    },
+    "rev:qcad:compat.body": {
+      "h": "10f1f2856bbd",
+      "en": "**Send the edited DXF with a PDF of each sheet.** Before committing to a full project, ask the recipient to check the layouts, inspect the attributes on a block and edit an object in AutoCAD."
+    },
+    "rev:qcad:compat.evidence": {
+      "h": "b45e4afd314f",
+      "en": "Compare the file formats in QCAD’s two editions"
+    },
+    "rev:qcad:compat.table.rowLabel": {
+      "h": "166cdf6620cd",
+      "en": "AutoCAD round trip (18 DXFs, 2 DWGs)"
+    },
+    "rev:qcad:compat.table.takeaway": {
+      "h": "4f0e12a2344e",
+      "en": "Agree on DXF 2000 with the recipient before sending drawings back."
+    },
+    "rev:qcad:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:qcad:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:qcad:compat.table.row[0].c[0]": {
+      "h": "55193326e080",
+      "en": "No importer in the free edition"
+    },
+    "rev:qcad:compat.table.row[0].c[1]": {
+      "h": "df6c81e4c093",
+      "en": "Ask for a DXF copy. None of the R14 DWGs opened in Community, even on a second try. QCAD lists DWG support under Professional."
+    },
+    "rev:qcad:compat.table.row[1].c[0]": {
+      "h": "f53197346051",
+      "en": "Some open"
+    },
+    "rev:qcad:compat.table.row[1].c[1]": {
+      "h": "56c6712d782e",
+      "en": "Our free build opened some drawings saved as DXF 2018. Save As offered only DXF 2000 (R15), so check the recipient can accept that version back."
+    },
+    "rev:qcad:compat.table.row[2].c[0]": {
+      "h": "734233f14d7d",
+      "en": "0 of 20 exact copies"
+    },
+    "rev:qcad:compat.table.row[2].c[1]": {
+      "h": "4ba1664461ca",
+      "en": "QCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing itself looked right in both apps. AutoCAD couldn’t open one copy QCAD saved. QCAD added an empty page tab to 14 copies and unused line types to 17."
+    },
+    "rev:qcad:story:keyboard-drafting.heading": {
+      "h": "aa7a89ae809d",
+      "en": "How precise is keyboard drafting?"
+    },
+    "rev:qcad:story:keyboard-drafting.body": {
+      "h": "651471646ace",
+      "en": "For straight runs, you can place each corner exactly by entering coordinates, lengths and angles. Switching back to the mouse takes more care. Wait for the intersection marker before adding a dimension or you can measure the wrong points."
+    },
+    "rev:qcad:story:keyboard-drafting.img[0].alt": {
+      "h": "037f87deb4d7",
+      "en": "In QCAD a short edge has red and blue handles, with the command history below the plate"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[0]": {
+      "h": "70bf126df001",
+      "en": "QCAD"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:qcad:story:keyboard-drafting.credit[2]": {
+      "h": "afce57636292",
+      "en": "CC BY 3.0"
+    },
+    "rev:qcad:story:repeated-holes.heading": {
+      "h": "fdff40643337",
+      "en": "Can you change a repeated part everywhere at once?"
+    },
+    "rev:qcad:story:repeated-holes.body": {
+      "h": "cee1ba104bed",
+      "en": "**Edit the block once and every copy picks up the change.** That saves time when a part changes shape. If the spacing changes too, you’ll have to lay out the circular pattern again because each copy has its own position."
+    },
+    "rev:qcad:story:repeated-holes.img[0].alt": {
+      "h": "15e753a95607",
+      "en": "Eight holes surround the bore in QCAD. The upper-right hole is selected and the Property Editor shows a 315° rotation"
+    },
+    "rev:qcad:story:repeated-holes.img[1].alt": {
+      "h": "b7a43c22fef1",
+      "en": "Two library inserts on a backplate in QCAD, one selected in yellow"
+    },
+    "rev:qcad:story:repeated-holes.credit[0]": {
+      "h": "70bf126df001",
+      "en": "QCAD"
+    },
+    "rev:qcad:story:repeated-holes.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:qcad:story:repeated-holes.credit[2]": {
+      "h": "afce57636292",
+      "en": "CC BY 3.0"
+    },
+    "rev:qcad:story:scaled-sheets.heading": {
+      "h": "c0ef1a7ee537",
+      "en": "Can you rely on a PDF for a scale drawing?"
+    },
+    "rev:qcad:story:scaled-sheets.body": {
+      "h": "a28a91336370",
+      "en": "QCAD kept the scale accurate on a single-sheet PDF, but a fixed scale can push the drawing beyond the printable margins. Check the frame before sending it to print."
+    },
+    "rev:qcad:story:scaled-sheets.img[0].alt": {
+      "h": "7650d8ca33c2",
+      "en": "QCAD shows the Garden House plan in black on an A3 sheet marked 1:50"
+    },
+    "rev:qcad:story:scaled-sheets.img[1].alt": {
+      "h": "6b721dde41d5",
+      "en": "A PNG of Garden House placed in paper space in QCAD before saving the drawing"
+    },
+    "rev:qcad:story:scaled-sheets.credit[0]": {
+      "h": "70bf126df001",
+      "en": "QCAD"
+    },
+    "rev:qcad:story:scaled-sheets.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:qcad:story:scaled-sheets.credit[2]": {
+      "h": "afce57636292",
+      "en": "CC BY 3.0"
+    },
+    "rev:qcad:qa[0][0]": {
+      "h": "350ee0ff09bc",
+      "en": "Does QCAD Community have a time limit?"
+    },
+    "rev:qcad:qa[0][1]": {
+      "h": "bb3642755d9a",
+      "en": "**The time limit belongs to the Professional trial.** QCAD says the usual download includes that trial. Community is the free edition. Check which edition is running before deciding a tool is included."
+    },
+    "rev:qcad:qa[0][2]": {
+      "h": "354222fc98bc",
+      "en": "QCAD downloads and trial terms"
+    },
+    "rev:qcad:qa[1][0]": {
+      "h": "2a22feea8b43",
+      "en": "Which DXF version should I ask a client for?"
+    },
+    "rev:qcad:qa[1][1]": {
+      "h": "4ac0066d7dbc",
+      "en": "**Ask for DXF 2000, also called R15.** We could read some newer DXFs, but R15 was the only format we could save. Check that the client can accept it back."
+    },
+    "rev:qcad:qa[1][2]": {
+      "h": "081d2009ca0c",
+      "en": "QCAD’s format list"
+    },
+    "rev:qcad:qa[2][0]": {
+      "h": "5cf11ad3398a",
+      "en": "Will dimensions follow a stretched part?"
+    },
+    "rev:qcad:qa[2][1]": {
+      "h": "8491725bb478",
+      "en": "**Select the dimension points when stretching a part.** Both measurements updated when we included those points. We didn’t check whether they would follow the edit on their own."
+    },
+    "rev:qcad:qa[2][2]": {
+      "h": "2deb46f0973a",
+      "en": "QCAD’s drawing tools"
+    },
+    "rev:qcad:qa[3][0]": {
+      "h": "2539eb7c535f",
+      "en": "Can I use my own symbols?"
+    },
+    "rev:qcad:qa[3][1]": {
+      "h": "646241e98925",
+      "en": "**Yes.** File, Import as Block brings in a DXF, and copies can be placed by typing their centers."
+    },
+    "rev:qcad:qa[3][2]": {
+      "h": "ffd9d6322466",
+      "en": "QCAD’s block tools"
+    },
+    "rev:qcad:qa[4][0]": {
+      "h": "4fc3d0aa25c2",
+      "en": "Can I recover a drawing after a crash?"
+    },
+    "rev:qcad:qa[4][1]": {
+      "h": "f571748269d2",
+      "en": "**Try opening the original drawing again.** With autosave set to one minute, the recovery prompt brings back unsaved inserts after QCAD is forced closed, and a new copy can be saved."
+    },
+    "rev:qcad:qa[4][2]": {
+      "h": "34f4533103af",
+      "en": "QCAD’s project site"
+    },
+    "rev:qcad:rep:fb[0].love": {
+      "h": "3813888f4ad1",
+      "en": "One AutoCAD user especially likes **drafting from the keyboard**."
+    },
+    "rev:qcad:rep:fb[0].miss": {
+      "h": "31cdc1e6854b",
+      "en": "Another felt overwhelmed after two days of tutorials."
+    },
+    "rev:qcad:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "en": "I personally love the keyboard/commandline integration of AutoCAD, makes for an efficient and 'tactile' workflow"
+    },
+    "rev:qcad:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "rev:qcad:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "en": "I tried learning the basics of AutoCAD but after 2 days of tutorials I still felt overwhelmed."
+    },
+    "rev:qcad:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "rev:qcad:rep:fb[1].love": {
+      "h": "772b1e89842b",
+      "en": "One QCAD user likes **how much you can do by typing**. Another found it straightforward. Neither named the edition."
+    },
+    "rev:qcad:rep:fb[1].miss": {
+      "h": "8101270f7255",
+      "en": "The same user who liked the price missed **3D modeling**."
+    },
+    "rev:qcad:rep:fb[1].q[0].text": {
+      "h": "eb76f137959c",
+      "en": "What I love about qcad is how keyboard-driven it is."
+    },
+    "rev:qcad:rep:fb[1].q[0].source": {
+      "h": "49e6fb17d556",
+      "en": "Hacker News, 2024, edition unspecified"
+    },
+    "rev:qcad:rep:fb[1].q[1].text": {
+      "h": "bbd14624b531",
+      "en": "But qcad is very straight forward to use, runs on Linux, and is affordable. Unfortunately no 3D"
+    },
+    "rev:qcad:rep:fb[1].q[1].source": {
+      "h": "c4779eb3fce1",
+      "en": "Hacker News, 2026, edition unspecified"
+    },
+    "rev:qcad:note:dwg-files": {
+      "h": "df6c81e4c093",
+      "en": "Ask for a DXF copy. None of the R14 DWGs opened in Community, even on a second try. QCAD lists DWG support under Professional."
+    },
+    "rev:qcad:note:hatches": {
+      "h": "601c8478576c",
+      "en": "Select both circles to hatch a ring without filling the hole. Automatic fills for complex boundaries require Professional."
+    },
+    "rev:qcad:note:formatted-notes": {
+      "h": "bd97b188ffed",
+      "en": "You can change the typeface, height and line spacing, but the text editor lacks tabs, indents and columns."
+    },
+    "rev:qcad:note:linked-tables": {
+      "h": "c7f08c51246d",
+      "en": "QCAD Community can draw from a CSV file, but it doesn’t keep a table linked to the file."
+    },
+    "rev:qcad:note:plot-styles": {
+      "h": "e217feefd8a1",
+      "en": "You can export a monochrome PDF, but QCAD Community can’t load AutoCAD’s CTB or STB plot styles."
+    },
+    "rev:qcad:note:path-arrays": {
+      "h": "1c54189eb99c",
+      "en": "QCAD Community can repeat a block in rows and columns. Placing copies along a path requires QCAD Professional."
+    },
+    "rev:qcad:note:reusable-blocks": {
+      "h": "a5def6ce99a6",
+      "en": "Editing the shared block updated all eight holes in a circular pattern. The change survived reopening. QCAD reserves block attributes for Professional."
+    },
+    "rev:qcad:note:object-snaps": {
+      "h": "dd0d68c65a6e",
+      "en": "You can snap to intersections in 2D. QCAD also lists endpoint, midpoint and center snaps."
+    },
+    "rev:qcad:note:sheet-set-manager": {
+      "h": "79737f73f3dc",
+      "en": "QCAD Community has no tool for organizing sheets across several drawings."
+    },
+    "rev:qcad:note:trace-overlays": {
+      "h": "1921b661bd4e",
+      "en": "QCAD Community has no separate overlay for review marks."
+    },
+    "rev:qcad:note:drawing-packages": {
+      "h": "eff560f26f60",
+      "en": "QCAD Community has no command to gather a drawing and its linked files into one package."
+    },
+    "rev:qcad:note:3d-modeling": {
+      "h": "7e20836fb564",
+      "en": "QCAD Community is a 2D drafting app."
+    },
+    "rev:qcad:note:layer-controls": {
+      "h": "9255228add3e",
+      "en": "Hide layers to simplify the view or lock them to prevent accidental changes. QCAD also lists an option to show only the active layer."
+    },
+    "rev:qcad:note:dimension-styles": {
+      "h": "a237614173bf",
+      "en": "QCAD lists named dimension styles as a Professional feature."
+    },
+    "rev:qcad:note:geometric-constraints": {
+      "h": "df6092960e9d",
+      "en": "QCAD Community can draw a parallel line, but it doesn’t keep the lines parallel when you rotate one."
+    },
+    "rev:qcad:note:sheet-layouts": {
+      "h": "4c49c2f68276",
+      "en": "QCAD reserves sheet viewports for Professional. Both paper spaces we filled reopened empty."
+    },
+    "rev:qcad:note:linked-drawings": {
+      "h": "07aa5c9aac14",
+      "en": "QCAD lists external drawing references as a Professional feature."
+    },
+    "rev:qcad:note:dxf-files": {
+      "h": "c1f40d8325ac",
+      "en": "Our free build opened some newer DXFs, including DXF 2018. Save As offered only DXF 2000 (R15)."
+    },
+    "rev:qcad:note:grid-and-circle-copies": {
+      "h": "c04692fa9427",
+      "en": "QCAD Community can make both, but it can’t change a circular pattern’s count and spacing afterward, because the copies are separate objects. You can change the rows, columns and spacing of a block repeated in a grid."
+    },
+    "rev:qcad:note:drawing-comparison": {
+      "h": "9fc8aa0d9bfe",
+      "en": "QCAD Community can merge drawings from the command line, with no tool that highlights the differences."
+    },
+    "gr:reviews/qcad:QCAD Community:Performance.s": {
+      "h": "e74de45ee6ea",
+      "en": "We left QCAD out of the AutoCAD speed test, because its download opens with a trial of the paid Professional version."
+    },
+    "gr:reviews/qcad:QCAD Community:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    }
+  }
+}

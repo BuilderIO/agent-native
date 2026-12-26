@@ -1,0 +1,318 @@
+{
+  "kind": "review",
+  "id": "svgedit",
+  "units": {
+    "rev:svgedit:title": {
+      "h": "75f2f75ddeea",
+      "en": "SVG-Edit review: A quick, free fix for SVG files in 2027"
+    },
+    "rev:svgedit:desc": {
+      "h": "48099a51f9c7",
+      "en": "SVG-Edit is a small, free SVG editor in your browser for quick repairs to an icon or logo. New artwork, .ai files and print are where bigger editors differ."
+    },
+    "rev:svgedit:edition": {
+      "h": "cf5a3925a492",
+      "en": "Tested December 2026 · SVG-Edit 7.5.0"
+    },
+    "rev:svgedit:v.intro": {
+      "h": "a8745ea22528",
+      "en": "SVG-Edit is a free editor that runs in your browser and changes SVG files, the kind often used for icons and logos on websites. **It’s made for small repairs**: a wrong color, a wobbly curve, a typo. You’ll learn it quickly, but you’ll also reach the end of it quickly."
+    },
+    "rev:svgedit:v.good[0]": {
+      "h": "1653cc53bd26",
+      "en": "**You can fix a single color.** Open an SVG with Open to recolor one shape without changing the others."
+    },
+    "rev:svgedit:v.good[1]": {
+      "h": "659da72be815",
+      "en": "**The code is one button away.** Press SVG at the top, change a number or a color, choose Apply Changes and look at the result. If a developer has given you an exact brand color, you can paste it straight in."
+    },
+    "rev:svgedit:v.bad[0]": {
+      "h": "6211c9c84b63",
+      "en": "**It’s the wrong place to start a logo.** You can’t cut one shape out of another, turn a picture into shapes or keep several artboards in a file. Its PDFs hold a flat picture of the drawing too, so print work belongs in Illustrator or VectorCraft."
+    },
+    "rev:svgedit:v.bad[1]": {
+      "h": "de85362d5082",
+      "en": "**Export an SVG copy from Illustrator first.** SVG-Edit can’t open .ai files. Check colors and shading when you reopen the edited copy in Illustrator. Only 13 of our 20 drawings came back right."
+    },
+    "rev:svgedit:v.bad[2]": {
+      "h": "eb9ec9bea851",
+      "en": "**Nobody knows who’ll look after it next.** The maintainer said in December 2026 that they’re stepping down and would like someone to take over. That doesn’t matter much for a quick fix. It does if you’re building it into your own website or business."
+    },
+    "rev:svgedit:choice": {
+      "h": "66997c5ce0c7",
+      "en": "A small, free SVG editor that runs in your browser"
+    },
+    "rev:svgedit:reason": {
+      "h": "ea71dd3c9855",
+      "en": "Open an icon in your browser and put a wrong color right. There’s nothing to install and no account to make."
+    },
+    "rev:svgedit:win.alt": {
+      "h": "52351815a487",
+      "en": "A poster of a sailboat at sunset in SVG-Edit"
+    },
+    "rev:svgedit:slides[0].alt": {
+      "h": "52351815a487",
+      "en": "A poster of a sailboat at sunset in SVG-Edit"
+    },
+    "rev:svgedit:headline": {
+      "h": "8ff587759236",
+      "en": "How does SVG-Edit feel next to Illustrator?"
+    },
+    "rev:svgedit:body": {
+      "h": "9db112eba0f3",
+      "en": "**Recoloring an icon is straightforward.** The settings follow the selected shape, with a strip of colors along the bottom. Some buttons are hard to decipher until you try them."
+    },
+    "rev:svgedit:result": {
+      "h": "8e958769a046",
+      "en": "Select a shape and pick a new color, and the rest of the icon stays as it was."
+    },
+    "rev:svgedit:snag": {
+      "h": "1c38ad26bc5f",
+      "en": "SVG-Edit can’t open .ai files. Ask for an SVG copy if someone sends you an Illustrator drawing."
+    },
+    "rev:svgedit:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:svgedit:tradeoff": {
+      "h": "df37185d8d1c",
+      "en": "SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator."
+    },
+    "rev:svgedit:takeaway": {
+      "h": "001d44433fc4",
+      "en": "**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it. Pick VectorCraft for new artwork you'll keep working on, and stay with Illustrator for client files and print."
+    },
+    "rev:svgedit:feedback": {
+      "h": "be12ddf9acb9",
+      "en": "Most of the opinions we found on SVG-Edit are about older versions. People call it handy for the occasional drawing. Some find it awkward to use, and one missed tools for combining shapes."
+    },
+    "rev:svgedit:perf": {
+      "h": "611cc2a25e85",
+      "en": "Our 35 MB map opened in about 3.5 seconds in Illustrator and VectorCraft, and 4.6 seconds in SVG-Edit. Saving it as an SVG took under 2.5 seconds in all three, with VectorCraft quickest at 1.7 seconds. That’s one unusually detailed map. A simple logo may feel different. We used the web editions of VectorCraft and SVG-Edit."
+    },
+    "rev:svgedit:method[0][0]": {
+      "h": "4b9fcecc5b6f",
+      "en": "Illustrator is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
+    },
+    "rev:svgedit:method[1][0]": {
+      "h": "ecfda50dfd10",
+      "en": "For the file test, Illustrator exported 21 published drawings as SVG. We opened each SVG in SVG-Edit, checked that it looked right, changed one part, saved it, and checked whether it reopened in Illustrator without a repair prompt, with the edit in place, and looking right. One drawing had already failed, so we didn’t open it in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. We left one drawing out because it is also part of another drawing in the set, leaving 20."
+    },
+    "rev:svgedit:compat.heading": {
+      "h": "22587656045c",
+      "en": "Can SVG-Edit open an Illustrator file?"
+    },
+    "rev:svgedit:compat.body": {
+      "h": "898a5698a370",
+      "en": "For print, start somewhere else."
+    },
+    "rev:svgedit:compat.evidence": {
+      "h": "f38c1e3ba983",
+      "en": "The code SVG-Edit uses to open files"
+    },
+    "rev:svgedit:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:svgedit:compat.table.takeaway": {
+      "h": "5e1ec0451113",
+      "en": "Ask for an SVG copy first, and keep the original with its live text."
+    },
+    "rev:svgedit:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:svgedit:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:svgedit:compat.table.row[0].c[0]": {
+      "h": "3340a18108ef",
+      "en": "Cannot open .ai"
+    },
+    "rev:svgedit:compat.table.row[0].c[1]": {
+      "h": "9cd680861792",
+      "en": "Export an SVG from Illustrator first."
+    },
+    "rev:svgedit:compat.table.row[1].c[0]": {
+      "h": "50628b2c64de",
+      "en": "Can’t save .ai"
+    },
+    "rev:svgedit:compat.table.row[1].c[1]": {
+      "h": "b4f53cd3a7b3",
+      "en": "Its PDF is no substitute. It holds a flat picture of the drawing, with no PDF/X option."
+    },
+    "rev:svgedit:compat.table.row[2].c[0]": {
+      "h": "64179a42ad31",
+      "en": "Depends on the font"
+    },
+    "rev:svgedit:compat.table.row[2].c[1]": {
+      "h": "9ed66bcfc7e7",
+      "en": "If the font is missing, another one shows. For a logo, turn letters into outlines in Illustrator before exporting, and keep a copy with live text."
+    },
+    "rev:svgedit:compat.table.row[3].c[0]": {
+      "h": "97152657a9f5",
+      "en": "13 of 20 passed"
+    },
+    "rev:svgedit:compat.table.row[3].c[1]": {
+      "h": "52fb58abae1e",
+      "en": "Check colors and shading first. Those were wrong in most of the drawings that failed. One drawing had already failed before we edited it."
+    },
+    "rev:svgedit:story:recolor-icon.heading": {
+      "h": "9470431e392e",
+      "en": "Can SVG-Edit recolor an icon?"
+    },
+    "rev:svgedit:story:recolor-icon.body": {
+      "h": "3d63a0847d9f",
+      "en": "**Yes, and it’s the best reason to use it.** Click a part, then click a color along the bottom. For one icon, that’s quicker than installing Illustrator or learning VectorCraft. Use Open for your file, not Import."
+    },
+    "rev:svgedit:story:recolor-icon.img[0].alt": {
+      "h": "1d9b62f3b503",
+      "en": "The green front tent selected in SVG-Edit 7.5.0 with the color palette along the bottom"
+    },
+    "rev:svgedit:story:edit-code.heading": {
+      "h": "c9f1f5ade255",
+      "en": "Can you edit the SVG code in SVG-Edit?"
+    },
+    "rev:svgedit:story:edit-code.body": {
+      "h": "74d560dc575b",
+      "en": "**Yes, and it’s handy when a brand color has to be exact.** Paste in the color code and choose Apply Changes to see it. You’ll need to recognize the right line in the code, so pick from the color strip if close is good enough. The view returns to 100% afterward, so use Fit to see the whole icon again."
+    },
+    "rev:svgedit:story:edit-code.img[0].alt": {
+      "h": "e6e525c0309b",
+      "en": "SVG-Edit 7.5.0 showing the tent’s fill color in the code window below Apply Changes and Cancel"
+    },
+    "rev:svgedit:qa[0][0]": {
+      "h": "ba47ed310432",
+      "en": "How do I edit one label when SVG-Edit selects the whole drawing?"
+    },
+    "rev:svgedit:qa[0][1]": {
+      "h": "189d0f8daf6f",
+      "en": "Right-click the group and choose Ungroup Elements. Then double-click the label to edit it."
+    },
+    "rev:svgedit:qa[0][2]": {
+      "h": "9956e1f2622e",
+      "en": "SVG-Edit’s tool and menu names"
+    },
+    "rev:svgedit:qa[1][0]": {
+      "h": "195ca3bcbac2",
+      "en": "Will my text look the same in SVG-Edit?"
+    },
+    "rev:svgedit:qa[1][1]": {
+      "h": "a417c1b4efa4",
+      "en": "It depends on the font. If it isn’t there, you’ll see another one. For a logo, turn the letters into outlines in Illustrator before you save the SVG. You won’t be able to retype them, so keep a copy with live text."
+    },
+    "rev:svgedit:qa[1][2]": {
+      "h": "426874587a52",
+      "en": "Adobe on outlining text"
+    },
+    "rev:svgedit:qa[2][0]": {
+      "h": "3bcec35cdaac",
+      "en": "Can SVG-Edit make a PDF for a printer?"
+    },
+    "rev:svgedit:qa[2][1]": {
+      "h": "230cf85a1c74",
+      "en": "SVG-Edit puts a flat picture of your drawing inside the PDF, so edges can go soft when it’s enlarged. Ask your printer whether that works, or make the PDF in VectorCraft or Illustrator."
+    },
+    "rev:svgedit:qa[2][2]": {
+      "h": "b4b8fa8908db",
+      "en": "SVG-Edit’s PDF code"
+    },
+    "rev:svgedit:qa[3][0]": {
+      "h": "0462d0266b79",
+      "en": "Is SVG-Edit good enough to design a logo?"
+    },
+    "rev:svgedit:qa[3][1]": {
+      "h": "1cdb9260e916",
+      "en": "No, not from scratch. You can’t cut one shape out of another, and most logos need that sooner or later. It’s better for fixing a logo you already have. VectorCraft is free too and has the tools."
+    },
+    "rev:svgedit:qa[3][2]": {
+      "h": "fe58869ef74f",
+      "en": "SVG-Edit’s list of tools"
+    },
+    "rev:svgedit:note:open-ai-files": {
+      "h": "697177e88664",
+      "en": "SVG-Edit needs an SVG copy of an .ai drawing."
+    },
+    "rev:svgedit:note:save-an-ai-file-someone-else-can-edit": {
+      "h": "9704dea32c00",
+      "en": "SVG-Edit saves SVG and exports PNG or a flat PDF. It can’t save .ai."
+    },
+    "rev:svgedit:note:combine-and-cut-shapes": {
+      "h": "0c5b54e0047c",
+      "en": "You can group shapes, but you can’t cut one out of another."
+    },
+    "rev:svgedit:note:gradient-mesh": {
+      "h": "89fd8d3a1ef3",
+      "en": "SVG-Edit has linear and radial gradients. It can’t shade a surface with a mesh."
+    },
+    "rev:svgedit:note:turn-a-picture-into-vector-shapes": {
+      "h": "6282c7e0ae79",
+      "en": "SVG-Edit has no automatic tracing tool. Draw the outline with the Path tool instead."
+    },
+    "rev:svgedit:note:text-styles-you-can-reuse": {
+      "h": "21673ab4c485",
+      "en": "Format each piece of text separately in SVG-Edit."
+    },
+    "rev:svgedit:note:see-each-ink-before-printing": {
+      "h": "ea21723e3f19",
+      "en": "Useful for premixed inks, called spot colors, and for catching text that would print in the wrong ink."
+    },
+    "rev:svgedit:note:pdf-x-files-for-printers": {
+      "h": "60ca3a3aed61",
+      "en": "SVG-Edit puts a flat picture in a PDF and has no PDF/X option."
+    },
+    "rev:svgedit:note:3d-shapes": {
+      "h": "b5a7c87607d7",
+      "en": "SVG-Edit has no tool for making 3D shapes."
+    },
+    "rev:svgedit:note:draw-from-a-written-description": {
+      "h": "869d0dbe850c",
+      "en": "SVG-Edit has no built-in tool for drawing from a text prompt."
+    },
+    "rev:svgedit:note:share-a-link-for-comments": {
+      "h": "a48ea3f3f708",
+      "en": "Send a copy for comments. SVG-Edit has no built-in review links."
+    },
+    "rev:svgedit:note:edit-svg-files": {
+      "h": "0d0a1fda5637",
+      "en": "In SVG-Edit, we ungrouped a diagram to change a label in an unsaved copy."
+    },
+    "rev:svgedit:note:draw-and-reshape-curves": {
+      "h": "7f1fc59b7a75",
+      "en": "In SVG-Edit the pen is called the Path tool."
+    },
+    "rev:svgedit:note:gradients": {
+      "h": "1f963bb89af9",
+      "en": "SVG-Edit offers linear and radial gradients."
+    },
+    "hl:svgedit[0].text": {
+      "h": "0c17bd058aec",
+      "en": "It is an older project but it works quite well for me when I need to draw some SVG (not very often)."
+    },
+    "hl:svgedit[0].source": {
+      "h": "c867eaca3eaa",
+      "en": "Hacker News, 2015"
+    },
+    "hl:svgedit[1].text": {
+      "h": "d2928634b18a",
+      "en": "Very handy online tool for vector drawing."
+    },
+    "hl:svgedit[1].source": {
+      "h": "e4294e3af75c",
+      "en": "Hacker News, 2013"
+    },
+    "hl:svgedit[2].text": {
+      "h": "b5723f06a676",
+      "en": "…the SVG Edit interface isn’t real user friendly."
+    },
+    "hl:svgedit[2].source": {
+      "h": "b790d9018dc6",
+      "en": "LightBurn Software Forum, 2023"
+    },
+    "gr:reviews/svgedit:SVG-Edit:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    }
+  }
+}

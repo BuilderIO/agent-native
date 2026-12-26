@@ -1,0 +1,582 @@
+{
+  "kind": "comparison",
+  "slug": "typora",
+  "units": {
+    "alt:typora:lead": {
+      "h": "3a05a79e9fd3",
+      "en": "Typora shows your Markdown as a finished page while you write. Can **MarkText** or **Zettlr** give you that same view for free and leave the rest of your file alone when you edit it?"
+    },
+    "alt:typora:overview": {
+      "h": "460c116564c6",
+      "en": "**MarkText keeps Typora’s finished-page view.** On Linux, changing a heading in MarkText lost text in a table that had not been touched. **Zettlr kept the text intact** and adds tools for citations and chapters. Some tables still looked like code in Zettlr."
+    },
+    "alt:typora:orig.intro": {
+      "h": "7ad6c9caae52",
+      "en": "Typora is a paid Markdown editor where your writing takes its finished shape as you type."
+    },
+    "alt:typora:orig.slides[0].alt": {
+      "h": "4a71db8827be",
+      "en": "Typora with an exhibition plan titled Thirty-six Views of Mount Fuji, Hokusai’s Great Wave and a checklist"
+    },
+    "alt:typora:orig.slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "en": "Typora with a table of eight Hokusai prints, their sizes, rooms and status"
+    },
+    "alt:typora:orig.slides[2].alt": {
+      "h": "962357b188f1",
+      "en": "Typora with Hokusai’s Red Fuji above its wall label and a numbered list of rooms"
+    },
+    "alt:typora:orig.slides[3].alt": {
+      "h": "b1a86566b33c",
+      "en": "Typora with matching files in the sidebar and the search word highlighted in the open document"
+    },
+    "alt:typora:orig.rev.intro": {
+      "h": "da0f91b6107c",
+      "en": "**Typora is still the most polished single-page Markdown editor here for $14.99 once, though it leaves out multi-chapter book export and built-in citations.**"
+    },
+    "alt:typora:orig.rev.good[0]": {
+      "h": "547bc4986363",
+      "en": "**You can see the page as you write.** Pictures, checklists and formatted text sit together on one clean page, and Typora’s guide shows how to type straight into table cells."
+    },
+    "alt:typora:orig.rev.good[1]": {
+      "h": "ea7e8e4f9d32",
+      "en": "**You can rearrange a table without retyping it.** Typora’s table guide shows how to drag columns into a new order."
+    },
+    "alt:typora:orig.rev.good[2]": {
+      "h": "a7e378b9d63c",
+      "en": "**You pay once.** Typora lists a price of $14.99 before tax for one person on three devices, with a 15-day free trial."
+    },
+    "alt:typora:orig.rev.bad[0]": {
+      "h": "84c64eee8464",
+      "en": "**A folder of chapters stays separate.** Typora’s guide shows how to search the folder. The request to export all the chapters as one document is still open."
+    },
+    "alt:typora:orig.rev.bad[1]": {
+      "h": "08395b6d112c",
+      "en": "**Connecting Zotero takes extra setup.** Typora has no built-in link. A free add-on calls for a separate plugin system and Better BibTeX in Zotero. We haven’t tried it."
+    },
+    "alt:typora:orig.rev.bad[2]": {
+      "h": "e3f1fa6539b5",
+      "en": "**Count the columns before editing a table.** In Typora’s free trial on a Mac, editing a cell and saving erased text in a row with more cells than headings. Editing the paragraph below the table left the extra text alone."
+    },
+    "alt:typora:orig.rev.bad[3]": {
+      "h": "364c366b0375",
+      "en": "**Replace All can miss some matches.** In a document with 5,149 matches, Typora’s Replace All left 118 unchanged until run a second time. Zettlr changed them all in one go."
+    },
+    "alt:typora:orig.rev.q[0].text": {
+      "h": "b601af63e4af",
+      "en": "Typora is the best markdown authoring experience out there, even surpassing obsidian imho."
+    },
+    "alt:typora:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:typora:orig.rev.q[1].text": {
+      "h": "6b4c5cddd51e",
+      "en": "Best $15 I have spent."
+    },
+    "alt:typora:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "alt:typora:orig.rev.q[2].text": {
+      "h": "527ad62fd014",
+      "en": "I tried Typora, Coda, etc but they felt too limited and sluggish."
+    },
+    "alt:typora:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "alt:typora:orig.rev.qa[0].q": {
+      "h": "f184321d0177",
+      "en": "Will your pictures still show if you leave Typora?"
+    },
+    "alt:typora:orig.rev.qa[0].a": {
+      "h": "197af2caa436",
+      "en": "**Ordinary Markdown image links will, as long as you bring their folder along.** If Typora copied pictures into a folder beside your writing, move that folder too with the same names. Pictures sized with HTML tags can show as code in Zettlr, so check any pages that use them."
+    },
+    "alt:typora:orig.rev.qa[0].sources[0]": {
+      "h": "6db2528466c9",
+      "en": "Typora’s guide"
+    },
+    "alt:typora:orig.rev.qa[1].q": {
+      "h": "9a78392f3751",
+      "en": "Can you collaborate in Typora?"
+    },
+    "alt:typora:orig.rev.qa[1].a": {
+      "h": "f36b7c5e81bb",
+      "en": "**Not at the same time.** Your documents are ordinary files, so you can keep them in a shared Dropbox or Google Drive folder and take turns."
+    },
+    "alt:typora:orig.rev.qa[1].sources[0]": {
+      "h": "6db2528466c9",
+      "en": "Typora’s guide"
+    },
+    "alt:typora:app:marktext.intro": {
+      "h": "ed26063dea33",
+      "en": "MarkText is a free Markdown editor that, like Typora, formats your writing in place."
+    },
+    "alt:typora:app:marktext.slides[0].alt": {
+      "h": "0b65c693c232",
+      "en": "MarkText in a dark theme with a heading, a table, a block of code and a formula on one page"
+    },
+    "alt:typora:app:marktext.slides[1].alt": {
+      "h": "6277935f8c39",
+      "en": "MarkText in a dark theme with files and section headings beside a draft about tides"
+    },
+    "alt:typora:app:marktext.rev.intro": {
+      "h": "dfa627009bc2",
+      "en": "**MarkText comes closest to Typora’s live-formatted page for free, but a table-saving bug on Linux and a possible Mac launch block mean you should work on copies first.**"
+    },
+    "alt:typora:app:marktext.rev.good[0]": {
+      "h": "500f15d1384b",
+      "en": "**You can switch to the Markdown source.** Most formatting marks disappear as you type. If a table looks wrong, switch to source view before saving."
+    },
+    "alt:typora:app:marktext.rev.good[1]": {
+      "h": "03c863f2cb89",
+      "en": "**It helps you concentrate.** Focus mode fades everything but the paragraph you’re on, and Typewriter mode moves that paragraph toward the middle of the screen."
+    },
+    "alt:typora:app:marktext.rev.good[2]": {
+      "h": "6266e3f43104",
+      "en": "**It’s free, with nothing to unlock.** There’s no trial or license to move between computers, and anyone can read or change its code."
+    },
+    "alt:typora:app:marktext.rev.bad[0]": {
+      "h": "084f4fa51b1a",
+      "en": "**It can lose table text without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Saving a title change on the formatted page erased them for good; Undo didn’t bring them back. Work on copies first. Editing in source view (Ctrl+E on Linux) kept the text."
+    },
+    "alt:typora:app:marktext.rev.bad[1]": {
+      "h": "bd0d638da922",
+      "en": "**Check a web page before publishing it.** An exported page can link to a picture that exists only on your own computer. Anyone opening that page elsewhere would need a copy of the picture and a link that points to it."
+    },
+    "alt:typora:app:marktext.rev.bad[2]": {
+      "h": "6b121637f2fd",
+      "en": "**A Word file takes extra setup.** MarkText’s guide says to install a free tool called Pandoc and switch on its menu in settings."
+    },
+    "alt:typora:app:marktext.rev.bad[3]": {
+      "h": "777859f20a15",
+      "en": "**Your Mac may block MarkText at first.** A Mac’s command-line check rejected the MarkText download, so we tested MarkText on Linux."
+    },
+    "alt:typora:app:marktext.rev.q[0].text": {
+      "h": "375ee4c74466",
+      "en": "I switch between VS Code and MarkText. It does the job perfectly."
+    },
+    "alt:typora:app:marktext.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:typora:app:marktext.rev.q[1].text": {
+      "h": "f4decbe04d70",
+      "en": "Mark Text is rather buggy and has frustrated me too many times with lost data to recommend it."
+    },
+    "alt:typora:app:marktext.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "en": "Hacker News, 2021"
+    },
+    "alt:typora:app:marktext.rev.qa[0].q": {
+      "h": "7bfecdf1a222",
+      "en": "Is MarkText actively maintained again?"
+    },
+    "alt:typora:app:marktext.rev.qa[0].a": {
+      "h": "443eec6525ee",
+      "en": "**Yes, after a long pause.** Following a gap of more than four years, MarkText resumed releasing finished versions in May 2026, with version 0.24.0 out on December 1, 2026."
+    },
+    "alt:typora:app:marktext.rev.qa[0].sources[0]": {
+      "h": "e2dacc045f5a",
+      "en": "MarkText’s releases"
+    },
+    "alt:typora:app:marktext.rev.qa[1].q": {
+      "h": "a54b0d0a234f",
+      "en": "How easy is it to move a Typora folder into MarkText?"
+    },
+    "alt:typora:app:marktext.rev.qa[1].a": {
+      "h": "85eb786e1e98",
+      "en": "**Simple for files, though Typora’s themes stay behind.** Choose File, then Open Folder to see your files down the side, and pick from MarkText’s own themes instead."
+    },
+    "alt:typora:app:marktext.rev.qa[1].sources[0]": {
+      "h": "1c601622487f",
+      "en": "MarkText’s guide"
+    },
+    "alt:typora:app:marktext.rev.qa[1].sources[1]": {
+      "h": "1c601622487f",
+      "en": "MarkText’s guide"
+    },
+    "alt:typora:app:marktext.rev.qa[1].sources[2]": {
+      "h": "1c601622487f",
+      "en": "MarkText’s guide"
+    },
+    "alt:typora:app:zettlr.intro": {
+      "h": "10dc9ce00233",
+      "en": "Zettlr is a free Markdown editor for people who write with sources, footnotes and deadlines."
+    },
+    "alt:typora:app:zettlr.slides[0].alt": {
+      "h": "e180f52445a1",
+      "en": "Zettlr with four chapters on the left, Hokusai’s Great Wave in the first one, and a table of contents on the right"
+    },
+    "alt:typora:app:zettlr.slides[1].alt": {
+      "h": "b6a7d9266f45",
+      "en": "Zettlr with six matches for “mountain” across four files, beside an open chapter"
+    },
+    "alt:typora:app:zettlr.slides[2].alt": {
+      "h": "6623ce291375",
+      "en": "Zettlr with its export menu open over a chapter, set to HTML"
+    },
+    "alt:typora:app:zettlr.rev.intro": {
+      "h": "c47682da1de7",
+      "en": "**Zettlr is the stronger choice for theses, books and cited work, though it takes more setup and leaves some Markdown symbols and tables looking like plain text.**"
+    },
+    "alt:typora:app:zettlr.rev.good[0]": {
+      "h": "881f4b473caf",
+      "en": "**A folder can become a book.** Zettlr’s guide says you can keep each chapter in its own file, turn the folder into a project, and save them in the order you choose as one finished document."
+    },
+    "alt:typora:app:zettlr.rev.good[1]": {
+      "h": "6bb4c1581565",
+      "en": "**You can cite a source as you write.** On Linux, typing @ and part of an author’s name brings up matching entries from a library, and Zettlr’s guide explains how to connect one exported from Zotero."
+    },
+    "alt:typora:app:zettlr.rev.good[2]": {
+      "h": "e7199efc2915",
+      "en": "**Word export needs no extra installation.** Zettlr’s guide says it includes Pandoc, the tool you’d have to install separately for Typora. It can also turn Word documents into Markdown."
+    },
+    "alt:typora:app:zettlr.rev.bad[0]": {
+      "h": "46eddc643581",
+      "en": "**A PDF laid out like a printed paper takes extra setup.** Zettlr’s guide says it makes a simple PDF on its own. For more control over the layout, you usually need a free program called LaTeX."
+    },
+    "alt:typora:app:zettlr.rev.bad[1]": {
+      "h": "c01fb2b5417d",
+      "en": "**It takes some learning.** Citations, projects and export profiles each have their own settings. If all you want is a page to write on, that’s a lot to walk past."
+    },
+    "alt:typora:app:zettlr.rev.bad[2]": {
+      "h": "b5c346ea589c",
+      "en": "**A table can look unfinished.** On Linux, Zettlr showed some tables as plain text."
+    },
+    "alt:typora:app:zettlr.rev.q[0].text": {
+      "h": "1b3561cd0c08",
+      "en": "I am not the primary intended audience, but I wrote my last sci-fi novel (The Grandmaster's Gamble) entirely using Zettlr and pandoc."
+    },
+    "alt:typora:app:zettlr.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "alt:typora:app:zettlr.rev.q[1].text": {
+      "h": "dc21fc51d117",
+      "en": "I really like Zettlr, but I find it is always crashing when markdown changes behind the scenes and it has the document open."
+    },
+    "alt:typora:app:zettlr.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:typora:app:zettlr.rev.q[2].text": {
+      "h": "1979d4cf6d53",
+      "en": "All in all I think it is a really good tool for scientific note taking or as a Zettelkasten, although I'm using it less these days since I quit my PhD."
+    },
+    "alt:typora:app:zettlr.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "alt:typora:app:zettlr.rev.qa[0].q": {
+      "h": "85e62a7c5ad0",
+      "en": "How close is Zettlr’s view to Typora’s?"
+    },
+    "alt:typora:app:zettlr.rev.qa[0].a": {
+      "h": "75ab3332f10c",
+      "en": "**Not as seamless.** You can choose which elements display in finished form, but some Markdown symbols stayed visible in testing, and a picture sized with an HTML tag appeared as code."
+    },
+    "alt:typora:app:zettlr.rev.qa[0].sources[0]": {
+      "h": "e1160b280cef",
+      "en": "Zettlr’s guide"
+    },
+    "alt:typora:app:zettlr.rev.qa[1].q": {
+      "h": "683aa46e49f3",
+      "en": "Do you need LaTeX to export from Zettlr?"
+    },
+    "alt:typora:app:zettlr.rev.qa[1].a": {
+      "h": "67028fda96a8",
+      "en": "**Only for print-style PDFs.** You write in ordinary Markdown and can save to Word, a web page or a simple PDF on its own. For a PDF laid out like a printed paper, you usually need LaTeX."
+    },
+    "alt:typora:app:zettlr.rev.qa[1].sources[0]": {
+      "h": "e1160b280cef",
+      "en": "Zettlr’s guide"
+    },
+    "alt:typora:app:zettlr.rev.qa[2].q": {
+      "h": "d880114dfc68",
+      "en": "How well does Zettlr stay in sync with Zotero?"
+    },
+    "alt:typora:app:zettlr.rev.qa[2].a": {
+      "h": "9e655936b206",
+      "en": "**Well, once you add Better BibTeX.** Choose “Keep updated” when exporting your Zotero library with that free plugin, and Zettlr notices when the file changes. Without it, you’d export again after every new source."
+    },
+    "alt:typora:app:zettlr.rev.qa[2].sources[0]": {
+      "h": "e1160b280cef",
+      "en": "Zettlr’s guide"
+    },
+    "alt:typora:out:marktext.action": {
+      "h": "9d94b7733190",
+      "en": "Visit MarkText"
+    },
+    "alt:typora:out:zettlr.action": {
+      "h": "0b071c5f7057",
+      "en": "Visit Zettlr"
+    },
+    "alt:typora:compat.heading": {
+      "h": "b96f03e8e8f4",
+      "en": "Can I open my Typora folder in MarkText or Zettlr?"
+    },
+    "alt:typora:compat.body": {
+      "h": "1b73749c2a7d",
+      "en": "**A Word file takes extra setup in MarkText:** install Pandoc and switch on its menu in settings, per MarkText’s guide. Work on copies first where tables are wide."
+    },
+    "alt:typora:compat.evidence": {
+      "h": "1c601622487f",
+      "en": "MarkText’s guide"
+    },
+    "alt:typora:compat.table.takeaway": {
+      "h": "9fb0e257d4ff",
+      "en": "Markdown files move; themes and some table details do not come along unchanged."
+    },
+    "alt:typora:compat.table.caption": {
+      "h": "930b74616ec4",
+      "en": "On Linux, 8 of 18 public Markdown files passed in MarkText and 3 of 18 in Zettlr. Typora itself got 7 of them right."
+    },
+    "alt:typora:compat.table.col[0]": {
+      "h": "f8ca1b5f4f2e",
+      "en": "Markdown folder"
+    },
+    "alt:typora:compat.table.col[1]": {
+      "h": "e3fe2a3fe52c",
+      "en": "Tables"
+    },
+    "alt:typora:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "alt:typora:compat.table.row[0].c[0]": {
+      "h": "73891669dc3d",
+      "en": "Opens the folder"
+    },
+    "alt:typora:compat.table.row[0].c[1]": {
+      "h": "dacdab16b1b8",
+      "en": "Extra cells at risk"
+    },
+    "alt:typora:compat.table.row[0].c[2]": {
+      "h": "a94666a5e730",
+      "en": "Choose File, then Open Folder. Typora’s themes won’t come along. On Linux, formatted view hid extra table cells and erased them on save; source view kept them intact."
+    },
+    "alt:typora:compat.table.row[1].c[0]": {
+      "h": "73891669dc3d",
+      "en": "Opens the folder"
+    },
+    "alt:typora:compat.table.row[1].c[1]": {
+      "h": "d8200d84843e",
+      "en": "Some tables look like code"
+    },
+    "alt:typora:compat.table.row[1].c[2]": {
+      "h": "f86a07f3ecce",
+      "en": "On Linux, changing a heading left the rest of the file intact. Try a chapter with pictures and tables before you switch."
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "en": "Typora costs $14.99 once before tax, for one person on three devices. It’s free for 15 days. Checked December 2026."
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "en": "See Typora alternatives"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "en": "Typora with an exhibition plan titled Thirty-six Views of Mount Fuji, Hokusai’s Great Wave and a checklist"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "en": "Typora with a table of eight Hokusai prints, their sizes, rooms and status"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "en": "Typora with Hokusai’s Red Fuji above its wall label and a numbered list of rooms"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "en": "Typora with matching files in the sidebar and the search word highlighted in the open document"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "en": "for linked notes, if open source doesn’t matter to you"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "en": "Can you export several chapters as one document?"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "en": "**Zettlr lets you choose the chapters and their order.** Notes can stay in the same folder without appearing in the export. If you add or rename a chapter, update the list by hand. The request for this feature in Typora is still open."
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "en": "Zettlr in Preview with four chapters on the left and the open chapter’s table of contents on the right"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "en": "How to set up a project in Zettlr"
+    },
+    "cmp:typora:takeaway": {
+      "h": "c8fc48c5aae7",
+      "en": "**Switch to MarkText** if you like how Typora works and want open source. Try it on copies first if your files have tables.\n\n**Switch to Zettlr** if you’re writing a thesis, a book or anything with sources.\n\n**Who should stay with Typora?** Stay if you’ve bought it and enjoy it. It’s polished, it’s still being updated, and your files are never locked in. You can change your mind any day."
+    },
+    "cmp:typora:method": {
+      "h": "2b3617040347",
+      "en": "We opened an exhibition plan in Typora 1.14.18 and a four-chapter guide in Zettlr 4.11.1, both on a Mac. On Linux, we tried many of the features in the table in MarkText 0.24.0 and Zettlr 4.11.1, and saved a web page from MarkText. On Linux, we changed a heading in each of the same 20 public files in MarkText and Zettlr, saved the files and compared them with the originals using a command-line tool. MarkText lost text from tables. Zettlr kept the text intact. We edited 20 files but count 18. Two are Chinese and Arabic translations of another one, an introduction to Vue. One of the 18 is only a short footnote sample. A file passed if it looked right in the editor we tested and the saved copy opened in Typora with our edit in place and no new problems. We also opened each original in Typora, changed its first heading, saved it and opened it again. We counted visible faults such as missing or wrong text, tables, links and code, even when Typora shows the same ones. We didn’t count things like differences in fonts, colors or spacing, pictures that weren’t supplied with the file or couldn’t load online, picture settings such as {width=200px}, or website-specific marks such as ::: boxes, which GitHub also shows as plain text. AI models judged our screenshots. We settled how to treat those pictures, settings and marks after the first round, then had other AI models judge the affected file again in MarkText and Typora, without seeing the earlier results. In Zettlr, that file failed because HTML showed as text, so we didn’t judge it again. For the copy saved by the other editor and opened again in Typora, we counted only what had changed. On Linux, MarkText’s Focus and Typewriter modes worked together as described. We haven’t used MarkText on a Mac, tested its fixes for large documents or saved a Word file from it. Apart from that one web page, what we say about saving to other formats comes from the makers’ guides. We took both the opening picture of MarkText and the one showing its outline. MarkText’s own picture shows a table and code. Typora’s shows a folder search. Where the table doesn’t say we tested something, the answer comes from the maker’s guides, the app’s code, open requests on GitHub or, for Typora’s Zotero add-on, the add-on’s own page. For the row about Apple, we ran a Mac’s own command-line check on all three downloads without opening MarkText. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. Each app’s sources are listed with its reports. The reports show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. Most of the Typora reports come from Hacker News, which attracts programmers.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection."
+    },
+    "cmp:typora:row:format-in-place.note": {
+      "h": "eefb18ef67df",
+      "en": "All three format your writing as you type. MarkText and Zettlr left some symbols visible in our files."
+    },
+    "cmp:typora:row:tables.note": {
+      "h": "494652e81699",
+      "en": "MarkText can lose text from table rows wider than their headings. When we pasted two rows of tab-separated text into it, everything landed in one cell."
+    },
+    "cmp:typora:row:export-pdf.note": {
+      "h": "66e11979ec71",
+      "en": "Zettlr makes a simple PDF on its own. One laid out like a printed paper needs another program, usually LaTeX."
+    },
+    "cmp:typora:row:export-word.note": {
+      "h": "c7e10d90e80d",
+      "en": "Typora and MarkText need a free helper called Pandoc for this. In MarkText, you also switch on its menu in the settings. Zettlr has it built in."
+    },
+    "cmp:typora:row:footnotes.note": {
+      "h": "6df6ece0922b",
+      "en": "In MarkText, you turn them on in its Markdown preferences."
+    },
+    "cmp:typora:row:citations.note": {
+      "h": "bbef8f0c5dc0",
+      "en": "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText 0.24.0, and a request for citations is still open. For Zettlr, you first save your Zotero library to a file."
+    },
+    "cmp:typora:row:one-document.note": {
+      "h": "7da3e0d5af87",
+      "en": "In Zettlr, a folder can become one project. For Typora and MarkText, people have asked for this and the requests are still open."
+    },
+    "cmp:typora:row:slides.note": {
+      "h": "35bc5bedbc6e",
+      "en": "Zettlr’s slides open in a browser. Typora needs Pandoc for this."
+    },
+    "cmp:typora:row:daily-count.note": {
+      "h": "d51b5e11ce25",
+      "en": "Typora and MarkText count the words in a document. We found no daily total in MarkText 0.24.0’s code. Typora’s guide doesn’t mention one, and its code isn’t public, so we can’t rule it out."
+    },
+    "cmp:typora:row:phone.note": {
+      "h": "97e34693087d",
+      "en": "All three are for computers only."
+    },
+    "cmp:typora:row:mac-check.note": {
+      "h": "4b6ed88b5642",
+      "en": "A Mac’s own command-line check passed Typora and Zettlr and rejected MarkText. MarkText’s maker tells you to run a Terminal command before you open it."
+    },
+    "cmp:typora:fb[0].love": {
+      "h": "51b460986cf1",
+      "en": "**Typora shows the finished page while you type**, and people love how little gets in the way. Its math, and how it handles pasted pictures, earn praise too."
+    },
+    "cmp:typora:fb[0].q[0].text": {
+      "h": "e32463d4223c",
+      "en": "Typora is the best markdown authoring experience out there, even surpassing obsidian imho. I wish I could use it every time I interact with markdown."
+    },
+    "cmp:typora:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "cmp:typora:fb[0].q[1].text": {
+      "h": "518a1d24fdd9",
+      "en": "Thinking and taking notes over typing on Typora is a godsend. Best $15 I have spent. Writing todos as checkable list items in markdown and hitting them off one by one and tracking notes on the same md under different headings works like a charm."
+    },
+    "cmp:typora:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "cmp:typora:qa[0][0]": {
+      "h": "3acb64132636",
+      "en": "Is Typora free?"
+    },
+    "cmp:typora:qa[0][1]": {
+      "h": "81999feafce8",
+      "en": "No. You can try it free for 15 days. After that it costs $14.99 once, before tax."
+    },
+    "cmp:typora:qa[0][2]": {
+      "h": "7a8881a33145",
+      "en": "Typora’s price"
+    },
+    "cmp:typora:qa[1][0]": {
+      "h": "da450ceb7f44",
+      "en": "Is Typora open source?"
+    },
+    "cmp:typora:qa[1][1]": {
+      "h": "82053a3fad78",
+      "en": "No. MarkText and Zettlr are."
+    },
+    "cmp:typora:qa[1][2]": {
+      "h": "0c80e8d4af91",
+      "en": "Typora on GitHub"
+    },
+    "cmp:typora:qa[2][0]": {
+      "h": "b2f55b3c1f56",
+      "en": "What is the best free Typora alternative?"
+    },
+    "cmp:typora:qa[2][1]": {
+      "h": "c119ea3c22df",
+      "en": "**MarkText is the closest match** for the same single, clean page, though on Linux changing a heading and saving lost part of a table, so try it on copies first. **Zettlr is the better choice** for long or academic work."
+    },
+    "cmp:typora:qa[2][2]": {
+      "h": "9964a33f0263",
+      "en": "Zettlr"
+    },
+    "cmp:typora:qa[3][0]": {
+      "h": "c654b53f351e",
+      "en": "Can I open Typora files in another app?"
+    },
+    "cmp:typora:qa[3][1]": {
+      "h": "7115903a52a4",
+      "en": "Yes. They’re ordinary Markdown files, so nearly any Markdown editor can open them."
+    },
+    "cmp:typora:qa[3][2]": {
+      "h": "40a0116928ea",
+      "en": "Typora quick start"
+    },
+    "cmp:typora:qa[4][0]": {
+      "h": "885e5cf835c8",
+      "en": "Does Typora work on iPhone or Android?"
+    },
+    "cmp:typora:qa[4][1]": {
+      "h": "e74d9ea09ede",
+      "en": "No. It’s for Mac, Windows and Linux."
+    },
+    "cmp:typora:qa[4][2]": {
+      "h": "bbbc057c39df",
+      "en": "Where Typora runs"
+    },
+    "gr:alternatives/typora:MarkText:Performance.s": {
+      "h": "901377a7ebb1",
+      "en": "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it."
+    },
+    "gr:alternatives/typora:MarkText:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/typora:Typora:Performance.s": {
+      "h": "2ee38b374d64",
+      "en": "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file."
+    },
+    "gr:alternatives/typora:Typora:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/typora:Typora:Development.s": {
+      "h": "e6d09f6b428f",
+      "en": "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated."
+    },
+    "gr:alternatives/typora:Typora:Development.st": {
+      "h": "5f1009f86533",
+      "en": "No public record"
+    },
+    "gr:alternatives/typora:Zettlr:Performance.s": {
+      "h": "2ee38b374d64",
+      "en": "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file."
+    },
+    "gr:alternatives/typora:Zettlr:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    }
+  }
+}

@@ -1,0 +1,502 @@
+{
+  "kind": "comparison",
+  "slug": "gmail",
+  "units": {
+    "alt:gmail:lead": {
+      "h": "1df9b26adf12",
+      "en": "Gmail sorts promotions and social updates into tabs. **Would a free app on your computer suit you better, or a quieter inbox in the browser?**"
+    },
+    "alt:gmail:overview": {
+      "h": "f8bc3c964f5e",
+      "en": "Thunderbird is a free desktop app that connects to your Gmail account, works offline and brings several accounts together. Agent-Native Mail is the lighter web option, and it is still in alpha. If you rely on Gmail’s phone apps, there’s less reason to leave."
+    },
+    "alt:gmail:orig.intro": {
+      "h": "93ef853db50b",
+      "en": "Gmail is Google’s free mail, with spam filtering, labels and automatic sorting built in."
+    },
+    "alt:gmail:orig.slides[0].alt": {
+      "h": "948dadb090a2",
+      "en": "Google’s illustration of the Gmail compose window with a message being written"
+    },
+    "alt:gmail:orig.rev.intro": {
+      "h": "9bc72ef69c56",
+      "en": "Gmail sorts mail with labels and tabs such as Promotions and Social. Instead of filing mail in folders, you archive it and search for it later, and the tabs keep some noise out of your main list."
+    },
+    "alt:gmail:orig.rev.good[0]": {
+      "h": "6c49ca681890",
+      "en": "**It’s good at catching spam.** Even people who’ve used the same address for ten or twenty years say very little junk gets through, though some think it has slipped."
+    },
+    "alt:gmail:orig.rev.good[1]": {
+      "h": "75c7417c387d",
+      "en": "**One message can have several labels.** A flight receipt can sit under both Travel and Taxes, and a filter can add those labels for you as mail arrives."
+    },
+    "alt:gmail:orig.rev.good[2]": {
+      "h": "27cb47846554",
+      "en": "**It works before you set anything up.** Your account, address and mail are in one place, on the web and your phone. An app that connects to Gmail still depends on it."
+    },
+    "alt:gmail:orig.rev.bad[0]": {
+      "h": "a421b5a3aa3b",
+      "en": "**A broad search can bury the message you want.** Try limiting it to one sender with from: or looking only for messages with files using has:attachment."
+    },
+    "alt:gmail:orig.rev.bad[1]": {
+      "h": "41013b73e23e",
+      "en": "**You may not want its AI.** If that’s all that bothers you, try turning it off in settings first."
+    },
+    "alt:gmail:orig.rev.bad[2]": {
+      "h": "0052f1e703fd",
+      "en": "**A full account stops your mail.** Gmail shares 15 GB with Drive and Photos. Fill it with holiday videos and you can’t send or receive email until you clear space or pay."
+    },
+    "alt:gmail:orig.rev.q[0].text": {
+      "h": "d13d5543b4f9",
+      "en": "A search for a keyword will return hundreds of unrelated emails."
+    },
+    "alt:gmail:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:gmail:orig.rev.qa[0].q": {
+      "h": "b849edf0885c",
+      "en": "Can I turn off the AI in Gmail?"
+    },
+    "alt:gmail:orig.rev.qa[0].a": {
+      "h": "9166d3ac932e",
+      "en": "Yes, mostly. There are two settings. “Smart features in Google Workspace” covers Gemini’s summaries and drafts. “Smart features in Gmail, Chat, and Meet” covers Smart Compose, but turning it off also removes tabs such as Promotions and Social."
+    },
+    "alt:gmail:orig.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "en": "Google’s help page"
+    },
+    "alt:gmail:orig.rev.qa[1].q": {
+      "h": "b7faa455137c",
+      "en": "Can I download all my Gmail before I try something else?"
+    },
+    "alt:gmail:orig.rev.qa[1].a": {
+      "h": "1e0648f831a9",
+      "en": "Yes. Google’s Takeout page makes a copy of your mail and leaves the original where it is. An app that connects to Gmail doesn’t move your mail, so this is a backup, not a step you have to do."
+    },
+    "alt:gmail:orig.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "en": "Google’s help page"
+    },
+    "alt:gmail:app:thunderbird.intro": {
+      "h": "79443fcd5bd6",
+      "en": "Thunderbird is a free desktop mail app from Mozilla that connects to your existing accounts and keeps copies of your mail on your computer."
+    },
+    "alt:gmail:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "en": "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right"
+    },
+    "alt:gmail:app:thunderbird.slides[1].alt": {
+      "h": "6a76a8f6b778",
+      "en": "Thunderbird’s Filter Rules window, set to move messages about orders to a folder and tag them"
+    },
+    "alt:gmail:app:thunderbird.rev.intro": {
+      "h": "cab9e3f93d57",
+      "en": "Thunderbird runs on Windows, Mac and Linux. You keep your Gmail address: it connects to your Gmail account and reads your Gmail labels. Its own tags, filters and saved search folders are how you sort mail."
+    },
+    "alt:gmail:app:thunderbird.rev.good[0]": {
+      "h": "3b320dab987d",
+      "en": "**Several accounts in one place, on this computer.** Unified Folders brings accounts together into one list, and tags and saved search folders split mail back into groups you choose."
+    },
+    "alt:gmail:app:thunderbird.rev.good[1]": {
+      "h": "46c2a065703c",
+      "en": "**It keeps working when the connection drops.** Thunderbird stores copies of your mail on your computer and can start offline. Messages you write offline wait to be sent."
+    },
+    "alt:gmail:app:thunderbird.rev.good[2]": {
+      "h": "43095dfe91a3",
+      "en": "**Free, with no account to make.** The app is open source and costs nothing. Your Gmail account stays where it is, with its storage and its filters."
+    },
+    "alt:gmail:app:thunderbird.rev.bad[0]": {
+      "h": "630932afc2f6",
+      "en": "**Sending later is not a clock.** Its Send Later button saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app."
+    },
+    "alt:gmail:app:thunderbird.rev.bad[1]": {
+      "h": "016ec5d09a70",
+      "en": "**There is no iPhone app yet.** Thunderbird has an Android app. Its iPhone app is still being built, so iPhone users keep Gmail or another mail app beside it."
+    },
+    "alt:gmail:app:thunderbird.rev.bad[2]": {
+      "h": "655dc2139db7",
+      "en": "**No built-in summaries or snoozing.** We found no built-in written summaries or snooze. Its only summary pane lists the messages you selected, and a message can be archived instead."
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].q": {
+      "h": "3e2281226bd2",
+      "en": "Will my Gmail labels still work in Thunderbird?"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].a": {
+      "h": "982ed2d3a5db",
+      "en": "Thunderbird reads your Gmail labels. It also has tags of its own, such as Important and Work."
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "50dd6900f21d",
+      "en": "Thunderbird’s code for Gmail labels"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].q": {
+      "h": "46ce382d9cc7",
+      "en": "Can Thunderbird send a message at a chosen time?"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].a": {
+      "h": "a5369d1625f7",
+      "en": "Not in the built-in app. Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app."
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "79cbfeeb41e4",
+      "en": "Thunderbird’s send strings"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].q": {
+      "h": "3dbbd1c68267",
+      "en": "Do I need to move my mail out of Gmail?"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].a": {
+      "h": "169e47f00dd2",
+      "en": "No. Thunderbird connects to your existing account, so there is nothing to import for Gmail mail. It keeps copies on this computer so you can read offline, and the originals stay in Gmail."
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].sources[0]": {
+      "h": "1280d04bdbba",
+      "en": "Thunderbird’s account screen strings"
+    },
+    "alt:gmail:app:mail.intro": {
+      "h": "7433b9a393e3",
+      "en": "We make Agent-Native Mail, a free inbox for your Gmail account. It’s still in alpha."
+    },
+    "alt:gmail:app:mail.slides[0].alt": {
+      "h": "daa98b2d53f5",
+      "en": "Agent-Native Mail’s inbox, with messages sorted into High, Medium and Low, below tabs for All, Important, Other and Studio"
+    },
+    "alt:gmail:app:mail.slides[0].caption": {
+      "h": "614b529a73ab",
+      "en": "Shown with our Priority Inbox mod."
+    },
+    "alt:gmail:app:mail.slides[1].alt": {
+      "h": "5ef1fd45a529",
+      "en": "A reply in Agent-Native Mail with the Unanswered questions mod listing what the reply hasn’t covered"
+    },
+    "alt:gmail:app:mail.slides[1].caption": {
+      "h": "2c4be0a54110",
+      "en": "Shown with our Unanswered questions mod."
+    },
+    "alt:gmail:app:mail.rev.intro": {
+      "h": "a7df3ef1a82c",
+      "en": "This page covers the newer Agent-Native Mail web app. It’s separate from the older open-source version."
+    },
+    "alt:gmail:app:mail.rev.good[0]": {
+      "h": "3b267525af68",
+      "en": "**You keep your address and your mail.** It connects to Gmail, so there’s nothing to import and nobody needs a new address for you."
+    },
+    "alt:gmail:app:mail.rev.good[1]": {
+      "h": "c94b5f48a462",
+      "en": "**Your Gmail filters should still run.** Google applies them to incoming mail. We haven’t tested them with Agent-Native Mail, so check yours after you connect."
+    },
+    "alt:gmail:app:mail.rev.good[2]": {
+      "h": "70738c709809",
+      "en": "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply."
+    },
+    "alt:gmail:app:mail.rev.bad[0]": {
+      "h": "bd494a12f4db",
+      "en": "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed."
+    },
+    "alt:gmail:app:mail.rev.qa[0].q": {
+      "h": "3402e7b5db21",
+      "en": "Will using Agent-Native Mail free up my Gmail storage?"
+    },
+    "alt:gmail:app:mail.rev.qa[0].a": {
+      "h": "5cffb2987a5b",
+      "en": "No. Your mail stays in Gmail, so it still counts toward your Google storage. A free personal account includes up to 15 GB, shared by Gmail, Drive and Photos. To get space back, delete big messages, or files in Drive and Photos, and then empty the trash."
+    },
+    "alt:gmail:app:mail.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "en": "Google’s help page"
+    },
+    "alt:gmail:app:mail.rev.qa[1].q": {
+      "h": "142c525ee61a",
+      "en": "Can I cut off its access to my Gmail later?"
+    },
+    "alt:gmail:app:mail.rev.qa[1].a": {
+      "h": "cfa6f02fc107",
+      "en": "Yes. Open your Google Account, find it in the list of linked apps and choose Remove access. That stops it reading your mail. It doesn’t delete anything the app has already stored, so ask for that too. The privacy policy says how."
+    },
+    "alt:gmail:app:mail.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "en": "Google’s help page"
+    },
+    "alt:gmail:app:mail.rev.qa[1].sources[1]": {
+      "h": "59ff769a3501",
+      "en": "Agent-Native’s privacy policy"
+    },
+    "alt:gmail:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "en": "Visit Thunderbird"
+    },
+    "alt:gmail:cred[0].text": {
+      "h": "25c23df5bcad",
+      "en": "Agent-Native Mail pictures: shown with our Priority Inbox and Unanswered questions mods."
+    },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "en": "Gmail is free with 15 GB of storage, shared with Google Drive and Google Photos. 100 GB costs $1.99 a month. For work, Google Workspace starts at $7 per person a month, billed yearly. US prices, checked December 2026."
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "en": "See free Gmail alternatives"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "en": "Google’s illustration of the Gmail compose window with a message being written"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "en": "for a new mailbox at a new address"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "en": "If you want to keep using your Gmail address, Thunderbird and Agent-Native Mail open your existing inbox."
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "en": "The free plan has one address and allows 150 messages a day. Storage starts at 500 MB and can grow to 1 GB if you complete the Mail setup steps."
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "en": "December 2026"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "en": "Proton’s plan details"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "en": "for paid mail without ads"
+    },
+    "cmp:gmail:takeaway": {
+      "h": "07d66622c079",
+      "en": "**Try Thunderbird first if you want a free desktop app for your Gmail account.** It works offline and brings accounts together. **Try Agent-Native Mail if you want a different web view of the same inbox.** Stay in Gmail if you rely on its phone apps."
+    },
+    "cmp:gmail:method": {
+      "h": "03d9d08dcf4e",
+      "en": "We removed Gmail’s Development grade because blog posts, mobile updates and a limited rollout don’t give a complete web release record.\n\nGmail’s answers come from Google’s help pages. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We make Agent-Native Mail.\n\nThunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features.\n\nCompatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.\n\nGmail is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way."
+    },
+    "cmp:gmail:row:accounts.note": {
+      "h": "a4ba24ad75c3",
+      "en": "Gmail’s phone app has an All inboxes view. On a computer, you switch between accounts. Agent-Native Mail joins several Gmail accounts in one inbox. Thunderbird’s Unified Folders mode brings accounts together in one list."
+    },
+    "cmp:gmail:row:search-mail.note": {
+      "h": "a9bc1a2066ce",
+      "en": "Gmail searches by sender, by subject line and by words inside messages. Agent-Native Mail searches across every connected inbox with one query. Thunderbird filters the open folder by sender, recipients, subject or body, and the same search can continue across all folders."
+    },
+    "cmp:gmail:row:attach-files.note": {
+      "h": "2789f56231f9",
+      "en": "In Gmail you attach files when composing, and you can download attachments you receive. Agent-Native Mail attaches files while you write, and lets you download what you receive. Thunderbird attaches files while you write."
+    },
+    "cmp:gmail:row:reading-pane.note": {
+      "h": "a1af5c45e812",
+      "en": "In Gmail, turn on the reading pane in the Inbox settings. In Agent-Native Mail, there’s the Split Reading Pane mod. A published picture shows it, but we haven’t tried it. Thunderbird shows the open message beside the list, with a splitter you can move."
+    },
+    "cmp:gmail:row:labels.note": {
+      "h": "321d8fdb1761",
+      "en": "Agent-Native Mail keeps your Gmail labels and adds labels of its own, each with its own tab. Thunderbird reads your Gmail labels. It also has tags of its own, such as Important and Work."
+    },
+    "cmp:gmail:row:tabs.note": {
+      "h": "e4a508df354e",
+      "en": "Gmail has set tabs such as Promotions and Social. Agent-Native Mail has an Add Split button for making your own. Thunderbird has no automatic Promotions tabs. Its saved search folders and tags split mail into groups you set up."
+    },
+    "cmp:gmail:row:rules.note": {
+      "h": "e60a016b3c93",
+      "en": "Gmail uses filters. Agent-Native Mail sorts mail with rules you describe in plain words, including labelling and archiving. Thunderbird’s message filters can run when new mail arrives."
+    },
+    "cmp:gmail:row:snooze.note": {
+      "h": "2c85a5726382",
+      "en": "Agent-Native Mail snoozes a message until a time you pick. We found no snooze for a message in Thunderbird. You can archive it or leave it unread."
+    },
+    "cmp:gmail:row:send-later.note": {
+      "h": "c18e7fd91c21",
+      "en": "Agent-Native Mail sends later at a time you pick. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app."
+    },
+    "cmp:gmail:row:offline.note": {
+      "h": "d40a69b2594c",
+      "en": "Gmail works offline in Chrome once you turn it on. Agent-Native Mail needs a connection. We found no offline mode in it. Thunderbird can start offline and keeps copies of your mail on the computer."
+    },
+    "cmp:gmail:row:summaries.note": {
+      "h": "25eccebb2be0",
+      "en": "Gmail summarizes long conversations for free in supported languages, with smart features turned on. Agent-Native Mail summarizes a conversation when you ask. We found no built-in written summaries in Thunderbird. Its Message Summary pane only lists the messages you selected."
+    },
+    "cmp:gmail:row:shortcuts.note": {
+      "h": "09a707bb526c",
+      "en": "Many Gmail shortcuts are off until you turn them on in Settings. Our listing says you can work through your inbox from the keyboard. Thunderbird lists Keyboard Shortcuts in its app menu."
+    },
+    "cmp:gmail:row:share.note": {
+      "h": "388363c948d7",
+      "en": "Agent-Native Mail can copy a link to a conversation. Thunderbird can copy a link to a message, but it opens in a mail app, not on a web page."
+    },
+    "cmp:gmail:row:phone.note": {
+      "h": "3c4752ff12fb",
+      "en": "Gmail has its own Android and iPhone apps. Agent-Native Mail has no phone app of its own. Thunderbird has an Android app, but its iPhone app is still being built."
+    },
+    "cmp:gmail:row:address.note": {
+      "h": "eb7ff5be40bc",
+      "en": "Our Mail page says you can keep using your Gmail account. Thunderbird connects to your existing Gmail account, including its “All Mail” folder."
+    },
+    "cmp:gmail:fb[0].love": {
+      "h": "2c96925d0922",
+      "en": "**Labels, categories and a simple web page to work in.** Some people still call Gmail’s spam filter the best they’ve used."
+    },
+    "cmp:gmail:fb[0].miss": {
+      "h": "6067498381fc",
+      "en": "**A calmer inbox.** Some people find Gmail’s layout confusing or dislike the AI prompts and ads. One says search has got worse."
+    },
+    "cmp:gmail:fb[0].q[0].text": {
+      "h": "4423ca48c792",
+      "en": "Also, Gmail actually blocks true spam, whereas nothing I tried on my shared-hosting server with SpamAssassin ever worked."
+    },
+    "cmp:gmail:fb[0].q[0].source": {
+      "h": "aa5374dcd3d6",
+      "en": "Hacker News, April 2025"
+    },
+    "cmp:gmail:qa[0][0]": {
+      "h": "7a5f4bca719d",
+      "en": "Do I need a new email address?"
+    },
+    "cmp:gmail:qa[0][1]": {
+      "h": "16e46496a820",
+      "en": "**No.** Agent-Native Mail is made for the Gmail account you already have, and Thunderbird connects to it too. With your permission Agent-Native Mail can read your messages and attachments, send mail you write, and change labels and settings. You can take that access away in your Google Account."
+    },
+    "cmp:gmail:qa[0][2]": {
+      "h": "3b497187f026",
+      "en": "How Agent-Native handles Google data"
+    },
+    "cmp:gmail:qa[1][0]": {
+      "h": "242dec3ccd0c",
+      "en": "Will my Gmail filters still work?"
+    },
+    "cmp:gmail:qa[1][1]": {
+      "h": "40b02f09192b",
+      "en": "**They should, because they run in your Gmail account.** Our privacy policy says Agent-Native Mail can change Gmail settings, including filters. We haven’t tested filters with it, so check yours after you connect."
+    },
+    "cmp:gmail:qa[1][2]": {
+      "h": "f9e5431e0f7c",
+      "en": "How Gmail runs filters"
+    },
+    "cmp:gmail:qa[2][0]": {
+      "h": "ab8a3fe9e61c",
+      "en": "Can I turn off AI in Gmail?"
+    },
+    "cmp:gmail:qa[2][1]": {
+      "h": "7aa6601b180f",
+      "en": "**Mostly, and you don’t need to switch apps to do it.** Turning off smart features in Google Workspace stops Gemini’s summaries and drafts. To stop suggested text as you write, turn off Smart Compose in Gmail’s own settings. Leave the wider smart features setting for Gmail, Chat and Meet on if you want to keep the Promotions and Social tabs."
+    },
+    "cmp:gmail:qa[2][2]": {
+      "h": "4980f01326d9",
+      "en": "Gmail’s smart feature settings"
+    },
+    "cmp:gmail:qa[3][0]": {
+      "h": "291a2fe62e4a",
+      "en": "Can I save a copy of my old Gmail messages?"
+    },
+    "cmp:gmail:qa[3][1]": {
+      "h": "5d2cce4288cd",
+      "en": "**Yes, with Google Takeout.** It gives you a download of your mail and leaves the originals in Gmail. Make one before you ever close a Google account."
+    },
+    "cmp:gmail:qa[3][2]": {
+      "h": "cd09d1e1e9f0",
+      "en": "How to download your Google data"
+    },
+    "cmp:gmail:qa[4][0]": {
+      "h": "000d1bb745fe",
+      "en": "Can I use Agent-Native Mail with Outlook or iCloud mail?"
+    },
+    "cmp:gmail:qa[4][1]": {
+      "h": "5f25be990bc2",
+      "en": "**No.** The version live on December 23, 2026, connects only to Gmail. Gmail’s phone app can add Outlook, iCloud and Yahoo accounts."
+    },
+    "cmp:gmail:qa[4][2]": {
+      "h": "0b8c5f127f7e",
+      "en": "Add another account in the Gmail app"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "en": "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across."
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "en": "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop."
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "en": "No public record"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Features.s": {
+      "h": "2029ab55ef0d",
+      "en": "We couldn’t verify 11 of the 15 features we checked for Agent-Native Mail."
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "en": "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade."
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
+      "h": "7994323d4ef4",
+      "en": "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison."
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
+      "h": "66cf4d9d547e",
+      "en": "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail."
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    },
+    "gr:alternatives/gmail:Gmail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "en": "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across."
+    },
+    "gr:alternatives/gmail:Gmail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/gmail:Gmail:Development.s": {
+      "h": "2cb908aa5fc8",
+      "en": "Mobile updates and announcements of gradual rollouts don’t give us a complete record of Gmail releases on the web."
+    },
+    "gr:alternatives/gmail:Gmail:Development.st": {
+      "h": "5f1009f86533",
+      "en": "No public record"
+    },
+    "gr:alternatives/gmail:Gmail:Performance.s": {
+      "h": "7994323d4ef4",
+      "en": "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison."
+    },
+    "gr:alternatives/gmail:Gmail:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/gmail:Thunderbird:Performance.s": {
+      "h": "5e22f8c4f504",
+      "en": "We haven’t timed Thunderbird, because we have no test mailbox with the same mail in all the apps."
+    },
+    "gr:alternatives/gmail:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/gmail:Thunderbird:User feedback.s": {
+      "h": "91f8ff25b070",
+      "en": "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird."
+    },
+    "gr:alternatives/gmail:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    }
+  }
+}

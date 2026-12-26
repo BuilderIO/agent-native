@@ -1,0 +1,982 @@
+{
+  "totalComparisons": 56,
+  "totalReviews": 65,
+  "settledComparisons": [
+    "google-photos",
+    "illustrator",
+    "indesign",
+    "lightroom",
+    "tinypng",
+    "chatgpt",
+    "cursor",
+    "datagrip",
+    "dbdiagram-io",
+    "manus",
+    "miro",
+    "omnigraffle",
+    "sibelius",
+    "tableplus",
+    "tldraw",
+    "warp",
+    "amplitude",
+    "apple-notes",
+    "google-docs",
+    "notion",
+    "onenote",
+    "pitch",
+    "powerpoint",
+    "todoist",
+    "typora",
+    "word",
+    "arc",
+    "dropbox",
+    "figma",
+    "finder",
+    "google-chrome",
+    "midjourney",
+    "pixelmator",
+    "excel",
+    "gmail",
+    "google-calendar",
+    "superhuman",
+    "outlook",
+    "loom",
+    "ableton-live",
+    "capcut",
+    "final-cut-pro",
+    "premiere-pro",
+    "substance-3d-designer",
+    "autocad",
+    "solidworks",
+    "substance-3d-painter"
+  ],
+  "changingComparisons": [
+    "photoshop",
+    "claude-code",
+    "conductor",
+    "lucidchart",
+    "vs-code",
+    "acrobat",
+    "google-sheets",
+    "after-effects",
+    "audition"
+  ],
+  "settledReviews": [
+    "compositor",
+    "designcraft",
+    "immich",
+    "lightcraft",
+    "squoosh",
+    "svgedit",
+    "vectorcraft",
+    "openclaw",
+    "open-webui",
+    "opencode",
+    "code-server",
+    "zed",
+    "ghostty",
+    "dbeaver",
+    "drawdb",
+    "mermaid",
+    "appflowy",
+    "memos",
+    "notecraft",
+    "vikunja",
+    "stackedit",
+    "marktext",
+    "zettlr",
+    "deckcraft",
+    "onlyoffice",
+    "openslide",
+    "posthog",
+    "wordcraft",
+    "brave",
+    "comfyui",
+    "figcraft",
+    "openpencil",
+    "rustyfiles",
+    "syncthing",
+    "zen",
+    "gridcraft",
+    "univer",
+    "mail",
+    "calendar",
+    "mailcraft",
+    "clips",
+    "opendaw",
+    "helio",
+    "materialcraft",
+    "kdenlive",
+    "shotcut",
+    "hyperframes",
+    "musescore",
+    "cadcraft",
+    "solidcraft",
+    "texturecraft",
+    "freecad",
+    "qcad",
+    "librecad",
+    "filmcraft",
+    "concat"
+  ],
+  "changingReviews": [
+    "photocraft",
+    "t3",
+    "excalidraw",
+    "graphviz",
+    "super-productivity",
+    "pdfcraft",
+    "audacity",
+    "soundcraft",
+    "effectcraft"
+  ],
+  "pages": [
+    {
+      "kind": "comparison",
+      "id": "google-photos",
+      "settled": true,
+      "units": 183,
+      "chars": 21909
+    },
+    {
+      "kind": "comparison",
+      "id": "illustrator",
+      "settled": true,
+      "units": 171,
+      "chars": 25781
+    },
+    {
+      "kind": "comparison",
+      "id": "indesign",
+      "settled": true,
+      "units": 159,
+      "chars": 26007
+    },
+    {
+      "kind": "comparison",
+      "id": "lightroom",
+      "settled": true,
+      "units": 238,
+      "chars": 42780
+    },
+    {
+      "kind": "comparison",
+      "id": "photoshop",
+      "settled": false,
+      "units": 171,
+      "chars": 17071
+    },
+    {
+      "kind": "comparison",
+      "id": "tinypng",
+      "settled": true,
+      "units": 169,
+      "chars": 22877
+    },
+    {
+      "kind": "comparison",
+      "id": "chatgpt",
+      "settled": true,
+      "units": 188,
+      "chars": 20991
+    },
+    {
+      "kind": "comparison",
+      "id": "claude-code",
+      "settled": false,
+      "units": 190,
+      "chars": 22493
+    },
+    {
+      "kind": "comparison",
+      "id": "conductor",
+      "settled": false,
+      "units": 172,
+      "chars": 19142
+    },
+    {
+      "kind": "comparison",
+      "id": "cursor",
+      "settled": true,
+      "units": 219,
+      "chars": 22870
+    },
+    {
+      "kind": "comparison",
+      "id": "datagrip",
+      "settled": true,
+      "units": 235,
+      "chars": 26825
+    },
+    {
+      "kind": "comparison",
+      "id": "dbdiagram-io",
+      "settled": true,
+      "units": 175,
+      "chars": 29887
+    },
+    {
+      "kind": "comparison",
+      "id": "lucidchart",
+      "settled": false,
+      "units": 244,
+      "chars": 23778
+    },
+    {
+      "kind": "comparison",
+      "id": "manus",
+      "settled": true,
+      "units": 163,
+      "chars": 17966
+    },
+    {
+      "kind": "comparison",
+      "id": "miro",
+      "settled": true,
+      "units": 179,
+      "chars": 15848
+    },
+    {
+      "kind": "comparison",
+      "id": "omnigraffle",
+      "settled": true,
+      "units": 192,
+      "chars": 17399
+    },
+    {
+      "kind": "comparison",
+      "id": "sibelius",
+      "settled": true,
+      "units": 153,
+      "chars": 20312
+    },
+    {
+      "kind": "comparison",
+      "id": "tableplus",
+      "settled": true,
+      "units": 235,
+      "chars": 23600
+    },
+    {
+      "kind": "comparison",
+      "id": "tldraw",
+      "settled": true,
+      "units": 168,
+      "chars": 17695
+    },
+    {
+      "kind": "comparison",
+      "id": "vs-code",
+      "settled": false,
+      "units": 264,
+      "chars": 32134
+    },
+    {
+      "kind": "comparison",
+      "id": "warp",
+      "settled": true,
+      "units": 181,
+      "chars": 23997
+    },
+    {
+      "kind": "comparison",
+      "id": "acrobat",
+      "settled": false,
+      "units": 171,
+      "chars": 25395
+    },
+    {
+      "kind": "comparison",
+      "id": "amplitude",
+      "settled": true,
+      "units": 169,
+      "chars": 18121
+    },
+    {
+      "kind": "comparison",
+      "id": "apple-notes",
+      "settled": true,
+      "units": 144,
+      "chars": 15658
+    },
+    {
+      "kind": "comparison",
+      "id": "google-docs",
+      "settled": true,
+      "units": 268,
+      "chars": 27135
+    },
+    {
+      "kind": "comparison",
+      "id": "notion",
+      "settled": true,
+      "units": 145,
+      "chars": 18492
+    },
+    {
+      "kind": "comparison",
+      "id": "onenote",
+      "settled": true,
+      "units": 151,
+      "chars": 16296
+    },
+    {
+      "kind": "comparison",
+      "id": "pitch",
+      "settled": true,
+      "units": 187,
+      "chars": 22930
+    },
+    {
+      "kind": "comparison",
+      "id": "powerpoint",
+      "settled": true,
+      "units": 200,
+      "chars": 23491
+    },
+    {
+      "kind": "comparison",
+      "id": "todoist",
+      "settled": true,
+      "units": 155,
+      "chars": 16684
+    },
+    {
+      "kind": "comparison",
+      "id": "typora",
+      "settled": true,
+      "units": 144,
+      "chars": 16796
+    },
+    {
+      "kind": "comparison",
+      "id": "word",
+      "settled": true,
+      "units": 280,
+      "chars": 36855
+    },
+    {
+      "kind": "comparison",
+      "id": "arc",
+      "settled": true,
+      "units": 201,
+      "chars": 20637
+    },
+    {
+      "kind": "comparison",
+      "id": "dropbox",
+      "settled": true,
+      "units": 210,
+      "chars": 22621
+    },
+    {
+      "kind": "comparison",
+      "id": "figma",
+      "settled": true,
+      "units": 200,
+      "chars": 29227
+    },
+    {
+      "kind": "comparison",
+      "id": "finder",
+      "settled": true,
+      "units": 158,
+      "chars": 24604
+    },
+    {
+      "kind": "comparison",
+      "id": "google-chrome",
+      "settled": true,
+      "units": 207,
+      "chars": 22375
+    },
+    {
+      "kind": "comparison",
+      "id": "midjourney",
+      "settled": true,
+      "units": 201,
+      "chars": 24800
+    },
+    {
+      "kind": "comparison",
+      "id": "pixelmator",
+      "settled": true,
+      "units": 188,
+      "chars": 32859
+    },
+    {
+      "kind": "comparison",
+      "id": "excel",
+      "settled": true,
+      "units": 249,
+      "chars": 38066
+    },
+    {
+      "kind": "comparison",
+      "id": "google-sheets",
+      "settled": false,
+      "units": 195,
+      "chars": 23203
+    },
+    {
+      "kind": "comparison",
+      "id": "gmail",
+      "settled": true,
+      "units": 124,
+      "chars": 14195
+    },
+    {
+      "kind": "comparison",
+      "id": "google-calendar",
+      "settled": true,
+      "units": 131,
+      "chars": 16518
+    },
+    {
+      "kind": "comparison",
+      "id": "superhuman",
+      "settled": true,
+      "units": 124,
+      "chars": 13997
+    },
+    {
+      "kind": "comparison",
+      "id": "outlook",
+      "settled": true,
+      "units": 148,
+      "chars": 18602
+    },
+    {
+      "kind": "comparison",
+      "id": "loom",
+      "settled": true,
+      "units": 128,
+      "chars": 15739
+    },
+    {
+      "kind": "comparison",
+      "id": "ableton-live",
+      "settled": true,
+      "units": 165,
+      "chars": 16403
+    },
+    {
+      "kind": "comparison",
+      "id": "after-effects",
+      "settled": false,
+      "units": 152,
+      "chars": 19568
+    },
+    {
+      "kind": "comparison",
+      "id": "audition",
+      "settled": false,
+      "units": 160,
+      "chars": 26024
+    },
+    {
+      "kind": "comparison",
+      "id": "capcut",
+      "settled": true,
+      "units": 254,
+      "chars": 38186
+    },
+    {
+      "kind": "comparison",
+      "id": "final-cut-pro",
+      "settled": true,
+      "units": 242,
+      "chars": 23651
+    },
+    {
+      "kind": "comparison",
+      "id": "premiere-pro",
+      "settled": true,
+      "units": 221,
+      "chars": 23115
+    },
+    {
+      "kind": "comparison",
+      "id": "substance-3d-designer",
+      "settled": true,
+      "units": 135,
+      "chars": 16859
+    },
+    {
+      "kind": "comparison",
+      "id": "autocad",
+      "settled": true,
+      "units": 208,
+      "chars": 31358
+    },
+    {
+      "kind": "comparison",
+      "id": "solidworks",
+      "settled": true,
+      "units": 197,
+      "chars": 27386
+    },
+    {
+      "kind": "comparison",
+      "id": "substance-3d-painter",
+      "settled": true,
+      "units": 158,
+      "chars": 18930
+    },
+    {
+      "kind": "review",
+      "id": "photocraft",
+      "settled": false,
+      "units": 129,
+      "chars": 13726
+    },
+    {
+      "kind": "review",
+      "id": "compositor",
+      "settled": true,
+      "units": 92,
+      "chars": 11404
+    },
+    {
+      "kind": "review",
+      "id": "designcraft",
+      "settled": true,
+      "units": 81,
+      "chars": 10669
+    },
+    {
+      "kind": "review",
+      "id": "immich",
+      "settled": true,
+      "units": 105,
+      "chars": 10555
+    },
+    {
+      "kind": "review",
+      "id": "lightcraft",
+      "settled": true,
+      "units": 108,
+      "chars": 12267
+    },
+    {
+      "kind": "review",
+      "id": "squoosh",
+      "settled": true,
+      "units": 103,
+      "chars": 9330
+    },
+    {
+      "kind": "review",
+      "id": "svgedit",
+      "settled": true,
+      "units": 78,
+      "chars": 7505
+    },
+    {
+      "kind": "review",
+      "id": "vectorcraft",
+      "settled": true,
+      "units": 85,
+      "chars": 9925
+    },
+    {
+      "kind": "review",
+      "id": "openclaw",
+      "settled": true,
+      "units": 113,
+      "chars": 9270
+    },
+    {
+      "kind": "review",
+      "id": "open-webui",
+      "settled": true,
+      "units": 89,
+      "chars": 7826
+    },
+    {
+      "kind": "review",
+      "id": "t3",
+      "settled": false,
+      "units": 115,
+      "chars": 10432
+    },
+    {
+      "kind": "review",
+      "id": "opencode",
+      "settled": true,
+      "units": 130,
+      "chars": 9955
+    },
+    {
+      "kind": "review",
+      "id": "code-server",
+      "settled": true,
+      "units": 181,
+      "chars": 16073
+    },
+    {
+      "kind": "review",
+      "id": "zed",
+      "settled": true,
+      "units": 175,
+      "chars": 14180
+    },
+    {
+      "kind": "review",
+      "id": "ghostty",
+      "settled": true,
+      "units": 118,
+      "chars": 10467
+    },
+    {
+      "kind": "review",
+      "id": "dbeaver",
+      "settled": true,
+      "units": 134,
+      "chars": 11117
+    },
+    {
+      "kind": "review",
+      "id": "drawdb",
+      "settled": true,
+      "units": 109,
+      "chars": 13178
+    },
+    {
+      "kind": "review",
+      "id": "excalidraw",
+      "settled": false,
+      "units": 136,
+      "chars": 11547
+    },
+    {
+      "kind": "review",
+      "id": "graphviz",
+      "settled": false,
+      "units": 131,
+      "chars": 13044
+    },
+    {
+      "kind": "review",
+      "id": "mermaid",
+      "settled": true,
+      "units": 135,
+      "chars": 12185
+    },
+    {
+      "kind": "review",
+      "id": "appflowy",
+      "settled": true,
+      "units": 99,
+      "chars": 12100
+    },
+    {
+      "kind": "review",
+      "id": "memos",
+      "settled": true,
+      "units": 81,
+      "chars": 8178
+    },
+    {
+      "kind": "review",
+      "id": "notecraft",
+      "settled": true,
+      "units": 88,
+      "chars": 9340
+    },
+    {
+      "kind": "review",
+      "id": "super-productivity",
+      "settled": false,
+      "units": 80,
+      "chars": 8191
+    },
+    {
+      "kind": "review",
+      "id": "vikunja",
+      "settled": true,
+      "units": 99,
+      "chars": 11149
+    },
+    {
+      "kind": "review",
+      "id": "stackedit",
+      "settled": true,
+      "units": 91,
+      "chars": 12218
+    },
+    {
+      "kind": "review",
+      "id": "marktext",
+      "settled": true,
+      "units": 101,
+      "chars": 12776
+    },
+    {
+      "kind": "review",
+      "id": "zettlr",
+      "settled": true,
+      "units": 107,
+      "chars": 14044
+    },
+    {
+      "kind": "review",
+      "id": "deckcraft",
+      "settled": true,
+      "units": 112,
+      "chars": 9990
+    },
+    {
+      "kind": "review",
+      "id": "onlyoffice",
+      "settled": true,
+      "units": 129,
+      "chars": 15439
+    },
+    {
+      "kind": "review",
+      "id": "openslide",
+      "settled": true,
+      "units": 93,
+      "chars": 10406
+    },
+    {
+      "kind": "review",
+      "id": "pdfcraft",
+      "settled": false,
+      "units": 117,
+      "chars": 13042
+    },
+    {
+      "kind": "review",
+      "id": "posthog",
+      "settled": true,
+      "units": 108,
+      "chars": 11735
+    },
+    {
+      "kind": "review",
+      "id": "wordcraft",
+      "settled": true,
+      "units": 147,
+      "chars": 17446
+    },
+    {
+      "kind": "review",
+      "id": "brave",
+      "settled": true,
+      "units": 121,
+      "chars": 10107
+    },
+    {
+      "kind": "review",
+      "id": "comfyui",
+      "settled": true,
+      "units": 90,
+      "chars": 8416
+    },
+    {
+      "kind": "review",
+      "id": "figcraft",
+      "settled": true,
+      "units": 113,
+      "chars": 11463
+    },
+    {
+      "kind": "review",
+      "id": "openpencil",
+      "settled": true,
+      "units": 106,
+      "chars": 12102
+    },
+    {
+      "kind": "review",
+      "id": "rustyfiles",
+      "settled": true,
+      "units": 121,
+      "chars": 13289
+    },
+    {
+      "kind": "review",
+      "id": "syncthing",
+      "settled": true,
+      "units": 127,
+      "chars": 11358
+    },
+    {
+      "kind": "review",
+      "id": "zen",
+      "settled": true,
+      "units": 133,
+      "chars": 9661
+    },
+    {
+      "kind": "review",
+      "id": "gridcraft",
+      "settled": true,
+      "units": 156,
+      "chars": 16628
+    },
+    {
+      "kind": "review",
+      "id": "univer",
+      "settled": true,
+      "units": 87,
+      "chars": 9057
+    },
+    {
+      "kind": "review",
+      "id": "mail",
+      "settled": true,
+      "units": 84,
+      "chars": 9346
+    },
+    {
+      "kind": "review",
+      "id": "calendar",
+      "settled": true,
+      "units": 71,
+      "chars": 8570
+    },
+    {
+      "kind": "review",
+      "id": "mailcraft",
+      "settled": true,
+      "units": 84,
+      "chars": 11493
+    },
+    {
+      "kind": "review",
+      "id": "clips",
+      "settled": true,
+      "units": 73,
+      "chars": 7265
+    },
+    {
+      "kind": "review",
+      "id": "opendaw",
+      "settled": true,
+      "units": 89,
+      "chars": 7635
+    },
+    {
+      "kind": "review",
+      "id": "helio",
+      "settled": true,
+      "units": 100,
+      "chars": 8844
+    },
+    {
+      "kind": "review",
+      "id": "audacity",
+      "settled": false,
+      "units": 87,
+      "chars": 10835
+    },
+    {
+      "kind": "review",
+      "id": "soundcraft",
+      "settled": false,
+      "units": 88,
+      "chars": 9995
+    },
+    {
+      "kind": "review",
+      "id": "materialcraft",
+      "settled": true,
+      "units": 79,
+      "chars": 10535
+    },
+    {
+      "kind": "review",
+      "id": "kdenlive",
+      "settled": true,
+      "units": 123,
+      "chars": 15740
+    },
+    {
+      "kind": "review",
+      "id": "shotcut",
+      "settled": true,
+      "units": 147,
+      "chars": 15879
+    },
+    {
+      "kind": "review",
+      "id": "effectcraft",
+      "settled": false,
+      "units": 96,
+      "chars": 10780
+    },
+    {
+      "kind": "review",
+      "id": "hyperframes",
+      "settled": true,
+      "units": 88,
+      "chars": 8923
+    },
+    {
+      "kind": "review",
+      "id": "musescore",
+      "settled": true,
+      "units": 93,
+      "chars": 9941
+    },
+    {
+      "kind": "review",
+      "id": "cadcraft",
+      "settled": true,
+      "units": 96,
+      "chars": 11105
+    },
+    {
+      "kind": "review",
+      "id": "solidcraft",
+      "settled": true,
+      "units": 108,
+      "chars": 11038
+    },
+    {
+      "kind": "review",
+      "id": "texturecraft",
+      "settled": true,
+      "units": 103,
+      "chars": 11770
+    },
+    {
+      "kind": "review",
+      "id": "freecad",
+      "settled": true,
+      "units": 121,
+      "chars": 13584
+    },
+    {
+      "kind": "review",
+      "id": "qcad",
+      "settled": true,
+      "units": 106,
+      "chars": 11582
+    },
+    {
+      "kind": "review",
+      "id": "librecad",
+      "settled": true,
+      "units": 108,
+      "chars": 12795
+    },
+    {
+      "kind": "review",
+      "id": "filmcraft",
+      "settled": true,
+      "units": 111,
+      "chars": 13637
+    },
+    {
+      "kind": "review",
+      "id": "concat",
+      "settled": true,
+      "units": 128,
+      "chars": 14773
+    }
+  ]
+}

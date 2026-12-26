@@ -1,0 +1,366 @@
+{
+  "kind": "review",
+  "id": "comfyui",
+  "units": {
+    "rev:comfyui:title": {
+      "h": "c9663aed10f9",
+      "en": "ComfyUI review: Is it worth leaving Midjourney for in 2027?"
+    },
+    "rev:comfyui:desc": {
+      "h": "2826c3fec3ce",
+      "en": "ComfyUI lets you save the steps behind a picture and reuse them for free. Is that worth the extra setup when you can start with a sentence in Midjourney?"
+    },
+    "rev:comfyui:edition": {
+      "h": "43de31fa6245",
+      "en": "Checked December 2026 · ComfyUI 0.49.0 documentation"
+    },
+    "rev:comfyui:v.intro": {
+      "h": "2e49671b7c74",
+      "en": "ComfyUI is for people who want a say in every step between the first idea and the finished picture. **It’s free on your own computer, but you put the steps together yourself.** Midjourney is less work if you just want to describe a scene and see what comes back."
+    },
+    "rev:comfyui:v.good[0]": {
+      "h": "4b194688b196",
+      "en": "**You can bring your own style.** One user made a comic with a model trained on their own drawings."
+    },
+    "rev:comfyui:v.good[1]": {
+      "h": "5acfdad29fc4",
+      "en": "**One recipe can handle a whole set.** Set the size you need for your shop, then use the same steps for each product photo. A script can take care of the queue."
+    },
+    "rev:comfyui:v.good[2]": {
+      "h": "b9bd00e6abe5",
+      "en": "**A picture can double as a set of instructions.** Send a PNG with the recipe inside and a colleague can open the steps. If you’d rather keep those settings to yourself, remove them from the copy you send."
+    },
+    "rev:comfyui:v.good[3]": {
+      "h": "8d9223be2bea",
+      "en": "**You can work offline.** Download the model and other files you need before you leave the studio. You can keep editing on the train without a connection."
+    },
+    "rev:comfyui:v.bad[0]": {
+      "h": "2c26b68f5eeb",
+      "en": "**There’s a lot to learn first.** Even a ready-made template may call for a model you don’t have. The download can take several gigabytes."
+    },
+    "rev:comfyui:v.bad[1]": {
+      "h": "444751b020f2",
+      "en": "**Your computer sets the limits.** One user ran out of graphics memory just loading a video. Try a short clip before you plan a whole project around it."
+    },
+    "rev:comfyui:v.bad[2]": {
+      "h": "7ee4dc3f3868",
+      "en": "**Cloud computing costs extra.** If your computer can’t handle a job, you can pay to run it on Comfy Cloud. Compare that bill with your Midjourney subscription."
+    },
+    "rev:comfyui:v.bad[3]": {
+      "h": "780a77471f28",
+      "en": "**An update can interrupt a job.** A Windows user reported problems with ComfyUI updates. If you have a deadline tomorrow, save the update for next week."
+    },
+    "rev:comfyui:choice": {
+      "h": "e0f3c0cf64d0",
+      "en": "A free, open-source picture maker that runs on your own computer"
+    },
+    "rev:comfyui:reason": {
+      "h": "b20976d8dff9",
+      "en": "If your shop gets a new batch of product photos every week, it’s worth setting up the edit once and keeping the recipe."
+    },
+    "rev:comfyui:win.alt": {
+      "h": "681f53b233c3",
+      "en": "ComfyUI’s resize step beside the smaller butterfly photo"
+    },
+    "rev:comfyui:slides[0].alt": {
+      "h": "681f53b233c3",
+      "en": "ComfyUI’s resize step beside the smaller butterfly photo"
+    },
+    "rev:comfyui:slides[0].caption": {
+      "h": "d72a97fc6381",
+      "en": "No AI model used."
+    },
+    "rev:comfyui:headline": {
+      "h": "6c20ad522ba6",
+      "en": "How does ComfyUI feel next to Midjourney?"
+    },
+    "rev:comfyui:body": {
+      "h": "1e75794de829",
+      "en": "In Midjourney, you start with a sentence. ComfyUI is a workbench. Each job sits in its own box, with lines carrying the result from one to the next. **Start with a template.** Change the words first, then follow the lines to see where the picture gets its size and style."
+    },
+    "rev:comfyui:result": {
+      "h": "2a67f1241d3a",
+      "en": "If a ComfyUI PNG already contains the recipe, you can pick up where you left off. Drag the picture onto the canvas and the steps come back, ready to edit."
+    },
+    "rev:comfyui:snag": {
+      "h": "5e5df5a49d59",
+      "en": "The Agent-Native edition’s starter example needs no model. To turn words into pictures, you’ll need to supply the model files."
+    },
+    "rev:comfyui:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:comfyui:tradeoff": {
+      "h": "f0648792b525",
+      "en": "Midjourney lets you start with a few words and steer the style by ranking pictures. In ComfyUI you choose the model to suit the job, whether you’re drawing a comic, enlarging a photo or making a video."
+    },
+    "rev:comfyui:takeaway": {
+      "h": "38619bad49b0",
+      "en": "**Choose ComfyUI if you keep doing the same job.** Set up one product photo the way you want it. Then try the next one. If you can reuse the steps, the time you spent learning them starts to pay off.\n\n**Keep Midjourney if you’d rather spend the afternoon trying out book covers than choosing a model.** Midjourney Basic costs $10 a month. Before you cancel, see if you can make a cover you like in ComfyUI on your own computer."
+    },
+    "rev:comfyui:feedback": {
+      "h": "cc2c8a9399ec",
+      "en": "People like being able to save a recipe and change one step the next time they use it. The hard parts are learning how the boxes fit together and finding a model their computer can handle."
+    },
+    "rev:comfyui:perf": {
+      "h": "fd81fc7d1269",
+      "en": "InvokeAI made the first picture in 95 seconds, about 13 seconds ahead of ComfyUI with the same model. On this Mac, each picture still took at least a minute in both. Four more took about 6½ minutes in InvokeAI and 6¾ in ComfyUI. Both took about a minute to change an existing picture. The grades compare only these two apps on the same Mac. We sent requests directly to each app, so we didn’t measure how quickly the controls respond."
+    },
+    "rev:comfyui:method[0][0]": {
+      "h": "664ec112f2a0",
+      "en": "We couldn’t confirm which computers Midjourney supports."
+    },
+    "rev:comfyui:method[1][0]": {
+      "h": "b546599e090a",
+      "en": "We checked both apps’ documentation and read firsthand accounts. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test."
+    },
+    "rev:comfyui:method[2][0]": {
+      "h": "3e69455ed116",
+      "en": "We didn’t buy a Midjourney plan or test how closely either app follows a prompt or a reference picture."
+    },
+    "rev:comfyui:cred[0].text": {
+      "h": "e4b2c0b53a94",
+      "en": "ComfyUI pictures: no AI model used."
+    },
+    "rev:comfyui:cred[1].text": {
+      "h": "40214e142360",
+      "en": "Midjourney pictures: made with an older version."
+    },
+    "rev:comfyui:compat.heading": {
+      "h": "3e65077d8f98",
+      "en": "Can you use your Midjourney pictures in ComfyUI?"
+    },
+    "rev:comfyui:compat.body": {
+      "h": "e614bec6cb67",
+      "en": "**Keep your source photos and model files as well as the PNGs** if you might reopen a job later."
+    },
+    "rev:comfyui:compat.evidence": {
+      "h": "b1764008c2b5",
+      "en": "How ComfyUI saves a workflow"
+    },
+    "rev:comfyui:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:comfyui:compat.table.takeaway": {
+      "h": "23d22eb97984",
+      "en": "You can edit finished Midjourney downloads in ComfyUI, but you’ll need to build the steps yourself and supply any AI models they use."
+    },
+    "rev:comfyui:compat.table.caption": {
+      "h": "2f968d44cf79",
+      "en": "Based on ComfyUI 0.49.0 documentation; we didn’t buy a Midjourney plan or test the Agent-Native modified copy."
+    },
+    "rev:comfyui:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:comfyui:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:comfyui:compat.table.row[0].c[0]": {
+      "h": "86c160bdf4fb",
+      "en": "Finished picture only"
+    },
+    "rev:comfyui:compat.table.row[0].c[1]": {
+      "h": "f8910fc6d5de",
+      "en": "You can start a new edit from a Midjourney download, but it carries no ComfyUI workflow to reopen."
+    },
+    "rev:comfyui:compat.table.row[1].c[0]": {
+      "h": "d168ccf21c47",
+      "en": "Documented, not tested"
+    },
+    "rev:comfyui:compat.table.row[1].c[1]": {
+      "h": "68c678714451",
+      "en": "Dragging a workflow PNG onto the canvas restores its steps, as long as you still have the source photos, models and add-ons."
+    },
+    "rev:comfyui:compat.table.row[2].c[0]": {
+      "h": "87ab7dffe537",
+      "en": "Not bundled"
+    },
+    "rev:comfyui:compat.table.row[2].c[1]": {
+      "h": "398787a03716",
+      "en": "The Agent-Native starter example uses no model; generating pictures from words requires supplying model files separately."
+    },
+    "rev:comfyui:story:boxes.heading": {
+      "h": "33d5a3fb43ea",
+      "en": "What do all the boxes do?"
+    },
+    "rev:comfyui:story:boxes.b[0].t[0]": {
+      "h": "33281d0c8920",
+      "en": "Read them from left to right. The first box opens a photo of a butterfly. The second, called Upscale Image, sets the new size, and the third shows the result. **Change the width or height in the middle box, then press Run to make the picture again.**"
+    },
+    "rev:comfyui:story:boxes.b[1].img[0].alt": {
+      "h": "055b97a5afbb",
+      "en": "Three connected boxes in ComfyUI that open a butterfly photo, resize it, and show the result"
+    },
+    "rev:comfyui:story:boxes.b[1].img[0].detail": {
+      "h": "4c80b519de97",
+      "en": "0.49.0"
+    },
+    "rev:comfyui:story:boxes.b[2].t[0]": {
+      "h": "8252bb1bcfca",
+      "en": "This small example only resizes a photo, so it doesn’t need an AI model. Making a picture from words takes more boxes and a model file."
+    },
+    "rev:comfyui:story:recipe-in-picture.heading": {
+      "h": "b9ef5dbc79eb",
+      "en": "Can you pick up an old picture where you left off?"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
+      "h": "e0c109425100",
+      "en": "Yes, if the PNG still holds the recipe. **Keep the original files too.** A recipe can tell ComfyUI which photo to open, but you’ll still need that photo and any models or add-ons the recipe uses."
+    },
+    "rev:comfyui:story:many-pictures.heading": {
+      "h": "08ecbefa2d55",
+      "en": "Can you give a whole folder of photos the same treatment?"
+    },
+    "rev:comfyui:story:many-pictures.b[0].t[0]": {
+      "h": "55f6189648b4",
+      "en": "Yes. A script can queue the same steps for each photo. **Check the results before you post them.** A square crop that frames a pair of shoes nicely might cut the handles off a handbag."
+    },
+    "rev:comfyui:story:one-area.heading": {
+      "h": "16053d6d4ad9",
+      "en": "Can you change just one part of a picture?"
+    },
+    "rev:comfyui:story:one-area.b[0].t[0]": {
+      "h": "3c6efaf68182",
+      "en": "Suppose you want to change the color of a coat. **Paint over the coat in the mask editor** to mark the area. The mask tells ComfyUI where to work. You still need a separate step to change the color."
+    },
+    "rev:comfyui:qa[0][0]": {
+      "h": "303b751dadc9",
+      "en": "Is ComfyUI really free?"
+    },
+    "rev:comfyui:qa[0][1]": {
+      "h": "bc4690ecbd7c",
+      "en": "Yes, on your own computer. If you’d rather use Comfy Cloud’s computers, you pay for that separately."
+    },
+    "rev:comfyui:qa[0][2]": {
+      "h": "ed9c9e88c8b4",
+      "en": "ComfyUI's prices"
+    },
+    "rev:comfyui:qa[1][0]": {
+      "h": "6bd2f366ba1a",
+      "en": "Will it run on my Mac?"
+    },
+    "rev:comfyui:qa[1][1]": {
+      "h": "1c884de63456",
+      "en": "Yes, if your Mac has an Apple chip. ComfyUI Desktop needs at least 8 GB of memory. ComfyUI recommends 16 GB, and some models need more."
+    },
+    "rev:comfyui:qa[1][2]": {
+      "h": "05c577e08e31",
+      "en": "ComfyUI Desktop requirements"
+    },
+    "rev:comfyui:qa[2][0]": {
+      "h": "4dac99745696",
+      "en": "Do I have to use the canvas of boxes?"
+    },
+    "rev:comfyui:qa[2][1]": {
+      "h": "436ae82d8128",
+      "en": "Not for everything. App Mode can turn a ready-made workflow into a form. You can change the words without having to connect the boxes yourself."
+    },
+    "rev:comfyui:qa[2][2]": {
+      "h": "d54081f1225f",
+      "en": "App Mode"
+    },
+    "rev:comfyui:qa[3][0]": {
+      "h": "1e736a5be3d0",
+      "en": "Can I keep client pictures on my computer in ComfyUI?"
+    },
+    "rev:comfyui:qa[3][1]": {
+      "h": "203b3aec151c",
+      "en": "Yes. With a local model you can work offline. Choose a cloud model and the work goes to a server."
+    },
+    "rev:comfyui:qa[3][2]": {
+      "h": "5c1a48900cec",
+      "en": "How ComfyUI works offline"
+    },
+    "hl:comfyui[0].text": {
+      "h": "f872d1a0c12f",
+      "en": "…I've found it a nice interface once you get used to it. Copy/paste a workflow to start with if you're lost."
+    },
+    "hl:comfyui[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:comfyui[1].text": {
+      "h": "de0458251f0c",
+      "en": "I was using ComfyUI recently and the docs told me to drag a screenshot of a node configuration to load it. I was in disbelief but it worked."
+    },
+    "hl:comfyui[1].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "hl:comfyui[2].text": {
+      "h": "2dda1759d981",
+      "en": "I love running Flux2 locally via ComfyUI."
+    },
+    "hl:comfyui[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:comfyui[3].text": {
+      "h": "e4091a16e312",
+      "en": "In ComfyUI using default z-image workflow, generating a single image just took me 399 seconds, during which the computer froze and my airpods lost audio."
+    },
+    "hl:comfyui[3].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "hl:comfyui[4].text": {
+      "h": "947b8a139375",
+      "en": "On the hate side, ComfyUI is just so, so difficult to use on a normal size screen with a trackpad."
+    },
+    "hl:comfyui[4].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "gr:reviews/comfyui:ComfyUI:Compatibility.s": {
+      "h": "ddde4f8d3b4a",
+      "en": "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across."
+    },
+    "gr:reviews/comfyui:ComfyUI:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/comfyui:Midjourney:Features.s": {
+      "h": "6a993cac6cf6",
+      "en": "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade."
+    },
+    "gr:reviews/comfyui:Midjourney:Features.st": {
+      "h": "f83d298e6751",
+      "en": "Not graded"
+    },
+    "gr:reviews/comfyui:Midjourney:Overall.s": {
+      "h": "6a993cac6cf6",
+      "en": "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade."
+    },
+    "gr:reviews/comfyui:Midjourney:Overall.st": {
+      "h": "f83d298e6751",
+      "en": "Not graded"
+    },
+    "gr:reviews/comfyui:Midjourney:Compatibility.s": {
+      "h": "ddde4f8d3b4a",
+      "en": "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across."
+    },
+    "gr:reviews/comfyui:Midjourney:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/comfyui:Midjourney:Development.s": {
+      "h": "d12144062f3d",
+      "en": "We couldn’t read a complete dated record of updates to the Midjourney app."
+    },
+    "gr:reviews/comfyui:Midjourney:Development.st": {
+      "h": "5f1009f86533",
+      "en": "No public record"
+    },
+    "gr:reviews/comfyui:Midjourney:Performance.s": {
+      "h": "db9b34e49aca",
+      "en": "Midjourney makes pictures on its own servers, while ComfyUI normally uses your computer, so a timing would mostly compare the machines."
+    },
+    "gr:reviews/comfyui:Midjourney:Performance.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    }
+  }
+}

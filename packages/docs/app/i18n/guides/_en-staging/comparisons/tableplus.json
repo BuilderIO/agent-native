@@ -1,0 +1,946 @@
+{
+  "kind": "comparison",
+  "slug": "tableplus",
+  "units": {
+    "alt:tableplus:lead": {
+      "h": "1fbd6a6cae95",
+      "en": "Open two tables in free **TablePlus** and you’re out of tabs for the query that joins them. **DBeaver Community** and **DbGate Community** both give you room for all three, but what else changes when you switch?"
+    },
+    "alt:tableplus:overview": {
+      "h": "fd91cfbde47b",
+      "en": "**DBeaver Community and DbGate Community both let you keep two tables and a query open at once.** DBeaver also shows PostgreSQL query plans as a tree, and **DbGate** includes MongoDB and Redis for free. TablePlus keeps a tidier window and can turn a query result straight into a chart in the Mac app."
+    },
+    "alt:tableplus:orig.intro": {
+      "h": "7409e580542d",
+      "en": "TablePlus is a paid native app for Mac, Windows and Linux, with iPhone and iPad versions and a free edition that has limits."
+    },
+    "alt:tableplus:orig.slides[0].alt": {
+      "h": "947e2e8b8241",
+      "en": "A query ranking airline routes by revenue in TablePlus, with its results below."
+    },
+    "alt:tableplus:orig.slides[1].alt": {
+      "h": "46762edb4dda",
+      "en": "A flight status changed to Delayed and highlighted in TablePlus."
+    },
+    "alt:tableplus:orig.slides[2].alt": {
+      "h": "70d135a62082",
+      "en": "A TablePlus diagram with lines connecting the airline’s tables."
+    },
+    "alt:tableplus:orig.slides[3].alt": {
+      "h": "04f56c7bb4e8",
+      "en": "A bar chart of revenue by airline route in TablePlus."
+    },
+    "alt:tableplus:orig.slides[3].caption": {
+      "h": "254f577c3fb6",
+      "en": "The bars don’t start at zero."
+    },
+    "alt:tableplus:orig.rev.intro": {
+      "h": "749c15de2f5d",
+      "en": "**TablePlus is the tidiest option for quick edits and live charts, though the free edition stops at two tabs, two windows and two advanced filters.**"
+    },
+    "alt:tableplus:orig.rev.good[0]": {
+      "h": "06305fb34570",
+      "en": "**Small fixes don’t need any SQL.** Change a cell in the table and TablePlus highlights it until you commit. Its guide also shows how to check the SQL first."
+    },
+    "alt:tableplus:orig.rev.good[1]": {
+      "h": "e1540e223360",
+      "en": "**You can turn a result into a chart.** On a Mac, TablePlus can graph a query result right in the app, and its guide also explains how to put charts and tables together on a live dashboard."
+    },
+    "alt:tableplus:orig.rev.good[2]": {
+      "h": "7cfeff0d3e05",
+      "en": "**You can check a table from your phone.** TablePlus offers iPhone and iPad apps alongside the desktop app."
+    },
+    "alt:tableplus:orig.rev.bad[0]": {
+      "h": "1aa8f362fe17",
+      "en": "**The free version limits filters too.** TablePlus lists two advanced filters at a time. If you need to narrow the results further, write the conditions in SQL."
+    },
+    "alt:tableplus:orig.rev.bad[1]": {
+      "h": "cb73f3f86ef0",
+      "en": "**A query plan takes more work to read.** A visual plan is still a request in TablePlus. On PostgreSQL you can run EXPLAIN yourself and read the text it returns."
+    },
+    "alt:tableplus:orig.rev.bad[2]": {
+      "h": "3e368d571c9d",
+      "en": "**Check your database first.** TablePlus doesn’t list Firebird or Teradata among its supported databases. DBeaver Community lists both."
+    },
+    "alt:tableplus:orig.rev.q[0].text": {
+      "h": "b1c36d994d3c",
+      "en": "I absolutely love them for the fast editing as well as quick and dirty filters. Beats typing SQL for simple stuff."
+    },
+    "alt:tableplus:orig.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "en": "Hacker News, 2022"
+    },
+    "alt:tableplus:orig.rev.q[1].text": {
+      "h": "b6089052f28b",
+      "en": "I had a real-time dashboard in about an hour once I figured out all the job info I wanted to capture."
+    },
+    "alt:tableplus:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "alt:tableplus:orig.rev.q[2].text": {
+      "h": "d7e82a537c11",
+      "en": "…even has a nice iOS app for on the run queries."
+    },
+    "alt:tableplus:orig.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "alt:tableplus:orig.rev.q[3].text": {
+      "h": "2925df3cab4e",
+      "en": "Seems it auto updated itself out of a supported version which is a little sneaky."
+    },
+    "alt:tableplus:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:tableplus:orig.rev.q[4].text": {
+      "h": "75f30d437d6e",
+      "en": "I've been using TablePlus for a while but writing queries in there, without keyboard shortcuts etc that I'm used to, is not ideal."
+    },
+    "alt:tableplus:orig.rev.q[4].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "alt:tableplus:orig.rev.link": {
+      "h": "a863541e123c",
+      "en": "Visit TablePlus"
+    },
+    "alt:tableplus:orig.rev.qa[0].q": {
+      "h": "5498857c818a",
+      "en": "How does TablePlus’s one-time license hold up?"
+    },
+    "alt:tableplus:orig.rev.qa[0].a": {
+      "h": "120cb87b5521",
+      "en": "**You keep the app, not newer updates.** A one-time desktop license lets you keep the last version covered by your year of updates, though one TablePlus user thinks the app updated itself past what their license covered. Check the renewal terms separately if you’re on a yearly team plan."
+    },
+    "alt:tableplus:orig.rev.qa[0].sources[0]": {
+      "h": "265a92ad3e89",
+      "en": "TablePlus on licenses"
+    },
+    "alt:tableplus:orig.rev.qa[0].sources[1]": {
+      "h": "59f844abd57e",
+      "en": "A Hacker News post"
+    },
+    "alt:tableplus:orig.rev.qa[1].q": {
+      "h": "498a594e5b55",
+      "en": "Can you share a TablePlus license across two computers?"
+    },
+    "alt:tableplus:orig.rev.qa[1].a": {
+      "h": "2237507f8f47",
+      "en": "**Not with the standard license.** A single-device license covers one computer at a time: you can unlink it to move to another machine, or buy the two-device Combo license for $129."
+    },
+    "alt:tableplus:orig.rev.qa[1].sources[0]": {
+      "h": "265a92ad3e89",
+      "en": "TablePlus on licenses"
+    },
+    "alt:tableplus:orig.rev.qa[1].sources[1]": {
+      "h": "eb6242a4ce18",
+      "en": "TablePlus’s prices"
+    },
+    "alt:tableplus:orig.rev.qa[2].q": {
+      "h": "07f3f6dd2d19",
+      "en": "Can TablePlus handle database users without SQL?"
+    },
+    "alt:tableplus:orig.rev.qa[2].a": {
+      "h": "f0b47a8a029b",
+      "en": "**For PostgreSQL, MySQL and MariaDB, yes.** TablePlus documents user management for all three, letting you add users and choose their permissions without writing SQL."
+    },
+    "alt:tableplus:orig.rev.qa[2].sources[0]": {
+      "h": "77e641bdef89",
+      "en": "TablePlus on database users"
+    },
+    "alt:tableplus:app:dbeaver.intro": {
+      "h": "5d7c59665283",
+      "en": "DBeaver Community is an open source database app you can use at work for free."
+    },
+    "alt:tableplus:app:dbeaver.slides[0].alt": {
+      "h": "2f3552a6d774",
+      "en": "The same airline revenue query and its results in DBeaver."
+    },
+    "alt:tableplus:app:dbeaver.slides[1].alt": {
+      "h": "9fcdf009850a",
+      "en": "The airline database drawn as a diagram in DBeaver."
+    },
+    "alt:tableplus:app:dbeaver.slides[2].alt": {
+      "h": "7fef52dee7ce",
+      "en": "A changed flight status highlighted in DBeaver’s table editor."
+    },
+    "alt:tableplus:app:dbeaver.slides[3].alt": {
+      "h": "b2f6be2e463d",
+      "en": "A window in DBeaver showing the SQL for a pending change."
+    },
+    "alt:tableplus:app:dbeaver.slides[4].alt": {
+      "h": "92b9c0aebd29",
+      "en": "A query plan shown as a tree with costs in DBeaver."
+    },
+    "alt:tableplus:app:dbeaver.rev.intro": {
+      "h": "9e7cff7f9822",
+      "en": "**DBeaver Community lifts TablePlus’s two-tab limit and adds visual PostgreSQL query plans for free at work, at the cost of a busier window and no phone app.**"
+    },
+    "alt:tableplus:app:dbeaver.rev.good[0]": {
+      "h": "94658ef09e42",
+      "en": "**You can keep related work open.** Leave the tables on either side of a join in their own tabs while you check the result in a third."
+    },
+    "alt:tableplus:app:dbeaver.rev.good[1]": {
+      "h": "2d786002a3f5",
+      "en": "**You can trace a PostgreSQL query step by step.** DBeaver shows the plan as a tree, with an estimated cost beside each step. Its guide lists SQL Server plans as a paid feature."
+    },
+    "alt:tableplus:app:dbeaver.rev.good[2]": {
+      "h": "2860d69acf15",
+      "en": "**You still get to review your edits.** As in TablePlus, a changed cell stays highlighted. DBeaver lets you read the SQL before you save."
+    },
+    "alt:tableplus:app:dbeaver.rev.bad[0]": {
+      "h": "04be33289753",
+      "en": "**There’s more to navigate.** You may have to open several branches of the tree to reach a table. DBeaver’s guide recommends Simple view for a shorter list."
+    },
+    "alt:tableplus:app:dbeaver.rev.bad[1]": {
+      "h": "ec0f9ec68fd9",
+      "en": "**You lose the phone app.** DBeaver lists desktop downloads for Mac, Windows and Linux. Keep TablePlus handy if you check a database from an iPhone."
+    },
+    "alt:tableplus:app:dbeaver.rev.bad[2]": {
+      "h": "b680af82826a",
+      "en": "**Charts of query results, MongoDB and Redis cost extra.** DBeaver lists all three in its paid editions, starting with Lite at $113 a year."
+    },
+    "alt:tableplus:app:dbeaver.rev.q[0].text": {
+      "h": "6bad4233cc9c",
+      "en": "It has every feature you can think of, and pretty well organized to."
+    },
+    "alt:tableplus:app:dbeaver.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[1].text": {
+      "h": "fef882955cd5",
+      "en": "I install it on all of my computers."
+    },
+    "alt:tableplus:app:dbeaver.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[2].text": {
+      "h": "ec525f810602",
+      "en": "…simply getting to the data makes me drill 3-4 levels deep in a tree and it's quite annoying…"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[3].text": {
+      "h": "f11b7d214504",
+      "en": "I used DBeaver for a few years until I got tired of giving 50% of my machine's resources to it, then switched to TablePlus and have been quite happy."
+    },
+    "alt:tableplus:app:dbeaver.rev.q[3].source": {
+      "h": "e8a31ec03d5c",
+      "en": "Hacker News, 2021"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].q": {
+      "h": "273c9a5a1543",
+      "en": "How much work is moving from TablePlus to DBeaver?"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].a": {
+      "h": "3268368f1450",
+      "en": "**Your data stays in the database.** The work is setting up connections again and copying any saved queries you need."
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].sources[0]": {
+      "h": "3761412b9347",
+      "en": "DBeaver on importing connections"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].sources[1]": {
+      "h": "2f31ce2fbc4a",
+      "en": "DBeaver on connecting"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].q": {
+      "h": "1441d50199ba",
+      "en": "Can you make DBeaver less cluttered?"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].a": {
+      "h": "b70bd97045a6",
+      "en": "**Yes, though it won’t be as spare as TablePlus.** DBeaver’s guide explains how to trim the database tree for each connection: right-click the database and choose Customize view, then Simple, and hide toolbar buttons you don’t need."
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
+      "h": "4bb9047b0474",
+      "en": "DBeaver’s simple view"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].sources[1]": {
+      "h": "70082b3bd58a",
+      "en": "DBeaver on toolbars"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].q": {
+      "h": "eea731d7dd16",
+      "en": "Does DBeaver work on a phone or tablet?"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].a": {
+      "h": "c73b5bf2f2c6",
+      "en": "**No.** DBeaver Community is desktop-only; TablePlus offers the iPhone and iPad apps."
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].sources[0]": {
+      "h": "3822d5f17b64",
+      "en": "DBeaver’s downloads"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].sources[1]": {
+      "h": "6680216f996d",
+      "en": "TablePlus for iPhone and iPad"
+    },
+    "alt:tableplus:app:dbgate.intro": {
+      "h": "64b7c2d75f31",
+      "en": "DbGate Community is a free, open source database app for SQL databases, MongoDB and Redis."
+    },
+    "alt:tableplus:app:dbgate.slides[0].alt": {
+      "h": "140c046e9d89",
+      "en": "Airline routes ranked by revenue in DbGate, with the query above the results."
+    },
+    "alt:tableplus:app:dbgate.slides[1].alt": {
+      "h": "2c1f02b9e9cd",
+      "en": "The airline database as a diagram in DbGate."
+    },
+    "alt:tableplus:app:dbgate.rev.intro": {
+      "h": "d804af4c9387",
+      "en": "**DbGate Community is the pick if you need MongoDB or Redis for free at work, though result charts and database comparisons cost extra and there is no live dashboard.**"
+    },
+    "alt:tableplus:app:dbgate.rev.good[0]": {
+      "h": "4533683e4d91",
+      "en": "**MongoDB and Redis are free.** DbGate lists MongoDB, Redis, Firebird and DuckDB among its supported databases with no Premium mark, so MongoDB and Redis are free here where DBeaver holds them back for paid editions."
+    },
+    "alt:tableplus:app:dbgate.rev.good[1]": {
+      "h": "2d0791877216",
+      "en": "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save."
+    },
+    "alt:tableplus:app:dbgate.rev.good[2]": {
+      "h": "ba251dd5f0e5",
+      "en": "**You can arrange the diagram.** Add tables to it, move them around and export the picture. You change the tables themselves in DbGate’s separate table editor."
+    },
+    "alt:tableplus:app:dbgate.rev.bad[0]": {
+      "h": "668690702922",
+      "en": "**Charts need Premium, and there is no live dashboard.** DbGate’s result charts are a paid Premium feature, and the free edition has no live dashboard screen."
+    },
+    "alt:tableplus:app:dbgate.rev.bad[1]": {
+      "h": "d32c0afed3c5",
+      "en": "**There is no phone app.** DbGate runs on Mac, Windows and Linux only. A mobile web version is only planned, so keep TablePlus handy if you check a database from an iPhone."
+    },
+    "alt:tableplus:app:dbgate.rev.bad[2]": {
+      "h": "e9cc4ba7bc23",
+      "en": "**Comparing databases needs Premium.** DbGate’s compare tool moved to its paid Premium edition, so checking two databases against each other costs extra."
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].q": {
+      "h": "52d7ae7f7714",
+      "en": "What does free DbGate leave out?"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].a": {
+      "h": "a9a31c626367",
+      "en": "**Charts, live dashboards and database comparisons.** DbGate Community is GPL-3.0 and free for any purpose, its maker says, but result charts, database compare and the AI assistant need Premium, and DbGate has no live dashboard. TablePlus keeps its lead on charts."
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[0]": {
+      "h": "449f726d13cd",
+      "en": "DbGate’s README"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[1]": {
+      "h": "6d500c76fa6a",
+      "en": "DbGate Community downloads"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[2]": {
+      "h": "e2efed59d048",
+      "en": "DbGate’s chart component"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[3]": {
+      "h": "66bb6fd5f699",
+      "en": "DbGate’s changelog"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[1].q": {
+      "h": "d9c2a143921d",
+      "en": "Which databases does free DbGate cover?"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[1].a": {
+      "h": "8971baa2e0a0",
+      "en": "**Most major SQL databases, plus MongoDB and Redis.** Its maker lists PostgreSQL, MySQL, MariaDB, CockroachDB, SQL Server, Oracle, SQLite, DuckDB, Firebird, ClickHouse, Cassandra, MongoDB and Redis. Amazon Redshift and a few others need Premium."
+    },
+    "alt:tableplus:app:dbgate.rev.qa[1].sources[0]": {
+      "h": "64f8ae24630c",
+      "en": "DbGate’s supported databases"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[2].q": {
+      "h": "6df00399cf11",
+      "en": "Can a coding agent use your database through DbGate?"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[2].a": {
+      "h": "aa636cd3ec21",
+      "en": "**Yes, read-only in the free edition.** Through MCP, a common way to connect an AI agent to other apps, the agent can look at your data in free DbGate but not change it. Letting it make changes needs Team Premium."
+    },
+    "alt:tableplus:app:dbgate.rev.qa[2].sources[0]": {
+      "h": "66bb6fd5f699",
+      "en": "DbGate’s changelog"
+    },
+    "alt:tableplus:out:dbgate.action": {
+      "h": "612c712d4639",
+      "en": "Visit DbGate"
+    },
+    "alt:tableplus:compat.heading": {
+      "h": "26197f465a7a",
+      "en": "Can I bring my TablePlus connections and queries?"
+    },
+    "alt:tableplus:compat.body": {
+      "h": "b5fba78a8575",
+      "en": "**Your TablePlus charts have no free match here.** DBeaver and DbGate both keep charts of query results for paid editions."
+    },
+    "alt:tableplus:compat.evidence": {
+      "h": "3761412b9347",
+      "en": "DBeaver on importing connections"
+    },
+    "alt:tableplus:compat.table.takeaway": {
+      "h": "ccbe76fe5840",
+      "en": "Plan to set up your connections again. Your data stays in the database."
+    },
+    "alt:tableplus:compat.table.caption": {
+      "h": "1b622a545e60",
+      "en": "DBeaver’s import guide does not list TablePlus."
+    },
+    "alt:tableplus:compat.table.col[0]": {
+      "h": "0c667864ef01",
+      "en": "Saved connections"
+    },
+    "alt:tableplus:compat.table.col[1]": {
+      "h": "38f5131ea85d",
+      "en": "Saved queries"
+    },
+    "alt:tableplus:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "alt:tableplus:compat.table.row[0].c[0]": {
+      "h": "92b7cdebbaa1",
+      "en": "No TablePlus import listed"
+    },
+    "alt:tableplus:compat.table.row[0].c[1]": {
+      "h": "7cc295762a9c",
+      "en": "Not checked here"
+    },
+    "alt:tableplus:compat.table.row[0].c[2]": {
+      "h": "88936f44ef72",
+      "en": "Set connections up again, or import the details from a CSV."
+    },
+    "alt:tableplus:compat.table.row[1].c[0]": {
+      "h": "7cc295762a9c",
+      "en": "Not checked here"
+    },
+    "alt:tableplus:compat.table.row[1].c[1]": {
+      "h": "7cc295762a9c",
+      "en": "Not checked here"
+    },
+    "alt:tableplus:compat.table.row[1].c[2]": {
+      "h": "6273ff1091a2",
+      "en": "We didn’t check whether DbGate can bring over either one, so allow time to set them up again."
+    },
+    "alt:tableplus:cred[0].text": {
+      "h": "4cb990cdb5df",
+      "en": "TablePlus picture: the bars don’t start at zero."
+    },
+    "orig:tableplus:plans": {
+      "h": "b47184998a2d",
+      "en": "A one-time TablePlus license costs **$99 for one computer** and includes a year of updates. You can keep using the last version it covers. The free version allows two tabs, two windows and two advanced filters at a time. Prices checked December 2026."
+    },
+    "orig:tableplus:guideLink": {
+      "h": "32212366b300",
+      "en": "Compare TablePlus alternatives"
+    },
+    "orig:tableplus:win.alt": {
+      "h": "c492844e3317",
+      "en": "A query ranking airline routes by revenue in TablePlus, with its results below"
+    },
+    "orig:tableplus:slides[0].alt": {
+      "h": "46762edb4dda",
+      "en": "A flight status changed to Delayed and highlighted in TablePlus."
+    },
+    "orig:tableplus:slides[1].alt": {
+      "h": "70d135a62082",
+      "en": "A TablePlus diagram with lines connecting the airline’s tables."
+    },
+    "orig:tableplus:slides[2].alt": {
+      "h": "04f56c7bb4e8",
+      "en": "A bar chart of revenue by airline route in TablePlus."
+    },
+    "orig:tableplus:slides[2].caption": {
+      "h": "254f577c3fb6",
+      "en": "The bars don’t start at zero."
+    },
+    "orig:tableplus:ch[0].fit": {
+      "h": "202a423e173a",
+      "en": "for a Mac app with a spare layout and a diagram of your tables"
+    },
+    "orig:tableplus:ch[1].fit": {
+      "h": "594a4d155289",
+      "en": "for MySQL on a Mac, if you’re comfortable saving an edit as you move to the next row"
+    },
+    "orig:tableplus:ch[2].fit": {
+      "h": "ccb0de48650e",
+      "en": "for a simple view of your query and the rows it returns"
+    },
+    "orig:tableplus:ch[3].fit": {
+      "h": "b115a23a20fd",
+      "en": "for editing MySQL tables on Windows, where moving to the next row saves your change"
+    },
+    "orig:tableplus:perf.summary": {
+      "h": "c6661f182e6a",
+      "en": "On MySQL, TablePlus loaded 50,000 rows in under a second while DBeaver took about 21 seconds. For a two-million-row CSV export, DBeaver saved about 22 seconds."
+    },
+    "orig:tableplus:perf.scope": {
+      "h": "088c1656440c",
+      "en": "Four jobs, three rounds each on one Mac."
+    },
+    "orig:tableplus:perf.method": {
+      "h": "ade66f4f9cf9",
+      "en": "December 24, 2026 · We timed four jobs on the same MySQL 8.4.9 database: running a join, loading 50,000 rows, exporting 2,000,000 rows to CSV and listing 5,000 tables. We didn’t time starting the apps, typing queries, editing data or other databases. TablePlus 27.6.0, in its free version, and DBeaver 26.3.1 ran on a MacBook Pro with M2 Pro, 16 GB, macOS 26.5.2. Three rounds, taking turns to go first. Each time runs from our click or key press until the result is on screen, and for the export until the file is complete."
+    },
+    "orig:tableplus:perf.limits": {
+      "h": "e0590d20eb36",
+      "en": "TablePlus ran in its free version, which allows two tabs. We turned off its automatic updates before the test. TablePlus had no row limit and DBeaver was set to load up to 50,000 rows. Both apps were already connected to the database before the job that lists 5,000 tables. Choosing export options and typing the file name aren’t in the times. That left out about 9 seconds per export in TablePlus and about 14 in DBeaver, including our own checks. The export ends when the file is complete, not when the app shows its message. The two files differ by about 2% in size, because DBeaver puts quotes around dates and column names. Both had the right 2,000,000 rows. In rounds 2 and 3, a cover in our check pictures hid a small part of DBeaver’s results, and the first picture reader couldn’t decide on two pictures. A second reader accepted them, as our rules allow. In practice, the pictures around the end of one TablePlus job were too far apart. We repeated the practice for that job, not the counted rounds. We checked only once during a step."
+    },
+    "orig:tableplus:perf.evidence": {
+      "h": "de8f07005af5",
+      "en": "See all timings"
+    },
+    "orig:tableplus:perf.short[883847275f48]": {
+      "h": "883847275f48",
+      "en": "Run a join"
+    },
+    "orig:tableplus:perf.short[a3a0b2397fe2]": {
+      "h": "a3a0b2397fe2",
+      "en": "Load 50,000 rows"
+    },
+    "orig:tableplus:perf.short[73194761249a]": {
+      "h": "73194761249a",
+      "en": "Export to CSV"
+    },
+    "orig:tableplus:perf.short[5731ce858107]": {
+      "h": "5731ce858107",
+      "en": "List 5,000 tables"
+    },
+    "orig:tableplus:st:everyday-query.heading": {
+      "h": "a84b3c9f2dc4",
+      "en": "How close do the free apps feel to TablePlus?"
+    },
+    "orig:tableplus:st:everyday-query.body": {
+      "h": "8b0188ffe80d",
+      "en": "**TablePro looks closest to TablePlus.** On a Mac, both leave the space around your SQL almost empty. DBeaver Community fits more controls around the same query. Sequel Ace and HeidiSQL use a smaller MySQL copy of the airline database and rank routes by flights instead of revenue."
+    },
+    "orig:tableplus:st:everyday-query.img[0].alt": {
+      "h": "29732cc5b93a",
+      "en": "Airline routes ranked by revenue in TablePlus"
+    },
+    "orig:tableplus:st:everyday-query.img[1].alt": {
+      "h": "fac8731ed34e",
+      "en": "Airline routes ranked by revenue in DBeaver"
+    },
+    "orig:tableplus:st:everyday-query.img[2].alt": {
+      "h": "7c62db7b4add",
+      "en": "Airline routes ranked by revenue in TablePro"
+    },
+    "orig:tableplus:st:everyday-query.img[3].alt": {
+      "h": "2960716314df",
+      "en": "Airline routes ranked by number of flights in Sequel Ace"
+    },
+    "orig:tableplus:st:everyday-query.img[4].alt": {
+      "h": "6d293cbc06de",
+      "en": "Airline routes ranked by revenue in Beekeeper Studio"
+    },
+    "orig:tableplus:st:everyday-query.img[5].alt": {
+      "h": "aba7bc54dea5",
+      "en": "Airline routes ranked by revenue in DbGate"
+    },
+    "orig:tableplus:st:everyday-query.img[6].alt": {
+      "h": "5e183cf8b5b9",
+      "en": "Airline routes ranked by number of flights in HeidiSQL"
+    },
+    "orig:tableplus:st:everyday-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "en": "Postgres Professional"
+    },
+    "orig:tableplus:st:everyday-query.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:tableplus:st:everyday-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "en": "MIT"
+    },
+    "orig:tableplus:st:fixing-data.heading": {
+      "h": "aafdb4b46a52",
+      "en": "Can I change data as safely as in TablePlus?"
+    },
+    "orig:tableplus:st:fixing-data.body": {
+      "h": "4f8ffeb3798c",
+      "en": "**TablePlus and DBeaver Community both let you review a change before it reaches the database.** TablePro, Beekeeper Studio and DbGate also hold edits. In Sequel Ace and HeidiSQL, moving to the next row saves the change."
+    },
+    "orig:tableplus:st:fixing-data.img[0].alt": {
+      "h": "8f28f32c6b58",
+      "en": "A changed flight waiting to be committed in TablePlus"
+    },
+    "orig:tableplus:st:fixing-data.img[1].alt": {
+      "h": "74fb9bfdf4a9",
+      "en": "A changed flight waiting to be saved in DBeaver"
+    },
+    "orig:tableplus:st:fixing-data.img[2].alt": {
+      "h": "8105af10c12c",
+      "en": "A changed flight waiting to be saved in TablePro"
+    },
+    "orig:tableplus:st:fixing-data.img[3].alt": {
+      "h": "d5959b35e7aa",
+      "en": "A changed flight waiting for Apply in Beekeeper Studio"
+    },
+    "orig:tableplus:st:fixing-data.img[4].alt": {
+      "h": "266fa515699f",
+      "en": "A changed flight waiting to be saved in DbGate"
+    },
+    "orig:tableplus:st:fixing-data.img[5].alt": {
+      "h": "c1970d8e4150",
+      "en": "Sequel Ace after moving to another row, with the changed flight already saved"
+    },
+    "orig:tableplus:st:fixing-data.img[6].alt": {
+      "h": "29b6fd6fedf1",
+      "en": "A changed flight in HeidiSQL, just before moving to the next row saves it"
+    },
+    "orig:tableplus:st:fixing-data.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "en": "Postgres Professional"
+    },
+    "orig:tableplus:st:fixing-data.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:tableplus:st:fixing-data.credit[2]": {
+      "h": "e5dcffe836b6",
+      "en": "MIT"
+    },
+    "orig:tableplus:st:database-diagram.heading": {
+      "h": "fee1b9b48b11",
+      "en": "Can I see how my database fits together?"
+    },
+    "orig:tableplus:st:database-diagram.body": {
+      "h": "46f95dc586b1",
+      "en": "**DBeaver Community, TablePro and DbGate draw the links between tables for free.** TablePlus also lets you edit the diagram, according to its guide. The Sequel Ace, Beekeeper Studio and HeidiSQL windows below show one table at a time."
+    },
+    "orig:tableplus:st:database-diagram.img[0].alt": {
+      "h": "0d6c701c7ee4",
+      "en": "The airline database as a diagram in TablePlus"
+    },
+    "orig:tableplus:st:database-diagram.img[1].alt": {
+      "h": "dd2bd06c7553",
+      "en": "The airline database as a diagram in DBeaver"
+    },
+    "orig:tableplus:st:database-diagram.img[2].alt": {
+      "h": "e9d9d311ae02",
+      "en": "The airline database as a diagram in TablePro"
+    },
+    "orig:tableplus:st:database-diagram.img[3].alt": {
+      "h": "f66a8d998288",
+      "en": "The airline database as a diagram in DbGate"
+    },
+    "orig:tableplus:st:database-diagram.img[4].alt": {
+      "h": "3b021ac75928",
+      "en": "The links from the flights table listed in Sequel Ace"
+    },
+    "orig:tableplus:st:database-diagram.img[5].alt": {
+      "h": "1a067fd3ee95",
+      "en": "The columns of one table listed in Beekeeper Studio"
+    },
+    "orig:tableplus:st:database-diagram.img[6].alt": {
+      "h": "6e8e27889c43",
+      "en": "The flights table open in HeidiSQL’s table editor"
+    },
+    "orig:tableplus:st:database-diagram.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "en": "Postgres Professional"
+    },
+    "orig:tableplus:st:database-diagram.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:tableplus:st:database-diagram.credit[2]": {
+      "h": "e5dcffe836b6",
+      "en": "MIT"
+    },
+    "cmp:tableplus:takeaway": {
+      "h": "089483dc2971",
+      "en": "**Switch to DBeaver** if you’ve outgrown TablePlus and need more depth.\n\n**Switch to DbGate** if you want MongoDB, Redis and a free diagram in one app, and you don’t need the iPhone app or live dashboards.\n\n**Stay with TablePlus** if you’ve already paid and it suits you, or if you use its iPhone app or rely on its dashboards."
+    },
+    "cmp:tableplus:method": {
+      "h": "4a2958369d36",
+      "en": "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community."
+    },
+    "cmp:tableplus:row:browse-tables.note": {
+      "h": "8d953380e58f",
+      "en": "In TablePlus, DBeaver and DbGate, you can open a table, move through its rows, and sort and filter them without writing SQL. Free TablePlus allows two advanced filters at a time."
+    },
+    "cmp:tableplus:row:completion.note": {
+      "h": "3007c0e2eab1",
+      "en": "TablePlus and DBeaver both suggest tables, columns and keywords. DbGate’s editor completes table and column names as you type."
+    },
+    "cmp:tableplus:row:pending-edits.note": {
+      "h": "47297bdae3f5",
+      "en": "A changed cell waits in TablePlus and DBeaver until you approve it. DbGate holds table edits in a change list until you save them."
+    },
+    "cmp:tableplus:row:sql-preview.note": {
+      "h": "41464d1a0c10",
+      "en": "TablePlus and DBeaver both can show you the exact change before it reaches the database. DbGate previews the SQL change script for your edits before you save."
+    },
+    "cmp:tableplus:row:protect-production.note": {
+      "h": "7bf329fa0c47",
+      "en": "TablePlus can ask for a password before risky queries. DBeaver can make a connection read-only, or ask before each change. DbGate can mark a connection read only."
+    },
+    "cmp:tableplus:row:common-databases.note": {
+      "h": "2727cd58caea",
+      "en": "TablePlus and DBeaver both connect to all six, and free TablePlus doesn’t hold any of them back. DbGate lists all six, and none of them needs Premium."
+    },
+    "cmp:tableplus:row:import-csv.note": {
+      "h": "5c84729ed236",
+      "en": "TablePlus and DBeaver both load a CSV into a table. DbGate imports CSV files too."
+    },
+    "cmp:tableplus:row:export-text.note": {
+      "h": "dc81e0ef36f5",
+      "en": "TablePlus and DBeaver both export a table or a query result. DbGate exports CSV and JSON too."
+    },
+    "cmp:tableplus:row:diagrams.note": {
+      "h": "0110cbfcb390",
+      "en": "TablePlus and DBeaver both draw your tables and the links between them. DbGate draws an ER diagram of your tables and their links."
+    },
+    "cmp:tableplus:row:diagram-editing.note": {
+      "h": "384fad7c1815",
+      "en": "TablePlus can add tables, columns and links on the diagram. DBeaver keeps that for Enterprise and Ultimate. DbGate’s diagram arranges tables and links for looking, but changing tables from a model is part of Premium’s compare tool. In free DbGate you change a table’s structure in its separate table editor."
+    },
+    "cmp:tableplus:row:query-plans.note": {
+      "h": "52cede132ee3",
+      "en": "A picture of the plan is an open request for TablePlus. Free DBeaver shows a tree with costs, but not for every database. SQL Server and ClickHouse are left out. DbGate has no built-in plan view either. You can run EXPLAIN yourself and read the result as text. A built-in display is still an open request in DbGate."
+    },
+    "cmp:tableplus:row:compare-data.note": {
+      "h": "ca08319ebf3c",
+      "en": "It’s an open request for TablePlus, and DBeaver keeps it for Enterprise and Ultimate. For free DBeaver, the Compare results mod covers two open results, using only the rows already loaded. Comparing whole tables needs DbGate Premium."
+    },
+    "cmp:tableplus:row:compare-structure.note": {
+      "h": "6aa724664bb5",
+      "en": "It’s an open request for TablePlus. DBeaver lists the differences for free. The script that makes two databases match needs Enterprise or Ultimate. DbGate’s database compare tool is part of Premium, so free DbGate has no structure compare."
+    },
+    "cmp:tableplus:row:result-charts.note": {
+      "h": "efb66567d79a",
+      "en": "TablePlus draws line, bar and pie charts. DBeaver’s charts for query results start with its paid Lite edition. DbGate’s charts are part of its paid Premium edition."
+    },
+    "cmp:tableplus:row:dashboards.note": {
+      "h": "894b8d32b62c",
+      "en": "A TablePlus board can mix charts, tables and form fields. Free DBeaver has a dashboard of live charts only. DbGate has no live dashboard. Its charts are part of Premium, and the free app has no dashboard screen."
+    },
+    "cmp:tableplus:row:export-excel.note": {
+      "h": "b253bf3dfb83",
+      "en": "TablePlus and DBeaver both save a table or a query result as an Excel file. DbGate exports Excel files too."
+    },
+    "cmp:tableplus:row:copy-tables.note": {
+      "h": "026d003f4f4a",
+      "en": "TablePlus copies between two PostgreSQL, two MySQL or two MariaDB databases, and replaces tables that already exist. DBeaver can copy between different kinds of database. Copying straight between connections is DbGate’s paid data deployer. Free DbGate copies by exporting from one database and importing to the other."
+    },
+    "cmp:tableplus:row:ssh.note": {
+      "h": "3aa1e8f3b6b7",
+      "en": "TablePlus and DBeaver both reach a private database through an SSH tunnel. DbGate connects through an SSH tunnel too."
+    },
+    "cmp:tableplus:row:backups.note": {
+      "h": "06b383de62d2",
+      "en": "TablePlus brings its own tools for PostgreSQL, MySQL and MariaDB. DBeaver has its own list of supported databases. DbGate has its own backup screen for your databases. Choosing individual tables to back up is part of Premium."
+    },
+    "cmp:tableplus:row:scheduled-backups.note": {
+      "h": "057f75d2d6dc",
+      "en": "DBeaver keeps its scheduler for Enterprise and Ultimate. DbGate has no built-in scheduled backup. Its scheduler runs your own scripts with a cron line at the top of the script."
+    },
+    "cmp:tableplus:row:plugins.note": {
+      "h": "40175719cd4e",
+      "en": "TablePlus plug-ins are written in JavaScript. DBeaver’s come from the Eclipse world. DbGate’s plug-ins add database drivers, file formats and exports."
+    },
+    "cmp:tableplus:row:ai-chat.note": {
+      "h": "7f6255160eda",
+      "en": "TablePlus works with many AI providers. Free DBeaver works with OpenAI, GitHub Copilot, or a model on your own computer through Ollama. DbGate’s AI assistant is part of Premium."
+    },
+    "cmp:tableplus:row:coding-agents.note": {
+      "h": "9bca1a3c7f36",
+      "en": "TablePlus can let an agent such as Claude Code work through it, but its guide covers only the Mac app. Free DBeaver does it through DataDam, an online service you sign in to. Doing it on your own computer is a paid feature. Free DbGate’s MCP server is read only. Changing data through an agent needs the advanced Team Premium server."
+    },
+    "cmp:tableplus:row:nosql.note": {
+      "h": "6fcdfd7b8724",
+      "en": "DBeaver connects to them in Lite and higher editions. DbGate includes both MongoDB and Redis in its free edition."
+    },
+    "cmp:tableplus:row:less-common-databases.note": {
+      "h": "034a753c7d4c",
+      "en": "Firebird is one of the most requested additions to TablePlus, and neither database is on its list. Free DBeaver lists both. DbGate lists Firebird, but not Teradata."
+    },
+    "cmp:tableplus:row:phone.note": {
+      "h": "73cbcacac0d3",
+      "en": "DBeaver runs on Mac, Windows and Linux only. DbGate runs on Mac, Windows and Linux. A mobile web version is only planned."
+    },
+    "cmp:tableplus:fb[0].love": {
+      "h": "1d3fa127493b",
+      "en": "**People love how TablePlus looks and how quick it feels.** Several are glad they could pay once and keep it."
+    },
+    "cmp:tableplus:fb[0].miss": {
+      "h": "f7d277b57499",
+      "en": "**The free version’s limits annoy some people.** Others asked to work with cells as they would in a spreadsheet, and TablePlus for Mac now lets you select, copy and paste a block of them."
+    },
+    "cmp:tableplus:fb[0].q[0].text": {
+      "h": "65a167ec0b46",
+      "en": "I've been using TablePlus for some years now and really like it. Well designed and fast."
+    },
+    "cmp:tableplus:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[0].q[1].text": {
+      "h": "c1cd4964fa8e",
+      "en": "I used to love table plus. My favorite part was that you could hook a query up to a chart."
+    },
+    "cmp:tableplus:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "cmp:tableplus:fb[0].q[2].text": {
+      "h": "a9de117e1683",
+      "en": "the free version has annoying limitations (how many tabs you can open at the same time) but it’s more than enough if you’re just getting started."
+    },
+    "cmp:tableplus:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[1].love": {
+      "h": "55295985fec4",
+      "en": "**People like that one free app opens whatever database they’re given.** Several praise its diagrams, and a couple like how it guards live data."
+    },
+    "cmp:tableplus:fb[1].miss": {
+      "h": "17b344128cba",
+      "en": "**DBeaver can feel cluttered.** People complain about popups and too many clicks. One person finds it dated."
+    },
+    "cmp:tableplus:fb[1].q[0].text": {
+      "h": "015f05e9dd2e",
+      "en": "On a project with very little documentation, it was extremely pleasing to point it to the staging database and be able to visualize the relationships between various entities."
+    },
+    "cmp:tableplus:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "cmp:tableplus:fb[1].q[1].text": {
+      "h": "df3b1d3690c0",
+      "en": "I sorta stopped making unrecoverable mistakes."
+    },
+    "cmp:tableplus:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[1].q[2].text": {
+      "h": "7a5c9de539f1",
+      "en": "It takes a million clicks to do basic things"
+    },
+    "cmp:tableplus:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[1].q[3].text": {
+      "h": "227c20f09665",
+      "en": "Absolutely cannot stop all the frustrating popups."
+    },
+    "cmp:tableplus:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "cmp:tableplus:trial.summary": {
+      "h": "c6661f182e6a",
+      "en": "On MySQL, TablePlus loaded 50,000 rows in under a second while DBeaver took about 21 seconds. For a two-million-row CSV export, DBeaver saved about 22 seconds."
+    },
+    "cmp:tableplus:trial.method": {
+      "h": "2497bb486b07",
+      "en": "December 24, 2026 · We timed four jobs on the same MySQL 8.4.9 database: running a join, loading 50,000 rows, exporting 2,000,000 rows to CSV and listing 5,000 tables. We didn’t time starting the apps, typing queries, editing data or other databases. TablePlus 27.6.0, in its free version, and DBeaver 26.3.1 ran on a MacBook Pro with M2 Pro, 16 GB, macOS 26.5.2. Three rounds, taking turns to go first. Each time runs from our click or key press until the result is on screen, and for the export until the file is complete. TablePlus ran in its free version, which allows two tabs. We turned off its automatic updates before the test. TablePlus had no row limit and DBeaver was set to load up to 50,000 rows. Both apps were already connected to the database before the job that lists 5,000 tables. Choosing export options and typing the file name aren’t in the times. That left out about 9 seconds per export in TablePlus and about 14 in DBeaver, including our own checks. The export ends when the file is complete, not when the app shows its message. The two files differ by about 2% in size, because DBeaver puts quotes around dates and column names. Both had the right 2,000,000 rows. In rounds 2 and 3, a cover in our check pictures hid a small part of DBeaver’s results, and the first picture reader couldn’t decide on two pictures. A second reader accepted them, as our rules allow. In practice, the pictures around the end of one TablePlus job were too far apart. We repeated the practice for that job, not the counted rounds. We checked only once during a step."
+    },
+    "cmp:tableplus:trial.gn[DBeaver]": {
+      "h": "aee596e9ecf0",
+      "en": "DBeaver’s speed grade comes from our PostgreSQL test against DataGrip. The times next to TablePlus are from MySQL."
+    },
+    "cmp:tableplus:qa[0][0]": {
+      "h": "6f39956c5b15",
+      "en": "Is TablePlus free?"
+    },
+    "cmp:tableplus:qa[0][1]": {
+      "h": "7120f0ce90df",
+      "en": "**TablePlus has a free version that never expires, with limits.** You get two tabs, two windows and two advanced filters at a time. A one-time license for one computer costs $99."
+    },
+    "cmp:tableplus:qa[0][2]": {
+      "h": "b1d446f7f1e3",
+      "en": "What free TablePlus includes"
+    },
+    "cmp:tableplus:qa[1][0]": {
+      "h": "8eb150e279f2",
+      "en": "Is TablePlus a subscription?"
+    },
+    "cmp:tableplus:qa[1][1]": {
+      "h": "b822d372e292",
+      "en": "**No. You pay once, get a year of updates and keep the app.** You only pay again if you want newer versions. Teams can choose a yearly plan."
+    },
+    "cmp:tableplus:qa[1][2]": {
+      "h": "1beb51ac7727",
+      "en": "TablePlus prices"
+    },
+    "cmp:tableplus:qa[2][0]": {
+      "h": "7eb1e97bb049",
+      "en": "What is the best free TablePlus alternative for Mac?"
+    },
+    "cmp:tableplus:qa[2][1]": {
+      "h": "7063be34b4c8",
+      "en": "**Try Sequel Ace if you only use MySQL.** For several kinds of database, TablePro has the native feel and Beekeeper Studio has the longer track record. Pick DBeaver if you want the most depth."
+    },
+    "cmp:tableplus:qa[2][2]": {
+      "h": "a7489ebcacb0",
+      "en": "What TablePro includes for free"
+    },
+    "cmp:tableplus:qa[3][0]": {
+      "h": "03b276143446",
+      "en": "What is the best free TablePlus alternative for Windows?"
+    },
+    "cmp:tableplus:qa[3][1]": {
+      "h": "6baa4938346f",
+      "en": "**Choose DbGate or DBeaver, the two free alternatives here.** Both run on Windows. DbGate includes MongoDB and Redis for free. TablePro doesn’t have a finished Windows version yet."
+    },
+    "cmp:tableplus:qa[3][2]": {
+      "h": "64f8ae24630c",
+      "en": "DbGate’s supported databases"
+    },
+    "cmp:tableplus:qa[4][0]": {
+      "h": "8ef714fe1223",
+      "en": "Can I bring my TablePlus connections to DBeaver?"
+    },
+    "cmp:tableplus:qa[4][1]": {
+      "h": "79be9b4c5fe1",
+      "en": "**DBeaver’s import guide doesn’t list TablePlus.** You can import connection details from a CSV file."
+    },
+    "cmp:tableplus:qa[4][2]": {
+      "h": "988603f602f0",
+      "en": "Apps DBeaver can import from"
+    },
+    "cmp:tableplus:qa[5][0]": {
+      "h": "123982fcfb59",
+      "en": "Who should stay with TablePlus?"
+    },
+    "cmp:tableplus:qa[5][1]": {
+      "h": "d3bd15e67032",
+      "en": "**Stay if you’ve already paid and it suits you.** A one-time desktop license doesn’t run out. Stay, too, if you rely on its live boards. If it’s the iPhone app you’d miss, TablePro has a free one. And if two tabs are enough, the free version costs nothing for as long as you need it."
+    },
+    "cmp:tableplus:qa[5][2]": {
+      "h": "c8fb24b166c3",
+      "en": "TablePlus licenses"
+    },
+    "gr:alternatives/tableplus:TablePlus:Compatibility.s": {
+      "h": "82b2f67a1c1f",
+      "en": "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across."
+    },
+    "gr:alternatives/tableplus:TablePlus:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/tableplus:DbGate:User feedback.s": {
+      "h": "832c29386b4a",
+      "en": "We haven’t verified the 10 firsthand opinions needed to grade user feedback for DbGate."
+    },
+    "gr:alternatives/tableplus:DbGate:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    }
+  }
+}

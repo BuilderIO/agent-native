@@ -1,0 +1,502 @@
+{
+  "kind": "comparison",
+  "slug": "superhuman",
+  "units": {
+    "alt:superhuman:lead": {
+      "h": "284c73ca7bec",
+      "en": "Superhuman lets you split your inbox and work through it from the keyboard. **How much of that routine can you keep for free, on your computer or in the browser?**"
+    },
+    "alt:superhuman:overview": {
+      "h": "7d313d7c5019",
+      "en": "Thunderbird is the free desktop inbox, for Gmail and Microsoft 365 alike. Agent-Native Mail is the lighter web option for Gmail and still in alpha. If you rely on Superhuman’s read receipts or keyboard routine, check those first."
+    },
+    "alt:superhuman:orig.intro": {
+      "h": "e2fdaecd4ff0",
+      "en": "Superhuman is a premium mail app for Gmail and Microsoft 365 that’s designed to be driven from the keyboard."
+    },
+    "alt:superhuman:orig.rev.intro": {
+      "h": "7e34b0250314",
+      "en": "**Superhuman is built for people who want to clear their mail from the keyboard, and its price is what drives some of them away.**"
+    },
+    "alt:superhuman:orig.rev.good[0]": {
+      "h": "27fd5a408b65",
+      "en": "**You rarely need the mouse.** Almost everything has a key. One person says doing “absolutely everything” that way makes a huge difference."
+    },
+    "alt:superhuman:orig.rev.good[1]": {
+      "h": "aa2d5fdf6082",
+      "en": "**You can deal with mail in batches.** Split it into groups, and send a message away until the day you need it."
+    },
+    "alt:superhuman:orig.rev.good[2]": {
+      "h": "fc95f169d548",
+      "en": "**It works with Microsoft 365 too.** You can use Superhuman with a work account on Microsoft 365 as well as with Gmail."
+    },
+    "alt:superhuman:orig.rev.bad[0]": {
+      "h": "1dd6527703c1",
+      "en": "**It’s a lot to pay for email.** Starter is $30 a month, or $25 if you pay yearly, and there’s no free plan. Business adds automatic drafts and answers about your mail for $40 per person per month, or $33 per month billed yearly."
+    },
+    "alt:superhuman:orig.rev.bad[1]": {
+      "h": "8701725bc8b0",
+      "en": "**You still need a mailbox.** Superhuman connects to Gmail or Microsoft 365. If you pay for your mailbox, that bill continues."
+    },
+    "alt:superhuman:orig.rev.q[0].text": {
+      "h": "646e61858812",
+      "en": "The ability to do absolutely everything from the keyboard and being so responsive really makes a huge difference."
+    },
+    "alt:superhuman:orig.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "en": "Hacker News, 2020"
+    },
+    "alt:superhuman:orig.rev.q[1].text": {
+      "h": "172fb59e3597",
+      "en": "At the end I dropped it because of the price."
+    },
+    "alt:superhuman:orig.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "en": "Hacker News, 2021"
+    },
+    "alt:superhuman:orig.rev.qa[0].q": {
+      "h": "fe5191f3541f",
+      "en": "Can you rely on Superhuman without a connection?"
+    },
+    "alt:superhuman:orig.rev.qa[0].a": {
+      "h": "8cc857008fb5",
+      "en": "**On paper, yes.** Offline support is listed on every plan, Starter included. We haven’t tried it, so test it before a long flight."
+    },
+    "alt:superhuman:orig.rev.qa[0].sources[0]": {
+      "h": "c3f1f667bef6",
+      "en": "Superhuman’s plans"
+    },
+    "alt:superhuman:orig.rev.qa[1].q": {
+      "h": "9b1caf4a8f80",
+      "en": "How much calendar do you get in Superhuman?"
+    },
+    "alt:superhuman:orig.rev.qa[1].a": {
+      "h": "30ec780f7c9c",
+      "en": "**The basics, right beside your mail.** You can see your day or week, create events and share booking links, and the events stay in your Google or Microsoft calendar."
+    },
+    "alt:superhuman:orig.rev.qa[1].sources[0]": {
+      "h": "c3f1f667bef6",
+      "en": "Superhuman’s plans"
+    },
+    "alt:superhuman:orig.rev.qa[1].sources[1]": {
+      "h": "a60452741c15",
+      "en": "Superhuman’s website"
+    },
+    "alt:superhuman:app:thunderbird.intro": {
+      "h": "821ad22265c9",
+      "en": "Thunderbird is a free desktop mail app from Mozilla that works with Gmail, lets you set up Microsoft 365 accounts and keeps copies of your mail on your computer."
+    },
+    "alt:superhuman:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "en": "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right"
+    },
+    "alt:superhuman:app:thunderbird.slides[1].alt": {
+      "h": "6a76a8f6b778",
+      "en": "Thunderbird’s Filter Rules window, set to move messages about orders to a folder and tag them"
+    },
+    "alt:superhuman:app:thunderbird.rev.intro": {
+      "h": "3592e2069060",
+      "en": "**Thunderbird can recreate Superhuman’s splits with filters and saved searches, but not its keyboard-first routine.**"
+    },
+    "alt:superhuman:app:thunderbird.rev.good[0]": {
+      "h": "7b287587ee2a",
+      "en": "**No monthly bill for the app.** It is open source and free, for Gmail and Microsoft 365 accounts alike. Your mailbox bill, if you have one, stays whatever it is now."
+    },
+    "alt:superhuman:app:thunderbird.rev.good[1]": {
+      "h": "5b71e71fa317",
+      "en": "**Several accounts in one list.** Unified Folders brings accounts together, and saved search folders split the mail back into groups such as one sender or one project."
+    },
+    "alt:superhuman:app:thunderbird.rev.good[2]": {
+      "h": "db14f1077d6b",
+      "en": "**It works without a connection.** Thunderbird keeps copies of your mail on the computer and can start offline, and messages you write meanwhile wait to be sent."
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[0]": {
+      "h": "64e5d1179756",
+      "en": "**It is not built around the keyboard.** Shortcuts exist, including a button for its filter bar, but clearing mail without the mouse is not the routine Thunderbird is organized around."
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[1]": {
+      "h": "630932afc2f6",
+      "en": "**Sending later is not a clock.** Its Send Later button saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app."
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[2]": {
+      "h": "89e475ee70af",
+      "en": "**Check a work account before you rely on it.** Setup can find Microsoft Exchange and Office 365 servers, and your employer may still need to allow another mail app."
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].q": {
+      "h": "a9591a1709d5",
+      "en": "Can Thunderbird replace Superhuman’s read receipts?"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].a": {
+      "h": "7188a8526b6e",
+      "en": "**No.** It can ask for a return receipt, but only the other person’s mail app decides whether to send one back. That is not automatic open tracking, and a receipt can be blocked or arrive late."
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "1258b6cbfa51",
+      "en": "Thunderbird’s read receipt settings"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].q": {
+      "h": "59a5612d5fb3",
+      "en": "How close can Thunderbird get to Superhuman’s routine?"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].a": {
+      "h": "0bc07fff45ad",
+      "en": "**Close on sorting, further off on speed.** Filters that run as mail arrives, tags and saved search folders can split your inbox into groups such as one sender or one project. Shortcuts exist, but clearing mail without the mouse isn’t what it’s organized around, and Send Later holds a message without letting you pick a time."
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "79cbfeeb41e4",
+      "en": "Thunderbird’s send strings"
+    },
+    "alt:superhuman:app:mail.intro": {
+      "h": "84a84f636df6",
+      "en": "We make Agent-Native Mail, a free inbox for Gmail. It’s still in alpha."
+    },
+    "alt:superhuman:app:mail.slides[0].alt": {
+      "h": "daa98b2d53f5",
+      "en": "Agent-Native Mail’s inbox, with messages sorted into High, Medium and Low, below tabs for All, Important, Other and Studio"
+    },
+    "alt:superhuman:app:mail.slides[0].caption": {
+      "h": "614b529a73ab",
+      "en": "Shown with our Priority Inbox mod."
+    },
+    "alt:superhuman:app:mail.slides[1].alt": {
+      "h": "5ef1fd45a529",
+      "en": "A reply in Agent-Native Mail with the Unanswered questions mod listing what the reply hasn’t covered"
+    },
+    "alt:superhuman:app:mail.slides[1].caption": {
+      "h": "2c4be0a54110",
+      "en": "Shown with our Unanswered questions mod."
+    },
+    "alt:superhuman:app:mail.rev.intro": {
+      "h": "47894e720982",
+      "en": "**This page covers the newer Agent-Native Mail web app, separate from the older open-source version; treat it as an early alpha to try, not yet a full Superhuman replacement.**"
+    },
+    "alt:superhuman:app:mail.rev.good[0]": {
+      "h": "87e25ea5e175",
+      "en": "**You can try it beside Superhuman.** Both work with Gmail accounts, so you don’t have to choose on day one."
+    },
+    "alt:superhuman:app:mail.rev.good[1]": {
+      "h": "db626e75effa",
+      "en": "**You can work from the keyboard.** Move through conversations with the keyboard and see the thread as you reply."
+    },
+    "alt:superhuman:app:mail.rev.bad[0]": {
+      "h": "cdd4ad276545",
+      "en": "**Check where your work mail lives.** Agent-Native Mail connects only to Gmail. If you use Microsoft 365, keep Superhuman."
+    },
+    "alt:superhuman:app:mail.rev.bad[1]": {
+      "h": "bd494a12f4db",
+      "en": "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed."
+    },
+    "alt:superhuman:app:mail.rev.qa[0].q": {
+      "h": "cadf76dfde00",
+      "en": "What will you have to rebuild from Superhuman?"
+    },
+    "alt:superhuman:app:mail.rev.qa[0].a": {
+      "h": "a5997610707c",
+      "en": "**Possibly your reminders and snippets.** We haven’t confirmed that they transfer. Save the snippets you use most in a document, and let your reminders finish in Superhuman before you cancel."
+    },
+    "alt:superhuman:app:mail.rev.qa[0].sources[0]": {
+      "h": "a60452741c15",
+      "en": "Superhuman’s website"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].q": {
+      "h": "d569ae34160a",
+      "en": "Can you cut off its access to your Gmail later?"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].a": {
+      "h": "ecbfb1f87361",
+      "en": "**Yes, but that alone doesn’t erase anything.** Open your Google Account, find it in the list of linked apps and choose Remove access, which stops it reading your mail. Anything it has already stored stays until you ask for it to be deleted, and the privacy policy says how."
+    },
+    "alt:superhuman:app:mail.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "en": "Google’s help page"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].sources[1]": {
+      "h": "59ff769a3501",
+      "en": "Agent-Native’s privacy policy"
+    },
+    "alt:superhuman:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "en": "Visit Thunderbird"
+    },
+    "alt:superhuman:cred[0].text": {
+      "h": "25c23df5bcad",
+      "en": "Agent-Native Mail pictures: shown with our Priority Inbox and Unanswered questions mods."
+    },
+    "orig:superhuman:plans": {
+      "h": "67c6243162de",
+      "en": "Superhuman Mail has no free plan. Starter costs $30 per person a month, or $25 a month billed yearly. Business costs $40, or $33 a month billed yearly, and adds automatic drafts and questions about your mail. US prices, checked December 2026."
+    },
+    "orig:superhuman:guideLink": {
+      "h": "0328d2c06969",
+      "en": "See free Superhuman alternatives"
+    },
+    "orig:superhuman:ifLink": {
+      "h": "3f5d8ef625c5",
+      "en": "See Superhuman on its site"
+    },
+    "orig:superhuman:ch[0].fit": {
+      "h": "8c4d212958f7",
+      "en": "for an inbox built around AI"
+    },
+    "orig:superhuman:ch[1].fit": {
+      "h": "4cd3b22c46fe",
+      "en": "for a fast Gmail app made for the Mac"
+    },
+    "cmp:superhuman:takeaway": {
+      "h": "6dabae77975e",
+      "en": "**Try Thunderbird first if you want a free desktop inbox.** Keep Superhuman if you rely on its keyboard routine or read receipts. **Try Agent-Native Mail alongside Thunderbird or Superhuman if you use Gmail and want a free web inbox.**"
+    },
+    "cmp:superhuman:method": {
+      "h": "577fe5f19335",
+      "en": "Superhuman’s answers come from its plans and help pages and its community forum, and we haven’t used it. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. Each app’s user feedback sources are listed with its reports. A user feedback grade needs 10 reports. Compatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open. We left searching mail and attaching files out of the feature table, because we couldn’t check them in Superhuman."
+    },
+    "cmp:superhuman:row:accounts.note": {
+      "h": "0e247720e8b3",
+      "en": "Thunderbird’s Unified Folders mode brings accounts together in one list. Agent-Native Mail joins several Gmail accounts in one inbox. Superhuman takes several accounts, but in November 2025 its head of community wrote that it had no plans for a unified inbox."
+    },
+    "cmp:superhuman:row:split.note": {
+      "h": "b1189f6c0d58",
+      "en": "Agent-Native Mail has an Add Split button for making your own tabs. Thunderbird has no automatic groups. Its saved search folders and tags split mail into groups you set up."
+    },
+    "cmp:superhuman:row:keyboard.note": {
+      "h": "2b93e84fe90f",
+      "en": "Agent-Native Mail’s listing says you can work through your inbox from the keyboard. Thunderbird has shortcuts, including a button for its filter bar, but it is not built around clearing mail from the keyboard alone."
+    },
+    "cmp:superhuman:row:snooze.note": {
+      "h": "061e96ec6ff6",
+      "en": "Agent-Native Mail snoozes a message until a time you pick. No snooze for a message was found in Thunderbird. You can archive it or leave it unread."
+    },
+    "cmp:superhuman:row:send-later.note": {
+      "h": "d8a388072f77",
+      "en": "Agent-Native Mail sends later at a time you pick. Thunderbird’s Send Later saves a message to send later instead of sending it now. No pick-a-time option was found in the built-in app."
+    },
+    "cmp:superhuman:row:reminders.note": {
+      "h": "ff09c291376b",
+      "en": "We found no remind-me-if-nobody-replies option in Agent-Native Mail. No remind-me-if-nobody-replies option was found in Thunderbird. Its reminders are for calendar events and for a forgotten attachment while you write."
+    },
+    "cmp:superhuman:row:auto-archive.note": {
+      "h": "eff7fbe248e8",
+      "en": "Agent-Native Mail files mail automatically with rules you describe in plain words, including archiving. Thunderbird’s filters can file new mail into folders as it arrives."
+    },
+    "cmp:superhuman:row:offline.note": {
+      "h": "a7a45087d3d6",
+      "en": "Agent-Native Mail needs a connection. We found no offline mode in it. Thunderbird can start offline and keeps copies of your mail on the computer."
+    },
+    "cmp:superhuman:row:snippets.note": {
+      "h": "2c81428c9b84",
+      "en": "Agent-Native Mail has snippets you can drop into any reply. Thunderbird can save a message as a template and reply with that template. That reuses a whole message, not a snippet dropped into any reply."
+    },
+    "cmp:superhuman:row:block.note": {
+      "h": "d1c367153eb5",
+      "en": "Agent-Native Mail shows an unsubscribe button for mailing lists. We found no way to block a sender in it. Thunderbird shows an Unsubscribe button for mailing lists. Blocking a sender means making a filter rule of your own."
+    },
+    "cmp:superhuman:row:summaries.note": {
+      "h": "40647820c090",
+      "en": "Agent-Native Mail summarizes a conversation when you ask. No built-in written summaries were found in Thunderbird. Its Message Summary pane only lists the messages you selected."
+    },
+    "cmp:superhuman:row:ask.note": {
+      "h": "7ce8991b9d63",
+      "en": "Superhuman needs its Business plan. Agent-Native Mail lets you ask its agent questions about your mail. No built-in way to ask questions about your mail was found in Thunderbird."
+    },
+    "cmp:superhuman:row:auto-drafts.note": {
+      "h": "7e43d55deaff",
+      "en": "Superhuman needs its Business plan. Agent-Native Mail drafts replies when you ask its agent. We found no drafts waiting before you open a message. No built-in replies drafted before you ask were found in Thunderbird."
+    },
+    "cmp:superhuman:row:opens.note": {
+      "h": "0ed05ab655b4",
+      "en": "Agent-Native Mail can track opens and clicks on mail you send when you turn tracking on, off by default. Thunderbird can ask for a return receipt on every message, but that depends on the other person’s mail app sending one back."
+    },
+    "cmp:superhuman:row:share.note": {
+      "h": "9c36a83e6bd3",
+      "en": "Agent-Native Mail can copy a link to a conversation. We found no commenting on it. Thunderbird can copy a link to a message, but it opens in a mail app, not on a web page, and nobody can comment on it."
+    },
+    "cmp:superhuman:row:gmail.note": {
+      "h": "78e7cd649e9a",
+      "en": "Our Mail page says you can keep using your Gmail account. Thunderbird connects to a Gmail account and shows its “All Mail” folder."
+    },
+    "cmp:superhuman:row:m365.note": {
+      "h": "7f61741686d3",
+      "en": "Superhuman works with Gmail and Microsoft 365. The Agent-Native Mail version live on December 23, 2026, connects only to Gmail. You can set up a Microsoft 365 account in Thunderbird. We haven’t confirmed that sending works, so check that before you rely on it for work."
+    },
+    "cmp:superhuman:row:phone.note": {
+      "h": "dad18b11c980",
+      "en": "Thunderbird has an Android app, but its iPhone app is still being built. Superhuman has iPhone and Android apps. Agent-Native Mail has no phone app of its own."
+    },
+    "cmp:superhuman:row:desktop.note": {
+      "h": "1353227579f4",
+      "en": "Superhuman has desktop apps for Mac and Windows. Agent-Native Mail opens inside the Agent-Native desktop app instead of having one to itself. Thunderbird is a desktop app for Windows, Mac and Linux."
+    },
+    "cmp:superhuman:fb[0].love": {
+      "h": "2c20957ad3dc",
+      "en": "**Speed and shortcuts.** One person says doing “absolutely everything” from the keyboard, in an app that responds so fast, makes a huge difference."
+    },
+    "cmp:superhuman:fb[0].miss": {
+      "h": "0f3f8d429b6d",
+      "en": "**A price that’s easier to justify.** One person stopped using it because of what it cost."
+    },
+    "cmp:superhuman:fb[0].q[0].text": {
+      "h": "646e61858812",
+      "en": "The ability to do absolutely everything from the keyboard and being so responsive really makes a huge difference."
+    },
+    "cmp:superhuman:fb[0].q[0].source": {
+      "h": "33361c4b5831",
+      "en": "Hacker News, 2020"
+    },
+    "cmp:superhuman:fb[0].q[1].text": {
+      "h": "172fb59e3597",
+      "en": "At the end I dropped it because of the price."
+    },
+    "cmp:superhuman:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "en": "Hacker News, 2021"
+    },
+    "cmp:superhuman:qa[0][0]": {
+      "h": "84d452a540b7",
+      "en": "Does Agent-Native Mail work with Outlook?"
+    },
+    "cmp:superhuman:qa[0][1]": {
+      "h": "d13699ce59cd",
+      "en": "**Agent-Native Mail doesn’t.** The version live on December 23, 2026, connects only to Gmail. Superhuman works with Gmail and Microsoft 365."
+    },
+    "cmp:superhuman:qa[0][2]": {
+      "h": "45887a1455a6",
+      "en": "Accounts Superhuman supports"
+    },
+    "cmp:superhuman:qa[1][0]": {
+      "h": "a3ac1dba6d5c",
+      "en": "Will my Superhuman splits come with me?"
+    },
+    "cmp:superhuman:qa[1][1]": {
+      "h": "26a9aeb93e11",
+      "en": "**Don’t count on it.** We haven’t confirmed that your splits can come across, so check whether you can recreate the ones you rely on."
+    },
+    "cmp:superhuman:qa[1][2]": {
+      "h": "93e599cd1fc2",
+      "en": "Try Agent-Native Mail"
+    },
+    "cmp:superhuman:qa[2][0]": {
+      "h": "bfe278910fb0",
+      "en": "What can Agent-Native Mail do with my mail?"
+    },
+    "cmp:superhuman:qa[2][1]": {
+      "h": "e72fc09633b2",
+      "en": "**Our privacy policy says our Mail app can read your messages and attachments, send mail you write, and change labels and Gmail settings, with your permission.** It doesn’t say which version it means. It says that information isn’t sold, used for ads or used to train general AI models."
+    },
+    "cmp:superhuman:qa[2][2]": {
+      "h": "3b497187f026",
+      "en": "How Agent-Native handles Google data"
+    },
+    "cmp:superhuman:qa[3][0]": {
+      "h": "d7bb95013f41",
+      "en": "Can I use more than one while I decide?"
+    },
+    "cmp:superhuman:qa[3][1]": {
+      "h": "5c307f636cf8",
+      "en": "**All three work with Gmail.** You can keep Superhuman while you decide whether Thunderbird or Agent-Native Mail suits you."
+    },
+    "cmp:superhuman:qa[3][2]": {
+      "h": "c3f1f667bef6",
+      "en": "Superhuman’s plans"
+    },
+    "cmp:superhuman:qa[4][0]": {
+      "h": "2f49dcf829f0",
+      "en": "Should I keep Superhuman for read receipts?"
+    },
+    "cmp:superhuman:qa[4][1]": {
+      "h": "8c5163393738",
+      "en": "**Yes, if you depend on them.** Agent-Native Mail has a setting for tracking opens. It’s off by default, and we haven’t tried it. Treat any read receipt as a hint, because the person you wrote to can block the tracking behind it."
+    },
+    "cmp:superhuman:qa[4][2]": {
+      "h": "7f83424b52ad",
+      "en": "How Superhuman’s read statuses work"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "en": "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "en": "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "en": "No public record"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Features.s": {
+      "h": "417492ac68fd",
+      "en": "We couldn’t verify 14 of the 19 features we checked for Agent-Native Mail."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "en": "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Performance.s": {
+      "h": "572649663593",
+      "en": "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
+      "h": "66cf4d9d547e",
+      "en": "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    },
+    "gr:alternatives/superhuman:Superhuman:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "en": "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across."
+    },
+    "gr:alternatives/superhuman:Superhuman:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/superhuman:Superhuman:Development.s": {
+      "h": "9a0fc1a73be1",
+      "en": "We found dated Mail updates in April and July 2026, but couldn’t verify a full year of desktop releases."
+    },
+    "gr:alternatives/superhuman:Superhuman:Development.st": {
+      "h": "5f1009f86533",
+      "en": "No public record"
+    },
+    "gr:alternatives/superhuman:Superhuman:Performance.s": {
+      "h": "572649663593",
+      "en": "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing."
+    },
+    "gr:alternatives/superhuman:Superhuman:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/superhuman:Thunderbird:Performance.s": {
+      "h": "54491238d82d",
+      "en": "We haven’t timed Thunderbird against Superhuman, because we don’t have a paid Superhuman account for testing."
+    },
+    "gr:alternatives/superhuman:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:alternatives/superhuman:Thunderbird:User feedback.s": {
+      "h": "91f8ff25b070",
+      "en": "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird."
+    },
+    "gr:alternatives/superhuman:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "en": "Too few reports"
+    }
+  }
+}

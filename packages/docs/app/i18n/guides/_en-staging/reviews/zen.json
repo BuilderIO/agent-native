@@ -1,0 +1,538 @@
+{
+  "kind": "review",
+  "id": "zen",
+  "units": {
+    "rev:zen:title": {
+      "h": "0cc7fab56329",
+      "en": "Zen review 2027: Is it the new Arc?"
+    },
+    "rev:zen:desc": {
+      "h": "9491b69dd003",
+      "en": "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs and protected video won’t play in the Mac and Windows release we reviewed."
+    },
+    "rev:zen:edition": {
+      "h": "a144b89d4754",
+      "en": "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test"
+    },
+    "rev:zen:intro": {
+      "h": "322ce3f27e3a",
+      "en": "Zen gives former Arc users a familiar sidebar for their projects, but moving all your tabs takes an extra step."
+    },
+    "rev:zen:v.intro": {
+      "h": "a20eabbd308c",
+      "en": "**Zen is a good choice if you organized your day around Arc’s spaces.** Its release notes and code describe how to bring over folders and pinned tabs. We couldn’t try the import ourselves. Save your unpinned links separately and look for Firefox versions of your Chrome extensions."
+    },
+    "rev:zen:v.good[0]": {
+      "h": "e99f996d961e",
+      "en": "**Every project can have its own space.** Zen says you can keep the tabs, pins and folders for each project together. Give each space its own container to keep work and personal sign-ins separate."
+    },
+    "rev:zen:v.good[1]": {
+      "h": "39362592f961",
+      "en": "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click. In a pinned tab, links to other sites do it without the shortcut."
+    },
+    "rev:zen:v.good[2]": {
+      "h": "454696fa27ad",
+      "en": "**You can compare pages in one window.** Zen’s split view fits up to four pages. For reading two drafts side by side, start with two."
+    },
+    "rev:zen:v.good[3]": {
+      "h": "4f2f14f5dd87",
+      "en": "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no."
+    },
+    "rev:zen:v.bad[0]": {
+      "h": "8edfd7784a2f",
+      "en": "**Plan on another browser for streaming.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed."
+    },
+    "rev:zen:v.bad[1]": {
+      "h": "5be408a9d911",
+      "en": "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all."
+    },
+    "rev:zen:v.bad[2]": {
+      "h": "aa85458d472d",
+      "en": "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account."
+    },
+    "rev:zen:v.bad[3]": {
+      "h": "5198e69543b1",
+      "en": "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong. Try Zen with a normal day’s tabs before you commit."
+    },
+    "rev:zen:choice": {
+      "h": "dcfd15cb73ba",
+      "en": "A free, open-source browser that works like Arc"
+    },
+    "rev:zen:reason": {
+      "h": "2f998d568422",
+      "en": "Zen puts each project’s tabs in its own space and lets you keep work and personal sign-ins apart."
+    },
+    "rev:zen:headline": {
+      "h": "b346db9df19a",
+      "en": "Can I organize tabs the way I did in Arc?"
+    },
+    "rev:zen:body": {
+      "h": "8b0a86f97dbd",
+      "en": "**Each project can have its own space.** Zen puts tabs down the side, with folders for the pages you pin. You can keep a work project separate from your weekend plans without opening another window."
+    },
+    "rev:zen:result": {
+      "h": "523f6968f279",
+      "en": "Zen’s import keeps pinned tabs, according to its release notes. For the rest, save the list of links from Arc’s signed-out screen."
+    },
+    "rev:zen:snag": {
+      "h": "2a52955c2dfe",
+      "en": "There’s no row of tabs along the top, and no setting to bring it back."
+    },
+    "rev:zen:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:zen:tradeoff": {
+      "h": "fb6ffdb132fb",
+      "en": "Zen covers spaces, folders, split view and link previews. You’ll need Firefox add-ons in place of Chrome extensions, and Zen says protected video won’t play in the Mac and Windows release we reviewed."
+    },
+    "rev:zen:takeaway": {
+      "h": "a60bfe6e17f6",
+      "en": "**Try Zen if you want your Arc sidebar back.** Start with one project and check the sites and sign-ins you need for it.\n\nKeep a second browser if you watch protected video on Mac or Windows or need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead."
+    },
+    "rev:zen:feedback": {
+      "h": "a34696b769fd",
+      "en": "Zen’s feature grade compares it with Arc. The Chrome guide uses a different checklist."
+    },
+    "rev:zen:perf": {
+      "h": "0392e07bbe1e",
+      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+    },
+    "rev:zen:method[0][0]": {
+      "h": "da6c92f1be96",
+      "en": "Arc stopped working on Mac and Windows on December 22, 2026, according to "
+    },
+    "rev:zen:method[0][1]": {
+      "h": "da64c2dcf342",
+      "en": "The Browser Company"
+    },
+    "rev:zen:method[0][2]": {
+      "h": "dda8cfb59c02",
+      "en": ". Zen’s "
+    },
+    "rev:zen:method[0][3]": {
+      "h": "5a1ccd682e33",
+      "en": "import code"
+    },
+    "rev:zen:method[0][4]": {
+      "h": "5c41fcb2ac3e",
+      "en": " shows which tabs it skips."
+    },
+    "rev:zen:method[1][0]": {
+      "h": "c5e03f644a42",
+      "en": "Last updated December 2026. This review covers Zen 1.27.1b for Mac. We used Zen’s documentation and release notes for sign-ins and streaming. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup."
+    },
+    "rev:zen:compat.heading": {
+      "h": "f59913f62bbb",
+      "en": "Bringing your things from Arc or Chrome"
+    },
+    "rev:zen:compat.body": {
+      "h": "5971299b1593",
+      "en": "**Keep Arc installed until you’ve checked your spaces and sign-ins in Zen.**"
+    },
+    "rev:zen:compat.evidence": {
+      "h": "61f1cb5a313e",
+      "en": "Zen’s release notes"
+    },
+    "rev:zen:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "en": "What you bring"
+    },
+    "rev:zen:compat.table.takeaway": {
+      "h": "a394949b7dcb",
+      "en": "Zen’s import covers pinned tabs, so save your unpinned links separately."
+    },
+    "rev:zen:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "en": "Result"
+    },
+    "rev:zen:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "en": "What to expect"
+    },
+    "rev:zen:compat.table.row[0].c[0]": {
+      "h": "6b2779a9c75a",
+      "en": "Documented, not tried here"
+    },
+    "rev:zen:compat.table.row[0].c[1]": {
+      "h": "46d6254e076c",
+      "en": "Zen’s release notes and code describe this import. Choose “All profiles” if you used more than one. We couldn’t try the import ourselves."
+    },
+    "rev:zen:compat.table.row[1].c[0]": {
+      "h": "015492db8f77",
+      "en": "Skipped by the import"
+    },
+    "rev:zen:compat.table.row[1].c[1]": {
+      "h": "679e3f0a382c",
+      "en": "Save the list of links from Arc’s signed-out screen too, and check you can sign in to the sites you need."
+    },
+    "rev:zen:compat.table.row[2].c[0]": {
+      "h": "6b2779a9c75a",
+      "en": "Documented, not tried here"
+    },
+    "rev:zen:compat.table.row[2].c[1]": {
+      "h": "26b8889c4913",
+      "en": "Zen says it imports bookmarks and history from Chrome. Chrome extensions don’t carry over, so look for Firefox versions."
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
+      "h": "7088b6df6c07",
+      "en": "Can it keep work and home apart?"
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
+      "h": "4376f34a5c8f",
+      "en": "**You can sign in to the same site twice in one window.** Give your work and personal spaces separate containers. That way you can open your work inbox in one space and your personal inbox in the other."
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[1].t[0]": {
+      "h": "d868314d0e16",
+      "en": "Zen says the containers still share your history and extensions. If work has to stay completely separate, use another browser for it."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.heading": {
+      "h": "dab2f3a86138",
+      "en": "Can I see two pages at once?"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[0].t[0]": {
+      "h": "a6ae96faf3a3",
+      "en": "**Split view is most useful for comparing two pages.** Put two drafts side by side and their tabs share one row in the sidebar."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
+      "h": "a5115b13e8f0",
+      "en": "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
+      "h": "7f9fdf55349f",
+      "en": "1.27b"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
+      "h": "62a6dc6a8656",
+      "en": "Zen’s guide says you can have up to four pages in one window. On a laptop, that leaves little room for each one."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
+      "h": "0ab9772f2aab",
+      "en": "NASA/Apollo 17 crew"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "23a3bd8b5611",
+      "en": "NASA/Bill Anders"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
+      "h": "8a02cbb790af",
+      "en": " · Source: "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
+      "h": "619c53b816ea",
+      "en": "Zen’s guide to split view"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
+    },
+    "rev:zen:story:links-in-the-right-space.heading": {
+      "h": "73d308c17a03",
+      "en": "Can links open in the right space?"
+    },
+    "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
+      "h": "5973355a69fa",
+      "en": "**Zen’s release notes describe a way to keep work links with your work tabs.** If you used Air Traffic Control in Arc, it’s much the same idea."
+    },
+    "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
+      "h": "e69f20ec70fe",
+      "en": "Zen’s routing panel, where a link that contains a chosen address opens in a space called Studio"
+    },
+    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
+      "h": "1a57ab5c6428",
+      "en": "1.28b"
+    },
+    "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
+      "h": "694799aa1e13",
+      "en": "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b. We didn’t check this in 1.27.1b."
+    },
+    "rev:zen:story:links-in-the-right-space.credit[0]": {
+      "h": "c707ee4ecc24",
+      "en": "Source: "
+    },
+    "rev:zen:story:links-in-the-right-space.credit[1]": {
+      "h": "61f1cb5a313e",
+      "en": "Zen’s release notes"
+    },
+    "rev:zen:story:links-in-the-right-space.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.heading": {
+      "h": "6997159c5a9e",
+      "en": "Can I peek at a link without leaving the page?"
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[0].t[0]": {
+      "h": "9fbc14b39324",
+      "en": "**Glance is handy when you want to check a reference without losing your place.** The link opens in a panel over the article. Close the panel and you’re back where you were."
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[1].t[0]": {
+      "h": "5e7b229c7a4b",
+      "en": "In an ordinary tab, you have to hold Shift while you click. From a pinned tab, links to other sites open this way by themselves."
+    },
+    "rev:zen:story:can-it-play-netflix.heading": {
+      "h": "6a4166be7a9f",
+      "en": "Can it play Netflix?"
+    },
+    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
+      "h": "9f3c94b4fb76",
+      "en": "**Keep a second browser for Netflix on Mac or Windows.** Zen’s FAQ says the release we reviewed can’t play protected video from Netflix or Prime Video. Its release notes describe a fix in the preview version. We didn’t try it."
+    },
+    "rev:zen:qa[0][0]": {
+      "h": "795aa8d4bf97",
+      "en": "How do I recover tabs I didn’t pin in Arc?"
+    },
+    "rev:zen:qa[0][1]": {
+      "h": "c02ca40f4a9b",
+      "en": "Open Arc and export the list of links from the signed-out screen. Keep the list while you check your new spaces. It leaves out passwords, so check you can sign in to the sites you need too."
+    },
+    "rev:zen:qa[0][2]": {
+      "h": "cd8666522215",
+      "en": "The Browser Company’s notice"
+    },
+    "rev:zen:qa[1][0]": {
+      "h": "b4d5e6fff026",
+      "en": "Coming from Chrome instead?"
+    },
+    "rev:zen:qa[1][1]": {
+      "h": "855969095668",
+      "en": "Zen’s release notes say it imports Chrome bookmarks and history. If you rely on Google to sync open tabs, check how you’ll share them with your phone before switching."
+    },
+    "rev:zen:qa[1][2]": {
+      "h": "0d57c3ca823d",
+      "en": "Best Google Chrome alternatives"
+    },
+    "rev:zen:qa[2][0]": {
+      "h": "21257b8d52fd",
+      "en": "Does Zen get Firefox’s security updates?"
+    },
+    "rev:zen:qa[2][1]": {
+      "h": "a36c4fbb25da",
+      "en": "Yes. Zen’s release notes list the security fixes it takes from Firefox. Keep Zen up to date to get those fixes."
+    },
+    "rev:zen:qa[2][2]": {
+      "h": "61f1cb5a313e",
+      "en": "Zen’s release notes"
+    },
+    "rev:zen:qa[3][0]": {
+      "h": "6dae736d8951",
+      "en": "Can I use my Chrome extensions?"
+    },
+    "rev:zen:qa[3][1]": {
+      "h": "31e07df02e0c",
+      "en": "No. Zen uses Firefox add-ons. Check your password manager and any extension you need for work before you switch."
+    },
+    "rev:zen:qa[3][2]": {
+      "h": "f93ac185fd14",
+      "en": "Zen’s FAQ"
+    },
+    "rev:zen:qa[4][0]": {
+      "h": "a2715db94775",
+      "en": "Does it sync?"
+    },
+    "rev:zen:qa[4][1]": {
+      "h": "d89d4aa21b31",
+      "en": "Zen’s FAQ says you can use a Mozilla account to share bookmarks, passwords and history with Firefox on your phone. Zen’s release notes also describe an option to sync spaces and folders between computers."
+    },
+    "rev:zen:qa[4][2]": {
+      "h": "f93ac185fd14",
+      "en": "Zen’s FAQ"
+    },
+    "rev:zen:rep:fb[0].love": {
+      "h": "166f29574c6a",
+      "en": "**The way it organizes a day.**"
+    },
+    "rev:zen:rep:fb[0].miss": {
+      "h": "e8604d542931",
+      "en": "**Speed, and memory to spare.** One person says Zen sometimes eats up all their memory. Another found it too slow and went back to their old browser."
+    },
+    "rev:zen:rep:fb[0].q[0].text": {
+      "h": "f215e80968e7",
+      "en": "it was almost feature complete for what I needed and haven't looked back."
+    },
+    "rev:zen:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:zen:rep:fb[0].q[1].text": {
+      "h": "29bea4c8bc1c",
+      "en": "my favorite browser experience by far"
+    },
+    "rev:zen:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:zen:rep:fb[0].q[2].text": {
+      "h": "9dec1045ba05",
+      "en": "I really want to like zen but every so often it eats all my RAM."
+    },
+    "rev:zen:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:zen:rep:fb[1].love": {
+      "h": "bd22666ddc63",
+      "en": "**The way it thought about tabs.**"
+    },
+    "rev:zen:rep:fb[1].miss": {
+      "h": "381f383c96dc",
+      "en": "**One person dislikes tabs disappearing during long projects.**"
+    },
+    "rev:zen:rep:fb[1].q[0].text": {
+      "h": "99b2dfb87a4a",
+      "en": "it was a revelation when I first discovered it."
+    },
+    "rev:zen:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:zen:rep:fb[1].q[1].text": {
+      "h": "e323376c7b4e",
+      "en": "missed it's tab management features so much"
+    },
+    "rev:zen:rep:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "rev:zen:rep:fb[1].q[2].text": {
+      "h": "1017d716fb9c",
+      "en": "I have too many long running projects"
+    },
+    "rev:zen:rep:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "en": "Hacker News, 2023"
+    },
+    "rev:zen:note:your-arc-spaces-imported": {
+      "h": "1f61529c8f11",
+      "en": "Zen documents the import. Arc was not installed here to try it."
+    },
+    "rev:zen:note:a-space-for-each-project": {
+      "h": "58ad0f324c31",
+      "en": "Each Zen space has its own tabs, pins and folders."
+    },
+    "rev:zen:note:different-sign-ins-side-by-side": {
+      "h": "f0100b4f7e57",
+      "en": "Choose a different container for each Zen space."
+    },
+    "rev:zen:note:folders-for-tabs": {
+      "h": "13bcf3effb95",
+      "en": "Zen keeps folders in the sidebar."
+    },
+    "rev:zen:note:old-tabs-cleared-away": {
+      "h": "aaac4dfabb6d",
+      "en": "Zen needs the Archive idle tabs mod for this."
+    },
+    "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
+      "h": "df0584cf738a",
+      "en": "Zen calls this Glance."
+    },
+    "rev:zen:note:links-that-open-in-the-right-space": {
+      "h": "b07c037ed836",
+      "en": "Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control."
+    },
+    "rev:zen:note:change-how-a-site-looks": {
+      "h": "858a8781abd2",
+      "en": "Zen also calls this Boosts."
+    },
+    "rev:zen:note:netflix-and-other-protected-video": {
+      "h": "1c5aa8e49e6d",
+      "en": "Zen says protected video won’t play on Mac or Windows in the release we reviewed. This is unconfirmed for Arc."
+    },
+    "rev:zen:note:pinned-tabs-that-stay-put": {
+      "h": "9cb493f10909",
+      "en": "Zen’s import includes pinned tabs."
+    },
+    "hl:zen[0].text": {
+      "h": "8d4bd6b2db00",
+      "en": "Can highly recommend it as a near drop-in replacement for Arc, albeit built on Firefox."
+    },
+    "hl:zen[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:zen[1].text": {
+      "h": "ebf48108fc57",
+      "en": "Zen is my favorite browser experience by far, and I've been using the web since Netscape in 1994."
+    },
+    "hl:zen[1].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:zen[2].text": {
+      "h": "b80b16b55b99",
+      "en": "…I switched to Zen and it was almost feature complete for what I needed and haven't looked back."
+    },
+    "hl:zen[2].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:zen[3].text": {
+      "h": "9dec1045ba05",
+      "en": "I really want to like zen but every so often it eats all my RAM."
+    },
+    "hl:zen[3].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "hl:zen[4].text": {
+      "h": "c9f837c67544",
+      "en": "I've been trying zen browser as an alternative but many features are missing."
+    },
+    "hl:zen[4].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "gr:reviews/zen:Arc:Compatibility.s": {
+      "h": "f20d76e81929",
+      "en": "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from."
+    },
+    "gr:reviews/zen:Arc:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/zen:Arc:Development.s": {
+      "h": "2f877c021dc4",
+      "en": "Arc stopped working on Mac and Windows on December 22, 2026."
+    },
+    "gr:reviews/zen:Arc:Development.st": {
+      "h": "4bc7f76d36ad",
+      "en": "No longer available"
+    },
+    "gr:reviews/zen:Arc:Features.s": {
+      "h": "2f877c021dc4",
+      "en": "Arc stopped working on Mac and Windows on December 22, 2026."
+    },
+    "gr:reviews/zen:Arc:Features.st": {
+      "h": "4bc7f76d36ad",
+      "en": "No longer available"
+    },
+    "gr:reviews/zen:Arc:Overall.s": {
+      "h": "2f877c021dc4",
+      "en": "Arc stopped working on Mac and Windows on December 22, 2026."
+    },
+    "gr:reviews/zen:Arc:Overall.st": {
+      "h": "4bc7f76d36ad",
+      "en": "No longer available"
+    },
+    "gr:reviews/zen:Arc:Performance.s": {
+      "h": "ba844dc90fd0",
+      "en": "Arc stopped working on Mac and Windows on December 22, 2026, so we couldn't time it."
+    },
+    "gr:reviews/zen:Arc:Performance.st": {
+      "h": "4bc7f76d36ad",
+      "en": "No longer available"
+    },
+    "gr:reviews/zen:Zen:Compatibility.s": {
+      "h": "f20d76e81929",
+      "en": "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from."
+    },
+    "gr:reviews/zen:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    }
+  }
+}
