@@ -13,7 +13,7 @@ export const calendar: AppGuide = {
     "Agent-Native Calendar suits Google Calendar users who like trying new tools early. **You can try it without moving to a new calendar.** If other people depend on your bookings, stay with Google Calendar for now.",
   verdict: {
     intro:
-      "**If you just need a booking link, start with Google Calendar.** Its free personal accounts already include one booking page.\n\nThe reason to try Agent-Native Calendar is to add tools such as Focus Blocks to your existing schedule. We make this free alpha app.\n\nWe reviewed the newer web version, separate from the open-source version.",
+      "Google Calendar already includes a free booking page, and Agent-Native Calendar works with that same calendar while adding tools such as Focus Blocks. **What would those extras gain you, and is a free alpha worth opening a second app?**\n\nWe make this app. We reviewed the newer web version, separate from the open-source version.",
     good: [
       "**Keep your Google Calendar.** The app works with the calendar you already have, so there’s nothing to move. It’s designed to save your changes back to Google, but we haven’t checked that ourselves.",
       "**Guests can choose their own times on the booking page.** That’s according to the listing; we haven’t tested it.",
