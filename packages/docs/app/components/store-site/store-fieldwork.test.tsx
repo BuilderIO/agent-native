@@ -352,7 +352,14 @@ it.each(["miro", "lucidchart", "omnigraffle"])(
     const row = guideScores(guide).rows.find(
       (item) => item.app === "Excalidraw",
     );
-    expect(row?.performance).toBe(100);
+    const source = alternatives.find((page) => page.slug === "tldraw");
+    assert(source);
+    const result = guideScores(source).rows.find(
+      (item) => item.app === "Excalidraw",
+    );
+    assert(result?.performance != null);
+    expect(row?.performance).toBe(result.performance);
+    expect(row?.performanceNote).toContain("ran offline");
     expect(row?.performanceHref).toBe("/apps/alternatives/tldraw/#performance");
     expect(row?.performanceNote).toContain(
       `${guide.name} wasn’t in that test.`,
