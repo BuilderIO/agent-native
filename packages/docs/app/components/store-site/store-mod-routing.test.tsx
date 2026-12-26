@@ -16,6 +16,7 @@ import { canonicalPathForPath } from "../docs-seo";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import commandMods from "./store-command-mods.json" with { type: "json" };
 import { isReleased, storeApps, withdrawnMods } from "./store-content";
+import { stripHighlights } from "./store-highlights";
 import { storeModMeta } from "./store-meta";
 import { modBenefits } from "./store-mod-benefits";
 import * as eligibility from "./store-mod-details";
@@ -106,10 +107,15 @@ it.each(published)(
     const benefits = modDetail(mod) ? undefined : modBenefits(mod.id, "en-US");
     // oracle-change: Short listings use the same introduction and results as guides.
     for (const summary of benefits ? [benefits] : []) {
-      expect(screen.getAllByText(summary.intro)).toHaveLength(1);
+      // oracle-change: Highlighted phrases sit in their own element, so match whole paragraphs and points.
+      const shown = (tag: string, text: string) =>
+        [...document.querySelectorAll(tag)].filter(
+          (item) => item.textContent === stripHighlights(text),
+        );
+      expect(shown("p", summary.intro)).toHaveLength(1);
       for (const point of summary.points)
-        expect(screen.getByText(point).tagName).toBe("LI");
-      expect(screen.getByText(summary.howTo)).toBeTruthy();
+        expect(shown("li", point)).toHaveLength(1);
+      expect(shown("p", summary.howTo).length).toBeGreaterThan(0);
     }
     // oracle-change: The listing heading identifies the installed command.
     expect(heading.textContent).toBe(modName(mod.id));

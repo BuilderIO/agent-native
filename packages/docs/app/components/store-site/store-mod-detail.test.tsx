@@ -11,6 +11,7 @@ import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { pictureCredit } from "./guides/picture-credits";
 import { TerminalInstall } from "./store-command";
 import { withdrawnMods } from "./store-content";
+import { stripHighlights } from "./store-highlights";
 import { modBenefits } from "./store-mod-benefits";
 import { StoreModDetail } from "./store-mod-detail";
 import { isModIndexable, modDetail } from "./store-mod-details";
@@ -436,7 +437,10 @@ it.each(publicMods.filter((mod) => !modDetail(mod)))(
       modName(mod.id),
     );
     // oracle-change: Short pages with benefits replace the one-line summary.
-    const intro = modBenefits(mod.id, "en-US")?.intro ?? modSummary(mod.id);
+    // oracle-change: Highlight markers show as emphasis, so readers see the text without them.
+    const intro = stripHighlights(
+      modBenefits(mod.id, "en-US")?.intro ?? modSummary(mod.id),
+    );
     expect(container.textContent).toContain(intro);
     const image = modPoster(mod);
     const shown = [
