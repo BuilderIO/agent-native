@@ -299,7 +299,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   pdfcraft: {
     alternative: "Adobe Acrobat",
     overview:
-      "PdfCraft is a free, open-source alternative to Adobe Acrobat for reviewing PDFs and assembling files to share. Mark up a draft or combine several documents into one packet without returning to the apps that made them.",
+      "PdfCraft is a free, open-source PDF editor for reviewing drafts and combining files. Use another tool to remove sensitive information because text can remain hidden in the file.",
     features: [
       "Read and review PDF documents",
       "Mark up a draft with comments",

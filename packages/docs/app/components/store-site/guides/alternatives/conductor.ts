@@ -169,7 +169,7 @@ export const conductorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How well does T3 Code work from your phone?",
-            a: "**Well enough to check in and answer agents, as long as your computer stays awake.** Turn on T3 Connect under Sharing & access on your computer and sign in with the same account on your phone. The free plan covers three computers, and your phone doesn’t count toward that limit.",
+            a: "**Well enough to check in and answer agents, as long as your computer stays awake.** T3 Connect links your phone to your computer when you sign in with the same account on both. The free plan covers three computers, and your phone doesn’t count toward that limit.",
             sources: [
               [
                 "T3 Code on remote access",
@@ -179,7 +179,7 @@ export const conductorAlternatives: AlternativesGuide = {
           },
           {
             q: "Does T3 Code clean up old worktrees automatically?",
-            a: "**Yes, once you turn it on.** Under Worktrees, open Cleanup and choose when to remove copies. If you keep files that Git ignores, such as .env, choose Any local files to protect them too.",
+            a: "**Yes, once you turn it on.** You choose when old copies are removed, including after a merge, and you can protect ignored local files such as .env too.",
             sources: [
               [
                 "T3 Code’s cleanup settings",
