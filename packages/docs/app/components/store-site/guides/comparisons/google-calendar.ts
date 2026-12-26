@@ -10,7 +10,7 @@ export const googleCalendar: GuideData = {
         id: "views",
         name: "Day, week and month views",
         values: ["verified", "unknown", "verified"],
-        note: "Google Calendar offers all three views. Thunderbird offers day, week, multiweek and month views.",
+        note: "Google Calendar offers all three views. Thunderbird offers day, week, multiweek and month views. A question mark means we couldn’t verify that feature in Agent-Native Calendar.",
         sources: [
           "https://support.google.com/calendar/answer/6110849?hl=en",
           "",
@@ -21,7 +21,7 @@ export const googleCalendar: GuideData = {
         id: "create-events",
         name: "Create events and invite guests",
         values: ["verified", "unknown", "verified"],
-        note: "Google Calendar lets you add anyone with an email address as a guest, and the guest should receive a new invitation email. We haven’t confirmed this in Agent-Native Calendar. Thunderbird lets you add guests to an event and offers to email them.",
+        note: "Google Calendar lets you add anyone with an email address as a guest, and the guest should receive a new invitation email. Thunderbird lets you add guests to an event and offers to email them.",
         sources: [
           "https://support.google.com/calendar/answer/37161?hl=en",
           "",
@@ -32,7 +32,7 @@ export const googleCalendar: GuideData = {
         id: "other-calendars",
         name: "Outlook and iCloud calendars",
         values: ["partial", "unknown", "partial"],
-        note: "Google Calendar’s phone apps can show these calendars and add events to them. On a computer, you can only add one from a link, and only if it’s public. We haven’t confirmed this in Agent-Native Calendar. Thunderbird can add calendars that use CalDAV, a common calendar standard, and calendars shared by link.",
+        note: "Google Calendar’s phone apps can show these calendars and add events to them. On a computer, you can only add one from a link, and only if it’s public. Thunderbird can add calendars that use CalDAV, a common calendar standard, and calendars shared by link.",
         sources: [
           "https://support.google.com/calendar/answer/37100?hl=en",
           "",
@@ -65,7 +65,7 @@ export const googleCalendar: GuideData = {
         id: "search-events",
         name: "Search your events",
         values: ["verified", "unknown", "verified"],
-        note: "Google Calendar search finds past and future events by your search terms. We haven’t confirmed this in Agent-Native Calendar. Thunderbird’s Find Events pane searches your calendars.",
+        note: "Google Calendar search finds past and future events by your search terms. Thunderbird’s Find Events pane searches your calendars.",
         sources: [
           "https://support.google.com/calendar/answer/37176?hl=en",
           "",
@@ -120,7 +120,7 @@ export const googleCalendar: GuideData = {
         id: "location",
         name: "Working location",
         values: ["partial", "unknown", "missing"],
-        note: "Google offers working location on some Workspace plans, such as Business Standard and Education. Free personal accounts don’t have it. We haven’t confirmed this in Agent-Native Calendar. We found no working location setting in Thunderbird.",
+        note: "Google offers working location on some Workspace plans, such as Business Standard and Education. Free personal accounts don’t have it. We found no working location setting in Thunderbird.",
         sources: [
           "https://support.google.com/calendar/answer/18616218?hl=en",
           "",
@@ -143,7 +143,7 @@ export const googleCalendar: GuideData = {
         id: "guest-reminders",
         name: "Email reminders to people who book",
         values: ["partial", "unknown", "missing"],
-        note: "Google Calendar sends these on some plans, such as Google One Premium and Workspace Business Standard. We haven’t confirmed this in Agent-Native Calendar. Thunderbird’s desktop calendar has no booking page. Appointment emails guests when they book and when a booking changes. We found no reminder email before the meeting in Appointment.",
+        note: "Google Calendar sends these on some plans, such as Google One Premium and Workspace Business Standard. Thunderbird’s desktop calendar has no booking page. Appointment emails guests when they book and when a booking changes. We found no reminder email before the meeting in Appointment.",
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
           "",
@@ -176,7 +176,7 @@ export const googleCalendar: GuideData = {
         id: "phone",
         name: "Phone app",
         values: ["verified", "unknown", "partial"],
-        note: "Google Calendar has iPhone and Android apps. We haven’t confirmed this in Agent-Native Calendar. Thunderbird has an Android app, but its iPhone app is still being built. Keep Google Calendar on your phone for alerts.",
+        note: "Google Calendar has iPhone and Android apps. Thunderbird has an Android app, but its iPhone app is still being built. Keep Google Calendar on your phone for alerts.",
         sources: [
           "https://support.google.com/calendar/answer/6110849?hl=en",
           "",

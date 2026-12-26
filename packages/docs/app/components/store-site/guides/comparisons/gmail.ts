@@ -10,7 +10,7 @@ export const gmail: GuideData = {
         id: "accounts",
         name: "All your accounts in one inbox",
         values: ["partial", "unknown", "verified"],
-        note: "Gmail’s phone app has an All inboxes view. On a computer, you switch between accounts. We haven’t confirmed this in Agent-Native Mail. Thunderbird’s Unified Folders mode brings accounts together in one list.",
+        note: "Gmail’s phone app has an All inboxes view. On a computer, you switch between accounts. A question mark means we couldn’t verify that feature in Agent-Native Mail. Thunderbird’s Unified Folders mode brings accounts together in one list.",
         sources: [
           "https://support.google.com/mail/answer/6078445?hl=en",
           "",
@@ -21,7 +21,7 @@ export const gmail: GuideData = {
         id: "search-mail",
         name: "Search your mail",
         values: ["verified", "unknown", "verified"],
-        note: "Gmail searches by sender, by subject line and by words inside messages. We haven’t confirmed this in Agent-Native Mail. Thunderbird filters the open folder by sender, recipients, subject or body, and the same search can continue across all folders.",
+        note: "Gmail searches by sender, by subject line and by words inside messages. Thunderbird filters the open folder by sender, recipients, subject or body, and the same search can continue across all folders.",
         sources: [
           "https://support.google.com/mail/answer/7190?hl=en",
           "",
@@ -32,7 +32,7 @@ export const gmail: GuideData = {
         id: "attach-files",
         name: "Attach files",
         values: ["verified", "unknown", "verified"],
-        note: "In Gmail you attach files when composing, and you can download attachments you receive. We haven’t confirmed this in Agent-Native Mail. Thunderbird attaches files while you write.",
+        note: "In Gmail you attach files when composing, and you can download attachments you receive. Thunderbird attaches files while you write.",
         sources: [
           "https://support.google.com/mail/answer/6584?hl=en",
           "",
@@ -55,7 +55,7 @@ export const gmail: GuideData = {
         id: "labels",
         name: "Labels",
         values: ["verified", "unknown", "partial"],
-        note: "We haven’t confirmed this in Agent-Native Mail. Thunderbird reads your Gmail labels. It also has tags of its own, such as Important and Work.",
+        note: "Thunderbird reads your Gmail labels. It also has tags of its own, such as Important and Work.",
         sources: [
           "https://support.google.com/mail/answer/118708?hl=en",
           "",
@@ -77,7 +77,7 @@ export const gmail: GuideData = {
         id: "rules",
         name: "Sort mail automatically",
         values: ["verified", "unknown", "verified"],
-        note: "Gmail uses filters. We haven’t confirmed this in Agent-Native Mail. Thunderbird’s message filters can run when new mail arrives.",
+        note: "Gmail uses filters. Thunderbird’s message filters can run when new mail arrives.",
         sources: [
           "https://support.google.com/mail/answer/6579?hl=en",
           "",
@@ -88,7 +88,7 @@ export const gmail: GuideData = {
         id: "snooze",
         name: "Snooze a message",
         values: ["verified", "unknown", "missing"],
-        note: "We haven’t confirmed this in Agent-Native Mail. We found no snooze for a message in Thunderbird. You can archive it or leave it unread.",
+        note: "We found no snooze for a message in Thunderbird. You can archive it or leave it unread.",
         sources: [
           "https://support.google.com/mail/answer/7622010?hl=en",
           "",
@@ -99,7 +99,7 @@ export const gmail: GuideData = {
         id: "send-later",
         name: "Send later",
         values: ["verified", "unknown", "partial"],
-        note: "We haven’t confirmed this in Agent-Native Mail. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
+        note: "Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
         sources: [
           "https://support.google.com/mail/answer/9214606?hl=en",
           "",
@@ -110,7 +110,7 @@ export const gmail: GuideData = {
         id: "offline",
         name: "Work offline",
         values: ["verified", "unknown", "verified"],
-        note: "Gmail works offline in Chrome once you turn it on. We haven’t confirmed this in Agent-Native Mail. Thunderbird can start offline and keeps copies of your mail on the computer.",
+        note: "Gmail works offline in Chrome once you turn it on. Thunderbird can start offline and keeps copies of your mail on the computer.",
         sources: [
           "https://support.google.com/mail/answer/1306849?hl=en",
           "",
@@ -121,7 +121,7 @@ export const gmail: GuideData = {
         id: "summaries",
         name: "Summaries of long conversations",
         values: ["verified", "unknown", "missing"],
-        note: "Gmail summarizes long conversations for free in supported languages, with smart features turned on. We haven’t confirmed this in Agent-Native Mail. We found no built-in written summaries in Thunderbird. Its Message Summary pane only lists the messages you selected.",
+        note: "Gmail summarizes long conversations for free in supported languages, with smart features turned on. We found no built-in written summaries in Thunderbird. Its Message Summary pane only lists the messages you selected.",
         sources: [
           "https://support.google.com/mail/answer/16561387?hl=en",
           "",
@@ -143,7 +143,7 @@ export const gmail: GuideData = {
         id: "share",
         name: "Share a conversation by link",
         values: ["partial", "unknown", "partial"],
-        note: "We haven’t confirmed this in Agent-Native Mail. Thunderbird can copy a link to a message, but it opens in a mail app, not on a web page.",
+        note: "Thunderbird can copy a link to a message, but it opens in a mail app, not on a web page.",
         sources: [
           "https://support.google.com/mail/answer/16385817?hl=en",
           "",
@@ -154,7 +154,7 @@ export const gmail: GuideData = {
         id: "phone",
         name: "Phone app",
         values: ["verified", "unknown", "partial"],
-        note: "Gmail has its own Android and iPhone apps. We haven’t confirmed this in Agent-Native Mail. Thunderbird has an Android app, but its iPhone app is still being built.",
+        note: "Gmail has its own Android and iPhone apps. Thunderbird has an Android app, but its iPhone app is still being built.",
         sources: [
           "https://support.google.com/mail/answer/6078445?hl=en",
           "",

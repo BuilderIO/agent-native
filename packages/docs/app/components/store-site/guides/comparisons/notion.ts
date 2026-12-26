@@ -10,7 +10,7 @@ export const notion: GuideData = {
         id: "format-pages",
         name: "Write with headings, lists and pictures",
         values: ["verified", "verified", "verified"],
-        note: "You can put headings, lists, checkboxes and pictures on a page in all three. The Notion pages in our file test had all of these.",
+        note: "You can put headings, lists, checkboxes and pictures on a page in all three.",
         sources: [
           "#scoring",
           "https://github.com/AppFlowy-IO/AppFlowy/blob/8fcee27/frontend/appflowy_flutter/lib/plugins/document/presentation/editor_configuration.dart#L312-L338",
@@ -49,7 +49,6 @@ export const notion: GuideData = {
           "https://github.com/AppFlowy-IO/AppFlowy",
           "https://github.com/toeverything/AFFiNE/releases/tag/v0.27.0",
         ],
-        note: "AFFiNE’s calendar arrived in July 2026.",
         tested: [1],
       },
       {
@@ -126,7 +125,6 @@ export const notion: GuideData = {
           "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.14.5",
           "https://github.com/toeverything/AFFiNE/tree/canary/blocksuite/affine/data-view/src/property-presets",
         ],
-        note: "AppFlowy’s formulas arrived in September 2026.",
       },
       {
         id: "timeline",

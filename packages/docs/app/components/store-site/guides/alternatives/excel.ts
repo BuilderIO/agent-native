@@ -6,10 +6,10 @@ export const excelAlternatives: AlternativesGuide = {
   slug: "excel",
   credits: [
     {
-      text: "Univer Sheets bird-counts picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+      text: "Univer Sheets bird-counts picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different.",
     },
     {
-      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
+      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome. The bird counts in it and in the Univer Sheets picture are made up. The PivotTable picture is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
     },
     {
       text: "Excel Project Planner picture: This is Microsoft’s own Project Planner template.",
@@ -173,7 +173,7 @@ export const excelAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/interfaces/local-gridcraft.webp",
           alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",
-          caption: "GridCraft in Chrome. The bird counts are made up.",
+          caption: "GridCraft in Chrome.",
           width: 1440,
           height: 920,
         },
@@ -354,7 +354,7 @@ export const excelAlternatives: AlternativesGuide = {
           src: "/store-preview/workflows/office-univer.webp",
           alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
           caption:
-            "Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+            "Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different.",
           width: 1440,
           height: 915,
         },
@@ -412,7 +412,7 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       caption: "We finished 20 workbooks in each app.",
     },
-    body: "**Check a copy in Excel before sending it.** Even a one-cell edit means saving the whole workbook. We reopened copies saved by GridCraft’s web edition, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. We didn’t test saving from the GenOffice Sheets window.\n\nUniver lists Excel import and export as paid features.",
+    body: "**Check a copy in Excel before sending it.** Even a one-cell edit means saving the whole workbook. We reopened copies saved by GridCraft’s web edition, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. We didn’t test saving from the GenOffice Sheets window.",
     evidence: {
       label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",

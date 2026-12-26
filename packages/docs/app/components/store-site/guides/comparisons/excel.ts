@@ -407,7 +407,7 @@ export const excel: GuideData = {
     ],
     [
       "Can I send a file back to someone on Excel?",
-      "**Check the copy in Excel before you send it.** The table shows how many copies kept our edit and looked right in both apps. The copies came from GridCraft’s web version, a script in Calc and GenOffice Sheets’ command-line tool. We didn’t test saving from GenOffice Sheets’ window. Univer lists Excel export as a paid feature.",
+      "**Check the copy in Excel before you send it.** The table shows how many copies kept our edit and looked right in both apps. The copies came from GridCraft’s web version, a script in Calc and GenOffice Sheets’ command-line tool. We didn’t test saving from GenOffice Sheets’ window.",
       "How we tested the files",
       "#scoring",
     ],

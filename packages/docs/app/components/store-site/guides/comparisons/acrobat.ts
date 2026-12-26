@@ -10,7 +10,7 @@ export const acrobat: GuideData = {
         id: "fill-forms",
         name: "Fill in forms",
         values: ["verified", "verified", "verified"],
-        note: "PdfCraft’s command-line tool kept the answers in three ordinary forms, but it doesn’t fully support the older kind some governments use. In Acrobat Pro, a blank form filled with invented answers kept its text answers, one tick box and one list entry after saving and reopening, and the fields stayed fields. ONLYOFFICE lists filling out PDF forms among the things its free desktop suite does.",
+        note: "PdfCraft’s command-line tool kept the answers in three ordinary forms, but it doesn’t fully support the older kind some governments use. Acrobat Pro kept one form’s text answers, one tick box and one list entry after saving and reopening, and the fields stayed fields. ONLYOFFICE lists filling out PDF forms among the things its free desktop suite does.",
         sources: [
           "",
           "https://github.com/storytold/pdfcraft#readme",
@@ -22,7 +22,7 @@ export const acrobat: GuideData = {
         id: "sign-documents",
         name: "Sign a document",
         values: ["unknown", "verified", "partial"],
-        note: "PdfCraft can add a signature or sign with a certificate. A test certificate signature we made with its command-line tool was intact in another program, but other people’s PDF readers don’t trust a certificate you make yourself. We didn’t finish testing signing in Acrobat Pro, so we don’t say how it does there. ONLYOFFICE inserts a signature you draw, type or upload as a picture. For ONLYOFFICE, we found no maker page about signing a PDF with a certificate.",
+        note: "PdfCraft can add a signature or sign with a certificate, but an intact signature isn’t a trusted one: a test certificate signature we made with its command-line tool was intact in another program, yet other people’s PDF readers don’t trust a certificate you make yourself. We didn’t finish testing signing in Acrobat Pro, so we don’t say how it does there. ONLYOFFICE inserts a signature you draw, type or upload as a picture. For ONLYOFFICE, we found no maker page about signing a PDF with a certificate.",
         sources: [
           "",
           "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
@@ -35,7 +35,7 @@ export const acrobat: GuideData = {
         name: "Change existing text",
         values: ["verified", "partial", "verified"],
         tested: [0],
-        note: "PdfCraft’s command-line tool replaced a word in our test, but bullets and indents shifted on one page. It wouldn’t change a signed file. PdfCraft’s makers list reliable text editing as thin or missing. In Acrobat Pro, we replaced one word in ordinary text and the change stayed after saving and reopening, with the same line breaks. We didn’t try columns, tables or scanned pages. ONLYOFFICE’s PDF Editor has an Edit Text button that marks up text boxes for editing.",
+        note: "PdfCraft’s command-line tool can replace a word, but bullets and indents shifted on one page and it wouldn’t change a signed file. Its makers list reliable text editing as thin or missing. In Acrobat Pro, one word replaced in ordinary text stayed after saving and reopening, with the same line breaks. We didn’t try columns, tables or scanned pages. ONLYOFFICE’s PDF Editor has an Edit Text button that marks up text boxes for editing.",
         sources: [
           "",
           "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
@@ -94,7 +94,7 @@ export const acrobat: GuideData = {
         name: "Export to Word",
         values: ["verified", "partial", "partial"],
         tested: [0],
-        note: "PdfCraft’s Word files lose the layout, so expect to tidy up. We exported one simple two-page document from Acrobat Pro and opened it in Word. The text was editable and the line breaks and numbered list came through. The bold title line moved into the page header with automatic page numbers, so you change it there, not in the body. Our document had no columns, tables, pictures or scans. ONLYOFFICE lists Word among the formats a PDF can be downloaded as, through conversion, so check the layout in Word.",
+        note: "PdfCraft’s Word files lose the layout, so expect to tidy up. Acrobat Pro’s Word export of one simple two-page document kept the text editable, with the line breaks and numbered list intact, but the bold title moved into the page header with automatic page numbers, so you change it there. That document had no columns, tables, pictures or scans. ONLYOFFICE lists Word among the formats a PDF can be downloaded as, through conversion, so check the layout in Word.",
         sources: [
           "",
           "https://github.com/storytold/pdfcraft/blob/main/docs/gaps.md",
