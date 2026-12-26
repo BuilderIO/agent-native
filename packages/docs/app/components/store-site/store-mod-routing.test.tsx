@@ -15,7 +15,7 @@ import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import commandMods from "./store-command-mods.json" with { type: "json" };
-import { isReleased, storeApps } from "./store-content";
+import { isReleased, storeApps, withdrawnMods } from "./store-content";
 import { storeModMeta } from "./store-meta";
 import * as eligibility from "./store-mod-details";
 import { installCommand, needsTerminal, publicHost } from "./store-mod-hosts";
@@ -52,9 +52,7 @@ const cards = new Map(
 function cardFor(id: string) {
   const card = cards.get("mods/" + id);
   if (!card) return undefined;
-  return card.pictures
-    ? site + "/store-preview/social/" + card.key + ".jpg?v=test"
-    : agentNativeSocialImageUrl(card.title, card.subtitle);
+  return site + "/store-preview/social/" + card.key + ".jpg?v=test";
 }
 const { isModIndexable, modDetail } = eligibility;
 const published = publicMods;
@@ -477,7 +475,16 @@ it("indexes each pinned source mod once and routes unlisted packages to GitHub",
   const packages = index.mods.flatMap(({ app, source }) =>
     source ? [app + "/" + source.id] : [],
   );
-  expect(packages.sort()).toEqual(Object.keys(sourceLock).sort());
+  // oracle-change: a withdrawn package stays pinned for removal and must have no live source.
+  const available = Object.keys(sourceLock).filter(
+    (path) => !withdrawnMods.has(path.slice(path.indexOf("/") + 1)),
+  );
+  expect(packages.sort()).toEqual(available.sort());
+  for (const id of withdrawnMods) {
+    expect(isReleased(id)).toBe(false);
+    expect(commandMods).not.toContain(id);
+    expect(index.mods.find((mod) => mod.id === id)?.source).toBeUndefined();
+  }
   expect(new Set(index.mods.map(({ id }) => id)).size).toBe(index.mods.length);
   for (const entry of index.mods.slice(mods.length)) {
     expect(entry).toMatchObject({

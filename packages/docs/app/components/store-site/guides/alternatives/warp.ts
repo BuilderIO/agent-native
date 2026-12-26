@@ -1,3 +1,4 @@
+import { clipSlide, ghosttySplit } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -108,6 +109,7 @@ export const warpAlternatives: AlternativesGuide = {
       intro:
         "Ghostty is a free, open-source terminal for Mac and Linux that opens straight to your shell.",
       slides: [
+        clipSlide(ghosttySplit),
         {
           src: "/store-preview/guides/warp/ghostty-search.webp",
           alt: "Ghostty with a search box for reftable, one of four matches picked out in orange and the rest in yellow",

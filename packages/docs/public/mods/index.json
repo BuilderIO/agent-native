@@ -215,7 +215,7 @@
       "recipe": [
         {
           "file": "001-native.patch",
-          "digest": "8b7c819e874c95e7b7f6ac362b1f36ace572ef71059d573f7062655212c8e1db"
+          "digest": "08bc255940ec2b91bc65bdbfd7177965b321b91eb0ca20261d8a3e95eef406f5"
         },
         {
           "file": "002-variables.patch",
@@ -231,7 +231,11 @@
       "recipe": [
         {
           "file": "001-native.patch",
-          "digest": "64e01cd51f9f613d721dfb510579ecc3c4d603fc51298f657cb5f4aad07cdafa"
+          "digest": "38c44553eaa5502b8e7e52e16f7123cf845e9fee61e89e67ed8087a73e93c87f"
+        },
+        {
+          "file": "002-ai-fill.patch",
+          "digest": "1da90a6c0fd1c055e7d9e13872e5d98c5c0237cfbd82adec6296cde409cbbc0d"
         }
       ]
     },
@@ -3169,15 +3173,7 @@
       "title": "Smooth brush",
       "summary": "Make fast brush strokes rounder, less jagged.",
       "url": "https://www.agent-native.com/apps/mods/photocraft-smooth-brush/",
-      "status": "source",
-      "source": {
-        "id": "photocraft-smooth-brush",
-        "version": 1,
-        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
-        "manifest": "92576825ba9048b89d6b9a4e7e4561370e35f64f2ed553c97bb1965f68a053f5",
-        "patch": "93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb",
-        "identity": "93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb"
-      }
+      "status": "desktop"
     },
     {
       "id": "posthog-rotate-dashboards",

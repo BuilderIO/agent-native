@@ -77,7 +77,7 @@ export const tldraw: GuideData = {
         id: "export-image",
         name: "Save as PNG or SVG",
         values: ["verified", "verified", "verified"],
-        note: "We saved an SVG in tldraw. Excalidraw’s menu offered PNG and SVG. AFFiNE’s editor export saves a PNG of the board.",
+        note: "tldraw saves SVG, Excalidraw offers PNG and SVG, and AFFiNE’s editor export saves a PNG of the board.",
         sources: [
           "https://tldraw.dev/sdk-features/image-export",
           "https://github.com/excalidraw/excalidraw#readme",

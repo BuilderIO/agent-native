@@ -137,7 +137,12 @@ it("lists the credits its pictures need under the reviews, by app", () => {
     ["Kdenlive", "anotherview", by + "3.0/"],
     ["Shotcut", "Footage by anotherview, CC BY 3.0", by + "3.0/"],
     ["Concat", "Footage by Intel IoT DevKit, CC BY 4.0", by + "4.0/"],
-    ["Audacity", "Kevin MacLeod", by + "4.0/"],
+    // oracle-change: Audacity's card plays a clip of made-up tones, without the music.
+    [
+      "Audacity",
+      "playing made-up tones",
+      "https://github.com/audacity/audacity",
+    ],
     ["QCAD Community", "QCAD project icons, CC BY 3.0", by + "3.0/"],
     ["FreeCAD", "Voron Design", "https://www.gnu.org/licenses/gpl-3.0.html"],
   ] as const) {

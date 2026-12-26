@@ -6,6 +6,7 @@ import {
   within,
 } from "@testing-library/react";
 import type { ReactNode } from "react";
+import { MemoryRouter } from "react-router";
 import { afterEach, assert, it, expect } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
@@ -14,6 +15,8 @@ import {
   storeFieldwork,
 } from "../../lib/store-fieldwork.server";
 import { guideScores } from "../../lib/store-report.server";
+import { reviewReport } from "../../lib/store-review.server";
+import { reviews } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -25,6 +28,7 @@ import {
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
+import { appGrades, GradeTable } from "./store-grade-table";
 
 afterEach(cleanup);
 
@@ -373,6 +377,35 @@ it("grades the four timed word processors on Word and leaves GenOffice Docs ungr
   expect(speed("GenOffice Docs")).toBeNull();
 });
 
+// oracle-change: AutoCAD and CADCraft completed the December 25 test. LibreCAD and QCAD weren’t in it.
+it("grades AutoCAD and CADCraft on one heavy drawing and leaves LibreCAD and QCAD ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "autocad");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(32.24, 2);
+  expect(originalScores).not.toHaveProperty("performanceRange");
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("CADCraft")).toBe(100);
+  expect(speed("LibreCAD")).toBeNull();
+  expect(speed("QCAD Community")).toBeNull();
+  expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
+    4, 4,
+  ]);
+  const noteOn = (id: string) =>
+    guideScores(
+      guide,
+      reviews.find((review) => review.id === id),
+    ).originalScores.performanceNote;
+  // AutoCAD’s grade shows in these reviews too, so they say where it’s from.
+  for (const id of ["librecad", "qcad"])
+    expect(noteOn(id)).toBe(
+      "AutoCAD’s speed grade comes from our comparison with CADCraft. We haven’t timed LibreCAD or QCAD.",
+    );
+  expect(noteOn("cadcraft")).toBeUndefined();
+  expect(originalScores.performanceNote).toBeUndefined();
+});
+
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.
 it.each([
   // oracle-change: The Excel guide dropped its old timings. It has none until the new ones are measured.
@@ -411,7 +444,7 @@ it.each([
 
 it.each([
   // oracle-change: The Excel guide has no timing section until its new timings are measured.
-  // oracle-change: The checked AutoCAD, SOLIDWORKS and Substance 3D Painter guides have no timing section, because nothing in them is timed.
+  // oracle-change: The checked SOLIDWORKS and Substance 3D Painter guides have no timing section, because nothing in them is timed.
   // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
   // oracle-change: The checked Loom and Outlook guides have no timing section.
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
@@ -435,8 +468,8 @@ it.each([
   );
 });
 
-// oracle-change: CapCut and Shotcut completed three rounds of four jobs on December 24.
-it("grades only the timed pair on CapCut and explains the Opening message", () => {
+// oracle-change: Kdenlive joined CapCut and Shotcut on December 25, with the same four jobs.
+it("grades the three timed apps on CapCut and explains the Opening message", () => {
   const guide = alternatives.find((page) => page.slug === "capcut");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -444,8 +477,11 @@ it("grades only the timed pair on CapCut and explains the Opening message", () =
   assert(trial);
   expect(originalScores.performance).toBe(100);
   const timed = rows.filter((row) => row.performance !== null);
-  expect(timed.map((row) => row.app)).toEqual(["Shotcut"]);
-  expect(timed.at(0)?.performance).toBeCloseTo(43.23, 2);
+  expect(timed.map((row) => row.app).sort()).toEqual(["Kdenlive", "Shotcut"]);
+  const speed = (app: string) =>
+    timed.find((row) => row.app === app)?.performance;
+  expect(speed("Shotcut")).toBeCloseTo(43.23, 2);
+  expect(speed("Kdenlive")).toBeCloseTo(27.07, 2);
   expect(trial.pairedGradeNotice).toContain("B for CapCut and C for Shotcut");
   const view = render(
     <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
@@ -456,11 +492,35 @@ it("grades only the timed pair on CapCut and explains the Opening message", () =
       .getByText(/We timed opening until/, { selector: "p" })
       .closest("details"),
   ).toBeTruthy();
+  // oracle-change: The summary explains the message now, not the name of the step.
   expect(
-    view.getByText(/Shotcut includes the “Opening” message/, {
-      selector: "span",
-    }),
+    view.getByText(/Shotcut’s opening time includes that message\./),
   ).toBeTruthy();
+});
+
+it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {
+  for (const id of ["kdenlive", "shotcut"]) {
+    const review = reviews.find((item) => item.id === id);
+    assert(review);
+    const { score } = reviewReport(review);
+    expect([id, score.performance]).toEqual([id, null]);
+    const app = { id, name: review.name, icon: id + ".png" };
+    const { container } = render(
+      <MemoryRouter>
+        <GradeTable
+          products={[
+            appGrades(app, review.name, score, undefined, "reports-" + id),
+          ]}
+        />
+      </MemoryRouter>,
+    );
+    const link = container.querySelector(
+      'a[href="/apps/alternatives/capcut/#performance"]',
+    );
+    expect(link?.closest("p")?.textContent).toContain(
+      `We graded ${review.name}’s speed in our CapCut comparison.`,
+    );
+  }
 });
 
 // oracle-change: Pitch now has a timed trial for Open Slide and DeckCraft.
@@ -477,6 +537,22 @@ it("grades Open Slide and DeckCraft on Pitch and leaves Pitch ungraded", () => {
   expect(timed[1]?.performance).toBe(100);
 });
 
+// oracle-change: iTerm2 was timed on December 25 and compared with Warp’s times from December 23.
+it("grades iTerm2 against Warp without changing the Warp and Ghostty grades", () => {
+  const guide = alternatives.find((page) => page.slug === "warp");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(23.85, 2);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("Ghostty")).toBe(100);
+  expect(speed("iTerm2")).toBeCloseTo(16.46885, 5);
+  // No chart puts iTerm2 beside Ghostty.
+  const extra = fieldwork?.additionalTrials?.at(0);
+  expect(extra?.runs.map(({ app }) => app)).toEqual(["Warp", "iTerm2"]);
+  expect(speedRatios(["Warp", "iTerm2"], extra)[0]).toBe(1);
+});
+
 // oracle-change: VectorCraft and SVG-Edit completed the December 24 map test; Illustrator has not been timed yet.
 it("grades VectorCraft and SVG-Edit on Illustrator and leaves Illustrator ungraded", () => {
   const guide = alternatives.find((page) => page.slug === "illustrator");
@@ -489,12 +565,33 @@ it("grades VectorCraft and SVG-Edit on Illustrator and leaves Illustrator ungrad
   expect(timed[1]?.performance).toBeCloseTo(80.895, 2);
 });
 
-// oracle-change: These guides now bring their own checked page file, which has no timings.
+// oracle-change: Audacity and SoundCraft completed the December 25 test; Audition has not been timed yet.
+it("grades Audacity and SoundCraft on Audition with the wait our timer misses, and shows the measured times", () => {
+  const guide = alternatives.find((page) => page.slug === "audition");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("Audacity")).toBeCloseTo(96.203, 3);
+  expect(speed("SoundCraft")).toBeCloseTo(44.411, 3);
+  assert(fieldwork?.trial);
+  expect(
+    matchedTasks(["Audacity", "SoundCraft"], fieldwork.trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [3202.74, 2751.61],
+    [6954.29, 49256.49],
+    [2841.57, 4688.76],
+  ]);
+});
+
+// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD left this list when it was timed on December 25.
 it.each([
   "acrobat",
   "amplitude",
   "apple-notes",
-  "autocad",
   "notion",
   "onenote",
   "powerpoint",
@@ -509,6 +606,57 @@ it.each([
   expect(speedRatios(data.grid.apps, data.trial)).toEqual(
     data.grid.apps.map(() => null),
   );
+});
+
+// oracle-change: InDesign and DesignCraft completed the December 25 test. Scribus wasn’t in it.
+it("grades InDesign and DesignCraft on one long book and leaves Scribus ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "indesign");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(34.556, 3);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("DesignCraft")).toBe(100);
+  expect(speed("Scribus")).toBeNull();
+  assert(fieldwork?.trial);
+  expect(
+    matchedTasks(["Adobe InDesign", "DesignCraft"], fieldwork.trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [11390.4, 4209.4],
+    [1178, 624.7],
+    [14602.1, 2488.7],
+  ]);
+});
+
+// oracle-change: Pixelmator Pro and Compositor completed the December 25 test. PhotoCraft wasn’t in it.
+it("grades Pixelmator Pro and Compositor on one large picture and names the version timed", () => {
+  const guide = alternatives.find((page) => page.slug === "pixelmator");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(86.008, 3);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("Compositor")).toBeCloseTo(85.26, 3);
+  expect(speed("PhotoCraft")).toBeNull();
+  assert(fieldwork?.trial);
+  expect(fieldwork.trial.timedVersions).toEqual([
+    { app: "Compositor", timed: "1.9.5", checked: "2.1.1" },
+  ]);
+  expect(
+    matchedTasks(["Pixelmator Pro", "Compositor"], fieldwork.trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [1805.8, 2643.4],
+    [2728.1, 1635.7],
+    [1191.1, 1501.9],
+  ]);
+  // Compositor’s own review and rank come from the Photoshop comparison.
+  const review = reviews.find(({ id }) => id === "compositor");
+  assert(review);
+  expect(reviewReport(review).score.performance).toBeNull();
 });
 
 it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {

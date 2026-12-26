@@ -48,7 +48,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Developers can put Univer Sheets inside a web page and provide their own storage. **Decide where to save changes** before you give the sheet to customers.",
+            "**Yes, and it’s the main reason to choose Univer.** Developers can put the sheet inside a web page and provide their own storage. That’s also the work involved: Univer won’t save anything for your customers until you decide where changes go. If you only need a spreadsheet for yourself, GridCraft is less trouble.",
           ],
         },
       ],
@@ -88,7 +88,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "Univer lists **Excel files, charts, PivotTables, printing, version history and live editing** as commercial features. It starts at $99 a month, or $1,000 a year. The price depends on how many people edit together and how many files you export, not on how many people use your app. Developers can try those tools for free while they build, with up to three live connections and ten watermark-free exports a month. For a simple summary without paying, Apps & Mods has a free mod called Quick pivot. It makes a one-time copy, so run it again when your numbers change.",
+            "**Much of what Excel users expect.** Univer lists Excel files, charts, PivotTables, printing, version history and live editing as commercial features. It starts at $99 a month, or $1,000 a year. The price depends on how many people edit together and how many files you export, not on how many people use your app.\n\nDevelopers can try those tools for free while they build, with up to three live connections and ten watermark-free exports a month. For a simple summary without paying, Apps & Mods has a free mod called Quick pivot. It makes a one-time copy, so run it again when your numbers change.",
           ],
         },
       ],

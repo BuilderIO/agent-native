@@ -226,6 +226,10 @@ export function developmentMarkdown(
   reasons?: DevelopmentReasons,
 ) {
   const items = names.map(development).filter((item) => item !== undefined);
+  const charts = items.flatMap(({ changes }) => (changes ? [changes] : []));
+  // One project’s months start with the project. Several share the full period.
+  const period =
+    (charts.length === 1 ? charts.at(0)?.period : undefined) ?? activityPeriod;
   const charted = items.flatMap((item) => {
     const line = changesText(item);
     return line && item.changes
@@ -260,12 +264,7 @@ export function developmentMarkdown(
     developmentRule + " " + developmentLimits,
     "",
     ...(charted.length
-      ? [
-          `Changes to public code per month, ${activityPeriod}:`,
-          "",
-          ...charted,
-          "",
-        ]
+      ? [`Changes to public code per month, ${period}:`, "", ...charted, ""]
       : []),
   ];
 }

@@ -8,7 +8,7 @@ export const pdfcraft: AppGuide = {
   path: "/apps/reviews/pdfcraft/",
   title: "PdfCraft review: Can you cancel Acrobat in 2027?",
   description:
-    "PdfCraft reads, combines, rearranges and fills PDFs offline for free, with tradeoffs in text-edit layout shifts, printing in Agent-Native Desktop and redaction gaps.",
+    "PdfCraft is a free PDF editor for combining files, rearranging pages and filling forms. Changing one word shifted the layout in our test, and hidden text survived redaction.",
   edition:
     "Tested December 2026 · PdfCraft 0.23.2 for Mac, its command-line tool and its web edition",
   choice: "A free PDF editor that feels like Acrobat",
@@ -53,7 +53,7 @@ export const pdfcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "PdfCraft is a free PDF editor with page tools you’ll recognize if you know Acrobat. Get installs the web edition, which runs on your computer. There’s also a desktop app and a command-line tool. In our tests, a text edit shifted the layout, redaction went wrong and Print did nothing in Agent-Native Desktop.",
+      "**PdfCraft is most useful when you need to move whole pages.** Changing what’s on a page is less predictable. Even a one-word correction shifted the surrounding text in our command-line test. Get installs the web edition, which runs on your computer. We also tried the separate Mac app.",
     good: [
       "**Long PDFs are easy to navigate.** The Mac app lays out pages as thumbnails. Combine two PDFs with the command-line tool and each gets a bookmark, with its original bookmarks underneath.",
       "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool on a Mac appeared in another reader. Check them in Acrobat if that’s what the recipient uses.",
@@ -76,7 +76,7 @@ export const pdfcraft: AppGuide = {
   tradeoff:
     "PdfCraft covers reading, commenting and rearranging pages, **but can’t add a trusted signing timestamp** like Acrobat or scan directly from a paper scanner without a separate app.",
   compatibility: {
-    heading: "Will your PDFs open in Acrobat?",
+    heading: "What changes when you save a PDF in PdfCraft?",
     table: {
       rowLabel: "What you bring",
       takeaway:
@@ -87,7 +87,7 @@ export const pdfcraft: AppGuide = {
           app: "PDF page edits (web edition)",
           cells: [
             { status: "partial", text: "10 of 23 passed" },
-            "All 23 kept our page rotation and deletion; 10 looked right, six failed and seven were unclear. We compared 91 of the 886 pages.",
+            "All 23 kept our page rotation and deletion. Ten looked right, six failed the visual check and seven were unclear. We compared 91 of the 886 pages.",
           ],
         },
         {
@@ -113,7 +113,7 @@ export const pdfcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Try PdfCraft if you mainly read, comment, combine files or rearrange pages.** Before cancelling Acrobat, open a copy of a real document in the web edition and save it. Don’t count on printing from Agent-Native Desktop: nothing happened when we pressed Print there.\n\n**Keep Acrobat if you need trusted timestamps.** Adobe’s guide explains how to add one. Check your plan’s cancellation terms before you subscribe.\n\n**Use another tool for sensitive redactions.** Check both the page and the hidden information before sharing.",
+    "**Try PdfCraft for reading, commenting and reorganizing PDFs.** Save a copy in the edition you plan to use and check it in your usual reader. If you need paper copies, try printing too. Print did nothing in Agent-Native Desktop.\n\n**Keep Acrobat if you need trusted timestamps.** Adobe’s guide explains how to add one. Check the cancellation terms before starting a subscription.\n\n**Use another tool for sensitive redactions.** A black box on the page can hide a word that’s still in the file.",
   method: [
     [
       "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We couldn’t confirm signing. It counts as zero, and either answer leaves the Features letter the same.",
@@ -207,7 +207,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "edit-text",
       heading: "Can PdfCraft edit the text in a PDF?",
-      body: "**It’s fine for fixing a word. Make larger changes in the original document.** With the command-line tool, replacement text kept its font, but bullets and indents shifted on one page. In PdfCraft for Mac, boxes show the text you can edit. It uses only openly licensed fonts you have installed, so edited type may look different.",
+      body: "**Even a one-word correction can move other text.** When we replaced a word with the command-line tool, the font stayed the same but bullets and indents shifted on one page. If you have the original document, make the change there and create a fresh PDF.\n\nIn PdfCraft for Mac, boxes show which text you can edit. The app uses only openly licensed fonts installed on your computer, so your new text may look different.",
       images: [
         {
           label: "PdfCraft",

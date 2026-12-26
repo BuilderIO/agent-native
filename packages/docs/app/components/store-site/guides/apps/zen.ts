@@ -10,7 +10,7 @@ export const zen: AppGuide = {
   description:
     "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs and protected video won’t play in the Mac and Windows release we reviewed.",
   intro:
-    "If you used Arc, Zen’s sidebar will look familiar right down to the folders of pinned tabs. Can you bring your old spaces with you, and what will you miss when you switch to a browser built on Firefox?",
+    "Zen gives former Arc users a familiar sidebar for their projects, but moving all your tabs takes an extra step.",
   performance: browserPerformance.summary,
   edition:
     "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test",
@@ -21,7 +21,7 @@ export const zen: AppGuide = {
   headline: "Can I organize tabs the way I did in Arc?",
   body: "**Each project can have its own space.** Zen puts tabs down the side, with folders for the pages you pin. You can keep a work project separate from your weekend plans without opening another window.",
   result:
-    "Zen’s release notes describe how to bring your spaces and pinned tabs over from Arc.",
+    "Zen’s import keeps pinned tabs, according to its release notes. For the rest, save the list of links from Arc’s signed-out screen.",
   snag: "There’s no row of tabs along the top, and no setting to bring it back.",
   notes: {
     "your-arc-spaces-imported":
@@ -55,7 +55,7 @@ export const zen: AppGuide = {
           app: "Arc spaces, folders and pinned tabs",
           cells: [
             { status: "unknown", text: "Documented, not tried here" },
-            "Zen’s release notes and code describe this import. Arc was not installed here to try it. Choose “All profiles” if you used more than one.",
+            "Zen’s release notes and code describe this import. Choose “All profiles” if you used more than one. We couldn’t try the import ourselves.",
           ],
         },
         {
@@ -109,7 +109,7 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **Your work and home accounts can share a window without sharing a sign-in.** Zen’s guide says each space has its own tabs, pins and folders. Give each one its own container if you use the same site with two different accounts.",
+            "**You can sign in to the same site twice in one window.** Give your work and personal spaces separate containers. That way you can open your work inbox in one space and your personal inbox in the other.",
           ],
         },
 
@@ -127,7 +127,7 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **Compare two photos, two drafts or two prices without arranging windows.** The pages sit next to each other, and their tabs share one row in the sidebar.",
+            "**Split view is most useful for comparing two pages.** Put two drafts side by side and their tabs share one row in the sidebar.",
           ],
         },
         {
@@ -174,7 +174,7 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, according to Zen’s release notes. **You can tie a site to one space**, so your work tracker always opens with your work tabs. If you used Air Traffic Control in Arc, it’s much the same idea.",
+            "**Zen’s release notes describe a way to keep work links with your work tabs.** If you used Air Traffic Control in Arc, it’s much the same idea.",
           ],
         },
         {
@@ -191,7 +191,7 @@ export const zen: AppGuide = {
         },
         {
           text: [
-            "The picture shows where you set it up. You give it part of the address and pick the space.",
+            "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b. We didn’t check this in 1.27.1b.",
           ],
         },
       ],
@@ -211,7 +211,7 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **It stops one article from becoming twelve tabs.** Zen calls this Glance. It opens a link in a panel over the page you’re reading. Close it and you’re back where you were.",
+            "**Glance is handy when you want to check a reference without losing your place.** The link opens in a panel over the article. Close the panel and you’re back where you were.",
           ],
         },
 
@@ -315,13 +315,12 @@ export const zen: AppGuide = {
   ],
   verdict: {
     intro:
-      "Zen puts the tabs for one project at a time in a slim sidebar, much as Arc did. **Zen’s release notes and code describe an import for spaces, folders and pinned tabs, but it skips unpinned tabs.** We haven’t tried it. You’ll need Firefox add-ons in place of Chrome extensions, and Zen says protected video won’t play in the Mac and Windows release we reviewed.",
+      "**Zen is a good choice if you organized your day around Arc’s spaces.** Its release notes and code describe how to bring over folders and pinned tabs. We couldn’t try the import ourselves. Save your unpinned links separately and look for Firefox versions of your Chrome extensions.",
     good: [
       "**Every project can have its own space.** Zen says you can keep the tabs, pins and folders for each project together. Give each space its own container to keep work and personal sign-ins separate.",
       "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click. In a pinned tab, links to other sites do it without the shortcut.",
       "**You can compare pages in one window.** Zen’s split view fits up to four pages. For reading two drafts side by side, start with two.",
       "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
-      "**Zen’s importer is designed to bring over Arc spaces, folders and pinned tabs.** We haven’t tried it with Arc. It skips unpinned tabs, so open Arc’s signed-out screen and export your links too.",
     ],
     bad: [
       "**Plan on another browser for streaming.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed.",

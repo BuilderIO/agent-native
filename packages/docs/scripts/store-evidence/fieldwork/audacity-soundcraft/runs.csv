@@ -1,0 +1,31 @@
+app,task,round,ms
+Audacity,Open a 30-minute recording,1,3210.09
+Audacity,Open a 30-minute recording,2,3178.64
+Audacity,Open a 30-minute recording,3,3204.34
+Audacity,Open a 30-minute recording,4,3192.65
+Audacity,Open a 30-minute recording,5,3202.74
+Audacity,Limit a 30-minute recording to −6 dB and export it,1,6996.86
+Audacity,Limit a 30-minute recording to −6 dB and export it,2,6933.84
+Audacity,Limit a 30-minute recording to −6 dB and export it,3,6992.3
+Audacity,Limit a 30-minute recording to −6 dB and export it,4,6954.29
+Audacity,Limit a 30-minute recording to −6 dB and export it,5,6947.42
+Audacity,Mix 12 two-minute tracks into one WAV file,1,2838.48
+Audacity,Mix 12 two-minute tracks into one WAV file,2,2841.89
+Audacity,Mix 12 two-minute tracks into one WAV file,3,2841.57
+Audacity,Mix 12 two-minute tracks into one WAV file,4,2854.55
+Audacity,Mix 12 two-minute tracks into one WAV file,5,2819.15
+SoundCraft,Open a 30-minute recording,1,2775.31
+SoundCraft,Open a 30-minute recording,2,2706.79
+SoundCraft,Open a 30-minute recording,3,2751.61
+SoundCraft,Open a 30-minute recording,4,2729.06
+SoundCraft,Open a 30-minute recording,5,2759.83
+SoundCraft,Limit a 30-minute recording to −6 dB and export it,1,49070.33
+SoundCraft,Limit a 30-minute recording to −6 dB and export it,2,49061.73
+SoundCraft,Limit a 30-minute recording to −6 dB and export it,3,49285.97
+SoundCraft,Limit a 30-minute recording to −6 dB and export it,4,49256.49
+SoundCraft,Limit a 30-minute recording to −6 dB and export it,5,49276.22
+SoundCraft,Mix 12 two-minute tracks into one WAV file,1,4715.6
+SoundCraft,Mix 12 two-minute tracks into one WAV file,2,4683.67
+SoundCraft,Mix 12 two-minute tracks into one WAV file,3,4681.34
+SoundCraft,Mix 12 two-minute tracks into one WAV file,4,4688.76
+SoundCraft,Mix 12 two-minute tracks into one WAV file,5,4692.24

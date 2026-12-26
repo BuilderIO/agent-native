@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 import { BeforeAfter, beforeAfterShot } from "../before-after";
+import { darkroomExample } from "./darkroom-example";
 import { apps } from "./store-content";
 import { useModCopy } from "./store-mods-copy";
 import { mods } from "./store-mods-data";
@@ -28,8 +29,7 @@ function ModExample() {
   const path = useStorePath();
   const copy = useModCopy();
   if (!mod || !app) return null;
-  const before = "/store-preview/mods/photocraft-darkroom-before.webp";
-  const after = "/store-preview/mods/photocraft-darkroom-after.webp";
+  const { before, after } = darkroomExample;
   const names = {
     "[app]": (
       <Link

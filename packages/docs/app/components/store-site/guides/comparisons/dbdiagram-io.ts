@@ -336,13 +336,13 @@ export const dbdiagramIo: GuideData = {
   questions: [
     [
       "Can ChartDB open my dbdiagram.io diagram?",
-      "Sometimes. 7 of 20 database designs from our own apps didn’t open in ChartDB, although DBML is listed as an import method. For two of them, ChartDB reported the text was fine but Import did nothing. The other 13 opened and kept their tables, fields, types and keys, but 12 of them lost a setting that starts some text fields empty. None of those 13 had links between tables, so whether links survive is untested. Keep your original DBML until you’ve checked the copy.",
+      "**Not reliably.** Although ChartDB lists DBML import, 7 of 20 app designs failed to open, including two where ChartDB reported the text was fine but Import did nothing. The 13 that opened kept their tables, fields, types and keys (though 12 lost a setting that starts some text fields empty), and none had links between tables, so whether links survive is untested.",
       "ChartDB’s import choices in its code",
       "https://github.com/chartdb/chartdb/blob/ee95448d154cfdcf65264c45745f440c0480ef84/src/dialogs/import-database-dialog/import-database-dialog.tsx",
     ],
     [
       "Can drawDB open my dbdiagram.io diagram?",
-      "Sometimes. Of 24 published designs (19 in SQL and 5 in DBML), 8 couldn’t open in dbdiagram.io, so the DBML from its editor was used for the other 16. drawDB couldn’t open 10 of those. Of the 6 it exported after a column rename, 3 failed to reopen in both editors, 1 came back without its named composite key definitions, and only 2 completed the whole trip. In a separate run, 5 of 20 database designs from our own apps didn’t open in the drawDB edition Get installs, and only 1 came back complete. Keep your original DBML either way. In earlier examples in drawDB’s web editor, table colors and notes on tables and columns came through, but groups and sticky notes didn’t.",
+      "**Only partially, so check the copy before you switch.** Using DBML from the 16 published designs dbdiagram.io could open, only 2 came back complete after a rename in drawDB, and only 1 of 20 app designs did in the edition Get installs (where 12 lost a setting that starts some text fields empty). Keep your original DBML either way.",
       "How dbdiagram.io’s text works",
       "https://dbml.dbdiagram.io/docs/",
     ],

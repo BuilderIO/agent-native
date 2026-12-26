@@ -382,3 +382,111 @@ export const squooshResize: StudyClip = {
   height: 800,
   alt: "A made-up harbor-photo.png image open in Squoosh. Turning Resize on and changing Width from 640 to 320 updates Height to 240 and drops the output from 3.83 kB to 1.91 kB, then turning Resize off restores the start.",
 };
+
+export const ghosttySplit: StudyClip = {
+  src: "/store-preview/apps/ghostty-clip.mp4?v=ea5f85a741",
+  poster: "/store-preview/apps/ghostty-clip.webp?v=2e58689265",
+  width: 1280,
+  height: 800,
+  alt: "Ghostty with a list of harbor files and three passing checks. The window splits in two, with a fresh prompt on the right. Then the right side closes.",
+  caption: "The harbor project is made up.",
+};
+
+export const musescorePlay: StudyClip = {
+  src: "/store-preview/apps/musescore-clip.mp4?v=b560362bfa",
+  poster: "/store-preview/apps/musescore-clip.webp?v=a7777a14bc",
+  width: 1280,
+  height: 800,
+  alt: "A piano score called Harbor Prelude Study in MuseScore Studio. A blue line moves through the first bars as it plays, then playback goes back to the start.",
+  caption: "The piano study is made up.",
+};
+
+export const zedEdit: StudyClip = {
+  src: "/store-preview/apps/zed-clip.mp4?v=2caab4d485",
+  poster: "/store-preview/apps/zed-clip.webp?v=c1fd0f97ce",
+  width: 1280,
+  height: 800,
+  alt: "A TypeScript file about a harbor open in Zed, with the project files on the right. A short phrase is typed at the end of line two, then undone.",
+  caption: "The harbor project is made up.",
+};
+
+export const t3Compose: StudyClip = {
+  src: "/store-preview/apps/t3-clip.mp4?v=45d6976b57",
+  poster: "/store-preview/apps/t3-clip.webp?v=14faa11535",
+  width: 1280,
+  height: 800,
+  alt: "T3 Code’s New chat screen, with app cards below the message box. One line about sailing on Saturday is typed, then cleared without being sent.",
+  caption: "The message is made up.",
+};
+
+export const audacityPlay: StudyClip = {
+  src: "/store-preview/apps/audacity-clip.mp4?v=04329ee938",
+  poster: "/store-preview/apps/audacity-clip.webp?v=6f58f0a182",
+  width: 1280,
+  height: 800,
+  alt: "A track of short made-up tones in Audacity. The playhead moves across the zoomed waveform while the level meter rises, then playback stops and returns to the start.",
+  caption: "The recording is made up.",
+};
+
+export const braveScroll: StudyClip = {
+  src: "/store-preview/apps/brave-clip.mp4?v=290bcb2bd2",
+  poster: "/store-preview/apps/brave-clip.webp?v=9f7cddf280",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Harbor picnic notes page in Brave. The page scrolls down past colored cards, pauses, then scrolls back to the top.",
+  caption: "The Harbor picnic page is made up.",
+};
+
+export const zenScroll: StudyClip = {
+  src: "/store-preview/apps/zen-clip.mp4?v=a9c024b466",
+  poster: "/store-preview/apps/zen-clip.webp?v=6c82e1849a",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Harbor Home page in Zen, with the tabs in a sidebar on the left. The page scrolls down through numbered notes, pauses, then returns to the top.",
+  caption: "The Harbor Home page is made up.",
+};
+
+export const notecraftDrag: StudyClip = {
+  src: "/store-preview/apps/notecraft-clip.mp4?v=fd191ffacb",
+  poster: "/store-preview/apps/notecraft-clip.webp?v=537cd0c037",
+  width: 1280,
+  height: 800,
+  alt: "A Heceta Head note in NoteCraft, with a lighthouse photo below one line of text. The photo is dragged down and to the right, then back to where it started.",
+  caption: "The note is made up.",
+};
+
+export const designcraftMagazine: StudyClip = {
+  src: "/store-preview/apps/designcraft-clip.mp4?v=9ee16ce366",
+  poster: "/store-preview/apps/designcraft-clip.webp?v=f7205bd8d8",
+  width: 1280,
+  height: 800,
+  alt: "The cover of a sample magazine in DesignCraft. Opening the Pages panel switches to a two-page article spread, then returns to the cover.",
+  caption: "The magazine is DesignCraft’s own sample.",
+};
+
+export const opendawPlay: StudyClip = {
+  src: "/store-preview/apps/opendaw-clip.mp4?v=6a4acf5a53",
+  poster: "/store-preview/apps/opendaw-clip.webp?v=9e5319b8c5",
+  width: 1280,
+  height: 800,
+  alt: "A made-up eight-note hi-hat pattern in openDAW Studio. Pressing play moves the playhead across the timeline and piano roll while the level meter rises, then playback stops and rewinds to bar one.",
+  caption: "The pattern is made up.",
+};
+
+export const plannotatorComment: StudyClip = {
+  src: "/store-preview/apps/plannotator-clip.mp4?v=d57a0d8f99",
+  poster: "/store-preview/apps/plannotator-clip.webp?v=8fa1c91da9",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Harbor ferry rollout plan in Plannotator. Selecting a phrase adds a comment card in the Annotations panel on the right, then the annotation is deleted.",
+  caption: "The plan is made up.",
+};
+
+export const opencutTimeline: StudyClip = {
+  src: "/store-preview/apps/opencut-clip.mp4?v=1fa6761e07",
+  poster: "/store-preview/apps/opencut-clip.webp?v=6c02f26474",
+  width: 1280,
+  height: 800,
+  alt: "OpenCut Classic with three color-card clips in Assets. Dragging an amber clip and a text overlay onto the timeline plays them together, then deleting the clips restores the empty timeline.",
+  caption: "The color cards are made up.",
+};

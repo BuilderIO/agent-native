@@ -174,7 +174,7 @@ export const capcutAlternatives: AlternativesGuide = {
         bad: [
           "**Check the last line before exporting.** Subtitles longer than the film can keep playing over a black screen after the last shot.",
           "**Plan to build your first layout yourself.** On a Mac, Concat showed an empty template gallery. You can save your own project as a template, but we haven’t tried reusing one.",
-          "**Check your device first.** macOS initially blocked our copy of Concat during its signing check. Concat’s guide lists Android for phones and says there’s no current iPhone build.",
+          "**Check your device first.** Concat’s guide lists Android for phones and says there’s no current iPhone build.",
         ],
         quotes: [
           {
@@ -466,7 +466,7 @@ export const capcutAlternatives: AlternativesGuide = {
           "**Keep captions editable.** In FilmCraft’s Mac app, we corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
         ],
         bad: [
-          "**Don’t count on a rough cut from another editor.** Premiere timelines opened in FilmCraft’s web edition without their clip links: none of the 12 exported timelines opened correctly there. FilmCraft’s command-line tool did open a Kdenlive timeline with its media links intact.",
+          "**Check any rough cut you import.** FilmCraft’s makers call it an alpha. Check the clips, titles and transitions before you continue editing. Premiere timelines opened in FilmCraft’s web edition without their clip links: none of the 12 exported timelines opened correctly there. FilmCraft’s command-line tool did open a Kdenlive timeline with its media links intact.",
           "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is disabled in version 0.21.1.",
           "**Keep a copy of your titles.** We saved an edit as XML and AAF with FilmCraft’s command-line tool. When we reopened both files there, the title was missing.",
         ],

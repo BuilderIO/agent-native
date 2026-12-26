@@ -286,7 +286,7 @@ export const zed: AppGuide = {
           app: "VS Code settings (fonts, tabs, autosave, terminal)",
           cells: [
             { status: "partial", text: "Documented import" },
-            "Those settings can be imported and VS Code’s standard shortcuts used, by Zed’s documentation, and debug setups saved in your project are read.",
+            "Zed’s guide says you can import these settings and use VS Code’s standard shortcuts. Zed also reads debug configurations saved in your project.",
           ],
         },
         {
@@ -312,7 +312,7 @@ export const zed: AppGuide = {
     },
   },
   takeaway:
-    "**Try Zed if you often edit several files together** or want to use Claude Code or Codex beside your code. **Keep VS Code for notebooks, its merge editor or an extension you can’t replace.** Stay with Cursor if you’d miss Tab. Open a real project in Zed for a week and note each time you go back.",
+    "**Try Zed if you often edit several files together** or want to use Claude Code or Codex beside your code. **Keep VS Code for notebooks, its merge editor or an extension you can’t replace.** Stay with Cursor if you’d miss its Tab suggestions. Open a real project in Zed for a week and note each time you go back.",
   feedback:
     "The grades compare Zed with VS Code. We used both Mac apps to edit files, run a program in the terminal, debug it, review Git changes and resolve a merge conflict. Other features come from documentation and public code. We used Cursor’s documentation, pictures and user reports for the advice on switching from Cursor. Development tracks months with a dated public release from December 2025 through November 2026. Comments on how fast Zed feels come from users.",
   method: [

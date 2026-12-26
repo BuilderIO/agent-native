@@ -212,7 +212,8 @@ export const pitch: GuideData = {
         },
         {
           text: "open-slide's PDF exporter is genuinely good at these",
-          source: "GitHub, 2026, on fonts and shadows (not included in the count)",
+          source:
+            "GitHub, 2026, on fonts and shadows (not included in the count)",
           href: "https://github.com/open-slide/open-slide/issues/404",
         },
         {

@@ -1,8 +1,10 @@
+import { pixelmatorTrial } from "../pixelmator-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmator: GuideData = {
   slug: "pixelmator",
+  trial: pixelmatorTrial,
   grid: {
     apps: ["Pixelmator Pro", "Compositor", "PhotoCraft"],
     rows: [
@@ -43,7 +45,7 @@ export const pixelmator: GuideData = {
         id: "remove-an-object",
         name: "Remove an object from a photo",
         values: ["partial", "partial", "partial"],
-        note: "Expect some cleanup after removing something large in any of the three. We drew the same outline around a bus in each app and ran its automatic fill once. Pixelmator Pro's subscription version came closest, but left a copied piece of hill and a doubled pile of rocks. Compositor left a gap in the horizon, and PhotoCraft's Mac app left a mound of repeated rock with a visible outline. Both free apps removed a small star, which we didn't try in Pixelmator Pro.",
+        note: "Expect some cleanup after removing something large in any of the three. On the same bus photo, with an outline drawn and the automatic fill run once in each app, Pixelmator Pro's subscription version came closest but left a copied piece of hill and a doubled pile of rocks. Compositor left a gap in the horizon, and PhotoCraft's Mac app left a mound of repeated rock with a visible outline. Both free apps removed a small star, which we didn't try in Pixelmator Pro.",
         sources: [
           "https://support.apple.com/guide/pixelmator-pro/repair-remove-and-clone-objects-in-images-pixc5f9d789e/mac",
           "https://github.com/robbietilton/Compositor/blob/56447ac7a2b1fee9630e6649072bd8844dd5869a/Compositor/Document/ContentFill.swift",

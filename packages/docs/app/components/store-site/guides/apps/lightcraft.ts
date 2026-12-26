@@ -70,7 +70,7 @@ export const lightcraft: AppGuide = {
     caption: "This is LightCraft’s web edition.",
   },
   headline: "How does LightCraft feel next to Lightroom?",
-  body: "In LightCraft for Mac, **light, color, effects and detail follow much the same order as in Lightroom.** LightCraft’s makers still call it alpha software.",
+  body: "**You won’t have to relearn the basics.** In LightCraft for Mac, light, color, effects and detail follow much the same order as in Lightroom. Its makers still call it alpha software, so keep a second copy of anything you can’t reshoot.",
   result:
     "Star ratings stay put after you restart LightCraft for Mac, and they go into the exported JPEG too.",
   snag: "Pick flags may not leave the Mac app’s library. We couldn’t find ours in the exported JPEG, so use stars if you want the rating in the file.",
@@ -114,7 +114,7 @@ export const lightcraft: AppGuide = {
         },
       ],
     },
-    body: "**Check your camera and the kind of RAW file it saves.** LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say some Nikon, Olympus and OM System files open only as previews. When we matched Lightroom’s sliders on the same Canon RAW files, the pictures weren’t identical.",
+    body: "**Expect to redo some of your color.** Lightroom’s slider settings gave us a different picture from the same Canon RAW files in LightCraft. If clients expect every shoot to match, or your style depends on one finished look, that’s a reason to stay with Lightroom.\n\nCheck your camera too. LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say some Nikon, Olympus and OM System files open only as previews, so you can’t edit the full RAW.",
     evidence: {
       label: "What LightCraft's makers say about RAW files",
       href: "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/raw-parity.md",
@@ -123,7 +123,19 @@ export const lightcraft: AppGuide = {
   takeaway:
     "**Try LightCraft if you sort and edit on one computer.** Start with a copy of a finished shoot. Keep Lightroom if you edit on your phone, share web albums or need years of finished edits to look the same.",
   feedback:
-    "In LightCraft 0.23.0 for Mac, our Canon RAW photos opened. We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We placed the gradient separately in each app, so the two pictures cover slightly different areas. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. In LightCraft’s web edition, we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58.",
+    "One person found LightCraft’s layout very close to Lightroom’s. Another couldn’t get their photos to look good, and a third was let down by the masking.",
+  method: [
+    [
+      "In LightCraft 0.23.0 for Mac, our Canon RAW photos opened. We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We placed the gradient separately in each app, so the two pictures cover slightly different areas. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. In LightCraft’s web edition, we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58.",
+    ],
+    [
+      "For the star rating, we exported a JPEG from LightCraft 0.22.0 for Mac with Metadata set to All. The five stars were in its EXIF and XMP. We couldn’t find the Pick flag in either, and we haven’t opened that JPEG in Lightroom. ",
+      {
+        text: "How we checked the JPEG",
+        href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/README.md#keeping-a-rating-in-a-resized-jpeg",
+      },
+    ],
+  ],
   original: "lightroom",
   studies: {},
   credits: [
@@ -135,11 +147,11 @@ export const lightcraft: AppGuide = {
     {
       kind: "story",
       id: "compare-shots",
-      heading: "Can you compare two similar shots in LightCraft?",
+      heading: "Is LightCraft good for picking the best shots?",
       blocks: [
         {
           text: [
-            "Yes, and it makes the sharper one easy to spot. In LightCraft for Mac, pick two photos, open Compare and zoom in. **Both move together, so you see the same detail in each.** Flagging a favorite can leave both photos selected, so click just the one you want before exporting. In the Agent-Native version, the optional Blink Compare mod switches between the two shots at the same zoom.",
+            "**Yes, if you like to choose by eye.** Put two similar shots side by side in LightCraft for Mac and zoom in. Both move together, so the softer one gives itself away, just as in Lightroom. LightCraft’s makers say it can also group similar shots and spot blurry ones, but it can’t tell when someone’s eyes are closed. For weddings and group portraits, you’d still check every face.\n\n**Mark your picks with stars.** They go into the exported JPEG, while our Pick flag didn’t turn up there. Before you export, click just the one you want, because flagging a favorite can leave both photos selected. In the Agent-Native version, the optional Blink Compare mod switches between two shots at the same zoom.",
           ],
         },
         {
@@ -178,8 +190,8 @@ export const lightcraft: AppGuide = {
     {
       kind: "images",
       id: "darken-the-sky",
-      heading: "Can you darken just the sky in LightCraft?",
-      body: "Yes. In LightCraft for Mac, you drag a gradient down from the top of the photo, as in Lightroom. **A red overlay shows where the sky will darken**, and the effect fades out gradually, so you can keep it off whatever is below. Be more careful with the automatic Sky mask. On a lake photo in the web edition, it took in part of the mountains.",
+      heading: "Can you fix one part of a photo in LightCraft?",
+      body: "**Yes for skies, but it’s slower for people.** Drag a gradient down from the top of the photo, as in Lightroom, and the effect fades out before it reaches whatever is below. A red overlay shows what will change.\n\n**Don’t count on one-click selections.** On a lake photo in the web edition, Sky took in part of the mountains. Lightroom can pick out each person, then just their hair or skin, while in LightCraft you’d brush over those by hand. That’s fine for a landscape and tiring across a set of portraits.",
       images: [
         {
           label: "LightCraft for Mac",
@@ -238,22 +250,6 @@ export const lightcraft: AppGuide = {
           href: "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland.jpg",
         },
         " (both CC0).",
-      ],
-    },
-    {
-      kind: "story",
-      id: "ratings-travel",
-      heading: "Does a LightCraft star rating travel with a JPEG?",
-      blocks: [
-        {
-          text: [
-            "**Stars do, but Pick flags may not.** LightCraft 0.22.0 for Mac wrote our five stars into the exported JPEG’s EXIF and XMP with Metadata set to All. We couldn’t find the Pick flag in either, and we haven’t opened that JPEG in Lightroom. ",
-            {
-              text: "How we checked the JPEG",
-              href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/README.md#keeping-a-rating-in-a-resized-jpeg",
-            },
-          ],
-        },
       ],
     },
   ],

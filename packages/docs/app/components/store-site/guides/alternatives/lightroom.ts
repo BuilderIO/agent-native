@@ -359,7 +359,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Catalog and XMP reading come from the makers' documentation. The RAW results come from our tests. Some Nikon, Olympus and OM System files open only as previews in LightCraft.",
+        "Catalog and XMP reading come from the makers' documentation and weren't tested. The RAW results are hands-on. Some Nikon, Olympus and OM System files open only as previews in LightCraft.",
     },
     body: "**Export a full-size photo before you move the rest.** Compare its skin tones and bright skies with your finished version. Lightroom presets can look different in LightCraft, even at matching slider values, so check one on a familiar photo.",
     evidence: {
