@@ -460,6 +460,25 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo: "Select the words and choose Loop selection. Press Escape to stop.",
   },
+  "stackedit-paste-table": {
+    intro:
+      "Paste spreadsheet cells into a Markdown document without typing the table separators.",
+    points: [
+      "The first row becomes the header and line breaks stay inside their cells.",
+      "Ordinary text stays as it is. For a table, copy a rectangle with at least two rows and two columns.",
+    ],
+    howTo:
+      "Copy the range from a spreadsheet and paste it into the StackEdit editor.",
+  },
+  "stackedit-check-anchors": {
+    intro: "Find links that stopped working after you renamed a heading.",
+    points: [
+      "You can jump from a broken link in the list to the spot that needs editing.",
+      "The check only covers links to sections in the current preview.",
+    ],
+    howTo:
+      "Right-click a section link in the preview and choose Check anchors.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
