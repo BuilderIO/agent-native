@@ -12,3 +12,21 @@ The [US App Store](https://apps.apple.com/us/app/helio-sequencer/id6502380900?se
 ## openDAW
 
 - Mixed · [Making a beat and looking for more control](https://news.ycombinator.com/item?id=43016115)
+
+## Ente Photos
+
+- Positive · [50754988](https://news.ycombinator.com/item?id=50754988), [50241452](https://news.ycombinator.com/item?id=50241452), [49793430](https://news.ycombinator.com/item?id=49793430), [49599798](https://news.ycombinator.com/item?id=49599798), [48769158](https://news.ycombinator.com/item?id=48769158), [47787290](https://news.ycombinator.com/item?id=47787290), [47520600](https://news.ycombinator.com/item?id=47520600), [47520551](https://news.ycombinator.com/item?id=47520551), [47309346](https://news.ycombinator.com/item?id=47309346), [45350383](https://news.ycombinator.com/item?id=45350383), [45170966](https://news.ycombinator.com/item?id=45170966)
+- Mixed · [50219694](https://news.ycombinator.com/item?id=50219694), [48558599](https://news.ycombinator.com/item?id=48558599), [47305714](https://news.ycombinator.com/item?id=47305714), [44432342](https://news.ycombinator.com/item?id=44432342)
+- Negative · [50694161](https://news.ycombinator.com/item?id=50694161), [48937814](https://news.ycombinator.com/item?id=48937814), [47529692](https://news.ycombinator.com/item?id=47529692)
+
+## InvokeAI
+
+- Positive · [49274809](https://news.ycombinator.com/item?id=49274809), [48734580](https://news.ycombinator.com/item?id=48734580), [41734797](https://news.ycombinator.com/item?id=41734797), [38489060](https://news.ycombinator.com/item?id=38489060), [36497016](https://news.ycombinator.com/item?id=36497016)
+- Mixed · [42366659](https://news.ycombinator.com/item?id=42366659), [39712409](https://news.ycombinator.com/item?id=39712409), [38492434](https://news.ycombinator.com/item?id=38492434), [38411181](https://news.ycombinator.com/item?id=38411181)
+- Negative · [44005512](https://news.ycombinator.com/item?id=44005512), [38981391](https://news.ycombinator.com/item?id=38981391), [38494465](https://news.ycombinator.com/item?id=38494465)
+
+## LilyPond and Frescobaldi
+
+- Positive · [48902741](https://news.ycombinator.com/item?id=48902741), [45095534](https://news.ycombinator.com/item?id=45095534), [43912582](https://news.ycombinator.com/item?id=43912582), [41364147](https://news.ycombinator.com/item?id=41364147), [39489097](https://news.ycombinator.com/item?id=39489097), [39489087](https://news.ycombinator.com/item?id=39489087), [39488784](https://news.ycombinator.com/item?id=39488784), [39486896](https://news.ycombinator.com/item?id=39486896), [36703292](https://news.ycombinator.com/item?id=36703292)
+- Mixed · [39488938](https://news.ycombinator.com/item?id=39488938), [39487066](https://news.ycombinator.com/item?id=39487066), [39486858](https://news.ycombinator.com/item?id=39486858), [37733178](https://news.ycombinator.com/item?id=37733178)
+- Negative · [36702835](https://news.ycombinator.com/item?id=36702835)

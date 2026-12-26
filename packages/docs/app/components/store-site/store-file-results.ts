@@ -28,6 +28,8 @@ type FileResults = Partial<
     {
       label: string;
       total: number;
+      /** When an app used a different number of files from the rest of the set. */
+      totals?: Partial<Record<string, number>>;
       passed: Partial<Record<string, number>>;
       /** What the files are, in a sentence that starts “Graded on”. */
       note?: string;
@@ -59,7 +61,7 @@ export function fileGrade(
   return test && passed !== undefined
     ? {
         passed,
-        total: test.total,
+        total: test.totals?.[app] ?? test.total,
         label: test.label,
         // The set’s note says which files we tried. With no way to open them, we tried none.
         note: test.instead?.[app] ? undefined : test.note,

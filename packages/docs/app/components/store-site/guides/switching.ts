@@ -32,11 +32,9 @@ const evidence =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/";
 /** The template count behind the line under the grades, such as “16 of 19”. */
 const templates = (app: string): FileCell | undefined => {
-  const count = /^\d+ of \d+/.exec(
-    fileGrade("photoshop", app)?.note ?? "",
-  )?.[0];
-  return count
-    ? { status: "partial", text: count + " looked right" }
+  const result = fileGrade("photoshop", app);
+  return result?.total
+    ? { status: "partial", text: `${result.passed} of ${result.total} looked right` }
     : undefined;
 };
 

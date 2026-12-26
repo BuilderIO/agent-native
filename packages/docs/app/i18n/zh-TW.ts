@@ -4214,6 +4214,8 @@ const messages = {
     levelFullSource: "完整原始碼",
     levelExtensions: "擴充功能",
     levelSettings: "設定",
+    fileCount: "{{total}} 個檔案中有 {{passed}} 個通過",
+    reportCount: "{{count}} 則回饋",
     notYetGraded: "尚未評分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不適用",
