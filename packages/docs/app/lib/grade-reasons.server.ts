@@ -1117,8 +1117,7 @@ export const gradeReasons: Partial<
     },
     Miro: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because our test account could only join an existing Miro team.",
+        sentence: "We haven’t tested this. It needs a Miro account.",
         status: "Not tested",
       },
       Performance: {
@@ -2108,8 +2107,7 @@ export const gradeReasons: Partial<
     },
     Miro: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because our test account could only join an existing Miro team.",
+        sentence: "We haven’t tested this. It needs a Miro account.",
         status: "Not tested",
       },
       Performance: {
