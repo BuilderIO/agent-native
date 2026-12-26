@@ -14,7 +14,7 @@ export const mailcraft: AppGuide = {
     "**Try the classic Outlook layout in Apps & Mods.** To open a .pst file or connect your Microsoft 365 work account, download MailCraft’s desktop app and check that you can sign in and send mail.",
   verdict: {
     intro:
-      "**The version in Agent-Native lets you try the layout with sample mail.** To read your own messages, you’ll need MailCraft’s free, open-source desktop app for Windows, Mac or Linux. Its makers describe support for Outlook archives and Microsoft 365 work accounts. We didn’t connect an account or import an archive.",
+      "**The version in Agent-Native lets you try the layout with sample mail.** It can also open mail you saved on this computer as .eml or .mbox files, but it can’t connect to a live inbox, send or receive mail. For that, you’ll need MailCraft’s free, open-source desktop app for Windows, Mac or Linux. Its makers describe support for Outlook archives and Microsoft 365 work accounts. We didn’t connect an account or import an archive.",
     good: [
       "**The layout is familiar if you use classic Outlook.** MailCraft’s guide says you can shrink the ribbon to one row to leave more room for your mail.",
       "**The desktop app can bring your old mail with you.** MailCraft says it imports mail, contacts, calendar entries and tasks from an Outlook .pst file and keeps them on your computer. Notes and journal entries are kept, but there’s no screen to read them in yet. If you go back to Outlook, MailCraft can’t save a .pst for you.",
@@ -41,10 +41,10 @@ export const mailcraft: AppGuide = {
   ],
   originalLead: "/store-preview/interfaces/notesui-outlook.webp",
   headline: "Does MailCraft feel like Outlook?",
-  body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** The Agent-Native version opens a sample mailbox in that layout, so you can try the arrangement before you connect an account.",
+  body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** The Agent-Native version opens a sample mailbox in that layout, so you can try the arrangement. Mail saved as .eml or .mbox files opens in it too.",
   result:
     "MailCraft is free. MailCraft for Business adds paid deployment, support and features for organizations. You keep your address and your mail provider, so any charges for your mailbox continue.",
-  snag: "The Agent-Native version opens a sample mailbox. To use your own account, download the desktop app from MailCraft.",
+  snag: "The Agent-Native version opens a sample mailbox and can read .eml or .mbox files saved on this computer. To use your own account live, download the desktop app from MailCraft.",
   comparison: "Features",
   tradeoff:
     "**MailCraft’s desktop app looks strongest for handling several inboxes on Linux.** Its makers describe a combined list, rules and Outlook archive imports. Check two things before you move a work account. MailCraft can’t open or save attachments from encrypted messages, and it can’t book a meeting room.",
@@ -56,6 +56,13 @@ export const mailcraft: AppGuide = {
         "Start with one account in the desktop app, send yourself a message, and keep Outlook installed while you check.",
       columns: ["Result", "What to expect"],
       rows: [
+        {
+          app: ".eml or .mbox file (Agent-Native version)",
+          cells: [
+            { status: "partial", text: "Local files only" },
+            "The Agent-Native version can open .eml and .mbox mail files saved on this computer. It can’t connect to a live inbox, send or receive mail, or open .pst files; those need the desktop app.",
+          ],
+        },
         {
           app: ".pst file (desktop app)",
           cells: [

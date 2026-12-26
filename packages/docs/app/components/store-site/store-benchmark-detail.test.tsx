@@ -295,13 +295,25 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
       expect(benchmarkHref(row)).toBe(
         review?.path ?? page.path + "#score-" + row.id,
       );
-      expect(review ? reviewReport(review).score : row).toEqual(row);
+      const shown = review ? reviewReport(review).score : row;
+      // oracle-change: A review can show a grade from the paired CapCut test that the overview leaves out.
+      const paired = ["kdenlive", "shotcut"].includes(row.id);
+      expect(shown.performance !== null && row.performance === null).toBe(
+        paired,
+      );
+      const {
+        performanceHref: _href,
+        performanceNote: _note,
+        performanceRange: _range,
+        ...rest
+      } = shown;
+      expect(row).toEqual(paired ? { ...rest, performance: null } : shown);
       const listed = page.scores?.some(({ id }) => id === row.id);
       // Only a review can bring an app its guide doesn’t list.
       expect(listed || review).toBeTruthy();
       if (!listed) continue;
       // oracle-change: Only the explanation can differ between a review and its guide.
-      const { reasons: _reasons, ...score } = row;
+      const { reasons: _reasons, ...score } = shown;
       expect(page.scores).toContainEqual(expect.objectContaining(score));
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
       expect(decodeHtml(html)).toContain(row.app);

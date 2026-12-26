@@ -13,7 +13,7 @@ export const googlePhotos: GuideData = {
         note: "Google Photos and the full version of Immich can back up photos automatically on iPhone and Android once you turn on backup. In Immich, you choose which albums to include. Your phone can’t connect to the copy of Immich that Get installs. Ente Photos backs up selected phone albums in the background in original quality, but Ente says background sync is not currently consistent on iOS and some Android phones, and a large first iPhone backup may need the app kept open.",
         sources: [
           "https://support.google.com/photos/answer/6193313?hl=en",
-          "https://docs.immich.app/features/mobile-backup",
+          "https://github.com/immich-app/immich/blob/v4.0.1/mobile/lib/providers/backup/backup.provider.dart#L259-L301",
           "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/features/backup-and-sync/index.md",
         ],
       },
@@ -23,7 +23,7 @@ export const googlePhotos: GuideData = {
         values: ["verified", "verified", "verified"],
         note: "Immich groups photos by month and day in date order, and its scrubber jumps to a month or year. In Google Photos, search for the date the picture was taken. A scan may have the date it was scanned instead. In Ente Photos, type a date, month or year in the search bar.",
         sources: [
-          "https://support.google.com/photos/answer/6306652?hl=en",
+          "https://support.google.com/photos/answer/6306652?co=GENIE.Platform%3DDesktop&hl=en",
           "https://github.com/immich-app/immich/blob/v3.4.3/web/src/lib/components/timeline/Scrubber.svelte#L336-L341",
           "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/features/search-and-discovery/index.md",
         ],
@@ -54,10 +54,10 @@ export const googlePhotos: GuideData = {
         id: "albums-that-several-people-add-to",
         name: "Albums that several people add to",
         values: ["verified", "partial", "verified"],
-        note: "In the full version of Immich, people with an account on your server can add photos. You can also let guests upload through a link. The copy that Get installs doesn’t accept connections from other devices. Ente Photos lets collaborators add photos to a shared album, and a public link can allow adding photos too.",
+        note: "In the full version of Immich, people you invite as editors can add photos. You can also let guests upload through a link. The copy that Get installs doesn’t accept connections from other devices. Ente Photos lets collaborators add photos to a shared album, and a public link can allow adding photos too.",
         sources: [
           "https://support.google.com/photos/answer/6131416?hl=en",
-          "https://docs.immich.app/features/sharing",
+          "https://github.com/immich-app/immich/blob/v4.0.1/server/src/utils/access.ts#L165-L281",
           "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/features/sharing-and-collaboration/collaboration.md",
         ],
       },
@@ -241,9 +241,9 @@ export const googlePhotos: GuideData = {
     ],
     [
       "Can I use Immich on my iPhone and my partner's Android?",
-      "Yes. Both have an app, and each person gets their own account and library.",
-      "Immich's phone apps",
-      "https://docs.immich.app/features/mobile-backup",
+      "Yes, with the full version on a server both phones can reach. The version Get installs accepts connections only from the same computer.",
+      "Immich’s phone backup code",
+      "https://github.com/immich-app/immich/blob/v4.0.1/mobile/lib/providers/backup/backup.provider.dart#L259-L301",
     ],
     [
       "What happens if my Immich computer dies?",
