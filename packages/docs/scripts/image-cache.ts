@@ -38,7 +38,7 @@ export function imageCache(
   kind: "pictures" | "cards",
   generator: URL,
   extraInputs?: () => string,
-  root = process.env.GITHUB_ACTIONS
+  root = process.env.CI === "true"
     ? fileURLToPath(new URL("../.generated/image-cache/", import.meta.url))
     : undefined,
 ) {
