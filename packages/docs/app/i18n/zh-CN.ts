@@ -4186,9 +4186,9 @@ const zhCN = {
     lightroomClassicGrade:
       "darktable 的评分是 C，Lightroom Classic 和 RawTherapee 的评分都是 D。调亮照片时 darktable 最快，导出照片时 Lightroom Classic 最快。显示新文件夹时，Lightroom Classic 用时比另外两款长得多；调亮和导出照片时，RawTherapee 用时长得多。",
     designAppsTimed:
-      "FigCraft 和 OpenPencil 的速度评分只比较这两款应用，测试用的是一个有 9,704 个图层的大型设计文件。如果文件较小，两者的差距可能会小得多。FigCraft 在浏览器中运行，使用的是我们自己 Mac 上的副本，因此它的用时不包括加载网页应用的时间。Figma 和 Agent-Native Design 没有参加这项测试。",
+      "FigCraft 和 OpenPencil 的速度评分只比较这两款应用，测试用的是一个有 9,704 个图层的大型设计文件。如果文件较小，两者的差距可能会小得多。FigCraft 在浏览器中运行，使用的是同一台 Mac 上的副本，因此它的用时不包括加载网页应用的时间。Figma 和 Agent-Native Design 没有参加这项测试。",
     databaseAppsTimed:
-      "drawDB 和 ChartDB 的速度评分只比较这两款应用，测试用的是一个虚构的、有 2,000 张表的数据库。两者都在浏览器中运行，使用的是我们自己 Mac 上的副本。dbdiagram.io 没有参加这项测试。",
+      "drawDB 和 ChartDB 的速度评分只比较这两款应用，测试用的是一个虚构的、有 2,000 张表的数据库。两者都在浏览器中运行，使用的是一台租用的 Mac 上的副本。dbdiagram.io 没有参加这项测试。",
   },
   grades: {
     app: "应用",
