@@ -1,4 +1,6 @@
+import { appAbout } from "./app-about";
 import type { PluralLocaleMessages } from "./en-US";
+import about from "./guides/zh-CN/app-about.json";
 
 const zhCN = {
   alternatives: {
@@ -618,6 +620,7 @@ const zhCN = {
       },
     },
     listing: {
+      ...appAbout(about),
       opendesign: {
         overview: "在本地版 OpenDesign 中审阅原型，针对具体元素提问。",
         features: {

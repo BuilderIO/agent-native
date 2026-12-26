@@ -1,4 +1,6 @@
+import { appAbout } from "./app-about";
 import type { PluralLocaleMessages } from "./en-US";
+import about from "./guides/fr-FR/app-about.json";
 
 const frFR = {
   alternatives: {
@@ -674,6 +676,7 @@ const frFR = {
       },
     },
     listing: {
+      ...appAbout(about),
       opendesign: {
         overview:
           "Examinez un prototype dans une version locale d’OpenDesign et posez des questions sur chaque élément.",

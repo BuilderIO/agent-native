@@ -1,4 +1,6 @@
+import { appAbout } from "./app-about";
 import type { PluralLocaleMessages } from "./en-US";
+import about from "./guides/ar-SA/app-about.json";
 
 const arSA = {
   alternatives: {
@@ -649,6 +651,7 @@ const arSA = {
       },
     },
     listing: {
+      ...appAbout(about),
       opendesign: {
         overview:
           "راجع نموذجاً أولياً في نسخة محلية من OpenDesign واترك أسئلتك على عناصر محددة.",

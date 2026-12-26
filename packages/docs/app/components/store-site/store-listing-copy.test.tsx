@@ -2,7 +2,7 @@ import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { useListingCopy, listingCopy } from "./store-listing-copy";
 
 function Probe({ id }: { id: string }) {
@@ -20,13 +20,15 @@ function Probe({ id }: { id: string }) {
 }
 
 describe("useListingCopy localized app-about packs", () => {
-  it("renders translated overview and features for de-DE, ja-JP, and ar-SA", () => {
-    const enMailcraft = listingCopy("mailcraft")!;
+  it("renders translated overview and features for de-DE, ja-JP, and ar-SA", async () => {
+    const enMailcraft = listingCopy("mailcraft");
+    if (!enMailcraft) throw new Error("Missing MailCraft listing");
     for (const locale of ["de-DE", "ja-JP", "ar-SA"] as const) {
       const html = renderToStaticMarkup(
         <AgentNativeI18nProvider
           catalog={docsI18nCatalog}
           initialLocale={locale}
+          initialMessages={await loadDocsMessages(locale)}
         >
           <Probe id="mailcraft" />
         </AgentNativeI18nProvider>,

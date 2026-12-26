@@ -1,4 +1,6 @@
+import { appAbout } from "./app-about";
 import enUS from "./en-US";
+import about from "./guides/hi-IN/app-about.json";
 
 const hiIN = {
   alternatives: {
@@ -641,6 +643,7 @@ const hiIN = {
       },
     },
     listing: {
+      ...appAbout(about),
       opendesign: {
         overview:
           "OpenDesign के स्थानीय संस्करण में प्रोटोटाइप की समीक्षा करें और अलग-अलग हिस्सों पर सवाल छोड़ें।",

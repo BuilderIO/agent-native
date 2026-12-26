@@ -1,4 +1,6 @@
+import { appAbout } from "./app-about";
 import type { PluralLocaleMessages } from "./en-US";
+import about from "./guides/ko-KR/app-about.json";
 
 const koKR = {
   alternatives: {
@@ -658,6 +660,7 @@ const koKR = {
       },
     },
     listing: {
+      ...appAbout(about),
       opendesign: {
         overview:
           "로컬 버전의 OpenDesign에서 프로토타입을 검토하고 각 요소에 질문을 남길 수 있습니다.",
