@@ -18,7 +18,7 @@ export const lightroomTrial: Trial = {
     darktable:
       "darktable brightened 20 raw photos quickest, but needed about twice as long as Lightroom Classic to export them.",
     LightCraft:
-      "LightCraft showed the new photos quicker than Lightroom Classic and brightened them quicker than RawTherapee, but exporting 20 full-size JPEGs in Google Chrome 159.0.8154.113 took about six and a half minutes. We timed our own Agent-Native web build of LightCraft 0.23.0 (published in Agent-Native Desktop 0.2.2233), which includes our patch for the large-RAW export crash; LightCraft’s own release doesn’t include that fix, and Get on this page is still paused.",
+      "LightCraft showed the new photos quicker than Lightroom Classic and brightened them quicker than RawTherapee, but exporting 20 full-size JPEGs in Chrome took about six and a half minutes. We timed our own Agent-Native web build of LightCraft, which includes our patch for the large-RAW export crash; LightCraft’s own release doesn’t include that fix, and Get on this page is still paused.",
   },
   translatedNotes: [
     "speed.lightroomClassicTimed",

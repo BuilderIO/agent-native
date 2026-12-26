@@ -14,7 +14,7 @@ export const sibeliusTrial: Trial = {
   summary,
   method: method + " " + limits,
   source,
-  gradeNotes: {
+  detailNotes: {
     "LilyPond and Frescobaldi":
       "Our speed test used LilyPond 2.24.3. The MusicXML file check on this page used LilyPond 2.24.4.",
   },

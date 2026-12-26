@@ -17,9 +17,13 @@ export const abletonLiveTrial: Trial = {
     "Ableton Live":
       "We didn’t time Ableton Live because we don’t have a signed-in copy.",
     Helio:
-      "We timed Helio 3.18 on Linux without a graphics card, using the same SoundFont as openDAW. Most other checks on this page used Helio 3.18 on a Mac.",
+      "We timed Helio on Linux without a graphics card, using the same SoundFont as openDAW. Most other checks on this page used Helio on a Mac.",
     openDAW:
-      "We timed openDAW Studio on Linux without a graphics card in Chrome for Testing 159.0.8154.112, using the same SoundFont as Helio. Opening the note editor counts in its first job.",
+      "We timed openDAW Studio on Linux without a graphics card, using the same SoundFont as Helio. Opening the note editor counts in its first job.",
+  },
+  detailNotes: {
+    Helio: "Our Linux speed test and Mac feature checks both used Helio 3.18.",
+    openDAW: "We timed openDAW Studio in Chrome for Testing 159.0.8154.112.",
   },
   images: [],
   runs: [

@@ -400,6 +400,7 @@ export function buildReviewPages(
               r.app + " · " + task.task + " (ms) · " + task.ms.join(", "),
           ),
         ),
+        ...new Set(t.runs.flatMap(({ app }) => t.detailNotes?.[app] ?? [])),
         t.method,
         "[Measurements](" + t.source + ")",
       ]),

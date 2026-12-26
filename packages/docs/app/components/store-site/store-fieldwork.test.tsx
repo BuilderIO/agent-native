@@ -870,9 +870,12 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   assert(review);
   const report = reviewReport(review);
   expect(report.score.performance).toBeCloseTo(7.3048, 4);
+  // oracle-change: Version numbers move out of visible gradeNotes into method/Show all timings.
   expect(report.score.performanceNote).toContain(
-    "exporting 20 full-size JPEGs in Google Chrome 159.0.8154.113 took about six and a half minutes",
+    "exporting 20 full-size JPEGs in Chrome took about six and a half minutes",
   );
+  expect(report.score.performanceNote).not.toContain("159.0.8154.113");
+  expect(fieldwork.trial.method).toContain("Google Chrome 159.0.8154.113");
   expect(report.originalScores.performanceNote).toContain(
     "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D.",
   );
@@ -898,10 +901,15 @@ it("grades SolidCraft and FreeCAD on one model and leaves SOLIDWORKS ungraded", 
     [5126.8, 4648.3],
     [657, 1398.1],
   ]);
-  for (const id of ["solidcraft", "freecad"]) {
+  // oracle-change: Timed-version notes live in detailNotes (shown inside Show all timings), not visible gradeNotes.
+  for (const [id, name] of [
+    ["solidcraft", "SolidCraft"],
+    ["freecad", "FreeCAD"],
+  ] as const) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
-    expect(reviewReport(review).score.performanceNote).toMatch(
+    expect(reviewReport(review).score.performanceNote).toBeUndefined();
+    expect(fieldwork.trial.detailNotes?.[name]).toMatch(
       /^We timed (SolidCraft 0\.71\.0|FreeCAD 26\.3\.0) on a Mac\./,
     );
   }
@@ -995,9 +1003,11 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   const { score } = reviewReport(review);
   expect(score.performance).toBeCloseTo(100, 2);
   expect(score.performanceHref).toBeUndefined();
+  // oracle-change: Version number moves out of visible gradeNotes; method and timedVersions retain 1.9.5 / 2.1.1.
   expect(score.performanceNote).toContain(
-    "We timed Compositor 1.9.5 against the web version of PhotoCraft on a Mac.",
+    "We timed Compositor against the web version of PhotoCraft on a Mac.",
   );
+  expect(score.performanceNote).not.toContain("1.9.5");
 });
 
 it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {

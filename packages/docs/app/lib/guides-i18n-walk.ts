@@ -179,6 +179,7 @@ const trial = fields({
   pairedGradeNotice: [".pgn", text],
   untimedReviewNote: [".urn", text],
   gradeNotes: [".gn", byKey(text, (k) => "[" + k + "]")],
+  detailNotes: [".dn", byKey(text, (k) => "[" + k + "]")],
   images: [".img", list(fields({ alt: text, caption: [".cap", text] }))],
 });
 const comparison = fields(

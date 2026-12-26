@@ -6,6 +6,7 @@ import { assert, describe, expect, it } from "vitest";
 import { docsI18nCatalog } from "../../i18n";
 import { reviewSections } from "./guides";
 import { figcraft } from "./guides/apps/figcraft";
+import { solidcraft } from "./guides/apps/solidcraft";
 import { GuideStudies } from "./guides/studies";
 import { Prices } from "./store-guide-parts";
 import { Highlights, stripHighlights } from "./store-highlights";
@@ -143,5 +144,27 @@ describe("store Highlights and plain-text stripping", () => {
     expect(html).toContain("lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]");
     expect(html.match(/lg:col-start-2/g)).toHaveLength(2);
     expect(html).not.toContain("lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]");
+  });
+
+  it("keeps solo text-only stories stacked in the left column at the same width as illustrated stories", () => {
+    const studies = reviewSections(solidcraft);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <GuideStudies studies={studies} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const section = html
+      .split('id="revise-a-part"')
+      .at(1)
+      ?.split("</section>")
+      .at(0);
+    assert.isDefined(section);
+    expect(section).toContain("lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]");
+    // Heading and answer live in one left-column stack, not split across two columns.
+    expect(section).toMatch(
+      /<div class="grid min-w-0 content-start gap-3\.5"><h3[^>]*>Can I revise a part without redrawing it\?<\/h3><p/,
+    );
   });
 });
