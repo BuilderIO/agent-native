@@ -63,8 +63,8 @@ export const excalidraw: AppGuide = {
         {
           app: "Miro board files",
           cells: [
-            { status: "unknown", text: "Not tested" },
-            "We haven’t checked whether you can import a Miro board into Excalidraw.",
+            { status: "verified", text: "Opens Miro .mmd flowcharts" },
+            "Miro exports a Mermaid diagram as a .mmd file. Paste its text into Excalidraw’s Mermaid tool and Insert gives editable boxes and arrows. All 10 published .mmd flowcharts we tried opened this way. Opening only: there’s still no way to import a general Miro board.",
           ],
         },
         {

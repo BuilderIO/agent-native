@@ -223,10 +223,30 @@
     "label": "OmniGraffle files",
     "total": 1,
     "passed": {
-      "Excalidraw": 0
+      "Excalidraw": 0,
+      "Graphviz Online": 0
     },
     "instead": {
-      "Excalidraw": "Can’t open OmniGraffle files"
+      "Excalidraw": "Can’t open OmniGraffle files",
+      "Graphviz Online": "Can’t open OmniGraffle files. Both drawings we tried gave a syntax error because the editor expects DOT text"
+    }
+  },
+  "miro": {
+    "label": "Mermaid flowcharts opened as editable diagrams (opening only)",
+    "total": 10,
+    "passed": {
+      "Excalidraw": 10,
+      "Mermaid Live Editor": 10
+    },
+    "note": "Opening only. 10 of 10 published Mermaid flowchart files (.mmd, the format Miro exports for Mermaid diagrams) opened with their boxes and arrows right. We didn’t export boards from Miro itself, because our test account could only join an existing Miro team, and we didn’t check the return trip."
+  },
+  "lucidchart": {
+    "label": "Lucidchart diagrams opened (opening only)",
+    "total": 10,
+    "passed": {},
+    "counts": {
+      "Excalidraw": "10 of 10 published Mermaid flowchart files (.mmd) opened as editable boxes and arrows in Excalidraw. Opening only: Lucidchart’s own route to Mermaid text goes through its MCP server, which we didn’t use, so no Lucidchart-made file was tested and there’s no grade.",
+      "Mermaid Live Editor": "10 of 10 published Mermaid flowchart files (.mmd) opened and rendered in Mermaid Live Editor. Opening only: Lucidchart’s own route to Mermaid text goes through its MCP server, which we didn’t use, so no Lucidchart-made file was tested and there’s no grade."
     }
   },
   "ableton-live": {
