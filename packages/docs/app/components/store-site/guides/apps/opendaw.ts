@@ -155,14 +155,26 @@ export const opendaw: AppGuide = {
     {
       kind: "story",
       id: "beats",
-      heading: "How can I give a drum pattern more bounce?",
+      heading: "Can I make a beat without buying sounds?",
       blocks: [
         {
           text: [
-            "With the Select alternates mod installed, you can select every second hi-hat in the Piano Roll at once and lower their velocities together instead of editing each hit by hand.",
+            "**Yes. Drums, synths and effects come with openDAW.** Here drums, sub bass and keys sit on the timeline, with the drum notes open in the editor below. If your beats rely on a VST synth you already own, stay with Ableton Live, because openDAW can’t load it.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "openDAW",
+              src: "/store-preview/guides/opendaw/beat-opendaw.webp",
+              alt: "A beat in openDAW with drums, sub bass and keys on the timeline, and the drum notes open below with every second hi-hat selected",
+              width: 2176,
+              height: 1360,
+            },
           ],
         },
       ],
+      credit: ["openDAW Studio (AGPL-3.0-or-later)"],
     },
   ],
   notes: {
