@@ -736,6 +736,17 @@ describe("docs agent web generation", () => {
     AGENT_WEB_GENERATION_TIMEOUT_MS,
   );
 
+  it("prints each template's own phrase once, without a second label", () => {
+    for (const [slug, copy] of Object.entries(enUS.templates)) {
+      const markdown = byPath.get(`/apps/${slug}/`)?.markdown;
+      if (!markdown?.includes("- CLI: ")) continue;
+      expect(markdown).toContain(`\n- ${copy.replaces}\n- CLI: `);
+    }
+    expect(byPath.get("/apps/mail/")?.markdown).toContain(
+      "\n- Replaces or augments Superhuman, Gmail\n- CLI: ",
+    );
+  });
+
   it("lists comparison pages in the discovery feed", () => {
     expect(pages.map((page) => page.path)).toEqual(
       expect.arrayContaining([
