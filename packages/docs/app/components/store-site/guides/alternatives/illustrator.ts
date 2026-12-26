@@ -279,14 +279,6 @@ export const illustratorAlternatives: AlternativesGuide = {
           "**There is no share link for comments.** We found no share or comment command in the menus, so send a PDF for review.",
           "**Shared text styles take some CSS.** We gave two headings the same CSS class and changed both sizes at once. We found no named styles in the text panel.",
         ],
-        quotes: [
-          {
-            kind: "bad",
-            text: "It's very hard to imagine using Inkscape ever again since I tried VectorCraft.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50571295",
-          },
-        ],
         questions: [
           {
             q: "What should I hand over from Inkscape?",
