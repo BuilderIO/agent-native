@@ -8,7 +8,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       text: "Zen picture: Both pages in this picture of Zen 1.27b are made up.",
     },
     {
-      text: "Google Chrome and Brave pictures: Taken in Google Chrome 159.0.8154.113 and Brave 1.101.68 on an invented local magazine called Larkhollow Journal (larkhollow.localhost). Brave’s Shields panel shows 0 blocked because it is our own local test page, not a measure of how much Brave blocks.",
+      text: "Google Chrome and Brave pictures: Taken in Google Chrome 159.0.8154.113 and Brave 1.101.68 on a made-up local magazine page. Brave’s Shields panel shows 0 blocked because it is our own test page, not a measure of how much Brave blocks.",
     },
     {
       text: "Photo: Sunrise Over Moraine Lake by Andrew Svk, Unsplash License",
