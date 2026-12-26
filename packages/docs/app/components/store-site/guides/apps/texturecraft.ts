@@ -308,7 +308,7 @@ export const texturecraft: AppGuide = {
     ],
     [
       "Can Claude or another AI agent do the texturing?",
-      "**TextureCraft’s guide says an agent can bake maps, add layers, paint and export.** The camera was textured with TextureCraft’s command-line tool, without an agent. Adobe documents Python scripting for Painter.",
+      "**TextureCraft’s guide says an agent can bake maps, add layers, paint and export.** Its command-line tool textured the camera here, without handing the job to an agent. Adobe documents Python scripting for Painter.",
       "How agents control TextureCraft",
       "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/control-protocol.md",
     ],

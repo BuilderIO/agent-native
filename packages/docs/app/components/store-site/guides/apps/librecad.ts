@@ -212,7 +212,7 @@ export const librecad: AppGuide = {
     ],
     [
       "What if the right text is in the file but I see diamonds?",
-      "**Check the fonts available on your machine before retyping the labels.** Our electrical diagram showed diamonds in place of Cyrillic letters. The original text was still in the file. We couldn’t tell why it displayed incorrectly.",
+      "**Check the fonts available on your machine before retyping the labels.** Our electrical diagram showed diamonds in place of Cyrillic letters, but a script found the original strings intact. We didn’t establish the cause.",
       "Fonts included with LibreCAD",
       "https://docs.librecad.org/en/latest/appx/fonts.html",
     ],
