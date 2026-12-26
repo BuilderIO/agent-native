@@ -2791,6 +2791,10 @@ Clip of Super Productivity, recorded by us on Dec 25, 2026. The poster is the cl
   /store-preview/apps/super-productivity-clip.mp4, super-productivity-clip.webp, super-productivity-clip-640.webp, super-productivity-clip-960.webp
   Recorded in Super Productivity (MIT, https://github.com/super-productivity/super-productivity) with made-up tasks. We added the pointer and sped up the clip a little.
 
+Clip of Super Productivity, recorded by us on Dec 26, 2026. The poster is the clip's first frame.
+  /store-preview/guides/super-productivity/super-productivity-plan-a-day-clip.mp4, super-productivity-plan-a-day-clip.webp
+  Recorded in Super Productivity (MIT) web edition using three invented tasks. We captured it frame by frame and sped it up.
+
 Clip of code-server, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/code-server-clip.mp4, code-server-clip.webp, code-server-clip-640.webp, code-server-clip-960.webp
   Recorded in code-server 4.150.0 (MIT, github.com/coder/code-server) with a made-up sample file. We added the pointer and trimmed pauses between edits.

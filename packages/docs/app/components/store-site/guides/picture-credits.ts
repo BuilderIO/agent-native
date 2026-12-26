@@ -603,6 +603,8 @@ note(
   "/store-preview/guides/word/wordcraft-report-clip.webp",
   "/store-preview/apps/super-productivity-clip.mp4",
   "/store-preview/apps/super-productivity-clip.webp",
+  "/store-preview/guides/super-productivity/super-productivity-plan-a-day-clip.mp4",
+  "/store-preview/guides/super-productivity/super-productivity-plan-a-day-clip.webp",
   "/store-preview/apps/designcraft-clip.mp4",
   "/store-preview/apps/designcraft-clip.webp",
   "/store-preview/mods/pdfcraft-interleave-scans.mp4",
