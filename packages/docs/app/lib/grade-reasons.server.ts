@@ -1687,10 +1687,6 @@ export const gradeReasons: Partial<
       },
     },
     iTerm2: {
-      Compatibility: {
-        sentence: "We haven’t checked all 18 colors of each theme in iTerm2.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for iTerm2.",
