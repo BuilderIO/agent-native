@@ -20,7 +20,8 @@ export const mail: AppGuide = {
     ],
     bad: [
       "**It may not replace the Gmail app on your phone.** We haven’t confirmed a phone app, offline mail or several accounts in one list.",
-      "**Disconnecting doesn’t delete what it stored.** Removing its access in your Google Account stops it reading your mail. The privacy policy says you have to ask to have anything already stored deleted.",
+      "**Disconnecting doesn’t delete what it stored.** Removing its access in your Google Account stops it reading your mail.",
+      "**Stored mail stays until you ask.** The privacy policy says you have to ask to have anything already stored deleted.",
     ],
   },
   window: {
@@ -39,13 +40,13 @@ export const mail: AppGuide = {
   originalLead:
     "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
   headline: "What does Agent-Native Mail look like?",
-  body: "**The standard inbox shows one line per conversation.** The optional Priority Inbox mod is designed to group messages by importance. If you’d prefer to read a message alongside the list, Gmail already has that option.",
+  body: "**It will feel like a quieter Gmail: one line per conversation, in the account you already have.** The optional Priority Inbox mod is designed to group messages by importance.\n\nIf you’d prefer to read a message alongside the list, Gmail already has that option.",
   result:
     "Connecting your Google account gives the app access to your mail. If it belongs to an employer or school, check whether they allow outside apps to read it.",
   snag: "Agent-Native Mail is still in alpha. Keep Gmail on your phone and check there first if a message seems to be missing.",
   comparison: "Features",
   tradeoff:
-    "**Gmail has filters, a reading pane, its own phone apps and offline mail in Chrome.** Some of those need switching on. Gmail also summarizes long conversations for free in some languages. A question mark for Agent-Native Mail means we haven’t confirmed that feature. Gmail’s answers come from Google’s help pages.",
+    "**Gmail has filters, a reading pane, its own phone apps and offline mail in Chrome.** Some of those need switching on, and Gmail also summarizes long conversations for free in some languages.\n\nA question mark for Agent-Native Mail means we haven’t confirmed that feature. Gmail’s answers come from Google’s help pages.",
   compatibility: {
     heading: "Does Agent-Native Mail work with Outlook or several accounts?",
     table: {
