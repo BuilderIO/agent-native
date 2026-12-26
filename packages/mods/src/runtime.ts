@@ -1,14 +1,19 @@
 import { spawnSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import {
+  closeSync,
+  constants,
   existsSync,
+  fstatSync,
   lstatSync,
   mkdirSync,
+  openSync,
   readFileSync,
   readdirSync,
   realpathSync,
   renameSync,
-  rmSync,
+  rmdirSync,
+  unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { homedir, hostname } from "node:os";
@@ -149,6 +154,56 @@ function boot() {
     return command("/", "/usr/sbin/sysctl", ["-n", "kern.boottime"]).trim();
   return null;
 }
+function releaseVerifiedLeaseDir(
+  parentDir: string,
+  dirName: string,
+  expectedDir: { dev: bigint; ino: bigint },
+  expectedOwner: { dev: bigint; ino: bigint },
+) {
+  try {
+    const parentStat = lstatSync(parentDir);
+    if (
+      parentStat.isSymbolicLink() ||
+      !parentStat.isDirectory() ||
+      realpathSync(parentDir) !== parentDir
+    )
+      return;
+    const dirPath = join(parentDir, dirName);
+    const dirStat = lstatSync(dirPath, { bigint: true });
+    if (
+      dirStat.isSymbolicLink() ||
+      !dirStat.isDirectory() ||
+      dirStat.dev !== expectedDir.dev ||
+      dirStat.ino !== expectedDir.ino
+    )
+      return;
+    const entries = readdirSync(dirPath);
+    if (entries.length !== 1 || entries[0] !== "owner") return;
+    const ownerPath = join(dirPath, "owner");
+    const ownerStat = lstatSync(ownerPath, { bigint: true });
+    if (
+      ownerStat.isSymbolicLink() ||
+      !ownerStat.isFile() ||
+      ownerStat.dev !== expectedOwner.dev ||
+      ownerStat.ino !== expectedOwner.ino ||
+      ownerStat.nlink !== 1n
+    )
+      return;
+    unlinkSync(ownerPath);
+    const afterStat = lstatSync(dirPath, { bigint: true });
+    if (
+      afterStat.isSymbolicLink() ||
+      !afterStat.isDirectory() ||
+      afterStat.dev !== expectedDir.dev ||
+      afterStat.ino !== expectedDir.ino
+    )
+      return;
+    rmdirSync(dirPath);
+  } catch {
+    // coercion-ok: preserve lease directory and any unexpected contents if verification fails
+  }
+}
+
 // Publish a populated directory. A contender cannot rename over a nonempty lease.
 function acquireLease(common: string) {
   const commonAbs = resolve(common);
@@ -176,12 +231,44 @@ function acquireLease(common: string) {
     id = randomUUID(),
     staging = join(parent, id);
   mkdirSync(staging, { mode: 0o700 });
+  const stagingStat = lstatSync(staging, { bigint: true });
+  check(
+    !stagingStat.isSymbolicLink() && stagingStat.isDirectory(),
+    "Cannot verify lease staging directory",
+    3,
+  );
+  const leaseDirIdentity = { dev: stagingStat.dev, ino: stagingStat.ino };
   const owner = { id, pid: process.pid, host: hostname(), boot: boot() };
-  save(join(staging, "owner"), owner);
+  let ownerFd: number | undefined;
+  let ownerIdentity: { dev: bigint; ino: bigint };
+  try {
+    ownerFd = openSync(
+      join(staging, "owner"),
+      constants.O_CREAT |
+        constants.O_EXCL |
+        constants.O_WRONLY |
+        constants.O_NOFOLLOW,
+      0o600,
+    );
+    const fdStat = fstatSync(ownerFd, { bigint: true });
+    check(fdStat.isFile(), "Cannot verify lease owner file", 3);
+    ownerIdentity = { dev: fdStat.dev, ino: fdStat.ino };
+    writeFileSync(ownerFd, JSON.stringify(owner, null, 2) + "\n");
+  } finally {
+    if (ownerFd !== undefined) {
+      try {
+        closeSync(ownerFd);
+      } catch {
+        // coercion-ok: ignore close failure on lease owner descriptor
+      }
+    }
+  }
   const current = () => json(join(lock, "owner"));
+  let acquired = false;
   try {
     try {
       renameSync(staging, lock);
+      acquired = true;
     } catch (e) {
       if (!existsSync(lock)) throw e;
       let dead = false;
@@ -206,8 +293,10 @@ function acquireLease(common: string) {
           const retired = join(parent, "dead-" + old.id);
           if (current().id === old.id) renameSync(lock, retired);
           renameSync(staging, lock);
+          acquired = true;
         }
       } catch {
+        // coercion-ok: treat unreadable or mismatched lease owner as live
         dead = false;
       }
       if (!dead)
@@ -217,15 +306,45 @@ function acquireLease(common: string) {
         );
     }
   } finally {
-    rmSync(staging, { recursive: true, force: true });
+    if (!acquired) {
+      releaseVerifiedLeaseDir(parent, id, leaseDirIdentity, ownerIdentity);
+    }
   }
   return {
     id,
     directory: lock,
     release() {
-      if (current().id === id) {
+      try {
+        const lockStat = lstatSync(lock, { bigint: true });
+        if (
+          lockStat.isSymbolicLink() ||
+          !lockStat.isDirectory() ||
+          lockStat.dev !== leaseDirIdentity.dev ||
+          lockStat.ino !== leaseDirIdentity.ino
+        )
+          return;
+        const entries = readdirSync(lock);
+        if (entries.length !== 1 || entries[0] !== "owner") return;
+        const ownerStat = lstatSync(join(lock, "owner"), { bigint: true });
+        if (
+          ownerStat.isSymbolicLink() ||
+          !ownerStat.isFile() ||
+          ownerStat.dev !== ownerIdentity.dev ||
+          ownerStat.ino !== ownerIdentity.ino ||
+          ownerStat.nlink !== 1n
+        )
+          return;
+        if (current().id !== id) return;
+        try {
+          lstatSync(staging);
+          return;
+        } catch (err) {
+          if ((err as NodeJS.ErrnoException).code !== "ENOENT") return;
+        }
         renameSync(lock, staging);
-        rmSync(staging, { recursive: true, force: true });
+        releaseVerifiedLeaseDir(parent, id, leaseDirIdentity, ownerIdentity);
+      } catch {
+        // coercion-ok: preserve lease directory and unexpected contents on release verification failure
       }
     },
   };

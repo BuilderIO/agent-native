@@ -113,7 +113,15 @@ export function desktopApps(warnings: string[], only?: string) {
     const file = join(dir, "state.json");
     if (!statIfPresent(file)) return;
     const state = json(file);
-    if (!Number.isSafeInteger(state.installedAt)) return;
+    check(
+      state !== null && typeof state === "object" && !Array.isArray(state),
+      "Invalid native app state",
+    );
+    if (state.installedAt === undefined || state.installedAt === null) return;
+    check(
+      Number.isSafeInteger(state.installedAt),
+      "Invalid native app installedAt",
+    );
     check(
       Array.isArray(state.enabledMods) && state.enabledMods.every(slug),
       "Invalid native mods",
@@ -147,12 +155,36 @@ export function desktopApps(warnings: string[], only?: string) {
     const flags = Object.hasOwn(switches, id) && switches[id];
     if (!flags) return;
     const file = join(dir, "state.json");
-    const state = statIfPresent(file) ? json(file) : {};
+    const hasState = !!statIfPresent(file);
+    const state = hasState ? json(file) : {};
+    if (hasState) {
+      check(
+        state !== null && typeof state === "object" && !Array.isArray(state),
+        "Invalid native app state",
+      );
+      if (state.installedAt !== undefined && state.installedAt !== null) {
+        check(
+          Number.isSafeInteger(state.installedAt),
+          "Invalid native app installedAt",
+        );
+      }
+    }
     const pointer = join(dir, "source", "editions.json");
-    const edition =
-      (id === "dbeaver" || id === "appflowy") && statIfPresent(pointer)
-        ? json(pointer).active
-        : undefined;
+    const hasPointer =
+      (id === "dbeaver" || id === "appflowy") && !!statIfPresent(pointer);
+    const editionData = hasPointer ? json(pointer) : undefined;
+    if (hasPointer) {
+      check(
+        editionData !== null &&
+          typeof editionData === "object" &&
+          !Array.isArray(editionData),
+        "Invalid native editions manifest",
+      );
+      if (editionData.active !== undefined && editionData.active !== null) {
+        check(typeof editionData.active === "string", "Invalid native edition");
+      }
+    }
+    const edition = editionData?.active;
     if (!Number.isSafeInteger(state.installedAt) && !edition) return;
     const mods = Object.entries(flags)
       .filter(([flag]) => state[flag] === true)

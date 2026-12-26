@@ -2298,36 +2298,78 @@ test("pruneUnusedLaunchCopies rejects cross-crate fingerprints, corrupt-schema m
       ? "target/release/app-bin.exe"
       : "target/release/app-bin";
 
-  // 1a. Multi-crate initial build: reporting BOTH app-bin and libnotes-0123456789abcdef.rlib
-  //     must still reject target/release/.fingerprint/app-bin-0123456789abcdef/lib-notes.json.
-  const preparedMulti = prepareLaunchWorktree(repo, added.commit);
-  const multiAppBin = join(preparedMulti.cwd, binRel);
-  const multiLibNotes = join(
-    preparedMulti.cwd,
-    "target/release/deps/libnotes-0123456789abcdef.rlib",
+  // 1a. Explicit reportedTargets positive control + cross-package negative fixture:
+  //     package "app-bin" owns target "editor" while package "tools" owns target "app-bin".
+  const editorRel =
+    process.platform === "win32"
+      ? "target/release/editor.exe"
+      : "target/release/editor";
+  const runTargetsFixture = (extraFpRel) => {
+    const prep = prepareLaunchWorktree(repo, added.commit);
+    const editorPath = join(prep.cwd, editorRel);
+    const appBinPath = join(prep.cwd, binRel);
+    const okFp1 = join(
+      prep.cwd,
+      "target/release/.fingerprint/app-bin-0123456789abcdef/bin-editor.json",
+    );
+    const okFp2 = join(
+      prep.cwd,
+      "target/release/.fingerprint/tools-0123456789abcdef/bin-app-bin.json",
+    );
+    for (const p of [editorPath, appBinPath, okFp1, okFp2]) {
+      mkdirSync(join(p, ".."), { recursive: true });
+      writeFileSync(p, "payload\n");
+    }
+    let extraPath;
+    if (extraFpRel) {
+      extraPath = join(prep.cwd, extraFpRel);
+      mkdirSync(join(extraPath, ".."), { recursive: true });
+      writeFileSync(extraPath, "user note\n");
+    }
+    prep.recordArtifacts({
+      kind: "cargo",
+      reportedFiles: [editorPath, appBinPath],
+      buildScriptOutDirs: [],
+      reportedTargets: [
+        {
+          packageName: "app-bin",
+          targetName: "editor",
+          kinds: ["bin"],
+          files: [editorPath],
+        },
+        {
+          packageName: "tools",
+          targetName: "app-bin",
+          kinds: ["bin"],
+          files: [appBinPath],
+        },
+      ],
+    });
+    prep.release();
+    return { cwd: prep.cwd, extraPath };
+  };
+
+  // Positive control: both matching package-target fingerprints record a manifest and prune cleanly.
+  const positiveTargets = runTargetsFixture();
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [added.commit],
   );
-  const crossCrateFp = join(
-    preparedMulti.cwd,
-    "target/release/.fingerprint/app-bin-0123456789abcdef/lib-notes.json",
+  assert.equal(existsSync(positiveTargets.cwd), false);
+
+  // Isolated negative: cross-package target .fingerprint/app-bin-.../bin-app-bin.json must be rejected.
+  const crossPackage = runTargetsFixture(
+    "target/release/.fingerprint/app-bin-0123456789abcdef/bin-app-bin.json",
   );
-  mkdirSync(join(multiAppBin, ".."), { recursive: true });
-  mkdirSync(join(multiLibNotes, ".."), { recursive: true });
-  mkdirSync(join(crossCrateFp, ".."), { recursive: true });
-  writeFileSync(multiAppBin, "bin\n");
-  writeFileSync(multiLibNotes, "rlib\n");
-  writeFileSync(crossCrateFp, "user cross-crate note\n");
-  preparedMulti.recordArtifacts({
-    kind: "cargo",
-    reportedFiles: [multiAppBin, multiLibNotes],
-    buildScriptOutDirs: [],
-  });
-  preparedMulti.release();
-  const multiReceipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+  const crossReceipt = JSON.parse(readFileSync(receiptPath, "utf8"));
   assert.equal(
     existsSync(
       join(
         ownersDir,
-        added.commit + "-" + multiReceipt.generation + ".artifacts.json",
+        added.commit + "-" + crossReceipt.generation + ".artifacts.json",
       ),
     ),
     false,
@@ -2339,40 +2381,66 @@ test("pruneUnusedLaunchCopies rejects cross-crate fingerprints, corrupt-schema m
     }).pruned,
     [],
   );
-  assert.equal(existsSync(crossCrateFp), true);
-  git(repo, "worktree", "remove", "--force", preparedMulti.cwd);
+  assert.equal(existsSync(crossPackage.extraPath), true);
+  git(repo, "worktree", "remove", "--force", crossPackage.cwd);
 
-  // 1b. Build-script crate reporting out_dir must still reject arbitrary fingerprint suffix output-notes.json.
-  const preparedBuildFp = prepareLaunchWorktree(repo, added.commit);
-  const buildAppBin = join(preparedBuildFp.cwd, binRel);
-  const buildOutDir = join(
-    preparedBuildFp.cwd,
-    "target/release/build/app-bin-0123456789abcdef/out",
-  );
-  const bogusBuildFp = join(
-    preparedBuildFp.cwd,
-    "target/release/.fingerprint/app-bin-0123456789abcdef/output-notes.json",
-  );
-  mkdirSync(join(buildAppBin, ".."), { recursive: true });
-  mkdirSync(buildOutDir, { recursive: true });
-  mkdirSync(join(bogusBuildFp, ".."), { recursive: true });
-  writeFileSync(buildAppBin, "bin\n");
-  writeFileSync(bogusBuildFp, "user build-script note\n");
-  preparedBuildFp.recordArtifacts({
-    kind: "cargo",
-    reportedFiles: [buildAppBin],
-    buildScriptOutDirs: [buildOutDir],
-  });
-  preparedBuildFp.release();
+  // 1b. Build-script positive control (non-empty out_dir + verified output-build-script-build)
+  //     followed by isolated negative cases (output-notes.json, dep-build-script-build-script-build.json).
+  const runBuildScriptFixture = (fpFile) => {
+    const prep = prepareLaunchWorktree(repo, added.commit);
+    const buildAppBin = join(prep.cwd, binRel);
+    const buildOutDir = join(
+      prep.cwd,
+      "target/release/build/app-bin-0123456789abcdef/out",
+    );
+    const outFile = join(buildOutDir, "gen.rs");
+    const fpPath = join(
+      prep.cwd,
+      "target/release/.fingerprint/app-bin-0123456789abcdef",
+      fpFile,
+    );
+    mkdirSync(join(buildAppBin, ".."), { recursive: true });
+    mkdirSync(buildOutDir, { recursive: true });
+    mkdirSync(join(fpPath, ".."), { recursive: true });
+    writeFileSync(buildAppBin, "bin\n");
+    writeFileSync(outFile, "// generated\n");
+    writeFileSync(fpPath, "fp-content\n");
+    prep.recordArtifacts({
+      kind: "cargo",
+      reportedFiles: [buildAppBin],
+      buildScriptOutDirs: [buildOutDir],
+    });
+    prep.release();
+    return { cwd: prep.cwd, fpPath };
+  };
+
+  const positiveBuildFp = runBuildScriptFixture("output-build-script-build");
   assert.deepEqual(
     pruneUnusedLaunchCopies(repo, {
       keepCommit: removed.commit,
       runningProcesses: () => ({ commands: [], cwds: [] }),
     }).pruned,
-    [],
+    [added.commit],
   );
-  assert.equal(existsSync(bogusBuildFp), true);
-  git(repo, "worktree", "remove", "--force", preparedBuildFp.cwd);
+  assert.equal(existsSync(positiveBuildFp.cwd), false);
+
+  for (const badBuildFpFile of [
+    "output-notes.json",
+    "dep-build-script-build-script-build.json",
+  ]) {
+    const negBuildFp = runBuildScriptFixture(badBuildFpFile);
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [],
+      "Expected build-script fingerprint filename to be rejected: " +
+        badBuildFpFile,
+    );
+    assert.equal(existsSync(negBuildFp.fpPath), true);
+    git(repo, "worktree", "remove", "--force", negBuildFp.cwd);
+  }
 
   // 2. Tracked-only copy with valid JSON manifest containing corrupt schema (arrays for files/symlinks,
   //    non-string dirs, extra userNotes key) must fail closed and preserve both worktree and manifest.
@@ -2479,5 +2547,200 @@ test("pruneUnusedLaunchCopies rejects cross-crate fingerprints, corrupt-schema m
     assert.equal(existsSync(copyMode777), true);
     assert.equal(lstatSync(quarantineRoot).mode & 0o777, 0o777);
     chmodSync(quarantineRoot, 0o700);
+  }
+});
+
+test("pruneUnusedLaunchCopies enforces manifest continuity across passes, strict admin markers, safe lease cleanup, and malformed Desktop state warnings", (t) => {
+  const { root, home, repo, makeMod, call, createLauncherCopy } =
+    setupFixture(t);
+  const modDir = makeMod("first");
+  const added = call(["add", modDir, "--repo", repo]);
+  const removed = call(["remove", "first", "--repo", repo]);
+  const { common } = rootOf(repo);
+  const ownersDir = join(common, "agent-native", "launch-owners");
+  const receiptPath = join(ownersDir, added.commit + ".json");
+
+  // 1. Manifest continuity across authorization passes:
+  //    (a) byte-identical replacement on a new inode,
+  //    (b) disappearance between passes,
+  //    (c) same-inode modification between passes, and
+  //    (d) appearance of a manifest on a previously manifest-less copy.
+  for (const mode of ["replace-inode", "disappear", "same-inode-modify"]) {
+    const copyDir = createLauncherCopy(added.commit);
+    const receipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+    const manifestPath = join(
+      ownersDir,
+      added.commit + "-" + receipt.generation + ".artifacts.json",
+    );
+    const origBytes = readFileSync(manifestPath);
+    let calls = 0;
+    const res = pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => {
+        calls += 1;
+        if (calls === 2) {
+          if (mode === "replace-inode") {
+            const moved = join(root, "moved-manifest-" + mode);
+            renameSync(manifestPath, moved);
+            writeFileSync(manifestPath, origBytes);
+          } else if (mode === "disappear") {
+            rmSync(manifestPath);
+          } else if (mode === "same-inode-modify") {
+            // Valid JSON with trailing newline on the same inode -> digest changes!
+            writeFileSync(
+              manifestPath,
+              Buffer.concat([origBytes, Buffer.from("\n")]),
+            );
+          }
+        }
+        return { commands: [], cwds: [] };
+      },
+    });
+    assert.deepEqual(res.pruned, [], "Expected rejection for " + mode);
+    assert.equal(existsSync(copyDir), true);
+    if (mode !== "disappear") {
+      assert.equal(existsSync(manifestPath), true);
+    }
+    git(repo, "worktree", "remove", "--force", copyDir);
+    if (existsSync(manifestPath)) rmSync(manifestPath);
+  }
+
+  // (d) Manifest appearing between pass 1 and pass 2 on a manifest-less copy.
+  const prepNoManifest = prepareLaunchWorktree(repo, added.commit);
+  prepNoManifest.release();
+  const noManifestReceipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+  const appearedManifestPath = join(
+    ownersDir,
+    added.commit + "-" + noManifestReceipt.generation + ".artifacts.json",
+  );
+  assert.equal(existsSync(appearedManifestPath), false);
+  let appearCalls = 0;
+  const appearRes = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => {
+      appearCalls += 1;
+      if (appearCalls === 2) {
+        writeFileSync(
+          appearedManifestPath,
+          JSON.stringify({
+            schemaVersion: 1,
+            kind: "launch-artifacts",
+            generation: noManifestReceipt.generation,
+            commit: added.commit,
+            path: prepNoManifest.cwd,
+            files: {},
+            symlinks: {},
+            dirs: [],
+          }),
+        );
+      }
+      return { commands: [], cwds: [] };
+    },
+  });
+  assert.deepEqual(appearRes.pruned, []);
+  assert.equal(existsSync(prepNoManifest.cwd), true);
+  assert.equal(existsSync(appearedManifestPath), true);
+  rmSync(appearedManifestPath);
+  git(repo, "worktree", "remove", "--force", prepNoManifest.cwd);
+
+  // 2. Extra user data in <adminDir>/agent-native-launch-owner must fail closed and survive byte-for-byte.
+  const copyAdmin = createLauncherCopy(added.commit);
+  const adminReceipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+  const adminMarkerPath = join(
+    adminReceipt.gitDir,
+    "agent-native-launch-owner",
+  );
+  const modifiedAdminMarker =
+    JSON.stringify(
+      {
+        ...JSON.parse(readFileSync(adminMarkerPath, "utf8")),
+        userNotes: "keep this",
+      },
+      null,
+      2,
+    ) + "\n";
+  writeFileSync(adminMarkerPath, modifiedAdminMarker);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(copyAdmin), true);
+  assert.equal(readFileSync(adminMarkerPath, "utf8"), modifiedAdminMarker);
+  git(repo, "worktree", "remove", "--force", copyAdmin);
+
+  // 3. Writer lease release must never delete unrelated files or mutate external hard links inside writer/.
+  const copyLease = createLauncherCopy(added.commit);
+  const writerDir = join(common, "agent-native", "writer");
+  const strayLeaseFile = join(writerDir, "keep-note.txt");
+  pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => {
+      writeFileSync(strayLeaseFile, "do-not-delete\n");
+      return undefined;
+    },
+  });
+  assert.equal(existsSync(strayLeaseFile), true);
+  assert.equal(readFileSync(strayLeaseFile, "utf8"), "do-not-delete\n");
+  rmSync(writerDir, { recursive: true, force: true });
+
+  const ownerAlias = join(root, "external-lease-owner-alias");
+  pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => {
+      linkSync(join(writerDir, "owner"), ownerAlias);
+      return undefined;
+    },
+  });
+  assert.equal(existsSync(ownerAlias), true);
+  assert.equal(lstatSync(ownerAlias, { bigint: true }).nlink, 2n);
+  rmSync(ownerAlias);
+  rmSync(writerDir, { recursive: true, force: true });
+
+  // 4. Malformed Desktop native-apps/<id>/state.json (non-integer installedAt) must fail closed,
+  //    while legitimate uninstalled state (installedAt: null) allows pruning.
+  const prevT3Home = process.env.T3CODE_HOME;
+  const fakeT3Home = join(home, ".agent-native-desktop");
+  const nativeStateDir = join(
+    fakeT3Home,
+    "userdata",
+    "launcher-packages",
+    "native-apps",
+    "broken-app",
+  );
+  mkdirSync(nativeStateDir, { recursive: true });
+  const nativeStateFile = join(nativeStateDir, "state.json");
+  process.env.T3CODE_HOME = fakeT3Home;
+  try {
+    writeFileSync(
+      nativeStateFile,
+      JSON.stringify({ installedAt: "corrupt", enabledMods: [] }),
+    );
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [],
+    );
+    assert.equal(existsSync(copyLease), true);
+
+    writeFileSync(
+      nativeStateFile,
+      JSON.stringify({ installedAt: null, enabledMods: [] }),
+    );
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [added.commit],
+    );
+    assert.equal(existsSync(copyLease), false);
+  } finally {
+    if (prevT3Home === undefined) delete process.env.T3CODE_HOME;
+    else process.env.T3CODE_HOME = prevT3Home;
   }
 });

@@ -683,10 +683,14 @@ export interface VerifiedDeletionDir {
   dirIdentity: DirectoryIdentity;
 }
 
+export type ManifestSnapshot =
+  | { present: false }
+  | { present: true; dev: bigint; ino: bigint; sha256: string };
+
 export interface VerifiedDeletionPlan {
   files: VerifiedDeletionFile[];
   dirs: VerifiedDeletionDir[];
-  manifestIdentity?: { dev: bigint; ino: bigint };
+  manifestSnapshot?: ManifestSnapshot;
 }
 
 interface LaunchArtifactManifest {
@@ -820,6 +824,21 @@ function isStrictLaunchArtifactManifest(
   return true;
 }
 
+const adminOwnerMarkerKeys = new Set([
+  "schemaVersion",
+  "kind",
+  "generation",
+  "commit",
+  "path",
+  "dirDev",
+  "dirIno",
+  "adminDirDev",
+  "adminDirIno",
+  "adminCommondir",
+  "adminOrigHead",
+  "adminLogsHeadSha256",
+]);
+
 const launchOwnerReceiptKeys = new Set([
   "schemaVersion",
   "kind",
@@ -890,8 +909,15 @@ const cargoProfileNameRe = /^[a-zA-Z0-9_-]+$/;
 const cargoHashedPkgRe = /^[a-zA-Z0-9_-]+-[0-9a-f]{16}$/;
 const cargoFingerprintTargetFileRe =
   /^(?:dep-)?(?:lib|bin|test|example|bench)-([a-zA-Z0-9_-]+)(?:\.json)?$/;
-const cargoFingerprintBuildScriptFileRe =
-  /^(?:(?:dep-)?build-script-build-script-build(?:\.json)?|run-build-script-build-script-build(?:\.json)?|(?:output|root)-build-script-build)$/;
+const cargoFingerprintBuildScriptFiles = new Set([
+  "build-script-build-script-build",
+  "build-script-build-script-build.json",
+  "dep-build-script-build-script-build",
+  "run-build-script-build-script-build",
+  "run-build-script-build-script-build.json",
+  "output-build-script-build",
+  "root-build-script-build",
+]);
 const cargoDepArtifactExtRe =
   /^(?:\.(?:rlib|rmeta|d|o|a|dylib|so|dll|lib|pdb|exp|exe|rcgu\.o)|\.[a-z0-9]+\.rcgu\.o)?$/;
 const cargoBuildScriptMetaFiles = new Set([
@@ -1984,7 +2010,7 @@ function verifyAdminOwnerMarker(
 ) {
   const adminFile = ownedRegularFile(gitDir, adminOwnerFileName);
   if (!adminFile) return false;
-  let admin: Partial<AdminOwnerMarker>;
+  let admin: unknown;
   try {
     const st = lstatSync(adminFile, { bigint: true });
     if (st.isSymbolicLink() || !st.isFile() || st.nlink !== 1n) return false;
@@ -1993,20 +2019,45 @@ function verifyAdminOwnerMarker(
     // coercion-ok: fail closed when admin ownership marker cannot be parsed
     return false;
   }
+  if (!isPlainObject(admin)) return false;
+  const adminKeys = Object.keys(admin);
+  if (
+    adminKeys.length !== adminOwnerMarkerKeys.size ||
+    !adminKeys.every((k) => adminOwnerMarkerKeys.has(k))
+  )
+    return false;
+  const marker = admin as Partial<AdminOwnerMarker>;
   return (
-    admin.schemaVersion === 1 &&
-    admin.kind === "launch-worktree" &&
-    admin.generation === expectedGeneration &&
-    admin.commit === expectedCommit &&
-    admin.path === expectedInitialPath &&
-    admin.dirDev === expectedDirIdentity.dev &&
-    admin.dirIno === expectedDirIdentity.ino &&
+    marker.schemaVersion === 1 &&
+    marker.kind === "launch-worktree" &&
+    typeof marker.generation === "string" &&
+    uuidRe.test(marker.generation) &&
+    marker.generation === expectedGeneration &&
+    marker.commit === expectedCommit &&
+    marker.path === expectedInitialPath &&
+    typeof marker.dirDev === "string" &&
+    decimalIntRe.test(marker.dirDev) &&
+    marker.dirDev === expectedDirIdentity.dev &&
+    typeof marker.dirIno === "string" &&
+    decimalIntRe.test(marker.dirIno) &&
+    marker.dirIno === expectedDirIdentity.ino &&
+    typeof marker.adminDirDev === "string" &&
+    decimalIntRe.test(marker.adminDirDev) &&
+    typeof marker.adminDirIno === "string" &&
+    decimalIntRe.test(marker.adminDirIno) &&
+    typeof marker.adminCommondir === "string" &&
+    marker.adminCommondir.length > 0 &&
+    (marker.adminOrigHead === null ||
+      marker.adminOrigHead === expectedCommit) &&
+    (marker.adminLogsHeadSha256 === null ||
+      (typeof marker.adminLogsHeadSha256 === "string" &&
+        sha256HexRe.test(marker.adminLogsHeadSha256))) &&
     (!expectedAdminMeta ||
-      (admin.adminDirDev === expectedAdminMeta.adminDirDev &&
-        admin.adminDirIno === expectedAdminMeta.adminDirIno &&
-        admin.adminCommondir === expectedAdminMeta.adminCommondir &&
-        admin.adminOrigHead === expectedAdminMeta.adminOrigHead &&
-        admin.adminLogsHeadSha256 === expectedAdminMeta.adminLogsHeadSha256))
+      (marker.adminDirDev === expectedAdminMeta.adminDirDev &&
+        marker.adminDirIno === expectedAdminMeta.adminDirIno &&
+        marker.adminCommondir === expectedAdminMeta.adminCommondir &&
+        marker.adminOrigHead === expectedAdminMeta.adminOrigHead &&
+        marker.adminLogsHeadSha256 === expectedAdminMeta.adminLogsHeadSha256))
   );
 }
 
@@ -2668,7 +2719,7 @@ function isVerifiedCargoArtifactFile(
       const targetNorm = normalizeCargoCrateName(targetMatch[1]);
       return allowedTargets.has(targetNorm);
     }
-    if (cargoFingerprintBuildScriptFileRe.test(file)) {
+    if (cargoFingerprintBuildScriptFiles.has(file)) {
       return reportedBuildCratesByProfile.has(crateKey);
     }
     return false;
@@ -2877,18 +2928,20 @@ function recordLauncherArtifacts(
                 ? stemMatch[1].slice(3)
                 : stemMatch[1];
               addProfileDepStem(profileRoot, unprefixed);
-              const crateNorm = normalizeCargoCrateName(
-                unprefixed.slice(0, -17),
+              reportedProfileCrateKeys.add(
+                profileRoot +
+                  "\0" +
+                  normalizeCargoCrateName(unprefixed.slice(0, -17)),
               );
-              addAllowedFingerprintTarget(profileRoot, crateNorm, crateNorm);
             } else {
               const plainBase = baseName.replace(
                 /\.(?:exe|dll|dylib|so|rlib|rmeta|a)$/,
                 "",
               );
               if (plainBase && cargoProfileNameRe.test(plainBase)) {
-                const crateNorm = normalizeCargoCrateName(plainBase);
-                addAllowedFingerprintTarget(profileRoot, crateNorm, crateNorm);
+                reportedProfileCrateKeys.add(
+                  profileRoot + "\0" + normalizeCargoCrateName(plainBase),
+                );
               }
             }
           }
@@ -3047,6 +3100,7 @@ function readArtifactManifest(
       dirSet: Set<string>;
       dev: bigint;
       ino: bigint;
+      sha256: string;
     }
   | undefined {
   const file = ownedRegularFile(
@@ -3068,7 +3122,9 @@ function readArtifactManifest(
       fdStat.ino !== pathStat.ino
     )
       return undefined;
-    const parsed = JSON.parse(readFileSync(fd, "utf8")) as unknown;
+    const raw = readFileSync(fd);
+    const sha256 = createHash("sha256").update(raw).digest("hex");
+    const parsed = JSON.parse(raw.toString("utf8")) as unknown;
     if (
       !isStrictLaunchArtifactManifest(parsed, {
         generation: expected.generation,
@@ -3082,6 +3138,7 @@ function readArtifactManifest(
       dirSet: new Set(parsed.dirs),
       dev: fdStat.dev,
       ino: fdStat.ino,
+      sha256,
     };
   } catch {
     // coercion-ok: fail closed when artifact manifest cannot be opened or verified
@@ -3110,6 +3167,7 @@ function inspectWorktreeCleanlinessAndBuildPlan(
   info: { generation: string; launchDir: string },
   commit: string,
   expectedParentIdentity?: DirectoryIdentity,
+  expectedManifestSnapshot?: ManifestSnapshot,
 ): VerifiedDeletionPlan | undefined {
   try {
     const parentIdentity = inspectNoFollowDirectoryHandle(
@@ -3129,8 +3187,8 @@ function inspectWorktreeCleanlinessAndBuildPlan(
     )
       return undefined;
 
-    // If a generation artifact manifest exists, validate it unconditionally (including single-link
-    // and schema checks) on both initial and final authorization passes even for tracked-only copies.
+    // If a generation artifact manifest exists, validate it unconditionally (including single-link,
+    // schema, and identity/content continuity across passes) even for tracked-only copies.
     const manifestProbe = probeExactEnoent(
       join(ownersRoot, commit + "-" + info.generation + ".artifacts.json"),
     );
@@ -3141,11 +3199,32 @@ function inspectWorktreeCleanlinessAndBuildPlan(
           dirSet: Set<string>;
           dev: bigint;
           ino: bigint;
+          sha256: string;
         }
       | undefined;
     if (manifestProbe === "present") {
       loadedManifest = readArtifactManifest(ownersRoot, info, commit);
       if (!loadedManifest) return undefined;
+    }
+    const manifestSnapshot: ManifestSnapshot = loadedManifest
+      ? {
+          present: true,
+          dev: loadedManifest.dev,
+          ino: loadedManifest.ino,
+          sha256: loadedManifest.sha256,
+        }
+      : { present: false };
+    if (expectedManifestSnapshot) {
+      if (expectedManifestSnapshot.present !== manifestSnapshot.present)
+        return undefined;
+      if (
+        expectedManifestSnapshot.present &&
+        manifestSnapshot.present &&
+        (expectedManifestSnapshot.dev !== manifestSnapshot.dev ||
+          expectedManifestSnapshot.ino !== manifestSnapshot.ino ||
+          expectedManifestSnapshot.sha256 !== manifestSnapshot.sha256)
+      )
+        return undefined;
     }
 
     const headEntries = headTreeIndex(worktreeDir, gitDir);
@@ -3453,14 +3532,7 @@ function inspectWorktreeCleanlinessAndBuildPlan(
     return {
       files: planFiles,
       dirs: planDirs,
-      ...(loadedManifest
-        ? {
-            manifestIdentity: {
-              dev: loadedManifest.dev,
-              ino: loadedManifest.ino,
-            },
-          }
-        : {}),
+      manifestSnapshot,
     };
   } catch {
     // coercion-ok: fail closed and preserve worktree if working-tree cleanliness cannot be verified
@@ -4282,7 +4354,7 @@ export function retireOwnedJsonFile(
   options?: {
     stagedName?: string;
     afterStage?: (stagedPath: string) => void;
-    expectedFileIdentity?: { dev: bigint; ino: bigint };
+    expectedFileIdentity?: { dev: bigint; ino: bigint; sha256?: string };
   },
 ) {
   if (
@@ -4335,7 +4407,14 @@ export function retireOwnedJsonFile(
       fdStat.ino !== srcStat.ino
     )
       return false;
-    const parsed = JSON.parse(readFileSync(fd, "utf8")) as unknown;
+    const raw = readFileSync(fd);
+    if (
+      options?.expectedFileIdentity?.sha256 !== undefined &&
+      createHash("sha256").update(raw).digest("hex") !==
+        options.expectedFileIdentity.sha256
+    )
+      return false;
+    const parsed = JSON.parse(raw.toString("utf8")) as unknown;
     if (!isPlainObject(parsed)) return false;
     if (!matches(parsed)) return false;
     const liveStat = lstatSync(srcFile, { bigint: true });
@@ -4384,7 +4463,7 @@ function retireOwnedArtifactManifest(
     generation: string;
     commit: string;
     path: string;
-    fileIdentity: { dev: bigint; ino: bigint };
+    fileIdentity: { dev: bigint; ino: bigint; sha256: string };
   },
 ) {
   retireOwnedJsonFile(
@@ -4594,31 +4673,32 @@ export function pruneUnusedLaunchCopies(
           adminOrigHead: info.adminOrigHead,
           adminLogsHeadSha256: info.adminLogsHeadSha256,
         };
-        if (
-          !inspectNoFollowDirectoryHandle(
+        const initialWorktreePlan =
+          inspectNoFollowDirectoryHandle(
             launchRoot,
             commit,
             info.launchDir,
             expectedDirIdentity,
-          ) ||
-          !inspectWorktreeAdminDir(common, info.gitDir, expectedAdmin) ||
-          !inspectWorktreeCleanlinessAndBuildPlan(
-            agentNativeDir,
-            "launch",
-            launchRoot,
-            commit,
-            info.launchDir,
-            expectedDirIdentity,
-            info.gitDir,
-            common,
-            ownersRoot,
-            info,
-            commit,
-          )
-        ) {
+          ) && inspectWorktreeAdminDir(common, info.gitDir, expectedAdmin)
+            ? inspectWorktreeCleanlinessAndBuildPlan(
+                agentNativeDir,
+                "launch",
+                launchRoot,
+                commit,
+                info.launchDir,
+                expectedDirIdentity,
+                info.gitDir,
+                common,
+                ownersRoot,
+                info,
+                commit,
+              )
+            : undefined;
+        if (!initialWorktreePlan?.manifestSnapshot) {
           kept.push(commit);
           continue;
         }
+        const initialManifestSnapshot = initialWorktreePlan.manifestSnapshot;
 
         // Move into a freshly created empty private 0700 quarantine slot via renameSync
         // (never nesting into an existing directory), then atomically replace gitdir.
@@ -4891,6 +4971,7 @@ export function pruneUnusedLaunchCopies(
                   info,
                   commit,
                   slotIdentity,
+                  initialManifestSnapshot,
                 )
               : undefined;
 
@@ -4940,7 +5021,7 @@ export function pruneUnusedLaunchCopies(
                   fileIdentity: { dev: info.receiptDev, ino: info.receiptIno },
                 },
               );
-              if (worktreePlan.manifestIdentity) {
+              if (initialManifestSnapshot.present) {
                 retireOwnedArtifactManifest(
                   ownersRoot,
                   commit + "-" + info.generation + ".artifacts.json",
@@ -4952,7 +5033,11 @@ export function pruneUnusedLaunchCopies(
                     generation: info.generation,
                     commit,
                     path: info.launchDir,
-                    fileIdentity: worktreePlan.manifestIdentity,
+                    fileIdentity: {
+                      dev: initialManifestSnapshot.dev,
+                      ino: initialManifestSnapshot.ino,
+                      sha256: initialManifestSnapshot.sha256,
+                    },
                   },
                 );
               }
