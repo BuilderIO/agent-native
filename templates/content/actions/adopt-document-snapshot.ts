@@ -26,6 +26,8 @@ import { otherEditorSeenAt } from "../server/lib/open-editors.js";
 import {
   addsOnlyTo,
   bodyHoldsChanges,
+  savedWithTyping,
+  unsavedWordChanges,
   withoutChange,
 } from "../shared/document-intent-merge.js";
 import {
@@ -694,6 +696,46 @@ async function preserveLiveTextBeforeAdopt(args: {
   return false;
 }
 
+/**
+ * An older page takes the saved body whole and says nothing about what that
+ * replaces, so text only the live copy has goes to History first.
+ */
+async function keepTextLeavingLive(
+  documentId: string,
+  committed: Y.Doc,
+  proposal: Y.Doc,
+): Promise<void> {
+  const live = materializeDocCopy(committed);
+  const next = materializeDocCopy(proposal);
+  const text =
+    live.kind === "body" ? live.markdown : extractFallbackPlainText(committed);
+  if (!isNonEmptyMarkdown(text)) return;
+  const kept = (body: string) =>
+    live.kind === "body" && liveMatchesSaved(live, body);
+  if (next.kind === "body" && kept(next.markdown)) return;
+  const page = (await resolveDocumentAccess(documentId))?.resource;
+  if (!page || kept(page.content ?? "")) return;
+  const versions = schema.documentVersions;
+  const recent = await getDb()
+    .select({ content: versions.content })
+    .from(versions)
+    .where(
+      and(
+        eq(versions.ownerEmail, page.ownerEmail),
+        eq(versions.documentId, documentId),
+      ),
+    )
+    .orderBy(desc(versions.createdAt), desc(versions.id))
+    .limit(4);
+  if (recent.some((version) => kept(version.content))) return;
+  await preserveLiveTextBeforeAdopt({
+    ownerEmail: page.ownerEmail,
+    documentId,
+    title: page.title,
+    liveMarkdown: text,
+  });
+}
+
 export default defineAction({
   description:
     "Take a Content page's newer saved body into its live editor exactly once, however many editors have it open.",
@@ -810,6 +852,7 @@ export default defineAction({
         }) => {
           if (mergeOnServer === undefined) {
             decisionReason = "older_page";
+            await keepTextLeavingLive(id, committed, proposal);
             return "allow";
           }
           if (isEmptyLiveDoc && !hasPriorWrites) {
@@ -941,6 +984,25 @@ export default defineAction({
             };
           };
 
+          // The save of a tab that just closed can still be on its way, so what
+          // it typed stays for now while what it deleted comes back.
+          const withTypingKept = (base: string) => {
+            const content =
+              liveBefore.kind === "body"
+                ? savedWithTyping(liveBefore.markdown, base, currentSavedBody)
+                : null;
+            const update =
+              content !== null &&
+              liveBefore.kind === "body" &&
+              content !== liveBefore.markdown
+                ? updateToPage(committed, liveBefore.markdown, content)
+                : null;
+            decisionReason = update
+              ? "unsaved_deletion_abandoned"
+              : "unsaved_live_change_in_use";
+            return update ? { decision: "allow" as const, update } : "stale";
+          };
+
           // The live copy held this saved body and doesn't any more: an editor
           // changed it and never saved that. While one is open its text stands;
           // without one the saved page wins, for a line as for the whole page.
@@ -962,12 +1024,13 @@ export default defineAction({
                 : isNonEmptyMarkdown(extractFallbackPlainText(committed));
             if (
               proposalBehind ||
-              (typed && collabRecentlyEdited) ||
               (await otherEditorSeenAt(id, editorClientId)) !== null
             ) {
               decisionReason = "unsaved_live_change_in_use";
               return "stale";
             }
+            if (typed && collabRecentlyEdited)
+              return withTypingKept(currentSavedBody);
             if (typed) displaced.typing = await backupLiveBeforeAllow();
             decisionReason = "unsaved_live_change_abandoned";
             return "allow";
@@ -1006,6 +1069,36 @@ export default defineAction({
               liveAfter.markdown,
             );
             return update ? { decision: "allow", update } : "allow";
+          }
+
+          // The live copy lacks text it held and the saved page still has: an
+          // editor deleted that and never saved it. Merged with what was saved
+          // since, the deletion would look like part of the saved page.
+          if (
+            liveBase !== null &&
+            liveBefore.kind === "body" &&
+            !editorHoldsUnsaved &&
+            !isExplicitRestore
+          ) {
+            const unsaved = unsavedWordChanges(
+              liveBefore.markdown.replace(/<empty-block\s*\/>/g, ""),
+              liveBase.body,
+              currentSavedBody,
+            );
+            const abandoned =
+              unsaved.deleted &&
+              (await otherEditorSeenAt(id, editorClientId)) === null;
+            if (abandoned && unsaved.typed && collabRecentlyEdited)
+              return withTypingKept(liveBase.body);
+            const update = abandoned
+              ? updateToPage(committed, liveBefore.markdown, currentSavedBody)
+              : null;
+            if (update) {
+              if (unsaved.typed)
+                displaced.typing = await backupLiveBeforeAllow();
+              decisionReason = "unsaved_live_change_abandoned";
+              return { decision: "allow", update };
+            }
           }
 
           // The live copy's own text plus what it hasn't seen, whenever History

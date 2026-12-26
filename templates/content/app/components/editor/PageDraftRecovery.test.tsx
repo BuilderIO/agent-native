@@ -725,6 +725,58 @@ describe("Page draft recovery", () => {
     expect(container.textContent).not.toContain("empty.genericError");
   });
 
+  describe("a stored draft an editor left when its save got no answer", () => {
+    const newer = {
+      ...page,
+      content: "Opening line. Typedx\nNeighbour line. Agent",
+    };
+    const left = (content: string) => {
+      state.draft = {
+        ...otherSessionDraft,
+        title: "Saved",
+        content,
+        baseContentHash: null,
+      };
+    };
+
+    it("goes to History beside the open editor when the page has all its text", async () => {
+      left("Opening line. Typed\nNeighbour line.");
+      await act(async () => render(true, newer));
+      expect(state.resolve).toHaveBeenCalledOnce();
+      expect(state.resolve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          choice: "automatic",
+          expectedDraftContent: "Opening line. Typed\nNeighbour line.",
+        }),
+      );
+      expect(toast.success).toHaveBeenCalledWith(
+        "editor.previewDraftSavedToHistory",
+      );
+      expect(
+        container.querySelector("[data-document-reconcile-conflict]"),
+      ).toBeNull();
+      expect(container.querySelector("textarea")).not.toBeNull();
+    });
+
+    it("stays for review when the page lacks one of its words", async () => {
+      left("Opening line. Typed more\nNeighbour line.");
+      await act(async () => render(true, newer));
+      expectReview();
+    });
+
+    it("leaves the editor open when History can't take it, and tries again after the next save", async () => {
+      left("Opening line. Typed\nNeighbour line.");
+      state.resolve.mockRejectedValueOnce(new Error("offline"));
+      await act(async () => render(true, newer));
+      const editor = container.querySelector("textarea");
+      expect(editor).not.toBeNull();
+      expect(state.resolve).toHaveBeenCalledOnce();
+      await act(async () => render(true, { ...newer, updatedAt: "v3" }));
+      expect(state.resolve).toHaveBeenCalledTimes(2);
+      expect(container.querySelector("textarea")).toBe(editor);
+    });
+  });
+
   it("moves a legacy draft to History without blocking the editor", async () => {
     state.draft = {
       title: "Legacy draft",

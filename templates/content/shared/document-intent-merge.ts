@@ -385,6 +385,77 @@ type Shown = "all" | "some" | "none";
 /** The words of `text`, each by itself. */
 const wordsOf = (text: string) => text.split(/\s+/).filter(Boolean);
 
+function countIn(text: string): (word: string) => number {
+  const counts = new Map<string, number>();
+  for (const word of wordsOf(text))
+    counts.set(word, (counts.get(word) ?? 0) + 1);
+  return (word) => counts.get(word) ?? 0;
+}
+
+/**
+ * What an editor did to `live`, once the same as `base`, that `saved` doesn't
+ * have: whether it deleted words both of them hold, and whether it typed any
+ * that neither holds. It goes by how often each word is there, so a text that
+ * only stands in another place is no change.
+ */
+export function unsavedWordChanges(
+  live: string,
+  base: string,
+  saved: string,
+): { deleted: boolean; typed: boolean } {
+  const inLive = countIn(live);
+  const inBase = countIn(base);
+  const inSaved = countIn(saved);
+  return {
+    deleted: wordsOf(base).some(
+      (word) => Math.min(inBase(word), inSaved(word)) > inLive(word),
+    ),
+    typed: wordsOf(live).some(
+      (word) => inLive(word) > Math.max(inBase(word), inSaved(word)),
+    ),
+  };
+}
+
+/**
+ * `saved` with what an editor typed in `live`, but not with what it deleted
+ * there from `base`. Null where that has no certain place.
+ */
+export function savedWithTyping(
+  live: string,
+  base: string,
+  saved: string,
+): string | null {
+  const hunks = wordHunks(base, live);
+  if (!hunks) return null;
+  let kept = "";
+  let at = 0;
+  for (const hunk of hunks) {
+    const deleted = base.slice(hunk.from, hunk.to);
+    if (/\S$/.test(hunk.insert) && /^\S/.test(deleted)) return null;
+    kept += base.slice(at, hunk.from) + hunk.insert + deleted;
+    at = hunk.to;
+  }
+  kept += base.slice(at);
+  const merged =
+    base === saved
+      ? { content: kept, setAside: false, clashes: false }
+      : mergeByWord(base, kept, saved);
+  if (!merged || merged.setAside || merged.clashes) return null;
+  const { content } = merged;
+  const inContent = countIn(content);
+  const inBase = countIn(base);
+  const inLive = countIn(live);
+  const inSaved = countIn(saved);
+  return wordsOf(saved).every((word) => inContent(word) >= inSaved(word)) &&
+    wordsOf(live).every(
+      (word) =>
+        inLive(word) <= Math.max(inBase(word), inSaved(word)) ||
+        inContent(word) >= inLive(word),
+    )
+    ? content
+    : null;
+}
+
 /** `word` without the punctuation around it. */
 const bareWord = (word: string) =>
   word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "") || word;
@@ -611,6 +682,33 @@ export function keepsMoreOf(
             count > page.split(word).length && count > before.split(word).length
           );
         })),
+  );
+}
+
+/**
+ * Whether `body` has the whole change from `before` to `after`, whatever else
+ * was written since, right beside it or in the lines around it too.
+ */
+export function hasWholeChange(
+  body: string,
+  before: string,
+  after: string,
+): boolean {
+  if (bodyHoldsChanges(before, body, after)) return true;
+  const pieces = lacksPieces(body, before, after);
+  if (pieces.length > 0 && !pieces.includes(true)) return true;
+  // A word typed further and a neighbouring line rewritten read as one change
+  // of the whole text, but not line by line.
+  const was = before.split("\n");
+  const wanted = after.split("\n");
+  const now = body.split("\n");
+  return (
+    was.length === wanted.length &&
+    was.length === now.length &&
+    was.every((line, index) => {
+      const next = wanted[index] ?? "";
+      return next === line || bodyHoldsChanges(line, now[index] ?? "", next);
+    })
   );
 }
 

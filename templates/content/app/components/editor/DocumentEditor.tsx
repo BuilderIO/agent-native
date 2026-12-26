@@ -515,6 +515,7 @@ import {
   normalizeTitleText,
   stripMarkdownHeadingPrefixFromTitlePaste,
 } from "./title-text";
+import { useUnsavedPresence } from "./use-unsaved-presence";
 import {
   useDocumentReconcileRecovery,
   type DocumentReconcileRecoveryState,
@@ -9454,6 +9455,9 @@ function PageEditorSessionBody({
       contentEditVersionRef.current <= confirmedContentEditVersionRef.current &&
       isEditorClean(liveMarkdown),
     [isEditorClean],
+  );
+  useUnsavedPresence(collabEnabled ? awareness : null, ydoc, () =>
+    holdsNothingUnsaved(liveMarkdownRef.current ?? localContentRef.current),
   );
   const handleTypingInHistory = useCallback(
     (revision: string) => {

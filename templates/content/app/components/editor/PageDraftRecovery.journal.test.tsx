@@ -296,6 +296,95 @@ describe("Page browser journal recovery", () => {
     );
   });
 
+  describe("when a closed tab's save never got its answer", () => {
+    const base = "Opening line.\nNeighbour line.";
+    const typed = "Opening line. Typed\nNeighbour line.";
+    const saved = (content: string, updatedAt = "v2") => ({
+      ...page,
+      content,
+      updatedAt,
+      revision: `body:${updatedAt}`,
+    });
+    const banner = () =>
+      container.querySelector("[data-document-reconcile-conflict]");
+    beforeEach(() => {
+      state.upsert.mockImplementation(
+        async (input: {
+          operation: string;
+          draft?: Record<string, unknown>;
+        }) => {
+          if (input.operation === "delete") {
+            state.draft = null;
+            return { status: "deleted" };
+          }
+          state.draft = { ...input.draft, version: 1 };
+          return { status: "saved", draft: state.draft };
+        },
+      );
+    });
+    const closedTab = (content: string) => {
+      const local = entry("old", content, "v1");
+      state.entries = [
+        {
+          ...local,
+          snapshot: {
+            ...local.snapshot,
+            baseContent: base,
+            baseRevision: "body:v1",
+            saveAttemptId: "lost",
+          },
+        },
+      ];
+    };
+
+    it("asks nothing about typing the page has beside an agent's change", async () => {
+      closedTab(typed);
+      await act(async () =>
+        render(saved("Opening line. Typed\nNeighbour line. Agent")),
+      );
+      expect(state.upsert).not.toHaveBeenCalled();
+      expect(state.entries).toEqual([]);
+      expect(banner()).toBeNull();
+      expect(container.querySelector("textarea")).not.toBeNull();
+    });
+
+    it.each([
+      ["added to", "Neighbour line. Agent"],
+      ["rewrote", "An agent's own words."],
+    ])(
+      "stops offering the draft once the page has its typing, where an agent %s another line",
+      async (_case, neighbour) => {
+        closedTab(typed);
+        await act(async () => render(saved(`Opening line.\n${neighbour}`)));
+        await act(async () => render(saved(`Opening line.\n${neighbour}`)));
+        expect(banner()).not.toBeNull();
+        const editor = container.querySelector("textarea");
+        await act(async () =>
+          render(saved(`Opening line. Typedx\n${neighbour}`, "v3")),
+        );
+        expect(state.upsert).toHaveBeenLastCalledWith(
+          expect.objectContaining({
+            operation: "delete",
+            expectedContent: typed,
+          }),
+        );
+        expect(state.resolve).not.toHaveBeenCalled();
+        expect(banner()).toBeNull();
+        expect(container.querySelector("textarea")).toBe(editor);
+      },
+    );
+
+    it("keeps offering a draft whose deletion the page doesn't have", async () => {
+      closedTab("Opening line.\nNeighbour.");
+      const agents = `${base} Agent`;
+      await act(async () => render(saved(agents)));
+      await act(async () => render(saved(`${agents} again`, "v3")));
+      expect(banner()).not.toBeNull();
+      expect(state.upsert).toHaveBeenCalledOnce();
+      expect(state.resolve).not.toHaveBeenCalled();
+    });
+  });
+
   it("drains every writer before mounting the editor", async () => {
     state.entries = [entry("first", "Saved body"), entry("second", "Local")];
     state.rebase.mockResolvedValue({

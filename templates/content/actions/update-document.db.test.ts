@@ -4954,6 +4954,7 @@ describe("saves authored in a collaborative editor", () => {
       await page.type(typed);
       expect((await page.propose(saved)).status).toBe("stale");
       expect(await page.shown()).toBe(typed);
+      expect(await page.history("collab-before-adopt")).toEqual([]);
       await aged(page.id, 60_000);
       const taken = await page.propose(saved);
       expect(taken).toMatchObject({ status: "adopted", typingInHistory: true });
@@ -4962,6 +4963,123 @@ describe("saves authored in a collaborative editor", () => {
       expect(again).not.toHaveProperty("typingInHistory");
       expect(await page.shown()).toBe(saved);
       expect(await page.history("collab-before-adopt")).toEqual([typed]);
+    });
+
+    describe("and other tabs are open that hold nothing unsaved", () => {
+      const clean = { holdsUnsaved: false };
+
+      it.each([
+        ["emptied the page", ""],
+        ["deleted a line", "Plan\nEnd"],
+      ])("shows the saved page again: %s", async (_name, now) => {
+        const page = await openPage(saved);
+        await page.type(now);
+        await aged(page.id, 20_000);
+        await openEditorTab(page.id, OWNER, clean);
+        await page.fill(saved);
+        await page.propose(saved);
+        expect(await page.shown()).toBe(saved);
+      });
+
+      it.each([
+        ["said so before the change", clean, 1_000],
+        ["holds something unsaved", { holdsUnsaved: true }, 60_000],
+        ["is a page from before this", {}, 60_000],
+      ])("leaves the change to a tab that %s", async (_name, state, ms) => {
+        const page = await openPage(saved);
+        await page.type("Plan\nEnd");
+        await aged(page.id, ms);
+        await openEditorTab(page.id, OWNER, state);
+        expect((await page.propose(saved)).status).toBe("stale");
+        expect(await page.shown()).toBe("Plan\nEnd");
+      });
+    });
+
+    describe("and an agent wrote after that", () => {
+      const agents = "Plan now\nBudget Spring\nEnd";
+      const cases = [
+        ["deleted a line", "Plan\nEnd"],
+        ["emptied the page", ""],
+      ].flatMap(([name, now]) =>
+        (["first", "only"] as const).map((ask) => [name, now, ask] as const),
+      );
+
+      it.each(cases)(
+        "shows the whole saved page: %s to %j, asked with %s",
+        async (_name, now, ask) => {
+          const page = await openPage(saved);
+          await page.type(String(now));
+          await page.changeBudget("Plan", "Plan now");
+          await (
+            await page.request("Plan now\nEnd", ask)
+          )();
+          expect(await page.shown()).toBe(agents);
+          expect((await page.read()).content).toBe(agents);
+          expect(await page.history("collab-before-adopt")).toEqual([]);
+        },
+      );
+
+      it("does so too after the live copy took in an earlier agent write", async () => {
+        const page = await openPage(saved);
+        const first = await page.changeBudget("End", "End here");
+        await page.propose(first.content);
+        await page.type("Plan\nEnd here");
+        const second = await page.changeBudget("Plan", "Plan now");
+        await page.propose("Plan now\nEnd here");
+        expect(await page.shown()).toBe(second.content);
+      });
+
+      it("leaves the deletion to the tab that made it while that is open", async () => {
+        const page = await openPage(saved);
+        await openEditorTab(page.id, OWNER);
+        await page.type("Plan\nEnd");
+        await page.changeBudget("Plan", "Plan now");
+        await page.propose("Plan now\nEnd");
+        expect(await page.shown()).toBe("Plan now\nEnd");
+      });
+
+      it("leaves the asking tab's own deletion alone", async () => {
+        const page = await openPage(saved);
+        await page.type("Plan\nEnd");
+        await page.changeBudget("Plan", "Plan now");
+        await (
+          await page.request("Plan now\nEnd", "first", undefined, OWNER, true)
+        )();
+        expect(await page.shown()).toBe("Plan now\nEnd");
+      });
+
+      it("puts what was typed beside the deletion in History, once", async () => {
+        const page = await openPage(saved);
+        const typed = "Plan\nEnd and more";
+        await page.type(typed);
+        await page.changeBudget("Plan", "Plan now");
+        await aged(page.id, 60_000);
+        expect(await page.propose("Plan now\nEnd and more")).toMatchObject({
+          status: "adopted",
+          typingInHistory: true,
+        });
+        expect(await page.shown()).toBe(agents);
+        expect(await page.history("collab-before-adopt")).toEqual([typed]);
+      });
+
+      it("puts only the line back while the typing beside it is fresh", async () => {
+        const page = await openPage(saved);
+        await page.type("Plan\nEnd and more");
+        await page.changeBudget("Plan", "Plan now");
+        const taken = await page.propose("Plan now\nEnd and more");
+        expect(taken.status).toBe("adopted");
+        expect(taken).not.toHaveProperty("typingInHistory");
+        expect(await page.shown()).toBe(`${agents} and more`);
+        expect(await page.history("collab-before-adopt")).toEqual([]);
+      });
+
+      it("keeps typing nobody deleted anything beside on the page", async () => {
+        const page = await openPage(saved);
+        await page.type(`${saved} and more`);
+        await page.changeBudget("Plan", "Plan now");
+        await page.propose(`${agents} and more`);
+        expect(await page.shown()).toBe(`${agents} and more`);
+      });
     });
 
     describe("that tab only slept, and wakes up after another tab opened", () => {
@@ -5031,7 +5149,8 @@ describe("saves authored in a collaborative editor", () => {
           await aged(page.id, idle);
 
           const opened = await offer(await page.open());
-          expect(opened.status).toBe(idle > 10_000 ? "adopted" : "stale");
+          expect(opened.status).toBe("adopted");
+          expect("typingInHistory" in opened).toBe(idle > 10_000);
           const b = await page.open();
           edit(b, `${read(b)}\nNote by B`);
           await send(b);
@@ -6752,6 +6871,37 @@ describe("saves authored in a collaborative editor", () => {
       await page.propose("Plan mine\nBudget approved", null),
     ).toMatchObject({ status: "adopted" });
     expect(await page.shown()).toBe("Plan mine\nBudget approved");
+    expect(await page.history("collab-before-adopt")).toEqual([
+      "Plan mine and more\nBudget",
+    ]);
+  });
+
+  it.each([
+    ["deleted a line and typed", "Plan typed"],
+    ["emptied the page and typed", "typed"],
+  ])(
+    "keeps in History, once, what a dead tab that %s had, when an older page opens",
+    async (_case, left) => {
+      const page = await openPage("Plan\nBudget");
+      await page.type(left);
+      const saved = await page.changeBudget();
+      for (let open = 0; open < 2; open += 1) {
+        expect(await page.propose(saved.content, null)).toMatchObject({
+          adoptedBody: saved.content,
+        });
+      }
+      expect(await page.shown()).toBe(saved.content);
+      expect(await page.history("collab-before-adopt")).toEqual([left]);
+    },
+  );
+
+  it("keeps nothing extra when an older page takes in only an agent's change", async () => {
+    const page = await openPage("Plan\nBudget");
+    const saved = await page.changeBudget();
+    expect(await page.propose(saved.content, null)).toMatchObject({
+      status: "adopted",
+    });
+    expect(await page.history("collab-before-adopt")).toEqual([]);
   });
 
   it("saves when the proof is too long to check", async () => {

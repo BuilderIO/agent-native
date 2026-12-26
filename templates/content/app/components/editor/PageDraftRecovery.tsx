@@ -8,6 +8,7 @@ import { isEmbedMcpChatBridgeActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import type { Document } from "@shared/api";
+import { addsOnlyTo, hasWholeChange } from "@shared/document-intent-merge";
 import { isCancelledError, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
@@ -57,6 +58,20 @@ function pageHoldsDraft(
   page: { title: string; content: string },
 ): boolean {
   return draft.title === page.title && draft.content === page.content;
+}
+
+// The page can move on from a draft and still have all of its changes: the
+// editor that wrote it, or the live copy it typed into, saved them since.
+// Offering such a draft as "my version" would take out everything newer.
+function pageHoldsDraftChanges(
+  draft: { title: string; content: string },
+  base: { title: string; content: string },
+  page: { title: string; content: string },
+): boolean {
+  return (
+    (draft.title === page.title || draft.title === base.title) &&
+    hasWholeChange(page.content, base.content, draft.content)
+  );
 }
 
 // A draft goes back onto the page as an edit of the page's body, so only while
@@ -199,7 +214,14 @@ export function PageDraftRecovery({
     content: string;
     clear: () => void;
   } | null>(null);
+  // The page a reviewed draft was typed on. The draft row keeps only its hash.
+  const [reviewedDraft, setReviewedDraft] = useState<{
+    title: string;
+    content: string;
+    base: { title: string; content: string };
+  } | null>(null);
   const automaticRecoveryRef = useRef<string | null>(null);
+  const outdatedDraftRef = useRef<string | null>(null);
   const automaticLegacyRecoveryRef = useRef<string | null>(null);
   const [liveEditorSessionId, setLiveEditorSessionId] = useState<string | null>(
     null,
@@ -515,6 +537,14 @@ export function PageDraftRecovery({
       // A displacement already has its History checkpoint. Filing it again
       // creates a second copy. Keep the exact draft for explicit comparison.
       if (review) {
+        setReviewedDraft({
+          title: journalSnapshot.title,
+          content: journalSnapshot.content,
+          base: {
+            title: journalSnapshot.baseTitle,
+            content: journalSnapshot.baseContent,
+          },
+        });
         finishJournal();
         if (alreadyPreserved)
           toast.success(t("editor.previewDraftSavedToHistory"));
@@ -651,6 +681,19 @@ export function PageDraftRecovery({
           (journalSnapshot.baseRevision &&
             journalSnapshot.baseRevision !== document.revision))
       ) {
+        if (
+          pageHoldsDraftChanges(
+            journalSnapshot,
+            {
+              title: journalSnapshot.baseTitle,
+              content: journalSnapshot.baseContent,
+            },
+            document,
+          )
+        ) {
+          finishJournal();
+          return;
+        }
         await promote("review");
         return;
       }
@@ -1001,20 +1044,45 @@ export function PageDraftRecovery({
         throw new Error("The draft could not be resolved.");
       showDraftFiled(result.choice, result.urlPath);
       await queryClient.refetchQueries(documentQueryFilter(document.id));
-      const reread = await drafts.refetch();
-      // Another editor can write this exact draft again after it's resolved, as
-      // a second browser filing the same typing does. Resolving it only finds
-      // the claim that already keeps it, so nothing else frees the page's draft
-      // slot and the page would wait on it at every open.
-      const writtenAgain = reread.data?.draft;
-      if (
-        writtenAgain?.version === filed.version &&
-        writtenAgain.title === filed.title &&
-        writtenAgain.content === filed.content
-      )
-        await discardDraft(writtenAgain);
+      await releaseFiledDraft(filed);
     } catch {
       setFailure(true);
+      await drafts.refetch();
+    }
+  }
+
+  async function releaseFiledDraft(filed: NonNullable<typeof draft>) {
+    const reread = await drafts.refetch();
+    // Another editor can write this exact draft again after it's resolved, as
+    // a second browser filing the same typing does. Resolving it only finds
+    // the claim that already keeps it, so nothing else frees the page's draft
+    // slot and the page would wait on it at every open.
+    const writtenAgain = reread.data?.draft;
+    if (
+      writtenAgain?.version === filed.version &&
+      writtenAgain.title === filed.title &&
+      writtenAgain.content === filed.content
+    )
+      await discardDraft(writtenAgain);
+  }
+
+  // The editor is open beside the draft, so this neither covers it nor fails
+  // it: a draft that stays is tried again once the page is saved again.
+  async function settleOutdatedDraft(
+    outdated: NonNullable<typeof draft>,
+    changesHeld: boolean,
+  ) {
+    try {
+      if (changesHeld) {
+        await discardDraft(outdated);
+        return;
+      }
+      const result = await fileOnCurrentPage(outdated, document.updatedAt);
+      if (result.status !== "resolved") return;
+      showDraftFiled(result.choice, result.urlPath);
+      await releaseFiledDraft(outdated);
+    } catch {
+      // coercion-ok: the draft is still stored; the next save tries again.
       await drafts.refetch();
     }
   }
@@ -1033,8 +1101,60 @@ export function PageDraftRecovery({
   const hasEditIdentity = Boolean(
     draft?.editorSessionId && draft.editGeneration !== null,
   );
+  // "changes": the page has everything the draft changed. "text": the page it
+  // was typed on isn't known, but all of its text is there. What it deleted may
+  // not be, so that draft goes to History.
+  const outdated = useMemo(() => {
+    if (
+      !draft ||
+      bodyWritesThroughLiveCopy ||
+      pageHoldsDraft(draft, document) ||
+      draftWrittenOnPage(draft, document)
+    )
+      return null;
+    if (
+      reviewedDraft?.title === draft.title &&
+      reviewedDraft.content === draft.content
+    )
+      return pageHoldsDraftChanges(draft, reviewedDraft.base, document)
+        ? "changes"
+        : null;
+    return draft.title === document.title &&
+      addsOnlyTo(draft.content, document.content)
+      ? "text"
+      : null;
+  }, [bodyWritesThroughLiveCopy, document, draft, reviewedDraft]);
+  useEffect(() => {
+    if (
+      !outdated ||
+      !draft ||
+      !draftLivenessKnown ||
+      draftOpenElsewhere ||
+      busy ||
+      failure ||
+      journalState !== "ready" ||
+      !decisionsReady ||
+      documentBodyHydrationIsPending(document)
+    )
+      return;
+    const attempt = `${draft.version}:${document.updatedAt}`;
+    if (outdatedDraftRef.current === attempt) return;
+    outdatedDraftRef.current = attempt;
+    void settleOutdatedDraft(draft, outdated === "changes");
+  }, [
+    busy,
+    decisionsReady,
+    document,
+    draft,
+    draftLivenessKnown,
+    draftOpenElsewhere,
+    failure,
+    journalState,
+    outdated,
+  ]);
   const needsReview = !!(
     draft &&
+    !outdated &&
     !bodyWritesThroughLiveCopy &&
     !pageHoldsDraft(draft, document) &&
     (draft.deferredReason === "conflict" ||
@@ -1046,6 +1166,7 @@ export function PageDraftRecovery({
   useEffect(() => {
     if (
       needsReview ||
+      outdated ||
       !draft ||
       hasEditIdentity ||
       busy ||
@@ -1068,11 +1189,13 @@ export function PageDraftRecovery({
     hasEditIdentity,
     journalState,
     needsReview,
+    outdated,
   ]);
 
   useEffect(() => {
     if (
       needsReview ||
+      outdated ||
       !draft ||
       !hasEditIdentity ||
       !draftLivenessKnown ||
@@ -1132,6 +1255,7 @@ export function PageDraftRecovery({
     journalSkippedWriterIds,
     journalState,
     needsReview,
+    outdated,
     session?.email,
     session?.orgId,
   ]);
@@ -1197,6 +1321,7 @@ export function PageDraftRecovery({
       )
     );
   if (!draft || draftOpenElsewhere) return withNotice(null);
+  if (outdated && !failure) return withNotice(null);
   // A live page still files legacy drafts automatically.
   if (!hasEditIdentity && !failure && !needsReview) return withNotice(null);
   if (needsReview && !failure && decisionsReady && draftLivenessKnown) {

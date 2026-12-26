@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  hasWholeChange,
   bodyHoldsChanges,
   holdsSave,
   leavesOut,
@@ -10,6 +11,8 @@ import {
   shownOfChange,
   keepsMoreOf,
   lacksPieces,
+  savedWithTyping,
+  unsavedWordChanges,
 } from "./document-intent-merge.js";
 
 const base = "Paragraph one\nParagraph two\nParagraph three";
@@ -1331,6 +1334,44 @@ describe("leavesOut", () => {
   });
 });
 
+describe("a deletion put back beside typing", () => {
+  const base = "Plan\nBudget Spring\nEnd";
+  it.each([
+    [
+      "a line behind the typing",
+      "Plan more\nEnd",
+      base,
+      "Plan more\nBudget Spring\nEnd",
+    ],
+    ["another line", "Plan\nEnd more", base, "Plan\nBudget Spring\nEnd more"],
+    [
+      "beside a newer save",
+      "Plan\nEnd more",
+      "Plan now\nBudget Spring\nEnd",
+      "Plan now\nBudget Spring\nEnd more",
+    ],
+    ["a word typed over another", "Plan\nBudget Summer\nEnd", base, null],
+  ])("%s", (_name, live, saved, content) => {
+    expect(savedWithTyping(live, base, saved)).toBe(content);
+  });
+});
+
+describe("what an editor changed and never saved", () => {
+  it.each([
+    ["a deleted line", "Plan\nEnd", "Plan now\nBudget\nEnd", true, false],
+    ["nothing", "Plan\nBudget\nEnd", "Plan now\nBudget\nEnd", false, false],
+    ["a deletion saved since", "Plan\nEnd", "Plan now\nEnd", false, false],
+    ["typing", "Plan\nBudget more\nEnd", "Plan now\nBudget\nEnd", false, true],
+    ["one of two alike", "Plan\nBudget", "Plan\nBudget\nEnd", true, false],
+    ["a word an agent deleted", "Plan\nBudget\nEnd", "Plan\nEnd", false, false],
+  ])("tells %s", (_name, live, saved, deleted, typed) => {
+    expect(unsavedWordChanges(live, "Plan\nBudget\nEnd", saved)).toEqual({
+      deleted,
+      typed,
+    });
+  });
+});
+
 describe("words and lines put at the same spot", () => {
   it.each([
     [
@@ -1403,5 +1444,50 @@ describe("typing a displaced text keeps and the page lacks", () => {
     ["new Plan", "new Plan new", "new Plan", "Agent", false],
   ])("%s, %s: %s / %s", (before, after, kept, page, more) => {
     expect(keepsMoreOf(kept, page, before, after)).toBe(more);
+  });
+});
+
+describe("hasWholeChange", () => {
+  const before = "Opening line.\nNeighbour line.";
+  const typed = "Opening line. Typed\nNeighbour line.";
+  it.each([
+    ["alone", typed, typed],
+    ["beside an added word", typed, `${typed} Agent`],
+    ["beside a rewritten line", typed, "Opening line. Typed\nAnother text."],
+    ["typed further", typed, "Opening line. Typedx\nNeighbour line."],
+    [
+      "typed further beside a rewritten line",
+      typed,
+      "Opening line. Typedx\nAnother text.",
+    ],
+    [
+      "a deletion",
+      "Opening line.\nNeighbour.",
+      "Opening line. Agent\nNeighbour.",
+    ],
+  ])("finds it %s", (_case, after, body) => {
+    expect(hasWholeChange(body, before, after)).toBe(true);
+  });
+  it.each([
+    ["the typing is not there", typed, "Opening line.\nAnother text."],
+    [
+      "half the typing is there",
+      "Opening line. Typed two\nNeighbour line.",
+      "Opening line. Typed\nAnother text.",
+    ],
+    [
+      "the deleted word is there",
+      "Opening line.\nNeighbour.",
+      `${before} Agent`,
+    ],
+    ["the deleted line is there", "Opening line.", `${before} Agent`],
+    ["everything deleted is there", "", `${before} Agent`],
+    [
+      "the typing is in another line",
+      typed,
+      "Opening line.\nNeighbour line. Typed",
+    ],
+  ])("doesn't when %s", (_case, after, body) => {
+    expect(hasWholeChange(body, before, after)).toBe(false);
   });
 });

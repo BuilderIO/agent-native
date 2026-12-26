@@ -5937,7 +5937,8 @@ export function VisualEditor({
         for (
           let asked = 1;
           seenAt !== undefined &&
-          result.openEditorSeenAt === seenAt &&
+          result.openEditorSeenAt !== undefined &&
+          result.openEditorSeenAt <= seenAt &&
           asked < EMPTIED_PAGE_ASKS;
           asked += 1
         ) {

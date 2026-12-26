@@ -892,7 +892,6 @@ describe("opening a page", () => {
       expect(opened.editor.state.doc.textContent).toBe(shown);
       expectNoSave(opened);
     },
-    15_000,
   );
 
   it("does not save a restore that replaces an edit made before the seed check", async () => {
