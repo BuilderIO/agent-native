@@ -569,6 +569,28 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Click the Check anchors button to move through the dead links one by one.",
   },
+  "jsoncrack-create-patch": {
+    intro:
+      "Turn a current JSON document and a pasted target version into a standard RFC 6902 JSON Patch. The patch lists add, remove and replace operations you can reuse in other tools.",
+    points: [
+      "Live operation count and patch preview as you edit the target JSON.",
+      "Copy the patch to the clipboard or download it as patch.json.",
+      "Identical documents produce an empty patch, and invalid JSON in either pane shows an error instead of a patch.",
+    ],
+    howTo:
+      "Choose Create patch in the Tools menu, paste the target JSON, then use Copy patch or Download patch.json.",
+  },
+  "jsoncrack-find-outliers": {
+    intro:
+      "Right-click an array of objects to find entries that break the pattern of the rest. Each result names the missing, extra or mistyped keys before you jump to it.",
+    points: [
+      "Flags missing keys held by most objects, extra keys held by only a few, and values whose type differs from the usual type for that key. The array needs at least two objects to compare.",
+      "The bar steps through results with Prev and Next and shows the array path, index and reason for each one.",
+      "Escape removes the highlight and bar without changing the document.",
+    ],
+    howTo:
+      "Right-click an array in the graph or editor and choose Find outliers, or Find outliers in the array to limit the check to that array. Press Escape to clear.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
