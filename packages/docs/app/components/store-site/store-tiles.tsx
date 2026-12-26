@@ -4,6 +4,7 @@ import { useId, type ComponentProps, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
+import { buttonClassName } from "../website-redesign/ds/button";
 import { appClip } from "./store-app-clips";
 import { type App, appScreenshots } from "./store-content";
 import { iconEdge } from "./store-even-icon";
@@ -17,8 +18,21 @@ import { pictureSizes, StoreVideo } from "./store-video";
 const asset = "/store-preview/icons/";
 export const storeTitle =
   "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
-const pill =
-  "hidden @min-[330px]:inline-flex shrink-0 items-center rounded-full px-3.5 py-1.5 text-sm font-medium";
+/** What a card or row opens. The whole card is the link, so this is a label. */
+function CardAction({ children }: { children: ReactNode }) {
+  return (
+    <span
+      data-card-action=""
+      className={buttonClassName({
+        variant: "secondary",
+        compact: true,
+        className: "shrink-0 group-hover:bg-[var(--b-action-secondary-hover)]",
+      })}
+    >
+      {children}
+    </span>
+  );
+}
 
 export function StoreScreenshot({
   hero,
@@ -73,12 +87,44 @@ export function AppIcon({
   );
 }
 
-/** An app’s icon over the bottom corner of a picture. The parent is `relative`. */
-export function CornerBadge({ children }: { children: ReactNode }) {
+/**
+ * The compact listing for apps, mods, guides and reviews: an icon, the name
+ * over a short description, and what a click does.
+ */
+export function StoreRow({
+  to,
+  id,
+  icon,
+  name,
+  summary,
+  action,
+}: {
+  to: string;
+  id?: string;
+  icon: ReactNode;
+  name: string;
+  summary?: ReactNode;
+  action: string;
+}) {
   return (
-    <div className="absolute -bottom-3 -start-2 @max-[500px]:-bottom-8 @max-[500px]:start-0 @max-[500px]:origin-bottom-left @max-[500px]:scale-[0.67]">
-      {children}
-    </div>
+    <Link
+      data-an-prefetch="viewport"
+      data-store-row=""
+      id={id}
+      to={to}
+      className="group flex min-w-0 scroll-mt-36 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline transition-colors hover:bg-[var(--b-bg-raised)] hover:no-underline data-[highlighted=true]:bg-[var(--b-bg-raised)] data-[highlighted=true]:outline-2 data-[highlighted=true]:-outline-offset-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
+    >
+      {icon}
+      <span className="min-w-0 flex-1 [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase]">
+        <span className="block text-[15px] font-semibold tracking-[-0.01em]">
+          {name}
+        </span>
+        <span className="block text-sm leading-snug text-[var(--b-text-secondary)]">
+          {summary}
+        </span>
+      </span>
+      <CardAction>{action}</CardAction>
+    </Link>
   );
 }
 
@@ -88,32 +134,26 @@ export function FeatureCard({
   summary,
   image,
   icon,
-  textIcon,
   imageAlt = "",
   video,
   dimensions,
   eager = false,
   hero = false,
-  badge,
-  badgeEnd = false,
   note,
   action,
 }: {
   to: string;
   name: string;
   summary: string;
+  /** Without one, the card is its text area alone. */
   image?: string | undefined;
-  /** Shown at its own size on a neutral background when there is no picture. */
+  /** Beside the name and the summary. */
   icon?: ReactNode;
-  /** App icon in the text region, level with title and summary. */
-  textIcon?: ReactNode;
   imageAlt?: string | undefined;
   video?: StoreClip | undefined;
   dimensions?: { width: number; height: number };
   eager?: boolean;
   hero?: boolean;
-  badge?: ReactNode;
-  badgeEnd?: boolean;
   /** A line about the picture, such as its credit. */
   note?: { text: string; href?: string } | undefined;
   action: string;
@@ -162,11 +202,6 @@ export function FeatureCard({
       className={`absolute inset-0 size-full rounded-[inherit] object-contain ${hero ? "" : "object-bottom"}`}
     />
   );
-  const plain = !video && !image && icon && (
-    <div className="flex aspect-[16/10] w-full items-center justify-center rounded-[inherit] bg-[color-mix(in_srgb,currentColor_6%,transparent)]">
-      {icon}
-    </div>
-  );
   const headingBlock = (
     <>
       <h3
@@ -197,37 +232,27 @@ export function FeatureCard({
   // Wide ones rest on the text below them. The hero's text is beside it.
   const content = (
     <div className={hero ? "store-hero" : "flex h-full flex-col"}>
+      {image && (
+        <div
+          className={`relative grid shrink-0 justify-items-center ${hero ? "store-hero-picture items-center" : "items-end rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
+          style={{ aspectRatio: frameRatio }}
+        >
+          {clip}
+          {still}
+        </div>
+      )}
       <div
-        className={`relative grid shrink-0 justify-items-center ${hero ? "store-hero-picture items-center" : "items-end rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
-        style={{ aspectRatio: frameRatio }}
-      >
-        {plain}
-        {clip}
-        {still}
-        {badge && (
-          <div
-            className={`absolute -bottom-3 ${badgeEnd ? "end-4" : "start-4"}`}
-          >
-            {badge}
-          </div>
-        )}
-      </div>
-      <div
-        className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : "rounded-b-2xl border-t-0! p-5 pt-6 @min-[480px]:flex-row @min-[480px]:items-center @min-[480px]:gap-4"}`}
+        className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : `${image ? "rounded-b-2xl border-t-0!" : "rounded-2xl"} p-5 pt-6 @min-[480px]:flex-row @min-[480px]:items-center @min-[480px]:gap-4`}`}
       >
         <div
           className={`flex min-w-0 items-center gap-3 self-stretch ${hero ? "store-hero-heading" : "@min-[480px]:flex-1"}`}
         >
-          {textIcon}
+          {icon}
           <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
             {headingBlock}
           </div>
         </div>
-        <span
-          className={`max-w-full shrink-0 rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold ${hero ? "mt-1" : "@min-[480px]:max-w-1/2 @min-[480px]:text-center"}`}
-        >
-          {action}
-        </span>
+        <CardAction>{action}</CardAction>
       </div>
     </div>
   );
@@ -254,45 +279,33 @@ export function PromoTile({
   const path = useStorePath();
   const shot = appScreenshots(app).at(0);
   const clip = appClip(app);
+  const image = clip?.poster ?? shot?.src;
   return (
     <FeatureCard
       to={path("/apps/store/" + app.id)}
       name={app.name}
       summary={listingText(app.id, t).tagline}
-      image={clip?.poster ?? shot?.src ?? asset + app.icon}
+      image={image}
       video={clip}
       dimensions={shot}
       eager={eager}
       hero={hero}
-      textIcon={clip || shot ? <AppIcon app={app} size={52} /> : undefined}
-      action={t("store.view")}
+      icon={<AppIcon app={app} size={52} />}
+      action={t("store.viewDetails")}
     />
   );
 }
 export function AppRow({ app }: { app: App }) {
   const t = useT();
-  const storePath = useStorePath();
+  const path = useStorePath();
   return (
-    <Link
-      data-an-prefetch="viewport"
-      to={storePath("/apps/store/" + app.id)}
-      className="group @container flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline transition-colors hover:bg-[var(--b-bg-raised)] hover:no-underline"
-    >
-      <AppIcon app={app} size={52} />
-      <span className="min-w-0 flex-1">
-        <span className="block break-normal hyphens-none text-[15px] font-semibold tracking-[-0.01em]">
-          {app.name}
-        </span>
-        <span className="block text-sm leading-snug text-[var(--b-text-secondary)]">
-          {listingText(app.id, t).tagline}
-        </span>
-      </span>
-      <span
-        className={`${pill} bg-[color-mix(in_srgb,currentColor_9%,transparent)] text-[var(--b-text-primary)]`}
-      >
-        {t("store.view")}
-      </span>
-    </Link>
+    <StoreRow
+      to={path("/apps/store/" + app.id)}
+      icon={<AppIcon app={app} size={52} />}
+      name={app.name}
+      summary={listingText(app.id, t).tagline}
+      action={t("store.viewDetails")}
+    />
   );
 }
 
@@ -326,7 +339,7 @@ export function Shelf({
   );
 }
 
-export const rowGrid = "grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3";
+export const rowGrid = "grid gap-x-4 gap-y-1 md:grid-cols-2 xl:grid-cols-3";
 
 export function FeaturedApps({ action }: { action?: ReactNode }) {
   const { key } = useLocation();

@@ -442,7 +442,7 @@
       },
       {
         "label": "G2",
-        "counts": [0, 25, 0],
+        "counts": [0, 21, 0],
         "href": "https://www.g2.com/products/amplitude-analytics/reviews"
       }
     ],
@@ -1684,7 +1684,7 @@
     "sources": [
       {
         "label": "G2",
-        "counts": [2, 13, 0],
+        "counts": [2, 8, 0],
         "href": "https://www.g2.com/products/dbgate/reviews"
       },
       {
@@ -2916,11 +2916,6 @@
         "label": "Reddit",
         "counts": [2, 3, 5],
         "href": "https://www.reddit.com/r/LocalLLaMA/comments/1eza2kl/are_people_not_using_jan_a_lot/"
-      },
-      {
-        "label": "edljx",
-        "counts": [0, 1, 0],
-        "href": "https://members.edljx.com/2026/08/04/i-tried-jan-ai-as-a-chatgpt-replacement-on-linux-then-switched-back-to-ollama/"
       }
     ]
   },
@@ -6099,7 +6094,7 @@
       },
       {
         "label": "G2",
-        "counts": [2, 3, 0],
+        "counts": [2, 2, 0],
         "href": "https://www.g2.com/products/dbdiagram-io/reviews"
       }
     ],

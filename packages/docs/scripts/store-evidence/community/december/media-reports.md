@@ -2,7 +2,11 @@
 
 These are additions to the source totals in [feedback-counts.json](feedback-counts.json). The links identify the reports without republishing their text.
 
+GPT and Qwen 2.5 (1.5B) independently read the 71 additions. Qwen received the report text without the first verdicts or totals. Llama 3.2 (1B) read disagreements. We checked the final labels against the original reports, including criticism alongside praise.
+
 ## Helio
+
+The guide tests Helio 3.18 for Mac. Five of the 13 reports concern its iPhone and iPad app. The mobile-only exclusion in the collection method applies to forum posts. The App Store reviews are labeled separately.
 
 The [US App Store](https://apps.apple.com/us/app/helio-sequencer/id6502380900?see-all=reviews) and [Russian App Store](https://apps.apple.com/ru/app/helio-sequencer/id6502380900?see-all=reviews) list reviews of the iPhone and iPad app. Apple review IDs are available in the [US feed](https://itunes.apple.com/us/rss/customerreviews/id=6502380900/sortby=mostrecent/json) and [Russian feed](https://itunes.apple.com/ru/rss/customerreviews/id=6502380900/sortby=mostrecent/json).
 

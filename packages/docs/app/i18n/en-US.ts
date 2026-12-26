@@ -1246,7 +1246,7 @@ const enUS = {
     media: "Audio and video",
     popularMods: "Popular mods",
     searchMods: "Search mods",
-    viewMod: "View mod",
+    viewDetails: "View",
     linuxOnly: "Linux only",
     overview: "Overview",
     sort: "Sort by",
@@ -1488,6 +1488,17 @@ const enUS = {
       "{{count}} firsthand reports. A grade needs {{reportsNeeded}}.",
     reportsCount: "{{total}} reports",
     reportsCountOne: "{{total}} report",
+    twoRecent: "We found two recent firsthand reports, too few for a grade.",
+    mobileReports:
+      "{{mobile}} of these {{total}} reports are about the iPhone and iPad app.",
+    noneFound: "We found no firsthand reports to grade.",
+    threeRecent:
+      "We found three recent firsthand reports, too few for a grade.",
+    fiveRecent: "We found five recent firsthand reports, too few for a grade.",
+    graphvizSearch:
+      "We found reports about Graphviz, but none from recent users describing their experience with this web editor.",
+    designSearch:
+      "We found no recent firsthand reports from people outside the Agent-Native team.",
     noReports: "No reports counted in this sample.",
     fewReports: "A grade needs {{reportsNeeded}} reports.",
   },

@@ -1,4 +1,5 @@
 import type { GradeReasons } from "../components/store-site/store-grade-reasons";
+import enUS from "../i18n/en-US";
 
 // Only the entries for the current page travel to the browser.
 export const gradeReasons: Partial<
@@ -44,11 +45,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/acrobat": {
     "Adobe Acrobat": {
-      Development: {
-        sentence:
-          "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
@@ -249,10 +245,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/audition": {
     "Adobe Audition": {
-      Performance: {
-        sentence: "We haven’t timed Audition yet.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -306,8 +298,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Concat video editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },
@@ -334,7 +325,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We haven’t tested how well past chats, instructions and settings move between these apps.",
+          "We built 10 published recipe chats in Open WebUI’s import format and checked them against its code, but we didn’t finish a live import in this round.",
         status: "Not tested",
       },
       Performance: {
@@ -353,7 +344,7 @@ export const gradeReasons: Partial<
     Jan: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well past chats, instructions and settings move between these apps.",
+          "Jan’s makers offer no way to import past chats, so we couldn’t test moving recipe chats into Jan.",
         status: "Not tested",
       },
       Performance: {
@@ -608,12 +599,6 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    "Microsoft Excel": {
-      Development: {
-        sentence: "We couldn't check a full year of dated releases for Excel.",
-        status: "No public record",
-      },
-    },
     "Univer Sheets": {
       Performance: {
         sentence:
@@ -640,8 +625,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Design.",
+        sentence: enUS.feedback.designSearch,
         status: "Too few reports",
       },
     },
@@ -748,8 +732,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for muCommander.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },
@@ -919,7 +902,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t timed these editors against Google Docs.",
+        sentence:
+          "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
         status: "Not tested",
       },
     },
@@ -935,8 +919,9 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We couldn’t find a fair way to time these apps against each other. Google Docs works with Google’s servers, so our times would partly measure the internet connection.",
+        status: "Can't test yet",
       },
     },
     "LibreOffice Writer": {
@@ -945,10 +930,6 @@ export const gradeReasons: Partial<
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
       },
-      Performance: {
-        sentence: "We haven’t timed these editors against Google Docs.",
-        status: "Not tested",
-      },
     },
     "ONLYOFFICE Document Editor": {
       Compatibility: {
@@ -956,20 +937,12 @@ export const gradeReasons: Partial<
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
       },
-      Performance: {
-        sentence: "We haven’t timed these editors against Google Docs.",
-        status: "Not tested",
-      },
     },
     WordCraft: {
       Compatibility: {
         sentence:
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
       },
     },
   },
@@ -1057,8 +1030,7 @@ export const gradeReasons: Partial<
   "alternatives/illustrator": {
     "SVG-Edit": {
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for SVG-Edit.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },
@@ -1130,8 +1102,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Agent-Native Clips screen recorder, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.designSearch,
         status: "Too few reports",
       },
     },
@@ -1261,7 +1232,7 @@ export const gradeReasons: Partial<
     OpenClaw: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
+          "OpenClaw imports past sessions only from another OpenClaw setup through its running gateway, so we couldn’t test moving recipe chats into it in this round.",
         status: "Not tested",
       },
       Performance: {
@@ -1273,7 +1244,7 @@ export const gradeReasons: Partial<
     "Hermes Agent": {
       Compatibility: {
         sentence:
-          "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
+          "Hermes Agent imports past sessions only from Claude Code or Codex, so we couldn’t test moving recipe chats into it.",
         status: "Not tested",
       },
       Performance: {
@@ -1447,8 +1418,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Graphviz Online editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.graphvizSearch,
         status: "Too few reports",
       },
     },
@@ -1478,21 +1448,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We couldn't check a full year of dated releases for OneNote.",
-        status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t verify enough features or test an exported notebook to give OneNote an overall grade.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence:
@@ -1542,21 +1497,6 @@ export const gradeReasons: Partial<
           "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "We couldn't check a full year of dated releases for Outlook.",
-        status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t verify enough features or test whether exported drafts stayed editable to give Outlook an overall grade.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test.",
@@ -1594,8 +1534,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
       },
     },
@@ -1651,8 +1590,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
       },
     },
@@ -1685,12 +1623,14 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    "Microsoft PowerPoint": {
+    "Google Slides": {
       Development: {
         sentence:
-          "We couldn't check a full year of dated releases for PowerPoint.",
+          "Google’s announcements don’t show when Slides updates reached everyone in each of the 12 months.",
         status: "No public record",
       },
+    },
+    "Microsoft PowerPoint": {
       Performance: {
         sentence:
           "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
@@ -1770,11 +1710,6 @@ export const gradeReasons: Partial<
       },
     },
     "LilyPond and Frescobaldi": {
-      Compatibility: {
-        sentence:
-          "We haven’t tested sending scores back to Sibelius, because the trial didn’t activate in our setup. On the way into LilyPond, one of 20 MusicXML scores came out right.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
@@ -1829,8 +1764,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for MaterialCraft.",
+        sentence: enUS.feedback.noneFound,
         status: "Too few reports",
       },
     },
@@ -1880,8 +1814,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for TextureCraft.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },
@@ -2024,8 +1957,7 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for MAZANOKE.",
+        sentence: enUS.feedback.fiveRecent,
         status: "Too few reports",
       },
     },
@@ -2206,12 +2138,6 @@ export const gradeReasons: Partial<
       },
     },
     "LibreOffice Writer": {},
-    "Microsoft Word": {
-      Development: {
-        sentence: "We couldn't check a full year of dated releases for Word.",
-        status: "No public record",
-      },
-    },
     "ONLYOFFICE Document Editor": {},
     WordCraft: {},
   },
@@ -2238,10 +2164,6 @@ export const gradeReasons: Partial<
   },
   "reviews/audacity": {
     "Adobe Audition": {
-      Performance: {
-        sentence: "We haven’t timed Audition yet.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -2330,8 +2252,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Agent-Native Clips screen recorder, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.designSearch,
         status: "Too few reports",
       },
     },
@@ -2423,8 +2344,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
       },
     },
@@ -2462,8 +2382,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Concat video editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },
@@ -2502,11 +2421,6 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
-      Development: {
-        sentence:
-          "We couldn't check a full year of dated releases for PowerPoint.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
@@ -2710,8 +2624,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Graphviz Online editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.graphvizSearch,
         status: "Too few reports",
       },
     },
@@ -2720,14 +2633,6 @@ export const gradeReasons: Partial<
         sentence:
           "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
         status: "Can't test yet",
-      },
-    },
-  },
-  "reviews/gridcraft": {
-    "Microsoft Excel": {
-      Development: {
-        sentence: "We couldn't check a full year of dated releases for Excel.",
-        status: "No public record",
       },
     },
   },
@@ -2939,21 +2844,6 @@ export const gradeReasons: Partial<
           "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "We couldn't check a full year of dated releases for Outlook.",
-        status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t verify enough features or test whether exported drafts stayed editable to give Outlook an overall grade.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test.",
@@ -2971,7 +2861,8 @@ export const gradeReasons: Partial<
     },
     Typora: {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
         status: "Not tested",
       },
       Development: {
@@ -2994,8 +2885,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for MaterialCraft.",
+        sentence: enUS.feedback.noneFound,
         status: "Too few reports",
       },
     },
@@ -3127,21 +3017,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "We couldn't check a full year of dated releases for OneNote.",
-        status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t verify enough features or test an exported notebook to give OneNote an overall grade.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because we don’t have the same notebook set up in each app.",
@@ -3167,12 +3042,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/onlyoffice": {
-    "Microsoft Word": {
-      Development: {
-        sentence: "We couldn't check a full year of dated releases for Word.",
-        status: "No public record",
-      },
-    },
     "ONLYOFFICE Document Editor": {},
   },
   "reviews/open-webui": {
@@ -3191,7 +3060,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We haven’t tested how well past chats, instructions and settings move between these apps.",
+          "We built 10 published recipe chats in Open WebUI’s import format and checked them against its code, but we didn’t finish a live import in this round.",
         status: "Not tested",
       },
       Performance: {
@@ -3222,7 +3091,7 @@ export const gradeReasons: Partial<
     OpenClaw: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
+          "OpenClaw imports past sessions only from another OpenClaw setup through its running gateway, so we couldn’t test moving recipe chats into it in this round.",
         status: "Not tested",
       },
       Performance: {
@@ -3291,11 +3160,6 @@ export const gradeReasons: Partial<
   },
   "reviews/openslide": {
     "Microsoft PowerPoint": {
-      Development: {
-        sentence:
-          "We couldn't check a full year of dated releases for PowerPoint.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "In our PowerPoint trial, two of the three jobs were too quick to time reliably.",
@@ -3317,11 +3181,6 @@ export const gradeReasons: Partial<
   },
   "reviews/pdfcraft": {
     "Adobe Acrobat": {
-      Development: {
-        sentence:
-          "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
@@ -3464,10 +3323,6 @@ export const gradeReasons: Partial<
   },
   "reviews/soundcraft": {
     "Adobe Audition": {
-      Performance: {
-        sentence: "We haven’t timed Audition yet.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -3549,8 +3404,7 @@ export const gradeReasons: Partial<
   "reviews/svgedit": {
     "SVG-Edit": {
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for SVG-Edit.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },
@@ -3632,19 +3486,12 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for TextureCraft.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },
   },
   "reviews/univer": {
-    "Microsoft Excel": {
-      Development: {
-        sentence: "We couldn't check a full year of dated releases for Excel.",
-        status: "No public record",
-      },
-    },
     "Univer Sheets": {
       Performance: {
         sentence:
@@ -3686,12 +3533,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/wordcraft": {
-    "Microsoft Word": {
-      Development: {
-        sentence: "We couldn't check a full year of dated releases for Word.",
-        status: "No public record",
-      },
-    },
     WordCraft: {},
   },
   "reviews/zed": {

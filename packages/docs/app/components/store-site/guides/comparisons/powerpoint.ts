@@ -61,8 +61,8 @@ export const powerpoint: GuideData = {
       {
         id: "shapes",
         name: "Draw and line up shapes",
-        values: ["verified", "verified", "unknown", "verified"],
-        note: "Microsoft PowerPoint and DeckCraft add shapes with text, align them, and change which is in front. Open Slide aligns and stacks shapes. We haven’t confirmed typing inside one.",
+        values: ["verified", "verified", "partial", "verified"],
+        note: "Microsoft PowerPoint and DeckCraft add shapes with text, align them, and change which is in front. Open Slide lets you add, line up and stack rectangles, rounded rectangles, ellipses and lines. Its instructions don’t mention typing inside a shape.",
         sources: [
           "https://workforce.libretexts.org/Courses/Coalinga_College/Introduction_to_Computers_in_Agriculture_(C-ID_AG-AB_108_108)/06%3A_Presentation_Management_Applications_in_Agriculture/6.02%3A_Chapter_Learning_Objectives/6.2.09%3A_Inserting_and_Modifying_Shapes",
           "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/parity-checklist.md",
@@ -73,12 +73,12 @@ export const powerpoint: GuideData = {
       {
         id: "tables",
         name: "Add tables",
-        values: ["verified", "verified", "unknown", "verified"],
-        note: "Microsoft PowerPoint and DeckCraft insert an editable table on a slide. We haven’t confirmed an editable table in Open Slide.",
+        values: ["verified", "verified", "partial", "verified"],
+        note: "Microsoft PowerPoint and DeckCraft insert an editable table on a slide. Open Slide has no button for adding a table, but you or a coding agent can write one in the slide’s code.",
         sources: [
           "https://workforce.libretexts.org/Bookshelves/Information_Technology/Computer_Applications/Workplace_Software_and_Skills_(OpenStax)/06:_Preparing_Presentations/6.04:_Adding_Visuals_and_Features_to_Microsoft_PowerPoint_Slides",
           "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/parity-checklist.md",
-          "https://github.com/open-slide/open-slide#readme",
+          "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/apps/demo/slides/northfold-q3-board/index.tsx#L1662-L1717",
           "https://support.google.com/docs/answer/1696711?hl=en",
         ],
       },
