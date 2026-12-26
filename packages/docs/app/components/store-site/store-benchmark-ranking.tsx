@@ -532,8 +532,8 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
             r.performanceNote,
           ]
         : [
-            partial ??
-              reason?.sentence ??
+            partial,
+            reason?.sentence ??
               (field === "User feedback" && value === null && fewReports),
           ];
   return {
