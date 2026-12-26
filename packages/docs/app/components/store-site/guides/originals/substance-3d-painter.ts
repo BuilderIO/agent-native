@@ -1,3 +1,4 @@
+import { substance3dPainterPerformance } from "../substance-3d-painter-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -7,6 +8,7 @@ export const substance3dPainter: OriginalGuide = {
   icon: "/store-preview/brands/substance-3d-painter.png",
   plans:
     "Adobe sells Painter in the Substance 3D Collection for $59.99 a month. On Steam, the Indie plan with Designer and Painter is $24.99 a month, or you can buy the 2026 version once for $199.99, with updates until March 2027. Checked December 2026.",
+  performance: substance3dPainterPerformance,
   guideLink: "See every Substance 3D Painter alternative",
   slides: [
     {

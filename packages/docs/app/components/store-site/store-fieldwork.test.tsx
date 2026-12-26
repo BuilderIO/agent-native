@@ -886,23 +886,19 @@ it("grades Adobe Audition, Audacity and SoundCraft with the wait our timer misse
   ]);
 });
 
-// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25, Acrobat and Notion when their comparisons were timed on December 26.
-it.each([
-  "amplitude",
-  "apple-notes",
-  "onenote",
-  "powerpoint",
-  "substance-3d-painter",
-  "todoist",
-])("publishes no timing or speed grade for %s", (slug) => {
-  const data = storeFieldwork("en-US", slug);
-  assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
-  expect(data.additionalTrials).toBeUndefined();
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual(
-    data.grid.apps.map(() => null),
-  );
-});
+// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25, Acrobat and Notion and Substance 3D Painter when their comparisons were timed on December 26.
+it.each(["amplitude", "apple-notes", "onenote", "powerpoint", "todoist"])(
+  "publishes no timing or speed grade for %s",
+  (slug) => {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.grid);
+    expect(data.trial).toBeUndefined();
+    expect(data.additionalTrials).toBeUndefined();
+    expect(speedRatios(data.grid.apps, data.trial)).toEqual(
+      data.grid.apps.map(() => null),
+    );
+  },
+);
 
 // oracle-change: InDesign and DesignCraft completed the December 25 Mac test; Scribus was graded against DesignCraft in a separate December 26 Linux test.
 it("grades InDesign and DesignCraft on one long book and Scribus in a separate Linux test", () => {
@@ -1245,4 +1241,35 @@ it("keeps launch and the excluded saves separate from the three-editor study", (
     [820.844, 755.542],
     [129.212, 132.261],
   ]);
+});
+
+// oracle-change: TextureCraft and Material Maker were timed as a pair on Linux on December 26, while Substance 3D Painter and ArmorPaint stay ungraded.
+it("grades TextureCraft and Material Maker on the Substance 3D Painter page using three Linux jobs", () => {
+  const guide = alternatives.find(
+    (page) => page.slug === "substance-3d-painter",
+  );
+  assert(guide);
+  const { rows, fieldwork } = guideScores(guide);
+  assert(fieldwork?.trial);
+  expect(fieldwork.trial.platform).toBe("linux");
+  expect(fieldwork.trial.runs.map(({ app }) => app)).toEqual([
+    "TextureCraft",
+    "Material Maker",
+  ]);
+  expect(
+    matchedTasks(["TextureCraft", "Material Maker"], fieldwork.trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [2600.1, 8511],
+    [5688.1, 24943.8],
+    [2096.7, 6404.8],
+  ]);
+  expect(
+    rows.find((row) => row.app === "TextureCraft")?.performance,
+  ).toBeCloseTo(100.0, 3);
+  expect(
+    rows.find((row) => row.app === "Material Maker")?.performance,
+  ).toBeCloseTo(29.337, 2);
+  expect(rows.find((row) => row.app === "ArmorPaint")?.performance).toBeNull();
 });
