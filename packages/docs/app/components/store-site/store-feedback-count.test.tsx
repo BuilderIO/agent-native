@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
@@ -62,8 +62,7 @@ const scores = (item: Reports): OriginalScores => {
 const product = (item: Reports) =>
   originalGrades(item.name, item.name, "", scores(item), "reports");
 // oracle-change: The page lead reworded this text.
-const counted = (n: number) =>
-  `We found ${n} firsthand reports, fewer than the 10 needed for a grade.`;
+const counted = (n: number) => `${n} firsthand reports. A grade needs 10.`;
 
 // oracle-change: The cell says only that there are too few reports. The details give the number, from the first report on.
 // oracle-change: Fewer than 10 reports no longer bring the column. The counts are in the details further down.
@@ -247,9 +246,8 @@ it("counts the reports of an app that has no feedback text of its own", () => {
 });
 
 it.each([
-  [0, "We found no firsthand reports to grade."],
+  [0, "No reports counted in this sample."],
   [1, "1 report"],
-  [3, "3 reports"],
   [39, "39 reports"],
   [40, "40 reports"],
   [41, "41 reports"],
@@ -285,8 +283,7 @@ it.each([
     [...container.querySelectorAll("li")].map((li) => li.textContent),
   ).toEqual(total ? kinds.split(", ") : []);
   expect(container.querySelectorAll("strong")).toHaveLength(total < 10 ? 0 : 1);
-  expect(page.includes("A grade needs 10.")).toBe(total === 1);
-  expect(page.includes(counted(total))).toBe(total > 1 && total < 10);
+  expect(page.includes("A grade needs 10.")).toBe(total > 0 && total < 10);
   // Only a source with an address is a link.
   expect(
     [...container.querySelectorAll("a")].map((a) => a.textContent),
@@ -350,3 +347,37 @@ it("shows every counted app’s reports on its comparison page", async () => {
     cleanup();
   }
 }, 60_000);
+
+it("shows the search findings without opening report sources", async () => {
+  const messages = await loadDocsMessages("fr-FR");
+  assert(messages);
+  for (const [name, key] of [
+    ["Graphviz Online", "graphvizSearch"],
+    ["Agent-Native Design", "designSearch"],
+    ["muCommander", "twoRecent"],
+    ["SVG-Edit", "twoRecent"],
+    ["Concat", "twoRecent"],
+    ["TextureCraft", "twoRecent"],
+    ["Compositor", "threeRecent"],
+    ["MAZANOKE", "fiveRecent"],
+    ["MaterialCraft", "noneFound"],
+    ["Agent-Native Clips", "designSearch"],
+  ] as const) {
+    const reports = feedbackFor(undefined, name);
+    assert(reports);
+    const { getByText } = testingRender(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="fr-FR"
+        initialMessages={messages}
+      >
+        <UserFeedback id="reports" name={name} reports={reports} />
+      </AgentNativeI18nProvider>,
+    );
+    expect(getByText(messages.feedback[key]).closest("[hidden]")).toBeNull();
+    expect(feedbackMarkdown(reports)).toContain(
+      docsI18nCatalog.messages.feedback[key],
+    );
+    cleanup();
+  }
+});

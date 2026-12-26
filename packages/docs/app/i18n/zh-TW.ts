@@ -1373,12 +1373,20 @@ const messages = {
     barNegative: "負面",
     countedOne: "1 位使用者的貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     countedMany:
-      "我們找到 {{count}} 則親身使用心得，未達評分所需的 {{reportsNeeded}} 則。",
-    mobileReports:
-      "這 {{total}} 則心得中有 {{mobile}} 則來自 iPhone 和 iPad 版使用者。",
+      "{{count}} 則親身使用貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     reportsCount: "{{total}} 則使用者貼文",
     reportsCountOne: "{{total}} 則使用者貼文",
-    noReports: "我們沒有找到可供評分的親身使用心得。",
+    twoRecent: "我們只找到兩則近期的親身使用心得，不足以評分。",
+    mobileReports:
+      "這 {{total}} 則心得中有 {{mobile}} 則來自 iPhone 和 iPad 版使用者。",
+    noneFound: "我們沒有找到可供評分的親身使用心得。",
+    threeRecent: "我們只找到三則近期的親身使用心得，不足以評分。",
+    fiveRecent: "我們只找到五則近期的親身使用心得，不足以評分。",
+    graphvizSearch:
+      "我們找到了關於 Graphviz 的評價，但沒有找到近期親自使用這款網頁編輯器的使用者心得。",
+    designSearch:
+      "我們沒有找到 Agent-Native 團隊以外的使用者近期分享的親身使用心得。",
+    noReports: "此樣本中沒有計入任何使用者貼文。",
     fewReports: "需要 {{reportsNeeded}} 則使用者貼文才能給予評分。",
   },
   demoVideo: {

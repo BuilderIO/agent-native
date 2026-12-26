@@ -1519,12 +1519,23 @@ const ptBR = {
     countedOne:
       "O relato de uma pessoa. Uma nota precisa de {{reportsNeeded}}.",
     countedMany:
-      "Encontramos {{count}} relatos em primeira mão, menos que os {{reportsNeeded}} necessários para dar uma nota.",
-    mobileReports:
-      "Dos {{total}} relatos, {{mobile}} são sobre o aplicativo para iPhone e iPad.",
+      "{{count}} relatos em primeira mão. Uma nota precisa de {{reportsNeeded}}.",
     reportsCount: "{{total}} relatos",
     reportsCountOne: "{{total}} relato",
-    noReports: "Não encontramos relatos em primeira mão para dar uma nota.",
+    twoRecent:
+      "Encontramos dois relatos recentes em primeira mão, insuficientes para dar uma nota.",
+    mobileReports:
+      "Dos {{total}} relatos, {{mobile}} são sobre o aplicativo para iPhone e iPad.",
+    noneFound: "Não encontramos relatos em primeira mão para dar uma nota.",
+    threeRecent:
+      "Encontramos três relatos recentes em primeira mão, insuficientes para dar uma nota.",
+    fiveRecent:
+      "Encontramos cinco relatos recentes em primeira mão, insuficientes para dar uma nota.",
+    graphvizSearch:
+      "Encontramos relatos sobre o Graphviz, mas nenhum relato recente de quem usou este editor na web.",
+    designSearch:
+      "Não encontramos relatos recentes em primeira mão de pessoas de fora da equipe do Agent-Native.",
+    noReports: "Nenhum relato contado nesta amostra.",
     fewReports: "Uma nota precisa de {{reportsNeeded}} relatos.",
   },
   demoVideo: {

@@ -1,4 +1,5 @@
 import type { GradeReasons } from "../components/store-site/store-grade-reasons";
+import enUS from "../i18n/en-US";
 
 // Only the entries for the current page travel to the browser.
 export const gradeReasons: Partial<
@@ -306,8 +307,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Concat video editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },
@@ -640,8 +640,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Design.",
+        sentence: enUS.feedback.designSearch,
         status: "Too few reports",
       },
     },
@@ -748,8 +747,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for muCommander.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },
@@ -1057,8 +1055,7 @@ export const gradeReasons: Partial<
   "alternatives/illustrator": {
     "SVG-Edit": {
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for SVG-Edit.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },
@@ -1130,8 +1127,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence:
-          "We found no firsthand reports about Agent-Native Clips to grade.",
+        sentence: enUS.feedback.designSearch,
         status: "Too few reports",
       },
     },
@@ -1447,8 +1443,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Graphviz Online editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.graphvizSearch,
         status: "Too few reports",
       },
     },
@@ -1594,8 +1589,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
       },
     },
@@ -1651,8 +1645,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
       },
     },
@@ -1829,8 +1822,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We found no firsthand reports about MaterialCraft to grade.",
+        sentence: enUS.feedback.noneFound,
         status: "Too few reports",
       },
     },
@@ -1880,8 +1872,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for TextureCraft.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },
@@ -2024,8 +2015,7 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for MAZANOKE.",
+        sentence: enUS.feedback.fiveRecent,
         status: "Too few reports",
       },
     },
@@ -2330,8 +2320,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence:
-          "We found no firsthand reports about Agent-Native Clips to grade.",
+        sentence: enUS.feedback.designSearch,
         status: "Too few reports",
       },
     },
@@ -2423,8 +2412,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
       },
     },
@@ -2462,8 +2450,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Concat video editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },
@@ -2710,8 +2697,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Graphviz Online editor, so we haven’t graded user feedback.",
+        sentence: enUS.feedback.graphvizSearch,
         status: "Too few reports",
       },
     },
@@ -2994,8 +2980,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We found no firsthand reports about MaterialCraft to grade.",
+        sentence: enUS.feedback.noneFound,
         status: "Too few reports",
       },
     },
@@ -3549,8 +3534,7 @@ export const gradeReasons: Partial<
   "reviews/svgedit": {
     "SVG-Edit": {
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for SVG-Edit.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },
@@ -3632,8 +3616,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for TextureCraft.",
+        sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
       },
     },

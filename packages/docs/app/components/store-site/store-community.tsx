@@ -6,6 +6,7 @@ import type { ReviewQuote } from "./guides/types";
 import { LeadQuote, MoreQuotes } from "./store-app-review";
 import {
   benchmarkFeedback,
+  countedReports,
   evidenceLink,
   feedbackSummary,
   reportsNeeded,
@@ -28,14 +29,16 @@ export function FeedbackBar({
   compact?: boolean;
 }) {
   const t = useT();
-  const { counts } = feedbackSummary(reports);
+  const { counts, finding } = feedbackSummary(reports);
   if (!counts && compact) return null;
   if (!counts)
     return (
       <p className={note + " text-sm"}>
-        {reports.searched
-          ? t("feedback.noReports")
-          : t("feedback.fewReports", { reportsNeeded })}
+        {finding
+          ? t(`feedback.${finding}`)
+          : reports.searched
+            ? t("feedback.noReports")
+            : t("feedback.fewReports", { reportsNeeded })}
       </p>
     );
   const kinds = [
@@ -75,6 +78,9 @@ export function FeedbackBar({
           </li>
         ))}
       </ul>
+      {finding && !compact && (
+        <p className={note}>{t(`feedback.${finding}`)}</p>
+      )}
     </div>
   );
 }
@@ -140,12 +146,14 @@ export function useReportSources(reports: Reports | undefined) {
       {phoneNote && mobile && (
         <p className={note}>{t("feedback.mobileReports", { mobile, total })}</p>
       )}
-      {count && (
+      {count && !summary.finding && (
         <p className={note}>
-          {t(count === 1 ? "feedback.countedOne" : "feedback.countedMany", {
-            count,
-            reportsNeeded,
-          })}
+          {english
+            ? countedReports(count)
+            : t(count === 1 ? "feedback.countedOne" : "feedback.countedMany", {
+                count,
+                reportsNeeded,
+              })}
         </p>
       )}
       {english && unscored && (
