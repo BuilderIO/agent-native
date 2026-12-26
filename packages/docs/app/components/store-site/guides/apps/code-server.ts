@@ -44,7 +44,8 @@ export const codeServer: AppGuide = {
   snag: "An iPad takes some patience. Adding the editor to the home screen brought back Cmd+N for one person, but switching back from Safari left their keyboard unresponsive.",
   comparison: "Features: can VS Code (OSS) replace VS Code?",
   tradeoff:
-    "**Start with the extensions you use every day.** If you work in a container, you’ll need to set it up yourself and run code-server inside it. Open VSX didn’t list Microsoft’s Dev Containers extension. If you just want to edit from a browser now and then, Microsoft offers a web version too.",
+    "**Start with the extensions you use every day.** If you work in a container, you’ll need to set it up yourself and run code-server inside it. Open VSX didn’t list Microsoft’s Dev Containers extension.",
+    "**If you just want to edit from a browser now and then, Microsoft offers a web version too.** VS Code (OSS) is the one to host when your terminal and debugger have to come with you.
   stories: [
     {
       kind: "story",
@@ -75,6 +76,11 @@ export const codeServer: AppGuide = {
         {
           text: [
             "A listing doesn’t guarantee that an extension works in this editor, so try the ones you use every day before you move.",
+          ],
+        },
+        {
+          text: [
+            "You can hand work between agents in the Agents panel, and connect MCP servers for databases and ticket trackers. VS Code (OSS) reads MCP server settings itself, and agents reach them through an extension.",
           ],
         },
       ],
@@ -266,7 +272,9 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "**Worth adding if you keep a lot of files open.** A row of tabs along the top soon gets too crowded to read. The Vertical Tabs mod lists your files down the side instead, where there’s room for their full names. With only a few files open, the ordinary tabs are fine.",
+            "**Worth adding if you keep a lot of files open.** A row of tabs along the top soon gets too crowded to read, so the Vertical Tabs mod lists your files down the side instead, where there’s room for their full names.
+
+With only a few files open, the ordinary tabs are fine.",
           ],
         },
         {
@@ -331,7 +339,7 @@ export const codeServer: AppGuide = {
   takeaway:
     "**Try VS Code (OSS) if you want to customize the editor inside Agent-Native.** Check your five most-used extensions in Open VSX first. **Keep VS Code if you rely on Pylance or Microsoft’s C# or C++ tools.** To use one project from a laptop and a tablet, you can host code-server yourself.",
   feedback:
-    "We checked the projects’ documentation, public code and Open VSX listings. We recorded the clips in code-server 4.150.0, outside Agent-Native. We didn’t sign in to any AI service. Development tracks months with a dated public release from December 2025 through November 2026.",
+    "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service. Development tracks months with a dated public release from December 2025 through November 2026.",
   method: [
     [
       "We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work.",
