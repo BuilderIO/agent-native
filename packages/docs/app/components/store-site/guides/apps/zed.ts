@@ -60,8 +60,11 @@ export const zed: AppGuide = {
       blocks: [
         {
           text: [
-            "Zed’s guide lists Claude, Codex, Copilot and OpenCode as agents you can connect without a separate connection fee from Zed. Your provider handles sign-in and billing.\n\n**Check that your plan covers the agent you want.**",
+            "Zed’s guide lists Claude, Codex, Copilot and OpenCode as agents you can connect without a separate connection fee from Zed. Your provider handles sign-in and billing.",
           ],
+        },
+        {
+          text: ["**Check that your plan covers the agent you want.**"],
         },
         {
           images: [
@@ -83,7 +86,12 @@ export const zed: AppGuide = {
         },
         {
           text: [
-            "Don’t cancel anything yet. **An agent may not behave in Zed the way it does in its own app.** One person used Codex in Zed but preferred Claude in its own app.\n\nWe haven’t connected these agents ourselves, so try your usual work first.",
+            "Don’t cancel anything yet. **An agent may not behave in Zed the way it does in its own app.** One person used Codex in Zed but preferred Claude in its own app.",
+          ],
+        },
+        {
+          text: [
+            "We haven’t connected these agents ourselves, so try your usual work first.",
           ],
         },
       ],
@@ -141,7 +149,12 @@ export const zed: AppGuide = {
         },
         {
           text: [
-            "That one page can become tiring when an agent changes a lot of files. One developer found it hard going, and another who likes Zed still prefers VS Code for checking AI edits.\n\n**If that’s most of your day, try a large change in both before you switch.**",
+            "That one page can become tiring when an agent changes a lot of files. One developer found it hard going, and another who likes Zed still prefers VS Code for checking AI edits.",
+          ],
+        },
+        {
+          text: [
+            "**If that’s most of your day, try a large change in both before you switch.**",
           ],
         },
       ],
@@ -207,7 +220,12 @@ export const zed: AppGuide = {
         },
         {
           text: [
-            "**VS Code is better when the answer needs parts of each version.** It shows both above a separate result, so you can see what you’re combining. In Zed you have to edit that mix in the file by hand.\n\nIf your team often changes the same code, that’s a good reason to keep VS Code installed.",
+            "**VS Code is better when the answer needs parts of each version.** It shows both above a separate result, so you can see what you’re combining. In Zed you have to edit that mix in the file by hand.",
+          ],
+        },
+        {
+          text: [
+            "If your team often changes the same code, that’s a good reason to keep VS Code installed.",
           ],
         },
       ],
@@ -232,7 +250,12 @@ export const zed: AppGuide = {
       blocks: [
         {
           text: [
-            "**For a small TypeScript project, Zed covered the basics.** You can stop at a line, step through the code, check your variables and try an expression. The main difference from VS Code is where things sit.\n\nZed keeps them in one panel below the code, while VS Code puts the call stack and breakpoints down the left side.",
+            "**For a small TypeScript project, Zed covered the basics.** You can stop at a line, step through the code, check your variables and try an expression. The main difference from VS Code is where things sit.",
+          ],
+        },
+        {
+          text: [
+            "Zed keeps them in one panel below the code, while VS Code puts the call stack and breakpoints down the left side.",
           ],
         },
         {

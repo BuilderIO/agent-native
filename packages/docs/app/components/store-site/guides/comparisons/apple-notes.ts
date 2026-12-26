@@ -309,19 +309,19 @@ export const appleNotes: GuideData = {
     ],
     [
       "What is the best free Apple Notes alternative?",
-      "It depends on your devices. AFFiNE runs on Windows, Linux and Android, and its free plan syncs three devices. Choose Memos for short notes on a server of your own.",
+      "**Try AFFiNE if you need the same notes on several devices.** Its free plan syncs three devices, while Memos suits quick notes on a server of your own.",
       "AFFiNE pricing",
       "https://affine.pro/pricing",
     ],
     [
       "Do I need a server for Memos?",
-      "You need a computer to run it on. Your own is enough if you only use it there. The Agent-Native version keeps notes on one Mac, with no server to look after. Its export button may not work there, so check that the file really arrived.",
+      "**You can run Memos on your own computer.** The version Get installs works on one Mac without a server to manage.\n\nCheck Downloads after exporting because the ZIP file may not arrive.",
       "Memos in Apps & Mods",
       "https://www.agent-native.com/apps/store/memos/",
     ],
   ],
   takeaway:
-    "**Switch to Memos** if you want a private stream of notes on your own server and enjoy running one.\n\n**Switch to AFFiNE** if you use Windows or Android too, or your notes keep turning into projects.\n\n**Who should stay with Apple Notes?** Most people with an iPhone and a Mac. It’s free, it’s already there, and it scans, records and takes handwriting. We found nothing here that does all of that. If your only worry is being locked in, export your most important notes as Markdown a few times a year.",
+    "**Choose Memos for short notes on a server you control.** Choose AFFiNE if your notes turn into projects or you also work on Windows or Android.\n\n**Keep Apple Notes for scanning, recording and handwriting together.** If you’re worried about moving later, export important notes as Markdown a few times a year.",
   method:
     "We removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nFor Memos we used its documentation, published code and user reports. Its picture shows our own made-up note in version 26.11.3. We made the AFFiNE board and page in the pictures ourselves, in version 0.27.4 on a Mac.\n\nOn a Mac, we imported Markdown articles published by other people under open licences into Apple Notes. We exported each note as Markdown. For the 19 notes that opened in AFFiNE 0.27.4’s desktop app, we changed the first heading and tried to import the edited Markdown back into Apple Notes 4.13.\n\nNone of the 20 notes we tested passed. To pass, a note had to look right in AFFiNE, keep a small edit and look right back in Apple Notes. For one note, AFFiNE created no document at all. The other 19 didn’t look right in AFFiNE before we edited them. For example, words ran together in some notes.\n\nTwo of the 22 articles we tried didn’t show up in Apple Notes within five minutes. We replaced them with spare articles we’d picked in advance. AFFiNE hadn’t opened any article at that point. We left out articles with a settings block at the top, a line starting with ::: right under a table, or a list number above 99999, because we suspected these could stop Apple Notes from importing them.\n\nThe title appeared twice in all 19 notes in AFFiNE and in all 18 returns we could inspect. We ignored repeated titles when deciding whether a note passed. For one note, no new copy appeared in Apple Notes within five minutes. AI models ran the test and judged its pictures, two of them separately for each note. For 19 notes, one of those two came from the same model family as the model that ran the test, at a different setting.\n\nWe used Apple’s App Store description, its Mac import and export guide and reports from people who use Notes. We made the checklist, tagged notes, and made a heading, bold text and a bulleted list in Apple Notes 4.13 on a Mac.\n\nEach report is one person describing their own use. Each app’s user feedback sources are listed with its reports. Lists of bug reports are never scored, because people go there when something breaks.",
 };

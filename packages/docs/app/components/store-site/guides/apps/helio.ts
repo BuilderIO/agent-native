@@ -27,7 +27,7 @@ export const helio: AppGuide = {
   ],
   verdict: {
     intro:
-      "Helio is closer to a composer’s notebook than a studio, and shows how the parts fit together as you write. Use another app to record vocals or guitar and mix them with the tune.",
+      "Helio is a free app for writing melodies and chords, with every part on one grid. **It’s a good choice if you work out the tune first**, or want help staying in a scale you don’t know.\n\nIt’s more a composer’s notebook than a studio. You’ll need another app to record vocals or guitar and mix the song.",
     good: [
       "**It helps you stay in key.** Name a scale and its rows turn lighter, so a wrong note stands out before you hear it. Helio’s chord menu also starts with chords that fit.",
       "**You can sketch on a phone.** Helio has mobile and desktop editions. If you start a tune on your phone, you’ll need to move the file to your computer yourself.",
@@ -42,7 +42,7 @@ export const helio: AppGuide = {
   headline: "How different is Helio from Ableton Live?",
   body: "**Expect a different way of working.** Every part shares one large note grid, each in its own color, so you can see how a melody moves against the bass.\n\nUse another app to record audio, mix tracks or launch clips on stage.",
   result:
-    "Export your melody as MIDI to finish it in another app. In a 16-note melody we exported on a Mac, every pitch, start time and note length matched what we’d written.\n\nEach note’s MIDI velocity dropped from 96 to 95. We haven’t opened the file in another app.",
+    "**You can write the tune here and finish it in another app.** When we exported a short melody as MIDI, the pitches and timing were just as we’d written them.\n\nThe notes came out very slightly softer, too little to matter for most songs. We haven’t opened the file in another app.",
   snag: "The same note can have different names in two editors. Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything.",
   comparison: "Features",
   tradeoff:
@@ -67,7 +67,7 @@ export const helio: AppGuide = {
           app: "Ableton Live Set (.als)",
           cells: [
             { status: "missing", text: "No .als loader in its code" },
-            "We read Helio 3.18’s source: its open dialog takes .helio and MIDI files, and no loader for a Live Set appears in the code. We built Helio 3.18 on a Mac but didn’t have a verified empty Live Set to test. Keep the Live Set for your recordings, instruments and effects.",
+            "Helio opens its own projects and MIDI files. Keep the Live Set for your recordings, instruments and effects.",
           ],
         },
         {
@@ -93,6 +93,12 @@ export const helio: AppGuide = {
     ],
     [
       "Helio has no Development grade, because we couldn’t verify release dates for the versions on its change list.",
+    ],
+    [
+      "In a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95.",
+    ],
+    [
+      "We read Helio 3.18’s source: its open dialog takes .helio and MIDI files, and no loader for a Live Set appears in the code. We built Helio 3.18 on a Mac but didn’t have a verified empty Live Set to test.",
     ],
   ],
   credits: [
@@ -136,8 +142,8 @@ export const helio: AppGuide = {
     {
       kind: "images",
       id: "saving",
-      heading: "How safe is your work in Helio?",
-      body: "**Our edited melody was still there after we quit and reopened Helio on a Mac.** You can also save versions inside a project, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies.\n\nKeep a backup of the project somewhere else too.",
+      heading: "Can you go back to an earlier version?",
+      body: "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies.\n\nYour current work is kept too. We changed a melody, quit Helio on a Mac, and the edit was still there when we came back.\n\nKeep a backup of the project somewhere else too.",
       images: [
         {
           label: "Helio, before we closed it",
@@ -165,7 +171,7 @@ export const helio: AppGuide = {
     linux:
       "Helio has a Linux edition. Ableton offers Live for Mac and Windows.",
     phone:
-      "Helio has iPhone, iPad and Android versions. The Agent-Native version is for Mac.",
+      "Helio has iPhone, iPad and Android versions. Get installs the Mac edition.",
     arpeggios:
       "The Arpeggio patterns mod for Helio adds five patterns to a tool that comes empty.",
   },

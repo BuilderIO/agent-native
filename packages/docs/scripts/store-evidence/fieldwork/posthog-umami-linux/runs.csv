@@ -1,19 +1,31 @@
-app,task,round,ms
-PostHog,"Open 90-day page views by path",1,1007.938232421875
-PostHog,"Open 90-day page views by path",2,992.21923828125
-PostHog,"Open 90-day page views by path",3,1023.199462890625
-PostHog,"Change to the final 30 days",1,453.603271484375
-PostHog,"Change to the final 30 days",2,453.72314453125
-PostHog,"Change to the final 30 days",3,454.267578125
-PostHog,"Open the 90-day signup funnel",1,1070.86962890625
-PostHog,"Open the 90-day signup funnel",2,1198.653564453125
-PostHog,"Open the 90-day signup funnel",3,1115.578125
-Umami,"Open 90-day page views by path",1,576.558349609375
-Umami,"Open 90-day page views by path",2,591.42919921875
-Umami,"Open 90-day page views by path",3,593.235107421875
-Umami,"Change to the final 30 days",1,258.01806640625
-Umami,"Change to the final 30 days",2,206.561279296875
-Umami,"Change to the final 30 days",3,190.605712890625
-Umami,"Open the 90-day signup funnel",1,89704.87670898438
-Umami,"Open the 90-day signup funnel",2,90056.60424804688
-Umami,"Open the 90-day signup funnel",3,89722.57690429688
+measurement,app,task,round,ms
+Opening a report again,PostHog,"Open 90-day page views by path",1,1007.938232421875
+Opening a report again,PostHog,"Open 90-day page views by path",2,992.21923828125
+Opening a report again,PostHog,"Open 90-day page views by path",3,1023.199462890625
+Changing the date range,PostHog,"Change to the final 30 days",1,453.603271484375
+Changing the date range,PostHog,"Change to the final 30 days",2,453.72314453125
+Changing the date range,PostHog,"Change to the final 30 days",3,454.267578125
+Opening a report again,PostHog,"Open the 90-day signup funnel",1,1070.86962890625
+Opening a report again,PostHog,"Open the 90-day signup funnel",2,1198.653564453125
+Opening a report again,PostHog,"Open the 90-day signup funnel",3,1115.578125
+Opening a report again,Umami,"Open 90-day page views by path",1,576.558349609375
+Opening a report again,Umami,"Open 90-day page views by path",2,591.42919921875
+Opening a report again,Umami,"Open 90-day page views by path",3,593.235107421875
+Changing the date range,Umami,"Change to the final 30 days",1,258.01806640625
+Changing the date range,Umami,"Change to the final 30 days",2,206.561279296875
+Changing the date range,Umami,"Change to the final 30 days",3,190.605712890625
+Opening a report again,Umami,"Open the 90-day signup funnel",1,89704.87670898438
+Opening a report again,Umami,"Open the 90-day signup funnel",2,90056.60424804688
+Opening a report again,Umami,"Open the 90-day signup funnel",3,89722.57690429688
+Calculating it fresh,PostHog,"90-day page views by path",1,204.9990234375
+Calculating it fresh,PostHog,"90-day page views by path",2,237.17626953125
+Calculating it fresh,PostHog,"90-day page views by path",3,204.92626953125
+Calculating it fresh,PostHog,"90-day signup funnel",1,362.159912109375
+Calculating it fresh,PostHog,"90-day signup funnel",2,277.92041015625
+Calculating it fresh,PostHog,"90-day signup funnel",3,278.284423828125
+Calculating it fresh,Umami,"90-day page views by path",1,609.2294921875
+Calculating it fresh,Umami,"90-day page views by path",2,624.3095703125
+Calculating it fresh,Umami,"90-day page views by path",3,625.0009765625
+Calculating it fresh,Umami,"90-day signup funnel",1,89838.39013671875
+Calculating it fresh,Umami,"90-day signup funnel",2,89856.25756835938
+Calculating it fresh,Umami,"90-day signup funnel",3,89105.80737304688

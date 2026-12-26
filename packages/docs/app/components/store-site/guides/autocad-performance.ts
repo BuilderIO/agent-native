@@ -12,7 +12,7 @@ const linuxNote =
   "CADCraft gets a B here and an A on its own page. We tested CADCraft on Linux in Chrome for Testing against LibreCAD and QCAD Community. On the Mac we tested it against AutoCAD, so the two grades aren’t comparable.";
 
 const linuxSummary =
-  "On Linux, CADCraft opened the drawing in 3.4 seconds and fit it on screen four times in 1.6 seconds. LibreCAD moved everything fastest at 4.4 seconds, against 7 seconds for CADCraft and nearly 2 minutes for QCAD Community.";
+  "CADCraft was quickest to open a large drawing and fit it on screen. LibreCAD was quickest to move the whole plan.\n\nThat matters if you often reposition large drawings. The move took about four seconds in LibreCAD, seven in CADCraft and nearly two minutes in QCAD Community.";
 const linuxMethod =
   "On December 26, 2026, we ran each job three times on one Ubuntu 24.04 cloud computer with 16 virtual CPUs and an NVIDIA L4. We built LibreCAD 2.2.1.7 and QCAD Community 3.33.1 from their makers’ public code. Both used Qt 5.15.13. We used the same 28.8 MB DXF with 300,000 objects on six layers. We timed opening until the whole drawing appeared, including LibreCAD’s extra Zoom Auto command. We added up four waits to fit the drawing from close-ups. For the move we added the waits to select everything, choose Move, enter the start and end points and confirm, including opening LibreCAD’s menu. We moved everything 420 units right and 297 up. We timed the last visible change after each command. We ran CADCraft 0.21.0 in Chrome for Testing 159.0.8154.112 on the same Linux machine. QCAD and CADCraft showed the whole drawing on opening.";
 const linuxLimits =

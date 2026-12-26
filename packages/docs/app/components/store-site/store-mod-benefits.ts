@@ -1602,7 +1602,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "hyperframes-linked-narration": {
     intro:
-      "Audition a new take for a spoken line, then replace its caption and audio together. One Undo restores the caption and audio together.",
+      "Swap in a better take of a spoken line, and its caption changes with it. One Undo brings both back.",
     points: [
       "Takes that run past the next cue or the end of the composition are blocked, with the overrun shown in seconds, so you choose a shorter take before anything is replaced.",
       "You pick a .wav, .mp3, .m4a, .ogg or .webm file, and choose another file if it conflicts with an existing take.",
@@ -1723,8 +1723,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "hyperframes-zoom-clicks": {
     intro:
-      "Turn a recording click log into zoom keyframes that move in on each clicked control. You supply the log in a set format, and existing position, scale or rotation edits on the recording must be removed first.",
+      "Zoom in on each click in a screen recording, so viewers can see what you’re pointing at.",
     points: [
+      "You need a log of the clicks, and you must remove any position, scale or rotation edits on the recording first.",
       "You supply a JSON array with numeric time, x and y fields, or a CSV with header time,x,y, up to 20,000 rows.",
       "Times are seconds from the start of the original recording and coordinates are pixels from its top-left corner; trimmed or retimed clips use their visible source range.",
       "Rapid clicks within 0.85 seconds share one zoom centered on the first click, and clicks outside the visible range are skipped.",
@@ -1936,7 +1937,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "filmcraft-copy-chapters": {
     intro:
-      "Preview timeline markers as a YouTube chapter list, with a warning when the markers would not pass YouTube rules. Copy the finished timestamps only when the preview is valid.",
+      "Turn your timeline markers into a chapter list for YouTube, with a warning if YouTube won’t accept it.",
     points: [
       "Titles come from the marker name, then its comment, then a numbered Chapter title.",
       "YouTube needs at least three chapters, the first at 00:00, and at least 10 seconds per chapter including the last one to the end of the sequence. Copy timestamps stays disabled until those rules pass.",
@@ -1947,8 +1948,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "filmcraft-zoom-clicks": {
     intro:
-      "Paste recorded click positions and times to add zoom keyframes to one video clip. The zooms stay as editable Scale and Position keyframes in Motion, and the whole edit undoes at once.",
+      "Zoom in on each click in a screen recording, so viewers can see what you’re pointing at.",
     points: [
+      "You paste in the click times and positions. The zooms stay as Scale and Position keyframes you can edit in Motion, and one undo removes them all.",
       "The preview shows the numbered click path and counts for clicks and keyframes before you apply.",
       "Paste CSV rows as seconds,x,y with the header optional, with x and y from 0 to 1 starting at the top left. Use up to 500 clicks at least 0.1 seconds apart.",
       "The clip must be the only selected video clip on an unlocked track, with Motion enabled, Uniform Scale on, and no existing Scale or Position keyframes.",
@@ -1959,9 +1961,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "effectcraft-find-gaps": {
     intro:
-      "List the frame ranges in the work area where no enabled visual layer is timed on. Select a range to jump to its first frame.",
+      "Find stretches where nothing is on screen, before you render. Select one to jump to its first frame.",
     points: [
-      "Each result shows the frame range and how many frames are uncovered.",
+      "Each result in the work area shows the frame range and how many frames are empty.",
       "The check follows layer timing plus enabled and solo switches only. It does not inspect pixels or opacity, so a fully transparent layer still counts as covering its frames.",
       "Guide, adjustment and environment layers do not count as visual coverage.",
       "No edits are made, and Escape restores the original playhead position.",
@@ -1971,9 +1973,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "effectcraft-find-busy-frames": {
     intro:
-      "List the spans in the work area where at least two visual layers overlap, ranked from busiest to quietest. Select a span to jump to its first frame and see which layers are active there.",
+      "Find the crowded moments in an animation, where several layers are on screen at once. Select one to jump straight to it.",
     points: [
-      "Each result shows the frame range, the layer count, and the overlapping layer names.",
+      "Each result in the work area shows where at least two layers overlap, how many there are and their names.",
       "Spans are ranked by simultaneous layer count, with ties in time order, so the first result is the peak.",
       "This measures layer timing only. It does not inspect pixels or opacity.",
       "No edits are made, and Escape restores the original playhead position.",
