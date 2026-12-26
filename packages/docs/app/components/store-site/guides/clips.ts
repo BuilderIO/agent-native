@@ -29,8 +29,8 @@ export const squooshColors: StudyClip = {
 };
 
 export const wordcraftReport: StudyClip = {
-  src: "/store-preview/guides/word/wordcraft-report-clip.mp4?v=988079ec08",
-  poster: "/store-preview/guides/word/wordcraft-report-clip.webp?v=2d0ae3614f",
+  src: "/store-preview/guides/word/wordcraft-report-clip.mp4?v=9492502cd1",
+  poster: "/store-preview/guides/word/wordcraft-report-clip.webp?v=cfd2a9f896",
   width: 1280,
   height: 800,
   alt: "A travel report about Yosemite in WordCraft. The page scrolls from the title photo down to a chart of monthly visits with a comment beside it, then back to the top.",
@@ -570,15 +570,6 @@ export const onlyofficeSchedule: StudyClip = {
   alt: "A made-up ferry schedule in ONLYOFFICE’s spreadsheet editor. Changing the bikes left from 6 to 10 updates the total from 23 to 27, then undo restores both.",
   caption:
     "The same download has a spreadsheet editor. The schedule is made up.",
-};
-
-export const codeeditFerry: StudyClip = {
-  src: "/store-preview/apps/codeedit-clip.mp4?v=b6f6dca02d",
-  poster: "/store-preview/apps/codeedit-clip.webp?v=b2b36c9549",
-  width: 1280,
-  height: 800,
-  alt: "A made-up ferry schedule file in CodeEdit. The comment “Harbor crossing check” is typed at the end, then undone.",
-  caption: "The ferry schedule is made up.",
 };
 
 export const appflowyCrew: StudyClip = {

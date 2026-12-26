@@ -565,8 +565,11 @@ credits.set("/store-preview/mods/figcraft-stress-test-text.mp4", {
   suffix: ", CC0 (1991.314.1).",
 });
 credits.set("/store-preview/mods/photocraft-separate-texture.mp4", {
-  prefix: "",
-  maker: "Generated picture.",
+  prefix: "Recorded in ",
+  maker: "PhotoCraft 0.24.6",
+  href: "https://github.com/storytold/photocraft",
+  suffix:
+    " (MIT or Apache-2.0, web edition) with the Separate texture mod, on a generated picture. We captured it frame by frame, sped it up and added the pointer.",
 });
 credits.set("/store-preview/mods/excalidraw-select-branch.mp4", {
   prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
@@ -796,7 +799,7 @@ credits.set("/store-preview/mods/photocraft-check-fringes.mp4", {
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011630340/",
   suffix:
-    ", Prints and Photographs Division. Cropped. Shown slightly faster than recorded.",
+    ", Prints and Photographs Division. Cropped. Recorded in PhotoCraft 0.24.6 (MIT or Apache-2.0, web edition) with the Check fringes mod. We captured it frame by frame, sped it up and added the pointer.",
 });
 credits.set("/store-preview/mods/vscode-agent-workbench.mp4", {
   prefix: "",
@@ -884,7 +887,8 @@ credits.set("/store-preview/apps/deckcraft-clip.webp", {
   ],
 });
 credits.set("/store-preview/apps/pdfcraft-clip.mp4", {
-  prefix: "Photos: ",
+  prefix:
+    "Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0, web edition). We trimmed static pauses, sped it up and added the pointer. Photos: ",
   ...heceta,
   more: [
     { prefix: ", ", ...montara },
@@ -899,7 +903,8 @@ credits.set("/store-preview/apps/pdfcraft-clip.mp4", {
   ],
 });
 credits.set("/store-preview/apps/pdfcraft-clip.webp", {
-  prefix: "Photos: ",
+  prefix:
+    "Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0, web edition). We trimmed static pauses, sped it up and added the pointer. Photos: ",
   ...heceta,
   more: [
     { prefix: ", ", ...montara },
@@ -972,13 +977,15 @@ credits.set(
   },
 );
 credits.set("/store-preview/guides/word/wordcraft-report-clip.mp4", {
-  prefix: "Photo: Yosemite Valley, California. ",
+  prefix:
+    "Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, web edition). We captured it frame by frame and sped it up. Photo: Yosemite Valley, California. ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011634720/",
   suffix: ", Prints and Photographs Division. Cropped.",
 });
 credits.set("/store-preview/guides/word/wordcraft-report-clip.webp", {
-  prefix: "Photo: Yosemite Valley, California. ",
+  prefix:
+    "Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, web edition). We captured it frame by frame and sped it up. Photo: Yosemite Valley, California. ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011634720/",
   suffix: ", Prints and Photographs Division. Cropped.",
@@ -2909,18 +2916,6 @@ for (const file of [
     href: "https://github.com/ONLYOFFICE/DesktopEditors",
     suffix:
       " (AGPL-3.0 with added notice terms) on a Mac, with a made-up ferry schedule. Shown at real speed.",
-  });
-}
-for (const file of [
-  "/store-preview/apps/codeedit-clip.mp4",
-  "/store-preview/apps/codeedit-clip.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "CodeEdit 0.3.6",
-    href: "https://github.com/CodeEditApp/CodeEdit",
-    suffix:
-      " (MIT) on a Mac, with a made-up ferry schedule. We trimmed static pauses and sped it up.",
   });
 }
 for (const file of [

@@ -37,8 +37,10 @@ Clip on the DeckCraft app page, recorded by us on Dec 24, 2026. The poster is th
   Photo by Tingwei Zhang on Unsplash. Cropped.
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
 
-Clip on the PdfCraft app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
+Clip on the PdfCraft app page, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/pdfcraft-clip.mp4, pdfcraft-clip.webp
+  Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0, web edition). We trimmed static pauses, sped it up and added the pointer.
+  https://github.com/storytold/pdfcraft
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630340/
   Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
@@ -120,8 +122,10 @@ Clip on the Excalidraw app page, recorded by us on Dec 24, 2026. The poster is t
   /store-preview/apps/excalidraw-clip.mp4, excalidraw-clip.webp
   Excalidraw as published, without our mods, on a sample launch plan board.
 
-Clip on the WordCraft app page and the Word and Google Docs comparison pages, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
+Clip on the WordCraft app page and the Word and Google Docs comparison pages, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/word/wordcraft-report-clip.mp4, wordcraft-report-clip.webp
+  Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, web edition). We captured it frame by frame and sped it up.
+  https://github.com/storytold/wordcraft
   Photo: Yosemite Valley, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011634720/
 
@@ -2858,13 +2862,6 @@ onlyoffice-clip-640.webp
 onlyoffice-clip-960.webp
   Recorded in ONLYOFFICE Desktop Editors 10.0.0 (AGPL-3.0 with added notice terms) on a Mac, with a made-up ferry schedule. Shown at real speed.
   https://github.com/ONLYOFFICE/DesktopEditors
-
-codeedit-clip.mp4
-codeedit-clip.webp
-codeedit-clip-640.webp
-codeedit-clip-960.webp
-  Recorded in CodeEdit 0.3.6 (MIT) on a Mac, with a made-up ferry schedule. We trimmed static pauses and sped it up.
-  https://github.com/CodeEditApp/CodeEdit
 
 appflowy-clip.mp4
 appflowy-clip.webp
