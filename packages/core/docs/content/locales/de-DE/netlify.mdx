@@ -1,13 +1,14 @@
 ---
-title: "Eine KI-Chat-App auf Netlify bereitstellen"
-description: "Verbinden Sie eine Produktionsdatenbank und veröffentlichen Sie die App mit der Netlify CLI unter einer HTTPS-Adresse."
+title: "Eine Agent-Native-App auf Netlify bereitstellen"
+description: "Stellen Sie eine eigenständige Agent-Native-App mit der Netlify CLI bereit. Verbinden Sie Ihre Produktionsdatenbank, setzen Sie Umgebungsvariablen und veröffentlichen Sie Updates."
+search: "Netlify Bereitstellung eigenständige App Nitro netlify preset CLI Funktionen Produktion migrieren Build Deploy Keep-Warm A2A_SECRET Automatisierungen ruhende Datenbank Sleep Windows"
 ---
 
-# Eine KI-Chat-App auf Netlify bereitstellen {#netlify}
+# Eine Agent-Native-App auf Netlify bereitstellen {#netlify}
 
-Die [Chat-Vorlage von Agent-Native](/docs/template-chat) enthält eine Anmeldung, gespeicherte Unterhaltungen und eine Beispielaktion für Ihren KI-Agenten.
+Stellen Sie eine eigenständige Agent-Native-App von Ihrem Terminal aus mit der Netlify CLI bereit. Netlify liefert Ihre statischen Dateien über HTTPS aus und führt Ihren Servercode als Funktionen aus.
 
-Verbinden Sie eine Produktionsdatenbank und veröffentlichen Sie die App mit der Netlify CLI unter einer HTTPS-Adresse. Netlify liefert die statischen Dateien aus und führt den Servercode als Funktionen aus.
+Haben Sie diese App bereits auf Netlify bereitgestellt? [Stellen Sie ein Update bereit](#deploy-updates).
 
 <Callout tone="info">
 
@@ -15,34 +16,27 @@ Node.js `22.22+` ist erforderlich.
 
 </Callout>
 
-Außerdem brauchen Sie ein Netlify-Konto. Führen Sie die Befehle dieser Anleitung
-auf Ihrem eigenen Computer aus. Die Netlify CLI lädt den fertigen Build für Sie
-zu Netlify hoch.
+Außerdem brauchen Sie ein Netlify-Konto. Führen Sie die Befehle dieser Anleitung auf Ihrem eigenen Computer aus. Die Netlify CLI lädt den fertigen Build für Sie zu Netlify hoch. Die Befehle sind für eine Bash-Shell geschrieben, etwa das Terminal unter macOS oder Linux. Unter Windows führen Sie sie in Git Bash oder WSL aus, nicht in PowerShell.
 
-Die Befehle sind für eine Bash-Shell geschrieben, etwa das Terminal unter macOS
-oder Linux. Unter Windows führen Sie sie in Git Bash oder WSL aus, nicht in
-PowerShell.
+## Schritt 1: App öffnen oder erstellen {#step-1-create-the-app}
 
-## Schritt 1: Die App erstellen {#step-1-create-the-app}
+**Vorhandene App:** Öffnen Sie ein Terminal im Ordner Ihrer eigenständigen App. Wenn die Abhängigkeiten installiert sind, [fahren Sie mit Schritt 2 fort](#step-2-configure-environment-secrets).
 
-Erstellen Sie Ihre neue eigenständige App. Das folgende Beispiel erstellt eine
-App aus dem Chat-Template, Sie können aber mit jedem Template beginnen. Wechseln
-Sie in den Ordner der App und installieren Sie ihre Abhängigkeiten.
-`corepack enable` aktiviert die `pnpm`-Version, die die App erwartet. Sie müssen
-`pnpm` also nicht selbst installieren.
+**Neue App:** Erstellen Sie eine eigenständige App aus einem beliebigen Template. Dieses Beispiel verwendet [Chat](/docs/template-chat).
 
 ```bash
 npx --yes @agent-native/core@latest create my-app --standalone --template chat
 
 cd my-app
+```
 
+Installieren Sie bei Bedarf aus dem Ordner Ihrer App die Abhängigkeiten.
+
+```bash
 corepack enable
 
 pnpm install
 ```
-
-Ersetzen Sie `my-app` bei Bedarf durch Ihren eigenen App-Namen. Der Rest dieser
-Anleitung geht davon aus, dass Sie sich im Ordner der App befinden.
 
 <Callout tone="info">
 
@@ -209,13 +203,13 @@ npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-i
 ```
 
 `--dir` und `--functions` teilen der CLI mit, wo sie die statischen Dateien und
-die Funktionen findet, die Sie gerade gebaut haben. `--prod` veröffentlicht sie
+die Funktionen findet, die Sie gerade gebaut haben. `--no-build` lädt diesen
+Build unverändert hoch, statt erneut zu bauen. `--prod` veröffentlicht sie
 unter Ihrer Produktionsadresse statt als Vorschau-Entwurf.
 
-`--no-build` lädt diesen Build unverändert hoch, statt erneut zu bauen.
-
 Wenn der Befehl fertig ist, gibt er die Produktionsadresse der App aus. Öffnen
-Sie sie und erstellen Sie das erste Konto.
+Sie sie und prüfen Sie, ob Ihre App lädt. Melden Sie sich an, falls Ihre App
+dies erfordert.
 
 ## Updates bereitstellen {#deploy-updates}
 

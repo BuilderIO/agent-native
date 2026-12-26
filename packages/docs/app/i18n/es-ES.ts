@@ -147,7 +147,6 @@ const esES = {
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
   },
   store: {
-    resizedPreview: ". Vista previa reducida y recortada.",
     comfyResizeAlt:
       "El paso de cambio de tamaño en ComfyUI junto a la foto reducida de la mariposa",
     comfyResizeCaption:
@@ -164,10 +163,7 @@ const esES = {
     cliSkills: "Habilidades del agente",
     macApp: "App para Mac.",
     ownBuild: "Nuestra propia compilación con mods.",
-    ownBuildPointer:
-      "Nuestra propia compilación con mods. El puntero del clip se dibujó después y sigue el movimiento del ratón real.",
-    testServer:
-      "El servidor completo de Immich, configurado por nosotros para hacer pruebas. Algunas fechas son inventadas.",
+    exampleAnswer: "Respuesta de ejemplo.",
     fullComparison: "Leer la comparación completa",
     modsIntro:
       "Los mods te permiten añadir funciones o cambiar el aspecto y el funcionamiento de la app.",

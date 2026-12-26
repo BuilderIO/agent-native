@@ -6,6 +6,7 @@ import {
 } from "../clips";
 import type { AppGuide } from "../types";
 import { wordPerformance } from "../word-performance";
+import { creditParts, libraryOfCongress } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordcraft: AppGuide = {
@@ -33,9 +34,7 @@ export const wordcraft: AppGuide = {
     {
       src: "/store-preview/guides/wordcraft/letter-wordcraft.webp",
       alt: "A newsletter in WordCraft with a wide photo and two columns of text.",
-      credit: {
-        text: "Photo by NASA, ESA, CSA and STScI.",
-      },
+      credit: { text: "NASA, ESA, CSA and STScI" },
     },
   ],
   verdict: {
@@ -164,7 +163,7 @@ export const wordcraft: AppGuide = {
         },
       ],
       credit: [
-        "The contract and the names in it are invented. The comment problem is ",
+        "The comment problem is ",
         {
           text: "an open report",
           href: "https://github.com/storytold/wordcraft/issues/11389",
@@ -185,7 +184,10 @@ export const wordcraft: AppGuide = {
         },
       ],
       credit: [
-        "The Yosemite photo is by Carol M. Highsmith, Library of Congress. The table problems are open reports: ",
+        ...creditParts([
+          libraryOfCongress("https://www.loc.gov/item/2011634720/"),
+        ]),
+        ". The table problems are open reports: ",
         {
           text: "table styles",
           href: "https://github.com/storytold/wordcraft/issues/10933",
@@ -216,7 +218,10 @@ export const wordcraft: AppGuide = {
         },
       ],
       credit: [
-        "The report and paper are samples that use public visitor counts from the National Park Service. The report’s photo is by Carol M. Highsmith, Library of Congress. See the ",
+        ...creditParts([
+          libraryOfCongress("https://www.loc.gov/item/2011634720/"),
+        ]),
+        ". See the ",
         {
           text: "report about the book with figures",
           href: "https://github.com/storytold/wordcraft/issues/11409",

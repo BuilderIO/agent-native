@@ -1,15 +1,14 @@
+import { useT } from "@agent-native/core/client/i18n";
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import { type CSSProperties, useEffect, useState } from "react";
 
-import { creditsLink } from "./guides/markdown";
-import { pictureCredit } from "./guides/picture-credits";
+import { lightBackground, slideCredits } from "./guides/picture-credits";
 import { pictureFrame } from "./guides/picture-frames";
 import { InlineText } from "./guides/studies";
 import type { Credit, Inline, StudyClip } from "./guides/types";
-import { CreditLine } from "./store-guide-parts";
 import { Highlights } from "./store-highlights";
 import { pictureCopies } from "./store-picture-copies";
-import { creditText, PictureCredit } from "./store-picture-credit";
+import { CreditLine, creditText } from "./store-picture-credit";
 import { StoreScreenshot } from "./store-tiles";
 import { pictureSizes, StoreVideo } from "./store-video";
 
@@ -50,12 +49,17 @@ export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
 }
 
 /**
- * No caption stays visible beside its picture. Licence lines live in
- * `credit`, and every other caption's facts live on the page in method or
- * credits text, so captions render offstage only. This set stays empty
- * unless a caption ever has to show beside its picture again.
+ * No caption stays visible beside its picture. A license lives in `credit`.
+ * Write a caption only when the picture would mislead without it, in a few
+ * words such as "Example data." Only the pictures named here show theirs.
  */
-export const visibleCaptions = new Set<string>();
+export const visibleCaptions = new Set([
+  "dashboard-umami",
+  "funnel-umami",
+  "sources-umami",
+  "funnel-posthog",
+  "dashboard-posthog",
+]);
 
 export function captionBasename(src: string) {
   return src
@@ -96,7 +100,7 @@ export function InterfaceGallery({
     alt: string;
     caption?: string | undefined;
     source?: string | undefined;
-    credit?: Credit | undefined;
+    credit?: Credit | Credit[] | undefined;
     credits?: Inline[] | undefined;
     width?: number | undefined;
     height?: number | undefined;
@@ -104,13 +108,12 @@ export function InterfaceGallery({
     clip?: Omit<StudyClip, "caption"> | undefined;
   }[];
 }) {
+  const t = useT();
   const [selected, setSelected] = useState(0);
   const slide = slides.at(selected) ?? slides.at(0);
   if (!slide) return null;
   const { clip } = slide;
-  // A clip's credit is filed under its MP4 without the `?v=` version.
-  const credited = clip?.src.split("?").at(0) ?? slide.src;
-  const attribution = pictureCredit(credited);
+  const { credits, note } = slideCredits(slide);
   const { width, height, border } = pictureFrame(slide);
   // Four or more previews get narrower, so the column ends near the bottom of an 8:5 picture.
   const previewWidth = Math.floor(
@@ -171,7 +174,7 @@ export function InterfaceGallery({
               "w-full rounded-xl object-contain " +
               (width ? "h-auto" : "aspect-[8/5]") +
               (border ? " border border-[var(--b-border-subtle)]" : "") +
-              (attribution?.lightBackground ? " bg-white" : "") +
+              (lightBackground(slide.src) ? " bg-white" : "") +
               (largeThumbs && !side
                 ? " mx-auto lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--pic-aspect))]"
                 : "")
@@ -262,9 +265,10 @@ export function InterfaceGallery({
                 <Highlights text={slide.caption} />
               </span>
             ))}
-          {slide.credit && (
+          {(credits.length > 0 || note) && (
             <span className={"mt-1 block " + creditText}>
-              <CreditLine {...slide.credit} />
+              {note && t(note) + " "}
+              <CreditLine credits={credits} />
             </span>
           )}
           {slide.credits && slide.credits.length > 0 && (
@@ -272,22 +276,10 @@ export function InterfaceGallery({
               <InlineText parts={slide.credits} />
             </span>
           )}
-          {attribution &&
-          !creditsLink(slide.credits, attribution.href) &&
-          (!slide.credit ||
-            (attribution.href
-              ? attribution.href !== slide.credit.href
-              : attribution.maker !== slide.credit.text)) ? (
+          {!credits.length && slide.source && (
             <span className={"mt-1 block " + creditText}>
-              <PictureCredit src={credited} />
+              <a href={slide.source}>{publisherScreenshot}</a>
             </span>
-          ) : (
-            slide.source &&
-            !slide.credit && (
-              <span className={"mt-1 block " + creditText}>
-                <a href={slide.source}>{publisherScreenshot}</a>
-              </span>
-            )
           )}
         </figcaption>
       )}

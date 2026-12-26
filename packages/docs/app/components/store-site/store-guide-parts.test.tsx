@@ -7,7 +7,7 @@ import {
   within,
 } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { afterEach, assert, expect, it } from "vitest";
+import { afterEach, expect, it } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { alternativesGuide, originalGuide, reviews } from "./guides";
@@ -17,7 +17,8 @@ import {
   studyMarkdown,
 } from "./guides/markdown";
 import { omnigraffle } from "./guides/originals/omnigraffle";
-import { pictureCredit } from "./guides/picture-credits";
+import { pictureCredit, slideCredits } from "./guides/picture-credits";
+import { fullCredits } from "./guides/works";
 import { alternatives } from "./store-alternatives-data";
 import { AppCredits } from "./store-app-credits";
 import { appPictures } from "./store-app-pictures";
@@ -40,7 +41,8 @@ function render(ui: ReactNode) {
   );
 }
 
-it("keeps the maker link with a translated picture label", async () => {
+// oracle-change: A maker’s name stands alone, without a label.
+it("links the maker of a picture on a translated page", async () => {
   const messages = await loadDocsMessages("fr-FR");
   if (!messages) throw new Error("Missing French messages");
   const view = render(
@@ -53,9 +55,7 @@ it("keeps the maker link with a translated picture label", async () => {
       <PictureCredit src="/store-preview/guides/conductor/t3-phone.webp" />
     </AgentNativeI18nProvider>,
   );
-  expect(view.container.textContent).toBe(
-    messages.templateLanding.assets.imageCredits + " · T3 Tools",
-  );
+  expect(view.container.textContent).toBe("T3 Tools");
   expect(
     view.getByRole("link", { name: "T3 Tools" }).getAttribute("href"),
   ).toBe("https://github.com/pingdotgg/t3code");
@@ -78,56 +78,55 @@ it("keeps the English part of a credit together on Arabic pages", async () => {
     return [container.textContent, container.querySelector("bdi")?.textContent];
   };
   expect(parts("/store-preview/guides/conductor/t3-phone.webp")).toEqual([
-    messages.templateLanding.assets.imageCredits + " · T3 Tools",
+    "T3 Tools",
     "T3 Tools",
   ]);
-  expect(parts("/store-preview/apps/comfyui-butterfly.webp")).toEqual([
-    messages.templateLanding.assets.imageCredits +
-      " · Wilfredo Rodríguez (CC0)" +
-      messages.store.resizedPreview,
-    "Wilfredo Rodríguez (CC0)",
-  ]);
-  const clip =
-    "Shop and prices made up. Product photos: Cleveland Museum of Art, CC0 (2018.261, 1982.5, 1955.40.1, 2022.168).";
-  expect(
-    parts("/store-preview/mods/openpencil-preview-breakpoints.mp4"),
-  ).toEqual([clip, clip]);
+  // oracle-change: CC0 pictures and made-up samples have no credit any more.
+  const archive = "Carol M. Highsmith Archive, Library of Congress";
+  expect(parts("/store-preview/guides/word/wordcraft-report-clip.mp4")).toEqual(
+    [messages.store.modDetail.spedUp + " " + archive, archive],
+  );
 });
 
+// oracle-change: The license has its own name, and the list ends with the full credits.
 it("links each credited work and its license", () => {
   const view = render(
     <Credits
       items={[
-        { text: "Heath: Kees, CC BY 4.0", href: "/photo", license: "/by-4" },
-        { text: "Icons: Ada", href: "/icons", license: "MIT" },
+        {
+          text: "Kees",
+          href: "/photo",
+          license: { name: "CC BY 4.0", href: "/by-4" },
+        },
+        { text: "Icons: Ada", href: "/icons" },
         { text: "Clips were trimmed." },
       ]}
     />,
   );
   expect(view.getAllByRole("listitem").map((item) => item.textContent)).toEqual(
-    [
-      "Heath: Kees, CC BY 4.0 · License",
-      "Icons: Ada · MIT",
-      "Clips were trimmed.",
-    ],
+    ["Kees, CC BY 4.0", "Icons: Ada", "Clips were trimmed."],
   );
   expect(
     view.getAllByRole("link").map((item) => item.getAttribute("href")),
-  ).toEqual(["/photo", "/by-4", "/icons"]);
+  ).toEqual(["/photo", "/by-4", "/icons", fullCredits]);
 });
 
 it("credits a picture’s author instead of calling it a publisher image", () => {
-  const credit = { text: "Kees, CC BY-SA 4.0", href: "/photo", license: "/by" };
+  const credit = {
+    text: "Kees",
+    href: "/photo",
+    license: { name: "CC BY-SA 4.0", href: "/by" },
+  };
   const slide = { src: "/a.webp", alt: "A heath", caption: "A heath." };
   const view = render(
     <InterfaceGallery slides={[{ ...slide, source: "/photo", credit }]} />,
   );
   // oracle-change: The label now says "Image from the publisher", because some of these pictures are illustrations.
   expect(view.queryByText("Image from the publisher")).toBeNull();
-  expect(
-    view.getByRole("link", { name: "Kees, CC BY-SA 4.0" }).getAttribute("href"),
-  ).toBe("/photo");
-  expect(view.getByRole("link", { name: "License" })).toBeTruthy();
+  expect(view.getByRole("link", { name: "Kees" }).getAttribute("href")).toBe(
+    "/photo",
+  );
+  expect(view.getByRole("link", { name: "CC BY-SA 4.0" })).toBeTruthy();
 });
 
 it("shows a caption only for pictures that have one of their own", () => {
@@ -148,25 +147,19 @@ it("shows a caption only for pictures that have one of their own", () => {
   );
 });
 
-it("says on the page and in the text version that AFFiNE’s plan is made up", () => {
-  const slide = alternativesGuide("notion")?.apps.affine?.slides?.find(
-    ({ src }) => src.includes("board-affine"),
-  );
-  assert.isDefined(slide);
-  const view = render(<InterfaceGallery slides={[slide]} />);
-  for (const text of [view.container.textContent, galleryMarkdown([slide])[0]])
-    expect(text).toContain("The launch plan is made up.");
-});
-
 it("keeps a picture in the text version when only its slide has a credit", () => {
   const slide = {
     src: "/tent.webp",
     alt: "A tent icon",
     caption: "We changed the colors.",
-    credit: { text: "Icon by Ana, CC0", href: "/icon", license: "/cc0" },
+    credit: {
+      text: "Ana",
+      href: "/icon",
+      license: { name: "CC BY 4.0", href: "/by-4" },
+    },
   };
   expect(galleryMarkdown([slide])).toEqual([
-    "[A tent icon](/tent.webp) · We changed the colors. · [Icon by Ana, CC0](/icon) · /cc0",
+    "[A tent icon](/tent.webp) · We changed the colors. · [Ana](/icon), [CC BY 4.0](/by-4)",
   ]);
   const { credit: _, ...uncredited } = slide;
   expect(galleryMarkdown([uncredited])).toEqual([]);
@@ -189,16 +182,16 @@ it("uses the Omni Group’s attribution once in each gallery caption", () => {
     const view = render(<InterfaceGallery slides={[slide]} />);
     expect(view.container.textContent.match(/Omni Group/g)).toHaveLength(1);
     expect(view.container.textContent).toContain(
-      "Image courtesy of the Omni Group.",
+      "Image courtesy of the Omni Group",
     );
     expect(
       within(view.container)
-        .getByRole("link", { name: "the Omni Group" })
+        .getByRole("link", { name: "Image courtesy of the Omni Group" })
         .getAttribute("href"),
     ).toBe(url);
     const [line = ""] = galleryMarkdown([slide]);
     expect(line.match(/Omni Group/g)).toHaveLength(1);
-    expect(line).toContain("Image courtesy of [the Omni Group](" + url + ").");
+    expect(line).toContain("[Image courtesy of the Omni Group](" + url + ")");
     view.unmount();
   }
 });
@@ -241,19 +234,23 @@ it("credits the same file once in a Markdown gallery and beside its comparison",
   const slide = {
     ...image,
     caption: "People",
-    credit: { text: "Photographer", href: "/photo", license: "CC BY 4.0" },
+    credit: {
+      text: "Photographer",
+      href: "/photo",
+      license: { name: "CC BY 4.0", href: "/by-4" },
+    },
   };
   const gallery = galleryMarkdown([undefined, image, slide]);
-  expect(gallery[0]).toContain("[Photographer](/photo) · CC BY 4.0");
+  expect(gallery[0]).toContain("[Photographer](/photo), [CC BY 4.0](/by-4)");
   expect(gallery).toHaveLength(1);
-  expect(gallery[0]).toContain("Picture: [Immich](https://immich.app/)");
+  expect(gallery[0]).toContain("[Immich](https://immich.app/)");
   const story = studyMarkdown({
     kind: "story",
     id: "faces",
     heading: "Faces",
     blocks: [{ images: [image] }],
   });
-  expect(story).toContain("Picture: [Immich](https://immich.app/)");
+  expect(story).toContain("[Immich](https://immich.app/)");
 });
 
 it("shows how each app did with the test files, before the text", () => {
@@ -317,7 +314,7 @@ it("keeps every caption-carried licence visible somewhere on the page", () => {
     .filter((slide) => slide.caption && licence.test(slide.caption))
     .filter(
       (slide) =>
-        !slide.credit?.text &&
+        !slide.credit &&
         !pictureCredit(slide.src) &&
         !visibleCaptions.has(captionBasename(slide.src)),
     )
@@ -331,22 +328,9 @@ it("shows each credited Store picture's credit in the credits list", () => {
   const credited: string[] = [];
   for (const app of apps) {
     const pictures = appPictures(app);
-    const expected = pictures.flatMap((picture) => {
-      const filed = pictureCredit(
-        picture.clip?.src.split("?").at(0) ?? picture.src,
-      );
-      const makers = [
-        picture.credit?.text,
-        filed &&
-        (!picture.credit ||
-          (filed.href
-            ? filed.href !== picture.credit.href
-            : filed.maker !== picture.credit.text))
-          ? filed.maker
-          : undefined,
-      ];
-      return makers.filter((maker) => maker !== undefined);
-    });
+    const expected = pictures.flatMap((picture) =>
+      slideCredits(picture).credits.map(({ text }) => text),
+    );
     if (!expected.length) continue;
     const view = render(<AppCredits pictures={pictures} />);
     for (const maker of expected)
@@ -355,35 +339,6 @@ it("shows each credited Store picture's credit in the credits list", () => {
     credited.push(...expected);
   }
   expect(credited.length).toBeGreaterThan(0);
-});
-
-// oracle-change: The drawDB clip's credit line carries the made-up fact, so
-// its caption stays offstage and the credit shows exactly once either way.
-it("shows the drawDB credit line once, with or without a caption", () => {
-  const slide = {
-    src: "/store-preview/apps/drawdb-clip.webp",
-    alt: "Database diagram",
-  };
-  const noCaption = render(<InterfaceGallery slides={[slide]} />);
-  expect(noCaption.container.textContent).toContain(
-    "Sample database made up by us.",
-  );
-  noCaption.unmount();
-  const withCaption = render(
-    <InterfaceGallery
-      slides={[{ ...slide, caption: "The database is made up." }]}
-    />,
-  );
-  const occurrences = withCaption.container.textContent.split(
-    "Sample database made up by us.",
-  ).length;
-  expect(occurrences).toBe(2);
-  const offstage = [
-    ...withCaption.container.querySelectorAll("figcaption .sr-only"),
-  ]
-    .map((element) => element.textContent)
-    .join(" ");
-  expect(offstage).toContain("The database is made up.");
 });
 
 // oracle-change: Captions stay offstage; switching pictures swaps the

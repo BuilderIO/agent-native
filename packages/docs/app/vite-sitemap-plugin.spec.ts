@@ -362,16 +362,27 @@ describe("docs agent web generation", () => {
           "link" in guide ? "[" + guide.link + "](https://" : undefined;
         const sources =
           page?.markdown?.match(/\[[^\]\n]+\]\(https:\/\//g) ?? [];
-        // oracle-change: Pictures with photographs by others name their source.
-        const credit = pictureCredit(
-          still?.poster.split("?")[0] ?? "/store-preview/mods/" + id + ".webp",
-        );
-        expect(page?.markdown).toContain(credit?.maker ?? "");
+        // oracle-change: A credit names its source and license, and links to the full credits.
+        const credits =
+          pictureCredit(
+            (still && modVideo(mod)?.src) ??
+              "/store-preview/mods/" + id + ".webp",
+          )?.credits ?? [];
+        const licensed = credits.some(({ license }) => license);
         expect(sources).toEqual([
-          ...(credit?.href ? ["[" + credit.maker + "](https://"] : []),
-          ...(credit?.more ?? []).flatMap((item) =>
-            item.href ? ["[" + item.maker + "](https://"] : [],
-          ),
+          ...credits.flatMap(({ text, href, license }) => [
+            ...(href?.startsWith("https://")
+              ? ["[" + text + "](https://"]
+              : []),
+            ...(license ? ["[" + license.name + "](https://"] : []),
+          ]),
+          ...(licensed
+            ? [
+                "[" +
+                  storeMessages[locale].templateLanding.assets.imageCredits +
+                  "](https://",
+              ]
+            : []),
           ...(discussion ? [discussion] : []),
         ]);
         expect(page?.markdown).toContain(
@@ -761,7 +772,10 @@ describe("docs agent web generation", () => {
       for (const app of storeApps)
         expect(directory).toContain("](/apps/store/" + app.id + "/)");
       expect(directory).toContain("](/apps/alternatives/figma/)");
-      expect(read("apps/store/univer.md")).toContain("Excel file import");
+      // oracle-change: The About text now states the Excel limit as a sentence.
+      expect(read("apps/store/univer.md")).toContain(
+        "can’t import or export Excel files",
+      );
       expect(read("apps/store/univer.md")).toContain(
         "](/apps/mods/univer-unpivot-columns/)",
       );

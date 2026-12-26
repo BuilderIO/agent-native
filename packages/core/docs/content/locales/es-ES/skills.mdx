@@ -1,54 +1,32 @@
 ---
-title: "Personaliza apps de código abierto con Claude Code o Codex"
-description: "Con estas habilidades puedes pedirle a tu agente de programación que busque e instale mods para añadir funciones a tu propia copia de una app."
+title: "Personaliza apps de código abierto con tu agente de programación"
+description: "Instala las habilidades de Agent-Native para buscar, añadir y quitar mods en tu propia copia de una app de código abierto."
 ---
 
-# Personaliza apps de código abierto con Claude Code o Codex {#skills-for-your-coding-agent}
+# Personaliza apps de código abierto con tu agente de programación {#skills-for-your-coding-agent}
 
-Con estas habilidades puedes pedirle a tu agente de programación que busque e instale [mods](/apps/mods/) para añadir funciones a tu propia copia de una app.
-
-Por ejemplo, pídele que añada **Paste table** a Excalidraw. La habilidad `an-mod` abre una copia en la que puedes pegar celdas de una hoja de cálculo y editarlas directamente en el lienzo.
+Las habilidades de Agent-Native enseñan a tu agente de programación a buscar [mods](/apps/mods/), aplicarlos a tu propia copia de una aplicación y abrirla para ti. Por ejemplo, **Paste table** te permite pegar celdas de una hoja de cálculo en Excalidraw y editarlas en el lienzo.
 
 ## Instala las habilidades {#skills}
 
-Pide al agente que compruebe si tienes [Node.js](https://nodejs.org/) 22.18 o posterior y [Git](https://git-scm.com/) con tu nombre y correo electrónico configurados.
-
-Elige la carpeta desde la que vas a chatear con el agente. Puede ser una carpeta nueva y vacía. Ejecuta uno de estos comandos en el terminal de esa carpeta o pídeselo al agente. Si se te pide instalar `an-mod`, pulsa **Enter**.
-
-**Claude Code**
+Necesitarás [Node.js](https://nodejs.org/) 22.18 o posterior y [Git](https://git-scm.com/) con tu nombre y correo electrónico configurados. En la carpeta donde usas tu agente, ejecuta:
 
 ```bash
-npx an-mod@latest skills install --agent claude-code --yes
+npx an-mod@latest skills install
 ```
 
-**Codex**
-
-```bash
-npx an-mod@latest skills install --agent codex --yes
-```
-
-Para otro agente, ejecuta `npx an-mod@latest skills install`. Usa **Space** para seleccionar los agentes y **Enter** para confirmar. Elige **Project** y luego **Yes**. Puedes omitir **find-skills**.
-
-Así se añaden cinco habilidades a `.claude/skills/` (Claude Code) o `.agents/skills/` (Codex). Finder oculta las carpetas cuyo nombre empieza por un punto, así que pide al agente que compruebe que están ahí. La aplicación se descarga más adelante.
+Selecciona tu agente con **Space** y confirma con **Enter**. El instalador es compatible con OpenCode, Antigravity, Claude Code, Codex y [otros agentes](https://github.com/vercel-labs/skills#supported-agents). Elige **Project** para instalar las cinco habilidades en esta carpeta. Puedes omitir **find-skills**.
 
 ## Prueba Paste table {#try-paste-table}
 
-Inicia un chat nuevo en la misma carpeta. En Claude Code, escribe lo siguiente.
-
-```text
-/an-mod excalidraw excalidraw-paste-table
-```
-
-En Codex u otro agente, prueba con esta petición.
+Inicia un chat nuevo en la misma carpeta y pide a tu agente:
 
 ```text
 Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
 Tell me where my copy is and how to stop it.
 ```
 
-El agente comprueba el cambio. Si te pregunta dónde ejecutar Excalidraw, elige una copia nueva. La carpeta predeterminada es `~/.agent-native/apps/excalidraw`, donde `~` representa tu carpeta personal.
-
-El agente añade el mod y abre tu copia. Esto ejecuta código en tu equipo, así que elige aplicaciones y mods de confianza.
+Si tu agente te pregunta dónde ejecutar Excalidraw, elige una copia nueva. Añadirá el mod y abrirá tu copia.
 
 Copia las dos líneas siguientes, pégalas en el lienzo y elige **Table**. Haz doble clic en una celda y pulsa **Enter** para editarla.
 
@@ -57,7 +35,7 @@ Name,Team
 Lee,Blue
 ```
 
-Para probar otra cosa, indica al agente el nombre de una aplicación y pídele que busque mods para ella. Después usa `/an-mod` con la aplicación primero y el mod después, como antes.
+Para probar otra cosa, pídele al agente que busque mods para una aplicación que indiques. Dile al agente qué mod añadir.
 
 ## Vuelve a abrir tu copia {#open-your-copy-again}
 
@@ -82,16 +60,16 @@ excalidraw-paste-table from it. Reopen it and check it's gone.
 ### Elimínalo todo {#remove-everything}
 
 1. Pide al agente que detenga Excalidraw y elimine tu copia. También se borrarán los cambios que hayas hecho en el código.
-2. Elimina las carpetas `an-mod`, `an-install`, `an-mod-search`, `an-mod-add` y `an-mod-publish` de la carpeta de habilidades indicada arriba.
+2. Elimina las carpetas `an-mod`, `an-install`, `an-mod-search`, `an-mod-add` y `an-mod-publish` de la carpeta de habilidades del proyecto (por ejemplo, `.agents/skills/` o `.claude/skills/`).
 
 ## Otras habilidades {#other-skills}
 
-Pide al agente que las use por su nombre. Cada enlace muestra los comandos que ejecuta la habilidad. No tienes que escribirlos.
+Pide al agente que las use por su nombre.
 
 - [`an-install`](/docs/mod-cli-install/) prepara una copia editable de una aplicación.
 - [`an-mod-search`](/docs/mod-cli-stack/#target) busca mods para tu aplicación.
 - [`an-mod-add`](/docs/mod-cli-stack/#stack) añade o quita mods en una copia existente.
-- [`an-mod-publish`](/docs/mod-cli-publish/) empaqueta tus cambios como un mod y muestra dónde se publicarían en GitHub. La habilidad indica al agente que te pregunte antes de subir nada.
+- [`an-mod-publish`](/docs/mod-cli-publish/) empaqueta tus cambios como un mod. La habilidad indica al agente que te pregunte antes de subir nada.
 
 ## Si algo sale mal {#if-something-goes-wrong}
 

@@ -1,133 +1,70 @@
 ---
-title: "為自己開發的應用程式新增模組"
-description: "將自建應用程式的變更儲存為模組。你可以將它加到其他副本、復原變更，或在更新後重新加入。"
+title: "為你自己的應用程式製作模組"
+description: "將你對自己應用程式所做的變更儲存為模組。把它套用到另一個副本、移除它，或在更新後再次加入。"
 ---
 
-# 為自己開發的應用程式新增模組 {#mod-your-own-app}
+# 為你自己的應用程式製作模組
 
-模組會將應用程式原始碼的一項變更打包成小型套件。你可以將它加到其他副本、隨時移除，或與其他模組堆疊使用。用 Agent-Native 開發的應用程式即使沒有上架「應用程式與模組」，也能使用模組。
+模組是對應用程式的一項變更，獨立儲存。你可以把它加入應用程式的另一個副本，或將它移除。此功能適用於你以 Agent-Native 建立的應用程式，即使該應用程式不在 Apps & Mods 中也可以。
 
-<Callout tone="info">
-  **在找擴充功能嗎**？擴充功能已淘汰，請勿用於新專案。現有的擴充功能仍可運作。擴充功能會在隔離的框架中執行，可以在組織內分享，但無法公開分享。如果你有應用程式的原始碼，請直接修改原始碼，再將變更儲存為模組。
-</Callout>
+## 你需要的東西 {#requirements}
 
-## 事前準備 {#requirements}
+- 電腦上有你的應用程式程式碼，已儲存在 Git 中，並已連結到其 GitHub 儲存庫。
+- 一個編程代理，例如 Claude Code 或 Codex。
+- Node.js 22.18 或更新版本。
 
-- **應用程式原始碼的副本**。請將原始碼放在電腦上的 Git 存放庫中。要加入模組的人也需要一份副本。
-- **應用程式的 GitHub 網址**。儲存模組前，請將它設為 `origin`。要加入模組的每份副本都必須將相同的網址設為 `origin` 或 `upstream`。
-- **Node.js 22.18 或更新版本**。你可以用 [`an-mod` 指令](/docs/mod-cli/)執行每個步驟，也可以交給程式設計代理程式執行。
-
-<Callout tone="info">
-  目前還無法在託管的應用程式內直接加入模組。Agent-Native Desktop
-  也無法為「應用程式與模組」以外的應用程式安裝模組，因此請用命令列為自己的應用程式加入模組。
-</Callout>
-
-以下範例會在用 [Chat 範本](/docs/template-chat)建立的 `my-app` 應用程式中新增單字計數器。
-
-## 1. 修改應用程式 {#make}
-
-請先提交手邊的變更，再確認應用程式的 GitHub 網址。
+先[安裝模組技能](/docs/skills/)一次。在你的應用程式資料夾中執行：
 
 ```bash
-git remote get-url origin
+npx an-mod@latest skills install
 ```
 
-如果還沒設定，請用 `git remote add origin https://github.com/YOUR-NAME/my-app.git` 新增。
+你無法在託管的應用程式內部製作模組，桌面應用程式也無法為 Apps & Mods 以外的應用程式安裝模組。
 
-接著，請程式設計代理程式做一項修改。
+## 進行一項變更 {#make}
 
-> 在 `actions/count-words.ts` 中建立 `count-words` 動作。在首頁新增一個文字輸入欄位和一個「計算單字數」按鈕，並在同一頁顯示動作的結果。
+請從一份乾淨的副本開始，這樣無關的編輯就不會進入你的模組。請你的編程代理進行一項變更：
 
-在執行中的應用程式裡試用，先別提交變更。
+> 在我的首頁新增一個文字框和一個「Count words」按鈕。在按鈕下方顯示字數。先不要提交。
 
-新應用程式隨附 `AGENTS.md` 檔案和技能，讓程式設計代理程式瞭解應用程式的架構。將功能實作為[動作](/docs/actions-overview)，就能用一個模組同時新增按鈕和代理程式工具。
+在你的應用程式中試用它。
 
-## 2. 儲存為模組 {#save}
+## 儲存為模組 {#save}
 
-在應用程式資料夾中執行以下指令。新檔案必須先加入暫存區，Git 才會在差異中列出這些檔案，因此請先加入新檔案。
+> 使用 an-mod 將該變更儲存為名為 count-words 的模組。
 
-```bash
-git add actions/count-words.ts
-git diff HEAD --stat
-npx an-mod@latest init count-words --base HEAD
-```
+## 加入另一個副本 {#add}
 
-確認清單包含所有修改過的檔案。模組已儲存在 `.agent-native/mods/count-words/`。依照[建立並發佈模組](/docs/mod-cli-publish/#package)的說明，在該資料夾的 `mod.json` 中填寫 `title`、`summary`、`description`、`author` 和 `metadata.intent`，然後驗證模組。
+> 在另一個資料夾中製作此相同 GitHub 專案的全新副本，在該處套用本機的 count-words 模組，並為我開啟它。
 
-```bash
-npx an-mod@latest validate .agent-native/mods/count-words
-```
+若要使用你已有的副本，請改為說出該副本的資料夾名稱。結果會放在新的分支上，因此副本的主要程式碼會保持原樣。
 
-## 3. 加入未修改的副本 {#add}
+## 取消套用 {#undo}
 
-將應用程式複製到另一個資料夾。如果是從電腦上的資料夾複製，請重新設定 GitHub 網址，使用步驟 1 的網址。
+> 使用 an-mod 從該副本移除 count-words，並保留我的其他模組。
 
-```bash
-cd ..
-git clone my-app my-app-copy
-git -C my-app-copy remote set-url origin https://github.com/YOUR-NAME/my-app.git
-npx an-mod@latest add ./my-app/.agent-native/mods/count-words --repo ./my-app-copy
-```
+若要改為復原上一步，請你的代理將它回滾。
 
-`add` 會將結果存到獨立的本機分支，保留 `my-app-copy` 內的檔案不變，並輸出分支名稱。若要執行套用模組後的應用程式，請在另一個資料夾開啟該分支。將 `BRANCH` 換成剛才看到的分支名稱。
+## 更新應用程式 {#update}
 
-```bash
-git -C my-app-copy worktree add --detach ../my-app-with-mods BRANCH
-```
+模組不會自行移至應用程式的新版本。
 
-在 `my-app-with-mods` 安裝套件，照常啟動應用程式。接下來，請在包含 `my-app` 和 `my-app-copy` 的上層資料夾另開一個終端機。
+> 將我的應用程式副本更新至新版本，然後再次加入我的模組。
 
-若要分享模組，請將模組資料夾交給對方。對方只要對自己的應用程式原始碼副本執行相同的 `add` 指令即可。
+### 當模組不再適用時 {#conflicts}
 
-## 4. 復原變更 {#undo}
+如果新版本變更了相同程式碼，請你的代理修復該模組。在保留結果之前，請先試用新功能和你的功能。
 
-`remove` 只會移除一個模組，保留其他模組。執行中應用程式所在的資料夾不會自動更新，請切換到新的結果，確認單字計數器已消失。`BRANCH` 與步驟 3 中的名稱相同。
+## 自行執行指令 {#commands}
 
-```bash
-npx an-mod@latest remove count-words --repo ./my-app-copy
-git -C my-app-with-mods switch --detach BRANCH
-```
+先以 `git add` 暫存新檔案，然後再執行 `init`，否則模組會將它們排除。每份指南都會顯示完整步驟：
 
-`rollback` 會復原上一步的所有操作。執行 `remove` 後立刻執行這個指令，就能還原模組。
+- [建立並發佈模組](/docs/mod-cli-publish/)：儲存並檢查模組。
+- [尋找並堆疊模組](/docs/mod-cli-stack/)：加入、移除、復原並修復。
+- [模組 CLI 參考](/docs/mod-cli-reference/)：所有指令。
 
-```bash
-npx an-mod@latest rollback --repo ./my-app-copy
-git -C my-app-with-mods switch --detach BRANCH
-```
+## 擴充功能
 
-## 5. 更新應用程式 {#update}
+擴充功能已棄用。你現有的擴充功能會繼續運作，你可以在組織內共用它們，但不能公開共用。請以模組製作新的變更。
 
-模組不會自動移轉至新版本。請以新版本為基礎，重新加入模組。
-
-- **使用新副本時**，請複製新版本，依照步驟 3 執行 `add`。
-- **使用已有模組的副本時**，請先提取新版本。由於應用程式在加入模組後有所變更，`npx an-mod@latest status --repo ./my-app-copy` 會以結束代碼 `3` 停止執行。請在這裡建立分支，重新加入所有模組。
-
-```bash
-git -C my-app-copy switch -c updated
-npx an-mod@latest add ./my-app/.agent-native/mods/count-words --repo ./my-app-copy
-```
-
-`add` 成功後會輸出新分支的名稱。在測試資料夾中開啟該分支，安裝有變更的套件，重新啟動應用程式並試用。
-
-```bash
-git -C my-app-with-mods switch --detach NEW-BRANCH
-```
-
-### 模組無法再套用時 {#conflicts}
-
-如果更新和模組修改了相同的程式碼行，`add` 會以結束代碼 `4` 停止執行，並儲存修復資料夾。訊息會顯示資料夾路徑和作業 ID。
-
-1. 在修復資料夾中開啟列出的檔案。保留雙方的變更，刪除衝突標記。也可以請程式設計代理程式處理。
-2. 將 `OPERATION` 換成作業 ID，執行以下兩個指令。看到 `verified` 後再提交。
-3. 和先前一樣，在測試資料夾中開啟 `--commit` 輸出的分支，試用這兩項功能。
-
-```bash
-npx an-mod@latest resolve OPERATION --repo ./my-app-copy --verify
-npx an-mod@latest resolve OPERATION --repo ./my-app-copy --commit
-```
-
-## 後續步驟 {#next-steps}
-
-- [尋找並堆疊模組](/docs/mod-cli-stack/)詳細介紹計畫、堆疊與修復。
-- [Mod CLI 參考](/docs/mod-cli-reference/)列出所有指令和結束代碼。
-- [用模組自訂應用程式](/docs/mods/)介紹「應用程式與模組」中的應用程式。
+若要變更 Apps & Mods 中的應用程式，請參閱[用模組自訂應用程式](/docs/mods/)。

@@ -18,7 +18,6 @@ export const memos: AppGuide = {
     {
       src: "/store-preview/guides/memos/memos-notes.png",
       alt: "Memos with one note, Balcony garden, first jobs, a checklist of three tasks and the tags garden and spring in the sidebar",
-      caption: "Memos 26.11.3 with a made-up note.",
       width: 2880,
       height: 1800,
     },
@@ -211,10 +210,5 @@ export const memos: AppGuide = {
       },
       " and its Mac import and export guide.",
     ],
-  ],
-  credits: [
-    {
-      text: "The screenshots show our own made-up notes in Memos 26.11.3, the Agent-Native version of Memos, and Apple Notes 4.13.",
-    },
   ],
 };

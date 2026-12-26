@@ -71,32 +71,14 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/substance-3d-painter/camera-texturecraft.webp",
           alt: "A vintage camera with a tan strap in TextureCraft, with materials on the left, its flat layout beside it, and layers on the right",
-          caption: "This is TextureCraft 0.7.4 on Mac.",
-          credit: {
-            text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
-            href: "https://polyhaven.com/a/Camera_01",
-            license: "https://creativecommons.org/publicdomain/zero/1.0/",
-          },
         },
         {
           src: "/store-preview/guides/substance-3d-painter/camera-baking-texturecraft.webp",
           alt: "The camera in gray in TextureCraft’s baking mode, with a list of maps to bake on the left",
-          caption: "This is TextureCraft on Mac.",
-          credit: {
-            text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
-            href: "https://polyhaven.com/a/Camera_01",
-            license: "https://creativecommons.org/publicdomain/zero/1.0/",
-          },
         },
         {
           src: "/store-preview/guides/substance-3d-painter/camera-render-texturecraft.webp",
           alt: "A vintage camera with black leather, satin metal and a tan strap, rendered in TextureCraft",
-          caption: "Rendered with TextureCraft’s command-line tool.",
-          credit: {
-            text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
-            href: "https://polyhaven.com/a/Camera_01",
-            license: "https://creativecommons.org/publicdomain/zero/1.0/",
-          },
         },
       ],
       review: {
@@ -212,8 +194,6 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/substance-3d-painter/medieval-wall-material-maker.webp",
           alt: "A brick and timber wall in Material Maker, with connected blocks in the middle, the pattern as a flat image and the finished wall on a cube",
-          caption:
-            "This is one of the sample materials that come with Material Maker 1.8.",
         },
       ],
       review: {
@@ -333,17 +313,4 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       href: "https://github.com/storytold/texturecraft/blob/v0.7.3/ROADMAP.md?plain=1#L17-L21",
     },
   },
-  credits: [
-    {
-      text: "Camera 01 by Rajil Jose Macatangay, Poly Haven",
-      href: "https://polyhaven.com/a/Camera_01",
-      license: "https://creativecommons.org/publicdomain/zero/1.0/",
-    },
-    {
-      text: "TextureCraft pictures: This is TextureCraft 0.7.4 on Mac, and Mac pictures rendered and baked with its command-line tool.",
-    },
-    {
-      text: "Material Maker picture: This is one of the sample materials that come with Material Maker 1.8.",
-    },
-  ],
 };

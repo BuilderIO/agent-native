@@ -1,5 +1,6 @@
 import { clipSlide, solidcraftPlate } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const solidworksAlternatives: AlternativesGuide = {
@@ -22,7 +23,7 @@ export const solidworksAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/solidworks/wiring-solidworks.webp",
         alt: "Cables routed through a see-through electronics enclosure in SOLIDWORKS",
-        caption: "This needs the Premium plan, $4,716 a year.",
+        caption: "Needs the Premium plan.",
         source:
           "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
         width: 800,
@@ -177,16 +178,12 @@ export const solidworksAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/solidworks/sheet-freecad.webp",
           alt: "A bent bracket beside its flat pattern and bend line in FreeCAD",
-          caption: "This uses the free SheetMetal add-on.",
+          caption: "Uses the free SheetMetal add-on.",
         },
         {
           src: "/store-preview/guides/solidworks/hand-freecad.webp",
           alt: "The robotic hand in FreeCAD with its components listed on the left",
-          credit: {
-            text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
-            href: "https://www.schutawill.com/en/library/",
-            license: "https://creativecommons.org/licenses/by/4.0/",
-          },
+          credit: works.roboticHand,
         },
       ],
       review: {
@@ -306,16 +303,8 @@ export const solidworksAlternatives: AlternativesGuide = {
     },
   },
   credits: [
-    {
-      text: "Robotic hand SW-RH5 by Schutawill – schutawill.com",
-      href: "https://www.schutawill.com/en/library/",
-      license: "https://creativecommons.org/licenses/by/4.0/",
-    },
-    {
-      text: "SolidWorks picture: This needs the Premium plan, $4,716 a year.",
-    },
-    {
-      text: "FreeCAD picture: This uses the free SheetMetal add-on.",
-    },
+    works.roboticHand,
+    { text: "SolidWorks picture: needs the Premium plan." },
+    { text: "FreeCAD picture: uses the free SheetMetal add-on." },
   ],
 };

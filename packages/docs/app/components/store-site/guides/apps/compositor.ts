@@ -1,4 +1,5 @@
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const compositor: AppGuide = {
@@ -126,11 +127,6 @@ export const compositor: AppGuide = {
       "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
     ],
   ],
-  credits: [
-    {
-      text: "Pictures: We used Compositor 1.9.5 for the Photoshop templates and the interface pictures. We kept the earlier pictures of the space photo and city name because 2.1.1 had the same problems.",
-    },
-  ],
   original: "photoshop",
   stories: [
     {
@@ -164,19 +160,7 @@ export const compositor: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Photo: ",
-        {
-          text: "Bubo bubo portrait",
-          href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-        },
-        " by indygnome, ",
-        {
-          text: "CC BY 2.0",
-          href: "https://creativecommons.org/licenses/by/2.0/",
-        },
-        ". Background removed.",
-      ],
+      credit: [...creditParts([works.owl])],
     },
     {
       kind: "story",
@@ -213,14 +197,6 @@ export const compositor: AppGuide = {
             },
           ],
         },
-      ],
-      credit: [
-        "Photo: ",
-        {
-          text: "Abandoned bus in San Pedro de Atacama",
-          href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-        },
-        " by Pablo Garcia Saldaña, CC0, cropped and retouched.",
       ],
     },
     {

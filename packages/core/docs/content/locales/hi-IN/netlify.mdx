@@ -1,13 +1,14 @@
 ---
-title: "Netlify पर AI चैट ऐप डिप्लॉय करें"
-description: "प्रोडक्शन डेटाबेस कनेक्ट करें और Netlify CLI से ऐप को HTTPS पते पर पब्लिश करें। Netlify स्टैटिक फ़ाइलें उपलब्ध कराता है और सर्वर कोड को फ़ंक्शन के रूप में चलाता है।"
+title: "Netlify पर Agent-Native ऐप डिप्लॉय करें"
+description: "Netlify CLI से standalone Agent-Native ऐप डिप्लॉय करें। अपना प्रोडक्शन डेटाबेस कनेक्ट करें, environment variables सेट करें और अपडेट पब्लिश करें।"
+search: "Netlify डिप्लॉयमेंट स्टैंडअलोन ऐप Nitro netlify preset CLI फ़ंक्शन प्रोडक्शन माइग्रेट बिल्ड डिप्लॉय keep-warm A2A_SECRET ऑटोमेशन निष्क्रिय डेटाबेस स्लीप Windows"
 ---
 
-# Netlify पर AI चैट ऐप डिप्लॉय करें {#netlify}
+# Netlify पर Agent-Native ऐप डिप्लॉय करें {#netlify}
 
-[Agent-Native Chat टेम्पलेट](/docs/template-chat) में साइन इन, बातचीत सेव करने की सुविधा और एक उदाहरण ऐक्शन मिलता है जिसे आपका AI एजेंट चला सकता है।
+Netlify CLI से अपने टर्मिनल से एक standalone Agent-Native ऐप डिप्लॉय करें। Netlify आपकी स्टैटिक फ़ाइलें HTTPS पर उपलब्ध कराता है और आपके सर्वर कोड को फ़ंक्शन के रूप में चलाता है।
 
-प्रोडक्शन डेटाबेस कनेक्ट करें और Netlify CLI से ऐप को HTTPS पते पर पब्लिश करें। Netlify स्टैटिक फ़ाइलें उपलब्ध कराता है और सर्वर कोड को फ़ंक्शन के रूप में चलाता है।
+क्या आपने यह ऐप पहले ही Netlify पर डिप्लॉय किया है? [अपडेट डिप्लॉय करें](#deploy-updates)।
 
 <Callout tone="info">
 
@@ -21,25 +22,25 @@ Netlify CLI तैयार build को आपके लिए Netlify पर u
 Commands bash shell के लिए लिखे गए हैं, जैसे macOS या Linux पर Terminal। Windows
 पर इन्हें PowerShell के बजाय Git Bash या WSL में चलाएं।
 
-## चरण 1: ऐप बनाएं {#step-1-create-the-app}
+## चरण 1: अपना ऐप खोलें या बनाएं {#step-1-create-the-app}
 
-अपना नया standalone ऐप बनाएं। नीचे दिया गया उदाहरण Chat template से ऐप बनाता है,
-लेकिन आप किसी भी template से शुरू कर सकते हैं। ऐप के folder में जाएं और उसकी
-dependencies install करें। `corepack enable` वह `pnpm` version चालू करता है
-जिसकी ऐप को ज़रूरत है, इसलिए आपको `pnpm` खुद install करने की ज़रूरत नहीं है।
+**मौजूदा ऐप:** अपने standalone ऐप के folder में एक टर्मिनल खोलें। अगर dependencies इंस्टॉल हैं, तो [चरण 2 पर जारी रखें](#step-2-configure-environment-secrets)।
+
+**नया ऐप:** किसी भी template से एक standalone ऐप बनाएं। इस उदाहरण में [Chat](/docs/template-chat) इस्तेमाल किया गया है।
 
 ```bash
 npx --yes @agent-native/core@latest create my-app --standalone --template chat
 
 cd my-app
+```
 
+अपने ऐप के folder से, ज़रूरत हो तो dependencies इंस्टॉल करें।
+
+```bash
 corepack enable
 
 pnpm install
 ```
-
-चाहें तो `my-app` को अपने ऐप के नाम से बदल दें। इस guide का बाकी हिस्सा मानता है
-कि आप ऐप के folder के अंदर हैं।
 
 <Callout tone="info">
 
@@ -197,13 +198,12 @@ npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-i
 ```
 
 `--dir` और `--functions` CLI को बताते हैं कि अभी build की गई static files और
-functions कहां मिलेंगे। `--prod` उन्हें draft preview के बजाय आपके production
-address पर publish करता है।
-
-`--no-build` उसी build को बिना दोबारा build किए वैसे ही upload करता है।
+functions कहां मिलेंगे। `--no-build` उसी build को बिना दोबारा build किए वैसे ही
+upload करता है। `--prod` उन्हें draft preview के बजाय आपके production address पर
+publish करता है।
 
 Command पूरा होने पर यह ऐप का production address print करता है। उसे खोलें और
-पहला account बनाएं।
+जांचें कि आपका ऐप लोड होता है, और अगर आपके ऐप को ज़रूरत हो तो sign in करें।
 
 ## Updates deploy करें {#deploy-updates}
 

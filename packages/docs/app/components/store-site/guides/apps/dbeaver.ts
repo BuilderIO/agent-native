@@ -1,6 +1,7 @@
 import { clipSlide, dbeaverFerries } from "../clips";
 import { datagripPerformance } from "../datagrip-performance";
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dbeaver: AppGuide = {
@@ -134,13 +135,8 @@ export const dbeaver: AppGuide = {
         },
       ],
       credit: [
-        "The airline is the Airlines demo database by ",
-        {
-          text: "Postgres Professional",
-          href: "https://postgrespro.com/community/demodb",
-        },
-        ", used under the MIT license. Its passengers are invented.",
-        " The times in the pictures are single runs, not a comparison.",
+        ...creditParts([works.airlines]),
+        ". Single runs, not a comparison.",
       ],
     },
     "fixing-data": {
@@ -222,14 +218,7 @@ export const dbeaver: AppGuide = {
           height: 1800,
         },
       ],
-      credit: [
-        "The airline is the Airlines demo database by ",
-        {
-          text: "Postgres Professional",
-          href: "https://postgrespro.com/community/demodb",
-        },
-        ", used under the MIT license. Its passengers are invented.",
-      ],
+      credit: [...creditParts([works.airlines])],
     },
     "slow-query": {
       heading: "Can DBeaver tell me why a query is slow?",
@@ -251,13 +240,8 @@ export const dbeaver: AppGuide = {
         },
       ],
       credit: [
-        "The pictures explain two different queries, so the numbers can’t be compared. ",
-        "The airline is the Airlines demo database by ",
-        {
-          text: "Postgres Professional",
-          href: "https://postgrespro.com/community/demodb",
-        },
-        ", used under the MIT license. Its passengers are invented.",
+        ...creditParts([works.airlines]),
+        ". Two different queries, so don’t compare the numbers.",
       ],
     },
   },

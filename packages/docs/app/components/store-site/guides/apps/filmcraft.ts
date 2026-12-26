@@ -1,29 +1,9 @@
-import type { AppGuide, Inline } from "../types";
+import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const img = "/store-preview/guides/filmcraft";
 const shared = "/store-preview/guides/premiere-pro";
-const norway: Inline[] = [
-  "Footage: ",
-  {
-    text: "Aerial imagery of fjords and rivers in Arctic Norway",
-    href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-  },
-  " by anotherview, CC BY 3.0.",
-];
-const tears: Inline[] = [
-  "Footage: ",
-  { text: "Tears of Steel", href: "https://mango.blender.org/" },
-  ", (CC) Blender Foundation, CC BY 3.0.",
-];
-const orbit: Inline[] = [
-  "Footage: ",
-  {
-    text: "Alexander Gerst's Earth timelapses",
-    href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
-  },
-  ", European Space Agency, CC BY-SA 3.0 IGO.",
-];
 
 export const filmcraft: AppGuide = {
   id: "filmcraft",
@@ -51,24 +31,14 @@ export const filmcraft: AppGuide = {
     {
       src: "/store-preview/guides/premiere-pro/color-filmcraft.webp",
       alt: "FilmCraft with its color tools beside a frozen waterfall",
-      caption: "FilmCraft for Mac.",
-      credit: {
-        text: "Footage by anotherview, CC BY 3.0",
-        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: works.fjords,
       width: 3200,
       height: 2000,
     },
     {
       src: "/store-preview/guides/premiere-pro/captions-filmcraft.webp",
       alt: "FilmCraft with captions on a scene from Tears of Steel",
-      caption: "FilmCraft for Mac.",
-      credit: {
-        text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
-        href: "https://mango.blender.org/",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: works.tearsOfSteel,
       width: 3200,
       height: 2000,
     },
@@ -153,7 +123,7 @@ export const filmcraft: AppGuide = {
           alt: "Premiere Pro showing the same subtitled scene from Tears of Steel",
         },
       ],
-      credit: tears,
+      credit: [...creditParts([works.tearsOfSteel])],
     },
     {
       kind: "images",
@@ -172,7 +142,7 @@ export const filmcraft: AppGuide = {
           alt: "Premiere Pro’s color controls and scopes beside the same frozen waterfall",
         },
       ],
-      credit: norway,
+      credit: [...creditParts([works.fjords])],
     },
     {
       kind: "images",
@@ -186,7 +156,7 @@ export const filmcraft: AppGuide = {
           alt: "A vertical aurora video in FilmCraft with a three-line title",
         },
       ],
-      credit: orbit,
+      credit: [...creditParts([works.earth])],
     },
     {
       kind: "images",
@@ -205,10 +175,7 @@ export const filmcraft: AppGuide = {
           alt: "Premiere Pro with its audio mixer open",
         },
       ],
-      credit: [
-        ...norway,
-        " Music from Frost Waltz by Kevin MacLeod, CC BY 4.0.",
-      ],
+      credit: [...creditParts([works.fjords, works.macleod])],
     },
   ],
   studies: {},
@@ -246,11 +213,6 @@ export const filmcraft: AppGuide = {
     [
       "Premiere Pro is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall. The command-line examples show what survived in FilmCraft itself.",
     ],
-  ],
-  credits: [
-    {
-      text: "Pictures: FilmCraft for Mac. The caption pictures show the film’s own subtitles.",
-    },
   ],
   questions: [
     [

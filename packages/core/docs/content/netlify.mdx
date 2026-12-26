@@ -1,14 +1,14 @@
 ---
-title: "Deploy an AI chat app to Netlify"
-description: "Deploy the Agent-Native Chat template with the Netlify CLI. Set up sign-in, a production database, server functions and scheduled jobs."
-search: "Netlify AI chat deployment standalone app Nitro netlify preset CLI functions production migrate build deploy keep-warm A2A_SECRET automations idle database sleep Windows"
+title: "Deploy an Agent-Native app to Netlify"
+description: "Deploy a standalone Agent-Native app with the Netlify CLI. Connect your production database, set environment variables and publish updates."
+search: "Netlify deployment standalone app Nitro netlify preset CLI functions production migrate build deploy keep-warm A2A_SECRET automations idle database sleep Windows"
 ---
 
-# Deploy an AI chat app to Netlify {#netlify}
+# Deploy an Agent-Native app to Netlify {#netlify}
 
-Start with the [Agent-Native Chat template](/docs/template-chat) to get sign-in, saved conversations and an example action your AI agent can run.
+Deploy a standalone Agent-Native app from your terminal with the Netlify CLI. Netlify serves your static files over HTTPS and runs your server code as functions.
 
-Connect a production database, then use the Netlify CLI to publish your app at an HTTPS address. Netlify serves the static files and runs the server code as functions.
+Already deployed this app to Netlify? [Deploy an update](#deploy-updates).
 
 <Callout tone="info">
 
@@ -21,25 +21,25 @@ computer. The Netlify CLI uploads the finished build to Netlify for you. The
 commands are written for a bash shell, such as Terminal on macOS or Linux. On
 Windows, run them in Git Bash or WSL rather than PowerShell.
 
-## Step 1: Create the app
+## Step 1: Open or create your app {#step-1-create-the-app}
 
-Create your new standalone app. The example below creates an app from the Chat
-template, but you can start from any template. Move into the app's folder and
-install its dependencies. `corepack enable` turns on the `pnpm` version the app
-expects, so you do not need to install `pnpm` yourself.
+**Existing app:** Open a terminal in your standalone app’s folder. If dependencies are installed, [continue to step 2](#step-2-configure-environment-secrets).
+
+**New app:** Create a standalone app from any template. This example uses [Chat](/docs/template-chat).
 
 ```bash
 npx --yes @agent-native/core@latest create my-app --standalone --template chat
 
 cd my-app
+```
 
+From your app’s folder, install dependencies if needed.
+
+```bash
 corepack enable
 
 pnpm install
 ```
-
-Replace `my-app` with your own app name if you like. The rest of this guide
-assumes you are inside the app's folder.
 
 <Callout tone="info">
 
@@ -201,7 +201,7 @@ building again. `--prod` publishes them to your production address instead of
 a draft preview.
 
 When the command finishes, it prints the app's production address. Open it and
-create the first account.
+check that your app loads and sign in if your app requires it.
 
 ## Deploy updates
 

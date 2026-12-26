@@ -1,54 +1,32 @@
 ---
-title: "Mod open-source apps with Claude Code or Codex"
-description: "Use Claude Code or Codex to find, install and remove mods. Try Paste table in Excalidraw to edit spreadsheet cells on the canvas."
+title: "Mod open-source apps with your coding agent"
+description: "Install Agent-Native skills to find, add and remove mods in your own copy of an open-source app."
 ---
 
-# Mod open-source apps with Claude Code or Codex {#skills-for-your-coding-agent}
+# Mod open-source apps with your coding agent {#skills-for-your-coding-agent}
 
-These skills let you ask your coding agent to find and install [mods](/apps/mods/) that add features to your own copy of an app.
-
-For example, ask your agent to add **Paste table** to Excalidraw. The `an-mod` skill opens a copy where you can paste cells from a spreadsheet and edit them right on the canvas.
+Agent-Native skills teach your coding agent how to find [mods](/apps/mods/), apply them to your own copy of an app and open it for you. For example, **Paste table** lets you paste spreadsheet cells into Excalidraw and edit them on the canvas.
 
 ## Install the skills {#skills}
 
-Ask your agent to check for [Node.js](https://nodejs.org/) 22.18 or later and [Git](https://git-scm.com/) with your name and email set.
-
-Choose the folder where you'll chat with your agent. A new, empty one is fine. Run one command in that folder's terminal, or ask your agent to run it. If it asks to install `an-mod`, press **Enter**.
-
-**Claude Code**
+You’ll need [Node.js](https://nodejs.org/) 22.18 or later and [Git](https://git-scm.com/) with your name and email set. In the folder where you use your agent, run:
 
 ```bash
-npx an-mod@latest skills install --agent claude-code --yes
+npx an-mod@latest skills install
 ```
 
-**Codex**
-
-```bash
-npx an-mod@latest skills install --agent codex --yes
-```
-
-For another agent, run `npx an-mod@latest skills install`. Use **Space** to select agents and **Enter** to confirm. Choose **Project**, then **Yes**. You can skip **find-skills**.
-
-This adds five skills to `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex). Finder hides folders that start with a dot, so ask your agent to check they're there. The app downloads later.
+Select your agent with **Space** and confirm with **Enter**. The installer supports OpenCode, Antigravity, Claude Code, Codex and [other agents](https://github.com/vercel-labs/skills#supported-agents). Choose **Project** to install the five skills in this folder. You can skip **find-skills**.
 
 ## Try Paste table
 
-Start a new chat in the same folder. In Claude Code, type the following.
-
-```text
-/an-mod excalidraw excalidraw-paste-table
-```
-
-In Codex or another agent, try this request.
+Start a new chat in the same folder and ask your agent:
 
 ```text
 Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
 Tell me where my copy is and how to stop it.
 ```
 
-Your agent checks the change. If it asks where to run Excalidraw, choose a new copy. The default folder is `~/.agent-native/apps/excalidraw`, where `~` means your home folder.
-
-The agent adds the mod and opens your copy. This runs code on your computer, so choose apps and mods you trust.
+If your agent asks where to run Excalidraw, choose a new copy. It then adds the mod and opens your copy.
 
 Copy both lines below, paste them onto the canvas and choose **Table**. Double-click a cell, then press **Enter** to edit it.
 
@@ -57,7 +35,7 @@ Name,Team
 Lee,Blue
 ```
 
-To try something else, ask your agent to find mods for an app you name. Then use `/an-mod` with the app first and the mod second, as above.
+To try something else, ask your agent to find mods for an app you name. Tell your agent which mod to add.
 
 ## Open your copy again
 
@@ -82,16 +60,16 @@ excalidraw-paste-table from it. Reopen it and check it's gone.
 ### Remove everything
 
 1. Ask your agent to stop Excalidraw and delete your copy. This also deletes changes you made to its code.
-2. Delete the `an-mod`, `an-install`, `an-mod-search`, `an-mod-add` and `an-mod-publish` folders from the skills folder above.
+2. Delete the `an-mod`, `an-install`, `an-mod-search`, `an-mod-add` and `an-mod-publish` folders from the project’s skills folder (for example, `.agents/skills/` or `.claude/skills/`).
 
 ## Other skills {#other-skills}
 
-Ask your agent to use these by name. Each link shows the commands the skill runs, which you don't need to type.
+Ask your agent to use these by name.
 
 - [`an-install`](/docs/mod-cli-install/) sets up an editable copy of an app.
 - [`an-mod-search`](/docs/mod-cli-stack/#target) finds mods for your app.
 - [`an-mod-add`](/docs/mod-cli-stack/#stack) adds or removes mods in an existing copy.
-- [`an-mod-publish`](/docs/mod-cli-publish/) packages your edits as a mod and shows where they'd go on GitHub. The skill tells your agent to ask before it uploads anything.
+- [`an-mod-publish`](/docs/mod-cli-publish/) packages your changes as a mod. The skill tells your agent to ask before it uploads anything.
 
 ## If something goes wrong
 

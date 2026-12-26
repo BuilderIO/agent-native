@@ -1,4 +1,5 @@
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const concat: AppGuide = {
@@ -37,47 +38,27 @@ export const concat: AppGuide = {
     {
       src: "/store-preview/guides/concat-review/transit-concat.webp",
       alt: "Concat shows a warehouse worker from behind, pink captions, blue shots and two green sound effects",
-      credit: {
-        text: "Footage by Intel IoT DevKit, CC BY 4.0. Helicopter by senorstudy and rain by cognito perceptu via Karol J. Piczak, CC BY 3.0",
-        href: "https://github.com/karoldvl/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/LICENSE",
-        license: "https://creativecommons.org/licenses/by/4.0/",
-      },
+      credit: [works.intel, works.helicopterAndRain],
     },
     {
       src: "/store-preview/guides/concat-review/aisle-concat.webp",
       alt: "A caption reads “From stockroom to shelf” over rows of white dishes in Concat",
-      credit: {
-        text: "Footage by Intel IoT DevKit, CC BY 4.0",
-        href: "https://github.com/intel-iot-devkit/sample-videos",
-        license: "https://creativecommons.org/licenses/by/4.0/",
-      },
+      credit: works.intel,
     },
     {
       src: "/store-preview/guides/concat-review/opening-concat.webp",
       alt: "The words IN TRANSIT above a yellow hard hat, with Concat’s title styles at left",
-      credit: {
-        text: "Footage by Intel IoT DevKit, CC BY 4.0",
-        href: "https://github.com/intel-iot-devkit/sample-videos",
-        license: "https://creativecommons.org/licenses/by/4.0/",
-      },
+      credit: works.intel,
     },
     {
       src: "/store-preview/guides/concat-review/tracking-concat.webp",
       alt: "A red pepper has rolled left of a white ring in Concat. Diamonds beside Position X and Y let you set keyframes for the ring.",
-      credit: {
-        text: "Footage by Intel IoT DevKit, CC BY 4.0",
-        href: "https://github.com/intel-iot-devkit/sample-videos",
-        license: "https://creativecommons.org/licenses/by/4.0/",
-      },
+      credit: works.intel,
     },
     {
       src: "/store-preview/guides/concat-review/mac-color-concat.webp",
       alt: "Concat on a Mac with a frozen waterfall beside the Lift, Gamma and Gain color wheels",
-      credit: {
-        text: "Footage by anotherview, CC BY 3.0. Frost Waltz by Kevin MacLeod, CC BY 4.0",
-        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: [works.fjords, works.macleod],
     },
   ],
   headline: "What’s it like to cut a short in Concat?",
@@ -106,19 +87,7 @@ export const concat: AppGuide = {
           alt: "The corrected word “universe” in larger type on a dark translucent strip across the rocket",
         },
       ],
-      credit: [
-        "Beyond the Cape, made on Linux from public domain photos by ",
-        {
-          text: "SpaceX",
-          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/rocket.jpg",
-        },
-        " and ",
-        {
-          text: "NASA",
-          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/hubble_deep_field.jpg",
-        },
-        ". We used FFmpeg to animate the photos and generate the voice, then added our own music.",
-      ],
+      credit: [...creditParts([works.hubbleDeepField])],
     },
     {
       kind: "images",
@@ -137,19 +106,7 @@ export const concat: AppGuide = {
           alt: "The selected blue video ends before the final purple photo starts, with the Montage curve open at right",
         },
       ],
-      credit: [
-        "Beyond the Cape, made on Linux from public domain photos by ",
-        {
-          text: "SpaceX",
-          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/rocket.jpg",
-        },
-        " and ",
-        {
-          text: "NASA",
-          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/hubble_deep_field.jpg",
-        },
-        ". We used FFmpeg to animate the photos and generate the voice, then added our own music.",
-      ],
+      credit: [...creditParts([works.hubbleDeepField])],
     },
     {
       kind: "images",
@@ -168,19 +125,7 @@ export const concat: AppGuide = {
           alt: "The enlarged galaxy photo fills the wide frame, with Reduce noise enabled for the selected voice track",
         },
       ],
-      credit: [
-        "Beyond the Cape, made on Linux from public domain photos by ",
-        {
-          text: "SpaceX",
-          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/rocket.jpg",
-        },
-        " and ",
-        {
-          text: "NASA",
-          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/hubble_deep_field.jpg",
-        },
-        ". We used FFmpeg to animate the photos and generate the voice, then added our own music.",
-      ],
+      credit: [...creditParts([works.hubbleDeepField])],
     },
     {
       kind: "images",
@@ -194,19 +139,7 @@ export const concat: AppGuide = {
           alt: "A circle of galaxies layered over the top of the rocket with the blue sky still in place",
         },
       ],
-      credit: [
-        "Beyond the Cape, made on Linux from public domain photos by ",
-        {
-          text: "SpaceX",
-          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/rocket.jpg",
-        },
-        " and ",
-        {
-          text: "NASA",
-          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/hubble_deep_field.jpg",
-        },
-        ". We used FFmpeg to animate the photos and generate the voice, then added our own music.",
-      ],
+      credit: [...creditParts([works.hubbleDeepField])],
     },
   ],
   compatibility: {
@@ -292,11 +225,6 @@ export const concat: AppGuide = {
       },
       " (CC BY 4.0).",
     ],
-  ],
-  credits: [
-    {
-      text: "The CapCut pictures are CapCut’s own, from its Mac App Store page. We cropped out the headlines and haven’t checked them against the current version.",
-    },
   ],
   original: "capcut",
   notes: {

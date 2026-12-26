@@ -6,14 +6,7 @@ export const acrobatAlternatives: AlternativesGuide = {
   slug: "acrobat",
   credits: [
     {
-      text: "PdfCraft screenshots: PdfCraft for Mac. PdfCraft clips: PdfCraft web edition with made-up PDFs.",
-    },
-    {
-      text: "ONLYOFFICE form picture: The answers here are invented.",
-    },
-    {
-      text: "Earth at Night pictures: “Earth at Night”, NASA.",
-      href: "https://www.nasa.gov/ebooks/earth-at-night/",
+      text: "The clips show PdfCraft’s web edition, the pictures its Mac app.",
     },
   ],
   lead: "Acrobat Pro charges a subscription for tools like combining PDFs and blacking out names. **PdfCraft** and **ONLYOFFICE** offer both for free. Which one suits your PDFs, and what happens to the rest of the page when you remove a name?",
@@ -26,7 +19,6 @@ export const acrobatAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/acrobat/document-acrobat.webp",
         alt: "Two pages about Naples at night from NASA’s Earth at Night in Acrobat Pro for Mac, with bookmarks on the right.",
-        caption: "The page comes from NASA’s Earth at Night.",
       },
       {
         src: "/store-preview/guides/acrobat/cover-acrobat.webp",
@@ -115,23 +107,18 @@ export const acrobatAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/acrobat/document-pdfcraft.webp",
           alt: "Two spreads of NASA’s Earth at Night in PdfCraft, with tools on the left and bookmarks on the right.",
-          caption:
-            "PdfCraft for Mac. The pages come from NASA’s Earth at Night.",
         },
         {
           src: "/store-preview/guides/acrobat/organize-pdfcraft.webp",
           alt: "Page thumbnails of Earth at Night in PdfCraft’s Organize pages view.",
-          caption: "PdfCraft for Mac.",
         },
         {
           src: "/store-preview/guides/acrobat/edit-pdfcraft.webp",
           alt: "PdfCraft in editing mode with boxes around each block of text on a page about Mount Etna.",
-          caption: "PdfCraft for Mac.",
         },
         {
           src: "/store-preview/guides/acrobat/cover-pdfcraft.webp",
           alt: "The cover of Earth at Night in PdfCraft.",
-          caption: "PdfCraft for Mac.",
         },
       ],
       review: {
@@ -219,14 +206,12 @@ export const acrobatAlternatives: AlternativesGuide = {
           width: 1920,
           height: 959,
           alt: "A page about Mount Etna in ONLYOFFICE with boxes around the text, ready to edit, and page thumbnails on the left",
-          caption: "The page comes from NASA’s Earth at Night.",
         },
         {
           src: "/store-preview/guides/acrobat/form-onlyoffice.webp",
           width: 1920,
           height: 1080,
           alt: "A sign-up form in ONLYOFFICE with a name, an email address, a market day and a ticked box, and buttons for new form fields along the top",
-          caption: "The answers here are invented.",
         },
       ],
       review: {

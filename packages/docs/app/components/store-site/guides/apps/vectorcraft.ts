@@ -1,5 +1,6 @@
 import { illustratorPerformance } from "../illustrator-performance";
 import type { AppGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vectorcraft: AppGuide = {
@@ -27,16 +28,7 @@ export const vectorcraft: AppGuide = {
       alt: "The Neon Drive poster in VectorCraft with the title selected",
       width: 2240,
       height: 1400,
-      credit: {
-        text: "Screenshot and Neon Drive artwork by the VectorCraft contributors (MIT)",
-        href: "https://github.com/storytold/vectorcraft",
-        license: "/store-preview/apps/CREDITS.txt",
-      },
-    },
-  ],
-  credits: [
-    {
-      text: "VectorCraft Pathfinder picture: VectorCraft 0.25.3, our own logo with Pathfinder open.",
+      credit: works.neonDrive,
     },
   ],
   verdict: {
@@ -187,18 +179,6 @@ export const vectorcraft: AppGuide = {
           width: 1760,
           height: 1100,
         },
-      ],
-      credit: [
-        {
-          text: "Chlosyne lacinia",
-          href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
-        },
-        " by Wilfredo Rodríguez (Wilfredor), ",
-        {
-          text: "CC0 1.0",
-          href: "https://creativecommons.org/publicdomain/zero/1.0/",
-        },
-        ". We traced the photograph in VectorCraft.",
       ],
     },
     {

@@ -1,54 +1,32 @@
 ---
-title: "Personnaliser des applications open source avec Claude Code ou Codex"
-description: "Grâce à ces compétences, vous pouvez demander à votre agent de trouver et d’installer des mods pour ajouter des fonctions à votre propre copie d’une application."
+title: "Personnaliser des applications open source avec votre agent de programmation"
+description: "Installez les compétences Agent-Native pour trouver, ajouter et supprimer des mods dans votre propre copie d’une application open source."
 ---
 
-# Personnaliser des applications open source avec Claude Code ou Codex {#skills-for-your-coding-agent}
+# Personnaliser des applications open source avec votre agent de programmation {#skills-for-your-coding-agent}
 
-Grâce à ces compétences, vous pouvez demander à votre agent de trouver et d’installer des [mods](/apps/mods/) pour ajouter des fonctions à votre propre copie d’une application.
-
-Demandez-lui par exemple d’ajouter **Paste table** à Excalidraw. La compétence `an-mod` ouvre une copie dans laquelle vous pouvez coller des cellules d’une feuille de calcul et les modifier directement sur la toile.
+Les compétences Agent-Native apprennent à votre agent de programmation à trouver des [mods](/apps/mods/), à les appliquer à votre propre copie d’une application et à l’ouvrir pour vous. Par exemple, **Paste table** vous permet de coller des cellules d’une feuille de calcul dans Excalidraw et de les modifier sur le canevas.
 
 ## Installer les compétences {#skills}
 
-Demandez à votre agent de vérifier que vous disposez de [Node.js](https://nodejs.org/) 22.18 ou version ultérieure et de [Git](https://git-scm.com/) configuré avec votre nom et votre adresse e-mail.
-
-Choisissez le dossier où vous discuterez avec votre agent. Un nouveau dossier vide convient. Dans le terminal de ce dossier, exécutez l’une des commandes suivantes ou demandez à votre agent de le faire. Si on vous propose d’installer `an-mod`, appuyez sur **Enter**.
-
-**Claude Code**
+Il vous faut [Node.js](https://nodejs.org/) 22.18 ou version ultérieure et [Git](https://git-scm.com/) configuré avec votre nom et votre adresse e-mail. Dans le dossier où vous utilisez votre agent, exécutez :
 
 ```bash
-npx an-mod@latest skills install --agent claude-code --yes
+npx an-mod@latest skills install
 ```
 
-**Codex**
-
-```bash
-npx an-mod@latest skills install --agent codex --yes
-```
-
-Pour un autre agent, exécutez `npx an-mod@latest skills install`. Utilisez **Space** pour sélectionner les agents et **Enter** pour confirmer. Choisissez **Project**, puis **Yes**. Vous pouvez ignorer **find-skills**.
-
-Cinq compétences sont ainsi ajoutées à `.claude/skills/` (Claude Code) ou à `.agents/skills/` (Codex). Le Finder masque les dossiers dont le nom commence par un point. Demandez donc à votre agent de vérifier leur présence. Le téléchargement de l’application se fera plus tard.
+Sélectionnez votre agent avec **Space** et confirmez avec **Enter**. L’installateur prend en charge OpenCode, Antigravity, Claude Code, Codex et [d’autres agents](https://github.com/vercel-labs/skills#supported-agents). Choisissez **Project** pour installer les cinq compétences dans ce dossier. Vous pouvez ignorer **find-skills**.
 
 ## Essayer Paste table {#try-paste-table}
 
-Démarrez une nouvelle discussion dans le même dossier. Dans Claude Code, saisissez ce qui suit.
-
-```text
-/an-mod excalidraw excalidraw-paste-table
-```
-
-Dans Codex ou un autre agent, essayez cette demande.
+Démarrez une nouvelle discussion dans le même dossier et demandez à votre agent :
 
 ```text
 Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
 Tell me where my copy is and how to stop it.
 ```
 
-Votre agent vérifie la modification. S’il vous demande où lancer Excalidraw, choisissez une nouvelle copie. Le dossier par défaut est `~/.agent-native/apps/excalidraw`, où `~` désigne votre dossier personnel.
-
-L’agent ajoute le mod et ouvre votre copie. Cette opération exécute du code sur votre ordinateur. Choisissez donc des applications et des mods de confiance.
+Si votre agent vous demande où lancer Excalidraw, choisissez une nouvelle copie. Il ajoute alors le mod et ouvre votre copie.
 
 Copiez les deux lignes ci-dessous, collez-les sur le canevas et choisissez **Table**. Double-cliquez sur une cellule, puis appuyez sur **Enter** pour la modifier.
 
@@ -57,7 +35,7 @@ Name,Team
 Lee,Blue
 ```
 
-Pour essayer autre chose, donnez à votre agent le nom d’une application et demandez-lui de chercher des mods compatibles. Utilisez ensuite `/an-mod` en indiquant d’abord l’application, puis le mod, comme ci-dessus.
+Pour essayer autre chose, demandez à votre agent de chercher des mods pour une application que vous nommez. Dites à votre agent quel mod ajouter.
 
 ## Rouvrir votre copie {#open-your-copy-again}
 
@@ -82,16 +60,16 @@ excalidraw-paste-table from it. Reopen it and check it's gone.
 ### Tout supprimer {#remove-everything}
 
 1. Demandez à votre agent d’arrêter Excalidraw et de supprimer votre copie. Vous perdrez aussi les modifications apportées à son code.
-2. Supprimez les dossiers `an-mod`, `an-install`, `an-mod-search`, `an-mod-add` et `an-mod-publish` du dossier de compétences indiqué plus haut.
+2. Supprimez les dossiers `an-mod`, `an-install`, `an-mod-search`, `an-mod-add` et `an-mod-publish` du dossier de compétences du projet (par exemple, `.agents/skills/` ou `.claude/skills/`).
 
 ## Autres compétences {#other-skills}
 
-Demandez à votre agent de les utiliser en les nommant. Chaque lien présente les commandes exécutées par la compétence. Vous n’avez pas à les saisir.
+Demandez à votre agent de les utiliser en les nommant.
 
 - [`an-install`](/docs/mod-cli-install/) prépare une copie modifiable d’une application.
 - [`an-mod-search`](/docs/mod-cli-stack/#target) trouve des mods pour votre application.
 - [`an-mod-add`](/docs/mod-cli-stack/#stack) ajoute ou retire des mods dans une copie existante.
-- [`an-mod-publish`](/docs/mod-cli-publish/) regroupe vos modifications dans un mod et indique où il serait publié sur GitHub. La compétence demande à votre agent de solliciter votre accord avant tout envoi.
+- [`an-mod-publish`](/docs/mod-cli-publish/) regroupe vos modifications dans un mod. La compétence demande à votre agent de solliciter votre accord avant tout envoi.
 
 ## En cas de problème {#if-something-goes-wrong}
 

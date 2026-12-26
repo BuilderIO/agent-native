@@ -27,8 +27,7 @@ export const musescore: AppGuide = {
     {
       src: "/store-preview/guides/musescore/page-turns-musescore.webp",
       alt: "The Check page turns window in MuseScore Studio listing page turns with little or no rest",
-      caption:
-        "The Check page turns mod for MuseScore Studio, run here on the first violin in the full score.",
+      caption: "Shown with our Check page turns mod.",
     },
   ],
   verdict: {
@@ -98,11 +97,10 @@ export const musescore: AppGuide = {
     ],
   ],
   credits: [
+    { text: "MuseScore Studio picture: shown with our Check page turns mod." },
+    { text: "Sibelius picture: the paid Ultimate edition." },
     {
-      text: "Pictures: The Check page turns mod for MuseScore Studio, run here on the first violin in the full score, flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",
-    },
-    {
-      text: "The Sibelius picture shows Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
+      text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
     },
   ],
   original: "sibelius",
@@ -124,14 +122,6 @@ export const musescore: AppGuide = {
           alt: "Overlapping sempre and pp markings in MuseScore Studio",
         },
       ],
-      credit: [
-        "Beethoven, Grosse Fuge, Op. 133, from ",
-        {
-          text: "OpenScore String Quartets",
-          href: "https://musescore.com/user/37221589/scores/10502527",
-        },
-        ", CC0.",
-      ],
     },
     {
       kind: "images",
@@ -144,14 +134,6 @@ export const musescore: AppGuide = {
           src: "/store-preview/guides/musescore/page-turns-musescore.webp",
           alt: "Check page turns in MuseScore Studio, set to four beats of rest, listing turns in the first violin in the full score",
         },
-      ],
-      credit: [
-        "Beethoven, Grosse Fuge, Op. 133, from ",
-        {
-          text: "OpenScore String Quartets",
-          href: "https://musescore.com/user/37221589/scores/10502527",
-        },
-        ", CC0.",
       ],
     },
     {
@@ -170,14 +152,6 @@ export const musescore: AppGuide = {
           src: "/store-preview/guides/musescore/parallels-score-musescore.webp",
           alt: "The first pair of parallel octaves highlighted in blue in both violin parts in MuseScore Studio",
         },
-      ],
-      credit: [
-        "Beethoven, Grosse Fuge, Op. 133, from ",
-        {
-          text: "OpenScore String Quartets",
-          href: "https://musescore.com/user/37221589/scores/10502527",
-        },
-        ", CC0.",
       ],
     },
   ],

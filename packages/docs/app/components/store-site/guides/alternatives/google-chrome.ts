@@ -1,27 +1,14 @@
 import { braveScroll, clipSlide, zenScroll } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { libraryOfCongress, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleChromeAlternatives: AlternativesGuide = {
   slug: "google-chrome",
   credits: [
+    libraryOfCongress("https://www.loc.gov/item/2011630340/"),
     {
-      text: "Zen picture: Both pages in this picture of Zen 1.27b are made up.",
-    },
-    {
-      text: "Google Chrome and Brave pictures: Taken in Google Chrome 159.0.8154.113 and Brave 1.101.68 on an invented local magazine called Larkhollow Journal (larkhollow.localhost). Brave’s Shields panel shows 0 blocked because it is our own local test page, not a measure of how much Brave blocks.",
-    },
-    {
-      text: "Photo: Sunrise Over Moraine Lake by Andrew Svk, Unsplash License",
-      href: "https://unsplash.com/photos/00VPCxkLBbo",
-    },
-    {
-      text: "Photo: Matterhorn by Tingwei Zhang, Unsplash License, cropped",
-      href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
-    },
-    {
-      text: "Photo: Heceta Head Lighthouse, Carol M. Highsmith Archive, Library of Congress, cropped",
-      href: "https://www.loc.gov/item/2011630340/",
+      text: "Brave’s Shields panel shows 0 blocked because this is our own test page.",
     },
   ],
   lead: "Neither Brave nor Zen syncs through your Google Account. Keep Chrome available until you’ve checked your passwords and bookmarks in the new browser.",
@@ -231,13 +218,9 @@ export const googleChromeAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/apps/zen.webp",
           alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
-          caption: "Both pages in this picture of Zen 1.27b are made up.",
           width: 2176,
           height: 1360,
-          credit: {
-            text: "Photos: The Blue Marble, NASA/Apollo 17 crew. Earthrise, NASA/Bill Anders. Public domain",
-            href: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
-          },
+          credit: [works.blueMarble, works.earthrise],
         },
         clipSlide(zenScroll),
       ],

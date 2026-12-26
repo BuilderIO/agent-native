@@ -11,15 +11,15 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   slug: "google-sheets",
   credits: [
     {
-      text: "Univer Sheets bird-counts picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+      text: "Univer Sheets picture: our test page. The version in Apps & Mods looks a little different.",
     },
     {
-      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable clip is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
+      text: "Excel template: Microsoft",
     },
   ],
   lead: "**Google Sheets is hard to beat when several people work in one spreadsheet.** For a sheet only you use, a free app that keeps Excel files on your computer can do the job, as long as your formulas survive the move.",
   overview:
-    "**GridCraft** suits spreadsheets only you use, kept as Excel files on your computer. **Univer Sheets** is for developers who want a spreadsheet inside their own app.",
+    "**GridCraft** suits spreadsheets only you use, kept as Excel files on your computer. **Univer Sheets** is for developers who want a spreadsheet inside their own app. **LibreOffice Calc** is the free spreadsheet in the LibreOffice suite, for Excel files you keep yourself.",
   original: {
     intro:
       "The spreadsheet from Google that **a whole team can open from one link**.",
@@ -28,7 +28,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       intro:
         "Google Sheets opens in a browser tab and saves as you type, so **there’s nothing to install and no file to email around**.",
       good: [
-        "**Sharing is far ahead of the free alternatives.** One link lets you choose who can edit, comment or only view, and everyone sees changes as they’re typed. Neither app here offers that for free.",
+        "**Sharing is far ahead of the free alternatives.** One link lets you choose who can edit, comment or only view, and everyone sees changes as they’re typed. None of these three apps offers that for free.",
         "**Mistakes are easy to undo.** Version history keeps earlier copies of the sheet, so you can bring back last week’s numbers after a bad edit.",
         "**It’s free for personal use**, so the apps here don’t win on price.",
       ],
@@ -111,7 +111,6 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/interfaces/local-gridcraft.webp",
           alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",
-          caption: "GridCraft in Chrome. The bird counts are made up.",
           width: 1440,
           height: 920,
         },
@@ -198,7 +197,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           src: "/store-preview/workflows/office-univer.webp",
           alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
           caption:
-            "Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+            "Our test page. The version in Apps & Mods looks a little different.",
           width: 1440,
           height: 915,
         },
@@ -248,7 +247,90 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         ],
       },
     },
+    libreoffice: {
+      intro:
+        "**LibreOffice Calc is a free spreadsheet app that opens Excel files on your computer.** We haven’t tested an Excel file exported from Google Sheets in Calc, so check your totals before you switch.",
+      slides: [
+        {
+          src: "/store-preview/guides/excel/dash-libreoffice.webp",
+          alt: "A Project Planner file open in LibreOffice Calc",
+        },
+      ],
+      review: {
+        intro:
+          "Much of the everyday spreadsheet work is there, but the sharing and Google services around a sheet are not.",
+        good: [
+          "**You get a whole office suite for free,** with a word processor and slides beside the spreadsheet.",
+          "**Everyday work is covered.** LibreOffice’s documentation covers formulas, sorting and filtering, freezing panes, conditional formatting, PivotTables and print choices.",
+          "**It is less eager to make dates.** In our test, the part number 1-2 stayed as text in Calc.",
+        ],
+        bad: [
+          "**There is no shared link like Google Sheets.** Several people can edit a shared file, but changes combine only when each person saves, and anyone on the Google link never sees your copy.",
+          "**It drops leading zeros.** In our test, Calc turned the code 00123 into 123, so check codes that start with zero.",
+          "**Your phone gets a viewer, not a full editor.** LibreOffice’s own Android app is mainly a viewer, though Collabora Office, based on LibreOffice, can edit on iPhone and Android.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "For my use case, mainly science stuff, works like a charm. I find Calc better because I could never get used to the ribbon, and it's also way faster.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50490446",
+          },
+          {
+            kind: "bad",
+            text: "Calc is a poor man's version of Excel: I've found it slow with many rows of data and crash-prone (Office is surprisingly solid).",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=44257684",
+          },
+        ],
+        questions: [
+          {
+            q: "How do you move a Google Sheet into LibreOffice Calc?",
+            a: "In Google Sheets, choose File, then Download, then Microsoft Excel, and open that file in Calc. Keep the Google original until you have checked the totals, because sharing, version history and Apps Script stay with it.",
+            sources: [
+              [
+                "Google on downloading a sheet",
+                "https://support.google.com/docs/answer/9331167?hl=en",
+              ],
+              [
+                "LibreOffice on Microsoft Office files",
+                "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_import_export_limitations.html",
+              ],
+            ],
+          },
+          {
+            q: "Can LibreOffice Calc run my Google Sheets macros?",
+            a: "**No.** Google Sheets macros use Apps Script, which runs on Google’s servers. You’ll need to recreate the automation in Calc.",
+            sources: [
+              [
+                "Google on macros in Sheets",
+                "https://support.google.com/docs/answer/7665004?hl=en",
+              ],
+              [
+                "LibreOffice on Microsoft Office files",
+                "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_import_export_limitations.html",
+              ],
+            ],
+          },
+          {
+            q: "Will Calc change my codes into dates?",
+            a: "In our Excel comparison, Calc kept both MAR1 and 1-2 as text.",
+            sources: [["Our Excel comparison", "/apps/alternatives/excel/"]],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "libreoffice",
+      name: "LibreOffice Calc",
+      icon: "libreoffice.png",
+      href: "https://www.libreoffice.org/discover/calc/",
+      action: "Visit LibreOffice Calc",
+      ungraded: true,
+    },
+  ],
   compatibility: {
     heading: "What happens to a Google Sheet you download?",
     table: {
@@ -269,6 +351,14 @@ export const googleSheetsAlternatives: AlternativesGuide = {
             { status: "missing", text: "Not in the free edition" },
             { status: "partial", text: "Paid version only" },
             "Opening and saving Excel files is a paid feature. The free edition suits sheets you start from scratch.",
+          ],
+        },
+        {
+          app: "LibreOffice Calc",
+          cells: [
+            { status: "partial", text: "Opens Excel downloads" },
+            { status: "partial", text: "Shared file, saved changes" },
+            "In Google Sheets, download your spreadsheet as a Microsoft Excel file, then open the .xlsx file in Calc. Sharing, version history and Apps Script stay with the Google original, so check the totals and a saved copy.",
           ],
         },
       ],

@@ -68,14 +68,6 @@ export const calendar: AppGuide = {
           alt: "Google’s illustration of choosing which calendars block a booking in Google Calendar",
         },
       ],
-      credit: [
-        "Illustration by ",
-        {
-          text: "Google",
-          href: "https://workspace.google.com/resources/appointment-scheduling/",
-        },
-        ". Agent-Native Calendar’s booking page isn’t pictured here.",
-      ],
     },
     {
       kind: "images",
@@ -91,9 +83,7 @@ export const calendar: AppGuide = {
           alt: "The Conflict Preview mod highlights 1 PM as the first option for moving Design Critique away from a budget meeting. The second option is 2 PM.",
         },
       ],
-      credit: [
-        "The Conflict Preview mod shows how the meeting would fit at 1 PM (published example, untried; no invitations sent).",
-      ],
+      credit: ["Shown with our Conflict Preview mod."],
     },
     {
       kind: "images",
@@ -107,7 +97,6 @@ export const calendar: AppGuide = {
           alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
         },
       ],
-      credit: ["Our own published picture, with invented events."],
     },
   ],
   questions: [

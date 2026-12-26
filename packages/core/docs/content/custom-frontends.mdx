@@ -1,53 +1,29 @@
 ---
 title: "Use a custom frontend"
-description: "Load your own build of the Agent-Native interface in the desktop app, and switch back to the built-in one at any time."
+description: "Load your own version of the desktop app’s screens, and switch back to the built-in ones at any time."
 ---
 
 # Use a custom frontend
 
-The frontend is the part of the Agent-Native desktop app you see: its screens and chats. The **Use Custom Frontend…** setting makes the app load a different version, built from code, instead of the built-in one. Your connections, settings and running agents stay in place.
+The frontend is what you see in the Agent-Native desktop app: its screens and chats. You can load a different one in its place. Your connections, settings and running agents stay.
 
-Most people don't need this. To change an app from Apps & Mods, [make a mod](/docs/mods#make-your-own-mod) instead.
-
-<Callout tone="warning">
-
-**Only use code you trust.** A custom frontend has the same access as you. It can read your conversations, reach your connected computers and run commands. That also applies to every later change to that code, including changes made by an agent.
-
-</Callout>
+To change one app, [make a mod](/docs/mods#make-your-own-mod) instead.
 
 ## What you need
 
-You need a build made for the desktop app, in one of these forms:
-
-- **A build folder** with an `index.html` file in it.
-- **The address of a running development server** for the same frontend code, such as `http://127.0.0.1:5733`. The server must be on this computer, your local network or your Tailscale network. Other websites and servers don't work here.
-
-The source code of the Agent-Native interface isn't public, so this setting is mainly for people who were given a build. Use one that matches your version of the app. A newer or older one can expect features your app doesn't have.
+A folder with your own build of the frontend, or the address of a development server that runs it on this computer, your local network or your Tailscale network. Use one that matches your version of the app. The code of the built-in frontend isn't public, so this is mostly for people who were given a build.
 
 ## Load your build
 
 1. Send or save anything you're typing. The window reloads when you switch.
-2. In the menu bar, choose **View → Use Custom Frontend…**. On Windows and Linux, press **Alt** to show the menu.
-3. Paste the full path of the build folder or the address of the development server. To pick a folder, choose **Browse…**.
+2. Choose **View → Use Custom Frontend…**. On Windows and Linux, press **Alt** to see the menu.
+3. Choose **Browse…** to pick the folder, or paste the server’s address, such as `http://127.0.0.1:5733`.
 4. Choose **Trust and Use**.
 
-The app remembers your choice on this computer and loads the same frontend next time. When the build changes, the window reloads with the new version without asking you again.
+Only trust code you know. A custom frontend has the same access as you: it can read your conversations, reach your connected computers and run commands. So can any later change to it.
 
-If the development server runs on another computer, the app may ask **Trust this frontend server?** and show a fingerprint. Compare it with the one printed in the terminal where the server runs. Continue only if they match and you trust the network. If you see **The frontend server identity has changed**, choose **Cancel** unless you know why it changed.
-
-An address that starts with `http://` can expose the code to other people on the same network. On a shared network, use `https://` or Tailscale.
+If the server is on another computer and the app asks **Trust this frontend server?**, continue only if the fingerprint matches the one shown where the server runs. If it later says the server's identity has changed, choose **Cancel**. On a shared network, use `https://` or Tailscale.
 
 ## Switch back {#switch-back}
 
-Choose **View → Restore Bundled Frontend**. The menu belongs to the desktop app, so it works even when your build shows a blank or broken window.
-
-## If something goes wrong
-
-- **"Enter the full path to a build folder containing index.html."** The path is wrong, or the build hasn't finished. Choose the folder that has `index.html` directly inside it.
-- **"Enter the root URL of a running Agent-Native development server…"** The server isn't running, or the address isn't a development server for this frontend. Paste only the address, such as `http://127.0.0.1:5733`, with nothing after it.
-- **"Custom frontend unavailable."** The folder or server has gone away. Start it again and choose **Try again**, or choose **Use bundled frontend** to go back.
-- **The app opened with its built-in frontend.** Your saved build wasn't available at startup. Make it available, then restart the app or choose **View → Use Custom Frontend…** again.
-
-## Build your own app instead
-
-To make a separate app with its own interface, see [Getting Started](/docs/getting-started). That part is for developers.
+Choose **View → Restore Bundled Frontend**. This works even if your frontend shows a blank window.

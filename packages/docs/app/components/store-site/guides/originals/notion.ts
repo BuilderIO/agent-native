@@ -49,9 +49,6 @@ export const notion: OriginalGuide = {
           alt: "AppFlowy with an imported page that says “Loading image…” where a print should be",
         },
       ],
-      credit: [
-        "We made these sample Markdown and CSV files ourselves using Notion’s file layout.",
-      ],
     },
   ],
 };

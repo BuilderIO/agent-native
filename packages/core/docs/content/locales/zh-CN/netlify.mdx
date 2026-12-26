@@ -1,13 +1,14 @@
 ---
-title: "将 AI 聊天应用部署到 Netlify"
-description: "连接生产数据库，然后用 Netlify CLI 将应用发布到 HTTPS 地址。Netlify 会提供静态文件，并以函数的形式运行服务端代码。"
+title: "将 Agent-Native 应用部署到 Netlify"
+description: "使用 Netlify CLI 部署独立的 Agent-Native 应用。连接你的生产数据库，设置环境变量并发布更新。"
+search: "Netlify 部署 独立应用 Nitro netlify preset CLI 函数 生产环境 迁移 构建 部署 keep-warm A2A_SECRET 自动化 空闲 数据库 休眠 Windows"
 ---
 
-# 将 AI 聊天应用部署到 Netlify {#netlify}
+# 将 Agent-Native 应用部署到 Netlify {#netlify}
 
-[Agent-Native Chat 模板](/docs/template-chat)提供登录、保存对话记录的功能，以及 AI 智能体可以执行的示例操作。
+通过终端使用 Netlify CLI 部署独立的 Agent-Native 应用。Netlify 会通过 HTTPS 提供你的静态文件，并以函数的形式运行你的服务端代码。
 
-连接生产数据库，然后用 Netlify CLI 将应用发布到 HTTPS 地址。Netlify 会提供静态文件，并以函数的形式运行服务端代码。
+已经将此应用部署到 Netlify？[部署更新](#deploy-updates)。
 
 <Callout tone="info">
 
@@ -20,24 +21,25 @@ description: "连接生产数据库，然后用 Netlify CLI 将应用发布到 H
 
 这些命令是为 bash shell 编写的，例如 macOS 或 Linux 上的终端。在 Windows 上，请在 Git Bash 或 WSL 中运行，而不是在 PowerShell 中。
 
-## 第 1 步：创建应用 {#step-1-create-the-app}
+## 第 1 步：打开或创建你的应用 {#step-1-create-the-app}
 
-创建新的独立应用。下面的示例基于 Chat 模板创建应用，但你可以从任何模板开始。
-进入应用的文件夹并安装依赖。`corepack enable` 会启用应用所需的 `pnpm` 版本，
-因此你无需自己安装 `pnpm`。
+**现有应用：** 在你的独立应用文件夹中打开终端。如果依赖已安装，[请继续第 2 步](#step-2-configure-environment-secrets)。
+
+**新应用：** 从任何模板创建独立应用。下面的示例使用 [Chat](/docs/template-chat)。
 
 ```bash
 npx --yes @agent-native/core@latest create my-app --standalone --template chat
 
 cd my-app
+```
 
+在你的应用文件夹中，如有需要，请安装依赖。
+
+```bash
 corepack enable
 
 pnpm install
 ```
-
-如果愿意，可以把 `my-app` 替换为你自己的应用名称。本指南的其余部分假定你位于
-应用的文件夹中。
 
 <Callout tone="info">
 
@@ -171,12 +173,9 @@ NITRO_PRESET=netlify pnpm build
 npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-internal
 ```
 
-`--dir` 和 `--functions` 告诉 CLI 在哪里找到你刚刚构建的静态文件和函数。`--prod`
-会把它们发布到你的生产地址，而不是草稿预览。
+`--dir` 和 `--functions` 告诉 CLI 在哪里找到你刚刚构建的静态文件和函数。`--no-build` 会直接上传这份构建，而不会重新构建。`--prod` 会把它们发布到你的生产地址，而不是草稿预览。
 
-`--no-build` 会直接上传这份构建，而不会重新构建。
-
-命令完成后，会输出应用的生产地址。打开它并创建第一个账户。
+命令完成后，会输出应用的生产地址。打开它，确认你的应用能够加载，如果你的应用需要登录，请登录。
 
 ## 部署更新 {#deploy-updates}
 

@@ -30,7 +30,6 @@ export const abletonLive: OriginalGuide = {
           alt: "Five arpeggio patterns in a Helio menu, from Alberti to Up and down, beside the notes one of them made",
         },
       ],
-      credit: ["The tune is the example that comes with Helio."],
     },
   ],
   choices: [],

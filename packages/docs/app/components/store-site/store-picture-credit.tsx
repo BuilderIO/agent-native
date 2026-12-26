@@ -1,7 +1,8 @@
-import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
-import { Fragment } from "react";
+import { useT } from "@agent-native/core/client/i18n";
 
-import { pictureCredit, picturePrefix } from "./guides/picture-credits";
+import { pictureCredit } from "./guides/picture-credits";
+import type { Credit } from "./guides/types";
+import { creditParts, fullCredits } from "./guides/works";
 
 /** The one look for the credit of a picture or clip: small and quiet, but still readable. */
 export const creditText =
@@ -24,47 +25,42 @@ export function ClipCredit({
   );
 }
 
-function SourceLink({ maker, href }: { maker: string; href?: string }) {
-  if (!href) return maker;
-  return <a href={href}>{maker}</a>;
+/** Names keep their own direction on right-to-left pages. */
+export function CreditLine({ credits }: { credits: readonly Credit[] }) {
+  if (!credits.length) return null;
+  return (
+    <bdi>
+      {creditParts(credits).map((part, i) =>
+        typeof part === "string" ? (
+          part
+        ) : (
+          <a key={i} href={part.href}>
+            {part.text}
+          </a>
+        ),
+      )}
+    </bdi>
+  );
 }
 
-export function PictureCredit({
-  src,
-  prefixed = true,
-}: {
-  src: string;
-  /** Off where a heading already says these are image credits. */
-  prefixed?: boolean;
-}) {
-  const locale = useOptionalLocale()?.locale;
+export function PictureCredit({ src }: { src: string }) {
   const t = useT();
-  const credit = pictureCredit(src);
-  if (!credit) return null;
-  const translated =
-    locale &&
-    locale !== "en-US" &&
-    (credit.prefix === picturePrefix ||
-      (src.startsWith("/store-preview/apps/") && !src.endsWith(".mp4")));
-  // The English part keeps its own direction on right-to-left pages.
+  const filed = pictureCredit(src);
+  if (!filed) return null;
   return (
     <span className={creditText}>
-      {translated &&
-        prefixed &&
-        t("templateLanding.assets.imageCredits") + " · "}
-      <bdi>
-        {!translated && credit.prefix}
-        <SourceLink {...credit} />
-        {!credit.suffixKey && credit.suffix}
-        {credit.more?.map((source) => (
-          <Fragment key={source.maker}>
-            {source.prefix}
-            <SourceLink {...source} />
-            {source.suffix}
-          </Fragment>
-        ))}
-      </bdi>
-      {credit.suffixKey && t(credit.suffixKey)}
+      {filed.note && t(filed.note) + " "}
+      <CreditLine credits={filed.credits} />
     </span>
+  );
+}
+
+/** Titles, sources, licenses and changes, one click from the short credits. */
+export function FullCredits({ href = fullCredits }: { href?: string }) {
+  const t = useT();
+  return (
+    <p className={"m-0 " + creditText}>
+      <a href={href}>{t("templateLanding.assets.imageCredits")}</a>
+    </p>
   );
 }

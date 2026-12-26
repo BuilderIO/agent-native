@@ -17,9 +17,7 @@ export const effectcraft: AppGuide = {
   opensWithClip: true,
   slides: [],
   credits: [
-    {
-      text: "EffectCraft Speed Graph picture: EffectCraft 0.26.0, our own motion with the Speed Graph open. The After Effects graph beside it shows the size of one bar as it grows, not its speed.",
-    },
+    { text: "The After Effects graph shows the size of a bar, not its speed." },
   ],
   headline: "Can EffectCraft replace After Effects?",
   body: "**EffectCraft suits animated titles and layered graphics.** Its guide shows how to time each layer independently with keyframes.",

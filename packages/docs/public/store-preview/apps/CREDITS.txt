@@ -3,6 +3,162 @@ App screenshot credits
 These WebP files show product interfaces. Names and third-party marks belong to
 their respective owners and identify the pictured software. No endorsement is implied.
 
+Works shown in the guides, reviews and app pictures
+
+The pages show only the author and license under a picture. The titles, sources,
+notices and changes are here. Works by others that we changed under a
+ShareAlike license stay under that license, including our changes.
+
+Video and pictures from films
+  "Aerial imagery of fjords and rivers in Arctic Norway" by anotherview, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm
+  https://creativecommons.org/licenses/by/3.0/
+  Changes: trimmed, color corrected and titled. Shown inside video editors.
+  Tears of Steel, (CC) Blender Foundation, mango.blender.org, CC BY 3.0
+  https://mango.blender.org/
+  https://creativecommons.org/licenses/by/3.0/
+  Changes: trimmed and color corrected. Some pictures show the film’s own subtitles.
+  "Alexander Gerst's Earth timelapses (2017 reissue)" by the European Space Agency, CC BY-SA 3.0 IGO
+  https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm
+  https://creativecommons.org/licenses/by-sa/3.0/igo/
+  Changes: trimmed, cropped to a vertical picture and titled. Shown inside video editors.
+  Sample videos by Intel IoT DevKit, CC BY 4.0
+  https://github.com/intel-iot-devkit/sample-videos
+  https://creativecommons.org/licenses/by/4.0/
+
+Sound
+  "Frost Waltz", "Reawakening" and "Ascending the Vale" by Kevin MacLeod (incompetech.com), CC BY 4.0
+  https://incompetech.com/
+  https://creativecommons.org/licenses/by/4.0/
+  Changes: cut and mixed. Shown as waveforms and in speed tests.
+  ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound
+  https://github.com/karolpiczak/ESC-50
+  https://creativecommons.org/licenses/by/3.0/
+  Changes: volume.
+  Helicopter by senorstudy and rain by cognito perceptu, through ESC-50 by Karol J. Piczak, CC BY 3.0
+  https://github.com/karoldvl/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/LICENSE
+  https://creativecommons.org/licenses/by/3.0/
+  "Farthest North" by Charles Lanman, read for LibriVox, public domain
+  https://archive.org/details/farthestnorth_2506_librivox
+
+Photographs and images
+  "Bubo bubo portrait" (eagle owl) by indygnome, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg
+  https://creativecommons.org/licenses/by/2.0/
+  Changes: cropped, resized or with the background removed, as the picture shows.
+  Omega Nebula (Messier 17) by European Space Agency, NASA, and J. Hester (Arizona State University), CC BY 4.0
+  https://esahubble.org/images/heic0305a/
+  https://creativecommons.org/licenses/by/4.0/
+  Changes: cropped, with color adjustments in the editor tests.
+  Bug Nebula (NGC 6302) by ESA/NASA & Albert Zijlstra, CC BY 4.0
+  https://esahubble.org/images/heic0407a/
+  https://esahubble.org/projects/fits_liberator/ngc6302data/
+  https://creativecommons.org/licenses/by/4.0/
+  Changes: cropped, with color adjustments in the editor tests, and used in a poster.
+  "Old Castle Panorama", made with Midjourney 4 by Chikorita, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Midjourney_-_Old_Castle_Panorama.png
+  "Little Icebear", made with Midjourney 4 by Chikorita, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Midjourney_-_Little_Icebear.png
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Changes to both: resized.
+  Visual Studio Code, main window and side-by-side editor, (c) Microsoft Corporation, CC BY 3.0 US
+  https://code.visualstudio.com/
+  https://code.visualstudio.com/docs/sourcecontrol/staging-commits
+  https://creativecommons.org/licenses/by/3.0/us/
+  Changes: some copies resized and saved as WebP.
+  "Majestic snow-capped Matterhorn peak under a clear blue sky" by Tingwei Zhang, Unsplash License, cropped
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+  "Sunrise Over Moraine Lake" by Andrew Svk, Unsplash License
+  https://unsplash.com/photos/00VPCxkLBbo
+  https://unsplash.com/license
+  "Lake and Mountain" by James Wheeler, Pexels License
+  https://www.pexels.com/photo/lake-and-mountain-417074/
+  "Landscape Photography of Snowy Mountain" by Eberhard Grossgasteiger, Pexels License
+  https://www.pexels.com/photo/landscape-photography-of-snowy-mountain-1366919/
+  https://www.pexels.com/license/
+  Yosemite Valley, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011634720/
+  No known restrictions on publication. The other photographs from this archive are listed with their pictures below.
+  Heath at sunrise by Kees, CC0
+  https://discuss.pixls.us/t/13804
+  Arctic fox by Jonatan Pie, CC0
+  https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland.jpg
+
+NASA
+  "Earth at Night", NASA
+  https://www.nasa.gov/ebooks/earth-at-night/
+  "Expanding Our View", NASA and STScI
+  https://svs.gsfc.nasa.gov/14175
+  The Blue Marble, NASA/Apollo 17 crew, and Earthrise, NASA/Bill Anders
+  https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg
+  https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg
+  Hubble Deep Field, NASA, and a Falcon 9 launch, SpaceX, CC0, both from scikit-image
+  https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/hubble_deep_field.jpg
+  https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/rocket.jpg
+  Photographs in the RustyFiles pictures, NASA. Cosmic Cliffs, NASA, ESA, CSA and STScI
+  NASA does not endorse these pages or the products in them.
+
+Drawings, models and designs
+  TOPAUN50 atomic plate by OLKB, CC BY-SA 4.0
+  https://github.com/OLKB/olkb_parts/blob/b3693b0c0fa690420ca8233ea394299650219434/atomic/tops/TOPAUN50.dxf
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: adapted in the drawing. Our version has the same license.
+  QCAD project icons, CC BY 3.0
+  https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/LICENSE.txt
+  https://creativecommons.org/licenses/by/3.0/
+  WikiHouse Microhouse by wikihouseproject, CC BY-SA 3.0
+  https://github.com/wikihouseproject/Microhouse/blob/5a57dbab774f3e8f6697a136f73d46e586fff447/Microhouse_WRENchassis_v0.5.dxf
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Changes: shown on white, with two layer colors changed.
+  Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0
+  https://www.schutawill.com/en/library/
+  https://creativecommons.org/licenses/by/4.0/
+  Stealthburner CW2.5 by Voron Design contributors, GPL v3
+  https://github.com/VoronDesign/Voron-Stealthburner/blob/1572a42e6df5d2f0ddf04a2145be4dc9c3693723/CAD/Stealthburner_CW2.5_Assembly.step
+  https://www.gnu.org/licenses/gpl-3.0.html
+  IT-Wallet UX resources by Designers Italia, CC BY 4.0
+  https://github.com/italia/design-it-wallet-ux-resources
+  https://creativecommons.org/licenses/by/4.0/
+  "Brief Guide to Creative Commons Licensing Options" by the University of Alberta Library, CC BY 4.0
+  https://zenodo.org/records/15802038
+  https://creativecommons.org/licenses/by/4.0/
+
+MIT License. The full text follows this list.
+  Airlines demo database, Copyright (c) 2025 Postgres Professional
+  https://postgrespro.com/community/demodb
+  https://github.com/postgrespro/demodb/blob/main/LICENSE
+  House with three bedrooms, Copyright (c) 2026 floorplan-suite contributors
+  https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/examples/house-3bed-pipeline/interior.dxf
+  https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/LICENSE
+  HackRPI 2024 mobile app design, Copyright (c) 2024 HackRPI
+  https://github.com/hack-rpi/Figma-Designs-2024/tree/8984a33349d133cefbdf78a42a462442acaac145
+  https://github.com/hack-rpi/Figma-Designs-2024/blob/8984a33349d133cefbdf78a42a462442acaac145/LICENSE
+  Changes: cropped. The returned file has "- Linux edition" added to its heading.
+  Neon Drive artwork, Copyright (c) 2026 ArtCraft Team and the VectorCraft contributors
+  https://github.com/storytold/vectorcraft
+  https://github.com/storytold/vectorcraft/blob/v0.25.3/LICENSE-MIT
+  Phosphor Icons, Copyright (c) 2023 Phosphor Icons
+  https://github.com/phosphor-icons/core
+  https://github.com/phosphor-icons/core/blob/main/LICENSE
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 AppFlowy 0.15.3 with our own sample page (our own picture, Dec 23, 2026).
 
 Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's first frame.
@@ -123,6 +279,10 @@ Clip on the Illustrator comparison page, recorded by us on Dec 24, 2026. The pos
 Clip on the Excalidraw app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
   /store-preview/apps/excalidraw-clip.mp4, excalidraw-clip.webp
   Excalidraw as published, without our mods, on a sample launch plan board.
+
+Clip on the Excalidraw guide, recorded by us on Dec 26, 2026. The poster is the clip's first frame.
+  /store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4, excalidraw-mermaid-clip.webp
+  Recorded in Excalidraw (MIT) web edition turning invented Mermaid text into a flowchart, moving and relabeling one node. We captured it frame by frame and sped it up.
 
 Clip on the WordCraft app page and the Word and Google Docs comparison pages, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/word/wordcraft-report-clip.mp4, wordcraft-report-clip.webp
@@ -2634,6 +2794,10 @@ Second clip of drawDB, recorded by us on Dec 25, 2026. The poster is the clip's 
 Clip of Super Productivity, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/super-productivity-clip.mp4, super-productivity-clip.webp, super-productivity-clip-640.webp, super-productivity-clip-960.webp
   Recorded in Super Productivity (MIT, https://github.com/super-productivity/super-productivity) with made-up tasks. We added the pointer and sped up the clip a little.
+
+Clip of Super Productivity, recorded by us on Dec 26, 2026. The poster is the clip's first frame.
+  /store-preview/guides/super-productivity/super-productivity-plan-a-day-clip.mp4, super-productivity-plan-a-day-clip.webp
+  Recorded in Super Productivity (MIT) web edition using three invented tasks. We captured it frame by frame and sped it up.
 
 Clip of code-server, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/code-server-clip.mp4, code-server-clip.webp, code-server-clip-640.webp, code-server-clip-960.webp

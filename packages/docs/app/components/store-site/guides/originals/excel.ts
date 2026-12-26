@@ -15,7 +15,6 @@ export const excel: OriginalGuide = {
     {
       src: "/store-preview/guides/excel/dash-excel.webp",
       alt: "Microsoft’s Project Planner template open in Microsoft Excel",
-      caption: "This is Microsoft’s own Project Planner template.",
       width: 1600,
       height: 1000,
     },
@@ -59,7 +58,7 @@ export const excel: OriginalGuide = {
           height: 1000,
         },
       ],
-      credit: ["Workbook: Microsoft’s Project Planner template"],
+      credit: ["Template: Microsoft"],
     },
     {
       kind: "images",
@@ -102,7 +101,6 @@ export const excel: OriginalGuide = {
           height: 900,
         },
       ],
-      credit: ["The sales list is made up."],
     },
   ],
 };

@@ -4,21 +4,10 @@ import type { AlternativesGuide } from "../types";
 export const sibeliusAlternatives: AlternativesGuide = {
   slug: "sibelius",
   credits: [
-    {
-      text: "MuseScore Studio picture: Score from OpenScore, free to reuse under CC0.",
-    },
-    {
-      text: "MuseScore Studio picture: The Check page turns mod flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",
-    },
-    {
-      text: "Picture: Avid",
-      href: "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
-    },
+    { text: "MuseScore Studio picture: shown with our Check page turns mod." },
+    { text: "Sibelius picture: the paid Ultimate edition." },
     {
       text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
-    },
-    {
-      text: "Sibelius picture: This is Sibelius Ultimate, the paid edition with the most features.",
     },
   ],
   lead: "Sibelius, MuseScore Studio and LilyPond all turn a full score into parts for each player. **MuseScore Studio works much like Sibelius, for free. In LilyPond you type the music as text.** Can you move your score, and will the page still turn during a rest?",
@@ -32,7 +21,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/sibelius-alternatives/sibelius-ultimate-main.webp",
         alt: "Sibelius Ultimate with a score for two guitars open, showing notes and tablature under the Notations tools",
         caption:
-          "This is Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
+          "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.",
         source:
           "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
       },
@@ -100,7 +89,6 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-main.webp",
           alt: "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio, with palettes of symbols on the left",
-          caption: "Score from OpenScore, free to reuse under CC0.",
         },
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
@@ -109,8 +97,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-page-turns.webp",
           alt: "The Check page turns mod open over the first violin part in MuseScore Studio, listing turns with too little rest",
-          caption:
-            "The Check page turns mod flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",
+          caption: "Shown with our Check page turns mod.",
         },
       ],
       review: {
@@ -174,15 +161,10 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius/score-frescobaldi.webp",
           alt: "A Bach chorale typed as text on the left in Frescobaldi, with the finished one-page score on the right",
-          caption: "The music is Bach’s “Aus meines Herzens Grunde”.",
         },
         {
           src: "/store-preview/guides/sibelius/prelude-frescobaldi.webp",
           alt: "Chopin’s Prelude in C minor as LilyPond text on the left in Frescobaldi, with the finished one-page piano score on the right",
-          credit: {
-            text: "Notes: Magnus Lewis-Smith, Mutopia Project, CC0",
-            href: "https://github.com/MutopiaProject/MutopiaProject",
-          },
         },
       ],
       review: {

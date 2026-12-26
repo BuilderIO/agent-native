@@ -164,6 +164,11 @@
     "note": "Free open-source page layout editor under the MIT or Apache 2.0 license.",
     "url": "https://github.com/storytold/designcraft"
   },
+  "draw.io": {
+    "label": "Free",
+    "note": "The desktop app and the editor source are free to use. Its makers sell a paid version to organizations that run draw.io as their own production service.",
+    "url": "https://github.com/jgraph/drawio"
+  },
   "Dropbox": {
     "label": "Free tier",
     "note": "Dropbox Basic includes 2 GB of storage for free.",

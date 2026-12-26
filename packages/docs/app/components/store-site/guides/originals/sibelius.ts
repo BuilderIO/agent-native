@@ -13,7 +13,7 @@ export const sibelius: OriginalGuide = {
       src: "/store-preview/guides/sibelius-alternatives/sibelius-ultimate-main.webp",
       alt: "Sibelius Ultimate with a score for two guitars open, showing notes and tablature under the Notations tools",
       caption:
-        "This is Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
+        "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.",
       source:
         "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
     },
@@ -36,14 +36,6 @@ export const sibelius: OriginalGuide = {
           src: "/store-preview/guides/musescore/overlap-musescore.webp",
           alt: "Overlapping sempre and pp markings in MuseScore Studio",
         },
-      ],
-      credit: [
-        "Beethoven, Grosse Fuge, Op. 133, from ",
-        {
-          text: "OpenScore String Quartets",
-          href: "https://musescore.com/user/37221589/scores/10502527",
-        },
-        ", CC0.",
       ],
     },
   ],

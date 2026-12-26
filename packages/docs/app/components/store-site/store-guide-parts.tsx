@@ -18,7 +18,7 @@ import { Grade, GradedHeading } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Highlights } from "./store-highlights";
 import { StoreActions } from "./store-open";
-import { creditText } from "./store-picture-credit";
+import { CreditLine, creditText, FullCredits } from "./store-picture-credit";
 import { Price } from "./store-price";
 import { featuresText, weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
@@ -461,37 +461,20 @@ export function FileCompatibility({
   );
 }
 
-export function CreditLine({ text, href, license }: Credit) {
+export function Credits({ items = [] }: { items?: Credit[] | undefined }) {
   const t = useT();
-  return (
-    <>
-      <bdi>{href ? <a href={href}>{text}</a> : text}</bdi>
-      {license && (
-        <>
-          {" · "}
-          {/^(https:\/)?\//.test(license) ? (
-            <a href={license}>{t("nav.license")}</a>
-          ) : (
-            license
-          )}
-        </>
-      )}
-    </>
-  );
-}
-
-export function Credits({ items }: { items: Credit[] }) {
-  const t = useT();
+  if (!items.length) return <FullCredits />;
   return (
     <section id="credits" className={"grid gap-4 " + section}>
       <h2 className={heading}>{t("nav.credits")}</h2>
       <ul className={"m-0 list-none space-y-1.5 p-0 " + creditText}>
         {items.map((item) => (
           <li key={item.text}>
-            <CreditLine {...item} />
+            <CreditLine credits={[item]} />
           </li>
         ))}
       </ul>
+      <FullCredits />
     </section>
   );
 }

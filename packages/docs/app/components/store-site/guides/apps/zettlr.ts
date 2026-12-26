@@ -205,14 +205,6 @@ export const zettlr: AppGuide = {
       ],
       credit: [
         {
-          text: "Red Fuji by Katsushika Hokusai, The Metropolitan Museum of Art",
-          href: "https://www.metmuseum.org/art/collection/search/36490",
-        },
-        {
-          text: "Storm below Mount Fuji by Katsushika Hokusai, The Metropolitan Museum of Art",
-          href: "https://www.metmuseum.org/art/collection/search/36492",
-        },
-        {
           text: "Setting up LaTeX",
           href: "https://docs.zettlr.com/en/getting-started/installing-latex.html",
         },
@@ -233,15 +225,6 @@ export const zettlr: AppGuide = {
     [
       "We didn’t connect Zotero itself. We didn’t find the map of links that Zettlr’s guide describes. We have no results of our own for PDFs, web pages, Word files or slides saved from Zettlr. What we say about those comes from its guides and its code. Spelling suggestions worked, but we saw none for two sentences with wrong grammar. On a Mac we opened an exhibition plan in the free trial of Typora 1.14.18.",
     ],
-  ],
-  credits: [
-    {
-      text: "The chapters about the coast are made up. The exhibition is a sample. The prints are real works by Katsushika Hokusai.",
-    },
-    {
-      text: "Prints: The Met’s Open Access collection",
-      href: "https://www.metmuseum.org/art/collection/search/45434",
-    },
   ],
   questions: [
     [

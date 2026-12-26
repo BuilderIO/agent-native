@@ -5,7 +5,7 @@ export const finderAlternatives: AlternativesGuide = {
   slug: "finder",
   credits: [
     {
-      text: "RustyFiles pictures: Photos by NASA.",
+      text: "RustyFiles photos: NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI",
     },
   ],
   lead: "When you’re sorting photos in Finder, you can switch tabs or line up two windows to see what’s already in the other folder. **RustyFiles and muCommander both put two folders in one window.** Which one fits your work?",
@@ -22,9 +22,6 @@ export const finderAlternatives: AlternativesGuide = {
         alt: "Finder in list view with Sample1 and Sample1 copy in the Run1 folder",
         width: 1620,
         height: 800,
-        credit: {
-          text: "Our screenshot of Finder 26.4 on a Mac.",
-        },
       },
     ],
     review: {
@@ -97,7 +94,6 @@ export const finderAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/finder/rustyfiles-dual.webp",
           alt: "RustyFiles, a folder of photographs beside the whole project",
-          caption: "Photos by NASA.",
         },
         {
           src: "/store-preview/guides/finder/rustyfiles-zip.webp",
@@ -114,7 +110,6 @@ export const finderAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/finder/rustyfiles-gallery.webp",
           alt: "RustyFiles showing NASA photos as thumbnails",
-          caption: "Photos by NASA.",
         },
       ],
       review: {

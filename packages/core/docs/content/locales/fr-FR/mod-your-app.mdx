@@ -1,140 +1,70 @@
 ---
-title: "Personnaliser sa propre application avec des mods"
-description: "Enregistrez une modification du code de votre application sous forme de mod. Appliquez-la à une autre copie, annulez-la ou réappliquez-la après une mise à jour."
+title: "Créer un mod pour votre propre application"
+description: "Enregistrez une modification apportée à votre propre application sous forme de mod. Ajoutez-le à une autre copie, annulez-le ou réajoutez-le après une mise à jour."
 ---
 
-# Personnaliser sa propre application avec des mods {#mod-your-own-app}
+# Créer un mod pour votre propre application
 
-Un mod regroupe dans un petit paquet une modification du code d’une application. Vous pouvez l’ajouter à une autre copie de l’application, le retirer ou l’empiler avec d’autres mods. Cela fonctionne pour les applications que vous créez avec Agent-Native, même si elles ne figurent pas dans Apps et mods.
+Un mod est une modification d’une application, enregistrée séparément. Vous pouvez l’ajouter à une autre copie de l’application ou le retirer. Cela fonctionne pour les applications que vous créez avec Agent-Native, même si elles ne figurent pas dans Apps & Mods.
 
-<Callout tone="info">
-  **Vous cherchez les extensions** ? Elles sont obsolètes. Évitez de les
-  utiliser pour de nouveaux projets. Celles que vous avez déjà continuent de
-  fonctionner. Elles s’exécutent dans un cadre isolé et vous pouvez les partager
-  au sein de votre organisation, mais pas publiquement. Si vous disposez du code
-  de l’application, modifiez-le directement et enregistrez vos changements sous
-  forme de mods.
-</Callout>
+## Ce qu’il vous faut {#requirements}
 
-## Prérequis {#requirements}
+- Le code de votre application sur votre ordinateur, enregistré dans Git et connecté à son dépôt GitHub.
+- Un agent de code, tel que Claude Code ou Codex.
+- Node.js 22.18 ou une version ultérieure.
 
-- **Une copie du code de l’application** dans un dépôt Git sur votre ordinateur. Les personnes qui ajoutent votre mod ont aussi besoin d’une copie.
-- **L’adresse GitHub de l’application** configurée comme `origin` avant d’enregistrer le mod. Chaque copie à laquelle vous ajoutez le mod doit avoir cette même adresse comme `origin` ou `upstream`.
-- **Node.js 22.18 ou version ultérieure**. Utilisez la [commande `an-mod`](/docs/mod-cli/) à chaque étape ou demandez à votre agent de programmation de le faire pour vous.
-
-<Callout tone="info">
-  Vous ne pouvez pas encore ajouter de mods à une application hébergée depuis
-  l’application elle-même. Agent-Native Desktop ne peut pas non plus installer
-  de mods pour les applications hors d’Apps et mods. Utilisez donc la ligne de
-  commande pour votre propre application.
-</Callout>
-
-Dans les exemples, vous ajouterez un compteur de mots à `my-app`, une application créée à partir du [modèle Chat](/docs/template-chat).
-
-## 1. Modifier l’application {#make}
-
-Commencez par créer un commit pour votre travail en cours et vérifiez l’adresse GitHub de l’application.
+[Installez les compétences de mods](/docs/skills/) une seule fois. Dans le dossier de votre application, exécutez :
 
 ```bash
-git remote get-url origin
+npx an-mod@latest skills install
 ```
 
-Si elle n’est pas encore configurée, ajoutez-la avec `git remote add origin https://github.com/YOUR-NAME/my-app.git`.
+Vous ne pouvez pas créer de mod pour une application hébergée depuis celle-ci, et l’application de bureau ne peut pas installer de mods pour des applications extérieures à Apps & Mods.
 
-Demandez ensuite une seule modification à votre agent de programmation :
+## Apporter une modification {#make}
 
-> Crée une action `count-words` dans `actions/count-words.ts`. Ajoute un champ de texte et un bouton « Compter les mots » à la page d’accueil et affiche le résultat de l’action sur cette page.
+Commencez par une copie propre afin que des modifications sans rapport ne se retrouvent pas dans votre mod. Demandez une modification à votre agent de code :
 
-Testez la modification dans l’application en cours d’exécution, sans créer de commit.
+> Ajoute une zone de texte et un bouton Count words à ma page d’accueil. Affiche le nombre de mots sous le bouton. Ne le valide pas encore.
 
-Les nouvelles applications incluent un fichier `AGENTS.md` et des compétences qui expliquent leur structure aux agents de programmation. Quand une fonctionnalité prend la forme d’une [action](/docs/actions-overview), un seul mod peut ajouter à la fois le bouton et l’outil de l’agent.
+Essayez-la dans votre application.
 
-## 2. Enregistrer la modification sous forme de mod {#save}
+## L’enregistrer sous forme de mod {#save}
 
-Exécutez ces commandes dans le dossier de l’application. Git n’inclut les nouveaux fichiers dans le diff qu’une fois qu’ils figurent dans l’index. Ajoutez-y donc d’abord votre fichier.
+> Utilise an-mod pour enregistrer cette modification sous forme de mod appelé count-words.
 
-```bash
-git add actions/count-words.ts
-git diff HEAD --stat
-npx an-mod@latest init count-words --base HEAD
-```
+## L’ajouter à une autre copie {#add}
 
-Vérifiez que la liste contient tous les fichiers modifiés. Le mod se trouve maintenant dans `.agent-native/mods/count-words/`. Dans son fichier `mod.json`, renseignez `title`, `summary`, `description`, `author` et `metadata.intent` comme indiqué dans [Créer et publier des mods](/docs/mod-cli-publish/#package). Validez ensuite le mod.
+> Crée une nouvelle copie de ce même projet GitHub dans un dossier séparé, applique le mod local count-words à cet endroit et ouvre-le pour moi.
 
-```bash
-npx an-mod@latest validate .agent-native/mods/count-words
-```
+Pour utiliser une copie que vous avez déjà, indiquez son dossier à la place. Le résultat va sur une nouvelle branche, de sorte que le code principal de la copie reste inchangé.
 
-## 3. Ajouter le mod à une copie intacte {#add}
+## L’annuler {#undo}
 
-Clonez l’application dans un deuxième dossier. Si vous la clonez depuis un dossier de votre ordinateur, configurez à nouveau l’adresse GitHub de l’étape 1.
+> Utilise an-mod pour retirer count-words de cette copie et conserver mes autres mods.
 
-```bash
-cd ..
-git clone my-app my-app-copy
-git -C my-app-copy remote set-url origin https://github.com/YOUR-NAME/my-app.git
-npx an-mod@latest add ./my-app/.agent-native/mods/count-words --repo ./my-app-copy
-```
+Pour annuler la dernière étape à la place, demandez à votre agent de revenir en arrière.
 
-`add` place le résultat sur une branche locale distincte, laisse les fichiers de `my-app-copy` intacts et affiche le nom de la branche. Pour exécuter l’application avec le mod, ouvrez cette branche dans un dossier séparé. Remplacez `BRANCH` par le nom indiqué.
+## Mettre l’application à jour {#update}
 
-```bash
-git -C my-app-copy worktree add --detach ../my-app-with-mods BRANCH
-```
+Les mods ne suivent pas automatiquement une nouvelle version de votre application.
 
-Installez les paquets dans `my-app-with-mods` et démarrez-y l’application comme d’habitude. Pour la suite, ouvrez un autre terminal dans le dossier qui contient `my-app` et `my-app-copy`.
+> Mets à jour ma copie de l’application vers la nouvelle version, puis réajoute mes mods.
 
-Pour partager le mod, transmettez son dossier à une autre personne. Elle exécutera la même commande `add` avec sa propre copie du code de l’application.
+### Quand le mod ne correspond plus {#conflicts}
 
-## 4. Annuler la modification {#undo}
+Si la nouvelle version a modifié le même code, demandez à votre agent de réparer le mod. Essayez la nouvelle fonctionnalité et la vôtre avant de conserver le résultat.
 
-`remove` retire un mod et conserve les autres. Le dossier où l’application s’exécute ne se met pas à jour automatiquement. Passez au nouveau résultat dans ce dossier et vérifiez que le compteur de mots a disparu. `BRANCH` est le même nom qu’à l’étape 3.
+## Exécuter les commandes vous-même {#commands}
 
-```bash
-npx an-mod@latest remove count-words --repo ./my-app-copy
-git -C my-app-with-mods switch --detach BRANCH
-```
+Indexez les nouveaux fichiers avec `git add` avant `init`, sinon le mod les omettra. Chaque guide présente les étapes complètes :
 
-`rollback` annule toute la dernière étape. Si vous l’exécutez juste après `remove`, le mod est rétabli.
+- [Créer et publier des mods](/docs/mod-cli-publish/) : enregistrer et vérifier un mod.
+- [Trouver et empiler des mods](/docs/mod-cli-stack/) : ajouter, retirer, annuler et réparer.
+- [Référence de la CLI de mods](/docs/mod-cli-reference/) : toutes les commandes.
 
-```bash
-npx an-mod@latest rollback --repo ./my-app-copy
-git -C my-app-with-mods switch --detach BRANCH
-```
+## Extensions
 
-## 5. Mettre à jour l’application {#update}
+Les extensions sont obsolètes. Celles que vous possédez continuent de fonctionner, et vous pouvez les partager au sein de votre organisation, mais pas publiquement. Apportez les nouvelles modifications sous forme de mods.
 
-Les mods ne passent pas automatiquement à la nouvelle version. Partez de cette version et ajoutez-les à nouveau.
-
-- **Pour une nouvelle copie**, clonez la nouvelle version et exécutez `add` comme à l’étape 3.
-- **Dans une copie qui contient déjà des mods**, récupérez la nouvelle version avec un pull. `npx an-mod@latest status --repo ./my-app-copy` se termine alors avec le code de sortie `3`, car l’application a changé depuis l’ajout des mods. Créez une branche dans cette copie et ajoutez à nouveau chaque mod.
-
-```bash
-git -C my-app-copy switch -c updated
-npx an-mod@latest add ./my-app/.agent-native/mods/count-words --repo ./my-app-copy
-```
-
-Si la commande réussit, `add` affiche le nom d’une nouvelle branche. Ouvrez-la dans votre dossier de test, installez les paquets qui ont changé, redémarrez l’application et testez-la.
-
-```bash
-git -C my-app-with-mods switch --detach NEW-BRANCH
-```
-
-### Si le mod ne s’applique plus {#conflicts}
-
-Si la mise à jour a modifié les mêmes lignes que le mod, `add` s’arrête avec le code de sortie `4` et crée un dossier de réparation. Le message indique le dossier et l’identifiant de l’opération.
-
-1. Ouvrez les fichiers indiqués dans le dossier de réparation. Conservez les deux modifications et supprimez les marqueurs de conflit. Vous pouvez confier cette tâche à votre agent de programmation.
-2. Exécutez les deux commandes ci-dessous. Remplacez `OPERATION` par l’identifiant. Attendez de voir `verified` avant de créer le commit.
-3. Comme précédemment, ouvrez dans votre dossier de test la branche indiquée par `--commit` et essayez les deux fonctionnalités.
-
-```bash
-npx an-mod@latest resolve OPERATION --repo ./my-app-copy --verify
-npx an-mod@latest resolve OPERATION --repo ./my-app-copy --commit
-```
-
-## Étapes suivantes {#next-steps}
-
-- [Trouver et empiler des mods](/docs/mod-cli-stack/) détaille les plans, les piles et les réparations.
-- La [référence de Mod CLI](/docs/mod-cli-reference/) répertorie toutes les commandes et tous les codes de sortie.
-- [Personnaliser une application avec des mods](/docs/mods/) concerne les applications d’Apps et mods.
+Pour modifier une application depuis Apps & Mods, consultez [Personnaliser une application avec des mods](/docs/mods/).

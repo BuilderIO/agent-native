@@ -22,7 +22,7 @@ export const solidworks: OriginalGuide = {
     {
       src: "/store-preview/guides/solidworks/wiring-solidworks.webp",
       alt: "Cables routed through a see-through electronics enclosure in SOLIDWORKS",
-      caption: "This needs the Premium plan, $4,716 a year.",
+      caption: "Needs the Premium plan.",
       source:
         "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
       width: 800,
@@ -54,7 +54,6 @@ export const solidworks: OriginalGuide = {
           alt: "Close view of the helical thread inside the bore in FreeCAD",
         },
       ],
-      credit: ["Our own carrier part, modeled in FreeCAD."],
     },
     {
       kind: "images",
@@ -73,13 +72,6 @@ export const solidworks: OriginalGuide = {
           alt: "A blue crescent beside the central hole highlights shared material in FreeCAD",
         },
       ],
-      credit: [
-        "Our own parts, modeled in FreeCAD. ",
-        {
-          text: "A3 template by Benjamin May, CC0",
-          href: "https://github.com/FreeCAD/FreeCAD/blob/26.3/src/Mod/TechDraw/Templates/ISO/A3_Landscape_ISO5457_minimal.svg",
-        },
-      ],
     },
     {
       kind: "images",
@@ -94,7 +86,6 @@ export const solidworks: OriginalGuide = {
           alt: "FreeCAD’s simulation with the tool lifted above the pocket and narrow strips at the corners",
         },
       ],
-      credit: ["Our own carrier part, simulated in FreeCAD."],
     },
   ],
 };
