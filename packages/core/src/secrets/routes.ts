@@ -304,8 +304,14 @@ export function createListSecretsHandler() {
           try {
             const has = await hasOAuthSecretForEvent(event, secret);
             base.status = has ? "set" : "unset";
-          } catch {
-            base.status = "unset";
+          } catch (error) {
+            if (error instanceof ForbiddenError) throw error;
+            console.warn("[secrets] could not read an OAuth connection", {
+              key: secret.key,
+              error: error instanceof Error ? error.message : String(error),
+            });
+            base.status = "unknown";
+            base.error = "Could not read the credential store";
           }
         }
         payload.push(base);
@@ -632,9 +638,12 @@ export function createTestSecretHandler() {
       return { error: `Secret "${key}" is not registered` };
     }
     if (secret.kind === "oauth") {
-      const has = await hasOAuthSecretForEvent(event, secret).catch(
-        () => false,
-      );
+      let has: boolean;
+      try {
+        has = await hasOAuthSecretForEvent(event, secret);
+      } catch (error) {
+        throw sessionResolutionFailure(error);
+      }
       return { ok: has };
     }
 

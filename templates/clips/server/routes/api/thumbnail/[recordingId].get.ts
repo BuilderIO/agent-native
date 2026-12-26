@@ -481,10 +481,9 @@ export default defineEventHandler(async (event: H3Event) => {
     return refused.body;
   }
 
-  const session = await getSession(event).catch(() => null);
-  const orgCtx = await getOrgContext(event).catch(() => null);
-  // A Content grant names the reader in place of the browser's own session.
   const granted = contentGrant.status === "granted";
+  const session = granted ? null : await getSession(event);
+  const orgCtx = granted ? null : await getOrgContext(event);
   const orgId = granted
     ? contentGrant.orgId
     : (orgCtx?.orgId ?? session?.orgId);

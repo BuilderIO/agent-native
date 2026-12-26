@@ -398,7 +398,7 @@ async function handleFigUploadChunk(
 }
 
 export const importDesignFile = defineEventHandler(async (event) => {
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   if (!session?.email) {
     setResponseStatus(event, 401);
     return { error: "Unauthorized" };

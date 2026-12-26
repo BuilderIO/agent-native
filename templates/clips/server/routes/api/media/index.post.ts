@@ -35,7 +35,7 @@ function randId(): string {
 }
 
 export default defineEventHandler(async (event: H3Event) => {
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   if (!session?.email) {
     setResponseStatus(event, 401);
     return { error: "Unauthorized" };
