@@ -1,10 +1,10 @@
-import { gimpTrial } from "../components/store-site/guides/gimp-performance";
 import excelUniver from "../../scripts/store-evidence/fieldwork/office/excel-univer.json";
 import powerpointOpenSlide from "../../scripts/store-evidence/fieldwork/office/powerpoint-open-slide.json";
 import sharedOffice from "../../scripts/store-evidence/fieldwork/office/shared.json";
 import wordCraft from "../../scripts/store-evidence/fieldwork/office/wordcraft.json";
 import { guideData } from "../components/store-site/guides/comparisons";
 import type { GuideFeedback } from "../components/store-site/guides/comparisons/types";
+import { gimpTrial } from "../components/store-site/guides/gimp-performance";
 import {
   communitySample,
   currentReports,
