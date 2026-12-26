@@ -4,57 +4,17 @@
       "h": "d0f478912613",
       "t": "Agent-Native Mail im Test 2027: Kann es den Gmail-Posteingang ersetzen?"
     },
-    "rev:mail:desc": {
-      "h": "e387b69b7230",
-      "t": "Agent-Native Mail ist ein übersichtlicherer Posteingang für dein bestehendes Gmail-Konto. Du kannst mit der Tastatur durch Unterhaltungen navigieren. Erfahre, was es kann und was nicht, im Vergleich zu Gmail."
-    },
     "rev:mail:edition": {
-      "h": "e02841abb056",
-      "t": "Bewertet im Dezember 2026 · Alpha · Webversion"
-    },
-    "rev:mail:v.intro": {
-      "h": "29c3f906b3ba",
-      "t": "**Probiere Agent-Native Mail aus, wenn du eine übersichtlichere Ansicht für ein Gmail-Konto möchtest.** Deine Adresse kannst du behalten, aber wenn du eine weitere App verbindest, erhält sie Zugriff auf deine E-Mails.\n\nWir entwickeln Agent-Native Mail.\n\nDieser Test bezieht sich auf die neuere Web-App, die von der älteren Open-Source-Version getrennt ist. Er basiert auf unserem Eintrag und veröffentlichten Beispielen."
-    },
-    "rev:mail:v.good[0]": {
-      "h": "b9e5fbe29f28",
-      "t": "**Du kannst deine Adresse behalten.** Auf unserer Mail-Seite steht, dass du dein bestehendes Gmail-Konto verwenden kannst."
-    },
-    "rev:mail:v.good[1]": {
-      "h": "70738c709809",
-      "t": "**Du kannst mit der Tastatur arbeiten.** Laut unserem Eintrag kannst du mit der Tastatur durch Unterhaltungen navigieren und den Gesprächsverlauf beim Antworten sehen."
-    },
-    "rev:mail:v.bad[0]": {
-      "h": "9ef6f9cfcc00",
-      "t": "**Möglicherweise ersetzt es nicht die Gmail-App auf deinem Smartphone.** Wir konnten keine Smartphone-App, Offline-E-Mails oder mehrere Konten in einer Liste bestätigen."
-    },
-    "rev:mail:v.bad[1]": {
-      "h": "3002039e8972",
-      "t": "**Wenn du die Verbindung trennst, werden gespeicherte Daten nicht gelöscht.** Wenn du den Zugriff in deinem Google-Konto entfernst, kann die App deine E-Mails nicht mehr lesen."
-    },
-    "rev:mail:v.bad[2]": {
-      "h": "a3daeebce549",
-      "t": "**Gespeicherte E-Mails bleiben erhalten, bis du darum bittest.** Laut Datenschutzerklärung musst du die Löschung bereits gespeicherter Daten anfordern."
+      "h": "72f2560678de",
+      "t": "Geprüft im Dezember 2026"
     },
     "rev:mail:choice": {
       "h": "fca984d77133",
       "t": "Ein kostenloser Posteingang in der frühen Entwicklungsphase für dein bestehendes Gmail-Konto"
     },
     "rev:mail:reason": {
-      "h": "db4436b41b34",
-      "t": "**Es funktioniert mit deinem bestehenden Gmail-Konto. Du kannst Gmail also parallel weiterverwenden.** Ein Konto, eine übersichtlichere Liste und Unterhaltungen, durch die du mit der Tastatur navigieren kannst."
-    },
-    "rev:mail:win.alt": {
-      "h": "474389cc801d",
-      "t": "Agent-Native Mail mit dem Priority Inbox-Mod, mit den Tabs All, Important, Other und Studio über erfundenen Nachrichten, die in High, Medium und Low sortiert sind"
-    },
-    "rev:mail:slides[0].alt": {
-      "h": "c81159ba8829",
-      "t": "Eine Antwort in Agent-Native Mail mit einer Liste, die zeigt, dass eine von drei Fragen noch unbeantwortet ist"
-    },
-    "rev:mail:slides[0].caption": {
-      "h": "2c4be0a54110",
-      "t": "Zu sehen mit unserem Unanswered questions-Mod."
+      "h": "a6de646c2b64",
+      "t": "Agent-Native Mail ist ein kostenloser, noch früher Posteingang für dein bestehendes Gmail-Konto. Die App ist für alle gedacht, denen die Gmail-Seite zu voll ist und die Unterhaltungen gern per Tastatur durchgehen. Lass Gmail daneben geöffnet: Wir haben eine Handy-App, Offline-E-Mails oder mehrere Konten in einer gemeinsamen Liste noch nicht bestätigt. Außerdem ist es unsere eigene App."
     },
     "rev:mail:headline": {
       "h": "aaec1702d1d7",
@@ -81,12 +41,52 @@
       "t": "**Gmail bietet Filter, einen Lesebereich, eigene Smartphone-Apps und Offline-E-Mails in Chrome.** Einige dieser Funktionen musst du aktivieren. Außerdem fasst Gmail lange Unterhaltungen in manchen Sprachen kostenlos zusammen.\n\nEin Fragezeichen bei Agent-Native Mail bedeutet, dass wir die Funktion nicht bestätigt haben. Die Angaben zu Gmail stammen aus den Google-Hilfeseiten."
     },
     "rev:mail:takeaway": {
-      "h": "ce88737ee5b3",
-      "t": "**Probiere Agent-Native Mail aus, wenn du ein Gmail-Konto hast, dir die Gmail-Seite zu voll ist und du gern neue Tools testest.** Fang, wenn möglich, mit einem Gmail-Konto an, das du nicht regelmäßig nutzt, und lass Gmail daneben geöffnet, während du dich entscheidest.\n\n**Bleib bei Gmail, wenn du mehrere Konten auf dem Smartphone zusammen nutzen musst, Offline-E-Mails oder eine Smartphone-App brauchst.** Wir konnten hier keine dieser Funktionen bestätigen. Bleib auch bei Gmail, wenn du E-Mails hast, auf die ein anderes Unternehmen keinen Zugriff haben soll.\n\nWenn dich KI in Gmail stört, probiere zuerst, sie in den Gmail-Einstellungen auszuschalten."
+      "h": "9164607ee1f8",
+      "t": "**Probiere Agent-Native Mail aus, wenn du ein Gmail-Konto hast, dir die Gmail-Seite zu voll ist und du gern neue Tools testest.** Fang, falls möglich, mit einem zusätzlichen Gmail-Konto an und lass Gmail daneben geöffnet, solange du dich entscheidest.\n\n**Bleib bei Gmail, wenn du mehrere Konten gemeinsam auf dem Handy, Offline-E-Mails oder eine Handy-App brauchst.** Wir haben nichts davon hier bestätigt. Bleib auch bei Gmail, wenn du E-Mails hast, auf die kein anderes Unternehmen zugreifen soll.\n\nFalls dich die KI in Gmail stört, versuche zuerst, sie in den Gmail-Einstellungen auszuschalten."
     },
     "rev:mail:feedback": {
-      "h": "e1094845505b",
-      "t": "Builder.io entwickelt Agent-Native Mail und betreibt diese Website. Zu viele Funktionen in der Tabelle sind noch unbekannt, deshalb bewerten wir die Funktionen noch nicht.\n\nDie Bilder zeigen, wie die Mods Split Reading Pane und Priority Inbox den Posteingang verändern. Wir haben diese Mods nicht ausprobiert. Unsere eigenen Apps bewerten wir nach denselben Regeln wie die anderen. Die Funktionsbeschreibungen zu Gmail stammen aus den Google-Hilfeseiten. Der Ausschnitt des Mods Unanswered questions stammt aus unserem eigenen Bild und zeigt erfundene E-Mails."
+      "h": "708754e8693e",
+      "t": "Builder.io entwickelt Agent-Native Mail und betreibt diese Website. Für zu viele Funktionen in der Tabelle fehlen noch Angaben, deshalb bewerten wir sie noch nicht.\n\nDie Bilder zeigen, wie die Mods Split Reading Pane und Priority Inbox den Posteingang verändern. Wir haben diese Mods nicht ausprobiert. Unsere eigenen Apps bewerten wir nach denselben Regeln wie die anderen. Die Funktionsbeschreibungen von Gmail stammen aus den Google-Hilfeseiten. Der Ausschnitt des Mods Unanswered questions ist aus unserem eigenen Bild zugeschnitten und zeigt erfundene E-Mails."
+    },
+    "rev:mail:desc": {
+      "h": "e387b69b7230",
+      "t": "Agent-Native Mail ist ein übersichtlicherer Posteingang für dein bestehendes Gmail-Konto. Du kannst mit der Tastatur durch Unterhaltungen navigieren. Erfahre, was es kann und was nicht, im Vergleich zu Gmail."
+    },
+    "rev:mail:v.intro": {
+      "h": "d4a91b5999cb",
+      "t": "**Probiere Agent-Native Mail aus, wenn du eine übersichtlichere Ansicht für ein Gmail-Konto möchtest.** Du kannst deine Adresse behalten, aber wenn du eine andere App verbindest, gibst du ihr Zugriff auf deine E-Mails.\n\nWir entwickeln Agent-Native Mail.\n\nDiese Bewertung behandelt die neuere Web-App, die von der älteren Open-Source-Version getrennt ist."
+    },
+    "rev:mail:v.good[0]": {
+      "h": "b9e5fbe29f28",
+      "t": "**Du kannst deine Adresse behalten.** Auf unserer Mail-Seite steht, dass du dein bestehendes Gmail-Konto verwenden kannst."
+    },
+    "rev:mail:v.good[1]": {
+      "h": "70738c709809",
+      "t": "**Du kannst mit der Tastatur arbeiten.** Laut unserem Eintrag kannst du mit der Tastatur durch Unterhaltungen navigieren und den Gesprächsverlauf beim Antworten sehen."
+    },
+    "rev:mail:v.bad[0]": {
+      "h": "9ef6f9cfcc00",
+      "t": "**Möglicherweise ersetzt es nicht die Gmail-App auf deinem Smartphone.** Wir konnten keine Smartphone-App, Offline-E-Mails oder mehrere Konten in einer Liste bestätigen."
+    },
+    "rev:mail:v.bad[1]": {
+      "h": "3002039e8972",
+      "t": "**Wenn du die Verbindung trennst, werden gespeicherte Daten nicht gelöscht.** Wenn du den Zugriff in deinem Google-Konto entfernst, kann die App deine E-Mails nicht mehr lesen."
+    },
+    "rev:mail:v.bad[2]": {
+      "h": "a3daeebce549",
+      "t": "**Gespeicherte E-Mails bleiben erhalten, bis du darum bittest.** Laut Datenschutzerklärung musst du die Löschung bereits gespeicherter Daten anfordern."
+    },
+    "rev:mail:win.alt": {
+      "h": "474389cc801d",
+      "t": "Agent-Native Mail mit dem Priority Inbox-Mod, mit den Tabs All, Important, Other und Studio über erfundenen Nachrichten, die in High, Medium und Low sortiert sind"
+    },
+    "rev:mail:slides[0].alt": {
+      "h": "c81159ba8829",
+      "t": "Eine Antwort in Agent-Native Mail mit einer Liste, die zeigt, dass eine von drei Fragen noch unbeantwortet ist"
+    },
+    "rev:mail:slides[0].caption": {
+      "h": "2c4be0a54110",
+      "t": "Zu sehen mit unserem Unanswered questions-Mod."
     },
     "rev:mail:method[0][0]": {
       "h": "758d614867c4",
@@ -149,8 +149,8 @@
       "t": "Nur Gmail"
     },
     "rev:mail:compat.table.row[1].c[1]": {
-      "h": "2ac1200125bc",
-      "t": "Die am 23. Dezember 2026 verfügbare Version verbindet sich nur mit Gmail, nicht mit Outlook, iCloud oder Yahoo."
+      "h": "8b7584a6d9bd",
+      "t": "Verbindet sich nur mit Gmail, nicht mit Outlook, iCloud oder Yahoo."
     },
     "rev:mail:compat.table.row[2].c[0]": {
       "h": "bc1c29a467ae",
@@ -189,8 +189,8 @@
       "t": "Kann ich E-Mails neben der Liste lesen?"
     },
     "rev:mail:story:reading-pane.body": {
-      "h": "99b3a3fbd9da",
-      "t": "**Ja, und Gmail kann das bereits.** Aktiviere den Lesebereich in den Posteingangseinstellungen von Gmail, wenn dir das genügt.\n\nIn unserem veröffentlichten Beispiel lässt der optionale Mod Split Reading Pane den Posteingang von Agent-Native Mail links geöffnet und zeigt rechts eine Unterhaltung an. Absender und Betreff belegen zwei kurze Zeilen in der Liste.\n\nWir haben den Mod nicht ausprobiert."
+      "h": "b4a4c3eda658",
+      "t": "**Ja, Gmail kann das bereits.** Aktiviere den Lesebereich in den Posteingangseinstellungen von Gmail, wenn dir das genügt.\n\nIn unserem veröffentlichten Beispiel zeigt der optionale Mod Split Reading Pane den Posteingang von Agent-Native Mail links und eine Unterhaltung rechts. Absender und Betreff stehen in der Liste auf zwei kurzen Zeilen.\n\nWir haben den Mod nicht ausprobiert."
     },
     "rev:mail:story:reading-pane.img[0].alt": {
       "h": "9d304311e419",
@@ -201,8 +201,8 @@
       "t": "Funktionieren meine Gmail-Filter weiterhin?"
     },
     "rev:mail:qa[0][1]": {
-      "h": "2c37316c1dfb",
-      "t": "**Das sollte funktionieren.** Die Filter werden in Gmail eingerichtet, und Google verwendet sie zum Sortieren neuer E-Mails. Laut unserer Datenschutzerklärung kann unsere Mail-App Gmail-Einstellungen ändern, darunter auch Filter.\n\nWir haben Filter mit der App nicht getestet. Sieh dir deine Filter deshalb nach dem Verbinden an."
+      "h": "c777777b1d37",
+      "t": "**Das sollte funktionieren.** Die Filter werden in Gmail eingerichtet und von Google zum Sortieren neuer E-Mails verwendet. Laut unserer Datenschutzrichtlinie kann unsere Mail-App Gmail-Einstellungen ändern, einschließlich der Filter.\n\nWir haben Filter damit nicht getestet. Sieh sie dir nach dem Verbinden also noch einmal an."
     },
     "rev:mail:qa[0][2]": {
       "h": "8ef1387ccb17",
@@ -213,8 +213,8 @@
       "t": "Was kann Agent-Native Mail lesen und speichern?"
     },
     "rev:mail:qa[1][1]": {
-      "h": "59fd95e2db03",
-      "t": "**Laut unserer Datenschutzerklärung kann unsere Mail-App deine Nachrichten und Anhänge lesen, von dir verfasste E-Mails senden und Labels sowie Gmail-Einstellungen wie Filter ändern.** Es wird nicht angegeben, auf welche Version sich das bezieht. Laut Datenschutzerklärung werden diese Informationen weder verkauft noch für Werbung oder zum Trainieren allgemeiner KI-Modelle verwendet.\n\nDort steht auch, dass Mail deine Kontakte abfragt, Google-Daten mit Unternehmen geteilt werden können, die beim Betrieb des Dienstes helfen, und gelöschte Informationen eine Zeit lang in Sicherungskopien bleiben können. Verbinde kein Konto mit E-Mails, die du nicht teilen könntest."
+      "h": "74d812b1a918",
+      "t": "**Laut unserer Datenschutzrichtlinie kann unsere Mail-App deine Nachrichten und Anhänge lesen, von dir verfasste E-Mails senden und Labels sowie Gmail-Einstellungen wie Filter ändern.** Die Richtlinie nennt nicht, für welche Version sie gilt. Die Informationen werden nicht verkauft, für Werbung verwendet oder zum Trainieren allgemeiner KI-Modelle genutzt. Mail ruft außerdem deine Kontakte ab.\n\nGoogle-Daten können mit Unternehmen geteilt werden, die beim Betrieb des Dienstes helfen. Gelöschte Informationen können eine Weile in Sicherungskopien bleiben. Verbinde deshalb kein Konto mit E-Mails, die du nicht teilen könntest."
     },
     "rev:mail:qa[1][2]": {
       "h": "3b497187f026",
@@ -237,8 +237,8 @@
       "t": "Wird dadurch Speicherplatz in Gmail frei?"
     },
     "rev:mail:qa[3][1]": {
-      "h": "09f8b5c853bb",
-      "t": "**Nein.** Deine E-Mails zählen weiterhin zum Speicherplatzlimit deines Google-Kontos. Bei einem kostenlosen Konto sind das bis zu 15 GB. Um Speicherplatz freizugeben, lösche große Nachrichten oder Dateien in Google Drive und Google Fotos und leere anschließend jeweils den Papierkorb."
+      "h": "ac0d24162224",
+      "t": "**Nein.** Deine E-Mails zählen weiterhin zum Speicherlimit deines Google-Kontos (15 GB kostenlos). Lösche also große Nachrichten oder Dateien in Drive und Photos und leere anschließend den Papierkorb in beiden Diensten."
     },
     "rev:mail:qa[3][2]": {
       "h": "6a0bad338dd6",

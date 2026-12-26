@@ -4,77 +4,25 @@
       "h": "f904bd4ea88a",
       "t": "DBeaver im Test: Kann es DataGrip oder TablePlus ersetzen?"
     },
-    "rev:dbeaver:desc": {
-      "h": "1d4d89ebaefd",
-      "t": "DBeaver Community ist ein kostenloser SQL-Editor, der mehrere Datenbanken in einem Fenster vereint. Er zeigt Verknüpfungen zwischen Tabellen und eine Vorschau von Änderungen als SQL, bevor sie ausgeführt werden. Beim Umbenennen einer Spalte in mehreren Abfragen ist Vorsicht gefragt, und Diagramme aus Abfrageergebnissen gibt es nur gegen Aufpreis."
-    },
     "rev:dbeaver:edition": {
-      "h": "4e0600d6f6c9",
-      "t": "Getestet im Dezember 2026 · DBeaver Community 26.3.1 · Auf einem Mac mit PostgreSQL"
+      "h": "5b8f82afd649",
+      "t": "Getestet im Dezember 2026"
     },
     "rev:dbeaver:intro": {
       "h": "9b15c151d8ba",
       "t": "In DBeaver Community haben zwei Tabellen und die Abfrage, die sie verknüpft, Platz. Das ist ein Tab mehr, als die kostenlose Version von TablePlus erlaubt. Wenn Sie von DataGrip wechseln: Was passiert, wenn Sie eine Spalte in mehreren Abfragen umbenennen müssen?"
     },
-    "rev:dbeaver:v.intro": {
-      "h": "4c2de97f79e0",
-      "t": "**Erkunden Sie eine PostgreSQL-Datenbank, bearbeiten Sie eine Zeile und lesen Sie einen Abfrageplan, ohne die App zu verlassen.** DBeaver Community erledigt alles kostenlos. Schwieriger wird die Entscheidung, wenn Sie häufig die Struktur einer Datenbank ändern oder Abfrageergebnisse in Diagramme umwandeln."
-    },
-    "rev:dbeaver:v.good[0]": {
-      "h": "07918c6c7162",
-      "t": "**Sie können zusammengehörige Tabellen geöffnet lassen.** Prüfen Sie beide Seiten einer Verknüpfung, während Sie in einem dritten Tab an der Abfrage arbeiten. Bei der kostenlosen Version von TablePlus ist nach zwei Tabs Schluss."
-    },
-    "rev:dbeaver:v.good[1]": {
-      "h": "0e755735458d",
-      "t": "**Sie finden sich in einer neuen Datenbank zurecht.** DBeaver zeigt Verknüpfungen zwischen Tabellen mit Linien an. Bei PostgreSQL sehen Sie außerdem, welche Schritte die Datenbank beim Ausführen Ihrer Abfrage plant."
-    },
-    "rev:dbeaver:v.good[2]": {
-      "h": "73965435af4b",
-      "t": "**Sie können einen Fehler erkennen, bevor Sie speichern.** In der SQL-Vorschau zeigt SET den neuen Wert und WHERE die betroffene Zeile. Sie können beides prüfen, bevor die Änderung in der Datenbank vorgenommen wird."
-    },
-    "rev:dbeaver:v.bad[0]": {
-      "h": "bce333bebbb5",
-      "t": "**Der Bildschirm ist voll.** Symbolleisten umgeben sowohl den SQL-Editor als auch die Ergebnisse. Wenn Ihnen der Platz gefällt, den TablePlus für Ihre Abfrage lässt, können Sie die Schaltflächen ausblenden, die Sie selten verwenden."
-    },
-    "rev:dbeaver:v.bad[1]": {
-      "h": "7fc033bc4362",
-      "t": "**Einige vertraute Funktionen kosten extra.** Diagramme aus Abfrageergebnissen und MongoDB-Unterstützung gibt es bei DBeaver in Lite für $113 pro Jahr. Um die Zeilen zweier vollständiger Tabellen zu vergleichen, brauchen Sie Enterprise für $255 pro Jahr oder Ultimate."
-    },
-    "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**Beim Umbenennen einer Spalte ist mehr Vorsicht gefragt.** JetBrains zeigt, wie DataGrip die Abfragen auflistet, die von einer Umbenennung betroffen wären. Ein entsprechendes Werkzeug haben wir in DBeaver nicht gefunden. Prüfen Sie daher Ihr gespeichertes SQL auf den alten Namen."
-    },
     "rev:dbeaver:choice": {
-      "h": "b969bf86b8b2",
-      "t": "Eine kostenlose Open-Source-Alternative zu DataGrip und TablePlus für Mac, Windows und Linux"
+      "h": "eb14abe23100",
+      "t": "Eine kostenlose Open-Source-Alternative zu DataGrip und TablePlus"
     },
     "rev:dbeaver:reason": {
       "h": "e9f6cacf8610",
       "t": "DBeaver zeigt Verknüpfungen zwischen Tabellen an und lässt Sie Änderungen vor dem Speichern prüfen. Das Fenster ist voller als bei TablePlus, und DataGrip bietet mehr Unterstützung bei Änderungen, die mehrere Abfragen betreffen."
     },
-    "rev:dbeaver:win.alt": {
-      "h": "9c2f70b2998c",
-      "t": "Eine Abfrage in DBeaver, die Flugrouten nach Umsatz sortiert, mit den Ergebnissen darunter."
-    },
-    "rev:dbeaver:slides[0].alt": {
-      "h": "9f1e4d3c35be",
-      "t": "Neun Tabellen einer Flug-Datenbank in DBeaver, mit Linien zwischen den verknüpften Tabellen."
-    },
-    "rev:dbeaver:slides[1].alt": {
-      "h": "619bbab5e782",
-      "t": "Ein DBeaver-Fenster mit dem SQL-Code, der einen Flug auf Delayed setzt."
-    },
-    "rev:dbeaver:slides[2].alt": {
-      "h": "303db7330aa7",
-      "t": "Eine erfundene Fährentabelle in DBeaver. Eine Abfrage zeigt nur Zeilen mit mindestens 3 in der Spalte bikes_left. Eine zweite Abfrage gibt alle Fähren zurück."
-    },
-    "rev:dbeaver:slides[2].clip.alt": {
-      "h": "303db7330aa7",
-      "t": "Eine erfundene Fährentabelle in DBeaver. Eine Abfrage zeigt nur Zeilen mit mindestens 3 in der Spalte bikes_left. Eine zweite Abfrage gibt alle Fähren zurück."
-    },
     "rev:dbeaver:headline": {
-      "h": "d25c9b5c21a3",
-      "t": "Wie schlägt sich DBeaver im Vergleich zu DataGrip und TablePlus?"
+      "h": "ba000149be35",
+      "t": "Ist DBeaver vertraut?"
     },
     "rev:dbeaver:body": {
       "h": "c3ed689f37d3",
@@ -101,24 +49,84 @@
       "t": "**Wechseln Sie zu DBeaver Community**, wenn Sie für alltägliche Abfragen und Bearbeitungen mehr als zwei Tabs brauchen oder Datenbanken bei der Arbeit kostenlos erkunden möchten.\n\n**Bleiben Sie bei DataGrip**, wenn Sie häufig Spalten in mehreren Abfragen umbenennen oder vollständige Tabellen vergleichen. Für nicht kommerzielle Nutzung ist es kostenlos.\n\n**Bleiben Sie bei TablePlus**, wenn Ihnen das einfachere Layout gefällt oder Sie Abfrageergebnisse häufig in Diagramme umwandeln."
     },
     "rev:dbeaver:feedback": {
-      "h": "d141e59bd007",
-      "t": "Dieser Test behandelt DBeaver Community für Mac. Wir haben geprüft, wie Version 26.3.1 50,000 Zeilen anzeigte, nachdem wir das Limit von 200 erhöht hatten. Wir haben eine Pause mit PostgreSQL und zwei mit SQLite gemessen. Beim Funktionsvergleich dient DataGrip als Referenz. Das meiste Nutzer-Feedback zu DBeaver stammt von Hacker News."
+      "h": "b5e1e12001f2",
+      "t": "Dieser Test behandelt DBeaver Community für Mac."
+    },
+    "rev:dbeaver:desc": {
+      "h": "1d4d89ebaefd",
+      "t": "DBeaver Community ist ein kostenloser SQL-Editor, der mehrere Datenbanken in einem Fenster vereint. Er zeigt Verknüpfungen zwischen Tabellen und eine Vorschau von Änderungen als SQL, bevor sie ausgeführt werden. Beim Umbenennen einer Spalte in mehreren Abfragen ist Vorsicht gefragt, und Diagramme aus Abfrageergebnissen gibt es nur gegen Aufpreis."
+    },
+    "rev:dbeaver:v.intro": {
+      "h": "2d372174c394",
+      "t": "**DBeaver Community ist eine kostenlose Datenbank-App zum Schreiben von SQL, Durchsuchen von Tabellen und Prüfen von Änderungen bei der Arbeit.** DataGrip hilft mehr, wenn Sie Spalten in mehreren Abfragen umbenennen, und TablePlus zeigt Diagramme neben Ihren Ergebnissen."
+    },
+    "rev:dbeaver:v.good[0]": {
+      "h": "07918c6c7162",
+      "t": "**Sie können zusammengehörige Tabellen geöffnet lassen.** Prüfen Sie beide Seiten einer Verknüpfung, während Sie in einem dritten Tab an der Abfrage arbeiten. Bei der kostenlosen Version von TablePlus ist nach zwei Tabs Schluss."
+    },
+    "rev:dbeaver:v.good[1]": {
+      "h": "0e755735458d",
+      "t": "**Sie finden sich in einer neuen Datenbank zurecht.** DBeaver zeigt Verknüpfungen zwischen Tabellen mit Linien an. Bei PostgreSQL sehen Sie außerdem, welche Schritte die Datenbank beim Ausführen Ihrer Abfrage plant."
+    },
+    "rev:dbeaver:v.good[2]": {
+      "h": "73965435af4b",
+      "t": "**Sie können einen Fehler erkennen, bevor Sie speichern.** In der SQL-Vorschau zeigt SET den neuen Wert und WHERE die betroffene Zeile. Sie können beides prüfen, bevor die Änderung in der Datenbank vorgenommen wird."
+    },
+    "rev:dbeaver:v.bad[0]": {
+      "h": "bce333bebbb5",
+      "t": "**Der Bildschirm ist voll.** Symbolleisten umgeben sowohl den SQL-Editor als auch die Ergebnisse. Wenn Ihnen der Platz gefällt, den TablePlus für Ihre Abfrage lässt, können Sie die Schaltflächen ausblenden, die Sie selten verwenden."
+    },
+    "rev:dbeaver:v.bad[1]": {
+      "h": "7fc033bc4362",
+      "t": "**Einige vertraute Funktionen kosten extra.** Diagramme aus Abfrageergebnissen und MongoDB-Unterstützung gibt es bei DBeaver in Lite für $113 pro Jahr. Um die Zeilen zweier vollständiger Tabellen zu vergleichen, brauchen Sie Enterprise für $255 pro Jahr oder Ultimate."
+    },
+    "rev:dbeaver:v.bad[2]": {
+      "h": "e75aff11cf34",
+      "t": "**Beim Umbenennen einer Spalte ist mehr Vorsicht gefragt.** JetBrains zeigt, wie DataGrip die Abfragen auflistet, die von einer Umbenennung betroffen wären. Ein entsprechendes Werkzeug haben wir in DBeaver nicht gefunden. Prüfen Sie daher Ihr gespeichertes SQL auf den alten Namen."
+    },
+    "rev:dbeaver:win.alt": {
+      "h": "9c2f70b2998c",
+      "t": "Eine Abfrage in DBeaver, die Flugrouten nach Umsatz sortiert, mit den Ergebnissen darunter."
+    },
+    "rev:dbeaver:slides[0].alt": {
+      "h": "9f1e4d3c35be",
+      "t": "Neun Tabellen einer Flug-Datenbank in DBeaver, mit Linien zwischen den verknüpften Tabellen."
+    },
+    "rev:dbeaver:slides[1].alt": {
+      "h": "619bbab5e782",
+      "t": "Ein DBeaver-Fenster mit dem SQL-Code, der einen Flug auf Delayed setzt."
+    },
+    "rev:dbeaver:slides[2].alt": {
+      "h": "303db7330aa7",
+      "t": "Eine erfundene Fährentabelle in DBeaver. Eine Abfrage zeigt nur Zeilen mit mindestens 3 in der Spalte bikes_left. Eine zweite Abfrage gibt alle Fähren zurück."
+    },
+    "rev:dbeaver:slides[2].clip.alt": {
+      "h": "303db7330aa7",
+      "t": "Eine erfundene Fährentabelle in DBeaver. Eine Abfrage zeigt nur Zeilen mit mindestens 3 in der Spalte bikes_left. Eine zweite Abfrage gibt alle Fähren zurück."
     },
     "rev:dbeaver:perf": {
-      "h": "d92dfbd07c60",
-      "t": "Mit PostgreSQL exportierte DBeaver zwei Millionen Zeilen etwa 16 Sekunden schneller in eine CSV-Datei. DataGrip lud 50,000 Zeilen etwa 19 Sekunden schneller zum Durchsehen."
+      "h": "6b332f63fff5",
+      "t": "**DataGrip war beim Durchsuchen schneller, DBeaver beim Exportieren.** DataGrip zeigte ein großes PostgreSQL-Ergebnis etwa 19 Sekunden früher an. DBeaver schloss den großen CSV-Export etwa 16 Sekunden früher ab."
     },
     "rev:dbeaver:method[0][0]": {
+      "h": "569d8151eb0f",
+      "t": "Wir haben geprüft, wie Version 26.3.1 50,000 Zeilen anzeigte, nachdem wir das Limit von 200 erhöht hatten. Wir haben eine Pause mit PostgreSQL und zwei mit SQLite gemessen.\n\nDie Wartezeiten betrugen etwa 20 Sekunden mit PostgreSQL und etwa acht Sekunden mit SQLite."
+    },
+    "rev:dbeaver:method[1][0]": {
+      "h": "af662a5db26c",
+      "t": "Beim Funktionsvergleich dient DataGrip als Referenz. Das meiste Nutzer-Feedback zu DBeaver stammt von Hacker News."
+    },
+    "rev:dbeaver:method[2][0]": {
       "h": "4a2958369d36",
-      "t": "Für jede Funktion, die es nur in einer kostenpflichtigen DBeaver-Edition gibt, erhält DBeaver Community einen halben Punkt."
+      "t": "Für jede Funktion, die nur in einer kostenpflichtigen DBeaver-Edition verfügbar ist, erhält DBeaver Community einen halben Punkt."
     },
     "rev:dbeaver:compat.heading": {
-      "h": "066b96f71f90",
-      "t": "Können Sie Ihre DataGrip- oder TablePlus-Einrichtung in DBeaver übernehmen?"
+      "h": "ccd7053c9a42",
+      "t": "Kann ich meine Datenbankverbindungen übernehmen?"
     },
     "rev:dbeaver:compat.body": {
-      "h": "869babd4c5b0",
-      "t": "Laut der Anleitung von DBeaver können Sie ein DataGrip-Projekt aus dessen Projektordner importieren."
+      "h": "22f0feae289c",
+      "t": "Laut DBeavers Anleitung kann es **ein DataGrip-Projekt aus dessen Projektordner importieren**."
     },
     "rev:dbeaver:compat.evidence": {
       "h": "e5783224508d",
@@ -225,14 +233,26 @@
       "t": "Der KI-Chat von DBeaver"
     },
     "rev:dbeaver:qa[5][0]": {
+      "h": "7b06b50790a2",
+      "t": "Kann ein Programmierassistent DBeaver über MCP nutzen?"
+    },
+    "rev:dbeaver:qa[5][1]": {
+      "h": "1a43ae94134a",
+      "t": "**DBeaver Community verbindet sich über DataDam, einen Online-Dienst, bei dem Sie sich anmelden.** Laut DBeavers Anleitung gibt es einen lokalen MCP-Server in den kostenpflichtigen Editionen."
+    },
+    "rev:dbeaver:qa[5][2]": {
+      "h": "7c3c68c35d40",
+      "t": "DBeavers DataDam-MCP-Anleitung"
+    },
+    "rev:dbeaver:qa[6][0]": {
       "h": "388afddf8d3c",
       "t": "Was können Mods zu DBeaver hinzufügen?"
     },
-    "rev:dbeaver:qa[5][1]": {
+    "rev:dbeaver:qa[6][1]": {
       "h": "6aa6cc5ba1ab",
-      "t": "**Compare results zeigt, was sich zwischen zwei geöffneten Ergebnissen geändert hat.** Dabei werden nur die bereits geladenen Zeilen geprüft. Wählen Sie eine Spalte mit eindeutigen Werten und ohne Nullwerte in beiden Ergebnissen. Copy Mermaid wandelt ausgewählte Tabellen und ihre Verknüpfungen in ein Diagramm um, das Sie in eine README einfügen können."
+      "t": "**Compare results zeigt, was sich zwischen zwei geöffneten Ergebnissen geändert hat.** Dabei werden nur die bereits geladenen Zeilen geprüft. Wählen Sie eine Spalte mit eindeutigen Werten, die in beiden Ergebnissen keine Nullwerte enthält. Copy Mermaid wandelt ausgewählte Tabellen und ihre Verknüpfungen in ein Diagramm um, das Sie in eine README einfügen können."
     },
-    "rev:dbeaver:qa[5][2]": {
+    "rev:dbeaver:qa[6][2]": {
       "h": "1347c93b2abc",
       "t": "Mods für DBeaver"
     },
@@ -329,8 +349,8 @@
       "t": "Kann DBeaver alltägliche Abfragen bewältigen?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "23ea51d8dc59",
-      "t": "Ja. **Sie können die Ergebnisse lesen, ohne den SQL-Editor zu verlassen**, und in der DBeaver-Anleitung wird erklärt, wie Sie beim Tippen Vorschläge für Tabellen- und Spaltennamen erhalten. **Bei der Anzeige von 50,000 Zeilen kann die App pausieren.** Nachdem wir das Zeilenlimit über den üblichen Wert von 200 hinaus erhöht hatten, pausierte DBeaver mit PostgreSQL etwa 20 Sekunden und mit SQLite etwa acht Sekunden. Danach lief die App von selbst weiter. Erhöhen Sie das Limit nur so weit wie nötig."
+      "h": "f1a2f034aa98",
+      "t": "**Sie können die Ergebnisse lesen, ohne den SQL-Editor zu verlassen**, und DBeavers Anleitung erklärt, wie Sie während der Eingabe Vorschläge für Tabellen- und Spaltennamen erhalten.\n\n**Filtern Sie große Ergebnisse, bevor Sie sie laden.** Als wir das Zeilenlimit erhöhten, pausierte DBeaver sowohl bei PostgreSQL als auch bei SQLite, bevor es sich von selbst wieder fing."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -361,12 +381,12 @@
       "t": ". Einzelne Durchläufe, kein Vergleich."
     },
     "rev:dbeaver:st:fixing-data.heading": {
-      "h": "888e7d893508",
-      "t": "Kann DBeaver verhindern, dass ich Live-Daten beschädige?"
+      "h": "857f76371965",
+      "t": "Kann ich eine Datenbankänderung prüfen, bevor sie live geht?"
     },
     "rev:dbeaver:st:fixing-data.body": {
-      "h": "64d27bd47c74",
-      "t": "Es hilft sehr, sobald Sie festlegen, welche Datenbank die Live-Datenbank ist. Eine geänderte Zelle wartet, bis Sie speichern, und Sie können vorher das SQL lesen. **Laut DBeaver-Anleitung kennzeichnet die Einstellung Production die Verbindung rot und fordert Sie auf, Änderungen zu bestätigen.** Eine Person, die so arbeitet, sagt: „Ich mache dadurch kaum noch Fehler, die sich nicht rückgängig machen lassen.“ Prüfen Sie den Verbindungstyp, bevor Sie Live-Daten bearbeiten. Auch DataGrip und TablePlus halten Tabellenänderungen zurück, bis Sie sie übermitteln."
+      "h": "c8d5df8d8eba",
+      "t": "**Sie können den SQL-Code hinter einer geänderten Zelle lesen, bevor Sie sie speichern.** DataGrip und TablePlus halten Tabellenänderungen ebenfalls zurück, bis Sie sie übernehmen.\n\nPrüfen Sie vor Änderungen an Live-Daten den Verbindungstyp. Laut DBeavers Anleitung kennzeichnet die Einstellung Production die Verbindung rot und fordert Sie auf, Änderungen zu bestätigen.\n\nEine Person, die so arbeitet, sagt: „Ich mache irgendwie keine unumkehrbaren Fehler mehr.“"
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
@@ -421,8 +441,8 @@
       "t": "Kann DBeaver zeigen, wie meine Tabellen miteinander verbunden sind?"
     },
     "rev:dbeaver:st:database-diagram.body": {
-      "h": "36ab3b75524e",
-      "t": "Ja. **Folgen Sie den Linien, um zu sehen, welche Spalten zwei Tabellen verbinden.** Das erspart Rätselraten beim Schreiben eines Joins. DataGrip und TablePlus stellen diese Verbindungen ebenfalls grafisch dar."
+      "h": "06b41b096115",
+      "t": "**DBeaver zeigt, welche Spalten zwei Tabellen miteinander verbinden, sodass Sie sehen, wie Sie sie verknüpfen können.** DataGrip und TablePlus stellen diese Verknüpfungen ebenfalls dar."
     },
     "rev:dbeaver:st:database-diagram.img[0].alt": {
       "h": "0b1014596609",
@@ -453,8 +473,8 @@
       "t": "Kann DBeaver mir sagen, warum eine Abfrage langsam ist?"
     },
     "rev:dbeaver:st:slow-query.body": {
-      "h": "18032fb78739",
-      "t": "Es kann Ihnen zeigen, wo Sie nachsehen sollten. DBeaver zeigt den Ausführungsplan, den PostgreSQL verwenden möchte, aber **die Kosten neben den Schritten sind Schätzungen.** DataGrip zeigt einen ähnlichen Baum. Ein visueller Abfrageplan steht bei TablePlus noch aus. Laut DBeaver-Anleitung erfordern Ausführungspläne für SQL Server und ClickHouse eine kostenpflichtige Edition."
+      "h": "9450098a25cc",
+      "t": "**DBeaver zeigt, welche Schritte PostgreSQL voraussichtlich am meisten kosten.** Das sind Schätzungen, daher zeigt der Plan, wo Sie genauer nachsehen sollten.\n\nDataGrip zeigt eine ähnliche Baumansicht, während ein visueller Abfrageplan bei TablePlus weiterhin als offener Wunsch gilt. Laut DBeavers Anleitung erfordern Ausführungspläne für SQL Server und ClickHouse eine kostenpflichtige Edition."
     },
     "rev:dbeaver:st:slow-query.img[0].alt": {
       "h": "b16871462549",
@@ -521,8 +541,8 @@
       "t": "zum Bearbeiten von MySQL-Tabellen, wenn Sie damit einverstanden sind, Änderungen beim Wechsel zur nächsten Zeile zu speichern"
     },
     "orig:datagrip:perf.summary": {
-      "h": "d92dfbd07c60",
-      "t": "Bei PostgreSQL sparte DBeaver beim Export von zwei Millionen Zeilen als CSV etwa 16 Sekunden. DataGrip sparte beim Laden von 50,000 Zeilen zum Durchsehen etwa 19 Sekunden."
+      "h": "6b332f63fff5",
+      "t": "**DataGrip war beim Durchsuchen schneller, DBeaver beim Exportieren.** DataGrip zeigte ein großes PostgreSQL-Ergebnis etwa 19 Sekunden früher an. DBeaver schloss den großen CSV-Export etwa 16 Sekunden früher ab."
     },
     "orig:datagrip:perf.scope": {
       "h": "43021d06ddcf",
