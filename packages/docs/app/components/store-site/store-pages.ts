@@ -48,9 +48,9 @@ import {
 import { labels } from "./store-photo-report-data";
 import { reviewLinkLabel } from "./store-review-data";
 import {
-  reviewFeatureCount,
+  reviewSampleCopy,
   reviewSampleMarkdown,
-  reviewSamples,
+  reviewSample,
 } from "./store-review-samples";
 import type { useStorePath } from "./store-site-flag";
 
@@ -364,7 +364,7 @@ export function buildStorePages(storeFlag: string | undefined) {
       "en-US",
     );
     const { path, title, description } = storeAppPage(app);
-    const sample = review && reviewSamples[app.id];
+    const sample = review && reviewSample(review);
     return {
       path,
       title,
@@ -385,7 +385,9 @@ export function buildStorePages(storeFlag: string | undefined) {
           ? [
               "[" +
                 (review
-                  ? reviewLinkLabel(app.name)
+                  ? sample
+                    ? reviewSampleCopy.more(sample.apps[0])
+                    : reviewLinkLabel(app.name)
                   : enUS.store.fullComparison) +
                 "](" +
                 readingPath +
@@ -393,12 +395,7 @@ export function buildStorePages(storeFlag: string | undefined) {
               "",
             ]
           : []),
-        ...(sample
-          ? reviewSampleMarkdown(sample, labels, {
-              path: review.path,
-              count: reviewFeatureCount(sample, review.original),
-            })
-          : []),
+        ...(sample ? reviewSampleMarkdown(sample, labels, review.path) : []),
         ...(related.length
           ? [
               "## " + enUS.guides.mods,

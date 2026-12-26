@@ -8,14 +8,12 @@ import { reviewReport } from "../../lib/store-review.server";
 import { reviewFor } from "./guides";
 import { AppDetail } from "./store-apps";
 import { storeApps } from "./store-content";
+import { development } from "./store-development";
 import { psdGrade } from "./store-file-fidelity";
+import { buildStorePages } from "./store-pages";
 import { FeatureReport } from "./store-photo-report";
-import { featureReport } from "./store-photo-report-data";
-import {
-  reviewFeatureCount,
-  reviewSampleCopy,
-  reviewSamples,
-} from "./store-review-samples";
+import { assembleFeatureRows } from "./store-photo-report-data";
+import { reviewSampleCopy, reviewSample } from "./store-review-samples";
 
 const language = vi.hoisted(() => ({ locale: "en-US" }));
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -35,7 +33,8 @@ beforeEach(() => {
 });
 
 function sampleOf(id: string) {
-  const sample = reviewSamples[id];
+  const review = reviewFor(id);
+  const sample = review && reviewSample(review);
   if (!sample) throw new Error("Missing sample: " + id);
   return sample;
 }
@@ -51,31 +50,132 @@ function open(id: string) {
   return app.name;
 }
 
-it.each([
-  ["figcraft", "figma"],
-  ["photocraft", "photoshop"],
-])("shows the same feature support for %s as its review", (id, slug) => {
-  const report = featureReport(slug, id);
-  const { apps, features } = sampleOf(id);
-  const expected = features.map((feature) => {
-    const row = report?.rows.find((entry) => entry.id === feature.id);
-    return {
-      name: row?.name,
-      values: apps.map((app) => row?.values[report?.apps.indexOf(app) ?? -1]),
-    };
-  });
-  expect(features.map(({ name, values }) => ({ name, values }))).toEqual(
-    expected,
+// oracle-change: All eligible listings now show the same rows as their own review,
+// including reviews with their own answers or an incomplete release history.
+const samples = storeApps.flatMap(({ id }) => {
+  const review = reviewFor(id);
+  return review && reviewSample(review) ? [id] : [];
+});
+
+it("matches each listing to its review and the dated release record", () => {
+  expect(samples).toHaveLength(48);
+  const pages = buildStorePages("true");
+  for (const id of samples) {
+    const review = reviewFor(id);
+    if (!review) throw new Error("Missing review: " + id);
+    const { grid } = reviewReport(review);
+    const sample = sampleOf(id);
+    expect(sample.apps).toEqual(grid.apps);
+    expect(sample.count).toBe(
+      assembleFeatureRows(review.original, grid)?.rows.length,
+    );
+    expect(sample.features).toHaveLength(3);
+    for (const feature of sample.features) {
+      expect(grid.rows.find((row) => row.id === feature.id)).toMatchObject(
+        feature,
+      );
+    }
+    const markdown = pages.find(
+      (page) => page.path === "/apps/store/" + id + "/",
+    )?.markdown;
+    expect(markdown).toContain(reviewSampleCopy.more(review.name));
+    expect(markdown).toContain(review.path + "#feature-table");
+    const { chart, releases } = sample;
+    const captions = [
+      ...(releases ? [reviewSampleCopy.count(releases)] : []),
+      ...(chart ? [chart.label] : []),
+    ];
+    for (const caption of captions) expect(markdown).toContain(caption);
+  }
+});
+
+const months = samples.flatMap((id) => {
+  const { apps, releases } = sampleOf(id);
+  return releases && "counted" in releases ? [{ name: apps[0], releases }] : [];
+});
+it.each(months)(
+  "matches the release record for $name",
+  ({ name, releases }) => {
+    expect(development(name)?.releases).toMatchObject(releases);
+  },
+);
+
+function chartOf(id: string) {
+  const { chart } = sampleOf(id);
+  if (!chart) throw new Error("Missing chart: " + id);
+  return chart;
+}
+
+function fileResults(id: string) {
+  return reviewFor(id)
+    ?.compatibility.table?.rows.flatMap(
+      (row) =>
+        row.cells?.map((cell) =>
+          typeof cell === "object" ? cell.text : cell,
+        ) ?? [],
+    )
+    .join(" ");
+}
+
+const charts = samples.filter((id) => sampleOf(id).chart);
+it.each(charts)("labels the full sample size for %s", (id) => {
+  const { bars, label } = chartOf(id);
+  expect(label).toContain(
+    String(bars.reduce((sum, bar) => sum + bar.value, 0)),
   );
 });
 
+// These reviews describe more than one outcome or give the counts in words.
+const detailed = [
+  { id: "notecraft", counts: [3, 2], evidence: ["two of five notebooks"] },
+  {
+    id: "materialcraft",
+    counts: [4, 8],
+    evidence: ["7 of 12 kept our change, 4 looked right"],
+  },
+  {
+    id: "figcraft",
+    counts: [5, 14, 2],
+    evidence: ["19 of 21 imported", "5 of 19 matched"],
+  },
+  { id: "vectorcraft", counts: [11, 1, 8], evidence: ["11 of 20"] },
+  { id: "pdfcraft", counts: [10, 7, 6], evidence: ["10 of 23"] },
+];
+it.each(detailed)(
+  "matches the individual outcomes for $id",
+  ({ id, counts, evidence }) => {
+    expect(chartOf(id).bars.map((bar) => bar.value)).toEqual(counts);
+    for (const phrase of evidence) expect(fileResults(id)).toContain(phrase);
+  },
+);
+
+const simple = charts.filter(
+  (id) =>
+    id !== "photocraft" &&
+    id !== "calendar" &&
+    !detailed.some((row) => row.id === id),
+);
+it.each(simple)("matches the reported fraction for %s", (id) => {
+  const { bars } = chartOf(id);
+  const total = bars.reduce((sum, bar) => sum + bar.value, 0);
+  // LightCraft reports crashes, the second outcome.
+  const outcome = bars.at(id === "lightcraft" ? 1 : 0);
+  if (!outcome) throw new Error("Missing chart outcome: " + id);
+  expect(fileResults(id)).toContain(outcome.value + " of " + total);
+});
+
+it("shows all four rejected calendar imports", () => {
+  expect(reviewFor("calendar")?.snag).toContain("rejected all four");
+  expect(chartOf("calendar").bars.map((bar) => bar.value)).toEqual([0, 4]);
+});
+
 it("shows the file results of the PhotoCraft review", () => {
-  const files = sampleOf("photocraft").chart.bars.map(({ value }) => value);
+  const files = chartOf("photocraft").bars.map(({ value }) => value);
   expect(files.reduce((sum, value) => sum + value, 0)).toBe(psdGrade.total);
   expect(files.at(-1)).toBe(psdGrade.total - psdGrade.passed);
 });
 
-it.each(Object.keys(reviewSamples))(
+it.each(["figcraft", "photocraft", "openpencil", "calendar", "immich"])(
   "links %s to its full review and its whole feature table",
   (id) => {
     const name = open(id);
@@ -87,18 +187,19 @@ it.each(Object.keys(reviewSamples))(
   },
 );
 
-it.each(Object.keys(reviewSamples))(
+it.each(["figcraft", "photocraft", "stackedit", "drawdb"])(
   "opens every row of the %s table from its link, and only then",
   (id) => {
     const review = reviewFor(id);
     if (!review) throw new Error("Missing review: " + id);
-    const count = reviewFeatureCount(sampleOf(id), review.original);
+    const count = sampleOf(id).count;
     const table = (
       <FeatureReport slug={review.original} grid={reviewReport(review).grid} />
     );
+    // oracle-change: Real feature IDs can also end in "-notes", as in drawDB.
     const shown = () =>
       document.querySelectorAll(
-        'tr[id^="matrix-"]:not([hidden]):not([id$="-notes"])',
+        'tr[id^="matrix-"]:not([hidden]) > th[scope="row"]',
       ).length;
     render(table);
     expect(shown()).toBeLessThan(count);
@@ -116,7 +217,9 @@ it.each(Object.keys(reviewSamples))(
 );
 
 it.each([
-  ["openpencil", "en-US"],
+  // oracle-change: OpenPencil now has a sample. Mail still lacks a second part.
+  ["mail", "en-US"],
+  ["openpencil", "fr-FR"],
   ["figcraft", "fr-FR"],
 ])("leaves %s in %s as it was", (id, locale) => {
   language.locale = locale;
