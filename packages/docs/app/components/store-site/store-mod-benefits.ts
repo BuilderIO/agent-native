@@ -11,7 +11,7 @@ type ModBenefits = {
 const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "figcraft-classic-tools": {
     intro:
-      "Move the toolbar to the top of the window, with Layers on the left and Design on the right, like Figma’s earlier layout.",
+      "**Move the toolbar to the top of the window**, with Layers on the left and Design on the right, like Figma’s earlier layout.",
     points: [
       "The tools no longer float over the bottom of your design.",
       "Layers and Assets are tabs at the top of the left panel, so there’s no extra strip of icons beside it.",
@@ -702,7 +702,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "figcraft-compare-gaps": {
     intro:
-      "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
+      "**See exactly where a row or column of cards stops being even**. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
     points: [
       "When most gaps are the same size, the odd ones out turn red, so the one wide gap in a row is obvious at a glance.",
       "Select the frame around the layers and every gap inside it is measured, not just layers picked out one by one.",
@@ -713,7 +713,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "figcraft-export-presets": {
     intro:
-      "Export the same layer or frame at 1x, 2x and 3x together, instead of adding and naming each size by hand.",
+      "**Export the same layer or frame at 1x, 2x and 3x together**, instead of adding and naming each size by hand.",
     points: [
       "You don’t have to type the @2x and @3x suffixes yourself.",
       "SVG and WebP can sit in the same set, and a check mark shows which presets are active.",
@@ -724,7 +724,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "figcraft-merge-shades": {
     intro:
-      "Collapse a pile of near-identical colors into one shade per group, so a file stops carrying five versions of the same gray.",
+      "**Collapse a pile of near-identical colors into one shade per group**, so a file stops carrying five versions of the same gray.",
     points: [
       "Each group starts with its most-used shade selected, and you can pick a different swatch where your design system specifies one.",
       "Leave a group unchecked to keep its colors as they are.",
@@ -735,7 +735,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "figcraft-simulate-colorblindness": {
     intro:
-      "Preview a page the way readers with color vision differences may see it, and catch anything that makes sense only by color.",
+      "Preview a page the way readers with color vision differences may see it, and **catch anything that makes sense only by color**.",
     points: [
       "You can preview Protanopia, Deuteranopia, Tritanopia or Achromatopsia, and flip back to Normal for the original colors.",
       "If two chart lines blend together, give them different patterns or label each line directly.",
@@ -746,7 +746,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "figcraft-explode-layers": {
     intro:
-      "Pull a frame’s layers apart in space so you can select the one hidden behind the others, without changing the document.",
+      "Pull a frame’s layers apart in space **so you can select the one hidden behind the others**, without changing the document.",
     points: [
       "The picked layer and its children stay on top for a moment, and your layer order stays the same.",
       "Inspecting layers adds nothing to Undo, and Escape or Close leaves with your selection.",
@@ -757,7 +757,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "figcraft-stress-test-text": {
     intro:
-      "See whether a button or label still fits when translation makes it roughly a third longer, before you design the space too tight.",
+      "**See whether a button or label still fits** when translation makes it roughly a third longer, before you design the space too tight.",
     points: [
       "A temporary copy beside your frame has accented and repeated letters, so labels come out about 35% longer.",
       "Clipped letters, second lines and spacing changes are easy to spot side by side.",
@@ -768,7 +768,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "figcraft-swatch-pinning": {
     intro:
-      "Keep your brand colors at the front of every color picker, in every file, instead of hunting them down again.",
+      "**Keep your brand colors at the front of every color picker, in every file**, instead of hunting them down again.",
     points: [
       "Pinned swatches lead the grid with an outline, ahead of the current, page and recent colors.",
       "Pins stay after you reload and follow you between files.",
@@ -779,7 +779,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "univer-compare-sheets": {
     intro:
-      "See every value that changed between two versions of a sheet, with added and removed rows kept apart from plain price changes.",
+      "**See every value that changed between two versions of a sheet**, with added and removed rows kept apart from plain price changes.",
     points: [
       "Rows are paired by an identifier you choose, such as a product code, and repeated identifiers pair up in order.",
       "The comparison uses calculated values and ignores formatting, and no new sheet is added when the values match.",
@@ -790,7 +790,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "univer-formula-auditor": {
     intro:
-      "Trace a wrong total back to the first input that went wrong, instead of guessing which cell in the chain to change.",
+      "**Trace a wrong total back to the first input that went wrong**, instead of guessing which cell in the chain to change.",
     points: [
       "The sidebar shows the formula, its result and intermediate calculations, and Precedents and Dependents highlight the cells feeding or using the formula.",
       "Choose any address to follow the calculation across sheets, and edit a value to watch the result update.",
@@ -801,7 +801,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "univer-match-names": {
     intro:
-      "Pair the same company across two lists even when the names are spelled differently, and keep the uncertain pairs aside for a human look.",
+      "**Pair the same company across two lists even when the names are spelled differently**, and keep the uncertain pairs aside for a human look.",
     points: [
       "Suffixes such as Inc. and LLC, punctuation, case and ampersands are normalized before names are scored against each other.",
       "Clear matches, confidence percentages and borderline pairs marked Needs review, with their top candidates, land on a new Matched Names sheet.",
@@ -812,7 +812,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "univer-split-rows": {
     intro:
-      "Turn a cell holding a whole list of names into one row per person, with the rest of the row repeated beside each name.",
+      "**Turn a cell holding a whole list of names into one row per person**, with the rest of the row repeated beside each name.",
     points: [
       "Commas, semicolons and line breaks separate items, and double quotes keep a name like “Lee, Kim” together.",
       "Rows without lists are kept once, and calculated values are copied beside each item.",
@@ -823,7 +823,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "univer-unpivot-columns": {
     intro:
-      "Turn twelve monthly columns into one clean row per month, with each customer’s details still attached to every row.",
+      "**Turn twelve monthly columns into one clean row per month**, with each customer’s details still attached to every row.",
     points: [
       "Columns left of the ones you unpivot stay attached as identifiers by default, and any column can be toggled before you create the sheet.",
       "A live preview shows the shape of the result before anything is written.",
@@ -834,7 +834,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zed-test-screenshot": {
     intro:
-      "See what a failed screenshot test actually caught, right under the failing line, instead of opening the expected and actual pictures side by side yourself.",
+      "**See what a failed screenshot test actually caught, right under the failing line**, instead of opening the expected and actual pictures side by side yourself.",
     points: [
       "Drag across the picture to compare expected and actual, or show only the changed pixels so a missing button stands out.",
       "Fix the page and run the test again, and the picture goes away when it passes.",
@@ -845,7 +845,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zed-compare-syntax": {
     intro:
-      "Read a code diff with the formatting noise taken out, so the one changed calculation is what you actually look at.",
+      "**Read a code diff with the formatting noise taken out**, so the one changed calculation is what you actually look at.",
     points: [
       "You can ignore indentation, line wraps, quote style, optional semicolons, trailing commas and comment reflows.",
       "You can let it use Difftastic if you have it installed, or its built-in structural comparison for TypeScript, JavaScript, JSON, CSS, HTML and plain text otherwise.",
@@ -856,7 +856,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zed-open-workspace": {
     intro:
-      "Open a VS Code workspace file once and get every local project folder together in one Zed window.",
+      "Open a VS Code workspace file once and **get every local project folder together in one Zed window**.",
     points: [
       "You can use relative paths, ~/ paths and file:// links, and each folder opens only once.",
       "Remote folders, missing paths and VS Code-only settings are skipped, so a mixed workspace still opens its local folders.",
@@ -867,7 +867,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "code-server-modern-workbench": {
     intro:
-      "Ask an agent about the code you are looking at without leaving it, and work in a window with the toolbar above the sidebar.",
+      "**Ask an agent about the code you are looking at without leaving it**, and work in a window with the toolbar above the sidebar.",
     points: [
       "The question box opens right over your selection with a label naming the file and lines, so the agent knows exactly what you mean.",
       "Press Return to send the question to the Agents panel, and Esc closes the box without sending anything.",
@@ -877,7 +877,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "code-server-vertical-tabs": {
     intro:
-      "Find the file you already have open from a vertical list in the sidebar, grouped by editor pane, instead of hunting through the editor tabs.",
+      "**Find the file you already have open from a vertical list in the sidebar**, grouped by editor pane, instead of hunting through the editor tabs.",
     points: [
       "Type part of a filename in the filter and only matching open files stay in the list.",
       "Select an entry to jump straight to that file, with its editor group kept visible.",
@@ -887,7 +887,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zen-snooze-tabs": {
     intro:
-      "Send a research tab away until tomorrow morning and have it back in its workspace when you are ready for it.",
+      "Send a research tab away until tomorrow morning and **have it back in its workspace when you are ready for it**.",
     points: [
       "Choose Tomorrow 9 AM, Next week, or a custom date and time, and the tab leaves your workspace until it is due.",
       "If you need the page sooner, find it in the snoozed list and choose Wake now.",
@@ -898,7 +898,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "appflowy-export-markdown": {
     intro:
-      "Take a page, a space or the whole workspace out of AppFlowy as ordinary Markdown files you can keep, search and edit anywhere.",
+      "Take a page, a space or the whole workspace out of AppFlowy as **ordinary Markdown files you can keep, search and edit anywhere**.",
     points: [
       "Each export makes its own folder with one Markdown file per document and subfolders for nested pages.",
       "Your headings, lists, checkboxes, simple tables and code stay editable as text.",
@@ -909,7 +909,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mailcraft-split-inbox": {
     intro:
-      "In MailCraft’s sample inbox, you can read personal messages separately from newsletters. You can import saved .eml and .mbox files, but you can’t connect a live inbox here.",
+      "In MailCraft’s sample inbox, **you can read personal messages separately from newsletters**. You can import saved .eml and .mbox files, but you can’t connect a live inbox here.",
     points: [
       "Use Direct for personal conversations and Lists for newsletters, mailing lists, billing notices and automated updates.",
       "You can see a live conversation count on each tab and keep the date headings in both views.",
@@ -920,7 +920,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "figcraft-original-tabs": {
     intro:
-      "Open each design file in its own tab, so moving between files does not mean reopening them.",
+      "**Open each design file in its own tab**, so moving between files does not mean reopening them.",
     points: [
       "You can switch between files without reopening the one you just left.",
     ],
@@ -928,7 +928,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "figcraft-agent-mentions": {
     intro:
-      "Tag Claude or Codex in a design comment and get the answer back in the same thread, where the context already is.",
+      "Tag Claude or Codex in a design comment and **get the answer back in the same thread, where the context already is**.",
     points: [
       "Only posting the comment sends anything, and the reply lands in the same thread rather than a separate chat.",
     ],
@@ -937,7 +937,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "figcraft-check-tap-zones": {
     intro:
-      "Audit a prototype’s tap targets before anyone tests it, and jump straight to the ones that are too small or colliding.",
+      "**Audit a prototype’s tap targets before anyone tests it**, and jump straight to the ones that are too small or colliding.",
     points: [
       "Set the minimum target size to 44 px or 48 px; only undersized hotspots and overlaps where the minimum hit areas collide are highlighted.",
       "Click a flagged hotspot or pair, or step with Previous and Next, to jump to it on the canvas.",
@@ -948,7 +948,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "univer-agent-mentions": {
     intro:
-      "Ask about a cell right in its comment thread, with @Claude or @ChatGPT, and read the answer where the question already is.",
+      "**Ask about a cell right in its comment thread**, with @Claude or @ChatGPT, and read the answer where the question already is.",
     points: [
       "Type @ to pick a connected agent by mouse or arrow keys, or type the full name; Escape dismisses the suggestions.",
       "Each tagged agent receives the comment, sheet name, cell address, displayed value and formula, and can suggest a fix without changing cells.",
@@ -959,7 +959,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "univer-highlight-duplicates": {
     intro:
-      "Spot every repeated value or row in a selection, then copy clean data to a new sheet without picking duplicates out by hand.",
+      "**Spot every repeated value or row in a selection**, then copy clean data to a new sheet without picking duplicates out by hand.",
     points: [
       "Values mode finds repeats anywhere in the selection; Rows mode compares the selected columns together. Every occurrence is highlighted, including the first.",
       "You match repeats regardless of case and extra spaces; empty cells and rows don’t count, and numbers stay distinct from text.",
@@ -970,7 +970,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "univer-quick-pivot": {
     intro:
-      "Total a table by two groupings, such as sales by region and month, onto a new sheet in a couple of choices.",
+      "**Total a table by two groupings, such as sales by region and month**, onto a new sheet in a couple of choices.",
     points: [
       "Pick Rows, Columns, Values and Summarize by in the sidebar; choosing a field already in use swaps the two fields.",
       "Sum and Average skip nonnumeric entries, Count includes nonblank values, and rows missing a grouping label are skipped.",
@@ -981,7 +981,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "univer-keep-latest": {
     intro:
-      "Keep only the newest record for each ID, with older rows saved aside and anything doubtful sent to review instead of being guessed.",
+      "**Keep only the newest record for each ID**, with older rows saved aside and anything doubtful sent to review instead of being guessed.",
     points: [
       "Preview shows which records will be kept before you create anything; IDs match exactly, including case and value type.",
       "You can spot records tied on date, with invalid dates or no ID, in Review dates instead of guessing which is newest.",
@@ -992,7 +992,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zed-agent-tasks": {
     intro:
-      "Keep the exact code you want to ask about, with its file name and line number attached, ready to hand to an assistant.",
+      "**Keep the exact code you want to ask about, with its file name and line number attached**, ready to hand to an assistant.",
     points: [
       "The saved copy carries where it came from, so a question later still points at the right lines.",
     ],
@@ -1001,7 +1001,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zed-cursor-mode": {
     intro:
-      "Make Zed look and feel like Cursor: matte Cursor Dark Midnight and Cursor Light themes, with the keybindings your hands already know.",
+      "**Make Zed look and feel like Cursor**: matte Cursor Dark Midnight and Cursor Light themes, with the keybindings your hands already know.",
     points: [
       "Themes follow your system: Cursor Dark Midnight in dark mode and Cursor Light in light mode.",
       "The VS Code base keymap comes with Cursor shortcuts such as Cmd+P, Cmd+B, Cmd+J, Cmd+L and Cmd+K, without clashing with your own.",
@@ -1012,7 +1012,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "code-server-ask-selection": {
     intro:
-      "Copy the code you selected, with its file name, in one step, ready to paste into a chat.",
+      "**Copy the code you selected, with its file name, in one step**, ready to paste into a chat.",
     points: [
       "Works from the editor context menu or the Command Palette, and only runs when you have a selection.",
       "If copying fails, a message tells you to check clipboard access and try again.",
@@ -1022,7 +1022,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "code-server-route-comments": {
     intro:
-      "Let an agent act on a review note you already wrote in the code, and inspect its targeted edit before it touches your file.",
+      "**Let an agent act on a review note you already wrote in the code**, and inspect its targeted edit before it touches your file.",
     points: [
       "A // @Claude or // @ChatGPT note becomes a proposed edit scoped with document symbols, shown in a diff preview.",
       "Apply reviewed edit accepts it and Discard reviewed edit throws it away, both from the editor title bar while reviewing.",
@@ -1032,7 +1032,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zen-agent-split-view": {
     intro:
-      "Keep Zen beside your full Agent-Native chat in one window, so a page and the conversation about it stay on screen together.",
+      "**Keep Zen beside your full Agent-Native chat in one window**, so a page and the conversation about it stay on screen together.",
     points: [
       "You can open it with one click instead of switching windows back and forth.",
       "You need macOS window control for it.",
@@ -1042,7 +1042,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zen-ask-my-tabs": {
     intro:
-      "Ask your assistant about the pages you choose, and see exactly what will be shared before anything is sent.",
+      "Ask your assistant about the pages you choose, and **see exactly what will be shared before anything is sent**.",
     points: [
       "Pick the tabs that matter instead of sharing your whole browsing session.",
       "Edit what goes to the assistant before you send it.",
@@ -1052,7 +1052,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zen-link-scrolling": {
     intro:
-      "Scroll two versions of a document together in split view, so the matching places stay lined up as you read.",
+      "**Scroll two versions of a document together in split view**, so the matching places stay lined up as you read.",
     points: [
       "Both sides move together instead of you scrolling each one back to the same spot.",
     ],
@@ -1061,7 +1061,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zen-smart-history": {
     intro:
-      "Find a past visit again by searching your history for one site within a date range, without opening the full history list.",
+      "**Find a past visit again by searching your history for one site within a date range**, without opening the full history list.",
     points: [
       "Search runs from the keyboard against your browser history for that one site.",
       "Narrowing by date range cuts a long history down to the visit you remember.",
@@ -1071,7 +1071,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zen-tab-cleanup": {
     intro:
-      "Close duplicate and idle tabs in one pass, and bring them back later when you actually need them.",
+      "Close duplicate and idle tabs in one pass, and **bring them back later when you actually need them**.",
     points: [
       "Duplicates and tabs you have left idle stop crowding the tab bar in a single cleanup.",
       "Closed tabs can be restored later rather than lost.",
@@ -1081,7 +1081,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zen-website-redesign": {
     intro:
-      "Give one site its own reading style, with a type size and contrast that stay saved for that site.",
+      "**Give one site its own reading style**, with a type size and contrast that stay saved for that site.",
     points: [
       "The setting is per site, so one hard-to-read page gets bigger, higher-contrast text without changing every other site.",
     ],
@@ -1090,7 +1090,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "appflowy-assistant": {
     intro:
-      "Ask an assistant about text you selected on a page, without copying it somewhere else first.",
+      "**Ask an assistant about text you selected on a page**, without copying it somewhere else first.",
     points: [
       "The question goes with the selection you picked, so the answer is about that passage rather than the whole page.",
     ],
@@ -1098,7 +1098,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "appflowy-agent-mentions": {
     intro:
-      "Tag @Claude or @ChatGPT at the end of a paragraph or on a selected passage, and get the reply right beside your note.",
+      "Tag @Claude or @ChatGPT at the end of a paragraph or on a selected passage, and **get the reply right beside your note**.",
     points: [
       "Only the chosen text and your question go to the local assistant thread, and you check the recipient and text before choosing Ask.",
       "Choose Copy reply or Insert below; Undo removes an inserted paragraph, and closing the dialog leaves your note untouched.",
@@ -1109,7 +1109,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mailcraft-check-audience": {
     intro:
-      "Catch a Reply All that quietly picked up a new, external or lookalike recipient before you send it.",
+      "**Catch a Reply All that quietly picked up a new, external or lookalike recipient** before you send it.",
     points: [
       "Recipients added since the previous reply are highlighted alongside external domains and lookalike addresses.",
       "Remove an unexpected recipient in one click from the inline strip, with Undo remove to bring it back.",
@@ -1120,7 +1120,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mail-priority-inbox": {
     intro:
-      "See the conversations that need your attention first, grouped High, Medium and Low, instead of one undifferentiated list.",
+      "**See the conversations that need your attention first, grouped High, Medium and Low**, instead of one undifferentiated list.",
     points: [
       "Priority sort works in the inbox view; connect an AI provider to use it.",
       "We haven’t tested how well it sorts real mail, so treat the groups as a starting order, not a verdict.",
@@ -1129,7 +1129,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mail-split-pane": {
     intro:
-      "Keep your inbox list on the left and read the selected conversation on the right, without opening each message in turn.",
+      "**Keep your inbox list on the left and read the selected conversation on the right**, without opening each message in turn.",
     points: [
       "The list stays put while you read, so the next message is one click away.",
       "You need a window at least 1024 px wide.",
@@ -1139,14 +1139,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mail-compose-dock": {
     intro:
-      "Write a draft while keeping your inbox in view, instead of a compose window covering the mail you are answering.",
+      "Write a draft while **keeping your inbox in view**, instead of a compose window covering the mail you are answering.",
     points: ["The messages behind your draft stay visible while you write."],
     howTo:
       "Start a new message with the compose dock on; your inbox stays in view behind the draft.",
   },
   "mail-unanswered-questions": {
     intro:
-      "Spot the question in someone’s message that your draft hasn’t answered, before you send the reply.",
+      "**Spot the question in someone’s message that your draft hasn’t answered**, before you send the reply.",
     points: [
       "It points out gaps between what was asked and what your draft covers.",
       "We haven’t tested it on real mail, so compare an important reply with the original before sending.",
@@ -1156,7 +1156,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "opencode-review": {
     intro:
-      "Work through an agent’s changes file by file, marking each one reviewed so you always know what is left.",
+      "**Work through an agent’s changes file by file**, marking each one reviewed so you always know what is left.",
     points: [
       "Marking a file reviewed jumps you to the next unreviewed file, with progress shown after your first mark.",
       "Marks are kept for the session across restarts, and a file’s mark clears when the agent changes it again.",
@@ -1167,7 +1167,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "opencode-diff-bookmarks": {
     intro:
-      "Pin the files and diff hunks you keep coming back to, and see reviewed progress per workspace at a glance.",
+      "**Pin the files and diff hunks you keep coming back to**, and see reviewed progress per workspace at a glance.",
     points: [
       "Press B for the bookmark toggle, or M to toggle the reviewed-progress count such as 3/7 reviewed.",
       "You see the jump rail only while bookmarks exist; it disappears when the list is empty.",
@@ -1178,7 +1178,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "helio-arpeggio-patterns": {
     intro:
-      "Play a selected chord as a pattern instead of writing the notes out one by one.",
+      "Play a selected chord as a pattern **instead of writing the notes out one by one**.",
     points: [
       "You can pick Up, Down, Up and down, Alberti or Sparkle, all built from the chord’s lowest three tones.",
     ],
@@ -1186,7 +1186,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "helio-custom-scale": {
     intro:
-      "Add a scale of your own to Helio’s scale picker, starting from an editable blues scale.",
+      "**Add a scale of your own to Helio’s scale picker**, starting from an editable blues scale.",
     points: [
       "Use this if you haven’t added custom scales yet; the starting blues scale can be edited to your own notes.",
     ],
@@ -1195,7 +1195,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "syncthing-sync-help": {
     intro:
-      "Copy a sync report to share when something is wrong, after checking exactly what it contains.",
+      "**Copy a sync report to share when something is wrong**, after checking exactly what it contains.",
     points: [
       "You can share the report without exposing folder names, paths or device IDs.",
     ],
@@ -1203,7 +1203,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "syncthing-test-ignores": {
     intro:
-      "See which ignore rule matches a path before you save it, instead of finding out from the next sync gone wrong.",
+      "**See which ignore rule matches a path before you save it**, instead of finding out from the next sync gone wrong.",
     points: [
       "Paste relative paths into Ignore Patterns and the first matching rule is shown.",
     ],
@@ -1212,7 +1212,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "memos-carry-unfinished": {
     intro:
-      "Start the next memo with only the tasks you didn’t finish, linked back to the memo they came from.",
+      "**Start the next memo with only the tasks you didn’t finish**, linked back to the memo they came from.",
     points: [
       "You start from only the unchecked tasks; checked ones stay behind.",
     ],
@@ -1221,7 +1221,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "memos-split-headings": {
     intro:
-      "Turn one long memo into a linked memo per Markdown heading, after reviewing what will be created.",
+      "**Turn one long memo into a linked memo per Markdown heading**, after reviewing what will be created.",
     points: [
       "You can open each heading as its own linked memo instead of scrolling one long memo.",
     ],
@@ -1229,7 +1229,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "design-check-tap-zones": {
     intro:
-      "Highlight touch targets that are too small or overlap each other, so a phone layout doesn’t hide the problem until testing.",
+      "**Highlight touch targets that are too small or overlap each other**, so a phone layout doesn’t hide the problem until testing.",
     points: [
       "You see only the flagged targets highlighted, so the rest of the screen stays readable.",
     ],
@@ -1238,7 +1238,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "design-stress-text": {
     intro:
-      "See whether labels still fit when they grow by about 35%, the way translated text often does, without changing your design.",
+      "**See whether labels still fit when they grow by about 35%**, the way translated text often does, without changing your design.",
     points: [
       "The expansion is a preview only; your design itself is not changed.",
     ],
@@ -1247,7 +1247,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mermaid-rename-node": {
     intro:
-      "Rename a flowchart node ID only after seeing every line that will change.",
+      "Rename a flowchart node ID **only after seeing every line that will change**.",
     points: [
       "The preview lists each affected line before anything is renamed.",
     ],
@@ -1255,7 +1255,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mermaid-number-edges": {
     intro:
-      "Click the number beside a flowchart arrow to jump straight to that arrow’s line of code.",
+      "Click the number beside a flowchart arrow to **jump straight to that arrow’s line of code**.",
     points: [
       "You no longer have to search the source for the arrow you clicked.",
     ],
@@ -1264,21 +1264,21 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "graphviz-trace-branch": {
     intro:
-      "See which rendered nodes a chosen node can never reach, without rewriting your DOT source.",
+      "**See which rendered nodes a chosen node can never reach**, without rewriting your DOT source.",
     points: ["Unreachable nodes dim in place, and Escape clears the trace."],
     howTo:
       "Right-click any rendered node to dim unreachable nodes. Press Escape to clear.",
   },
   "graphviz-shortest-route": {
     intro:
-      "See the route with the fewest edges between two nodes, highlighted on the rendered graph.",
+      "**See the route with the fewest edges between two nodes, highlighted on the rendered graph**.",
     points: ["You pick the start node and destination right on the diagram."],
     howTo:
       "Right-click a start node, click a destination, and the shortest route is highlighted.",
   },
   "deckcraft-estimate-pacing": {
     intro:
-      "See which slides take longer to present than the time you set for them, before you run long in front of people.",
+      "**See which slides take longer to present than the time you set for them**, before you run long in front of people.",
     points: [
       "You can see the basis for each result: 130 words per minute, with one minute allowed for an untimed slide.",
       "Choose a result to open its speaker notes, and step between results with Previous and Next.",
@@ -1289,7 +1289,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "deckcraft-flag-overflow": {
     intro:
-      "Jump to the text boxes that still spill past their edges after auto-fit has shrunk everything it can.",
+      "**Jump to the text boxes that still spill past their edges** after auto-fit has shrunk everything it can.",
     points: [
       "The check uses the laid-out lines and the actual text frame after auto-fit, and selecting a result opens that text box on its slide.",
       "It makes no edits; run it again after changing text or box sizes.",
@@ -1299,7 +1299,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "cadcraft-total-paths": {
     intro:
-      "Add up path lengths by layer and copy the totals for a cutting estimate, without measuring objects one at a time.",
+      "**Add up path lengths by layer and copy the totals for a cutting estimate**, without measuring objects one at a time.",
     points: [
       "Select objects first to limit the calculation; with no selection, every layer of the active space counts, including hidden ones.",
       "You count lines, arcs, circles and lightweight polylines in drawing units; blocks and unsupported geometry are skipped, and overlaps count separately.",
@@ -1309,7 +1309,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "cadcraft-group-circles": {
     intro:
-      "Compare circle diameters and copy center coordinates by layer, ready to check which circles are holes before machining.",
+      "Compare circle diameters and copy center coordinates by layer, **ready to check which circles are holes before machining**.",
     points: [
       "Expand a diameter to see its layers, handles and centers in drawing units, and copy the full schedule for a spreadsheet.",
       "Only standalone circles count. With no selection, all layers of the active space are included, even hidden ones.",
@@ -1319,7 +1319,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "materialcraft-find-dead-ends": {
     intro:
-      "Jump to the branches of a material graph that never reach an output, so dead work stops hiding in the graph.",
+      "**Jump to the branches of a material graph that never reach an output**, so dead work stops hiding in the graph.",
     points: [
       "The check walks back from every output and groups unused nodes into branches; choosing one frames it in the graph.",
       "Annotations are ignored and nothing is deleted. The check makes no edits.",
@@ -1329,7 +1329,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "materialcraft-trace-impact": {
     intro:
-      "See the shortest path from a selected node to each output it affects, before you change something upstream.",
+      "**See the shortest path from a selected node to each output it affects**, before you change something upstream.",
     points: [
       "Choose an output to frame its shortest path from the node.",
       "Shared paths and cycles are counted once per output. The check makes no edits.",
@@ -1339,7 +1339,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "solidcraft-check-bed-fit": {
     intro:
-      "Test a solid against your printer’s volume in all six axis orientations, and see the best-fitting way to print it.",
+      "**Test a solid against your printer’s volume in all six axis orientations**, and see the best-fitting way to print it.",
     points: [
       "Compare one body or all bodies combined against popular printer volumes or a custom X, Y, Z envelope.",
       "Edge clearance in your design units shows usable volume, spare margin or exact overages, with the lowest-Z best fit easy to spot.",
@@ -1350,7 +1350,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "solidcraft-compare-blanks": {
     intro:
-      "Compare rectangular billet and round bar stock for a solid before you cut it, including how much material each option wastes.",
+      "**Compare rectangular billet and round bar stock for a solid before you cut it**, including how much material each option wastes.",
     points: [
       "Set machining allowance per side and choose auto best-yield or a specific turning axis, X, Y or Z.",
       "Round dimensions up to standard stock increments to see exact blank volume, chips removed and material yield percentage per solid.",
@@ -1361,7 +1361,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "presenton-comments": {
     intro:
-      "Ask @Claude to tighten a slide or clarify its main point, right in that slide’s comment thread.",
+      "Ask @Claude to tighten a slide or clarify its main point, **right in that slide’s comment thread**.",
     points: [
       "Only the selected slide and the posted comment are shared, and the reply comes back on the same thread.",
       "Ordinary comments stay local, and your saved work remains when the mod is turned off.",
@@ -1371,7 +1371,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "presenton-flag-overflow": {
     intro:
-      "Step through a deck to find the slides whose text still clips, instead of discovering them in the export.",
+      "Step through a deck to find the slides whose text still clips, **instead of discovering them in the export**.",
     points: [
       "After the slide fonts load, stepping covers HTML and standard slides with clipped text.",
       "Check images, charts and older layouts by eye; standard slides use the export layout, which can differ slightly from the canvas.",
@@ -1382,7 +1382,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "audacity-detect-plosives": {
     intro:
-      "Label the pops and thumps in a voice recording so you can fix each one where it happens.",
+      "Label the pops and thumps in a voice recording **so you can fix each one where it happens**.",
     points: [
       "It compares energy in the 20–70 Hz band with the voice above 150 Hz and labels likely pops on a new label track.",
       "Review the results, since rumble and low voices can also trigger the detector. Your audio is never changed.",
@@ -1392,7 +1392,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "audacity-tame-sibilance": {
     intro:
-      "Soften harsh S and SH sounds in a voice recording without turning the whole voice down.",
+      "Soften harsh S and SH sounds in a voice recording **without turning the whole voice down**.",
     points: [
       "The voice splits at a crossover (5500 Hz by default) and only the upper band is turned down when it passes the threshold.",
       "Set the reduction to zero to bypass processing. Undo in Audacity restores the original audio.",
@@ -1402,7 +1402,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "lapce-review-changes": {
     intro:
-      "Step through a Git project’s changes from the menu bar and mark what you have actually checked.",
+      "Step through a Git project’s changes from the menu bar and **mark what you have actually checked**.",
     points: [
       "Next Unreviewed skips straight past completed changes to what is left.",
       "Marks are scoped to the Store profile and project, and editing a hunk clears its mark. Requires the macOS Git command line tools.",
