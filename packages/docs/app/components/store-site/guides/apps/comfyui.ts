@@ -1,3 +1,4 @@
+import { midjourneyPerformance } from "../midjourney-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -35,6 +36,7 @@ export const comfyui: AppGuide = {
   comparison: "Features",
   tradeoff:
     "Midjourney lets you start with a few words and steer the style by ranking pictures. In ComfyUI you choose the model to suit the job, whether you’re drawing a comic, enlarging a photo or making a video.",
+  performance: midjourneyPerformance.summary,
   compatibility: {
     heading: "Can you use your Midjourney pictures in ComfyUI?",
     table: {

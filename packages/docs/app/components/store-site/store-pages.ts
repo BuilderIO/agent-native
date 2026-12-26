@@ -15,6 +15,7 @@ import {
   isLinuxOnly,
   isReleased,
   storeApps,
+  withdrawnMods,
 } from "./store-content";
 import { storeDownloadHash } from "./store-destination";
 import { notPlainlyOpenSource } from "./store-license";
@@ -141,6 +142,9 @@ function modMarkdown(
     "# " + name,
     "",
     messages.store.modDetail.host.replace("{{app}}", host),
+    ...(withdrawnMods.has(mod.id)
+      ? ["", messages.store.modDetail.unavailable.replace("{{name}}", name)]
+      : []),
     "",
     "## " +
       ("id" in detail
@@ -190,6 +194,7 @@ function modMarkdown(
       ? [
           `![${locale === "en-US" ? still.alt : name}](${still.poster})` +
             creditText(still.poster.split("?")[0] ?? ""),
+          ...(still.spedUp ? ["", messages.store.modDetail.spedUp] : []),
         ]
       : [
           ...("id" in detail && detail.before

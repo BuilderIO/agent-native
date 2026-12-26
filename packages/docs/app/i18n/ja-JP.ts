@@ -1214,6 +1214,8 @@ const jaJP = {
         "{{app}} は {{product}} に代わるオープンソースのアプリです。無料でダウンロードし、Agent-Native でカスタマイズできます。",
       appInfo:
         "{{app}} を無料でダウンロードし、Agent-Native でカスタマイズできます。",
+      unavailable: "{{name}}は現在インストールできません。",
+      spedUp: "録画は早送りしています。",
       get: "Agent-Native で入手",
       selectMod: "{{app}} のページで Mod から「{{name}}」を選びます。",
       before: "変更前",
@@ -4398,6 +4400,8 @@ const jaJP = {
     sourceLink: "無料のオープンソース",
   },
   speed: {
+    pictureAppsTimed:
+      "InvokeAIとComfyUIの速度のグレードは、同じMacで同じモデルを使い、この2つのアプリだけを比べたものです。それでも、どちらのアプリでも1枚につき少なくとも1分かかりました。計測したのは、開発元が公開している2026年12月16日時点のコードのComfyUIで、当サイトの「入手」ボタンでインストールされる変更版ではありません。Midjourneyはこのテストに含まれていません。",
     separateTests:
       "{{shared}}は2つの比較に含まれています。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
     timedVersion:

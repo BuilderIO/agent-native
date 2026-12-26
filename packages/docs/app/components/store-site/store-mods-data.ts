@@ -7,6 +7,7 @@ import {
   isListed,
   isReleased,
   groupForApp,
+  withdrawnMods,
 } from "./store-content";
 import { publicHost, unlistedHosts } from "./store-mod-hosts";
 
@@ -15,7 +16,14 @@ import { publicHost, unlistedHosts } from "./store-mod-hosts";
  * and after pictures, over a still of its finished result. Cards and rows start on
  * that still too, so the picture matches the clip.
  */
-export type ModClip = StoreClip & { alone?: { poster: string; alt: string } };
+export type ModClip = StoreClip & {
+  alone?: {
+    poster: string;
+    alt: string;
+    /** The recording plays faster than the app does. The page says so. */
+    spedUp?: boolean;
+  };
+};
 
 const siteClips: Record<string, ModClip> = {
   "excalidraw-code-window": {
@@ -1092,11 +1100,27 @@ const siteClips: Record<string, ModClip> = {
       alt: "Syncthing with a made-up Harbor Schedules folder. Copy a sync report in the Help menu opens a short report without folder names, paths or device IDs. Copy changes to Copied, then Close returns to the start.",
     },
   },
+  "photocraft-smooth-brush": {
+    src: "/store-preview/mods/photocraft-smooth-brush.mp4?v=0c3e56b7bf",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/photocraft-smooth-brush-result.webp?v=d8e1e33a46",
+      alt: "Drawing four loops in PhotoCraft with the Smooth brush mod; the line stays round.",
+      spedUp: true,
+    },
+  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
   const clips: Record<string, StoreClip> = videos;
   return siteClips[mod.id] ?? clips[mod.id];
+}
+
+/** Cards and rows hold back the clip of a mod people can’t install. */
+export function modCardVideo(mod: Mod) {
+  return withdrawnMods.has(mod.id) ? undefined : modVideo(mod);
 }
 
 export const mods = [
@@ -2036,7 +2060,8 @@ export function modPoster(mod: Mod) {
 /** Cards and rows show an 800 pixel copy of that still. Export it again with the still. */
 export function modCardPoster(mod: Mod) {
   return (
-    modVideo(mod)?.alone?.poster.replace(".webp", "-800.webp") ?? modImage(mod)
+    modCardVideo(mod)?.alone?.poster.replace(".webp", "-800.webp") ??
+    modImage(mod)
   );
 }
 
