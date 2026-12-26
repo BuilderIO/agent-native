@@ -40,6 +40,8 @@ export type ReviewSample = {
         bars: readonly Bar[];
       };
   releases: DatedReleases | undefined;
+  /** Edition note when the review grades a different edition than Get installs. */
+  editionNote?: string;
   note:
     | { heading: string; text: string; reports?: Reports; anchor?: string }
     | undefined;
@@ -113,6 +115,11 @@ const selections: Partial<Record<string, readonly [string, string, string]>> = {
   calendar: ["google-events", "booking", "focus"],
   "super-productivity": ["repeating", "subtasks", "share-project"],
 };
+/** When the review grades a different edition than the one Get installs. */
+const editionNotes: Partial<Record<string, string>> = {
+  mailcraft: "Desktop app features: Get installs the web edition.",
+};
+
 type Chart = NonNullable<ReviewSample["chart"]>;
 
 function results(
@@ -533,7 +540,15 @@ export function reviewSample(review: AppGuide): ReviewSample | undefined {
     apps: [...apps],
   });
   if (!table) throw new Error("Missing review rows: " + review.id);
-  return { apps, features, chart, releases, note, count: table.rows.length };
+  return {
+    apps,
+    features,
+    chart,
+    releases,
+    note,
+    editionNote: editionNotes[review.id],
+    count: table.rows.length,
+  };
 }
 export const reviewSampleCopy = {
   heading: (name: string) => `Inside our full ${name} review`,
@@ -564,7 +579,7 @@ export const allFeaturesPath = (review: string) => review + "#feature-table";
 
 /** The same sample for the page's Markdown edition. */
 export function reviewSampleMarkdown(
-  { apps, features, count, chart, releases, note }: ReviewSample,
+  { apps, features, count, chart, releases, note, editionNote }: ReviewSample,
   labels: Record<Status, string>,
   path: string,
 ) {
@@ -573,6 +588,7 @@ export function reviewSampleMarkdown(
   return [
     "## " + copy.heading(apps[0]),
     "",
+    ...(editionNote ? [editionNote, ""] : []),
     `| ${[copy.features, ...apps].join(" | ")} |`,
     "| --- | --- | --- |",
     ...features.map(
