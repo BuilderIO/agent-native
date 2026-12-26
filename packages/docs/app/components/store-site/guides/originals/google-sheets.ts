@@ -13,8 +13,8 @@ export const googleSheets: OriginalGuide = {
     {
       kind: "images",
       id: "gridcraft-formulas",
-      heading: "Will a price lookup give the same answer?",
-      body: "**GridCraft for Mac and Excel found the same monitor arm price with XLOOKUP.** We tried it on a small price list in the Mac app, so check a copy of your own sheet before you move.",
+      heading: "Can I trust a price lookup?",
+      body: "**GridCraft and Excel returned the same price with XLOOKUP on a small list.** We compared the Mac apps, so check a few prices in your own download before using it for orders.",
       images: [
         {
           label: "GridCraft, Mac app",
