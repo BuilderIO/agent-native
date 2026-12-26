@@ -571,12 +571,12 @@ export const pixeloramaHeart: StudyClip = {
   alt: "A blank 64 by 64 canvas in Pixelorama with horizontal symmetry turned on. Drawing one side of a pixel heart mirrors the other half live, then Undo clears the canvas.",
 };
 
-export const cadcraftPlan: StudyClip = {
-  src: "/store-preview/apps/cadcraft-clip.mp4?v=e21b41f4ed",
-  poster: "/store-preview/apps/cadcraft-clip.webp?v=b4dd618b34",
+export const cadcraftMenu: StudyClip = {
+  src: "/store-preview/apps/cadcraft-clip.mp4?v=4236395546",
+  poster: "/store-preview/apps/cadcraft-clip.webp?v=e03c486696",
   width: 1280,
   height: 800,
-  alt: "A made-up studio floor plan in CADCraft. The view zooms in on the window line marked Glazing 5600, then zooms back out.",
+  alt: "Three circles on a CADCraft grid with Tool Sets, Layers and Properties open. The pointer opens the File menu, moves down to Save, then clicks File again to close the menu without saving.",
   caption: "The drawing is made up.",
 };
 

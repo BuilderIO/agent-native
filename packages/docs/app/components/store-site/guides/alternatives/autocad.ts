@@ -1,4 +1,4 @@
-import { cadcraftPlan, clipSlide } from "../clips";
+import { cadcraftMenu, clipSlide } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -109,7 +109,7 @@ export const autocadAlternatives: AlternativesGuide = {
           caption:
             "We drew this plate with two vents for CADCraft 0.21.0 on the web.",
         },
-        clipSlide(cadcraftPlan),
+        clipSlide(cadcraftMenu),
         {
           src: "/store-preview/guides/autocad/plan-cadcraft.webp",
           width: 1559,

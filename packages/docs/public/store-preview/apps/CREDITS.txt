@@ -2847,8 +2847,7 @@ cadcraft-clip.mp4
 cadcraft-clip.webp
 cadcraft-clip-640.webp
 cadcraft-clip-960.webp
-  Recorded in CADCraft 0.21.0 (MIT or Apache-2.0) web edition zooming to the dimensioned glazing in an invented studio plan. We captured it frame by frame and sped it up.
-  https://github.com/storytold/cadcraft
+  Recorded in CADCraft 0.21.0 (MIT or Apache-2.0, web edition), with a made-up drawing of three circles. We trimmed static pauses, sped it up and added the pointer.
 
 freecad-clip.mp4
 freecad-clip.webp

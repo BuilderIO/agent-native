@@ -2868,7 +2868,7 @@ for (const file of [
     maker: "CADCraft 0.21.0",
     href: "https://github.com/storytold/cadcraft",
     suffix:
-      " (MIT or Apache-2.0) web edition zooming to the dimensioned glazing in an invented studio plan. We captured it frame by frame and sped it up.",
+      " (MIT or Apache-2.0, web edition), with a made-up drawing of three circles. We trimmed static pauses, sped it up and added the pointer.",
   });
 }
 for (const file of [
