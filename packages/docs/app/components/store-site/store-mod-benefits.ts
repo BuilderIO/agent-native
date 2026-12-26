@@ -290,7 +290,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Turn database tables and their foreign keys into an editable Mermaid diagram for a README.",
     points: [
-      "Select orders alone and a linked customers table still appears by name. Select both to include both sets of columns.",
+      "You can paste the diagram into a README and edit its text as your schema changes.",
       "DBeaver reads column and constraint metadata from the connection. It doesn’t query the rows or send the schema to an assistant.",
     ],
     howTo:
