@@ -192,9 +192,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You’ll need a Storybook running locally. Enter its address in Agent-Native to open it in a separate tab beside your coding agent.",
   ],
   deckcraft: [
-    "DeckCraft is a free slide editor for people who write their own talks. If you’ve used PowerPoint, you’ll recognize the tabs, slide thumbnails and space for speaker notes.",
-    "For a lesson, put a question on one slide and the answer on the next. Drag the pair into place and keep your explanation in the notes.",
-    "This web edition can’t use fonts installed on your computer. Check line breaks and symbols in imported slides, and rehearse any video or complex animations on the computer you’ll present from.",
+    "DeckCraft is a free slide editor for people who write and present their own talks. PowerPoint users will recognize the tabs, thumbnails and speaker notes.",
+    "Arrange a lesson in the slide sorter, add charts and pictures, and keep longer explanations in your notes.",
+    "This version can’t use fonts installed on your computer. Check line breaks and symbols, and rehearse video and animations on the computer you’ll use.",
   ],
   gridcraft: [
     "GridCraft is a free spreadsheet editor for people who work on Excel files on their own. Saving downloads a new copy.",
