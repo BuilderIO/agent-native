@@ -451,6 +451,42 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "In a Reply All draft, click Check audience in the compose bar before sending.",
   },
+  "mail-priority-inbox": {
+    intro:
+      "See the conversations that need your attention first, grouped High, Medium and Low, instead of one undifferentiated list.",
+    points: [
+      "Priority sort works in the inbox view; connect an AI provider to use it.",
+      "We haven’t tested how well it sorts real mail, so treat the groups as a starting order, not a verdict.",
+    ],
+    howTo: "Turn on Priority Inbox, then work the High group first.",
+  },
+  "mail-split-pane": {
+    intro:
+      "Keep your inbox list on the left and read the selected conversation on the right, without opening each message in turn.",
+    points: [
+      "The list stays put while you read, so the next message is one click away.",
+      "Needs a window at least 1024 px wide.",
+    ],
+    howTo:
+      "Turn on the reading pane; the conversation opens beside your inbox list.",
+  },
+  "mail-compose-dock": {
+    intro:
+      "Write a draft while keeping your inbox in view, instead of a compose window covering the mail you are answering.",
+    points: ["The messages behind your draft stay visible while you write."],
+    howTo:
+      "Start a new message with the compose dock on; your inbox stays in view behind the draft.",
+  },
+  "mail-unanswered-questions": {
+    intro:
+      "Spot the question in someone’s message that your draft hasn’t answered, before you send the reply.",
+    points: [
+      "It points out gaps between what was asked and what your draft covers.",
+      "We haven’t tested it on real mail, so compare an important reply with the original before sending.",
+    ],
+    howTo:
+      "Write your reply with Unanswered questions on; anything it flags is something to answer or drop deliberately.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
