@@ -4,8 +4,6 @@ import type { AlternativesGuide } from "../types";
 export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
   lead: "**Google Photos is still the easiest way to keep a family’s pictures backed up and searchable.** **Ente Photos** and **Immich** offer the same kind of search with more control: Ente encrypts your library and can store it for you, and Immich keeps everything on a server you look after.",
-  heroNote:
-    "This guide covers the full version from immich.app. The Agent-Native version runs on one Intel or AMD Linux computer with Docker. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. We haven’t tried phone backup or shared albums in the Agent-Native version.",
   overview:
     "**Ente is the easier move, because it can host your library for you, with 10 GB free.** Immich always needs your own server and suits big libraries kept by someone comfortable looking after one.",
   original: {
@@ -229,7 +227,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Immich gives you Google Photos’ comforts on a drive you control, but **you become the person who keeps the server running.**",
+          "This guide covers the full version from immich.app. The Agent-Native version runs on one Intel or AMD Linux computer with Docker. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. We haven’t tried phone backup or shared albums in the Agent-Native version. Immich gives you Google Photos’ comforts on a drive you control, but **you become the person who keeps the server running.**",
         good: [
           "**Finding photos feels familiar.** Immich’s guides describe searching by face or subject and browsing a map. One user keeps Google Photos around just for editing.",
           "**Storage costs only the drive.** Immich charges no subscription for space on your own drive, which adds up for big libraries and lots of video.",
