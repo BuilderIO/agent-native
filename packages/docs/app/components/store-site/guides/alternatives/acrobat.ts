@@ -79,7 +79,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           text: '…the minute you open a PDF it starts with a compulsory "AI assistant" popup, whether you like it or not',
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50070142",
-          emphasis: "a compulsory \"AI assistant\" popup",
+          emphasis: 'a compulsory "AI assistant" popup',
         },
       ],
       link: ["Visit Adobe Acrobat", "https://www.adobe.com/acrobat.html"],

@@ -424,7 +424,8 @@ export const word: GuideData = {
           text: "I wrote my whole dissertation in LibreOffice Writer without any issues.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48342551",
-          emphasis: "whole dissertation in LibreOffice Writer without any issues",
+          emphasis:
+            "whole dissertation in LibreOffice Writer without any issues",
         },
         {
           text: "I can use it and exchange documents with people using Word without problem in the enormous majority of the cases.",

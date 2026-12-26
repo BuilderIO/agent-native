@@ -196,7 +196,7 @@ export const acrobat: GuideData = {
           text: 'the minute you open a PDF it starts with a compulsory "AI assistant" popup, whether you like it or not',
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50070142",
-          emphasis: "a compulsory \"AI assistant\" popup",
+          emphasis: 'a compulsory "AI assistant" popup',
         },
         {
           text: "Acrobat is indeed frustratingly slow just starting up without even rendering anything.",
