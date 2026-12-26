@@ -814,7 +814,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Pin the files and diff hunks you keep coming back to, and see reviewed progress per workspace at a glance.",
     points: [
       "Press B for the bookmark toggle, or M to toggle the reviewed-progress count such as 3/7 reviewed.",
-      "The slim jump rail appears only when bookmarks exist and disappears when empty.",
+      "You see the jump rail only while bookmarks exist; it disappears when the list is empty.",
       "Bookmarks and reviewed marks persist locally per workspace and clear automatically when a file’s diff changes.",
     ],
     howTo:
@@ -824,7 +824,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Play a selected chord as a pattern instead of writing the notes out one by one.",
     points: [
-      "Five patterns are included: Up, Down, Up and down, Alberti and Sparkle, built from the chord’s lowest three tones.",
+      "You can pick Up, Down, Up and down, Alberti or Sparkle, all built from the chord’s lowest three tones.",
     ],
     howTo: "Select a chord, then apply one of the five arpeggio patterns.",
   },
@@ -840,7 +840,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "syncthing-sync-help": {
     intro:
       "Copy a sync report to share when something is wrong, after checking exactly what it contains.",
-    points: ["Folder names, paths and device IDs stay private in the report."],
+    points: [
+      "You can share the report without exposing folder names, paths or device IDs.",
+    ],
     howTo: "Open Help, review the report, then copy it.",
   },
   "syncthing-test-ignores": {
@@ -856,7 +858,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Start the next memo with only the tasks you didn’t finish, linked back to the memo they came from.",
     points: [
-      "Checked tasks stay behind; only unchecked ones are copied into the new memo.",
+      "You start from only the unchecked tasks; checked ones stay behind.",
     ],
     howTo:
       "Run Carry unfinished on a memo to copy its unchecked tasks into a new linked memo.",
@@ -865,7 +867,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Turn one long memo into a linked memo per Markdown heading, after reviewing what will be created.",
     points: [
-      "Each heading gets its own memo, linked to the original, instead of one long scroll.",
+      "You can open each heading as its own linked memo instead of scrolling one long memo.",
     ],
     howTo: "Review the headings, then create a linked memo for each one.",
   },
@@ -873,7 +875,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Highlight touch targets that are too small or overlap each other, so a phone layout doesn’t hide the problem until testing.",
     points: [
-      "Only the flagged targets are highlighted, leaving the rest of the screen readable.",
+      "You see only the flagged targets highlighted, so the rest of the screen stays readable.",
     ],
     howTo:
       "Turn on Check tap zones in the preview checks to highlight small or overlapping touch targets.",
@@ -899,7 +901,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Click the number beside a flowchart arrow to jump straight to that arrow’s line of code.",
     points: [
-      "Edges are numbered in the rendered diagram, so finding the matching source line is one click.",
+      "You no longer have to search the source for the arrow you clicked.",
     ],
     howTo:
       "Click the number beside a flowchart arrow to jump to its line of code.",
@@ -914,9 +916,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "graphviz-shortest-route": {
     intro:
       "See the route with the fewest edges between two nodes, highlighted on the rendered graph.",
-    points: [
-      "Works directly on the diagram: pick a start node, then click the destination.",
-    ],
+    points: ["You pick the start node and destination right on the diagram."],
     howTo:
       "Right-click a start node, click a destination, and the shortest route is highlighted.",
   },
@@ -924,7 +924,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "See which slides take longer to present than the time you set for them, before you run long in front of people.",
     points: [
-      "The estimate uses 130 words per minute and each slide’s saved timing, or one minute for an untimed slide.",
+      "You can see the basis for each result: 130 words per minute, with one minute allowed for an untimed slide.",
       "Choose a result to open its speaker notes, and step between results with Previous and Next.",
       "The check makes no edits; run it again after editing your notes.",
     ],
@@ -946,7 +946,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Add up path lengths by layer and copy the totals for a cutting estimate, without measuring objects one at a time.",
     points: [
       "Select objects first to limit the calculation; with no selection, every layer of the active space counts, including hidden ones.",
-      "Lines, arcs, circles and lightweight polylines count in drawing units; blocks and unsupported geometry are skipped, and overlaps count separately.",
+      "You count lines, arcs, circles and lightweight polylines in drawing units; blocks and unsupported geometry are skipped, and overlaps count separately.",
       "The calculation makes no edits to your drawing.",
     ],
     howTo: "Choose Tools → Total paths, then copy the totals by layer.",
