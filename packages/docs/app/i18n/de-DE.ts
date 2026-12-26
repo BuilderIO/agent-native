@@ -1264,7 +1264,7 @@ const deDE = {
     media: "Audio und Video",
     popularMods: "Beliebte Mods",
     searchMods: "Mods suchen",
-    viewMod: "Mod ansehen",
+    viewDetails: "Ansehen",
     linuxOnly: "Nur für Linux",
     overview: "Überblick",
     sort: "Sortieren nach",

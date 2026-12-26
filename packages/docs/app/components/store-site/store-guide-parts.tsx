@@ -1,5 +1,5 @@
 import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
-import { IconArrowRight, IconChevronDown } from "@tabler/icons-react";
+import { IconChevronDown } from "@tabler/icons-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 
@@ -23,6 +23,7 @@ import { Price } from "./store-price";
 import { featuresText, weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 import { SwitchingAnswer } from "./store-switching";
+import { rowGrid, StoreRow } from "./store-tiles";
 
 const copy = {
   nav: "On this page",
@@ -545,38 +546,28 @@ export function RelatedGuides({
   title: string;
   items: { name: string; path: string; icon: ReactNode; detail?: string }[];
 }) {
+  const t = useT();
   const path = useStorePath();
   return (
     <nav aria-labelledby="related-guides" className={section}>
       <h2 className={heading} id="related-guides">
         {title}
       </h2>
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={"mt-5 " + rowGrid}>
         {items.map((item) => {
           const [page = "", hash] = item.path.split("#");
+          const compares = page.startsWith("/apps/alternatives/");
           return (
-            <Link
+            <StoreRow
               key={item.path}
               to={path(page) + (hash ? "#" + hash : "")}
-              className="flex min-w-0 items-start gap-3 rounded-xl border border-[var(--b-border-subtle)] p-4 text-[var(--b-text-primary)] no-underline! hover:border-[var(--b-border-default)] hover:bg-[var(--b-bg-raised)]"
-            >
-              {item.icon}
-              <span className="min-w-0 flex-1">
-                <span className="block text-[15px] font-medium text-balance">
-                  {item.name}
-                </span>
-                {item.detail && (
-                  <span className="block text-sm text-[var(--b-text-secondary)]">
-                    {item.detail}
-                  </span>
-                )}
-              </span>
-              <IconArrowRight
-                size={17}
-                className="shrink-0 self-center text-[var(--b-text-secondary)] rtl:rotate-180"
-                aria-hidden
-              />
-            </Link>
+              icon={item.icon}
+              name={item.name}
+              summary={item.detail}
+              action={t(
+                compares ? "alternatives.compare" : "store.viewDetails",
+              )}
+            />
           );
         })}
       </div>

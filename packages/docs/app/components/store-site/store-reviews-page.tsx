@@ -1,3 +1,5 @@
+import { useT } from "@agent-native/core/client/i18n";
+
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { reviews } from "./guides";
 import { pictureCredit } from "./guides/picture-credits";
@@ -10,7 +12,6 @@ import { appClip } from "./store-app-clips";
 import { storeApps } from "./store-content";
 import { StoreDisclaimer } from "./store-parts";
 import { CreditLine, creditText, PictureCredit } from "./store-picture-credit";
-import { reviewLinkLabel } from "./store-review-data";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard } from "./store-tiles";
 
@@ -79,6 +80,7 @@ function CardCredits() {
 
 /** Every published review, on the same cards as the Apps and Mods listings. */
 export function StoreReviewsPage() {
+  const t = useT();
   const path = useStorePath();
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
@@ -97,19 +99,14 @@ export function StoreReviewsPage() {
                   to={path(review.path)}
                   name={review.name}
                   summary={review.choice}
-                  action={reviewLinkLabel(review.name)}
+                  action={t("store.viewDetails")}
+                  icon={listed && <AppIcon app={listed} size={52} />}
                   image={image}
                   imageAlt={chosen?.alt}
                   note={chosen?.note}
-                  icon={listed && <AppIcon app={listed} size={96} />}
                   video={clip}
                   {...(shot && { dimensions: shot })}
                   eager={index < 2}
-                  badge={
-                    listed && image ? (
-                      <AppIcon app={listed} size={36} />
-                    ) : undefined
-                  }
                 />
               );
             })}

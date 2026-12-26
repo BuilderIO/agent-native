@@ -1138,7 +1138,7 @@ const messages = {
     media: "音訊與影片",
     popularMods: "熱門模組",
     searchMods: "搜尋模組",
-    viewMod: "查看模組",
+    viewDetails: "查看",
     linuxOnly: "僅限 Linux",
     overview: "概覽",
     sort: "排序方式",

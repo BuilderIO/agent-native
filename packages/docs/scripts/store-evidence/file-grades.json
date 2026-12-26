@@ -1,4 +1,15 @@
 {
+  "warp": {
+    "label": "Color themes that kept a change",
+    "total": 20,
+    "passed": {
+      "Ghostty": 20
+    },
+    "note": "Graded on 20 small, published color themes. We checked the color settings, not how they looked on screen.",
+    "notes": {
+      "Ghostty": "Ghostty 1.4.0 loaded all 20 themes from its Mac app. We saved a new background color and reloaded the settings. The text color and all 16 terminal colors still matched each theme. We used Ghostty’s show-config command on an M4 Mac running macOS 27.2. We didn’t test importing Warp settings."
+    }
+  },
   "photoshop": {
     "label": "Photoshop templates that kept our edit and looked right",
     "total": 19,
@@ -14,7 +25,18 @@
   "after-effects": {
     "label": "Projects that opened correctly",
     "total": 20,
-    "passed": {},
+    "passed": {
+      "HyperFrames": 0
+    },
+    "totals": {
+      "HyperFrames": 1
+    },
+    "instead": {
+      "HyperFrames": "HyperFrames 0.10.42 can’t open After Effects projects (.aep)"
+    },
+    "notes": {
+      "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file."
+    },
     "counts": {
       "EffectCraft": "0 of 20 projects opened correctly. We made the projects ourselves. There’s no grade, because we don’t have 10 by other people that we’re allowed to use."
     }
@@ -309,6 +331,33 @@
     },
     "totals": {
       "DesignCraft": 16
+    }
+  },
+  "solidworks": {
+    "label": "Published SOLIDWORKS parts that opened, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "note": "Graded on 10 published SOLIDWORKS parts from other people (the FreeCAD parts library under CC BY 3.0, and two GitHub projects under the MIT and GPL licences). Opening only: each app had to open the part. We did not save a copy back into SOLIDWORKS. Tested on Linux x86_64.",
+    "passed": {
+      "FreeCAD": 0,
+      "SolidCraft": 0
+    },
+    "instead": {
+      "FreeCAD": "FreeCAD 26.3.0 doesn’t support opening SOLIDWORKS parts (.sldprt): its code registers no handler for them, and it refused all 10 published parts we tried on Linux. An add-on importer needs the paid CAD Exchanger app, which we did not use.",
+      "SolidCraft": "SolidCraft 0.73.0 doesn’t support opening SOLIDWORKS parts: its file guide lists no .sldprt reader, and it refused all 10 published parts we tried on Linux. The free Dutchman workshop plugin, marked Unverified on Dec 24, 2026, partly converted the one part we tried on a Mac earlier."
+    }
+  },
+  "dropbox": {
+    "label": "Plain-folder files that arrived complete, opening only",
+    "total": 10,
+    "note": "Graded on 10 files published by other people (pictures, a CSV and PDFs from open-source projects) in one plain folder, as a person moving from Dropbox would bring. Opening only: reaching a copy back inside Dropbox needs a Dropbox account, so we did not test that leg for any app here.",
+    "passed": {
+      "Syncthing": 10,
+      "Nextcloud": 10
+    },
+    "notes": {
+      "Syncthing": "10 of 10 files, opening only. Syncthing 1.27.2 on Ubuntu 24.04 Linux brought the whole plain folder to a second copy on the same machine (loopback only), byte for byte, including a subfolder with a space in its name.",
+      "Nextcloud": "10 of 10 files, opening only. Nextcloud 31.0.14 on Ubuntu 24.04 Linux (our own scratch server on that machine) took the whole plain folder over WebDAV and handed every file back byte for byte, including a subfolder with a space in its name."
     }
   }
 }

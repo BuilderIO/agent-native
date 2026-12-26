@@ -170,12 +170,32 @@ it("counts only the apps with a score at the chosen weights", () => {
   expect(text()).toContain(`Showing 1 to 12 of ${ranked.length} apps`);
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
-  expect(chart(view)).toEqual([]);
-  expect(text()).toContain(
-    "None of these apps has a grade in the categories you gave weight to.",
-  );
+  // oracle-change: Ghostty now has a grade for 20 published color themes.
+  expect(chart(view)).toContain("Ghostty");
+  expect(chart(view)).not.toContain("Warp");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(text()).not.toContain("None of these apps");
+});
+
+it("explains an empty ranking when no app has a grade at the chosen weight", () => {
+  const rows = benchmarkRows()
+    .map(guideScore)
+    .map((row) => ({
+      ...row,
+      compatibility: undefined,
+    }));
+  const view = show(
+    <Ranking rows={rows} notes={[]}>
+      {null}
+    </Ranking>,
+  );
+  fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
+    target: { value: "100" },
+  });
+  expect(chart(view)).toEqual([]);
+  expect(view.container.textContent).toContain(
+    "None of these apps has a grade in the categories you gave weight to.",
+  );
 });
 
 it("says how many ranked apps have a score when fewer than 12 do", () => {
@@ -961,9 +981,10 @@ it("shows 20 apps first, then all of them in place", () => {
   expect(view.queryByRole("button", { name: /^Show all/ })).toBeNull();
   // The first new app takes the focus, and the page doesn’t scroll to it.
   expect(focus.mock.calls).toEqual([[{ preventScroll: true }]]);
-  expect(
-    document.activeElement?.closest("tr")?.cells.item(0)?.textContent,
-  ).toBe("21");
+  // oracle-change: Tied scores can give the 21st app the same rank as the 20th.
+  expect(document.activeElement).toBe(
+    view.container.querySelectorAll("tbody th a").item(20),
+  );
   focus.mockRestore();
   // Another weight changes the order and keeps every app in view.
   fireEvent.change(view.getByRole("slider", { name: "Development" }), {
