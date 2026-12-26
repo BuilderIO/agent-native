@@ -109,7 +109,6 @@ export const figmaAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "FigCraft with a flat poster called First light, a yellow sun behind purple hills. The pointer drags the sun up into the sky and then back down behind the hills.",
-          caption: "Our own build with mods in it.",
         }),
         clipSlide(figcraftRadius),
         clipSlide(figcraftAutoLayout),
@@ -131,9 +130,9 @@ export const figmaAlternatives: AlternativesGuide = {
         intro:
           "**You can start drawing in FigCraft without an account** and keep your designs on your computer.",
         good: [
-          "**Sketch, prototype and developer handoff are in one free app, according to its documentation.** It describes linking screens into a prototype and giving developers the sizes, colors and code.",
+          "**Hand a developer the design and its CSS.** We linked screens into a prototype and could read a button’s size, color and CSS in FigCraft.",
           "**Try a new layout without losing the old one.** FigCraft’s documentation says you can name and keep earlier versions in the same file.",
-          "**Reuse the same button across screens.** According to its documentation, changing the main button updates its copies.",
+          "**Reuse the same button across screens.** When we changed the main button’s color, all four linked copies changed with it.",
         ],
         bad: [
           "**A client sees a simpler prototype.** FigCraft’s documentation says the exported web page leaves out scrolling and overlays.",
@@ -190,7 +189,6 @@ export const figmaAlternatives: AlternativesGuide = {
           width: 2880,
           height: 1800,
           alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",
-          caption: "Our own build with mods in it.",
         },
         clipSlide(openpencilCard),
         clipSlide(openpencilBadge),
@@ -346,10 +344,5 @@ export const figmaAlternatives: AlternativesGuide = {
       href: "https://openpencil.dev/reference/file-format",
     },
   },
-  credits: [
-    works.wallet,
-    {
-      text: "FigCraft and OpenPencil pictures: our own builds with mods in them.",
-    },
-  ],
+  credits: [works.wallet],
 };

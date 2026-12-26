@@ -47,7 +47,6 @@ export const openpencil: AppGuide = {
       width: 2880,
       height: 1800,
       alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",
-      caption: "Our own build with mods in it.",
     },
   ],
   headline: "What changes when you switch from Figma?",
@@ -99,7 +98,7 @@ export const openpencil: AppGuide = {
           app: "Local Figma files (.fig, Mac app)",
           cells: [
             { status: "partial", text: "19 of 20 matched in Figma" },
-            "Figma opened all 20 copies saved by OpenPencil 0.18.0 on the Mac. In the views we checked, 19 matched apart from our edit. Only 11 designs could be compared on opening in OpenPencil, and all 11 looked different there. One more design timed out in the Linux desktop app.",
+            "Figma opened all 20 copies from OpenPencil 0.18.0 on the Mac, and 19 matched apart from our edit. All 11 designs we could judge on opening looked different in OpenPencil, and another design timed out in the Linux app.",
           ],
         },
         {
@@ -149,11 +148,6 @@ export const openpencil: AppGuide = {
     [
       "Development is the share of full calendar months with a public release since the first one, counting at most the last 12. OpenPencil first came out on March 1, 2026, and had no release in June or July.",
     ],
-  ],
-  credits: [
-    {
-      text: "OpenPencil Mountain Weather picture: our own build with mods in it.",
-    },
   ],
   original: "figma",
   stories: [

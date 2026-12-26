@@ -117,7 +117,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "folders-in-marktext",
       heading: "Can I keep a whole folder of notes in MarkText?",
-      body: "Yes. **Open a folder and its files sit beside your page, ready to search all at once.** Click a match to open its file. Files open in tabs, and the newest version lets you add more than one folder to a window. Like Typora, it doesn’t have links between notes written as [[note name]]. People have been asking for them in both apps for years. For notes that link to each other, look at Zettlr.",
+      body: "**Open a folder and its files sit beside your page, ready to search all at once.** Click a match to open its file.\n\nFiles open in tabs, and the newest version lets you add more than one folder to a window.\n\nLike Typora, it doesn’t have links between notes written as [[note name]]. People have been asking for them in both apps for years, so for notes that link to each other, look at Zettlr.",
       images: [],
       credit: [
         {
@@ -155,7 +155,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "files-in-marktext",
       heading: "Will my files be safe in MarkText?",
-      body: "Keep copies, because this is where MarkText struggles. **Changing one line can alter blank lines and spacing elsewhere.** That’s a nuisance if you share files through Git, where every change is recorded.\n\n**Tables carry a bigger risk.** On Linux, two technical files lost the ends of table rows (212 rows and about 8,000 words in one, two rows in the other), both with a | inside a cell. The text was already missing on opening, and a title-only save removed it for good; repeating it gave the same result. Editing in source view (Ctrl+E) first kept the text.\n\nMarkText has lost whole edits, too. Versions up to 0.23 could close without asking you to save. The text usually came back the next time, but one person reported losing it twice. The developers say version 0.24 now asks, and on Linux an unsaved heading came back after we forced 0.24.0 to quit. Save everything before you update from 0.23, because the new version won’t bring back unsaved text by itself. It may still be in a file the old version left on your computer. Auto save is off until you turn it on.",
+      body: "**Save everything before you update from 0.23.** Versions up to 0.23 could close without asking you to save, so unsaved text from the old version will not come back by itself in the new one.\n\nPeople have reported losing whole edits that way, one person twice, even though the text usually came back the next time MarkText opened. The developers say version 0.24 now asks before closing.\n\nOn Linux, an unsaved heading did come back in 0.24.0 after we forced it to quit. Auto save is still off until you turn it on, and text from the old version may still sit in a file it left on your computer.\n\nChanging one line can alter blank lines and spacing elsewhere. That is a nuisance if you share files through Git, where every change is recorded, so keep copies.\n\n**Tables carry a bigger risk.** On Linux, two technical files lost the ends of table rows, both with a | inside a cell: one file lost the ends of 212 rows and about 8,000 words, the other lost two rows.\n\nThe text was already missing on opening, and a title-only save removed it for good; repeating the save gave the same result. Editing in source view (Ctrl+E) first kept the text.",
       images: [
         {
           label:
