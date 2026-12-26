@@ -295,21 +295,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     sample:
       "Studio\tDrawing\tPottery\tPrinting\nNorth\t12\t8\t6\nSouth\t7\t\t9",
   },
-  "vectorcraft-compare-gaps": {
-    intro:
-      "Compare gaps marks the spacing that stands out in a selected row or column and shows its size beside the typical one.",
-    heading: "Close the space, then measure again", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "The 48 px gap needs to lose 24 px. Select the two badges to its right and lower X by 24, taking the row from 912 to 888 px wide. Select all six and run Compare Gaps again. It should report “Gaps are even: 24 px”. Otherwise, recheck the X value.",
-  },
-  "vectorcraft-flag-fractional-edges": {
-    intro:
-      "Flag fractional edges outlines shapes whose edges fall between whole pixels at your export scale, so you can fix them before exporting.",
-    heading: "Nudge Cafe onto the pixel grid", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Cafe reads “left, right 0.5 px”. Select it, add 0.5 to X in Properties and run the command again. With only that shape selected, it should report “No fractional edges at 1x”. Then deselect everything and run the command once more. Two shapes should be left on the list.",
-  },
-  "zed-compare-syntax": {
+      "zed-compare-syntax": {
     intro:
       "Syntax comparison highlights code changes inside a file that’s been reformatted.",
     heading: "Spot a change to free shipping", // i18n-ignore: English exercise, gated by modExample.

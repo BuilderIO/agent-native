@@ -1401,11 +1401,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "vectorcraft-compare-gaps": {
     intro:
       "Compare gaps finds the odd space in a selected row or column. It marks that one gap on the canvas with its size beside the typical size.",
-    points: [
-      "Needs three or more selected shapes, so there are at least two gaps to compare.",
-      "A gap counts as uneven only when it differs from the typical gap by more than 0.5 document units.",
-      "When several gaps differ, only the one that differs most is banded, and the status bar counts how many differ.",
-      "It changes nothing in the document or the selection. Press Escape, change the selection, or edit the document to clear the mark.",
+        points: [
+      "You select three or more shapes in a row or column and see the one uneven gap marked on the canvas, with its size beside the typical gap size.",
+      "You can fix just that gap, knowing the status bar also counts how many gaps differ when several do.",
+      "A gap counts as uneven only when it differs from the typical gap by more than 0.5 document units, and only the gap that differs most is marked.",
+      "Nothing in the document or selection changes; press Escape, change the selection or edit the document to clear the mark.",
     ],
     howTo:
       "Select three or more shapes in a row or column, then choose Object → Align → Compare Gaps.",
@@ -1413,11 +1413,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "vectorcraft-flag-fractional-edges": {
     intro:
       "Flag fractional edges checks whether shape edges land on whole output pixels at the saved export scale. It outlines the shapes that do not, so you can fix them before exporting.",
-    points: [
-      "An edge counts as fractional only when it is more than 0.01 output pixels off a whole pixel, measured from its artboard corner at the saved export scale (1x when none is saved).",
-      "With nothing selected it checks visible objects, up to 10000. At most 500 are outlined and 12 get labels on the canvas.",
-      "The status bar counts every flagged object and hovering it lists them all, even when the canvas marks are capped.",
-      "It moves and snaps nothing. Press Escape, change the selection, or edit the document to clear the marks.",
+        points: [
+      "You run the check at your saved export scale and see outlines on every shape whose edges fall between whole output pixels, so you can fix them before exporting.",
+      "The status bar counts every flagged object and hovering it lists them all, even when the canvas marks are capped at 500 outlined and 12 labelled shapes.",
+      "An edge counts as fractional only when it is more than 0.01 output pixels off a whole pixel from its artboard corner, the check covers visible objects up to 10000 (or your selection), and it uses 1x when no export scale is saved.",
+      "Nothing is moved or snapped; press Escape, change the selection or edit the document to clear the marks.",
     ],
     howTo:
       "Choose File → Export → Flag Fractional Edges, with a selection to limit the check or with nothing selected to check the whole drawing.",
