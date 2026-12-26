@@ -171,7 +171,15 @@ export const designcraft: AppGuide = {
         {
           text: [
             "A character style gives you finer control. You can highlight a name or a quotation without changing the rest of the paragraph.",
+          ],
+        },
+        {
+          text: [
             "For a recurring logo or page number, put it on a parent page. Move it once and the change carries through to every page that uses that layout.",
+          ],
+        },
+        {
+          text: [
             "**The part that takes time is checking the fit.** Make a headline bigger and you may need to move a picture or shorten the opening paragraph to keep the first page balanced.",
           ],
         },
