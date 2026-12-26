@@ -316,6 +316,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "LightCraft showing the Matterhorn side by side in black and white and in color. Blink Compare alternates the two at full size in the same spot, then returns to side by side.",
     },
   },
+  "pdfcraft-agent-mentions": {
+    src: "/store-preview/mods/pdfcraft-agent-mentions.mp4?v=c4495995ad",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pdfcraft-agent-mentions-result.webp?v=4da606b8a9",
+      alt: "A contract clause in PdfCraft. In the Comments panel, a comment tags @Claude asking what would trigger a renewal, and the comment posts to the thread.",
+    },
+  },
   "pdfcraft-find-blanks": {
     src: "/store-preview/mods/pdfcraft-find-blanks.mp4?v=5dc700228f",
     width: 1280,
