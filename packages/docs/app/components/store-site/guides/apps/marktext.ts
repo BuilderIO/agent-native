@@ -74,7 +74,7 @@ export const marktext: AppGuide = {
           app: "Wide table rows",
           cells: [
             { status: "missing", text: "Extra cells lost on save" },
-            "Saving after a title change erased the extra cells in rows wider than their headings for good; Undo didn’t bring them back.",
+            "Saving after a title change **erased the extra cells in rows wider than their headings for good**; Undo didn’t bring them back.",
           ],
         },
         {

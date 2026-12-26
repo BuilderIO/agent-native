@@ -250,7 +250,7 @@ export const manusAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Imports with a preview (makers say)" },
             { status: "partial", text: "Only on a machine that stays on" },
-            "Keys and bot tokens only come over if you choose. Schedules and chat jobs stop when the host sleeps.",
+            "Keys and bot tokens only come over if you choose. **Schedules and chat jobs stop when the host sleeps**.",
           ],
         },
         {
@@ -258,7 +258,7 @@ export const manusAlternatives: AlternativesGuide = {
           cells: [
             "Its own setup",
             { status: "partial", text: "Only on a machine that stays on" },
-            "The full version connects to chat apps and schedules; the Agent-Native version leaves those out.",
+            "The full version connects to chat apps and schedules; **the Agent-Native version leaves those out**.",
           ],
         },
       ],
