@@ -275,7 +275,7 @@ export const gradeReasons: Partial<
     Gemini: {
       Compatibility: {
         sentence:
-          "We couldn’t check whether past chats carry over because we didn’t have a Google test account for Gemini.",
+          "We didn’t check whether past chats carry over. Gemini needs a Google account.",
         status: "Not tested",
       },
       Development: {
