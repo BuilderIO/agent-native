@@ -110,7 +110,7 @@ export const wordcraft: AppGuide = {
       "Word is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We couldn’t verify a full year of dated releases for Word, so we removed its Development grade.",
+      "Homebrew lists a new version of Word for Mac in each of the 12 months we checked.",
     ],
     [
       "We tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. On December 24, we looked for the choice of pages in the print windows of Word, ONLYOFFICE 10.0.0 and GenOffice Docs 0.15.259, without printing. The same day, we tried printing from WordCraft 0.21.0’s web edition in Agent-Native Desktop 0.2.2068 and in Chrome. We couldn’t confirm whether Word runs on Linux. That counts as zero, and either answer leaves its Features letter the same.",

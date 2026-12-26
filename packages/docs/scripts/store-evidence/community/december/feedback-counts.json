@@ -398,12 +398,20 @@
       }
     ]
   },
+  "Agent-Native Calendar": {
+    "finalCheck": true,
+    "sources": []
+  },
   "Agent-Native Clips": {
     "finalCheck": true,
     "sources": [],
     "bugReports": {
       "GitHub": 1
     }
+  },
+  "Agent-Native Mail": {
+    "finalCheck": true,
+    "sources": []
   },
   "Amplitude": {
     "finalCheck": true,
@@ -2586,6 +2594,11 @@
         "label": "YouTube",
         "counts": [1, 0, 0],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [0, 3, 2],
+        "href": "https://apps.apple.com/us/app/helio-sequencer/id6502380900?see-all=reviews"
       }
     ],
     "bugReports": {
@@ -5873,7 +5886,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [0, 0, 1],
+        "counts": [0, 1, 1],
         "href": "https://news.ycombinator.com/"
       },
       {
