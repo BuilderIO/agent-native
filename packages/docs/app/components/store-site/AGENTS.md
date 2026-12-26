@@ -33,6 +33,7 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 
 - Open the page with what the app does, who it suits and the main reason to choose it or not. One unusual example or a lone warning isn’t an introduction.
 - Start the section that compares how two apps feel with what will be familiar coming from the original. Save single shortcuts and settings for the details.
+- Keep titles, subtitles, headings and summaries short, clear and consistent. Don’t list operating systems in them. If a platform limit changes the choice, explain it in the text.
 - In performance text, say what feels fast or slow and what that means for someone’s work. Keep file sizes, page counts, rounds and machines in the timings or method. Say so when an app was slower, failed or wasn’t timed.
 - Call an app by its name. Mention a version, edition or platform only where it changes what the reader should choose, and record the rest in the method. Never let a result from one edition pass for another’s.
 - Cover the range of work a heading promises, not one button or one scripted action. Narrow the heading if you’ve only checked one part.
