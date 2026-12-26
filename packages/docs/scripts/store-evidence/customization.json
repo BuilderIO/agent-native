@@ -229,6 +229,11 @@
     "note": "Modify the native macOS interface to change how terminal tabs and splits work.",
     "url": "https://github.com/ghostty-org/ghostty"
   },
+  "GIMP": {
+    "level": "source",
+    "note": "GIMP’s code is public, so you can change it and build your own copy. Plug-ins and scripts can add features without that.",
+    "url": "https://github.com/GNOME/gimp"
+  },
   "Gmail": {
     "level": "extensions",
     "note": "Use Apps Script to find matching conversations, create labels and apply them automatically.",

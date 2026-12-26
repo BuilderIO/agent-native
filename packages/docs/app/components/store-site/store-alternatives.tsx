@@ -733,7 +733,9 @@ function heroWindows({
   const words = page.locale === "en-US" ? alternativesGuide(slug) : undefined;
   const loop = (app: { id: string }) =>
     words?.apps[app.id]?.keepsWindow ? undefined : appClip(app);
-  if (words && (words.outside || guideData(slug))) {
+  // An app without a grade leaves the guide's own pictures as they are.
+  const graded = words?.outside?.some(({ ungraded }) => !ungraded);
+  if (words && (graded || guideData(slug))) {
     const tour = [
       ...inPageOrder(
         slug,
