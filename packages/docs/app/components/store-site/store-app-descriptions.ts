@@ -290,7 +290,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   mailcraft: [
     "MailCraft brings the classic Outlook layout to Apps and Mods: mail, appointments, contacts and tasks in one window with sample messages already loaded. Browse the folder list and reading pane, open your calendar, and see how a busy inbox looks before you commit to anything.",
-    "You can import mail you saved as .eml or .mbox files and read it on your computer. This version can’t connect to a live Gmail or Outlook account, so it won’t send or receive mail. For that, get MailCraft’s separate free desktop app for Windows, Mac or Linux from its maker.",
+    "You can import mail you saved as .eml or .mbox files and read it on your computer, but this version can’t connect to a live Gmail or Outlook account or send mail. For that, get MailCraft’s separate free desktop app for Windows, Mac or Linux from its maker.",
   ],
   "open-webui": [
     "Open WebUI is a chat workspace where you choose the model behind your answers. Run a model on your own computer, or connect a provider you already use, and switch models mid-chat without starting a new thread.",
