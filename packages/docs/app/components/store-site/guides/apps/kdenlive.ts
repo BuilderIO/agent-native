@@ -11,7 +11,7 @@ export const kdenlive: AppGuide = {
   description:
     "Kdenlive is a free video editor with color wheels, scopes and captions. See what happens to a Premiere timeline when you open it there.",
   intro:
-    "If your next editor needs a Premiere Pro project, plan the handoff before you switch. Kdenlive 26.12.0 on Mac can’t open .prproj files directly.",
+    "Kdenlive is a free editor for videos you finish yourself. It wouldn’t open our Premiere Pro projects, so plan any handoff before you switch.",
   edition:
     "December 2026 · Kdenlive 26.12 · Seen on a Mac, also for Windows and Linux",
   choice:
@@ -51,7 +51,7 @@ export const kdenlive: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Kdenlive brings editing, color and sound together without a subscription.** Passing an editable timeline back to Premiere is risky: none of the 12 we exchanged through OpenTimelineIO came back intact.",
+      "**Kdenlive brings editing, color and sound together without a subscription.** It suits people who finish their own videos and want room to grow. Keep Premiere Pro if you pass editable projects back and forth, because edits don’t travel safely between the two.",
     good: [
       "**It covers the whole edit.** Kdenlive’s manual takes you through trimming, switching between cameras, balancing color, adding captions and mixing sound, all in one free app. Nothing waits behind a paid version.",
       "**You can change computers and keep going.** Kdenlive runs on Windows, Mac and Linux. Premiere Pro doesn’t run on Linux, and Final Cut Pro only runs on Apple devices.",
@@ -59,21 +59,21 @@ export const kdenlive: AppGuide = {
     ],
     bad: [
       "**Keep your own backup.** Some editors report crashes or choppy previews when they add effects. The manual says Kdenlive keeps older copies of your project, but keep one of your own somewhere else too.",
-      "**It’s a poor fit for shared projects.** On a Mac, Kdenlive 26.12.0 can’t open a Premiere Pro project directly. Its own timelines can lose work in other editors too: one OpenTimelineIO export opened in FilmCraft’s command-line tool with empty titles, and Kdenlive had left out the color adjustments.",
+      "**It’s a poor fit for shared projects.** Kdenlive wouldn’t open our Premiere Pro projects, and none of the timelines we moved between the two came back intact. Its own timelines can also lose titles and color in other editors.",
       "**Two of its cleverest tools need setting up.** Before Kdenlive can turn speech into captions or cut a person out of a shot, its manual has you install Python, a free programming tool, and then download more on top. It gives no Python steps for the Mac.",
     ],
   },
   headline: "How does Kdenlive feel next to Premiere Pro?",
   body: "**Like Premiere Pro, Kdenlive has separate workspaces for different jobs.** You can move from sorting footage to cutting, mixing sound and grading color within the same project.",
   result:
-    "Kdenlive’s manual covers the tools you reach for all day: ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences. It says you can switch cameras while the footage plays, by clicking a picture or pressing a number.\n\nWe haven’t spent long days editing in it. We’ve opened finished short films and moved individual cuts in Kdenlive on a Mac.",
+    "Kdenlive’s manual covers the tools you reach for all day: ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences. It says you can switch cameras while the footage plays, by clicking a picture or pressing a number.",
   snag: "Older tutorials can send you to the wrong place, because Kdenlive reorganized its menus in December 2025. Look for one made since then.\n\nIf you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first.",
   comparison: "Features",
   tradeoff:
-    "On paper, Kdenlive matches Premiere Pro on most of the everyday list, including multicam, proxies and steadying a shaky shot. Captions made from speech and cutting out a person are there too, but you have to set them up first.\n\n**The gaps show up when other people are involved.** Kdenlive 26.12.0 on Mac can’t open Premiere Pro projects.\n\nIts mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it.",
+    "On paper, Kdenlive matches Premiere Pro on most of the everyday list, including multicam, proxies and steadying a shaky shot. Captions made from speech and cutting out a person are there too, but you have to set them up first.\n\n**The gaps show up when other people are involved.** Kdenlive wouldn’t open our Premiere Pro projects.\n\nIts mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it.",
   notes: {
     prproj:
-      "Kdenlive 26.12.0 on Mac doesn’t support opening Premiere Pro project files (.prproj) directly.",
+      "Kdenlive refused the three Premiere Pro projects we tried on a Mac.",
     exchange:
       "None of the 12 timelines we exported from Premiere survived a small edit in Kdenlive intact. Nine already looked wrong when Kdenlive opened them, and the other three came back to Premiere with smaller shots. Check a short sequence before moving a whole project.",
     multicam:
@@ -102,7 +102,7 @@ export const kdenlive: AppGuide = {
           app: "Premiere Pro project (.prproj)",
           cells: [
             { status: "missing", text: "Not supported on Mac" },
-            "Kdenlive 26.12.0 on Mac doesn’t support .prproj files. Export a timeline from Premiere first.",
+            "Kdenlive refused the projects we tried. Export a timeline from Premiere first.",
           ],
         },
         {
@@ -116,7 +116,7 @@ export const kdenlive: AppGuide = {
           app: "Final Cut Pro timeline (FCPXML)",
           cells: [
             { status: "missing", text: "Doesn’t open" },
-            "Kdenlive 26.12.0 didn’t open our FCPXML 1.13 test project through Open, OpenTimelineIO import, Add Clip or drag and drop. Its manual lists Open for .kdenlive projects and OpenTimelineIO import as a separate choice.",
+            "Kdenlive didn’t open our test project any way we tried. Start from the original footage or a finished movie.",
           ],
         },
         {
@@ -130,7 +130,7 @@ export const kdenlive: AppGuide = {
           app: "Kdenlive edit as OpenTimelineIO, opened in FilmCraft",
           cells: [
             { status: "partial", text: "Titles and color lost" },
-            "In the one short film we tried with FilmCraft’s command-line tool, the clips and music were in place and three transitions became crossfades. The titles were empty, and Kdenlive had left out the color adjustments.",
+            "In the one short film we tried, the clips and music were in place and three transitions became crossfades. The titles were empty, and Kdenlive had left out the color adjustments.",
           ],
         },
       ],
@@ -157,7 +157,7 @@ export const kdenlive: AppGuide = {
       "A Kdenlive project and a movie both opened normally. The 12 exported timelines don’t count toward the grade.",
     ],
     [
-      "Most rows in the feature table come from Kdenlive’s 26.12 manual and Adobe’s or Frame.io’s pages, and each links to its source. In Kdenlive we’ve seen the color wheels and scopes, the captions track and finished timelines on a Mac.",
+      "Most rows in the feature table come from Kdenlive’s 26.12 manual and Adobe’s or Frame.io’s pages, and each links to its source. We haven’t spent long days editing in Kdenlive. We’ve opened finished short films, moved individual cuts and seen the color wheels and scopes, the captions track and finished timelines on a Mac.",
     ],
     [
       "We haven’t tried its speech captions, Object Mask, multicam or backups ourselves. We planned 20 different timelines using public video clips and built them with a script.",
@@ -202,6 +202,12 @@ export const kdenlive: AppGuide = {
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/video-speed.md",
       },
       ".",
+    ],
+    [
+      "A five-minute film took 99 seconds to export in Kdenlive and 43 in Final Cut Pro.",
+    ],
+    [
+      "We tried our FCPXML 1.13 test project in Kdenlive 26.12.0 through Open, OpenTimelineIO import, Add Clip and drag and drop. Its manual lists Open for .kdenlive projects and OpenTimelineIO import as a separate choice.",
     ],
     [
       "The crash reports come from public posts and reviews. We haven’t reproduced them.",
@@ -373,7 +379,7 @@ export const kdenlive: AppGuide = {
     ],
     [
       "Is Kdenlive a good replacement for Final Cut Pro?",
-      "It is if you’re leaving the Mac or want something free. You’ll miss the magnetic timeline, finding a shot by describing it, and automatic framing for vertical video.\n\nWe saw Kdenlive’s color wheels on a Mac. Its manual describes multicam editing and object tracking.\n\nOn our Mac, exporting a five-minute film took 99 seconds in Kdenlive and 43 in Final Cut Pro.",
+      "It is if you’re leaving the Mac or want something free. You’ll miss the magnetic timeline, finding a shot by describing it, and automatic framing for vertical video.\n\nWe saw Kdenlive’s color wheels on a Mac. Its manual describes multicam editing and object tracking.\n\nExports also took more than twice as long as in Final Cut Pro on our Mac.",
       "How editing works in Kdenlive",
       "https://docs.kdenlive.org/en/cutting_and_assembling/editing.html",
     ],
