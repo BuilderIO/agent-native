@@ -39,20 +39,8 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/acrobat": {
-    "Adobe Acrobat": {
-      Performance: {
-        sentence:
-          "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
-        status: "Not graded",
-      },
-    },
-    PdfCraft: {
-      Performance: {
-        sentence:
-          "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
-        status: "Not graded",
-      },
-    },
+    "Adobe Acrobat": {},
+    PdfCraft: {},
     "ONLYOFFICE Document Editor": {
       Performance: {
         sentence:
@@ -2958,20 +2946,8 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/pdfcraft": {
-    "Adobe Acrobat": {
-      Performance: {
-        sentence:
-          "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
-        status: "Not graded",
-      },
-    },
-    PdfCraft: {
-      Performance: {
-        sentence:
-          "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
-        status: "Not graded",
-      },
-    },
+    "Adobe Acrobat": {},
+    PdfCraft: {},
   },
   "reviews/photocraft": {
     "Adobe Photoshop": {

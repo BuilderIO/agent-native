@@ -436,6 +436,22 @@ it("grades AutoCAD and CADCraft on one heavy drawing and leaves LibreCAD and QCA
   expect(originalScores.performanceNote).toBeUndefined();
 });
 
+// oracle-change: Adobe Acrobat and PdfCraft completed the December 26 test. ONLYOFFICE wasn’t in it.
+it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and leaves ONLYOFFICE ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "acrobat");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(52.52, 2);
+  expect(originalScores).not.toHaveProperty("performanceRange");
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("PdfCraft")).toBeCloseTo(98.36, 2);
+  expect(speed("ONLYOFFICE Document Editor")).toBeNull();
+  expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
+    3, 3,
+  ]);
+});
+
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.
 it.each([
   // oracle-change: The Excel guide dropped its old timings. It has none until the new ones are measured.
@@ -737,9 +753,8 @@ it("grades Adobe Audition, Audacity and SoundCraft with the wait our timer misse
   ]);
 });
 
-// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25.
+// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25, Acrobat when its comparison was timed on December 26.
 it.each([
-  "acrobat",
   "amplitude",
   "apple-notes",
   "notion",
