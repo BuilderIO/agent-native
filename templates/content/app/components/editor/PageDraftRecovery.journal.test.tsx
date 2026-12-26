@@ -374,6 +374,50 @@ describe("Page browser journal recovery", () => {
       },
     );
 
+    it("keeps offering a draft the page has only a part of", async () => {
+      closedTab("Opening line. Typed\nNeighbour line. Mine");
+      const part = "Opening line. Typed\nNeighbour line. Agent";
+      await act(async () => render(saved(part)));
+      await act(async () => render(saved(`${part} again`, "v3")));
+      expect(banner()).not.toBeNull();
+      expect(state.draft).not.toBeNull();
+      expect(state.upsert).toHaveBeenCalledOnce();
+      expect(state.resolve).not.toHaveBeenCalled();
+    });
+
+    it("writes nothing over the page when Keep mine comes after its typing was saved", async () => {
+      closedTab(typed);
+      await act(async () => render(saved(base)));
+      await act(async () => render(saved(base)));
+      const press = async (label: string) => {
+        const button = Array.from(
+          document.body.querySelectorAll("button"),
+        ).find((item) => item.textContent.includes(label));
+        expect(button).toBeDefined();
+        await act(async () => button?.click());
+      };
+      await press("editor.reconcileReview");
+      const newer = saved("Opening line. Typedx\nNeighbour line. Agent", "v3");
+      state.resolve.mockResolvedValue({
+        status: "document_conflict",
+        document: newer,
+      });
+      await press("editor.previewDraftKeepMine");
+      // Asked once, for the page it was shown beside, and never for the newer.
+      expect(state.resolve).toHaveBeenCalledOnce();
+      expect(state.resolve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          choice: "keep_mine",
+          expectedDocumentUpdatedAt: "v2",
+        }),
+      );
+      await act(async () => render(newer));
+      expect(banner()).toBeNull();
+      expect(state.draft).toBeNull();
+      expect(state.resolve).toHaveBeenCalledOnce();
+      expect(state.update).not.toHaveBeenCalled();
+    });
+
     it("keeps offering a draft whose deletion the page doesn't have", async () => {
       closedTab("Opening line.\nNeighbour.");
       const agents = `${base} Agent`;
