@@ -50,26 +50,6 @@ export const openWebui: AppGuide = {
           ],
         },
         {
-          images: [
-            {
-              label: "Open WebUI",
-              detail: "asking again",
-              src: "/store-preview/guides/open-webui/open-webui-retry.webp",
-              alt: "Open WebUI’s menu for another try, more detail or a shorter answer",
-              width: 1860,
-              height: 830,
-            },
-            {
-              label: "Open WebUI",
-              detail: "both versions kept",
-              src: "/store-preview/guides/open-webui/open-webui-versions.webp",
-              alt: "The second of two versions of an answer in Open WebUI, with arrows to go back",
-              width: 1860,
-              height: 830,
-            },
-          ],
-        },
-        {
           text: [
             "**On the plus side:** Branching lets you pursue two directions and return without losing context. One regular user says it “has spoiled me from using most other interfaces”.",
           ],
@@ -90,56 +70,6 @@ export const openWebui: AppGuide = {
         {
           text: "Open WebUI’s chat guide",
           href: "https://docs.openwebui.com/features/chat/",
-        },
-        ".",
-      ],
-    },
-    {
-      kind: "story",
-      id: "pictures",
-      heading: "Can Open WebUI describe a photo?",
-      blocks: [
-        {
-          text: [
-            "Yes, if the model you choose can see images. **A small model on your computer wrote a museum label and a table about a telescope photo, and got the science wrong.** With a local model, the photo stays on your computer instead of going to a hosted service.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "Open WebUI",
-              detail: "the photo and the request",
-              src: "/store-preview/guides/open-webui/open-webui-photo.webp",
-              alt: "A telescope photo in an Open WebUI chat, with a request for a museum label and the start of the answer",
-              width: 2880,
-              height: 1800,
-            },
-            {
-              label: "Open WebUI",
-              detail: "the label and table it wrote",
-              src: "/store-preview/guides/open-webui/open-webui-picture.webp",
-              alt: "A museum label and a table in Open WebUI, written from a telescope photo further up the chat",
-              width: 2880,
-              height: 1800,
-            },
-          ],
-        },
-        {
-          text: [
-            "**On the plus side:** You can ask for the answer in the shape you need, such as a label or a table.",
-          ],
-        },
-        {
-          text: [
-            "**The catch:** The model sounded sure of itself and was wrong. It called the blue regions cooler, denser gas where stars are forming. NASA describes a vast hollow carved out by the radiation of massive young stars, so check facts that matter or use a stronger model.",
-          ],
-        },
-      ],
-      credit: [
-        "Sources: ",
-        {
-          text: "The telescope photo and its facts, from NASA, ESA, CSA and STScI",
-          href: "https://webbtelescope.org/contents/media/images/2022/031/01G77PKB8NKR7S8Z6HBXMYATGJ",
         },
         ".",
       ],
