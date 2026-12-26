@@ -9,7 +9,10 @@ import {
   resetAppConfigForTests,
 } from "../app-config/index.js";
 import { signInLandingLoader } from "../client/sign-in-landing.js";
-import { decodeContinuation } from "../shared/sign-in-journey.js";
+import {
+  APP_LOCAL_REDIRECT_HEADER,
+  decodeContinuation,
+} from "../shared/sign-in-journey.js";
 import { createH3SSRHandler } from "./ssr-handler.js";
 
 function createHandler(homePath?: string, authFirst = false) {
@@ -130,6 +133,21 @@ describe("landing redirects through the SSR router", () => {
     }
   });
 
+  it("mounts the auth-first continuation when the mount matches the home path", async () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("VITE_APP_BASE_PATH", "/home");
+    const response = await createHandler(undefined, true)("/home/");
+    const location = new URL(
+      response.headers.get("location") ?? "",
+      "https://app.example.test",
+    );
+
+    expect(location.pathname).toBe("/home/sign-in");
+    expect(decodeContinuation(location.searchParams.get("c"), "/home")).toBe(
+      "/home/home",
+    );
+  });
+
   it("preserves separate server sign-in and mounted UI home continuations", async () => {
     vi.stubEnv("VITE_APP_BASE_PATH", "/programs");
     vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
@@ -156,6 +174,43 @@ describe("landing redirects through the SSR router", () => {
       "https://app.example.test/programs/dashboard",
     );
   });
+
+  it("keeps signed-in workspace home redirects relative for client navigation", async () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("VITE_APP_BASE_PATH", "/brain");
+    const request = createHandler("/home");
+
+    expect(
+      await dataRedirect(
+        await request("/brain.data?_routes=index&filter=unread"),
+      ),
+    ).toMatchObject({
+      redirect: "/home?filter=unread",
+      status: 302,
+      reload: true,
+    });
+    const response = await request("/brain/?filter=unread");
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe("/brain/home?filter=unread");
+  });
+
+  it.each(["/home?filter=unread", "/home"])(
+    "mounts the home redirect when the mount matches the home path (%s)",
+    async (destination) => {
+      vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+      vi.stubEnv("VITE_APP_BASE_PATH", "/home");
+      const request = createHandler("/home");
+      const query = destination.slice("/home".length);
+
+      expect(
+        await dataRedirect(await request(`/home.data${query}`)),
+      ).toMatchObject({ redirect: destination });
+      const response = await request(`/home/${query}`);
+      expect(response.status).toBe(302);
+      expect(response.headers.get("location")).toBe(`/home${destination}`);
+      expect(response.headers.has(APP_LOCAL_REDIRECT_HEADER)).toBe(false);
+    },
+  );
 
   it("renders the root when homePath is explicitly root", async () => {
     vi.stubEnv("VITE_APP_BASE_PATH", "/programs");

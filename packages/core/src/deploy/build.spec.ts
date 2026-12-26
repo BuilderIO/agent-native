@@ -56,6 +56,7 @@ import {
   CHUNK_RECOVERY_QUERY_PARAM,
   CHUNK_RECOVERY_QUERY_VALUE,
 } from "../shared/route-chunk-recovery-bootstrap.js";
+import { APP_LOCAL_REDIRECT_HEADER } from "../shared/sign-in-journey.js";
 import {
   AGENT_NATIVE_SOCIAL_IMAGE_CACHE_BUSTER,
   AGENT_NATIVE_SOCIAL_IMAGE_PATH,
@@ -3396,6 +3397,24 @@ export default (event) =>
     );
     expect(redirect.status).toBe(302);
     expect(redirect.headers.get("location")).toBe("/docs/login");
+  });
+
+  it("mounts app-local redirects even when they start with the mount", async () => {
+    const worker = await importGeneratedWorker(generateWorkerEntry([], []), {
+      responseHeaders: {
+        location: "/docs?filter=unread",
+        [APP_LOCAL_REDIRECT_HEADER]: "1",
+      },
+    });
+
+    const redirect = await worker.fetch(
+      new Request("https://app.test/docs/redirect"),
+      { APP_BASE_PATH: "/docs" },
+      {},
+    );
+
+    expect(redirect.headers.get("location")).toBe("/docs/docs?filter=unread");
+    expect(redirect.headers.has(APP_LOCAL_REDIRECT_HEADER)).toBe(false);
   });
 
   it("injects the auth handoff into the public root only", async () => {
