@@ -3,10 +3,10 @@
 December 26, 2026. Both editors scored 100 (A). Excalidraw opened the charts sooner. tldraw moved the seats and undid the moves sooner. Even the biggest gap between the median totals worked out to just 72 milliseconds per chart.
 
 | Job across eight charts | tldraw median (ms) | Excalidraw median (ms) |
-| --- | ---: | ---: |
-| Open | 2465.734 | 1988.321 |
-| Move all seats | 1555.804 | 2131.869 |
-| Undo | 942.237 | 1338.813 |
+| ----------------------- | -----------------: | ---------------------: |
+| Open                    |           2465.734 |               1988.321 |
+| Move all seats          |           1555.804 |               2131.869 |
+| Undo                    |            942.237 |               1338.813 |
 
 [Every round and all 144 waits](runs.csv) are in milliseconds. Each row gives the total for one job in one round, followed by the eight individual waits. We added the waits before rounding to three decimal places, so the displayed parts can differ slightly from the total.
 

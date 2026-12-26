@@ -344,6 +344,31 @@ it("grades the two embedded whiteboards across eight charts and leaves AFFiNE un
   expect(rows.find((row) => row.app === "AFFiNE")?.performance).toBeNull();
 });
 
+it.each(["miro", "lucidchart", "omnigraffle"])(
+  "attributes Excalidraw’s speed to tldraw on the %s guide",
+  (slug) => {
+    const guide = alternatives.find((page) => page.slug === slug);
+    assert(guide);
+    const row = guideScores(guide).rows.find(
+      (item) => item.app === "Excalidraw",
+    );
+    const source = alternatives.find((page) => page.slug === "tldraw");
+    assert(source);
+    const result = guideScores(source).rows.find(
+      (item) => item.app === "Excalidraw",
+    );
+    assert(result?.performance != null);
+    expect(row?.performance).toBe(result.performance);
+    expect(row?.performanceNote).toContain("ran offline");
+    expect(row?.performanceHref).toBe("/apps/alternatives/tldraw/#performance");
+    expect(row?.performanceNote).toContain(
+      `${guide.name} wasn’t in that test.`,
+    );
+    expect(row?.performanceNote).toContain("3,240 seats per chart");
+    expect(row?.performanceNote).not.toContain("AFFiNE");
+  },
+);
+
 // oracle-change: drawDB and ChartDB have been timed. dbdiagram.io wasn’t in that test, so it stays untimed.
 it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
   const guide = alternatives.find((page) => page.slug === "dbdiagram-io");
@@ -781,8 +806,8 @@ it.each([
   );
 });
 
-// oracle-change: InDesign and DesignCraft completed the December 25 test. Scribus wasn’t in it.
-it("grades InDesign and DesignCraft on one long book and leaves Scribus ungraded", () => {
+// oracle-change: InDesign and DesignCraft completed the December 25 Mac test; Scribus was graded against DesignCraft in a separate December 26 Linux test.
+it("grades InDesign and DesignCraft on one long book and Scribus in a separate Linux test", () => {
   const guide = alternatives.find((page) => page.slug === "indesign");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -790,7 +815,7 @@ it("grades InDesign and DesignCraft on one long book and leaves Scribus ungraded
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("DesignCraft")).toBe(100);
-  expect(speed("Scribus")).toBeNull();
+  expect(speed("Scribus")).toBeCloseTo(34.331, 3);
   assert(fieldwork?.trial);
   expect(
     matchedTasks(["Adobe InDesign", "DesignCraft"], fieldwork.trial).map(

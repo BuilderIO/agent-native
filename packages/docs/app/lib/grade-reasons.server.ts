@@ -636,11 +636,6 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "We show Finder’s times without a grade. When we repeated Finder’s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%.",
-        status: "Not graded",
-      },
     },
     RustyFiles: {
       Compatibility: {
@@ -941,11 +936,6 @@ export const gradeReasons: Partial<
       },
     },
     Scribus: {
-      Performance: {
-        sentence:
-          "Scribus 1.6 can only search and replace in one text at a time, so it can’t do all three jobs in our speed test.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Scribus.",
@@ -1029,11 +1019,6 @@ export const gradeReasons: Partial<
         sentence:
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
-      },
-      Performance: {
-        sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
       },
     },
     Lucidchart: {
@@ -1166,11 +1151,6 @@ export const gradeReasons: Partial<
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
-        status: "Not tested",
-      },
     },
     "Mermaid Live Editor": {
       Development: {
@@ -1236,11 +1216,6 @@ export const gradeReasons: Partial<
         sentence:
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed Excalidraw against OmniGraffle, because Excalidraw couldn’t open OmniGraffle’s files as shapes we could edit.",
-        status: "Not tested",
       },
     },
     "Graphviz Online": {
@@ -2246,11 +2221,6 @@ export const gradeReasons: Partial<
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
-        status: "Not tested",
-      },
     },
     Miro: {
       Compatibility: {
@@ -2991,11 +2961,6 @@ export const gradeReasons: Partial<
         sentence:
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "We show Finder’s times without a grade. When we repeated Finder’s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%.",
-        status: "Not graded",
       },
     },
     RustyFiles: {
