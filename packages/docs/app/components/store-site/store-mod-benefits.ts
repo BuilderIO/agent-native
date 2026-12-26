@@ -383,6 +383,39 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Choose Git: Peel the Stack in the Command Palette and enter a public pull request from the stack, revisions such as main..HEAD, or an ordered branch list. Press Enter for the combined diff, then pull a number right and drag up or down to move through the layers.",
   },
+  "squoosh-crop-freely": {
+    intro:
+      "Crop both Squoosh outputs to the part you want, then compare the two encoders on that same image. The crop stays reversible until you remove it.",
+    points: [
+      "Draw, move, or resize by edge or corner on the zoomed canvas.",
+      "Watch the pixel size beside Crop before you commit.",
+      "With Resize on, height follows the crop shape when width was set.",
+    ],
+    howTo:
+      "In the Edit panel, click Crop, drag the frame, then press Enter or click Apply to keep it on both sides. Press Escape to cancel, or click Crop again, then Reset and Apply to bring back the whole photo.",
+  },
+  "squoosh-limit-size": {
+    intro:
+      "Set a file-size ceiling and Squoosh lowers quality until the export fits.",
+    points: [
+      "Highest fitting quality for MozJPEG, lossy WebP, or AVIF below quality 100.",
+      "Whole KB only, minimum 1 KB, where 1 KB is 1,000 bytes.",
+      "Each side keeps its own target.",
+    ],
+    howTo:
+      "Choose MozJPEG, lossy WebP, or AVIF, enter Limit size in KB, and click Fit. If even the lowest quality exceeds the limit, resize the image and try again.",
+  },
+  "squoosh-presets": {
+    intro:
+      "Start from a named compression recipe instead of setting format and quality by hand.",
+    points: [
+      "Web hero uses AVIF at quality 48 and Avatar uses WebP at quality 80.",
+      "Social JPG uses MozJPEG at quality 82 and Retina WebP uses WebP at quality 90.",
+      "Tiny PNG uses OxiPNG with palette quantization on, and Resize settings stay as they are.",
+    ],
+    howTo:
+      "Open the Compression recipe menu beside Compress and pick Web hero, Avatar, Social JPG, Tiny PNG, or Retina WebP, then fine-tune Quality on that side only.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
