@@ -1,6 +1,4 @@
 import {
-  acrobatCover,
-  acrobatEdit,
   acrobatOrganize,
   acrobatRedaction,
   clipSlide,
@@ -128,8 +126,6 @@ export const acrobatAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/acrobat/cover-pdfcraft.webp",
           alt: "The cover of Earth at Night in PdfCraft.",
         },
-        clipSlide(acrobatEdit),
-        clipSlide(acrobatCover),
         clipSlide(acrobatOrganize),
         clipSlide(acrobatRedaction),
       ],

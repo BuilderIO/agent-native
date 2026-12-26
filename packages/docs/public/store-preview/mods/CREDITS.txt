@@ -1020,4 +1020,4 @@ photocraft-layer-names-result-800.webp
 openpencil-copy-all-text.mp4
 openpencil-copy-all-text-result.webp
 openpencil-copy-all-text-result-800.webp
-  Recorded in OpenPencil (MIT) web edition running the Copy all text mod on an invented Harbor Ferries card. The clip was retimed to remove duplicated frames and has a pointer overlay; the companion Export sets button is also visible in this build. We captured it frame by frame and sped it up.
+  Recorded in OpenPencil (MIT) web edition running the Copy all text mod on an invented Harbor Ferries card. The clip was retimed to remove duplicated frames and has a pointer overlay; the companion Export sets button is also visible in this build.

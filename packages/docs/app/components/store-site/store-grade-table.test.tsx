@@ -1843,6 +1843,9 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: Univer was graded against GridCraft on Linux. GridCraft retains the Excel result.
+    "google-sheets":
+      "We graded Univer Sheets for speed against GridCraft. GridCraft keeps its grade from the Excel test. The two grades can’t be compared directly.",
     illustrator:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Inkscape was tested on Linux, Adobe Illustrator, VectorCraft and SVG-Edit on a Mac. VectorCraft ran in both, and its grade comes from the Mac.",
     indesign:

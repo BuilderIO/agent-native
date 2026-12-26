@@ -264,9 +264,15 @@ describe("docs agent web generation", () => {
     expect(excel).not.toContain("can’t be compared across apps");
     // oracle-change: The speed grades are back, so the Excel page no longer says they were removed.
     expect(excel).not.toContain("we’ve removed their speed grades for now");
-    expect(excel).toContain(
-      "No timing available for GenOffice Sheets, Univer Sheets.",
+    // oracle-change: Univer has a separate Linux timing on the Sheets guide.
+    expect(excel).toContain("No timing available for GenOffice Sheets.");
+    const sheets = pages.find(
+      ({ path }) => path === "/apps/alternatives/google-sheets/",
+    )?.markdown;
+    expect(sheets).toContain(
+      "We graded Univer Sheets for speed against GridCraft.",
     );
+    expect(sheets).toContain("GridCraft keeps its grade from the Excel test.");
     const finalCut = pages.find(
       ({ path }) => path === "/apps/alternatives/final-cut-pro/",
     )?.markdown;
