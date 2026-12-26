@@ -141,9 +141,6 @@ export const mermaid: AppGuide = {
       "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.",
     ],
     [
-      "We couldn’t verify whether Lucidchart lets you draw without an account. That answer could change its Features grade, so we left Features and Overall ungraded.",
-    ],
-    [
       "What we say about moving a Lucidchart diagram to Mermaid comes from Lucid’s own pages. One lists ",
       {
         text: "the plans that can connect an AI assistant",

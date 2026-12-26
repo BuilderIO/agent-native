@@ -90,9 +90,6 @@ export const excalidraw: AppGuide = {
     [
       "We left Miro’s Development ungraded because its release notes and Homebrew’s version history leave gaps in January and March 2026.",
     ],
-    [
-      "We couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram. Those answers could change its Features grade, so we left Features and Overall ungraded.",
-    ],
   ],
   original: "miro",
   stories: [
@@ -233,7 +230,7 @@ export const excalidraw: AppGuide = {
       "Miro lists tables as a feature. In the Agent-Native version of Excalidraw, the Paste table mod turns copied spreadsheet cells into an editable table.",
     ai: "Excalidraw allows ten free requests a day.",
     offline:
-      "Excalidraw lists offline support for its web app. We couldn’t verify offline editing in Miro.",
+      "Excalidraw lists offline support for its web app. Miro says it isn’t planning an offline mode.",
     "open-source": "Excalidraw uses the MIT license.",
   },
   studies: {},

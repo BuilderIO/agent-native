@@ -1135,16 +1135,6 @@ export const gradeReasons: Partial<
           "The release notes cover several Lucid apps, so we couldn’t verify which months brought updates to Lucidchart.",
         status: "No public record",
       },
-      Features: {
-        sentence:
-          "We couldn't verify whether you can draw in Lucidchart without an account, so we haven't graded its features.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn't grade Lucidchart's features or file compatibility, so we can't give it an overall grade.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
@@ -1302,16 +1292,6 @@ export const gradeReasons: Partial<
         sentence:
           "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn't grade Miro's features or file compatibility, so we can't give it an overall grade.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence:
@@ -2451,16 +2431,6 @@ export const gradeReasons: Partial<
           "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026.",
         status: "No public record",
       },
-      Features: {
-        sentence:
-          "We couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn't grade Miro's features or file compatibility, so we can't give it an overall grade.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because our test account could only join an existing Miro team.",
@@ -2867,16 +2837,6 @@ export const gradeReasons: Partial<
         sentence:
           "The release notes cover several Lucid apps, so we couldn’t verify which months brought updates to Lucidchart.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't verify whether you can draw in Lucidchart without an account, so we haven't graded its features.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn't grade Lucidchart's features or file compatibility, so we can't give it an overall grade.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence:
