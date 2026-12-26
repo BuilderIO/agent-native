@@ -24,3 +24,13 @@ Through the June 16, 2023 review we found 16 named accounts. We left out a prosp
 
 - Positive · 2022-10-03, 2023-01-10, 2023-01-25.
 - Mixed · 2021-11-16, 2022-04-20, 2022-06-23, 2022-10-12, 2022-10-18 (support), 2022-10-18 (learning the interface), 2022-10-20, 2023-05-05, 2023-06-16, 2023-10-09, 2023-10-11, 2023-10-19, 2024-09-30.
+
+## GenOffice
+
+We read tests of each editor separately, including its file operations through the command line. We checked English, Chinese and Japanese write-ups and excluded affiliate demonstrations, copies of the same articles and general suite impressions.
+
+- [Heo](https://blog.zhheo.com/p/mbroswpd.html) · Docs mixed, Sheets positive. Edits to a document table worked, but pagination changed. The writer valued editable spreadsheet formulas.
+- [GeekPark](https://www.geekpark.net/news/368744) · Docs mixed. The editor reconstructed a paper’s structure but struggled with complex Word layouts.
+- [Hidden Logic Lab](https://www.hiddenlogiclab.com/reviews/genoffice) · Docs positive, Sheets mixed. Document revisions survived. Sheets kept a sum and its result, but one JSON input failed.
+- [Cell and paragraph edits on note](https://note.com/happy_hound3166/n/nfdba731cefbf) · Docs and Sheets positive. Edits left unrelated document content intact and preserved spreadsheet formulas.
+- [CSV and pivot tables on note](https://note.com/lumidina/n/n18faec84fa4b) · Sheets mixed. CSV detection worked well, but the pivot table dialog broke. We skipped this writer’s Docs comments because of possible overlap with X.
