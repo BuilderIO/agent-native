@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "1fbd6a6cae95",
-      "t": "Öffnen Sie zwei Tabellen im kostenlosen **TablePlus**, und Ihnen bleibt kein Tab mehr für die Abfrage, die sie verbindet. **DBeaver Community** und **DbGate Community** bieten Platz für alle drei, aber was ändert sich sonst noch, wenn Sie wechseln?"
+      "h": "d99fdc96ac8d",
+      "t": "**DBeaver Community und DbGate Community bieten Ihnen mehr Arbeitsraum als das kostenlose TablePlus.** Sie können zwei Tabellen und die Abfrage, die sie verbindet, gleichzeitig geöffnet lassen, während das kostenlose TablePlus auf zwei Tabs beschränkt ist."
     },
     "alt:tableplus:overview": {
-      "h": "fd91cfbde47b",
-      "t": "**Sowohl DBeaver Community als auch DbGate Community lassen Sie zwei Tabellen und eine Abfrage gleichzeitig geöffnet halten.** DBeaver zeigt PostgreSQL-Abfragepläne außerdem als Baum, und **DbGate** enthält MongoDB und Redis kostenlos. TablePlus hält das Fenster übersichtlicher und kann ein Abfrageergebnis in der Mac-App direkt in ein Diagramm verwandeln."
+      "h": "931b302c6983",
+      "t": "DBeaver zeigt PostgreSQL-Abfragepläne als Baum an, und DbGate bietet MongoDB und Redis kostenlos. TablePlus hat ein aufgeräumteres Fenster und kann Abfrageergebnisse auf dem Mac direkt in ein Diagramm umwandeln."
     },
     "alt:tableplus:orig.intro": {
       "h": "7409e580542d",

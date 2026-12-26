@@ -133,8 +133,8 @@
       "t": "Brave blockiert Werbung von Drittanbietern standardmäßig und lässt Sie laut seinen Anleitungen Erweiterungen aus dem Chrome Web Store installieren."
     },
     "alt:google-chrome:app:brave.good": {
-      "h": "899aeb9d68b9",
-      "t": "**Sie können den Chrome Web Store weiterhin nutzen.** Brave importiert Lesezeichen und blockiert Werbung und Tracker von Drittanbietern standardmäßig. In den Einstellungen bietet es auch das originale uBlock Origin an."
+      "h": "3640c60a4ecd",
+      "t": "**Sie können den Chrome Web Store weiterhin nutzen.** Brave importiert Ihre Lesezeichen und gibt an, dass Shields standardmäßig Werbung und Tracker von Drittanbietern blockiert. In den Einstellungen bietet Brave außerdem das originale uBlock Origin an."
     },
     "alt:google-chrome:app:brave.bad": {
       "h": "95e471f77542",
@@ -165,8 +165,8 @@
       "t": "Wenn Sie Ihren Arbeitstag um Chrome-Erweiterungen aufgebaut haben, lässt Brave Sie denselben Store weiter nutzen. Die größere Änderung kommt, wenn Sie zu Ihrem Telefon greifen. Ihr Google-Konto bringt die in Brave geöffneten Tabs nicht mit."
     },
     "alt:google-chrome:app:brave.rev.good[0]": {
-      "h": "cca238a6da02",
-      "t": "**Sie brauchen keine Erweiterung, um Werbung zu blockieren.** Die Brave-Shields blockieren Werbung und Tracker von Drittanbietern ab der ersten Seite. Das kann bedeuten, dass weniger externe Seiten von Ihrem Browser hören, selbst wenn die Seite gleich aussieht."
+      "h": "b9dd59ad6b1a",
+      "t": "**Zum Blockieren von Werbung brauchen Sie keine Erweiterung.** Brave gibt an, dass Shields Werbung und Tracker von Drittanbietern schon ab der ersten Seite blockiert. So erfahren weniger externe Websites etwas über Ihren Browser, auch wenn die Seite gleich aussieht."
     },
     "alt:google-chrome:app:brave.rev.good[1]": {
       "h": "a085ee1c80b2",
@@ -279,6 +279,14 @@
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
       "t": "Zwei Seiten nebeneinander in Zen, eine mit einem Foto der ganzen Erde und eine mit der Erde über dem Mond, und die Tabs in einer Seitenleiste links"
+    },
+    "alt:google-chrome:app:zen.slides[0].credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "NASA/Apollo-17-Crew"
+    },
+    "alt:google-chrome:app:zen.slides[0].credit[1]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA/Bill Anders"
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
       "h": "4b10f76f9bc7",
@@ -669,8 +677,8 @@
       "t": "Zen zeichnete eine Seite mit Miniaturansichten mehr als dreimal so schnell wie Chrome und Brave. Er beendete auch das lange Handbuch und die große Tabelle zuerst. Chrome und Brave lagen bei allen drei eng beieinander, trotz ihrer unterschiedlichen Noten."
     },
     "cmp:google-chrome:trial.method": {
-      "h": "1accdc762480",
-      "t": "23. Dezember 2026 · Wir haben diese Tests auf einem gemieteten Mac ausgeführt, nicht auf einem eigenen: einem Mac mini mit M4, 16 GB und macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen, auf diesem Mac gespeicherten Testseiten in neuen, abgemeldeten Profilen. Jeder Browser nutzte einen normalen Tab. Das Zen-Fenster war kleiner als die anderen beiden, aber der getestete Bereich war in allen dreien gleich groß und vollständig sichtbar. Direkt vor und nach jeder Aufgabe prüften wir, dass nichts den gemessenen Fensterausschnitt verdeckte. Zen schaltet für auf dem Mac gespeicherte Seiten selbst einen Entwicklermodus ein. Wir schalteten ihn für unsere Testseite aus. Eine macOS-Meldung war während der Tests wahrscheinlich eingeblendet. Sie lag außerhalb aller drei Browserfenster. Wir wiederholten eine Runde, weil ein Software-Updater lief. Wir prüften alle drei Browser auf dieselbe Weise auf laufende Updater. Bei Chrome und Brave prüften wir außerdem, ob sich das eigene Protokoll des Updaters änderte. Diese zweite Prüfung gab es für Zen nicht. Wir haben diese Browser zweimal gemessen. Wir nutzen nur den zweiten Durchlauf, weil Zen im ersten Durchlauf die Seiten in kleinen Fenstern öffnete und ein Hinweis einen Teil der Seite verdeckte."
+      "h": "1bd078dc1e7d",
+      "t": "23. Dezember 2026 · Wir haben diese Tests auf einem Mac mini mit M4, 16 GB und macOS 26.6.2 durchgeführt. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen Testseiten, die auf diesem Mac gespeichert waren, in neuen Profilen ohne Anmeldung. Jeder Browser verwendete einen normalen Tab. Das Fenster von Zen war kleiner als die Fenster der beiden anderen Browser, aber der getestete Bereich war bei allen dreien gleich groß und vollständig sichtbar. Direkt vor und nach jedem Durchlauf prüften wir, ob etwas den Bereich des Fensters verdeckte, den wir gemessen haben. Zen aktiviert für auf dem Mac gespeicherte Seiten selbstständig einen Entwicklermodus. Für unsere Testseite haben wir ihn deaktiviert. Während des Tests war wahrscheinlich ein macOS-Hinweis auf dem Bildschirm. Er befand sich außerhalb aller drei Browserfenster. Wir wiederholten einen Durchlauf, weil ein Software-Updater lief. Bei allen drei Browsern prüften wir auf dieselbe Weise, ob Updater liefen. Bei Chrome und Brave prüften wir außerdem, ob sich das Protokoll des jeweiligen Updaters geändert hatte. Diese zweite Prüfung konnten wir bei Zen nicht durchführen. Wir haben die Browser zweimal zeitlich gemessen. Wir verwenden nur den zweiten Durchlauf, weil Zen die Seiten beim ersten Mal in kleinen Fenstern öffnete und ein Tipp einen Teil der Seite verdeckte."
     },
     "cmp:google-chrome:trial.gn[Firefox]": {
       "h": "bc3674a5c4c8",

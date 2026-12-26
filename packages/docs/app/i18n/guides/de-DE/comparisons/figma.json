@@ -253,8 +253,8 @@
       "t": "OpenPencil eignet sich für schnelle Bearbeitungen einer Figma-Datei. Wir haben Dateien in der Desktop-App 0.18.0 geprüft, während Get eine Webversion installiert."
     },
     "alt:figma:app:openpencil.slides[0].alt": {
-      "h": "465b3d864ef8",
-      "t": "OpenPencil mit drei Designs nebeneinander auf der Leinwand: ein Ausstellungsprogramm, ein Poster und ein Ticket, alle zeigen Hokusais Druck des Mount Fuji. Seiten und Ebenen sind links, Design-Einstellungen rechts."
+      "h": "128fbccdb97e",
+      "t": "OpenPencil mit drei nebeneinander auf der Arbeitsfläche angeordneten Designs: einem Ausstellungsprogramm, einem Poster und einer Eintrittskarte, alle mit Hokusais Druck des Fuji. Das optionale Mod Export sets fügt rechts die Schaltflächen PNG 1×, 2×, 3× und SVG hinzu."
     },
     "alt:figma:app:openpencil.slides[1].alt": {
       "h": "1618cde744e9",
@@ -629,12 +629,12 @@
       "t": "Open Source Design forum, 2026"
     },
     "cmp:figma:trial.summary": {
-      "h": "7b69ff45fc48",
-      "t": "FigCraft öffnete unser großes Design in etwa 1.5 Sekunden, OpenPencil brauchte etwa 12.6. Alles auf der Seite zu kopieren dauerte in FigCraft 0.6 Sekunden und in OpenPencil 4.5, und einen Rahmen als großes PNG zu exportieren 1.2 gegen 2 Sekunden. Sie werden es am meisten bemerken, wenn Sie große Dateien öffnen. Dies war ein Design mit 9.704 Ebenen, eine kleine Datei fühlt sich also möglicherweise viel näher an. FigCraft lief im Browser aus einer Kopie auf einem gemieteten Mac, seine Zeiten schließen also das Laden der Web-App nicht ein. Figma und Agent-Native Design waren nicht in diesem Test."
+      "h": "0a64fb53a228",
+      "t": "Wenn Sie den ganzen Tag zwischen großen Dateien wechseln, spart FigCraft beim Öffnen am meisten Zeit. Unser Design öffnete sich in FigCraft in etwa 1.5 Sekunden und in OpenPencil in 12.6 Sekunden.\n\nFigCraft kopierte auch die Seite schneller, aber bei einem PNG-Export war der Unterschied geringer. Figma und Agent-Native Design waren bei diesem Test nicht dabei."
     },
     "cmp:figma:trial.method": {
-      "h": "51aec8440862",
-      "t": "Wir haben OpenPencil 0.18.0 (seine Mac-App) und FigCraft 0.20.0 (in Chrome 159) am 25. Dezember 2026 auf demselben Mac mini (M4, 10 Kerne, 16 GB Speicher, macOS 26.6.2) ohne Internetverbindung zeitlich gemessen. Beide öffneten dasselbe öffentliche Design mit 9.704 Ebenen und 36 Bildern. Jede App machte jeden Job dreimal. OpenPencils Zeiten zum Öffnen lagen weit auseinander, sodass beide Apps das Design zweimal mehr öffneten. Die mittlere Zeit zählt. Jede App bekommt ein Zehntel Sekunde pro Job ohne Abzug. Das Öffnen läuft von der Übergabe der Datei (19.6 MB, 36 Bilder), bis die Seite vollständig gezeichnet ist. Das Duplizieren läuft von Cmd+D, bis beide Kopien gezeichnet sind und sich nichts mehr im Fenster ändert. Das Exportieren sind zwei addierte Wartezeiten: vom Exportieren, bis das Exportfenster der App da ist, und vom Speichern-Klick, bis die Datei geschrieben ist. OpenPencils erstes Öffnen dauerte 15.8 Sekunden, die vier danach 12.4 bis 12.7. OpenPencil ersetzte fünf Schriften, die nicht auf dem Mac waren. FigCraft näherte einige Vektor-Linien-Stile und Bildfilter an. Fünf der 75 Objekte des Designs sind versteckt. OpenPencil dupliziert sie auch, FigCraft lässt sie aus. FigCraft hätte auch 23 gesperrte Objekte übersprungen, wir entsperrten sie also zuerst, außerhalb des zeitgemessenen Teils. Ein separater Leser verglich Bilder der ganzen Seite und von fünf Rahmen aus beiden Apps, ohne irgendeine Zeit zu kennen. Nichts fehlte, soweit die Bilder zeigen. Wir messen ab Bildern des Fensters. FigCrafts Bilder lagen bis zu 0.9 Sekunden auseinander, während es die Datei öffnete, es könnte also etwas früher fertig gewesen sein, als seine Zeit sagt. Gezählt zum frühestmöglichen Moment bleiben beide Buchstaben gleich. Welche einzelne Runde wir auch auslassen, FigCraft ist in allen drei Jobs schneller und beide Buchstaben bleiben gleich. Wir prüften, dass die App vor unseren Aktionen im Vordergrund war, zeichneten den Bildschirm aber nicht durchgehend auf, sodass eine kurze Unterbrechung unbemerkt geblieben sein könnte."
+      "h": "b529d4143ca6",
+      "t": "Wir haben OpenPencil 0.18.0 (die Mac-App) und FigCraft 0.20.0 (in Chrome 159) am 25. Dez. 2026 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) ohne Internetverbindung gemessen. Es handelte sich um ein Design mit 9,704 Ebenen und 36 Bildern, daher können sich kleinere Dateien ähnlicher anfühlen. FigCraft lief von einer lokalen Kopie, die Ladezeit der Web-App ist in den Zeiten also nicht enthalten. Jede App führte jeden Vorgang dreimal aus. Die Öffnungszeiten von OpenPencil lagen weit auseinander, deshalb öffneten beide Apps das Design noch zweimal. Es zählt jeweils der mittlere Wert. Jede App erhält pro Vorgang einen Zehntelpunkt, ohne Abzug. Die Öffnungszeit beginnt mit der Übergabe der Datei (19.6 MB, 36 Bilder) und endet, wenn die Seite vollständig gezeichnet ist. Beim Duplizieren messen wir von Cmd+D bis beide Kopien gezeichnet sind und sich im Fenster nichts mehr ändert. Der Export besteht aus zwei addierten Wartezeiten: von „Export“ bis das Exportfenster der App angezeigt wird und vom Klick auf „Speichern“ bis die Datei geschrieben ist. Das erste Öffnen in OpenPencil dauerte 15.8 Sekunden, die vier weiteren Male 12.4 bis 12.7 Sekunden. OpenPencil ersetzte fünf Schriftarten, die auf dem Mac nicht vorhanden waren. FigCraft näherte einige Vektorlinienstile und Bildfilter an. Fünf der 75 Objekte des Designs sind ausgeblendet. OpenPencil dupliziert sie ebenfalls, FigCraft lässt sie aus. FigCraft hätte außerdem 23 gesperrte Objekte übersprungen, deshalb haben wir sie vor der Messung entsperrt. Eine separate Person verglich Bilder der ganzen Seite und von fünf Frames aus beiden Apps, ohne die Zeiten zu kennen. Den Bildern zufolge fehlte nichts. Wir messen anhand von Screenshots des Fensters. Beim Öffnen der Datei lagen FigCrafts Screenshots bis zu 0.9 Sekunden auseinander, daher war der Vorgang möglicherweise etwas früher abgeschlossen, als die Zeitangabe vermuten lässt. Auch wenn man den frühestmöglichen Zeitpunkt zugrunde legt, bleiben beide Bewertungen gleich. Egal welche einzelne Runde wir weglassen: FigCraft ist bei allen drei Vorgängen schneller und beide Bewertungen bleiben gleich. Wir haben geprüft, dass die App vor unseren Aktionen im Vordergrund war, aber den Bildschirm nicht durchgehend aufgezeichnet, daher könnte eine kurze Unterbrechung unbemerkt geblieben sein."
     },
     "cmp:figma:qa[0][0]": {
       "h": "a02f05531b88",
@@ -709,8 +709,8 @@
       "t": "Penpot besuchen"
     },
     "gr:alternatives/figma:Agent-Native Design:Performance.s": {
-      "h": "42aeeae76c56",
-      "t": "Die Produktionsversion von Agent-Native Design benötigt eine gehostete Datenbank und Anmeldeeinstellungen. Deshalb konnten wir die lokale Laufzeit nicht wie bei FigCraft und OpenPencil messen."
+      "h": "d35216f65392",
+      "t": "Wir haben Agent-Native Design noch nicht gemessen. Wir prüfen noch, ob es dieselben drei Vorgänge wie FigCraft und OpenPencil ausführen kann."
     },
     "gr:alternatives/figma:Agent-Native Design:Performance.st": {
       "h": "51e3a01219f2",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "a9c094fa8478",
-      "t": "**DataGrip** ist für nicht kommerzielle Nutzung kostenlos, aber ein Abo läppert sich, wenn Sie es bei der Arbeit nur für gelegentliche Abfragen brauchen. Könnten **DBeaver Community** oder **DbGate Community** den Platz einnehmen, wenn Sie eine Tabelle ändern oder eine Abfrage entwirren müssen?"
+      "h": "08289ab5f89d",
+      "t": "**Mit DBeaver Community und DbGate Community können Sie Datenbanken bei der Arbeit kostenlos abfragen.** Für bezahlte Arbeit brauchen Sie bei DataGrip ein Abonnement. Dafür zeigt es, welche Abfragen von einer Umbenennung betroffen sind, und erstellt ein Skript, um zwei Schemas anzugleichen."
     },
     "alt:datagrip:overview": {
-      "h": "f8c7ee618871",
-      "t": "**Beide Alternativen sind für bezahlte Arbeit kostenlos nutzbar.** DBeaver deckt die meisten Datenbankarten ab, und Sie können das SQL hinter einer Änderung prüfen, bevor Sie sie speichern. DbGate enthält MongoDB kostenlos und schreibt den passenden Join aus Ihren Tabellenverknüpfungen. DataGrip selbst braucht für bezahlte Arbeit ein Abo, und seine Stärke liegt bei Schemaänderungen: Es listet die Abfragen auf, die eine Umbenennung betrifft, und schreibt das Skript, das zwei Schemas in Einklang bringt."
+      "h": "402a820c396f",
+      "t": "DBeaver unterstützt die größte Auswahl an Datenbanken und zeigt vor dem Speichern die SQL-Anweisung hinter einer Änderung. DbGate unterstützt MongoDB kostenlos und erstellt einen Join anhand der Verknüpfungen zwischen Tabellen."
     },
     "alt:datagrip:orig.intro": {
       "h": "172a34f1b3ce",

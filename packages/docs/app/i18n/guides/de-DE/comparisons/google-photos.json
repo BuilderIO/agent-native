@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "b4082ac3d5b8",
-      "t": "**Google Photos ist immer noch der einfachste Weg, die Bilder einer Familie gesichert und durchsuchbar zu halten.** **Ente Photos** und **Immich** bieten dieselbe Art von Suche mit mehr Kontrolle: Ente verschlüsselt Ihre Bibliothek und kann sie für Sie speichern, und Immich behält alles auf einem Server, um den Sie sich kümmern."
+      "h": "f934f7f59835",
+      "t": "Die Zeitleiste, Alben und Gesichtsgruppen in Ente Photos und Immich kommen Ihnen vertraut vor, wenn Sie Google Photos nutzen. **Die wichtigste Frage ist, wer sich um Ihre Originale kümmert.**"
     },
     "alt:google-photos:overview": {
-      "h": "9e48470bc3ff",
-      "t": "**Ente ist der leichtere Umzug, weil es Ihre Bibliothek für Sie hosten kann, mit 10 GB kostenlos.** Immich braucht immer Ihren eigenen Server und passt zu großen Bibliotheken, die jemand pflegt, der sich gern um einen kümmert."
+      "h": "c545618bd813",
+      "t": "Ente kann für Sie eine verschlüsselte Mediathek hosten, mit 10 GB kostenlos. Für die Vollversion von Immich stellen Sie einen Server bereit und sorgen selbst für dessen Sicherung."
     },
     "alt:google-photos:orig.intro": {
       "h": "08445a376195",
@@ -140,9 +140,33 @@
       "h": "fe8a84cb08c2",
       "t": "Die Fotobibliothek in Ente Photos in einem Webbrowser, mit 18 Fotos von Tieren, Landschaften, Pflanzen und Nebeln, sortiert nach Datum"
     },
+    "alt:google-photos:app:ente.slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:google-photos:app:ente.slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA, und J. Hester (Arizona State University)"
+    },
+    "alt:google-photos:app:ente.slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
     "alt:google-photos:app:ente.slides[1].alt": {
       "h": "6b1fdbbb19ef",
       "t": "Ein geöffnetes Album in Ente Photos in einem Webbrowser, mit fünf Fotos eines Fuchses, einer Eule, eines alten Busses und zweier Nebel"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA, und J. Hester (Arizona State University)"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
     },
     "alt:google-photos:app:ente.rev.intro": {
       "h": "4a2865827662",
@@ -229,8 +253,8 @@
       "t": "Ente Photos zu Google-Takeout-Metadaten"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "aa4d0245ffb7",
-      "t": "Eine kostenlose Fotobibliothek, die Sie auf Ihrem eigenen Server betreiben, mit Handy-Apps, Gesichtssuche und geteilten Alben. Dieser Leitfaden behandelt die Vollversion von immich.app. Die Agent-Native-Version läuft auf einem Intel- oder AMD-Linux-Computer mit Docker. Fotosuche nach Beschreibung, Gesichtsgruppen und die Karte sind ausgeschaltet. Sie ist nicht dafür eingerichtet, dass andere Geräte sich verbinden. Wir haben Handy-Sicherung oder geteilte Alben in der Agent-Native-Version nicht ausprobiert."
+      "h": "201db297b245",
+      "t": "Die Vollversion von immich.app bietet Fotosicherung vom Smartphone, Gesichtssuche und geteilte Alben auf Ihrem eigenen Server. Die Agent-Native-Edition läuft mit Docker auf einem Linux-Computer mit Intel- oder AMD-Prozessor und bietet keine Gesichtsgruppen, Karte oder Suche nach Beschreibung."
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -341,8 +365,8 @@
       "t": "Sichert die Agent-Native-Version von Immich mein Handy?"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "e507d51cc7e3",
-      "t": "Wir haben die Handy-Sicherung in der Agent-Native-Version nicht ausprobiert. Sie läuft auf einem Computer und ist nicht dafür eingerichtet, Verbindungen von Ihrem Handy anzunehmen."
+      "h": "51bf5d4e3afb",
+      "t": "Wir haben die Fotosicherung vom Smartphone und geteilte Alben in der Agent-Native-Version nicht ausprobiert. Sie läuft auf einem Computer und ist nicht dafür eingerichtet, Verbindungen von Ihrem Smartphone anzunehmen."
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
       "h": "5d96070bf410",
@@ -673,12 +697,12 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/google-photos:Immich:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "Wir haben diese beiden nicht zeitlich gemessen, weil wir nicht dieselbe Fotobibliothek in beiden eingerichtet haben."
+      "h": "32ffbabfc537",
+      "t": "In unserem Test hat Immich alle 520 Fotos hochgeladen. Im Album wurden jedoch Fehler angezeigt, bis wir es nach Abschluss der Erstellung der Vorschaubilder durch Immich neu geladen haben. Die Upload-Geschwindigkeiten konnten wir nicht vergleichen, da der selbst gehostete Ente-Server nicht die gesamte Gruppe angenommen hat."
     },
     "gr:alternatives/google-photos:Immich:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:alternatives/google-photos:Ente Photos:Compatibility.s": {
       "h": "0ba97ad02c8c",
@@ -689,12 +713,12 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
-      "h": "c5427337f2f6",
-      "t": "Wir haben Ente Photos nicht zeitlich gemessen, weil wir nicht dieselbe Fotobibliothek in beiden Apps eingerichtet haben."
+      "h": "932f2fd1ce72",
+      "t": "In einem nicht zeitlich gemessenen Test hat ein selbst gehosteter Ente-Server mit der standardmäßigen Ratenbegrenzung 400 von 520 Fotos in einem Durchgang angenommen. Die übrigen 120 wurden wegen zu vieler Anfragen abgelehnt. Der Code der Web-App kennzeichnet diese Uploads als fehlgeschlagen und versucht es nur auf Aufforderung erneut. Die Upload-Geschwindigkeiten konnten wir nicht mit Immich vergleichen."
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     }
   }
 }

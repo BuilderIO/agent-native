@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "d5a8cdac0336",
-      "t": "OneNote hält getippte Notizen und Stiftmarkierungen nebeneinander. Werden die Unterstriche noch unter den richtigen Wörtern sitzen, wenn Sie ein Notizbuch zu **NoteCraft** oder **AFFiNE** verschieben?"
+      "h": "a2bbc68cb711",
+      "t": "**Die Desktop-App von NoteCraft bietet die vertrauten Notizbücher und Abschnitte von OneNote, aber beim Verschieben von Seiten verrutschten die Stiftmarkierungen.** Bleiben Sie bei OneNote, wenn eine Unterstreichung unter den richtigen Wörtern bleiben muss, oder probieren Sie AFFiNE für ein neues Whiteboard aus."
     },
     "alt:onenote:overview": {
       "h": "4662bf76c11d",
@@ -559,14 +559,6 @@
     "cmp:onenote:qa[4][2]": {
       "h": "6108bf063147",
       "t": "NoteCraft zu dem, was fehlt"
-    },
-    "gr:alternatives/onenote:AFFiNE:Performance.s": {
-      "h": "d449fa7bcba4",
-      "t": "Wir haben dies nicht zeitlich gemessen, weil wir dasselbe Notizbuch nicht in jeder App eingerichtet haben."
-    },
-    "gr:alternatives/onenote:AFFiNE:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
     },
     "gr:alternatives/onenote:Microsoft OneNote:Compatibility.s": {
       "h": "f565e2a806c5",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:miro:lead": {
-      "h": "db8df30f3755",
-      "t": "Wie viel eines Miro-Workshops können Sie kostenlos durchführen? **Excalidraw** lässt alle auf demselben Board skizzieren, während **Mermaid Live Editor** die von Ihnen vereinbarten Schritte in ein Diagramm verwandelt."
+      "h": "e9f203806780",
+      "t": "**Mit Excalidraw können Gäste kostenlos gemeinsam skizzieren, während Mermaid Live Editor die Schritte, auf die Sie sich einigen, in ein Diagramm umwandelt.** Behalten Sie Miro im Starter-Tarif oder höher, wenn Sie einen Timer und Abstimmungen auf dem Board benötigen."
     },
     "alt:miro:overview": {
-      "h": "191170639b58",
-      "t": "Die Trennung liegt zwischen dem gemeinsamen Durchführen des Workshops und dem Bearbeiten seines Ergebnisses. Excalidraw führt Live-Zusammenarbeit in seinem kostenlosen Editor auf, sodass alle auf demselben Board skizzieren; ein Link von Mermaid Live Editor gibt jeder Person eine separate Kopie zum alleinigen Ändern. Timer und Abstimmung, die Teile, die das Meeting selbst leiten, sind Miro-Funktionen ab Starter."
+      "h": "0641bbb4b7d9",
+      "t": "Excalidraw führt die Live-Zusammenarbeit im kostenlosen Editor auf. Über einen Mermaid Live Editor-Link erhält jede Person eine eigene Kopie, die sie bearbeiten kann."
     },
     "alt:miro:orig.intro": {
       "h": "3e775cfb1aab",
@@ -365,8 +365,8 @@
       "t": "Behalten Sie das Original in Miro, solange irgendetwas noch verschoben werden muss; planen Sie, das Live-Board neu aufzubauen."
     },
     "alt:miro:compat.table.caption": {
-      "h": "e2d4992d06d9",
-      "t": "Nur zum Öffnen: Wir haben veröffentlichte .mmd-Flussdiagramme getestet, das Format, in dem Miro Mermaid-Diagramme exportiert, und zwar in beiden Apps. Boards haben wir nicht direkt aus Miro exportiert, weil unser Testkonto nur einem bestehenden Miro-Team beitreten konnte. Den Rückweg haben wir nicht geprüft. Für allgemeine Miro-Boards gibt es weiterhin kein Umzugstool."
+      "h": "952bad1e0ae2",
+      "t": "Nur das Öffnen: Wir haben veröffentlichte .mmd-Flussdiagramme in beiden Apps getestet, also das Format, das Miro für Mermaid-Diagramme exportiert. Wir haben keine Boards direkt aus Miro exportiert und den Rückweg nicht geprüft. Für allgemeine Miro-Boards gibt es weiterhin kein Übertragungstool."
     },
     "alt:miro:compat.table.col[0]": {
       "h": "edbcf263ca62",
@@ -665,8 +665,8 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/miro:Miro:Compatibility.s": {
-      "h": "9a81b4536024",
-      "t": "Wir haben dies nicht getestet, weil unser Testkonto nur einem bestehenden Miro-Team beitreten konnte."
+      "h": "2eb83ebf38e7",
+      "t": "Wir haben das nicht getestet. Dafür ist ein Miro-Konto erforderlich."
     },
     "gr:alternatives/miro:Miro:Compatibility.st": {
       "h": "51e3a01219f2",

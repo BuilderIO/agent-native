@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "777f7f08e927",
-      "t": "**Wenn Sie kostenlos mehrere Bilder komprimieren möchten, ohne Dateien hochzuladen oder an ein Limit von 5 MB zu stoßen, ersetzt MAZANOKE die TinyPNG-Website direkt auf Ihrem Gerät.** **Squoosh** eignet sich besser, wenn Sie die Qualität eines einzelnen wichtigen Bildes vor dem Speichern prüfen möchten. Für automatisierte WordPress-Uploads ist **TinyPNG** weiterhin die beste Wahl."
+      "h": "b7a47f8b5c3c",
+      "t": "**MAZANOKE bietet Ihnen den Stapelverarbeitungs-Workflow von TinyPNG, ohne dass Sie Bilder hochladen oder ein Limit von 5 MB beachten müssen.** Mit Squoosh können Sie besser entscheiden, wie viele Details Sie bei einem einzelnen Bild opfern möchten."
     },
     "alt:tinypng:overview": {
-      "h": "3feb87da9225",
-      "t": "**TinyPNG** wählt die Komprimierungseinstellungen für Sie aus und bietet ein WordPress-Plugin. **MAZANOKE** verkleinert ganze Bilderserien lokal in Ihrem Browser. Dafür können Sie eine Zielgröße oder einen Qualitätsregler verwenden. **Squoosh** bietet eine Vorschau nebeneinander sowie neuere Formate wie AVIF und JPEG XL."
+      "h": "4a5a8e72fb86",
+      "t": "Behalten Sie TinyPNG für automatische WordPress-Uploads. Bei einer Website, auf der Sie die Bildformate selbst festlegen, können Sie mit Squoosh AVIF oder JPEG XL vor dem Speichern in der Vorschau ansehen."
     },
     "alt:tinypng:orig.intro": {
       "h": "2d46e538dd96",
@@ -385,8 +385,8 @@
       "t": "**Verwenden Sie MAZANOKE, wenn Sie einen ganzen Stapel auf einmal verkleinern und die Bilder auf Ihrem Gerät behalten möchten.** Verwenden Sie Squoosh für das große Foto oben auf einer Seite, wenn Sie vor dem Speichern sehen möchten, worauf Sie verzichten. Verwenden Sie TinyPNG, wenn eine Website ihre Uploads selbst verkleinern soll oder Sie einen Hintergrund entfernen möchten. Der Hauptcode von Squoosh wurde zuletzt im August 2024 geändert, die letzte stabile Version von MAZANOKE stammt aus September 2026."
     },
     "cmp:tinypng:method": {
-      "h": "e9f4512d26b9",
-      "t": "Wir haben die kostenlose Website von TinyPNG, die Standard-Web-App von Squoosh und die Web-App von MAZANOKE anhand der Dokumentation der Anbieter und des öffentlich zugänglichen Codes verglichen. Für die Stapelverarbeitung in Squoosh ist das Mod „Compress multiple images“ in Agent-Native erforderlich. MAZANOKE verkleinert Dateien in Ihrem Browser auf Ihrem Gerät, auf der gehosteten Seite oder in einer selbst betriebenen Kopie. Wir haben unsere eigene Kopie von Version 1.1.7 in Chrome auf einem gemieteten Mac ausgeführt und die Einstellungen unverändert gelassen, mit einer Qualität von 80 %. Wir haben fünf Fotos und vier kleine PNG-Symbole ausprobiert. Bei den Fotos stammen die Einsparungen aus den Angaben der App. Bei den Symbolen haben wir die Dateigrößen selbst verglichen.\n\nFür die Entwicklung zählen wir die Monate mit einer datierten Veröffentlichung der App. Codeänderungen zählen nicht als Veröffentlichungen.\n\nEin Gemini-Modell hat uns dabei geholfen, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Anbieter des Modells, entwickelt auch Squoosh.\n\nGoogle ist eine Marke von Google LLC. Dieser Ratgeber wird in keiner Weise von Google unterstützt und steht in keiner Verbindung zu Google."
+      "h": "e83dd6f60d5a",
+      "t": "Wir haben die kostenlose Website von TinyPNG, die Standard-Web-App von Squoosh und die Web-App von MAZANOKE anhand der Dokumentation der Entwickler und des öffentlich zugänglichen Codes verglichen. Für die Stapelverarbeitung in Squoosh ist der Mod Compress multiple images in Agent-Native erforderlich. MAZANOKE verkleinert Dateien in Ihrem Browser auf Ihrem Gerät, auf der gehosteten Seite oder in einer selbst betriebenen Kopie. Wir haben Version 1.1.7 in Chrome auf einem Mac selbst ausgeführt und die Einstellungen unverändert gelassen, mit einer Qualität von 80%. Wir haben fünf Fotos und vier kleine PNG-Symbole getestet. Bei den Fotos haben wir die von der App angezeigten Einsparungen übernommen. Bei den Symbolen haben wir die Dateigrößen selbst verglichen.\n\nFür die Entwicklung zählen wir die Monate, in denen eine datierte Version der App veröffentlicht wurde. Codeänderungen zählen nicht als Veröffentlichungen.\n\nEin Gemini-Modell half dabei, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Hersteller des Modells, entwickelt auch Squoosh.\n\nGoogle ist eine Marke von Google LLC. Dieser Leitfaden wird in keiner Weise von Google unterstützt und steht in keiner Verbindung zu Google."
     },
     "cmp:tinypng:row:shrink-jpeg-photos.note": {
       "h": "0d17de6ee48a",

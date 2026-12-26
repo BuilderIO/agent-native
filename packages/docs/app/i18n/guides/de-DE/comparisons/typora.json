@@ -501,8 +501,8 @@
       "t": "Wo Typora läuft"
     },
     "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "901377a7ebb1",
-      "t": "Die Release Notes von MarkText sagen, der Mac-Download sei unsigniert, und eine eigene Befehlszeilenprüfung eines Mac lehnte unsere Kopie ab, also haben wir sie nicht zeitlich gemessen."
+      "h": "8f4e771be97e",
+      "t": "In den Versionshinweisen von MarkText steht, dass der Mac-Download nicht signiert ist. Die eigene Prüfung über die Kommandozeile auf einem Mac hat ihn abgelehnt, daher haben wir keine Zeitmessung durchgeführt."
     },
     "gr:alternatives/typora:MarkText:Performance.st": {
       "h": "51e3a01219f2",

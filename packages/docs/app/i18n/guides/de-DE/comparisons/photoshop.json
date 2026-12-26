@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "50c0895e4ec1",
-      "t": "PhotoCraft und Compositor öffnen mehrschichtige PSD-Dateien. Die Ebenen können dabei richtig aussehen und trotzdem nicht mehr bearbeitbar sein. GIMP ist die kostenlose Desktop-Option mit einem eigenen Plug-in-System."
+      "h": "2e827f08cf86",
+      "t": "PhotoCraft behält die Tastenkürzel und Bedienfelder von Photoshop bei, Compositor bietet dem Bild mehr Platz und GIMP hat eigene Plug-ins. **Eine mehrschichtige PSD kann in einem kostenlosen Editor richtig aussehen und trotzdem die Teile verlieren, die ein Kunde bearbeiten muss.**"
     },
     "alt:photoshop:overview": {
       "h": "1f699f899f0d",
@@ -121,8 +121,8 @@
       "t": "Adobes Tipps zum Schutz vor Datenverlust"
     },
     "alt:photoshop:app:photocraft.intro": {
-      "h": "af33a7e21a75",
-      "t": "PhotoCraft übernimmt die Paletten, Tastenkürzel und Ebenensteuerung von Photoshop, ist aber eine frühe Alpha-Version ohne Plug-ins."
+      "h": "723d9d2306bd",
+      "t": "PhotoCraft fühlt sich Photoshop am ähnlichsten an, aber diese frühe Version unterstützt keine Photoshop-Plug-ins. Entwickler können Dateien prüfen und Ebenen über die separate Kommandozeilen-App von PhotoCraft mit MCP exportieren."
     },
     "alt:photoshop:app:photocraft.rev.intro": {
       "h": "ce8383a22b42",
@@ -253,8 +253,8 @@
       "t": "Berichte zu älteren Macs"
     },
     "alt:photoshop:app:compositor.intro": {
-      "h": "c619c5f4f576",
-      "t": "Compositor bietet mehr Platz auf der Arbeitsfläche, benötigt aber einen Mac mit Apple-Chip und macOS 26 oder neuer."
+      "h": "f823fe7af517",
+      "t": "Compositor bietet auf Macs mit Apple-Chip und macOS 26 oder neuer mehr Platz für die Arbeitsfläche. Über die optionale MCP-Verbindung kann ein KI-Assistent das geöffnete Projekt bearbeiten."
     },
     "alt:photoshop:app:compositor.rev.intro": {
       "h": "3d6919f9744d",
@@ -357,8 +357,8 @@
       "t": "Der Camera-Raw-Filter"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "0781ea050aa2",
-      "t": "GIMP ist ein kostenloses Bildbearbeitungsprogramm für Linux, Windows und macOS mit eigenen Plug-ins und Skripten. Wir haben GIMP 3.2.2 unter Linux ausprobiert. Die Mac- und Windows-Versionen haben wir nicht getestet."
+      "h": "0ba82f0e1a70",
+      "t": "GIMP bietet eigene Plug-ins und Skripting unter Linux, Windows und macOS. Wir haben GIMP 3.2.2 nur unter Linux getestet."
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "5bf33622ecb0",

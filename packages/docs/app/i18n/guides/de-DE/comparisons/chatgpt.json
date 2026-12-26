@@ -137,28 +137,28 @@
       "t": "**Open WebUI eignet sich für einen Haushalt oder ein kleines Team, das eine gemeinsam genutzte Chat-App möchte und jemanden hat, der bereit ist, sie zu betreuen.**"
     },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
-      "h": "6bad91ae8128",
-      "t": "**Sie können eine zweite Meinung erhalten.** Der Guide von Open WebUI zeigt zwei Modelle, die dieselbe Frage nebeneinander beantworten."
+      "h": "9de5e4ffd368",
+      "t": "**Sie können eine zweite Meinung einholen.** Die Anleitung zeigt zwei Modelle, die dieselbe Frage nebeneinander beantworten. So können Sie auswählen, auf welcher Antwort Sie aufbauen möchten."
     },
     "alt:chatgpt:app:open-webui.rev.good[1]": {
       "h": "3e15a3386fa8",
       "t": "**Die Familie kann es teilen.** Ein Elternteil betreibt es auf einem Heimserver, und ihr Teenager hat ein separates Konto, das im Heimnetzwerk bleibt."
     },
     "alt:chatgpt:app:open-webui.rev.good[2]": {
-      "h": "5caea50fd47c",
-      "t": "**Sie können eine alte Konversation wieder aufnehmen.** Der Chat-Guide zeigt, wie man den Chat der letzten Woche an einen neuen anhängt, sodass Sie nicht alles zweimal erklären müssen."
+      "h": "c2f1a1fc39f2",
+      "t": "**Sie können ein älteres Gespräch fortsetzen.** Die Anleitung zeigt, wie Sie den Chat von letzter Woche an einen neuen anhängen, damit Sie nicht alles zweimal erklären müssen."
     },
     "alt:chatgpt:app:open-webui.rev.bad[0]": {
-      "h": "dfe1662e8ece",
-      "t": "**Sie brauchen ein Modell, bevor Sie chatten können.** Der Guide von Open WebUI erklärt, wie man ein lokales Modell verbindet oder einen Anbieter bezahlt, eines zu betreiben. Verwenden Sie ein gehostetes Modell, gehen die ihm gesendeten Nachrichten an seinen Anbieter."
+      "h": "b5bb1c3b8258",
+      "t": "**Sie brauchen ein Modell, bevor Sie chatten können.** Open WebUI erklärt, wie Sie ein lokales oder gehostetes Modell verbinden. Ein gehostetes Modell erhält, was Sie ihm senden."
     },
     "alt:chatgpt:app:open-webui.rev.bad[1]": {
-      "h": "cefe96d24e1a",
-      "t": "**Es ist viel Software für ein Chat-Fenster.** Eine Person, die es mit Pythons pip installierte, gab nach 12 GB Downloads auf. Eine andere fand, es verwende 960 MB Arbeitsspeicher ohne ein Modell auf diesem Computer."
+      "h": "1678ae9a2a3a",
+      "t": "**Für ein Chatfenster ist das ganz schön viel Software.** Eine Person brach die Installation nach 12 GB Downloads ab; bei einer anderen belegte es auf dem Computer ohne Modell 960 MB Arbeitsspeicher."
     },
     "alt:chatgpt:app:open-webui.rev.bad[2]": {
-      "h": "74dd3c456814",
-      "t": "**Manche Funktionen brauchen zusätzliche Einrichtung.** Open WebUI sagt, ein Administrator müsse die Websuche aktivieren. Die vollständige App unterstützt Dokumentensuche, aber die Agent-Native-Version lässt sie aus."
+      "h": "500b393b16b5",
+      "t": "**Manche Funktionen erfordern zusätzliche Einrichtung.** Eine Administratorin oder ein Administrator muss die Websuche aktivieren. Die Dokumentsuche funktioniert nur in der vollständigen App, nicht in der Version, die Get installiert."
     },
     "alt:chatgpt:app:open-webui.rev.q[0].text": {
       "h": "331ddcf0de52",
@@ -197,8 +197,8 @@
       "t": "Wie privat ist ein gemeinsam genutztes Open WebUI?"
     },
     "alt:chatgpt:app:open-webui.rev.qa[0].a": {
-      "h": "3a355fa3d317",
-      "t": "**Nur so privat wie die Person, die es betreibt.** Die Dokumentation von Open WebUI sagt, ein Admin könne die Chats anderer öffnen, außer diese Option ist für alle ausgeschaltet, und jemand mit Datenbankzugriff könne sie immer noch lesen. Das kann für einen Familienserver in Ordnung sein. Sagen Sie auf einer gemeinsam genutzten Kopie bei der Arbeit den Personen Bescheid, bevor sie beginnen."
+      "h": "b5d9d7a6a8b9",
+      "t": "**So privat wie die Person, die es betreibt.** Eine Administratorin oder ein Administrator kann die Chats anderer Personen öffnen, sofern diese Option nicht für alle deaktiviert ist. Außerdem kann jeder mit Datenbankzugriff die Chats weiterhin lesen. Informieren Sie die anderen daher, bevor sie eine gemeinsam genutzte Arbeitsversion verwenden."
     },
     "alt:chatgpt:app:open-webui.rev.qa[0].sources[0]": {
       "h": "34c5533c3d0f",
@@ -209,8 +209,8 @@
       "t": "Wie gut arbeitet Open WebUI auf einem Telefon?"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].a": {
-      "h": "f791d2aa4917",
-      "t": "**Es arbeitet im Browser des Telefons, solange das Telefon den Computer erreichen kann, der Open WebUI betreibt.** Das ist ein Schritt zurück von der App von ChatGPT, wenn Sie unterwegs chatten. Um laut zu sprechen, verwenden Sie eine HTTPS-Adresse, damit der Browser um Mikrofonzugriff fragen kann."
+      "h": "b577b04e8478",
+      "t": "**Es funktioniert im Browser des Smartphones, solange das Smartphone den Computer erreichen kann, auf dem Open WebUI läuft.** Wenn Sie unterwegs chatten, ist das ein Rückschritt gegenüber der ChatGPT-App. Für Spracheingabe benötigen Sie außerdem eine HTTPS-Adresse, damit der Browser Zugriff auf das Mikrofon anfordern kann."
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
       "h": "a8812b3f68ab",
@@ -541,12 +541,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:chatgpt:fb[1].love": {
-      "h": "b18ed31e39bd",
-      "t": "Eine Person nennt es „eine bessere ChatGPT-Oberfläche als ChatGPT“. Ein Elternteil, das es zu Hause betreibt, sagt, sein Teenager habe „sein eigenes Konto, das er in unserem Heimnetzwerk verwenden kann“. Ein Team, das es mit seinen eigenen Modellen verwendet, sagt, es „ist leicht aufzusetzen und zu warten“."
+      "h": "a8db8a56dd8d",
+      "t": "Eine Person nennt es „eine bessere ChatGPT-Oberfläche als ChatGPT“. Ein Elternteil, das es zu Hause betreibt, sagt, der Teenager habe „ein eigenes Konto, das er in unserem Heimnetzwerk nutzen kann“.\n\nEin Team, das es mit eigenen Modellen verwendet, sagt, es „lässt sich leicht einrichten und warten“."
     },
     "cmp:chatgpt:fb[1].miss": {
-      "h": "76285d2e250b",
-      "t": "Es ist schwer für ein Chat-Fenster. Eine Person gab „nach den ersten 12 Gigabyte“ an Downloads auf. Eine andere sah, es verwende „massive 960 MB“ an Arbeitsspeicher, während jedes Modell anderswo gehostet war."
+      "h": "295a445d2e62",
+      "t": "Für ein Chatfenster ist es ressourcenhungrig. Eine Person gab auf „nach den ersten 12 Gigabyte“ an Downloads.\n\nEine andere stellte fest, dass es „satte 960 MB“ Arbeitsspeicher belegte, obwohl alle Modelle anderswo gehostet wurden."
     },
     "cmp:chatgpt:fb[1].q[0].text": {
       "h": "cb8eb31d3662",
@@ -585,8 +585,8 @@
       "t": "Brauche ich ein Konto, um Open WebUI zu Hause zu nutzen?"
     },
     "cmp:chatgpt:qa[0][1]": {
-      "h": "9feb403d68ea",
-      "t": "Standardmäßig erstellt die erste Person, die Open WebUI einrichtet, ein Administratorkonto auf dem Server. Wir haben kein Konto erstellt und konnten den Chat-Import daher nicht selbst überprüfen."
+      "h": "aa3be1509ac8",
+      "t": "Wir haben auf einem Offline-Server ein lokales Administratorkonto erstellt. Aus Rezeptdaten im OpenAI Cookbook haben wir 10 Chats mit je zwei Nachrichten erstellt und im Format conversations.json von ChatGPT gespeichert. Open WebUI 0.14.3 hat alle 10 unter Linux importiert. Wir haben die gespeicherten Titel, beide Nachrichten in jedem Chat, die jeweiligen Sprechenden und die Reihenfolge geprüft. Den direkten ZIP-Import, Anhänge und das Zurückübertragen von Chats zu ChatGPT haben wir nicht getestet. Diese separate Bewertung wirkt sich nicht auf die Ranglisten aus."
     },
     "cmp:chatgpt:qa[0][2]": {
       "h": "9b54a5bcb8cb",
@@ -680,14 +680,6 @@
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
     },
-    "gr:alternatives/chatgpt:Open WebUI:Compatibility.s": {
-      "h": "1f2f336c33f9",
-      "t": "Bei der Standardeinrichtung von Open WebUI werden Sie aufgefordert, ein Administratorkonto zu erstellen. Wir haben kein Konto erstellt und konnten deshalb den Import unserer 10 Beispielchats nicht testen."
-    },
-    "gr:alternatives/chatgpt:Open WebUI:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:alternatives/chatgpt:Open WebUI:Performance.s": {
       "h": "89796262c4e4",
       "t": "ChatGPT-Antworten kommen von den Servern von OpenAI. Open WebUI wartet auf ein verbundenes Modell. Eine Zeitmessung würde daher die Geschwindigkeit des Modells messen, nicht die der App."
@@ -697,8 +689,8 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/chatgpt:Gemini:Compatibility.s": {
-      "h": "e71d3595c13f",
-      "t": "Wir konnten nicht prüfen, ob frühere Chats übernommen werden, da wir kein Google-Testkonto für Gemini hatten."
+      "h": "a25e00e4b2bb",
+      "t": "Wir haben nicht geprüft, ob frühere Chats übernommen werden. Für Gemini benötigen Sie ein Google-Konto."
     },
     "gr:alternatives/chatgpt:Gemini:Compatibility.st": {
       "h": "51e3a01219f2",

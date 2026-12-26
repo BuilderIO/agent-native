@@ -201,8 +201,8 @@
       "t": "Wie gut funktioniert T3 Code auf dem Smartphone?"
     },
     "alt:conductor:app:t3.rev.qa[0].a": {
-      "h": "70dd29fb06ee",
-      "t": "**Gut genug, um den Überblick zu behalten und Agenten zu antworten, solange Ihr Computer eingeschaltet bleibt.** Aktivieren Sie T3 Connect unter „Sharing & access“ auf Ihrem Computer und melden Sie sich auf Ihrem Smartphone mit demselben Konto an. Der kostenlose Tarif gilt für drei Computer; Ihr Smartphone zählt nicht dazu."
+      "h": "a9f6646c930b",
+      "t": "**Gut genug, um sich kurz zu melden und auf Agenten zu antworten, solange Ihr Computer eingeschaltet bleibt.** T3 Connect verbindet Ihr Smartphone mit Ihrem Computer, wenn Sie sich auf beiden mit demselben Konto anmelden. Der kostenlose Tarif gilt für drei Computer. Ihr Smartphone zählt nicht zu diesem Limit."
     },
     "alt:conductor:app:t3.rev.qa[0].sources[0]": {
       "h": "bf481c3d0187",
@@ -213,8 +213,8 @@
       "t": "Räumt T3 Code alte Worktrees automatisch auf?"
     },
     "alt:conductor:app:t3.rev.qa[1].a": {
-      "h": "65cffb01f691",
-      "t": "**Ja, sobald Sie die Funktion aktivieren.** Öffnen Sie unter „Worktrees“ den Bereich „Cleanup“ und legen Sie fest, wann Kopien entfernt werden. Wenn Sie von Git ignorierte Dateien wie .env behalten, wählen Sie „Any local files“, damit diese ebenfalls geschützt werden."
+      "h": "8110437f3c59",
+      "t": "**Ja, sobald Sie die Funktion einschalten.** Sie legen fest, wann alte Kopien entfernt werden, auch nach einem Merge. Außerdem können Sie ignorierte lokale Dateien wie .env schützen."
     },
     "alt:conductor:app:t3.rev.qa[1].sources[0]": {
       "h": "cf7bc5b6218e",
@@ -385,8 +385,8 @@
       "t": "**Wechseln Sie zu T3 Code**, wenn Sie Windows oder Linux nutzen, ein Android-Smartphone haben oder mehrere Repositories in einer Aufgabe brauchen.\n\n**Wechseln Sie zu Emdash**, wenn Sie möglichst ähnlich wie in Conductor weiterarbeiten möchten. Jede Aufgabe erhält eine eigene Projektkopie, und Änderungen sowie Pull Request sind in einem Fenster zu sehen. Die App ist kostenlos auf Mac, Windows und Linux.\n\n**Bleiben Sie bei Conductor**, wenn Ihre Agenten in der Cloud laufen sollen, ohne dass Sie einen Server betreuen müssen, oder wenn Ihnen der Weg von der Aufgabe bis zum zusammengeführten Pull Request bereits zusagt.\n\nAgent-Native Desktop, das wir entwickeln, basiert auf T3 Code."
     },
     "cmp:conductor:method": {
-      "h": "aae34fe91107",
-      "t": "Für Cloud-Aufgaben erhält Conductor die halbe Punktzahl, da sie mindestens ein Pro-Abo voraussetzen.\n\nVersionen. Conductor 0.107.2, T3 Code 0.1.17 (Beta) und Emdash v1.2.24, Dezember 2026. Funktionen und Preise stammen von den jeweiligen Produktseiten, die wir am 24. Dezember 2026 gelesen haben.\n\nFunktionsbewertung. Ein Punkt für unterstützt, ein halber für teilweise unterstützt und null für nicht vorhanden, verteilt auf 13 Zeilen. Conductor erreicht 10 Punkte, T3 Code 12 und Emdash 9,5. Emdash verliert Punkte, weil es keine Smartphone-App und keinen gemeinsamen Chat gibt, jedes Projekt ein Repository umfasst und für die Weiterarbeit bei geschlossenem Laptop ein eigener entfernter Rechner nötig ist.\n\nKompatibilität. Wir konnten nicht prüfen, ob dasselbe Projekt in jeder App eine Änderung beibehielt. T3 Code fehlte auf unserem Test-Mac, und für die Ordnerauswahl in Emdash war eine Berechtigung nötig, die wir nicht hatten.\n\nNutzer-Feedback. Die meisten Berichte zu Conductor und T3 Code stammen von Hacker News. Ohne Hacker News blieben nur 5 der 55 Berichte zu Conductor übrig. Das reicht nicht für eine Bewertung. Lob und Kritik zu Conductor hielten sich fast die Waage. Ein positiver Bericht zählt einen Punkt, ein gemischter einen halben. Die öffentliche Problemliste von T3 Code sammelt nur Probleme und zählt daher nicht mit. Für eine Feedback-Bewertung sind 10 Berichte aus erster Hand nötig.\n\nEntwicklung. Die Anzahl der Monate mit einer datierten öffentlichen Veröffentlichung innerhalb der letzten 12 vollen Monate oder, falls kürzer, in jedem vollen Monat seit der ersten Veröffentlichung. Conductor veröffentlichte in 12 von 12 Monaten. T3 Code veröffentlichte in jedem der acht vollen Monate von April bis November 2026 eine Version. Emdash veröffentlichte in jedem der 12 Monate von Dezember 2025 bis November 2026 eine stabile Desktop-Version.\n\nBilder. Alle Bilder von Conductor und T3 Code stammen von den jeweiligen Entwicklern. Einige zeigen erfundene Projekte. Beide Emdash-Bilder haben wir selbst auf einem gemieteten Mac aufgenommen. Der darin gezeigte Laden ist erfunden, und wir haben die Änderungen von Hand vorgenommen, ohne Agenten. Wir haben kein Conductor-Konto genutzt, daher stammt nichts zu Conductor aus eigenen Tests. Unsere Aussagen zu T3 Code beruhen auf der Dokumentation und den Nutzern. Unsere Aussagen zu Emdash beruhen auf der Dokumentation und dem Code.\n\nClaude hat diesen Leitfaden entworfen, GPT hat ihn überarbeitet, und Gemini- sowie Muse-Modelle halfen bei der Auswertung der Nutzerbewertungen. Conductor gehört jetzt zu Meta, das auch Muse entwickelt. Anthropic, OpenAI und Google haben eigene Apps zum Ausführen von Coding-Agenten."
+      "h": "ea3e6667c0e4",
+      "t": "Für Cloud-Aufgaben erhält Conductor die halbe Punktzahl. Dafür ist mindestens ein Pro-Tarif erforderlich.\n\nVersionen. Conductor 0.107.2, T3 Code 0.1.17 (Beta) und Emdash v1.2.24, Dezember 2026. Funktionen und Preise stammen von den jeweiligen Produktseiten, die am 24. Dezember 2026 gelesen wurden.\n\nFunktionsbewertung. Ein Punkt für unterstützt, ein halber für teilweise unterstützt und null für nicht vorhanden, verteilt auf 13 Zeilen. Conductor erreicht 10 Punkte, T3 Code 12 und Emdash 9,5. Emdash verliert Punkte, weil es keine Smartphone-App und keinen gemeinsamen Chat bietet, pro Projekt ein Repository verwaltet und einen eigenen Remote-Computer benötigt, damit Sie bei geschlossenem Laptop weiterarbeiten können.\n\nKompatibilität. Wir haben nicht getestet, ob in jeder App dieselbe Änderung in denselben Projekten erhalten bleibt.\n\nNutzer-Feedback. Die meisten Berichte zu Conductor und T3 Code stammen von Hacker News. Ohne Hacker News blieben nur 5 der 55 Berichte zu Conductor übrig. Das reicht nicht für eine Bewertung. Lob und Kritik zu Conductor hielten sich fast die Waage. Ein positiver Bericht zählt einen Punkt, ein gemischter einen halben. Die öffentliche Problemliste von T3 Code sammelt nur Probleme und wird daher nicht gewertet. Für eine Feedback-Bewertung sind 10 Berichte aus erster Hand erforderlich.\n\nEntwicklung. Anzahl der Monate mit einer datierten öffentlichen Veröffentlichung innerhalb der letzten 12 vollen Monate oder aller vollen Monate seit der ersten Veröffentlichung, falls dieser Zeitraum kürzer ist. Conductor hatte in 12 von 12 Monaten Veröffentlichungen. T3 Code veröffentlichte in jedem der acht vollen Monate von April bis November 2026 eine Version. Emdash veröffentlichte in jedem der 12 Monate von Dezember 2025 bis November 2026 eine stabile Desktop-Version.\n\nBilder. Alle Bilder von Conductor und T3 Code stammen von den jeweiligen Herstellern. Einige zeigen erfundene Projekte. Beide Emdash-Bilder haben wir selbst auf einem Mac aufgenommen. Der darin gezeigte Shop ist erfunden. Die Änderungen haben wir von Hand und ohne Agenten vorgenommen. Wir haben kein Conductor-Konto verwendet, daher stammen unsere Angaben zu Conductor nicht aus eigenen Tests. Unsere Angaben zu T3 Code beruhen auf der Dokumentation und den Nutzern. Unsere Angaben zu Emdash beruhen auf der Dokumentation und dem Code.\n\nClaude hat diesen Leitfaden entworfen, GPT hat ihn überarbeitet, und Modelle von Gemini und Muse haben beim Sortieren der Nutzerbewertungen geholfen. Conductor gehört jetzt zu Meta, dem Unternehmen hinter Muse. Anthropic, OpenAI und Google haben ebenfalls eigene Apps zum Ausführen von Coding-Agenten."
     },
     "cmp:conductor:row:separate-copies.note": {
       "h": "121170ce0e3d",
@@ -617,14 +617,6 @@
       "t": "Wir konnten Conductor 0.107.2 nicht zeitlich messen, da der erste Bildschirm nur eine Anmeldung als nächsten Schritt anbot. Ohne Konto konnten wir daher kein Projekt öffnen."
     },
     "gr:alternatives/conductor:Conductor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
-    "gr:alternatives/conductor:T3 Code:Compatibility.s": {
-      "h": "1a3fc2ba303a",
-      "t": "Wir konnten nicht testen, ob T3 Code unsere Änderungen beibehielt, da die App auf unserem Test-Mac nicht installiert war."
-    },
-    "gr:alternatives/conductor:T3 Code:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },

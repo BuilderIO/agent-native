@@ -393,8 +393,8 @@
       "t": "**Bleiben Sie bei Amplitude**, wenn Produktmanager und Marketer den größten Teil der Recherche machen, wenn Sie in den kostenlosen Tarif passen oder wenn Ihr Team seinen Diagrammen bereits vertraut. Dieses Vertrauen neu aufzubauen dauert länger als die Daten zu verschieben.\n\n**Wählen Sie PostHog**, wenn Entwickler es betreiben, wenn Sie einen Fehlerverfolger neben Ihren Diagrammen möchten oder wenn Sie Feature Flags brauchen. Für die meisten Teams, die Amplitude verlassen, ist PostHog die nähere Wahl: seine Kohorten und Retentionsdiagramme sind flexibler, und es hat Flags. **Wählen Sie Umami**, wenn Sie ein leichteres Werkzeug auf Ihrem eigenen Server möchten, mit Trichtern, einfachen Kohorten, Fehlerproblemen und Aufzeichnungen und ohne Ereignisrechnung. Seine Retentionsdiagramme zählen nur tägliche Rückkehr nach einem ersten Besuch, und es hat keine Feature Flags, koppeln Sie es also mit einem separaten Flags-Werkzeug, wenn Sie sie brauchen.\n\n**Wenn Sie nur wegen des Preises gehen,** schätzen Sie zuerst Amplitudes und PostHogs Rechnungen mit der Ereigniszahl des letzten Monats. Die Antwort könnte Sie überraschen."
     },
     "cmp:amplitude:method": {
-      "h": "40535378a6fe",
-      "t": "Funktionen, Limits und Preise stammen aus der Dokumentation und der Preisseite des jeweiligen Unternehmens. Um zu prüfen, ob sich der Verlauf übertragen lässt, haben wir 10 Events im Format der Amplitude Export API erstellt und am 26. Dezember 2026 unter Linux getestet. Der Importer von PostHog hat alle 10 konvertiert und dabei Zeitangaben und Eigenschaften beibehalten. Da wir die Events selbst erstellt haben, ist das eine Anzahl und kein Buchstabe, und wir haben keinen PostHog-Server betrieben, um zu prüfen, ob sie dort gespeichert wurden. Umami bietet keine Möglichkeit, Amplitude-Events zu importieren.\n\nDas Nutzer-Feedback zu PostHog stammt größtenteils von Hacker News. Support-Beiträge und Fehlerberichte fließen nicht in die Bewertung ein. Die Kosten für 5 Millionen Events basieren auf den veröffentlichten Preisen von Amplitude und PostHog. Die Angaben zu Umami stammen aus der eigenen Dokumentation, der Preisseite und dem Code der Version 3.5.1. Für die Abbildungen von Umami haben wir Version 3.5.1 selbst ausgeführt und mit erfundenen Besuchen befüllt. Die Fehlererfassung und Aufzeichnungen haben wir nicht getestet. Die Abbildungen von PostHog zeigen einen Build vom Dezember 2026, den wir am 23. Dezember 2026 auf unserem eigenen Server mit den enthaltenen Demo-Daten ausgeführt haben. Die Anleitung beschreibt PostHog Cloud, mit dem sich unsere Store-Version verbindet."
+      "h": "ceb57a7bb885",
+      "t": "Funktionen, Einschränkungen und Preise stammen aus der Dokumentation und den Preisseiten der jeweiligen Anbieter. Für die Übernahme des Verlaufs haben wir 10 Ereignisse im Format der Export API von Amplitude erstellt und am 26. Dezember 2026 unter Linux getestet. Der Parser von PostHog hat alle 10 konvertiert und ihre Zeitstempel und Eigenschaften beibehalten. Die separate Bewertung bezieht sich nur auf diese Konvertierung und hat keinen Einfluss auf die Rankings. Wir haben keinen PostHog-Server ausgeführt, um die Speicherung zu prüfen. Umami bietet keine Möglichkeit, Amplitude-Ereignisse zu importieren.\n\nWir haben PostHog im Selbstbetrieb (Build 91bf421c) und Umami 3.5.1 mit 78,750 erfundenen Seitenaufrufen gemessen. Beide liefen lokal mit Chromium 156 auf einem Linux-Rechner mit 16 virtuellen CPU-Kernen und 61 GiB Arbeitsspeicher. Die Zeiten beziehen sich auf wiederholte Aufrufe von Berichten und messen keinen der beiden Cloud-Dienste.\n\nÜber drei Durchläufe hinweg betrug die mediane Zeit zum Öffnen einer 90-Tage-Tabelle der Seitenaufrufe bei PostHog 1.0 s und bei Umami 0.6 s. Das Öffnen eines dreistufigen Registrierungs-Trichters dauerte jeweils 1.1 s und 89.7 s. PostHog zeigte Trichter-Ergebnisse an, die es einige Minuten zuvor gespeichert hatte, während Umami den Trichter erneut berechnete. Umami rundet die Trichter-Zahlen auf dem Bildschirm. Die genauen Zahlen haben wir in der Antwort des Berichts geprüft. Bei 315,000 Seitenaufrufen lief Umamis Trichter auch nach fünf Minuten noch.\n\nDas Einschränken der Tabelle auf 30 Tage dauerte bei PostHog 0.45 s und bei Umami 0.21 s. Beide Zeiten lagen unter einer Sekunde. Damit bleiben nur zwei der drei Aufgaben übrig, die wir für eine Leistungsbewertung benötigen.\n\nDer Großteil des Nutzer-Feedbacks zu PostHog stammt von Hacker News. Support-Beiträge und Fehlerberichte fließen nicht in eine Bewertung ein. Die Rechnung bei 5 Millionen Ereignissen basiert auf den veröffentlichten Preisen von Amplitude und PostHog. Die Angaben zu Umami stammen aus der eigenen Dokumentation, der Preisseite und dem Code in Version 3.5.1. Für die Bilder von Umami haben wir Version 3.5.1 selbst ausgeführt und mit erfundenen Besuchen gefüllt. Die Fehlererfassung und Aufzeichnungen haben wir nicht getestet. Die Bilder von PostHog zeigen einen Build vom Dezember 2026, den wir am 23. Dezember 2026 auf unserem eigenen Server mit den enthaltenen Demo-Daten ausgeführt haben. Die Anleitung beschreibt PostHog Cloud, mit der sich die Version aus unserem Store verbindet."
     },
     "cmp:amplitude:row:event-charts.note": {
       "h": "d3b2f7f74974",
@@ -604,21 +604,13 @@
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
     },
-    "gr:alternatives/amplitude:PostHog:Compatibility.s": {
-      "h": "88915e9462cc",
-      "t": "Wir haben noch nicht getestet, wie gut vergangene Ereignisse, Diagramme und Einstellungen zwischen diesen Werkzeugen verschoben werden."
-    },
-    "gr:alternatives/amplitude:PostHog:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:alternatives/amplitude:PostHog:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "Amplitude funktioniert nur in einem angemeldeten Online-Konto. Deshalb haben wir die Leistung nicht mit PostHog verglichen."
+      "h": "4378f62292c3",
+      "t": "Wir haben PostHog und Umami unter Linux gemessen. Nur zwei Aufgaben dauerten lang genug, um berücksichtigt zu werden. Für eine Leistungsbewertung benötigen wir drei."
     },
     "gr:alternatives/amplitude:PostHog:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:alternatives/amplitude:Umami:Compatibility.s": {
       "h": "88915e9462cc",
@@ -629,12 +621,12 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/amplitude:Umami:Performance.s": {
-      "h": "7ee2e2e4d64b",
-      "t": "Amplitude funktioniert nur in einem angemeldeten Online-Konto. Deshalb haben wir die Leistung nicht mit Umami verglichen."
+      "h": "4378f62292c3",
+      "t": "Wir haben PostHog und Umami unter Linux gemessen. Nur zwei Aufgaben dauerten lang genug, um berücksichtigt zu werden. Für eine Leistungsbewertung benötigen wir drei."
     },
     "gr:alternatives/amplitude:Umami:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:alternatives/amplitude:Umami:User feedback.s": {
       "h": "956fa1a94073",

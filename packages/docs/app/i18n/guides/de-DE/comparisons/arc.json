@@ -148,6 +148,14 @@
       "h": "a5115b13e8f0",
       "t": "Zwei Seiten nebeneinander in Zen: eine mit einem Foto der ganzen Erde und eine mit der Erde über dem Mond. Links befinden sich die Tabs in einer Seitenleiste"
     },
+    "alt:arc:app:zen.slides[0].credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "NASA/Apollo-17-Crew"
+    },
+    "alt:arc:app:zen.slides[0].credit[1]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA/Bill Anders"
+    },
     "alt:arc:app:zen.slides[1].alt": {
       "h": "4b10f76f9bc7",
       "t": "Eine erfundene Harbor-Home-Seite in Zen mit Tabs in einer Seitenleiste links. Die Seite scrollt an nummerierten Notizen vorbei nach unten, hält kurz an und kehrt dann nach oben zurück."
@@ -589,8 +597,8 @@
       "t": "Zen zeichnete eine Seite mit Miniaturansichten mehr als dreimal so schnell wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren zuerst fertig. Chrome und Brave lagen bei allen drei Aufgaben nah beieinander, trotz ihrer unterschiedlichen Bewertungen."
     },
     "cmp:arc:trial.method": {
-      "h": "1accdc762480",
-      "t": "23. Dezember 2026 · Wir haben diese Tests auf einem gemieteten Mac durchgeführt, nicht auf einem eigenen: einem Mac mini mit M4, 16 GB und macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen Testseiten, die auf diesem Mac gespeichert waren, in neuen Profilen ohne Anmeldung. Jeder Browser verwendete einen normalen Tab. Das Fenster von Zen war kleiner als die beiden anderen, aber der getestete Bereich war in allen drei gleich groß und vollständig sichtbar. Direkt vor und nach jeder Aufgabe prüften wir, dass nichts den gemessenen Fensterbereich verdeckte. Zen aktiviert für Seiten, die auf dem Mac gespeichert sind, selbst einen Entwicklermodus. Für unsere Testseite haben wir ihn ausgeschaltet. Während des Tests war vermutlich ein macOS-Hinweis auf dem Bildschirm. Er befand sich außerhalb aller drei Browserfenster. Wir wiederholten einen Durchlauf, weil gerade ein Software-Update lief. Wir prüften bei allen drei Browsern auf die gleiche Weise, ob Updates liefen. Bei Chrome und Brave prüften wir außerdem, ob sich das eigene Protokoll des Updaters geändert hatte. Diese zweite Prüfung konnten wir bei Zen nicht durchführen. Wir haben die Browser zweimal gemessen. Wir verwenden nur den zweiten Durchlauf, weil Zen die Seiten beim ersten Mal in kleinen Fenstern öffnete und ein Hinweis einen Teil der Seite verdeckte."
+      "h": "1bd078dc1e7d",
+      "t": "23. Dezember 2026 · Wir haben diese Tests auf einem Mac mini mit M4, 16 GB und macOS 26.6.2 durchgeführt. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen Testseiten, die auf diesem Mac gespeichert waren, in neuen Profilen ohne Anmeldung. Jeder Browser verwendete einen normalen Tab. Das Fenster von Zen war kleiner als die der anderen beiden Browser, aber der getestete Bereich war in allen drei gleich groß und vollständig sichtbar. Unmittelbar vor und nach jedem Durchlauf prüften wir, dass nichts den Bereich des Fensters verdeckte, den wir gemessen haben. Zen aktiviert für auf dem Mac gespeicherte Seiten automatisch einen Entwicklermodus. Für unsere Testseite haben wir ihn ausgeschaltet. Während des Tests war wahrscheinlich ein macOS-Hinweis auf dem Bildschirm. Er befand sich außerhalb aller drei Browserfenster. Wir haben einen Durchlauf wiederholt, weil ein Software-Updater lief. Wir haben bei allen drei Browsern auf dieselbe Weise geprüft, ob ein Updater lief. Bei Chrome und Brave haben wir außerdem geprüft, ob sich das eigene Protokoll des Updaters geändert hatte. Diese zweite Prüfung konnten wir bei Zen nicht durchführen. Wir haben die Browser zweimal gemessen. Wir verwenden nur den zweiten Durchlauf, weil Zen die Seiten beim ersten Mal in kleinen Fenstern öffnete und ein Tipp einen Teil der Seite verdeckte."
     },
     "cmp:arc:trial.gn[Zen]": {
       "h": "0ecaab76f49a",

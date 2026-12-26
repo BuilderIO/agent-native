@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "602f3416950c",
-      "t": "Midjourney kann einen Satz in ein Bild verwandeln, das Sie gerne rahmen würden. **InvokeAI** und **ComfyUI** erstellen kostenlos auf Ihrem eigenen Computer Bilder. InvokeAI gibt Ihnen ein Formular zum Ausfüllen. ComfyUI zeigt Ihnen jeden Schritt und lässt Sie ihn ändern. **Wie viel möchten Sie selbst einrichten?**"
+      "h": "dbf0525fcde2",
+      "t": "Wenn Sie gerne mit einem Prompt in Midjourney starten, bietet InvokeAI Ihnen einen vertrauten Ort zum Tippen und eine Leinwand für Korrekturen. Wählen Sie ComfyUI, wenn Sie die Schritte ändern und beim nächsten Bild wiederverwenden möchten."
     },
     "alt:midjourney:overview": {
       "h": "58f3c9bd17b4",
@@ -53,8 +53,8 @@
       "t": "Chikorita"
     },
     "alt:midjourney:orig.rev.intro": {
-      "h": "41777e336b4f",
-      "t": "Chikorita bat Midjourney um eine Burg auf einem Hügel in England, mit Wald und Sonnenuntergang. Das überließ es Midjourney zu entscheiden, wie die Burg aussah und wie sie beleuchtet wurde. **Es ist wie eine Notiz an einen Künstler mit starken Meinungen zu übergeben.**"
+      "h": "08e88989f060",
+      "t": "Chikorita bat um eine englische Burg auf einem Hügel bei Sonnenuntergang, umgeben von Wald. Midjourney wählte die Architektur und Beleuchtung."
     },
     "alt:midjourney:orig.rev.good[0]": {
       "h": "0506f29db838",

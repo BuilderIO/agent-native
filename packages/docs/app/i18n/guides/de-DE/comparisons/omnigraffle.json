@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "f8f358dc1287",
-      "t": "**Keines der beiden kostenlosen Tools vereint maßstabsgetreues Zeichnen, Ebenen und von Hand verfeinerte automatische Layouts so wie OmniGraffle.** **Excalidraw** eignet sich für schnelle gemeinsame Flussdiagramme im Browser, und **Graphviz Online** erstellt Netzwerkkarten aus einer Textliste mit Verbindungen."
+      "h": "e0bc194462e5",
+      "t": "**Behalten Sie OmniGraffle für maßstabsgetreue Zeichnungen, bei denen eine präzise Platzierung und Ebenen wichtig sind.** Excalidraw eignet sich für gemeinsame Skizzen, während Graphviz Online ein Netzwerk anhand einer Textliste mit Verbindungen anordnet."
     },
     "alt:omnigraffle:overview": {
-      "h": "e1f45897fcfd",
-      "t": "**Excalidraw** eignet sich für schnelles gemeinsames Skizzieren im Browser ohne Konto und kann keine OmniGraffle-Dateien öffnen. **Graphviz Online** nutzt dieselbe automatische Layout-Engine wie OmniGraffle, und zwar mit DOT-Text. Wir haben in OmniGraffle keinen DOT-Export gefunden."
+      "h": "a7bff0543d2a",
+      "t": "Mit Excalidraw können Gäste ohne Konto zeichnen, aber OmniGraffle-Dateien lassen sich damit nicht öffnen. Graphviz Online verarbeitet DOT-Text, und wir haben in OmniGraffle keinen DOT-Export gefunden."
     },
     "alt:omnigraffle:orig.intro": {
       "h": "873d4e65b098",
@@ -421,8 +421,8 @@
       "t": "**Wechseln Sie zu Excalidraw**, wenn Sie OmniGraffle für schnelle Ablaufdiagramme und grobe Wireframes nutzen oder Ihre Kollegen nicht alle einen Mac haben.\n\n**Wechseln Sie zu Graphviz Online**, wenn Sie hauptsächlich Verbindungen darstellen, etwa zwischen Systemen, Routen oder Familienmitgliedern, und mit der Texteingabe kein Problem haben.\n\n**Bleiben Sie bei OmniGraffle**, wenn Sie maßstabsgetreu zeichnen oder darauf achten, wie jede Linie anschließt. Nichts auf dieser Seite kommt dem gleich."
     },
     "cmp:omnigraffle:method": {
-      "h": "371268b5de37",
-      "t": "OmniGraffle ist der Maßstab für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl.\n\nIn Excalidraw haben wir Mermaid-Text in drei Boxen und zwei Pfeile umgewandelt. Außerdem haben wir zwei OmniGraffle-Dateien und eine SVG-Datei ausprobiert, die andere Personen in OmniGraffle erstellt und öffentlich geteilt hatten. Excalidraw lehnte beide Dateien ab, und die SVG-Datei wurde als ein flaches Bild eingefügt. Wir haben den Webeditor von Graphviz Online (ecaf161a) lokal in Chrome 159 auf einem gemieteten Mac ausgeführt. Der Code sendet den eingegebenen Text an den DOT-Parser. Wir haben den vollständigen Text von zwei öffentlichen .graffle-Dateien eingegeben. Bei beiden erschien in der ersten Zeile ein Syntaxfehler. Ein DOT-Diagramm funktionierte vor und nach jedem Versuch. Alle anderen Informationen zu OmniGraffle stammen von den eigenen Seiten und von Personen, die das Programm verwenden. Wir haben versucht, eine DOT-Datei ohne Konto darin zu öffnen, aber sie ließ sich nicht öffnen. Die Bilder wurden freundlicherweise von der Omni Group bereitgestellt und zeigen eigene Diagramme des Herstellers. OmniGraffle ist eine Marke der Omni Group. Die Routen stammen aus der Airlines-Demodatenbank von Postgres Professional. Die Zitate verlinken auf die ursprünglichen Beiträge."
+      "h": "d7df39fd7b30",
+      "t": "OmniGraffle ist die Referenz für sein eigenes Format, daher haben wir es nicht separat getestet. Unter Gesamt erhält es die volle Punktzahl.\n\nIn Excalidraw haben wir Mermaid-Text in drei Kästchen und zwei Pfeile umgewandelt. Außerdem haben wir zwei OmniGraffle-Dateien und eine SVG-Datei ausprobiert, die andere Personen in OmniGraffle erstellt und öffentlich geteilt hatten. Excalidraw lehnte beide Dateien ab, und die SVG-Datei wurde als ein flaches Bild angezeigt. Wir haben den Web-Editor von Graphviz Online (ecaf161a) lokal in Chrome 159 auf einem Mac ausgeführt. Der Code sendet den eingegebenen Text an den DOT-Parser. Wir haben den vollständigen Text von zwei öffentlichen .graffle-Dateien eingegeben. Bei beiden erschien in der ersten Zeile ein Syntaxfehler. Ein DOT-Diagramm funktionierte vor und nach jedem Versuch. Alle weiteren Angaben zu OmniGraffle stammen von den eigenen Seiten und von Personen, die es verwenden. Wir haben versucht, eine DOT-Datei ohne Konto darin zu öffnen, aber sie ließ sich nicht öffnen. Die Abbildungen wurden von der Omni Group bereitgestellt und zeigen eigene Diagramme des Herstellers. OmniGraffle ist eine Marke der Omni Group. Die Routen stammen aus der Demo-Datenbank Airlines von Postgres Professional. Zitate verlinken auf die Originalbeiträge."
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",

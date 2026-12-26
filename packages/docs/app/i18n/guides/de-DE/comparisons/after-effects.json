@@ -81,8 +81,8 @@
       "t": "Kann DaVinci Resolve After Effects ersetzen?"
     },
     "alt:after-effects:orig.rev.qa[0].a": {
-      "h": "a5eea998492b",
-      "t": "**Das hängt davon ab, wie sehr Sie auf Effekte setzen.** Eine Person, die viele Alternativen geprüft hat, glaubt, Resolve könne Premiere ersetzen, hat aber noch keinen Ersatz für After Effects gefunden. Probieren Sie, eine Ihrer üblichen Aufnahmen nachzubauen, bevor Sie kündigen."
+      "h": "623d1b25a989",
+      "t": "**Das hängt davon ab, wie stark Sie auf Effekte setzen.** Eine Person, die viele Alternativen unter die Lupe genommen hat, meint, Resolve könnte Premiere ersetzen. Einen Ersatz für After Effects hat sie aber noch nicht gefunden.\n\nVersuchen Sie, zuerst eine Ihrer üblichen Aufnahmen nachzubauen, bevor Sie kündigen."
     },
     "alt:after-effects:orig.rev.qa[0].sources[0]": {
       "h": "5eb1ff08c44d",
@@ -105,8 +105,8 @@
       "t": "EffectCraft ist ein Open-Source-Compositor für Mac, Windows, Linux und den Browser. **Ebenen, Keyframes und Graph-Editor werden Ihnen vertraut vorkommen.** Mit Get wird die Webversion 0.26.0 installiert."
     },
     "alt:after-effects:app:effectcraft.unique": {
-      "h": "2e5e1cdcf8e8",
-      "t": "**EffectCrafts Import-Anleitung nennt Unterstützung für .aep- und .aepx-Projekte.** Sie beschreibt einen Warnhinweis vor dem Import, damit Sie prüfen können, welche Effekte Sie neu erstellen müssen. Nachdem wir die fehlenden Clips erneut ausgewählt und unsere 20 Testprojekte gespeichert hatten, fehlten in EffectCraft bei acht Projekten Videoebenen. Bei den anderen 12 wurden in After Effects Farbbalken angezeigt. Rendern Sie fertige Aufnahmen zuerst in After Effects."
+      "h": "60a9cf781e43",
+      "t": "**EffectCrafts Importanleitung nennt .aep- und .aepx-Projekte als unterstützt.** Sie weist auf Effekte hin, die Sie neu erstellen müssen. Nachdem wir die fehlenden Clips erneut ausgewählt und unsere 20 Testprojekte gespeichert hatten, fehlten in EffectCraft bei acht Projekten Videoebenen. Bei den anderen 12 wurden in After Effects Farbbalken angezeigt. Rendern Sie fertige Aufnahmen zuerst in After Effects."
     },
     "alt:after-effects:app:effectcraft.good": {
       "h": "2b84ac1ea328",
@@ -201,8 +201,8 @@
       "t": "Ist EffectCraft bereit für Kundenaufträge?"
     },
     "alt:after-effects:app:effectcraft.rev.qa[0].a": {
-      "h": "b856737ed205",
-      "t": "**Nein, noch nicht.** Die Entwickler bezeichnen es als Alpha-Version und raten davon ab. Es eignet sich besser für Ihren eigenen Kanal, wo Sie sich nur selbst über ein verspätetes Video ärgern."
+      "h": "2f574aa1abb8",
+      "t": "**Nein, noch nicht.** Die Entwickler bezeichnen es als Alpha-Version und raten von der Nutzung ab.\n\nEs eignet sich eher für Ihren eigenen Kanal, wo ein verspätetes Video nur Sie selbst ärgert."
     },
     "alt:after-effects:app:effectcraft.rev.qa[0].sources[0]": {
       "h": "d72e95c20e59",
@@ -213,8 +213,8 @@
       "t": "Kann EffectCraft .mogrt-Vorlagen öffnen?"
     },
     "alt:after-effects:app:effectcraft.rev.qa[1].a": {
-      "h": "a66e4902ce70",
-      "t": "**Nein, derzeit nicht.** Jemand hat diese Funktion angefragt. Wenn Sie für Bauchbinden und Untertitel auf Vorlagen angewiesen sind, müssten Sie sie neu erstellen."
+      "h": "c41bc2e5b3d5",
+      "t": "**Nein, derzeit nicht.** Jemand hat darum gebeten.\n\nWenn Sie Vorlagen für Bauchbinden und Untertitel verwenden, müssten Sie diese neu erstellen."
     },
     "alt:after-effects:app:effectcraft.rev.qa[1].sources[0]": {
       "h": "ee59111dffbd",
@@ -233,8 +233,8 @@
       "t": "HyperFrames kann Webgrafiken animieren, darunter 3D-Szenen mit Three.js. **Da ein Projekt aus einfachem Text besteht, kann ein Programmieragent es für Sie schreiben und überarbeiten**, und Sie können jede Änderung wie bei der Softwareentwicklung nachverfolgen."
     },
     "alt:after-effects:app:hyperframes.bad": {
-      "h": "a2350100d347",
-      "t": "**HyperFrames ist kein Compositor.** Die Werkzeuge können einer Hand folgen oder ein Gesicht finden. Es gibt keinen allgemeinen Motion-Tracker, keinen .aep-Import, keine After Effects-Expressions und kein Chroma-Key-Werkzeug. Sie können Elemente auf dem Bildschirm ziehen, skalieren und verschieben, aber manche Bewegungen lassen sich nur im Code ändern."
+      "h": "33da7a2d780e",
+      "t": "**HyperFrames ist kein Compositing-Programm.** Die Tools können einer Hand folgen oder ein Gesicht finden, aber es gibt keinen allgemeinen Motion Tracker, keinen .aep-Importer, keine After Effects Expressions und keinen Greenscreen-Keyer. Sie können Elemente auf dem Bildschirm ziehen, in der Größe ändern und verschieben. Manche Bewegungen lassen sich jedoch nur im Code ändern."
     },
     "alt:after-effects:app:hyperframes.slides[0].alt": {
       "h": "2f81535cbc5b",
@@ -361,8 +361,8 @@
       "t": "**Wählen Sie EffectCraft**, wenn Sie Titel, Bauchbinden und geschichtete Grafiken für Ihren eigenen Kanal oder Ihr Unternehmen erstellen und es leid sind, dafür monatlich zu zahlen. Beginnen Sie mit etwas Neuem und lassen Sie ein Projekt mit Abgabetermin, wie es ist.\n\n**Wählen Sie HyperFrames**, wenn Sie dasselbe Video immer wieder mit neuen Wörtern oder Zahlen erstellen oder bereits mit einem Coding-Agent arbeiten.\n\n**Bleiben Sie bei After Effects**, wenn Kunden Ihnen .aep-Dateien schicken, Ihr Look von kostenpflichtigen Plug-ins abhängt oder eine verspätete Lieferung mehr kostet als das Abo."
     },
     "cmp:after-effects:method": {
-      "h": "150fd21b59d1",
-      "t": "After Effects ist der Maßstab für das eigene Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl.\n\nAfter Effects, EffectCraft und HyperFrames wurden danach verglichen, was die Programme können, was Nutzer darüber sagen, was sie kosten und wie aktiv sie weiterentwickelt werden. Die Punkte für Funktionen stammen aus der Dokumentation und dem Quellcode der Apps sowie aus den eigenen Hilfeseiten von Adobe. Wir fassen persönliche Meinungen aus verschiedenen Quellen zusammen. Fehlerberichte und Supportforen helfen uns, Probleme zu erkennen, fließen aber nicht in die Bewertung des Nutzer-Feedbacks ein.\n\nWir haben 20 verschiedene Projekte in After Effects aus öffentlichen Videoclips erstellt. Es handelt sich nicht um Projekte, die von anderen heruntergeladen wurden. In der Webversion von EffectCraft (0.26.0) fehlten die Videos in den von uns erstellten Projekten, bis wir jeden Clip erneut ausgewählt hatten.\n\nFür die Dateiprüfung haben wir jedes Projekt in der Webversion von EffectCraft (0.26.0) geöffnet, jeden fehlenden Clip erneut ausgewählt, einen Titel bearbeitet und einen Keyframe verschoben. Wir haben jedes Projekt gespeichert und in EffectCraft erneut geöffnet. Ein fehlendes Videolayer bedeutete, dass das Projekt den Test nicht bestanden hatte. Wir haben 13 der 20 gespeicherten Kopien in After Effects geöffnet, darunter eine, die ein Videolayer verloren hatte. Die übrigen sieben haben wir in After Effects nicht geöffnet, weil sie in EffectCraft bereits Videolayer verloren hatten. Der Titel und der verschobene Keyframe blieben in allen 13 bearbeitbar. Zwei KI-Modelle, die nicht wussten, welche Datei welche war, verglichen die Bilder der 12 Projekte, deren Videolayer erhalten geblieben waren. Beide lehnten alle 12 ab. Zuerst öffneten wir die gespeicherten Kopien aus einem separaten Ordner. Anschließend öffneten wir diese 12 erneut aus dem Ordner mit den Originalprojekten und ließen die Clips dort, wo die Originale sie erwarteten. After Effects zeigte dieselben Farbbalken. Bei einer separaten Prüfung öffnete After Effects ein einfaches Übungsprojekt, in dem der verschobene Keyframe weiterhin bearbeitbar war. Dieses Projekt gehörte nicht zu den 20. Wir haben dieselben 20 Projekte zweimal getestet. Die Zahl stammt aus dem ersten Durchlauf, in dem wir die fehlenden Clips erneut ausgewählt hatten. Nachdem wir dieses Ergebnis gesehen hatten, führten wir den Test erneut durch und ließen die fehlenden Clips unverändert.\n\nWir haben die Dokumentation und den Quellcode von EffectCraft geprüft. Beim Rendern eines einminütigen Films in 1080p auf der CPU mit dem Kommandozeilentool EffectCraft 0.27.0 für Mac wurden in der Spitze etwa 8 GB Arbeitsspeicher verwendet. Mit demselben Tool haben wir einen transparenten Titel in ProRes 4444 exportiert und mit FFmpeg über einem anderen Clip geprüft. Die Funktionen von HyperFrames haben wir anhand der Dokumentation und des Quellcodes geprüft."
+      "h": "2270866300ba",
+      "t": "After Effects ist die Referenz für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl.\n\nWir haben After Effects, EffectCraft und HyperFrames danach verglichen, was die einzelnen Programme können, was Nutzer darüber sagen, was sie kosten und wie aktiv sie weiterentwickelt werden. Die Bewertungen für Funktionen basieren auf der Dokumentation und dem Quellcode der Apps sowie auf den eigenen Hilfeseiten von Adobe.\n\nWir fassen Erfahrungsberichte aus verschiedenen Quellen zusammen. Fehlerverfolgungssysteme und Supportforen helfen uns, Probleme zu erkennen, fließen aber nicht in die Bewertung des Nutzer-Feedbacks ein.\n\nWir haben 20 verschiedene Projekte in After Effects mit öffentlichen Videoclips erstellt. Es handelt sich nicht um Projekte, die wir von anderen heruntergeladen haben.\n\nIn EffectCrafts Webversion (0.26.0) fehlten die Videos in den von uns erstellten Projekten, bis wir jeden Clip erneut ausgewählt hatten.\n\nFür die Dateiüberprüfung haben wir jedes Projekt in EffectCrafts Webversion (0.26.0) geöffnet, jeden fehlenden Clip erneut ausgewählt, einen Titel bearbeitet und einen Keyframe verschoben. Wir haben jedes Projekt gespeichert und in EffectCraft erneut geöffnet.\n\nEin fehlendes Videolayer bedeutete, dass das Projekt den Test nicht bestanden hatte. Wir haben 13 der 20 gespeicherten Kopien in After Effects geöffnet, darunter eine, bei der ein Videolayer fehlte.\n\nDie anderen sieben haben wir nicht in After Effects geöffnet, da in EffectCraft bereits Videolayer fehlten. Der Titel und der verschobene Keyframe blieben in allen 13 Projekten bearbeitbar.\n\nZwei KI-Modelle, die nicht wussten, welche Datei welche war, verglichen die Bilder der 12 Projekte, bei denen die Videolayer erhalten geblieben waren. Beide lehnten alle 12 ab.\n\nZuerst haben wir die gespeicherten Kopien aus einem separaten Ordner geöffnet. Anschließend haben wir diese 12 erneut aus dem Ordner mit den Originalprojekten geöffnet und die Clips dort gelassen, wo die Originale sie erwarten.\n\nIn After Effects wurden dieselben Farbbalken angezeigt. Bei einer separaten Prüfung öffnete After Effects ein einfaches Übungsprojekt, in dem der verschobene Keyframe weiterhin bearbeitbar war.\n\nDieses Projekt gehörte nicht zu den 20. Wir haben dieselben 20 Projekte zweimal ausgeführt.\n\nDie Anzahl stammt aus dem ersten Durchlauf, bei dem wir die fehlenden Clips erneut ausgewählt haben. Nachdem wir dieses Ergebnis gesehen hatten, führten wir die Projekte erneut aus und ließen die fehlenden Clips unverändert.\n\nWir haben die Dokumentation und den Quellcode von EffectCraft geprüft. Beim Rendern eines einminütigen 1080p-Films mit der CPU und EffectCrafts 0.27.0 Mac-Befehlszeilentool lag der Spitzenverbrauch bei etwa 8 GB Arbeitsspeicher.\n\nMit demselben Tool haben wir einen transparenten ProRes 4444-Titel exportiert und ihn mit FFmpeg über einem anderen Clip geprüft. Die Funktionen von HyperFrames haben wir anhand der Dokumentation und des Quellcodes überprüft."
     },
     "cmp:after-effects:row:keyframes.note": {
       "h": "caf441139822",
@@ -517,8 +517,8 @@
       "t": "Mit welcher App kann ich einen Titel mit transparentem Hintergrund exportieren?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "0140ec15b3f7",
-      "t": "**Alle drei können das.** Blenden Sie in EffectCraft die Hintergrundebenen aus und exportieren Sie als ProRes 4444. Das hat mit dem Befehlszeilentool für Mac 0.27.0 funktioniert. Wir haben es jedoch nicht mit Installationen der Webversion über Get ausprobiert. Laut HyperFrames-Rendering-Anleitung lassen Sie den Hintergrund leer und exportieren eine MOV-Datei für einen Videoschnittplatz oder eine WebM-Datei für eine Webseite. Verwenden Sie diese Formate statt des üblichen H.264-MP4, wenn Sie Transparenz benötigen."
+      "h": "ef41a0fc2745",
+      "t": "**Das geht mit allen drei.** Blenden Sie in EffectCraft die Hintergrundebenen aus und exportieren Sie als ProRes 4444.\n\nDas hat mit dem 0.27.0 Mac-Befehlszeilentool funktioniert, aber wir haben es nicht mit den Installationen der Webversion über Get ausprobiert. Laut dem Rendering-Leitfaden von HyperFrames sollten Sie den Hintergrund leer lassen und für einen Videoeditor als MOV oder für eine Webseite als WebM exportieren.\n\nVerwenden Sie diese Formate statt des üblichen H.264 MP4, wenn Sie Transparenz benötigen."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

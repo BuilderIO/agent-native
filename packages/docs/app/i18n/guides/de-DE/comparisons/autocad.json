@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "8472fe8f4320",
-      "t": "Manche AutoCAD-Nutzer brauchen mehr als eine Zeichnung, die sie drucken können. Können CADCraft, LibreCAD oder QCAD Community einen Plan bearbeiten und in einem Format zurücksenden, das der nächste Zeichner verwenden kann?"
+      "h": "77a0a73693ef",
+      "t": "**Wenn Sie eine bearbeitbare DWG zurückgeben müssen, bleiben Sie bei AutoCAD.** CADCraft, LibreCAD und QCAD Community öffnen zwar DXF-Zeichnungen, aber keine der Apps gab eine Zeichnung unverändert bis auf unsere Bearbeitung zurück."
     },
     "alt:autocad:overview": {
-      "h": "109d5884ff14",
-      "t": "Alle drei öffnen DXF-Zeichnungen, aber keine gab eine unverändert außer unserer Bearbeitung zurück. Die Agent-Native-Version von CADCraft kann keine DWG-Dateien öffnen oder verknüpfte Zeichnungen anhängen, obwohl die Dokumentation von CADCraft sagt, die Desktop-App könne beides. Unter Linux konnten LibreCAD und QCAD Community die von uns versuchten DWG-Dateien nicht öffnen, und beide verloren Blattinhalte, als wir ein DXF speicherten."
+      "h": "d018850a2c08",
+      "t": "Die Webversion von CADCraft kann keine DWGs öffnen und keine verknüpften Zeichnungen einfügen. Laut Dokumentation kann die Desktop-App beides. Unter Linux konnten LibreCAD und QCAD Community die von uns getesteten DWGs nicht öffnen. Beim Speichern einer DXF ging in beiden Apps außerdem Inhalt der Blätter verloren."
     },
     "alt:autocad:orig.intro": {
       "h": "c6b0b2b43fa7",
@@ -372,6 +372,14 @@
       "h": "ceee1c461c78",
       "t": "Eine Tastaturplatte in QCAD Community mit einer orangefarbenen Kante über den Schalteröffnungen"
     },
+    "alt:autocad:app:qcad.slides[1].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "alt:autocad:app:qcad.slides[1].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
     "alt:autocad:app:qcad.slides[2].alt": {
       "h": "7650d8ca33c2",
       "t": "QCAD zeigt den Garden-House-Plan schwarz auf einem A3-Blatt, markiert mit 1:50"
@@ -693,8 +701,8 @@
       "t": "GitHub, 2026, zum Herauszoomen"
     },
     "cmp:autocad:trial.summary": {
-      "h": "ed32492c5f41",
-      "t": "CADCraft war bei allen vier gezählten Aufgaben an einer schweren Zeichnung mit 300,000 Linien und Formen schneller als AutoCAD. Diejenige, die Sie wirklich spüren würden, ist das Verschieben der gesamten Zeichnung: etwa zwei Sekunden in CADCraft, etwa elf in AutoCAD. Das Herauszoomen und Erstellen eines PDF dauerte in AutoCAD jeweils etwa eine Sekunde länger, und das Öffnen der Datei dauerte in beiden etwa eine Sekunde."
+      "h": "3736a101f902",
+      "t": "Beim Verschieben einer ganzen Zeichnung sparte CADCraft am meisten Zeit. Bei einem großen Plan wie unserem dauerte es etwa zwei Sekunden statt elf in AutoCAD.\n\nCADCraft zoomte außerdem schneller heraus und erstellte früher ein PDF. Auch das Öffnen der Datei ging etwas schneller, aber beide Apps waren so flott, dass Sie den Unterschied kaum bemerken würden."
     },
     "cmp:autocad:trial.method": {
       "h": "d893dfb9ae25",

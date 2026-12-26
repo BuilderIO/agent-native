@@ -40,13 +40,21 @@
       "h": "7fce85c02a68",
       "t": "Final Cut Pro mit ausgewählter Musikspur und geöffneten Lautstärkereglern"
     },
+    "alt:final-cut-pro:orig.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:orig.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
     "alt:final-cut-pro:orig.rev.intro": {
       "h": "3216809e95dd",
       "t": "Apple’s **Magnetic Timeline** schließt beim Neuanordnen von Einstellungen standardmäßig Lücken. Sie können einen Interviewclip verschieben und verbundene Zwischenschnitte und Ton in einem Schritt mitnehmen."
     },
     "alt:final-cut-pro:orig.rev.good[0]": {
-      "h": "af5fc5325432",
-      "t": "**Finden Sie eine Einstellung, indem Sie sie beschreiben.** Apple zufolge können Sie auf einem Mac mit Apple-Chip nach einer Handlung im Bild oder einer Formulierung im Dialog suchen. Visual Search ist laut Apple nur auf US-Englisch verfügbar."
+      "h": "11d6f93e4ef3",
+      "t": "**Finden Sie eine Einstellung, indem Sie sie beschreiben.** Apple zufolge können Sie auf einem Mac mit Apple-Chip nach einer Handlung im Bild oder einer Formulierung im Dialog suchen. Die visuelle Suche ist laut Apple allerdings nur auf US-Englisch verfügbar."
     },
     "alt:final-cut-pro:orig.rev.good[1]": {
       "h": "51ea8319a5e4",
@@ -113,8 +121,8 @@
       "t": "Kann Final Cut Pro Untertitel auch in anderen Sprachen als Englisch erstellen?"
     },
     "alt:final-cut-pro:orig.rev.qa[1].a": {
-      "h": "ec99b320bea2",
-      "t": "Ja. Laut Apples Versionshinweisen kamen mit Final Cut Pro 13 23 Sprachen für Untertitel und die Transkriptsuche hinzu. Prüfen Sie vor dem Start die Sprache Ihres Interviews."
+      "h": "e6c71f7fd7c7",
+      "t": "Ja. Laut Apples Versionshinweisen bietet Final Cut Pro 13 Untertitel und die Suche im Transkript in 23 weiteren Sprachen.\n\nPrüfen Sie vor dem Start die Sprache Ihres Interviews."
     },
     "alt:final-cut-pro:orig.rev.qa[1].sources[0]": {
       "h": "8e7a5bba96c3",
@@ -217,8 +225,8 @@
       "t": "Kann ich aus einem Rohschnitt einen einzelnen Clip machen und ihn trotzdem weiter bearbeiten?"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[1].a": {
-      "h": "a67b36009af9",
-      "t": "Ja. Laut Kdenlive-Handbuch wählen Sie die Clips aus und dann Create Sequence from Selection. Doppelklicken Sie auf die neue Sequenz, um die darin enthaltenen Einstellungen zu bearbeiten."
+      "h": "9046930c185b",
+      "t": "Ja. Laut Kdenlives Handbuch wählen Sie die Clips aus und dann „Create Sequence from Selection“.\n\nDoppelklicken Sie auf die neue Sequenz, um die darin enthaltenen Einstellungen zu bearbeiten."
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[1].sources[0]": {
       "h": "7ec2992639f2",
@@ -233,8 +241,8 @@
       "t": "Kann ich auf einem Mac automatische Untertitel einrichten?"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].a": {
-      "h": "3b5999bf1561",
-      "t": "Die Kdenlive-Einrichtungsanleitung enthält Schritte zur Installation von Python unter Windows und Linux. Die Einrichtung auf dem Mac konnten wir nicht bestätigen. Wenn Sie bereits Untertitel haben, können Sie sie im Untertitel-Editor als SRT-Dateien öffnen."
+      "h": "e75d256b0b4e",
+      "t": "Kdenlives Einrichtungsanleitung enthält Installationsschritte für Python unter Windows und Linux. Die Einrichtung auf dem Mac konnten wir nicht bestätigen.\n\nWenn Sie bereits Untertitel haben, können Sie diese im Untertitel-Editor als SRT-Dateien öffnen."
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[0]": {
       "h": "e467b323d035",
@@ -333,8 +341,8 @@
       "t": "Bleibt ein Titel erhalten, den ich in Final Cut Pro erstellt habe?"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[0].a": {
-      "h": "108bcb7b3139",
-      "t": "Planen Sie, ihn neu zu erstellen. Der FCPXML-Importer von FilmCraft überspringt Titel. Der Titel fehlte, als das Befehlszeilenprogramm von FilmCraft einen Schnitt als FCPXML exportierte und wieder öffnete. Bewahren Sie einen fertigen Film als Referenz auf."
+      "h": "e031cf77466e",
+      "t": "Planen Sie ein, den Titel neu zu erstellen. FilmCrafts FCPXML-Importer überspringt Titel.\n\nDer Titel fehlte, als FilmCrafts Befehlszeilentool einen Schnitt als FCPXML exportierte und ihn wieder öffnete. Bewahren Sie einen fertigen Film als Referenz auf."
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[0].sources[0]": {
       "h": "e086ada2f134",
@@ -345,8 +353,8 @@
       "t": "Kann ich meine Originalaufnahmen aus der Kamera in FilmCraft verwenden?"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[1].a": {
-      "h": "cf22d33f9fc1",
-      "t": "Prüfen Sie zuerst das Aufnahmeformat. FilmCraft 0.21.1 führt ProRes als unterstützt auf, ProRes RAW, BRAW und andere Kamera-RAW-Formate stehen jedoch auf der Liste der nicht unterstützten Formate. Bewahren Sie die Originale auf und testen Sie die Konvertierung eines kurzen Clips, bevor Sie ein ganzes Projekt umstellen."
+      "h": "b7c320eb3ef7",
+      "t": "Prüfen Sie zuerst das Aufnahmeformat. FilmCraft 0.21.1 führt ProRes als unterstützt auf, nennt ProRes RAW, BRAW und andere Kamera-RAW-Formate aber als nicht unterstützt.\n\nBewahren Sie die Originale auf und probieren Sie die Umwandlung eines kurzen Clips aus, bevor Sie ein ganzes Projekt übertragen."
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[1].sources[0]": {
       "h": "8027ecd92ae7",
@@ -457,8 +465,8 @@
       "t": "Kann ich ein altes Shotcut-Projekt in einem neuen öffnen?"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[0].a": {
-      "h": "023e9f6cdf0c",
-      "t": "Shotcut ermöglicht es, ein gespeichertes Projekt als Clip zu laden. So können Sie eine Anfangssequenz wiederverwenden. Wir haben keine Möglichkeit gefunden, eine Auswahl direkt in einen einzelnen Clip umzuwandeln."
+      "h": "f537a7c7bfe4",
+      "t": "Shotcut führt das Laden eines gespeicherten Projekts als Clip auf. So können Sie eine Eröffnungssequenz wiederverwenden.\n\nWir haben keine Möglichkeit gefunden, eine Auswahl direkt in einen einzelnen Clip umzuwandeln."
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[0].sources[0]": {
       "h": "d10c37850622",
@@ -469,8 +477,8 @@
       "t": "Kann Shotcut ein breites Interview für einen vertikalen Kurzclip zuschneiden?"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[1].a": {
-      "h": "dc7150f128a8",
-      "t": "Laut Shotcut schneidet der Reframe-Filter die gesamte Ausgabe zu. Sie können den Ausschnitt mit Keyframes oder Tracking verschieben, seine Größe bleibt jedoch fest. Prüfen Sie den Bildausschnitt nach jedem Schnitt. Reframe ist im Verarbeitungsmodus Linear 10-bit GPU/CPU nicht verfügbar."
+      "h": "790a14887c60",
+      "t": "Laut Shotcut beschneidet der Reframe-Filter die gesamte Ausgabe. Sie können den Ausschnitt mit Keyframes oder Tracking verschieben, seine Größe bleibt jedoch gleich.\n\nPrüfen Sie den Bildausschnitt nach jedem Schnitt. Reframe ist im Verarbeitungsmodus Linear 10-bit GPU/CPU nicht verfügbar."
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[1].sources[0]": {
       "h": "a955f76c37cf",
@@ -585,12 +593,12 @@
       "t": "Apples Magnetic Timeline hält verbundene Clips standardmäßig bei einer Aufnahme. Prüfen Sie in den drei spurorientierten Editoren, **was sich mit der Aufnahme bewegt**, bevor Sie eine Szene umstellen. Alle vier unterstützen SRT-Untertitel. Sie können also eine Untertiteldatei übernehmen, auch wenn Sie anders schneiden."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "cb28690afcda",
-      "t": "**Bleiben Sie bei Final Cut Pro**, wenn Sie vorhandene Mediatheken überarbeiten müssen oder darauf angewiesen sind, wie verbundene Clips sich mit einer Szene bewegen. Behalten Sie Zugriff auf einen Mac, bis Sie ein ganzes Projekt im neuen Editor geprüft haben.\n\n**Testen Sie Kdenlives Multicam-Funktion selbst**, wenn Sie mit mehreren Kameras unter Windows oder Linux filmen. Das Handbuch beschreibt den Schnitt zwischen Blickwinkeln während der Wiedergabe, wir haben die Funktion aber nicht ausprobiert.\n\n**Probieren Sie FilmCraft** anhand einer Kopie eines kurzen Schnitts aus, wenn Sie mit XML experimentieren möchten. Die Entwickler bezeichnen es als Alpha-Version, und wir haben die Übergabe an Final Cut Pro nicht überprüft.\n\n**Wählen Sie Shotcut** für einen Schnitt mit einer Kamera und Untertiteln. Wenn Sie bereits Untertitel haben, ist laut Shotcut der SRT-Import möglich. Für automatische Untertitel beschreibt das Änderungsprotokoll einen Downloader für Sprachmodelle, den wir nicht ausprobiert haben."
+      "h": "2ebbcfc525a8",
+      "t": "**Bleiben Sie bei Final Cut Pro**, wenn Sie vorhandene Mediatheken überarbeiten müssen oder darauf angewiesen sind, dass verbundene Clips mit einer Szene mitwandern. Behalten Sie den Zugriff auf einen Mac, bis Sie ein komplettes Projekt im neuen Editor geprüft haben.\n\n**Probieren Sie Kdenlives Multikamera-Werkzeug selbst aus**, wenn Sie unter Windows oder Linux mit mehreren Kameras filmen. Das Handbuch beschreibt den Schnitt zwischen Kamerawinkeln während der Wiedergabe, wir haben es jedoch nicht ausprobiert.\n\n**Testen Sie FilmCraft** anhand einer Kopie eines kurzen Schnitts, wenn Sie mit XML experimentieren möchten. Die Entwickler bezeichnen es als Alpha-Version. Eine Übergabe an Final Cut Pro haben wir nicht überprüft.\n\n**Wählen Sie Shotcut** für einen Schnitt mit einer Kamera und Untertiteln. Wenn Sie bereits Untertitel haben, führt Shotcut den SRT-Import als Funktion auf.\n\nFür automatische Untertitel beschreiben die Versionshinweise einen Downloader für Sprachmodelle, den wir nicht ausprobiert haben."
     },
     "cmp:final-cut-pro:method": {
-      "h": "236f86eece0d",
-      "t": "In der Webversion von FilmCraft 0.21.1 wurde ein Clip, der allmählich verlangsamt werden sollte, sowohl in der Vorschau als auch im exportierten MOV in normaler Geschwindigkeit abgespielt.\n\nWir haben dieselben per Skript erstellten Projekte in Kdenlive, der eigenständigen FilmCraft-Mac-App und Shotcut auf einem Mac geöffnet. Die Untertitel stammten aus dem Film. In Kdenlive sahen wir die Farbräder und Messanzeigen zusammen. In FilmCraft und Shotcut sahen wir die Messanzeigen und prüften die Farbräder anhand der Dokumentation. Außerdem haben wir die Menüs und Werkzeuge der drei Editoren auf fehlende Funktionen durchgesehen. Get installiert die Webversion von FilmCraft 0.21.1. Wir haben sie außerhalb der Desktop-App in Chrome 159.0.8154.113 unter macOS 26.6.2 ausgeführt. FilmCraft kann SRT-Untertitel importieren und als separate SRT-Datei speichern. In der Webversion enthielten die exportierten MP4- und MOV-Dateien sowohl die Untertitel als auch den Ton. Die übrigen Funktionsprüfungen beruhen auf der Dokumentation der Entwickler und öffentlich zugänglichem Quellcode. Mit FilmCrafts Befehlszeilentool haben wir einen FilmCraft-Schnitt als FCPXML exportiert und wieder in FilmCraft geöffnet. Final Cut Pro 13.0.1 haben wir nur für den Geschwindigkeitstest und für Bilder derselben Schnitte verwendet. Ein daraus stammendes Projekt haben wir nicht in FilmCraft geöffnet. Wir haben auch weder die Transkription in Shotcut oder Kdenlive noch das Freistellen einer Person in Kdenlive ausprobiert. Final Cut Pro ist die Referenz für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl. Wir haben eine öffentliche FCPXML-Beispieldatei in Shotcut 26.11.15 unter Linux ausprobiert, sie ließ sich nicht öffnen. Unser eigenes FCPXML 1.13-Testprojekt haben wir in Kdenlive 26.12.0 über Open, den OpenTimelineIO-Import, Add Clip und Drag-and-drop ausprobiert. Keine dieser Möglichkeiten hat es geöffnet. Im Kdenlive-Handbuch ist Open für .kdenlive-Projekte aufgeführt, während der OpenTimelineIO-Import eine separate Auswahl ist. Die Angaben zu den Funktionen von Final Cut Pro stammen von Apple, die Nutzerkommentare aus verlinkten Berichten. Für Kdenlive gibt es keine Übersicht über Codeänderungen, da die öffentliche GitHub-Kopie, die wir gelesen haben, ein Spiegel ist.\n\nAm 24. Dezember 2026 konnten wir keinen fairen Geschwindigkeitstest von Final Cut Pro und Kdenlive abschließen. Wir haben drei Runden verworfen, bevor sich jemand die Zeiten angesehen hat. Während wir die nächste Runde vorbereiteten, wurde Kdenlive zum zweiten Mal bei der Einrichtung beendet. Nach unserer Regel gibt es keine Leistungsbewertung, wenn die App vor den gemessenen Runden zweimal beendet wird.\n\nKdenlive wurde am 24. Dezember dreimal beendet, nie während eines gemessenen Auftrags. Beim ersten Mal räumten wir nach einer verworfenen Runde auf und hatten die Exportvoreinstellungen geöffnet. Das zählt nicht für das Limit, weil die Runde bereits vorbei war. Beim zweiten Mal richteten wir eine neue Runde ein und öffneten unser erstes Testprojekt. Beim dritten Mal befanden wir uns im Fenster Open und wollten gerade den Ordner eines Testprojekts eingeben. Dabei war kein Projekt geöffnet. Shotcut wurde am selben Tag während der Einrichtung zweimal beendet, beide Male beim Öffnen unseres zweiten Testprojekts, während das erste noch geöffnet war. Wir wissen nicht, warum eine der beiden Apps beendet wurde. Unsere Testwerkzeuge lesen die Fenster einer App von außen aus, und wir können nicht ausschließen, dass das eine Rolle gespielt hat.\n\nFilmCraft erhält keine Leistungsbewertung. Während der Testvorbereitung funktionierte die Webversion mit 4K-Dateien zweimal nicht mehr. Die oben genannten Export- und Öffnungszeiten vom 22. Dezember stammen aus einem separaten, abgeschlossenen Test und bleiben gültig. Dezember 2026."
+      "h": "34c7b182f52a",
+      "t": "In der Web-Version von FilmCraft 0.21.1 wurde ein Clip, der allmählich langsamer werden sollte, sowohl in der Vorschau als auch im exportierten MOV mit normaler Geschwindigkeit abgespielt.\n\nWir haben dieselben per Skript erstellten Projekte in Kdenlive, der eigenständigen FilmCraft-Mac-App und Shotcut auf einem Mac geöffnet. Die Untertitel stammten aus dem Film.\n\nIn Kdenlive haben wir die Farbräder und Scopes gleichzeitig gesehen. In FilmCraft und Shotcut haben wir die Scopes gesehen und die Farbräder in der Dokumentation geprüft.\n\nAußerdem haben wir die Menüs und Werkzeuge der drei Editoren auf fehlende Funktionen untersucht. „Get“ installiert die Web-Version von FilmCraft 0.21.1.\n\nWir haben sie außerhalb der Desktop-App in Chrome 159.0.8154.113 unter macOS 26.6.2 ausgeführt. FilmCraft kann SRT-Untertitel importieren und als separate SRT-Datei speichern.\n\nIn der Web-Version blieben Untertitel und Ton sowohl in der exportierten MP4- als auch in der MOV-Datei erhalten. Die übrigen Funktionsprüfungen basieren auf der Dokumentation der Entwickler und dem öffentlichen Quellcode.\n\nMit FilmCrafts Befehlszeilentool haben wir einen FilmCraft-Schnitt als FCPXML exportiert und wieder in FilmCraft geöffnet. Final Cut Pro 13.0.1 haben wir nur für den Geschwindigkeitstest und für Bilder derselben Schnitte verwendet. Ein Projekt daraus haben wir nicht in FilmCraft geöffnet.\n\nWir haben auch die Transkription in Shotcut und Kdenlive sowie das Ausschneiden einer Person in Kdenlive nicht ausprobiert. Final Cut Pro ist die Referenz für sein eigenes Format, deshalb haben wir es nicht separat getestet.\n\nDas zählt als volle Punktzahl bei „Gesamt“. Wir haben eine öffentliche Beispiel-FCPXML-Datei in Shotcut 26.11.15 unter Linux ausprobiert. Sie ließ sich nicht öffnen.\n\nUnser eigenes FCPXML-1.13-Testprojekt ließ sich in Kdenlive 26.12.0 weder über „Open“ noch über den OpenTimelineIO-Import, „Add Clip“ oder per Drag-and-drop öffnen. Im Kdenlive-Handbuch ist „Open“ für .kdenlive-Projekte aufgeführt, der OpenTimelineIO-Import als separate Option.\n\nDie Angaben zu den Funktionen von Final Cut Pro stammen von Apple, die Nutzerkommentare aus verlinkten Berichten. Kdenlive hat keine Übersicht der Codeänderungen, da die öffentliche Kopie, die wir auf GitHub gelesen haben, ein Spiegel ist.\n\nAm 24. Dezember 2026 konnten wir keinen fairen Geschwindigkeitstest von Final Cut Pro und Kdenlive abschließen. Wir haben drei Runden verworfen, bevor jemand ihre Zeiten angesehen hat.\n\nDanach stürzte Kdenlive während der Vorbereitung der nächsten Runde zum zweiten Mal ab. Nach unserer Regel gibt es keine Geschwindigkeitsbewertung, wenn es vor den gestoppten Runden zweimal abstürzt.\n\nKdenlive stürzte am 24. Dezember dreimal ab, aber nie während eines gestoppten Vorgangs. Beim ersten Absturz räumten wir nach einer verworfenen Runde auf und hatten die Exportvorgaben geöffnet.\n\nDieser Absturz zählt nicht zum Limit, da die Runde bereits beendet war. Beim zweiten Absturz richteten wir eine neue Runde ein und öffneten unser erstes Testprojekt.\n\nBeim dritten Absturz waren wir im Fenster „Open“ und wollten gerade den Ordner eines Testprojekts eingeben. Es war kein Projekt geöffnet. Shotcut stürzte am selben Tag während der Einrichtung zweimal ab. Beide Male öffneten wir unser zweites Testprojekt, während das erste noch geöffnet war.\n\nWir wissen nicht, warum eine der beiden Apps abgestürzt ist. Unsere Testwerkzeuge lesen die Fenster einer App von außen aus, und wir können nicht ausschließen, dass dies eine Rolle gespielt hat.\n\nFilmCraft erhält keine Geschwindigkeitsbewertung. Die Web-Version funktionierte mit 4K-Dateien während der Testvorbereitung zweimal nicht mehr.\n\nDie oben genannten Export- und Öffnungszeiten vom 22. Dezember stammen aus einem separaten, abgeschlossenen Test und bleiben gültig. Dezember 2026."
     },
     "cmp:final-cut-pro:row:magnetic.note": {
       "h": "730779d89114",
@@ -764,29 +772,45 @@
       "h": "7d4eb243f324",
       "t": "Linux-App-Store, Mai 2026"
     },
-    "cmp:final-cut-pro:trial.metric": {
+    "cmp:final-cut-pro:trial.summary": {
+      "h": "c14e43328afb",
+      "t": "**Final Cut Pro exportierte schneller, Kdenlive sprang schneller durch die Timeline.** Der Export einer Minute 1080p-Video dauerte in Final Cut Pro 9.3 Sekunden und in Kdenlive 13.9 Sekunden. Acht Sprünge in einem zehnminütigen Schnitt dauerten in Kdenlive insgesamt 2.2 Sekunden und in Final Cut Pro 3.4 Sekunden. Das Öffnen eines zehnminütigen Projekts dauerte bei beiden etwa fünf Sekunden."
+    },
+    "cmp:final-cut-pro:trial.method": {
+      "h": "50a6b37cb806",
+      "t": "Wir haben Final Cut Pro 13.0.1 am 25. Dezember 2026 und Kdenlive 26.12.0 am 26. Dezember auf demselben MacBook-Pro-Modell gemessen (M5 Pro, 18 Kerne, 48 GB Arbeitsspeicher, macOS 27.2). Final Cut Pro absolvierte fünf Runden, Kdenlive drei; gewertet wird jeweils die mittlere Zeit. Pro Vorgang rechnen wir jeder App eine Zehntelsekunde ohne Abzug an, bei Sprüngen eine Zehntelsekunde pro Sprung. Ein Vorgang zählt nur, wenn mindestens eine App dafür eine Sekunde oder länger brauchte. Die Öffnungszeit messen wir ab dem ersten Befehl, bis sich der fertige zehnminütige Schnitt auf dem Bildschirm nicht mehr verändert, während die App bereits läuft. Für die Sprünge klickten wir in beiden Apps dieselben acht Stellen in der Timeline an und addierten die acht Wartezeiten, jeweils bis das endgültige Bild zu sehen war. Der Export ist ein separater, einminütiger Schnitt in 1080p mit 25 Bildern pro Sekunde in H.264. Er endet, sobald sich die fertige Datei nicht mehr verändert. Die Schnitte verwenden 4K-Clips, einen Titel und Musik. Die beiden Apps liefen an unterschiedlichen Tagen. Kdenlive lief am Netzstrom. Für Final Cut Pro haben wir die Stromversorgung nicht aufgezeichnet. Die Öffnungszeit von Final Cut Pro schwankte am stärksten, zwischen 4.5 und 6.8 Sekunden. Die Bewertungen bleiben gleich, wenn man jeweils eine Runde herausnimmt. Während der Sprünge war das Bild in Final Cut Pro größer: 597 mal 336 Punkte gegenüber 420 mal 236 in Kdenlive. Final Cut Pro exportierte mit seiner schnelleren H.264-Einstellung für einen Durchgang, die die Datenrate selbst festlegt. Kdenlive exportierte mit Apples Hardware-Encoder bei durchschnittlich 20 Mb/s. Wir haben jede exportierte Datei geprüft, aber die Bildqualität nicht verglichen."
+    },
+    "cmp:final-cut-pro:trial.gn[Final Cut Pro]": {
+      "h": "fbeeae206ee1",
+      "t": "Wir haben Final Cut Pro und Kdenlive an unterschiedlichen Tagen auf demselben MacBook-Pro-Modell gemessen."
+    },
+    "cmp:final-cut-pro:trial.gn[Kdenlive]": {
+      "h": "f77f061402a5",
+      "t": "Diese Bewertung stammt aus unserem Test mit Final Cut Pro. In unserem CapCut-Vergleich haben wir andere Vorgänge auf einem anderen Mac-Modell gemessen, deshalb fällt Kdenlives Bewertung dort anders aus."
+    },
+    "cmp:final-cut-pro:add[0].metric": {
       "h": "ae8e2f2db3fc",
       "t": "Einen fertigen Film exportieren"
     },
-    "cmp:final-cut-pro:trial.summary": {
+    "cmp:final-cut-pro:add[0].summary": {
       "h": "4a6e03b85f38",
-      "t": "**Final Cut Pro exportiert deutlich schneller.** Ein fünfminütiger Film war in 43 Sekunden fertig, verglichen mit 99 Sekunden in Kdenlive und 186 Sekunden in Shotcut."
+      "t": "**Final Cut Pro exportiert deutlich schneller.** Ein fünfminütiger Film dauerte 43 Sekunden, verglichen mit 99 Sekunden in Kdenlive und 186 Sekunden in Shotcut."
     },
-    "cmp:final-cut-pro:trial.method": {
+    "cmp:final-cut-pro:add[0].method": {
       "h": "dc553e8a87de",
-      "t": "22. Dezember 2026 · Jeweils drei Durchläufe in Final Cut Pro 13.0.1, Kdenlive 26.12.0 und Shotcut 26.11.15 auf einem M5 Pro MacBook Pro."
+      "t": "22. Dezember 2026 · Jeweils drei Runden mit Final Cut Pro 13.0.1, Kdenlive 26.12.0 und Shotcut 26.11.15 auf einem M5-Pro-MacBook Pro."
     },
-    "cmp:final-cut-pro:add[0].metric": {
+    "cmp:final-cut-pro:add[1].metric": {
       "h": "e1a1c9164e27",
       "t": "Ein Projekt öffnen"
     },
-    "cmp:final-cut-pro:add[0].summary": {
+    "cmp:final-cut-pro:add[1].summary": {
       "h": "c487c80e7684",
-      "t": "Shotcut und Kdenlive zeigten das Projekt beide in etwas mehr als einer Sekunde an. Final Cut Pro wechselte innerhalb einer geöffneten Mediathek zwischen Projekten, daher ist die Zeit nicht vergleichbar."
+      "t": "Shotcut und Kdenlive zeigten das Projekt jeweils in etwas mehr als einer Sekunde an. Final Cut Pro wechselte zu einem Projekt in einer geöffneten Mediathek, daher ist die Zeit nicht vergleichbar."
     },
-    "cmp:final-cut-pro:add[0].method": {
+    "cmp:final-cut-pro:add[1].method": {
       "h": "9239dc7b0bea",
-      "t": "22. Dezember 2026 · Jeweils drei Durchläufe auf einem M5 Pro MacBook Pro. Kdenlive und Shotcut zeigen etwa die erste Minute an."
+      "t": "22. Dezember 2026 · Jeweils drei Runden auf einem M5-Pro-MacBook Pro. Kdenlive und Shotcut zeigen etwa die erste Minute an."
     },
     "cmp:final-cut-pro:qa[0][0]": {
       "h": "dbf144416fe8",
@@ -805,8 +829,8 @@
       "t": "Kann Kdenlive ein Final Cut Pro-Projekt öffnen?"
     },
     "cmp:final-cut-pro:qa[1][1]": {
-      "h": "61f75fd1c19f",
-      "t": "**Nein.** Kdenlive 26.12.0 öffnete unser FCPXML 1.13-Testprojekt weder über „Open“ noch über den OpenTimelineIO-Import, „Add Clip“ oder Drag-and-drop. Im Handbuch ist „Open“ für .kdenlive-Projekte aufgeführt, während der OpenTimelineIO-Import eine separate Option ist. Beginnen Sie mit dem Originalmaterial oder einem fertigen Film."
+      "h": "b71e77e0f2da",
+      "t": "**Nein.** Kdenlive 26.12.0 konnte unser FCPXML-1.13-Testprojekt weder über „Open“ noch über den OpenTimelineIO-Import, „Add Clip“ oder per Drag-and-drop öffnen.\n\nIm Handbuch ist „Open“ für .kdenlive-Projekte aufgeführt, der OpenTimelineIO-Import als separate Option. Beginnen Sie mit dem Originalmaterial oder einem fertigen Film."
     },
     "cmp:final-cut-pro:qa[1][2]": {
       "h": "9780e0a22bc9",
@@ -877,14 +901,6 @@
       "t": "FilmCraft erhält keine Geschwindigkeitsbewertung. Während der Vorbereitung des Tests funktionierte die Webversion mit 4K-Dateien zweimal nicht mehr."
     },
     "gr:alternatives/final-cut-pro:FilmCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
-    "gr:alternatives/final-cut-pro:Final Cut Pro:Performance.s": {
-      "h": "590222f91634",
-      "t": "Kdenlive wurde am 24. Dezember zweimal beendet, als wir den Geschwindigkeitstest vorbereiteten. Wir wissen nicht, warum. Am nächsten Tag probierten wir einen anderen Mac aus, auf dem wir nicht im App Store angemeldet waren. Final Cut Pro verlangte dort ein Abonnement, daher konnten wir seine Geschwindigkeit nicht bewerten."
-    },
-    "gr:alternatives/final-cut-pro:Final Cut Pro:Performance.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     }

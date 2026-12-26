@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "8a71945b6e78",
-      "t": "**Lucidchart deckt Meetings, formelle Dokumente und Datenbanken in einer App ab. Die kostenlosen Alternativen hier erledigen jeweils eine dieser Aufgaben gut.** Bestehende Diagramme lassen sich nur mit Aufwand übertragen. Diese Apps eignen sich daher am besten für neue Diagramme."
+      "h": "366270831986",
+      "t": "**Lucidchart lohnt sich, wenn Sie den kostenpflichtigen Visio-Export benötigen oder Diagramme haben, die Sie nicht neu erstellen können.** Für neue Arbeiten sind die kostenlosen Editoren leichter zu empfehlen."
     },
     "alt:lucidchart:overview": {
-      "h": "d7da3a91db7f",
-      "t": "**Excalidraw** eignet sich zum gemeinsamen Skizzieren, der **Mermaid Live Editor** macht aus einfachem Text Diagramme, die Sie im Code nachverfolgen können, und **drawDB** ist ausschließlich für Datenbanktabellen gedacht. **draw.io** eignet sich für formelle Diagramme, die Sie an Kunden weitergeben. Behalten Sie **Lucidchart**, wenn Sie den kostenpflichtigen Visio-Export brauchen."
+      "h": "72f5856618fb",
+      "t": "Excalidraw eignet sich für Skizzen in der Gruppe, während Mermaid Live Editor Text, den Sie im Code nachverfolgen können, in Diagramme umwandelt. Wählen Sie drawDB für Datenbanktabellen oder draw.io für formelle Diagramme, die Sie an Kunden senden."
     },
     "alt:lucidchart:orig.intro": {
       "h": "fbc0c9dfda71",
@@ -937,8 +937,8 @@
       "t": "Keine datierten Veröffentlichungen"
     },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
-      "h": "3b19ec672af9",
-      "t": "Wir haben das nicht getestet, da wir kein separates Lucidchart-Testkonto haben."
+      "h": "715958059c56",
+      "t": "Wir haben dies nicht getestet. Dafür benötigen Sie ein Lucidchart-Konto."
     },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.st": {
       "h": "51e3a01219f2",
