@@ -10,6 +10,7 @@ import type {
   Inline,
   StudyClip,
 } from "./types";
+import { creditParts } from "./works";
 
 type Product = { id: string; name: string };
 
@@ -76,6 +77,12 @@ export function studyPictures(slug: string, apps: readonly Product[]) {
   return { placed, unplaced };
 }
 
+/** A study often credits the work that the picture already credits itself. */
+const repeats = (credits: Inline[], credit: GuideSlide["credit"] = []) => {
+  const own = creditParts([credit].flat()).map((part) => JSON.stringify(part));
+  return credits.every((part) => own.includes(JSON.stringify(part)));
+};
+
 /** An app’s own pictures first, then the ones from the studies it doesn’t have yet. */
 export function withStudyPictures(
   slides: readonly GuideSlide[],
@@ -84,7 +91,9 @@ export function withStudyPictures(
   return [
     ...slides.map((slide) => {
       const credits = more.find(({ src }) => src === slide.src)?.credits;
-      return credits ? { credits, ...slide } : slide;
+      return credits && !repeats(credits, slide.credit)
+        ? { credits, ...slide }
+        : slide;
     }),
     ...more.filter(({ src }) => !slides.some((slide) => slide.src === src)),
   ];
