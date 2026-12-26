@@ -496,6 +496,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo: "Choose Collect code on a reply that contains code blocks.",
   },
+  "gridcraft-compare-sheets": {
+    intro:
+      "Spot what changed between two versions of a worksheet without scanning them row by row.",
+    points: [
+      "You can see how many cells differ before you confirm the comparison.",
+      "The grid highlights added, removed and changed values without changing the data. Hover over a difference to inspect it.",
+    ],
+    howTo:
+      "Choose Review → Compare Sheets and pick the sheet to compare with the active one.",
+  },
+  "gridcraft-unpivot-columns": {
+    intro:
+      "Turn a wide table into a list you can filter. For example, turn January and February sales columns into rows with a month and an amount.",
+    points: [
+      "You can keep a product name beside every amount and name the two new columns Month and Sales.",
+      "The list opens on a new sheet. One undo removes it and leaves the original intact.",
+    ],
+    howTo:
+      "Select the columns and choose Data → Unpivot Columns. Check which columns to keep as identifiers before you continue.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
