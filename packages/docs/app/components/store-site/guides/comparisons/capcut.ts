@@ -203,12 +203,12 @@ export const capcut: GuideData = {
       {
         id: "tts",
         name: "Text to speech",
-        values: ["verified", "verified", "unknown", "verified", "verified"],
-        note: "Kdenlive’s manual describes turning speech into text. We couldn’t verify the reverse in its menus or documentation.",
+        values: ["verified", "verified", "missing", "verified", "verified"],
+        note: "Kdenlive turns speech into text, but we found no tool for the reverse in its manual or source code.",
         sources: [
           "https://www.capcut.com/tools/text-to-speech",
           "https://concatapp.com/guides/text-to-speech",
-          "https://docs.kdenlive.org/en/effects_and_filters/speech_to_text.html",
+          "https://github.com/KDE/kdenlive/tree/68bcd111f4dde55f66c35e12cce1ecdece52dd52/src/pythoninterfaces",
           "https://www.shotcut.org/features/",
           "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L231-L234",
         ],
@@ -230,10 +230,10 @@ export const capcut: GuideData = {
       {
         id: "exchange",
         name: "Timelines to and from other editors",
-        values: ["unknown", "partial", "partial", "partial", "partial"],
-        note: "On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. We found no way to send the editable timeline back to CapCut. Shotcut exports a cut list. Kdenlive’s manual lists OpenTimelineIO import and export. None of our 12 Premiere timelines survived a small edit in Kdenlive intact, and none opened correctly in FilmCraft’s web edition, where clips stayed unlinked. A Kdenlive export opened in FilmCraft’s command-line tool with empty titles and missing color; the reverse has not been tried.",
+        values: ["missing", "partial", "partial", "partial", "partial"],
+        note: "The makers of two video tools say CapCut can’t open a timeline from another editor or export its own. On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. We found no way to send the editable timeline back to CapCut. Shotcut exports a cut list. Kdenlive’s manual lists OpenTimelineIO import and export. None of our 12 Premiere timelines survived a small edit in Kdenlive intact, and none opened correctly in FilmCraft’s web edition, where clips stayed unlinked. A Kdenlive export opened in FilmCraft’s command-line tool with empty titles and missing color; the reverse has not been tried.",
         sources: [
-          "https://www.capcut.com/help/export-videos-in-capcut",
+          "https://timelinehop.com/capcut-to-premiere-pro/",
           "#scoring",
           "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
           "https://www.shotcut.org/features/",

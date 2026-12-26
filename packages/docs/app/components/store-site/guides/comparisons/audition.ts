@@ -22,10 +22,10 @@ export const audition: GuideData = {
       {
         id: "cut-clips",
         name: "Cut and trim clips",
-        values: ["unknown", "verified", "verified"],
-        note: "You can cut, trim and move parts of a recording in Audacity and SoundCraft. We haven’t confirmed this in Adobe Audition.",
+        values: ["verified", "verified", "verified"],
+        note: "You can cut, trim and move parts of a recording in all three.",
         sources: [
-          "",
+          "https://guides.lib.utc.edu/audition",
           "https://www.audacityteam.org/manual/clips/split/",
           "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/crates/engine/src/cmd/edit.rs#L96-L190",
         ],
@@ -67,8 +67,8 @@ export const audition: GuideData = {
       {
         id: "loudness",
         name: "Match loudness or peak level across clips",
-        values: ["verified", "unknown", "verified"],
-        note: "Adobe Audition matches loudness across several clips at once. In SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak. Audacity applies one gain change to the selection you make.",
+        values: ["verified", "partial", "verified"],
+        note: "Adobe Audition matches loudness across several clips at once. In SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak. Audacity sets the audio you select to one loudness target, so you match clips one at a time.",
         sources: [
           "https://guides.lib.utc.edu/audition",
           "https://www.audacityteam.org/manual/effects/volume-and-compression/loudness-normalisation/",
@@ -161,12 +161,12 @@ export const audition: GuideData = {
       {
         id: "macros",
         name: "Batch macros",
-        values: ["verified", "missing", "unknown"],
-        note: "Audition can run one job over a whole folder of files. Audacity 4.0 doesn’t have macros. They’re in a test version of 4.1, which won’t import your old ones, so stay on version 3 for now if you depend on them.",
+        values: ["verified", "missing", "partial"],
+        note: "Audition can run one job over a whole folder of files. Audacity 4.0 doesn’t have macros. They’re in a test version of 4.1, which won’t import your old ones, so stay on version 3 for now if you depend on them. SoundCraft’s command-line tool runs a saved list of commands on one session. We haven’t tried it on a folder of files.",
         sources: [
           "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
           "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",
-          "",
+          "https://github.com/storytold/soundcraft/blob/v0.21.0/docs/cli.md",
         ],
       },
       {

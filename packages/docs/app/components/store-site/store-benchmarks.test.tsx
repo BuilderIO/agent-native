@@ -255,7 +255,8 @@ it("says what a Development grade measures under the ranking", () => {
   expect(line("PhotoCraft")).not.toMatch(/New|month/);
   expect(line("RustyFiles")).toContain("New");
   expect(line("MaterialCraft")).toContain("New");
-  expect(line("Helio")).toContain("No dated releases");
+  // oracle-change: Homebrew dates two Helio versions in the last twelve months.
+  expect(line("Helio")).toContain("D16.7");
   // oracle-change: Vikunja now has 74 reports and a grade. openDAW also qualifies with 33.
   expect(line("OpenCode")).toContain("C57.8");
   expect(line("Vikunja")).toContain("C73");
@@ -901,7 +902,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: The new everyday rows raised its Features grade, and its speed grade counts since December 25.
   // oracle-change: It now has 42 reports, so its user feedback counts too.
   // oracle-change: Adobe Audition joined Audacity and SoundCraft on December 26, lowering SoundCraft’s Performance to 43.3 and Overall to C68.7.
-  expect(find("SoundCraft")?.score).toBe("C68.7");
+  // oracle-change: Its command-line tool runs saved commands, a partial match for batch macros.
+  expect(find("SoundCraft")?.score).toBe("C70");
   slide("Development");
   expect(weights()).toEqual([0, 0, 0, 100, 0]);
   // oracle-change: Every valid release grade counts.
@@ -932,7 +934,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: The new everyday rows raised its Features grade, and its speed grade counts since December 25.
   // oracle-change: It now has 42 reports, so its user feedback counts too.
   // oracle-change: Adobe Audition joined Audacity and SoundCraft on December 26, lowering SoundCraft’s Performance to 43.3 and Overall to C68.7.
-  expect(find("SoundCraft")?.score).toBe("C68.7");
+  // oracle-change: Its command-line tool runs saved commands, a partial match for batch macros.
+  expect(find("SoundCraft")?.score).toBe("C70");
 });
 
 it("switches AppFlowy screenshots and full-size links together, with no words that repeat the picture", async () => {
