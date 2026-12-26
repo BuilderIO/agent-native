@@ -208,9 +208,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Check Downloads after an export because the ZIP file can be missing even when Memos says the download started. If you copy text by hand, save attachments separately.",
   ],
   notecraft: [
-    "NoteCraft is a free notebook for people who like to sketch beside their notes. You can put text, pictures and drawings wherever you want on a page.",
-    "Sketch a room, type measurements beside the walls and add a checklist of furniture to move.",
-    "This edition keeps notebooks inside the app on your computer. The File menu can freeze, notebook exports can fail and deleting a page or section can trigger a recycle bin error. Keep a second copy of anything important.",
+    "NoteCraft is a free notebook for people who sketch beside their notes. Move text, pictures and drawings anywhere on a page.",
+    "Sketch a room, add measurements beside the walls and keep a furniture checklist next to the plan.",
+    "Keep a second copy because this version stores notebooks inside the app and exports can fail. The File menu can freeze, and deleting a page or section can trigger a recycle bin error.",
   ],
   openslide: [
     "Open Slide is a free presentation editor for new widescreen talks. In Agent-Native you edit slides by hand on your computer.",
