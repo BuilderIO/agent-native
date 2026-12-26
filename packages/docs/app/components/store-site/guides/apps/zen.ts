@@ -12,13 +12,13 @@ export const zen: AppGuide = {
   description:
     "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs and protected video won’t play in the Mac and Windows release we reviewed.",
   intro:
-    "Zen gives former Arc users a familiar sidebar for their projects, but moving all your tabs takes an extra step.",
+    "Zen is a free, open-source browser for former Arc users who organized work into spaces. Each project gets its own sidebar space with its own tabs, pins and folders, and links can peek open in a panel. Moving over takes an extra step for unpinned tabs and passwords, and Chrome extensions need Firefox equivalents.",
   performance: browserPerformance.summary,
   edition:
     "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test",
   choice: "A free, open-source browser that works like Arc",
   reason:
-    "Zen puts each project’s tabs in its own space and lets you keep work and personal sign-ins apart.",
+    "Zen puts each project’s tabs in its own space and, Zen says, lets you keep work and personal sign-ins apart with separate containers.",
   slides: [clipSlide(zenScroll)],
   headline: "Can I organize tabs the way I did in Arc?",
   body: "**Each project can have its own space.** Zen puts tabs down the side, with folders for the pages you pin. You can keep a work project separate from your weekend plans without opening another window.",
@@ -117,7 +117,7 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can sign in to the same site twice in one window.** Give your work and personal spaces separate containers. That way you can open your work inbox in one space and your personal inbox in the other.",
+            "**Zen says you can sign in to the same site twice in one window.** Zen says each space can have its own container, so you can open your work inbox in one space and your personal inbox in the other.",
           ],
         },
 
@@ -340,7 +340,7 @@ export const zen: AppGuide = {
     intro:
       "**Zen is a good choice if you organized your day around Arc’s spaces.** Its release notes and code describe how to bring over folders and pinned tabs. We couldn’t try the import ourselves.\n\nSave your unpinned links separately and look for Firefox versions of your Chrome extensions.",
     good: [
-      "**Every project can have its own space.** Zen says you can keep the tabs, pins and folders for each project together. Give each space its own container to keep work and personal sign-ins separate.",
+      "**Every project can have its own space.** Zen says you can keep the tabs, pins and folders for each project together. Zen says each space can have its own container, keeping work and personal sign-ins apart.",
       "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click.\n\nIn a pinned tab, links to other sites do it without the shortcut.",
       "**You can compare pages in one window.** Zen’s split view fits up to four pages. For reading two drafts side by side, start with two.",
       "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",

@@ -9,22 +9,22 @@ export const vikunja: AppGuide = {
   description:
     "Vikunja is an open-source to-do app you run on your own server or pay to have hosted, with shared projects as a list, board, table or timeline. Its phone apps aren’t finished, and repeating dates are simpler than Todoist’s.",
   intro:
-    "Vikunja is an open-source to-do app that you run on your own server or pay to have hosted. You can share projects with other people and see them as a list, a board, a table or a timeline.",
+    "Vikunja is an open-source to-do app for people who share projects and want no per-person bill. You run it on your own server or pay to have it hosted, and the same tasks show as a list, board, table or timeline.",
   verdict: {
     intro:
-      "Vikunja lets a team share unlimited projects and tasks for free on its own server. **Someone has to run, update and back up that server, or you can pay €10 a month to have it hosted for a household.**\n\nIts phone apps aren’t finished yet.",
+      "Vikunja lets a team share unlimited projects and tasks for free on its own server. **Someone has to run, update and back up that server, or you can pay €10 a month to have it hosted for a household.**",
     good: [
-      "**You can share with as many people as you like.** Vikunja’s guide says a project can go to a person, a team or anyone with the link, free on your own server. Todoist’s free plan stops at five personal projects, with five people in each, and five team projects.",
+      "**You can share with as many people as you like.** Its guide shows a project going to a person, a team or anyone with the link, free on your own server; Todoist’s free plan stops at five personal projects with five people each, plus five team projects.",
       "**You can see a project four ways.** The same tasks can be a list, a board, a table or a timeline.",
-      "**One typed line can set up a whole task.** Type “every 2 weeks” or “next monday at 10:00” and Vikunja sets the repeat or the date. It picks up labels and a priority from the same line too.",
+      "**One typed line can set up a whole task.** Type “every 2 weeks” or “next monday at 10:00” and Vikunja sets the repeat or date, labels and priority from the same line.",
     ],
     bad: [
-      "**Someone has to run it.** If you host Vikunja yourself, you handle updates and backups and keep the server online when people need it. If you’d rather not, Vikunja hosts it for €4 a month for one person, or €10 for a household of up to five.",
-      "**The phone apps aren’t ready.** Android has a test version, and the iPhone app isn’t out yet. If your to-do list lives on your phone, stay with Todoist.",
-      "**Check your dates.** Vikunja’s guide says it can’t repeat a task on, say, the first Tuesday of the month. A two-row CSV in Todoist’s layout brought “every Friday” in with no date and no repeat, and the import showed no warning.",
+      "**Someone has to run it.** Host it yourself and you handle updates, backups and keeping it online; or pay Vikunja to host it, €4 a month for one person or €10 for a household of up to five.",
+      "**The phone apps aren’t ready.** Android has a test version and the iPhone app isn’t out yet, so if your to-do list lives on your phone, stay with Todoist.",
+      "**Check your dates.** It can’t repeat on a rule like the first Tuesday of the month (its guide says so), and a two-row CSV in Todoist’s layout imported “every Friday” with no date, no repeat and no warning.",
     ],
   },
-  edition: "Tested December 2026 · Vikunja 2.9.1 · In a browser on a Mac",
+  edition: "Tested December 2026 in a browser on a Mac",
   choice: "A free, open-source Todoist alternative for sharing projects",
   reason:
     "Vikunja keeps shared projects on a server you run yourself, or on paid hosting, without Todoist’s project limits. **Sharing is free on your own server for any number of people.**",
@@ -45,7 +45,7 @@ export const vikunja: AppGuide = {
     },
   ],
   headline: "How does Vikunja compare with Todoist?",
-  body: "For everyday lists, they’re close. **Vikunja handles them about as simply as Todoist.**\n\nVikunja’s guide says it can even use Todoist’s typing shortcuts, once you choose them in the settings. The difference is where your tasks live.\n\nTodoist keeps them in its own cloud. Vikunja keeps them on a server you or someone you trust runs, or on its paid hosting in Europe.\n\nVikunja has desktop apps for Mac, Windows and Linux that connect to that server.",
+  body: "For everyday lists, they’re close. **Vikunja handles them about as simply as Todoist.**\n\nVikunja’s guide says it can even use Todoist’s typing shortcuts, once you choose them in the settings. The difference is where your tasks live.\n\nTodoist keeps them in its own cloud. Vikunja keeps them on a server you or someone you trust runs, or on its paid hosting in Europe.\n\nVikunja’s desktop apps connect to that server.",
   result:
     "You can switch between a list, a board, a table and a timeline without entering the tasks again.",
   snag: "Vikunja’s phone apps aren’t finished. The Android app is a test version, and the iPhone app isn’t out yet.",
@@ -189,7 +189,7 @@ export const vikunja: AppGuide = {
   questions: [
     [
       "Is Vikunja free?",
-      "Yes, if you run it on your own server, for any number of people. Hosting costs €4 a month for one person, €10 for a household of up to five, or €5 a person each month for a team, with VAT included. By the year it’s €40, €99 or €50 a person.",
+      "Yes, on your own server, for any number of people. Hosting is €4 a month for one person or €10 for a household of up to five (€40 or €99 a year); teams pay €5 per person monthly (€50 a year), VAT included.",
       "Vikunja’s prices",
       "https://vikunja.io/pricing/",
     ],
@@ -207,7 +207,7 @@ export const vikunja: AppGuide = {
     ],
     [
       "Does Vikunja have a time tracker?",
-      "Only for its private testers. The timer is part of Pro, a paid add-on for people who run their own server. It isn’t on sale yet, but you can join the waiting list.",
+      "**Only for its private testers.** The timer sits in Pro, a paid add-on for self-hosters that isn’t on sale yet; you can join the waiting list instead.",
       "Vikunja Pro",
       "https://vikunja.io/pro/",
     ],

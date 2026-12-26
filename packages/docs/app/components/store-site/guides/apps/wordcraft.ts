@@ -45,16 +45,16 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "**WordCraft has Word’s familiar tabs and suits a letter or report you write on your own.** Line breaks can differ even when page counts match, so if someone points you to a table on page 12, search for its title.",
+      "**WordCraft is a free word processor for people who write letters and reports on their own.** Its tools feel familiar coming from Word, but you’ll need to check the layout before sharing a finished document.",
     good: [
       "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons.",
-      "**Most documents kept their page count.** In a separate test, we compared PDFs from WordCraft’s command-line tool with the authors’ PDFs from Word. The page counts matched for 18 of 22 documents.",
+      "**Most documents kept their page count** when we compared PDFs from WordCraft’s command-line tool with the authors’ PDFs from Word. Even then, a table can move to a different page.",
       "**You can organize a thesis by chapter.** WordCraft builds a contents list from your headings. Its documentation lists APA and MLA citations and support for Zotero. Try one chapter before moving a whole thesis.",
     ],
     bad: [
-      "**Keep your own copies.** WordCraft’s makers call it an alpha. People have reported crashes, and there’s no version history to fall back on. Save a dated copy before a big edit.",
-      "**It’s for one writer at a time.** You can’t join someone in the same document, so you’d swap copies and combine the changes. Macros made in Word won’t run either. If you rely on live editing or Word macros, stay with what you have.",
-      "**Check your table of contents before printing.** A 44-page United Nations budget with long tables grew to 53 pages in the PDF from WordCraft’s Mac command-line tool.",
+      "**Save a dated copy before a big edit.** WordCraft is still in alpha, users have reported crashes and there’s no version history to fall back on.",
+      "**It’s for one writer at a time.** Keep Word if you need to edit together or run Word macros.",
+      "**Check page references before printing.** Long tables stretched a budget by several pages, so search for the table title if a colleague points you to page 12.",
     ],
   },
   headline: "Does WordCraft feel like Microsoft Word?",
@@ -64,7 +64,7 @@ export const wordcraft: AppGuide = {
   snag: "Switching is harder if your team shares a single draft. In WordCraft, you’ll have to combine everyone’s edits yourself.",
   comparison: "Features",
   tradeoff:
-    "**You can review changes offline in the desktop app.** WordCraft says that edition can also compare two drafts.\n\nIf you automate work in Word, check which macros you need.\n\nWordCraft says it preserves Word macros but can run only its own.",
+    "**You can review changes offline and compare drafts in the desktop app**, according to WordCraft.\n\nIf you automate work in Word, keep a copy there. WordCraft says it preserves Word macros but runs only its own.",
   performance: wordPerformance.summary,
   compatibility: {
     heading: "What does WordCraft keep when you save a Word file?",
@@ -151,7 +151,12 @@ export const wordcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**WordCraft is risky when the layout has to match Word exactly.** Check the copy you send back in Word. Only four of 12 documents looked right in both apps. Five looked right in WordCraft’s web edition and nine looked right back in Word after a small edit.\n\nA page count can hide smaller shifts, but long tables can change the length of the whole document. In a separate PDF test with WordCraft’s command-line tool, a 44-page budget grew to 53 pages. It stayed at 44 in ONLYOFFICE.",
+            "**Open the saved copy in Word before you send it.** In our web editor check, most files looked right back in Word, but only a minority looked right in both apps.",
+          ],
+        },
+        {
+          text: [
+            "Look at table shading and page breaks in particular. When we made PDFs with the command-line tools, long tables stretched a budget from 44 to 53 pages in WordCraft, while ONLYOFFICE kept it at 44.",
           ],
         },
       ],
@@ -239,7 +244,7 @@ export const wordcraft: AppGuide = {
   questions: [
     [
       "Is WordCraft really free?",
-      "**Yes, for work too.** WordCraft is open source, with no paid version. Microsoft Word costs $9.99 a month or $99.99 a year with Microsoft 365 Personal. Word for the web is free with a Microsoft account. Google Docs is free with a Google Account.",
+      "**Yes, for work too.** WordCraft is open source, with no paid version.\n\nMicrosoft 365 Personal costs $9.99 a month or $99.99 a year. Word for the web and Google Docs are free with their respective accounts.",
       "WordCraft’s license and downloads",
       "https://github.com/storytold/wordcraft",
     ],
@@ -250,7 +255,7 @@ export const wordcraft: AppGuide = {
       "https://github.com/storytold/wordcraft/blob/main/docs/recovery.md",
     ],
     [
-      "Does WordCraft work well on Linux?",
+      "Can I copy and paste on Linux?",
       "**Try copying and pasting before you switch.** One user reported clipboard trouble with the Linux Flatpak on Wayland. Try moving text between your browser and WordCraft.",
       "The open report about copy and paste",
       "https://github.com/storytold/wordcraft/issues/11428",
@@ -263,7 +268,7 @@ export const wordcraft: AppGuide = {
     ],
     [
       "Does WordCraft check spelling in my language?",
-      "**English spelling is built in.** WordCraft’s documentation lists dictionaries and language packs for other languages. If you work in Arabic or Chinese, check the page breaks too. We couldn’t match the original fonts in the two documents we tried.",
+      "**English spelling is built in.** WordCraft lists dictionaries and language packs for other languages.\n\nCheck page breaks in Arabic and Chinese documents, too. We couldn’t match the original fonts in our examples.",
       "WordCraft’s language support",
       "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
     ],
