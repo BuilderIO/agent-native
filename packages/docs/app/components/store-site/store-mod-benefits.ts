@@ -1378,11 +1378,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "ghostty-tag-agent": {
     intro:
       "On an Apple silicon Mac, at an empty Ghostty Tag prompt, tag your signed-in agent to explain a terminal error and place one suggested command at the prompt. Nothing runs until you press Return to run it.",
-    points: [
-      "Press Command-R to ask for a different command, or edit the suggestion in place.",
-      "Screen sharing stops at the last 200 rows and history at the last four exchanges in the same shell.",
-      "Agents cannot open files directly, get at most one project text file up to 8 KiB, and must return one command up to 1,000 bytes.",
-      "Check every command first, since terminal text can mislead and one command can still damage files.",
+        points: [
+      "You can press Command-R to ask for a different command, or edit the suggestion in place before running anything.",
+      "Requests use at most the last 200 screen rows and the last four exchanges in the same shell, agents get at most one project text file up to 8 KiB, must return one command up to 1,000 bytes, and cannot open files directly.",
+      "Check every suggested command first, since terminal text can mislead and one command can still damage files.",
     ],
     howTo:
       "Type @claude or @codex with your question at an empty prompt and press Return, then press Return again only after checking the suggested command. Press Command-R to ask for a change instead.",
@@ -1504,10 +1503,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "ghostty-natural-language-terminal": {
     intro:
       "Press Command-I in Ghostty, describe the command you want in plain language, and review a one line suggestion before it reaches your prompt. Nothing is inserted until you choose Insert.",
-    points: [
-      "Only the words you typed are sent with the request. Scrollback, selection, clipboard, command history and working directory are not sent.",
-      "Insert pastes the command without running it and sends no Return. Review the whole line before you run anything.",
-      "For Ghostty on macOS, based on version 1.4.0.",
+        points: [
+      "Only the words you typed are sent with the request, so scrollback, selection, clipboard, command history and working directory stay on your machine.",
+      "Insert pastes the command without running it and sends no Return, and this works with Ghostty on macOS based on version 1.4.0.",
     ],
     howTo:
       "Press Command-I in a Ghostty pane, describe the command and review the suggestion. Choose Insert to paste it at your prompt, or press Escape to dismiss.",

@@ -162,27 +162,14 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Longer translations of “Continue to payment” can crowd the Back button. Press Escape to dismiss the temporary copy, then try stacking the buttons in the original layout.",
   },
-  "ghostty-tag-agent": {
-    intro: "Ask about a terminal error without leaving the prompt.",
-    heading: "Read the command before running it", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Your dev server can’t use port 3000. Ask @claude to change the port, then press Command-R and ask for 3002 instead. Check the new command before you press Return.",
-  },
-  "figcraft-swatch-pinning": {
+    "figcraft-swatch-pinning": {
     intro:
       "Pin the colors you keep reaching for, and they lead the color picker’s swatch grid in every file you open.",
     heading: "Move your main color to the front", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Your pins read teal, indigo, red, but indigo 6366F1 is now the main brand color. Shift+click its pin and the order becomes indigo, teal, red. A plain click would only apply it. The grid holds 24 pins, so pinning a 25th drops the last one.",
   },
-  "ghostty-toggle-tabs": {
-    intro:
-      "A keyboard shortcut switches between the two tabs you used most recently in a window.",
-    heading: "Switch between tests and server logs", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "With your server logs open, switch to the terminal where you run tests. Use the shortcut to look back at the logs after a failed test, then press it again to return to the test runner.",
-  },
-  "hyperframes-linked-narration": {
+    "hyperframes-linked-narration": {
     intro:
       "Replace a spoken line and its caption together, with one Undo for both.",
     heading: "Fit a correction between two cues", // i18n-ignore: English exercise, gated by modExample.
