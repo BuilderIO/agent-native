@@ -1,6 +1,5 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
   "**MuseScore Studio was much faster at all three jobs.** It opened our 240-measure score in 1.1 seconds, against 11.6 for LilyPond with Frescobaldi. Moving the whole score up a major third took 0.3 seconds against 13.5, and exporting it as MIDI 0.3 against 6.1. LilyPond works out every page again after a change, and that counts. We didn’t time Sibelius.";
 const method =

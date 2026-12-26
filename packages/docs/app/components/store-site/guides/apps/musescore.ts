@@ -41,7 +41,7 @@ export const musescore: AppGuide = {
     ],
   },
   headline: "What is MuseScore Studio like if you know Sibelius?",
-  body: "The keyboard shortcuts take some relearning.\n\n**Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth.** The quarter note is on 5.\n\nYou can reassign the keys if that drives you mad.",
+  body: "**The keyboard shortcuts take some relearning.**\n\n**Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth.** The quarter note is on 5.\n\nYou can reassign the keys if that drives you mad.",
   result:
     "Each player gets a part in a tab of its own, linked to the full score. Check it there before you print.\n\nA good page turn in the full score tells you little about the turns in the cello part.",
   snag: "Zoom in on expression marks before you print an imported score. Words and dynamics can land on top of each other, and that’s easy to miss when the whole page is in view.",

@@ -13,14 +13,14 @@ We didn’t time Sibelius. The other two apps on this page are graded against ea
 
 ## Seconds per round
 
-| Job                                    | App                      | Round 1 | Round 2 | Round 3 | Median |
-| -------------------------------------- | ------------------------ | ------- | ------- | ------- | ------ |
-| Open a 240-measure MusicXML score      | MuseScore Studio         | 1.06    | 1.06    | 1.06    | 1.06   |
-|                                        | LilyPond and Frescobaldi | 11.60   | 11.67   | 11.41   | 11.60  |
-| Transpose the whole score up a major third | MuseScore Studio     | 0.34    | 0.33    | 0.34    | 0.34   |
-|                                        | LilyPond and Frescobaldi | 13.46   | 13.47   | 13.81   | 13.47  |
-| Export the transposed score as MIDI    | MuseScore Studio         | 0.28    | 0.28    | 0.28    | 0.28   |
-|                                        | LilyPond and Frescobaldi | 6.09    | 6.25    | 6.10    | 6.10   |
+| Job                                        | App                      | Round 1 | Round 2 | Round 3 | Median |
+| ------------------------------------------ | ------------------------ | ------- | ------- | ------- | ------ |
+| Open a 240-measure MusicXML score          | MuseScore Studio         | 1.06    | 1.06    | 1.06    | 1.06   |
+|                                            | LilyPond and Frescobaldi | 11.60   | 11.67   | 11.41   | 11.60  |
+| Transpose the whole score up a major third | MuseScore Studio         | 0.34    | 0.33    | 0.34    | 0.34   |
+|                                            | LilyPond and Frescobaldi | 13.46   | 13.47   | 13.81   | 13.47  |
+| Export the transposed score as MIDI        | MuseScore Studio         | 0.28    | 0.28    | 0.28    | 0.28   |
+|                                            | LilyPond and Frescobaldi | 6.09    | 6.25    | 6.10    | 6.10   |
 
 ## How the score works
 
