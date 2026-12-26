@@ -52,6 +52,7 @@ import {
   benchmarkMethodology,
   connections,
 } from "./components/store-site/benchmark-pages";
+import { reviews } from "./components/store-site/guides";
 import {
   alternatives,
   alternativesPath,
@@ -81,6 +82,7 @@ import {
   buildAlternativesPages,
   guideScore,
 } from "./lib/alternatives-pages.server";
+import { localizedReviewCopy } from "./lib/localized-review-copy.server";
 import { storeMessages } from "./lib/store-messages.server";
 import { benchmarkRows } from "./lib/store-report.server";
 import { buildReviewPages } from "./lib/store-review.server";
@@ -265,7 +267,7 @@ export function buildPrerenderPaths(): string[] {
   const draftSlugs = new Set(
     pages.filter((page) => page.draft).map((page) => page.docSlug),
   );
-  return pages
+  const paths = pages
     .filter(
       (page) =>
         !draftSlugs.has(page.docSlug) &&
@@ -281,6 +283,19 @@ export function buildPrerenderPaths(): string[] {
         ),
     )
     .map((page) => page.path);
+  if (
+    paths.includes("/apps/reviews/") &&
+    process.env.AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY !== "true"
+  ) {
+    for (const locale of DOCS_LOCALES) {
+      if (locale === DEFAULT_LOCALE) continue;
+      for (const review of reviews) {
+        if (localizedReviewCopy(locale, review))
+          paths.push(sitePathForLocale(review.path, locale));
+      }
+    }
+  }
+  return paths;
 }
 
 export function isRequestRenderedAppPath(pagePath: string): boolean {

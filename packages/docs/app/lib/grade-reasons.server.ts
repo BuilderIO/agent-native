@@ -229,12 +229,6 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    FilmCraft: {
-      Performance: {
-        sentence: "We didn’t time FilmCraft in the CapCut and Shotcut test.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/chatgpt": {
     ChatGPT: {
@@ -527,15 +521,6 @@ export const gradeReasons: Partial<
         sentence:
           "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
         status: "Too few reports",
-      },
-    },
-  },
-  "alternatives/final-cut-pro": {
-    FilmCraft: {
-      Performance: {
-        sentence:
-          "FilmCraft gets no speed grade. Its web edition stopped working twice with 4K files while we prepared the test.",
-        status: "Not graded",
       },
     },
   },
@@ -1303,13 +1288,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/premiere-pro": {
-    FilmCraft: {
-      Performance: {
-        sentence:
-          "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
-    },
     "Premiere Pro": {
       Development: {
         sentence:
@@ -2050,7 +2028,7 @@ export const gradeReasons: Partial<
     FilmCraft: {
       Performance: {
         sentence:
-          "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
+          "We graded FilmCraft’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
         status: "Not graded",
       },
     },
@@ -2062,8 +2040,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
+          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
+        status: "Not tested",
       },
     },
   },

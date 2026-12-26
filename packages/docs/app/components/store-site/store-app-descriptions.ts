@@ -1,7 +1,7 @@
 // English editorial edition. Other locales use the translated Store listing.
 export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   excalidraw: [
-    "Excalidraw is a shared whiteboard for sketches, flowcharts and wireframes. Its hand-drawn lines give even a neatly organized diagram the feel of a work in progress.",
+    "Excalidraw is a **shared whiteboard for sketches, flowcharts and wireframes**. Its hand-drawn lines give even a neatly organized diagram the feel of a work in progress.",
     "In a design review, teammates can rearrange a flowchart together and the arrows follow the boxes. Save an editable copy if you’ll need it after the session.",
   ],
   openpencil: [
@@ -26,7 +26,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   t3: [
     "T3 Code keeps your coding agent’s conversation beside the project files and Git changes. You can follow a change as the agent works and check how the result compares with your request.",
-    "Try describing a bug and asking the agent to trace the behavior through the project. Read the relevant files alongside its explanation, then ask for a fix and review the changes before you commit. You can also answer an agent from your phone.",
+    "Try describing a bug and asking the agent to trace the behavior through the project. Read the relevant files alongside its explanation, then ask for a fix and review the changes before you commit. **You can also answer an agent from your phone.**",
     "T3 Code is still a beta. The desktop app is free, but agent subscriptions are separate. There’s no hosted version, so agents stop when your computer does. Two agents can edit the same files by default. To keep them apart, give a job its own copy of the project.",
   ],
   appflowy: [
@@ -35,22 +35,22 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Check dates after a CSV import because they can shift a day early on a Mac set to US Pacific time. Forms and timelines need an account, and timelines in AppFlowy’s cloud also need Pro.",
   ],
   opencode: [
-    "OpenCode is a coding agent that lets you bring your own AI provider. Point it at a folder, describe the change you want and follow the work in a session you can return to later. Different helpers can run different models, including a model on your own computer or free models to start.",
+    "OpenCode is a coding agent that lets you bring your own AI provider. Point it at a folder, describe the change you want and follow the work in a session you can return to later. **Different helpers can run different models, including a model on your own computer or free models to start.**",
     "Before you give it a job, check your project instructions. If a folder has both CLAUDE.md and AGENTS.md, OpenCode gives AGENTS.md priority. When permission rules overlap, the last match wins. Set separate rules for file edits and shell commands if you want to approve both.",
     "Start with a small change, especially if you use a local model. Some developers say those can stall halfway through a job.",
   ],
   drawdb: [
-    "drawDB is a free, open-source diagram editor for planning a database. Draw tables on a canvas or start with the SQL that creates them.",
+    "drawDB is a free, open-source diagram editor for planning a database. **Draw tables on a canvas or start with the SQL that creates them**.",
     "For an online shop, link each order to a customer, then add a table for the items in each order. Inspect the SQL that drawDB generates to see how the tables fit together.",
     "You can work without an account, but editing together in real time requires a paid plan. Your diagrams stay in this Agent-Native Desktop profile, so export a copy before switching computers.",
   ],
   zen: [
-    "Zen is a free browser built on Firefox that keeps each project’s tabs in its own workspace. Put a reference beside your draft in Split View, with up to four pages in one window, or open a link in Glance for a quick look without losing your place.",
+    "Zen is a free browser built on Firefox that keeps each project’s tabs in its own workspace. **Put a reference beside your draft in Split View, with up to four pages in one window**, or open a link in Glance for a quick look without losing your place.",
     "Zen offers to install the full uBlock Origin during setup, preselected when available. Each workspace can have its own container, so work and personal sign-ins stay apart while the spaces share your history and extensions.",
     "Zen uses Firefox add-ons instead of Chrome extensions. There’s no Zen phone app, but Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account. Streaming sites had trouble in the version we reviewed. Newer versions have a fix, which we haven’t tested.",
   ],
   dbeaver: [
-    "DBeaver Community is a free, open-source SQL editor for working with several databases in one window. You can browse tables, run queries and move data between PostgreSQL, MySQL, SQLite and other databases.",
+    "DBeaver Community is a free, open-source SQL editor for **working with several databases in one window**. You can browse tables, run queries and move data between PostgreSQL, MySQL, SQLite and other databases.",
     "To find a customer’s orders, follow the line between the two tables in the diagram to see which columns to join. If you spot a mistake in a row, you can preview the SQL for your edit before saving it.",
     "Agent-Native opens DBeaver in a separate workspace, so your existing connections stay untouched. Charts of query results require a paid edition.",
   ],
@@ -65,7 +65,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Clips is in beta, and you connect storage for your videos yourself. New recordings are public by default, so change that setting before you share anything private. On Linux, Clips can’t capture the computer’s own sound.",
   ],
   effectcraft: [
-    "EffectCraft is a free, open-source app for **motion graphics and visual effects**. Stack video, artwork and type in layers, then use keyframes to decide when each one moves.",
+    "EffectCraft is a free, open-source app for motion graphics and visual effects. Stack video, artwork and type in layers, then **use keyframes to decide when each one moves**.",
     "Try an opening title for your channel. Slide the name in, let the logo follow half a second later and use the Graph Editor to ease both to a gentle stop.",
     "EffectCraft is an alpha, and its makers don’t recommend it for client work yet. H.264 export can fail, so choose ProRes if that happens. After Effects plug-ins and .ffx presets won’t run.",
   ],
@@ -154,41 +154,41 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "To draw a tiny game character, zoom in until you can place each pixel with the pencil. Fill the outline with a color from the palette, then zoom back out to see whether the face is still easy to read.",
   ],
   cadcraft: [
-    "CADCraft is a free, open-source drafting app for 2D plans and technical drawings. You can place each line by its coordinates and add dimensions for the person building the part.",
+    "CADCraft is a free, open-source drafting app for 2D plans and technical drawings. You can **place each line by its coordinates** and add dimensions for the person building the part.",
     "A hatch pattern can fill a panel while leaving the mounting holes clear. You can still adjust the pattern after reopening the DXF.",
     "Agent-Native installs the pre-alpha web edition, which can’t open DWGs or link other drawings. Ask for a DXF and save before closing the tab because there’s no autosave.",
   ],
   graphviz: [
-    "Graphviz Online maps connections automatically, which is handy for tracing dependencies in a software project. You describe the connections in DOT text, and Graphviz decides where the boxes and arrows go.",
+    "Graphviz Online **maps connections automatically**, which is handy for tracing dependencies in a software project. You describe the connections in DOT text, and Graphviz decides where the boxes and arrows go.",
     "To map a software release, connect the build step to the tests and the tests to the release. If two sets of tests can run in parallel, give each its own arrow from the build step.",
     "Keep a copy of your DOT text. Fix any error before reloading or you can lose your latest changes without warning.",
   ],
   materialcraft: [
-    "MaterialCraft is a free, open-source tool for making repeating textures for 3D models. Connect blocks that generate patterns and adjust them with sliders.",
+    "MaterialCraft is a free, open-source tool for **making repeating textures for 3D models**. Connect blocks that generate patterns and adjust them with sliders.",
     "For a stone wall, try smaller stones and watch the pattern update across the model. Once the scale looks right, render the images or share the project so someone else can adjust it.",
     "Agent-Native installs the web edition. Anyone can open the project in a browser without an account, but MaterialCraft can’t export an SBSAR file for use in other apps.",
   ],
   mermaid: [
-    "Mermaid Live Editor turns text into diagrams for documentation. Write the steps in a flowchart or the messages in a sequence diagram, and the editor lays them out as you type.",
+    "Mermaid Live Editor **turns text into diagrams** for documentation. Write the steps in a flowchart or the messages in a sequence diagram, and the editor lays them out as you type.",
     "In a password reset diagram, you can add a step for an expired link and the editor makes room for it. You can download a PNG or SVG without an account.",
     "Keep the text alongside the picture for future edits. A typo can leave the previous diagram on screen, dimmed, so fix the marked line before sharing it.",
   ],
   solidcraft: [
-    "SolidCraft is a free, open-source CAD app for designing mechanical parts to 3D print. Start with a measured sketch and give it thickness to make a solid.",
+    "SolidCraft is a free, open-source CAD app for **designing mechanical parts to 3D print**. Start with a measured sketch and give it thickness to make a solid.",
     "If a bracket’s mounting holes are too close together, change the spacing in the sketch and the model updates. SolidCraft lists STL and 3MF export, so check the dimensions in your slicer before printing.",
     "Keep a copy with Download design in the File menu. In Firefox and Safari, clearing browser data can erase saved designs.",
   ],
   texturecraft: [
-    "TextureCraft is a free, open-source app for painting directly on 3D models. Layers and masks let you decide where each material shows through.",
+    "TextureCraft is a free, open-source app for **painting directly on 3D models**. Layers and masks let you decide where each material shows through.",
     "For a well-used camera, add a metal layer, hide it with a black mask and apply the edge wear generator. Metal peeks through around the lens rim without you tracing every edge by hand.",
     "Agent-Native installs the web edition, which is still in alpha and can’t open Substance 3D Painter’s SPP files. Start with a project you can afford to redo.",
   ],
   jsoncrack: [
-    "JSON Crack turns nested data into an interactive diagram. If you work with web services, you can follow the branches of a long JSON response to see which values belong together.",
+    "JSON Crack **turns nested data into an interactive diagram**. If you work with web services, you can follow the branches of a long JSON response to see which values belong together.",
     "Suppose a shop returns several orders, each with a list of items. Follow one branch to see whether the discount field sits on the order or inside an individual item.",
   ],
   storybook: [
-    "Storybook lets developers and designers look at one interface component at a time. Each example, called a story, shows the component in a particular state, such as a button waiting for a payment to finish.",
+    "Storybook lets developers and designers **look at one interface component at a time**. Each example, called a story, shows the component in a particular state, such as a button waiting for a payment to finish.",
     "Open a button story with a label control, try a longer translation and narrow the preview to phone width. You can see whether the text wraps without going through checkout.",
     "You’ll need a Storybook running locally. Enter its address in Agent-Native to open it in a separate tab beside your coding agent.",
   ],
@@ -238,76 +238,76 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The version you install here is in beta. To generate slides with AI, you’ll need to configure a model first.",
   ],
   brave: [
-    "Brave is a free browser built on the same engine as Chrome. Its Shields block third-party ads and trackers from the first page, and it installs extensions from the Chrome Web Store, including the full uBlock Origin in its own settings.",
+    "Brave is a free browser built on the same engine as Chrome. **Its Shields block third-party ads and trackers from the first page**, and it installs extensions from the Chrome Web Store, including the full uBlock Origin in its own settings.",
     "If your Chrome extensions and bookmarks matter most, import your bookmarks, keep Chrome installed for now, and check that your passwords and everyday sites work in Brave before you make it your default.",
     "Brave does not sync through your Google Account. To keep bookmarks, passwords and open tabs matching on your phone, install Brave there too and link the devices with a private code. Brave also sells optional extras such as a VPN and Brave Origin.",
   ],
   "code-server": [
-    "code-server is the open-source core of VS Code, run in a browser on a computer you host. You can change the editor itself, adapt it and share one setup across devices.",
+    "code-server is the open-source core of VS Code, run in a browser on a computer you host. You can change the editor itself, adapt it and **share one setup across devices**.",
     "Host it on a machine that stays on, then open your project from another laptop or an iPad with a keyboard and keep editing the same folders and Git repositories.",
     "If you host it yourself, you look after the server: keep the password on and use SSH or an encrypted web address from outside your home. Its extensions come from Open VSX instead of Microsoft’s Marketplace, and some popular ones are missing there, including Pylance and Live Share, so check yours first.",
   ],
   ghostty: [
     "Ghostty is a free terminal for Mac and Linux. It opens straight into your shell with tabs, panes and shortcuts that follow your system’s habits, and it works without an account.",
-    "When an error is buried in a long log, search highlights every visible match and picks out the current one in a different color. Give Ghostty a shortcut and it can drop down over your other apps for a quick command, then hide again.",
+    "When an error is buried in a long log, search highlights every visible match and picks out the current one in a different color. Give Ghostty a shortcut and **it can drop down over your other apps for a quick command, then hide again**.",
     "There is no Windows version. You change settings by editing a text file, and on Linux your tabs and panes do not reopen where you left them.",
   ],
   posthog: [
     "PostHog brings product analytics together in one place: dashboards and funnels built from your events, session recordings, and errors grouped into issues your team can assign. Most of PostHog is MIT licensed, so you can also self-host it when data must stay on your servers.",
-    "When signups dip, follow the funnel into a session recording to see where people struggle, then turn an error into an issue and assign it to an engineer. You can start on the free allowance without a card.",
+    "When signups dip, **follow the funnel into a session recording to see where people struggle**, then turn an error into an issue and assign it to an engineer. You can start on the free allowance without a card.",
     "It is a lot to learn if you only need a visitor count. Hosting your own copy makes you the administrator, with some enterprise features missing and no paid support for your own copy. Moving from Amplitude takes more than a free account: importing history needs a paid plan, and saved charts and dashboards need rebuilding.",
   ],
   rustyfiles: [
-    "RustyFiles is a free, open-source file manager for Mac with two panes side by side. Keep your photo folder beside the project folder, sort with both in view, and browse inside a ZIP without unpacking the whole archive first.",
+    "RustyFiles is a free, open-source file manager for Mac with two panes side by side. Keep your photo folder beside the project folder, sort with both in view, and **browse inside a ZIP without unpacking the whole archive first**.",
     "It is fast at zipping big folders of ordinary files, and everyday jobs like renaming many files show every new name before anything changes. Finder color tags show in its sidebar.",
     "The Mac version is still in beta. Use another tool when a ZIP has to keep linked files or programs working, because ZIPs RustyFiles creates can leave those behind. This edition needs a Mac with Apple silicon and macOS 26 or later. Nearby sharing and automatic organization are off.",
   ],
   syncthing: [
-    "Syncthing is a free, open-source way to keep folders in step across your own computers. Your files travel directly between your devices, with no account, no central server and no storage plan.",
+    "Syncthing is a free, open-source way to keep folders in step across your own computers. Your files travel directly between your devices, **with no account, no central server and no storage plan**.",
     "Share a folder between your laptop and desktop, then edit on either machine. When both are online together, each copy catches up with the other’s changes.",
     "Syncthing does not give you a link to send to other people. If you need to share files with clients or colleagues, you still need a service built for that.",
   ],
   zed: [
-    "Zed is a free, open-source code editor built for speed. It brings its own debuggers for languages including Python and TypeScript, so you can start debugging without an extension, and you choose the AI agent or none at all.",
+    "Zed is a free, open-source code editor built for speed. It brings its own debuggers for languages including Python and TypeScript, so **you can start debugging without an extension**, and you choose the AI agent or none at all.",
     "If you often fix several files at once, that is where Zed feels strongest. Expect to rebuild part of a VS Code or Cursor setup, and try your project’s language tools first.",
     "Zed uses its own extension catalog, and documented options do not include custom panels such as a database browser. There is no full notebook editor: you run code cells in an ordinary file, and merge-conflict tools are basic.",
   ],
   codeedit: [
     "CodeEdit is a free, open-source code editor written for macOS. It brings syntax highlighting, code completion, project-wide find and replace, snippets, a terminal, task running, debugging and Git tools together in a native Mac app. You can also extend it with extensions.",
-    "Open a project and work through a change with completion and find and replace across the folder, run tasks and debug from the same window, and review your Git changes beside the code.",
+    "Open a project and work through a change with completion and find and replace across the folder, **run tasks and debug from the same window**, and review your Git changes beside the code.",
     "CodeEdit is still in development, and its makers say it is not yet recommended for production use. It runs only on a Mac. This edition needs Apple silicon, and other copies of CodeEdit can share its recent projects and some macOS preferences.",
   ],
   lapce: [
     "Lapce is a free, open-source code editor written in Rust, for Windows, Linux and macOS. It has built-in language server support for completion, diagnostics and code actions, a terminal inside the workspace, and optional Vim-style modal editing.",
-    "Open a project, let the language server complete and check your code as you type, and run commands in the built-in terminal without leaving the editor. Plugins can be written in languages that compile to WebAssembly.",
+    "Open a project, let the language server complete and check your code as you type, and **run commands in the built-in terminal without leaving the editor**. Plugins can be written in languages that compile to WebAssembly.",
     "Remote development runs through servers you set up and manage, so budget time for that side before you rely on it away from your own machine. This edition needs a Mac with Apple silicon.",
   ],
   calendar: [
-    "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. Let guests pick a slot from your bookable hours, and see how your meetings fit together.",
+    "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. Let guests pick a slot from your bookable hours, and **see how your meetings fit together**.",
     "It is a free alpha, so keep Google Calendar handy for repeating events, whose files are rejected. If other people depend on your bookings, Google Calendar’s booking page is the safer start.",
   ],
   mail: [
-    "Agent-Native Mail works with the Gmail account you already have, so you keep your address while you read in a quieter list. Conversations that need attention come to the front, and you can work through them from the keyboard with replies beside their history.",
+    "Agent-Native Mail works with the Gmail account you already have, so you keep your address while you read in a quieter list. **Conversations that need attention come to the front**, and you can work through them from the keyboard with replies beside their history.",
     "You connect one Gmail account, which means giving this app access to that mail.",
   ],
   mailcraft: [
-    "MailCraft brings the classic Outlook layout to Apps and Mods: mail, appointments, contacts and tasks in one window with sample messages already loaded. Browse the folder list and reading pane, open your calendar, and see how a busy inbox looks before you commit to anything.",
+    "MailCraft brings the classic Outlook layout to Apps and Mods: mail, appointments, contacts and tasks in one window with sample messages already loaded. Browse the folder list and reading pane, open your calendar, and **see how a busy inbox looks before you commit to anything**.",
     "You can import mail you saved as .eml or .mbox files and read it on your computer, but this version can’t connect to a live Gmail or Outlook account or send mail. For that, get MailCraft’s separate free desktop app for Windows, Mac or Linux from its maker.",
   ],
   "open-webui": [
-    "Open WebUI is a chat workspace where you choose the model behind your answers. Run a model on your own computer, or connect a provider you already use, and switch models mid-chat without starting a new thread.",
+    "Open WebUI is a chat workspace where you choose the model behind your answers. **Run a model on your own computer**, or connect a provider you already use, and switch models mid-chat without starting a new thread.",
     "The app is free, but you supply the models and look after the setup, and groups over 50 people in 30 days must keep its name and logo without permission or a license. If you use a remote model, your messages go to that provider.",
   ],
   openclaw: [
-    "OpenClaw is a free, open-source assistant that runs on your computer. Chat with it from the Control UI, watch tool runs as they work, and manage local sessions without sending your setup to a hosted service.",
+    "OpenClaw is a free, open-source assistant that runs on your computer. Chat with it from the Control UI, watch tool runs as they work, and **manage local sessions without sending your setup to a hosted service**.",
     "The edition here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download. You also choose the model and pay any usage charges yourself.",
   ],
   stackedit: [
-    "StackEdit is a free, open-source Markdown editor that runs in your browser, with nothing to install. Write a post, README or set of notes on the left while the finished page builds beside it and scrolls along as you type.",
+    "StackEdit is a free, open-source Markdown editor that runs in your browser, with nothing to install. Write a post, README or set of notes on the left **while the finished page builds beside it and scrolls along as you type**.",
     "Keep the original of anything long: files past about 250,000 characters can lose their ending in the browser, and a saved copy won’t bring the missing text back. Long manuscripts and files with pictures beside them are hard to keep there.",
   ],
   "super-productivity": [
-    "Super Productivity combines a to-do list, a timer and a daily planner that adds up your time estimates. Give each task an estimate, block out your day, and compare the time you planned with the time you spent, which helps if you bill by the hour.",
+    "Super Productivity combines a to-do list, a timer and a daily planner that adds up your time estimates. Give each task an estimate, block out your day, and **compare the time you planned with the time you spent**, which helps if you bill by the hour.",
     "Tasks stay in your browser storage with no account, and the version Get installs keeps them on one computer. There is no sync to your phone here; use the full version from its maker if you add tasks from several devices.",
   ],
   plannotator: [
