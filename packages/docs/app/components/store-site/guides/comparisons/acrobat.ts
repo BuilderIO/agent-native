@@ -10,7 +10,7 @@ export const acrobat: GuideData = {
         id: "fill-forms",
         name: "Fill in forms",
         values: ["verified", "verified", "verified"],
-        note: "PdfCraft’s command-line tool kept our answers in three ordinary forms. It doesn’t fully support the older kind some governments use. In Acrobat Pro, we filled in a blank form with invented answers. After saving and reopening, the text answers were still there, along with one tick box and one list entry, and the fields were still fields. ONLYOFFICE lists filling out PDF forms among the things its free desktop suite does.",
+        note: "PdfCraft’s command-line tool kept the answers in three ordinary forms, but it doesn’t fully support the older kind some governments use. In Acrobat Pro, a blank form filled with invented answers kept its text answers, one tick box and one list entry after saving and reopening, and the fields stayed fields. ONLYOFFICE lists filling out PDF forms among the things its free desktop suite does.",
         sources: [
           "",
           "https://github.com/storytold/pdfcraft#readme",

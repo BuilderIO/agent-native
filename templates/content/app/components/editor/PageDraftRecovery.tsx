@@ -6,7 +6,6 @@ import {
 } from "@agent-native/core/client/hooks";
 import { isEmbedMcpChatBridgeActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
-import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import type { Document } from "@shared/api";
 import { isCancelledError, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -38,7 +37,6 @@ import { documentBodyHydrationIsPending } from "./body-hydration";
 import { saveDocumentWithRebase } from "./document-save-rebase";
 import { authoredCandidateMatchesContent } from "./document-save-retry";
 import { DocumentEditorSkeleton } from "./DocumentEditorSkeleton";
-import { DocumentReconcileRecovery } from "./DocumentReconcileRecovery";
 import { LiveEditorSessionContext } from "./live-editor-session";
 import {
   clearPageDraftJournal,
@@ -62,23 +60,18 @@ function pageHoldsDraft(
 // A draft goes back onto the page as an edit of the page's body, so only while
 // the page still holds the body the draft was written on. The timestamp alone
 // cannot show that: a tab can stamp it from a copy that paired its body with
-// the timestamp of a body another writer saved. A title or metadata change moves
-// updatedAt without changing the body; when the draft already carries the
-// page's current title, the body hash (corroborated by the journal's monotonic
-// body revision) proves the body is unchanged.
+// the timestamp of a body another writer saved.
 function draftWrittenOnPage(
   draft: {
-    title: string;
     baseDocumentUpdatedAt: string | null;
     baseContentHash?: string | null;
   },
-  page: { title: string; updatedAt: string; contentHash?: string },
+  page: { updatedAt: string; contentHash?: string },
 ): boolean {
-  if (!draft.baseContentHash || draft.baseContentHash !== page.contentHash) {
-    return false;
-  }
   return (
-    draft.baseDocumentUpdatedAt === page.updatedAt || draft.title === page.title
+    draft.baseDocumentUpdatedAt === page.updatedAt &&
+    !!draft.baseContentHash &&
+    draft.baseContentHash === page.contentHash
   );
 }
 
@@ -171,7 +164,6 @@ export function PageDraftRecovery({
   const [verificationRevision, setVerificationRevision] = useState(0);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState(false);
-  const [reviewFailedKey, setReviewFailedKey] = useState<string | null>(null);
   const [journalState, setJournalState] = useState<
     "checking" | "promoting" | "waiting_sql" | "ready" | "failed"
   >("checking");
@@ -191,14 +183,6 @@ export function PageDraftRecovery({
     liveWriters && liveWriters.scopeKey === scopeKey ? liveWriters : null;
   const skippedWriterIds = scopeLiveWriters?.writerIds;
   const journalAttemptRef = useRef<string | null>(null);
-  // Only the original writer's journal can corroborate a matching SQL stamp.
-  // Earlier clients also stamped displaced drafts with the winning page.
-  const [verifiedDraft, setVerifiedDraft] = useState<{
-    key: string;
-    title: string;
-    content: string;
-    clear: () => void;
-  } | null>(null);
   const automaticRecoveryRef = useRef<string | null>(null);
   const automaticLegacyRecoveryRef = useRef<string | null>(null);
   const [liveEditorSessionId, setLiveEditorSessionId] = useState<string | null>(
@@ -218,12 +202,6 @@ export function PageDraftRecovery({
   const draftKey = draft?.editorSessionId
     ? `${draft.editorSessionId}:${draft.editGeneration}:${draft.version}`
     : null;
-  const proofKey = JSON.stringify([
-    scopeKey,
-    draftKey,
-    document.revision,
-    document.updatedAt,
-  ]);
   const draftLivenessKnown =
     draftKey === null || scopeLiveWriters?.draftKey === draftKey;
   // Journal entries this page leaves alone: those of editors known to be
@@ -422,11 +400,9 @@ export function PageDraftRecovery({
     const sameAsSqlDraft =
       draft?.title === journalSnapshot.title &&
       draft.content === journalSnapshot.content;
-    // Live pages continue to file their own drafts as before.
     if (
-      bodyWritesThroughLiveCopy &&
-      (sameAsCanonical ||
-        (sameAsSqlDraft && draft.baseDocumentUpdatedAt === document.updatedAt))
+      sameAsCanonical ||
+      (sameAsSqlDraft && draft.baseDocumentUpdatedAt === document.updatedAt)
     ) {
       try {
         clearPageDraftJournal(entry.scope, journalStorageSnapshot);
@@ -437,18 +413,7 @@ export function PageDraftRecovery({
       }
       return;
     }
-    const finishJournal = () => {
-      if (!clearPageDraftJournal(entry.scope, journalStorageSnapshot))
-        throw new Error("The journal changed during draft recovery.");
-      setJournalState("checking");
-      setJournalRevision((revision) => revision + 1);
-    };
-    if (
-      draft &&
-      !matchingSqlDraftHasLocalTitleConflict &&
-      (!sameAsSqlDraft ||
-        (!bodyWritesThroughLiveCopy && !matchingSqlDraft && !sameAsCanonical))
-    ) {
+    if (draft && !sameAsSqlDraft && !matchingSqlDraftHasLocalTitleConflict) {
       setJournalState("waiting_sql");
       return;
     }
@@ -456,70 +421,40 @@ export function PageDraftRecovery({
     if (journalAttemptRef.current === attempt) return;
     journalAttemptRef.current = attempt;
     setJournalState("promoting");
-    const promote = async (
-      disposition: "file" | "review" | "preserved" = "file",
-    ) => {
-      const alreadyPreserved = disposition === "preserved";
-      const review = disposition !== "file";
-      let retainedDraft =
+    const promote = async () => {
+      const retainedDraft =
         sameAsSqlDraft &&
         draft &&
         draft.title === journalSnapshot.title &&
-        (!alreadyPreserved || draft.deferredReason === "conflict") &&
         draft.content === journalSnapshot.content
           ? draft
-          : null;
-      if (!retainedDraft) {
-        const retained = await updateDraft.mutateAsync({
-          operation: "upsert",
-          documentId: document.id,
-          expectedVersion: draft?.version ?? null,
-          draft: {
-            title: journalSnapshot.title,
-            content: journalSnapshot.content,
-            baseDocumentUpdatedAt:
-              journalSnapshot.baseUpdatedAt ??
-              (journalSnapshot.baseTitle === document.title &&
-              journalSnapshot.baseContent === document.content
-                ? document.updatedAt
-                : null),
-            // Bound to be filed: only a choice in the chooser puts it
-            // back on the page.
-            baseContentHash: null,
-            loadedContentWasEmpty: journalSnapshot.baseContent === "",
-            deferredReason: "conflict",
-            ...(review
-              ? {
-                  editorSessionId: entry.scope.writerId,
-                  editGeneration: journalSnapshot.editGeneration,
-                }
-              : {}),
-          },
-        });
-        if (review && retained.status === "superseded") {
-          if (!clearPageDraftJournal(entry.scope, journalStorageSnapshot))
-            throw new Error("The journal changed during draft recovery.");
-          await queryClient.refetchQueries(documentQueryFilter(document.id));
-          await drafts.refetch();
-          setJournalState("checking");
-          setJournalRevision((revision) => revision + 1);
-          return;
-        }
-        retainedDraft = retained.draft;
-      }
+          : (
+              await updateDraft.mutateAsync({
+                operation: "upsert",
+                documentId: document.id,
+                expectedVersion: draft?.version ?? null,
+                draft: {
+                  title: journalSnapshot.title,
+                  content: journalSnapshot.content,
+                  baseDocumentUpdatedAt:
+                    journalSnapshot.baseUpdatedAt ??
+                    (journalSnapshot.baseTitle === document.title &&
+                    journalSnapshot.baseContent === document.content
+                      ? document.updatedAt
+                      : null),
+                  // Bound to be filed: only a choice in the chooser puts it
+                  // back on the page.
+                  baseContentHash: null,
+                  loadedContentWasEmpty: journalSnapshot.baseContent === "",
+                  deferredReason: "conflict",
+                },
+              })
+            ).draft;
       if (
         retainedDraft?.title !== journalSnapshot.title ||
         retainedDraft.content !== journalSnapshot.content
       )
         throw new Error("The journal was not retained for recovery.");
-      // A displacement already has its History checkpoint. Filing it again
-      // creates a second copy. Keep the exact draft for explicit comparison.
-      if (review) {
-        finishJournal();
-        if (alreadyPreserved)
-          toast.success(t("editor.previewDraftSavedToHistory"));
-        return;
-      }
       const preserved = await resolveDraft.mutateAsync({
         choice: "automatic",
         documentId: document.id,
@@ -565,17 +500,6 @@ export function PageDraftRecovery({
           },
           { method: "GET" },
         );
-        if (
-          !bodyWritesThroughLiveCopy &&
-          receipt.found &&
-          (receipt.preservationRequired ||
-            receipt.displacedPreserved ||
-            receipt.browserSaveAttempt?.result === "displaced-preserved")
-        ) {
-          if (sameAsCanonical) finishJournal();
-          else await promote("preserved");
-          return;
-        }
         if (receipt.found && receipt.preservationRequired) {
           if (!clearPageDraftJournal(entry.scope, journalStorageSnapshot))
             throw new Error("The journal changed during History preservation.");
@@ -597,54 +521,6 @@ export function PageDraftRecovery({
           setJournalState("checking");
           return;
         }
-      }
-      if (sameAsCanonical) {
-        finishJournal();
-        return;
-      }
-      if (!bodyWritesThroughLiveCopy && draft && sameAsSqlDraft) {
-        const sameTimestamp =
-          draft.baseDocumentUpdatedAt === document.updatedAt &&
-          journalSnapshot.baseUpdatedAt === document.updatedAt;
-        const sameBodyRevisionWithCurrentTitle =
-          draft.title === document.title &&
-          !!journalSnapshot.baseRevision &&
-          journalSnapshot.baseRevision === document.revision;
-        if (
-          matchingSqlDraft &&
-          draftWrittenOnPage(draft, document) &&
-          !draft.deferredReason &&
-          journalSnapshot.baseContent === document.content &&
-          (sameTimestamp || sameBodyRevisionWithCurrentTitle) &&
-          (!journalSnapshot.baseRevision ||
-            journalSnapshot.baseRevision === document.revision) &&
-          (journalSnapshot.authoredBaseContent === undefined ||
-            journalSnapshot.authoredBaseContent === document.content) &&
-          (!journalSnapshot.authoredBaseRevision ||
-            journalSnapshot.authoredBaseRevision === document.revision)
-        ) {
-          // Keep the proof through an interrupted restore. A draft acknowledgement
-          // alone is not a page save.
-          setVerifiedDraft({
-            key: proofKey,
-            title: draft.title,
-            content: draft.content,
-            clear: finishJournal,
-          });
-          setJournalState("waiting_sql");
-        } else finishJournal();
-        return;
-      }
-      if (
-        !bodyWritesThroughLiveCopy &&
-        !draft &&
-        attemptIds.length &&
-        (journalSnapshot.baseContent !== document.content ||
-          (journalSnapshot.baseRevision &&
-            journalSnapshot.baseRevision !== document.revision))
-      ) {
-        await promote("review");
-        return;
       }
       const baseUpdatedAt =
         journalSnapshot.baseUpdatedAt ??
@@ -753,11 +629,12 @@ export function PageDraftRecovery({
         setJournalState("checking");
         return;
       }
-      if (
-        outcome.status === "preservation" ||
-        outcome.status === "displaced-preserved"
-      ) {
-        await promote("preserved");
+      if (outcome.status === "preservation") {
+        if (!clearPageDraftJournal(entry.scope, journalStorageSnapshot))
+          throw new Error("The journal changed during History preservation.");
+        toast.success(t("editor.previewDraftSavedToHistory"));
+        await queryClient.refetchQueries(documentQueryFilter(document.id));
+        setJournalState("checking");
         return;
       }
       const intentOutcome =
@@ -795,7 +672,6 @@ export function PageDraftRecovery({
     journalRevision,
     journalSkippedWriterIds,
     journalState,
-    proofKey,
     scopeKey,
     scopeLiveWriters,
     session?.email,
@@ -811,9 +687,8 @@ export function PageDraftRecovery({
       setReleasedScopeKey(scopeKey);
   }, [decisionsReady, drafts.data, journalState, scopeKey]);
 
-  async function restoreVerifiedDraft() {
-    if (!draft || busy || !verifiedDraft || verifiedDraft.key !== proofKey)
-      return;
+  async function settleDraft(restore: boolean) {
+    if (!draft || busy) return;
     setBusy(true);
     setFailure(false);
     try {
@@ -822,7 +697,7 @@ export function PageDraftRecovery({
       );
       const draftDiffers =
         draft.title !== document.title || draft.content !== document.content;
-      if (identifiedDraft || draftDiffers) {
+      if (restore && (identifiedDraft || draftDiffers)) {
         if (draftDiffers && !draft.baseDocumentUpdatedAt) {
           throw new Error("The draft has no original document version.");
         }
@@ -872,11 +747,7 @@ export function PageDraftRecovery({
           isDocumentUpdateConflict(saved) ||
           isDocumentUpdatePreservationRequired(saved)
         ) {
-          // The draft is durable, but the page moved while we were saving.
-          // A preservation receipt already points at its History copy.
-          verifiedDraft.clear();
-          setVerifiedDraft(null);
-          await queryClient.refetchQueries(documentQueryFilter(document.id));
+          await fileDraft(draft, saved.document);
           return;
         }
         if (saved.content !== draft.content || saved.title !== draft.title) {
@@ -885,17 +756,12 @@ export function PageDraftRecovery({
         if (identifiedDraft) {
           await queryClient.refetchQueries(documentQueryFilter(document.id));
           await drafts.refetch();
-          verifiedDraft.clear();
-          setVerifiedDraft(null);
           return;
         }
       }
       await discardDraft(draft);
     } catch {
-      // The reply may have been lost. Keep both copies and re-read the page.
-      setVerifiedDraft(null);
-      await queryClient.refetchQueries(documentQueryFilter(document.id));
-      await drafts.refetch();
+      await fileDraft(draft, null);
     } finally {
       setBusy(false);
     }
@@ -1023,19 +889,8 @@ export function PageDraftRecovery({
   const hasEditIdentity = Boolean(
     draft?.editorSessionId && draft.editGeneration !== null,
   );
-  const needsReview = !!(
-    draft &&
-    !bodyWritesThroughLiveCopy &&
-    !pageHoldsDraft(draft, document) &&
-    (draft.deferredReason === "conflict" ||
-      !draftWrittenOnPage(draft, document) ||
-      verifiedDraft?.key !== proofKey ||
-      draft.content !== verifiedDraft.content ||
-      draft.title !== verifiedDraft.title)
-  );
   useEffect(() => {
     if (
-      needsReview ||
       !draft ||
       hasEditIdentity ||
       busy ||
@@ -1057,12 +912,9 @@ export function PageDraftRecovery({
     failure,
     hasEditIdentity,
     journalState,
-    needsReview,
   ]);
-
   useEffect(() => {
     if (
-      needsReview ||
       !draft ||
       !hasEditIdentity ||
       !draftLivenessKnown ||
@@ -1084,7 +936,7 @@ export function PageDraftRecovery({
     }
     if (!bodyWritesThroughLiveCopy && draftWrittenOnPage(draft, document)) {
       automaticRecoveryRef.current = attempt;
-      void restoreVerifiedDraft();
+      void settleDraft(true);
       return;
     }
     if (session?.email) {
@@ -1121,7 +973,6 @@ export function PageDraftRecovery({
     hasEditIdentity,
     journalSkippedWriterIds,
     journalState,
-    needsReview,
     session?.email,
     session?.orgId,
   ]);
@@ -1187,84 +1038,8 @@ export function PageDraftRecovery({
       )
     );
   if (!draft || draftOpenElsewhere) return withNotice(null);
-  // A live page still files legacy drafts automatically.
-  if (!hasEditIdentity && !failure && !needsReview) return withNotice(null);
-  if (needsReview && !failure && decisionsReady && draftLivenessKnown) {
-    async function choose(
-      choice: "keep_mine" | "use_saved" | "save_separately",
-    ) {
-      if (!draft || busy) return false;
-      setBusy(true);
-      setReviewFailedKey(null);
-      try {
-        let expectedDocumentUpdatedAt = document.updatedAt;
-        let result = await resolveDraft.mutateAsync({
-          choice,
-          documentId: document.id,
-          expectedDraftVersion: draft.version,
-          expectedDraftTitle: draft.title,
-          expectedDraftContent: draft.content,
-          expectedDocumentUpdatedAt,
-        });
-        for (
-          let attempt = 1;
-          choice !== "keep_mine" &&
-          attempt < 3 &&
-          result.status === "document_conflict";
-          attempt++
-        ) {
-          if (!result.document) break;
-          if (pageHoldsDraft(draft, result.document)) {
-            await discardDraft(draft, true);
-            return true;
-          }
-          if (result.document.updatedAt === expectedDocumentUpdatedAt) break;
-          expectedDocumentUpdatedAt = result.document.updatedAt;
-          result = await resolveDraft.mutateAsync({
-            choice,
-            documentId: document.id,
-            expectedDraftVersion: draft.version,
-            expectedDraftTitle: draft.title,
-            expectedDraftContent: draft.content,
-            expectedDocumentUpdatedAt,
-          });
-        }
-        await queryClient.refetchQueries(documentQueryFilter(document.id));
-        await drafts.refetch();
-        if (result.status !== "resolved") return false;
-        showDraftFiled(result.choice, result.urlPath);
-        return true;
-      } catch {
-        setReviewFailedKey(proofKey);
-        toast.error(t("editor.reconcileSaveFailed"));
-        return false;
-      } finally {
-        setBusy(false);
-      }
-    }
-    return withNotice(
-      <DocumentReconcileRecovery
-        key={proofKey}
-        state={{
-          reason: reviewFailedKey === proofKey ? "save-failed" : "conflict",
-          localDraft: draft.content,
-          localTitle: draft.title,
-          saving: busy,
-        }}
-        server={document}
-        canEdit={!!document.canEdit}
-        onKeepMine={() => choose("keep_mine")}
-        onUseSaved={() => choose("use_saved")}
-        onSaveSeparately={() => choose("save_separately")}
-        onCopy={async () => {
-          if (await writeClipboardText(draft.content))
-            toast.success(t("editor.unsavedTextCopied"));
-          else toast.error(t("editor.toolbar.clipboardAccessUnavailable"));
-        }}
-        onClose={() => {}}
-      />,
-    );
-  }
+  // Legacy drafts are preserved automatically; that path toasts once.
+  if (!hasEditIdentity && !failure) return withNotice(null);
   if (!failure)
     return (
       loading ?? (

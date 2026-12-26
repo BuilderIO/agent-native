@@ -87,7 +87,6 @@ const borderless = new Set([
   "/store-preview/guides/typora/plan-typora.webp",
   "/store-preview/guides/typora/table-marktext.webp",
   "/store-preview/guides/typora/table-typora.webp",
-  "/store-preview/samples/compositor-portrait.webp",
   "/store-preview/samples/riviera-photoshop.webp",
 ]);
 

@@ -9,19 +9,19 @@ export const t3: AppGuide = {
   description:
     "T3 Code is a free, open-source inbox for your coding agents on Mac, Windows and Linux, with phone apps for iPhone and Android. It has no hosted version, so agents stop when your computer does.",
   intro:
-    "Conductor gives each coding task its own copy of your project. T3 Code can do that too, and you can follow the work from a Windows or Linux computer or an Android phone. What would you give up by switching?",
+    "T3 Code brings the coding agents that need your attention to the top of one inbox, even when you’re checking in from your phone.",
   verdict: {
     intro:
-      "T3 Code works like an inbox for your coding agents. By default, a conversation moves out of the way while its agent is busy, then comes back to the top when it’s done or needs an answer. **You can run your agents on Windows or Linux and check in from an Android phone.** They stop when your computer does. To keep jobs running with your laptop closed, you’d need Conductor’s paid Cloud plan.",
+      "**T3 Code is a good fit if you juggle several coding jobs and want to know which one needs an answer.** A busy conversation drops out of the way and comes back when the agent finishes or has a question. If you’re moving from Conductor, check where each agent will edit files. T3 Code starts in your existing project unless you choose a separate copy.",
     good: [
       "**You can change agents in the middle of a job.** T3 Code’s docs say you can start with Claude Code and hand the conversation to Codex. Long chats get shortened and attachments stay behind, so send any files the next agent needs.",
       "**You can answer an agent from your phone.** There are versions for Mac, Windows and Linux, and apps for iPhone and Android. From your phone you can start a task, read the changes and approve an agent’s next step. Conductor needs a Mac, and its phone app is for iPhone only.",
-      "**It’s free, and its code is open.** You pay only for the agents you connect. T3 Connect, which reaches your computers from other devices, is free for up to three of them. For more, pay for T3 Chat or set up the connection yourself.",
+      "**The desktop app is free and open source.** Agent subscriptions are separate. T3 Connect lets you reach up to three computers for free. For more, pay for T3 Chat or set up the connection yourself.",
     ],
     bad: [
       "**Your agents stop when your computer does.** T3 Code has no hosted version, so working overnight means leaving a machine on. Conductor Cloud keeps going after you close your laptop, though it needs a paid plan.",
       "**It’s still a beta.** One person gave up after a short trial because it was “too buggy”. Another, who moved from Conductor, still opens a separate editor “just to jump to definitions”.",
-      "**It starts with few safeguards.** A new conversation works on the copy of the project you already have, and can change files without asking. Choose New worktree for a separate copy, and Supervised if you want T3 Code to ask first.",
+      "**Two agents can edit the same files by default.** Choose New worktree to give a job its own copy of the project. Choose Supervised if you want the agent to ask before it makes changes.",
     ],
   },
   edition:
@@ -256,12 +256,12 @@ export const t3: AppGuide = {
           app: "Unfinished Conductor chats",
           cells: [
             { status: "unknown", text: "Not checked" },
-            "Whether T3 Code finds conversations from Conductor is unchecked.",
+            "We couldn’t confirm whether T3 Code can find a conversation you started in Conductor.",
           ],
         },
       ],
     },
-    body: "**Keep Conductor handy for unfinished chats.** The import skips attachments, so send the next agent any files it needs.",
+    body: "**Finish important conversations in Conductor before you switch.** If you import a Claude Code or Codex chat from your computer, send the agent any attachments again.",
     evidence: {
       label: "What T3 Code can import",
       href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/welcome-page.md",
@@ -273,7 +273,7 @@ export const t3: AppGuide = {
     "**T3 Code shipped an update every full month from April through November 2026.** It first came out in March. Conductor shipped updates in all twelve months checked.",
   method: [
     [
-      "Conductor’s Overall grade fell from A to B because we now give half credit for cloud jobs, which require at least a Pro plan.",
+      "Conductor gets half credit for cloud jobs, which require at least a Pro plan.",
     ],
     [
       "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them. For this review we opened T3 Code only for the picture of its message box. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here. We didn’t use a Conductor account.",
@@ -298,7 +298,7 @@ export const t3: AppGuide = {
   questions: [
     [
       "Can I use my Claude or ChatGPT plan with T3 Code?",
-      "**Yes.** T3 Code runs the Claude Code or Codex on your computer and uses its sign-in. If you don’t have either yet, its welcome page can install them.",
+      "**Yes.** T3 Code uses your existing Claude Code or Codex sign-in. If you need to install either tool, you can do that from the welcome page.",
       "How to install T3 Code",
       "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/install.md",
     ],

@@ -834,11 +834,6 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [888, 555],
   ],
   lapce: [[2176, 1482]],
-  lightcraft: [
-    [3200, 2000],
-    [3200, 2000],
-    [3200, 2000],
-  ],
   loopcraft: [
     [1920, 1080],
     [1920, 1080],
@@ -999,9 +994,9 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
       height: 816,
     },
     {
-      src: "/store-preview/samples/compositor-portrait.webp",
-      width: 2000,
-      height: 1191,
+      src: "/store-preview/samples/lake-compositor.webp",
+      width: 1300,
+      height: 816,
     },
   ],
   deckcraft: [
@@ -1026,6 +1021,18 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
       src: "/store-preview/guides/warp/ghostty-search.webp",
       width: 2236,
       height: 1584,
+    },
+  ],
+  lightcraft: [
+    {
+      src: "/store-preview/apps/lightcraft-nofilmstrip.webp",
+      width: 3200,
+      height: 1610,
+    },
+    {
+      src: "/store-preview/apps/lightcraft-3-nofilmstrip.webp",
+      width: 3200,
+      height: 1610,
     },
   ],
   notecraft: [
@@ -1207,22 +1214,21 @@ export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
 
+// Keep the package pinned for existing installs, but stop offering it on the site and in Desktop.
+export const withdrawnMods = new Set(["photocraft-smooth-brush"]);
+
 // Listed here before a Desktop or an-mod release includes them. An app ID also holds
 // its mods. Remove an ID to bring Get back.
 const unreleased = new Set([
+  ...withdrawnMods,
   "excalidraw-run-diagram",
   "figcraft-explode-layers",
   "notecraft-find-broken-links",
   "notecraft-show-backlinks",
-  "zed-test-screenshot",
 ]);
 // Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
 // stay. Remove an ID once a Desktop release installs the fixed version.
-const paused = new Map([
-  ["lightcraft", "store.getPaused"],
-  ["opendaw", "store.getPausedSaving"],
-  ["svgedit", "store.getPausedSaving"],
-]);
+const paused = new Map([["lightcraft", "store.getPaused"]]);
 export const isPaused = (id: string) => paused.has(id);
 export const pauseReason = (id: string) => paused.get(id);
 export const englishTextExplainsPause = (id: string) =>

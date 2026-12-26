@@ -1,0 +1,176 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { test } from "node:test";
+import { runInNewContext } from "node:vm";
+
+function editor(t) {
+  const cwd = mkdtempSync(join(tmpdir(), "photo-fill-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const file = "apps/photocraft-web/agent-native.js";
+  for (const patch of ["001-native.patch", "002-ai-fill.patch"]) {
+    execFileSync(
+      "git",
+      [
+        "apply",
+        "--no-index",
+        "--include=" + file,
+        resolve("../../mods/photocraft", patch),
+      ],
+      { cwd },
+    );
+  }
+  const parent = {};
+  const messages = [];
+  const port = Object.assign(new EventTarget(), {
+    postMessage: (data) => messages.push(data),
+  });
+  const window = {
+    addEventListener(type, callback) {
+      if (type === "message") window.receive = callback;
+    },
+    dispatchEvent() {},
+  };
+  const timers = new Set();
+  runInNewContext(readFileSync(join(cwd, file), "utf8"), {
+    window,
+    parent,
+    location: { protocol: "https:" },
+    document: { visibilityState: "visible" },
+    crypto: { randomUUID },
+    ArrayBuffer,
+    Event,
+    setTimeout(fn, delay) {
+      fn.delay = delay;
+      timers.add(fn);
+      return fn;
+    },
+    clearTimeout(fn) {
+      timers.delete(fn);
+    },
+  });
+  window.receive({
+    source: parent,
+    origin: "https://app",
+    data: { channel: "agent-native:editor" },
+    ports: [port],
+  });
+  const receive = (data) => port.onmessage({ data });
+  return {
+    api: window.agentNative,
+    close: () => port.dispatchEvent(new Event("close")),
+    status: (enabled, ready) =>
+      receive({ type: "imageEditStatus", enabled, ready, provider: "chatgpt" }),
+    fill: () =>
+      window.agentNative.startFill(Uint8Array.of(1), Uint8Array.of(2), ""),
+    edits: () => messages.filter((m) => m.action === "edit"),
+    reply: (id, data) => receive({ type: "imageEditResult", id, ...data }),
+    expire: (ms = 245000) => {
+      for (const fn of [...timers]) if (fn.delay <= ms) fn();
+    },
+    messages,
+  };
+}
+
+const settle = () => new Promise((resolve) => setImmediate(resolve));
+
+test("AI Fill enabled with access routes the selection directly to the granted provider", (t) => {
+  const e = editor(t);
+  e.status(true, true);
+  assert.equal(e.api.fillProvider(), "chatgpt");
+  e.fill();
+  assert.equal(e.edits().length, 1);
+  assert.equal(e.edits()[0].provider, "chatgpt");
+  assert.ok(!e.messages.some((m) => m.action === "configure"));
+});
+
+test("disabled or ungranted AI Fill keeps the local route and sends no pixels", async (t) => {
+  const e = editor(t);
+  for (const [enabled, ready] of [
+    [false, true],
+    [true, false],
+  ]) {
+    e.status(enabled, ready);
+    assert.equal(e.api.fillProvider(), enabled ? "local" : "");
+    e.fill();
+    await settle();
+    assert.equal(e.edits().length, 0);
+  }
+});
+
+test("both deadlines leave the image untouched and allow retry, ignoring late replies", async (t) => {
+  const e = editor(t);
+  e.status(true, true);
+  for (const deadline of ["guest", "host"]) {
+    e.fill();
+    const { id } = e.edits().at(-1);
+    if (deadline === "guest") e.expire();
+    else e.reply(id, { error: "timeout" });
+    await settle();
+    assert.equal(e.api.fillResult(), "timeout");
+    assert.equal(e.api.takeFill(), undefined);
+    e.fill();
+    const retry = e.edits().at(-1);
+    assert.notEqual(retry.id, id);
+    e.reply(id, { imagePng: Uint8Array.of(7).buffer });
+    e.reply(retry.id, { imagePng: Uint8Array.of(9).buffer });
+    await settle();
+    assert.equal(e.api.fillResult(), "done");
+    assert.deepEqual([...e.api.takeFill()], [9]);
+  }
+});
+
+test("cancel clears the edit without a timeout and setup has no edit deadline", async (t) => {
+  const e = editor(t);
+  e.status(true, true);
+  e.fill();
+  e.api.cancelFill();
+  assert.equal(e.messages.at(-1).action, "cancel");
+  e.expire();
+  await settle();
+  assert.equal(e.api.fillResult(), "");
+  const setup = e.api.imageEdit.configure();
+  const { id } = e.messages.at(-1);
+  e.expire();
+  assert.equal(e.messages.at(-1).action, "configure");
+  e.reply(id, { ok: true });
+  assert.equal(await setup, true);
+});
+
+test("status alone settles setup and a missing answer allows retry", async (t) => {
+  const e = editor(t);
+  e.status(true, false);
+  const declined = e.api.imageEdit.configure();
+  e.status(true, false);
+  assert.equal(await declined, false);
+  e.api.setupFill();
+  e.expire(300000);
+  await settle();
+  assert.equal(e.api.fillResult(), "setup_timeout");
+  e.api.takeFill();
+  const connected = e.api.imageEdit.configure();
+  const { id } = e.messages.at(-1);
+  e.status(true, true);
+  assert.equal(await connected, true);
+  e.fill();
+  e.reply(id, { ok: true });
+  assert.equal(e.edits().length, 1);
+  e.reply(e.edits()[0].id, { imagePng: Uint8Array.of(9).buffer });
+  await settle();
+  assert.equal(e.api.fillResult(), "done");
+});
+
+test("disconnect settles both an active fill and a cutout request", async (t) => {
+  const e = editor(t);
+  e.status(true, true);
+  e.fill();
+  const pending = e.api.cutout.status();
+  e.close();
+  assert.equal((await pending).error, "unavailable");
+  await settle();
+  assert.equal(e.api.fillResult(), "not_connected");
+  assert.equal(e.api.takeFill(), undefined);
+});

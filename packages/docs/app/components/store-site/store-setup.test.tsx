@@ -54,12 +54,6 @@ afterEach(() => {
 it.each([
   ["app", "lightcraft", "a crash with RAW photos"],
   ["mod", "lightcraft-focus-peaking", "a crash with RAW photos"],
-  ["app", "opendaw", "saving in the Mac app"],
-  ["mod", "opendaw-select-alternates", "saving in the Mac app"],
-  ["mod", "opendaw-strip-silence", "saving in the Mac app"],
-  ["app", "svgedit", "saving in the Mac app"],
-  ["mod", "svgedit-merge-shades", "saving in the Mac app"],
-  ["mod", "svgedit-select-matching-paint", "saving in the Mac app"],
 ] as const)("says why Get is paused on the %s page of %s", (type, id, fix) => {
   show("Macintosh; Intel Mac OS X", id, type);
   expect(screen.getByText(`Get is paused while we fix ${fix}.`)).toBeTruthy();
@@ -438,22 +432,19 @@ it("gives every released mod the way into Desktop that fits it", () => {
         .filter((mod) => mod.app === "vscode" && isReleasedMod(mod))
         .map((mod) => mod.id),
       "ghostty-tag-agent",
+      "zed-test-screenshot",
     ].sort(),
   );
-  // oracle-change: Both PhotoCraft guides open their own Desktop mod page.
-  expect(kinds.mod).toEqual(
-    expect.arrayContaining([
-      "photocraft-keep-the-warp",
-      "photocraft-smooth-brush",
-    ]),
-  );
+  // oracle-change: Smooth brush is withdrawn until its stroke endpoints match stock.
+  expect(kinds.mod).toContain("photocraft-keep-the-warp");
+  expect(kinds.mod).not.toContain("photocraft-smooth-brush");
   expect(
     Object.fromEntries(
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    // oracle-change: Keep the warp adds one direct mod link alongside Smooth brush.
-    mod: 156,
+    // oracle-change: Smooth brush no longer has a Get link.
+    mod: 159,
     app: 27,
     search: 6,
     terminal: terminal.length,

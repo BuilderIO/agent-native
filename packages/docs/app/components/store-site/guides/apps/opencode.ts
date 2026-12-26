@@ -7,16 +7,16 @@ export const opencode: AppGuide = {
   path: "/apps/reviews/opencode/",
   title: "OpenCode review 2027: Can it replace Claude Code?",
   description:
-    "OpenCode runs hosted or local models inside a free coding agent for terminal and desktop, trading Anthropic’s hosted cloud schedules for provider choice.",
+    "OpenCode lets you switch between local and hosted AI models in the terminal or desktop app. Check which project instructions it reads before you leave Claude Code.",
   intro:
-    "OpenCode lets you swap hosted and local model providers in one coding tool while reusing parts of an existing Claude Code setup.",
+    "OpenCode lets you use a local model for one coding job and a hosted model for the next, all in the same project.",
   verdict: {
     intro:
-      "You can try OpenCode on the same project you use in Claude Code. **You can switch model providers without switching tools**, but you’ll need to check which instructions and permissions carry over.",
+      "**Model choice is the best reason to switch to OpenCode.** Before you give it a job, check your project instructions. If a folder has both CLAUDE.md and AGENTS.md, Claude Code gives CLAUDE.md priority. OpenCode gives AGENTS.md priority.",
     good: [
       "**You can assign different models to different jobs.** Each helper can run its own model, whereas Claude Code centers on Claude models unless routed through a gateway.",
       "**You can start without paying.** Free models are included, and you can also connect an existing ChatGPT Plus or Pro plan.",
-      "**You can run a model locally.** Developers use OpenCode with Ollama, though one noted a local model stalled mid-task, so verify local runs on a reviewable change first.",
+      "**You can run a model on your computer.** Developers describe using OpenCode with Ollama. One said a local model stalled halfway through a job, so try a small change first.",
     ],
     bad: [
       "**Permission rules work differently.** In OpenCode, the last matching rule wins, so set separate rules for file edits and shell commands if you want to approve both.",
@@ -63,7 +63,7 @@ export const opencode: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, and it’s the best reason to switch. One developer changes models to fit the task or when a plan runs low. **Check which model is selected before you send any code.**",
+            "**You can switch models when you hit a plan limit.** One developer does that to keep working, or picks a model to suit the job. Check which one is selected before you send any code.",
           ],
         },
         {
@@ -129,7 +129,7 @@ export const opencode: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. OpenCode’s desktop app lists jobs down the side or gives each one a tab. Claude Code’s terminal view groups them by which ones need an answer. **Give each job its own copy of the project** so two jobs don’t change the same file.",
+            "**Yes, but Claude Code can do it too, so it isn’t a reason to switch.** OpenCode’s desktop app lists jobs down the side or gives each one a tab. Claude Code’s terminal view groups them by which ones need an answer, which helps when several finish at once.",
           ],
         },
         {
@@ -157,7 +157,7 @@ export const opencode: AppGuide = {
         },
         {
           text: [
-            "**Check where each job will edit files.** Both desktop apps support isolated project copies, and Claude Code’s terminal view typically creates a separate copy for new background jobs in a Git repository.",
+            "**Give each job its own copy of the project** so two of them don’t change the same file. Both desktop apps support that, and Claude Code’s terminal view typically makes the copy for you when a new background job starts in a Git repository.",
           ],
         },
       ],
@@ -268,7 +268,7 @@ export const opencode: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Your project files stay where they are, but not all of your Claude Code setup carries over.",
+        "OpenCode normally reads CLAUDE.md when there’s no AGENTS.md in the same folder. If you sign in through Claude Agent mode, it skips CLAUDE.md altogether.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -309,7 +309,7 @@ export const opencode: AppGuide = {
       "We checked features against both makers’ documentation and OpenCode’s public code. The grades don’t measure which app writes better code.",
     ],
     [
-      "We timed three scripted jobs in the terminal with no AI model running. The speed grade leaves out the waits we added to each reply and doesn’t count toward Overall.",
+      "We timed three scripted jobs in the terminal with no AI model running. The speed grade leaves out the waits we added to each reply.",
     ],
     [
       "Development counts the months with a dated public release over the last 12 full months (December 2025 through November 2026).",

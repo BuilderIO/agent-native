@@ -21,7 +21,7 @@ import { AdditionalFeatures } from "./store-additional-features";
 import { BesideTable } from "./store-beside-table";
 import { DataDate } from "./store-data-date";
 import { ExpandRows } from "./store-expand-rows";
-import { Grade } from "./store-grade";
+import { GradedHeading } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
   assembleFeatureRows,
@@ -157,15 +157,9 @@ export function FeatureReport({
       id="matrix"
       className="min-w-0 max-w-full scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2
-          id="matrix-heading"
-          className="m-0 text-2xl font-medium tracking-tight"
-        >
-          {english ? reportCopy.heading : t("features.heading")}
-        </h2>
-        <Grade value={score ?? null} />
-      </div>
+      <GradedHeading id="matrix-heading" value={score}>
+        {english ? reportCopy.heading : t("features.heading")}
+      </GradedHeading>
       <div className="mt-4">
         <BesideTable lead={introduction}>
           <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pb-3">
@@ -196,7 +190,7 @@ export function FeatureReport({
               {english
                 ? all
                   ? "Show summary"
-                  : "See the full report"
+                  : "See all features"
                 : t(all ? "features.showSummary" : "features.seeFullReport")}
             </button>
           </div>
@@ -461,7 +455,8 @@ export function FeatureReport({
             {english && combined && (
               <p id="additional-features" className="mt-0 mb-2 scroll-mt-36">
                 {article.counts[report.rows.length] ?? report.rows.length}{" "}
-                {article.core} {combined.rows.length} {article.extra}
+                {article.core} {combined.rows.length}{" "}
+                {article.extra[combined.rows.length === 1 ? 0 : 1]}
               </p>
             )}
             <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -511,8 +506,8 @@ export function FeatureReport({
 const article = {
   counts: { 9: "Nine" } as Record<number, string>,
   core: "core features count toward the grade. The other",
-  extra: "are extras worth knowing before you switch.",
-  method: "How we verify features",
+  extra: ["doesn’t affect it.", "don’t affect it."] as const,
+  method: "How we check feature support",
   scroll: "Swipe across the table to see all the apps.",
-  diagramTests: "Diagram library tests",
+  diagramTests: "Diagram library results",
 };

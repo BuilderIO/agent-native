@@ -1,4 +1,5 @@
 import type { OriginalGuide } from "../types";
+import { wordPerformance } from "../word-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const word: OriginalGuide = {
@@ -32,6 +33,7 @@ export const word: OriginalGuide = {
     "Microsoft 365 Personal includes desktop Word and costs $9.99 a month or $99.99 a year for one person in the US. Word for the web is free with a Microsoft account.",
   choices: [],
   guideLink: "Compare free Microsoft Word alternatives",
+  performance: wordPerformance,
   studies: [
     {
       kind: "images",

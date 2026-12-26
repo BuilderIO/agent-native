@@ -104,11 +104,6 @@ export const gradeReasons: Partial<
           "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
         status: "Not compared",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for EffectCraft.",
-        status: "Too few reports",
-      },
     },
     HyperFrames: {
       Compatibility: {
@@ -127,8 +122,8 @@ export const gradeReasons: Partial<
     Amplitude: {
       Compatibility: {
         sentence:
-          "These tools read activity from a website or app, so there’s no project file to move between them.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past events, charts and settings move between these tools.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -144,8 +139,8 @@ export const gradeReasons: Partial<
     PostHog: {
       Compatibility: {
         sentence:
-          "These tools read activity from a website or app, so there’s no project file to move between them.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past events, charts and settings move between these tools.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -156,8 +151,8 @@ export const gradeReasons: Partial<
     Umami: {
       Compatibility: {
         sentence:
-          "These tools read activity from a website or app, so there’s no project file to move between them.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past events, charts and settings move between these tools.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -217,19 +212,14 @@ export const gradeReasons: Partial<
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We couldn’t verify the 40 firsthand opinions about Memos needed for a user feedback grade.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/arc": {
     Arc: {
       Compatibility: {
         sentence:
-          "These browsers open websites directly, so there’s no browser project file to exchange.",
-        status: "Doesn't apply",
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -255,23 +245,22 @@ export const gradeReasons: Partial<
     Brave: {
       Compatibility: {
         sentence:
-          "These browsers open websites directly, so there’s no browser project file to exchange.",
-        status: "Doesn't apply",
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
       },
     },
     Zen: {
       Compatibility: {
         sentence:
-          "These browsers open websites directly, so there’s no browser project file to exchange.",
-        status: "Doesn't apply",
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
       },
     },
   },
   "alternatives/audition": {
     "Adobe Audition": {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed Audition yet.",
         status: "Not tested",
       },
       Development: {
@@ -280,60 +269,23 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
     },
-    SoundCraft: {
-      Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the SoundCraft audio editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
-    },
-    Audacity: {
-      Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/autocad": {
-    CADCraft: {
-      Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
-        status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CADCraft.",
-        status: "Too few reports",
-      },
-    },
     LibreCAD: {
       Performance: {
         sentence:
-          "We left LibreCAD out of the planned AutoCAD speed test, because its Mac app isn’t signed by its maker.",
+          "We left LibreCAD out of the AutoCAD speed test, because its Mac app isn’t signed by its maker.",
         status: "Not tested",
       },
     },
     "QCAD Community": {
       Performance: {
         sentence:
-          "We left QCAD out of the planned AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
+          "We left QCAD out of the AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },
-    AutoCAD: {
-      Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
-        status: "Not tested",
-      },
-    },
+    AutoCAD: {},
   },
   "alternatives/capcut": {
     CapCut: {
@@ -386,18 +338,14 @@ export const gradeReasons: Partial<
           "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
         status: "Not tested",
       },
-      Performance: {
-        sentence: "We didn’t time Kdenlive in the CapCut and Shotcut test.",
-        status: "Not tested",
-      },
     },
   },
   "alternatives/chatgpt": {
     ChatGPT: {
       Compatibility: {
         sentence:
-          "These chat tools work with conversations, so there’s no shared project file to edit and send back.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past chats, instructions and settings move between these apps.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -408,8 +356,8 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "These chat tools work with conversations, so there’s no shared project file to edit and send back.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past chats, instructions and settings move between these apps.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -420,8 +368,8 @@ export const gradeReasons: Partial<
     Jan: {
       Compatibility: {
         sentence:
-          "These chat tools work with conversations, so there’s no shared project file to edit and send back.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past chats, instructions and settings move between these apps.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -439,22 +387,22 @@ export const gradeReasons: Partial<
     "Claude Code": {
       Compatibility: {
         sentence:
-          "All three tools work directly on your code, so you can switch without converting a project file.",
-        status: "Doesn't apply",
+          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
       },
     },
     OpenCode: {
       Compatibility: {
         sentence:
-          "All three tools work directly on your code, so you can switch without converting a project file.",
-        status: "Doesn't apply",
+          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
       },
     },
     "Codex CLI": {
       Compatibility: {
         sentence:
-          "All three tools work directly on your code, so you can switch without converting a project file.",
-        status: "Doesn't apply",
+          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -467,8 +415,8 @@ export const gradeReasons: Partial<
     Conductor: {
       Compatibility: {
         sentence:
-          "All three tools work directly on your code, so you can switch without converting a project file.",
-        status: "Doesn't apply",
+          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -479,8 +427,8 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Compatibility: {
         sentence:
-          "All three tools work directly on your code, so you can switch without converting a project file.",
-        status: "Doesn't apply",
+          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -491,8 +439,8 @@ export const gradeReasons: Partial<
     Emdash: {
       Compatibility: {
         sentence:
-          "All three tools work directly on your code, so you can switch without converting a project file.",
-        status: "Doesn't apply",
+          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -510,8 +458,8 @@ export const gradeReasons: Partial<
     Cursor: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files, so there’s no editor project to convert.",
-        status: "Doesn't apply",
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -537,15 +485,15 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "These editors work directly on your source files, so there’s no editor project to convert.",
-        status: "Doesn't apply",
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
       },
     },
     Zed: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files, so there’s no editor project to convert.",
-        status: "Doesn't apply",
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
       },
     },
   },
@@ -553,22 +501,22 @@ export const gradeReasons: Partial<
     DBeaver: {
       Compatibility: {
         sentence:
-          "All three apps connect to your database, so you can switch without moving it into another file format.",
-        status: "Doesn't apply",
+          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
+        status: "Not tested",
       },
     },
     DataGrip: {
       Compatibility: {
         sentence:
-          "All three apps connect to your database, so you can switch without moving it into another file format.",
-        status: "Doesn't apply",
+          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
+        status: "Not tested",
       },
     },
     DbGate: {
       Compatibility: {
         sentence:
-          "All three apps connect to your database, so you can switch without moving it into another file format.",
-        status: "Doesn't apply",
+          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -627,8 +575,8 @@ export const gradeReasons: Partial<
     Dropbox: {
       Compatibility: {
         sentence:
-          "All three sync your existing files, so switching doesn’t require converting them.",
-        status: "Doesn't apply",
+          "All three sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -644,8 +592,8 @@ export const gradeReasons: Partial<
     Syncthing: {
       Compatibility: {
         sentence:
-          "All three sync your existing files, so switching doesn’t require converting them.",
-        status: "Doesn't apply",
+          "All three sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -656,8 +604,8 @@ export const gradeReasons: Partial<
     Nextcloud: {
       Compatibility: {
         sentence:
-          "All three sync your existing files, so switching doesn’t require converting them.",
-        status: "Doesn't apply",
+          "All three sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -732,11 +680,6 @@ export const gradeReasons: Partial<
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FigCraft.",
-        status: "Too few reports",
-      },
     },
     Figma: {
       Performance: {
@@ -807,8 +750,8 @@ export const gradeReasons: Partial<
     Finder: {
       Compatibility: {
         sentence:
-          "All three manage your existing files, so switching doesn’t require converting them.",
-        status: "Doesn't apply",
+          "All three work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -824,25 +767,20 @@ export const gradeReasons: Partial<
     RustyFiles: {
       Compatibility: {
         sentence:
-          "All three manage your existing files, so switching doesn’t require converting them.",
-        status: "Doesn't apply",
+          "All three work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
           "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for RustyFiles.",
-        status: "Too few reports",
-      },
     },
     muCommander: {
       Compatibility: {
         sentence:
-          "muCommander manages your existing files, so switching doesn’t require converting them.",
-        status: "Doesn't apply",
+          "muCommander works with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -855,8 +793,8 @@ export const gradeReasons: Partial<
     "Agent-Native Mail": {
       Compatibility: {
         sentence:
-          "All three open the same mailbox, so there’s no mail file to convert.",
-        status: "Doesn't apply",
+          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -887,8 +825,8 @@ export const gradeReasons: Partial<
     Gmail: {
       Compatibility: {
         sentence:
-          "All three open the same mailbox, so there’s no mail file to convert.",
-        status: "Doesn't apply",
+          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -904,8 +842,8 @@ export const gradeReasons: Partial<
     Thunderbird: {
       Compatibility: {
         sentence:
-          "All three open the same mailbox, so there’s no mail file to convert.",
-        status: "Doesn't apply",
+          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -989,22 +927,22 @@ export const gradeReasons: Partial<
     Brave: {
       Compatibility: {
         sentence:
-          "These browsers open websites directly, so there’s no browser project file to exchange.",
-        status: "Doesn't apply",
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
       },
     },
     "Google Chrome": {
       Compatibility: {
         sentence:
-          "These browsers open websites directly, so there’s no browser project file to exchange.",
-        status: "Doesn't apply",
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
       },
     },
     Zen: {
       Compatibility: {
         sentence:
-          "These browsers open websites directly, so there’s no browser project file to exchange.",
-        status: "Doesn't apply",
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
       },
     },
   },
@@ -1019,11 +957,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t timed these editors against Google Docs.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions about GenOffice Docs needed to grade user feedback.",
-        status: "Too few reports",
-      },
     },
     "Google Docs": {
       Compatibility: {
@@ -1037,8 +970,7 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -1071,8 +1003,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -1181,21 +1112,11 @@ export const gradeReasons: Partial<
     VectorCraft: {},
   },
   "alternatives/indesign": {
-    "Adobe InDesign": {
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
-      },
-    },
     DesignCraft: {
       Compatibility: {
         sentence:
           "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
       },
     },
     Scribus: {
@@ -1363,11 +1284,6 @@ export const gradeReasons: Partial<
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the Mermaid Live Editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     drawDB: {
       Compatibility: {
@@ -1391,8 +1307,8 @@ export const gradeReasons: Partial<
     Manus: {
       Compatibility: {
         sentence:
-          "These assistants work on tasks, so there’s no shared project file to edit and send back.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -1408,8 +1324,8 @@ export const gradeReasons: Partial<
     OpenClaw: {
       Compatibility: {
         sentence:
-          "These assistants work on tasks, so there’s no shared project file to edit and send back.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -1420,18 +1336,13 @@ export const gradeReasons: Partial<
     "Hermes Agent": {
       Compatibility: {
         sentence:
-          "These assistants work on tasks, so there’s no shared project file to edit and send back.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
           "Manus and Hermes Agent can take different steps each time they tackle a task. How long they take also depends on the AI models they use.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Hermes Agent.",
-        status: "Too few reports",
       },
     },
   },
@@ -1439,8 +1350,8 @@ export const gradeReasons: Partial<
     ComfyUI: {
       Compatibility: {
         sentence:
-          "A finished Midjourney picture doesn’t contain a ComfyUI workflow to edit and send back.",
-        status: "Doesn't apply",
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -1461,8 +1372,8 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "A finished Midjourney picture doesn’t contain a ComfyUI workflow to edit and send back.",
-        status: "Doesn't apply",
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -1478,8 +1389,8 @@ export const gradeReasons: Partial<
     InvokeAI: {
       Compatibility: {
         sentence:
-          "A finished Midjourney picture doesn’t contain InvokeAI settings to edit and send back.",
-        status: "Doesn't apply",
+          "A finished Midjourney picture doesn’t contain InvokeAI settings. We haven’t tested how well prompts and reference pictures come across.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -1526,11 +1437,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed this, because our test account could only join an existing Miro team.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the Mermaid Live Editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     Miro: {
@@ -2089,8 +1995,8 @@ export const gradeReasons: Partial<
     "Agent-Native Mail": {
       Compatibility: {
         sentence:
-          "All three open the same mailbox, so there’s no mail file to convert.",
-        status: "Doesn't apply",
+          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -2121,8 +2027,8 @@ export const gradeReasons: Partial<
     Superhuman: {
       Compatibility: {
         sentence:
-          "All three open the same mailbox, so there’s no mail file to convert.",
-        status: "Doesn't apply",
+          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -2148,8 +2054,8 @@ export const gradeReasons: Partial<
     Thunderbird: {
       Compatibility: {
         sentence:
-          "All three open the same mailbox, so there’s no mail file to convert.",
-        status: "Doesn't apply",
+          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -2167,22 +2073,22 @@ export const gradeReasons: Partial<
     DBeaver: {
       Compatibility: {
         sentence:
-          "All three apps connect to your database, so you can switch without moving it into another file format.",
-        status: "Doesn't apply",
+          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
+        status: "Not tested",
       },
     },
     TablePlus: {
       Compatibility: {
         sentence:
-          "All three apps connect to your database, so you can switch without moving it into another file format.",
-        status: "Doesn't apply",
+          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
+        status: "Not tested",
       },
     },
     DbGate: {
       Compatibility: {
         sentence:
-          "All three apps connect to your database, so you can switch without moving it into another file format.",
-        status: "Doesn't apply",
+          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2195,20 +2101,19 @@ export const gradeReasons: Partial<
     Squoosh: {
       Compatibility: {
         sentence:
-          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through all three apps.",
-        status: "Can't test yet",
+          "These apps only make pictures smaller, so there’s nothing to bring with you.",
+        status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
     },
     TinyPNG: {
       Compatibility: {
         sentence:
-          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through all three apps.",
-        status: "Can't test yet",
+          "These apps only make pictures smaller, so there’s nothing to bring with you.",
+        status: "Doesn't apply",
       },
       Development: {
         sentence:
@@ -2224,13 +2129,12 @@ export const gradeReasons: Partial<
     MAZANOKE: {
       Compatibility: {
         sentence:
-          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through all three apps.",
-        status: "Can't test yet",
+          "These apps only make pictures smaller, so there’s nothing to bring with you.",
+        status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2253,6 +2157,11 @@ export const gradeReasons: Partial<
       },
     },
     tldraw: {
+      Compatibility: {
+        sentence:
+          "We used tldraw’s own boards to test Excalidraw and haven’t graded tldraw itself on them.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "The release notes we found cover tools for developers, so they can’t tell us when the tldraw web app changed.",
@@ -2352,22 +2261,22 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "These editors work directly on your source files, so there’s no editor project to convert.",
-        status: "Doesn't apply",
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
       },
     },
     "Visual Studio Code": {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files, so there’s no editor project to convert.",
-        status: "Doesn't apply",
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
       },
     },
     Zed: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files, so there’s no editor project to convert.",
-        status: "Doesn't apply",
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
       },
     },
   },
@@ -2375,27 +2284,22 @@ export const gradeReasons: Partial<
     Ghostty: {
       Compatibility: {
         sentence:
-          "All three terminals run shell commands, so there’s no terminal project file to convert.",
-        status: "Doesn't apply",
+          "All three run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
+        status: "Not graded",
       },
     },
     Warp: {
       Compatibility: {
         sentence:
-          "All three terminals run shell commands, so there’s no terminal project file to convert.",
-        status: "Doesn't apply",
+          "All three run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
+        status: "Not graded",
       },
     },
     iTerm2: {
       Compatibility: {
         sentence:
-          "All three terminals run shell commands, so there’s no terminal project file to convert.",
-        status: "Doesn't apply",
-      },
-      Performance: {
-        sentence:
-          "We added iTerm2 on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
+          "All three run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -2411,40 +2315,16 @@ export const gradeReasons: Partial<
           "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions about GenOffice Docs needed to grade user feedback.",
-        status: "Too few reports",
-      },
     },
-    "LibreOffice Writer": {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
+    "LibreOffice Writer": {},
     "Microsoft Word": {
       Development: {
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
-    "ONLYOFFICE Document Editor": {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
-    WordCraft: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
+    "ONLYOFFICE Document Editor": {},
+    WordCraft: {},
   },
   "reviews/appflowy": {
     AppFlowy: {
@@ -2470,8 +2350,7 @@ export const gradeReasons: Partial<
   "reviews/audacity": {
     "Adobe Audition": {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed Audition yet.",
         status: "Not tested",
       },
       Development: {
@@ -2480,50 +2359,25 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
     },
-    Audacity: {
-      Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
-      },
-    },
   },
   "reviews/brave": {
     Brave: {
       Compatibility: {
         sentence:
-          "These browsers open websites directly, so there’s no browser project file to exchange.",
-        status: "Doesn't apply",
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
       },
     },
     "Google Chrome": {
       Compatibility: {
         sentence:
-          "These browsers open websites directly, so there’s no browser project file to exchange.",
-        status: "Doesn't apply",
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
       },
     },
   },
   "reviews/cadcraft": {
-    CADCraft: {
-      Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
-        status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CADCraft.",
-        status: "Too few reports",
-      },
-    },
-    AutoCAD: {
-      Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
-        status: "Not tested",
-      },
-    },
+    AutoCAD: {},
   },
   "reviews/calendar": {
     "Agent-Native Calendar": {
@@ -2619,15 +2473,15 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "These editors work directly on your source files, so there’s no editor project to convert.",
-        status: "Doesn't apply",
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
       },
     },
     "Visual Studio Code": {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files, so there’s no editor project to convert.",
-        status: "Doesn't apply",
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
       },
     },
   },
@@ -2635,8 +2489,8 @@ export const gradeReasons: Partial<
     ComfyUI: {
       Compatibility: {
         sentence:
-          "A finished Midjourney picture doesn’t contain a ComfyUI workflow to edit and send back.",
-        status: "Doesn't apply",
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -2657,8 +2511,8 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "A finished Midjourney picture doesn’t contain a ComfyUI workflow to edit and send back.",
-        status: "Doesn't apply",
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -2734,15 +2588,15 @@ export const gradeReasons: Partial<
     DBeaver: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
-        status: "Doesn't apply",
+          "Both connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
+        status: "Not tested",
       },
     },
     DataGrip: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
-        status: "Doesn't apply",
+          "Both connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
+        status: "Not tested",
       },
     },
   },
@@ -2778,21 +2632,11 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/designcraft": {
-    "Adobe InDesign": {
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
-      },
-    },
     DesignCraft: {
       Compatibility: {
         sentence:
           "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
       },
     },
   },
@@ -2848,11 +2692,6 @@ export const gradeReasons: Partial<
         sentence:
           "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
         status: "Not compared",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for EffectCraft.",
-        status: "Too few reports",
       },
     },
   },
@@ -2914,11 +2753,6 @@ export const gradeReasons: Partial<
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FigCraft.",
-        status: "Too few reports",
-      },
     },
     Figma: {
       Performance: {
@@ -2979,15 +2813,15 @@ export const gradeReasons: Partial<
     Ghostty: {
       Compatibility: {
         sentence:
-          "Both terminals run shell commands, so there’s no terminal project file to convert.",
-        status: "Doesn't apply",
+          "Both run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
+        status: "Not graded",
       },
     },
     Warp: {
       Compatibility: {
         sentence:
-          "Both terminals run shell commands, so there’s no terminal project file to convert.",
-        status: "Doesn't apply",
+          "Both run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
+        status: "Not graded",
       },
     },
   },
@@ -3121,8 +2955,9 @@ export const gradeReasons: Partial<
   "reviews/kdenlive": {
     Kdenlive: {
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not tested",
+        sentence:
+          "We graded Kdenlive’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
+        status: "Not graded",
       },
     },
     "Premiere Pro": {
@@ -3141,14 +2976,7 @@ export const gradeReasons: Partial<
     LibreCAD: {
       Performance: {
         sentence:
-          "We left LibreCAD out of the planned AutoCAD speed test, because its Mac app isn’t signed by its maker.",
-        status: "Not tested",
-      },
-    },
-    AutoCAD: {
-      Performance: {
-        sentence:
-          "We didn’t time AutoCAD against LibreCAD because LibreCAD’s Mac app isn’t signed by its maker.",
+          "We left LibreCAD out of the AutoCAD speed test, because its Mac app isn’t signed by its maker.",
         status: "Not tested",
       },
     },
@@ -3183,8 +3011,8 @@ export const gradeReasons: Partial<
     "Agent-Native Mail": {
       Compatibility: {
         sentence:
-          "Both apps open the same mailbox, so there’s no mail file to convert.",
-        status: "Doesn't apply",
+          "Both open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -3215,8 +3043,8 @@ export const gradeReasons: Partial<
     Gmail: {
       Compatibility: {
         sentence:
-          "Both apps open the same mailbox, so there’s no mail file to convert.",
-        status: "Doesn't apply",
+          "Both open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -3361,11 +3189,6 @@ export const gradeReasons: Partial<
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We couldn’t verify the 40 firsthand opinions about Memos needed for a user feedback grade.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/mermaid": {
@@ -3411,11 +3234,6 @@ export const gradeReasons: Partial<
         sentence:
           "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the Mermaid Live Editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -3497,24 +3315,15 @@ export const gradeReasons: Partial<
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
-    "ONLYOFFICE Document Editor": {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
+    "ONLYOFFICE Document Editor": {},
   },
   "reviews/open-webui": {
     ChatGPT: {
       Compatibility: {
         sentence:
-          "These chat tools work with conversations, so there’s no shared project file to edit and send back.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past chats, instructions and settings move between these apps.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3525,8 +3334,8 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "These chat tools work with conversations, so there’s no shared project file to edit and send back.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past chats, instructions and settings move between these apps.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3539,8 +3348,8 @@ export const gradeReasons: Partial<
     Manus: {
       Compatibility: {
         sentence:
-          "These assistants work on tasks, so there’s no shared project file to edit and send back.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -3556,8 +3365,8 @@ export const gradeReasons: Partial<
     OpenClaw: {
       Compatibility: {
         sentence:
-          "These assistants work on tasks, so there’s no shared project file to edit and send back.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3570,15 +3379,15 @@ export const gradeReasons: Partial<
     "Claude Code": {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
-        status: "Doesn't apply",
+          "Both work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
       },
     },
     OpenCode: {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
-        status: "Doesn't apply",
+          "Both work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
       },
     },
   },
@@ -3699,8 +3508,8 @@ export const gradeReasons: Partial<
     Amplitude: {
       Compatibility: {
         sentence:
-          "These tools read activity from a website or app, so there’s no project file to move between them.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past events, charts and settings move between these tools.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3716,8 +3525,8 @@ export const gradeReasons: Partial<
     PostHog: {
       Compatibility: {
         sentence:
-          "These tools read activity from a website or app, so there’s no project file to move between them.",
-        status: "Doesn't apply",
+          "We haven’t tested how well past events, charts and settings move between these tools.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3730,14 +3539,7 @@ export const gradeReasons: Partial<
     "QCAD Community": {
       Performance: {
         sentence:
-          "We left QCAD out of the planned AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
-        status: "Not tested",
-      },
-    },
-    AutoCAD: {
-      Performance: {
-        sentence:
-          "We didn’t time AutoCAD against QCAD because QCAD’s download opens with a trial of the paid Professional version.",
+          "We left QCAD out of the AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },
@@ -3746,8 +3548,8 @@ export const gradeReasons: Partial<
     Finder: {
       Compatibility: {
         sentence:
-          "Both apps manage your existing files, so switching doesn’t require converting them.",
-        status: "Doesn't apply",
+          "Both work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -3763,18 +3565,13 @@ export const gradeReasons: Partial<
     RustyFiles: {
       Compatibility: {
         sentence:
-          "Both apps manage your existing files, so switching doesn’t require converting them.",
-        status: "Doesn't apply",
+          "Both work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
           "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for RustyFiles.",
-        status: "Too few reports",
       },
     },
   },
@@ -3793,7 +3590,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We haven’t finished a fair speed test of Shotcut for this comparison.",
+          "We graded Shotcut’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
         status: "Not graded",
       },
     },
@@ -3827,8 +3624,7 @@ export const gradeReasons: Partial<
   "reviews/soundcraft": {
     "Adobe Audition": {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed Audition yet.",
         status: "Not tested",
       },
       Development: {
@@ -3837,37 +3633,24 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
     },
-    SoundCraft: {
-      Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the SoundCraft audio editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
-    },
   },
   "reviews/squoosh": {
     Squoosh: {
       Compatibility: {
         sentence:
-          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through both.",
-        status: "Can't test yet",
+          "These apps only make pictures smaller, so there’s nothing to bring with you.",
+        status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
     },
     TinyPNG: {
       Compatibility: {
         sentence:
-          "TinyPNG’s website refused our test uploads, so we couldn’t run the same pictures through both.",
-        status: "Can't test yet",
+          "These apps only make pictures smaller, so there’s nothing to bring with you.",
+        status: "Doesn't apply",
       },
       Development: {
         sentence:
@@ -3887,11 +3670,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded these apps for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
         status: "Not graded",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for StackEdit.",
-        status: "Too few reports",
       },
     },
     Typora: {
@@ -3951,8 +3729,8 @@ export const gradeReasons: Partial<
     Dropbox: {
       Compatibility: {
         sentence:
-          "Both apps sync your existing files, so switching doesn’t require converting them.",
-        status: "Doesn't apply",
+          "Both sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -3968,8 +3746,8 @@ export const gradeReasons: Partial<
     Syncthing: {
       Compatibility: {
         sentence:
-          "Both apps sync your existing files, so switching doesn’t require converting them.",
-        status: "Doesn't apply",
+          "Both sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3982,8 +3760,8 @@ export const gradeReasons: Partial<
     Conductor: {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
-        status: "Doesn't apply",
+          "Both work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3994,8 +3772,8 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Compatibility: {
         sentence:
-          "Both tools work directly on your code, so you can switch without converting a project file.",
-        status: "Doesn't apply",
+          "Both work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -4090,31 +3868,22 @@ export const gradeReasons: Partial<
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
-    WordCraft: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
+    WordCraft: {},
   },
   "reviews/zed": {
     "Visual Studio Code": {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files, so there’s no editor project to convert.",
-        status: "Doesn't apply",
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
       },
     },
     Zed: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files, so there’s no editor project to convert.",
-        status: "Doesn't apply",
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
       },
     },
   },
@@ -4122,8 +3891,8 @@ export const gradeReasons: Partial<
     Arc: {
       Compatibility: {
         sentence:
-          "These browsers open websites directly, so there’s no browser project file to exchange.",
-        status: "Doesn't apply",
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -4149,8 +3918,8 @@ export const gradeReasons: Partial<
     Zen: {
       Compatibility: {
         sentence:
-          "These browsers open websites directly, so there’s no browser project file to exchange.",
-        status: "Doesn't apply",
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
       },
     },
   },

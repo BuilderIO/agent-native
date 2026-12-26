@@ -23,7 +23,7 @@ export const drawdb: AppGuide = {
       "**You can group tables for free.** Gather related tables into a subject area and give them matching colors. dbdiagram.io lists groups and colored headers under Personal Pro.",
     ],
     bad: [
-      "**Live editing costs extra.** drawDB lists it under Team Pro, at $17 a month per person. A colleague who just needs to see the design can use a picture.",
+      "**Live editing costs extra.** drawDB lists it under Team Pro, at $17 a month per person, billed monthly. A colleague who just needs to see the design can use a picture.",
       "**Be careful with private designs.** Opening Share can put a copy online. Send a file directly if you need to control who sees it.",
       "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs.",
       "**Check your imports.** Ten of the 16 published DBML designs we tried didn’t open. The tables in our PostgreSQL file came through, but a view was missing. A SQLite user reported the same problem.",
@@ -57,7 +57,7 @@ export const drawdb: AppGuide = {
           app: "Published DBML design, round trip",
           cells: [
             { status: "partial", text: "2 of 16 complete" },
-            "10 of the 16 didn’t open in drawDB. We renamed a column in the other 6. Three of those exports wouldn’t reopen in drawDB or dbdiagram.io, and one lost its named composite key definitions. In two exports, an index still used the old column name.",
+            "Only two exports were complete. The problems below can overlap. 10 of the 16 didn’t open in drawDB. We renamed a column in the other 6. Three of those exports wouldn’t reopen in drawDB or dbdiagram.io, and one lost its named composite key definitions. In two exports, an index still used the old column name.",
           ],
         },
         {

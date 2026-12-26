@@ -9,7 +9,7 @@ export const codeServer: AppGuide = {
   path: "/apps/reviews/code-server/",
   title: "VS Code (OSS) review 2027: Can it replace Visual Studio Code?",
   description:
-    "VS Code (OSS) opens inside Agent-Native and lets you change the layout with mods. Keep VS Code if you need Pylance or Microsoft’s C# or C++ tools.",
+    "VS Code (OSS) opens your existing projects inside Agent-Native, but its extension catalog is missing some of Microsoft’s most popular tools.",
   edition:
     "December 2026 · VS Code (OSS) in Agent-Native · code-server 4.150.0",
   choice: "An open-source VS Code you can customize down to the layout",
@@ -17,7 +17,7 @@ export const codeServer: AppGuide = {
     "VS Code (OSS) looks and works like the editor you know because it’s built from the same open code. The Agent-Native version runs on your computer. If you host code-server yourself, you can reach the same files, terminal and extensions from a laptop or tablet.",
   verdict: {
     intro:
-      "**VS Code and VS Code (OSS) share the same open-source core.** Microsoft’s download adds its own extras, like the Visual Studio Marketplace, and has its own license. The Agent-Native version runs on your computer inside Agent-Native. You can change its layout with mods and get extensions from Open VSX.",
+      "**Your code is easy to move. Your tools may be harder to replace.** Both editors open the same folders and Git repositories. VS Code (OSS) lets you change the layout with mods, but it gets extensions from Open VSX instead of Microsoft’s Marketplace.",
     good: [
       "**Coder documents how to copy settings and shortcuts from VS Code.** We haven’t checked which ones work after the move.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
@@ -46,23 +46,6 @@ export const codeServer: AppGuide = {
   tradeoff:
     "**Start with the extensions you use every day.** If you work in a container, you’ll need to set it up yourself and run code-server inside it. Open VSX didn’t list Microsoft’s Dev Containers extension. If you just want to edit from a browser now and then, Microsoft offers a web version too.",
   stories: [
-    {
-      kind: "story",
-      id: "open-files",
-      heading: "Can you see all your open files at once?",
-      blocks: [
-        {
-          text: [
-            "Yes, with the Vertical Tabs mod. A row of tabs along the top soon gets too crowded to read. **The mod lists your open files down the side instead**, where there’s room for their full names.",
-          ],
-        },
-        {
-          text: [
-            "If you split the window, the list is grouped by side, so you can tell which file is where. You can search it too.",
-          ],
-        },
-      ],
-    },
     {
       kind: "story",
       id: "extensions",
@@ -150,7 +133,7 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, and your code and terminal stay on that computer, whichever screen you use. **The catch is that you look after it.** The makers recommend reaching it over SSH, or through a web address with encryption if you’ll use an iPad. Either takes some comfort with servers.",
+            "**It’s a good fit if you’re already comfortable looking after a server.** Your code and terminal stay on that computer, whichever screen you use. The makers recommend reaching it over SSH, or through a web address with encryption if you’ll use an iPad. For a quick edit, Microsoft’s web version of VS Code saves you that setup. For a terminal and debugger there, you’ll need a tunnel to a computer running VS Code.",
           ],
         },
         {
@@ -238,6 +221,23 @@ export const codeServer: AppGuide = {
         ".",
       ],
     },
+    {
+      kind: "story",
+      id: "open-files",
+      heading: "Can you see all your open files at once?",
+      blocks: [
+        {
+          text: [
+            "**Worth adding if you keep a lot of files open.** A row of tabs along the top soon gets too crowded to read. The Vertical Tabs mod lists your files down the side instead, where there’s room for their full names. With only a few files open, the ordinary tabs are fine.",
+          ],
+        },
+        {
+          text: [
+            "If you split the window, the list is grouped by side, so you can tell which file is where. You can search it too.",
+          ],
+        },
+      ],
+    },
   ],
   performance: vsCodePerformance.summary,
   compatibility: {
@@ -282,7 +282,7 @@ export const codeServer: AppGuide = {
   takeaway:
     "**Try VS Code (OSS) if you want to customize the editor inside Agent-Native.** Check your five most-used extensions in Open VSX first. **Keep VS Code if you rely on Pylance or Microsoft’s C# or C++ tools.** To use one project from a laptop and a tablet, you can host code-server yourself.",
   feedback:
-    "We checked the projects’ documentation, public code and Open VSX listings. The still picture shows the Vertical Tabs mod from Apps & Mods. We recorded the clips in code-server 4.150.0, outside Agent-Native. We didn’t sign in to any AI service. Overall counts Features and Development. Development tracks months with a dated public release from December 2025 through November 2026.",
+    "We checked the projects’ documentation, public code and Open VSX listings. We recorded the clips in code-server 4.150.0, outside Agent-Native. We didn’t sign in to any AI service. Development tracks months with a dated public release from December 2025 through November 2026.",
   method: [
     [
       "We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work.",
@@ -290,11 +290,6 @@ export const codeServer: AppGuide = {
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer coding tools that compete with GitHub Copilot.",
     ],
-  ],
-  credits: [
-    {
-      text: "Pictures: The Vertical Tabs mod puts your open files in a searchable sidebar, grouped by which side of the window they’re on.",
-    },
   ],
   original: "vs-code",
   studies: {},

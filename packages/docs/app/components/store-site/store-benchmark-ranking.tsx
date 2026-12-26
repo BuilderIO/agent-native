@@ -1,5 +1,9 @@
-import { Fragment, useState } from "react";
+import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
+import { buttonClassName } from "../website-redesign/ds/button";
+import { CarouselIconButton } from "../website-redesign/ds/carousel-icon-button";
 import { benchmarkHref, connections } from "./benchmark-pages";
 import { outsideApp } from "./guides";
 import { fewReports } from "./store-community-data";
@@ -14,13 +18,11 @@ import {
   defaults,
   doesNotApply,
   missingFileNote,
-  notCounted,
-  notCountedText,
   outsideOverall,
   pendingText,
   rankApps,
-  rankingFields,
   rankingNote,
+  testedText,
   unrankedNote,
   type RankedApp,
   type Weights,
@@ -43,7 +45,10 @@ const text = {
   adjust: "Score weights",
   reset: "Reset",
   gap: "Adjust the weights above to match what matters to you.",
-  top: "Showing {{n}} of {{total}} ranked apps",
+  range: "Showing {{from}} to {{to}} of {{total}} apps",
+  showAll: "Show all {{count}} apps",
+  previousBars: "Previous apps in the chart",
+  nextBars: "Next apps in the chart",
   few: "{{n}} of {{total}} apps have a score with these weights.",
   none: "None of these apps has a grade in the categories you gave weight to.",
   rank: "Rank",
@@ -53,22 +58,48 @@ const text = {
   compared: "Compared with ",
   months:
     "Development is the share of recent months with a release. Each app’s page shows its months.",
+  overall: "{{n}} overall",
+  testedMeans:
+    "“80% tested” means the grades we have make up 80% of the full weight. Missing grades share their weight among the rest, so an app we’ve tested less can still score high.",
+  empty: "No apps match these filters.",
+  clear: "Clear filters",
   open: "See its grades",
   all: "All grades for {{app}}",
   files:
     "Some file grades come from small samples. Select a grade to see which files we used.",
 };
 const development = "Development";
-/** How many apps the chart has room for. */
-const charted = 12;
-/** The grades that count come first, then the ones beside them. */
-const everyColumn = benchmarkFields
-  .map((field, i) => ({ field, i, apart: notCounted.includes(field) }))
-  .sort((a, b) => Number(a.apart) - Number(b.apart));
+const everyColumn = benchmarkFields.map((field, i) => ({ field, i }));
+/** A narrow row shows these two before it’s opened. */
+const inView = ["Performance", "User feedback"];
 const colors = ["#168477", "#75bfa4", "#daaa49", "#7197c6", "#aa8acc"];
 const muted = "text-[var(--b-text-secondary)]";
 const fine = "text-xs " + muted;
 const rule = "border-t border-[var(--b-border-subtle)]";
+
+/** How many apps the chart has room for with names you can read. Phones list them instead. */
+function useCharted() {
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia(
+      "(min-width: 48rem) and (max-width: 79.99rem)",
+    );
+    const update = () => setNarrow(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return narrow ? 9 : 12;
+}
+/** How many apps the table shows until you ask for all of them. */
+const tabled = 20;
+/** A button at either end stays in place, so it keeps the focus. */
+const turn = (blocked: boolean, onTurn: () => void) => ({
+  "aria-disabled": blocked,
+  onClick: () => !blocked && onTurn(),
+});
+const turnStyle =
+  "aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:hover:bg-transparent";
 
 // Browsers pick a dark or light track for each accent color. These draw their own, so they all match.
 const slider =
@@ -82,10 +113,10 @@ const sliderFill = (weight: number, color = "currentColor") => {
   } as React.CSSProperties;
 };
 
-/** Moves one weight and shares the rest of the 100 among the others that count. */
+/** Moves one weight and shares the rest of the 100 among the others. */
 function redistribute(weights: Weights, index: number, next: number): Weights {
   const others = weights.flatMap((weight, i) =>
-    weight === undefined || i === index ? [] : [{ i, weight }],
+    i === index ? [] : [{ i, weight }],
   );
   const before = others.reduce((sum, { weight }) => sum + weight, 0);
   const shares = others.map(({ i, weight }) => ({
@@ -102,23 +133,43 @@ function redistribute(weights: Weights, index: number, next: number): Weights {
   return weights.map((weight, i) =>
     i === index
       ? next
-      : weight === undefined
-        ? undefined
-        : shares.find((share) => share.i === i)?.weight,
+      : (shares.find((share) => share.i === i)?.weight ?? weight),
   );
 }
 export { display };
 export function Ranking({
   rows,
+  everyone,
+  onClear,
   notes,
   children,
 }: {
   rows: RankedApp[];
+  /** All ranked apps, when `rows` is only some of them. */
+  everyone?: RankedApp[] | undefined;
+  /** Shows every app again. */
+  onClear?: (() => void) | undefined;
   /** Why some other apps aren’t here. */
   notes: string[];
   children: React.ReactNode;
 }) {
   const [weights, setWeights] = useState(defaults);
+  const charted = useCharted();
+  const apps = rows.map(({ id }) => id).join();
+  // Another filter, weight or chart size starts the chart over.
+  const list = [charted, apps, ...weights].join();
+  const [at, setAt] = useState({ list, page: 0 });
+  if (at.list !== list) setAt({ list, page: 0 });
+  // Another filter shortens the table again. A weight only changes its order.
+  const [opened, setOpened] = useState<string>();
+  const table = useRef<HTMLTableElement>(null);
+  const showAll = () => {
+    flushSync(() => setOpened(apps));
+    // The button is gone, so the first new app in its place takes the focus.
+    table.current
+      ?.querySelectorAll<HTMLElement>("tbody th a")
+      [tabled]?.focus({ preventScroll: true });
+  };
   const path = useStorePath();
   const result = rankApps(rows, weights);
   const listed = <T extends RankedApp>(row: T) => {
@@ -128,34 +179,33 @@ export function Ranking({
     return { ...row, icon, href: benchmarkHref(row, path) };
   };
   const ranked = result.ranked.map(listed);
-  const fields = rankingFields(result);
-  const columns = everyColumn.filter(({ field }) => fields.includes(field));
+  const whole = everyone && rankApps(everyone, weights);
+  const places =
+    whole && new Map(whole.ranked.map(({ id, rank }) => [id, rank] as const));
+  const note = rankingNote(result);
   const about = [
-    columns.length > 0 && ranked.length > 0
-      ? text.months + " " + notCountedText(columns.map(({ field }) => field))
-      : "",
+    ranked.length > 0 ? text.testedMeans : "",
+    ranked.length > 0 ? text.months : "",
     ranked.some(({ compatibility }) => compatibility?.note)
       ? text.files + " " + missingFileNote
       : "",
     [unrankedNote(result), ...notes].filter(Boolean).join(" "),
   ].filter(Boolean);
   const scored = ranked.filter(({ rank }) => rank !== null);
-  const compared = scored.filter((row) => row.compares);
-  const missing = compared.filter((row) => row.values[1] == null).length;
-  const subject =
-    compared.length === 1
-      ? "The only ranked app that needs a file test"
-      : `${missing} of the ${compared.length} ranked apps that need a file test`;
-  const note = missing
-    ? `${subject} ${missing === 1 ? "doesn't" : "don't"} have a grade for it yet. ${missing === 1 ? "Its score" : "Their scores"} could still change.`
-    : rankingNote(result);
-  const top = scored.slice(0, charted);
+  const chartPages = Math.ceil(scored.length / charted);
+  const short = ranked.length > tabled && opened !== apps;
+  const bars = scored.slice(at.page * charted, (at.page + 1) * charted);
   const caption = !scored.length
     ? text.none
-    : scored.length > top.length
-      ? text.top.replace("{{total}}", String(scored.length))
+    : chartPages > 1
+      ? text.range
+          .replace("{{from}}", String(at.page * charted + 1))
+          .replace("{{to}}", String(at.page * charted + bars.length))
+          .replace("{{total}}", String(scored.length))
       : scored.length < ranked.length
-        ? text.few.replace("{{total}}", String(ranked.length))
+        ? text.few
+            .replace("{{n}}", String(scored.length))
+            .replace("{{total}}", String(ranked.length))
         : undefined;
   return (
     <section className={rule + " pt-6"}>
@@ -167,12 +217,31 @@ export function Ranking({
             </h2>
             {children}
           </div>
-          {note && (
+          {everyone && (
+            <p
+              role="status"
+              className={ranked.length ? "sr-only" : "mt-6 mb-0"}
+            >
+              {ranked.length
+                ? ranked.length + (ranked.length === 1 ? " app" : " apps")
+                : text.empty}
+            </p>
+          )}
+          {!ranked.length && onClear && (
+            <button
+              type="button"
+              className="mt-2 cursor-pointer py-2 text-sm font-medium underline! underline-offset-4"
+              onClick={onClear}
+            >
+              {text.clear}
+            </button>
+          )}
+          {note && ranked.length > 0 && (
             <p className={"mt-4 mb-0 max-w-[74ch] leading-relaxed " + muted}>
               {note}
             </p>
           )}
-          {top.length > 0 && (
+          {bars.length > 0 && (
             <div className="relative mt-6 text-xs tabular-nums md:flex md:gap-1 md:ps-7">
               {[0, 25, 50, 75, 100].map((n) => (
                 <div
@@ -189,7 +258,7 @@ export function Ranking({
                   </span>
                 </div>
               ))}
-              {top.map((r) => (
+              {bars.map((r) => (
                 <a
                   key={r.id}
                   href={r.href}
@@ -200,10 +269,19 @@ export function Ranking({
                   <span className="flex w-28 shrink-0 items-center gap-2 md:order-last md:mt-3 md:w-full md:flex-col md:gap-1">
                     <AppIcon app={r.icon} size={22} />
                     <span
-                      className="line-clamp-2 max-w-full min-w-0 leading-tight group-hover:underline md:text-center md:text-[11px]"
+                      className="line-clamp-3 max-w-full min-w-0 leading-tight group-hover:underline md:min-h-[3lh] md:text-center md:text-[11px]"
                       title={r.app}
                     >
-                      {r.app}
+                      {/* A name too long for its line breaks before an inner capital. */}
+                      {r.app
+                        .replace(/([a-z])(?=[A-Z])/g, "$1\n")
+                        .split("\n")
+                        .map((part, i) => (
+                          <Fragment key={i}>
+                            {i > 0 && <wbr />}
+                            {part}
+                          </Fragment>
+                        ))}
                     </span>
                   </span>
                   <span className="flex h-3 w-full md:h-[190px] md:max-w-11 md:flex-col-reverse">
@@ -228,9 +306,33 @@ export function Ranking({
             </div>
           )}
           {ranked.length > 0 && caption && (
-            <p className={fine + " mt-4 mb-0"}>
-              {caption.replace("{{n}}", String(top.length))}
-            </p>
+            <div className="mt-4 flex items-center justify-between gap-4">
+              <p role="status" className={fine + " m-0"}>
+                {caption}
+              </p>
+              {chartPages > 1 && (
+                <div className="flex gap-2">
+                  <CarouselIconButton
+                    aria-label={text.previousBars}
+                    className={turnStyle + " max-md:size-11"}
+                    {...turn(at.page === 0, () =>
+                      setAt({ list, page: at.page - 1 }),
+                    )}
+                  >
+                    <IconChevronLeft size={20} aria-hidden />
+                  </CarouselIconButton>
+                  <CarouselIconButton
+                    aria-label={text.nextBars}
+                    className={turnStyle + " max-md:size-11"}
+                    {...turn(at.page === chartPages - 1, () =>
+                      setAt({ list, page: at.page + 1 }),
+                    )}
+                  >
+                    <IconChevronRight size={20} aria-hidden />
+                  </CarouselIconButton>
+                </div>
+              )}
+            </div>
           )}
         </div>
         {ranked.length > 0 && (
@@ -288,7 +390,10 @@ export function Ranking({
         )}
       </div>
       {ranked.length > 0 && (
-        <table className="mt-7 mb-0 w-full border-separate border-spacing-0 text-sm tabular-nums">
+        <table
+          ref={table}
+          className="mt-7 mb-0 w-full border-separate border-spacing-0 text-sm tabular-nums"
+        >
           <thead>
             <tr className={fine}>
               <th scope="col" className={head + " w-10 pe-3 text-start"}>
@@ -301,7 +406,7 @@ export function Ranking({
               <th scope="col" className={head + " ps-3 text-end"}>
                 {text.score}
               </th>
-              {columns.map(({ field }) => (
+              {everyColumn.map(({ field }) => (
                 <th
                   key={field}
                   scope="col"
@@ -313,14 +418,36 @@ export function Ranking({
             </tr>
           </thead>
           <tbody>
-            {ranked.map((item) => (
-              <Fragment key={item.id}>
-                <Row columns={columns} item={item} />
-                <NarrowGrades columns={columns} item={item} />
-              </Fragment>
-            ))}
+            {/* Every app stays in the HTML, so search engines find them all. */}
+            {ranked.map((item, i) => {
+              const hidden = short && i >= tabled;
+              return (
+                <Fragment key={item.id}>
+                  <Row
+                    item={item}
+                    overall={places?.get(item.id)}
+                    hidden={hidden}
+                  />
+                  <NarrowGrades item={item} hidden={hidden} />
+                </Fragment>
+              );
+            })}
           </tbody>
         </table>
+      )}
+      {short && (
+        <div className="mt-4 mb-6 flex justify-center">
+          <button
+            type="button"
+            className={buttonClassName({
+              variant: "secondary",
+              className: "max-md:min-h-11",
+            })}
+            onClick={showAll}
+          >
+            {text.showAll.replace("{{count}}", String(ranked.length))}
+          </button>
+        </div>
       )}
       {about.length > 0 && (
         <GuideQuestion question={text.about}>
@@ -408,14 +535,8 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
 }
 
 /** Too narrow for more columns, so these grades get a line that opens the rest. */
-function NarrowGrades({
-  item: r,
-  columns,
-}: {
-  item: Listed;
-  columns: typeof everyColumn;
-}) {
-  const grades = columns.map((column) => ({
+function NarrowGrades({ item: r, hidden }: { item: Listed; hidden: boolean }) {
+  const grades = everyColumn.map((column) => ({
     ...column,
     ...gradeCell(r, column),
   }));
@@ -425,16 +546,15 @@ function NarrowGrades({
     ) : (
       <Grade value={value} field={field} />
     );
-  if (!grades.length) return null;
   return (
-    <tr className="lg:hidden">
+    <tr hidden={hidden} className="lg:hidden">
       <td />
       <td colSpan={2} className="pb-3">
         <details className={"group/grades " + fine}>
           <summary className="flex cursor-pointer list-none items-start gap-2 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
             <span className="grid min-w-0 flex-1 gap-x-4 gap-y-1 sm:flex sm:flex-wrap sm:items-baseline">
               {grades
-                .filter(({ apart }) => apart)
+                .filter(({ field }) => inView.includes(field))
                 .map((grade) => (
                   <span
                     key={grade.field}
@@ -455,8 +575,10 @@ function NarrowGrades({
           </summary>
           <dl className="m-0 mt-2 space-y-2">
             {grades
-              // The line above already shows the grades that stand apart.
-              .filter(({ apart, details }) => !apart || details)
+              // The line above already shows these two.
+              .filter(
+                ({ field, details }) => !inView.includes(field) || details,
+              )
               .map((grade) => (
                 <div
                   key={grade.field}
@@ -481,14 +603,28 @@ function NarrowGrades({
 /** The whole row opens the app’s page. An unfinished score says why first. */
 function Row({
   item: r,
-  columns,
+  overall,
+  hidden,
 }: {
   item: Listed;
-  columns: typeof everyColumn;
+  /** Its place among all apps, in a filtered list. */
+  overall?: number | null | undefined;
+  hidden: boolean;
 }) {
   return (
-    <tr className="group relative hover:bg-black/5">
-      <td className={box + " pe-3 " + muted}>{r.rank ?? "—"}</td>
+    <tr hidden={hidden} className="group relative hover:bg-black/5">
+      <td className={box + " pe-3 " + muted}>
+        {overall == null ? (
+          (r.rank ?? "—")
+        ) : (
+          <span className="flex items-baseline gap-2 whitespace-nowrap">
+            <span className="text-[var(--b-text-primary)]">{r.rank}</span>{" "}
+            <span className="text-xs">
+              {text.overall.replace("{{n}}", "#" + overall)}
+            </span>
+          </span>
+        )}
+      </td>
       <th scope="row" className={box + " text-start font-medium"}>
         <a
           href={r.href}
@@ -530,8 +666,9 @@ function Row({
             <Grade value={r.score} />
           </GradeLink>
         )}
+        <span className={"block " + fine}>{testedText(r.measured)}</span>
       </td>
-      {columns.map((column) => {
+      {everyColumn.map((column) => {
         const { field } = column;
         const { value, status, reports, details } = gradeCell(r, column);
         const grade =

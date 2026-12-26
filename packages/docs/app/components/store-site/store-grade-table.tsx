@@ -1,6 +1,6 @@
 import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconArrowDown } from "@tabler/icons-react";
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import {
   customizationGrades,
@@ -16,6 +16,7 @@ import { guideScore } from "./store-file-results";
 import { Grade, gradeColors, gradeStatusLabel } from "./store-grade";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
+import { Price } from "./store-price";
 import { GuideQuestion } from "./store-question-columns";
 import {
   appValues,
@@ -33,6 +34,21 @@ import {
 } from "./store-scoring";
 
 const columnKeys = [...gradeColumns, "Price", "Customization"];
+
+/** Turns [text](address) into a link. */
+function Linked({ text }: { text: string }) {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part) => {
+    const [, label, href] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part) ?? [];
+    return href ? (
+      <a key={part} className="underline underline-offset-4" href={href}>
+        {label}
+      </a>
+    ) : (
+      part
+    );
+  });
+}
+
 export const columnTextKeys: Record<string, string> = {
   Overall: "col.overall",
   Features: "col.features",
@@ -93,13 +109,14 @@ export function originalGrades(
 }
 
 function linked(
-  { overall, overallReason, pending, original, cells }: ProductGrades,
+  { overall, overallReason, pending, measured, original, cells }: ProductGrades,
   anchors: string[],
 ) {
   return {
     overall,
     overallReason,
     pending,
+    measured,
     original,
     cells: cells.map((item, i) => ({ ...item, href: anchors[i] ?? "scoring" })),
   };
@@ -152,6 +169,8 @@ const deadOnTranslatedPages = new Set([
 ]);
 const unlinked = "flex min-h-14 items-center px-3 py-2 ";
 const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
+// The third column runs past the edge of a phone, so “Can’t test yet” takes two lines there.
+const besideEdge = " min-[360px]:max-[460px]:max-w-12";
 const plain =
   "text-xs leading-snug whitespace-normal wrap-anywhere text-[var(--b-text-secondary)]";
 
@@ -198,7 +217,8 @@ export function GradeTable({
         key={label + sentence}
         className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
       >
-        <strong className="font-medium">{label}:</strong> {sentence}
+        <strong className="font-medium">{label}:</strong>{" "}
+        <Linked text={sentence} />
       </p>
     ));
   const about = details.length + files.length + reasons.length > 0 || note;
@@ -211,6 +231,7 @@ export function GradeTable({
         aria-label={t("grades.tableLabel")}
         tabIndex={0}
         className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]"
+        style={{ background: moreColumns }}
       >
         <table
           className="my-0 w-full border-separate border-spacing-0 text-sm min-[360px]:max-[400px]:[--narrower:40px]"
@@ -287,6 +308,18 @@ export function GradeTable({
   );
 }
 
+// A shadow at each side that has more columns. The covers scroll with the table
+// and hide the shadow where it ends.
+const cover = "var(--b-bg-page) 40%, transparent) ";
+const shade =
+  "color-mix(in srgb, var(--b-text-primary) 22%, transparent), transparent) ";
+const moreColumns = [
+  `linear-gradient(to left, ${cover}right / 48px 100% no-repeat local`,
+  `linear-gradient(to right, ${cover}left / 48px 100% no-repeat local`,
+  `linear-gradient(to left, ${shade}right / 16px 100% no-repeat scroll`,
+  `linear-gradient(to right, ${shade}left / 16px 100% no-repeat scroll`,
+].join(", ");
+
 // On a phone the app and its overall grade fit side by side, and the rest scrolls.
 // From 360px to 400px the app column and the table are 40px narrower, so the widest grades fit beside it.
 const phoneWidths = [
@@ -298,28 +331,6 @@ const first =
   "px-4 min-[360px]:max-[400px]:px-3 min-[360px]:sticky start-0 z-10 bg-[var(--b-bg-page)] max-sm:border-e max-sm:border-e-[var(--b-border-subtle)] ";
 const line = " border-s border-s-[var(--b-border-subtle)]";
 const above = " border-t border-t-[var(--b-border-subtle)]";
-
-/** Wraps between words and after hyphens, but never inside a price such as “$9.99/mo”. */
-function Price({ label }: { label: string }) {
-  return (
-    <span>
-      {label.split(" ").map((word, i) => (
-        <Fragment key={i}>
-          {i > 0 && " "}
-          {pieces(word).map((piece, at) => (
-            <span key={at} className="whitespace-nowrap">
-              {piece}
-            </span>
-          ))}
-        </Fragment>
-      ))}
-    </span>
-  );
-}
-
-function pieces(word: string) {
-  return /\d/.test(word) ? [word] : (word.match(/[^-]*-|[^-]+/g) ?? []);
-}
 
 function Row({
   product,
@@ -414,7 +425,13 @@ function Row({
             });
           const grade =
             value == null ? (
-              <span className={plain}>{text}</span>
+              <span
+                className={
+                  plain + (english && column === "Features" ? besideEdge : "")
+                }
+              >
+                {text}
+              </span>
             ) : (
               <Grade
                 value={value}
@@ -436,12 +453,11 @@ function Row({
                 >
                   {grade}
                 </GradeLink>
-              ) : value == null ? (
-                <span className={unlinked + plain}>{text}</span>
-              ) : !english &&
-                !item.performanceHref &&
-                deadOnTranslatedPages.has(href) &&
-                !(href === "matrix" && matrixLive) ? (
+              ) : value == null ||
+                (!english &&
+                  !item.performanceHref &&
+                  deadOnTranslatedPages.has(href) &&
+                  !(href === "matrix" && matrixLive)) ? (
                 <span className={unlinked}>{grade}</span>
               ) : (
                 <a

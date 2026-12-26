@@ -73,8 +73,9 @@ function servesCard(
   image: string | undefined,
 ) {
   if (!image) return false;
-  if (!card.pictures && !card.kept)
-    return new URL(image).searchParams.get("title") === card.title;
+  // oracle-change: even screenshot-free pages now publish a branded JPEG.
+  if (!image.startsWith("/store-preview/social/" + card.key + ".jpg?"))
+    return false;
   if (!/\.jpg\?v=[a-f0-9]{16}$/.test(image)) return false;
   const file = path.join(publicDir, image.replace(/\?.*$/, ""));
   return fs.readFileSync(file).readUInt16BE(0) === 0xffd8;
@@ -166,9 +167,10 @@ describe("docs agent web generation", () => {
         // oracle-change: Every score has a letter, and an unfinished one says what’s missing.
         guideScore(row).score !== null,
       );
-      const { score, complete } = guideScore(row);
-      expect(/- Overall · [A-D] · [\d.]+\/100\. /.test(scores)).toBe(
-        score !== null && !complete,
+      const { score, measured } = guideScore(row);
+      // oracle-change: Every score that isn’t fully tested says how much is.
+      expect(/- Overall · [A-D] · [\d.]+\/100 · \d+% tested/.test(scores)).toBe(
+        score !== null && measured < 100,
       );
       expect(/- Performance · [A-D] · /.test(scores)).toBe(
         performance !== null,
@@ -182,12 +184,12 @@ describe("docs agent web generation", () => {
     const { ranked } = rankApps(benchmarkRows().map(guideScore));
     expect(ranked).not.toHaveLength(0);
     expect(rows).toHaveLength(ranked.length);
-    // oracle-change: Every ranked app shows the field once ten of them have a speed grade. Before that, none does.
+    // oracle-change: Performance counts toward Overall, so every ranked app shows the field.
     const timed = ranked.filter(({ performance }) => performance !== null);
     expect(timed).not.toHaveLength(0);
     expect(
       rows?.filter((line) => line.includes("; Performance · ")),
-    ).toHaveLength(timed.length < 10 ? 0 : ranked.length);
+    ).toHaveLength(ranked.length);
     // oracle-change: No app is on hold any more, so every line has a letter and a place.
     for (const line of rows ?? [])
       expect(line).toMatch(/^- #\d+ · .*; Overall · [A-D] · /);
@@ -219,8 +221,8 @@ describe("docs agent web generation", () => {
       // oracle-change: Both editors have fewer than six full months, so Development doesn’t count toward Overall yet.
       expect(review).toContain(
         editor === "photocraft"
-          ? "- Overall · C · 72.2/100. "
-          : "- Overall · D · 38.9/100. ",
+          ? "- Overall · C · 71.7/100 · 50% tested. "
+          : "- Overall · D · 38.9/100 · 40% tested. ",
       );
     }
     const pilot = "/apps/alternatives/conductor/";
@@ -266,7 +268,8 @@ describe("docs agent web generation", () => {
       "scripts/store-evidence/psd-import/mac-apps/README.md",
     );
     expect(study).not.toContain("/store-preview/samples/psd/results.csv");
-    expect(study).not.toContain("/psd-import/handoff/README.md");
+    // oracle-change: What people can bring along includes the trip back to Photoshop.
+    expect(study).toContain("/psd-import/handoff/README.md");
   });
   it(
     "includes docs markdown mirrors for the start page and every section",

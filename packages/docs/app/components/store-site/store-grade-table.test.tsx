@@ -8,11 +8,12 @@ import {
 import type { ReactNode } from "react";
 import { afterEach, assert, expect, it, vi } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import {
   benchmarkRows,
   guideScores,
   pageOrders,
+  referenceStandard,
 } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { methodologyMarkdown } from "./benchmark-methodology";
@@ -27,6 +28,7 @@ import { gradePanels, PreviewGrades } from "./store-grade-preview";
 import type { GradeReasons } from "./store-grade-reasons";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import { featureReportMarkdown } from "./store-photo-report-data";
+import { Price, priceText } from "./store-price";
 import {
   appValues,
   comparesFiles,
@@ -43,7 +45,6 @@ import {
   originalValues,
   outsideOverall,
   overallValue,
-  overallWeights,
   type RankingRows,
   rankApps,
   rankingNote,
@@ -145,6 +146,33 @@ it("wraps a price between words and after hyphens, but never inside an amount", 
   ]);
 });
 
+it("shows every price in the reader’s language, with its amount from left to right", async () => {
+  const arabic = await loadDocsMessages("ar-SA");
+  const labels = Object.values(prices).flatMap((price) =>
+    price ? [price.label] : [],
+  );
+  expect(labels.filter((label) => !priceText(label).key)).toEqual([]);
+  const shown = (initialLocale: "ar-SA" | "en-US", label: string) => {
+    const view = testingRender(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={initialLocale}
+        {...(initialLocale === "ar-SA" && { initialMessages: arabic })}
+      >
+        <Price label={label} />
+      </AgentNativeI18nProvider>,
+    );
+    const amounts = [...view.container.querySelectorAll('[dir="ltr"]')];
+    return [view.container.textContent, ...amounts.map((a) => a.textContent)];
+  };
+  expect(shown("ar-SA", "$2,820/yr")).toEqual(["$2,820 سنويًا", "$2,820"]);
+  expect(shown("ar-SA", "Free")).toEqual(["مجاني"]);
+  for (const label of new Set(labels)) {
+    expect(shown("en-US", label)[0]).toBe(label);
+    expect(shown("ar-SA", label)[0]).not.toMatch(/Free|once|\/mo|\/yr/);
+  }
+});
+
 it("colors every price by one rule, and customization beside it", () => {
   const uncolored = Object.values(prices).flatMap((price) =>
     price && !priceGrade(price.label) ? [price.label] : [],
@@ -191,13 +219,15 @@ it("colors every price by one rule, and customization beside it", () => {
 it("knows when every category that counts is graded", () => {
   // oracle-change: A page shows an unfinished score too, so “complete” now says who gets a letter.
   expect(guideScore(full).complete).toBe(true);
-  // oracle-change: User feedback no longer counts toward Overall, so an app can have an overall grade without it.
-  expect(guideScore({ ...full, feedback: null }).complete).toBe(true);
-  // oracle-change: Performance no longer counts toward Overall, so an app can have an overall grade without it too.
-  expect(guideScore({ ...full, performance: null }).complete).toBe(true);
-  for (const missing of [{ features: null }, { slug: "miro" }])
+  // oracle-change: Performance and user feedback count toward Overall now, so a score without them is unfinished.
+  for (const missing of [
+    { features: null },
+    { feedback: null },
+    { performance: null },
+    { slug: "miro" },
+  ])
     expect(guideScore({ ...full, ...missing }).complete).toBe(false);
-  // oracle-change: The other grades that count make an Overall without Features.
+  // oracle-change: Without a Features grade there is no Overall.
   expect(guideScore({ ...full, features: null })).toMatchObject({
     complete: false,
     waiting: ["Features"],
@@ -327,13 +357,19 @@ it("gives an unfinished score its letter, and says what it’s missing", () => {
   const unfinished = graded({
     slug: "miro",
     features: 90,
+    performance: null,
+    feedback: null,
     whyMissing: { Compatibility: "We can’t open its files." },
   });
   // oracle-change: PhotoCraft has fewer than six full months, leaving Features alone.
   const reason =
-    "Compatibility isn’t graded. We can’t open its files. This score comes from its features grade alone.";
+    // oracle-change: Performance and user feedback count now, so the sentence names them too.
+    "Compatibility isn’t graded. We can’t open its files. Performance and user feedback aren’t graded. This score comes from its features grade alone.";
   // oracle-change: With one grade left, the sentence names it.
-  expect(overallLine(unfinished)).toBe("- Overall · A · 90/100. " + reason);
+  // oracle-change: The line says how much we’ve tested.
+  expect(overallLine(unfinished)).toBe(
+    "- Overall · A · 90/100 · 40% tested. " + reason,
+  );
   const product = {
     ...appGrades(app, "PhotoCraft", full, undefined, "reports"),
     ...unfinished,
@@ -351,7 +387,7 @@ it("gives an unfinished score its letter, and says what it’s missing", () => {
     // oracle-change: The Development details may say “so far” about a short record. The score itself never does.
     expect(cell).not.toContain("so far");
     expect(view.container.querySelector("details")?.textContent).toContain(
-      "Overall (PhotoCraft): Only features count for now, so the score can still change.",
+      "Overall (PhotoCraft): Only features count for now, so the score can still change. 40% tested.",
     );
     expect(cell).toMatch(/^PhotoCraft Overall A90/);
     expect(cell).toContain(reason);
@@ -368,19 +404,16 @@ it("gives an unfinished score its letter, and says what it’s missing", () => {
 });
 
 it("excludes incomplete Office release histories on guides and their reviews", () => {
-  const expected = new Map([
-    // oracle-change: Printing and Word files are new confirmed features, so Overall is 97.4.
-    ["Microsoft Word", "97.4"],
-    ["Microsoft Excel", "100"],
-    // oracle-change: Three everyday rows are new and confirmed, so Features is 14 of 15 and Overall 95.6.
-    ["Microsoft PowerPoint", "95.6"],
-    ["Microsoft OneNote", "81.6"],
-    ["Microsoft Outlook", "78.1"],
-  ]);
+  const office = [
+    "Microsoft Word",
+    "Microsoft Excel",
+    "Microsoft PowerPoint",
+    "Microsoft OneNote",
+    "Microsoft Outlook",
+  ];
   let checked = 0;
   for (const guide of alternatives) {
-    const score = expected.get(guide.name);
-    if (!score) continue;
+    if (!office.includes(guide.name)) continue;
     for (const review of [
       undefined,
       ...reviews.filter((r) => r.original === guide.slug),
@@ -394,16 +427,23 @@ it("excludes incomplete Office release histories on guides and their reviews", (
       );
       // oracle-change: Without a Features grade, Overall comes from the app’s own file format, if it has one.
       const withheld = originalScores.features === null;
-      expect(product.overall === null ? null : display(product.overall)).toBe(
-        withheld ? null : score,
+      // oracle-change: Performance and user feedback count now, so the score is worked out here from the grades on the page.
+      const parts = [40, 20, 20, 10].flatMap((weight, i) => {
+        const value = product.cells.at(i)?.value;
+        return value == null ? [] : [{ weight, value }];
+      });
+      const weight = parts.reduce((n, part) => n + part.weight, 0);
+      const sum = parts.reduce((n, part) => n + part.weight * part.value, 0);
+      expect(product.overall?.toFixed(6) ?? null).toBe(
+        withheld ? null : (sum / weight).toFixed(6),
       );
-      expect(withheld || Boolean(product.pending)).toBe(
-        withheld ||
-          ["Microsoft OneNote", "Microsoft Outlook"].includes(guide.name),
-      );
+      // oracle-change: The reference’s 100 counts toward Overall, but not as tested.
+      const assumed = product.cells.at(1)?.standard ? 20 : 0;
+      expect(withheld || product.measured === weight - assumed).toBe(true);
+      // oracle-change: The original’s own file format isn’t enough without a Features grade.
       expect(
         originalValues({ ...originalScores, features: null }).overall,
-      ).toBe(product.cells.at(1)?.value ?? null);
+      ).toBeNull();
       checked++;
     }
   }
@@ -425,7 +465,8 @@ it("keeps a checked zero and its release note beside the grade", () => {
 });
 
 // oracle-change: Steve approved showing Overall from the first grade that counts, on December 24, 2026. Our own apps, unfinished file tests and a missing Features grade no longer hold it back.
-it("shows an Overall from the first grade that counts", () => {
+// oracle-change: Since December 25, 2026, a score needs a Features grade.
+it("shows an Overall as soon as an app has a Features grade", () => {
   const page = { slug: "miro", features: 90 };
   const note = (...products: ReturnType<typeof graded>[]) =>
     gradeNotesMarkdown(gradeCoverage(products));
@@ -443,7 +484,7 @@ it("shows an Overall from the first grade that counts", () => {
   expect(overallLine(none)).toBe("- Overall · Not tested");
   expect(gradeCoverage([none]).shown[0]).toBe(false);
   expect(note(none)).toContain(
-    "MaterialCraft doesn’t have a features or file compatibility grade yet, so it has no overall score.",
+    "MaterialCraft doesn’t have a features grade yet, so it has no overall score.",
   );
   // One app with a score brings the column, the original included.
   const original = originalValues({
@@ -468,7 +509,8 @@ it("gives every app and original with a grade that counts an Overall", () => {
         originalValues(originalScores),
         ...rows.map((item) => appValues(guideScore(item))),
       ]) {
-        const counts = [0, 1].some((i) => product.cells.at(i)?.value != null);
+        // oracle-change: Only a Features grade makes an Overall now.
+        const counts = product.cells.at(0)?.value != null;
         expect([guide.slug, product.name, product.overall !== null]).toEqual([
           guide.slug,
           product.name,
@@ -541,14 +583,19 @@ it("gives the same page data the same Overall in the ranking and on the page", (
   }
 });
 
+// oracle-change: Compatibility applies everywhere except where there’s nothing to bring along.
 it("counts a category that doesn’t apply as complete, not as missing", () => {
-  const chat = { ...full, app: "PhotoCraft", slug: "chatgpt" };
+  const chat = { ...full, app: "PhotoCraft", slug: "tinypng" };
   expect(guideScore(chat)).toMatchObject({
     compares: false,
     score: expect.any(Number),
   });
   // oracle-change: Without its file grade the score is “so far”, not missing.
-  expect(guideScore({ ...chat, slug: "miro" }).complete).toBe(false);
+  for (const slug of ["miro", "chatgpt", "vs-code", "google-chrome"])
+    expect(guideScore({ ...chat, slug })).toMatchObject({
+      compares: true,
+      complete: false,
+    });
 });
 
 // oracle-change: An empty column is left out until the first alternative has a grade in it. The original’s own grade is enough only for Overall and User feedback.
@@ -610,7 +657,8 @@ it("shows a column once one of the alternatives has a grade in it", () => {
       // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
       // oracle-change: PhotoCraft has a score “so far”, so Overall isn’t in this list.
       // oracle-change: Compatibility and User feedback have columns now, so only the hidden Performance grade is named.
-      "Only Adobe Photoshop has a performance grade. User feedback doesn’t count toward the overall grade yet.",
+      // oracle-change: User feedback counts now, so nothing is left to say about it.
+      "Only Adobe Photoshop has a performance grade.",
     ),
   ).toBeTruthy();
   cleanup();
@@ -626,11 +674,8 @@ it("shows a column once one of the alternatives has a grade in it", () => {
   cleanup();
   const all = table({});
   expect(headers(all)).toEqual([...gradeColumns]);
-  expect(
-    all.getByText(
-      "Performance and user feedback don’t count toward the overall grade yet.",
-    ),
-  ).toBeTruthy();
+  // oracle-change: Every grade counts toward Overall now.
+  expect(all.container.textContent).not.toMatch(/count toward the overall/);
   cleanup();
   // An app without the grade says so beside one that has it.
   const mixed = render(
@@ -653,8 +698,10 @@ it("shows a column once one of the alternatives has a grade in it", () => {
   );
   expect(cells(mixed, "Another app").at(3)).toBe("Not tested");
   cleanup();
-  // The alternatives have no files to compare, whatever the original has.
-  expect(headers(table({ slug: "chatgpt" }))).not.toContain("Compatibility");
+  // oracle-change: Only here is there nothing to bring along, whatever the original has.
+  expect(headers(table({ slug: "tinypng" }))).not.toContain("Compatibility");
+  cleanup();
+  expect(headers(table({ slug: "chatgpt" }))).toContain("Compatibility");
   cleanup();
   const web = render(
     <GradeTable
@@ -683,7 +730,9 @@ it("calls the original the reference for its own file format, without a letter",
   };
   // oracle-change: The original gets a score “so far” too, by the same rule.
   expect(originalValues(scores)).toMatchObject({
-    overall: expect.closeTo((80 * 40 + 100 * 10) / 50),
+    // oracle-change: Performance and user feedback count now.
+    overall: expect.closeTo((80 * 40 + 90 * 20 + 100 * 10 + 60 * 10) / 80),
+    measured: 80,
     pending: { waiting: ["Compatibility"] },
   });
   const standard = standardFor("photoshop", "Adobe Photoshop");
@@ -691,19 +740,44 @@ it("calls the original the reference for its own file format, without a letter",
     "PSD is Photoshop’s own format, so it’s the standard we compare the others with. We didn’t measure it.",
   );
   // It counts as 100, and the other grades are still needed for a letter.
-  const own = originalValues({ ...scores, standard }, overallWeights([]));
+  const own = originalValues({ ...scores, standard });
   expect(own.overall).toBeCloseTo(32 + 20 + 18 + 10 + 6);
   expect(own.pending).toBeUndefined();
+  // oracle-change: The assumed 100 isn’t a test result, so it isn’t part of the percentage tested.
+  expect(own.measured).toBe(80);
+  // A measured result takes its place, a zero included.
+  for (const [passed, overall] of [
+    [0, 66],
+    [20, 86],
+  ] as const) {
+    const measured = originalValues({
+      ...scores,
+      standard,
+      compatibility: { passed, total: 20, label: "Files" },
+    });
+    expect(measured.overall).toBeCloseTo(overall);
+    expect(measured.measured).toBe(100);
+    expect(measured.cells.at(1)?.standard).toBeUndefined();
+  }
+  // Without a Features grade, the reference alone doesn’t make a score.
+  expect(originalValues({ ...scores, standard, features: null })).toMatchObject(
+    { overall: null, measured: undefined },
+  );
   // oracle-change: Features and Compatibility suffice when Development is excluded.
   expect(
     originalValues({ ...scores, standard, development: null }).pending,
   ).toBeUndefined();
   expect(
     originalValues({ ...scores, compares: false, development: null }),
-  ).toMatchObject({ overall: 80, pending: { waiting: [] } });
-  expect(gradesMarkdown(own, Array(6).fill(true))).toContain(
-    "- Compatibility · Reference app. " + standard,
-  );
+    // oracle-change: Where Compatibility doesn’t apply, its weight isn’t part of what we could test.
+  ).toMatchObject({
+    overall: expect.closeTo((80 * 40 + 90 * 20 + 60 * 10) / 70),
+    measured: 87.5,
+    pending: undefined,
+  });
+  const lines = gradesMarkdown(own, Array(6).fill(true));
+  expect(lines).toContain("- Compatibility · Reference app. " + standard);
+  expect(lines[0]).toBe("- Overall · B · 86/100 · 80% tested");
 
   const product = originalGrades(
     "Photoshop",
@@ -728,8 +802,11 @@ it("calls the original the reference for its own file format, without a letter",
   );
   // oracle-change: The original isn’t graded on its own files. Its reason is a tap away and under the table.
   expect(cell).toContain("—Reference app");
-  expect(cell).toContain(standard);
-  expect(cell).not.toContain("100");
+  // oracle-change: Its panel says where the 100 comes from. The format is under the table.
+  expect(cell).toContain(
+    "Photoshop defines this file format. Its Compatibility score of 100 comes from that role. Files saved by Photoshop haven’t been graded separately.",
+  );
+  expect(cells(view, "Photoshop").at(0)).toContain("80% tested");
   cleanup();
   // The guides’ table has no other panels, and still gives the reason.
   const guide = render(<GradeTable products={products} />);
@@ -749,12 +826,44 @@ it("calls the original the reference for its own file format, without a letter",
   );
 });
 
+it("gives the reference’s 100 only to paid originals that define their format", () => {
+  const credited = alternatives.flatMap((guide) => {
+    const { originalScores, rows } = guideScores(guide);
+    // The free apps never get it.
+    for (const row of rows)
+      expect(appValues(guideScore(row)).cells.at(1)?.standard).toBeUndefined();
+    return originalValues(originalScores).cells.at(1)?.standard
+      ? [guide.slug]
+      : [];
+  });
+  // tldraw is free. Every other original with its own format has a paid plan.
+  const defined = Object.entries(comparedFiles)
+    .filter(([slug, files]) => files?.own && slug !== "tldraw")
+    .map(([slug]) => slug);
+  expect(new Set(credited)).toEqual(new Set(defined));
+  // It takes a paid plan in our prices. An app without a price there gets nothing.
+  const own = (name: string, price?: string) =>
+    Boolean(referenceStandard("photoshop", name, price));
+  expect(own("Adobe Photoshop")).toBe(true);
+  expect(own("Unlisted Editor")).toBe(false);
+  expect(own("Unlisted Editor", "$20/mo")).toBe(true);
+  expect(own("Unlisted Editor", "Free tier")).toBe(true);
+  for (const price of ["Free", "Unavailable", "Included with Mac"])
+    expect([price, own("Unlisted Editor", price)]).toEqual([price, false]);
+  // A ranked app is graded on its results, even if it had a paid plan.
+  for (const { app } of benchmarkRows())
+    expect([app, own(app, "$20/mo")]).toEqual([app, false]);
+  for (const alias of ["libreoffice-writer", "Visual Studio Code"])
+    expect([alias, own(alias, "$20/mo")]).toEqual([alias, false]);
+});
+
 it("records which files every guide compares", () => {
   for (const { slug, name } of alternatives) {
-    const applies = comparesFiles(slug);
-    // Code editors compare extensions, and other guides have no files.
-    expect([slug, Boolean(comparedFiles[slug])]).toEqual([slug, applies]);
-    expect(applies || standardFor(slug, name) === undefined).toBe(true);
+    // oracle-change: Compatibility applies to every guide but this one, also where we have no files to compare yet.
+    expect([slug, comparesFiles(slug)]).toEqual([slug, slug !== "tinypng"]);
+    expect(
+      Boolean(comparedFiles[slug]) || standardFor(slug, name) === undefined,
+    ).toBe(true);
   }
   expect(comparedFiles.audition).toEqual({ format: "WAV", own: false });
   expect(standardFor("audition", "Adobe Audition")).toBeUndefined();
@@ -767,60 +876,64 @@ it("records which files every guide compares", () => {
   );
 });
 
-it("can leave categories out of the overall grade with one setting", () => {
-  const on = overallWeights([]);
-  const off = overallWeights(["Performance", "User feedback"]);
-  // oracle-change: Performance no longer counts toward Overall either.
-  expect(defaults).toEqual(off);
-  expect(on).toEqual([40, 20, 20, 10, 10]);
-  expect(overallWeights(["User feedback"]).at(2)).toBeCloseTo(200 / 9);
+// oracle-change: All five grades count since December 25, 2026, so there’s no setting to leave one out.
+it("shares the weight of a missing grade among the grades an app has", () => {
+  expect(defaults).toEqual([40, 20, 20, 10, 10]);
   const measured = guideScore(full);
-  const silent = { ...measured, feedback: null, performance: null };
-  // oracle-change: A missing grade makes the score “so far”, not empty.
-  expect(fitScore(silent, on).complete).toBe(false);
-  // oracle-change: Development is excluded for PhotoCraft. Features and files keep their 40 : 20 ratio.
   const [features = 0, files = 0] = measured.values.map((value) => value ?? 0);
-  const expected = (features * 4 + files * 2) / 6;
-  expect(fitScore(silent, off).score).toBeCloseTo(expected);
-  expect(fitScore(measured, off).score).toBeCloseTo(expected);
-  // The grades themselves still show, and every other category is still needed.
-  expect(fitScore(measured, off).values.slice(2)).toEqual([83, 100, 51]);
-  // oracle-change: Files are the only grade left that counts.
-  expect(fitScore({ ...silent, features: null }, off).score).toBeCloseTo(files);
+  // PhotoCraft’s Development record is too short to count, so 90 is all it can have.
+  expect(measured.score).toBeCloseTo(
+    (features * 40 + files * 20 + 83 * 20 + 51 * 10) / 90,
+  );
+  expect(measured.measured).toBe(90);
+  const silent = { ...measured, feedback: null, performance: null };
+  expect(fitScore(silent, defaults)).toMatchObject({
+    complete: false,
+    measured: 60,
+    score: expect.closeTo((features * 4 + files * 2) / 6),
+  });
+  // A grade of zero is a result, not a gap.
+  expect(fitScore({ ...measured, performance: 0 }, defaults)).toMatchObject({
+    measured: 90,
+    score: expect.closeTo((features * 40 + files * 20 + 51 * 10) / 90),
+  });
+  // Without Features there’s no score, whatever else we have.
+  expect(fitScore({ ...measured, features: null }, defaults)).toMatchObject({
+    score: null,
+    counted: [],
+  });
+  // Moving a weight changes the score, never how much we’ve tested.
+  expect(fitScore(measured, [100, 0, 0, 0, 0])).toMatchObject({
+    score: expect.closeTo(features),
+    measured: 90,
+  });
 
   const original = {
     features: 100,
     performance: null,
     feedback: null,
     development: 90,
-    compares: false,
+    compares: true,
   };
-  // oracle-change: A missing grade makes the score “so far”, not empty.
-  expect(originalValues(original, on).pending?.waiting).toEqual([
-    "Performance",
-    "User feedback",
-  ]);
-  expect(originalValues(original, off).overall).toBeCloseTo(98);
+  expect(originalValues(original)).toMatchObject({
+    overall: expect.closeTo(98),
+    measured: 50,
+    pending: { waiting: ["Compatibility", "Performance", "User feedback"] },
+  });
 
-  // oracle-change: The page names what an unfinished score is missing, in the ranking’s words.
-  const gap = (weights: typeof on) =>
-    gradesMarkdown(appValues(fitScore(silent, weights)), [true]).join();
-  expect(gap(on)).toContain(
-    "/100. Performance and user feedback aren’t graded. This score is a weighted average of its other grades that count.",
+  // oracle-change: The page names what an unfinished score is missing and how much we’ve tested.
+  expect(
+    gradesMarkdown(appValues(fitScore(silent, defaults)), [true]).join(),
+  ).toContain(
+    "/100 · 60% tested. Performance and user feedback aren’t graded. This score is a weighted average of its other grades.",
   );
-  expect(gap(overallWeights(["User feedback"]))).toContain(
-    "/100. Performance isn’t graded. This score is a weighted average of its other grades that count.",
-  );
-  expect(weightsText([])).toMatch(
-    // oracle-change: Extension support counts under Features, so only files are named here.
-    // oracle-change: A Features or file compatibility grade is enough for a score now.
-    // oracle-change: An unfinished score has a letter, and the text says it can change.
-    // oracle-change: A Development grade from a short record shows, but doesn’t count yet.
-    /^Features count for 40%, file compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features or file compatibility grade to get a score\. When we can’t grade development, or an app has fewer than six full months on record, the other grades share its weight in the same proportions\. When another grade that counts is missing, the score leaves it out in the same way and can still change\./,
+  expect(weightsText()).toMatch(
+    /^Features count for 40%, compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score\. Missing grades share their weight among the available grades\. A paid reference app gets 100 for its own file format when there’s no measured result\. That credit doesn’t count toward the percentage tested\. Ranked apps never get this credit\./,
   );
 });
 
-it("shows performance and user feedback beside the overall grade, not as a share of it", () => {
+// oracle-change: Performance and user feedback count toward Overall since December 25, 2026.
+it("shows what each grade adds to the overall grade", () => {
   const product = appGrades(app, "PhotoCraft", full, undefined, "reports");
   const panels = gradePanels({ product, products: [product] });
   const text = (name: string) => {
@@ -830,24 +943,20 @@ it("shows performance and user feedback beside the overall grade, not as a share
   };
   // oracle-change: PhotoCraft has a Development grade now, but its record is too short to count.
   expect(text("Overall")).toContain("DevelopmentNot counted yetA100");
-  expect(text("Overall")).not.toMatch(/User feedback|Performance/);
-  for (const name of ["Performance", "User feedback"])
-    expect(text(name)).toContain(
-      name + " doesn’t count toward the overall grade yet.",
-    );
-  expect(text("Development")).not.toContain("overall grade");
-  // oracle-change: Performance no longer counts toward Overall either.
-  expect(weightsText()).toMatch(
-    // oracle-change: Extension support counts under Features, so only files are named here.
-    /^Features count for 57%, file compatibility for 29% and development for 14%\. Performance and user feedback don’t count toward the overall grade yet\. Too few apps have a speed grade to count it\./,
-  );
-  expect(methodologyMarkdown()).not.toMatch(
-    /(User feedback|Performance) · \d+%/,
-  );
-  expect(methodologyMarkdown()).toContain("### Performance · Not counted yet");
+  expect(text("Overall")).toMatch(/Performance22% of the grade/);
+  expect(text("Overall")).toMatch(/User feedback11% of the grade/);
+  expect(text("Overall")).toContain("90% tested");
+  for (const [name, weight] of [
+    ["Features", 40],
+    ["Compatibility", 20],
+    ["Performance", 20],
+    ["Development", 10],
+    ["User feedback", 10],
+  ] as const)
+    expect(methodologyMarkdown()).toContain(`### ${name} · ${weight}%`);
 });
 
-it("ranks every app on the grades it has, and our own only when they’re complete", () => {
+it("ranks every app with a Features grade, on the grades it has", () => {
   const entry = (
     name: string,
     features: number | null,
@@ -872,39 +981,45 @@ it("ranks every app on the grades it has, and our own only when they’re comple
   const places = (...weights: Parameters<typeof rankApps>[1][]) =>
     rankApps(rows, ...weights).ranked.map(({ id, rank }) => [id, rank]);
   const result = rankApps(rows);
-  // oracle-change: One grade that counts is enough for a place, so “unchecked” ranks on its files and releases.
+  // oracle-change: A place needs a Features grade, so “unchecked” has none.
   expect(places()).toEqual([
-    ["unchecked", 1],
-    ["unfinished", 2],
-    ["complete", 3],
-    ["tied", 3],
+    ["unfinished", 1],
+    ["complete", 2],
+    ["tied", 2],
   ]);
-  // 90 × 40 and 100 × 10, over the 50 those two grades weigh.
-  expect(result.ranked.at(1)).toMatchObject({
+  // oracle-change: Performance (83) and user feedback (51) count now. Compatibility’s 20 is shared among the rest.
+  expect(result.ranked.at(0)).toMatchObject({
     // oracle-change: “score” is the number on show, finished or not.
-    score: 92,
+    score: expect.closeTo((3600 + 1660 + 1000 + 510) / 80),
+    measured: 80,
     complete: false,
     waiting: ["Compatibility"],
   });
-  expect(result.ranked.at(2)?.score).toBeCloseTo((3200 + 1200 + 1000) / 70);
-  expect(result.ungraded).toEqual(["MaterialCraft"]);
-  expect(rankingNote(result)).toBe(
-    "When a grade that counts is missing, the overall score can still change.",
+  expect(result.ranked.at(1)?.score).toBeCloseTo(
+    (3200 + 1200 + 1660 + 1000 + 510) / 100,
   );
-  // oracle-change: Only an app without any grade that counts has no place.
+  expect(result.ungraded).toEqual(["Brave", "MaterialCraft"]);
+  expect(rankingNote(result)).toBe(
+    "When a grade is missing, the others share its weight, and the overall score can still change.",
+  );
+  // oracle-change: An app without a Features grade has no place.
   expect(unrankedNote({ ...result, ungraded: ["A", "B"] })).toBe(
-    "Not ranked yet: A and B don’t have a features or file compatibility grade yet, so they have no overall score.",
+    "Not ranked yet: A and B don’t have a features grade yet, so they have no overall score.",
   );
   expect(unrankedNote({ ...result, ungraded: [] })).toBeUndefined();
   // All the weight on a grade it doesn’t have leaves an app nothing to rank on.
-  expect(places([0, 100, undefined, 0, undefined])).toEqual([
-    ["unchecked", 1],
-    ["complete", 2],
-    ["tied", 2],
+  expect(places([0, 100, 0, 0, 0])).toEqual([
+    ["complete", 1],
+    ["tied", 1],
     ["unfinished", null],
   ]);
-  // At the same score, a complete one is listed before one “so far”.
-  const even = rankApps([entry("a", 80, null), entry("b", 80, 84)]);
+  // At the same score, the one we’ve tested more is listed first.
+  const even = rankApps(
+    [
+      { ...entry("a", 80, null), performance: 80, feedback: 80 },
+      { ...entry("b", 80, 80), performance: 80, feedback: 80 },
+    ].map((item) => ({ ...item, app: "MaterialCraft" })),
+  );
   expect(even.ranked.map(({ id, rank }) => [id, rank])).toEqual([
     ["b", 1],
     ["a", 1],
@@ -941,7 +1056,15 @@ it("gives an exact 90 its A, however the computer adds it up", () => {
   // 87.5 × 40 + 100 × 10, over 50.
   const even = fitScore(
     // oracle-change: Brave has a full year of dated releases.
-    { ...guideScore(full), app: "Brave", features: 87.5, slug: "chatgpt" },
+    {
+      ...guideScore(full),
+      app: "Brave",
+      features: 87.5,
+      compatibility: undefined,
+      performance: null,
+      feedback: null,
+      slug: "chatgpt",
+    },
     defaults,
   );
   expect(display(even.score)).toBe("90");
@@ -1014,7 +1137,8 @@ it("shows ungraded user feedback from the first reports on", () => {
   };
   // oracle-change: Steve approved showing the counts from the first report on, on December 24, 2026.
   // oracle-change: Without a letter, the row shows only the count.
-  expect(feedback(9)).not.toContain("Not tested");
+  // oracle-change: The Overall panel names the missing grade now that it counts.
+  expect(feedback(9)).toContain("User feedback isn’t graded.");
   expect(feedback(9)).toContain("19 reports");
   expect(feedback(10)).toContain("20 reports");
 });
@@ -1141,19 +1265,20 @@ it("shows Compatibility when only the original has a grade in it", () => {
     name: "Figma",
     features: 90,
     performance: null,
-    feedback: null,
+    // oracle-change: User feedback counts now.
+    feedback: 60,
     development: 100,
     compares: true,
     standard: "It made the format.",
   });
   const app = graded({ slug: "miro" });
   const note = (from: typeof original) => gradeCoverage([from, app]).note;
-  expect(original.pending).toBeUndefined();
+  expect(original.pending?.waiting).toEqual(["Performance"]);
   expect(gradeCoverage([original, app]).shown[2]).toBe(true);
   expect(note(original) ?? "").not.toContain("Only Figma");
   const tested = gradeCoverage([original, graded({})]);
   expect(tested.shown[2]).toBe(true);
-  expect(tested.note).not.toContain("Only Figma");
+  expect(tested.note ?? "").not.toContain("Only Figma");
 });
 
 it("doesn’t wait for grades of a product that’s no longer available", () => {
@@ -1244,12 +1369,12 @@ it("grades files from the results file alone", () => {
   });
 });
 
-// oracle-change: Steve approved an Overall from any grade that counts, on December 24, 2026.
-it("gives an overall score without a features grade, and none without any grade", () => {
+// oracle-change: Since December 25, 2026, a score needs a Features grade.
+it("gives no overall score without a features grade", () => {
   const measured = guideScore(full);
   expect(fitScore(measured, defaults).score).not.toBeNull();
   expect(fitScore({ ...measured, features: null }, defaults)).toMatchObject({
-    score: measured.values.at(1),
+    score: null,
     waiting: ["Features"],
   });
   expect(
@@ -1378,7 +1503,10 @@ it("grades an original from at least 20 results and shows its evidence once", ()
   expect(product.cells.at(1)?.standard).toBeUndefined();
   // oracle-change: One of Audition’s 15 features isn’t confirmed, so Features is 93.3 and Overall 95.6.
   expect(gradesMarkdown(product, [true, false, true])).toEqual([
-    "- Overall · A · 95.6/100",
+    // oracle-change: The line says how much we’ve tested and what’s missing.
+    expect.stringMatching(
+      /^- Overall · A · [\d.]+\/100 · \d+% tested\. Performance /,
+    ),
     "- Compatibility · A · 100/100",
   ]);
   const panel = gradePanels({

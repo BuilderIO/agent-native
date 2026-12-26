@@ -1,4 +1,4 @@
-# CapCut and Shotcut speed test · December 24, 2026
+# CapCut, Shotcut and Kdenlive speed test · December 24 and 25, 2026
 
 ## Result
 
@@ -6,6 +6,7 @@
 | ---------------- | ------ | ------ | --------------------- |
 | CapCut 10.0.0    | 100.00 | A      | 100.00 to 100.00      |
 | Shotcut 26.11.15 | 43.23  | D      | 42.47 to 43.21        |
+| Kdenlive 26.12.0 | 27.07  | D      | 27.00 to 27.11        |
 
 We timed opening until the screen stopped changing. Shotcut’s “Opening” message disappeared 4.5 to 5 seconds after the project appeared. Without that wait, Shotcut showed the project in 0.39 seconds versus 1.18 seconds for CapCut. Excluding that message and a hover icon on a clip thumbnail after import in CapCut changes the grades to B for CapCut and C for Shotcut. We didn’t test when either app would accept the next click.
 
@@ -13,16 +14,20 @@ All four jobs counted. The table rounds to hundredths of a second. The calculati
 
 ## Seconds per round
 
-| Job                        | App                                      | Round 1 | Round 2 | Round 3 | Median |
-| -------------------------- | ---------------------------------------- | ------- | ------- | ------- | ------ |
-| Open the project           | CapCut                                   | 1.18    | 1.17    | 1.18    | 1.18   |
-|                            | Shotcut (includes the “Opening” message) | 5.42    | 4.94    | 4.92    | 4.94   |
-| Import ten clips and music | CapCut                                   | 1.17    | 1.19    | 1.20    | 1.19   |
-|                            | Shotcut                                  | 2.19    | 2.13    | 2.16    | 2.16   |
-| Eight jumps, added up      | CapCut                                   | 0.49    | 0.49    | 0.48    | 0.49   |
-|                            | Shotcut                                  | 3.19    | 3.19    | 3.27    | 3.19   |
-| Export one minute          | CapCut                                   | 4.83    | 4.86    | 4.84    | 4.84   |
-|                            | Shotcut                                  | 8.83    | 8.85    | 8.82    | 8.83   |
+| Job                                                   | App                                      | Round 1 | Round 2 | Round 3 | Median |
+| ----------------------------------------------------- | ---------------------------------------- | ------- | ------- | ------- | ------ |
+| Open a 10-minute 1080p project                        | CapCut                                   | 1.18    | 1.17    | 1.18    | 1.18   |
+|                                                       | Shotcut (includes the “Opening” message) | 5.42    | 4.94    | 4.92    | 4.94   |
+|                                                       | Kdenlive                                 | 4.34    | 4.32    | 4.31    | 4.32   |
+| Import 10 one-minute clips and a 10-minute soundtrack | CapCut                                   | 1.17    | 1.19    | 1.20    | 1.19   |
+|                                                       | Shotcut                                  | 2.19    | 2.13    | 2.16    | 2.16   |
+|                                                       | Kdenlive                                 | 8.60    | 8.66    | 8.65    | 8.65   |
+| Jump to 8 points in a 10-minute edit                  | CapCut                                   | 0.49    | 0.49    | 0.48    | 0.49   |
+|                                                       | Shotcut                                  | 3.19    | 3.19    | 3.27    | 3.19   |
+|                                                       | Kdenlive                                 | 5.75    | 5.73    | 5.70    | 5.73   |
+| Export 1 minute of 1080p video                        | CapCut                                   | 4.83    | 4.86    | 4.84    | 4.84   |
+|                                                       | Shotcut                                  | 8.83    | 8.85    | 8.82    | 8.83   |
+|                                                       | Kdenlive                                 | 9.13    | 9.12    | 9.13    | 9.13   |
 
 - **Counted:** three rounds. The kit asks for rounds 4 and 5 if an app's slowest round in a job is more than 15% over its quickest. It didn't.
 - **Who went first:** CapCut in rounds 1 and 3, Shotcut in round 2.
@@ -30,12 +35,12 @@ All four jobs counted. The table rounds to hundredths of a second. The calculati
 
 ## What each job is
 
-Both apps got the same clips and the same edit, built by hand in each. Before every job the app was closed, its project and settings were put back, and it was started again. Starting the app isn't in the times.
+Both apps got the same ten generated one-minute 1080p clips, at 25 frames a second, each with its own color, white blocks and tones, and the same ten-minute WAV soundtrack: 11 files, 661,675,888 bytes in all. We built the same edit by hand in each app, with the clips back to back, the music and one title. Before every job the app was closed, its project and settings were put back, and it was started again. Starting the app isn't in the times.
 
-- **Open the project:** a ten-minute 1080p edit, 25 frames a second, ten clips, one title and music. We timed the project opening from the first click until the window settled. Shotcut required a double-click with 60 ms between clicks.
-- **Import ten clips and music:** into an empty project. Four waits added up: the import menu, the file window, the click on the first file, and confirming until the app has finished.
-- **Eight jumps:** eight clicks along the timeline of the ten-minute edit. Each wait ends when the preview stops changing. The eight waits are added up.
-- **Export one minute:** a one-minute version of the edit, as a 1080p H.264 file. From the step that opens the export view until the last change to the finished file.
+- **Open a 10-minute 1080p project:** from the first click on the recent project until the window stops changing. That includes Shotcut’s double-click, with 60 ms between clicks, and its fading “Opening” message. It measures the screen, not when the app is ready for another click.
+- **Import 10 one-minute clips and a 10-minute soundtrack:** into an empty project. Four waits added up: the import menu, the file list, the click on the first file, and confirming until the app has finished. That includes the hover icon in CapCut.
+- **Jump to 8 points in a 10-minute edit:** eight clicks along the timeline. Each wait ends when the full-quality preview stops changing. The eight waits are added up.
+- **Export 1 minute of 1080p video:** the first minute of the edit, as an H.264 MP4 file. We add up the waits from the step that opens the export view until the last change to the finished file. Pauses between our clicks aren't in the time.
 
 ## How we measured
 
@@ -88,3 +93,15 @@ We switched off automatic updates in the Mac’s own settings, but the rental co
 During export, CapCut did 2.62, 2.61 and 2.60 seconds of background work between our steps in rounds 1, 2 and 3. That time is outside the score. We measured none in the other jobs or in Shotcut.
 
 Giving 0.10 seconds for every action instead of every job would leave both grades unchanged.
+
+## Kdenlive, December 25
+
+We timed Kdenlive 26.12.0 on the Mac mini that had run CapCut and Shotcut the day before, with the same project, clips and export settings, in three rounds. CapCut’s and Shotcut’s times and grades didn’t change. The scores compare these three apps only.
+
+- **Sound wave:** We didn’t wait for Kdenlive to finish drawing the sound wave, which it does in the background. In CapCut and Shotcut it was part of the area we watched. If opening the project had counted until the sound wave was drawn, 8.4 seconds at the longest, Kdenlive would get 22.9, still a D.
+- **Import:** The clock runs until Kdenlive’s loading note is gone. The clips were in the list at least 4.6 seconds earlier. Without that note and two windows that were still moving, importing takes 4.0 seconds and exporting 8.6, and Kdenlive gets 33.2, still a D. With both changes together it gets 28.2, a D.
+- **Choosing the files:** In Kdenlive we clicked OK to import them, and that click counts. Marking all 11 files wasn’t timed in any app.
+- **Reader:** A separate reader checked the practice pictures without seeing the times and agreed with our clock on 10 of 13 steps. In the other three the clock waited for the loading note or a moving window.
+- **Other programs’ load:** 6.1% at most, and never more than 5.0 points apart between the apps, inside our limit of 10. We didn’t record how much processor time our own checks took.
+- **Set aside:** Two series stopped before any counted round, because Kdenlive was still drawing clip pictures or the sound wave when our tool took its comparison picture. That was our setup. We kept all three counted rounds.
+- Kdenlive didn’t crash in the counted rounds.

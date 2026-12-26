@@ -134,19 +134,19 @@ export const figmaAlternatives: AlternativesGuide = {
           },
         },
         {
-          src: img + "figcraft-dev.webp",
-          width: 1440,
-          height: 900,
-          alt: "FigCraft 0.20.0 in developer view with a Trail Pass Card component, a 28 px spacing guide on the canvas, and Layout sizes, Fills and CSS code in the right panel",
+          src: "/store-preview/guides/figcraft/figcraft-developer.webp",
+          width: 2880,
+          height: 1800,
+          alt: "A coffee app screen in FigCraft’s developer view, with the selected button’s size, position, corner radius, color and CSS in the right panel",
         },
       ],
       review: {
         intro:
           "**You can start drawing in FigCraft without an account** and keep your designs on your computer.",
         good: [
-          "**You can go from sketch to handoff in one free app.** FigCraft’s documentation describes linking screens into a prototype and giving developers the sizes, colors and code.",
+          "**Sketch, prototype and developer handoff are in one free app, according to its documentation.** It describes linking screens into a prototype and giving developers the sizes, colors and code.",
           "**Try a new layout without losing the old one.** FigCraft’s documentation says you can name and keep earlier versions in the same file.",
-          "**Reuse the same button across screens.** Change the main button and its copies follow.",
+          "**Reuse the same button across screens.** According to its documentation, changing the main button updates its copies.",
         ],
         bad: [
           "**A client sees a simpler prototype.** FigCraft’s documentation says the exported web page leaves out scrolling and overlays.",
@@ -269,7 +269,7 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     design: {
       intro:
-        "Our open-source app Agent-Native Design is designed to turn a description into a web page, though we haven’t tested it for this guide.",
+        "Our open-source app Agent-Native Design turns a description into a web page, according to its documentation, but we haven’t tested it for this guide.",
       slides: [
         {
           src: "/store-preview/apps/design.webp",
@@ -288,21 +288,21 @@ export const figmaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native Design, which we make, is for starting a web page or app from a description. Its documentation says an agent can turn your description into several designs, and you pick one and adjust its layers and settings. **It suits a new web page or app idea better than a drawer full of old Figma files.**",
+          "Agent-Native Design, which we make, is for starting a web page or app from a description. Its documentation says an agent can turn your description into several designs, and you pick one and adjust its layers and settings. **On paper it suits a new web page or app idea better than a drawer full of old Figma files, though we haven’t tested it.**",
         good: [
-          "**What you design already works.** Each screen is a real web page, so buttons and menus can respond, and the links between screens work when you present.",
-          "**You can point at a problem and have it fixed.** Pin a comment to a button and send it to the agent, which changes that part and replies.",
-          "**Developers start from real code.** They can copy the page’s HTML, download it or hand it to their own coding agent with a ready-made prompt.",
+          "**Screens are real web pages, according to its documentation**, so buttons and menus can respond and links between screens work when you present.",
+          "**You can point at a problem and ask the agent to fix it.** You pin a comment to a button and send it to the agent, which changes that part and replies.",
+          "**Developers can start from the page’s HTML.** They can copy it, download it or hand it to their own coding agent with a ready-made prompt.",
         ],
         bad: [
           "**It can’t save a Figma file.** You can export a picture format that Figma opens as editable layers, but there’s no going back and forth with a team on Figma.",
           "**There’s no shared library of buttons and styles.** Change a button and its copies follow only when you keep the design inside the app. That link doesn’t work when the design connects to your own code.",
-          "**Imported Figma designs are translated, not opened.** Figma files become web pages, so some effects are approximated and some shapes turn into flat pictures. You get a report of what changed.",
+          "**Imported Figma designs are translated, not opened.** Figma files become web pages, so some effects are approximated and some shapes turn into flat pictures. The guide says you get a report of what changed.",
         ],
         questions: [
           {
             q: "Do I have to use AI in Agent-Native Design?",
-            a: "No. You can skip the prompt, start with a blank page and draw frames, shapes and text yourself. The agent is what makes it different, though. If you’d never use it, FigCraft is closer to what you know.",
+            a: "The guide describes starting with a blank page and drawing frames, shapes and text yourself, with no prompt. The agent is what makes it different, though. If you’d never use it, FigCraft is closer to what you know.",
             sources: [["Agent-Native Design’s features", designDocs]],
           },
           {
@@ -317,7 +317,7 @@ export const figmaAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I bring a Figma design into Agent-Native Design?",
-            a: "Yes, in three ways: paste a Figma link, copy and paste a frame, or import the file. A very large file won’t import from your computer, so use its link instead.",
+            a: "The guide lists three ways: paste a Figma link, copy and paste a frame, or import the file. It says a very large file won’t import from your computer, so use its link instead.",
             sources: [["Agent-Native Design’s features", designDocs]],
           },
         ],
@@ -350,7 +350,7 @@ export const figmaAlternatives: AlternativesGuide = {
           app: "Agent-Native Design",
           cells: [
             { status: "missing", text: "No Figma file save" },
-            { status: "verified", text: "Working web pages" },
+            { status: "unknown", text: "Documented, untested" },
             "It exports pictures Figma can open as editable layers, not a Figma file you can send back and forth. Effects are approximated on import.",
           ],
         },
@@ -381,9 +381,6 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     {
       text: "FigCraft Mountain Weather picture: This is our own build with mods in it, not an untouched download.",
-    },
-    {
-      text: "FigCraft developer-view picture: FigCraft 0.20.0, developer view with spacing guides and CSS code on our own card design.",
     },
   ],
 };

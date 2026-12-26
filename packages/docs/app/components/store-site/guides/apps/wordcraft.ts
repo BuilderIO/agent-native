@@ -5,6 +5,7 @@ import {
   wordcraftList,
 } from "../clips";
 import type { AppGuide } from "../types";
+import { wordPerformance } from "../word-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordcraft: AppGuide = {
@@ -39,10 +40,10 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "If you know where to find Track Changes in Word, you’ll find it in WordCraft too. **It suits a letter or report you write on your own, but check the page breaks.** A paragraph can move without adding a page, and one long budget gained nine pages in our PDF test. Word macros don’t run, and you can’t edit live with other people.",
+      "**WordCraft suits a letter or report you write on your own.** If someone asks you to check a table on page 12, though, you might be looking at a different page. Even documents that kept their page count could have different line breaks.",
     good: [
       "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons.",
-      "**Most documents kept their page count.** We compared PDFs made by WordCraft’s command-line tool with the authors’ PDFs from Word. Check line breaks too, because a paragraph can move without adding a page.",
+      "**Most documents kept their page count.** In a separate test, we compared PDFs from WordCraft’s command-line tool with the authors’ PDFs from Word. The page counts matched for 18 of 22 documents.",
       "**You can organize a thesis by chapter.** WordCraft builds a contents list from your headings. Its documentation lists APA and MLA citations and support for Zotero. Try one chapter before moving a whole thesis.",
     ],
     bad: [
@@ -58,7 +59,8 @@ export const wordcraft: AppGuide = {
   snag: "Switching is harder if your team shares a single draft. In WordCraft, you’ll have to combine everyone’s edits yourself.",
   comparison: "Features",
   tradeoff:
-    "WordCraft shows tracked edits and comments beside your draft. Its documentation says the desktop app works offline and can compare two drafts. **Keep Word if you edit together or run Word macros.** In WordCraft you pass copies around. Its makers say WordCraft can record its own macros and preserve Word’s, but it can’t run Word’s macros. Save a copy before a big edit because there’s no version history.",
+    "**You can review changes offline in the desktop app.** WordCraft says that edition can also compare two drafts. If you automate work in Word, check which macros you need. WordCraft says it preserves Word macros but can run only its own.",
+  performance: wordPerformance.summary,
   compatibility: {
     heading: "What does WordCraft keep when you save a Word file?",
     table: {
@@ -97,9 +99,9 @@ export const wordcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to WordCraft if you mostly write and edit ordinary documents on your own** and want Word’s layout without the subscription. WordCraft also has a Linux edition. **Stay with Microsoft Word if a page number in the wrong place has consequences**, if you run macros, or if colleagues edit alongside you. **Stay with Google Docs if you write with other people most days.** You can try WordCraft without giving anything up: open copies of your own files in it for a week, then decide.",
+    "**Choose WordCraft for solo writing** if you like Word’s layout and want a free desktop app, including on Linux. Try a copy of a document you know well and check the pages your readers will refer to.\n\n**Keep Word for precise page references or Word macros.** If several people write in the same draft every day, **Google Docs makes that easier** than passing copies around.",
   feedback:
-    "We don’t count bug trackers or support forums here, because people usually go there to report problems. Most of WordCraft’s user feedback comes from Hacker News.",
+    "We don’t count bug trackers or support forums here, because people usually go there to report problems. About half of WordCraft’s user feedback comes from posts on X.",
   original: "word",
   method: [
     [
@@ -144,24 +146,16 @@ export const wordcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Often, but **check the page breaks before you print or send a page reference.** In our PDF test, 18 of 22 documents kept their page count. Long tables are the weak spot. A 44-page budget gained nine pages in WordCraft and kept its original length in ONLYOFFICE.",
+            "**Check the layout twice, once in WordCraft and again in Word.** Of 12 documents we could compare, only five looked right in WordCraft’s web edition. Nine looked right back in Word after a small edit. Just four looked right in both.\n\nA page count can hide smaller shifts, but long tables can change the length of the whole document. In a separate PDF test with WordCraft’s command-line tool, a 44-page budget grew to 53 pages. It stayed at 44 in ONLYOFFICE.",
           ],
         },
-      ],
-      credit: [
-        "The guide is by the ",
-        {
-          text: "University of Alberta Library",
-          href: "https://zenodo.org/records/15802038",
-        },
-        ", used under CC BY 4.0.",
       ],
     },
     {
       kind: "images",
       id: "reviewing",
       heading: "Can WordCraft handle comments and tracked changes?",
-      body: "Yes, for a contract or an essay with a few reviewers. Each person’s edits get their own color, deleted words are struck through and comments sit beside the words they’re about. **You can accept or reject each change.** WordCraft says you need its desktop app to compare two drafts if someone forgot to track their edits. One reviewer reported that comments covered the text, making it hard to tell which passage each note referred to. With Word or Google Docs, reviewers can also work in the same file together. If you review crowded documents all day, stay where you are for now.",
+      body: "**Yes, for a contract or an essay with a few reviewers.** Each person’s edits get their own color, and you can accept or reject each change. Crowded documents are harder: one reviewer reported that comments covered the text, so it was hard to tell which passage each note referred to.\n\n**Reviewers have to take turns.** In Word or Google Docs, they can work in the same file together. WordCraft passes copies around, and it says you need its desktop app to compare two drafts if someone forgot to track their edits.",
       images: [
         {
           label: "WordCraft",
@@ -208,7 +202,7 @@ export const wordcraft: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can WordCraft handle a thesis or a long report?",
-      body: "It has the tools for one. WordCraft builds a contents list from your headings, numbers your footnotes and captions, and sets equations. WordCraft’s documentation lists APA, MLA, Chicago and IEEE citation styles and says **it works with Zotero, but not with EndNote or Mendeley**. One user reported that a book full of figures was too large to open. Try your longest chapter with its figures in place before you move the whole thesis.",
+      body: "**It has the tools, but don’t move a nearly finished thesis.** WordCraft builds a contents list from your headings, numbers your footnotes and captions, and sets equations. Its documentation lists APA, MLA, Chicago and IEEE citation styles.\n\n**Check your reference manager first.** WordCraft says it works with Zotero, but not with EndNote or Mendeley. Size matters too, because one user reported that a book full of figures was too large to open. Try your longest chapter with its figures in place before you decide.",
       images: [
         {
           label: "A report",

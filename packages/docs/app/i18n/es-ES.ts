@@ -178,7 +178,7 @@ const esES = {
       intro:
         "Los mods añaden funciones a una app o cambian su aspecto. Consigue uno aquí abajo o dile a tu agente de IA lo que quieres.",
       all: "Todos",
-      title: "Los mods cambian el aspecto y el funcionamiento de una app",
+      title: "Personaliza apps de código abierto con mods",
       body: "Añade un mod creado por otra persona o describe el cambio que quieres y pide a tu agente que lo haga. Puedes quitar un mod cuando quieras o compartir el tuyo para que otros lo usen. Los mods funcionan con muchas de las apps gratuitas y de código abierto de Apps y mods.",
       developers:
         "Para desarrolladores, es como un gestor de paquetes para cambios en el código fuente de una app.",
@@ -1280,6 +1280,7 @@ const esES = {
     tagline:
       "Apps gratuitas de código abierto que puedes hacer tuyas. Dile a tu agente de IA qué cambiar o instala mods de la comunidad. Funciona con tu plan de Claude o ChatGPT.",
     demo: "Instala dos mods en FigCraft y pide a Claude una herramienta para editar solo el texto.",
+    appsPageTitle: "Apps gratuitas de código abierto que puedes personalizar",
     browseAll: "Ver todas las aplicaciones",
     mods: "Mods gratuitos",
     framework:
@@ -1413,6 +1414,8 @@ const esES = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "Guías prácticas para trabajar con agentes de IA",
+    articlesPage: "Página {{page}}",
     recipeWhen: "Cuándo",
     howOften: "Con qué frecuencia",
     filterRole: "Rol",
@@ -1522,9 +1525,9 @@ const esES = {
     barMixed: "mixtos",
     barNegative: "negativos",
     countedOne:
-      "Hemos contado la publicación de una persona. Una nota necesita {{reportsNeeded}} publicaciones.",
+      "Una publicación hasta ahora. Una nota necesita {{reportsNeeded}} publicaciones.",
     countedMany:
-      "Hemos contado las publicaciones de {{count}} personas. Una nota necesita {{reportsNeeded}} publicaciones.",
+      "{{count}} publicaciones de primera mano hasta ahora. Una nota necesita {{reportsNeeded}} publicaciones.",
     reportsCount: "{{total}} publicaciones",
     reportsCountOne: "{{total}} publicación",
     noReports: "No se contó ninguna publicación en esta muestra.",
@@ -1544,6 +1547,7 @@ const esES = {
     label: "Tema: {{theme}}",
   },
   docs: {
+    app: "App",
     navigateAria: "Navegar por docs",
     pages: "Páginas",
     onThisPage: "En esta página",
@@ -3719,6 +3723,9 @@ const esES = {
     },
   },
   downloadPage: {
+    metaTitle: "Descarga Agent-Native para escritorio",
+    metaDescription:
+      "Instala apps de código abierto y personalízalas con mods. Consulta la disponibilidad de la app de escritorio para Mac, Windows y Linux.",
     getApp: "Obtener {{app}}",
     alreadyInstalled: "¿Ya tienes Agent-Native?",
     makeMod: "Crea tu propio mod",
@@ -4448,7 +4455,7 @@ const esES = {
   },
   speed: {
     separateTests:
-      "Probamos {{shared}} dos veces. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
+      "{{shared}} aparece en dos comparaciones. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
   },
   grades: {
     app: "App",
@@ -4466,7 +4473,7 @@ const esES = {
     doesNotApply: "No se aplica",
     reference: "App de referencia",
     referenceNote:
-      "App de referencia (—): comparamos las demás apps con su propio formato de archivo, por eso no tiene letra en Compatibilidad. En General cuenta con la puntuación máxima (100).",
+      "App de referencia (—): esta app define el formato de archivo. Sus 100 puntos en Compatibilidad cuentan en General, pero no son el resultado de una prueba y no cuentan en el porcentaje probado.",
     borderline: "en el límite",
     roundOmitted: "con una ronda omitida",
     rangeTo: "a",
@@ -4493,12 +4500,12 @@ const esES = {
   },
   section: {
     interface: "Las apps",
-    recommendation: "¿Nos cambiaríamos?",
+    recommendation: "¿Deberías cambiarte?",
     questions: "Preguntas frecuentes",
     matrix: "Funciones",
     fileCompatibility: "Compatibilidad",
     performance: "Rendimiento",
-    workflows: "Flujos de trabajo",
+    workflows: "¿Qué tal es en la práctica?",
     prices: "Precio",
     reports: "Opiniones de los usuarios",
     development: "Desarrollo",
@@ -4509,6 +4516,16 @@ const esES = {
   },
   prices: {
     heading: "¿Cuánto cuesta?",
+    free: "Gratis",
+    freeTier: "Plan gratis",
+    freeNonCommercial: "Gratis para uso no comercial",
+    freeAppHosted: "App gratis con 10 GB alojados gratis",
+    freeServerExtra: "Software gratis, servidor aparte",
+    includedWithMac: "Incluido con Mac",
+    unavailable: "No disponible",
+    perMonth: "{{price}} al mes",
+    perYear: "{{price}} al año",
+    once: "{{price}} una sola vez",
   },
   features: {
     showAllFeatures: "Mostrar todas las {{count}} funciones",
@@ -4521,11 +4538,11 @@ const esES = {
     unverified: "Sin verificar",
     withMod: "Con mod",
     showSummary: "Mostrar resumen",
-    seeFullReport: "Ver el informe completo",
+    seeFullReport: "Ver todas las funciones",
     permalink: "Enlace a esta función",
     scroll: "Desliza la tabla para ver todas las apps.",
-    method: "Cómo verificamos las funciones",
-    diagramTests: "Pruebas de la biblioteca de diagramas",
+    method: "Cómo comprobamos qué funciones hay",
+    diagramTests: "Resultados de la biblioteca de diagramas",
     handsOn: "Prueba práctica",
     source: "Fuente",
     mod: "Mod",

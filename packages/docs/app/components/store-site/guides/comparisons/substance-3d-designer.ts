@@ -141,7 +141,7 @@ export const substance3dDesigner: GuideData = {
         id: "blur",
         name: "Blur",
         values: ["verified", "verified", "verified"],
-        note: "Soften an image or a mask.",
+        note: "Soften an image or a mask. We used it in MaterialCraft’s web version.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/atomic-nodes/blur",
           "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-parity-improvements.md",
@@ -209,7 +209,7 @@ export const substance3dDesigner: GuideData = {
         id: "fx-maps",
         name: "FX-Maps",
         values: ["verified", "verified", "partial"],
-        note: "Scatter and repeat shapes by rule. Material Maker can use an image to vary each copy’s place, size and angle, but we couldn’t confirm rules that run separately for each copy.",
+        note: "Scatter and repeat shapes by rule. We used two FX-Maps with MaterialCraft’s command-line tool. Material Maker can use an image to vary each copy’s place, size and angle, but we couldn’t confirm rules that run separately for each copy.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-function-graphs/fx-maps/how-it-works",
           "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",

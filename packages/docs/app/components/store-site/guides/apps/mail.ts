@@ -13,7 +13,7 @@ export const mail: AppGuide = {
     "**It works with the Gmail account you already have, so you can keep using Gmail beside it.** One account, a quieter list, and conversations you can move through from the keyboard.",
   verdict: {
     intro:
-      "We make Agent-Native Mail; this review covers the newer web app, separate from the older open-source version. It gives one Gmail account a quieter list you can work from the keyboard. We haven’t confirmed a phone app, offline mail or several accounts together.",
+      "**Try Agent-Native Mail if you want a simpler view of one Gmail account.** You can keep your address, but connecting another app means giving it access to your mail. We make Agent-Native Mail. This review covers the newer web app, separate from the older open-source version, and draws on our listing and published examples.",
     good: [
       "**You can keep your address.** Our Mail page says you can use the Gmail account you already have.",
       "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply.",
@@ -40,7 +40,7 @@ export const mail: AppGuide = {
   originalLead:
     "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
   headline: "What does Agent-Native Mail look like?",
-  body: "**Mail gives each conversation a single line, so the inbox feels less crowded than Gmail’s.** The picture shows the optional Priority Inbox mod, designed to put important conversations first.",
+  body: "**The standard inbox shows one line per conversation.** The optional Priority Inbox mod is designed to group messages by importance. If you’d prefer to read a message alongside the list, Gmail already has that option.",
   result:
     "Connecting your Google account gives the app access to your mail. If it belongs to an employer or school, check whether they allow outside apps to read it.",
   snag: "Agent-Native Mail is still in alpha. Keep Gmail on your phone and check there first if a message seems to be missing.",
@@ -58,7 +58,7 @@ export const mail: AppGuide = {
         {
           app: "Gmail account",
           cells: [
-            { status: "verified", text: "Works, per our listing" },
+            { status: "unknown", text: "Listed, not tested" },
             "Our listing says you can use the Gmail account you already have. You can keep using Gmail beside it.",
           ],
         },
@@ -95,7 +95,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "less-noise",
       heading: "What’s the quickest way to a quieter inbox?",
-      body: "**Start in Gmail, because you already have it.** Turn on the Promotions and Social tabs, and make a filter for any sender you’re tired of. If the list still feels crowded after that, a different view may help. Agent-Native Mail’s inbox has tabs such as Important and Other, and the optional Priority Inbox mod sorts messages into High, Medium and Low. It’s meant to put important conversations first, but we haven’t seen how well it chooses them with real mail.",
+      body: "**Start with the clutter you can name.** If it’s newsletters or social updates, try Gmail’s Promotions and Social tabs or filter a particular sender. If the problem is picking out what needs an answer first, Agent-Native Mail shows tabs such as Important and Other. The optional Priority Inbox mod adds High, Medium and Low groups. We haven’t tested how well it sorts real mail.",
       images: [
         {
           label: "Agent-Native Mail with the Priority Inbox mod",
@@ -109,7 +109,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "missed-questions",
       heading: "Can it catch a question I forgot to answer?",
-      body: "There’s a mod for that, called Unanswered questions. **It’s designed to point out what your reply missed.** Say someone asks about a budget, a finish and who signs off, and you answer only the first two. The mod flags the third. We haven’t tried it on real mail, so read the original email again before you send anything that matters.",
+      body: "**The Unanswered questions mod is designed to spot gaps in a draft.** Imagine someone asks how much a job will cost, when it will be ready and who signs off. You give a price and a date. The missing answer is a name.\n\nOur published example shows the mod pointing out an unanswered question. We haven’t tested it on real mail, so compare an important reply with the original before you send it.",
       images: [
         {
           label: "Agent-Native Mail with the Unanswered questions mod",
@@ -125,7 +125,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "reading-pane",
       heading: "Can I read mail beside the list?",
-      body: "There’s a mod for that, called Split Reading Pane. **It keeps your inbox on the left and opens the conversation you pick on the right.** Each message in the list shows its sender and subject on two short lines, so you can still find the one you want. Gmail has a reading pane of its own, in its Inbox settings. We haven’t tried the mod.",
+      body: "**Yes, and Gmail can already do it.** Turn on the reading pane in Gmail’s Inbox settings if that’s all you need.\n\nIn our published example, the optional Split Reading Pane mod keeps Agent-Native Mail’s inbox on the left and opens a conversation on the right. The sender and subject take up two short lines in the list. We haven’t tried the mod.",
       images: [
         {
           label: "Agent-Native Mail with the Split Reading Pane mod",
@@ -186,7 +186,7 @@ export const mail: AppGuide = {
       "We used its listing in Apps & Mods and our published pictures of the mods. We haven’t tried those mods.",
     ],
     [
-      "Compatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
+      "Both apps open the same mailbox. We haven’t tested how well rules, signatures and settings come across, so there’s no Compatibility grade.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.",

@@ -43,12 +43,6 @@ export const compositor: AppGuide = {
       src: "/store-preview/samples/riviera-compositor-sun.webp",
       alt: "Compositor with the sun moved to the left behind the Riviera coastline",
     },
-    {
-      src: "/store-preview/samples/compositor-portrait.webp",
-      alt: "A portrait in Compositor with Levels and Curves above the photo",
-      source:
-        "https://github.com/robbietilton/Compositor/blob/v1.9.5/README.md",
-    },
   ],
   originalLead: "/store-preview/samples/riviera-photoshop.webp",
   compatibility: {
@@ -98,7 +92,7 @@ export const compositor: AppGuide = {
     },
   },
   headline: "How does Compositor feel next to Photoshop?",
-  body: "Compositor gives **the photo more room**. There’s a familiar strip of tools on the left and a layer stack on the right, but far fewer panels competing for space. The **options above the canvas change with the tool**, so type size and alignment are right above a selected headline.",
+  body: "**There’s less to learn than in Photoshop.** You get a familiar strip of tools on the left and a layer stack on the right, with far fewer panels in between, so the photo has more room. The options above the canvas change with the tool, so type size and alignment are right there when you select a headline.",
   result:
     "Moving artwork around a poster feels much like Photoshop, and layers are easy to pick out in the panel. Use Import rather than Open Project to open a PSD file.",
   snag: "Smart Objects turn into ordinary image layers, though Compositor warns you first. You can still move the artwork, but replacing a logo across a set of mockups becomes a manual job. PhotoCraft kept them in the two small sample files we tried.",
@@ -116,7 +110,7 @@ export const compositor: AppGuide = {
       "We used Compositor 2.1.1 for the sample PSDs and their saved copies, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. We used version 1.9.5 without those limits to move the sun, send the poster back to Photoshop and reopen a saved project.",
     ],
     [
-      "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. A grade needs 20, so this is only a count. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2). Compositor’s Overall no longer has a letter. Its D for compatibility came from small sample files. A count of 19 templates replaced it, and that’s too few for a grade.",
+      "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. A grade needs 20, so this is only a count. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2). Compositor no longer has a grade for compatibility. Its D came from small sample files. A count of 19 templates replaced it, and that’s too few for a grade.",
     ],
     [
       "The small sample files don’t count toward a grade. Compositor opened 23 of 26 sample PSDs. We excluded the three 32-bit files it refused and one artboard. Of the 22 we compared, ten looked right in Compositor. We added an empty layer to those ten and exported PSDs. A script reopened them in Photoshop. Nine still looked right with the edit in place, though five came back less editable. We allowed a difference of up to eight levels per color channel on a scale of 0 to 255.",
@@ -146,7 +140,7 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "Good enough for a small picture, but check the edges before you print one. **Remove Background takes away nearly all of the background** behind an owl. It misses a patch between the feathers of one ear and leaves a thin, slightly jagged rim around the face. Photoshop keeps more of the wispy feathers. Those are the Basic settings. Advanced gives a softer outline but keeps the same patch.",
+            "**Good enough for a small picture, but check the edges before you print one.** Remove Background takes away nearly all of the background behind an owl. It misses a patch between the feathers of one ear and leaves a thin, slightly jagged rim around the face. Advanced gives a softer outline but keeps the same patch. Photoshop holds on to more of the wispy feathers, so it’s still the better choice for hair and fur. PhotoCraft’s Mac app did worse on the same photo, leaving much of the background attached.",
           ],
         },
         {
@@ -191,7 +185,7 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "Small ones, yes: two bright stars against a soft nebula disappeared cleanly. **Large objects need touching up.** Take a bus out of a desert photo and the ground looks believable, but the hill is cut off sharply and the sky has a pale, smudged patch. Photoshop’s fill is closer to finished.",
+            "**Yes for a small distraction, but a large object leaves a repair job.** Two bright stars against a soft nebula disappeared cleanly. Take a bus out of a desert photo and the ground looks believable, but the hill is cut off sharply and the sky has a pale, smudged patch. Photoshop’s fill is closer to finished, which matters if you do this often.",
           ],
         },
         {
@@ -232,11 +226,11 @@ export const compositor: AppGuide = {
     {
       kind: "story",
       id: "connecting-chatgpt-or-claude",
-      heading: "Connecting ChatGPT or Claude",
+      heading: "Should you connect ChatGPT or Claude?",
       blocks: [
         {
           text: [
-            "Compositor supports asking ChatGPT or Claude to edit an open project (untested). The standard Mac app has ",
+            "**You don’t need to, so leave it until you have a reason.** Compositor’s documentation says ChatGPT or Claude can edit an open project for you, but we haven’t tried it. The price is some access to your AI apps: the standard Mac app has ",
             {
               text: "permission to change ChatGPT’s settings folder and read some of Claude’s settings",
               href: "https://github.com/robbietilton/Compositor/blob/v2.1.1/Config/Compositor.entitlements",
@@ -246,7 +240,7 @@ export const compositor: AppGuide = {
               text: "Connect buttons in Settings",
               href: "https://github.com/robbietilton/Compositor/blob/v2.1.1/docs/mcp.md",
             },
-            ". We haven’t tried connecting either one.",
+            ". If you’d rather keep those private, you can do everything else in this review without connecting either one.",
           ],
         },
       ],
@@ -255,14 +249,14 @@ export const compositor: AppGuide = {
   studies: {
     "color-adjustments": {
       heading: "Color adjustments",
-      body: "**Finish color work in the app where you started it.** When we opened a layered space photo from Photoshop, all 12 layers arrived, but green shadows around the bright clouds turned mustard yellow and the exported image had no blue at all. Compositor did warn us before importing that its color adjustments may not match. Compare the image with the original before you start editing.",
+      body: "**Finish color work in the app where you started it.** A layered space photo from Photoshop kept all 12 of its layers in Compositor, but the green shadows around the bright clouds turned mustard yellow, and the exported picture had no blue in it at all. Compositor warns you before importing that its color adjustments may not match. For a photo that’s already graded, bring in a flat copy instead and do the layout in Compositor.",
     },
     "template-test": {
-      heading: "Text and fonts",
+      heading: "Will your lettering come through?",
       result:
-        "Check the end of every line of text. On one poster, the last letter of a word disappeared from both the canvas and the exported picture, although Compositor had stored it. It happened with the original word as well as with our change.",
+        "**Proofread the end of every line before you publish.** On one poster, the last letter of a word vanished from the canvas and from the exported picture, even with the font installed. Photoshop and PhotoCraft showed the whole word, so try PhotoCraft first for a Photoshop poster with a lot of type.",
       advice:
-        "The font was installed, and Photoshop showed the whole word on the same Mac. If this happens to you, drag the text box wider. That brought back the missing letter, though the word then needed centering again.",
+        "If a letter is missing, drag the text box wider. That brought ours back, though the word then needed centering again. It’s a quick fix on one poster and a slow one across a set.",
       evidence: {
         label: "Compare the type layers and exports",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",

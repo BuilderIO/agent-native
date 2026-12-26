@@ -177,7 +177,7 @@ const deDE = {
       intro:
         "Mods geben einer App neue Funktionen oder ändern ihr Aussehen. Hol dir unten einen Mod oder sag deinem KI-Agenten, was du möchtest.",
       all: "Alle",
-      title: "Mods ändern, wie eine App aussieht und funktioniert",
+      title: "Open-Source-Apps mit Mods anpassen",
       body: "Füge einen Mod hinzu, den jemand anderes erstellt hat, oder beschreibe die gewünschte Änderung und lass sie von deinem Agenten umsetzen. Du kannst einen Mod jederzeit entfernen oder deinen eigenen mit anderen teilen. Mods funktionieren mit vielen der kostenlosen Open-Source-Apps in Apps & Mods.",
       developers:
         "Für Entwickler ist es wie ein Paketmanager für Änderungen am Quellcode einer App.",
@@ -1282,6 +1282,7 @@ const deDE = {
     tagline:
       "Kostenlose Open-Source-Apps, die du dir zu eigen machst. Sag deinem KI-Agenten, was er ändern soll, oder installiere Community-Mods. Funktioniert mit deinem Claude- oder ChatGPT-Abo.",
     demo: "Installiere zwei FigCraft-Mods und bitte Claude um ein Werkzeug nur für Text.",
+    appsPageTitle: "Kostenlose Open-Source-Apps zum Anpassen",
     browseAll: "Alle Apps ansehen",
     mods: "Kostenlose Mods",
     framework:
@@ -1414,6 +1415,8 @@ const deDE = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "Praktische Anleitungen für die Arbeit mit KI-Agenten",
+    articlesPage: "Seite {{page}}",
     recipeWhen: "Wann",
     howOften: "Wie oft",
     filterRole: "Rolle",
@@ -1522,9 +1525,9 @@ const deDE = {
     barMixed: "gemischt",
     barNegative: "negativ",
     countedOne:
-      "Wir haben den Nutzerbericht einer Person gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+      "Bisher ein Nutzerbericht. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     countedMany:
-      "Wir haben die Nutzerberichte von {{count}} Personen gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+      "Bisher {{count}} Nutzerberichte aus erster Hand. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     reportsCount: "{{total}} Nutzerberichte",
     reportsCountOne: "{{total}} Nutzerbericht",
     noReports: "In dieser Stichprobe wurden keine Nutzerberichte gezählt.",
@@ -1545,6 +1548,7 @@ const deDE = {
     label: "Design: {{theme}}",
   },
   docs: {
+    app: "App",
     navigateAria: "Docs navigieren",
     pages: "Seiten",
     onThisPage: "Auf dieser Seite",
@@ -3725,6 +3729,9 @@ const deDE = {
     },
   },
   downloadPage: {
+    metaTitle: "Agent-Native Desktop herunterladen",
+    metaDescription:
+      "Installiere Open-Source-Apps und passe sie mit Mods an. Prüfe, ob die Desktop-App für Mac, Windows oder Linux verfügbar ist.",
     getApp: "{{app}} holen",
     alreadyInstalled: "Hast du Agent-Native schon?",
     makeMod: "Eigenen Mod erstellen",
@@ -4454,7 +4461,7 @@ const deDE = {
   },
   speed: {
     separateTests:
-      "Wir haben {{shared}} zweimal getestet. Die Bewertung stammt aus dem Test mit {{other}}. Die Bewertung von {{extra}} stammt aus einem separaten Test gegen {{shared}}.",
+      "{{shared}} kommt in zwei Vergleichen vor. Die Bewertung stammt aus dem Test mit {{other}}. Die Bewertung von {{extra}} stammt aus einem separaten Test gegen {{shared}}.",
   },
   grades: {
     app: "App",
@@ -4472,7 +4479,7 @@ const deDE = {
     doesNotApply: "Entfällt",
     reference: "Referenz-App",
     referenceNote:
-      "Referenz-App (—): Wir vergleichen die anderen Apps mit ihrem eigenen Dateiformat, deshalb hat sie bei Kompatibilität keine Note. In „Gesamt“ zählt sie mit voller Punktzahl (100).",
+      "Referenz-App (—): Diese App gibt das Dateiformat vor. Ihre 100 Punkte bei Kompatibilität zählen in „Gesamt“ mit. Sie sind aber kein Testergebnis und zählen nicht zum getesteten Anteil in Prozent.",
     borderline: "Grenzfall",
     roundOmitted: "mit einer ausgelassenen Runde",
     rangeTo: "bis",
@@ -4502,19 +4509,29 @@ const deDE = {
     matrix: "Funktionen",
     fileCompatibility: "Kompatibilität",
     performance: "Leistung",
-    workflows: "Arbeitsabläufe",
+    workflows: "Wie arbeitet es sich damit?",
     prices: "Preis",
     reports: "Nutzer-Feedback",
     development: "Entwicklung",
     customization: "Anpassung",
     editorMods: "Mods",
     mods: "Mods",
-    recommendation: "Würden wir wechseln?",
+    recommendation: "Lohnt sich der Wechsel?",
     questions: "FAQs",
     scoring: "Wie wir bewerten",
   },
   prices: {
     heading: "Was kostet es?",
+    free: "Kostenlos",
+    freeTier: "Gratis-Tarif",
+    freeNonCommercial: "Kostenlos für nicht kommerzielle Nutzung",
+    freeAppHosted: "Kostenlose App, 10 GB Hosting gratis",
+    freeServerExtra: "Kostenlose Software, Server extra",
+    includedWithMac: "Beim Mac dabei",
+    unavailable: "Nicht erhältlich",
+    perMonth: "{{price}} pro Monat",
+    perYear: "{{price}} pro Jahr",
+    once: "{{price}} einmalig",
   },
   features: {
     showAllFeatures: "Alle {{count}} Funktionen anzeigen",
@@ -4527,11 +4544,11 @@ const deDE = {
     unverified: "Nicht geprüft",
     withMod: "Mit Mod",
     showSummary: "Zusammenfassung zeigen",
-    seeFullReport: "Vollständigen Bericht ansehen",
+    seeFullReport: "Alle Funktionen ansehen",
     permalink: "Link zu dieser Funktion",
     scroll: "Wische über die Tabelle, um alle Apps zu sehen.",
-    method: "So prüfen wir Funktionen",
-    diagramTests: "Tests der Diagrammbibliothek",
+    method: "So prüfen wir, was unterstützt wird",
+    diagramTests: "Ergebnisse der Diagrammbibliothek",
     handsOn: "Selbst getestet",
     source: "Quelle",
     mod: "Mod",

@@ -1,9 +1,9 @@
 diff --git a/apps/photocraft-web/agent-native.js b/apps/photocraft-web/agent-native.js
 new file mode 100644
-index 0000000..954aee7
+index 0000000..681013a
 --- /dev/null
 +++ b/apps/photocraft-web/agent-native.js
-@@ -0,0 +1,383 @@
+@@ -0,0 +1,385 @@
 +// Part of the editor build. Only its embedding desktop may establish the channel.
 +(() => {
 +  const session = crypto.randomUUID();
@@ -302,7 +302,7 @@ index 0000000..954aee7
 +        return Promise.resolve(false);
 +      const id = ++sequence;
 +      return new Promise((resolve) => {
-+        const timeout = setTimeout(() => {
++        const timeout = mention.handle === "connect-agent" ? undefined : setTimeout(() => {
 +          pending.delete(id);
 +          resolve(false);
 +        }, 30000);
@@ -327,6 +327,8 @@ index 0000000..954aee7
 +    if (creation) api.finishContent(false, canvas);
 +    pendingCutout?.finish({ error: "unavailable" });
 +    connection?.close();
++    for (const finish of pending.values()) finish(false);
++    pending.clear();
 +    connection = event.ports[0];
 +    const port = connection;
 +    port.addEventListener("close", () => {

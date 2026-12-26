@@ -379,7 +379,7 @@ export const tableplus: GuideData = {
     ],
     [
       "Can I bring my TablePlus connections to DBeaver?",
-      "**DBeaver doesn’t list TablePlus as a direct import.** Set up each connection again or import a CSV of connection details. Your data stays in your database either way. Copy across any saved queries you want to keep.",
+      "**DBeaver’s import guide doesn’t list TablePlus.** You can import connection details from a CSV file.",
       "Apps DBeaver can import from",
       "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
     ],
@@ -391,7 +391,7 @@ export const tableplus: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to DBeaver** if you’ve outgrown TablePlus and need more depth.\n\n**Switch to DbGate** if you want MongoDB, Redis and a free diagram in one app, and you don’t need the iPhone app or live dashboards.\n\n**Stay with TablePlus** if you’ve already paid and it suits you. A one-time desktop license doesn’t expire. You only pay again if you want newer versions. Stay, too, if you use the iPhone app or rely on its dashboards.",
+    "**Switch to DBeaver** if you’ve outgrown TablePlus and need more depth.\n\n**Switch to DbGate** if you want MongoDB, Redis and a free diagram in one app, and you don’t need the iPhone app or live dashboards.\n\n**Stay with TablePlus** if you’ve already paid and it suits you, or if you use its iPhone app or rely on its dashboards.",
   method:
     "DBeaver’s Features and Overall grades both went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",
 };
