@@ -3,6 +3,9 @@ import {
   wordcraftAlign,
   wordcraftItalic,
   wordcraftList,
+  wordcraftLetter,
+  wordcraftReportFull,
+  wordcraftTable,
 } from "../clips";
 import type { AppGuide } from "../types";
 import { wordPerformance } from "../word-performance";
@@ -36,6 +39,9 @@ export const wordcraft: AppGuide = {
       alt: "A newsletter in WordCraft with a wide photo and two columns of text.",
       credit: { text: "NASA, ESA, CSA and STScI" },
     },
+    clipSlide(wordcraftReportFull),
+    clipSlide(wordcraftTable),
+    clipSlide(wordcraftLetter),
   ],
   verdict: {
     intro:

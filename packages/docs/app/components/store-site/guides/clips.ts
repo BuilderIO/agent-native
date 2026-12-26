@@ -803,6 +803,247 @@ export const rustyfilesZip: StudyClip = {
   alt: "RustyFiles 1.3.3 browsing inside an invented FieldKit.zip archive without extracting it. The recording is sped up.",
 };
 
+export const acrobatEdit: StudyClip = {
+  src: "/store-preview/guides/acrobat/edit-pdfcraft-clip.mp4?v=f76f537709",
+  poster: "/store-preview/guides/acrobat/edit-pdfcraft-clip.webp?v=3874d7e991",
+  width: 1280,
+  height: 800,
+  alt: "Editing a PDF page in PdfCraft, with boxes around the blocks of text.",
+};
+
+export const acrobatCover: StudyClip = {
+  src: "/store-preview/guides/acrobat/cover-pdfcraft-clip.mp4?v=9a413b8dad",
+  poster: "/store-preview/guides/acrobat/cover-pdfcraft-clip.webp?v=dceb33cf91",
+  width: 1280,
+  height: 800,
+  alt: "The cover page of a PDF in PdfCraft.",
+};
+
+export const acrobatOrganize: StudyClip = {
+  src: "/store-preview/guides/acrobat/organize-pdfcraft-clip.mp4?v=eb73c9347a",
+  poster: "/store-preview/guides/acrobat/organize-pdfcraft-clip.webp?v=c05ff015ea",
+  width: 1280,
+  height: 800,
+  alt: "Page thumbnails in PdfCraft’s Organize pages view.",
+};
+
+export const acrobatRedaction: StudyClip = {
+  src: "/store-preview/guides/acrobat/redaction-pdfcraft-clip.mp4?v=20d96efadc",
+  poster: "/store-preview/guides/acrobat/redaction-pdfcraft-clip.webp?v=d9ec06e926",
+  width: 1280,
+  height: 800,
+  alt: "Redacting part of a PDF page in PdfCraft.",
+};
+
+export const pdfcraftRedact: StudyClip = {
+  src: "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.mp4?v=c621fd38a9",
+  poster: "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.webp?v=598427eb91",
+  width: 1280,
+  height: 800,
+  alt: "Redacting part of a PDF page in PdfCraft.",
+};
+
+export const pdfcraftForm: StudyClip = {
+  src: "/store-preview/guides/pdfcraft-review/form-pdfcraft-clip.mp4?v=24bcaca26e",
+  poster: "/store-preview/guides/pdfcraft-review/form-pdfcraft-clip.webp?v=7848df4290",
+  width: 1280,
+  height: 800,
+  alt: "Filling in a form in PdfCraft.",
+};
+
+export const wordcraftContract: StudyClip = {
+  src: "/store-preview/guides/word/contract-wordcraft-clip.mp4?v=8eee400e4d",
+  poster: "/store-preview/guides/word/contract-wordcraft-clip.webp?v=07d73d5917",
+  width: 1280,
+  height: 800,
+  alt: "A photography contract in WordCraft, with tracked changes and comments.",
+};
+
+export const wordcraftPaper: StudyClip = {
+  src: "/store-preview/guides/word/paper-wordcraft-clip.mp4?v=e558d4f86f",
+  poster: "/store-preview/guides/word/paper-wordcraft-clip.webp?v=d6fb1873e8",
+  width: 1280,
+  height: 800,
+  alt: "A research paper in WordCraft.",
+};
+
+export const wordcraftReportFull: StudyClip = {
+  src: "/store-preview/guides/wordcraft/report-wordcraft-clip.mp4?v=1be6bc5963",
+  poster: "/store-preview/guides/wordcraft/report-wordcraft-clip.webp?v=d1aae20e01",
+  width: 1280,
+  height: 800,
+  alt: "A report document in WordCraft.",
+};
+
+export const wordcraftTable: StudyClip = {
+  src: "/store-preview/guides/wordcraft/table-wordcraft-clip.mp4?v=93ad10c2e4",
+  poster: "/store-preview/guides/wordcraft/table-wordcraft-clip.webp?v=250d7ca8e1",
+  width: 1280,
+  height: 800,
+  alt: "A document with a table in WordCraft.",
+};
+
+export const wordcraftLetter: StudyClip = {
+  src: "/store-preview/guides/wordcraft/letter-wordcraft-clip.mp4?v=441de865ce",
+  poster: "/store-preview/guides/wordcraft/letter-wordcraft-clip.webp?v=32b7038d7a",
+  width: 1280,
+  height: 800,
+  alt: "A newsletter in WordCraft, with a wide photo and two columns of text.",
+};
+
+export const filmcraftMain: StudyClip = {
+  src: "/store-preview/guides/premiere-pro/main-filmcraft-clip.mp4?v=82ddcce92e",
+  poster: "/store-preview/guides/premiere-pro/main-filmcraft-clip.webp?v=38efc70312",
+  width: 1280,
+  height: 800,
+  alt: "FilmCraft’s main editing workspace, with the timeline below the monitors.",
+};
+
+export const filmcraftCaptions: StudyClip = {
+  src: "/store-preview/guides/premiere-pro/captions-filmcraft-clip.mp4?v=2d610df28b",
+  poster: "/store-preview/guides/premiere-pro/captions-filmcraft-clip.webp?v=845e7228d7",
+  width: 1280,
+  height: 800,
+  alt: "Captions on a scene in FilmCraft.",
+};
+
+export const filmcraftVerticalCapcut: StudyClip = {
+  src: "/store-preview/guides/capcut/vertical-filmcraft-clip.mp4?v=1fa17373eb",
+  poster: "/store-preview/guides/capcut/vertical-filmcraft-clip.webp?v=f1ea108a81",
+  width: 1280,
+  height: 800,
+  alt: "FilmCraft’s vertical workspace editing a phone-shaped film.",
+};
+
+export const filmcraftVerticalFcp: StudyClip = {
+  src: "/store-preview/guides/final-cut-pro/vertical-filmcraft-clip.mp4?v=26d229e2fb",
+  poster: "/store-preview/guides/final-cut-pro/vertical-filmcraft-clip.webp?v=375c519fea",
+  width: 1280,
+  height: 800,
+  alt: "FilmCraft’s vertical workspace editing a phone-shaped film.",
+};
+
+export const filmcraftVerticalOwn: StudyClip = {
+  src: "/store-preview/guides/filmcraft/vertical-filmcraft-clip.mp4?v=ca5475db5f",
+  poster: "/store-preview/guides/filmcraft/vertical-filmcraft-clip.webp?v=f1ea108a81",
+  width: 1280,
+  height: 800,
+  alt: "FilmCraft’s vertical workspace editing a phone-shaped film.",
+};
+
+export const photocraftBrushClip: StudyClip = {
+  src: "/store-preview/guides/photocraft/photocraft-brush-clip.mp4?v=16db9205f4",
+  poster: "/store-preview/guides/photocraft/photocraft-brush-clip.webp?v=b824ac6154",
+  width: 1280,
+  height: 800,
+  alt: "Brushing over part of a picture in PhotoCraft.",
+};
+
+export const photocraftRemoveAfter: StudyClip = {
+  src: "/store-preview/guides/photocraft/photocraft-remove-after-clip.mp4?v=51a1b7ef80",
+  poster: "/store-preview/guides/photocraft/photocraft-remove-after-clip.webp?v=2a7f65d7b9",
+  width: 1280,
+  height: 800,
+  alt: "Removing part of a picture in PhotoCraft, showing the result after.",
+};
+
+export const lightcraftMask: StudyClip = {
+  src: "/store-preview/guides/lightroom/mask-lightcraft-clip.mp4?v=6bc3fdca29",
+  poster: "/store-preview/guides/lightroom/mask-lightcraft-clip.webp?v=460cdf8de1",
+  width: 1280,
+  height: 800,
+  alt: "Applying a mask to part of a photo in LightCraft.",
+};
+
+export const lightcraftEdit: StudyClip = {
+  src: "/store-preview/guides/lightroom/edit-lightcraft-clip.mp4?v=60fbd6f215",
+  poster: "/store-preview/guides/lightroom/edit-lightcraft-clip.webp?v=bfb58afd3f",
+  width: 1280,
+  height: 800,
+  alt: "Adjusting light and color sliders on a photo in LightCraft.",
+};
+
+export const deckcraftEditClip: StudyClip = {
+  src: "/store-preview/guides/powerpoint/edit-deckcraft-clip.mp4?v=7e68c3f041",
+  poster: "/store-preview/guides/powerpoint/edit-deckcraft-clip.webp?v=94d0c54602",
+  width: 1280,
+  height: 800,
+  alt: "Editing a slide in DeckCraft, with a text box selected.",
+};
+
+export const deckcraftTransitions: StudyClip = {
+  src: "/store-preview/guides/powerpoint/transitions-deckcraft-clip.mp4?v=7ea4c4f050",
+  poster: "/store-preview/guides/powerpoint/transitions-deckcraft-clip.webp?v=5e296a35f6",
+  width: 1280,
+  height: 800,
+  alt: "The Transitions tab in DeckCraft above a slide.",
+};
+
+export const effectcraftGraph: StudyClip = {
+  src: "/store-preview/guides/after-effects/effectcraft-graph-clip.mp4?v=85f5bffbce",
+  poster: "/store-preview/guides/after-effects/effectcraft-graph-clip.webp?v=cb222ca7e1",
+  width: 1280,
+  height: 800,
+  alt: "EffectCraft’s graph view under the timeline, with velocity handles on a curve.",
+};
+
+export const effectcraftTitle: StudyClip = {
+  src: "/store-preview/guides/effectcraft-review/effectcraft-title-clip.mp4?v=e0397c793b",
+  poster: "/store-preview/guides/effectcraft-review/effectcraft-title-clip.webp?v=276b2c749c",
+  width: 1280,
+  height: 800,
+  alt: "A title being edited in EffectCraft.",
+};
+
+export const figcraftMountainWeather: StudyClip = {
+  src: "/store-preview/guides/figma/mountain-weather-figcraft-clip.mp4?v=b27522017e",
+  poster: "/store-preview/guides/figma/mountain-weather-figcraft-clip.webp?v=98fd254d96",
+  width: 1280,
+  height: 800,
+  alt: "A mountain-and-weather poster set being arranged in FigCraft.",
+};
+
+export const cadcraftPlan: StudyClip = {
+  src: "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
+  poster: "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",
+  width: 1280,
+  height: 800,
+  alt: "A plan being drawn in CADCraft.",
+};
+
+export const notecraftPage: StudyClip = {
+  src: "/store-preview/guides/onenote/page-notecraft-clip.mp4?v=e2f17d16b2",
+  poster: "/store-preview/guides/onenote/page-notecraft-clip.webp?v=2414b1994c",
+  width: 1280,
+  height: 800,
+  alt: "A page with prints and typed notes in NoteCraft.",
+};
+
+export const soundcraftLong: StudyClip = {
+  src: "/store-preview/guides/audition/soundcraft-long-recording-whole-clip.mp4?v=3cec068078",
+  poster: "/store-preview/guides/audition/soundcraft-long-recording-whole-clip.webp?v=b1905fa04c",
+  width: 1280,
+  height: 800,
+  alt: "A long recording playing through in SoundCraft, shown whole.",
+};
+
+export const drawdbTyping: StudyClip = {
+  src: "/store-preview/guides/dbdiagram-io/typing-drawdb-clip.mp4?v=87435c4f80",
+  poster: "/store-preview/guides/dbdiagram-io/typing-drawdb-clip.webp?v=c782693f71",
+  width: 1280,
+  height: 800,
+  alt: "Typing DBML text in drawDB beside its diagram.",
+  caption: "Typed in the Monaco editor.",
+};
+
+export const graphvizCircle: StudyClip = {
+  src: "/store-preview/guides/graphviz-review/circle-graphviz-clip.mp4?v=7255d15c64",
+  poster: "/store-preview/guides/graphviz-review/circle-graphviz-clip.webp?v=05c3559c46",
+  width: 1280,
+  height: 800,
+  alt: "Airline routes drawn as a circle of cities in Graphviz Online.",
+};
+
 export const effectcraftTilt3d: StudyClip = {
   src: "/store-preview/guides/effectcraft-review/effectcraft-3d-clip.mp4?v=e7d2ebe08a",
   poster:
