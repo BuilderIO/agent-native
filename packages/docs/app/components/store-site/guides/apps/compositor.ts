@@ -1,3 +1,4 @@
+import { photoshopReports } from "../review-quotes";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -128,6 +129,7 @@ export const compositor: AppGuide = {
     ],
   ],
   original: "photoshop",
+  reports: [photoshopReports],
   stories: [
     {
       kind: "story",

@@ -203,6 +203,13 @@ export const musescore: AppGuide = {
   reports: [
     {
       name: "Sibelius",
+      quotes: [
+        {
+          text: "Sibelius is great for composing but I never liked engraving in it.",
+          source: "Hacker News, February 26, 2022",
+          href: "https://news.ycombinator.com/item?id=30480805",
+        },
+      ],
       love: "**One musician found Sibelius easier to use** after years of working in Finale.",
       miss: "**Moving a score can be difficult.** One musician reported trouble exchanging MusicXML files between Sibelius and MuseScore in both directions.",
     },

@@ -1,3 +1,4 @@
+import { photoshopReports } from "../review-quotes";
 import { clipSlide, photocraftBrightness, photocraftBrushClip } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -164,6 +165,7 @@ export const photocraft: AppGuide = {
   activity:
     "The activity chart includes automated code changes. It doesn’t tell you how many new features shipped.",
   original: "photoshop",
+  reports: [photoshopReports],
   stories: [
     {
       kind: "story",

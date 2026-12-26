@@ -226,6 +226,13 @@ export const materialcraft: AppGuide = {
     },
     {
       name: "Substance 3D Designer",
+      quotes: [
+        {
+          text: "I've done a bit of texturing with Substance Designer and really liked the approach, just not been doing this kind of 3D work lately.",
+          source: "Hacker News, July 4, 2021",
+          href: "https://news.ycombinator.com/item?id=27733108",
+        },
+      ],
     },
   ],
 };

@@ -367,6 +367,13 @@ export const mermaid: AppGuide = {
     },
     {
       name: "Mermaid Live Editor",
+      quotes: [
+        {
+          text: "I also find mermaid.live to be great for embedding diagrams in GitHub PRs.",
+          source: "Bluesky, March 21, 2025",
+          href: "https://bsky.app/profile/catharz.bsky.social/post/3lku7da4iwk2x",
+        },
+      ],
       takeaway:
         "**Edit the text and the diagram updates.** Save the text as well as the picture.",
     },

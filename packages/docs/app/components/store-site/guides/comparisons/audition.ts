@@ -1,3 +1,4 @@
+import { auditionQuote } from "../review-quotes";
 import { auditionTrial } from "../audition-performance";
 import type { GuideData } from "./types";
 
@@ -185,6 +186,7 @@ export const audition: GuideData = {
   feedback: [
     {
       name: "Adobe Audition",
+      quotes: [auditionQuote],
       miss: "**They miss owning it.**",
     },
     {

@@ -298,6 +298,13 @@ export const texturecraft: AppGuide = {
     },
     {
       name: "Substance 3D Painter",
+      quotes: [
+        {
+          text: "With 16GB I can easily run out of VRAM and encounter serious slow downs when working with multiple 4K texture sets in Substance Painter.",
+          source: "Hacker News, September 21, 2022",
+          href: "https://news.ycombinator.com/item?id=32924959",
+        },
+      ],
     },
   ],
 };
