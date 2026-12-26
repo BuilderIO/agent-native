@@ -9,17 +9,17 @@ export const openWebui: AppGuide = {
   description:
     "Open WebUI runs local or hosted AI models in a free chat interface you control, trading ChatGPT’s built-in search, image tools and hosting for model choice and offline use.",
   intro:
-    "Open WebUI lets you choose local or hosted models behind your chats instead of tying your history to one AI provider.",
+    "Open WebUI is a free chat app you run yourself, for people who want to choose their own model instead of using one provider’s. Run a model on your own computer and keep chats offline, or connect a hosted one.",
   verdict: {
     intro:
-      "Open WebUI’s guides show how to chat with local or hosted models, compare two answers side by side and work offline with a local model. **The app is free, but you supply the models and look after the setup** instead of relying on OpenAI to run everything.",
+      "Open WebUI puts you in charge of the model behind your chats. **The app is free, but you supply the models and look after the setup** instead of relying on OpenAI to run everything.",
     good: [
       "**You can switch models mid-chat.** The /model command changes which model answers next without starting a new thread.",
-      "**You can chat offline.** Running the app with a local model works without internet access; hosted models still send your messages to their provider.",
-      "**One setup can serve a household.** A parent running Open WebUI at home gave their teenager a separate account. Note that Open WebUI warns administrators may be able to read other users’ chats.",
+      "**You can chat offline.** With a local model your chats stay on your computer; a hosted model still receives what you send it.",
+      "**One setup can serve a household.** Each person gets a separate account, though an administrator may be able to read other users’ chats.",
     ],
     bad: [
-      "**You supply the model.** Local models use your hardware, and OpenAI bills API chats separately from ChatGPT Plus.",
+      "**You supply the model.** A local model uses your hardware, and hosted models bill separately from any ChatGPT plan.",
       "**Web search and images need extra setup.** An administrator must enable web search, and image generation requires connecting an external image service.",
       "**Mobile access depends on your server.** Phone use runs in a browser, so using it away from home requires remote access to your host machine.",
     ],
@@ -37,7 +37,7 @@ export const openWebui: AppGuide = {
   snag: "An administrator can turn off multi-model chats.",
   comparison: "Features: can Open WebUI replace ChatGPT?",
   tradeoff:
-    "ChatGPT includes web search and image generation out of the box, while Open WebUI requires configuring both yourself. **The feature table covers the full version of Open WebUI**; the Agent-Native version leaves out document search.",
+    "ChatGPT includes web search and image generation out of the box, while Open WebUI needs configuring both yourself. **The feature table covers the full version of Open WebUI**; the version Get installs leaves out document search.",
   stories: [
     {
       kind: "story",
@@ -79,7 +79,7 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
-            "**The catch:** The same user notes the map’s jumps don’t always align cleanly. Retrying the same model can repeat the same error, and two models agreeing still does not verify the facts, so check important claims against a source.",
+            "**The catch:** The same user notes the map’s jumps don’t always align cleanly. Retrying can repeat the same error, and two models agreeing still doesn’t verify the facts, so check important claims against a source.",
           ],
         },
       ],
@@ -173,7 +173,7 @@ export const openWebui: AppGuide = {
   takeaway:
     "**Switch to Open WebUI if you want to run a model locally.** Try a question you know the answer to before you move your chats.\n\nOpen WebUI warns that a shared server’s administrator may be able to read them.\n\n**Stay with ChatGPT if you want someone else to run the model.** OpenAI’s guide lists web search and image generation among its built-in tools.",
   activity:
-    "**Open WebUI gets steady work, and more of it lately.** Its public code changed at least 400 times in every month from June to November 2026, and more than 1,200 times in both October and November. The count includes automated changes.",
+    "**Open WebUI gets steady work, and more of it lately.** Its public code changed at least 400 times in every month from June to November 2026, and more than 1,200 times in both October and November, counting automated changes.",
   method: [
     [
       "Open WebUI’s ",
@@ -193,6 +193,9 @@ export const openWebui: AppGuide = {
       "The activity chart counts code changes. The Development grade counts months with a dated release of the app.",
     ],
     [
+      "The desktop app needs 5 GB of disk space and macOS 12 or later, Windows 10 or later, or Linux.",
+    ],
+    [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort user reports. OpenAI makes GPT and ChatGPT, while Anthropic, Google and Meta make competing assistants.",
     ],
   ],
@@ -201,31 +204,31 @@ export const openWebui: AppGuide = {
   questions: [
     [
       "Is Open WebUI really free?",
-      "**Yes, you can host it for free.** Hosted models and rented servers can cost extra. If more than 50 people use it in a rolling 30-day period, keep the Open WebUI name and logo unless you have written permission or an enterprise license.",
+      "**Yes, you can host it for free.** Hosted models and rented servers can cost extra. Above 50 people in 30 days, keep the Open WebUI name and logo unless you have permission or an enterprise license.",
       "Open WebUI’s license, explained",
       "https://docs.openwebui.com/license/",
     ],
     [
       "Is Open WebUI private?",
-      "**It depends on where you run it.** With the app and model on your own computer, you can keep a chat offline. A hosted model receives what you send it, and a shared server’s administrator may be able to read your chats.",
+      "**It depends on where you run it.** With the app and a local model on your computer, chats can stay offline; a hosted model receives what you send it, and a shared server’s administrator may be able to read them.",
       "Open WebUI on chat privacy",
       "https://docs.openwebui.com/security/chat-data-privacy-and-encryption",
     ],
     [
       "What kind of computer do I need for Open WebUI?",
-      "**The model determines how much memory you need.** The desktop app requires 5 GB of disk space and macOS 12 or later, Windows 10 or later, or Linux. Hosted models run on the provider’s servers instead.",
+      "**The model decides how much memory you need.** Hosted models run on the provider’s servers instead.",
       "Open WebUI’s desktop app",
       "https://github.com/open-webui/desktop",
     ],
     [
       "Can I use my ChatGPT plan inside Open WebUI?",
-      "**Not for ordinary chats.** OpenAI’s models work in Open WebUI through a developer account, which is billed separately from ChatGPT Plus. Your plan does work for coding, once you’ve set up OpenAI’s Codex agent and Open WebUI’s Open Terminal add-on.",
+      "**Not for ordinary chats.** OpenAI’s models work through a developer account, billed separately from ChatGPT Plus; your plan does work for coding, once OpenAI’s Codex agent and Open WebUI’s Open Terminal add-on are set up.",
       "Using Codex in Open WebUI",
       "https://docs.openwebui.com/getting-started/quick-start/connect-an-agent/codex-cli",
     ],
     [
       "Can I go back to ChatGPT later?",
-      "**Your chats can leave Open WebUI, but ChatGPT has no documented way to import them.** You get a file with every message. Pictures and attached files aren’t in it, so save those separately. Another copy of Open WebUI can read it.",
+      "**Your chats can leave, but ChatGPT cannot import them.** You get a file with every message, without pictures or attachments, so save those separately; another copy of Open WebUI can read the file.",
       "Exporting chats from Open WebUI",
       "https://docs.openwebui.com/features/chat/files-import-export/",
     ],
