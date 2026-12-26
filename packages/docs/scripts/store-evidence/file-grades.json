@@ -272,6 +272,9 @@
     },
     "instead": {
       "Univer Sheets": "The free edition can’t open or save Excel files, including ones you download from Google Sheets. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
+    },
+    "counts": {
+      "GridCraft": "8 of 10 files opened correctly in GridCraft, opening only. We tested 10 workbooks published by other people, chosen before the test, and compared sheet names and cell contents. Formulas that work from today’s date or random numbers were left out, because they change on every open."
     }
   },
   "illustrator": {
