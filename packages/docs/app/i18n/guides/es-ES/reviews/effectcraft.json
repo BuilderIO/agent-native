@@ -53,8 +53,8 @@
       "t": "EffectCraft te ofrece capas, fotogramas clave y un Editor de gráficos gratis. Descubre cómo gestiona los títulos y las exportaciones con transparencia."
     },
     "rev:effectcraft:v.intro": {
-      "h": "73a08fdcdb9e",
-      "t": "EffectCraft es una app gratuita para crear títulos animados y gráficos en movimiento, con una interfaz muy parecida a After Effects. Elígela para tus propios vídeos, pero sigue usando After Effects para trabajos de clientes, porque EffectCraft aún está en fase alfa y los proyectos no se transfieren de vuelta de forma segura."
+      "h": "95617b53eadc",
+      "t": "EffectCraft es una app gratuita para crear **títulos animados y gráficos en movimiento**, con una interfaz muy similar a After Effects. Úsela para sus propios vídeos, pero siga usando After Effects para trabajos de clientes, porque EffectCraft aún está en fase alfa y los proyectos no se pueden volver a abrir con seguridad."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "5692c3223b81",
@@ -284,38 +284,6 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:effectcraft:story:title-over-video.heading": {
-      "h": "138f393e6ce2",
-      "t": "¿Se puede poner un título sobre tu propio vídeo?"
-    },
-    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**Sí.** Coloca el título encima del clip en la línea de tiempo y aparecerá sobre el vídeo."
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "Un título blanco sobre un puerto dibujado al atardecer en EffectCraft, con la capa del título encima de harbor.mp4 en la línea de tiempo"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "46322817538f",
-      "t": "¿Prefieres añadir el título en otro editor de vídeo? Guárdalo como ProRes 4444 para conservar el fondo transparente."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "56f1af5dc663",
-      "t": "Funcionó con la herramienta de línea de comandos de EffectCraft. No lo hemos probado en la edición que instala Get."
-    },
-    "rev:effectcraft:story:title-over-video.credit[0]": {
-      "h": "c707ee4ecc24",
-      "t": "Fuente: "
-    },
-    "rev:effectcraft:story:title-over-video.credit[1]": {
-      "h": "09f982d71046",
-      "t": "lo que admite EffectCraft"
-    },
-    "rev:effectcraft:story:title-over-video.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
     "rev:effectcraft:story:three-d.heading": {
       "h": "c6e60245bb69",
       "t": "¿Se puede crear una escena 3D en EffectCraft?"
@@ -347,6 +315,38 @@
     "rev:effectcraft:story:three-d.clip.alt": {
       "h": "66b20a9d0c49",
       "t": "La escena de ejemplo 3D Showcase de EffectCraft, con la cámara, las luces y las tarjetas en la línea de tiempo. El título, que dice Classic 3D, se inclina quince grados sobre su eje X y vuelve a su posición."
+    },
+    "rev:effectcraft:story:title-over-video.heading": {
+      "h": "138f393e6ce2",
+      "t": "¿Se puede poner un título sobre tu propio vídeo?"
+    },
+    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
+      "h": "dc61d210b76f",
+      "t": "**Sí.** Coloca el título encima del clip en la línea de tiempo y aparecerá sobre el vídeo."
+    },
+    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
+      "h": "9c31b50df739",
+      "t": "Un título blanco sobre un puerto dibujado al atardecer en EffectCraft, con la capa del título encima de harbor.mp4 en la línea de tiempo"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "46322817538f",
+      "t": "¿Prefieres añadir el título en otro editor de vídeo? Guárdalo como ProRes 4444 para conservar el fondo transparente."
+    },
+    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
+      "h": "56f1af5dc663",
+      "t": "Funcionó con la herramienta de línea de comandos de EffectCraft. No lo hemos probado en la edición que instala Get."
+    },
+    "rev:effectcraft:story:title-over-video.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Fuente: "
+    },
+    "rev:effectcraft:story:title-over-video.credit[1]": {
+      "h": "09f982d71046",
+      "t": "lo que admite EffectCraft"
+    },
+    "rev:effectcraft:story:title-over-video.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "rev:effectcraft:qa[0][0]": {
       "h": "fa94a144e1ea",

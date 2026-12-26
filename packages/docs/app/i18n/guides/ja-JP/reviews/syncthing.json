@@ -4,17 +4,53 @@
       "h": "53ad3dae8d7f",
       "t": "Syncthing レビュー 2027: Dropbox の代わりになる？"
     },
+    "rev:syncthing:edition": {
+      "h": "546290e07983",
+      "t": "Mac版Syncthing 2.2.0、速度テストはLinuxで実施 · 2026年12月"
+    },
+    "rev:syncthing:intro": {
+      "h": "c5de306def82",
+      "t": "Syncthingは、自分が所有するパソコン同士でフォルダを同期できる、無料のオープンソースソフトウェアです。自分のパソコン間でファイルを移動することが多く、各パソコンを同時にオンラインにしておける人に向いています。相手に送るリンクはなく、すべてのパソコンがオフラインの間、クラウドにファイルが保存されることもありません。"
+    },
+    "rev:syncthing:choice": {
+      "h": "c7d7567103a1",
+      "t": "自分のデバイスを同期する、無料のオープンソースツール"
+    },
+    "rev:syncthing:reason": {
+      "h": "e5d1895110cd",
+      "t": "Syncthing は、自分のコンピューター間でフォルダを同期します。Dropbox と違い、クライアントに送れるリンクはありません。"
+    },
+    "rev:syncthing:headline": {
+      "h": "3afab08713c8",
+      "t": "フォルダを共有するにはどうすればよいですか？"
+    },
+    "rev:syncthing:body": {
+      "h": "9765a41cdcfb",
+      "t": "**まず、接続したい2台のパソコンを用意します。** Syncthingのセットアップガイドでは、デスクトップにノートパソコンのデバイスIDを追加し、ノートパソコンにデスクトップのデバイスIDを追加するよう案内しています。\n\n片方のパソコンからフォルダを共有し、もう片方で共有を承認して、保存先を選びます。\n\nクライアントにファイルを届ける必要がある場合は、Dropboxのほうが簡単です。MacではFinderからリンクをコピーでき、クライアントはブラウザで開けます。"
+    },
+    "rev:syncthing:result": {
+      "h": "a1cc10315503",
+      "t": "**削除も編集と同じように同期されます。** 片方のコンピューターで写真を削除すると、もう片方からも消えることがあります。別途バックアップを取ってください。"
+    },
+    "rev:syncthing:snag": {
+      "h": "3e5279b5fec8",
+      "t": "PDFを読むだけの人にデバイスのペアリングを求めるのは、かなり大変です。"
+    },
+    "rev:syncthing:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:syncthing:tradeoff": {
+      "h": "d36bf8705323",
+      "t": "Dropboxでは、別のパソコンからアクセスできるオンライン上のコピーを保存しています。**Syncthingでは、各フォルダを保存するデバイス**と、変更を送り返せるデバイスを自分で決められます。"
+    },
+    "rev:syncthing:takeaway": {
+      "h": "fe1b3b04cb18",
+      "t": "自分のパソコン間でファイルを移動することが多く、それらを同時にオンラインにしておけるなら、**Syncthingに乗り換えましょう**。オンラインになる時間が重ならないことが多い場合は、ホームサーバーに最新のコピーを保存できます。\n\n購入が必要な場合は、費用も考慮してください。\n\nクライアントにリンクを送る、借りたパソコンでファイルを開く、ディスク容量を節約するためにオンライン専用フォルダが必要な場合は、**Dropboxを使い続けましょう**。\n\n乗り換える前に、オフラインで利用できるようにしたフォルダを1つ試してください。別のバックアップを用意し、変更を受け取るデバイスでバージョン管理を有効にします。"
+    },
     "rev:syncthing:desc": {
       "h": "31d0817689bc",
       "t": "Syncthing は、自分のデバイス間でフォルダを無料で同期できます。両方のデバイスが同時にオンラインである必要があり、クライアントに送れる Dropbox のようなリンクはありません。"
-    },
-    "rev:syncthing:edition": {
-      "h": "ff2bd041bfde",
-      "t": "Mac 版 Syncthing 2.2.0 · 2026年12月"
-    },
-    "rev:syncthing:intro": {
-      "h": "ad12746cb791",
-      "t": "2台のコンピューターが同時にオンラインになる時間があれば、Syncthing でノートパソコンとデスクトップのフォルダを無料で最新の状態に保てます。"
     },
     "rev:syncthing:v.intro": {
       "h": "6ea9b798ffe8",
@@ -52,14 +88,6 @@
       "h": "800d3495ec99",
       "t": "**競合した編集の整理には手間がかかります。** 同期前に2台のデバイスで同じメモを変更すると、手作業で整理が必要なコピーが2つできることがあります。"
     },
-    "rev:syncthing:choice": {
-      "h": "c7d7567103a1",
-      "t": "自分のデバイスを同期する、無料のオープンソースツール"
-    },
-    "rev:syncthing:reason": {
-      "h": "e5d1895110cd",
-      "t": "Syncthing は、自分のコンピューター間でフォルダを同期します。Dropbox と違い、クライアントに送れるリンクはありません。"
-    },
     "rev:syncthing:slides[0].alt": {
       "h": "eab88e577b33",
       "t": "Mac 上の Syncthing 2.2.0 で、Harbor notes というサンプルフォルダが表示され、開くと詳細が表示されたあと、Syncthing から削除されます。"
@@ -76,41 +104,17 @@
       "h": "15e4ee61c4f6",
       "t": "Earth from Above フォルダの Ignore Patterns。「/Archive」と「*.tmp」が別々の行に表示されています"
     },
-    "rev:syncthing:headline": {
-      "h": "3afab08713c8",
-      "t": "フォルダを共有するにはどうすればよいですか？"
-    },
-    "rev:syncthing:body": {
-      "h": "21566c78773a",
-      "t": "**まず、接続したい2台のコンピューターを用意します。** Syncthing のセットアップガイドによると、デスクトップにノートパソコンのデバイス ID を追加し、ノートパソコンにデスクトップの ID を追加します。片方のコンピューターからフォルダを共有し、もう片方で受け入れて保存先を選びます。  \n\nクライアントにファイルを届けるなら、Dropbox のほうが簡単です。Mac では Finder からリンクをコピーでき、クライアントはブラウザーで開けます。"
-    },
-    "rev:syncthing:result": {
-      "h": "a1cc10315503",
-      "t": "**削除も編集と同じように同期されます。** 片方のコンピューターで写真を削除すると、もう片方からも消えることがあります。別途バックアップを取ってください。"
-    },
-    "rev:syncthing:snag": {
-      "h": "3e5279b5fec8",
-      "t": "PDFを読むだけの人にデバイスのペアリングを求めるのは、かなり大変です。"
-    },
-    "rev:syncthing:comparison": {
-      "h": "5697d03daef4",
-      "t": "機能"
-    },
-    "rev:syncthing:tradeoff": {
-      "h": "f8d8599d845d",
-      "t": "Dropbox によると、別のコンピューターからアクセスできるオンライン上のコピーを保持します。Syncthing では、各フォルダを保存するデバイスと、変更を送り返せるデバイスを選べます。"
-    },
-    "rev:syncthing:takeaway": {
-      "h": "cff2ca6d0792",
-      "t": "自分のコンピューター間でファイルを移動することが多く、両方が同時にオンラインになるなら、**Syncthing に乗り換えましょう**。オンラインになる時間がほとんど重ならない場合は、ホームサーバーに最新のコピーを保管できます。 \n\n新たに購入する必要がある場合は、その費用も考慮してください。クライアントにリンクを送ることが多い場合、借りたコンピューターでファイルを開く場合、またはディスク容量を節約するためにオンラインのみのフォルダが必要な場合は、**Dropbox を使い続けましょう**。  \n\n乗り換える前に、オフラインで利用できるようにしたフォルダを1つ試してください。別途バックアップを取り、変更を受信するデバイスでバージョン管理を有効にしてください。"
+    "rev:syncthing:perf": {
+      "h": "29ef619ed14d",
+      "t": "Syncthingでは400個の小さなファイルが約12秒で2つ目のフォルダに届きました。Nextcloudでは44秒かかりました。1 GiBのファイルを追加するのに、Syncthingでは約16秒、Nextcloudでは42秒かかりました。\n\nこのファイルの中央部分の8 MiBだけを変更した場合も、ファイル全体を送るのとほぼ同じ時間がかかりました。Syncthingでは16秒、Nextcloudでは41秒でした。"
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
       "t": "Dropbox の Development 評価は削除しました。ファイル同期アプリが7月、8月、9月のいずれかに変更されたか確認できなかったためです。"
     },
     "rev:syncthing:method[1][0]": {
-      "h": "41f58fc95831",
-      "t": "1台の Mac に Syncthing 2.2.0 のローカルコピーを2つ用意するスクリプトを使いました。共有フォルダ3つのうち1つで、無視ルールを確認しました。 \n\nSyncthing には、キャプションと削除した JPEG について、それぞれ1つのバージョンが表示されました。どちらのファイルも復元していません。 \n\n機能の比較表は、Syncthing のドキュメントと Dropbox のヘルプページおよび料金ページを参考にしています。"
+      "h": "9f750f89f4b3",
+      "t": "スクリプトを使って、1台のMac上にSyncthing 2.2.0のローカルコピーを2つセットアップしました。共有した3つのフォルダのうち1つで、無視ルールを確認しました。\n\nSyncthingには、キャプションファイルと削除したJPEGのそれぞれについて、バージョンが1つ表示されました。どちらのファイルも復元していません。\n\n機能表は、SyncthingのドキュメントとDropboxのヘルプページ、料金ページを参考にしています。"
     },
     "rev:syncthing:method[2][0]": {
       "h": "6dc611a2e4d9",
@@ -169,8 +173,8 @@
       "t": "をどう扱うかをご覧ください。"
     },
     "rev:syncthing:method[4][0]": {
-      "h": "7a3a8ee24dd1",
-      "t": "画像: これらは、Studio（Studio Mac と表示）と Laptop という名前の、1台の Mac 上にある Syncthing の2つのコピーです。Studio Mac の1つのフォルダに無視ルールを設定しました。Archive サブフォルダと .tmp ファイルは、そのコピーに残りました。 \n\nCaptions.txt の3つの項目は、最初の同期と、その後の2回の編集を示しています。どちらのファイルも復元していません。 \n\nLaptop の受信専用フォルダに下書きを追加しました。下書きの追加から11秒後、Studio には表示されませんでした。"
+      "h": "1a163a33a171",
+      "t": "画像：1台のMac上にあるSyncthingの2つのコピーを示しています。名前はStudio（Studio Macとして表示）とLaptopです。Studio Macの1つのフォルダに無視ルールを設定しました。Archiveサブフォルダと.tmpファイルは、そのコピーに残りました。\n\nCaptions.txtの3つの項目は、最初の同期と、その後の2回の編集を示しています。どちらのファイルも復元していません。\n\nLaptopの受信専用フォルダに下書きを追加しました。追加から11秒後、その下書きはStudioにありませんでした。"
     },
     "rev:syncthing:compat.heading": {
       "h": "65663ba70e12",
@@ -229,8 +233,8 @@
       "t": "バージョン管理は事前に有効にする必要がある"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "11b7c935bd97",
-      "t": "受信側の各フォルダでバージョン管理を有効にしてください。受信側での削除は保存されません。 \n\n削除した JPEG の古いコピーが Syncthing に表示されましたが、復元は試していません。"
+      "h": "ad777f28eb21",
+      "t": "受信側のデバイスで各フォルダのバージョン管理を有効にしてください。デバイス自身による削除は保存されません。\n\n削除したJPEGの古いコピーがSyncthingに表示されましたが、復元は試していません。"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",
@@ -297,12 +301,16 @@
       "t": "Restore Versions"
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[2].t[0]": {
-      "h": "0d0042904a29",
-      "t": "デスクトップで写真を削除しても、ノートパソコンに残っていないか確認してください。削除が届いた時点でノートパソコンのバージョン管理が有効なら、写真が残っている場合があります。\n\nデスクトップでは、自分で削除したファイルのコピーは保存されません。"
+      "h": "e1a8a89a5dca",
+      "t": "デスクトップで写真を削除したら、ノートパソコンで確認してください。削除が届いた時点でノートパソコンのバージョン管理が有効になっていれば、写真が残っている場合があります。"
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[3].t[0]": {
+      "h": "82c9eba88705",
+      "t": "デスクトップでは、自分で削除したファイルのコピーは保存されません。"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[4].t[0]": {
       "h": "a3759f5b1e4e",
-      "t": "Dropbox によると、無料の Basic プランでは削除したファイルが自動的に30日間保存されます。"
+      "t": "Dropboxによると、無料のBasicプランでは、削除したファイルが自動的に30日間保存されます。"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.heading": {
       "h": "547ab142d584",
@@ -448,45 +456,41 @@
       "h": "efb9fa6cf311",
       "t": "Dropbox で削除したファイルを復元"
     },
-    "hl:syncthing[0].text": {
-      "h": "891960efcdfa",
-      "t": "私の使い方では、Dropboxの代わりに1:1で使っています。ファイルの入ったディレクトリが複数のマシン間で継続的に同期され、定期的なスナップショットバックアップが取られる長期保存用の中央コピーがあります。"
+    "orig:dropbox:perf.summary": {
+      "h": "29ef619ed14d",
+      "t": "Syncthingでは400個の小さなファイルが約12秒で2つ目のフォルダに届きました。Nextcloudでは44秒かかりました。1 GiBのファイルを追加するのに、Syncthingでは約16秒、Nextcloudでは42秒かかりました。\n\nこのファイルの中央部分の8 MiBだけを変更した場合も、ファイル全体を送るのとほぼ同じ時間がかかりました。Syncthingでは16秒、Nextcloudでは41秒でした。"
     },
-    "hl:syncthing[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
+    "orig:dropbox:perf.scope": {
+      "h": "b2dbdd7905a0",
+      "t": "2つ目のフォルダに完全なコピーができるまでの時間の中央値、5回 · 2026年12月26日"
     },
-    "hl:syncthing[1].text": {
-      "h": "e4ed1cfd4df6",
-      "t": "Dropbox から Syncthing に乗り換えました。Dropbox はデスクトップ間でもときどき不要な競合が発生していたので、Syncthing のほうが信頼できると感じました。"
+    "orig:dropbox:perf.method": {
+      "h": "0a12eddb47e3",
+      "t": "Syncthing 2.2.0とNextcloud Desktop 35.0.7について、ファイルを1つ目のフォルダに入れてから、2台目のデスクトップに完全なコピーができるまでの時間を計測しました。各ファイルのチェックサムを2回確認しました。両端は、論理CPU 6個、各側24 GiBのメモリを搭載した1台のLinuxマシンで動作させました。Nextcloud Server 35.0.4、MariaDB 12.3.4、Redis 8.12.2は、受信側に割り当てたリソースを共有しました。"
     },
-    "hl:syncthing[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News、2023年"
+    "orig:dropbox:perf.limits": {
+      "h": "e13a6acecb0d",
+      "t": "どちらのアプリを先に動かすかを交互に入れ替え、各ジョブの前の待ち時間も変えました。Syncthingは直接接続を使い、グローバルディスカバリ、リレー、NATトラバーサル、使用状況レポート、クラッシュレポートはオフにしました。確認間隔は初期設定のままにしました。Syncthingはローカルでの変更をまとめるために10秒待ちます。Nextcloud Desktopは初期設定で30秒ごとにサーバーの変更を確認します。次の確認の直前に行った変更は、直後に行った変更よりずっと早く届く場合があります。"
     },
-    "hl:syncthing[2].text": {
-      "h": "b4c6cccdc1cb",
-      "t": "余談ですが、Syncthing は素晴らしいソフトウェアです。他のデバイスのファイルをすべて中央のPCに同期して、そこからバックアップを取っています。"
+    "orig:dropbox:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての測定結果"
     },
-    "hl:syncthing[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
+    "orig:dropbox:perf.note": {
+      "h": "76a68dc7e25e",
+      "t": "5回の計測で、400個のファイルはSyncthingで12.0〜13.9秒、Nextcloudで32.4〜55.8秒でした。1 GiBのファイルはSyncthingで15.6〜18.4秒、Nextcloudで30.1〜54.1秒でした。編集後は、Syncthingで15.94〜15.96秒、Nextcloudで28.6〜52.6秒でした。"
     },
-    "hl:syncthing[3].text": {
-      "h": "b432264ff3c4",
-      "t": "iCloud Drive よりも SyncThing のほうが、同期の競合がずっと多く発生します。"
+    "orig:dropbox:perf.short[3520c80bba8b]": {
+      "h": "715146fe9aae",
+      "t": "400個のファイル"
     },
-    "hl:syncthing[3].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News、2023年"
+    "orig:dropbox:perf.short[2701d953871b]": {
+      "h": "2f609980e4a6",
+      "t": "1 GiBのファイル"
     },
-    "hl:syncthing[4].text": {
-      "h": "a443b6822f94",
-      "t": "完璧ではなく、基本的に自分で管理する中央サーバーが必要です"
-    },
-    "hl:syncthing[4].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News、2022年"
+    "orig:dropbox:perf.short[56fe05ee2cbb]": {
+      "h": "7a0e9c553655",
+      "t": "8 MiBの編集"
     },
     "gr:reviews/syncthing:Dropbox:Compatibility.s": {
       "h": "5fce415a8fff",
@@ -517,22 +521,6 @@
       "t": "どちらも既存のファイルを同期します。共有リンク、古いバージョン、設定がどの程度引き継がれるかはテストしていません。"
     },
     "gr:reviews/syncthing:Syncthing:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
-    "gr:reviews/syncthing:Syncthing:Performance.s": {
-      "h": "648f5c34cbce",
-      "t": "Dropbox はサーバー経由でファイルを送信しますが、Syncthing はデバイス間で直接送信できます。そのため、ネットワーク経路によって結果が変わります。"
-    },
-    "gr:reviews/syncthing:Syncthing:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
-    "gr:reviews/syncthing:Nextcloud:Performance.s": {
-      "h": "bc543bc32349",
-      "t": "Nextcloud は自分で運用するか料金を払って利用するサーバーにデータを保存するため、同期時間は主にそのサーバーと接続環境を反映します。"
-    },
-    "gr:reviews/syncthing:Nextcloud:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
     },

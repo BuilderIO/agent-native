@@ -7,7 +7,8 @@ export const calendar: AppGuide = {
   title: "Agent-Native Calendar review 2027: Worth adding to Google Calendar?",
   description:
     "Agent-Native Calendar is a free app that works with your Google Calendar. See who it suits, what it can see and keep, and when Google Calendar already does the job.",
-  edition: "Reviewed December 2026. The newer web version, separate from the open-source version.",
+  edition:
+    "Reviewed December 2026. The newer web version, separate from the open-source version.",
   choice: "A free calendar app that works with the Google Calendar you have",
   reason:
     "Agent-Native Calendar suits Google Calendar users who like trying new tools early. **You can try it without moving to a new calendar.** If other people depend on your bookings, stay with Google Calendar for now.",

@@ -41,8 +41,8 @@
       "t": "기능"
     },
     "rev:vikunja:tradeoff": {
-      "h": "76afb9f0c33d",
-      "t": "Vikunja에서는 프로젝트와 타임라인을 무제한으로 사용하고 작업을 직접 운영하는 서버에 저장할 수 있습니다. 대신 완성된 Todoist 모바일 앱과 더 다양한 반복 날짜 설정을 포기해야 하며, 서버를 직접 운영하거나 호스팅 비용을 내야 합니다."
+      "h": "7b3f646e14f5",
+      "t": "Vikunja를 사용하면 **자체 서버에서 프로젝트, 타임라인, 작업을 무제한으로 이용할 수 있습니다**. 대신 Todoist의 완성도 높은 모바일 앱과 더 스마트한 반복 날짜 설정 기능을 포기해야 하며, 누군가는 서버를 관리하거나 호스팅 비용을 내야 합니다."
     },
     "rev:vikunja:takeaway": {
       "h": "8a8272ab4808",
@@ -184,6 +184,26 @@
       "h": "9d2c27d5eff0",
       "t": "Todoist 요금제"
     },
+    "rev:vikunja:story:running-vikunja.heading": {
+      "h": "db5b89b6c2bf",
+      "t": "Vikunja를 직접 운영하려면 얼마나 번거로운가요?"
+    },
+    "rev:vikunja:story:running-vikunja.body": {
+      "h": "6bbb5c368b1e",
+      "t": "**가구 구성원이 Vikunja에 의존한다면 누군가 서버를 온라인 상태로 유지하고 최신 버전으로 관리해야 합니다.** Vikunja 가이드에서는 데이터베이스와 첨부 파일을 모두 백업하라고 안내합니다.\n\n이런 관리를 제작사에 맡기고 싶다면 최대 5명이 사용할 수 있는 호스팅 Family 요금제가 월 €10입니다."
+    },
+    "rev:vikunja:story:running-vikunja.credit[0]": {
+      "h": "ca8e92035459",
+      "t": "Vikunja 설치"
+    },
+    "rev:vikunja:story:running-vikunja.credit[1]": {
+      "h": "6b4fc314ae7d",
+      "t": "백업할 항목"
+    },
+    "rev:vikunja:story:running-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "t": "Vikunja 요금"
+    },
     "rev:vikunja:story:repeating-in-vikunja.heading": {
       "h": "1dc0d9748377",
       "t": "Vikunja에서 작업을 반복하고 알림을 받을 수 있나요?"
@@ -207,26 +227,6 @@
     "rev:vikunja:story:repeating-in-vikunja.credit[2]": {
       "h": "638bbc1fa3e2",
       "t": "Todoist 알림"
-    },
-    "rev:vikunja:story:running-vikunja.heading": {
-      "h": "db5b89b6c2bf",
-      "t": "Vikunja를 직접 운영하려면 얼마나 번거로운가요?"
-    },
-    "rev:vikunja:story:running-vikunja.body": {
-      "h": "6bbb5c368b1e",
-      "t": "**가구 구성원이 Vikunja에 의존한다면 누군가 서버를 온라인 상태로 유지하고 최신 버전으로 관리해야 합니다.** Vikunja 가이드에서는 데이터베이스와 첨부 파일을 모두 백업하라고 안내합니다.\n\n이런 관리를 제작사에 맡기고 싶다면 최대 5명이 사용할 수 있는 호스팅 Family 요금제가 월 €10입니다."
-    },
-    "rev:vikunja:story:running-vikunja.credit[0]": {
-      "h": "ca8e92035459",
-      "t": "Vikunja 설치"
-    },
-    "rev:vikunja:story:running-vikunja.credit[1]": {
-      "h": "6b4fc314ae7d",
-      "t": "백업할 항목"
-    },
-    "rev:vikunja:story:running-vikunja.credit[2]": {
-      "h": "30564db99b42",
-      "t": "Vikunja 요금"
     },
     "rev:vikunja:qa[0][0]": {
       "h": "1bcd947f98c6",

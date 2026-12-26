@@ -41,8 +41,8 @@
       "t": "Fonctionnalités"
     },
     "rev:marktext:tradeoff": {
-      "h": "983e7611dd9d",
-      "t": "MarkText est gratuit, permet d’écrire comme dans Typora et peut ouvrir plusieurs dossiers dans une seule fenêtre. Mais le contrôle d’un Mac a rejeté son téléchargement tout en acceptant celui de Typora.\n\nMarkText modifie aussi parfois le texte ou les espaces en dehors de la partie que vous avez modifiée."
+      "h": "eddd05d701c4",
+      "t": "MarkText est gratuit, vous offre une façon d’écrire similaire à celle de Typora et **peut ouvrir plusieurs dossiers dans une seule fenêtre**, mais le contrôle du Mac a rejeté son téléchargement alors qu’il a accepté celui de Typora.\n\nMarkText modifie aussi parfois le texte ou les espaces en dehors de la partie que vous avez modifiée."
     },
     "rev:marktext:takeaway": {
       "h": "018f54fbd7bb",

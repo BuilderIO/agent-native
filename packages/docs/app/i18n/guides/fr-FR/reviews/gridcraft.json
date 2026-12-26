@@ -57,8 +57,8 @@
       "t": "Les sources des avis d’utilisateurs sur GridCraft sont indiquées avec ses rapports. Les rapports de bogues et la communauté Reddit des créateurs ne sont pas pris en compte, car chacun penche d’un côté."
     },
     "rev:gridcraft:activity": {
-      "h": "71400438f7ec",
-      "t": "GridCraft est sorti pour la première fois en octobre 2026. Consultez les notes de version avant de mettre l’application à jour au milieu d’un travail important."
+      "h": "6e9d2131b70f",
+      "t": "GridCraft est sorti pour la première fois en octobre 2026. **Consultez les notes de version avant de faire une mise à jour** en plein travail important."
     },
     "rev:gridcraft:desc": {
       "h": "c3a6bae4d909",
@@ -105,8 +105,8 @@
       "t": "Version web de GridCraft avec un tableau fictif sur les mois et les voyages. Les cellules A1 et B1 sont sélectionnées. En choisissant le jaune sous Fill Color, la ligne d’en-tête est mise en évidence. En choisissant ensuite No Fill, la couleur est effacée."
     },
     "rev:gridcraft:perf": {
-      "h": "0e34fb652e48",
-      "t": "**GridCraft a trié un grand classeur en moins de trois secondes, contre près de dix pour Excel.** Si vous modifiez souvent un taux, filtrez une liste ou actualisez un tableau croisé dynamique, Excel nous a fait moins attendre après chaque modification."
+      "h": "3b7812ace01b",
+      "t": "**GridCraft a trié un grand classeur en moins de trois secondes, tandis qu’Excel a mis près de dix secondes.** Excel nous a fait moins attendre quand nous avons modifié un taux, filtré une liste, actualisé un tableau croisé dynamique ou enregistré le fichier."
     },
     "rev:gridcraft:method[0][0]": {
       "h": "13b98939eddd",
@@ -137,8 +137,8 @@
       "t": "une collection de 663 classeurs"
     },
     "rev:gridcraft:method[5][2]": {
-      "h": "ec2cfd26b6be",
-      "t": "avec une première version de l’outil en ligne de commande de GridCraft, 0.5.0. Excel n’a pas pu ouvrir certaines copies enregistrées. Le rapport indique que la version 0.6.1 a corrigé certains de ces problèmes. Nous avons créé le même tableau croisé dynamique et la même formule XLOOKUP dans Excel et dans l’application Mac de GridCraft. Nous avons utilisé l’outil en ligne de commande de GridCraft pour vérifier si les fichiers enregistrés conservaient leurs macros. Nous n’avons pas utilisé Flash Fill ni Goal Seek. Les problèmes de tri depuis le menu des filtres, de suppression de lignes filtrées, de modification en direct, de Power Query et de l’application de bureau proviennent de la documentation de GridCraft et de rapports publics, liés à côté de chaque section. Le test de vitesse a été réalisé avec l’application Mac de GridCraft, et non avec la version web dans Apps & Mods."
+      "h": "7310ad88eb3c",
+      "t": " avec une première version de l’outil en ligne de commande de GridCraft, 0.5.0. Excel n’a pas pu ouvrir certains exemplaires enregistrés. Le rapport indique que la version 0.6.1 a corrigé certains de ces problèmes. Nous avons créé le même tableau croisé dynamique et la même formule XLOOKUP dans Excel et dans l’application Mac de GridCraft. Nous avons utilisé l’outil en ligne de commande de GridCraft pour vérifier si les fichiers enregistrés conservaient leurs macros. Nous n’avons pas utilisé Flash Fill ni Goal Seek. Les problèmes de tri depuis le menu de filtre et de suppression de lignes filtrées, de modification en direct, de Power Query et de l’application de bureau proviennent de la documentation de GridCraft et de rapports publics, liés à côté de chaque section."
     },
     "rev:gridcraft:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -149,8 +149,8 @@
       "t": "GridCraft et Excel peuvent-ils utiliser les mêmes fichiers ?"
     },
     "rev:gridcraft:compat.body": {
-      "h": "bd4be72d2e4d",
-      "t": "Une personne a vu s’afficher une demande de réparation dans Excel pour un classeur contenant des images. Lors du test d’une autre personne, Excel n’a pas pu ouvrir certains fichiers enregistrés par une première version de l’outil en ligne de commande de GridCraft.\n\nLa documentation de GridCraft indique que l’application supprime les segments et les chronologies lors de l’enregistrement."
+      "h": "534f7cbdfa69",
+      "t": "Une personne a vu **une invite de réparation dans Excel pour un classeur contenant des images**. Lors du test d’une autre personne, Excel n’a pas pu ouvrir certains fichiers enregistrés avec une première version de l’outil en ligne de commande de GridCraft.\n\nLa documentation de GridCraft indique que les segments et les chronologies sont supprimés lors de l’enregistrement."
     },
     "rev:gridcraft:compat.evidence": {
       "h": "dab962d7769c",
@@ -260,6 +260,42 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:gridcraft:story:macros.heading": {
+      "h": "1c29db2033e6",
+      "t": "Mes macros Excel fonctionneront-elles toujours ?"
+    },
+    "rev:gridcraft:story:macros.b[0].t[0]": {
+      "h": "93ff7cb10315",
+      "t": "**Gardez Excel si vous comptez sur ses macros.** La documentation de GridCraft indique qu’il peut enregistrer ses propres macros simples, mais pas exécuter celles d’Excel."
+    },
+    "rev:gridcraft:story:macros.b[1].t[0]": {
+      "h": "e4c26578e077",
+      "t": "Gardez l’original. La version web a enregistré notre calculateur avec macros en fichier .xlsx, sans ses macros."
+    },
+    "rev:gridcraft:story:macros.b[2].t[0]": {
+      "h": "8911ff0af55f",
+      "t": "L’outil en ligne de commande a conservé les macros dans les fichiers que nous pouvions modifier, mais a refusé une feuille protégée. Nous n’avons pas vérifié si les macros s’exécutaient encore dans Excel ni si l’éditeur de bureau les conservait."
+    },
+    "rev:gridcraft:story:macros.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Sources : "
+    },
+    "rev:gridcraft:story:macros.credit[1]": {
+      "h": "49c71de71f13",
+      "t": "les formats de fichiers dans GridCraft"
+    },
+    "rev:gridcraft:story:macros.credit[2]": {
+      "h": "6201111b83a0",
+      "t": " et "
+    },
+    "rev:gridcraft:story:macros.credit[3]": {
+      "h": "b967f55ad207",
+      "t": "ses propres macros"
+    },
+    "rev:gridcraft:story:macros.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "759894ffa10d",
       "t": "GridCraft peut-il créer des tableaux croisés dynamiques ?"
@@ -336,9 +372,17 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:gridcraft:story:compare-and-reshape.heading": {
+      "h": "63d8df8e1ba9",
+      "t": "Puis-je actualiser mes rapports mensuels ?"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[0].t[0]": {
+      "h": "adb273c77cab",
+      "t": "**Gardez Excel pour les imports que vous répétez chaque mois.** GridCraft n’a pas Power Query. Pour un besoin ponctuel, les mods Agent-Native facultatifs peuvent comparer deux feuilles ou transformer des colonnes mensuelles en lignes pour un tableau croisé dynamique."
+    },
     "rev:gridcraft:story:charts.heading": {
-      "h": "f87f018c7ba8",
-      "t": "Peut-on créer des graphiques pour un client dans GridCraft ?"
+      "h": "b5ad34a9a347",
+      "t": "Les graphiques sont-ils prêts à être présentés aux clients ?"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "d6e9329536ef",
@@ -364,45 +408,9 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:gridcraft:story:macros.heading": {
-      "h": "b4cdeb851749",
-      "t": "Qu’advient-il de vos macros Excel dans GridCraft ?"
-    },
-    "rev:gridcraft:story:macros.b[0].t[0]": {
-      "h": "93ff7cb10315",
-      "t": "**Gardez Excel si vous comptez sur ses macros.** La documentation de GridCraft indique qu’il peut enregistrer ses propres macros simples, mais pas exécuter celles d’Excel."
-    },
-    "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "e4c26578e077",
-      "t": "Gardez l’original. La version web a enregistré notre calculateur avec macros en fichier .xlsx, sans ses macros."
-    },
-    "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "8911ff0af55f",
-      "t": "L’outil en ligne de commande a conservé les macros dans les fichiers que nous pouvions modifier, mais a refusé une feuille protégée. Nous n’avons pas vérifié si les macros s’exécutaient encore dans Excel ni si l’éditeur de bureau les conservait."
-    },
-    "rev:gridcraft:story:macros.credit[0]": {
-      "h": "949b2bad4e06",
-      "t": "Sources : "
-    },
-    "rev:gridcraft:story:macros.credit[1]": {
-      "h": "49c71de71f13",
-      "t": "les formats de fichiers dans GridCraft"
-    },
-    "rev:gridcraft:story:macros.credit[2]": {
-      "h": "6201111b83a0",
-      "t": " et "
-    },
-    "rev:gridcraft:story:macros.credit[3]": {
-      "h": "b967f55ad207",
-      "t": "ses propres macros"
-    },
-    "rev:gridcraft:story:macros.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
     "rev:gridcraft:story:big-files.heading": {
-      "h": "d269ae6fb67e",
-      "t": "GridCraft peut-il ouvrir un très gros classeur ?"
+      "h": "c1b2e08ca1aa",
+      "t": "GridCraft peut-il gérer de grands classeurs ?"
     },
     "rev:gridcraft:story:big-files.b[0].t[0]": {
       "h": "34b6f812cc8f",
@@ -439,14 +447,6 @@
     "rev:gridcraft:story:big-files.credit[6]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "rev:gridcraft:story:compare-and-reshape.heading": {
-      "h": "1a16d22ee7f8",
-      "t": "GridCraft peut-il remplacer Power Query pour les rapports mensuels ?"
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[0].t[0]": {
-      "h": "adb273c77cab",
-      "t": "**Gardez Excel pour les imports que vous répétez chaque mois.** GridCraft n’a pas Power Query. Pour un besoin ponctuel, les mods Agent-Native facultatifs peuvent comparer deux feuilles ou transformer des colonnes mensuelles en lignes pour un tableau croisé dynamique."
     },
     "rev:gridcraft:qa[0][0]": {
       "h": "ec4a5d53748f",
@@ -641,8 +641,8 @@
       "t": "Les deux applications calculent les formules courantes. XLOOKUP a trouvé le même prix dans l’application Mac de GridCraft et dans Excel."
     },
     "orig:excel:plans": {
-      "h": "ccd46cd776d7",
-      "t": "Microsoft 365 Personal coûte $9.99 par mois ou $99.99 par an. Excel pour le web est gratuit. Vérifié en décembre 2026."
+      "h": "20a08142575a",
+      "t": "Microsoft 365 Personal coûte $9.99 par mois ou $99.99 par an. **Excel sur le web est gratuit.** Vérifié en décembre 2026."
     },
     "orig:excel:guideLink": {
       "h": "66c77e2f27a5",
@@ -657,12 +657,12 @@
       "t": "Le modèle Project Planner de Microsoft ouvert dans Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "f17d1ffae2ff",
-      "t": "LibreOffice Calc est arrivé en tête pour le recalcul, le filtrage et le tri. Excel a enregistré le classeur et actualisé un tableau croisé dynamique le plus rapidement. Le tri a pris près de dix secondes dans Excel et moins de trois secondes dans Calc et GridCraft pour Mac."
+      "h": "bc072fa02fc1",
+      "t": "**GridCraft et LibreOffice Calc ont trié le classeur en moins de trois secondes.** Excel a mis près de dix secondes.\n\nCalc a aussi terminé en premier lorsque nous avons modifié un taux ou filtré la liste. Excel a été le plus rapide pour enregistrer le classeur et actualiser un tableau croisé dynamique."
     },
     "orig:excel:perf.scope": {
-      "h": "b665c5e04e7b",
-      "t": "Évaluation du recalcul, du filtrage, du tri, de l’actualisation d’un tableau croisé dynamique et de l’enregistrement d’un gros classeur, dans les applications Mac sur un seul M4 Max. Nous avons chronométré Excel, LibreOffice Calc et l’application Mac de GridCraft. Agent-Native installe la version web de GridCraft."
+      "h": "4f06e3783db3",
+      "t": "Nous avons chronométré Excel, LibreOffice Calc et GridCraft sur le même M4 Max."
     },
     "orig:excel:perf.method": {
       "h": "55ea758c12af",
@@ -705,8 +705,8 @@
       "t": "Votre classeur Excel aura-t-il le même aspect ?"
     },
     "orig:excel:st:project-planner.body": {
-      "h": "4791c0793b02",
-      "t": "**Commencez par votre classeur le plus travaillé.** Nous avons ouvert le modèle Project Planner de Microsoft dans LibreOffice Calc et GenOffice Sheets. Calc a conservé les barres colorées qui indiquent l’avancement de chaque tâche, mais a rempli celles qui sont rayées, comme le montre son avis sur cette page. GenOffice Sheets a conservé les nombres, mais perdu toutes les barres. La case qui permet de choisir une période est devenue entièrement noire.\n\n**Un fichier qui semble incorrect à l’écran peut quand même être intact.** Nous avons modifié 20 classeurs avec l’outil en ligne de commande de GenOffice, et la plupart des copies enregistrées avaient le bon aspect dans Excel. Ouvrez une copie dans Excel avant de conclure que la mise en forme a disparu."
+      "h": "698fd15d8c7e",
+      "t": "**Vérifiez le classeur qui dépend le plus de la mise en forme.** Dans le planificateur de projet de Microsoft, Calc a conservé les barres de progression, mais a rempli celles qui étaient rayées.\n\nGenOffice Sheets a conservé les nombres, mais perdu toutes les barres, et le sélecteur de période est devenu noir. La plupart des copies enregistrées avec son outil en ligne de commande s’affichaient correctement dans Excel. Rouvrez donc le fichier dans Excel avant de conclure que la mise en forme a disparu."
     },
     "orig:excel:st:project-planner.img[0].alt": {
       "h": "bd913c8b50ae",
@@ -721,8 +721,8 @@
       "t": "Vos graphiques resteront-ils corrects ?"
     },
     "orig:excel:st:sales-dashboard.body": {
-      "h": "3cabdb29f36e",
-      "t": "**Les graphiques courants s’affichent correctement dans GenOffice Sheets.** Comparez le tableau de bord des ventes dans les avis d’Excel et de GenOffice sur cette page. L’application a conservé ses graphiques en barres, en courbes et circulaires, ainsi que la couleur de fond derrière les totaux. Regardez toutefois la dernière colonne. Les petites courbes de tendance sont plates : vous ne pouvez donc pas voir l’évolution de chaque région sur l’année.\n\n**Vérifiez attentivement les graphiques moins courants.** Un graphique de Pareto est resté vide dans LibreOffice Calc comme dans GenOffice Sheets, et un graphique en entonnoir est apparu incliné dans Calc. La documentation de GridCraft indique que vous ne pouvez pas ajouter de barres d’erreur ni définir les bornes d’un axe."
+      "h": "1a0264b31cae",
+      "t": "**Le tableau de bord a conservé ses graphiques à barres, en courbes et circulaires dans GenOffice Sheets.** La mise en couleur derrière les totaux a aussi été conservée, mais les minuscules graphiques sparkline sont devenus plats, masquant la progression de chaque région.\n\n**Les graphiques moins courants méritent un examen plus attentif.** Un graphique de Pareto est resté vide dans Calc et GenOffice Sheets, et un graphique en entonnoir est apparu incliné dans Calc.\n\nGridCraft indique que vous ne pouvez pas ajouter de barres d’erreur ni définir les bornes d’un axe."
     },
     "orig:excel:st:sales-dashboard.credit[0]": {
       "h": "949b2bad4e06",
@@ -745,8 +745,8 @@
       "t": "Pouvez-vous toujours créer un tableau croisé dynamique ?"
     },
     "orig:excel:st:pivottable-totals.body": {
-      "h": "82d1dc0ebc35",
-      "t": "**Oui, et l’application Mac de GridCraft a donné les mêmes totaux qu’Excel, au dollar près.** Nous avons additionné la même liste de ventes par région et par mois dans les deux applications. Excel a regroupé les dates par mois automatiquement. Dans GridCraft, vous déplacez la date dans Columns et choisissez vous-même Group by Months. L’image montre la version web de GridCraft, 0.20.0, celle qu’Agent-Native installe.\n\n**Vérifiez la copie si vous comptez la rouvrir dans Excel.** Le tableau croisé dynamique enregistré dans l’application Mac de GridCraft s’est ouvert avec les bons chiffres, mais sans les signes dollar. LibreOffice Calc propose aussi des tableaux croisés dynamiques et en a actualisé un lors de notre test de vitesse. Nous ne les avons pas testés dans GenOffice Sheets. Univer Sheets peut créer un récapitulatif ponctuel avec un mod gratuit."
+      "h": "7336d9f16cfa",
+      "t": "**Sur Mac, GridCraft a donné les mêmes totaux de ventes par région et par mois qu’Excel.** L’image montre l’éditeur web installé par Get.\n\nExcel a regroupé automatiquement les dates. Dans GridCraft, placez la date dans Columns et choisissez Group by Months.\n\n**Rouvrez la copie avant de la partager.** Dans Excel, notre tableau croisé dynamique sur Mac a conservé les nombres, mais perdu les signes dollar.\n\nCalc a actualisé un tableau croisé dynamique lors de notre test de vitesse, et nous n’en avons pas essayé dans GenOffice Sheets. Le mod gratuit Quick pivot de Univer crée un récapitulatif ponctuel."
     },
     "orig:excel:st:pivottable-totals.img[0].alt": {
       "h": "0503b3f38118",

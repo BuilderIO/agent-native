@@ -101,8 +101,8 @@
       "t": "Un archivo TypeScript abierto en VS Code (OSS). Al ir a la función plan de la línea 6 y plegarla, se oculta el cuerpo de la función en la línea 7. Al desplegarla, vuelve a aparecer la línea 7 y luego el cursor regresa a la línea 1."
     },
     "rev:code-server:perf": {
-      "h": "18995b96abce",
-      "t": "VS Code fue el primero en completar Replace All con archivos grandes. Zed ahorró varios segundos al ordenar más de un millón de líneas y también destacó en las ediciones simultáneas. VS Code (OSS) dentro de Agent-Native tardó más en las tres pruebas."
+      "h": "32cbd392755e",
+      "t": "**VS Code terminó primero la acción Replace All con archivos grandes.** Zed ahorró varios segundos al ordenar más de un millón de líneas y también fue el más rápido al editar a la vez. VS Code (OSS) dentro de Agent-Native tardó más en las tres pruebas."
     },
     "rev:code-server:method[0][0]": {
       "h": "a3742b73d0e5",
@@ -393,16 +393,20 @@
       "t": "¿Puedes ver todos los archivos abiertos a la vez?"
     },
     "rev:code-server:story:open-files.b[0].t[0]": {
-      "h": "924897297952",
-      "t": "**Vale la pena añadirlo si suele tener muchos archivos abiertos.** Una fila de pestañas en la parte superior pronto queda demasiado llena para leerla, así que el mod Vertical Tabs muestra los archivos en un lateral, donde caben sus nombres completos.\n\nSi solo tiene unos pocos archivos abiertos, las pestañas normales son suficientes."
+      "h": "cf8a34ab6b51",
+      "t": "**Merece la pena añadirlo si tiene muchos archivos abiertos.** Una fila de pestañas en la parte superior se llena enseguida y cuesta leerla. El mod Vertical Tabs muestra los archivos en una lista lateral, donde caben sus nombres completos."
     },
     "rev:code-server:story:open-files.b[1].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "Si divides la ventana, la lista se agrupa por lado, para que puedas ver dónde está cada archivo. También puedes buscar en ella."
+      "h": "b62fd37d931d",
+      "t": "Con unos pocos archivos abiertos, las pestañas normales están bien."
     },
-    "rev:code-server:story:open-files.b[2].img[0].alt": {
+    "rev:code-server:story:open-files.b[2].t[0]": {
+      "h": "6bb8b21d9b44",
+      "t": "Si divide la ventana, la lista se agrupa por lado, así puede ver dónde está cada archivo. También puede buscar en ella."
+    },
+    "rev:code-server:story:open-files.b[3].img[0].alt": {
       "h": "6a6b22c55235",
-      "t": "VS Code (OSS) con el mod Vertical Tabs, que muestra seis archivos abiertos en dos grupos junto al código"
+      "t": "VS Code (OSS) con el mod Vertical Tabs mostrando seis archivos abiertos en dos grupos junto al código"
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",
@@ -689,8 +693,8 @@
       "t": "para una aplicación de escritorio creada a partir del mismo núcleo abierto"
     },
     "orig:vs-code:perf.summary": {
-      "h": "18995b96abce",
-      "t": "VS Code terminó primero en Replace All con archivos grandes. Zed ahorró varios segundos al ordenar más de un millón de líneas y también fue el más rápido con ediciones simultáneas. VS Code (OSS) dentro de Agent-Native tardó más en las tres pruebas."
+      "h": "32cbd392755e",
+      "t": "**VS Code terminó primero la acción Replace All con archivos grandes.** Zed ahorró varios segundos al ordenar más de un millón de líneas y también fue el más rápido al editar a la vez. VS Code (OSS) dentro de Agent-Native tardó más en las tres pruebas."
     },
     "orig:vs-code:perf.scope": {
       "h": "fce4f140907e",

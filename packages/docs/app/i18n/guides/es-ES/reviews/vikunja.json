@@ -41,8 +41,8 @@
       "t": "Funciones"
     },
     "rev:vikunja:tradeoff": {
-      "h": "76afb9f0c33d",
-      "t": "Vikunja ofrece proyectos ilimitados, un cronograma y tareas en su propio servidor. A cambio, renuncia a las apps para móvil terminadas de Todoist y a sus repeticiones de fechas más avanzadas. Además, alguien tiene que administrar el servidor o pagar el alojamiento."
+      "h": "7b3f646e14f5",
+      "t": "Vikunja le ofrece **proyectos ilimitados, una cronología y tareas en su propio servidor**. Renuncia a las aplicaciones móviles completas de Todoist y a sus fechas recurrentes más inteligentes, y alguien tiene que administrar el servidor o pagar el alojamiento."
     },
     "rev:vikunja:takeaway": {
       "h": "8a8272ab4808",
@@ -184,6 +184,26 @@
       "h": "9d2c27d5eff0",
       "t": "Los planes de Todoist"
     },
+    "rev:vikunja:story:running-vikunja.heading": {
+      "h": "db5b89b6c2bf",
+      "t": "¿Es difícil administrar Vikunja por su cuenta?"
+    },
+    "rev:vikunja:story:running-vikunja.body": {
+      "h": "6bbb5c368b1e",
+      "t": "**Si en su hogar dependen de Vikunja, alguien tiene que mantener el servidor en línea y actualizado.** La guía de Vikunja dice que hay que hacer copias de seguridad tanto de la base de datos como de los archivos adjuntos.\n\nSi prefiere dejarle esa tarea a quien lo creó, el plan Family alojado cuesta €10 al mes para hasta cinco personas."
+    },
+    "rev:vikunja:story:running-vikunja.credit[0]": {
+      "h": "ca8e92035459",
+      "t": "Instalar Vikunja"
+    },
+    "rev:vikunja:story:running-vikunja.credit[1]": {
+      "h": "6b4fc314ae7d",
+      "t": "Qué incluir en las copias de seguridad"
+    },
+    "rev:vikunja:story:running-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "t": "Precios de Vikunja"
+    },
     "rev:vikunja:story:repeating-in-vikunja.heading": {
       "h": "1dc0d9748377",
       "t": "¿Puede Vikunja repetir tareas y enviarme recordatorios?"
@@ -207,26 +227,6 @@
     "rev:vikunja:story:repeating-in-vikunja.credit[2]": {
       "h": "638bbc1fa3e2",
       "t": "Los recordatorios de Todoist"
-    },
-    "rev:vikunja:story:running-vikunja.heading": {
-      "h": "db5b89b6c2bf",
-      "t": "¿Es difícil administrar Vikunja por su cuenta?"
-    },
-    "rev:vikunja:story:running-vikunja.body": {
-      "h": "6bbb5c368b1e",
-      "t": "**Si en su hogar dependen de Vikunja, alguien tiene que mantener el servidor en línea y actualizado.** La guía de Vikunja dice que hay que hacer copias de seguridad tanto de la base de datos como de los archivos adjuntos.\n\nSi prefiere dejarle esa tarea a quien lo creó, el plan Family alojado cuesta €10 al mes para hasta cinco personas."
-    },
-    "rev:vikunja:story:running-vikunja.credit[0]": {
-      "h": "ca8e92035459",
-      "t": "Instalar Vikunja"
-    },
-    "rev:vikunja:story:running-vikunja.credit[1]": {
-      "h": "6b4fc314ae7d",
-      "t": "Qué incluir en las copias de seguridad"
-    },
-    "rev:vikunja:story:running-vikunja.credit[2]": {
-      "h": "30564db99b42",
-      "t": "Precios de Vikunja"
     },
     "rev:vikunja:qa[0][0]": {
       "h": "1bcd947f98c6",

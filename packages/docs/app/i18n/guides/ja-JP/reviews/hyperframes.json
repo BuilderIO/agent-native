@@ -4,17 +4,57 @@
       "h": "01174ae71f25",
       "t": "HyperFrames レビュー：2027年に After Effects の代わりになる？"
     },
-    "rev:hyperframes:desc": {
-      "h": "cc94f5c54688",
-      "t": "HyperFrames はWebページを完成した動画に変換するため、同じアニメーションテンプレートを使って、文字や数値を差し替えた動画を再レンダリングできます。合成作業や .aep プロジェクトには After Effects を使いましょう。"
-    },
     "rev:hyperframes:edition": {
       "h": "f26c72b56df8",
       "t": "2026年12月 · HyperFrames のドキュメント、ソースコード、短い MP4 の書き出しをもとに作成"
     },
+    "rev:hyperframes:choice": {
+      "h": "1b147e594793",
+      "t": "キーフレームを動かすより数値を変えたい人向けの、無料のオープンソース動画ツール"
+    },
+    "rev:hyperframes:reason": {
+      "h": "0d2144d6aa2f",
+      "t": "HyperFrames は、繰り返し作る動画に向いています。文字や数値が変わるたびに、ひとつのテンプレートから新しいバージョンを作れます。"
+    },
+    "rev:hyperframes:headline": {
+      "h": "f4e7ba4dc6d0",
+      "t": "HyperFrames と After Effects では、使い方はどれくらい違いますか？"
+    },
+    "rev:hyperframes:body": {
+      "h": "5bc8c556da50",
+      "t": "**Webページを作ったことがなければ、新しい作業方法を覚える必要があります。** プレビューとタイムラインはありますが、その背後にあるWebページが実際のプロジェクトです。\n\nHTMLがわからなくても、AIエージェントに変更を依頼できます。\n\n**HyperFrames は、繰り返し作る動画に向いています。** 合成作業は After Effects で続けましょう。"
+    },
+    "rev:hyperframes:result": {
+      "h": "6fba847ebca0",
+      "t": "**コマンドラインから書き出すことを想定してください。** テストではMP4を作成できました。\n\nGet からインストールするエディターでは、Chromeが見つからず、ダウンロードもできなかったため、Macで書き出しに失敗しました。"
+    },
+    "rev:hyperframes:snag": {
+      "h": "a07f09ea3ec8",
+      "t": "コマンドラインから書き出すには、FFmpeg とブラウザーも必要です。ターミナルを使ったことがなければ、AIエージェントにセットアップを頼みましょう。"
+    },
+    "rev:hyperframes:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:hyperframes:tradeoff": {
+      "h": "d77eb897d4be",
+      "t": "HyperFrames は3Dシーンを含むWebグラフィックをアニメーション化できます。\n\n**グリーンスクリーン用のキーイング機能も、After Effects のエクスプレッションも、.aep を開く機能もありません。** 手の動きを追ったり顔を検出したりできますが、選んだものを追跡することはできないため、合成作業は別の場所で行いましょう。"
+    },
+    "rev:hyperframes:takeaway": {
+      "h": "d5050dfadb4d",
+      "t": "**同じ動画を新しい言葉や数字に差し替えて繰り返し作る場合や、すでにコーディングエージェントを使っている場合は、HyperFrames を選びましょう。** 毎週のグラフ、製品アップデート、パーソナライズしたイントロなどに向いています。\n\n手作業と目で仕上げる単発の作品や、グリーンスクリーンや本格的な合成を使う作品には、After Effects を使い続けましょう。"
+    },
+    "rev:hyperframes:feedback": {
+      "h": "f511cfc824df",
+      "t": "ある開発者は AI エージェントでデモ動画の初稿を作りました。別のユーザーは Linux で映像を編集する際、動作がひどく遅いと感じました。"
+    },
+    "rev:hyperframes:desc": {
+      "h": "cc94f5c54688",
+      "t": "HyperFrames はWebページを完成した動画に変換するため、同じアニメーションテンプレートを使って、文字や数値を差し替えた動画を再レンダリングできます。合成作業や .aep プロジェクトには After Effects を使いましょう。"
+    },
     "rev:hyperframes:v.intro": {
-      "h": "64c5e3c3f990",
-      "t": "HyperFrames では、動画を動くWebページとして扱います。ページを自分で書くか、作りたいものを説明して AI エージェントに書いてもらうと、HyperFrames が完成した動画に仕上げます。Webサイトを作ったことがある人なら、自然に感じるでしょう。長年レイヤーをドラッグしてきた人には、最初からやり直すように感じるかもしれません。"
+      "h": "9e49e4c11a63",
+      "t": "HyperFrames はWebページを完成した動画に変換します。毎週のグラフや個人向けのイントロのように、**同じ種類の動画を繰り返し作り、言葉や数字を変えるだけで新しい版を作りたい場合におすすめです。**\n\nページを自分で書くか、AIエージェントに説明して作ってもらいます。タイムライン上で各ショットを手作業で仕上げる場合や、グリーンスクリーンを使う場合は、After Effects を使い続けましょう。"
     },
     "rev:hyperframes:v.good[0]": {
       "h": "6bb52864095d",
@@ -25,8 +65,8 @@
       "t": "**エージェントなら、一度の作業でかなり進められます。** ある人は、エージェントにアプリを見てもらい、デモ動画を作るよう頼みました。仕上げにはまだかなり手を加える必要がありましたが、最初の試みで動画制作の見通しが立ちました。"
     },
     "rev:hyperframes:v.good[2]": {
-      "h": "1e11ae746719",
-      "t": "**自分のパソコンだけで作業できます。** HeyGen によると、オープンソースのコマンドラインツールと、それが開くブラウザーエディターは、サインインせず無料で使えます。HyperFrames Studio を使うには、HeyGen のWebサイトでもアプリをダウンロードして使う場合でも、アカウントが必要です。HeyGen の音声やアバターを使う場合も、アカウントが必要です。"
+      "h": "86c9ad45a69f",
+      "t": "**自分のコンピューターだけで作業できます。** HeyGen によると、オープンソースのコマンドラインツールと、そこから開くブラウザーエディターは、サインインなしで無料で使えます。HyperFrames Studio を HeyGen のWebサイトまたはアプリで使う場合や、HeyGen の音声やアバターを使う場合は、アカウントが必要です。"
     },
     "rev:hyperframes:v.bad[0]": {
       "h": "4eb10cb7c946",
@@ -40,53 +80,21 @@
       "h": "d57ea1a4f4ae",
       "t": "**手作業でのトリミングは面倒なことがあります。** 動画全体を編集したあるユーザーは、高性能な Linux パソコンでもタイムラインの動作がひどく遅いと感じました。"
     },
-    "rev:hyperframes:choice": {
-      "h": "1b147e594793",
-      "t": "キーフレームを動かすより数値を変えたい人向けの、無料のオープンソース動画ツール"
-    },
-    "rev:hyperframes:reason": {
-      "h": "0d2144d6aa2f",
-      "t": "HyperFrames は、繰り返し作る動画に向いています。文字や数値が変わるたびに、ひとつのテンプレートから新しいバージョンを作れます。"
-    },
-    "rev:hyperframes:headline": {
-      "h": "7690197683cb",
-      "t": "HyperFrames は After Effects の代わりになりますか？"
-    },
-    "rev:hyperframes:body": {
-      "h": "562eed5ffed4",
-      "t": "**同じ動画を何度も作るなら、HyperFrames が向いています。** ガイドでは、キャンバス上でタイトルを選んでサイズやフォントを変える方法を紹介していますが、実際のプロジェクトはその背後にあるWebページです。HTML を知っていれば自由に編集できます。知らなくても AI エージェントに変更を頼めます。HyperFrames はその使い方にも対応しています。合成作業には After Effects を使いましょう。"
-    },
-    "rev:hyperframes:result": {
-      "h": "6caf85ed1a7c",
-      "t": "**コマンドラインからの書き出しを想定してください。** テストでは MP4 を作成できました。Get でインストールするエディターでは、バージョン 0.10.42 が Chrome を見つけられず、自分でダウンロードすることもできなかったため、Mac で試した MP4 の書き出しはどちらも失敗しました。"
-    },
-    "rev:hyperframes:snag": {
-      "h": "02f1e55de487",
-      "t": "コマンドラインから書き出すには、FFmpeg とブラウザーが必要だと HyperFrames は案内しています。"
-    },
-    "rev:hyperframes:comparison": {
-      "h": "5697d03daef4",
-      "t": "機能"
-    },
-    "rev:hyperframes:tradeoff": {
-      "h": "88566dfa7ff6",
-      "t": "HyperFrames は、3D シーンを含むWebグラフィックをアニメーション化します。**グリーンスクリーンのキーイング機能も、After Effects のエクスプレッションも、.aep を開く機能もありません。** 手や顔のツールは見つかりましたが、汎用のモーショントラッカーはありませんでした。合成作業には向いていません。"
-    },
-    "rev:hyperframes:takeaway": {
-      "h": "af93647aa25a",
-      "t": "**同じ動画の文字や数値を入れ替えて繰り返し作る人や、コーディングエージェントをすでに使っている人には HyperFrames がおすすめです。** 毎週のグラフ、製品アップデート、相手に合わせたイントロにぴったりです。手作業で細部まで仕上げる単発の動画や、グリーンスクリーンや本格的な合成を使う動画には After Effects を使いましょう。"
-    },
-    "rev:hyperframes:feedback": {
-      "h": "f511cfc824df",
-      "t": "ある開発者は AI エージェントでデモ動画の初稿を作りました。別のユーザーは Linux で映像を編集する際、動作がひどく遅いと感じました。"
-    },
     "rev:hyperframes:method[0][0]": {
       "h": "b9f27fe36549",
       "t": "After Effects は自社形式の基準となるため、個別にはテストしていません。「総合」では満点として扱っています。"
     },
     "rev:hyperframes:method[1][0]": {
-      "h": "146079b8109c",
-      "t": "HyperFrames の機能をドキュメントとソースコードで確認しました。コマンドラインツールで短い MP4 をレンダリングし、Mac のバージョン 0.10.42 で Get からインストールするエディターを使って、MP4 の書き出しを2回試しました。After Effects プロジェクトについては、Ubuntu 24.04.5（x86_64）にインストールされたバージョン 0.10.42 の762個のファイルを調べ、.aep インポーターがないことを確認しました。また、FFmpeg に .aep リーダーがないことを確認し、Studio エディターを開いて、Assets のインポート対象が動画、画像、音声、フォントに限られることを確認しました。ここで確認したのはコマンドライン版と、それが開く Studio エディターであり、別のデスクトップアプリは対象外です。HyperFrames では After Effects から書き出した Lottie アニメーションを再生できますが、これは別のファイルです。"
+      "h": "6b3274f4ce67",
+      "t": "HyperFrames の機能をドキュメントとソースコードで確認しました。コマンドラインツールで短いMP4をレンダリングし、Macで Get からインストールするエディター（バージョン 0.10.42）のMP4書き出しを2回試しました。どちらもChromeが見つからず、独自のコピーもダウンロードできなかったため失敗しました。"
+    },
+    "rev:hyperframes:method[2][0]": {
+      "h": "445d9fc880a4",
+      "t": "After Effects プロジェクトについては、Ubuntu 24.04.5 (x86_64) にインストールされたバージョン 0.10.42 の762個のファイルを調べ、.aep のインポーターがないことを確認しました。また、FFmpeg に .aep リーダーがないことを確認し、Studio エディターも開きました。Studio の Assets インポートで受け付けるのは、動画、画像、音声、フォントのみです。これはコマンドライン版と、そこから開く Studio エディターについての確認であり、別のデスクトップアプリは対象外です。"
+    },
+    "rev:hyperframes:method[3][0]": {
+      "h": "a7d7c483bca5",
+      "t": "HyperFrames は、After Effects から書き出した Lottie アニメーションを再生できます。これは別のファイルです。"
     },
     "rev:hyperframes:compat.heading": {
       "h": "7fb692c301b4",
@@ -121,8 +129,8 @@
       "t": "開けません"
     },
     "rev:hyperframes:compat.table.row[0].c[1]": {
-      "h": "1566a384337e",
-      "t": "コマンドライン版の HyperFrames 0.10.42 と、それが開く Studio エディターでは、After Effects プロジェクトを開けません。Ubuntu 24.04.5 でインストール済みの762個のファイルを調べましたが、.aep インポーターは見つかりませんでした。FFmpeg にも .aep リーダーはなく、Studio の Assets インポート対象は動画、画像、音声、フォントに限られます。After Effects で残したい部分をレンダリングして映像素材として HyperFrames に配置するか、アニメーションをページとして作り直してください。"
+      "h": "548fa44c489e",
+      "t": "HyperFrames では動画、画像、音声、フォントを使えます。After Effects で使いたい部分をレンダリングして素材として HyperFrames に配置するか、アニメーションをページとして作り直しましょう。"
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
       "h": "51e3a01219f2",
@@ -137,28 +145,60 @@
       "t": "動作します。エディターからの書き出しは失敗"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "2a4f82cdfd49",
-      "t": "FFmpeg とブラウザーが必要です。Get からインストールするバージョン 0.10.42 のエディターでは、Mac で試した MP4 の書き出しはどちらも失敗しました。"
+      "h": "c57328db7d8b",
+      "t": "FFmpeg とブラウザーが必要です。Get からインストールするエディターでは、Macで書き出しに失敗しました。"
+    },
+    "rev:hyperframes:story:your-footage.heading": {
+      "h": "0eda39791898",
+      "t": "グラフィックだけでなく、自分の映像素材も使えますか？"
+    },
+    "rev:hyperframes:story:your-footage.b[0].t[0]": {
+      "h": "bac3204551d6",
+      "t": "**はい。クリップはタイトルの下にあるタイムラインに配置できます。** この短編映画では、7つのクリップのうち最初のクリップにタイトルを重ねています。"
+    },
+    "rev:hyperframes:story:your-footage.b[1].t[0]": {
+      "h": "621855bb965b",
+      "t": "プロジェクトは引き続きWebページなので、一部の変更にはコードやAIエージェントが必要になることがあります。"
+    },
+    "rev:hyperframes:story:your-footage.b[2].img[0].alt": {
+      "h": "d26fa6a457f7",
+      "t": "HyperFrames で作成した短編映画。雪に覆われた川の谷を背景に「Arctic Norway」というタイトルが表示され、タイムラインには7つのクリップが並んでいます"
+    },
+    "rev:hyperframes:story:your-footage.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:hyperframes:story:your-footage.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:hyperframes:story:your-footage.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
     },
     "rev:hyperframes:story:new-numbers.heading": {
       "h": "f969d68c0c49",
       "t": "数値を変えて、同じ動画をもう一度作れますか？"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "39f806350309",
-      "t": "はい。グラフを、数値をデータから読み込むテンプレートとして作ればできます。翌年の数値を入れると、数値、棒、年が変わります。**レイアウトはそのままなので**、グラフを作り直す必要はありません。通常の動画では、このように更新できません。"
+      "h": "710feb2ea861",
+      "t": "はい。データから数字を読み込むテンプレートとしてグラフを作成すれば使えます。翌年の数値を入力すると、数字、棒、年が変わります。"
     },
-    "rev:hyperframes:story:new-numbers.b[1].img[0].alt": {
+    "rev:hyperframes:story:new-numbers.b[1].t[0]": {
+      "h": "cc878372cc5a",
+      "t": "**レイアウトはそのままなので、グラフを作り直す必要はありません。** 通常の動画では、このように更新できません。"
+    },
+    "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
-      "t": "HyperFrames の棒グラフ「Harbor ferry riders」。2025年1月の310人から6月の780人へ増加"
+      "t": "HyperFrames で作成した「Harbor ferry riders」という棒グラフ。2025年1月の310から6月の780まで増えています"
     },
-    "rev:hyperframes:story:new-numbers.b[1].img[1].alt": {
+    "rev:hyperframes:story:new-numbers.b[2].img[1].alt": {
       "h": "38d07b539b6f",
-      "t": "同じ棒グラフに2026年の数値を反映。1月の520人から6月の870人へ増加"
+      "t": "2026年の数値に差し替えた同じ棒グラフ。1月の520から6月の870まで増えています"
     },
-    "rev:hyperframes:story:new-numbers.b[2].t[0]": {
+    "rev:hyperframes:story:new-numbers.b[3].t[0]": {
       "h": "d9ea51097aea",
-      "t": "毎週の売上レポートや、リストに載っている人それぞれに作るイントロに向いています。動画を一度しか使わないなら、テンプレート作りは余分な作業です。"
+      "t": "毎週の売上レポートや、リストに載っている一人ひとりのために作るイントロに向いています。動画を一度だけ作るなら、テンプレート作りは余分な作業です。"
     },
     "rev:hyperframes:story:new-numbers.credit[0]": {
       "h": "c707ee4ecc24",
@@ -177,16 +217,20 @@
       "t": "コードを触らずにタイトルを変えられますか？"
     },
     "rev:hyperframes:story:without-code.b[0].t[0]": {
-      "h": "a04bd627cdad",
-      "t": "はい。簡単な変更ならできます。**プレビューでタイトルをクリックすると、右側に設定が開きます。** そこでは文字のほか、フォント、サイズ、太さ、文字間隔を変更できます。"
+      "h": "21bce795a85c",
+      "t": "はい。言葉や書体の簡単な変更に使えます。"
     },
-    "rev:hyperframes:story:without-code.b[1].img[0].alt": {
+    "rev:hyperframes:story:without-code.b[1].t[0]": {
+      "h": "02e68a98dc46",
+      "t": "**プレビューでタイトルをクリックすると、右側に設定が開きます。** そこでは文字のほか、フォント、サイズ、太さ、間隔を変更できます。"
+    },
+    "rev:hyperframes:story:without-code.b[2].img[0].alt": {
       "h": "303164d7c7c8",
-      "t": "HyperFrames のプレビューで「Harbor ferry riders」のタイトルを選択。右側のパネルに文字、フォント、サイズ、太さが表示されています"
+      "t": "HyperFrames のプレビューで「Harbor ferry riders」というタイトルを選択した状態。右側のパネルに文字、フォント、サイズ、太さが表示されています"
     },
-    "rev:hyperframes:story:without-code.b[2].t[0]": {
+    "rev:hyperframes:story:without-code.b[3].t[0]": {
       "h": "27635213470d",
-      "t": "動き方を変えるには、コードを開く必要がある場合もあります。"
+      "t": "動き方を変えるには、コードを開く必要がある場合があります。"
     },
     "rev:hyperframes:story:without-code.credit[0]": {
       "h": "c707ee4ecc24",
@@ -217,8 +261,8 @@
       "t": "HyperFrames を使うにはコーディングの知識が必要ですか？"
     },
     "rev:hyperframes:qa[1][1]": {
-      "h": "d592fee0e236",
-      "t": "**いいえ。ただし、知識があると便利です。** AI エージェントに動画を説明すれば、動作するプロジェクトを作れます。ページを読んで自分で文字を変えられると、やり取りの手間を大きく減らせます。"
+      "h": "b5d85c1200ac",
+      "t": "**いいえ。ただし、できると便利です。** AIエージェントに動画の内容を説明すれば、動作するプロジェクトを作成できます。\n\nページを読んで自分で文字を変更できれば、やり取りを大幅に減らせます。"
     },
     "rev:hyperframes:qa[1][2]": {
       "h": "f9b90d6c8ff2",
@@ -229,8 +273,8 @@
       "t": "サインインせずに HyperFrames を使えますか？"
     },
     "rev:hyperframes:qa[2][1]": {
-      "h": "a01b1736827d",
-      "t": "**はい。コマンドラインツールなら使えます。** アカウントなしで、自分のパソコン上で動画を作り、ローカルエディターを開けます。Studio アプリには無料の HeyGen アカウントが必要です。"
+      "h": "4f453d4f27da",
+      "t": "**はい。コマンドラインツールを使えばできます。** アカウントなしで、自分のコンピューター上に動画を作成し、ローカルエディターを開けます。\n\nStudio アプリでは無料の HeyGen アカウントが必要です。"
     },
     "rev:hyperframes:qa[2][2]": {
       "h": "61bd0f0c2372",
@@ -241,8 +285,8 @@
       "t": "HyperFrames で背景が透明なタイトルを書き出せますか？"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "cb10ef84fe7a",
-      "t": "**HyperFrames のレンダリングガイドでは、透過動画の形式として MOV と WebM が挙げられています。** 背景は空のままにし、Premiere Pro、Final Cut Pro、DaVinci Resolve に取り込む場合は MOV を選びます。MP4 では背景が塗りつぶされます。"
+      "h": "2221c702a982",
+      "t": "**HyperFrames のレンダリングガイドでは、透明な動画形式として MOV と WebM が案内されています。** 背景を空のままにし、Premiere Pro、Final Cut Pro、DaVinci Resolve に取り込む場合は MOV を選びましょう。\n\nMP4では背景が塗りつぶされます。"
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -293,8 +337,8 @@
       "t": "HyperFrames はカメラの動きに Three.js を使います。"
     },
     "rev:hyperframes:note:mp4": {
-      "h": "909545cca98d",
-      "t": "HyperFrames ではコマンドラインから MP4 を作成できました。Get からインストールするエディターでは、Mac で MP4 の書き出しを2回試しましたが、どちらも失敗しました。バージョン 0.10.42 が Chrome を見つけられず、自分でダウンロードすることもできなかったためです。"
+      "h": "db958a88a54d",
+      "t": "HyperFrames はコマンドラインからMP4を作成できました。Get からインストールするエディターでは、Chromeが見つからず、ダウンロードもできなかったため、Macで書き出しに失敗しました。"
     },
     "rev:hyperframes:note:presets": {
       "h": "213417d0e1a0",
@@ -323,22 +367,6 @@
     "orig:after-effects:slides[1].alt": {
       "h": "8e04af012eb0",
       "t": "After Effects でグラフエディターを下部に開いた、日照時間のチャート"
-    },
-    "hl:hyperframes[0].text": {
-      "h": "a9f0580528c3",
-      "t": "その後かなりの仕上げが必要でしたが、これなら実現できそうだと思わせてくれた80%は、最初の段階でできていました。"
-    },
-    "hl:hyperframes[0].source": {
-      "h": "ecacd9ea577e",
-      "t": "Hacker News、2026年、自社アプリの動画について"
-    },
-    "hl:hyperframes[1].text": {
-      "h": "48c85652167a",
-      "t": "…タイムラインでの編集はひどく遅いです。それでも、小さな編集には今でも役立ちます。ご存じのとおりです。"
-    },
-    "hl:hyperframes[1].source": {
-      "h": "c96148755742",
-      "t": "GitHub、2026年、Linux について"
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
       "h": "6fd4aec0e81c",
