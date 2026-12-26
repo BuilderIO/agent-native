@@ -800,6 +800,26 @@
       "GitHub": 45
     }
   },
+  "Cap": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 1],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Product Hunt",
+        "counts": [2, 3, 3],
+        "href": "https://www.producthunt.com/products/cap-3/reviews"
+      },
+      {
+        "label": "Reddit",
+        "counts": [0, 0, 1],
+        "href": "https://www.reddit.com/r/opensource/comments/1oqza7t/"
+      }
+    ]
+  },
   "CapCut": {
     "finalCheck": true,
     "sources": [
@@ -4422,6 +4442,12 @@
         "label": "YouTube",
         "counts": [1, 0, 0],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Capterra",
+        "counts": [4, 14, 0],
+        "href": "https://www.capterra.com/p/186431/Pitch/reviews/",
+        "reviewYears": "2020 to 2023"
       }
     ],
     "bugReports": {
@@ -4724,6 +4750,17 @@
     "bugReports": {
       "GitHub": 57
     }
+  },
+  "Scribus": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Capterra",
+        "counts": [3, 13, 0],
+        "href": "https://www.capterra.com/p/230120/Scribus/reviews/",
+        "reviewYears": "2021 to 2024"
+      }
+    ]
   },
   "Shotcut": {
     "finalCheck": true,
