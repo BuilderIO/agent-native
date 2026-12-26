@@ -1490,4 +1490,31 @@ describe("hasWholeChange", () => {
   ])("doesn't when %s", (_case, after, body) => {
     expect(hasWholeChange(body, before, after)).toBe(false);
   });
+  it.each([
+    [
+      "Budget\nContract",
+      "Budget approved today\nContract approved",
+      "Budget today\nContract approved",
+    ],
+    [
+      "Draft\nFinal",
+      "Draft due Friday\nFinal due Friday",
+      "Draft due\nFinal due Friday",
+    ],
+    [
+      "Apples\nOranges",
+      "Apples cost $20\nOranges cost $20",
+      "Apples cost\nOranges cost $20",
+    ],
+    [
+      "Arrive\nDepart",
+      "Arrive in Berlin\nDepart Berlin",
+      "Arrive in\nDepart Berlin",
+    ],
+  ])(
+    "doesn't when a word typed twice is there once: %j",
+    (typedOn, draft, body) => {
+      expect(hasWholeChange(body, typedOn, draft)).toBe(false);
+    },
+  );
 });

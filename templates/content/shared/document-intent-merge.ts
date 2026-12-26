@@ -695,8 +695,6 @@ export function hasWholeChange(
   after: string,
 ): boolean {
   if (bodyHoldsChanges(before, body, after)) return true;
-  const pieces = lacksPieces(body, before, after);
-  if (pieces.length > 0 && !pieces.includes(true)) return true;
   // A word typed further and a neighbouring line rewritten read as one change
   // of the whole text, but not line by line.
   const was = before.split("\n");

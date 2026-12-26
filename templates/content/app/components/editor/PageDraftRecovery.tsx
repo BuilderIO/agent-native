@@ -62,7 +62,8 @@ function pageHoldsDraft(
 
 // The page can move on from a draft and still have all of its changes: the
 // editor that wrote it, or the live copy it typed into, saved them since.
-// Offering such a draft as "my version" would take out everything newer.
+// Offering such a draft as "my version" would take out everything newer. A word
+// that stands twice can hide a missing one, so the draft still goes to History.
 function pageHoldsDraftChanges(
   draft: { title: string; content: string },
   base: { title: string; content: string },
@@ -691,7 +692,7 @@ export function PageDraftRecovery({
             document,
           )
         ) {
-          finishJournal();
+          await promote();
           return;
         }
         await promote("review");
@@ -1068,15 +1069,8 @@ export function PageDraftRecovery({
 
   // The editor is open beside the draft, so this neither covers it nor fails
   // it: a draft that stays is tried again once the page is saved again.
-  async function settleOutdatedDraft(
-    outdated: NonNullable<typeof draft>,
-    changesHeld: boolean,
-  ) {
+  async function settleOutdatedDraft(outdated: NonNullable<typeof draft>) {
     try {
-      if (changesHeld) {
-        await discardDraft(outdated);
-        return;
-      }
       const result = await fileOnCurrentPage(outdated, document.updatedAt);
       if (result.status !== "resolved") return;
       showDraftFiled(result.choice, result.urlPath);
@@ -1101,9 +1095,8 @@ export function PageDraftRecovery({
   const hasEditIdentity = Boolean(
     draft?.editorSessionId && draft.editGeneration !== null,
   );
-  // "changes": the page has everything the draft changed. "text": the page it
-  // was typed on isn't known, but all of its text is there. What it deleted may
-  // not be, so that draft goes to History.
+  // The page seems to have everything the draft changed or, when the page it was
+  // typed on isn't known, all of its text.
   const outdated = useMemo(() => {
     if (
       !draft ||
@@ -1111,18 +1104,16 @@ export function PageDraftRecovery({
       pageHoldsDraft(draft, document) ||
       draftWrittenOnPage(draft, document)
     )
-      return null;
+      return false;
     if (
       reviewedDraft?.title === draft.title &&
       reviewedDraft.content === draft.content
     )
-      return pageHoldsDraftChanges(draft, reviewedDraft.base, document)
-        ? "changes"
-        : null;
-    return draft.title === document.title &&
+      return pageHoldsDraftChanges(draft, reviewedDraft.base, document);
+    return (
+      draft.title === document.title &&
       addsOnlyTo(draft.content, document.content)
-      ? "text"
-      : null;
+    );
   }, [bodyWritesThroughLiveCopy, document, draft, reviewedDraft]);
   useEffect(() => {
     if (
@@ -1140,7 +1131,7 @@ export function PageDraftRecovery({
     const attempt = `${draft.version}:${document.updatedAt}`;
     if (outdatedDraftRef.current === attempt) return;
     outdatedDraftRef.current = attempt;
-    void settleOutdatedDraft(draft, outdated === "changes");
+    void settleOutdatedDraft(draft);
   }, [
     busy,
     decisionsReady,

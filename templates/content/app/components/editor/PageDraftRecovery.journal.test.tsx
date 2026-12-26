@@ -321,31 +321,129 @@ describe("Page browser journal recovery", () => {
           return { status: "saved", draft: state.draft };
         },
       );
+      state.resolve.mockImplementation(async () => {
+        state.draft = null;
+        return { status: "resolved", choice: "use_saved" };
+      });
     });
-    const closedTab = (content: string) => {
+    const closedTab = (content: string, typedOn = base) => {
       const local = entry("old", content, "v1");
       state.entries = [
         {
           ...local,
           snapshot: {
             ...local.snapshot,
-            baseContent: base,
+            baseContent: typedOn,
             baseRevision: "body:v1",
             saveAttemptId: "lost",
           },
         },
       ];
     };
+    const expectFiled = (content: string) => {
+      expect(state.resolve).toHaveBeenCalledOnce();
+      expect(state.resolve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          choice: "automatic",
+          expectedDraftContent: content,
+        }),
+      );
+    };
+    const expectNothingDeleted = () =>
+      expect(state.upsert).not.toHaveBeenCalledWith(
+        expect.objectContaining({ operation: "delete" }),
+      );
 
-    it("asks nothing about typing the page has beside an agent's change", async () => {
+    it("files typing the page has beside an agent's change without asking", async () => {
       closedTab(typed);
       await act(async () =>
         render(saved("Opening line. Typed\nNeighbour line. Agent")),
       );
-      expect(state.upsert).not.toHaveBeenCalled();
+      expectFiled(typed);
+      expectNothingDeleted();
       expect(state.entries).toEqual([]);
       expect(banner()).toBeNull();
       expect(container.querySelector("textarea")).not.toBeNull();
+    });
+
+    it("keeps that typing in the browser when History can't take it", async () => {
+      closedTab(typed);
+      state.resolve.mockRejectedValue(new Error("offline"));
+      await act(async () =>
+        render(saved("Opening line. Typed\nNeighbour line. Agent")),
+      );
+      expect(state.entries).toHaveLength(1);
+      expect(state.draft).toMatchObject({ content: typed });
+      expectNothingDeleted();
+    });
+
+    // A word the draft added can be on the page in another line: the draft's
+    // own, or one an agent wrote.
+    describe.each([
+      [
+        "approved",
+        "Budget\nContract",
+        "Budget approved today\nContract approved",
+        "Budget today\nContract approved",
+      ],
+      [
+        "Friday",
+        "Draft\nFinal",
+        "Draft due Friday\nFinal due Friday",
+        "Draft due\nFinal due Friday",
+      ],
+      [
+        "$20",
+        "Apples\nOranges",
+        "Apples cost $20\nOranges cost $20",
+        "Apples cost\nOranges cost $20",
+      ],
+      [
+        "Berlin",
+        "Arrive\nDepart",
+        "Arrive in Berlin\nDepart Berlin",
+        "Arrive in\nDepart Berlin",
+      ],
+      [
+        "an agent's word",
+        "Budget\nContract",
+        "Budget approved\nContract",
+        "Budget\nContract approved",
+      ],
+      [
+        "an agent's word in a new line",
+        "Budget\nContract",
+        "Budget approved\nContract",
+        "Budget\nContract\napproved",
+      ],
+    ])("when %s is only in another line", (_word, typedOn, draft, content) => {
+      const expectKept = () => {
+        expectNothingDeleted();
+        // Offered for review, or in History as it was typed.
+        const offered = banner() !== null && state.draft?.content === draft;
+        const filed = state.resolve.mock.calls.some(
+          ([input]) => input.expectedDraftContent === draft,
+        );
+        expect(offered || filed).toBe(true);
+      };
+
+      it("keeps what the browser holds", async () => {
+        closedTab(draft, typedOn);
+        await act(async () => render(saved(content)));
+        await act(async () => render(saved(content)));
+        expectKept();
+      });
+
+      it("keeps the draft it offered", async () => {
+        closedTab(draft, typedOn);
+        const earlier = saved(`${typedOn}\nElsewhere`);
+        await act(async () => render(earlier));
+        await act(async () => render(earlier));
+        expect(banner()).not.toBeNull();
+        await act(async () => render(saved(content, "v3")));
+        await act(async () => render(saved(content, "v3")));
+        expectKept();
+      });
     });
 
     it.each([
@@ -362,13 +460,8 @@ describe("Page browser journal recovery", () => {
         await act(async () =>
           render(saved(`Opening line. Typedx\n${neighbour}`, "v3")),
         );
-        expect(state.upsert).toHaveBeenLastCalledWith(
-          expect.objectContaining({
-            operation: "delete",
-            expectedContent: typed,
-          }),
-        );
-        expect(state.resolve).not.toHaveBeenCalled();
+        expectFiled(typed);
+        expectNothingDeleted();
         expect(banner()).toBeNull();
         expect(container.querySelector("textarea")).toBe(editor);
       },
@@ -413,8 +506,15 @@ describe("Page browser journal recovery", () => {
       );
       await act(async () => render(newer));
       expect(banner()).toBeNull();
-      expect(state.draft).toBeNull();
-      expect(state.resolve).toHaveBeenCalledOnce();
+      // Then only filed, as it was typed.
+      expect(state.resolve).toHaveBeenCalledTimes(2);
+      expect(state.resolve).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          choice: "automatic",
+          expectedDraftContent: typed,
+        }),
+      );
+      expectNothingDeleted();
       expect(state.update).not.toHaveBeenCalled();
     });
 
