@@ -18,10 +18,10 @@ export const openpencil: AppGuide = {
   description:
     "OpenPencil lets you edit local Figma files for free. See how it handles design changes and where you’ll miss prototypes, plugins and team libraries.",
   intro:
-    "If you use Figma, you’ll recognize the layers on the left and the settings for your selection on the right. You can edit a local .fig file without an account, but check the result in Figma before sending it back.",
+    "OpenPencil lets you edit a local Figma file without an account. If you change a heading, **what else changes when the file goes back to Figma?**",
   verdict: {
     intro:
-      "**OpenPencil is handy when someone sends you a Figma file to check, tweak or export.** You’ll feel its limits when you present a flow or build a design system.",
+      "OpenPencil lets you edit a local Figma file without an account. If you change a heading, **what else changes when the file goes back to Figma?**",
     good: [
       "**No conversion is needed.** Use Save As to keep your edits in a separate Figma file.",
       "**You can work offline.** Local designs can be edited without signing in.",
@@ -124,7 +124,7 @@ export const openpencil: AppGuide = {
     },
   },
   takeaway:
-    "**Choose OpenPencil for small edits and exports from local Figma files without an account.** Stay with Figma for prototypes, plugins and shared libraries.",
+    "**Choose OpenPencil for small edits and exports** from local Figma files without an account. Check the copy in Figma before sending it back.\n\nKeep Figma for prototypes, plugins and shared libraries.",
   feedback:
     "One person uses OpenPencil in place of Figma. Another found it slow for sketching.",
   method: [

@@ -16,13 +16,14 @@ export const mailcraft: AppGuide = {
     "**Try the classic Outlook layout in Apps & Mods.** To open a .pst file or connect your Microsoft 365 work account, download MailCraft’s desktop app and check that you can sign in and send mail.",
   verdict: {
     intro:
-      "MailCraft brings back the classic Outlook folders, reading pane and ribbon, for free. **Can the version Get installs handle your mail, or do you need the separate desktop app?**\n\nThe version Get installs opens sample mail and .eml or .mbox files saved on this computer, but it can’t connect to a live inbox or send mail. For your own account, the desktop app covers Outlook archives and Microsoft 365 work accounts.",
+      "MailCraft brings back the folders, reading pane and ribbon of classic Outlook for free. There are two versions, and **the one you pick decides whether you can open your real inbox**.",
     good: [
       "**The layout is familiar if you use classic Outlook.** MailCraft’s guide says you can shrink the ribbon to one row to leave more room for your mail.",
       "**The desktop app can bring your old mail with you.** It imports mail, contacts, calendar entries, tasks and notes from an Outlook .pst file and keeps them on your computer, though notes have no screen to read yet and it can’t save a .pst back out.",
       "**The desktop app helps you plan meetings.** With a Microsoft 365 work account, MailCraft says you can check colleagues’ free times, invite them, add a Teams link, track replies and suggest another time, but you can’t book a room, so test one invitation first.",
     ],
     bad: [
+      "**There are two versions.** The version Get installs opens sample mail and .eml or .mbox files saved on this computer, but can’t connect to a live inbox or send mail. The desktop app covers Outlook archives and Microsoft 365 work accounts.",
       "**Your work account may block MailCraft.** An employer may need to allow outside apps first, and MailCraft’s makers warn some Outlook.com accounts can receive mail but can’t send it, so try sending yourself a message before you switch.",
       "**You sort most of the mail yourself.** Outlook’s Focused Inbox, Quick Steps and Snooze are missing, and in the desktop app Gmail accounts keep Gmail’s groups while rules for other accounts are yours to make.",
       "**It’s quiet when it’s closed.** Reminders and new-mail alerts appear only while MailCraft is running (a setting can keep it running in the background), scheduled mail goes out late if it isn’t, and there’s no iPhone app; Android takes Microsoft accounts only.",

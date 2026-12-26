@@ -10,12 +10,12 @@ export const squoosh: AppGuide = {
   path: "/apps/reviews/squoosh/",
   title: "Squoosh review: Can it replace TinyPNG in 2027?",
   intro:
-    "Like TinyPNG, Squoosh lets you drop a picture into a browser. The difference is that you can see what the smaller file will look like before you save it.",
+    "Squoosh compresses pictures in your browser and shows the original beside the result. **How small can you make a photo** before fine detail starts to disappear?",
   description:
     "Squoosh lets you shrink a photo in your browser and see how much detail you lose before you save it. TinyPNG handles up to 20 pictures per free session.",
   verdict: {
     intro:
-      "Squoosh is a free browser tool for shrinking website images. **Choose it when you want to inspect one photo closely**, or use TinyPNG to compress a catalog without choosing settings for each picture.",
+      "Squoosh compresses pictures in your browser and shows the original beside the result. **How small can you make a photo** before fine detail starts to disappear?",
     good: [
       "**See what you lose before saving.** Adjust quality, format or dimensions and watch for blocky edges in the preview.",
       "**Your pictures stay on your computer.** Squoosh reports file sizes to Google Analytics, while TinyPNG can keep uploaded pictures for up to 48 hours.",

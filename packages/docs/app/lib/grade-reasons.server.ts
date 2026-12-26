@@ -1486,8 +1486,9 @@ export const gradeReasons: Partial<
   "alternatives/todoist": {
     "Super Productivity": {
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+        status: "Not graded",
       },
     },
     Todoist: {
@@ -1497,8 +1498,9 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+        status: "Not graded",
       },
     },
     Vikunja: {
@@ -1508,8 +1510,9 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+        status: "Not graded",
       },
     },
   },
@@ -2692,8 +2695,9 @@ export const gradeReasons: Partial<
   "reviews/super-productivity": {
     "Super Productivity": {
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+        status: "Not graded",
       },
     },
     Todoist: {
@@ -2703,8 +2707,9 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+        status: "Not graded",
       },
     },
   },
@@ -2810,8 +2815,9 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+        status: "Not graded",
       },
     },
     Vikunja: {
@@ -2821,8 +2827,9 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+        status: "Not graded",
       },
     },
   },

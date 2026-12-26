@@ -13,7 +13,7 @@ export const lightcraft: AppGuide = {
   description:
     "LightCraft has a familiar Lightroom layout. Large RAW exports crashed in the web edition we tested, so we’ve paused Get for now.",
   intro:
-    "LightCraft is a free editor for photographers who sort and develop a shoot on one computer. Check RAW color and export a few photos before moving a job over.",
+    "LightCraft is a free editor for sorting and developing a shoot on one computer. Moving from Lightroom puts **color consistency and full-size exports** to the test.",
   edition:
     "December 2026 · We tried versions 0.22.0 and 0.23.0 of the web edition and the Mac app.",
   choice: "A free, open-source alternative to Lightroom",
@@ -27,14 +27,14 @@ export const lightcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "LightCraft is a free photo editor for people who want to sort a shoot and adjust color on one computer. **We’ve paused Get because the web edition crashed on large RAW exports**, though our edits survived.",
+      "LightCraft is a free editor for sorting and developing a shoot on one computer. Moving from Lightroom puts **color consistency and full-size exports** to the test.",
     good: [
       "**Compare focus without losing your place.** On the Mac, zooming one shot zooms the other too, and you can rate your pick in the same view.",
       "**The desktop app reads Lightroom presets, according to its makers.** Check the colors afterwards, especially if a preset needs a separate profile.",
       "**Your originals stay put.** LightCraft’s makers say the desktop app saves your edits separately on your computer.",
     ],
     bad: [
-      "**Try exporting before moving a shoot.** Smaller batches worked, but a single high-resolution RAW photo could close the web app without warning.",
+      "We’ve paused Get because **large RAW exports crashed the app** without warning. Our edits survived, and smaller batches worked.",
       "**Check RAW colors against Lightroom.** LightCraft’s makers say it estimates color for many cameras from an embedded JPEG, so matching the sliders may give you a different picture.",
       "**Check what automatic masks select.** Sky included part of a mountain and Subject picked a soft patch in the middle of the photo.",
       "**Plan your own backup.** With no cloud library or shared web albums, you can’t start an edit on your phone and finish it on your laptop.",
@@ -116,7 +116,7 @@ export const lightcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Try LightCraft on a copy of a finished shoot if you edit on one computer.** Keep Lightroom if you edit on your phone, share web albums or need years of finished edits to look the same.",
+    "**Try the standalone app on a copy of a finished shoot** if you edit on one computer. Compare the colors with Lightroom and export at full size before moving your library.\n\nWe’ve paused Get because large RAW exports crashed the version offered here. Keep Lightroom if you edit on your phone, share web albums or need years of finished edits to look the same.",
   feedback:
     "One person found LightCraft’s layout very close to Lightroom’s. Another couldn’t get their photos to look good, and a third was let down by the masking.",
   method: [

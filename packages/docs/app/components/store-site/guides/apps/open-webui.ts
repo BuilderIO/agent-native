@@ -12,7 +12,7 @@ export const openWebui: AppGuide = {
     "Open WebUI is a free chat app you run yourself, for people who want to choose their own model instead of using one provider’s. Run a model on your own computer and keep chats offline, or connect a hosted one.",
   verdict: {
     intro:
-      "Open WebUI is a free chat app where you choose the model behind your answers, instead of relying on OpenAI to run everything. **You supply the models and look after the setup, and that setup is the price of keeping your chats under your own control.**",
+      "Open WebUI is a free chat app where you choose the model behind your answers, instead of relying on OpenAI to run everything. That puts you in charge of **the computer it runs on, the model you pick and any bill that comes with it**.",
     good: [
       "**You can switch models mid-chat.** The /model command changes which model answers next without starting a new thread.",
       "**You can chat offline.** With a local model your chats stay on your computer; a hosted model still receives what you send it.",

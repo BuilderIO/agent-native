@@ -43,7 +43,7 @@ export const lightroom: OriginalGuide = {
     },
   ],
   plans:
-    "Adobe’s US annual plan costs **$11.99 a month** and includes Lightroom, Lightroom Classic and 1 TB of online storage. The phone app is free to download, with paid upgrades. Prices checked in December 2026.",
+    "Adobe’s US annual plan costs **$11.99 a month** and includes Lightroom, Lightroom Classic and 1 TB of online storage.\n\nThe phone app is free to download, with paid upgrades. Prices checked in December 2026.",
   choices: [
     {
       name: "digiKam",

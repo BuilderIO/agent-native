@@ -28,7 +28,7 @@ export const googlePhotos: OriginalGuide = {
     },
   ],
   plans:
-    "Google gives you 15 GB free, shared with Gmail and Drive. In the US, 100 GB costs $1.99 a month and 5 TB costs $19.99. Checked December 2026.",
+    "Google gives you **15 GB free**, shared with Gmail and Drive.\n\nIn the US, 100 GB costs $1.99 a month and 5 TB costs $19.99. Checked December 2026.",
   choices: [],
   guideLink: "Compare the free Google Photos alternative",
   studies: [
