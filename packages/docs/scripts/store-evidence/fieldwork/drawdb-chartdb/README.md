@@ -24,7 +24,7 @@ For each job, we divide an app’s median by the fastest median plus a tenth of 
 
 Scores: drawDB C (68.3) and ChartDB C (55.7).
 
-Both speed grades are close calls, and we changed a rule after the test. At first we stopped the clock when the diagram was there and the page reacted for the first time. Then we saw that drawDB’s page stops reacting again after an import, for about 22 seconds. We checked that this also happens without our recording. Now the clock stops only when no long freeze follows within two seconds, for both apps and all three jobs. Somebody who knew neither the apps nor the times recommended that rule. By the first rule drawDB would get an A and ChartDB a D. If we waited only one second for another freeze, drawDB would get an A and ChartDB a C.
+Both speed grades are close calls, and we changed a rule after the test. At first we stopped the clock when the diagram was there and the page reacted for the first time. Then we saw that drawDB’s page stops reacting again after an import, for about 22 seconds. We checked that this also happens without our recording. Now the clock stops only when no long freeze follows within two seconds, for both apps and all three jobs. An AI model that knew neither the apps nor the times recommended that rule. By the first rule drawDB would get an A and ChartDB a D. If we waited only one second for another freeze, drawDB would get an A and ChartDB a C.
 
 ## When the finished diagram appeared, in seconds
 
@@ -44,4 +44,4 @@ These medians don’t count toward the grades.
 - Arranging didn’t start from the same picture. drawDB started from the 2,000 tables in disorder, ChartDB from its own long strip after the SQL import, because it can’t load a saved layout. drawDB needs one click, ChartDB two.
 - We measured the diagram area and whether the page reacts. Selection outlines, tooltips and status texts don’t count.
 - Without internet, a few of drawDB’s icons and ChartDB’s web font were missing. Tables and links were complete.
-- Separate readers compared the pictures without knowing apps or times.
+- Separate AI readers compared the pictures without knowing apps or times.
