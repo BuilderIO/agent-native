@@ -402,6 +402,39 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Select a shape with a solid fill or stroke, then choose Select matching paint from the main menu or the canvas context menu.",
   },
+  "simple-sidebar": {
+    intro:
+      "Keep pinned chats in place while new messages arrive, with Pinned first and Recents in last-send order across projects. Rows stay spare: a provider logo, the title, and one status mark or short time.",
+    points: [
+      "A spinner replaces the time while a chat runs, and a check replaces it when the chat finishes.",
+      "Hover or focus a row for Pin or Unpin beside Settle.",
+      "Project folders are hidden, along with pull request, terminal, issue, draft and subagent badges.",
+    ],
+    howTo:
+      "Hover or focus a sidebar row and use Pin or Unpin beside Settle. Open any row to continue that chat.",
+  },
+  "browser-element-picker": {
+    intro:
+      "In the browser beside a chat, pick an element on the page and it joins your next message as a removable chip above the composer. The chip names the element so your request points at the right part of the page.",
+    points: [
+      "The chip shows the component or tag with a short name, text or selector detail, and can be removed before sending.",
+      "Message context includes the selector, role and accessible name or text snippet, plus React source file and position when available.",
+      "For a cross-origin iframe the inner page is unavailable, so the chip shows the iframe and its origin instead.",
+    ],
+    howTo:
+      "Use Select element in the browser toolbar, click the element on the page, then describe the change in the composer. Press Esc to cancel the pick.",
+  },
+  "inbox": {
+    intro:
+      "Inbox sits above Pinned and Recents and gathers questions, approvals and plan reviews waiting across projects. Each waiting chat appears once, and answering it in its own chat returns it to its usual place.",
+    points: [
+      "Open a row to answer or review in the original chat. Nothing is approved for you.",
+      "Settled chats stay out even if a request is still pending, and Inbox disappears when nothing is waiting.",
+      "Clear from Inbox hides only that request. Show brings cleared requests back.",
+    ],
+    howTo:
+      "Open a row in Inbox and respond in that chat, or use Clear from Inbox to hide that one request and Show to bring it back.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
