@@ -1,16 +1,21 @@
 diff --git a/apps/photocraft-web/src/web.rs b/apps/photocraft-web/src/web.rs
-index d74cb0ad49..9a230ad8eb 100644
+index 0aa0a7cfbb..4b0a6ec58c 100644
 --- a/apps/photocraft-web/src/web.rs
 +++ b/apps/photocraft-web/src/web.rs
-@@ -134,2 +134,3 @@ pub fn start() {
+@@ -133,4 +133,5 @@ pub fn start() {
+                     Ok(Box::new(WebShell {
                          app,
 +                        cutout: None,
                          inbox,
-@@ -375,2 +376,3 @@ struct WebShell {
+                         place_inbox,
+@@ -374,4 +375,5 @@ async fn fetch_bytes(url: &str, integrity: Option<&str>) -> Result<Vec<u8>, Stri
+ struct WebShell {
      app: Box<PhotocraftApp>,
 +    cutout: Option<CutoutRequest>,
      /// Dropped files to open as documents.
-@@ -460,2 +462,124 @@ impl WebShell {
+     inbox: Inbox,
+@@ -493,4 +495,108 @@ fn service_fill(app: &mut PhotocraftApp) {
+ }
  
 +#[wasm_bindgen::prelude::wasm_bindgen(inline_js = r#"
 +export function checkCutout(width, height, wake) {
@@ -67,11 +72,10 @@ index d74cb0ad49..9a230ad8eb 100644
 +        if busy && !closed {
 +            return;
 +        }
-+        let b = job.source.bounds();
-+        let discard = closed || photocraft_ui_egui::window_keys::take_escape(ctx)
++        let discard = closed || (!ctx.egui_wants_keyboard_input() && photocraft_ui_egui::window_keys::take_escape(ctx))
 +            || s.active_layer_changes() != job.changes
-+            || s.active().is_none_or(|st| st.doc.bounds() != b || !Arc::ptr_eq(&st.doc, &job.source));
-+        if !discard {
++            || s.active().is_none_or(|st| !Arc::ptr_eq(&st.doc, &job.source));
++        if !discard && let Some(b) = photocraft_engine::cutout_cmds::cutout_area(s, job.command, &job.params) {
 +            let request = self.cutout.get_or_insert_with(|| {
 +                let ready = Rc::new(Cell::new(false));
 +                let signal = ready.clone();
@@ -87,7 +91,7 @@ index d74cb0ad49..9a230ad8eb 100644
 +            }
 +            if let Some(pixels) = cutoutPixels(&request.ticket) {
 +                let mut offset = 0;
-+                let written = photocraft_engine::cutout_cmds::write_cutout(s, &job.params, |bytes| {
++                let written = photocraft_engine::cutout_cmds::write_cutout(s, &job.params, b, |bytes| {
 +                    pixels.subarray(offset, offset + bytes.len() as u32).copy_from(bytes);
 +                    offset += bytes.len() as u32;
 +                });
@@ -112,44 +116,57 @@ index d74cb0ad49..9a230ad8eb 100644
 +        }
 +        let mask = js_sys::Uint8Array::new(&result).to_vec();
 +        let fallback = !mask.iter().any(|&v| v != 0);
-+        let outcome = if fallback {
-+            app.session.execute(job.command, job.params)
-+        } else if job.command == "select.subject" {
-+            photocraft_engine::smartselect_cmds::select_cutout(&mut app.session, &job.params, mask)
-+        } else {
-+            photocraft_engine::cutout_cmds::finish_cutout(&mut app.session, &job.params, Some(mask))
-+        };
-+        match outcome {
-+            Ok(_) if fallback => {
-+                app.ui.status = "Used PhotoCraft's own cutout.".into();
-+                app.ui.status_error = false;
-+            }
-+            Err(e) => {
-+                app.ui.status = e.to_string();
-+                app.ui.status_error = true;
-+            }
-+            _ => {}
-+        }
++        app.apply_cutout(job.command, job.params, (!fallback).then_some(mask));
 +        ctx.request_repaint();
 +    }
 +}
 +
  impl eframe::App for WebShell {
-@@ -513,2 +637,3 @@ impl eframe::App for WebShell {
+     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
+@@ -546,4 +652,5 @@ impl eframe::App for WebShell {
+             });
          }
 +        self.advance_cutout(ctx);
          self.serve_fonts(ctx);
+         self.app.finish_download(ctx, save_result);
 diff --git a/crates/engine-core/src/cmd/cutout_cmds.rs b/crates/engine-core/src/cmd/cutout_cmds.rs
-index 675ca11d34..f4ca2f86d9 100644
+index 675ca11d34..c4a919d51a 100644
 --- a/crates/engine-core/src/cmd/cutout_cmds.rs
 +++ b/crates/engine-core/src/cmd/cutout_cmds.rs
-@@ -109,2 +109,46 @@ fn fills_opaque(l: &Layer, area: Rect, ctl: &Interrupt) -> std::result::Result<b
+@@ -108,4 +108,73 @@ fn fills_opaque(l: &Layer, area: Rect, ctl: &Interrupt) -> std::result::Result<b
+ 
  fn run(s: &mut Session, p: &Value) -> Result<Value> {
-+    finish_cutout(s, p, None)
++    let matte = take_matte(s);
++    finish_cutout(s, p, matte)
++}
++
++// Keep the host's one-use result off the command parameters and out of recorded actions.
++#[derive(Default)]
++struct Matte(Option<Vec<u8>>);
++
++pub fn set_matte(s: &mut Session, mask: Option<Vec<u8>>) {
++    s.slot_or_default_mut::<Matte>().0 = mask;
++}
++
++pub(crate) fn take_matte(s: &mut Session) -> Option<Vec<u8>> {
++    s.slot_or_default_mut::<Matte>().0.take()
++}
++
++pub fn cutout_area(s: &Session, command: &str, p: &Value) -> Option<Rect> {
++    let st = s.active()?;
++    let canvas = st.doc.bounds();
++    if command == "select.subject" {
++        return Some(canvas);
++    }
++    let id = layer_param(s, p).ok()?;
++    if Some(id) != st.active_layer { return None; }
++    let layer = st.doc.layer(id)?;
++    check(&st.doc, layer).ok()?;
++    Some(subject_area(layer, canvas, p.get("sampleAllLayers").and_then(Value::as_bool).unwrap_or(false)))
 +}
 +
 +#[cfg(target_arch = "wasm32")]
-+pub fn write_cutout(s: &Session, p: &Value, mut write: impl FnMut(&[u8])) -> Option<()> {
++pub fn write_cutout(s: &Session, p: &Value, b: Rect, mut write: impl FnMut(&[u8])) -> Option<()> {
 +    use crate::color_cmds::{ColorExt, embedded_profile};
 +    use craft_cms::{Builtin, Intent, Transform};
 +    let st = s.active()?;
@@ -166,7 +183,6 @@ index 675ca11d34..f4ca2f86d9 100644
 +    };
 +    let all = p.get("sampleAllLayers").and_then(Value::as_bool).unwrap_or(false);
 +    with_doc_sampler(doc, st.active_layer, all, |sampler, _| {
-+        let b = doc.bounds();
 +        let mut converted = Vec::new();
 +        let mut bytes = Vec::new();
 +        for y in (b.y0..b.y1).step_by(32) {
@@ -188,39 +204,87 @@ index 675ca11d34..f4ca2f86d9 100644
 +    })
 +}
 +
-+pub fn finish_cutout(s: &mut Session, p: &Value, matte: Option<Vec<u8>>) -> Result<Value> {
++fn finish_cutout(s: &mut Session, p: &Value, matte: Option<Vec<u8>>) -> Result<Value> {
      let id = layer_param(s, p)?;
-@@ -122,6 +166,8 @@ fn run(s: &mut Session, p: &Value) -> Result<Value> {
+     let doc = &s.active().ok_or(EngineError::NoDocument)?.doc;
+@@ -121,8 +190,13 @@ fn run(s: &mut Session, p: &Value) -> Result<Value> {
+         "Remove Background",
          move |doc, _, ctx| {
 -            // Cancel reaches the min cuts inside Select Subject, so Esc doesn't wait for them.
 -            let found = ctx
 -                .stage(0.1, 0.6, "Finding subject", |ctl| with_doc_sampler(doc, Some(id), sample_all, |smp, doc| find_subject(doc, id, smp, area, canvas, ctl)))
 -                .map_err(|_| EngineError::Cancelled)?;
 +            let found = if let Some(mask) = matte {
-+                Some((Region { bbox: canvas, mask }, true))
++                if (area.width() as usize).checked_mul(area.height() as usize) != Some(mask.len()) {
++                    return Err(EngineError::Other("Invalid subject mask".into()));
++                }
++                Some((Region { bbox: area, mask }, true))
 +            } else {
 +                ctx.stage(0.1, 0.6, "Finding subject", |ctl| with_doc_sampler(doc, Some(id), sample_all, |smp, doc| find_subject(doc, id, smp, area, canvas, ctl)))
 +                    .map_err(|_| EngineError::Cancelled)?
 +            };
              let (region, exact) = found.ok_or_else(|| EngineError::Other("no subject found".into()))?;
+             let mut surface = matting::region_surface(&region);
+@@ -250,4 +324,25 @@ mod tests {
+     }
+ 
++    #[test]
++    fn host_matte_uses_layer_bounds_once_and_undoes() {
++        let (mut s, _) = disc(8);
++        s.execute("layer.new.layerFromBackground", json!({})).unwrap();
++        s.execute("image.canvasSize", json!({"width":260,"height":220,"anchor":"center"})).unwrap();
++        let area = cutout_area(&s, CMD, &json!({})).unwrap();
++        assert_eq!(area, Rect::new(30, 30, 230, 190));
++        assert_eq!(cutout_area(&s, CMD, &json!({"sampleAllLayers": true})), Some(Rect::new(0, 0, 260, 220)));
++        let mut matte = vec![0; 200 * 160];
++        matte[200 * 10 + 5] = 255;
++        set_matte(&mut s, Some(matte));
++        s.execute(CMD, json!({})).unwrap();
++        assert!(take_matte(&mut s).is_none());
++        assert!(mask_cov(&s, 35, 40) > 0.99);
++        assert!(mask_cov(&s, 5, 10) < 0.01);
++        s.execute("edit.undo", json!({})).unwrap();
++        assert!(layer(&s, active_id(&s)).mask.is_none());
++        s.execute("layer.setProps", json!({"locks":{"pixels":true}})).unwrap();
++        assert!(cutout_area(&s, CMD, &json!({})).is_none());
++    }
++
+     #[test]
+     fn remove_background_masks_the_subject_at_every_depth_and_undoes() {
 diff --git a/crates/engine-core/src/cmd/smartselect_cmds.rs b/crates/engine-core/src/cmd/smartselect_cmds.rs
-index 22b5d3d194..14391d107a 100644
+index 22b5d3d194..89211c73ce 100644
 --- a/crates/engine-core/src/cmd/smartselect_cmds.rs
 +++ b/crates/engine-core/src/cmd/smartselect_cmds.rs
-@@ -1097,2 +1097,8 @@ impl SubjectCache {
+@@ -1097,4 +1097,11 @@ impl SubjectCache {
  
-+#[cfg(target_arch = "wasm32")]
-+pub fn select_cutout(s: &mut Session, p: &Value, mask: Vec<u8>) -> Result<Value> {
-+    let bbox = s.active().ok_or(EngineError::NoDocument)?.doc.bounds();
-+    apply(s, "Select Subject", Some(&Region { bbox, mask }), mode(p, "replace"))
-+}
-+
  fn select_subject(s: &mut Session, p: &Value) -> Result<Value> {
++    if let Some(mask) = crate::cutout_cmds::take_matte(s) {
++        let bbox = s.active().ok_or(EngineError::NoDocument)?.doc.bounds();
++        if (bbox.width() as usize).checked_mul(bbox.height() as usize) != Some(mask.len()) {
++            return Err(EngineError::Other("Invalid subject mask".into()));
++        }
++        return apply(s, "Select Subject", Some(&Region { bbox, mask }), mode(p, "replace"));
++    }
+     // The selected layer's pixels; the composite only when no pixel layer is selected.
+     let all_layers = b(p, "sampleAllLayers", false);
 diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
-index 1ad02cf7dc..0432e5c17a 100644
+index 1ad02cf7dc..02dfde2bcc 100644
 --- a/crates/ui-egui/src/app/commands.rs
 +++ b/crates/ui-egui/src/app/commands.rs
-@@ -42,2 +42,21 @@ impl PhotocraftApp {
+@@ -5,4 +5,11 @@ use super::{
+ 
+ impl PhotocraftApp {
++    #[cfg(target_arch = "wasm32")]
++    pub fn apply_cutout(&mut self, id: &str, params: Value, matte: Option<Vec<u8>>) {
++        photocraft_engine::cutout_cmds::set_matte(&mut self.session, matte);
++        let _ = self.run_command(id, params);
++        photocraft_engine::cutout_cmds::set_matte(&mut self.session, None);
++    }
++
+     /// Run an engine command, reporting errors in the status bar.
+     pub fn run(&mut self, id: &str, params: Value) -> Result<Value, String> {
+@@ -41,4 +48,23 @@ impl PhotocraftApp {
+         }
          let hint = crate::smart_objects_edit_contents_hint::before(self, id);
 +        #[cfg(target_arch = "wasm32")]
 +        if matches!(id, "layer.removeBackground" | "select.subject") && !self.automation_input {
@@ -228,7 +292,7 @@ index 1ad02cf7dc..0432e5c17a 100644
 +                return Ok(json!({"pending": true}));
 +            }
 +            let st = self.session.active().ok_or("No document")?;
-+            if id == "select.subject" || photocraft_engine::commands::layer_param(&self.session, &params).ok() == st.active_layer {
++            if photocraft_engine::cutout_cmds::cutout_area(&self.session, id, &params).is_some() {
 +                self.jobs.cutout = Some(jobs_ui::Cutout {
 +                    source: st.doc.clone(),
 +                    changes: self.session.active_layer_changes(),
@@ -242,11 +306,13 @@ index 1ad02cf7dc..0432e5c17a 100644
 +            }
 +        }
          let result = self.run_command(id, params);
+         if let (Some(documents), Ok(reply)) = (hint, &result) {
 diff --git a/crates/ui-egui/src/jobs_ui.rs b/crates/ui-egui/src/jobs_ui.rs
-index dad5764e02..5bd7d3a187 100644
+index 7c1d4a349c..ea9f135d42 100644
 --- a/crates/ui-egui/src/jobs_ui.rs
 +++ b/crates/ui-egui/src/jobs_ui.rs
-@@ -167,2 +167,20 @@ pub struct SaveJob {
+@@ -166,7 +166,27 @@ pub struct SaveJob {
+ }
  
 +#[cfg(target_arch = "wasm32")]
 +pub struct Cutout {
@@ -267,8 +333,9 @@ index dad5764e02..5bd7d3a187 100644
 +}
 +
  /// The shell's job bookkeeping.
-@@ -170,2 +188,4 @@ pub struct SaveJob {
+ #[derive(Default)]
  pub struct JobsUi {
 +    #[cfg(target_arch = "wasm32")]
 +    pub cutout: Option<Cutout>,
      /// Background opens, in tab order.
+     pub opens: Vec<OpenTab>,
