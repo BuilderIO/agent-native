@@ -269,6 +269,23 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Clear the search and filters, then choose Find possible duplicates in the account menu.",
   },
+  "lightcraft-focus-peaking": {
+    intro: "See where to zoom in to check the focus of a photo.",
+    points: [
+      "Amber marks pick out sharp edges in the Loupe preview without changing the photo.",
+      "Each photo is judged against its own edges. Even a soft shot can light up, so compare the same detail at 100%.",
+    ],
+    howTo: "In the Loupe, choose View → Loupe Overlay → Focus Peaking.",
+  },
+  "lightcraft-blink-compare": {
+    intro:
+      "Spot small differences in focus or exposure by alternating two photos in the same spot.",
+    points: [
+      "Both photos share the same zoom and position, so you can compare one edge without moving your eyes.",
+      "A label tells you whether you’re looking at the Select or the Candidate.",
+    ],
+    howTo: "In Compare, choose View → Before/After → Blink Compare.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
