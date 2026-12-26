@@ -495,6 +495,23 @@ const zhCN = {
         alt: "两页讲义，左边是幻灯片缩略图，右边是手写笔记留白。",
         link: "谈论留手写笔记空间的 PowerPoint 用户",
       },
+      "pdfcraft-find-duplicates": {
+        task: "检查重复页面",
+        workflow:
+          "选择 Edit → Pages → Find duplicate pages。删除前请逐一核对，取消选中要保留的页面。",
+        alt: "旅行指南中的岩石海岸照片。",
+      },
+      "photocraft-layer-names": {
+        task: "批量修改图层名称",
+        workflow:
+          "选择图层，打开 Layer → Find and Replace Layer Names。替换栏留空即可删除查找的文字。",
+        alt: "海岸海报和五个以 Spring 开头的图层名称。",
+      },
+      "openpencil-copy-all-text": {
+        task: "提取设计文案",
+        workflow: "右键点击选区，选择 Copy/Paste as → Copy all text。",
+        alt: "有出发时间和预订按钮的渡轮卡片。",
+      },
       "pdfcraft-find-blanks": {
         task: "在双面 PDF 扫描中找出空白背面",
         workflow:
@@ -936,6 +953,10 @@ const zhCN = {
         "查看图表中哪些红线和绿线会变得无法区分，无需更改任何填充。",
       "openslide-print-handouts":
         "在每个 PDF 页面上放置三张幻灯片，旁边留出带横线的笔记区。",
+      "pdfcraft-find-duplicates":
+        "找出合并后的 PDF 中重复的页面，选择要保留的副本。",
+      "photocraft-layer-names": "替换所选图层名称中的文字，不改变画面。",
+      "openpencil-copy-all-text": "复制画框或多个图层的文字以便翻译。",
       "pdfcraft-find-blanks":
         "查看双面扫描中可能为空白的页面，仅删除你选中的页面。",
       "figcraft-original-tabs": "为每个设计文件打开独立的标签页。",
