@@ -8150,8 +8150,15 @@ function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
       additionalTrials: [gimpTrial],
     };
   }
-  if (locale === "en-US" && (slug === "marktext" || slug === "zettlr")) {
-    return { ...recordedFieldwork(slug), trial: marktextZettlrTrial };
+  if (locale === "en-US" && slug === "typora") {
+    const own = guideData(slug);
+    if (own) {
+      return {
+        grid: own.grid,
+        trial: marktextZettlrTrial,
+        feedback: own.feedback.map(ownReports),
+      };
+    }
   }
   const own = locale === "en-US" ? guideData(slug) : undefined;
   if (own) {

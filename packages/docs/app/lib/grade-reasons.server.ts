@@ -1546,30 +1546,16 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/typora": {
-    MarkText: {
-      Performance: {
-        sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
-        status: "Not tested",
-      },
-    },
     Typora: {
       Performance: {
         sentence:
-          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
+          "We haven’t timed Typora for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
       Development: {
         sentence:
           "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
         status: "No public record",
-      },
-    },
-    Zettlr: {
-      Performance: {
-        sentence:
-          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
-        status: "Not tested",
       },
     },
   },
@@ -2296,17 +2282,10 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/marktext": {
-    MarkText: {
-      Performance: {
-        sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
-        status: "Not tested",
-      },
-    },
     Typora: {
       Performance: {
         sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
+          "We haven’t timed Typora for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
       Development: {
@@ -2955,20 +2934,13 @@ export const gradeReasons: Partial<
     Typora: {
       Performance: {
         sentence:
-          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
+          "We haven’t timed Typora for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
       Development: {
         sentence:
           "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
         status: "No public record",
-      },
-    },
-    Zettlr: {
-      Performance: {
-        sentence:
-          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
-        status: "Not tested",
       },
     },
   },

@@ -72,7 +72,9 @@ afterEach(() => {
 });
 
 it("sends readers to the website of an app that isn't in the Store", () => {
-  const review = outsideReview("marktext", "MarkText");
+  const review = outsideReview("marktext", "MarkText", {
+    performance: "Made up performance text.",
+  });
   const site = outsideApp("MarkText");
   assert.isDefined(site);
   const html = render(review);
@@ -123,7 +125,9 @@ it("lists an outside app among related guides once it has a review", () => {
   assert.isDefined(stackedit);
   const names = () => reviewReport(stackedit).related.map(({ name }) => name);
   expect(names()).not.toContain("MarkText review");
-  const review = outsideReview("marktext", "MarkText");
+  const review = outsideReview("marktext", "MarkText", {
+    performance: "Made up performance text.",
+  });
   expect(names()).toContain("MarkText review");
   expect(names()).not.toContain("Zettlr review");
   expect(reviewReport(review).related.map(({ name }) => name)).not.toContain(

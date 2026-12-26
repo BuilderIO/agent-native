@@ -1,3 +1,4 @@
+import { typoraPerformance } from "../marktext-zettlr-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -7,6 +8,7 @@ export const typora: OriginalGuide = {
   icon: "/store-preview/brands/typora.png",
   plans:
     "Typora costs $14.99 once before tax, for one person on three devices. It’s free for 15 days. Checked December 2026.",
+  performance: typoraPerformance,
   slides: [
     {
       src: "/store-preview/guides/typora/plan-typora.webp",
