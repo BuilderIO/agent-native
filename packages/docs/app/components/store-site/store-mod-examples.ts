@@ -266,6 +266,101 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "An overdue tab is scheduled to reopen when Zen next starts. Zen first tries to restore the closed tab with its workspace. If the session is gone, it opens the saved URL in a regular window. Save unfinished form entries before snoozing.",
   },
+  "openpencil-merge-shades": {
+    intro:
+      "Merge shades cleans up small color differences across solid fills and outlines in one edit.",
+    heading: "Keep a disabled icon faint", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Most of your toolbar icons use #404040, but a few use #414141. Merge the two shades to make the toolbar consistent. A disabled icon at 50% opacity keeps its lighter appearance.",
+  },
+  "openpencil-preview-breakpoints": {
+    intro:
+      "See one auto-layout frame at phone, tablet and desktop widths side by side, without making a copy for each size.",
+    heading: "What if the phone cuts off a row?", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Four cards that are each 300 pixels wide need at least 1,200 pixels, so a row that can’t wrap won’t fit in 390. Press Escape, turn on wrapping in that row’s auto layout settings and preview again. If Preview breakpoints is grayed out, check that you’ve selected a single frame and that it uses auto layout.",
+  },
+  "openpencil-remap-fonts": {
+    intro:
+      "Remap fonts lets you choose a replacement for each weight when you switch typefaces.",
+    heading: "Try a typeface on one receipt", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Duplicate a receipt and change the typeface on just the copy. Keep the original beside it. Compare the total, the longest item name and the alignment of the prices. Even when the new family has all the same weights, its wider letters can push a price onto another line.",
+  },
+  "openpencil-simulate-colorblindness": {
+    intro:
+      "Switch between four color vision simulations while keeping your original artwork and exports unchanged.",
+    heading: "Check a calendar without relying on color", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "In a booking calendar, make available dates blue and selected dates yellow. Try Tritanopia. Can you find the selected date at a glance? Add a ring around that date and try again in Achromatopsia to see whether the ring alone makes the selection clear.",
+  },
+  "openpencil-spacing-guides": {
+    intro:
+      "Compare gaps measures the empty space between layers in a row or column, even when you placed them by hand.",
+    heading: "Fix two gaps with one move", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "If the gaps on either side of a card measure 12 and 28 pixels, move the card 8 pixels toward the wider gap. Both gaps now measure 20 pixels, and the outer cards stay put.",
+  },
+  "openpencil-stress-test-text": {
+    intro:
+      "Stress test text expands words in a temporary copy while preserving prices and line breaks.",
+    heading: "Check a price next to a longer label", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Put “Annual membership” beside “$120” in a narrow checkout row. In the copy, the words grow while the price stays $120. If the label runs into the price, reserve a column for the amount and let the label wrap. Check the row below for overlap.",
+  },
+  "ghostty-tag-agent": {
+    intro: "Ask about a terminal error without leaving the prompt.",
+    heading: "Read the command before running it", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Your dev server can’t use port 3000. Ask @claude to change the port, then press Command-R and ask for 3002 instead. Check the new command before you press Return.",
+  },
+  "ghostty-toggle-tabs": {
+    intro:
+      "A keyboard shortcut switches between the two tabs you used most recently in a window.",
+    heading: "Switch between tests and server logs", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "With your server logs open, switch to the terminal where you run tests. Use the shortcut to look back at the logs after a failed test, then press it again to return to the test runner.",
+  },
+  "vscode-canvas": {
+    intro:
+      "Canvas spreads your open tabs across a zoomable workspace. Each card is an editor.",
+    heading: "Change a shared style", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Open a component and the stylesheet it imports. Follow the line to the stylesheet and edit a rule. Return to tabs with the same unsaved edits and undo history.",
+  },
+  "vscode-peel-stack": {
+    heading: "Go through a branch one commit at a time", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Open your project folder and enter main..HEAD. Each commit becomes a layer. Click one to see its own changes, including lines that a later commit replaced.",
+  },
+  "squoosh-crop-freely": {
+    intro:
+      "Crop freely lets you frame the part of a photo you want to keep, then compare two compression settings on exactly that area.",
+    heading: "Loosen a crop you already applied", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "If the crop turns out too tight, click Crop again. The full photo returns with your frame on it, so you can pull an edge outward to bring back more of the sky. Click Apply once more, then compare both sides. To start over with the whole photo, click Reset and then Apply.",
+  },
+  "squoosh-presets": {
+    intro:
+      "A menu beside Compress sets the format, quality and palette for a common job, so you don’t have to know which encoder suits a banner.",
+    heading: "Why is the avatar still so large?", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Recipes leave the picture’s dimensions alone, so a wide photo stays just as wide with Avatar. Turn on Resize and enter a width of 400, then choose Avatar. Your resize settings stay in place when you switch recipes. For a flat logo, try Tiny PNG, which reduces the image to 256 colors.",
+  },
+  "hyperframes-linked-narration": {
+    intro:
+      "Replace a spoken line and its caption together, with one Undo for both.",
+    heading: "Fit a correction between two cues", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Suppose a line starts at 00:12 and the next one starts at 00:15. A four-second take would overlap the next cue by a second. Trim the lead-in or record a shorter line, then listen across the transition to catch a clipped final word.",
+  },
+  "openslide-print-handouts": {
+    intro:
+      "Turn a slide deck into A4 handouts with lined space for notes beside each slide.",
+    heading: "Plan the print run for a workshop", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "A ten-slide deck produces four handout pages. The first nine slides fill three pages, and slide ten gets the same eight lines for notes on the last page. For twelve attendees, plan on 48 single-sided sheets or 24 if you print on both sides.",
+  },
 };
 
 export function modExample(id: Mod["id"], locale: string) {

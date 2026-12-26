@@ -1119,7 +1119,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Inbox rules",
         status: "missing",
-        note: "The offline demo cannot receive mail or apply rules as it arrives. The desktop app supports incoming rules.",
+        note: "This edition cannot receive mail or apply rules as it arrives. The desktop app supports incoming rules.",
         url: "https://github.com/UCSLabs/mailcraft/blob/b7136c823e071d14ec82e07ce69a17a5c9c366a6/README.md?plain=1#L39",
         originalUrl:
           "https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook",
@@ -1127,7 +1127,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Read receipts",
         status: "missing",
-        note: "The demo cannot send a receipt request. Desktop MailCraft lets senders request one.",
+        note: "This edition cannot send a receipt request. Desktop MailCraft lets senders request one.",
         url: "https://github.com/UCSLabs/mailcraft/blob/b7136c823e071d14ec82e07ce69a17a5c9c366a6/docs/gaps.md?plain=1#L35",
         originalUrl:
           "https://support.microsoft.com/en-us/outlook/mail/add-and-request-read-receipts-and-delivery-notifications-in-outlook",
