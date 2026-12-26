@@ -101,8 +101,8 @@
       "t": "Um arquivo TypeScript aberto no VS Code (OSS). Ao ir até a função plan na linha 6 e recolhê-la, o corpo da função na linha 7 é ocultado. Ao expandi-la, a linha 7 volta a aparecer; depois, o cursor retorna à linha 1."
     },
     "rev:code-server:perf": {
-      "h": "18995b96abce",
-      "t": "O VS Code terminou a substituição de tudo primeiro em arquivos grandes. O Zed economizou vários segundos ao ordenar mais de um milhão de linhas e também teve o melhor resultado em edições simultâneas. O VS Code (OSS) dentro do Agent-Native levou mais tempo nos três testes."
+      "h": "32cbd392755e",
+      "t": "**O VS Code terminou primeiro o Replace All em arquivos grandes.** O Zed economizou vários segundos ao ordenar mais de um milhão de linhas e também foi o mais rápido nas edições simultâneas. O VS Code (OSS) no Agent-Native levou mais tempo nas três tarefas."
     },
     "rev:code-server:method[0][0]": {
       "h": "a3742b73d0e5",
@@ -393,16 +393,20 @@
       "t": "Dá para ver todos os arquivos abertos de uma vez?"
     },
     "rev:code-server:story:open-files.b[0].t[0]": {
-      "h": "924897297952",
-      "t": "**Vale a pena adicionar se você costuma manter muitos arquivos abertos.** Logo fica difícil ler a fileira de abas no topo, então o mod Vertical Tabs lista seus arquivos na lateral, onde há espaço para mostrar os nomes completos.\n\nCom poucos arquivos abertos, as abas comuns dão conta."
+      "h": "cf8a34ab6b51",
+      "t": "**Vale a pena adicionar se você mantém muitos arquivos abertos.** Logo, uma fileira de abas no topo fica cheia demais para ler. O mod Vertical Tabs lista seus arquivos na lateral, onde há espaço para exibir os nomes completos."
     },
     "rev:code-server:story:open-files.b[1].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "Se você dividir a janela, a lista será agrupada por lado, para você saber onde está cada arquivo. Também dá para pesquisar nela."
+      "h": "b62fd37d931d",
+      "t": "Com apenas alguns arquivos abertos, as abas comuns funcionam bem."
     },
-    "rev:code-server:story:open-files.b[2].img[0].alt": {
+    "rev:code-server:story:open-files.b[2].t[0]": {
+      "h": "6bb8b21d9b44",
+      "t": "Se você dividir a janela, a lista fica agrupada por lado, para você saber onde está cada arquivo. Você também pode pesquisá-la."
+    },
+    "rev:code-server:story:open-files.b[3].img[0].alt": {
       "h": "6a6b22c55235",
-      "t": "VS Code (OSS) com o mod Vertical Tabs listando seis arquivos abertos em dois grupos ao lado do código"
+      "t": "VS Code (OSS) com o mod Vertical Tabs mostrando seis arquivos abertos em dois grupos ao lado do código"
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",
@@ -689,8 +693,8 @@
       "t": "por um app para desktop feito com o mesmo núcleo de código aberto"
     },
     "orig:vs-code:perf.summary": {
-      "h": "18995b96abce",
-      "t": "O VS Code concluiu primeiro a substituição de todos os itens em arquivos grandes. O Zed economizou vários segundos ao classificar mais de um milhão de linhas e também teve o melhor resultado nas edições simultâneas. O VS Code (OSS) dentro do Agent-Native levou mais tempo nos três testes."
+      "h": "32cbd392755e",
+      "t": "**O VS Code terminou primeiro o Replace All em arquivos grandes.** O Zed economizou vários segundos ao ordenar mais de um milhão de linhas e também foi o mais rápido nas edições simultâneas. O VS Code (OSS) no Agent-Native levou mais tempo nas três tarefas."
     },
     "orig:vs-code:perf.scope": {
       "h": "fce4f140907e",
@@ -815,54 +819,6 @@
     "orig:vs-code:st:side-by-side-files.img[1].alt": {
       "h": "7472926a12a1",
       "t": "Painéis divididos no Zed."
-    },
-    "hl:code-server[0].text": {
-      "h": "74e1e14ee97f",
-      "t": "Se você deixar o computador na nuvem e não precisar fazer nada que exija muito processamento gráfico, fica muito fácil usar um tablet pouco potente no dia a dia."
-    },
-    "hl:code-server[0].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:code-server[1].text": {
-      "h": "8bcdfe04abc5",
-      "t": "Uso bastante no meu tablet Boox com um teclado Bluetooth e funciona muito bem."
-    },
-    "hl:code-server[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[2].text": {
-      "h": "5358fe361f64",
-      "t": "…é praticamente a mesma experiência, não importa de onde eu esteja me conectando."
-    },
-    "hl:code-server[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:code-server[3].text": {
-      "h": "e8821cd1cc16",
-      "t": "Infelizmente, tive muitos problemas com code-server, vscodium e similares por causa das extensões proprietárias. Minha máquina de desenvolvimento fica na nuvem, então dependo da extensão Remote Dev."
-    },
-    "hl:code-server[3].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[4].text": {
-      "h": "ad1c001b96d5",
-      "t": "Então, quando você troca o editor pela página da web, muitas vezes o editor é suspenso. Ao voltar, ele precisa atualizar, e você perde a conexão SSH, o depurador ou qualquer outra coisa que esteja em execução."
-    },
-    "hl:code-server[4].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[5].text": {
-      "h": "04214d8b0bad",
-      "t": "Usar code-server no Safari do iPad significa que atalhos como Cmd+N não funcionam e que você também perde uma área de tela muito valiosa com a interface do Safari."
-    },
-    "hl:code-server[5].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
     },
     "gr:reviews/code-server:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",

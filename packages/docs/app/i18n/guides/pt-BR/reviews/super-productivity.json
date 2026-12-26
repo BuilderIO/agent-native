@@ -4,45 +4,9 @@
       "h": "1916a5dad4e5",
       "t": "Análise do Super Productivity: o Todoist sabe quanto tempo dura o seu dia?"
     },
-    "rev:super-productivity:desc": {
-      "h": "dd264397e2c8",
-      "t": "O Super Productivity é uma lista de tarefas grátis com cronômetro e planejador diário que soma suas estimativas. Adicionar tarefas pelo celular ao longo do dia e compartilhar projetos são pontos em que o Todoist se diferencia."
-    },
     "rev:super-productivity:edition": {
       "h": "b6e9386a5b09",
       "t": "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android e web"
-    },
-    "rev:super-productivity:v.intro": {
-      "h": "f30774f04e86",
-      "t": "**O Super Productivity é ideal para quem termina o dia se perguntando para onde foram as horas.** O guia explica que há um cronômetro para cada tarefa, para você comparar o tempo planejado com o tempo gasto.\n\nO Todoist dá menos trabalho se você só precisa de uma lista de prazos."
-    },
-    "rev:super-productivity:v.good[0]": {
-      "h": "f6288d9b6604",
-      "t": "**Você pode comparar sua estimativa com o tempo gasto.** O guia do Super Productivity explica como acompanhar o tempo de uma tarefa. Isso ajuda se você cobra por hora."
-    },
-    "rev:super-productivity:v.good[1]": {
-      "h": "0b3ece728d88",
-      "t": "**Você pode ver se o trabalho cabe no dia.** O planejador soma o tempo estimado para cada dia. Se deixar uma tarefa sem estimativa, você precisará reservar tempo para ela por conta própria."
-    },
-    "rev:super-productivity:v.good[2]": {
-      "h": "36740073df1d",
-      "t": "**Não há custos extras.** Não existe versão paga, anúncios nem necessidade de criar uma conta. Você também pode escolher o horário do lembrete de cada tarefa. No plano grátis do Todoist, uma única configuração define com quanta antecedência as tarefas com horário recebem lembretes, e um lembrete separado para uma tarefa exige o Pro."
-    },
-    "rev:super-productivity:v.good[3]": {
-      "h": "826bf7a5edbd",
-      "t": "**Há um importador feito para o Todoist.** O guia diz que ele traz projetos, tarefas, etiquetas e datas de vencimento, e que a maioria das tarefas recorrentes escritas em inglês continua se repetindo. Seções, lembretes e tarefas concluídas ficam de fora. Confira um ou dois projetos antes de cancelar o Todoist."
-    },
-    "rev:super-productivity:v.bad[0]": {
-      "h": "bed6e3ebaad4",
-      "t": "**A versão Agent-Native mantém as tarefas em um computador.** Para ver a mesma lista no celular, baixe o Super Productivity do criador e configure a sincronização em cada dispositivo."
-    },
-    "rev:super-productivity:v.bad[1]": {
-      "h": "76377e3ac66b",
-      "t": "**Um lembrete no iPhone pode chegar tarde demais.** O guia do Super Productivity diz que você precisa abrir o aplicativo no celular antes que ele receba um lembrete configurado em outro dispositivo."
-    },
-    "rev:super-productivity:v.bad[2]": {
-      "h": "b5b7413b8326",
-      "t": "**Não é indicado para projetos compartilhados.** O recurso para equipes é uma versão de teste que depende de um serviço separado, então continue com o Todoist se você planeja o trabalho com outras pessoas."
     },
     "rev:super-productivity:choice": {
       "h": "08de31679f00",
@@ -51,14 +15,6 @@
     "rev:super-productivity:reason": {
       "h": "ce34abd5ae21",
       "t": "Defina uma estimativa de tempo para cada tarefa e o planejador soma tudo, para você perceber se o dia está lotado antes de começar."
-    },
-    "rev:super-productivity:slides[0].alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Três tarefas fictícias na visualização Today do Super Productivity. Abrir o painel de detalhes de Draft field report define a prioridade como High; depois, a prioridade volta para None e o painel é fechado."
-    },
-    "rev:super-productivity:slides[0].clip.alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Três tarefas fictícias na visualização Today do Super Productivity. Abrir o painel de detalhes de Draft field report define a prioridade como High; depois, a prioridade volta para None e o painel é fechado."
     },
     "rev:super-productivity:headline": {
       "h": "5ac0303f8b3f",
@@ -81,12 +37,56 @@
       "t": "Recursos"
     },
     "rev:super-productivity:tradeoff": {
-      "h": "580a97cb9d98",
-      "t": "O Super Productivity oferece cronômetro, planejamento diário e lembretes grátis. O Todoist sincroniza quando você faz login e permite atribuir tarefas a outras pessoas."
+      "h": "6beeafb19597",
+      "t": "O Super Productivity inclui **um timer, um plano diário e lembretes gratuitos**. O Todoist sincroniza quando você faz login e permite atribuir tarefas a outras pessoas."
     },
     "rev:super-productivity:takeaway": {
       "h": "fc74cd7588a9",
       "t": "**Troque para o Super Productivity se você cobra por hora, lota demais os seus dias ou trabalha principalmente em um computador.** Continue com o Todoist se você adiciona tarefas pelo celular o dia todo ou compartilha projetos com outras pessoas."
+    },
+    "rev:super-productivity:desc": {
+      "h": "dd4c39d76f1d",
+      "t": "O Super Productivity é uma lista de tarefas gratuita com timer e planejador diário que soma suas estimativas de tempo, ideal para quem planeja o trabalho por hora. É adequado para uma pessoa em um computador; o Todoist funciona melhor se você adiciona tarefas pelo celular ao longo do dia ou compartilha projetos."
+    },
+    "rev:super-productivity:v.intro": {
+      "h": "4b6c46faf3dd",
+      "t": "**O Super Productivity é ideal para quem termina o dia se perguntando para onde foram as horas.** O guia descreve um timer em cada tarefa, para você comparar o tempo planejado com o tempo gasto.\n\nO Todoist exige menos esforço se você só precisa de prazos."
+    },
+    "rev:super-productivity:v.good[0]": {
+      "h": "18e793df6b64",
+      "t": "**Você pode comparar sua estimativa com o tempo que gastou.** O guia explica o controle de tempo em cada tarefa, útil se você cobra por hora."
+    },
+    "rev:super-productivity:v.good[1]": {
+      "h": "9d859462feda",
+      "t": "**Você pode ver se o trabalho cabe no dia.** O planejador soma suas estimativas para cada dia, e uma tarefa sem estimativa não altera o total, então leve isso em conta por conta própria."
+    },
+    "rev:super-productivity:v.good[2]": {
+      "h": "365b87cc13cb",
+      "t": "**Nada custa a mais.** Não há versão paga, anúncios nem conta, e você escolhe o horário do lembrete de cada tarefa; o plano gratuito do Todoist usa uma configuração de lembrete para todas as tarefas com horário, e configurar um lembrete separado por tarefa exige o Pro."
+    },
+    "rev:super-productivity:v.good[3]": {
+      "h": "ce7e77fa5ec8",
+      "t": "**Há um importador feito para o Todoist.** O guia diz que projetos, tarefas, etiquetas e datas de vencimento são importados, e que a maioria das tarefas recorrentes em inglês continua recorrente. Seções, lembretes e tarefas concluídas ficam de fora, então confira um ou dois projetos antes de cancelar o Todoist."
+    },
+    "rev:super-productivity:v.bad[0]": {
+      "h": "bed6e3ebaad4",
+      "t": "**A versão Agent-Native mantém as tarefas em um computador.** Para ver a mesma lista no celular, baixe o Super Productivity do criador e configure a sincronização em cada dispositivo."
+    },
+    "rev:super-productivity:v.bad[1]": {
+      "h": "76377e3ac66b",
+      "t": "**Um lembrete no iPhone pode chegar tarde demais.** O guia do Super Productivity diz que você precisa abrir o aplicativo no celular antes que ele receba um lembrete configurado em outro dispositivo."
+    },
+    "rev:super-productivity:v.bad[2]": {
+      "h": "b5b7413b8326",
+      "t": "**Não é indicado para projetos compartilhados.** O recurso para equipes é uma versão de teste que depende de um serviço separado, então continue com o Todoist se você planeja o trabalho com outras pessoas."
+    },
+    "rev:super-productivity:slides[0].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Três tarefas fictícias na visualização Today do Super Productivity. Abrir o painel de detalhes de Draft field report define a prioridade como High; depois, a prioridade volta para None e o painel é fechado."
+    },
+    "rev:super-productivity:slides[0].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Três tarefas fictícias na visualização Today do Super Productivity. Abrir o painel de detalhes de Draft field report define a prioridade como High; depois, a prioridade volta para None e o painel é fechado."
     },
     "rev:super-productivity:method[0][0]": {
       "h": "8f73792b6b9c",
@@ -125,8 +125,8 @@
       "t": "A maior parte é transferida"
     },
     "rev:super-productivity:compat.table.row[0].c[1]": {
-      "h": "ba790b1760d1",
-      "t": "O guia do Super Productivity diz que seções, lembretes, arquivos anexados, tarefas concluídas e etiquetas em subtarefas ficam de fora. As prioridades só são transferidas se você escolher como. O importador não consegue ler arquivos CSV."
+      "h": "ef310aafa89e",
+      "t": "O guia diz que seções, lembretes, arquivos anexados, tarefas concluídas e etiquetas em subtarefas ficam de fora; as prioridades são importadas somente se você escolher como, e arquivos CSV não podem ser lidos."
     },
     "rev:super-productivity:compat.table.row[1].c[0]": {
       "h": "ce6cddc89cb0",
@@ -149,12 +149,16 @@
       "t": "Ele ajuda a evitar planejar coisas demais?"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "03489847047a",
-      "t": "**Sim, desde que você estime o trabalho.** Nove horas de tarefas em um dia de oito horas são um bom motivo para passar algo para amanhã. Uma tarefa sem estimativa não entra na soma, mesmo que leve a tarde toda."
+      "h": "fc20de7f42e4",
+      "t": "**Pode, desde que você estime o trabalho.** Ter nove horas de tarefas em um dia de oito horas é um bom motivo para passar algo para amanhã."
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
+      "h": "3fc3fec062bd",
+      "t": "Uma tarefa sem estimativa não altera o total, mesmo que ocupe a tarde inteira."
+    },
+    "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
-      "t": "O Todoist exige menos. Você pode listar o que vence sem adivinhar quanto tempo leva, mas definir uma duração para as tarefas lá exige o Pro."
+      "t": "O Todoist exige menos. Você pode listar o que vence sem estimar quanto tempo leva, mas para definir uma duração para as tarefas é preciso ter o Pro."
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
       "h": "17036628513b",
@@ -165,20 +169,28 @@
       "t": "É útil para quem cobra por hora?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "ad036d079267",
-      "t": "**Sim, é aí que ele leva vantagem sobre o Todoist.** O cronômetro já vem integrado, de acordo com o guia do Super Productivity, então a tarefa e as horas ficam no mesmo lugar. No Todoist, você precisaria adicionar a extensão de navegador Toggl Track e criar uma conta para usá-la. Ela só funciona no aplicativo web do Todoist."
+      "h": "9615e17bdc78",
+      "t": "**Sim, esse é o ponto em que ele leva vantagem sobre o Todoist.** O guia informa que o timer já vem integrado, então a tarefa e as horas ficam no mesmo lugar."
+    },
+    "rev:super-productivity:story:track-time.b[1].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "No Todoist, você precisaria adicionar a extensão de navegador Toggl Track e criar uma conta. Ela funciona apenas no aplicativo web do Todoist."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
       "t": "Dá para usar no celular?"
     },
     "rev:super-productivity:story:use-on-a-phone.b[0].t[0]": {
-      "h": "9fb4f70d67b0",
-      "t": "**Escolha o Todoist se você adiciona a maioria das tarefas pelo celular.** O Super Productivity tem aplicativos para celular, mas você precisa configurar a sincronização em cada dispositivo. O guia diz que um iPhone só recebe um lembrete definido em outro dispositivo depois que você abre o aplicativo, então ele pode chegar tarde demais."
+      "h": "74a5f51127ea",
+      "t": "**Escolha o Todoist se você adiciona a maioria das tarefas pelo celular.** O Super Productivity tem aplicativos para celular, mas você precisa configurar a sincronização por conta própria em cada dispositivo."
     },
     "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
+      "h": "7b7f1c0077f0",
+      "t": "O guia diz que um iPhone só recebe um lembrete configurado em outro dispositivo depois que você abre o aplicativo, então ele pode chegar tarde demais."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[2].t[0]": {
       "h": "a51021b084cc",
-      "t": "A versão Agent-Native mantém suas tarefas em um computador e não consegue se conectar a um serviço de sincronização. Baixe a versão completa do criador se quiser ver as mesmas tarefas no celular."
+      "t": "A versão Agent-Native mantém suas tarefas em um único computador e não consegue se conectar a um serviço de sincronização. Baixe a versão completa com o criador do aplicativo se quiser que as tarefas do celular correspondam."
     },
     "rev:super-productivity:qa[0][0]": {
       "h": "26793fb8b3f2",
@@ -221,8 +233,8 @@
       "t": "O Super Productivity pode me lembrar de uma tarefa?"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "bc92a575ea55",
-      "t": "Sim, de graça, e você escolhe o horário. No iPhone, os lembretes definidos em outro dispositivo só chegam depois que você abre o aplicativo. No Todoist, uma única configuração se aplica a todas as tarefas de graça, e um lembrete separado para uma tarefa exige o Pro."
+      "h": "96efa1858664",
+      "t": "Sim, de graça, e você escolhe o horário. No iPhone, os lembretes configurados em outro dispositivo só chegam depois que você abre o aplicativo; no Todoist, uma configuração vale para todas as tarefas de graça, e um lembrete separado por tarefa exige o Pro."
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",
@@ -283,30 +295,6 @@
     "orig:todoist:ifLink": {
       "h": "1f630e382176",
       "t": "Veja o Todoist no site oficial"
-    },
-    "hl:super-productivity[0].text": {
-      "h": "c16c57cdf797",
-      "t": "Ele facilita muito o acompanhamento do meu tempo e o planejamento do meu dia."
-    },
-    "hl:super-productivity[0].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Loja de aplicativos do Linux, 2026"
-    },
-    "hl:super-productivity[1].text": {
-      "h": "8eb8abd96e88",
-      "t": "Uso como uma ferramenta leve de gerenciamento de projetos para me ajudar a planejar o trabalho e manter o foco entre diferentes clientes e projetos."
-    },
-    "hl:super-productivity[1].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Loja de aplicativos do Linux, 2026"
-    },
-    "hl:super-productivity[2].text": {
-      "h": "5334d4ef9eea",
-      "t": "No modo Foco, minimizar o aplicativo faz com que ele trave e fique oculto."
-    },
-    "hl:super-productivity[2].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Loja de aplicativos do Linux, 2026"
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.s": {
       "h": "902a9a736dfb",

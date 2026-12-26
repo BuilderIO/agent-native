@@ -12,6 +12,10 @@
       "h": "9ba4c1a8ea64",
       "t": "MarkText é um editor de Markdown gratuito que funciona de forma parecida com o Typora, para quem quer escrever em uma página limpa sem pagar. Ele voltou a receber atualizações depois de quatro anos."
     },
+    "rev:marktext:speed": {
+      "h": "ee97513ca36b",
+      "t": "Cronometrado no Linux em comparação com o Zettlr, três rodadas cada. O Typora não foi incluído neste teste."
+    },
     "rev:marktext:choice": {
       "h": "609e85a59fc8",
       "t": "Um editor gratuito e de código aberto baseado na ideia do Typora"
@@ -41,8 +45,8 @@
       "t": "Recursos"
     },
     "rev:marktext:tradeoff": {
-      "h": "983e7611dd9d",
-      "t": "MarkText é gratuito, oferece o jeito de escrever do Typora e pode abrir várias pastas em uma janela, mas a verificação de um Mac rejeitou seu download e aceitou o Typora.\n\nÀs vezes, o MarkText também altera texto ou espaçamento fora da parte que você editou."
+      "h": "eddd05d701c4",
+      "t": "O MarkText é gratuito, oferece o jeito de escrever do Typora e **pode abrir várias pastas em uma janela**, mas a verificação do Mac rejeitou o download dele e aceitou o do Typora.\n\nO MarkText também às vezes altera texto ou espaçamento fora do trecho editado."
     },
     "rev:marktext:takeaway": {
       "h": "018f54fbd7bb",
@@ -87,6 +91,10 @@
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
       "t": "MarkText exibindo duas equações em um capítulo sobre a distância que a luz pode percorrer"
+    },
+    "rev:marktext:perf": {
+      "h": "ddb9c1c1f7bd",
+      "t": "**O MarkText exportou o livro como HTML em menos de meio segundo e como PDF em cerca de 1,8 segundo, mas levou cerca de 3,6 segundos para selecionar o livro inteiro, recortá-lo e salvar.** O Zettlr levou cerca de 4,6 segundos para HTML e 5,7 para PDF, e cerca de 0,3 segundo para recortar e salvar. Cronometramos os dois no Linux; o Typora não foi incluído neste teste."
     },
     "rev:marktext:method[0][0]": {
       "h": "dd0593447d19",
@@ -408,6 +416,26 @@
       "h": "0334991a353c",
       "t": "para anotações com links, se código aberto não for importante para você"
     },
+    "orig:typora:perf.summary": {
+      "h": "a08fd0fdbdb0",
+      "t": "MarkText e Zettlr foram cronometrados um em comparação com o outro no Linux. O Typora não recebeu nota neste teste."
+    },
+    "orig:typora:perf.scope": {
+      "h": "8d71b070db9f",
+      "t": "MarkText e Zettlr no Linux, três rodadas cada. O Typora não foi incluído neste teste."
+    },
+    "orig:typora:perf.method": {
+      "h": "d70f8a9354c1",
+      "t": "Em 26 de dezembro de 2026, cronometramos o MarkText 0.24.0 e o Zettlr 4.11.1 em um computador Linux (Ubuntu 24.04, 8 CPUs virtuais, 16 GB de memória). Os dois rodaram versões oficiais para Linux, sem conta nem login. O Zettlr usou o Pandoc incluído nele, e o MarkText precisou de uma biblioteca adicional do sistema para iniciar. Usamos o mesmo livro em Markdown nos dois aplicativos: o texto de Moby-Dick com duas linhas adicionadas, 1,828,228 bytes, em três rodadas cada, alternando o aplicativo iniciado em cada rodada. Para cada tarefa, usamos o tempo do meio, descontando um décimo de segundo por tarefa, e só contamos uma tarefa se pelo menos um aplicativo levou um segundo ou mais. Para recortar, selecionamos tudo, exceto uma linha End no final, depois recortamos e salvamos, com a mesma pausa fixa de 230 ms entre as teclas de recortar e salvar nos dois aplicativos; as teclas usadas são as mesmas se essa pausa for desconsiderada. A exportação HTML usa a função de exportação HTML de cada aplicativo, e a exportação PDF usa o perfil Simple PDF do Zettlr e a exportação PDF do MarkText. O cronômetro de cada exportação começa no último clique. Depois, ele espera mais um segundo para confirmar que o arquivo final parou de mudar, e esse segundo é descontado de todos os tempos de exportação. Nosso cronômetro procurou o arquivo pela primeira vez 0.3 segundos após o clique, então uma exportação mais rápida ainda apareceria com pelo menos esse tempo; por isso, o tempo de HTML do MarkText pode ser menor do que o indicado. Conferimos o conteúdo de cada arquivo exportado com o livro: todas as letras na ordem, incluindo o numeral do capítulo que o Pandoc escreve como numeração de lista."
+    },
+    "orig:typora:perf.limits": {
+      "h": "eec15df004dc",
+      "t": "Só MarkText e Zettlr foram cronometrados, no Linux. O Typora não foi incluído neste teste, então não recebeu nota de velocidade aqui."
+    },
+    "orig:typora:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como cronometramos e cada resultado"
+    },
     "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
       "h": "76e6ee85709f",
       "t": "É possível exportar vários capítulos como um único documento?"
@@ -424,17 +452,9 @@
       "h": "fe8e421e0918",
       "t": "Como configurar um projeto no Zettlr"
     },
-    "gr:reviews/marktext:MarkText:Performance.s": {
-      "h": "8f4e771be97e",
-      "t": "As notas de lançamento do MarkText dizem que o download para Mac não tem assinatura, e a verificação de linha de comando do próprio Mac o rejeitou, então não cronometramos."
-    },
-    "gr:reviews/marktext:MarkText:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "8f4e771be97e",
-      "t": "As notas de lançamento do MarkText dizem que o download para Mac não tem assinatura, e a verificação de linha de comando do próprio Mac o rejeitou, então não cronometramos."
+      "h": "540d487adeea",
+      "t": "Não cronometramos o Typora para dar uma nota. Em uma verificação pontual com um livro de 1.8 MB, conferimos cerca de 1.25 segundos depois de cada comando. Até então, os dois editores já tinham inserido o texto e substituído uma palavra em todo o livro. O Zettlr também já tinha recortado o texto inteiro. O Typora ainda estava trabalhando nessa etapa. O Typora não abriu nosso arquivo de 3.7 MB."
     },
     "gr:reviews/marktext:Typora:Performance.st": {
       "h": "51e3a01219f2",

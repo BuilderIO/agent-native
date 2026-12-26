@@ -240,18 +240,6 @@
       "h": "43c3ebaaa627",
       "t": "Um orçamento de 44 páginas das Nações Unidas passou a ter 53 páginas quando a ferramenta de linha de comando do WordCraft para Mac gerou o PDF. Confira as referências aos números das páginas."
     },
-    "rev:wordcraft:story:word-files.heading": {
-      "h": "a38c24ae6639",
-      "t": "O WordCraft consegue abrir arquivos do Word sem alterar o layout?"
-    },
-    "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "bb279ba821c1",
-      "t": "**Abra a cópia salva no Word antes de enviá-la.** Na nossa verificação do editor web, a maioria dos arquivos voltou a ter a aparência correta no Word, mas apenas uma minoria ficou correta nos dois aplicativos."
-    },
-    "rev:wordcraft:story:word-files.b[1].t[0]": {
-      "h": "f35a2e762da1",
-      "t": "Confira principalmente o sombreamento das tabelas e as quebras de página. Ao criar PDFs com as ferramentas de linha de comando, tabelas longas aumentaram um orçamento de 44 para 53 páginas no WordCraft, enquanto o ONLYOFFICE manteve o documento com 44 páginas."
-    },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
       "t": "O WordCraft consegue lidar com comentários e alterações controladas?"
@@ -275,6 +263,18 @@
     "rev:wordcraft:story:reviewing.credit[2]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:story:word-files.heading": {
+      "h": "4d8568c4146f",
+      "t": "A formatação do meu documento do Word vai continuar igual?"
+    },
+    "rev:wordcraft:story:word-files.b[0].t[0]": {
+      "h": "b374623ef0e2",
+      "t": "**Abra a cópia salva no Word antes de enviá-la.** A maioria dos arquivos que editamos na versão web ficou com a aparência correta no Word, mas poucos ficaram corretos nos dois aplicativos."
+    },
+    "rev:wordcraft:story:word-files.b[1].t[0]": {
+      "h": "f35a2e762da1",
+      "t": "Confira principalmente o sombreamento das tabelas e as quebras de página. Ao criar PDFs com as ferramentas de linha de comando, tabelas longas aumentaram um orçamento de 44 para 53 páginas no WordCraft, enquanto o ONLYOFFICE manteve o documento com 44 páginas."
     },
     "rev:wordcraft:story:pictures-and-tables.heading": {
       "h": "a1e4868c95a7",
@@ -593,8 +593,8 @@
       "t": "No nosso teste, o aplicativo do WordCraft para Mac exportou um documento curto para PDF. Na versão web, a exportação para PDF não fez nada, embora salvar como .docx tenha funcionado."
     },
     "orig:word:plans": {
-      "h": "20e10c7368c2",
-      "t": "O Microsoft 365 Personal inclui o Word para desktop e custa $9.99 por mês ou $99.99 por ano para uma pessoa nos EUA. O Word para a web é gratuito com uma conta Microsoft."
+      "h": "5a5d338cf0bc",
+      "t": "O Microsoft 365 Personal inclui o Word para desktop e custa $9.99 por mês ou $99.99 por ano para uma pessoa nos EUA. **O Word para a Web é gratuito com uma conta Microsoft.**"
     },
     "orig:word:guideLink": {
       "h": "a150695a46d6",
@@ -657,8 +657,8 @@
       "t": "Seus arquivos do Word vão ficar iguais?"
     },
     "orig:word:st:word-file-layout.body": {
-      "h": "7b6054fa911a",
-      "t": "**Confira onde as páginas quebram.** Comparamos PDFs criados a partir dos mesmos documentos em cada editor com os originais do Word. O WordCraft manteve as palavras mais próximas das posições originais com maior frequência. Neste caso, o LibreOffice Writer levou a primeira linha para a página anterior em um documento. Alguns PDFs do GenOffice Docs perderam o papel timbrado, então confira a primeira página de uma carta.\n\n**Uma cópia editada pode ficar diferente quando volta para o Word.** Em um documento editado e salvo no LibreOffice Writer, as notas de rodapé começaram em 8, em vez de 1. Nos arquivos salvos pelo ONLYOFFICE, às vezes os comentários ocultos perderam os links para a página, e as palavras ficaram grudadas nas legendas das imagens. Guarde o original se precisar trocar edições com outras pessoas."
+      "h": "48004e70d1fd",
+      "t": "**Confira onde as páginas terminam.** O WordCraft foi o que mais manteve as palavras próximas das posições originais nos PDFs que comparamos com o Word.\n\nO LibreOffice Writer moveu a primeira linha para a página anterior em um documento. Alguns PDFs do GenOffice Docs perderam o papel timbrado, então confira também a primeira página.\n\n**Mantenha o original ao trocar edições.** Em um documento salvo pelo Writer, as notas de rodapé começaram no número 8 em vez de 1.\n\nEm alguns arquivos do ONLYOFFICE, os comentários ocultos perderam os vínculos com a página, e as palavras ficaram juntas nas legendas das imagens."
     },
     "orig:word:st:word-file-layout.img[0].alt": {
       "h": "e36c846bb8da",
@@ -735,30 +735,6 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "hl:wordcraft[0].text": {
-      "h": "3c068a6a74db",
-      "t": "não travou comigo e já tem 90% dos recursos."
-    },
-    "hl:wordcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:wordcraft[1].text": {
-      "h": "3d9ddc5c7ead",
-      "t": "…ao mudar um texto para título, o app simplesmente travou no meu MacBook M4, depois de ficar MUITO lento e sem responder por 3 minutos."
-    },
-    "hl:wordcraft[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:wordcraft[2].text": {
-      "h": "50aedac4521f",
-      "t": "O Wordcraft não detectou o espaçamento após os parágrafos, então não consegui usar \"Remove spacing after paragraph\", embora funcionasse no Word."
-    },
-    "hl:wordcraft[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     }
   }
 }

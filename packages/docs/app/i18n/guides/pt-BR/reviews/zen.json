@@ -41,8 +41,8 @@
       "t": "Recursos"
     },
     "rev:zen:tradeoff": {
-      "h": "fb6ffdb132fb",
-      "t": "O Zen oferece espaços, pastas, visualização dividida e prévias de links. Você precisará usar complementos do Firefox no lugar das extensões do Chrome, e, segundo o Zen, vídeos protegidos não funcionam na versão para Mac e Windows que analisamos."
+      "h": "e59f22f33f32",
+      "t": "O Zen oferece espaços, pastas, visualização dividida e prévias de links. **Você vai precisar usar complementos do Firefox no lugar das extensões do Chrome**, e o Zen informa que vídeos protegidos não serão reproduzidos na versão para Mac e Windows que analisamos."
     },
     "rev:zen:takeaway": {
       "h": "a60bfe6e17f6",
@@ -101,8 +101,8 @@
       "t": "Uma página fictícia do Harbor Home no Zen, com as abas em uma barra lateral à esquerda. A página rola para baixo por notas numeradas, faz uma pausa e depois volta ao topo."
     },
     "rev:zen:perf": {
-      "h": "0392e07bbe1e",
-      "t": "O Zen desenhou uma página de miniaturas mais de três vezes mais rápido que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave tiveram resultados próximos nos três testes, apesar das avaliações diferentes."
+      "h": "cbd5d6405dc1",
+      "t": "**O Zen exibiu uma página de miniaturas mais de três vezes mais rápido** que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave tiveram resultados parecidos nos três testes, apesar das notas diferentes."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -252,6 +252,18 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:zen:story:can-it-play-netflix.heading": {
+      "h": "6a4166be7a9f",
+      "t": "Ele reproduz Netflix?"
+    },
+    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
+      "h": "d86e815c6a65",
+      "t": "**Mantenha um segundo navegador para assistir à Netflix no Mac ou Windows.** Nas perguntas frequentes, o Zen informa que a versão que analisamos não reproduz vídeos protegidos da Netflix ou do Prime Video. As notas da versão descrevem uma correção na versão de prévia."
+    },
+    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
+      "h": "8886424618c6",
+      "t": "Não testamos."
+    },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "Os links podem abrir no espaço certo?"
@@ -269,8 +281,12 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "daa02ea3dcca",
-      "t": "Você escolhe uma parte de um endereço da web e o espaço em que os links correspondentes devem abrir. O exemplo mostra o Zen 1.28b.\n\nNão verificamos isso no 1.27.1b."
+      "h": "b06dad3d38d0",
+      "t": "Você escolhe parte de um endereço da web e o espaço em que os links correspondentes devem abrir. O exemplo mostra o Zen 1.28b."
+    },
+    "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
+      "h": "f83a3f7a4d77",
+      "t": "Não verificamos isso na versão 1.27.1b."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -303,14 +319,6 @@
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
       "t": "Glance"
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "Ele reproduz Netflix?"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "101a8f0e9563",
-      "t": "**Mantenha um segundo navegador para usar a Netflix no Mac ou Windows.** As perguntas frequentes do Zen dizem que a versão analisada não reproduz vídeos protegidos da Netflix ou do Prime Video. As notas de versão descrevem uma correção na versão de prévia.\n\nNão testamos isso."
     },
     "rev:zen:qa[0][0]": {
       "h": "795aa8d4bf97",
@@ -497,8 +505,8 @@
       "t": "do criador do Arc, para importar espaços e senhas"
     },
     "orig:arc:perf.summary": {
-      "h": "0392e07bbe1e",
-      "t": "O Zen desenhou uma página de miniaturas mais de três vezes mais rápido que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave ficaram próximos nos três testes, apesar das notas diferentes."
+      "h": "cbd5d6405dc1",
+      "t": "**O Zen exibiu uma página de miniaturas mais de três vezes mais rápido** que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave tiveram resultados parecidos nos três testes, apesar das notas diferentes."
     },
     "orig:arc:perf.scope": {
       "h": "57778abae4c2",
@@ -527,46 +535,6 @@
     "orig:arc:perf.short[0ef479e0d8e9]": {
       "h": "cfcfb09e5a4e",
       "t": "Desenhar miniaturas"
-    },
-    "hl:zen[0].text": {
-      "h": "8d4bd6b2db00",
-      "t": "Recomendo muito como substituto quase idêntico ao Arc, embora seja baseado no Firefox."
-    },
-    "hl:zen[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[1].text": {
-      "h": "ebf48108fc57",
-      "t": "O Zen é de longe minha experiência favorita de navegação, e uso a web desde o Netscape, em 1994."
-    },
-    "hl:zen[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[2].text": {
-      "h": "b80b16b55b99",
-      "t": "…mudei para o Zen e ele tinha quase todos os recursos de que eu precisava. Não olhei para trás desde então."
-    },
-    "hl:zen[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[3].text": {
-      "h": "9dec1045ba05",
-      "t": "Quero muito gostar do Zen, mas de vez em quando ele consome toda a minha RAM."
-    },
-    "hl:zen[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[4].text": {
-      "h": "c9f837c67544",
-      "t": "Tenho experimentado o navegador Zen como alternativa, mas faltam muitos recursos."
-    },
-    "hl:zen[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/zen:Arc:Compatibility.s": {
       "h": "f20d76e81929",

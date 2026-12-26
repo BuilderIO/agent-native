@@ -53,8 +53,8 @@
       "t": "O FilmCraft é um editor de vídeo gratuito com uma linha do tempo no estilo do Premiere. Veja como ele lida com edições existentes, legendas SRT e exportações em 4K."
     },
     "rev:filmcraft:v.intro": {
-      "h": "a44b7c76f65f",
-      "t": "O FilmCraft é um editor de vídeo gratuito para quem já conhece o Premiere Pro. Escolha-o para fazer vídeos novos que você mesmo vai finalizar, não para projetos do Premiere nos quais ainda precisa trabalhar, porque ele não consegue abri-los."
+      "h": "5d47fa652516",
+      "t": "O FilmCraft é um editor de vídeo gratuito para quem já sabe usar o Premiere Pro. Escolha-o para **vídeos novos que você vai finalizar por conta própria**, não para projetos do Premiere nos quais ainda precisa trabalhar, pois ele não consegue abri-los."
     },
     "rev:filmcraft:v.good[0]": {
       "h": "6daaae64db10",
@@ -565,8 +565,8 @@
       "t": "O título e o assunto cabem na tela de um celular?"
     },
     "orig:premiere-pro:st:filmcraft-vertical.body": {
-      "h": "7ae689a3aab7",
-      "t": "**Preencher um quadro vertical com uma cena ampla corta cerca de dois terços da largura.** No FilmCraft para Mac, o espaço de trabalho Vertical mostra se o título ainda cabe. Os criadores dizem que o reenquadramento automático é aproximado, então confira se o assunto permanece visível do começo ao fim."
+      "h": "91355b06c92b",
+      "t": "**Preencher um quadro vertical com uma cena ampla corta cerca de dois terços da largura.** No FilmCraft, o espaço de trabalho Vertical mostra se o título ainda cabe. Os criadores dizem que o reenquadramento automático é aproximado, então confira se o assunto continua visível durante todo o vídeo."
     },
     "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
       "h": "f67b3716fdb5",
@@ -584,25 +584,9 @@
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
     },
-    "hl:filmcraft[0].text": {
-      "h": "59e0fe01512f",
-      "t": "Tenho usado o filmcraft para editar vídeos e não tive nenhum problema."
-    },
-    "hl:filmcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:filmcraft[1].text": {
-      "h": "f9af7c0eca67",
-      "t": "Mas, por mais que eu tentasse, não consegui fazer o FilmCraft vincular novamente os arquivos de mídia, apesar de a caixa de diálogo Relink parecer muito familiar."
-    },
-    "hl:filmcraft[1].source": {
-      "h": "703348293bad",
-      "t": "ProVideo Coalition, 2026"
-    },
     "gr:reviews/filmcraft:FilmCraft:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "Não conseguimos concluir um teste de velocidade justo entre Premiere Pro e FilmCraft. Cronometramos apenas duas etapas pequenas, e uma avaliação exige três tarefas compartilhadas."
+      "h": "76f45682a1f9",
+      "t": "Avaliamos a velocidade do FilmCraft na nossa [comparação com o CapCut](/apps/alternatives/capcut/#performance)."
     },
     "gr:reviews/filmcraft:FilmCraft:Performance.st": {
       "h": "f83d298e6751",
@@ -617,12 +601,12 @@
       "t": "Sem registro público"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "Não conseguimos concluir um teste de velocidade justo entre Premiere Pro e FilmCraft. Cronometramos apenas duas etapas pequenas, e uma avaliação exige três tarefas compartilhadas."
+      "h": "3c9499cd5b83",
+      "t": "Cronometramos apenas duas etapas pequenas no Premiere Pro, e uma nota exige três tarefas em comum."
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem avaliação"
+      "h": "51e3a01219f2",
+      "t": "Não testado"
     }
   }
 }
