@@ -805,7 +805,7 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
 });
 
 // oracle-change: Lightroom Classic and darktable were timed beside RawTherapee on December 25. The page lists Lightroom Classic as Adobe Lightroom.
-// oracle-change: LightCraft joined on December 26 with three rounds.
+// oracle-change: LightCraft joined on December 26 and has five rounds, like the other apps.
 it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   const guide = alternatives.find((page) => page.slug === "lightroom");
   assert(guide);
@@ -816,22 +816,22 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   );
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("darktable")).toBeCloseTo(67.8991, 4);
-  expect(speed("lightcraft")).toBeCloseTo(7.3125, 4);
+  expect(speed("lightcraft")).toBeCloseTo(7.3048, 4);
   assert(fieldwork?.trial);
   const names = ["darktable", "Lightroom Classic", "RawTherapee", "LightCraft"];
   expect(
     matchedTasks(names, fieldwork.trial).map(({ values }) => values),
   ).toEqual([
-    [495, 5579, 196, 4449],
+    [495, 5579, 196, 4447],
     [1527, 2592, 16574, 5975],
-    [16073, 8314, 66213, 389834],
+    [16073, 8314, 66213, 391252],
   ]);
   const review = reviews.find((item) => item.id === "lightcraft");
   assert(review);
   const report = reviewReport(review);
-  expect(report.score.performance).toBeCloseTo(7.3125, 4);
+  expect(report.score.performance).toBeCloseTo(7.3048, 4);
   expect(report.score.performanceNote).toContain(
-    "exporting 20 full-size JPEGs in Chrome took about six and a half minutes",
+    "exporting 20 full-size JPEGs in Google Chrome 159.0.8154.113 took about six and a half minutes",
   );
   expect(report.originalScores.performanceNote).toContain(
     "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D.",
