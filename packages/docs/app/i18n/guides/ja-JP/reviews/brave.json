@@ -196,7 +196,7 @@
       "h": "f62a7c101105",
       "t": "すべてではありません。Brave のドキュメントでは、ブックマークのインポートと Chrome ウェブストアからの拡張機能のインストールについて案内しています。 \n\n**Google アカウントでは2つのブラウザを同期できません。** スマートフォンとタブやパスワードを共有するには、そちらにも Brave をインストールし、専用の同期コードでデバイスをリンクしてください。"
     },
-    "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
       "t": "試している間は Chrome を使い続けられます。毎日使うサイトをいくつか開き、ログインできることとパスワードマネージャーが動作することを確認しましょう。"
     },
@@ -208,19 +208,19 @@
       "h": "24ab24cb1846",
       "t": "**追加でインストールするものはありません。** Shields は初期設定でサードパーティ広告とトラッカーをブロックします。アドレスバーのライオンアイコンをクリックすると、表示中のページでブロックした内容を確認できます。 \n\nBrave のスタートページには広告が表示されることがあります。"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
       "h": "24924880501c",
       "t": "ローカルの Larkhollow Journal ページ上に Shields パネルを開いた Brave。Shields が有効で、トラッカー、広告などのブロック数が 0 と表示されています"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
       "t": "Shields 有効"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
       "h": "46833aaba8a3",
       "t": "ローカルの Larkhollow Journal ページ上に Shields の詳細設定を開いた Brave。トラッカーと広告、HTTPS へのアップグレード、スクリプト、フィンガープリント対策、サードパーティ Cookie の設定が表示されています"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
       "h": "9443ff69463e",
       "t": "詳細設定"
     },
@@ -228,11 +228,11 @@
       "h": "88d8b3b41d9a",
       "t": "ページが動かなくなった場合は、そのサイトで Shields をオフにしてもう一度試してください。詳細設定では、スクリプトやサードパーティ Cookie などを一つずつ変更できます。 \n\nさらに細かく設定したい場合は、Brave 独自の uBlock Origin も使えます。Chrome では uBlock Origin が動作しなくなっています。"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
       "h": "4fd522c2f398",
       "t": "Brave を使っているあるユーザーは、閲覧中に中断されることが増えたと感じました。そのユーザーはこう書いています。"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[1]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
       "h": "7e6d88d73c57",
       "t": "「以前は CAPTCHA や Cloudflare の保護画面が表示されなかった多くのサイトで、今では頻繁に表示されるようになりました。」"
     },

@@ -196,7 +196,7 @@
       "h": "f62a7c101105",
       "t": "ليس كل شيء. توضح وثائق Brave كيفية استيراد الإشارات المرجعية وتثبيت الإضافات من Chrome Web Store. \n\n**لن يزامن حساب Google المتصفحين**، مع ذلك. لمشاركة علامات التبويب وكلمات المرور مع هاتفك، ثبّت Brave عليه واربط أجهزتك باستخدام رمز مزامنة خاص."
     },
-    "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
       "t": "يمكنك الإبقاء على Chrome أثناء تجربة Brave. ابدأ ببضعة مواقع تستخدمها يوميًا، وتحقّق من إمكانية تسجيل الدخول وعمل مدير كلمات المرور لديك."
     },
@@ -208,19 +208,19 @@
       "h": "24ab24cb1846",
       "t": "**لا حاجة إلى تثبيت أي شيء إضافي.** يحظر Shields إعلانات الجهات الخارجية وأدوات التتبّع تلقائيًا. انقر على رمز الأسد في شريط العناوين لمعرفة ما حظره في الصفحة التي تقرؤها. \n\nقد تظل الإعلانات تظهر على صفحة البداية الخاصة بـ Brave."
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
       "h": "24924880501c",
       "t": "Brave مع فتح لوحة Shields فوق صفحة Larkhollow Journal المحلية، وتعرض أن Shields مفعّل وأن عدد أدوات التتبّع والإعلانات وغيرها المحظورة هو 0"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
       "t": "Shields مفعّل"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
       "h": "46833aaba8a3",
       "t": "Brave مع فتح الخيارات المتقدمة في Shields فوق صفحة Larkhollow Journal المحلية، وتعرض عناصر التحكم في أدوات التتبّع والإعلانات وترقيات HTTPS والبرامج النصية وبصمة الجهاز وملفات تعريف الارتباط التابعة لجهات خارجية"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
       "h": "9443ff69463e",
       "t": "الخيارات المتقدمة"
     },
@@ -228,11 +228,11 @@
       "h": "88d8b3b41d9a",
       "t": "إذا توقفت صفحة عن العمل، أوقف Shields لهذا الموقع وحاول مجددًا. تتيح لك الخيارات المتقدمة تغيير إعداد واحد في كل مرة، مثل النصوص البرمجية أو ملفات تعريف الارتباط التابعة لجهات خارجية. \n\nولمزيد من التحكم، يوفّر Brave أيضًا نسخته الخاصة من uBlock Origin، وهي أداة الحظر التي لم يعد Chrome يشغّلها."
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
       "h": "4fd522c2f398",
       "t": "لاحظ أحد مستخدمي Brave زيادة المقاطعات أثناء التصفح. وكتب: "
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[1]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
       "h": "7e6d88d73c57",
       "t": "«بدأت مواقع كثيرة لم تكن تعرض لي اختبارات CAPTCHA وطبقات الحماية من Cloudflare في إظهارها بانتظام.»"
     },

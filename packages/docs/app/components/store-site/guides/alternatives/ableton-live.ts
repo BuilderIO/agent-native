@@ -9,9 +9,9 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
   ],
-  lead: "**Ableton Live is still the studio to keep if you piece vocals together from multiple takes or rely on VST instruments on stage.** If you mostly build beats, **openDAW** does that for free, and **Helio** is a calmer place to write a tune. Neither opens a Live Set.",
+  lead: "**Ableton Live is still the studio to keep if you piece vocals together from multiple takes** or rely on VST instruments on stage. If you mostly build beats, openDAW does that for free, and Helio is a calmer place to write a tune. Neither opens a Live Set.",
   overview:
-    "**openDAW** is the closer match, with a timeline, a mixer, a loop launcher and its own instruments, but it can’t load your VST plug-ins. **Helio** is for melodies and chords, and can’t record a voice or guitar. To move a song to either one, export its parts from Live as audio or MIDI.",
+    "openDAW is the closer match, with a timeline, a mixer, a loop launcher and its own instruments, but **it can’t load your VST plug-ins**. Helio is for melodies and chords, and can’t record a voice or guitar. To move a song to either one, export its parts from Live as audio or MIDI.",
   original: {
     intro:
       "Ableton Live is a music studio for Mac and Windows that doubles as a stage instrument. **Its famous trick is Session View**, a grid of loops you can fire off in any order without ever stopping the beat.",
