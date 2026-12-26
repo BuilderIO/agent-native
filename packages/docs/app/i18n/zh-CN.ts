@@ -1359,10 +1359,12 @@ const zhCN = {
     barNegative: "负面",
     countedOne: "1 位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
     countedMany:
-      "{{count}} 条亲身使用反馈。评分需要 {{reportsNeeded}} 条反馈。",
+      "我们找到了 {{count}} 条亲身使用反馈，未达到评分所需的 {{reportsNeeded}} 条。",
+    mobileReports:
+      "这 {{total}} 条反馈中有 {{mobile}} 条来自 iPhone 和 iPad 版用户。",
     reportsCount: "{{total}} 条反馈",
     reportsCountOne: "{{total}} 条反馈",
-    noReports: "此样本中没有计入任何反馈。",
+    noReports: "我们没有找到可用于评分的亲身使用反馈。",
     fewReports: "评分需要 {{reportsNeeded}} 条反馈。",
   },
   demoVideo: {

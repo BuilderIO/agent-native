@@ -1546,10 +1546,13 @@ const frFR = {
     countedOne:
       "L’avis d’une seule personne. Une note nécessite {{reportsNeeded}} avis.",
     countedMany:
-      "{{count}} avis de première main. Une note nécessite {{reportsNeeded}} avis.",
+      "Nous avons trouvé {{count}} avis de première main, soit moins que les {{reportsNeeded}} nécessaires pour attribuer une note.",
+    mobileReports:
+      "Sur ces {{total}} avis, {{mobile}} concernent l’application pour iPhone et iPad.",
     reportsCount: "{{total}} avis",
     reportsCountOne: "{{total}} avis",
-    noReports: "Aucun avis comptabilisé dans cet échantillon.",
+    noReports:
+      "Nous n’avons trouvé aucun avis de première main pour attribuer une note.",
     fewReports: "Une note requiert {{reportsNeeded}} avis.",
   },
   demoVideo: {

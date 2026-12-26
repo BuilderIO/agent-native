@@ -1125,7 +1125,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 10 firsthand opinions about the Agent-Native Clips screen recorder, so we haven’t graded user feedback.",
+          "We found no firsthand reports about Agent-Native Clips to grade.",
         status: "Too few reports",
       },
     },
@@ -1826,7 +1826,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for MaterialCraft.",
+          "We found no firsthand reports about MaterialCraft to grade.",
         status: "Too few reports",
       },
     },
@@ -2327,7 +2327,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 10 firsthand opinions about the Agent-Native Clips screen recorder, so we haven’t graded user feedback.",
+          "We found no firsthand reports about Agent-Native Clips to grade.",
         status: "Too few reports",
       },
     },
@@ -2993,7 +2993,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for MaterialCraft.",
+          "We found no firsthand reports about MaterialCraft to grade.",
         status: "Too few reports",
       },
     },

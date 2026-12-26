@@ -1526,10 +1526,12 @@ const esES = {
     countedOne:
       "La publicación de una persona. Una nota necesita {{reportsNeeded}} publicaciones.",
     countedMany:
-      "{{count}} publicaciones de primera mano. Una nota necesita {{reportsNeeded}} publicaciones.",
+      "Encontramos {{count}} testimonios de primera mano, menos de los {{reportsNeeded}} necesarios para dar una nota.",
+    mobileReports:
+      "De los {{total}} testimonios, {{mobile}} son sobre la aplicación para iPhone y iPad.",
     reportsCount: "{{total}} publicaciones",
     reportsCountOne: "{{total}} publicación",
-    noReports: "No se contó ninguna publicación en esta muestra.",
+    noReports: "No encontramos testimonios de primera mano para dar una nota.",
     fewReports: "Una nota necesita {{reportsNeeded}} publicaciones.",
   },
   demoVideo: {

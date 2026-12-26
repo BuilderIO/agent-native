@@ -1471,10 +1471,12 @@ const arSA = {
     miss: "يفتقد المستخدمون",
     countedOne: "تعليق من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
     countedMany:
-      "{{count}} من التعليقات عن تجربة فعلية. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
+      "وجدنا {{count}} من تجارب المستخدمين المباشرة، وهو أقل من العدد المطلوب للتقييم وهو {{reportsNeeded}}.",
+    mobileReports:
+      "من بين {{total}} تجربة، تتعلق {{mobile}} منها بتطبيق iPhone وiPad.",
     reportsCount: "{{total}} من التعليقات",
     reportsCountOne: "{{total}} تعليق",
-    noReports: "لم تُحتسب أي تعليقات في هذه العيّنة.",
+    noReports: "لم نجد تجارب مباشرة يمكن الاستناد إليها في التقييم.",
     fewReports: "تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
   },
   demoVideo: {

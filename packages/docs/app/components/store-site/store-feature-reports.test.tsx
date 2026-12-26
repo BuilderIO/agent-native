@@ -213,7 +213,7 @@ it.each(products.filter((name) => totalFor(name) === 0))(
     expect(within(card).queryByRole("img")).toBeNull();
     expect(
       // oracle-change: Steve approved this sentence for apps without any reports.
-      within(card).getByText("No reports counted in this sample."),
+      within(card).getByText("We found no firsthand reports to grade."),
     ).toBeTruthy();
   },
 );

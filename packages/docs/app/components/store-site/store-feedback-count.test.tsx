@@ -62,7 +62,8 @@ const scores = (item: Reports): OriginalScores => {
 const product = (item: Reports) =>
   originalGrades(item.name, item.name, "", scores(item), "reports");
 // oracle-change: The page lead reworded this text.
-const counted = (n: number) => `${n} firsthand reports. A grade needs 10.`;
+const counted = (n: number) =>
+  `We found ${n} firsthand reports, fewer than the 10 needed for a grade.`;
 
 // oracle-change: The cell says only that there are too few reports. The details give the number, from the first report on.
 // oracle-change: Fewer than 10 reports no longer bring the column. The counts are in the details further down.
@@ -246,8 +247,9 @@ it("counts the reports of an app that has no feedback text of its own", () => {
 });
 
 it.each([
-  [0, "No reports counted in this sample."],
+  [0, "We found no firsthand reports to grade."],
   [1, "1 report"],
+  [3, "3 reports"],
   [39, "39 reports"],
   [40, "40 reports"],
   [41, "41 reports"],
@@ -283,12 +285,24 @@ it.each([
     [...container.querySelectorAll("li")].map((li) => li.textContent),
   ).toEqual(total ? kinds.split(", ") : []);
   expect(container.querySelectorAll("strong")).toHaveLength(total < 10 ? 0 : 1);
-  expect(page.includes("A grade needs 10.")).toBe(total > 0 && total < 10);
+  expect(page.includes("A grade needs 10.")).toBe(total === 1);
+  expect(page.includes(counted(total))).toBe(total > 1 && total < 10);
   // Only a source with an address is a link.
   expect(
     [...container.querySelectorAll("a")].map((a) => a.textContent),
   ).toEqual(total ? ["Hacker News"] : []);
   expect(page.includes("A forum")).toBe(total > 0);
+});
+
+it("identifies Helio’s mobile reviews in the report details", () => {
+  const item = feedbackFor(undefined, "Helio");
+  assert(item);
+  const { getByText } = render(
+    <UserFeedback id="reports" name="Helio" reports={item} />,
+  );
+  expect(
+    getByText("5 of these 13 reports are about the iPhone and iPad app."),
+  ).toBeTruthy();
 });
 
 it("shows every counted app’s reports on its comparison page", async () => {

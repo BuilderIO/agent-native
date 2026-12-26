@@ -1519,10 +1519,12 @@ const ptBR = {
     countedOne:
       "O relato de uma pessoa. Uma nota precisa de {{reportsNeeded}}.",
     countedMany:
-      "{{count}} relatos em primeira mão. Uma nota precisa de {{reportsNeeded}}.",
+      "Encontramos {{count}} relatos em primeira mão, menos que os {{reportsNeeded}} necessários para dar uma nota.",
+    mobileReports:
+      "Dos {{total}} relatos, {{mobile}} são sobre o aplicativo para iPhone e iPad.",
     reportsCount: "{{total}} relatos",
     reportsCountOne: "{{total}} relato",
-    noReports: "Nenhum relato contado nesta amostra.",
+    noReports: "Não encontramos relatos em primeira mão para dar uma nota.",
     fewReports: "Uma nota precisa de {{reportsNeeded}} relatos.",
   },
   demoVideo: {

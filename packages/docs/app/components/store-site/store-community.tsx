@@ -6,7 +6,6 @@ import type { ReviewQuote } from "./guides/types";
 import { LeadQuote, MoreQuotes } from "./store-app-review";
 import {
   benchmarkFeedback,
-  countedReports,
   evidenceLink,
   feedbackSummary,
   reportsNeeded,
@@ -92,7 +91,7 @@ export function useReportSources(reports: Reports | undefined) {
   const summary = reports && feedbackSummary(reports);
   if (!reports || !summary?.counts) return {};
   const { sources, href } = reports;
-  const { counts, unscored, phoneNote } = summary;
+  const { counts, unscored, phoneNote, mobile } = summary;
   const total = counts.reduce((sum, n) => sum + n, 0);
   const { count } = benchmarkFeedback(sources);
   const english = locale === "en-US";
@@ -138,15 +137,15 @@ export function useReportSources(reports: Reports | undefined) {
           ))}
         </p>
       )}
-      {english && phoneNote && <p className={note}>{phoneNote}</p>}
+      {phoneNote && mobile && (
+        <p className={note}>{t("feedback.mobileReports", { mobile, total })}</p>
+      )}
       {count && (
         <p className={note}>
-          {english
-            ? countedReports(count)
-            : t(count === 1 ? "feedback.countedOne" : "feedback.countedMany", {
-                count,
-                reportsNeeded,
-              })}
+          {t(count === 1 ? "feedback.countedOne" : "feedback.countedMany", {
+            count,
+            reportsNeeded,
+          })}
         </p>
       )}
       {english && unscored && (

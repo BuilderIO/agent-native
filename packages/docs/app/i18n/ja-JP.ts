@@ -1491,10 +1491,11 @@ const jaJP = {
     countedOne:
       "1人のレポートです。評価には{{reportsNeeded}}件のレポートが必要です。",
     countedMany:
-      "実体験のレポートは{{count}}件です。評価には{{reportsNeeded}}件のレポートが必要です。",
+      "実際に使った人の感想は{{count}}件で、評価に必要な{{reportsNeeded}}件に届きませんでした。",
+    mobileReports: "{{total}}件のうち{{mobile}}件はiPhone・iPad版の感想です。",
     reportsCount: "{{total}} 件のレポート",
     reportsCountOne: "{{total}} 件のレポート",
-    noReports: "このサンプルで集計したレポートはありません。",
+    noReports: "評価のもとになる利用者の感想は見つかりませんでした。",
     fewReports: "評価には {{reportsNeeded}} 件のレポートが必要です。",
   },
   demoVideo: {

@@ -1533,10 +1533,13 @@ const deDE = {
     countedOne:
       "Ein Nutzerbericht. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     countedMany:
-      "{{count}} Nutzerberichte aus erster Hand. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+      "Wir fanden {{count}} Berichte aus erster Hand, weniger als die {{reportsNeeded}}, die für eine Note nötig sind.",
+    mobileReports:
+      "{{mobile}} von {{total}} Berichten beziehen sich auf die App für iPhone und iPad.",
     reportsCount: "{{total}} Nutzerberichte",
     reportsCountOne: "{{total}} Nutzerbericht",
-    noReports: "In dieser Stichprobe wurden keine Nutzerberichte gezählt.",
+    noReports:
+      "Wir fanden keine Erfahrungsberichte aus erster Hand für eine Bewertung.",
     fewReports:
       "Für eine Bewertung werden {{reportsNeeded}} Nutzerberichte benötigt.",
   },

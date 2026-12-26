@@ -1476,10 +1476,12 @@ const koKR = {
     countedOne:
       "한 사람의 후기입니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
     countedMany:
-      "직접 써 본 사람의 후기는 {{count}}개입니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
+      "직접 사용한 사람의 후기는 {{count}}개로, 등급을 매기는 데 필요한 {{reportsNeeded}}개보다 적었습니다.",
+    mobileReports:
+      "후기 {{total}}개 중 {{mobile}}개는 iPhone 및 iPad 앱에 관한 내용입니다.",
     reportsCount: "후기 {{total}}개",
     reportsCountOne: "후기 {{total}}개",
-    noReports: "이 표본에서 집계된 후기가 없습니다.",
+    noReports: "등급을 매길 수 있는 실제 사용 후기를 찾지 못했습니다.",
     fewReports: "등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
   },
   demoVideo: {

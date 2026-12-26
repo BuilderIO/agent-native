@@ -1449,10 +1449,12 @@ const hiIN = {
     countedOne:
       "एक व्यक्ति की रिपोर्ट। ग्रेड के लिए {{reportsNeeded}} रिपोर्टों की आवश्यकता होती है।",
     countedMany:
-      "{{count}} लोगों के अपने अनुभव की रिपोर्टें। ग्रेड के लिए {{reportsNeeded}} रिपोर्टों की आवश्यकता होती है।",
+      "हमें सीधे इस्तेमाल करने वालों की {{count}} राय मिलीं, जबकि ग्रेड देने के लिए {{reportsNeeded}} चाहिए।",
+    mobileReports:
+      "इन {{total}} राय में से {{mobile}} iPhone और iPad ऐप के बारे में हैं।",
     reportsCount: "{{total}} रिपोर्टें",
     reportsCountOne: "{{total}} रिपोर्ट",
-    noReports: "इस नमूने में कोई रिपोर्ट नहीं गिनी गई।",
+    noReports: "हमें ग्रेड देने के लिए ऐप का इस्तेमाल करने वालों की कोई राय नहीं मिली।",
     fewReports: "ग्रेड के लिए {{reportsNeeded}} रिपोर्टें चाहिए।",
   },
   demoVideo: {

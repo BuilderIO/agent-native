@@ -209,6 +209,7 @@ export function feedbackSummary({ sources, bugReports, searched }: Reports) {
       text: searched ? noReports : fewReports,
       unscored: undefined,
       phoneNote: undefined,
+      mobile: undefined,
     };
   const mobile = sources
     .find(({ label }) => label === "Apple App Store (iPhone and iPad)")
@@ -237,6 +238,7 @@ export function feedbackSummary({ sources, bugReports, searched }: Reports) {
     text: total + (total === 1 ? " report" : " reports"),
     unscored,
     phoneNote,
+    mobile,
   };
 }
 
@@ -311,14 +313,16 @@ export type FeedbackGap = "few";
 
 export const reportsNeeded = 10;
 export const fewReports = `A grade needs ${reportsNeeded} reports.`;
-export const noReports = "No reports counted in this sample.";
+export const noReports = "We found no firsthand reports to grade.";
 export const reportKinds = ["positive", "mixed", "negative"];
 /** A source without a full address shows as plain text. */
 export const evidenceLink = (href?: string) =>
   href?.startsWith("https://") ? href : undefined;
 /** The details behind a missing grade, once we’ve counted anyone. */
 export const countedReports = (n: number) =>
-  `${n === 1 ? "One person’s report" : n + " firsthand reports"}. A grade needs ${reportsNeeded}.`;
+  n === 1
+    ? `One person’s report. A grade needs ${reportsNeeded}.`
+    : `We found ${n} firsthand reports, fewer than the ${reportsNeeded} needed for a grade.`;
 
 function pool(sources: readonly Counted[]) {
   const [positive, mixed, negative] = [0, 1, 2].map((i) =>

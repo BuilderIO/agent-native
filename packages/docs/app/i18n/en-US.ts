@@ -1485,10 +1485,12 @@ const enUS = {
     from: "From {{sources}}",
     countedOne: "One person’s report. A grade needs {{reportsNeeded}}.",
     countedMany:
-      "{{count}} firsthand reports. A grade needs {{reportsNeeded}}.",
+      "We found {{count}} firsthand reports, fewer than the {{reportsNeeded}} needed for a grade.",
+    mobileReports:
+      "{{mobile}} of these {{total}} reports are about the iPhone and iPad app.",
     reportsCount: "{{total}} reports",
     reportsCountOne: "{{total}} report",
-    noReports: "No reports counted in this sample.",
+    noReports: "We found no firsthand reports to grade.",
     fewReports: "A grade needs {{reportsNeeded}} reports.",
   },
   demoVideo: {
