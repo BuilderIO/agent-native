@@ -657,8 +657,8 @@
       "t": "レイヤーまたはフレームを選択し、「Export」の横にある + をクリックして、「Presets」を開き、「PNG 1x, 2x, 3x」を選びます。「Export」をクリックして保存します。"
     },
     "mod:figcraft-merge-shades:intro": {
-      "h": "c9b85b9f5e7e",
-      "t": "よく似た色をグループごとに1色にまとめ、同じグレーのバリエーションが5つもファイルに残るのを防げます。"
+      "h": "ff8a8ef51c3c",
+      "t": "**選択範囲内の似た色を統合し**、意図した色の違いはそのまま残します。"
     },
     "mod:figcraft-merge-shades:points.0": {
       "h": "27c77b52a79e",
@@ -713,8 +713,8 @@
       "t": "カードをダブルクリックすると拡大します。ラベルをダブルクリックすると、選択したエディターを開いた状態でタブに戻ります。"
     },
     "mod:vscode-canvas:howTo": {
-      "h": "a3e9ec117ff7",
-      "t": "Mac では Control-Command-M を押します (それ以外では Ctrl+Alt+Space)。または「View」→「Appearance」→「Toggle Canvas」を選びます。同じショートカットを押すとタブ表示に戻ります。"
+      "h": "391ef6a6ba3c",
+      "t": "View → Appearance → Toggle Canvas を選択します。もう一度選択するとタブ表示に戻ります。"
     },
     "mod:vscode-live-component:intro": {
       "h": "e309ecc4378f",
@@ -777,8 +777,8 @@
       "t": "10行以上にわたって変更されていないコードだけが折りたたまれます。200,000行または12 million文字を超える比較は大きすぎて確認できません。また、コピー、インデントの変更、改行コードの変更があったコードは、移動したものとして表示されません。"
     },
     "mod:vscode-code-move:howTo": {
-      "h": "0efdb7f2e647",
-      "t": "複数ファイルの変更を1つの diff で開き、Option-F7（ほかの環境では Alt+F7）を押すか、エディターのタイトルバーにある矢印ボタンを使います。折りたたまれた行のファイル名をクリックすると、もう一方の端に移動できます。"
+      "h": "3f0a9a7280c8",
+      "t": "複数ファイルの変更を 1 つの diff で開いて Option-F7 を押すか、エディターのタイトルバーにある矢印ボタンを使います。折りたたまれた行のファイル名をクリックすると、もう一方の端へ移動します。"
     },
     "mod:vscode-pr-map:intro": {
       "h": "f76983e24cd8",
@@ -801,8 +801,8 @@
       "t": "LCOVカバレッジレポートを使うと、テストが実行したかどうかに応じて行に色を付けられます。"
     },
     "mod:vscode-pr-map:howTo": {
-      "h": "1a5ddfdffd49",
-      "t": "Command PaletteでPull Request Map: Open Comparisonを選び、公開プルリクエストのアドレスを貼り付けるか、main...HEADのようなリビジョンを入力して、Control-Command-Mを押すとマップが表示されます。Option-Command-Rを押すとファイルをレビュー済みにできます。"
+      "h": "4bb6d05ea3d7",
+      "t": "Command Palette で Pull Request Map: Open Comparison を選び、公開プルリクエストの URL を貼り付けるか main...HEAD などのリビジョンを入力して比較を開きます。Canvas がオフの状態で、パレットから Pull Request Map: Toggle Map を選びます。Option-Command-R を押すとファイルをレビュー済みにできます。"
     },
     "mod:vscode-peel-stack:intro": {
       "h": "1351b8a011ca",
@@ -1025,20 +1025,20 @@
       "t": "通常どおり送信します。Check before sending が表示されたら、Edit prompt を選んで修正するか、Send anyway を選んでそのまま送信します。"
     },
     "mod:openclaw-session-brief-export:intro": {
-      "h": "3f4c163b3d2f",
-      "t": "Copy a handoff では、最初のリクエストと直近2回のやり取りを、編集してほかの場所に貼り付けられるテキストにまとめます。コピー前に、秘密情報は [REDACTED] に置き換えられます。"
+      "h": "40bac7f3acfc",
+      "t": "Copy a handoff は、最初のリクエストと直近の 2 ターンを**共有前に編集できる抜粋**にまとめます。[REDACTED] に置き換えられるのは、認識されたパターンに一致するシークレットのみです。"
     },
     "mod:openclaw-session-brief-export:points.0": {
       "h": "d5e22c7069d8",
       "t": "各ターンは 600 文字までです。"
     },
     "mod:openclaw-session-brief-export:points.1": {
-      "h": "9f85afdb1c5d",
-      "t": "コピーする前に、Copy a handoff ダイアログで抜粋を編集できます。クリップボードへのアクセスが拒否された場合は、手動でコピーできるようテキストが選択された状態になります。"
+      "h": "5aeefa6496e3",
+      "t": "クリップボードへのアクセスが拒否された場合、手動でコピーできるようテキストは選択されたままになります。"
     },
     "mod:openclaw-session-brief-export:howTo": {
-      "h": "d11170f93520",
-      "t": "セッションメニューを開いて Copy a handoff を選ぶか、Alt+Shift+E を押します。抜粋を編集して Copy を選びます。"
+      "h": "cc81b93cf29c",
+      "t": "セッションメニューから Copy a handoff を選ぶか Alt+Shift+E を押します。抜粋に個人的な情報や機密情報が含まれていないか確認し、削除してから Copy を選んでください。"
     },
     "mod:opencode-diff-bookmarks:intro": {
       "h": "92b75c212ded",

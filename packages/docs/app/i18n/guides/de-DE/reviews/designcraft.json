@@ -41,20 +41,24 @@
       "t": "Funktionen"
     },
     "rev:designcraft:tradeoff": {
-      "h": "93a05008c58a",
-      "t": "InDesign kann ein gemeinsames Inhaltsverzeichnis für mehrere Kapitel erstellen und Kommentare über einen geteilten Link sammeln. Diese Funktionen werden Sie wahrscheinlich am meisten vermissen, wenn mehrere Personen gemeinsam ein Buch bearbeiten und Korrektur lesen."
+      "h": "4786679cf323",
+      "t": "**InDesign eignet sich besser für Team-Feedback.** Über einen gemeinsamen Link können Sie die Kommentare aller Beteiligten sammeln und ein gemeinsames Inhaltsverzeichnis für mehrere Kapitel erstellen."
     },
     "rev:designcraft:takeaway": {
       "h": "9f6007559920",
       "t": "**Wählen Sie DesignCraft, wenn Sie das Layout selbst verwalten und ein PDF liefern.** Besonders praktisch ist die App für einen regelmäßig erscheinenden Newsletter, bei dem Sie die Typografie wiederverwenden und jede Ausgabe schnell Korrektur lesen können.\n\n**Verwenden Sie InDesign weiterhin für die gemeinsame Produktion.** So vermeiden Sie, Layouts nach einer Übergabe reparieren zu müssen, und Ihr Team kann dasselbe Dokument über einen Link prüfen."
+    },
+    "rev:designcraft:activity": {
+      "h": "71909e09bd62",
+      "t": "DesignCraft ist noch **zu neu, um das Tempo seiner Veröffentlichungen** anhand eines einzigen vollständigen Monats zu beurteilen."
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",
       "t": "DesignCraft ist eine kostenlose Alternative zu InDesign für Newsletter, Zeitschriften und Bücher. Die App eignet sich besonders gut für die Veröffentlichung von PDFs, doch bearbeitbare Layouts lassen sich schwieriger teilen."
     },
     "rev:designcraft:v.intro": {
-      "h": "6f9351a21972",
-      "t": "Mit DesignCraft können Sie einer ganzen Zeitschrift ganz einfach ein einheitliches Erscheinungsbild geben, von den Überschriften bis zum Textfluss um Fotos. Die App passt gut, wenn Sie das PDF selbst veröffentlichen. Sie ist jedoch eine riskante Wahl, wenn ein Kunde weiter in InDesign bearbeiten muss."
+      "h": "f1497ea07ddc",
+      "t": "Mit DesignCraft können Sie einem ganzen Magazin ganz einfach ein einheitliches Erscheinungsbild geben, von den Überschriften bis zum Textumbruch um Fotos. **Es eignet sich gut, wenn Sie das PDF selbst veröffentlichen**, ist aber eine riskante Wahl, wenn ein Kunde die Datei weiter in InDesign bearbeiten muss."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -93,8 +97,8 @@
       "t": "Das Cover eines Beispielmagazins in DesignCraft. Beim Öffnen des Bedienfelds „Pages“ wechselt die Ansicht zu einer zweiseitigen Doppelseite und dann zurück zum Cover."
     },
     "rev:designcraft:perf": {
-      "h": "5961d57e2750",
-      "t": "DesignCraft spart am meisten Zeit, wenn Sie Korrekturabzüge verschicken. Wir konnten ein neues PDF des ganzen Buchs in etwa 2.5 Sekunden exportieren, verglichen mit fast 15 Sekunden in InDesign.\n\nDesignCraft öffnete auch die IDML-Datei schneller. Bei kleinen Korrekturen war der Unterschied weniger wichtig: Beide Apps brauchten etwa eine Sekunde, um ein Wort im ganzen Buch zu ersetzen."
+      "h": "4d4e7318c253",
+      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit.** Wir konnten ein neues PDF des ganzen Buchs in etwa 2.5 Sekunden exportieren, verglichen mit fast 15 Sekunden in InDesign.\n\nDesignCraft öffnete auch die IDML-Datei schneller. Bei kleinen Korrekturen war der Unterschied weniger wichtig: In beiden Apps dauerte es etwa eine Sekunde, ein Wort im ganzen Buch zu ersetzen."
     },
     "rev:designcraft:method[0][0]": {
       "h": "9a54990ef9e8",
@@ -193,8 +197,8 @@
       "t": "Wie einfach lässt sich ein Layout neu gestalten?"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
-      "h": "4f9d6dfddbcb",
-      "t": "**Sie können das Erscheinungsbild einer ganzen Publikation leicht ändern und trotzdem Ausnahmen festlegen.** Bei einem Newsletter können Sie alle Abschnittsüberschriften neu gestalten, indem Sie ihr Absatzformat bearbeiten."
+      "h": "9d5b1fd76de7",
+      "t": "Sie können **einer ganzen Publikation ein neues Erscheinungsbild geben und trotzdem Ausnahmen festlegen.** Für einen Newsletter können Sie alle Abschnittsüberschriften neu gestalten, indem Sie ihren Absatzstil bearbeiten."
     },
     "rev:designcraft:story:styles.b[1].img[0].alt": {
       "h": "3cacb94206b7",
@@ -381,8 +385,8 @@
       "t": "DesignCraft kann RGB-Farben in PDF/X-4-Dateien markieren. Prüfen Sie Farbverläufe auf einem Druckproof, bevor Sie eine vollständige Auflage bestellen."
     },
     "orig:indesign:plans": {
-      "h": "09a88feac87c",
-      "t": "InDesign kostet in den USA bei einem Jahresabo $22.99 pro Monat und bietet eine 7-tägige kostenlose Testversion. Stand: Dezember 2026."
+      "h": "bc85f6774933",
+      "t": "**InDesign kostet $22.99 pro Monat** bei einem Jahresabo in den USA, mit einer 7-tägigen kostenlosen Testversion. Stand: Dezember 2026."
     },
     "orig:indesign:guideLink": {
       "h": "310f59afe455",
@@ -397,8 +401,8 @@
       "t": "Eine Seite mit farbigen Kreisen und Quadraten in InDesign. Ein Quadrat ist ausgewählt, seine Einstellungen werden rechts angezeigt."
     },
     "orig:indesign:perf.summary": {
-      "h": "5961d57e2750",
-      "t": "DesignCraft spart am meisten Zeit, wenn Sie Korrekturabzüge verschicken. Wir konnten ein neues PDF des gesamten Buchs in etwa 2.5 Sekunden exportieren, verglichen mit fast 15 Sekunden in InDesign.\n\nDesignCraft öffnete auch die IDML-Datei schneller. Bei kleinen Korrekturen fiel der Unterschied weniger ins Gewicht: In beiden Apps dauerte es etwa eine Sekunde, ein Wort im gesamten Buch zu ersetzen."
+      "h": "4d4e7318c253",
+      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit.** Wir konnten ein neues PDF des ganzen Buchs in etwa 2.5 Sekunden exportieren, verglichen mit fast 15 Sekunden in InDesign.\n\nDesignCraft öffnete auch die IDML-Datei schneller. Bei kleinen Korrekturen war der Unterschied weniger wichtig: In beiden Apps dauerte es etwa eine Sekunde, ein Wort im ganzen Buch zu ersetzen."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",

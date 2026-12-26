@@ -4,41 +4,13 @@
       "h": "faf3388cb38f",
       "t": "Immich im Test: Kann es Google Fotos 2027 ersetzen?"
     },
-    "rev:immich:desc": {
-      "h": "7791f69dd1d7",
-      "t": "Die Vollversion von Immich sichert Fotos vom Smartphone auf einem Server, den Sie selbst betreiben. Außerdem können Sie sie nach Gesichtern oder Beschreibungen finden."
-    },
     "rev:immich:edition": {
       "h": "64afc787af5a",
       "t": "Dezember 2026 · Immich 4.0.1 · Vollversion, laut den Anleitungen"
     },
-    "rev:immich:v.intro": {
-      "h": "69b3469c8496",
-      "t": "**Immich eignet sich für eine Familie mit einer großen Fotosammlung und jemandem, der sich darum kümmern möchte.** Sie stellen den Speicherplatz bereit, installieren Updates und erstellen Sicherungskopien. Für die Sicherung vom Smartphone und die Suche nach Gesichtern oder Beschreibungen wählen Sie die Vollversion. Die Agent-Native-Version ist zum Durchstöbern auf einem einzelnen Linux-Computer gedacht."
-    },
-    "rev:immich:v.good[0]": {
-      "h": "0047c644a081",
-      "t": "**Sie finden ein Foto auch ohne das Aufnahmedatum zu wissen.** In den Anleitungen von Immich wird erklärt, wie Sie ein Gesicht benennen oder auf Ihrem eigenen Server nach einer Szene suchen."
-    },
-    "rev:immich:v.good[1]": {
-      "h": "54806af98c46",
-      "t": "**Für Speicherplatz auf Ihrem eigenen Laufwerk fällt kein Abo an.** Wenn Ihre Sammlung wächst, können Sie mehr Speicherplatz hinzufügen. Berücksichtigen Sie die Kosten für den Computer, die Laufwerke und den Strom."
-    },
-    "rev:immich:v.good[2]": {
-      "h": "f7ab360ff8c1",
-      "t": "**Richten Sie für jede Person eine Bibliothek ein.** Jedes Familienmitglied kann ein Konto auf demselben Server haben. Wenn Sie die Partnerfreigabe in Immich aktivieren, teilen Sie Ihre gesamte Bibliothek. Bei Google Fotos können Sie auch nach Datum oder den abgebildeten Personen einschränken, was Ihr Partner sieht."
-    },
-    "rev:immich:v.bad[0]": {
-      "h": "014c00dbb1a2",
-      "t": "**Sie kümmern sich um die Updates.** Ein Nutzer konnte seine Fotos erst wieder sehen, nachdem er eine Datenbanksicherung wiederhergestellt und eine ältere Version von Immich installiert hatte."
-    },
-    "rev:immich:v.bad[1]": {
-      "h": "90c39ad4581f",
-      "t": "**Sichern Sie auch die Alben.** Immich speichert Alben und Namen von Personen in einer Datenbank. Sichern Sie diese zusätzlich zu den Dateien auf Ihrem Laufwerk."
-    },
-    "rev:immich:v.bad[2]": {
-      "h": "c7f702ebac0c",
-      "t": "**Die Bearbeitungsmöglichkeiten sind begrenzt.** Im Webeditor gibt es Steuerelemente zum Zuschneiden, Drehen und Spiegeln. Bei Google Fotos können Sie auch Licht und Farben anpassen."
+    "rev:immich:intro": {
+      "h": "90300c23c642",
+      "t": "Wenn Sie Google Photos nutzen, kommen Ihnen die Timeline und Alben vertraut vor. Bei der Vollversion von Immich braucht Ihre Familie außerdem jemanden, der den Server betreibt."
     },
     "rev:immich:choice": {
       "h": "4d72c5faaeaa",
@@ -48,25 +20,13 @@
       "h": "deff31a9b9fd",
       "t": "Mit der Vollversion liegen Ihre Originale auf einem Laufwerk, das Ihnen gehört. Sie können jedem Familienmitglied eine eigene Bibliothek auf demselben Server einrichten."
     },
-    "rev:immich:slides[0].alt": {
-      "h": "1a77d108cf62",
-      "t": "Immich mit nach Tagen gruppierten Landschaftsfotos sowie Alben, Favoriten und Archiv in der Seitenleiste"
-    },
-    "rev:immich:slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Ein Album „Travel highlights“ in Immich mit Leuchtturm- und Wüstenfotos, gruppiert nach Tagen"
-    },
-    "rev:immich:slides[2].alt": {
-      "h": "e9213fdc05d7",
-      "t": "Ein Leuchtturm auf einer bewaldeten Landzunge im Fotobetrachter von Immich"
-    },
     "rev:immich:headline": {
       "h": "da2971d0db0c",
       "t": "Was brauchen Sie, um Immich zu betreiben?"
     },
     "rev:immich:body": {
-      "h": "9b445c4fc972",
-      "t": "**Die Vollversion von Immich läuft auf einem Server, den Sie verwalten.** Die Agent-Native-Version ist zum Durchstöbern von Bildkopien auf einem einzelnen Linux-Computer gedacht."
+      "h": "088f5ad3e5d0",
+      "t": "**Timeline und Alben kommen Ihnen vertraut vor, aber Sie betreiben den Server selbst.** Die Agent-Native-Version ist einfacher gehalten und beschränkt Sie auf Kopien auf einem Linux-Computer."
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -81,16 +41,60 @@
       "t": "Funktionen"
     },
     "rev:immich:tradeoff": {
-      "h": "062511dfdbfa",
-      "t": "In den Anleitungen von Immich geht es um die Sicherung vom Smartphone, die Suche nach Beschreibungen, Gesichtsgruppen und geteilte Alben. **Google Fotos bietet mehr Möglichkeiten zur Bearbeitung und Suche.** Auf Smartphones, auf denen Ask Photos verfügbar ist, können Sie Objekte aus Fotos entfernen oder Fragen zu Ihren Bildern stellen."
+      "h": "188adc0bf485",
+      "t": "Die Anleitungen von Immich behandeln die Telefonsicherung, die Suche nach Beschreibungen, Gesichtsgruppen und geteilte Alben. **Mit Google Photos können Sie außerdem Objekte entfernen und auf unterstützten Smartphones Fragen zu Bildern stellen.**"
     },
     "rev:immich:takeaway": {
-      "h": "3f03eea2d0f6",
-      "t": "**Wählen Sie Immich, wenn Sie eine große Sammlung, einen Computer für den Betrieb und einen Sicherungsplan haben.** Bleiben Sie bei Google Fotos, wenn Sie sich um all das nicht kümmern möchten. Beide einige Monate parallel zu nutzen, ist ein guter Weg, um es herauszufinden."
+      "h": "5565b4929517",
+      "t": "**Wählen Sie Immich, wenn Sie eine große Bibliothek, einen Computer zum Hosten und einen Backup-Plan haben.** Behalten Sie Google Photos, wenn Sie sich diese Arbeit ersparen möchten, oder nutzen Sie beide Dienste ein paar Monate lang, bevor Sie sich entscheiden."
     },
     "rev:immich:feedback": {
       "h": "97d0ad13ef5e",
       "t": "Dieser Test stützt sich auf die Anleitungen und Versionshinweise von Immich sowie auf Nutzerberichte. Die Bilder zur Smartphone-Sicherung, zu Gesichtern und zu geteilten Alben stammen von Immich. Die Zeitachsen-, Album- und Leuchtturmbilder haben wir auf unserem eigenen Testserver aufgenommen."
+    },
+    "rev:immich:desc": {
+      "h": "7791f69dd1d7",
+      "t": "Die Vollversion von Immich sichert Fotos vom Smartphone auf einem Server, den Sie selbst betreiben. Außerdem können Sie sie nach Gesichtern oder Beschreibungen finden."
+    },
+    "rev:immich:v.intro": {
+      "h": "719e2ef4b6f9",
+      "t": "Mit Immich können Familien Fotos auf selbst verwaltetem Speicher organisieren. **Wählen Sie die Vollversion für Telefonsicherungen und die Gesichtssuche** oder die Agent-Native-Version, um Fotos auf einem Linux-Computer anzusehen."
+    },
+    "rev:immich:v.good[0]": {
+      "h": "0047c644a081",
+      "t": "**Sie finden ein Foto auch ohne das Aufnahmedatum zu wissen.** In den Anleitungen von Immich wird erklärt, wie Sie ein Gesicht benennen oder auf Ihrem eigenen Server nach einer Szene suchen."
+    },
+    "rev:immich:v.good[1]": {
+      "h": "d69bec1c420c",
+      "t": "**Erweitern Sie den Speicher ohne Abo.** Für den Computer, die Laufwerke und den Strom zahlen Sie weiterhin selbst."
+    },
+    "rev:immich:v.good[2]": {
+      "h": "2d315b571a3c",
+      "t": "**Jedes Familienmitglied kann auf demselben Server eine eigene Bibliothek haben.** Die Partnerfreigabe umfasst die gesamte Bibliothek, während Sie bei Google Photos die Freigabe auf ein Datum oder eine Person beschränken können."
+    },
+    "rev:immich:v.bad[0]": {
+      "h": "014c00dbb1a2",
+      "t": "**Sie kümmern sich um die Updates.** Ein Nutzer konnte seine Fotos erst wieder sehen, nachdem er eine Datenbanksicherung wiederhergestellt und eine ältere Version von Immich installiert hatte."
+    },
+    "rev:immich:v.bad[1]": {
+      "h": "57b24b503f88",
+      "t": "**Sichern Sie die Datenbank zusammen mit den Dateien.** Darin sind Ihre Alben und die Namen der Personen gespeichert."
+    },
+    "rev:immich:v.bad[2]": {
+      "h": "3aae2433f39d",
+      "t": "**Im Webeditor können Sie Fotos nur zuschneiden, drehen und spiegeln.** Google Photos kann auch Licht und Farben anpassen."
+    },
+    "rev:immich:slides[0].alt": {
+      "h": "1a77d108cf62",
+      "t": "Immich mit nach Tagen gruppierten Landschaftsfotos sowie Alben, Favoriten und Archiv in der Seitenleiste"
+    },
+    "rev:immich:slides[1].alt": {
+      "h": "6824363fc8da",
+      "t": "Ein Album „Travel highlights“ in Immich mit Leuchtturm- und Wüstenfotos, gruppiert nach Tagen"
+    },
+    "rev:immich:slides[2].alt": {
+      "h": "e9213fdc05d7",
+      "t": "Ein Leuchtturm auf einer bewaldeten Landzunge im Fotobetrachter von Immich"
     },
     "rev:immich:method[0][0]": {
       "h": "2563d97d3ad6",
@@ -109,8 +113,8 @@
       "t": "Können Sie Ihre Google-Fotos-Bibliothek zu Immich übertragen?"
     },
     "rev:immich:compat.body": {
-      "h": "0f83578bc332",
-      "t": "**Prüfen Sie jeden Download, bevor Sie etwas löschen.** Takeout kann eine große Sammlung auf mehrere Dateien aufteilen. Vergleichen Sie Datumsangaben und Bildunterschriften bei bearbeiteten Fotos und suchen Sie einige ältere Bilder heraus, die Sie auf keinen Fall verlieren möchten."
+      "h": "2603f26eb509",
+      "t": "**Prüfen Sie jeden Takeout-Download, bevor Sie etwas löschen.** Große Bibliotheken können sich über mehrere Dateien erstrecken. Vergleichen Sie daher bei bearbeiteten Fotos die Daten und Bildunterschriften und suchen Sie nach älteren Bildern, die Sie auf keinen Fall verlieren möchten."
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -149,40 +153,52 @@
       "t": "Wir haben nicht geprüft, ob diese Inhalte übertragen werden. In Immich erstellte Alben und Namen stehen in der Datenbank. Sichern Sie diese zusammen mit den Fotos."
     },
     "rev:immich:story:find-a-photo.heading": {
-      "h": "69b95343022f",
-      "t": "Kann Immich Fotos nach Gesichtern oder Beschreibungen finden?"
+      "h": "0fd71ae2f0e7",
+      "t": "Können Sie nach Personen oder Szenen suchen?"
     },
     "rev:immich:story:find-a-photo.b[0].t[0]": {
-      "h": "07a5fb89f1be",
-      "t": "**Die Vollversion kann Personen und Szenen finden.** In den Anleitungen von Immich steht, dass Sie ein Gesicht benennen oder nach einer Szene wie „Sonnenaufgang am Strand“ suchen können. In der Agent-Native-Version sind beide Funktionen deaktiviert. Auf unterstützten Smartphones kann Googles Ask Photos auch Fragen wie „Wo haben wir in Lissabon gegessen?“ beantworten."
+      "h": "7b7703c31334",
+      "t": "**Die Vollversion kann Personen und Szenen finden.** Laut den Anleitungen von Immich können Sie ein Gesicht benennen oder nach einer Szene suchen, zum Beispiel „Sonnenaufgang am Strand“."
     },
-    "rev:immich:story:find-a-photo.b[1].img[0].alt": {
+    "rev:immich:story:find-a-photo.b[1].t[0]": {
+      "h": "275e7ec10d4b",
+      "t": "In der Agent-Native-Version sind beide Funktionen deaktiviert. Auf unterstützten Smartphones kann Googles Ask Photos auch Fragen beantworten, etwa „Wo haben wir in Lissabon gegessen?“"
+    },
+    "rev:immich:story:find-a-photo.b[2].img[0].alt": {
       "h": "b3dc0d448a93",
-      "t": "Ein Gruppenfoto in Immich mit einem umrandeten Gesicht und den Namen dreier Personen daneben"
+      "t": "Ein Gruppenfoto in Immich mit einem umrandeten Gesicht und den Namen von drei Personen daneben"
     },
     "rev:immich:story:phone-backup.heading": {
-      "h": "2794c297f8f3",
-      "t": "Sichert Immich Fotos vom Smartphone automatisch?"
+      "h": "2dbc44f68288",
+      "t": "Läuft die Telefonsicherung automatisch?"
     },
     "rev:immich:story:phone-backup.b[0].t[0]": {
-      "h": "e125ceaa6484",
-      "t": "**Ja, aber gehen Sie nicht davon aus, dass die Fotos von letzter Nacht schon sicher sind.** Laut der Sicherungsanleitung von Immich werden neue Fotos hochgeladen, wenn Sie die App öffnen, und gelegentlich im Hintergrund. Standardmäßig geschieht das über WLAN, sofern Sie die Einstellung nicht ändern. iPhones entscheiden selbst, wann Apps im Hintergrund laufen dürfen. Einige Android-Smartphones stoppen sie, um Akku zu sparen. Öffnen Sie Immich ab und zu, besonders nach einer Reise und bevor Sie Speicherplatz auf Ihrem Smartphone freigeben. Sie wählen aus, welche Alben gesichert werden."
+      "h": "bddda964785f",
+      "t": "**Ja, aber prüfen Sie, ob die neuesten Fotos angekommen sind, bevor Sie Ihr Smartphone leeren.** Laut der Anleitung von Immich sichert die App ausgewählte Alben, wenn Sie sie öffnen, und regelmäßig im Hintergrund. Standardmäßig geschieht das über WLAN."
     },
-    "rev:immich:story:phone-backup.b[1].img[0].alt": {
+    "rev:immich:story:phone-backup.b[1].t[0]": {
+      "h": "906928c7e390",
+      "t": "Ein iPhone entscheidet selbst, wann Apps im Hintergrund laufen dürfen. Manche Android-Smartphones beenden sie, um Strom zu sparen. Öffnen Sie Immich nach einer Reise und prüfen Sie die Anzahl der gesicherten Fotos."
+    },
+    "rev:immich:story:phone-backup.b[2].img[0].alt": {
       "h": "a05ffe85b937",
-      "t": "Drei Smartphone-Bildschirme von Immich: die Foto-Zeitachse, ein einzelnes Foto und die Sicherungsseite mit allen gesicherten Fotos"
+      "t": "Drei Immich-Ansichten auf dem Smartphone: die Fototimeline, ein Foto und die Sicherungsseite mit allen gesicherten Fotos"
     },
     "rev:immich:story:share-an-album.heading": {
-      "h": "9b2de7e3cb02",
-      "t": "Können Sie ein Immich-Album mit Freunden und Familie teilen?"
+      "h": "43a8e9055d8e",
+      "t": "Wie einfach lassen sich Alben teilen?"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "244f76e03975",
-      "t": "**Mit Personen auf Ihrem Server einfach, mit allen anderen schwieriger.** Laut der Freigabeanleitung von Immich können Personen mit einem Konto eigene Fotos zu einem Album hinzufügen. Für alle anderen erstellen Sie einen Link mit Passwort und Ablaufdatum und können darüber auch Uploads erlauben. Sie brauchen weiterhin eine Möglichkeit, Ihren Server zu erreichen, und für die sichere Einrichtung sind einige Kenntnisse nötig. Wenn Sie Alben hauptsächlich an Verwandte schicken, ist Google Fotos einfacher, weil Sie keinen Server betreiben müssen."
+      "h": "f2ca30f6bdae",
+      "t": "**Mit Personen auf Ihrem Server einfach, mit allen anderen schwieriger.** Laut dem Freigabeleitfaden von Immich können Personen mit einem Konto eigene Fotos zu einem Album hinzufügen. "
     },
-    "rev:immich:story:share-an-album.b[1].img[0].alt": {
+    "rev:immich:story:share-an-album.b[1].t[0]": {
+      "h": "b94572d9d66c",
+      "t": "Für alle anderen können Sie einen Link mit Passwort, Ablaufdatum und optionaler Upload-Funktion erstellen. Gäste brauchen weiterhin eine sichere Möglichkeit, auf Ihren Server zuzugreifen. Wenn Sie häufig Alben an Verwandte schicken, ist Google Photos daher einfacher."
+    },
+    "rev:immich:story:share-an-album.b[2].img[0].alt": {
       "h": "0f4e12f4f790",
-      "t": "Ein geteiltes Immich-Album mit einem Pfeil auf die Schaltfläche „Teilen“ oben"
+      "t": "Ein geteiltes Immich-Album mit einem Pfeil auf die Schaltfläche „Share“ oben"
     },
     "rev:immich:story:share-an-album.credit[0]": {
       "h": "9412e72e0be9",
@@ -193,8 +209,8 @@
       "t": "Ist Immich wirklich kostenlos?"
     },
     "rev:immich:qa[0][1]": {
-      "h": "182b103a31d4",
-      "t": "Ja. Laut den Entwicklern von Immich ist die Software kostenlos, Beiträge sind freiwillig. Sie stellen den Computer und die Laufwerke bereit und bezahlen den Strom."
+      "h": "6cf8899d851a",
+      "t": "Laut den Entwicklern von Immich ist die Software kostenlos und Beiträge sind freiwillig. Computer, Laufwerke und Strom stellen Sie selbst bereit."
     },
     "rev:immich:qa[0][2]": {
       "h": "d21407f28600",
@@ -205,8 +221,8 @@
       "t": "Welchen Computer braucht Immich?"
     },
     "rev:immich:qa[1][1]": {
-      "h": "432007333b5c",
-      "t": "Die Entwickler von Immich empfehlen einen Linux-Computer mit 8 GB Arbeitsspeicher. Sie verlangen mindestens 6 GB, doch mit deaktivierten Funktionen wie der Gesichtserkennung können auch 4 GB ausreichen. Immich lässt sich über Docker auf einem Mac oder Windows-PC betreiben. Die Entwickler raten davon jedoch ab und bieten dafür nur wenig Unterstützung."
+      "h": "5a28c53268f9",
+      "t": "Immich empfiehlt Linux mit 8 GB Arbeitsspeicher und verlangt mindestens 6 GB. Mit 4 GB kann es funktionieren, wenn Funktionen wie die Gesichtserkennung deaktiviert sind. Docker auf Mac oder Windows ist möglich, wird von den Entwicklern aber nicht empfohlen und nur eingeschränkt unterstützt."
     },
     "rev:immich:qa[1][2]": {
       "h": "ec0739761dd6",
@@ -217,8 +233,8 @@
       "t": "Machen Immich-Updates Probleme?"
     },
     "rev:immich:qa[2][1]": {
-      "h": "88a316e19563",
-      "t": "Das kann passieren. Ein Nutzer berichtet, dass er nach einem Update keine Fotos mehr ansehen konnte. Er stellte eine Datenbanksicherung wieder her und kehrte zu einer älteren Version von Immich zurück, damit die Bibliothek wieder funktionierte. **Lesen Sie vor dem Update die Versionshinweise und sichern Sie Ihre Fotos und Datenbank.**"
+      "h": "9c3385ca093b",
+      "t": "Ein Nutzer musste eine Datenbanksicherung wiederherstellen und auf eine ältere Version zurückgehen, um die Bilder wieder zu sehen. **Lesen Sie vor dem Aktualisieren die Versionshinweise und sichern Sie Ihre Fotos und Datenbank.**"
     },
     "rev:immich:qa[2][2]": {
       "h": "5edfd10c4fc6",
@@ -229,8 +245,8 @@
       "t": "Was passiert mit meinen Immich-Fotos, wenn der Computer kaputtgeht?"
     },
     "rev:immich:qa[3][1]": {
-      "h": "e6440607797e",
-      "t": "Alles, was nur auf diesem Computer gespeichert ist, geht verloren. Bewahren Sie eine weitere Kopie an einem anderen Ort auf. **Sichern Sie auch die Datenbank zusammen mit Ihren Fotos**, damit Sie ebenfalls Alben und Namen von Personen wiederherstellen können."
+      "h": "d170eb7fcd52",
+      "t": "Bewahren Sie eine weitere Kopie außer Haus auf, denn alles, was nur auf diesem Computer gespeichert ist, geht verloren, wenn Sie ihn verlieren. **Sichern Sie auch die Datenbank**, damit Sie Alben und Namen wiederherstellen können."
     },
     "rev:immich:qa[3][2]": {
       "h": "a64a4afe5334",
@@ -241,8 +257,8 @@
       "t": "Kann ich Immich nutzen, wenn ich nicht zu Hause bin?"
     },
     "rev:immich:qa[4][1]": {
-      "h": "18161c861b02",
-      "t": "Ja, wenn Sie den Fernzugriff einrichten. In Immichs Anleitung wird ein privates Netzwerk wie Tailscale beschrieben. **Auch Ihre Freunde benötigen eine Möglichkeit, auf Ihren Server zuzugreifen**, bevor sie ein geteiltes Album öffnen können."
+      "h": "ade1c1ee0eae",
+      "t": "Immich beschreibt, wie Sie den Fernzugriff über ein privates Netzwerk wie Tailscale einrichten. **Auch Freunde brauchen eine Möglichkeit, Ihren Server zu erreichen**, um ein geteiltes Album zu öffnen."
     },
     "rev:immich:qa[4][2]": {
       "h": "0be77e0d3a5c",
@@ -253,8 +269,8 @@
       "t": "Ist die Agent-Native-Version von Immich die vollständige Version?"
     },
     "rev:immich:qa[5][1]": {
-      "h": "90892ac49ab7",
-      "t": "Nein. Für die Agent-Native-Version benötigen Sie Docker auf einem Linux-Computer mit Intel- oder AMD-Prozessor. Die Suche nach Fotos anhand von Beschreibungen, Gesichtsgruppen und die Karte sind deaktiviert. Die Version ist nicht dafür eingerichtet, dass andere Geräte eine Verbindung herstellen. **Wir haben die Telefonsicherung und geteilte Alben in dieser Version nicht ausprobiert.**"
+      "h": "f7cd23cd3256",
+      "t": "**Nein, dafür ist Docker auf einem Intel- oder AMD-Linux-Computer erforderlich. Verbindungen von anderen Geräten werden nicht angenommen.** Die Suche nach Beschreibungen, Gesichtsgruppen und die Karte sind deaktiviert. Telefonsicherung und geteilte Alben haben wir in dieser Version nicht ausprobiert."
     },
     "rev:immich:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -441,20 +457,20 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/immich:Immich:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "Wir haben diese beiden nicht zeitlich verglichen, da wir nicht dieselbe Fotomediathek in beiden eingerichtet haben."
+      "h": "32ffbabfc537",
+      "t": "In unserem Test lud Immich alle 520 Fotos hoch. Im Album wurden jedoch Fehler angezeigt, bis wir es neu geladen hatten, nachdem Immich die Vorschaubilder erstellt hatte. Die Upload-Geschwindigkeiten konnten wir nicht vergleichen, weil der selbst gehostete Ente-Server nicht die gesamte Auswahl annahm."
     },
     "gr:reviews/immich:Immich:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "c5427337f2f6",
-      "t": "Wir haben Ente Photos nicht zeitlich verglichen, da wir nicht dieselbe Fotomediathek in beiden Apps eingerichtet haben."
+      "h": "932f2fd1ce72",
+      "t": "In einem Test ohne Zeitmessung nahm ein selbst gehosteter Ente-Server mit dem standardmäßigen Ratenlimit 400 von 520 Fotos in einem Durchgang an. Die übrigen 120 lehnte er wegen zu vieler Anfragen ab. Der Code der Web-App markiert diese Uploads als fehlgeschlagen und versucht sie nur auf Anfrage erneut. Die Upload-Geschwindigkeiten mit Immich konnten wir nicht vergleichen."
     },
     "gr:reviews/immich:Ente Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     }
   }
 }

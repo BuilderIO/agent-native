@@ -42,12 +42,14 @@ export const warpAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "It’s the only terminal where I can actually edit a long command in place rather than copy pasting into an editor and doing so there.",
+          emphasis: "actually edit a long command in place",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=47937170",
         },
         {
           kind: "good",
           text: "I SSH into my home server and feel like a wizard, no more constantly switching to a web browser to Google stuff.",
+          emphasis: "feel like a wizard",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=44956032",
         },
@@ -60,6 +62,7 @@ export const warpAlternatives: AlternativesGuide = {
         {
           kind: "bad",
           text: "Went back to WezTerm, all the new ai features etc shitified Warp for me.",
+          emphasis: "all the new ai features etc shitified Warp",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=48738249",
         },
@@ -142,18 +145,21 @@ export const warpAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "Most of my day lives in terminals, and Ghostty just feels fast, clean, and out of the way in the best possible sense.",
+            emphasis: "feels fast, clean, and out of the way",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47210436",
           },
           {
             kind: "good",
             text: "Just checked and the config file for my daily use terminal setup is 3 lines long.",
+            emphasis: "my daily use terminal setup is 3 lines long",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48631816",
           },
           {
             kind: "bad",
             text: "I would love to use Ghostty but it renders fonts so ugly on external monitors its impossible to use",
+            emphasis: "renders fonts so ugly on external monitors",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=45357677",
           },

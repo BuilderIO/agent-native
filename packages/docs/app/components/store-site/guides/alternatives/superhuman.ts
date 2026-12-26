@@ -29,12 +29,14 @@ export const superhumanAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "really makes a huge difference",
           text: "The ability to do absolutely everything from the keyboard and being so responsive really makes a huge difference.",
           source: "Hacker News, 2020",
           url: "https://news.ycombinator.com/item?id=23868917",
         },
         {
           kind: "bad",
+          emphasis: "dropped it because of the price",
           text: "At the end I dropped it because of the price.",
           source: "Hacker News, 2021",
           url: "https://news.ycombinator.com/item?id=25627119",

@@ -41,8 +41,8 @@
       "t": "Funktionen"
     },
     "rev:zen:tradeoff": {
-      "h": "fb6ffdb132fb",
-      "t": "Zen bietet Spaces, Ordner, geteilte Ansicht und Linkvorschauen. Sie benötigen Firefox-Erweiterungen als Ersatz für Chrome-Erweiterungen. Laut Zen lassen sich geschützte Videos in der von uns getesteten Mac- und Windows-Version nicht abspielen."
+      "h": "e59f22f33f32",
+      "t": "Zen bietet Bereiche, Ordner, geteilte Ansicht und Linkvorschauen. **Sie benötigen Firefox-Add-ons anstelle von Chrome-Erweiterungen**, und laut Zen werden in der von uns geprüften Version für Mac und Windows geschützte Videos nicht abgespielt."
     },
     "rev:zen:takeaway": {
       "h": "a60bfe6e17f6",
@@ -101,8 +101,8 @@
       "t": "Eine erfundene Harbor-Home-Seite in Zen, mit den Tabs in einer Seitenleiste links. Die Seite scrollt an nummerierten Notizen nach unten, hält kurz an und springt dann wieder nach oben."
     },
     "rev:zen:perf": {
-      "h": "0392e07bbe1e",
-      "t": "Zen zeichnete eine Seite mit Vorschaubildern mehr als dreimal so schnell wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren zuerst fertig. Bei allen drei Aufgaben lagen Chrome und Brave trotz ihrer unterschiedlichen Bewertungen nah beieinander."
+      "h": "cbd5d6405dc1",
+      "t": "**Zen erstellte eine Seite mit Miniaturansichten mehr als dreimal so schnell** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren schneller fertig. Chrome und Brave lagen bei allen drei Aufgaben nah beieinander, trotz ihrer unterschiedlichen Bewertungen."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -252,6 +252,18 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:zen:story:can-it-play-netflix.heading": {
+      "h": "6a4166be7a9f",
+      "t": "Kann ich damit Netflix abspielen?"
+    },
+    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
+      "h": "d86e815c6a65",
+      "t": "**Behalten Sie für Netflix auf Mac oder Windows einen zweiten Browser.** Laut der FAQ von Zen kann die von uns geprüfte Version geschützte Videos von Netflix oder Prime Video nicht abspielen. In den Versionshinweisen wird eine Lösung in der Vorschauversion beschrieben."
+    },
+    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
+      "h": "8886424618c6",
+      "t": "Wir haben es nicht ausprobiert."
+    },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "Können Links im passenden Space geöffnet werden?"
@@ -269,8 +281,12 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "daa02ea3dcca",
-      "t": "Sie wählen einen Teil einer Webadresse und den Space aus, in dem passende Links geöffnet werden sollen. Das Beispiel zeigt Zen 1.28b.\n\nWir haben das in 1.27.1b nicht geprüft."
+      "h": "b06dad3d38d0",
+      "t": "Sie wählen einen Teil einer Webadresse und den Bereich aus, in dem passende Links geöffnet werden sollen. Das Beispiel zeigt Zen 1.28b."
+    },
+    "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
+      "h": "f83a3f7a4d77",
+      "t": "Wir haben das in 1.27.1b nicht überprüft."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -303,14 +319,6 @@
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
       "t": "Glance"
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "Kann ich damit Netflix abspielen?"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "101a8f0e9563",
-      "t": "**Nutzen Sie auf dem Mac oder unter Windows einen zweiten Browser für Netflix.** Laut Zen-FAQ kann die von uns getestete Version geschützte Videos von Netflix oder Prime Video nicht abspielen. In den Versionshinweisen wird eine Korrektur in der Vorschauversion beschrieben.\n\nWir haben es nicht ausprobiert."
     },
     "rev:zen:qa[0][0]": {
       "h": "795aa8d4bf97",
@@ -497,8 +505,8 @@
       "t": "vom Entwickler von Arc, zum Importieren von Spaces und Passwörtern"
     },
     "orig:arc:perf.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen erstellte eine Seite mit Vorschaubildern mehr als dreimal so schnell wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle bearbeitete Zen zuerst. Chrome und Brave lagen bei allen drei Aufgaben dicht beieinander, trotz ihrer unterschiedlichen Bewertungen."
+      "h": "cbd5d6405dc1",
+      "t": "**Zen erstellte eine Seite mit Miniaturansichten mehr als dreimal so schnell** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren schneller fertig. Chrome und Brave lagen bei allen drei Aufgaben nah beieinander, trotz ihrer unterschiedlichen Bewertungen."
     },
     "orig:arc:perf.scope": {
       "h": "57778abae4c2",

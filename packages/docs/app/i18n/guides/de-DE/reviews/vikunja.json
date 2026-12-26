@@ -41,8 +41,8 @@
       "t": "Funktionen"
     },
     "rev:vikunja:tradeoff": {
-      "h": "76afb9f0c33d",
-      "t": "Vikunja bietet Ihnen unbegrenzt viele Projekte, eine Zeitachse und Aufgaben auf Ihrem eigenen Server. Dafür verzichten Sie auf die fertigen Handy-Apps und die flexibleren Wiederholungen von Todoist. Außerdem muss jemand den Server betreiben oder Sie müssen für das Hosting bezahlen."
+      "h": "7b3f646e14f5",
+      "t": "Vikunja bietet Ihnen **unbegrenzt viele Projekte, eine Zeitleiste und Aufgaben auf Ihrem eigenen Server**. Dafür verzichten Sie auf die ausgereiften Handy-Apps von Todoist und die intelligentere Wiederholung von Terminen. Außerdem muss jemand den Server betreiben oder für das Hosting bezahlen."
     },
     "rev:vikunja:takeaway": {
       "h": "8a8272ab4808",
@@ -184,6 +184,26 @@
       "h": "9d2c27d5eff0",
       "t": "Die Tarife von Todoist"
     },
+    "rev:vikunja:story:running-vikunja.heading": {
+      "h": "db5b89b6c2bf",
+      "t": "Wie aufwendig ist es, Vikunja selbst zu betreiben?"
+    },
+    "rev:vikunja:story:running-vikunja.body": {
+      "h": "6bbb5c368b1e",
+      "t": "**Wenn Ihr Haushalt auf Vikunja angewiesen ist, muss jemand den Server online und auf dem neuesten Stand halten.** Laut Anleitung von Vikunja müssen sowohl die Datenbank als auch die angehängten Dateien gesichert werden.\n\nWenn Sie diese Arbeit lieber dem Anbieter überlassen möchten, kostet der gehostete Family-Tarif €10 im Monat für bis zu fünf Personen."
+    },
+    "rev:vikunja:story:running-vikunja.credit[0]": {
+      "h": "ca8e92035459",
+      "t": "Vikunja installieren"
+    },
+    "rev:vikunja:story:running-vikunja.credit[1]": {
+      "h": "6b4fc314ae7d",
+      "t": "Was Sie sichern sollten"
+    },
+    "rev:vikunja:story:running-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "t": "Die Preise von Vikunja"
+    },
     "rev:vikunja:story:repeating-in-vikunja.heading": {
       "h": "1dc0d9748377",
       "t": "Kann Vikunja Aufgaben wiederholen und mich erinnern?"
@@ -207,26 +227,6 @@
     "rev:vikunja:story:repeating-in-vikunja.credit[2]": {
       "h": "638bbc1fa3e2",
       "t": "Erinnerungen bei Todoist"
-    },
-    "rev:vikunja:story:running-vikunja.heading": {
-      "h": "db5b89b6c2bf",
-      "t": "Wie aufwendig ist es, Vikunja selbst zu betreiben?"
-    },
-    "rev:vikunja:story:running-vikunja.body": {
-      "h": "6bbb5c368b1e",
-      "t": "**Wenn Ihr Haushalt auf Vikunja angewiesen ist, muss jemand den Server online und auf dem neuesten Stand halten.** Laut Anleitung von Vikunja müssen sowohl die Datenbank als auch die angehängten Dateien gesichert werden.\n\nWenn Sie diese Arbeit lieber dem Anbieter überlassen möchten, kostet der gehostete Family-Tarif €10 im Monat für bis zu fünf Personen."
-    },
-    "rev:vikunja:story:running-vikunja.credit[0]": {
-      "h": "ca8e92035459",
-      "t": "Vikunja installieren"
-    },
-    "rev:vikunja:story:running-vikunja.credit[1]": {
-      "h": "6b4fc314ae7d",
-      "t": "Was Sie sichern sollten"
-    },
-    "rev:vikunja:story:running-vikunja.credit[2]": {
-      "h": "30564db99b42",
-      "t": "Die Preise von Vikunja"
     },
     "rev:vikunja:qa[0][0]": {
       "h": "1bcd947f98c6",

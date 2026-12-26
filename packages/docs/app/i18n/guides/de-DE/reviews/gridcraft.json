@@ -57,8 +57,8 @@
       "t": "Die Quellen für Nutzer-Feedback zu GridCraft sind zusammen mit den Berichten aufgeführt. Fehlerberichte und die eigene Reddit-Community der Entwickler zählen nicht, da beide eine einseitige Sicht vermitteln."
     },
     "rev:gridcraft:activity": {
-      "h": "71400438f7ec",
-      "t": "GridCraft wurde erstmals im Oktober 2026 veröffentlicht. Sehen Sie sich die Versionshinweise an, bevor Sie mitten in wichtigen Arbeiten aktualisieren."
+      "h": "6e9d2131b70f",
+      "t": "GridCraft kam erstmals im Oktober 2026 heraus. **Prüfen Sie die Versionshinweise, bevor Sie aktualisieren**, wenn Sie gerade an etwas Wichtigem arbeiten."
     },
     "rev:gridcraft:desc": {
       "h": "c3a6bae4d909",
@@ -105,8 +105,8 @@
       "t": "GridCrafts Webversion mit einer frei erfundenen Tabelle zu Monaten und Reisen. Die Zellen A1 und B1 sind ausgewählt. Wenn Sie unter „Fill Color“ Gelb wählen, wird die Kopfzeile hervorgehoben. Mit „No Fill“ wird die Hervorhebung wieder entfernt."
     },
     "rev:gridcraft:perf": {
-      "h": "0e34fb652e48",
-      "t": "**GridCraft sortierte eine große Arbeitsmappe in weniger als drei Sekunden, Excel brauchte fast zehn.** Wenn Sie häufig einen Wert ändern, eine Liste filtern oder eine PivotTable aktualisieren, mussten wir bei Excel auf jede Änderung weniger warten."
+      "h": "3b7812ace01b",
+      "t": "**GridCraft sortierte eine große Arbeitsmappe in weniger als drei Sekunden, Excel brauchte fast zehn.** Bei Änderungen an einem Satz, beim Filtern einer Liste, beim Aktualisieren einer PivotTable oder beim Speichern der Datei ließ Excel uns weniger warten."
     },
     "rev:gridcraft:method[0][0]": {
       "h": "13b98939eddd",
@@ -137,8 +137,8 @@
       "t": "eine Sammlung von 663 Arbeitsmappen"
     },
     "rev:gridcraft:method[5][2]": {
-      "h": "ec2cfd26b6be",
-      "t": "mit einer frühen Version von GridCrafts Befehlszeilentool aus, 0.5.0. Excel konnte einige der gespeicherten Kopien nicht öffnen. Dem Bericht zufolge behob Version 0.6.1 einige dieser Probleme. Wir erstellten dieselbe PivotTable und XLOOKUP in Excel und in der Mac-App von GridCraft. Mit GridCrafts Befehlszeilentool prüften wir, ob die gespeicherten Dateien ihre Makros behielten. Flash Fill und Goal Seek haben wir nicht verwendet. Probleme beim Sortieren über das Filtermenü und beim Löschen gefilterter Zeilen, bei der Live-Bearbeitung, mit Power Query und mit der Desktop-App stammen aus der Dokumentation von GridCraft und aus öffentlichen Berichten, die neben dem jeweiligen Abschnitt verlinkt sind. Für den Geschwindigkeitstest verwendeten wir GridCrafts Mac-App, nicht die Webversion unter Apps & Mods."
+      "h": "7310ad88eb3c",
+      "t": " über eine frühe Version von GridCrafts Befehlszeilentool, 0.5.0. Excel konnte einige der gespeicherten Kopien nicht öffnen. Im Bericht steht, dass Version 0.6.1 einige dieser Probleme behoben hat. Wir haben dieselbe PivotTable und XLOOKUP in Excel und in der Mac-App von GridCraft erstellt. Mit GridCrafts Befehlszeilentool haben wir geprüft, ob Makros in gespeicherten Dateien erhalten blieben. Flash Fill oder Goal Seek haben wir nicht verwendet. Probleme beim Sortieren über das Filtermenü und beim Löschen gefilterter Zeilen, bei der Live-Bearbeitung, bei Power Query und mit der Desktop-App stammen aus der Dokumentation von GridCraft und aus öffentlichen Berichten, die neben dem jeweiligen Abschnitt verlinkt sind."
     },
     "rev:gridcraft:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -149,8 +149,8 @@
       "t": "Können GridCraft und Excel dieselben Dateien verwenden?"
     },
     "rev:gridcraft:compat.body": {
-      "h": "bd4be72d2e4d",
-      "t": "Eine Person sah in Excel bei einer Arbeitsmappe mit Bildern eine Aufforderung zur Reparatur. Im Test einer anderen Person konnte Excel einige mit einer frühen Version von GridCrafts Befehlszeilentool gespeicherte Dateien nicht öffnen.\n\nLaut der Dokumentation von GridCraft werden Slicer und Zeitachsen beim Speichern entfernt."
+      "h": "534f7cbdfa69",
+      "t": "Eine Person sah **bei einer Arbeitsmappe mit Bildern eine Reparaturaufforderung in Excel**. Bei einem anderen Test konnte Excel einige Dateien nicht öffnen, die mit einer frühen Version von GridCrafts Befehlszeilentool gespeichert worden waren.\n\nLaut der Dokumentation von GridCraft werden Datenschnitte und Zeitachsen beim Speichern verworfen."
     },
     "rev:gridcraft:compat.evidence": {
       "h": "dab962d7769c",
@@ -260,6 +260,42 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:gridcraft:story:macros.heading": {
+      "h": "1c29db2033e6",
+      "t": "Funktionieren meine Excel-Makros weiterhin?"
+    },
+    "rev:gridcraft:story:macros.b[0].t[0]": {
+      "h": "93ff7cb10315",
+      "t": "**Behalten Sie Excel, wenn Sie auf dessen Makros angewiesen sind.** Laut der Dokumentation von GridCraft kann die App einfache eigene Makros aufzeichnen, aber Excel-Makros nicht ausführen."
+    },
+    "rev:gridcraft:story:macros.b[1].t[0]": {
+      "h": "e4c26578e077",
+      "t": "Behalten Sie das Original. Die Webversion speicherte unseren Makro-Kalkulator als .xlsx-Datei ohne seine Makros."
+    },
+    "rev:gridcraft:story:macros.b[2].t[0]": {
+      "h": "8911ff0af55f",
+      "t": "Das Befehlszeilentool behielt die Makros in den Dateien bei, die wir bearbeiten konnten, lehnte aber ein geschütztes Tabellenblatt ab. Wir haben nicht geprüft, ob die Makros in Excel noch liefen oder ob der Desktopeditor sie beibehielt."
+    },
+    "rev:gridcraft:story:macros.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "rev:gridcraft:story:macros.credit[1]": {
+      "h": "49c71de71f13",
+      "t": "GridCraft zu Dateiformaten"
+    },
+    "rev:gridcraft:story:macros.credit[2]": {
+      "h": "6201111b83a0",
+      "t": " und "
+    },
+    "rev:gridcraft:story:macros.credit[3]": {
+      "h": "b967f55ad207",
+      "t": "zu eigenen Makros"
+    },
+    "rev:gridcraft:story:macros.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "759894ffa10d",
       "t": "Kann GridCraft PivotTables erstellen?"
@@ -336,9 +372,17 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:gridcraft:story:compare-and-reshape.heading": {
+      "h": "63d8df8e1ba9",
+      "t": "Kann ich Monatsberichte aktualisieren?"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[0].t[0]": {
+      "h": "adb273c77cab",
+      "t": "**Für monatliche Importe, die Sie wiederholen, sollten Sie Excel behalten.** GridCraft hat kein Power Query. Für eine einmalige Aufgabe können optionale Agent-Native-Mods zwei Tabellen vergleichen oder Monatsspalten für eine PivotTable in Zeilen umwandeln."
+    },
     "rev:gridcraft:story:charts.heading": {
-      "h": "f87f018c7ba8",
-      "t": "Kannst du in GridCraft Diagramme für Kunden erstellen?"
+      "h": "b5ad34a9a347",
+      "t": "Sind die Diagramme bereit für Kunden?"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "d6e9329536ef",
@@ -364,45 +408,9 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:gridcraft:story:macros.heading": {
-      "h": "b4cdeb851749",
-      "t": "Was passiert mit deinen Excel-Makros in GridCraft?"
-    },
-    "rev:gridcraft:story:macros.b[0].t[0]": {
-      "h": "93ff7cb10315",
-      "t": "**Behalten Sie Excel, wenn Sie auf dessen Makros angewiesen sind.** Laut der Dokumentation von GridCraft kann die App einfache eigene Makros aufzeichnen, aber Excel-Makros nicht ausführen."
-    },
-    "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "e4c26578e077",
-      "t": "Behalten Sie das Original. Die Webversion speicherte unseren Makro-Kalkulator als .xlsx-Datei ohne seine Makros."
-    },
-    "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "8911ff0af55f",
-      "t": "Das Befehlszeilentool behielt die Makros in den Dateien bei, die wir bearbeiten konnten, lehnte aber ein geschütztes Tabellenblatt ab. Wir haben nicht geprüft, ob die Makros in Excel noch liefen oder ob der Desktopeditor sie beibehielt."
-    },
-    "rev:gridcraft:story:macros.credit[0]": {
-      "h": "949b2bad4e06",
-      "t": "Quellen: "
-    },
-    "rev:gridcraft:story:macros.credit[1]": {
-      "h": "49c71de71f13",
-      "t": "GridCraft zu Dateiformaten"
-    },
-    "rev:gridcraft:story:macros.credit[2]": {
-      "h": "6201111b83a0",
-      "t": " und "
-    },
-    "rev:gridcraft:story:macros.credit[3]": {
-      "h": "b967f55ad207",
-      "t": "zu eigenen Makros"
-    },
-    "rev:gridcraft:story:macros.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
     "rev:gridcraft:story:big-files.heading": {
-      "h": "d269ae6fb67e",
-      "t": "Kann GridCraft eine wirklich große Arbeitsmappe öffnen?"
+      "h": "c1b2e08ca1aa",
+      "t": "Kann GridCraft große Arbeitsmappen verarbeiten?"
     },
     "rev:gridcraft:story:big-files.b[0].t[0]": {
       "h": "34b6f812cc8f",
@@ -439,14 +447,6 @@
     "rev:gridcraft:story:big-files.credit[6]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "rev:gridcraft:story:compare-and-reshape.heading": {
-      "h": "1a16d22ee7f8",
-      "t": "Kann GridCraft Power Query für monatliche Berichte ersetzen?"
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[0].t[0]": {
-      "h": "adb273c77cab",
-      "t": "**Für monatliche Importe, die Sie wiederholen, sollten Sie Excel behalten.** GridCraft hat kein Power Query. Für eine einmalige Aufgabe können optionale Agent-Native-Mods zwei Tabellen vergleichen oder Monatsspalten für eine PivotTable in Zeilen umwandeln."
     },
     "rev:gridcraft:qa[0][0]": {
       "h": "ec4a5d53748f",
@@ -641,8 +641,8 @@
       "t": "Beide Apps berechnen gängige Formeln. XLOOKUP fand in der GridCraft-App für Mac und in Excel denselben Preis."
     },
     "orig:excel:plans": {
-      "h": "ccd46cd776d7",
-      "t": "Microsoft 365 Personal kostet $9.99 pro Monat oder $99.99 pro Jahr. Excel im Web ist kostenlos. Stand: Dezember 2026."
+      "h": "20a08142575a",
+      "t": "Microsoft 365 Personal kostet $9.99 pro Monat oder $99.99 pro Jahr. **Excel im Web ist kostenlos.** Stand: Dezember 2026."
     },
     "orig:excel:guideLink": {
       "h": "66c77e2f27a5",
@@ -657,12 +657,12 @@
       "t": "Microsofts Vorlage „Project Planner“ in Microsoft Excel geöffnet"
     },
     "orig:excel:perf.summary": {
-      "h": "f17d1ffae2ff",
-      "t": "LibreOffice Calc lag beim Neuberechnen, Filtern und Sortieren vorn. Excel speicherte die Arbeitsmappe am schnellsten und aktualisierte eine PivotTable am schnellsten. Das Sortieren dauerte in Excel fast zehn Sekunden, in Calc und GridCraft für Mac jeweils weniger als drei."
+      "h": "bc072fa02fc1",
+      "t": "**GridCraft und LibreOffice Calc sortierten die Arbeitsmappe in weniger als drei Sekunden.** Excel brauchte fast zehn.\n\nCalc war auch schneller, als wir einen Satz änderten oder die Liste filterten. Beim Speichern der Arbeitsmappe und Aktualisieren einer PivotTable war Excel am schnellsten."
     },
     "orig:excel:perf.scope": {
-      "h": "b665c5e04e7b",
-      "t": "Bewertet wurden Neuberechnen, Filtern, Sortieren, Aktualisieren einer PivotTable und Speichern einer großen Arbeitsmappe in den Mac-Apps auf einem M4 Max. Wir haben Excel, LibreOffice Calc und GridCrafts Mac-App gemessen. Agent-Native installiert die Webversion von GridCraft."
+      "h": "4f06e3783db3",
+      "t": "Wir haben Excel, LibreOffice Calc und GridCraft auf demselben M4 Max gemessen."
     },
     "orig:excel:perf.method": {
       "h": "55ea758c12af",
@@ -705,8 +705,8 @@
       "t": "Sieht Ihre Excel-Arbeitsmappe genauso aus?"
     },
     "orig:excel:st:project-planner.body": {
-      "h": "4791c0793b02",
-      "t": "**Testen Sie zuerst Ihre aufwendig gestaltete Arbeitsmappe.** Wir haben Microsofts eigene Vorlage „Project Planner“ in LibreOffice Calc und GenOffice Sheets geöffnet. Calc behielt die farbigen Balken bei, die den Fortschritt der Aufgaben zeigen, füllte aber die gestreiften Balken aus, wie Sie in der Besprechung auf dieser Seite sehen können. GenOffice Sheets behielt die Zahlen bei und verlor alle Balken. Das Feld zur Auswahl eines Zeitraums wurde durchgehend schwarz.\n\n**Eine Datei, die auf dem Bildschirm falsch aussieht, kann im Hintergrund trotzdem in Ordnung sein.** Wir haben 20 Arbeitsmappen mit dem Kommandozeilen-Tool von GenOffice bearbeitet. Die meisten gespeicherten Kopien sahen in Excel richtig aus. Öffnen Sie eine Kopie in Excel, bevor Sie entscheiden, dass die Formatierung verloren ist."
+      "h": "698fd15d8c7e",
+      "t": "**Prüfen Sie die Arbeitsmappe, bei der die Formatierung am wichtigsten ist.** In Microsofts Project Planner behielt Calc die Fortschrittsbalken bei, füllte jedoch die gestreiften Balken aus.\n\nGenOffice Sheets behielt die Zahlen bei, verlor aber alle Balken, und der Zeitraum-Auswahlschalter wurde schwarz. Die meisten mit dem Befehlszeilentool gespeicherten Kopien sahen in Excel richtig aus. Öffnen Sie die Datei dort erneut, bevor Sie davon ausgehen, dass die Formatierung verloren ist."
     },
     "orig:excel:st:project-planner.img[0].alt": {
       "h": "bd913c8b50ae",
@@ -721,8 +721,8 @@
       "t": "Sind Ihre Diagramme weiterhin korrekt?"
     },
     "orig:excel:st:sales-dashboard.body": {
-      "h": "3cabdb29f36e",
-      "t": "**Einfache Diagramme wurden in GenOffice Sheets korrekt übernommen.** Vergleichen Sie das Verkaufs-Dashboard in den Besprechungen von Excel und GenOffice auf dieser Seite. Die Balken-, Linien- und Kreisdiagramme sowie die Schattierung hinter den Summen blieben erhalten. Sehen Sie sich jedoch die letzte Spalte an. Die kleinen Trendlinien sind flach, sodass Sie nicht erkennen können, wie sich die einzelnen Regionen im Lauf des Jahres verändert haben.\n\n**Bei weniger verbreiteten Diagrammen sollten Sie genauer hinsehen.** Ein Pareto-Diagramm blieb sowohl in LibreOffice Calc als auch in GenOffice Sheets leer. Ein Trichterdiagramm wurde in Calc schräg dargestellt. Laut GridCrafts Dokumentation lassen sich keine Fehlerbalken hinzufügen und Anfang und Ende einer Achse nicht festlegen."
+      "h": "1a0264b31cae",
+      "t": "**Das Dashboard behielt seine Balken-, Linien- und Kreisdiagramme in GenOffice Sheets.** Auch die Schattierung hinter den Summen blieb erhalten, aber die winzigen Trendlinien wurden flach und zeigten den Fortschritt der einzelnen Regionen nicht mehr.\n\n**Weniger gebräuchliche Diagramme sollten Sie genauer prüfen.** Ein Pareto-Diagramm blieb in Calc und GenOffice Sheets leer, und ein Trichterdiagramm wurde in Calc schräg dargestellt.\n\nLaut GridCraft können Sie keine Fehlerindikatoren hinzufügen und nicht festlegen, wo eine Achse beginnt und endet."
     },
     "orig:excel:st:sales-dashboard.credit[0]": {
       "h": "949b2bad4e06",
@@ -745,8 +745,8 @@
       "t": "Können Sie weiterhin eine PivotTable erstellen?"
     },
     "orig:excel:st:pivottable-totals.body": {
-      "h": "82d1dc0ebc35",
-      "t": "**Ja, und GridCrafts Mac-App kam bei den Summen bis auf den Dollar genau auf dasselbe Ergebnis wie Excel.** Wir summierten dieselbe Verkaufsliste in beiden Apps nach Region und Monat. Excel gruppierte die Datumsangaben automatisch nach Monaten. In GridCraft verschieben Sie das Datum in „Columns“ und wählen selbst „Group by Months“. Das Bild zeigt GridCrafts Webversion 0.20.0, die Agent-Native installiert.\n\n**Prüfen Sie die Kopie, wenn sie wieder in Excel verwendet werden soll.** Die PivotTable, die wir in GridCrafts Mac-App gespeichert haben, wurde dort mit den richtigen Zahlen, aber ohne Dollarzeichen geöffnet. Auch LibreOffice Calc hat PivotTables und aktualisierte eine davon in unserem Geschwindigkeitstest. In GenOffice Sheets haben wir sie nicht ausprobiert. Univer Sheets kann mit einem kostenlosen Mod eine einmalige Zusammenfassung erstellen."
+      "h": "7336d9f16cfa",
+      "t": "**GridCraft kam auf dem Mac bei den Umsätzen nach Region und Monat auf dieselben Ergebnisse wie Excel.** Das Bild zeigt den Web-Editor, den Get installiert.\n\nExcel gruppierte die Datumswerte automatisch. In GridCraft verschieben Sie das Datum in den Bereich Spalten und wählen Group by Months.\n\n**Öffnen Sie die Kopie erneut, bevor Sie sie teilen.** In unserer PivotTable auf dem Mac blieben die Zahlen in Excel erhalten, aber die Dollarzeichen gingen verloren.\n\nCalc aktualisierte in unserem Geschwindigkeitstest eine PivotTable; in GenOffice Sheets haben wir das nicht ausprobiert. Mit dem kostenlosen Quick pivot-Mod von Univer erstellen Sie eine einmalige Zusammenfassung."
     },
     "orig:excel:st:pivottable-totals.img[0].alt": {
       "h": "0503b3f38118",

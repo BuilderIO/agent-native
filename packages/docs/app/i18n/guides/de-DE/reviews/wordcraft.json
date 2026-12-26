@@ -240,18 +240,6 @@
       "h": "43c3ebaaa627",
       "t": "Ein 44-seitiger Haushalt der Vereinten Nationen wurde zum 53-seitigen PDF, als WordCrafts Mac-Befehlszeilentool es erstellte. Prüfen Sie Verweise auf Seitenzahlen."
     },
-    "rev:wordcraft:story:word-files.heading": {
-      "h": "a38c24ae6639",
-      "t": "Kann WordCraft Word-Dateien öffnen, ohne das Layout zu verändern?"
-    },
-    "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "bb279ba821c1",
-      "t": "**Öffnen Sie die gespeicherte Kopie in Word, bevor Sie sie versenden.** Bei unserem Test im Web-Editor sahen die meisten Dateien in Word wieder richtig aus. Nur bei einer Minderheit stimmte die Darstellung in beiden Apps."
-    },
-    "rev:wordcraft:story:word-files.b[1].t[0]": {
-      "h": "f35a2e762da1",
-      "t": "Achten Sie besonders auf Tabellenhinterlegungen und Seitenumbrüche. Als wir PDFs mit den Befehlszeilen-Tools erstellten, wuchs ein Haushaltsplan mit langen Tabellen in WordCraft von 44 auf 53 Seiten. In ONLYOFFICE blieb er bei 44 Seiten."
-    },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
       "t": "Kann WordCraft Kommentare und nachverfolgte Änderungen verwalten?"
@@ -275,6 +263,18 @@
     "rev:wordcraft:story:reviewing.credit[2]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:story:word-files.heading": {
+      "h": "4d8568c4146f",
+      "t": "Bleibt mein Word-Layout erhalten?"
+    },
+    "rev:wordcraft:story:word-files.b[0].t[0]": {
+      "h": "b374623ef0e2",
+      "t": "**Öffnen Sie die gespeicherte Kopie in Word, bevor Sie sie versenden.** Die meisten Dateien, die wir in der Webversion bearbeitet haben, sahen in Word wieder richtig aus. Allerdings war das nur bei einer Minderheit in beiden Apps der Fall."
+    },
+    "rev:wordcraft:story:word-files.b[1].t[0]": {
+      "h": "f35a2e762da1",
+      "t": "Achten Sie besonders auf Tabellenhinterlegungen und Seitenumbrüche. Als wir PDFs mit den Befehlszeilen-Tools erstellten, wuchs ein Haushaltsplan mit langen Tabellen in WordCraft von 44 auf 53 Seiten. In ONLYOFFICE blieb er bei 44 Seiten."
     },
     "rev:wordcraft:story:pictures-and-tables.heading": {
       "h": "a1e4868c95a7",
@@ -593,8 +593,8 @@
       "t": "Die Mac-App von WordCraft exportierte in unserem Test ein kurzes Dokument als PDF. In der Webversion bewirkte der PDF-Export nichts, das Speichern als .docx funktionierte jedoch."
     },
     "orig:word:plans": {
-      "h": "20e10c7368c2",
-      "t": "Microsoft 365 Personal umfasst die Desktopversion von Word und kostet in den USA für eine Person $9.99 pro Monat oder $99.99 pro Jahr. Word für das Web ist mit einem Microsoft-Konto kostenlos."
+      "h": "5a5d338cf0bc",
+      "t": "Microsoft 365 Personal enthält die Desktopversion von Word und kostet in den USA für eine Person $9.99 pro Monat oder $99.99 pro Jahr. **Word für das Web ist mit einem Microsoft-Konto kostenlos.**"
     },
     "orig:word:guideLink": {
       "h": "a150695a46d6",
@@ -657,8 +657,8 @@
       "t": "Sehen Ihre Word-Dateien genauso aus?"
     },
     "orig:word:st:word-file-layout.body": {
-      "h": "7b6054fa911a",
-      "t": "**Prüfen Sie, wo die Seitenumbrüche liegen.** PDFs, die in jedem Editor aus denselben Dokumenten erstellt wurden, verglichen wir mit den Word-Originalen. In WordCraft blieben Wörter am häufigsten nahe an ihrer ursprünglichen Position. In einem Dokument hier verschob LibreOffice Writer die erste Zeile auf die vorherige Seite. Bei einigen PDFs aus GenOffice Docs fehlte der Briefkopf. Prüfen Sie deshalb die erste Seite eines Briefs.\n\n**Eine bearbeitete Kopie kann anders aussehen, wenn sie wieder in Word geöffnet wird.** In einem Dokument, das in LibreOffice Writer bearbeitet und gespeichert wurde, begannen die Fußnoten bei 8 statt bei 1. In Dateien aus ONLYOFFICE verloren ausgeblendete Kommentare manchmal ihre Verknüpfung mit der Seite, und Wörter in Bildunterschriften liefen zusammen. Bewahren Sie das Original auf, wenn Sie Bearbeitungen hin und her schicken müssen."
+      "h": "48004e70d1fd",
+      "t": "**Prüfen Sie, wo die Seitenumbrüche liegen.** In den PDFs, die wir mit Word verglichen haben, behielt WordCraft die Wörter am häufigsten an ihren ursprünglichen Positionen.\n\nLibreOffice Writer verschob in einem Dokument die erste Zeile auf die vorherige Seite. In einigen PDFs aus GenOffice Docs fehlte der Briefkopf. Prüfen Sie daher auch die erste Seite.\n\n**Behalten Sie beim Austausch von Änderungen das Original.** In einem mit Writer gespeicherten Dokument begannen die Fußnoten bei 8 statt bei 1.\n\nIn einigen ONLYOFFICE-Dateien verloren ausgeblendete Kommentare ihre Verknüpfung mit der Seite, und in Bildunterschriften liefen Wörter zusammen."
     },
     "orig:word:st:word-file-layout.img[0].alt": {
       "h": "e36c846bb8da",

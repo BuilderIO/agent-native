@@ -182,6 +182,7 @@ export const gmail: GuideData = {
       quotes: [
         {
           text: "Also, Gmail actually blocks true spam, whereas nothing I tried on my shared-hosting server with SpamAssassin ever worked.",
+          emphasis: "Gmail actually blocks true spam",
           source: "Hacker News, April 2025",
           href: "https://news.ycombinator.com/item?id=43565325",
         },

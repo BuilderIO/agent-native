@@ -4,17 +4,57 @@
       "h": "8deb73df2e0b",
       "t": "Avis sur Graphviz Online : peut-il remplacer OmniGraffle ?"
     },
-    "rev:graphviz:desc": {
-      "h": "8feb466d2d22",
-      "t": "Graphviz Online est une page gratuite qui organise un réseau de connexions à partir d’une liste saisie. Pour les plans, les maquettes filaires et les étiquettes placées à la main, OmniGraffle se distingue."
-    },
     "rev:graphviz:edition": {
       "h": "f05fe2a68f97",
       "t": "Décembre 2026 · Graphviz Online dans un navigateur"
     },
+    "rev:graphviz:choice": {
+      "h": "cac7862e5312",
+      "t": "Une page gratuite et open source qui organise pour vous un réseau de connexions"
+    },
+    "rev:graphviz:reason": {
+      "h": "120d06823b4a",
+      "t": "Saisissez les connexions sous forme de liste : la mise en page se dessine automatiquement. Pour déplacer une étiquette ou tracer une ligne à la main, la liste saisie ne suffit plus."
+    },
+    "rev:graphviz:headline": {
+      "h": "9689874037a0",
+      "t": "Que donne Graphviz Online après OmniGraffle ?"
+    },
+    "rev:graphviz:body": {
+      "h": "752bc27d9e86",
+      "t": "**Dans Graphviz Online, vous décrivez les liens en DOT et l’éditeur organise le diagramme.** OmniGraffle vous offre plus de contrôle si chaque boîte doit se trouver à un endroit précis."
+    },
+    "rev:graphviz:result": {
+      "h": "f166f3b10298",
+      "t": "Ajoutez une ville à un réseau Graphviz Online en saisissant une ligne : l’outil lui trouve une place."
+    },
+    "rev:graphviz:snag": {
+      "h": "562f4e358c52",
+      "t": "Graphviz Online ne permet pas de déplacer une forme ou une étiquette. Essayez une autre mise en page si une ligne traverse un titre."
+    },
+    "rev:graphviz:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:graphviz:tradeoff": {
+      "h": "dc42700cf9e9",
+      "t": "**La mise en page automatique est plus utile pour un réseau d’itinéraires que pour un plan.** Graphviz Online peut regrouper les villes liées. La documentation d’OmniGraffle présente aussi des règles, des calques et plusieurs canevas dans un même fichier, utiles lorsque la position exacte d’un mur ou d’une porte compte."
+    },
+    "rev:graphviz:takeaway": {
+      "h": "2adce331885b",
+      "t": "**Utilisez Graphviz Online si vous avez déjà une liste de connexions** dans un tableur ou un script. Gardez le texte DOT avec l’image pour pouvoir le mettre à jour. **Gardez OmniGraffle pour les plans, les maquettes filaires et les diagrammes où chaque ligne doit être placée à un endroit précis.**"
+    },
+    "rev:graphviz:feedback": {
+      "h": "f2a55cc69d63",
+      "t": "Nous avons utilisé Graphviz Online dans un navigateur. L’essai d’OmniGraffle nécessitait un compte. Notre comparaison de ses outils d’édition s’appuie donc sur la documentation de l’éditeur et les avis des utilisateurs."
+    },
+    "rev:graphviz:desc": {
+      "h": "8feb466d2d22",
+      "t": "Graphviz Online est une page gratuite qui organise un réseau de connexions à partir d’une liste saisie. Pour les plans, les maquettes filaires et les étiquettes placées à la main, OmniGraffle se distingue."
+    },
     "rev:graphviz:v.intro": {
-      "h": "8aca8668aa96",
-      "t": "Saisissez les itinéraires entre les aéroports dans Graphviz Online : la même liste peut donner un cercle de villes ou un réseau de vols. **Vous n’avez jamais à aligner les villes.** Le compromis apparaît quand une ligne passe sur une étiquette et que vous ne pouvez pas la déplacer."
+      "h": "10ddc40a6570",
+      "t": "**Choisissez Graphviz Online si vous avez une liste de liens et souhaitez que l’application les organise pour vous.** Si une ligne passe sur un libellé, vous ne pouvez pas la déplacer."
     },
     "rev:graphviz:v.good[0]": {
       "h": "4edb9a14ccd3",
@@ -47,14 +87,6 @@
     "rev:graphviz:v.bad[3]": {
       "h": "7363071f9e9d",
       "t": "**Essayez d’abord une partie d’un grand plan.** En 2022, une personne a signalé qu’un grand diagramme ne s’affichait pas dans l’éditeur web."
-    },
-    "rev:graphviz:choice": {
-      "h": "cac7862e5312",
-      "t": "Une page gratuite et open source qui organise pour vous un réseau de connexions"
-    },
-    "rev:graphviz:reason": {
-      "h": "120d06823b4a",
-      "t": "Saisissez les connexions sous forme de liste : la mise en page se dessine automatiquement. Pour déplacer une étiquette ou tracer une ligne à la main, la liste saisie ne suffit plus."
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -108,53 +140,25 @@
       "h": "38b2f8e14a4d",
       "t": "Itinéraires aériens représentés par un cercle de villes dans Graphviz Online."
     },
-    "rev:graphviz:headline": {
-      "h": "9689874037a0",
-      "t": "Que donne Graphviz Online après OmniGraffle ?"
-    },
-    "rev:graphviz:body": {
-      "h": "01dc790fa1b6",
-      "t": "**Graphviz convient aux diagrammes où les connexions comptent plus que la position exacte de chaque boîte.** Décrivez les liens en DOT et l’éditeur organise la mise en page. OmniGraffle vous donne un contrôle plus direct sur le placement."
-    },
-    "rev:graphviz:result": {
-      "h": "f166f3b10298",
-      "t": "Ajoutez une ville à un réseau Graphviz Online en saisissant une ligne : l’outil lui trouve une place."
-    },
-    "rev:graphviz:snag": {
-      "h": "562f4e358c52",
-      "t": "Graphviz Online ne permet pas de déplacer une forme ou une étiquette. Essayez une autre mise en page si une ligne traverse un titre."
-    },
-    "rev:graphviz:comparison": {
-      "h": "5697d03daef4",
-      "t": "Fonctionnalités"
-    },
-    "rev:graphviz:tradeoff": {
-      "h": "dc42700cf9e9",
-      "t": "**La mise en page automatique est plus utile pour un réseau d’itinéraires que pour un plan.** Graphviz Online peut regrouper les villes liées. La documentation d’OmniGraffle présente aussi des règles, des calques et plusieurs canevas dans un même fichier, utiles lorsque la position exacte d’un mur ou d’une porte compte."
-    },
-    "rev:graphviz:takeaway": {
-      "h": "2adce331885b",
-      "t": "**Utilisez Graphviz Online si vous avez déjà une liste de connexions** dans un tableur ou un script. Gardez le texte DOT avec l’image pour pouvoir le mettre à jour. **Gardez OmniGraffle pour les plans, les maquettes filaires et les diagrammes où chaque ligne doit être placée à un endroit précis.**"
-    },
-    "rev:graphviz:feedback": {
-      "h": "509a4895096e",
-      "t": "Nous avons utilisé Graphviz Online dans un navigateur. L’essai d’OmniGraffle nécessitait un compte ; notre comparaison de ses outils d’édition s’appuie donc sur la documentation du fabricant et les avis des utilisateurs. Les avis des utilisateurs de Graphviz Online ne sont pas encore notés. Les sources des avis sur OmniGraffle figurent avec ses rapports."
-    },
     "rev:graphviz:method[0][0]": {
-      "h": "846af92c55e6",
-      "t": "OmniGraffle est la référence pour son propre format ; nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "9817af7c031d",
+      "t": "Les avis des utilisateurs sur Graphviz Online ne sont pas encore évalués. Les sources d’avis des utilisateurs sur OmniGraffle sont indiquées avec ses rapports."
     },
     "rev:graphviz:method[1][0]": {
-      "h": "eeae5d60b356",
-      "t": "Nous avons exécuté l’éditeur web de Graphviz Online (ecaf161a) localement dans Chrome 159 sur un Mac loué. Son code envoie le texte saisi à l’analyseur DOT. Nous avons saisi le texte intégral de deux fichiers .graffle publics. Les deux ont renvoyé une erreur de syntaxe à la première ligne. Un diagramme DOT a fonctionné avant et après chaque essai."
+      "h": "846af92c55e6",
+      "t": "OmniGraffle est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
     },
     "rev:graphviz:method[2][0]": {
-      "h": "f96c156225b2",
-      "t": "Images : Graphviz Online peut dessiner un organigramme, même si les lignes font de longs détours."
+      "h": "1d1afd6c1a81",
+      "t": "Nous avons exécuté l’éditeur Web de Graphviz Online (ecaf161a) localement dans Chrome 159 sur un Mac. Son code envoie le texte saisi à l’analyseur DOT. Nous avons saisi le texte complet de deux fichiers .graffle publics. Pour les deux, une erreur de syntaxe s’est affichée à la première ligne. Un diagramme DOT a fonctionné avant et après chaque essai."
+    },
+    "rev:graphviz:method[3][0]": {
+      "h": "338752ee6ef5",
+      "t": "Nous avons comparé huit dispositions avec les mêmes 18 lieux et 51 itinéraires. Patchwork a affiché les 18 lieux, mais aucun itinéraire. Les sept autres ont affiché tous les itinéraires."
     },
     "rev:graphviz:compat.heading": {
-      "h": "e872888c77e1",
-      "t": "Puis-je déplacer un diagramme entre Graphviz Online et OmniGraffle ?"
+      "h": "bd90bcb10f29",
+      "t": "Puis-je transférer un diagramme dans OmniGraffle ?"
     },
     "rev:graphviz:compat.body": {
       "h": "45eed1dbe4cf",
@@ -209,8 +213,8 @@
       "t": "Peut-on rendre un réseau dense plus lisible ?"
     },
     "rev:graphviz:story:arrange.b[0].t[0]": {
-      "h": "6d79bbb5c0ae",
-      "t": "**Vous pouvez modifier les éléments mis en évidence sans reconstruire le diagramme.** Une mise en page circulaire place chaque point sur le pourtour. Une mise en réseau rapproche les points liés pour faire ressortir les groupes."
+      "h": "bc3a6089dfb5",
+      "t": "**Vous pouvez modifier les éléments mis en avant sans recréer le diagramme.** Un cercle place chaque ville sur le pourtour, tandis qu’une disposition en réseau regroupe les villes reliées entre elles."
     },
     "rev:graphviz:story:arrange.b[1].img[0].alt": {
       "h": "f0205664809a",
@@ -225,12 +229,12 @@
       "t": "Les mêmes villes dans Graphviz Online, espacées de sorte qu’aucun cercle ne touche un autre"
     },
     "rev:graphviz:story:arrange.b[2].t[0]": {
-      "h": "972eb9a6cfa6",
-      "t": "**Fonctionne bien :** vous n’avez rien à aligner vous-même."
+      "h": "a943b481d385",
+      "t": "Essayez plusieurs dispositions avant de continuer. Vous pouvez passer de l’une à l’autre sans modifier la liste."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "0a61b1fe8581",
-      "t": "**Choisissez une autre mise en page si vous devez voir les connexions.** Patchwork affichait les 18 lieux, mais aucun des 51 itinéraires. Les sept autres mises en page affichaient tous les itinéraires."
+      "h": "08d1a4661784",
+      "t": "**Évitez Patchwork si vous devez voir les liens.** Il a affiché les villes, mais aucun itinéraire."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -269,12 +273,12 @@
       "t": "Si une ligne traverse un titre, vous pouvez modifier la mise en page ou le texte DOT. Dans OmniGraffle, vous pouvez ajuster directement la ligne."
     },
     "rev:graphviz:story:exact.heading": {
-      "h": "9e57e4636428",
-      "t": "Puis-je placer les éléments exactement où je veux dans Graphviz Online ?"
+      "h": "8aba73b3bd38",
+      "t": "Quand OmniGraffle est-il plus adapté aux dispositions précises ?"
     },
     "rev:graphviz:story:exact.b[0].t[0]": {
-      "h": "0e7cfc5df485",
-      "t": "**Vous ne pouvez pas faire glisser les formes pour les placer.** La documentation de Graphviz explique comment fixer une forme en saisissant ses coordonnées dans certaines mises en page. Les images d’OmniGraffle montrent des règles, des repères, des unités et une échelle à côté de sa mise en page automatique."
+      "h": "5994d54ef318",
+      "t": "**Choisissez OmniGraffle si vous avez besoin de règles, de repères et d’une échelle de dessin.** Graphviz Online ne vous permet pas de déplacer les formes à la souris, mais la documentation de Graphviz explique comment les fixer à l’aide de coordonnées dans certaines dispositions."
     },
     "rev:graphviz:story:exact.b[1].img[0].alt": {
       "h": "2486a80c1d9f",
@@ -293,24 +297,32 @@
       "t": "."
     },
     "rev:graphviz:story:share.heading": {
-      "h": "587bde49c2b7",
-      "t": "Puis-je enregistrer ou partager un diagramme Graphviz Online ?"
+      "h": "b30600885140",
+      "t": "Puis-je afficher la carte des itinéraires sans le code ?"
     },
     "rev:graphviz:story:share.b[0].t[0]": {
-      "h": "3098bad57bca",
-      "t": "**Copiez l’adresse de la page pour donner à quelqu’un une copie modifiable.** Elle contient le texte DOT et votre choix de mise en page. Le code derrière Share envoie le diagramme à deux services externes pour raccourcir le lien. Pour un travail sensible, gardez le texte dans un fichier et partagez-le uniquement avec les personnes concernées."
+      "h": "a3cb25fbba15",
+      "t": "**Vous pouvez masquer le texte DOT et afficher la carte en plein écran.** La disposition circulaire permet de suivre facilement les itinéraires depuis une ville située sur le pourtour."
     },
     "rev:graphviz:story:share.b[1].img[0].alt": {
       "h": "b9ee7d6b174f",
       "t": "Graphviz Online avec le texte masqué, montrant un cercle de villes et leurs itinéraires aériens qui remplissent la fenêtre"
     },
     "rev:graphviz:story:share.b[2].t[0]": {
-      "h": "9a91e33d9aa7",
-      "t": "**Pratique :** le téléchargement vous donne un SVG qui reste net à toutes les tailles, ou un PNG, plus petit sur un écran classique. Dans l’édition Agent-Native pour Mac, le téléchargement d’une image ne fonctionne pas encore. Utilisez donc le site pour cela."
+      "h": "dc1678180944",
+      "t": "Le site Web peut exporter un SVG redimensionnable ou un PNG, qui s’affiche plus petit sur un écran standard. Dans l’édition Mac d’Agent-Native, le téléchargement d’une image ne fonctionne pas encore. Utilisez donc le site Web pour cela."
     },
     "rev:graphviz:story:share.b[3].t[0]": {
-      "h": "19f4a069faa9",
-      "t": "**Limite :** la page d’accueil s’ouvre sur un exemple. Ajoutez votre diagramme aux favoris ou enregistrez le texte DOT pour le retrouver. **Corrigez toute erreur avant de recharger la page.** Dans une copie que nous avons utilisée hors ligne dans Chrome 159, le rechargement a effacé les modifications faites pendant l’affichage d’une erreur, sans avertissement. Nous n’avons pas testé ce comportement dans d’autres navigateurs ni dans l’édition Agent-Native pour Mac."
+      "h": "2df1f60240d1",
+      "t": "Pour obtenir une copie modifiable, envoyez l’adresse de la page, qui contient le texte DOT et la disposition. La fonction Share utilise deux services externes pour raccourcir le lien. Pour les travaux sensibles, envoyez donc le fichier en privé."
+    },
+    "rev:graphviz:story:share.b[4].t[0]": {
+      "h": "a48c989adbee",
+      "t": "Ajoutez votre diagramme aux favoris ou enregistrez le texte DOT, car la page d’accueil s’ouvre sur un exemple. **Corrigez toute erreur avant de recharger la page.**"
+    },
+    "rev:graphviz:story:share.b[5].t[0]": {
+      "h": "28e701373e0b",
+      "t": "Dans une copie exécutée hors ligne dans Chrome 159, le rechargement a effacé les modifications apportées pendant qu’une erreur était affichée, sans avertissement. Nous n’avons pas testé ce comportement dans d’autres navigateurs ni dans l’édition Mac d’Agent-Native."
     },
     "rev:graphviz:story:share.credit[0]": {
       "h": "949b2bad4e06",

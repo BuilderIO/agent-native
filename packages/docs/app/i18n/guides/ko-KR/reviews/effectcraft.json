@@ -53,8 +53,8 @@
       "t": "EffectCraft에서는 레이어, 키프레임, 그래프 편집기를 무료로 사용할 수 있습니다. 타이틀과 투명 배경 내보내기를 어떻게 처리하는지 확인해 보세요."
     },
     "rev:effectcraft:v.intro": {
-      "h": "73a08fdcdb9e",
-      "t": "EffectCraft는 애니메이션 제목과 모션 그래픽을 만드는 무료 앱으로, 화면 구성이 After Effects와 많이 닮았어요. 개인 영상에는 EffectCraft를 사용해도 좋지만, 고객 작업에는 After Effects를 계속 사용하세요. EffectCraft는 아직 알파 버전이고 프로젝트를 안전하게 다시 가져올 수 없어요."
+      "h": "95617b53eadc",
+      "t": "EffectCraft는 **애니메이션 타이틀과 모션 그래픽**을 만들 수 있는 무료 앱으로, After Effects와 비슷한 구성입니다. 개인 영상에 사용해 보세요. 다만 EffectCraft는 아직 알파 버전이고 프로젝트를 안전하게 되돌려 열 수 없으므로 클라이언트 작업에는 After Effects를 사용하세요."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "5692c3223b81",
@@ -284,38 +284,6 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:effectcraft:story:title-over-video.heading": {
-      "h": "138f393e6ce2",
-      "t": "내 영상 위에 타이틀을 올릴 수 있나요?"
-    },
-    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**네.** 타임라인에서 제목을 클립 위에 놓으면 영상 위에 표시돼요."
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "EffectCraft에서 노을 지는 항구 그림 위에 흰색 타이틀이 표시된 모습. 타임라인에서는 harbor.mp4 위에 타이틀 레이어가 있습니다"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "46322817538f",
-      "t": "다른 영상 편집기에서 제목을 추가하고 싶으신가요? 배경을 투명하게 유지하는 ProRes 4444로 저장하세요."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "56f1af5dc663",
-      "t": "EffectCraft 명령줄 도구로는 작동했어요. Get에서 설치하는 버전에서는 확인하지 않았어요."
-    },
-    "rev:effectcraft:story:title-over-video.credit[0]": {
-      "h": "c707ee4ecc24",
-      "t": "출처: "
-    },
-    "rev:effectcraft:story:title-over-video.credit[1]": {
-      "h": "09f982d71046",
-      "t": "EffectCraft 지원 기능"
-    },
-    "rev:effectcraft:story:title-over-video.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
     "rev:effectcraft:story:three-d.heading": {
       "h": "c6e60245bb69",
       "t": "EffectCraft에서 3D 장면을 만들 수 있나요?"
@@ -347,6 +315,38 @@
     "rev:effectcraft:story:three-d.clip.alt": {
       "h": "66b20a9d0c49",
       "t": "타임라인에 카메라, 조명, 카드가 표시된 EffectCraft의 3D Showcase 샘플입니다. Classic 3D라고 적힌 제목은 X축을 기준으로 15도 기울었다가 돌아옵니다."
+    },
+    "rev:effectcraft:story:title-over-video.heading": {
+      "h": "138f393e6ce2",
+      "t": "내 영상 위에 타이틀을 올릴 수 있나요?"
+    },
+    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
+      "h": "dc61d210b76f",
+      "t": "**네.** 타임라인에서 제목을 클립 위에 놓으면 영상 위에 표시돼요."
+    },
+    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
+      "h": "9c31b50df739",
+      "t": "EffectCraft에서 노을 지는 항구 그림 위에 흰색 타이틀이 표시된 모습. 타임라인에서는 harbor.mp4 위에 타이틀 레이어가 있습니다"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "46322817538f",
+      "t": "다른 영상 편집기에서 제목을 추가하고 싶으신가요? 배경을 투명하게 유지하는 ProRes 4444로 저장하세요."
+    },
+    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
+      "h": "56f1af5dc663",
+      "t": "EffectCraft 명령줄 도구로는 작동했어요. Get에서 설치하는 버전에서는 확인하지 않았어요."
+    },
+    "rev:effectcraft:story:title-over-video.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "출처: "
+    },
+    "rev:effectcraft:story:title-over-video.credit[1]": {
+      "h": "09f982d71046",
+      "t": "EffectCraft 지원 기능"
+    },
+    "rev:effectcraft:story:title-over-video.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "rev:effectcraft:qa[0][0]": {
       "h": "fa94a144e1ea",
@@ -468,22 +468,6 @@
       "h": "8e04af012eb0",
       "t": "아래에 Graph Editor가 열린 After Effects의 일조 시간 차트"
     },
-    "hl:effectcraft[0].text": {
-      "h": "c4a16d672246",
-      "t": "최신 버전의 After Effects를 실행할 수 없는 구형 macOS를 사용하는 저희에게 EffectCraft는 작업 방식을 크게 바꿔 주었습니다."
-    },
-    "hl:effectcraft[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
-    },
-    "hl:effectcraft[1].text": {
-      "h": "f97aabf4c088",
-      "t": "GPU로 렌더링하면 렌더링한 프레임마다 VRAM 사용량이 늘어나고 해제되지 않습니다."
-    },
-    "hl:effectcraft[1].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
-    },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
       "h": "6fd4aec0e81c",
       "t": "Adobe의 공개 기능 목록에는 After Effects 업데이트 날짜가 2026년 1월, 4월, 6월, 9월로 나와 있지만, 마지막 수정일이 9월이라 연간 전체 업데이트를 셀 수 없습니다."
@@ -493,16 +477,16 @@
       "t": "공개 기록 없음"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects와 EffectCraft는 209개 레이어로 된 같은 프로젝트를 렌더링했을 때 확인한 8개 프레임 모두 결과가 달랐습니다. 따라서 속도를 비교하는 것은 공정하지 않습니다."
+      "h": "2653c63cc1bc",
+      "t": "확인한 8개 프레임 모두에서 After Effects와 EffectCraft는 69개 레이어로 만든 테스트 프로젝트를 똑같이 그렸습니다. 아직 시간을 측정하지 않아 속도 등급은 없습니다."
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "t": "비교하지 않음"
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects와 EffectCraft는 209개 레이어로 된 같은 프로젝트를 렌더링했을 때 확인한 8개 프레임 모두 결과가 달랐습니다. 따라서 속도를 비교하는 것은 공정하지 않습니다."
+      "h": "2653c63cc1bc",
+      "t": "확인한 8개 프레임 모두에서 After Effects와 EffectCraft는 69개 레이어로 만든 테스트 프로젝트를 똑같이 그렸습니다. 아직 시간을 측정하지 않아 속도 등급은 없습니다."
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",

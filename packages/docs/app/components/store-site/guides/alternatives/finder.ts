@@ -41,18 +41,21 @@ export const finderAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "On the other hand Finder does have Miller columns, which to me is the best way to manage and explore files.",
+          emphasis: "Finder does have Miller columns",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=46040004",
         },
         {
           kind: "good",
           text: "Whenever I have to sort through a lot of files on Linux or Windows, I get a better experience by exporting a SMB share and sorting on a Mac.",
+          emphasis: "get a better experience by exporting a SMB share",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=49602708",
         },
         {
           kind: "bad",
           text: "Until the day when I can right-click on a folder and create a folder inside that folder, I'll consider the Finder inferior to the Windows 98 explorer.",
+          emphasis: "the Finder inferior to the Windows 98 explorer",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45260959",
         },
@@ -131,12 +134,15 @@ export const finderAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "I opened one of my photo folders, and the thumbnails appeared almost instantly as I scrolled through the large collection.",
+            emphasis: "thumbnails appeared almost instantly as I scrolled",
             source: "How-To Geek, 2026, on Windows",
             url: "https://www.howtogeek.com/windows-file-explorer-boring-switching-to-free-open-source-file-manager/",
           },
           {
             kind: "bad",
             text: "Initiating a drag operation on files or folders intermittently fails.",
+            emphasis:
+              "Initiating a drag operation on files or folders intermittently fails",
             source: "GitHub, 2026, on Windows 11",
             url: "https://github.com/gelenmedya/rustyfiles/issues/1067",
           },
