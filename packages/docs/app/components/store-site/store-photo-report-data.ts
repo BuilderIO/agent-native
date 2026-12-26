@@ -62,7 +62,7 @@ export type Report = {
 };
 const featureIntros: Partial<Record<string, string>> = {
   photoshop:
-    "All three editors let you **blend layers, paint masks and adjust contrast**. The bigger differences show up on the next revision. PhotoCraft can send editable text back to Photoshop, while Compositor turns it into pixels and leaves adjustment layers out of the PSD. If you process a shoot with **Photoshop actions and plug-ins**, check those first. PhotoCraft can run some actions, but it can’t load your Photoshop plug-ins. GIMP isn’t in this table because we haven’t compared it feature by feature yet.",
+    "All four editors let you **blend layers, paint masks and adjust contrast**. The bigger differences show up on the next revision. PhotoCraft can send editable text back to Photoshop, while Compositor turns it into pixels and leaves adjustment layers out of the PSD. If you process a shoot with **Photoshop actions and plug-ins**, check those first. PhotoCraft can run some actions, but it can’t load your Photoshop plug-ins. GIMP kept our masks and filters editable in its own project format, but its PSD export turned text into pixels.",
   figma:
     "All three editors let you **reuse components**. For a clickable prototype you can send offline, choose FigCraft. For **live editing and a hosted team library**, choose Figma. The FigCraft and OpenPencil columns cover the Agent-Native versions.",
   miro: "For **live workshops**, Miro has the widest range of tools. Excalidraw is a good fit for **sketching together**, while Mermaid keeps **diagrams editable as text**.",
@@ -293,23 +293,28 @@ export function featureReport(
       pair.app,
       pair.original,
       slug === "figma" ? "OpenPencil" : "Compositor",
+      ...(slug === "photoshop" ? ["GIMP"] : []),
     ],
     rows: pair.rows.map(([id, name, left, right, note, a, b, mod]) => {
       const related = relatedFeatures[slug]?.[id];
       if (!related) throw new Error(`Missing related feature: ${slug}/${id}`);
       const [support, extra, source] = related;
+      const gimp =
+        slug === "photoshop" ? relatedFeatures.gimp?.[id] : undefined;
+      if (slug === "photoshop" && !gimp)
+        throw new Error("Missing GIMP feature: " + id);
       return {
         id,
         name,
-        values: [left, right, support],
+        values: [left, right, support, ...(gimp ? [gimp[0]] : [])],
         note:
           editor === "photocraft"
             ? note
             : editor === "compositor"
               ? extra
-              : note + " " + extra,
-        sources:
-          id === "open-psd"
+              : [note, extra, gimp?.[1]].filter(Boolean).join(" "),
+        sources: [
+          ...(id === "open-psd"
             ? [macPsdResults, macPsdResults + "#how-we-ran-it", macPsdResults]
             : id === "fig"
               ? ["fig-files", "storefront/figma", "fig-files"].map((dir) =>
@@ -324,7 +329,9 @@ export function featureReport(
                     : a,
                   b,
                   source,
-                ],
+                ]),
+          ...(gimp ? [gimp[2]] : []),
+        ],
         ...(mod ? { mod } : {}),
         tested:
           id === "open-psd" || id === "fig"

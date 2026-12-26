@@ -409,6 +409,10 @@
       "GitHub": 1
     }
   },
+  "Agent-Native Design": {
+    "finalCheck": true,
+    "sources": []
+  },
   "Agent-Native Mail": {
     "finalCheck": true,
     "sources": []
@@ -4711,7 +4715,18 @@
   },
   "SVG-Edit": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hatena Blog",
+        "counts": [1, 0, 0],
+        "href": "https://7shi.hateblo.jp/entry/2023/09/02/162754"
+      },
+      {
+        "label": "Tencent Cloud Developer Community",
+        "counts": [0, 1, 0],
+        "href": "https://developer.cloud.tencent.com/article/2349473?from=15425&frompage=seopage"
+      }
+    ],
     "bugReports": {
       "GitHub": 57
     }
