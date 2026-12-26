@@ -242,12 +242,14 @@ export const lucidchart: GuideData = {
         id: "visio",
         name: "Open and save Visio files",
         values: ["partial", "missing", "missing", "missing", "partial"],
-        note: "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan.",
+        note: "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan. For draw.io, choose VSDX. All 10 VSDX files opened in our test, and all 10 older VDX files were rejected.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
           "https://plus.excalidraw.com/pricing",
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://www.drawdb.app/pricing",
+          "https://help.lucid.co/hc/en-us/articles/16324571257492-Export-or-print-a-Lucid-document",
+          "https://github.com/jgraph/drawio/blob/v33.0.9/src/main/webapp/js/diagramly/EditorUi.js#L21275-L21305",
           "https://github.com/jgraph/drawio/blob/v33.0.9/src/main/webapp/js/diagramly/EditorUi.js#L52459-L52462",
         ],
       },
@@ -333,7 +335,7 @@ export const lucidchart: GuideData = {
     ],
   },
   gridIntro:
-    "We checked draw.io’s features in its public code and documentation. We also tried opening 10 Lucidchart VDX exports in the web editor. Its Visio export is limited to the Atlassian edition.",
+    "We checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files and 10 older VDX files in the web editor. Only the VSDX test counts toward the grade. Its Visio export is limited to the Atlassian edition.",
   feedback: [
     {
       name: "Lucidchart",
@@ -411,7 +413,7 @@ export const lucidchart: GuideData = {
     ],
     [
       "Which free app is closest to Lucidchart?",
-      "**draw.io**, because it’s built around formal shapes and templates, and it’s free too. Our hands-on test covered only opening VDX files. Excalidraw is the pick when you want to sketch a flow together live, and its look is much more casual.",
+      "**draw.io**, because it’s built around formal shapes and templates, and it’s free too. Our hands-on test covered opening VSDX and VDX files. Excalidraw is the pick when you want to sketch a flow together live, and its look is much more casual.",
       "draw.io",
       "https://www.drawio.com/",
     ],
