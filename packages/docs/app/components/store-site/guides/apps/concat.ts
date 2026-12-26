@@ -221,7 +221,7 @@ export const concat: AppGuide = {
           app: "CapCut project",
           cells: [
             { status: "partial", text: "One-way import" },
-            "On a Mac, Concat opened a CapCut 10.0.0 project with three clips in order. On Linux, a separate script-made CapCut-format project kept its five shots, two sound clips and six text blocks, and an edited title survived reopening.",
+            "On a Mac, Concat opened a CapCut 10.0.0 project with three clips in order. On Linux, an edited title survived reopening in a separate script-made CapCut-format project. Its five shots, two sound clips and six text blocks came in too.",
           ],
         },
         {
