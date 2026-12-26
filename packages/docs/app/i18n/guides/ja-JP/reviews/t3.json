@@ -1,0 +1,492 @@
+{
+  "units": {
+    "rev:t3:title": {
+      "h": "4f80f0266eed",
+      "t": "T3 Code レビュー 2027：Conductor の代わりになる？"
+    },
+    "rev:t3:desc": {
+      "h": "17ab78345e18",
+      "t": "T3 Code は、Mac、Windows、Linux で使えるコーディングエージェント向けの無料オープンソースの受信トレイです。iPhone と Android 向けのアプリもあります。ホスト版はないため、パソコンを止めるとエージェントも停止します。"
+    },
+    "rev:t3:edition": {
+      "h": "0302aa551754",
+      "t": "2026年12月確認 · T3 Code 0.1.17 (Beta) · Mac、Windows、Linux"
+    },
+    "rev:t3:intro": {
+      "h": "df7bf7a2fc70",
+      "t": "T3 Code は、確認が必要なコーディングエージェントをひとつの受信トレイの上部に表示します。スマートフォンから確認するときも便利です。"
+    },
+    "rev:t3:v.intro": {
+      "h": "9432a1fe34da",
+      "t": "**複数のコーディング作業を並行していて、どれに返事が必要か把握したい方に T3 Code はおすすめです。** やり取りが続いているスレッドは一覧からいったん外れ、エージェントが完了するか質問があると戻ってきます。Conductor から移行する場合は、各エージェントがどのファイルを編集するか確認してください。 \n\n別のコピーを選ばない限り、T3 Code は今あるプロジェクトで作業を始めます。"
+    },
+    "rev:t3:v.good[0]": {
+      "h": "669900c62486",
+      "t": "**作業の途中でエージェントを切り替えられます。** T3 Code のドキュメントによると、Claude Code で始めた会話を Codex に引き継げます。長いやり取りは短縮され、添付ファイルは引き継がれないため、次のエージェントに必要なファイルは送り直してください。"
+    },
+    "rev:t3:v.good[1]": {
+      "h": "8523dd5fa03c",
+      "t": "**スマートフォンからエージェントに返事ができます。** Mac、Windows、Linux 向けのバージョンと、iPhone、Android 向けのアプリがあります。スマートフォンからタスクを始めたり、変更を確認したり、エージェントの次の手順を承認したりできます。 \n\nConductor は Mac が必要で、スマートフォンアプリは iPhone のみです。"
+    },
+    "rev:t3:v.good[2]": {
+      "h": "5382a51c7520",
+      "t": "**デスクトップアプリは無料のオープンソースです。** エージェントのサブスクリプションは別料金です。T3 Connect では、最大3台のコンピューターに無料で接続できます。 \n\nさらに利用するには、T3 Chat に加入するか、自分で接続を設定してください。"
+    },
+    "rev:t3:v.bad[0]": {
+      "h": "8a7aa078e3ae",
+      "t": "**パソコンを止めると、エージェントも停止します。** T3 Code にホスト版はないため、夜間も作業を続けるにはパソコンの電源を入れたままにする必要があります。Conductor Cloud ならノートパソコンを閉じた後も作業を続けられますが、有料プランが必要です。"
+    },
+    "rev:t3:v.bad[1]": {
+      "h": "62b7d9d91af6",
+      "t": "**まだベータ版です。** あるユーザーは、短期間試した後「バグが多すぎる」と感じて利用をやめました。Conductor から移行した別のユーザーは、「定義に移動するためだけ」に別のエディターも開いています。"
+    },
+    "rev:t3:v.bad[2]": {
+      "h": "8608f8e63cf2",
+      "t": "**初期設定では、2つのエージェントが同じファイルを編集することがあります。** 作業ごとにプロジェクトのコピーを分けるには、New worktree を選びます。変更前にエージェントの確認を求めるには、Supervised を選びます。"
+    },
+    "rev:t3:choice": {
+      "h": "377b48ec9199",
+      "t": "Mac、Windows、Linux 向けの無料オープンソースな Conductor 代替アプリ"
+    },
+    "rev:t3:reason": {
+      "h": "2a7e1fa2f515",
+      "t": "T3 Code では、作業の途中でエージェントを切り替えたり、スマートフォンから続きを進めたりできます。**Mac、Windows、Linux で動作し、iPhone と Android 向けのアプリもあります。**"
+    },
+    "rev:t3:win.alt": {
+      "h": "621d21b9375e",
+      "t": "左側に会話一覧があり、Claude、Codex、Muse、Gemini がひとつの依頼に取り組んでいる T3 Code"
+    },
+    "rev:t3:headline": {
+      "h": "7b1b8e52b301",
+      "t": "T3 Code と Conductor の違いは？"
+    },
+    "rev:t3:body": {
+      "h": "509b4d024dbe",
+      "t": "**T3 Code では会話が中心です。** 必要に応じて、変更したファイル、ターミナル、ブラウザーを開けます。Conductor では、各タスクに専用の作業スペースがあり、変更内容やプルリクエストがチャットの横に表示されます。"
+    },
+    "rev:t3:result": {
+      "h": "fc2186b1f6ae",
+      "t": "複数のエージェントをよく同時に動かすなら、T3 Code の一覧でそれぞれの状態を確認できます。対応が必要なものが一番上に表示されます。"
+    },
+    "rev:t3:snag": {
+      "h": "d9b40e783581",
+      "t": "コミットやプルリクエストのボタンが見つかりませんか？ Settings で Appearance を開き、Thread details に進んで Git actions をオンにしてください。"
+    },
+    "rev:t3:comparison": {
+      "h": "534db43a5b9c",
+      "t": "機能：T3 Code は Conductor の代わりになる？"
+    },
+    "rev:t3:tradeoff": {
+      "h": "62567624e480",
+      "t": "どちらのアプリでも、複数のエージェントを同時に動かし、編集内容を確認して、プルリクエストをマージできます。**使えなくなるのは Conductor Cloud です。** 作業中にノートパソコンを閉じるには、電源を入れたままにできる別のコンピューターかサーバーで T3 Code を動かす必要があります。"
+    },
+    "rev:t3:takeaway": {
+      "h": "693c2e947538",
+      "t": "**Windows や Linux で作業する方**、Android スマートフォンを使う方、変更できるオープンソースアプリを使いたい方には T3 Code がおすすめです。**マシンの管理をせずにエージェントをクラウドで動かしたい方**や、マージまでの手順が整理されている方が使いやすい方は Conductor をお使いください。 \n\nどちらも自分のコンピューターで無料で使えるので、決める前に T3 Code を1週間試せます。私たちが開発する Agent-Native Desktop は T3 Code をベースにしています。"
+    },
+    "rev:t3:activity": {
+      "h": "f49a95f4f536",
+      "t": "**T3 Code は2026年4月から11月まで、各月にアップデートをリリースしました。** 3月に初めて公開されました。確認した12か月すべてで、Conductor はアップデートをリリースしています。"
+    },
+    "rev:t3:method[0][0]": {
+      "h": "dcf4754a71c4",
+      "t": "Conductor のクラウド作業には少なくとも Pro プランが必要なため、評価は半分です。"
+    },
+    "rev:t3:method[1][0]": {
+      "h": "9d8f22e22d61",
+      "t": "2026年12月に T3 Code 0.1.17 (Beta) と Conductor 0.107.2 を比較しました。両アプリについての説明は、開発元のドキュメントと利用者の声に基づいています。 \n\nこのレビューでは、メッセージボックスの画像を撮るためだけに T3 Code を開きました。編集の失敗からどのように復旧するかを調べた別のスクリプトテストは、評価方法のページに掲載していますが、このレビューには含めていません。 \n\nConductor のアカウントは使用していません。"
+    },
+    "rev:t3:method[2][0]": {
+      "h": "96369fcfc48f",
+      "t": "作業を管理するアプリを比較しました。接続するエージェントが書いたコードは評価していません。"
+    },
+    "rev:t3:method[3][0]": {
+      "h": "5983a6ff6e29",
+      "t": "開発の評価では、2025年12月から2026年11月までの日付付きリリースを確認しました。各アプリの初回リリース後にあたる月だけを数えています。"
+    },
+    "rev:t3:method[4][0]": {
+      "h": "5b5f1a15c9da",
+      "t": "このレビューは Claude のモデルが執筆し、GPT のモデルが編集しました。ユーザーレビューの整理には Gemini と Muse のモデルも使いました。Conductor は現在 Meta の傘下で、Meta は Muse も開発しています。Anthropic、Google、OpenAI にも、それぞれコーディングエージェントを動かすアプリがあります。"
+    },
+    "rev:t3:compat.heading": {
+      "h": "68ac01788bf8",
+      "t": "Conductor のプロジェクトを T3 Code に引き継げますか？"
+    },
+    "rev:t3:compat.body": {
+      "h": "ca8b811731cf",
+      "t": "**大切な会話は、切り替える前に Conductor で完了させてください。** パソコンから Claude Code や Codex のチャットをインポートした場合は、添付ファイルをエージェントにもう一度送ってください。"
+    },
+    "rev:t3:compat.evidence": {
+      "h": "20949017b7d1",
+      "t": "T3 Code にインポートできるもの"
+    },
+    "rev:t3:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "引き継ぐもの"
+    },
+    "rev:t3:compat.table.takeaway": {
+      "h": "6d91af516fa9",
+      "t": "ブランチに変更を保存してから、同じプロジェクトを T3 Code で開きます。"
+    },
+    "rev:t3:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:t3:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想される動作"
+    },
+    "rev:t3:compat.table.row[0].c[0]": {
+      "h": "2b4c8c6d38db",
+      "t": "動作します"
+    },
+    "rev:t3:compat.table.row[0].c[1]": {
+      "h": "a3fb5d2053a4",
+      "t": "どちらのアプリも一般的な Git リポジトリに対応しているため、同じプロジェクトを T3 Code で開けます。"
+    },
+    "rev:t3:compat.table.row[1].c[0]": {
+      "h": "cbed30e90338",
+      "t": "インポート可能、添付ファイルは対象外"
+    },
+    "rev:t3:compat.table.row[1].c[1]": {
+      "h": "9132a14e74fa",
+      "t": "T3 Code のガイドによると、パソコンからインポートできます。"
+    },
+    "rev:t3:compat.table.row[2].c[0]": {
+      "h": "d16948e73a68",
+      "t": "未確認"
+    },
+    "rev:t3:compat.table.row[2].c[1]": {
+      "h": "235bf1e7ee13",
+      "t": "Conductor で始めた会話を T3 Code が見つけられるかどうかは確認できませんでした。"
+    },
+    "rev:t3:story:copies.heading": {
+      "h": "a063779bf693",
+      "t": "T3 Code でタスクごとにプロジェクトのコピーを分けられますか？"
+    },
+    "rev:t3:story:copies.b[0].t[0]": {
+      "h": "2fefcbe64977",
+      "t": "はい。ただし、自分で設定する必要があります。Conductor では、各タスクに専用のコピーが自動で用意されます。 \n\n**T3 Code はすでにあるコピーで作業を始めるため**、2つのエージェントが同じファイルを変更することがあります。2つ目のエージェントに依頼を送る前に、メッセージボックスの下にある New worktree を選ぶか、プロジェクトの既定設定にしてください。"
+    },
+    "rev:t3:story:copies.b[1].img[0].alt": {
+      "h": "bae63eefa147",
+      "t": "左下に Current checkout、右側にブランチと Full access が表示された T3 Code のメッセージボックス"
+    },
+    "rev:t3:story:copies.b[2].t[0]": {
+      "h": "609e667eaa69",
+      "t": "作業後のコピーは、クリーンアップをオンにしない限りディスクに残ります。オンにすると、マージ後、または指定した日数が経過した後に T3 Code が削除できます。"
+    },
+    "rev:t3:story:copies.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典："
+    },
+    "rev:t3:story:copies.credit[1]": {
+      "h": "10e458cb9b68",
+      "t": "T3 Code の worktree"
+    },
+    "rev:t3:story:copies.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:t3:story:copies.credit[3]": {
+      "h": "755df38520ad",
+      "t": "T3 Code のクリーンアップ"
+    },
+    "rev:t3:story:copies.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:t3:story:copies.credit[5]": {
+      "h": "c13b172d3126",
+      "t": "Conductor の worktree"
+    },
+    "rev:t3:story:copies.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:t3:story:several-models.heading": {
+      "h": "a938bddeffbe",
+      "t": "ひとつの依頼を複数のモデルに送れますか？"
+    },
+    "rev:t3:story:several-models.b[0].t[0]": {
+      "h": "5f410d0f28cf",
+      "t": "**はい。Git プロジェクトで新しいスレッドのモデル選択欄を Shift キーを押しながらクリックすると、複数のモデルを選べます。** 各モデルは、それぞれ専用のスレッドとプロジェクトのコピーで同じプロンプトに取り組み、結果は自分で比較できます。"
+    },
+    "rev:t3:story:several-models.b[1].img[0].alt": {
+      "h": "621d21b9375e",
+      "t": "左側に会話一覧があり、Claude、Codex、Muse、Gemini がひとつの依頼に取り組んでいる T3 Code"
+    },
+    "rev:t3:story:several-models.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典："
+    },
+    "rev:t3:story:several-models.credit[1]": {
+      "h": "10e458cb9b68",
+      "t": "T3 Code の worktree"
+    },
+    "rev:t3:story:several-models.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:t3:story:phone.heading": {
+      "h": "56f784c4f2fa",
+      "t": "T3 Code でスマートフォンから続きを進められますか？"
+    },
+    "rev:t3:story:phone.b[0].t[0]": {
+      "h": "55ac8a296264",
+      "t": "はい。コンピューターの電源が入っていれば使えます。**スマートフォンはリモコンの役割です。** 外出先からタスクを始めたり、変更を確認したり、エージェントの次の手順を承認したりできますが、作業はコンピューター上で行われます。 \n\nConductor のスマートフォンアプリとは異なり、iPhone だけでなく Android でも使えます。"
+    },
+    "rev:t3:story:phone.b[1].img[0].alt": {
+      "h": "180a86b41af2",
+      "t": "エージェントがコマンドの実行許可を求めている、コンピューターと iPhone 上の T3 Code"
+    },
+    "rev:t3:story:phone.b[2].t[0]": {
+      "h": "76d5d83ca640",
+      "t": "設定するには、パソコンの「共有とアクセス」で T3 Connect をオンにし、スマートフォンまたは iPad で同じアカウントにサインインします。無料で最大3台のパソコンに接続でき、スマートフォンは台数に含まれません。"
+    },
+    "rev:t3:story:phone.b[3].t[0]": {
+      "h": "1d6787a68b54",
+      "t": "パソコンはスリープさせずにおきます。T3 Code のガイドによると、バックグラウンドサービスを設定していない場合、デスクトップの最後のウィンドウを閉じると接続も終了します。"
+    },
+    "rev:t3:story:phone.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "参照元: "
+    },
+    "rev:t3:story:phone.credit[1]": {
+      "h": "e9f383f3aa19",
+      "t": "T3 Code でデバイスを接続する方法"
+    },
+    "rev:t3:story:phone.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:t3:story:phone.credit[3]": {
+      "h": "78a515d757a3",
+      "t": "Conductor のリモート操作"
+    },
+    "rev:t3:story:phone.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:t3:story:phone.credit[5]": {
+      "h": "9dae41340181",
+      "t": "T3 Code の画面"
+    },
+    "rev:t3:story:phone.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:t3:story:finish.heading": {
+      "h": "6b6b7b9b006b",
+      "t": "T3 Code で作業をマージまで進められますか？"
+    },
+    "rev:t3:story:finish.b[0].t[0]": {
+      "h": "874aa058ab78",
+      "t": "はい。変更された行にコメントを付けてエージェントに返し、T3 Code を離れずにプルリクエストを開いてマージできます。\n\n**Conductor なら残りの作業を確認しやすくなります。**「Checks」タブでは、失敗したテスト、未対応のコメント、自分のタスクを1つのリストで確認できます。T3 Code にもチェックとコメントはありますが、同じような一覧は見つかりませんでした。"
+    },
+    "rev:t3:story:finish.b[1].img[0].alt": {
+      "h": "9bc9d5d0ab68",
+      "t": "T3 Code で完了した依頼。コミットボタンが有効になったパネルと、追加された71行が表示されています"
+    },
+    "rev:t3:story:finish.b[2].img[0].alt": {
+      "h": "1bc6a44ea5d9",
+      "t": "左側にワークスペース、中央にチャット、右側に変更ファイルと緑色の「Merge」ボタンがある Conductor の画面"
+    },
+    "rev:t3:story:finish.b[3].t[0]": {
+      "h": "7d870f13adfe",
+      "t": "チームで GitHub を使っていない場合、T3 Code のドキュメントには GitLab、Bitbucket、Azure DevOps も記載されています。Conductor は Mac 上でほかの Git ホストにも対応していますが、Conductor Cloud には GitHub が必要です。"
+    },
+    "rev:t3:story:finish.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "参照元: "
+    },
+    "rev:t3:story:finish.credit[1]": {
+      "h": "ed2461726507",
+      "t": "T3 Code のプルリクエスト"
+    },
+    "rev:t3:story:finish.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:t3:story:finish.credit[3]": {
+      "h": "d205f8fa619b",
+      "t": "T3 Code で変更にコメントする"
+    },
+    "rev:t3:story:finish.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:t3:story:finish.credit[5]": {
+      "h": "97906f71a880",
+      "t": "Conductor の「Checks」タブ"
+    },
+    "rev:t3:story:finish.credit[6]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:t3:story:finish.credit[7]": {
+      "h": "ae1a235472f8",
+      "t": "Conductor Cloud が対応するホスト"
+    },
+    "rev:t3:story:finish.credit[8]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:t3:story:finish.credit[9]": {
+      "h": "9dae41340181",
+      "t": "T3 Code の画面"
+    },
+    "rev:t3:story:finish.credit[10]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:t3:story:finish.credit[11]": {
+      "h": "13f42149e3f4",
+      "t": "Conductor の画面"
+    },
+    "rev:t3:story:finish.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:t3:qa[0][0]": {
+      "h": "b1681636949c",
+      "t": "Claude または ChatGPT のプランを T3 Code で使えますか？"
+    },
+    "rev:t3:qa[0][1]": {
+      "h": "ef66ee25211e",
+      "t": "**はい。** T3 Code では、すでにお使いの Claude Code または Codex のアカウントでサインインします。どちらかのツールをインストールする必要がある場合は、ウェルカムページからインストールできます。"
+    },
+    "rev:t3:qa[0][2]": {
+      "h": "67ebf41b2037",
+      "t": "T3 Code のインストール方法"
+    },
+    "rev:t3:qa[1][0]": {
+      "h": "395d47e8cc3e",
+      "t": "Conductor はサービスを終了しますか？"
+    },
+    "rev:t3:qa[1][1]": {
+      "h": "fead740274aa",
+      "t": "**いいえ。** 2026年11月、Meta に加わり、クラウドサービスを終了すると発表しました。11月13日には「Conductor は終了しません」と発表しています。\n\n公式サイトの古いページには、クラウドサービスを終了すると今も記載されています。"
+    },
+    "rev:t3:qa[1][2]": {
+      "h": "47c53690c5c3",
+      "t": "Conductor の更新履歴"
+    },
+    "rev:t3:qa[2][0]": {
+      "h": "2148091fe0e5",
+      "t": "コードは T3 Code のサーバーに送信されますか？"
+    },
+    "rev:t3:qa[2][1]": {
+      "h": "d2d691739a6c",
+      "t": "**開発元の説明によると、コードとプロンプトは選択したプロバイダーに直接送信されます。** T3 Code は、選択したモデルなどの利用状況も送信します。確認したデスクトップ版でこれらのレポートを無効にするには、環境変数に DO_NOT_TRACK=1 を設定してアプリを再起動します。"
+    },
+    "rev:t3:qa[2][2]": {
+      "h": "a0abe6710f61",
+      "t": "T3 Code が収集する情報"
+    },
+    "rev:t3:qa[3][0]": {
+      "h": "c0c1423f0f62",
+      "t": "T3 Code は変更前に確認を求めますか？"
+    },
+    "rev:t3:qa[3][1]": {
+      "h": "b12886f88482",
+      "t": "**メッセージ欄の下にある設定を確認してください。** T3 Code の初期設定は「Full access」で、エージェントは確認なしでファイルを編集したりコマンドを実行したりできます。ファイル編集やコマンド実行の前にエージェントが確認するようにするには、「Supervised」を選びます。\n\nプロジェクトや勤務先によって、適用される設定が変更される場合があります。"
+    },
+    "rev:t3:qa[3][2]": {
+      "h": "bce916778ee6",
+      "t": "T3 Code の権限モード"
+    },
+    "orig:conductor:plans": {
+      "h": "0303a8e2d78a",
+      "t": "Conductor は Mac で無料で使え、各エージェントには自分のプランまたはキーを使用します。Conductor Cloud は有料プランが必要ですが、公開ページに料金は記載されていません。2026年12月確認。"
+    },
+    "orig:conductor:guideLink": {
+      "h": "831673cefb61",
+      "t": "Conductor の代替アプリを見る"
+    },
+    "orig:conductor:slides[0].alt": {
+      "h": "dcda10e11e49",
+      "t": "ワークスペースの一覧、チャット内で完了した依頼、緑色の「Ready to merge」バーが表示された Conductor のウィンドウ"
+    },
+    "orig:conductor:slides[1].alt": {
+      "h": "9a1f49a1b538",
+      "t": "Conductor で開いたチェックアウト画面。手順へのコメントと、リンクを公開するパネルが表示されています"
+    },
+    "orig:conductor:ch[0].fit": {
+      "h": "c57693552bcf",
+      "t": "複数のコーディングエージェントを並行して実行できる、別のオープンソースアプリを探す"
+    },
+    "orig:conductor:ch[1].fit": {
+      "h": "be7a20e10f79",
+      "t": "縦タブ付きの Mac ターミナルでエージェントを実行する"
+    },
+    "orig:conductor:ch[2].fit": {
+      "h": "b95d019c7781",
+      "t": "ターミナルから離れずに複数のエージェントを管理する"
+    },
+    "hl:t3[0].text": {
+      "h": "ec8c8ff8e9eb",
+      "t": "T3 Code が大好きです。受信トレイを整理するような使い心地で、Claude の入力待ちや完了まで、実行中のスレッドが隠れています。"
+    },
+    "hl:t3[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:t3[1].text": {
+      "h": "f778c07dd576",
+      "t": "T3 Code について。Conductor をかなり使い込んできましたが、T3 も素晴らしいです。"
+    },
+    "hl:t3[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:t3[2].text": {
+      "h": "a9564cbd662d",
+      "t": "T3 Code を少し試しましたが、バグが多く、Claude Code Desktop にあった機能も足りないと感じました。"
+    },
+    "hl:t3[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:t3[3].text": {
+      "h": "4dda8053e375",
+      "t": "Conductor を使うと、ワークスペースをアーカイブした後の作業ツリーの整理がとても簡単です。T3Code のサイドチャットは、T3Code のワークスペース内にあるタブほど使い心地がよくありません。"
+    },
+    "hl:t3[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "gr:reviews/t3:Conductor:Compatibility.s": {
+      "h": "997f8e6be7d5",
+      "t": "Conductor のアカウントがなかったため、引き継がれる指示、過去のセッション、設定を確認できませんでした。"
+    },
+    "gr:reviews/t3:Conductor:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/t3:Conductor:Performance.s": {
+      "h": "f87c0c9377d3",
+      "t": "Conductor 0.107.2 は、最初の画面から先に進むにはサインアップが必要でした。そのため、アカウントなしではプロジェクトを開けず、所要時間を計測できませんでした。"
+    },
+    "gr:reviews/t3:Conductor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/t3:T3 Code:Compatibility.s": {
+      "h": "1a3fc2ba303a",
+      "t": "テスト用 Mac に T3 Code がインストールされていなかったため、編集内容が保持されるか確認できませんでした。"
+    },
+    "gr:reviews/t3:T3 Code:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/t3:T3 Code:Performance.s": {
+      "h": "d77df68832e1",
+      "t": "T3 Code と Emdash の時間を計って比較したことはまだありません。"
+    },
+    "gr:reviews/t3:T3 Code:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}

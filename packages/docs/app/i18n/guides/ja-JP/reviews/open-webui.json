@@ -1,0 +1,408 @@
+{
+  "units": {
+    "rev:open-webui:title": {
+      "h": "5d9462e4891d",
+      "t": "Open WebUI レビュー 2027：ChatGPT の代わりになる？"
+    },
+    "rev:open-webui:desc": {
+      "h": "8c6b2ec30fb6",
+      "t": "Open WebUI は、自分で管理できる無料のチャット画面で、ローカルまたはホスト型の AI モデルを利用できます。ChatGPT に標準搭載された検索、画像ツール、ホスティングを手放す代わりに、モデルを選べてオフラインでも使えます。"
+    },
+    "rev:open-webui:edition": {
+      "h": "4e8b174e218c",
+      "t": "ドキュメントを 2026 年 12 月に確認"
+    },
+    "rev:open-webui:intro": {
+      "h": "884bac358668",
+      "t": "Open WebUI では、チャット履歴を特定の AI プロバイダーにひも付けず、ローカルまたはホスト型のモデルを選んで使えます。"
+    },
+    "rev:open-webui:v.intro": {
+      "h": "2558d802b059",
+      "t": "Open WebUI のガイドでは、ローカルまたはホスト型のモデルとのチャット、2 つの回答の並べて比較、ローカルモデルを使ったオフライン作業の方法を紹介しています。**アプリは無料ですが、モデルは自分で用意し、セットアップも自分で管理する必要があります**。すべてを OpenAI に任せる方式ではありません。"
+    },
+    "rev:open-webui:v.good[0]": {
+      "h": "103eeb2ef811",
+      "t": "**チャットの途中でモデルを切り替えられます。** /model コマンドを使うと、新しいスレッドを始めずに、次の回答をするモデルを変更できます。"
+    },
+    "rev:open-webui:v.good[1]": {
+      "h": "00e6bdd4545f",
+      "t": "**オフラインでチャットできます。** ローカルモデルと一緒にアプリを動かせば、インターネット接続は不要です。ホスト型モデルを使う場合、メッセージはプロバイダーに送信されます。"
+    },
+    "rev:open-webui:v.good[2]": {
+      "h": "de2aa5edf085",
+      "t": "**1 つのセットアップを家族で使えます。** Open WebUI を自宅で動かしている親が、10 代の子どもに別アカウントを用意した例があります。Open WebUI は、管理者が他のユーザーのチャットを読める場合があると注意しています。"
+    },
+    "rev:open-webui:v.bad[0]": {
+      "h": "5ff5903b6379",
+      "t": "**モデルは自分で用意します。** ローカルモデルは自分のハードウェアを使います。また、OpenAI API のチャット料金は ChatGPT Plus とは別に請求されます。"
+    },
+    "rev:open-webui:v.bad[1]": {
+      "h": "08b5174ae3e3",
+      "t": "**ウェブ検索と画像生成には追加の設定が必要です。** ウェブ検索は管理者が有効にする必要があり、画像生成には外部の画像サービスへの接続が必要です。"
+    },
+    "rev:open-webui:v.bad[2]": {
+      "h": "68237d01d5ec",
+      "t": "**モバイルからのアクセスはサーバー次第です。** スマートフォンではブラウザーを使うため、外出先から利用するにはホストマシンへのリモートアクセスが必要です。"
+    },
+    "rev:open-webui:choice": {
+      "h": "2b86dea2d16d",
+      "t": "自分でモデルを選びたい人向けのチャットアプリ"
+    },
+    "rev:open-webui:reason": {
+      "h": "614c8d92cfcc",
+      "t": "**質問に答えるモデルを自分で選べます**。コンピューター上でローカルに動かすことも、ホスト型プロバイダーを通じて使うこともできます。"
+    },
+    "rev:open-webui:headline": {
+      "h": "7479be553ed8",
+      "t": "2 つのモデルに同時に質問するとどうなる？"
+    },
+    "rev:open-webui:body": {
+      "h": "f8e71728b530",
+      "t": "1 つのプロンプトを 2 つのモデルに並べて送信し、**続けて使いたい回答を選んでから**追加の質問ができます。"
+    },
+    "rev:open-webui:result": {
+      "h": "926bb677fd2e",
+      "t": "次のメッセージは選んだ回答をもとに続き、どちらのモデルにもその回答が文脈として渡されます。"
+    },
+    "rev:open-webui:snag": {
+      "h": "f5b5540fedd7",
+      "t": "管理者は複数モデルでのチャットを無効にできます。"
+    },
+    "rev:open-webui:comparison": {
+      "h": "05a0762591c5",
+      "t": "機能：Open WebUI は ChatGPT の代わりになる？"
+    },
+    "rev:open-webui:tradeoff": {
+      "h": "92f726fb493e",
+      "t": "ChatGPT にはウェブ検索と画像生成が標準で含まれますが、Open WebUI ではどちらも自分で設定する必要があります。**機能表は Open WebUI のフルバージョンを対象としています**。Agent-Native 版にはドキュメント検索がありません。"
+    },
+    "rev:open-webui:takeaway": {
+      "h": "4e58e628bf65",
+      "t": "**ローカルでモデルを動かしたいなら、Open WebUI に切り替えましょう。** チャットを移す前に、答えがわかっている質問を試してください。Open WebUI は、共有サーバーの管理者がチャットを読める場合があると注意しています。\n\n**モデルの運用を誰かに任せたいなら、ChatGPT を使い続けましょう。** OpenAI のガイドでは、ウェブ検索と画像生成が標準搭載のツールとして紹介されています。"
+    },
+    "rev:open-webui:activity": {
+      "h": "a30907adb1d0",
+      "t": "**Open WebUI は継続的に開発され、最近は開発の動きがさらに活発です。** 公開コードは 2026 年 6 月から 11 月まで毎月 400 回以上変更され、10 月と 11 月はどちらも 1,200 回を超えました。この数には自動化された変更も含まれます。"
+    },
+    "rev:open-webui:method[0][0]": {
+      "h": "981015cd512d",
+      "t": "Open WebUI の"
+    },
+    "rev:open-webui:method[0][1]": {
+      "h": "ce7d8a880dba",
+      "t": "初期設定画面"
+    },
+    "rev:open-webui:method[0][2]": {
+      "h": "8dd0e4b87efd",
+      "t": "では、最初のユーザーに管理者アカウントの作成を求めます。今回はアカウントを作成していないため、チャットのインポートに関する詳細はドキュメントを参照しています。"
+    },
+    "rev:open-webui:method[1][0]": {
+      "h": "fcb56ccd1381",
+      "t": "ここで紹介する機能と制限は、Open WebUI と OpenAI のドキュメントに基づいています。アプリの使い方の例は Hacker News から集めました。"
+    },
+    "rev:open-webui:method[2][0]": {
+      "h": "b2ebe964c5ff",
+      "t": "アプリが提供する機能を確認しました。回答の質は、選ぶモデルによって異なります。"
+    },
+    "rev:open-webui:method[3][0]": {
+      "h": "452183266835",
+      "t": "アクティビティのグラフはコード変更の回数を示しています。開発の評価では、日付付きのアプリリリースがあった月を数えています。"
+    },
+    "rev:open-webui:method[4][0]": {
+      "h": "7e871e7a2efa",
+      "t": "このレビューの草稿は Claude が作成し、GPT が編集しました。ユーザー報告の整理には Gemini と Muse が協力しました。GPT と ChatGPT は OpenAI が、競合するアシスタントは Anthropic、Google、Meta が開発しています。"
+    },
+    "rev:open-webui:compat.heading": {
+      "h": "6ccd99195477",
+      "t": "ChatGPT の履歴を Open WebUI に移せる？"
+    },
+    "rev:open-webui:compat.body": {
+      "h": "3acb5702a539",
+      "t": "どちらの方向に移す場合も、画像と添付ファイルは別々に保存してください。Open WebUI のエクスポートは、別の Open WebUI で読み込めます。"
+    },
+    "rev:open-webui:compat.evidence": {
+      "h": "18a753992f16",
+      "t": "チャットのインポートに関する Open WebUI のガイド"
+    },
+    "rev:open-webui:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "移行できるもの"
+    },
+    "rev:open-webui:compat.table.takeaway": {
+      "h": "4bec88348399",
+      "t": "個人用の ChatGPT チャットを移す前に、画像と添付ファイルを別々に保存してください。"
+    },
+    "rev:open-webui:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:open-webui:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "知っておきたいこと"
+    },
+    "rev:open-webui:compat.table.row[0].c[0]": {
+      "h": "3f083d0a0463",
+      "t": "ドキュメントに記載あり、未検証"
+    },
+    "rev:open-webui:compat.table.row[0].c[1]": {
+      "h": "6ba71d0f41ae",
+      "t": "ドキュメントに記載された ZIP インポートでは、編集済みメッセージや再生成した回答が分岐として取り込まれます。画像と添付ファイルは移行されません。"
+    },
+    "rev:open-webui:compat.table.row[1].c[0]": {
+      "h": "e34d04022186",
+      "t": "エクスポート不可"
+    },
+    "rev:open-webui:compat.table.row[1].c[1]": {
+      "h": "da7271c27ced",
+      "t": "ChatGPT Business と Enterprise のアカウントでは、自分のチャットをエクスポートできません。"
+    },
+    "rev:open-webui:compat.table.row[2].c[0]": {
+      "h": "b7d31ce7540c",
+      "t": "インポート方法の記載なし"
+    },
+    "rev:open-webui:compat.table.row[2].c[1]": {
+      "h": "3e9a552b4ecd",
+      "t": "Open WebUI はすべてのメッセージをファイルにエクスポートできますが、ChatGPT にそのファイルをインポートする方法はドキュメントに記載されていません。"
+    },
+    "rev:open-webui:story:another-try.heading": {
+      "h": "5d917b27bc56",
+      "t": "Open WebUI なら、もっと良い回答が得られる？"
+    },
+    "rev:open-webui:story:another-try.b[0].t[0]": {
+      "h": "48cdc9932638",
+      "t": "**最初の回答を残したまま、新しい回答と比べられます。** どの回答でも再生成でき、回数表示の横にある矢印でバージョンを切り替えられます。Overview マップでは会話の分岐箇所を確認できます。"
+    },
+    "rev:open-webui:story:another-try.b[1].img[0].alt": {
+      "h": "eb697c6f9058",
+      "t": "Try Again、Add Details、More Concise が並ぶ Open WebUI の「変更を提案」メニュー"
+    },
+    "rev:open-webui:story:another-try.b[1].img[0].detail": {
+      "h": "d5530ea87440",
+      "t": "もう一度質問する"
+    },
+    "rev:open-webui:story:another-try.b[1].img[1].alt": {
+      "h": "ce3056acc2a7",
+      "t": "Open WebUI の 2 つ目の回答の下にある、2 つの矢印に挟まれた 2/2 の表示。最初の回答は表示されていない"
+    },
+    "rev:open-webui:story:another-try.b[1].img[1].detail": {
+      "h": "7d29844cc6ef",
+      "t": "両方のバージョンを保存"
+    },
+    "rev:open-webui:story:another-try.b[2].t[0]": {
+      "h": "ecae76fc5fae",
+      "t": "**良い点：** 別の方向を試してから、前の回答に戻れます。長く使っているユーザーの 1 人は、分岐機能のおかげで「ほかのインターフェースの多くが使いづらくなった」と話しています。"
+    },
+    "rev:open-webui:story:another-try.b[3].t[0]": {
+      "h": "ababc1a09a46",
+      "t": "**注意点：** 同じユーザーは、マップ上の移動が必ずしもきれいに対応しないとも述べています。同じモデルで再試行しても同じ間違いを繰り返すことがあり、2 つのモデルが同じ回答をしても事実の裏付けにはなりません。重要な情報は情報源で確認してください。"
+    },
+    "rev:open-webui:story:another-try.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典："
+    },
+    "rev:open-webui:story:another-try.credit[1]": {
+      "h": "d985e4035a9d",
+      "t": "分岐機能を使い続けているユーザー"
+    },
+    "rev:open-webui:story:another-try.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:open-webui:story:another-try.credit[3]": {
+      "h": "eb652eaee0b4",
+      "t": "Open WebUI のチャットガイド"
+    },
+    "rev:open-webui:story:another-try.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:open-webui:story:documents.heading": {
+      "h": "81f88483d517",
+      "t": "Open WebUI で自分のドキュメントを読める？"
+    },
+    "rev:open-webui:story:documents.b[0].t[0]": {
+      "h": "66a6bfb19d7f",
+      "t": "**ファイル検索ができるのはフルバージョンだけです。** Agent-Native 版の Get でインストールされるものには、ドキュメント検索がありません。フルバージョンでは、ファイルを添付して質問したり、よく使うドキュメントを再利用できるコレクションにまとめて検索したりできます。"
+    },
+    "rev:open-webui:story:documents.b[1].t[0]": {
+      "h": "3c03a36d2380",
+      "t": "**良い点：** 文中の引用から元の箇所を開けるため、回答を確認できます。"
+    },
+    "rev:open-webui:story:documents.b[2].t[0]": {
+      "h": "33b78a977ef8",
+      "t": "**注意点：** 長いファイルでは、必要な箇所を検索で見つけられないことがあります。ドキュメント全体を送るには Preload files を有効にする必要があり、全文がモデルのメモリに収まる必要もあります。"
+    },
+    "rev:open-webui:story:documents.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典："
+    },
+    "rev:open-webui:story:documents.credit[1]": {
+      "h": "ecf6ce7a100e",
+      "t": "ドキュメントに関する Open WebUI のガイド"
+    },
+    "rev:open-webui:story:documents.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:open-webui:qa[0][0]": {
+      "h": "714b4fb3cca6",
+      "t": "Open WebUIは本当に無料ですか？"
+    },
+    "rev:open-webui:qa[0][1]": {
+      "h": "87ae933e009f",
+      "t": "**無料でホストできます。** ホスト型モデルやレンタルサーバーには追加料金がかかる場合があります。30日間の期間中に50人を超える人が利用する場合は、書面による許可またはエンタープライズライセンスがない限り、Open WebUIの名前とロゴをそのまま使用してください。"
+    },
+    "rev:open-webui:qa[0][2]": {
+      "h": "0394042439e1",
+      "t": "Open WebUIのライセンスを解説"
+    },
+    "rev:open-webui:qa[1][0]": {
+      "h": "f2ff8ae0fa82",
+      "t": "Open WebUIはプライベートに使えますか？"
+    },
+    "rev:open-webui:qa[1][1]": {
+      "h": "56bfa9c3ac59",
+      "t": "**実行する場所によります。** アプリとモデルを自分のコンピューターで動かせば、チャットをオフラインで利用できます。ホスト型モデルには送信した内容が渡ります。また、共有サーバーの管理者がチャットを読める場合があります。"
+    },
+    "rev:open-webui:qa[1][2]": {
+      "h": "0be522089fd6",
+      "t": "Open WebUIのチャットとプライバシー"
+    },
+    "rev:open-webui:qa[2][0]": {
+      "h": "cd947812c694",
+      "t": "Open WebUIにはどんなコンピューターが必要ですか？"
+    },
+    "rev:open-webui:qa[2][1]": {
+      "h": "423872dd8bde",
+      "t": "**必要なメモリはモデルによって異なります。** デスクトップアプリには5 GBのディスク容量と、macOS 12以降、Windows 10以降、またはLinuxが必要です。ホスト型モデルは代わりにプロバイダーのサーバーで実行されます。"
+    },
+    "rev:open-webui:qa[2][2]": {
+      "h": "930ffac2fb13",
+      "t": "Open WebUIのデスクトップアプリ"
+    },
+    "rev:open-webui:qa[3][0]": {
+      "h": "2f72ca47fb27",
+      "t": "ChatGPTのプランをOpen WebUIで使えますか？"
+    },
+    "rev:open-webui:qa[3][1]": {
+      "h": "5a4b62b1bb46",
+      "t": "**通常のチャットでは使えません。** Open WebUIでOpenAIのモデルを使うには開発者アカウントが必要で、ChatGPT Plusとは別に課金されます。OpenAIのCodexエージェントとOpen WebUIのOpen Terminalアドオンを設定すれば、コーディングにはプランを利用できます。"
+    },
+    "rev:open-webui:qa[3][2]": {
+      "h": "a5897d39b135",
+      "t": "Open WebUIでCodexを使う"
+    },
+    "rev:open-webui:qa[4][0]": {
+      "h": "b45865727f5b",
+      "t": "後からChatGPTに戻せますか？"
+    },
+    "rev:open-webui:qa[4][1]": {
+      "h": "d49ae5248624",
+      "t": "**チャットをOpen WebUIから書き出せますが、ChatGPTに読み込む方法は公式に案内されていません。** すべてのメッセージを含むファイルを取得できます。画像や添付ファイルは含まれないため、別途保存してください。別のOpen WebUI環境なら読み込めます。"
+    },
+    "rev:open-webui:qa[4][2]": {
+      "h": "0184e73ee6ff",
+      "t": "Open WebUIからチャットを書き出す"
+    },
+    "orig:chatgpt:plans": {
+      "h": "91a4a5147187",
+      "t": "ChatGPTは利用制限付きで無料です。米国ではGoが月額$8で、広告が表示される場合があります。Plusは月額$20、Proは月額$100からです。2026年12月確認。"
+    },
+    "orig:chatgpt:guideLink": {
+      "h": "6f087ec9dafd",
+      "t": "ChatGPTの代替サービスを見る"
+    },
+    "orig:chatgpt:slides[0].alt": {
+      "h": "373852c23402",
+      "t": "スペイン語のメニュー写真を添付して翻訳を依頼し、料理名が英語で表示されたChatGPTの会話"
+    },
+    "orig:chatgpt:slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "生成された異星の風景と、続けて別の依頼で作った南国のビーチが表示されたChatGPTの会話"
+    },
+    "orig:chatgpt:ch[0].fit": {
+      "h": "a416696adc3d",
+      "t": "グループ向けのチャットアプリをホストでき、複数のモデル企業を一か所で利用できます"
+    },
+    "hl:open-webui[0].text": {
+      "h": "331ddcf0de52",
+      "t": "Open WebUIを使っていますが、すっかり気に入りました。ChatGPTより優れたChatGPTインターフェースです！"
+    },
+    "hl:open-webui[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "hl:open-webui[1].text": {
+      "h": "355a5a8b7469",
+      "t": "機能が充実していて、MCPのサポートも良く、導入や保守も簡単です。"
+    },
+    "hl:open-webui[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "hl:open-webui[2].text": {
+      "h": "2f84ae791bb7",
+      "t": "うちの10代の子はAIにあまり興味がありませんが、興味を持ったときに自宅のネットワークで使える自分専用のアカウントがあります。"
+    },
+    "hl:open-webui[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:open-webui[3].text": {
+      "h": "5e23505469ea",
+      "t": "Open WebUIはよく使っていますが、UIや巨大なDockerイメージなど、いくつか物足りない点があります。商業化を重視する姿勢も、貢献する意欲につながりません。"
+    },
+    "hl:open-webui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "gr:reviews/open-webui:ChatGPT:Compatibility.s": {
+      "h": "a3121b18696f",
+      "t": "これまでのチャット、指示、設定をアプリ間でどれだけ移行できるかはテストしていません。"
+    },
+    "gr:reviews/open-webui:ChatGPT:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/open-webui:ChatGPT:Performance.s": {
+      "h": "b8b57c21fc3d",
+      "t": "2つのアプリでは異なるAIモデルやサーバーを使えるため、返答を待つ時間も変わります。"
+    },
+    "gr:reviews/open-webui:ChatGPT:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:reviews/open-webui:Open WebUI:Compatibility.s": {
+      "h": "1f2f336c33f9",
+      "t": "Open WebUIの初期設定では管理者アカウントの作成を求められます。作成しなかったため、サンプルのチャット10件をインポートできるかテストできませんでした。"
+    },
+    "gr:reviews/open-webui:Open WebUI:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/open-webui:Open WebUI:Performance.s": {
+      "h": "89796262c4e4",
+      "t": "ChatGPTの回答はOpenAIのサーバーから返りますが、Open WebUIは接続したモデルの応答を待ちます。そのため、所要時間を測ってもアプリではなくモデルの速度を測ることになります。"
+    },
+    "gr:reviews/open-webui:Open WebUI:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:reviews/open-webui:Jan:Performance.s": {
+      "h": "e5b8095568df",
+      "t": "ChatGPTはOpenAIのサーバーで動き、Janはローカルモデルを使うため、主にモデルとハードウェアの速度を測ることになります。"
+    },
+    "gr:reviews/open-webui:Jan:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/open-webui:Gemini:Performance.s": {
+      "h": "c8f8fea7ec23",
+      "t": "Geminiの回答はGoogleのサーバー上のAIモデルから返るため、所要時間を測ってもアプリではなくサーバーの速度を測ることになります。"
+    },
+    "gr:reviews/open-webui:Gemini:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    }
+  }
+}

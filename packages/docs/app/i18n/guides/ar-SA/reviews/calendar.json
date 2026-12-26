@@ -1,0 +1,316 @@
+{
+  "units": {
+    "rev:calendar:title": {
+      "h": "a79714bd6092",
+      "t": "مراجعة Agent-Native Calendar لعام 2027: هل يستحق الإضافة إلى Google Calendar؟"
+    },
+    "rev:calendar:desc": {
+      "h": "3bee13f96d9a",
+      "t": "Agent-Native Calendar تطبيق مجاني يعمل مع Google Calendar. تعرّف على الأشخاص الذين يناسبهم، وما الذي يمكنه الاطلاع عليه والاحتفاظ به، ومتى يكون Google Calendar كافيًا بالفعل."
+    },
+    "rev:calendar:edition": {
+      "h": "e02841abb056",
+      "t": "مراجعة ديسمبر 2026 · إصدار ألفا · إصدار الويب"
+    },
+    "rev:calendar:v.intro": {
+      "h": "5cf57a2ce5bb",
+      "t": "**إذا كنت تحتاج فقط إلى رابط لحجز موعد، فابدأ باستخدام Google Calendar.** تتضمن حساباته الشخصية المجانية صفحة حجز واحدة.\n\nسبب تجربة Agent-Native Calendar هو إضافة أدوات مثل Focus Blocks إلى جدولك الحالي. نحن من يصنع هذا التطبيق المجاني التجريبي.\n\nراجعنا إصدار الويب الأحدث، الذي يفتح أيضًا في Agent-Native Desktop، وهو منفصل عن الإصدار مفتوح المصدر."
+    },
+    "rev:calendar:v.good[0]": {
+      "h": "8a4d12d2d804",
+      "t": "**احتفظ بـ Google Calendar.** يعمل التطبيق مع التقويم الذي تستخدمه بالفعل، فلا حاجة إلى نقل أي شيء. صُمم التطبيق لحفظ تغييراتك في Google، لكننا لم نتحقق من ذلك بأنفسنا."
+    },
+    "rev:calendar:v.good[1]": {
+      "h": "578367d44b64",
+      "t": "**بحسب وصف التطبيق، يمكنك إتاحة مجموعة من الأوقات للضيوف ليختاروا منها.** لم نختبر صفحة الحجز."
+    },
+    "rev:calendar:v.good[2]": {
+      "h": "d187e3bb1412",
+      "t": "**يظل تطبيق Google يعمل إلى جانبه.** احتفظ به على هاتفك، مع تفعيل الإشعارات، لتلقي التنبيهات."
+    },
+    "rev:calendar:v.bad[0]": {
+      "h": "66238042b524",
+      "t": "**تحقّق قبل قبول الحجوزات المدفوعة.** لم نتمكن من التأكد مما إذا كان Agent-Native Calendar يتيح لك تحصيل المدفوعات أو طرح أسئلتك الخاصة على الضيوف."
+    },
+    "rev:calendar:choice": {
+      "h": "707e54a567a8",
+      "t": "تطبيق تقويم مجاني يعمل مع Google Calendar الذي تستخدمه"
+    },
+    "rev:calendar:reason": {
+      "h": "b1e9de2d4485",
+      "t": "يناسب Agent-Native Calendar مستخدمي Google Calendar الذين يحبون تجربة الأدوات الجديدة مبكرًا. **يمكنك تجربته من دون الانتقال إلى تقويم جديد.** إذا كان آخرون يعتمدون على حجوزاتك، فالتزم بـ Google Calendar في الوقت الحالي."
+    },
+    "rev:calendar:win.alt": {
+      "h": "f00538e19e98",
+      "t": "أسبوع عمل في Agent-Native Calendar مع ثلاثة اقتراحات لفترات التركيز معروضة في الأسفل"
+    },
+    "rev:calendar:headline": {
+      "h": "9852ea4602ec",
+      "t": "كيف يبدو Agent-Native Calendar؟"
+    },
+    "rev:calendar:body": {
+      "h": "b7761728b8b2",
+      "t": "تستخدم الشبكة الأسبوعية كتلًا ملوّنة تشبه إلى حد كبير Google Calendar. **وتأتي الأوقات المقترحة أسفلها من Focus Blocks**، وهو تعديل اختياري."
+    },
+    "rev:calendar:result": {
+      "h": "2e8bad9faf74",
+      "t": "يمنح ربط حسابك على Google التطبيق إمكانية الوصول إلى تقويمك. إذا كان تقويمك تابعًا لجهة عمل أو مدرسة، فاسألهم أولًا، إذ يمكنهم حظر التطبيقات الخارجية وقد تكون لديهم قواعد بشأن من يمكنه الاطلاع على اجتماعاتك."
+    },
+    "rev:calendar:snag": {
+      "h": "357efb29e576",
+      "t": "إذا كان أسبوعك يتضمن اجتماعات متكررة، فأبقِ Google Calendar في متناولك. رفض Agent-Native Calendar ملفات العينة الأربعة التي تضمنت أحداثًا متكررة، ووجّهنا إلى استخدام Google Calendar بدلًا من ذلك."
+    },
+    "rev:calendar:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:calendar:tradeoff": {
+      "h": "b22cee3cffc3",
+      "t": "**يتيح لك Google طرح أسئلة على الضيوف عند الحجز.** لم نتمكن من التأكد من توفر هذا الخيار أو تحصيل المدفوعات في Agent-Native Calendar. تقتصر التذكيرات والمدفوعات والتحقق عبر عدة تقاويم في Google على الخطط المدفوعة المؤهلة. ويتطلب تحديد موقع العمل ووقت التركيز حساب Google Workspace مؤهلًا للعمل أو المدرسة."
+    },
+    "rev:calendar:takeaway": {
+      "h": "aab8a7b57f47",
+      "t": "**جرّب Agent-Native Calendar إذا كنت تستخدم Google Calendar بالفعل، وتحب تجربة الأدوات الجديدة، ولديك حساب Google إضافي للاختبار.** ابدأ بأحداث لا تمانع فقدانها أو مشاركتها مع شركة أخرى.\n\n**التزم بـ Google Calendar إذا كنت تستقبل حجوزات العملاء، أو تتقاضى رسومًا مقابل المواعيد، أو تعتمد على تطبيق الهاتف، أو تستخدم تقويمًا عائليًا في الغالب.** صفحة الحجز المجانية فيه خيار أكثر أمانًا للبدء. تضيف بعض الخطط المدفوعة تذكيرات، كما تضيف بعضها المدفوعات."
+    },
+    "rev:calendar:feedback": {
+      "h": "ad808efb04e7",
+      "t": "تُنشئ Builder.io تطبيق Agent-Native Calendar وتدير هذا الموقع. نقيّم تطبيقاتنا وفق القواعد نفسها التي نستخدمها للتطبيقات الأخرى. ندرج مصادر آراء المستخدمين لكل تطبيق مع تقاريره."
+    },
+    "rev:calendar:method[0][0]": {
+      "h": "11859dd9c403",
+      "t": "تستند أوصافنا لـ Agent-Native Calendar إلى صفحة التطبيق والصور المنشورة، باستثناء اختبار واحد لاستيراد ملفات التقويم. لم نجرّب التعديلات."
+    },
+    "rev:calendar:method[1][0]": {
+      "h": "e4452dace800",
+      "t": "Google Calendar علامة تجارية مسجلة لشركة Google LLC. هذه المراجعة غير معتمدة من Google ولا تربطها بها أي علاقة."
+    },
+    "rev:calendar:method[2][0]": {
+      "h": "c33bb253909b",
+      "t": "ساعد نموذج Gemini في تصنيف آراء المستخدمين على هذه الصفحة. والشركة المطوّرة له، Google، هي أيضًا مطوّرة Google Calendar."
+    },
+    "rev:calendar:compat.heading": {
+      "h": "dc450904e916",
+      "t": "هل يمكنني إضافة تقاويم Outlook أو iCloud؟"
+    },
+    "rev:calendar:compat.body": {
+      "h": "93a8e414c78a",
+      "t": "**احتفظ بتطبيق Google Calendar على هاتفك إذا كنت تجمع بين جداول متعددة.** تعرض تطبيقاته على الهاتف تقاويم Outlook وiCloud، وتتيح لك إضافة أحداث إليها.\n\nلا يقبل إصدار الويب إلا الروابط العامة. أبقِ التقاويم الخاصة بعيدًا عن العلن.\n\nلم نتمكن من تأكيد دعم Agent-Native Calendar للتقاويم خارج Google.\n\nاستيراد ملف مسألة منفصلة. قبل Agent-Native Calendar ملفين لا يحتويان على أحداث متكررة.\n\nورفض الملفات الأربعة التي تحتوي على أحداث متكررة، ووجّهك إلى استيرادها في Google Calendar بدلًا من ذلك."
+    },
+    "rev:calendar:compat.evidence": {
+      "h": "958618c766b7",
+      "t": "كيف تعمل تطبيقات Google Calendar على الهاتف مع تقاويم Outlook وApple"
+    },
+    "rev:calendar:story:bookings.heading": {
+      "h": "0ebbe2167f0c",
+      "t": "هل أحتاج إلى تطبيق آخر ليتمكن الناس من حجز موعد معي؟"
+    },
+    "rev:calendar:story:bookings.body": {
+      "h": "dc9d030ccecc",
+      "t": "**على الأرجح لا، لأن Google Calendar يوفّر هذه الميزة بالفعل.** يمكنك إنشاء صفحة حجز واحدة باستخدام حساب شخصي مجاني: حدّد ساعاتك، وشارك الرابط، وسيختار الآخرون موعدًا.\n\nيعرض Agent-Native Calendar أيضًا الساعات المتاحة للحجز للمدعوين، لكننا لم نختبر صفحة الحجز فيه، لذا لا ترسلها للعملاء أولًا.\n\n**ستدفع مقابل الميزات الإضافية في Google.** تتيح بعض الخطط المدفوعة التحقق من عدة تقاويم في آن واحد، بحيث يمنع موعد طبيب الأسنان في تقويمك الشخصي حجز مكالمة عمل.\n\nويمكنها أيضًا تذكير المدعوين عبر البريد الإلكتروني، وتتيح بعض الخطط تحصيل المدفوعات عبر Stripe."
+    },
+    "rev:calendar:story:bookings.img[0].alt": {
+      "h": "e048e67111ed",
+      "t": "رسم توضيحي من Google يشرح اختيار التقاويم التي تمنع حجز موعد في Google Calendar"
+    },
+    "rev:calendar:story:clashes.heading": {
+      "h": "dd428cf9889a",
+      "t": "هل سيُظهر لي تعارض مواعيدي؟"
+    },
+    "rev:calendar:story:clashes.body": {
+      "h": "73520d29b3d6",
+      "t": "**الفجوة في تقويمك لا تكشف لك سوى نصف الصورة.** في المثال المنشور لدينا، تعرض إضافة Conflict Preview الاختيارية اسم الاجتماع المتداخل، وتحدّد موعدَين لاحقَين في اليوم نفسه.\n\nقد يظل ضيوفك مشغولين. يستطيع Google Calendar مقارنة الجداول التي شاركوها معك.\n\nلم نختبر الإضافة."
+    },
+    "rev:calendar:story:clashes.img[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "يبرز تعديل Conflict Preview الساعة 1 PM كأول خيار لنقل Design Critique بعيدًا عن اجتماع الميزانية. والخيار الثاني هو الساعة 2 PM."
+    },
+    "rev:calendar:story:clashes.credit[0]": {
+      "h": "83af58472a77",
+      "t": "معروض باستخدام تعديل Conflict Preview الخاص بنا."
+    },
+    "rev:calendar:story:focus-time.heading": {
+      "h": "2d7faba8dff9",
+      "t": "هل يمكنه تخصيص وقت لعملي؟"
+    },
+    "rev:calendar:story:focus-time.body": {
+      "h": "1d88f3465839",
+      "t": "**العثور على ساعة ونصف متاحة أسهل من إبقائها خالية.** صُممت إضافة Focus Blocks الاختيارية لاقتراح فترات مدتها 90 دقيقة في أسبوعك.\n\nلم نجربها، ولم نتحقق مما إذا كان بإمكان Agent-Native Calendar رفض الدعوات نيابةً عنك. يمكن لميزة وقت التركيز في Google فعل ذلك في حسابات العمل والمدارس المؤهلة."
+    },
+    "rev:calendar:story:focus-time.img[0].alt": {
+      "h": "f00538e19e98",
+      "t": "أسبوع عمل في Agent-Native Calendar مع ثلاثة اقتراحات لفترات التركيز معروضة في الأسفل"
+    },
+    "rev:calendar:qa[0][0]": {
+      "h": "b6466b696a7c",
+      "t": "هل Agent-Native Calendar مجاني؟"
+    },
+    "rev:calendar:qa[0][1]": {
+      "h": "3062a5155eb4",
+      "t": "**التطبيق نفسه مجاني.** لا تتضمن Agent-Native خططًا مدفوعة. يحتاج مساعده إلى حساب ذكاء اصطناعي قد يكون مدفوعًا. وتظل أي مبالغ تدفعها لـ Google كما هي."
+    },
+    "rev:calendar:qa[0][2]": {
+      "h": "ad484a46b9c7",
+      "t": "الصفحات القانونية لـ Agent-Native"
+    },
+    "rev:calendar:qa[1][0]": {
+      "h": "4544a7bc5523",
+      "t": "هل عليّ التوقف عن استخدام Google Calendar؟"
+    },
+    "rev:calendar:qa[1][1]": {
+      "h": "3dcd3b0f8774",
+      "t": "**لا، وننصحك بالاحتفاظ به.** يعمل Agent-Native Calendar مع الأحداث الموجودة في حسابك على Google. لم نتمكن من التأكد من توفر تطبيق هاتف له، لذا احتفظ بـ Google Calendar على هاتفك."
+    },
+    "rev:calendar:qa[1][2]": {
+      "h": "9b21447b0e9e",
+      "t": "Google Calendar على هاتفك"
+    },
+    "rev:calendar:qa[2][0]": {
+      "h": "7dab4397800e",
+      "t": "ما الذي يطّلع عليه Agent-Native Calendar ويحتفظ به؟"
+    },
+    "rev:calendar:qa[2][1]": {
+      "h": "6b3e008b1095",
+      "t": "**تنص سياسة الخصوصية لدينا على أن تطبيق Calendar يقرأ قائمة تقاويمك وتفاصيل الأحداث وأوقات التفرغ والانشغال** (من دون تحديد الإصدار المقصود). لا تُباع البيانات ولا تُستخدم للإعلانات أو لتدريب نماذج ذكاء اصطناعي عامة، مع إمكانية مشاركتها مع مزوّدي البنية التحتية، وقد تبقى البيانات المحذوفة في النسخ الاحتياطية لبعض الوقت. لا تربط حساب Google يحتوي على أحداث لا يمكنك مشاركتها."
+    },
+    "rev:calendar:qa[2][2]": {
+      "h": "3b497187f026",
+      "t": "كيفية تعامل Agent-Native مع بيانات Google"
+    },
+    "rev:calendar:qa[3][0]": {
+      "h": "b79ed7e7f3dd",
+      "t": "كيف أزيل Agent-Native Calendar؟"
+    },
+    "rev:calendar:qa[3][1]": {
+      "h": "a9a807e25e66",
+      "t": "**ألغِ إمكانية وصوله من قائمة التطبيقات المرتبطة في حسابك على Google.** سيمنعه ذلك من الاطلاع على أي معلومات جديدة. لكنه لا يحذف ما تم تخزينه بالفعل، لذا تواصل معنا عبر صفحة الاتصال واطلب حذفه أيضًا."
+    },
+    "rev:calendar:qa[3][2]": {
+      "h": "f4daea444c3d",
+      "t": "تواصل معنا بشأن Agent-Native"
+    },
+    "rev:calendar:qa[4][0]": {
+      "h": "ce05a964ef01",
+      "t": "هل يمكنني السماح للآخرين بحجز موعد معي من دون الدفع لـ Google؟"
+    },
+    "rev:calendar:qa[4][1]": {
+      "h": "7944ce8de160",
+      "t": "**نعم، من خلال صفحة حجز واحدة.** يتضمنها حساب Google الشخصي المجاني. ستدفع مقابل صفحات إضافية، والتحقق من أكثر من تقويم واحد، وإرسال تذكيرات إلى الأشخاص الذين يحجزون."
+    },
+    "rev:calendar:qa[4][2]": {
+      "h": "903a4e0d600e",
+      "t": "ما تتضمنه صفحات الحجز المجانية والمدفوعة في Google"
+    },
+    "rev:calendar:qa[5][0]": {
+      "h": "80ad34a3b3a2",
+      "t": "ما الإصدار الذي تتناوله هذه المراجعة؟"
+    },
+    "rev:calendar:qa[5][1]": {
+      "h": "31d07cecf832",
+      "t": "**الإصدار الأحدث، الذي يُفتح على الويب أو في تطبيق Agent-Native لسطح المكتب.** وهو منفصل عن الإصدار مفتوح المصدر."
+    },
+    "rev:calendar:qa[5][2]": {
+      "h": "287dbc516d01",
+      "t": "Agent-Native Calendar"
+    },
+    "orig:google-calendar:plans": {
+      "h": "15b4aa275724",
+      "t": "Google Calendar مجاني مع حساب Google، ويتضمن صفحة حجز واحدة يتم التحقق منها مقابل تقويم واحد. ينطبق الحد نفسه على Google Workspace Business Starter، ولا تتضمن خطتا Frontline وEssentials صفحات حجز. يتضمن Business Standard التحقق من عدة تقاويم وإرسال التذكيرات وتحصيل المدفوعات، بسعر $14 لكل شخص شهريًا عند الفوترة السنوية أو $16.80 عند الفوترة الشهرية. يتضمن Google One Premium وGoogle AI Pro الميزتين الأوليين، لكنهما لا يتضمنان المدفوعات. الأسعار في الولايات المتحدة، تم التحقق منها في ديسمبر 2026."
+    },
+    "orig:google-calendar:guideLink": {
+      "h": "d640bd05ac45",
+      "t": "اطّلع على بدائل Google Calendar المجانية"
+    },
+    "orig:google-calendar:slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "رسم توضيحي من Google يشرح تحديد ساعات الحجز في Google Calendar"
+    },
+    "orig:google-calendar:slides[1].alt": {
+      "h": "a8932c400b60",
+      "t": "رسم توضيحي من Google يشرح مشاركة صفحة حجز في Google Calendar"
+    },
+    "orig:google-calendar:ch[0].fit": {
+      "h": "d411e8f5b507",
+      "t": "لتقويم مشفّر"
+    },
+    "orig:google-calendar:ch[1].fit": {
+      "h": "81ab162b772b",
+      "t": "لصفحات الحجز التي تقبل المدفوعات"
+    },
+    "orig:google-calendar:ch[2].fit": {
+      "h": "951e121b603f",
+      "t": "لجمع تقاويم Google وOutlook وiCloud معًا"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Compatibility.s": {
+      "h": "09e98df6c482",
+      "t": "لم يتمكن Agent-Native Calendar من استيراد ملفات التقويم الأربعة التي أنشأناها والتي تتضمن أحداثًا متكررة. لا نمنح تقييمًا حرفيًا إلا للملفات التي نشرها آخرون."
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيّم"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Development.s": {
+      "h": "df30ffb7aaad",
+      "t": "لم نتمكن من التحقق من سجل إصدارات كامل لتطبيق Calendar في Agent-Native Desktop."
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا يوجد سجل عام"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Features.s": {
+      "h": "13e68b0c5cbd",
+      "t": "لم نتمكن من التحقق من ميزات كافية لتقييم Agent-Native Calendar، بما فيها تذكيرات الحجز والتحقق من التعارضات بين التقاويم."
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Features.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيّم"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Overall.s": {
+      "h": "878efe458512",
+      "t": "لم نتمكن من تقييم ميزات Agent-Native Calendar أو توافقه مع الملفات أو تطويره، لذا لا يحصل على تقييم إجمالي."
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Overall.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيَّم"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
+      "h": "46c7ff17af4a",
+      "t": "لم نقس أوقات استخدام هذه التطبيقات بعد. يعمل Google Calendar مع خوادم Google، لذا يتطلب الاختبار العادل منع اتصال الإنترنت من التأثير في النتيجة."
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبَر"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
+      "h": "7d54035ebbb5",
+      "t": "لم نتحقق من 10 آراء مباشرة المطلوبة لتقييم آراء المستخدمين عن Agent-Native Calendar."
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدًا"
+    },
+    "gr:reviews/calendar:Google Calendar:Compatibility.s": {
+      "h": "eec26c33b272",
+      "t": "لم نراجع عددًا كافيًا من ملفات التقويم لنعرف ما إذا كانت الأحداث المتكررة والمناطق الزمنية ستبقى كما هي عند العودة إلى Google Calendar."
+    },
+    "gr:reviews/calendar:Google Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيَّم"
+    },
+    "gr:reviews/calendar:Google Calendar:Development.s": {
+      "h": "61e760518cfc",
+      "t": "لا توضّح إعلانات Google التحديثات التي وصلت إلى Calendar على الويب في كل شهر راجعناه."
+    },
+    "gr:reviews/calendar:Google Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا يوجد سجل علني"
+    },
+    "gr:reviews/calendar:Google Calendar:Performance.s": {
+      "h": "46c7ff17af4a",
+      "t": "لم نقِس مدة استخدام هذه التطبيقات بعد. يعمل Google Calendar مع خوادم Google، لذا يتطلب الاختبار العادل منع اتصال الإنترنت من التأثير في النتيجة."
+    },
+    "gr:reviews/calendar:Google Calendar:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبَر"
+    }
+  }
+}

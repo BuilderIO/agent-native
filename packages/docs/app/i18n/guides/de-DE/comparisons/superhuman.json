@@ -5,8 +5,8 @@
       "t": "Mit Superhuman können Sie Ihr Postfach aufteilen und es von der Tastatur aus abarbeiten. **Wie viel von dieser Routine können Sie kostenlos behalten, auf Ihrem Computer oder im Browser?**"
     },
     "alt:superhuman:overview": {
-      "h": "7d313d7c5019",
-      "t": "Thunderbird ist das kostenlose Desktop-Postfach, für Gmail und Microsoft 365 gleichermaßen. Agent-Native Mail ist die leichtere Web-Option für Gmail und noch in Alpha. Wenn Sie sich auf die Lesebestätigungen oder die Tastaturroutine von Superhuman verlassen, prüfen Sie diese zuerst."
+      "h": "7bedda53f455",
+      "t": "Thunderbird ist der kostenlose Desktop-Posteingang, für Gmail ebenso wie für Microsoft 365. Agent-Native Mail ist die schlankere Web-Option für Gmail und befindet sich noch in der Alpha-Phase.\n\nWenn Sie auf Superhuman-Lesebestätigungen oder Ihre Tastatur-Routine angewiesen sind, prüfen Sie diese zuerst."
     },
     "alt:superhuman:orig.intro": {
       "h": "e2fdaecd4ff0",
@@ -88,10 +88,6 @@
       "h": "1e0045b3a19c",
       "t": "Thunderbird mit Ordnern links, einer Liste von Bestellungen in der Mitte und einer geöffneten Bestellung rechts"
     },
-    "alt:superhuman:app:thunderbird.slides[0].caption": {
-      "h": "d2df74dd51b4",
-      "t": "Das Studio und seine E-Mails sind erfunden."
-    },
     "alt:superhuman:app:thunderbird.slides[1].alt": {
       "h": "6a76a8f6b778",
       "t": "Das Fenster Filterregeln von Thunderbird, eingestellt, um Nachrichten über Bestellungen in einen Ordner zu verschieben und zu markieren"
@@ -157,16 +153,16 @@
       "t": "Das Postfach von Agent-Native Mail, mit Nachrichten sortiert in Hoch, Mittel und Niedrig, unter Tabs für Alle, Wichtig, Andere und Studio"
     },
     "alt:superhuman:app:mail.slides[0].caption": {
-      "h": "0ac1a91ff28a",
-      "t": "Der Mod Priority Inbox ist hier hinzugefügt."
+      "h": "614b529a73ab",
+      "t": "Mit unserem Priority Inbox-Mod."
     },
     "alt:superhuman:app:mail.slides[1].alt": {
       "h": "5ef1fd45a529",
       "t": "Eine Antwort in Agent-Native Mail, bei der der Mod Unanswered questions auflistet, was die Antwort nicht abgedeckt hat"
     },
     "alt:superhuman:app:mail.slides[1].caption": {
-      "h": "818f3b3ad316",
-      "t": "In diesem veröffentlichten Beispiel weist der Mod Unanswered questions von Agent-Native Mail auf eine Frage hin, die die Antwort verpasst hat."
+      "h": "2c4be0a54110",
+      "t": "Mit unserem Unanswered questions-Mod."
     },
     "alt:superhuman:app:mail.rev.intro": {
       "h": "47894e720982",
@@ -221,48 +217,20 @@
       "t": "Thunderbird besuchen"
     },
     "alt:superhuman:cred[0].text": {
-      "h": "72e53b581ec0",
-      "t": "Bild zu Thunderbird: Das Studio und seine E-Mails sind erfunden."
-    },
-    "alt:superhuman:cred[1].text": {
-      "h": "23ce0891d39d",
-      "t": "Bilder zu Agent-Native Mail: Der Mod Priority Inbox ist in einem Bild hinzugefügt. In diesem veröffentlichten Beispiel weist der Mod Unanswered questions in einem anderen Bild auf eine Frage hin, die die Antwort verpasst hat."
-    },
-    "alt:superhuman:cred[2].text": {
-      "h": "aba83b316dd9",
-      "t": "Bild zu Unanswered questions: Ein Ausschnitt unseres eigenen Mod-Bildes, das erfundene E-Mails zeigt."
-    },
-    "orig:superhuman:plans": {
-      "h": "67c6243162de",
-      "t": "Superhuman Mail hat keinen kostenlosen Tarif. Starter kostet $30 pro Person und Monat, oder $25 pro Monat bei jährlicher Abrechnung. Business kostet $40, oder $33 pro Monat bei jährlicher Abrechnung, und fügt automatische Entwürfe und Fragen zu Ihren E-Mails hinzu. US-Preise, geprüft im Dezember 2026."
-    },
-    "orig:superhuman:guideLink": {
-      "h": "0328d2c06969",
-      "t": "Kostenlose Superhuman-Alternativen ansehen"
-    },
-    "orig:superhuman:ifLink": {
-      "h": "3f5d8ef625c5",
-      "t": "Superhuman auf seiner Website ansehen"
-    },
-    "orig:superhuman:ch[0].fit": {
-      "h": "8c4d212958f7",
-      "t": "für ein Postfach rund um KI"
-    },
-    "orig:superhuman:ch[1].fit": {
-      "h": "4cd3b22c46fe",
-      "t": "für eine schnelle Gmail-App für den Mac"
+      "h": "25c23df5bcad",
+      "t": "Agent-Native Mail-Bilder: mit unseren Mods Priority Inbox und Unanswered questions."
     },
     "cmp:superhuman:takeaway": {
       "h": "6dabae77975e",
       "t": "**Probieren Sie zuerst Thunderbird aus, wenn Sie ein kostenloses Desktop-Postfach möchten.** Behalten Sie Superhuman, wenn Sie sich auf seine Tastaturroutine oder Lesebestätigungen verlassen. **Probieren Sie Agent-Native Mail neben Thunderbird oder Superhuman aus, wenn Sie Gmail nutzen und ein kostenloses Web-Postfach möchten.**"
     },
     "cmp:superhuman:method": {
-      "h": "563d1f5d0e26",
-      "t": "Die Angaben zu Superhuman stammen aus seinen Tarifen und Hilfeseiten, und wir haben es nicht benutzt. Diese Seite behandelt die neuere Web-App Agent-Native Mail. Wir haben ihre Auflistung in Apps & Mods und veröffentlichte Mod-Bilder benutzt. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir bewerten die Funktionen einer App nicht, solange die unbekannten ihren Grad ändern könnten. Wir entwickeln Agent-Native Mail. Die Angaben zu Thunderbird stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeitversion, unter Linux mit erfundenen E-Mails und Terminen geöffnet. Wir haben kein Konto verbunden oder seine Funktionen getestet. Die Quellen für Nutzer-Feedback jeder App sind bei ihren Berichten aufgeführt. Ein Grad für Nutzer-Feedback braucht 40 Berichte. Kompatibilität gilt hier nicht. Alle drei Apps öffnen dasselbe Postfach, und keine hat ein eigenes Dateiformat, das eine andere App öffnen könnte. Die Funktionen „E-Mails suchen“ und „Dateien anhängen“ haben wir aus der Funktionentabelle gelassen, weil wir sie in Superhuman nicht prüfen konnten."
+      "h": "577fe5f19335",
+      "t": "Die Angaben zu Superhuman stammen aus den Tarifen, Hilfeseiten und dem Community-Forum. Wir haben Superhuman nicht verwendet. Diese Seite behandelt die neuere Web-App Agent-Native Mail. Wir haben den Eintrag in Apps & Mods und veröffentlichte Mod-Bilder verwendet. Was wir nicht bestätigen konnten, ist als unbekannt gekennzeichnet. Wir bewerten die Funktionen einer App nicht, solange unbekannte Angaben ihre Bewertung verändern könnten. Wir entwickeln Agent-Native Mail. Die Angaben zu Thunderbird stammen aus dem öffentlichen Code und den Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, die Langzeitversion, unter Linux mit erfundenen E-Mails und Terminen geöffnet. Wir haben kein Konto verbunden und keine Funktionen getestet. Die Quellen zum Nutzer-Feedback der jeweiligen App sind bei den entsprechenden Berichten aufgeführt. Für eine Bewertung des Nutzer-Feedbacks sind 10 Berichte nötig. Kompatibilität ist hier nicht relevant. Alle drei Apps öffnen dasselbe Postfach, und keine hat ein eigenes Dateiformat, das eine andere App öffnen könnte. E-Mails suchen und Dateien anhängen haben wir aus der Funktionstabelle weggelassen, weil wir diese Funktionen in Superhuman nicht prüfen konnten."
     },
     "cmp:superhuman:row:accounts.note": {
-      "h": "e43ecb1dc696",
-      "t": "Der Modus Vereinigte Ordner von Thunderbird bringt Konten in einer Liste zusammen. Wir haben das für Superhuman oder Agent-Native Mail nicht bestätigt."
+      "h": "0e247720e8b3",
+      "t": "Der Modus „Unified Folders“ von Thunderbird führt Konten in einer gemeinsamen Liste zusammen. Agent-Native Mail bündelt mehrere Gmail-Konten in einem Posteingang. Superhuman unterstützt mehrere Konten, aber im November 2025 schrieb der Community-Leiter, dass kein gemeinsamer Posteingang geplant sei."
     },
     "cmp:superhuman:row:split.note": {
       "h": "b1189f6c0d58",
@@ -273,52 +241,52 @@
       "t": "Die Auflistung von Agent-Native Mail sagt, Sie können Ihr Postfach von der Tastatur aus abarbeiten. Thunderbird hat Tastaturbefehle, einschließlich einer Schaltfläche für seine Filterleiste, ist aber nicht darum gebaut, E-Mails allein von der Tastatur aus abzuarbeiten."
     },
     "cmp:superhuman:row:snooze.note": {
-      "h": "16fda9637f46",
-      "t": "In Agent-Native Mail nicht bestätigt. In Thunderbird wurde kein Zurückstellen einer Nachricht gefunden. Sie können sie archivieren oder ungelesen lassen."
+      "h": "061e96ec6ff6",
+      "t": "Agent-Native Mail stellt eine Nachricht bis zu einem von Ihnen gewählten Zeitpunkt zurück. In Thunderbird haben wir keine Funktion gefunden, mit der sich eine Nachricht zurückstellen lässt. Sie können sie archivieren oder als ungelesen markieren."
     },
     "cmp:superhuman:row:send-later.note": {
-      "h": "37e3a8d7c7ac",
-      "t": "In Agent-Native Mail nicht bestätigt. Später senden von Thunderbird speichert eine Nachricht zum späteren Senden, statt sie jetzt zu senden. In der eingebauten App wurde keine Option zur Wahl der Uhrzeit gefunden."
+      "h": "d8a388072f77",
+      "t": "Agent-Native Mail sendet später zu einem von Ihnen gewählten Zeitpunkt. Thunderbirds „Send Later“ speichert eine Nachricht zum späteren Senden, statt sie sofort zu verschicken. In der integrierten App haben wir keine Option gefunden, einen Zeitpunkt auszuwählen."
     },
     "cmp:superhuman:row:reminders.note": {
-      "h": "a07d49d8b385",
-      "t": "In Agent-Native Mail nicht bestätigt. In Thunderbird wurde keine Option „erinnere mich, wenn niemand antwortet“ gefunden. Seine Erinnerungen gelten für Kalendereinträge und für einen vergessenen Anhang beim Schreiben."
+      "h": "ff09c291376b",
+      "t": "In Agent-Native Mail haben wir keine Option „Erinnere mich, wenn niemand antwortet“ gefunden. Auch in Thunderbird haben wir diese Option nicht gefunden. Die Erinnerungen dort gelten für Kalendertermine und für vergessene Anhänge beim Schreiben."
     },
     "cmp:superhuman:row:auto-archive.note": {
-      "h": "325ba03c586b",
-      "t": "In Agent-Native Mail nicht bestätigt. Die Filter von Thunderbird können neue E-Mails beim Eintreffen in Ordner ablegen."
+      "h": "eff7fbe248e8",
+      "t": "Agent-Native Mail sortiert E-Mails automatisch anhand von Regeln, die Sie in einfachen Worten beschreiben, auch durch Archivieren. Thunderbirds Filter können neue E-Mails beim Eintreffen in Ordner einsortieren."
     },
     "cmp:superhuman:row:offline.note": {
-      "h": "f514f76d43e7",
-      "t": "In Agent-Native Mail noch nicht ausprobiert. Thunderbird kann offline starten und behält Kopien Ihrer E-Mails auf dem Computer."
+      "h": "a7a45087d3d6",
+      "t": "Agent-Native Mail benötigt eine Verbindung. Einen Offline-Modus haben wir dort nicht gefunden. Thunderbird lässt sich offline starten und speichert Kopien Ihrer E-Mails auf dem Computer."
     },
     "cmp:superhuman:row:snippets.note": {
-      "h": "9ce32b5fd165",
-      "t": "In Agent-Native Mail nicht bestätigt. Thunderbird kann eine Nachricht als Vorlage speichern und mit dieser Vorlage antworten. Das verwendet eine ganze Nachricht wieder, nicht ein Snippet, das in jede Antwort eingesetzt wird."
+      "h": "2c81428c9b84",
+      "t": "Agent-Native Mail bietet Textbausteine, die Sie in jede Antwort einfügen können. In Thunderbird können Sie eine Nachricht als Vorlage speichern und mit dieser Vorlage antworten. Dabei wird eine ganze Nachricht wiederverwendet, kein Textbaustein, den Sie in eine beliebige Antwort einfügen."
     },
     "cmp:superhuman:row:block.note": {
-      "h": "6f9ad2530731",
-      "t": "In Agent-Native Mail nicht bestätigt. Thunderbird zeigt eine Schaltfläche Abbestellen für Newsletter. Einen Absender zu blockieren heißt, eine eigene Filterregel zu erstellen."
+      "h": "d1c367153eb5",
+      "t": "Agent-Native Mail zeigt bei Mailinglisten eine Abmeldeschaltfläche an. Eine Möglichkeit, Absender zu blockieren, haben wir dort nicht gefunden. Thunderbird zeigt bei Mailinglisten eine Schaltfläche zum Abmelden an. Um einen Absender zu blockieren, müssen Sie selbst eine Filterregel erstellen."
     },
     "cmp:superhuman:row:summaries.note": {
-      "h": "b3a187ef5a9d",
-      "t": "In Agent-Native Mail nicht bestätigt. In Thunderbird wurden keine eingebauten schriftlichen Zusammenfassungen gefunden. Sein Bereich Nachrichten-Zusammenfassung listet nur die von Ihnen ausgewählten Nachrichten."
+      "h": "40647820c090",
+      "t": "Agent-Native Mail fasst eine Unterhaltung zusammen, wenn Sie darum bitten. In Thunderbird haben wir keine integrierten schriftlichen Zusammenfassungen gefunden. Der Bereich „Message Summary“ listet nur die von Ihnen ausgewählten Nachrichten auf."
     },
     "cmp:superhuman:row:ask.note": {
-      "h": "61c590abeb3f",
-      "t": "Superhuman braucht seinen Business-Tarif. In Agent-Native Mail nicht bestätigt. In Thunderbird wurde keine eingebaute Möglichkeit gefunden, Fragen zu Ihren E-Mails zu stellen."
+      "h": "7ce8991b9d63",
+      "t": "Superhuman erfordert den Business-Tarif. In Agent-Native Mail können Sie dem Agenten Fragen zu Ihren E-Mails stellen. In Thunderbird haben wir keine integrierte Möglichkeit gefunden, Fragen zu Ihren E-Mails zu stellen."
     },
     "cmp:superhuman:row:auto-drafts.note": {
-      "h": "6b1d52fde0bd",
-      "t": "Superhuman braucht seinen Business-Tarif. In Agent-Native Mail noch nicht bestätigt. In Thunderbird wurden keine eingebauten Antworten gefunden, die entworfen werden, bevor Sie fragen."
+      "h": "7e43d55deaff",
+      "t": "Superhuman erfordert den Business-Tarif. In Agent-Native Mail kann der Agent auf Ihre Anfrage Antwortentwürfe erstellen. Entwürfe, die schon vor dem Öffnen einer Nachricht bereitstehen, haben wir nicht gefunden. In Thunderbird haben wir keine integrierte Funktion gefunden, die Antworten erstellt, bevor Sie darum bitten."
     },
     "cmp:superhuman:row:opens.note": {
-      "h": "d17c71672f60",
-      "t": "Agent-Native Mail hat eine Einstellung dafür, standardmäßig aus, aber wir haben sie nicht ausprobiert. Thunderbird kann für jede Nachricht um eine Lesebestätigung bitten, aber das hängt davon ab, ob die Mail-App der anderen Person eine zurückschickt."
+      "h": "0ed05ab655b4",
+      "t": "Agent-Native Mail kann Öffnungen und Klicks bei von Ihnen gesendeten E-Mails erfassen, wenn Sie das Tracking einschalten. Standardmäßig ist es ausgeschaltet. Thunderbird kann für jede Nachricht eine Lesebestätigung anfordern. Ob eine zurückkommt, hängt jedoch davon ab, ob die Mail-App der anderen Person eine sendet."
     },
     "cmp:superhuman:row:share.note": {
-      "h": "a3710da59e11",
-      "t": "In Agent-Native Mail nicht bestätigt. Thunderbird kann einen Link zu einer Nachricht kopieren, aber er öffnet in einer Mail-App, nicht auf einer Webseite, und niemand kann ihn kommentieren."
+      "h": "9c36a83e6bd3",
+      "t": "Agent-Native Mail kann einen Link zu einer Unterhaltung kopieren. Eine Kommentarfunktion haben wir dort nicht gefunden. Thunderbird kann einen Link zu einer Nachricht kopieren. Dieser öffnet sich jedoch in einer Mail-App und nicht auf einer Webseite, und niemand kann die Nachricht kommentieren."
     },
     "cmp:superhuman:row:gmail.note": {
       "h": "78e7cd649e9a",
@@ -329,12 +297,12 @@
       "t": "Superhuman funktioniert mit Gmail und Microsoft 365. Die Version von Agent-Native Mail, die am 23. Dezember 2026 live war, verbindet sich nur mit Gmail. Sie können ein Microsoft 365-Konto in Thunderbird einrichten. Wir haben nicht bestätigt, dass das Senden funktioniert, prüfen Sie das also, bevor Sie sich für die Arbeit darauf verlassen."
     },
     "cmp:superhuman:row:phone.note": {
-      "h": "1bf889eb9645",
-      "t": "Thunderbird hat eine Android-App, aber seine iPhone-App wird noch gebaut. Wir haben keine Telefon-App für Superhuman oder Agent-Native Mail bestätigt."
+      "h": "dad18b11c980",
+      "t": "Thunderbird hat eine Android-App, die iPhone-App ist jedoch noch in Entwicklung. Superhuman hat Apps für iPhone und Android. Agent-Native Mail hat keine eigene Smartphone-App."
     },
     "cmp:superhuman:row:desktop.note": {
-      "h": "22c99eb649ab",
-      "t": "Agent-Native Mail öffnet sich in der Agent-Native Desktop-App, statt eine eigene zu haben. Thunderbird ist eine Desktop-App für Windows, Mac und Linux."
+      "h": "1353227579f4",
+      "t": "Superhuman hat Desktop-Apps für Mac und Windows. Agent-Native Mail wird in der Agent-Native-Desktop-App geöffnet und hat keine eigene App. Thunderbird ist eine Desktop-App für Windows, Mac und Linux."
     },
     "cmp:superhuman:fb[0].love": {
       "h": "2c20957ad3dc",
@@ -359,6 +327,66 @@
     "cmp:superhuman:fb[0].q[1].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "cmp:superhuman:qa[0][0]": {
+      "h": "84d452a540b7",
+      "t": "Funktioniert Agent-Native Mail mit Outlook?"
+    },
+    "cmp:superhuman:qa[0][1]": {
+      "h": "d13699ce59cd",
+      "t": "**Agent-Native Mail nicht.** Die am December 23, 2026 verfügbare Version verbindet sich nur mit Gmail. Superhuman funktioniert mit Gmail und Microsoft 365."
+    },
+    "cmp:superhuman:qa[0][2]": {
+      "h": "45887a1455a6",
+      "t": "Von Superhuman unterstützte Konten"
+    },
+    "cmp:superhuman:qa[1][0]": {
+      "h": "a3ac1dba6d5c",
+      "t": "Kann ich meine Superhuman-Splits mitnehmen?"
+    },
+    "cmp:superhuman:qa[1][1]": {
+      "h": "26a9aeb93e11",
+      "t": "**Verlassen Sie sich lieber nicht darauf.** Wir konnten nicht bestätigen, dass sich Ihre Splits übernehmen lassen. Prüfen Sie daher, ob Sie die für Sie wichtigen neu erstellen können."
+    },
+    "cmp:superhuman:qa[1][2]": {
+      "h": "93e599cd1fc2",
+      "t": "Agent-Native Mail ausprobieren"
+    },
+    "cmp:superhuman:qa[2][0]": {
+      "h": "bfe278910fb0",
+      "t": "Was kann Agent-Native Mail mit meinen E-Mails machen?"
+    },
+    "cmp:superhuman:qa[2][1]": {
+      "h": "e72fc09633b2",
+      "t": "**Laut unserer Datenschutzrichtlinie kann unsere Mail-App mit Ihrer Erlaubnis Ihre Nachrichten und Anhänge lesen, von Ihnen verfasste E-Mails senden sowie Labels und Gmail-Einstellungen ändern.** Die Richtlinie nennt nicht, für welche Version das gilt. Sie besagt, dass diese Informationen weder verkauft noch für Werbung oder zum Trainieren allgemeiner KI-Modelle verwendet werden."
+    },
+    "cmp:superhuman:qa[2][2]": {
+      "h": "3b497187f026",
+      "t": "So verarbeitet Agent-Native Google-Daten"
+    },
+    "cmp:superhuman:qa[3][0]": {
+      "h": "d7bb95013f41",
+      "t": "Kann ich während meiner Entscheidung mehr als eine App nutzen?"
+    },
+    "cmp:superhuman:qa[3][1]": {
+      "h": "5c307f636cf8",
+      "t": "**Alle drei funktionieren mit Gmail.** Sie können Superhuman weiter nutzen, während Sie entscheiden, ob Thunderbird oder Agent-Native Mail besser zu Ihnen passt."
+    },
+    "cmp:superhuman:qa[3][2]": {
+      "h": "c3f1f667bef6",
+      "t": "Die Tarife von Superhuman"
+    },
+    "cmp:superhuman:qa[4][0]": {
+      "h": "2f49dcf829f0",
+      "t": "Sollte ich Superhuman wegen der Lesebestätigungen behalten?"
+    },
+    "cmp:superhuman:qa[4][1]": {
+      "h": "8c5163393738",
+      "t": "**Ja, wenn Sie darauf angewiesen sind.** Agent-Native Mail hat eine Einstellung zum Erfassen von Öffnungen. Sie ist standardmäßig ausgeschaltet, und wir haben sie nicht ausprobiert. Betrachten Sie Lesebestätigungen als Hinweis, denn die Person, der Sie geschrieben haben, kann das Tracking blockieren, auf dem sie beruhen."
+    },
+    "cmp:superhuman:qa[4][2]": {
+      "h": "7f83424b52ad",
+      "t": "So funktionieren die Lesestatus von Superhuman"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.s": {
       "h": "c5858f312fc8",
@@ -393,16 +421,16 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:Performance.s": {
-      "h": "572649663593",
-      "t": "Wir haben diese Apps nicht gemessen, weil wir kein bezahltes Superhuman-Konto zum Testen haben."
+      "h": "6390bc643520",
+      "t": "Wir haben die Geschwindigkeit dieser Apps nicht gemessen. Superhuman erfordert einen kostenpflichtigen Tarif."
     },
     "gr:alternatives/superhuman:Agent-Native Mail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
-      "h": "26a9fce3cdf2",
-      "t": "Wir haben die 40 aus erster Hand stammenden Meinungen nicht verifiziert, die nötig sind, um Nutzer-Feedback für Agent-Native Mail zu bewerten."
+      "h": "66cf4d9d547e",
+      "t": "Wir konnten die 10 Erfahrungsberichte, die für eine Bewertung des Nutzer-Feedbacks zu Agent-Native Mail nötig sind, nicht verifizieren."
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -424,49 +452,25 @@
       "h": "5f1009f86533",
       "t": "Kein öffentlicher Nachweis"
     },
-    "gr:alternatives/superhuman:Superhuman:Features.s": {
-      "h": "a6c52b7b1664",
-      "t": "Wir konnten einige seiner Funktionen nicht bestätigen, und sie könnten den Grad ändern."
-    },
-    "gr:alternatives/superhuman:Superhuman:Features.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
-    "gr:alternatives/superhuman:Superhuman:Overall.s": {
-      "h": "654db8e85ebe",
-      "t": "Wir konnten die Funktionen oder die Entwicklung von Superhuman nicht bewerten, also hat es keinen Gesamtgrad."
-    },
-    "gr:alternatives/superhuman:Superhuman:Overall.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "gr:alternatives/superhuman:Superhuman:Performance.s": {
-      "h": "572649663593",
-      "t": "Wir haben diese Apps nicht gemessen, weil wir kein bezahltes Superhuman-Konto zum Testen haben."
+      "h": "6390bc643520",
+      "t": "Wir haben die Geschwindigkeit dieser Apps nicht gemessen. Superhuman erfordert einen kostenpflichtigen Tarif."
     },
     "gr:alternatives/superhuman:Superhuman:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/superhuman:Thunderbird:Compatibility.s": {
-      "h": "c5858f312fc8",
-      "t": "Alle drei öffnen dasselbe Postfach. Wir haben nicht getestet, wie gut Regeln, Signaturen und Einstellungen übertragen werden."
-    },
-    "gr:alternatives/superhuman:Thunderbird:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:alternatives/superhuman:Thunderbird:Performance.s": {
-      "h": "54491238d82d",
-      "t": "Wir haben Thunderbird nicht gegen Superhuman gemessen, weil wir kein bezahltes Superhuman-Konto zum Testen haben."
+      "h": "a4ec961004e9",
+      "t": "Wir haben Thunderbird nicht mit Superhuman verglichen, dessen Nutzung einen kostenpflichtigen Tarif erfordert."
     },
     "gr:alternatives/superhuman:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
     "gr:alternatives/superhuman:Thunderbird:User feedback.s": {
-      "h": "73700a6d5bf0",
-      "t": "Wir haben die 40 aus erster Hand stammenden Meinungen nicht verifiziert, die nötig sind, um Nutzer-Feedback für Thunderbird zu bewerten."
+      "h": "91f8ff25b070",
+      "t": "Wir konnten die 10 Erfahrungsberichte, die für eine Bewertung des Nutzer-Feedbacks zu Thunderbird nötig sind, nicht verifizieren."
     },
     "gr:alternatives/superhuman:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",

@@ -1,0 +1,548 @@
+{
+  "units": {
+    "rev:lightcraft:title": {
+      "h": "f6f6a28fad85",
+      "t": "Análise do LightCraft: ele pode substituir o Lightroom em 2027?"
+    },
+    "rev:lightcraft:desc": {
+      "h": "187905c3ab23",
+      "t": "O LightCraft tem uma interface parecida com a do Lightroom. As exportações de arquivos RAW grandes travaram na versão web que testamos, então pausamos o Get por enquanto."
+    },
+    "rev:lightcraft:edition": {
+      "h": "7d2cefcb230d",
+      "t": "Dezembro de 2026 · Testamos as versões 0.22.0 e 0.23.0 da versão web e o app para Mac."
+    },
+    "rev:lightcraft:intro": {
+      "h": "59746518ff85",
+      "t": "O LightCraft deixa as fotos, as classificações e os controles deslizantes onde um usuário do Lightroom esperaria encontrá-los. Mas seus arquivos RAW favoritos vão continuar com a mesma aparência?"
+    },
+    "rev:lightcraft:v.intro": {
+      "h": "eaa8c05957af",
+      "t": "O LightCraft armazena os originais no seu computador e não cobra assinatura. Algumas cores de arquivos RAW podem ficar diferentes das do Lightroom. **Pausamos o Get porque a versão web travou durante a exportação de arquivos RAW grandes.** Nossas edições continuaram lá quando reabrimos o app."
+    },
+    "rev:lightcraft:v.good[0]": {
+      "h": "13ddecaed905",
+      "t": "**Você pode conferir o foco de duas fotos ao mesmo tempo.** No LightCraft para Mac, amplie uma foto e a outra acompanha o zoom. Você pode avaliar sua favorita sem sair da comparação."
+    },
+    "rev:lightcraft:v.good[1]": {
+      "h": "e62657a2560c",
+      "t": "**O app para desktop consegue ler predefinições do Lightroom.** Os criadores dizem que ele aceita arquivos .xmp e .lrtemplate. Confira as cores depois, principalmente se a predefinição precisar de um perfil separado."
+    },
+    "rev:lightcraft:v.good[2]": {
+      "h": "0a46269af543",
+      "t": "**Seus originais continuam no mesmo lugar.** Os criadores do LightCraft dizem que o app para desktop salva as edições separadamente no seu computador."
+    },
+    "rev:lightcraft:v.bad[0]": {
+      "h": "55958cd659a7",
+      "t": "**Experimente exportar uma cópia antes de transferir uma sessão de fotos.** Na versão web, seis de oito lotes que continham uma foto de 42 megapixels travaram. O mesmo aconteceu com as quatro exportações individuais de 45 a 60 megapixels. Em outro lote com 20 fotos RAW grandes, nenhuma das cinco tentativas de exportação gerou arquivos. Um lote com 14 fotos menores funcionou nas duas tentativas."
+    },
+    "rev:lightcraft:v.bad[1]": {
+      "h": "c61d1738030d",
+      "t": "**Confira as cores das fotos RAW.** Os criadores do LightCraft dizem que o app estima as cores de muitas câmeras usando o JPEG dentro do arquivo RAW. Usar as mesmas configurações dos controles deslizantes do Lightroom pode resultar em uma imagem diferente."
+    },
+    "rev:lightcraft:v.bad[2]": {
+      "h": "14e0a0944c09",
+      "t": "**Confira o que as máscaras automáticas selecionam.** Na versão web, a opção Sky selecionou parte das montanhas acima de um lago. A opção Subject selecionou uma área suave no meio da foto."
+    },
+    "rev:lightcraft:v.bad[3]": {
+      "h": "8b3982401f16",
+      "t": "**Você precisa fazer seus próprios backups.** O LightCraft não tem biblioteca na nuvem nem álbuns compartilhados na web. Continue usando o Lightroom se quiser começar a editar no celular e terminar no laptop."
+    },
+    "rev:lightcraft:choice": {
+      "h": "69d707d2fa31",
+      "t": "Uma alternativa gratuita e de código aberto ao Lightroom para Mac, Windows e Linux"
+    },
+    "rev:lightcraft:reason": {
+      "h": "39a649d61bea",
+      "t": "O LightCraft funciona de forma parecida com o Lightroom, mantém suas fotos no seu próprio computador e é gratuito. Os criadores dizem que o app estima as cores RAW de muitas câmeras, então suas fotos podem ficar diferentes das do Lightroom."
+    },
+    "rev:lightcraft:win.alt": {
+      "h": "413757304d04",
+      "t": "Uma charneca roxa coberta de neblina ao nascer do sol no LightCraft para Mac, com miniaturas abaixo e controles deslizantes de luz e cor à direita"
+    },
+    "rev:lightcraft:slides[0].alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "Uma natureza-morta escura com frutas e vinho no LightCraft. Um oval brilhante se move da taça e da maçã cortada até as uvas e depois volta."
+    },
+    "rev:lightcraft:slides[0].clip.alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "Uma natureza-morta escura com frutas e vinho no LightCraft. Um oval brilhante se move da taça e da maçã cortada até as uvas e depois volta."
+    },
+    "rev:lightcraft:slides[1].alt": {
+      "h": "74cc23636793",
+      "t": "Duas fotos de uma charneca ao nascer do sol, lado a lado no LightCraft, com estrelas abaixo de cada uma"
+    },
+    "rev:lightcraft:slides[2].alt": {
+      "h": "bc8fb765869e",
+      "t": "Um farol branco, uma casa de madeira e uma árvore inclinada pelo vento à beira-mar no LightCraft. Um gradiente desce pela foto e a escurece do céu até a cerca, depois sobe de volta."
+    },
+    "rev:lightcraft:slides[2].clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "Um farol branco, uma casa de madeira e uma árvore inclinada pelo vento à beira-mar no LightCraft. Um gradiente desce pela foto e a escurece do céu até a cerca, depois sobe de volta."
+    },
+    "rev:lightcraft:slides[3].alt": {
+      "h": "e0cd53414bd6",
+      "t": "O LightCraft está com a paisagem de amostra LC01347, incluída no app, aberta. Ao arrastar o controle deslizante Exposure de 0.00 para +2.34, a imagem clareia e o histograma se desloca para a direita. Depois, um clique duplo no controle redefine Exposure para 0.00."
+    },
+    "rev:lightcraft:slides[3].clip.alt": {
+      "h": "e0cd53414bd6",
+      "t": "O LightCraft está com a paisagem de amostra LC01347, incluída no app, aberta. Ao arrastar o controle deslizante Exposure de 0.00 para +2.34, a imagem clareia e o histograma se desloca para a direita. Depois, um clique duplo no controle redefine Exposure para 0.00."
+    },
+    "rev:lightcraft:clip.alt": {
+      "h": "4b54470b166b",
+      "t": "A grade de fotos do LightCraft mostra bocas-de-leão, o Matterhorn e um farol no litoral. O Matterhorn é aberto em tamanho grande acima de uma faixa de miniaturas e, em seguida, a grade volta a aparecer."
+    },
+    "rev:lightcraft:headline": {
+      "h": "254fb6981b14",
+      "t": "Como é usar o LightCraft em comparação com o Lightroom?"
+    },
+    "rev:lightcraft:body": {
+      "h": "9ccbbc3b9981",
+      "t": "**Você não vai precisar reaprender o básico.** No LightCraft para Mac, luz, cor, efeitos e detalhes aparecem quase na mesma ordem que no Lightroom. Os criadores ainda chamam o app de software alfa, então guarde uma segunda cópia de tudo que não puder fotografar de novo."
+    },
+    "rev:lightcraft:result": {
+      "h": "70ff25b58446",
+      "t": "As classificações por estrelas continuam salvas depois que você reinicia o LightCraft para Mac e também são incluídas no JPEG exportado."
+    },
+    "rev:lightcraft:snag": {
+      "h": "29d359daaed7",
+      "t": "Use estrelas se quiser que a classificação acompanhe o JPEG. Encontramos as estrelas na exportação do app para Mac, mas não conseguimos encontrar a marca Pick."
+    },
+    "rev:lightcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:lightcraft:tradeoff": {
+      "h": "efbbceb7baaa",
+      "t": "**Escolha o Lightroom para editar no celular, sincronizar na nuvem ou compartilhar álbuns na web.** O LightCraft para Mac permite comparar, avaliar e editar fotos em um computador. A nota de Recursos avalia o app para desktop. O Get está pausado para a versão web, na qual verificamos apenas alguns recursos."
+    },
+    "rev:lightcraft:takeaway": {
+      "h": "24362d49ffd2",
+      "t": "**Experimente o LightCraft se você organiza e edita fotos em um só computador.** Comece com uma cópia de uma sessão de fotos já finalizada. Continue usando o Lightroom se você edita no celular, compartilha álbuns na web ou precisa que anos de edições finalizadas mantenham a mesma aparência."
+    },
+    "rev:lightcraft:feedback": {
+      "h": "463db13fb849",
+      "t": "Uma pessoa achou a interface do LightCraft muito parecida com a do Lightroom. Outra não conseguiu deixar as fotos com uma aparência boa, e uma terceira se decepcionou com as máscaras."
+    },
+    "rev:lightcraft:method[0][0]": {
+      "h": "a1ba25095097",
+      "t": "No LightCraft 0.23.0 para Mac, nossas fotos RAW da Canon abriram. Comparamos fotos e escurecemos um céu no Lightroom 10.1 e no LightCraft 0.23.0 para Mac. Aplicamos o gradiente separadamente em cada app, então as duas imagens cobrem áreas um pouco diferentes. Conferimos classificações e sinalizadores no Lightroom e no LightCraft 0.22.0 para Mac. Na versão web do LightCraft, desenhamos um gradiente sobre o céu de uma foto de um lago e definimos Exposure como +2.34. Em um JPEG da aurora boreal, definimos Noise Reduction como 58."
+    },
+    "rev:lightcraft:method[1][0]": {
+      "h": "5c54986fb86f",
+      "t": "Para conferir a classificação por estrelas, exportamos um JPEG do LightCraft 0.22.0 para Mac com Metadata definido como All. As cinco estrelas estavam nos dados EXIF e XMP do arquivo. Não encontramos a marca Pick em nenhum dos dois e não abrimos esse JPEG no Lightroom. "
+    },
+    "rev:lightcraft:method[1][1]": {
+      "h": "6a91b2367555",
+      "t": "Como verificamos o JPEG"
+    },
+    "rev:lightcraft:cred[0].text": {
+      "h": "c85389da36bd",
+      "t": "A imagem comparativa mostra o app do LightCraft para Mac."
+    },
+    "rev:lightcraft:compat.heading": {
+      "h": "cdad062b6eab",
+      "t": "Suas fotos RAW vão ficar boas no LightCraft?"
+    },
+    "rev:lightcraft:compat.body": {
+      "h": "72da0a30fc34",
+      "t": "**Espere ter que refazer parte do trabalho com as cores.** As configurações dos controles deslizantes do Lightroom produziram uma imagem diferente com os mesmos arquivos RAW da Canon no LightCraft. Se os clientes esperam que cada sessão mantenha a mesma aparência ou seu estilo depende de um resultado final específico, isso é um motivo para continuar usando o Lightroom.\n\nConfira também sua câmera. Para o LightCraft 0.23.0, os criadores verificaram arquivos de 557 dos 1,446 modelos de câmera da lista da Adobe. Eles dizem que alguns arquivos da Nikon, Olympus e OM System abrem apenas como prévias, então não é possível editar o arquivo RAW completo."
+    },
+    "rev:lightcraft:compat.evidence": {
+      "h": "6a7992a3fd0a",
+      "t": "O que os criadores do LightCraft dizem sobre arquivos RAW"
+    },
+    "rev:lightcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você traz"
+    },
+    "rev:lightcraft:compat.table.takeaway": {
+      "h": "f4150ccb4af8",
+      "t": "Experimente exportar suas próprias fotos RAW, uma de cada vez, e mantenha suas edições do Lightroom até ficar satisfeito com as cores."
+    },
+    "rev:lightcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:lightcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:lightcraft:compat.table.row[0].c[0]": {
+      "h": "b4e0d6264cd6",
+      "t": "Tamanho original até 42 MP"
+    },
+    "rev:lightcraft:compat.table.row[0].c[1]": {
+      "h": "f9dffab40b68",
+      "t": "Na versão web 0.23.0 do LightCraft, as cinco fotos de até 42 megapixels foram exportadas individualmente no tamanho original. As quatro fotos de 45 a 60 megapixels travaram o app sem aviso. Elas vieram de uma Nikon D850, Canon EOS R5, Fujifilm GFX 50R e Sony a7R IV."
+    },
+    "rev:lightcraft:compat.table.row[1].c[0]": {
+      "h": "ee28f82fe6a1",
+      "t": "6 de 8 lotes com uma foto de 42 MP travaram"
+    },
+    "rev:lightcraft:compat.table.row[1].c[1]": {
+      "h": "a0684f1f5add",
+      "t": "Não inclua arquivos maiores no lote. Conseguimos exportar conjuntos de 12 e 20 fotos quando nenhuma ultrapassava 30 megapixels."
+    },
+    "rev:lightcraft:compat.table.row[2].c[0]": {
+      "h": "60288ffb87d5",
+      "t": "Compatível com o app para desktop, segundo os criadores"
+    },
+    "rev:lightcraft:compat.table.row[2].c[1]": {
+      "h": "fd86e20b11d8",
+      "t": "Os criadores listam os dois formatos para o app para desktop. Na versão web, Import Profiles & Presets nunca abriu uma janela para escolher um arquivo. Confira as cores depois da importação, principalmente se a predefinição precisar de um perfil separado."
+    },
+    "rev:lightcraft:story:compare-shots.heading": {
+      "h": "aa134ac7778a",
+      "t": "O LightCraft é bom para escolher as melhores fotos?"
+    },
+    "rev:lightcraft:story:compare-shots.b[0].t[0]": {
+      "h": "e50aad40fc69",
+      "t": "**Sim, se você gosta de escolher pelo olhar.** Coloque duas fotos parecidas lado a lado no LightCraft para Mac e amplie. As duas se movem juntas, então fica fácil perceber qual está menos nítida, assim como no Lightroom. Os criadores do LightCraft dizem que o app também pode agrupar fotos parecidas e detectar imagens tremidas, mas não consegue identificar quando alguém está de olhos fechados. Em casamentos e retratos de grupo, você ainda precisaria conferir cada rosto.\n\n**Marque suas favoritas com estrelas.** Elas são incluídas no JPEG exportado, mas não encontramos nossa marca Pick no arquivo. Antes de exportar, clique apenas na foto que você quer, pois marcar uma favorita pode deixar as duas fotos selecionadas. Na versão Agent-Native, o mod Blink Compare opcional alterna entre duas fotos com o mesmo nível de zoom."
+    },
+    "rev:lightcraft:story:compare-shots.b[1].img[0].alt": {
+      "h": "5e2a3361dd84",
+      "t": "Duas fotos de uma charneca ao nascer do sol, lado a lado no LightCraft, com estrelas abaixo de cada uma"
+    },
+    "rev:lightcraft:story:compare-shots.b[1].img[1].alt": {
+      "h": "5a06ca0d7073",
+      "t": "Uma foto de flor ocupa a janela do LightCraft enquanto o mod Blink Compare mostra a segunda de duas versões"
+    },
+    "rev:lightcraft:story:compare-shots.b[1].img[1].detail": {
+      "h": "be84b228bb08",
+      "t": "mod Blink Compare"
+    },
+    "rev:lightcraft:story:compare-shots.credit[0]": {
+      "h": "91ba5444f5a8",
+      "t": "Mostrado com nosso "
+    },
+    "rev:lightcraft:story:compare-shots.credit[1]": {
+      "h": "b86bf4d55870",
+      "t": "Blink Compare"
+    },
+    "rev:lightcraft:story:compare-shots.credit[2]": {
+      "h": "ee51623ea85c",
+      "t": " mod."
+    },
+    "rev:lightcraft:story:darken-the-sky.heading": {
+      "h": "d74ac2afb0f2",
+      "t": "Você pode corrigir uma parte da foto no LightCraft?"
+    },
+    "rev:lightcraft:story:darken-the-sky.body": {
+      "h": "bdae7b254b5e",
+      "t": "**Um gradiente funciona bem para o céu.** Arraste de cima para baixo na foto para que o efeito desapareça antes de chegar ao chão. Uma sobreposição vermelha mostra quais áreas serão alteradas.\n\n**Confira a máscara antes de aplicar o efeito.** Na versão web do LightCraft, a seleção do céu sobre um lago incluiu parte das montanhas. Para retratos, o Lightroom consegue selecionar o cabelo ou a pele de uma pessoa. No LightCraft, você precisaria passar o pincel nessas áreas manualmente, o que leva tempo quando se trata de uma sessão inteira de fotos."
+    },
+    "rev:lightcraft:story:darken-the-sky.img[0].alt": {
+      "h": "76a8fb44a96a",
+      "t": "A foto da charneca no LightCraft, com uma sobreposição vermelha no céu e um painel de ferramentas de máscara"
+    },
+    "rev:lightcraft:story:darken-the-sky.img[1].alt": {
+      "h": "c90402500d4a",
+      "t": "A foto da charneca no Lightroom, com uma sobreposição vermelha no céu e uma lista de máscaras"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA e J. Hester (Arizona State University)"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA e Albert Zijlstra"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:qa[0][0]": {
+      "h": "273396ee0d19",
+      "t": "O LightCraft é mesmo grátis?"
+    },
+    "rev:lightcraft:qa[0][1]": {
+      "h": "bf7943f3e0d8",
+      "t": "Sim. É de código aberto e você não precisa de assinatura. Os criadores também vendem planos opcionais para criar imagens e vídeos com IA, e você pode editar fotos sem contratar um plano."
+    },
+    "rev:lightcraft:qa[0][2]": {
+      "h": "88cc977aa506",
+      "t": "O que os criadores cobram"
+    },
+    "rev:lightcraft:qa[1][0]": {
+      "h": "0da90bfa2112",
+      "t": "Posso transferir minha biblioteca do Lightroom Classic para o LightCraft?"
+    },
+    "rev:lightcraft:qa[1][1]": {
+      "h": "296a66c13b66",
+      "t": "O guia para desktop do LightCraft diz que o aplicativo lê seu catálogo sem alterá-lo e transfere classificações, sinalizações, palavras-chave, coleções e edições compatíveis. **As edições podem ficar diferentes**, e as Coleções inteligentes viram álbuns comuns. A versão web não tem um comando para isso."
+    },
+    "rev:lightcraft:qa[1][2]": {
+      "h": "3b2e358c1e54",
+      "t": "O que o LightCraft transfere do Lightroom"
+    },
+    "rev:lightcraft:qa[2][0]": {
+      "h": "0589bb2990c8",
+      "t": "Meus presets do Lightroom funcionam no LightCraft?"
+    },
+    "rev:lightcraft:qa[2][1]": {
+      "h": "e5ca4f24cd9e",
+      "t": "Os criadores do LightCraft dizem que o aplicativo para desktop lê presets do Lightroom e usa sua própria versão do Adobe Color. **Um preset que depende de um perfil separado pode não ter efeito visível na versão 0.23.0.** Na versão web, Import Profiles & Presets não abriu uma janela para escolher um arquivo."
+    },
+    "rev:lightcraft:qa[2][2]": {
+      "h": "381faac36c0f",
+      "t": "O relato sobre presets"
+    },
+    "rev:lightcraft:qa[3][0]": {
+      "h": "d52052b50dd4",
+      "t": "O LightCraft pode substituir o Pixelmator Pro?"
+    },
+    "rev:lightcraft:qa[3][1]": {
+      "h": "bb23b84e10c0",
+      "t": "Só para organizar e revelar fotos. O LightCraft não tem camadas nem texto que você possa editar depois, e a documentação diz que ele abre um arquivo do Photoshop como uma única imagem achatada. **Para pôsteres, colagens ou recortes, continue usando o Pixelmator Pro.**"
+    },
+    "rev:lightcraft:qa[3][2]": {
+      "h": "ef16e4557728",
+      "t": "LightCraft ao lado do Pixelmator Pro"
+    },
+    "rev:lightcraft:qa[4][0]": {
+      "h": "9ef90f8245d1",
+      "t": "Qual é a diferença entre a versão web do LightCraft e o aplicativo para Mac?"
+    },
+    "rev:lightcraft:qa[4][1]": {
+      "h": "d3d2ff130b91",
+      "t": "A versão web 0.23.0 do LightCraft não consegue importar um catálogo do Lightroom, e nenhuma janela para escolher um arquivo apareceu quando selecionamos Import Profiles & Presets. A versão web travou em 6 de 8 exportações em lote que incluíam uma foto RAW de 42 megapixels e em todas as exportações de uma única foto RAW de 45 megapixels ou mais. O lote separado de 20 fotos também usou a versão web 0.23.0. Uma das cinco tentativas foi executada em uma janela visível em um Mac mini M4 com macOS 27.2, e quatro foram executadas em segundo plano. Para o aplicativo para Mac, baixe o LightCraft com os criadores. Nossas imagens do campo de urzes no LightCraft mostram o aplicativo para Mac."
+    },
+    "rev:lightcraft:qa[4][2]": {
+      "h": "5f82c8293a8e",
+      "t": "Diferenças na versão Agent-Native"
+    },
+    "rev:lightcraft:rep:fb[0].love": {
+      "h": "0c16ef8d9df6",
+      "t": "Uma pessoa conseguiu **bons resultados sem precisar aprender muito**. Duas pessoas elogiaram a redução de ruído do Lightroom em fotos com ISO alto."
+    },
+    "rev:lightcraft:rep:fb[0].miss": {
+      "h": "db8a97c3252c",
+      "t": "**Pagar uma vez.** Quem edita algumas vezes por ano se incomoda com a cobrança mensal."
+    },
+    "rev:lightcraft:rep:fb[0].q[0].text": {
+      "h": "b0ecba5bd98c",
+      "t": "O Lightroom reduziu o tempo que eu levava para editar um lote de fotos de muitas horas para menos de uma hora, com resultados melhores e praticamente sem precisar aprender a usar."
+    },
+    "rev:lightcraft:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:lightcraft:rep:fb[0].q[1].text": {
+      "h": "f859e2c46213",
+      "t": "Usei bastante o RawTherapee, mas mudei para o Lightroom porque a redução de ruído é muito melhor."
+    },
+    "rev:lightcraft:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:lightcraft:rep:fb[0].q[2].text": {
+      "h": "0be67c44b170",
+      "t": "Meu caso de uso é editar algumas fotos a cada dois meses e melhorá-las usando o Lightroom. Para mim, não faz sentido pagar por ele todo mês."
+    },
+    "rev:lightcraft:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:lightcraft:rep:fb[1].love": {
+      "h": "e974b207ec88",
+      "t": "**Controles de edição de cor familiares.** Uma pessoa que testou a correção de cores achou o layout muito parecido com o do Lightroom."
+    },
+    "rev:lightcraft:rep:fb[1].miss": {
+      "h": "66abe1a20342",
+      "t": "**Cores melhores em arquivos RAW e máscaras confiáveis.**"
+    },
+    "rev:lightcraft:rep:fb[1].q[0].text": {
+      "h": "3ed2dc50e334",
+      "t": "Testei o Lightcraft (alternativa ao Lightroom) para corrigir algumas cores. Funcionou bem e a interface é muito parecida com a do Lightroom."
+    },
+    "rev:lightcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:lightcraft:rep:fb[1].q[1].text": {
+      "h": "d590a734211b",
+      "t": "Não consegui deixar nenhuma das minhas fotos bonita usando os fluxos de trabalho a que estava acostumado no Lightroom. Parecia barato, inacabado e mal dava para usar."
+    },
+    "rev:lightcraft:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:lightcraft:rep:fb[1].q[2].text": {
+      "h": "86bfc202cfee",
+      "t": "Achei o LightCraft legal até testar as máscaras. Eram muito ruins."
+    },
+    "rev:lightcraft:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "orig:lightroom:plans": {
+      "h": "451ef1dad60b",
+      "t": "O plano anual da Adobe nos EUA custa **US$ 11.99 por mês** e inclui Lightroom, Lightroom Classic e 1 TB de armazenamento online. O aplicativo para celular pode ser baixado gratuitamente, com atualizações pagas. Preços conferidos em dezembro de 2026."
+    },
+    "orig:lightroom:guideLink": {
+      "h": "ee8612879576",
+      "t": "Compare alternativas gratuitas ao Lightroom"
+    },
+    "orig:lightroom:win.alt": {
+      "h": "86a8ed973d5f",
+      "t": "Campo de urzes arroxeado e enevoado ao nascer do sol no Lightroom, com controles deslizantes de luz e cor à direita"
+    },
+    "orig:lightroom:slides[0].alt": {
+      "h": "86a8ed973d5f",
+      "t": "Campo de urzes arroxeado e enevoado ao nascer do sol no Lightroom, com controles deslizantes de luz e cor à direita"
+    },
+    "orig:lightroom:slides[1].alt": {
+      "h": "727fb8fd4e74",
+      "t": "Duas fotos do campo de urzes ao nascer do sol, lado a lado no Lightroom"
+    },
+    "orig:lightroom:slides[2].alt": {
+      "h": "c90402500d4a",
+      "t": "Foto do campo de urzes no Lightroom com uma sobreposição vermelha no céu e uma lista de máscaras"
+    },
+    "orig:lightroom:slides[3].alt": {
+      "h": "be6a8b6f0a13",
+      "t": "Grade de retratos de estúdio no Lightroom ao lado dos controles de seleção assistida"
+    },
+    "orig:lightroom:slides[4].alt": {
+      "h": "b702e4a10ff2",
+      "t": "A mesma foto de uma concha aberta no Lightroom em um computador, tablet e celular"
+    },
+    "orig:lightroom:ch[0].fit": {
+      "h": "e6437b3ed5f9",
+      "t": "para organizar uma grande coleção de fotos"
+    },
+    "orig:lightroom:perf.summary": {
+      "h": "440e001a6a71",
+      "t": "O darktable clareou 20 fotos RAW em cerca de um segundo e meio, um segundo mais rápido que o Lightroom Classic. Exportá-las como JPEGs em tamanho original levou cerca de 16 segundos no darktable e cerca de oito no Lightroom Classic. O RawTherapee ficou bem atrás nos dois casos, com cerca de dezesseis segundos e meio e pouco mais de um minuto. O Lightroom Classic levou cerca de cinco segundos e meio para mostrar as fotos novas. O RawTherapee e o darktable levaram meio segundo ou menos. O RawTherapee apenas abre a pasta, enquanto o darktable e o Lightroom Classic adicionam as fotos à biblioteca. Em uma exportação grande, o Lightroom Classic economiza mais tempo."
+    },
+    "orig:lightroom:perf.scope": {
+      "h": "88906e3a4010",
+      "t": "Tempos medianos de três tarefas com 20 fotos RAW, cinco rodadas cada · 24 e 25 de dezembro de 2026"
+    },
+    "orig:lightroom:perf.method": {
+      "h": "0a4bb5899821",
+      "t": "Cronometramos o darktable 5.8.0 e o Lightroom Classic 16.1 em 25 de dezembro de 2026, e o RawTherapee 5.13 em 24 de dezembro de 2026, em três Mac minis do mesmo modelo (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Em uma verificação padrão de velocidade, os três Macs ficaram dentro de uma variação de 4% entre si. Cada aplicativo recebeu as mesmas 20 fotos RAW de câmeras Canon, Sony, Nikon e Fujifilm, executou cada tarefa cinco vezes e usamos o tempo do meio. Os JPEGs foram salvos com qualidade 90 em sRGB. O cronômetro para quando a imagem deixa de mudar ou quando o último arquivo termina. Cada aplicativo recebe um décimo de segundo por tarefa sem desconto. Outra pessoa avaliou as imagens sem ver os tempos."
+    },
+    "orig:lightroom:perf.limits": {
+      "h": "abfc6cdcf2bc",
+      "t": "A exibição de fotos novas é cronometrada até que as 20 miniaturas terminem de carregar. O RawTherapee apenas abre a pasta. O darktable e o Lightroom Classic adicionam as fotos à biblioteca. O tempo do Lightroom Classic começa quando nosso cronômetro entrega a pasta, pois ele não a abre por conta própria. Essa entrega conta no tempo. O do RawTherapee começa com um clique na pasta, e o do darktable, com “add to library...”. A entrega levou 0.05 segundos. Sem ela, a nota do Lightroom Classic é 32.3, ainda um D. Para clarear, colamos +1.00 nas 20 fotos até que todas as miniaturas mostrem a nova versão. O darktable mostra as fotos mais claras como 1.70, pois aplica 0.70 automaticamente a cada foto RAW. Esvaziamos as miniaturas salvas do RawTherapee antes de cada rodada. O Lightroom Classic e o darktable começaram cada rodada com a biblioteca vazia. Desativamos as dicas de ferramenta no Lightroom Classic e no darktable, que aparecem quando o ponteiro fica parado sobre um botão. Escolhemos oito fotos seguidas no darktable em vez das cinco habituais, para que as 20 ficassem na tela. As escalas de qualidade JPEG dos aplicativos são diferentes, então qualidade 90 não corresponde exatamente à mesma configuração nos três. Se algum dos Macs fosse 5% mais rápido ou mais lento, todas as letras continuariam iguais. O cronômetro foi configurado para parar se outro aplicativo assumisse o controle, mas não registramos se algo cobriu brevemente a janela. Conferimos as configurações de importação do Lightroom Classic na prática, mas não novamente em cada rodada."
+    },
+    "orig:lightroom:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como cronometramos e todas as rodadas"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.heading": {
+      "h": "a319afab01c1",
+      "t": "Dá para escurecer o céu sem alterar as flores?"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.body": {
+      "h": "70aeb19b08d2",
+      "t": "**Um gradiente faz o ajuste desaparecer acima das flores.** A sobreposição vermelha no LightCraft para Mac mostra onde o céu vai escurecer."
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.img[0].alt": {
+      "h": "76a8fb44a96a",
+      "t": "Foto do campo de urzes no LightCraft com uma sobreposição vermelha no céu e um painel de ferramentas de máscara"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA e J. Hester (Arizona State University)"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA e Albert Zijlstra"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "gr:reviews/lightcraft:Adobe Lightroom:Compatibility.s": {
+      "h": "fc6f02fe9c28",
+      "t": "Não verificamos se o Lightroom mantém os ajustes editáveis quando fotos raw exportadas são abertas novamente."
+    },
+    "gr:reviews/lightcraft:Adobe Lightroom:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:reviews/lightcraft:LightCraft:Compatibility.s": {
+      "h": "bd28fdc496e0",
+      "t": "A documentação do LightCraft diz que ele lê algumas das edições do Lightroom, mas salva as próprias em um formato diferente. Não testamos os arquivos dele no Lightroom."
+    },
+    "gr:reviews/lightcraft:LightCraft:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:reviews/lightcraft:LightCraft:Performance.s": {
+      "h": "f6ed21f6ebfd",
+      "t": "No Chrome, a versão web do LightCraft (0.23.0) travou ao exportar um lote de 20 fotos raw e novamente com 12. Não conseguimos avaliar a velocidade."
+    },
+    "gr:reviews/lightcraft:LightCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Não avaliado"
+    }
+  }
+}

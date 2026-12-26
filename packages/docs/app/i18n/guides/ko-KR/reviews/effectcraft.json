@@ -1,0 +1,416 @@
+{
+  "units": {
+    "rev:effectcraft:title": {
+      "h": "f00c0aad9dc6",
+      "t": "EffectCraft 리뷰: 2027년 무료 After Effects 대안"
+    },
+    "rev:effectcraft:desc": {
+      "h": "b96f7f67fc11",
+      "t": "EffectCraft에서는 레이어, 키프레임, 그래프 편집기를 무료로 사용할 수 있습니다. 타이틀과 투명 배경 내보내기를 어떻게 처리하는지 확인해 보세요."
+    },
+    "rev:effectcraft:edition": {
+      "h": "8ee482a9aadc",
+      "t": "2026년 12월 · 0.26.0 웹 버전 Get 설치본에서 프로젝트 파일과 내보내기를 테스트하고, 0.27.0 Mac 명령줄 도구로 추가 내보내기를 테스트했습니다"
+    },
+    "rev:effectcraft:v.intro": {
+      "h": "818667680fbe",
+      "t": "EffectCraft는 구독 없이 익숙한 레이어와 키프레임을 제공합니다. 제작자들은 아직도 이 앱을 알파 버전이라고 부릅니다. 고객에게 편집 가능한 프로젝트를 약속하기 전에 내 채널용 타이틀을 먼저 만들어 보세요."
+    },
+    "rev:effectcraft:v.good[0]": {
+      "h": "5692c3223b81",
+      "t": "**타이틀의 움직임을 다듬을 수 있습니다.** EffectCraft 문서에는 레이어의 가속과 감속을 조절하는 Easy Ease와 그래프 편집기가 소개되어 있습니다."
+    },
+    "rev:effectcraft:v.good[1]": {
+      "h": "4ff52c298d89",
+      "t": "**After Effects를 사용할 수 없는 환경에서도 쓸 수 있습니다.** 브라우저에서 열리고 Linux에서도 실행됩니다. 다만 Linux 사용자 한 명은 드래그할 때마다 기다려야 했습니다. 또 다른 사용자는 최신 After Effects를 설치하기엔 macOS 버전이 너무 오래되어 EffectCraft를 사용했습니다."
+    },
+    "rev:effectcraft:v.good[2]": {
+      "h": "a0705a78dce9",
+      "t": "**타이틀의 투명 배경을 유지할 수 있습니다.** EffectCraft의 Mac 명령줄 도구로 만든 ProRes 4444 파일은 FFmpeg에서 다른 클립 위에 올렸을 때도 투명하게 표시됐습니다."
+    },
+    "rev:effectcraft:v.bad[0]": {
+      "h": "6ee4b5b807b2",
+      "t": "**사용을 결정하기 전에 MP4 내보내기를 확인하세요.** 설치되는 웹 버전 0.26.0에서 H.264 내보내기는 세 번 모두 실패했습니다. ProRes는 작동했습니다."
+    },
+    "rev:effectcraft:v.bad[1]": {
+      "h": "8ed3c0e4953a",
+      "t": "**After Effects 작업물을 그대로 옮기기는 어렵습니다.** 누락된 클립을 다시 지정한 뒤에도 테스트한 프로젝트 20개 중 원래 상태로 돌아온 것은 하나도 없었습니다. EffectCraft 웹 버전에서는 8개 프로젝트의 비디오 레이어가 사라졌고, 나머지 12개는 After Effects에서 색상 막대로 표시됐습니다. EffectCraft는 After Effects 플러그인을 실행하거나 .ffx 프리셋을 불러올 수도 없습니다."
+    },
+    "rev:effectcraft:v.bad[2]": {
+      "h": "a82b7f6f8d2f",
+      "t": "**긴 렌더링에는 메모리가 많이 필요합니다.** Mac 명령줄 도구로 1080p 영상을 CPU로 1분간 내보낼 때 메모리 사용량이 약 8 GB까지 올라갔습니다. 8 GB 노트북에서는 부담이 큽니다. 그래픽 카드로 렌더링한 한 사용자는 프레임이 진행될수록 비디오 메모리가 늘어나는 것을 확인했습니다."
+    },
+    "rev:effectcraft:choice": {
+      "h": "6b1e97f1ed3d",
+      "t": "Mac, Windows, Linux와 브라우저에서 사용할 수 있는 무료 오픈 소스 After Effects 대안"
+    },
+    "rev:effectcraft:reason": {
+      "h": "4cac7522a472",
+      "t": "EffectCraft 문서에는 After Effects와 비슷한 레이어, 키프레임, 그래프 편집기가 소개되어 있습니다. 사용하던 플러그인은 가져올 수 없습니다."
+    },
+    "rev:effectcraft:slides[0].alt": {
+      "h": "d80aa2aa22d1",
+      "t": "EffectCraft에서 가상의 Harbor Nights 타이틀 레이어 크기를 72px에서 92px로 키우는 모습."
+    },
+    "rev:effectcraft:slides[0].clip.alt": {
+      "h": "d80aa2aa22d1",
+      "t": "EffectCraft에서 가상의 Harbor Nights 타이틀 레이어 크기를 72px에서 92px로 키우는 모습."
+    },
+    "rev:effectcraft:headline": {
+      "h": "f090c8414057",
+      "t": "EffectCraft가 After Effects를 대체할 수 있나요?"
+    },
+    "rev:effectcraft:body": {
+      "h": "7e09388685a9",
+      "t": "**EffectCraft는 애니메이션 타이틀과 레이어 그래픽 작업에 적합합니다.** 가이드에서는 키프레임으로 각 레이어의 타이밍을 따로 조절하는 방법을 보여줍니다."
+    },
+    "rev:effectcraft:result": {
+      "h": "0e619ba27149",
+      "t": "**H.264 내보내기가 실패하면 ProRes를 사용하세요.** EffectCraft 웹 버전 0.26.0에서는 H.264 내보내기 세 번 모두 영상 파일을 만들지 못하고 실패했습니다. ProRes는 작동했습니다."
+    },
+    "rev:effectcraft:snag": {
+      "h": "8440ce1dae18",
+      "t": "Mac 명령줄 도구로 1080p 영상을 CPU에서 1분간 렌더링할 때 메모리 사용량이 약 8 GB까지 올라가 8 GB 노트북에서는 다른 앱을 실행할 여유가 거의 없었습니다. 데스크톱 앱의 GPU 렌더링은 측정하지 않았습니다."
+    },
+    "rev:effectcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:effectcraft:tradeoff": {
+      "h": "d54a670c319e",
+      "t": "EffectCraft 문서에는 트래킹, 키잉, 3D 카메라, 표현식, 수백 가지 효과가 소개되어 있습니다. **사용자가 모아 둔 플러그인이나 .ffx 프리셋은 실행할 수 없습니다.** 즐겨 쓰는 스타일이 그중 하나에 달려 있다면 직접 다시 만들어야 합니다."
+    },
+    "rev:effectcraft:takeaway": {
+      "h": "92552d0a3d3a",
+      "t": "**구독료가 부담스럽고 개인 채널이나 회사용 그래픽을 만든다면 EffectCraft를 선택하세요.** 고객이 프로젝트를 보내거나, 유료 플러그인이 작업 스타일의 일부이거나, 납품이 늦어지면 고객을 잃을 수 있다면 After Effects를 계속 사용하세요. EffectCraft 제작자들도 아직 알파 버전이라 고객 작업에는 권장하지 않는다고 합니다."
+    },
+    "rev:effectcraft:feedback": {
+      "h": "1ea277c3805d",
+      "t": "한 사용자는 최신 After Effects 버전을 실행하기에 너무 오래된 Mac에서 EffectCraft를 사용합니다. 또 다른 사용자는 그래픽 카드로 렌더링할 때 프레임마다 비디오 메모리 사용량이 늘었다고 했습니다."
+    },
+    "rev:effectcraft:method[0][0]": {
+      "h": "b9f27fe36549",
+      "t": "After Effects는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합에서는 만점으로 처리했습니다."
+    },
+    "rev:effectcraft:method[1][0]": {
+      "h": "2e97fa4e3937",
+      "t": "열기만 평가하기 위해 Fortiche의 py-aep 컬렉션에서 가져온 작은 프로젝트 16개를 사용했습니다. 공개된 데이터를 기준으로 구성 40개를 비교했습니다. 별도로 공개 영상 클립을 사용해 After Effects에서 서로 다른 프로젝트 20개를 만들었습니다. 다른 사람이 다운로드한 프로젝트는 사용하지 않았습니다. EffectCraft 웹 버전(0.26.0)에서는 직접 만든 프로젝트의 영상을 각각 다시 지정하기 전까지 찾을 수 없었습니다."
+    },
+    "rev:effectcraft:method[2][0]": {
+      "h": "d1bcd536a331",
+      "t": "파일을 확인하기 위해 각 프로젝트를 EffectCraft 웹 버전(0.26.0)에서 열고, 누락된 클립을 다시 지정한 뒤 타이틀을 편집하고 키프레임을 옮겼습니다. 각 프로젝트를 저장한 다음 EffectCraft에서 다시 열었습니다. 비디오 레이어가 사라진 프로젝트는 실패로 처리했습니다. 저장한 사본 20개 중 13개를 After Effects에서 열었습니다. 여기에는 비디오 레이어가 사라진 프로젝트 한 개도 포함됩니다. 나머지 7개는 EffectCraft에서 이미 비디오 레이어가 사라져 After Effects에서 열지 않았습니다. 13개 모두 타이틀과 옮긴 키프레임을 계속 편집할 수 있었습니다. 파일이 무엇인지 모르는 AI 모델 두 개가 비디오 레이어가 남은 프로젝트 12개의 화면을 비교했습니다. 두 모델 모두 12개 전부를 거부했습니다. 먼저 저장한 사본을 별도 폴더에서 열었습니다. 그런 다음 원본 프로젝트가 있는 폴더에서 해당 12개를 다시 열고 원본이 참조하는 위치에 클립을 그대로 두었습니다. After Effects에는 같은 색상 막대가 표시됐습니다. 별도 확인에서는 After Effects가 키프레임을 계속 편집할 수 있는 간단한 연습 프로젝트를 열었습니다. 이 프로젝트는 테스트한 20개에 포함되지 않았습니다. 같은 프로젝트 20개를 두 번 실행했습니다. 결과 수치는 누락된 클립을 다시 지정한 첫 번째 실행을 기준으로 합니다. 그 결과를 확인한 뒤 프로젝트를 다시 실행하되 누락된 클립은 그대로 두었습니다."
+    },
+    "rev:effectcraft:method[3][0]": {
+      "h": "feb6b7506af2",
+      "t": "EffectCraft 기능을 문서와 소스 코드에 대조해 확인했습니다. M4 Mac mini에서 H.264 내보내기를 테스트했습니다. macOS 26.6.2에서 한 번 직접 실행하고 27.0.1에서 스크립트로 두 번 실행했습니다. 0.27.0 Mac 명령줄 도구로 배경이 투명한 ProRes 4444 타이틀을 내보낸 뒤 FFmpeg로 다른 클립 위에서 확인했습니다. Mac 명령줄 도구로 1분짜리 영상을 CPU에서 렌더링할 때 메모리는 최대 약 8 GB 사용됐습니다."
+    },
+    "rev:effectcraft:cred[0].text": {
+      "h": "5c411e9400f0",
+      "t": "After Effects 그래프는 막대의 속도가 아니라 크기를 보여줍니다."
+    },
+    "rev:effectcraft:compat.heading": {
+      "h": "a7fe1c43f976",
+      "t": "EffectCraft와 After Effects 간에 프로젝트를 주고받을 수 있나요?"
+    },
+    "rev:effectcraft:compat.body": {
+      "h": "66295fc3b5d3",
+      "t": "**After Effects에 색상 막대가 표시되면 클립을 프로젝트와 같은 폴더에 넣어 보세요.** 테스트한 프로젝트 한 개에서는 이렇게 하자 영상이 다시 표시됐습니다. EffectCraft 웹 버전에서는 Arial 타이틀이 After Effects보다 약간 넓게 보일 수 있지만, 저장된 파일에는 Arial이 그대로 유지됐습니다."
+    },
+    "rev:effectcraft:compat.evidence": {
+      "h": "115f27adba93",
+      "t": "EffectCraft가 After Effects 프로젝트에서 읽을 수 있는 항목을 확인하세요"
+    },
+    "rev:effectcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져온 항목"
+    },
+    "rev:effectcraft:compat.table.takeaway": {
+      "h": "be7056e78d0f",
+      "t": "타이틀만 편집하려면 누락된 클립은 그대로 두고, 먼저 저장한 사본을 After Effects에서 확인하세요."
+    },
+    "rev:effectcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:effectcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 결과"
+    },
+    "rev:effectcraft:compat.table.row[0].c[0]": {
+      "h": "0d18483eb9e5",
+      "t": "열었을 때 16개 중 13개 일치"
+    },
+    "rev:effectcraft:compat.table.row[0].c[1]": {
+      "h": "d878daea1d04",
+      "t": "16개 모두 열렸습니다. 세 개는 중첩 구성 설정, 미리보기 해상도, 구성 크기 또는 길이가 달랐습니다. 이 작은 파일에는 외부 영상이 없었습니다."
+    },
+    "rev:effectcraft:compat.table.row[1].c[0]": {
+      "h": "4093d35c32c3",
+      "t": "원래 상태로 유지된 프로젝트 0개/20개"
+    },
+    "rev:effectcraft:compat.table.row[1].c[1]": {
+      "h": "7a8c413bb470",
+      "t": "각 클립을 다시 지정하기 전까지 영상이 누락된 상태로 표시됩니다. 클립을 다시 지정하고 저장한 뒤, 프로젝트 20개 중 8개에서 비디오 레이어가 사라졌습니다."
+    },
+    "rev:effectcraft:compat.table.row[2].c[0]": {
+      "h": "4313794497c3",
+      "t": "12개 모두 영상이 표시되지 않음"
+    },
+    "rev:effectcraft:compat.table.row[2].c[1]": {
+      "h": "69ed72561b00",
+      "t": "비디오 레이어가 남은 12개 프로젝트에서는 After Effects에 영상 대신 색상 막대가 표시됐습니다."
+    },
+    "rev:effectcraft:compat.table.row[3].c[0]": {
+      "h": "75ec63744b00",
+      "t": "20개 모두 영상 표시"
+    },
+    "rev:effectcraft:compat.table.row[3].c[1]": {
+      "h": "84f949af8c40",
+      "t": "타이틀과 키프레임 하나만 바꿨을 때 After Effects에는 영상이 계속 표시됐습니다. After Effects가 원본 클립을 찾을 수 있는 컴퓨터에서 저장한 사본을 여세요."
+    },
+    "rev:effectcraft:story:easing.heading": {
+      "h": "af33430b87a8",
+      "t": "움직임을 점점 빨라지거나 느려지게 만들 수 있나요?"
+    },
+    "rev:effectcraft:story:easing.b[0].t[0]": {
+      "h": "c582e642c78e",
+      "t": "네. EffectCraft의 그래프 편집기는 After Effects처럼 화면 아래에 있습니다. **선은 각 순간에 움직임이 얼마나 빠른지 보여줍니다.** 가장 높은 지점에서 가장 빠르고, 평평한 끝부분에서 움직임이 시작되고 멈춥니다. 그래프를 직접 조정하고 싶지 않다면 EffectCraft 문서에 소개된 Easy Ease를 사용해 시작과 끝을 부드럽게 만들 수 있습니다."
+    },
+    "rev:effectcraft:story:easing.b[1].img[0].alt": {
+      "h": "1399b6f9e073",
+      "t": "타임라인 아래에 속도 그래프와 속도 핸들이 열린 상태로 Signal Sweep 애니메이션을 보여주는 EffectCraft 0.26.0"
+    },
+    "rev:effectcraft:story:easing.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "출처: "
+    },
+    "rev:effectcraft:story:easing.credit[1]": {
+      "h": "09f982d71046",
+      "t": "EffectCraft 지원 기능"
+    },
+    "rev:effectcraft:story:easing.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:effectcraft:story:title-over-video.heading": {
+      "h": "138f393e6ce2",
+      "t": "내 영상 위에 타이틀을 올릴 수 있나요?"
+    },
+    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
+      "h": "187e8f360ee3",
+      "t": "네. **타임라인에서 타이틀을 클립 위에 두면 영상 위에 표시됩니다.**"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
+      "h": "9c31b50df739",
+      "t": "EffectCraft에서 노을 지는 항구 그림 위에 흰색 타이틀이 표시된 모습. 타임라인에서는 harbor.mp4 위에 타이틀 레이어가 있습니다"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].img[0].detail": {
+      "h": "23888f35638e",
+      "t": "버전 0.26.0"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "36b7e7043bf2",
+      "t": "다른 영상 편집기에서 타이틀을 추가하고 싶으신가요? 배경을 투명하게 유지하는 ProRes 4444로 저장하세요. Mac 명령줄 도구 버전 0.27.0에서는 작동했습니다. 웹 버전 Get 설치본에서는 투명 배경 내보내기를 시도하지 않았습니다."
+    },
+    "rev:effectcraft:story:title-over-video.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "출처: "
+    },
+    "rev:effectcraft:story:title-over-video.credit[1]": {
+      "h": "09f982d71046",
+      "t": "EffectCraft 지원 기능"
+    },
+    "rev:effectcraft:story:title-over-video.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:effectcraft:story:three-d.heading": {
+      "h": "c6e60245bb69",
+      "t": "EffectCraft에서 3D 장면을 만들 수 있나요?"
+    },
+    "rev:effectcraft:story:three-d.b[0].t[0]": {
+      "h": "5aede798bb6e",
+      "t": "필요한 도구가 있습니다. **EffectCraft에는 타이틀이 평평한 패널 사이에 서 있고 조명이 모든 패널에 그림자를 드리우는 샘플 장면이 포함되어 있습니다.** 카메라와 조명, 각 패널은 타임라인에서 각각 별도의 행으로 표시됩니다."
+    },
+    "rev:effectcraft:story:three-d.b[1].t[0]": {
+      "h": "fa2930d92692",
+      "t": "직접 장면을 만들기 전에 샘플을 열고 카메라를 움직여 보세요. 처음부터 장면을 만들어 보지는 않았습니다."
+    },
+    "rev:effectcraft:story:three-d.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "출처: "
+    },
+    "rev:effectcraft:story:three-d.credit[1]": {
+      "h": "09f982d71046",
+      "t": "EffectCraft가 지원하는 기능"
+    },
+    "rev:effectcraft:story:three-d.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:effectcraft:story:three-d.clip.alt": {
+      "h": "66b20a9d0c49",
+      "t": "타임라인에 카메라, 조명, 카드가 표시된 EffectCraft의 3D Showcase 샘플입니다. Classic 3D라고 적힌 제목은 X축을 기준으로 15도 기울었다가 돌아옵니다."
+    },
+    "rev:effectcraft:qa[0][0]": {
+      "h": "fa94a144e1ea",
+      "t": "EffectCraft는 정말 무료인가요?"
+    },
+    "rev:effectcraft:qa[0][1]": {
+      "h": "1b91c871de11",
+      "t": "**네.** EffectCraft는 오픈 소스입니다. 개발팀은 알파 버전이라고 안내하므로, 마감이 걸린 작업에 쓰기 전에 개인 프로젝트로 먼저 사용해 보세요."
+    },
+    "rev:effectcraft:qa[0][2]": {
+      "h": "c908845869b0",
+      "t": "EffectCraft 라이선스"
+    },
+    "rev:effectcraft:qa[1][0]": {
+      "h": "bd4ba3867dec",
+      "t": "EffectCraft는 브라우저에서 작동하나요?"
+    },
+    "rev:effectcraft:qa[1][1]": {
+      "h": "c50fbb054f74",
+      "t": "**네. 브라우저 버전에서는 Get을 선택해 설치할 수 있습니다.** 장기 프로젝트를 시작하기 전에 필요한 형식을 확인하세요."
+    },
+    "rev:effectcraft:qa[1][2]": {
+      "h": "0b40b9281ccb",
+      "t": "브라우저 버전 소개"
+    },
+    "rev:effectcraft:qa[2][0]": {
+      "h": "2f7290db994a",
+      "t": "After Effects 표현식을 계속 사용할 수 있나요?"
+    },
+    "rev:effectcraft:qa[2][1]": {
+      "h": "b6a12bdf6e9a",
+      "t": "**대부분 작동하겠지만 하나씩 확인하세요.** EffectCraft는 wiggle, loopOut 같은 JavaScript 표현식을 실행합니다. 한 리뷰어는 처음 사용한 wiggle이 레이어를 여전히 망가뜨렸다고 했습니다. EffectCraft가 문제를 알려 줬고, 리뷰어는 표현식을 다시 작성해야 했습니다."
+    },
+    "rev:effectcraft:qa[2][2]": {
+      "h": "ba94591c8442",
+      "t": "EffectCraft가 지원하는 기능"
+    },
+    "rev:effectcraft:qa[3][0]": {
+      "h": "863dfa20e4c8",
+      "t": "컴포지션에서 빈 구간을 어떻게 찾나요?"
+    },
+    "rev:effectcraft:qa[3][1]": {
+      "h": "853e5e0ac541",
+      "t": "**EffectCraft에 Find gaps 모드를 추가하세요.** 작업 영역에서 켜진 레이어가 없는 프레임으로 이동하므로, 검은 화면이 잠깐 나타나는 구간을 찾으려고 재생 막대를 훑지 않아도 됩니다. 화면 자체를 분석하지 않으므로 검은색이거나 완전히 투명한 레이어는 놓칠 수 있습니다. Find busy frames라는 두 번째 모드는 레이어가 너무 많이 겹치는 구간을 보여 줍니다."
+    },
+    "rev:effectcraft:qa[3][2]": {
+      "h": "d5c038e7fce2",
+      "t": "EffectCraft 모드"
+    },
+    "rev:effectcraft:note:open-aep": {
+      "h": "34e6a671affc",
+      "t": "EffectCraft 가져오기 안내에 따르면 .aep 및 .aepx 프로젝트를 읽고, 열기 전에 지원하지 않는 기능을 표시합니다."
+    },
+    "rev:effectcraft:note:tracking": {
+      "h": "22fd05ffe4c1",
+      "t": "EffectCraft는 추적한 움직임을 레이어에 적용할 수 있습니다."
+    },
+    "rev:effectcraft:note:titles": {
+      "h": "2b7cb76bcb5d",
+      "t": "EffectCraft는 타임라인에서 텍스트 레이어를 애니메이션으로 만들 수 있습니다."
+    },
+    "rev:effectcraft:note:easing": {
+      "h": "6d859693366f",
+      "t": "EffectCraft에는 움직임의 속도를 조절하는 Easy Ease와 Graph Editor가 있습니다."
+    },
+    "rev:effectcraft:note:expressions": {
+      "h": "1bf4bef5af69",
+      "t": "EffectCraft는 wiggle, loopOut 같은 JavaScript 표현식을 지원합니다. 레이어마다 결과를 확인하세요."
+    },
+    "rev:effectcraft:note:cameras": {
+      "h": "8bc8aa9156c8",
+      "t": "EffectCraft에는 3D 레이어용 카메라와 조명이 있습니다."
+    },
+    "rev:effectcraft:note:keying": {
+      "h": "0b6726b88c49",
+      "t": "EffectCraft에는 그린 스크린 키어가 포함되어 있습니다."
+    },
+    "rev:effectcraft:note:mp4": {
+      "h": "0e061866bda0",
+      "t": "EffectCraft 소스 코드에는 H.264 MP4 내보내기가 나와 있지만, 웹 버전 0.26.0에서 세 번 모두 실패했습니다."
+    },
+    "rev:effectcraft:note:mattes": {
+      "h": "6509470e55db",
+      "t": "트랙 매트를 사용해 다른 레이어가 보이는 부분을 제어하세요."
+    },
+    "rev:effectcraft:note:nesting": {
+      "h": "91942df08b69",
+      "t": "한 컴포지션을 다른 컴포지션 안에 넣을 수 있습니다."
+    },
+    "rev:effectcraft:note:motion-blur": {
+      "h": "1da29ea59a82",
+      "t": "EffectCraft는 움직이는 레이어를 흐리게 처리할 수 있습니다."
+    },
+    "rev:effectcraft:note:presets": {
+      "h": "1a22af13804d",
+      "t": "EffectCraft에는 자체 프리셋 76개가 있습니다. After Effects .ffx 프리셋은 불러올 수 없습니다."
+    },
+    "rev:effectcraft:note:plug-ins": {
+      "h": "e0e7c0d8a133",
+      "t": "EffectCraft는 After Effects 플러그인을 실행할 수 없습니다. After Effects에서 장면을 렌더링한 다음 푸티지로 가져오세요."
+    },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects는 Adobe 구독에 포함되어 있으며, 단독으로 구독하거나 다른 Adobe 앱과 함께 구독할 수 있습니다. 영구 라이선스로 구매할 수는 없습니다. 최신 가격은 Adobe의 요금제 페이지에서 확인하세요."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "After Effects 대안 전체 보기"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "After Effects에서 열린 북극 노르웨이 다큐멘터리 화면. 왼쪽에는 효과 컨트롤, 눈 덮인 강 위에는 제목, 아래쪽에는 레이어가 표시되어 있습니다."
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "아래에 Graph Editor가 열린 After Effects의 일조 시간 차트"
+    },
+    "hl:effectcraft[0].text": {
+      "h": "c4a16d672246",
+      "t": "최신 버전의 After Effects를 실행할 수 없는 구형 macOS를 사용하는 저희에게 EffectCraft는 작업 방식을 크게 바꿔 주었습니다."
+    },
+    "hl:effectcraft[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "hl:effectcraft[1].text": {
+      "h": "f97aabf4c088",
+      "t": "GPU로 렌더링하면 렌더링한 프레임마다 VRAM 사용량이 늘어나고 해제되지 않습니다."
+    },
+    "hl:effectcraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
+      "h": "6fd4aec0e81c",
+      "t": "Adobe의 공개 기능 목록에는 After Effects 업데이트 날짜가 2026년 1월, 4월, 6월, 9월로 나와 있지만, 마지막 수정일이 9월이라 연간 전체 업데이트를 셀 수 없습니다."
+    },
+    "gr:reviews/effectcraft:Adobe After Effects:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
+      "h": "ab12a37f5b37",
+      "t": "After Effects와 EffectCraft는 209개 레이어로 된 같은 프로젝트를 렌더링했을 때 확인한 8개 프레임 모두 결과가 달랐습니다. 따라서 속도를 비교하는 것은 공정하지 않습니다."
+    },
+    "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
+      "h": "18e7c18acb71",
+      "t": "비교하지 않음"
+    },
+    "gr:reviews/effectcraft:EffectCraft:Performance.s": {
+      "h": "ab12a37f5b37",
+      "t": "After Effects와 EffectCraft는 209개 레이어로 된 같은 프로젝트를 렌더링했을 때 확인한 8개 프레임 모두 결과가 달랐습니다. 따라서 속도를 비교하는 것은 공정하지 않습니다."
+    },
+    "gr:reviews/effectcraft:EffectCraft:Performance.st": {
+      "h": "18e7c18acb71",
+      "t": "비교하지 않음"
+    }
+  }
+}

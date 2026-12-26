@@ -1,0 +1,412 @@
+{
+  "units": {
+    "rev:stackedit:title": {
+      "h": "25fd8f39916d",
+      "t": "StackEdit レビュー：2027年も無料の Typora 代替として使える？"
+    },
+    "rev:stackedit:desc": {
+      "h": "027ceffe2e52",
+      "t": "StackEdit はブラウザーで使える無料の Markdown エディターで、入力した文章と完成したページを並べて表示します。長い文書や、文章と一緒に保存した画像を扱う場合は Typora と違いが出ます。"
+    },
+    "rev:stackedit:edition": {
+      "h": "977c3789bc2a",
+      "t": "2026年12月22日と23日にテスト · Mac でログアウトした状態の StackEdit ウェブ版"
+    },
+    "rev:stackedit:intro": {
+      "h": "d27f889d6778",
+      "t": "StackEdit はブラウザーで動作する無料の Markdown エディターです。Typora と違い、入力画面と完成したページを並べて表示します。"
+    },
+    "rev:stackedit:v.intro": {
+      "h": "b2c3f6e1caa8",
+      "t": "**ブラウザーのタブで仕上げられる短い文章なら、StackEdit が向いています。** 長い文章は、元のファイルを手元に残しておきましょう。\n\n読み込んだファイル2つは、250,000文字より後ろがすべて失われました。保存したコピーから欠けた末尾を復元することはできません。"
+    },
+    "rev:stackedit:v.good[0]": {
+      "h": "e3017edfc008",
+      "t": "**入力した文章と完成したページを並べて確認できます。** 入力に合わせてプレビューが更新され、両側が連動してスクロールするので、間違いを見つけやすくなります。"
+    },
+    "rev:stackedit:v.good[1]": {
+      "h": "75db7dd2bf70",
+      "t": "**インストール不要で、アカウントなしですぐに使えます。** Markdown またはウェブページとして無料で書き出せます。PDF や Word 文書の保存には Google へのログインとスポンサー登録が必要で、3か月 $5 からです。Typora は一度の購入で $14.99 です。"
+    },
+    "rev:stackedit:v.good[2]": {
+      "h": "c3d856f87c30",
+      "t": "**文章の横に数式を書けます。** StackEdit の数式拡張機能は、LaTeX コマンドをプレビュー上の数式に変換します。"
+    },
+    "rev:stackedit:v.bad[0]": {
+      "h": "6df04a5df360",
+      "t": "**長いファイルは末尾が失われることがあります。** StackEdit のコードでは文書が250,000文字に制限されており、テストしたファイル2つはその位置で途切れました。元のファイルを置き換える前に、最後の段落を確認してください。"
+    },
+    "rev:stackedit:v.bad[1]": {
+      "h": "9bb4c85a5a28",
+      "t": "**図、数式、一部のリンクは正しく表示されないことがあります。** コピーを使う前に、各ファイルを元のファイルと比べてください。"
+    },
+    "rev:stackedit:v.bad[2]": {
+      "h": "b3a71d93719e",
+      "t": "**すぐに修正されるとは限りません。** StackEdit は2025年12月から2026年11月までリリースがありませんでした。あるユーザーは2025年にメモが失われたと報告し、別のユーザーは2026年に文字の重複やスペースの欠落を報告しています。"
+    },
+    "rev:stackedit:v.bad[3]": {
+      "h": "be2139443bd4",
+      "t": "**バックアップが使えるか確認してください。** Google によって Drive へのアクセスがブロックされたという報告があります。失っても困らない短いメモで同期を試し、コピーを開けることを確認してください。"
+    },
+    "rev:stackedit:choice": {
+      "h": "7568466eeccd",
+      "t": "ブラウザーで使える無料のオープンソース Typora 代替"
+    },
+    "rev:stackedit:reason": {
+      "h": "954caae38173",
+      "t": "StackEdit はインストールもアカウント作成も不要で、ブラウザーですぐに使えます。長い原稿や、画像を一緒に保存したファイルを管理するのは難しくなります。"
+    },
+    "rev:stackedit:headline": {
+      "h": "2b6be2dbab7a",
+      "t": "StackEdit の使い心地は Typora と比べてどう？"
+    },
+    "rev:stackedit:body": {
+      "h": "fb1490384dac",
+      "t": "Typora のガイドでは、入力しながら Markdown の記号が書式に置き換わり、1つのページに表示される様子を紹介しています。StackEdit は代わりに2つのペインを表示します。\n\n**入力した文章が完成したページの横に表示されるので、StackEdit では間違いを見つけやすくなります。** 2つのペインは連動してスクロールします。\n\n記号が気になるなら、Typora のほうがすっきり使えます。"
+    },
+    "rev:stackedit:result": {
+      "h": "7c8b963a05e9",
+      "t": "StackEdit はブラウザーのタブで開き、すぐに入力できます。"
+    },
+    "rev:stackedit:snag": {
+      "h": "b132bcf6a784",
+      "t": "Markdown ファイルを読み込んでも、そのファイルの隣に保存された画像は一緒に読み込まれません。"
+    },
+    "rev:stackedit:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:stackedit:tradeoff": {
+      "h": "bdb0a3d8c2cf",
+      "t": "**何度も編集する表なら、Typora のほうが簡単です。** ガイドではセルを直接編集する方法が紹介されています。StackEdit では空の表を挿入できますが、縦線の間に入力して埋める必要があります。"
+    },
+    "rev:stackedit:takeaway": {
+      "h": "e3b920b06e9e",
+      "t": "**README、ブログ記事、数式のページなど、短い文章を別の場所に保存するなら StackEdit を選びましょう。** ファイルの隣に画像を置いている場合や、長い原稿を扱う場合は Typora を使い続けるのがおすすめです。"
+    },
+    "rev:stackedit:method[0][0]": {
+      "h": "d6a7c1732d9c",
+      "t": "2026年12月、スクリプトを使って stackedit.io で公開されているバージョンに Markdown ファイルを読み込ませました。Mac のウィンドウが見えない自動ブラウザーで、ログアウトした状態で実施しました。サイトで動いていたバージョン番号は不明です。各ファイルに小さな変更を1つ加え、Markdown として書き出してから再度読み込みました。Mac の Chrome ウィンドウでログアウトした状態でも、表示ありで3回書き出しを繰り返しました。3つとも、スクリプトで作成したコピーとバイト単位で一致しました。StackEdit の評価には、オープンソースプロジェクトの公開ファイル20件を使っています。MarkText、Zettlr、Typora の評価に使ったファイルとは同じではありません。これらのアプリの件数は、後から追加した2件を除いた18件に基づいています。追加した2件は、別のファイルの中国語訳とアラビア語訳を置き換えたもので、Vue の紹介文でした。結果を見る前に選びました。20件のうち1件は短い脚注のサンプルにすぎません。StackEdit の閲覧画面で正しく表示され、保存したコピーに変更が反映され、ページ上の文章や表示にほかの変更がなく、そのコピーが Typora 1.14.18 でも元のファイルと同じくらいきれいに表示された場合に合格としました。StackEdit では、Typora にも同じ問題がある場合を含め、文章、表、リンク、コードの欠落や誤りなど、画面で確認できる問題を数えました。フォント、色、間隔の違い、ファイルに含まれていない画像やオンラインで読み込めなかった画像、{width=200px} のような画像設定、GitHub でもプレーンテキストとして表示される ::: ボックスなど、サイト固有の記号は数えていません。2つの異なる AI モデルが、すべてのファイルの画像を判定しました。判定が分かれた場合は、3つ目のモデルか、こちらで用意したルールに従って判断しました。ほとんどのファイルでは、保存した文章と元の文章の比較もモデルに依頼しました。非常に長いファイル2件については、StackEdit の画面を AI が確認した記録も、文章全体をチェックした記録もありません。Typora で保存済みコピーを確認した際は、モデル2つが5か所の画像を見ており、文章ファイルは確認していません。StackEdit が250,000文字で切り詰めていたため、どちらも不合格でした。追加した2件は別の方法で扱いました。ほかの18件には見出しに追加の語句を加えましたが、この2件にはそれぞれ単語を1つだけ変更しました。この2件では、StackEdit の読み込み後にネットワークを一度遮断し、ウェブ上の画像が表示されないようにしました。Typora ではネットワークを遮断しなかったため、元のファイルと保存したファイルの両方について、画像のアドレスを同じように置き換えた閲覧用コピーを開きました。この2件について、Typora で保存済みコピーと元のファイルを比較した2つのモデルは同じ会社のものでした。両方のバージョンの画像と文章をすべて確認できました。初期結果を見てから、評価ルールの細部を調整しました。StackEdit の最初の確認では Typora にもある問題を除外していたため、ファイルをもう一度確認しました。Typora の件数には、以前から使っていた18件だけを使いました。Mac の Typora 1.14.18 の無料試用版で各ファイルを開き、最初の見出しを変更して保存した後、もう一度開きました。"
+    },
+    "rev:stackedit:method[1][0]": {
+      "h": "df7484b42ae0",
+      "t": "12月23日、以前から使っていた18件のうち2件を、Mac の Chrome ウィンドウでログアウトした状態にして、StackEdit の閲覧画面でもう一度確認しました。機能表の作成には、StackEdit の公開コード、ウェブサイト、課題トラッカーを使いました。サイトがそのコードとまったく同じものを実行しているかは確認していません。"
+    },
+    "rev:stackedit:compat.heading": {
+      "h": "0ced9c5dd9da",
+      "t": "StackEdit で Typora のファイルを開けますか？"
+    },
+    "rev:stackedit:compat.evidence": {
+      "h": "7df42c3badc3",
+      "t": "StackEdit の読み込みと書き出しメニュー"
+    },
+    "rev:stackedit:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "持ち込むもの"
+    },
+    "rev:stackedit:compat.table.takeaway": {
+      "h": "dfb3f699491d",
+      "t": "まず1ページのコピーを試し、作業中のファイルはブラウザーの外に保存しておきましょう。"
+    },
+    "rev:stackedit:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:stackedit:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "確認した内容"
+    },
+    "rev:stackedit:compat.table.row[0].c[0]": {
+      "h": "ce9f1a9cf898",
+      "t": "20件中11件が合格"
+    },
+    "rev:stackedit:compat.table.row[0].c[1]": {
+      "h": "d13607a1dc03",
+      "t": "各ファイルを1回編集して Markdown として書き出し、再度開きました。Typora でコピーが元のファイルと同じくらいきれいに表示されることも、合格の条件です。この確認では20件を使いました。Typora、MarkText、Zettlr の件数は、そのうち18件に基づいています。"
+    },
+    "rev:stackedit:compat.table.row[1].c[0]": {
+      "h": "50848386a3ec",
+      "t": "250,000文字で途切れる"
+    },
+    "rev:stackedit:compat.table.row[1].c[1]": {
+      "h": "f32bd83e32d6",
+      "t": "ログアウト状態では、長いファイル2件は最初の250,000文字だけが残りました（2026年12月22日、初期設定）。元のファイルを置き換える前に末尾を確認してください。"
+    },
+    "rev:stackedit:compat.table.row[2].c[0]": {
+      "h": "3a574e3ebd11",
+      "t": "画像は一緒に読み込まれない"
+    },
+    "rev:stackedit:compat.table.row[2].c[1]": {
+      "h": "01fa3a070def",
+      "t": "StackEdit は Markdown ファイルを1つずつ読み込みます。単独で渡したファイル内の画像は表示されませんでした。"
+    },
+    "rev:stackedit:compat.table.row[3].c[0]": {
+      "h": "99b932b3068a",
+      "t": "テストファイルで複数の問題"
+    },
+    "rev:stackedit:compat.table.row[3].c[1]": {
+      "h": "39218e195288",
+      "t": "あるファイルでは、Mermaid 図が4つともコードとして表示されました。数式1つはエラーメッセージに置き換わり、GitHub の注記ボックスは生の記号で表示されました。(c) は © に、2つの点は3つの点に変わりました。一部の HTML リンクはプレーンテキストのように表示され、ボタンの例が1つ欠けていました。"
+    },
+    "rev:stackedit:compat.table.row[4].c[0]": {
+      "h": "c72e877439d8",
+      "t": "Markdown またはウェブページとして無料"
+    },
+    "rev:stackedit:compat.table.row[4].c[1]": {
+      "h": "6c773219f27f",
+      "t": "PDF や Word の保存には Google へのログインとスポンサー登録が必要で、3か月 $5 からです。Google によって Drive へのアクセスがブロックされたという報告があるため、バックアップのコピーを開けるか確認してください。"
+    },
+    "rev:stackedit:story:preview-while-you-write.heading": {
+      "h": "622c5fae5fb7",
+      "t": "書きながら完成したページを確認できますか？"
+    },
+    "rev:stackedit:story:preview-while-you-write.b[0].t[0]": {
+      "h": "41824043aa86",
+      "t": "**はい。両側が連動してスクロールします。** 左側に Markdown を入力すると、右側の完成したページが更新されます。**Markdown ファイルの隣に保存された画像は一緒に読み込まれない**ため、ページを共有する前に画像を確認してください。"
+    },
+    "rev:stackedit:story:preview-while-you-write.clip.alt": {
+      "h": "5e4505cae4b4",
+      "t": "左側に Markdown のメモ、右側に書式設定済みのページを表示した StackEdit。チェックリストまで両側がスクロールし、項目に文章とチェックマークが追加されます。その後、変更が取り消され、ページが先頭まで戻ります。"
+    },
+    "rev:stackedit:story:preview-in-stackedit.heading": {
+      "h": "d9d47916fa32",
+      "t": "StackEdit は画像や図のあるページに向いていますか？"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
+      "h": "6bc0084dcb62",
+      "t": "**完成したページで画像や図が重要なら、向いていません。** StackEdit は Markdown ファイルを1つずつ読み込むため、隣に保存された画像は含まれません。Mermaid 図がコードとして表示されることがあり、テストしたファイルの1つでは4つともそうなりました。ページを共有する前に閲覧画面を確認してください。文章の隣に画像を置いているなら、Typora のほうが向いています。"
+    },
+    "rev:stackedit:story:math-in-stackedit.heading": {
+      "h": "0aad27820f4c",
+      "t": "StackEdit で数式を表示できますか？"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
+      "h": "35d215123c56",
+      "t": "**はい。ただし、数式のページを共有する前に結果を確認してください。** StackEdit の数式拡張機能は、LaTeX コマンドを文章の横に数式として表示します。あるファイルでは、数式があるはずの場所にエラーメッセージが表示されました。また、あるユーザーは、数式内で定義したショートカットが次の数式では使えなかったと報告しています。"
+    },
+    "rev:stackedit:story:sync-in-stackedit.heading": {
+      "h": "8970c63d5362",
+      "t": "StackEdit は Google Drive や Dropbox と同期できますか？"
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
+      "h": "be66691e5193",
+      "t": "**どちらもメニューにありますが、同期を頼りにする前に最初のコピーを確認してください。** ウェルカムページには、文書ごとに「Save on」を選ぶよう記載されています。メニューには Google Drive、Dropbox、GitHub、GitLab があります。Google によって Drive へのアクセスがブロックされたという報告があります。ほかの作業を移す前に、保存先から短いメモを開いてください。"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
+      "h": "73d6ee88c451",
+      "t": "StackEdit にメモを保存しても大丈夫ですか？"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
+      "h": "5ce32336cf15",
+      "t": "**バックアップも文書全体が含まれていなければ役に立ちません。** StackEdit の公開コードでは250,000文字の上限が設定されており、テストした書き出しファイル2件はちょうどその位置で終わっていました。元のファイルを置き換える前に、最後の段落を照合してください。\n\nStackEdit は、書き込んだブラウザー内にメモを保存します。ブラウザーデータを消去したり、別のパソコンに切り替えたりする前に、Markdown のコピーを別の場所に保存してください。"
+    },
+    "rev:stackedit:qa[0][0]": {
+      "h": "2fe508e79a04",
+      "t": "StackEdit は無料ですか？"
+    },
+    "rev:stackedit:qa[0][1]": {
+      "h": "8a66c60458ba",
+      "t": "はい。オープンソースです。StackEdit から直接 PDF や Word 文書を保存するには、スポンサー登録と Google へのログインが必要です。料金は3か月 $5 または1年 $15 です。Markdown またはウェブページとして保存するのは無料です。"
+    },
+    "rev:stackedit:qa[0][2]": {
+      "h": "5f9f678b75b9",
+      "t": "GitHub 上の StackEdit"
+    },
+    "rev:stackedit:qa[1][0]": {
+      "h": "42b4baa8f301",
+      "t": "StackEdit は最近リリースされましたか？"
+    },
+    "rev:stackedit:qa[1][1]": {
+      "h": "88854d3cc132",
+      "t": "StackEdit の公開リリース履歴には、2025年12月から2026年11月までリリースがありません。バグで作業に支障が出た場合は、メモを移す前に回避策があるか確認してください。"
+    },
+    "rev:stackedit:qa[1][2]": {
+      "h": "cb48ac38eb5f",
+      "t": "StackEdit のリリース"
+    },
+    "rev:stackedit:qa[2][0]": {
+      "h": "f76238eb735c",
+      "t": "StackEdit は文書をどこに保存しますか？"
+    },
+    "rev:stackedit:qa[2][1]": {
+      "h": "6ee928a47314",
+      "t": "StackEdit は、書き込んだブラウザー内に文書を保存します。そのブラウザーのデータを消去する前に、各文書を Markdown ファイルとして保存するか、別の場所に同期してください。"
+    },
+    "rev:stackedit:qa[2][2]": {
+      "h": "7579ce99e61b",
+      "t": "StackEdit のウェルカムページ"
+    },
+    "rev:stackedit:qa[3][0]": {
+      "h": "272f494ade03",
+      "t": "StackEdit はオフラインで使えますか？"
+    },
+    "rev:stackedit:qa[3][1]": {
+      "h": "0f3bfeac0e56",
+      "t": "StackEdit のウェブサイトには、オフラインでも書けるとあります。ブラウザーのデータを消去する前に、Markdown のコピーを保存してください。"
+    },
+    "rev:stackedit:qa[3][2]": {
+      "h": "2259dd0cb22f",
+      "t": "StackEdit のウェブサイト"
+    },
+    "rev:stackedit:qa[4][0]": {
+      "h": "20d4385b28c6",
+      "t": "Agent-Native 版の StackEdit は、何が違いますか？"
+    },
+    "rev:stackedit:qa[4][1]": {
+      "h": "3c80ccfa67cb",
+      "t": "Mod と呼ばれる2つのオプションのアドオンを使うと、スプレッドシートのセルを表として貼り付けたり、見出しへのリンク切れを見つけたりできます。"
+    },
+    "rev:stackedit:qa[4][2]": {
+      "h": "8a2df1622564",
+      "t": "「アプリと Mod」の StackEdit"
+    },
+    "rev:stackedit:rep:fb[0].love": {
+      "h": "1cbacec22f66",
+      "t": "**StackEdit で、書いたテキストの横に完成したページが表示されるのが気に入っている人もいます**。使い方がシンプルな点を気に入っている人もいます。数学に使う人や、Google Drive や GitHub と同期してメモを管理する人もいます。"
+    },
+    "rev:stackedit:rep:fb[0].miss": {
+      "h": "3e99bf824131",
+      "t": "**メモの同期に苦労した人もいます。** Google Drive へのアクセスがブロックされたり、テキストが意図しない場所に表示されたりしたと報告しています。"
+    },
+    "rev:stackedit:rep:fb[0].q[0].text": {
+      "h": "c9338d31988f",
+      "t": "Markdown のメモ書きは、すべて StackEdit に移行しました。無料のすばらしい小さな PWA で、シンプルに使えて、しっかり役目を果たしてくれます。"
+    },
+    "rev:stackedit:rep:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News、2022年"
+    },
+    "rev:stackedit:rep:fb[0].q[1].text": {
+      "h": "5fefdfcb1791",
+      "t": "ブラウザーで使えて、簡単に操作でき、git リポジトリとも簡単に同期できます。"
+    },
+    "rev:stackedit:rep:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "rev:stackedit:rep:fb[0].q[2].text": {
+      "h": "e7801b840331",
+      "t": "モバイルで編集しようとするとバグがあったので使うのをやめました。ここ2年ほど、ほとんど開発されていません。"
+    },
+    "rev:stackedit:rep:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "rev:stackedit:rep:fb[0].q[3].text": {
+      "h": "7c8bc8eb00d4",
+      "t": "新しく書いたテキストが、いつもまとまりのない場所に挿入されます。"
+    },
+    "rev:stackedit:rep:fb[0].q[3].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub、2025年"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora は1人、3台のデバイスで使える買い切り版で、税別 $14.99 です。15日間無料で試せます。2026年12月確認。"
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Typora の代替アプリを見る"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "富士三十六景、北斎の大波、チェックリストをテーマにした展示プランを表示した Typora"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "北斎の版画8点のサイズ、部屋、ステータスをまとめた表を表示した Typora"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "壁面ラベルと番号付きの部屋リストの上に、北斎の赤富士を表示した Typora"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "サイドバーに一致するファイルが表示され、開いているドキュメント内で検索語がハイライトされた Typora"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "オープンソースであることにこだわらない方におすすめの、リンク付きメモ向けアプリ"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "複数の章を1つのドキュメントに書き出せますか？"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlr では、章とその順序を選べます。** 書き出しに含めないメモも、同じフォルダーに置いておけます。章を追加したり名前を変更したりした場合は、リストを手動で更新してください。Typora へのこの機能の要望は、まだ未対応です。"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "左側に4つの章、右側に開いている章の目次を表示した Zettlr のプレビュー"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "Zettlr でプロジェクトを設定する方法"
+    },
+    "hl:stackedit[0].text": {
+      "h": "c9338d31988f",
+      "t": "Markdown のメモ書きは、すべて StackEdit に移行しました。無料のすばらしい小さな PWA で、シンプルに使えて、しっかり役目を果たしてくれます。"
+    },
+    "hl:stackedit[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News、2022年"
+    },
+    "hl:stackedit[1].text": {
+      "h": "6275e1b5d7a0",
+      "t": "…ブラウザーで使えて、簡単に操作でき、git リポジトリとも簡単に同期できます。D&D グループのセッションメモを書いていて、自動的に GitHub Pages に公開されます。"
+    },
+    "hl:stackedit[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "hl:stackedit[2].text": {
+      "h": "50d8bf44ac50",
+      "t": "StackEdit が気に入っています。Google Drive と同期でき、Markdown、複数のフォルダー、フォルダー内のフォルダーに対応しています。"
+    },
+    "hl:stackedit[2].source": {
+      "h": "79d55aa63f58",
+      "t": "Hacker News、2018年"
+    },
+    "hl:stackedit[3].text": {
+      "h": "e074792642c6",
+      "t": "…モバイルで編集しようとするとバグがあったので使うのをやめました。ここ2年ほど、ほとんど開発されていません…"
+    },
+    "hl:stackedit[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "hl:stackedit[4].text": {
+      "h": "80495703bae9",
+      "t": "もう開発されていないようで、バグがたくさんありました。"
+    },
+    "hl:stackedit[4].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News、2017年"
+    },
+    "gr:reviews/stackedit:StackEdit:Performance.s": {
+      "h": "851d61e668e5",
+      "t": "これらのアプリの速度は評価していません。StackEdit が扱える文字数の上限に近い長文で試しましたが、すべての作業を公平に計測できませんでした。"
+    },
+    "gr:reviews/stackedit:StackEdit:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "評価対象外"
+    },
+    "gr:reviews/stackedit:Typora:Development.s": {
+      "h": "e6d09f6b428f",
+      "t": "Typora は2026年4月にバージョン 1.13、7月に 1.14 を公開しましたが、更新履歴の一部には日付が記載されていません。"
+    },
+    "gr:reviews/stackedit:Typora:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開情報なし"
+    },
+    "gr:reviews/stackedit:Typora:Performance.s": {
+      "h": "851d61e668e5",
+      "t": "これらのアプリの速度は評価していません。StackEdit が扱える文字数の上限に近い長文で試しましたが、すべての作業を公平に計測できませんでした。"
+    },
+    "gr:reviews/stackedit:Typora:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "評価対象外"
+    }
+  }
+}
