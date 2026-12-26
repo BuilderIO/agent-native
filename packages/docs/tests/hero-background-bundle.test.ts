@@ -37,26 +37,43 @@ describeBuilt("prerendered homepage", () => {
 });
 
 describeBuilt("client bundle", () => {
-  it("keeps the lazy GPU renderer out of the homepage route chunk", () => {
-    const chunks = walk(path.join(CLIENT_DIR, "assets")).filter((file) =>
-      file.endsWith(".js"),
+  it("keeps GPU code out of the homepage route and its imports", () => {
+    // oracle-change: The router manifest identifies the homepage even when chunk names are opaque.
+    const manifests = readdirSync(path.join(CLIENT_DIR, "assets")).filter(
+      (name) => /^manifest-.*\.js$/.test(name),
     );
-    const homepage = chunks.filter((file) =>
-      path.basename(file).startsWith("_index-"),
+    expect(manifests).toHaveLength(1);
+    const manifest = readFileSync(
+      path.join(CLIENT_DIR, "assets", manifests[0]!),
+      "utf8",
     );
-    expect(homepage.length).toBeGreaterThan(0);
-    for (const file of homepage) {
-      const source = readFileSync(file, "utf8");
+    const { routes } = JSON.parse(
+      manifest
+        .replace(/^window\.__reactRouterManifest\s*=\s*/, "")
+        .replace(/;\s*$/, ""),
+    ) as {
+      routes: Record<string, { module: string; imports?: string[] }>;
+    };
+    const homepage = routes["routes/_index"];
+    if (!homepage) throw new Error("Missing homepage route");
+    for (const file of [homepage.module, ...(homepage.imports ?? [])]) {
+      const source = readFileSync(path.join(CLIENT_DIR, file), "utf8");
       expect(source).not.toContain("fft-ocean-live");
       expect(source).not.toContain("VGPUError");
     }
   });
 
-  it("emits the lazy renderer as its own chunk", () => {
-    const withRenderer = walk(path.join(CLIENT_DIR, "assets"))
-      .filter((file) => file.endsWith(".js"))
-      .filter((file) => readFileSync(file, "utf8").includes("fft-ocean-live"));
-    expect(withRenderer).toHaveLength(1);
+  it("keeps the retired ocean renderer out of all client chunks", () => {
+    // oracle-change: The Framework redesign removed the ocean hero in #11471.
+    const scripts = walk(path.join(CLIENT_DIR, "assets")).filter((file) =>
+      /\.[cm]?js$/.test(file),
+    );
+    expect(scripts.length).toBeGreaterThan(0);
+    expect(
+      scripts.filter((file) =>
+        /fft-ocean-live|VGPUError/.test(readFileSync(file, "utf8")),
+      ),
+    ).toEqual([]);
   });
 });
 
@@ -70,16 +87,15 @@ describeServer("server bundle", () => {
     expect(offenders.map((file) => path.relative(DOCS_ROOT, file))).toEqual([]);
   });
 
-  it("keeps the browser runtime in lazy renderer chunks", () => {
-    const withRuntime = walk(SERVER_DIR)
-      .filter((file) => /\.(js|mjs|cjs)$/.test(file))
-      .filter((file) => readFileSync(file, "utf8").includes("fft-ocean-live"));
-    expect(withRuntime.length).toBeGreaterThan(0);
+  it("keeps the retired ocean renderer out of all server chunks", () => {
+    // oracle-change: The Framework redesign removed the last docs use of this renderer.
+    const scripts = walk(SERVER_DIR).filter((file) => /\.[cm]?js$/.test(file));
+    expect(scripts.length).toBeGreaterThan(0);
     expect(
-      withRuntime.every((file) =>
-        /^renderer(?:-[\w-]+)?\.(?:js|mjs|cjs)$/.test(path.basename(file)),
+      scripts.filter((file) =>
+        /fft-ocean-live|VGPUError/.test(readFileSync(file, "utf8")),
       ),
-    ).toBe(true);
+    ).toEqual([]);
   });
 
   it("reports the server bundle size so a regression is visible in CI logs", () => {
