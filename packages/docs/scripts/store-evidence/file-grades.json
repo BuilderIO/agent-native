@@ -1,4 +1,15 @@
 {
+  "warp": {
+    "label": "Color themes that kept a change",
+    "total": 20,
+    "passed": {
+      "Ghostty": 20
+    },
+    "note": "Graded on 20 small, published color themes. We checked the color settings, not how they looked on screen.",
+    "notes": {
+      "Ghostty": "Ghostty 1.4.0 loaded all 20 themes from its Mac app. We saved a new background color and reloaded the settings. The text color and all 16 terminal colors still matched each theme. We used Ghostty’s show-config command on an M4 Mac running macOS 27.2. We didn’t test importing Warp settings."
+    }
+  },
   "photoshop": {
     "label": "Photoshop templates that kept our edit and looked right",
     "total": 19,
