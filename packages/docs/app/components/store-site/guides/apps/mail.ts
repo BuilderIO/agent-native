@@ -13,7 +13,7 @@ export const mail: AppGuide = {
     "**It works with the Gmail account you already have, so you can keep using Gmail beside it.** One account, a quieter list, and conversations you can move through from the keyboard.",
   verdict: {
     intro:
-      "**Try Agent-Native Mail if you want a simpler view of one Gmail account.** You can keep your address, but connecting another app means giving it access to your mail. We make Agent-Native Mail. \n\nThis review covers the newer web app, separate from the older open-source version, and draws on our listing and published examples.",
+      "**Try Agent-Native Mail if you want a simpler view of one Gmail account.** You can keep your address, but connecting another app means giving it access to your mail.\n\nWe make Agent-Native Mail.\n\nThis review covers the newer web app, separate from the older open-source version, and draws on our listing and published examples.",
     good: [
       "**You can keep your address.** Our Mail page says you can use the Gmail account you already have.",
       "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply.",
@@ -95,7 +95,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "less-noise",
       heading: "What’s the quickest way to a quieter inbox?",
-      body: "**Start with the clutter you can name.** If it’s newsletters or social updates, try Gmail’s Promotions and Social tabs or filter a particular sender. If the problem is picking out what needs an answer first, Agent-Native Mail shows tabs such as Important and Other. \n\nThe optional Priority Inbox mod adds High, Medium and Low groups. We haven’t tested how well it sorts real mail.",
+      body: "**Start with the clutter you can name.** If it’s newsletters or social updates, try Gmail’s Promotions and Social tabs or filter a particular sender.\n\nIf the problem is picking out what needs an answer first, Agent-Native Mail shows tabs such as Important and Other.\n\nThe optional Priority Inbox mod adds High, Medium and Low groups. We haven’t tested how well it sorts real mail.",
       images: [
         {
           label: "Agent-Native Mail with the Priority Inbox mod",
@@ -108,7 +108,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "missed-questions",
       heading: "Can it catch a question I forgot to answer?",
-      body: "**The Unanswered questions mod is designed to spot gaps in a draft.** Imagine someone asks how much a job will cost, when it will be ready and who signs off. You give a price and a date. \n\nThe missing answer is a name.\n\nOur published example shows the mod pointing out an unanswered question. We haven’t tested it on real mail, so compare an important reply with the original before you send it.",
+      body: "**The Unanswered questions mod is designed to spot gaps in a draft.** Imagine someone asks how much a job will cost, when it will be ready and who signs off.\n\nYou give a price and a date.\n\nThe missing answer is a name.\n\nOur published example shows the mod pointing out an unanswered question. We haven’t tested it on real mail, so compare an important reply with the original before you send it.",
       images: [
         {
           label: "Agent-Native Mail with the Unanswered questions mod",
