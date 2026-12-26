@@ -1260,6 +1260,30 @@ it("keeps every explanation in one fold under the table", () => {
 });
 
 // oracle-change: The column used to wait for an alternative’s grade, with a note about the original’s.
+it("says in the open what a withdrawn grade did to Overall", () => {
+  const text = "Speed doesn’t count toward Overall for App right now.";
+  const reasons: GradeReasons = {
+    Performance: {
+      status: "Not graded",
+      sentence: "We’re checking this test again.",
+      overallNote: text,
+    },
+  };
+  const products = [photoshop(51, reasons), photoshop(52, reasons)].map(
+    (product, i) => ({ ...product, name: "App " + i }),
+  );
+  const view = render(<GradeTable products={products} />);
+  expect(view.getByText(text).closest("details")).toBeNull();
+  const markdown = gradeNotesMarkdown(gradeCoverage(products));
+  expect(markdown.split(text)).toHaveLength(2);
+  cleanup();
+  const graded = products.map((product) => ({
+    ...product,
+    cells: product.cells.map((cell) => ({ ...cell, value: 80 })),
+  }));
+  expect(render(<GradeTable products={graded} />).queryByText(text)).toBeNull();
+});
+
 it("shows Compatibility when only the original has a grade in it", () => {
   const original = originalValues({
     name: "Figma",

@@ -1,5 +1,13 @@
 import type { GradeReasons } from "../components/store-site/store-grade-reasons";
 
+const checkingInDesign: GradeReasons["Performance"] = {
+  sentence:
+    "We’re checking our speed test of InDesign and DesignCraft again, so we’ve removed their speed grades for now.",
+  status: "Not graded",
+  overallNote:
+    "Speed doesn’t count toward Overall for InDesign and DesignCraft right now, because we’re checking that test again. That’s the only reason InDesign’s grade went up and DesignCraft’s score went down.",
+};
+
 // Only the entries for the current page travel to the browser.
 export const gradeReasons: Partial<
   Record<string, Record<string, GradeReasons>>
@@ -1086,11 +1094,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/indesign": {
     "Adobe InDesign": {
-      Performance: {
-        sentence:
-          "We’re checking our speed test of InDesign and DesignCraft again, so we’ve removed their speed grades for now.",
-        status: "Not graded",
-      },
+      Performance: checkingInDesign,
     },
     DesignCraft: {
       Compatibility: {
@@ -1098,11 +1102,7 @@ export const gradeReasons: Partial<
           "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We’re checking our speed test of InDesign and DesignCraft again, so we’ve removed their speed grades for now.",
-        status: "Not graded",
-      },
+      Performance: checkingInDesign,
     },
     Scribus: {
       Performance: {
@@ -2567,11 +2567,7 @@ export const gradeReasons: Partial<
   },
   "reviews/designcraft": {
     "Adobe InDesign": {
-      Performance: {
-        sentence:
-          "We’re checking our speed test of InDesign and DesignCraft again, so we’ve removed their speed grades for now.",
-        status: "Not graded",
-      },
+      Performance: checkingInDesign,
     },
     DesignCraft: {
       Compatibility: {
@@ -2579,11 +2575,7 @@ export const gradeReasons: Partial<
           "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We’re checking our speed test of InDesign and DesignCraft again, so we’ve removed their speed grades for now.",
-        status: "Not graded",
-      },
+      Performance: checkingInDesign,
     },
   },
   "reviews/drawdb": {

@@ -680,6 +680,7 @@ export const referenceNote =
   "Reference app (—). This app defines the file format. Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.";
 
 export function gradeNotesMarkdown({
+  overallNotes,
   files,
   reasons,
   note,
@@ -687,6 +688,7 @@ export function gradeNotesMarkdown({
   reference,
 }: ReturnType<typeof gradeCoverage>) {
   return [
+    ...overallNotes,
     reference && referenceNote,
     ...files,
     ...reasons.map(({ label, sentence }) => `**${label}:** ${sentence}`),
@@ -777,6 +779,16 @@ export function gradeCoverage(products: ProductGrades[]) {
         ({ value, standard }, i) => shown[i] && value != null && standard,
       ),
     ),
+    /** Why Overall leaves out a grade we withdrew. */
+    overallNotes: [
+      ...new Set(
+        products.flatMap(({ cells }) =>
+          cells.flatMap(({ value, reason }) =>
+            value == null && reason?.overallNote ? [reason.overallNote] : [],
+          ),
+        ),
+      ),
+    ],
     files: fileNotes(products),
     details: gradeDetails(products, shown),
     reasons: gradeReasons(products),

@@ -10,7 +10,7 @@ The book is a 69.8 MB IDML file with its pictures inside, made from a 28-page bo
 - **Replacing:** from the first click on Edit > Find/Change until the app has reported 52 replacements, its window is closed and the page has stopped changing.
 - **Exporting:** from the first click on File > Export until the PDF of the book with the replaced word is completely written.
 
-Starting the apps wasn’t timed. Each app did every job three times and the middle time counts. Separate readers checked the pictures without seeing the times. [All 18 counted times in milliseconds](runs.csv)
+Starting the apps wasn’t timed. Each app did every job three times and the middle time counts. We’re rechecking how the pictures were assessed. [All 18 counted times in milliseconds](runs.csv)
 
 | Job                             | InDesign      | DesignCraft  |
 | ------------------------------- | ------------- | ------------ |
@@ -20,7 +20,7 @@ Starting the apps wasn’t timed. Each app did every job three times and the mid
 
 For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the three results. A job only counts if at least one app needed a second or more.
 
-Scores: DesignCraft A (100) and InDesign D (34.6). The letters compare these two apps only. We haven’t timed Scribus.
+Previously published scores (withdrawn): DesignCraft A (100) and InDesign D (34.6). The letters compare these two apps only. We haven’t timed Scribus.
 
 ## Details
 
