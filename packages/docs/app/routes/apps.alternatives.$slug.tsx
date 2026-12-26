@@ -143,10 +143,9 @@ export async function loader({
     stage2,
     fieldwork: localizedFieldwork,
     scores: hidePairedSpeed ? report.rows.map(withoutSpeed) : report?.rows,
-    originalScores:
-      hidePairedSpeed && report.originalScores
-        ? withoutSpeed(report.originalScores)
-        : report?.originalScores,
+    originalScores: hidePairedSpeed
+      ? withoutSpeed(report.originalScores)
+      : report?.originalScores,
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,
     separateTests: report?.fieldwork?.trial
