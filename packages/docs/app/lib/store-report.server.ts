@@ -299,7 +299,7 @@ function sharedSpeed(slug: string, name: string) {
       source: "word",
       note: "ONLYOFFICE Document Editor got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
     };
-  if (slug === "final-cut-pro" && (name === "Kdenlive" || name === "Shotcut"))
+  if (slug === "final-cut-pro" && name === "Shotcut")
     return {
       source: "capcut",
       note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement. ${capcutLimit()}`,

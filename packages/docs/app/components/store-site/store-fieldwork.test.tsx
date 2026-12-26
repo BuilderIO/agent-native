@@ -1146,27 +1146,37 @@ it("keeps the old database timings out of the archive and the guide", () => {
   expect(data.additionalTrials).toBeUndefined();
 });
 
-it("shows the Final Cut Pro guide's times without a grade and leaves it out of opening", () => {
+// oracle-change: Three shared jobs now grade Final Cut Pro and Kdenlive. The older export and opening times stay ungraded.
+it("grades Final Cut Pro and Kdenlive on three jobs and leaves the older times ungraded", () => {
   const data = storeFieldwork("en-US", "final-cut-pro");
   assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  const opening = data.additionalTrials?.[0];
+  const [exporting, opening] = data.additionalTrials ?? [];
+  assert.isDefined(exporting);
   assert.isDefined(opening);
-  const { apps } = data.grid;
-  // oracle-change: The guide no longer shows FilmCraft’s times, so three editors share the export.
-  const timed = ["Final Cut Pro", "Kdenlive", "Shotcut"];
+  const timed = ["Final Cut Pro", "Kdenlive"];
   expect(data.trial.runs.map(({ app }) => app)).toEqual(timed);
   expect(matchedTasks(timed, data.trial).map(({ values }) => values)).toEqual([
+    [4873.2, 5118.1],
+    [3407.3, 2240.1],
+    [9319.3, 13937.3],
+  ]);
+  const editors = ["Final Cut Pro", "Kdenlive", "Shotcut"];
+  expect(exporting.unranked).toBe(true);
+  expect(matchedTasks(editors, exporting).map(({ values }) => values)).toEqual([
     [42800, 98700, 186100],
   ]);
   const free = ["Kdenlive", "Shotcut"];
+  expect(opening.unranked).toBe(true);
   expect(opening.runs.map(({ app }) => app)).toEqual(free);
   expect(matchedTasks(free, opening).map(({ values }) => values)).toEqual([
     [1167, 1084],
   ]);
-  expect(speedRatios(apps, data.trial, data.additionalTrials)).toEqual(
-    apps.map(() => null),
-  );
+  const guide = alternatives.find((page) => page.slug === "final-cut-pro");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(96.27, 2);
+  const kdenlive = rows.find((row) => row.app === "Kdenlive");
+  expect(kdenlive?.performance).toBeCloseTo(86.92, 2);
 });
 
 it("uses the same PSD import and PNG write observations for all three native editors", () => {

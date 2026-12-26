@@ -559,13 +559,6 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    "Final Cut Pro": {
-      Performance: {
-        sentence:
-          "We haven’t finished a fair speed test of Final Cut Pro and Kdenlive yet.",
-        status: "Not graded",
-      },
-    },
   },
   "alternatives/finder": {
     Finder: {
