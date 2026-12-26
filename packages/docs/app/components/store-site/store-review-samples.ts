@@ -503,7 +503,6 @@ const advice: Partial<Record<string, string>> = {
     "Adjust a cut after making it. New recordings are public by default unless an admin changes that.",
 };
 
-// Short summaries of the app's own reports, separate from our verdict.
 const userNotes: Partial<Record<string, string>> = {
   designcraft:
     "One user liked making fillable PDF forms. Another reported freezes when adding pictures and text.",
