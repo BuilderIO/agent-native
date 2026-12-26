@@ -9,8 +9,8 @@
       "t": "Revisado em dezembro de 2026"
     },
     "rev:solidcraft:choice": {
-      "h": "7a73f460387d",
-      "t": "Uma alternativa gratuita e de código aberto ao SOLIDWORKS para criar peças novas"
+      "h": "b2fb7a9facca",
+      "t": "Uma alternativa gratuita e de código aberto ao SOLIDWORKS"
     },
     "rev:solidcraft:reason": {
       "h": "8b62746a2a53",
@@ -53,8 +53,8 @@
       "t": "O SolidCraft é um app gratuito e de código aberto para criar peças em 3D para impressão. Escolha o SOLIDWORKS se precisar editar montagens nativas ou planejar usinagem."
     },
     "rev:solidcraft:v.intro": {
-      "h": "4b8f0713d670",
-      "t": "**O SolidCraft é um app gratuito de design 3D para quem quer desenhar uma peça, ajustar suas dimensões e imprimi-la.** Continue com o SOLIDWORKS se precisar alterar os esboços originais de um fornecedor ou a forma como as peças se movimentam juntas."
+      "h": "4eba2327acb1",
+      "t": "O SolidCraft permite esboçar uma peça, ajustar suas dimensões e prepará-la para impressão. Mas **quanto você pode alterar** se o projeto veio do SOLIDWORKS?"
     },
     "rev:solidcraft:v.good[0]": {
       "h": "ad3aebbeb887",
@@ -81,8 +81,8 @@
       "t": "**Você precisará de outra ferramenta para fresamento.** O SOLIDWORKS inclui fresamento básico com uma assinatura, enquanto o SolidCraft lista usinagem no roteiro de desenvolvimento."
     },
     "rev:solidcraft:perf": {
-      "h": "1871b17d10b2",
-      "t": "**O SolidCraft economizou mais tempo ao abrir um modelo grande.** O modelo inteiro apareceu em cerca de um segundo, em comparação com oito segundos no FreeCAD.\n\nO SolidCraft também exportou mais rápido, enquanto o FreeCAD terminou de redimensionar antes, mas travou uma vez durante essa tarefa.\n\nDê mais peso à velocidade de abertura se você costuma receber modelos grandes de fornecedores. Cronometramos um modelo grande, então não presuma a mesma economia em um único suporte."
+      "h": "0aa6b1dbffed",
+      "t": "**O SolidCraft pareceu rápido em comparação com o FreeCAD**, especialmente ao abrir nosso modelo grande. Conseguimos ver o modelo inteiro em cerca de um segundo no SolidCraft, contra oito segundos no FreeCAD.\n\nO SolidCraft também exportou o modelo em cerca de metade do tempo. O FreeCAD redimensionou o modelo meio segundo mais rápido, embora tenha travado uma vez durante essa tarefa.\n\nTestamos um modelo grande em um Mac. Não cronometramos o SOLIDWORKS, que roda no Windows."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -141,16 +141,16 @@
       "t": "Recusou os 10 arquivos testados; abriu apenas"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "a51ab502f0c8",
-      "t": "O SolidCraft não abriu nenhuma das nossas 10 peças (.sldprt). Para peças e montagens (.sldasm), salve uma cópia STEP enquanto ainda tiver o SOLIDWORKS."
+      "h": "104f54ce51ae",
+      "t": "O SolidCraft não abriu nenhuma das nossas 10 peças (.sldprt). Para peças e montagens (.sldasm), **salve uma cópia em STEP** enquanto ainda tiver o SOLIDWORKS."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
       "t": "Forma editável, histórico não incluído"
     },
     "rev:solidcraft:compat.table.row[1].c[1]": {
-      "h": "c7137564ad3b",
-      "t": "Você pode adicionar recursos à forma importada, mas os esboços e as relações de montagem originais não são transferidos. As peças de uma montagem começam travadas umas às outras; destrave-as e adicione juntas onde precisar de movimento."
+      "h": "b0eec38456ca",
+      "t": "Você pode adicionar recursos à forma importada, mas **os esboços e as relações de montagem originais não são importados**. No início, as peças de uma montagem ficam travadas juntas. Destrave-as e adicione juntas onde precisar de movimento."
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
       "h": "db663a864076",
@@ -341,20 +341,20 @@
       "t": "Hacker News, 2026"
     },
     "rev:solidcraft:rep:fb[0].q[1].text": {
-      "h": "2c0d2f03aa57",
-      "t": "Já usei FreeCad e solidworks para projetos pessoais. Com o Solidworks, você talvez leve apenas um quarto do tempo para produzir peças de complexidade parecida."
+      "h": "e844461cbb16",
+      "t": "O SolidWorks pode ser muito útil se você precisar planificar formas para cortar com uma máquina CNC."
     },
     "rev:solidcraft:rep:fb[0].q[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "eb1185922011",
+      "t": "Fórum de Design Gráfico, 14 de março de 2026"
     },
     "rev:solidcraft:rep:fb[0].q[2].text": {
-      "h": "a94a23fbd538",
-      "t": "É muito irritante o Solidworks travar e eu perder meu trabalho, ou ter que lidar com versões de arquivos com colegas."
+      "h": "81aeaa222978",
+      "t": "O Solidworks é um sistema CAD extremamente difícil de aprender."
     },
     "rev:solidcraft:rep:fb[0].q[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "dc4a84613fd5",
+      "t": "Marcenaria em Família, 13 de março de 2026"
     },
     "rev:solidcraft:rep:fb[1].love": {
       "h": "a8b4497b54bb",
@@ -381,12 +381,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:solidcraft:rep:fb[1].q[2].text": {
-      "h": "55f15056e6ba",
-      "t": "O SolidCraft foi uma dádiva para o meu caso de uso: principalmente soluções impressas em 3D para problemas em casa."
+      "h": "4afb8e3a20a1",
+      "t": "Editar arquivos stl não é fácil na maioria dos programas CAD, mas as opções de conversão do solidcraft foram as primeiras que facilitaram um pouco essa tarefa."
     },
     "rev:solidcraft:rep:fb[1].q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "82ba6e847eec",
+      "t": "Marcenaria em Família, 29 de novembro de 2026"
     },
     "rev:solidcraft:rep:fb[1].q[3].text": {
       "h": "bb5ae918fe91",
@@ -489,8 +489,8 @@
       "t": "Requer o plano Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "1871b17d10b2",
-      "t": "**O SolidCraft economizou mais tempo ao abrir um modelo grande.** O modelo inteiro apareceu em cerca de um segundo, em comparação com oito segundos no FreeCAD.\n\nO SolidCraft também exportou mais rápido, enquanto o FreeCAD terminou de redimensionar antes, mas travou uma vez durante essa tarefa.\n\nDê mais peso à velocidade de abertura se você costuma receber modelos grandes de fornecedores. Cronometramos um modelo grande, então não presuma a mesma economia em um único suporte."
+      "h": "0aa6b1dbffed",
+      "t": "**O SolidCraft pareceu rápido em comparação com o FreeCAD**, especialmente ao abrir nosso modelo grande. Conseguimos ver o modelo inteiro em cerca de um segundo no SolidCraft, contra oito segundos no FreeCAD.\n\nO SolidCraft também exportou o modelo em cerca de metade do tempo. O FreeCAD redimensionou o modelo meio segundo mais rápido, embora tenha travado uma vez durante essa tarefa.\n\nTestamos um modelo grande em um Mac. Não cronometramos o SOLIDWORKS, que roda no Windows."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -557,8 +557,8 @@
       "t": "Simulação do FreeCAD com a ferramenta levantada acima do rebaixo e tiras estreitas nos cantos"
     },
     "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
-      "h": "c94f4e22f19e",
-      "t": "Não conseguimos abrir o calendário de service packs do SOLIDWORKS e não encontramos outra lista completa com as datas das atualizações."
+      "h": "a14ce57ca7fb",
+      "t": "Encontramos atualizações do SOLIDWORKS com data em cinco dos doze meses até novembro de 2026: fevereiro, abril, julho, setembro e novembro. Não conseguimos confirmar os outros sete meses, então não há nota."
     },
     "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
       "h": "5f1009f86533",

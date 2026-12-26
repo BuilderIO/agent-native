@@ -53,8 +53,8 @@
       "t": "O FreeCAD é um aplicativo CAD gratuito e de código aberto para criar peças, montagens e trabalhos de fresagem. Abrir uma peça do SOLIDWORKS de um cliente é mais complicado, então peça primeiro um arquivo STEP."
     },
     "rev:freecad:v.intro": {
-      "h": "09d1604586ab",
-      "t": "**O FreeCAD é um app gratuito de design 3D para quem quer modelar peças, verificar o encaixe e planejar cortes de fresagem em um só lugar.** Se um fornecedor espera que você edite um esboço do SOLIDWORKS, pergunte se ele pode aceitar um modelo STEP."
+      "h": "c0b05999cb5d",
+      "t": "O FreeCAD combina ferramentas de design 3D e usinagem em um aplicativo gratuito. Quando um fornecedor pede que você mova um furo, importa **quanto do esboço original você consegue editar**."
     },
     "rev:freecad:v.good[0]": {
       "h": "f0267045b825",
@@ -121,8 +121,8 @@
       "t": "Suporte cinza com dois furos no FreeCAD. A vista gira de um ângulo para uma posição diretamente acima e depois volta."
     },
     "rev:freecad:perf": {
-      "h": "1871b17d10b2",
-      "t": "**O SolidCraft economizou mais tempo ao abrir um modelo grande.** O modelo inteiro apareceu em cerca de um segundo, contra oito segundos no FreeCAD.\n\nO SolidCraft também exportou mais rápido, enquanto o FreeCAD terminou de redimensionar antes, mas travou uma vez durante esse processo.\n\nDê mais peso à velocidade de abertura se você recebe modelos grandes de fornecedores com frequência. Cronometramos um modelo grande, então não espere a mesma economia em um único suporte."
+      "h": "0aa6b1dbffed",
+      "t": "**O SolidCraft pareceu rápido em comparação com o FreeCAD**, especialmente ao abrir nosso modelo grande. Conseguimos ver o modelo inteiro em cerca de um segundo no SolidCraft, contra oito segundos no FreeCAD.\n\nO SolidCraft também exportou o modelo em cerca de metade do tempo. O FreeCAD redimensionou o modelo meio segundo mais rápido, embora tenha travado uma vez durante essa tarefa.\n\nTestamos um modelo grande em um Mac. Não cronometramos o SOLIDWORKS, que funciona no Windows."
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -197,16 +197,16 @@
       "t": "Recusou todos os 10 arquivos testados, apenas na abertura"
     },
     "rev:freecad:compat.table.row[0].c[1]": {
-      "h": "fae3a31ea07f",
-      "t": "Peça uma cópia STEP. Nenhuma das nossas peças nativas abriu, e não tentamos abrir uma montagem nativa."
+      "h": "4001b9f8e0b6",
+      "t": "**Peça uma cópia em STEP.** Nenhuma das nossas peças nativas abriu, e não testamos uma montagem nativa."
     },
     "rev:freecad:compat.table.row[1].c[0]": {
       "h": "bec9d8cd1e0b",
       "t": "Editável, mas as cores podem mudar"
     },
     "rev:freecad:compat.table.row[1].c[1]": {
-      "h": "8833168c605b",
-      "t": "Especifique os acabamentos em um desenho. De três peças STEP que reabrimos após arredondar as arestas no FreeCAD, uma ponta de motor perdeu o acabamento dourado e um inserto de rolamento ficou cinza. Não testamos a transferência de esboços ou vínculos de montagem."
+      "h": "b11614d38cad",
+      "t": "**Especifique os acabamentos em um desenho.** De três peças em STEP que reabrimos depois de arredondar as bordas no FreeCAD, uma buzina de motor perdeu o acabamento dourado e um inserto de rolamento ficou cinza. Não testamos a transferência de esboços ou vínculos de montagem."
     },
     "rev:freecad:compat.table.row[2].c[0]": {
       "h": "22e9e3d9b980",
@@ -369,12 +369,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:freecad:rep:fb[0].q[1].text": {
-      "h": "a94a23fbd538",
-      "t": "É muito irritante o Solidworks travar e perder meu trabalho ou ter que lidar com versões de arquivos com colegas."
+      "h": "81aeaa222978",
+      "t": "O Solidworks é um sistema CAD extremamente difícil de aprender."
     },
     "rev:freecad:rep:fb[0].q[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "dc4a84613fd5",
+      "t": "Family Woodworking, 13 de março de 2026"
     },
     "rev:freecad:rep:fb[1].love": {
       "h": "b62fe34bac69",
@@ -513,8 +513,8 @@
       "t": "Requer o plano Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "1871b17d10b2",
-      "t": "**O SolidCraft economizou mais tempo ao abrir um modelo grande.** O modelo inteiro apareceu em cerca de um segundo, contra oito segundos no FreeCAD.\n\nO SolidCraft também exportou mais rápido, enquanto o FreeCAD terminou de redimensionar antes, mas travou uma vez durante esse processo.\n\nDê mais peso à velocidade de abertura se você recebe modelos grandes de fornecedores com frequência. Cronometramos um modelo grande, então não espere a mesma economia em um único suporte."
+      "h": "0aa6b1dbffed",
+      "t": "**O SolidCraft pareceu rápido em comparação com o FreeCAD**, especialmente ao abrir nosso modelo grande. Conseguimos ver o modelo inteiro em cerca de um segundo no SolidCraft, contra oito segundos no FreeCAD.\n\nO SolidCraft também exportou o modelo em cerca de metade do tempo. O FreeCAD redimensionou o modelo meio segundo mais rápido, embora tenha travado uma vez durante essa tarefa.\n\nTestamos um modelo grande em um Mac. Não cronometramos o SOLIDWORKS, que funciona no Windows."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -589,8 +589,8 @@
       "t": "Ainda não é possível testar"
     },
     "gr:reviews/freecad:SOLIDWORKS:Development.s": {
-      "h": "c94f4e22f19e",
-      "t": "Não conseguimos abrir o calendário de service packs do SOLIDWORKS e não encontramos outra lista completa com as datas de atualização."
+      "h": "a14ce57ca7fb",
+      "t": "Encontramos atualizações datadas do SOLIDWORKS em cinco dos doze meses até novembro de 2026: fevereiro, abril, julho, setembro e novembro. Não conseguimos confirmar os outros sete meses, então não há nota."
     },
     "gr:reviews/freecad:SOLIDWORKS:Development.st": {
       "h": "5f1009f86533",
