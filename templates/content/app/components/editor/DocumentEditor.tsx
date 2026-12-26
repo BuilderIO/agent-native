@@ -247,6 +247,7 @@ import {
 } from "./body-hydration";
 import {
   bodySaveFields,
+  shownText,
   withLiveSnapshot,
   type AuthoredContentIntent,
 } from "./body-save-request";
@@ -4649,11 +4650,13 @@ function PageEditorSessionBody({
   );
   // The server starts a save from the live copy only when that holds the doc
   // this text was read from, so both are read in one step.
-  const captureLiveSnapshot = useCallback(
-    () =>
-      ydoc && !bodyWritesThroughLiveCopyRef.current
-        ? snapshotOf(ydoc)
-        : undefined,
+  const shownTextRef = useRef<ReturnType<typeof shownText> | null>(null);
+  shownTextRef.current ??= shownText();
+  const handleContentRead = useCallback(
+    (content: string) => {
+      if (ydoc && !bodyWritesThroughLiveCopyRef.current)
+        shownTextRef.current?.read(content, snapshotOf(ydoc));
+    },
     [ydoc],
   );
   const flushCollabUpdatesRef = useRef(flushCollabUpdates);
@@ -9234,7 +9237,7 @@ function PageEditorSessionBody({
         ...(reconcileBase?.reviewed ? { baseReviewed: true as const } : {}),
         baseContent: authoredBase.content,
         candidateContent: recovery.localDraft,
-        liveSnapshot: captureLiveSnapshot(),
+        liveSnapshot: shownTextRef.current?.snapshotOf(recovery.localDraft),
       };
       if (saveTimeoutRef.current) {
         clearTimeout(saveTimeoutRef.current);
@@ -9277,7 +9280,6 @@ function PageEditorSessionBody({
     },
     [
       authoredContentBase,
-      captureLiveSnapshot,
       editorCanEdit,
       journalCurrentDraft,
       queueDocumentSave,
@@ -9308,7 +9310,7 @@ function PageEditorSessionBody({
         baseObserved: authoredBase.observed,
         baseContent: authoredBase.content,
         candidateContent: newContent,
-        liveSnapshot: captureLiveSnapshot(),
+        liveSnapshot: shownTextRef.current?.snapshotOf(newContent),
       };
       localContentRef.current = newContent;
       publishEditorSaveStateRef.current();
@@ -9334,7 +9336,6 @@ function PageEditorSessionBody({
     },
     [
       authoredContentBase,
-      captureLiveSnapshot,
       debouncedSave,
       journalCurrentDraft,
       retainActiveRecoveryDraft,
@@ -9448,8 +9449,30 @@ function PageEditorSessionBody({
     );
   }, []);
 
+  const holdsNothingUnsaved = useCallback(
+    (liveMarkdown: string) =>
+      contentEditVersionRef.current <= confirmedContentEditVersionRef.current &&
+      isEditorClean(liveMarkdown),
+    [isEditorClean],
+  );
+  const handleTypingInHistory = useCallback(
+    (revision: string) => {
+      toast.info(t("editor.previewDraftSavedToHistory"), {
+        id: `typing-in-history:${revision}`,
+        action: openHistoryRef.current
+          ? {
+              label: t("editor.toolbar.versionHistory"),
+              onClick: () => openHistoryRef.current?.(),
+            }
+          : undefined,
+      });
+    },
+    [t],
+  );
+
   const handleRemoteSnapshotChange = useCallback(
     (content: string) => {
+      handleContentRead(content);
       liveMarkdownRef.current = content;
       // A page opened from this browser's saved copy catching up with the
       // server is no one's change; whoever typed what it brings saves it.
@@ -13502,6 +13525,11 @@ function PageEditorSessionBody({
                                     : undefined
                                 }
                                 onLiveContentShown={handleLiveContentShown}
+                                onContentRead={
+                                  isSuggesting ? undefined : handleContentRead
+                                }
+                                holdsNothingUnsaved={holdsNothingUnsaved}
+                                onTypingInHistory={handleTypingInHistory}
                                 onRemoteSnapshotChange={
                                   suggestionEditorIsolation.reconcileCanonical
                                     ? handleRemoteSnapshotChange

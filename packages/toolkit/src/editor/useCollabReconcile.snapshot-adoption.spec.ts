@@ -1144,12 +1144,13 @@ describe("useCollabReconcile — snapshot adoption", () => {
     };
     async function typeThenReceive(
       answer: (tabs: ReturnType<typeof makeTabs>) => Promise<AdoptionResult>,
+      options: Parameters<ReturnType<typeof makeTabs>["setOptions"]>[0] = {},
     ) {
       vi.useFakeTimers();
       setVisibility("hidden");
       const tabs = makeTabs(1, { visible: false, adoption: "server" });
       const requestServerMerge = vi.fn(() => answer(tabs));
-      tabs.setOptions({ requestServerMerge });
+      tabs.setOptions({ requestServerMerge, ...options });
       tabs.render(FIRST);
       await act(async () => vi.advanceTimersByTimeAsync(30));
       tabs.type(0, "Typed. ");
@@ -1190,6 +1191,66 @@ describe("useCollabReconcile — snapshot adoption", () => {
         expect(tabs.markdown()).toEqual([merged]);
       } finally {
         tabs.dispose();
+      }
+    });
+
+    const stale = async (
+      tabs: ReturnType<typeof makeTabs>,
+    ): Promise<AdoptionResult> => ({
+      status: "stale",
+      state: Y.encodeStateAsUpdate(tabs.server),
+    });
+
+    it("offers the saved body whole when the server stays stale and nothing is unsaved", async () => {
+      const server = new Y.Doc();
+      const requestSavedBody = vi.fn(
+        async ({ update }: { update: Uint8Array }): Promise<AdoptionResult> => {
+          Y.applyUpdate(server, update);
+          return {
+            status: "adopted",
+            adoptedRevision: revised.revision,
+            adoptedBody: revised.value,
+            state: Y.encodeStateAsUpdate(server),
+          };
+        },
+      );
+      const { tabs, requestServerMerge } = await typeThenReceive(
+        async (current) => {
+          current.push(0);
+          return stale(current);
+        },
+        { requestSavedBody, holdsNothingUnsaved: () => true },
+      );
+      try {
+        expect(requestServerMerge).toHaveBeenCalledTimes(3);
+        expect(requestSavedBody).toHaveBeenCalledOnce();
+        expect(tabs.markdown()).toEqual([revised.value]);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it("asks for that no more than once, and never with something unsaved", async () => {
+      const shown = "Typed. Alpha paragraph.\n\nBravo paragraph.";
+      const refused = vi.fn();
+      for (const [saved, asked] of [
+        [true, 1],
+        [false, 0],
+      ] as const) {
+        refused.mockClear();
+        const { tabs } = await typeThenReceive(stale, {
+          requestSavedBody: async () => {
+            refused();
+            return { status: "stale", state: new Uint8Array([0, 0]) };
+          },
+          holdsNothingUnsaved: (markdown) => markdown === shown && saved,
+        });
+        try {
+          expect(refused).toHaveBeenCalledTimes(asked);
+          expect(tabs.markdown()).toEqual([shown]);
+        } finally {
+          tabs.dispose();
+        }
       }
     });
 

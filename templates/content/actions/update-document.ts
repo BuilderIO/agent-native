@@ -68,6 +68,7 @@ import {
 } from "../server/lib/live-body-writer.js";
 import {
   liveCopyHeld,
+  wentToHistory,
   livePageWithUnseenWrites,
 } from "../server/lib/live-page.js";
 import {
@@ -2043,6 +2044,28 @@ const updateDocumentAction = defineAction({
               ).length > 0
             )
               livePage = null;
+          }
+          // An open page can have taken the saved body in place of this typing
+          // while no save of it got through. The live copy held it, so nobody
+          // took it out on purpose, and its writer is told where it went.
+          if (
+            livePage !== null &&
+            authoredCandidateContent !== undefined &&
+            args.authoredBaseContent !== undefined &&
+            (await wentToHistory({
+              db: dbTx,
+              ownerEmail,
+              documentId: id,
+              was: args.authoredBaseContent,
+              typed: authoredCandidateContent,
+              page: livePage.content,
+            }))
+          ) {
+            await preserveUnmergedContent(
+              authoredCandidateContent,
+              "provenance",
+            );
+            return;
           }
           const editsSavedBody =
             livePage === null &&

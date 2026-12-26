@@ -73,6 +73,45 @@ describe("a snapshot of the editor's own doc", () => {
     expect(held(live, editor, "Plan for tomorrow\nBudget")).toBe(false);
   });
 
+  it("doesn't count when the text has more than others took out since", () => {
+    const editor = docOf("Names", "Call Bob", "End");
+    const live = copyOf(editor);
+    live.getXmlFragment("default").delete(1, 1);
+    expect(held(live, editor, "Names\nCall Bob\nEnd")).toBe(true);
+    expect(held(live, editor, "Names\nCall Bob\nEnd of list")).toBe(false);
+    expect(held(live, editor, "Names\nCall Bob\nEnd.")).toBe(false);
+
+    const letter = copyOf(editor);
+    lineOf(letter, 0).delete(4, 1);
+    expect(held(letter, editor, "Names\nCall Bob\nEnd")).toBe(true);
+    expect(held(letter, editor, "Names\nCall Bob\nEnd of list")).toBe(false);
+
+    const emptied = copyOf(editor);
+    lineOf(emptied, 1).delete(0, 8);
+    expect(held(emptied, editor, "Names\nCall Bob\nEnd")).toBe(true);
+    expect(held(emptied, editor, "Names\nCall Bobby\nEnd")).toBe(false);
+
+    const replaced = copyOf(editor);
+    replaced.getXmlFragment("default").delete(0, 3);
+    expect(held(replaced, editor, "Names\nCall Bob\nEnd")).toBe(true);
+    expect(held(replaced, editor, "Names\nCall Bob\nEnd of")).toBe(false);
+  });
+
+  it("doesn't take a map entry replaced since for text", () => {
+    const editor = docOf("Plan", "Budget");
+    editor.getMap("marker").set("body", "Plan");
+    const live = copyOf(editor);
+    for (const body of ["a", "b", "c"]) live.getMap("marker").set("body", body);
+    expect(held(live, editor, "Plan\nBudget")).toBe(true);
+    expect(held(live, editor, "Plan\nBudget!")).toBe(false);
+  });
+
+  it("doesn't count for an editor that hasn't loaded the page yet", () => {
+    const live = docOf("Names", "Closing", "Old line taken out later");
+    live.getXmlFragment("default").delete(2, 1);
+    expect(held(live, new Y.Doc(), "Names\nFinal")).toBe(false);
+  });
+
   it("doesn't count when the live copy lacks the editor's typing or deletion", () => {
     const editor = docOf("Plan today", "Budget");
     const live = copyOf(editor);

@@ -2004,6 +2004,12 @@ interface VisualEditorProps {
     serverRevision: string;
   }) => void;
   onRemoteSnapshotChange?: (markdown: string) => void;
+  /** The editor's text as just read, before it is handed on to be saved. */
+  onContentRead?: ((markdown: string) => void) | undefined;
+  /** Whether this tab has saved every edit made in it. */
+  holdsNothingUnsaved?: ((liveMarkdown: string) => boolean) | undefined;
+  /** The saved body took the place of text only the live copy had. */
+  onTypingInHistory?: ((revision: string) => void) | undefined;
   /** The text a live page shows once it has loaded, before any edit here. */
   onLiveContentShown?: (markdown: string) => void;
   isEditorClean?: (liveMarkdown: string) => boolean;
@@ -4078,6 +4084,9 @@ export function VisualEditor({
   collabUpdatesRefused = false,
   onBaseAwareReconcile,
   onRemoteSnapshotChange,
+  onContentRead,
+  holdsNothingUnsaved,
+  onTypingInHistory,
   onLiveContentShown,
   isEditorClean,
   onChange,
@@ -4309,6 +4318,10 @@ export function VisualEditor({
   useEffect(() => () => clearTimeout(liveBodyParityTimerRef.current), []);
   const onSaveContentRef = useRef(onSaveContent);
   onSaveContentRef.current = onSaveContent;
+  const onTypingInHistoryRef = useRef(onTypingInHistory);
+  onTypingInHistoryRef.current = onTypingInHistory;
+  const onContentReadRef = useRef(onContentRead);
+  onContentReadRef.current = onContentRead;
   const onBlockIdentityIdsRef = useRef(onBlockIdentityIds);
   onBlockIdentityIdsRef.current = onBlockIdentityIds;
   const onActivateThreadRef = useRef(onActivateThread);
@@ -4827,6 +4840,7 @@ export function VisualEditor({
             ? ("failed" as const)
             : ("unchanged" as const);
         scheduleLiveBodyParity(editorToPersist);
+        onContentReadRef.current?.(serialized);
         const normalized = options?.markdown ?? serialized;
         sentContentRef.current.set(editorToPersist.state.doc, normalized);
         onBlockIdentityIdsRef.current?.(
@@ -5949,10 +5963,13 @@ export function VisualEditor({
     async ({
       revision,
       update,
+      last = false,
     }: {
       revision: string;
       /** Null asks the server to merge on its own or leave things be. */
       update: Uint8Array | null;
+      /** `update` is the whole saved body, and the server's merge refused. */
+      last?: boolean;
     }) => {
       if (!documentId)
         throw new Error("A document ID is required to adopt a snapshot.");
@@ -5971,13 +5988,14 @@ export function VisualEditor({
           adoptedRevision: string | null;
           adoptedBody: string | null;
           stateBase64: string;
+          typingInHistory?: true;
         }>("adopt-document-snapshot", {
           id: documentId,
           revision,
           ...(update
             ? {
                 adoptionUpdateBase64: bytesToBase64(update),
-                mergeOnServer: "first",
+                mergeOnServer: last ? "last" : "first",
               }
             : { mergeOnServer: "only" }),
           ...(vector ? { editorStateVectorBase64: bytesToBase64(vector) } : {}),
@@ -5988,6 +6006,7 @@ export function VisualEditor({
         ) {
           dismissAdoptBackupToast();
         }
+        if (result.typingInHistory) onTypingInHistoryRef.current?.(revision);
         return {
           status: result.status,
           adoptedRevision: result.adoptedRevision,
@@ -6031,6 +6050,11 @@ export function VisualEditor({
   const requestServerMerge = useCallback(
     ({ revision }: { revision: string }) =>
       adoptSnapshot({ revision, update: null }),
+    [adoptSnapshot],
+  );
+  const requestSavedBody = useCallback(
+    (request: { revision: string; update: Uint8Array }) =>
+      adoptSnapshot({ ...request, last: true }),
     [adoptSnapshot],
   );
   const onInitialSeedError = useCallback(
@@ -6124,6 +6148,9 @@ export function VisualEditor({
       ydoc && editable && documentId ? adoptSnapshot : undefined,
     requestServerMerge:
       ydoc && editable && documentId ? requestServerMerge : undefined,
+    requestSavedBody:
+      ydoc && editable && documentId ? requestSavedBody : undefined,
+    holdsNothingUnsaved,
     onInitialSeedError,
     overlapPolicy: "prefer-live",
     keepTrailingBlankLine: !suggesting,

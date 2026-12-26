@@ -707,8 +707,11 @@ export default defineAction({
     // Lets the server take the saved body in itself, whenever it can prove what
     // the live copy hasn't seen. Otherwise "first" goes on to judge the
     // proposal, and "only" answers "stale". A page loaded before this sends
-    // neither, and its proposal goes in as it always did.
-    mergeOnServer: z.enum(["first", "only"]).optional(),
+    // neither, and its proposal goes in as it always did. "last" follows an
+    // "only" that stayed stale, from a page with nothing unsaved: the saved body
+    // goes in whole and the text it displaces goes to History, unless someone
+    // may still save that text.
+    mergeOnServer: z.enum(["first", "only", "last"]).optional(),
     // What the editor's own doc held when it had sent its typing. While the
     // live copy lacks some of that, a merge would be placed beside it blindly.
     editorStateVectorBase64: z.string().max(400_000).optional(),
@@ -753,6 +756,7 @@ export default defineAction({
     }
     const savedBody = access.resource.content ?? "";
     let decisionReason = "allowed";
+    const displaced = { typing: false };
     const result = await adoptSnapshotOnce(
       id,
       adoptionUpdateBase64
@@ -859,12 +863,12 @@ export default defineAction({
             bodyMeta.operation !== null &&
             EXPLICIT_RESTORE_OPERATIONS.has(bodyMeta.operation);
 
-          const backupLiveBeforeAllow = async () => {
+          const backupLiveBeforeAllow = async (): Promise<boolean> => {
             const textToBackup =
               liveBefore.kind === "body"
                 ? liveBefore.markdown
                 : extractFallbackPlainText(committed);
-            if (!isNonEmptyMarkdown(textToBackup)) return;
+            if (!isNonEmptyMarkdown(textToBackup)) return false;
             try {
               await preserveLiveTextBeforeAdopt({
                 ownerEmail: doc.ownerEmail,
@@ -872,6 +876,7 @@ export default defineAction({
                 title: doc.title,
                 liveMarkdown: textToBackup,
               });
+              return true;
             } catch (error) {
               console.error(
                 "adopt-document-snapshot: history_backup_failed",
@@ -985,6 +990,23 @@ export default defineAction({
           if (mergeOnServer === "only") {
             decisionReason = "server_merge_unproven";
             return "stale";
+          }
+          if (mergeOnServer === "last") {
+            // A tab that still types writes to the live copy; one whose saves
+            // fail brings its text back with the next save that goes through.
+            if (
+              proposalBehind ||
+              collabUpdatedAtMs === null ||
+              dbNowMs === null ||
+              collabRecentlyEdited ||
+              !liveMatchesSaved(liveAfter, currentSavedBody)
+            ) {
+              decisionReason = "last_request_live_in_use";
+              return "stale";
+            }
+            displaced.typing = await backupLiveBeforeAllow();
+            decisionReason = "last_request_saved_body_wins";
+            return "allow";
           }
           if (proposalBehind) {
             decisionReason = "proposal_behind_live";
@@ -1137,6 +1159,9 @@ export default defineAction({
       adoptedRevision: result.adoptedRevision,
       adoptedBody: result.adoptedBody,
       stateBase64: uint8ArrayToBase64(result.state),
+      ...(displaced.typing && result.status === "adopted"
+        ? { typingInHistory: true as const }
+        : {}),
     };
   },
 });

@@ -19,6 +19,23 @@ export interface AuthoredContentIntent {
   liveSnapshot?: Snapshot;
 }
 
+/**
+ * Keeps what the editor's own doc held when its text was last read. Only that
+ * text gets it: a draft being put back, or any other text the editor didn't
+ * show, has nothing to prove with.
+ */
+export function shownText() {
+  let last: { content: string; snapshot: Snapshot } | null = null;
+  return {
+    read(content: string, snapshot: Snapshot) {
+      last = { content, snapshot };
+    },
+    snapshotOf(content: string): Snapshot | undefined {
+      return last?.content === content ? last.snapshot : undefined;
+    },
+  };
+}
+
 export const MAX_SAVE_REQUEST_BYTES = 3_000_000;
 
 /**

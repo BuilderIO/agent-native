@@ -221,6 +221,15 @@ export interface UseCollabReconcileOptions {
     state: Uint8Array;
   }>;
   /**
+   * The last request for a snapshot `requestServerMerge` still calls `stale`
+   * after the usual rechecks. `update` holds the whole saved body in place of
+   * the live doc's text, which the server keeps elsewhere first; it answers
+   * `stale` if anyone may still save that text. Asked only while
+   * `holdsNothingUnsaved` says so of the text shown.
+   */
+  requestSavedBody?: UseCollabReconcileOptions["requestSnapshotAdoption"];
+  holdsNothingUnsaved?: ((liveMarkdown: string) => boolean) | undefined;
+  /**
    * Flipping editability around the initial seed emits `update` unless this is
    * set. Set it when `update` saves the document, so that the flip is not
    * mistaken for an edit. Editors that leave it off rely on the emission to
@@ -334,6 +343,8 @@ export function useCollabReconcile({
   requestInitialSeed,
   requestSnapshotAdoption,
   requestServerMerge,
+  requestSavedBody,
+  holdsNothingUnsaved,
   quietSeedEditability = false,
   onInitialSeedError,
   overlapPolicy = "conflict",
@@ -387,6 +398,7 @@ export function useCollabReconcile({
     onBaseAwareMerge,
     serverHoldsLiveChanges,
     onRemoteSnapshotChange,
+    holdsNothingUnsaved,
   });
   reconcileCallbacksRef.current = {
     getMarkdown,
@@ -399,6 +411,7 @@ export function useCollabReconcile({
     onBaseAwareMerge,
     serverHoldsLiveChanges,
     onRemoteSnapshotChange,
+    holdsNothingUnsaved,
   };
   const acknowledgedLocalSnapshotRef = useRef<{
     value: string;
@@ -1280,8 +1293,9 @@ export function useCollabReconcile({
           target: ProseMirrorNode,
           settle: () => void,
           onTaken?: () => void,
+          send = adoptSnapshot,
         ) => {
-          if (!adoptSnapshot || !ydoc || !contentRevision) return;
+          if (!send || !ydoc || !contentRevision) return;
           let update: Uint8Array;
           const scratch = new YDoc();
           try {
@@ -1299,13 +1313,14 @@ export function useCollabReconcile({
           } finally {
             scratch.destroy();
           }
-          askServer(
-            () => adoptSnapshot({ revision: contentRevision, update }),
-            { update, settle, onTaken },
-          );
+          askServer(() => send({ revision: contentRevision, update }), {
+            update,
+            settle,
+            onTaken,
+          });
         };
         // `onRefused` runs once the server won't take the snapshot in after the
-        // usual rechecks.
+        // usual rechecks; `stale` when that is its answer and not an error.
         const askServer = (
           request: () => ReturnType<
             NonNullable<typeof requestSnapshotAdoption>
@@ -1319,7 +1334,7 @@ export function useCollabReconcile({
             update?: Uint8Array;
             settle: () => void;
             onTaken?: (() => void) | undefined;
-            onRefused?: () => void;
+            onRefused?: (stale: boolean) => void;
           },
         ) => {
           if (!ydoc || !contentRevision) return;
@@ -1361,7 +1376,7 @@ export function useCollabReconcile({
             ) {
               release();
               console.warn("The server refused a saved snapshot", error);
-              onRefused?.();
+              onRefused?.(false);
               return;
             }
             failures += 1;
@@ -1460,7 +1475,7 @@ export function useCollabReconcile({
                   rechecks.count = 0;
                 }
                 if (rechecks.count >= 2) {
-                  onRefused?.();
+                  onRefused?.(true);
                   return;
                 }
                 rechecks.count += 1;
@@ -1746,7 +1761,22 @@ export function useCollabReconcile({
           if (requestServerMerge && !stillTyping()) {
             askServer(() => requestServerMerge({ revision: contentRevision }), {
               settle: settleMerged,
-              onRefused: settleSetAside,
+              onRefused: (stale) => {
+                settleSetAside();
+                const callbacks = reconcileCallbacksRef.current;
+                if (
+                  stale &&
+                  requestSavedBody &&
+                  !stillTyping() &&
+                  callbacks.holdsNothingUnsaved?.(callbacks.getMarkdown(editor))
+                )
+                  adoptThroughServer(
+                    serverDoc,
+                    settleMerged,
+                    undefined,
+                    requestSavedBody,
+                  );
+              },
             });
             return;
           }
@@ -1839,6 +1869,7 @@ export function useCollabReconcile({
     requestCollabSync,
     requestSnapshotAdoption,
     requestServerMerge,
+    requestSavedBody,
   ]);
 
   const shouldIgnoreUpdate = (transaction: Transaction): boolean => {

@@ -6,6 +6,7 @@ import {
   bodySaveFields,
   bytesToBase64,
   MAX_SAVE_REQUEST_BYTES,
+  shownText,
   withLiveSnapshot,
   type AuthoredContentIntent,
 } from "./body-save-request";
@@ -39,6 +40,22 @@ describe("the fields of a body save", () => {
 
   it("adds nothing to a save without a body", () => {
     expect(bodySaveFields(undefined, intent)).toEqual({});
+  });
+});
+
+describe("the text the editor showed last", () => {
+  it("has a snapshot, and a draft put back from elsewhere has none", () => {
+    const shown = shownText();
+    expect(shown.snapshotOf("Plan")).toBeUndefined();
+    const doc = new Y.Doc();
+    const first = Y.snapshot(doc);
+    shown.read("Plan", first);
+    expect(shown.snapshotOf("Plan")).toBe(first);
+    expect(shown.snapshotOf("Plan and an old draft")).toBeUndefined();
+    const second = Y.snapshot(doc);
+    shown.read("Plan today", second);
+    expect(shown.snapshotOf("Plan")).toBeUndefined();
+    expect(shown.snapshotOf("Plan today")).toBe(second);
   });
 });
 

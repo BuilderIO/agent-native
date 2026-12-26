@@ -4665,7 +4665,7 @@ describe("saves authored in a collaborative editor", () => {
     );
     async function request(
       content: string,
-      mergeOnServer: "first" | "only" | null = "first",
+      mergeOnServer: "first" | "only" | "last" | null = "first",
       editor?: Y.Doc,
     ) {
       const revision = (await read()).revision;
@@ -4749,7 +4749,11 @@ describe("saves authored in a collaborative editor", () => {
         );
         const outcome =
           "bodyIntentOutcome" in result ? result.bodyIntentOutcome : undefined;
-        return { ...(await read()), outcome };
+        return {
+          ...(await read()),
+          outcome,
+          ...("preservationRequired" in result ? { preserved: true } : {}),
+        };
       };
     }
     return {
@@ -5620,6 +5624,97 @@ describe("saves authored in a collaborative editor", () => {
       expect((await saveNext()).content).toBe(next);
     },
   );
+
+  describe("a page opened after its typing reached the live copy and no save came", () => {
+    const typed =
+      "Outside paragraph. today\nMiddle unchanged.\nBudget pending.";
+    const agents = "Middle unchanged.\nBudget approved.";
+    async function abandonedPage() {
+      const page = await openPage(
+        "Outside paragraph.\nMiddle unchanged.\nBudget pending.",
+      );
+      const late = await page.capture(typed, "gone");
+      await page.type(typed);
+      const proof = await page.proof();
+      await page.changeBudget("Outside paragraph.\nMiddle", "Middle");
+      const saved = await page.changeBudget("pending", "approved");
+      expect(saved.content).toBe(agents);
+      const idle = async () => {
+        const { getDbExec } = await import("@agent-native/core/db");
+        await getDbExec().execute({
+          sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
+          args: [new Date(Date.now() - 60_000).toISOString(), page.id],
+        });
+      };
+      const kept = () => page.history("collab-before-adopt");
+      return { ...page, late, proof, saved, idle, kept };
+    }
+
+    it("takes the saved body in and keeps the typing in History once", async () => {
+      const page = await abandonedPage();
+      await page.idle();
+      expect(await (await page.request("", "only"))()).toMatchObject({
+        status: "stale",
+      });
+      const first = await page.request(agents, "last");
+      const second = await page.request(agents, "last");
+      const taken = await first();
+      expect(taken).toMatchObject({ status: "adopted", typingInHistory: true });
+      const again = await second();
+      expect(again.status).toBe("already-adopted");
+      expect(again).not.toHaveProperty("typingInHistory");
+      expect(await page.shown()).toBe(agents);
+      expect(await page.read()).toEqual(page.saved);
+      expect(await page.kept()).toEqual([typed]);
+    });
+
+    it("leaves the live copy alone while someone types in it", async () => {
+      const page = await abandonedPage();
+      expect(await (await page.request(agents, "last"))()).toMatchObject({
+        status: "stale",
+      });
+      await page.idle();
+      const planned = await page.request(agents, "last");
+      const next = typed.replace("Middle", "Middle still");
+      await page.type(next);
+      await page.idle();
+      expect((await planned()).status).toBe("stale");
+      expect(await page.shown()).toBe(next);
+      expect(await page.kept()).toEqual([]);
+      expect(await page.read()).toEqual(page.saved);
+    });
+
+    it("lets a save that lands first win", async () => {
+      const page = await abandonedPage();
+      await page.idle();
+      const planned = await page.request(agents, "last");
+      const { content } = await page.late(page.proof);
+      expect(content).toContain("Outside paragraph. today");
+      expect((await planned()).status).toBe("stale");
+      expect(await page.kept()).toEqual([]);
+    });
+
+    it.each(["with", "without"])(
+      "tells a tab whose saves failed until after that where its words are, %s its snapshot",
+      async (proven) => {
+        const page = await abandonedPage();
+        await page.idle();
+        await (
+          await page.request(agents, "last")
+        )();
+        expect(await page.kept()).toEqual([typed]);
+        const saved = await page.late(
+          proven === "with" ? page.proof : undefined,
+        );
+        // Its writer hears that the words are in History, not that they saved.
+        expect(saved).toMatchObject({ preserved: true });
+        expect(saved.content).toBe(agents);
+        expect(await page.history("update-document-preservation")).toEqual([
+          typed,
+        ]);
+      },
+    );
+  });
 
   it("sends no older draft to History once a later save holds its words", async () => {
     const page = await openPage("Alpha");

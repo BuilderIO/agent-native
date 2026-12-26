@@ -1,4 +1,5 @@
 import { initProseMirrorDoc, updateYFragment } from "@tiptap/y-tiptap";
+import { and, desc, eq } from "drizzle-orm";
 import * as Y from "yjs";
 
 import { createContentEditorStructuralSchema } from "../../shared/content-editor-structural-schema.js";
@@ -19,7 +20,7 @@ import {
   materializeLiveBody,
 } from "../../shared/live-body.js";
 import { mergeKeepingEditedBlocks } from "../../shared/marker-fallback-block-merge.js";
-import type { getDb } from "../db/index.js";
+import { type getDb, schema } from "../db/index.js";
 import { buildEditorBody } from "../live-copy/build-body.js";
 import { writeAcceptedSuggestion } from "./accepted-suggestion-live-copy.js";
 import {
@@ -35,6 +36,7 @@ type ContentDb = ReturnType<typeof getDb>;
 
 const MAX_UNSEEN_WRITES = 32;
 const MAX_STEPS = 16;
+const MAX_DISPLACED_TEXTS = 8;
 
 type DeletedRanges = ReturnType<typeof Y.snapshot>["ds"]["clients"];
 
@@ -59,6 +61,54 @@ function holdsDeletions(from: DeletedRanges, held: DeletedRanges): boolean {
   return true;
 }
 
+/**
+ * How much of what an editor's own doc held was taken out of `live` since, in
+ * Yjs units: one for each character, line and text. Their number stays when
+ * the text itself is gone. A map entry replaced since was never text.
+ */
+function takenOutSince(live: Y.Doc, held: Y.Snapshot): number {
+  let units = 0;
+  for (const [client, structs] of live.store.clients) {
+    const end = held.sv.get(client) ?? 0;
+    const known = [...(held.ds.clients.get(client) ?? [])]
+      .sort((left, right) => left.clock - right.clock)
+      .values();
+    let range = known.next().value;
+    for (const struct of structs) {
+      const from = struct.id.clock;
+      if (from >= end) break;
+      if (!struct.deleted) continue;
+      if (struct instanceof Y.Item && struct.parentSub !== null) continue;
+      const to = Math.min(end, from + struct.length);
+      units += to - from;
+      while (range) {
+        const past = range.clock + range.len;
+        units -= Math.max(0, Math.min(to, past) - Math.max(from, range.clock));
+        if (past > to) break;
+        range = known.next().value;
+      }
+    }
+  }
+  return units;
+}
+
+/** The fewest units `text` has more than `rest`: its characters and lines. */
+function unitsBetween(text: string, rest: string | null): number {
+  const count = (content: string | null) => {
+    const lines = content === null ? [] : content.split("\n");
+    return {
+      characters: lines.join("").length,
+      lines: lines.length,
+      written: lines.filter((line) => line !== "").length,
+    };
+  };
+  const [more, less] = [count(text), count(rest)];
+  const lines = Math.max(0, more.lines - less.lines);
+  // A line with text is two: the line and its text.
+  const written = Math.min(lines, Math.max(0, more.written - less.written));
+  return more.characters - less.characters + lines + written;
+}
+
 /** Whether `live` has everything `editor` had, deletions included. */
 function holdsAll(live: Y.Snapshot, editor: Y.Snapshot): boolean {
   for (const [client, clock] of editor.sv)
@@ -80,8 +130,8 @@ function onlyLost(text: string, rest: string): boolean {
  * Whether the live copy in `state` holds everything an editor's own doc held
  * when it read `body`, deletions included. `snapshot` is the Yjs snapshot of
  * that doc. Its text is rebuilt from the live copy and has to be `body`. What
- * someone took out since can't be read any more, so that, and only that, may be
- * missing.
+ * someone took out since can't be read any more, so that may be missing, but no
+ * more than was taken out.
  */
 export function liveCopyHeld(
   state: Uint8Array,
@@ -99,13 +149,16 @@ export function liveCopyHeld(
     const text = materializeLiveBody(shown);
     const parity = compareLiveBody(text, body);
     if (parity === "match" || parity === "equivalent") return true;
-    if (holdsDeletions(ours.ds.clients, theirs.ds.clients)) return false;
-    // Someone replaced every line since.
-    if (text.kind === "uninitialized") return true;
-    if (text.kind !== "body") return false;
+    const takenOut = takenOutSince(live, theirs);
+    if (takenOut === 0) return false;
     const bare = (content: string) =>
       content.replace(/<empty-block\s*\/>/g, "");
-    return onlyLost(bare(body), bare(text.markdown));
+    // Someone replaced every line since.
+    if (text.kind === "uninitialized")
+      return unitsBetween(bare(body), null) <= takenOut;
+    if (text.kind !== "body") return false;
+    const [had, left] = [bare(body), bare(text.markdown)];
+    return onlyLost(had, left) && unitsBetween(had, left) <= takenOut;
   } catch {
     // coercion-ok: a proof that can't be read proves nothing, so the save merges
     return false;
@@ -113,6 +166,41 @@ export function liveCopyHeld(
     shown.destroy();
     live.destroy();
   }
+}
+
+/**
+ * Whether a part of the change from `was` to `typed` that `page` lacks was in
+ * the live copy's text when a saved body took its place.
+ */
+export async function wentToHistory(args: {
+  db: ContentDb;
+  ownerEmail: string;
+  documentId: string;
+  was: string;
+  typed: string;
+  page: string;
+}): Promise<boolean> {
+  const shown = shownPieces(args.page, args.was, args.typed);
+  if (shown.every((piece) => piece === "all")) return false;
+  const versions = schema.documentVersions;
+  const displaced = await args.db
+    .select({ content: versions.content })
+    .from(versions)
+    .where(
+      and(
+        eq(versions.ownerEmail, args.ownerEmail),
+        eq(versions.documentId, args.documentId),
+        eq(versions.operation, "collab-before-adopt"),
+      ),
+    )
+    .orderBy(desc(versions.createdAt))
+    .limit(MAX_DISPLACED_TEXTS);
+  return displaced.some(({ content }) => {
+    const kept = shownPieces(content, args.was, args.typed);
+    return shown.some(
+      (piece, index) => piece !== "all" && kept[index] === "all",
+    );
+  });
 }
 
 /** `page` with the change an outside write made from `was` to `after`. */
