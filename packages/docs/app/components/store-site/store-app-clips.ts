@@ -87,11 +87,25 @@ const clips: Record<string, AppClip> = {
   openslide: openslideDeck,
   plannotator: plannotatorComment,
   figcraft: {
-    src: "/store-preview/apps/figcraft-clip.mp4?v=f3ff9a90af",
-    poster: "/store-preview/apps/figcraft-clip.webp?v=99ffbff398",
+    src: "/store-preview/apps/figcraft-clip.mp4?v=77284aa45a",
+    poster: "/store-preview/apps/figcraft-clip.webp?v=3620f4ec49",
     width: 1280,
     height: 800,
     alt: "FigCraft with a travel page called Where to next? and four photo cards: Desert, Coast, Garden and City. The pointer drags the Desert card to third place, the other cards move over, and then it goes back.",
+  },
+  texturecraft: {
+    src: "/store-preview/apps/texturecraft-clip.mp4?v=fdb1eb8f51",
+    poster: "/store-preview/apps/texturecraft-clip.webp?v=7266106f8c",
+    width: 1280,
+    height: 800,
+    alt: "TextureCraft viewport orbiting a red brick vase, then a material slider shrinking the brick scale, holding, then undoing back to the start.",
+  },
+  mailcraft: {
+    src: "/store-preview/apps/mailcraft-clip.mp4?v=5c479eebd9",
+    poster: "/store-preview/apps/mailcraft-clip.webp?v=79ace0d8e9",
+    width: 1280,
+    height: 800,
+    alt: "MailCraft inbox with Maya Okafor’s Homepage mockups message already open, a typed reply held on screen, then discarding back to the open message.",
   },
   filmcraft: {
     src: "/store-preview/apps/filmcraft-clip.mp4?v=306d3bedc7",

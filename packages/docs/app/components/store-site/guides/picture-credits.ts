@@ -663,18 +663,49 @@ credits.set("/store-preview/mods/squoosh-crop-freely.mp4", {
   href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
   suffix: ". Cropped.",
 });
+credits.set("/store-preview/apps/texturecraft-clip.mp4", {
+  prefix: "Recorded in ",
+  maker: "TextureCraft 0.7.3",
+  href: "https://github.com/storytold/texturecraft",
+  suffix:
+    " (MIT or Apache-2.0) web edition orbiting an invented vase model and changing a material slider. We captured it frame by frame, sped it up and added the pointer.",
+});
+credits.set("/store-preview/apps/mailcraft-clip.mp4", {
+  prefix: "Recorded in ",
+  maker: "MailCraft 0.17.1",
+  href: "https://github.com/UCSLabs/mailcraft",
+  suffix:
+    " (MIT or Apache-2.0) web edition replying to a message in MailCraft’s built-in demo mailbox. We captured it frame by frame, sped it up and added the pointer.",
+});
+credits.set("/store-preview/mods/texturecraft-budget-maps.mp4", {
+  prefix: "Recorded in ",
+  maker: "TextureCraft 0.7.3",
+  href: "https://github.com/storytold/texturecraft",
+  suffix:
+    " (MIT or Apache-2.0) web edition running the Budget maps mod on an invented vase stand model. We captured it frame by frame, sped it up and added the pointer.",
+});
+credits.set("/store-preview/mods/texturecraft-check-seams.mp4", {
+  prefix: "Recorded in ",
+  maker: "TextureCraft 0.7.3",
+  href: "https://github.com/storytold/texturecraft",
+  suffix:
+    " (MIT or Apache-2.0) web edition running the Check seams mod on an invented vase model. We captured it frame by frame, sped it up and added the pointer.",
+});
 credits.set("/store-preview/mods/squoosh-batch-compression.mp4", {
-  prefix: "Photos: ",
-  ...flowers,
-  maker: "snapdragons",
-  suffix: highsmith,
+  prefix: "Recorded in ",
+  maker: "Squoosh",
+  href: "https://github.com/GoogleChromeLabs/squoosh",
+  suffix:
+    " (Apache-2.0) web edition running the Batch compression mod on three sample photos: ",
   more: [
+    { prefix: "", ...flowers, maker: "Snapdragons", suffix: highsmith },
+    { prefix: "; ", ...matterhorn, suffix: " by Tingwei Zhang on Unsplash" },
     {
       prefix: "; ",
-      ...matterhorn,
-      maker: "mountain",
+      maker: "Chlosyne lacinia butterfly",
+      href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
       suffix:
-        " by Tingwei Zhang on Unsplash. Both cropped. Butterfly drawn by us.",
+        " by Wilfredo Rodríguez, CC0. We captured it frame by frame, sped it up and added the pointer.",
     },
   ],
 });
@@ -685,7 +716,8 @@ credits.set("/store-preview/apps/filmcraft-clip.mp4", {
   suffix: ", by the FilmCraft contributors, MIT or Apache-2.0.",
 });
 credits.set("/store-preview/apps/figcraft-clip.mp4", {
-  prefix: "Photos: ",
+  prefix:
+    "Recorded in FigCraft (MIT or Apache-2.0) web edition dragging the Desert trip card across the Where to next travel cards. We captured it frame by frame, sped it up and added the pointer. Photos: ",
   maker: "saguaro at sunset",
   href: "https://www.loc.gov/item/2018703803/",
   suffix: "",
