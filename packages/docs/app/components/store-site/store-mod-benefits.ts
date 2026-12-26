@@ -732,6 +732,16 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo: "Choose Effect → Nyquist → Agent Native → Tame sibilance and Apply.",
   },
+  "lapce-review-changes": {
+    intro:
+      "Step through a Git project’s changes from the menu bar and mark what you have actually checked.",
+    points: [
+      "Next Unreviewed skips straight past completed changes to what is left.",
+      "Marks are scoped to the Store profile and project, and editing a hunk clears its mark. Requires the macOS Git command line tools.",
+    ],
+    howTo:
+      "With the Store copy of Lapce active, open Review changes from the menu bar, choose a Git project, and mark each change as reviewed.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
