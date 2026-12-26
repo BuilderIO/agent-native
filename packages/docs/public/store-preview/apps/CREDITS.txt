@@ -2804,4 +2804,4 @@ opencut-clip.mp4
 opencut-clip.webp
 opencut-clip-640.webp
 opencut-clip-960.webp
-  Recorded in OpenCut Classic (MIT, the version before its rewrite), using made-up color cards. We trimmed static pauses and added the pointer.
+  Recorded in OpenCut Classic (MIT, the version before its rewrite), running on a local development server with made-up color cards. We trimmed static pauses and added the pointer.

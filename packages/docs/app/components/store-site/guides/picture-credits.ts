@@ -2728,7 +2728,7 @@ for (const file of [
     maker: "OpenCut Classic",
     href: "https://github.com/OpenCut-app/OpenCut",
     suffix:
-      " (MIT, the version before its rewrite), using made-up color cards. We trimmed static pauses and added the pointer.",
+      " (MIT, the version before its rewrite), running on a local development server with made-up color cards. We trimmed static pauses and added the pointer.",
   });
 }
 
