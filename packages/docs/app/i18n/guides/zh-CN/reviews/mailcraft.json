@@ -4,41 +4,9 @@
       "h": "13fc49e4cae3",
       "t": "MailCraft 评测 2027：它能取代 Outlook 吗？"
     },
-    "rev:mailcraft:desc": {
-      "h": "7c94706b9d79",
-      "t": "MailCraft 的示例收件箱采用经典 Outlook 布局。开发者表示，桌面应用可以导入 .pst 文件，但无法将文件导出保存。"
-    },
     "rev:mailcraft:edition": {
-      "h": "0d2528390d08",
-      "t": "评测于 2026 年 12 月 · Agent-Native 版本 0.17.1"
-    },
-    "rev:mailcraft:v.intro": {
-      "h": "ba79fec431ce",
-      "t": "**Agent-Native 中的版本可让您试用这种布局，并查看示例邮件。**它也能打开保存在这台电脑上的 .eml 或 .mbox 邮件文件，但无法连接实时收件箱，也不能发送或接收邮件。\n\n要使用这些功能，您需要下载 MailCraft 的免费开源桌面应用，支持 Windows、Mac 和 Linux。开发者介绍，该应用支持 Outlook 归档文件和 Microsoft 365 工作账户。\n\n我们没有连接账户，也没有导入归档文件。"
-    },
-    "rev:mailcraft:v.good[0]": {
-      "h": "a6a3aae34b46",
-      "t": "**如果您用过经典 Outlook，会觉得这个布局很熟悉。**MailCraft 的指南介绍，您可以将功能区收窄为一行，为邮件腾出更多空间。"
-    },
-    "rev:mailcraft:v.good[1]": {
-      "h": "09afc2014458",
-      "t": "**桌面应用可以帮您带上旧邮件。**MailCraft 表示，它可以从 Outlook .pst 文件导入邮件、联系人、日历项目和任务，并将它们保存在您的电脑上。便笺和日记条目也会保留，但目前还没有页面可以查看它们。如果您之后改回 Outlook，MailCraft 无法为您导出 .pst 文件。"
-    },
-    "rev:mailcraft:v.good[2]": {
-      "h": "41821c5386b6",
-      "t": "**桌面应用可以帮您安排会议。**MailCraft 表示，使用 Microsoft 365 工作账户时，您可以查看同事是否有空、添加 Teams 链接、跟踪回复并建议其他时间。您可以按天对比日历，但无法预订会议室。依赖它之前，先和同事试发一份邀请。"
-    },
-    "rev:mailcraft:v.bad[0]": {
-      "h": "85a76b84bfbf",
-      "t": "**您的工作账户可能会限制使用 MailCraft。**有用户表示，雇主不允许使用外部应用。MailCraft 的开发者还提醒，部分 Outlook.com 账户可以收邮件，但无法发送邮件。切换之前，先用桌面应用给自己发一封邮件试试。"
-    },
-    "rev:mailcraft:v.bad[1]": {
-      "h": "4f832615acc5",
-      "t": "**大部分邮件都需要您自己整理。**它没有 Outlook 的“重点收件箱”和“快速步骤”，也没有“稍后提醒”按钮。在桌面应用中，Gmail 账户会保留 Gmail 自带的分类，例如“促销”。其他账户可以设置规则，在简报到达时自动移动邮件，但每条规则都要由您自己创建。"
-    },
-    "rev:mailcraft:v.bad[2]": {
-      "h": "40c4c1da8cc9",
-      "t": "**关闭应用后，它就不会继续工作。**在电脑上，只有 MailCraft 正在运行时才会显示会议提醒和新邮件通知；如果应用没开，您安排稍后发送的邮件也会延迟发送。您可以通过设置让 MailCraft 关闭窗口后仍在后台运行。它没有 iPhone 应用，Android 版本也只支持 Microsoft 账户。"
+      "h": "72f2560678de",
+      "t": "2026年12月审核"
     },
     "rev:mailcraft:choice": {
       "h": "143ec5392739",
@@ -47,6 +15,70 @@
     "rev:mailcraft:reason": {
       "h": "b4cb95f04064",
       "t": "**在“应用和模组”中试用经典 Outlook 布局。**要打开 .pst 文件或连接 Microsoft 365 工作账户，请下载 MailCraft 桌面应用，并确认您可以登录和发送邮件。"
+    },
+    "rev:mailcraft:headline": {
+      "h": "509f56ca98fc",
+      "t": "MailCraft 用起来像 Outlook 吗？"
+    },
+    "rev:mailcraft:body": {
+      "h": "a7fd006a645a",
+      "t": "**MailCraft 的开发者展示了一个熟悉的界面，经典 Outlook 用户应该会觉得亲切。**Agent-Native 版本会以这种布局打开示例邮箱，方便您试用。\n\n它也能打开保存为 .eml 或 .mbox 格式的邮件。"
+    },
+    "rev:mailcraft:result": {
+      "h": "554ea232c79c",
+      "t": "**MailCraft 免费使用，您的邮箱地址和服务商都不变。** MailCraft for Business 为组织提供付费部署和支持，您目前支付的邮箱费用也会照常收取。"
+    },
+    "rev:mailcraft:snag": {
+      "h": "5fc73cb9046b",
+      "t": "通过 Get 安装的版本只能打开示例邮件以及 .eml 或 .mbox 文件。要实时使用自己的账户，请下载桌面应用。"
+    },
+    "rev:mailcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:mailcraft:tradeoff": {
+      "h": "2bf349219fdc",
+      "t": "**如果您在 Linux 上要管理多个收件箱，MailCraft 的桌面应用看起来很合适。** 开发者介绍了合并邮件列表、规则和 Outlook 归档导入功能。\n\n迁移工作账户前，请确认两件事：MailCraft 无法打开或保存加密邮件中的附件，也无法预订会议室。"
+    },
+    "rev:mailcraft:takeaway": {
+      "h": "baa8258b07c6",
+      "t": "**如果您怀念经典版 Outlook，或想在 Linux 上使用桌面邮件应用，可以试试 MailCraft。** 在 MailCraft 桌面应用中，先添加一个账户，然后给自己发一封邮件。\n\n如果您使用 Microsoft 365，也请回复一封会议邀请。确认账户能正常使用之前，请保留 Outlook。\n\n**如果您依赖 Quick Steps，或雇主不批准使用其他邮件应用，请继续使用 Outlook。**"
+    },
+    "rev:mailcraft:feedback": {
+      "h": "d96ce0ba86ec",
+      "t": "我们参考了 MailCraft 的文档、发布说明和已知问题列表，也看了用户反馈。在 Agent-Native 版本 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 提示浏览器无法导入该文件。我们没有选择文件，也没有连接账户。\n\n关于桌面应用的信息来自 MailCraft 的文档。Outlook 信息参考了截至 2026 年 12 月 21 日记录的 Microsoft 页面。对于 Outlook for Mac 16.118，我们查看了应用文件中的英文菜单命令和账户选项。我们没有连接邮箱、发送邮件或预订会议室。MailCraft 自己的问题跟踪器中的反馈不计入评分，因为用户通常会在遇到问题时去那里留言。MailCraft 的开发者与我们无关，但我们为它制作了两个模组。这里展示的 GitHub 问题引用不计入用户反馈数量。"
+    },
+    "rev:mailcraft:desc": {
+      "h": "0f149eabaa79",
+      "t": "MailCraft 是一款免费的邮件和日历应用，外观类似经典版 Outlook。桌面应用可以导入 .pst 文件，但无法将其导出保存。"
+    },
+    "rev:mailcraft:v.intro": {
+      "h": "f8e66ed28006",
+      "t": "**MailCraft 免费使用，外观和操作方式都像经典版 Outlook。** 通过 Get 安装的版本可以打开保存在这台电脑上的示例邮件以及 .eml 或 .mbox 文件，但无法连接实时收件箱或发送邮件。\n\n要使用自己的账户，MailCraft 桌面应用支持 Outlook 归档和 Microsoft 365 工作账户。"
+    },
+    "rev:mailcraft:v.good[0]": {
+      "h": "a6a3aae34b46",
+      "t": "**如果您用过经典 Outlook，会觉得这个布局很熟悉。**MailCraft 的指南介绍，您可以将功能区收窄为一行，为邮件腾出更多空间。"
+    },
+    "rev:mailcraft:v.good[1]": {
+      "h": "59b6a0169acf",
+      "t": "**桌面应用可以帮您带上旧邮件。** 它可以从 Outlook .pst 文件导入邮件、联系人、日历条目、任务和便笺，并将它们保存在电脑上。不过，便笺目前还没有查看界面，而且无法将 .pst 文件导出保存。"
+    },
+    "rev:mailcraft:v.good[2]": {
+      "h": "36f3832a18d5",
+      "t": "**桌面应用可以帮您安排会议。** 使用 Microsoft 365 工作账户时，MailCraft 表示您可以查看同事的空闲时间、邀请他们、添加 Teams 链接、跟踪回复并提出其他时间。不过，您无法预订会议室，因此请先测试一封邀请。"
+    },
+    "rev:mailcraft:v.bad[0]": {
+      "h": "1dfdcb75a09d",
+      "t": "**您的工作账户可能会限制使用 MailCraft。** 雇主可能需要先批准外部应用。MailCraft 的开发者还提醒，部分 Outlook.com 账户可以收信但无法发信，因此切换前请试着给自己发一封邮件。"
+    },
+    "rev:mailcraft:v.bad[1]": {
+      "h": "7cc11fada08f",
+      "t": "**大部分邮件都要由您自己整理。** Outlook 的 Focused Inbox、Quick Steps 和 Snooze 均不可用。在桌面应用中，Gmail 账户会保留 Gmail 的分类，其他账户则需要您自行创建规则。"
+    },
+    "rev:mailcraft:v.bad[2]": {
+      "h": "6dcceca50508",
+      "t": "**关闭应用后，它就不会继续运行。** 只有 MailCraft 正在运行时，提醒和新邮件通知才会出现（可以通过设置让它在后台运行）。如果应用没有运行，定时邮件会延迟发送；目前没有 iPhone 应用，Android 版仅支持 Microsoft 账户。"
     },
     "rev:mailcraft:win.alt": {
       "h": "7edbb342872e",
@@ -71,38 +103,6 @@
     "rev:mailcraft:slides[1].clip.caption": {
       "h": "6af48e7875d6",
       "t": "内置演示收件箱，并非真实邮箱。"
-    },
-    "rev:mailcraft:headline": {
-      "h": "509f56ca98fc",
-      "t": "MailCraft 用起来像 Outlook 吗？"
-    },
-    "rev:mailcraft:body": {
-      "h": "a7fd006a645a",
-      "t": "**MailCraft 的开发者展示了一个熟悉的界面，经典 Outlook 用户应该会觉得亲切。**Agent-Native 版本会以这种布局打开示例邮箱，方便您试用。\n\n它也能打开保存为 .eml 或 .mbox 格式的邮件。"
-    },
-    "rev:mailcraft:result": {
-      "h": "e4e8d3549123",
-      "t": "MailCraft 免费。MailCraft for Business 为组织提供付费部署、支持和功能。您可以继续使用原来的邮箱地址和邮件服务商，因此邮箱相关费用照常收取。"
-    },
-    "rev:mailcraft:snag": {
-      "h": "da133dfaef82",
-      "t": "Agent-Native 版本会打开示例邮箱，也能读取保存在这台电脑上的 .eml 或 .mbox 文件。要实时使用自己的账户，请从 MailCraft 下载桌面应用。"
-    },
-    "rev:mailcraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:mailcraft:tradeoff": {
-      "h": "75cfd8bcffb0",
-      "t": "**MailCraft 桌面应用在 Linux 上管理多个收件箱方面看起来最有优势。**开发者介绍，它支持合并邮件列表、规则和 Outlook 归档文件导入。迁移工作账户前，请先确认两件事：MailCraft 无法打开或保存加密邮件的附件，也无法预订会议室。"
-    },
-    "rev:mailcraft:takeaway": {
-      "h": "25dede2f74ff",
-      "t": "**如果您怀念经典 Outlook，或想在 Linux 上使用桌面邮件应用，可以试试 MailCraft。**在 MailCraft 桌面应用中，先添加一个账户并给自己发一封邮件。如果您使用 Microsoft 365，也试着回复一份会议邀请。确认账户能正常使用之前，请保留 Outlook。\n\n**如果您依赖“快速步骤”，或雇主不批准使用其他邮件应用，请继续使用 Outlook。**"
-    },
-    "rev:mailcraft:feedback": {
-      "h": "ba6bed6d03a5",
-      "t": "我们参考了 MailCraft 的文档、发行说明、已知问题列表以及用户反馈。在 Agent-Native 版本 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 提示浏览器无法导入该文件。我们没有选择文件，也没有连接账户。有关桌面应用的信息来自 MailCraft 的文档。Outlook 的信息参考了截至 2026 年 12 月 21 日记录的 Microsoft 页面。对于 Outlook for Mac 16.118，我们查看了应用文件中的英文菜单命令和账户选项。我们没有连接邮箱、发送邮件或预订会议室。MailCraft 自有问题跟踪器中的报告不计入评分，因为用户通常会在遇到问题时才去那里反馈。MailCraft 的开发者与我们相互独立，但我们为它制作了这两个模组。此处展示的 GitHub 问题引用不计入用户反馈数量。"
     },
     "rev:mailcraft:compat.heading": {
       "h": "00a72c0ebb89",
@@ -153,16 +153,16 @@
       "t": "开发者介绍的功能"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
-      "h": "d7128d2440b3",
-      "t": "MailCraft 表示，您可以使用邮件、日历和邀请功能。您可以查看同事是否有空、添加 Teams 链接、跟踪回复并建议其他时间。您的雇主可能需要先批准使用外部应用；请先和同事试发一份邀请。"
+      "h": "91458aba38a9",
+      "t": "MailCraft 表示，您可以使用邮件、日历和邀请功能，以及空闲/忙碌状态查询、Teams 链接和回复跟踪。雇主可能需要先批准外部应用，因此请先与一位同事测试发送邀请。"
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
       "h": "9712d240a3df",
       "t": "支持情况因账户而异"
     },
     "rev:mailcraft:compat.table.row[3].c[1]": {
-      "h": "f9a57aef4b20",
-      "t": "MailCraft 表示，Outlook.com 可以收取邮件并同步日历，但许多较新的账户无法发送邮件，会议邀请也可能收不到。Gmail 可以收取邮件，但无法同步联系人。草稿保存在这台电脑上，MailCraft 目前也无法通过 Gmail 账户发送邮件邀请。您可以通过网页链接查看 Google 日历，但无法修改。"
+      "h": "b89df61c4ee6",
+      "t": "Outlook.com 可以收取邮件和日历内容，但许多较新的账户无法发信，邀请也可能始终收不到。Gmail 可以收取邮件，但不包含联系人，也无法通过邮件发送邀请；日历可以通过网页链接查看，但无法修改。草稿保存在那台电脑上。"
     },
     "rev:mailcraft:story:old-mail.heading": {
       "h": "514f9e907fe5",
@@ -185,12 +185,20 @@
       "t": "我可以用它管理会议吗？"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "f42c6bfe2d20",
-      "t": "**这取决于您用哪个地址发送邀请。**对于 Microsoft 365 工作账户，MailCraft 的桌面指南介绍了如何查看同事是否有空、邀请他们、添加 Teams 链接并跟踪回复。应用会在发送更新或取消通知前征求您的确认。我们没有试用这些功能，请先和同事测试一份邀请。"
+      "h": "2a4b3b6128ed",
+      "t": "**这取决于您从哪个地址发送邀请。** 对于 Microsoft 365 工作账户，MailCraft 的桌面应用指南介绍了查看同事空闲时间、发送邀请、添加 Teams 链接和跟踪回复的功能。"
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "3bf05a2b0269",
-      "t": "如果您使用个人 Outlook.com 账户，请继续使用 Outlook。MailCraft 的开发者提醒，会议邀请、回复和取消通知可能无法送达。MailCraft 无法通过 Gmail 账户发送会议邀请，也无法通过仅保存在您电脑上的日历发送邀请。"
+      "h": "b91b3d2b786c",
+      "t": "应用在发送更新或取消通知前会先询问您。我们尚未测试此功能，请先与一位同事测试发送一封邀请。"
+    },
+    "rev:mailcraft:story:meetings.b[2].t[0]": {
+      "h": "ee90329a22b6",
+      "t": "如果您使用个人 Outlook.com 账户，请继续使用 Outlook。MailCraft 的开发者提醒，邀请、回复和取消通知可能始终收不到。"
+    },
+    "rev:mailcraft:story:meetings.b[3].t[0]": {
+      "h": "b3f1efadee81",
+      "t": "MailCraft 无法通过 Gmail 账户或仅保存在电脑上的日历发送邮件邀请。"
     },
     "rev:mailcraft:story:newsletters.heading": {
       "h": "e6c36dd11520",
@@ -205,8 +213,8 @@
       "t": "MailCraft 真的免费吗？"
     },
     "rev:mailcraft:qa[0][1]": {
-      "h": "1b929b6bc253",
-      "t": "**是的，所有人都可以免费使用这款应用。**MailCraft for Business 为组织提供付费部署、支持和功能。代码以 MIT 和 Apache 2.0 许可证公开，任何人都可以使用或修改。如果您现在需要为邮箱付费，继续使用时仍需支付相关费用。"
+      "h": "0eaa32169dd4",
+      "t": "**可以，所有人都能免费使用此应用，代码采用公开的 MIT 和 Apache 2.0 许可，您可以使用或修改。** MailCraft for Business 提供付费部署、支持和功能；如果您现在需要为邮箱付费，仍需继续支付邮箱费用。"
     },
     "rev:mailcraft:qa[0][2]": {
       "h": "4e48f7272230",
@@ -217,8 +225,8 @@
       "t": "我可以同时使用 MailCraft 和 Outlook 吗？"
     },
     "rev:mailcraft:qa[1][1]": {
-      "h": "d97d086756be",
-      "t": "**可以，但需要使用 MailCraft 桌面应用。**如果您的邮件保存在服务器上，例如 Microsoft 365 和 Gmail，两款应用都可以查看同一个邮箱。导入桌面应用的 .pst 文件会成为独立副本，之后的更改不会同步。"
+      "h": "810e841e9dcc",
+      "t": "**可以，但需要使用 MailCraft 桌面应用。** 如果您的邮件保存在服务器上（Microsoft 365、Gmail），两个应用显示的是同一个邮箱；导入的 .pst 文件则是单独的副本，之后的更改不会同步过去。"
     },
     "rev:mailcraft:qa[1][2]": {
       "h": "b9c83815329b",
@@ -241,8 +249,8 @@
       "t": "MailCraft 有手机应用吗？"
     },
     "rev:mailcraft:qa[3][1]": {
-      "h": "ec99e8653a7a",
-      "t": "**仅适用于 Android，且仅限 Microsoft 账户。** 如果您使用 iPhone 或 Gmail，请继续使用现有的邮件应用。已读和已删除邮件应该仍会保持一致，因为两个应用使用的是同一个邮箱。"
+      "h": "e993e775728d",
+      "t": "**仅限 Android，且只支持 Microsoft 账户。** 如果您使用 iPhone 或 Gmail，请继续使用现有的邮件应用；通过共享邮箱读取或删除的邮件应该仍会保持一致。"
     },
     "rev:mailcraft:qa[3][2]": {
       "h": "176d1e0b20f8",
@@ -265,8 +273,8 @@
       "t": "Outlook 加载项能在 MailCraft 中使用吗？"
     },
     "rev:mailcraft:qa[5][1]": {
-      "h": "7a8c2c1efccb",
-      "t": "**不能。** 如果您的公司依赖某个加载项，比如用于举报可疑邮件的按钮，仅这一点就可能让您继续使用 Outlook。一位 IT 经理表示，这就是他们无法切换的原因。"
+      "h": "594c84663a4b",
+      "t": "**不行。** 如果您的公司依赖某个加载项，例如用于举报可疑邮件的按钮，仅这一项就可能让您不得不继续使用 Outlook；一位 IT 经理就曾提到这是不切换的原因。"
     },
     "rev:mailcraft:qa[5][2]": {
       "h": "8be2055b2fd8",

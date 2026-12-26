@@ -4,25 +4,65 @@
       "h": "96d3bf12df9d",
       "t": "Brave Browser 评测（2027）：值得从 Chrome 切换吗？"
     },
-    "rev:brave:desc": {
-      "h": "c4864ca7decb",
-      "t": "如果您是 Chrome 用户，想要内置广告拦截并继续使用 Chrome Web Store，Brave 很适合您。如果您依赖 Google 在设备间同步数据，可以继续使用 Chrome。"
-    },
     "rev:brave:edition": {
       "h": "1798002edeb1",
       "t": "2026年12月 · Mac 版 Brave 1.101.67 · 依据官方文档，并参考我们对 1.101.68 进行的速度测试"
     },
     "rev:brave:intro": {
-      "h": "fe6ba23a0b63",
-      "t": "Brave 为 Chrome 用户提供内置广告拦截功能。不过，若要通过 Brave Sync 与手机共享标签页和密码，您需要在两台设备上都安装 Brave。"
+      "h": "ac172128afd6",
+      "t": "Brave 是一款类似 Chrome 的浏览器，内置广告拦截功能，适合想少看广告又不想放弃扩展程序的 Chrome 用户。需要注意的是同步方式：标签页和密码通过各设备上的 Brave 同步，而不是通过你的 Google 账号同步。"
+    },
+    "rev:brave:choice": {
+      "h": "e08cc72466cb",
+      "t": "一款免费的开源浏览器，使用方式类似 Chrome，并内置广告拦截功能"
+    },
+    "rev:brave:reason": {
+      "h": "732eada9e502",
+      "t": "Brave 表示，它从一开始就会拦截第三方广告，也支持 Chrome 扩展程序。"
+    },
+    "rev:brave:headline": {
+      "h": "7a46078a3a15",
+      "t": "从 Chrome 可以保留哪些内容？"
+    },
+    "rev:brave:body": {
+      "h": "d3e35f5ecd0b",
+      "t": "**您的标签页组在 Brave 中看起来可以和 Chrome 差不多。**和 Chrome 一样，您可以为标签页组命名、将标签页移到侧边栏，或并排显示两个页面。"
+    },
+    "rev:brave:result": {
+      "h": "d9b705a72b16",
+      "t": "Brave 表示，您可以从 Chrome Web Store 安装扩展程序。迁移整个配置前，先试试您常用的扩展。"
+    },
+    "rev:brave:snag": {
+      "h": "2297df2ec097",
+      "t": "Brave 不会通过您的 Google Account 同步密码或标签页。它使用自己的同步服务。"
+    },
+    "rev:brave:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:brave:tradeoff": {
+      "h": "91ff1df2b280",
+      "t": "**最大的区别在于安装广告拦截器之前会发生什么。**Chrome 会过滤最具侵扰性的广告。Brave 表示，Shields 默认会拦截第三方广告和跟踪器。"
+    },
+    "rev:brave:takeaway": {
+      "h": "a095106f0021",
+      "t": "**如果你喜欢 Chrome 的布局，又想少看广告，可以试试 Brave。**检查登录状态和工作中常用的网站时，先保留 Chrome。\n\n如果公司管理着你的 Chrome，或者你希望手机和电脑继续通过 Google 共享标签页，就继续使用 Chrome。\n\n如果你想为每个项目使用独立空间，而且可以使用 Firefox 附加组件，可以试试 Zen。"
+    },
+    "rev:brave:feedback": {
+      "h": "2f465d2421f3",
+      "t": "这篇评测将 Brave 与 Google Chrome 进行比较。Arc 指南使用的是另一套检查清单。"
+    },
+    "rev:brave:desc": {
+      "h": "c4864ca7decb",
+      "t": "如果您是 Chrome 用户，想要内置广告拦截并继续使用 Chrome Web Store，Brave 很适合您。如果您依赖 Google 在设备间同步数据，可以继续使用 Chrome。"
     },
     "rev:brave:v.intro": {
       "h": "bf7441191557",
       "t": "**如果您想少看些广告，也喜欢 Chrome 的使用方式，Brave 值得一试。**将它设为默认浏览器前，先在电脑上打开一个网页，看看能否在手机上接着浏览。仅登录 Google 还不够。"
     },
     "rev:brave:v.good[0]": {
-      "h": "383dc2b79a25",
-      "t": "**广告拦截开箱即用。**Shields 无需设置即可拦截第三方广告和跟踪器。"
+      "h": "1de928c44e5f",
+      "t": "**广告拦截功能默认开启。**Brave 表示，Shields 无需设置即可拦截第三方广告和跟踪器。"
     },
     "rev:brave:v.good[1]": {
       "h": "efb7b182cb0e",
@@ -52,14 +92,6 @@
       "h": "c0305b399838",
       "t": "**标签页组的用途有限。**您可以为标签页组命名，并将它们放在顶部或侧边。如果您想为每个项目单独划分空间，可以看看 Zen。"
     },
-    "rev:brave:choice": {
-      "h": "e08cc72466cb",
-      "t": "一款免费的开源浏览器，使用方式类似 Chrome，并内置广告拦截功能"
-    },
-    "rev:brave:reason": {
-      "h": "28d579500d3f",
-      "t": "Brave 默认拦截第三方广告，也支持 Chrome 扩展程序。"
-    },
     "rev:brave:slides[0].alt": {
       "h": "77c9ffa1c576",
       "t": "Brave 中一页虚构的 Harbor 野餐笔记。页面向下滚动，掠过彩色卡片后停顿片刻，再滚回顶部。"
@@ -68,53 +100,25 @@
       "h": "77c9ffa1c576",
       "t": "Brave 中一页虚构的 Harbor 野餐笔记。页面向下滚动，掠过彩色卡片后停顿片刻，再滚回顶部。"
     },
-    "rev:brave:headline": {
-      "h": "7a46078a3a15",
-      "t": "从 Chrome 可以保留哪些内容？"
-    },
-    "rev:brave:body": {
-      "h": "d3e35f5ecd0b",
-      "t": "**您的标签页组在 Brave 中看起来可以和 Chrome 差不多。**和 Chrome 一样，您可以为标签页组命名、将标签页移到侧边栏，或并排显示两个页面。"
-    },
-    "rev:brave:result": {
-      "h": "d9b705a72b16",
-      "t": "Brave 表示，您可以从 Chrome Web Store 安装扩展程序。迁移整个配置前，先试试您常用的扩展。"
-    },
-    "rev:brave:snag": {
-      "h": "2297df2ec097",
-      "t": "Brave 不会通过您的 Google Account 同步密码或标签页。它使用自己的同步服务。"
-    },
-    "rev:brave:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:brave:tradeoff": {
-      "h": "1ac0cd87e221",
-      "t": "**最大的区别在于安装广告拦截器之前会发生什么。**Chrome 会过滤最具侵扰性的广告。Shields 默认拦截第三方广告和跟踪器。"
-    },
-    "rev:brave:takeaway": {
-      "h": "0741099b928b",
-      "t": "**如果您喜欢 Chrome 的布局并想少看些广告，可以试试 Brave。**在确认能登录常用网站和工作网站之前，先保留 Chrome。如果公司管理着您的 Chrome，或者您希望手机和电脑继续通过 Google 共享标签页，可以继续使用 Chrome。\n\n如果您想为每个项目单独划分空间，并且能使用 Firefox 附加组件，可以试试 Zen。"
-    },
-    "rev:brave:feedback": {
-      "h": "2f465d2421f3",
-      "t": "这篇评测将 Brave 与 Google Chrome 进行比较。Arc 指南使用的是另一套检查清单。"
-    },
     "rev:brave:perf": {
       "h": "0392e07bbe1e",
       "t": "Zen 绘制缩略图页面的速度是 Chrome 和 Brave 的三倍多。它也最先完成了长篇手册和大表格的测试。尽管评分等级不同，Chrome 和 Brave 在这三项测试中的表现都很接近。"
     },
     "rev:brave:method[0][0]": {
-      "h": "0d2d29699dbc",
-      "t": "最后更新于2026年12月。我们根据浏览器文档和发行说明，对比了 Mac 版 Brave 1.101.67 和 Google Chrome 159.0.8154.113。\n\n关于导入书签、同步设备和拦截广告的说明来自 Brave。我们没有使用 Netflix 账号验证播放情况。"
+      "h": "cf1ef947663f",
+      "t": "最后更新于 2026 年 12 月。我们参考浏览器文档和发行说明，对比了 Mac 版 Brave 1.101.67 和 Google Chrome 159.0.8154.113。"
     },
     "rev:brave:method[1][0]": {
-      "h": "36e091155fba",
-      "t": "本页的用户评价由 Gemini 模型协助整理。该模型的开发者 Google 也开发了 Google Chrome。"
+      "h": "15e4a92ca173",
+      "t": "关于导入书签、同步设备和拦截广告的说明均来自 Brave。我们没有使用 Netflix 账号验证播放情况。"
     },
     "rev:brave:method[2][0]": {
+      "h": "36e091155fba",
+      "t": "本页用户评价由 Gemini 模型协助整理。其开发者 Google 同时也是 Google Chrome 的开发者。"
+    },
+    "rev:brave:method[3][0]": {
       "h": "c6255beb4b62",
-      "t": "Google Chrome 是 Google LLC 的商标。本评测未经 Google 认可，也与 Google 没有任何关联。"
+      "t": "Google Chrome 是 Google LLC 的商标。本评测未获 Google 认可，也与 Google 没有任何关联。"
     },
     "rev:brave:cred[0].text": {
       "h": "3d804dca5c21",
@@ -123,6 +127,10 @@
     "rev:brave:cred[1].text": {
       "h": "2a3cf956b3d0",
       "t": "Brave 的 Shields 面板显示拦截数为 0，因为这是我们自己的测试页面。"
+    },
+    "rev:brave:cred[2].text": {
+      "h": "bc6c3b1dbe24",
+      "t": "Brave (MPL-2.0) 用于起始页图片。"
     },
     "rev:brave:compat.heading": {
       "h": "778f0f17cfb3",
@@ -145,8 +153,8 @@
       "t": "您的 Google Account 不会将密码和标签页带到 Brave，因此切换前请做好准备。"
     },
     "rev:brave:compat.table.caption": {
-      "h": "4c935c30d17a",
-      "t": "依据 Brave 1.101.67 和 Google Chrome 文档；我们没有尝试迁移 Chrome 配置文件。"
+      "h": "fc2e13ed3652",
+      "t": "依据 Brave 和 Google Chrome 的文档；我们没有尝试迁移 Chrome 配置文件。"
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,8 +201,8 @@
       "t": "我可以把 Chrome 中的所有内容都带过来吗？"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "f62a7c101105",
-      "t": "不能全部带过来。Brave 的文档介绍了如何导入书签，以及如何从 Chrome Web Store 安装扩展程序。\n\n**您的 Google Account 无法让两个浏览器保持同步**。要与手机共享标签页和密码，请在手机上安装 Brave，再用私人同步代码关联设备。"
+      "h": "cdb4b55ec010",
+      "t": "不能完全替代。Brave 的文档介绍了如何导入书签，以及如何从 Chrome 网上应用店安装扩展程序。\n\n**不过，你的 Google 账号无法让这两款浏览器保持同步**。若要与手机共享标签页和密码，请在手机上安装 Brave，并使用私人同步码关联设备。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
       "h": "68785a721717",
@@ -205,8 +213,8 @@
       "t": "它能否无需设置就拦截广告？"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "24ab24cb1846",
-      "t": "**无需额外安装任何东西。**Shields 默认拦截第三方广告和跟踪器。点击地址栏中的狮子图标，即可查看它在当前页面拦截了哪些内容。\n\nBrave 自带的起始页上仍可能出现广告。"
+      "h": "0d9c9887e2eb",
+      "t": "**无需额外安装任何东西。**Brave 表示，Shields 默认会拦截第三方广告和跟踪器。点击地址栏中的狮子图标，即可查看它在当前页面拦截了哪些内容。\n\nBrave 自带的起始页上仍可能显示广告。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
       "h": "24924880501c",
@@ -225,8 +233,8 @@
       "t": "高级选项"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].t[0]": {
-      "h": "88d8b3b41d9a",
-      "t": "如果页面无法正常使用，请针对该网站关闭 Shields 后再试。高级选项可以让您一次调整一项设置，例如脚本或第三方 Cookie。\n\n如果您需要更多控制，Brave 还提供自己的 uBlock Origin 版本，Chrome 已无法运行该扩展。"
+      "h": "e146c4c074d2",
+      "t": "如果网页无法正常运行，可以关闭该网站的 Shields，然后再试试。高级选项允许你逐项调整设置，例如脚本或第三方 Cookie。\n\n如果需要更精细的控制，Brave 还提供自家的 uBlock Origin 版本，这是 Chrome 已不再运行的拦截器。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
       "h": "4fd522c2f398",
@@ -259,6 +267,14 @@
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[2].t[0]": {
       "h": "45fe48114449",
       "t": "**浏览器本身仍可能显示广告。**一位用户因为起始页上的广告离开了 Brave。"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
+      "h": "be21f54dcef8",
+      "t": "Brave 的起始页采用纯色背景并带有搜索框。下方统计显示已拦截 0 个跟踪器和广告；奖励面板会提供奖励，但在你启用前不会生效"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
+      "h": "d0b3b9edd263",
+      "t": "起始页"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.heading": {
       "h": "a54e54b30dc7",
@@ -313,8 +329,8 @@
       "t": "Brave 会屏蔽哪些广告？"
     },
     "rev:brave:qa[2][1]": {
-      "h": "2e78c8c32aab",
-      "t": "Shields 默认会屏蔽第三方广告和跟踪器。并非所有广告都会消失：一位用户因为起始页上的广告离开了 Brave。"
+      "h": "ef7c4b4570e8",
+      "t": "Brave 表示，Shields 默认会拦截第三方广告和跟踪器。并非所有广告都会消失：一位用户因为起始页上的广告而弃用了 Brave。"
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -417,8 +433,8 @@
       "t": "Brave 通过私密代码关联设备。"
     },
     "rev:brave:note:ads-blocked-from-the-start": {
-      "h": "200e22f4ef7d",
-      "t": "Chrome 只屏蔽非常扰人的广告。Brave 会屏蔽第三方广告。"
+      "h": "0330b1e7ba22",
+      "t": "Chrome 只会拦截极具侵扰性的广告。Brave 表示，Shields 会拦截第三方广告。"
     },
     "rev:brave:note:the-original-ublock-origin": {
       "h": "2d07649b41e2",
@@ -461,12 +477,12 @@
       "t": "Zen 绘制一页缩略图的速度是 Chrome 和 Brave 的三倍多。它也最先完成了长篇手册和大型表格。尽管三款浏览器的评分不同，Chrome 和 Brave 在这三项测试中的表现都很接近。"
     },
     "orig:google-chrome:perf.scope": {
-      "h": "7e2b39bc003a",
-      "t": "三项任务，每项在一台租用的 Mac mini 上测试三轮。"
+      "h": "57778abae4c2",
+      "t": "三个任务，每个任务在一台 Mac mini 上测试三轮。"
     },
     "orig:google-chrome:perf.method": {
-      "h": "1accdc762480",
-      "t": "2026 年 12 月 23 日 · 我们在租用的 Mac 上进行这些测试，而不是自己的设备：一台搭载 M4、16 GB 内存和 macOS 26.6.2 的 Mac mini。Chrome 159.0.8154.113、Brave 1.101.68 和 Zen 1.27.1b 使用新建的未登录配置文件，打开存储在这台 Mac 上的自有测试页面。每款浏览器都使用一个普通标签页。Zen 的窗口比另外两款小，但我们测试的部分在三款浏览器中大小相同且完全可见。每项任务开始前和结束后，我们都检查了测量区域是否被遮挡。Zen 会自动为存储在 Mac 上的页面启用开发者模式。测试页面使用时，我们关闭了该模式。测试期间，macOS 通知可能显示在屏幕上，但不在任何一款浏览器窗口内。由于当时有软件更新程序在运行，我们重做了一轮。我们用同样的方法检查了三款浏览器是否有更新程序在运行。对于 Chrome 和 Brave，我们还检查了更新程序自己的日志是否发生变化。Zen 没有进行这项额外检查。我们对这些浏览器计时两次。只采用第二次运行的结果，因为第一次运行时，Zen 在小窗口中打开了页面，而且有提示遮住了部分页面。"
+      "h": "1bd078dc1e7d",
+      "t": "2026 年 12 月 23 日 · 我们在一台搭载 M4、16 GB 内存和 macOS 26.6.2 的 Mac mini 上进行了这些测试。我们使用 Chrome 159.0.8154.113、Brave 1.101.68 和 Zen 1.27.1b，在新建的未登录配置文件中打开存储在这台 Mac 上的自有测试页面。每款浏览器都只打开一个普通标签页。Zen 的窗口比另外两款小，但我们测试的区域在三款浏览器中大小相同，且都完全可见。每轮任务开始前和结束后，我们都会检查测量区域是否被遮挡。对于存储在 Mac 上的页面，Zen 会自行启用开发者模式。我们为测试页面关闭了该模式。测试期间，macOS 通知可能显示在屏幕上，但位于三款浏览器窗口之外。由于当时有软件更新程序正在运行，我们重做了一轮。我们以相同方式检查了三款浏览器是否有更新程序在运行。对于 Chrome 和 Brave，我们还检查了更新程序自己的日志是否发生变化。Zen 没有进行这第二项检查。我们对这些浏览器进行了两次计时。我们只采用第二次的结果，因为第一次测试时，Zen 在小窗口中打开页面，而且提示信息遮住了部分页面。"
     },
     "orig:google-chrome:perf.limits": {
       "h": "c100211f37ed",
