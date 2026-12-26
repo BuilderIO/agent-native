@@ -1101,13 +1101,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-classic-tools": {
-    src: "/store-preview/mods/figcraft-classic-tools.mp4?v=c78afc9089",
+    src: "/store-preview/mods/figcraft-classic-tools.mp4?v=0964cca695",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-classic-tools-result.webp?v=70703d5ec6",
-      alt: "A rectangle and text on a FigCraft canvas in the floating layout. Opening View, then Panels and Classic UI brings back the classic top bar.",
+        "/store-preview/mods/figcraft-classic-tools-result.webp?v=2d2cda22f0",
+      alt: "A FigCraft page with a Marrow Lane header card and a Weekend cabins card in the floating layout. The menu opens to View, then Panels and Classic UI, and the classic top bar returns with Layers on the left and Design on the right; the menu then switches back to the floating layout.",
     },
   },
   "figcraft-export-presets": {

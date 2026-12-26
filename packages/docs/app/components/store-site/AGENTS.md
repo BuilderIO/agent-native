@@ -45,6 +45,7 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 - Prefer what we saw by using the app or reading its code to “according to its docs”. Keep the attribution until someone has checked, and never present a claim from the docs as something we tested.
 - A picture or clip must show what its heading and text claim, at a size people can read on the page. Use a clip for motion and a still for a result.
 - Use polished, realistic examples instead of test files.
+- Keep questions and answers on the left and illustrations on the right throughout desktop reviews. On phones, stack the answer before its visual.
 - Spread illustrated sections among the text-only ones where the order still makes sense, such as first and third of five. Keep a sequence that builds on itself, and keep each picture with the text it supports.
 - Leave out notes that don’t help a reader decide, such as which build a picture came from. Keep warnings, sources, dates and required credits. If a picture shows something a mod adds, name the mod where you describe that feature.
 - Fix a missing icon in the shared data and an uneven layout in the shared component. Check the layout with full, partial and missing data, such as when only one app has user quotes.

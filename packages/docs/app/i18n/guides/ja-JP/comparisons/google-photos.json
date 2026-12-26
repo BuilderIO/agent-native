@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "b4082ac3d5b8",
-      "t": "**Google Photos は依然として家族の写真をバックアップし、検索可能に保つ最も簡単な方法です。** **Ente Photos** と **Immich** はより大きなコントロールで同じ種の検索を提供します。Ente はライブラリを暗号化し、保管もでき、Immich はすべてあなたが管理するサーバーに保持します。"
+      "h": "9f9aad7be804",
+      "t": "**暗号化された家族写真のバックアップにはEnte Photosを選びましょう**。サーバーの管理は不要です。オリジナル画像を自分のドライブに保存したいならImmichがおすすめです。どちらも、見慣れたタイムライン、アルバム、顔のグループ分けを備えたフルアプリです。"
     },
     "alt:google-photos:overview": {
-      "h": "9e48470bc3ff",
-      "t": "**Ente はより簡単な移行です。無料10 GB でライブラリをホストしてくれるためです。** Immich は常にご自身のサーバーが必要で、サーバー管理に慣れた人が保持する大きなライブラリに適しています。"
+      "h": "ea445216d57e",
+      "t": "Enteは最大10 GBまで無料で保存できます。Immichのフルバージョンでは、サーバーを運用し、ライブラリのコピーを別に保管する必要があります。"
     },
     "alt:google-photos:orig.intro": {
-      "h": "08445a376195",
-      "t": "スマホとウェブ向けの Google の写真ライブラリで、ぼんやり覚えている細部から写真を見つけ出す検索を持ちます。"
+      "h": "91f36df39653",
+      "t": "スマートフォンやウェブで使えるGoogleの写真ライブラリです。**うろ覚えの情報から写真を探せる検索機能**を備えています。"
     },
     "alt:google-photos:orig.slides[0].alt": {
       "h": "edff80f58fc6",
@@ -21,12 +21,12 @@
       "t": "領収書、メモ、レシピのグループがある Google Photos の Documents ページ。"
     },
     "alt:google-photos:orig.rev.intro": {
-      "h": "61b509383518",
-      "t": "Google Photos はほとんど何も求めません。バックアップがオンになれば、新しい写真はスマホから独自に離れ、**アルバムを1つも整理せずに検索できます。**"
+      "h": "73d49c96be1c",
+      "t": "バックアップを有効にすると、新しい写真がGoogle Photosに自動でアップロードされます。**アルバムをひとつも整理しなくても、検索で写真を見つけられます。**"
     },
     "alt:google-photos:orig.rev.good[0]": {
-      "h": "00d641a6b19f",
-      "t": "**検索が人が留まる理由です。**「beach」のような場所や被写体を入力すれば写真を見つけます。顔グループが使える場所では、顔に名前を付けてその人を検索できます。"
+      "h": "b10d2adbfc42",
+      "t": "**場所、被写体、人物で検索できます。**「beach」と入力して旅行の写真を探したり、顔のグループ分けが使える場合は人物名で検索したりできます。"
     },
     "alt:google-photos:orig.rev.good[1]": {
       "h": "3f946885a324",
@@ -37,8 +37,8 @@
       "t": "**家族共有は自動で回せます。** ある親は娘の写真を自動で追加し、祖父母のフォトフレームへ送るアルバムを共有しています。"
     },
     "alt:google-photos:orig.rev.bad[0]": {
-      "h": "60419a7c44bd",
-      "t": "**容量を使い切るとメールが止まることがあります。** 写真は Gmail と Drive と無料15ギガバイトを共有します。いっぱいになるとバックアップが止まり、Gmail も止まることがあります。"
+      "h": "78a2662e7afa",
+      "t": "**空き容量がなくなると、メールが使えなくなることがあります。**GmailとDriveで共有する無料の15 GBを使い切ると、写真のバックアップが停止し、Gmailも使えなくなる場合があります。"
     },
     "alt:google-photos:orig.rev.bad[1]": {
       "h": "8fe774b78011",
@@ -105,8 +105,8 @@
       "t": "ストレージの支払いを止めたら Google は私の写真を削除しますか？"
     },
     "alt:google-photos:orig.rev.qa[1].a": {
-      "h": "ed7a5eaecb26",
-      "t": "どれくらい保存しているかによります。無料の15 GB を超えた場合、新しい写真のバックアップが止まります。2年間その状態が続けば Google は既存のものを削除するかもしれません。少なくとも3か月前に警告すると述べています。"
+      "h": "d29cf824dd87",
+      "t": "無料の15 GBを超えると、新しい写真のバックアップが停止します。上限超過が2年間続くと、Googleは既存のファイルを削除することがあります。少なくとも3か月前に通知するとしています。"
     },
     "alt:google-photos:orig.rev.qa[1].sources[0]": {
       "h": "4bd2d4396d3a",
@@ -117,8 +117,8 @@
       "t": "Google Photos のすべてを一度にダウンロードできますか？"
     },
     "alt:google-photos:orig.rev.qa[2].a": {
-      "h": "dc6b4cedcce9",
-      "t": "はい。Google Takeout で Google Photos を選択してください。ライブラリ全体を取り戻した人も、写真が欠けていると報告した人もいます。"
+      "h": "06a2c3ed43bc",
+      "t": "Google TakeoutでGoogle Photosを選択すると、ライブラリ全体をリクエストできます。すべて復元できた人もいますが、写真が見つからなかったという報告もあります。"
     },
     "alt:google-photos:orig.rev.qa[2].sources[0]": {
       "h": "aafc93253ae5",
@@ -133,52 +133,76 @@
       "t": "別の Hacker News 投稿"
     },
     "alt:google-photos:app:ente.intro": {
-      "h": "183de27b4966",
-      "t": "Ente がホストするか、独自サーバーで実行する、スマホバックアップ、顔グループ、共有アルバムを持つ暗号化写真ライブラリです。"
+      "h": "6dd24cfd6d72",
+      "t": "**スマートフォンのバックアップに対応した暗号化写真ライブラリ**です。顔のグループ分けや共有アルバムを利用でき、Enteのサーバーでホストするか、自分のサーバーで運用できます。"
     },
     "alt:google-photos:app:ente.slides[0].alt": {
       "h": "fe8a84cb08c2",
       "t": "ウェブブラウザの Ente Photos の写真ライブラリ。動物、風景、植物、星雲の写真18枚が日付で整理されています。"
     },
+    "alt:google-photos:app:ente.slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:google-photos:app:ente.slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "alt:google-photos:app:ente.slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
     "alt:google-photos:app:ente.slides[1].alt": {
       "h": "6b1fdbbb19ef",
       "t": "ウェブブラウザで開いた Ente Photos のアルバム。キツネ、フクロウ、古いバス、星雲2つの写真5枚。"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
     },
     "alt:google-photos:app:ente.rev.intro": {
       "h": "4a2865827662",
       "t": "Ente Photos は Google Photos の放っておける感覚に最も近づきます。**Ente はライブラリをホストして暗号化したままにできるためです。**"
     },
     "alt:google-photos:app:ente.rev.good[0]": {
-      "h": "e0d3b961a2e5",
-      "t": "**どのアルバムをバックアップするか選べます。** Ente は新しい写真を元の画質でバックグラウンドでアップロードすると述べています。iPhone や一部の Android では、それらのアップロードに一貫性がないことがあります。"
+      "h": "e9116f34eea3",
+      "t": "**バックアップするアルバムを選べます。**Enteによると、オリジナル画像はバックグラウンドでアップロードされますが、iPhoneや一部のAndroidスマートフォンではアップロードが安定しないことがあります。"
     },
     "alt:google-photos:app:ente.rev.good[1]": {
-      "h": "3cbd2b9edf15",
-      "t": "**検索は Google のように感じられます。** Magic search は入力した説明からオブジェクト、場面、色を見つけ、似た顔をグループ化して名付けられます。どちらもスマホアプリかデスクトップアプリでオンにする設定から始まります。"
+      "h": "9494b78185d1",
+      "t": "**人物、物、風景、色から写真を探せます。**まずスマートフォンまたはデスクトップアプリで顔のグループ分けとMagic検索を有効にしてください。"
     },
     "alt:google-photos:app:ente.rev.good[2]": {
       "h": "0dd5ebad6a98",
       "t": "**家族はアルバムに追加できます。** Ente アカウントを持つ人は協力者として共有アルバムに自分の写真を寄与でき、それ以外の人はリンクから閲覧できます。"
     },
     "alt:google-photos:app:ente.rev.bad[0]": {
-      "h": "9c0321c94fee",
-      "t": "**無料容量は限られています。** 無料プランは合計10 GB を保持します。それ以上は支払うか、独自サーバーとドライブを運用します。"
+      "h": "8be9edfc5f15",
+      "t": "**無料プランでは10 GBまで保存できます。**それ以上はストレージを購入するか、自分のサーバーとドライブを用意してください。"
     },
     "alt:google-photos:app:ente.rev.bad[1]": {
       "h": "7f3d90d08afe",
       "t": "**ウェブアプリはより少ない機能です。** 顔グループと Magic search はスマホアプリとデスクトップアプリで動作し、ホスト版ウェブアプリでは動作しません。"
     },
     "alt:google-photos:app:ente.rev.bad[2]": {
-      "h": "fafbeeb7b0a1",
-      "t": "**編集は基本的です。** トリミング、まっすぐ化、明るさと色の調整、描画、テキスト、ステッカーの追加ができ、コピーとして保存されます。写真の一部だけをぼかすツールはありません。"
+      "h": "f96b0cc6e5cc",
+      "t": "**基本的な編集結果はコピーとして保存されます。**トリミング、傾きの補正、明るさや色の調整、描画、テキストやステッカーの追加ができますが、写真の一部分だけをぼかすことはできません。"
     },
     "alt:google-photos:app:ente.rev.qa[0].q": {
       "h": "a3d9c9338a5f",
       "t": "Ente アカウントを持たない人と写真を共有できますか？"
     },
     "alt:google-photos:app:ente.rev.qa[0].a": {
-      "h": "ce0acb3053bd",
-      "t": "はい。Ente は誰でもブラウザで開けるリンクで写真を共有でき、アプリもアカウントも不要です。リンクにパスワードを付け、終了日を設定することもでき、その後はリンクが動作しなくなります。"
+      "h": "dabe4cff61a9",
+      "t": "はい。リンクを知っている人は、アプリのインストールやサインインをせずにブラウザーで開けます。リンクにパスワードを設定し、有効期限を指定することもできます。"
     },
     "alt:google-photos:app:ente.rev.qa[0].sources[0]": {
       "h": "76006d8657c9",
@@ -205,8 +229,8 @@
       "t": "検索した内容や顔グループは誰に見られますか？"
     },
     "alt:google-photos:app:ente.rev.qa[2].a": {
-      "h": "bee077fa3cbb",
-      "t": "Magic search と顔認識は、スマホアプリかデスクトップアプリで認識機能をオンにして、デバイス上で写真の処理を終えた後にデバイス上で動作します。ウェブアプリには含まれません。Ente のガイドによれば、写真と検索ワードは暗号化されていない形でデバイスを離れることはありません。"
+      "h": "cf69b7d6e459",
+      "t": "スマートフォンやパソコンで有効にし、アプリが写真の処理を終えると、Magic検索と顔認識は端末上で実行されます。Enteによると、写真や検索語が暗号化されずに端末の外へ送信されることはありません。"
     },
     "alt:google-photos:app:ente.rev.qa[2].sources[0]": {
       "h": "e5cf5f32873f",
@@ -221,16 +245,16 @@
       "t": "Google Photos ライブラリを Ente Photos へ移せますか？"
     },
     "alt:google-photos:app:ente.rev.qa[3].a": {
-      "h": "ed9b0b088d5f",
-      "t": "はい。Ente のデスクトップアプリかウェブサイトでは可能です。スマホアプリではできません。Google Takeout ダウンロードのすべての部分を1つのフォルダに解凍し、サブフォルダはそのままにしてください。Ente は各写真の横に Google が作った詳細ファイルが必要です。"
+      "h": "589136652185",
+      "t": "Takeoutをインポートするには、スマートフォンアプリではなくEnteのデスクトップアプリまたはウェブサイトを使ってください。すべてのファイルをひとつのフォルダに解凍し、各写真の詳細ファイルが隣に残るよう、サブフォルダはそのままにします。"
     },
     "alt:google-photos:app:ente.rev.qa[3].sources[0]": {
       "h": "75445a775127",
       "t": "Google Takeout メタデータについての Ente Photos の説明"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "aa4d0245ffb7",
-      "t": "スマホアプリ、顔検索、共有アルバムを持つ、独自サーバーで運用する無料写真ライブラリです。このガイドは immich.app の完全版をカバーします。Agent-Native 版は Docker で1台の Intel または AMD Linux コンピューター上で動作します。説明による写真検索、顔グループ、地図はオフです。他のデバイスからの接続向けには設定されていません。Agent-Native 版でスマホバックアップや共有アルバムは試していません。"
+      "h": "d60ed0ab77f1",
+      "t": "immich.appのフルバージョンなら、**自分のサーバーでスマートフォンのバックアップ、顔検索、共有アルバムを利用できます**。Agent-Native版はDockerを使うIntelまたはAMD搭載のLinuxパソコン1台で動作し、顔のグループ分け、地図、説明による検索には対応していません。"
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -249,20 +273,20 @@
       "t": "Immich は管理するドライブ上で Google Photos の快適さを与えますが、**サーバーを動かし続ける担当者はあなたになります。**"
     },
     "alt:google-photos:app:immich.rev.good[0]": {
-      "h": "85ee7f7cece1",
-      "t": "**写真を見つける感覚は馴染み深いものです。** Immich のガイドは顔や被写体で検索することや地図をブラウズすることを説明しています。あるユーザーは編集のためだけに Google Photos を残しています。"
+      "h": "45d0f1a26158",
+      "t": "**写真の探し方は見慣れたものです。**Immichのガイドでは、顔や被写体での検索と地図の閲覧を紹介しています。一方、編集にはGoogle Photosを使い続けているユーザーもいます。"
     },
     "alt:google-photos:app:immich.rev.good[1]": {
-      "h": "d2f5eb1ebbcf",
-      "t": "**新しいサブスクリプションなしにストレージを加えられます。** Immich は独自ドライブの容量に月額料金を請求しません。コンピューター、電気、そしてライブラリの2つ目のコピーの予算を見込んでください。"
+      "h": "15bd0c845828",
+      "t": "**自分のドライブを使えば、毎月のストレージ料金はかかりません。**パソコン、電気代、ライブラリの2つ目のコピーにかかる費用を見込んでください。"
     },
     "alt:google-photos:app:immich.rev.good[2]": {
       "h": "c17ed9a3cecc",
       "t": "**友達は参加せずに写真を加えられます。** Immich の共有ガイドによれば、アルバムリンクでゲストのアップロードをオンにできます。"
     },
     "alt:google-photos:app:immich.rev.bad[0]": {
-      "h": "94ec7d5c7959",
-      "t": "**ソフトウェアの面倒はあなたが見ます。** Immich は Linux を推奨し、リリースノートを読んだ後にご自身でアップデートをインストールします。複数のユーザーがアップデートを扱いにくいと感じました。"
+      "h": "ea3fd8ec3867",
+      "t": "**アップデートは自分で行います。難しいと感じたユーザーも複数います。**ImmichはLinuxを推奨し、更新前にリリースノートを読むよう案内しています。"
     },
     "alt:google-photos:app:immich.rev.bad[1]": {
       "h": "53160140b46e",
@@ -329,8 +353,8 @@
       "t": "Immich には高価なコンピューターが必要ですか？"
     },
     "alt:google-photos:app:immich.rev.qa[1].a": {
-      "h": "a42ddfbdb01f",
-      "t": "Immich の開発者はメモリ8 GB を推奨しています。少なくとも6 GB を求めますが、顔認識のような機能をオフにすれば4 GB でも動作することがあります。バックアップの容量も見込んでください。"
+      "h": "0b9ecfee8dd1",
+      "t": "開発元は8 GBを推奨し、最低6 GBを求めていますが、顔認識などの機能を無効にすれば4 GBでも動作する場合があります。バックアップ用の容量も確保してください。"
     },
     "alt:google-photos:app:immich.rev.qa[1].sources[0]": {
       "h": "b1ceb1d77bab",
@@ -341,16 +365,16 @@
       "t": "Immich の Agent-Native 版はスマホをバックアップしますか？"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "e507d51cc7e3",
-      "t": "Agent-Native 版でスマホのバックアップは試していません。1台のコンピューター上で動作し、スマホからの接続を受け入れるようには設定されていません。"
+      "h": "51bf5d4e3afb",
+      "t": "Agent-Native版では、スマートフォンのバックアップや共有アルバムを試していません。この版は1台のパソコンで動作し、スマートフォンからの接続を受け付ける設定にはなっていません。"
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
-      "h": "c2dfcd78e2e2",
-      "t": "アプリと Mod の Immich"
+      "h": "5d96070bf410",
+      "t": "付属サーバーのネットワーク設定"
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[1]": {
-      "h": "e8b8ef53a750",
-      "t": "スマホバックアップについての Immich の説明"
+      "h": "f5abf10f7f5a",
+      "t": "Immichのスマートフォンバックアップのコード"
     },
     "alt:google-photos:out:ente.action": {
       "h": "288f27b2f01d",
@@ -361,16 +385,16 @@
       "t": "Google Photos ライブラリを持っていけますか？"
     },
     "alt:google-photos:compat.body": {
-      "h": "1ee33a929f01",
-      "t": "**Ente はより簡単な移行です。そのデスクトップアプリかウェブサイト自体が Takeout ダウンロードをインポートするためです。** Immich には別にコマンドラインツールが必要で、サーバーの運営に慣れた人に合います。"
+      "h": "4103aa34ea19",
+      "t": "移行の手軽さならEnteです。デスクトップアプリまたはウェブサイトからTakeoutのダウンロードを直接インポートできます。Immichでは別のコマンドラインツールが必要なので、サーバーの運用に慣れている人に向いています。"
     },
     "alt:google-photos:compat.evidence": {
       "h": "589bd0d31ed8",
       "t": "immich-go でのインポートについての Immich の説明"
     },
     "alt:google-photos:compat.table.takeaway": {
-      "h": "2426b2c29278",
-      "t": "日付、キャプション、アルバムが新しいライブラリで一致するまで Google のコピーを保持してください。"
+      "h": "8e19c5e9b1da",
+      "t": "**日付、キャプション、アルバムを新しいライブラリで確認できるまで、Google側のコピーを残しておきましょう。**"
     },
     "alt:google-photos:compat.table.caption": {
       "h": "eb307b0c1bed",
@@ -416,61 +440,25 @@
       "h": "351cb7e54b99",
       "t": "Immich の写真：Library of Congress"
     },
-    "orig:google-photos:plans": {
-      "h": "7339c4a85fec",
-      "t": "Google は Gmail と Drive と共有する無料15 GB を与えます。米国では100 GB が月額 $1.99、5 TB が $19.99 です。2026年12月に確認しました。"
-    },
-    "orig:google-photos:guideLink": {
-      "h": "28c8b507fe05",
-      "t": "無料の Google Photos 代替を比較する"
-    },
-    "orig:google-photos:win.alt": {
-      "h": "edff80f58fc6",
-      "t": "最近の写真の上にメモリーがある、スマホの Google Photos ホーム画面。"
-    },
-    "orig:google-photos:slides[0].alt": {
-      "h": "edff80f58fc6",
-      "t": "最近の写真の上にメモリーがある、スマホの Google Photos ホーム画面。"
-    },
-    "orig:google-photos:slides[1].alt": {
-      "h": "326060a33b96",
-      "t": "領収書、メモ、レシピのグループがある Google Photos の Documents ページ。"
-    },
-    "orig:google-photos:st:immich-share-an-album.heading": {
-      "h": "10c01521622e",
-      "t": "親戚はアカウントなしで写真を加えられますか？"
-    },
-    "orig:google-photos:st:immich-share-an-album.body": {
-      "h": "2a656ff65d1a",
-      "t": "Immich のガイドによれば、共有リンクを通してゲストのアップロードを許せます。**ゲストのアップロードはオフで始まり、誰もがあなたのサーバーへ到達する方法が必要です。** リンクにパスワードと終了日を付けられます。Agent-Native 版は他のデバイスからの接続向けには設定されていないので、親戚はその方法では使えません。"
-    },
-    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
-      "h": "0f4e12f4f790",
-      "t": "上に Share ボタンを指す矢印がある共有 Immich アルバム。"
-    },
-    "orig:google-photos:st:immich-share-an-album.credit[0]": {
-      "h": "9412e72e0be9",
-      "t": "Immich"
-    },
     "cmp:google-photos:gridIntro": {
       "h": "2acb5cd3d2b1",
       "t": "**顔や「red car」のような言い回しでの検索は版次第です。** 両方の機能は Immich の Agent-Native 版ではオフです。Ente Photos は認識を有効にすればスマホアプリとデスクトップアプリで両方を提供し、Google Photos はすべての地域で顔グループを提供するわけではありません。"
     },
     "cmp:google-photos:takeaway": {
-      "h": "d4b6d0ea3a65",
-      "t": "**忘れてしまいたいなら Google Photos に留まってください。** 家族全員があなたに頼り、夜中に直す担当者になりたくないなら、月額数ドルは公正な交換です。\n\n**初日にサーバーを運用せずにスマホをバックアップしたいなら Ente Photos を選んでください。** ホストプランは無料10 GB から始まり、後から独自サーバーへ移せます。**写真が大量にあり、コンピューターに慣れているなら Immich を選んでください。** 大きなライブラリ、多くの動画、思い出を所有したいという願いがすべてここを指します。初日から別の場所に2つ目のコピーを見込んでください。\n\n**しばらくは Google Photos をその一方と併用してください。** 最もよく開くアプリに決めさせてください。"
+      "h": "91e34835e1e3",
+      "t": "サーバーを管理せずに自動バックアップを使いたいなら、Google Photosを使い続けましょう。家族があなたに頼っていて、夜中にトラブル対応をしたくないなら、月に数ドル払う価値があります。\n\n初日からサーバーを運用せずにスマートフォンをバックアップしたいなら、Ente Photosを選びましょう。ホスト型プランは10 GBまで無料で、後から自分のサーバーに移行できます。写真が多く、パソコンの操作に慣れているならImmichを選びましょう。大きなライブラリ、たくさんの動画、思い出を自分で管理したいという希望があるなら、こちらが向いています。初日から別の場所に2つ目のコピーを用意してください。\n\n**しばらくはどちらかとGoogle Photosを併用しましょう。**いちばんよく開くアプリを使いながら決めてください。"
     },
     "cmp:google-photos:method": {
-      "h": "29a4ee454655",
-      "t": "Immich と Ente Photos の完全版を、開発者のガイド、公開コード、プラン詳細を使って Google Photos と比較しました。Ente Photos は Agent-Native では提供されていないので、その完全なホスト版とセルフホスト版がその仕事をする場所では満点として数えます。Immich については Get は私たちが作る小さな版をインストールします。完全版だけが持つ機能は部分として数えます。Agent-Native 版でスマホのバックアップや共有アルバムは試していないので、その2つは不明で、何もないものとして数えます。\n\nGoogle Photos の画像は Google 自身のもので、その Google Photos ページから得ています。メインのものをトリミングしました。Ente Photos の両方の画像は2026年12月24日にそのウェブアプリで、自分たちで運用した Ente サーバーのコピーに接続して撮影しました。そこにある写真はオープンライセンスを持ちます。\n\n開発については、2025年12月から2026年11月までの日付付きリリースの月を数えました。Immich はその12か月中9か月でリリースがありました。Ente Photos デスクトップのリリースはその12か月中11か月に現れました。\n\n機能については、完全なはいを1、部分を半分、いいえを0として数えます。Google Photos は16点中12.5点。Immich は16点中8.5点。Ente Photos は16点中12.5点です。\n\n各アプリのユーザー評価の出典はレポートと一緒に挙げています。プロダクトは合計で少なくとも40件ある場合にのみ評価を得ます。公開バグリストをスコアにはしません。人々はそこへ問題を報告しに行くためです。\n\nGemini モデルがこのページのユーザーレビューの整理を助けました。その開発者である Google は Google Photos も作っています。\n\nGoogle Photos は Google LLC の商標です。このガイドは Google によって裏付けられたり、提携されたりは一切していません。\n\nこのページの機能リストについては、Google Photos の機能16件中12件を完全と確認し、Immich は完全5件と部分7件、Ente Photos は完全9件と部分7件と確認しました。"
+      "h": "d6f027bd6f41",
+      "t": "開発元のガイド、公開されているコード、プランの詳細を使い、ImmichのフルバージョンとEnte PhotosをGoogle Photosと比較しました。Ente PhotosはAgent-Nativeでは提供されていないため、フルバージョンのホスト型とセルフホスト型を、機能を果たすものとして評価に含めています。Immichでは、Getから私たちが作成した小規模な版がインストールされます。フルバージョンにしかない機能は、一部対応として数えています。スマートフォンのバックアップと共有アルバムは、付属サーバーが同じパソコンからの接続しか受け付けないため、それぞれ半分の評価としました。スマートフォンから写真をアップロードしたり、誰かを招待したりせずにサーバー設定を確認しました。\n\nGoogle Photosの画像は、Google Photosのページから取得したGoogle提供のものです。メインの画像はトリミングしました。Ente Photosの画像はどちらも2026年12月24日にウェブアプリで撮影しました。Enteのサーバーを自分たちで運用し、そのコピーに接続しています。画像内の写真にはオープンライセンスが適用されています。\n\n開発状況は、2025年12月から2026年11月までの各月について、日付入りのリリースがあった月を数えました。Immichは12か月中9か月にリリースがありました。Ente Photosのデスクトップ版は12か月中11か月にリリースがありました。\n\n機能は、完全対応を1、一部対応を0.5、非対応を0として数えています。Google Photosは16項目中13.5、Immichは16項目中9.5、Ente Photosは16項目中12.5です。\n\n各アプリのユーザー評価の情報源は、それぞれの評価レポートに記載しています。合計10件以上の情報がある場合にのみ、評価を付けています。公開されているバグ一覧は問題の報告を目的としているため、評価には加えていません。\n\nこのページのユーザーレビューの分類にはGeminiモデルを使用しました。開発元のGoogleは、Google Photosも提供しています。\n\nGoogle PhotosはGoogle LLCの商標です。このガイドはGoogleの承認を受けたものではなく、Googleとは一切関係ありません。\n\nこのページの機能一覧では、Google Photosは16項目中13項目に完全対応、Immichは5項目に完全対応し9項目に一部対応、Ente Photosは9項目に完全対応し7項目に一部対応していることを確認しました。"
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
-      "h": "a25a489dcf61",
-      "t": "Google Photos と Immich の完全版は、バックアップをオンにすれば iPhone と Android で写真を自動でバックアップできます。Immich では、含めるアルバムを選べます。Immich の Agent-Native 版ではこれを試していません。Ente Photos は元の画質で選んだスマホアルバムをバックグラウンドでバックアップしますが、Ente はバックグラウンド同期は現在 iOS と一部の Android では一貫しておらず、大きな初回の iPhone バックアップではアプリを開いたままにする必要があるかもしれないと述べています。"
+      "h": "b527b9429e96",
+      "t": "バックアップを有効にすると、Google PhotosとImmichのフルバージョンは、iPhoneとAndroidで写真を自動バックアップできます。Immichでは、対象にするアルバムを選べます。GetからインストールされるImmichには、スマートフォンから接続できません。Ente Photosは、スマートフォンで選択したアルバムをオリジナル画質でバックグラウンドにバックアップします。ただしEnteによると、iOSと一部のAndroidスマートフォンではバックグラウンド同期が現在安定しておらず、iPhoneで最初に大量の写真をバックアップする際は、アプリを開いたままにする必要がある場合があります。"
     },
     "cmp:google-photos:row:timeline.note": {
-      "h": "3ec92b491775",
-      "t": "Immich は写真を日付順に月と日でグループ化し、そのスクラバーで月や年へジャンプします。Google Photos で月や年へジャンプできるかは確認していません。Ente Photos では検索バーに日付、月、年を入力してください。"
+      "h": "20fe233009e4",
+      "t": "Immichは写真を撮影日順に月ごと、日ごとにまとめ、スクラバーで月や年に移動できます。Google Photosでは、写真を撮影した日付で検索できます。スキャンした画像の場合、スキャン日が表示されることがあります。Ente Photosでは、検索バーに日付、月、年を入力します。"
     },
     "cmp:google-photos:row:search-by-what-s-in-the-photo.note": {
       "h": "34a9f367a850",
@@ -481,8 +469,8 @@
       "t": "Google はすべての地域でこれを提供するわけではありません。Immich の Agent-Native 版ではこれがオフなので、完全版が必要です。Ente Photos は認識機能をオンにして写真の処理を終えた後、スマホアプリとデスクトップアプリで似た顔をグループ化し、各人物に名前を付けさせます。ウェブアプリには含まれません。"
     },
     "cmp:google-photos:row:albums-that-several-people-add-to.note": {
-      "h": "e0574a940be4",
-      "t": "Immich の完全版では、あなたのサーバーにアカウントを持つ人が写真を加えられます。リンクを通してゲストのアップロードも許せます。Immich の Agent-Native 版ではこれを試していません。Ente Photos は協力者が共有アルバムに写真を加えることを許し、公開リンクでも写真の追加を許すことができます。"
+      "h": "220ca3f8aab5",
+      "t": "Immichのフルバージョンでは、編集者として招待した人が写真を追加できます。リンクからゲストがアップロードできるようにすることもできます。Getからインストールされる版は、ほかのデバイスからの接続を受け付けません。Ente Photosでは、共有アルバムに共同編集者が写真を追加できます。公開リンクから写真を追加できるようにすることもできます。"
     },
     "cmp:google-photos:row:editing.note": {
       "h": "208053046959",
@@ -609,12 +597,12 @@
       "t": "私の iPhone とパートナーの Android で Immich を使えますか？"
     },
     "cmp:google-photos:qa[1][1]": {
-      "h": "ef4b61abdb39",
-      "t": "はい。どちらにもアプリがあり、各人が独自のアカウントとライブラリを持ちます。"
+      "h": "146310dcab8e",
+      "t": "はい。両方のスマートフォンから接続できるサーバーにフルバージョンをインストールしてください。Getからインストールされる版は、同じパソコンからの接続のみ受け付けます。"
     },
     "cmp:google-photos:qa[1][2]": {
-      "h": "e42f468232bc",
-      "t": "Immich のスマホアプリ"
+      "h": "f5abf10f7f5a",
+      "t": "Immichのスマートフォンバックアップのコード"
     },
     "cmp:google-photos:qa[2][0]": {
       "h": "fddadbb3fbdb",
@@ -701,44 +689,36 @@
       "t": "未テスト"
     },
     "gr:alternatives/google-photos:Immich:Compatibility.s": {
-      "h": "f514e1e16dc3",
-      "t": "Google Photos から Immich へ写真を移すことはテストしていません。"
+      "h": "ceeb718f9fb5",
+      "t": "Google Photosのインポートテスト用に、独立したImmichライブラリを設定できませんでした。"
     },
     "gr:alternatives/google-photos:Immich:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
     "gr:alternatives/google-photos:Immich:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "同じ写真ライブラリを両方に設定していないため、これら2つは計測していません。"
+      "h": "32ffbabfc537",
+      "t": "試用ではImmichが520枚すべてをアップロードしましたが、Immichのサムネイル作成が終わった後に再読み込みするまで、アルバムにエラーが表示されました。セルフホストのEnteサーバーがバッチ全体を受け付けなかったため、アップロード速度は比較できませんでした。"
     },
     "gr:alternatives/google-photos:Immich:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "f83d298e6751",
+      "t": "評価なし"
     },
     "gr:alternatives/google-photos:Ente Photos:Compatibility.s": {
-      "h": "301370bc98de",
-      "t": "Google Photos から Ente Photos へ写真を移すことはテストしていません。"
+      "h": "0ba97ad02c8c",
+      "t": "Ente Photosでサムネイルは確認できましたが、各写真のフルサイズ画像を確認する前にテスト用ライブラリが削除されました。"
     },
     "gr:alternatives/google-photos:Ente Photos:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
-      "h": "c5427337f2f6",
-      "t": "同じ写真ライブラリを両方のアプリに設定していないため、Ente Photos は計測していません。"
+      "h": "932f2fd1ce72",
+      "t": "時間を計らずに行ったテストでは、デフォルトのレート制限を設定したセルフホストのEnteサーバーは、520枚中400枚を一度に受け付けました。残りの120枚はリクエストが多すぎるとして拒否されました。ウェブアプリのコードではこれらのアップロードは失敗として扱われ、要求したときにのみ再試行されます。Immichとのアップロード速度の比較はできませんでした。"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
-    "gr:alternatives/google-photos:Ente Photos:User feedback.s": {
-      "h": "7848887cb964",
-      "t": "Ente Photos のユーザー評価を評価するために必要な、実際に使った人の意見40件はまだ検証していません。"
-    },
-    "gr:alternatives/google-photos:Ente Photos:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポート不足"
+      "h": "f83d298e6751",
+      "t": "評価なし"
     }
   }
 }

@@ -292,7 +292,7 @@ export const indesignAlternatives: AlternativesGuide = {
               status: "partial",
               text: "IDML only. All nine layouts with linked pictures failed, though the pictures weren’t always the cause.",
             },
-            "All four .indd files opened in the 0.23.0 command-line tool but lost text. Even with fonts installed, three frames cut off text in a 28-page booklet.",
+            "All four .indd files opened but lost text. Even with fonts installed, three frames cut off text in a 28-page booklet.",
           ],
         },
         {
@@ -306,7 +306,7 @@ export const indesignAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We judged 16 of 20 IDML layouts after editing in DesignCraft’s web app (0.22.0) and returning to InDesign. For Scribus 1.6.3, we checked a separate set of 20 on opening only.",
+        "We judged 16 of 20 IDML layouts after editing in DesignCraft and returning to InDesign. For Scribus, we checked a separate set of 20 on opening only.",
     },
     body: "Send a sample back to InDesign before moving the whole job. Front pages disappeared, line breaks changed, frames moved and some text lost italics or spacing.\n\nOne file crashed InDesign on reopening. Colors shifted in files that had lost their color profiles, though we didn’t establish the cause.\n\nKeep the original artwork. Choosing the pictures’ folder in DesignCraft’s Links panel brought back missing pictures and embedded them, but EPS art stayed missing.\n\nCheck the last line in every frame after installing the original fonts. Keep endnotes in InDesign because DesignCraft drops them without warning.",
     evidence: {

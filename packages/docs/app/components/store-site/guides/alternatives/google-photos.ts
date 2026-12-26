@@ -224,9 +224,9 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         intro:
           "Immich gives you Google Photos’ comforts on a drive you control, but **you become the person who keeps the server running.**",
         good: [
-          "**Finding photos feels familiar.** Immich’s guides describe searching by face or subject and browsing a map, though one user keeps Google Photos for editing.",
+          "**On your own server, you can search by face or subject.** Immich’s guides also describe browsing a map, though one user keeps Google Photos for editing.",
           "**There’s no monthly storage fee for your own drives.** Budget for a computer, electricity and a second copy of the library.",
-          "**Friends can add their photos without joining.** Immich’s sharing guide says you can turn on guest uploads for an album link.",
+          "**Friends can add photos to your server without joining.** Immich’s sharing guide says you can turn on guest uploads for an album link.",
         ],
         bad: [
           "**You handle updates, which several users found tricky.** Immich recommends Linux and asks you to read the release notes before updating.",

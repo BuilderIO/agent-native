@@ -1,0 +1,764 @@
+{
+  "units": {
+    "alt:arc:lead": {
+      "h": "589bc693873f",
+      "t": "Arc は Mac や Windows PC でウェブサイトを開けなくなりましたが、パソコンには何年分ものタブが残っているかもしれません。**Zen** や **Brave** で、以前の使い方を取り戻せるでしょうか？"
+    },
+    "alt:arc:overview": {
+      "h": "a3e0034bd980",
+      "t": "Zen はスペース、フォルダ、ピン留めしたタブをインポートできるとしています。Brave では Chrome 拡張機能を使えますが、**スペースは自分で作り直すタブグループとして復元されます**。**どちらも、Arc 独自のリンク一覧がインポートできないタブの受け皿になります**。"
+    },
+    "alt:arc:orig.intro": {
+      "h": "b01a337216a0",
+      "t": "Arc ではタブがサイドバーに並び、スペースごとに整理されていました。**Mac と Windows のアプリは動作を終了しています。**"
+    },
+    "alt:arc:orig.good": {
+      "h": "8d45e3499570",
+      "t": "**タブを残すか手放すか、自分で決められる仕組みでした。**ピン留めしたタブは残り、それ以外は自動で片づき、生活の用途ごとにスペースを分けられました。"
+    },
+    "alt:arc:orig.bad": {
+      "h": "ca3d25420063",
+      "t": "**利用にはアカウントが必要でしたが、開発元は別の道へ進みました。**終了よりずっと前に、積極的な開発は止まっていました。登録画面から先に進めなかった人もいました。"
+    },
+    "alt:arc:orig.slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "サイドバーに Easels、Spaces、Boosts が並び、Downloads を選択した Arc の Library"
+    },
+    "alt:arc:orig.rev.intro": {
+      "h": "312e80f30f1d",
+      "t": "**Arc の自動で片づくサイドバーとスペースが惜しまれています。アプリが終了した今、まずはタブを取り出す必要があります。**"
+    },
+    "alt:arc:orig.rev.good[0]": {
+      "h": "a01cc2e870cd",
+      "t": "**古いタブは自動で片づきました。**タブを境界線より上にドラッグすれば残り、下に置けば、選んだ時間が経つと Arc が片づけました。"
+    },
+    "alt:arc:orig.rev.good[1]": {
+      "h": "b09ab17c0cda",
+      "t": "**リンクの開き先を指定できました。**たとえば GitHub のリンクをすべて仕事用スペースで開くように設定すれば、いつもそこに開きました。"
+    },
+    "alt:arc:orig.rev.good[2]": {
+      "h": "c1bc974b46d5",
+      "t": "**リンクをちょっと確認しても、タブが増えませんでした。**メールや別のアプリにあるリンクは小さな別ウィンドウで開き、残すか閉じるか選べました。"
+    },
+    "alt:arc:orig.rev.bad[0]": {
+      "h": "32cfabfc4a4d",
+      "t": "**アカウントは閉鎖されています。**The Browser Company によると、アカウントに紐づく個人データは30日以内に削除されます。手元に残るのは、Arc がパソコンに保存したデータです。"
+    },
+    "alt:arc:orig.rev.bad[1]": {
+      "h": "237055c22938",
+      "t": "**閲覧するだけでもアカウントが必要でした。**登録画面で利用をやめた人もおり、メインブラウザとして使っていた人の一人は、アカウントが必須になった時に離れました。"
+    },
+    "alt:arc:orig.rev.bad[2]": {
+      "h": "ddc45ce8c38d",
+      "t": "**終了よりずっと前に、開発の進展は止まっていました。**開発元は次のブラウザに取り組み始めていました。Windows 版は Mac 版に遅れ、Linux 版は登場しませんでした。"
+    },
+    "alt:arc:orig.rev.q[0].text": {
+      "h": "a719a5fb23de",
+      "t": "自分の頭の働き方にとても合っていて、初めて知ったときの感動は大げさではありません。"
+    },
+    "alt:arc:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:arc:orig.rev.q[1].text": {
+      "h": "e6e45b1151e8",
+      "t": "…タブを上にドラッグするだけで保存できるのが好きです（ブックマークのようなものですが、こちらは実際に使っています）"
+    },
+    "alt:arc:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:arc:orig.rev.q[2].text": {
+      "h": "aad564832d0d",
+      "t": "必須のアカウント登録が追加されるまでは、Arc をメインブラウザとして使っていました。"
+    },
+    "alt:arc:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:arc:orig.rev.q[3].text": {
+      "h": "e3052413b0a9",
+      "t": "タブが上ではなく横にあるレイアウトに、どうしても慣れませんでした。"
+    },
+    "alt:arc:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "alt:arc:orig.rev.link": {
+      "h": "25f0914b735e",
+      "t": "Arc を見る"
+    },
+    "alt:arc:orig.rev.qa[0].q": {
+      "h": "64e753f0693a",
+      "t": "Arc に保存したパスワードは取り出せますか？"
+    },
+    "alt:arc:orig.rev.qa[0].a": {
+      "h": "59347e28bc85",
+      "t": "**可能性はありますが、Arc のリンク一覧からは取り出せません。リンク一覧にパスワードは含まれないためです。**The Browser Company によると、Dia はインストール済みの Arc からパスワードをインポートできます。Zen のインポート機能もパスワードに対応していますが、こちらでは試していません。Arc を削除する前に、各サイトにログインできるか確認してください。"
+    },
+    "alt:arc:orig.rev.qa[0].sources[0]": {
+      "h": "7fa7125cb937",
+      "t": "Arc のお別れページ"
+    },
+    "alt:arc:orig.rev.qa[0].sources[1]": {
+      "h": "d42488e0b3b4",
+      "t": "Zen のインポート機能のコード"
+    },
+    "alt:arc:orig.rev.qa[0].sources[2]": {
+      "h": "c8996740fcd9",
+      "t": "Zen が利用する Firefox のインポート機能のコード"
+    },
+    "alt:arc:orig.rev.qa[1].q": {
+      "h": "cf36800f3f56",
+      "t": "Arc のデータのコピーを請求できますか？"
+    },
+    "alt:arc:orig.rev.qa[1].a": {
+      "h": "a1ea145aab01",
+      "t": "**できません。**開発元によると、Arc ユーザーのデータを特定したり取り出したりすることは、もうできません。手元に残るのは、Arc が自分のパソコンに保存したデータです。"
+    },
+    "alt:arc:orig.rev.qa[1].sources[0]": {
+      "h": "7fa7125cb937",
+      "t": "Arc のお別れページ"
+    },
+    "alt:arc:orig.rev.qa[2].q": {
+      "h": "3e991aa1f73c",
+      "t": "Dia は名前を変えた Arc ですか？"
+    },
+    "alt:arc:orig.rev.qa[2].a": {
+      "h": "aadde30e9590",
+      "t": "**違います。**The Browser Company によると、Dia は Arc のスペースをプロフィールに、フォルダをタブグループに変換し、リンクの開き方のルールも引き継ぎます。好みに応じてサイドバーを表示できます。"
+    },
+    "alt:arc:orig.rev.qa[2].sources[0]": {
+      "h": "7fa7125cb937",
+      "t": "Arc のお別れページ"
+    },
+    "alt:arc:app:zen.intro": {
+      "h": "427ff51c69de",
+      "t": "Firefox をベースにしたオープンソースブラウザです。サイドバー、スペース、リンクのプレビューがあり、Arc ユーザーにもなじみやすいでしょう。"
+    },
+    "alt:arc:app:zen.good": {
+      "h": "ce90a2bcaae1",
+      "t": "**プロジェクトごとのスペースをそのまま使えます。**Zen によると、Arc のスペース、ピン留めしたタブ、フォルダ、タブ名をインポートできます。スペースごとにログイン情報を分けたり、閲覧中のページの上にリンクを開いたりできます。"
+    },
+    "alt:arc:app:zen.bad": {
+      "h": "76efd4044e10",
+      "t": "**Chrome 拡張機能は引き継がれません。**Zen は Firefox のアドオンを使い、スマートフォン向けアプリはありません。こちらで確認した Mac 版と Windows 版では、Netflix などの保護された動画は再生できないと Zen は説明しています。"
+    },
+    "alt:arc:app:zen.slides[0].alt": {
+      "h": "a5115b13e8f0",
+      "t": "Zen で2つのページを並べて表示。片方には地球全体の写真、もう片方には月の上に見える地球があり、左側にタブのサイドバーが表示されています"
+    },
+    "alt:arc:app:zen.slides[0].credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "NASA／Apollo 17 乗組員"
+    },
+    "alt:arc:app:zen.slides[0].credit[1]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA／Bill Anders"
+    },
+    "alt:arc:app:zen.slides[1].alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Zen に表示された架空の Harbor Home ページ。左側にタブのサイドバーがあります。番号付きのメモを表示しながらページを下へスクロールし、少し止まってから上部に戻ります。"
+    },
+    "alt:arc:app:zen.slides[1].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Zen に表示された架空の Harbor Home ページ。左側にタブのサイドバーがあります。番号付きのメモを表示しながらページを下へスクロールし、少し止まってから上部に戻ります。"
+    },
+    "alt:arc:app:zen.rev.intro": {
+      "h": "293d103534f6",
+      "t": "**Chrome 拡張機能がなくてもよければ、今もインストールできるブラウザの中で Zen が最も Arc に近い選択肢です。**"
+    },
+    "alt:arc:app:zen.rev.good[0]": {
+      "h": "124cbbeef774",
+      "t": "**ピン留めしたタブも引き継げます。**Zen のリリースノートとコードには、スペース、ピン留めしたタブ、フォルダ、タブ名のインポートが記載されていますが、こちらでは試せませんでした。"
+    },
+    "alt:arc:app:zen.rev.good[1]": {
+      "h": "d1f40e73c8c8",
+      "t": "**リンクの開き先もそのまま指定できます。**Zen のリリースノートには、Arc の Air Traffic Control とよく似た、指定したスペースでサイトを開く方法が説明されています。例は Zen 1.28b のもので、こちらで確認した 1.27.1b より後のバージョンです。"
+    },
+    "alt:arc:app:zen.rev.good[2]": {
+      "h": "f18999c6c27e",
+      "t": "**リンクを開かずにプレビューできます。**ピン留めしたタブでは、別のサイトへのリンクをページの上に開けます。パネルを閉じると、読んでいたページに戻れます。"
+    },
+    "alt:arc:app:zen.rev.good[3]": {
+      "h": "2fa5b4277217",
+      "t": "**初期設定で広告ブロッカーを使い始められます。**利用可能な場合は、完全版の uBlock Origin が初期設定時にあらかじめ選択され、インストールできます。"
+    },
+    "alt:arc:app:zen.rev.bad[0]": {
+      "h": "9726e070b367",
+      "t": "**Chrome 拡張機能は引き継がれません。**Firefox 版があるものも多いですが、すべてではありません。乗り換えて使い続けている人の一人は、拡張機能の使い勝手が劣ることもあると話しています。"
+    },
+    "alt:arc:app:zen.rev.bad[1]": {
+      "h": "d44aa1be3e37",
+      "t": "**Netflix 用に別のブラウザを用意しておきましょう。**こちらで確認した Mac 版と Windows 版では、Netflix、Disney+、Prime Video、Spotify のウェブプレーヤーは動作しないと Zen は説明しています。リリースノートによると、修正はプレビュー版に含まれています。"
+    },
+    "alt:arc:app:zen.rev.bad[2]": {
+      "h": "06bbaf6b1ce2",
+      "t": "**毎日使うサイトを確認しましょう。**ある人は、Zen でインタラクティブなサイトの表示が崩れたため Arc に戻りました。別の人は、Zen がメモリを使い切ることがあると話しています。"
+    },
+    "alt:arc:app:zen.rev.q[0].text": {
+      "h": "8d4bd6b2db00",
+      "t": "Firefox ベースではありますが、Arc からほぼそのまま乗り換えられるブラウザとして強くおすすめできます。"
+    },
+    "alt:arc:app:zen.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:arc:app:zen.rev.q[1].text": {
+      "h": "b80b16b55b99",
+      "t": "…Zen に乗り換えたところ、必要な機能はほぼそろっていて、それ以来戻っていません。"
+    },
+    "alt:arc:app:zen.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:arc:app:zen.rev.q[2].text": {
+      "h": "9dec1045ba05",
+      "t": "Zen を気に入りたいのですが、ときどきメモリを使い切ってしまいます。"
+    },
+    "alt:arc:app:zen.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:arc:app:zen.rev.q[3].text": {
+      "h": "c9f837c67544",
+      "t": "代わりに Zen Browser を試していますが、多くの機能が足りません。"
+    },
+    "alt:arc:app:zen.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:arc:app:zen.rev.qa[0].q": {
+      "h": "0d09a4e5cdf6",
+      "t": "Zen は Arc のように古いタブを片づけてくれますか？"
+    },
+    "alt:arc:app:zen.rev.qa[0].a": {
+      "h": "5379bb348973",
+      "t": "**自動では片づきません。**ピン留めしたタブと通常のタブは分けて管理できますが、通常のタブは自分で閉じるまで残ります。Archive idle tabs Mod を使うと、使っていないタブを見つけて、確認後に片づけられます。"
+    },
+    "alt:arc:app:zen.rev.qa[0].sources[0]": {
+      "h": "8d7cdb40a9ed",
+      "t": "使っていないタブをアーカイブ"
+    },
+    "alt:arc:app:zen.rev.qa[1].q": {
+      "h": "c5ff586d1913",
+      "t": "Zen では、仕事用と個人用のブラウジングをどの程度分けられますか？"
+    },
+    "alt:arc:app:zen.rev.qa[1].a": {
+      "h": "2e3538350063",
+      "t": "**ログイン状態は分けられますが、再ログインが必要になることがあります。** Zen のインポートコードによると、「All profiles」を選ぶと、追加の Arc プロファイルごとに専用のコンテナが作られます。ログイン状態は分かれますが、履歴と拡張機能はコンテナ間で共有されます。"
+    },
+    "alt:arc:app:zen.rev.qa[1].sources[0]": {
+      "h": "d42488e0b3b4",
+      "t": "Zen のインポートコード"
+    },
+    "alt:arc:app:zen.rev.qa[1].sources[1]": {
+      "h": "e3894d4d4404",
+      "t": "Zen のワークスペースとコンテナについて"
+    },
+    "alt:arc:app:zen.rev.qa[2].q": {
+      "h": "f2fada78b60d",
+      "t": "Zen はスマートフォンとどのように連携しますか？"
+    },
+    "alt:arc:app:zen.rev.qa[2].a": {
+      "h": "843341d1ac7c",
+      "t": "**Firefox 経由でのみ連携できます。** Zen にスマートフォンアプリはありませんが、FAQ によると、両方で同じ Mozilla アカウントを使えば、スマートフォンの Firefox とブックマーク、パスワード、履歴を共有できます。"
+    },
+    "alt:arc:app:zen.rev.qa[2].sources[0]": {
+      "h": "77abc0e987b6",
+      "t": "同期に関する Zen の FAQ"
+    },
+    "alt:arc:app:brave.intro": {
+      "h": "9ca472970945",
+      "t": "Arc や Chrome と同じエンジンを使い、広告ブロック機能を内蔵したオープンソースのブラウザーです。"
+    },
+    "alt:arc:app:brave.good": {
+      "h": "4eb82e8b043a",
+      "t": "**Chrome の拡張機能をもう一度インストールできます。** Brave ではタブをサイドに並べたり、2つのページを横に並べて開いたりもできます。"
+    },
+    "alt:arc:app:brave.bad": {
+      "h": "cf1a47a0e3da",
+      "t": "**Mac ではスペースを作り直す必要があります。** Brave のコードには Mac 版のインポート対象が記載されていますが、Arc のスペースは含まれていません。代わりに、プロジェクトごとにタブをグループ化できます。"
+    },
+    "alt:arc:app:brave.slides[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "左サイドバーに5つのタブを並べた Brave。湖、山頂、海岸の灯台の写真を載せた架空の雑誌「Larkhollow Journal」を表示"
+    },
+    "alt:arc:app:brave.slides[1].alt": {
+      "h": "24924880501c",
+      "t": "ローカルの「Larkhollow Journal」ページに重ねて Shields パネルを開いた Brave。Shields が有効で、トラッカー、広告などのブロック数が 0 と表示"
+    },
+    "alt:arc:app:brave.slides[2].alt": {
+      "h": "46833aaba8a3",
+      "t": "ローカルの「Larkhollow Journal」ページに重ねて Shields の詳細設定を開いた Brave。トラッカーと広告、HTTPS へのアップグレード、スクリプト、フィンガープリント、サードパーティ Cookie の設定を表示"
+    },
+    "alt:arc:app:brave.rev.intro": {
+      "h": "26f7996529f2",
+      "t": "**Chrome 拡張機能を手放せない方や、スマートフォンでも同じブラウザーを使いたい方には Brave がおすすめです。ただし、スペースは手動で作り直す必要があります。**"
+    },
+    "alt:arc:app:brave.rev.good[0]": {
+      "h": "2c049c22e41d",
+      "t": "**Chrome ウェブストアを利用できます。** Brave の拡張機能設定から、オリジナルの uBlock Origin もインストールできます。"
+    },
+    "alt:arc:app:brave.rev.good[1]": {
+      "h": "8b516d1e738c",
+      "t": "**スマートフォンでも Brave を使えます。** Brave によると、リンクしたデバイス間でブックマーク、履歴、パスワード、開いているタブを共有できます。"
+    },
+    "alt:arc:app:brave.rev.good[2]": {
+      "h": "bc34b2dbfda6",
+      "t": "**広告ブロックに拡張機能は必要ありません。** Brave によると、Shields はサードパーティ広告とトラッカーを標準でブロックします。"
+    },
+    "alt:arc:app:brave.rev.bad[0]": {
+      "h": "ee7585caecbd",
+      "t": "**仕事用リンクの開き方を確認しましょう。** Brave では、実験的な「Enable Traffic Control」フラグを有効にするとリンクをコンテナで開けます。初期設定ではオフです。"
+    },
+    "alt:arc:app:brave.rev.bad[1]": {
+      "h": "227a38a4af9c",
+      "t": "**Arc のスペースは引き継がれません。** Arc のリンク一覧を頼りに必要なページを開き、Brave のタブグループに作り直します。"
+    },
+    "alt:arc:app:brave.rev.bad[2]": {
+      "h": "f63fc3769200",
+      "t": "**スタートページに広告が表示されることがあります。** それが理由で Brave をやめたという人もいます。"
+    },
+    "alt:arc:app:brave.rev.q[0].text": {
+      "h": "a3b2b252438c",
+      "t": "高速で、バッテリー消費も少ないです。Brave を使い始めてから広告をまったく見ていません。広告ブロックは組み込まれているので、意識することもありません。"
+    },
+    "alt:arc:app:brave.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:arc:app:brave.rev.q[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "私が知る限り、Brave は uBlock Origin にとって重要な Manifest V2 を引き続きサポートしている唯一の Chromium ベースのブラウザーです。"
+    },
+    "alt:arc:app:brave.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:arc:app:brave.rev.q[2].text": {
+      "h": "899461998427",
+      "t": "以前は CAPTCHA や Cloudflare の保護画面が表示されなかった多くのサイトで、最近は頻繁に表示されるようになりました。"
+    },
+    "alt:arc:app:brave.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:arc:app:brave.rev.q[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "スプラッシュ画面に広告を表示し始めたので、Brave を使うのをやめました。"
+    },
+    "alt:arc:app:brave.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:arc:app:brave.rev.qa[0].q": {
+      "h": "9eef978d0471",
+      "t": "Brave を使うのにアカウントは必要ですか？"
+    },
+    "alt:arc:app:brave.rev.qa[0].a": {
+      "h": "a8868b97b566",
+      "t": "**いいえ。同期にも必要ありません。** Brave によると、非公開コードでデバイスをリンクします。各デバイスは共有するデータを暗号化してから送信します。"
+    },
+    "alt:arc:app:brave.rev.qa[0].sources[0]": {
+      "h": "04a264695208",
+      "t": "Brave の同期の仕組み"
+    },
+    "alt:arc:app:brave.rev.qa[1].q": {
+      "h": "723e0211f35c",
+      "t": "暗号資産機能を使わずに Brave を利用できますか？"
+    },
+    "alt:arc:app:brave.rev.qa[1].a": {
+      "h": "2713dd34cd4b",
+      "t": "**はい。** ウォレットとリワードプログラムは、有効にするまで何も行いません。長年 Brave を使っている人によると、暗号資産の取引をしたことはなく、これらの機能が邪魔になることもないそうです。"
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[0]": {
+      "h": "199eda0d8bcc",
+      "t": "Brave Rewards"
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[1]": {
+      "h": "e8cc0813617a",
+      "t": "Brave Wallet"
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[2]": {
+      "h": "7ee23a2d8139",
+      "t": "長年のユーザー"
+    },
+    "alt:arc:compat.heading": {
+      "h": "58d67c21934f",
+      "t": "Arc のタブや設定を引き継げますか？"
+    },
+    "alt:arc:compat.body": {
+      "h": "68849c4dc888",
+      "t": "**新しいブラウザーを確認するまで、Arc はインストールしたままにしましょう。** Zen はインストール済みの Arc からインポートします。"
+    },
+    "alt:arc:compat.evidence": {
+      "h": "9b6ac96df1f5",
+      "t": "Zen の移行コード"
+    },
+    "alt:arc:compat.table.takeaway": {
+      "h": "aa509eb2df24",
+      "t": "切り替える前に Arc のリンク一覧を保存し、Arc を削除する前にログイン状態を確認しましょう。"
+    },
+    "alt:arc:compat.table.col[0]": {
+      "h": "0fa3af097843",
+      "t": "スペースとピン留めしたタブ"
+    },
+    "alt:arc:compat.table.col[1]": {
+      "h": "5570a59ade33",
+      "t": "パスワードと保存したリンク"
+    },
+    "alt:arc:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "引き継ぎ内容"
+    },
+    "alt:arc:compat.table.row[0].c[0]": {
+      "h": "a40124bd38c9",
+      "t": "Zen の説明に記載。未検証"
+    },
+    "alt:arc:compat.table.row[0].c[1]": {
+      "h": "7f7e83305f1b",
+      "t": "インポートコードに記載。未検証"
+    },
+    "alt:arc:compat.table.row[0].c[2]": {
+      "h": "6aa11924c0fd",
+      "t": "Zen のリリースノートとコードによると、スペース、ピン留めしたタブ、フォルダー、タブ名をインポートできます。ピン留めしていないタブはスキップされますが、Arc のリンク一覧から開けます。"
+    },
+    "alt:arc:compat.table.row[1].c[0]": {
+      "h": "a945af4a0097",
+      "t": "スペースはインポートされません"
+    },
+    "alt:arc:compat.table.row[1].c[1]": {
+      "h": "bc1c29a467ae",
+      "t": "未確認"
+    },
+    "alt:arc:compat.table.row[1].c[2]": {
+      "h": "136be1465d58",
+      "t": "Arc のリンク一覧から必要なページを開き、自分でタブグループにまとめます。リンク一覧にはパスワードは含まれません。Chrome 拡張機能は、同じストアから再インストールできます。"
+    },
+    "alt:arc:cred[0].text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive、米国議会図書館"
+    },
+    "alt:arc:cred[1].text": {
+      "h": "2a3cf956b3d0",
+      "t": "これは独自のテストページなので、Brave の Shields パネルにはブロック数が 0 と表示されます。"
+    },
+    "cmp:arc:gridIntro": {
+      "h": "014e91e6ce88",
+      "t": "**Zen は Arc に近い使い心地です。** Brave は Chrome 拡張機能に対応し、スマートフォンアプリもあります。"
+    },
+    "cmp:arc:takeaway": {
+      "h": "e3b1a11e7023",
+      "t": "スペースを使いたくて Arc を選んだ方には Zen がおすすめです。**まず試すなら Zen です。**\n\nChrome 拡張機能が欠かせない方や、スマートフォンでも同じブラウザーを使いたい方には Brave がおすすめです。\n\nArc からパスワードや拡張機能を引き継ぎたい方、同じ会社の製品を使い続けたい方には Dia がおすすめです。"
+    },
+    "cmp:arc:method": {
+      "h": "e8be60c7d0dd",
+      "t": "最終更新日: 2026年12月。機能表では Arc、Zen、Brave を比較しています。回答は各製品の公式サイト、ドキュメント、リリースノート、公開コード、および Arc に関する公表済みのレポートに基づいています。2026年12月23日に Brave 1.101.68 を実際に使い、以前のタブ、リンクのプレビュー、選んだスペースでリンクを開く機能を確認しました。同じく2026年12月23日に Zen 1.27.1b の Glance を試したところ、Shift-click でテスト用リンクがページの上に開きました。Arc の終了に関する情報は、終了当日に確認した公式サイトの内容に基づいています。Arc はすでに終了していたため、Arc を使ったり、Zen へのインポートを試したりすることはできませんでした。Arc で確認できなかったため、ブックマークとコンピューター間の同期は機能表に含めていません。Zen がインポートできる内容は、リリースノートとソースコードに基づいています。この一覧は、Arc のスペースを引き継ぎたいなど、一部の Arc ユーザーが求める機能を反映しているため、Chrome のページとは評価が異なります。Zen の動画に関する回答は Mac と Windows が対象です。Arc のスペースに関する Brave の「いいえ」は、バージョン 1.101.67 の Mac 向けインポートコードに基づいています。上記13機能のうち、Brave についてまだ不明なものが1つあり、確認できるまでは0として扱います。"
+    },
+    "cmp:arc:row:a-space-for-each-project.note": {
+      "h": "7954db48262c",
+      "t": "Brave：名前を付けたタブグループ。"
+    },
+    "cmp:arc:row:different-sign-ins-side-by-side.note": {
+      "h": "add0aaf0ff88",
+      "t": "Brave にはコンテナがありますが、初期設定ではオフです。2つ目のプロファイルウィンドウを使うこともできます。"
+    },
+    "cmp:arc:row:folders-for-tabs.note": {
+      "h": "adf266bb1cbc",
+      "t": "Brave：タブグループ。"
+    },
+    "cmp:arc:row:peek-at-a-link-without-leaving-the-page.note": {
+      "h": "936e242f632f",
+      "t": "Zen：Glance という機能です。Brave では、ホバー時、右クリックメニュー、Shift-click のいずれでもプレビューは表示されませんでした。ただし、分割表示でページの横にリンクを開けます。Option-click と中クリックはテストしていません。"
+    },
+    "cmp:arc:row:chrome-extensions.note": {
+      "h": "bd31459968d5",
+      "t": "Zen：Firefox のアドオンを使います。"
+    },
+    "cmp:arc:row:old-tabs-cleared-away.note": {
+      "h": "744c8f5e2c02",
+      "t": "Zen：操作していないタブをアーカイブします。Brave の設定で「archive」、「close」、「inactive」を検索しましたが、古いタブを自動で閉じたりアーカイブしたりする設定は見つかりませんでした。Memory Saver はタブを開いたままメモリを解放します。"
+    },
+    "cmp:arc:row:pinned-tabs-that-stay-put.note": {
+      "h": "b2fd40a25209",
+      "t": "Brave: 閉じるショートカットを使うと、ピン留めしたタブも閉じます。現在、変更が進められています。"
+    },
+    "cmp:arc:row:links-that-open-in-the-right-space.note": {
+      "h": "6f612cf8e7c5",
+      "t": "Brave: デフォルトでオフの実験用フラグを有効にした場合のみ使えます。ルールを1つ設定すると、テスト用リンクが正しいコンテナで開きました。"
+    },
+    "cmp:arc:row:two-pages-side-by-side.note": {
+      "h": "a064a52c7f58",
+      "t": "Zen: 最大4つです。"
+    },
+    "cmp:arc:row:change-how-a-site-looks.note": {
+      "h": "973de7061c7b",
+      "t": "Zen: Boosts とも呼ばれます。Brave: 拡張機能を使います。"
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.note": {
+      "h": "939586de33a7",
+      "t": "Zen によると、バージョン 1.28b では保護された動画を再生できます。こちらではテストしていません。Brave によると、保護された動画に Netflix が使うコンポーネント Widevine のインストール前に確認を求めます。Arc では確認できませんでした。"
+    },
+    "cmp:arc:row:your-arc-spaces-imported.note": {
+      "h": "d3ef42d8b295",
+      "t": "Brave のコードには、Mac のインポート機能で取り込める項目が記載されていますが、Arc のスペースは含まれていません。Arc: これは Arc から乗り換える場合の話なので、該当しません。"
+    },
+    "cmp:arc:fb[0].love": {
+      "h": "bd22666ddc63",
+      "t": "**タブに対する考え方。**"
+    },
+    "cmp:arc:fb[0].miss": {
+      "h": "381f383c96dc",
+      "t": "**長期プロジェクトの途中でタブが消えるのが気になる人もいます。**"
+    },
+    "cmp:arc:fb[0].q[0].text": {
+      "h": "27dca654fec0",
+      "t": "初めて知ったとき、目からうろこでした"
+    },
+    "cmp:arc:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:arc:fb[0].q[1].text": {
+      "h": "e323376c7b4e",
+      "t": "タブ管理機能がすごく恋しくなった"
+    },
+    "cmp:arc:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:arc:fb[0].q[2].text": {
+      "h": "1017d716fb9c",
+      "t": "長く続いているプロジェクトが多すぎる"
+    },
+    "cmp:arc:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "cmp:arc:fb[1].love": {
+      "h": "e77e7460b690",
+      "t": "**Arc のような使い心地です。**"
+    },
+    "cmp:arc:fb[1].miss": {
+      "h": "b9e7e0fb0d2b",
+      "t": "**速さと、きちんと表示されるサイト。** Zen は Firefox のエンジンを使っており、一部のサイトでは表示がうまくいかないことがあります。"
+    },
+    "cmp:arc:fb[1].q[0].text": {
+      "h": "ee82122657af",
+      "t": "Firefox ベースではありますが、Arc をほぼそのまま置き換えられる"
+    },
+    "cmp:arc:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:arc:fb[1].q[1].text": {
+      "h": "c394c82bf621",
+      "t": "使い勝手が気に入っています。多くの点で Arc より好きです。でも、M1 Max では遅すぎます"
+    },
+    "cmp:arc:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:arc:fb[1].q[2].text": {
+      "h": "69bbcfce49bb",
+      "t": "Firefox のエンジンでは、ほとんどのインタラクティブなウェブサイトの表示がよくない"
+    },
+    "cmp:arc:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:arc:fb[2].love": {
+      "h": "9ef2668987ba",
+      "t": "**慣れた操作感**と、これまでどおり使える拡張機能。"
+    },
+    "cmp:arc:fb[2].miss": {
+      "h": "a272b568ea13",
+      "t": "**もっとシンプルに始められます。**"
+    },
+    "cmp:arc:fb[2].q[0].text": {
+      "h": "dd1682fd0eff",
+      "t": "uBlock Origin を手放したくないので、今のところ Brave に落ち着きました"
+    },
+    "cmp:arc:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:arc:fb[2].q[1].text": {
+      "h": "65ffb2954cfa",
+      "t": "Brave の独自機能のほとんどをオフにしたら、快適に使えています"
+    },
+    "cmp:arc:fb[2].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:arc:trial.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**Zen は Chrome と Brave より3倍以上速く、サムネイルを並べたページを描画しました。**長いマニュアルと大きな表の読み込みも、Zen が最初に完了しました。評価は異なりますが、Chrome と Brave の差は3つのテストすべてでわずかでした。"
+    },
+    "cmp:arc:trial.method": {
+      "h": "1bd078dc1e7d",
+      "t": "2026年12月23日 · M4、16 GB 搭載の Mac mini と macOS 26.6.2 でテストしました。Chrome 159.0.8154.113、Brave 1.101.68、Zen 1.27.1b を新しいサインアウト状態のプロフィールで起動し、この Mac に保存した独自のテストページを開きました。各ブラウザでは通常のタブを1つ使いました。Zen のウィンドウは他の2つより小さかったものの、測定した部分は3つとも同じ大きさで、全体が表示されていました。各作業の直前と直後に、測定箇所がウィンドウ内で何にも隠れていないことを確認しました。Zen は Mac に保存したページを開くと、開発者モードを自動で有効にします。テストページではこれをオフにしました。テスト中、macOS の通知が画面に表示されていた可能性がありますが、どのブラウザのウィンドウにも重なっていませんでした。ソフトウェアアップデーターが動いていたため、1回分のテストをやり直しました。3つのブラウザすべてで、アップデーターが動作中かどうかを同じ方法で確認しました。Chrome と Brave では、アップデーター自身のログに変更があったかどうかも確認しました。Zen ではこの追加確認ができませんでした。ブラウザの計測は2回行いました。1回目は Zen で小さなウィンドウにページが開き、ヒント表示がページの一部に重なったため、2回目の結果だけを使っています。"
+    },
+    "cmp:arc:trial.gn[Zen]": {
+      "h": "0ecaab76f49a",
+      "t": "Chrome、Brave、Zen を比較して計測しました。このテストに Arc は含まれていないため、評価から Arc との比較はわかりません。"
+    },
+    "cmp:arc:trial.gn[Brave]": {
+      "h": "0ecaab76f49a",
+      "t": "Chrome、Brave、Zen を比較して計測しました。このテストに Arc は含まれていないため、評価から Arc との比較はわかりません。"
+    },
+    "cmp:arc:qa[0][0]": {
+      "h": "131ffde6f024",
+      "t": "Arc を削除する前に何をすればいいですか？"
+    },
+    "cmp:arc:qa[0][1]": {
+      "h": "de833232ed99",
+      "t": "**乗り換えが終わるまで Arc はインストールしたままにしてください。**開発元はすべてのアカウントを閉鎖し、個人データを30日以内に削除すると案内しています。ただし、Arc がデバイスに保存したデータはそのまま残ります。新しいブラウザにインポートしましょう。Arc でプロフィールを分けていた場合は、Zen で「すべてのプロフィール」を選びます。その後、Arc を一度開いてください。サインアウト画面からでもタブをリンク一覧としてエクスポートできるので、それも保存しておきましょう。\n\n**Arc アカウントだけに保存していたデータは、すでにアクセスできなくなっている可能性があります。**Easels に作業を保存していた場合は、共有したコピーや別の場所に保存したものを探してください。リンク一覧に含まれていないことがあります。"
+    },
+    "cmp:arc:qa[0][2]": {
+      "h": "cd8666522215",
+      "t": "The Browser Company のお知らせ"
+    },
+    "cmp:arc:qa[1][0]": {
+      "h": "5b66b0614b01",
+      "t": "スペースは本当に引き継げますか？"
+    },
+    "cmp:arc:qa[1][1]": {
+      "h": "255d46eb11eb",
+      "t": "Zen によると、インストール済みの Arc から、ピン留めしたタブ、フォルダ、名前を変更したタブと一緒にインポートできます。Arc がすでに終了していたため、こちらでは試せませんでした。**ピン留めしていないタブは引き継がれません**。リンク一覧から拾いましょう。5階層を超えるフォルダは平坦化され、お気に入りは Essentials に変わります。Essentials は Zen の画面上部に固定されるサイト一覧です。\n\nBrave の Mac 用インポート機能では Arc のスペースを取り込めないため、Arc のリンク一覧を使い、プロジェクトごとにタブグループを作り直してください。少し時間を取っておきましょう。古いタブを整理するいい機会です。"
+    },
+    "cmp:arc:qa[1][2]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen のリリースノート"
+    },
+    "cmp:arc:qa[2][0]": {
+      "h": "9d134953a0cd",
+      "t": "Dia はどうですか？"
+    },
+    "cmp:arc:qa[2][1]": {
+      "h": "81bb859806e5",
+      "t": "Dia は Arc の開発元が、Arc の後継として開発したブラウザです。The Browser Company によると、Mac と Windows でパスワード、履歴、スペース、フォルダ、ピン留めしたタブ、拡張機能をインポートできます。スペースはプロフィールに変わります。AI 機能を使わなければ無料で、有料プランは月額 $10 からです。オープンソースではないため、ここでは評価していません。"
+    },
+    "cmp:arc:qa[2][2]": {
+      "h": "b47bdeea7e86",
+      "t": "Dia のプラン"
+    },
+    "cmp:arc:qa[3][0]": {
+      "h": "1c03096eef57",
+      "t": "Arc はまだ使えますか？"
+    },
+    "cmp:arc:qa[3][1]": {
+      "h": "fd2096aa42df",
+      "t": "いいえ。2026年12月22日に Mac と Windows で動作を停止し、アカウントも閉鎖されました。Arc Search は iPhone で基本的なブラウザとして引き続き動作します。Android 版は Play ストアから削除されています。まだインストールされている場合は、設定から開いているタブをエクスポートしてください。"
+    },
+    "cmp:arc:qa[3][2]": {
+      "h": "cd8666522215",
+      "t": "The Browser Company のお知らせ"
+    },
+    "cmp:arc:qa[4][0]": {
+      "h": "6614f57f3412",
+      "t": "タブをまだ取り出せますか？"
+    },
+    "cmp:arc:qa[4][1]": {
+      "h": "c461bf271979",
+      "t": "はい。Arc がまだインストールされていれば可能です。Zen または Dia にインポートしてから Arc を開き、リンク一覧もエクスポートしてください。"
+    },
+    "cmp:arc:qa[4][2]": {
+      "h": "cd8666522215",
+      "t": "The Browser Company のお知らせ"
+    },
+    "cmp:arc:qa[5][0]": {
+      "h": "61fe29e6ee31",
+      "t": "Zen は Arc と同じ開発元ですか？"
+    },
+    "cmp:arc:qa[5][1]": {
+      "h": "e6cbb7bb3c18",
+      "t": "いいえ。Firefox をベースにした独立したオープンソースプロジェクトです。Dia は Arc の開発元が作っています。"
+    },
+    "cmp:arc:qa[5][2]": {
+      "h": "9390977bb7e4",
+      "t": "Zen のソースコード"
+    },
+    "cmp:arc:qa[6][0]": {
+      "h": "151762d330e0",
+      "t": "Zen も終了しますか？"
+    },
+    "cmp:arc:qa[6][1]": {
+      "h": "e1d390ea000e",
+      "t": "終了しないとは誰にも言い切れません。ただし、ソースコードが公開されているため、他の人が開発を引き継ぐこともできます。Arc ではそれができませんでした。"
+    },
+    "cmp:arc:qa[6][2]": {
+      "h": "9390977bb7e4",
+      "t": "Zen のソースコード"
+    },
+    "cmp:arc:qa[7][0]": {
+      "h": "c10f34e7c353",
+      "t": "Boosts の代わりになるものは？"
+    },
+    "cmp:arc:qa[7][1]": {
+      "h": "31f53ec8f1e1",
+      "t": "Zen のリリースノートでは、サイトの見た目を変更する独自機能 Boosts が紹介されています。Zen が Arc からインポートできる項目に Boosts は含まれていないため、設定し直すことになりそうです。"
+    },
+    "cmp:arc:qa[7][2]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen のリリースノート"
+    },
+    "gr:alternatives/arc:Arc:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "Arc は2026年12月22日に終了しました。ブックマークや設定の移行を試すためのインストール済みコピーはありませんでした。"
+    },
+    "gr:alternatives/arc:Arc:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/arc:Arc:Development.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc は2026年12月22日に Mac と Windows で動作を停止しました。"
+    },
+    "gr:alternatives/arc:Arc:Development.st": {
+      "h": "4bc7f76d36ad",
+      "t": "現在は利用できません"
+    },
+    "gr:alternatives/arc:Arc:Features.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc は 2026年12月22日に Mac と Windows で動作しなくなりました。"
+    },
+    "gr:alternatives/arc:Arc:Features.st": {
+      "h": "4bc7f76d36ad",
+      "t": "利用できなくなりました"
+    },
+    "gr:alternatives/arc:Arc:Overall.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc は 2026年12月22日に Mac と Windows で動作しなくなりました。"
+    },
+    "gr:alternatives/arc:Arc:Overall.st": {
+      "h": "4bc7f76d36ad",
+      "t": "利用できなくなりました"
+    },
+    "gr:alternatives/arc:Arc:Performance.s": {
+      "h": "ba844dc90fd0",
+      "t": "Arc は 2026年12月22日に Mac と Windows で動作しなくなったため、時間を計測できませんでした。"
+    },
+    "gr:alternatives/arc:Arc:Performance.st": {
+      "h": "4bc7f76d36ad",
+      "t": "利用できなくなりました"
+    },
+    "gr:alternatives/arc:Brave:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "Arc は 2026年12月22日にサービスを終了しました。ブックマークや設定の移行を試せるインストール済みのコピーはありませんでした。"
+    },
+    "gr:alternatives/arc:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/arc:Zen:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "Arc は 2026年12月22日にサービスを終了しました。ブックマークや設定の移行を試せるインストール済みのコピーはありませんでした。"
+    },
+    "gr:alternatives/arc:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}
