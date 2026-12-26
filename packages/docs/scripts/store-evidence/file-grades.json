@@ -61,16 +61,16 @@
     "label": "Published designs that came back complete",
     "total": 20,
     "passed": {
-      "drawDB": 2
-    },
-    "counts": {
-      "ChartDB": "1 of 20 diagrams came back complete. Seven didn’t open, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
+      "drawDB": 2,
+      "ChartDB": 3
     },
     "totals": {
-      "drawDB": 16
+      "drawDB": 16,
+      "ChartDB": 10
     },
     "notes": {
-      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
+      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people.",
+      "ChartDB": "3 of 10 published DBML designs opened in ChartDB 1.21.0 on Linux, opening only (December 26, 2026): every table in each file appeared in the diagram. The other seven did not open completely: one file held no tables, one file lost a table (55 of its 56 tables imported), two were refused for an invalid relationship, and three were refused by the DBML validator. We chose the 10 designs from public projects before we tested. This test opens a file; it does not save an edited copy back into dbdiagram.io."
     }
   },
   "audition": {
@@ -303,20 +303,22 @@
     }
   },
   "google-sheets": {
-    "label": "Excel workbooks, opening only",
-    "openingOnly": true,
-    "totals": { "GridCraft": 10 },
+    "label": "Excel files opened (opening only)",
     "total": 1,
+    "openingOnly": true,
     "passed": {
-      "GridCraft": 8,
-      "Univer Sheets": 0
+      "Univer Sheets": 0,
+      "GridCraft": 8
+    },
+    "totals": {
+      "GridCraft": 10
+    },
+    "note": "Graded on 10 published Excel workbooks by other people, chosen before the test. Opening only: the app had to open each file with its contents right. We did not test saving a copy back into Google Sheets, because that needs a Google account.",
+    "notes": {
+      "GridCraft": "8 of 10 files, opening only. GridCraft 0.20.0 on Linux, tested through its command-line tool (the same engine and file reader as the web edition Get installs), without signing in anywhere. Each file had to open with its sheet names and cell contents right; 8 did. Personal Scorecard differed in hundreds of cells, and Interactive Dashboard brought 7 formula cells back as #REF!. We compared displayed cell values, allowing for currency, percent, date and accounting formats, and recalculated formulas with the tool’s own check. Formulas that work from today’s date or random numbers were left out, because they change on every open. Looking at the page, charts, pictures and colors was not part of this test, and no copy had to go back into Google Sheets."
     },
     "instead": {
       "Univer Sheets": "The free edition can’t open or save Excel files, including ones you download from Google Sheets. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
-    },
-    "note": "Graded on opening only. We checked sheet names, cell contents and formula results in 10 published Excel workbooks with GridCraft 0.20.0’s command-line tool on Linux. We left out formulas whose results change with the date or at random.",
-    "notes": {
-      "GridCraft": "The Personal Scorecard had 468 cells with different values. Seven formulas in the Interactive Dashboard returned #REF! errors."
     }
   },
   "illustrator": {
@@ -355,12 +357,18 @@
   "word": {
     "label": "Documents that came back right in Word after one small edit",
     "total": 12,
-    "passed": {},
+    "passed": {
+      "WordCraft": 9,
+      "ONLYOFFICE Document Editor": 9
+    },
     "counts": {
-      "WordCraft": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in WordCraft’s web edition. In one that didn’t, a table lost its black shading, so white headings came back black on white. In WordCraft itself, 5 of the 12 originals looked the way they do in Word. The count covers the return to Word only. A grade also needs a visual check in the editor.",
       "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We haven’t checked how the originals look in Writer itself.",
-      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself.",
       "GenOffice Docs": "11 of 12 GOV.UK documents came back right in Word after a script made one small edit with GenOffice’s command-line tool. In the twelfth, our edit inside a text box was never made. In GenOffice itself, 7 of the 12 originals looked the way they do in Word."
+    },
+    "note": "Graded on 12 published GOV.UK Word documents, roundtrip only: after one small edit in the app, did the document come back right in Word?",
+    "notes": {
+      "WordCraft": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in WordCraft’s web edition. In one that didn’t, a table lost its black shading, so white headings came back black on white. In WordCraft itself, 5 of the 12 originals looked the way they do in Word. The grade covers the return to Word only, not how the originals look in WordCraft.",
+      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself, so the grade covers the return to Word only."
     }
   },
   "indesign": {

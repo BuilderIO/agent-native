@@ -512,11 +512,6 @@ export const gradeReasons: Partial<
       },
     },
     ChartDB: {
-      Compatibility: {
-        sentence:
-          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for ChartDB.",
