@@ -30,10 +30,10 @@ export const codeServer: AppGuide = {
     ],
   },
   window: {
-    src: "/store-preview/mods/code-server-vertical-tabs-detail.webp",
-    width: 2880,
-    height: 1800,
-    alt: "VS Code (OSS) with the Vertical Tabs mod listing six open files in two groups beside the code",
+    src: "/store-preview/guides/code-server-review/oss-notebook.webp",
+    width: 2000,
+    height: 1250,
+    alt: "VS Code (OSS) with a notebook open in the editor",
   },
   slides: [clipSlide(codeServerEdit), clipSlide(codeServerFold)],
   originalLead: "/store-preview/guides/vs-code/d-vs-main.webp",
@@ -164,17 +164,6 @@ export const codeServer: AppGuide = {
           ],
         },
         {
-          images: [
-            {
-              label: "VS Code (OSS)",
-              src: "/store-preview/guides/code-server-review/oss-login.webp",
-              alt: "Welcome to code-server login screen asking for the password from the config file with a Submit button",
-              width: 1500,
-              height: 700,
-            },
-          ],
-        },
-        {
           text: [
             "It isn’t made for sharing with a team. There’s one password and no separate accounts, so each person needs their own copy.",
           ],
@@ -278,6 +267,17 @@ export const codeServer: AppGuide = {
         {
           text: [
             "If you split the window, the list is grouped by side, so you can tell which file is where. You can search it too.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "VS Code (OSS) with the Vertical Tabs mod",
+              src: "/store-preview/mods/code-server-vertical-tabs-detail.webp",
+              alt: "VS Code (OSS) with the Vertical Tabs mod listing six open files in two groups beside the code",
+              width: 2880,
+              height: 1800,
+            },
           ],
         },
       ],
