@@ -406,6 +406,16 @@
       "SolidCraft": "SolidCraft 0.73.0 doesn’t support opening SOLIDWORKS parts: its file guide lists no .sldprt reader, and it refused all 10 published parts we tried on Linux. The free Dutchman workshop plugin, marked Unverified on Dec 24, 2026, partly converted the one part we tried on a Mac earlier."
     }
   },
+  "midjourney": {
+    "label": "Finished JPEG pictures, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {},
+    "counts": {
+      "ComfyUI": "10 of 10 published JPEGs from Poly Haven opened on Ubuntu 24.04. ComfyUI 0.50.0 opened and saved all 10 at their original dimensions, with color values changing by at most 3 levels out of 255. We used stock pictures instead of Midjourney downloads, so this check earns no grade.",
+      "InvokeAI": "10 of 10 published JPEGs from Poly Haven opened on Ubuntu 24.04. InvokeAI 7.0.1 returned all 10 from its gallery with identical pixels. We used stock pictures instead of Midjourney downloads, so this check earns no grade."
+    }
+  },
   "dropbox": {
     "openingOnly": true,
     "label": "Files that arrived unchanged, opening only",
