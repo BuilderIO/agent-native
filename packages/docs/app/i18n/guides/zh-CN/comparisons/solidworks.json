@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "f0ad4207dc35",
-      "t": "**如果您需要编辑现有装配体中的草图或配合，请继续使用 SOLIDWORKS。**新建零件时，SolidCraft 可让您在浏览器中建模，FreeCAD 还能为 CNC 铣床规划切削路径。"
+      "h": "a467593a1dcc",
+      "t": "SolidCraft 和 FreeCAD 都能免费设计零件。要修改 SOLIDWORKS 装配体、打印原型或加工最终零件，**哪款更适合你的车间**？"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

@@ -9,8 +9,8 @@
       "t": "Stand: Dezember 2026"
     },
     "rev:solidcraft:choice": {
-      "h": "7a73f460387d",
-      "t": "Eine kostenlose SOLIDWORKS-Alternative mit Open-Source-Code für neue Teile"
+      "h": "b2fb7a9facca",
+      "t": "Eine kostenlose Open-Source-Alternative zu SOLIDWORKS"
     },
     "rev:solidcraft:reason": {
       "h": "981258cba3fb",
@@ -53,8 +53,8 @@
       "t": "SolidCraft ist eine kostenlose Open-Source-App für 3D-Design, mit der Sie Teile zum Drucken erstellen können. Wählen Sie SOLIDWORKS, wenn Sie native Baugruppen bearbeiten oder die Zerspanung planen müssen."
     },
     "rev:solidcraft:v.intro": {
-      "h": "4b8f0713d670",
-      "t": "**SolidCraft ist eine kostenlose 3D-Design-App für alle, die ein Teil skizzieren, seine Maße anpassen und es drucken möchten.** Behalten Sie SOLIDWORKS, wenn Sie die Originalskizzen eines Zulieferers oder die Bewegungen der Teile zueinander ändern müssen."
+      "h": "4eba2327acb1",
+      "t": "Mit SolidCraft können Sie ein Bauteil skizzieren, seine Maße anpassen und es für den Druck vorbereiten. Aber **was lässt sich noch ändern**, wenn der Entwurf aus SOLIDWORKS stammt?"
     },
     "rev:solidcraft:v.good[0]": {
       "h": "72ccd5682e22",

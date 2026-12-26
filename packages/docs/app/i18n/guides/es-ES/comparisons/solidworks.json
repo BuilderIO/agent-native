@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "f0ad4207dc35",
-      "t": "**Quédate con SOLIDWORKS si necesitas editar los croquis o las relaciones de posición de un ensamblaje existente.** Para piezas nuevas, SolidCraft te permite modelar en el navegador y FreeCAD también puede planificar los cortes para una fresadora CNC."
+      "h": "a467593a1dcc",
+      "t": "SolidCraft y FreeCAD permiten diseñar piezas gratis. ¿**Cuál encaja mejor en tu taller** si necesitas modificar un ensamblaje de SOLIDWORKS, imprimir un prototipo o mecanizar la pieza final?"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

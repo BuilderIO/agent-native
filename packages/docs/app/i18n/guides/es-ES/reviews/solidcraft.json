@@ -9,8 +9,8 @@
       "t": "Revisado en diciembre de 2026"
     },
     "rev:solidcraft:choice": {
-      "h": "7a73f460387d",
-      "t": "Una alternativa gratuita y de código abierto a SOLIDWORKS para piezas nuevas"
+      "h": "b2fb7a9facca",
+      "t": "Una alternativa gratuita y de código abierto a SOLIDWORKS"
     },
     "rev:solidcraft:reason": {
       "h": "981258cba3fb",
@@ -53,8 +53,8 @@
       "t": "SolidCraft es una app de diseño 3D gratuita y de código abierto para crear piezas que imprimir. Elige SOLIDWORKS si necesitas editar ensamblajes nativos o planificar mecanizados."
     },
     "rev:solidcraft:v.intro": {
-      "h": "4b8f0713d670",
-      "t": "**SolidCraft es una app de diseño 3D gratuita para dibujar una pieza, ajustar sus dimensiones e imprimirla.** Quédate con SOLIDWORKS si necesitas cambiar los bocetos originales de un proveedor o la forma en que se mueven las piezas entre sí."
+      "h": "4eba2327acb1",
+      "t": "SolidCraft te permite dibujar una pieza, ajustar sus dimensiones y prepararla para imprimir. Pero ¿**qué puedes modificar** si el diseño viene de SOLIDWORKS?"
     },
     "rev:solidcraft:v.good[0]": {
       "h": "72ccd5682e22",

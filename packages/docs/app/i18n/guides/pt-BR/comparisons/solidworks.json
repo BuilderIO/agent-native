@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "f0ad4207dc35",
-      "t": "**Mantenha o SOLIDWORKS se precisar editar os esboços ou as relações de posição em uma montagem existente.** Para peças novas, o SolidCraft permite modelar no navegador, e o FreeCAD também pode planejar os cortes para uma fresadora CNC."
+      "h": "a467593a1dcc",
+      "t": "O SolidCraft e o FreeCAD permitem projetar peças de graça. **Qual combina mais com a sua oficina** na hora de alterar uma montagem do SOLIDWORKS, imprimir um protótipo ou usinar a peça final?"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
