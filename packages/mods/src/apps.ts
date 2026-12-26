@@ -559,6 +559,43 @@ const cargoTopEntries = new Set([
   "My FigCraft.app",
 ]);
 
+const cargoProfileSubdirs = new Set([
+  ".fingerprint",
+  "build",
+  "deps",
+  "examples",
+  "incremental",
+  "native",
+]);
+
+const cargoArtifactSuffixRe =
+  /\.(?:d|rlib|rmeta|dylib|so|a|dll|exe|pdb|lib|bin)$/i;
+const cargoInternalFileRe =
+  /(?:\.(?:d|rlib|rmeta|dylib|so|a|o|dll|exe|pdb|lib|bin|json|timestamp|lock)$|^(?:dep-|invoked\.timestamp$|work-product|query-cache|dep-graph|s-))/i;
+const cargoBuildHashDirRe = /^[a-z0-9_.-]+-[0-9a-f]{16}$/i;
+const nodeModulesMetaFiles = new Set([
+  ".package-lock.json",
+  ".modules.yaml",
+  ".yarn-integrity",
+]);
+const nodeModulesInternalDirs = new Set([
+  ".bin",
+  ".pnpm",
+  ".vite",
+  ".cache",
+  ".ignored",
+]);
+const npmScopeRe = /^@[a-z0-9._-]+$/i;
+const npmPkgNameRe = /^[a-z0-9][a-z0-9._-]*$/i;
+const compiledOutputFileRe =
+  /\.(?:js|mjs|cjs|map|css|html|json|wasm|svg|png|jpg|jpeg|gif|ico|ttf|woff|woff2|node|tsbuildinfo)$/i;
+const electronBuildEntryRe =
+  /^(?:My Code\.app|Code - OSS\.app|Electron\.app|version|LICENSE|LICENSES\.chromium\.html|chrome-sandbox|chrome_crashpad_handler|electron|locales|resources|swiftshader|vk_swiftshader_icd\.json|.*\.(?:pak|bin|dat|so|dylib|dll|exe|json))$/i;
+const zigOutTopDirs = new Set(["bin", "lib", "share", "include"]);
+const zigCacheTopDirs = new Set(["h", "o", "z", "tmp", "b"]);
+const zigCacheFileRe =
+  /^(?:[0-9a-f]{16,}(?:\.[a-z0-9]+)?|builtin\.zig|deps\.zig|.*\.(?:o|a|d|bin|pdb|exe|so|dylib))$/i;
+
 // Narrow allowlist of known PR_SET_DUMPABLE=0 Linux OS/session daemons (never generic /usr/bin/* like node).
 const linuxSystemDaemonRe =
   /^(?:\/(?:usr\/)?(?:bin|sbin|lib(?:\/systemd)?|libexec)\/(?:ssh-agent|gpg-agent|systemd|dbus-daemon|dbus-broker|sd-pam|at-spi-bus-launcher|gnome-keyring-daemon|pipewire|wireplumber|pulseaudio)(?:\s|$)|\(sd-pam\)(?:\s|$))/;
@@ -956,41 +993,42 @@ function collectRunningUsage(): RunningUsage | undefined {
     });
     if (lsof.error || lsof.status !== 0 || !lsof.stdout.endsWith("\n"))
       return undefined;
-    const lsofPids = new Set<number>();
+    const lsofCwdPids = new Set<number>();
+    const lsofTxtPids = new Set<number>();
     let currentPid = -1;
-    let currentPidPaths = 0;
-    let seenSelfLsof = false;
+    let currentFd = "";
     for (const line of lsof.stdout.split("\n")) {
       if (!line) continue;
       const tag = line[0];
       const value = line.slice(1);
       if (tag === "p") {
-        if (currentPid > 0 && currentPidPaths === 0) return undefined;
         if (!/^\d+$/.test(value)) return undefined;
         currentPid = Number(value);
         if (!Number.isSafeInteger(currentPid) || currentPid <= 0)
           return undefined;
-        lsofPids.add(currentPid);
-        currentPidPaths = 0;
+        currentFd = "";
       } else if (tag === "f") {
-        if (currentPid <= 0) return undefined;
-      } else if (tag === "n") {
         if (currentPid <= 0 || !value) return undefined;
-        currentPidPaths += 1;
-        if (currentPid === process.pid) {
-          seenSelfLsof = true;
-        } else {
+        currentFd = value;
+      } else if (tag === "n") {
+        if (currentPid <= 0 || !currentFd || !value) return undefined;
+        if (currentFd === "cwd") {
+          lsofCwdPids.add(currentPid);
+        } else if (currentFd === "txt") {
+          lsofTxtPids.add(currentPid);
+        }
+        if (currentPid !== process.pid) {
           cwds.push(value);
         }
       } else {
         return undefined;
       }
     }
-    if (currentPid > 0 && currentPidPaths === 0) return undefined;
-    if (!seenSelfLsof) return undefined;
-    // Reconcile same-user ps PIDs against lsof: fail closed if any surviving process is uncovered.
+    if (!lsofCwdPids.has(process.pid) || !lsofTxtPids.has(process.pid))
+      return undefined;
+    // Reconcile same-user ps PIDs against lsof per required resource (both cwd and txt).
     for (const pid of sameUserLivePids) {
-      if (lsofPids.has(pid)) continue;
+      if (lsofCwdPids.has(pid) && lsofTxtPids.has(pid)) continue;
       try {
         process.kill(pid, 0);
         return undefined;
@@ -1003,16 +1041,12 @@ function collectRunningUsage(): RunningUsage | undefined {
       // Verify /proc readlink works on our own process before trusting the scan.
       readlinkSync("/proc/self/cwd");
       readlinkSync("/proc/self/exe");
-      const seenProcPids = new Set<number>();
-      let seenSelfProc = false;
+      const procCwdPids = new Set<number>([process.pid]);
+      const procExePids = new Set<number>([process.pid]);
       for (const entry of readdirSync("/proc")) {
         if (!/^\d+$/.test(entry)) continue;
         const pid = Number(entry);
-        seenProcPids.add(pid);
-        if (pid === process.pid) {
-          seenSelfProc = true;
-          continue;
-        }
+        if (pid === process.pid) continue;
         let sameUser = true;
         try {
           const stat = lstatSync("/proc/" + entry);
@@ -1022,9 +1056,11 @@ function collectRunningUsage(): RunningUsage | undefined {
           if (code === "ENOENT" || code === "ESRCH") continue;
           return undefined;
         }
-        for (const link of ["cwd", "exe"]) {
+        for (const link of ["cwd", "exe"] as const) {
+          const covered = link === "cwd" ? procCwdPids : procExePids;
           try {
             cwds.push(readlinkSync("/proc/" + entry + "/" + link));
+            covered.add(pid);
           } catch (error) {
             const code = (error as NodeJS.ErrnoException).code;
             if (code === "ENOENT" || code === "ESRCH") continue;
@@ -1033,15 +1069,18 @@ function collectRunningUsage(): RunningUsage | undefined {
             if (code === "EACCES") {
               if (!sameUser) continue;
               const cmd = pidToCmd.get(pid);
-              if (cmd && linuxSystemDaemonRe.test(cmd)) continue;
+              if (cmd && linuxSystemDaemonRe.test(cmd)) {
+                covered.add(pid);
+                continue;
+              }
             }
             return undefined;
           }
         }
       }
-      if (!seenSelfProc) return undefined;
+      // Reconcile same-user ps PIDs against /proc per required resource (both cwd and exe).
       for (const pid of sameUserLivePids) {
-        if (seenProcPids.has(pid)) continue;
+        if (procCwdPids.has(pid) && procExePids.has(pid)) continue;
         try {
           process.kill(pid, 0);
           return undefined;
@@ -1125,6 +1164,10 @@ function verifyAdminOwnerMarker(
   );
 }
 
+function isForbiddenArtifactName(name: string) {
+  return name === ".git" || name === ".env" || name.startsWith(".env.");
+}
+
 // Recursively scan a directory without following symlinks to ensure no nested .git repo or .env file exists at any depth.
 function containsForbiddenArtifactEntry(dir: string): boolean {
   const stack = [dir];
@@ -1139,8 +1182,7 @@ function containsForbiddenArtifactEntry(dir: string): boolean {
       return true;
     }
     for (const name of entries) {
-      if (name === ".git" || name === ".env" || name.startsWith(".env."))
-        return true;
+      if (isForbiddenArtifactName(name)) return true;
       const full = join(current, name);
       try {
         const stat = lstatSync(full);
@@ -1155,65 +1197,312 @@ function containsForbiddenArtifactEntry(dir: string): boolean {
   return false;
 }
 
-// Require positive evidence that an artifact root was created by Cargo / npm / VS Code / Zig,
-// and reject unexpected stray files such as target/notes.txt.
-function isVerifiedLauncherArtifactPath(worktreeDir: string, rel: string) {
-  const normalized = rel.endsWith("/") ? rel.slice(0, -1) : rel;
-  const parts = normalized.split("/");
-  const root = parts[0];
-  const second = parts[1];
-  if (
-    !root ||
-    parts.some((p) => p === ".git" || p === ".env" || p.startsWith(".env."))
-  )
+function walkStrictFiles(
+  dir: string,
+  allowFile: (name: string, stat: ReturnType<typeof lstatSync>) => boolean,
+) {
+  const stack = [dir];
+  while (stack.length) {
+    const current = stack.pop();
+    if (!current) continue;
+    let entries: string[];
+    try {
+      entries = readdirSync(current);
+    } catch {
+      // coercion-ok: fail closed if directory cannot be read during artifact validation
+      return false;
+    }
+    for (const name of entries) {
+      if (isForbiddenArtifactName(name)) return false;
+      const full = join(current, name);
+      try {
+        const stat = lstatSync(full);
+        if (stat.isSymbolicLink()) return false;
+        if (stat.isDirectory()) {
+          stack.push(full);
+        } else if (stat.isFile()) {
+          if (!allowFile(name, stat)) return false;
+        } else {
+          return false;
+        }
+      } catch {
+        // coercion-ok: fail closed if artifact entry cannot be statted
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+function isVerifiedFigCraftBundle(bundleDir: string) {
+  const plist = ownedRegularFile(bundleDir, "Contents", "Info.plist");
+  if (!plist) return false;
+  try {
+    if (
+      !readFileSync(plist, "utf8").includes(
+        "<string>com.agentnative.myfigcraft</string>",
+      )
+    )
+      return false;
+    const top = readdirSync(bundleDir);
+    if (top.some((e) => e !== "Contents")) return false;
+    const contentsEntries = readdirSync(join(bundleDir, "Contents"));
+    if (contentsEntries.some((e) => e !== "Info.plist" && e !== "MacOS"))
+      return false;
+    const macosDir = ownedSubdir(bundleDir, "Contents", "MacOS");
+    if (!macosDir) return false;
+    for (const e of readdirSync(macosDir)) {
+      if (e !== "My FigCraft") return false;
+      const stat = lstatSync(join(macosDir, e));
+      if (stat.isSymbolicLink() || !stat.isFile()) return false;
+    }
+    return true;
+  } catch {
+    // coercion-ok: fail closed when FigCraft app bundle structure cannot be verified
     return false;
+  }
+}
+
+function isVerifiedCargoSubdir(subdirName: string, subdirPath: string) {
+  if (subdirName === "build") {
+    try {
+      for (const entry of readdirSync(subdirPath)) {
+        if (isForbiddenArtifactName(entry) || !cargoBuildHashDirRe.test(entry))
+          return false;
+        const full = join(subdirPath, entry);
+        const stat = lstatSync(full);
+        if (stat.isSymbolicLink() || !stat.isDirectory()) return false;
+        if (containsForbiddenArtifactEntry(full)) return false;
+      }
+      return true;
+    } catch {
+      // coercion-ok: fail closed when Cargo build subdir cannot be verified
+      return false;
+    }
+  }
+  return walkStrictFiles(
+    subdirPath,
+    (name, stat) =>
+      cargoInternalFileRe.test(name) ||
+      (!name.includes(".") && (stat.mode & 0o111) !== 0),
+  );
+}
+
+function isVerifiedCargoProfileDir(profileDir: string) {
+  try {
+    for (const entry of readdirSync(profileDir)) {
+      if (isForbiddenArtifactName(entry)) return false;
+      const full = join(profileDir, entry);
+      const stat = lstatSync(full);
+      if (stat.isSymbolicLink()) return false;
+      if (stat.isDirectory()) {
+        if (!cargoProfileSubdirs.has(entry)) return false;
+        if (!isVerifiedCargoSubdir(entry, full)) return false;
+      } else if (stat.isFile()) {
+        const isBinary = !entry.includes(".") && (stat.mode & 0o111) !== 0;
+        if (
+          entry !== ".cargo-lock" &&
+          !cargoArtifactSuffixRe.test(entry) &&
+          !isBinary
+        )
+          return false;
+      } else {
+        return false;
+      }
+    }
+    return true;
+  } catch {
+    // coercion-ok: fail closed when Cargo profile directory cannot be verified
+    return false;
+  }
+}
+
+function isVerifiedNodeModulesPackage(
+  nodeModulesDir: string,
+  entryPath: string,
+) {
+  try {
+    const stat = lstatSync(entryPath);
+    if (stat.isSymbolicLink()) {
+      const target = realpathSync(entryPath);
+      if (!target.startsWith(nodeModulesDir + sep)) return false;
+      return !!ownedRegularFile(target, "package.json");
+    }
+    if (!stat.isDirectory()) return false;
+    return !!ownedRegularFile(entryPath, "package.json");
+  } catch {
+    // coercion-ok: fail closed when node_modules package entry cannot be verified
+    return false;
+  }
+}
+
+function isVerifiedNodeModulesDir(worktreeDir: string) {
+  const nmDir = ownedSubdir(worktreeDir, "node_modules");
+  if (!nmDir) return false;
+  const markers = [
+    ".package-lock.json",
+    ".modules.yaml",
+    ".yarn-integrity",
+    ".pnpm",
+  ];
+  if (!markers.some((m) => probePath(join(nmDir, m)) === "present"))
+    return false;
+  try {
+    for (const entry of readdirSync(nmDir)) {
+      if (isForbiddenArtifactName(entry)) return false;
+      const full = join(nmDir, entry);
+      const stat = lstatSync(full);
+      if (nodeModulesMetaFiles.has(entry)) {
+        if (stat.isSymbolicLink() || !stat.isFile()) return false;
+        continue;
+      }
+      if (nodeModulesInternalDirs.has(entry)) {
+        if (stat.isSymbolicLink() || !stat.isDirectory()) return false;
+        continue;
+      }
+      if (npmScopeRe.test(entry)) {
+        if (stat.isSymbolicLink() || !stat.isDirectory()) return false;
+        for (const scoped of readdirSync(full)) {
+          if (
+            isForbiddenArtifactName(scoped) ||
+            !npmPkgNameRe.test(scoped) ||
+            !isVerifiedNodeModulesPackage(nmDir, join(full, scoped))
+          )
+            return false;
+        }
+        continue;
+      }
+      if (!npmPkgNameRe.test(entry)) return false;
+      if (!isVerifiedNodeModulesPackage(nmDir, full)) return false;
+    }
+    return true;
+  } catch {
+    // coercion-ok: fail closed when node_modules structure cannot be verified
+    return false;
+  }
+}
+
+// Require positive evidence of generator output and a conservative recursive structure
+// for every recognized launcher artifact root, preserving the worktree on any unknown file.
+function isVerifiedArtifactRoot(worktreeDir: string, root: string) {
+  const rootDir = ownedSubdir(worktreeDir, root);
+  if (!rootDir) return false;
+  if (containsForbiddenArtifactEntry(rootDir)) return false;
   if (root === "target") {
     const tag = ownedRegularFile(worktreeDir, "target", "CACHEDIR.TAG");
     if (!tag) return false;
     try {
       if (!readFileSync(tag, "utf8").startsWith(cargoCacheTagSignature))
         return false;
-    } catch {
-      // coercion-ok: fail closed when Cargo CACHEDIR.TAG cannot be read
-      return false;
-    }
-    if (second && !cargoTopEntries.has(second)) return false;
-    // Also reject any stray top-level entry directly inside target/ even when git summarizes target/.
-    try {
-      for (const entry of readdirSync(join(worktreeDir, "target"))) {
+      for (const entry of readdirSync(rootDir)) {
         if (!cargoTopEntries.has(entry)) return false;
+        const full = join(rootDir, entry);
+        const stat = lstatSync(full);
+        if (stat.isSymbolicLink()) return false;
+        if (entry === "release" || entry === "debug") {
+          if (!stat.isDirectory() || !isVerifiedCargoProfileDir(full))
+            return false;
+        } else if (entry === "My FigCraft.app") {
+          if (!stat.isDirectory() || !isVerifiedFigCraftBundle(full))
+            return false;
+        } else if (!stat.isFile()) {
+          return false;
+        }
       }
+      return true;
     } catch {
-      // coercion-ok: fail closed when target/ cannot be enumerated
+      // coercion-ok: fail closed when Cargo target directory cannot be verified
       return false;
     }
-    return true;
   }
   if (root === "node_modules") {
-    const markers = [
-      ".package-lock.json",
-      ".modules.yaml",
-      ".yarn-integrity",
-      ".pnpm",
-    ];
-    return markers.some(
-      (m) => probePath(join(worktreeDir, "node_modules", m)) === "present",
-    );
+    return isVerifiedNodeModulesDir(worktreeDir);
   }
   if (root === ".build") {
-    if (second && second !== "electron") return false;
-    return !!ownedSubdir(worktreeDir, ".build", "electron");
+    const electronDir = ownedSubdir(worktreeDir, ".build", "electron");
+    if (!electronDir) return false;
+    try {
+      for (const entry of readdirSync(rootDir)) {
+        if (entry !== "electron") return false;
+      }
+      const hasMarker =
+        !!ownedRegularFile(electronDir, "version") ||
+        !!ownedRegularFile(
+          electronDir,
+          "My Code.app",
+          "Contents",
+          "Info.plist",
+        );
+      if (!hasMarker) return false;
+      for (const entry of readdirSync(electronDir)) {
+        if (isForbiddenArtifactName(entry) || !electronBuildEntryRe.test(entry))
+          return false;
+      }
+      return true;
+    } catch {
+      // coercion-ok: fail closed when .build/electron structure cannot be verified
+      return false;
+    }
   }
   if (root === "out" || root === "out-build") {
-    return !!ownedRegularFile(worktreeDir, "out", "main.js");
+    if (!ownedRegularFile(worktreeDir, root, "main.js")) return false;
+    return walkStrictFiles(rootDir, (name) => compiledOutputFileRe.test(name));
   }
   if (root === "zig-out") {
-    return !!ownedSubdir(worktreeDir, "zig-out", "bin");
+    const binDir = ownedSubdir(worktreeDir, "zig-out", "bin");
+    if (!binDir) return false;
+    try {
+      for (const entry of readdirSync(rootDir)) {
+        if (!zigOutTopDirs.has(entry)) return false;
+        const full = join(rootDir, entry);
+        const stat = lstatSync(full);
+        if (stat.isSymbolicLink() || !stat.isDirectory()) return false;
+      }
+      return walkStrictFiles(
+        binDir,
+        (name, stat) =>
+          cargoArtifactSuffixRe.test(name) ||
+          (!name.includes(".") && (stat.mode & 0o111) !== 0),
+      );
+    } catch {
+      // coercion-ok: fail closed when zig-out structure cannot be verified
+      return false;
+    }
   }
   if (root === ".zig-cache") {
-    return !!ownedSubdir(worktreeDir, ".zig-cache", "h");
+    if (!ownedSubdir(worktreeDir, ".zig-cache", "h")) return false;
+    try {
+      for (const entry of readdirSync(rootDir)) {
+        if (!zigCacheTopDirs.has(entry)) return false;
+        const full = join(rootDir, entry);
+        const stat = lstatSync(full);
+        if (stat.isSymbolicLink() || !stat.isDirectory()) return false;
+        if (!walkStrictFiles(full, (name) => zigCacheFileRe.test(name)))
+          return false;
+      }
+      return true;
+    } catch {
+      // coercion-ok: fail closed when .zig-cache structure cannot be verified
+      return false;
+    }
   }
   return false;
+}
+
+function isVerifiedLauncherArtifactPath(
+  worktreeDir: string,
+  rel: string,
+  verifiedRoots: Map<string, boolean>,
+) {
+  const normalized = rel.endsWith("/") ? rel.slice(0, -1) : rel;
+  const parts = normalized.split("/");
+  const root = parts[0];
+  if (!root || parts.some((p) => isForbiddenArtifactName(p))) return false;
+  const cached = verifiedRoots.get(root);
+  if (cached !== undefined) return cached;
+  const ok = isVerifiedArtifactRoot(worktreeDir, root);
+  verifiedRoots.set(root, ok);
+  return ok;
 }
 
 function isCleanOrLauncherArtifacts(worktreeDir: string, common: string) {
@@ -1227,16 +1516,16 @@ function isCleanOrLauncherArtifacts(worktreeDir: string, common: string) {
       }
     }
 
-    // Reject any nested git repository or .env file at any depth inside allowed artifact directories.
+    // Validate every present launcher artifact directory recursively (even when git collapses ignored directories).
+    const verifiedRoots = new Map<string, boolean>();
     for (const root of launcherArtifactRoots) {
       const rootDir = join(worktreeDir, root);
       const rootProbe = probePath(rootDir);
       if (rootProbe === "error") return false;
       if (rootProbe === "present") {
-        const stat = lstatSync(rootDir);
-        if (stat.isSymbolicLink()) return false;
-        if (stat.isDirectory() && containsForbiddenArtifactEntry(rootDir))
-          return false;
+        const ok = isVerifiedArtifactRoot(worktreeDir, root);
+        verifiedRoots.set(root, ok);
+        if (!ok) return false;
       }
     }
 
@@ -1256,7 +1545,8 @@ function isCleanOrLauncherArtifacts(worktreeDir: string, common: string) {
       const xy = entry.slice(0, 2);
       const rel = entry.slice(3);
       if (xy === "??" || xy === "!!") {
-        if (!isVerifiedLauncherArtifactPath(worktreeDir, rel)) return false;
+        if (!isVerifiedLauncherArtifactPath(worktreeDir, rel, verifiedRoots))
+          return false;
       } else if (xy === " M") {
         const branded =
           isExpectedFigCraftBranding(worktreeDir, rel) ||
@@ -1756,77 +2046,77 @@ export function pruneUnusedLaunchCopies(
           removeEmptyDir(slot);
         };
 
-        // Revalidate running processes, live references, receipt file identity, git metadata, and working tree.
-        const recheckUsage = inspectRunning();
-        const freshWorktrees = listWorktrees(repoRoot);
-        const freshKeep = freshWorktrees
-          ? referencedCommits(
-              repoRoot,
-              common,
-              freshWorktrees,
-              new Set([...ownedLaunchPaths, quarantinedDir]),
-              options.keepCommit,
-            )
-          : undefined;
-        const quarantinedGitDir = resolveWorktreeGitDir(quarantinedDir, common);
-        const headFile = quarantinedGitDir
-          ? ownedRegularFile(quarantinedGitDir, "HEAD")
-          : undefined;
-        let headMatches = false;
-        if (headFile) {
-          try {
-            headMatches = readFileSync(headFile, "utf8").trim() === commit;
-          } catch {
-            // coercion-ok: fail closed when quarantined HEAD cannot be read
-            headMatches = false;
-          }
-        }
-        const stillValid =
-          !!recheckUsage &&
-          !!freshKeep &&
-          !freshKeep.has(commit) &&
-          !pathMatchesProcess(info.launchDir, recheckUsage) &&
-          !pathMatchesProcess(quarantinedDir, recheckUsage) &&
-          verifyNoFollowDirectoryHandle(slot, commit, quarantinedDir) &&
-          verifyReceiptUnchanged(ownersRoot, info, commit) &&
-          quarantinedGitDir === info.gitDir &&
-          probePath(join(info.gitDir, "locked")) === "missing" &&
-          headMatches &&
-          verifyAdminOwnerMarker(
-            info.gitDir,
-            info.generation,
-            commit,
-            info.launchDir,
-          ) &&
-          isCleanOrLauncherArtifacts(quarantinedDir, common);
-
-        if (!stillValid) {
-          restore();
-          kept.push(commit);
-          continue;
-        }
-
+        // Revalidate inside per-candidate try/finally so any thrown inspection error restores the worktree.
+        let deleted = false;
         try {
-          git(repoRoot, ["worktree", "remove", "--force", quarantinedDir]);
-        } catch {
-          // coercion-ok: preserve the quarantined worktree on any git removal failure
-          restore();
-          kept.push(commit);
-          continue;
-        }
+          const recheckUsage = inspectRunning();
+          const freshWorktrees = listWorktrees(repoRoot);
+          // Exclude only the verified quarantined candidate during final reference collection.
+          const freshKeep = freshWorktrees
+            ? referencedCommits(
+                repoRoot,
+                common,
+                freshWorktrees,
+                new Set([quarantinedDir]),
+                options.keepCommit,
+              )
+            : undefined;
+          const quarantinedGitDir = resolveWorktreeGitDir(
+            quarantinedDir,
+            common,
+          );
+          const headFile = quarantinedGitDir
+            ? ownedRegularFile(quarantinedGitDir, "HEAD")
+            : undefined;
+          let headMatches = false;
+          if (headFile) {
+            try {
+              headMatches = readFileSync(headFile, "utf8").trim() === commit;
+            } catch {
+              // coercion-ok: fail closed when quarantined HEAD cannot be read
+              headMatches = false;
+            }
+          }
+          const stillValid =
+            !!recheckUsage &&
+            !!freshKeep &&
+            !freshKeep.has(commit) &&
+            !pathMatchesProcess(info.launchDir, recheckUsage) &&
+            !pathMatchesProcess(quarantinedDir, recheckUsage) &&
+            verifyNoFollowDirectoryHandle(slot, commit, quarantinedDir) &&
+            verifyReceiptUnchanged(ownersRoot, info, commit) &&
+            quarantinedGitDir === info.gitDir &&
+            probePath(join(info.gitDir, "locked")) === "missing" &&
+            headMatches &&
+            verifyAdminOwnerMarker(
+              info.gitDir,
+              info.generation,
+              commit,
+              info.launchDir,
+            ) &&
+            isCleanOrLauncherArtifacts(quarantinedDir, common);
 
-        if (probePath(quarantinedDir) === "missing") {
-          retireOwnedReceipt(ownersRoot, info.receiptName, slot, {
-            generation: info.generation,
-            commit,
-            path: info.launchDir,
-            gitDir: info.gitDir,
-          });
-          removeEmptyDir(slot);
-          pruned.push(commit);
-        } else {
-          restore();
-          kept.push(commit);
+          if (!stillValid) continue;
+
+          git(repoRoot, ["worktree", "remove", "--force", quarantinedDir]);
+          if (probePath(quarantinedDir) === "missing") {
+            deleted = true;
+            pruned.push(commit);
+            retireOwnedReceipt(ownersRoot, info.receiptName, slot, {
+              generation: info.generation,
+              commit,
+              path: info.launchDir,
+              gitDir: info.gitDir,
+            });
+            removeEmptyDir(slot);
+          }
+        } catch {
+          // coercion-ok: restore quarantined worktree on any revalidation or removal exception
+        } finally {
+          if (!deleted) {
+            restore();
+            kept.push(commit);
+          }
         }
       }
       removeEmptyDir(quarantineRoot);

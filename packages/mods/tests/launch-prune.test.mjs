@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import {
+  chmodSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -132,12 +133,18 @@ function setupFixture(t) {
     return JSON.parse(res.stdout);
   }
 
-  function createLauncherCopy(commit, extraFile = "target/release/app-bin") {
+  function createLauncherCopy(
+    commit,
+    extraFile = process.platform === "win32"
+      ? "target/release/app-bin.exe"
+      : "target/release/app-bin",
+  ) {
     const prepared = prepareLaunchWorktree(repo, commit);
     prepared.release();
     const artifact = join(prepared.cwd, extraFile);
     mkdirSync(join(artifact, ".."), { recursive: true });
     writeFileSync(artifact, "compiled-binary-payload\n");
+    if (process.platform !== "win32") chmodSync(artifact, 0o755);
     if (extraFile.startsWith("target/")) {
       writeFileSync(
         join(prepared.cwd, "target", "CACHEDIR.TAG"),
@@ -400,6 +407,40 @@ test("removing the last mod preserves launch copies pointed to by another worktr
   );
   assert.deepEqual(JSON.parse(corruptDesktopProbe.stdout).pruned, []);
   assert.equal(existsSync(launchOne), true);
+
+  // 3b. Unreadable Desktop editor-stock directory must propagate an error via statIfPresent (not silently return empty).
+  if (
+    process.platform !== "win32" &&
+    typeof process.getuid === "function" &&
+    process.getuid() !== 0
+  ) {
+    const stockDir = join(
+      home,
+      ".agent-native-desktop",
+      "userdata",
+      "launcher-packages",
+      "editor-stock",
+      "fixture",
+    );
+    mkdirSync(stockDir, { recursive: true });
+    writeFileSync(join(stockDir, "active.json"), "{}");
+    chmodSync(stockDir, 0o000);
+    t.after(() => {
+      try {
+        chmodSync(stockDir, 0o700);
+      } catch {}
+    });
+    const blockedStockProbe = runPruneInChild();
+    assert.equal(
+      blockedStockProbe.status,
+      0,
+      blockedStockProbe.stderr || blockedStockProbe.stdout,
+    );
+    assert.deepEqual(JSON.parse(blockedStockProbe.stdout).pruned, []);
+    assert.equal(existsSync(launchOne), true);
+    chmodSync(stockDir, 0o700);
+    rmSync(join(stockDir, ".."), { recursive: true, force: true });
+  }
 
   // 4. Valid Desktop registration (0 warnings) pointing at one.commit protects launchOne
   //    while an unrelated eligible launch copy (launchControl for two.commit) is pruned in the same run.
@@ -709,6 +750,67 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
   assert.equal(existsSync(launchDir), true);
   git(repo, "update-ref", "-d", midRef);
 
+  // 6. Unknown user files inside recognized artifact roots (target/release/notes.txt,
+  //    node_modules/notes.txt, out-build/notes.txt with out/main.js present) must all be preserved.
+  const targetReleaseNote = join(launchDir, "target", "release", "notes.txt");
+  writeFileSync(targetReleaseNote, "keep nested target notes\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(targetReleaseNote), true);
+  rmSync(targetReleaseNote);
+
+  const nmDir = join(launchDir, "node_modules");
+  mkdirSync(nmDir, { recursive: true });
+  writeFileSync(join(nmDir, ".package-lock.json"), "{}\n");
+  const nmNote = join(nmDir, "notes.txt");
+  writeFileSync(nmNote, "keep node_modules notes\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(nmNote), true);
+  rmSync(nmDir, { recursive: true, force: true });
+
+  const outDir = join(launchDir, "out");
+  const outBuildDir = join(launchDir, "out-build");
+  mkdirSync(outDir, { recursive: true });
+  mkdirSync(outBuildDir, { recursive: true });
+  writeFileSync(join(outDir, "main.js"), "console.log('ok');\n");
+  const outBuildNote = join(outBuildDir, "notes.txt");
+  writeFileSync(outBuildNote, "keep out-build notes\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(outBuildNote), true);
+  rmSync(outDir, { recursive: true, force: true });
+  rmSync(outBuildDir, { recursive: true, force: true });
+
+  // 7. An exception thrown during post-quarantine revalidation must restore the worktree rather than strand it.
+  let throwCalls = 0;
+  const secondCheckThrows = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => {
+      throwCalls += 1;
+      if (throwCalls === 2)
+        throw new Error("simulated post-quarantine failure");
+      return { commands: [], cwds: [] };
+    },
+  });
+  assert.deepEqual(secondCheckThrows.pruned, []);
+  assert.equal(existsSync(launchDir), true);
+
   // Once clean with intact receipt and no live references, prunes cleanly.
   const clean = pruneUnusedLaunchCopies(repo, {
     keepCommit: removed.commit,
@@ -716,4 +818,25 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
   });
   assert.deepEqual(clean.pruned, [added.commit]);
   assert.equal(existsSync(launchDir), false);
+
+  // 8. A foreign worktree registered at the vacant original launchDir during quarantine
+  //    must be detected during refreshed reference collection and prevent deletion.
+  const secondMod = makeMod("second", "other.txt", "second\n");
+  const addedTwo = call(["add", secondMod, "--repo", repo]);
+  const removedTwo = call(["remove", "second", "--repo", repo]);
+  const launchTwo = createLauncherCopy(addedTwo.commit);
+  let vacantCalls = 0;
+  const foreignAtOriginal = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removedTwo.commit,
+    runningProcesses: () => {
+      vacantCalls += 1;
+      if (vacantCalls === 2) {
+        git(repo, "worktree", "add", "--detach", launchTwo, addedTwo.commit);
+      }
+      return { commands: [], cwds: [] };
+    },
+  });
+  assert.deepEqual(foreignAtOriginal.pruned, []);
+  assert.equal(existsSync(launchTwo), true);
+  git(repo, "worktree", "remove", "--force", launchTwo);
 });

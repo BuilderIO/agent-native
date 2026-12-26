@@ -1,4 +1,4 @@
-import { existsSync, lstatSync, readdirSync, realpathSync } from "node:fs";
+import { lstatSync, readdirSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -74,7 +74,7 @@ export function desktopApps(warnings: string[], only?: string) {
       ...info,
     };
     const usage = join(base, "usage", id + ".json");
-    if (existsSync(usage) && realpathSync(usage) === usage) {
+    if (statIfPresent(usage) && realpathSync(usage) === usage) {
       const { lastOpenedAt } = json(usage);
       if (
         typeof lastOpenedAt === "string" &&
@@ -147,10 +147,10 @@ export function desktopApps(warnings: string[], only?: string) {
     const flags = Object.hasOwn(switches, id) && switches[id];
     if (!flags) return;
     const file = join(dir, "state.json");
-    const state = existsSync(file) ? json(file) : {};
+    const state = statIfPresent(file) ? json(file) : {};
     const pointer = join(dir, "source", "editions.json");
     const edition =
-      (id === "dbeaver" || id === "appflowy") && existsSync(pointer)
+      (id === "dbeaver" || id === "appflowy") && statIfPresent(pointer)
         ? json(pointer).active
         : undefined;
     if (!Number.isSafeInteger(state.installedAt) && !edition) return;
@@ -164,7 +164,9 @@ export function desktopApps(warnings: string[], only?: string) {
         "Invalid native edition",
       );
       const src = join(dir, "source", "src", id === "dbeaver" ? "dbeaver" : "");
-      root = existsSync(src) ? src : join(dir, "source", "editions", edition);
+      root = statIfPresent(src)
+        ? src
+        : join(dir, "source", "editions", edition);
     }
     register(id, root, {
       mods,
@@ -175,7 +177,7 @@ export function desktopApps(warnings: string[], only?: string) {
   });
   scan("editor-stock", (id, dir) => {
     const file = join(dir, "active.json");
-    if (!existsSync(file)) return;
+    if (!statIfPresent(file)) return;
     const { sha256 } = json(file);
     check(digest(sha256), "Invalid Desktop stock pointer");
     const root = join(dir, sha256);
@@ -205,7 +207,7 @@ export function desktopApps(warnings: string[], only?: string) {
   });
   function edition(id: string, dir: string) {
     const file = join(dir, "editions.json");
-    if (!existsSync(file)) return;
+    if (!statIfPresent(file)) return;
     const { active, saved } = json(file);
     const workspace = active?.id ?? (id === "t3" ? "workspace" : undefined);
     check(
@@ -220,7 +222,7 @@ export function desktopApps(warnings: string[], only?: string) {
         "Invalid saved edition",
       );
       const receipts = join(dir, saved.id, "adapted.json");
-      if (existsSync(receipts)) {
+      if (statIfPresent(receipts)) {
         check(
           realpathSync(receipts) === receipts,
           "Invalid Desktop receipt path",
