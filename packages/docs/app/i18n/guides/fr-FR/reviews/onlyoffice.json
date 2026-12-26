@@ -4,21 +4,61 @@
       "h": "b646b6685143",
       "t": "Avis sur ONLYOFFICE : peut-il remplacer Microsoft Word gratuitement ?"
     },
-    "rev:onlyoffice:desc": {
-      "h": "c26b150ee845",
-      "t": "ONLYOFFICE vous permet de modifier gratuitement des fichiers Word hors ligne. Nous avons vérifié ce qu’il advenait des sauts de page, des commentaires et du suivi des modifications lorsque nous enregistrions une copie pour quelqu’un qui utilise Word."
-    },
     "rev:onlyoffice:edition": {
       "h": "2e723ba8d418",
       "t": "Évalué en décembre 2026 · ONLYOFFICE Desktop Editors 10.0.0 sur Mac · Avec des rapports, des contrats et des fichiers Word publiés"
     },
+    "rev:onlyoffice:choice": {
+      "h": "80616a80e575",
+      "t": "Un traitement de texte gratuit et soigné pour les fichiers Word du quotidien"
+    },
+    "rev:onlyoffice:reason": {
+      "h": "9cacb8682016",
+      "t": "ONLYOFFICE utilise le format natif de Word, et 18 des 22 fichiers Word publiés que nous avons convertis avec son outil en ligne de commande ont conservé leur nombre de pages. ONLYOFFICE indique que vous pouvez modifier des documents à plusieurs via son cloud, un autre service ou votre propre serveur."
+    },
+    "rev:onlyoffice:headline": {
+      "h": "dbd4bf9438e4",
+      "t": "À quoi ressemble ONLYOFFICE si vous connaissez Word ?"
+    },
+    "rev:onlyoffice:body": {
+      "h": "7ccb73c89468",
+      "t": "**Les utilisateurs de Word reconnaîtront les onglets « Accueil », « Insertion » et « Mise en page ».** Chaque document s’ouvre dans son propre onglet, et le suivi des modifications se trouve sous Collaboration."
+    },
+    "rev:onlyoffice:result": {
+      "h": "2ca0a6ce67af",
+      "t": "Vous obtenez gratuitement une application qui ouvre un fichier Word et l’enregistre au format Word, sans compte. Le même téléchargement comprend aussi des tableurs et des présentations."
+    },
+    "rev:onlyoffice:snag": {
+      "h": "a8140ef29417",
+      "t": "Après un an d’utilisation, une personne a préféré ONLYOFFICE à LibreOffice, mais a trouvé peu de paramètres à ajuster."
+    },
+    "rev:onlyoffice:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:onlyoffice:tradeoff": {
+      "h": "da75b9d2bc76",
+      "t": "**Les styles, les tables des matières, les notes de bas de page, le suivi des modifications et les outils PDF sont intégrés.** Vous aurez besoin de plugins pour la vérification grammaticale et les citations, notamment Zotero ou Mendeley pour les références.\n\nL’aide de l’IA nécessite votre propre compte ou un modèle local. La dictée ne fonctionne pas sur ordinateur, et l’historique des versions est disponible uniquement pour les fichiers en ligne."
+    },
+    "rev:onlyoffice:takeaway": {
+      "h": "ffd9605fdc40",
+      "t": "**Choisissez ONLYOFFICE pour vos documents Word du quotidien** si vous souhaitez travailler gratuitement hors ligne. Essayez avec un document contenant des commentaires et des images.\n\nOuvrez la copie enregistrée dans Word et vérifiez que les commentaires pointent toujours vers les bons passages et que les légendes s’affichent correctement.\n\n**Restez sur Word pour le publipostage ou les macros VBA sur ordinateur**, ou si votre équipe partage déjà ses documents via OneDrive ou SharePoint. **Essayez LibreOffice Writer pour une thèse** si vous souhaitez disposer d’une bibliographie intégrée."
+    },
+    "rev:onlyoffice:feedback": {
+      "h": "4e62e613721e",
+      "t": "Les sources des avis des utilisateurs de chaque application sont indiquées avec ses rapports. Pour ONLYOFFICE Document Editor, nous avons exclu les avis sur les applications pour téléphone et tablette."
+    },
+    "rev:onlyoffice:desc": {
+      "h": "c26b150ee845",
+      "t": "ONLYOFFICE vous permet de modifier gratuitement des fichiers Word hors ligne. Nous avons vérifié ce qu’il advenait des sauts de page, des commentaires et du suivi des modifications lorsque nous enregistrions une copie pour quelqu’un qui utilise Word."
+    },
     "rev:onlyoffice:v.intro": {
-      "h": "1217818768fa",
-      "t": "**ONLYOFFICE convient bien si vous recevez souvent des fichiers Word par e-mail.** Vous pouvez les modifier sur votre ordinateur sans compte. Neuf des 12 documents vérifiés s’affichaient correctement lorsque nous les avons rouverts dans Word. Vérifiez attentivement les légendes et les commentaires avant de renvoyer le vôtre. Cet avis porte sur l’éditeur de documents."
+      "h": "c4c291841bcc",
+      "t": "**ONLYOFFICE est un traitement de texte gratuit pour les personnes qui modifient des fichiers Word hors ligne et les renvoient.** Son ruban est familier, mais vérifiez les commentaires et les légendes des images avant de partager votre copie."
     },
     "rev:onlyoffice:v.good[0]": {
-      "h": "96ee055ec519",
-      "t": "**Les fichiers Word conservent généralement leur nombre de pages.** Lorsque nous avons converti 22 fichiers Word publiés en PDF avec l’outil en ligne de commande d’ONLYOFFICE, 18 avaient le même nombre de pages que les PDF Word des éditeurs, même si des lignes peuvent encore se déplacer sur une page. Lors d’un test externe plus vaste, la version serveur d’ONLYOFFICE a obtenu un meilleur score qu’une ancienne version de WordCraft, LibreOffice et GenOffice Docs."
+      "h": "f2e042499aa8",
+      "t": "**La plupart des documents ont conservé le même nombre de pages** lorsque nous avons comparé les PDF produits avec l’outil en ligne de commande d’ONLYOFFICE aux PDF Word des éditeurs. Des lignes peuvent tout de même passer d’une page à l’autre."
     },
     "rev:onlyoffice:v.good[1]": {
       "h": "37b84a6749d4",
@@ -37,16 +77,8 @@
       "t": "**Certaines tâches bureautiques ne sont pas disponibles sur votre ordinateur.** Le publipostage est documenté uniquement pour les documents en ligne, et les macros utilisent JavaScript au lieu de VBA de Word. Les macros Word existantes doivent donc être réécrites."
     },
     "rev:onlyoffice:v.bad[2]": {
-      "h": "5133449b38c4",
-      "t": "**La mise en forme détaillée peut vous frustrer.** Une personne indique que les styles appliqués à un seul mot ou à une expression ne fonctionnent pas correctement. Si vous rédigez une thèse, testez d’abord la vôtre. LibreOffice Writer intègre une bibliographie, et une personne y a rédigé toute sa thèse."
-    },
-    "rev:onlyoffice:choice": {
-      "h": "80616a80e575",
-      "t": "Un traitement de texte gratuit et soigné pour les fichiers Word du quotidien"
-    },
-    "rev:onlyoffice:reason": {
-      "h": "9cacb8682016",
-      "t": "ONLYOFFICE utilise le format natif de Word, et 18 des 22 fichiers Word publiés que nous avons convertis avec son outil en ligne de commande ont conservé leur nombre de pages. ONLYOFFICE indique que vous pouvez modifier des documents à plusieurs via son cloud, un autre service ou votre propre serveur."
+      "h": "b3e3bd9119c0",
+      "t": "**Essayez vos styles de thèse avant de déplacer tout un document.** Une personne a eu du mal à mettre en forme des mots et des expressions précis."
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -76,69 +108,49 @@
       "h": "732869b4b85c",
       "t": "Un horaire de ferry fictif dans le tableur d’ONLYOFFICE. En faisant passer le nombre de vélos restants de 6 à 10, le total passe de 23 à 27, puis l’annulation rétablit les deux valeurs."
     },
-    "rev:onlyoffice:headline": {
-      "h": "dbd4bf9438e4",
-      "t": "À quoi ressemble ONLYOFFICE si vous connaissez Word ?"
-    },
-    "rev:onlyoffice:body": {
-      "h": "755865ca2a5a",
-      "t": "**Plusieurs documents peuvent partager une fenêtre**, chacun dans son propre onglet. Le ruban semblait moins chargé que celui de Word sur les images de Microsoft. Le suivi des modifications se trouve sous Collaboration."
-    },
-    "rev:onlyoffice:result": {
-      "h": "2ca0a6ce67af",
-      "t": "Vous obtenez gratuitement une application qui ouvre un fichier Word et l’enregistre au format Word, sans compte. Le même téléchargement comprend aussi des tableurs et des présentations."
-    },
-    "rev:onlyoffice:snag": {
-      "h": "a8140ef29417",
-      "t": "Après un an d’utilisation, une personne a préféré ONLYOFFICE à LibreOffice, mais a trouvé peu de paramètres à ajuster."
-    },
-    "rev:onlyoffice:comparison": {
-      "h": "5697d03daef4",
-      "t": "Fonctionnalités"
-    },
-    "rev:onlyoffice:tradeoff": {
-      "h": "8d0deb320ffa",
-      "t": "Les outils du quotidien, comme les styles, les tables des matières, les notes de bas de page, le suivi des modifications et les PDF, sont intégrés, **tandis que de nombreux suppléments nécessitent des plugins ou un stockage en ligne.** Les citations (Zotero, Mendeley) et la vérification grammaticale passent par des plugins, l’aide de l’IA nécessite votre propre compte ou un modèle local, la dictée ne fonctionne pas sur ordinateur et l’historique des versions ne s’applique qu’aux fichiers en ligne."
-    },
-    "rev:onlyoffice:takeaway": {
-      "h": "a10dc912c84a",
-      "t": "**Choisissez ONLYOFFICE pour les fichiers Word du quotidien** si vous souhaitez travailler gratuitement hors ligne. Essayez un document avec des commentaires et des images. Ouvrez la copie enregistrée dans Word et vérifiez que les commentaires renvoient toujours aux bons passages et que les légendes s’affichent correctement.\n\n**Gardez Word pour le publipostage sur ordinateur ou les macros VBA**, ou si votre équipe partage déjà des documents via OneDrive ou SharePoint. **Essayez LibreOffice Writer pour une thèse** si vous souhaitez une bibliographie intégrée."
-    },
-    "rev:onlyoffice:feedback": {
-      "h": "4e62e613721e",
-      "t": "Les sources des avis des utilisateurs de chaque application sont indiquées avec ses rapports. Pour ONLYOFFICE Document Editor, nous avons exclu les avis sur les applications pour téléphone et tablette."
-    },
     "rev:onlyoffice:perf": {
-      "h": "7dfa5916f380",
-      "t": "LibreOffice Writer a ouvert le plus rapidement un document illustré de 836,000 mots, en environ deux secondes. WordCraft a mis moins de trois secondes et Microsoft Word environ huit. LibreOffice a également enregistré le plus rapidement, même si aucune des quatre applications n’a mis deux secondes. Le remplacement de 5,168 occurrences dans un document de 1.7-million de mots a pris plus de cinq minutes à ONLYOFFICE, contre seulement quelques secondes pour les trois autres."
+      "h": "bdb5695d0c5e",
+      "t": "**LibreOffice Writer a ouvert et enregistré les longs documents illustrés le plus rapidement, tandis que WordCraft a remplacé du texte dans tout un brouillon le plus vite.** Cette modification a pris plus de cinq minutes dans ONLYOFFICE et quelques secondes seulement dans Word et les deux autres éditeurs."
     },
     "rev:onlyoffice:method[0][0]": {
+      "h": "80ebfcb601cf",
+      "t": "Les outils en ligne de commande ont conservé le nombre de pages dans 18 documents sur 22 pour ONLYOFFICE et WordCraft, dans 15 pour LibreOffice Writer et dans 18 des 21 documents GenOffice Docs terminés. Chacun des quatre autres PDF ONLYOFFICE avait une page de différence, et dans trois d’entre eux, au moins la moitié des mots avait changé de page."
+    },
+    "rev:onlyoffice:method[1][0]": {
+      "h": "f8c976e3bc54",
+      "t": "Au moins 95 % des mots sont restés à environ 2 mm de leur position d’origine dans 13 fichiers WordCraft et sept fichiers ONLYOFFICE. Nous avons utilisé un Mac et WordCraft 0.21.0, distinct de l’édition web installée par Get."
+    },
+    "rev:onlyoffice:method[2][0]": {
+      "h": "69a87232bc7d",
+      "t": "Une comparaison distincte de 1,000 fichiers a classé l’édition serveur d’ONLYOFFICE devant WordCraft 0.19.1, LibreOffice et GenOffice Docs. Nos vérifications sur les longs documents comprenaient un livre de 336 pages et un budget des Nations Unies qui est resté à 44 pages avec l’outil en ligne de commande."
+    },
+    "rev:onlyoffice:method[3][0]": {
       "h": "c7ab263b670f",
       "t": "Word est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
     },
-    "rev:onlyoffice:method[1][0]": {
-      "h": "a17698e92bf3",
-      "t": "Nous avons pris 20 documents Word publiés sur GOV.UK, le site du gouvernement britannique. Un agent d’IA a choisi lui-même les pages Web pour 18 d’entre eux, et une règle fixe a choisi les deux autres. Parmi les 12 qui comptent, l’agent en a choisi 11. Les deux listes de pages ont été définies avant que la moindre application enregistre une copie. Nous avons ensuite remplacé trois documents contenant des adresses e-mail par d’autres documents des mêmes listes de pages, qui ont passé nos vérifications. Certaines applications avaient déjà enregistré des copies de ces trois documents, mais nous ne les avions pas ouvertes dans Word. Un script a effectué une petite modification dans chaque document et l’a enregistré. Nous avons utilisé la fenêtre de ONLYOFFICE 10.0.0. Nous avons ouvert les copies enregistrées dans Microsoft Word et comparé leurs pages aux originaux. Seuls 12 documents sont pris en compte, car les huit autres utilisent des polices absentes de l’un ou l’autre de nos deux Mac de test."
-    },
-    "rev:onlyoffice:method[2][0]": {
-      "h": "5a8445774f4d",
-      "t": "Pour WordCraft, GenOffice Docs et LibreOffice Writer, un document devait être bien présenté dans l’éditeur et s’afficher correctement une fois ouvert dans Word. Pour ONLYOFFICE, nous indiquons seulement combien de documents ont été correctement restitués. Les modèles d’IA ont comparé les pages sans savoir quelle application les avait enregistrées. Après notre premier décompte, nous avons ajouté une vérification. Dans huit de ces 12 documents, la modification elle-même aurait pu déplacer certains éléments. Nous avons donc effectué la même modification dans Word, puis comparé à nouveau. Un changement que Word effectue aussi n’est pas imputé à une application. Nous avons défini cette règle avant de voir les nouveaux résultats. Un modèle d’IA, Claude Opus 5.6, a réalisé cette seconde comparaison. Il a ajouté un document au décompte d’ONLYOFFICE. Nous n’avons pas vérifié l’apparence des originaux dans ONLYOFFICE même."
-    },
-    "rev:onlyoffice:method[3][0]": {
-      "h": "3a4b3f76cbc0",
-      "t": "Homebrew répertorie une nouvelle version de Word pour Mac pour chacun des 12 mois vérifiés."
-    },
     "rev:onlyoffice:method[4][0]": {
+      "h": "a17698e92bf3",
+      "t": "Nous avons pris 20 documents Word publiés sur GOV.UK, le site Web du gouvernement britannique. Un agent d’IA a choisi lui-même les pages Web pour 18 d’entre eux, et une règle fixe a choisi les deux autres. Sur les 12 qui comptent, l’agent en a choisi 11. Les deux listes de pages ont été arrêtées avant qu’une application enregistre une copie. Nous avons ensuite remplacé trois documents contenant des adresses e-mail par d’autres documents issus des mêmes listes de pages et ayant passé nos vérifications. Certaines applications avaient déjà enregistré des copies de ces trois documents, mais nous ne les avions pas ouvertes dans Word. Un script a effectué une petite modification dans chaque document et l’a enregistré. Nous avons utilisé la fenêtre d’ONLYOFFICE 10.0.0. Nous avons ouvert les copies enregistrées dans Microsoft Word et comparé leurs pages aux originaux. Seuls 12 documents sont pris en compte, car les huit autres utilisent des polices absentes de l’un ou l’autre de nos Mac de test."
+    },
+    "rev:onlyoffice:method[5][0]": {
+      "h": "5a8445774f4d",
+      "t": "Pour WordCraft, GenOffice Docs et LibreOffice Writer, un document devait être correct dans l’éditeur et s’afficher correctement à nouveau dans Word. Pour ONLYOFFICE, nous indiquons uniquement le nombre de documents qui s’affichaient correctement à nouveau. Des modèles d’IA ont comparé les pages sans savoir quelle application les avait enregistrées. Après notre premier décompte, nous avons ajouté une vérification. Dans huit de ces 12 documents, la modification elle-même aurait pu déplacer des éléments ; nous avons donc effectué la même modification dans Word et comparé à nouveau. Une modification également faite par Word n’est pas comptée contre une application. Nous avons défini cette règle avant de voir les nouveaux résultats. Un modèle d’IA, Claude Opus 5.6, a effectué cette deuxième comparaison. Il a ajouté un document au décompte d’ONLYOFFICE. Nous n’avons pas vérifié l’apparence des originaux dans ONLYOFFICE lui-même."
+    },
+    "rev:onlyoffice:method[6][0]": {
+      "h": "3a4b3f76cbc0",
+      "t": "Homebrew répertorie une nouvelle version de Word pour Mac pour chacun des 12 mois que nous avons vérifiés."
+    },
+    "rev:onlyoffice:method[7][0]": {
       "h": "5b4e6fd5b1e5",
-      "t": "Nous avons testé Word 16.118 nous-mêmes le 23 décembre 2026 pour les citations, son panneau de rédaction par IA, les colonnes de texte et la recherche-remplacement. Le 24 décembre, nous avons recherché l’option de choix des pages dans les fenêtres d’impression de Word, ONLYOFFICE 10.0.0 et GenOffice Docs 0.15.259, sans lancer d’impression. Le même jour, nous avons essayé d’imprimer depuis l’édition Web de WordCraft 0.21.0 dans Agent-Native Desktop 0.2.2068 et dans Chrome. Nous n’avons pas pu confirmer si Word fonctionne sous Linux. Cela compte comme zéro, et les deux réponses donnent la même note en Fonctionnalités."
+      "t": "Nous avons testé Word 16.118 nous-mêmes le December 23, 2026 pour les citations, son panneau de rédaction IA, les colonnes de texte et la fonction Rechercher et remplacer. Le December 24, nous avons vérifié les options de pages dans les fenêtres d’impression de Word, ONLYOFFICE 10.0.0 et GenOffice Docs 0.15.259, sans imprimer. Le même jour, nous avons essayé d’imprimer depuis l’édition web de WordCraft 0.21.0 dans Agent-Native Desktop 0.2.2068 et dans Chrome. Nous n’avons pas pu confirmer si Word fonctionne sous Linux. Cela compte comme zéro, et les deux réponses laisseraient sa note de Fonctionnalités inchangée."
     },
     "rev:onlyoffice:compat.heading": {
-      "h": "c89d41153c24",
-      "t": "Pouvez-vous renvoyer des fichiers ONLYOFFICE à quelqu’un qui utilise Word ?"
+      "h": "c6fc9a768e38",
+      "t": "Puis-je renvoyer mes modifications dans Word ?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "e4dbf35cbea7",
-      "t": "Le texte, les tableaux et les notes de bas de page sont restés intacts dans les fichiers Word publiés et enregistrés depuis l’application de bureau ONLYOFFICE. Une personne indique également avoir modifié un CV dans les deux applications sans changement de mise en forme."
+      "h": "c534458611ae",
+      "t": "**Le corps du texte, les tableaux et les notes de bas de page sont restés intacts** dans les fichiers Word publiés et enregistrés depuis l’application de bureau ONLYOFFICE. Une personne indique avoir modifié un CV dans les deux applications sans changement de mise en forme."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -185,12 +197,12 @@
       "t": "L’aide d’ONLYOFFICE indique que les macros utilisent JavaScript au lieu de VBA de Word. Les macros existantes doivent donc être réécrites."
     },
     "rev:onlyoffice:story:word-files.heading": {
-      "h": "ea1535a65b6e",
-      "t": "Les sauts de page correspondront-ils à ceux de Word lorsque je créerai un PDF ?"
+      "h": "016531a7d3b9",
+      "t": "Mon PDF aura-t-il les mêmes sauts de page que dans Word ?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "64a791c82bba",
-      "t": "**La plupart des PDF ont conservé le même nombre de pages, mais des passages peuvent se déplacer.** Vérifiez les numéros de page que vous indiquez à vos lecteurs. Les PDF créés avec l’outil en ligne de commande d’ONLYOFFICE avaient le même nombre de pages que les PDF des auteurs créés dans Word dans 18 cas sur 22. Chacun des quatre autres a gagné ou perdu une seule page, mais dans trois de ces quatre cas, au moins la moitié des mots se sont retrouvés sur une autre page.\n\nWordCraft a également conservé le nombre de pages dans 18 cas sur 22, LibreOffice Writer dans 15 cas et GenOffice Docs dans 18 des 21 documents traités. WordCraft a mieux préservé la position du texte. Dans 13 fichiers, au moins 95 % des mots sont restés à environ 2 mm de leur position d’origine. ONLYOFFICE y est parvenu dans sept fichiers.\n\nNous avons créé ces PDF avec les outils en ligne de commande des applications sur un Mac, notamment WordCraft 0.21.0. Get installe l’édition web de WordCraft. Un test distinct portant sur 1,000 fichiers a classé la version serveur d’ONLYOFFICE devant WordCraft 0.19.1, LibreOffice et GenOffice Docs."
+      "h": "85587b8fc988",
+      "t": "**Vérifiez les numéros de page que vous indiquez à vos lecteurs.** La plupart des PDF ont conservé le nombre de pages d’origine, mais même une page d’écart pouvait faire passer la moitié des mots sur une autre page.\n\nWordCraft a conservé le nombre de pages aussi souvent et a gardé davantage de texte près de sa position d’origine. Ces résultats proviennent d’outils en ligne de commande et ne montrent donc pas comment l’éditeur web traite votre fichier.\n\nUne comparaison distincte a classé l’édition serveur d’ONLYOFFICE en tête parmi ces éditeurs. Essayez un chapitre avec des illustrations avant de vous lancer dans un long projet."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -225,12 +237,12 @@
       "t": ", dont l’auteur crée également un outil concurrent. Nos décomptes de pages excluent un document en arabe et un document en chinois, car nous n’avons pas pu utiliser les mêmes polices."
     },
     "rev:onlyoffice:story:reviewing.heading": {
-      "h": "cda579286626",
-      "t": "ONLYOFFICE peut-il gérer les commentaires et le suivi des modifications ?"
+      "h": "d771c5e6c105",
+      "t": "Est-il facile de relire un brouillon ?"
     },
     "rev:onlyoffice:story:reviewing.body": {
-      "h": "b258e4d47c57",
-      "t": "**Vous pouvez facilement parcourir un brouillon commentaire par commentaire.** Une liste à gauche associe chaque note à son passage, comme la liste des commentaires de Word. Chaque personne qui relit le document a une couleur, et les boutons Accept et Reject se trouvent au-dessus de la page. Vous pouvez aussi comparer ou combiner deux brouillons.\n\n**Conservez une copie avant de combiner les modifications.** Dans certains fichiers enregistrés, le suivi des modifications était scindé en morceaux plus petits et les commentaires masqués avaient perdu leurs liens vers la page. Une personne a indiqué que son équipe avait abandonné l’application quelques années auparavant, après que des problèmes liés aux modifications et aux versions leur ont fait perdre plusieurs jours de travail."
+      "h": "2a386a79dd68",
+      "t": "**Il est facile de parcourir un brouillon commentaire par commentaire.** Une liste à gauche associe chaque remarque au passage correspondant, un peu comme la liste des commentaires de Word.\n\nChaque relecteur a sa couleur, et les boutons Accepter et Rejeter se trouvent au-dessus de la page.\n\nVous pouvez aussi comparer ou combiner deux brouillons.\n\n**Gardez une copie avant de combiner des modifications.** Dans certains fichiers que nous avons enregistrés, le suivi des modifications s’est divisé en petits éléments et les commentaires masqués ont perdu leurs liens vers la page.\n\nUne personne a indiqué que son équipe était partie quelques années auparavant après que des problèmes de modifications et de versions lui ont fait perdre plusieurs jours de travail."
     },
     "rev:onlyoffice:story:reviewing.img[0].alt": {
       "h": "d1918b57769c",
@@ -253,12 +265,12 @@
       "t": "."
     },
     "rev:onlyoffice:story:writing-together.heading": {
-      "h": "2980f0edaea1",
-      "t": "ONLYOFFICE peut-il remplacer Google Docs pour travailler à plusieurs ?"
+      "h": "32bb8d84b770",
+      "t": "Une équipe peut-elle rédiger un document ensemble ?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "2cc42a3e1a22",
-      "t": "**Oui, si votre équipe dispose d’un espace partagé pour les documents.** L’aide d’ONLYOFFICE décrit la coédition via son cloud gratuit, Nextcloud, Dropbox ou votre propre serveur, **en temps réel ou à chaque enregistrement.** Un utilisateur a salué une année complète de travail collaboratif, tandis qu’une mise à jour de 2023 a interrompu la connexion au serveur de fichiers d’une autre équipe. Nous ne l’avons pas testé nous-mêmes : essayez-le avec votre équipe avant de migrer."
+      "h": "060c0794c52f",
+      "t": "**Oui, si votre équipe dispose d’un espace partagé pour ses documents.** ONLYOFFICE décrit la modification en direct ou l’échange des modifications à l’enregistrement via son cloud, Nextcloud, Dropbox ou votre propre serveur.\n\nUne personne a salué une année de travail en équipe, tandis qu’une mise à jour de 2023 a rompu la connexion d’une autre équipe à son serveur de fichiers. Nous n’avons pas essayé la rédaction collaborative nous-mêmes ; testez donc votre configuration avant de migrer."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -281,12 +293,12 @@
       "t": "."
     },
     "rev:onlyoffice:story:long-documents.heading": {
-      "h": "6ba8209ff8ca",
-      "t": "ONLYOFFICE convient-il pour un mémoire ou un long rapport ?"
+      "h": "d5f1fcd8ee2b",
+      "t": "Peut-il gérer une thèse ou un long rapport ?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "2993af299c86",
-      "t": "**Nous l’utiliserions pour un long rapport.** Dans un livre de 336 pages, une modification faite avec Rechercher et remplacer dans tout le livre et l’actualisation de la table des matières ont toutes deux donné le résultat attendu. L’outil en ligne de commande a conservé un budget des Nations Unies à 44 pages, même si le texte s’est déplacé à l’intérieur des pages.\n\n**Pour un mémoire, essayez d’abord un chapitre avec des citations.** ONLYOFFICE documente les notes de bas de page, les équations, un panneau Titres et des plugins pour Zotero et Mendeley. Une personne a eu du mal à mettre en forme des mots et des expressions séparément. LibreOffice Writer intègre une bibliographie, et une autre personne l’a utilisé pour rédiger une thèse."
+      "h": "492ecd8b31e4",
+      "t": "**Nous l’utiliserions pour de longs rapports.** Le remplacement dans tout un livre et la mise à jour de la table des matières ont donné de bons résultats, même si une partie du texte a bougé dans les pages d’un PDF de budget.\n\n**Essayez d’abord un chapitre avec des citations.** ONLYOFFICE répertorie les notes de bas de page, les équations, un panneau Headings et des plugins pour Zotero et Mendeley.\n\nUne personne a eu du mal à mettre en forme des mots précis. LibreOffice Writer inclut une bibliographie, et une autre personne l’a utilisé pour rédiger une thèse."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -321,8 +333,8 @@
       "t": "ONLYOFFICE est-il vraiment gratuit ?"
     },
     "rev:onlyoffice:qa[0][1]": {
-      "h": "c26919e79266",
-      "t": "**Oui, sur votre propre ordinateur.** L’application de bureau est gratuite et open source pour Windows, Mac et Linux. L’entreprise vend des offres cloud et serveur payantes. Microsoft Word coûte $9.99 par mois ou $99.99 par an avec Microsoft 365 Personal. Word pour le web est gratuit avec un compte Microsoft."
+      "h": "f0bdcd5f5a91",
+      "t": "**Oui, l’application de bureau est gratuite et open source sous Windows, Mac et Linux.** L’entreprise vend également des offres cloud et serveur.\n\nWord pour le web est gratuit avec un compte Microsoft. Microsoft 365 Personal inclut Word pour ordinateur pour $9.99 par mois ou $99.99 par an."
     },
     "rev:onlyoffice:qa[0][2]": {
       "h": "439d6870ec55",
@@ -357,8 +369,8 @@
       "t": "ONLYOFFICE ou LibreOffice : lequel est le meilleur pour les fichiers Word ?"
     },
     "rev:onlyoffice:qa[3][1]": {
-      "h": "0b14b17c33ab",
-      "t": "**ONLYOFFICE, si la fidélité de la mise en page compte.** Lors de notre vérification en ligne de commande, ONLYOFFICE a conservé le nombre de pages de 18 fichiers sur 22, contre 15 pour LibreOffice. Sa version serveur a aussi obtenu un meilleur classement lors d’un test externe portant sur 1,000 fichiers. LibreOffice Writer est plus performant pour le publipostage local et la gestion intégrée des bibliographies."
+      "h": "6e9cfa1bfa7b",
+      "t": "**ONLYOFFICE a plus souvent conservé le nombre de pages d’origine dans notre comparaison de PDF.** Writer est plus performant pour le publipostage local et la gestion intégrée des bibliographies."
     },
     "rev:onlyoffice:qa[3][2]": {
       "h": "5f5a3ecfe828",
@@ -517,8 +529,8 @@
       "t": "Les deux peuvent créer un PDF pour les lecteurs qui ne modifieront pas le document."
     },
     "orig:word:plans": {
-      "h": "20e10c7368c2",
-      "t": "Microsoft 365 Personal comprend Word pour ordinateur et coûte $9.99 par mois ou $99.99 par an pour une personne aux États-Unis. Word pour le web est gratuit avec un compte Microsoft."
+      "h": "5a5d338cf0bc",
+      "t": "Microsoft 365 Personal inclut Word pour ordinateur et coûte $9.99 par mois ou $99.99 par an pour une personne aux États-Unis. **Word pour le web est gratuit avec un compte Microsoft.**"
     },
     "orig:word:guideLink": {
       "h": "a150695a46d6",
@@ -541,16 +553,16 @@
       "t": "Styles de tableau affichés au-dessus d’un tableau de boissons au café dans Microsoft Word pour Mac"
     },
     "orig:word:perf.summary": {
-      "h": "7dfa5916f380",
-      "t": "LibreOffice Writer a ouvert le plus rapidement un document illustré de 836,000 mots, en environ deux secondes. WordCraft a pris moins de trois secondes et Microsoft Word environ huit. LibreOffice a aussi enregistré le plus rapidement, même si aucune des quatre applications n’a mis deux secondes. Le remplacement de 5,168 occurrences dans un document de 1.7 million de mots a pris plus de cinq minutes à ONLYOFFICE, contre quelques secondes seulement pour les trois autres."
+      "h": "bdb5695d0c5e",
+      "t": "**LibreOffice Writer a ouvert et enregistré les longs documents illustrés le plus rapidement, tandis que WordCraft a remplacé du texte dans tout un brouillon le plus vite.** Cette modification a pris plus de cinq minutes dans ONLYOFFICE et quelques secondes seulement dans Word et les deux autres éditeurs."
     },
     "orig:word:perf.scope": {
-      "h": "43d17ea25372",
-      "t": "Temps médians pour trois tâches dans de longs documents Word illustrés, trois essais chacun · December 25, 2026"
+      "h": "e58abafd9f4f",
+      "t": "Word a mis le plus de temps à ouvrir le livre, mais les quatre éditeurs l’ont enregistré en moins de deux secondes."
     },
     "orig:word:perf.method": {
-      "h": "1ff9e8a8a81d",
-      "t": "December 25, 2026 · Le livre compte 209,128 mots et 13 images. Nous en avons créé des versions plus longues en répétant le livre. Le document ouvert compte 836,392 mots, 49 images et environ 1,300 pages. Nous avons additionné quatre temps d’attente : l’exécution de la commande Open, la sélection du fichier, l’affichage complet de la première page et l’apparition d’un Retour saisi au clavier sur cette page. Le document utilisé pour le remplacement compte 1,672,744 mots. Nous avons remplacé « mountain » par « icefield » 5,168 fois, en respectant la casse et en incluant des mots comme « mountains ». Les deux mots étaient déjà saisis. Nous avons chronométré le temps entre le clic sur Replace All et la dernière modification visible à l’écran, puis vérifié que les 5,168 remplacements figuraient dans le fichier enregistré. Le document utilisé pour l’enregistrement compte 418,216 mots et 25 images. Nous y avions d’abord effectué 708 remplacements de « glacier » sans chronométrer. Nous l’avons enregistré sous un nouveau nom au format .docx. Le chronomètre a démarré au dernier clic ou à la dernière touche lançant l’enregistrement et s’est arrêté lorsque le fichier était terminé. Le choix du nom et du dossier n’est pas inclus dans le temps. L’édition web de WordCraft enregistre via la fenêtre d’enregistrement de Chrome. Nous avons vérifié le texte, les remplacements et le nombre d’images, mais pas la mise en forme. Chaque application a été exécutée trois fois sur son propre Mac mini équipé d’une puce M4, de 16 GB de mémoire et de macOS 26.6.2 (Word 16.118.1, WordCraft dans Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Les trois enregistrements de LibreOffice proviennent d’une série répétée après qu’une autre connexion a perturbé le premier essai."
+      "h": "c12f3cd1ca7b",
+      "t": "December 25, 2026 · Nous avons calculé la médiane de trois essais par tâche. Le livre lui-même compte 209,128 mots et 13 images. Nous avons utilisé des versions plus longues créées en répétant le livre. Celui que nous avons ouvert compte 836,392 mots, 49 images et environ 1,300 pages. Nous avons additionné quatre temps d’attente : l’exécution de la commande Ouvrir, le choix du fichier, l’affichage complet de la première page et l’apparition d’un retour à la ligne saisi sur cette page. Le document utilisé pour le remplacement compte 1,672,744 mots. Nous avons remplacé « mountain » par « icefield » 5,168 fois, en respectant la casse et en incluant des mots comme « mountains ». Les deux mots étaient déjà saisis. Nous avons chronométré entre le clic sur Replace All et l’affichage de la dernière modification, puis vérifié que les 5,168 remplacements figuraient dans le fichier enregistré. Le document utilisé pour l’enregistrement compte 418,216 mots et 25 images ; nous y avions d’abord effectué 708 remplacements non chronométrés de « glacier ». Nous l’avons enregistré sous un nouveau nom au format .docx. Nous avons chronométré depuis le dernier clic ou la dernière touche lançant l’enregistrement jusqu’à la fin de la création du fichier. Le choix du nom et du dossier n’est pas inclus dans le temps. L’édition web de WordCraft enregistre via la fenêtre d’enregistrement de Chrome. Nous avons vérifié le texte, les remplacements et le nombre d’images, mais pas la mise en forme. Chaque application a été exécutée trois fois sur son propre Mac mini avec puce M4, 16 Go de mémoire et macOS 26.6.2 (Word 16.118.1, WordCraft dans Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Les trois enregistrements de LibreOffice proviennent d’une série répétée après qu’une autre connexion a perturbé le premier essai."
     },
     "orig:word:perf.limits": {
       "h": "f32acc7094d8",
@@ -581,8 +593,8 @@
       "t": "Vos fichiers Word auront-ils le même aspect ?"
     },
     "orig:word:st:word-file-layout.body": {
-      "h": "7b6054fa911a",
-      "t": "**Vérifiez où tombent les sauts de page.** Nous avons comparé les PDF créés à partir des mêmes documents dans chaque éditeur avec les originaux Word. WordCraft a le plus souvent conservé les mots près de leur position d’origine. Dans LibreOffice Writer, la première ligne d’un document est passée à la page précédente. Certains PDF de GenOffice Docs ont perdu leur en-tête : vérifiez donc la première page d’une lettre.\n\n**Une copie modifiée peut avoir un aspect différent lorsqu’elle est rouverte dans Word.** Dans un document modifié et enregistré dans LibreOffice Writer, les notes de bas de page commençaient à 8 au lieu de 1. Dans les fichiers enregistrés depuis ONLYOFFICE, les commentaires masqués perdaient parfois leur lien avec la page et les mots se collaient dans les légendes des images. Conservez l’original si vous devez échanger des modifications."
+      "h": "48004e70d1fd",
+      "t": "**Vérifiez où tombent les sauts de page.** Dans les PDF que nous avons comparés à Word, WordCraft a le plus souvent gardé les mots près de leur position d’origine.\n\nLibreOffice Writer a déplacé la première ligne vers la page précédente dans un document. Certains PDF GenOffice Docs ont perdu leur papier à en-tête ; vérifiez donc aussi la première page.\n\n**Gardez l’original lorsque vous échangez des modifications.** Dans un document enregistré avec Writer, les notes de bas de page commençaient à 8 au lieu de 1.\n\nDans certains fichiers ONLYOFFICE, les commentaires masqués ont perdu leurs liens vers la page et les mots se sont retrouvés collés dans les légendes des images."
     },
     "orig:word:st:word-file-layout.img[0].alt": {
       "h": "e36c846bb8da",

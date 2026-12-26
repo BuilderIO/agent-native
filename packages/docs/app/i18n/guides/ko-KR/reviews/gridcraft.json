@@ -57,8 +57,8 @@
       "t": "GridCraft의 사용자 피드백 출처는 보고서에 나와 있습니다. 버그 보고서와 개발팀 자체 Reddit 커뮤니티는 한쪽으로 치우칠 수 있어 포함하지 않았습니다."
     },
     "rev:gridcraft:activity": {
-      "h": "71400438f7ec",
-      "t": "GridCraft는 2026년 10월에 처음 출시됐습니다. 중요한 작업 중에 업데이트하기 전에 릴리스 노트를 확인하세요."
+      "h": "6e9d2131b70f",
+      "t": "GridCraft는 2026년 10월에 처음 출시되었습니다. 중요한 작업을 하는 도중에 업데이트하기 전에 **릴리스 노트를 확인하세요**."
     },
     "rev:gridcraft:desc": {
       "h": "c3a6bae4d909",
@@ -105,8 +105,8 @@
       "t": "GridCraft 웹 버전에 임의로 만든 Month 및 Trips 표가 있습니다. A1과 B1 셀이 선택되어 있고, 채우기 색에서 노란색을 선택하면 머리글 행이 강조 표시됩니다. 채우기 없음을 선택하면 강조 표시가 지워집니다."
     },
     "rev:gridcraft:perf": {
-      "h": "0e34fb652e48",
-      "t": "**GridCraft는 대용량 통합 문서를 3초도 안 돼 정렬했지만, Excel은 거의 10초가 걸렸습니다.** 요율을 자주 바꾸거나, 목록을 필터링하거나, 피벗 테이블을 새로 고친다면 각 변경 작업에서 Excel이 더 빨랐습니다."
+      "h": "3b7812ace01b",
+      "t": "**GridCraft는 대용량 통합 문서를 3초도 안 되어 정렬했지만, Excel은 거의 10초가 걸렸습니다.** 요율 변경, 목록 필터링, PivotTable 새로 고침, 파일 저장은 Excel에서 더 빨리 처리되었습니다."
     },
     "rev:gridcraft:method[0][0]": {
       "h": "13b98939eddd",
@@ -137,8 +137,8 @@
       "t": "통합 문서 663개"
     },
     "rev:gridcraft:method[5][2]": {
-      "h": "ec2cfd26b6be",
-      "t": "를 GridCraft 명령줄 도구의 초기 버전 0.5.0으로 처리했습니다. Excel은 저장된 사본 중 일부를 열지 못했습니다. 보고서에 따르면 버전 0.6.1에서 이러한 문제 중 일부가 해결됐습니다. Excel과 GridCraft Mac 앱에서 같은 피벗 테이블과 XLOOKUP을 만들었습니다. 저장한 파일에 매크로가 유지되는지 GridCraft 명령줄 도구로 확인했습니다. Flash Fill이나 Goal Seek는 사용하지 않았습니다. 필터 메뉴에서 정렬하기, 필터링된 행 삭제, 실시간 편집, Power Query, 데스크톱 앱 문제에 관한 내용은 각 섹션 옆에 링크된 GridCraft 문서와 공개 보고서에서 가져왔습니다. 속도 테스트에는 Apps & Mods의 웹 버전이 아니라 GridCraft Mac 앱을 사용했습니다."
+      "h": "7310ad88eb3c",
+      "t": "GridCraft 명령줄 도구의 초기 버전인 0.5.0을 사용했습니다. Excel에서 저장된 사본 중 일부를 열 수 없었습니다. 보고서에 따르면 버전 0.6.1에서 이러한 문제 중 일부가 해결되었습니다. Excel과 GridCraft Mac 앱에서 같은 PivotTable과 XLOOKUP을 만들었습니다. GridCraft 명령줄 도구로 저장한 파일에 매크로가 유지되는지 확인했습니다. Flash Fill이나 Goal Seek는 사용해 보지 않았습니다. 필터 메뉴에서 정렬하거나 필터링된 행을 삭제할 때의 문제, 실시간 편집, Power Query, 데스크톱 앱 문제는 GridCraft 문서와 공개 보고서에서 확인했으며, 각 섹션 옆에 링크되어 있습니다."
     },
     "rev:gridcraft:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -149,8 +149,8 @@
       "t": "GridCraft와 Excel에서 같은 파일을 사용할 수 있나요?"
     },
     "rev:gridcraft:compat.body": {
-      "h": "bd4be72d2e4d",
-      "t": "한 사용자는 그림이 포함된 통합 문서에서 Excel의 복구 안내가 표시됐다고 했습니다. 다른 사람의 테스트에서는 Excel이 GridCraft 명령줄 도구 초기 버전으로 저장한 일부 파일을 열지 못했습니다.\n\nGridCraft 문서에 따르면 저장할 때 슬라이서와 타임라인이 제거됩니다."
+      "h": "534f7cbdfa69",
+      "t": "한 사용자는 그림이 포함된 통합 문서를 열 때 Excel에서 **복구하라는 메시지가 표시되는 문제**를 경험했습니다. 다른 사용자의 테스트에서는 GridCraft 명령줄 도구의 초기 버전으로 저장한 파일 중 일부를 Excel에서 열 수 없었습니다.\n\nGridCraft 문서에 따르면 저장할 때 슬라이서와 타임라인이 제거됩니다."
     },
     "rev:gridcraft:compat.evidence": {
       "h": "dab962d7769c",
@@ -260,6 +260,42 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:gridcraft:story:macros.heading": {
+      "h": "1c29db2033e6",
+      "t": "Excel 매크로는 계속 작동하나요?"
+    },
+    "rev:gridcraft:story:macros.b[0].t[0]": {
+      "h": "93ff7cb10315",
+      "t": "**매크로에 의존한다면 Excel을 계속 사용하세요.** GridCraft 문서에 따르면 자체적인 간단한 매크로는 기록할 수 있지만, Excel 매크로를 실행할 수는 없습니다."
+    },
+    "rev:gridcraft:story:macros.b[1].t[0]": {
+      "h": "e4c26578e077",
+      "t": "원본을 보관하세요. 웹 버전은 매크로 계산기 파일을 매크로 없이 .xlsx 파일로 저장했습니다."
+    },
+    "rev:gridcraft:story:macros.b[2].t[0]": {
+      "h": "8911ff0af55f",
+      "t": "명령줄 도구는 편집할 수 있었던 파일에서는 매크로를 유지했지만, 보호된 시트는 거부했습니다. 매크로가 Excel에서 계속 실행되는지, 데스크톱 편집기가 매크로를 유지하는지는 확인하지 않았습니다."
+    },
+    "rev:gridcraft:story:macros.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:gridcraft:story:macros.credit[1]": {
+      "h": "49c71de71f13",
+      "t": "GridCraft의 파일 형식 지원"
+    },
+    "rev:gridcraft:story:macros.credit[2]": {
+      "h": "6201111b83a0",
+      "t": " 및 "
+    },
+    "rev:gridcraft:story:macros.credit[3]": {
+      "h": "b967f55ad207",
+      "t": "자체 매크로"
+    },
+    "rev:gridcraft:story:macros.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "759894ffa10d",
       "t": "GridCraft에서 피벗 테이블을 만들 수 있나요?"
@@ -336,9 +372,17 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:gridcraft:story:compare-and-reshape.heading": {
+      "h": "63d8df8e1ba9",
+      "t": "월간 보고서를 새로 고칠 수 있나요?"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[0].t[0]": {
+      "h": "adb273c77cab",
+      "t": "**매달 반복하는 가져오기 작업에는 Excel을 계속 사용하세요.** GridCraft에는 Power Query가 없습니다. 한 번만 할 작업이라면 선택 사항인 Agent-Native 모드로 시트 두 개를 비교하거나 월별 열을 피벗 테이블용 행으로 바꿀 수 있습니다."
+    },
     "rev:gridcraft:story:charts.heading": {
-      "h": "f87f018c7ba8",
-      "t": "GridCraft에서 고객용 차트를 만들 수 있나요?"
+      "h": "b5ad34a9a347",
+      "t": "차트를 고객에게 보여줘도 괜찮을까요?"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "d6e9329536ef",
@@ -364,45 +408,9 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:gridcraft:story:macros.heading": {
-      "h": "b4cdeb851749",
-      "t": "GridCraft에서 Excel 매크로는 어떻게 되나요?"
-    },
-    "rev:gridcraft:story:macros.b[0].t[0]": {
-      "h": "93ff7cb10315",
-      "t": "**매크로에 의존한다면 Excel을 계속 사용하세요.** GridCraft 문서에 따르면 자체적인 간단한 매크로는 기록할 수 있지만, Excel 매크로를 실행할 수는 없습니다."
-    },
-    "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "e4c26578e077",
-      "t": "원본을 보관하세요. 웹 버전은 매크로 계산기 파일을 매크로 없이 .xlsx 파일로 저장했습니다."
-    },
-    "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "8911ff0af55f",
-      "t": "명령줄 도구는 편집할 수 있었던 파일에서는 매크로를 유지했지만, 보호된 시트는 거부했습니다. 매크로가 Excel에서 계속 실행되는지, 데스크톱 편집기가 매크로를 유지하는지는 확인하지 않았습니다."
-    },
-    "rev:gridcraft:story:macros.credit[0]": {
-      "h": "949b2bad4e06",
-      "t": "출처: "
-    },
-    "rev:gridcraft:story:macros.credit[1]": {
-      "h": "49c71de71f13",
-      "t": "GridCraft의 파일 형식 지원"
-    },
-    "rev:gridcraft:story:macros.credit[2]": {
-      "h": "6201111b83a0",
-      "t": " 및 "
-    },
-    "rev:gridcraft:story:macros.credit[3]": {
-      "h": "b967f55ad207",
-      "t": "자체 매크로"
-    },
-    "rev:gridcraft:story:macros.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
     "rev:gridcraft:story:big-files.heading": {
-      "h": "d269ae6fb67e",
-      "t": "GridCraft에서 아주 큰 통합 문서도 열 수 있나요?"
+      "h": "c1b2e08ca1aa",
+      "t": "GridCraft에서 대용량 통합 문서를 처리할 수 있나요?"
     },
     "rev:gridcraft:story:big-files.b[0].t[0]": {
       "h": "34b6f812cc8f",
@@ -439,14 +447,6 @@
     "rev:gridcraft:story:big-files.credit[6]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "rev:gridcraft:story:compare-and-reshape.heading": {
-      "h": "1a16d22ee7f8",
-      "t": "GridCraft가 월별 보고서용 Power Query를 대체할 수 있나요?"
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[0].t[0]": {
-      "h": "adb273c77cab",
-      "t": "**매달 반복하는 가져오기 작업에는 Excel을 계속 사용하세요.** GridCraft에는 Power Query가 없습니다. 한 번만 할 작업이라면 선택 사항인 Agent-Native 모드로 시트 두 개를 비교하거나 월별 열을 피벗 테이블용 행으로 바꿀 수 있습니다."
     },
     "rev:gridcraft:qa[0][0]": {
       "h": "ec4a5d53748f",
@@ -641,8 +641,8 @@
       "t": "두 앱 모두 자주 쓰는 수식을 계산합니다. GridCraft Mac 앱과 Excel에서 XLOOKUP으로 같은 가격을 찾았습니다."
     },
     "orig:excel:plans": {
-      "h": "ccd46cd776d7",
-      "t": "Microsoft 365 Personal은 월 $9.99, 연간 $99.99입니다. Excel 웹 버전은 무료입니다. 2026년 12월 확인."
+      "h": "20a08142575a",
+      "t": "Microsoft 365 Personal은 월 $9.99, 연 $99.99입니다. **Excel 웹 버전은 무료입니다.** 2026년 12월 확인."
     },
     "orig:excel:guideLink": {
       "h": "66c77e2f27a5",
@@ -657,12 +657,12 @@
       "t": "Microsoft Excel에서 열린 Microsoft의 Project Planner 템플릿"
     },
     "orig:excel:perf.summary": {
-      "h": "f17d1ffae2ff",
-      "t": "LibreOffice Calc는 재계산, 필터링, 정렬에서 앞섰습니다. Excel은 통합 문서를 저장하고 피벗 테이블을 새로 고치는 데 가장 빨랐습니다. Excel에서 정렬하는 데 거의 10초가 걸렸고 Calc와 GridCraft for Mac에서는 3초가 채 걸리지 않았습니다."
+      "h": "bc072fa02fc1",
+      "t": "**GridCraft와 LibreOffice Calc는 통합 문서를 3초도 안 되어 정렬했습니다.** Excel은 거의 10초가 걸렸습니다.\n\n요율을 변경하거나 목록을 필터링할 때도 Calc가 먼저 끝났습니다. 통합 문서 저장과 PivotTable 새로 고침은 Excel이 가장 빨랐습니다."
     },
     "orig:excel:perf.scope": {
-      "h": "b665c5e04e7b",
-      "t": "M4 Max 한 대의 Mac 앱에서 재계산, 필터링, 정렬, 피벗 테이블 새로 고침, 대용량 통합 문서 저장을 평가했습니다. Excel, LibreOffice Calc, GridCraft Mac 앱의 시간을 쟀습니다. Agent-Native는 GridCraft 웹 버전을 설치합니다."
+      "h": "4f06e3783db3",
+      "t": "같은 M4 Max에서 Excel, LibreOffice Calc, GridCraft의 처리 시간을 측정했습니다."
     },
     "orig:excel:perf.method": {
       "h": "55ea758c12af",
@@ -705,8 +705,8 @@
       "t": "Excel 통합 문서가 똑같이 보일까요?"
     },
     "orig:excel:st:project-planner.body": {
-      "h": "4791c0793b02",
-      "t": "**디자인 요소가 가장 많은 통합 문서부터 시험해 보세요.** Microsoft의 Project Planner 템플릿을 LibreOffice Calc와 GenOffice Sheets에서 열었습니다. Calc는 각 작업의 진행 상황을 보여주는 색 막대를 유지했지만, 줄무늬 막대는 채워진 상태로 표시했습니다. 이 페이지의 리뷰에서 확인할 수 있습니다. GenOffice Sheets는 숫자는 유지했지만 막대는 모두 사라졌습니다. 기간을 선택하는 상자는 검은색으로 채워졌습니다.\n\n**화면에서 제대로 보이지 않는 파일도 내부 데이터는 멀쩡할 수 있습니다.** GenOffice 명령줄 도구로 통합 문서 20개를 편집했고, 저장한 사본 대부분은 Excel에서 제대로 보였습니다. 서식이 사라졌다고 판단하기 전에 Excel에서 사본을 열어 보세요."
+      "h": "698fd15d8c7e",
+      "t": "**서식에 가장 많이 의존하는 통합 문서를 확인하세요.** Microsoft의 Project Planner에서 Calc는 진행률 막대는 유지했지만 줄무늬 막대는 단색으로 채웠습니다.\n\nGenOffice Sheets는 숫자는 유지했지만 막대를 모두 없앴고, 기간 선택기가 검은색으로 바뀌었습니다. 명령줄 도구로 저장한 사본은 대부분 Excel에서 정상적으로 보였으므로, 서식이 사라졌다고 판단하기 전에 Excel에서 파일을 다시 열어 보세요."
     },
     "orig:excel:st:project-planner.img[0].alt": {
       "h": "bd913c8b50ae",
@@ -721,8 +721,8 @@
       "t": "차트도 제대로 표시될까요?"
     },
     "orig:excel:st:sales-dashboard.body": {
-      "h": "3cabdb29f36e",
-      "t": "**일반 차트는 GenOffice Sheets에서도 제대로 표시됐습니다.** 이 페이지의 Excel 및 GenOffice 리뷰에서 영업 대시보드를 비교해 보세요. 막대, 꺾은선, 원형 차트와 합계 뒤의 음영이 유지됐습니다. 다만 마지막 열을 살펴보세요. 작은 추세선이 평평하게 표시되어 각 지역의 연간 변화를 확인할 수 없습니다.\n\n**덜 흔한 차트는 더 꼼꼼히 확인해야 합니다.** 파레토 차트는 LibreOffice Calc와 GenOffice Sheets에서 모두 빈 상태로 남았고, 깔때기 차트는 Calc에서 기울어진 모양으로 표시됐습니다. GridCraft 문서에 따르면 오차 막대를 추가하거나 축의 시작점과 끝점을 설정할 수 없습니다."
+      "h": "1a0264b31cae",
+      "t": "**GenOffice Sheets에서도 대시보드의 막대형, 꺾은선형, 원형 차트가 유지되었습니다.** 합계 뒤의 음영도 남았지만, 작은 추세선은 평평해져 각 지역의 진행 상황을 알아보기 어려웠습니다.\n\n**자주 쓰이지 않는 차트는 더 자세히 확인해야 합니다.** Pareto 차트는 Calc와 GenOffice Sheets에서 빈 상태로 남았고, 깔때기형 차트는 Calc에서 기울어져 표시되었습니다.\n\nGridCraft에 따르면 오차 막대를 추가하거나 축의 시작점과 끝점을 설정할 수 없습니다."
     },
     "orig:excel:st:sales-dashboard.credit[0]": {
       "h": "949b2bad4e06",
@@ -745,8 +745,8 @@
       "t": "피벗 테이블을 계속 만들 수 있나요?"
     },
     "orig:excel:st:pivottable-totals.body": {
-      "h": "82d1dc0ebc35",
-      "t": "**네. GridCraft Mac 앱의 합계는 Excel과 달러 단위까지 일치했습니다.** 같은 영업 목록을 지역 및 월별로 두 앱에서 합산했습니다. Excel은 날짜를 자동으로 월별로 묶었습니다. GridCraft에서는 날짜를 열로 옮기고 직접 Group by Months를 선택해야 합니다. 그림은 GridCraft 웹 버전 0.20.0을 보여줍니다. Agent-Native가 설치하는 버전입니다.\n\n**Excel로 다시 가져갈 파일은 사본을 확인하세요.** GridCraft Mac 앱에서 저장한 피벗 테이블을 Excel에서 열었더니 숫자는 맞았지만 달러 기호가 사라졌습니다. LibreOffice Calc에도 피벗 테이블 기능이 있으며, 속도 테스트에서 하나를 새로 고쳤습니다. GenOffice Sheets에서는 사용해 보지 않았습니다. Univer Sheets에서는 무료 모드로 한 번만 요약 표를 만들 수 있습니다."
+      "h": "7336d9f16cfa",
+      "t": "**Mac에서 GridCraft의 지역별 및 월별 매출 합계는 Excel과 일치했습니다.** 그림에는 Get에서 설치하는 웹 편집기가 표시되어 있습니다.\n\nExcel은 날짜를 자동으로 그룹화했습니다. GridCraft에서는 날짜를 Columns로 옮긴 다음 Group by Months를 선택하세요.\n\n**공유하기 전에 사본을 다시 열어 보세요.** Mac에서 만든 PivotTable은 Excel에서 숫자는 유지했지만 달러 기호가 사라졌습니다.\n\n속도 테스트에서는 Calc가 PivotTable을 새로 고쳤고, GenOffice Sheets에서는 사용해 보지 않았습니다. Univer의 무료 Quick pivot 모드는 일회성 요약을 만듭니다."
     },
     "orig:excel:st:pivottable-totals.img[0].alt": {
       "h": "0503b3f38118",
@@ -755,30 +755,6 @@
     "orig:excel:st:pivottable-totals.img[1].alt": {
       "h": "645992b16433",
       "t": "같은 총합 $147,567이 표시된 GridCraft 웹 버전의 피벗 테이블"
-    },
-    "hl:gridcraft[0].text": {
-      "h": "783e323325be",
-      "t": "매우 빠른 앱, LibreOffice보다 훨씬 낫습니다"
-    },
-    "hl:gridcraft[0].source": {
-      "h": "3b4cf2f27654",
-      "t": "Linux 앱 스토어 리뷰, 2026"
-    },
-    "hl:gridcraft[1].text": {
-      "h": "c603babde309",
-      "t": "Ubuntu 26.04. 앱을 열면 검은 화면만 나오고 ... 아무것도 없습니다."
-    },
-    "hl:gridcraft[1].source": {
-      "h": "3b4cf2f27654",
-      "t": "Linux 앱 스토어 리뷰, 2026"
-    },
-    "hl:gridcraft[2].text": {
-      "h": "ba6509e88d7f",
-      "t": "큰 스프레드시트에서 셀을 선택할 때 특히 이동 중 약간의 지연이 느껴졌습니다."
-    },
-    "hl:gridcraft[2].source": {
-      "h": "2c40a23d08c2",
-      "t": "MakeUseOf, 2026"
     }
   }
 }

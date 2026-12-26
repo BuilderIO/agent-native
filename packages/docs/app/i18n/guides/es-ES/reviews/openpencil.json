@@ -4,10 +4,6 @@
       "h": "c9403486a40c",
       "t": "Reseña de OpenPencil 2027: ¿puede sustituir a Figma?"
     },
-    "rev:openpencil:desc": {
-      "h": "c17bf64a2726",
-      "t": "OpenPencil abre y guarda archivos locales de Figma (.fig) gratis en Mac, Windows, Linux y el navegador, pero no permite crear prototipos interactivos con varias pantallas, usar plugins de Figma ni compartir bibliotecas de equipo."
-    },
     "rev:openpencil:edition": {
       "h": "c4815e2d0f82",
       "t": "Diciembre de 2026 · Comprobaciones de archivos en la aplicación de escritorio OpenPencil 0.18.0. Get instala una versión web dentro de Agent-Native."
@@ -15,38 +11,6 @@
     "rev:openpencil:intro": {
       "h": "8b033493b835",
       "t": "Si usa Figma, reconocerá las capas de la izquierda y los ajustes de la selección de la derecha. Puede editar un archivo .fig local sin tener una cuenta, pero compruebe el resultado en Figma antes de enviarlo."
-    },
-    "rev:openpencil:v.intro": {
-      "h": "bf24575fffbc",
-      "t": "OpenPencil es una aplicación de diseño gratuita para Mac, Windows, Linux y el navegador. **Es práctica cuando le envían diseños para revisarlos, retocarlos o exportarlos.** Notará sus limitaciones al presentar un flujo o crear un sistema de diseño."
-    },
-    "rev:openpencil:v.good[0]": {
-      "h": "2e74626fb2d1",
-      "t": "**No hay que convertir los archivos.** OpenPencil trabaja directamente con el formato de Figma. Use Guardar como para conservar sus cambios por separado del original."
-    },
-    "rev:openpencil:v.good[1]": {
-      "h": "3962e0080901",
-      "t": "**Puede trabajar sin conexión.** Puede editar diseños locales sin iniciar sesión."
-    },
-    "rev:openpencil:v.good[2]": {
-      "h": "94a7ca1bbdb9",
-      "t": "**La IA es opcional.** La guía de OpenPencil indica que puede usar su propia clave de IA de pago o, en la aplicación de escritorio, un plan de ChatGPT. No hemos probado ninguna de las dos opciones y puede dejar desactivado el chat de IA."
-    },
-    "rev:openpencil:v.bad[0]": {
-      "h": "eefa05c197f1",
-      "t": "**Sus clientes no pueden recorrer flujos de varias pantallas con clics.** Todavía no se admiten enlaces entre pantallas de un prototipo. Algunos componentes, como menús o interruptores, pueden responder en la vista previa y las diapositivas se pueden presentar, pero ninguna de estas opciones sustituye a un prototipo interactivo como los de Figma o FigCraft."
-    },
-    "rev:openpencil:v.bad[1]": {
-      "h": "ed1b2b55ca51",
-      "t": "**Compruebe el diseño en Figma antes de darlo por bueno.** Los 11 archivos que pudimos evaluar se veían distintos en OpenPencil, aunque 19 de las 20 copias devueltas coincidían en Figma, salvo por nuestra edición."
-    },
-    "rev:openpencil:v.bad[2]": {
-      "h": "4f602d07b041",
-      "t": "**Pueden faltar imágenes.** En un diseño, OpenPencil mostró dos imágenes como cuadros grises y omitió el logotipo de Figma. En otro archivo, mostró a cinco ciclistas como siluetas negras, mientras que FigCraft mostraba sus camisetas de colores."
-    },
-    "rev:openpencil:v.bad[3]": {
-      "h": "f528596f722c",
-      "t": "**Crear un sistema de diseño requiere más trabajo.** No puede buscar y reemplazar texto en todo un diseño ni crear nuevos estilos de texto y color. Tampoco se conectan las bibliotecas compartidas de Figma."
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -56,25 +20,13 @@
       "h": "345214d188ce",
       "t": "OpenPencil resulta práctico para editar una copia de un archivo de Figma. Siga usando Figma para los prototipos interactivos y las bibliotecas compartidas del equipo."
     },
-    "rev:openpencil:slides[0].alt": {
-      "h": "0bf34024dfb1",
-      "t": "Una tarjeta inventada de un ferry de fin de semana en OpenPencil. Al seleccionar la insignia naranja Boarding y hacer clic en el signo más junto a Fill, se añade un relleno gris que tapa el naranja. Deshacer en el menú Edit devuelve el color naranja."
-    },
-    "rev:openpencil:slides[0].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Una tarjeta inventada de un ferry de fin de semana en OpenPencil. Al seleccionar la insignia naranja Boarding y hacer clic en el signo más junto a Fill, se añade un relleno gris que tapa el naranja. Deshacer en el menú Edit devuelve el color naranja."
-    },
-    "rev:openpencil:slides[1].alt": {
-      "h": "465b3d864ef8",
-      "t": "OpenPencil con tres diseños juntos en el lienzo: un programa de exposición, un cartel y una entrada, todos con la estampa de Hokusai del monte Fuji. Las páginas y capas aparecen a la izquierda, y los ajustes de diseño, a la derecha."
-    },
     "rev:openpencil:headline": {
       "h": "c0a022bbf5d6",
       "t": "¿Qué cambia al dejar Figma?"
     },
     "rev:openpencil:body": {
-      "h": "dbdec9bd46d3",
-      "t": "**Editar un diseño existente es más fácil que crear un sistema de diseño desde cero.** Los estilos que ya hay en un archivo siguen funcionando y las variables sirven para colores y tamaños, pero todavía no se pueden crear estilos nuevos de texto o color."
+      "h": "053838e24f42",
+      "t": "**Las capas de la izquierda y los ajustes de selección de la derecha te resultarán familiares.** Puedes reutilizar estilos existentes y definir variables para colores y tamaños, pero no puedes crear estilos nuevos de texto o color."
     },
     "rev:openpencil:result": {
       "h": "bbba2aaca188",
@@ -93,16 +45,64 @@
       "t": "La documentación incluye el diseño automático, los componentes y las variables, **pero todavía no se admiten enlaces entre pantallas de un prototipo.** La versión de Agent-Native tampoco incluye salas en directo ni bibliotecas alojadas."
     },
     "rev:openpencil:takeaway": {
-      "h": "d97a37dc8957",
-      "t": "**Pásese a OpenPencil si sobre todo revisa diseños, hace pequeños cambios o exporta imágenes.** Puede trabajar con un archivo local de Figma sin tener una cuenta. **Siga con Figma si presenta prototipos, depende de los plugins o comparte una biblioteca de equipo.**"
+      "h": "2114e5e4727b",
+      "t": "**Elige OpenPencil para hacer pequeños cambios y exportar archivos locales de Figma sin tener una cuenta.** Sigue con Figma para crear prototipos y usar plugins y bibliotecas compartidas."
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
       "t": "Una persona usa OpenPencil en lugar de Figma. A otra le pareció lento para hacer bocetos."
     },
+    "rev:openpencil:desc": {
+      "h": "5f707b0a6ba1",
+      "t": "OpenPencil te permite editar gratis archivos locales de Figma. Descubre cómo gestiona los cambios de diseño y qué echarás en falta de los prototipos, los plugins y las bibliotecas de equipo."
+    },
+    "rev:openpencil:v.intro": {
+      "h": "2cd18e4ba8e3",
+      "t": "**OpenPencil es práctico cuando alguien te envía un archivo de Figma para revisarlo, retocarlo o exportarlo.** Notarás sus limitaciones al presentar un flujo o crear un sistema de diseño."
+    },
+    "rev:openpencil:v.good[0]": {
+      "h": "0d04df1d7c84",
+      "t": "**No hace falta convertir nada.** Usa Guardar como para guardar los cambios en otro archivo de Figma."
+    },
+    "rev:openpencil:v.good[1]": {
+      "h": "3962e0080901",
+      "t": "**Puede trabajar sin conexión.** Puede editar diseños locales sin iniciar sesión."
+    },
+    "rev:openpencil:v.good[2]": {
+      "h": "f02c1a7063d4",
+      "t": "**La IA es opcional.** OpenPencil ofrece claves de servicios de pago y una conexión de escritorio con ChatGPT. No probamos ninguna de las dos opciones."
+    },
+    "rev:openpencil:v.bad[0]": {
+      "h": "de9dfadb5c0e",
+      "t": "**Los clientes no pueden hacer clic para recorrer un flujo.** Los botones y menús pueden responder en una vista previa y puedes presentar diapositivas, pero para enlazar pantallas completas usa Figma o FigCraft."
+    },
+    "rev:openpencil:v.bad[1]": {
+      "h": "f0fe77ad58ae",
+      "t": "**Revisa el diseño en Figma antes de darlo por bueno.** Los archivos que se veían distintos en OpenPencil a menudo volvían a verse bien en Figma."
+    },
+    "rev:openpencil:v.bad[2]": {
+      "h": "d64ee0e8e0ae",
+      "t": "**Las imágenes pueden desaparecer o perder el color.** En un diseño vimos dos recuadros grises y un logotipo de Figma que había desaparecido. En otro, vimos cinco ciclistas en silueta negra, aunque en FigCraft llevaban camisetas de colores."
+    },
+    "rev:openpencil:v.bad[3]": {
+      "h": "643f6375dcd1",
+      "t": "**Crear un sistema de diseño requiere trabajo adicional.** No puedes sustituir texto en todo un diseño, crear estilos nuevos de texto o color ni conectarte a las bibliotecas de Figma."
+    },
+    "rev:openpencil:slides[0].alt": {
+      "h": "0bf34024dfb1",
+      "t": "Una tarjeta inventada de un ferry de fin de semana en OpenPencil. Al seleccionar la insignia naranja Boarding y hacer clic en el signo más junto a Fill, se añade un relleno gris que tapa el naranja. Deshacer en el menú Edit devuelve el color naranja."
+    },
+    "rev:openpencil:slides[0].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "Una tarjeta inventada de un ferry de fin de semana en OpenPencil. Al seleccionar la insignia naranja Boarding y hacer clic en el signo más junto a Fill, se añade un relleno gris que tapa el naranja. Deshacer en el menú Edit devuelve el color naranja."
+    },
+    "rev:openpencil:slides[1].alt": {
+      "h": "128fbccdb97e",
+      "t": "OpenPencil con tres diseños uno al lado del otro en el lienzo: un programa de exposición, un cartel y una entrada, todos con la estampa de Hokusai del monte Fuji. El mod opcional Export sets añade a la derecha el botón PNG 1×, 2×, 3× y SVG."
+    },
     "rev:openpencil:perf": {
-      "h": "7b69ff45fc48",
-      "t": "FigCraft abrió nuestro diseño grande en unos 1.5 segundos; OpenPencil tardó unos 12.6. Copiar todo el contenido de la página le llevó 0.6 segundos a FigCraft y 4.5 a OpenPencil. Exportar un marco como PNG grande tardó 1.2 y 2 segundos, respectivamente. Lo notará más al abrir archivos grandes. Probamos un solo diseño con 9,704 capas, así que un archivo pequeño puede ofrecer una experiencia mucho más parecida. FigCraft se ejecutó en el navegador desde una copia en un Mac alquilado, por lo que sus tiempos no incluyen la carga de la aplicación web. Figma y Agent-Native Design no formaron parte de esta prueba."
+      "h": "366dd32ef431",
+      "t": "Si cambias de un archivo grande a otro durante todo el día, **FigCraft es lo que más tiempo te ahorra al abrirlos**. Nuestro diseño se abrió en unos 1.5 segundos en FigCraft y en 12.6 en OpenPencil.\n\nFigCraft también copió la página más rápido, pero la diferencia fue menor al exportar un PNG. Figma y Agent-Native Design no formaron parte de esta prueba."
     },
     "rev:openpencil:method[0][0]": {
       "h": "30bef1721906",
@@ -141,8 +141,8 @@
       "t": "la guía MCP de Figma"
     },
     "rev:openpencil:method[5][4]": {
-      "h": "57271db69bb6",
-      "t": ". No ejecutamos ninguno de los dos servidores."
+      "h": "ba60e179e74d",
+      "t": ". El servidor local de OpenPencil necesita la aplicación de escritorio o una configuración de desarrollo. No funciona con las instalaciones de la edición web Get. No ejecutamos ninguno de los dos servidores."
     },
     "rev:openpencil:method[6][0]": {
       "h": "35d0bddfe9ac",
@@ -165,8 +165,8 @@
       "t": "¿Puede un compañero abrir el archivo en Figma?"
     },
     "rev:openpencil:compat.body": {
-      "h": "a442126490af",
-      "t": "La guía de OpenPencil advierte que los colores, el texto y partes de los componentes pueden cambiar en diseños complejos aunque no los haya editado."
+      "h": "931185351562",
+      "t": "La guía de OpenPencil advierte que **los colores, el texto y algunas partes de los componentes pueden cambiar** en diseños complejos, aunque no los hayas editado."
     },
     "rev:openpencil:compat.evidence": {
       "h": "e818ccb1977c",
@@ -213,16 +213,16 @@
       "t": "No puede instalar los plugins de Figma; alguien que sepa programar puede ejecutar pequeños scripts de Figma en su lugar."
     },
     "rev:openpencil:story:edit-a-figma-file.heading": {
-      "h": "5fdba259f9a0",
-      "t": "¿Puede corregir algo en un archivo de Figma con OpenPencil?"
+      "h": "e4ba303ef0d7",
+      "t": "¿Se puede cambiar el texto de un archivo de Figma?"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "af701430878b",
-      "t": "**OpenPencil es una buena opción para cambiar rápidamente un texto.** Puede editar un archivo .fig local sin tener una cuenta y guardar una copia. Al volver a Figma, 19 de las 20 copias coincidían con el original, salvo por nuestra edición."
+      "h": "c8f12ccc67ee",
+      "t": "**OpenPencil va bien para hacer cambios rápidos de texto.** Al abrir las copias en Figma, pudimos seguir editando todos los títulos que habíamos cambiado."
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "ef4aa2ac0ccc",
-      "t": "Los 11 diseños que pudimos evaluar se veían distintos en OpenPencil, así que compruebe el diseño final en Figma. En este archivo de IT-Wallet, la aplicación para Mac señaló cinco fuentes ausentes o sustituidas, lo que puede cambiar dónde se parte una línea."
+      "h": "4b6ad681cc43",
+      "t": "Revisa la disposición final en Figma, porque los archivos pueden verse distintos en OpenPencil. En este diseño de IT-Wallet, OpenPencil señaló cinco fuentes ausentes o sustituidas, suficientes para cambiar los saltos de línea."
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -249,12 +249,12 @@
       "t": "¿Puede gestionar un sistema de diseño en OpenPencil?"
     },
     "rev:openpencil:story:design-system.b[0].t[0]": {
-      "h": "ee2a9c921a31",
-      "t": "**Es más fácil reutilizar un componente que gestionar una biblioteca de equipo.** En este encabezado de IT-Wallet, la aplicación para Mac muestra opciones para Color, Navigation y User Status. OpenPencil también señaló cinco fuentes ausentes o sustituidas en este archivo."
+      "h": "ba8b28f8c8f9",
+      "t": "**Reutilizar un componente es más fácil que gestionar una biblioteca de equipo.** El encabezado de IT-Wallet tiene opciones de Color, Navegación y Estado del usuario, pero siguen aplicándose las mismas cinco advertencias sobre fuentes."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "586f309cd278",
-      "t": "La guía de OpenPencil indica que los estilos existentes siguen funcionando, pero no se pueden crear estilos nuevos de texto ni de color. Si su equipo espera que un cambio en una biblioteca se aplique a todos los archivos, siga usando Figma. OpenPencil no puede conectarse a las bibliotecas compartidas de Figma."
+      "h": "8549fe492fd1",
+      "t": "OpenPencil dice que puedes reutilizar estilos, pero no crear estilos nuevos de texto o color. Sigue con Figma para aplicar un cambio en varios archivos, ya que OpenPencil no se puede conectar a las bibliotecas compartidas de Figma."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -277,12 +277,12 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:spacing.heading": {
-      "h": "4a1e67c71dbc",
-      "t": "¿Le resulta familiar el diseño automático si usa Figma?"
+      "h": "d3aaf5cc0b3a",
+      "t": "¿Dónde están los controles de espaciado?"
     },
     "rev:openpencil:story:spacing.b[0].t[0]": {
-      "h": "87853bd70e98",
-      "t": "**En Figma es más fácil encontrar los controles de espaciado.** Las dos aplicaciones los tienen, pero Figma los etiqueta como Gap y Padding, mientras que OpenPencil usa iconos. Esto importa si aún está aprendiendo la diferencia entre separar elementos y añadir espacio alrededor de los bordes."
+      "h": "51666d4582eb",
+      "t": "**Figma indica el espacio entre elementos y el margen interior que los rodea.** OpenPencil usa iconos para ambos, lo que puede ralentizarte mientras aprendes a usarlo."
     },
     "rev:openpencil:story:spacing.b[1].t[0]": {
       "h": "70d960d28e9b",
@@ -321,16 +321,16 @@
       "t": "**Un desarrollador puede consultar los ajustes tipográficos en cualquiera de las dos aplicaciones.** Ambas muestran el mismo encabezado de 40 píxeles, un interlineado de 48 píxeles y un gris oscuro."
     },
     "rev:openpencil:story:developer-handoff.b[1].t[0]": {
-      "h": "987e57eb8bd1",
-      "t": "Figma muestra CSS, pero aquí la última línea queda cortada. La edición web de OpenPencil muestra Design JSX."
+      "h": "0c86bb622012",
+      "t": "Figma muestra CSS, aunque aquí se corta la última línea. OpenPencil muestra Design JSX."
     },
     "rev:openpencil:story:developer-handoff.b[2].t[0]": {
       "h": "46c4c16e81c9",
       "t": "Para consultar medidas en todo un diseño, Figma ofrece una vista de inspección más completa, y el modo Dev completo requiere un asiento Dev o Full. OpenPencil documenta la exportación a HTML, React y Vue, pero no hemos probado a reutilizar ese código."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "7336298e2ce6",
-      "t": "**Si usa un asistente de programación con IA, la edición importa.** El servidor MCP de Figma puede pasarle un diseño, mientras que el servidor MCP local de OpenPencil necesita la aplicación de escritorio o un entorno de desarrollo y no funciona en la edición web Get."
+      "h": "08ffd4965008",
+      "t": "**OpenPencil necesita una configuración aparte para MCP.** Tanto Figma como OpenPencil ofrecen servidores MCP que pueden enviar un diseño a un asistente de programación con IA."
     },
     "rev:openpencil:story:developer-handoff.b[4].img[0].alt": {
       "h": "4eeb5eebb8db",
@@ -361,8 +361,8 @@
       "t": "¿Hay dos aplicaciones llamadas OpenPencil?"
     },
     "rev:openpencil:qa[0][1]": {
-      "h": "96b4034b0404",
-      "t": "**Sí, y no tienen relación entre sí.** Esta se encuentra en openpencil.dev y funciona con archivos de Figma. La otra usa su propio formato de archivo, así que compruebe la dirección antes de descargarla."
+      "h": "e1fe2369925b",
+      "t": "**Sí, el editor de openpencil.dev funciona con archivos de Figma.** La aplicación no relacionada usa su propio formato, así que comprueba la dirección antes de descargarla."
     },
     "rev:openpencil:qa[0][2]": {
       "h": "4c0dd0b5c56c",
@@ -421,8 +421,8 @@
       "t": "¿Puedo usar OpenPencil gratis para trabajos de pago?"
     },
     "rev:openpencil:qa[5][1]": {
-      "h": "f857f6666aab",
-      "t": "**Sí.** La aplicación es de código abierto con una licencia que permite el uso comercial y no limita la cantidad de archivos. Sus planes opcionales en la nube añaden almacenamiento, más editores y créditos de IA."
+      "h": "dc43b4f5ac19",
+      "t": "**Sí, la licencia de código abierto permite trabajar con proyectos de pago y no limita la cantidad de archivos.** Los planes opcionales en la nube añaden almacenamiento, editores y créditos de IA."
     },
     "rev:openpencil:qa[5][2]": {
       "h": "ec1b5048a618",
@@ -553,16 +553,16 @@
       "t": "para equipos que quieren un servidor de diseño de código abierto y prototipos"
     },
     "orig:figma:perf.summary": {
-      "h": "7b69ff45fc48",
-      "t": "FigCraft abrió nuestro diseño grande en unos 1.5 segundos; OpenPencil tardó unos 12.6. Copiar todo lo que había en la página llevó 0.6 segundos en FigCraft y 4.5 en OpenPencil. Exportar un marco como PNG grande tardó 1.2 segundos y 2 segundos, respectivamente. Se nota sobre todo al abrir archivos grandes. Era un único diseño con 9,704 capas, así que un archivo pequeño puede dar resultados mucho más parecidos. FigCraft se ejecutó en el navegador desde una copia en un Mac alquilado, por lo que sus tiempos no incluyen la carga de la aplicación web. Figma y Agent-Native Design no se incluyeron en esta prueba."
+      "h": "366dd32ef431",
+      "t": "Si cambias de un archivo grande a otro durante todo el día, **FigCraft es lo que más tiempo te ahorra al abrirlos**. Nuestro diseño se abrió en unos 1.5 segundos en FigCraft y en 12.6 en OpenPencil.\n\nFigCraft también copió la página más rápido, pero la diferencia fue menor al exportar un PNG. Figma y Agent-Native Design no formaron parte de esta prueba."
     },
     "orig:figma:perf.scope": {
       "h": "4caf44f3fb55",
       "t": "Tiempos medianos de tres tareas en un diseño · 25 de diciembre de 2026"
     },
     "orig:figma:perf.method": {
-      "h": "8deb3152cb41",
-      "t": "Medimos OpenPencil 0.18.0 (su app para Mac) y FigCraft 0.20.0 (en Chrome 159) el 25 de diciembre de 2026, en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2) y sin conexión a Internet. Ambas apps abrieron el mismo diseño público con 9,704 capas y 36 imágenes. Cada app realizó cada tarea tres veces. Los tiempos de apertura de OpenPencil fueron muy dispares, así que ambas apps abrieron el diseño dos veces más. Se toma el tiempo intermedio. Cada app recibe una décima de segundo por tarea, sin penalización."
+      "h": "c44c71bc7fdc",
+      "t": "El 25 de diciembre de 2026, cronometramos OpenPencil 0.18.0 (su aplicación para Mac) y FigCraft 0.20.0 (en Chrome 159) en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2), sin conexión a internet. Probamos un solo diseño con 9,704 capas y 36 imágenes, así que los archivos pequeños podrían dar resultados más parecidos. FigCraft se ejecutó desde una copia local, por lo que sus tiempos no incluyen la carga de la aplicación web. Cada aplicación realizó cada tarea tres veces. Los tiempos de apertura de OpenPencil variaron mucho, así que ambas aplicaciones abrieron el diseño dos veces más. Cuenta el tiempo intermedio. Cada aplicación recibe una décima de segundo por tarea sin penalización."
     },
     "orig:figma:perf.limits": {
       "h": "3a7538203c91",
@@ -605,8 +605,8 @@
       "t": "Muy pocas opiniones"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "42aeeae76c56",
-      "t": "La versión de producción de Agent-Native Design necesita una base de datos alojada y ajustes de inicio de sesión, así que no pudimos medirla en local como FigCraft y OpenPencil."
+      "h": "aa305bf95450",
+      "t": "Al ejecutarse localmente, Agent-Native Design abrió y duplicó nuestro diseño grande, pero la exportación a PNG necesita un componente adicional del navegador que no formaba parte de nuestra configuración. Para compararlo con FigCraft y OpenPencil, necesitamos medir las tres tareas, así que no lo hemos cronometrado."
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
       "h": "51e3a01219f2",

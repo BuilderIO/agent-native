@@ -657,8 +657,8 @@
       "t": "Wählen Sie eine Ebene oder einen Rahmen aus, klicken Sie neben Export auf +, öffnen Sie Presets und wählen Sie PNG 1x, 2x, 3x. Klicken Sie auf Export, um die Dateien zu speichern."
     },
     "mod:figcraft-merge-shades:intro": {
-      "h": "c9b85b9f5e7e",
-      "t": "Fassen Sie nahezu gleiche Farben zu einem Farbton pro Gruppe zusammen, damit eine Datei nicht fünf Varianten desselben Grautons enthält."
+      "h": "ff8a8ef51c3c",
+      "t": "**Fassen Sie ähnliche Farben in einer Auswahl zusammen** und behalten Sie die beabsichtigten Unterschiede bei."
     },
     "mod:figcraft-merge-shades:points.0": {
       "h": "27c77b52a79e",
@@ -713,8 +713,8 @@
       "t": "Doppelklicken Sie auf eine Karte, um sie zu vergrößern. Klicken Sie auf ihre Beschriftung, um zu den Tabs zurückzukehren und den zugehörigen Editor auszuwählen."
     },
     "mod:vscode-canvas:howTo": {
-      "h": "a3e9ec117ff7",
-      "t": "Drücken Sie auf dem Mac Control-Command-M (anderswo Ctrl+Alt+Space) oder wählen Sie View → Appearance → Toggle Canvas. Drücken Sie dieselbe Tastenkombination, um zu den Tabs zurückzukehren."
+      "h": "391ef6a6ba3c",
+      "t": "Wählen Sie View → Appearance → Toggle Canvas. Wählen Sie es erneut, um zu den Tabs zurückzukehren."
     },
     "mod:vscode-live-component:intro": {
       "h": "e309ecc4378f",
@@ -777,8 +777,8 @@
       "t": "Nur unveränderte Abschnitte mit mindestens zehn Codezeilen werden eingeklappt. Vergleiche mit mehr als 200,000 Zeilen oder 12 Millionen Zeichen sind zu groß. Kopierter Code sowie Code mit geänderter Einrückung oder Zeilenenden wird nicht als verschoben angezeigt."
     },
     "mod:vscode-code-move:howTo": {
-      "h": "0efdb7f2e647",
-      "t": "Öffnen Sie Änderungen aus mehreren Dateien in einem Diff und drücken Sie Option-F7 (Alt+F7 anderswo), oder verwenden Sie die Pfeilschaltfläche in der Titelleiste des Editors. Klicken Sie auf einer eingeklappten Zeile auf einen Dateinamen, um zum anderen Ende zu springen."
+      "h": "3f0a9a7280c8",
+      "t": "Öffnen Sie Änderungen aus mehreren Dateien in einem Diff und drücken Sie Option-F7, oder nutzen Sie die Pfeilschaltfläche in der Titelleiste des Editors. Klicken Sie auf einen Dateinamen in einer eingeklappten Zeile, um zum anderen Ende zu springen."
     },
     "mod:vscode-pr-map:intro": {
       "h": "f76983e24cd8",
@@ -801,8 +801,8 @@
       "t": "Ein LCOV-Coverage-Bericht kann Zeilen danach einfärben, ob ein Test sie ausgeführt hat."
     },
     "mod:vscode-pr-map:howTo": {
-      "h": "1a5ddfdffd49",
-      "t": "Wählen Sie Pull Request Map: Open Comparison in der Command Palette, fügen Sie die Adresse eines öffentlichen Pull Requests ein oder geben Sie Revisionen wie main...HEAD ein. Drücken Sie dann Control-Command-M, um die Übersicht anzuzeigen. Drücken Sie Option-Command-R, um eine Datei als geprüft zu markieren."
+      "h": "4bb6d05ea3d7",
+      "t": "Wählen Sie Pull Request Map: Open Comparison in der Command Palette, fügen Sie die Adresse eines öffentlichen Pull Requests ein oder geben Sie Revisionen wie main...HEAD ein und öffnen Sie dann den Vergleich. Wählen Sie bei ausgeschaltetem Canvas in der Palette Pull Request Map: Toggle Map. Drücken Sie Option-Command-R, um eine Datei als geprüft zu markieren."
     },
     "mod:vscode-peel-stack:intro": {
       "h": "1351b8a011ca",
@@ -1025,20 +1025,20 @@
       "t": "Senden Sie wie gewohnt. Wenn Check before sending angezeigt wird, wählen Sie Edit prompt, um den Text zu überarbeiten, oder Send anyway, um ihn unverändert zu senden."
     },
     "mod:openclaw-session-brief-export:intro": {
-      "h": "3f4c163b3d2f",
-      "t": "Mit Copy a handoff werden Ihre erste Anfrage und die letzten beiden Gesprächsrunden als bearbeitbarer Text zusammengestellt, den Sie anderswo einfügen können. Geheimnisse werden vor dem Kopieren durch [REDACTED] ersetzt."
+      "h": "40bac7f3acfc",
+      "t": "Copy a handoff verwandelt Ihre erste Anfrage und die letzten beiden Runden in **einen Auszug, den Sie vor dem Teilen bearbeiten können**. Nur Geheimnisse, die erkannten Mustern entsprechen, werden durch [REDACTED] ersetzt."
     },
     "mod:openclaw-session-brief-export:points.0": {
       "h": "d5e22c7069d8",
       "t": "Jede Gesprächsrunde ist auf 600 Zeichen begrenzt."
     },
     "mod:openclaw-session-brief-export:points.1": {
-      "h": "9f85afdb1c5d",
-      "t": "Bearbeiten Sie den Auszug im Dialog Copy a handoff vor dem Kopieren. Wenn der Zugriff auf die Zwischenablage verweigert wird, bleibt der Text markiert, damit Sie ihn manuell kopieren können."
+      "h": "5aeefa6496e3",
+      "t": "Wenn der Zugriff auf die Zwischenablage verweigert wird, bleibt der Text zum manuellen Kopieren markiert."
     },
     "mod:openclaw-session-brief-export:howTo": {
-      "h": "d11170f93520",
-      "t": "Öffnen Sie das Sitzungsmenü und wählen Sie Copy a handoff, oder drücken Sie Alt+Shift+E. Bearbeiten Sie den Auszug und wählen Sie Copy."
+      "h": "cc81b93cf29c",
+      "t": "Wählen Sie Copy a handoff im Sitzungsmenü oder drücken Sie Alt+Shift+E. Prüfen Sie den Auszug auf private Angaben und entfernen Sie sie, bevor Sie Copy wählen."
     },
     "mod:opencode-diff-bookmarks:intro": {
       "h": "92b75c212ded",

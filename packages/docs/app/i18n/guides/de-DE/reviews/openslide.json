@@ -4,17 +4,57 @@
       "h": "50a9bd47b89c",
       "t": "Open-Slide-Test: Kann es PowerPoint 2027 ersetzen?"
     },
-    "rev:openslide:desc": {
-      "h": "6b440dc88cfa",
-      "t": "Open Slide erstellt neue Präsentationen im Breitbildformat, entweder manuell in Agent-Native oder über Claude Code und Codex im Terminal. Bestehende PowerPoint-Dateien (.pptx) lassen sich nicht importieren."
-    },
     "rev:openslide:edition": {
       "h": "0f362384e0c5",
       "t": "Dezember 2026 · Open Slide 2.6.0"
     },
+    "rev:openslide:choice": {
+      "h": "7d3b35f3ae43",
+      "t": "Ein kostenloses Präsentationstool mit manueller Bearbeitung in Agent-Native und KI-Entwürfen im Terminal"
+    },
+    "rev:openslide:reason": {
+      "h": "20982bd3dd60",
+      "t": "Für neue Vorträge im Breitbildformat: Die Agent-Native-Version ermöglicht die manuelle Bearbeitung auf dem Gerät, die Terminal-Version arbeitet mit Claude Code oder Codex zusammen."
+    },
+    "rev:openslide:headline": {
+      "h": "3296141e3976",
+      "t": "Wie schneidet es im Vergleich zu PowerPoint ab?"
+    },
+    "rev:openslide:body": {
+      "h": "56988f9393c1",
+      "t": "**Sie können Text auf der Folie wie in PowerPoint bearbeiten, aber der Einstieg in eine Präsentation ist anders.** In Agent-Native bearbeiten Sie eine Beispielpräsentation von Hand. Die Terminal-Version verbindet einen Browser mit Claude Code oder Codex."
+    },
+    "rev:openslide:result": {
+      "h": "e9b68e959122",
+      "t": "Die Terminal-Version läuft im Browser. Ihre Präsentation bleibt in einem Ordner auf Ihrem Computer."
+    },
+    "rev:openslide:snag": {
+      "h": "3785466cffa0",
+      "t": "Für die Version mit Agent-Panel installieren Sie Node.js und lassen während der Arbeit ein Terminalfenster geöffnet."
+    },
+    "rev:openslide:comparison": {
+      "h": "c3cfb8ca5ffb",
+      "t": "Kann es PowerPoint ersetzen?"
+    },
+    "rev:openslide:tradeoff": {
+      "h": "75755c8a356c",
+      "t": "**Legen Sie vor dem Start fest, wie Sie weiterarbeiten möchten.** Entwickler können mit einem Coding-Agenten an den Quelldateien von Open Slide arbeiten. Wenn Sie eine bestehende PowerPoint-Präsentation überarbeiten möchten, brauchen Sie PowerPoint oder eine andere App, die sie öffnen kann.\n\nDer Open-Slide-Leitfaden beschreibt Übergänge und eine Referentenansicht. In der Terminal-Version geben Kommentare Ihrem Agenten Anweisungen. Sie funktionieren daher nicht wie PowerPoint-Besprechungsthreads."
+    },
+    "rev:openslide:takeaway": {
+      "h": "8212355fc38a",
+      "t": "**Wählen Sie die Agent-Native-Version**, wenn Sie mit einer Beispielpräsentation starten und die Änderungen selbst vornehmen möchten. **Wählen Sie die Terminal-Version**, wenn Claude Code oder Codex einen ersten Entwurf erstellen soll.\n\nBehalten Sie PowerPoint, wenn Sie Ihre Arbeit meist mit einer PPTX-Datei beginnen."
+    },
+    "rev:openslide:feedback": {
+      "h": "16c5757702c5",
+      "t": "Die Bewertungen von Open Slide decken Funktionen, Kompatibilität und Entwicklung ab. Bei der Funktionsbewertung gibt es Teilpunkte für Aufgaben mit Einschränkungen oder erforderlichen Mods. Die Mods zum Überspringen von Folien und zum Drucken von Handouts funktionieren in der Agent-Native-Version. Im Quellcode von Open Slide 2.6.0 haben wir keinen PowerPoint-Importer gefunden. Wir haben in der Agent-Native-Version den Import einer PowerPoint-Datei ausprobiert. Außerdem haben wir in einem lokalen Build der Agent-Native-Version einen Kommentar an eine eigene Beispielfolie angeheftet. Die übrigen Angaben zu dieser Version stammen aus ihrem Quellcode. Die anderen Funktionen haben wir anhand der Dokumentation der Entwickler und des Open-Slide-Codes geprüft. Wir haben keinen Agenten Folien erstellen lassen. Unsere Angaben dazu stammen daher aus der Dokumentation von Open Slide und von Nutzern. Bei der Entwicklung zählen wir, in wie vielen der letzten 12 vollständigen Monate eine datierte Version veröffentlicht wurde. Bei neueren Apps zählt der erste vollständige Monat nach dem Start. Zitate stammen aus der öffentlichen Problemliste von Open Slide, in der Nutzer Fehler melden, und beeinflussen keine Bewertung."
+    },
+    "rev:openslide:desc": {
+      "h": "6b440dc88cfa",
+      "t": "Open Slide erstellt neue Präsentationen im Breitbildformat, entweder manuell in Agent-Native oder über Claude Code und Codex im Terminal. Bestehende PowerPoint-Dateien (.pptx) lassen sich nicht importieren."
+    },
     "rev:openslide:v.intro": {
-      "h": "3dc2f685567e",
-      "t": "Open Slide eignet sich für neue Vorträge im Breitbildformat. Sie müssen sich zuerst für eine Edition entscheiden. **Laut Dokumentation nutzt die Terminal-Edition Ihren Claude-Code- oder Codex-Login, um Folien zu entwerfen. Die Agent-Native-Edition ist für die manuelle Bearbeitung gedacht und hat kein Agent-Panel.** Im Quellcode von Open Slide 2.6.0 haben wir keinen PowerPoint-Importer gefunden. Bearbeiten Sie ältere Präsentationen daher weiterhin in PowerPoint."
+      "h": "e508c0917208",
+      "t": "**Open Slide ist ein kostenloser Präsentationseditor für alle, die einen neuen Vortrag im Breitbildformat erstellen.** Sie können Folien von Hand gestalten oder mit einem Coding-Agenten entwerfen. Für bestehende PowerPoint-Präsentationen brauchen Sie jedoch einen anderen Editor."
     },
     "rev:openslide:v.good[0]": {
       "h": "6a84707135b5",
@@ -29,12 +69,12 @@
       "t": "**Ihr Publikum braucht Open Slide nicht.** Sie können eine eigenständige Webseite oder ein PDF exportieren. Erstellen Sie das PDF in Chrome, denn Safari kann das nicht."
     },
     "rev:openslide:v.bad[0]": {
-      "h": "d43b9016d5fd",
-      "t": "**Bestehende PowerPoint-Präsentationen lassen sich nicht importieren.** Im Quellcode von Open Slide 2.6.0 haben wir keinen PowerPoint-Importer gefunden. Außerdem erstellt das Programm nur Folien im Breitbildformat."
+      "h": "d4f767ab77d7",
+      "t": "**Ältere Präsentationen müssen Sie neu erstellen.** Im Quellcode haben wir keinen PowerPoint-Import gefunden. Außerdem erstellt Open Slide nur Breitbildfolien."
     },
     "rev:openslide:v.bad[1]": {
-      "h": "1339409ce469",
-      "t": "**In der Terminal-Version von Open Slide 2.6.0 können Sie keine neuen Elemente manuell hinzufügen.** Ihr Agent muss neue Textfelder, Formen und leere Folien einfügen. Bestehende Folien können Sie jedoch duplizieren und bearbeiten."
+      "h": "4dc9fca462b5",
+      "t": "**In der Terminal-Version fügt Ihr Agent neue Folien, Textfelder und Formen hinzu.** Bestehende Folien können Sie von Hand duplizieren und bearbeiten."
     },
     "rev:openslide:v.bad[2]": {
       "h": "1a22d395aa15",
@@ -43,46 +83,6 @@
     "rev:openslide:v.bad[3]": {
       "h": "f3f81324cd36",
       "t": "**Für die Agent-Edition muss ein Terminal geöffnet bleiben.** Zum Installieren und Ausführen der Terminal-Version benötigen Sie Node.js und eine aktive Terminalsitzung. In der Agent-Native-Version können Sie lokal und ohne Agent-Panel bearbeiten."
-    },
-    "rev:openslide:choice": {
-      "h": "7d3b35f3ae43",
-      "t": "Ein kostenloses Präsentationstool mit manueller Bearbeitung in Agent-Native und KI-Entwürfen im Terminal"
-    },
-    "rev:openslide:reason": {
-      "h": "20982bd3dd60",
-      "t": "Für neue Vorträge im Breitbildformat: Die Agent-Native-Version ermöglicht die manuelle Bearbeitung auf dem Gerät, die Terminal-Version arbeitet mit Claude Code oder Codex zusammen."
-    },
-    "rev:openslide:headline": {
-      "h": "470b94cca218",
-      "t": "Wo beginnen Sie einen Vortrag in Open Slide?"
-    },
-    "rev:openslide:body": {
-      "h": "ecc205c2c6ed",
-      "t": "**Die beiden Editionen starten unterschiedlich.** Die Terminal-Version läuft im Browser und ist mit Claude Code oder Codex verbunden, die Folien entwerfen. Die Agent-Native-Version wird lokal mit einer Beispieldatei und Werkzeugen zur manuellen Bearbeitung geöffnet."
-    },
-    "rev:openslide:result": {
-      "h": "e9b68e959122",
-      "t": "Die Terminal-Version läuft im Browser. Ihre Präsentation bleibt in einem Ordner auf Ihrem Computer."
-    },
-    "rev:openslide:snag": {
-      "h": "3785466cffa0",
-      "t": "Für die Version mit Agent-Panel installieren Sie Node.js und lassen während der Arbeit ein Terminalfenster geöffnet."
-    },
-    "rev:openslide:comparison": {
-      "h": "bcf5124bf28a",
-      "t": "Funktionen: Kann Open Slide PowerPoint ersetzen?"
-    },
-    "rev:openslide:tradeoff": {
-      "h": "c5f96fb6fd7b",
-      "t": "Die Dokumentation von Open Slide beschreibt Übergänge und eine Referentenansicht für neue Vorträge, **aber wir haben keinen PowerPoint-Importer gefunden, mit dem sich bestehende Präsentationen überarbeiten lassen.** In der Terminal-Version dienen Kommentare als Anweisungen für Ihren Agenten und nicht als Diskussionsfäden für die Teamprüfung."
-    },
-    "rev:openslide:takeaway": {
-      "h": "102e0b66e107",
-      "t": "**Wählen Sie die Agent-Native-Version**, wenn Sie mit einer Beispieldatei starten und selbst Änderungen vornehmen möchten. **Wählen Sie die Terminal-Version**, wenn Claude Code oder Codex einen ersten Entwurf erstellen soll. Bleiben Sie bei PowerPoint, wenn die meisten Ihrer Projekte mit einer PPTX-Datei beginnen."
-    },
-    "rev:openslide:feedback": {
-      "h": "16c5757702c5",
-      "t": "Die Bewertungen von Open Slide decken Funktionen, Kompatibilität und Entwicklung ab. Bei der Funktionsbewertung gibt es Teilpunkte für Aufgaben mit Einschränkungen oder erforderlichen Mods. Die Mods zum Überspringen von Folien und zum Drucken von Handouts funktionieren in der Agent-Native-Version. Im Quellcode von Open Slide 2.6.0 haben wir keinen PowerPoint-Importer gefunden. Wir haben in der Agent-Native-Version den Import einer PowerPoint-Datei ausprobiert. Außerdem haben wir in einem lokalen Build der Agent-Native-Version einen Kommentar an eine eigene Beispielfolie angeheftet. Die übrigen Angaben zu dieser Version stammen aus ihrem Quellcode. Die anderen Funktionen haben wir anhand der Dokumentation der Entwickler und des Open-Slide-Codes geprüft. Wir haben keinen Agenten Folien erstellen lassen. Unsere Angaben dazu stammen daher aus der Dokumentation von Open Slide und von Nutzern. Bei der Entwicklung zählen wir, in wie vielen der letzten 12 vollständigen Monate eine datierte Version veröffentlicht wurde. Bei neueren Apps zählt der erste vollständige Monat nach dem Start. Zitate stammen aus der öffentlichen Problemliste von Open Slide, in der Nutzer Fehler melden, und beeinflussen keine Bewertung."
     },
     "rev:openslide:method[0][0]": {
       "h": "1f178504ca86",
@@ -105,12 +105,12 @@
       "t": "Bild des Agent-Panels: eine frühere Version von Open Slide."
     },
     "rev:openslide:compat.heading": {
-      "h": "6b125f9e5192",
-      "t": "Können Sie Ihre alten Präsentationen in Open Slide übernehmen?"
+      "h": "af043b30909a",
+      "t": "Kann ich eine PowerPoint-Präsentation wiederverwenden?"
     },
     "rev:openslide:compat.body": {
-      "h": "e750c0634c22",
-      "t": "Wenn Sie eine fertige Präsentation ohne PowerPoint teilen möchten, erklärt die Exportanleitung von Open Slide, wie Sie eine kleine Webseite erstellen oder in Chrome ein PDF speichern (Safari kann das PDF nicht erstellen)."
+      "h": "080427497098",
+      "t": "Wenn Sie eine fertige Präsentation ohne PowerPoint teilen möchten, beschreibt der Export-Leitfaden von Open Slide, wie Sie in Chrome **eine kleine Webseite erstellen oder ein PDF speichern** (Safari kann das PDF nicht erstellen)."
     },
     "rev:openslide:compat.evidence": {
       "h": "a843832c4bfe",
@@ -153,8 +153,8 @@
       "t": "Wie viel vom Design kann ich der KI überlassen?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "0d187d35b032",
-      "t": "**Die Terminal-Version kann einen Foliensatz entwerfen, aber Sie müssen das Layout noch überprüfen.** Sie können Änderungen am Design in Alltagssprache anfordern, zum Beispiel ein wärmeres Erscheinungsbild für ein Titelblatt. Die hier gezeigte frühere Version zeigt Claude Code bei der Umsetzung dieser Bitte. Die Agent-Native-Version hat kein Agentenpanel.\n\nLaut der Anleitung von Open Slide können Sie sich mit Ihrem Claude-Code- oder Codex-Konto anmelden, um einen Foliensatz zu entwerfen und Überarbeitungen vorzunehmen. Wir haben die erstellten Folien nicht bewertet. Prüfen Sie, ob der Text in die Folien passt, besonders wenn der Agent keinen Browser hat, um das Layout zu überprüfen."
+      "h": "fd53717de786",
+      "t": "**Ein Agent kann Folien entwerfen und das Design anhand einer Anfrage in einfacher Sprache überarbeiten.** Der Open-Slide-Leitfaden beschreibt, wie Sie im Terminal Ihren Claude-Code- oder Codex-Login verwenden. Das Bild zeigt eine Anfrage für ein wärmeres Titelbild.\n\nWir haben die von einem Agenten erstellten Folien nicht bewertet. Prüfen Sie, ob der Text hineinpasst, besonders wenn Ihr Agent keinen Browser öffnen kann, um das Layout anzusehen."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -172,29 +172,13 @@
       "h": "153f2b08e66b",
       "t": "So prüfen Agenten ihre Folien"
     },
-    "rev:openslide:story:pin-a-comment.heading": {
-      "h": "7e34ea173d54",
-      "t": "Eignet sich Open Slide dafür, einen Foliensatz gemeinsam zu besprechen?"
-    },
-    "rev:openslide:story:pin-a-comment.body": {
-      "h": "20f8bb3b9be0",
-      "t": "**Es eignet sich besser für abwechselndes Arbeiten als für gemeinsames Bearbeiten.** In einem lokalen Build von Open Slide 2.6.0 für Agent-Native konnten wir direkt am Folientitel eine Erinnerung an einen fehlenden Treffpunkt anheften. So bleibt der Hinweis neben dem Text, der überarbeitet werden muss.\n\nDie Agent-Native-Version speichert Kommentare auf Ihrem Computer. Wenn ein Team gleichzeitig am selben Foliensatz arbeiten muss, ist Google Slides besser geeignet. In der Terminal-Version von Open Slide können Kommentare einem Programmieragenten stattdessen eine Reihe von Überarbeitungen vorgeben."
-    },
-    "rev:openslide:story:pin-a-comment.img[0].alt": {
-      "h": "7547d97f1714",
-      "t": "Ein Kommentar mit dem Text „Treffpunkt hinzufügen“ am Titel unserer Folie „Spaziergang an der Küste“ in Open Slide"
-    },
-    "rev:openslide:story:pin-a-comment.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "Carol M. Highsmith Archive, Library of Congress"
-    },
     "rev:openslide:story:speaker-notes.heading": {
-      "h": "d4dbe3640e0a",
-      "t": "Eignet sich Open Slide gut für Präsentationen?"
+      "h": "4d5f3afd5ace",
+      "t": "Wie gut eignet es sich zum Präsentieren?"
     },
     "rev:openslide:story:speaker-notes.b[0].t[0]": {
-      "h": "84230c2a6ca5",
-      "t": "**Es eignet sich für Vorträge, die Sie mit Sprechernotizen halten.** Ein Starttermin kann in Ihren Notizen stehen, während das Publikum eine klare Titelfolie sieht. Wenn Sie den Foliensatz anschließend weitergeben, sollten Sie den Termin auf einer Folie angeben, die sich auch ohne Ihren Vortrag verstehen lässt."
+      "h": "80da4d823559",
+      "t": "**Mit Sprechernotizen können Sie eine Folie erklären, ohne sie zu überladen.** Wenn Sie die Präsentation später teilen, gehören wichtige Details wie Termine auf die Folie, damit andere sie auch ohne Sie finden."
     },
     "rev:openslide:story:speaker-notes.b[1].t[0]": {
       "h": "a709fcc298b7",
@@ -208,25 +192,45 @@
       "h": "58423fb03528",
       "t": "Open Slide mit dem integrierten Beispielsatz „Product Launch Brief“. Beim Öffnen der Notizenleiste werden die Sprechernotizen für Folie 1 angezeigt, „Ship Feb 18.“ am Ende ergänzt, dieser Zusatz wieder entfernt und das Notizenpanel geschlossen."
     },
+    "rev:openslide:story:pin-a-comment.heading": {
+      "h": "d4c27ef368b4",
+      "t": "Kann ein Team eine Präsentation gemeinsam besprechen?"
+    },
+    "rev:openslide:story:pin-a-comment.body": {
+      "h": "789e35b7c86b",
+      "t": "**Es eignet sich besser für die Arbeit im Wechsel als für gemeinsames Bearbeiten.** In Agent-Native haben wir einen Kommentar an den Folientitel geheftet. So stand die Anmerkung direkt neben den zu überarbeitenden Wörtern.\n\nKommentare bleiben auf Ihrem Computer. Wählen Sie Google Slides, wenn alle gleichzeitig an derselben Präsentation arbeiten sollen. In der Terminal-Version können angeheftete Kommentare einem Coding-Agenten mehrere Überarbeitungen auf einmal vorgeben."
+    },
+    "rev:openslide:story:pin-a-comment.img[0].alt": {
+      "h": "7547d97f1714",
+      "t": "Ein Kommentar mit dem Text „Treffpunkt hinzufügen“ am Titel unserer Folie „Spaziergang an der Küste“ in Open Slide"
+    },
+    "rev:openslide:story:pin-a-comment.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
     "rev:openslide:story:share-the-deck.heading": {
-      "h": "2fa5aee6cb30",
-      "t": "Können Sie die fertige Präsentation an andere weitergeben?"
+      "h": "76e6e0579cc3",
+      "t": "Was kann ich an einen Kunden schicken?"
     },
     "rev:openslide:story:share-the-deck.b[0].t[0]": {
-      "h": "cce50b588311",
-      "t": "**Ja, wenn sie die Präsentation nur ansehen möchten.** Die Exportanleitung von Open Slide beschreibt, wie Sie eine kleine Webseite erstellen oder ein PDF speichern. Ihr Publikum braucht die App also nicht. Erstellen Sie das PDF in Chrome, denn Safari kann das nicht."
+      "h": "9590f466e7f8",
+      "t": "**Zum Ansehen können Sie eine Webseite oder ein PDF schicken.** Der Open-Slide-Leitfaden empfiehlt Chrome zum Erstellen des PDFs, da Safari das nicht kann."
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "97230de27e01",
-      "t": "**Seien Sie vorsichtig, wenn die Präsentation in PowerPoint bearbeitet werden soll.** Unsere einfachen Textfolien ließen sich in PowerPoint öffnen. Tabellen und Animationen haben wir nicht geprüft. Zwei Nutzer berichten von verlorenen Animationen, ein weiterer sagt, Tabellen seien schwer zu bearbeiten. Wenn ein Kunde eine PPTX erwartet, erstellen Sie die Präsentation in PowerPoint."
+      "h": "0a102bdf7339",
+      "t": "**Wenn die Präsentation in PowerPoint bearbeitet werden soll, prüfen Sie die Datei vor der Übergabe.** Unsere Textfolien ließen sich mit bearbeitbarem Text öffnen. Tabellen und Animationen haben wir jedoch nicht geprüft."
+    },
+    "rev:openslide:story:share-the-deck.b[2].t[0]": {
+      "h": "57ca394b6d31",
+      "t": "Zwei Nutzer berichteten von fehlenden Animationen, ein weiterer hatte Probleme beim Bearbeiten von Tabellen. Wenn ein Kunde diese Elemente in einer PPTX-Datei benötigt, erstellen Sie die Präsentation in PowerPoint."
     },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "Kann ich bearbeitbare PowerPoint-Folien exportieren?"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "a80b307fac31",
-      "t": "**Ja, bei Text.** Unser Export mit drei Folien enthielt neun bearbeitbare Textfelder. Prüfen Sie Tabellen und Animationen, bevor Sie die Präsentation versenden. Zwei Nutzer berichten von verlorenen Animationen, ein weiterer sagt, Tabellen seien schwer zu bearbeiten."
+      "h": "9c829c4dc47d",
+      "t": "**Ja, für Text.** Wir konnten jedes exportierte Textfeld in PowerPoint bearbeiten.\n\nPrüfen Sie Tabellen und Animationen, bevor Sie die Präsentation verschicken. Nutzer haben von verlorenen Animationen und schwer zu bearbeitenden Tabellen berichtet."
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",
@@ -325,16 +329,16 @@
       "t": "GitHub, 2026, zu Übergängen und Animationen"
     },
     "rev:openslide:note:editable-pptx-files": {
-      "h": "7bc36b2a03d8",
-      "t": "Wir haben im Quellcode von Open Slide 2.6.0 keinen PowerPoint-Import gefunden, obwohl in den Versionshinweisen bearbeitbare PowerPoint-Exporte beschrieben werden."
+      "h": "6b558a6914f2",
+      "t": "Im Open-Slide-Code haben wir keinen PowerPoint-Import gefunden. In den Versionshinweisen werden jedoch bearbeitbare PowerPoint-Exporte beschrieben."
     },
     "rev:openslide:note:live-editing": {
       "h": "7333c09c708b",
       "t": "Mit Open Slide können Sie sich beim Bearbeiten der Dateien abwechseln."
     },
     "rev:openslide:note:macro-decks": {
-      "h": "8ebfaedb012d",
-      "t": "Wir haben im Quellcode von Open Slide 2.6.0 keinen PowerPoint-Import gefunden."
+      "h": "c0cfa9d0553d",
+      "t": "Im Open-Slide-Code haben wir keinen PowerPoint-Import gefunden."
     },
     "rev:openslide:note:slide-layouts": {
       "h": "bfc290c2f639",
@@ -369,8 +373,8 @@
       "t": "Im Design-Bereich von Open Slide können Sie die Schriftarten auf Folien ändern, die für die gemeinsame Nutzung erstellt wurden."
     },
     "orig:powerpoint:plans": {
-      "h": "c9eac3d3ed07",
-      "t": "Microsoft 365 Personal enthält die Desktopversion von PowerPoint für $9.99 pro Monat oder $99.99 pro Jahr. PowerPoint im Web ist kostenlos. Stand: Dezember 2026."
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personal enthält die Desktop-Version von PowerPoint für $9.99 im Monat oder $99.99 im Jahr. **PowerPoint im Web ist kostenlos.** Stand: Dezember 2026."
     },
     "orig:powerpoint:guideLink": {
       "h": "e8e7e11f0674",

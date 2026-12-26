@@ -41,8 +41,8 @@
       "t": "Funktionen"
     },
     "rev:marktext:tradeoff": {
-      "h": "983e7611dd9d",
-      "t": "MarkText kostet nichts, bietet die Schreibweise von Typora und kann mehrere Ordner in einem Fenster öffnen. Auf einem Mac wurde der Download jedoch von der Sicherheitsprüfung abgelehnt, während Typora akzeptiert wurde.\n\nAußerdem verändert MarkText manchmal Text oder Abstände außerhalb des bearbeiteten Bereichs."
+      "h": "eddd05d701c4",
+      "t": "MarkText ist kostenlos, bietet die Schreibweise von Typora und **kann mehrere Ordner in einem Fenster öffnen**, aber die Sicherheitsprüfung eines Macs lehnte den Download ab, während sie Typora akzeptierte.\n\nMarkText ändert außerdem manchmal Text oder Abstände außerhalb des bearbeiteten Bereichs."
     },
     "rev:marktext:takeaway": {
       "h": "018f54fbd7bb",

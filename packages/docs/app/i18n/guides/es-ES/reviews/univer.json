@@ -4,10 +4,6 @@
       "h": "d6c4bc730aa8",
       "t": "Análisis de Univer Sheets: una hoja de cálculo gratuita para tu propia aplicación"
     },
-    "rev:univer:desc": {
-      "h": "44c77d8584b5",
-      "t": "Univer Sheets integra una hoja de cálculo gratuita en tu aplicación web, con fórmulas, ordenación, filtros, comentarios y reglas de color. Los archivos de Excel, los gráficos y la edición en tiempo real son funciones de pago, desde $99 al mes."
-    },
     "rev:univer:edition": {
       "h": "532711d6fbe5",
       "t": "Analizado en diciembre de 2026 · Univer Sheets 1.6.3 · Comparado con Microsoft Excel"
@@ -16,9 +12,53 @@
       "h": "f4d4a9493aec",
       "t": "Univer Sheets integra una hoja de cálculo en tu aplicación web. Esto es lo que es gratis y **qué herramientas habituales de Excel tendrías que pagar**."
     },
+    "rev:univer:choice": {
+      "h": "c7f4a4910bd1",
+      "t": "Una hoja de cálculo gratuita y de código abierto para desarrolladores"
+    },
+    "rev:univer:reason": {
+      "h": "dbd983688f45",
+      "t": "Univer Sheets integra una hoja de cálculo funcional en tu aplicación web, gratis para uso comercial. Los archivos de Excel, los gráficos, las tablas dinámicas y la edición en tiempo real son funciones comerciales."
+    },
+    "rev:univer:headline": {
+      "h": "4e827d8f70cc",
+      "t": "¿Te resultará familiar Univer Sheets después de usar Excel?"
+    },
+    "rev:univer:body": {
+      "h": "6610bcc9a3ad",
+      "t": "**Los usuarios de Excel reconocerán la barra de fórmulas, los filtros y el formato de las celdas.** También puede ordenar una lista, añadir comentarios y usar reglas de color para resaltar celdas."
+    },
+    "rev:univer:result": {
+      "h": "6a7def53de66",
+      "t": "Si necesitas un resumen por grupos, el mod gratuito Quick pivot crea una copia de los totales. Vuelve a ejecutarlo cuando cambien las cifras."
+    },
+    "rev:univer:snag": {
+      "h": "c7569e645153",
+      "t": "Los gráficos, la edición en tiempo real y los archivos de Excel forman parte de la versión de pago de Univer."
+    },
+    "rev:univer:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funciones"
+    },
+    "rev:univer:tradeoff": {
+      "h": "27aa428cc752",
+      "t": "La versión gratuita de Univer Sheets incluye **fórmulas, ordenación, filtros, comentarios y reglas de color**. Los archivos de Excel, los gráficos y la edición en tiempo real están en la versión comercial.\n\nLos desarrolladores pueden crear plugins para Univer, pero no puede ejecutar macros de Excel. Si solo necesita abrir archivos de Excel gratis, pruebe LibreOffice Calc, GenOffice Sheets o GridCraft."
+    },
+    "rev:univer:takeaway": {
+      "h": "fd6f115f1df6",
+      "t": "**Elija Univer Sheets si está creando una aplicación y sus usuarios necesitan trabajar con filas y números en ella.** Es una buena opción para formularios de presupuesto, listas de precios y hojas de pedidos.\n\nCuente con el coste de la versión comercial si esperan usar gráficos o archivos de Excel.\n\n**Quédese con Excel si solo necesita una hoja de cálculo.** Univer incluye la apertura y el guardado de archivos de Excel entre sus funciones de pago.\n\nSi quiere dejar de pagar por Excel, empiece con nuestra guía de alternativas a Excel."
+    },
+    "rev:univer:feedback": {
+      "h": "b85965741210",
+      "t": "Aquí no contamos los informes de errores."
+    },
+    "rev:univer:desc": {
+      "h": "44c77d8584b5",
+      "t": "Univer Sheets integra una hoja de cálculo gratuita en tu aplicación web, con fórmulas, ordenación, filtros, comentarios y reglas de color. Los archivos de Excel, los gráficos y la edición en tiempo real son funciones de pago, desde $99 al mes."
+    },
     "rev:univer:v.intro": {
-      "h": "af6576cc6ed7",
-      "t": "**Univer Sheets sirve para integrar una hoja de cálculo en tu propia aplicación.** Las herramientas gratuitas pueden servir para un formulario de pedidos o una lista de precios. La compatibilidad con archivos de Excel es de pago y los planes comerciales empiezan en $99 al mes."
+      "h": "15e9c5a3e928",
+      "t": "**Univer Sheets es un editor de hojas de cálculo gratuito que los desarrolladores pueden integrar en una aplicación.** Es adecuado para listas de precios, presupuestos y formularios de pedido, pero abrir y guardar archivos de Excel requiere un plan comercial desde $99 al mes."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -44,61 +84,25 @@
       "h": "08aff48e8102",
       "t": "**Guardar los datos es cosa tuya.** Univer Sheets no guarda nada hasta que un desarrollador añade esa función. La versión de Agent-Native sí guarda la hoja, pero solo en ese ordenador."
     },
-    "rev:univer:choice": {
-      "h": "c7f4a4910bd1",
-      "t": "Una hoja de cálculo gratuita y de código abierto para desarrolladores"
-    },
-    "rev:univer:reason": {
-      "h": "dbd983688f45",
-      "t": "Univer Sheets integra una hoja de cálculo funcional en tu aplicación web, gratis para uso comercial. Los archivos de Excel, los gráficos, las tablas dinámicas y la edición en tiempo real son funciones comerciales."
-    },
-    "rev:univer:headline": {
-      "h": "4e827d8f70cc",
-      "t": "¿Te resultará familiar Univer Sheets después de usar Excel?"
-    },
-    "rev:univer:body": {
-      "h": "e1fc0754b7c0",
-      "t": "Para una lista o un presupuesto, **la versión gratuita incluye un motor de fórmulas, ordenación y filtros**. También puedes añadir comentarios y usar reglas de color para resaltar celdas."
-    },
-    "rev:univer:result": {
-      "h": "6a7def53de66",
-      "t": "Si necesitas un resumen por grupos, el mod gratuito Quick pivot crea una copia de los totales. Vuelve a ejecutarlo cuando cambien las cifras."
-    },
-    "rev:univer:snag": {
-      "h": "c7569e645153",
-      "t": "Los gráficos, la edición en tiempo real y los archivos de Excel forman parte de la versión de pago de Univer."
-    },
-    "rev:univer:comparison": {
-      "h": "5697d03daef4",
-      "t": "Funciones"
-    },
-    "rev:univer:tradeoff": {
-      "h": "6b01275fc8b3",
-      "t": "La versión gratuita de Univer Sheets incluye **fórmulas, ordenación, filtros, comentarios y reglas de color**. Los archivos de Excel, los gráficos y la edición en tiempo real están en la versión comercial. Es una división razonable si estás creando un producto. No lo es tanto si solo quieres una hoja de cálculo, porque LibreOffice Calc, GenOffice Sheets y GridCraft abren archivos de Excel gratis."
-    },
-    "rev:univer:takeaway": {
-      "h": "902cbbe4ca83",
-      "t": "**Elige Univer Sheets si estás creando una aplicación y la gente necesita trabajar con filas y números en ella.** Es una buena opción para un formulario de presupuestos, una lista de precios o una hoja de pedidos. Cuenta con la versión comercial si van a necesitar gráficos o archivos de Excel.\n\n**Quédate con Excel si solo necesitas una hoja de cálculo.** Univer incluye la apertura y el guardado de archivos de Excel entre las funciones de pago. Si quieres dejar de pagar por Excel, empieza por nuestra guía de alternativas a Excel."
-    },
-    "rev:univer:feedback": {
-      "h": "b85965741210",
-      "t": "Aquí no contamos los informes de errores."
-    },
     "rev:univer:method[0][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excel es la referencia de su propio formato, así que no lo probamos por separado. En General obtiene la nota máxima."
+      "h": "866cd942744b",
+      "t": "El informe sobre el teléfono se refiere a Univer 1.0.4. La página integrada tiene un aspecto distinto de la versión disponible en Apps & Mods. Las nueve fórmulas de la comprobación independiente dieron los resultados esperados."
     },
     "rev:univer:method[1][0]": {
-      "h": "9e68834c0bef",
-      "t": "Homebrew incluye una versión nueva de Excel para Mac en cada uno de los 12 meses que comprobamos."
+      "h": "aa002ef2757e",
+      "t": "Excel es la referencia de su propio formato, así que no lo probamos por separado. En General recibe la puntuación máxima."
     },
     "rev:univer:method[2][0]": {
-      "h": "3d205bef6aba",
-      "t": "Revisamos la lista de funciones, los precios y la documentación de Univer para la edición de código abierto y las herramientas de pago. Los detalles de Quick pivot proceden de las notas del mod; el problema en el teléfono, de un informe público de errores; y la información sobre cómo guarda datos la versión de Agent-Native, de su ficha. Un script usó la versión gratuita de Univer Sheets, 1.6.3, en un navegador. En una lista inventada de 24 ventas, introdujo nueve fórmulas, ordenó la lista y eliminó las filas filtradas. Abrió un comentario y escribió un borrador, pero no lo publicó. También cambió una cifra en un presupuesto de ejemplo en una página web que creamos. No probamos la versión de pago ni hojas grandes. En la versión de Agent-Native, probamos los formatos de fecha y moneda, un color de relleno y un borde el 24 de diciembre. Compilamos Univer Sheets 1.6.3 con los paquetes gratuitos de su creador y abrimos todos los menús. Ninguno permite abrir ni guardar archivos de Excel. Lo comprobamos en dos pruebas, porque en la primera se nos pasaron cuatro flechas pequeñas. No probamos los atajos de teclado, los paneles laterales ni arrastrar un archivo a la hoja. La versión que instalas con Get incluye otras cuatro partes gratuitas. No probamos los archivos de Excel en esa versión, pero buscamos en el código que publica su creador para esa misma versión y no encontramos ninguna forma de abrir o guardar archivos de Excel."
+      "h": "9e68834c0bef",
+      "t": "Homebrew muestra una nueva versión de Excel para Mac en cada uno de los 12 meses que comprobamos."
     },
     "rev:univer:method[3][0]": {
+      "h": "3d205bef6aba",
+      "t": "Revisamos la lista de funciones, los precios y la documentación de Univer para la edición de código abierto y las herramientas de pago. Los detalles de Quick pivot proceden de las notas del mod; el problema del teléfono, de un informe público de errores; y el funcionamiento del guardado en la versión de Agent-Native, de su ficha. Un script usó la versión gratuita de Univer Sheets, 1.6.3, en un navegador. En una lista inventada de 24 ventas, introdujo nueve fórmulas, ordenó la lista y eliminó filas filtradas. Abrió un comentario y escribió un borrador, pero no lo publicó. También cambió un número en un presupuesto de ejemplo en una página web que creamos. No probamos la versión de pago ni hojas grandes. En la versión de Agent-Native, probamos formatos de fecha y moneda, un color de relleno y un borde el 24 de diciembre. Compilamos Univer Sheets 1.6.3 con los paquetes gratuitos de su creador y abrimos todos los menús. No había nada que permitiera abrir o guardar archivos de Excel. Hicimos dos comprobaciones porque en la primera se nos pasaron cuatro flechas pequeñas. No probamos los atajos de teclado, los paneles laterales ni arrastrar un archivo a la hoja. La versión que se instala con Get tiene cuatro partes gratuitas más. No probamos archivos de Excel en esa versión, pero buscamos en el código que publica su creador para esa misma versión y no encontramos ninguna forma de abrirlos o guardarlos."
+    },
+    "rev:univer:method[4][0]": {
       "h": "d4654af9e80b",
-      "t": "La nota de funciones de Univer Sheets pasó de una D a una C porque ahora damos medio punto por las funciones que su creador vende en la versión comercial de pago. La versión gratuita no ha cambiado."
+      "t": "La nota de funciones de Univer Sheets pasó de una D a una C porque ahora damos medio punto a las funciones que su creador vende en la versión comercial de pago. La versión gratuita no ha cambiado."
     },
     "rev:univer:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -157,20 +161,24 @@
       "t": "Univer Sheets no guarda nada hasta que un desarrollador añade esa función. Decide dónde se guardan los cambios antes de que tus clientes lo usen."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "d65d2998674c",
-      "t": "¿Univer Sheets sirve para presupuestos y cotizaciones?"
+      "h": "c0e0e8356268",
+      "t": "¿Puedo crear una herramienta para presupuestos?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
-      "h": "b0261079c720",
-      "t": "**Univer es una buena opción como herramienta de cotizaciones en su sitio web.** Una tienda de muebles puede guardar los artículos en una hoja de cálculo y mostrar al lado el precio y el anticipo. En nuestro ejemplo, el total es de $3,140 y el anticipo del 30% es de $942."
+      "h": "eb2e16818277",
+      "t": "**Univer puede mostrar una lista de precios editable junto a un presupuesto en su sitio web.** En nuestro ejemplo de muebles, los artículos suman $3,140 y el anticipo del 30% es de $942."
     },
     "rev:univer:story:in-your-own-page.b[1].img[0].alt": {
       "h": "a2076cf24c31",
       "t": "Una cotización de muebles con los artículos en Univer Sheets y, junto a la hoja, un total de $3,140, un anticipo de $942 y un botón Send quote"
     },
     "rev:univer:story:in-your-own-page.b[2].t[0]": {
-      "h": "141b62137ce5",
-      "t": "Aun así, su desarrollador tiene que proporcionar el almacenamiento. El botón Send quote forma parte de nuestra página de ejemplo. No probamos el envío de una cotización. Para un presupuesto personal, GridCraft requiere menos trabajo y abre archivos de Excel gratis."
+      "h": "e19e99782e54",
+      "t": "El desarrollador aún tiene que añadir el almacenamiento. El botón Send quote pertenece a nuestra página de ejemplo y no probamos el envío."
+    },
+    "rev:univer:story:in-your-own-page.b[3].t[0]": {
+      "h": "22e947aff5b9",
+      "t": "Para un presupuesto personal, GridCraft requiere menos configuración y abre archivos de Excel gratis."
     },
     "rev:univer:story:in-your-own-page.credit[0]": {
       "h": "c707ee4ecc24",
@@ -184,65 +192,21 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:univer:story:formulas.heading": {
-      "h": "0877f17a30b9",
-      "t": "¿Puedo confiar en Univer para los cálculos del día a día?"
-    },
-    "rev:univer:story:formulas.b[0].t[0]": {
-      "h": "972f53e81ace",
-      "t": "**La edición gratuita cubre sumas habituales y búsquedas de precios.** En nuestro recuento de aves, la columna Annual suma las cuatro estaciones de cada lugar. Así es fácil comparar ubicaciones."
-    },
-    "rev:univer:story:formulas.b[1].img[0].alt": {
-      "h": "3b79e8f7175d",
-      "t": "Recuento de aves por lugar y estación en nuestra página de prueba de Univer Sheets, con =SUM(B2:E2) en la columna Annual"
-    },
-    "rev:univer:story:formulas.b[2].t[0]": {
-      "h": "90e07004d254",
-      "t": "La versión de Apps & Mods tiene un aspecto algo distinto. En otra prueba, XLOOKUP y FILTER funcionaron, al igual que las otras siete fórmulas que probamos. Al cambiar una cantidad, el total se actualizó. Consulte la lista de fórmulas compatibles de Univer si depende de alguna función concreta de Excel."
-    },
-    "rev:univer:story:formulas.credit[0]": {
-      "h": "c707ee4ecc24",
-      "t": "Fuente: "
-    },
-    "rev:univer:story:formulas.credit[1]": {
-      "h": "70187e2866ec",
-      "t": "la documentación de fórmulas de Univer"
-    },
-    "rev:univer:story:formulas.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
-    "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "¿Es útil Univer para los informes de ventas?"
-    },
-    "rev:univer:story:filters.b[0].t[0]": {
-      "h": "6cf06d5d48c3",
-      "t": "**La edición gratuita va bien para comparar pedidos y revisar los totales por región.** Las barras naranjas destacan los pedidos más grandes. La misma hoja muestra 22,574 en ventas en total y 9,698 en el Sur."
-    },
-    "rev:univer:story:filters.b[1].img[0].alt": {
-      "h": "046c14e2c86c",
-      "t": "Ventas con barras naranjas en la columna Total y totales separados para todas las ventas y el Sur"
-    },
-    "rev:univer:story:filters.b[2].t[0]": {
-      "h": "4929b4777f28",
-      "t": "Un filtro por región reduce la lista a los pedidos que forman esas cifras. Aquí solo se ven tres ventas del Oeste."
-    },
-    "rev:univer:story:filters.b[3].img[0].alt": {
-      "h": "bf00f6ad7262",
-      "t": "Una lista de ventas en Univer Sheets filtrada para mostrar tres filas de la región Oeste"
-    },
-    "rev:univer:story:filters.b[4].t[0]": {
-      "h": "27fbbb2928d4",
-      "t": "SUMIF permite calcular gratis el total de una región. Si necesita una tabla dinámica o un gráfico para una reunión mensual, Univer cobra por ambos."
-    },
     "rev:univer:story:what-costs-extra.heading": {
       "h": "2e50b98ff382",
       "t": "¿Qué cobra Univer Sheets?"
     },
     "rev:univer:story:what-costs-extra.b[0].t[0]": {
-      "h": "74d8c292ec35",
-      "t": "**Muchas de las funciones que esperan quienes usan Excel.** Univer incluye los archivos de Excel, los gráficos, las tablas dinámicas, la impresión, el historial de versiones y la edición en tiempo real entre las funciones comerciales. El precio empieza en $99 al mes o $1,000 al año. Depende de cuántas personas editen a la vez y de cuántos archivos exportes, no de cuántas personas usen tu aplicación.\n\nLos desarrolladores pueden probar esas herramientas gratis mientras crean el producto, con hasta tres conexiones en tiempo real y diez exportaciones al mes sin marca de agua. Para obtener un resumen sencillo sin pagar, Apps & Mods ofrece un mod gratuito llamado Quick pivot. Crea una copia puntual, así que vuelve a ejecutarlo cuando cambien las cifras."
+      "h": "7d0e2a7a134b",
+      "t": "**Univer cobra por los archivos de Excel, los gráficos, las tablas dinámicas, la impresión, el historial de versiones y la edición en tiempo real.** Los planes empiezan en $99 al mes o $1,000 al año."
+    },
+    "rev:univer:story:what-costs-extra.b[1].t[0]": {
+      "h": "b7a482c5d56a",
+      "t": "El precio depende de los editores simultáneos y las exportaciones de archivos, no del tamaño de su audiencia. Durante el desarrollo, puede probar las herramientas con hasta tres conexiones en tiempo real y diez exportaciones al mes sin marca de agua."
+    },
+    "rev:univer:story:what-costs-extra.b[2].t[0]": {
+      "h": "4b4e74ff1c8a",
+      "t": "Para obtener un resumen sencillo, el mod gratuito Quick pivot crea una copia única de los totales. Vuelva a ejecutarlo cuando cambien los números."
     },
     "rev:univer:story:what-costs-extra.credit[0]": {
       "h": "949b2bad4e06",
@@ -263,6 +227,58 @@
     "rev:univer:story:what-costs-extra.credit[4]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:univer:story:formulas.heading": {
+      "h": "470375676f3d",
+      "t": "¿Qué fórmulas puedo usar?"
+    },
+    "rev:univer:story:formulas.b[0].t[0]": {
+      "h": "a0c246b07701",
+      "t": "**Las herramientas gratuitas sirven para calcular totales y buscar precios.** En nuestro recuento de aves, la columna Annual suma las cuatro estaciones para que pueda comparar los lugares."
+    },
+    "rev:univer:story:formulas.b[1].img[0].alt": {
+      "h": "3b79e8f7175d",
+      "t": "Recuento de aves por lugar y estación en nuestra página de prueba de Univer Sheets, con =SUM(B2:E2) en la columna Annual"
+    },
+    "rev:univer:story:formulas.b[2].t[0]": {
+      "h": "73012fa48669",
+      "t": "En una comprobación independiente, XLOOKUP y FILTER funcionaron, y al cambiar una cantidad se actualizó el total. Consulte la lista de Univer si depende de una función concreta de Excel."
+    },
+    "rev:univer:story:formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Fuente: "
+    },
+    "rev:univer:story:formulas.credit[1]": {
+      "h": "70187e2866ec",
+      "t": "la documentación de fórmulas de Univer"
+    },
+    "rev:univer:story:formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:univer:story:filters.heading": {
+      "h": "5feb30875e19",
+      "t": "¿Es útil Univer para los informes de ventas?"
+    },
+    "rev:univer:story:filters.b[0].t[0]": {
+      "h": "614ab982f2f3",
+      "t": "**Las barras de color ayudan a destacar los pedidos grandes.** La misma hoja muestra 22,574 en ventas en total y 9,698 en el Sur."
+    },
+    "rev:univer:story:filters.b[1].img[0].alt": {
+      "h": "046c14e2c86c",
+      "t": "Ventas con barras naranjas en la columna Total y totales separados para todas las ventas y el Sur"
+    },
+    "rev:univer:story:filters.b[2].t[0]": {
+      "h": "4929b4777f28",
+      "t": "Un filtro por región reduce la lista a los pedidos que forman esas cifras. Aquí solo se ven tres ventas del Oeste."
+    },
+    "rev:univer:story:filters.b[3].img[0].alt": {
+      "h": "bf00f6ad7262",
+      "t": "Una lista de ventas en Univer Sheets filtrada para mostrar tres filas de la región Oeste"
+    },
+    "rev:univer:story:filters.b[4].t[0]": {
+      "h": "27fbbb2928d4",
+      "t": "SUMIF permite calcular gratis el total de una región. Si necesita una tabla dinámica o un gráfico para una reunión mensual, Univer cobra por ambos."
     },
     "rev:univer:qa[0][0]": {
       "h": "05097b899d38",
@@ -305,8 +321,8 @@
       "t": "¿Funciona Univer Sheets en un teléfono?"
     },
     "rev:univer:qa[3][1]": {
-      "h": "0d89a6b6ec8c",
-      "t": "**Aquí no se ha probado, así que compruébelo antes de contar con ello.** Univer tiene una versión de sus controles para teléfonos. Un informe sobre la versión 1.0.4 indica que, en un navegador ajustado al tamaño de un teléfono, el menú de las celdas no incluía Copiar, Cortar ni Pegar."
+      "h": "0f026392e192",
+      "t": "**Pruebe los controles del teléfono antes de depender de ellos.** No los hemos probado, y un usuario informó de que faltaba el menú Copy, Cut and Paste en un navegador con tamaño de pantalla de teléfono."
     },
     "rev:univer:qa[3][2]": {
       "h": "23d5d98d4bac",
@@ -373,8 +389,8 @@
       "t": "Las nueve fórmulas probadas en Univer Sheets dieron los resultados correctos. Consulte la lista de funciones compatibles antes de trasladar un libro."
     },
     "orig:excel:plans": {
-      "h": "ccd46cd776d7",
-      "t": "Microsoft 365 Personal cuesta $9.99 al mes o $99.99 al año. Excel en la web es gratis. Comprobado en diciembre de 2026."
+      "h": "20a08142575a",
+      "t": "Microsoft 365 Personal cuesta $9.99 al mes o $99.99 al año. **Excel en la web es gratis.** Comprobado en diciembre de 2026."
     },
     "orig:excel:guideLink": {
       "h": "66c77e2f27a5",
@@ -389,12 +405,12 @@
       "t": "La plantilla Project Planner de Microsoft abierta en Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "f17d1ffae2ff",
-      "t": "LibreOffice Calc fue el más rápido al recalcular, filtrar y ordenar. Excel guardó el libro y actualizó una tabla dinámica más rápido. Ordenar tardó casi diez segundos en Excel y menos de tres en Calc y GridCraft para Mac."
+      "h": "bc072fa02fc1",
+      "t": "**GridCraft y LibreOffice Calc ordenaron el libro en menos de tres segundos.** Excel tardó casi diez.\n\nCalc también terminó primero al cambiar una tarifa o filtrar la lista. Excel fue el más rápido al guardar el libro y actualizar una tabla dinámica."
     },
     "orig:excel:perf.scope": {
-      "h": "b665c5e04e7b",
-      "t": "Evaluamos el recálculo, el filtrado, la ordenación, la actualización de una tabla dinámica y el guardado de un libro grande en las apps para Mac, en un mismo M4 Max. Medimos Excel, LibreOffice Calc y la app para Mac de GridCraft. Agent-Native instala la versión web de GridCraft."
+      "h": "4f06e3783db3",
+      "t": "Medimos los tiempos de Excel, LibreOffice Calc y GridCraft en el mismo M4 Max."
     },
     "orig:excel:perf.method": {
       "h": "55ea758c12af",
@@ -437,8 +453,8 @@
       "t": "¿Su libro de Excel se verá igual?"
     },
     "orig:excel:st:project-planner.body": {
-      "h": "4791c0793b02",
-      "t": "**Pruebe primero con el libro que tenga más diseño.** Abrimos la plantilla Project Planner de Microsoft en LibreOffice Calc y GenOffice Sheets. Calc conservó las barras de colores que indican el progreso de cada tarea, pero rellenó las que tenían rayas, como se ve en su reseña de esta página. GenOffice Sheets conservó los números y perdió todas las barras. El cuadro para elegir un periodo se volvió completamente negro.\n\n**Puede que un archivo que se ve mal en pantalla siga estando bien por dentro.** Editamos 20 libros con la herramienta de línea de comandos de GenOffice y la mayoría de las copias guardadas se veían bien en Excel. Abra una copia en Excel antes de decidir que se ha perdido el formato."
+      "h": "698fd15d8c7e",
+      "t": "**Compruebe el libro que más depende del formato.** En Project Planner de Microsoft, Calc conservó las barras de progreso, pero rellenó las que tenían franjas.\n\nGenOffice Sheets conservó los números, pero perdió todas las barras, y el selector de período se volvió negro. La mayoría de las copias guardadas con su herramienta de línea de comandos se veían bien en Excel, así que vuelva a abrir el archivo allí antes de dar por perdido el formato."
     },
     "orig:excel:st:project-planner.img[0].alt": {
       "h": "bd913c8b50ae",
@@ -453,8 +469,8 @@
       "t": "¿Sus gráficos seguirán estando bien?"
     },
     "orig:excel:st:sales-dashboard.body": {
-      "h": "3cabdb29f36e",
-      "t": "**Los gráficos habituales se conservaron en GenOffice Sheets.** Compare el panel de ventas en las reseñas de Excel y GenOffice de esta página. Conservó los gráficos de barras, líneas y sectores, así como el sombreado detrás de los totales. Fíjese, eso sí, en la última columna. Las minigráficas son planas, así que no se ve cómo cambió cada región a lo largo del año.\n\n**Conviene revisar con más cuidado los gráficos menos habituales.** Un gráfico de Pareto quedó en blanco tanto en LibreOffice Calc como en GenOffice Sheets, y un gráfico de embudo salió inclinado en Calc. La documentación de GridCraft indica que no se pueden añadir barras de error ni definir dónde empieza y termina un eje."
+      "h": "1a0264b31cae",
+      "t": "**El panel conservó sus gráficos de barras, líneas y sectores en GenOffice Sheets.** También se mantuvo el sombreado detrás de los totales, pero las pequeñas líneas de tendencia quedaron planas y ocultaron el progreso de cada región.\n\n**Conviene revisar con más atención los gráficos menos comunes.** Un gráfico de Pareto quedó en blanco en Calc y GenOffice Sheets, y un gráfico de embudo apareció inclinado en Calc.\n\nGridCraft indica que no se pueden añadir barras de error ni establecer dónde empiezan y terminan los ejes."
     },
     "orig:excel:st:sales-dashboard.credit[0]": {
       "h": "949b2bad4e06",
@@ -477,8 +493,8 @@
       "t": "¿Aún puede crear una tabla dinámica?"
     },
     "orig:excel:st:pivottable-totals.body": {
-      "h": "82d1dc0ebc35",
-      "t": "**Sí, y la app para Mac de GridCraft coincidió con los totales de Excel hasta el último dólar.** Sumamos la misma lista de ventas por región y mes en ambas apps. Excel agrupó las fechas por meses automáticamente. En GridCraft, hay que mover la fecha a Columns y elegir Group by Months. La imagen muestra la versión web de GridCraft, 0.20.0, que es la que instala Agent-Native.\n\n**Revise la copia si va a volver a abrirla en Excel.** La tabla dinámica que guardamos en la app para Mac de GridCraft se abrió allí con los números correctos, pero sin los signos de dólar. LibreOffice Calc también tiene tablas dinámicas y actualizó una en nuestra prueba de velocidad. No las hemos probado en GenOffice Sheets. Univer Sheets puede crear un resumen puntual con un mod gratuito."
+      "h": "7336d9f16cfa",
+      "t": "**GridCraft coincidió con los totales de ventas de Excel por región y mes en Mac.** La imagen muestra el editor web que se instala con Get.\n\nExcel agrupó las fechas automáticamente. En GridCraft, mueva la fecha a Columns y elija Group by Months.\n\n**Vuelva a abrir la copia antes de compartirla.** En nuestra tabla dinámica de Mac, Excel conservó los números, pero perdió los signos de dólar.\n\nCalc actualizó una tabla dinámica en nuestra prueba de velocidad y no hemos probado ninguna en GenOffice Sheets. El mod gratuito Quick pivot de Univer crea un resumen único."
     },
     "orig:excel:st:pivottable-totals.img[0].alt": {
       "h": "0503b3f38118",

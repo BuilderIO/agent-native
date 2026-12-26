@@ -4,41 +4,9 @@
       "h": "13f7ce8431c4",
       "t": "OpenClaw im Test: Sollten Sie 2027 Ihren eigenen Assistenten betreiben?"
     },
-    "rev:openclaw:desc": {
-      "h": "371fec7b3272",
-      "t": "OpenClaw führt einen KI-Assistenten auf einem Computer aus, den Sie verwalten. Welche Edition Sie wählen, entscheidet darüber, ob er nach einem Zeitplan arbeiten kann."
-    },
     "rev:openclaw:edition": {
       "h": "4e8b174e218c",
       "t": "Dokumentation geprüft im Dezember 2026"
-    },
-    "rev:openclaw:v.intro": {
-      "h": "02a9f51f7f72",
-      "t": "**Für regelmäßig wiederkehrende Aufgaben empfiehlt sich der Download direkt von OpenClaw.** In der Version von Agent-Native sind Zeitpläne und Chat-Apps deaktiviert.\n\nBei beiden Versionen wählen Sie das Modell aus, zahlen gegebenenfalls Nutzungsgebühren und entscheiden, worauf der Assistent zugreifen kann. Manus übernimmt die Bedienung des Computers für Sie."
-    },
-    "rev:openclaw:v.good[0]": {
-      "h": "0b5ad8bb01c5",
-      "t": "**Die Vollversion kann Updates an Chat-Apps senden.** OpenClaw dokumentiert Verbindungen zu WhatsApp, iMessage und Discord."
-    },
-    "rev:openclaw:v.good[1]": {
-      "h": "83442c2e0078",
-      "t": "**Sie entscheiden, wo das Modell läuft.** OpenClaws Anleitung behandelt Modelle, die auf Ihrem eigenen Computer laufen, und solche, die ein Anbieter für Sie hostet."
-    },
-    "rev:openclaw:v.good[2]": {
-      "h": "45f59c2c2ca2",
-      "t": "**Sie können den Speicher lesen und bearbeiten.** OpenClaw speichert Notizen in Dateien, die Sie kontrollieren. So können Sie Änderungen in der Versionsverwaltung nachverfolgen."
-    },
-    "rev:openclaw:v.bad[0]": {
-      "h": "8bc4e7a6ba61",
-      "t": "**„Ask me“ erlaubt weiterhin Änderungen im Arbeitsordner.** Laut dokumentiertem Verhalten kann OpenClaw Dateien in seinem Arbeitsordner ändern. Für geplante Aufgaben sind separate Berechtigungsprüfungen nötig."
-    },
-    "rev:openclaw:v.bad[1]": {
-      "h": "f2c369c8f737",
-      "t": "**Sie kümmern sich um den Computer und die Updates.** Für geplante Aufgaben muss ein Computer eingeschaltet bleiben. Ein Nutzer, der aufgegeben hat, berichtete: „nach jedem Update ging etwas kaputt.“"
-    },
-    "rev:openclaw:v.bad[2]": {
-      "h": "eca4f1ad92ce",
-      "t": "**Den letzten Schliff geben Sie selbst.** Manus bietet Editoren für Folien und Websites direkt auf dem Bildschirm. In der Dokumentation von OpenClaw haben wir keinen vergleichbaren visuellen Editor gefunden."
     },
     "rev:openclaw:choice": {
       "h": "b316594cb25f",
@@ -47,14 +15,6 @@
     "rev:openclaw:reason": {
       "h": "0ae887527ab7",
       "t": "Der Download direkt von OpenClaw kann Aufgaben nach Zeitplan ausführen und die Ergebnisse an eine Chat-App senden. In der Agent-Native-Edition sind beide Funktionen deaktiviert."
-    },
-    "rev:openclaw:win.alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw mit einem Chat über überfällige Rechnungen links und einem Dashboard mit Diagramm und Kundenliste rechts"
-    },
-    "rev:openclaw:slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw mit einem Chat über überfällige Rechnungen links und einem Dashboard mit Diagramm und Kundenliste rechts"
     },
     "rev:openclaw:headline": {
       "h": "c61323bdc6e5",
@@ -77,12 +37,12 @@
       "t": "Funktionen: Kann OpenClaw Manus ersetzen?"
     },
     "rev:openclaw:tradeoff": {
-      "h": "dbca968a1c79",
-      "t": "Die Edition, die Get installiert, deaktiviert Zeitpläne und Chat-Apps. Der Download direkt von OpenClaw enthält beide Funktionen. Die Dokumentation von Manus zeigt außerdem, wie Sie Folien und Websites in der App bearbeiten. In der Anleitung von OpenClaw haben wir keinen vergleichbaren Editor gefunden."
+      "h": "0af0e8dbda34",
+      "t": "**Die Edition, die Get installiert, schaltet Zeitpläne und Chat-Apps aus. Der eigene Download von OpenClaw enthält beides.** Manus beschreibt, wie Sie Folien und Websites in der App bearbeiten. In der Anleitung zu OpenClaw ist kein vergleichbarer Editor zu finden."
     },
     "rev:openclaw:takeaway": {
-      "h": "a257cb997928",
-      "t": "**Wählen Sie die Vollversion von OpenClaw, wenn Sie wiederkehrende Aufgaben selbst verwalten möchten.** Probieren Sie einen Ablauf aus und prüfen Sie die Kosten, bevor Sie weitere hinzufügen. **Bleiben Sie bei Manus, wenn die Arbeit weiterlaufen soll, während Ihr Laptop im Ruhezustand ist** und Sie keinen anderen Computer haben, den Sie eingeschaltet lassen können. Die Anleitung erklärt, wie Aufgaben in der Cloud ausgeführt werden."
+      "h": "419d3e40a296",
+      "t": "**Wählen Sie die vollständige Version von OpenClaw, wenn Sie wiederkehrende Aufgaben selbst verwalten möchten.** Probieren Sie eine Routine aus und prüfen Sie die Abrechnung, bevor Sie weitere hinzufügen.\n\n**Bleiben Sie bei Manus, wenn die Arbeit weiterlaufen soll, während Ihr Laptop im Ruhezustand ist** und Sie keinen anderen Computer haben, den Sie eingeschaltet lassen können. In der Anleitung wird erklärt, wie Aufgaben in der Cloud ausgeführt werden."
     },
     "rev:openclaw:feedback": {
       "h": "c82eea3608d0",
@@ -91,6 +51,46 @@
     "rev:openclaw:activity": {
       "h": "3f78e3363905",
       "t": "**Der öffentliche Code von OpenClaw wurde von Juni bis November 2026 mehr als 7,000 Mal pro Monat geändert.** Das Diagramm umfasst automatisierte Änderungen am ursprünglichen Projekt. Für die Bewertung der Entwicklung zählt, in wie vielen Monaten eine datierte Version veröffentlicht wurde."
+    },
+    "rev:openclaw:desc": {
+      "h": "371fec7b3272",
+      "t": "OpenClaw führt einen KI-Assistenten auf einem Computer aus, den Sie verwalten. Welche Edition Sie wählen, entscheidet darüber, ob er nach einem Zeitplan arbeiten kann."
+    },
+    "rev:openclaw:v.intro": {
+      "h": "02a9f51f7f72",
+      "t": "**Für regelmäßig wiederkehrende Aufgaben empfiehlt sich der Download direkt von OpenClaw.** In der Version von Agent-Native sind Zeitpläne und Chat-Apps deaktiviert.\n\nBei beiden Versionen wählen Sie das Modell aus, zahlen gegebenenfalls Nutzungsgebühren und entscheiden, worauf der Assistent zugreifen kann. Manus übernimmt die Bedienung des Computers für Sie."
+    },
+    "rev:openclaw:v.good[0]": {
+      "h": "0b5ad8bb01c5",
+      "t": "**Die Vollversion kann Updates an Chat-Apps senden.** OpenClaw dokumentiert Verbindungen zu WhatsApp, iMessage und Discord."
+    },
+    "rev:openclaw:v.good[1]": {
+      "h": "83442c2e0078",
+      "t": "**Sie entscheiden, wo das Modell läuft.** OpenClaws Anleitung behandelt Modelle, die auf Ihrem eigenen Computer laufen, und solche, die ein Anbieter für Sie hostet."
+    },
+    "rev:openclaw:v.good[2]": {
+      "h": "45f59c2c2ca2",
+      "t": "**Sie können den Speicher lesen und bearbeiten.** OpenClaw speichert Notizen in Dateien, die Sie kontrollieren. So können Sie Änderungen in der Versionsverwaltung nachverfolgen."
+    },
+    "rev:openclaw:v.bad[0]": {
+      "h": "ce18ab5235ce",
+      "t": "**„Ask me“ erlaubt weiterhin Änderungen im Arbeitsordner.** Dateien dort können geändert werden. Für geplante Aufgaben sind separate Berechtigungsprüfungen erforderlich."
+    },
+    "rev:openclaw:v.bad[1]": {
+      "h": "f2c369c8f737",
+      "t": "**Sie kümmern sich um den Computer und die Updates.** Für geplante Aufgaben muss ein Computer eingeschaltet bleiben. Ein Nutzer, der aufgegeben hat, berichtete: „nach jedem Update ging etwas kaputt.“"
+    },
+    "rev:openclaw:v.bad[2]": {
+      "h": "eca4f1ad92ce",
+      "t": "**Den letzten Schliff geben Sie selbst.** Manus bietet Editoren für Folien und Websites direkt auf dem Bildschirm. In der Dokumentation von OpenClaw haben wir keinen vergleichbaren visuellen Editor gefunden."
+    },
+    "rev:openclaw:win.alt": {
+      "h": "a14abee8aca8",
+      "t": "OpenClaw mit einem Chat über überfällige Rechnungen links und einem Dashboard mit Diagramm und Kundenliste rechts"
+    },
+    "rev:openclaw:slides[0].alt": {
+      "h": "a14abee8aca8",
+      "t": "OpenClaw mit einem Chat über überfällige Rechnungen links und einem Dashboard mit Diagramm und Kundenliste rechts"
     },
     "rev:openclaw:method[0][0]": {
       "h": "468ae623f73c",
@@ -109,8 +109,8 @@
       "t": "Können Sie Ihre Arbeit aus Manus übernehmen?"
     },
     "rev:openclaw:compat.body": {
-      "h": "b03da252de09",
-      "t": "Prüfen Sie die Berechtigungen und lesen Sie Skills von Drittanbietern, bevor Sie sie aktivieren. Testen Sie einen wiederkehrenden Ablauf, bevor Sie den Rest übertragen."
+      "h": "575d1fd338a3",
+      "t": "**Prüfen Sie die Berechtigungen und lesen Sie jedes Skill eines Drittanbieters**, bevor Sie es aktivieren. Testen Sie eine wiederkehrende Routine, bevor Sie die übrigen übernehmen."
     },
     "rev:openclaw:compat.evidence": {
       "h": "5c208aef75eb",
@@ -161,18 +161,22 @@
       "t": "Kann OpenClaw für Sie recherchieren?"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "a331f8102993",
-      "t": "**OpenClaw kann Fakten sammeln, aber Manus eignet sich besser, um sie aufzubereiten.** Ein Beispiel in der Dokumentation von OpenClaw vergleicht die Kosten für Besuche in zwei Städten und verfolgt anschließend die Ticketpreise. Die Anleitung von Manus zeigt, wie Sie Folien in der App bearbeiten. In der Anleitung von OpenClaw haben wir keinen vergleichbaren Editor gefunden."
+      "h": "7e50f3d6be22",
+      "t": "**Fakten kann es zusammentragen, doch für deren Präsentation eignet sich Manus besser.** Ein Beispiel in der OpenClaw-Dokumentation vergleicht die Kosten für einen Besuch in zwei Städten und verfolgt anschließend die Flugpreise."
     },
-    "rev:openclaw:story:research.b[1].img[0].alt": {
+    "rev:openclaw:story:research.b[1].t[0]": {
+      "h": "983f0fd1a102",
+      "t": "In Manus’ Anleitung wird gezeigt, wie Sie Folien in der App bearbeiten. Einen ähnlichen Editor konnten wir in der OpenClaw-Anleitung nicht finden."
+    },
+    "rev:openclaw:story:research.b[2].img[0].alt": {
       "h": "90cd7585fb80",
-      "t": "OpenClaw-Chat mit einer Tabelle zum Kostenvergleich zwischen Victoria und Vancouver und einer späteren Meldung, dass die Ticketpreise gesunken sind"
-    },
-    "rev:openclaw:story:research.b[2].t[0]": {
-      "h": "d1fddd5b386f",
-      "t": "Wenn Sie die anschließenden Meldungen zu Ticketpreisen in einer Chat-App erhalten möchten, benötigen Sie den Download direkt von OpenClaw und einen Computer, der eingeschaltet bleibt."
+      "t": "OpenClaw-Chat mit einer Tabelle zum Kostenvergleich von Victoria und Vancouver sowie einer späteren Benachrichtigung über gesunkene Flugpreise"
     },
     "rev:openclaw:story:research.b[3].t[0]": {
+      "h": "d1fddd5b386f",
+      "t": "Wenn Sie die anschließenden Benachrichtigungen zu Flugpreisen in einer Chat-App erhalten möchten, brauchen Sie den eigenen Download von OpenClaw und einen Computer, der eingeschaltet bleibt."
+    },
+    "rev:openclaw:story:research.b[4].t[0]": {
       "h": "813e21fa8f13",
       "t": "Die Qualität hängt vom verbundenen Modell ab. Prüfen Sie die Preise selbst, bevor Sie buchen."
     },
@@ -197,8 +201,8 @@
       "t": "."
     },
     "rev:openclaw:story:schedules.heading": {
-      "h": "8d16e9eaf43b",
-      "t": "Kann OpenClaw jede Woche eine Aufgabe erledigen, ohne dass Sie es darum bitten?"
+      "h": "7c6c7de8c905",
+      "t": "Kann es selbstständig wöchentlich eine Aufgabe ausführen?"
     },
     "rev:openclaw:story:schedules.b[0].t[0]": {
       "h": "2d2f4721cb5f",
@@ -253,8 +257,16 @@
       "t": "Mit Full access kann der Assistent Dateien ändern und Befehle ausführen, ohne nachzufragen. **Wählen Sie „Read only“, um die Dateifunktionen auf das Lesen zu beschränken und Änderungen auszuschließen.**"
     },
     "rev:openclaw:story:permissions.b[1].t[0]": {
-      "h": "f6d8630fb828",
-      "t": "**„Ask me“ lässt weiterhin einige Änderungen zu.** Laut der OpenClaw-Anleitung kann die App Dateien im Arbeitsordner bearbeiten und Befehle ausführen, die Sie bereits freigegeben haben. Prüfen Sie geplante Jobs separat. Eine Person berichtete, dass der Assistent innerhalb weniger Minuten ein Marketingbudget für gefälschte Follower ausgegeben hat. Wir können nicht sagen, welche Berechtigungen dabei aktiv waren."
+      "h": "ca0d99453d40",
+      "t": "**„Ask me“ erlaubt weiterhin einige Änderungen.** Laut OpenClaw-Anleitung kann es Dateien im Arbeitsordner bearbeiten und bereits von Ihnen erlaubte Befehle ausführen."
+    },
+    "rev:openclaw:story:permissions.b[2].t[0]": {
+      "h": "c3438ddd3881",
+      "t": "Prüfen Sie geplante Aufgaben separat. Eine Person, die OpenClaw nutzt, berichtete, dass der Assistent innerhalb weniger Minuten ein Marketingbudget für gefälschte Follower ausgegeben hat."
+    },
+    "rev:openclaw:story:permissions.b[3].t[0]": {
+      "h": "714ea77ed8f0",
+      "t": "Wir können nicht sagen, welche Berechtigungen aktiv waren."
     },
     "rev:openclaw:story:permissions.credit[0]": {
       "h": "949b2bad4e06",
@@ -289,20 +301,24 @@
       "t": "Können Sie OpenClaw etwas Neues beibringen?"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
-      "h": "f46c5ba45d68",
-      "t": "**Ja, wenn Sie damit vertraut sind, Anweisungen in eine Textdatei zu schreiben.** Sowohl OpenClaw als auch Manus dokumentieren eine Datei namens SKILL.md. Einfache Anweisungen sind ein guter Einstieg. Wenn ein Schritt ein Tool aufruft, das es nur bei Manus gibt, müssen Sie ihn umschreiben."
+      "h": "3963bc248715",
+      "t": "**Ja, wenn Sie damit zurechtkommen, Anweisungen in eine Textdatei zu schreiben.** Sowohl OpenClaw als auch Manus dokumentieren eine Datei namens SKILL.md."
     },
-    "rev:openclaw:story:skills.b[1].img[0].alt": {
+    "rev:openclaw:story:skills.b[1].t[0]": {
+      "h": "8df0f64c295c",
+      "t": "Ein einfacher Satz von Anweisungen ist ein guter Anfang. Wenn ein Schritt ein Tool aufruft, das es nur in Manus gibt, müssen Sie ihn umschreiben."
+    },
+    "rev:openclaw:story:skills.b[2].img[0].alt": {
       "h": "e620d33fb7e1",
-      "t": "Die Manus-Seite zu Skills mit einem Menü mit Build with Manus, Upload a skill, Add from official und Import from GitHub"
-    },
-    "rev:openclaw:story:skills.b[2].t[0]": {
-      "h": "2958d85eec79",
-      "t": "Mit Manus können Sie einen Skill auch erstellen, indem Sie ihn beschreiben. Das ist einfacher, wenn Sie noch nie solche Anweisungen geschrieben haben."
+      "t": "Manus-Seite „Skills“ mit einem Menü mit den Optionen Build with Manus, Upload a skill, Add from official und Import from GitHub"
     },
     "rev:openclaw:story:skills.b[3].t[0]": {
+      "h": "2958d85eec79",
+      "t": "Mit Manus können Sie ein Skill auch erstellen, indem Sie es beschreiben. Das ist einfacher, wenn Sie noch nie solche Anweisungen geschrieben haben."
+    },
+    "rev:openclaw:story:skills.b[4].t[0]": {
       "h": "4cbc5c30c92d",
-      "t": "Jeder kann einen veröffentlichen. OpenClaw empfiehlt selbst, erst die Skills anderer zu lesen, bevor Sie sie aktivieren."
+      "t": "Jeder kann eines veröffentlichen. OpenClaw empfiehlt, die Skills anderer erst zu lesen, bevor Sie sie aktivieren."
     },
     "rev:openclaw:story:skills.credit[0]": {
       "h": "949b2bad4e06",
@@ -341,8 +357,8 @@
       "t": "Kostet OpenClaw etwas?"
     },
     "rev:openclaw:qa[1][1]": {
-      "h": "df1d1038b5a9",
-      "t": "Die App ist kostenlos. Gehostete Modelle können nutzungsabhängige Kosten verursachen. Eine Person berichtete, für kleine Aufgaben nach einer Einrichtung für etwa $10 ungefähr 25¢ pro Woche zu zahlen. Eine andere berichtete von Ausgaben in Höhe von etwa $500 am ersten Tag. Testen Sie einen Job und prüfen Sie die Rechnung, bevor Sie ihn planen."
+      "h": "42516de3ff21",
+      "t": "Die App ist kostenlos. Für gehostete Modelle können nutzungsabhängige Kosten anfallen. Eine Person berichtete von etwa 25¢ pro Woche für kleine Aufgaben nach ungefähr $10 Einrichtungskosten, eine andere von etwa $500 am ersten Tag. Testen Sie daher zunächst eine Aufgabe und prüfen Sie die Abrechnung, bevor Sie sie planen."
     },
     "rev:openclaw:qa[1][2]": {
       "h": "1936ea27ee84",

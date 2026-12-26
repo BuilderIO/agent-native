@@ -4,45 +4,9 @@
       "h": "1916a5dad4e5",
       "t": "Reseña de Super Productivity: ¿sabe Todoist cuánto dura tu día?"
     },
-    "rev:super-productivity:desc": {
-      "h": "dd264397e2c8",
-      "t": "Super Productivity es una lista de tareas gratuita con temporizador y planificador diario que suma el tiempo estimado. Todoist se diferencia al permitir añadir tareas desde el móvil durante todo el día y compartir proyectos."
-    },
     "rev:super-productivity:edition": {
       "h": "b6e9386a5b09",
       "t": "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android y web"
-    },
-    "rev:super-productivity:v.intro": {
-      "h": "f30774f04e86",
-      "t": "**Super Productivity es ideal si al final del día se pregunta adónde se le han ido las horas.** Su guía describe un temporizador asociado a cada tarea, para que pueda comparar el tiempo que había previsto con el que ha dedicado.\n\nTodoist requiere menos esfuerzo si solo necesita una lista de fechas límite."
-    },
-    "rev:super-productivity:v.good[0]": {
-      "h": "f6288d9b6604",
-      "t": "**Puedes comparar el tiempo estimado con el que has dedicado.** La guía de Super Productivity explica cómo registrar el tiempo de una tarea. Te puede servir si cobras por horas."
-    },
-    "rev:super-productivity:v.good[1]": {
-      "h": "0b3ece728d88",
-      "t": "**Puedes ver si te dará tiempo a hacer el trabajo.** El planificador suma el tiempo que calculas para cada día. Si dejas una tarea sin estimar, tendrás que tenerla en cuenta por tu cuenta."
-    },
-    "rev:super-productivity:v.good[2]": {
-      "h": "36740073df1d",
-      "t": "**No cuesta nada.** No hay versión de pago, anuncios ni cuenta. También puedes elegir cuándo recibir un recordatorio para cada tarea. En el plan gratuito de Todoist, un ajuste determina con cuánta antelación se recuerdan las tareas con hora, y los recordatorios individuales requieren Pro."
-    },
-    "rev:super-productivity:v.good[3]": {
-      "h": "826bf7a5edbd",
-      "t": "**Tiene un importador diseñado para Todoist.** La guía indica que importa proyectos, tareas, etiquetas y fechas de vencimiento, y que la mayoría de las tareas repetitivas escritas en inglés siguen repitiéndose. Las secciones, los recordatorios y las tareas completadas no se importan. Comprueba uno o dos proyectos antes de cancelar Todoist."
-    },
-    "rev:super-productivity:v.bad[0]": {
-      "h": "bed6e3ebaad4",
-      "t": "**La versión de Agent-Native guarda las tareas en un solo ordenador.** Para ver la misma lista en el móvil, descarga Super Productivity de su creador y configura la sincronización en cada dispositivo."
-    },
-    "rev:super-productivity:v.bad[1]": {
-      "h": "76377e3ac66b",
-      "t": "**Un recordatorio en el iPhone puede llegar tarde.** La guía de Super Productivity indica que debes abrir la app en el móvil para que reciba un recordatorio configurado en otro dispositivo."
-    },
-    "rev:super-productivity:v.bad[2]": {
-      "h": "b5b7413b8326",
-      "t": "**No sirve para proyectos compartidos.** La función de equipo es una versión de prueba que depende de un servicio aparte, así que sigue con Todoist si vas a planificar trabajo con otras personas."
     },
     "rev:super-productivity:choice": {
       "h": "08de31679f00",
@@ -51,14 +15,6 @@
     "rev:super-productivity:reason": {
       "h": "ce34abd5ae21",
       "t": "Asigna un tiempo estimado a cada tarea y el planificador lo suma para que puedas detectar si el día está demasiado cargado antes de empezarlo."
-    },
-    "rev:super-productivity:slides[0].alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Tres tareas ficticias en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, se cambia su prioridad a High, luego se vuelve a None y se cierra el panel."
-    },
-    "rev:super-productivity:slides[0].clip.alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Tres tareas ficticias en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, se cambia su prioridad a High, luego se vuelve a None y se cierra el panel."
     },
     "rev:super-productivity:headline": {
       "h": "5ac0303f8b3f",
@@ -81,12 +37,56 @@
       "t": "Funciones"
     },
     "rev:super-productivity:tradeoff": {
-      "h": "580a97cb9d98",
-      "t": "Super Productivity incluye temporizador, planificación diaria y recordatorios gratuitos. Todoist sincroniza tus tareas cuando inicias sesión y te permite asignarlas a otras personas."
+      "h": "6beeafb19597",
+      "t": "Super Productivity añade **un temporizador, un plan diario y recordatorios gratis**. Todoist se sincroniza cuando inicia sesión y le permite asignar tareas a otras personas."
     },
     "rev:super-productivity:takeaway": {
       "h": "fc74cd7588a9",
       "t": "**Cámbiate a Super Productivity si cobras por horas, sueles llenar demasiado tus días o trabajas casi siempre en un solo ordenador.** Sigue con Todoist si añades tareas desde el móvil durante todo el día o compartes proyectos con otras personas."
+    },
+    "rev:super-productivity:desc": {
+      "h": "dd4c39d76f1d",
+      "t": "Super Productivity es una lista de tareas gratuita con temporizador y planificador diario que suma las estimaciones de tiempo, pensada para quienes planifican el trabajo por horas. Es adecuada para una persona en un solo ordenador; Todoist encaja mejor si añade tareas desde el móvil durante todo el día o comparte proyectos."
+    },
+    "rev:super-productivity:v.intro": {
+      "h": "4b6c46faf3dd",
+      "t": "**Super Productivity es ideal para quienes terminan el día preguntándose adónde se han ido las horas.** Su guía describe un temporizador para cada tarea, para que pueda comparar el tiempo previsto con el tiempo dedicado.\n\nTodoist requiere menos esfuerzo si solo necesita fechas límite."
+    },
+    "rev:super-productivity:v.good[0]": {
+      "h": "18e793df6b64",
+      "t": "**Puede comparar la estimación con el tiempo que ha dedicado.** Su guía explica cómo registrar el tiempo de cada tarea, algo útil si cobra por horas."
+    },
+    "rev:super-productivity:v.good[1]": {
+      "h": "9d859462feda",
+      "t": "**Puede ver si el trabajo cabe en el día.** El planificador suma las estimaciones de cada día, y las tareas sin estimación no se añaden al total, así que tendrá que contar con ellas por su cuenta."
+    },
+    "rev:super-productivity:v.good[2]": {
+      "h": "365b87cc13cb",
+      "t": "**No hay ningún coste adicional.** No hay versión de pago, anuncios ni cuenta, y puede elegir la hora del recordatorio de cada tarea; el plan gratuito de Todoist usa una misma configuración de recordatorios para todas las tareas con hora, y para establecer un recordatorio distinto en cada tarea hace falta Pro."
+    },
+    "rev:super-productivity:v.good[3]": {
+      "h": "ce7e77fa5ec8",
+      "t": "**Tiene un importador diseñado para Todoist.** Según su guía, se importan proyectos, tareas, etiquetas y fechas de vencimiento, y la mayoría de las tareas recurrentes en inglés siguen siendo recurrentes. Las secciones, los recordatorios y las tareas completadas no se importan, así que revise uno o dos proyectos antes de cancelar Todoist."
+    },
+    "rev:super-productivity:v.bad[0]": {
+      "h": "bed6e3ebaad4",
+      "t": "**La versión de Agent-Native guarda las tareas en un solo ordenador.** Para ver la misma lista en el móvil, descarga Super Productivity de su creador y configura la sincronización en cada dispositivo."
+    },
+    "rev:super-productivity:v.bad[1]": {
+      "h": "76377e3ac66b",
+      "t": "**Un recordatorio en el iPhone puede llegar tarde.** La guía de Super Productivity indica que debes abrir la app en el móvil para que reciba un recordatorio configurado en otro dispositivo."
+    },
+    "rev:super-productivity:v.bad[2]": {
+      "h": "b5b7413b8326",
+      "t": "**No sirve para proyectos compartidos.** La función de equipo es una versión de prueba que depende de un servicio aparte, así que sigue con Todoist si vas a planificar trabajo con otras personas."
+    },
+    "rev:super-productivity:slides[0].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Tres tareas ficticias en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, se cambia su prioridad a High, luego se vuelve a None y se cierra el panel."
+    },
+    "rev:super-productivity:slides[0].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Tres tareas ficticias en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, se cambia su prioridad a High, luego se vuelve a None y se cierra el panel."
     },
     "rev:super-productivity:method[0][0]": {
       "h": "8f73792b6b9c",
@@ -125,8 +125,8 @@
       "t": "Se importa casi todo"
     },
     "rev:super-productivity:compat.table.row[0].c[1]": {
-      "h": "ba790b1760d1",
-      "t": "La guía de Super Productivity indica que no se importan las secciones, los recordatorios, los archivos adjuntos, las tareas completadas ni las etiquetas de las subtareas. Las prioridades solo se importan si eliges cómo hacerlo. El importador no puede leer archivos CSV."
+      "h": "ef310aafa89e",
+      "t": "Según su guía, las secciones, los recordatorios, los archivos adjuntos, las tareas completadas y las etiquetas de las subtareas no se importan. Las prioridades solo se importan si elige cómo hacerlo, y no se pueden leer archivos CSV."
     },
     "rev:super-productivity:compat.table.row[1].c[0]": {
       "h": "ce6cddc89cb0",
@@ -149,12 +149,16 @@
       "t": "¿Te ayudará a no planificar demasiado?"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "03489847047a",
-      "t": "**Puede hacerlo, siempre que calcules el tiempo del trabajo.** Tener nueve horas de tareas en un día de ocho horas es una buena razón para pasar algo a mañana. Una tarea sin estimación no suma nada, aunque te ocupe toda la tarde."
+      "h": "fc20de7f42e4",
+      "t": "**Puede, siempre que estime el trabajo.** Si tiene nueve horas de tareas en una jornada de ocho horas, es buena idea pasar alguna a mañana."
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
+      "h": "3fc3fec062bd",
+      "t": "Las tareas sin estimación no se añaden al total, aunque ocupen toda la tarde."
+    },
+    "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
-      "t": "Todoist requiere menos. Puedes anotar lo que tienes que hacer sin calcular cuánto tardarás, pero para asignar una duración a las tareas necesitas Pro."
+      "t": "Todoist requiere menos. Puede anotar lo que tiene pendiente sin calcular cuánto tardará, pero para indicar la duración de las tareas necesita Pro."
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
       "h": "17036628513b",
@@ -165,20 +169,28 @@
       "t": "¿Es útil si cobras por horas?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "ad036d079267",
-      "t": "**Sí, ahí supera a Todoist.** Según la guía de Super Productivity, el temporizador viene integrado, así que la tarea y las horas quedan en el mismo sitio. En Todoist, tendrías que añadir la extensión de navegador Toggl Track y crear una cuenta, y solo funciona en la app web de Todoist."
+      "h": "9615e17bdc78",
+      "t": "**Sí, ahí es donde supera a Todoist.** Según su guía, el temporizador viene integrado, así que las tareas y las horas están en el mismo sitio."
+    },
+    "rev:super-productivity:story:track-time.b[1].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "En Todoist tendría que añadir la extensión de navegador Toggl Track y crear una cuenta para usarla. Solo funciona en la aplicación web de Todoist."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
       "t": "¿Puedes usarla desde el móvil?"
     },
     "rev:super-productivity:story:use-on-a-phone.b[0].t[0]": {
-      "h": "9fb4f70d67b0",
-      "t": "**Elige Todoist si añades la mayoría de tus tareas desde el móvil.** Super Productivity tiene apps para móvil, pero debes configurar la sincronización en cada dispositivo. Su guía indica que el iPhone solo recibe un recordatorio configurado en otro dispositivo después de abrir la app, así que puede llegar tarde."
+      "h": "74a5f51127ea",
+      "t": "**Elija Todoist si añade la mayoría de sus tareas desde el móvil.** Super Productivity tiene apps para móvil, pero tendrá que configurar la sincronización en cada dispositivo por su cuenta."
     },
     "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
+      "h": "7b7f1c0077f0",
+      "t": "Según su guía, un iPhone solo recibe un recordatorio configurado en otro dispositivo después de abrir la app, así que puede llegar demasiado tarde."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[2].t[0]": {
       "h": "a51021b084cc",
-      "t": "La versión de Agent-Native guarda tus tareas en un solo ordenador y no puede conectarse a un servicio de sincronización. Descarga la versión completa de su creador si quieres ver lo mismo en el móvil."
+      "t": "La versión Agent-Native guarda las tareas en un solo ordenador y no se puede conectar a un servicio de sincronización. Descargue la versión completa de su creador si quiere tener las mismas tareas en el móvil."
     },
     "rev:super-productivity:qa[0][0]": {
       "h": "26793fb8b3f2",
@@ -221,8 +233,8 @@
       "t": "¿Super Productivity puede recordarme una tarea?"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "bc92a575ea55",
-      "t": "Sí, gratis y a la hora que elijas. En un iPhone, los recordatorios configurados en otro dispositivo solo llegan después de abrir la app. En Todoist, un ajuste que se aplica a todas las tareas es gratis, pero los recordatorios individuales requieren Pro."
+      "h": "96efa1858664",
+      "t": "Sí, gratis y a la hora que elija. En iPhone, los recordatorios configurados en otro dispositivo solo llegan después de abrir la app; en Todoist, una misma configuración sirve para todas las tareas gratis, y para poner un recordatorio distinto en cada tarea necesita Pro."
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",

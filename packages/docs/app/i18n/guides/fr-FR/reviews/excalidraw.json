@@ -4,10 +4,6 @@
       "h": "85173fa2ace4",
       "t": "Avis sur Excalidraw 2027 : peut-il remplacer Miro ?"
     },
-    "rev:excalidraw:desc": {
-      "h": "a956f520950e",
-      "t": "Excalidraw est un tableau blanc gratuit au style dessiné à la main qui transforme un petit organigramme en cases que vous pouvez déplacer. Miro propose le vote et un minuteur pour les ateliers dans ses forfaits payants."
-    },
     "rev:excalidraw:edition": {
       "h": "d90c24e07460",
       "t": "23 décembre 2026 · Éditeur web gratuit d’Excalidraw"
@@ -16,9 +12,53 @@
       "h": "32f5c95f5fcb",
       "t": "Excalidraw transforme un organigramme Mermaid simple en cases et en flèches que votre équipe peut réorganiser. C’est pratique pour élaborer un plan ensemble. Miro offre davantage d’outils pour transformer le plan en tableau de tâches."
     },
+    "rev:excalidraw:choice": {
+      "h": "98354e5b0874",
+      "t": "Une alternative gratuite et open source à Miro, au style dessiné à la main"
+    },
+    "rev:excalidraw:reason": {
+      "h": "42ad6e98fb04",
+      "t": "**Choisissez Excalidraw pour un croquis rapide.** Miro propose davantage d’outils pour animer un atelier et suivre le travail ensuite."
+    },
+    "rev:excalidraw:headline": {
+      "h": "a78c6de1b911",
+      "t": "Comment Excalidraw se compare-t-il à Miro ?"
+    },
+    "rev:excalidraw:body": {
+      "h": "99a3dc0fdcce",
+      "t": "**Excalidraw garde la toile épurée jusqu’à ce que vous sélectionniez une forme à modifier.** Miro propose des tableaux et des documents parmi ses outils de tableau blanc, tandis qu’avec Excalidraw, vous devez suivre les tâches ailleurs après la réunion."
+    },
+    "rev:excalidraw:result": {
+      "h": "4e8a669e6d99",
+      "t": "La recherche vous aide à trouver l’étape à modifier sans parcourir tout le dessin."
+    },
+    "rev:excalidraw:snag": {
+      "h": "078cf795ea92",
+      "t": "Un utilisateur signale que des flèches s’attachent à la mauvaise case. L’indication de l’outil Excalidraw suggère de maintenir Ctrl pour éviter cela."
+    },
+    "rev:excalidraw:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:excalidraw:tradeoff": {
+      "h": "2897316d78dc",
+      "t": "Les bibliothèques de formes d’Excalidraw vous donnent une base pour commencer un croquis. **Miro va plus loin avec des modèles, des tableaux de tâches et des présentations**, ce qui permet à une équipe de gérer davantage le projet sur le même tableau."
+    },
+    "rev:excalidraw:takeaway": {
+      "h": "a002795b5d5c",
+      "t": "**Choisissez Excalidraw pour élaborer un plan en petit groupe.** Vous pouvez déplacer les étapes au fil de l’évolution du plan. Excalidraw inclut la collaboration en direct dans son forfait gratuit. **Gardez Miro pour les ateliers avec votes et minuteur**, ou lorsque l’équipe doit retrouver un tableau rempli de tâches et de documents."
+    },
+    "rev:excalidraw:feedback": {
+      "h": "cc2e19c7e31c",
+      "t": "Nous avons utilisé l’éditeur web gratuit d’Excalidraw sans nous connecter. Pour les sessions partagées et le travail hors ligne, nous avons consulté la documentation et le code d’Excalidraw."
+    },
+    "rev:excalidraw:desc": {
+      "h": "a956f520950e",
+      "t": "Excalidraw est un tableau blanc gratuit au style dessiné à la main qui transforme un petit organigramme en cases que vous pouvez déplacer. Miro propose le vote et un minuteur pour les ateliers dans ses forfaits payants."
+    },
     "rev:excalidraw:v.intro": {
-      "h": "62e70318ca50",
-      "t": "Excalidraw est rapide à prendre en main, car les invités peuvent suivre un lien sans créer de compte. La question principale est de savoir si vous devez revenir à plusieurs tableaux après la réunion."
+      "h": "39ed63fedec6",
+      "t": "**Choisissez Excalidraw pour faire rapidement des croquis avec des invités.** Ils peuvent rejoindre la session par lien, sans compte. Si vous revenez régulièrement sur plusieurs tableaux, Miro les rend plus faciles à retrouver."
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -52,14 +92,6 @@
       "h": "f77129582b7c",
       "t": "**Gardez vos originaux Miro.** Si vous devez encore modifier un tableau, conservez-le dans Miro et commencez votre prochain croquis dans Excalidraw."
     },
-    "rev:excalidraw:choice": {
-      "h": "98354e5b0874",
-      "t": "Une alternative gratuite et open source à Miro, au style dessiné à la main"
-    },
-    "rev:excalidraw:reason": {
-      "h": "42ad6e98fb04",
-      "t": "**Choisissez Excalidraw pour un croquis rapide.** Miro propose davantage d’outils pour animer un atelier et suivre le travail ensuite."
-    },
     "rev:excalidraw:slides[0].alt": {
       "h": "67bcebf83586",
       "t": "Le texte Mermaid saisi dans Excalidraw devient un organigramme pour planifier un événement. Le bloc Réserver la salle est déplacé et renommé Réserver la salle, et ses flèches restent attachées."
@@ -76,41 +108,17 @@
       "h": "9eff4aec2802",
       "t": "Deux blocs arrondis sont sélectionnés dans Excalidraw. Un clic sur la nuance de contour bleue rend leurs deux contours bleus, puis un clic sur le noir les remet en noir."
     },
-    "rev:excalidraw:headline": {
-      "h": "a78c6de1b911",
-      "t": "Comment Excalidraw se compare-t-il à Miro ?"
-    },
-    "rev:excalidraw:body": {
-      "h": "18ded1414056",
-      "t": "**Excalidraw garde le canevas dégagé jusqu’à ce que vous sélectionniez une forme à modifier.** Miro propose notamment des tableaux et des documents parmi les outils de son espace de travail. Avec Excalidraw, vous aurez besoin d’un autre endroit pour suivre les tâches après la réunion."
-    },
-    "rev:excalidraw:result": {
-      "h": "4e8a669e6d99",
-      "t": "La recherche vous aide à trouver l’étape à modifier sans parcourir tout le dessin."
-    },
-    "rev:excalidraw:snag": {
-      "h": "078cf795ea92",
-      "t": "Un utilisateur signale que des flèches s’attachent à la mauvaise case. L’indication de l’outil Excalidraw suggère de maintenir Ctrl pour éviter cela."
-    },
-    "rev:excalidraw:comparison": {
-      "h": "5697d03daef4",
-      "t": "Fonctionnalités"
-    },
-    "rev:excalidraw:tradeoff": {
-      "h": "4de1c9898436",
-      "t": "Les bibliothèques de formes d’Excalidraw vous donnent un point de départ pour un croquis. Miro va plus loin avec des modèles, des tableaux de tâches et des diapositives, pour que l’équipe puisse gérer une plus grande partie du projet dans le même espace."
-    },
-    "rev:excalidraw:takeaway": {
-      "h": "a002795b5d5c",
-      "t": "**Choisissez Excalidraw pour élaborer un plan en petit groupe.** Vous pouvez déplacer les étapes au fil de l’évolution du plan. Excalidraw inclut la collaboration en direct dans son forfait gratuit. **Gardez Miro pour les ateliers avec votes et minuteur**, ou lorsque l’équipe doit retrouver un tableau rempli de tâches et de documents."
-    },
-    "rev:excalidraw:feedback": {
-      "h": "6b7f06763ea5",
-      "t": "Nous avons utilisé l’éditeur web gratuit d’Excalidraw sans nous connecter. Pour les sessions partagées et le travail hors ligne, nous avons consulté la documentation et le code d’Excalidraw. Nos propos sur Miro s’appuient sur ses propres pages et sur les personnes qui l’utilisent. Les prix proviennent des forfaits de chaque éditeur. La plupart des avis sur Excalidraw viennent de Hacker News, où se retrouvent les programmeurs."
-    },
     "rev:excalidraw:method[0][0]": {
+      "h": "06d76198e07f",
+      "t": "Ce que nous disons de Miro vient de ses propres pages et des personnes qui l’utilisent. Les prix sont ceux indiqués dans les offres de chaque éditeur."
+    },
+    "rev:excalidraw:method[1][0]": {
+      "h": "3002e55bf0c8",
+      "t": "La plupart des avis des utilisateurs d’Excalidraw viennent de Hacker News, où se retrouvent les programmeurs."
+    },
+    "rev:excalidraw:method[2][0]": {
       "h": "7953db50480d",
-      "t": "Miro a été mis à jour au cours d’au moins 11 des 12 mois. Homebrew indique la version 0.11.134 au 1er mars 2026. Nous n’avons pas pu vérifier janvier, mais dans tous les cas, la note est A."
+      "t": "Miro a eu des mises à jour pendant au moins 11 des 12 mois. Homebrew indique la version 0.11.134 au 1er mars 2026. Nous n’avons pas pu vérifier janvier, mais dans tous les cas, la note est A."
     },
     "rev:excalidraw:compat.heading": {
       "h": "874b2fe02e1e",
@@ -165,14 +173,18 @@
       "t": "La version gratuite suffit-elle pour une réunion d’équipe ?"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "42868be907c0",
-      "t": "**Excalidraw est plus simple pour faire un croquis rapide avec des invités.** Ils peuvent rejoindre la session avec un lien et dessiner sans compte. Un utilisateur raconte avoir dessiné en temps réel avec ses collègues. Nous n’avons pas vérifié si les invités peuvent revenir plus tard pour modifier le même dessin. Miro propose la modification par les visiteurs à partir de Starter, mais ses outils d’atelier payants vous évitent de surveiller le temps et de compter les votes à la main."
+      "h": "83b9128f09bd",
+      "t": "**Excalidraw est plus pratique pour faire rapidement un croquis avec des invités.** Ils peuvent rejoindre la session par lien et dessiner sans compte."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "0b37c3a8a024",
-      "t": "Excalidraw documente le chiffrement de bout en bout pour les sessions partagées. Nous avons consulté sa documentation et son code sans lancer de session partagée."
+      "h": "04731179376e",
+      "t": "Nous n’avons pas vérifié si les invités peuvent revenir plus tard pour modifier le même dessin. Miro propose la modification par les visiteurs à partir de l’offre Starter, et ses outils d’atelier payants vous évitent de chronométrer les sessions et de compter les votes à la main."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
+      "h": "0b37c3a8a024",
+      "t": "Excalidraw documente le chiffrement de bout en bout pour les sessions partagées. Nous avons consulté sa documentation et son code, sans lancer de session partagée."
+    },
+    "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
       "t": "Pour un client qui a seulement besoin de consulter le dessin, Excalidraw propose un lien en lecture seule. Un lien en direct en lecture seule nécessite Plus."
     },
@@ -213,12 +225,12 @@
       "t": "Un croquis est-il assez clair pour être envoyé à un client ?"
     },
     "rev:excalidraw:story:customer-ready.b[0].t[0]": {
-      "h": "2e75b79e7256",
-      "t": "**Un croquis peut susciter des retours utiles avant que le design soit finalisé.** Un utilisateur d’Excalidraw dit que son apparence « indique clairement qu’il s’agit de designs provisoires, pas de plans définitifs ». Pour la version finale, vous pouvez redresser les lignes et choisir une police simple."
+      "h": "69be926c74ea",
+      "t": "**Un croquis invite à donner son avis sur un design inachevé.** Un utilisateur d’Excalidraw explique que l’apparence « indique clairement que les designs sont encore à l’état d’ébauche, pas des plans définitifs »."
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "7ad3df5d564a",
-      "t": "Vous ne pouvez pas mettre un seul mot en gras dans un libellé. Si une échéance doit ressortir, placez-la dans son propre bloc."
+      "h": "610cc4a49669",
+      "t": "Pour une remise finale, vous pouvez redresser les lignes et choisir une police simple. Vous ne pouvez pas mettre un seul mot en gras dans un libellé ; si une échéance doit ressortir, placez-la dans sa propre case."
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -232,13 +244,25 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:excalidraw:story:arrows-stay-attached.heading": {
+      "h": "f9ed45c5650c",
+      "t": "Est-il facile de réorganiser un organigramme ?"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
+      "h": "89d6934ddbe9",
+      "t": "**Vous pouvez déplacer l’étape de création dans ce plan de lancement sans reconnecter les flèches.** Miro convient mieux si l’équipe a aussi besoin de suivre les tâches qui en découlent sur le tableau."
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "31aef7811ff5",
+      "t": "Un plan de lancement dans Excalidraw. La case Build est déplacée vers la droite puis remise en place, et ses flèches restent attachées."
+    },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
       "t": "Où conserver une collection de dessins ?"
     },
     "rev:excalidraw:story:many-drawings.b[0].t[0]": {
-      "h": "24f2f8736b9b",
-      "t": "**Miro est plus pratique si vous consultez les mêmes tableaux chaque semaine.** Son forfait gratuit permet de modifier trois tableaux. La version gratuite d’Excalidraw mémorise un dessin dans le navigateur ; enregistrez donc un fichier pour chaque projet avant d’en commencer un autre. Les dossiers en ligne nécessitent Plus."
+      "h": "26e6e85131f8",
+      "t": "**L’offre gratuite de Miro permet de modifier trois tableaux, ce qui facilite leur consultation chaque semaine.** La version gratuite d’Excalidraw mémorise un dessin dans le navigateur ; enregistrez donc un fichier pour chaque projet ou utilisez Plus pour accéder aux dossiers en ligne."
     },
     "rev:excalidraw:story:many-drawings.credit[0]": {
       "h": "949b2bad4e06",
@@ -259,18 +283,6 @@
     "rev:excalidraw:story:many-drawings.credit[4]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "rev:excalidraw:story:arrows-stay-attached.heading": {
-      "h": "f9ed45c5650c",
-      "t": "Est-il facile de réorganiser un organigramme ?"
-    },
-    "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "e1a77a12f101",
-      "t": "**Vous pouvez réorganiser un organigramme sans reconnecter chaque bloc.** Dans ce plan de lancement, les flèches suivent l’étape de création lorsqu’elle est déplacée. Miro convient mieux si l’équipe doit aussi suivre les tâches qui en découlent sur le tableau."
-    },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. La case Build est déplacée vers la droite puis remise en place, et ses flèches restent attachées."
     },
     "rev:excalidraw:qa[0][0]": {
       "h": "c0908439652a",
@@ -529,8 +541,8 @@
       "t": "Aucune version datée"
     },
     "gr:reviews/excalidraw:Miro:Compatibility.s": {
-      "h": "9a81b4536024",
-      "t": "Nous n’avons pas testé cette fonctionnalité, car notre compte de test ne pouvait rejoindre qu’une équipe Miro existante."
+      "h": "2eb83ebf38e7",
+      "t": "Nous n’avons pas testé cette fonctionnalité. Elle nécessite un compte Miro."
     },
     "gr:reviews/excalidraw:Miro:Compatibility.st": {
       "h": "51e3a01219f2",

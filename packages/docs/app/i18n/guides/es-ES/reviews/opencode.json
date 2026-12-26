@@ -149,8 +149,8 @@
       "t": "¿Funciona tu configuración de Claude Code con OpenCode?"
     },
     "rev:opencode:compat.body": {
-      "h": "69c8ae47bf23",
-      "t": "Antes de permitir que OpenCode modifique un proyecto real, configura reglas de permisos distintas para las ediciones de archivos y los comandos. Prevalece la última regla que coincide."
+      "h": "1a502c6231f7",
+      "t": "Antes de permitir que OpenCode modifique un proyecto real, **establezca reglas de permisos independientes para editar archivos y ejecutar comandos**. Se aplica la última regla que coincida."
     },
     "rev:opencode:compat.evidence": {
       "h": "4ea8976cfe6f",
@@ -341,24 +341,28 @@
       "t": "¿Puedes revisar los cambios antes de conservarlos?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "05d6fb26b1c1",
-      "t": "Sí, y las dos apps de escritorio se parecen en este aspecto. Ambos desarrolladores dicen que sus apps muestran los archivos modificados junto al chat, permiten comentar una línea para que el agente la corrija e incluyen un navegador.\n\n**La función de deshacer tiene limitaciones en ambas apps**, así que confirme sus cambios antes de una tarea importante."
+      "h": "873a628b153c",
+      "t": "Sí, y las dos aplicaciones de escritorio se parecen en este aspecto. Ambas empresas dicen que sus aplicaciones muestran los archivos modificados junto al chat, permiten comentar una línea para que el agente la corrija e incluyen un navegador."
     },
-    "rev:opencode:story:review.b[1].img[0].alt": {
+    "rev:opencode:story:review.b[1].t[0]": {
+      "h": "29c7e58ef013",
+      "t": "**La función de deshacer tiene limitaciones en ambas aplicaciones**, así que confirme sus cambios antes de empezar una tarea importante."
+    },
+    "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
       "t": "Cambios en un archivo en la aplicación de terminal de OpenCode, con las líneas eliminadas en rojo, las añadidas en verde y cinco pruebas superadas debajo"
     },
-    "rev:opencode:story:review.b[1].img[1].alt": {
+    "rev:opencode:story:review.b[2].img[1].alt": {
       "h": "8704cfe5a79a",
-      "t": "La aplicación de escritorio de Claude Code muestra los cambios archivo por archivo, con las líneas eliminadas en rojo y las añadidas en verde"
-    },
-    "rev:opencode:story:review.b[2].t[0]": {
-      "h": "51e4a0f44d74",
-      "t": "**Puedes revisar los cambios línea por línea.** OpenCode muestra los resultados de las pruebas debajo de la edición en la terminal. Claude Code agrupa las ediciones por archivo en su aplicación de escritorio."
+      "t": "Lista de cambios archivo por archivo en la aplicación de escritorio de Claude Code, con las líneas eliminadas en rojo y las añadidas en verde"
     },
     "rev:opencode:story:review.b[3].t[0]": {
+      "h": "51e4a0f44d74",
+      "t": "**Puede leer los cambios línea por línea.** OpenCode muestra los resultados de las pruebas debajo de la edición en el terminal. Claude Code agrupa las ediciones por archivo en su aplicación de escritorio."
+    },
+    "rev:opencode:story:review.b[4].t[0]": {
       "h": "548c8b5b75ec",
-      "t": "**Comprueba qué incluye la función para deshacer.** OpenCode indica que necesita Git y omite los archivos ignorados y los archivos nuevos de más de 2 MB. Anthropic afirma que Claude Code no detecta los archivos modificados solo mediante comandos de shell ni la mayoría de las ediciones de los agentes auxiliares."
+      "t": "**Compruebe qué cubre la función de deshacer.** OpenCode indica que necesita Git y omite los archivos ignorados y los archivos nuevos de más de 2 MB. Anthropic dice que Claude Code no detecta los archivos modificados solo mediante comandos de shell ni la mayoría de las ediciones de los agentes auxiliares."
     },
     "rev:opencode:story:review.credit[0]": {
       "h": "949b2bad4e06",

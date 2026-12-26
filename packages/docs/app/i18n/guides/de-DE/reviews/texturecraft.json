@@ -4,17 +4,57 @@
       "h": "145ab31f4747",
       "t": "TextureCraft im Test: Eine kostenlose App zum Bemalen von 3D-Modellen im Vergleich zu Substance 3D Painter"
     },
+    "rev:texturecraft:edition": {
+      "h": "72f2560678de",
+      "t": "Geprüft im Dezember 2026"
+    },
+    "rev:texturecraft:choice": {
+      "h": "40c954afcaeb",
+      "t": "Eine kostenlose Open-Source-Alternative zu Substance 3D Painter"
+    },
+    "rev:texturecraft:reason": {
+      "h": "ec53f7a9a47a",
+      "t": "TextureCraft platziert die Werkzeuge zum Bemalen eines neuen Objekts an vertrauten Stellen. **Projekte, die ihre ursprünglichen Painter-Ebenen benötigen, bleiben in Painter.**"
+    },
+    "rev:texturecraft:headline": {
+      "h": "f276cd696e68",
+      "t": "Was wirkt an TextureCraft vertraut?"
+    },
+    "rev:texturecraft:body": {
+      "h": "99f9050d0895",
+      "t": "**Painter-Nutzer erkennen den Ebenenstapel und die flache Textur neben dem Modell wieder.** Laut Anleitung von TextureCraft wird beim Ablegen eines Materials auf dem Modell eine Füllebene erstellt. Sie können sie maskieren, damit sie nur das Leder am Kameragehäuse bedeckt."
+    },
+    "rev:texturecraft:result": {
+      "h": "3c1691334ee1",
+      "t": "TextureCrafts Dateianleitung nennt OBJ, FBX, glTF und USD. Auf unserem Mac konnten wir beim Start eines neuen Projekts eine OBJ-Datei verwenden, die sich nicht direkt öffnen ließ."
+    },
+    "rev:texturecraft:snag": {
+      "h": "3c51f98b8f38",
+      "t": "Laut TextureCraft-Leitfaden unterstützen Desktop-Browser keinen Stiftdruck und können keine Materialien anpassen, die mit MaterialCraft verknüpft sind, einer separaten App zum Erstellen von Materialien."
+    },
+    "rev:texturecraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:texturecraft:tradeoff": {
+      "h": "aba43ca50d52",
+      "t": "**Der Unterschied zeigt sich bei Dateien, die ein Studio gemeinsam nutzt.** Adobe dokumentiert die Unterstützung von SPP-Projekten, anpassbaren SBSAR-Materialien aus Designer und OpenColorIO-Farbeinstellungen. Im TextureCraft-Leitfaden ist das eigene Projektformat aufgeführt; OpenColorIO wird als deaktiviert angezeigt."
+    },
+    "rev:texturecraft:takeaway": {
+      "h": "2c43c8084e7f",
+      "t": "**Probieren Sie TextureCraft an einem neuen Objekt aus**, wenn Sie Materialien kostenlos malen und maskieren möchten. Verwenden Sie ein Modell in der Größe, mit der Sie normalerweise arbeiten, öffnen Sie das gespeicherte Projekt erneut und prüfen Sie einen Export in Ihrer Ziel-App.\n\n**Bleiben Sie bei Painter**, wenn Ihr Team SPP-Dateien austauscht, SBSAR-Materialien anpasst oder auf OpenColorIO angewiesen ist. Ein Ordner mit exportierten Bildern bietet Ihnen diese Bearbeitungsmöglichkeiten nicht."
+    },
+    "rev:texturecraft:feedback": {
+      "h": "be52d520875c",
+      "t": "Wir haben dieselben 16 Funktionen für Painter und TextureCraft geprüft."
+    },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
       "t": "TextureCraft ist eine kostenlose Open-Source-App zum Bemalen von 3D-Modellen und hat einen ähnlichen Aufbau wie Painter: Materialien links, das Modell in der Mitte und Ebenen rechts. Einen SPP-Reader gibt es nicht. Gemeinsame Painter-Projekte bleiben also in Painter."
     },
-    "rev:texturecraft:edition": {
-      "h": "d1b9db91e3b0",
-      "t": "Dezember 2026 · TextureCraft 0.7.4 unter Linux, auf dem Mac und über die Befehlszeile, 0.7.3 auf dem Mac"
-    },
     "rev:texturecraft:v.intro": {
-      "h": "6e451e0effff",
-      "t": "**Beginnen Sie mit einem neuen Objekt, das Sie problemlos neu machen können.** Get installiert die kostenlose Webversion von TextureCraft, die sich noch in der Alpha-Phase befindet. Wenn Ihnen ein Teammitglied eine SPP-Datei zur Überarbeitung schickt, brauchen Sie Painter, denn TextureCraft kann sie nicht lesen."
+      "h": "c17e8f6e74b7",
+      "t": "**TextureCraft ist eine kostenlose App, mit der Sie Materialien auf neuen 3D-Modellen malen und übereinanderlegen können.** Die App befindet sich noch in der Alpha-Phase. Probieren Sie sie daher an einem Objekt aus, das Sie bei Bedarf neu erstellen können, und nutzen Sie Painter weiter für Projekte, die ihre ursprünglichen SPP-Ebenen benötigen."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -25,12 +65,12 @@
       "t": "**Sie können eine Oberfläche auch ohne Pinsel gestalten.** Mit dem Befehlszeilen-Tool von TextureCraft wurden Materialien, Füllungen und Masken kombiniert, um einer Kamera ein Lederband, eine Glaslinse und abgenutzte Metallränder zu geben."
     },
     "rev:texturecraft:v.good[2]": {
-      "h": "a8aa3a91be4c",
-      "t": "**Sie können die App vor der Installation ausprobieren.** TextureCraft läuft im Browser. Kostenlose Apps gibt es für Windows, Mac und Linux."
+      "h": "692ef45ae19b",
+      "t": "**Probieren Sie die App zuerst im Browser aus.** Get installiert diese Edition. Auch die separaten Desktop-Apps sind kostenlos."
     },
     "rev:texturecraft:v.bad[0]": {
-      "h": "2a80d448a673",
-      "t": "**Probieren Sie die App zuerst auf Ihrem Computer aus.** Ein Nutzer von Windows 11 berichtete, dass sich die Versionen 0.7.0 bis 0.7.2 beim Start schlossen. In Version 0.7.3 wurde eine Speicherprüfung deaktiviert, die als mögliche Ursache dieser Abstürze galt."
+      "h": "3e9409e72336",
+      "t": "**Prüfen Sie, ob die App auf Ihrem PC startet.** Ein Windows-Nutzer berichtete von Abstürzen beim Start in früheren Versionen. Danach deaktivierten die Entwickler eine Speicherprüfung, die sie als Ursache vermuteten."
     },
     "rev:texturecraft:v.bad[1]": {
       "h": "735a67947730",
@@ -39,14 +79,6 @@
     "rev:texturecraft:v.bad[2]": {
       "h": "55d2a9881297",
       "t": "**Das eigene Projektformat kann sich noch ändern.** Die Entwickler von TextureCraft bezeichnen die App als Alpha und haben das Format noch nicht festgelegt. Exportieren Sie Ihre fertigen Texturen zusätzlich zum Speichern des Projekts."
-    },
-    "rev:texturecraft:choice": {
-      "h": "40c954afcaeb",
-      "t": "Eine kostenlose Open-Source-Alternative zu Substance 3D Painter"
-    },
-    "rev:texturecraft:reason": {
-      "h": "ec53f7a9a47a",
-      "t": "TextureCraft platziert die Werkzeuge zum Bemalen eines neuen Objekts an vertrauten Stellen. **Projekte, die ihre ursprünglichen Painter-Ebenen benötigen, bleiben in Painter.**"
     },
     "rev:texturecraft:win.alt": {
       "h": "5c4487945461",
@@ -72,77 +104,85 @@
       "h": "f601e8827112",
       "t": "Die Kamera in TextureCrafts Baking-Modus in Grau, links eine Liste der zu backenden Maps"
     },
-    "rev:texturecraft:headline": {
-      "h": "f276cd696e68",
-      "t": "Was wirkt an TextureCraft vertraut?"
-    },
-    "rev:texturecraft:body": {
-      "h": "0cca67d1730d",
-      "t": "**Beginnen Sie mit dem Ebenenstapel.** In TextureCraft sehen Sie wie in Painter eine flache Textur neben dem Modell. Laut TextureCraft-Leitfaden wird beim Ablegen eines Materials auf dem Modell eine Füllebene erstellt. Fügen Sie eine Maske hinzu, um das Material auf einen Teil zu beschränken, etwa das Leder am Kameragehäuse."
-    },
-    "rev:texturecraft:result": {
-      "h": "5ecb1dd0d1cd",
-      "t": "Wenn sich eine OBJ-Datei auf Ihrem Mac nicht öffnen lässt, wählen Sie File > New Project und dort das Modell aus. So konnten wir ein Modell öffnen, das TextureCraft 0.7.3 nicht direkt öffnen konnte. Im Dateileitfaden werden außerdem FBX, glTF und USD aufgeführt."
-    },
-    "rev:texturecraft:snag": {
-      "h": "3c51f98b8f38",
-      "t": "Laut TextureCraft-Leitfaden unterstützen Desktop-Browser keinen Stiftdruck und können keine Materialien anpassen, die mit MaterialCraft verknüpft sind, einer separaten App zum Erstellen von Materialien."
-    },
-    "rev:texturecraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "Funktionen"
-    },
-    "rev:texturecraft:tradeoff": {
-      "h": "aba43ca50d52",
-      "t": "**Der Unterschied zeigt sich bei Dateien, die ein Studio gemeinsam nutzt.** Adobe dokumentiert die Unterstützung von SPP-Projekten, anpassbaren SBSAR-Materialien aus Designer und OpenColorIO-Farbeinstellungen. Im TextureCraft-Leitfaden ist das eigene Projektformat aufgeführt; OpenColorIO wird als deaktiviert angezeigt."
-    },
-    "rev:texturecraft:takeaway": {
-      "h": "74469e1ba2be",
-      "t": "**Probieren Sie TextureCraft an einem neuen Objekt aus**, wenn Sie Materialien kostenlos bemalen und maskieren möchten. Beginnen Sie mit einem Modell in der Größe, mit der Sie normalerweise arbeiten. Speichern Sie das Projekt, öffnen Sie es erneut und prüfen Sie einen Export in der App, in der Sie ihn verwenden möchten.\n\n**Bleiben Sie bei Painter**, wenn Ihr Team SPP-Dateien austauscht, SBSAR-Materialien anpasst oder auf OpenColorIO angewiesen ist. Ein Ordner mit exportierten Bildern bietet diese Bearbeitungsmöglichkeiten nicht."
-    },
-    "rev:texturecraft:feedback": {
-      "h": "1dc806c8d527",
-      "t": "Wir haben dieselben 16 Funktionen von Painter und TextureCraft geprüft. Für Ebenen und Masken, Kantenabnutzung, Baking und Rendering haben wir das Befehlszeilen-Tool von TextureCraft 0.7.4 verwendet und anschließend die fertige Kamera auf dem Mac geöffnet. Außerdem haben wir Texturen in TextureCraft 0.7.3 auf dem Mac bemalt und exportiert. Für die übrigen Zeilen haben wir die Dokumentation der Entwickler, Versionshinweise und öffentlichen Code verwendet. Die Funktionen von Painter haben wir der Adobe-Dokumentation entnommen.\n\nVolle Unterstützung gibt einen Punkt, teilweise Unterstützung einen halben Punkt. Unbekannte Angaben zählen wir als fehlend und berechnen die Werte zusätzlich ohne diese Zeilen. Den niedrigeren Wert zeigen wir nur, wenn die Note gleich bleibt und höchstens eine von fünf Zeilen unbekannt ist. SPP-Dateien von Painter dienen als Referenz. Wir haben versucht, 12 veröffentlichte Projekte mit dem Befehlszeilen-Tool von TextureCraft 0.7.3 unter Linux zu öffnen. Alle 12 wurden abgelehnt. Diesen Test haben wir in der Webversion nicht wiederholt. Unter Linux mit einer NVIDIA L4-Grafikkarte haben wir TextureCraft 0.7.4 mit Material Maker 1.8 verglichen. Substance 3D Painter haben wir nicht gemessen, weil wir keine zweite angemeldete Kopie haben.\n\nFehlerberichte veranschaulichen Probleme und fließen nicht in die Nutzer-Feedback-Noten ein."
-    },
     "rev:texturecraft:perf": {
-      "h": "f90dfa737707",
-      "t": "TextureCraft war bei allen drei Aufgaben unter Linux mit einer NVIDIA L4-Grafikkarte schneller. Das Öffnen eines modellierten Meshes mit 65,536 Dreiecken zum Malen in 2K dauerte in TextureCraft 2.6 Sekunden und in Material Maker 8.5 Sekunden. Das Baking einer 4096 Pixel großen GPU-Ambient-Occlusion-Map mit 64 Strahlen als 8-Bit-PNG dauerte in TextureCraft 5.7 Sekunden und in Material Maker 24.9 Sekunden. Der Export von drei 4096 Pixel großen 8-Bit-Unreal-Engine-PBR-Maps dauerte in TextureCraft 2.1 Sekunden und in Material Maker 6.4 Sekunden. Auf unserem Linux-Testrechner speicherte ArmorPaint aus unserem 4K-Test eine komplett schwarze Shading-Map, daher konnten wir die Geschwindigkeit nicht vergleichen. Substance 3D Painter haben wir nicht gemessen, weil wir keine zweite angemeldete Kopie haben."
+      "h": "1ec690ec0c94",
+      "t": "TextureCrafts Desktop-App **sparte beim Einbrennen von Schatten in eine Textur am meisten Zeit**. Das dauerte etwa sechs Sekunden statt 25 Sekunden in Material Maker. Den Unterschied merken Sie, wenn Sie ein Modell immer wieder überarbeiten.\n\nTextureCraft öffnete das Modell außerdem schneller und exportierte die Spieltexturen früher. ArmorPaint messen wir noch. Painter haben wir nicht gemessen, da dafür eine Adobe-Anmeldung erforderlich ist."
     },
     "rev:texturecraft:method[0][0]": {
+      "h": "243ac3c9dad7",
+      "t": "Wir haben das Befehlszeilenwerkzeug von TextureCraft 0.7.4 für Ebenen und Masken, Kantenabnutzung, Einbrennen und Rendering verwendet und anschließend die fertige Kamera auf dem Mac geöffnet. Außerdem haben wir Texturen in TextureCraft 0.7.3 auf dem Mac bemalt und exportiert."
+    },
+    "rev:texturecraft:method[1][0]": {
+      "h": "d1ff3c8f1c49",
+      "t": "Für die übrigen Zeilen haben wir die Dokumentation, Versionshinweise und den öffentlichen Code der Entwickler herangezogen. Die Funktionen von Painter stammen aus der Adobe-Dokumentation."
+    },
+    "rev:texturecraft:method[2][0]": {
+      "h": "bac15365b421",
+      "t": "Wir haben die OBJ-Umgehungslösung mit TextureCraft 0.7.3 auf dem Mac geprüft. In den Versionshinweisen werden außerdem die Unterstützung für Stiftdruck auf Mac und Linux sowie die Entfernung einer Speicherprüfung beschrieben. Letztere wurde nach Startproblemen unter Windows 11 in Versionen 0.7.0 bis 0.7.2 entfernt."
+    },
+    "rev:texturecraft:method[3][0]": {
+      "h": "de84388b8ce4",
+      "t": "TextureCraft bietet Desktop-Apps für Windows, Mac und Linux. Get installiert die Web-Edition von 0.7.3."
+    },
+    "rev:texturecraft:method[4][0]": {
+      "h": "4bf5e47f4a84",
+      "t": "Volle Unterstützung gibt einen Punkt, teilweise Unterstützung einen halben Punkt."
+    },
+    "rev:texturecraft:method[5][0]": {
+      "h": "bfa52d29b6c8",
+      "t": "Wir werten unbekannte Angaben als fehlend und berechnen den Wert zusätzlich noch einmal, wobei wir diese Zeilen auslassen. Den niedrigeren Wert zeigen wir nur, wenn die Note gleich bleibt und höchstens jede fünfte Zeile unbekannt ist."
+    },
+    "rev:texturecraft:method[6][0]": {
+      "h": "e72f22d66856",
+      "t": "Painter dient als Referenz für SPP-Dateien. Wir haben mit dem Befehlszeilenwerkzeug von TextureCraft 0.7.3 unter Linux getestet, ob sich 12 veröffentlichte Projekte öffnen lassen."
+    },
+    "rev:texturecraft:method[7][0]": {
+      "h": "a8350b2e33b7",
+      "t": "Alle 12 wurden abgelehnt. In der Web-Edition haben wir diesen Test nicht wiederholt."
+    },
+    "rev:texturecraft:method[8][0]": {
+      "h": "44e2bf80b9a3",
+      "t": "Wir haben TextureCraft 0.7.4 und Material Maker 1.8 unter Linux mit einer NVIDIA-L4-Grafikkarte gemessen. Für Substance 3D Painter ist eine Adobe-Anmeldung erforderlich, daher war es nicht Teil dieses Linux-Tests."
+    },
+    "rev:texturecraft:method[9][0]": {
+      "h": "c14723ffe982",
+      "t": "Fehlerberichte veranschaulichen Probleme und fließen nicht in die Bewertungen des Nutzer-Feedbacks ein."
+    },
+    "rev:texturecraft:method[10][0]": {
       "h": "a96c44f58e56",
       "t": "Datei- und Malwerkzeuge von TextureCraft"
     },
-    "rev:texturecraft:method[0][1]": {
+    "rev:texturecraft:method[10][1]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:texturecraft:method[0][2]": {
+    "rev:texturecraft:method[10][2]": {
       "h": "8844d422da79",
       "t": "Erfahrungsberichte vom Mac"
     },
-    "rev:texturecraft:method[1][0]": {
+    "rev:texturecraft:method[11][0]": {
       "h": "08a3b064d07d",
       "t": "Bericht zu Startproblemen unter Windows"
     },
-    "rev:texturecraft:method[1][1]": {
+    "rev:texturecraft:method[11][1]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:texturecraft:method[1][2]": {
+    "rev:texturecraft:method[11][2]": {
       "h": "19ddcb305953",
       "t": "Änderung an der Speicherprüfung"
     },
-    "rev:texturecraft:method[2][0]": {
+    "rev:texturecraft:method[12][0]": {
       "h": "696150ce3978",
       "t": "Painter auf Steam"
     },
-    "rev:texturecraft:method[2][1]": {
+    "rev:texturecraft:method[12][1]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:texturecraft:method[2][2]": {
+    "rev:texturecraft:method[12][2]": {
       "h": "06bd8b8a2706",
-      "t": "Materialparameter in Designer"
+      "t": "Materialparameter von Designer"
     },
     "rev:texturecraft:compat.heading": {
       "h": "5a27550d98da",
@@ -185,24 +225,24 @@
       "t": "Eine Füllebene laut Entwicklern"
     },
     "rev:texturecraft:compat.table.row[1].c[1]": {
-      "h": "6290139c2b09",
-      "t": "Laut den Entwicklern von TextureCraft wird ein Ordner mit Maps als eine Füllebene importiert. Beim Übermalen gehen die einzelnen Masken und Ebenen verloren. Wir haben das nicht mit einem Painter-Export ausprobiert."
+      "h": "ccba5f67cbfa",
+      "t": "Laut TextureCraft wird aus einem Ordner mit Maps eine Füllebene, ohne die einzelnen Masken oder Ebenen. Wir haben das nicht mit einem Painter-Export ausprobiert."
     },
     "rev:texturecraft:compat.table.row[2].c[0]": {
       "h": "a8d1bd49f3ba",
       "t": "Funktioniert über New Project"
     },
     "rev:texturecraft:compat.table.row[2].c[1]": {
-      "h": "829b9ee70771",
-      "t": "Eine OBJ-Datei ließ sich in TextureCraft 0.7.3 auf dem Mac nicht direkt öffnen. Über File > New Project ließ sie sich öffnen."
+      "h": "a43c300a578f",
+      "t": "Als sich eine OBJ-Datei nicht direkt öffnen ließ, konnten wir sie trotzdem über File > New Project laden."
     },
     "rev:texturecraft:story:wear-and-scratches.heading": {
-      "h": "83529832441b",
-      "t": "Finden Abnutzung und Kratzer die Kanten von selbst?"
+      "h": "448612f0d0e3",
+      "t": "Kann ich bemalte Kanten abgenutzt aussehen lassen?"
     },
     "rev:texturecraft:story:wear-and-scratches.body": {
-      "h": "53454ab7b619",
-      "t": "**Ja, so kann Metall durch abgenutzte Farbe sichtbar werden, ohne dass Sie jede Kante nachzeichnen müssen.** Legen Sie eine schwarze Maske auf eine Metallebene über der Farbe und fügen Sie dann den Generator für Kantenabnutzung hinzu. Am Kameramodell ließ das Befehlszeilen-Tool von TextureCraft Nickel an den Linsenrändern hervortreten.\n\nDas Modell muss zuerst gebacken werden. Wenn Sie es ändern, prüfen Sie den Bake, bevor Sie die Maske anpassen. Laut TextureCraft-Leitfaden kennzeichnet eine Uhr Maps, die aktualisiert werden müssen. Auch Adobes Metal Edge Wear-Tool verwendet gebackene Maps, um Kanten zu finden."
+      "h": "96a84942cd76",
+      "t": "**Der Generator für Kantenabnutzung kann Metall unter der Farbe sichtbar machen, ohne dass Sie jede Kante nachzeichnen müssen.** Am Kameramodell legte das Befehlszeilenwerkzeug von TextureCraft Nickel an den Linsenrändern frei.\n\nBrennen Sie das Modell zuerst ein und prüfen Sie das Einbrennen erneut, wenn sich das Modell ändert. Laut TextureCrafts Anleitung markiert eine Uhr Maps, die aktualisiert werden müssen.\n\nAuch Adobes Metal Edge Wear-Werkzeug nutzt eingebrannte Maps, um Kanten zu finden."
     },
     "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
       "h": "eade9216d864",
@@ -217,8 +257,8 @@
       "t": "Kann ich von Hand auf dem Modell malen?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "554d0c7e4aa7",
-      "t": "**Gut zum Platzieren von Markierungen, aber probieren Sie Ihren eigenen Stift aus, bevor Sie sich darauf verlassen.** Sie können auf die flache Textur malen und sehen, wo der Strich auf dem Modell landet. Ein Häkchen, das wir auf die flache Textur gemalt haben, erschien sowohl in der Farb- als auch in der Rauheits-Map, die aus TextureCraft 0.7.3 auf dem Mac exportiert wurden. Laut Leitfaden können Sie auch direkt auf dem Modell malen. Striche gehen über Nähte hinweg und bleiben auf der Vorderseite.\n\n**Die Stiftunterstützung ist neuer als in Painter.** Laut Versionshinweisen von TextureCraft kam Druckempfindlichkeit auf Mac und Linux mit 0.7.3 hinzu. Im Leitfaden wird sie für Desktop-Browser ausgeschlossen. Eine Person berichtet, dass sich die Pinselgröße mit einem Stift nur schwer ändern lässt, ohne zugleich die Härte zu verändern. Adobe dokumentiert in Painter Druckempfindlichkeit für Größe und Fluss. Wir haben in keiner der beiden Apps ein Grafiktablett getestet."
+      "h": "04056cad839c",
+      "t": "**Gut, um Markierungen zu setzen. Probieren Sie aber erst Ihren eigenen Stift aus, bevor Sie sich darauf verlassen.** Sie können auf die flache Textur malen und sehen, wo der Strich auf dem Modell landet.\n\nAuf dem Mac erschien ein Häkchen, das wir auf die flache Textur gemalt hatten, sowohl in der exportierten Farb- als auch in der Rauheits-Map. Laut Anleitung können Sie auch direkt auf das Modell malen. Striche verlaufen über Nähte hinweg und erscheinen nicht auf der Rückseite.\n\n**Die Stiftunterstützung ist neuer als bei Painter.** In TextureCrafts Versionshinweisen wird die Druckempfindlichkeit auf Mac und Linux beschrieben. Laut Anleitung wird sie in Desktop-Browsern jedoch nicht unterstützt.\n\nEine Person sagt, es sei schwierig, die Pinselgröße mit einem Stift zu ändern, ohne gleichzeitig die Härte anzupassen. Adobe beschreibt in Painter die Druckempfindlichkeit für Größe und Fluss.\n\nWir haben in keiner der beiden Apps ein Tablet getestet."
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",
@@ -229,12 +269,12 @@
       "t": "Farbspritzer auf einer grünen Malmaschine in Substance 3D Painter"
     },
     "rev:texturecraft:story:game-textures.heading": {
-      "h": "0798c81c0e5b",
-      "t": "Funktionieren meine Texturen in einem Spiel?"
+      "h": "41bedfd6f5cf",
+      "t": "Kann ich abschätzen, wie viel Speicher meine Spieltexturen benötigen?"
     },
     "rev:texturecraft:story:game-textures.body": {
-      "h": "cf89a6a7edf5",
-      "t": "**Das sollten sie, aber prüfen Sie ein Objekt, bevor Sie den Rest texturieren.** TextureCraft listet Exportvorgaben für Unreal, Unity, Godot und Roblox auf. Adobe nennt Unreal, Unity und Roblox für Painter. Beide Apps unterstützen laut Beschreibung benutzerdefinierte Vorlagen für Studios, die ihre Maps anders zusammenstellen. Wir haben die Exporte nicht in einer Game Engine ausprobiert.\n\n**Achten Sie auch auf die Größe.** Der kostenlose Budget maps-Mod summiert die Texturen in einem TextureCraft-Projekt und schätzt den benötigten Speicher. Im Beispiel unten sinkt der geschätzte Bedarf auf ein Viertel, wenn Breite und Höhe halbiert werden."
+      "h": "08ae41dad600",
+      "t": "**Der kostenlose Budget maps-Mod schätzt den Speicherbedarf der Texturen in Ihrem Projekt.** Wenn Sie hier Breite und Höhe halbieren, sinkt der Schätzwert von 9.33 MB auf 2.33 MB.\n\nTextureCraft nennt Exportvorgaben für Unreal, Unity, Godot und Roblox. Adobe nennt für Painter Unreal, Unity und Roblox.\n\nBeide bieten eigene Vorlagen für Studios an, die Maps anders zusammenstellen. Wir haben die Exporte nicht in einer Spiele-Engine ausprobiert."
     },
     "rev:texturecraft:story:game-textures.img[0].alt": {
       "h": "10cdc99166a1",
@@ -261,8 +301,8 @@
       "t": "Verliere ich meine Arbeit, wenn TextureCraft abstürzt?"
     },
     "rev:texturecraft:qa[1][1]": {
-      "h": "2ddfc75d94bd",
-      "t": "**Speichern Sie während der Arbeit regelmäßig Kopien.** Agent-Native installiert die Webversion 0.7.3. In den Versionshinweisen zu 0.7.4 wird eine Auswahl an Wiederherstellungskopien beschrieben. Wir haben die Wiederherstellung nicht getestet."
+      "h": "b849d06157ae",
+      "t": "**Speichern Sie während der Arbeit regelmäßig Kopien.** Die in den Versionshinweisen zu 0.7.4 beschriebenen Wiederherstellungsoptionen sind neuer als die Edition, die Get installiert. Wir haben sie nicht getestet."
     },
     "rev:texturecraft:qa[1][2]": {
       "h": "66c7115e5999",
@@ -323,6 +363,14 @@
     "rev:texturecraft:rep:fb[0].q[1].source": {
       "h": "f299d3f19df5",
       "t": "GitHub, 2026, zum Ändern der Pinselgröße"
+    },
+    "rev:texturecraft:rep:fb[1].q[0].text": {
+      "h": "7f88a0703c18",
+      "t": "Mit 16GB kann mir der VRAM leicht ausgehen, und bei der Arbeit mit mehreren 4K-Textursätzen in Substance Painter treten starke Verlangsamungen auf."
+    },
+    "rev:texturecraft:rep:fb[1].q[0].source": {
+      "h": "99221d419390",
+      "t": "Hacker News, 21. September 2022"
     },
     "rev:texturecraft:note:painter-projects": {
       "h": "d1b838a2e1d6",
@@ -401,8 +449,8 @@
       "t": "Eine grüne Malmaschine mit Farbtöpfen in Substance 3D Painter, Materialien links und Ebenen rechts"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "f90dfa737707",
-      "t": "TextureCraft war bei allen drei Aufgaben unter Linux mit einer NVIDIA L4-Grafikkarte schneller. Das Öffnen eines modellierten Meshes mit 65,536 Dreiecken zum Malen in 2K dauerte in TextureCraft 2.6 Sekunden und in Material Maker 8.5 Sekunden. Das Baking einer 4096 Pixel großen GPU-Ambient-Occlusion-Map mit 64 Strahlen als 8-Bit-PNG dauerte in TextureCraft 5.7 Sekunden und in Material Maker 24.9 Sekunden. Der Export von drei 4096 Pixel großen 8-Bit-Unreal-Engine-PBR-Maps dauerte in TextureCraft 2.1 Sekunden und in Material Maker 6.4 Sekunden. Auf unserem Linux-Testrechner speicherte ArmorPaint aus unserem 4K-Test eine komplett schwarze Shading-Map, daher konnten wir die Geschwindigkeit nicht vergleichen. Substance 3D Painter haben wir nicht gemessen, weil wir keine zweite angemeldete Kopie haben."
+      "h": "1ec690ec0c94",
+      "t": "TextureCrafts Desktop-App **sparte beim Einbrennen von Schatten in eine Textur am meisten Zeit**. Das dauerte etwa sechs Sekunden statt 25 Sekunden in Material Maker. Den Unterschied merken Sie, wenn Sie ein Modell immer wieder überarbeiten.\n\nTextureCraft öffnete das Modell außerdem schneller und exportierte die Spieltexturen früher. ArmorPaint messen wir noch. Painter haben wir nicht gemessen, da dafür eine Adobe-Anmeldung erforderlich ist."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "3fdc7b168284",
@@ -413,8 +461,8 @@
       "t": "Am 26. Dezember 2026 haben wir TextureCraft 0.7.4 und Material Maker 1.8 gemessen. Beide waren native Linux-Versionen mit Vulkan auf der NVIDIA L4, ohne Browser. Der Test lief auf demselben Ubuntu-24.04-Linux-Rechner (16 virtuelle CPUs, 62 GB Arbeitsspeicher, NVIDIA-L4-GPU mit 23 GB VRAM, Xorg-Anzeige mit 1920x1080). Beide Apps arbeiteten mit derselben selbst erstellten, modellierten Kugel mit 65,536 Dreiecken, tiefen Rillen und Vertiefungen sowie vollständigen UVs auf einer einzelnen Kachel. Jede App führte alle drei Aufgaben fünfmal in abwechselnder Reihenfolge aus. Dabei war jeweils nur eine App in einem frischen Prozess geöffnet, mit aufgewärmten Vulkan-Shader-Caches. Gewertet wurde der mittlere Messwert. Pro Aufgabe erhält jede App ein Zehntel einer Sekunde ohne Abzug. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Beim Öffnen des Meshes lief die Messung, bis das 2048 Pixel große Mal-Viewport das modellierte Objekt anzeigte und zur Ruhe kam: TextureCraft öffnet die OBJ-Datei direkt nach einem frischen Start (einschließlich Startzeit), während bei Material Maker die beiden Wartezeiten im Dialog „New paint project“ bei 2048x2048 hinzukommen. Beim Baking werden mit der Vulkan-GPU 64 Strahlen pro Texel bei 4096x4096 und einer Strahldistanz von 3.555 Welteinheiten (der Länge der gesamten Bounding-Box-Diagonale des Meshes) berechnet, ohne Denoising oder Antialiasing. Die Messung endet mit einer geprüften 8-Bit-PNG-Datei mit 4096x4096 Pixeln auf dem Datenträger. Bei TextureCraft umfasst die Zeit das Baking in der schattierten 3D-Ansicht und den Export der 8-Bit-PNG. Beim Export werden drei 4096x4096 große, 8-Bit-sRGB-PNGs für Unreal Engine PBR geschrieben (Base Color oder Albedo, Normal und eine ORM-Map mit der gebackenen 4K-Ambient-Occlusion in Rot, mittlerer Rauheit in Grün und Metallic-Wert null in Blau). Die Messung endet, sobald sich die Dateien auf dem Datenträger nicht mehr ändern."
     },
     "orig:substance-3d-painter:perf.limits": {
-      "h": "8b3994f42708",
-      "t": "Wir haben unter Linux mit einer NVIDIA L4-Grafikkarte getestet, nicht unter macOS oder Windows. Substance 3D Painter haben wir nicht gemessen, weil wir keine zweite angemeldete Kopie haben. ArmorPaint 1.1 haben wir selbst aus dem öffentlichen Quellcode des Tags 26.11 (Commit 4ee0896ae5956deac93aa6d83cb805dee9454953) mit aktiviertem Vulkan-Raytracing gebaut. Auf unserem Linux-Testrechner speicherte ArmorPaint aus unserem 4K-Test eine komplett schwarze Shading-Map, sowohl mit 64 Strahlen als auch mit den standardmäßigen 1,024 Strahlen. Deshalb konnten wir die Geschwindigkeit nicht vergleichen. Das Mal-Viewport von Material Maker 1.8 ist standardmäßig auf 2048 Pixel begrenzt (ein Malprojekt mit 4096 Pixeln zeigte eine schwarze Silhouette), daher haben beide Apps das Mesh zum Malen mit 2048 Pixeln geöffnet. Der Export eines Malprojekts in Material Maker 1.8 schreibt unabhängig von der Projektauflösung immer 128x128-PNGs (ein Fehler im Exportskript für Malprojekte). Deshalb exportierte Material Maker dieselben drei 4096x4096 großen 8-Bit-Unreal-Engine-5-PBR-Maps aus seinem Material-Editor, verbunden mit der gebackenen 4K-Ambient-Occlusion-PNG. In allen fünf Durchläufen startete unser Test direkt nach dem gemessenen Export einen zweiten Export in Material Maker. Wir haben nur den ersten gezählt. Die Abschlussmeldung des ersten Exports ist auf jedem Endbild zu sehen. Ein nicht gemessener Übungslauf ohne zweiten Export dauerte genauso lang (6.41 statt 6.40 Sekunden), und Material Maker bleibt selbst dann bei D, wenn diese Aufgabe doppelt so lange gedauert hätte. Die beiden Ambient-Occlusion-Maps unterscheiden sich in der Helligkeit, weil die Apps sie unterschiedlich berechnen und speichern: TextureCraft zählt vollständige Strahlentreffer und speichert eine lineare 8-Bit-Graustufen-PNG (Mittelwert 208.22, Standardabweichung 47.88), während Material Maker Treffer nach dem Oberflächenwinkel gewichtet und eine hellere 8-Bit-sRGB-PNG speichert (Mittelwert 229.95, Standardabweichung 24.81). Weitere Unterschiede bei den Bake-Einstellungen sind die Kantenerweiterung (32 Pixel in TextureCraft gegenüber 1,024 Pixeln in Material Maker, obwohl das Mesh das gesamte UV-Quadrat ohne leere Ränder bedeckt) und die Verzerrungskorrektur bei Selbstüberschneidungen (interner Versatz in TextureCraft gegenüber 0.005 in Material Maker). Bevor wir Messwerte öffneten, haben wir alle 50 gezählten Endbilder und Map-Vorschaubilder selbst geprüft. Eine unabhängige Person, die nicht wusste, welche App zu sehen war, bewertete später 40 von 50 als bestanden (alle 25 TextureCraft-Bilder und 15 von 25 Material-Maker-Bilder). Bei den fünf Export-Endbildern von Material Maker scheiterte die Bewertung, weil das Fortschrittsfenster des zweiten Exports über dem Fenster lag. Die fünf Bake-Endbilder wurden markiert, weil Material Maker das Bake-Fenster ohne Abschlussmeldung schließt. Ein zweiter Agent hat alle Werte unabhängig neu berechnet und dabei keine Abweichungen festgestellt. Ein Startversuch für Durchlauf 5 in Material Maker wurde vor Abschluss des Bakings verworfen, weil das Startfenster nicht innerhalb von 20 Sekunden erschien. Der Durchlauf wurde anschließend sauber an derselben Stelle wiederholt. Alle sechs Reihen aus App und Aufgabe wichen über fünf Durchläufe höchstens um 14.5% voneinander ab. Wenn man jeweils einen einzelnen Durchlauf weglässt, erhält TextureCraft A (100 bis 100) und Material Maker D (29.2 bis 29.3). Verschiebt man die beiden nach Bildern gemessenen Aufgaben einer der Apps um 200 Millisekunden, liegt Material Maker zwischen 28.3 und 30.4 und bleibt bei D. TextureCraft ist bei allen drei Aufgaben am schnellsten. Dieser Test deckt ein einzelnes Mesh mit 65,536 Dreiecken auf einer UV-Kachel und ein Ambient-Occlusion-Bake ab. Bei Objekten mit mehreren UDIM-Kacheln, Curvature- oder Thickness-Bakes und umfangreichen Ebenenstapeln können die Ergebnisse anders ausfallen."
+      "h": "fb11e8b18dbc",
+      "t": "Wir haben unter Linux mit einer NVIDIA-L4-Grafikkarte getestet, nicht unter macOS oder Windows. Für Substance 3D Painter ist eine Adobe-Anmeldung erforderlich, daher war es nicht Teil dieses Linux-Tests. Wir haben ArmorPaint 1.1 selbst aus dem öffentlichen Quellcode mit dem Tag 26.11 und aktiviertem Vulkan-Raytracing erstellt. Als wir den Ausgabeordner vor dem Klick auf Bake auswählten, wurde eine korrekte 4K-Shading-Map gespeichert. Bei Auswahl danach entstand eine schwarze Datei. Der Geschwindigkeitstest läuft noch. Das Malfenster von Material Maker 1.8 ist standardmäßig auf 2048 Pixel begrenzt. Ein 4096-Pixel-Malprojekt wurde als schwarze Silhouette angezeigt. Daher haben beide Apps das Netz zum Malen mit 2048 Pixeln geöffnet. Der Export des Malprojekts in Material Maker 1.8 schreibt unabhängig von der Projektauflösung stets 128x128-PNGs. Ursache ist ein Fehler im Skript für den Mal-Export. Deshalb exportierte Material Maker dieselben drei 4096x4096 großen 8-Bit-PBR-Maps für Unreal Engine 5 aus seinem Material-Editor, der mit der eingebrannten 4K-Ambient-Occlusion-PNG verbunden war. In allen fünf Durchläufen löste unser Testsatz direkt nach dem gemessenen Export einen zweiten Export in Material Maker aus. Wir haben nur den ersten gezählt. Material Maker bleibt auch dann bei D, wenn dieser Export doppelt so lange dauerte. Die beiden Ambient-Occlusion-Maps unterscheiden sich in der Helligkeit, weil die Apps sie unterschiedlich berechnen und speichern: TextureCraft zählt vollständige Strahlentreffer und speichert eine lineare 8-Bit-Graustufen-PNG, während Material Maker Treffer nach dem Oberflächenwinkel gewichtet und eine hellere 8-Bit-sRGB-PNG speichert. Die Apps füllen die Map-Ränder außerdem unterschiedlich auf: TextureCraft mit 32 Pixeln, Material Maker mit 1,024 Pixeln, obwohl das Netz das gesamte UV-Quadrat abdeckt. Auch die Strahlen werden unterschiedlich weit von der Oberfläche versetzt: TextureCraft verwendet einen eigenen Versatz, Material Maker 0.005. Dieser Test umfasst ein Netz mit 65,536 Dreiecken auf einer einzelnen Kachel und ein Ambient-Occlusion-Einbrennen. Bei Objekten mit mehreren UDIMs, Krümmungs- oder Dicken-Maps und umfangreichen Ebenenstapeln können die Ergebnisse anders ausfallen."
     },
     "orig:substance-3d-painter:perf.evidence": {
       "h": "807d499e54d6",
@@ -437,8 +485,8 @@
       "t": "Der Mod Budget maps"
     },
     "gr:reviews/texturecraft:Substance 3D Painter:Performance.s": {
-      "h": "749f25053ed1",
-      "t": "Wir haben Substance 3D Painter nicht gemessen, weil uns für einen fairen Test keine zweite angemeldete Kopie zur Verfügung steht."
+      "h": "bcda0781e9ec",
+      "t": "Wir haben Substance 3D Painter nicht gemessen. Dafür ist eine Adobe-Anmeldung erforderlich, daher war es nicht Teil unseres Linux-Tests."
     },
     "gr:reviews/texturecraft:Substance 3D Painter:Performance.st": {
       "h": "51e3a01219f2",
