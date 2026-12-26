@@ -575,6 +575,8 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["dbdiagram-io", "ChartDB", 4, 10, true],
     ["vs-code", "VS Code (OSS)", 10, 10, false],
     ["cursor", "VS Code (OSS)", 10, 10, false],
+    ["vs-code", "Zed", 0, 10, false],
+    ["cursor", "Zed", 0, 10, false],
     ["claude-code", "OpenCode", 10, 10, false],
     // oracle-change: ONLYOFFICE has a return-only grade on the Word guide.
     ["word", "ONLYOFFICE Document Editor", 9, 12, false],
