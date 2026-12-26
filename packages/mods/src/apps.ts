@@ -3186,9 +3186,14 @@ function isValidCargoDepInfoFile(
     if (!logicalLines.length) return false;
     const matchesTargetLhs = (lhs: string) => {
       const base = lhs.split(/[/\\]/).at(-1) ?? "";
-      const bases = expectedTargetBase.startsWith("lib")
+      const rawBases = expectedTargetBase.startsWith("lib")
         ? [expectedTargetBase, expectedTargetBase.slice(3)]
         : [expectedTargetBase, "lib" + expectedTargetBase];
+      const bases = new Set<string>();
+      for (const b of rawBases) {
+        bases.add(b);
+        bases.add(b.replaceAll("-", "_"));
+      }
       for (const candidate of bases) {
         if (base === candidate) return true;
         if (allowExtensionSuffix && base.startsWith(candidate + ".")) {
@@ -3842,12 +3847,14 @@ function isVerifiedCargoArtifactFile(
         }
         return true;
       }
-      const bsMatch = /^(([a-zA-Z0-9_]+)-[0-9a-f]{16})(.*)$/.exec(file);
+      const bsMatch = /^(([a-zA-Z0-9_-]+)-[0-9a-f]{16})(.*)$/.exec(file);
       if (bsMatch?.[1] && bsMatch[2] && bsMatch[3] !== undefined) {
         const [, bsStem, bsIdent, bsExt] = bsMatch;
-        const bsBins = reportedBuildScriptBinsByKey.get(
-          buildPkgDir + "\0" + bsIdent,
-        );
+        const bsBins =
+          reportedBuildScriptBinsByKey.get(buildPkgDir + "\0" + bsIdent) ??
+          reportedBuildScriptBinsByKey.get(
+            buildPkgDir + "\0" + bsIdent.replaceAll("-", "_"),
+          );
         if (bsExt === ".d" && bsBins?.length) {
           return isValidCargoDepInfoFile(fullPath, bsStem, worktreeDir, true);
         }
@@ -4079,11 +4086,17 @@ function recordLauncherArtifacts(
                 if (bsDirMatch?.[1]) {
                   addBinaryIdentity(
                     reportedBuildScriptBinsByKey,
-                    bsDirMatch[1] +
-                      "\0" +
-                      entry.targetName.replaceAll("-", "_"),
+                    bsDirMatch[1] + "\0" + entry.targetName,
                     file,
                   );
+                  const underscored = entry.targetName.replaceAll("-", "_");
+                  if (underscored !== entry.targetName) {
+                    addBinaryIdentity(
+                      reportedBuildScriptBinsByKey,
+                      bsDirMatch[1] + "\0" + underscored,
+                      file,
+                    );
+                  }
                 }
                 continue;
               }

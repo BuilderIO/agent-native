@@ -4223,11 +4223,27 @@ test("real unmodified cargo build --release --message-format=json output records
   const receipt = JSON.parse(
     readFileSync(join(ownersDir, commit + ".json"), "utf8"),
   );
-  assert.ok(
-    Array.isArray(receipt.artifactManifest) &&
-      receipt.artifactManifest.length === 3,
-    "Expected real Cargo output to be recorded and bound in launch owner receipt",
-  );
+  if (
+    !Array.isArray(receipt.artifactManifest) ||
+    receipt.artifactManifest.length !== 3
+  ) {
+    const walkTarget = (dir, prefix = "") => {
+      const out = [];
+      for (const name of readdirSync(dir)) {
+        const rel = prefix ? prefix + "/" + name : name;
+        const full = join(dir, name);
+        if (lstatSync(full).isDirectory()) out.push(...walkTarget(full, rel));
+        else out.push(rel);
+      }
+      return out;
+    };
+    assert.fail(
+      "Expected real Cargo output to be recorded and bound in launch owner receipt. Files: " +
+        JSON.stringify(walkTarget(join(prep.cwd, "target"), "target")) +
+        " parsed=" +
+        JSON.stringify(parsed),
+    );
+  }
   const adminMarker = JSON.parse(
     readFileSync(join(receipt.gitDir, "agent-native-launch-owner"), "utf8"),
   );

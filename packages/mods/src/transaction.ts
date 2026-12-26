@@ -927,12 +927,11 @@ export function project(dir: string) {
     try {
       runApply(false);
     } catch (error) {
-      if (error instanceof Failure || !mismatch(error)) throw error;
+      if (!mismatch(error)) throw error;
       if (index) scratchOps?.assertUnchanged();
       try {
         runApply(true);
       } catch (e) {
-        if (e instanceof Failure) throw e;
         if (!mismatch(e) && !git(dir, ["ls-files", "-u"], undefined, index))
           throw e;
         if (index) scratchOps?.capture();
