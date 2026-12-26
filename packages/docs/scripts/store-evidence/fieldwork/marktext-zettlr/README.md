@@ -17,8 +17,10 @@ Both apps ran on one Linux computer (Ubuntu 24.04, 8 virtual CPUs, 16 GB of memo
 Practice rounds came first, in both apps for all three jobs, and the rules were frozen before them. Counted rounds: three per app per job, the starting app alternating by round (Zettlr first in round 1, MarkText first in round 2, Zettlr first in round 3). The middle time counts. Each job gets a tenth of a second without a deduction in scoring, and a job counts only if at least one app needed a second or more, also with any single round left out. All three jobs count.
 
 - **Cut and save.** The clock starts at the Ctrl+X key press, with everything but the final "End" line selected. Ctrl+S follows after a fixed 230 ms pause, the same pause in both apps and the same treatment as the Mac kit this follows: the pause is in the published times, and the scores below also show both apps without it. The clock ends at the first check where the saved file holds only "End".
-- **Export as HTML.** Zettlr: its HTML export profile, from the Export button click. MarkText: its HTML export, from the Save button in the save dialog after its untimed export options. The clock ends when the file is complete and stops changing.
-- **Export as PDF.** Zettlr: its Simple PDF profile (its bundled Pandoc and Chromium rendering, no LaTeX installed), from the Export button click. MarkText: its PDF export, from the Save button. The clock ends the same way.
+- **Export as HTML.** Zettlr: its HTML export profile, from the Export button click. MarkText: its HTML export, from the Save button in the save dialog after its untimed export options.
+- **Export as PDF.** Zettlr: its Simple PDF profile (its bundled Pandoc and Chromium rendering, no LaTeX installed), from the Export button click. MarkText: its PDF export, from the Save button.
+
+For both exports the clock returns only after the finished file (complete suffix present) has not changed for one second. That second is ours, not the app's, so exactly 1000 ms is taken off every recorded export time before scoring and before this page. The raw recorded times in the run records are the numbers in the table below plus 1000 ms.
 
 For each job we gave full credit through 100 ms above the faster median. We divided each median by that limit, treating ratios below one as one. Each score is 100 divided by the geometric mean of the three ratios. A is 90 or more, B is 75 or more, C is 50 or more, else D.
 
@@ -27,23 +29,23 @@ For each job we gave full credit through 100 ms above the faster median. We divi
 | App      | Job                                   |  Round 1 |  Round 2 |  Round 3 |  Median |
 | -------- | ------------------------------------- | -------: | -------: | -------: | ------: |
 | Zettlr   | Cut the book and save                 |      303 |      303 |      303 |     303 |
-| Zettlr   | Export as HTML                        |     5564 |     5563 |     5664 |    5564 |
-| Zettlr   | Export as PDF                         |     6715 |     6715 |     6716 |    6715 |
+| Zettlr   | Export as HTML                        |     4564 |     4563 |     4664 |    4564 |
+| Zettlr   | Export as PDF                         |     5715 |     5715 |     5716 |    5715 |
 | MarkText | Cut the book and save                 |     3550 |     3454 |     3569 |    3550 |
-| MarkText | Export as HTML                        |     1456 |     1456 |     1456 |    1456 |
-| MarkText | Export as PDF                         |     2810 |     2760 |     2810 |    2810 |
+| MarkText | Export as HTML                        |      456 |      456 |      456 |     456 |
+| MarkText | Export as PDF                         |     1810 |     1760 |     1810 |    1810 |
 
 | Rounds included         |  Zettlr | MarkText |
 | ----------------------- | ------: | -------: |
-| All three               |   49.49 |    48.42 |
-| Without round 1         |   49.20 |    48.60 |
-| Without round 2         |   49.34 |    48.38 |
-| Without round 3         |   49.35 |    48.64 |
-| All three, no 230 ms pause in the cut job | 49.49 | 37.35 |
+| All three               |   34.40 |    48.42 |
+| Without round 1         |   34.13 |    48.60 |
+| Without round 2         |   34.28 |    48.38 |
+| Without round 3         |   34.25 |    48.64 |
+| All three, no 230 ms pause in the cut job | 34.40 | 37.35 |
 
 Both apps grade D. No letter changes when any one round is left out, and no letter changes when the 230 ms pause is taken out of the cut job in both apps (the cut medians without it are 73 ms for Zettlr and 3320 ms for MarkText).
 
-Zettlr cut and saved fastest by a wide margin. MarkText exported HTML and PDF much faster. The identical times in some rounds come from the polling steps of the clock (20 ms for the cut checks, 50 ms for exports, plus one second of file stability for exports) on the same file and machine; no round was repeated or dropped for its value.
+Zettlr cut and saved fastest by a wide margin. MarkText exported HTML and PDF much faster. The identical times in some rounds come from the polling steps of the clock (20 ms for the cut checks and 50 ms for exports, with the one-second stability wait taken off as described above) on the same file and machine; no round was repeated or dropped for its value.
 
 ## Limits
 
