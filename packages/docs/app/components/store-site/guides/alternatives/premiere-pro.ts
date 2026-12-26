@@ -1,4 +1,9 @@
-import { clipSlide, filmcraftCaptions, filmcraftDesktop, filmcraftMain } from "../clips";
+import {
+  clipSlide,
+  filmcraftCaptions,
+  filmcraftDesktop,
+  filmcraftMain,
+} from "../clips";
 import { filmcraftHighlights } from "../highlights/filmcraft";
 import { kdenliveHighlights } from "../highlights/kdenlive";
 import { shotcutHighlights } from "../highlights/shotcut";
@@ -128,7 +133,8 @@ export const premiereProAlternatives: AlternativesGuide = {
   ],
   apps: {
     kdenlive: {
-      intro: "Kdenlive is a free desktop video editor from KDE.",
+      intro:
+        "Kdenlive suits big projects you start fresh, not old Premiere ones, because version 26.12 can’t open them. Its manual covers multi-camera editing and lighter copies of large clips. It’s free, from KDE.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-kdenlive.webp",

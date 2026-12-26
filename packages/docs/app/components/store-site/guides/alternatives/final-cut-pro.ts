@@ -117,7 +117,8 @@ export const finalCutProAlternatives: AlternativesGuide = {
   ],
   apps: {
     kdenlive: {
-      intro: "Kdenlive is KDE’s video editor for Mac, Windows and Linux.",
+      intro:
+        "Kdenlive gets you off the Mac, but you give up the Magnetic Timeline: titles and music won’t follow a shot unless you group them with it first. It’s free, from KDE, for Mac, Windows and Linux.",
       slides: [
         {
           src: "/store-preview/guides/final-cut-pro/main-kdenlive.webp",
