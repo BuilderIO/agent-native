@@ -29,8 +29,8 @@ export const effectcraft: AppGuide = {
   headline: "Can EffectCraft replace After Effects?",
   body: "**EffectCraft suits animated titles and layered graphics.** Its guide shows how to time each layer independently with keyframes.",
   result:
-    "**Plan on ProRes, not MP4.** In EffectCraft’s web edition, version 0.26.0, all three H.264 exports failed immediately without producing a video. ProRes worked.",
-  snag: "Rendering our one-minute 1080p film on the CPU with the command-line tool used about 8 GB of memory at its peak, so on an 8 GB laptop there is little room left for other apps. We didn’t measure the desktop app using the graphics processor.",
+    "**Use ProRes if H.264 export fails.** In EffectCraft’s web edition 0.26.0, all three H.264 exports failed without producing a video. ProRes worked.",
+  snag: "A one-minute 1080p CPU render with the Mac command-line tool peaked at about 8 GB, leaving little room for other apps on an 8 GB laptop. We haven’t measured GPU rendering in the desktop app.",
   comparison: "Features",
   tradeoff:
     "EffectCraft’s documentation lists tracking, keying, 3D cameras, expressions and hundreds of effects. **What it can’t do is run the plug-ins or .ffx presets you’ve collected.** If your signature look comes from one of those, you’d be rebuilding it by hand.",
@@ -46,26 +46,26 @@ export const effectcraft: AppGuide = {
           app: "After Effects project (.aep) in the web edition",
           cells: [
             { status: "missing", text: "0 of 20 intact" },
-            "The videos didn’t show until we chose each clip again. After we did that and saved, 8 projects had lost video layers.",
+            "Videos stay missing until you choose each clip again. After we did that and saved, 8 of the 20 projects had lost video layers.",
           ],
         },
         {
           app: "Saved copy reopened in After Effects",
           cells: [
             { status: "missing", text: "None of 12 showed its video" },
-            "These are the 12 that kept their video layers. After Effects showed color bars in place of the video.",
+            "In the 12 projects that kept their video layers, After Effects showed color bars in place of the video.",
           ],
         },
         {
           app: "Title-only edit, missing clips left alone",
           cells: [
             { status: "verified", text: "Videos show in all 20" },
-            "When only a title and one keyframe changed, After Effects showed the videos in all 20 on the computer where it finds the original clips.",
+            "With only a title and one keyframe changed, After Effects still showed the videos. Open the saved copy on the computer where After Effects finds the original clips.",
           ],
         },
       ],
     },
-    body: "In the one project we tried, the video came back when we put its clip in the same folder as the project. We made the projects ourselves. Arial titles looked slightly wider in EffectCraft’s web edition than in After Effects, but the saved files kept Arial.",
+    body: "**If After Effects shows color bars, try putting the clips in the same folder as the project.** That brought the video back in the one project we tried. Arial titles can look slightly wider in EffectCraft’s web edition than in After Effects, but the saved files kept Arial.",
     evidence: {
       label: "See what EffectCraft can read from an After Effects project",
       href: "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",
@@ -193,12 +193,12 @@ export const effectcraft: AppGuide = {
     good: [
       "**You can shape the movement of a title.** EffectCraft’s documentation lists Easy Ease and a Graph Editor for adjusting how a layer speeds up and slows down.",
       "**You can use it where After Effects isn’t an option.** It opens in a browser and runs on Linux, though one person on Linux had to wait for every drag. Another turned to it because their version of macOS is too old for the latest After Effects.",
-      "**A title can keep its transparent background.** We used the Mac command-line tool to make a ProRes 4444 file and placed it over another clip with FFmpeg.",
+      "**A title can keep its transparent background.** A ProRes 4444 file from EffectCraft’s Mac command-line tool stayed transparent over another clip in FFmpeg.",
     ],
     bad: [
-      "**Check MP4 export before you commit.** All three of our H.264 exports failed in the web edition, version 0.26.0. ProRes worked.",
-      "**Your After Effects work doesn’t move over cleanly.** None of 20 projects passed the full transfer check. Eight lost video layers in EffectCraft’s web edition. The other 12 showed color bars in After Effects. EffectCraft can’t run After Effects plug-ins or load .ffx presets either.",
-      "**Leave time to check memory use.** One person reported that memory use rose with every frame. Our one-minute 1080p export on the CPU used about 8 GB at its peak with the Mac command-line tool, a lot on an 8 GB laptop.",
+      "**Check MP4 export before you commit.** H.264 failed all three times in web edition 0.26.0, the one Get installs. ProRes worked.",
+      "**Your After Effects work doesn’t move over cleanly.** None of the 20 projects we tried came back intact after we chose their missing clips again. Eight lost video layers in EffectCraft’s web edition, and the other 12 showed color bars in After Effects. EffectCraft also can’t run After Effects plug-ins or load .ffx presets.",
+      "**Long renders need plenty of memory.** A one-minute 1080p CPU export with the Mac command-line tool peaked at about 8 GB, a lot on an 8 GB laptop. One person rendering on a graphics card saw video memory climb with every frame.",
     ],
   },
   notes: {

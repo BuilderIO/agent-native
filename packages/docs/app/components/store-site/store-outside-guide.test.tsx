@@ -1,4 +1,5 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it, vi } from "vitest";
@@ -15,6 +16,8 @@ import {
   alternativesForApp,
   guideAppNames,
 } from "./store-alternatives-data";
+import { gradePanels, PreviewGrades } from "./store-grade-preview";
+import { appGrades, type GradedProduct, GradeTable } from "./store-grade-table";
 import { listingGuides } from "./store-pages";
 
 const path = "/apps/alternatives/typora/";
@@ -40,6 +43,7 @@ async function typoraPage(locale?: string) {
 
 afterEach(() => {
   vi.doUnmock("./guides");
+  vi.doUnmock("./guides/alternatives/vs-code");
   vi.resetModules();
 });
 
@@ -151,4 +155,135 @@ it("still rejects a guide with no alternatives at all", async () => {
   await expect(import("./store-alternatives-data")).rejects.toThrow(
     "No alternatives on the typora page",
   );
+});
+
+it("puts an app we don’t grade last and leaves every score and rank as it was", async () => {
+  const load = async () => {
+    const { alternativesGuide, inPageOrder } = await import("./guides");
+    const { alternatives } = await import("./store-alternatives-data");
+    const { appGrades } = await import("./store-grade-table");
+    const { guideScore } = await import("./store-file-results");
+    const { rankApps } = await import("./store-scoring");
+    const report = await import("../../lib/store-report.server");
+    const pages = await import("../../lib/alternatives-pages.server");
+    const { ranked } = rankApps(report.benchmarkRows().map(guideScore));
+    return {
+      outside: alternativesGuide("vs-code")?.outside ?? [],
+      sort: (apps: { id: string }[]) =>
+        inPageOrder("vs-code", apps, report.pageOrders()).map(({ id }) => id),
+      appGrades,
+      ranks: ranked.map(({ app, rank, score }) => [app, rank, score]),
+      scores: alternatives.map((guide) => {
+        const { rows, originalScores } = report.guideScores(guide);
+        return [guide.slug, rows, originalScores];
+      }),
+      pages: () => pages.buildAlternativesPages(undefined),
+    };
+  };
+  const before = await load();
+  vi.resetModules();
+  // Figma has a guide, a release history and its own file format, and none of them may count here.
+  vi.doMock("./guides/alternatives/vs-code", async (original) => {
+    const { vsCodeAlternatives: guide } =
+      await original<typeof import("./guides/alternatives/vs-code")>();
+    return {
+      vsCodeAlternatives: {
+        ...guide,
+        apps: { figma: { intro: "A design app." }, ...guide.apps },
+        outside: [
+          {
+            id: "figma",
+            name: "Figma",
+            icon: "figma.png",
+            href: "https://www.figma.com/",
+            action: "Visit Figma",
+            ungraded: true,
+          },
+        ],
+      },
+    };
+  });
+  const after = await load();
+  expect(after.ranks).toEqual(before.ranks);
+  expect(after.scores).toEqual(before.scores);
+  const [figma] = after.outside;
+  assert.isDefined(figma);
+  expect(after.sort([figma, { id: "zed" }, { id: "code-server" }])).toEqual([
+    ...before.sort([{ id: "zed" }, { id: "code-server" }]),
+    "figma",
+  ]);
+  const { overall, overallReason, cells } = after.appGrades(
+    figma,
+    "Figma",
+    undefined,
+    undefined,
+    "reports",
+  );
+  expect(overall).toBeNull();
+  expect(overallReason?.status).toBe("Not graded");
+  for (const { value, reason } of cells)
+    expect([value, reason?.status]).toEqual([null, "Not graded"]);
+  const markdown =
+    after.pages().find((entry) => entry.path === "/apps/alternatives/vs-code/")
+      ?.markdown ?? "";
+  const heading = "### [Figma](https://www.figma.com/)";
+  expect(markdown).toContain(heading + "\n\n- Overall · Not graded");
+  expect(markdown.lastIndexOf(heading)).toBeGreaterThan(
+    markdown.lastIndexOf("### [Zed]"),
+  );
+});
+
+it("shows no releases or grades for an app we don’t grade, even when we have its history", () => {
+  const graded = (id: string, name: string, ungraded?: true) =>
+    appGrades(
+      { id, name, icon: "", ...(ungraded && { ungraded }) },
+      name,
+      undefined,
+      undefined,
+      "reports",
+    );
+  const show = (ui: ReactNode) =>
+    renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>{ui}</MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+  const text = (html: string) => html.replace(/<[^>]*>/g, "");
+  const releases = (product: GradedProduct, products: GradedProduct[]) =>
+    show(
+      gradePanels({ product, products }).find(
+        ({ label }) => label === "Development",
+      )?.panel,
+    );
+  const zed = graded("zed", "Zed");
+  const mailcraft = graded("mailcraft", "MailCraft", true);
+  const active = graded("mailcraft", "MailCraft");
+  // MailCraft’s history is long enough to change the scale of Zed’s chart.
+  expect(releases(zed, [zed, active])).not.toBe(releases(zed, [zed]));
+  expect(releases(zed, [zed, mailcraft])).toBe(releases(zed, [zed]));
+  const preview = (product: GradedProduct) =>
+    text(show(<PreviewGrades product={product} products={[zed, product]} />));
+  expect(preview(active)).toContain("Development");
+  expect(preview(mailcraft)).toContain("OverallNot graded");
+  expect(preview(mailcraft)).not.toMatch(/Development|release|six full months/);
+  // The reference app has a dash under Compatibility, so there this one says it in words.
+  const compatibility = (standard?: string) => {
+    const files = (product: GradedProduct, standard?: string) => ({
+      ...product,
+      cells: product.cells.map((cell, i) =>
+        i === 1 ? { ...cell, value: 100, standard } : cell,
+      ),
+    });
+    const products = [
+      files(graded("lapce", "Lapce"), standard),
+      files(zed),
+      mailcraft,
+    ];
+    const html = show(<GradeTable products={products} />);
+    const row = html.split('id="score-mailcraft"')[1] ?? "";
+    // Features comes first, because nothing here has an Overall.
+    return text(row.split("<td")[2] ?? "").replace(/^[^>]*>/, "");
+  };
+  expect(compatibility()).toBe("—Not graded");
+  expect(compatibility("Lapce defines this format.")).toBe("Not graded");
 });

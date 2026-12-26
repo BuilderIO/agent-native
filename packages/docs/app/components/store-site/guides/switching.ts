@@ -126,14 +126,14 @@ const setups: Partial<Record<string, Setup>> = {
       {
         app: "photocraft",
         note: [
-          "**Opening small sample PSDs.** This is a separate test from the templates. In PhotoCraft’s web edition, version 0.24.6, 17 of the 22 files we could compare opened within eight color levels of Photoshop. Twelve of them were exactly the same. We couldn’t compare three 32-bit files and one with a different crop. ",
+          "**Check the colors when you open a PSD.** In PhotoCraft’s web edition (0.24.6), 12 small samples matched Photoshop exactly and five more were within eight levels per color channel. That’s 17 of 22 we could compare. We excluded three 32-bit files and one with a different crop. These samples are separate from the templates. ",
           { text: "Results", href: evidence + "psd-import/README.md" },
         ],
       },
       {
         app: "photocraft",
         note: [
-          "**Going back to Photoshop.** In another test, we added an empty layer to each of 26 files in the web edition. Photoshop reopened them all with that layer, their size, depth and layer types intact. The 23 8-bit files looked exactly the same as before. ",
+          "**A file can look different in PhotoCraft and still look right back in Photoshop.** All 23 eight-bit samples matched the originals exactly back in Photoshop. We added only an empty layer in the web edition. All 26 files reopened with that layer, the same dimensions, color depth and layer types. ",
           {
             text: "Files back in Photoshop", // i18n-ignore: English comparison guides and reviews.
             href: evidence + "psd-import/handoff/README.md",

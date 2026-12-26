@@ -15,7 +15,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
     slides: [],
     review: {
       intro:
-        "Amplitude answers product questions like “Where do people give up during signup?” once tracking is set up, and charts can be changed to explore what happened.",
+        "**Amplitude suits teams where product managers and marketers do most of the digging, but the free plan’s chart cap may bite before you run out of events.**",
       good: [
         "**Follow the people who left.** Amplitude’s funnel guide shows how to see which paths people took instead of finishing signup.",
         "**You can bring the whole team.** Even the free plan has no limit on teammates, and one company says it’s the only analytics tool its engineers, designers and operators all took to.",
@@ -55,22 +55,15 @@ export const amplitudeAlternatives: AlternativesGuide = {
       link: ["Visit Amplitude", "https://amplitude.com/"],
       questions: [
         {
-          q: "Can I ask Amplitude questions from Claude or Cursor?",
+          q: "Can you ask Amplitude questions in plain words?",
           a: "**Yes, even on the free plan.** Connect Amplitude to Claude, Cursor or another tool that supports MCP, then ask about your data in plain words.",
           sources: [
             ["Amplitude’s plans and limits", "https://amplitude.com/pricing"],
           ],
         },
         {
-          q: "Will Amplitude’s free plan be enough for my app?",
-          a: "**Count your saved charts as well as your events.** Amplitude’s free plan allows 10 charts across the whole company. Plus also lets you save groups of people based on what they did and set alerts.",
-          sources: [
-            ["Amplitude’s plans and limits", "https://amplitude.com/pricing"],
-          ],
-        },
-        {
-          q: "Can I compare two full years on Amplitude’s free plan?",
-          a: "**No.** The free plan reaches back one year, and Plus reaches back two. Recorded visits last a month on both.",
+          q: "How far does Amplitude’s free plan go?",
+          a: "**Far on events, less far on charts and history.** It allows 10 saved charts across the whole company and reaches back one year, so you can’t compare two full years. Plus reaches back two, and lets you save groups of people based on what they did and set alerts. Recorded visits last a month on both.",
           sources: [
             ["Amplitude’s plans and limits", "https://amplitude.com/pricing"],
           ],
@@ -102,7 +95,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "When signups fall, a recording of a visit can show an error, with feature flags beside the charts for trying a fix.",
+          "**PostHog is the closer match for most teams leaving Amplitude, especially if engineers will run it, but its menus and billing need more care.**",
         good: [
           "**Give the bug an owner.** Amplitude shows errors in recordings and charts. PostHog’s guide also explains how to group errors into issues and assign them to an engineer.",
           "**Ask for a chart in plain English.** PostHog says its Cloud assistant can build a chart from your events. One user who usually dislikes AI in products loves it here.",
@@ -129,8 +122,8 @@ export const amplitudeAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Will my numbers match when I move from Amplitude to PostHog?",
-            a: "**PostHog may count fewer visitors.** Its migration guide says it filters out bots by default and Amplitude doesn’t. Run both side by side before you compare one month with the last.",
+            q: "Will your numbers match after the move?",
+            a: "**Not at first, because PostHog may count fewer visitors.** Its migration guide says it filters out bots by default and Amplitude doesn’t. Run both side by side before you compare one month with the last.",
             sources: [
               [
                 "PostHog on moving from Amplitude",
@@ -154,25 +147,18 @@ export const amplitudeAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Which costs less at 5 million events a month?",
-            a: "**It depends on how many events you tie to a person.** At published monthly rates, PostHog costs about $153 if all 5 million events are anonymous or $560 if all are identified. Amplitude Plus costs $281 for the same volume.",
+            q: "Is PostHog cheaper than Amplitude?",
+            a: "**It depends on how many events you tie to a person.** At published monthly rates for 5 million events, PostHog costs about $153 if all are anonymous or $560 if all are identified, against $281 for Amplitude Plus. Without a card, collection stops at the free limit. With one, set a spending limit for each product you use, though PostHog says you can’t cap the cost of keeping logs longer.",
             sources: [
               [
                 "PostHog’s event rates",
                 "https://posthog.com/product-analytics/pricing",
               ],
               ["Amplitude’s plans", "https://amplitude.com/pricing"],
-            ],
-          },
-          {
-            q: "Can PostHog surprise me with a big bill?",
-            a: "**Without a card, collection stops at the free limit.** If you add one, set a spending limit for each product you use. PostHog says you can’t cap the cost of keeping logs longer.",
-            sources: [
               [
                 "PostHog on spending limits",
                 "https://posthog.com/docs/billing/limits-alerts",
               ],
-              ["PostHog’s prices", "https://posthog.com/pricing"],
             ],
           },
         ],
@@ -199,10 +185,10 @@ export const amplitudeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Umami starts from your website’s traffic and grows into product questions: events for steps like “Started signup” feed funnels, saved cohorts and recordings when numbers fall.",
+          "**Umami suits a site that wants funnels and recordings on its own server without an event bill, but its retention and journey reports are basic next to Amplitude’s.**",
         good: [
           "**Your data stays on your server for free.** Umami’s makers say self-hosting is always free, and the self-hosted version includes funnels, journeys, retention, simple cohorts and replays.",
-          "**Recordings hide private details by default.** Umami masks every form field, and its strict setting masks all text on the page as well. You can also block whole sections from recording.",
+          "**Umami masks form fields by default.** Turn on strict masking to hide other text on the page, which can also contain private details. You can also block whole sections from recording.",
           "**It’s simpler to run.** Umami needs one database, and it counts visits without cookies.",
         ],
         bad: [
@@ -212,8 +198,8 @@ export const amplitudeAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Does Umami group errors into issues?",
-            a: "**Yes, once you turn on error collection.** Umami groups errors into issues you can mark resolved or ignored, with a count of how often each one happened. We haven’t tried its error collection, so this comes from its code at version 3.5.1.",
+            q: "Can Umami help you track down errors?",
+            a: "**On paper, yes, once you turn on error collection.** Its code at version 3.5.1 groups errors into issues you can mark resolved or ignored, with a count of how often each one happened. We haven’t tried it.",
             sources: [
               [
                 "Umami’s error issues page in its code",
@@ -222,8 +208,8 @@ export const amplitudeAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can Umami’s retention chart start from a signup event?",
-            a: "**No.** Umami groups visitors by the day of their first visit and shows returns on following days. Pick a month, and the chart fills in from there.",
+            q: "How useful is Umami’s retention chart?",
+            a: "**It only tracks daily returns.** Umami groups visitors by the day of their first visit and shows returns on the following days, so you can’t start from a signup event. Pick a month, and the chart fills in from there.",
             sources: [
               [
                 "Umami’s retention guide",
@@ -233,7 +219,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Umami show where people click on a page?",
-            a: "**Yes, on your own server.** Umami’s comparison lists heatmaps as included in the self-hosted version since version 3.2, and on Business and Enterprise plans on Umami Cloud. On your own server you pay only for the server and database.",
+            a: "**Yes, and on your own server it costs nothing extra.** Umami’s comparison lists heatmaps in the self-hosted version since version 3.2, and on Business and Enterprise plans on Umami Cloud.",
             sources: [
               [
                 "Umami’s cloud and self-hosted comparison",
@@ -242,8 +228,8 @@ export const amplitudeAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can I ask Umami questions from Claude or Cursor?",
-            a: "**Yes, if you turn it on.** Umami’s guide explains how to connect Claude, ChatGPT and Cursor, AI tools that can read your traffic, events and funnels and answer in plain words. On your own server, this connection is off until you turn it on.",
+            q: "Can you ask Umami questions from Claude or Cursor?",
+            a: "**Yes, once you turn it on.** Umami’s guide explains how to connect Claude, ChatGPT and Cursor so they can read your traffic, events and funnels and answer in plain words. On your own server, the connection stays off until you enable it.",
             sources: [
               [
                 "Umami’s guide to connecting AI tools",

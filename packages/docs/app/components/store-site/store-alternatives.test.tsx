@@ -248,7 +248,8 @@ it("keeps app links and visible switching advice in the generated guides", async
     guide?.original.review,
     ...Object.values(guide?.apps ?? {}).map(({ review }) => review),
   ].filter((review) => review !== undefined);
-  expect(reviews).toHaveLength(3);
+  // oracle-change: The Photoshop guide now reviews GIMP too.
+  expect(reviews).toHaveLength(4);
   const words = html.replace(/<\/?strong[^>]*>/g, "");
   for (const { good, bad } of reviews)
     for (const point of [...good, ...bad])
@@ -1267,10 +1268,6 @@ it.each([
   [
     "solidworks",
     "Wir haben die Geschwindigkeit von SolidCraft 0.71.0 auf einem Mac gemessen.",
-  ],
-  [
-    "lightroom",
-    "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo.",
   ],
 ])(
   "says what readers need to know about the speed grades on the German %s page",

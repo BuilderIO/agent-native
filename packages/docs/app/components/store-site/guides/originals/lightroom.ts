@@ -1,4 +1,3 @@
-import { lightroomPerformance } from "../lightroom-performance";
 import type { OriginalGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -57,7 +56,6 @@ export const lightroom: OriginalGuide = {
     },
   ],
   guideLink: "Compare free Lightroom alternatives",
-  performance: lightroomPerformance,
   studies: [
     {
       kind: "images",

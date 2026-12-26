@@ -42,18 +42,18 @@ export const pdfcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "**PdfCraft is most useful when you need to move whole pages.** Changing what’s on a page is less predictable. Even a one-word correction shifted the surrounding text in our command-line test. Get installs the web edition, which runs on your computer. We also tried the separate Mac app.",
+      "**PdfCraft is most useful when you need to move whole pages.** Changing what’s on a page is less predictable. A one-word correction with PdfCraft’s command-line tool shifted the surrounding text. Get installs the web edition, which runs on your computer.",
     good: [
       "**Long PDFs are easy to navigate.** The Mac app lays out pages as thumbnails. Combine two PDFs with the command-line tool and each gets a bookmark, with its original bookmarks underneath.",
-      "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool on a Mac appeared in another reader. Check them in Acrobat if that’s what the recipient uses.",
+      "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool on a Mac appeared in another reader. We tried three forms and didn’t check them in Acrobat, so do that if it’s what the recipient uses.",
       "**The desktop app works offline.** You don’t need an account, and the makers say they collect no usage data. There are versions for Mac, Windows and Linux.",
-      "**The web edition leaves your original alone.** Save puts a new copy in Downloads. We checked this with version 0.23.2 inside Agent-Native Desktop 0.2.2099.",
+      "**The web edition leaves your original alone.** Save puts a new copy in Downloads. We checked this with PdfCraft 0.23.2 in Agent-Native Desktop 0.2.2099.",
     ],
     bad: [
       "**Don’t trust it with sensitive redactions.** Blacking out a small label in the Mac app erased the photo behind it. With the command-line tool, the word survived in hidden picture descriptions that screen readers can read.",
       "**A small edit can shift the layout.** Replacing one word with the command-line tool moved bullets and indents on the page. The makers also warn that Word export loses the layout.",
-      "**Printing can let you down.** Print did nothing in Agent-Native Desktop, though the same web edition opened the print window in Chrome. Users also report color pages when grayscale is checked, and A3 instead of A4.",
-      "**Command-line saves overwrite in place by default.** Saving without a new filename in PdfCraft’s command-line tool overwrote the original file.",
+      "**Try printing before you need a paper copy.** Print did nothing in Agent-Native Desktop. The same web edition opened the print window in Chrome. Users also report color pages when grayscale is checked, and A3 instead of A4.",
+      "**Give the command-line tool a new filename.** By default it overwrites the original, as it did when we saved without one.",
     ],
   },
   headline: "How does PdfCraft feel next to Acrobat?",
@@ -75,15 +75,15 @@ export const pdfcraft: AppGuide = {
         {
           app: "PDF page edits (web edition)",
           cells: [
-            { status: "partial", text: "10 of 23 passed" },
-            "All 23 kept our page rotation and deletion. Ten looked right, six failed the visual check and seven were unclear. We compared 91 of the 886 pages.",
+            { status: "partial", text: "10 of 23 looked right" },
+            "All 23 PDFs kept the first page rotated and the second page removed. Across 91 of 886 pages, 10 files looked right, six showed differences and seven were inconclusive.",
           ],
         },
         {
           app: "Signed or certified PDFs",
           cells: [
             { status: "missing", text: "Certification broken" },
-            "In a separate check with the command-line tool, Acrobat marked one document’s certification invalid because we’d changed its pages. Make changes before anyone signs.",
+            "Make page changes before anyone signs. When we changed pages in one certified PDF with the command-line tool, Acrobat marked the certification invalid.",
           ],
         },
         {
@@ -95,7 +95,7 @@ export const pdfcraft: AppGuide = {
         },
       ],
     },
-    body: "**These results cover page changes only.** Of the 23 PDFs, three started as PDFs and 20 came from published presentations.",
+    body: "**These results cover rotating and deleting pages only.** We used three original PDFs and 20 PDFs made from published presentations.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",
@@ -111,7 +111,7 @@ export const pdfcraft: AppGuide = {
       "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments and reading scans, as separate checks that are not part of the file count. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.",
     ],
     [
-      "For compatibility we rotated the first page and deleted the second in PdfCraft’s web edition. All 23 kept both edits. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell whether the pages matched. Those seven don’t count as passed. We give a letter only when at least 20 files have a clear result. Here 16 did. The A came off because we gave it for tests with PdfCraft’s command-line tool, and we now test the web edition. We compared 91 of the 886 pages against the originals. PdfCraft showed a white line up to two pixels wide at the edge of some pages, and Acrobat didn’t. We had decided before counting that this line alone doesn’t fail a page. No file passed because of that, but three ended as “couldn’t tell” instead of failing. We chose the first, third, middle and last page of each document, and three pages of the shortest one. AI readers compared the originals in PdfCraft and Acrobat, and the originals with the changed copies. Acrobat’s A is for setting the PDF standard, because Adobe created PDF. We didn’t measure it.",
+      "For compatibility we rotated the first page and deleted the second in PdfCraft’s web edition. All 23 kept both edits. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell whether the pages matched. Those seven don’t count as passed. We give a letter only when at least 20 files have a clear result. Here 16 did. An earlier A came off because it was for PdfCraft’s command-line tool, and we now test the web edition. We compared 91 of the 886 pages against the originals. PdfCraft showed a white line up to two pixels wide at the edge of some pages, and Acrobat didn’t. We had decided before counting that this line alone doesn’t fail a page. No file passed because of that, but three ended as “couldn’t tell” instead of failing. We chose the first, third, middle and last page of each document, and three pages of the shortest one. AI readers compared the originals in PdfCraft and Acrobat, and the originals with the changed copies. Adobe created PDF, so we count Acrobat’s Compatibility as 100. We didn’t test compatibility separately.",
     ],
     [
       "For the scan check, PdfCraft’s command-line tool on a Mac read ten English pages converted to pictures. We counted matching words regardless of order. We didn’t test handwriting or a scanner.",
@@ -130,7 +130,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "pages",
       heading: "Can PdfCraft combine, split and rearrange pages?",
-      body: "**Yes, but look through the pages afterwards.** In the Mac app every page is a thumbnail, so you can spot one that’s out of order. XDA’s reviewer calls Organize pages “probably one of the tools I rely on most”. In the web edition, all 23 PDFs kept both page edits. Ten clearly looked right, six failed the visual check and seven were inconclusive.\n\n**Check the text too if people will search or copy from it.** We split a book into ten files with the command-line tool. The pages looked the same, but some of the text underneath had changed, such as a missing title or a different hyphen.",
+      body: "**Yes, but look through the pages afterwards.** In the Mac app every page is a thumbnail, so you can spot one that’s out of order. XDA’s reviewer calls Organize pages “probably one of the tools I rely on most”. All 23 PDFs kept both page edits in the web edition, but only ten clearly looked right. Six showed differences and we couldn’t tell for the other seven.\n\n**Check the text too if people will search or copy from it.** We split a book into ten files with the command-line tool. The pages looked the same, but some of the text underneath had changed, such as a missing title or a different hyphen.",
       images: [
         {
           label: "PdfCraft",
@@ -161,7 +161,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "forms",
       heading: "Can PdfCraft fill in and sign a form?",
-      body: "**For ordinary forms, yes.** Three forms we filled in with the command-line tool kept their answers when we opened them in another reader, MuPDF. We didn’t check them in Acrobat. PdfCraft’s makers warn that some older government forms have limited support.\n\n**Some signatures need more.** You can type a signature and date, but PdfCraft can’t add a trusted timestamp to confirm when you signed.",
+      body: "**For ordinary forms, yes.** MuPDF showed the answers on all three forms we filled in with PdfCraft’s Mac command-line tool. We didn’t check them in Acrobat. PdfCraft’s makers warn that some older government forms have limited support.\n\n**Some signatures need more.** You can type a signature and date, but PdfCraft can’t add a trusted timestamp to confirm when you signed.",
       images: [
         {
           label: "PdfCraft",
@@ -185,7 +185,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "edit-text",
       heading: "Can PdfCraft edit the text in a PDF?",
-      body: "**Even a one-word correction can move other text.** When we replaced a word with the command-line tool, the font stayed the same but bullets and indents shifted on one page. If you have the original document, make the change there and create a fresh PDF.\n\nIn PdfCraft for Mac, boxes show which text you can edit. The app uses only openly licensed fonts installed on your computer, so your new text may look different.",
+      body: "**If you have the original document, edit it there and make a fresh PDF.** Replacing just one word with PdfCraft’s command-line tool shifted bullets and indents on one page, even though the font stayed the same.\n\nIn PdfCraft for Mac, boxes show which text you can edit. The app uses only openly licensed fonts installed on your computer, so your new text may look different.",
       images: [
         {
           label: "PdfCraft",
@@ -216,7 +216,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "redaction",
       heading: "Can PdfCraft black out private information?",
-      body: "**Not safely.** When we blacked out one word in a NASA book, PdfCraft for Mac deleted the whole photo behind it. Acrobat Pro kept the photo but removed nearby words on other pages.\n\n**The word can also survive where you can’t see it.** The Mac app warned us that it was still in bookmarks. It stayed in hidden picture descriptions even after we used the command-line tool to remove hidden information. Acrobat Pro’s default cleanup cleared it everywhere we checked, but most pages lost selectable text.",
+      body: "**Don’t rely on PdfCraft to remove sensitive information.** Blacking out one word in a NASA book with PdfCraft for Mac erased the entire photo behind it. Acrobat Pro kept the photo but removed nearby words on other pages.\n\n**The word can also survive where you can’t see it.** The Mac app warned us that it was still in bookmarks. It stayed in hidden picture descriptions even after we used the command-line tool to remove hidden information. Acrobat Pro’s default cleanup cleared it everywhere we checked, but most pages lost selectable text.",
       images: [
         {
           label: "PdfCraft",

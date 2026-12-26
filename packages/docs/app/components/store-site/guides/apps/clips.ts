@@ -84,14 +84,14 @@ export const clips: AppGuide = {
     "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We didn’t check Loom’s price list ourselves. For Agent-Native Clips we used its public documentation and code. We haven’t used a Loom account. We make Agent-Native Clips.",
   method: [
     [
-      "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. Loom has no grade for Customization, because we have no record of reading its developer pages.",
+      "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. We haven’t graded Loom on Customization.",
     ],
   ],
   credits: [{ text: "One picture is shown with our Copy chapters mod." }],
   original: "loom",
   notes: {
     length:
-      "Loom’s free plan allows 25 videos of up to five minutes each. Clips lets you record for longer. We found no 25-video limit with connected storage. We didn’t try a long recording.",
+      "Loom’s free plan allows 25 videos of up to five minutes each. Clips lets you record for longer, and we found no 25-video limit with connected storage. We haven’t tried a long recording.",
     record:
       "Clips can show your webcam picture over the screen you’re recording.",
     comments:
@@ -170,7 +170,7 @@ export const clips: AppGuide = {
     ],
     [
       "Is there a limit on how long I can record?",
-      "**We haven’t tried a long recording.** Clips can record for more than five minutes. Check your storage plan’s limits and try a full-length download before you rely on it.",
+      "**We found no fixed limit, but your storage may have one.** Clips’ release notes mention recordings longer than five minutes. We haven’t tried a long one, so test a full-length recording and download before you rely on it.",
       "Setting up storage in Clips",
       "https://www.agent-native.com/docs/template-clips-developers",
     ],

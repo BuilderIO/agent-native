@@ -158,7 +158,7 @@ export const mailcraft: AppGuide = {
       kind: "images",
       id: "old-mail",
       heading: "Can I bring years of old mail?",
-      body: "**First check where the old mail lives.** If it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, MailCraft says the desktop app can import it and show what came across. It can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy. Changes won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import. In the Agent-Native version, the import command told us the browser couldn’t do it.",
+      body: "**First check where the old mail lives.** If it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, MailCraft says the desktop app can import it and show what came across. It can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy. Changes won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import. The Agent-Native version’s import command says the browser can’t do it.",
       images: [
         {
           label: "MailCraft",
@@ -189,7 +189,7 @@ export const mailcraft: AppGuide = {
       kind: "images",
       id: "newsletters",
       heading: "Can it keep newsletters away from real people?",
-      body: "**Gmail users have a head start.** MailCraft’s guide says the desktop app shows Gmail’s own groups, including Promotions and Social. For other accounts, the release notes describe starting a rule by right-clicking a newsletter.\n\nThe separate tabs for people and mailing lists shown here come from our Split inbox mod. They’re part of the sample inbox in Agent-Native. You’ll still need to set up rules for your own mail in the desktop app.",
+      body: "**Gmail users have a head start.** MailCraft’s guide says the desktop app shows Gmail’s own groups, including Promotions and Social. For other accounts, the release notes describe starting a rule by right-clicking a newsletter.\n\nThe separate tabs for people and mailing lists in the picture come from our Split inbox mod, part of the sample inbox in Agent-Native. You’ll still need to set up rules for your own mail in the desktop app.",
       images: [
         {
           label: "MailCraft with the Split inbox mod",

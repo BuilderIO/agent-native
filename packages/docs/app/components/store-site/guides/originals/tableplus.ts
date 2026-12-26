@@ -1,4 +1,3 @@
-import { tableplusPerformance } from "../tableplus-performance";
 import type { OriginalGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -53,7 +52,6 @@ export const tableplus: OriginalGuide = {
     },
   ],
   guideLink: "Compare TablePlus alternatives",
-  performance: tableplusPerformance,
   studies: [
     {
       kind: "images",

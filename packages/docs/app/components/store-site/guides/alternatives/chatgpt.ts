@@ -28,7 +28,7 @@ export const chatgptAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**ChatGPT is still the easiest of the three to start with**, because OpenAI supplies the model and runs it, so translating a photo or making an image takes no setup.",
+        "With ChatGPT, you can translate a photo or make an image without setting up a model or server.",
       good: [
         "**You can search before you sign in.** OpenAI says you can ask ChatGPT to look something up on the web without an account.",
         "**You can explore a spreadsheet.** OpenAI’s guide shows how ChatGPT runs Python on your data. On the web, you can point to a spot on an interactive chart to see the value.",
@@ -203,8 +203,8 @@ export const chatgptAlternatives: AlternativesGuide = {
           "**Projects keep files together.** Jan lets you upload documents to a project once, so every chat in it can ask about the same files.",
         ],
         bad: [
-          "**Web search can run the starter model out of room.** With search on, Jan’s own model ran out of room both times we asked on a 16 GB Mac and never answered. With search off, the same question worked.",
-          "**The starter model gets facts wrong.** With search off, our three-day plan for Lisbon included São Bento station, which is in Porto.",
+          "**Web search can run the starter model out of room.** With search on, Jan’s own model ran out of room both times on a 16 GB Mac and never answered; with search off, the same question worked.",
+          "**The starter model gets facts wrong.** With search off, a three-day plan for Lisbon included São Bento station, which is in Porto.",
           "**It leaves out some of ChatGPT’s tools.** The stable desktop app doesn’t make pictures, talk out loud or remember you between chats.",
         ],
         questions: [
@@ -245,6 +245,53 @@ export const chatgptAlternatives: AlternativesGuide = {
         ],
       },
     },
+    gemini: {
+      intro:
+        "Gemini is Google’s assistant in a browser or app, with Google’s models behind it. We haven’t tried Gemini yet.",
+      review: {
+        intro:
+          "**Gemini suits you if you already use Google’s apps and want an assistant with nothing to set up.**",
+        good: [
+          "**You can try Gemini on the web without signing in.** You can ask basic text questions. Sign in with a Google Account to attach files or save your history.",
+          "**It can read files you attach.** Signed in, you can attach documents, spreadsheets, notebooks, photos, videos and more, up to 10 supported files in the same prompt, subject to availability. Files from Drive need History on and Google Workspace connected in Gemini.",
+          "**Many extras are included without a paid plan.** Without a Google AI plan, Google lists Deep Research, image generation, music generation, Canvas and Connected Apps such as Gmail and Calendar as available. Video generation and scheduled actions are not.",
+        ],
+        bad: [
+          "**Free limits can change without notice.** Your allowance refreshes every 5 hours until you reach your weekly limit, and long chats and bigger requests use it up faster. Checked December 26, 2026.",
+          "**Google may train on your chats depending on your settings.** People may review some of them to help protect users and improve Gemini. Reviewed chats are kept for up to three years, even if you delete your history.",
+        ],
+        questions: [
+          {
+            q: "How much control do I have over what Google keeps?",
+            a: "**You can delete history and change how training uses it.** You can change automatic deletion from the default 18 months to 3 months, 36 months or indefinite, or delete chats manually at any time. Temporary chats are not used to train Google’s models, and neither are future chats with History off when you do not submit feedback.",
+            sources: [
+              [
+                "Gemini Apps Privacy Hub",
+                "https://support.google.com/gemini/answer/13594961",
+              ],
+              [
+                "Use Gemini Apps",
+                "https://support.google.com/gemini/answer/13275745",
+              ],
+            ],
+          },
+          {
+            q: "Can I bring my ChatGPT chats and files with me?",
+            a: "You can import chats, but you’ll need to attach files again. Gemini can import memory and full chat history from other AI platforms if you are signed in with a personal Google Account and 18 or older. It is currently not available in the EEA, Switzerland or the United Kingdom. Files for new chats are attached separately, up to 10 supported files in the same prompt subject to availability.",
+            sources: [
+              [
+                "Import from other AI platforms to Gemini Apps",
+                "https://support.google.com/gemini/answer/16868299",
+              ],
+              [
+                "Attach & analyze files in Gemini Apps",
+                "https://support.google.com/gemini/answer/14903178",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
   compatibility: {
     heading: "Can you bring your ChatGPT chats with you?",
@@ -269,6 +316,14 @@ export const chatgptAlternatives: AlternativesGuide = {
             "Every chat in a Jan project can ask about the same files. We haven’t confirmed a way to bring in your ChatGPT chats.",
           ],
         },
+        {
+          app: "Gemini",
+          cells: [
+            { status: "verified", text: "Attach up to 10 files per prompt" },
+            { status: "verified", text: "Import chats from other platforms" },
+            "To import ChatGPT conversations into Gemini, you need a personal Google Account and must be at least 18. Import is currently not available in the EEA, Switzerland or the United Kingdom. Attach files separately for new chats.",
+          ],
+        },
       ],
       caption:
         "These chat tools work with conversations, so there’s no shared project file to edit and send back.",
@@ -286,6 +341,14 @@ export const chatgptAlternatives: AlternativesGuide = {
       icon: "jan.png",
       href: "https://jan.ai/",
       action: "Visit Jan",
+    },
+    {
+      id: "gemini",
+      name: "Gemini",
+      icon: "chat.svg",
+      href: "https://gemini.google.com/",
+      action: "Visit Gemini",
+      ungraded: true,
     },
   ],
 };

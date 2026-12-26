@@ -28,6 +28,7 @@ export const drawdb: AppGuide = {
       "**Be careful with private designs.** Opening Share can put a copy online. Send a file directly if you need to control who sees it.",
       "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs.",
       "**Check your imports.** Ten of the 16 published DBML designs we tried didn’t open. The tables in our PostgreSQL file came through, but a view was missing. A SQLite user reported the same problem.",
+      "**A large import can briefly freeze drawDB.** In all six tests of the public version of drawDB 1.9.0, the app stopped responding for about 22 seconds after we imported our large diagram, then recovered without crashing. We don’t know why it paused. We didn’t check for this pause in the modified version that Get installs.",
     ],
   },
   window: {
@@ -102,7 +103,7 @@ export const drawdb: AppGuide = {
       "We started with 24 published designs, 19 in SQL and 5 in DBML. We took the DBML from the 16 designs dbdiagram.io opened and tried it in drawDB. For the 6 that opened, we renamed one column, exported DBML and tried to reopen each export in both editors. Only 2 of 16 came back complete. We needed 20 published designs for a letter, so we report this count separately from the 20 designs from our own apps. Before loading dbdiagram.io, we blocked Sentry, Crisp and community.dbdiagram.io. Of those three, the page tried to contact only Sentry.",
     ],
     [
-      "drawDB’s Features grade went from a B to a C because we now give half a point for features its maker sells in paid plans. The free version didn’t change. We count dbdiagram.io’s paid features the same way.",
+      "Features available only on a paid plan earn half a point each for both drawDB and dbdiagram.io.",
     ],
   ],
   original: "dbdiagram-io",

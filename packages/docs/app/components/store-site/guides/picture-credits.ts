@@ -637,6 +637,18 @@ note(
   "/store-preview/mods/syncthing-sync-help-result.webp",
   "/store-preview/mods/photocraft-smooth-brush.mp4",
   "/store-preview/mods/photocraft-smooth-brush-result.webp",
+  "/store-preview/apps/effectcraft-clip.mp4",
+  "/store-preview/apps/effectcraft-clip.webp",
+  "/store-preview/guides/gridcraft/pivot-gridcraft-clip.mp4",
+  "/store-preview/guides/gridcraft/pivot-gridcraft-clip.webp",
+  "/store-preview/guides/gridcraft/formula-gridcraft-clip.mp4",
+  "/store-preview/guides/gridcraft/formula-gridcraft-clip.webp",
+  "/store-preview/guides/audition/soundcraft-mixer-clip.mp4",
+  "/store-preview/guides/audition/soundcraft-mixer-clip.webp",
+  "/store-preview/guides/illustrator/campground-selection-svgedit-clip.mp4",
+  "/store-preview/guides/illustrator/campground-selection-svgedit-clip.webp",
+  "/store-preview/mods/squoosh-presets.mp4",
+  "/store-preview/mods/squoosh-presets-result.webp",
 );
 note(
   "store.exampleAnswer",

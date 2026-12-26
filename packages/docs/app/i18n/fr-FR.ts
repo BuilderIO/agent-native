@@ -4489,10 +4489,6 @@ const frFR = {
       "Nous avons chronométré {{app}} {{timed}}. Nous n’avons pas chronométré la version {{checked}}, utilisée pour la plupart des vérifications de cette page.",
     timedMacDocs:
       "Nous avons chronométré {{app}} {{timed}} sur Mac. La plupart des autres vérifications de cette page proviennent de sa documentation pour la version {{checked}}.",
-    lightroomClassicTimed:
-      "Nous avons chronométré Lightroom Classic, l’application de bureau comprise dans le même abonnement Adobe. Nous n’avons pas chronométré la nouvelle application Lightroom, car elle ouvre la bibliothèque du compte connecté. La note de vitesse de Lightroom Classic compte dans le score global de Lightroom.",
-    lightroomClassicGrade:
-      "darktable a obtenu un C, Lightroom Classic et RawTherapee un D. darktable a été le plus rapide pour éclaircir les photos, et Lightroom Classic pour les exporter. Lightroom Classic a mis beaucoup plus de temps que les autres à afficher un nouveau dossier, et RawTherapee a mis beaucoup plus de temps à éclaircir et à exporter les photos.",
     designAppsTimed:
       "Nos notes de vitesse pour FigCraft et OpenPencil comparent uniquement ces deux applications, avec un seul grand design de 9 704 calques. Avec un petit fichier, l’écart peut paraître bien plus faible. FigCraft tournait dans le navigateur à partir d’une copie sur un Mac loué, ses temps n’incluent donc pas le chargement de l’application web. Figma et Agent-Native Design ne faisaient pas partie de ce test.",
     databaseAppsTimed:
@@ -4515,8 +4511,14 @@ const frFR = {
     reference: "Application de référence",
     referenceNote:
       "Application de référence (—) : c’est elle qui définit le format de fichier. Son score de 100 en Compatibilité compte dans Global, mais ce n’est pas un résultat de test et il n’entre pas dans le pourcentage testé.",
+    recheckLightroom:
+      "Pour le moment, Performance ne compte pas dans Global pour Lightroom Classic, RawTherapee et darktable, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle le score de Lightroom a augmenté et celui de darktable a baissé.",
+    recheckLightroomOnly:
+      "Pour le moment, Performance ne compte pas dans Global pour Lightroom Classic, RawTherapee et darktable, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle le score de Lightroom a augmenté.",
     recheckAutoCAD:
       "Pour le moment, Performance ne compte pas dans Global pour AutoCAD et CADCraft, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle la note d’AutoCAD a augmenté et celle de CADCraft a baissé.",
+    recheckDatabases:
+      "Pour le moment, Performance ne compte pas dans Global pour TablePlus, DataGrip, DBeaver et DbGate, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle leurs scores globaux ont changé.",
     borderline: "limite",
     borderlineNote:
       "{{column}} ({{app}}): Cette note est limite. Le score va de {{low}} à {{high}} avec une série exclue.",

@@ -49,7 +49,11 @@ export const choiceSource = ({ source, checked }: OutsideChoice) =>
 /** App ids by guide, for the pages whose scores change the guide’s own order. */
 export type PageOrders = Partial<Record<string, readonly string[]>>;
 
-/** Every list of a page’s apps goes through here. The scores set the order. */
+/** The apps a guide covers without grading them. */
+export const ungradedApps = (slug: string | undefined) =>
+  (alternativesGuide(slug)?.outside ?? []).filter(({ ungraded }) => ungraded);
+
+/** Every list of a page’s apps goes through here. The scores set the order, and apps we don’t grade come last. */
 export function inPageOrder<T extends { id: string }>(
   slug: string,
   apps: readonly T[],
@@ -57,7 +61,9 @@ export function inPageOrder<T extends { id: string }>(
 ) {
   const order =
     orders[slug] ?? Object.keys(alternativesGuide(slug)?.apps ?? {});
+  const last = new Set(ungradedApps(slug).map(({ id }) => id));
   const place = ({ id }: T) => {
+    if (last.has(id)) return order.length + 1;
     const index = order.indexOf(id);
     return index < 0 ? order.length : index;
   };

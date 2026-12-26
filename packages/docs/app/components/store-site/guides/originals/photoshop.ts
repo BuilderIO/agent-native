@@ -35,11 +35,6 @@ export const photoshop: OriginalGuide = {
       href: "https://krita.org/en/",
       fit: "for drawing and digital painting",
     },
-    {
-      name: "GIMP",
-      href: "https://www.gimp.org/",
-      fit: "for photo editing on Linux, macOS or Windows",
-    },
   ],
   guideLink: "Compare free Photoshop alternatives",
   studies: [

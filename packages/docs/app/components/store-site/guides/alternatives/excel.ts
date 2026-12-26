@@ -1,4 +1,10 @@
-import { clipSlide, gridcraftEdit, gridcraftFill } from "../clips";
+import {
+  clipSlide,
+  gridcraftEdit,
+  gridcraftFill,
+  gridcraftPivot,
+  gridcraftFormula,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -6,7 +12,7 @@ export const excelAlternatives: AlternativesGuide = {
   slug: "excel",
   credits: [
     {
-      text: "Univer Sheets picture: our test page. The version from our Store looks a little different.",
+      text: "Univer Sheets picture: our test page. The version in Apps & Mods looks a little different.",
     },
     { text: "Excel template: Microsoft" },
   ],
@@ -158,6 +164,8 @@ export const excelAlternatives: AlternativesGuide = {
       slides: [
         clipSlide(gridcraftEdit),
         clipSlide(gridcraftFill),
+        clipSlide(gridcraftPivot),
+        clipSlide(gridcraftFormula),
         {
           src: "/store-preview/interfaces/local-gridcraft.webp",
           alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",
@@ -225,7 +233,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Will GridCraft keep the macros in my file?",
-            a: "GridCraft’s command-line tool kept the macros in the files we edited. That result doesn’t tell us what the web version in Apps & Mods or the desktop app will save. **Keep the original workbook.**",
+            a: "**Keep the original workbook.** GridCraft’s web edition saved our calculator as an .xlsx file without its macros. Its command-line tool kept the macros in all six .xlsm files we could edit. It refused a seventh because the sheet was protected. We didn’t check the desktop window or run the saved macros in Excel.",
             sources: [
               [
                 "GridCraft’s file format notes",
@@ -341,7 +349,7 @@ export const excelAlternatives: AlternativesGuide = {
           src: "/store-preview/workflows/office-univer.webp",
           alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
           caption:
-            "Our test page. The version from our Store looks a little different.",
+            "Our test page. The version in Apps & Mods looks a little different.",
           width: 1440,
           height: 915,
         },

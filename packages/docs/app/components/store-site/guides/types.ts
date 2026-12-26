@@ -333,6 +333,8 @@ export type OutsideApp = {
   icon: string;
   href: string;
   action: string;
+  /** We cover this app without grading it, so it comes last, with no score and no rank. Leave it out of the guide’s feature table and name it in `gridIntro`. */
+  ungraded?: true;
 };
 
 /** The pages one part of the guides adds to the lists in index.ts. */
