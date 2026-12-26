@@ -112,6 +112,13 @@ export const kdenlive: AppGuide = {
           ],
         },
         {
+          app: "Final Cut Pro timeline (FCPXML)",
+          cells: [
+            { status: "missing", text: "Doesn’t open" },
+            "Kdenlive 26.12.0 didn’t open our FCPXML 1.13 test project through Open, OpenTimelineIO import, Add Clip or drag and drop. Its manual lists Open for .kdenlive projects and OpenTimelineIO import as a separate choice.",
+          ],
+        },
+        {
           app: "Premiere timelines exported as OpenTimelineIO",
           cells: [
             { status: "missing", text: "0 of 12 intact" },
