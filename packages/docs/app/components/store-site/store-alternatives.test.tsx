@@ -1261,7 +1261,7 @@ it.each([
 it.each([
   [
     "arc",
-    "Leistung (Brave): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen 49.5 und 50.3.",
+    "Leistung (Brave Browser): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen 49.5 und 50.3.",
   ],
   [
     "solidworks",
