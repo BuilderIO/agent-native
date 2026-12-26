@@ -4492,8 +4492,6 @@ const esES = {
     reference: "App de referencia",
     referenceNote:
       "App de referencia (—): esta app define el formato de archivo. Sus 100 puntos en Compatibilidad cuentan en General, pero no son el resultado de una prueba y no cuentan en el porcentaje probado.",
-    recheckAutoCAD:
-      "En este momento, Rendimiento no cuenta en General para AutoCAD y CADCraft porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la nota de AutoCAD subió y la de CADCraft bajó.",
     borderline: "en el límite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",

@@ -836,6 +836,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     // oracle-change: Audacity and SoundCraft were timed on December 25.
     ["Audacity", "96.2"],
     ["SoundCraft", "44.4"],
+    // oracle-change: CADCraft was timed against AutoCAD on December 25.
+    ["CADCraft", "100.0"],
     // oracle-change: SolidCraft and FreeCAD were timed on December 25.
     ["SolidCraft", "97.5"],
     ["FreeCAD", "42.5"],

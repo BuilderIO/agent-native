@@ -4207,8 +4207,6 @@ const zhCN = {
     reference: "基准应用",
     referenceNote:
       "基准应用（—）：文件格式由这款应用定义。它在“兼容性”一项的 100 分会计入“总体”，但这不是测试结果，也不计入已测试的百分比。",
-    recheckAutoCAD:
-      "目前，“性能”不计入 AutoCAD和CADCraft 的“总体”评分，因为我们正在重新核对这项测试。这就是 AutoCAD 的等级上升、而 CADCraft 的等级下降的唯一原因。",
     borderline: "处于临界",
     borderlineNote:
       "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",

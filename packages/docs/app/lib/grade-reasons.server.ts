@@ -285,12 +285,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    AutoCAD: {
-      Performance: checkingAutoCAD(),
-    },
-    CADCraft: {
-      Performance: checkingAutoCAD(),
-    },
+    AutoCAD: {},
   },
   "alternatives/capcut": {
     CapCut: {
@@ -2309,12 +2304,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/cadcraft": {
-    AutoCAD: {
-      Performance: checkingAutoCAD(),
-    },
-    CADCraft: {
-      Performance: checkingAutoCAD(),
-    },
+    AutoCAD: {},
   },
   "reviews/calendar": {
     "Agent-Native Calendar": {
@@ -2890,9 +2880,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/librecad": {
-    AutoCAD: {
-      Performance: checkingAutoCAD(),
-    },
     LibreCAD: {
       Performance: {
         sentence:
@@ -3445,9 +3432,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/qcad": {
-    AutoCAD: {
-      Performance: checkingAutoCAD(),
-    },
     "QCAD Community": {
       Performance: {
         sentence:
@@ -3834,16 +3818,3 @@ export const gradeReasons: Partial<
     },
   },
 };
-
-function checkingAutoCAD(): NonNullable<GradeReasons["Performance"]> {
-  return {
-    sentence:
-      "We’re checking our speed test of AutoCAD and CADCraft again, so we’ve removed their speed grades for now.",
-    status: "Not graded",
-    overallNote: {
-      key: "grades.recheckAutoCAD",
-      english:
-        "Speed doesn’t count toward Overall for AutoCAD and CADCraft right now, because we’re checking that test again. That’s the only reason AutoCAD’s grade went up and CADCraft’s went down.",
-    },
-  };
-}

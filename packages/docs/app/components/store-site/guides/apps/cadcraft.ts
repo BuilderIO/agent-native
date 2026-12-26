@@ -1,3 +1,4 @@
+import { autocadPerformance } from "../autocad-performance";
 import { cadcraftMenu, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 
@@ -53,6 +54,7 @@ export const cadcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**A sheet and a sheet set are different jobs.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager for organizing sheets across drawings and eTransmit for collecting linked files. Scores for DWG, linked tables and linked drawings include CADCraft’s desktop app; the web edition can’t attach linked drawings.",
+  performance: autocadPerformance.summary,
   compatibility: {
     heading: "Can a colleague carry on in AutoCAD?",
     table: {
