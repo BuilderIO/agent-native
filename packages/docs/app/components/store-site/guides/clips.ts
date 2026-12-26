@@ -296,7 +296,6 @@ export const gridcraftPivot: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A PivotTable in GridCraft’s web edition with made-up sales for four regions. Moving Month from Rows to Columns turns the long list into a small table with one column per month, then Month moves back.",
-  caption: "Made-up sales list in GridCraft’s web edition.",
 };
 
 export const gridcraftFormula: StudyClip = {
@@ -306,7 +305,6 @@ export const gridcraftFormula: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up equipment list in GridCraft’s web edition. Changing the Item ID from EQ-101 to EQ-102 updates the XLOOKUP price from 129 to 179, the price cell opens to show the formula, then EQ-101 returns.",
-  caption: "GridCraft web edition with a made-up equipment list.",
 };
 
 export const superProductivityPriority: StudyClip = {
@@ -359,7 +357,6 @@ export const soundcraftMixer: StudyClip = {
   width: 1280,
   height: 800,
   alt: "The mixer in SoundCraft’s web edition with ten channels. In the Maximizer on the master channel, the threshold is dragged from 0 down to −17 dB, then back to 0.",
-  caption: "SoundCraft’s web edition.",
 };
 
 export const figcraftRadius: StudyClip = {
@@ -627,5 +624,4 @@ export const svgeditCampground: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up campsite drawing in SVG-Edit 7.5.0. The large green tent is selected and moves right, toward the lake, then back to its place.",
-  caption: "SVG-Edit 7.5.0 with a made-up campsite drawing.",
 };
