@@ -1,12 +1,8 @@
 # Excel, GridCraft and LibreOffice Calc: speed
 
-We’re checking this test again. Its times don’t count toward any grade for now.
-
 December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command. The times leave out how long a command takes to reach each app.
 
 ## Scores
-
-Previously published scores (withdrawn):
 
 | App              | Score | Grade |
 | ---------------- | ----- | ----- |
@@ -95,3 +91,5 @@ Before starting each app, we waited up to a minute for everything else on the Ma
 The quieter round doesn’t change any grade. Using only rounds 11 to 14 for recalculating, filtering, sorting and saving, Excel scores 58.4, GridCraft 28.9 and LibreOffice Calc 77.3. Using only round 15, they score 55.0, 28.9 and 75.8.
 
 We checked background work every two seconds. After each job, the script waited two or three seconds to be sure nothing else changed, and we counted background work until one second after that wait. The script already worked that way before round 11. Without that extra second, filtering in round 13 and the PivotTable in round 21 would have been left out too. The PivotTable would then have only two rounds, too few to count, but every app would keep its grade.
+
+We checked the front app before and after each step, not in between.

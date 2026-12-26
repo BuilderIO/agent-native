@@ -1,4 +1,5 @@
 import { clipSlide, openpencilBadge } from "../clips";
+import { figmaPerformance } from "../figma-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -86,6 +87,7 @@ export const openpencil: AppGuide = {
     comments: "Both let you pin a comment to the spot you mean.",
     "shape-tools": "Both draw rectangles, ellipses, lines and custom shapes.",
   },
+  performance: figmaPerformance.summary,
   compatibility: {
     heading: "Can a teammate pick up the file in Figma?",
     table: {

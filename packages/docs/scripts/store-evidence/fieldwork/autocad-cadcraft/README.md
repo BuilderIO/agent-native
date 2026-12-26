@@ -1,13 +1,11 @@
 # AutoCAD and CADCraft speed test
 
-We’re checking this test again. Its times don’t count toward any grade for now.
-
 December 25, 2026. We timed AutoCAD 2027 (26.0.119.246, trial version) and CADCraft 0.21.0 on the same MacBook Pro (M5 Pro, 48 GB of memory, macOS 27.2). CADCraft ran in a test version of Chrome with an empty profile.
 
 The drawing is a 28.8 MB DXF file with 300,000 lines, circles, arcs and closed frames on six layers, made by our own script. This test covers that one heavy drawing.
 
 - **Opening:** from pressing Open in the file window until the whole drawing has finished appearing.
-- **Zooming out:** from one click on the zoom-to-everything command until the picture has finished changing. The drawing starts zoomed in on one small part.
+- **Zooming out:** from one click on the zoom-to-everything command until the picture has finished changing.
 - **Moving:** the waits after each input, added up: select all, choose Move, click a start point and click the target. AutoCAD’s Move sits in a menu, so opening that menu is a fifth input.
 - **PDF:** from the last click or Return until the PDF of the moved drawing is completely written.
 
@@ -22,7 +20,7 @@ Each app did every job three times and the middle time counts. [All 24 counted t
 
 For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the four results. A job only counts if at least one app needed a second or more.
 
-Previously published scores (withdrawn): CADCraft A (100) and AutoCAD D (32.24). The letters compare these two apps only. We haven’t timed LibreCAD or QCAD.
+Scores: CADCraft A (100) and AutoCAD D (32.24). The letters compare these two apps only. We haven’t timed LibreCAD or QCAD.
 
 ## Not counted
 
@@ -36,7 +34,7 @@ We also saved the moved drawing as DXF. Both apps took well under a second, so t
 
 ## Details
 
-- We’re rechecking how the pictures were assessed.
+- A separate reader checked the pictures without seeing the times and confirmed where our timer stopped.
 - AutoCAD’s long wait when moving comes after you click the start point: about nine of its eleven seconds. Selecting everything took AutoCAD about half a second and CADCraft one second. We don’t know why the start point takes that long.
 - AutoCAD’s toolbar button for Move showed a hint box over the drawing in our first practice, so we used the menu. Opening that menu took under a thousandth of a second. AutoCAD’s grade is the same without it.
 - When you zoom out, AutoCAD glides to the new view, which takes most of its 1.2 seconds. CADCraft jumps there in one step. We left that setting as we found it. Even with no time counted for the glide, AutoCAD would still get a D.
@@ -48,3 +46,5 @@ We also saved the moved drawing as DXF. Both apps took well under a second, so t
 - With one app 5% faster and the other 5% slower, AutoCAD gets 29.5 or 35.3, still a D, and CADCraft still gets an A.
 - Without any one round of either app, AutoCAD gets 31.9 to 32.8. Without any one job, it gets 23.1 to 38.7. Both are always a D.
 - No round was thrown out and neither app crashed in a counted round. Before any practice, AutoCAD stopped answering once after we pressed Cancel in its settings. Our own helper was operating it, so we can’t rule out our tool.
+- In all three AutoCAD rounds, the zoom test started zoomed in on the part of the drawing just above the one we planned. We didn’t measure whether that changes the time.
+- The window list was recorded only at the start of the test in each round, not throughout.

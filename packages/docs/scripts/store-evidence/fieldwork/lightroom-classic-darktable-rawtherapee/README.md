@@ -1,7 +1,5 @@
 # Lightroom Classic, darktable and RawTherapee speed test
 
-We’re checking this test again. Its times don’t count toward any grade for now.
-
 We timed darktable 5.8.0 and Lightroom Classic 16.1 on Dec 25, 2026, and RawTherapee 5.13 on Dec 24, 2026, on three Mac minis of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2). In a standard speed check, the three Macs were within 4% of each other. Each app got the same 20 raw photos from Canon, Sony, Nikon and Fujifilm cameras, did every job five times, and the middle time counts. JPEGs were saved at quality 90 in sRGB. The clock stops when the picture has stopped changing or the last file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the pictures without seeing the times.
 
 We timed Lightroom Classic, the desktop app covered by the same Adobe plan. The newer Lightroom app wasn’t timed, because it opens the signed-in account’s own library. LightCraft wasn’t in this test.
@@ -20,7 +18,7 @@ We timed Lightroom Classic, the desktop app covered by the same Adobe plan. The 
 
 For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the three results.
 
-Previously published scores (withdrawn): darktable C (67.9), Lightroom Classic D (32.2) and RawTherapee D (23.2). RawTherapee was fastest at showing new photos, darktable at brightening them and Lightroom Classic at exporting them. A D here means the app was many times slower than the fastest one in at least one job. It doesn’t mean the app is slow at everything. The letters compare these three apps only.
+Scores: darktable C (67.9), Lightroom Classic D (32.2) and RawTherapee D (23.2). RawTherapee was fastest at showing new photos, darktable at brightening them and Lightroom Classic at exporting them. A D here means the app was many times slower than the fastest one in at least one job. It doesn’t mean the app is slow at everything. The letters compare these three apps only.
 
 ## Details
 
@@ -32,3 +30,4 @@ Previously published scores (withdrawn): darktable C (67.9), Lightroom Classic D
 - We chose eight photos in a row in darktable instead of its usual five, so that all 20 were on screen.
 - The apps’ JPEG quality scales differ, so quality 90 isn’t exactly the same setting in all three.
 - If any of the Macs were 5% faster or slower, all letters would stay the same.
+- The timer was set to stop if another app took over, but we didn’t record whether something briefly covered the window. Lightroom Classic’s import settings were checked in practice, not again in every round.

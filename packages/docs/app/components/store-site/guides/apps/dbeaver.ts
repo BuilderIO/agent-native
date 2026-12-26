@@ -1,4 +1,5 @@
 import { clipSlide, dbeaverFerries } from "../clips";
+import { datagripPerformance } from "../datagrip-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -57,6 +58,7 @@ export const dbeaver: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Look closely at what you need to compare.** DBeaver’s guide says Community can show where two schemas differ. Generating a script to make them match or checking whether the tables hold the same rows requires Enterprise or Ultimate. JetBrains documents both tools in DataGrip.",
+  performance: datagripPerformance.summary,
   compatibility: {
     heading: "Can you bring your DataGrip or TablePlus setup to DBeaver?",
     table: {
@@ -97,7 +99,7 @@ export const dbeaver: AppGuide = {
   takeaway:
     "**Switch to DBeaver Community** if you need more than two tabs for everyday queries and edits, or want a free way to explore databases at work.\n\n**Keep DataGrip** if you often rename columns across queries or compare whole tables. It’s free for non-commercial use.\n\n**Keep TablePlus** if you like its simpler layout or often turn query results into charts.",
   feedback:
-    "This review covers DBeaver Community for Mac, version 26.3.1. The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News.",
+    "This review covers DBeaver Community for Mac. We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite. The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News.",
   method: [
     [
       "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community.",
@@ -107,7 +109,7 @@ export const dbeaver: AppGuide = {
   studies: {
     "everyday-query": {
       heading: "Can DBeaver handle everyday queries?",
-      body: "Yes. **You can read the results without leaving the SQL editor**, and DBeaver’s guide explains how to get suggestions for table and column names as you type. **DBeaver shows 200 rows at first.** You can raise that limit, but only go as high as you need.",
+      body: "Yes. **You can read the results without leaving the SQL editor**, and DBeaver’s guide explains how to get suggestions for table and column names as you type. **Showing 50,000 rows can pause the app.** After we raised the row limit from its usual 200, DBeaver paused for about 20 seconds with PostgreSQL and about eight with SQLite, then recovered on its own. Raise the limit only as far as you need.",
       images: [
         {
           label: "DBeaver",

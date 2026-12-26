@@ -1,7 +1,5 @@
 # Squoosh and MAZANOKE speed test
 
-We’re checking this test again. Its times don’t count toward any grade for now.
-
 We timed Squoosh (squoosh.app) and MAZANOKE 1.1.7 on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) in Chrome 159. Both got the same photo, a 51-megapixel JPEG of 10 MB, and worked without a network connection once loaded. Each app did every job three times, and the middle time counts. No job varied by more than 3% between rounds. Each app gets a tenth of a second per job without a deduction.
 
 TinyPNG wasn’t in this test, because it does the work on its own servers.
@@ -20,7 +18,7 @@ TinyPNG wasn’t in this test, because it does the work on its own servers.
 
 For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the three results.
 
-Previously published scores (withdrawn): Squoosh B (75.5) and MAZANOKE D (27.6). The PNG job decides both grades. Without it, Squoosh would get a C and MAZANOKE an A. So we don’t call either app the faster one. MAZANOKE was faster in both WebP jobs and Squoosh in the PNG job, whichever single round we leave out.
+Scores: Squoosh B (75.5) and MAZANOKE D (27.6). The PNG job decides both grades. Without it, Squoosh would get a C and MAZANOKE an A. So we don’t call either app the faster one. MAZANOKE was faster in both WebP jobs and Squoosh in the PNG job, whichever single round we leave out.
 
 ## Details
 
@@ -32,3 +30,4 @@ Previously published scores (withdrawn): Squoosh B (75.5) and MAZANOKE D (27.6).
 - The pictures we took didn’t show MAZANOKE’s settings, so our script read them before each job instead.
 - We chose these larger jobs after most jobs in an earlier version finished in under a second. We knew from untimed looks that MAZANOKE’s PNG takes long.
 - An earlier test had made Squoosh wait longer than a person has to. We threw those times out and tested again.
+- We checked that the app was in front before our actions, but didn’t record the screen throughout, so a brief interruption could have gone unnoticed.

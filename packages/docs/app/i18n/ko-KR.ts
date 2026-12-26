@@ -4358,6 +4358,8 @@ const koKR = {
     sourceLink: "무료 오픈 소스",
   },
   speed: {
+    imageShrinkersTimed:
+      "Squoosh와 MAZANOKE의 속도는 5,100만 화소 사진으로 측정했으며, PNG 작업이 두 앱의 속도 등급을 결정했습니다. Squoosh는 약 2초, MAZANOKE는 약 1분 45초가 걸렸지만, Squoosh는 모든 픽셀을 유지하고 MAZANOKE는 색상 수를 줄입니다. 이 작업을 빼면 Squoosh는 C, MAZANOKE는 A가 되고, MAZANOKE의 종합 등급도 D가 아니라 C가 됩니다. 측정한 것은 squoosh.app이며, 저희 ‘받기’ 버튼으로 설치되는 조금 수정된 버전이 아닙니다. TinyPNG는 이 테스트에 포함되지 않았습니다.",
     pictureAppsTimed:
       "InvokeAI와 ComfyUI의 속도 등급은 같은 Mac에서 같은 모델로 이 두 앱만 비교한 결과입니다. 그래도 두 앱 모두 이미지 한 장에 최소 1분이 걸렸습니다. 측정한 것은 개발사가 공개한 2026년 12월 16일 자 코드의 ComfyUI이며, 저희 ‘받기’ 버튼으로 설치되는 수정된 버전이 아닙니다. Midjourney는 이 테스트에 포함되지 않았습니다.",
     separateTests:
@@ -4366,6 +4368,12 @@ const koKR = {
       "{{app}} {{timed}} 버전의 속도를 측정했습니다. 이 페이지에서 대부분의 확인에 사용한 {{checked}} 버전은 측정하지 않았습니다.",
     timedMacDocs:
       "Mac에서 {{app}} {{timed}} 버전의 속도를 측정했습니다. 이 페이지의 다른 확인 항목은 대부분 {{checked}} 버전 문서를 바탕으로 합니다.",
+    lightroomClassicTimed:
+      "같은 Adobe 요금제에 포함된 데스크톱 앱인 Lightroom Classic의 속도를 측정했습니다. 새로운 Lightroom 앱은 로그인한 계정의 라이브러리를 열기 때문에 측정하지 않았습니다. Lightroom Classic의 속도 등급은 Lightroom의 종합 점수에 반영됩니다.",
+    lightroomClassicGrade:
+      "darktable은 C, Lightroom Classic과 RawTherapee는 D를 받았습니다. 사진을 밝게 하는 작업은 darktable이, 내보내기는 Lightroom Classic이 가장 빨랐습니다. 새 폴더를 표시하는 데는 Lightroom Classic이 다른 두 앱보다 훨씬 오래 걸렸고, 사진을 밝게 하고 내보내는 데는 RawTherapee가 훨씬 오래 걸렸습니다.",
+    designAppsTimed:
+      "FigCraft와 OpenPencil의 속도 등급은 레이어가 9,704개인 큰 디자인 하나로 이 두 앱만 비교한 결과입니다. 작은 파일에서는 차이가 훨씬 작게 느껴질 수 있습니다. FigCraft는 임대한 Mac에 둔 사본을 브라우저에서 실행했으므로, 측정 시간에 웹 앱을 불러오는 시간은 포함되지 않습니다. Figma와 Agent-Native Design은 이 테스트에 포함되지 않았습니다.",
     databaseAppsTimed:
       "drawDB와 ChartDB의 속도 등급은 테이블이 2,000개인 가상의 데이터베이스 하나로 이 두 앱만 비교한 결과입니다. 두 앱 모두 임대한 Mac에 둔 사본을 브라우저에서 실행했습니다. dbdiagram.io는 이 테스트에 포함되지 않았습니다.",
   },
@@ -4386,24 +4394,6 @@ const koKR = {
     reference: "기준 앱",
     referenceNote:
       "기준 앱(—): 이 앱이 파일 형식을 정합니다. 호환성 점수 100점은 종합에 반영되지만, 테스트 결과가 아니므로 테스트한 비율에는 포함되지 않습니다.",
-    recheckLightroom:
-      "해당 테스트를 다시 확인하고 있어 현재 Lightroom Classic, RawTherapee 및 darktable에서는 성능이 종합에 반영되지 않습니다. Lightroom의 점수가 올라가고 darktable의 점수가 내려간 이유는 그것뿐입니다.",
-    recheckLightroomOnly:
-      "해당 테스트를 다시 확인하고 있어 현재 Lightroom Classic, RawTherapee 및 darktable에서는 성능이 종합에 반영되지 않습니다. Lightroom의 점수가 올라간 이유는 그것뿐입니다.",
-    recheckAutoCAD:
-      "해당 테스트를 다시 확인하고 있어 현재 AutoCAD 및 CADCraft에서는 성능이 종합에 반영되지 않습니다. AutoCAD의 등급이 올라가고 CADCraft의 등급이 내려간 이유는 그것뿐입니다.",
-    recheckDatabases:
-      "해당 테스트를 다시 확인하고 있어 현재 TablePlus, DataGrip, DBeaver 및 DbGate에서는 성능이 종합에 반영되지 않습니다. 종합 점수가 바뀐 이유는 그것뿐입니다.",
-    recheckSlides:
-      "해당 테스트를 다시 확인하고 있어 현재 DeckCraft 및 Open Slide에서는 성능이 종합에 반영되지 않습니다. 종합 점수가 바뀐 이유는 그것뿐입니다.",
-    recheckDesign:
-      "해당 테스트를 다시 확인하고 있어 현재 FigCraft 및 OpenPencil에서는 성능이 종합에 반영되지 않습니다. 종합 점수가 바뀐 이유는 그것뿐입니다.",
-    recheckImages:
-      "해당 테스트를 다시 확인하고 있어 현재 Squoosh 및 MAZANOKE에서는 성능이 종합에 반영되지 않습니다. 종합 점수가 바뀐 이유는 그것뿐입니다.",
-    recheckVideo:
-      "해당 테스트를 다시 확인하고 있어 현재 Shotcut 및 Kdenlive에서는 성능이 종합에 반영되지 않습니다. 종합 점수가 바뀐 이유는 그것뿐입니다.",
-    recheckSpreadsheets:
-      "해당 테스트를 다시 확인하고 있어 현재 GridCraft 및 LibreOffice Calc에서는 성능이 종합에 반영되지 않습니다. 종합 점수가 바뀐 이유는 그것뿐입니다.",
     borderline: "경계선상",
     borderlineNote:
       "{{column}}({{app}}): 이 등급은 경계선상에 있습니다. 한 회차를 제외하면 점수는 {{low}}~{{high}}입니다.",

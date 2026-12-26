@@ -1584,7 +1584,13 @@ it.each([
     // oracle-change: VS Code (OSS) was timed in the same test now, so one note covers both.
     "VS Code (OSS) and Zed got their speed letters in our test with VS Code. Cursor wasn’t in that test.",
   ],
-  // oracle-change: GridCraft’s speed grade on the Google Sheets page is removed with the Excel test, so only the Cursor case is left here.
+  [
+    "google-sheets",
+    "gridcraft",
+    "excel",
+    "D",
+    "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
+  ],
 ] as const)(
   "links the %s speed grade to its original test",
   (slug, id, source, letter, note) => {
@@ -1693,7 +1699,8 @@ it("says Unverified, without a grade or a link, when we have no Customization an
   }
 });
 
-it("says in the open why AutoCAD’s and CADCraft’s Overall leaves speed out", async () => {
+// oracle-change: The AutoCAD and CADCraft speed grades are back, so this checks that their Overall counts Performance and no note says it was left out.
+it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note about leaving it out", () => {
   const guide = alternatives.find(({ slug }) => slug === "autocad");
   assert(guide);
   const { originalScores, rows } = guideScores(guide);
@@ -1705,24 +1712,17 @@ it("says in the open why AutoCAD’s and CADCraft’s Overall leaves speed out",
     const cells = product.cells.map((cell) => ({ ...cell, href: "scoring" }));
     return { ...product, name, listed: name, icon: null, cells };
   });
-  const coverage = gradeCoverage(products);
-  const [note] = coverage.overallNotes;
-  assert.isDefined(note);
-  expect(coverage.overallNotes).toHaveLength(1);
-  expect(gradeNotesMarkdown(coverage).startsWith(note.english)).toBe(true);
-  const view = render(<GradeTable products={products} />);
-  expect(view.getByText(note.english).closest("details")).toBeNull();
-  cleanup();
-  const french = render(<GradeTable products={products} />, "fr-FR");
+  expect(products.length).toBeGreaterThan(1);
+  for (const product of products) {
+    const speed = product.cells[gradeColumns.indexOf("Performance")];
+    assert.isDefined(speed);
+    expect(speed.value).not.toBeNull();
+  }
+  expect(gradeCoverage(products).note).toBeUndefined();
+  expect(rows.length).toBeGreaterThan(0);
   expect(
-    await french.findByText(/^Pour le moment, Performance ne compte pas/),
-  ).toBeDefined();
-  cleanup();
-  const graded = products.map((product) => ({
-    ...product,
-    cells: product.cells.map((cell) => ({ ...cell, value: 80 })),
-  }));
-  expect(
-    render(<GradeTable products={graded} />).queryByText(note.english),
+    render(<GradeTable products={products} />, "fr-FR").queryByText(
+      /^Pour le moment, Performance ne compte pas/,
+    ),
   ).toBeNull();
 });
