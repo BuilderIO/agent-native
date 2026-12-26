@@ -303,16 +303,20 @@
     }
   },
   "google-sheets": {
-    "label": "Excel files",
+    "label": "Excel workbooks, opening only",
+    "openingOnly": true,
+    "totals": { "GridCraft": 10 },
     "total": 1,
     "passed": {
+      "GridCraft": 8,
       "Univer Sheets": 0
     },
     "instead": {
       "Univer Sheets": "The free edition can’t open or save Excel files, including ones you download from Google Sheets. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
     },
-    "counts": {
-      "GridCraft": "8 of 10 files opened correctly in GridCraft, opening only. We tested 10 workbooks published by other people, chosen before the test, and compared sheet names and cell contents. Formulas that work from today’s date or random numbers were left out, because they change on every open."
+    "note": "Graded on opening only. We checked sheet names, cell contents and formula results in 10 published Excel workbooks with GridCraft 0.20.0’s command-line tool on Linux. We left out formulas whose results change with the date or at random.",
+    "notes": {
+      "GridCraft": "The Personal Scorecard had 468 cells with different values. Seven formulas in the Interactive Dashboard returned #REF! errors."
     }
   },
   "illustrator": {

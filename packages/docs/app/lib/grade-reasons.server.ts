@@ -987,13 +987,6 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    GridCraft: {
-      Compatibility: {
-        sentence:
-          "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
-        status: "Not tested",
-      },
-    },
     "Univer Sheets": {
       Performance: {
         sentence:
@@ -1579,6 +1572,11 @@ export const gradeReasons: Partial<
       },
     },
     "Google Slides": {
+      Compatibility: {
+        sentence:
+          "We couldn’t open the PowerPoint files in Google Slides because we didn’t have a Google test account signed in.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "Google’s announcements don’t show when Slides updates reached everyone in each of the 12 months.",
