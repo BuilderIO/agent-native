@@ -43,7 +43,13 @@ import {
   modVideo,
   type Mod,
 } from "./store-mods-data";
+import { labels } from "./store-photo-report-data";
 import { reviewLinkLabel } from "./store-review-data";
+import {
+  reviewFeatureCount,
+  reviewSampleMarkdown,
+  reviewSamples,
+} from "./store-review-samples";
 import type { useStorePath } from "./store-site-flag";
 
 export const modsIntroId = "what-are-mods";
@@ -344,6 +350,7 @@ export function buildStorePages(storeFlag: string | undefined) {
       "en-US",
     );
     const { path, title, description } = storeAppPage(app);
+    const sample = review && reviewSamples[app.id];
     return {
       path,
       title,
@@ -371,6 +378,12 @@ export function buildStorePages(storeFlag: string | undefined) {
                 ")",
               "",
             ]
+          : []),
+        ...(sample
+          ? reviewSampleMarkdown(sample, labels, {
+              path: review.path,
+              count: reviewFeatureCount(sample, review.original),
+            })
           : []),
         ...(related.length
           ? [
