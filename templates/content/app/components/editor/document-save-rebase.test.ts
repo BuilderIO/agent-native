@@ -84,7 +84,6 @@ describe("document save ownership after a rejected CAS", () => {
       }),
     ).resolves.toEqual({
       status: "displaced-preserved",
-      base,
       document: kept,
       localDraft: draft,
       checkpointId: "typing-version",
@@ -121,7 +120,6 @@ describe("document save ownership after a rejected CAS", () => {
       }),
     ).resolves.toEqual({
       status: "displaced-preserved",
-      base,
       document: kept,
       localDraft: draft,
       checkpointId: "typing-version",
