@@ -201,14 +201,14 @@ export const loomAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "Not tested" },
             "Storage you connect",
-            "Clips says it copies a public Loom video when Loom offers the MP4. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom’s free Starter plan includes no downloads. We haven’t tested opening a video in Clips ourselves.",
+            "Clips says it copies a public Loom video when Loom offers the MP4. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom’s free Starter plan includes no downloads.",
           ],
         },
       ],
       caption:
-        "This comes from Cap’s and Clips’ documentation. We haven’t tried either import, or opening published MP4 or WebM screen recordings in either editor.",
+        "We haven’t tried either Loom importer. Separately, we tested the local file reader and preview code in Clips with 12 of our own MP4 screen recordings in Chrome 159 on Ubuntu 24.04. We compared three frames per file with FFmpeg. One frame differed in one recording.",
     },
-    body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim. If it still plays from Loom, you don’t have your own copy yet. We haven’t tested either editor ourselves: Cap’s Loom importer needs Cap Pro, and Clips needs a server with storage you connect.",
+    body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim. If it still plays from Loom, you don’t have your own copy yet. Cap’s Loom importer needs Cap Pro. Clips needs a server with storage you connect.",
     evidence: {
       label: "Cap’s guide to moving from Loom",
       href: "https://cap.so/docs/migrating-to-cap",

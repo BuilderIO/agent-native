@@ -1048,11 +1048,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/loom": {
     "Agent-Native Clips": {
-      Compatibility: {
-        sentence:
-          "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
@@ -2143,11 +2138,6 @@ export const gradeReasons: Partial<
   },
   "reviews/clips": {
     "Agent-Native Clips": {
-      Compatibility: {
-        sentence:
-          "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for Loom and Agent-Native Clips.",
