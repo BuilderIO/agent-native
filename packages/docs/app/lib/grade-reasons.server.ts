@@ -860,11 +860,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/google-docs": {
     "GenOffice Docs": {
-      Compatibility: {
-        sentence:
-          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
@@ -888,27 +883,15 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    "LibreOffice Writer": {
-      Compatibility: {
-        sentence:
-          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
-        status: "Not graded",
-      },
-    },
+    "LibreOffice Writer": {},
     "ONLYOFFICE Document Editor": {
       Compatibility: {
         sentence:
-          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
+          "We didn’t verify the original layout in ONLYOFFICE’s window on the same 12 documents.",
         status: "Not graded",
       },
     },
-    WordCraft: {
-      Compatibility: {
-        sentence:
-          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
-        status: "Not graded",
-      },
-    },
+    WordCraft: {},
   },
   "alternatives/google-photos": {
     "Google Photos": {

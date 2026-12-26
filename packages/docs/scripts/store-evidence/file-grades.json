@@ -369,14 +369,36 @@
     }
   },
   "word": {
-    "label": "Documents that came back right in Word after one small edit",
+    "label": "Documents that looked right in the editor and came back right in Word",
     "total": 12,
-    "passed": {},
+    "passed": {
+      "WordCraft": 4,
+      "GenOffice Docs": 6
+    },
     "counts": {
-      "WordCraft": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in WordCraft’s web edition. In one that didn’t, a table lost its black shading, so white headings came back black on white. In WordCraft itself, 5 of the 12 originals looked the way they do in Word. The count covers the return to Word only. A grade also needs a visual check in the editor.",
-      "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We haven’t checked how the originals look in Writer itself.",
-      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself.",
-      "GenOffice Docs": "11 of 12 GOV.UK documents came back right in Word after a script made one small edit with GenOffice’s command-line tool. In the twelfth, our edit inside a text box was never made. In GenOffice itself, 7 of the 12 originals looked the way they do in Word."
+      "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We checked the originals on Linux with substitute fonts and tested the return on a Mac, so we haven’t combined those results.",
+      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself."
+    },
+    "note": "Graded on 12 Word documents published on GOV.UK. We checked the layout in each editor and reopened the edited copies in Word 16.118 on a Mac.",
+    "notes": {
+      "WordCraft": "Five documents looked right in WordCraft 0.21.0’s web edition on a Mac. Four of those also came back right in Word. Nine copies looked right back in Word overall.",
+      "GenOffice Docs": "Seven documents looked right in GenOffice Docs 0.15.259 on a Mac. Six also came back right in Word. Its command-line tool missed the edit in a text box in the seventh."
+    }
+  },
+  "google-docs": {
+    "label": "DOCX files that kept their layout when opened",
+    "openingOnly": true,
+    "total": 12,
+    "passed": {
+      "GenOffice Docs": 7,
+      "LibreOffice Writer": 5,
+      "WordCraft": 5
+    },
+    "note": "Graded on opening only. We used 12 DOCX files published on GOV.UK, the same format Google Docs can download. These were original Word documents, not exports from Google Docs. We compared them with Word’s layout.",
+    "notes": {
+      "GenOffice Docs": "GenOffice Docs 0.15.259 on a Mac repeated some link text in one document and showed question marks in place of checkboxes in another.",
+      "LibreOffice Writer": "We compared PDFs made by LibreOffice Writer 26.8.4.1 on Linux without opening a window. The computer used substitute fonts, which can change line and page breaks. We checked layout, not the exact shape of the letters.",
+      "WordCraft": "We used WordCraft 0.21.0’s web edition on a Mac and loaded the Mac’s fonts from the toolbar."
     }
   },
   "indesign": {
