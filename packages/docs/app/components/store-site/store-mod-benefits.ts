@@ -140,6 +140,65 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Right-click a shape or blank area, choose Add comment and mention the agent with @.",
   },
+  "photocraft-darkroom": {
+    intro:
+      "Give a wide photo more room by floating the editing panels over a dark canvas.",
+    points: [
+      "Move Layers and Color Adjustments away from the part you’re retouching.",
+      "The layout opens automatically the first time. You can switch back to docked panels afterward.",
+    ],
+    howTo:
+      "Choose Window → Workspace → Essentials to return to the docked layout.",
+  },
+  "photocraft-separate-texture": {
+    intro: "Retouch broad areas of color without smoothing away fine detail.",
+    points: [
+      "Brighten a shadow on the Tone layer while the Texture layer keeps the dimples in an orange peel.",
+      "The command works on the whole visible pixel layer in an 8-bit RGB photo. It leaves the original underneath.",
+    ],
+    howTo:
+      "Choose Image → Separate texture… and raise Radius until fine detail disappears from Tone. If large outlines appear in Texture, lower it before choosing Apply.",
+  },
+  "photocraft-check-fringes": {
+    intro:
+      "Spot pale or dark outlines around a cutout before you accept the mask.",
+    points: [
+      "A dark background makes light fringes easier to see. A light one reveals dark edges.",
+      "The colored outlines flag places to inspect in the preview. They don’t change the mask.",
+    ],
+    howTo:
+      "In Select and Mask, choose View Mode → Check fringes. Click a flagged area to inspect it.",
+  },
+  "photocraft-keep-the-warp": {
+    intro:
+      "Swap the artwork on a curved label without bending the new design by hand.",
+    points: [
+      "The replacement follows the smart object’s existing curve, even if the picture dimensions differ.",
+      "Undo the swap to compare the new design with the original.",
+    ],
+    howTo:
+      "Select the warped smart object in the PSD and choose Replace Contents.",
+  },
+  "photocraft-smooth-brush": {
+    intro:
+      "Round off the corners that can appear when you draw a quick curve with a small brush.",
+    points: [
+      "Compare a fast loop with a slow one to see where the stroke changes.",
+      "The Pencil keeps its own stroke behavior.",
+    ],
+    howTo:
+      "If you already have the mod, try a small hard brush with smoothing set to 10%.",
+  },
+  "photocraft-agent-mentions": {
+    intro:
+      "Ask an assistant about the layer you’re working on without copying its dimensions into a chat.",
+    points: [
+      "A tagged comment sends your words and the layer’s name, size, opacity and visibility to the assistant.",
+      "The request describes the layer without including its image pixels.",
+    ],
+    howTo:
+      "Type @ in a layer comment to see the connected assistants. Check what you’ve written before posting.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
