@@ -1,3 +1,4 @@
+import { abletonLivePerformance } from "../ableton-live-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -37,6 +38,7 @@ export const opendaw: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Vocal comping is a clear gap.** Ableton Live lets you build one vocal from the best parts of multiple takes, while the openDAW website puts each take on a separate track and the Agent-Native version blocks microphone input altogether.",
+  performance: abletonLivePerformance.summary,
   compatibility: {
     heading: "Can I open my Ableton Live songs in openDAW?",
     table: {
