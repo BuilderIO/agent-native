@@ -199,6 +199,56 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Type @ in a layer comment to see the connected assistants. Check what you’ve written before posting.",
   },
+  "pdfcraft-compare-ocr": {
+    intro:
+      "Fix searchable text that doesn’t match a scanned page without changing the picture of the page.",
+    points: [
+      "Compare the PDF’s text with a fresh local OCR reading. A packing slip might show B104 where the text says BI04.",
+      "Zoom in on a mismatch and choose which corrections to apply. You can undo the batch in one step.",
+    ],
+    howTo:
+      "Open OCR Verify, review the differences and select only the replacements you want.",
+  },
+  "pdfcraft-find-blanks": {
+    intro:
+      "Find blank backs in a double-sided scan without deleting anything automatically.",
+    points: [
+      "PDFCraft checks the pages locally and selects likely blanks for review.",
+      "Check the thumbnails for faint initials or pencil marks before deleting pages.",
+    ],
+    howTo:
+      "Choose Edit → Pages → Find blank pages. Command-click a thumbnail on Mac or Ctrl-click it on Windows to keep that page.",
+  },
+  "pdfcraft-agent-mentions": {
+    intro:
+      "Ask a question beside the clause it concerns and keep the answer in the comment thread.",
+    points: [
+      "Highlight a renewal clause and ask when the notice period starts.",
+      "Posting a tagged comment sends its text, a short page excerpt and, for a reply, the parent comment to the assistant.",
+    ],
+    howTo:
+      "Type @ in the Comments panel and choose a connected assistant. Check the text before posting.",
+  },
+  "pdfcraft-interleave-scans": {
+    intro:
+      "Turn separate scans of the fronts and backs into one PDF in reading order.",
+    points: [
+      "If the backs came out last page first, the default setting reverses them for you.",
+      "Check the alternating thumbnails before combining. Extra pages from the longer stack go at the end.",
+    ],
+    howTo:
+      "Add both scans in Combine files and choose Order → Interleave scans.",
+  },
+  "pdfcraft-split-spreads": {
+    intro:
+      "Turn a scan of an open book into a PDF you can read one page at a time.",
+    points: [
+      "Drag the divider onto the binding and check the same cut on several spreads.",
+      "Pick left-to-right or right-to-left reading order. The original PDF stays intact.",
+    ],
+    howTo:
+      "In Organize pages, open More beside Crop pages and choose Split spreads.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
