@@ -38,6 +38,7 @@ export function imageCache(
   kind: "pictures" | "cards",
   generator: URL,
   extraInputs?: () => string,
+  // guard:allow-env-credential — GitHub sets this flag on its runners; it isn’t a credential.
   root = process.env.GITHUB_ACTIONS
     ? fileURLToPath(new URL("../.generated/image-cache/", import.meta.url))
     : undefined,
