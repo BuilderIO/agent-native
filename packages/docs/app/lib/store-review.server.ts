@@ -119,7 +119,7 @@ export function reviewReport(review: AppGuide) {
               (trial.graded || trial.runs.length <= 2 || review.launch),
           )
           .map((trial) =>
-            trial.runs.length > 2 && !trial.apart
+            trial.runs.length > 2 && !trial.apart && !trial.fullGroup
               ? {
                   ...trial,
                   ...(review.launch && { scope: review.launch }),

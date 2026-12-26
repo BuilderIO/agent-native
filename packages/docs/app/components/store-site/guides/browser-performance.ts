@@ -2,6 +2,11 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const browserTrial: Trial = {
+  timesOnly: ["Chromium"],
+  gradeNotes: {
+    Firefox:
+      "Firefox’s grade comes from a separate Linux test with Brave, Zen and Chromium. Brave and Zen keep their Mac grades.",
+  },
   summary:
     "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades.",
   method:
@@ -86,4 +91,99 @@ export const browserPerformance = {
     "Search and sort 2.4 million stock records into a table": "Search and sort",
     "Draw 3,072 pictures as one sheet of thumbnails": "Draw thumbnails",
   },
+};
+
+export const firefoxLinuxTrial: Trial = {
+  fullGroup: true,
+  graded: true,
+  timesOnly: ["Brave", "Zen", "Chromium"],
+  summary:
+    "Firefox earned an A in our separate Linux test. Its median times were within 51 milliseconds of Zen’s on all three jobs. We show the Linux times for Brave, Zen and Chromium for context. Chrome, Brave and Zen keep their Mac grades.",
+  method:
+    "December 26, 2026 · We ran Firefox 162.0.2, Brave 1.101.68, Zen 1.28b and Debian’s Chromium 156.0.8078.159 on one Linux machine (Ubuntu 24.04.5, 16 virtual CPUs, 64 GB of memory). Each browser went first once in four rounds per job. We timed the same three jobs on a local page in fresh profiles. The browsers drew in software without a graphics card. That can affect each browser differently, so the Linux times can’t be compared with the Mac times. Firefox drew the thumbnails in 663 to 814 milliseconds. Its grade stayed the same when we left out any one round.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/firefox-linux/README.md",
+  runs: [
+    {
+      app: "Firefox",
+      tasks: [
+        {
+          task: "Open a manual with 36,000 entries and jump to the end",
+          ms: [1421, 1393, 1379, 1416],
+          rounds: [1, 2, 3, 4],
+        },
+        {
+          task: "Search and sort 2.4 million stock records into a table",
+          ms: [1992, 1958, 1890, 1907],
+          rounds: [1, 2, 3, 4],
+        },
+        {
+          task: "Draw 3,072 pictures as one sheet of thumbnails",
+          ms: [814, 748, 663, 679],
+          rounds: [1, 2, 3, 4],
+        },
+      ],
+    },
+    {
+      app: "Brave",
+      tasks: [
+        {
+          task: "Open a manual with 36,000 entries and jump to the end",
+          ms: [2731.8, 2627, 2732.3, 2644.4],
+          rounds: [1, 2, 3, 4],
+        },
+        {
+          task: "Search and sort 2.4 million stock records into a table",
+          ms: [3175.6, 3045.9, 3136, 3031.6],
+          rounds: [1, 2, 3, 4],
+        },
+        {
+          task: "Draw 3,072 pictures as one sheet of thumbnails",
+          ms: [4373.4, 4438.7, 4385.8, 4425.5],
+          rounds: [1, 2, 3, 4],
+        },
+      ],
+    },
+    {
+      app: "Zen",
+      tasks: [
+        {
+          task: "Open a manual with 36,000 entries and jump to the end",
+          ms: [1372, 1320, 1336, 1381],
+          rounds: [1, 2, 3, 4],
+        },
+        {
+          task: "Search and sort 2.4 million stock records into a table",
+          ms: [1981, 1898, 2051, 1969],
+          rounds: [1, 2, 3, 4],
+        },
+        {
+          task: "Draw 3,072 pictures as one sheet of thumbnails",
+          ms: [662, 729, 677, 644],
+          rounds: [1, 2, 3, 4],
+        },
+      ],
+    },
+    {
+      app: "Chromium",
+      tasks: [
+        {
+          task: "Open a manual with 36,000 entries and jump to the end",
+          ms: [3734.1, 3451.7, 3771.6, 3459.3],
+          rounds: [1, 2, 3, 4],
+        },
+        {
+          task: "Search and sort 2.4 million stock records into a table",
+          ms: [4256.3, 3775.8, 4481.7, 3778.4],
+          rounds: [1, 2, 3, 4],
+        },
+        {
+          task: "Draw 3,072 pictures as one sheet of thumbnails",
+          ms: [4391.8, 4438.6, 4425.8, 4363.8],
+          rounds: [1, 2, 3, 4],
+        },
+      ],
+    },
+  ],
+  images: [],
 };
