@@ -565,6 +565,8 @@ interface LaunchOwnerReceipt {
   gitDir: string;
   dirDev: string;
   dirIno: string;
+  adminDirDev: string;
+  adminDirIno: string;
   adminCommondir: string;
   adminOrigHead: string | null;
   adminLogsHeadSha256: string | null;
@@ -578,6 +580,8 @@ interface AdminOwnerMarker {
   path: string;
   dirDev: string;
   dirIno: string;
+  adminDirDev: string;
+  adminDirIno: string;
   adminCommondir: string;
   adminOrigHead: string | null;
   adminLogsHeadSha256: string | null;
@@ -602,17 +606,25 @@ interface WorktreeEntry {
   prunable: boolean;
 }
 
-interface VerifiedDeletionFile {
+export interface VerifiedDeletionFile {
   parentParentDir: string;
   parentName: string;
   parentDir: string;
   parentIdentity: DirectoryIdentity;
   name: string;
-  fileIdentity: { dev: bigint; ino: bigint };
+  fileIdentity: {
+    dev: bigint;
+    ino: bigint;
+    size: bigint;
+    mtimeNs: bigint;
+    ctimeNs: bigint;
+    mode: bigint;
+    requireSingleLink: boolean;
+  };
   isSymlink: boolean;
 }
 
-interface VerifiedDeletionDir {
+export interface VerifiedDeletionDir {
   parentParentDir: string;
   parentName: string;
   parentDir: string;
@@ -622,7 +634,7 @@ interface VerifiedDeletionDir {
   dirIdentity: DirectoryIdentity;
 }
 
-interface VerifiedDeletionPlan {
+export interface VerifiedDeletionPlan {
   files: VerifiedDeletionFile[];
   dirs: VerifiedDeletionDir[];
 }
@@ -653,7 +665,7 @@ const pathAfter = /[/\\\s="'`:,]/;
 const cargoProfileNameRe = /^[a-zA-Z0-9_-]+$/;
 const cargoHashedPkgRe = /^[a-zA-Z0-9_-]+-[0-9a-f]{16}$/;
 const cargoFingerprintFileRe =
-  /^(?:invoked\.timestamp|(?:dep-)?(?:lib|bin|build-script|run-build-script|test|example|bench)-[a-zA-Z0-9_.-]+|output-[a-zA-Z0-9_.-]+|root-[a-zA-Z0-9_.-]+)$/;
+  /^(?:invoked\.timestamp|(?:dep-)?(?:lib|bin|build-script-build|run-build-script|test|example|bench)-[a-zA-Z0-9_-]+(?:\.json)?|(?:output|root)-[a-zA-Z0-9_-]+)$/;
 const cargoDepArtifactExtRe =
   /^(?:\.(?:rlib|rmeta|d|o|a|dylib|so|dll|lib|pdb|exp|exe|rcgu\.o)|\.[a-z0-9]+\.rcgu\.o)?$/;
 const cargoBuildScriptMetaFiles = new Set([
@@ -988,11 +1000,46 @@ export function prepareLaunchWorktree(appRoot: string, commit: string) {
     const dirIdentity = inspectNoFollowDirectoryHandle(launchRoot, commit, cwd);
     let generation: string | undefined;
     let gitDir: string | undefined;
+    let adminMeta:
+      | {
+          adminDirDev: string;
+          adminDirIno: string;
+          adminCommondir: string;
+          adminOrigHead: string | null;
+          adminLogsHeadSha256: string | null;
+        }
+      | undefined;
     let recorded = false;
     if (created) {
       check(dirIdentity, "Launch directory identity could not be verified", 3);
       gitDir = resolveWorktreeGitDir(cwd, common);
       check(gitDir, "Launch worktree metadata could not be verified", 3);
+      const worktreesDir = ownedSubdir(common, "worktrees");
+      check(
+        worktreesDir && gitDir.startsWith(worktreesDir + sep),
+        "Launch worktree administrative directory could not be verified",
+        3,
+      );
+      const adminName = gitDir.slice(worktreesDir.length + sep.length);
+      const adminDirIdentity =
+        adminName && !adminName.includes(sep)
+          ? inspectNoFollowDirectoryHandle(worktreesDir, adminName, gitDir)
+          : undefined;
+      check(
+        adminDirIdentity,
+        "Launch worktree administrative identity could not be verified",
+        3,
+      );
+      const ownersIdentity = inspectNoFollowDirectoryHandle(
+        agentNativeDir,
+        "launch-owners",
+        ownersRoot,
+      );
+      check(
+        ownersIdentity,
+        "Launch owners directory identity could not be verified",
+        3,
+      );
       const commondirFile = ownedRegularFile(gitDir, "commondir");
       check(
         commondirFile,
@@ -1019,6 +1066,13 @@ export function prepareLaunchWorktree(appRoot: string, commit: string) {
         3,
       );
       generation = randomUUID();
+      adminMeta = {
+        adminDirDev: adminDirIdentity.dev,
+        adminDirIno: adminDirIdentity.ino,
+        adminCommondir,
+        adminOrigHead,
+        adminLogsHeadSha256,
+      };
       const adminMarker: AdminOwnerMarker = {
         schemaVersion: 1,
         kind: "launch-worktree",
@@ -1027,9 +1081,7 @@ export function prepareLaunchWorktree(appRoot: string, commit: string) {
         path: cwd,
         dirDev: dirIdentity.dev,
         dirIno: dirIdentity.ino,
-        adminCommondir,
-        adminOrigHead,
-        adminLogsHeadSha256,
+        ...adminMeta,
       };
       const receipt: LaunchOwnerReceipt = {
         schemaVersion: 1,
@@ -1040,12 +1092,58 @@ export function prepareLaunchWorktree(appRoot: string, commit: string) {
         gitDir,
         dirDev: dirIdentity.dev,
         dirIno: dirIdentity.ino,
-        adminCommondir,
-        adminOrigHead,
-        adminLogsHeadSha256,
+        ...adminMeta,
       };
-      save(join(gitDir, adminOwnerFileName), adminMarker);
-      save(join(ownersRoot, commit + ".json"), receipt);
+      const adminPublished = publishExclusiveFile(
+        worktreesDir,
+        adminName,
+        gitDir,
+        adminDirIdentity,
+        "." + adminOwnerFileName + "." + randomUUID() + ".tmp",
+        adminOwnerFileName,
+        JSON.stringify(adminMarker, null, 2) + "\n",
+      );
+      if (adminPublished) {
+        const receiptName = commit + ".json";
+        const receiptJson = JSON.stringify(receipt, null, 2) + "\n";
+        const receiptPath = join(ownersRoot, receiptName);
+        if (probeExactEnoent(receiptPath) === "enoent") {
+          publishExclusiveFile(
+            agentNativeDir,
+            "launch-owners",
+            ownersRoot,
+            ownersIdentity,
+            "." + commit + "." + randomUUID() + ".receipt.tmp",
+            receiptName,
+            receiptJson,
+          );
+        } else {
+          // Only replace a preexisting file at launch-owners/<commit>.json if it is a verified,
+          // single-link stale launcher receipt for this exact (commit, path); preserve any unrelated file.
+          const prev = readReceiptWithIdentity(ownersRoot, receiptName);
+          if (
+            prev &&
+            prev.receipt.schemaVersion === 1 &&
+            prev.receipt.kind === "launch-worktree" &&
+            typeof prev.receipt.generation === "string" &&
+            uuidRe.test(prev.receipt.generation) &&
+            prev.receipt.generation !== generation &&
+            prev.receipt.commit === commit &&
+            prev.receipt.path === cwd
+          ) {
+            replaceVerifiedSingleLinkFile(
+              agentNativeDir,
+              "launch-owners",
+              ownersRoot,
+              ownersIdentity,
+              receiptName,
+              { dev: prev.dev, ino: prev.ino },
+              "." + commit + "." + randomUUID() + ".receipt.tmp",
+              receiptJson,
+            );
+          }
+        }
+      }
     }
     const markerName =
       commit + "-" + process.pid + "-" + randomUUID() + ".json";
@@ -1087,7 +1185,14 @@ export function prepareLaunchWorktree(appRoot: string, commit: string) {
       created,
       recordArtifacts(provenance: BuildArtifactProvenance = { kind: "none" }) {
         // Record provenance strictly once on the initial creation build; never adopt files on repeat launches.
-        if (!created || recorded || !generation || !gitDir || !dirIdentity)
+        if (
+          !created ||
+          recorded ||
+          !generation ||
+          !gitDir ||
+          !dirIdentity ||
+          !adminMeta
+        )
           return;
         recorded = true;
         recordLauncherArtifacts(
@@ -1099,6 +1204,7 @@ export function prepareLaunchWorktree(appRoot: string, commit: string) {
           gitDir,
           generation,
           dirIdentity,
+          adminMeta,
           provenance,
         );
       },
@@ -1640,6 +1746,8 @@ function verifyAdminOwnerMarker(
   expectedInitialPath: string,
   expectedDirIdentity: DirectoryIdentity,
   expectedAdminMeta?: {
+    adminDirDev: string;
+    adminDirIno: string;
     adminCommondir: string;
     adminOrigHead: string | null;
     adminLogsHeadSha256: string | null;
@@ -1665,15 +1773,27 @@ function verifyAdminOwnerMarker(
     admin.dirDev === expectedDirIdentity.dev &&
     admin.dirIno === expectedDirIdentity.ino &&
     (!expectedAdminMeta ||
-      (admin.adminCommondir === expectedAdminMeta.adminCommondir &&
+      (admin.adminDirDev === expectedAdminMeta.adminDirDev &&
+        admin.adminDirIno === expectedAdminMeta.adminDirIno &&
+        admin.adminCommondir === expectedAdminMeta.adminCommondir &&
         admin.adminOrigHead === expectedAdminMeta.adminOrigHead &&
         admin.adminLogsHeadSha256 === expectedAdminMeta.adminLogsHeadSha256))
   );
 }
 
-function fingerprintRegularFile(
-  fullPath: string,
-): [string, string, string, string, string] | undefined {
+function fingerprintRegularFileWithStat(fullPath: string):
+  | {
+      tuple: [string, string, string, string, string];
+      stat: {
+        dev: bigint;
+        ino: bigint;
+        size: bigint;
+        mtimeNs: bigint;
+        ctimeNs: bigint;
+        mode: bigint;
+      };
+    }
+  | undefined {
   let fd: number | undefined;
   try {
     fd = openSync(fullPath, constants.O_RDONLY | constants.O_NOFOLLOW);
@@ -1699,16 +1819,28 @@ function fingerprintRegularFile(
     if (
       totalBytes !== fdStat.size ||
       endStat.size !== fdStat.size ||
-      endStat.mtimeNs !== fdStat.mtimeNs
+      endStat.mtimeNs !== fdStat.mtimeNs ||
+      endStat.ctimeNs !== fdStat.ctimeNs ||
+      endStat.mode !== fdStat.mode
     )
       return undefined;
-    return [
-      String(fdStat.dev),
-      String(fdStat.ino),
-      String(fdStat.size),
-      String(fdStat.mtimeNs),
-      digest.digest("hex"),
-    ];
+    return {
+      tuple: [
+        String(fdStat.dev),
+        String(fdStat.ino),
+        String(fdStat.size),
+        String(fdStat.mtimeNs),
+        digest.digest("hex"),
+      ],
+      stat: {
+        dev: fdStat.dev,
+        ino: fdStat.ino,
+        size: fdStat.size,
+        mtimeNs: fdStat.mtimeNs,
+        ctimeNs: fdStat.ctimeNs,
+        mode: fdStat.mode,
+      },
+    };
   } catch {
     // coercion-ok: fail closed if artifact file cannot be opened or fingerprinted safely
     return undefined;
@@ -1721,6 +1853,12 @@ function fingerprintRegularFile(
       }
     }
   }
+}
+
+function fingerprintRegularFile(
+  fullPath: string,
+): [string, string, string, string, string] | undefined {
+  return fingerprintRegularFileWithStat(fullPath)?.tuple;
 }
 
 const strictUtf8Decoder = new TextDecoder("utf-8", {
@@ -1869,6 +2007,98 @@ export function publishExclusiveFile(
   }
 }
 
+function replaceVerifiedSingleLinkFile(
+  parentParentDir: string,
+  parentName: string,
+  parentDir: string,
+  parentIdentity: DirectoryIdentity,
+  targetName: string,
+  expectedTargetIdentity: { dev: bigint; ino: bigint },
+  tmpName: string,
+  content: string,
+) {
+  if (
+    !inspectNoFollowDirectoryHandle(
+      parentParentDir,
+      parentName,
+      parentDir,
+      parentIdentity,
+    )
+  )
+    return false;
+  const targetPath = ownedRegularFile(parentDir, targetName);
+  if (!targetPath) return false;
+  const tmpPath = join(parentDir, tmpName);
+  if (probeExactEnoent(tmpPath) !== "enoent") return false;
+  let tmpFd: number | undefined;
+  let tmpIdentity: { dev: bigint; ino: bigint } | undefined;
+  let replaced = false;
+  try {
+    tmpFd = openSync(
+      tmpPath,
+      constants.O_CREAT |
+        constants.O_EXCL |
+        constants.O_WRONLY |
+        constants.O_NOFOLLOW,
+      0o600,
+    );
+    const tmpStat = fstatSync(tmpFd, { bigint: true });
+    if (!tmpStat.isFile() || tmpStat.nlink !== 1n) return false;
+    tmpIdentity = { dev: tmpStat.dev, ino: tmpStat.ino };
+    writeFileSync(tmpFd, content);
+    closeSync(tmpFd);
+    tmpFd = undefined;
+    if (
+      !inspectNoFollowDirectoryHandle(
+        parentParentDir,
+        parentName,
+        parentDir,
+        parentIdentity,
+      )
+    )
+      return false;
+    const liveTarget = lstatSync(targetPath, { bigint: true });
+    const liveTmp = lstatSync(tmpPath, { bigint: true });
+    if (
+      liveTarget.isSymbolicLink() ||
+      !liveTarget.isFile() ||
+      liveTarget.nlink !== 1n ||
+      liveTarget.dev !== expectedTargetIdentity.dev ||
+      liveTarget.ino !== expectedTargetIdentity.ino ||
+      liveTmp.isSymbolicLink() ||
+      !liveTmp.isFile() ||
+      liveTmp.nlink !== 1n ||
+      liveTmp.dev !== tmpIdentity.dev ||
+      liveTmp.ino !== tmpIdentity.ino
+    )
+      return false;
+    renameSync(tmpPath, targetPath);
+    replaced = true;
+    return true;
+  } catch {
+    // coercion-ok: preserve target file if atomic single-link replacement fails
+    return false;
+  } finally {
+    if (tmpFd !== undefined) {
+      try {
+        closeSync(tmpFd);
+      } catch {
+        // coercion-ok: ignore close failure on replacement temp descriptor
+      }
+    }
+    if (!replaced && tmpIdentity) {
+      unlinkVerifiedOwnedFile(
+        parentParentDir,
+        parentName,
+        parentDir,
+        parentIdentity,
+        tmpName,
+        tmpIdentity,
+      );
+    }
+  }
+}
+
 function isForbiddenArtifactName(name: string) {
   return name === ".git" || name.startsWith(".env");
 }
@@ -1943,9 +2173,17 @@ function headTreeIndex(
   return map;
 }
 
-function gitBlobSha1RegularFile(
-  fullPath: string,
-): { sha1: string; dev: bigint; ino: bigint; mode: bigint } | undefined {
+function gitBlobSha1RegularFile(fullPath: string):
+  | {
+      sha1: string;
+      dev: bigint;
+      ino: bigint;
+      size: bigint;
+      mtimeNs: bigint;
+      ctimeNs: bigint;
+      mode: bigint;
+    }
+  | undefined {
   let fd: number | undefined;
   try {
     fd = openSync(fullPath, constants.O_RDONLY | constants.O_NOFOLLOW);
@@ -1973,6 +2211,7 @@ function gitBlobSha1RegularFile(
       totalBytes !== fdStat.size ||
       endStat.size !== fdStat.size ||
       endStat.mtimeNs !== fdStat.mtimeNs ||
+      endStat.ctimeNs !== fdStat.ctimeNs ||
       endStat.mode !== fdStat.mode
     )
       return undefined;
@@ -1980,6 +2219,9 @@ function gitBlobSha1RegularFile(
       sha1: digest.digest("hex"),
       dev: fdStat.dev,
       ino: fdStat.ino,
+      size: fdStat.size,
+      mtimeNs: fdStat.mtimeNs,
+      ctimeNs: fdStat.ctimeNs,
       mode: fdStat.mode,
     };
   } catch {
@@ -1996,9 +2238,17 @@ function gitBlobSha1RegularFile(
   }
 }
 
-function gitBlobSha1Symlink(
-  fullPath: string,
-): { sha1: string; dev: bigint; ino: bigint } | undefined {
+function gitBlobSha1Symlink(fullPath: string):
+  | {
+      sha1: string;
+      dev: bigint;
+      ino: bigint;
+      size: bigint;
+      mtimeNs: bigint;
+      ctimeNs: bigint;
+      mode: bigint;
+    }
+  | undefined {
   try {
     const st = lstatSync(fullPath, { bigint: true });
     if (!st.isSymbolicLink()) return undefined;
@@ -2010,6 +2260,10 @@ function gitBlobSha1Symlink(
       sha1: digest.digest("hex"),
       dev: st.dev,
       ino: st.ino,
+      size: st.size,
+      mtimeNs: st.mtimeNs,
+      ctimeNs: st.ctimeNs,
+      mode: st.mode,
     };
   } catch {
     // coercion-ok: fail closed if tracked symlink cannot be hashed safely
@@ -2031,11 +2285,17 @@ function toTargetRelativePath(cwd: string, absPath: string) {
   return rel;
 }
 
+function normalizeCargoCrateName(name: string) {
+  return name.toLowerCase().replaceAll("-", "_");
+}
+
 function isVerifiedCargoArtifactFile(
   rel: string,
   fullPath: string,
   reportedRelFiles: Set<string>,
   reportedDepStems: Set<string>,
+  reportedPkgNames: Set<string>,
+  reportedBuildPkgDirs: Set<string>,
   reportedOutDirs: string[],
 ) {
   if (!rel.startsWith("target/")) return false;
@@ -2072,14 +2332,17 @@ function isVerifiedCargoArtifactFile(
   if (reportedRelFiles.has(rel)) return true;
   if (rel.endsWith(".d") && reportedRelFiles.has(rel.slice(0, -2))) return true;
   const dsymIdx = rel.indexOf(".dSYM/Contents/");
-  if (dsymIdx !== -1 && reportedRelFiles.has(rel.slice(0, dsymIdx))) {
-    const inside = rel.slice(dsymIdx + ".dSYM/Contents/".length);
-    if (
-      inside === "Info.plist" ||
-      (inside.startsWith("Resources/DWARF/") &&
-        !inside.slice("Resources/DWARF/".length).includes("/"))
-    )
-      return true;
+  if (dsymIdx !== -1) {
+    const reportedTarget = rel.slice(0, dsymIdx);
+    if (reportedRelFiles.has(reportedTarget)) {
+      const inside = rel.slice(dsymIdx + ".dSYM/Contents/".length);
+      const binBase = reportedTarget.split("/").at(-1) ?? "";
+      if (
+        inside === "Info.plist" ||
+        (binBase.length > 0 && inside === "Resources/DWARF/" + binBase)
+      )
+        return true;
+    }
   }
   const parts = rel.split("/");
   // Strip leading "target"
@@ -2101,12 +2364,15 @@ function isVerifiedCargoArtifactFile(
   }
   // Normalize optional <triple> segment before <profile>
   let profileTail = tail;
+  let profilePrefix = "target";
   if (
     profileTail.length >= 4 &&
     !cargoStandardProfileSubdirs.has(profileTail[1] ?? "") &&
     cargoStandardProfileSubdirs.has(profileTail[2] ?? "")
   ) {
-    if (!cargoProfileNameRe.test(profileTail[0] ?? "")) return false;
+    const triple = profileTail[0];
+    if (!triple || !cargoProfileNameRe.test(triple)) return false;
+    profilePrefix = "target/" + triple;
     profileTail = profileTail.slice(1);
   }
   if (profileTail.length < 3) return false;
@@ -2115,10 +2381,10 @@ function isVerifiedCargoArtifactFile(
   if (bucket === ".fingerprint") {
     if (rest.length !== 2) return false;
     const [pkg, file] = rest;
+    if (!pkg || !file || !cargoHashedPkgRe.test(pkg)) return false;
+    const pkgName = pkg.slice(0, -17);
     return (
-      !!pkg &&
-      !!file &&
-      cargoHashedPkgRe.test(pkg) &&
+      reportedPkgNames.has(normalizeCargoCrateName(pkgName)) &&
       cargoFingerprintFileRe.test(file)
     );
   }
@@ -2140,27 +2406,29 @@ function isVerifiedCargoArtifactFile(
     if (rest.length < 2) return false;
     const [pkg, ...sub] = rest;
     if (!pkg || !cargoHashedPkgRe.test(pkg)) return false;
-    if (sub.length === 1 && cargoBuildScriptMetaFiles.has(sub[0] ?? ""))
-      return true;
+    const buildPkgDir = profilePrefix + "/" + profile + "/build/" + pkg;
+    if (sub.length === 1 && cargoBuildScriptMetaFiles.has(sub[0] ?? "")) {
+      return reportedBuildPkgDirs.has(buildPkgDir);
+    }
     return reportedOutDirs.some((outDir) => rel.startsWith(outDir + "/"));
   }
   if (bucket === "incremental") {
     if (rest.length === 2) {
       const [pkg, file] = rest;
+      if (!pkg || !file || !cargoHashedPkgRe.test(pkg)) return false;
+      const pkgName = pkg.slice(0, -17);
       return (
-        !!pkg &&
-        !!file &&
-        cargoHashedPkgRe.test(pkg) &&
+        reportedPkgNames.has(normalizeCargoCrateName(pkgName)) &&
         cargoIncrementalLockRe.test(file)
       );
     }
     if (rest.length === 3) {
       const [pkg, session, file] = rest;
+      if (!pkg || !session || !file || !cargoHashedPkgRe.test(pkg))
+        return false;
+      const pkgName = pkg.slice(0, -17);
       return (
-        !!pkg &&
-        !!session &&
-        !!file &&
-        cargoHashedPkgRe.test(pkg) &&
+        reportedPkgNames.has(normalizeCargoCrateName(pkgName)) &&
         cargoIncrementalSessionRe.test(session) &&
         cargoIncrementalSessionFileRe.test(file)
       );
@@ -2200,17 +2468,32 @@ function recordLauncherArtifacts(
   gitDir: string,
   generation: string,
   dirIdentity: DirectoryIdentity,
+  adminMeta: {
+    adminDirDev: string;
+    adminDirIno: string;
+    adminCommondir: string;
+    adminOrigHead: string | null;
+    adminLogsHeadSha256: string | null;
+  },
   provenance: BuildArtifactProvenance,
 ) {
   withLease(common, () => {
-    // Revalidate both launchRoot and ownersRoot fresh after the build; never trust pre-build pathnames.
+    // Revalidate launchRoot, ownersRoot, and admin directory fresh after the build; never trust pre-build pathnames.
     const liveAgentNative = ownedSubdir(common, "agent-native");
     const liveLaunchRoot = ownedSubdir(common, "agent-native", "launch");
     const liveOwnersRoot = ownedSubdir(common, "agent-native", "launch-owners");
+    const liveWorktreesDir = ownedSubdir(common, "worktrees");
+    const adminName =
+      liveWorktreesDir && gitDir.startsWith(liveWorktreesDir + sep)
+        ? gitDir.slice(liveWorktreesDir.length + sep.length)
+        : "";
     if (
       !liveAgentNative ||
       liveLaunchRoot !== launchRoot ||
       liveOwnersRoot !== ownersRoot ||
+      !liveWorktreesDir ||
+      !adminName ||
+      adminName.includes(sep) ||
       !inspectNoFollowDirectoryHandle(
         liveAgentNative,
         "launch-owners",
@@ -2222,8 +2505,19 @@ function recordLauncherArtifacts(
         cwd,
         dirIdentity,
       ) ||
+      !inspectNoFollowDirectoryHandle(liveWorktreesDir, adminName, gitDir, {
+        dev: adminMeta.adminDirDev,
+        ino: adminMeta.adminDirIno,
+      }) ||
       resolveWorktreeGitDir(cwd, common) !== gitDir ||
-      !verifyAdminOwnerMarker(gitDir, generation, commit, cwd, dirIdentity)
+      !verifyAdminOwnerMarker(
+        gitDir,
+        generation,
+        commit,
+        cwd,
+        dirIdentity,
+        adminMeta,
+      )
     )
       return;
     const manifestPath = join(
@@ -2236,6 +2530,8 @@ function recordLauncherArtifacts(
 
     const reportedRelFiles = new Set<string>();
     const reportedDepStems = new Set<string>();
+    const reportedPkgNames = new Set<string>();
+    const reportedBuildPkgDirs = new Set<string>();
     const reportedOutDirs: string[] = [];
     if (provenance.kind === "cargo") {
       for (const file of provenance.reportedFiles) {
@@ -2247,21 +2543,42 @@ function recordLauncherArtifacts(
             /^((?:lib)?[a-zA-Z0-9_]+-[0-9a-f]{16})(?:\.|$)/.exec(baseName);
           if (stemMatch?.[1]) {
             reportedDepStems.add(stemMatch[1]);
-            if (stemMatch[1].startsWith("lib")) {
-              reportedDepStems.add(stemMatch[1].slice(3));
+            const unprefixed = stemMatch[1].startsWith("lib")
+              ? stemMatch[1].slice(3)
+              : stemMatch[1];
+            reportedDepStems.add(unprefixed);
+            reportedPkgNames.add(
+              normalizeCargoCrateName(unprefixed.slice(0, -17)),
+            );
+          } else {
+            const plainBase = baseName.replace(
+              /\.(?:exe|dll|dylib|so|rlib|rmeta|a)$/,
+              "",
+            );
+            if (plainBase && cargoProfileNameRe.test(plainBase)) {
+              reportedPkgNames.add(normalizeCargoCrateName(plainBase));
             }
+          }
+          const buildDirMatch =
+            /^(target\/(?:[a-zA-Z0-9_.-]+\/)?[a-zA-Z0-9_-]+\/build\/([a-zA-Z0-9_-]+)-[0-9a-f]{16})\//.exec(
+              rel,
+            );
+          if (buildDirMatch?.[1] && buildDirMatch[2]) {
+            reportedBuildPkgDirs.add(buildDirMatch[1]);
+            reportedPkgNames.add(normalizeCargoCrateName(buildDirMatch[2]));
           }
         }
       }
       for (const outDir of provenance.buildScriptOutDirs) {
         const rel = toTargetRelativePath(cwd, outDir);
-        if (
-          rel &&
-          /^target\/(?:[a-zA-Z0-9_.-]+\/)?[a-zA-Z0-9_-]+\/build\/[a-zA-Z0-9_-]+-[0-9a-f]{16}\/out$/.test(
-            rel,
-          )
-        ) {
+        const outMatch =
+          /^(target\/(?:[a-zA-Z0-9_.-]+\/)?[a-zA-Z0-9_-]+\/build\/([a-zA-Z0-9_-]+)-[0-9a-f]{16})\/out$/.exec(
+            rel ?? "",
+          );
+        if (rel && outMatch?.[1] && outMatch[2]) {
           reportedOutDirs.push(rel);
+          reportedBuildPkgDirs.add(outMatch[1]);
+          reportedPkgNames.add(normalizeCargoCrateName(outMatch[2]));
         }
       }
     }
@@ -2304,6 +2621,8 @@ function recordLauncherArtifacts(
               full,
               reportedRelFiles,
               reportedDepStems,
+              reportedPkgNames,
+              reportedBuildPkgDirs,
               reportedOutDirs,
             )
           )
@@ -2379,11 +2698,13 @@ function readArtifactManifest(
   let fd: number | undefined;
   try {
     fd = openSync(file, constants.O_RDONLY | constants.O_NOFOLLOW);
-    const fdStat = fstatSync(fd);
-    const pathStat = lstatSync(file);
+    const fdStat = fstatSync(fd, { bigint: true });
+    const pathStat = lstatSync(file, { bigint: true });
     if (
       !fdStat.isFile() ||
       pathStat.isSymbolicLink() ||
+      fdStat.nlink !== 1n ||
+      pathStat.nlink !== 1n ||
       fdStat.dev !== pathStat.dev ||
       fdStat.ino !== pathStat.ino
     )
@@ -2536,7 +2857,15 @@ function inspectWorktreeCleanlinessAndBuildPlan(
             parentDir: current.abs,
             parentIdentity: current.identity,
             name,
-            fileIdentity: { dev: dotGitStat.dev, ino: dotGitStat.ino },
+            fileIdentity: {
+              dev: dotGitStat.dev,
+              ino: dotGitStat.ino,
+              size: dotGitStat.size,
+              mtimeNs: dotGitStat.mtimeNs,
+              ctimeNs: dotGitStat.ctimeNs,
+              mode: dotGitStat.mode,
+              requireSingleLink: true,
+            },
             isSymlink: false,
           });
           continue;
@@ -2583,8 +2912,12 @@ function inspectWorktreeCleanlinessAndBuildPlan(
             const hashed = gitBlobSha1RegularFile(fullPath);
             if (!hashed) return undefined;
             if (process.platform !== "win32") {
-              const isExec = (Number(hashed.mode) & 0o111) !== 0;
-              if (isExec !== (headEntry.mode === "100755")) return undefined;
+              const modeNum = Number(hashed.mode);
+              const modeMatches =
+                headEntry.mode === "100755"
+                  ? (modeNum & 0o100) !== 0
+                  : (modeNum & 0o111) === 0;
+              if (!modeMatches) return undefined;
             }
             if (hashed.sha1 !== headEntry.oid) {
               const branded =
@@ -2599,7 +2932,15 @@ function inspectWorktreeCleanlinessAndBuildPlan(
               parentDir: current.abs,
               parentIdentity: current.identity,
               name,
-              fileIdentity: { dev: hashed.dev, ino: hashed.ino },
+              fileIdentity: {
+                dev: hashed.dev,
+                ino: hashed.ino,
+                size: hashed.size,
+                mtimeNs: hashed.mtimeNs,
+                ctimeNs: hashed.ctimeNs,
+                mode: hashed.mode,
+                requireSingleLink: false,
+              },
               isSymlink: false,
             });
             continue;
@@ -2609,16 +2950,16 @@ function inspectWorktreeCleanlinessAndBuildPlan(
           if (!loaded || !Object.hasOwn(loaded.manifest.files, rel))
             return undefined;
           const expected: unknown = loaded.manifest.files[rel];
-          const actual = fingerprintRegularFile(fullPath);
+          const actualInfo = fingerprintRegularFileWithStat(fullPath);
           if (
-            !actual ||
+            !actualInfo ||
             !Array.isArray(expected) ||
             expected.length !== 5 ||
-            expected[0] !== actual[0] ||
-            expected[1] !== actual[1] ||
-            expected[2] !== actual[2] ||
-            expected[3] !== actual[3] ||
-            expected[4] !== actual[4]
+            expected[0] !== actualInfo.tuple[0] ||
+            expected[1] !== actualInfo.tuple[1] ||
+            expected[2] !== actualInfo.tuple[2] ||
+            expected[3] !== actualInfo.tuple[3] ||
+            expected[4] !== actualInfo.tuple[4]
           )
             return undefined;
           planFiles.push({
@@ -2627,7 +2968,10 @@ function inspectWorktreeCleanlinessAndBuildPlan(
             parentDir: current.abs,
             parentIdentity: current.identity,
             name,
-            fileIdentity: { dev: stat.dev, ino: stat.ino },
+            fileIdentity: {
+              ...actualInfo.stat,
+              requireSingleLink: false,
+            },
             isSymlink: false,
           });
         } else if (stat.isSymbolicLink()) {
@@ -2643,7 +2987,15 @@ function inspectWorktreeCleanlinessAndBuildPlan(
               parentDir: current.abs,
               parentIdentity: current.identity,
               name,
-              fileIdentity: { dev: hashed.dev, ino: hashed.ino },
+              fileIdentity: {
+                dev: hashed.dev,
+                ino: hashed.ino,
+                size: hashed.size,
+                mtimeNs: hashed.mtimeNs,
+                ctimeNs: hashed.ctimeNs,
+                mode: hashed.mode,
+                requireSingleLink: false,
+              },
               isSymlink: true,
             });
             continue;
@@ -2670,7 +3022,15 @@ function inspectWorktreeCleanlinessAndBuildPlan(
             parentDir: current.abs,
             parentIdentity: current.identity,
             name,
-            fileIdentity: { dev: stat.dev, ino: stat.ino },
+            fileIdentity: {
+              dev: stat.dev,
+              ino: stat.ino,
+              size: stat.size,
+              mtimeNs: stat.mtimeNs,
+              ctimeNs: stat.ctimeNs,
+              mode: stat.mode,
+              requireSingleLink: false,
+            },
             isSymlink: true,
           });
         } else {
@@ -2698,6 +3058,8 @@ function inspectWorktreeAdminDir(
   gitDir: string,
   expected: {
     commit: string;
+    adminDirDev: string;
+    adminDirIno: string;
     adminCommondir: string;
     adminOrigHead: string | null;
     adminLogsHeadSha256: string | null;
@@ -2718,6 +3080,7 @@ function inspectWorktreeAdminDir(
       worktreesDir,
       adminName,
       gitDir,
+      { dev: expected.adminDirDev, ino: expected.adminDirIno },
     );
     if (!worktreesIdentity || !gitDirIdentity) return undefined;
 
@@ -2766,7 +3129,15 @@ function inspectWorktreeAdminDir(
           parentDir: gitDir,
           parentIdentity: gitDirIdentity,
           name,
-          fileIdentity: { dev: st.dev, ino: st.ino },
+          fileIdentity: {
+            dev: st.dev,
+            ino: st.ino,
+            size: st.size,
+            mtimeNs: st.mtimeNs,
+            ctimeNs: st.ctimeNs,
+            mode: st.mode,
+            requireSingleLink: true,
+          },
           isSymlink: false,
         });
       } else if (st.isDirectory()) {
@@ -2810,7 +3181,15 @@ function inspectWorktreeAdminDir(
               parentDir: fullPath,
               parentIdentity: logsIdentity,
               name: logName,
-              fileIdentity: { dev: logStat.dev, ino: logStat.ino },
+              fileIdentity: {
+                dev: logStat.dev,
+                ino: logStat.ino,
+                size: logStat.size,
+                mtimeNs: logStat.mtimeNs,
+                ctimeNs: logStat.ctimeNs,
+                mode: logStat.mode,
+                requireSingleLink: true,
+              },
               isSymlink: false,
             });
           }
@@ -2878,7 +3257,7 @@ function inspectWorktreeAdminDir(
   }
 }
 
-function executeVerifiedDeletionPlan(
+export function executeVerifiedDeletionPlan(
   plan: VerifiedDeletionPlan,
   beforeRootRmdir?: () => void,
 ) {
@@ -2901,7 +3280,12 @@ function executeVerifiedDeletionPlan(
       if (
         !kindMatches ||
         live.dev !== f.fileIdentity.dev ||
-        live.ino !== f.fileIdentity.ino
+        live.ino !== f.fileIdentity.ino ||
+        live.size !== f.fileIdentity.size ||
+        live.mtimeNs !== f.fileIdentity.mtimeNs ||
+        live.ctimeNs !== f.fileIdentity.ctimeNs ||
+        live.mode !== f.fileIdentity.mode ||
+        (f.fileIdentity.requireSingleLink && live.nlink !== 1n)
       )
         return false;
       unlinkSync(fullPath);
@@ -2944,6 +3328,7 @@ function executeVerifiedDeletionPlan(
 function updateVerifiedWorktreeGitdirPointer(
   common: string,
   gitDir: string,
+  expectedAdminDirIdentity: DirectoryIdentity,
   expectedOldDotGit: string,
   newDotGit: string,
 ) {
@@ -2955,16 +3340,12 @@ function updateVerifiedWorktreeGitdirPointer(
     worktreesDir,
     adminName,
     gitDir,
+    expectedAdminDirIdentity,
   );
   if (!gitDirIdentity) return false;
   const pointerFile = ownedRegularFile(gitDir, "gitdir");
   if (!pointerFile) return false;
   let readFd: number | undefined;
-  let tmpFd: number | undefined;
-  let tmpIdentity: { dev: bigint; ino: bigint } | undefined;
-  const tmpName = ".gitdir." + randomUUID() + ".tmp";
-  const tmpPath = join(gitDir, tmpName);
-  let replaced = false;
   try {
     readFd = openSync(pointerFile, constants.O_RDONLY | constants.O_NOFOLLOW);
     const fdStat = fstatSync(readFd, { bigint: true });
@@ -2985,73 +3366,26 @@ function updateVerifiedWorktreeGitdirPointer(
     if (!raw) return false;
     const resolved = resolve(gitDir, raw);
     if (resolved !== expectedOldDotGit) return false;
-
-    if (probeExactEnoent(tmpPath) !== "enoent") return false;
-    // Stage replacement exclusively and atomically rename over `gitdir` (never mutating the old inode).
-    tmpFd = openSync(
-      tmpPath,
-      constants.O_CREAT |
-        constants.O_EXCL |
-        constants.O_WRONLY |
-        constants.O_NOFOLLOW,
-      0o600,
+    return replaceVerifiedSingleLinkFile(
+      worktreesDir,
+      adminName,
+      gitDir,
+      gitDirIdentity,
+      "gitdir",
+      { dev: fdStat.dev, ino: fdStat.ino },
+      ".gitdir." + randomUUID() + ".tmp",
+      newDotGit + "\n",
     );
-    const tmpStat = fstatSync(tmpFd, { bigint: true });
-    if (!tmpStat.isFile() || tmpStat.nlink !== 1n) return false;
-    tmpIdentity = { dev: tmpStat.dev, ino: tmpStat.ino };
-    writeFileSync(tmpFd, newDotGit + "\n");
-    closeSync(tmpFd);
-    tmpFd = undefined;
-
-    if (
-      !inspectNoFollowDirectoryHandle(
-        worktreesDir,
-        adminName,
-        gitDir,
-        gitDirIdentity,
-      )
-    )
-      return false;
-    const livePtr = lstatSync(pointerFile, { bigint: true });
-    const liveTmp = lstatSync(tmpPath, { bigint: true });
-    if (
-      livePtr.isSymbolicLink() ||
-      !livePtr.isFile() ||
-      livePtr.nlink !== 1n ||
-      livePtr.dev !== fdStat.dev ||
-      livePtr.ino !== fdStat.ino ||
-      liveTmp.isSymbolicLink() ||
-      !liveTmp.isFile() ||
-      liveTmp.nlink !== 1n ||
-      liveTmp.dev !== tmpIdentity.dev ||
-      liveTmp.ino !== tmpIdentity.ino
-    )
-      return false;
-    renameSync(tmpPath, pointerFile);
-    replaced = true;
-    return true;
   } catch {
     // coercion-ok: fail closed when gitdir pointer cannot be replaced safely
     return false;
   } finally {
-    for (const fd of [readFd, tmpFd]) {
-      if (fd !== undefined) {
-        try {
-          closeSync(fd);
-        } catch {
-          // coercion-ok: ignore close failure after gitdir pointer update
-        }
+    if (readFd !== undefined) {
+      try {
+        closeSync(readFd);
+      } catch {
+        // coercion-ok: ignore close failure after gitdir pointer read
       }
-    }
-    if (!replaced && tmpIdentity) {
-      unlinkVerifiedOwnedFile(
-        worktreesDir,
-        adminName,
-        gitDir,
-        gitDirIdentity,
-        tmpName,
-        tmpIdentity,
-      );
     }
   }
 }
@@ -3062,11 +3396,13 @@ function readReceiptWithIdentity(ownersRoot: string, receiptName: string) {
   let fd: number | undefined;
   try {
     fd = openSync(receiptFile, constants.O_RDONLY | constants.O_NOFOLLOW);
-    const fdStat = fstatSync(fd);
-    const pathStat = lstatSync(receiptFile);
+    const fdStat = fstatSync(fd, { bigint: true });
+    const pathStat = lstatSync(receiptFile, { bigint: true });
     if (
       !fdStat.isFile() ||
       pathStat.isSymbolicLink() ||
+      fdStat.nlink !== 1n ||
+      pathStat.nlink !== 1n ||
       fdStat.dev !== pathStat.dev ||
       fdStat.ino !== pathStat.ino
     )
@@ -3114,6 +3450,10 @@ function verifyOwnedLaunchWorktree(
     !decimalIntRe.test(receipt.dirDev) ||
     typeof receipt.dirIno !== "string" ||
     !decimalIntRe.test(receipt.dirIno) ||
+    typeof receipt.adminDirDev !== "string" ||
+    !decimalIntRe.test(receipt.adminDirDev) ||
+    typeof receipt.adminDirIno !== "string" ||
+    !decimalIntRe.test(receipt.adminDirIno) ||
     typeof receipt.adminCommondir !== "string" ||
     !receipt.adminCommondir ||
     (receipt.adminOrigHead !== null && receipt.adminOrigHead !== commit) ||
@@ -3126,7 +3466,13 @@ function verifyOwnedLaunchWorktree(
     dev: receipt.dirDev,
     ino: receipt.dirIno,
   };
+  const adminDirIdentity: DirectoryIdentity = {
+    dev: receipt.adminDirDev,
+    ino: receipt.adminDirIno,
+  };
   const adminMeta = {
+    adminDirDev: receipt.adminDirDev,
+    adminDirIno: receipt.adminDirIno,
     adminCommondir: receipt.adminCommondir,
     adminOrigHead: receipt.adminOrigHead,
     adminLogsHeadSha256: receipt.adminLogsHeadSha256,
@@ -3147,6 +3493,20 @@ function verifyOwnedLaunchWorktree(
   if (!registered) return undefined;
   const gitDir = resolveWorktreeGitDir(launchDir, common);
   if (!gitDir || gitDir !== receipt.gitDir) return undefined;
+  const worktreesDir = ownedSubdir(common, "worktrees");
+  if (!worktreesDir || !gitDir.startsWith(worktreesDir + sep)) return undefined;
+  const adminName = gitDir.slice(worktreesDir.length + sep.length);
+  if (
+    !adminName ||
+    adminName.includes(sep) ||
+    !inspectNoFollowDirectoryHandle(
+      worktreesDir,
+      adminName,
+      gitDir,
+      adminDirIdentity,
+    )
+  )
+    return undefined;
   if (probePath(join(gitDir, "locked")) !== "missing") return undefined;
   if (
     !verifyAdminOwnerMarker(
@@ -3173,6 +3533,8 @@ function verifyOwnedLaunchWorktree(
     generation: receipt.generation,
     dirDev: receipt.dirDev,
     dirIno: receipt.dirIno,
+    adminDirDev: receipt.adminDirDev,
+    adminDirIno: receipt.adminDirIno,
     adminCommondir: receipt.adminCommondir,
     adminOrigHead: receipt.adminOrigHead,
     adminLogsHeadSha256: receipt.adminLogsHeadSha256,
@@ -3190,12 +3552,14 @@ function verifyReceiptUnchanged(
     generation: string;
     dirDev: string;
     dirIno: string;
+    adminDirDev: string;
+    adminDirIno: string;
     adminCommondir: string;
     adminOrigHead: string | null;
     adminLogsHeadSha256: string | null;
     receiptName: string;
-    receiptDev: number;
-    receiptIno: number;
+    receiptDev: bigint;
+    receiptIno: bigint;
   },
   commit: string,
 ) {
@@ -3213,6 +3577,8 @@ function verifyReceiptUnchanged(
     receipt.gitDir === info.gitDir &&
     receipt.dirDev === info.dirDev &&
     receipt.dirIno === info.dirIno &&
+    receipt.adminDirDev === info.adminDirDev &&
+    receipt.adminDirIno === info.adminDirIno &&
     receipt.adminCommondir === info.adminCommondir &&
     receipt.adminOrigHead === info.adminOrigHead &&
     receipt.adminLogsHeadSha256 === info.adminLogsHeadSha256
@@ -3612,6 +3978,8 @@ function retireOwnedReceipt(
     gitDir: string;
     dirDev: string;
     dirIno: string;
+    adminDirDev: string;
+    adminDirIno: string;
   },
 ) {
   retireOwnedJsonFile(
@@ -3630,7 +3998,9 @@ function retireOwnedReceipt(
       parsed.path === expected.path &&
       parsed.gitDir === expected.gitDir &&
       parsed.dirDev === expected.dirDev &&
-      parsed.dirIno === expected.dirIno,
+      parsed.dirIno === expected.dirIno &&
+      parsed.adminDirDev === expected.adminDirDev &&
+      parsed.adminDirIno === expected.adminDirIno,
   );
 }
 
@@ -3669,12 +4039,14 @@ export function pruneUnusedLaunchCopies(
           generation: string;
           dirDev: string;
           dirIno: string;
+          adminDirDev: string;
+          adminDirIno: string;
           adminCommondir: string;
           adminOrigHead: string | null;
           adminLogsHeadSha256: string | null;
           receiptName: string;
-          receiptDev: number;
-          receiptIno: number;
+          receiptDev: bigint;
+          receiptIno: bigint;
         }
       >();
       const ownedLaunchGitDirs = new Set<string>();
@@ -3741,8 +4113,14 @@ export function pruneUnusedLaunchCopies(
           dev: info.dirDev,
           ino: info.dirIno,
         };
+        const expectedAdminDirIdentity: DirectoryIdentity = {
+          dev: info.adminDirDev,
+          ino: info.adminDirIno,
+        };
         const expectedAdmin = {
           commit,
+          adminDirDev: info.adminDirDev,
+          adminDirIno: info.adminDirIno,
           adminCommondir: info.adminCommondir,
           adminOrigHead: info.adminOrigHead,
           adminLogsHeadSha256: info.adminLogsHeadSha256,
@@ -3821,6 +4199,7 @@ export function pruneUnusedLaunchCopies(
           !updateVerifiedWorktreeGitdirPointer(
             common,
             info.gitDir,
+            expectedAdminDirIdentity,
             join(info.launchDir, ".git"),
             join(quarantinedDir, ".git"),
           )
@@ -3881,6 +4260,7 @@ export function pruneUnusedLaunchCopies(
             const restoredPointer = updateVerifiedWorktreeGitdirPointer(
               common,
               info.gitDir,
+              expectedAdminDirIdentity,
               join(quarantinedDir, ".git"),
               join(info.launchDir, ".git"),
             );
@@ -4023,6 +4403,8 @@ export function pruneUnusedLaunchCopies(
                   gitDir: info.gitDir,
                   dirDev: info.dirDev,
                   dirIno: info.dirIno,
+                  adminDirDev: info.adminDirDev,
+                  adminDirIno: info.adminDirIno,
                 },
               );
               retireOwnedArtifactManifest(

@@ -24,6 +24,7 @@ import test from "node:test";
 
 import {
   collectRunningUsage,
+  executeVerifiedDeletionPlan,
   parsePsSnapshot,
   prepareLaunchWorktree,
   pruneUnusedLaunchCopies,
@@ -69,7 +70,7 @@ function git(cwd, ...args) {
   }).trim();
 }
 
-function setupFixture(t, extraFiles = {}) {
+function setupFixture(t, extraFiles = {}, extraModes = {}) {
   const root = realpathSync(mkdtempSync(join(tmpdir(), "an-mods-prune-")));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const home = join(root, "home");
@@ -86,6 +87,9 @@ function setupFixture(t, extraFiles = {}) {
   );
   for (const [rel, content] of Object.entries(extraFiles)) {
     writeFileSync(join(repo, rel), content);
+    if (process.platform !== "win32" && extraModes[rel] !== undefined) {
+      chmodSync(join(repo, rel), extraModes[rel]);
+    }
   }
   git(repo, "add", "-A");
   git(repo, "commit", "-m", "base");
@@ -1601,6 +1605,9 @@ test("initial-build stray user notes are never adopted into the artifact manifes
     "target/release/deps/notes.txt",
     "target/release/deps/notes-0123456789abcdef.d",
     "target/release/incremental/personal/notes.bin",
+    "target/release/.fingerprint/notes-0123456789abcdef/lib-notes.txt",
+    "target/release/build/notes-0123456789abcdef/output",
+    binRel + ".dSYM/Contents/Resources/DWARF/notes.txt",
   ]) {
     const prepared = prepareLaunchWorktree(repo, added.commit);
     const appBin = join(prepared.cwd, binRel);
@@ -1927,4 +1934,166 @@ test("pruneUnusedLaunchCopies protects hard-linked metadata, chmod edits, reflog
   assert.deepEqual(cleaned.pruned, [added.commit]);
   assert.equal(existsSync(launchDir), false);
   assert.equal(existsSync(quarantineRoot), true);
+});
+
+test("pruneUnusedLaunchCopies preserves unrelated occupied receipts, hard-linked metadata, replaced admin dirs, dropped owner exec bits, and modified deletion-plan targets", (t) => {
+  const { root, repo, makeMod, call, createLauncherCopy } = setupFixture(
+    t,
+    { "run.sh": "#!/bin/sh\necho hi\n" },
+    { "run.sh": 0o755 },
+  );
+  const modDir = makeMod("first");
+  const added = call(["add", modDir, "--repo", repo]);
+  const removed = call(["remove", "first", "--repo", repo]);
+  const { common } = rootOf(repo);
+
+  // 1. An unrelated preexisting file at launch-owners/<commit>.json must NEVER be overwritten
+  //    during prepareLaunchWorktree and must prevent pruning.
+  const ownersDir = join(common, "agent-native", "launch-owners");
+  mkdirSync(ownersDir, { mode: 0o700, recursive: true });
+  const receiptPath = join(ownersDir, added.commit + ".json");
+  writeFileSync(receiptPath, "unrelated-keep\n");
+  const preparedOccupied = prepareLaunchWorktree(repo, added.commit);
+  preparedOccupied.release();
+  assert.equal(readFileSync(receiptPath, "utf8"), "unrelated-keep\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(preparedOccupied.cwd), true);
+  assert.equal(readFileSync(receiptPath, "utf8"), "unrelated-keep\n");
+  git(repo, "worktree", "remove", "--force", preparedOccupied.cwd);
+  rmSync(receiptPath);
+
+  // Recreate clean launcher copy with legitimate receipt, admin marker, and artifact manifest.
+  const launchDir = createLauncherCopy(added.commit);
+  const receipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+  const manifestPath = join(
+    ownersDir,
+    added.commit + "-" + receipt.generation + ".artifacts.json",
+  );
+  assert.equal(existsSync(manifestPath), true);
+
+  // 2. Hard-linked receipt OR hard-linked artifact manifest must fail authorization and preserve both.
+  const receiptAlias = join(root, "receipt-alias.json");
+  linkSync(receiptPath, receiptAlias);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(launchDir), true);
+  assert.equal(existsSync(receiptAlias), true);
+  rmSync(receiptAlias);
+
+  const manifestAlias = join(root, "manifest-alias.json");
+  linkSync(manifestPath, manifestAlias);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(launchDir), true);
+  assert.equal(existsSync(manifestAlias), true);
+  rmSync(manifestAlias);
+
+  // 3. Replacing <adminDir> with a new directory inode copying all admin files must be rejected.
+  const adminDir = receipt.gitDir;
+  const movedAdminDir = join(root, "moved-original-admin");
+  renameSync(adminDir, movedAdminDir);
+  mkdirSync(adminDir, { mode: 0o700 });
+  cpSync(movedAdminDir, adminDir, { recursive: true });
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(launchDir), true);
+  rmSync(adminDir, { recursive: true, force: true });
+  renameSync(movedAdminDir, adminDir);
+
+  // 4. Dropping the owner execute bit on a tracked 100755 file (0o655 still has group/other +x)
+  //    must be detected on POSIX and prevent pruning.
+  if (process.platform !== "win32") {
+    const scriptPath = join(launchDir, "run.sh");
+    chmodSync(scriptPath, 0o655);
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [],
+    );
+    assert.equal(existsSync(launchDir), true);
+    chmodSync(scriptPath, 0o755);
+  }
+
+  // Once restored, the clean launcher copy prunes cleanly.
+  const pruned = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => ({ commands: [], cwds: [] }),
+  });
+  assert.deepEqual(pruned.pruned, [added.commit]);
+  assert.equal(existsSync(launchDir), false);
+
+  // 5. executeVerifiedDeletionPlan must refuse to unlink a file modified in-place after planning
+  //    (even at identical byte length) OR newly hard-linked when requireSingleLink is set.
+  const planParent = join(root, "plan-dir");
+  mkdirSync(planParent, { mode: 0o700 });
+  const targetFile = join(planParent, "target.txt");
+  writeFileSync(targetFile, "abcd\n");
+  const pastTime = new Date("2026-01-01T00:00:00.000Z");
+  utimesSync(targetFile, pastTime, pastTime);
+  const parentStat = lstatSync(planParent, { bigint: true });
+  const fileStat = lstatSync(targetFile, { bigint: true });
+  const plan = {
+    files: [
+      {
+        parentParentDir: root,
+        parentName: "plan-dir",
+        parentDir: planParent,
+        parentIdentity: {
+          dev: String(parentStat.dev),
+          ino: String(parentStat.ino),
+        },
+        name: "target.txt",
+        fileIdentity: {
+          dev: fileStat.dev,
+          ino: fileStat.ino,
+          size: fileStat.size,
+          mtimeNs: fileStat.mtimeNs,
+          ctimeNs: fileStat.ctimeNs,
+          mode: fileStat.mode,
+          requireSingleLink: true,
+        },
+        isSymlink: false,
+      },
+    ],
+    dirs: [],
+  };
+
+  // Add an external hard link while requireSingleLink is true -> must refuse and preserve both.
+  const targetAlias = join(root, "target-alias.txt");
+  linkSync(targetFile, targetAlias);
+  assert.equal(executeVerifiedDeletionPlan(plan), false);
+  assert.equal(readFileSync(targetFile, "utf8"), "abcd\n");
+  rmSync(targetAlias);
+
+  // Modify in-place at the exact same length -> mtimeNs/ctimeNs drift must refuse and preserve.
+  utimesSync(targetFile, pastTime, pastTime);
+  const afterAliasStat = lstatSync(targetFile, { bigint: true });
+  plan.files[0].fileIdentity.ctimeNs = afterAliasStat.ctimeNs;
+  plan.files[0].fileIdentity.mtimeNs = afterAliasStat.mtimeNs;
+  writeFileSync(targetFile, "wxyz\n");
+  assert.equal(executeVerifiedDeletionPlan(plan), false);
+  assert.equal(readFileSync(targetFile, "utf8"), "wxyz\n");
 });
