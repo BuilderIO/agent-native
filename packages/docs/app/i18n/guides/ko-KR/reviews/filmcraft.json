@@ -53,8 +53,8 @@
       "t": "FilmCraft는 Premiere와 비슷한 타임라인을 갖춘 무료 동영상 편집 프로그램입니다. 기존 편집 작업, SRT 자막, 4K 내보내기를 어떻게 처리하는지 살펴보세요."
     },
     "rev:filmcraft:v.intro": {
-      "h": "a44b7c76f65f",
-      "t": "FilmCraft는 Premiere Pro 사용법을 이미 아는 사람을 위한 무료 동영상 편집기입니다. 직접 완성할 새 영상을 만들 때 사용하세요. 계속 작업해야 하는 Premiere 프로젝트에는 적합하지 않습니다. FilmCraft에서는 해당 프로젝트를 열 수 없습니다."
+      "h": "5d47fa652516",
+      "t": "FilmCraft는 Premiere Pro 사용법에 익숙한 분을 위한 무료 동영상 편집기입니다. **직접 완성할 새 동영상**을 만들 때 사용하세요. 아직 작업이 필요한 Premiere 프로젝트는 열 수 없으니 사용하지 마세요."
     },
     "rev:filmcraft:v.good[0]": {
       "h": "6daaae64db10",
@@ -565,8 +565,8 @@
       "t": "제목과 피사체가 모두 휴대전화 화면에 들어갈까요?"
     },
     "orig:premiere-pro:st:filmcraft-vertical.body": {
-      "h": "7ae689a3aab7",
-      "t": "**세로 프레임을 와이드 샷으로 채우면 화면 너비의 약 3분의 2가 잘립니다.** Mac용 FilmCraft의 세로 작업 공간에서 제목이 계속 화면에 들어오는지 확인할 수 있습니다. 제작진은 자동 리프레이밍이 근사치라고 하므로, 영상 내내 피사체가 화면에 보이는지 확인하세요."
+      "h": "91355b06c92b",
+      "t": "**세로 프레임을 가로로 넓은 장면으로 채우면 너비의 약 3분의 2가 잘려 나갑니다.** FilmCraft의 Vertical 작업 공간에서 제목이 여전히 프레임 안에 들어가는지 확인할 수 있습니다. 제작사는 자동 리프레이밍이 대략적인 기능이라고 설명하므로, 영상 내내 피사체가 화면에 남아 있는지 확인하세요."
     },
     "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
       "h": "f67b3716fdb5",
@@ -584,25 +584,9 @@
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
     },
-    "hl:filmcraft[0].text": {
-      "h": "59e0fe01512f",
-      "t": "filmcraft로 영상 편집을 해 왔는데 아무 문제도 없었어요."
-    },
-    "hl:filmcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:filmcraft[1].text": {
-      "h": "f9af7c0eca67",
-      "t": "아무리 해 봐도 익숙한 모양의 Relink 대화상자에서 FilmCraft가 미디어를 다시 연결하게 만들 수 없었습니다."
-    },
-    "hl:filmcraft[1].source": {
-      "h": "703348293bad",
-      "t": "ProVideo Coalition, 2026"
-    },
     "gr:reviews/filmcraft:FilmCraft:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "Premiere Pro와 FilmCraft의 공정한 속도 테스트를 마치지 못했습니다. 작은 작업 두 가지만 시간을 쟀고, 등급을 매기려면 세 가지 공통 작업이 필요합니다."
+      "h": "76f45682a1f9",
+      "t": "FilmCraft의 속도는 [CapCut 비교](/apps/alternatives/capcut/#performance)에서 평가했습니다."
     },
     "gr:reviews/filmcraft:FilmCraft:Performance.st": {
       "h": "f83d298e6751",
@@ -617,12 +601,12 @@
       "t": "공개 기록 없음"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "Premiere Pro와 FilmCraft의 공정한 속도 테스트를 마치지 못했습니다. 작은 작업 두 가지만 시간을 쟀고, 등급을 매기려면 세 가지 공통 작업이 필요합니다."
+      "h": "3c9499cd5b83",
+      "t": "Premiere Pro에서는 간단한 작업 두 가지만 시간을 쟀으며, 등급을 매기려면 세 가지 공통 작업이 필요합니다."
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미산정"
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
     }
   }
 }

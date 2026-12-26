@@ -4,17 +4,53 @@
       "h": "53ad3dae8d7f",
       "t": "Syncthing 리뷰 2027: Dropbox를 대체할 수 있을까요?"
     },
+    "rev:syncthing:edition": {
+      "h": "546290e07983",
+      "t": "Mac에서 Syncthing 2.2.0 사용, Linux에서 속도 테스트 · 2026년 12월"
+    },
+    "rev:syncthing:intro": {
+      "h": "c5de306def82",
+      "t": "Syncthing은 내가 소유한 컴퓨터끼리 폴더를 동기화하는 무료 오픈 소스 도구입니다. 주로 본인 컴퓨터 사이에서 파일을 옮기고, 컴퓨터를 함께 온라인 상태로 둘 수 있는 사용자에게 적합합니다. 상대에게 보낼 링크가 필요 없고, 모든 컴퓨터가 꺼져 있을 때 클라우드에 파일이 보관되지도 않습니다."
+    },
+    "rev:syncthing:choice": {
+      "h": "c7d7567103a1",
+      "t": "내 기기를 동기화하는 무료 오픈소스 방법"
+    },
+    "rev:syncthing:reason": {
+      "h": "e5d1895110cd",
+      "t": "Syncthing은 내 컴퓨터 간에 폴더를 동기화합니다. Dropbox와 달리 고객에게 보낼 링크를 제공하지 않습니다."
+    },
+    "rev:syncthing:headline": {
+      "h": "3afab08713c8",
+      "t": "폴더를 어떻게 공유하나요?"
+    },
+    "rev:syncthing:body": {
+      "h": "9765a41cdcfb",
+      "t": "**연결하려는 두 컴퓨터부터 설정하세요.** Syncthing 설정 안내에 따르면 데스크톱에 노트북의 기기 ID를 추가하고, 노트북에 데스크톱의 ID를 추가하면 됩니다.\n\n한 컴퓨터에서 폴더를 공유한 다음, 다른 컴퓨터에서 수락하고 저장 위치를 선택하세요.\n\n파일을 고객에게 보내야 한다면 Dropbox가 더 간편합니다. Mac에서는 Finder에서 링크를 복사할 수 있고, 고객은 브라우저에서 링크를 열면 됩니다."
+    },
+    "rev:syncthing:result": {
+      "h": "a1cc10315503",
+      "t": "**삭제도 편집 내용처럼 전파됩니다.** 한 컴퓨터에서 사진을 삭제하면 다른 컴퓨터에서도 사라질 수 있습니다. 별도로 백업해 두세요."
+    },
+    "rev:syncthing:snag": {
+      "h": "3e5279b5fec8",
+      "t": "PDF를 읽기만 하려는 사람에게 기기를 연결하는 과정은 부담스럽습니다."
+    },
+    "rev:syncthing:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:syncthing:tradeoff": {
+      "h": "d36bf8705323",
+      "t": "Dropbox는 다른 컴퓨터에서 접근할 수 있도록 온라인에 사본을 보관한다고 안내합니다. **Syncthing에서는 폴더를 저장할 기기와 변경 사항을 다시 보낼 기기를 직접 선택할 수 있습니다.**"
+    },
+    "rev:syncthing:takeaway": {
+      "h": "fe1b3b04cb18",
+      "t": "주로 본인 컴퓨터 사이에서 파일을 옮기고 컴퓨터들이 함께 온라인 상태인 경우가 많다면 **Syncthing으로 전환하세요**. 컴퓨터들이 온라인 상태로 겹치는 시간이 드물다면 홈 서버에 최신 사본을 보관할 수 있습니다.\n\n서버를 새로 구매해야 한다면 비용도 고려하세요.\n\n고객에게 링크를 보내거나, 빌린 컴퓨터에서 파일을 열거나, 디스크 공간을 아끼기 위해 온라인 전용 폴더가 필요하다면 **Dropbox를 계속 사용하세요**.\n\n전환하기 전에 오프라인에서도 사용할 수 있게 설정한 폴더 하나로 먼저 시험해 보세요. 별도 백업을 유지하고 변경 사항을 받는 기기에서는 버전 관리를 켜세요."
+    },
     "rev:syncthing:desc": {
       "h": "31d0817689bc",
       "t": "Syncthing은 내 기기 간에 폴더를 무료로 동기화합니다. 두 기기가 동시에 온라인 상태여야 하며, Dropbox처럼 고객에게 보낼 링크는 없습니다."
-    },
-    "rev:syncthing:edition": {
-      "h": "ff2bd041bfde",
-      "t": "Mac용 Syncthing 2.2.0 · 2026년 12월"
-    },
-    "rev:syncthing:intro": {
-      "h": "ad12746cb791",
-      "t": "두 컴퓨터가 한동안 동시에 온라인 상태라면 Syncthing으로 노트북과 데스크톱의 폴더를 무료로 최신 상태로 유지할 수 있습니다."
     },
     "rev:syncthing:v.intro": {
       "h": "6ea9b798ffe8",
@@ -52,14 +88,6 @@
       "h": "800d3495ec99",
       "t": "**충돌한 편집 내용을 정리해야 합니다.** 두 기기에서 동기화 전에 같은 메모를 수정하면 복사본이 두 개 생겨 직접 정리해야 할 수 있습니다."
     },
-    "rev:syncthing:choice": {
-      "h": "c7d7567103a1",
-      "t": "내 기기를 동기화하는 무료 오픈소스 방법"
-    },
-    "rev:syncthing:reason": {
-      "h": "e5d1895110cd",
-      "t": "Syncthing은 내 컴퓨터 간에 폴더를 동기화합니다. Dropbox와 달리 고객에게 보낼 링크를 제공하지 않습니다."
-    },
     "rev:syncthing:slides[0].alt": {
       "h": "eab88e577b33",
       "t": "Mac용 Syncthing 2.2.0에서 Harbor notes라는 샘플 폴더가 나타나고, 열면 세부 정보가 표시된 다음 Syncthing에서 제거됩니다."
@@ -76,41 +104,17 @@
       "h": "15e4ee61c4f6",
       "t": "Earth from Above 폴더의 제외 패턴. /Archive와 *.tmp가 각각 별도 줄에 표시됨"
     },
-    "rev:syncthing:headline": {
-      "h": "3afab08713c8",
-      "t": "폴더를 어떻게 공유하나요?"
-    },
-    "rev:syncthing:body": {
-      "h": "21566c78773a",
-      "t": "**연결할 두 컴퓨터부터 준비하세요.** Syncthing 설정 가이드에 따르면 데스크톱에 노트북의 기기 ID를 추가하고, 노트북에는 데스크톱의 ID를 추가해야 합니다. 한 컴퓨터에서 폴더를 공유한 다음 다른 컴퓨터에서 수락하고 저장 위치를 선택하세요.  \n\n고객에게 파일을 보내야 할 때는 Dropbox가 더 간편합니다. Mac에서는 Finder에서 링크를 복사할 수 있고, 고객은 브라우저에서 링크를 열 수 있습니다."
-    },
-    "rev:syncthing:result": {
-      "h": "a1cc10315503",
-      "t": "**삭제도 편집 내용처럼 전파됩니다.** 한 컴퓨터에서 사진을 삭제하면 다른 컴퓨터에서도 사라질 수 있습니다. 별도로 백업해 두세요."
-    },
-    "rev:syncthing:snag": {
-      "h": "3e5279b5fec8",
-      "t": "PDF를 읽기만 하려는 사람에게 기기를 연결하는 과정은 부담스럽습니다."
-    },
-    "rev:syncthing:comparison": {
-      "h": "5697d03daef4",
-      "t": "기능"
-    },
-    "rev:syncthing:tradeoff": {
-      "h": "f8d8599d845d",
-      "t": "Dropbox는 다른 컴퓨터에서 접근할 수 있는 온라인 복사본을 보관한다고 안내합니다. Syncthing에서는 각 폴더를 저장할 기기와 변경 내용을 다시 보낼 수 있는 기기를 직접 정할 수 있습니다."
-    },
-    "rev:syncthing:takeaway": {
-      "h": "cff2ca6d0792",
-      "t": "내 컴퓨터 간에 주로 파일을 옮기고 두 컴퓨터가 자주 동시에 온라인 상태라면 **Syncthing으로 전환하세요**. 두 컴퓨터가 동시에 온라인 상태인 경우가 드물다면 홈 서버에 최신 복사본을 보관할 수 있습니다. \n\n홈 서버를 새로 구매해야 한다면 비용도 고려하세요. 고객에게 링크를 보내거나, 빌린 컴퓨터에서 파일을 열거나, 디스크 공간을 아끼기 위해 온라인 전용 폴더가 필요하다면 **Dropbox를 계속 사용하세요**.  \n\n전환하기 전에 오프라인에서도 사용할 수 있게 설정한 폴더 하나로 먼저 시험해 보세요. 별도로 백업하고 변경 내용을 받는 기기에서 버전 관리를 켜세요."
+    "rev:syncthing:perf": {
+      "h": "29ef619ed14d",
+      "t": "Syncthing은 작은 파일 400개를 약 12초 만에 두 번째 폴더로 전송했습니다. Nextcloud는 44초가 걸렸습니다. 1 GiB 파일을 추가할 때는 Syncthing이 약 16초, Nextcloud가 42초 걸렸습니다.\n\n이 파일의 가운데 부분에서 8 MiB만 변경해도 파일 전체를 전송할 때와 거의 같은 시간이 걸렸습니다. Syncthing은 16초, Nextcloud는 41초가 걸렸습니다."
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
       "t": "Dropbox의 개발 등급은 제외했습니다. 파일 동기화 앱이 7월, 8월 또는 9월에 변경되었는지 확인할 수 없었기 때문입니다."
     },
     "rev:syncthing:method[1][0]": {
-      "h": "41f58fc95831",
-      "t": "스크립트를 사용해 Mac 한 대에 Syncthing 2.2.0의 로컬 복사본 두 개를 설정했습니다. 공유 폴더 세 개 중 하나에서 제외 규칙을 확인했습니다. \n\nSyncthing에는 캡션 파일과 삭제된 JPEG 파일의 버전이 각각 하나씩 표시되었습니다. 두 파일 모두 복원하지 않았습니다. \n\n기능 표는 Syncthing 문서와 Dropbox의 도움말 및 가격 페이지를 참고했습니다."
+      "h": "9f750f89f4b3",
+      "t": "스크립트를 사용해 Mac 한 대에서 Syncthing 2.2.0 로컬 사본 두 개를 설정했습니다. 공유 폴더 세 개 중 하나에서 제외 규칙을 확인했습니다.\n\nSyncthing에는 캡션 파일과 삭제된 JPEG 파일의 버전이 각각 하나씩 표시됐습니다. 두 파일 모두 복원하지 않았습니다.\n\n기능 표는 Syncthing 설명서와 Dropbox 도움말 및 가격 페이지를 참고했습니다."
     },
     "rev:syncthing:method[2][0]": {
       "h": "6dc611a2e4d9",
@@ -169,8 +173,8 @@
       "t": " 처리 방법을 확인하세요."
     },
     "rev:syncthing:method[4][0]": {
-      "h": "7a3a8ee24dd1",
-      "t": "사진: Mac 한 대에서 Syncthing 복사본 두 개를 보여 줍니다. 이름은 Studio이며 Studio Mac으로 표시되고, 다른 하나는 Laptop입니다. Studio Mac의 폴더 하나에 제외 규칙을 설정했습니다. Archive 하위 폴더와 .tmp 파일은 해당 복사본에 그대로 남았습니다. \n\nCaptions.txt의 세 항목은 첫 동기화와 이후 두 번의 편집을 나타냅니다. 두 파일 모두 복원하지 않았습니다. \n\nLaptop의 수신 전용 폴더에 초안을 추가했습니다. 초안을 추가한 지 11초 뒤에도 Studio에는 초안이 없었습니다."
+      "h": "1a163a33a171",
+      "t": "사진: Mac 한 대에서 실행한 Syncthing 사본 두 개를 보여 줍니다. 이름은 Studio(Studio Mac으로 표시됨)와 Laptop입니다. Studio Mac의 폴더 하나에 제외 규칙을 설정했습니다. Archive 하위 폴더와 .tmp 파일은 해당 사본에 그대로 남았습니다.\n\nCaptions.txt 항목 세 개는 최초 동기화와 이후 두 번의 수정을 보여 줍니다. 두 파일 모두 복원하지 않았습니다.\n\nLaptop의 수신 전용 폴더에 초안을 추가했습니다. 초안을 추가한 지 11초 뒤 Studio에서는 초안이 보이지 않았습니다."
     },
     "rev:syncthing:compat.heading": {
       "h": "65663ba70e12",
@@ -229,8 +233,8 @@
       "t": "버전 관리를 미리 켜야 함"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "11b7c935bd97",
-      "t": "받는 기기에서 폴더마다 버전 관리를 켜세요. 해당 기기에서 삭제한 파일은 보존되지 않습니다. \n\nSyncthing에는 삭제한 JPEG의 이전 복사본이 표시되었지만 복원을 시도하지는 않았습니다."
+      "h": "ad777f28eb21",
+      "t": "받는 기기의 각 폴더에서 버전 관리를 켜세요. 해당 기기에서 직접 삭제한 파일은 보존되지 않습니다.\n\n삭제한 JPEG의 이전 버전이 Syncthing에 표시됐지만, 복원은 시도하지 않았습니다."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",
@@ -297,12 +301,16 @@
       "t": "버전 복원"
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[2].t[0]": {
-      "h": "0d0042904a29",
-      "t": "데스크톱에서 사진을 삭제했다면 노트북에서 찾아보세요. 삭제 사항이 도착했을 때 노트북에서 버전 관리가 켜져 있었다면 사진이 남아 있을 수 있습니다. \n\n데스크톱은 자신이 삭제한 파일의 사본을 저장하지 않습니다."
+      "h": "e1a8a89a5dca",
+      "t": "데스크톱에서 사진을 삭제했다면 노트북에서 찾아보세요. 삭제 사항이 도착했을 때 노트북에서 버전 관리가 켜져 있었다면 사진이 남아 있을 수 있습니다."
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[3].t[0]": {
+      "h": "82c9eba88705",
+      "t": "데스크톱에서는 데스크톱에서 직접 삭제한 파일의 사본을 보존하지 않습니다."
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[4].t[0]": {
       "h": "a3759f5b1e4e",
-      "t": "Dropbox는 무료 Basic 요금제에서 삭제한 파일을 자동으로 30일 동안 보관한다고 안내합니다."
+      "t": "Dropbox는 무료 Basic 요금제에서 삭제된 파일을 자동으로 30일 동안 보관한다고 안내합니다."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.heading": {
       "h": "547ab142d584",
@@ -448,45 +456,41 @@
       "h": "efb9fa6cf311",
       "t": "Dropbox에서 삭제한 파일 복원하기"
     },
-    "hl:syncthing[0].text": {
-      "h": "891960efcdfa",
-      "t": "제가 사용하는 방식으로는 Dropbox를 쓰던 방식을 1:1로 대체합니다. 여러 기기에서 계속 동기화되는 파일 디렉터리이며, 중앙에 안정적으로 보관되는 사본을 정기적으로 스냅샷 백업합니다."
+    "orig:dropbox:perf.summary": {
+      "h": "29ef619ed14d",
+      "t": "Syncthing은 작은 파일 400개를 약 12초 만에 두 번째 폴더로 전송했습니다. Nextcloud는 44초가 걸렸습니다. 1 GiB 파일을 추가할 때는 Syncthing이 약 16초, Nextcloud가 42초 걸렸습니다.\n\n이 파일의 가운데 부분에서 8 MiB만 변경해도 파일 전체를 전송할 때와 거의 같은 시간이 걸렸습니다. Syncthing은 16초, Nextcloud는 41초가 걸렸습니다."
     },
-    "hl:syncthing[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+    "orig:dropbox:perf.scope": {
+      "h": "b2dbdd7905a0",
+      "t": "두 번째 폴더에 전체 사본이 생길 때까지 걸린 시간의 중앙값, 5회 측정 · 2026년 12월 26일"
     },
-    "hl:syncthing[1].text": {
-      "h": "e4ed1cfd4df6",
-      "t": "Dropbox에서 Syncthing으로 옮겼습니다. Syncthing이 더 안정적이었기 때문입니다. Dropbox는 데스크톱 기기끼리 동기화할 때도 가끔 불필요한 충돌을 만들었습니다."
+    "orig:dropbox:perf.method": {
+      "h": "0a12eddb47e3",
+      "t": "파일을 한 폴더에 넣은 순간부터 두 번째 데스크톱에 전체 사본이 생길 때까지 Syncthing 2.2.0과 Nextcloud Desktop 35.0.7의 시간을 측정했습니다. 체크섬으로 각 파일을 두 번 확인했습니다. 양쪽 기기는 논리 CPU 6개와 메모리 24 GiB씩 할당한 Linux 컴퓨터 한 대에서 실행했습니다. Nextcloud Server 35.0.4, MariaDB 12.3.4, Redis 8.12.2도 받는 쪽의 할당량을 함께 사용했습니다."
     },
-    "hl:syncthing[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
+    "orig:dropbox:perf.limits": {
+      "h": "e13a6acecb0d",
+      "t": "실행 순서를 번갈아 바꾸고 각 작업 전 대기 시간도 달리했습니다. Syncthing은 직접 연결을 사용했고, 전역 검색, 릴레이, NAT 통과, 사용량 보고서, 오류 보고서는 껐습니다. 확인 간격은 기본값으로 두었습니다. Syncthing은 로컬 변경 사항을 묶기 위해 10초를 기다립니다. Nextcloud Desktop은 기본적으로 30초마다 서버의 변경 사항을 확인합니다. 다음 확인 직전에 변경하면 직후에 변경했을 때보다 훨씬 빨리 도착할 수 있습니다."
     },
-    "hl:syncthing[2].text": {
-      "h": "b4c6cccdc1cb",
-      "t": "덧붙이자면 Syncthing은 정말 훌륭한 소프트웨어입니다. 다른 기기의 모든 파일을 중앙 PC로 동기화하고, 그곳에서 백업합니다."
+    "orig:dropbox:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 전체 실행 결과"
     },
-    "hl:syncthing[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+    "orig:dropbox:perf.note": {
+      "h": "76a68dc7e25e",
+      "t": "5회 측정에서 파일 400개는 Syncthing에서 12.0~13.9초, Nextcloud에서 32.4~55.8초 걸렸습니다. 1 GiB 파일은 Syncthing에서 15.6~18.4초, Nextcloud에서 30.1~54.1초 걸렸습니다. 파일을 수정한 뒤에는 Syncthing이 15.94~15.96초, Nextcloud가 28.6~52.6초 걸렸습니다."
     },
-    "hl:syncthing[3].text": {
-      "h": "b432264ff3c4",
-      "t": "iCloud Drive보다 SyncThing에서 동기화 충돌이 훨씬 더 자주 발생합니다."
+    "orig:dropbox:perf.short[3520c80bba8b]": {
+      "h": "715146fe9aae",
+      "t": "파일 400개"
     },
-    "hl:syncthing[3].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
+    "orig:dropbox:perf.short[2701d953871b]": {
+      "h": "2f609980e4a6",
+      "t": "1 GiB 파일"
     },
-    "hl:syncthing[4].text": {
-      "h": "a443b6822f94",
-      "t": "완벽하진 않고, 대부분 직접 관리하는 중앙 서버가 필요해요"
-    },
-    "hl:syncthing[4].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News, 2022"
+    "orig:dropbox:perf.short[56fe05ee2cbb]": {
+      "h": "7a0e9c553655",
+      "t": "8 MiB 수정"
     },
     "gr:reviews/syncthing:Dropbox:Compatibility.s": {
       "h": "5fce415a8fff",
@@ -517,22 +521,6 @@
       "t": "두 앱 모두 기존 파일을 동기화해요. 공유 링크, 이전 버전, 설정이 얼마나 잘 유지되는지는 테스트하지 않았어요."
     },
     "gr:reviews/syncthing:Syncthing:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
-    "gr:reviews/syncthing:Syncthing:Performance.s": {
-      "h": "648f5c34cbce",
-      "t": "Dropbox는 서버를 통해 파일을 전송하고 Syncthing은 기기 간에 직접 전송할 수 있어, 네트워크 경로에 따라 결과가 달라져요."
-    },
-    "gr:reviews/syncthing:Syncthing:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
-    "gr:reviews/syncthing:Nextcloud:Performance.s": {
-      "h": "bc543bc32349",
-      "t": "Nextcloud는 직접 운영하거나 비용을 내고 사용하는 서버에 파일 사본을 보관하므로, 동기화 시간은 대부분 해당 서버와 인터넷 연결 속도를 반영해요."
-    },
-    "gr:reviews/syncthing:Nextcloud:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
