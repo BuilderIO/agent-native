@@ -60,7 +60,7 @@ export const openslide: AppGuide = {
           app: "PowerPoint decks (.pptx import)",
           cells: [
             { status: "missing", text: "No importer found" },
-            "We found no PowerPoint importer in Open Slide 2.6.0’s source code. In our test of the Agent-Native version, dropping in one PowerPoint file downloaded a copy and added no slides.",
+            "Plan to rebuild existing slides. Dragging one PowerPoint file into the Agent-Native version downloaded a copy without adding any slides. We found no importer in Open Slide 2.6.0’s source code.",
           ],
         },
         {

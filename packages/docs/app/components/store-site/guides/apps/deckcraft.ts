@@ -44,7 +44,7 @@ export const deckcraft: AppGuide = {
   body: "**You can work on the whole talk or one slide at a time.** In DeckCraft for Mac, use the slide sorter to put the argument in order, then click a heading on a slide to rewrite it.",
   result:
     "When you’re cutting a talk for time, you can hide a slide without deleting it. Keep the longer explanation in the notes below the slide.",
-  snag: "Check an imported deck in the edition you’ll present from. In the web edition, only 12 of 19 decks looked right on the slides we checked, even though all 19 reopened in PowerPoint with our edit intact.",
+  snag: "Rehearse in the edition you’ll present from. All 19 decks kept our edit when we reopened them in PowerPoint, but the slides we checked looked right in only 12 decks in DeckCraft’s web edition.",
   comparison: "Features",
   tradeoff:
     "DeckCraft for Mac has slide layouts, tables, charts and comments. **Rehearse any slide that builds up one step at a time.** DeckCraft’s documentation lists only some of PowerPoint’s animation effects.",
@@ -60,7 +60,7 @@ export const deckcraft: AppGuide = {
           app: "PowerPoint file (.pptx)",
           cells: [
             { status: "partial", text: "12 of 19 files passed all steps" },
-            "In the web edition test, 12 looked right in DeckCraft, all 19 reopened in PowerPoint with our edit in place, and 18 copies looked right in PowerPoint.",
+            "Of the 19 decks, 12 looked right in DeckCraft’s web edition. Back in PowerPoint, all 19 kept our edit and 18 looked right.",
           ],
         },
         {
@@ -106,7 +106,7 @@ export const deckcraft: AppGuide = {
       "DeckCraft’s web edition passed all three steps with 12 of 19 published PowerPoint files: 12 looked right in DeckCraft, all 19 opened in PowerPoint with our edit in place, and 18 copies looked right in PowerPoint. We give a letter only from 20 files.",
     ],
     [
-      "Two AI models each judged pictures of five slides in each deck, not every slide. Where they disagreed, a third model decided. Two of the seven failing decks each failed only because of one picture that was decided 2 to 1. We’d planned 20 decks, but too few passed our checks for picture rights and private details, so this is a count, not a grade. The web edition replaced some installed fonts, such as Arial, and its Rescan Installed Fonts button loaded nothing in our test. A different font alone didn’t count as a fault, and we didn’t prove that fonts caused any fail.",
+      "Two AI models each judged pictures of five slides in each deck, not every slide. Where they disagreed, a third model decided. Two of the seven failing decks each failed only because of one picture that was decided 2 to 1. We’d planned 20 decks, but too few passed our checks for picture rights and private details, so this is a count, not a grade. The web edition replaced some installed fonts, such as Arial, and its Rescan Installed Fonts button loaded nothing in our test. A different font alone didn’t count as a fault, and we couldn’t tell whether font changes caused any of the layout problems.",
     ],
   ],
   original: "powerpoint",

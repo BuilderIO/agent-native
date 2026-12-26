@@ -77,7 +77,7 @@ export const memos: AppGuide = {
         },
       ],
     },
-    body: "**The Agent-Native version needs no setup**, but it keeps your notes on one Mac. Its export button may not work there, so check that the file really arrived.",
+    body: "**The Agent-Native version needs no setup**, but it keeps your notes on one Mac. Before you rely on an export, look for the ZIP file in your downloads. A message saying the export started doesn’t mean the file was saved.",
     evidence: {
       label: "What Memos can import and export",
       href: "https://usememos.com/docs/usage/export-import",

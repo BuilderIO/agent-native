@@ -68,7 +68,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "**All nine formulas we tried gave the right answer**, including XLOOKUP and FILTER, and a total updated when we changed a quantity. Check Univer’s list of supported formulas for the others your workbook needs.",
+            "**You can look up a price with XLOOKUP or narrow a list with FILTER.** Both worked, as did the other seven formulas we tried. When we changed a quantity, the total updated. Check Univer’s list if you rely on a particular Excel function.",
           ],
         },
       ],
