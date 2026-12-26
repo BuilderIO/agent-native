@@ -162,7 +162,6 @@ describe("store Highlights and plain-text stripping", () => {
       .at(0);
     assert.isDefined(section);
     expect(section).toContain("lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]");
-    // Heading and answer live in one left-column stack, not split across two columns.
     expect(section).toMatch(
       /<div class="grid min-w-0 content-start gap-3\.5"><h3[^>]*>Can I revise a part without redrawing it\?<\/h3><p/,
     );
