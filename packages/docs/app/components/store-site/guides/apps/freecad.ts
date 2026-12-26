@@ -76,14 +76,14 @@ export const freecad: AppGuide = {
           app: "SOLIDWORKS part (.sldprt) in",
           cells: [
             { status: "missing", text: "Refused all 10 tried, opening only" },
-            "Ask for a STEP copy. None of our native parts opened, and we didn’t try a native assembly.",
+            "**Ask for a STEP copy.** None of our native parts opened, and we didn’t try a native assembly.",
           ],
         },
         {
           app: "STEP part in, edited, saved, reopened",
           cells: [
             { status: "partial", text: "Editable, but colors can change" },
-            "Specify finishes on a drawing. Of three STEP parts we reopened after rounding their edges in FreeCAD, a motor horn lost its gold finish and a bearing insert turned gray. We didn’t test transferring sketches or assembly mates.",
+            "**Specify finishes on a drawing.** Of three STEP parts we reopened after rounding their edges in FreeCAD, a motor horn lost its gold finish and a bearing insert turned gray. We didn’t test transferring sketches or assembly mates.",
           ],
         },
         {
@@ -296,13 +296,15 @@ export const freecad: AppGuide = {
       quotes: [
         {
           text: "Then you just change a value (sketch dimension or global constant), hit rebuild, and everything regenerates fairly reliably.",
+          emphasis: "everything regenerates fairly reliably",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46792229",
         },
         {
-          text: "Solidworks crashing and losing my work or fiddling with file versioning with coworkers is super annoying.",
-          source: "Hacker News, 2024",
-          href: "https://news.ycombinator.com/item?id=40436417",
+          text: "Solidworks is an extremely difficult CAD system to learn.",
+          emphasis: "extremely difficult CAD system to learn",
+          source: "Family Woodworking, March 13, 2026",
+          href: "https://familywoodworking.org/forums/index.php?threads/f-360-paid-version.47182/post-568761",
         },
       ],
     },
@@ -313,21 +315,25 @@ export const freecad: AppGuide = {
       quotes: [
         {
           text: "It so far has suited all my needs as well as being significantly easier to use than the pre 1.0 versions.",
+          emphasis: "significantly easier to use",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46341391",
         },
         {
           text: "It now seems to be as robust in editing as solidworks or onshape is.. and is now quite usable.",
+          emphasis: "as robust in editing",
           source: "Hacker News, 2025, on version 1.0",
           href: "https://news.ycombinator.com/item?id=43174928",
         },
         {
           text: "For [non-EDA] CAD, I use SolidWorks, as I find FreeCAD (and OpenSCAD) is not in the same quality and user-experience tier.",
+          emphasis: "not in the same quality and user-experience tier",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47093023",
         },
         {
           text: "Now, if the random crashing were fixed, that would make a real difference for me...",
+          emphasis: "random crashing",
           source: "Hacker News, 2025, on version 1.0",
           href: "https://news.ycombinator.com/item?id=46344879",
         },

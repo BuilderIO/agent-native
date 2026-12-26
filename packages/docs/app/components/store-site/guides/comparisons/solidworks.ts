@@ -243,18 +243,21 @@ export const solidworks: GuideData = {
       quotes: [
         {
           text: "Then you just change a value (sketch dimension or global constant), hit rebuild, and everything regenerates fairly reliably.",
+          emphasis: "everything regenerates fairly reliably",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46792229",
         },
         {
-          text: "I've used both FreeCad and solidworks for hobby stuff. Solidworks will take you perhaps only one quarter of the time to produce parts of similar complexity.",
-          source: "Hacker News, 2024",
-          href: "https://news.ycombinator.com/item?id=40433035",
+          text: "SolidWorks can be very handy if you need to flatten shapes for cutting with a CNC.",
+          emphasis: "flatten shapes for cutting with a CNC",
+          source: "Graphic Design Forum, March 14, 2026",
+          href: "https://www.graphicdesignforum.com/t/bim-vs-traditional-cad-which-is-better/34261/4",
         },
         {
-          text: "Solidworks crashing and losing my work or fiddling with file versioning with coworkers is super annoying.",
-          source: "Hacker News, 2024",
-          href: "https://news.ycombinator.com/item?id=40436417",
+          text: "Solidworks is an extremely difficult CAD system to learn.",
+          emphasis: "extremely difficult CAD system to learn",
+          source: "Family Woodworking, March 13, 2026",
+          href: "https://familywoodworking.org/forums/index.php?threads/f-360-paid-version.47182/post-568761",
         },
       ],
     },
@@ -265,16 +268,19 @@ export const solidworks: GuideData = {
       quotes: [
         {
           text: "I gave it a photo of a pencil sketch and a paragraph; a few minutes later I had a 3D model.",
+          emphasis: "a few minutes later I had a 3D model",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50420951",
         },
         {
-          text: "SolidCraft was a godsend for my use case - mostly 3D printed solutions for problems around the house.",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=50793363",
+          text: "Editing stl files isn’t easy from most cad programs, but the convert options in solidcraft are the first that have made it somewhat easy.",
+          emphasis: "the first that have made it somewhat easy",
+          source: "Family Woodworking, November 29, 2026",
+          href: "https://familywoodworking.org/forums/index.php?threads/solidcraft.47694/post-573939",
         },
         {
           text: "I've also tried out Solidcraft recently, it is impressive software but very slow and I keep running into bugs, so FreeCAD still wins for now.",
+          emphasis: "very slow and I keep running into bugs",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50571969",
         },
@@ -287,21 +293,25 @@ export const solidworks: GuideData = {
       quotes: [
         {
           text: "It so far has suited all my needs as well as being significantly easier to use than the pre 1.0 versions.",
+          emphasis: "significantly easier to use",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46341391",
         },
         {
           text: "It now seems to be as robust in editing as solidworks or onshape is.. and is now quite usable.",
+          emphasis: "as robust in editing",
           source: "Hacker News, 2025, on version 1.0",
           href: "https://news.ycombinator.com/item?id=43174928",
         },
         {
           text: "For [non-EDA] CAD, I use SolidWorks, as I find FreeCAD (and OpenSCAD) is not in the same quality and user-experience tier.",
+          emphasis: "not in the same quality and user-experience tier",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47093023",
         },
         {
           text: "Now, if the random crashing were fixed, that would make a real difference for me...",
+          emphasis: "random crashing",
           source: "Hacker News, 2025, on version 1.0",
           href: "https://news.ycombinator.com/item?id=46344879",
         },
