@@ -509,6 +509,23 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Pin a file or hunk with Bookmark (B) in the review toolbar, then jump back to it from the rail.",
   },
+  "helio-arpeggio-patterns": {
+    intro:
+      "Play a selected chord as a pattern instead of writing the notes out one by one.",
+    points: [
+      "Five patterns are included: Up, Down, Up and down, Alberti and Sparkle, built from the chord’s lowest three tones.",
+    ],
+    howTo: "Select a chord, then apply one of the five arpeggio patterns.",
+  },
+  "helio-custom-scale": {
+    intro:
+      "Add a scale of your own to Helio’s scale picker, starting from an editable blues scale.",
+    points: [
+      "Use this if you haven’t added custom scales yet; the starting blues scale can be edited to your own notes.",
+    ],
+    howTo:
+      "Turn on Custom scale to add an editable blues scale to the scale picker, then adjust it.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
