@@ -976,8 +976,7 @@ export const gradeReasons: Partial<
     },
     Lucidchart: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because we don’t have a separate Lucidchart test account.",
+        sentence: "We haven’t tested this. It needs a Lucidchart account.",
         status: "Not tested",
       },
       Development: {
@@ -2506,8 +2505,7 @@ export const gradeReasons: Partial<
   "reviews/mermaid": {
     Lucidchart: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because we don’t have a separate Lucidchart test account.",
+        sentence: "We haven’t tested this. It needs a Lucidchart account.",
         status: "Not tested",
       },
       Development: {
