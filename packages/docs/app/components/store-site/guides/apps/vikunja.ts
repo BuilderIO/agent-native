@@ -51,7 +51,7 @@ export const vikunja: AppGuide = {
   snag: "Vikunja’s phone apps aren’t finished. The Android app is a test version, and the iPhone app isn’t out yet.",
   comparison: "Features",
   tradeoff:
-    "Vikunja gives you unlimited projects, a timeline and tasks on your own server. You give up Todoist’s finished phone apps and its smarter repeating dates, and someone has to run the server or pay for hosting.",
+    "Vikunja gives you **unlimited projects, a timeline and tasks on your own server**. You give up Todoist’s finished phone apps and its smarter repeating dates, and someone has to run the server or pay for hosting.",
   compatibility: {
     heading: "Can I move my Todoist tasks to Vikunja?",
     table: {

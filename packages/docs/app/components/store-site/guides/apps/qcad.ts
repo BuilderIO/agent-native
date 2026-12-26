@@ -10,22 +10,21 @@ export const qcad: AppGuide = {
   title: "QCAD Community review: Can it replace AutoCAD?",
   description:
     "QCAD Community is a free 2D drafting app for DXF drawings and scaled PDFs. Keep AutoCAD if clients need DWG files or editable sheet layouts.",
-  edition:
-    "Tested December 2026 · QCAD Community 27.1.0.0 on Linux (Debian 13.7)",
+  edition: "Tested December 2026",
   choice: "A free, open-source AutoCAD alternative for 2D drawings in DXF",
   reason:
     "QCAD Community suits 2D work you can deliver as a DXF drawing or a scaled PDF. If a client needs an editable DWG or a set of linked sheets, keep AutoCAD for that job.",
   verdict: {
     intro:
-      "Check which edition you’re using before you commit to a project. The standard download includes a timed Professional trial, so tools you rely on at first can disappear when it ends. This review covers Community on Linux.",
+      "**QCAD Community is a free 2D drafting app for precise DXF plans and single-sheet PDFs.** If you need DWG files or linked drawings, the Professional trial includes tools you’ll lose when it ends.",
     good: [
       "**Draft from measurements.** Enter lengths and angles directly instead of lining up each corner by eye.",
       "**Keep repeated details consistent.** A single change to a block updates every copy of that block.",
       "**Share a plan at a fixed scale.** You can set the scale for a single PDF sheet rather than shrinking the drawing to fit.",
     ],
     bad: [
-      "**DWG needs the paid edition.** Our free build reported that it couldn’t find a DWG importer. QCAD lists DWG support under Professional, so opening a client file during the trial can give you the wrong impression.",
-      "**Check the values attached to symbols before making a parts list.** On a build plate, all five attributes stayed in the saved DXF but lost their connection to the block.",
+      "**Check the edition before accepting a client’s DWG.** QCAD lists DWG support under Professional, and Community couldn’t find a DWG importer.",
+      "**Check the values attached to symbols before making a parts list.** Our DXF kept the values but lost their connection to the block.",
       "**Keep the original sheets.** Plan images disappeared from both paper spaces after saving and reopening the DXF. Sheet viewports require Professional.",
     ],
   },
@@ -99,7 +98,7 @@ export const qcad: AppGuide = {
     {
       kind: "images",
       id: "keyboard-drafting",
-      heading: "Can I place an edge precisely without using the mouse?",
+      heading: "Can I draw precisely from the keyboard?",
       body: "**Yes, you can set each corner of a straight run by typing coordinates, lengths and angles.** Wait for the intersection marker before adding a dimension or you can measure the wrong points.",
       images: [
         {
@@ -133,7 +132,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "scaled-sheets",
       heading: "Can you rely on a PDF for a scale drawing?",
-      body: "QCAD kept the scale accurate on a single-sheet PDF, but a fixed scale can push the drawing beyond the printable margins. Check the frame before sending it to print.",
+      body: "**QCAD kept the scale accurate on a single-sheet PDF**, but a fixed scale can push the drawing beyond the printable margins. Check the frame before sending it to print.",
       images: [
         {
           label: "QCAD, A3 print preview",
@@ -150,10 +149,13 @@ export const qcad: AppGuide = {
     },
   ],
   takeaway:
-    "**We’d use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** It’s a good fit if you type coordinates, repeat the same details and control the final print yourself. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD for jobs that have to come back as DWG.** If you depend on attributes or sheet layouts, start with a copy and check those details in the receiving app before you commit.",
+    "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** If symbols carry part numbers or the drawing has several layouts, check both in the receiving app before committing to a switch.",
   feedback:
-    "We built QCAD Community 27.1.0.0 from source on Linux and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window.",
+    "We built QCAD Community 27.1.0.0 from source on Linux (Debian 13.7) and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window.",
   method: [
+    [
+      "All five attributes on our build plate stayed in the saved DXF but lost their connection to the block.",
+    ],
     [
       "In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange.",
     ],
@@ -195,7 +197,7 @@ export const qcad: AppGuide = {
   questions: [
     [
       "Does QCAD Community have a time limit?",
-      "**The time limit belongs to the Professional trial.** QCAD says the usual download includes that trial. Community is the free edition. Check which edition is running before deciding a tool is included.",
+      "**Community has no time limit.** QCAD says the usual download includes a timed Professional trial, so check which edition is running before you rely on a tool.",
       "QCAD downloads and trial terms",
       "https://www.qcad.org/en/download",
     ],

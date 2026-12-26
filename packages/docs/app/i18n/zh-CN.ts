@@ -4220,6 +4220,8 @@ const zhCN = {
       "我们在自建的本地测试页面中只测试了 tldraw 和 Excalidraw，每张座位图有 3,240 个座位。AFFiNE 未参与此次测试。",
     drawioTimed:
       "draw.io 刚好达到 A 级。去掉第一轮后就会降至 B 级。每次去掉一轮，得分在 89.9 到 93.0 之间。我们用 8 张各有 3,240 个座位的座位图，将 draw.io 与 Excalidraw 进行比较，为 draw.io 评分。两个编辑器都在本地离线运行。Lucidchart 未参与此次测试。Excalidraw 的 A 级评分来自另一次与 tldraw 的对比测试。",
+    syncAppsTimed:
+      "我们在同一台 Linux 计算机的两个本地文件夹之间测试了 Syncthing 和 Nextcloud 的同步时间，包括等待应用发现更改的时间。我们没有测量网络速度，也没有测试 Dropbox 或 Google Drive。",
     databaseAppsTimed:
       "drawDB 和 ChartDB 的速度评分只比较这两款应用，测试用的是一个虚构的、有 2,000 张表的数据库。两者都在浏览器中运行，使用的是一台 Mac 上的副本。dbdiagram.io 没有参加这项测试。",
     noteAppsTimed:

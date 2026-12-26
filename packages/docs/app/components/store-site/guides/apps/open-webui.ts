@@ -164,7 +164,7 @@ export const openWebui: AppGuide = {
         },
       ],
     },
-    body: "Save pictures and attached files separately in either direction; another copy of Open WebUI can read an Open WebUI export.",
+    body: "**Save pictures and attached files separately** in either direction; another copy of Open WebUI can read an Open WebUI export.",
     evidence: {
       label: "Open WebUI’s guide to importing chats",
       href: "https://docs.openwebui.com/features/chat/files-import-export/",

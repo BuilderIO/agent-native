@@ -81,7 +81,7 @@ export const photocraft: AppGuide = {
   },
   compatibility: {
     heading: "Will your old PSDs look the same?",
-    body: "Text, Levels and Curves looked right in our small Mac samples. Check masks, pattern fills, Hue/Saturation layers, clipping with blend modes, 32-bit files and artboards before switching.",
+    body: "**Text, Levels and Curves looked right in our small Mac samples.** Check masks, pattern fills, Hue/Saturation layers, clipping with blend modes, 32-bit files and artboards before switching.",
     evidence: {
       label: "See all 26 results",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
@@ -166,7 +166,7 @@ export const photocraft: AppGuide = {
     { text: "The hue and brightness clips show PhotoCraft’s web edition." },
   ],
   activity:
-    "The activity chart includes automated code changes. It doesn’t tell you how many new features shipped.",
+    "The activity chart includes automated code changes. **It doesn’t tell you how many new features shipped.**",
   original: "photoshop",
   reports: [photoshopReports],
   stories: [

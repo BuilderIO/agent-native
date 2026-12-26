@@ -17,6 +17,7 @@ import {
 import { guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviews } from "./guides";
+import { startScreens } from "./guides/capcut-performance";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -417,8 +418,9 @@ it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
   expect(speed("drawdb")).toBeCloseTo(68.2928, 2);
   expect(speed("chartdb")).toBeCloseTo(55.6566, 2);
   expect(summary).toContain("ChartDB was quicker after importing the SQL file");
-  expect(summary).toContain("Small diagrams may feel very different.");
-  expect(summary).toContain("dbdiagram.io wasn’t in this test.");
+  // oracle-change: The summary was rewritten; it still limits the result to these diagrams and leaves dbdiagram.io out.
+  expect(summary).toContain("Smaller diagrams may behave differently.");
+  expect(summary).toContain("We didn’t time dbdiagram.io.");
 });
 
 // oracle-change: The Typora guide has its own page now, without the ungraded StackEdit timings.
@@ -633,42 +635,69 @@ it.each([
   );
 });
 
-// oracle-change: Kdenlive joined CapCut and Shotcut on December 25, with the same four jobs.
-it("grades the three timed apps on CapCut and explains the Opening message", () => {
+// oracle-change: FilmCraft joined the CapCut test on December 26, with the same four jobs.
+it("grades the four timed apps on CapCut and names the different starting screens", () => {
   const guide = alternatives.find((page) => page.slug === "capcut");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
   const trial = fieldwork?.trial;
   assert(trial);
-  expect(originalScores.performance).toBe(100);
+  expect(originalScores.performance).toBeCloseTo(67.6, 2);
+  expect(originalScores.performanceNote).toBe(
+    "CapCut opens projects from its home screen and builds its editor in that time. The other three already had an empty editor open. Without the opening job, CapCut would get a B. CapCut had an A before FilmCraft joined, because the score compares each app with the fastest app in each job.",
+  );
   const timed = rows.filter((row) => row.performance !== null);
-  expect(timed.map((row) => row.app).sort()).toEqual(["Kdenlive", "Shotcut"]);
-  const speed = (app: string) =>
-    timed.find((row) => row.app === app)?.performance;
-  expect(speed("Shotcut")).toBeCloseTo(43.23, 2);
-  expect(speed("Kdenlive")).toBeCloseTo(27.07, 2);
-  expect(trial.pairedGradeNotice).toContain("B for CapCut and C for Shotcut");
+  expect(timed.map((row) => row.app).sort()).toEqual([
+    "FilmCraft",
+    "Kdenlive",
+    "Shotcut",
+  ]);
+  const speed = (app: string) => timed.find((row) => row.app === app);
+  expect(speed("FilmCraft")?.performance).toBeCloseTo(92.85, 2);
+  expect(speed("Shotcut")?.performance).toBeCloseTo(28.06, 2);
+  expect(speed("Kdenlive")?.performance).toBeCloseTo(17.57, 2);
+  expect(speed("Shotcut")?.performanceNote).toContain("a C (52.9)");
+  expect(originalScores.performanceNote).not.toContain("Opening");
   const view = render(
     <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
   );
   // oracle-change: The result now comes first and how we timed it is in the details.
   expect(
     view
-      .getByText(/We timed opening until/, { selector: "p" })
+      .getByText(/We timed FilmCraft 0\.21\.1/, { selector: "p" })
       .closest("details"),
   ).toBeTruthy();
-  // oracle-change: The summary explains the message now, not the name of the step.
-  expect(
-    view.getByText(/Shotcut’s opening time includes that message\./),
-  ).toBeTruthy();
+  expect(view.getByText(new RegExp(startScreens))).toBeTruthy();
+});
+
+it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut Pro pages", () => {
+  const capcut = alternatives.find((page) => page.slug === "capcut");
+  assert(capcut);
+  const source = guideScores(capcut).rows.find(
+    (row) => row.app === "FilmCraft",
+  );
+  assert(source && source.performance !== null);
+  for (const slug of ["premiere-pro", "final-cut-pro"]) {
+    const guide = alternatives.find((page) => page.slug === slug);
+    assert(guide);
+    const row = guideScores(guide).rows.find(
+      (item) => item.app === "FilmCraft",
+    );
+    expect(row?.performance).toBe(source.performance);
+    expect(row?.performanceNote).toContain(startScreens);
+    expect(row?.performanceNote).toContain("its Mac app");
+  }
+  const review = reviews.find((item) => item.id === "filmcraft");
+  assert(review);
+  const { score } = reviewReport(review);
+  expect(score.performance).toBe(source.performance);
+  expect(score.performanceNote).toContain(startScreens);
 });
 
 it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {
   const guide = alternatives.find((page) => page.slug === "capcut");
   assert(guide);
-  const { rows, fieldwork } = guideScores(guide);
-  const limit = fieldwork?.trial?.scope;
-  assert(limit);
+  const { rows } = guideScores(guide);
   for (const id of ["kdenlive", "shotcut"]) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
@@ -680,7 +709,10 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
     expect(score.performanceNote).toContain(
       `${review.name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
     );
-    expect(score.performanceNote).toContain(limit);
+    // Shotcut’s message is said at Shotcut’s grade only.
+    expect(score.performanceNote?.includes("“Opening” message")).toBe(
+      id === "shotcut",
+    );
     const app = { id, name: review.name, icon: id + ".png" };
     const { container } = render(
       <MemoryRouter>
@@ -798,8 +830,9 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("invokeai")).toBeCloseTo(99.87, 2);
   expect(speed("comfyui")).toBeCloseTo(94.476, 2);
+  // oracle-change: The takeaway still gives the one-minute minimum for both apps on comparable hardware.
   expect(fieldwork?.trial?.summary).toContain(
-    "On this Mac, each picture still took at least a minute in both.",
+    "at least a minute per picture in either app on a Mac like ours",
   );
   const review = reviews.find((item) => item.id === "comfyui");
   assert(review);

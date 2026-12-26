@@ -299,7 +299,7 @@ export const opencode: AppGuide = {
         },
       ],
     },
-    body: "Before you let OpenCode change a real project, set separate permission rules for file edits and commands. The last matching rule wins.",
+    body: "Before you let OpenCode change a real project, **set separate permission rules for file edits and commands**. The last matching rule wins.",
     evidence: {
       label: "How OpenCode reads project instructions",
       href: "https://opencode.ai/docs/instructions/",

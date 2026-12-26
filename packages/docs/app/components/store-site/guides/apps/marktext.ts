@@ -50,7 +50,7 @@ export const marktext: AppGuide = {
   snag: "If you share those files through Git, check what changed before you send them on. MarkText can rewrite spacing outside the paragraph you edited.",
   comparison: "Features",
   tradeoff:
-    "MarkText costs nothing, gives you Typora’s way of writing and can open several folders in one window, but a Mac’s check rejected its download while accepting Typora.\n\nMarkText also sometimes changes text or spacing outside the part you edited.",
+    "MarkText costs nothing, gives you Typora’s way of writing and **can open several folders in one window**, but a Mac’s check rejected its download while accepting Typora.\n\nMarkText also sometimes changes text or spacing outside the part you edited.",
   compatibility: {
     heading: "Can MarkText open my Typora files?",
     table: {

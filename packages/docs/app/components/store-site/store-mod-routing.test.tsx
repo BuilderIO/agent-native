@@ -16,6 +16,7 @@ import { canonicalPathForPath } from "../docs-seo";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import commandMods from "./store-command-mods.json" with { type: "json" };
 import { isReleased, storeApps, withdrawnMods } from "./store-content";
+import { stripHighlights } from "./store-highlights";
 import { storeModMeta } from "./store-meta";
 import { modBenefits } from "./store-mod-benefits";
 import * as eligibility from "./store-mod-details";
@@ -104,12 +105,20 @@ it.each(published)(
     const path = "/apps/mods/" + mod.id + "/";
     const { router, heading } = await openMod(mod.id);
     const benefits = modDetail(mod) ? undefined : modBenefits(mod.id, "en-US");
-    // oracle-change: Short listings use the same introduction and results as guides.
-    for (const summary of benefits ? [benefits] : []) {
-      expect(screen.getAllByText(summary.intro)).toHaveLength(1);
-      for (const point of summary.points)
-        expect(screen.getByText(point).tagName).toBe("LI");
-      expect(screen.getByText(summary.howTo)).toBeTruthy();
+    // oracle-change: Inline emphasis splits text nodes. Each complete line must appear once, without markers.
+    expect(document.body.textContent).not.toContain("**");
+    if (benefits) {
+      const line = (text: string) =>
+        screen.getByText(
+          (_, node) => node?.textContent === stripHighlights(text),
+          {
+            selector: "p, li",
+          },
+        );
+      expect(line(benefits.intro).tagName).toBe("P");
+      for (const point of benefits.points)
+        expect(line(point).tagName).toBe("LI");
+      expect(line(benefits.howTo).tagName).toBe("P");
     }
     // oracle-change: The listing heading identifies the installed command.
     expect(heading.textContent).toBe(modName(mod.id));

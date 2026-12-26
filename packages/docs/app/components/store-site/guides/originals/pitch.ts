@@ -46,8 +46,8 @@ export const pitch: OriginalGuide = {
     {
       kind: "images",
       id: "deckcraft-fonts-in-deckcraft",
-      heading: "Will the headings still fit on every slide?",
-      body: "Scan the thumbnails for tight headings, then open those slides at full size. **DeckCraft for Mac uses installed fonts.** Its documentation warns that the web edition can display boxes instead of Arabic or Hebrew letters. One Mac user also reported trouble with an Arabic font.",
+      heading: "Will my headings still fit?",
+      body: "**Check tight headings at full size.** DeckCraft for Mac uses installed fonts, though a user reported trouble with an Arabic font.\n\nDeckCraft warns that the web editor can show boxes in place of Arabic or Hebrew letters.",
       images: [
         {
           label: "DeckCraft for Mac with the whole talk in view",

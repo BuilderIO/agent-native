@@ -17,9 +17,9 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       text: "Excel template: Microsoft",
     },
   ],
-  lead: "**Keep Google Sheets if your team edits one shared spreadsheet.** GridCraft and LibreOffice Calc let you work on a downloaded Excel file, but check your formulas before you rely on the copy.",
+  lead: "**GridCraft and LibreOffice Calc suit spreadsheets you keep on your own computer.** Stay with Google Sheets for shared budgets, live updates from other files or a team that needs to undo changes.",
   overview:
-    "**GridCraft** suits spreadsheets only you use, kept as Excel files on your computer. **Univer Sheets** is for developers who want a spreadsheet inside their own app. **LibreOffice Calc** is the free spreadsheet in the LibreOffice suite, for Excel files you keep yourself.",
+    "GridCraft suits spreadsheets only you use, kept as Excel files on your computer. **Univer Sheets is for developers who want a spreadsheet inside their own app.** LibreOffice Calc is the free spreadsheet in the LibreOffice suite, for Excel files you keep yourself.",
   original: {
     intro:
       "The spreadsheet from Google that **a whole team can open from one link**.",
@@ -104,7 +104,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   apps: {
     gridcraft: {
       intro:
-        "GridCraft is free and open source. **Get installs the web edition**, which saves your work as Excel files.",
+        "GridCraft is a free editor for personal spreadsheets. Saving downloads an Excel file, so **your changes won’t update the original Google Sheet**.",
       slides: [
         clipSlide(gridcraftEdit),
         clipSlide(gridcraftFill),
@@ -118,14 +118,14 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "GridCraft handles everyday sheets you keep to yourself, but formulas that only Google has don’t keep working after the move.",
+          "A sales list or budget can work well as a separate file. Check any totals that depend on Google’s formulas before you use them.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel, with no account in the way.",
           "**Simple formulas can keep working.** In a workbook we modeled on a Google Sheets download, GridCraft’s command-line tool recalculated SUM and a FILTER with one condition correctly.",
           "**You can summarize sales by region or month.** GridCraft’s separate Mac app gave the same PivotTable totals as Excel.",
         ],
         bad: [
-          "**A total can look right and still be wrong.** In our sample, GridCraft’s command-line tool kept the old QUERY result without warning after a value changed. A FILTER with two conditions also gave the wrong total.",
+          "**A total can look right and still be wrong.** GridCraft’s command-line tool kept an old QUERY result without warning and returned the wrong total for a two-condition FILTER.",
           "**It’s for one person at a time.** Save downloads a copy, so anyone using the original Google Sheets link won’t see your changes, and two people’s copies have to be combined by hand.",
           "**There’s no version history to fall back on.** Save a copy before making big changes so you have a way back.",
         ],
@@ -145,8 +145,8 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "What happens to QUERY and IMPORTRANGE formulas in GridCraft?",
-            a: "In our sample workbook, GridCraft’s command-line tool kept the old QUERY result instead of updating it. GridCraft’s documentation says to expect the same for IMPORTRANGE. Rewrite any formulas that need to update. **Check FILTER and SORT too.** In the same tool, filtering on two conditions gave the wrong total, and sorting from high to low gave an error.",
+            q: "Will Google formulas still update?",
+            a: "**Rewrite formulas that need to stay current.** GridCraft’s command-line tool kept the old QUERY result after a value changed, and GridCraft says to expect the same with IMPORTRANGE.\n\n**Check FILTER and SORT too.** Filtering on two conditions gave a wrong total, and sorting from high to low returned an error.",
             sources: [
               [
                 "GridCraft on files from Google Sheets",
@@ -191,7 +191,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     },
     univer: {
       intro:
-        "Univer Sheets is a free, open-source spreadsheet for developers building a web app. Live editing costs extra.",
+        "Univer Sheets is a free, open-source spreadsheet for developers building a web app. **Live editing costs extra.**",
       slides: [
         {
           src: "/store-preview/workflows/office-univer.webp",
@@ -249,7 +249,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     },
     libreoffice: {
       intro:
-        "**LibreOffice Calc is a free spreadsheet app that opens Excel files on your computer.** Calc’s file and speed grades come from our Excel tests. We haven’t tried a Google Sheets download in Calc, so check your totals before you switch.",
+        "LibreOffice Calc is a free spreadsheet app that opens Excel files on your computer. Calc’s file and speed grades come from our Excel tests. We haven’t tried a Google Sheets download in Calc, so **check your totals before you switch**.",
       slides: [
         {
           src: "/store-preview/guides/excel/dash-libreoffice.webp",
@@ -258,7 +258,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Much of the everyday spreadsheet work is there, but the sharing and Google services around a sheet are not.",
+          "Calc gives you formulas, PivotTables and print controls in one free spreadsheet. You’ll need a different way to work together because the downloaded copy no longer follows the Google link.",
         good: [
           "**You get a whole office suite for free,** with a word processor and slides beside the spreadsheet.",
           "**Everyday work is covered.** LibreOffice’s documentation covers formulas, sorting and filtering, freezing panes, conditional formatting, PivotTables and print choices.",
@@ -331,7 +331,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     },
   ],
   compatibility: {
-    heading: "What happens to a Google Sheet you download?",
+    heading: "What survives a download?",
     table: {
       takeaway: "Check the copy's totals before deleting the Google original.",
       columns: ["Excel download", "Live sharing", "What to expect"],
@@ -364,7 +364,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       caption:
         "GridCraft’s command-line tool opened 8 of 10 published Excel workbooks correctly. We checked opening only. Get installs the web edition. In a separate test, 7 of 20 Excel workbooks looked right in Calc and back in Excel with our edit intact. Neither file grade measures a Google Sheets download.",
     },
-    body: "**Moving suits a sheet that’s finished or only yours.** A live team sheet loses its sharing, version history and Apps Script macros, because the Excel download is only a copy.",
+    body: "**Move a personal sheet only after you’ve checked the totals.** An Excel download leaves sharing, version history and Apps Script macros with Google.\n\nOur file grades come from Excel workbooks, so they can’t tell you whether your Google Sheets formulas will survive.",
     evidence: {
       label: "Google on downloading a sheet",
       href: "https://support.google.com/docs/answer/9331167?hl=en",

@@ -8,6 +8,7 @@ import type { Mod } from "./store-mods-data";
 
 function normalize(text: string) {
   return text
+    .replace(/\*\*/g, "")
     .normalize("NFKC")
     .toLowerCase()
     .replace(/[-_\s]+/g, " ")

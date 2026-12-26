@@ -28,7 +28,7 @@ export const openpencil: AppGuide = {
       "**AI is optional.** OpenPencil lists paid service keys and a desktop connection to ChatGPT, neither of which we tried.",
     ],
     bad: [
-      "**Clients can’t click through a flow.** Switches and menus can respond in a preview and you can present slides, but only Figma and FigCraft link whole screens in this comparison.",
+      "**Clients can’t click through a flow.** Switches and menus can respond in a preview and you can present slides, but use Figma or FigCraft to link whole screens.",
       "**Check the design in Figma before signing off.** Files that looked different in OpenPencil often looked right again in Figma.",
       "**Pictures can disappear or lose color.** We saw two gray boxes and a missing Figma logo in one design, and five cyclists in black silhouette where FigCraft showed colored shirts in another.",
       "**Building a design system takes extra work.** You can’t replace text across a design, create new text and color styles or connect to Figma’s libraries.",
@@ -117,7 +117,7 @@ export const openpencil: AppGuide = {
         },
       ],
     },
-    body: "OpenPencil’s guide warns that colors, text and parts of components can change in complex designs even if you didn’t edit them.",
+    body: "OpenPencil’s guide warns that **colors, text and parts of components can change** in complex designs even if you didn’t edit them.",
     evidence: {
       label: "OpenPencil’s note on Figma files",
       href: op + "reference/file-format",
@@ -154,7 +154,7 @@ export const openpencil: AppGuide = {
         text: "Figma’s MCP guide",
         href: "https://github.com/figma/mcp-server-guide",
       },
-      ". We didn’t run either server.",
+      ". OpenPencil’s local server needs the desktop app or a development setup. It doesn’t run in the web edition Get installs. We didn’t run either server.",
     ],
     [
       "We based the feature ratings on ",
@@ -279,7 +279,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "Figma shows CSS, with the last line cut off here. OpenPencil’s web edition shows Design JSX.",
+            "Figma shows CSS, with the last line cut off here. OpenPencil shows Design JSX.",
           ],
         },
         {
@@ -289,7 +289,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "**If you use an AI coding assistant, the edition matters.** Figma’s MCP server can pass it a design, while OpenPencil’s local MCP server needs the desktop app or a development setup and doesn’t run in the web edition Get installs.",
+            "**OpenPencil needs a separate setup for MCP.** Figma and OpenPencil both offer MCP servers that can pass a design to an AI coding assistant.",
           ],
         },
         {

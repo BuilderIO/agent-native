@@ -70,7 +70,7 @@ export const opendaw: AppGuide = {
         },
       ],
     },
-    body: "For a bass line you want to rewrite, export its clip from Live as MIDI. To keep a synth’s sound, export the track as audio and give every audio track the same starting point so they line up in openDAW.",
+    body: "For a bass line you want to rewrite, **export its clip from Live as MIDI**. To keep a synth’s sound, export the track as audio and give every audio track the same starting point so they line up in openDAW.",
     evidence: {
       label: "Exporting audio and MIDI from Ableton Live",
       href: "https://www.ableton.com/en/manual/managing-files-and-sets/",

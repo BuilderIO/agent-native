@@ -4,7 +4,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dropboxAlternatives: AlternativesGuide = {
   slug: "dropbox",
-  lead: "Save a photo to Dropbox and you can open it on a borrowed computer or send a client a link. **Nextcloud** does that too, but you run the server yourself or pay a company to run it. If all you need is the same folder on your own laptop and desktop, **Syncthing** does that for free without a server.",
+  lead: "Save a photo to Dropbox and you can open it on a borrowed computer or send a client a link. **Nextcloud** does that too, but **you run the server yourself or pay a company to run it**. If all you need is the same folder on your own laptop and desktop, **Syncthing** does that for free without a server.",
   overview:
     "**Where will your photos be when your laptop is off?** Dropbox keeps an online copy after you upload them. Nextcloud keeps one on your server, at home or with a hosting company. Syncthing’s documentation says your devices exchange files with each other, so another device needs a copy before you shut down.",
   original: {
@@ -42,7 +42,7 @@ export const dropboxAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**Dropbox is still the easiest of the three when you want your files everywhere and a link a client can open, but a photo library can outgrow the free 2 GB.**",
+        "**Dropbox is still the easiest of the three when you want your files everywhere and a link a client can open**, but a photo library can outgrow the free 2 GB.",
       good: [
         "**Clients can open a link without signing up.** A view-only link lets them read a file without changing your copy.",
         "**You get a second chance after a deletion.** Dropbox says even the free Basic plan lets you restore a deleted file for 30 days.",
@@ -185,7 +185,7 @@ export const dropboxAlternatives: AlternativesGuide = {
       bad: "**Two devices have to be online together to sync.** If you close your laptop too soon, the changes wait. Syncthing has no download link to send a client.",
       review: {
         intro:
-          "**Syncthing is a good Dropbox replacement for keeping your own computers in step, but not for sharing files with anyone else.**",
+          "**Syncthing is a good Dropbox replacement for keeping your own computers in step**, but not for sharing files with anyone else.",
         good: [
           "**Your files stay on your devices.** Syncthing says it encrypts transfers, even when a relay has to pass the data along.",
           "**There’s no storage subscription.** Your drives set the limit. Share a photo library with your desktop and leave it off your laptop if space is tight.",

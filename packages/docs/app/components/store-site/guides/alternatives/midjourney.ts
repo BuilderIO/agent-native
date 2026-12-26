@@ -10,14 +10,14 @@ export const midjourneyAlternatives: AlternativesGuide = {
     { text: "Midjourney pictures: made with an older version." },
     { text: "ComfyUI picture: no AI model used." },
   ],
-  lead: "If you like starting with a prompt in Midjourney, InvokeAI gives you a familiar place to type and a canvas for corrections. Choose ComfyUI if you want to change the steps and reuse them on the next picture.",
+  lead: "**Choose InvokeAI to make and retouch pictures from a prompt**, or ComfyUI to reuse a sequence of edits. Both let you work locally if you supply the model and enough computing power.",
   original: {
     intro:
-      "Describe the scene in a sentence and let Midjourney fill in the details.",
+      "Describe the scene in a sentence and **let Midjourney fill in the details**.",
     unique:
       "Midjourney has a look of its own, and it can learn yours. **Rank pictures to build a style profile** you can use with new prompts.",
-    good: "**You can start with a vague idea.** Try “a blue enamel kettle in soft window light.” You don’t have to set up a model first.",
-    bad: "**Getting one exact detail right can take several tries.** A reference picture gives Midjourney inspiration. We haven’t tested how closely it follows one.",
+    good: "**You can start with a vague idea.** Describe a scene such as a blue enamel kettle in soft window light without setting up a model first.",
+    bad: "**Getting an exact detail right may take several tries.** A reference gives Midjourney inspiration, but we haven’t tested how closely it follows one.",
     slides: [
       {
         src: "/store-preview/guides/midjourney/castle-midjourney.webp",
@@ -51,7 +51,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         "**You can fix part of a picture.** If the castle looks right but the tower looks wrong, erase just the tower in the editor and try again.",
       ],
       bad: [
-        "**It doesn’t always listen.** Ask for three red chairs by a window and you may love the light but still be a chair short. One user found other models followed the details of a prompt more closely.",
+        "**Small details can go missing.** One user found other models followed the prompt more closely, so check details such as the number of chairs in a room.",
         "**A seed won’t save the whole recipe.** Keep the prompt, model version and settings too if you plan to come back to a picture.",
         "**The subscription adds up.** Midjourney Basic costs $10 a month, or $96 if you pay for a year.",
       ],
@@ -85,7 +85,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I use a picture as a starting point in Midjourney?",
-          a: "Yes. Give Midjourney a reference picture and describe what you want to make. It uses the picture as inspiration, so leave room for the details to change.",
+          a: "Give Midjourney a reference picture and describe the scene. Expect details to change because it uses the picture as inspiration.",
           sources: [
             [
               "Using reference pictures",
@@ -95,7 +95,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I make a Midjourney picture larger?",
-          a: "Yes. Midjourney offers creative upscaling. Compare the two versions before you send one to print.",
+          a: "Yes, Midjourney offers creative upscaling. Compare the two versions before sending one to print.",
           sources: [
             [
               "Midjourney’s upscalers",
@@ -119,11 +119,11 @@ export const midjourneyAlternatives: AlternativesGuide = {
   apps: {
     invokeai: {
       intro:
-        "A free, open-source picture maker that runs on your own computer, with a form for making pictures and a canvas for fixing them.",
+        "InvokeAI gives you a prompt box for making pictures and **a canvas for changing just the parts you choose**. It’s free and open source.",
       unique:
         "Every picture keeps its own settings inside the file. **Recall all brings back its model, words and starting number**, ready to change one thing.",
-      good: "**You start from a form, not a wiring diagram.** Pick a model, write the prompt and set the size, then press Invoke. Its Model Manager installs a starter model for you.",
-      bad: "**There is still a model to download first.** Until a model that can generate is installed, InvokeAI cannot make a picture for you. A starter bundle installs in one click, but large models take a while.",
+      good: "**Start with a form.** Choose a model, describe the picture and set its size.",
+      bad: "**Download a model before making your first picture.** Model Manager offers a starter bundle in one click, but large downloads take time.",
       slides: [
         {
           src: "/store-preview/guides/midjourney/kettle-invokeai.webp",
@@ -147,9 +147,9 @@ export const midjourneyAlternatives: AlternativesGuide = {
           "**Client work can stay on your computer.** With a local model, prompts and pictures stay on your machine, and the internet is needed only to download the model.",
         ],
         bad: [
-          "**Expect a sign-in on your own computer.** Version 7 asks for a local administrator account by default. The account stays on your own server, and the email can be left empty.",
-          "**Your computer sets the pace.** All Apple silicon Macs work, with 16 GB or more of memory recommended, and larger models need more. Its makers call its new video feature a prototype.",
-          "**A style file is yours to add.** Midjourney can build a look from pictures you rank. In InvokeAI, choose a style file (a concept or LoRA) made for your model family.",
+          "**Expect a local sign-in by default.** The administrator account stays on your server and doesn’t require an email address.",
+          "**Allow enough memory.** The makers recommend at least 16 GB on Apple silicon Macs and more for larger models, and describe video support as a prototype.",
+          "**Choose a style file for your model family.** Instead of ranking pictures as you would in Midjourney, add a matching concept or LoRA.",
         ],
         questions: [
           {
@@ -164,7 +164,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Do I need an account for InvokeAI?",
-            a: "Version 7 asks you to create a local administrator account the first time you open it, and then to sign in with a username or email and a password. The account lives on your own server, not with a provider, and the email can be left empty. Its makers also describe a single-user mode you can return to.",
+            a: "InvokeAI 7 normally asks you to create a local administrator account, then sign in with a username or email and a password. Email is optional, and its makers describe how to return to single-user mode.",
             sources: [
               [
                 "InvokeAI installation",
@@ -178,7 +178,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Where do a picture’s settings go when I save it?",
-            a: "They travel inside the file. Every InvokeAI picture stores the settings used to make it inside the file itself, so the words and settings come with it when you download it, and Recall all can bring them back.",
+            a: "The file includes your prompt and settings when you download it. Recall all can restore them, so check what you’re sharing before sending the picture.",
             sources: [
               [
                 "InvokeAI on recalling settings from a picture",
@@ -188,7 +188,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Can InvokeAI make a picture larger?",
-            a: "Yes. Its Upscale panel enlarges an image with an upscaler model first. In Refine mode, a main model then runs a short pass over the result to add detail that fits your prompt.",
+            a: "Yes, Upscale enlarges the picture with a dedicated model. Refine can then add detail based on your prompt.",
             sources: [
               [
                 "InvokeAI upscaling",
@@ -201,7 +201,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
     },
     comfyui: {
       intro:
-        "A free, open-source app that lets you choose the model and connect the steps that turn your words into a picture.",
+        "A free, open-source app that lets you **choose the model and connect the steps** that turn your words into a picture.",
       unique:
         "A PNG from ComfyUI can remember how it was made. **Drag it back onto the canvas to reopen the recipe**, ready to change.",
       good: "**You can reuse the work.** Once you’ve settled on a size for your shop’s product photos, use the same steps for the next delivery. With a local model you can work offline, too.",
@@ -217,16 +217,16 @@ export const midjourneyAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "ComfyUI looks like a wiring diagram. **Follow the lines to see how the picture comes together.**",
+          "**Follow the lines to see how the picture comes together.** You can change one step and keep the rest for the next picture.",
         good: [
           "**You can fix one thing at a time.** If the picture needs to fit a tall book cover, change the dimensions and leave the words and model alone.",
           "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",
           "**Client work can stay on your computer.** Once you have the model and files you need, you can work offline.",
         ],
         bad: [
-          "**The first canvas can be baffling.** Start with a template. It lists the model files you’ll need to make the picture.",
+          "**Start with a template.** It shows how the steps connect and lists the model files you need.",
           "**Your computer sets the pace.** Before you promise a client a whole set of illustrations, try making one at the size you’ll deliver.",
-          "**An update can interrupt a job.** A Windows user reported problems with ComfyUI updates. If a deadline is close, finish the job first.",
+          "**Leave updates until after a deadline.** A Windows user reported problems updating ComfyUI.",
         ],
         quotes: [
           {
@@ -263,7 +263,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Do I need an NVIDIA graphics card for ComfyUI?",
-            a: "No. ComfyUI also supports some AMD and Intel cards. On a Mac, ComfyUI Desktop needs an Apple chip and at least 8 GB of memory. ComfyUI recommends 16 GB. Larger models may need more.",
+            a: "Some AMD and Intel cards also work. On a Mac, ComfyUI Desktop requires an Apple chip and at least 8 GB of memory, with 16 GB recommended and more for larger models.",
             sources: [
               [
                 "ComfyUI’s requirements",
@@ -277,7 +277,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I copy someone else’s ComfyUI recipe?",
-            a: "Yes, if the recipe is still in the PNG. Drop it onto the canvas to open the steps. If nothing appears, ask for the workflow file. You’ll also need the models and add-ons it uses.",
+            a: "Drop the PNG onto the canvas to recover any workflow stored inside. If nothing appears, ask for the workflow file and make sure you also have the required models and add-ons.",
             sources: [
               [
                 "ComfyUI’s workflow guide",
@@ -287,7 +287,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Can ComfyUI make videos?",
-            a: "Yes, with a video model. Allow plenty of time and memory. One person used nearly all the computer’s memory turning a photo into a clip. Another spent over an hour making nine seconds of video on a MacBook Pro.",
+            a: "Yes, but video models need time and memory. One user nearly ran out of memory animating a photo, and another spent over an hour making nine seconds of video on a MacBook Pro.",
             sources: [
               [
                 "Making a clip from a photo",
@@ -316,7 +316,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
     heading: "Can you bring your Midjourney pictures with you?",
     table: {
       takeaway:
-        "Bring the prompt and settings with the picture, and expect to rebuild the steps in the new tool.",
+        "**Bring the prompt and settings with the picture**, and expect to rebuild the steps in the new tool.",
       columns: [
         "Finished Midjourney picture",
         "Pictures you make in the new app",
@@ -349,12 +349,12 @@ export const midjourneyAlternatives: AlternativesGuide = {
       caption:
         "A finished Midjourney picture doesn’t contain a workflow to edit and send back.",
     },
-    body: "**Keep the prompt as well as the picture.** If you share an InvokeAI or ComfyUI file, the recipient may be able to see the settings stored inside it.",
+    body: "Keep the prompt as well as the picture. If you share an InvokeAI or ComfyUI file, the recipient may be able to see the settings stored inside it.",
     evidence: {
       label: "How ComfyUI saves a workflow",
       href: "https://docs.comfy.org/basic-concepts/workflow",
     },
   },
   overview:
-    "In Midjourney you write a sentence and pick from the results. In InvokeAI you fill in a panel and fix parts of the picture on a canvas. In ComfyUI you can see each step, from the first words to the finished file. **InvokeAI is the gentler first step on your own computer. ComfyUI gives you more to change, and more to learn.**",
+    "Midjourney handles the setup so you can concentrate on choosing between pictures. InvokeAI gives you a form and a canvas for corrections, while ComfyUI lets you change each step from the prompt to the final file.",
 };

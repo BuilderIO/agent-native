@@ -51,9 +51,9 @@ import { reviewCopy as copy } from "./store-review-data";
 import { developmentReasons, gradeColumns } from "./store-scoring";
 
 const text =
-  "m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
+  "m-0 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
 const section =
-  "grid min-w-0 scroll-mt-32 gap-4 border-t border-[var(--b-border-subtle)] pt-8";
+  "grid min-w-0 scroll-mt-32 gap-5 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12";
 const heading = "m-0 text-2xl font-medium tracking-tight";
 const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
@@ -223,7 +223,7 @@ export function StoreReview({
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
-        <GridInner className="flex flex-col gap-10 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-14">
+        <GridInner className="flex flex-col gap-12 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-16">
           <header className={heroGrid(hero.length)}>
             <div className={heroText(hero.length)}>
               <EvenIcon src={appIcon(app)} size={72} />
@@ -283,7 +283,7 @@ export function StoreReview({
             <GoodAndBad
               verdict={verdict}
               level="h2"
-              className="-mt-8 mb-4 grid min-w-0 gap-x-11 md:-mt-12 md:mb-6 md:grid-cols-2"
+              className="grid min-w-0 gap-8 md:grid-cols-2 md:gap-x-12"
             />
           )}
           <SectionNav

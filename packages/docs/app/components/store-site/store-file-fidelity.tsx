@@ -9,6 +9,7 @@ import type { Credit } from "./guides/types";
 import { works } from "./guides/works";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
+import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
 import { CreditLine, creditText } from "./store-picture-credit";
 import { SwitchingAnswer } from "./store-switching";
@@ -375,7 +376,7 @@ export function PsdFidelity({
         </p>
       )}
       <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        {solo?.body ?? article.comparison}
+        {solo ? <Highlights text={solo.body} /> : article.comparison}
       </p>
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         <span>{solo ? article.soloGrade : article.gradeLabel}</span>

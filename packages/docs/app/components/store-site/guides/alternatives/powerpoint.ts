@@ -18,12 +18,12 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     { text: "Open Slide picture: our Agent-Native version." },
   ],
-  lead: "**Try DeckCraft to update an existing PowerPoint talk, Google Slides to edit with a team or Open Slide to draft a new deck with a coding agent.** Keep PowerPoint if your presentation depends on video or complex animation.",
+  lead: "Try DeckCraft to update an existing PowerPoint talk, Google Slides to edit with a team or Open Slide to draft a new deck with a coding agent. **Keep PowerPoint if your presentation depends on video or complex animation.**",
   overview:
-    "**DeckCraft** opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. **Open Slide** suits a new talk, especially if you already use Claude Code or Codex. **Google Slides** lets a team edit together in a browser and return a PowerPoint file.",
+    "DeckCraft opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. Open Slide suits a new talk, especially if you already use Claude Code or Codex. **Google Slides lets a team edit together in a browser and return a PowerPoint file.**",
   original: {
     intro:
-      "PowerPoint is Microsoft’s presentation app for writing, arranging and presenting slides.",
+      "PowerPoint is Microsoft’s presentation app for writing, arranging and presenting slides. **Keep it for decks with video or complex animations.**",
     slides: [
       {
         src: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
@@ -99,7 +99,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     deckcraft: {
       keepsWindow: true,
       intro:
-        "DeckCraft opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them.",
+        "**DeckCraft opens and saves PowerPoint files**, with the tabs, thumbnails and speaker notes where PowerPoint users expect them.",
       slides: [
         {
           src: "/store-preview/apps/deckcraft-clip.webp",
@@ -206,7 +206,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     openslide: {
       intro:
-        "Open Slide is free and suits new decks. Edit by hand in Agent-Native or use the terminal edition for an AI draft.",
+        "Open Slide is free and suits new decks. Edit by hand in Agent-Native or **use the terminal edition for an AI draft**.",
       slides: [
         clipSlide(openslideDeck),
         clipSlide(openslideNotes),
@@ -293,7 +293,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     "google-slides": {
       intro:
-        "Google Slides lets a team edit one presentation in a browser. It opened every PowerPoint file we tried, but we didn’t check the layout or send edits back.",
+        "**Google Slides lets a team edit one presentation in a browser.** It opened every PowerPoint file we tried, but we didn’t check the layout or send edits back.",
       review: {
         intro:
           "Choose Slides if you want to review a deck together instead of passing copies around.",

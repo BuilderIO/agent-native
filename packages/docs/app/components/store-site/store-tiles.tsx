@@ -8,6 +8,7 @@ import { buttonClassName } from "../website-redesign/ds/button";
 import { appClip } from "./store-app-clips";
 import { type App, appScreenshots } from "./store-content";
 import { iconEdge } from "./store-even-icon";
+import { stripHighlights } from "./store-highlights";
 import { listingText } from "./store-listing-copy";
 import { pictureCopies } from "./store-picture-copies";
 import { Rail } from "./store-rail";
@@ -210,7 +211,7 @@ export function FeatureCard({
         {title}
       </h3>
       <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
-        {summary}
+        {stripHighlights(summary)}
       </p>
       {note && (
         <p className="m-0 text-sm leading-snug text-[var(--b-text-secondary)]">
@@ -284,7 +285,7 @@ export function PromoTile({
     <FeatureCard
       to={path("/apps/store/" + app.id)}
       name={app.name}
-      summary={listingText(app.id, t).tagline}
+      summary={stripHighlights(listingText(app.id, t).tagline)}
       image={image}
       video={clip}
       dimensions={shot}
@@ -303,7 +304,7 @@ export function AppRow({ app }: { app: App }) {
       to={path("/apps/store/" + app.id)}
       icon={<AppIcon app={app} size={52} />}
       name={app.name}
-      summary={listingText(app.id, t).tagline}
+      summary={stripHighlights(listingText(app.id, t).tagline)}
       action={t("store.viewDetails")}
     />
   );

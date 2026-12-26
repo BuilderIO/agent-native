@@ -229,12 +229,6 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    FilmCraft: {
-      Performance: {
-        sentence: "We didn’t time FilmCraft in the CapCut and Shotcut test.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/chatgpt": {
     ChatGPT: {
@@ -329,7 +323,8 @@ export const gradeReasons: Partial<
     },
     "T3 Code": {
       Performance: {
-        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
+        sentence:
+          "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app.",
         status: "Not tested",
       },
     },
@@ -340,7 +335,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
+        sentence:
+          "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app.",
         status: "Not tested",
       },
       "User feedback": {
@@ -454,21 +450,11 @@ export const gradeReasons: Partial<
           "All three sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Dropbox sends files through its servers while Syncthing can send them directly between devices, so the network route affects the result.",
-        status: "Can't test yet",
-      },
     },
     Nextcloud: {
       Compatibility: {
         sentence:
           "All three sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Nextcloud keeps its copy on a server you run or pay for, so a sync time would mostly measure that server and your connection.",
         status: "Not tested",
       },
       "User feedback": {
@@ -515,7 +501,7 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "We haven’t timed Agent-Native Design yet. We’re still checking that it can do the same three jobs as FigCraft and OpenPencil.",
+          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
         status: "Not tested",
       },
       "User feedback": {
@@ -535,15 +521,6 @@ export const gradeReasons: Partial<
         sentence:
           "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
         status: "Too few reports",
-      },
-    },
-  },
-  "alternatives/final-cut-pro": {
-    FilmCraft: {
-      Performance: {
-        sentence:
-          "FilmCraft gets no speed grade. Its web edition stopped working twice with 4K files while we prepared the test.",
-        status: "Not graded",
       },
     },
   },
@@ -1094,7 +1071,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed AppFlowy and AFFiNE offline and without an account. Notion needs an account, so it wasn’t in that test.",
+          "We tried to time Notion against AFFiNE. With a 90,000-word page, too few jobs took long enough to compare. With 180,000 words of plain lines, AFFiNE didn’t finish opening the page within about five minutes in either of two tries.",
         status: "Not tested",
       },
     },
@@ -1147,7 +1124,7 @@ export const gradeReasons: Partial<
     NoteCraft: {
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
+          "We pasted a 90,000-word note into NoteCraft and AFFiNE on Linux, but we haven’t found three jobs we can time fairly in both.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1311,13 +1288,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/premiere-pro": {
-    FilmCraft: {
-      Performance: {
-        sentence:
-          "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
-    },
     "Premiere Pro": {
       Development: {
         sentence:
@@ -1397,7 +1367,7 @@ export const gradeReasons: Partial<
     ArmorPaint: {
       Performance: {
         sentence:
-          "On our Linux test machine, ArmorPaint saved a solid black shading map from our 4K test, so we couldn’t compare its speed.",
+          "We’re still timing ArmorPaint. In our Linux build, it saved a correct 4K shading map when we chose the output folder before pressing Bake, and a black file when we chose it afterwards.",
         status: "Not tested",
       },
     },
@@ -1698,7 +1668,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed AppFlowy and AFFiNE offline and without an account. Notion needs an account, so it wasn’t in that test.",
+          "We tried to time Notion against AFFiNE. With a 90,000-word page, too few jobs took long enough to compare. With 180,000 words of plain lines, AFFiNE didn’t finish opening the page within about five minutes in either of two tries.",
         status: "Not tested",
       },
     },
@@ -2049,7 +2019,7 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "We haven’t timed Agent-Native Design yet. We’re still checking that it can do the same three jobs as FigCraft and OpenPencil.",
+          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
         status: "Not tested",
       },
     },
@@ -2058,7 +2028,7 @@ export const gradeReasons: Partial<
     FilmCraft: {
       Performance: {
         sentence:
-          "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
+          "We graded FilmCraft’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
         status: "Not graded",
       },
     },
@@ -2070,8 +2040,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
+          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
+        status: "Not tested",
       },
     },
   },
@@ -2473,7 +2443,7 @@ export const gradeReasons: Partial<
     NoteCraft: {
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
+          "We pasted a 90,000-word note into NoteCraft and AFFiNE on Linux, but we haven’t found three jobs we can time fairly in both.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -2609,7 +2579,7 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "We haven’t timed Agent-Native Design yet. We’re still checking that it can do the same three jobs as FigCraft and OpenPencil.",
+          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
         status: "Not tested",
       },
     },
@@ -2856,18 +2826,6 @@ export const gradeReasons: Partial<
           "Both sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Dropbox sends files through its servers while Syncthing can send them directly between devices, so the network route affects the result.",
-        status: "Can't test yet",
-      },
-    },
-    Nextcloud: {
-      Performance: {
-        sentence:
-          "Nextcloud keeps its copy on a server you run or pay for, so a sync time would mostly measure that server and your connection.",
-        status: "Not tested",
-      },
     },
     "Google Drive": {
       Performance: {
@@ -2892,7 +2850,8 @@ export const gradeReasons: Partial<
     },
     "T3 Code": {
       Performance: {
-        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
+        sentence:
+          "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app.",
         status: "Not tested",
       },
     },

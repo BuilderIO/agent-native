@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const times =
-  "On PostgreSQL, DBeaver saved about 16 seconds exporting two million rows to CSV. DataGrip saved about 19 seconds loading 50,000 rows for browsing.";
+  "**DataGrip was faster for browsing, DBeaver for exports.** DataGrip showed a large PostgreSQL result about 19 seconds sooner. DBeaver finished the large CSV export about 16 seconds sooner.";
 // These go right at the result.
 const tested =
   "We timed four jobs on the same PostgreSQL 16.4 database: running a join, loading 50,000 rows, exporting 2,000,000 rows to CSV and listing 5,000 tables. We didn’t time starting the apps, typing queries, editing data or other databases.";
@@ -86,7 +86,7 @@ export const datagripPerformance = {
 };
 
 const dbgateTimes =
-  "DbGate finished all four PostgreSQL jobs sooner than DataGrip. The biggest difference came when exporting two million rows, where DbGate saved about 13 seconds.";
+  "DbGate finished all four PostgreSQL jobs sooner than DataGrip. **Large CSV exports saved the most time**, about 13 seconds in our test.";
 // These go right at the result.
 const dbgateTested =
   "We timed four jobs on the same PostgreSQL 16.4 database: running a join, loading 50,000 rows, exporting 2,000,000 rows to CSV and listing 5,000 tables. We didn’t time starting the apps, typing queries, editing data or other databases.";

@@ -1,4 +1,5 @@
 import { clipSlide, syncthingFolder } from "../clips";
+import { dropboxPerformance } from "../dropbox-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -12,7 +13,7 @@ export const syncthing: AppGuide = {
     "Syncthing keeps folders in sync between your own devices for free. Both devices need to be online together, and there’s no Dropbox-style link to send a client.",
   intro:
     "Syncthing is a free, open-source way to keep folders in sync between your own computers, for people who mostly move files between machines they own and can leave online together. There is no link to send a client, and nothing waiting in the cloud when every computer is off.",
-  edition: "Syncthing 2.2.0 on Mac · December 2026",
+  edition: "Syncthing 2.2.0 on Mac, speed tested on Linux · December 2026",
   choice: "A free, open-source way to keep your own devices in step",
   reason:
     "Syncthing keeps folders in sync across your own computers. Unlike Dropbox, it doesn’t give you a link you can send to a client.",
@@ -38,7 +39,7 @@ export const syncthing: AppGuide = {
   snag: "For someone who just wants to read a PDF, pairing devices is a lot to ask.",
   comparison: "Features",
   tradeoff:
-    "Dropbox says it keeps an online copy you can reach from another computer. Syncthing lets you decide which devices store each folder and which can send changes back.",
+    "Dropbox says it keeps an online copy you can reach from another computer. **Syncthing lets you decide which devices store each folder** and which can send changes back.",
   compatibility: {
     heading: "Moving a folder from Dropbox",
     table: {
@@ -85,6 +86,7 @@ export const syncthing: AppGuide = {
   },
   takeaway:
     "**Switch to Syncthing** if you mostly move files between your own computers and they’re often online together. If they rarely overlap, a home server can hold the latest copy for you.\n\nFactor in the cost if you’d need to buy one.\n\n**Keep Dropbox** if you send clients links, open files on borrowed computers or need online-only folders to save disk space.\n\nBefore you switch, try one folder you’ve made available offline. Keep a separate backup and turn on versioning on the devices that receive changes.",
+  performance: dropboxPerformance.summary,
   original: "dropbox",
   studies: {},
   method: [

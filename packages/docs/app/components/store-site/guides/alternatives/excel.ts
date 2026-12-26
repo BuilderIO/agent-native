@@ -16,12 +16,12 @@ export const excelAlternatives: AlternativesGuide = {
     },
     { text: "Excel template: Microsoft" },
   ],
-  lead: "**Try GridCraft for a familiar spreadsheet or LibreOffice Calc for the widest range of Excel features.** Keep Excel if you share a live workbook, run macros or refresh Power Query reports.",
+  lead: "Try GridCraft for a familiar spreadsheet or **LibreOffice Calc for the widest range of Excel features**. Keep Excel if you share a live workbook, run macros or refresh Power Query reports.",
   overview:
     "**LibreOffice Calc covers the most Excel features on our list.** GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app.",
   original: {
     intro:
-      "Excel brings formulas, charts and automated reports into a workbook several people can edit together.",
+      "Excel brings formulas, charts and automated reports into **a workbook several people can edit together**.",
     slides: [
       {
         src: "/store-preview/guides/excel/excel-dashboard.webp",
@@ -343,7 +343,7 @@ export const excelAlternatives: AlternativesGuide = {
     },
     univer: {
       intro:
-        "Developers can embed Univer Sheets in a web app for free. Opening and saving Excel files costs extra.",
+        "Developers can embed Univer Sheets in a web app for free. **Opening and saving Excel files costs extra.**",
       slides: [
         {
           src: "/store-preview/workflows/office-univer.webp",

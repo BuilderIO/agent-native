@@ -12,7 +12,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
   slug: "after-effects",
   lead: "**After Effects is still the app to keep if clients send you project files or your look depends on plug-ins.** For titles and graphics you make for yourself, EffectCraft offers a familiar timeline for free, and HyperFrames builds videos from web pages that an AI agent can write.",
   overview:
-    "**EffectCraft** works like After Effects on a timeline, with layers, keyframes and a speed graph. **HyperFrames** turns a web page into a video, so one template can be remade with new words or numbers. **Neither runs After Effects plug-ins or reopens a client’s .aep as layers you can trust.**",
+    "EffectCraft works like After Effects on a timeline, with layers, keyframes and a speed graph. HyperFrames turns a web page into a video, so one template can be remade with new words or numbers. **Neither runs After Effects plug-ins or reopens a client’s .aep as layers you can trust.**",
   original: {
     intro:
       "After Effects is Adobe’s compositing and motion graphics app for Mac and Windows. **Its real advantage is everything other people have built for it**: plug-ins, templates, tutorials and clients who expect the project file.",
@@ -112,7 +112,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**MP4 export may fail.** In the edition Get installs, every H.264 MP4 we tried failed. ProRes worked, but you’d need to convert that large file before posting it online.",
-          "**Long renders need plenty of memory.** Even a one-minute film used about 8 GB, so on a computer with little memory, export in short sections.",
+          "**Long renders need plenty of memory.** A one-minute film used about 8 GB with the command-line tool, so on a computer with little memory, export in short sections.",
           "**Plug-in looks don’t come along.** EffectCraft can’t run After Effects plug-ins, so a shot that depends on one has to be rendered in After Effects first.",
         ],
         quotes: [

@@ -6,12 +6,12 @@ import { works } from "../works";
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
   credits: [{ text: "Scribus picture: version 1.6.3, not the newest." }],
-  lead: "**Try DesignCraft for a familiar way to lay out articles and Scribus for new print projects.** Keep InDesign if a client needs an editable .indd file back.",
+  lead: "**Try DesignCraft for a familiar way to lay out articles** and Scribus for new print projects. Keep InDesign if a client needs an editable .indd file back.",
   overview:
     "Scribus has tools for checking a job before it goes to press. DesignCraft links text frames much like InDesign, but imported text can go missing.",
   original: {
     intro:
-      "InDesign brings long documents, print preparation and client reviews together in one app.",
+      "InDesign brings **long documents, print preparation and client reviews together** in one app.",
     slides: [
       {
         src: "/store-preview/workflows/indesign-window.webp",
@@ -91,7 +91,7 @@ export const indesignAlternatives: AlternativesGuide = {
   apps: {
     scribus: {
       intro:
-        "Scribus is a free, open-source layout app with more than twenty years of print work behind it. It’s best for starting a book or brochure from scratch.",
+        "Scribus is a free, open-source layout app with more than twenty years of print work behind it. It’s best for **starting a book or brochure from scratch**.",
       slides: [
         {
           src: "/store-preview/guides/indesign/page-scribus.webp",
@@ -169,7 +169,7 @@ export const indesignAlternatives: AlternativesGuide = {
     },
     designcraft: {
       intro:
-        "DesignCraft suits newsletters and illustrated articles that you’ll deliver as a PDF. Its separate command-line app also lets an AI assistant lay out pages through MCP.",
+        "**DesignCraft suits newsletters and illustrated articles** that you’ll deliver as a PDF. Its separate command-line app also lets an AI assistant lay out pages through MCP.",
       slides: [
         clipSlide({
           src: "/store-preview/guides/indesign/designcraft-sun-clip.mp4?v=b4ad0f01fe",
@@ -272,7 +272,7 @@ export const indesignAlternatives: AlternativesGuide = {
     heading: "Will your InDesign files open?",
     table: {
       takeaway:
-        "Keep a PDF from InDesign beside the layout, whichever app you open it in.",
+        "**Keep a PDF from InDesign beside the layout**, whichever app you open it in.",
       columns: [
         ".indd files in",
         "IDML layouts",
@@ -308,7 +308,7 @@ export const indesignAlternatives: AlternativesGuide = {
       caption:
         "We judged 16 of 20 IDML layouts after editing in DesignCraft’s web app (0.22.0) and returning to InDesign. For Scribus 1.6.3, we checked a separate set of 20 on opening only.",
     },
-    body: "**Send a sample back to InDesign before moving the whole job.** Front pages disappeared, line breaks changed, frames moved and some text lost italics or spacing.\n\nOne file crashed InDesign on reopening. Colors shifted in files that had lost their color profiles, though we didn’t establish the cause.\n\n**Keep the original artwork.** Choosing the pictures’ folder in DesignCraft’s Links panel brought back missing pictures and embedded them, but EPS art stayed missing.\n\nCheck the last line in every frame after installing the original fonts. Keep endnotes in InDesign because DesignCraft drops them without warning.",
+    body: "Send a sample back to InDesign before moving the whole job. Front pages disappeared, line breaks changed, frames moved and some text lost italics or spacing.\n\nOne file crashed InDesign on reopening. Colors shifted in files that had lost their color profiles, though we didn’t establish the cause.\n\nKeep the original artwork. Choosing the pictures’ folder in DesignCraft’s Links panel brought back missing pictures and embedded them, but EPS art stayed missing.\n\nCheck the last line in every frame after installing the original fonts. Keep endnotes in InDesign because DesignCraft drops them without warning.",
     evidence: {
       label: "The open report about endnotes",
       href: "https://github.com/storytold/designcraft/issues/3941",

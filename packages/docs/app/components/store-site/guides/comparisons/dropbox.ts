@@ -1,8 +1,10 @@
+import { dropboxTrial } from "../dropbox-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dropbox: GuideData = {
   slug: "dropbox",
+  trial: dropboxTrial,
   gridIntro:
     "Dropbox, Syncthing and Nextcloud all keep files matched across computers and work offline. **Nextcloud is the closest match to Dropbox for links and an online copy**, but you must run a server or pay a hosting company to hold it. Syncthing pulls ahead on privacy and space, with no server to run. Google Drive matches Dropbox on links and an online copy, inside Google’s own storage limits.",
   grid: {
@@ -269,7 +271,7 @@ export const dropbox: GuideData = {
     ],
   ],
   takeaway:
-    "Stay with Dropbox if clients open your links every day, you work from borrowed computers, and you want everything handled for you.\n\nChoose Nextcloud if you want Dropbox-style links and an online copy, and you can run a server yourself or pay a hosting company by the month. The software is free, but the server isn’t. It isn’t in Apps & Mods.\n\nChoose Syncthing if it’s mostly you and your own computers, privacy matters most, and something at home can stay on. You don’t need a server.\n\nUse more than one if that fits: **Nextcloud for the files you share, Syncthing for the heavy folders between your own computers.**",
+    "**Stay with Dropbox** if clients open your links every day, you work from borrowed computers, and you want everything handled for you.\n\nChoose Nextcloud if you want Dropbox-style links and an online copy, and you can run a server yourself or pay a hosting company by the month. The software is free, but the server isn’t. It isn’t in Apps & Mods.\n\nChoose Syncthing if it’s mostly you and your own computers, privacy matters most, and something at home can stay on. You don’t need a server.\n\nUse more than one if that fits: **Nextcloud for the files you share, Syncthing for the heavy folders between your own computers.**",
   method:
-    "Last updated December 2026. We based the feature table on the makers’ help and documentation pages, read on December 24, 2026. We left working in a shared folder and searching files out of the feature table, because we couldn’t check them in Dropbox. We ran Nextcloud 35.0.4 twice to take the pictures. Its answers come from its makers’ manuals. We drew on user reports for what happens when devices are offline or two people edit the same file.",
+    "Last updated December 2026. We based the feature table on the makers’ help and documentation pages, read on December 24, 2026. We left working in a shared folder and searching files out of the feature table, because we couldn’t check them in Dropbox. We ran Nextcloud 35.0.4 for the pictures and used its manuals to check features. We timed Syncthing and Nextcloud on Linux on December 26. We drew on user reports for what happens when devices are offline or two people edit the same file.",
 };

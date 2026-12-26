@@ -12,12 +12,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordAlternatives: AlternativesGuide = {
   slug: "word",
-  lead: "**LibreOffice Writer suits long reports, while WordCraft puts familiar Word tools within easy reach.** Try ONLYOFFICE for shared drafts or GenOffice Docs for AI editing, but keep Word if a contract depends on exact page breaks or Word macros.",
+  lead: "**LibreOffice Writer suits long reports**, while WordCraft puts familiar Word tools within easy reach. Try ONLYOFFICE for shared drafts or GenOffice Docs for AI editing, but keep Word if a contract depends on exact page breaks or Word macros.",
   overview:
-    "**LibreOffice Writer** lets you manage a long report from its sidebar, while **WordCraft** puts familiar tabs and styles within reach. **ONLYOFFICE** lets a team work on one shared copy online. **GenOffice Docs** can show an AI assistant’s edits as tracked changes, according to its makers. All four are free on Mac, Windows and Linux. Check tracked changes, footnotes and page breaks in the editor your readers use.",
+    "LibreOffice Writer lets you manage a long report from its sidebar, while WordCraft puts familiar tabs and styles within reach. ONLYOFFICE lets a team work on one shared copy online. GenOffice Docs can show an AI assistant’s edits as tracked changes, according to its makers. All four are free on Mac, Windows and Linux. **Check tracked changes, footnotes and page breaks in the editor your readers use.**",
   original: {
     intro:
-      "Microsoft Word combines page layout, tracked changes and live editing in one document.",
+      "Microsoft Word combines **page layout, tracked changes and live editing in one document**.",
     slides: [
       {
         src: "/store-preview/guides/word/editor-microsoft-word.webp",
@@ -103,7 +103,7 @@ export const wordAlternatives: AlternativesGuide = {
     wordcraft: {
       keepsWindow: true,
       intro:
-        "WordCraft is a free, open-source word processor with familiar Word tabs. It suits letters and reports you write on your own.",
+        "WordCraft is a free, open-source word processor with familiar Word tabs. **It suits letters and reports you write on your own.**",
       slides: [
         clipSlide(wordcraftReport),
         clipSlide(wordcraftItalic),
@@ -197,7 +197,7 @@ export const wordAlternatives: AlternativesGuide = {
     },
     "libreoffice-writer": {
       intro:
-        "LibreOffice Writer is the long-established free word processor for books, theses and other long work.",
+        "LibreOffice Writer is the long-established free word processor **for books, theses and other long work**.",
       slides: [
         {
           src: "/store-preview/guides/word/report-libreoffice-writer.webp",
@@ -291,7 +291,7 @@ export const wordAlternatives: AlternativesGuide = {
     },
     onlyoffice: {
       intro:
-        "ONLYOFFICE is a free office suite built around Microsoft’s own file formats.",
+        "ONLYOFFICE is a free office suite **built around Microsoft’s own file formats**.",
       slides: [
         {
           src: "/store-preview/guides/word/report-onlyoffice.webp",
@@ -378,7 +378,7 @@ export const wordAlternatives: AlternativesGuide = {
     },
     "genoffice-docs": {
       intro:
-        "GenOffice Docs is a free word processor with an AI assistant that edits the document itself.",
+        "GenOffice Docs is a free word processor with **an AI assistant that edits the document itself**.",
       slides: [
         {
           src: "/store-preview/guides/word/report-genoffice-docs.webp",

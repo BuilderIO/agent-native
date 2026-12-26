@@ -5,6 +5,7 @@ import {
   type PageOrders,
   reviews,
 } from "../components/store-site/guides";
+import { startScreens } from "../components/store-site/guides/capcut-performance";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
 import { standardFor } from "../components/store-site/guides/formats";
 import type { AppGuide } from "../components/store-site/guides/types";
@@ -274,9 +275,6 @@ function feedbackSource(
     : `Without ${swayingSource}, this letter would differ by more than one grade.`;
 }
 
-/** The limit the CapCut comparison states beside its speed grades. */
-const capcutLimit = () => storeFieldwork("en-US", "capcut")?.trial?.scope;
-
 // Recompute from the complete source test, including its other participants.
 function sharedSpeed(slug: string, name: string) {
   if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
@@ -302,12 +300,22 @@ function sharedSpeed(slug: string, name: string) {
   if (slug === "final-cut-pro" && name === "Shotcut")
     return {
       source: "capcut",
-      note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement. ${capcutLimit()}`,
+      note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement.`,
     };
   if (slug === "premiere-pro" && (name === "Kdenlive" || name === "Shotcut"))
     return {
       source: "capcut",
-      note: `${name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${capcutLimit()}`,
+      note: `${name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
+    };
+  if (slug === "premiere-pro" && name === "FilmCraft")
+    return {
+      source: "capcut",
+      note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. We timed its Mac app, not the web edition that Get installs. ${startScreens}`,
+    };
+  if (slug === "final-cut-pro" && name === "FilmCraft")
+    return {
+      source: "capcut",
+      note: `FilmCraft got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. We timed its Mac app. Its web edition, which Get installs, stopped working twice with 4K files while we prepared another test. ${startScreens}`,
     };
   if (slug === "lucidchart" && name === "drawDB")
     return {
@@ -322,7 +330,7 @@ function sharedSpeed(slug: string, name: string) {
   if ((slug === "apple-notes" || slug === "onenote") && name === "AFFiNE")
     return {
       source: "notion",
-      note: "This grade comes from a separate test against AppFlowy, on pages of about 90,000 words. No other app on this page was in that test, and short notes may feel much closer. The times are in our Notion comparison.",
+      note: "This grade comes from a separate test. No other app on this page was in that test. The times are in our Notion comparison.",
     };
   if (slug === "powerpoint" && name === "Open Slide")
     return {

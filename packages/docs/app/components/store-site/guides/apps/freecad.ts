@@ -102,7 +102,7 @@ export const freecad: AppGuide = {
         },
       ],
     },
-    body: "We haven’t opened a copy saved in FreeCAD in SOLIDWORKS, so ask the other person to check theirs before you rely on it.",
+    body: "We haven’t opened a copy saved in FreeCAD in SOLIDWORKS, so **ask the other person to check theirs** before you rely on it.",
     evidence: {
       label: "See the file formats FreeCAD supports",
       href: "https://wiki.freecad.org/Import_Export",

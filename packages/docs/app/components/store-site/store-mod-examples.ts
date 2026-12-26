@@ -60,12 +60,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Open the menu, find Canvas background and click the current color. In dark mode, the Hex code field shows the color as it looks in the dark, so a white canvas should read 000000. You can also type a short code such as f00 or a name such as red. Very bright colors come out a little deeper in the dark, and the field shows that once you leave it. Then switch Desktop to light and check the board there too.",
   },
-  "excalidraw-highlight-words": {
-    intro: "Add a background color to a few words inside an editable text box.",
-    heading: "Make the deadline easy to spot", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "In “Send the final drawings by Friday at noon,” highlight “Friday at noon” in yellow. The highlight stays with the deadline as you edit the sentence or resize the text box.",
-  },
   "excalidraw-insert-equation": {
     intro:
       "Insert equation turns LaTeX you type into a sharp equation on your board, one you can reopen and edit later.",
@@ -165,9 +159,9 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "lightcraft-focus-peaking": {
     intro:
       "Focus peaking draws amber marks over the sharpest edges of a photo in the Loupe, so you can see where to check focus.",
-    heading: "Compare two takes without counting amber", // i18n-ignore: English exercise, gated by modExample.
+    heading: "Which photo is sharper?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "A softer take can still light up, because each photo is marked against its own edges, up to about 8% of the frame. Choose View → Zoom 100% and compare the same tree edge in both takes. “No sharp edges found” means nothing in that frame was sharp enough to mark.",
+      "Compare the same tree edge in both photos at 100%. Each photo gets its own marks over up to about 8% of the frame, so more amber doesn’t mean a sharper shot. “No sharp edges found” means no edge met the threshold.",
   },
   "opendaw-strip-silence": {
     intro:
@@ -188,7 +182,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Check fringes previews a cutout on dark and light mattes and outlines edge halos, so you can inspect them before clicking OK.",
     heading: "Trim a halo you want gone", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "The list shows six of the 24 regions, and Next takes you through the rest. Click “Light halo · 1140 px”, pick the paintbrush, third from the top on the left, and the − button beside Size. Paint along that edge, then check whether the region is still listed. If you trim too much, switch to + and paint it back.",
+      "Use Next to find a light halo and trim the edge with the − brush. If you remove too much, switch to + and paint it back.",
   },
   "svgedit-merge-shades": {
     intro:

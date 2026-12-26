@@ -228,7 +228,7 @@ export const googleSheets: GuideData = {
     ],
   },
   gridIntro:
-    "All four handle formulas, sorting and filtering. If you work together, Google Sheets shows changes as you type. LibreOffice Calc combines edits when you save a shared file.",
+    "All four handle formulas, sorting and filtering. If you work together, **Google Sheets shows changes as you type.** LibreOffice Calc combines edits when you save a shared file.",
   feedback: [
     {
       name: "Google Sheets",
@@ -281,13 +281,13 @@ export const googleSheets: GuideData = {
     ],
     [
       "What gets left behind when I move a sheet?",
-      "**Everything that depends on Google.** The people you shared the sheet with, its earlier versions and its Apps Script stay with the original. In GridCraft, formulas that only Google has keep their last result, and some FILTER and SORT formulas failed in GridCraft’s command-line tool.",
+      "**Sharing, earlier versions and Apps Script stay with the original.** Google-specific formulas can keep stale results, and some FILTER and SORT formulas failed in GridCraft’s command-line tool.",
       "How Google Sheets downloads a file",
       "https://support.google.com/docs/answer/9331167?hl=en",
     ],
     [
       "Will a slow Google Sheet run faster in GridCraft?",
-      "We haven’t tested that, so don’t switch for speed alone. Some people say GridCraft lags or freezes with large files too. You can try it with your own: download it as an Excel file and open it in GridCraft. Check the totals as well as the speed.",
+      "**We haven’t timed Google Sheets, so don’t switch for speed alone.** The speed grades here come from Excel workbooks, and some users report delays or freezes with large files in GridCraft.\n\nDownload an Excel copy and check the totals as well as the wait.",
       "Get GridCraft",
       "/apps/store/gridcraft/",
     ],
@@ -305,13 +305,13 @@ export const googleSheets: GuideData = {
     ],
     [
       "Which computers do they run on?",
-      "Google Sheets runs in any modern browser and has apps for iPhone and Android. LibreOffice Calc runs on Windows, Mac and Linux. GridCraft has desktop apps for Windows, Mac and Linux. Agent-Native installs its web version. Univer Sheets is made for the browser, and the Agent-Native version is a Mac app.",
+      "Google Sheets runs in a modern browser and has iPhone and Android apps. Calc and GridCraft offer desktop apps for Windows, Mac and Linux.\n\nUniver Sheets runs in a browser. Agent-Native offers Univer on Mac and installs GridCraft’s web editor.",
       "Get Univer Sheets",
       "/apps/store/univer/",
     ],
   ],
   takeaway:
-    "**Yes, for spreadsheets that are only yours, and GridCraft is the place to start.** Stay with Google Sheets when other people edit the file, because none of these three alternatives gives a team the same shared link, permissions and history.",
+    "Try GridCraft or Calc if you alone manage the file. **Stay with Sheets for shared links, permissions and version history.**",
   method:
     "Google’s release notes don’t always say when an update reached everyone, so we couldn’t confirm a full year of release dates for Google Sheets.\n\nFeatures come from each project’s documentation and from using the apps. We made a PivotTable in GridCraft’s Mac app. We checked formulas with GridCraft’s command-line tool. We checked formulas, sorting and filtering in Univer Sheets 1.6.3 with a script in a browser. On December 24, 2026, we formatted dates, currency, colors and borders in the edition that Get installs. The same day, we tried printing from GridCraft 0.20.0’s web edition in Agent-Native Desktop 0.2.2068 and in Chrome. Other features come from documentation. Univer lists Excel import and export as paid features. The score is the share of the list an app covers, with partial support, or support through a mod, counting as half. A is 90 or more, B is 75 or more, C is 50 or more. Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change.\n\nGridCraft first came out in October 2026. Its Development grade covers one full month.\n\nWe put together Univer Sheets 1.6.3 from its maker’s free packages and opened every menu. Nothing there opens or saves an Excel file, including one downloaded from Google Sheets. We checked in two runs, because the first one missed four small arrows. We didn’t try keyboard shortcuts, side panels or dropping a file on the sheet. The version you install with Get has four more free parts. We didn’t try Excel files in that one, but we searched the code its maker publishes for the same version and found no way to open or save Excel files there.\n\nLibreOffice Calc’s compatibility and speed grades come from our Excel comparison. A script edited and saved 20 published Excel workbooks in Calc. Seven looked right in Calc and again in Excel with our edit intact. We timed Calc against Excel and GridCraft on a workbook with 120,000 rows. We didn’t time Google Sheets or test a Google Sheets download in Calc.\n\nGridCraft’s compatibility grade here covers opening files only. Its command-line tool opened 8 of 10 published Excel workbooks with the right sheet names and cell contents. We didn’t test saving a copy back to Google Sheets.\n\nFor the formula check, we made a small workbook with formulas stored the way Google Sheets stores them in an Excel download. We used GridCraft’s command-line tool to open the workbook, change one number and save it. SUM and a FILTER with one condition gave the new answer. QUERY and ARRAYFORMULA should have changed too, but kept their old one. In a second file, SPLIT kept its old answer, a FILTER with two conditions gave a wrong total, and SORT from high to low showed an error. GridCraft gave no warning about the frozen formulas or the wrong total. We didn’t test a live IMPORTRANGE. GridCraft’s documentation says formulas like that keep their saved value. A report about the missing warning was closed on December 17, 2026, after version 0.20.0 came out, so a later version may tell you.\n\nWe count the share of full months with a dated app release, up to the last 12 months. We need a complete record. An app with fewer than six full months also needs two public updates after its first release, at least two weeks apart. Univer Sheets is counted through the project it belongs to. The charts show changes to the code and don’t affect the score.\n\nEach app’s user feedback sources are listed with its reports. The grade is the share that are positive, with mixed reports counting as half. We don’t count reviews of the Google Sheets iPhone and iPad app. People use GitHub to report problems, so what they say there can appear among the quotes but never counts toward a grade.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Sheets.\n\nGoogle Sheets is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

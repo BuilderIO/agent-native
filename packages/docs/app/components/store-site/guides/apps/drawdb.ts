@@ -17,9 +17,9 @@ export const drawdb: AppGuide = {
     "**drawDB lets you design a database and save a picture without signing in.** For a team editing one diagram together, dbdiagram.io’s guest policy can make it cheaper.",
   verdict: {
     intro:
-      "In drawDB’s web editor, **you can add a table with the mouse or type it in DBML.** Editing alongside a colleague is where the two pricing models differ: two drawDB Team Pro seats against one dbdiagram.io Personal Pro plan with guest editors included.",
+      "**drawDB is a free database designer for people who want to sketch tables or write DBML without an account.** For live editing with a colleague, compare two drawDB Team Pro seats with one dbdiagram.io Personal Pro plan that includes guest editors.",
     good: [
-      "**You can bring your DBML.** drawDB reads the text you use in dbdiagram.io, and you can also start with the SQL that creates your tables. Check the imported design before you rely on it, because 5 of the 20 database designs from our own apps didn’t open in the drawDB edition Get installs.",
+      "**Start with text or a diagram.** Import DBML from dbdiagram.io or the SQL that creates your tables, then check the result against the original.",
       "**You can tidy up a busy diagram.** A layered layout arranges linked tables for you. Hide the link names before saving a picture if they get in the way.",
       "**You can group tables for free.** Gather related tables into a subject area and give them matching colors. dbdiagram.io lists groups and colored headers under Personal Pro.",
     ],
@@ -27,8 +27,8 @@ export const drawdb: AppGuide = {
       "**Live editing costs extra.** drawDB lists it under Team Pro, at $17 a month per person, billed monthly. A colleague who just needs to see the design can use a picture.",
       "**Be careful with private designs.** Opening Share can put a copy online. Send a file directly if you need to control who sees it.",
       "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs.",
-      "**Check your imports.** Ten of the 16 published DBML designs we tried didn’t open. The tables in our PostgreSQL file came through, but a view was missing. A SQLite user reported the same problem.",
-      "**A large import can briefly freeze drawDB.** In all six tests of the public version of drawDB 1.9.0, the app stopped responding for about 22 seconds after we imported our large diagram, then recovered without crashing. We don’t know why it paused. We didn’t check for this pause in the modified version that Get installs.",
+      "**Check for missing tables and views.** Many DBML files didn’t open, and our PostgreSQL tables came through without their view.",
+      "**Wait before editing a large import.** The public app stopped responding after the diagram appeared, then recovered. We didn’t check for this pause in the version Get installs.",
     ],
   },
   window: {
@@ -48,8 +48,7 @@ export const drawdb: AppGuide = {
     "**Who needs to edit the diagram with you?** According to dbdiagram.io, one Personal Pro subscriber can invite up to four free editors to a diagram, at $8 a month with annual billing. Two drawDB Team Pro editors cost $28 a month on an annual plan. If you keep your design alongside your code, dbdiagram.io also offers a VS Code extension.",
   performance: dbdiagramPerformance.summary,
   compatibility: {
-    heading:
-      "Can you edit a diagram in drawDB and take it back to dbdiagram.io?",
+    heading: "Can I take my design back to dbdiagram.io?",
     table: {
       rowLabel: "What you bring",
       takeaway:
@@ -89,17 +88,23 @@ export const drawdb: AppGuide = {
         },
       ],
     },
-    body: "**We couldn’t tell whether links between tables survive import.** Only four of our 20 designs had links, and drawDB couldn’t open any of those four.",
+    body: "**Check every link against the original.** None of the linked designs from our own apps opened, so we couldn’t tell whether drawDB preserves them.",
     evidence: {
       label: "What drawDB writes to a DBML file",
       href: "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportAs/dbml.js",
     },
   },
   takeaway:
-    "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go. **Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. Before moving a shared design, check the links and notes in a copy.",
+    "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go.\n\n**Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. Before moving a shared design, check the links and notes in a copy.",
   feedback:
     "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view.",
   method: [
+    [
+      "Of 20 designs from our apps, five failed to open in the edition Get installs, including all four designs with links.",
+    ],
+    [
+      "In all six checks of public drawDB 1.9.0, the app paused for about 22 seconds after importing the large diagram and recovered without crashing. We don’t know why, and we didn’t repeat this check in the modified version Get installs.",
+    ],
     [
       "For dbdiagram.io’s features, we used its documentation, pricing page and user reports, and tried its automatic layout ourselves.",
     ],
@@ -178,7 +183,7 @@ export const drawdb: AppGuide = {
     {
       kind: "story",
       id: "empty-default",
-      heading: "What can go missing when I import a dbdiagram.io diagram?",
+      heading: "Can I trust imported column defaults?",
       blocks: [
         {
           text: [
@@ -187,7 +192,7 @@ export const drawdb: AppGuide = {
         },
         {
           text: [
-            "Only six of the 16 published DBML designs we tried opened. Keep your original file and check the defaults before generating SQL.",
+            "Keep the original DBML beside the imported diagram. Compare the defaults before generating SQL.",
           ],
         },
         {
