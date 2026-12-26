@@ -138,7 +138,6 @@ const hiIN = {
     cliTerminal: "टर्मिनल",
     cliSkills: "एजेंट स्किल",
     macApp: "Mac ऐप।",
-    ownBuild: "मॉड के साथ हमारा अपना बिल्ड।",
     exampleAnswer: "उदाहरण के तौर पर दिया गया जवाब।",
     fullComparison: "पूरी तुलना पढ़ें",
     modsIntro:

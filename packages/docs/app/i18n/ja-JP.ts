@@ -155,7 +155,6 @@ const jaJP = {
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
     macApp: "Mac版アプリ。",
-    ownBuild: "MODを加えた独自ビルドです。",
     exampleAnswer: "回答は例です。",
     fullComparison: "詳しい比較を見る",
     modsIntro:

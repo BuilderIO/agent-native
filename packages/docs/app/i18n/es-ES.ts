@@ -164,7 +164,6 @@ const esES = {
     cliTerminal: "Terminal",
     cliSkills: "Habilidades del agente",
     macApp: "App para Mac.",
-    ownBuild: "Nuestra propia compilación con mods.",
     exampleAnswer: "Respuesta de ejemplo.",
     fullComparison: "Leer la comparación completa",
     modsIntro:
