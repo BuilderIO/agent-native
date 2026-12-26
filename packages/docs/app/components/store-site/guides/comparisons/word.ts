@@ -113,7 +113,7 @@ export const word: GuideData = {
         id: "print",
         name: "Print a document",
         values: ["verified", "partial", "verified", "verified", "verified"],
-        note: "All five let you choose which pages to print. In Word, ONLYOFFICE and GenOffice Docs, we saw that choice in the print window but didn’t print. In Agent-Native Desktop, nothing happened when we pressed Print in WordCraft. The same web edition did print pages 2 and 3 to a PDF in Chrome.",
+        note: "You can choose which pages to print in all five, but for WordCraft we only got this to work in Chrome. There, its web edition printed pages 2 and 3 to a PDF. In Agent-Native Desktop, nothing happened when we pressed Print. In Word, ONLYOFFICE and GenOffice Docs, we saw that choice in the print window but didn’t print.",
         sources: [
           "https://support.microsoft.com/en-us/word/print-a-document-in-word-for-mac",
           "#scoring",
