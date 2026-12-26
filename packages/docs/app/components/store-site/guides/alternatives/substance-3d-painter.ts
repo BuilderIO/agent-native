@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dPainterAlternatives: AlternativesGuide = {
   slug: "substance-3d-painter",
-  lead: "**Keep Painter if you need to revise existing projects.** None of the three alternatives opened any of the 12 Painter projects we tried.",
+  lead: "**Try TextureCraft for painting a new model with familiar layers and masks.** Keep Painter to revise existing work, since none of these alternatives opened our SPP projects.",
   overview:
-    "For new work, TextureCraft puts the model and layers where Painter users expect them, but its file format may change. ArmorPaint costs $19 once and is past version 1.0, while Material Maker focuses on building materials before painting with them.",
+    "TextureCraft’s project format may change, so export the finished images too. ArmorPaint costs $19 for the ready-made app, while Material Maker suits artists who want to build their own materials.",
   original: {
     intro:
       "Adobe’s app for painting materials onto 3D models, widely used for games and film.",
@@ -89,7 +89,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           "**An AI agent can help too.** TextureCraft’s guide says an agent can bake maps, add layers, paint and export, which helps if you have thirty crates to finish the same way.",
         ],
         bad: [
-          "**Try File > New Project if your model won’t open.** That worked for an OBJ file that failed to open directly in TextureCraft 0.7.3 on a Mac.",
+          "**Try File > New Project if your model won’t open.** That worked for an OBJ file that failed to open directly in TextureCraft on a Mac.",
           "**Leave room for large files.** One user reported that a TextureCraft 0.3 project with four large texture tiles and a couple of layers took more than 1 GB.",
         ],
         quotes: [
@@ -126,7 +126,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     },
     armorpaint: {
       intro:
-        "An open source painting app that reached version 1.0 in 2026: free if you build it from source, $19 for the ready-made app.",
+        "ArmorPaint lets you paint directly on a model for a one-time $19 purchase, or for free if you build it yourself.",
       good: "**You pay once.** Its manual covers layers, masks, pen pressure and Blender files. It also describes baking the maps that drive wear and dirt, and exporting for Unreal and Unity.",
       bad: "**The free route is for people who can build software.** The code is open, but the ready-made app costs $19.",
       slides: [
@@ -155,7 +155,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Texture tiles share one resolution.** You can’t give a face more detail than the rest of a character by raising the resolution for just that tile.",
-          "**Edge wear takes an extra step.** To brighten the edges of a shoe in ArmorPaint on Linux, we baked a surface map and used it as a mask.",
+          "**Edge wear takes an extra step.** To brighten the edges of a shoe in ArmorPaint, we baked a surface map and used it as a mask.",
         ],
         quotes: [
           {
