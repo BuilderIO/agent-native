@@ -139,7 +139,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   vectorcraft: [
     "VectorCraft is a free drawing app for logos, icons and lettering. You can reshape individual curves and scale the finished artwork from a business card to a storefront sign.",
     "For a bird logo, start with a photo and choose Image Trace, then Expand. Now you can smooth the outline of a wing or change the color of the beak independently.",
-    "Get installs the web edition. VectorCraft is still in alpha, and layers or effects can disappear when you save an Illustrator file. Keep the original.",
+    "Get installs the web app, which is still in alpha. Keep the original Illustrator file because layers or effects can disappear when you save a copy.",
   ],
   design: [
     "Agent-Native Design turns a description, a reference image or an HTML page into an interactive prototype. It suits teams that want to compare working pages side by side before committing to a design.",
