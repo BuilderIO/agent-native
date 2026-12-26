@@ -1495,7 +1495,7 @@ export const gradeReasons: Partial<
     "MuseScore Studio": {
       Compatibility: {
         sentence:
-          "We haven’t tested whether Sibelius reopens scores edited in MuseScore Studio, because the trial didn’t activate in our setup.",
+          "We couldn’t run MuseScore Studio on the test machines, and MuseScore itself made the 20 MusicXML files we used for LilyPond.",
         status: "Not tested",
       },
       Performance: {
@@ -2730,7 +2730,7 @@ export const gradeReasons: Partial<
     "MuseScore Studio": {
       Compatibility: {
         sentence:
-          "We haven’t tested whether Sibelius reopens scores edited in MuseScore Studio, because the trial didn’t activate in our setup.",
+          "We couldn’t run MuseScore Studio on the test machines, and MuseScore itself made the 20 MusicXML files we used for LilyPond.",
         status: "Not tested",
       },
       Performance: {
