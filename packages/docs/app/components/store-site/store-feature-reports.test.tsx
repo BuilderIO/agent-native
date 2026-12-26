@@ -20,6 +20,7 @@ import designImports from "../../../scripts/store-evidence/fig-import/results.js
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import { docsI18nCatalog } from "../../i18n";
+import { alternativesGuide } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { feedbackFor, pilotIds } from "./store-community-data";
@@ -46,7 +47,8 @@ it.each(["vs-code", "miro"])(
     ok(guide);
 
     // oracle-change: The VS Code table now compares Cursor, which we don't offer to install.
-    const outside = slug === "vs-code" ? (guide.outside ?? []) : [];
+    const outside =
+      slug === "vs-code" ? (alternativesGuide(slug)?.outside ?? []) : [];
     expect(report.apps.slice(1).sort()).toEqual(
       [...guide.apps, ...outside].map((x) => x.name).sort(),
     );
