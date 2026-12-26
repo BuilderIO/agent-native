@@ -1,0 +1,79 @@
+import type { useT } from "@agent-native/core/client/i18n";
+
+import { gradeStatusLabel } from "./store-grade";
+import {
+  gradeSample,
+  type GradeTextCopy,
+  type GradeValue,
+} from "./store-scoring";
+
+type Translator = ReturnType<typeof useT>;
+export const columnTextKeys: Record<string, string> = {
+  Overall: "col.overall",
+  Features: "col.features",
+  Compatibility: "col.compatibility",
+  Performance: "col.performance",
+  "User feedback": "col.userFeedback",
+  Development: "col.development",
+  Price: "grades.price",
+  Customization: "grades.customization",
+};
+const statusTextKeys: Record<string, string> = {
+  "Not tested": "status.notTested",
+  "Not graded": "status.notGraded",
+  "Not compared": "status.notCompared",
+  "Can't test yet": "status.cantTestYet",
+  "Can’t test yet": "status.cantTestYet",
+  "Doesn't apply": "status.doesNotApply",
+  "Doesn’t apply": "status.doesNotApply",
+  "Too few reports": "status.tooFewReports",
+  New: "status.new",
+  "No dated releases": "status.noDatedReleases",
+  "No public record": "status.couldntCheck",
+  "No longer available": "status.noLongerAvailable",
+};
+
+export function gradeTextCopy(t: Translator): GradeTextCopy {
+  return {
+    notGraded: t("status.notGraded"),
+    notYetGraded: t("grades.notYetGraded"),
+    discontinued: t("grades.noLongerAvailable"),
+    doesNotApply: t("grades.doesNotApply"),
+    reference: t("grades.reference"),
+    borderline: t("grades.borderline"),
+    roundOmitted: t("grades.roundOmitted"),
+    rangeJoiner: t("grades.rangeTo"),
+    statusLabel: (status) =>
+      statusTextKeys[status]
+        ? t(statusTextKeys[status])
+        : gradeStatusLabel(status),
+  };
+}
+export function gradeSampleLabel(
+  item: GradeValue,
+  english: boolean,
+  t: Translator,
+) {
+  return english || item.fileResult?.separate
+    ? gradeSample(item)
+    : item.count
+      ? t(
+          item.count === 1
+            ? "feedback.reportsCountOne"
+            : "feedback.reportsCount",
+          { total: item.count },
+        )
+      : gradeSample(item) && item.fileResult
+        ? item.fileResult.instead
+          ? t("grades.noImport")
+          : t(
+              item.fileResult.openingOnly
+                ? "grades.openingCount"
+                : "grades.fileCount",
+              {
+                passed: item.fileResult.passed,
+                total: item.fileResult.total,
+              },
+            )
+        : undefined;
+}

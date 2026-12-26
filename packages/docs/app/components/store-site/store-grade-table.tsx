@@ -15,7 +15,12 @@ import { development } from "./store-development";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
-import { display, Grade, gradeColors, gradeStatusLabel } from "./store-grade";
+import { display, Grade, gradeColors } from "./store-grade";
+import {
+  columnTextKeys,
+  gradeTextCopy,
+  gradeSampleLabel,
+} from "./store-grade-labels";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
 import { Price } from "./store-price";
@@ -24,7 +29,6 @@ import {
   appValues,
   gradeColumns,
   gradeCoverage,
-  gradeSample,
   gradeText,
   originalValues,
   overallValue,
@@ -53,30 +57,7 @@ function Linked({ text }: { text: string }) {
   });
 }
 
-export const columnTextKeys: Record<string, string> = {
-  Overall: "col.overall",
-  Features: "col.features",
-  Compatibility: "col.compatibility",
-  Performance: "col.performance",
-  "User feedback": "col.userFeedback",
-  Development: "col.development",
-  Price: "grades.price",
-  Customization: "grades.customization",
-};
-const statusTextKeys: Record<string, string> = {
-  "Not tested": "status.notTested",
-  "Not graded": "status.notGraded",
-  "Not compared": "status.notCompared",
-  "Can't test yet": "status.cantTestYet",
-  "Can’t test yet": "status.cantTestYet",
-  "Doesn't apply": "status.doesNotApply",
-  "Doesn’t apply": "status.doesNotApply",
-  "Too few reports": "status.tooFewReports",
-  New: "status.new",
-  "No dated releases": "status.noDatedReleases",
-  "No public record": "status.couldntCheck",
-  "No longer available": "status.noLongerAvailable",
-};
+export { columnTextKeys } from "./store-grade-labels";
 
 type GradePanels = ReturnType<typeof gradePanels>;
 type Cell = GradeValue & { href: string };
@@ -218,20 +199,7 @@ export function GradeTable({
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const english = locale === "en-US";
-  const textCopy: GradeTextCopy = {
-    notGraded: t("status.notGraded"),
-    notYetGraded: t("grades.notYetGraded"),
-    discontinued: t("grades.noLongerAvailable"),
-    doesNotApply: t("grades.doesNotApply"),
-    reference: t("grades.reference"),
-    borderline: t("grades.borderline"),
-    roundOmitted: t("grades.roundOmitted"),
-    rangeJoiner: t("grades.rangeTo"),
-    statusLabel: (status) =>
-      statusTextKeys[status]
-        ? t(statusTextKeys[status])
-        : gradeStatusLabel(status),
-  };
+  const textCopy = gradeTextCopy(t);
   const { shown, files, details, note, reasons, reference } =
     gradeCoverage(products);
   const lines = (notes: typeof reasons) =>
@@ -483,29 +451,7 @@ function Row({
             product.ungraded &&
             i > 0 &&
             !(reference && column === "Compatibility");
-          const sample =
-            english || item.fileResult?.separate
-              ? gradeSample(item)
-              : item.count
-                ? t(
-                    item.count === 1
-                      ? "feedback.reportsCountOne"
-                      : "feedback.reportsCount",
-                    { total: item.count },
-                  )
-                : gradeSample(item) && item.fileResult
-                  ? item.fileResult.instead
-                    ? t("grades.noImport")
-                    : t(
-                        item.fileResult.openingOnly
-                          ? "grades.openingCount"
-                          : "grades.fileCount",
-                        {
-                          passed: item.fileResult.passed,
-                          total: item.fileResult.total,
-                        },
-                      )
-                  : undefined;
+          const sample = gradeSampleLabel(item, english, t);
           const mark = dash ? (
             <span className={plain}>
               <span aria-hidden>—</span>

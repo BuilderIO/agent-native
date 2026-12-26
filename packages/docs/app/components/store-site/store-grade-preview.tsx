@@ -1,3 +1,4 @@
+import { useT, useOptionalLocale } from "@agent-native/core/client/i18n";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { comparedFiles } from "./guides/formats";
@@ -23,6 +24,11 @@ import {
 import { matchedTasks, type Trial } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { Grade, referenceApp } from "./store-grade";
+import {
+  columnTextKeys,
+  gradeTextCopy,
+  gradeSampleLabel,
+} from "./store-grade-labels";
 import type { GradedProduct } from "./store-grade-table";
 import { Mark } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
@@ -72,10 +78,6 @@ const copy = {
   faster: "Lower is faster.",
   fewReports: fewReports,
   reports: "What people say about {{app}}",
-  overall: "How {{app}}’s overall grade adds up",
-  weight: "{{n}}% of the grade",
-  soFar: "How {{app}}’s score adds up for now",
-  weightSoFar: "{{n}}% of the score",
   gone: "{{app}} is no longer available, so it has no overall score.",
   method: "How we grade",
 };
@@ -599,6 +601,9 @@ function OverallPanel({
   product: GradedProduct;
   grades: Graded[];
 }) {
+  const t = useT();
+  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
+  const textCopy = english ? undefined : gradeTextCopy(t);
   const { pending, overall } = product;
   const reason = pending && (
     <p className={line}>{pendingText(pending, product.name)}</p>
@@ -624,38 +629,43 @@ function OverallPanel({
   return (
     <>
       <p className={title}>
-        {about(pending ? copy.soFar : copy.overall, product)}
+        {t(pending ? "grades.scoreBreakdown" : "grades.overallBreakdown", {
+          app: product.name,
+        })}
       </p>
       <table className={"my-0 w-full text-sm " + muted}>
         <tbody>
-          {counted.map(({ label, value, standard, reason, sample }, i) => (
-            <tr key={label}>
-              <th scope="row" className="py-1 text-start font-normal">
-                {label}
-              </th>
-              <td className="py-1 text-end">
-                {value !== null &&
-                  (pending ? copy.weightSoFar : copy.weight).replace(
-                    "{{n}}",
-                    String(Math.round((100 * (weights[i] ?? 0)) / sum)),
+          {counted.map(
+            ({ label, value, standard, reason, sample, fileResult }, i) => (
+              <tr key={label}>
+                <th scope="row" className="py-1 text-start font-normal">
+                  {english ? label : t(columnTextKeys[label] ?? label)}
+                </th>
+                <td className="py-1 text-end">
+                  {value !== null &&
+                    t(pending ? "grades.scoreWeight" : "grades.gradeWeight", {
+                      n: Math.round((100 * (weights[i] ?? 0)) / sum),
+                    })}
+                </td>
+                <td className="py-1 ps-3 text-end">
+                  {value === null ? (
+                    gradeText({ value, reason }, textCopy)
+                  ) : (
+                    <Grade
+                      value={value}
+                      field={label}
+                      reference={standard && referenceApp}
+                    />
                   )}
-              </td>
-              <td className="py-1 ps-3 text-end">
-                {value === null ? (
-                  gradeText({ value, reason })
-                ) : (
-                  <Grade
-                    value={value}
-                    field={label}
-                    reference={standard && referenceApp}
-                  />
-                )}
-                {label === "Compatibility" && sample && (
-                  <span className="block text-xs">{sample}</span>
-                )}
-              </td>
-            </tr>
-          ))}
+                  {label === "Compatibility" && sample && (
+                    <span className="block text-xs">
+                      {gradeSampleLabel({ value, fileResult }, english, t)}
+                    </span>
+                  )}
+                </td>
+              </tr>
+            ),
+          )}
         </tbody>
       </table>
       {reason}
@@ -709,6 +719,7 @@ export function gradePanels({
             note: cell.value == null ? undefined : cell.note,
             tally: fileTally(cell),
             sample: gradeSample(cell),
+            fileResult: cell.fileResult,
             count: cell.count,
             href: cell.href,
             performanceHref: cell.performanceHref,
