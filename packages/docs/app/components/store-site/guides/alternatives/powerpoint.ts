@@ -11,7 +11,7 @@ export const powerpointAlternatives: AlternativesGuide = {
   ],
   lead: "**If your next talk is an update to last year’s slides, DeckCraft is the free app to try.** Open Slide is for starting fresh, ideally with an AI coding agent writing the slides.",
   overview:
-    "**DeckCraft** opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. **Open Slide** suits a new talk, especially if you already use Claude Code or Codex.",
+    "**DeckCraft** opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. **Open Slide** suits a new talk, especially if you already use Claude Code or Codex. **Google Slides** lets a team edit together in a browser and return a PowerPoint file.",
   original: {
     intro:
       "PowerPoint is Microsoft’s presentation app for writing, arranging and presenting slides.",
@@ -290,7 +290,60 @@ export const powerpointAlternatives: AlternativesGuide = {
         ],
       },
     },
+    "google-slides": {
+      intro:
+        "Google Slides is Google’s presentation app in the browser, for editing together with other people.",
+      review: {
+        intro:
+          "**Slides is where a deck gets built together in a browser, then saved as a PowerPoint file.** We haven’t tried Google Slides yet.",
+        good: [
+          "**Your PowerPoint file stays a PowerPoint file.** Upload it to Drive and edit it in Slides: Google says changes auto-save to the file in its original Office format, so a colleague in PowerPoint still gets a .pptx, not a conversion.",
+          "**Several people can build it at once, with comments and a way back.** Collaborators can edit, comment and take assigned tasks in real time, and version history shows who changed what, in color, with one-click restore of an earlier version.",
+          "**It presents with live captions, and works offline once set up.** Present from Slides with captions from your voice in Chrome, Edge or Safari, type speaker notes by voice, and turn on offline access beforehand to create and edit with no connection.",
+        ],
+        bad: [
+          "**Embedded charts and videos become pictures.** SmartArt becomes a Google Drawing, and macros don’t work. That happens when you edit the PowerPoint file in Slides, not only if you convert it.",
+          "**Presenting extras sit behind paid plans.** Recording a presentation inside Slides, presenting from Meet with Slides controls in one place, and speaker spotlight are premium features on some Workspace Business and Enterprise plans.",
+        ],
+        questions: [
+          {
+            q: "Can I keep working in PowerPoint format?",
+            a: "**Yes, without converting.** Double-click the .pptx in Drive, choose Open with Google Slides, and edits save back to the original Office file. Editing it in Slides turns embedded charts and videos into pictures and SmartArt into a Drawing, and macros do not work there. Convert it to a Slides copy only when you need add-ons or Apps Script.",
+            sources: [
+              [
+                "Google on working with Office files",
+                "https://support.google.com/docs/answer/6055139?hl=en",
+              ],
+              [
+                "Google on switching from PowerPoint to Slides",
+                "https://support.google.com/docs/answer/9310378?hl=en",
+              ],
+            ],
+          },
+          {
+            q: "What happens when my Google storage fills up?",
+            a: "**You can’t create new presentations or edit affected files until you free up space or buy more storage.** The free 15 GB is shared across Gmail, Drive and Photos.",
+            sources: [
+              [
+                "Google on how your storage works",
+                "https://support.google.com/docs/answer/9312312?hl=en",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "google-slides",
+      name: "Google Slides",
+      icon: "slides.svg",
+      href: "https://workspace.google.com/products/slides/",
+      action: "Visit Google Slides",
+      ungraded: true,
+    },
+  ],
   compatibility: {
     heading: "Will your PowerPoint decks open?",
     table: {
@@ -314,11 +367,19 @@ export const powerpointAlternatives: AlternativesGuide = {
             "Start those talks again, or keep them in PowerPoint or DeckCraft.",
           ],
         },
+        {
+          app: "Google Slides",
+          cells: [
+            { status: "partial", text: "Opens and edits .pptx" },
+            { status: "partial", text: "Opens .ppt too" },
+            "Edits save back to the original Office file. Editing in Slides turns embedded charts and videos into pictures, SmartArt into a Drawing, and macros do not work.",
+          ],
+        },
       ],
       caption:
         "DeckCraft’s web edition cannot use your computer’s fonts. In a separate check with its command-line tool, words matched in 25 of 26 decks and notes in all 26. All 1,108 animations were still there, though some had changed inside in five decks.",
     },
-    body: "**DeckCraft is the only way here to keep working on the decks you have, though 7 of 19 published decks had layout or symbol faults in the web edition.** Open Slide can’t take them at all, so a library of old talks settles the choice.",
+    body: "**DeckCraft opened our PowerPoint files, but 7 of 19 published decks had layout or symbol problems in the web edition.** Open Slide can’t import them. Google says Slides can edit them directly, but we haven’t checked how well the layouts survive.",
     evidence: {
       label: "DeckCraft’s documentation",
       href: "https://github.com/storytold/deckcraft#readme",
