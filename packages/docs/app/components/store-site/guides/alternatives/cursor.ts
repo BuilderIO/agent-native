@@ -281,7 +281,7 @@ export const cursorAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Cursor shortcuts built in" },
             { status: "missing", text: "VS Code extensions don’t run" },
-            "Zed’s catalog is its own, and extensions can’t add custom panels, so some VS Code extensions can’t be rebuilt for it at all.",
+            "Zed’s catalog is its own, and extensions can’t add custom panels, so **some VS Code extensions can’t be rebuilt for it at all**.",
           ],
         },
       ],

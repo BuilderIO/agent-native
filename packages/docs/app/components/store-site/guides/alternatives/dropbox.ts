@@ -236,7 +236,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Syncthing replace your backup?",
-            a: "**No, and a mistake can travel.** A deletion can spread to your other devices, and nothing like Dropbox’s 30-day restore exists until you turn on file versioning for each folder. Keep a separate backup as well.",
+            a: "**No, and a mistake can travel.** **A deletion can spread to your other devices**, and nothing like Dropbox’s 30-day restore exists until you turn on file versioning for each folder. Keep a separate backup as well.",
             sources: [
               [
                 "Syncthing’s FAQ on backups",

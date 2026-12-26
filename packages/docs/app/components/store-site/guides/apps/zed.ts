@@ -291,7 +291,7 @@ export const zed: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Your project files stay usable in Zed. Edits made in Zed matched the originals almost exactly; one file gained a final newline.",
+        "Your project files stay usable in Zed. Edits made in Zed matched the originals almost exactly; **one file gained a final newline**.",
       columns: ["Result", "What to expect"],
       rows: [
         {
