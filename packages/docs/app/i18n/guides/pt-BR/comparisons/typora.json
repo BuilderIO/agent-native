@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "3a05a79e9fd3",
-      "t": "O Typora mostra seu Markdown como uma página pronta enquanto você escreve. **MarkText** ou **Zettlr** podem oferecer a mesma visualização de graça e deixar o resto do arquivo intacto quando você edita?"
+      "h": "517eab8edd61",
+      "t": "O Typora mostra seu Markdown como uma página pronta enquanto você escreve. O MarkText ou o Zettlr oferecem a mesma visualização de graça e **deixam o restante do arquivo intacto quando você o edita**?"
     },
     "alt:typora:overview": {
-      "h": "460c116564c6",
-      "t": "**O MarkText mantém a visualização de página pronta do Typora.** No Linux, alterar um título no MarkText apagou texto de uma tabela que não tinha sido tocada. **O Zettlr manteve o texto intacto** e adiciona ferramentas para citações e capítulos. Algumas tabelas ainda pareciam código no Zettlr."
+      "h": "bf756f41941d",
+      "t": "O MarkText mantém a visualização de página pronta do Typora. No Linux, ao alterar um título no MarkText, o texto de uma tabela que não havia sido editada foi perdido.\n\nO Zettlr manteve o texto intacto e oferece ferramentas para citações e capítulos. No Zettlr, algumas tabelas ainda pareciam código."
     },
     "alt:typora:orig.intro": {
       "h": "7ad6c9caae52",
@@ -121,8 +121,8 @@
       "t": "MarkText em um tema escuro com arquivos e títulos de seção ao lado de um rascunho sobre marés"
     },
     "alt:typora:app:marktext.rev.intro": {
-      "h": "dfa627009bc2",
-      "t": "**O MarkText é o que mais se aproxima da página formatada ao vivo do Typora de graça, mas um erro ao salvar tabelas no Linux e um possível bloqueio de abertura no Mac significam que você deve trabalhar em cópias primeiro.**"
+      "h": "a634b4afdcaf",
+      "t": "**O MarkText é o que mais se aproxima da página formatada em tempo real do Typora, de graça**, mas um bug ao salvar tabelas no Linux e um possível bloqueio na abertura do app no Mac significam que você deve trabalhar primeiro com cópias."
     },
     "alt:typora:app:marktext.rev.good[0]": {
       "h": "500f15d1384b",
@@ -137,12 +137,12 @@
       "t": "**É gratuito, sem nada para desbloquear.** Não há teste nem licença para transferir entre computadores, e qualquer pessoa pode ler ou alterar seu código."
     },
     "alt:typora:app:marktext.rev.bad[0]": {
-      "h": "084f4fa51b1a",
-      "t": "**Ele pode perder texto de tabelas sem aviso.** No Linux, o MarkText 0.24.0 ocultou células extras em linhas de tabela mais largas que seus títulos. Salvar uma alteração de título na página formatada as apagou de vez; Desfazer não as trouxe de volta. Trabalhe em cópias primeiro. Editar na visualização de código (Ctrl+E no Linux) manteve o texto."
+      "h": "d4072a2f4c0e",
+      "t": "**Ele pode apagar texto de tabelas sem avisar.** Ao salvar depois de alterar um título, células extras em linhas mais largas que seus cabeçalhos podem ser apagadas de vez, e o recurso Desfazer não as recupera. Por isso, trabalhe primeiro com cópias. Editar primeiro na visualização de código-fonte (Ctrl+E) manteve o texto."
     },
     "alt:typora:app:marktext.rev.bad[1]": {
-      "h": "bd0d638da922",
-      "t": "**Confira uma página web antes de publicá-la.** Uma página exportada pode apontar para uma imagem que existe só no seu computador. Quem abrir essa página em outro lugar precisaria de uma cópia da imagem e de um link que aponte para ela."
+      "h": "0039b8d44777",
+      "t": "**Confira uma página da web antes de publicá-la.** Uma página exportada pode ter um link para uma imagem que só existe no seu computador, então quem abrir a página em outro lugar não verá a imagem."
     },
     "alt:typora:app:marktext.rev.bad[2]": {
       "h": "6b121637f2fd",
@@ -173,8 +173,8 @@
       "t": "O MarkText está em manutenção ativa de novo?"
     },
     "alt:typora:app:marktext.rev.qa[0].a": {
-      "h": "443eec6525ee",
-      "t": "**Sim, depois de uma longa pausa.** Depois de mais de quatro anos sem novidades, o MarkText voltou a lançar versões finais em maio de 2026, com a versão 0.24.0 lançada em 1º de dezembro de 2026."
+      "h": "ebbb31ec006d",
+      "t": "**Sim, depois de uma longa pausa.** Os lançamentos foram retomados em maio de 2026, após um intervalo de mais de quatro anos. O mais recente foi em dezembro de 2026."
     },
     "alt:typora:app:marktext.rev.qa[0].sources[0]": {
       "h": "e2dacc045f5a",
@@ -217,16 +217,16 @@
       "t": "Zettlr com seu menu de exportação aberto sobre um capítulo, definido como HTML"
     },
     "alt:typora:app:zettlr.rev.intro": {
-      "h": "c47682da1de7",
-      "t": "**O Zettlr é a escolha mais forte para teses, livros e trabalhos com citações, embora exija mais configuração e deixe alguns símbolos e tabelas em Markdown parecendo texto simples.**"
+      "h": "9d6863369074",
+      "t": "O Zettlr é **a opção mais indicada para teses, livros e trabalhos com citações**, embora exija mais configuração e mantenha alguns símbolos de Markdown e tabelas com aparência de texto simples."
     },
     "alt:typora:app:zettlr.rev.good[0]": {
       "h": "881f4b473caf",
       "t": "**Uma pasta pode virar um livro.** O guia do Zettlr diz que você pode manter cada capítulo em seu próprio arquivo, transformar a pasta em um projeto e salvar tudo na ordem que escolher como um documento final."
     },
     "alt:typora:app:zettlr.rev.good[1]": {
-      "h": "6bb4c1581565",
-      "t": "**Você pode citar uma fonte enquanto escreve.** No Linux, digitar @ e parte do nome de um autor exibe entradas correspondentes de uma biblioteca, e o guia do Zettlr explica como conectar uma exportada do Zotero."
+      "h": "a56484ca4905",
+      "t": "**Você pode citar uma fonte enquanto escreve.** Ao digitar @ e parte de um nome, aparecem entradas correspondentes de uma biblioteca do Zotero que você conecta, conforme explica o guia do Zettlr."
     },
     "alt:typora:app:zettlr.rev.good[2]": {
       "h": "e7199efc2915",
@@ -241,8 +241,8 @@
       "t": "**Ele exige certo aprendizado.** Citações, projetos e perfis de exportação têm cada um suas configurações. Se tudo o que você quer é uma página para escrever, isso é muito para atravessar."
     },
     "alt:typora:app:zettlr.rev.bad[2]": {
-      "h": "b5c346ea589c",
-      "t": "**Uma tabela pode parecer inacabada.** No Linux, o Zettlr mostrou algumas tabelas como texto simples."
+      "h": "c96ea3603711",
+      "t": "**Uma tabela pode parecer inacabada.** Algumas tabelas apareceram como texto simples no Linux."
     },
     "alt:typora:app:zettlr.rev.q[0].text": {
       "h": "1b3561cd0c08",
@@ -273,8 +273,8 @@
       "t": "Quão próxima é a visualização do Zettlr da do Typora?"
     },
     "alt:typora:app:zettlr.rev.qa[0].a": {
-      "h": "75ab3332f10c",
-      "t": "**Não tão contínua.** Você pode escolher quais elementos aparecem em forma final, mas alguns símbolos do Markdown ficaram visíveis nos testes, e uma imagem dimensionada com uma tag HTML apareceu como código."
+      "h": "c5f16f624a02",
+      "t": "**Não é tão fluido.** Você pode escolher quais elementos aparecem formatados, mas alguns símbolos continuam visíveis, e uma imagem dimensionada com uma tag HTML aparece como código."
     },
     "alt:typora:app:zettlr.rev.qa[0].sources[0]": {
       "h": "e1160b280cef",
@@ -317,16 +317,16 @@
       "t": "Posso abrir minha pasta do Typora no MarkText ou no Zettlr?"
     },
     "alt:typora:compat.body": {
-      "h": "1b73749c2a7d",
-      "t": "**Um arquivo do Word exige configuração extra no MarkText:** instale o Pandoc e ative seu menu nas configurações, segundo o guia do MarkText. Trabalhe em cópias primeiro quando as tabelas forem largas."
+      "h": "cea8a0f5ccba",
+      "t": "Um arquivo do Word exige configuração extra no MarkText: instale o Pandoc e ative o menu dele nas configurações, conforme o guia do MarkText. **Trabalhe primeiro com cópias quando as tabelas forem largas.**"
     },
     "alt:typora:compat.evidence": {
       "h": "1c601622487f",
       "t": "Guia do MarkText"
     },
     "alt:typora:compat.table.takeaway": {
-      "h": "9fb0e257d4ff",
-      "t": "Arquivos Markdown se movem; temas e alguns detalhes de tabelas não acompanham sem mudanças."
+      "h": "4801fa7653f0",
+      "t": "Arquivos Markdown podem ser transferidos; **temas e alguns detalhes das tabelas não são preservados**."
     },
     "alt:typora:compat.table.caption": {
       "h": "930b74616ec4",
@@ -367,50 +367,6 @@
     "alt:typora:compat.table.row[1].c[2]": {
       "h": "f86a07f3ecce",
       "t": "No Linux, alterar um título deixou o resto do arquivo intacto. Experimente um capítulo com imagens e tabelas antes de trocar."
-    },
-    "orig:typora:plans": {
-      "h": "fd15f2ce8c29",
-      "t": "O Typora custa $14.99 uma única vez, antes dos impostos, para uma pessoa em três dispositivos. É gratuito por 15 dias. Verificado em dezembro de 2026."
-    },
-    "orig:typora:guideLink": {
-      "h": "f38709af67de",
-      "t": "Ver alternativas ao Typora"
-    },
-    "orig:typora:slides[0].alt": {
-      "h": "4a71db8827be",
-      "t": "Typora com um plano de exposição intitulado Thirty-six Views of Mount Fuji, A Grande Onda de Hokusai e uma lista de tarefas"
-    },
-    "orig:typora:slides[1].alt": {
-      "h": "06e5a5b4f8db",
-      "t": "Typora com uma tabela de oito gravuras de Hokusai, seus tamanhos, salas e status"
-    },
-    "orig:typora:slides[2].alt": {
-      "h": "962357b188f1",
-      "t": "Typora com o Monte Fuji Vermelho de Hokusai acima de sua etiqueta de parede e uma lista numerada de salas"
-    },
-    "orig:typora:slides[3].alt": {
-      "h": "b1a86566b33c",
-      "t": "Typora com arquivos correspondentes na barra lateral e a palavra de busca destacada no documento aberto"
-    },
-    "orig:typora:ch[0].fit": {
-      "h": "0334991a353c",
-      "t": "para notas vinculadas, se código aberto não importa para você"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
-      "h": "76e6ee85709f",
-      "t": "É possível exportar vários capítulos como um documento só?"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
-      "h": "48e3a5b75606",
-      "t": "**O Zettlr permite escolher os capítulos e a ordem deles.** As notas podem ficar na mesma pasta sem aparecer na exportação. Se você adicionar ou renomear um capítulo, atualize a lista à mão. O pedido por esse recurso no Typora continua aberto."
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
-      "h": "6b5b7b1870dd",
-      "t": "Zettlr em Visualização com quatro capítulos à esquerda e o sumário do capítulo aberto à direita"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
-      "h": "fe8e421e0918",
-      "t": "Como configurar um projeto no Zettlr"
     },
     "cmp:typora:takeaway": {
       "h": "c8fc48c5aae7",
@@ -545,8 +501,8 @@
       "t": "Onde o Typora roda"
     },
     "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "901377a7ebb1",
-      "t": "As notas de lançamento do MarkText dizem que o download para Mac não é assinado, e uma verificação de linha de comando do próprio Mac rejeitou nossa cópia, então não o cronometramos."
+      "h": "8f4e771be97e",
+      "t": "As notas de lançamento do MarkText dizem que o download para Mac não tem assinatura digital. Uma verificação pela linha de comando do próprio Mac o rejeitou, então não cronometramos a abertura."
     },
     "gr:alternatives/typora:MarkText:Performance.st": {
       "h": "51e3a01219f2",

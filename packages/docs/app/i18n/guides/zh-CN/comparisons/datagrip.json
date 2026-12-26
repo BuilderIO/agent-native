@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "a9c094fa8478",
-      "t": "**DataGrip** 非商业用途免费，但如果你在工作中只是偶尔查一下，订阅费会累积起来。**DBeaver Community** 或 **DbGate Community** 在你要改表或理清查询时，能顶替它吗？"
+      "h": "e49e657492f9",
+      "t": "DBeaver Community 和 DbGate Community 都能让您**免费在工作中查询数据库**。DataGrip 用于付费工作时需要订阅，但它可以显示重命名会影响哪些查询，还能编写脚本让两个架构保持一致。"
     },
     "alt:datagrip:overview": {
-      "h": "f8c7ee618871",
-      "t": "**两个替代品在付费工作中都免费使用。** DBeaver 覆盖的数据库种类最多，保存前可以检查编辑背后的 SQL。DbGate 免费包含 MongoDB，并根据你的表格链接写出对应的联接。DataGrip 本身付费工作需要订阅，它的优势在 schema 变更：它列出重命名会触及的查询，并写出让两个 schema 对齐的脚本。"
+      "h": "402a820c396f",
+      "t": "DBeaver 支持的数据库种类最广，还会在您保存编辑前显示背后的 SQL。DbGate 免费支持 MongoDB，还能根据表之间的关联编写联接查询。"
     },
     "alt:datagrip:orig.intro": {
       "h": "172a34f1b3ce",
@@ -133,8 +133,8 @@
       "t": "DataGrip 关于保存改动"
     },
     "alt:datagrip:app:dbeaver.intro": {
-      "h": "5d7c59665283",
-      "t": "DBeaver Community 是开源数据库应用，可在工作中免费使用。"
+      "h": "1b3edc007547",
+      "t": "DBeaver Community 是一款免费开源的应用，适合在工作中编写 SQL。您可以在图表中追踪联接关系，并在树状视图中查看查询开销。"
     },
     "alt:datagrip:app:dbeaver.slides[0].alt": {
       "h": "2f3552a6d774",
@@ -155,6 +155,14 @@
     "alt:datagrip:app:dbeaver.slides[4].alt": {
       "h": "92b9c0aebd29",
       "t": "DBeaver 中以树形显示带成本的查询计划。"
+    },
+    "alt:datagrip:app:dbeaver.slides[5].alt": {
+      "h": "303db7330aa7",
+      "t": "DBeaver 中的虚构渡轮表。一个查询仅保留 bikes_left 列中数值为 3 或更大的行。另一个查询会返回所有渡轮。"
+    },
+    "alt:datagrip:app:dbeaver.slides[5].clip.alt": {
+      "h": "303db7330aa7",
+      "t": "DBeaver 中的虚构渡轮表。一个查询仅保留 bikes_left 列中数值为 3 或更大的行。另一个查询会返回所有渡轮。"
     },
     "alt:datagrip:app:dbeaver.rev.intro": {
       "h": "28ea92fd8b81",
@@ -273,8 +281,8 @@
       "t": "DBeaver 关于工具栏"
     },
     "alt:datagrip:app:dbgate.intro": {
-      "h": "550d2a1b3eab",
-      "t": "DbGate Community 是免费开源数据库应用，支持 SQL 数据库和 MongoDB。"
+      "h": "07cbf14ea7a1",
+      "t": "DbGate Community 是一款免费开源的应用，适合同时使用 SQL 和 MongoDB 的工作场景。您可以在保存前查看编辑背后的 SQL。"
     },
     "alt:datagrip:app:dbgate.slides[0].alt": {
       "h": "140c046e9d89",
@@ -283,10 +291,6 @@
     "alt:datagrip:app:dbgate.slides[1].alt": {
       "h": "5f7969872ca2",
       "t": "DbGate 中自己运行 EXPLAIN ANALYZE 得到的文本查询计划。"
-    },
-    "alt:datagrip:app:dbgate.slides[1].caption": {
-      "h": "59b7fadcabd2",
-      "t": "你自己运行 EXPLAIN 后，DbGate 以文本显示查询计划。DataGrip 和 DBeaver 会把它画成带成本的树。"
     },
     "alt:datagrip:app:dbgate.rev.intro": {
       "h": "15c69935b21e",
@@ -305,8 +309,8 @@
       "t": "**它会为你写联接。** Insert SQL Join 会根据你两张表之间的外键补上匹配列。"
     },
     "alt:datagrip:app:dbgate.rev.bad[0]": {
-      "h": "e9cc4ba7bc23",
-      "t": "**比较数据库需要 Premium。** DbGate 的比较工具已移到付费的 Premium 版，所以要把两个数据库互相对比需额外付费。"
+      "h": "5ea162fce1a8",
+      "t": "**比较数据库需要额外付费。** DbGate 仅在 Premium 版本中提供比较工具。"
     },
     "alt:datagrip:app:dbgate.rev.bad[1]": {
       "h": "a99ab7185767",
@@ -432,261 +436,13 @@
       "h": "ab3c65b66ab1",
       "t": "我们还没有检查 DbGate 能否导入 DataGrip 连接。请准备好服务器地址、用户名和密码。"
     },
-    "alt:datagrip:cred[0].text": {
-      "h": "3385fdfd54b6",
-      "t": "DbGate 图片：你自己运行 EXPLAIN 后，DbGate 以文本显示查询计划。DataGrip 和 DBeaver 会把它画成带成本的树。"
-    },
-    "orig:datagrip:plans": {
-      "h": "7857affc0efc",
-      "t": "DataGrip **非商业用途免费**。商业工作个人订阅第一年 $109，第二年 $87，之后每年 $65，或每月 $10.90。JetBrains 已宣布 2027 年 2 月 1 日起的新价格。价格核查于 2026 年 12 月。"
-    },
-    "orig:datagrip:guideLink": {
-      "h": "2a2e35c569ee",
-      "t": "对比 DataGrip 替代品"
-    },
-    "orig:datagrip:win.alt": {
-      "h": "a2cc1bf54d36",
-      "t": "DataGrip 中按收入排名航线的查询，下方是结果"
-    },
-    "orig:datagrip:slides[0].alt": {
-      "h": "988bedd08304",
-      "t": "输入条件时 DataGrip 建议四个匹配列。"
-    },
-    "orig:datagrip:slides[1].alt": {
-      "h": "0915f242cc9a",
-      "t": "航班状态被改为 Delayed，并在 DataGrip 表格编辑器中高亮。"
-    },
-    "orig:datagrip:slides[2].alt": {
-      "h": "8948693df838",
-      "t": "DataGrip 画出的航空数据库各表及它们之间的链接。"
-    },
-    "orig:datagrip:slides[3].alt": {
-      "h": "d324fe5ba657",
-      "t": "DataGrip 中以树形显示带成本的查询计划。"
-    },
-    "orig:datagrip:ch[0].fit": {
-      "h": "ccb0de48650e",
-      "t": "适合简单查看你的查询和它返回的行"
-    },
-    "orig:datagrip:ch[1].fit": {
-      "h": "a02ffa75ab4b",
-      "t": "适合看 PostgreSQL 如何运行查询的图片"
-    },
-    "orig:datagrip:ch[2].fit": {
-      "h": "5a9b8e653fc9",
-      "t": "适合编辑 MySQL 表格，前提是你能接受移动到下一行时就保存改动"
-    },
-    "orig:datagrip:perf.summary": {
-      "h": "d92dfbd07c60",
-      "t": "在 PostgreSQL 上，DBeaver 把两百万行导出为 CSV 快了约 16 秒。DataGrip 加载 50,000 行浏览快了约 19 秒。"
-    },
-    "orig:datagrip:perf.scope": {
-      "h": "43021d06ddcf",
-      "t": "四项工作，每项在一台 Mac 上跑五轮。"
-    },
-    "orig:datagrip:perf.method": {
-      "h": "31dc2503f59b",
-      "t": "2026 年 12 月 24 日 · 我们在同一个 PostgreSQL 16.4 数据库上计时了四项工作：运行联接、加载 50,000 行、把 2,000,000 行导出为 CSV、列出 5,000 张表。我们没有计时启动应用、输入查询、编辑数据或其他数据库。DataGrip 2026.3.2 和 DBeaver 26.3.1 运行在一台 MacBook Pro 上，M2 Pro、16 GB、macOS 26.5.2。五轮，轮流先行。每次计时从我们的点击或按键开始，到结果出现在屏幕上为止，导出则到文件完成为止。"
-    },
-    "orig:datagrip:perf.limits": {
-      "h": "abac97792b47",
-      "t": "DataGrip 联接时先加载 500 行，DBeaver 最多 50,000 行。50,000 行那项工作两者都设为 50,000。列出 5,000 张表包含连接数据库，两边都一样。选择导出选项和输入文件名不计入时间。这样每份导出少了 DataGrip 约 8 秒、DBeaver 约 14 秒，包括我们自己的检查。导出在文件完成时结束，而不是应用显示提示时。两个文件大小相差约 3%，因为 DataGrip 时间写六位小数，DBeaver 写三位。两者都有正确的 2,000,000 行。DataGrip 自带的 AI 插件已关闭。三轮后，DBeaver 最慢的导出比最快的慢 17%（1.0 秒）。超过 15% 且超过 0.25 秒，我们的规则要求再跑两轮。五轮都计入。我们在看到前三轮时间后安排了额外两轮。规则本身在第 1 轮前就写好了。第 3 和第 4 轮之间，我们在同一台 Mac 上运行了另一项数据库测试。早先两轮因我们自己测试工具的故障停止。我们没看它们的时间就把两边都丢弃了。检查图片中的一个遮盖挡住了 DBeaver 结果的一小部分。图片读者仍然接受了全部 40 张图片。我们一步中只检查了一次。"
-    },
-    "orig:datagrip:perf.evidence": {
-      "h": "de8f07005af5",
-      "t": "查看全部计时"
-    },
-    "orig:datagrip:perf.short[883847275f48]": {
-      "h": "883847275f48",
-      "t": "运行联接"
-    },
-    "orig:datagrip:perf.short[a3a0b2397fe2]": {
-      "h": "a3a0b2397fe2",
-      "t": "加载 50,000 行"
-    },
-    "orig:datagrip:perf.short[73194761249a]": {
-      "h": "73194761249a",
-      "t": "导出为 CSV"
-    },
-    "orig:datagrip:perf.short[5731ce858107]": {
-      "h": "5731ce858107",
-      "t": "列出 5,000 张表"
-    },
-    "orig:datagrip:st:everyday-query.heading": {
-      "h": "fc574aa632e5",
-      "t": "在每个应用里，一天的工作是什么样？"
-    },
-    "orig:datagrip:st:everyday-query.body": {
-      "h": "8d2b850cbbb0",
-      "t": "**可以把表格、SQL 和结果一起留在视线内。** 在 Mac 上，DataGrip 和 DBeaver Community 都把查询放在它返回的行上方。Beekeeper Studio 在它们周围留出更多空间。HeidiSQL 示例使用的是更小的 MySQL 副本，并按航班数而非收入排名航线。"
-    },
-    "orig:datagrip:st:everyday-query.img[0].alt": {
-      "h": "db0cd099ef40",
-      "t": "DataGrip 中按收入排名的航线"
-    },
-    "orig:datagrip:st:everyday-query.img[1].alt": {
-      "h": "fac8731ed34e",
-      "t": "DBeaver 中按收入排名的航线"
-    },
-    "orig:datagrip:st:everyday-query.img[2].alt": {
-      "h": "6d293cbc06de",
-      "t": "Beekeeper Studio 中按收入排名的航线"
-    },
-    "orig:datagrip:st:everyday-query.img[3].alt": {
-      "h": "aba7bc54dea5",
-      "t": "DbGate 中按收入排名的航线"
-    },
-    "orig:datagrip:st:everyday-query.img[4].alt": {
-      "h": "32f951960b82",
-      "t": "pgAdmin 中按收入排名的航线"
-    },
-    "orig:datagrip:st:everyday-query.img[5].alt": {
-      "h": "5e183cf8b5b9",
-      "t": "HeidiSQL 中按航班数排名的航线"
-    },
-    "orig:datagrip:st:everyday-query.credit[0]": {
-      "h": "a1e0bccdacd7",
-      "t": "这家航空公司是 Postgres Professional 的 Airlines 示例数据库 "
-    },
-    "orig:datagrip:st:everyday-query.credit[1]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional"
-    },
-    "orig:datagrip:st:everyday-query.credit[2]": {
-      "h": "f435a0332168",
-      "t": ", 按 MIT 许可使用。其中的乘客是虚构的。"
-    },
-    "orig:datagrip:st:fixing-data.heading": {
-      "h": "4e6aeb2bd1dc",
-      "t": "能修数据又不把东西弄坏吗？"
-    },
-    "orig:datagrip:st:fixing-data.body": {
-      "h": "8c21128996af",
-      "t": "**DataGrip 和 DBeaver Community 给你机会抓住手滑。** 在表格里改航班状态，编辑会高亮停留，直到你提交或保存。Beekeeper Studio、DbGate 和 pgAdmin 也会留住编辑。在 HeidiSQL 里，移到另一行就会保存改动。"
-    },
-    "orig:datagrip:st:fixing-data.img[0].alt": {
-      "h": "73eef96b2a08",
-      "t": "DataGrip 中等待提交的已更改航班"
-    },
-    "orig:datagrip:st:fixing-data.img[1].alt": {
-      "h": "74fb9bfdf4a9",
-      "t": "DBeaver 中等待保存的已更改航班"
-    },
-    "orig:datagrip:st:fixing-data.img[2].alt": {
-      "h": "d5959b35e7aa",
-      "t": "Beekeeper Studio 中等待 Apply 的已更改航班"
-    },
-    "orig:datagrip:st:fixing-data.img[3].alt": {
-      "h": "266fa515699f",
-      "t": "DbGate 中等待保存的已更改航班"
-    },
-    "orig:datagrip:st:fixing-data.img[4].alt": {
-      "h": "9f0e48519187",
-      "t": "pgAdmin 中等待保存的已更改航班"
-    },
-    "orig:datagrip:st:fixing-data.img[5].alt": {
-      "h": "29b6fd6fedf1",
-      "t": "HeidiSQL 中刚改过的航班，移到下一行就会保存"
-    },
-    "orig:datagrip:st:fixing-data.credit[0]": {
-      "h": "a1e0bccdacd7",
-      "t": "这家航空公司是 Postgres Professional 的 Airlines 示例数据库 "
-    },
-    "orig:datagrip:st:fixing-data.credit[1]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional"
-    },
-    "orig:datagrip:st:fixing-data.credit[2]": {
-      "h": "f435a0332168",
-      "t": ", 按 MIT 许可使用。其中的乘客是虚构的。"
-    },
-    "orig:datagrip:st:database-diagram.heading": {
-      "h": "fee1b9b48b11",
-      "t": "能看清我的数据库是怎么拼起来的吗？"
-    },
-    "orig:datagrip:st:database-diagram.body": {
-      "h": "057b5d03b979",
-      "t": "**接手数据库时先看图。** DataGrip、DBeaver Community、DbGate 和 pgAdmin 会在相关表格之间画线。下面的免费 Beekeeper Studio 和 HeidiSQL 窗口中显示的是单个表格的列。"
-    },
-    "orig:datagrip:st:database-diagram.img[0].alt": {
-      "h": "118194652ce7",
-      "t": "DataGrip 中以结构图显示的航空数据库"
-    },
-    "orig:datagrip:st:database-diagram.img[1].alt": {
-      "h": "dd2bd06c7553",
-      "t": "DBeaver 中以结构图显示的航空数据库"
-    },
-    "orig:datagrip:st:database-diagram.img[2].alt": {
-      "h": "f66a8d998288",
-      "t": "DbGate 中以结构图显示的航空数据库"
-    },
-    "orig:datagrip:st:database-diagram.img[3].alt": {
-      "h": "77fa644435fa",
-      "t": "pgAdmin 中以结构图显示的航空数据库"
-    },
-    "orig:datagrip:st:database-diagram.img[4].alt": {
-      "h": "1a067fd3ee95",
-      "t": "Beekeeper Studio 中列出的单张表各列"
-    },
-    "orig:datagrip:st:database-diagram.img[5].alt": {
-      "h": "6e8e27889c43",
-      "t": "HeidiSQL 表格编辑器中打开的 flights 表"
-    },
-    "orig:datagrip:st:database-diagram.credit[0]": {
-      "h": "a1e0bccdacd7",
-      "t": "这家航空公司是 Postgres Professional 的 Airlines 示例数据库 "
-    },
-    "orig:datagrip:st:database-diagram.credit[1]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional"
-    },
-    "orig:datagrip:st:database-diagram.credit[2]": {
-      "h": "f435a0332168",
-      "t": ", 按 MIT 许可使用。其中的乘客是虚构的。"
-    },
-    "orig:datagrip:st:slow-query.heading": {
-      "h": "c843b92f96ee",
-      "t": "能找出查询为什么慢吗？"
-    },
-    "orig:datagrip:st:slow-query.body": {
-      "h": "2f8dcd18efa0",
-      "t": "**DataGrip 和 DBeaver Community 以树形显示查询计划。** 每步旁边的估算能帮你决定先查哪里。pgAdmin 画结构图，DbGate 和 Beekeeper Studio 以文本显示计划。查询各不相同，所以请用这些图片比较视图，而不是比成本。"
-    },
-    "orig:datagrip:st:slow-query.img[0].alt": {
-      "h": "60bb04c54825",
-      "t": "DataGrip 中以树形显示的查询计划"
-    },
-    "orig:datagrip:st:slow-query.img[1].alt": {
-      "h": "859044ef03ba",
-      "t": "DBeaver 中以树形显示的查询计划"
-    },
-    "orig:datagrip:st:slow-query.img[2].alt": {
-      "h": "f8961fc7df79",
-      "t": "pgAdmin 中以连接步骤画出的查询计划"
-    },
-    "orig:datagrip:st:slow-query.img[3].alt": {
-      "h": "8eee56f02578",
-      "t": "DbGate 中以文本显示的查询计划"
-    },
-    "orig:datagrip:st:slow-query.img[4].alt": {
-      "h": "ce3b4309f0f8",
-      "t": "Beekeeper Studio 中以文本显示的查询计划"
-    },
-    "orig:datagrip:st:slow-query.credit[0]": {
-      "h": "a1e0bccdacd7",
-      "t": "这家航空公司是 Postgres Professional 的 Airlines 示例数据库 "
-    },
-    "orig:datagrip:st:slow-query.credit[1]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional"
-    },
-    "orig:datagrip:st:slow-query.credit[2]": {
-      "h": "f435a0332168",
-      "t": ", 按 MIT 许可使用。其中的乘客是虚构的。"
+    "cmp:datagrip:gridIntro": {
+      "h": "bc727812688a",
+      "t": "**DbGate 免费支持 MongoDB。** DBeaver 提供可视化查询计划。若要在已保存的查询中重命名列，可以继续使用 DataGrip。"
     },
     "cmp:datagrip:takeaway": {
-      "h": "683c7cf8068c",
-      "t": "**换到 DBeaver：**如果你工作中用多种数据库，只想要一个免费应用。\n\n**换到 DbGate：**如果工作中需要 MongoDB，而这正是 DBeaver 缺的。\n\n**留在 DataGrip：**如果你大部分时间都在写复杂 SQL。它的补全、安全重命名和比较是免费应用无法一起做到的。如果你只用它做个人项目，也请留下来，那里它本来就免费。"
+      "h": "41fa3e6bcf32",
+      "t": "如果您在工作中使用多种数据库，并且想要一款免费的应用，请切换到 DBeaver。\n\n如果 DBeaver 无法满足您在工作中使用 MongoDB 的需求，请切换到 DbGate。\n\n如果您每天大部分时间都在编写复杂的 SQL，请继续使用 DataGrip。**它的代码补全、安全重命名和比较功能组合起来，是免费应用无法比上的。**如果您只将它用于个人项目，也可以继续使用，因为个人用途本来就免费。"
     },
     "cmp:datagrip:method": {
       "h": "4a2958369d36",
@@ -869,8 +625,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:datagrip:trial.summary": {
-      "h": "d92dfbd07c60",
-      "t": "在 PostgreSQL 上，DBeaver 把两百万行导出为 CSV 快了约 16 秒。DataGrip 加载 50,000 行浏览快了约 19 秒。"
+      "h": "6b332f63fff5",
+      "t": "**浏览数据时 DataGrip 更快，导出时 DBeaver 更快。** DataGrip 查看大型 PostgreSQL 查询结果的速度快了约 19 秒。DBeaver 导出大型 CSV 的速度快了约 16 秒。"
     },
     "cmp:datagrip:trial.method": {
       "h": "c2bfb1d13724",
@@ -884,13 +640,53 @@
       "h": "1ecf5765c3f7",
       "t": "2026 年 12 月 24 日 · 我们在同一个 PostgreSQL 16.4 数据库上计时了四项工作：运行联接、加载 50,000 行、把 2,000,000 行导出为 CSV、列出 5,000 张表。我们没有计时启动应用、输入查询、编辑数据或其他数据库。DataGrip 2026.3.2 和 DbGate Community 7.4.0 运行在一台 MacBook Pro 上，M2 Pro、16 GB、macOS 26.5.2。三轮，轮流先行。每次计时从我们的点击或按键开始，到结果出现在屏幕上为止，导出则到文件完成为止。DataGrip 的评分来自我们与 DBeaver 的测试。这里重新运行 DataGrip 只是为了与 DbGate 比较。DataGrip 联接时先加载 500 行。DbGate 状态栏显示 2,880。列出表格包含连接数据库，两边都一样。DataGrip 列出了一个 schema 的 5,000 张表，DbGate 列出了整个数据库的全部 5,006 张表。DbGate 还在加载时就显示前面的名称。我们给两者都计时到列表完整为止。选择导出选项和输入文件名不计入时间。这样每份导出少了 DataGrip 约 8 秒、DbGate 约 4 秒，包括我们自己的检查。导出在文件完成时结束，而不是应用显示提示时。DataGrip 的文件大出约 7%。两者都有正确的 2,000,000 行。DbGate 加载全部行前会询问。我们在测试前勾选了“Don’t ask again”一次，正如我们把 DataGrip 设为 50,000 行一样。DataGrip 自带的 AI 插件，以及 DbGate 的更新和使用统计，都已关闭。我们的计时器忽略 255 级中相差一级的颜色差异。最后一次可见变化后约一秒，DbGate 的画面在两项工作的结尾移动了一级，即 50,000 行那项和表格列表。计入那次最后移动会每项大约加一秒。DbGate 仍会保持 A，四项工作中也仍是最短时间。计入轮次开始前，我们丢弃了第一次练习，因为我们的图片读者把 DbGate 的首批表名当成了完成列表。我们让问题对两个应用都更清楚，并重复了练习。我们一步中只检查了一次。"
     },
-    "gr:alternatives/datagrip:DBeaver:Compatibility.s": {
-      "h": "82b2f67a1c1f",
-      "t": "三者都能连到你已有的数据库。我们还没有测试已保存的连接、查询和设置搬过来效果怎么样。"
+    "cmp:datagrip:qa[0][0]": {
+      "h": "e0575efcce52",
+      "t": "DataGrip 免费吗？"
     },
-    "gr:alternatives/datagrip:DBeaver:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+    "cmp:datagrip:qa[0][1]": {
+      "h": "2c90c6032c51",
+      "t": "**DataGrip 可免费用于非商业用途。**付费工作需要订阅，单人订阅起价为每年 $109，第二年和第三年价格会更低。DBeaver Community 在工作中使用也免费。"
+    },
+    "cmp:datagrip:qa[0][2]": {
+      "h": "b0446f725ef9",
+      "t": "DataGrip 的价格"
+    },
+    "cmp:datagrip:qa[1][0]": {
+      "h": "d817f000a81f",
+      "t": "哪款免费的 DataGrip 替代应用支持 MongoDB？"
+    },
+    "cmp:datagrip:qa[1][1]": {
+      "h": "c9ad02a81964",
+      "t": "**DbGate 是这里介绍的两款免费替代应用之一。**DbGate 的免费版本支持 MongoDB。DBeaver 则仅在付费版本中支持 MongoDB。"
+    },
+    "cmp:datagrip:qa[1][2]": {
+      "h": "64f8ae24630c",
+      "t": "DbGate 支持的数据库"
+    },
+    "cmp:datagrip:qa[2][0]": {
+      "h": "38b2bec7bb89",
+      "t": "离开 DataGrip 后，我的数据会丢失吗？"
+    },
+    "cmp:datagrip:qa[2][1]": {
+      "h": "78b015edabdf",
+      "t": "**不会。无论您用哪款应用打开，数据都保留在数据库中。**DBeaver 可以导入 DataGrip 的连接，但不会导入密码或 SSH 密钥，因此请准备好这些信息和用户名。您的 SQL 文件也能在 DBeaver 和 DbGate 中打开，您还可以同时运行这些应用，慢慢决定。"
+    },
+    "cmp:datagrip:qa[2][2]": {
+      "h": "e5783224508d",
+      "t": "DBeaver 如何导入连接"
+    },
+    "cmp:datagrip:qa[3][0]": {
+      "h": "2ec65580bb24",
+      "t": "谁适合继续使用 DataGrip？"
+    },
+    "cmp:datagrip:qa[3][1]": {
+      "h": "e2d72d932177",
+      "t": "**如果您经常比较数据库、绘制结果图表和重命名内容，建议继续使用。**这里没有一款免费应用能同时做到这些。如果您主要是查找信息，偶尔修改几行数据，可以切换。"
+    },
+    "cmp:datagrip:qa[3][2]": {
+      "h": "0565ea5c57e7",
+      "t": "DataGrip 如何比较两个数据库"
     },
     "gr:alternatives/datagrip:DataGrip:Compatibility.s": {
       "h": "82b2f67a1c1f",
@@ -900,17 +696,9 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/datagrip:DbGate:Compatibility.s": {
-      "h": "82b2f67a1c1f",
-      "t": "三者都能连到你已有的数据库。我们还没有测试已保存的连接、查询和设置搬过来效果怎么样。"
-    },
-    "gr:alternatives/datagrip:DbGate:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:alternatives/datagrip:DbGate:User feedback.s": {
-      "h": "7440e7dc8f18",
-      "t": "我们还没有核实 DbGate 评分用户反馈所需的 40 条一手意见。"
+      "h": "832c29386b4a",
+      "t": "我们尚未核实 DbGate 用户反馈评分所需的 10 条第一手意见。"
     },
     "gr:alternatives/datagrip:DbGate:User feedback.st": {
       "h": "a1854e1350e4",

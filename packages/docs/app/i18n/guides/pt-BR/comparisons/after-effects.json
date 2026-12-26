@@ -1,0 +1,592 @@
+{
+  "units": {
+    "alt:after-effects:lead": {
+      "h": "8b3084162872",
+      "t": "**After Effects ainda é o aplicativo ideal se os clientes enviam arquivos de projeto ou se o seu visual depende de plug-ins.** Para títulos e elementos gráficos que você cria para si, o EffectCraft oferece uma linha do tempo familiar de graça, e o HyperFrames cria vídeos a partir de páginas da web que um agente de IA pode escrever."
+    },
+    "alt:after-effects:overview": {
+      "h": "780c082899bc",
+      "t": "O EffectCraft funciona como o After Effects em uma linha do tempo, com camadas, quadros-chave e um gráfico de velocidade. O HyperFrames transforma uma página da web em vídeo, então um mesmo modelo pode ser recriado com novas palavras ou números. **Nenhum dos dois executa plug-ins do After Effects nem reabre um arquivo .aep de cliente como camadas confiáveis.**"
+    },
+    "alt:after-effects:orig.intro": {
+      "h": "2b240f1e86d4",
+      "t": "After Effects é o aplicativo de composição e animação gráfica da Adobe para Mac e Windows. **A verdadeira vantagem é tudo o que outras pessoas criaram para ele**: plug-ins, modelos, tutoriais e clientes que esperam receber o arquivo de projeto."
+    },
+    "alt:after-effects:orig.unique": {
+      "h": "44ff6881d53e",
+      "t": "Entre os três, só o After Effects consegue **executar os plug-ins originais do After Effects** em um arquivo .aep de cliente. Você precisará ter esses plug-ins instalados, além das fontes e dos vídeos usados no projeto."
+    },
+    "alt:after-effects:orig.good": {
+      "h": "2da855879716",
+      "t": "O After Effects reúne rastreamento, chroma key, expressões e câmeras 3D em um só lugar, e **os usuários elogiam a variedade de plug-ins e tutoriais**. Você pode ajustar a velocidade de um movimento no Graph Editor."
+    },
+    "alt:after-effects:orig.bad": {
+      "h": "c5c3c692700c",
+      "t": "**Só dá para alugar o After Effects, e o custo nunca acaba.** Um arquivo .aep sozinho também pode deixar você à procura dos vídeos, das fontes e dos plug-ins certos."
+    },
+    "alt:after-effects:orig.slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "Um filme sobre o norte da Noruega aberto no After Effects, com os controles de efeito à esquerda, o título sobre um rio coberto de neve e as camadas na parte inferior"
+    },
+    "alt:after-effects:orig.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:after-effects:orig.slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "Um gráfico das horas de luz do dia no After Effects, com o Graph Editor aberto abaixo"
+    },
+    "alt:after-effects:orig.rev.intro": {
+      "h": "d3bedb08cfb7",
+      "t": "O After Effects é o padrão que clientes e modelos pressupõem, então as camadas e os quadros-chave podem acompanhar o vídeo final quando alguém precisar alterar o tempo mais tarde."
+    },
+    "alt:after-effects:orig.rev.good[0]": {
+      "h": "970cfa7363fa",
+      "t": "**Alguém provavelmente já criou o que você precisa.** Um usuário diz que os plug-ins, tutoriais e modelos são úteis demais para abandonar, e nenhum destes chega perto dessa biblioteca."
+    },
+    "alt:after-effects:orig.rev.good[1]": {
+      "h": "3ce7b51a897e",
+      "t": "**Dá para ajustar o tempo com precisão.** No Graph Editor, você vê exatamente onde uma barra do gráfico acelera e desacelera."
+    },
+    "alt:after-effects:orig.rev.bad[0]": {
+      "h": "0d2202687404",
+      "t": "**A assinatura continua ativa entre um trabalho e outro**, o que é difícil de justificar para um título ocasional no seu próprio canal."
+    },
+    "alt:after-effects:orig.rev.bad[1]": {
+      "h": "1c243a39f88d",
+      "t": "**É lento, até na opinião de quem gosta dele.** Uma pessoa que ainda depende do aplicativo o chama de superlento e diz que computadores mais novos não parecem ajudar muito."
+    },
+    "alt:after-effects:orig.rev.q[0].text": {
+      "h": "bcf349713433",
+      "t": "Ninguém conseguiu substituir o After Effects, nem chegar perto disso."
+    },
+    "alt:after-effects:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:after-effects:orig.rev.q[1].text": {
+      "h": "e4b506b2bf37",
+      "t": "Mas a simplicidade do After Effects é muito boa e ele tem praticamente todos os plug-ins que existem."
+    },
+    "alt:after-effects:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:after-effects:orig.rev.link": {
+      "h": "10da0747433c",
+      "t": "Acesse o After Effects"
+    },
+    "alt:after-effects:orig.rev.qa[0].q": {
+      "h": "c0da6fcbaf9a",
+      "t": "O DaVinci Resolve pode substituir o After Effects?"
+    },
+    "alt:after-effects:orig.rev.qa[0].a": {
+      "h": "623d1b25a989",
+      "t": "**Depende de quanto você usa efeitos.** Uma pessoa que analisou muitos concorrentes acha que o Resolve poderia substituir o Premiere, mas ainda não encontrou um substituto para o After Effects.\n\nTente recriar uma das cenas que você costuma fazer antes de cancelar."
+    },
+    "alt:after-effects:orig.rev.qa[0].sources[0]": {
+      "h": "5eb1ff08c44d",
+      "t": "Um usuário do After Effects e do Resolve"
+    },
+    "alt:after-effects:orig.rev.qa[1].q": {
+      "h": "0972794d1b98",
+      "t": "É difícil aprender a usar o After Effects?"
+    },
+    "alt:after-effects:orig.rev.qa[1].a": {
+      "h": "cf3dc23191e5",
+      "t": "**Leva algum tempo.** Um ex-aluno recomenda uma série no YouTube que apresenta as ferramentas e os efeitos um por um."
+    },
+    "alt:after-effects:orig.rev.qa[1].sources[0]": {
+      "h": "56c957131ed7",
+      "t": "Um ex-aluno, com a série de vídeos"
+    },
+    "alt:after-effects:app:effectcraft.intro": {
+      "h": "6f2ff3d30ada",
+      "t": "EffectCraft é um aplicativo gratuito e de código aberto para títulos, animações gráficas e cenas com efeitos. **As camadas, os quadros-chave e o Graph Editor serão familiares** se você conhece o After Effects."
+    },
+    "alt:after-effects:app:effectcraft.unique": {
+      "h": "234867f40e85",
+      "t": "**EffectCraft é o único dos dois aplicativos gratuitos que abre projetos do After Effects.** Use-o para consultar um projeto antigo, não para finalizá-lo. Quando vinculamos novamente os clipes ausentes e salvamos, alguns vídeos desapareceram, então renderize as cenas finalizadas no After Effects primeiro."
+    },
+    "alt:after-effects:app:effectcraft.good": {
+      "h": "11e9d8c5aad7",
+      "t": "O EffectCraft faz muito mais do que títulos: a documentação inclui máscaras de faixa, desfoque de movimento, rastreamento, chroma key e câmeras 3D. **A ferramenta de linha de comando pode exportar um título com fundo transparente**, pronto para sobrepor a um vídeo no seu editor."
+    },
+    "alt:after-effects:app:effectcraft.bad": {
+      "h": "ff8edd0c9548",
+      "t": "**Os criadores do EffectCraft o chamam de versão alfa e ainda não o recomendam para trabalhos pagos de clientes.** Ele não executa plug-ins do After Effects nem carrega predefinições .ffx, então será preciso recriar qualquer visual que dependa de um plug-in pago ou de um pacote de predefinições. As renderizações longas também exigem bastante memória."
+    },
+    "alt:after-effects:app:effectcraft.slides[0].alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft com seu próprio título de abertura. Ao arrastar o indicador de reprodução para a frente, surgem as letras, os círculos e o slogan; ao arrastá-lo de volta, dá para ver que eles ainda estão aparecendo."
+    },
+    "alt:after-effects:app:effectcraft.slides[0].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft com seu próprio título de abertura. Ao arrastar o indicador de reprodução para a frente, surgem as letras, os círculos e o slogan; ao arrastá-lo de volta, dá para ver que eles ainda estão aparecendo."
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "93de3a771f7d",
+      "t": "EffectCraft exibindo a animação Signal Sweep, com o gráfico de velocidade e as alças de velocidade abertos abaixo da linha do tempo"
+    },
+    "alt:after-effects:app:effectcraft.slides[2].alt": {
+      "h": "95daf58e058b",
+      "t": "A visualização de gráfico do EffectCraft abaixo da linha do tempo, com alças de velocidade em uma curva."
+    },
+    "alt:after-effects:app:effectcraft.slides[2].clip.alt": {
+      "h": "95daf58e058b",
+      "t": "A visualização de gráfico do EffectCraft abaixo da linha do tempo, com alças de velocidade em uma curva."
+    },
+    "alt:after-effects:app:effectcraft.rev.intro": {
+      "h": "0b21c3b3a05a",
+      "t": "O EffectCraft é a alternativa gratuita mais parecida com o jeito de trabalhar do After Effects e serve para começar um projeto novo, em vez de finalizar o de um cliente."
+    },
+    "alt:after-effects:app:effectcraft.rev.good[0]": {
+      "h": "3ef99677c431",
+      "t": "**Os títulos podem ser sobrepostos a outros vídeos.** A ferramenta de linha de comando do EffectCraft exportou um título transparente que pudemos sobrepor a um clipe finalizado."
+    },
+    "alt:after-effects:app:effectcraft.rev.good[1]": {
+      "h": "1bb4056a22e0",
+      "t": "**Ele vai além dos títulos.** A documentação inclui máscaras de faixa, desfoque de movimento, rastreamento, chroma key e câmeras 3D, para você planejar uma cena inteira nele."
+    },
+    "alt:after-effects:app:effectcraft.rev.good[2]": {
+      "h": "d800dab872f0",
+      "t": "**Ele funciona onde o After Effects não funciona.** Uma pessoa o usa porque a versão do macOS dela é antiga demais para as versões mais novas do After Effects."
+    },
+    "alt:after-effects:app:effectcraft.rev.bad[0]": {
+      "h": "0267b9a5b4ad",
+      "t": "**A exportação em MP4 pode falhar.** Na edição instalada pelo Get, todos os arquivos MP4 H.264 que testamos falharam. O ProRes funcionou, mas você teria que converter esse arquivo grande antes de publicá-lo na internet."
+    },
+    "alt:after-effects:app:effectcraft.rev.bad[1]": {
+      "h": "dc03f7eb9497",
+      "t": "**Renderizações longas exigem bastante memória.** Um filme de um minuto usou cerca de 8 GB com a ferramenta de linha de comando; em um computador com pouca memória, exporte em trechos curtos."
+    },
+    "alt:after-effects:app:effectcraft.rev.bad[2]": {
+      "h": "f66ebd5fd17d",
+      "t": "**Os visuais feitos com plug-ins não são transferidos.** O EffectCraft não executa plug-ins do After Effects, então uma cena que dependa de um deles precisa ser renderizada primeiro no After Effects."
+    },
+    "alt:after-effects:app:effectcraft.rev.q[0].text": {
+      "h": "c929b6331ff2",
+      "t": "Estou gostando muito do EffectCraft! Funciona muito bem para mim."
+    },
+    "alt:after-effects:app:effectcraft.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (não incluído na contagem)"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[1].text": {
+      "h": "c4a16d672246",
+      "t": "O EffectCraft mudou tudo para quem trabalha com versões antigas do macOS que não conseguem executar versões mais novas do After Effects."
+    },
+    "alt:after-effects:app:effectcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (não incluído na contagem)"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[2].text": {
+      "h": "f97aabf4c088",
+      "t": "Ao renderizar com a GPU, o uso de VRAM aumenta a cada quadro renderizado e não diminui."
+    },
+    "alt:after-effects:app:effectcraft.rev.q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (não incluído na contagem)"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[3].text": {
+      "h": "db80d89b60fb",
+      "t": "No Windows, o desempenho é igual ao do AE ou até melhor, é rápido e responsivo, mas no Linux, nossa, sempre há um atraso ao arrastar as coisas…"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[3].source": {
+      "h": "f53241f0adad",
+      "t": "GitHub, 2026, de alguém que considera o aplicativo responsivo no Windows (não incluído na contagem)"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[0].q": {
+      "h": "921e073a8253",
+      "t": "O EffectCraft está pronto para trabalhos de clientes?"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[0].a": {
+      "h": "2f574aa1abb8",
+      "t": "**Ainda não.** Os criadores o chamam de versão alfa e não recomendam usá-lo.\n\nEle combina mais com o seu próprio canal, onde um vídeo atrasado só incomoda você."
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[0].sources[0]": {
+      "h": "d72e95c20e59",
+      "t": "EffectCraft no GitHub"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[1].q": {
+      "h": "c785d2d40bd1",
+      "t": "O EffectCraft abre modelos .mogrt?"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[1].a": {
+      "h": "c41bc2e5b3d5",
+      "t": "**Não, por enquanto.** Alguém já pediu esse recurso.\n\nSe você depende de modelos para legendas e elementos na parte inferior da tela, terá que recriá-los."
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[1].sources[0]": {
+      "h": "ee59111dffbd",
+      "t": "A solicitação de modelos .mogrt"
+    },
+    "alt:after-effects:app:hyperframes.intro": {
+      "h": "c9167016ed22",
+      "t": "HyperFrames é uma ferramenta de vídeo de código aberto da HeyGen que transforma páginas da web em vídeos finalizados. **Você escreve HTML, CSS e JavaScript ou pede a um agente de IA para fazer isso**, e a ferramenta renderiza cada quadro."
+    },
+    "alt:after-effects:app:hyperframes.unique": {
+      "h": "3a7ac8ac9c3d",
+      "t": "**Crie um modelo no HyperFrames e novos números geram um novo vídeo.** Um gráfico semanal ou várias aberturas personalizadas podem ser feitos a partir de uma lista, em vez de uma pasta cheia de cópias."
+    },
+    "alt:after-effects:app:hyperframes.good": {
+      "h": "b2a2d30cd986",
+      "t": "O HyperFrames pode animar elementos gráficos da web, incluindo cenas 3D feitas com Three.js. **Como o projeto é texto simples, um agente de programação pode escrevê-lo e revisá-lo para você**, e dá para acompanhar cada alteração como os desenvolvedores fazem."
+    },
+    "alt:after-effects:app:hyperframes.bad": {
+      "h": "33da7a2d780e",
+      "t": "**O HyperFrames não é um compositor.** As ferramentas dele podem acompanhar uma mão ou localizar um rosto, mas não há rastreador de movimento geral, importador de .aep, expressões do After Effects nem ferramenta de chroma key. Você pode arrastar, redimensionar e ajustar elementos na tela, mas só dá para alterar alguns movimentos pelo código."
+    },
+    "alt:after-effects:app:hyperframes.slides[0].alt": {
+      "h": "2f81535cbc5b",
+      "t": "Um filme sobre o norte da Noruega no HyperFrames. Ao arrastar o indicador de reprodução, o vídeo passa do título sobre um rio coberto de neve para um gráfico das horas de luz do dia em Tromsø e depois volta ao título."
+    },
+    "alt:after-effects:app:hyperframes.slides[0].clip.alt": {
+      "h": "2f81535cbc5b",
+      "t": "Um filme sobre o norte da Noruega no HyperFrames. Ao arrastar o indicador de reprodução, ele sai do título, passa por um rio coberto de neve até chegar a um gráfico das horas de luz do dia em Tromsø e depois volta ao título."
+    },
+    "alt:after-effects:app:hyperframes.rev.intro": {
+      "h": "e5ad5a66160e",
+      "t": "O HyperFrames é menos uma alternativa ao After Effects e mais uma forma de automatizar vídeos que você produz repetidamente."
+    },
+    "alt:after-effects:app:hyperframes.rev.good[0]": {
+      "h": "7a7fdd448a14",
+      "t": "**Um gráfico semanal vira um modelo.** A documentação do HyperFrames mostra como inserir novos valores em um modelo, para que os números mudem enquanto o layout e o movimento permanecem iguais."
+    },
+    "alt:after-effects:app:hyperframes.rev.good[1]": {
+      "h": "790eadc475c4",
+      "t": "**Um agente de IA pode fazer a edição.** A animação fica em uma página da web, então um agente de programação pode alterar um título ou ajustar o tempo dele."
+    },
+    "alt:after-effects:app:hyperframes.rev.bad[0]": {
+      "h": "24298e9259a2",
+      "t": "**É preciso reescrever as expressões do After Effects.** O HyperFrames usa JavaScript para controlar o movimento."
+    },
+    "alt:after-effects:app:hyperframes.rev.bad[1]": {
+      "h": "a105693d4987",
+      "t": "**Talvez você precise da linha de comando para gerar um MP4.** A exportação falhou em um Mac no editor instalado pelo Get, porque ele não conseguiu encontrar nem baixar o Chrome. Pela linha de comando, funcionou."
+    },
+    "alt:after-effects:app:hyperframes.rev.bad[2]": {
+      "h": "09b008600598",
+      "t": "**O HyperFrames Studio pede que você faça login.** Isso vale tanto para o site quanto para o aplicativo de desktop. A HeyGen diz que a ferramenta gratuita de linha de comando e o editor de navegador que ela abre funcionam sem uma conta."
+    },
+    "alt:after-effects:app:hyperframes.rev.q[0].text": {
+      "h": "a9f0580528c3",
+      "t": "Ainda precisava de bastante polimento, mas o começo já era os 80% de que eu precisava para achar que isso era possível."
+    },
+    "alt:after-effects:app:hyperframes.rev.q[0].source": {
+      "h": "ecacd9ea577e",
+      "t": "Hacker News, 2026, sobre um vídeo para o próprio aplicativo"
+    },
+    "alt:after-effects:app:hyperframes.rev.q[1].text": {
+      "h": "48c85652167a",
+      "t": "…editar na linha do tempo é dolorosamente lento, mas ainda é útil para pequenas edições, como você sabe."
+    },
+    "alt:after-effects:app:hyperframes.rev.q[1].source": {
+      "h": "f2e71b1d0615",
+      "t": "GitHub, 2026, sobre Linux (não incluído na contagem)"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[0].q": {
+      "h": "e50d79c6e75a",
+      "t": "Posso editar um vídeo inteiro no HyperFrames?"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[0].a": {
+      "h": "87a58cf25ff6",
+      "t": "**Sim, mas experimente primeiro com suas próprias gravações.** Uma pessoa terminou um vídeo inteiro no HyperFrames, mas achou a linha do tempo dolorosamente lenta no Linux."
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[0].sources[0]": {
+      "h": "98985d8348fd",
+      "t": "Usuário falando sobre editar um vídeo inteiro"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].q": {
+      "h": "978d278f2291",
+      "t": "Preciso pagar pelo HeyGen para usar o HyperFrames?"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].a": {
+      "h": "9137510f3ac9",
+      "t": "**Não.** A versão de código aberto é gratuita no seu próprio computador."
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].sources[0]": {
+      "h": "ddf36ab40d73",
+      "t": "Planos do HyperFrames"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].sources[1]": {
+      "h": "8fb0d2047550",
+      "t": "HyperFrames no GitHub"
+    },
+    "alt:after-effects:compat.heading": {
+      "h": "870aa3dcc261",
+      "t": "Posso abrir meus projetos antigos do After Effects?"
+    },
+    "alt:after-effects:compat.body": {
+      "h": "8d8714c3944e",
+      "t": "**Se você só quer alterar um título, deixe os clipes ausentes como estão**, salve uma cópia e abra o projeto no computador em que o After Effects já encontra os clipes originais. Os títulos em Arial podem parecer um pouco mais largos no EffectCraft do que no After Effects, mas os arquivos salvos mantiveram a Arial."
+    },
+    "alt:after-effects:compat.evidence": {
+      "h": "ef7f5d1c3c74",
+      "t": "O que o EffectCraft lê de um projeto do After Effects"
+    },
+    "alt:after-effects:compat.table.takeaway": {
+      "h": "bc8d724f1c28",
+      "t": "Renderize as cenas concluídas no After Effects antes de transferir um projeto inacabado."
+    },
+    "alt:after-effects:compat.table.caption": {
+      "h": "565be590e05b",
+      "t": "Alterar apenas um título e um quadro-chave, deixando os clipes ausentes como estão, manteve os vídeos nos 20 projetos quando o After Effects os abriu."
+    },
+    "alt:after-effects:compat.table.col[0]": {
+      "h": "c64fbb824e5b",
+      "t": "Projeto do After Effects (.aep)"
+    },
+    "alt:after-effects:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "alt:after-effects:compat.table.row[0].c[0]": {
+      "h": "0d18483eb9e5",
+      "t": "13 de 16 corresponderam ao abrir"
+    },
+    "alt:after-effects:compat.table.row[0].c[1]": {
+      "h": "da7ca6dc7b7b",
+      "t": "Os projetos abrem, mas alguns diferem do original. Nos projetos com vídeo, tivemos que selecionar os clipes ausentes novamente. Depois de salvar, alguns perderam camadas de vídeo e os outros mostraram barras de cor no After Effects. Se isso acontecer, tente colocar os clipes na mesma pasta do projeto."
+    },
+    "alt:after-effects:compat.table.row[1].c[0]": {
+      "h": "d6b2879e9da5",
+      "t": "Não é possível abrir .aep"
+    },
+    "alt:after-effects:compat.table.row[1].c[1]": {
+      "h": "138701221b80",
+      "t": "O HyperFrames aceita vídeos, imagens, áudio e fontes. Primeiro, renderize as cenas concluídas no After Effects ou reconstrua a animação. Não testamos uma animação exportada com Bodymovin."
+    },
+    "cmp:after-effects:takeaway": {
+      "h": "9672002e3dc2",
+      "t": "Escolha o EffectCraft se você cria títulos, terços inferiores e gráficos em camadas para seu canal ou empresa e está cansado de pagar uma assinatura mensal. Comece com algo novo e deixe no lugar um projeto com prazo apertado.\n\nEscolha o HyperFrames se você produz o mesmo vídeo repetidamente, mudando palavras ou números, ou se já trabalha com um agente de programação.\n\n**Continue com o After Effects se os clientes enviam arquivos .aep, se seu estilo depende de plug-ins pagos** ou se um atraso na entrega custa mais do que a assinatura."
+    },
+    "cmp:after-effects:method": {
+      "h": "deb5dfa95cbe",
+      "t": "O After Effects é a referência para o próprio formato, então não o testamos separadamente. Ele recebe nota máxima em Geral.\n\nComparamos After Effects, EffectCraft e HyperFrames pelo que cada um pode fazer, pelo que as pessoas dizem sobre eles, pelo preço e pela atividade de desenvolvimento. As notas de recursos vêm da documentação e do código-fonte dos aplicativos e das próprias páginas de ajuda da Adobe.\n\nReunimos opiniões de primeira mão de várias fontes. Rastreadores de bugs e fóruns de suporte ajudam a identificar problemas, mas não contam para a nota de feedback.\n\nTodos os 16 projetos publicados do After Effects que testamos abriram no EffectCraft, mas três diferiram dos dados de composição.\n\nTambém criamos 20 projetos diferentes no After Effects usando clipes de vídeo públicos. Eles não são projetos baixados de outras pessoas.\n\nNa edição web do EffectCraft (0.26.0), os vídeos dos projetos que criamos estavam ausentes até selecionarmos cada clipe novamente.\n\nPara verificar os arquivos, abrimos cada projeto na edição web do EffectCraft (0.26.0), selecionamos novamente cada clipe ausente, editamos um título e movemos um quadro-chave. Salvamos cada projeto e o reabrimos no EffectCraft.\n\nSe faltava uma camada de vídeo, o projeto era considerado reprovado. Depois de selecionar novamente os clipes ausentes e salvar, oito dos 20 projetos perderam camadas de vídeo e os outros 12 mostraram barras de cor no After Effects.\n\nAbrimos 13 das 20 cópias salvas no After Effects, incluindo uma que havia perdido uma camada de vídeo.\n\nNão abrimos as outras sete no After Effects porque elas já haviam perdido camadas de vídeo no EffectCraft. O título e o quadro-chave movido continuaram editáveis nas 13.\n\nDois modelos de IA que não sabiam qual arquivo era qual compararam as imagens dos 12 projetos que mantiveram as camadas de vídeo. Ambos rejeitaram os 12.\n\nPrimeiro abrimos as cópias salvas em uma pasta separada. Depois, abrimos novamente esses 12 projetos na pasta com os projetos originais, deixando os clipes onde os originais esperavam encontrá-los.\n\nO After Effects continuou mostrando as mesmas barras de cor. No único projeto que testamos, colocar o clipe na mesma pasta do projeto fez o vídeo voltar.\n\nEm um teste separado, o After Effects abriu um projeto de prática simples com o quadro-chave movido ainda editável.\n\nEsse projeto não era um dos 20. Executamos os mesmos 20 projetos duas vezes.\n\nA contagem vem da primeira execução, quando selecionamos novamente os clipes ausentes. Depois de ver o resultado, executamos os projetos outra vez e deixamos os clipes ausentes como estavam. Os vídeos dos 20 projetos foram mantidos quando o After Effects os abriu. Os títulos em Arial, um pouco mais largos, também apareceram na edição web.\n\nVerificamos a documentação e o código-fonte do EffectCraft. Na edição web (0.26.0), as três exportações H.264 falharam sem gerar um vídeo, mas o ProRes funcionou.\n\nRenderizar um filme de um minuto em 1080p usando a CPU e a ferramenta de linha de comando para Mac do EffectCraft 0.27.0 consumiu cerca de 8 GB de memória no pico.\n\nUsamos a mesma ferramenta para exportar um título transparente em ProRes 4444 e o conferimos sobre outro clipe com FFmpeg. \n\nConferimos os recursos do HyperFrames na documentação e no código-fonte. No editor 0.10.42 instalado pelo Get, as duas exportações de MP4 falharam em um Mac. A ferramenta de linha de comando gerou os MP4s.\n\nPara descobrir se o HyperFrames 0.10.42 abre arquivos .aep, examinamos os 762 arquivos instalados da versão de linha de comando no Ubuntu 24.04.5 e não encontramos um importador. O FFmpeg não lê .aep, e o editor Studio que ele abre só importa vídeos, imagens, áudio e fontes."
+    },
+    "cmp:after-effects:row:keyframes.note": {
+      "h": "caf441139822",
+      "t": "Os três permitem animar posição, escala, rotação e opacidade com quadros-chave."
+    },
+    "cmp:after-effects:row:titles.note": {
+      "h": "64d8f4401bdb",
+      "t": "O EffectCraft anima camadas de texto em uma linha do tempo. O HyperFrames anima texto em uma página da web com um script."
+    },
+    "cmp:after-effects:row:easing.note": {
+      "h": "4545cb422f4d",
+      "t": "O EffectCraft tem Easy Ease e um Editor de Gráficos. O HyperFrames tem predefinições de suavização e uma curva de velocidade no editor, ou você pode definir a suavização no código."
+    },
+    "cmp:after-effects:row:tracking.note": {
+      "h": "215122d67c7a",
+      "t": "O HyperFrames consegue acompanhar uma mão e encontrar um rosto, mas não tem um rastreador geral. O EffectCraft pode aplicar o movimento rastreado a uma camada."
+    },
+    "cmp:after-effects:row:keying.note": {
+      "h": "7fdcb3a87b9b",
+      "t": "O HyperFrames consegue recortar pessoas, mas não tem um chroma key próprio. O guia recomenda usar o FFmpeg."
+    },
+    "cmp:after-effects:row:cameras.note": {
+      "h": "365d77633c73",
+      "t": "O EffectCraft tem câmeras e luzes para camadas 3D. O HyperFrames cria movimentos de câmera com Three.js."
+    },
+    "cmp:after-effects:row:mattes.note": {
+      "h": "6df50d94dfde",
+      "t": "O HyperFrames mostra como revelar um gradiente no formato das letras usando código. Não conseguimos confirmar se é possível usar outra faixa de vídeo como máscara."
+    },
+    "cmp:after-effects:row:mp4.note": {
+      "h": "ca55c35ad62b",
+      "t": "O EffectCraft lista a exportação em MP4, mas ela falhou para nós na edição instalada pelo Get. O HyperFrames gera MP4s pela linha de comando. No editor instalado pelo Get, a exportação falhou em um Mac porque ele não conseguiu encontrar nem baixar o Chrome."
+    },
+    "cmp:after-effects:row:nesting.note": {
+      "h": "202d2ab3d83f",
+      "t": "No HyperFrames, uma página pode ficar dentro de outra."
+    },
+    "cmp:after-effects:row:presets.note": {
+      "h": "ff50089d9f7e",
+      "t": "Nenhum dos dois aplicativos gratuitos carrega predefinições .ffx do After Effects. O EffectCraft inclui 76 predefinições próprias, e o HyperFrames tem um grande catálogo de títulos, transições e efeitos prontos."
+    },
+    "cmp:after-effects:row:expressions.note": {
+      "h": "63f73cbd6492",
+      "t": "O HyperFrames anima com linhas do tempo em JavaScript. Expressões como wiggle e loopOut precisam ser reescritas."
+    },
+    "cmp:after-effects:row:motion-blur.note": {
+      "h": "2ebe818fba3e",
+      "t": "No HyperFrames, isso fica desativado até você ativar."
+    },
+    "cmp:after-effects:row:open-aep.note": {
+      "h": "fac0ad69e312",
+      "t": "O EffectCraft abre esses arquivos e primeiro lista o que não é compatível, mas confira o resultado antes de salvar. O HyperFrames não consegue abri-los, então renderize os trechos necessários ou reconstrua a animação."
+    },
+    "cmp:after-effects:row:plug-ins.note": {
+      "h": "5ef2ca8f2b1f",
+      "t": "Nenhum dos dois aplicativos gratuitos os executa. Renderize a cena no After Effects e importe-a como vídeo."
+    },
+    "cmp:after-effects:fb[0].love": {
+      "h": "25e64c6ae674",
+      "t": "**Nada se compara aos gráficos em movimento.** Duas pessoas dizem que nenhum outro aplicativo chega perto. Outra afirma que os plug-ins, tutoriais e modelos são úteis demais para ignorar."
+    },
+    "cmp:after-effects:fb[0].miss": {
+      "h": "02cc2500ada0",
+      "t": "**Mais velocidade.** Uma pessoa o chama de “superlento” e diz que computadores mais novos parecem não ajudar muito."
+    },
+    "cmp:after-effects:fb[0].q[0].text": {
+      "h": "bcf349713433",
+      "t": "Ninguém jamais conseguiu substituir o After Effects, nem chegar remotamente perto disso."
+    },
+    "cmp:after-effects:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:after-effects:fb[0].q[1].text": {
+      "h": "1e5e98e278bc",
+      "t": "O ecossistema em torno do AE (plug-ins, tutoriais e modelos) é grande e útil demais para ser ignorado."
+    },
+    "cmp:after-effects:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:after-effects:fb[0].q[2].text": {
+      "h": "b59346c963b9",
+      "t": "ainda recorro ao AE para gráficos em movimento e algumas coisas de vídeo. Apesar de o After Effects ser superlento e não parecer ficar muito mais rápido com CPUs e GPUs mais novas, nada chega perto dele."
+    },
+    "cmp:after-effects:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:after-effects:fb[1].miss": {
+      "h": "4f23b3a6ebad",
+      "t": "**A expressão wiggle de um avaliador quebrou uma camada.** O EffectCraft apontou o problema, e ele a reescreveu usando matemática simples."
+    },
+    "cmp:after-effects:fb[1].q[0].text": {
+      "h": "753e499bff06",
+      "t": "minha primeira expressão wiggle quebrou a camada dos raios de sol. O EffectCraft apontou o problema na hora, mas tive que reescrevê-la usando matemática simples."
+    },
+    "cmp:after-effects:fb[1].q[0].source": {
+      "h": "153caa894202",
+      "t": "Hashnode, 2026"
+    },
+    "cmp:after-effects:fb[2].love": {
+      "h": "d5cb372f0d3b",
+      "t": "**Um primeiro rascunho útil.** Uma pessoa disse que a primeira versão fez o trabalho parecer possível, embora ainda precisasse de bastante polimento."
+    },
+    "cmp:after-effects:fb[2].q[0].text": {
+      "h": "a9f0580528c3",
+      "t": "Ainda precisava de bastante polimento, mas o começo já era os 80% de que eu precisava para achar que isso era possível."
+    },
+    "cmp:after-effects:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:after-effects:qa[0][0]": {
+      "h": "ee86780d2b12",
+      "t": "Quanto custa o After Effects?"
+    },
+    "cmp:after-effects:qa[0][1]": {
+      "h": "b7b6fd880583",
+      "t": "**Ele vem em uma assinatura da Adobe e não tem preço avulso.** A Adobe muda seus planos e ofertas com frequência, então confira a página antes de decidir. EffectCraft e HyperFrames são gratuitos."
+    },
+    "cmp:after-effects:qa[0][2]": {
+      "h": "b1dc79ebdd44",
+      "t": "After Effects no site da Adobe"
+    },
+    "cmp:after-effects:qa[1][0]": {
+      "h": "a6f9cafe0b1c",
+      "t": "Posso enviar um projeto do EffectCraft para alguém que usa After Effects?"
+    },
+    "cmp:after-effects:qa[1][1]": {
+      "h": "4eac6ca7fd91",
+      "t": "**Você pode salvar um .aep, mas confira o arquivo no After Effects antes de enviá-lo.** Nos nossos testes, escolher novamente os clipes ausentes fez com que algumas camadas sumissem ou aparecessem barras coloridas no lugar dos vídeos.\n\nSe você estiver alterando apenas um título, deixe os clipes ausentes como estão. Todos os projetos que salvamos dessa forma mantiveram os vídeos."
+    },
+    "cmp:after-effects:qa[1][2]": {
+      "h": "4626a8007a73",
+      "t": "O que o EffectCraft grava em um .aep"
+    },
+    "cmp:after-effects:qa[2][0]": {
+      "h": "d6dd66d2d475",
+      "t": "Meus plug-ins do After Effects vão funcionar?"
+    },
+    "cmp:after-effects:qa[2][1]": {
+      "h": "6a3e7a7014e9",
+      "t": "**Não. EffectCraft e HyperFrames não conseguem executá-los.** Se uma cena depender de um plug-in, renderize-a no After Effects e importe o resultado como vídeo."
+    },
+    "cmp:after-effects:qa[2][2]": {
+      "h": "f18745c75cde",
+      "t": "O que o EffectCraft ainda não oferece"
+    },
+    "cmp:after-effects:qa[3][0]": {
+      "h": "2a776e88791a",
+      "t": "Qual deles pode exportar um título com fundo transparente?"
+    },
+    "cmp:after-effects:qa[3][1]": {
+      "h": "4ecf6015c2a1",
+      "t": "**Os três podem.** No EffectCraft, oculte as camadas de fundo e exporte em ProRes 4444. Isso funcionou com a ferramenta de linha de comando no Mac, mas ainda não testamos na edição instalada pelo Get.\n\nNo HyperFrames, o guia recomenda deixar o fundo vazio e exportar um MOV para um editor de vídeo ou um WebM para uma página da web.\n\nSe precisar de transparência, use esses formatos em vez do MP4 padrão H.264."
+    },
+    "cmp:after-effects:qa[3][2]": {
+      "h": "33d427a3b2a4",
+      "t": "Formatos de exportação do HyperFrames"
+    },
+    "cmp:after-effects:qa[4][0]": {
+      "h": "a4955251585b",
+      "t": "Posso usar o HyperFrames sem saber programar?"
+    },
+    "cmp:after-effects:qa[4][1]": {
+      "h": "0b10a2e20e95",
+      "t": "**Você pode descrever o vídeo e deixar um agente de IA escrevê-lo.** Ainda assim, você vai aproveitar melhor o HyperFrames se conseguir ler o HTML e alterar uma linha por conta própria."
+    },
+    "cmp:after-effects:qa[4][2]": {
+      "h": "33fed8c6e350",
+      "t": "Como o HyperFrames funciona"
+    },
+    "cmp:after-effects:qa[5][0]": {
+      "h": "65a059c52e45",
+      "t": "O que devo pedir ao cliente além do .aep?"
+    },
+    "cmp:after-effects:qa[5][1]": {
+      "h": "6d33ca8f18b5",
+      "t": "**Os vídeos, as fontes e um vídeo de referência.** No After Effects, use File > Dependencies > Collect Files para reunir o projeto e os vídeos. Peça também os nomes das fontes e um vídeo de referência para identificar fontes ausentes ou alguma camada fora do lugar."
+    },
+    "cmp:after-effects:qa[5][2]": {
+      "h": "71ff76f06b0d",
+      "t": "Guia da Adobe para reunir arquivos"
+    },
+    "gr:alternatives/after-effects:Adobe After Effects:Development.s": {
+      "h": "6fd4aec0e81c",
+      "t": "A lista pública de recursos da Adobe registra atualizações do After Effects em janeiro, abril, junho e setembro de 2026, mas foi atualizada pela última vez em setembro, então não podemos contabilizar o ano inteiro."
+    },
+    "gr:alternatives/after-effects:Adobe After Effects:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sem registro público"
+    },
+    "gr:alternatives/after-effects:Adobe After Effects:Performance.s": {
+      "h": "ab12a37f5b37",
+      "t": "O After Effects e o EffectCraft renderizaram o mesmo projeto de 209 camadas de maneiras diferentes nos oito quadros que verificamos, então não seria justo comparar a velocidade."
+    },
+    "gr:alternatives/after-effects:Adobe After Effects:Performance.st": {
+      "h": "18e7c18acb71",
+      "t": "Não comparado"
+    },
+    "gr:alternatives/after-effects:EffectCraft:Performance.s": {
+      "h": "ab12a37f5b37",
+      "t": "O After Effects e o EffectCraft renderizaram o mesmo projeto de 209 camadas de maneiras diferentes nos oito quadros que verificamos, então não seria justo comparar a velocidade."
+    },
+    "gr:alternatives/after-effects:EffectCraft:Performance.st": {
+      "h": "18e7c18acb71",
+      "t": "Não comparado"
+    },
+    "gr:alternatives/after-effects:HyperFrames:Compatibility.s": {
+      "h": "812d8622d20c",
+      "t": "Não tínhamos o complemento pago Bodymovin para exportar animações do After Effects e testá-las no HyperFrames."
+    },
+    "gr:alternatives/after-effects:HyperFrames:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não foi possível testar"
+    },
+    "gr:alternatives/after-effects:HyperFrames:Performance.s": {
+      "h": "de69814f1c83",
+      "t": "Ainda não medimos o tempo, pois não temos um projeto que todos os aplicativos consigam abrir."
+    },
+    "gr:alternatives/after-effects:HyperFrames:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    }
+  }
+}

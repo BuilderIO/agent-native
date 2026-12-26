@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "9d9d2b9ec529",
-      "t": "O Thunderbird é um app gratuito de e-mail e calendário para várias contas ao mesmo tempo. O MailCraft traz de volta as pastas, o painel de leitura e a faixa de opções do Outlook clássico. **O Thunderbird ou o MailCraft conseguem lidar com seu e-mail de trabalho e com seus arquivos antigos do Outlook?**"
+      "h": "ce9e6520a445",
+      "t": "O Thunderbird é um aplicativo gratuito de e-mail e calendário para várias contas ao mesmo tempo. O MailCraft traz de volta as pastas, o painel de leitura e a faixa de opções do Outlook clássico.\n\n**O Thunderbird ou o MailCraft dão conta do seu e-mail de trabalho e dos seus arquivos antigos do Outlook?**"
     },
     "alt:outlook:overview": {
-      "h": "fee425006ff0",
-      "t": "O Thunderbird e o MailCraft mantêm e-mail e calendário juntos sem mensalidade, mas partem de extremos opostos. O Thunderbird pode mostrar e-mails do Gmail, do Outlook.com e de contas de trabalho do Microsoft 365 em uma única lista, e também pode mostrar calendários do Google. O MailCraft recria o layout clássico do Outlook, e os criadores dele dizem que o app de desktop importa arquivos .pst antigos. "
+      "h": "2dbf0662e33c",
+      "t": "O Thunderbird e o MailCraft reúnem e-mail e calendário sem cobrança mensal, mas partem de propostas opostas. O Thunderbird pode mostrar e-mails do Gmail, Outlook.com e contas de trabalho do Microsoft 365 em uma única lista, além de exibir calendários do Google.\n\nO MailCraft recria o layout clássico do Outlook, e seus criadores dizem que o aplicativo para desktop importa arquivos antigos .pst."
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -84,17 +84,9 @@
       "h": "1e0045b3a19c",
       "t": "Thunderbird com pastas à esquerda, uma lista de pedidos no meio e um pedido aberto à direita"
     },
-    "alt:outlook:app:thunderbird.slides[0].caption": {
-      "h": "d2df74dd51b4",
-      "t": "O estúdio e seu e-mail são inventados."
-    },
     "alt:outlook:app:thunderbird.slides[1].alt": {
       "h": "b7021eff9ee4",
       "t": "Uma semana de trabalho no calendário do Thunderbird com eventos de três calendários em três cores"
-    },
-    "alt:outlook:app:thunderbird.slides[1].caption": {
-      "h": "74be8d4236d2",
-      "t": "Os eventos são inventados."
     },
     "alt:outlook:app:thunderbird.slides[2].alt": {
       "h": "6a76a8f6b778",
@@ -153,32 +145,40 @@
       "t": "Configuração de conta do Thunderbird para o Microsoft 365"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "ea070b7d15be",
-      "t": "O MailCraft é um app gratuito e de código aberto de e-mail e calendário para Windows, Mac e Linux. Você pode explorar o layout clássico do Outlook dele em Apps & Mods. Para conectar sua própria caixa de correio, baixe o app de desktop do MailCraft."
+      "h": "c8276d2c6df9",
+      "t": "O MailCraft é um aplicativo gratuito e de código aberto para e-mail e calendário. Você pode conhecer o layout clássico do Outlook em Apps & Mods.\n\nPara conectar sua própria caixa de e-mail, baixe o aplicativo para desktop do MailCraft."
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
       "t": "Caixa de entrada de exemplo do MailCraft com a faixa de opções no topo, pastas à esquerda e uma mensagem aberta à direita"
-    },
-    "alt:outlook:app:mailcraft.slides[0].caption": {
-      "h": "ba562788d57b",
-      "t": "Esta é a caixa de entrada de exemplo do MailCraft."
     },
     "alt:outlook:app:mailcraft.slides[1].alt": {
       "h": "13aea84086d6",
       "t": "Janela de importação do MailCraft com opções sobre para onde vai o conteúdo de um arquivo antigo do Outlook"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "412979088103",
-      "t": "Os criadores do MailCraft mostram as opções de importação de um arquivo .pst de exemplo. Para importar o seu, use o app de desktop."
+      "h": "6df3371c41eb",
+      "t": "Para importar seu próprio arquivo .pst, use o aplicativo para desktop."
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
       "t": "Uma semana de reuniões inventadas no calendário do MailCraft"
     },
-    "alt:outlook:app:mailcraft.slides[2].caption": {
-      "h": "834fb06c2f06",
-      "t": "Este é o calendário de exemplo do MailCraft."
+    "alt:outlook:app:mailcraft.slides[3].alt": {
+      "h": "fbf4ec8f5918",
+      "t": "A caixa de entrada de demonstração integrada do MailCraft 0.17.1 sendo rolada. A gravação está acelerada e mostra um cursor."
+    },
+    "alt:outlook:app:mailcraft.slides[3].caption": {
+      "h": "6af48e7875d6",
+      "t": "A caixa de entrada de demonstração integrada, não uma caixa de e-mail real."
+    },
+    "alt:outlook:app:mailcraft.slides[3].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "A caixa de entrada de demonstração integrada do MailCraft 0.17.1 sendo rolada. A gravação está acelerada e mostra um cursor."
+    },
+    "alt:outlook:app:mailcraft.slides[3].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "A caixa de entrada de demonstração integrada, não uma caixa de e-mail real."
     },
     "alt:outlook:app:mailcraft.rev.intro": {
       "h": "a3dabaa9a1cf",
@@ -189,8 +189,8 @@
       "t": "**O app de desktop pode abrir um arquivo antigo do Outlook.** O MailCraft diz que importa e-mails, contatos, compromissos do calendário e tarefas de um arquivo .pst."
     },
     "alt:outlook:app:mailcraft.rev.good[1]": {
-      "h": "ee0951ad045a",
-      "t": "**Você pode planejar reuniões no app de desktop.** Com uma conta de trabalho do Microsoft 365, o MailCraft diz que você pode enviar e responder a convites, ver quando colegas estão livres e adicionar um link do Teams."
+      "h": "f5efc8799459",
+      "t": "**Você pode planejar reuniões no aplicativo para desktop.** Com uma conta de trabalho do Microsoft 365, o MailCraft diz que você pode enviar e responder a convites e ver quando os colegas estão disponíveis, com um link do Teams."
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
@@ -201,8 +201,8 @@
       "t": "**Sua empresa pode não deixá-lo entrar.** A conta de trabalho de uma pessoa o recusou porque o empregador dela não permite apps externos. Pergunte primeiro à sua equipe de TI."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "86f168547baa",
-      "t": "**Confira se você consegue enviar, e não só receber.** Os criadores do MailCraft avisam que e-mails de saída podem ficar presos na Outbox em algumas contas do Outlook.com. Envie uma mensagem de teste para você mesmo pelo app de desktop antes de trocar."
+      "h": "6626c434ee7f",
+      "t": "**Confira se você consegue enviar e também receber mensagens.** Os criadores do MailCraft alertam que, em algumas contas do Outlook.com, os e-mails enviados podem ficar presos na Caixa de saída. Então, antes de trocar, envie uma mensagem de teste para você mesmo pelo aplicativo para desktop."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "5c948ee38f15",
@@ -245,8 +245,8 @@
       "t": "O MailCraft é uma boa casa para arquivos antigos do Outlook?"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "5a1e21ef2b91",
-      "t": "**Talvez, mas trate isso como uma mudança em um só sentido.** Os criadores do MailCraft dizem que o app de desktop importa arquivos .pst, embora ainda não tenhamos testado. A importação é uma cópia separada, então mudanças posteriores no Outlook não serão levadas, e o MailCraft não consegue salvar seu e-mail de volta como .pst. Guarde o arquivo original."
+      "h": "3059b7123f8d",
+      "t": "**Talvez, mas considere a mudança como uma transferência de mão única.** Os criadores dizem que o aplicativo para desktop importa arquivos .pst (não testamos) como uma cópia separada: alterações posteriores no Outlook não serão transferidas, e o MailCraft não consegue salvar de volta como .pst. Por isso, mantenha o arquivo original."
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -257,8 +257,8 @@
       "t": "Quão bem o MailCraft funciona longe da sua mesa?"
     },
     "alt:outlook:app:mailcraft.rev.qa[1].a": {
-      "h": "97cf6e1d5de6",
-      "t": "**Não tão bem quanto o Outlook.** Há um app para Android que só aceita contas Microsoft, e nada para iPhone, onde você usaria o app Mail integrado. Em um computador, os alertas de reunião só aparecem enquanto o MailCraft está rodando, embora uma configuração o mantenha rodando em segundo plano quando você fecha a janela. Se você não pode perder uma reunião, mantenha os alertas de calendário do seu celular ligados."
+      "h": "62b1c239351c",
+      "t": "**Não tão bem quanto o Outlook.** Há um aplicativo para Android apenas para contas Microsoft, mas não há um para iPhone, onde você usaria o app Mail integrado. No computador, os alertas de reunião só aparecem enquanto o MailCraft está aberto (uma configuração o mantém em execução em segundo plano). Então, mantenha os alertas do calendário no celular ativados se não puder perder uma reunião."
     },
     "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
       "h": "176d1e0b20f8",
@@ -285,8 +285,8 @@
       "t": "Documentação do MailCraft"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a608a7a8a57b",
-      "t": "Guarde o .pst original até conferir a cópia, e teste o envio antes de depender de uma conta de trabalho."
+      "h": "54ed1e2fad78",
+      "t": "Mantenha o .pst original até conferir a cópia e **teste o envio antes de confiar em uma conta de trabalho**."
     },
     "alt:outlook:compat.table.caption": {
       "h": "3d56ce53e34a",
@@ -329,40 +329,16 @@
       "t": "Um .pst importado é uma cópia separada, então mudanças posteriores não serão levadas. Os Quick Steps não têm equivalente."
     },
     "alt:outlook:cred[0].text": {
-      "h": "efcc2c0ea579",
-      "t": "Imagens do Thunderbird: o estúdio e seu e-mail são inventados, e os eventos são inventados."
-    },
-    "alt:outlook:cred[1].text": {
-      "h": "97bd2c8e9909",
-      "t": "Imagens do MailCraft: caixa de entrada e calendário de exemplo do MailCraft. Os criadores do MailCraft mostram as opções de importação de um arquivo .pst de exemplo; para importar o seu, use o app de desktop."
-    },
-    "orig:outlook:plans": {
-      "h": "82727664e8c6",
-      "t": "O Outlook para Mac é gratuito para uso pessoal. A Microsoft oferece e-mail sem anúncios por uma taxa. O Microsoft 365 Personal inclui Word e Excel e custa $9.99 por mês ou $99.99 por ano nos EUA. Preços conferidos em dezembro de 2026."
-    },
-    "orig:outlook:guideLink": {
-      "h": "e4093939fba2",
-      "t": "Veja alternativas gratuitas ao Outlook"
-    },
-    "orig:outlook:slides[0].alt": {
-      "h": "430be78d7f48",
-      "t": "Configurações da Message List do Microsoft Outlook com Focused e Other selecionados"
-    },
-    "orig:outlook:ch[0].fit": {
-      "h": "943d52a602bf",
-      "t": "para e-mail e calendário com seus próprios apps para celular"
-    },
-    "orig:outlook:ch[1].fit": {
-      "h": "1c1c61bbc167",
-      "t": "para tirar o e-mail de uma empresa pequena da Microsoft"
+      "h": "4b34b9f76eec",
+      "t": "Imagem do MailCraft: para importar arquivos .pst, é preciso usar o aplicativo para desktop."
     },
     "cmp:outlook:takeaway": {
-      "h": "077ad18fd1cf",
-      "t": "**Teste o Thunderbird primeiro se você quer um app gratuito de e-mail e calendário para várias contas. Teste o app de desktop do MailCraft se sente falta do Outlook clássico ou precisa abrir um arquivo .pst antigo, e mantenha o Outlook enquanto faz isso.** Fique com o Outlook se seu empregador não aprovar outro app de e-mail."
+      "h": "5d5b1b66ebed",
+      "t": "**Experimente primeiro o Thunderbird** se quiser um aplicativo gratuito de e-mail e calendário para várias contas.\n\n**Experimente o aplicativo para desktop do MailCraft** se sentir falta do Outlook clássico ou precisar abrir um arquivo .pst antigo, e mantenha o Outlook enquanto isso.\n\nContinue usando o Outlook se seu empregador não aprovar outro aplicativo de e-mail."
     },
     "cmp:outlook:method": {
-      "h": "f048d2479d6d",
-      "t": "Comparamos as páginas de ajuda da Microsoft com a documentação, as notas de versão e a lista de lacunas conhecidas do MailCraft. Removemos a nota de Recursos do Outlook porque não conseguimos confirmar recursos suficientes dele para dar uma nota justa. Na versão do Agent-Native, 0.17.1, escolhemos o comando de importação de .pst. O MailCraft disse que o navegador não conseguia importar o arquivo. Não selecionamos um arquivo nem conectamos uma conta. Contamos com documentação e relatos de usuários para entrada, envio de e-mails e organização de reuniões. As respostas do Thunderbird vêm do código dos criadores dele na versão estável atual. Para as imagens, abrimos o Thunderbird 153.9, seu lançamento de longo prazo, no Linux com e-mails e eventos inventados. Não conectamos uma conta nem testamos seus recursos. Deixamos a busca de e-mails e o anexo de arquivos fora da tabela de recursos, porque não conseguimos conferi-los no Outlook."
+      "h": "72fa60aad3ba",
+      "t": "Comparamos as páginas de ajuda da Microsoft com a documentação, as notas de versão e a lista de limitações conhecidas do MailCraft. No Outlook para Mac 16.118, conferimos os comandos dos menus em inglês e as opções de conta nos arquivos do aplicativo. Não conectamos uma caixa de e-mail, enviamos mensagens nem reservamos salas. Na versão Agent-Native, 0.17.1, escolhemos o comando de importação de .pst. O MailCraft informou que o navegador não podia importar o arquivo. Não selecionamos um arquivo nem conectamos uma conta. Para login, envio de e-mails e agendamento de reuniões, usamos a documentação e relatos de usuários. As respostas sobre o Thunderbird vêm do código de seus criadores na versão estável atual. Para as imagens, abrimos o Thunderbird 153.9, sua versão de suporte de longo prazo, no Linux, com e-mails e eventos fictícios. Não conectamos uma conta nem testamos os recursos. A comparação não abrange a busca de e-mails nem o envio de anexos."
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -381,36 +357,36 @@
       "t": "No MailCraft, as regras de uma conta Microsoft ficam no servidor da Microsoft quando ele pode executá-las. As outras rodam no seu computador, então deixe o app aberto. Os filtros de mensagens do Thunderbird podem rodar quando novos e-mails chegam."
     },
     "cmp:outlook:row:snooze.note": {
-      "h": "21175864d721",
-      "t": "O MailCraft ainda não tem um botão de snooze, embora você possa definir um lembrete em uma mensagem. Não encontramos snooze para uma mensagem no Thunderbird. Você pode arquivá-la ou deixá-la como não lida."
+      "h": "7054bfec02b8",
+      "t": "No Mac, o Outlook pode devolver uma mensagem à caixa de entrada no horário que você escolher. O MailCraft ainda não tem botão para adiar, embora você possa definir um lembrete para uma mensagem. Não encontramos a opção de adiar uma mensagem no Thunderbird. Você pode arquivá-la ou deixá-la como não lida."
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "8615cff5d07a",
-      "t": "O MailCraft mantém a mensagem no seu computador até a hora dela. Se o app estiver fechado então, a mensagem sai atrasada, na próxima vez que você abrir o MailCraft. O Send Later do Thunderbird salva uma mensagem para enviar depois em vez de enviá-la agora. Não encontramos uma opção de escolher a hora no app integrado."
+      "h": "85ea2e968b11",
+      "t": "No Outlook para Mac, esse recurso se chama Schedule Send. O MailCraft mantém a mensagem no computador até o horário definido. Se o aplicativo estiver fechado nessa hora, a mensagem será enviada mais tarde, quando você abrir o MailCraft. O Send Later do Thunderbird salva a mensagem para enviar depois, em vez de enviá-la na hora. Não encontramos no aplicativo integrado uma opção para escolher o horário."
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
       "t": "O MailCraft funciona com Gmail, Yahoo e outros e-mails que usam IMAP, um padrão comum para apps de e-mail. Rascunhos que você escreve lá ficam naquele computador, então você não os encontrará no seu celular. O Thunderbird também funciona com Gmail e outros e-mails que usam IMAP."
     },
     "cmp:outlook:row:google-calendar.note": {
-      "h": "7d7bec66159e",
-      "t": "O MailCraft só pode mostrar um a partir de um link da web, então você não pode mudá-lo lá. O Thunderbird pode mostrar e mudar seus eventos do Google, sem complemento. Os eventos continuam no Google Calendar."
+      "h": "ade9a0f62e4c",
+      "t": "O Outlook para Mac sincroniza calendários do Google. No Windows, a ferramenta de sincronização do Google exige uma conta do Workspace. O MailCraft só pode mostrar um calendário por meio de um link da web, então você não pode alterá-lo por lá. O Thunderbird pode mostrar e alterar seus eventos do Google sem um complemento. Os eventos continuam no Google Calendar."
     },
     "cmp:outlook:row:shared.note": {
-      "h": "059ea482c80a",
-      "t": "No MailCraft você precisa de uma conta de trabalho ou escola para isso. Funciona com o Microsoft 365, ainda não com um servidor Exchange. O Thunderbird pode mostrar pastas compartilhadas às quais seu servidor de e-mail lhe dá acesso. Se isso inclui uma caixa de correio compartilhada depende do servidor."
+      "h": "4d4bced7ed9e",
+      "t": "No Outlook para Mac, você pode abrir uma caixa de e-mail compartilhada se tiver permissão. No MailCraft, você precisa de uma conta de trabalho ou escolar. O recurso funciona com o Microsoft 365, mas ainda não com um servidor Exchange. O Thunderbird pode mostrar pastas compartilhadas às quais seu servidor de e-mail dá acesso. A disponibilidade de uma caixa de e-mail compartilhada depende do servidor."
     },
     "cmp:outlook:row:rooms.note": {
-      "h": "d8dcd3e5b523",
-      "t": "O MailCraft pode mostrar quando as pessoas estão livres, mas não salas. No Thunderbird você pode adicionar uma sala como convidado, mas não há uma lista de salas para navegar e reservar."
+      "h": "16bb2cc8ee28",
+      "t": "O Room Finder do Outlook usa as listas de salas da sua organização. O MailCraft pode mostrar quando as pessoas estão disponíveis, mas não as salas. No Thunderbird, você pode adicionar uma sala como convidada, mas não há uma lista de salas para consultar e reservar."
     },
     "cmp:outlook:row:encrypted.note": {
-      "h": "ef25ab4a771e",
-      "t": "O app de desktop do MailCraft pode assinar e criptografar e-mails, mas ainda não pode abrir nem salvar os arquivos anexados a uma mensagem criptografada. O Thunderbird pode assinar e criptografar e-mails. Você configura sua própria chave ou certificado primeiro."
+      "h": "4f7d24d4c88d",
+      "t": "O Outlook para Mac é compatível com S/MIME usando um certificado. O aplicativo para desktop do MailCraft pode assinar e criptografar e-mails, mas ainda não é possível abrir nem salvar os arquivos anexados a uma mensagem criptografada. O Thunderbird pode assinar e criptografar e-mails. Primeiro, você precisa configurar sua própria chave ou certificado."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "52ee6bbd1fef",
-      "t": "O app de desktop do MailCraft importa o arquivo, mas não consegue salvar um. A versão do Agent-Native não consegue importá-lo. O Thunderbird importa pelo próprio Outlook, no mesmo computador Windows. Um arquivo .pst sozinho não basta."
+      "h": "105adee04cda",
+      "t": "O Outlook para Mac oferece um comando de importação para arquivos .pst do Windows. O aplicativo para desktop do MailCraft importa o arquivo, mas não consegue salvar um. A versão Agent-Native não consegue importá-lo. O Thunderbird importa usando o próprio Outlook, no mesmo computador com Windows. O arquivo .pst sozinho não basta."
     },
     "cmp:outlook:row:m365.note": {
       "h": "86cff8cd373b",
@@ -425,8 +401,8 @@
       "t": "O MailCraft tem um app para Android apenas para contas Microsoft, e nada para iPhone. O Thunderbird tem um app para Android, mas o app para iPhone dele ainda está sendo construído. Mantenha também os alertas do celular configurados em outro app."
     },
     "cmp:outlook:row:linux.note": {
-      "h": "20dd248c4499",
-      "t": "O MailCraft tem seu próprio app para Linux. O Thunderbird também tem, como tem para Windows e para o Mac."
+      "h": "688002d5e2b0",
+      "t": "No Linux, use o Outlook no navegador. O aplicativo não oficial para Linux abre a versão web. O MailCraft tem seu próprio aplicativo para Linux. O Thunderbird também, assim como para Windows e Mac."
     },
     "cmp:outlook:fb[0].love": {
       "h": "9cf1cdc45f87",
@@ -465,8 +441,8 @@
       "t": "**Conectando quando o Outlook não conseguia.** Uma pessoa fez o MailCraft funcionar em uma manhã em que o Outlook não conectava."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "c14009155e05",
-      "t": "**Entrando no trabalho.** Uma pessoa não conseguiu entrar porque o local de trabalho dela bloqueia apps de terceiros no Microsoft 365. A maioria dos relatos vem do rastreador de problemas do próprio MailCraft, para onde as pessoas vão quando algo quebra, então eles mostram o que pode dar errado, não com que frequência."
+      "h": "db02b35b8f65",
+      "t": "**Login no trabalho.** Uma pessoa não conseguiu entrar porque o local de trabalho bloqueia aplicativos de terceiros no Microsoft 365.\n\nA maioria dos relatos vem do próprio rastreador de problemas do MailCraft, onde as pessoas procuram ajuda quando algo dá errado. Por isso, eles mostram o que pode acontecer, mas não com que frequência."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",
@@ -484,9 +460,81 @@
       "h": "bac57ac38f0c",
       "t": "GitHub, dezembro de 2026 (não incluído na contagem)"
     },
+    "cmp:outlook:qa[0][0]": {
+      "h": "acba0bea31ee",
+      "t": "O MailCraft funciona com minha conta de trabalho?"
+    },
+    "cmp:outlook:qa[0][1]": {
+      "h": "08b4fff05488",
+      "t": "**Talvez, no aplicativo para desktop.** Tente entrar por lá antes de planejar qualquer outra coisa. Algumas empresas bloqueiam aplicativos de e-mail que não aprovaram, e um administrador precisa permitir o MailCraft. Se a sua empresa não permitir, nenhuma configuração do MailCraft vai contornar isso."
+    },
+    "cmp:outlook:qa[0][2]": {
+      "h": "e0fe5948aef3",
+      "t": "Configuração de conta do MailCraft"
+    },
+    "cmp:outlook:qa[1][0]": {
+      "h": "a6394bee67df",
+      "t": "Posso trazer meus e-mails antigos do Outlook para o MailCraft?"
+    },
+    "cmp:outlook:qa[1][1]": {
+      "h": "aa0126ba4c28",
+      "t": "**Sim, no aplicativo para desktop.** Os criadores dizem que ele importa arquivos .pst. Não testamos."
+    },
+    "cmp:outlook:qa[1][2]": {
+      "h": "050e37712135",
+      "t": "O que o MailCraft pode importar"
+    },
+    "cmp:outlook:qa[2][0]": {
+      "h": "63d0a051756a",
+      "t": "Minhas regras do Outlook continuarão organizando os e-mails se eu parar de usar o Outlook?"
+    },
+    "cmp:outlook:qa[2][1]": {
+      "h": "730d53d7ff86",
+      "t": "**As regras do servidor continuam funcionando.** As regras marcadas como “somente neste computador” no Outlook clássico para Windows dependem desse aplicativo. Confira as regras que movem e-mails para uma pasta local antes de parar de usá-lo."
+    },
+    "cmp:outlook:qa[2][2]": {
+      "h": "385200905e9c",
+      "t": "Guia da Microsoft sobre regras de cliente e servidor"
+    },
+    "cmp:outlook:qa[3][0]": {
+      "h": "6e4218424472",
+      "t": "A versão Agent-Native do MailCraft funciona com meu e-mail?"
+    },
+    "cmp:outlook:qa[3][1]": {
+      "h": "2825e4b222b2",
+      "t": "**Ela abre e-mails de exemplo e pode ler mensagens salvas neste computador.** Você pode importar arquivos locais .eml ou .mbox para lê-los aqui. A versão não consegue se conectar a uma caixa de entrada ativa, enviar ou receber e-mails nem abrir arquivos .pst. Para uma conta ativa, baixe o aplicativo gratuito do MailCraft para desktop."
+    },
+    "cmp:outlook:qa[3][2]": {
+      "h": "b41f2610de6c",
+      "t": "Baixar o MailCraft"
+    },
+    "cmp:outlook:qa[4][0]": {
+      "h": "54c5834f98b2",
+      "t": "Posso usar o Thunderbird no lugar do Outlook?"
+    },
+    "cmp:outlook:qa[4][1]": {
+      "h": "fe049be25bc4",
+      "t": "**Sim, para e-mails e calendários sincronizados.** Você pode configurar contas do Gmail, Outlook.com e Microsoft 365 de trabalho em um único aplicativo. Para importar um arquivo .pst antigo, ainda é preciso usar o próprio Outlook no Windows."
+    },
+    "cmp:outlook:qa[4][2]": {
+      "h": "4c12479b4fe9",
+      "t": "Configuração de conta do Thunderbird para Microsoft 365"
+    },
+    "cmp:outlook:qa[5][0]": {
+      "h": "a86cbbc322da",
+      "t": "Se eu deixar de usar o Outlook, meus e-mails serão apagados?"
+    },
+    "cmp:outlook:qa[5][1]": {
+      "h": "46c1f04f67eb",
+      "t": "**Confira se consegue ver seus e-mails no MailCraft antes de remover o Outlook.** Faça backup de tudo que estiver armazenado somente no seu computador."
+    },
+    "cmp:outlook:qa[5][2]": {
+      "h": "e0fe5948aef3",
+      "t": "Configuração de conta do MailCraft"
+    },
     "gr:alternatives/outlook:MailCraft:Compatibility.s": {
-      "h": "4ba75b1a043b",
-      "t": "Ainda não testamos isso, porque não temos 20 rascunhos do Outlook de outras pessoas que tenhamos permissão para usar."
+      "h": "fe143b860de8",
+      "t": "Não testamos isso porque não temos 10 rascunhos do Outlook escritos por outras pessoas que possamos usar."
     },
     "gr:alternatives/outlook:MailCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
@@ -501,42 +549,18 @@
       "t": "Não testado"
     },
     "gr:alternatives/outlook:MailCraft:User feedback.s": {
-      "h": "8f8726437ae5",
-      "t": "Verificamos menos de 40 opiniões em primeira mão sobre o app de e-mail MailCraft, então não demos nota ao feedback dos usuários."
+      "h": "35611fa40088",
+      "t": "Verificamos menos de 10 opiniões em primeira mão sobre o aplicativo de e-mail MailCraft, então não avaliamos o feedback dos usuários."
     },
     "gr:alternatives/outlook:MailCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Relatos insuficientes"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.s": {
-      "h": "4ba75b1a043b",
-      "t": "Ainda não testamos isso, porque não temos 20 rascunhos do Outlook de outras pessoas que tenhamos permissão para usar."
+      "h": "fe143b860de8",
+      "t": "Não testamos isso porque não temos 10 rascunhos do Outlook escritos por outras pessoas que possamos usar."
     },
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não dá para testar"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Development.s": {
-      "h": "8bd844fe7312",
-      "t": "Não conseguimos conferir um ano completo de lançamentos datados do Outlook."
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Features.s": {
-      "h": "d5db78109041",
-      "t": "Não conseguimos confirmar recursos suficientes dele para dar uma nota justa."
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Features.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não dá para testar"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Overall.s": {
-      "h": "152a9311feee",
-      "t": "Não conseguimos verificar recursos suficientes nem testar se rascunhos exportados continuavam editáveis para dar uma nota geral ao Outlook."
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não dá para testar"
     },
@@ -548,25 +572,17 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:alternatives/outlook:Thunderbird:Compatibility.s": {
-      "h": "4ba75b1a043b",
-      "t": "Ainda não testamos isso, porque não temos 20 rascunhos do Outlook de outras pessoas que tenhamos permissão para usar."
-    },
-    "gr:alternatives/outlook:Thunderbird:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não dá para testar"
-    },
     "gr:alternatives/outlook:Thunderbird:Performance.s": {
-      "h": "18dc1f47e490",
-      "t": "Não cronometramos o Thunderbird em comparação com o Outlook, porque não temos uma caixa de correio Microsoft separada para testes."
+      "h": "89c75bc0a9a2",
+      "t": "Não cronometramos o Thunderbird em comparação com o Outlook porque não temos uma caixa de e-mail de teste com as mesmas mensagens nos dois aplicativos."
     },
     "gr:alternatives/outlook:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
     "gr:alternatives/outlook:Thunderbird:User feedback.s": {
-      "h": "73700a6d5bf0",
-      "t": "Não verificamos as 40 opiniões em primeira mão necessárias para dar nota ao feedback dos usuários do Thunderbird."
+      "h": "91f8ff25b070",
+      "t": "Não verificamos as 10 opiniões em primeira mão necessárias para avaliar o feedback dos usuários sobre o Thunderbird."
     },
     "gr:alternatives/outlook:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",

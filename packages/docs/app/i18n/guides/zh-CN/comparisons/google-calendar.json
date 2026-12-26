@@ -1,0 +1,500 @@
+{
+  "units": {
+    "alt:google-calendar:lead": {
+      "h": "26f3d15255c4",
+      "t": "Google Calendar 已经支持别人预约你的时间。Thunderbird 是一款免费的日历应用，可以在电脑上显示你的 Google 日历活动。\n\n我们开发了 Agent-Native Calendar，它也能使用这些日历。**为什么还要打开第二款应用？什么时候 Google Calendar 就够用了？**"
+    },
+    "alt:google-calendar:overview": {
+      "h": "c0503cb92edf",
+      "t": "Thunderbird 是一款免费的桌面日历应用，可以显示你的 Google 日历活动，无需新账号。Agent-Native Calendar 也能使用同一批日历，还可以通过模组进行修改。\n\n它目前仍处于 alpha 阶段，建议用一个没有重要内容的 Google 账号试用。如果客户会预约你的时间、你会收取预约费用，或者你主要用手机安排日程，那就没太大理由离开 Google Calendar。"
+    },
+    "alt:google-calendar:orig.intro": {
+      "h": "a7bc1c1e2104",
+      "t": "人们会用 Google Calendar 在家里和工作中共享日程，而且它有免费版本。"
+    },
+    "alt:google-calendar:orig.slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Google 展示如何在 Google Calendar 中设置可预约时段的插图"
+    },
+    "alt:google-calendar:orig.slides[1].alt": {
+      "h": "e048e67111ed",
+      "t": "Google 展示如何在 Google Calendar 中选择会阻止预约的日历的插图"
+    },
+    "alt:google-calendar:orig.slides[1].caption": {
+      "h": "1254f85f7f43",
+      "t": "需要付费方案。"
+    },
+    "alt:google-calendar:orig.rev.intro": {
+      "h": "5f27b72a1914",
+      "t": "Google Calendar 可以叠加显示多个日历，比如把家人的日历和自己的日历放在一起，这样你答应安排之前就能看到时间冲突。"
+    },
+    "alt:google-calendar:orig.rev.good[0]": {
+      "h": "df643e0796cf",
+      "t": "**一个家庭可以靠它安排日程。**创建日历并共享后，每个人都能看到牙医预约和学校演出。有人说它比之前用过的工具“好用多了”。"
+    },
+    "alt:google-calendar:orig.rev.good[1]": {
+      "h": "f55b9123d049",
+      "t": "**它会提醒你。**提醒会显示在手机和电脑上。"
+    },
+    "alt:google-calendar:orig.rev.good[2]": {
+      "h": "89939275e43d",
+      "t": "**其他应用可以基于它开发。**它支持附加组件，开发者也可以接入自己的应用。Agent-Native Calendar 也是这样运作的，你可以试用它，同时保留自己的日历。"
+    },
+    "alt:google-calendar:orig.rev.bad[0]": {
+      "h": "60e8e9836225",
+      "t": "**陌生人可以向你的日历添加活动。**垃圾邀请会显示为日历活动。在设置中选择“仅在发件人已知时”，即可阻止陌生人的邀请出现在日历中。"
+    },
+    "alt:google-calendar:orig.rev.bad[1]": {
+      "h": "dc2f541c4b2f",
+      "t": "**有些工具不包含在免费账号中。**接受预约付款需要包含此功能的 Google 付费方案。专注时间需要包含此功能的工作或学校账号。"
+    },
+    "alt:google-calendar:orig.rev.q[0].text": {
+      "h": "70a5693832da",
+      "t": "现在我们用共享的 Google 日历，比之前的方案好用多了。"
+    },
+    "alt:google-calendar:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:google-calendar:orig.rev.q[1].text": {
+      "h": "99c49f67f166",
+      "t": "我工作时用 Outlook，在家用 Google Calendar，通过 HTTP 同步这两个日历完全不可靠。"
+    },
+    "alt:google-calendar:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:google-calendar:orig.rev.qa[0].q": {
+      "h": "72a90cd34c73",
+      "t": "如果我离开 Google Calendar，还能带走我的活动吗？"
+    },
+    "alt:google-calendar:orig.rev.qa[0].a": {
+      "h": "8b1e26e2b75b",
+      "t": "可以。在电脑上打开设置，将日历导出为 .ics 文件，大多数日历应用都能导入这类文件。手机应用无法导出。"
+    },
+    "alt:google-calendar:orig.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 帮助页面"
+    },
+    "alt:google-calendar:orig.rev.qa[1].q": {
+      "h": "4bec6ae07534",
+      "t": "我能在 Google Calendar 中查看 Outlook 或 iCloud 日历吗？"
+    },
+    "alt:google-calendar:orig.rev.qa[1].a": {
+      "h": "83400478d88a",
+      "t": "在手机上，将 Outlook 或 Apple 账号添加到 Google Calendar，即可查看活动并创建新活动。在电脑上，只能通过添加公开链接来查看日历。请在手机应用中查看私人日历，以保护隐私。"
+    },
+    "alt:google-calendar:orig.rev.qa[1].sources[0]": {
+      "h": "9b21447b0e9e",
+      "t": "手机上的 Google Calendar"
+    },
+    "alt:google-calendar:orig.rev.qa[1].sources[1]": {
+      "h": "5a86abb089b1",
+      "t": "在电脑上添加公开日历"
+    },
+    "alt:google-calendar:app:thunderbird.intro": {
+      "h": "467ba7586c8a",
+      "t": "Thunderbird 是一款适用于 Windows、Mac 和 Linux 的免费开源邮件与日历应用。它的日历可以显示和修改你的 Google 日历活动。"
+    },
+    "alt:google-calendar:app:thunderbird.slides[0].alt": {
+      "h": "b7021eff9ee4",
+      "t": "Thunderbird 日历中的一周工作安排，显示来自三个日历、用三种颜色标出的活动"
+    },
+    "alt:google-calendar:app:thunderbird.slides[1].alt": {
+      "h": "1e0045b3a19c",
+      "t": "Thunderbird 界面：左侧是文件夹，中间是订单列表，右侧打开了一份订单"
+    },
+    "alt:google-calendar:app:thunderbird.rev.intro": {
+      "h": "21ce742ff5c0",
+      "t": "Thunderbird 日历支持日、周和月视图，旁边还有任务列表。本评测介绍的是它内置的日历。\n\nThunderbird 桌面日历和其开发者提供的独立预约服务 Appointment，功能并不相同。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[0]": {
+      "h": "c7c6c18c1fc1",
+      "t": "**保留你的 Google 日历活动。**Thunderbird 可以显示和修改你的 Google 日历活动，因此活动仍保存在 Google Calendar 中。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[1]": {
+      "h": "ee6ade560ddb",
+      "t": "**无需新账号或服务器。**这款桌面应用免费，适用于 Windows、Mac 和 Linux，可使用你已有的账号。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[2]": {
+      "h": "d7f9e593587e",
+      "t": "**日常视图和任务功能一应俱全。**内置日、周、多周和月视图、“查找活动”搜索，以及任务列表。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[0]": {
+      "h": "9c0181a68bcf",
+      "t": "**应用中没有预约页面。**别人无法直接通过 Thunderbird 预约你的时间。其开发者提供的独立 Appointment 服务可以创建预约页面，但只会检查一个日历，而且要求你使用 Thunderbird 账号登录。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[1]": {
+      "h": "08ef4f2f36b3",
+      "t": "**不支持付款、自定义问题或会前提醒。**我们没有在 Appointment 中找到付款选项；预约者只能填写姓名、邮箱、时区和语言；预约成功后会收到邮件，但会议开始前不会收到提醒。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[2]": {
+      "h": "33127df7e66f",
+      "t": "**手机端选择较少。**Thunderbird 有 Android 应用，但 iPhone 应用仍在开发中。手机上保留 Google Calendar，以便接收提醒。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].q": {
+      "h": "b21cc89b4581",
+      "t": "我能在手机上使用 Thunderbird 吗？"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].a": {
+      "h": "bc1067ecf080",
+      "t": "Thunderbird 有 Android 应用，但 iPhone 应用仍在开发中。手机上保留 Google Calendar，以便接收提醒和使用预约页面。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "dcdc70122bc4",
+      "t": "Thunderbird Android 版"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].q": {
+      "h": "8b14fcdc1b98",
+      "t": "别人能通过 Thunderbird 预约我的时间吗？"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].a": {
+      "h": "ecfce68d0151",
+      "t": "无法直接通过日历应用预约。其开发者提供的独立 Appointment 服务可以创建预约页面，该页面会检查一个已连接的日历，并要求你使用 Thunderbird 账号登录。我们没有找到付款选项，也没有找到设置自定义问题的方式。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "f6c126d85236",
+      "t": "Thunderbird Appointment"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].sources[1]": {
+      "h": "93a71efc63cd",
+      "t": "Appointment 预约模式"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].q": {
+      "h": "0861eceefcd9",
+      "t": "我的家人还能看到共享日历吗？"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].a": {
+      "h": "e6f2e569e418",
+      "t": "可以，只要日历仍保存在 Google Calendar 中。共享设置在 Google Calendar 中进行，Thunderbird 可以在电脑上显示相同的活动。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].sources[0]": {
+      "h": "810815415b65",
+      "t": "Thunderbird 日历类型"
+    },
+    "alt:google-calendar:app:calendar.intro": {
+      "h": "5330ef01707d",
+      "t": "Agent-Native Calendar 是一款免费日历，专为与 Google Calendar 配合使用而设计。它目前处于 alpha 阶段，也就是早期版本。"
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "f00538e19e98",
+      "t": "Agent-Native Calendar 的一周工作安排，底部列出了三个建议的专注时段"
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "7d6604f99e56",
+      "t": "配合我们的 Focus Blocks 模组展示。"
+    },
+    "alt:google-calendar:app:calendar.rev.intro": {
+      "h": "09cf945c4bfe",
+      "t": "我们开发了 Agent-Native Calendar。这里介绍的是它的**较新版网页应用，与开源版本分开**。"
+    },
+    "alt:google-calendar:app:calendar.rev.good[0]": {
+      "h": "cbdc0218d61c",
+      "t": "**保留你的 Google Calendar。**我们的介绍页称，更改会与它同步。"
+    },
+    "alt:google-calendar:app:calendar.rev.good[1]": {
+      "h": "05d13991af91",
+      "t": "**家人无需做任何更改。**共享设置在 Google Calendar 中，因此共享日历仍会保持共享。"
+    },
+    "alt:google-calendar:app:calendar.rev.good[2]": {
+      "h": "0c2eca2c132c",
+      "t": "**访客可以选择时间。**我们的介绍页称，访客可以从你的可预约时段中选择。"
+    },
+    "alt:google-calendar:app:calendar.rev.bad[0]": {
+      "h": "66238042b524",
+      "t": "**接受付费预约前请先确认。**我们无法确认 Agent-Native Calendar 是否支持收款或向访客提出自定义问题。"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].q": {
+      "h": "a0004c7e5575",
+      "t": "我的家人还能看到我们共享的日历吗？"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].a": {
+      "h": "2aa31385dde4",
+      "t": "可以。活动仍保存在 Google Calendar 中，共享设置也在那里。他们无需安装任何应用，也不需要知道你换了应用。"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 帮助页面"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].q": {
+      "h": "3f40664252c7",
+      "t": "我还能在手机上收到提醒吗？"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].a": {
+      "h": "165df2363531",
+      "t": "可以。保留已安装的 Google Calendar 应用，并确认你关注的日历已开启通知。"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 帮助页面"
+    },
+    "alt:google-calendar:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "访问 Thunderbird"
+    },
+    "alt:google-calendar:cred[0].text": {
+      "h": "5a239dc424ef",
+      "t": "Google Calendar 图片：需要付费方案。"
+    },
+    "alt:google-calendar:cred[1].text": {
+      "h": "851a3db30e64",
+      "t": "Agent-Native Calendar 图片：配合我们的 Focus Blocks 模组展示。"
+    },
+    "cmp:google-calendar:takeaway": {
+      "h": "cf761b92ade0",
+      "t": "如果您想为 Google 日程找一款免费的桌面日历，**建议先试试 Thunderbird**。如果您对 Agent-Native Calendar 的模组感兴趣，而且有一个没有重要内容的 Google 账号，可以试试它。如果客户会预约您、您会收取预约费用，或者您习惯用手机安排日程，建议继续使用 Google Calendar。"
+    },
+    "cmp:google-calendar:method": {
+      "h": "c42bc652954a",
+      "t": "关于 Google Calendar 的信息来自 Google 帮助页面。本文介绍的是较新的 Agent-Native Calendar 网页应用。Focus Blocks 模组的信息来自我们发布的图片。我们无法确认的内容会标为未知；未知内容太多，因此无法为它的功能评分。我们用四个包含重复事件的日历文件测试时，Agent-Native Calendar 无法导入，并提示我们改用 Google Calendar 导入。我们尝试的两个不含重复事件的文件则成功导入。Agent-Native Calendar 由我们开发。关于 Thunderbird 的信息依据其开发者提供的代码，评估的是当前稳定版中的免费桌面日历。Appointment 仅作为开发者提供的独立预约登录服务提及。为制作图片，我们在 Linux 上打开了 Thunderbird 153.9（长期支持版），使用虚构的邮件和日程。我们没有连接账号，也没有测试其功能。\n\n本页的用户评价由 Gemini 模型协助整理。它的开发者 Google 也开发了 Google Calendar。\n\nGoogle Calendar 是 Google LLC 的商标。本指南与 Google 没有任何关联，也未获其认可。"
+    },
+    "cmp:google-calendar:row:views.note": {
+      "h": "8f4b346f3235",
+      "t": "Google Calendar 提供这三种视图。Agent-Native Calendar 提供日、周和月视图。Thunderbird 提供日、周、多周和月视图。"
+    },
+    "cmp:google-calendar:row:create-events.note": {
+      "h": "9a3113f17f3e",
+      "t": "在 Google Calendar 中，您可以通过电子邮件地址添加任何人为访客，访客应该会收到新的邀请邮件。Agent-Native Calendar 也支持通过电子邮件地址邀请访客。Thunderbird 可以将访客添加到日程中，并提供邮件邀请选项。"
+    },
+    "cmp:google-calendar:row:other-calendars.note": {
+      "h": "154c6194f084",
+      "t": "Google Calendar 手机应用可以显示这些日历，并向其中添加日程。在电脑上，您只能通过链接添加日历，而且日历必须是公开的。Agent-Native Calendar 可以通过可共享链接添加其他日历，包括 iCloud 和 Outlook 链接。Thunderbird 可以添加使用 CalDAV（常见日历标准）的日历，也可以添加通过链接共享的日历。"
+    },
+    "cmp:google-calendar:row:google-events.note": {
+      "h": "8ead3f91a5c6",
+      "t": "我们的应用介绍称，Agent-Native Calendar 可以与 Google Calendar 同步更改。Thunderbird 无需附加组件即可显示和更改您的 Google 日程。这些日程仍保存在 Google Calendar 中。"
+    },
+    "cmp:google-calendar:row:find-time.note": {
+      "h": "b436b3594674",
+      "t": "Google Calendar 可以比较访客与您共享的日程。Agent-Native Calendar 会在您连接的日历中查找合适的时间。Thunderbird 邀请多人时，会在一个网格中显示他们的忙闲时间（前提是对方的日历提供此信息），方便您找到大家都合适的时间。"
+    },
+    "cmp:google-calendar:row:search-events.note": {
+      "h": "0a221692f129",
+      "t": "Google Calendar 搜索可以根据搜索词查找过去和未来的日程。Agent-Native Calendar 可以通过命令栏搜索您的日程。Thunderbird 的“查找日程”面板可以搜索您的日历。"
+    },
+    "cmp:google-calendar:row:time-zones.note": {
+      "h": "98473c534b13",
+      "t": "Google Calendar 会按您所在的本地时区显示日程。Agent-Native Calendar 允许您设置日历时区，也可以清除设置，恢复自动模式。Thunderbird 会按各自的时区保存日程；日历时区可以自动设置，也可以手动设置。"
+    },
+    "cmp:google-calendar:row:tasks.note": {
+      "h": "19c7dbf2d43c",
+      "t": "Google Calendar 可以让您将任务与日程放在一起管理。Thunderbird 在日历旁边提供任务列表。任务可以保存在支持任务的日历中。我们没有在 Agent-Native Calendar 中找到任务列表。"
+    },
+    "cmp:google-calendar:row:booking.note": {
+      "h": "645507984144",
+      "t": "免费的个人 Google 账号可使用一个预约页面，但 Workspace Frontline 和 Essentials 均不包含预约页面。我们的应用介绍称，访客可以在 Agent-Native Calendar 中从您开放预约的时段里选择时间。Thunderbird 桌面日历没有预约页面。其开发者提供的独立 Appointment 服务可以创建预约页面，并要求您使用 Thunderbird 账号登录。"
+    },
+    "cmp:google-calendar:row:conflicts.note": {
+      "h": "2c3dcc5a04a4",
+      "t": "Google Calendar 在部分套餐中提供此功能，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 查找预约时间时会检查您连接的日历。Thunderbird 桌面日历没有可用于检查日历的预约页面。其开发者提供的独立 Appointment 服务只会检查预约页面对应的那一个日历。"
+    },
+    "cmp:google-calendar:row:location.note": {
+      "h": "8cf8de4d5176",
+      "t": "Google 在部分 Workspace 套餐中提供工作地点功能，例如 Business Standard 和 Education。免费的个人账号没有此功能。Agent-Native Calendar 也支持设置工作地点。我们没有在 Thunderbird 中找到工作地点设置。"
+    },
+    "cmp:google-calendar:row:focus.note": {
+      "h": "9256b6092777",
+      "t": "Google 在部分工作和学校套餐中提供专注时间功能，例如 Workspace Business Standard；启用后，它可以帮您减少会议。我们发布的图片显示，Focus Blocks 模组会在 Agent-Native Calendar 中推荐空闲时段。我们尚未试用该模组。我们没有在 Thunderbird 中找到可帮您减少会议的专注时间功能。"
+    },
+    "cmp:google-calendar:row:guest-reminders.note": {
+      "h": "a4d57bc35217",
+      "t": "Google Calendar 在部分套餐中提供这些邮件，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 会向预约者发送提醒邮件。Thunderbird 桌面日历没有预约页面。预约者在预约或预约发生更改时，会收到 Appointment 的邮件。我们没有在 Appointment 中找到会议开始前发送提醒邮件的功能。"
+    },
+    "cmp:google-calendar:row:questions.note": {
+      "h": "f90eba39ed98",
+      "t": "Agent-Native Calendar 的预约页面也可以设置自定义问题。在 Google Calendar 中，您可以向预约页面添加问题。Workspace Frontline 和 Essentials 不包含预约页面。Thunderbird 桌面日历没有预约页面。Appointment 只会向预约者询问姓名、电子邮件地址、时区和语言，且没有自定义问题的设置。"
+    },
+    "cmp:google-calendar:row:payments.note": {
+      "h": "cbec70e4f702",
+      "t": "Google Calendar 在部分 Workspace 套餐中支持收款，例如 Business Standard，但 Google One 不支持。我们没有在 Agent-Native Calendar、Thunderbird 桌面日历或其独立 Appointment 服务中找到收款选项。"
+    },
+    "cmp:google-calendar:row:phone.note": {
+      "h": "39dd927cf7ca",
+      "t": "Google Calendar 提供 iPhone 和 Android 应用。Agent-Native Calendar 没有自己的手机应用。Thunderbird 有 Android 应用，iPhone 应用仍在开发中。建议在手机上继续使用 Google Calendar 接收提醒。"
+    },
+    "cmp:google-calendar:fb[0].love": {
+      "h": "e9b8a2bab1de",
+      "t": "**共享日历。** 一位用户表示，共享的 Google Calendar “比以前用的好得多”。"
+    },
+    "cmp:google-calendar:fb[0].miss": {
+      "h": "8be37ca07b0a",
+      "t": "**与 Outlook 同步。** 一位在工作中使用 Outlook、在家使用 Google Calendar 的用户表示，通过 HTTP 同步两者“完全不可靠”。"
+    },
+    "cmp:google-calendar:fb[0].q[0].text": {
+      "h": "70a5693832da",
+      "t": "我们现在使用共享的 Google 日历，比以前的方案好得多。"
+    },
+    "cmp:google-calendar:fb[0].q[0].source": {
+      "h": "aa5374dcd3d6",
+      "t": "Hacker News，2025年4月"
+    },
+    "cmp:google-calendar:fb[0].q[1].text": {
+      "h": "99c49f67f166",
+      "t": "我工作时用 Outlook，在家用 Google Calendar，通过 HTTP 同步两者完全不可靠。"
+    },
+    "cmp:google-calendar:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025年"
+    },
+    "cmp:google-calendar:qa[0][0]": {
+      "h": "3c5444d9e77a",
+      "t": "我可以在电脑上用 Thunderbird 代替 Google Calendar 吗？"
+    },
+    "cmp:google-calendar:qa[0][1]": {
+      "h": "ade6e6e3fd46",
+      "t": "**可以，用来管理您自己的日历。** Thunderbird 无需附加组件即可显示和更改您的 Google 日程。要使用预约页面，需要其开发者提供的独立 Appointment 服务，并使用 Thunderbird 账号登录。我们没有在该服务中找到收款选项，也没有找到自定义问题的功能。"
+    },
+    "cmp:google-calendar:qa[0][2]": {
+      "h": "8895db7ff26f",
+      "t": "Thunderbird 对 Google 日历的支持代码"
+    },
+    "cmp:google-calendar:qa[1][0]": {
+      "h": "8ed13384f956",
+      "t": "我的 Google Calendar 日程会迁移过去吗？"
+    },
+    "cmp:google-calendar:qa[1][1]": {
+      "h": "347f806312ba",
+      "t": "您可以继续使用 Google Calendar。我们的应用介绍称，Agent-Native Calendar 会与其同步更改。"
+    },
+    "cmp:google-calendar:qa[1][2]": {
+      "h": "97649dff5065",
+      "t": "Apps & Mods 中的 Agent-Native Calendar"
+    },
+    "cmp:google-calendar:qa[2][0]": {
+      "h": "c26f3aa56cb4",
+      "t": "Agent-Native Calendar 是免费的 Calendly 替代品吗？"
+    },
+    "cmp:google-calendar:qa[2][1]": {
+      "h": "774483c9317b",
+      "t": "我们的应用介绍称，访客可以从您开放预约的时段里选择时间。免费的个人 Google 账号已经包含一个预约页面，建议您先从这里开始。"
+    },
+    "cmp:google-calendar:qa[2][2]": {
+      "h": "903a4e0d600e",
+      "t": "Google 免费和付费预约页面包含的功能"
+    },
+    "cmp:google-calendar:qa[3][0]": {
+      "h": "a7d602cc58ab",
+      "t": "我可以添加 Outlook 或 iCloud 日历吗？"
+    },
+    "cmp:google-calendar:qa[3][1]": {
+      "h": "cac38aae6f95",
+      "t": "**可以，在 Google Calendar 手机应用中可以。** 在应用中添加您的 Outlook 或 Apple 账号，即可查看其中的日程并创建新日程。在电脑上，您只能通过日历链接添加，而且日历必须是公开的。请不要为了这个用途而公开私人日历。我们尚未确认 Agent-Native Calendar 的具体表现。"
+    },
+    "cmp:google-calendar:qa[3][2]": {
+      "h": "996fc70b3ada",
+      "t": "在 Google Calendar 应用中使用 Outlook 和 Apple 账号"
+    },
+    "cmp:google-calendar:qa[4][0]": {
+      "h": "46750ee72253",
+      "t": "Agent-Native Calendar 能看到哪些信息？"
+    },
+    "cmp:google-calendar:qa[4][1]": {
+      "h": "ffa70babd091",
+      "t": "**您的日历列表、日程详情，以及您的空闲时间。** 我们的隐私政策称，这些信息不会出售、用于广告，也不会用于训练通用 AI 模型。您可以在 Google 账号中撤销访问权限。"
+    },
+    "cmp:google-calendar:qa[4][2]": {
+      "h": "3b497187f026",
+      "t": "Agent-Native 如何处理 Google 数据"
+    },
+    "cmp:google-calendar:qa[5][0]": {
+      "h": "e3b08a993a85",
+      "t": "如何阻止 Google Calendar 中的垃圾邀请？"
+    },
+    "cmp:google-calendar:qa[5][1]": {
+      "h": "1927f68c1c12",
+      "t": "**在 Google Calendar 设置中，选择仅在“发件人已知”时添加邀请。** 这样，Google 不认为是已知联系人的人发来的邀请会留在您的电子邮件中，不会出现在日历里。这项设置属于您的 Google 账号，因此即使您使用其他日历应用，也要在 Google 账号中更改。"
+    },
+    "cmp:google-calendar:qa[5][2]": {
+      "h": "dcd03b86bc7f",
+      "t": "Google Calendar 的邀请设置"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Compatibility.s": {
+      "h": "09e98df6c482",
+      "t": "我们制作的四个含重复事件的日历文件，Agent-Native Calendar 都无法导入。我们只对其他人公开发布过的文件进行评级。"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未评级"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Development.s": {
+      "h": "df30ffb7aaad",
+      "t": "我们无法核实 Agent-Native Desktop 中 Calendar 应用的完整发布历史。"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Features.s": {
+      "h": "13e68b0c5cbd",
+      "t": "我们无法核实足够多的功能，无法为 Agent-Native Calendar 评分，其中包括预约提醒和跨日历冲突检查。"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Features.st": {
+      "h": "f83d298e6751",
+      "t": "未评级"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Overall.s": {
+      "h": "878efe458512",
+      "t": "我们无法为 Agent-Native Calendar 的功能、文件兼容性或开发情况评分，因此没有总体评分。"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Overall.st": {
+      "h": "f83d298e6751",
+      "t": "未评级"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
+      "h": "46c7ff17af4a",
+      "t": "我们还没有计时测试这些应用。Google Calendar 依赖 Google 的服务器，因此公平的测试必须避免让网络连接影响结果。"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
+      "h": "7d54035ebbb5",
+      "t": "我们尚未核实足够的第一手评价，无法为 Agent-Native Calendar 的用户反馈评分；评分至少需要 10 条。"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "评价太少"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Compatibility.s": {
+      "h": "eec26c33b272",
+      "t": "我们检查的日历文件还不够多，无法判断重复事件和时区信息能否在重新导入 Google Calendar 后保留。"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未评级"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
+      "h": "61e760518cfc",
+      "t": "Google 发布的公告无法告诉我们，在检查的每个月里，哪些更新已应用到网页版 Calendar。"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
+      "h": "46c7ff17af4a",
+      "t": "我们还没有计时测试这些应用。Google Calendar 依赖 Google 的服务器，因此公平的测试必须避免让网络连接影响结果。"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:Performance.s": {
+      "h": "61eeb63d42b2",
+      "t": "我们只在 Linux 上试用了 Thunderbird，因此无法公平地将它与 Mac 上的 Google Calendar 进行比较。"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:User feedback.s": {
+      "h": "91f8ff25b070",
+      "t": "我们尚未核实为 Thunderbird 的用户反馈评分所需的 10 条一手意见。"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    }
+  }
+}

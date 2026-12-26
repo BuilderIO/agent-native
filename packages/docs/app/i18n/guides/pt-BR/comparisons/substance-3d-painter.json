@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "61450dc4a2bf",
-      "t": "Pintar ferrugem, arranhões e couro gasto direto em um modelo 3D é uma alegria, e o Substance 3D Painter tornou isso normal. O preço é o que faz as pessoas procurarem outras opções."
+      "h": "d558cd823de8",
+      "t": "**Experimente o TextureCraft para pintar um modelo novo usando camadas e máscaras familiares.** Continue com o Painter para revisar trabalhos existentes, já que nenhuma dessas alternativas abriu nossos projetos SPP."
     },
     "alt:substance-3d-painter:overview": {
-      "h": "ce2645d285bc",
-      "t": "O TextureCraft coloca materiais, modelo e camadas onde os usuários do Painter esperam, mas ainda está no início e seu formato de arquivo pode mudar. O ArmorPaint custa $19 uma vez e já passou da 1.0. O Material Maker constrói o material primeiro e pinta depois. Projetos existentes do Painter continuam editáveis só no Painter, porque nenhuma das três alternativas lista seus arquivos SPP."
+      "h": "c40d2ce5a2cf",
+      "t": "O formato de projeto do TextureCraft pode mudar, então exporte também as imagens finalizadas. O ArmorPaint custa $19 no aplicativo pronto para usar, enquanto o Material Maker é uma boa opção para artistas que querem criar seus próprios materiais."
     },
     "alt:substance-3d-painter:orig.intro": {
       "h": "e7fbac1fa690",
@@ -113,8 +113,8 @@
       "t": "**Um agente de IA também pode ajudar.** O guia do TextureCraft diz que um agente pode gerar mapas, adicionar camadas, pintar e exportar, o que ajuda se você tem trinta caixas para terminar do mesmo jeito."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
-      "h": "378b4b69a1b8",
-      "t": "**Experimente Arquivo > Novo projeto se seu modelo não abrir.** Isso funcionou para um arquivo OBJ que falhou ao abrir direto no TextureCraft 0.7.3 em um Mac."
+      "h": "c49b1e427a11",
+      "t": "**Experimente File > New Project se o modelo não abrir.** Isso funcionou com um arquivo OBJ que não abriu diretamente no TextureCraft em um Mac."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
       "h": "fc37fe987b90",
@@ -153,8 +153,8 @@
       "t": "Documentação do TextureCraft"
     },
     "alt:substance-3d-painter:app:armorpaint.intro": {
-      "h": "7947ce629bf2",
-      "t": "Um app de pintura de código aberto que chegou à versão 1.0 em 2026: gratuito se você o compila do código-fonte, $19 pelo app pronto."
+      "h": "bd7802a88770",
+      "t": "O ArmorPaint permite pintar diretamente em um modelo por uma compra única de $19, ou de graça se você mesmo compilar o aplicativo."
     },
     "alt:substance-3d-painter:app:armorpaint.good": {
       "h": "ddab9fff66f6",
@@ -193,8 +193,8 @@
       "t": "**Os blocos de textura compartilham uma resolução.** Você não pode dar a um rosto mais detalhe que ao resto de um personagem elevando a resolução só daquele bloco."
     },
     "alt:substance-3d-painter:app:armorpaint.rev.bad[1]": {
-      "h": "a96c2decb3bc",
-      "t": "**O desgaste de bordas toma uma etapa extra.** Para clarear as bordas de um sapato no ArmorPaint no Linux, geramos um mapa de superfície e o usamos como máscara."
+      "h": "ba35f7d1d3d4",
+      "t": "**O desgaste nas bordas exige uma etapa extra.** Para clarear as bordas de um sapato no ArmorPaint, geramos um mapa de superfície e o usamos como máscara."
     },
     "alt:substance-3d-painter:app:armorpaint.rev.q[0].text": {
       "h": "a52b9e6f4275",
@@ -353,8 +353,8 @@
       "t": "Materiais do Designer mantêm seus controles aqui. A Adobe vende a Substance 3D Collection; o Steam lista uma compra única de 2026 com atualizações até março de 2027."
     },
     "alt:substance-3d-painter:compat.table.row[1].c[0]": {
-      "h": "f626e882057e",
-      "t": "Não lê .spp"
+      "h": "4562eafefbaf",
+      "t": "0 de 12 abertos"
     },
     "alt:substance-3d-painter:compat.table.row[1].c[1]": {
       "h": "c2c3760af8ce",
@@ -365,8 +365,8 @@
       "t": "Seus fabricantes dizem que uma pasta de mapas de textura importa como uma camada de preenchimento, deixando as camadas e máscaras originais para trás. Não experimentamos isso com uma exportação do Painter."
     },
     "alt:substance-3d-painter:compat.table.row[2].c[0]": {
-      "h": "220b2767123d",
-      "t": ".spp não listado"
+      "h": "4562eafefbaf",
+      "t": "0 de 12 abertos"
     },
     "alt:substance-3d-painter:compat.table.row[2].c[1]": {
       "h": "469f1701eb82",
@@ -377,8 +377,8 @@
       "t": "Abre o modelo a partir de arquivos OBJ, FBX, Blender ou glTF em vez do projeto do Painter. O app pronto custa $19 uma vez."
     },
     "alt:substance-3d-painter:compat.table.row[3].c[0]": {
-      "h": "16a32def0e90",
-      "t": "Só formatos próprios"
+      "h": "4562eafefbaf",
+      "t": "0 de 12 abertos"
     },
     "alt:substance-3d-painter:compat.table.row[3].c[1]": {
       "h": "962e64b76196",
@@ -388,45 +388,17 @@
       "h": "886f57b700e0",
       "t": "Seu código carrega só seus dois tipos de projeto, então um projeto do Painter recomeça a partir do modelo em seu próprio formato."
     },
-    "orig:substance-3d-painter:plans": {
-      "h": "54b62df936bd",
-      "t": "A Adobe vende o Painter na Substance 3D Collection por $59.99 por mês. No Steam, o plano Indie com Designer e Painter custa $24.99 por mês, ou você pode comprar a versão 2026 uma vez por $199.99, com atualizações até março de 2027. Verificado em dezembro de 2026."
-    },
-    "orig:substance-3d-painter:guideLink": {
-      "h": "947f38614ceb",
-      "t": "Ver todas as alternativas ao Substance 3D Painter"
-    },
-    "orig:substance-3d-painter:slides[0].alt": {
-      "h": "8bfe4d6e26df",
-      "t": "Uma máquina de pintura verde com potes de tinta no Substance 3D Painter, com materiais à esquerda e camadas à direita"
-    },
-    "orig:substance-3d-painter:st:texturecraft-game-textures.heading": {
-      "h": "6e599e62a901",
-      "t": "Quanta memória uma textura menor poderia economizar?"
-    },
-    "orig:substance-3d-painter:st:texturecraft-game-textures.body": {
-      "h": "e510d976fc7b",
-      "t": "**Reduzir as duas dimensões pela metade corta a estimativa em três quartos** neste exemplo do TextureCraft. O mod Budget maps estima a memória das texturas, não da cena inteira. Não conferimos uma exportação em uma engine de jogos."
-    },
-    "orig:substance-3d-painter:st:texturecraft-game-textures.img[0].alt": {
-      "h": "10cdc99166a1",
-      "t": "A janela Budget maps no TextureCraft, mostrando 9.33 MB em resolução total e 2.33 MB na metade"
-    },
-    "orig:substance-3d-painter:st:texturecraft-game-textures.credit[0]": {
-      "h": "82c8403c4507",
-      "t": "O mod Budget maps"
-    },
     "cmp:substance-3d-painter:gridIntro": {
       "h": "844dbea665ec",
       "t": "**O TextureCraft lista a maioria das ferramentas diárias de um pintor.** O ArmorPaint tem o básico, de máscaras a baking e exportações para jogos. O Material Maker permite construir um padrão repetido e pintar com ele no mesmo app."
     },
     "cmp:substance-3d-painter:takeaway": {
-      "h": "96bac140b39e",
-      "t": "**Fique com o Substance 3D Painter** se você compartilha projetos com uma equipe ou tem projetos antigos para terminar.  **Experimente o TextureCraft** para novos objetos seus, se você consegue viver com uma versão inicial. Guarde cópias do seu trabalho, porque seu formato de arquivo ainda pode mudar.  **Olhe o ArmorPaint** se você prefere pagar um pouco uma vez por um app que já passou da 1.0. Para desgaste de bordas no Linux, usamos um mapa gerado como máscara.  **Olhe o Material Maker** se você gosta de construir materiais e só às vezes pinta."
+      "h": "189fe6823565",
+      "t": "**Continue com o Substance 3D Painter se você compartilha projetos com uma equipe** ou tem projetos antigos para terminar.\n\nExperimente o TextureCraft em novos objetos seus, se você aceitar usar uma versão inicial. Guarde cópias do seu trabalho, porque o formato dos arquivos ainda pode mudar.\n\nConsidere o ArmorPaint se preferir pagar um valor pequeno uma única vez por um aplicativo que já passou da versão 1.0. Para criar desgaste nas bordas no Linux, usamos um mapa gerado como máscara.\n\nConsidere o Material Maker se você gosta de criar materiais e só pinta de vez em quando."
     },
     "cmp:substance-3d-painter:method": {
-      "h": "7e237cfc3c54",
-      "t": "Demos um D em Recursos ao Material Maker depois de conferir quatro ferramentas a mais em um Mac, incluindo geração de mapas e desgaste de bordas.  Pegamos os recursos do Substance 3D Painter da documentação da Adobe. SPP é o formato próprio do Painter, então contamos sua Compatibilidade como 100. Não testamos a compatibilidade separadamente. Não experimentamos abrir um projeto do Painter no TextureCraft web 0.7.3. O Get instala a edição web do TextureCraft (0.7.3). Usamos o TextureCraft 0.7.4 para trazer um modelo de câmera, gerá-lo, adicionar couro, metal e vidro com máscaras e desgaste de bordas e renderizá-lo, tudo com sua ferramenta de linha de comando. Isso cobre quatro das 16 linhas: camadas e máscaras, materiais que desgastam nas bordas, gerar mapas a partir do modelo e a prévia realista. As outras 12 vêm da documentação e do código-fonte de seus fabricantes. Também abrimos a câmera pronta no app para Mac. Compilamos o ArmorPaint 1.1 de seu código-fonte no Linux e experimentamos suas camadas, máscaras, baking, exportações e blocos de textura. Não compramos o app de $19. Conferimos o Material Maker 1.8 no Linux e em um Mac. No Linux experimentamos máscaras, preencher uma peça do layout plano e dobrar uma imagem para caber em uma superfície. No Mac conferimos baking, desgaste de bordas, configurações de cor de estúdio e a prévia realista. Também olhamos sua janela Carregar, que não lista projetos do Painter, mas ainda não experimentamos abrir um. Seu código só carrega seus dois tipos de arquivo de projeto, então sua pontuação de Compatibilidade é 0. Cada linha diz o que experimentamos, e o resto vem do manual e do código-fonte de cada app. Calculamos a pontuação de Recursos duas vezes, primeiro pulando os desconhecidos e depois contando-os como ausentes. Se as notas coincidem, usamos a pontuação menor. Não damos nota se as letras diferirem ou mais de um em cada cinco recursos for desconhecido. A nota de Recursos cobre 16 ferramentas: suporte total conta como um ponto, suporte parcial como metade, e cada ferramenta conta igual. Deixamos pintar direto no modelo fora da tabela de recursos, porque não pudemos experimentar isso no Substance 3D Painter. O Desempenho não é avaliado porque não cronometramos nenhum desses apps. A câmera é Camera 01 de Rajil Jose Macatangay, do Poly Haven. Atualizado pela última vez em dezembro de 2026."
+      "h": "e0688afad137",
+      "t": "Demos nota D ao Material Maker em Recursos depois de testar mais quatro ferramentas em um Mac, incluindo geração de mapas e desgaste nas bordas.\n\nConsultamos a documentação da Adobe para avaliar os recursos do Substance 3D Painter. O Painter é a referência para arquivos SPP.\n\nTestamos os mesmos 12 projetos publicados no Linux com a ferramenta de linha de comando do TextureCraft 0.7.3, o ArmorPaint compilado a partir do código-fonte na tag 26.11 e o Material Maker 1.8. Nenhum deles abriu os projetos.\n\nNão testamos arquivos SPP na edição web do TextureCraft. Get instala a edição web do TextureCraft (0.7.3).\n\nUsamos o TextureCraft 0.7.4 para importar um modelo de câmera, gerar um mapa, adicionar couro, metal e vidro com máscaras e desgaste nas bordas, e renderizar tudo pela ferramenta de linha de comando. Isso cobre quatro das 16 categorias: camadas e máscaras, materiais com desgaste nas bordas, geração de mapas a partir do modelo e visualização realista. As outras 12 vêm da documentação e do código-fonte dos desenvolvedores. Também abrimos a câmera finalizada no aplicativo para Mac. Usamos o TextureCraft 0.7.3 no Mac para contornar o problema com o OBJ.\n\nO ArmorPaint chegou à versão 1.0 em 2026. Compilamos o ArmorPaint 1.1 a partir do código-fonte no Linux e testamos suas camadas, máscaras, geração de mapas, exportações e blocos de textura. Não compramos o aplicativo de $19.\n\nTestamos o Material Maker 1.8 no Linux e em um Mac. No Linux, experimentamos máscaras, preenchimento de uma parte do layout plano e ajuste de uma imagem a uma superfície. No Mac, verificamos a geração de mapas, o desgaste nas bordas, as configurações de cor do estúdio e a visualização realista. A janela Load e o leitor de projetos aceitam apenas arquivos .ptex e .mmpp. Cada categoria informa o que testamos; o restante vem do manual e do código-fonte de cada aplicativo.\n\nCalculamos a nota de Recursos duas vezes: primeiro ignorando os itens desconhecidos e depois contando-os como ausentes. Se as letras forem iguais, usamos a nota mais baixa. Não damos nota se as letras forem diferentes ou se mais de um em cada cinco recursos for desconhecido. A nota de Recursos cobre 16 ferramentas: suporte completo vale um ponto, suporte parcial vale meio ponto e todas as ferramentas têm o mesmo peso. Não incluímos a pintura diretamente no modelo na tabela de recursos, porque não pudemos testá-la no Substance 3D Painter. Medimos o TextureCraft 0.7.4 e o Material Maker 1.8 na mesma malha de 65,536 triângulos e nos mesmos trabalhos em 4K no Linux com uma GPU NVIDIA L4. O Substance 3D Painter exige uma conta Adobe, então não entrou nesse teste de Linux, e ainda estamos medindo nossa própria compilação do ArmorPaint 1.1 para Linux (tag 26.11). A câmera é Camera 01, de Rajil Jose Macatangay, da Poly Haven. Última atualização: dezembro de 2026."
     },
     "cmp:substance-3d-painter:row:painter-projects.note": {
       "h": "c961f374982e",
@@ -489,12 +461,36 @@
       "t": "A Adobe documenta a importação de malhas Alembic. O Painter e o TextureCraft trazem um único quadro. O TextureCraft descarta arquivos HDF5 mais antigos. Se o Painter abre esse formato mais antigo é desconhecido. O ArmorPaint rejeitou um cubo Alembic no Linux, e o manual do Material Maker não lista o formato."
     },
     "cmp:substance-3d-painter:row:studio-color.note": {
-      "h": "8b044bb865d0",
-      "t": "O TextureCraft mostra a configuração OpenColorIO, mas não deixa você usá-la. No Linux, nenhuma configuração OpenColorIO foi encontrada no ArmorPaint, mas uma não pôde ser descartada. Nenhuma configuração OpenColorIO foi encontrada no Material Maker no Mac."
+      "h": "4b57bcada033",
+      "t": "O TextureCraft mostra a configuração OpenColorIO, mas não permite usá-la. O ArmorPaint pode carregar uma tabela de consulta de cores, mas não conseguimos confirmar o suporte às configurações do OpenColorIO. Não encontramos configurações do OpenColorIO no Material Maker para Mac."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
       "h": "af2140b8bcc8",
       "t": "Uma pessoa disse que as versões 0.7.0 a 0.7.2 fechavam na inicialização em seu PC. A versão 0.7.3 desativou uma verificação de memória suspeita nesses travamentos."
+    },
+    "cmp:substance-3d-painter:trial.summary": {
+      "h": "1ec690ec0c94",
+      "t": "O aplicativo para desktop do TextureCraft **foi o que mais economizou tempo ao gerar sombras em uma textura**. Isso levou cerca de seis segundos, contra 25 no Material Maker, uma diferença que você vai perceber se continuar revisando um modelo.\n\nO TextureCraft também abriu o modelo e exportou as texturas para jogos mais rápido. Ainda estamos medindo o ArmorPaint. Não medimos o Painter porque ele exige uma conta Adobe."
+    },
+    "cmp:substance-3d-painter:trial.method": {
+      "h": "d6c7e0611d3a",
+      "t": "Medimos o TextureCraft 0.7.4 e o Material Maker 1.8, ambos compilados nativamente para Linux com Vulkan na NVIDIA L4, sem usar navegador, em 26 de dezembro de 2026. Fizemos os testes na mesma máquina Linux Ubuntu 24.04 (16 CPUs virtuais, 62 GB de memória, GPU NVIDIA L4 com 23 GB de VRAM e tela Xorg de 1920x1080). Os dois aplicativos usaram a mesma esfera esculpida, criada por nós, com 65,536 triângulos, sulcos e cavidades profundos e UVs completos em um único bloco. Cada aplicativo executou os três trabalhos cinco vezes, em ordem alternada, com apenas um aplicativo aberto por vez em um processo novo e caches de shaders Vulkan aquecidos. Consideramos o tempo intermediário. Cada aplicativo recebe um décimo de segundo por trabalho sem desconto, e um trabalho só conta se pelo menos um aplicativo levar um segundo ou mais. A abertura da malha foi medida até a janela de pintura de 2048 pixels desenhar o modelo esculpido e estabilizar: o TextureCraft abre o OBJ diretamente ao iniciar, incluindo o tempo de inicialização, enquanto no Material Maker contamos as duas esperas da janela New paint project em 2048x2048. A geração do mapa usa 64 raios de GPU Vulkan por texel em 4096x4096, com distância de raio de 3.555 unidades do mundo, a diagonal total da caixa delimitadora da malha, sem redução de ruído nem antisserrilhamento. A medição termina quando um PNG de 8 bits em 4096x4096 é confirmado no disco. No TextureCraft, o tempo inclui gerar o mapa na visualização 3D sombreada e exportar o PNG de 8 bits. A exportação grava três PNGs PBR de 8 bits em sRGB e 4096x4096 para Unreal Engine (Base Color ou Albedo, Normal e um mapa ORM com a oclusão de ambiente em 4K gerada no canal vermelho, rugosidade média no verde e Metallic zero no azul), até os arquivos pararem de mudar no disco. Testamos no Linux com uma placa gráfica NVIDIA L4, não no macOS nem no Windows. O Substance 3D Painter exige uma conta Adobe, então não entrou nesse teste de Linux. Compilamos o ArmorPaint 1.1 por conta própria a partir do código-fonte público na tag 26.11, com raytracing Vulkan ativado. Ele salvou um mapa de sombreamento 4K correto quando escolhemos a pasta de saída antes de pressionar Bake, e um arquivo preto quando escolhemos a pasta depois. O teste de velocidade ainda está em andamento. A janela de pintura do Material Maker 1.8 tem um limite padrão de 2048 pixels. Um projeto de pintura de 4096 pixels mostrou uma silhueta preta, então os dois aplicativos abriram a malha para pintura em 2048 pixels. A exportação do projeto de pintura do Material Maker 1.8 sempre grava PNGs de 128x128, independentemente da resolução do projeto, por causa de um bug no script de exportação de pintura. Por isso, o Material Maker exportou os mesmos três mapas PBR de 8 bits para Unreal Engine 5, em 4096x4096, pelo editor de materiais conectado ao PNG de oclusão de ambiente gerado em 4K. Nas cinco rodadas, nosso teste iniciou uma segunda exportação no Material Maker logo depois da que medimos. Contamos apenas a primeira, e o Material Maker continua com nota D mesmo se a segunda exportação tiver levado o dobro do tempo. Os dois mapas de oclusão de ambiente têm brilhos diferentes porque os aplicativos os calculam e salvam de maneiras diferentes: o TextureCraft conta os raios que atingem a superfície e salva um PNG em escala de cinza linear de 8 bits, enquanto o Material Maker pondera os acertos pelo ângulo da superfície e salva um PNG sRGB de 8 bits mais claro. Os aplicativos também preenchem as bordas dos mapas de maneiras diferentes: 32 pixels no TextureCraft e 1,024 no Material Maker, embora a malha cubra todo o espaço UV. Eles também deslocam os raios para fora da superfície de maneiras diferentes: o TextureCraft usa seu próprio deslocamento, contra 0.005 no Material Maker. Este teste cobre uma malha de 65,536 triângulos em um único bloco UV e uma geração de mapa de oclusão de ambiente; objetos com vários UDIMs, mapas de curvatura ou espessura e pilhas pesadas de camadas podem ter resultados diferentes."
+    },
+    "cmp:substance-3d-painter:trial.gn[Substance 3D Painter]": {
+      "h": "bcda0781e9ec",
+      "t": "Ainda não medimos o Substance 3D Painter. Ele exige uma conta Adobe, então não entrou no nosso teste de Linux."
+    },
+    "cmp:substance-3d-painter:trial.gn[ArmorPaint]": {
+      "h": "cdbfe651af52",
+      "t": "Ainda estamos medindo o ArmorPaint 1.1, que compilamos a partir do código-fonte público na tag 26.11. Ele salvou um mapa de sombreamento 4K correto quando escolhemos a pasta de saída antes de pressionar Bake, e um arquivo preto quando escolhemos a pasta depois."
+    },
+    "cmp:substance-3d-painter:trial.gn[TextureCraft]": {
+      "h": "010d05125311",
+      "t": "Medimos o TextureCraft 0.7.4 nativamente no Linux com Vulkan na NVIDIA L4. O tempo de abertura inclui iniciar o aplicativo; o tempo de geração inclui exportar o PNG de oclusão de ambiente de 8 bits em 4096 pixels."
+    },
+    "cmp:substance-3d-painter:trial.gn[Material Maker]": {
+      "h": "d70879ec5900",
+      "t": "Medimos o Material Maker 1.8 nativamente no Linux com Vulkan na NVIDIA L4. A exportação dos três mapas em 4K para Unreal foi feita pelo editor de materiais conectado ao mapa de oclusão de ambiente gerado em 4K, porque a exportação do projeto de pintura fica limitada a 128x128."
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
@@ -513,8 +509,8 @@
       "t": "Posso abrir um arquivo SPP sem o Painter?"
     },
     "cmp:substance-3d-painter:qa[1][1]": {
-      "h": "54e671aa3aba",
-      "t": "Nenhum desses três apps diz que pode. Exporte suas texturas do Painter enquanto ainda o tem, e guarde o modelo também."
+      "h": "f9c6337bd0e0",
+      "t": "Nenhuma das alternativas abriu nossos arquivos SPP. Exporte os mapas de textura enquanto ainda tiver o Painter e mantenha o modelo com seu layout UV original."
     },
     "cmp:substance-3d-painter:qa[1][2]": {
       "h": "0701ea698cdf",
@@ -580,57 +576,25 @@
       "h": "06b335fd52c4",
       "t": "Navegue pelos mods"
     },
-    "gr:alternatives/substance-3d-painter:ArmorPaint:Compatibility.s": {
-      "h": "a7408c4ba671",
-      "t": "Não experimentamos abrir projetos do Substance 3D Painter no ArmorPaint."
-    },
-    "gr:alternatives/substance-3d-painter:ArmorPaint:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.s": {
-      "h": "769964d2a1d2",
-      "t": "Experimentamos nossa própria compilação do ArmorPaint no Linux. Não compramos o app para Mac nem o cronometramos contra o Painter."
+      "h": "d8225ba3388c",
+      "t": "Ainda estamos medindo o ArmorPaint. Na nossa compilação para Linux, ele salvou um mapa de sombreamento 4K correto quando escolhemos a pasta de saída antes de pressionar Bake, e um arquivo preto quando escolhemos a pasta depois."
     },
     "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:alternatives/substance-3d-painter:Material Maker:Performance.s": {
-      "h": "cbd8cb810bfc",
-      "t": "Não cronometramos esses apps no mesmo modelo."
-    },
-    "gr:alternatives/substance-3d-painter:Material Maker:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.s": {
-      "h": "9f74506b1408",
-      "t": "Não cronometramos esses apps, porque não temos uma segunda cópia conectada do Substance para um teste justo."
+      "h": "bcda0781e9ec",
+      "t": "Ainda não medimos o Substance 3D Painter. Ele exige uma conta Adobe, então não entrou no nosso teste de Linux."
     },
     "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:alternatives/substance-3d-painter:TextureCraft:Compatibility.s": {
-      "h": "9f4fb0b4921d",
-      "t": "A própria lista de arquivos de seus fabricantes deixa de fora projetos do Painter, e não testamos um no app."
-    },
-    "gr:alternatives/substance-3d-painter:TextureCraft:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
-    "gr:alternatives/substance-3d-painter:TextureCraft:Performance.s": {
-      "h": "9f74506b1408",
-      "t": "Não cronometramos esses apps, porque não temos uma segunda cópia conectada do Substance para um teste justo."
-    },
-    "gr:alternatives/substance-3d-painter:TextureCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.s": {
-      "h": "fb6d71e10d3b",
-      "t": "Não verificamos as 40 opiniões em primeira mão necessárias para avaliar o feedback dos usuários do TextureCraft."
+      "h": "efd76d68fb17",
+      "t": "Encontramos também dois relatos recentes em primeira mão, poucos demais para dar uma nota."
     },
     "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",

@@ -1,0 +1,592 @@
+{
+  "units": {
+    "alt:after-effects:lead": {
+      "h": "8b3084162872",
+      "t": "**如果客户会发给您项目文件，或者您的视觉效果依赖插件，After Effects 仍然值得保留。**如果只是为自己制作标题和图形，EffectCraft 免费提供熟悉的时间轴；HyperFrames 则能把 AI 智能体编写的网页制作成视频。"
+    },
+    "alt:after-effects:overview": {
+      "h": "780c082899bc",
+      "t": "EffectCraft 的工作方式和 After Effects 类似，使用时间轴、图层、关键帧和速度曲线。HyperFrames 可以把网页转换成视频，因此只需替换文字或数字，就能重新制作同一个模板。**这两款应用都无法运行 After Effects 插件，也不能可靠地将客户的 .aep 重新打开为图层。**"
+    },
+    "alt:after-effects:orig.intro": {
+      "h": "2b240f1e86d4",
+      "t": "After Effects 是 Adobe 为 Mac 和 Windows 推出的合成与动态图形应用。**它真正的优势在于其他人为它制作的一切**：插件、模板、教程，以及期待收到项目文件的客户。"
+    },
+    "alt:after-effects:orig.unique": {
+      "h": "44ff6881d53e",
+      "t": "这三款应用中，只有 After Effects 能在客户的 .aep 中**运行原版 After Effects 插件**。您需要安装这些插件，以及相关字体和素材。"
+    },
+    "alt:after-effects:orig.good": {
+      "h": "2da855879716",
+      "t": "After Effects 将跟踪、抠像、表达式和 3D 摄像机集于一处，**用户称赞它有丰富的插件可选，也有大量教程**。您可以在 Graph Editor 中调整移动速度。"
+    },
+    "alt:after-effects:orig.bad": {
+      "h": "c5c3c692700c",
+      "t": "**After Effects 只能按月或按年订阅，费用不会停止。**单独一个 .aep 文件也可能让您四处寻找对应的素材、字体和插件。"
+    },
+    "alt:after-effects:orig.slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "After Effects 中打开着一部关于挪威北极地区的影片，左侧是效果控件，标题叠在雪河上，图层排列在底部"
+    },
+    "alt:after-effects:orig.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:after-effects:orig.slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "After Effects 中显示日照时长的图表，下方打开着 Graph Editor"
+    },
+    "alt:after-effects:orig.rev.intro": {
+      "h": "d3bedb08cfb7",
+      "t": "After Effects 是客户和模板默认使用的行业标准，因此有人之后需要调整时间时，图层和关键帧可以随成片一起交接。"
+    },
+    "alt:after-effects:orig.rev.good[0]": {
+      "h": "970cfa7363fa",
+      "t": "**您需要的东西大概已经有人做出来了。**一位用户说，插件、教程和模板实在太有用，舍不得放弃；这里没有任何东西能比得上那个资源库。"
+    },
+    "alt:after-effects:orig.rev.good[1]": {
+      "h": "3ce7b51a897e",
+      "t": "**可以精确调整时间。**在 Graph Editor 中，您可以清楚看到图表柱形何时加速、何时减速。"
+    },
+    "alt:after-effects:orig.rev.bad[0]": {
+      "h": "0d2202687404",
+      "t": "**即使没有项目，订阅费也会一直扣**，如果只是偶尔为自己的频道做个标题，很难说服自己继续付费。"
+    },
+    "alt:after-effects:orig.rev.bad[1]": {
+      "h": "1c243a39f88d",
+      "t": "**连它的爱用者都觉得它很慢。**一位仍然依赖它的用户称它慢得出奇，还说换新电脑似乎也没什么帮助。"
+    },
+    "alt:after-effects:orig.rev.q[0].text": {
+      "h": "bcf349713433",
+      "t": "从来没有人能替代 After Effects，哪怕只是接近它。"
+    },
+    "alt:after-effects:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:after-effects:orig.rev.q[1].text": {
+      "h": "e4b506b2bf37",
+      "t": "不过 After Effects 确实很简单好用，而且几乎所有现有插件都有。"
+    },
+    "alt:after-effects:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "alt:after-effects:orig.rev.link": {
+      "h": "10da0747433c",
+      "t": "访问 After Effects"
+    },
+    "alt:after-effects:orig.rev.qa[0].q": {
+      "h": "c0da6fcbaf9a",
+      "t": "DaVinci Resolve 能替代 After Effects 吗？"
+    },
+    "alt:after-effects:orig.rev.qa[0].a": {
+      "h": "623d1b25a989",
+      "t": "**这取决于您有多依赖特效。**一位研究过许多替代品的用户认为 Resolve 可以替代 Premiere，但还没找到 After Effects 的替代品。\n\n取消订阅前，试着重做一个您常用的镜头。"
+    },
+    "alt:after-effects:orig.rev.qa[0].sources[0]": {
+      "h": "5eb1ff08c44d",
+      "t": "一位同时使用 After Effects 和 Resolve 的用户"
+    },
+    "alt:after-effects:orig.rev.qa[1].q": {
+      "h": "0972794d1b98",
+      "t": "After Effects 难学吗？"
+    },
+    "alt:after-effects:orig.rev.qa[1].a": {
+      "h": "cf3dc23191e5",
+      "t": "**需要花些时间。**一位曾经学过 After Effects 的用户推荐了一个 YouTube 系列，逐一讲解工具和效果。"
+    },
+    "alt:after-effects:orig.rev.qa[1].sources[0]": {
+      "h": "56c957131ed7",
+      "t": "一位曾经学过 After Effects 的用户及其推荐的视频系列"
+    },
+    "alt:after-effects:app:effectcraft.intro": {
+      "h": "6f2ff3d30ada",
+      "t": "EffectCraft 是一款免费的开源应用，可用于制作标题、动态图形和特效镜头。**如果您熟悉 After Effects，它的图层、关键帧和 Graph Editor 会让您觉得很亲切。**"
+    },
+    "alt:after-effects:app:effectcraft.unique": {
+      "h": "234867f40e85",
+      "t": "**在两款免费应用中，只有 EffectCraft 能打开 After Effects 项目。**可以用它查看旧项目，但别用它来完成项目。我们重新链接缺失片段并保存后，部分素材丢失了，所以请先在 After Effects 中渲染好镜头。"
+    },
+    "alt:after-effects:app:effectcraft.good": {
+      "h": "11e9d8c5aad7",
+      "t": "EffectCraft 不只适合制作标题，其文档还介绍了轨道遮罩、运动模糊、跟踪、抠像和 3D 摄像机。**它的命令行工具可以导出透明背景的标题**，方便叠加到视频编辑器中的素材上。"
+    },
+    "alt:after-effects:app:effectcraft.bad": {
+      "h": "ff8edd0c9548",
+      "t": "**EffectCraft 的开发者称它仍处于 alpha 阶段，目前不建议用于付费客户项目。**它无法运行 After Effects 插件或载入 .ffx 预设，因此依赖付费插件或预设包制作的效果需要重新搭建。长时间渲染也需要大量内存。"
+    },
+    "alt:after-effects:app:effectcraft.slides[0].alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft 显示自带的片头标题。将播放头向前拖动，字母、圆环和标语逐渐出现；再向后拖动，可以看到它们仍在出现。"
+    },
+    "alt:after-effects:app:effectcraft.slides[0].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft 显示自带的片头标题。将播放头向前拖动，字母、圆环和标语逐渐出现；再向后拖动，可以看到它们仍在出现。"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "93de3a771f7d",
+      "t": "EffectCraft 显示 Signal Sweep 动画，时间轴下方打开着 Speed graph 和速度控制柄"
+    },
+    "alt:after-effects:app:effectcraft.slides[2].alt": {
+      "h": "95daf58e058b",
+      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
+    },
+    "alt:after-effects:app:effectcraft.slides[2].clip.alt": {
+      "h": "95daf58e058b",
+      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
+    },
+    "alt:after-effects:app:effectcraft.rev.intro": {
+      "h": "0b21c3b3a05a",
+      "t": "EffectCraft 是最接近 After Effects 工作方式的免费替代品，适合开始新项目，不适合完成客户项目。"
+    },
+    "alt:after-effects:app:effectcraft.rev.good[0]": {
+      "h": "3ef99677c431",
+      "t": "**标题可以叠加在其他素材上。**EffectCraft 的命令行工具导出了透明标题，我们可以将它叠加到已完成的片段上。"
+    },
+    "alt:after-effects:app:effectcraft.rev.good[1]": {
+      "h": "1bb4056a22e0",
+      "t": "**功能不止于标题。**文档介绍了轨道遮罩、运动模糊、跟踪、抠像和 3D 摄像机，您可以用它规划完整镜头。"
+    },
+    "alt:after-effects:app:effectcraft.rev.good[2]": {
+      "h": "d800dab872f0",
+      "t": "**它能在 After Effects 无法运行的系统上使用。**一位用户使用它，是因为自己的 macOS 版本太旧，无法运行较新版本的 After Effects。"
+    },
+    "alt:after-effects:app:effectcraft.rev.bad[0]": {
+      "h": "0267b9a5b4ad",
+      "t": "**MP4 导出可能会失败。**我们测试的版本是通过 Get 安装的，其中所有 H.264 MP4 都导出失败了。ProRes 可以正常导出，但发布到网上前还得把那个大文件转换一下。"
+    },
+    "alt:after-effects:app:effectcraft.rev.bad[1]": {
+      "h": "dc03f7eb9497",
+      "t": "**长时间渲染需要充足内存。**使用命令行工具渲染一段一分钟的影片，大约占用了 8 GB 内存；如果电脑内存较少，请分段导出。"
+    },
+    "alt:after-effects:app:effectcraft.rev.bad[2]": {
+      "h": "f66ebd5fd17d",
+      "t": "**插件效果无法一并带过来。**EffectCraft 无法运行 After Effects 插件，因此依赖插件的镜头必须先在 After Effects 中渲染。"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[0].text": {
+      "h": "c929b6331ff2",
+      "t": "我真的很喜欢 EffectCraft！用起来很棒。"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub，2026（未计入数量）"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[1].text": {
+      "h": "c4a16d672246",
+      "t": "EffectCraft 对我们这些使用旧版 macOS、无法运行新版 After Effects 的人来说，带来了很大改变。"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub，2026（未计入数量）"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[2].text": {
+      "h": "f97aabf4c088",
+      "t": "使用 GPU 渲染时，VRAM 占用会随着每帧渲染而增加，并且不会释放。"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub，2026（未计入数量）"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[3].text": {
+      "h": "db80d89b60fb",
+      "t": "在 Windows 上，它的表现和 AE 一样好，甚至更好，速度快、响应灵敏；但在 Linux 上，天哪，拖动东西时总是有延迟……"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[3].source": {
+      "h": "f53241f0adad",
+      "t": "GitHub，2026，来自一位觉得它在 Windows 上响应灵敏的用户（未计入数量）"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[0].q": {
+      "h": "921e073a8253",
+      "t": "EffectCraft 可以用于客户项目吗？"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[0].a": {
+      "h": "2f574aa1abb8",
+      "t": "**还不行。**开发者称它仍处于 alpha 阶段，并建议暂时不要用于客户项目。\n\n它更适合您自己的频道，视频晚点发布也只是让您自己烦恼。"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[0].sources[0]": {
+      "h": "d72e95c20e59",
+      "t": "GitHub 上的 EffectCraft"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[1].q": {
+      "h": "c785d2d40bd1",
+      "t": "EffectCraft 能打开 .mogrt 模板吗？"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[1].a": {
+      "h": "c41bc2e5b3d5",
+      "t": "**目前还不行。**有人已经提出了这项需求。\n\n如果您依赖模板制作字幕条和说明文字，就得自己重新制作。"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[1].sources[0]": {
+      "h": "ee59111dffbd",
+      "t": ".mogrt 模板功能需求"
+    },
+    "alt:after-effects:app:hyperframes.intro": {
+      "h": "c9167016ed22",
+      "t": "HyperFrames 是 HeyGen 推出的一款开源视频工具，可以把网页转换成成片。**您可以编写 HTML、CSS 和 JavaScript，也可以让 AI 智能体来写**，然后由它渲染每一帧。"
+    },
+    "alt:after-effects:app:hyperframes.unique": {
+      "h": "3a7ac8ac9c3d",
+      "t": "**制作一个 HyperFrames 模板，新数字就能生成新视频。**每周图表或一组个性化片头都可以根据列表生成，不必在文件夹里存一堆副本。"
+    },
+    "alt:after-effects:app:hyperframes.good": {
+      "h": "b2a2d30cd986",
+      "t": "HyperFrames 可以制作网页图形动画，包括用 Three.js 构建的 3D 场景。**由于项目是纯文本，编程智能体可以帮您编写和修改**，您还可以像开发者一样跟踪每一处更改。"
+    },
+    "alt:after-effects:app:hyperframes.bad": {
+      "h": "33da7a2d780e",
+      "t": "**HyperFrames 不是合成工具。**它的工具可以跟随手部动作或定位人脸，但没有通用运动跟踪器、.aep 导入器、After Effects 表达式或绿幕抠像工具。您可以在屏幕上拖动、调整大小和微调位置，但有些动画只能通过代码修改。"
+    },
+    "alt:after-effects:app:hyperframes.slides[0].alt": {
+      "h": "2f81535cbc5b",
+      "t": "HyperFrames 中播放着一部关于挪威北极地区的影片。拖动播放头，可以从叠在雪河上的标题移动到特罗姆瑟日照时长图表，再回到标题。"
+    },
+    "alt:after-effects:app:hyperframes.slides[0].clip.alt": {
+      "h": "2f81535cbc5b",
+      "t": "一部关于挪威北极地区的影片，使用 HyperFrames 制作。拖动播放头，画面从片名移到白雪覆盖的河流，再到特罗姆瑟日照时长图表，最后回到片名。"
+    },
+    "alt:after-effects:app:hyperframes.rev.intro": {
+      "h": "e5ad5a66160e",
+      "t": "HyperFrames 与其说是 After Effects 的替代品，不如说是用来自动制作反复要做的视频的工具。"
+    },
+    "alt:after-effects:app:hyperframes.rev.good[0]": {
+      "h": "7a7fdd448a14",
+      "t": "**每周图表变成一个模板。** HyperFrames 的文档展示了如何为模板填入新数据，让数字变化，同时保持布局和动画不变。"
+    },
+    "alt:after-effects:app:hyperframes.rev.good[1]": {
+      "h": "790eadc475c4",
+      "t": "**AI 智能体可以负责编辑。** 动画存在于网页中，因此编程智能体可以修改标题或调整时间。"
+    },
+    "alt:after-effects:app:hyperframes.rev.bad[0]": {
+      "h": "24298e9259a2",
+      "t": "**After Effects 表达式需要重写。** HyperFrames 使用 JavaScript 控制动画。"
+    },
+    "alt:after-effects:app:hyperframes.rev.bad[1]": {
+      "h": "a105693d4987",
+      "t": "**导出 MP4 可能需要用命令行。** 在 Mac 上，Get 安装的编辑器无法导出，因为它找不到或无法下载 Chrome。命令行可以正常导出。"
+    },
+    "alt:after-effects:app:hyperframes.rev.bad[2]": {
+      "h": "09b008600598",
+      "t": "**HyperFrames Studio 要求您登录。** 网站和桌面应用都是如此。HeyGen 表示，其免费命令行工具和打开的浏览器编辑器无需账号即可使用。"
+    },
+    "alt:after-effects:app:hyperframes.rev.q[0].text": {
+      "h": "a9f0580528c3",
+      "t": "之后还需要大量打磨，但这个开头已经达到了我需要的 80%，让我觉得这件事做得到。"
+    },
+    "alt:after-effects:app:hyperframes.rev.q[0].source": {
+      "h": "ecacd9ea577e",
+      "t": "Hacker News，2026 年，谈他们自家应用的视频"
+    },
+    "alt:after-effects:app:hyperframes.rev.q[1].text": {
+      "h": "48c85652167a",
+      "t": "……在时间轴里编辑慢得让人难受，不过做些小改动还是挺有用的，你懂的。"
+    },
+    "alt:after-effects:app:hyperframes.rev.q[1].source": {
+      "h": "f2e71b1d0615",
+      "t": "GitHub，2026 年，谈 Linux（未计入数量）"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[0].q": {
+      "h": "e50d79c6e75a",
+      "t": "我可以在 HyperFrames 里剪辑整部视频吗？"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[0].a": {
+      "h": "87a58cf25ff6",
+      "t": "**可以，但建议先试试自己的素材。** 有人用 HyperFrames 完成了整部视频，但觉得在 Linux 上时间轴慢得让人难受。"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[0].sources[0]": {
+      "h": "98985d8348fd",
+      "t": "一位用户谈整部视频的剪辑体验"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].q": {
+      "h": "978d278f2291",
+      "t": "使用 HyperFrames 必须付费给 HeyGen 吗？"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].a": {
+      "h": "9137510f3ac9",
+      "t": "**不用。** 开源版本可以在自己的电脑上免费使用。"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].sources[0]": {
+      "h": "ddf36ab40d73",
+      "t": "HyperFrames 套餐"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].sources[1]": {
+      "h": "8fb0d2047550",
+      "t": "GitHub 上的 HyperFrames"
+    },
+    "alt:after-effects:compat.heading": {
+      "h": "870aa3dcc261",
+      "t": "我可以打开以前的 After Effects 项目吗？"
+    },
+    "alt:after-effects:compat.body": {
+      "h": "8d8714c3944e",
+      "t": "**如果您只想改标题，就不要动缺失的片段**，先保存副本，再在 After Effects 已能找到原项目片段的电脑上打开。Arial 标题在 EffectCraft 中可能看起来稍宽一些，但保存的文件仍保留了 Arial。"
+    },
+    "alt:after-effects:compat.evidence": {
+      "h": "ef7f5d1c3c74",
+      "t": "EffectCraft 能从 After Effects 项目中读取什么"
+    },
+    "alt:after-effects:compat.table.takeaway": {
+      "h": "bc8d724f1c28",
+      "t": "移动未完成的项目之前，先在 After Effects 中渲染已完成的镜头。"
+    },
+    "alt:after-effects:compat.table.caption": {
+      "h": "565be590e05b",
+      "t": "只改标题和一个关键帧，并且不动缺失的片段后，After Effects 打开全部 20 个项目时，视频都还在。"
+    },
+    "alt:after-effects:compat.table.col[0]": {
+      "h": "c64fbb824e5b",
+      "t": "After Effects 项目 (.aep)"
+    },
+    "alt:after-effects:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用预期"
+    },
+    "alt:after-effects:compat.table.row[0].c[0]": {
+      "h": "0d18483eb9e5",
+      "t": "打开时有 16 个项目中的 13 个匹配"
+    },
+    "alt:after-effects:compat.table.row[0].c[1]": {
+      "h": "da7ca6dc7b7b",
+      "t": "项目可以打开，但有些与原文件不同。对于包含视频的项目，我们必须重新选择缺失的片段。保存后，有些项目丢失了视频图层，其余项目在 After Effects 中显示彩条。如果遇到这种情况，可以试着把片段放到与项目相同的文件夹中。"
+    },
+    "alt:after-effects:compat.table.row[1].c[0]": {
+      "h": "d6b2879e9da5",
+      "t": "无法打开 .aep"
+    },
+    "alt:after-effects:compat.table.row[1].c[1]": {
+      "h": "138701221b80",
+      "t": "HyperFrames 支持视频、图像、音频和字体。请先在 After Effects 中渲染已完成的镜头，或重新制作动画。我们还没测试过使用 Bodymovin 导出的动画。"
+    },
+    "cmp:after-effects:takeaway": {
+      "h": "9672002e3dc2",
+      "t": "如果您为自己的频道或公司制作标题、字幕条和分层图形，并且不想再按月付费，可以选择 EffectCraft。先从新项目开始，把有截止日期的项目留在原处。\n\n如果您反复制作内容相同、只替换文字或数字的视频，或者已经在使用编程智能体，可以选择 HyperFrames。\n\n**如果客户会发给您 .aep 文件，您的视觉风格依赖付费插件**，或者延迟交付的代价高于订阅费，就继续使用 After Effects。"
+    },
+    "cmp:after-effects:method": {
+      "h": "deb5dfa95cbe",
+      "t": "After Effects 是其自有格式的基准，因此我们没有单独测试它。在总体评分中，它按满分计算。\n\n我们比较了 After Effects、EffectCraft 和 HyperFrames 的功能、用户评价、价格和开发活跃度。功能评分依据各应用的文档和源代码，以及 Adobe 自己的帮助页面。\n\n我们综合了多个来源中的一手评价。问题跟踪器和支持论坛帮助我们发现问题，但不计入用户反馈评分。\n\n我们尝试的 16 个已发布 After Effects 项目都能在 EffectCraft 中打开，但有三个项目与其合成数据不一致。\n\n我们还使用公开的视频片段，在 After Effects 中制作了 20 个不同的项目。这些不是从其他人那里下载的项目。\n\n在 EffectCraft 网页版 (0.26.0) 中，我们制作的项目都缺少视频，直到我们重新选择每个片段。\n\n检查文件时，我们在 EffectCraft 网页版 (0.26.0) 中打开每个项目，重新选择缺失的片段，编辑标题并移动一个关键帧。我们保存了每个项目，并在 EffectCraft 中重新打开。\n\n如果视频图层缺失，项目就算失败。重新选择缺失的片段并保存后，20 个项目中有 8 个丢失了视频图层，另外 12 个在 After Effects 中显示彩条。\n\n我们在 After Effects 中打开了 20 个已保存副本中的 13 个，其中包括一个丢失了视频图层的项目。\n\n另外 7 个项目在 EffectCraft 中已经丢失视频图层，因此我们没有在 After Effects 中打开它们。全部 13 个项目的标题和移动后的关键帧仍可编辑。\n\n我们让两个不知道文件对应关系的 AI 模型比较保留视频图层的 12 个项目的画面。两个模型都判定这 12 个项目不匹配。\n\n我们先从单独的文件夹中打开已保存的副本。然后，我们又从原项目所在的文件夹中打开这 12 个副本，并将片段留在原项目预期的位置。\n\nAfter Effects 仍然显示相同的彩条。在我们尝试的一个项目中，把片段放进与项目相同的文件夹后，视频恢复了。\n\n另一次单独检查中，After Effects 打开了一个简单的练习项目，移动后的关键帧仍可编辑。\n\n那个项目不在这 20 个项目之中。我们把同样的 20 个项目运行了两次。\n\n数量来自第一次运行，当时我们重新选择了缺失的片段。看到结果后，我们又运行了一遍，并且没有动缺失的片段。After Effects 打开时，20 个项目的视频都还在。Arial 标题在网页版中也显得稍宽。\n\n我们查看了 EffectCraft 的文档和源代码。在网页版 (0.26.0) 中，三次 H.264 导出都失败了，没有生成视频；ProRes 导出成功。\n\n使用 EffectCraft 0.27.0 Mac 命令行工具在 CPU 上渲染一部一分钟的 1080p 影片，峰值内存占用约为 8 GB。\n\n我们还用同一工具导出了透明背景的 ProRes 4444 标题，并用 FFmpeg 检查它叠加在另一段片段上的效果。 \n\n我们根据文档和源代码检查了 HyperFrames 的功能。在 Get 安装的 0.10.42 编辑器中，我们在 Mac 上的两次 MP4 导出都失败了。命令行工具可以生成 MP4。\n\n为了确认 HyperFrames 0.10.42 是否能打开 .aep 文件，我们扫描了 Ubuntu 24.04.5 上命令行版本安装的 762 个文件，没有发现导入器。FFmpeg 没有 .aep 读取器；它打开的 Studio 编辑器只支持导入视频、图像、音频和字体。"
+    },
+    "cmp:after-effects:row:keyframes.note": {
+      "h": "caf441139822",
+      "t": "三款应用都能为位置、缩放、旋转和不透明度设置关键帧。"
+    },
+    "cmp:after-effects:row:titles.note": {
+      "h": "64d8f4401bdb",
+      "t": "EffectCraft 在时间轴上为文本图层制作动画。HyperFrames 则通过脚本在网页上为文本制作动画。"
+    },
+    "cmp:after-effects:row:easing.note": {
+      "h": "4545cb422f4d",
+      "t": "EffectCraft 提供 Easy Ease 和 Graph Editor。HyperFrames 提供缓动预设和编辑器中的速度曲线，也可以在代码中设置缓动。"
+    },
+    "cmp:after-effects:row:tracking.note": {
+      "h": "215122d67c7a",
+      "t": "HyperFrames 可以跟踪手部并识别人脸，但没有通用跟踪器。EffectCraft 可以将跟踪到的运动应用到图层。"
+    },
+    "cmp:after-effects:row:keying.note": {
+      "h": "7fdcb3a87b9b",
+      "t": "HyperFrames 可以抠出人物，但没有自带色度键控器。它的指南会让您使用 FFmpeg。"
+    },
+    "cmp:after-effects:row:cameras.note": {
+      "h": "365d77633c73",
+      "t": "EffectCraft 为 3D 图层提供摄像机和灯光。HyperFrames 使用 Three.js 制作摄像机运动。"
+    },
+    "cmp:after-effects:row:mattes.note": {
+      "h": "6df50d94dfde",
+      "t": "HyperFrames 展示了如何用代码让渐变从字母形状中显现出来。我们无法确认它是否支持把另一个视频轨道用作蒙版。"
+    },
+    "cmp:after-effects:row:mp4.note": {
+      "h": "ca55c35ad62b",
+      "t": "EffectCraft 列出了 MP4 导出功能，但我们在 Get 安装的版本中导出失败。HyperFrames 可以通过命令行生成 MP4。在 Get 安装的编辑器中，Mac 上的导出失败了，因为它找不到或无法下载 Chrome。"
+    },
+    "cmp:after-effects:row:nesting.note": {
+      "h": "202d2ab3d83f",
+      "t": "在 HyperFrames 中，一个页面可以嵌入另一个页面。"
+    },
+    "cmp:after-effects:row:presets.note": {
+      "h": "ff50089d9f7e",
+      "t": "两款免费应用都不能加载 After Effects .ffx 预设。EffectCraft 自带 76 个预设，HyperFrames 则有大量现成的标题、转场和效果。"
+    },
+    "cmp:after-effects:row:expressions.note": {
+      "h": "63f73cbd6492",
+      "t": "HyperFrames 使用 JavaScript 时间轴制作动画。wiggle 和 loopOut 等表达式需要重写。"
+    },
+    "cmp:after-effects:row:motion-blur.note": {
+      "h": "2ebe818fba3e",
+      "t": "HyperFrames 默认关闭该功能，您需要手动开启。"
+    },
+    "cmp:after-effects:row:open-aep.note": {
+      "h": "fac0ad69e312",
+      "t": "EffectCraft 可以打开这些文件，并会先列出不支持的内容，但保存前请检查结果。HyperFrames 无法打开，因此请渲染所需部分或重新制作动画。"
+    },
+    "cmp:after-effects:row:plug-ins.note": {
+      "h": "5ef2ca8f2b1f",
+      "t": "两款免费应用都无法运行它们。请在 After Effects 中渲染镜头，再作为素材导入。"
+    },
+    "cmp:after-effects:fb[0].love": {
+      "h": "25e64c6ae674",
+      "t": "**在动态视觉效果方面，没有其他应用能与之相比。** 两个人表示，没有其他应用能与它接近。另一个人说，它的插件、教程和模板实用得让人无法忽视。"
+    },
+    "cmp:after-effects:fb[0].miss": {
+      "h": "02cc2500ada0",
+      "t": "**速度更慢。** 有人称它“慢得要命”，并表示换用新电脑似乎也没多大帮助。"
+    },
+    "cmp:after-effects:fb[0].q[0].text": {
+      "h": "bcf349713433",
+      "t": "要替代 After Effects，从来没人做到过，哪怕只是稍微接近。"
+    },
+    "cmp:after-effects:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "cmp:after-effects:fb[0].q[1].text": {
+      "h": "1e5e98e278bc",
+      "t": "围绕 AE 的生态（插件/教程/模板）实在太庞大、太实用了，不能忽视。"
+    },
+    "cmp:after-effects:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024 年"
+    },
+    "cmp:after-effects:fb[0].q[2].text": {
+      "h": "b59346c963b9",
+      "t": "我还是会用 AE 做动态视觉效果和一些视频工作。尽管 After Effects 慢得要命，换上更新的 CPU/GPU 似乎也不会快多少，但没有其他应用能与之相比。"
+    },
+    "cmp:after-effects:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021 年"
+    },
+    "cmp:after-effects:fb[1].miss": {
+      "h": "4f23b3a6ebad",
+      "t": "**一位评测者的 wiggle 表达式弄坏了一个图层。** EffectCraft 提醒了他们，他们改用普通数学表达式重写。"
+    },
+    "cmp:after-effects:fb[1].q[0].text": {
+      "h": "753e499bff06",
+      "t": "我第一个 wiggle 表达式弄坏了太阳光线图层。EffectCraft 马上标记出来，但我只能改用普通数学表达式重写。"
+    },
+    "cmp:after-effects:fb[1].q[0].source": {
+      "h": "153caa894202",
+      "t": "Hashnode，2026 年"
+    },
+    "cmp:after-effects:fb[2].love": {
+      "h": "d5cb372f0d3b",
+      "t": "**一个实用的初稿。** 有人说，第一个版本让这项工作变得可行，尽管之后还需要大量打磨。"
+    },
+    "cmp:after-effects:fb[2].q[0].text": {
+      "h": "a9f0580528c3",
+      "t": "之后还需要大量打磨，但这个开头已经达到了我需要的 80%，让我觉得这件事做得到。"
+    },
+    "cmp:after-effects:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "cmp:after-effects:qa[0][0]": {
+      "h": "ee86780d2b12",
+      "t": "After Effects 要多少钱？"
+    },
+    "cmp:after-effects:qa[0][1]": {
+      "h": "b7b6fd880583",
+      "t": "**它包含在 Adobe 订阅中，没有一次性购买价格。** Adobe 经常调整套餐和优惠，决定前请先查看其页面。EffectCraft 和 HyperFrames 免费。"
+    },
+    "cmp:after-effects:qa[0][2]": {
+      "h": "b1dc79ebdd44",
+      "t": "Adobe 网站上的 After Effects"
+    },
+    "cmp:after-effects:qa[1][0]": {
+      "h": "a6f9cafe0b1c",
+      "t": "我可以把 EffectCraft 项目发给使用 After Effects 的人吗？"
+    },
+    "cmp:after-effects:qa[1][1]": {
+      "h": "4eac6ca7fd91",
+      "t": "**可以保存为 .aep，但发送前请在 After Effects 中检查。**在我们的测试中，重新选择缺失的素材后，图层会丢失，或者素材原本应在的位置会出现色条。\n\n如果您只修改标题，请不要处理缺失的素材。我们以这种方式保存的每个项目都保留了视频。"
+    },
+    "cmp:after-effects:qa[1][2]": {
+      "h": "4626a8007a73",
+      "t": "EffectCraft 会写入 .aep 的内容"
+    },
+    "cmp:after-effects:qa[2][0]": {
+      "h": "d6dd66d2d475",
+      "t": "我的 After Effects 插件能用吗？"
+    },
+    "cmp:after-effects:qa[2][1]": {
+      "h": "6a3e7a7014e9",
+      "t": "**不能。EffectCraft 和 HyperFrames 无法运行这些插件。**如果某个镜头依赖插件，请在 After Effects 中渲染该镜头，再将其作为素材导入。"
+    },
+    "cmp:after-effects:qa[2][2]": {
+      "h": "f18745c75cde",
+      "t": "EffectCraft 目前不支持的内容"
+    },
+    "cmp:after-effects:qa[3][0]": {
+      "h": "2a776e88791a",
+      "t": "哪款应用可以导出透明背景的标题？"
+    },
+    "cmp:after-effects:qa[3][1]": {
+      "h": "4ecf6015c2a1",
+      "t": "**三款都可以。**在 EffectCraft 中隐藏背景图层，然后导出 ProRes 4444。我们在 Mac 上用它的命令行工具成功导出，但还没有在通过 Get 安装的版本中试过。\n\nHyperFrames 的指南建议将背景留空，并为视频编辑器导出 MOV，为网页导出 WebM。\n\n如果需要透明背景，请使用这些格式，而不是标准的 H.264 MP4。"
+    },
+    "cmp:after-effects:qa[3][2]": {
+      "h": "33d427a3b2a4",
+      "t": "HyperFrames 导出格式"
+    },
+    "cmp:after-effects:qa[4][0]": {
+      "h": "a4955251585b",
+      "t": "不会编程也能使用 HyperFrames 吗？"
+    },
+    "cmp:after-effects:qa[4][1]": {
+      "h": "0b10a2e20e95",
+      "t": "**您可以描述视频内容，让 AI 智能体编写代码。**如果您能读懂 HTML 并自行修改一行代码，就能更充分地使用 HyperFrames。"
+    },
+    "cmp:after-effects:qa[4][2]": {
+      "h": "33fed8c6e350",
+      "t": "HyperFrames 的工作方式"
+    },
+    "cmp:after-effects:qa[5][0]": {
+      "h": "65a059c52e45",
+      "t": "除了 .aep 文件，我还应该向客户索要什么？"
+    },
+    "cmp:after-effects:qa[5][1]": {
+      "h": "6d33ca8f18b5",
+      "t": "**素材、字体和参考视频。**在 After Effects 中选择 File > Dependencies > Collect Files，收集项目及其素材。另请对方提供字体名称和一段视频，方便您检查是否缺少字体，或图层是否发生了移动。"
+    },
+    "cmp:after-effects:qa[5][2]": {
+      "h": "71ff76f06b0d",
+      "t": "Adobe 关于收集文件的指南"
+    },
+    "gr:alternatives/after-effects:Adobe After Effects:Development.s": {
+      "h": "6fd4aec0e81c",
+      "t": "Adobe 的公开功能列表记录了 After Effects 在 2026 年 1 月、4 月、6 月和 9 月的更新，但该列表最后一次更新是在 9 月，因此我们无法统计完整一年的更新。"
+    },
+    "gr:alternatives/after-effects:Adobe After Effects:Development.st": {
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
+    },
+    "gr:alternatives/after-effects:Adobe After Effects:Performance.s": {
+      "h": "ab12a37f5b37",
+      "t": "我们检查的 8 帧中，After Effects 和 EffectCraft 渲染同一个 209 层项目的结果各不相同，因此比较它们的速度并不公平。"
+    },
+    "gr:alternatives/after-effects:Adobe After Effects:Performance.st": {
+      "h": "18e7c18acb71",
+      "t": "未比较"
+    },
+    "gr:alternatives/after-effects:EffectCraft:Performance.s": {
+      "h": "ab12a37f5b37",
+      "t": "我们检查的 8 帧中，After Effects 和 EffectCraft 渲染同一个 209 层项目的结果各不相同，因此比较它们的速度并不公平。"
+    },
+    "gr:alternatives/after-effects:EffectCraft:Performance.st": {
+      "h": "18e7c18acb71",
+      "t": "未比较"
+    },
+    "gr:alternatives/after-effects:HyperFrames:Compatibility.s": {
+      "h": "812d8622d20c",
+      "t": "我们没有付费的 Bodymovin 插件，无法从 After Effects 导出动画并在 HyperFrames 中测试。"
+    },
+    "gr:alternatives/after-effects:HyperFrames:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:alternatives/after-effects:HyperFrames:Performance.s": {
+      "h": "de69814f1c83",
+      "t": "我们还没有计时，因为目前没有一个所有应用都能打开的项目。"
+    },
+    "gr:alternatives/after-effects:HyperFrames:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    }
+  }
+}

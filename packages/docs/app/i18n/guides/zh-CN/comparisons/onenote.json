@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "d5a8cdac0336",
-      "t": "OneNote 把打字笔记和手写笔迹放在同一页。把笔记本搬到 **NoteCraft** 或 **AFFiNE** 后，下划线还会乖乖待在正确的词下面吗？"
+      "h": "48373d21c35f",
+      "t": "**NoteCraft 适合想把 OneNote 的笔记本和分区整理在可备份文件夹中的用户。**如果您要开始一个包含草图和文字的新项目，可以试试 AFFiNE；如果您需要共享笔记本或依赖精确的笔迹，也可以继续使用 OneNote。"
     },
     "alt:onenote:overview": {
-      "h": "4662bf76c11d",
-      "t": "NoteCraft 自家的桌面应用把 OneNote 风格的笔记本套在普通文件夹上，所以即使不用它，你的页面仍可读。笔迹在搬移时可能错位，而且我们没有找到回到可编辑 OneNote 笔记本的路。AFFiNE 不是搬移，而是重新开始：一页里既有写作又有白板，没有要带过去的笔记本结构。不管哪条路，在搬过去的页面确认无误之前，原件都留在 OneNote 里。"
+      "h": "a3b47bcdb58d",
+      "t": "NoteCraft 自家的桌面应用在普通文件夹上套用了 OneNote 风格的笔记本界面，因此即使没有它，您的页面仍然可以阅读。**迁移时笔迹可能会偏移**，而且我们没有找到恢复为可编辑 OneNote 笔记本的方法。AFFiNE 适合从头开始，而不是迁移：文字和白板可以放在同一页面上，但没有可沿用的笔记本结构。无论选择哪种方式，在确认迁移后的页面无误之前，原件都会留在 OneNote 中。"
     },
     "alt:onenote:orig.intro": {
-      "h": "ca1b2dfc97a9",
-      "t": "Microsoft OneNote 把笔记分成笔记本、分区和页面。网页应用凭 Microsoft 账户免费使用。"
+      "h": "35c1ce8d838d",
+      "t": "Microsoft OneNote 将笔记整理为笔记本、分区和页面。**使用 Microsoft 账户即可免费使用网页版。**"
     },
     "alt:onenote:orig.slides[0].alt": {
       "h": "5a8ee2771aa1",
@@ -109,56 +109,64 @@
       "t": "Microsoft 的帮助页面"
     },
     "alt:onenote:app:notecraft.intro": {
-      "h": "d91b0797e2c8",
-      "t": "NoteCraft 自家的桌面应用把熟悉的 OneNote 布局套在你电脑上的普通文件夹上。"
+      "h": "0462cdbb9f33",
+      "t": "NoteCraft 自家的桌面应用在**电脑上的普通文件夹**中呈现熟悉的 OneNote 布局。"
     },
     "alt:onenote:app:notecraft.slides[0].alt": {
       "h": "1abf500756b4",
       "t": "NoteCraft 里一页上有两个北斋版画、打字笔记和红笔写的“hang higher”"
     },
     "alt:onenote:app:notecraft.slides[1].alt": {
-      "h": "507bac0d8036",
-      "t": "NoteCraft 里一条 Heceta Head 岬角笔记，一行文字下方是灯塔照片。照片被往下、往右拖，再拖回原位。"
+      "h": "41e31e2a2731",
+      "t": "在 NoteCraft 中切换虚构的 Harbor Notes 和 Weather Notes 页面。"
     },
     "alt:onenote:app:notecraft.slides[1].clip.alt": {
-      "h": "507bac0d8036",
-      "t": "NoteCraft 里一条 Heceta Head 岬角笔记，一行文字下方是灯塔照片。照片被往下、往右拖，再拖回原位。"
+      "h": "41e31e2a2731",
+      "t": "在 NoteCraft 中切换虚构的 Harbor Notes 和 Weather Notes 页面。"
     },
     "alt:onenote:app:notecraft.slides[2].alt": {
-      "h": "9659fad838c5",
-      "t": "NoteCraft 里一页版画的空白处新建了一个文本框"
+      "h": "507bac0d8036",
+      "t": "NoteCraft 中一篇关于 Heceta Head 的笔记，文字下方有一张灯塔照片。照片先向右下方拖动，然后再拖回原处。"
+    },
+    "alt:onenote:app:notecraft.slides[2].clip.alt": {
+      "h": "507bac0d8036",
+      "t": "NoteCraft 中一篇关于 Heceta Head 的笔记，文字下方有一张灯塔照片。照片先向右下方拖动，然后再拖回原处。"
     },
     "alt:onenote:app:notecraft.slides[3].alt": {
-      "h": "85041ae6079e",
-      "t": "NoteCraft 里的清单、北斋的《神奈川冲浪里》和一张版画表格"
+      "h": "9659fad838c5",
+      "t": "NoteCraft 在一页版画的空白区域中新建了一个文本框"
     },
     "alt:onenote:app:notecraft.slides[4].alt": {
+      "h": "85041ae6079e",
+      "t": "NoteCraft 中有一个清单、葛饰北斋的《神奈川冲浪里》和一张版画表格"
+    },
+    "alt:onenote:app:notecraft.slides[5].alt": {
       "h": "131bdfcd44c9",
-      "t": "NoteCraft 里页面旁有五个“mountain”搜索结果"
+      "t": "NoteCraft 在页面旁显示了“mountain”的五条搜索结果"
     },
     "alt:onenote:app:notecraft.rev.intro": {
-      "h": "7345cb0b8e8c",
-      "t": "**在 Agent-Native Desktop 里，NoteCraft 会把笔记留在你的 Mac 上，重启也不丢。** 它们留在应用内部，不在可打开的文件里。"
+      "h": "9bb5dd17011b",
+      "t": "如果您需要备份，选择哪款应用很重要。NoteCraft 自家的桌面应用会存储普通文件，而通过 Get 安装的版本会在应用关闭后仍将笔记保存在应用内。"
     },
     "alt:onenote:app:notecraft.rev.good[0]": {
-      "h": "4f06c2101bcd",
-      "t": "**可以导入旧笔记本。** NoteCraft 的 Mac 工具转换了我们试的全部五个 OneNote 笔记本。它提醒其中两个有图片或文件缺失，所以你依赖的页面要检查一下。"
+      "h": "02357a7fec57",
+      "t": "**您可以导入旧笔记本。**NoteCraft 成功转换了我们所有的笔记本，但提示有图片或文件缺失，因此请对照原件检查重要页面。"
     },
     "alt:onenote:app:notecraft.rev.good[1]": {
       "h": "099423544e3c",
       "t": "**不用 NoteCraft 也能读笔记。** NoteCraft 自家桌面应用会把每一页放在一个文件夹里，连同文字和图片一起存。"
     },
     "alt:onenote:app:notecraft.rev.good[2]": {
-      "h": "5c56d8eeb24d",
-      "t": "**每个笔记本放哪你说了算。** 在 NoteCraft 自家桌面应用里，文件夹可以只存一台电脑，也可以经 Dropbox 或 iCloud 同步。不需要 NoteCraft 账户。"
+      "h": "9e51053bc3aa",
+      "t": "**文件夹的位置由您决定。**您可以将文件夹留在一台电脑上，也可以通过 Dropbox 或 iCloud 同步，无需 NoteCraft 账户。"
     },
     "alt:onenote:app:notecraft.rev.bad[0]": {
-      "h": "1dd038ae0742",
-      "t": "**手写可能落错位置。** 在 Mac 应用里，我们抽查的一个导入笔记本中，两页的下划线和高亮都比对应文字高了约两行。"
+      "h": "59da8859b498",
+      "t": "**手写内容可能会出现在错误的位置。**我们打开的笔记本中，下划线和荧光标记大约出现在对应文字上方两行处。"
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "709f94672096",
-      "t": "**需要把页面当文件用，就选 NoteCraft 自家桌面应用。** 在 Agent-Native Desktop 里，NoteCraft 0.0.34 打开“文件”时卡死了，导出不了笔记本。网页版 0.0.42 的文件菜单是正常的。"
+      "h": "cd493a547552",
+      "t": "**不要只依赖导出功能来备份。**在 Agent-Native 中，File 菜单卡住了，我们无法导出笔记本。"
     },
     "alt:onenote:app:notecraft.rev.bad[2]": {
       "h": "477933db0414",
@@ -205,8 +213,8 @@
       "t": "从 OneNote 到 NoteCraft，什么都能带过去吗？"
     },
     "alt:onenote:app:notecraft.rev.qa[0].a": {
-      "h": "5f86a6c0da22",
-      "t": "不能。NoteCraft 自家桌面应用会跳过有密码保护的分区和页面日期。带图片、文件或手写的分区里，标签可能消失。请读导入提示，把需要的页面和原件对比一遍。"
+      "h": "3c674b8301b6",
+      "t": "**不能。**NoteCraft 的导入器会跳过受密码保护的分区和原始页面日期。\n\n包含图片、文件或手写内容的分区可能会丢失标签。请阅读导入提示，并将重要页面与原件进行比较。"
     },
     "alt:onenote:app:notecraft.rev.qa[0].sources[0]": {
       "h": "6b374f23f2c2",
@@ -241,8 +249,8 @@
       "t": "NoteCraft 的文档"
     },
     "alt:onenote:app:affine.intro": {
-      "h": "8ef98c433e4b",
-      "t": "AFFiNE 是一款免费工作区，页面可以变成白板，也可以变回来。"
+      "h": "fd531bf44ed8",
+      "t": "AFFiNE 是一个免费的工作空间，**页面可以变成白板，也可以再变回页面**。"
     },
     "alt:onenote:app:affine.slides[0].alt": {
       "h": "ac91f1570ec6",
@@ -305,12 +313,12 @@
       "t": "访问 AFFiNE"
     },
     "alt:onenote:compat.heading": {
-      "h": "685bf0111fa9",
-      "t": "OneNote 笔记本能搬到 NoteCraft 或 AFFiNE 吗？"
+      "h": "c8e384c7b290",
+      "t": "我的笔记本能迁移过来吗？"
     },
     "alt:onenote:compat.body": {
-      "h": "058e05dd54bb",
-      "t": "**读 NoteCraft 的导入提示**，把需要的页面和原件对比一遍。"
+      "h": "fb24725d1249",
+      "t": "请阅读 NoteCraft 的导入提示，并**将您需要的页面与原件进行比较**。"
     },
     "alt:onenote:compat.evidence": {
       "h": "fcf030439991",
@@ -338,7 +346,7 @@
     },
     "alt:onenote:compat.table.row[0].c[0]": {
       "h": "96d6b0cfe8ea",
-      "t": "5 个全部转换"
+      "t": "5 个中的 5 个全部转换"
     },
     "alt:onenote:compat.table.row[0].c[1]": {
       "h": "27617d109fef",
@@ -360,25 +368,17 @@
       "h": "24896010701e",
       "t": "AFFiNE 没有按分区分开的笔记本。用副本试，并预期要用文件夹、标签和链接重建顺序。"
     },
-    "orig:onenote:plans": {
-      "h": "562322637080",
-      "t": "网页版 OneNote 凭 Microsoft 账户免费使用。2026 年 12 月核查。"
-    },
-    "orig:onenote:guideLink": {
-      "h": "43ceb6c6eaf9",
-      "t": "查看 Microsoft OneNote 的替代品"
-    },
-    "orig:onenote:slides[0].alt": {
-      "h": "5a8ee2771aa1",
-      "t": "Mac 版 OneNote，蜂鸟图周围是手写笔记"
+    "cmp:onenote:gridIntro": {
+      "h": "a4db40791f55",
+      "t": "NoteCraft 可以导入 OneNote 笔记本，但**迁移后图片和笔迹可能会发生变化**。AFFiNE 将其 OneNote 导入功能标为实验性功能。"
     },
     "cmp:onenote:takeaway": {
-      "h": "7190911432b8",
-      "t": "**切换到 NoteCraft 自家桌面应用**，如果你想把笔记当文件存在自己的电脑上，或者需要打开旧的 OneNote 笔记本。Agent-Native 版本则把笔记留在应用内部。信任副本之前，先保留原件。\n\n**切换到 AFFiNE**，如果你想重新开始，而且喜欢边写边画。\n\n**谁该留在 OneNote？** 你手写，或者和别人共享笔记本，就留下。如果你的笔记本属于学校或雇主，切换之前先确认能否带走一份副本。"
+      "h": "45269439bac0",
+      "t": "如果您想打开旧笔记本并将页面保存为文件，请选择 NoteCraft 桌面应用。**在您确认副本可靠之前，请保留原件。**\n\n如果您要开始一个结合文字和草图的新项目，请选择 AFFiNE。需要手写或共享笔记本时，请继续使用 OneNote。\n\n如果笔记本属于学校或雇主，请先向他们确认是否可以复制。"
     },
     "cmp:onenote:method": {
-      "h": "b338a8a96612",
-      "t": "我们去掉了 OneNote 的功能等级，因为 13 项功能无法确认，包括录音和密码保护。\n\nNoteCraft 的功能得 C。在 Agent-Native Desktop 里，NoteCraft 0.0.34 试图从“发送页面”导出时报错，所以我们没能导出笔记本。我们提供的版本也缺少录音功能和分区锁定。\n\n我们无法核实 OneNote 完整一年的带日期发布，所以去掉了它的开发等级。\n\n排除预览版、移动端更新和没有发布说明的版本号后，AFFiNE 的开发等级从 C 降到 D。\n\n我们在 Mac 上用了自己笔记的 NoteCraft 0.0.42 测试。还用它的导入工具处理了学生公开共享的五个真实课程笔记本，并在 NoteCraft 里打开了其中一个。因为那些笔记本属于别人，我们不展示。AFFiNE 方面我们用的是它公开的代码和文档。图片里的 AFFiNE 白板和页面是我们自己在 Mac 版 0.27.4 上做的。2026 年 12 月 24 日，我们在 Mac 上的 Agent-Native Desktop 0.2.2099 里试了 NoteCraft 0.0.34。我们退出重开，点击“文件”，试图导出一个笔记本。我们没有登录 OneNote，所以关于它的话都来自 Microsoft 的帮助页面和使用它的人。把笔记分成笔记本和分区的整理方式我们没放进功能表，因为在 OneNote 里无法核查。OneNote 图片是 Microsoft 自家的。\n\n每条报告都是一人描述自己的用法。每款应用的用户反馈来源都列在它的报告旁。评分把赞扬记 1 分，mixed 感受记 0.5 分，所以 100 分意味着人人赞扬。一款应用要凑满 40 条报告才会得等级，缺陷报告清单从不计数，因为人们是出问题时才去那里。\n\n图片里的展览是一份示例计划。版画是 Katsushika Hokusai 的真迹，来自 The Met 的 Open Access 馆藏。"
+      "h": "720cbf47a36e",
+      "t": "NoteCraft 网页版 0.0.42 中的 File 菜单可以使用，但在 Agent-Native Desktop 的 0.0.34 中会卡住。\n\n我们参考了大学指南和文档来了解如何导入 OneNote 笔记本。我们无法确认当前版本是否可以在不登录账户的情况下启动。\n\nNoteCraft 的功能评分为 C。在 Agent-Native Desktop 中，我们尝试通过 Send Page 导出时，NoteCraft 0.0.34 报错，因此无法导出笔记本。我们提供的版本也没有录音和分区锁定功能。\n\n我们检查的 12 个月里，Homebrew 每个月都列出了新版 Mac 版 OneNote。\n\n排除预览版、移动端更新和没有发布说明的版本号后，AFFiNE 的开发评分从 C 降至 D。\n\n我们在 Mac 上使用自己的笔记测试了 NoteCraft 0.0.42。我们还用它的导入工具处理了五本学生公开分享的真实课程笔记本，并在 NoteCraft 中打开了其中一本。由于这些笔记本属于其他人，我们不展示它们。对于 AFFiNE，我们参考了其公开代码和文档。图片中的 AFFiNE 白板和页面是我们在 Mac 上用 0.27.4 版自行创建的。2026 年 12 月 24 日，我们在 Mac 上的 Agent-Native Desktop 0.2.2099 中试用了 NoteCraft 0.0.34。我们退出并重新打开应用，点击 File 并尝试导出笔记本。我们没有登录 OneNote。由于无法在 OneNote 中检查，我们没有把笔记本和分区整理功能纳入功能表。OneNote 图片由 Microsoft 提供。\n\n每条报告都由一位用户描述自己的使用体验。每款应用的报告中都列出了用户反馈来源。评分将好评计为 1 分，将褒贬不一的评价计为 0.5 分，因此 100 分代表所有人都给出好评。只有收集到至少 10 条相关报告后，我们才会为应用评级；错误报告列表不计入，因为用户通常会在遇到问题时前往这些页面。\n\n图片中的展览是一个示例规划。版画是葛饰北斋的真实作品，来自 The Met 的开放获取馆藏。"
     },
     "cmp:onenote:row:write-anywhere.note": {
       "h": "ccc27b957ee6",
@@ -387,6 +387,10 @@
     "cmp:onenote:row:handwriting.note": {
       "h": "970aee494941",
       "t": "在 Mac 上，NoteCraft 感应不到你按的力度。AFFiNE 的笔在白板上。在 AFFiNE 的手机和平板应用里，要在实验功能下打开才能在那里画。"
+    },
+    "cmp:onenote:row:offline.note": {
+      "h": "d1beaffca983",
+      "t": "Windows 版 OneNote 可以保存本地笔记本。我们无法确认哪些云端笔记本可以离线编辑。"
     },
     "cmp:onenote:row:edit-together.note": {
       "h": "4fec02b25ce1",
@@ -397,8 +401,8 @@
       "t": "NoteCraft 桌面应用能录音，但 Agent-Native 版本不能。AFFiNE 能录会议，仅限 Mac。"
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "93a1e7cf87c3",
-      "t": "NoteCraft 需要先设置好文字识别器，而且那是为印刷文字做的，所以要有出错预期。我们还没有试过。我们在 AFFiNE 0.27.4 的公开代码或英文菜单文字里没有找到这个命令，但 AFFiNE 文档也没有明确说不行。我们还没有核查它的 AI 聊天能否读手写照片。"
+      "h": "d8cefc6e3d21",
+      "t": "OneNote 桌面应用可以将笔迹转换为键入文字。NoteCraft 需要先设置文字识别功能，而且该功能是为印刷文字设计的，因此可能会出错。我们没有试用过。我们在 AFFiNE 的菜单、文档或公开代码中都无法确认它能否将手写内容转换为键入文字。"
     },
     "cmp:onenote:row:history.note": {
       "h": "f829a92ee5bb",
@@ -409,16 +413,16 @@
       "t": "设置好文字识别器后，NoteCraft 能读拉丁字母的印刷文字。我们还没有试过这一点。AFFiNE 的搜索覆盖图片的说明文字，不覆盖图片里的文字。"
     },
     "cmp:onenote:row:password.note": {
-      "h": "82f4b14055b6",
-      "t": "NoteCraft 桌面应用能给分区上锁，但 Agent-Native 版本不能。两者都无法导入 OneNote 有密码保护的分区。我们在 AFFiNE 0.27.4 的公开代码里没有找到笔记密码锁，相关请求仍未关闭。"
+      "h": "339bc0483e91",
+      "t": "OneNote 可以逐个锁定分区。NoteCraft 桌面应用可以锁定分区，但 Agent-Native 版本不行。两者都无法导入 OneNote 中受密码保护的分区。我们在 AFFiNE 0.27.4 的公开代码中没有找到笔记密码锁定功能，相关功能请求仍未解决。"
     },
     "cmp:onenote:row:open-onenote.note": {
       "h": "a0d417e402c6",
       "t": "在 Mac 上，NoteCraft 的导入工具转换了我们给的全部五个笔记本，但提醒其中两个缺图片或文件。我们抽查的两页上，笔迹都高了约两行。AFFiNE 在桌面应用里把 OneNote 导入列为实验功能。我们还没有试过。"
     },
     "cmp:onenote:row:take-out.note": {
-      "h": "a7c703ab2e9c",
-      "t": "OneNote 网页导出只对个人 OneDrive 里的笔记本有效。在 NoteCraft 自家桌面应用里，每页有自己的一套文件夹文件。在 Agent-Native Desktop 里，NoteCraft 0.0.34 打开“文件”时卡死，试图从“发送页面”导出时报错。文件菜单在网页版 0.0.42 里正常。AFFiNE 把单页存为普通文件，桌面应用还能备份整个工作区。"
+      "h": "d4d77260f6c5",
+      "t": "OneNote 网页版导出需要个人 OneDrive。NoteCraft 桌面应用会将页面保存在文件夹中，但 Agent-Native 中的 Send Page 无法使用。AFFiNE 可以保存单个页面，也可以在桌面端备份整个工作空间。"
     },
     "cmp:onenote:row:phone.note": {
       "h": "7ebf18a1cf14",
@@ -429,8 +433,16 @@
       "t": "NoteCraft 自家浏览器演示在你关闭标签页后什么都不保留。"
     },
     "cmp:onenote:row:own-computer.note": {
-      "h": "c05354238067",
-      "t": "NoteCraft 自家桌面应用把每页存放在你电脑上的文件夹里。在 Agent-Native Desktop 里，NoteCraft 把笔记留在 Mac 上，重启也不丢，但都在应用内部。"
+      "h": "45e8ae995614",
+      "t": "Windows 版 OneNote 可以将笔记本保存在电脑上。Mac 版没有这个选项。NoteCraft 自家的桌面应用会将每个页面保存在电脑上的文件夹中。在 Agent-Native Desktop 中，NoteCraft 会在应用内将笔记保存在 Mac 上，以便下次启动时继续使用。"
+    },
+    "cmp:onenote:row:no-account.note": {
+      "h": "d0a346e81a5d",
+      "t": "我们找到了关于如何在不登录的情况下启动旧版 Windows 版的说明，但无法确认当前版本是否支持。"
+    },
+    "cmp:onenote:row:linux.note": {
+      "h": "011f48840d69",
+      "t": "在 Linux 上，请通过浏览器使用 OneNote。Microsoft 没有提供原生 Linux 应用。"
     },
     "cmp:onenote:row:open-source.note": {
       "h": "90677956a249",
@@ -545,60 +557,20 @@
       "t": "NoteCraft 存重要笔记安全吗？"
     },
     "cmp:onenote:qa[4][1]": {
-      "h": "694843215643",
-      "t": "留好备份，因为它是早期软件，开发商自己也这么说。NoteCraft 自家桌面应用更容易，因为它把笔记存成可复制的普通文件。Agent-Native 版本把笔记留在应用内部，我们没能从它导出笔记本。"
+      "h": "cf24f21a08c5",
+      "t": "**请按 NoteCraft 制作者的建议保留备份。**它自家的桌面应用会保存可供复制的文件，但我们无法从 Agent-Native 导出笔记本。"
     },
     "cmp:onenote:qa[4][2]": {
       "h": "6108bf063147",
       "t": "NoteCraft 还缺什么"
     },
-    "gr:alternatives/onenote:AFFiNE:Compatibility.s": {
-      "h": "176e9135483f",
-      "t": "我们找到了导入 OneNote 分区的方法，但没有把可编辑笔记本送回去的方法。"
-    },
-    "gr:alternatives/onenote:AFFiNE:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "还无法测试"
-    },
-    "gr:alternatives/onenote:AFFiNE:Performance.s": {
-      "h": "d449fa7bcba4",
-      "t": "我们没有计时，因为每款应用里没有装好同一套笔记本。"
-    },
-    "gr:alternatives/onenote:AFFiNE:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "还无法测试"
-    },
     "gr:alternatives/onenote:Microsoft OneNote:Compatibility.s": {
-      "h": "8dc4c7721a68",
-      "t": "我们没有评分这一点，因为手头没有 20 个可合法使用的、属于别人的 OneNote 笔记本。"
+      "h": "f565e2a806c5",
+      "t": "我们没有为此评分，因为我们没有 10 本获准使用的、由其他人创建的 OneNote 笔记本。"
     },
     "gr:alternatives/onenote:Microsoft OneNote:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "gr:alternatives/onenote:Microsoft OneNote:Development.s": {
-      "h": "a881f036cec1",
-      "t": "我们无法核查 OneNote 完整一年的带日期发布。"
-    },
-    "gr:alternatives/onenote:Microsoft OneNote:Development.st": {
-      "h": "5f1009f86533",
-      "t": "无公开记录"
-    },
-    "gr:alternatives/onenote:Microsoft OneNote:Features.s": {
-      "h": "d5db78109041",
-      "t": "我们确认的功能不够多，无法公平评分。"
-    },
-    "gr:alternatives/onenote:Microsoft OneNote:Features.st": {
-      "h": "6cd49c0652e4",
-      "t": "还无法测试"
-    },
-    "gr:alternatives/onenote:Microsoft OneNote:Overall.s": {
-      "h": "4d4454d71255",
-      "t": "我们无法核实足够的功能，也无法测试导出的笔记本，所以给不出 OneNote 的总体等级。"
-    },
-    "gr:alternatives/onenote:Microsoft OneNote:Overall.st": {
-      "h": "6cd49c0652e4",
-      "t": "还无法测试"
     },
     "gr:alternatives/onenote:Microsoft OneNote:Performance.s": {
       "h": "d449fa7bcba4",
@@ -608,25 +580,17 @@
       "h": "6cd49c0652e4",
       "t": "还无法测试"
     },
-    "gr:alternatives/onenote:NoteCraft:Compatibility.s": {
-      "h": "176e9135483f",
-      "t": "我们找到了导入 OneNote 分区的方法，但没有把可编辑笔记本送回去的方法。"
-    },
-    "gr:alternatives/onenote:NoteCraft:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "还无法测试"
-    },
     "gr:alternatives/onenote:NoteCraft:Performance.s": {
-      "h": "d449fa7bcba4",
-      "t": "我们没有计时，因为每款应用里没有装好同一套笔记本。"
+      "h": "4056fd6d012b",
+      "t": "我们在 Linux 上分别将一篇 90,000 字的笔记粘贴到 NoteCraft 和 AFFiNE 中，但还没有找到三项能在两款应用中公平计时的任务。"
     },
     "gr:alternatives/onenote:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "还无法测试"
     },
     "gr:alternatives/onenote:NoteCraft:User feedback.s": {
-      "h": "2bf903c44c00",
-      "t": "我们还没有核实到给 NoteCraft 用户反馈评分所需的 40 条一手意见。"
+      "h": "566b62c448fb",
+      "t": "我们尚未核实为 NoteCraft 的用户反馈评分所需的 10 条第一手评价。"
     },
     "gr:alternatives/onenote:NoteCraft:User feedback.st": {
       "h": "a1854e1350e4",
