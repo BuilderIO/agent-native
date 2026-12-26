@@ -173,9 +173,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="#matrix"');
   expect(html).toContain('id="matrix"');
   expect(html).toContain('id="matrix-psd-handoff"');
-  // oracle-change: No photo editor has a speed grade, so the page and its menu have no performance section.
-  expect(html).not.toMatch(/(id|value)="performance"|href="#performance"/);
-  const sections = ["matrix", "file-compatibility"];
+  // oracle-change: GIMP’s Linux comparison adds a performance section and both menu links.
+  expect(html).toContain('id="performance"');
+  const sections = ["matrix", "file-compatibility", "performance"];
   const nav = html
     .match(/<nav[^>]*>.*?<\/nav>/gs)
     ?.find((n) => n.includes('href="#matrix"'));
@@ -264,9 +264,10 @@ it("keeps app links and visible switching advice in the generated guides", async
     // oracle-change: Secondary suggestions name the original product in both formats.
     expect(output).toContain("Other alternatives to Adobe Photoshop");
     expect(output).toContain("https://www.photopea.com/");
-    // oracle-change: No photo editor has a speed grade, so neither format shows a time.
+    // oracle-change: Both formats include the new Linux comparison and omit the older diagnostics.
+    expect(output).toContain("Open the 604 MB PSD");
     expect(output).not.toMatch(
-      /## Performance|340 MB|Launch to Open dialog|visual\/layers\.md|Duplicate a layer|Undo the duplication|Write PNG after Save/,
+      /340 MB|Launch to Open dialog|visual\/layers\.md|Duplicate a layer|Undo the duplication|Write PNG after Save/,
     );
     expect(output).not.toContain("These tasks were timed separately.");
   }
