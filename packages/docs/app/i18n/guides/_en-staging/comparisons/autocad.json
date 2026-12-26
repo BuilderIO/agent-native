@@ -703,8 +703,8 @@
       "en": "GitHub, 2026, on zooming out"
     },
     "cmp:autocad:trial.summary": {
-      "h": "ed32492c5f41",
-      "en": "CADCraft was faster than AutoCAD at all four jobs we counted on a heavy drawing with 300,000 lines and shapes. The one you’d really feel is moving the whole drawing: about two seconds in CADCraft, about eleven in AutoCAD. Zooming out and making a PDF took AutoCAD about a second longer each, and opening the file took about a second in both."
+      "h": "3736a101f902",
+      "en": "CADCraft saved the most time when we moved a whole drawing. For a large plan like ours, that meant waiting about two seconds instead of eleven in AutoCAD.\n\nCADCraft also zoomed out and made a PDF sooner. It opened the file slightly faster too, but both apps were quick enough that you’d barely notice."
     },
     "cmp:autocad:trial.method": {
       "h": "d893dfb9ae25",

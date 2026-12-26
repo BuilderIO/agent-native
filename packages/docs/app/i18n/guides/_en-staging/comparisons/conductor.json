@@ -203,8 +203,8 @@
       "en": "How well does T3 Code work from your phone?"
     },
     "alt:conductor:app:t3.rev.qa[0].a": {
-      "h": "70dd29fb06ee",
-      "en": "**Well enough to check in and answer agents, as long as your computer stays awake.** Turn on T3 Connect under Sharing & access on your computer and sign in with the same account on your phone. The free plan covers three computers, and your phone doesn’t count toward that limit."
+      "h": "a9f6646c930b",
+      "en": "**Well enough to check in and answer agents, as long as your computer stays awake.** T3 Connect links your phone to your computer when you sign in with the same account on both. The free plan covers three computers, and your phone doesn’t count toward that limit."
     },
     "alt:conductor:app:t3.rev.qa[0].sources[0]": {
       "h": "bf481c3d0187",
@@ -215,8 +215,8 @@
       "en": "Does T3 Code clean up old worktrees automatically?"
     },
     "alt:conductor:app:t3.rev.qa[1].a": {
-      "h": "65cffb01f691",
-      "en": "**Yes, once you turn it on.** Under Worktrees, open Cleanup and choose when to remove copies. If you keep files that Git ignores, such as .env, choose Any local files to protect them too."
+      "h": "8110437f3c59",
+      "en": "**Yes, once you turn it on.** You choose when old copies are removed, including after a merge, and you can protect ignored local files such as .env too."
     },
     "alt:conductor:app:t3.rev.qa[1].sources[0]": {
       "h": "cf7bc5b6218e",

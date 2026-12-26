@@ -759,8 +759,8 @@
       "en": "Hacker News, 2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "73136df5aa10",
-      "en": "darktable brightened 20 raw photos in about a second and a half, a second quicker than Lightroom Classic. Exporting them as full-size JPEGs took about 16 seconds in darktable and about eight in Lightroom Classic. RawTherapee was far behind in both, with about sixteen and a half seconds and a little over a minute. Lightroom Classic took about five and a half seconds to show the new photos. RawTherapee and darktable took half a second or less. RawTherapee only opens the folder, while darktable and Lightroom Classic add the photos to their library. LightCraft showed the new photos in about 4.4 seconds, quicker than Lightroom Classic, and brightened them in about six, quicker than RawTherapee. It took about six and a half minutes to export all 20 as full-size JPEGs. For a big export, Lightroom Classic saves the most time."
+      "h": "63b2390185d8",
+      "en": "**Lightroom Classic saved the most time on delivery.** Exporting the shoot as full-size JPEGs took about eight seconds in Lightroom Classic, twice as long in darktable and over a minute in RawTherapee.\n\nLightCraft took about six and a half minutes even with our fix for the export crash. The version from its makers lacks that fix.\n\nFor sorting, darktable and RawTherapee showed the photos almost immediately, though RawTherapee only opened the folder. LightCraft beat Lightroom Classic to the first full set of thumbnails, and darktable was quickest at brightening the batch."
     },
     "cmp:lightroom:trial.method": {
       "h": "e6dcb463e38b",

@@ -15,8 +15,8 @@
       "en": "DBeaver Community has room for two tables and the query that joins them. That’s one tab more than free TablePlus allows. If you’re switching from DataGrip, what happens when you need to rename a column across several queries?"
     },
     "rev:dbeaver:choice": {
-      "h": "b969bf86b8b2",
-      "en": "A free, open-source DataGrip and TablePlus alternative for Mac, Windows and Linux"
+      "h": "eb14abe23100",
+      "en": "A free, open-source alternative to DataGrip and TablePlus"
     },
     "rev:dbeaver:reason": {
       "h": "e9f6cacf8610",

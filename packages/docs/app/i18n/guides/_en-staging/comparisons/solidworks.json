@@ -591,8 +591,8 @@
       "en": "Hacker News, 2025, on version 1.0"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "3546f6b7f508",
-      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job. We timed one model, so other designs may differ."
+      "h": "7f773333251b",
+      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
     },
     "cmp:solidworks:trial.method": {
       "h": "dc693928cde5",

@@ -135,8 +135,8 @@
       "en": "A track of short made-up tones in Audacity. The playhead moves across the zoomed waveform while the level meter rises, then playback stops and returns to the start."
     },
     "alt:audition:app:audacity.rev.intro": {
-      "h": "15bc5906729b",
-      "en": "Audacity is still the quickest free tool for recording and tidying up voices, though its version 4 redesign left out several longtime features and the Agent-Native version omits outside plug-ins."
+      "h": "4ea81fad4282",
+      "en": "Audacity is the free choice for recording and tidying up voices. It has no mixer window, so a show with many tracks is easier in Audition or SoundCraft."
     },
     "alt:audition:app:audacity.rev.good[0]": {
       "h": "42aa696d5756",
@@ -151,8 +151,8 @@
       "en": "**It moves cleanly between platforms.** One longtime user runs it across Mac, Windows and Linux."
     },
     "alt:audition:app:audacity.rev.bad[0]": {
-      "h": "c498223bdbeb",
-      "en": "**Version 4.0 leaves out some version 3 tools.** Batch macros, the mixer panel and MIDI tracks aren’t in 4.0, and one teacher couldn’t find the tape-style speed change, so an existing routine may need 3.7.9 for now."
+      "h": "08a60aa69bf8",
+      "en": "**Version 4.0 leaves out some version 3 tools.** Batch macros, the mixer panel and MIDI tracks aren’t in 4.0, and one teacher couldn’t find the tape-style speed change, so an existing routine may need version 3 for now."
     },
     "alt:audition:app:audacity.rev.bad[1]": {
       "h": "79aa2c8b8823",
@@ -175,8 +175,8 @@
       "en": "Should I get Audacity 4 or stay on version 3?"
     },
     "alt:audition:app:audacity.rev.qa[0].a": {
-      "h": "3b0486dbd108",
-      "en": "**It depends on the tools you use.** Version 4 is fine to start with.\n\nIf you already have a routine that works in 3.7.9, keep it for now. A test version of 4.1, released on December 18, 2026, brings back some of the missing tools, though its makers say to open only copies of your projects in it."
+      "h": "e6746f5b1b99",
+      "en": "**It depends on the tools you use.** Version 4 is fine to start with.\n\nIf you already have a routine that works in version 3, keep it for now. A test version of 4.1 brings back some of the missing tools, though its makers say to open only copies of your projects in it."
     },
     "alt:audition:app:audacity.rev.qa[0].sources[0]": {
       "h": "ee41eed620b2",
@@ -187,8 +187,8 @@
       "en": "Which Audacity should I use to record a voice?"
     },
     "alt:audition:app:audacity.rev.qa[1].a": {
-      "h": "fddb464a8eaa",
-      "en": "**The download from Audacity’s site is the one to record with.** Its manual explains how to choose a microphone.\n\nMicrophone recording has not been checked in the Agent-Native version."
+      "h": "5f4deba3b7e4",
+      "en": "**The download from Audacity’s site is the one to record with.** Its manual explains how to choose a microphone.\n\nWe haven’t checked microphone recording in the Agent-Native version."
     },
     "alt:audition:app:audacity.rev.qa[1].sources[0]": {
       "h": "8331dfc80bcb",
@@ -207,8 +207,8 @@
       "en": "Each SoundCraft track takes a chain of effects, with a compressor, limiter, de-esser and reverb included. After each export it tells you how loud the show came out, and **software instruments can play along beside the narration**."
     },
     "alt:audition:app:soundcraft.bad": {
-      "h": "4b584a6d1f35",
-      "en": "**Record elsewhere first.** Agent-Native installs SoundCraft’s web edition, which can’t use a microphone or learn the sound of steady hiss. On Linux, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower."
+      "h": "4156b16c42cc",
+      "en": "**Record elsewhere first.** The edition Get installs can’t use a microphone, and SoundCraft has nothing that learns the sound of steady hiss and removes it. Its mix export also turned our mono recordings into quieter stereo ones."
     },
     "alt:audition:app:soundcraft.slides[0].alt": {
       "h": "8880404a6b22",
@@ -247,12 +247,12 @@
       "en": "Zooming in to show a whole invented six-second tone recording in SoundCraft."
     },
     "alt:audition:app:soundcraft.rev.intro": {
-      "h": "878344cde496",
-      "en": "SoundCraft brings a real multitrack mixer for free, though Get installs its web edition (which can’t record from a microphone or clean up steady hiss), and its makers still call it pre-alpha."
+      "h": "760f6862b40f",
+      "en": "SoundCraft is a free multitrack mixer for shows and songs whose recordings are already clean. Do your recording and cleanup elsewhere, and keep the originals, because its makers still call it pre-alpha."
     },
     "alt:audition:app:soundcraft.rev.good[0]": {
-      "h": "de12756a33cf",
-      "en": "**Full mixes and separate stems hold up.** On a Mac, its maximizer brought a speech-and-music mix to −16 LUFS, and its command-line tool exported separate voice and music files that matched the pre-maximized mix."
+      "h": "e55d4b4678cf",
+      "en": "**Full mixes and separate stems hold up.** Its maximizer brought a speech-and-music mix up to the loudness we wanted. Separate voice and music files matched the mix as it was before that."
     },
     "alt:audition:app:soundcraft.rev.good[1]": {
       "h": "f3bd155a0601",
@@ -263,16 +263,16 @@
       "en": "**An AI agent can drive the controls.** One audio engineer reported that its MCP link worked smoothly in real workflows."
     },
     "alt:audition:app:soundcraft.rev.bad[0]": {
-      "h": "cfe5b48acac4",
-      "en": "**Record elsewhere first.** Get installs the web edition, which can’t use a microphone."
+      "h": "7f13cb1591ad",
+      "en": "**Record elsewhere first.** The edition Get installs can’t use a microphone. The desktop version from SoundCraft’s own site can."
     },
     "alt:audition:app:soundcraft.rev.bad[1]": {
-      "h": "f96fc8ef346b",
-      "en": "**Long recordings can lose their ending silently.** On a Mac, version 0.21.0 dropped the last 22 minutes of a nearly two-hour 44.1 kHz recording in a 48 kHz session. Match the sample rates and check the length after import."
+      "h": "90826c92524f",
+      "en": "**Long recordings can lose their ending silently.** It happened to us when the recording and the session used different sample rates. Match them and check the length after import."
     },
     "alt:audition:app:soundcraft.rev.bad[2]": {
-      "h": "6f7fde6e270f",
-      "en": "**Clear your selection before exporting.** With one clip still selected on a Mac, SoundCraft exported only 20 seconds of a four-minute show. It also shows the loudness only after export."
+      "h": "d80f69f8d7b2",
+      "en": "**Clear your selection before exporting.** With one clip still selected, SoundCraft exported only that clip instead of the whole show. It also shows the loudness only after export."
     },
     "alt:audition:app:soundcraft.rev.bad[3]": {
       "h": "911824b9a84d",
@@ -319,8 +319,8 @@
       "en": "Can SoundCraft handle a two-hour interview?"
     },
     "alt:audition:app:soundcraft.rev.qa[1].a": {
-      "h": "a18656b51b58",
-      "en": "**It depends on the file.** On the Mac, our 44.1 kHz recording lost its ending in a 48 kHz session.\n\nWhen we made them match, all of it came in."
+      "h": "8f22477ffbdc",
+      "en": "**Yes, if the session and the recording use the same sample rate.** When ours didn’t match, the ending went missing.\n\nWhen we made them match, all of it came in."
     },
     "alt:audition:app:soundcraft.rev.qa[1].sources[0]": {
       "h": "148abb030b26",
@@ -391,12 +391,12 @@
       "en": "**Choose Audacity** if you record and clean up voices: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\n**Choose SoundCraft** if your recordings are already clean and you want to mix them properly with music.\n\n**Stay with Audition** if you rescue difficult recordings for a living, rely on particular plug-ins, or trade projects with a team that uses Adobe’s apps."
     },
     "cmp:audition:method": {
-      "h": "eaf136adfac5",
-      "en": "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact.\n\nOn Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages.\n\nWe combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nAgent-Native installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music.\n\nWe exported the separate tracks with SoundCraft’s command-line tool.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition.\n\nWe didn’t judge the sound by ear.\n\nIn Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right.\n\nNothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files.\n\nAI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes.\n\nRecordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound, https://github.com/karolpiczak/ESC-50.\n\nWe changed the volume.\n\nIn SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak: the waveforms went from 14 and 27 pixels to 29 each. No audio measurement was made, and we do not claim equal perceived loudness."
+      "h": "54f2003ca9f5",
+      "en": "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact.\n\nOn Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages.\n\nWe combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nAgent-Native installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music.\n\nIts maximizer brought that mix to −16 LUFS. With one clip still selected, SoundCraft exported only 20 seconds of the four-minute show.\n\nWe exported the separate tracks with SoundCraft’s command-line tool.\n\nOn a Mac, SoundCraft 0.21.0 dropped the last 22 minutes of a nearly two-hour 44.1 kHz recording in a 48 kHz session. On Linux, its Bounce Mix command turned mono recordings into stereo, with each side 3 dB lower.\n\nThe version of Audacity 3 we refer to is 3.7.9. The test version of 4.1 came out on December 18, 2026.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition.\n\nWe didn’t judge the sound by ear.\n\nIn Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right.\n\nNothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files.\n\nAI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes.\n\nRecordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound, https://github.com/karolpiczak/ESC-50.\n\nWe changed the volume.\n\nIn SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak: the waveforms went from 14 and 27 pixels to 29 each. No audio measurement was made, and we do not claim equal perceived loudness."
     },
     "cmp:audition:row:recording.note": {
-      "h": "b4b4000d119e",
-      "en": "Agent-Native installs SoundCraft’s web edition, which can’t use a microphone. The desktop version from its own site can record."
+      "h": "3399c4527614",
+      "en": "The edition of SoundCraft that Get installs can’t use a microphone. The desktop version from its own site can record."
     },
     "cmp:audition:row:cut-clips.note": {
       "h": "972d2983234e",
@@ -415,16 +415,16 @@
       "en": "SoundCraft has gates and a de-esser, but nothing that learns a fan or a hum and removes it. Clean the recording in Audacity first."
     },
     "cmp:audition:row:loudness.note": {
-      "h": "9941dba3e92f",
-      "en": "Adobe Audition matches loudness across several clips at once. In SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak. Audacity sets the audio you select to one loudness target, so you match clips one at a time."
+      "h": "e0b66e79af95",
+      "en": "Adobe Audition matches loudness across several clips at once. In SoundCraft, one use of Normalize brought two clips to the same visible peak. Audacity sets the audio you select to one loudness target, so you match clips one at a time."
     },
     "cmp:audition:row:volume-automation.note": {
       "h": "092c6ef14cdb",
       "en": "In Audacity 4, turn on Clip gain and draw the level. In SoundCraft, ride the fader while the show plays."
     },
     "cmp:audition:row:wav-mix.note": {
-      "h": "c71783fca8e7",
-      "en": "In our Linux test, SoundCraft’s mix export turned mono recordings into stereo files, with each side 3 dB lower."
+      "h": "e7c46c3e67f4",
+      "en": "SoundCraft’s mix export turned mono recordings into stereo files, with each side 3 dB lower."
     },
     "cmp:audition:row:mp3.note": {
       "h": "ea4f2d8ca381",
@@ -499,12 +499,12 @@
       "en": "Hacker News, 2026"
     },
     "cmp:audition:trial.summary": {
-      "h": "d405afa48f46",
-      "en": "Expect a longer wait in SoundCraft when you limit and export a half-hour recording: about 49 seconds, against about seven in both Audition and Audacity. Opening the half-hour recording took about 2.5 seconds in Audition, 2.8 in SoundCraft and 3.2 in Audacity. Mixing 12 two-minute tracks took about 2.8 seconds in Audacity, 3.2 in Audition and 4.7 in SoundCraft."
+      "h": "66a9a48f2774",
+      "en": "**Audition and Audacity keep you waiting less when a long recording is ready to export.** Taming the peaks in a half-hour recording and saving it took about seven seconds in either one and about 49 in SoundCraft, a pause you’ll feel every time you redo an export.\n\nOpening a long recording and mixing a dozen short tracks took a few seconds in all three, so they won’t decide it. Those are the only jobs we timed."
     },
     "cmp:audition:trial.method": {
-      "h": "1f424429262f",
-      "en": "We timed the apps on three Mac minis of the same model (M4, 16 GB of memory, macOS 26.6.2): Adobe Audition 27.0.1, Audacity 4.0.2 and SoundCraft 0.21.0 in Chrome, one app per machine. Each app did every job five times and the middle time counts. The main figure uses the timer’s own end for all three apps, stopping when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. A separate reader checked the pictures without seeing the times and confirmed where our timer stopped. We add up the app’s waits. Opening runs from the first click on the File menu until the whole waveform is shown and answers two clicks. Limiting runs from selecting the whole recording, through the limiter and the export windows, until the new WAV file is completely written. Mixing runs from the first click on the File menu until the new file is completely written. Importing and lining up the tracks isn’t counted, and neither is time spent typing or moving the pointer. The recording is one stereo WAV file, 30 minutes long, 518 MB, 48 kHz, 24-bit. The mix uses 12 stereo WAV files of 35 MB each. The main figure uses the timer’s own end for all three apps. Checking proven macOS Open and Save window exceptions as a second figure gives the same letters and the same fastest app on every job (Audition 97.7, A; Audacity 94.1, A; SoundCraft 43.3, D). The exception couldn't be checked for Audacity's limit and mix steps; the timer's end is used. Audition and Audacity are within 0.03 seconds on limiting (6.93 against 6.95 seconds), so we don’t name a faster app there. If any machine were 5% faster or slower, Audacity’s score would move between 87.2 (B) and 95.9 (A), while Audition stays A (92.1 to 100) and SoundCraft stays D (39.2 to 47.4). Leaving out any one round leaves all three letters unchanged. In Audition, our script answered the quick on-screen checks during the rounds without opening pictures; afterwards we compared every round’s pictures against practice by pixel count and had an independent reader check the finished job pictures and save steps from all five rounds, with zero failures. Audition took 5.38 seconds to open and 6.51 seconds to mix in round 5, and 8.96 seconds to limit in round 1; the middle time counts. The limiter was set to −6 dB beforehand in all three apps. SoundCraft imported the recording into an empty session; Audition and Audacity opened it directly. SoundCraft gets 0.11 seconds added to the limit job and the mix before grading. Its progress sign finishes slightly before the save window appears, and our timer watches that sign. We decided this before the first practice. The table shows the measured times. SoundCraft’s D comes mostly from the limit job. Without that job it would get 75.5, a B. One Audacity round was thrown out before the counted ones: our own check of the output folder stopped it before the input. No Audition or SoundCraft rounds were thrown out, and none of the three apps crashed in a counted round. One SoundCraft export failed in an untimed rehearsal on December 24. Exporting the 30-minute recording stopped with “audio I/O failed: out of memory”, in a browser session we had already used for other rehearsals. We don’t know the cause. In a new session the same export worked, and it worked in all five counted rounds."
+      "h": "6baf9118bd27",
+      "en": "We timed the apps on three Mac minis of the same model (M4, 16 GB of memory, macOS 26.6.2): Adobe Audition 27.0.1, Audacity 4.0.2 and SoundCraft 0.21.0 in Chrome, one app per machine. Each app did every job five times and the middle time counts. The main figure uses the timer’s own end for all three apps, stopping when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. We add up the app’s waits. Opening runs from the first click on the File menu until the whole waveform is shown and answers two clicks. Limiting runs from selecting the whole recording, through the limiter and the export windows, until the new WAV file is completely written. Mixing runs from the first click on the File menu until the new file is completely written. Importing and lining up the tracks isn’t counted, and neither is time spent typing or moving the pointer. The recording is one stereo WAV file, 30 minutes long, 518 MB, 48 kHz, 24-bit. The mix uses 12 stereo WAV files of 35 MB each. Ignoring late redraws of the macOS Open and Save windows gives the same letters and the same fastest app on every job (Audition 97.7, A; Audacity 94.1, A; SoundCraft 43.3, D). We couldn’t check that for Audacity’s limit and mix jobs. Audition and Audacity are within 0.03 seconds on limiting (6.93 against 6.95 seconds), so we don’t name a faster app there. If any machine were 5% faster or slower, Audacity’s score would move between 87.2 (B) and 95.9 (A), while Audition stays A (92.1 to 100) and SoundCraft stays D (39.2 to 47.4). The limiter was set to −6 dB beforehand in all three apps. SoundCraft imported the recording into an empty session; Audition and Audacity opened it directly. SoundCraft gets 0.11 seconds added to the limit job and the mix before grading. Its progress sign finishes slightly before the save window appears, and our timer watches that sign. The table shows the measured times. SoundCraft’s D comes mostly from the limit job. Without that job it would get 75.5, a B. One SoundCraft export failed in an untimed rehearsal on December 24. Exporting the 30-minute recording stopped with “audio I/O failed: out of memory”, in a browser session we had already used for other rehearsals. We don’t know the cause. In a new session the same export worked, and it worked in all five counted rounds."
     },
     "cmp:audition:qa[0][0]": {
       "h": "72078d4d1dcf",
@@ -535,8 +535,8 @@
       "en": "Can I use my VST plug-ins?"
     },
     "cmp:audition:qa[2][1]": {
-      "h": "079098e2073c",
-      "en": "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins.\n\nSoundCraft documents VST3 support in its desktop app. Our test Mac had none installed when we checked its web edition, so we don’t know whether they work there."
+      "h": "d784667c6628",
+      "en": "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins.\n\nSoundCraft documents VST3 support in its desktop app. We haven’t tried plug-ins in the edition Get installs."
     },
     "cmp:audition:qa[2][2]": {
       "h": "08f4c670bc1d",

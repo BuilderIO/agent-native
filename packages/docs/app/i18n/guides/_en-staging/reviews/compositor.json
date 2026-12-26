@@ -3,8 +3,8 @@
   "id": "compositor",
   "units": {
     "rev:compositor:title": {
-      "h": "480afb1cb765",
-      "en": "Compositor review: A free Mac photo editor compared with Photoshop"
+      "h": "4e7e038a1c4c",
+      "en": "Compositor review 2027: Can it replace Photoshop?"
     },
     "rev:compositor:edition": {
       "h": "9aadc6b94d87",
@@ -15,8 +15,8 @@
       "en": "If you know Photoshop, you’ll recognize the tools on the left and layers on the right. Compositor leaves more space for the picture."
     },
     "rev:compositor:choice": {
-      "h": "53a8384295ae",
-      "en": "A free, open-source Photoshop alternative for Mac"
+      "h": "8b24839d118a",
+      "en": "A free, open-source alternative to Photoshop"
     },
     "rev:compositor:reason": {
       "h": "0114cd63a590",

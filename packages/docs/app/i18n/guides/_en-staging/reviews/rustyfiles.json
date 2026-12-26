@@ -15,8 +15,8 @@
       "en": "A free, open-source file manager with two panes"
     },
     "rev:rustyfiles:reason": {
-      "h": "491e04bd23dc",
-      "en": "RustyFiles puts two folders side by side and opens ZIP files like folders. Its Mac version is still in beta."
+      "h": "61ce806f200a",
+      "en": "RustyFiles is a free, open-source file manager for Mac, for sorting files between two folders side by side and looking inside ZIPs without unpacking them first. The Mac version is still in beta, and a ZIP it creates can leave out linked files, so check what arrives before deleting originals."
     },
     "rev:rustyfiles:headline": {
       "h": "cfdf392f90d2",
@@ -239,8 +239,8 @@
       "en": "Linked files left out"
     },
     "rev:rustyfiles:compat.table.row[1].c[1]": {
-      "h": "9bbee1ca4527",
-      "en": "RustyFiles 1.3.3 left out a linked file without warning. A program in the same ZIP wouldn’t run after unpacking.\n\nThe version Agent-Native installs, 1.3.0, has the same code for skipping links."
+      "h": "5f67b03c18ce",
+      "en": "RustyFiles left out a linked file without warning, and a program in the same ZIP wouldn’t run after unpacking.\n\nThe version Agent-Native installs has the same code for skipping links."
     },
     "rev:rustyfiles:compat.table.row[2].c[0]": {
       "h": "5c62db0012fb",
@@ -287,8 +287,8 @@
       "en": "**Yes, so you can check a big download before you unpack it.** Double-click a ZIP and look around as if it were a folder. RustyFiles’ public code shows it can also copy out a single file."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
-      "h": "5b19ae5cc117",
-      "en": "**Use another tool to pack up an app or a code project.** A ZIP we made in RustyFiles 1.3.3 on a Mac left out a linked file without warning. A program in the archive wouldn’t run after unpacking.\n\nTest an unpacked copy of your own project before you hand it off."
+      "h": "309fd302f763",
+      "en": "**Use another tool to pack up an app or a code project.** A ZIP we made in RustyFiles left out a linked file without warning. A program in the archive wouldn’t run after unpacking.\n\nTest an unpacked copy of your own project before you hand it off."
     },
     "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
       "h": "63e2a395f52f",

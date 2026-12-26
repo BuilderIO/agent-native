@@ -566,8 +566,8 @@
       "en": "Revisit your notes and highlights"
     },
     "app:pdfcraft:overview": {
-      "h": "6eff4ff23ff0",
-      "en": "PdfCraft is a free, open-source alternative to Adobe Acrobat for reviewing PDFs and assembling files to share. Mark up a draft or combine several documents into one packet without returning to the apps that made them."
+      "h": "232547adf04c",
+      "en": "PdfCraft is a free, open-source PDF editor for reviewing drafts and combining files. Use another tool to remove sensitive information because text can remain hidden in the file."
     },
     "app:pdfcraft:features.0": {
       "h": "e47831fe6020",
@@ -678,8 +678,8 @@
       "en": "Save each finished edit on your Mac"
     },
     "app:deckcraft:overview": {
-      "h": "3dd6e821802f",
-      "en": "DeckCraft is a free, open-source alternative to Microsoft PowerPoint for building and delivering slide decks. Pitch an idea, teach a lesson or walk a team through results with slides that stay consistent."
+      "h": "adb7db13f164",
+      "en": "DeckCraft is a free, open-source slide editor for talks and lessons. It opens PowerPoint decks, but check the layout before presenting if you use custom fonts."
     },
     "app:deckcraft:features.0": {
       "h": "26923cb1ae27",
@@ -1158,8 +1158,8 @@
       "en": "Try journeys like signing up or checking out"
     },
     "app:photocraft:overview": {
-      "h": "15acb6c6d145",
-      "en": "PhotoCraft is a free, open-source alternative to Adobe Photoshop for editing photos, combining images and creating graphics. Layers let you change one part of the image while keeping the rest intact."
+      "h": "8e5c05bfff3f",
+      "en": "PhotoCraft is a free, open-source alternative to Photoshop for people who retouch photos or make posters. Layers keep text and artwork editable, but you’ll need Photoshop if you rely on its plug-ins."
     },
     "app:photocraft:features.0": {
       "h": "f35193c4d3ad",

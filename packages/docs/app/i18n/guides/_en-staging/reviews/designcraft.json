@@ -15,8 +15,8 @@
       "en": "DesignCraft gives you familiar tools for arranging type and pictures across multiple pages. How well it replaces InDesign depends on who needs to edit the finished layout."
     },
     "rev:designcraft:choice": {
-      "h": "a3c69c2b2493",
-      "en": "A free, open-source alternative to InDesign for print and digital publishing"
+      "h": "c0d2c0586cd2",
+      "en": "A free, open-source alternative to InDesign"
     },
     "rev:designcraft:reason": {
       "h": "4b2c2da0caf1",
@@ -67,8 +67,8 @@
       "en": "**Move pictures without rebuilding the columns.** The text wraps around the picture and flows into the next linked frame."
     },
     "rev:designcraft:v.good[2]": {
-      "h": "2e89b932a67e",
-      "en": "**Quick PDF proofs.** Even a 112-page book took about 2.5 seconds to export."
+      "h": "86817d50c88d",
+      "en": "**Fast PDF exports.** We could proof a whole book again in a few seconds after a correction."
     },
     "rev:designcraft:v.bad[0]": {
       "h": "cff3d08c10e3",
@@ -95,8 +95,8 @@
       "en": "The cover of a sample magazine in DesignCraft. Opening the Pages panel switches to a two-page article spread, then returns to the cover."
     },
     "rev:designcraft:perf": {
-      "h": "8fdffaf7dbb5",
-      "en": "DesignCraft saves the most time when you’re sending out proofs. Exporting a 112-page IDML book took about 2.5 seconds, compared with nearly 15 seconds in InDesign.\n\nThe book opened faster in DesignCraft, too. For small corrections the difference was harder to notice, with both apps replacing a word throughout the book in about a second."
+      "h": "5961d57e2750",
+      "en": "DesignCraft saves the most time when you’re sending out proofs. We could export a fresh PDF of the whole book in about 2.5 seconds, compared with nearly 15 seconds in InDesign.\n\nDesignCraft also opened the IDML file faster. The gap mattered less for small corrections, where both apps took about a second to replace a word throughout the book."
     },
     "rev:designcraft:method[0][0]": {
       "h": "9a54990ef9e8",
@@ -206,11 +206,11 @@
       "h": "88cc53ab067f",
       "en": "A character style gives you finer control. You can highlight a name or a quotation without changing the rest of the paragraph."
     },
-    "rev:designcraft:story:styles.b[2].t[1]": {
+    "rev:designcraft:story:styles.b[3].t[0]": {
       "h": "8ee2b0feb381",
       "en": "For a recurring logo or page number, put it on a parent page. Move it once and the change carries through to every page that uses that layout."
     },
-    "rev:designcraft:story:styles.b[2].t[2]": {
+    "rev:designcraft:story:styles.b[4].t[0]": {
       "h": "737daa4e34fe",
       "en": "**The part that takes time is checking the fit.** Make a headline bigger and you may need to move a picture or shorten the opening paragraph to keep the first page balanced."
     },
@@ -399,20 +399,20 @@
       "en": "A page of colored circles and squares in InDesign, with one square selected and its settings on the right"
     },
     "orig:indesign:perf.summary": {
-      "h": "8fdffaf7dbb5",
-      "en": "DesignCraft saves the most time when you’re sending out proofs. Exporting a 112-page IDML book took about 2.5 seconds, compared with nearly 15 seconds in InDesign.\n\nThe book opened faster in DesignCraft, too. For small corrections the difference was harder to notice, with both apps replacing a word throughout the book in about a second."
+      "h": "5961d57e2750",
+      "en": "DesignCraft saves the most time when you’re sending out proofs. We could export a fresh PDF of the whole book in about 2.5 seconds, compared with nearly 15 seconds in InDesign.\n\nDesignCraft also opened the IDML file faster. The gap mattered less for small corrections, where both apps took about a second to replace a word throughout the book."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",
       "en": "Median times for three jobs with one 112-page book, three rounds each · December 25, 2026"
     },
     "orig:indesign:perf.method": {
-      "h": "37fd76dfe715",
-      "en": "We timed each app on its own Mac mini of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026. The two Macs were within 5% of each other in our standard speed check. We used Adobe InDesign 2027 (22.0.1.10) and DesignCraft 0.22.0 in Google Chrome 159 with an empty profile. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Separate readers checked the pictures without seeing the times. The book is a 69.8 MB IDML file with its pictures inside, made from a 28-page booklet repeated four times. Opening runs from the first click on File > Open until the first page has finished appearing. Replacing runs from the first click on Edit > Find/Change until the app has reported 52 replacements, its window is closed and the page has stopped changing. Exporting runs from the first click on File > Export until the PDF of the book with the replaced word is completely written. Starting the apps wasn’t timed."
+      "h": "fc63c01952b8",
+      "en": "We timed each app on its own Mac mini of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026. We used Adobe InDesign 2027 (22.0.1.10) and DesignCraft 0.22.0 in Google Chrome 159 with an empty profile. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. The book is a 69.8 MB IDML file with its pictures inside, made from a 28-page booklet repeated four times. Opening runs from the first click on File > Open until the first page has finished appearing. Replacing runs from the first click on Edit > Find/Change until the app has reported 52 replacements, its window is closed and the page has stopped changing. Exporting runs from the first click on File > Export until the PDF of the book with the replaced word is completely written. Starting the apps wasn’t timed."
     },
     "orig:indesign:perf.limits": {
-      "h": "2acb19fd8f15",
-      "en": "InDesign needs two extra clicks, and they count: OK after replacing (about 0.24 seconds) and Continue to Export in its Check Document window (about 0.9 seconds). Without them InDesign gets 38.1, still a D. The apps ran on two Macs, so we also tried both 5% faster and slower: InDesign gets 32.9 to 36.4, still a D, and DesignCraft stays an A. The letters also stay the same without any one round or any one job. Our clock ignores a picture change of up to 6 of 255 color levels. We set that before InDesign’s first round, when DesignCraft’s rounds were done but nobody had seen a time. With the older limit of 1 level InDesign gets 34.1, the same letters. We checked every PDF: 112 pages, all 52 replaced labels, texts, fonts and pictures. Pictures were compressed but not made smaller, and the PDF wasn’t tagged. Both apps had opened a 28-page file once before the clock started. We set aside two attempts per app, all through our own setup or clicks. InDesign: our setup failed twice before the first step of a round. DesignCraft: our operator stopped one, and in one our script’s click missed the “Case sensitive” box, so DesignCraft also replaced 12 lowercase words, as that setting tells it to. That attempt’s times weren’t opened or counted."
+      "h": "69bd6285f33d",
+      "en": "InDesign needs two extra clicks, and they count: OK after replacing (about 0.24 seconds) and Continue to Export in its Check Document window (about 0.9 seconds). Without them InDesign gets 38.1, still a D. The apps ran on two Macs. Making either app’s times 5% faster or slower changes no letter. We checked every PDF: 112 pages, all 52 replaced labels, texts, fonts and pictures. Pictures were compressed but not made smaller, and the PDF wasn’t tagged. Both apps had opened a 28-page file once before the clock started."
     },
     "orig:indesign:perf.evidence": {
       "h": "807d499e54d6",

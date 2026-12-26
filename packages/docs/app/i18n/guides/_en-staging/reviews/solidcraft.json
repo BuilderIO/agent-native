@@ -39,16 +39,16 @@
       "en": "Features"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "77d31461a1c6",
-      "en": "**SolidCraft’s documentation lists a built-in workspace for rendering.** SOLIDWORKS lists photorealistic rendering on Professional and Premium."
+      "h": "c1cdef9eab47",
+      "en": "**SolidCraft includes a workspace for rendering your model.** In SOLIDWORKS you need Professional or Premium for Visualize."
     },
     "rev:solidcraft:takeaway": {
       "h": "efaf5797362c",
       "en": "**Try SolidCraft for new parts you plan to print.** Start with an enclosure or bracket, change a dimension and check the drawing before sending it out.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job."
     },
     "rev:solidcraft:feedback": {
-      "h": "9018c5c3f5f4",
-      "en": "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We also reopened a .sc design from the web version on a Mac and checked part files in SolidCraft 0.73.0 on Linux."
+      "h": "76adf49df468",
+      "en": "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We also reopened a .sc design from the web version on a Mac."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -59,20 +59,20 @@
       "en": "**SolidCraft is a free 3D design app for people who want to sketch a part, adjust its dimensions and print it.** Keep SOLIDWORKS if you need to change a supplier’s original sketches or the way parts move together."
     },
     "rev:solidcraft:v.good[0]": {
-      "h": "0d88662f2777",
-      "en": "**Use your own slicer.** SolidCraft’s file guide lists STL and 3MF export."
+      "h": "72ccd5682e22",
+      "en": "**Use your own slicer.** SolidCraft can export STL and 3MF files."
     },
     "rev:solidcraft:v.good[1]": {
-      "h": "0bf87b3bf57a",
-      "en": "**Give the shop a drawing.** SolidCraft documents drawing sheets with several views and dimensions."
+      "h": "3e0279788b70",
+      "en": "**Give the shop a drawing.** Put several views of a part and their dimensions on one sheet."
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "d4a2f39cd7db",
-      "en": "**Users report making parts with AI.** SolidCraft’s documentation says its desktop chat works with Claude Code and Codex."
+      "h": "e4b20d700b60",
+      "en": "**Users report making parts with AI.** The desktop chat works with Claude Code and Codex."
     },
     "rev:solidcraft:v.bad[0]": {
-      "h": "874dfe7ccb00",
-      "en": "**You’ll need a STEP copy.** SolidCraft’s file guide lists no way to open native SOLIDWORKS parts or assemblies."
+      "h": "de24b302cd43",
+      "en": "**You’ll need a STEP copy.** None of our native SOLIDWORKS parts opened, and SolidCraft has no documented way to open assemblies either."
     },
     "rev:solidcraft:v.bad[1]": {
       "h": "f866485e25ef",
@@ -83,18 +83,22 @@
       "en": "**You’ll need another tool for milling.** SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists machining on its roadmap."
     },
     "rev:solidcraft:perf": {
-      "h": "3546f6b7f508",
-      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job. We timed one model, so other designs may differ."
+      "h": "7f773333251b",
+      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
     },
     "rev:solidcraft:method[0][0]": {
+      "h": "164f69e45d8c",
+      "en": "Without plugins, SolidCraft 0.73.0 on Linux opened our STEP control file but none of the 10 verified .sldprt parts. We checked opening only."
+    },
+    "rev:solidcraft:method[1][0]": {
       "h": "c849887e3564",
       "en": "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app."
     },
-    "rev:solidcraft:method[1][0]": {
+    "rev:solidcraft:method[2][0]": {
       "h": "992d40bf72fb",
       "en": "SOLIDWORKS gets full marks for its own format in the Overall grade. We didn’t test it separately."
     },
-    "rev:solidcraft:method[2][0]": {
+    "rev:solidcraft:method[3][0]": {
       "h": "43fcab7af548",
       "en": "Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count."
     },
@@ -135,8 +139,8 @@
       "en": "Refused all 10 tried, opening only"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "92f6fc127096",
-      "en": "Without plugins, SolidCraft 0.73.0 on Linux opened our STEP control file but none of the 10 verified .sldprt parts we tried. Its guide lists no support for .sldasm assemblies, so save a STEP copy while you still have SOLIDWORKS."
+      "h": "a51ab502f0c8",
+      "en": "SolidCraft opened none of our 10 parts (.sldprt). For parts and assemblies (.sldasm), save a STEP copy while you still have SOLIDWORKS."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -151,8 +155,8 @@
       "en": "Documented export"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "2134d1c3668a",
-      "en": "SolidCraft’s file guide lists STL and 3MF export. Check dimensions in your slicer before printing."
+      "h": "d18b4c25d64e",
+      "en": "Check the size in your slicer before printing. We haven’t tested either export."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -161,6 +165,30 @@
     "rev:solidcraft:compat.table.row[3].c[1]": {
       "h": "55e8b55d3d1b",
       "en": "In Agent-Native, ⌘S saves inside SolidCraft, so use Download design to keep a .sc file on your Mac. The solid body was still there when we reopened our file."
+    },
+    "rev:solidcraft:story:revise-a-part.heading": {
+      "h": "2deda87f9f81",
+      "en": "How much can I change without redrawing a part?"
+    },
+    "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
+      "h": "b7e291444a56",
+      "en": "**If you designed the part in SolidCraft, change a dimension in the sketch and the part rebuilds.** For a mounting plate, that might mean widening a bolt hole or moving it farther from the edge."
+    },
+    "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
+      "h": "c384287f897e",
+      "en": "SolidCraft’s "
+    },
+    "rev:solidcraft:story:revise-a-part.b[1].t[1]": {
+      "h": "58bd1231b549",
+      "en": "modeling guide"
+    },
+    "rev:solidcraft:story:revise-a-part.b[1].t[2]": {
+      "h": "3bdc193f60f3",
+      "en": " describes how to model the spiral of a thread and give a surface thickness to make a solid. If you sell a bracket in several sizes, you can keep different sets of dimensions in one design."
+    },
+    "rev:solidcraft:story:revise-a-part.b[2].t[0]": {
+      "h": "9f1c0635469c",
+      "en": "**With an assembly, check how the parts move together.** A STEP copy gives you the shapes without the sketches or mates, so unlock the parts and add joints wherever they should slide or turn."
     },
     "rev:solidcraft:story:build-with-ai.heading": {
       "h": "75546da9a7de",
@@ -199,12 +227,12 @@
       "en": "Use the cut to check how far a hole extends. To tell whether a bolt will fit, check the diameter too."
     },
     "rev:solidcraft:story:3d-printing.heading": {
-      "h": "20a192fb804d",
-      "en": "Can you keep a print job on your own computer?"
+      "h": "6127fee7e1e3",
+      "en": "How do I get a part ready to print?"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "516bc3fd5c8f",
-      "en": "**Yes, you can open an exported STL or 3MF file in your own slicer.** Check the dimensions there before printing."
+      "h": "14033a6e2cb7",
+      "en": "**Export an STL or 3MF file and check its dimensions in your slicer.** We checked the export options in SolidCraft’s documentation but haven’t tried either format ourselves."
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "c384287f897e",
@@ -219,8 +247,8 @@
       "en": " says sending the part straight to a slicer on your computer requires the desktop app. EasyPrint uploads the part to an online slicer and needs a Printables sign-in."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "a4248d1ca31b",
-      "en": "For a model with several parts, check which ones you’re sending to the slicer. Here, only one body is selected for the 3MF file."
+      "h": "10ee8b45c687",
+      "en": "**Choose the parts you want to print together.** Only the selected body goes into this 3MF file, so select the other pieces too if you want them on the same print bed."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -235,8 +263,8 @@
       "en": "Can I lose work in SolidCraft’s web version?"
     },
     "rev:solidcraft:qa[0][1]": {
-      "h": "9fd660ba63e8",
-      "en": "**Clearing site data can delete designs saved in Firefox and Safari.** SolidCraft’s file guide describes a preference to keep unsaved work in the browser, but use Download design to keep a separate copy."
+      "h": "e349ed57f190",
+      "en": "**Clearing site data can delete designs saved in Firefox and Safari.** Even if you turn on the setting to keep unsaved work in the browser, use Download design to keep a separate copy."
     },
     "rev:solidcraft:qa[0][2]": {
       "h": "95d7b493677c",
@@ -363,8 +391,8 @@
       "en": "Hacker News, 2026"
     },
     "rev:solidcraft:note:solidworks-files": {
-      "h": "593ab84e4e69",
-      "en": "SolidCraft’s file guide lists no native SLDPRT or SLDASM reader. Ask for a STEP copy."
+      "h": "daed8c61daed",
+      "en": "Ask for a STEP copy of an SLDPRT part or SLDASM assembly."
     },
     "rev:solidcraft:note:ai-assistant": {
       "h": "d4ab61caf59c",
@@ -375,8 +403,8 @@
       "en": "SOLIDWORKS includes basic milling with a subscription and sells more advanced machining separately. SolidCraft lists machining as planned."
     },
     "rev:solidcraft:note:product-renders": {
-      "h": "e2a9c11a146b",
-      "en": "SOLIDWORKS includes Visualize with Professional and Premium, not with the Standard plan. SolidCraft documents a built-in Render workspace."
+      "h": "9dcb8a6c8500",
+      "en": "SOLIDWORKS includes Visualize with Professional and Premium, not with the Standard plan. SolidCraft includes the Render workspace."
     },
     "rev:solidcraft:note:interference": {
       "h": "9d6428018cc1",
@@ -403,8 +431,8 @@
       "en": "Both make drawing sheets with several views and dimensions."
     },
     "rev:solidcraft:note:step-files": {
-      "h": "e969f9b6aa02",
-      "en": "SolidCraft’s file guide lists STEP import and export. You can add features to an imported shape, but it lacks the original sketches and mates."
+      "h": "5c0745baf1fa",
+      "en": "SolidCraft can read and write STEP files. You can add features to an imported shape, but it lacks the original sketches and mates."
     },
     "rev:solidcraft:note:configurations": {
       "h": "74206ed3dcb4",
@@ -455,8 +483,8 @@
       "en": "Needs the Premium plan."
     },
     "orig:solidworks:perf.summary": {
-      "h": "3546f6b7f508",
-      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job. We timed one model, so other designs may differ."
+      "h": "7f773333251b",
+      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",

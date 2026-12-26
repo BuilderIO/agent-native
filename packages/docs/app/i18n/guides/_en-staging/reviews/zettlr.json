@@ -7,12 +7,12 @@
       "en": "Zettlr review: is it a good free Typora alternative for long writing in 2027?"
     },
     "rev:zettlr:edition": {
-      "h": "2a1a6275fbc2",
-      "en": "Tested December 2026 · Zettlr 4.11.1 · On a Mac and on Linux"
+      "h": "7d8bff4b2ca6",
+      "en": "Tested December 2026 on Mac and Linux"
     },
     "rev:zettlr:intro": {
-      "h": "d19b1bd6ec65",
-      "en": "Zettlr is a free Markdown editor for longer work, with tools for citations, chapters, linked notes and Word files."
+      "h": "3f4e8fe0dee4",
+      "en": "Zettlr is a free Markdown editor for longer work, for writers whose drafts grow into chapters with sources to cite. Citations, linked notes and whole-document export come built in; short pieces need less machinery."
     },
     "rev:zettlr:choice": {
       "h": "644461021962",
@@ -55,12 +55,12 @@
       "en": "Zettlr is a free, open-source writing app for papers, theses and books, with citations, chapters and linked notes in one place. Before you export to Word or PDF, check what it does to linked note names."
     },
     "rev:zettlr:v.intro": {
-      "h": "66b6c0f4c90b",
-      "en": "**Zettlr earns its place when a draft grows into chapters and a bibliography.** You can keep each chapter in its own file and look up a source without leaving the page.\n\nFor a short piece, Typora gives you fewer settings to think about. In Zettlr, start by turning on autosave."
+      "h": "93947f36be79",
+      "en": "**Zettlr earns its place when a draft grows into chapters and a bibliography.** You can keep each chapter in its own file and look up a source without leaving the page.\n\nFor a short piece, Typora gives you fewer settings to think about."
     },
     "rev:zettlr:v.good[0]": {
-      "h": "4ca1a15eeadf",
-      "en": "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the list of references. Zettlr’s guide shows how to use a library saved from Zotero. Typora has no Zotero link of its own."
+      "h": "d7294135eea2",
+      "en": "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the reference list from a Zotero library. Typora has no Zotero link of its own."
     },
     "rev:zettlr:v.good[1]": {
       "h": "c2a219f04f04",
@@ -75,8 +75,8 @@
       "en": "**Autosave is off at first.** A forced quit on Linux loses unsaved work. Turn autosave on before you write anything."
     },
     "rev:zettlr:v.bad[1]": {
-      "h": "df52c81abfa8",
-      "en": "**Linked names can vanish from your finished document.** Zettlr’s code shows that its default settings remove links written as [[note name]] completely when you export. The settings also have a choice called “Unlink internal links”. Read the finished document before you send it."
+      "h": "eef5d80fe0c7",
+      "en": "**Linked names can vanish from your finished document.** By default, export removes [[note name]] links completely, so read the finished document before you send it and check the “Unlink internal links” setting."
     },
     "rev:zettlr:v.bad[2]": {
       "h": "09f19f01898c",
@@ -107,8 +107,8 @@
       "en": "Zettlr with a drawing, a diagram and a ring that shows 46 of 50 words written"
     },
     "rev:zettlr:method[0][0]": {
-      "h": "26a1c2e88350",
-      "en": "We used Zettlr 4.11.1 in December 2026, on a Mac and on Linux (Debian 13). On the Mac we opened a guide in four chapters, searched it and looked at the export window."
+      "h": "e0f24061c343",
+      "en": "We used Zettlr 4.11.1 in December 2026, on a Mac and on Linux (Debian 13). On the Mac we opened a guide in four chapters, searched it and looked at the export window. On Linux, 3 of 18 files passed in Zettlr; Typora itself got 7 of them right."
     },
     "rev:zettlr:method[1][0]": {
       "h": "b168687e489c",
@@ -151,8 +151,8 @@
       "en": "3 of 18 passed on Linux"
     },
     "rev:zettlr:compat.table.row[0].c[1]": {
-      "h": "a6cf2e448096",
-      "en": "Both use ordinary Markdown files, so there’s nothing to convert, and Typora can still open them. On Linux, 3 of 18 public files passed in Zettlr. Typora itself got 7 of them right. Your Typora theme stays behind."
+      "h": "aa7024c67cc9",
+      "en": "Both use ordinary Markdown files, so there’s nothing to convert, and Typora can still open them. Your Typora theme stays behind."
     },
     "rev:zettlr:compat.table.row[1].c[0]": {
       "h": "8076713c53ab",
@@ -175,8 +175,8 @@
       "en": "Does Zettlr work with Zotero?"
     },
     "rev:zettlr:story:citations-in-zettlr.body": {
-      "h": "6bf663a9f97b",
-      "en": "**Yes, and it’s a strong reason to choose Zettlr for a thesis.** Type @ and part of a name to bring up a book, then press Tab to add it.\n\nThe books you’ve cited are listed beside your page, and Zettlr’s guide says the finished list appears in your school’s or journal’s style when you export. Typora has no Zotero link of its own.\n\n**Zotero needs some setup first.** You save your library to a file, and a free Zotero add-on called Better BibTeX can keep that file up to date if you choose “Keep updated”.\n\nWe tried the suggestions on Linux with a small file of books, not with Zotero itself. While you write, citations always look the same, so export a page early to check the style."
+      "h": "a0e4b6e9c93f",
+      "en": "**Yes, and it’s a strong reason to choose Zettlr for a thesis.** Type @ and part of a name to bring up a book, then press Tab to add it.\n\nThe books you’ve cited are listed beside your page, and Zettlr’s guide says the finished list appears in your school’s or journal’s style when you export. Typora has no Zotero link of its own.\n\n**Zotero needs some setup first.** You save your library to a file, and a free Zotero add-on called Better BibTeX can keep that file up to date if you choose “Keep updated”.\n\nWe tried the suggestions with a small book file on Linux, not with Zotero itself, and citations look the same while you write, so export a page early to check the style."
     },
     "rev:zettlr:story:citations-in-zettlr.img[0].alt": {
       "h": "26a94bbb8bcd",
@@ -287,8 +287,8 @@
       "en": "Is Zettlr still being updated?"
     },
     "rev:zettlr:qa[1][1]": {
-      "h": "aaf5b70e7bed",
-      "en": "Yes, almost every month. Version 4.11.1 came out on December 11, 2026. It fixed a security hole, and so did 4.11.0, so keep Zettlr up to date. It no longer runs on macOS 12."
+      "h": "821ce77649e1",
+      "en": "Yes, almost every month, most recently in December 2026. Recent releases fixed security holes, so keep Zettlr up to date; it no longer runs on macOS 12."
     },
     "rev:zettlr:qa[1][2]": {
       "h": "c20d93274603",
@@ -311,8 +311,8 @@
       "en": "Can Zettlr open my Obsidian notes?"
     },
     "rev:zettlr:qa[3][1]": {
-      "h": "da0e0b61f504",
-      "en": "Yes, by opening the same folder. Pictures linked Obsidian’s own way won’t show until you rewrite those links the standard way. A setting in Obsidian does that for new ones. Obsidian’s add-ons don’t carry over."
+      "h": "adfe81b6a27d",
+      "en": "Yes, by opening the same folder. Pictures linked Obsidian’s own way won’t show until links are rewritten the standard way (an Obsidian setting does that for new ones), and Obsidian’s add-ons don’t carry over."
     },
     "rev:zettlr:qa[3][2]": {
       "h": "82efeff86b6d",

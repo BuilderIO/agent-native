@@ -15,8 +15,8 @@
       "en": "A free, early inbox for the Gmail account you already have"
     },
     "rev:mail:reason": {
-      "h": "db4436b41b34",
-      "en": "**It works with the Gmail account you already have, so you can keep using Gmail beside it.** One account, a quieter list, and conversations you can move through from the keyboard."
+      "h": "a6de646c2b64",
+      "en": "Agent-Native Mail is a free, early inbox for the Gmail account you already have, for people who find Gmail’s page too busy and want to move through conversations from the keyboard. Keep Gmail beside it: we haven’t confirmed a phone app, offline mail or several accounts in one list yet, and it is our own app."
     },
     "rev:mail:headline": {
       "h": "aaec1702d1d7",
@@ -151,8 +151,8 @@
       "en": "Gmail only"
     },
     "rev:mail:compat.table.row[1].c[1]": {
-      "h": "2ac1200125bc",
-      "en": "The version live on December 23, 2026 connects only to Gmail, not Outlook, iCloud or Yahoo."
+      "h": "8b7584a6d9bd",
+      "en": "Connects only to Gmail, not Outlook, iCloud or Yahoo."
     },
     "rev:mail:compat.table.row[2].c[0]": {
       "h": "bc1c29a467ae",

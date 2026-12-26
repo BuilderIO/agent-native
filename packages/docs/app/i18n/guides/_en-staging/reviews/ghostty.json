@@ -11,12 +11,12 @@
       "en": "Checked December 2026 · Ghostty 1.4.0 · Mac and Linux"
     },
     "rev:ghostty:intro": {
-      "h": "428bafb06a7b",
-      "en": "Ghostty is a free, open-source terminal for Mac and Linux, for people who know their shell and want tabs, panes and search with no account and nothing to set up. What you give up is Warp’s help: no boxes around commands, no shared links, and settings you change by editing a text file."
+      "h": "9b40fcd663db",
+      "en": "Ghostty puts tabs, split panes and search within reach as soon as you open a terminal. What you give up is Warp’s help: no boxes around commands, no shared links, and settings you change by editing a text file."
     },
     "rev:ghostty:choice": {
-      "h": "5f459ed62f60",
-      "en": "A free, open-source Warp alternative for Mac and Linux"
+      "h": "3b70a85d663a",
+      "en": "A free, open-source alternative to Warp"
     },
     "rev:ghostty:reason": {
       "h": "60f31acc5b80",
@@ -55,12 +55,12 @@
       "en": "**Ghostty’s code changed every month from June through November 2026.** But stable updates came out in only two months of the year through November: March and October. That’s why its Development grade is low."
     },
     "rev:ghostty:desc": {
-      "h": "b050a5b50bdf",
-      "en": "Ghostty is a free, open-source terminal for Mac and Linux with tabs, panes and search. You don’t need an account.\n\nHelp writing commands, sharing blocks and a Windows version are where Warp differs."
+      "h": "1532235a59d7",
+      "en": "Ghostty is a free terminal with tabs, split panes and search. See how it compares with Warp for everyday commands and team workflows."
     },
     "rev:ghostty:v.intro": {
-      "h": "f6789caad6fa",
-      "en": "Ghostty is a free terminal for Mac and Linux. Unlike Warp, it leaves writing commands to you and your shell.\n\nBoth work without an account."
+      "h": "de1c5d2aad50",
+      "en": "Ghostty suits people who already know their shell and want a terminal they can use right away. Warp offers more help writing commands and sharing the results with teammates."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",

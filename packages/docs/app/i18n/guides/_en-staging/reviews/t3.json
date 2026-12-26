@@ -11,12 +11,12 @@
       "en": "Checked December 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows and Linux"
     },
     "rev:t3:intro": {
-      "h": "df7bf7a2fc70",
-      "en": "T3 Code brings the coding agents that need your attention to the top of one inbox, even when you’re checking in from your phone."
+      "h": "2e7abc3da21b",
+      "en": "T3 Code is a free, open-source inbox for coding agents on Mac, Windows and Linux, with phone apps, for people juggling several agent jobs who want the one needing an answer at the top. It has no hosted version, so agents stop when your computer does, unlike Conductor Cloud."
     },
     "rev:t3:choice": {
-      "h": "377b48ec9199",
-      "en": "A free, open-source alternative to Conductor for Mac, Windows and Linux"
+      "h": "1bacb52c602f",
+      "en": "A free, open-source alternative to Conductor"
     },
     "rev:t3:reason": {
       "h": "2a7e1fa2f515",
@@ -35,8 +35,8 @@
       "en": "If you often have several agents running, T3 Code’s list saves you from checking on each one. Whatever needs you is at the top."
     },
     "rev:t3:snag": {
-      "h": "d9b40e783581",
-      "en": "Can’t find the commit and pull request buttons? In Settings, open Appearance, then Thread details, and turn on Git actions."
+      "h": "ee1c39665ce0",
+      "en": "Commit and pull request buttons can be turned on in Settings if you don’t see them."
     },
     "rev:t3:comparison": {
       "h": "534db43a5b9c",
@@ -55,8 +55,8 @@
       "en": "**T3 Code shipped an update every full month from April through November 2026.** It first came out in March. Conductor shipped updates in all twelve months checked."
     },
     "rev:t3:desc": {
-      "h": "17ab78345e18",
-      "en": "T3 Code is a free, open-source inbox for your coding agents on Mac, Windows and Linux, with phone apps for iPhone and Android. It has no hosted version, so agents stop when your computer does."
+      "h": "c4ed7ec60673",
+      "en": "T3 Code brings your coding agents into one inbox. You can follow their work from your phone, but your computer has to stay on."
     },
     "rev:t3:v.intro": {
       "h": "b1ccfc51af1e",
@@ -67,8 +67,8 @@
       "en": "**You can change agents in the middle of a job.** T3 Code’s docs say you can start with Claude Code and hand the conversation to Codex. Long chats get shortened and attachments stay behind, so send any files the next agent needs."
     },
     "rev:t3:v.good[1]": {
-      "h": "bb046b78a2c5",
-      "en": "**You can answer an agent from your phone.** There are versions for Mac, Windows and Linux, and apps for iPhone and Android. From your phone you can start a task, read the changes and approve an agent’s next step.\n\nConductor needs a Mac, and its phone app is for iPhone only."
+      "h": "834059bf8d71",
+      "en": "**You can answer an agent from your phone.** On iPhone or Android, you can start a task, read the changes and approve an agent’s next step.\n\nConductor needs a Mac, and its phone app is for iPhone only."
     },
     "rev:t3:v.good[2]": {
       "h": "b01cd19ac5f2",
@@ -243,8 +243,8 @@
       "en": "T3 Code on a computer and an iPhone, where an agent asks permission to run a command"
     },
     "rev:t3:story:phone.b[2].t[0]": {
-      "h": "76d5d83ca640",
-      "en": "To set it up, turn on T3 Connect under Sharing & access on your computer, then sign in with the same account on your phone or iPad. You can reach up to three computers for free, and your phone doesn’t count toward that limit."
+      "h": "832616dcd9f1",
+      "en": "T3 Connect links your phone to your computer when you sign in with the same account on both. You can reach up to three computers for free, and your phone doesn’t count toward that limit."
     },
     "rev:t3:story:phone.b[3].t[0]": {
       "h": "1d6787a68b54",
