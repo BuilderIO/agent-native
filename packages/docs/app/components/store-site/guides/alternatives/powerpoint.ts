@@ -292,10 +292,10 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     "google-slides": {
       intro:
-        "Google Slides is Google’s presentation app in the browser, for editing together with other people.",
+        "Google Slides is Google’s presentation app in the browser, for editing together with other people. We haven’t tried Google Slides yet.",
       review: {
         intro:
-          "**Slides is where a deck gets built together in a browser, then saved as a PowerPoint file.** We haven’t tried Google Slides yet.",
+          "**Slides is where a deck gets built together in a browser, then saved as a PowerPoint file.**",
         good: [
           "**Your PowerPoint file stays a PowerPoint file.** Upload it to Drive and edit it in Slides: Google says changes auto-save to the file in its original Office format, so a colleague in PowerPoint still gets a .pptx, not a conversion.",
           "**Several people can build it at once, with comments and a way back.** Collaborators can edit, comment and take assigned tasks in real time, and version history shows who changed what, in color, with one-click restore of an earlier version.",
