@@ -1850,8 +1850,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "pireel-import-captions": {
     intro:
       "Place a local SRT file directly on the timeline as editable timed captions, with no transcription step. Import asks before replacing current captions and keeps cue times on the edited timeline.",
-    points: [
-      "SRT files under 2 MB only; one Undo restores the previous captions together.",
+        points: [
+      "You can import SRT files under 2 MB, and one Undo restores the previous captions together.",
       "A cue crossing a cut lands on the clip with the longest overlap.",
       "Cues outside the footage are skipped, and a caption may hold briefly before the next one.",
     ],
@@ -1861,8 +1861,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "pireel-correct-all": {
     intro:
       "Fix a misspelled name or phrase everywhere it appears in captions, without changing timing or the recording. See the match count before you apply, and undo all changes in one step.",
-    points: [
-      "Optional match-case search over literal text within each caption.",
+        points: [
+      "You can optionally match case while searching the literal text within each caption.",
       "Changes that would leave a caption empty are skipped.",
       "A phrase wrapped across two caption lines is counted but left unchanged.",
     ],
