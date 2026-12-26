@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "bd117cdab678",
-      "t": "Sibelius, MuseScore Studio und LilyPond verwandeln alle eine vollständige Partitur in Stimmen für jeden Spieler. **MuseScore Studio arbeitet weitgehend wie Sibelius, kostenlos. In LilyPond tippen Sie die Musik als Text.** Können Sie Ihre Partitur mitnehmen, und wird die Seite während einer Pause noch umblättern?"
+      "h": "bac526e4d145",
+      "t": "**MuseScore Studio ist für die meisten, die Sibelius verlassen, die kostenlose Wahl.** Sie klicken Noten auf eine Seite oder spielen sie ein, und jeder Spieler bekommt weiterhin eine verknüpfte Stimme. LilyPond passt zu Ihnen, wenn Sie Ihre Musik lieber eintippen und vor allem Wert auf das Aussehen der gedruckten Seite legen."
     },
     "alt:sibelius:overview": {
-      "h": "e4b2152a44ea",
-      "t": "MuseScore Studio arbeitet weitgehend wie Sibelius und ist in jeder Größe kostenlos, von einer Schulband bis zu mehr als acht Systemen, mit Noten, die auf die Seite geklickt oder getippt werden. LilyPond mit Frescobaldi verwandelt getippten Text in die gedruckte Seite, was zu Menschen passt, denen es am meisten darauf ankommt, wie diese Seite aussieht. Das Risiko beim Wechsel liegt in den Dateien: Eine Partitur, die eine andere Person bearbeiten muss, braucht MusicXML aus einer kostenpflichtigen Sibelius-Ausgabe, und nach LilyPond verschobenes MusicXML braucht oft Reparaturen. Sibelius-Dateien sind das, was ein Verlag, ein Kopist oder ein Ensemble erwarten könnte, und bereits genehmigte und in der Probe befindliche Stimmen bleiben in ihren Originaldateien."
+      "h": "a9d667f9ec6d",
+      "t": "MuseScore Studio ist für Gruppen jeder Größe kostenlos. LilyPond ist ebenfalls kostenlos, bedeutet aber eine viel größere Umstellung, und Scores, die Sie dorthin übertragen, müssen oft repariert werden. **Bleiben Sie bei Sibelius, wenn ein Verlag oder Notenkopist dessen Dateien erwartet.** Keine der beiden kostenlosen Apps kann sie öffnen, und nur eine kostenpflichtige Sibelius-Edition kann das MusicXML exportieren, das Sie für den Wechsel brauchen."
     },
     "alt:sibelius:orig.intro": {
       "h": "5ec7fbfcbfaf",
@@ -89,8 +89,8 @@
       "t": "Ein Nutzer, der seine Wahl von Sibelius bereut"
     },
     "alt:sibelius:app:musescore.intro": {
-      "h": "6713769749fe",
-      "t": "MuseScore Studio ist eine kostenlose Open-Source-Notations-App für Mac, Windows und Linux. **Dieselbe kostenlose Ausgabe kommt mit mehr als acht Systemen zurecht**, sodass eine Schulband und eine Sinfonie dieselben Werkzeuge bekommen."
+      "h": "56c2e191a333",
+      "t": "MuseScore Studio ist eine kostenlose Open-Source-App zum Schreiben von Noten. **Es gibt keine Beschränkung auf acht Notensysteme**, sodass eine Schulband und ein Symphonieorchester dieselben Werkzeuge nutzen können."
     },
     "alt:sibelius:app:musescore.slides[0].alt": {
       "h": "c6f892327bd5",
@@ -101,12 +101,12 @@
       "t": "Die Cellostimme der Großen Fuge in MuseScore Studio, mit einem Tab für jeden der vier Spieler"
     },
     "alt:sibelius:app:musescore.rev.intro": {
-      "h": "8458dc88d8a5",
-      "t": "In MuseScore Studio können Dirigent und Spieler alle dieselbe kostenlose App nutzen, und die Stimme jedes Spielers zeigt, wo er die Seite umblättern muss."
+      "h": "390057f5b54a",
+      "t": "MuseScore Studio eignet sich für Lehrkräfte, Arrangeure und gemeinschaftliche Gruppen, weil alle den Score kostenlos öffnen können. Sie schreiben ihn einmal, und jeder Spieler erhält eine damit verknüpfte Stimme."
     },
     "alt:sibelius:app:musescore.rev.good[0]": {
-      "h": "6d117accbb06",
-      "t": "**Eine Änderung in der Partitur erreicht die Stimmen.** Die Stimme jedes Spielers öffnet sich in ihrem eigenen Tab, verknüpft mit der vollständigen Partitur. Wir haben alle vier Stimmen aus Beethovens Großer Fuge erstellt und konnten direkt zur Cellostimme wechseln."
+      "h": "6c8198835648",
+      "t": "**Eine Änderung im Score wird in die Stimmen übernommen.** Die Stimme jedes Spielers öffnet sich in einem eigenen Tab und ist mit dem vollständigen Score verknüpft. Bei einem Streichquartett können Sie direkt zur Cellostimme wechseln und sehen, was dieser Spieler erhält."
     },
     "alt:sibelius:app:musescore.rev.good[1]": {
       "h": "a82f60b7ffb4",
@@ -121,8 +121,8 @@
       "t": "**Skizzieren kann sich starr anfühlen.** Ein Musiker fand es schwer zu experimentieren, während er die richtige Anzahl von Schlägen in jedem Takt behielt."
     },
     "alt:sibelius:app:musescore.rev.bad[1]": {
-      "h": "b6ea3d649b90",
-      "t": "**Die Seitenumblätter brauchen Ihre Aufmerksamkeit.** Der Mod Seitenumblättern prüfen weist auf kurze Pausen hin. Sie entscheiden, wohin Sie die Umbrüche in jeder Stimme verschieben."
+      "h": "cbb2d1646df1",
+      "t": "**Die Seitenwechsel müssen Sie im Blick behalten.** Der Mod Check page turns weist auf kurze Pausen hin, aber die Umbrüche müssen Sie in jeder Stimme selbst verschieben."
     },
     "alt:sibelius:app:musescore.rev.q[0].text": {
       "h": "0b88937225ce",
@@ -169,8 +169,8 @@
       "t": "Ein Nutzer zum Verschieben von Dateien in beide Richtungen"
     },
     "alt:sibelius:app:lilypond.intro": {
-      "h": "b027031eb108",
-      "t": "LilyPond ist ein kostenloses Open-Source-Programm, das Musik aus **getipptem Text** sticht, und Frescobaldi ist ein Editor, der zum Tippen dieses Textes gemacht ist. **Es gibt kein Anklicken von Noten auf ein System.**"
+      "h": "311d09e226d7",
+      "t": "LilyPond ist ein kostenloses Open-Source-Programm, das Musik aus eingegebenem Text setzt. Frescobaldi ist ein Editor, der speziell für die Eingabe dieses Textes entwickelt wurde. **Noten lassen sich nicht durch Klicken auf ein Notensystem eingeben.**"
     },
     "alt:sibelius:app:lilypond.slides[0].alt": {
       "h": "be6bc0aab1b9",
@@ -181,32 +181,32 @@
       "t": "Chopins Präludium in c-Moll links als LilyPond-Text in Frescobaldi, mit der fertigen einseitigen Klavierpartitur rechts"
     },
     "alt:sibelius:app:lilypond.rev.intro": {
-      "h": "6ae9ad68aec2",
-      "t": "Dies ist der große Unterschied zu Sibelius und MuseScore Studio. Sie schreiben Noten als Buchstaben und Wörter in eine Textdatei, dann verwandelt LilyPond diesen Text in die gedruckte Seite."
+      "h": "13d7e9e125bd",
+      "t": "LilyPond eignet sich für Menschen, die gern mit Text arbeiten und dasselbe Stück oft überarbeiten. Sie schreiben Noten als Buchstaben und Wörter, dann setzt LilyPond sie als gedruckte Seite."
     },
     "alt:sibelius:app:lilypond.rev.good[0]": {
-      "h": "8b64559188f1",
-      "t": "**Eine Textdatei speist Partitur und jede Stimme.** Partitur und Stimmen kommen aus einer einzigen Eingabedatei, sodass eine Notenänderung immer Partitur und Stimmen betrifft."
+      "h": "3db2b2645f14",
+      "t": "**Eine Textdatei liefert den Score und jede Stimme.** Ändern Sie eine Note einmal, ändert sie sich im vollständigen Score und in der Stimme des Spielers."
     },
     "alt:sibelius:app:lilypond.rev.good[1]": {
-      "h": "b23315231d59",
-      "t": "**Die gedruckte Seite ist die Hauptaufgabe.** Sein Stich zielt auf traditionelles klassisches Musiklayout, und mit eingeschaltetem Seitenumbruch fallen Umbrüche nur dort, wo Sie eine geeignete Stelle markieren oder wo ein langer notenloser Abschnitt gefunden wird."
+      "h": "faa465ab41ba",
+      "t": "**Die gedruckte Seite steht im Mittelpunkt.** LilyPond orientiert sich am Aussehen traditioneller klassischer Notengravur. Seitenwechsel können außerdem auf lange Pausen oder auf von Ihnen markierte Stellen beschränkt werden."
     },
     "alt:sibelius:app:lilypond.rev.good[2]": {
-      "h": "c3c23b3fc08b",
-      "t": "**Nichts wird für eine kostenpflichtige Ausgabe zurückgehalten.** Beide Teile sind freie Software ohne Systemgrenze, und Frescobaldi ist dafür gemacht, auf Linux, macOS und Windows zu laufen."
+      "h": "224c7a8e2c04",
+      "t": "**Nichts bleibt einer kostenpflichtigen Edition vorbehalten.** Es gibt keine Begrenzung der Notensysteme, und sowohl LilyPond als auch der Frescobaldi-Editor sind kostenlos."
     },
     "alt:sibelius:app:lilypond.rev.bad[0]": {
       "h": "f4da75d52c37",
       "t": "**Sie tippen Musik ein, statt sie anzuklicken.** Frescobaldi ist ein Texteditor für LilyPond-Dateien. Wenn Sie auf eine Note klicken, springt der Cursor zu ihrem Text. Wer Melodien mit der Maus nach Gehör skizziert, merkt diesen Unterschied jeden Tag."
     },
     "alt:sibelius:app:lilypond.rev.bad[1]": {
-      "h": "0edfc48768e9",
-      "t": "**Rechnen Sie damit, importierte Partituren nachzubessern.** Nur eine der 20 MusicXML-Partituren, die wir mit LilyPonds Konverter getestet haben, wurde korrekt übernommen: Bei fünfzehn gab es Fehler, etwa fehlende Haltebögen oder Text unter der falschen Note, und bei vier erschien gar keine Seite. Frescobaldi importiert ebenfalls mit LilyPonds Werkzeugen, und der eigene MusicXML-Export ist experimentell."
+      "h": "058d2f4e03d9",
+      "t": "**Rechnen Sie damit, übertragene Scores reparieren zu müssen.** Bei den meisten Scores, die wir ausprobiert haben, gab es Fehler wie fehlende Haltebögen oder Wörter unter der falschen Note. Bei einigen wurde gar keine Seite angezeigt. Der Export eines Scores zurück als MusicXML ist weiterhin experimentell."
     },
     "alt:sibelius:app:lilypond.rev.bad[2]": {
-      "h": "b9b72db0f5e4",
-      "t": "**Sie prüfen die Seite, indem Sie sie erneut erstellen.** Frescobaldis eigener Ablauf ist: tippen, die Tasten drücken, um LilyPond auszuführen, Fehler beheben, dann erneut ausführen, um die neue Seite zu sehen."
+      "h": "ac50e4bf2522",
+      "t": "**Sie prüfen die Seite, indem Sie sie neu erstellen.** Sie tippen, führen LilyPond aus, beheben eventuelle Fehler und führen es erneut aus, um die neue Seite zu sehen."
     },
     "alt:sibelius:app:lilypond.rev.qa[0].q": {
       "h": "9ab24005cdbf",
@@ -289,8 +289,8 @@
       "t": "In Tabs verknüpfte Stimmen"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "47abfdcce3ee",
-      "t": "Acht von 12 mittelalterlichen Partituren, die aus Sibelius exportiert wurden, behielten in MuseScore ihre Stimmen, Takte, Noten und Liedtexte. Bei einer Partitur gingen zwei Liedtexteinträge verloren. Bei drei weiteren Partituren brach MuseScores Konverter ab. Als wir MuseScore anwiesen, Partiturwarnungen zu ignorieren, änderte es in allen drei Partituren einige Notenlängen und ließ in einer davon 24 Liedtexteinträge weg. Vergleichen Sie Text und Seitenwechsel mit einem Ausdruck."
+      "h": "156ffadce363",
+      "t": "Bei den meisten aus Sibelius exportierten Scores blieben Stimmen, Noten und Liedtexte erhalten. Bei einem fehlten einige Wörter, und drei ließen sich nur öffnen, wenn wir Warnungen ignorierten. Dabei änderten sich manche Notenlängen. Vergleichen Sie Noten, Wörter und Seitenwechsel mit einem Ausdruck."
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -313,20 +313,20 @@
       "t": "Sibelius ist eine Marke von Avid. Avid ist nicht mit diesem Leitfaden verbunden."
     },
     "cmp:sibelius:takeaway": {
-      "h": "f48c637d3294",
-      "t": "**Wählen Sie MuseScore Studio**, wenn Sie unterrichten, für eine Schul- oder Gemeindegruppe arrangieren oder für mehr als acht Notensysteme schreiben und dafür nichts bezahlen möchten. Am einfachsten ist es, dort ein neues Stück zu beginnen.\n\n**Wählen Sie LilyPond mit Frescobaldi**, wenn Sie Ihre Musik gern als Text eingeben, eine Datei oft überarbeiten und vor allem Wert auf das Aussehen der gedruckten Partitur und Stimmen legen. Der Wechsel von Sibelius ist deutlich spürbar, denn die Noten werden nicht wie dort angeklickt.\n\nFür neue Partituren eignet es sich besser als für alte, da die meisten Partituren, die wir importiert haben, nachgebessert werden mussten.\n\n**Bleiben Sie bei Sibelius**, wenn ein Verlag, ein Kopist oder ein Ensemble Sibelius-Dateien erwartet oder Ihre Stimmen bereits freigegeben sind und geprobt werden.\n\n**Nutzen Sie Sibelius noch eine Weile**, wenn Sie ein Regal voller alter Partituren haben. Exportieren Sie jede davon als MusicXML, solange Sie noch eine kostenpflichtige Edition haben, und zusätzlich als PDF, falls Ihre Edition das erlaubt."
+      "h": "746987e87684",
+      "t": "**Wählen Sie MuseScore Studio, wenn Sie unterrichten, für eine Schul- oder Gemeinschaftsgruppe arrangieren oder für mehr als acht Notensysteme schreiben** und dafür nichts bezahlen möchten. Ein neues Stück dort zu beginnen, ist der einfache Einstieg.\n\nWählen Sie LilyPond mit Frescobaldi, wenn Sie Ihre Musik gern als Text eingeben, eine Datei viele Male überarbeiten und vor allem Wert auf das Aussehen des gedruckten Scores und der Stimmen legen. Das ist eine echte Umstellung gegenüber dem Klicken auf Noten in Sibelius und keine ähnliche Oberfläche.\n\nFür neue Scores eignet es sich besser als für alte, denn die meisten Scores, die wir dorthin übertragen haben, mussten repariert werden.\n\nBleiben Sie bei Sibelius, wenn ein Verlag, Notenkopist oder Ensemble Sibelius-Dateien erwartet oder Ihre Stimmen bereits freigegeben sind und geprobt werden.\n\nBehalten Sie Sibelius noch eine Weile, wenn Sie ein Regal voller alter Scores haben. Exportieren Sie jeden davon als MusicXML, solange Sie noch eine kostenpflichtige Edition nutzen, und zusätzlich als PDF, falls Ihre Edition das kann."
     },
     "cmp:sibelius:method": {
-      "h": "754a34aad244",
-      "t": "Sibelius ist die Referenz für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl.\n\nSibelius, MuseScore Studio und LilyPond wurden danach verglichen, was sie können, was Nutzer darüber sagen, was sie kosten und wie aktiv die beiden kostenlosen Optionen weiterentwickelt werden. LilyPond und Frescobaldi teilen sich eine Zeile. Ein Monat zählt daher, wenn eines der beiden Programme eine Veröffentlichung hatte.\n\nDie Funktionsbewertungen beruhen auf der Nutzung von MuseScore Studio, seinem Quellcode und den Hilfeseiten beider Hersteller. Abgesehen vom unten beschriebenen MusicXML-Test haben wir die Bewertungen für LilyPond und Frescobaldi anhand ihrer Handbücher, Anleitungen und ihres Quellcodes vorgenommen.\n\nFür die Abbildungen haben wir unter Linux in Frescobaldi einen Bach-Choral und ein Chopin-Präludium geöffnet. Die anderen Programme haben wir nicht selbst ausprobiert, daher ist dort keine Zeile als getestet markiert.\n\nApp-Store-Bewertungen der Sibelius-App für iPhone und iPad lassen wir außen vor. Beschwerden, die sich ausschließlich auf musescore.com beziehen, eine separate Website, werden MuseScore Studio nicht angelastet.\n\nBei einer Prüfung über die Befehlszeile behielt MuseScore Studio die transponierten Noten bei, als es seine eigene kurze MusicXML-Partitur erneut öffnete.\n\nWir haben 20 MusicXML-Partituren mit LilyPond 2.24.4 unter Linux verarbeitet, und zwar mit dem Debian-Paket, nicht mit der neuesten Version, und dessen Konverter musicxml2ly. Die Partituren sind veröffentlichte OpenScore-Lieder-Dateien (CC0 auf GitHub), die in MuseScore geschrieben wurden. MuseScore Studio 4.7.8 exportierte sie als MusicXML, nicht Sibelius.\n\nFrescobaldi importiert MusicXML mit demselben Werkzeug musicxml2ly. Wir haben Takte, Stimmen, Noten, Tonarten, Taktarten, Text und Dynamik per Skript mit jeder MusicXML-Datei verglichen und anschließend bis zu acht Seiten jeder Partitur angesehen, von der überhaupt Seiten erzeugt wurden.\n\nEine Partitur wurde korrekt übernommen. Bei fünfzehn gab es Fehler, und bei vier erschien keine Seite, weil der Konverter abbrach oder Text schrieb, den LilyPond nicht lesen konnte.\n\nIn drei Partituren wurden gestrichelte Linien nach Wörtern wie „cresc.“ oder „ritard.“ als Triller gedruckt. Dieser Test prüft den Import einer Partitur, nicht in LilyPond geschriebene Partituren.\n\nMuseScore Studio haben wir separat mit einem anderen Partiensatz getestet. 8 von 12 mittelalterlichen Partituren, die aus Sibelius 7.5.1 als MusicXML exportiert wurden, behielten ihre Stimmen, Takte, Noten und Liedtexte in MuseScore Studio 4.7.8 unter Linux. Bei einer Partitur gingen zwei Liedtexteinträge verloren. Bei drei weiteren Partituren brach MuseScores Konverter ab. Als wir MuseScore anwiesen, Partiturwarnungen zu ignorieren, änderte es in allen drei Partituren einige Notenlängen und ließ in einer davon 24 Liedtexteinträge weg. Layout, Wiedergabe oder das Zurücksenden von Änderungen an Sibelius haben wir nicht geprüft. Measuring Polyphony, bearbeitet und codiert von Karen Desmond, CC BY 3.0 US. Wir haben die importierten Partituren verglichen, indem wir sie wieder als MusicXML ausgelesen haben. Kleine Rundungsunterschiede zählten als Übereinstimmung, wenn der notierte Rhythmus gleich blieb."
+      "h": "df1eb76655ae",
+      "t": "Sibelius ist der Maßstab für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl.\n\nSibelius, MuseScore Studio und LilyPond wurden danach verglichen, was sie können, was Nutzer über sie sagen, was sie kosten und wie aktiv die beiden kostenlosen Optionen weiterentwickelt werden. LilyPond und Frescobaldi teilen sich eine Zeile, deshalb zählt ein Monat, wenn eines der beiden Programme eine Veröffentlichung hatte.\n\nDie Funktionsbewertungen beruhen auf der Nutzung von MuseScore Studio, seinem Quellcode und den Hilfeseiten beider Hersteller. Abgesehen vom unten beschriebenen MusicXML-Test haben wir die Bewertungen für LilyPond und Frescobaldi ihren Handbüchern, Anleitungen und ihrem Quellcode entnommen.\n\nFür die Abbildungen haben wir in Frescobaldi unter Linux einen Bach-Choral und ein Chopin-Prélude geöffnet. Die anderen Zeilen haben wir nicht selbst ausprobiert, deshalb ist dort keine als getestet markiert. In der Funktionsliste von Frescobaldi sowie in den von uns durchsuchten Handbüchern und im Code von LilyPond und Frescobaldi fanden wir keine Prüfung auf parallele Stimmen.\n\nBewertungen im App Store für Sibelius’ iPhone- und iPad-App lassen wir außen vor. Beschwerden, die sich ausschließlich auf musescore.com beziehen, eine separate Website, zählen wir nicht gegen MuseScore Studio.\n\nBei einer Prüfung über die Kommandozeile behielt MuseScore Studio die transponierten Noten bei, als es seinen eigenen kurzen MusicXML-Score erneut öffnete.\n\nWir haben 20 MusicXML-Scores mit LilyPond 2.24.4 unter Linux verarbeitet, dem Debian-Paket und nicht der neuesten Version, sowie mit dem Konverter musicxml2ly. Die Scores sind veröffentlichte OpenScore-Lieder-Dateien (CC0 auf GitHub), geschrieben in MuseScore; MuseScore Studio 4.7.8 hat sie als MusicXML exportiert, nicht Sibelius.\n\nFrescobaldi importiert MusicXML mit demselben Werkzeug musicxml2ly. Wir haben Takte, Stimmen, Noten, Tonarten, Taktarten, Wörter und Dynamik per Skript mit jeder MusicXML-Datei verglichen und anschließend bis zu acht Seiten jedes Scores angesehen, für den überhaupt Seiten erstellt wurden.\n\nEin Score wurde korrekt ausgegeben. Bei fünfzehn gab es Fehler, und vier lieferten keine Seite, weil der Konverter abbrach oder Text schrieb, den LilyPond nicht lesen konnte.\n\nIn drei Scores wurden gestrichelte Linien nach Wörtern wie „cresc.“ oder „ritard.“ als Triller gedruckt. Dieser Test betrifft das Übertragen eines Scores, nicht das Schreiben von Scores in LilyPond.\n\nMuseScore Studio haben wir separat mit einer anderen Auswahl an Scores getestet. Bei 8 von 12 mittelalterlichen Scores, die aus Sibelius 7.5.1 als MusicXML exportiert worden waren, blieben Stimmen, Takte, Noten und Liedtexte in MuseScore Studio 4.7.8 unter Linux erhalten. Bei einem Score fehlten zwei Liedtext-Einträge.\n\nDer Konverter von MuseScore brach bei drei weiteren Scores ab. Als wir ihn anwiesen, Score-Warnungen zu ignorieren, änderte er bei allen drei einige Notenlängen und ließ bei einem davon 24 Liedtext-Einträge weg.\n\nLayout, Wiedergabe oder das Zurücksenden von Änderungen an Sibelius haben wir nicht geprüft. Measuring Polyphony, bearbeitet und kodiert von Karen Desmond, CC BY 3.0 US.\n\nWir haben die importierten Scores verglichen, indem wir sie wieder als MusicXML auslasen. Kleine Rundungsabweichungen galten als Übereinstimmung, wenn der notierte Rhythmus gleich blieb."
     },
     "cmp:sibelius:row:midi-entry.note": {
       "h": "9dd4c72900dc",
       "t": "MuseScore Studio nimmt Tonhöhen einzeln oder beim Spielen auf. Sibelius nennt das Mitspielen Flexi-time. Frescobaldi erfasst auf einer MIDI-Tastatur gespielte Noten in seinen Text."
     },
     "cmp:sibelius:row:parts.note": {
-      "h": "c4bbc874b4ed",
-      "t": "MuseScore Studio erstellt Stimmen von selbst. In Sibelius hat Artist begrenzte Stimmenbearbeitung und Ultimate die vollen Kontrollen. Avids eigene Seiten sind uneinig, ob die kostenlose Ausgabe überhaupt Stimmen bearbeiten kann. In LilyPond speist dieselbe benannte Musik vollständige Partitur und jede Stimme, sodass eine Änderung jede Stimme erreicht."
+      "h": "cbb3dad28672",
+      "t": "MuseScore Studio erstellt Stimmen automatisch. In Sibelius bietet Artist eingeschränkte Bearbeitungsmöglichkeiten für Stimmen, Ultimate die vollständigen Funktionen. Auf den eigenen Seiten von Avid gibt es widersprüchliche Angaben dazu, ob die kostenlose Edition Stimmen überhaupt bearbeiten kann. In LilyPond werden Änderungen am Text in den Score und die Stimmen übernommen."
     },
     "cmp:sibelius:row:chords-and-lyrics.note": {
       "h": "add1a49335c5",
@@ -361,28 +361,24 @@
       "t": "In Sibelius braucht dies eine kostenpflichtige Ausgabe. LilyPond erstellt eine MIDI-Datei aus einer Partitur, wenn Sie die MIDI-Ausgabe darin einschließen."
     },
     "cmp:sibelius:row:musicxml.note": {
-      "h": "2fb31c367286",
-      "t": "Prüfen Sie Noten, Abstände und Seitenumblätter nach dem Import. In Sibelius brauchen Sie eine kostenpflichtige Ausgabe, um MusicXML zu exportieren. Die kostenlose kann es nur öffnen. Frescobaldi importiert MusicXML mit den Werkzeugen, die LilyPond bereitstellt. Nur eine der 20 Partituren, die wir durch LilyPonds Konverter schickten, kam richtig heraus. MusicXML aus Frescobaldi heraus zu senden ist experimentell."
+      "h": "ba548d41d556",
+      "t": "Prüfen Sie nach dem Import Noten, Abstände und Seitenwechsel. In Sibelius benötigen Sie eine kostenpflichtige Edition, um MusicXML zu exportieren. Die kostenlose Version kann es nur öffnen. Die meisten Scores, die wir nach LilyPond übertragen haben, mussten repariert werden, und der MusicXML-Export von Frescobaldi ist experimentell."
     },
     "cmp:sibelius:row:page-turns.note": {
-      "h": "4af6de88b4eb",
-      "t": "Sibelius Ultimate kann die Seite von selbst nach einer Pause umbrechen und eine Warnung drucken, wo ein Umblättern schwer ist. In MuseScore Studio springt der Mod Seitenumblättern prüfen zu jeder Seite, wo einem Spieler zu wenig Pause bleibt. LilyPond warnt nicht. Wenn Sie seinen Seitenumbruch aktivieren, ist ein Umbruch nur dort erlaubt, wo Sie eine geeignete Stelle markieren oder wo ein langer notenloser Abschnitt gefunden wird, sodass Umblätter in Pausen landen."
+      "h": "86e28937413e",
+      "t": "Sibelius Ultimate kann nach einer Pause automatisch einen Seitenumbruch setzen und bei schwierigen Umbrüchen eine Warnung drucken. In MuseScore Studio springt der Mod Check page turns zu jeder Seite, auf der ein Spieler zu wenig Pause hat. LilyPond gibt keine Warnung aus, kann Seitenwechsel aber auf lange Pausen oder von Ihnen markierte Stellen beschränken."
     },
     "cmp:sibelius:row:parallels.note": {
-      "h": "49fa6d56682a",
-      "t": "Sibelius tut dies mit einem Plug-in, das mit seiner Ultimate-Ausgabe kommt. In MuseScore Studio geht der Mod Parallelen finden sie zwischen zwei Stimmen durch. Wir haben keine Parallelenprüfung in Frescobaldis Funktionsliste oder in den von uns durchsuchten Handbüchern und dem Code von LilyPond und Frescobaldi gefunden."
+      "h": "568e934a814d",
+      "t": "Sibelius erledigt das mit einem Plug-in, das in der Ultimate-Edition enthalten ist. In MuseScore Studio geht der Mod Find parallels die parallelen Stimmen zwischen zwei Stimmen durch. In LilyPond oder Frescobaldi haben wir keine vergleichbare Prüfung gefunden."
     },
     "cmp:sibelius:row:sib-files.note": {
-      "h": "f4e4f713a28b",
-      "t": "Öffnen Sie die Partitur in einer kostenpflichtigen Sibelius-Ausgabe, exportieren Sie MusicXML und öffnen Sie das in MuseScore Studio. LilyPond hat auch keinen Sibelius-Importer. Seine Importwerkzeuge decken MIDI, MusicXML, ABC- und Finale-Dateien ab, nutzen Sie also denselben MusicXML-Weg."
+      "h": "308cd1f31815",
+      "t": "Öffnen Sie den Score in einer kostenpflichtigen Sibelius-Edition, exportieren Sie ihn als MusicXML und öffnen Sie diese Datei in MuseScore Studio. Auch LilyPond hat keinen Sibelius-Importer. Nutzen Sie dort denselben Weg über MusicXML."
     },
     "cmp:sibelius:row:free-staves.note": {
-      "h": "9aaa4fd78b45",
-      "t": "Sibelius First bearbeitet Partituren mit bis zu acht Systemen. LilyPond hat keine Acht-Systeme-Grenze, und ein einzelner Musikausdruck kann jede Größe haben."
-    },
-    "cmp:sibelius:row:linux.note": {
-      "h": "d08780e2a988",
-      "t": "Frescobaldi ist dafür gemacht, auf Linux, macOS und Windows zu laufen."
+      "h": "91d33e212313",
+      "t": "Sibelius First bearbeitet Scores mit bis zu acht Notensystemen. MuseScore Studio und LilyPond haben keine solche Begrenzung."
     },
     "cmp:sibelius:fb[0].love": {
       "h": "f037aed5b27d",
@@ -417,12 +413,12 @@
       "t": "**Sie vermissen reibungslosere Noteneingabe.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "ec90e9fbe0df",
-      "t": "**MuseScore Studio war bei allen drei Aufgaben deutlich schneller.** Unsere 240-taktige Partitur öffnete es in 1.1 Sekunden, LilyPond mit Frescobaldi brauchte 11.6 Sekunden. Die gesamte Partitur um eine große Terz zu transponieren dauerte 0.3 Sekunden statt 13.5, der MIDI-Export 0.3 statt 6.1. LilyPond berechnet nach jeder Änderung alle Seiten neu, und das zählt mit. Sibelius haben wir nicht zeitlich gemessen."
+      "h": "d5131903ea16",
+      "t": "**MuseScore Studio hält beim Bearbeiten Schritt.** Es öffnete einen langen Score in etwa einer Sekunde und änderte die Tonart des gesamten Stücks in etwa einem Drittel einer Sekunde.\n\nLilyPond berechnet nach jeder Änderung jede Seite neu. Beim selben Score dauerte es mehr als zehn Sekunden, bis die neue Tonart erschien. Rechnen Sie also mit einer Pause, wenn Sie eine Korrektur prüfen möchten.\n\nKürzere Stücke können schneller sein, aber wir haben keines gemessen. Sibelius haben wir nicht gemessen."
     },
     "cmp:sibelius:trial.method": {
-      "h": "95c0d45ba058",
-      "t": "Wir haben MuseScore Studio 4.7.8 und LilyPond 2.24.3 mit Frescobaldi 3.3.0 am December 26, 2026 auf demselben Linux-Rechner (8 Kerne) gemessen. Jede App absolvierte nach nicht gemessenen Probedurchläufen drei Durchgänge. Dabei wechselte die Reihenfolge der Apps. Gewertet wurde die mittlere Zeit. Pro Aufgabe werden jeder App 0.1 Sekunden ohne Abzug zugestanden. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Beim Öffnen messen wir ab der Bestätigung der Eingabe (Run beim MusicXML-Import in Frescobaldi, Return im Öffnen-Dialog von MuseScore Studio), bis die fertigen Seiten in einer Bildschirmaufnahme erstmals erscheinen und anschließend zwei Sekunden unverändert bleiben. Diese zwei Sekunden zählen nicht mit. Beim Transponieren messen wir in beiden Apps ab OK im Transponieren-Dialog bis zum selben Ende der Bildschirmaufnahme. In Frescobaldi zählt der zusätzliche Klick auf Engrave nach dem Neuschreiben mit. Beim MIDI-Export messen wir ab dem letzten Klick, bis sich die exportierte Datei nicht mehr verändert. Wir haben die fertigen Seiten in jedem Durchgang geprüft und kontrolliert, dass jede MIDI-Datei dieselben 7,680 transponierten Noten enthielt. Beim Transponieren in Frescobaldi ist ein weiterer Klick auf Engrave nötig, bevor die neuen Seiten erscheinen. Dieser Klick ist in der gemessenen Aufgabe enthalten. Während der ersten beiden Aufgaben in beiden Apps wurde der Bildschirm aufgenommen. Dadurch dauerte das Setzen in Frescobaldi etwa 6% länger. Ohne diesen Effekt läge der Wert bei 6.1, immer noch bei D. Die Buchstaben bleiben auch ohne einen einzelnen Durchgang gleich. Wir haben erneut gemessen, weil unser erstes Skript seine eigenen festen Pausen mitgemessen hatte."
+      "h": "ea528d36eca6",
+      "t": "Wir haben MuseScore Studio 4.7.8 und LilyPond 2.24.3 mit Frescobaldi 3.3.0 am December 26, 2026, auf demselben Linux-Rechner (8 Kerne) gemessen. Nach ungemessenen Übungsdurchläufen lief jede App in drei Durchgängen; dabei wechselte sich ab, welche App zuerst startete. Gewertet wurde jeweils die mittlere Zeit. Für jeden Vorgang erhält jede App ein Zehntel einer Sekunde ohne Abzug, und ein Vorgang wird nur gewertet, wenn mindestens eine App eine Sekunde oder länger brauchte. Die Öffnungszeit reicht von der Bestätigung der Eingabe (Run beim MusicXML-Import in Frescobaldi, Return im Öffnen-Dialog von MuseScore Studio) bis zu dem Moment, in dem die fertigen Seiten in einer Bildschirmaufnahme erstmals erscheinen und anschließend zwei Sekunden lang unverändert bleiben; diese zwei Sekunden werden nicht mitgezählt. Die Transpositionszeit reicht in beiden Apps von OK im Transpositionsdialog bis zum selben Bildschirm-Endpunkt; in Frescobaldi zählt der zusätzliche Klick auf Engrave nach dem Neusetzen dazu. Beim MIDI-Export reicht die Zeit vom letzten Klick bis die exportierte Datei sich nicht mehr ändert. Wir haben in jedem Durchgang die fertigen Seiten und geprüft, dass jede MIDI-Datei dieselben 7,680 transponierten Noten enthielt. Für eine Transposition in Frescobaldi ist vor dem Erscheinen der neuen Seiten ein weiterer Klick auf Engrave nötig, der in der gemessenen Zeit enthalten ist. Während der ersten beiden Vorgänge in beiden Apps wurde der Bildschirm aufgenommen. Dadurch dauerte das Setzen in Frescobaldi etwa 6% länger. Ohne diesen Effekt läge die Bewertung bei 6.1, weiterhin bei D."
     },
     "cmp:sibelius:trial.gn[LilyPond and Frescobaldi]": {
       "h": "ffb9620ccf73",
@@ -517,8 +513,8 @@
       "t": "Überleben meine Sibelius-Partituren den Umzug?"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "4c3179e5b92a",
-      "t": "**Prüfen Sie die Stimmen vor der Probe.** Exportieren Sie MusicXML aus einer kostenpflichtigen Sibelius-Ausgabe und öffnen Sie es in MuseScore Studio. Vergleichen Sie Noten und Abstände mit dem Original. Ein Seitenumblättern, das auf eine Pause fiel, kann in der Mitte einer Phrase landen.\n\nVerschieben Sie also kein Konzert in der Woche davor. Behalten Sie die gedruckten Sibelius-Stimmen für alles, was bereits in der Probe ist, und legen Sie den alten Ausdruck oder das PDF neben die neue Stimme, bevor Sie sie austeilen. Eine Person, die es in beiden Richtungen ausprobiert hat, hatte wenig Erfolg, testen Sie also eine echte Partitur, bevor Sie sich festlegen."
+      "h": "caa533d1e479",
+      "t": "**Prüfen Sie die Stimmen vor der Probe.** Exportieren Sie MusicXML aus einer kostenpflichtigen Sibelius-Edition und öffnen Sie die Datei in MuseScore Studio. Vergleichen Sie Noten und Abstände mit dem Original, denn ein Seitenwechsel, der auf eine Pause fiel, kann mitten in einer Phrase landen.\n\nVerlegen Sie kein Konzert in der Woche davor. Behalten Sie für alles, was bereits geprobt wird, die gedruckten Sibelius-Stimmen.\n\nEine Person, die den Wechsel in beide Richtungen ausprobiert hat, hatte wenig Erfolg. Testen Sie deshalb einen echten Score, bevor Sie sich festlegen."
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",

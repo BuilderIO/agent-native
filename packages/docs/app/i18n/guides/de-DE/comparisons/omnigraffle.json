@@ -133,8 +133,8 @@
       "t": "Omnis Rückerstattungsrichtlinien"
     },
     "alt:omnigraffle:app:excalidraw.intro": {
-      "h": "2357ee7508d0",
-      "t": "Excalidraw ist ein kostenloses Whiteboard im Browser, mit dem Sie auf jedem Computer gemeinsam mit Kollegen zeichnen können."
+      "h": "24ce551b48f8",
+      "t": "Excalidraw ist ein kostenloses Whiteboard, auf dem Sie gemeinsam mit Kollegen skizzieren können. Diese können im Browser mitmachen, ohne ein Konto anzulegen."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -149,8 +149,8 @@
       "t": "Excalidraw tauscht die Präzision und den Feinschliff von OmniGraffle gegen sofortige plattformübergreifende Zusammenarbeit ohne Registrierung."
     },
     "alt:omnigraffle:app:excalidraw.rev.good[0]": {
-      "h": "c30bacc2c923",
-      "t": "**Jeder kann sofort an jedem Computer mitmachen.** Ein Konto ist nicht erforderlich. Excalidraw führt die Live-Zusammenarbeit mit Ende-zu-Ende-Verschlüsselung in seinem kostenlosen Tarif auf."
+      "h": "dc3c6aa5a355",
+      "t": "**Gäste können ohne Konto zeichnen.** Excalidraw nennt die Ende-zu-Ende-verschlüsselte Live-Zusammenarbeit als Teil des kostenlosen Tarifs."
     },
     "alt:omnigraffle:app:excalidraw.rev.good[1]": {
       "h": "0911424c1b82",
@@ -249,8 +249,8 @@
       "t": "Die Tarife von Excalidraw"
     },
     "alt:omnigraffle:app:graphviz.intro": {
-      "h": "804e1d890f43",
-      "t": "Graphviz Online ist eine kostenlose Webseite, die aus einer Liste von Verbindungen eine fertige Karte erstellt."
+      "h": "4f5e425064a2",
+      "t": "Graphviz Online erstellt kostenlos aus einer Liste von Verbindungen ein Netzwerkdiagramm. Es eignet sich für Diagramme, die Sie in Text beschreiben können, besonders wenn Sie bereits eine Tabelle haben."
     },
     "alt:omnigraffle:app:graphviz.slides[0].alt": {
       "h": "a8b942d410af",
@@ -361,8 +361,8 @@
       "t": "Der Code von Graphviz Online"
     },
     "alt:omnigraffle:compat.heading": {
-      "h": "966c30f38cec",
-      "t": "Können Sie eine OmniGraffle-Zeichnung weiterbearbeiten, wenn Sie wechseln?"
+      "h": "2a0b731a4110",
+      "t": "Kann ich meine OmniGraffle-Zeichnungen weiterbearbeiten?"
     },
     "alt:omnigraffle:compat.body": {
       "h": "7f179ab1bd27",
@@ -416,9 +416,13 @@
       "h": "6de4e544c153",
       "t": "In Graphviz Online können Sie keine Boxen ziehen. Ändern Sie den DOT-Text oder probieren Sie ein anderes Layout. OmniGraffle gibt teilweise Unterstützung für DOT an, aber die eine Datei, die wir ohne Konto ausprobiert haben, ließ sich nicht öffnen."
     },
+    "cmp:omnigraffle:gridIntro": {
+      "h": "4c1aca148f1b",
+      "t": "**Verwenden Sie OmniGraffle weiterhin für maßstabsgetreue Zeichnungen.** In Excalidraw können Sie eine Skizze von Hand neu anordnen. Graphviz Online übernimmt das Layout für Sie."
+    },
     "cmp:omnigraffle:takeaway": {
-      "h": "af79a52f9c79",
-      "t": "**Wechseln Sie zu Excalidraw**, wenn Sie OmniGraffle für schnelle Ablaufdiagramme und grobe Wireframes nutzen oder Ihre Kollegen nicht alle einen Mac haben.\n\n**Wechseln Sie zu Graphviz Online**, wenn Sie hauptsächlich Verbindungen darstellen, etwa zwischen Systemen, Routen oder Familienmitgliedern, und mit der Texteingabe kein Problem haben.\n\n**Bleiben Sie bei OmniGraffle**, wenn Sie maßstabsgetreu zeichnen oder darauf achten, wie jede Linie anschließt. Nichts auf dieser Seite kommt dem gleich."
+      "h": "a6ef466e60ae",
+      "t": "Wechseln Sie zu Excalidraw, wenn Sie OmniGraffle für schnelle Flussdiagramme und grobe Wireframes verwenden oder Ihre Kollegen nicht alle an einem Mac arbeiten.\n\nWechseln Sie zu Graphviz Online, wenn Sie vor allem Verbindungen darstellen, etwa zwischen Systemen, Routen oder Familienmitgliedern, und gerne tippen.\n\n**Bleiben Sie bei OmniGraffle, wenn Sie maßstabsgetreu zeichnen** oder darauf achten, wie jede Linie auf eine andere trifft. Nichts auf dieser Seite bietet dafür einen gleichwertigen Ersatz."
     },
     "cmp:omnigraffle:method": {
       "h": "d7df39fd7b30",

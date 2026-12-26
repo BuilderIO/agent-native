@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "d99fdc96ac8d",
-      "t": "**DBeaver Community und DbGate Community bieten Ihnen mehr Arbeitsraum als das kostenlose TablePlus.** Sie können zwei Tabellen und die Abfrage, die sie verbindet, gleichzeitig geöffnet lassen, während das kostenlose TablePlus auf zwei Tabs beschränkt ist."
+      "h": "682af37a6eb6",
+      "t": "**Die kostenlose Version von TablePlus ist auf zwei Tabs beschränkt.** Mit DBeaver Community und DbGate Community können Sie zwei Tabellen und die Abfrage, die sie verbindet, gleichzeitig geöffnet lassen."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -149,8 +149,8 @@
       "t": "TablePlus zu Datenbankbenutzern"
     },
     "alt:tableplus:app:dbeaver.intro": {
-      "h": "5d7c59665283",
-      "t": "DBeaver Community ist eine Open-Source-Datenbank-App, die Sie bei der Arbeit kostenlos nutzen können."
+      "h": "f5407c719d53",
+      "t": "DBeaver Community ist eine kostenlose Open-Source-Lösung, mit der Sie zusammengehörige Abfragen und Tabellen gleichzeitig geöffnet lassen können. Wenn die Tabellenliste zu voll wirkt, empfiehlt DBeaver die einfache Ansicht."
     },
     "alt:tableplus:app:dbeaver.slides[0].alt": {
       "h": "2f3552a6d774",
@@ -253,8 +253,8 @@
       "t": "Können Sie DBeaver übersichtlicher machen?"
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].a": {
-      "h": "b70bd97045a6",
-      "t": "**Ja, aber so schlank wie TablePlus wird es nicht.** Die Anleitung von DBeaver erklärt, wie Sie den Datenbankbaum für jede Verbindung kürzen: Rechtsklicken Sie auf die Datenbank und wählen Sie Customize view, dann Simple, und blenden Sie Schaltflächen in der Symbolleiste aus, die Sie nicht brauchen."
+      "h": "2e7fc03b82f9",
+      "t": "**Ja, allerdings wirkt es damit nicht ganz so aufgeräumt wie in TablePlus.** In der Anleitung zu DBeaver wird die einfache Ansicht empfohlen, um den Datenbankbaum für jede Verbindung zu verkürzen. Sie können auch einzelne Symbolleisten-Schaltflächen ausblenden."
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
       "h": "4bb9047b0474",
@@ -281,8 +281,8 @@
       "t": "TablePlus für iPhone und iPad"
     },
     "alt:tableplus:app:dbgate.intro": {
-      "h": "64b7c2d75f31",
-      "t": "DbGate Community ist eine kostenlose Open-Source-Datenbank-App für SQL-Datenbanken, MongoDB und Redis."
+      "h": "07cbf14ea7a1",
+      "t": "DbGate Community ist eine kostenlose Open-Source-Lösung, wenn Sie sowohl mit SQL als auch mit MongoDB arbeiten. Sie können den SQL-Code hinter Ihren Änderungen prüfen, bevor Sie speichern."
     },
     "alt:tableplus:app:dbgate.slides[0].alt": {
       "h": "140c046e9d89",
@@ -317,8 +317,8 @@
       "t": "**Es gibt keine Telefon-App.** DbGate läuft nur auf Mac, Windows und Linux. Eine mobile Webversion ist nur geplant, halten Sie also TablePlus bereit, wenn Sie eine Datenbank von einem iPhone aus prüfen."
     },
     "alt:tableplus:app:dbgate.rev.bad[2]": {
-      "h": "e9cc4ba7bc23",
-      "t": "**Datenbanken zu vergleichen braucht Premium.** Das Vergleichstool von DbGate ist in die kostenpflichtige Premium-Edition gewechselt, sodass der Vergleich zweier Datenbanken extra kostet."
+      "h": "5ea162fce1a8",
+      "t": "**Der Vergleich von Datenbanken kostet extra.** DbGate bietet das Vergleichstool nur in Premium an."
     },
     "alt:tableplus:app:dbgate.rev.qa[0].q": {
       "h": "52d7ae7f7714",
@@ -432,9 +432,13 @@
       "h": "4cb990cdb5df",
       "t": "TablePlus-Abbildung: Die Balken beginnen nicht bei null."
     },
+    "cmp:tableplus:gridIntro": {
+      "h": "cacfb875125b",
+      "t": "**Behalten Sie TablePlus für Live-Dashboards.** Mit beiden kostenlosen Alternativen können Sie Änderungen in der Vorschau ansehen, aber ihre Diagramme kosten extra."
+    },
     "cmp:tableplus:takeaway": {
-      "h": "089483dc2971",
-      "t": "**Wechseln Sie zu DBeaver**, wenn Sie TablePlus entwachsen sind und mehr Tiefe brauchen.\n\n**Wechseln Sie zu DbGate**, wenn Sie MongoDB, Redis und ein kostenloses Diagramm in einer App möchten und die iPhone-App oder Live-Dashboards nicht brauchen.\n\n**Bleiben Sie bei TablePlus**, wenn Sie bereits bezahlt haben und es zu Ihnen passt, oder wenn Sie seine iPhone-App nutzen oder sich auf seine Dashboards verlassen."
+      "h": "3b6d173f958e",
+      "t": "Wechseln Sie zu DBeaver, wenn Sie mit TablePlus an Grenzen stoßen und mehr Funktionen benötigen.\n\n**Wechseln Sie zu DbGate, wenn Sie MongoDB, Redis und ein kostenloses Diagramm in einer App nutzen möchten** und weder die iPhone-App noch Live-Dashboards benötigen.\n\nBleiben Sie bei TablePlus, wenn Sie bereits dafür bezahlt haben und es Ihren Anforderungen entspricht oder wenn Sie die iPhone-App nutzen oder auf die Dashboards angewiesen sind."
     },
     "cmp:tableplus:method": {
       "h": "4a2958369d36",
@@ -617,8 +621,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tableplus:trial.summary": {
-      "h": "c6661f182e6a",
-      "t": "Bei MySQL lud TablePlus 50,000 Zeilen in unter einer Sekunde, während DBeaver etwa 21 Sekunden brauchte. Für einen CSV-Export mit zwei Millionen Zeilen sparte DBeaver etwa 22 Sekunden."
+      "h": "5cda56d6802d",
+      "t": "**Mit TablePlus ließ sich ein großes MySQL-Ergebnis viel schneller durchsuchen.** Die Zeilen wurden in weniger als einer Sekunde angezeigt, während DBeaver etwa 21 Sekunden brauchte.\n\nBei großen CSV-Exporten hatte DBeaver die Nase vorn und war etwa 22 Sekunden schneller fertig."
     },
     "cmp:tableplus:trial.method": {
       "h": "2497bb486b07",

@@ -117,8 +117,8 @@
       "t": "VS Code-Erweiterung von dbdiagram.io"
     },
     "alt:dbdiagram-io:app:drawdb.intro": {
-      "h": "a999e87fef85",
-      "t": "drawDB ist ein kostenloser Open-Source-Editor für Datenbankdiagramme."
+      "h": "a43dc223806a",
+      "t": "drawDB ist ein kostenloser Open-Source-Editor, mit dem Sie selbst Datenbanken entwerfen können. Sie können DBML eingeben und Tabellen von Hand verschieben."
     },
     "alt:dbdiagram-io:app:drawdb.slides[0].alt": {
       "h": "7011cd84bfa8",
@@ -157,8 +157,8 @@
       "t": "**drawDB ist eine gute kostenlose Wahl, um neue Schemata allein mit DBML zu entwerfen, aber das Übertragen einer bestehenden dbdiagram.io-Datei kann Teile des Schemas fallen lassen.**"
     },
     "alt:dbdiagram-io:app:drawdb.rev.good[0]": {
-      "h": "b285ed88d518",
-      "t": "**Tabellenfarben und Notizen kamen in früheren Beispielen des Web-Editors durch.** Der Web-Editor von drawDB behielt Tabellenfarben und las Tabellen- und Spaltennotizen aus DBML, auch wenn Gruppen und Haftnotizen nicht durchkamen."
+      "h": "5aab530750cd",
+      "t": "**Sie können Notizen neben Ihren Spalten behalten.** In früheren Beispielen las drawDB Tabellenfarben sowie Tabellen- und Spaltennotizen aus DBML aus. Gruppen und Haftnotizen wurden nicht übernommen."
     },
     "alt:dbdiagram-io:app:drawdb.rev.good[1]": {
       "h": "81d9ad8d587f",
@@ -241,8 +241,8 @@
       "t": "Versionshinweise von drawDB"
     },
     "alt:dbdiagram-io:app:chartdb.intro": {
-      "h": "c9e1ca5d21f2",
-      "t": "ChartDB ist ein Open-Source-Datenbankdiagramm-Editor für alle, die von SQL starten."
+      "h": "e793387dcf9d",
+      "t": "ChartDB ist ein Open-Source-Diagrammeditor für alle, die mit SQL beginnen und am Ende wieder SQL exportieren möchten. Prüfen Sie importiertes DBML sorgfältig."
     },
     "alt:dbdiagram-io:app:chartdb.slides[0].alt": {
       "h": "10d5b3df212c",
@@ -380,13 +380,17 @@
       "h": "a63607e283df",
       "t": "Von 20 App-Designs ließen sich 7 in ChartDB nicht öffnen, und 12 der 13 geöffneten verloren eine Einstellung, die einige Textfelder leer startet. Keine dieser 13 hatte Verknüpfungen zwischen Tabellen, sodass Verknüpfungen ungetestet bleiben."
     },
+    "cmp:dbdiagram-io:gridIntro": {
+      "h": "434699b192af",
+      "t": "**Mit beiden kostenlosen Editoren können Sie Tabellen gruppieren.** Bei dbdiagram.io sind Gruppen nur im kostenpflichtigen Tarif verfügbar. Für ein kleines Team, das gemeinsam bearbeitet, kann es aber günstiger sein."
+    },
     "cmp:dbdiagram-io:takeaway": {
-      "h": "d4d9c084be5a",
-      "t": "**Wechseln Sie zu drawDB**, wenn Sie Datenbanken allein entwerfen, indem Sie DBML tippen, SQL ohne Registrierung wollen oder Tippen mit Klicken mischen. Es zeichnet neu, während Sie tippen. Bewahren Sie Ihr ursprüngliches DBML auf, bis Sie Ihre Kopie geprüft haben: Nur 2 von 16 veröffentlichten Diagrammen kamen nach einer Umbenennung in drawDB vollständig zurück.\n\n**Wechseln Sie zu ChartDB**, wenn Sie von SQL-Dateien oder einer Live-Datenbank starten und am Ende SQL zurückhaben wollen. Es importiert SQL-Dateien, DBML und das Ergebnis einer Abfrage in Ihrer Datenbank und schreibt SQL ohne Konto zurück. Prüfen Sie Ihre Kopie, wenn Sie DBML mitbringen: 7 von 20 Designs ließen sich nicht öffnen. Sie können Tabellen, Bereiche und Notizen mit der Maus hinzufügen.\n\n**Bleiben Sie bei dbdiagram.io**, wenn Sie mit wenigen Kollegen an Diagrammen arbeiten, DBML-Dateien in VS Code aufbewahren oder Dokumentation aus demselben Text veröffentlichen. Für eine kleine Gruppe kann ein bezahltes Konto dort weniger kosten als ein drawDB-Sitzplatz für alle.\n\nNicht sicher? Bringen Sie ein echtes Diagramm in drawDB oder ChartDB. Sie brauchen für beide kein Konto, um es herauszufinden."
+      "h": "69e398a259cd",
+      "t": "Wechseln Sie zu drawDB, wenn Sie Datenbanken allein durch Eingabe von DBML entwerfen, SQL ohne Registrierung möchten oder gern Tippen und Klicken kombinieren. Die Darstellung wird während der Eingabe aktualisiert. **Behalten Sie Ihr ursprüngliches DBML, bis Sie Ihre Kopie geprüft haben.** Bei den meisten unserer Diagramme ging nach einer Umbenennung in drawDB etwas verloren.\n\nWechseln Sie zu ChartDB, wenn Sie mit SQL-Dateien oder einer Live-Datenbank beginnen und am Ende wieder SQL möchten. Das Tool importiert SQL-Dateien, DBML und das Ergebnis einer einzelnen Abfrage in Ihrer Datenbank und gibt SQL ohne Konto wieder aus. Einige unserer DBML-Entwürfe ließen sich gar nicht öffnen. Tabellen, Bereiche und Notizen können Sie mit der Maus hinzufügen.\n\nBleiben Sie bei dbdiagram.io, wenn Sie Diagramme mit einigen Kolleginnen und Kollegen bearbeiten, DBML-Dateien in VS Code aufbewahren oder Dokumentation aus demselben Text veröffentlichen. Für eine kleine Gruppe kann dort ein kostenpflichtiges Konto günstiger sein als ein drawDB-Zugang für alle.\n\nNoch unsicher? Öffnen Sie ein echtes Diagramm in drawDB oder ChartDB. Sie brauchen für keines der beiden Tools ein Konto, um es auszuprobieren."
     },
     "cmp:dbdiagram-io:method": {
-      "h": "aa979983ba12",
-      "t": "dbdiagram.io ist die Referenz für sein eigenes Format. Deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl.\n\nWir haben im Webeditor von drawDB ohne Anmeldung Tabellen zu einer erfundenen Datenbank hinzugefügt. Außerdem haben wir eine PostgreSQL-Datei importiert und ein Diagramm als PNG gespeichert. Für die Funktionen von dbdiagram.io haben wir die Dokumentation, die Preisseite und Nutzerberichte herangezogen und das automatische Layout selbst ausprobiert. Wir konnten nicht überprüfen, ob dbdiagram.io auf einem eigenen Server ausgeführt werden kann, daher gab es dafür keinen Punkt. Die Bewertung für Funktionen ist in jedem Fall C.\n\nMit einem Skript haben wir 20 Datenbankentwürfe aus unseren eigenen Apps in SQL umgewandelt. Wir haben jede SQL-Datei in dbdiagram.io importiert und den DBML-Text aus dem Editor gespeichert, da das Menü „Export“ DBML nicht anbietet. Wir haben geprüft, ob sich der DBML-Text in drawDB importieren lässt, eine Spalte umbenennen lässt und sich der exportierte DBML-Text in beiden Editoren wieder öffnen lässt, ohne dass andere Teile der Datenbankstruktur verloren gehen. Bei einem Entwurf wurde ein Schlüssel aus drei Spalten von drawDB auf jeder Spalte statt in einer Zeile ausgegeben. dbdiagram.io zeigte weiterhin dieselben drei Schlüsselspalten an. Wir nennen die Anzahl ohne Buchstabennote, weil diese Dateien aus unserem Skript stammen.\n\nWir haben mit 24 veröffentlichten Entwürfen begonnen: 19 in SQL und 5 in DBML. Den DBML-Text der 16 Entwürfe, die dbdiagram.io öffnen konnte, haben wir in drawDB ausprobiert. Bei den 6, die sich öffnen ließen, haben wir eine Spalte umbenannt, DBML exportiert und versucht, jeden Export in beiden Editoren erneut zu öffnen. Nur 2 von 16 waren danach vollständig. Für die Bewertung zählen nur die veröffentlichten Entwürfe. Vor dem Laden von dbdiagram.io haben wir Sentry, Crisp und community.dbdiagram.io blockiert. Von diesen drei versuchte die Seite nur, Sentry zu kontaktieren.\n\nFunktionen, die nur in einem kostenpflichtigen Tarif verfügbar sind, erhalten bei drawDB und dbdiagram.io jeweils einen halben Punkt.\n\nUnsere Angaben zu ChartDB beruhen auf dem Code, der Dokumentation, der Problemliste und der Preisseite, die wir am 24. Dezember 2026 gelesen haben. Für die Abbildungen haben wir die Open-Source-Version 1.21.0 ausgeführt, eine erfundene Airline-Datenbank geöffnet und sie als SQL exportiert. Für den Dateitest haben wir ebenfalls unsere eigene Kopie dieser Version verwendet. Wir haben den DBML-Text der 20 Datenbankentwürfe aus unseren eigenen Apps eingefügt, eine Spalte umbenannt, die Seite neu geladen und den DBML-Text wieder kopiert. Wir haben ihn mit dem Original verglichen und erneut in ChartDB geöffnet, aber nicht in dbdiagram.io. Zwei Dateien blieben bei den „Checks“-Blöcken stehen, die dbdiagram.io ausgibt, drei bei „<?“, dem Zeichen für manche Verknüpfungen zwischen Tabellen, und zwei bei einem Index mit Formel. Die übrigen Funktionen haben wir nicht selbst getestet. Im gehosteten Team-Tarif führen die Entwickler Zusammenarbeit, Migration, Versionierung und ihren KI-Assistenten auf. Deshalb sind diese Zeilen nur teilweise bewertet. Im kostenlosen gehosteten Tarif ist eine Datenbank mit bis zu 10 Tabellen erlaubt. Wenn Sie Ihre eigene Kopie mit Docker ausführen, gilt diese Begrenzung nicht."
+      "h": "327ef3bcbeb8",
+      "t": "dbdiagram.io ist die Referenz für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl.\n\nWir haben im Webeditor von drawDB ohne Anmeldung Tabellen zu einer erfundenen Datenbank hinzugefügt. Außerdem haben wir eine PostgreSQL-Datei importiert und ein Diagramm als PNG gespeichert. Für die Funktionen von dbdiagram.io haben wir die Dokumentation, die Preisseite und Nutzerberichte herangezogen und das automatische Layout selbst ausprobiert. Wir konnten nicht überprüfen, ob dbdiagram.io auf Ihrem eigenen Server laufen kann, daher gab es dafür keinen Punkt. Die Bewertung für Funktionen ist in jedem Fall C.\n\nMit einem Skript haben wir 20 Datenbankentwürfe aus unseren eigenen Apps in SQL umgewandelt. Wir haben jede SQL-Datei in dbdiagram.io importiert und den DBML-Text aus dessen Editor gespeichert, da das Menü Export kein DBML anbietet. Wir haben geprüft, ob sich das DBML in drawDB importieren, eine Spalte umbenennen, das DBML exportieren und anschließend in beiden Editoren wieder öffnen ließ, ohne dass sonst etwas an der Datenbankstruktur verloren ging. Bei einem Entwurf wurde ein Schlüssel aus drei Spalten von drawDB auf jeder Spalte einzeln statt in einer Zeile ausgegeben. dbdiagram.io zeigte weiterhin dieselben drei Schlüsselspalten an. Wir nennen die Anzahl ohne Buchstabennote, da diese Dateien aus unserem Skript stammen.\n\nWir begannen mit 24 veröffentlichten Entwürfen, 19 in SQL und 5 in DBML. Das DBML der 16 Entwürfe, die dbdiagram.io öffnen konnte, haben wir in drawDB ausprobiert. Bei den 6 Entwürfen, die sich öffnen ließen, haben wir eine Spalte umbenannt, DBML exportiert und jeden Export wieder in beiden Editoren geöffnet. Nur 2 von 16 wurden vollständig wiederhergestellt. Für die Bewertung zählen nur die veröffentlichten Entwürfe. Vor dem Laden von dbdiagram.io haben wir Sentry, Crisp und community.dbdiagram.io blockiert. Von diesen drei Seiten versuchte die Seite nur, Sentry zu kontaktieren.\n\nFunktionen, die nur in einem kostenpflichtigen Tarif verfügbar sind, erhalten bei drawDB und dbdiagram.io jeweils einen halben Punkt.\n\nUnsere Angaben zu ChartDB stammen aus dem Quellcode, der Dokumentation, der Liste der Probleme und der Preisseite, die wir am 24. Dezember 2026 gelesen haben. Für die Abbildungen haben wir die Open-Source-Version 1.21.0 ausgeführt, eine erfundene Airline-Datenbank geöffnet und als SQL exportiert. Für den Dateitest haben wir ebenfalls unsere eigene Kopie dieser Version verwendet. Wir haben den DBML-Text der 20 Datenbankentwürfe aus unseren eigenen Apps eingefügt, eine Spalte umbenannt, die Seite neu geladen und das DBML wieder herauskopiert. Wir haben es mit dem Original verglichen und erneut in ChartDB geöffnet, aber nicht in dbdiagram.io. Sieben der 20 Entwürfe ließen sich nicht öffnen. In zwei Fällen meldete ChartDB, der Text sei in Ordnung, aber bei Auswahl von Import passierte nichts. Bei den 13 Entwürfen, die sich öffnen ließen, blieben Tabellen, Felder, Typen und Schlüssel erhalten. Bei zwölf ging eine Einstellung verloren, durch die manche Textfelder leer beginnen. Keiner der 13 Entwürfe enthielt Verknüpfungen zwischen Tabellen, daher konnten wir diese nicht prüfen.\n\nZwei Dateien blieben bei den „Checks“-Blöcken hängen, die dbdiagram.io ausgibt, drei bei „<?“, dem Zeichen, das es für manche Verknüpfungen zwischen Tabellen verwendet, und zwei bei einem Index mit einer Formel. Die übrigen Funktionen haben wir nicht selbst getestet. Die Anbieter führen Zusammenarbeit, Migration, Versionierung und den KI-Assistenten für den gehosteten Team-Tarif auf, deshalb sind diese Zeilen nur teilweise bewertet. Im kostenlosen gehosteten Tarif ist eine Datenbank mit bis zu 10 Tabellen erlaubt. Wenn Sie Ihre eigene Kopie mit Docker ausführen, gilt diese Begrenzung nicht."
     },
     "cmp:dbdiagram-io:row:type-to-draw.note": {
       "h": "27f3bbc17f85",
@@ -541,8 +545,8 @@
       "t": "Medianzeit, bis die Seite wieder einsatzbereit war, drei Durchgänge jeweils · 26. Dezember 2026"
     },
     "cmp:dbdiagram-io:trial.summary": {
-      "h": "9241e80ca86e",
-      "t": "Für eine Datenbank mit 2,000 Tabellen ließ drawDB uns nach dem Wiederöffnen des Diagramms (26 Sekunden gegenüber 34 für ChartDB) oder dem Anordnen der Tabellen (7 Sekunden gegenüber 30) schneller weiterarbeiten. ChartDB war nach dem Import der SQL-Datei schneller, mit etwa 10 Sekunden gegenüber 32 bei drawDB. In drawDB erschien das Diagramm jedes Mal innerhalb von zwei Sekunden, aber die Seite reagierte danach eine Weile nicht. Unsere Zeiten umfassen diese Wartezeit. Kleine Diagramme können sich sehr anders anfühlen. dbdiagram.io war in diesem Test nicht enthalten."
+      "h": "00eb61796ce8",
+      "t": "Bei einem großen Diagramm, das Sie häufig wieder öffnen, **konnten wir mit drawDB nach dem erneuten Öffnen oder Umordnen von Tabellen schneller weiterarbeiten.** Nach dem Import der SQL-Datei war ChartDB schneller und brauchte etwa 10 Sekunden gegenüber 32 bei drawDB.\n\nIn drawDB wurde das Diagramm jedes Mal innerhalb von zwei Sekunden angezeigt, danach reagierte die Seite jedoch eine Weile nicht mehr. Unsere Zeiten enthalten diese Wartezeit.\n\nKleinere Diagramme können sich anders verhalten. Für dbdiagram.io haben wir keine Zeitmessung vorgenommen."
     },
     "cmp:dbdiagram-io:trial.method": {
       "h": "7d9516fbe264",
@@ -561,8 +565,8 @@
       "t": "Kann ChartDB mein dbdiagram.io-Diagramm öffnen?"
     },
     "cmp:dbdiagram-io:qa[0][1]": {
-      "h": "b19d964fbe86",
-      "t": "**Nicht zuverlässig.** ChartDB führt zwar den DBML-Import auf, aber 7 von 20 App-Entwürfen ließen sich nicht öffnen. Bei zwei davon meldete ChartDB, der Text sei in Ordnung, doch beim Import geschah nichts. Bei den 13 geöffneten Entwürfen blieben Tabellen, Felder, Typen und Schlüssel erhalten (bei 12 ging allerdings eine Einstellung verloren, durch die manche Textfelder leer beginnen). Keiner enthielt Verknüpfungen zwischen Tabellen, daher ist nicht getestet, ob diese erhalten bleiben."
+      "h": "6ea3070d609b",
+      "t": "**Nicht zuverlässig.** ChartDB nahm den DBML-Text manchmal an, tat aber nichts, wenn wir Import auswählten. Prüfen Sie die Vorgaben für Textfelder auch dann, wenn sich das Diagramm öffnen lässt."
     },
     "cmp:dbdiagram-io:qa[0][2]": {
       "h": "cd112c165a26",
@@ -573,8 +577,8 @@
       "t": "Kann drawDB mein dbdiagram.io-Diagramm öffnen?"
     },
     "cmp:dbdiagram-io:qa[1][1]": {
-      "h": "69a7f089f336",
-      "t": "**Nur teilweise. Prüfen Sie daher die Kopie, bevor Sie wechseln.** Mit DBML aus den 16 veröffentlichten Entwürfen, die dbdiagram.io öffnen konnte, waren nach einer Umbenennung in drawDB nur 2 vollständig. Bei den 20 App-Entwürfen war es in der Edition, die Get installiert, nur 1 (bei 12 ging eine Einstellung verloren, durch die manche Textfelder leer beginnen). Bewahren Sie Ihren ursprünglichen DBML-Text in jedem Fall auf."
+      "h": "e807b8a221d1",
+      "t": "**Behalten Sie Ihr ursprüngliches DBML.** Nach einer Umbenennung in drawDB ließen sich manche Kopien nicht mehr öffnen, und bei einer weiteren gingen Schlüsseldefinitionen verloren. Prüfen Sie Schlüssel und Standardwerte der Spalten, bevor Sie wechseln."
     },
     "cmp:dbdiagram-io:qa[1][2]": {
       "h": "28617e55a868",

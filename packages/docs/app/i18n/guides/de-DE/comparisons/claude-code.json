@@ -5,8 +5,8 @@
       "t": "**OpenCode** bietet kostenlose Modelle und eine Auswahl an Anbietern. **Codex CLI** kann mit einem unterstützten ChatGPT-Tarif, API-Guthaben oder einem lokalen Modell verwendet werden."
     },
     "alt:claude-code:overview": {
-      "h": "d8f6ae57f489",
-      "t": "Alle drei bearbeiten dein Projekt, führen dessen Tests aus und zeigen dir, was sich geändert hat, ohne dass du das Gespräch verlassen musst. Claude Code kann das neben deiner Datei in VS Code erledigen, OpenCode in seiner Desktop-App. Codex CLI läuft im Terminal. Laut den Entwicklern kannst du in der Desktop-App oder auf Codex Cloud weitermachen."
+      "h": "ab5eac512747",
+      "t": "**Mit allen drei Tools können Sie Ihr Projekt bearbeiten, Tests ausführen und Änderungen anzeigen lassen, ohne das Gespräch zu verlassen.** Claude Code erledigt das direkt neben Ihrer Datei in VS Code, OpenCode in seiner Desktop-App. Codex CLI läuft im Terminal. Laut den Entwicklern können Sie auch in der Desktop-App oder in Codex Cloud weiterarbeiten."
     },
     "alt:claude-code:orig.intro": {
       "h": "7ca9666a61e1",
@@ -505,8 +505,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "65570e41819f",
-      "t": "Claude Code und Codex CLI lagen Kopf an Kopf. Beide waren beim Lesen von 200 Dateien etwa 19 Sekunden schneller als OpenCode, aber bei den Suchvorgängen lagen alle drei dicht beieinander. Bei Skriptantworten wird die Zeit nicht mitgerechnet, die ein KI-Modell zum Nachdenken braucht."
+      "h": "0625af1a6a5a",
+      "t": "**Claude Code und Codex CLI lagen gleichauf.** Beide waren beim Lesen von 200 Dateien etwa 19 Sekunden schneller als OpenCode. Bei der Suche lagen alle drei eng beieinander. Bei den skriptgesteuerten Antworten ist die Denkzeit des KI-Modells nicht eingerechnet."
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",
@@ -633,14 +633,6 @@
       "t": "Alle drei arbeiten direkt mit Ihrem Code. Wir haben nicht getestet, wie gut Anweisungen, frühere Sitzungen und Einstellungen übernommen werden."
     },
     "gr:alternatives/claude-code:OpenCode:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
-    "gr:alternatives/claude-code:Codex CLI:Compatibility.s": {
-      "h": "2a89f3794867",
-      "t": "Alle drei arbeiten direkt mit Ihrem Code. Wir haben nicht getestet, wie gut Anweisungen, frühere Sitzungen und Einstellungen übernommen werden."
-    },
-    "gr:alternatives/claude-code:Codex CLI:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },

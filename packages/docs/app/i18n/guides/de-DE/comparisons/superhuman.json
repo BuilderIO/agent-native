@@ -165,8 +165,8 @@
       "t": "Mit unserem Unanswered questions-Mod."
     },
     "alt:superhuman:app:mail.rev.intro": {
-      "h": "47894e720982",
-      "t": "**Diese Seite behandelt die neuere Web-App Agent-Native Mail, getrennt von der älteren Open-Source-Version; betrachten Sie sie als frühe Alpha zum Ausprobieren, noch keinen vollen Superhuman-Ersatz.**"
+      "h": "ee6361c225a5",
+      "t": "**Das bezieht sich auf die neuere Web-App, getrennt von der älteren Open-Source-Version: eine frühe Alpha-Version zum Ausprobieren neben Superhuman, noch kein Ersatz.**"
     },
     "alt:superhuman:app:mail.rev.good[0]": {
       "h": "87e25ea5e175",
@@ -201,8 +201,8 @@
       "t": "Können Sie ihr später den Zugriff auf Ihr Gmail abschneiden?"
     },
     "alt:superhuman:app:mail.rev.qa[1].a": {
-      "h": "ecbfb1f87361",
-      "t": "**Ja, aber allein löscht das nichts.** Öffnen Sie Ihr Google-Konto, finden Sie es in der Liste der verknüpften Apps und wählen Sie Zugriff entfernen, was stoppt, dass es Ihre E-Mails liest. Alles, was es bereits gespeichert hat, bleibt, bis Sie um Löschung bitten, und die Datenschutzerklärung sagt, wie."
+      "h": "6c1883b90430",
+      "t": "**Ja, aber dadurch wird allein noch nichts gelöscht.** Öffnen Sie Ihr Google-Konto, suchen Sie die App unter den verknüpften Apps und entfernen Sie den Zugriff, damit sie Ihre E-Mails nicht mehr lesen kann. Gespeicherte Daten bleiben erhalten, bis Sie ihre Löschung beantragen, wie in der Datenschutzerklärung beschrieben."
     },
     "alt:superhuman:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -221,8 +221,8 @@
       "t": "Agent-Native Mail-Bilder: mit unseren Mods Priority Inbox und Unanswered questions."
     },
     "cmp:superhuman:takeaway": {
-      "h": "6dabae77975e",
-      "t": "**Probieren Sie zuerst Thunderbird aus, wenn Sie ein kostenloses Desktop-Postfach möchten.** Behalten Sie Superhuman, wenn Sie sich auf seine Tastaturroutine oder Lesebestätigungen verlassen. **Probieren Sie Agent-Native Mail neben Thunderbird oder Superhuman aus, wenn Sie Gmail nutzen und ein kostenloses Web-Postfach möchten.**"
+      "h": "189a023a2816",
+      "t": "**Probieren Sie zuerst Thunderbird aus, wenn Sie einen kostenlosen Desktop-Posteingang möchten.** Behalten Sie Superhuman, wenn Sie auf die Tastaturbedienung oder Lesebestätigungen angewiesen sind.\n\n**Probieren Sie Agent-Native Mail parallel zu Thunderbird oder Superhuman aus, wenn Sie Gmail nutzen und einen kostenlosen Web-Posteingang möchten.**"
     },
     "cmp:superhuman:method": {
       "h": "577fe5f19335",

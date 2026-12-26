@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "87aced7a8455",
-      "t": "ChatGPT enthält bereits ein Modell, das Ihre erste Frage beantworten kann. **Open WebUI** deckt fast alles in unserer Tabelle ab. Dafür müssen Sie einen Server einrichten und ein Modell verbinden.\n\n**Jan** ist eine ganz normale Desktop-App, die Sie herunterladen und öffnen. Ein Modell, das auf Ihrem eigenen Computer läuft, ist bereits dabei."
+      "h": "c90db42ad74f",
+      "t": "ChatGPT ist mit einem Modell ausgestattet, das Ihre erste Frage beantworten kann. Open WebUI deckt fast alles in unserer Tabelle ab, allerdings müssen Sie **einen Server einrichten und ein Modell verbinden**.\n\nJan ist eine normale Desktop-App, die Sie herunterladen und öffnen. Das Modell läuft auf Ihrem eigenen Computer."
     },
     "alt:chatgpt:overview": {
-      "h": "aaf5963595a0",
-      "t": "OpenAI nennt **Websuche und Bilderstellung** als integrierte Tools von ChatGPT. Open WebUI kann beides, sobald Sie die Funktionen eingerichtet haben. Außerdem kann es **die Antworten zweier Modelle nebeneinander vergleichen**.\n\nIn Jan können Sie in jedem Chat eines Projekts nach denselben Dateien fragen."
+      "h": "86dbb8a12792",
+      "t": "OpenAI führt Websuche und Bildgenerierung als integrierte Tools von ChatGPT auf. Open WebUI kann beides, sobald Sie es eingerichtet haben. Außerdem können Sie damit die Antworten zweier Modelle nebeneinander vergleichen.\n\nIn Jan können alle Chats in einem Projekt dieselben Dateien abfragen."
     },
     "alt:chatgpt:orig.intro": {
       "h": "233c135c4c90",
@@ -381,8 +381,8 @@
       "t": "Jans Schnellstart-Guide"
     },
     "alt:chatgpt:compat.table.takeaway": {
-      "h": "c0d4a257ff5d",
-      "t": "Exportieren Sie Ihren ChatGPT-Verlauf, bevor Sie gehen, und laden Sie Ihre Dokumente erneut hoch."
+      "h": "e92a3c18043d",
+      "t": "**Exportieren Sie Ihren ChatGPT-Verlauf, bevor Sie wechseln**, und laden Sie Ihre Dokumente erneut hoch."
     },
     "alt:chatgpt:compat.table.caption": {
       "h": "c2a8e46e297b",

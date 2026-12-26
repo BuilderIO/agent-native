@@ -173,8 +173,8 @@
       "t": "Gezeigt mit unserem Mod Offene Fragen."
     },
     "alt:gmail:app:mail.rev.intro": {
-      "h": "a7df3ef1a82c",
-      "t": "Diese Seite behandelt die neuere Web-App Agent-Native Mail. Sie ist von der älteren Open-Source-Version getrennt."
+      "h": "d0629f5a6629",
+      "t": "Hier geht es um die neuere Web-App von Agent-Native Mail, **getrennt von der älteren Open-Source-Version**."
     },
     "alt:gmail:app:mail.rev.good[0]": {
       "h": "3b267525af68",
@@ -197,8 +197,8 @@
       "t": "Gibt die Nutzung von Agent-Native Mail meinen Gmail-Speicherplatz frei?"
     },
     "alt:gmail:app:mail.rev.qa[0].a": {
-      "h": "5cffb2987a5b",
-      "t": "Nein. Ihre E-Mails bleiben in Gmail, zählen also weiterhin zu Ihrem Google-Speicherplatz. Ein kostenloses privates Konto enthält bis zu 15 GB, geteilt von Gmail, Drive und Photos. Um Platz zurückzugewinnen, löschen Sie große Nachrichten oder Dateien in Drive und Photos und leeren Sie dann den Papierkorb."
+      "h": "c3c05baf4c68",
+      "t": "Nein. Ihre E-Mails bleiben in Gmail und zählen zu Ihrem Google-Speicherlimit (15 GB kostenlos, gemeinsam mit Drive und Fotos). Löschen Sie daher große Nachrichten oder Dateien in Drive und Fotos und leeren Sie anschließend den Papierkorb."
     },
     "alt:gmail:app:mail.rev.qa[0].sources[0]": {
       "h": "8eef8af50958",
@@ -209,8 +209,8 @@
       "t": "Kann ich den Zugriff später von meinem Gmail trennen?"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "cfa6f02fc107",
-      "t": "Ja. Öffnen Sie Ihr Google-Konto, finden Sie es in der Liste der verknüpften Apps und wählen Sie Zugriff entfernen. Dadurch kann es Ihre E-Mails nicht mehr lesen. Was die App bereits gespeichert hat, wird dadurch nicht gelöscht, bitten Sie also auch darum. Die Datenschutzerklärung erklärt, wie."
+      "h": "d6aab5ce2ed0",
+      "t": "Ja. Öffnen Sie Ihr Google-Konto, suchen Sie Agent-Native Mail unter den verknüpften Apps und entfernen Sie den Zugriff, damit die App Ihre E-Mails nicht mehr lesen kann. Bitten Sie außerdem darum, gespeicherte Daten zu löschen, wie in der Datenschutzerklärung beschrieben."
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -229,8 +229,8 @@
       "t": "Bilder von Agent-Native Mail: gezeigt mit unseren Mods Priorität-Postfach und Offene Fragen."
     },
     "cmp:gmail:takeaway": {
-      "h": "07d66622c079",
-      "t": "**Probieren Sie zuerst Thunderbird, wenn Sie eine kostenlose Desktop-App für Ihr Gmail-Konto möchten.** Es funktioniert offline und führt Konten zusammen. **Probieren Sie Agent-Native Mail, wenn Sie eine andere Web-Ansicht desselben Postfachs möchten.** Bleiben Sie bei Gmail, wenn Sie sich auf seine Handy-Apps verlassen."
+      "h": "929eba3e34fa",
+      "t": "**Probieren Sie zuerst Thunderbird aus, wenn Sie eine kostenlose Desktop-App für Ihr Gmail-Konto möchten.** Sie funktioniert offline und führt mehrere Konten zusammen.\n\n**Probieren Sie Agent-Native Mail aus, wenn Sie eine andere Webansicht desselben Posteingangs möchten.** Bleiben Sie bei Gmail, wenn Sie auf die Smartphone-Apps angewiesen sind."
     },
     "cmp:gmail:method": {
       "h": "03d9d08dcf4e",

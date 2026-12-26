@@ -5,12 +5,12 @@
       "t": "Arc öffnet auf Mac oder Windows keine Websites mehr, aber vielleicht haben Sie noch Jahre an Tabs auf Ihrem Computer. Können **Zen** oder **Brave** Ihre gewohnte Arbeitsweise zurückbringen?"
     },
     "alt:arc:overview": {
-      "h": "71eea09a638a",
-      "t": "Zen kann laut eigener Angabe Ihre Spaces, Ordner und angehefteten Tabs importieren. Mit Brave können Sie Chrome-Erweiterungen verwenden, aber Spaces werden als Tabgruppen importiert, die Sie selbst neu einrichten müssen. **Arcs eigene Linkliste ist für beide die Ausweichlösung** und enthält auch Tabs, die keiner der beiden Importe übernimmt."
+      "h": "a3e0034bd980",
+      "t": "Zen sagt, dass es Ihre Spaces, Ordner und angehefteten Tabs importieren kann. In Brave können Sie Chrome-Erweiterungen nutzen, aber **Spaces werden als Tabgruppen übernommen, die Sie selbst neu erstellen müssen**. **Arcs eigene Linkliste dient bei beiden als Ausweichlösung** und enthält die Tabs, die keiner der beiden Importe übernimmt."
     },
     "alt:arc:orig.intro": {
-      "h": "2e3f3c9a629e",
-      "t": "Arc zeigte Tabs in einer Seitenleiste an und sortierte sie in Spaces. **Die Mac- und Windows-Apps funktionieren seit dem 22. Dezember 2026 nicht mehr.**"
+      "h": "b01a337216a0",
+      "t": "Arc hat Tabs in einer Seitenleiste abgelegt und in Spaces sortiert. **Die Mac- und Windows-Apps funktionieren nicht mehr.**"
     },
     "alt:arc:orig.good": {
       "h": "8d45e3499570",
@@ -137,8 +137,8 @@
       "t": "Ein Open-Source-Browser auf Firefox-Basis mit Seitenleiste, Spaces und Linkvorschauen, die Arc-Nutzer wiedererkennen werden."
     },
     "alt:arc:app:zen.good": {
-      "h": "0a7441c86289",
-      "t": "**Ihre Projekte können ihre Spaces behalten.** Zen kann laut eigener Angabe Arcs Spaces, angeheftete Tabs, Ordner und Tabnamen importieren. Sie können für jeden Space eigene Anmeldedaten verwenden und einen Link über der gerade geöffneten Seite aufrufen."
+      "h": "ce90a2bcaae1",
+      "t": "**Ihre Projekte können ihre Spaces behalten.** Zen sagt, dass es Arcs Spaces, angeheftete Tabs, Ordner und Tabnamen importiert. Laut Zen können Sie für jeden Space eigene Anmeldungen nutzen und einen Link über der gerade gelesenen Seite öffnen."
     },
     "alt:arc:app:zen.bad": {
       "h": "76efd4044e10",
@@ -593,8 +593,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen zeichnete eine Seite mit Miniaturansichten mehr als dreimal so schnell wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren zuerst fertig. Chrome und Brave lagen bei allen drei Aufgaben nah beieinander, trotz ihrer unterschiedlichen Bewertungen."
+      "h": "cbd5d6405dc1",
+      "t": "**Zen erstellte eine Seite mit Vorschaubildern mehr als dreimal so schnell** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren dort zuerst fertig. Chrome und Brave lagen bei allen drei Aufgaben nah beieinander, obwohl sie unterschiedlich bewertet wurden."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",

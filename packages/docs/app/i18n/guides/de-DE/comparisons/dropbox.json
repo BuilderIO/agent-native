@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "6e629666c984",
-      "t": "Speichern Sie ein Foto in Dropbox, können Sie es auf einem geliehenen Computer öffnen oder einem Kunden einen Link senden. **Nextcloud** tut dies auch, aber Sie betreiben den Server selbst oder zahlen ein Unternehmen, ihn zu betreiben. Wenn Sie nur denselben Ordner auf Ihrem eigenen Laptop und Desktop brauchen, tut **Syncthing** dies kostenlos ohne Server."
+      "h": "50c00b8a944a",
+      "t": "Speichern Sie ein Foto in Dropbox, können Sie es auf einem geliehenen Computer öffnen oder einem Kunden einen Link schicken. **Nextcloud** kann das auch, aber **Sie betreiben den Server selbst oder bezahlen ein Unternehmen dafür**. Wenn Sie nur denselben Ordner auf Ihrem Laptop und Desktop brauchen, erledigt **Syncthing** das kostenlos und ohne Server."
     },
     "alt:dropbox:overview": {
       "h": "7cff3a0b7a54",
@@ -329,8 +329,8 @@
       "t": "Wie viel Kontrolle bekommen Sie darüber, was wohin synchronisiert?"
     },
     "alt:dropbox:app:syncthing.rev.qa[2].a": {
-      "h": "91e87da52498",
-      "t": "**Reichlich, Ordner für Ordner.** Sie wählen, welche Geräte jeden Ordner bekommen, und eine .stignore-Datei überspringt Dateien darin. Ein Nur-Empfangen-Ordner nimmt Aktualisierungen auf, ohne Ihre Änderungen zurückzusenden. Mit zwei Kopien von Syncthing 2.2.0 auf einem Mac fehlte unser neuer Entwurf in der anderen Kopie noch elf Sekunden später. Was Sie nicht tun können, ist, eine Datei im Finder zu sehen und sie erst herunterzuladen, wenn Sie sie öffnen, wie Dropboxs Nur-online-Dateien es erlauben."
+      "h": "4e66da232e95",
+      "t": "**Viele, Ordner für Ordner.** Sie wählen aus, welche Geräte auf jeden Ordner zugreifen, und eine .stignore-Datei überspringt darin bestimmte Dateien. Ein Ordner mit Empfangsbeschränkung übernimmt Aktualisierungen, ohne Ihre Änderungen zurückzusenden. Mit zwei Syncthing-Kopien auf einem Mac fehlte unser neuer Entwurf elf Sekunden später noch immer in der anderen Kopie. Was nicht geht: Eine Datei im Finder sehen und sie erst beim Öffnen herunterladen, wie es bei den Nur-online-Dateien von Dropbox möglich ist."
     },
     "alt:dropbox:app:syncthing.rev.qa[2].sources[0]": {
       "h": "66b21927ef59",
@@ -341,8 +341,8 @@
       "t": "Dropbox zu Nur-online-Dateien"
     },
     "alt:dropbox:app:google-drive.intro": {
-      "h": "bb0ff5a5d2e3",
-      "t": "Google Drive ist der Onlinespeicher von Google für Dateien und gehört zum selben Google-Konto wie Gmail und Google Fotos. Alle 17 Dateien, die wir hochgeladen haben, kamen unverändert zurück, auch die beiden in einem Unterordner."
+      "h": "e93560b27cba",
+      "t": "Google Drive ist der Online-Speicher von Google für Dateien und gehört zum selben Google-Konto wie Gmail und Google Fotos. Die von uns hochgeladenen Dateien kamen unverändert zurück, auch die in einem Unterordner."
     },
     "alt:dropbox:app:google-drive.rev.intro": {
       "h": "872f73a49671",
@@ -497,8 +497,8 @@
       "t": "Dropbox, Syncthing und Nextcloud halten Dateien auf mehreren Computern auf dem gleichen Stand und funktionieren offline. **Nextcloud kommt Dropbox bei Links und einer Online-Kopie am nächsten**, aber Sie müssen einen Server betreiben oder für das Hosting bei einem Anbieter bezahlen. Syncthing punktet bei Datenschutz und Speicherplatz, ohne dass Sie einen Server betreiben müssen. Google Drive bietet wie Dropbox Links und eine Online-Kopie, innerhalb der Speicherlimits von Google."
     },
     "cmp:dropbox:takeaway": {
-      "h": "d60200215cf0",
-      "t": "Bleiben Sie bei Dropbox, wenn Kunden Ihre Links jeden Tag öffnen, Sie von geliehenen Computern arbeiten und Sie möchten, dass alles für Sie erledigt wird.\n\nWählen Sie Nextcloud, wenn Sie Links im Dropbox-Stil und eine Online-Kopie möchten und selbst einen Server betreiben oder eine Hosting-Firma monatlich zahlen können. Die Software ist kostenlos, der Server nicht. Es ist nicht in Apps & Mods.\n\nWählen Sie Syncthing, wenn es meist Sie und Ihre eigenen Computer sind, Privatsphäre am meisten zählt und etwas zu Hause eingeschaltet bleiben kann. Sie brauchen keinen Server.\n\nNutzen Sie mehr als eines, wenn das passt: **Nextcloud für die Dateien, die Sie teilen, Syncthing für die schweren Ordner zwischen Ihren eigenen Computern.**"
+      "h": "4b51e92e5d4d",
+      "t": "**Bleiben Sie bei Dropbox**, wenn Kunden Ihre Links täglich öffnen, Sie an geliehenen Computern arbeiten und möchten, dass alles für Sie erledigt wird.\n\nWählen Sie Nextcloud, wenn Sie Links wie bei Dropbox und eine Online-Kopie möchten und selbst einen Server betreiben oder monatlich einen Hosting-Anbieter bezahlen können. Die Software ist kostenlos, der Server nicht. Nextcloud ist nicht unter Apps & Mods verfügbar.\n\nWählen Sie Syncthing, wenn Sie hauptsächlich Ihre eigenen Computer nutzen, Datenschutz für Sie am wichtigsten ist und ein Gerät zu Hause eingeschaltet bleiben kann. Sie brauchen keinen Server.\n\nNutzen Sie bei Bedarf mehrere Dienste: **Nextcloud für die Dateien, die Sie teilen, Syncthing für die großen Ordner zwischen Ihren eigenen Computern.**"
     },
     "cmp:dropbox:method": {
       "h": "77b2f1a011d9",

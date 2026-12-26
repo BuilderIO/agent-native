@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "08289ab5f89d",
-      "t": "**Mit DBeaver Community und DbGate Community können Sie Datenbanken bei der Arbeit kostenlos abfragen.** Für bezahlte Arbeit brauchen Sie bei DataGrip ein Abonnement. Dafür zeigt es, welche Abfragen von einer Umbenennung betroffen sind, und erstellt ein Skript, um zwei Schemas anzugleichen."
+      "h": "e49e657492f9",
+      "t": "DBeaver Community und DbGate Community ermöglichen es Ihnen, **Datenbanken bei der Arbeit kostenlos abzufragen**. Für bezahlte Arbeit benötigen Sie bei DataGrip ein Abonnement. DataGrip zeigt jedoch, welche Abfragen von einer Umbenennung betroffen sind, und erstellt ein Skript, um zwei Schemas anzugleichen."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
@@ -133,8 +133,8 @@
       "t": "DataGrip zum Speichern von Änderungen"
     },
     "alt:datagrip:app:dbeaver.intro": {
-      "h": "5d7c59665283",
-      "t": "DBeaver Community ist eine Open-Source-Datenbank-App, die Sie bei der Arbeit kostenlos nutzen können."
+      "h": "1b3edc007547",
+      "t": "DBeaver Community ist eine kostenlose Open-Source-Option, um bei der Arbeit SQL zu schreiben. Sie können einen Join in einem Diagramm nachverfolgen und die Kosten einer Abfrage in einer Baumansicht prüfen."
     },
     "alt:datagrip:app:dbeaver.slides[0].alt": {
       "h": "2f3552a6d774",
@@ -281,8 +281,8 @@
       "t": "DBeaver zu Symbolleisten"
     },
     "alt:datagrip:app:dbgate.intro": {
-      "h": "550d2a1b3eab",
-      "t": "DbGate Community ist eine kostenlose Open-Source-Datenbank-App für SQL-Datenbanken und MongoDB."
+      "h": "07cbf14ea7a1",
+      "t": "DbGate Community ist eine kostenlose Open-Source-Option, wenn Sie sowohl mit SQL als auch mit MongoDB arbeiten. Sie können den SQL-Code hinter Ihren Änderungen prüfen, bevor Sie speichern."
     },
     "alt:datagrip:app:dbgate.slides[0].alt": {
       "h": "140c046e9d89",
@@ -309,8 +309,8 @@
       "t": "**Die App schreibt den Join für Sie.** Insert SQL Join füllt die passenden Spalten aus dem Fremdschlüssel zwischen Ihren Tabellen aus."
     },
     "alt:datagrip:app:dbgate.rev.bad[0]": {
-      "h": "e9cc4ba7bc23",
-      "t": "**Für den Vergleich von Datenbanken brauchen Sie Premium.** Das Vergleichswerkzeug von DbGate ist in seine bezahlte Premium-Edition gewechselt, der Abgleich zweier Datenbanken kostet also extra."
+      "h": "5ea162fce1a8",
+      "t": "**Der Datenbankvergleich kostet extra.** DbGate bietet sein Vergleichstool nur in Premium an."
     },
     "alt:datagrip:app:dbgate.rev.bad[1]": {
       "h": "a99ab7185767",
@@ -436,9 +436,13 @@
       "h": "ab3c65b66ab1",
       "t": "Wir haben nicht geprüft, ob DbGate DataGrip-Verbindungen importieren kann. Halten Sie Ihre Serveradressen, Benutzernamen und Passwörter bereit."
     },
+    "cmp:datagrip:gridIntro": {
+      "h": "bc727812688a",
+      "t": "**DbGate bietet MongoDB kostenlos an.** DBeaver zeigt Ihnen einen visuellen Abfrageplan. Behalten Sie DataGrip, wenn Sie eine Spalte in gespeicherten Abfragen umbenennen möchten."
+    },
     "cmp:datagrip:takeaway": {
-      "h": "683c7cf8068c",
-      "t": "**Wechseln Sie zu DBeaver**, wenn Sie bei der Arbeit viele Datenbankarten nutzen und eine kostenlose App wünschen.\n\n**Wechseln Sie zu DbGate**, wenn MongoDB bei der Arbeit die Lücke ist, die DBeaver lässt.\n\n**Bleiben Sie bei DataGrip**, wenn Sie den größten Teil des Tages komplexes SQL schreiben. Seine Vervollständigung, sichere Umbenennung und Vergleiche sind die Teile, die die kostenlosen Apps nicht gemeinsam bieten. Bleiben Sie auch, wenn Sie es nur für persönliche Projekte nutzen, wo es bereits kostenlos ist."
+      "h": "41fa3e6bcf32",
+      "t": "Wechseln Sie zu DBeaver, wenn Sie bei der Arbeit viele Arten von Datenbanken nutzen und eine kostenlose App möchten.\n\nWechseln Sie zu DbGate, wenn MongoDB bei der Arbeit die Lücke ist, die DBeaver offenlässt.\n\nBleiben Sie bei DataGrip, wenn Sie den Großteil des Tages komplexes SQL schreiben. **Seine Vervollständigung, das sichere Umbenennen und die Vergleichsfunktionen bietet keine der kostenlosen Apps zusammen.** Bleiben Sie auch dabei, wenn Sie es nur für persönliche Projekte nutzen, für die es bereits kostenlos ist."
     },
     "cmp:datagrip:method": {
       "h": "4a2958369d36",
@@ -621,8 +625,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:datagrip:trial.summary": {
-      "h": "d92dfbd07c60",
-      "t": "Bei PostgreSQL sparte DBeaver beim Export von zwei Millionen Zeilen nach CSV etwa 16 Sekunden. DataGrip sparte beim Laden von 50,000 Zeilen zum Durchsuchen etwa 19 Sekunden."
+      "h": "6b332f63fff5",
+      "t": "**DataGrip war beim Durchsuchen schneller, DBeaver bei Exporten.** DataGrip zeigte ein großes PostgreSQL-Ergebnis etwa 19 Sekunden früher an. DBeaver schloss den großen CSV-Export etwa 16 Sekunden früher ab."
     },
     "cmp:datagrip:trial.method": {
       "h": "c2bfb1d13724",

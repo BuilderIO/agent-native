@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "f934f7f59835",
-      "t": "Die Zeitleiste, Alben und Gesichtsgruppen in Ente Photos und Immich kommen Ihnen vertraut vor, wenn Sie Google Photos nutzen. **Die wichtigste Frage ist, wer sich um Ihre Originale kümmert.**"
+      "h": "9f9aad7be804",
+      "t": "**Wählen Sie Ente Photos für verschlüsselte Familiensicherungen**, ohne einen Server verwalten zu müssen, oder Immich, wenn Sie die Originale auf Ihren eigenen Laufwerken speichern möchten. Beide vollständigen Apps bieten vertraute Zeitleisten, Alben und Gesichtsgruppen."
     },
     "alt:google-photos:overview": {
-      "h": "c545618bd813",
-      "t": "Ente kann für Sie eine verschlüsselte Mediathek hosten, mit 10 GB kostenlos. Für die Vollversion von Immich stellen Sie einen Server bereit und sorgen selbst für dessen Sicherung."
+      "h": "ea445216d57e",
+      "t": "Ente stellt bis zu 10 GB kostenlos bereit. Für die vollständige Version von Immich muss jemand den Server betreiben und eine zweite Kopie der Mediathek aufbewahren."
     },
     "alt:google-photos:orig.intro": {
-      "h": "08445a376195",
-      "t": "Googles Fotobibliothek für Ihr Handy und das Web, mit Suche, die ein Bild aus einem halb erinnerten Detail finden kann."
+      "h": "91f36df39653",
+      "t": "Googles Fotomediathek für Ihr Smartphone und das Web, mit **einer Suche, die Bilder anhand einer vagen Erinnerung finden kann**."
     },
     "alt:google-photos:orig.slides[0].alt": {
       "h": "edff80f58fc6",
@@ -21,12 +21,12 @@
       "t": "Die Seite Dokumente in Google Photos, mit Gruppen für Quittungen, Notizen und Rezepte"
     },
     "alt:google-photos:orig.rev.intro": {
-      "h": "61b509383518",
-      "t": "Google Photos verlangt fast nichts von Ihnen: Sobald die Sicherung an ist, verlassen neue Bilder Ihr Handy von selbst, und **Sie können sie durchsuchen, ohne ein einziges Album zu sortieren.**"
+      "h": "73d49c96be1c",
+      "t": "Sobald Sie die Sicherung aktivieren, lädt Google Fotos neue Bilder automatisch hoch. **Mit der Suche finden Sie sie, ohne auch nur ein Album zu sortieren.**"
     },
     "alt:google-photos:orig.rev.good[0]": {
-      "h": "00d641a6b19f",
-      "t": "**Suche ist der Grund, warum Menschen bleiben.** Tippen Sie einen Ort oder ein Thema wie „Strand“ ein, und es findet das Bild. Wo Gesichtsgruppen verfügbar sind, können Sie ein Gesicht benennen und nach dieser Person suchen."
+      "h": "b10d2adbfc42",
+      "t": "**Suchen Sie nach Ort, Motiv oder Person.** Geben Sie „Strand“ ein, um eine Reise zu finden, oder benennen Sie ein Gesicht, sofern Gesichtsgruppen verfügbar sind."
     },
     "alt:google-photos:orig.rev.good[1]": {
       "h": "3f946885a324",
@@ -37,8 +37,8 @@
       "t": "**Familienteilen kann selbst laufen.** Ein Elternteil teilt ein Album, das Bilder seiner Tochter automatisch hinzufügt und sie an die Bilderrahmen ihrer Großeltern sendet."
     },
     "alt:google-photos:orig.rev.bad[0]": {
-      "h": "60419a7c44bd",
-      "t": "**Platzmangel kann Ihre E-Mails stoppen.** Fotos teilen sich 15 kostenlose Gigabyte mit Gmail und Drive. Füllen Sie sie, hören Sicherungen auf, und Gmail kann es auch."
+      "h": "78a2662e7afa",
+      "t": "**Wenn der Speicherplatz knapp wird, kann Ihr E-Mail-Konto ausfallen.** Sind die kostenlosen 15 GB für Gmail und Drive voll, werden Fotos nicht mehr gesichert und Gmail möglicherweise ebenfalls nicht mehr funktionieren."
     },
     "alt:google-photos:orig.rev.bad[1]": {
       "h": "8fe774b78011",
@@ -105,8 +105,8 @@
       "t": "Wird Google meine Fotos löschen, wenn ich aufhöre, für Speicher zu zahlen?"
     },
     "alt:google-photos:orig.rev.qa[1].a": {
-      "h": "ed7a5eaecb26",
-      "t": "Es hängt davon ab, wie viel Sie gespeichert haben. Wenn Sie über den kostenlosen 15 GB sind, hören neue Fotos auf, sich zu sichern. Bleiben Sie zwei Jahre darüber, kann Google entfernen, was da ist. Es sagt, es werde Sie mindestens drei Monate vorher warnen."
+      "h": "d29cf824dd87",
+      "t": "Wenn Sie die kostenlosen 15 GB überschreiten, werden neue Fotos nicht mehr gesichert. Bleiben Sie zwei Jahre über dem Limit, kann Google vorhandene Dateien löschen. Laut Google werden Sie mindestens drei Monate vorher gewarnt."
     },
     "alt:google-photos:orig.rev.qa[1].sources[0]": {
       "h": "4bd2d4396d3a",
@@ -117,8 +117,8 @@
       "t": "Kann ich alles aus Google Photos auf einmal herunterladen?"
     },
     "alt:google-photos:orig.rev.qa[2].a": {
-      "h": "dc6b4cedcce9",
-      "t": "Ja. Wählen Sie Google Photos in Google Takeout. Eine Person bekam ihre ganze Bibliothek zurück, und eine andere berichtete fehlende Bilder."
+      "h": "06a2c3ed43bc",
+      "t": "Wählen Sie in Google Takeout Google Fotos aus, um die gesamte Mediathek anzufordern. Eine Person bekam alles zurück, eine andere berichtete von fehlenden Bildern."
     },
     "alt:google-photos:orig.rev.qa[2].sources[0]": {
       "h": "aafc93253ae5",
@@ -133,8 +133,8 @@
       "t": "Ein weiterer Hacker-News-Beitrag"
     },
     "alt:google-photos:app:ente.intro": {
-      "h": "183de27b4966",
-      "t": "Eine verschlüsselte Fotobibliothek mit Handy-Sicherung, Gesichtsgruppen und geteilten Alben, gehostet von Ente oder auf Ihrem eigenen Server betrieben."
+      "h": "6dd24cfd6d72",
+      "t": "**Eine verschlüsselte Fotomediathek mit Smartphone-Sicherung**, Gesichtsgruppen und geteilten Alben, gehostet von Ente oder auf Ihrem eigenen Server betrieben."
     },
     "alt:google-photos:app:ente.slides[0].alt": {
       "h": "fe8a84cb08c2",
@@ -173,36 +173,36 @@
       "t": "Ente Photos kommt Googles Photos Erfahrung am nächsten, die man nicht anfassen muss, weil **Ente Ihre Bibliothek für Sie hosten und verschlüsselt halten kann.**"
     },
     "alt:google-photos:app:ente.rev.good[0]": {
-      "h": "e0d3b961a2e5",
-      "t": "**Sie können wählen, welche Alben gesichert werden.** Ente sagt, es lade neue Fotos im Hintergrund in Originalqualität hoch. Auf iPhones und einigen Android-Handys können diese Hochladungen inkonsistent sein."
+      "h": "e9116f34eea3",
+      "t": "**Wählen Sie aus, welche Alben gesichert werden sollen.** Ente zufolge werden die Originale im Hintergrund hochgeladen. Auf iPhones und einigen Android-Smartphones können die Uploads jedoch unzuverlässig sein."
     },
     "alt:google-photos:app:ente.rev.good[1]": {
-      "h": "3cbd2b9edf15",
-      "t": "**Die Suche fühlt sich an wie Googles.** Magic-Suche findet Objekte, Szenen und Farben aus einer von Ihnen getippten Beschreibung, und ähnliche Gesichter werden gruppiert, sodass Sie Menschen benennen können. Beide beginnen mit einer Einstellung, die Sie in der Handy- oder Desktop-App einschalten."
+      "h": "9494b78185d1",
+      "t": "**Finden Sie Bilder nach Person, Objekt, Szene oder Farbe.** Aktivieren Sie zuerst Gesichtsgruppen und Magic Search in der Smartphone- oder Desktop-App."
     },
     "alt:google-photos:app:ente.rev.good[2]": {
       "h": "0dd5ebad6a98",
       "t": "**Familie kann zu einem Album hinzufügen.** Menschen mit Ente-Konten können ihre eigenen Fotos zu einem geteilten Album als Mitarbeiter beitragen, und jeder andere kann es über einen Link ansehen."
     },
     "alt:google-photos:app:ente.rev.bad[0]": {
-      "h": "9c0321c94fee",
-      "t": "**Kostenloser Platz ist begrenzt.** Der kostenlose Tarif hält insgesamt 10 GB. Darüber hinaus zahlen Sie oder betreiben Ihren eigenen Server und Ihre eigene Festplatte."
+      "h": "8be9edfc5f15",
+      "t": "**Der kostenlose Tarif umfasst 10 GB.** Darüber hinaus können Sie für Speicherplatz bezahlen oder Ihren eigenen Server und Ihr eigenes Laufwerk bereitstellen."
     },
     "alt:google-photos:app:ente.rev.bad[1]": {
       "h": "7f3d90d08afe",
       "t": "**Die Web-App tut weniger.** Gesichtsgruppen und Magic-Suche laufen in den Handy- und Desktop-Apps, nicht in der gehosteten Web-App."
     },
     "alt:google-photos:app:ente.rev.bad[2]": {
-      "h": "fafbeeb7b0a1",
-      "t": "**Bearbeiten ist grundlegend.** Sie können zuschneiden, gerade rücken, Licht und Farbe anpassen und Zeichnungen, Text oder Aufkleber hinzufügen, gespeichert als Kopie. Es gibt kein Werkzeug, um nur einen Teil eines Fotos zu verwischen."
+      "h": "f96b0cc6e5cc",
+      "t": "**Einfache Bearbeitungen werden als Kopie gespeichert.** Sie können zuschneiden, begradigen, Licht und Farbe anpassen sowie Zeichnungen, Text oder Sticker hinzufügen. Einzelne Bereiche können Sie jedoch nicht unkenntlich machen."
     },
     "alt:google-photos:app:ente.rev.qa[0].q": {
       "h": "a3d9c9338a5f",
       "t": "Kann ich ein Foto mit jemandem teilen, der kein Ente-Konto hat?"
     },
     "alt:google-photos:app:ente.rev.qa[0].a": {
-      "h": "ce0acb3053bd",
-      "t": "Ja. Ente lässt Sie Fotos per Link teilen, den jeder in einem Browser öffnen kann, ohne App und ohne Konto. Sie können auch ein Passwort zum Link hinzufügen und ein Enddatum setzen, nach dem der Link nicht mehr funktioniert."
+      "h": "dabe4cff61a9",
+      "t": "Ja, alle Personen mit dem Link können ihn im Browser öffnen, ohne eine App zu installieren oder sich anzumelden. Sie können den Link mit einem Passwort schützen und ein Ablaufdatum festlegen."
     },
     "alt:google-photos:app:ente.rev.qa[0].sources[0]": {
       "h": "76006d8657c9",
@@ -229,8 +229,8 @@
       "t": "Wer sieht, wonach ich suche, oder meine Gesichtsgruppen?"
     },
     "alt:google-photos:app:ente.rev.qa[2].a": {
-      "h": "bee077fa3cbb",
-      "t": "Magic-Suche und Gesichtserkennung laufen auf Ihrem Gerät, nachdem Sie die Erkennungsfunktionen in der Handy- oder Desktop-App einschalten und sie Ihre Fotos auf dem Gerät durchgehen lassen. Sie sind nicht in der Web-App. Entes Anleitungen sagen, Ihre Fotos und Suchwörter verließen Ihr Gerät nie in unverschlüsselter Form."
+      "h": "cf69b7d6e459",
+      "t": "Magic Search und die Gesichtserkennung laufen lokal, sobald Sie sie auf Ihrem Smartphone oder Computer aktivieren und die App Ihre Fotos verarbeitet hat. Laut Ente verlassen Ihre Fotos und Suchbegriffe das Gerät nie unverschlüsselt."
     },
     "alt:google-photos:app:ente.rev.qa[2].sources[0]": {
       "h": "e5cf5f32873f",
@@ -245,16 +245,16 @@
       "t": "Kann ich meine Google-Photos-Bibliothek in Ente Photos verschieben?"
     },
     "alt:google-photos:app:ente.rev.qa[3].a": {
-      "h": "ed9b0b088d5f",
-      "t": "Ja, in Entes Desktop-App oder auf seiner Webseite, aber nicht in seinen Handy-Apps. Entpacken Sie jeden Teil Ihres Google-Takeout-Downloads in einen Ordner und behalten Sie die Unterordner, wie sie sind. Ente braucht jedes Foto neben der von Google dafür erstellten Detaildatei."
+      "h": "589136652185",
+      "t": "Verwenden Sie die Desktop-App oder Website von Ente, da sich Takeout-Dateien nicht in die Smartphone-Apps importieren lassen. Entpacken Sie alle Teile in einen Ordner und lassen Sie die Unterordner unverändert, damit jedes Foto neben seiner Detaildatei bleibt."
     },
     "alt:google-photos:app:ente.rev.qa[3].sources[0]": {
       "h": "75445a775127",
       "t": "Ente Photos zu Google-Takeout-Metadaten"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "201db297b245",
-      "t": "Die Vollversion von immich.app bietet Fotosicherung vom Smartphone, Gesichtssuche und geteilte Alben auf Ihrem eigenen Server. Die Agent-Native-Edition läuft mit Docker auf einem Linux-Computer mit Intel- oder AMD-Prozessor und bietet keine Gesichtsgruppen, Karte oder Suche nach Beschreibung."
+      "h": "d60ed0ab77f1",
+      "t": "Die vollständige Version von immich.app bietet **Smartphone-Sicherung, Gesichtssuche und geteilte Alben auf Ihrem eigenen Server**. Die Agent-Native-Version läuft auf einem einzelnen Linux-Computer mit Intel- oder AMD-Prozessor und Docker. Gesichtsgruppen, eine Karte und die Suche nach Beschreibung sind nicht enthalten."
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -273,20 +273,20 @@
       "t": "Immich gibt Ihnen Googles Photos Annehmlichkeiten auf einer Festplatte, die Sie kontrollieren, aber **Sie werden die Person, die den Server am Laufen hält.**"
     },
     "alt:google-photos:app:immich.rev.good[0]": {
-      "h": "85ee7f7cece1",
-      "t": "**Fotos zu finden fühlt sich vertraut an.** Immichs Anleitungen beschreiben die Suche nach Gesicht oder Thema und das Durchstöbern einer Karte. Ein Nutzer behält Google Photos nur zum Bearbeiten."
+      "h": "45d0f1a26158",
+      "t": "**Die Fotosuche fühlt sich vertraut an.** In den Anleitungen von Immich wird beschrieben, wie Sie nach Gesichtern oder Motiven suchen und eine Karte durchstöbern können. Eine Person behält Google Fotos dennoch zum Bearbeiten."
     },
     "alt:google-photos:app:immich.rev.good[1]": {
-      "h": "d2f5eb1ebbcf",
-      "t": "**Sie können Speicher ohne neues Abo hinzufügen.** Immich berechnet keine monatliche Gebühr für Platz auf Ihren eigenen Festplatten. Budgetieren Sie für den Computer, Strom und eine zweite Kopie Ihrer Bibliothek."
+      "h": "15bd0c845828",
+      "t": "**Für Speicherplatz auf Ihren eigenen Laufwerken fällt keine monatliche Gebühr an.** Planen Sie Kosten für einen Computer, Strom und eine zweite Kopie der Mediathek ein."
     },
     "alt:google-photos:app:immich.rev.good[2]": {
       "h": "c17ed9a3cecc",
       "t": "**Freunde können ihre Fotos hinzufügen, ohne beizutreten.** Immichs Teilungsanleitung sagt, Sie könnten Gast-Hochladungen für einen Albumlink einschalten."
     },
     "alt:google-photos:app:immich.rev.bad[0]": {
-      "h": "94ec7d5c7959",
-      "t": "**Sie kümmern sich um die Software.** Immich empfiehlt Linux, und Sie installieren Aktualisierungen selbst, nachdem Sie die Veröffentlichungshinweise gelesen haben. Mehrere Nutzer fanden Aktualisierungen knifflig."
+      "h": "ea3fd8ec3867",
+      "t": "**Sie kümmern sich um Updates, was mehrere Nutzer schwierig fanden.** Immich empfiehlt Linux und rät, vor einem Update die Versionshinweise zu lesen."
     },
     "alt:google-photos:app:immich.rev.bad[1]": {
       "h": "53160140b46e",
@@ -353,8 +353,8 @@
       "t": "Brauche ich einen teuren Computer für Immich?"
     },
     "alt:google-photos:app:immich.rev.qa[1].a": {
-      "h": "a42ddfbdb01f",
-      "t": "Immichs Hersteller empfehlen 8 GB Speicher. Sie verlangen mindestens 6 GB, auch wenn 4 GB mit ausgeschalteten Funktionen wie Gesichtserkennung funktionieren kann. Lassen Sie auch Platz für eine Sicherung."
+      "h": "0b9ecfee8dd1",
+      "t": "Die Entwickler empfehlen 8 GB und verlangen mindestens 6 GB. Mit 4 GB kann es funktionieren, wenn Sie Funktionen wie die Gesichtserkennung deaktivieren. Planen Sie auch Platz für eine Sicherung ein."
     },
     "alt:google-photos:app:immich.rev.qa[1].sources[0]": {
       "h": "b1ceb1d77bab",
@@ -385,16 +385,16 @@
       "t": "Können Sie Ihre Google-Photos-Bibliothek mitnehmen?"
     },
     "alt:google-photos:compat.body": {
-      "h": "1ee33a929f01",
-      "t": "**Ente ist der leichtere Umzug, da seine Desktop-App oder Webseite einen Takeout-Download selbst importiert.** Immich braucht ein separates Befehlszeilen-Werkzeug, was zu Menschen passt, die sich schon gern um einen Server kümmern."
+      "h": "4103aa34ea19",
+      "t": "Der Umstieg auf Ente ist einfacher, da die Desktop-App oder Website einen Takeout-Download direkt importiert. Für Immich ist ein separates Kommandozeilenwerkzeug nötig. Das eignet sich für alle, die bereits mit dem Betrieb eines Servers vertraut sind."
     },
     "alt:google-photos:compat.evidence": {
       "h": "589bd0d31ed8",
       "t": "Immich zum Importieren mit immich-go"
     },
     "alt:google-photos:compat.table.takeaway": {
-      "h": "2426b2c29278",
-      "t": "Behalten Sie die Google-Kopie, bis Daten, Bildunterschriften und Alben in der neuen Bibliothek geprüft sind."
+      "h": "8e19c5e9b1da",
+      "t": "**Behalten Sie die Google-Kopie, bis Datumsangaben, Bildunterschriften und Alben in der neuen Mediathek stimmen.**"
     },
     "alt:google-photos:compat.table.caption": {
       "h": "eb307b0c1bed",
@@ -445,8 +445,8 @@
       "t": "**Die Suche nach einem Gesicht oder einer Phrase wie „rotes Auto“ hängt von der Ausgabe ab.** Beide Funktionen sind in der Agent-Native-Version von Immich ausgeschaltet. Ente Photos bietet beides in seinen Handy- und Desktop-Apps, sobald die Erkennung aktiviert ist, und Google Photos bietet Gesichtsgruppierung nicht in jeder Region."
     },
     "cmp:google-photos:takeaway": {
-      "h": "d4b6d0ea3a65",
-      "t": "**Bleiben Sie bei Google Photos, wenn Sie es vergessen möchten.** Wenn die Familie sich auf Sie verlässt und Sie nicht derjenige sein möchten, der nachts Dinge repariert, sind ein paar Dollar pro Monat ein fairer Tausch.\n\n**Wählen Sie Ente Photos, wenn Sie Ihr Handy gesichert haben möchten, ohne am ersten Tag einen Server zu betreiben.** Sein gehosteter Tarif beginnt mit 10 GB kostenlos, und Sie können später auf Ihren eigenen Server wechseln. **Wählen Sie Immich, wenn Sie viele Fotos haben und sich mit Computern wohlfühlen.** Große Bibliotheken, viele Videos oder der Wunsch, Ihre Erinnerungen zu besitzen, zeigen alle hierher. Planen Sie ab dem ersten Tag eine zweite Kopie an einem anderen Ort.\n\n**Nutzen Sie Google Photos eine Weile neben einer davon.** Lassen Sie die App, die Sie am meisten öffnen, die Entscheidung treffen."
+      "h": "91e34835e1e3",
+      "t": "Bleiben Sie bei Google Fotos, wenn Sie automatische Sicherungen möchten, ohne einen Server zu warten. Wenn sich Ihre Familie auf Sie verlässt und Sie nachts nicht die Person sein möchten, die Probleme behebt, sind ein paar Euro im Monat ein fairer Tausch.\n\nWählen Sie Ente Photos, wenn Sie Ihr Smartphone sichern möchten, ohne gleich einen Server zu betreiben. Der gehostete Tarif beginnt mit 10 GB kostenlos, und später können Sie auf Ihren eigenen Server umsteigen. Wählen Sie Immich, wenn Sie viele Fotos haben und sich mit Computern auskennen. Eine große Mediathek, viele Videos oder der Wunsch, Ihre Erinnerungen selbst zu besitzen, sprechen dafür. Planen Sie von Anfang an eine zweite Kopie an einem anderen Ort ein.\n\n**Nutzen Sie Google Fotos eine Weile parallel zu einer der beiden Apps.** Lassen Sie die App, die Sie am häufigsten öffnen, die Entscheidung treffen."
     },
     "cmp:google-photos:method": {
       "h": "d6f027bd6f41",

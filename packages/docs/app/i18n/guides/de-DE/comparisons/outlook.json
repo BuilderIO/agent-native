@@ -145,8 +145,8 @@
       "t": "Einrichtung eines Microsoft 365 Kontos in Thunderbird"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "8297b55d5f6b",
-      "t": "MailCraft ist eine kostenlose Open-Source-App für E-Mail und Kalender unter Windows, Mac und Linux. Das klassische Outlook-Layout können Sie in Apps & Mods ansehen.\n\nUm Ihr eigenes Postfach zu verbinden, laden Sie die Desktop-App von MailCraft herunter."
+      "h": "c8276d2c6df9",
+      "t": "MailCraft ist eine kostenlose Open-Source-App für E-Mail und Kalender. In Apps & Mods können Sie das klassische Outlook-Layout ausprobieren.\n\nUm Ihr eigenes Postfach zu verbinden, laden Sie die Desktop-App von MailCraft herunter."
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -189,8 +189,8 @@
       "t": "**Die Desktop-App kann ein altes Outlook-Archiv öffnen.** MailCraft sagt, sie importiere E-Mails, Kontakte, Kalendereinträge und Aufgaben aus einer .pst-Datei."
     },
     "alt:outlook:app:mailcraft.rev.good[1]": {
-      "h": "ee0951ad045a",
-      "t": "**Sie können Besprechungen in der Desktop-App planen.** Mit einem Microsoft 365 Arbeitskonto können Sie laut MailCraft Einladungen senden und beantworten, sehen, wann Kollegen verfügbar sind, und einen Teams-Link hinzufügen."
+      "h": "f5efc8799459",
+      "t": "**In der Desktop-App können Sie Besprechungen planen.** Mit einem Microsoft 365-Arbeitskonto können Sie laut MailCraft Einladungen senden und beantworten, sehen, wann Ihre Kolleginnen und Kollegen Zeit haben, und einen Teams-Link hinzufügen."
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
@@ -201,8 +201,8 @@
       "t": "**Ihr Unternehmen lässt es möglicherweise nicht zu.** Das Arbeitskonto einer Person wurde abgewiesen, weil ihr Arbeitgeber externe Apps nicht erlaubt. Fragen Sie zuerst Ihr IT-Team."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "86f168547baa",
-      "t": "**Prüfen Sie, ob Sie senden und empfangen können.** Die Entwickler von MailCraft warnen, dass ausgehende E-Mails bei manchen Outlook.com-Konten im Postausgang stecken bleiben können. Senden Sie sich selbst eine Testnachricht aus der Desktop-App, bevor Sie wechseln."
+      "h": "6626c434ee7f",
+      "t": "**Prüfen Sie, ob Sie sowohl E-Mails senden als auch empfangen können.** Die Entwickler von MailCraft warnen, dass ausgehende E-Mails bei manchen Outlook.com-Konten im Postausgang hängen bleiben können. Senden Sie deshalb über die Desktop-App eine Testnachricht an sich selbst, bevor Sie wechseln."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "5c948ee38f15",
@@ -245,8 +245,8 @@
       "t": "Ist MailCraft ein gutes Zuhause für alte Outlook-Archive?"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "5a1e21ef2b91",
-      "t": "**Möglicherweise, aber betrachten Sie es als Einwegumzug.** Die Entwickler von MailCraft sagen, die Desktop-App importiere .pst-Dateien, wir haben es aber nicht ausprobiert. Der Import ist eine separate Kopie, sodass spätere Änderungen in Outlook nicht übernommen werden, und MailCraft kann Ihre E-Mails nicht als .pst zurückspeichern. Behalten Sie die Originaldatei."
+      "h": "3059b7123f8d",
+      "t": "**Vielleicht, aber betrachten Sie den Wechsel als Einbahnstraße.** Laut den Entwicklern kann die Desktop-App .pst-Dateien als separate Kopie importieren (wir haben es nicht ausprobiert). Spätere Änderungen in Outlook werden nicht übernommen, und MailCraft kann keine .pst-Datei zurückspeichern. Bewahren Sie daher die Originaldatei auf."
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -257,8 +257,8 @@
       "t": "Wie gut funktioniert MailCraft unterwegs außerhalb Ihres Schreibtischs?"
     },
     "alt:outlook:app:mailcraft.rev.qa[1].a": {
-      "h": "97cf6e1d5de6",
-      "t": "**Nicht so gut wie Outlook.** Es gibt eine Android-App, die nur Microsoft-Konten akzeptiert, und nichts für das iPhone, wo Sie die eingebaute Mail-App nutzen würden. Am Computer erscheinen Besprechungswarnungen nur, solange MailCraft läuft, auch wenn eine Einstellung es nach dem Schließen des Fensters im Hintergrund weiterlaufen lässt. Wenn Sie keine Besprechung verpassen dürfen, lassen Sie die Kalenderwarnungen auf Ihrem Handy aktiviert."
+      "h": "62b1c239351c",
+      "t": "**Nicht so gut wie Outlook.** Es gibt eine Android-App nur für Microsoft-Konten und keine App für iPhone. Dort würden Sie die vorinstallierte Mail-App verwenden. Auf dem Computer erscheinen Besprechungserinnerungen nur, solange MailCraft läuft (eine Einstellung sorgt dafür, dass die App im Hintergrund weiterläuft). Lassen Sie daher die Kalenderbenachrichtigungen auf Ihrem Smartphone eingeschaltet, wenn Sie keine Besprechung verpassen dürfen."
     },
     "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
       "h": "176d1e0b20f8",
@@ -285,8 +285,8 @@
       "t": "Dokumentation von MailCraft"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a608a7a8a57b",
-      "t": "Behalten Sie die ursprüngliche .pst, bis die Kopie geprüft ist, und testen Sie das Senden, bevor Sie sich auf ein Arbeitskonto verlassen."
+      "h": "54ed1e2fad78",
+      "t": "Bewahren Sie die Original-.pst-Datei auf, bis Sie die Kopie geprüft haben, und **testen Sie den E-Mail-Versand, bevor Sie sich auf ein Arbeitskonto verlassen**."
     },
     "alt:outlook:compat.table.caption": {
       "h": "3d56ce53e34a",
@@ -333,8 +333,8 @@
       "t": "MailCraft-Bild: Zum Importieren von .pst-Dateien benötigen Sie die Desktop-App."
     },
     "cmp:outlook:takeaway": {
-      "h": "077ad18fd1cf",
-      "t": "**Probieren Sie zuerst Thunderbird, wenn Sie eine kostenlose E-Mail- und Kalender-App für mehrere Konten wünschen. Probieren Sie die Desktop-App von MailCraft, wenn Sie klassisches Outlook vermissen oder eine alte .pst-Datei öffnen müssen, und behalten Sie Outlook, solange Sie das tun.** Bleiben Sie bei Outlook, wenn Ihr Arbeitgeber keine andere E-Mail-App genehmigt."
+      "h": "5d5b1b66ebed",
+      "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie eine kostenlose E-Mail- und Kalender-App für mehrere Konten suchen.\n\n**Probieren Sie die Desktop-App von MailCraft aus**, wenn Sie das klassische Outlook vermissen oder eine alte .pst-Datei öffnen müssen. Verwenden Sie Outlook währenddessen weiter.\n\nBleiben Sie bei Outlook, wenn Ihr Arbeitgeber keine andere E-Mail-App genehmigt."
     },
     "cmp:outlook:method": {
       "h": "72fa60aad3ba",
@@ -441,8 +441,8 @@
       "t": "**Verbindung, wenn Outlook nicht konnte.** Eine Person nutzte MailCraft an einem Morgen, an dem Outlook keine Verbindung aufbauen wollte."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "c14009155e05",
-      "t": "**Anmeldung bei der Arbeit.** Eine Person konnte sich nicht anmelden, weil ihr Arbeitsplatz Drittanbieter-Apps in Microsoft 365 blockiert. Die meisten Berichte stammen aus dem eigenen Problemtracker von MailCraft, wohin Menschen gehen, wenn etwas kaputtgeht, daher zeigen sie, was schiefgehen kann, nicht wie oft."
+      "h": "db02b35b8f65",
+      "t": "**Anmeldung bei der Arbeit.** Eine Person konnte sich nicht anmelden, weil der Arbeitsplatz Drittanbieter-Apps in Microsoft 365 blockiert.\n\nDie meisten Berichte stammen aus dem Problem-Tracker von MailCraft, den Nutzerinnen und Nutzer aufrufen, wenn etwas nicht funktioniert. Sie zeigen daher, was schiefgehen kann, aber nicht, wie oft."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",

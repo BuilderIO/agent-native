@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "3a05a79e9fd3",
-      "t": "Typora zeigt Ihr Markdown als fertige Seite, während Sie schreiben. Können **MarkText** oder **Zettlr** Ihnen dieselbe Ansicht kostenlos geben und den Rest Ihrer Datei in Ruhe lassen, wenn Sie bearbeiten?"
+      "h": "517eab8edd61",
+      "t": "Typora zeigt Ihnen Ihr Markdown schon während des Schreibens als fertige Seite. Bieten MarkText oder Zettlr dieselbe Ansicht kostenlos und **lassen beim Bearbeiten den Rest Ihrer Datei unverändert**?"
     },
     "alt:typora:overview": {
-      "h": "30908b199d15",
-      "t": "**MarkText behält die fertige Seitenansicht von Typora bei.** Unter Linux gingen beim Ändern einer Überschrift in MarkText Textstellen in einer Tabelle verloren, die nicht bearbeitet worden war.\n\n**Zettlr hat den Text intakt gelassen** und bietet zusätzlich Werkzeuge für Zitate und Kapitel. Einige Tabellen sahen in Zettlr weiterhin wie Code aus."
+      "h": "bf756f41941d",
+      "t": "MarkText bietet dieselbe Ansicht als fertige Seite wie Typora. Unter Linux ging beim Ändern einer Überschrift in MarkText Text in einer unberührten Tabelle verloren.\n\nZettlr bewahrte den Text unverändert und bietet Werkzeuge für Zitate und Kapitel. Manche Tabellen sahen in Zettlr weiterhin wie Code aus."
     },
     "alt:typora:orig.intro": {
       "h": "7ad6c9caae52",
@@ -121,8 +121,8 @@
       "t": "MarkText in einem dunklen Thema mit Dateien und Abschnittsüberschriften neben einem Entwurf über Gezeiten"
     },
     "alt:typora:app:marktext.rev.intro": {
-      "h": "dfa627009bc2",
-      "t": "**MarkText kommt der live formatierten Seite von Typora kostenlos am nächsten, aber ein Fehler beim Speichern von Tabellen unter Linux und eine mögliche Blockade beim Mac-Start bedeuten, dass Sie zuerst an Kopien arbeiten sollten.**"
+      "h": "a634b4afdcaf",
+      "t": "**MarkText kommt Typoras live formatierter Seite am nächsten und ist kostenlos**, aber wegen eines Fehlers beim Speichern von Tabellen unter Linux und einer möglichen Startblockade auf dem Mac sollten Sie zuerst mit Kopien arbeiten."
     },
     "alt:typora:app:marktext.rev.good[0]": {
       "h": "500f15d1384b",
@@ -137,12 +137,12 @@
       "t": "**Es ist kostenlos, mit nichts freizuschalten.** Es gibt keine Testversion oder Lizenz, die zwischen Computern bewegt werden muss, und jeder kann seinen Code lesen oder ändern."
     },
     "alt:typora:app:marktext.rev.bad[0]": {
-      "h": "084f4fa51b1a",
-      "t": "**Es kann Tabellentext ohne Warnung verlieren.** Unter Linux verbarg MarkText 0.24.0 zusätzliche Zellen in Tabellenzeilen, die breiter als ihre Überschriften waren. Das Speichern einer Titeländerung auf der formatierten Seite löschte sie endgültig; Rückgängig brachte sie nicht zurück. Arbeiten Sie zuerst an Kopien. Das Bearbeiten in der Quellansicht (Ctrl+E unter Linux) behielt den Text."
+      "h": "d4072a2f4c0e",
+      "t": "**Tabellentext kann ohne Warnung verloren gehen.** Beim Speichern nach einer Titeländerung können zusätzliche Zellen in Zeilen, die breiter als ihre Überschriften sind, endgültig gelöscht werden. Mit Rückgängig kommen sie nicht zurück. Arbeiten Sie daher zuerst mit Kopien. Bei der Bearbeitung in der Quellansicht (Ctrl+E) blieb der Text erhalten."
     },
     "alt:typora:app:marktext.rev.bad[1]": {
-      "h": "bd0d638da922",
-      "t": "**Prüfen Sie eine Webseite, bevor Sie sie veröffentlichen.** Eine exportierte Seite kann auf ein Bild verlinken, das nur auf Ihrem eigenen Computer existiert. Jeder, der diese Seite anderswo öffnet, bräuchte eine Kopie des Bildes und einen Link, der darauf zeigt."
+      "h": "0039b8d44777",
+      "t": "**Prüfen Sie eine Webseite vor der Veröffentlichung.** Eine exportierte Seite kann auf ein Bild verweisen, das nur auf Ihrem eigenen Computer vorhanden ist. Wer die Seite anderswo öffnet, sieht das Bild dann nicht."
     },
     "alt:typora:app:marktext.rev.bad[2]": {
       "h": "6b121637f2fd",
@@ -173,8 +173,8 @@
       "t": "Wird MarkText wieder aktiv gepflegt?"
     },
     "alt:typora:app:marktext.rev.qa[0].a": {
-      "h": "443eec6525ee",
-      "t": "**Ja, nach einer langen Pause.** Nach einer Lücke von mehr als vier Jahren nahm MarkText im Mai 2026 die Veröffentlichung fertiger Versionen wieder auf, mit Version 0.24.0 am 1. Dezember 2026."
+      "h": "ebbb31ec006d",
+      "t": "**Ja, nach einer langen Pause.** Nach einer mehr als vierjährigen Lücke gab es im Mai 2026 wieder Veröffentlichungen, zuletzt im Dezember 2026."
     },
     "alt:typora:app:marktext.rev.qa[0].sources[0]": {
       "h": "e2dacc045f5a",
@@ -217,16 +217,16 @@
       "t": "Zettlr mit seinem geöffneten Exportmenü über einem Kapitel, eingestellt auf HTML"
     },
     "alt:typora:app:zettlr.rev.intro": {
-      "h": "c47682da1de7",
-      "t": "**Zettlr ist die stärkere Wahl für Dissertationen, Bücher und zitierte Arbeiten, obwohl es mehr Einrichtung braucht und manche Markdown-Symbole und Tabellen wie Klartext aussehen lässt.**"
+      "h": "9d6863369074",
+      "t": "Zettlr ist **die bessere Wahl für Abschlussarbeiten, Bücher und Arbeiten mit Quellenangaben**, erfordert jedoch mehr Einrichtung und zeigt manche Markdown-Zeichen und Tabellen weiterhin als einfachen Text an."
     },
     "alt:typora:app:zettlr.rev.good[0]": {
       "h": "881f4b473caf",
       "t": "**Ein Ordner kann ein Buch werden.** Der Guide von Zettlr sagt, Sie können jedes Kapitel in seiner eigenen Datei behalten, den Ordner in ein Projekt verwandeln und sie in der von Ihnen gewählten Reihenfolge als ein fertiges Dokument speichern."
     },
     "alt:typora:app:zettlr.rev.good[1]": {
-      "h": "6bb4c1581565",
-      "t": "**Sie können eine Quelle zitieren, während Sie schreiben.** Unter Linux bringt das Tippen von @ und eines Teils eines Autorennamens passende Einträge aus einer Bibliothek hervor, und der Guide von Zettlr erklärt, wie man eine aus Zotero exportierte verbindet."
+      "h": "a56484ca4905",
+      "t": "**Sie können Quellen direkt beim Schreiben zitieren.** Wenn Sie @ und einen Teil eines Namens eingeben, werden passende Einträge aus einer verbundenen Zotero-Bibliothek angezeigt, wie im Leitfaden erklärt."
     },
     "alt:typora:app:zettlr.rev.good[2]": {
       "h": "e7199efc2915",
@@ -241,8 +241,8 @@
       "t": "**Es braucht etwas Lernen.** Zitate, Projekte und Exportprofile haben je ihre eigenen Einstellungen. Wenn Sie nur eine Seite zum Schreiben möchten, ist das viel, an dem Sie vorbeigehen müssen."
     },
     "alt:typora:app:zettlr.rev.bad[2]": {
-      "h": "b5c346ea589c",
-      "t": "**Eine Tabelle kann unfertig aussehen.** Unter Linux zeigte Zettlr manche Tabellen als Klartext."
+      "h": "c96ea3603711",
+      "t": "**Eine Tabelle kann unfertig aussehen.** Manche Tabellen wurden unter Linux als einfacher Text angezeigt."
     },
     "alt:typora:app:zettlr.rev.q[0].text": {
       "h": "1b3561cd0c08",
@@ -273,8 +273,8 @@
       "t": "Wie nah ist die Ansicht von Zettlr an der von Typora?"
     },
     "alt:typora:app:zettlr.rev.qa[0].a": {
-      "h": "75ab3332f10c",
-      "t": "**Nicht so nahtlos.** Sie können wählen, welche Elemente in fertiger Form angezeigt werden, aber manche Markdown-Symbole blieben im Test sichtbar, und ein mit einem HTML-Tag dimensioniertes Bild erschien als Code."
+      "h": "c5f16f624a02",
+      "t": "**Nicht ganz so nahtlos.** Sie können auswählen, welche Elemente fertig formatiert angezeigt werden. Manche Zeichen bleiben jedoch sichtbar, und ein mit einem HTML-Tag skaliertes Bild wird als Code angezeigt."
     },
     "alt:typora:app:zettlr.rev.qa[0].sources[0]": {
       "h": "e1160b280cef",
@@ -317,16 +317,16 @@
       "t": "Kann ich meinen Typora-Ordner in MarkText oder Zettlr öffnen?"
     },
     "alt:typora:compat.body": {
-      "h": "1b73749c2a7d",
-      "t": "**Eine Word-Datei braucht in MarkText zusätzliche Einrichtung:** Installieren Sie Pandoc und schalten Sie sein Menü in den Einstellungen ein, laut dem Guide von MarkText. Arbeiten Sie zuerst an Kopien, wo Tabellen breit sind."
+      "h": "cea8a0f5ccba",
+      "t": "Für eine Word-Datei ist in MarkText zusätzliche Einrichtung nötig: Installieren Sie Pandoc und aktivieren Sie das Menü in den Einstellungen, wie im MarkText-Leitfaden beschrieben. **Arbeiten Sie bei breiten Tabellen zuerst mit Kopien.**"
     },
     "alt:typora:compat.evidence": {
       "h": "1c601622487f",
       "t": "MarkTexts Guide"
     },
     "alt:typora:compat.table.takeaway": {
-      "h": "9fb0e257d4ff",
-      "t": "Markdown-Dateien ziehen um; Themen und manche Tabellendetails kommen nicht unverändert mit."
+      "h": "4801fa7653f0",
+      "t": "Markdown-Dateien lassen sich übertragen; **Themes und manche Tabellendetails bleiben dabei nicht unverändert erhalten**."
     },
     "alt:typora:compat.table.caption": {
       "h": "930b74616ec4",

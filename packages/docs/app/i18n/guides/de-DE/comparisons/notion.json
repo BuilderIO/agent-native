@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:notion:lead": {
-      "h": "3975eb32d08b",
-      "t": "**Mit AppFlowy können Sie wie in Notion zwischen Tabelle, Board und Kalender wechseln.** AFFiNE ergänzt Ihre Notizen um ein Whiteboard, aber keine der beiden Apps hat unsere Notion-Seiten vollständig und unverändert übernommen und zurückübertragen."
+      "h": "249f53566b91",
+      "t": "Probiere AppFlowy für ein persönliches Projekt mit Tabellen, Boards und Fristen aus oder AFFiNE für Notizen und Skizzen auf einer Seite. **Mit AppFlowy und AFFiNE kannst du ohne Konto loslegen**, aber behalte Notion für gemeinsame Arbeit, die vollständig zurückübertragen werden muss."
     },
     "alt:notion:overview": {
-      "h": "57315662a6f4",
-      "t": "Mit AppFlowy und AFFiNE können Sie ohne Konto loslegen und Ihre Arbeit auf dem eigenen Computer speichern. Allerdings teilen sie Notions Aufgaben unterschiedlich auf. AppFlowy bietet eigene Tabellen, Boards und Kalender. AFFiNE kombiniert ein Whiteboard mit Text auf derselben Seite. In unseren Tests ließ sich Notion nicht ohne Verluste in beide Apps und wieder zurück übertragen. Die Anleitung von AppFlowy nutzt dessen Cloud, um einen ganzen Workspace zu importieren. Prüfen Sie vor dem Umzug eines gemeinsamen Projekts, wer es bearbeiten kann und was mit Terminen und Layout passiert."
+      "h": "74d11932787a",
+      "t": "Mit AppFlowy und AFFiNE kannst du ohne Konto loslegen und deine Arbeit auf deinem eigenen Computer speichern. Die beiden Apps decken Notions Aufgaben aber unterschiedlich ab. AppFlowy bietet eigene Tabellen, Boards und Kalender. AFFiNE bringt ein Whiteboard auf dieselbe Seite wie den Text. In unseren Tests **ließen sich Notion-Seiten mit keiner der beiden Apps unbeschädigt hin und zurück übertragen**. Laut Anleitung importiert AppFlowy einen ganzen Arbeitsbereich über die Cloud. Prüfe vor dem Umzug eines gemeinsamen Projekts, wer es bearbeiten kann und was mit den Datumsangaben und dem Layout passiert."
     },
     "alt:notion:orig.intro": {
-      "h": "2b5abb4c5aef",
-      "t": "Notion ist ein gemeinsamer Workspace, in dem Notizen, Pläne und Datenbanken aus denselben Bausteinen erstellt werden."
+      "h": "1c3400f64789",
+      "t": "Notion ist ein gemeinsamer Arbeitsbereich, in dem **Notizen, Pläne und Datenbanken aus denselben Bausteinen erstellt werden**."
     },
     "alt:notion:orig.slides[0].alt": {
       "h": "60bad08db572",
@@ -57,8 +57,8 @@
       "t": "Welchen Notion-Export sollte ich wählen?"
     },
     "alt:notion:orig.rev.qa[0].a": {
-      "h": "5d5be89966b0",
-      "t": "Im Exportmenü von Notion stehen HTML oder Markdown mit CSV-Dateien für Datenbanken zur Auswahl. Die Anleitung von AFFiNE empfiehlt HTML, doch bei unseren Testseiten gingen dabei Überschriften und Aufzählungen verloren. Für AppFlowy auf Ihrem Computer wählen Sie Markdown und CSV, entpacken den Export und importieren die Dateien einzeln."
+      "h": "961ff3eefdd7",
+      "t": "**Wähle Markdown und CSV für AppFlowy auf deinem Computer.** Entpacke den Export und importiere jede Datei einzeln.\n\nAFFiNE empfiehlt HTML, aber bei unseren Seiten gingen beim Import Überschriften und Aufzählungen verloren."
     },
     "alt:notion:orig.rev.qa[0].sources[0]": {
       "h": "39ef5b2a52fe",
@@ -89,8 +89,8 @@
       "t": "Die Desktop-App von AFFiNE"
     },
     "alt:notion:app:appflowy.intro": {
-      "h": "c57c5b191354",
-      "t": "AppFlowy ist ein kostenloser Workspace mit Seiten, Tabellen, Boards und Kalendern, die auf Ihrem Computer bleiben können."
+      "h": "6e4cd71292ba",
+      "t": "AppFlowy ist ein kostenloser Arbeitsbereich mit **Seiten, Tabellen, Boards und Kalendern, die auf deinem eigenen Computer bleiben können**."
     },
     "alt:notion:app:appflowy.slides[0].alt": {
       "h": "7b7a1f54bc94",
@@ -133,8 +133,8 @@
       "t": "**Sie können Tabellen verknüpfen und Formeln schreiben.** AppFlowy beschreibt beides in den Versionshinweisen. Wenn Sie eine CSV-Datei importieren, müssen Sie die Formeln erneut einrichten."
     },
     "alt:notion:app:appflowy.rev.bad[0]": {
-      "h": "8cae30eee72d",
-      "t": "**Prüfen Sie jede Seite, wenn Sie zurück zu Notion wechseln.** AppFlowy exportiert Markdown mit fast keinen Leerzeilen. Als wir das ZIP-Archiv in Notion importierten, wurden Überschriften unterhalb des Titels, Zitate und Tabellen als Rohtext angezeigt, mit Zeichen wie ##, > und |. Unsere Änderungen wurden auf allen 12 Seiten zurück zu Notion übertragen."
+      "h": "68eba2a566e5",
+      "t": "**Prüfe jede Seite, wenn du zurück zu Notion wechselst.** Unsere Änderungen wurden übernommen, aber Überschriften, Zitate und Tabellen erschienen als einfacher Text mit sichtbaren Formatierungszeichen."
     },
     "alt:notion:app:appflowy.rev.bad[1]": {
       "h": "a039ad25a2af",
@@ -169,8 +169,8 @@
       "t": "Kann AppFlowy meinen ganzen Notion-Workspace importieren?"
     },
     "alt:notion:app:appflowy.rev.qa[0].a": {
-      "h": "695cfb5225f2",
-      "t": "Laut Anleitung von AppFlowy können Sie einen Notion-Export in die Cloud hochladen und erhalten eine E-Mail, sobald der neue Workspace bereit ist. Auf einem Mac ohne Konto haben wir einzelne Dateien importiert. Bilder, die neben unseren Beispiel-Markdown-Seiten gespeichert waren, wurden nicht angezeigt."
+      "h": "ec698562dfe2",
+      "t": "**AppFlowy bietet den Import eines ganzen Arbeitsbereichs über die Cloud** und schickt eine E-Mail, wenn er fertig ist. Ohne Konto importierten wir einzelne Dateien. Für Bilder neben unseren Markdown-Seiten waren vollständige Pfade nötig."
     },
     "alt:notion:app:appflowy.rev.qa[0].sources[0]": {
       "h": "c1cf12cec4c0",
@@ -193,8 +193,8 @@
       "t": "Die Anleitung von AppFlowy"
     },
     "alt:notion:app:affine.intro": {
-      "h": "8ef98c433e4b",
-      "t": "AFFiNE ist ein kostenloser Workspace, in dem sich eine Seite in ein Whiteboard und wieder zurück verwandeln lässt."
+      "h": "fd531bf44ed8",
+      "t": "AFFiNE ist ein kostenloser Arbeitsbereich, in dem **sich eine Seite in ein Whiteboard und wieder zurück verwandeln lässt**."
     },
     "alt:notion:app:affine.slides[0].alt": {
       "h": "bcbf0c05e10d",
@@ -245,8 +245,8 @@
       "t": "Kann AFFiNE meine Notion-Datenbanken importieren?"
     },
     "alt:notion:app:affine.rev.qa[0].a": {
-      "h": "e98824d58ed4",
-      "t": "Laut Anleitung von AFFiNE sollten Sie Ihre Datenbanken aus Notion als HTML exportieren. Die exportierte Datei enthielt die Tabellen, aber beim experimentellen Import in AFFiNE gingen die Datenbanken auf allen drei Seiten mit einer Datenbank verloren, als wir es offline auf einem Mac ausprobierten. Testen Sie zuerst ein Projekt und behalten Sie das Original in Notion."
+      "h": "5d8447d27599",
+      "t": "**Lass deine Datenbanken in Notion, bis du die Kopie geprüft hast.** AFFiNE empfiehlt HTML, aber beim experimentellen Import gingen unsere Datenbanken verloren, obwohl die exportierte Datei die Tabellen enthielt."
     },
     "alt:notion:app:affine.rev.qa[0].sources[0]": {
       "h": "4c6edc51140c",
@@ -281,8 +281,8 @@
       "t": "AFFiNE besuchen"
     },
     "alt:notion:compat.heading": {
-      "h": "83882bf13f2b",
-      "t": "Können Sie einen Notion-Arbeitsbereich zu AppFlowy oder AFFiNE übertragen?"
+      "h": "c1ee497dcbf9",
+      "t": "Kann ich einen Notion-Arbeitsbereich umziehen?"
     },
     "alt:notion:compat.body": {
       "h": "0f8607bfe2ab",
@@ -336,13 +336,17 @@
       "h": "a3cc3e2bdb90",
       "t": "Auf allen drei Seiten mit einer Datenbank fehlte diese. Unser Test-Mac war offline, aber die Tabellen waren in der importierten Datei enthalten. AFFiNE kennzeichnet den Notion-Import als experimentell."
     },
+    "cmp:notion:gridIntro": {
+      "h": "7a51012a7b0d",
+      "t": "**AppFlowy kann dieselbe Tabelle als Board oder Kalender anzeigen.** AFFiNE bietet hinter jeder Seite ein Whiteboard."
+    },
     "cmp:notion:takeaway": {
-      "h": "229b278502ef",
-      "t": "**Wechseln Sie zu AppFlowy**, wenn Sie Notions Mischung aus Seiten und Datenbanken auf Ihrem eigenen Computer nutzen möchten und überwiegend allein am Schreibtisch arbeiten.\n\n**Wechseln Sie zu AFFiNE**, wenn Sie ebenso viel in Skizzen und Boards wie in Dokumenten denken oder wenn einige von Ihnen Inhalte teilen möchten, ohne für jede Person zu zahlen. Beginnen Sie am besten mit neuen Seiten, denn beim Import aus Notion gingen bei unseren Seiten Überschriften und Aufzählungen verloren.\n\n**Wer sollte bei Notion bleiben?** Bleiben Sie dabei, wenn andere auf Ihren Arbeitsbereich angewiesen sind. Gemeinsame Datenbanken, Berechtigungen und Kommentare würden Ihnen zuerst fehlen. Wenn Sie allein arbeiten und Ihre Notizen gern online aufbewahren, können Sie den kostenlosen Notion-Tarif weiter nutzen."
+      "h": "c9a7a69a830d",
+      "t": "Wechsle zu AppFlowy, wenn du Notions Mischung aus Seiten und Datenbanken auf deinem eigenen Computer nutzen möchtest und hauptsächlich allein am Schreibtisch arbeitest.\n\nWechsle zu AFFiNE, wenn du genauso viel mit Skizzen und Boards wie mit Dokumenten arbeitest oder einige von euch Inhalte teilen möchten, ohne für jede Person zu zahlen. Plane, mit neuen Seiten anzufangen, denn beim Import aus Notion gingen bei unseren Seiten Überschriften und Aufzählungen verloren.\n\n**Bleib bei Notion, wenn andere auf deinen Arbeitsbereich angewiesen sind.** Gemeinsame Datenbanken, Berechtigungen und Kommentare wären das Erste, was dir fehlen würde. Wenn du allein arbeitest und deine Notizen gern online aufbewahrst, kannst du den kostenlosen Notion-Tarif weiter nutzen."
     },
     "cmp:notion:method": {
-      "h": "4339632ad7b5",
-      "t": "Notions Entwicklungsbewertung sank von A auf B, nachdem wir die vollständige Liste der Releases geprüft und keine Einträge für Juni oder November gefunden hatten.\n\nAFFiNEs Entwicklungsbewertung sank von C auf D, nachdem wir Vorschauen, mobile Updates und Versionsnummern ohne Release Notes ausgeschlossen hatten.\n\nWir haben die Funktionen von AFFiNE anhand des öffentlichen Codes und der Anleitungen geprüft. Das AFFiNE-Board und die Seite auf den Abbildungen haben wir in Version 0.27.4 auf einem Mac selbst erstellt.\n\nFür den Dateitest mit AFFiNE haben wir 22 Seiten erstellt und sie aus Notion als HTML exportiert. Wir haben sie in AFFiNE 0.27.4 mit dem integrierten Notion-Import geöffnet, den AFFiNE als experimentell kennzeichnet. Einundzwanzig davon, darunter alle drei mit Datenbanken, liefen auf einem Mac ohne Konto und ohne Internet. Die erste Seite lief auf einem anderen Mac mit Internet. Wir haben nicht festgehalten, ob AFFiNE dort angemeldet war. Auf jeder Seite haben wir eine kurze Formulierung geändert, die Seite als HTML exportiert und wieder in Notion importiert. Die Seite mit Bildern kam als ZIP-Datei zurück. Bei der Seite mit zwei Unterseiten haben wir nur die Hauptseite zurückübertragen. AFFiNE und der Browser, den wir für Notion verwendet haben, liefen mit einem Ersatz-Schlüsselbund anstelle des macOS-eigenen Passwortspeichers. Eine Seite galt als bestanden, wenn sie in AFFiNE und anschließend wieder in Notion korrekt aussah und unsere Änderung enthielt. Zwei unterschiedliche KI-Modelle haben Abbildungen jeder Seite bewertet, die wir nicht veröffentlichen. Die anderen Importbefehle von AFFiNE haben wir nicht getestet.\n\nFür den Dateitest mit AppFlowy haben wir 12 derselben 22 Seiten verwendet, diesmal aus Notion als Markdown exportiert. Wir haben die 12 Seiten ausgewählt, bevor die beiden Bewertungsmodelle irgendeine AppFlowy-Seite gesehen hatten. Wir haben sie in AppFlowy 0.15.3 geöffnet. Elf liefen auf einem Mac ohne Konto und mit gesperrtem Internetzugriff der App. Die erste lief auf einem anderen Mac, der online war. Wir haben nicht festgehalten, ob AppFlowy selbst online ging oder angemeldet war. Auf jeder Hauptseite haben wir eine kurze Formulierung geändert, die Seite als Markdown exportiert und wieder in Notion importiert. Die ZIP-Datei haben wir Notion genau so übergeben, wie AppFlowy sie gespeichert hatte. Wir haben sie nicht entpackt und die Markdown-Datei nicht einzeln importiert. Der Browser, den wir für Notion verwendet haben, lief mit einem Ersatz-Schlüsselbund anstelle des macOS-eigenen Passwortspeichers. Eine Seite enthält eine Datenbank, die wir als CSV importiert und nur in AppFlowy bewertet haben. Eine andere hat zwei Unterseiten. Wir haben nur ihre Hauptseite bewertet. Diese Teile haben wir später als geplant importiert. Daher haben wir AppFlowy nicht angelastet, dass sie als separate Seiten erschienen. Keine der 12 Seiten enthielt Bilder. Die Bestehensregel war dieselbe wie bei AFFiNE. Bei beiden Tests führte ein doppelt angezeigter Titel oder zusätzlicher Text aus dem Dateinamen allein nicht dazu, dass eine Seite durchfiel. Bewertet haben zwei unterschiedliche KI-Modelle. Sie haben Abbildungen jeder Seite betrachtet, die wir nicht veröffentlichen. AppFlowys Ergebnis basiert auf 12 Seiten, AFFiNEs auf 22. Außerdem gingen die beiden Apps von unterschiedlichen Dateiformaten aus. Vergleichen Sie die Ergebnisse daher nicht direkt.\n\nFür die Funktionen und Abbildungen von AppFlowy haben wir Version 0.15.3 auf einem Mac mit US-Pazifik-Zeitzone und ohne Konto verwendet. Dafür waren die Markdown- und CSV-Dateien von uns selbst erstellt und so aufgebaut, wie Notion sie schreibt, also keine echten Exporte. Wir haben uns bei Notion nicht angemeldet, um dessen Funktionen zu prüfen. Unsere Angaben zu Notion stammen aus den Hilfeseiten, der Preisseite und von den Nutzern. Eine Zeile ist anders: Überschriften, Listen, Kontrollkästchen und Bilder haben wir auf unseren eigenen Testseiten in Notion gesehen. Die Suche über alle Seiten haben wir aus der Funktionstabelle weggelassen, weil wir sie in Notion nicht prüfen konnten. Die Notion-Abbildung stammt vom Anbieter. Für den Betrieb auf Ihrem eigenen Server geben wir AFFiNE die halbe Punktzahl, weil dafür eine separate Edition erforderlich ist, die Sie selbst installieren.\n\nJeder Bericht beschreibt die eigene Nutzung einer Person. Die Quellen für jede App sind bei den jeweiligen Berichten aufgeführt. Die Berichte zeigen Muster und geben nicht die Meinung aller wieder. Bei der Bewertung zählt Lob als eins und gemischtes Feedback als ein Halb. 100 würde also bedeuten, dass alle die App loben. Eine App erhält erst eine Note, wenn mindestens 10 Berichte zu ihr vorliegen. Listen mit Fehlerberichten zählen nie, weil sich Menschen dorthin wenden, wenn etwas nicht funktioniert.\n\nDie Ausstellung auf unseren Abbildungen ist ein Beispielplan. Die Drucke sind echte Werke von Katsushika Hokusai aus der Open-Access-Sammlung des Met."
+      "h": "a9578418516a",
+      "t": "Alle 12 AppFlowy-Änderungen kamen in Notion an. Das Markdown hatte aber fast keine Leerzeilen, und Formatierungszeichen wie ##, > und | erschienen als Text. Beim Offline-Test von AFFiNE auf dem Mac gingen die Datenbanken auf allen drei Seiten verloren.\n\nNotions Entwicklungsbewertung sank von A auf B, nachdem wir die vollständige Versionsliste geprüft und keine Einträge für Juni oder November gefunden hatten.\n\nAFFiNEs Entwicklungsbewertung sank von C auf D, nachdem wir Vorschauversionen, mobile Updates und Versionsnummern ohne Versionshinweise ausgeschlossen hatten.\n\nWir prüften AFFiNEs Funktionen anhand des öffentlichen Codes und der Anleitungen. Das AFFiNE-Board und die Seite auf den Bildern haben wir in Version 0.27.4 auf einem Mac selbst erstellt.\n\nFür den Dateitest von AFFiNE erstellten wir 22 Seiten und exportierten sie aus Notion als HTML. Wir öffneten sie in AFFiNE 0.27.4 mit dem eigenen Notion-Import der App, der als experimentell gekennzeichnet ist. 21 davon, darunter alle drei mit Datenbanken, liefen auf einem Mac ohne Konto und ohne Internet. Die erste Seite lief auf einem anderen Mac mit Internet. Wir haben nicht festgehalten, ob AFFiNE dort angemeldet war. Auf jeder Seite änderten wir eine kurze Formulierung, exportierten die Seite als HTML und importierten sie zurück in Notion. Die Seite mit Bildern kam als ZIP-Datei zurück. Bei der Seite mit zwei Unterseiten übernahmen wir nur die Hauptseite. AFFiNE und der Browser, den wir für Notion verwendeten, liefen mit einem Ersatz-Schlüsselbund statt mit dem Passwortspeicher des Mac. Eine Seite galt als bestanden, wenn sie in AFFiNE und anschließend wieder in Notion richtig aussah und unsere Änderung enthalten war. Zwei verschiedene KI-Modelle bewerteten Bilder aller Seiten, die wir privat halten. Die anderen Importbefehle von AFFiNE haben wir nicht getestet.\n\nFür den Dateitest von AppFlowy verwendeten wir 12 derselben 22 Seiten, diesmal aus Notion als Markdown exportiert. Die Auswahl der 12 Seiten stand fest, bevor die beiden Prüfer AppFlowy-Seiten zu Gesicht bekamen. Wir öffneten sie in AppFlowy 0.15.3. Elf liefen auf einem Mac ohne Konto und mit gesperrtem Internetzugriff für die App. Die erste lief auf einem anderen Mac, der online war. Wir haben nicht festgehalten, ob AppFlowy selbst online ging oder angemeldet war. Auf jeder Hauptseite änderten wir eine kurze Formulierung, exportierten die Seite als Markdown und importierten sie zurück in Notion. Wir gaben Notion die ZIP-Datei genau so, wie AppFlowy sie gespeichert hatte. Wir versuchten nicht, sie zu entpacken und die Markdown-Datei allein zu importieren. Der Browser, den wir für Notion verwendeten, lief mit einem Ersatz-Schlüsselbund statt mit dem Passwortspeicher des Mac. Eine Seite enthält eine Datenbank, die wir als CSV importierten und nur in AppFlowy bewerteten. Eine andere hat zwei Unterseiten. Wir bewerteten nur ihre Hauptseite. Diese Teile importierten wir später als geplant. Deshalb werteten wir es nicht als Fehler von AppFlowy, dass sie als separate Seiten erschienen. Keine der 12 Seiten enthielt Bilder. Die Regel für das Bestehen war dieselbe wie bei AFFiNE. In beiden Tests führte ein doppelt angezeigter Titel oder zusätzlicher Text aus dem Dateinamen für sich allein nicht dazu, dass eine Seite durchfiel. Als Prüfer dienten zwei verschiedene KI-Modelle. Sie sahen Bilder aller Seiten, die wir privat halten. AppFlowys Anzahl bezieht sich auf 12 Seiten und AFFiNEs auf 22. Außerdem gingen die beiden Apps von unterschiedlichen Dateiformaten aus. Die Zahlen lassen sich daher nicht direkt vergleichen.\n\nFür AppFlowys Funktionen und Bilder verwendeten wir Version 0.15.3 auf einem Mac mit US-Pazifik-Zeitzone und ohne Konto. Dafür waren die Markdown- und CSV-Dateien von uns selbst erstellt und so aufgebaut, wie Notion sie schreibt. Es handelte sich nicht um einen echten Export. Wir meldeten uns nicht bei Notion an, um dessen Funktionen zu prüfen. Unsere Angaben zu Notion stammen aus den Hilfeseiten, der Preisseite und von den Nutzern. Eine Zeile ist anders: Überschriften, Listen, Kontrollkästchen und Bilder sahen wir auf unseren eigenen Testseiten in Notion. Die Suche über alle Seiten haben wir aus der Funktionstabelle ausgelassen, weil wir sie in Notion nicht prüfen konnten. Das Notion-Bild stammt vom Anbieter selbst. AFFiNE erhält halbe Punkte dafür, dass es auf einem eigenen Server läuft, denn dafür ist eine separate Ausgabe nötig, die man selbst installiert.\n\nJeder Bericht beschreibt die persönliche Nutzung einer Person. Die Quellen für jede App sind zusammen mit ihren Berichten aufgeführt. Die Berichte zeigen Muster, aber nicht die Meinung aller. Bei der Bewertung zählt positives Feedback einen Punkt und gemischtes Feedback einen halben. 100 würde bedeuten, dass alle positiv urteilen. Eine App erhält erst dann eine Note, wenn wir 10 Berichte dazu haben. Listen mit Fehlerberichten zählen nie, weil sich dort Menschen melden, wenn etwas nicht funktioniert.\n\nDie Ausstellung auf unseren Bildern zeigt einen Beispielplan. Die Drucke sind echte Werke von Katsushika Hokusai aus der Open-Access-Sammlung des Met."
     },
     "cmp:notion:row:format-pages.note": {
       "h": "2acb3dfb086d",
@@ -453,8 +457,8 @@
       "t": "Linux-App-Store, 2026"
     },
     "cmp:notion:trial.summary": {
-      "h": "ea077cb28210",
-      "t": "AppFlowy öffnete eine Seite mit etwa 90.000 Wörtern in ungefähr einem Drittel einer Sekunde. AFFiNE brauchte fast sechs Sekunden. Eine so lange Seite zu importieren und zu öffnen dauerte bei AppFlowy 1,5 Sekunden und bei AFFiNE 7,4 Sekunden. AFFiNE sprang schneller ans Ende einer Seite, in 0,6 Sekunden gegenüber 1,3 Sekunden. Wir wählten sehr lange Seiten, damit sich die Unterschiede gut messen lassen. Notion war bei diesem Test nicht dabei, daher zeigen diese Zeiten nicht, wie Notion im Vergleich abschneidet."
+      "h": "51f63282ac1b",
+      "t": "**AppFlowy öffnete eine Seite mit etwa 90,000 Wörtern in ungefähr einem Drittel einer Sekunde.** AFFiNE brauchte fast sechs Sekunden. Der Import und das Öffnen einer so langen Seite dauerten bei AppFlowy 1.5 Sekunden und bei AFFiNE 7.4 Sekunden. Beim Sprung ans Ende einer Seite war AFFiNE mit 0.6 Sekunden schneller als AppFlowy mit 1.3 Sekunden. Wir wählten sehr lange Seiten, damit sich die Unterschiede gut messen lassen. Notion war nicht Teil dieses Tests. Die Zeiten zeigen also nicht, wie Notion im Vergleich abschneidet."
     },
     "cmp:notion:trial.method": {
       "h": "61e5a3f40b4b",
@@ -525,8 +529,8 @@
       "t": "Kann ich meine Notion-Datenbanken übertragen?"
     },
     "cmp:notion:qa[4][1]": {
-      "h": "3490513ad8dd",
-      "t": "AFFiNEs Anleitung empfiehlt für Datenbanken den HTML-Export von Notion. Als wir das auf einem Mac ohne Internet ausprobierten, fehlten in AFFiNE die Datenbanken auf allen drei unserer Seiten, die eine enthielten. AppFlowy importiert jede Datenbank als CSV und erkennt Tags, Datumsangaben und Kontrollkästchen. Allerdings wurden die Datumsangaben in unseren eigenen CSV-Beispieldateien auf einem Mac mit US-Pacific-Zeitzone einen Tag zu früh angezeigt. Beziehungen zwischen Tabellen und funktionierende Formeln werden nicht übernommen. Sie können sie in AppFlowy neu einrichten. AFFiNE bietet beides nicht."
+      "h": "7ad346ea182a",
+      "t": "**Prüfe zuerst die Tabellen.** Unsere Datenbanken gingen verloren, als wir das von AFFiNE empfohlene HTML importierten.\n\nAppFlowy erkannte Tags, Datumsangaben und Kontrollkästchen in CSV-Dateien. Auf einem Mac mit US-Pazifik-Zeitzone verschoben sich die Datumsangaben jedoch um einen Tag nach vorn. Formeln und Verknüpfungen zwischen Tabellen musst du in AppFlowy neu erstellen. AFFiNE bietet beides nicht."
     },
     "cmp:notion:qa[4][2]": {
       "h": "4536001f148d",
@@ -541,8 +545,8 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/notion:Notion:Performance.s": {
-      "h": "18ebfc4a2429",
-      "t": "Wir haben AppFlowy und AFFiNE offline und ohne Konto zeitlich gemessen. Notion erfordert ein Konto und war deshalb nicht Teil dieses Tests."
+      "h": "4775826c9995",
+      "t": "Wir versuchten, Notion mit AFFiNE zu vergleichen. Bei einer Seite mit 90,000 Wörtern dauerten zu wenige Aufgaben lang genug für einen sinnvollen Vergleich. Bei 180,000 Wörtern in einfachen Zeilen schaffte AFFiNE es in keinem von zwei Versuchen, die Seite innerhalb von etwa fünf Minuten zu öffnen."
     },
     "gr:alternatives/notion:Notion:Performance.st": {
       "h": "51e3a01219f2",

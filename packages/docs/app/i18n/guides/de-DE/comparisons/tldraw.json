@@ -117,8 +117,8 @@
       "t": "tldraw zu seiner Desktop-App"
     },
     "alt:tldraw:app:excalidraw.intro": {
-      "h": "5b07060e7017",
-      "t": "Excalidraw ist ein kostenloses Browser-Whiteboard, das sich ohne Konto öffnen lässt. Es erhält insgesamt ein C, zurückgedrängt, weil es keine tldraw-Dateien öffnen kann."
+      "h": "26353f952ea0",
+      "t": "Excalidraw ist ein kostenloses Whiteboard, auf dem Sie ohne Benutzerkonto gemeinsam skizzieren können. Bestehende Boards bleiben in tldraw, da Excalidraw dessen Dateien nicht öffnen kann."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -241,8 +241,8 @@
       "t": "Excalidraws Projektseite"
     },
     "alt:tldraw:app:affine.intro": {
-      "h": "10f29de47a91",
-      "t": "AFFiNE ist ein kostenloser Arbeitsbereich, in dem jedes Dokument zwischen Seite und Whiteboard wechseln kann und das Board Ihre Notizen, Bilder und Links zusammenhält."
+      "h": "a2b4e8d5928c",
+      "t": "Mit AFFiNE können Sie Notizen und Skizzen kostenlos zusammen aufbewahren. Wechseln Sie im selben Dokument zwischen einer Seite und einem Whiteboard."
     },
     "alt:tldraw:app:affine.slides[0].alt": {
       "h": "ac91f1570ec6",
@@ -321,8 +321,8 @@
       "t": "AFFiNE besuchen"
     },
     "alt:tldraw:compat.heading": {
-      "h": "d2ce98efad95",
-      "t": "Kann ich ein tldraw-Board weiter bearbeiten, wenn ich es in Excalidraw einfüge?"
+      "h": "27bbd76b196d",
+      "t": "Kann ich ein bearbeitbares Board in Excalidraw einfügen?"
     },
     "alt:tldraw:compat.body": {
       "h": "e886ac5b8920",
@@ -360,9 +360,13 @@
       "h": "75d4ca238237",
       "t": "Die Importliste von AFFiNE enthält Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx und Snapshot, aber keinen Eintrag für tldraw. Wir haben eine .tldr-Board-Datei in einem lokalen Workspace über den Markdown-Import geöffnet. Das schlug mit „No file selected“ fehl, und es wurde kein neues Dokument angelegt."
     },
+    "cmp:tldraw:gridIntro": {
+      "h": "06d71da8d8c9",
+      "t": "**Mit tldraw können Sie mehrere Seiten in einer Zeichnung zusammenfassen.** Excalidraw kann ein getipptes Flussdiagramm in verschiebbare Kästen umwandeln. In AFFiNE bleiben formatierte Notizen bei Ihrem Board."
+    },
     "cmp:tldraw:takeaway": {
-      "h": "121669e38407",
-      "t": "**Wechseln Sie zu Excalidraw**, wenn Sie sofort ohne Konten mit anderen zeichnen wollen, wenn Sie ein Whiteboard zu Ihrem eigenen Produkt hinzufügen oder wenn Sie einen echten Bleistift-Look mögen.\n\n**Wählen Sie AFFiNE**, wenn das Board bei Ihren Notizen leben soll, wenn Sie mehrere Dokumente in einem Arbeitsbereich behalten oder den gesamten Arbeitsbereich auf Ihrem eigenen Server betreiben wollen (kostenlos für bis zu zehn Personen). Seine KI ist ein kostenpflichtiges Zusatzmodul, und Gäste brauchen ein Konto, um mit Ihnen zu zeichnen.\n\n**Bleiben Sie bei tldraw**, wenn Sie Ihre Boards in Seiten aufteilen oder oft Links senden, die andere nur ansehen sollen. Es ist kostenlos, also gibt es keine Rechnung, der Sie entkommen müssen.\n\nBearbeiten Sie Ihre bestehenden tldraw-Boards in tldraw weiter. Zeichnen ist die ganze Aufgabe von Excalidraw, und niemand braucht ein Konto. AFFiNE schneidet bei den Funktionen leicht besser ab, weil es auch formatierten Text, Videos und kostenlosen PDF-Export bietet."
+      "h": "802f4d39df11",
+      "t": "Wechseln Sie zu Excalidraw, wenn Sie jetzt ohne Benutzerkonto mit anderen zeichnen möchten, ein Whiteboard in Ihr eigenes Produkt einbauen oder eine echte Bleistiftoptik mögen.\n\nWählen Sie AFFiNE, wenn das Board zusammen mit Ihren Notizen gespeichert werden soll, Sie mehrere Dokumente in einem Arbeitsbereich aufbewahren oder den gesamten Arbeitsbereich auf Ihrem eigenen Server betreiben möchten (kostenlos für bis zu zehn Personen). Die KI ist kostenpflichtig, und Gäste benötigen ein Benutzerkonto, um mit Ihnen zu zeichnen.\n\nBleiben Sie bei tldraw, wenn Sie Ihre Boards auf mehrere Seiten verteilen oder häufig Links versenden, die andere nur ansehen sollen. Es ist kostenlos, also gibt es keine Rechnung, der Sie entkommen müssten.\n\n**Bearbeiten Sie Ihre bestehenden tldraw-Boards weiter in tldraw.** Zeichnen ist die einzige Aufgabe von Excalidraw, und niemand braucht ein Benutzerkonto. Bei den Funktionen schneidet AFFiNE etwas besser ab, da es auch formatierten Text, Videos und kostenlosen PDF-Export bietet."
     },
     "cmp:tldraw:method": {
       "h": "1e448d23be6c",
@@ -549,12 +553,12 @@
       "t": "Median der Gesamtzeit für acht Diagramme in drei Durchläufen · 26. Dezember 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "0b3aeaaf4a32",
-      "t": "Excalidraw öffnete unsere großen Sitzpläne etwas schneller. tldraw war etwas schneller darin, alle 3,240 Sitzplätze zu verschieben und die Verschiebung rückgängig zu machen. Der größte Abstand zeigte sich beim Verschieben der Sitzplätze: durchschnittlich etwa 72 Millisekunden pro Diagramm. Das würde Ihnen kaum auffallen. Beide erhielten die Bestnote (A), weil wir vor dem Test vereinbart hatten, bis zu 100 Millisekunden pro Aktion als gleichwertig zu werten, also 800 Millisekunden für die acht Aktionen in jeder Gesamtzeit."
+      "h": "fa984f3323bc",
+      "t": "**Die Geschwindigkeit wird bei der Wahl Ihres bevorzugten Editors wahrscheinlich keine entscheidende Rolle spielen.** Excalidraw öffnete große Sitzpläne etwas schneller, während sich die Sitzplätze in tldraw schneller verschieben und die Verschiebung rückgängig machen ließ. Beide erhielten die Note A."
     },
     "cmp:tldraw:trial.method": {
-      "h": "d1abbdefcfd3",
-      "t": "Wir haben tldraw 5.7.0 und Excalidraw 0.18.1 in separate lokale Testseiten eingebunden. Beide liefen offline in headless Chrome 159.0.8154.113 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Jeder Durchlauf umfasste acht verschiedene Sitzpläne. Für jede Aufgabe addierten wir die acht Wartezeiten und nahmen die mittlere Gesamtzeit aus drei Durchläufen. Die Zeitmessung begann, als wir den Sitzplan öffneten, die ausgewählten Sitzplätze zu verschieben begannen oder Undo drückten. Sie endete, sobald der gesamte Sitzplan an seinem Platz war und die Seite wieder reagierte. Wir berücksichtigten jedes Hängen, das länger als eine Sekunde dauerte und innerhalb der folgenden zwei Sekunden begann. Eine zweite KI-Prüfung kontrollierte alle 144 fertigen Bilder, ohne die App-Namen oder Zeiten zu kennen, und fand keine Fehler. Diese Ergebnisse zeigen nicht, wie schnell die Websites laden oder wie sich das Zeichnen von Hand oder die Zusammenarbeit anfühlt."
+      "h": "31eaef9c5223",
+      "t": "Wir haben tldraw 5.7.0 und Excalidraw 0.18.1 in separate lokale Testseiten eingebunden. Beide liefen offline in Headless Chrome 159.0.8154.113 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Jede Testrunde umfasste acht verschiedene Sitzpläne mit jeweils 3,240 Sitzplätzen. Der größte Unterschied zeigte sich beim Verschieben der Sitzplätze und lag im Durchschnitt bei etwa 72 Millisekunden pro Plan. Vor dem Test vereinbarten wir, bis zu 100 Millisekunden pro Aktion oder 800 Millisekunden für acht Aktionen als gleichwertig zu werten. Für jeden Vorgang addierten wir die acht Wartezeiten und nahmen den mittleren Gesamtwert aus drei Testrunden. Die Zeitmessung begann, als wir den Sitzplan öffneten, die ausgewählten Sitzplätze zu verschieben begannen oder auf Rückgängig drückten. Sie endete, sobald der gesamte Plan an seinem Platz war und die Seite wieder reagierte. Jede Blockierung von mehr als einer Sekunde, die innerhalb der nächsten zwei Sekunden begann, wurde mitgezählt. Eine zweite KI-Prüfung bewertete alle 144 fertigen Bilder, ohne die App-Namen oder Zeiten zu kennen, und fand keine Fehler. Diese Ergebnisse sagen nichts darüber aus, wie schnell die Websites laden oder wie sich das Zeichnen von Hand und die gemeinsame Arbeit anfühlen."
     },
     "cmp:tldraw:trial.gn[tldraw]": {
       "h": "0de84cabd37e",

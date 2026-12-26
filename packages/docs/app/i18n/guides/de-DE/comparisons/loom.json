@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "70b3f1cd3c34",
-      "t": "Was passiert, wenn Sie Ihr 26. Tutorial aufnehmen? **Loom** begrenzt die kostenlose Bibliothek auf 25 Videos. **Cap** bietet Ihnen einen nativen Recorder mit lokalem Editor, und mit **Agent-Native Clips** können Sie Ihren eigenen Speicher verbinden."
+      "h": "abdb34019384",
+      "t": "**Behalten Sie Loom, wenn Sie mit dem Smartphone aufnehmen oder möchten, dass Ihre Videos für Sie gespeichert werden.** Wenn Sie das Limit von 25 Videos erreicht haben oder fürs Schneiden nicht bezahlen möchten, nimmt Cap auf Ihrem eigenen Computer auf und bearbeitet die Videos dort. Agent-Native Clips bietet Ihnen Freigabelinks mit Speicherplatz, den Sie selbst verbinden."
     },
     "alt:loom:overview": {
-      "h": "cff9e45720ff",
-      "t": "Nehmen Sie Videos für die Arbeit auf? Agent-Native Clips ist auch dafür kostenlos, aber Sie richten den Speicher selbst ein. Caps kostenloser Tarif gilt nur für die private Nutzung. Prüfen Sie daher zuerst die kostenpflichtige Desktop-Lizenz. Keine der beiden Apps ersetzt Loom auf dem Smartphone."
+      "h": "e20ccfd55e33",
+      "t": "Cap hat den umfangreicheren Editor, aber der kostenlose Tarif ist nur für die private Nutzung gedacht. Für Aufnahmen bei der Arbeit benötigen Sie daher eine kostenpflichtige Lizenz. Agent-Native Clips ist auch für die Arbeit kostenlos, befindet sich aber in der Beta und Sie richten den Speicher selbst ein. **Keines der beiden ersetzt Loom auf dem Smartphone.**"
     },
     "alt:loom:orig.intro": {
-      "h": "1f809bd5379d",
-      "t": "Loom zeichnet Ihren Bildschirm und Ihre Kamera auf, speichert das Video und stellt Ihnen einen Link zum Versenden bereit."
+      "h": "fa861e98ff79",
+      "t": "Loom nimmt Bildschirm und Kamera auf, **speichert das Video und erstellt einen Link zum Teilen**."
     },
     "alt:loom:orig.rev.intro": {
       "h": "431e5deacf97",
@@ -33,8 +33,8 @@
       "t": "**Im kostenlosen Tarif sind nur kurze Aufnahmen möglich.** Er ist auf 25 Videos mit einer Länge von jeweils bis zu fünf Minuten begrenzt."
     },
     "alt:loom:orig.rev.bad[1]": {
-      "h": "f73c74b1b155",
-      "t": "**Für das Kürzen und Herunterladen brauchen Sie Business.** Dieser Tarif kostet laut einer am 10. Dezember 2026 veröffentlichten Rezension von ScreenOtter $18 pro Person und Monat. ScreenOtter bietet einen konkurrierenden Recorder an."
+      "h": "f596f39da0bd",
+      "t": "**Zum Schneiden und Herunterladen benötigen Sie Business.** Dieser Tarif kostete im Dezember 2026 $18 pro Person und Monat. Für gelegentliches Schneiden wird das schnell teuer."
     },
     "alt:loom:orig.rev.q[0].text": {
       "h": "848e6237d07c",
@@ -77,28 +77,28 @@
       "t": "Loom-Rezension von ScreenOtter, 10. Dezember 2026. ScreenOtter bietet einen konkurrierenden Recorder an"
     },
     "alt:loom:app:cap.intro": {
-      "h": "aa8f1b8fa10a",
-      "t": "Cap ist ein quelloffener Bildschirm-Recorder für Mac, Windows und Linux mit lokalem Editor und Links zum Teilen."
+      "h": "c4d913b6bf23",
+      "t": "Cap ist ein Open-Source-Bildschirmrekorder mit einem Editor auf Ihrem eigenen Computer. **Er eignet sich für alle, die eine Aufnahme vor dem Teilen noch überarbeiten möchten.**"
     },
     "alt:loom:app:cap.slides[0].alt": {
       "h": "885993ca6ac1",
       "t": "Editor von Cap mit einer Aufnahme der Webseite eines Markts, Werkzeugen links, Stileinstellungen rechts und einer Zeitleiste darunter"
     },
     "alt:loom:app:cap.rev.intro": {
-      "h": "17faef721bd5",
-      "t": "Cap zeichnet zuerst auf Ihrem Computer auf. Im Studio Mode bleibt das Projekt lokal, bis Sie eine Datei exportieren oder einen teilbaren Link auswählen. Im Instant Mode wird während der Aufnahme hochgeladen, sodass der Link bereitsteht, wenn Sie fertig sind. Caps Code steht unter AGPLv3 und MIT. Für eine selbst erstellte Version ist keine kostenpflichtige Lizenz erforderlich."
+      "h": "634275d9b14d",
+      "t": "Bei jeder Aufnahme können Sie in Cap wählen. Im Studio-Modus bleibt das Video auf Ihrem Computer, bis Sie es exportieren oder teilen. Im Sofort-Modus wird es während der Aufnahme hochgeladen, sodass der Link bereitsteht, sobald Sie fertig sind."
     },
     "alt:loom:app:cap.rev.good[0]": {
       "h": "e3effcfd2595",
       "t": "**Kostenlos schneiden und aufräumen.** Der kostenlose Studio-Editor bietet Schneiden, Teilen, Unschärfemasken und das Entfernen von Füllwörtern. Laut Cap gibt es bei lokalen Aufnahmen keine Zeitbegrenzung."
     },
     "alt:loom:app:cap.rev.good[1]": {
-      "h": "a085fa5ef451",
-      "t": "**Eine native App für Ihren Computer.** Cap läuft auf Mac, Windows und Linux. Außerdem gibt es eine separate Chrome-Erweiterung, die im Browser aufnimmt. Der Code enthält eine iPhone-App, auf der Download-Seite wird jedoch kein Download für ein Smartphone aufgeführt."
+      "h": "07e7e0ef6c07",
+      "t": "**Die App läuft auf den meisten Computern.** Es gibt Apps für Mac, Windows und Linux sowie eine Chrome-Erweiterung, die im Browser aufnimmt. Wir haben keine Smartphone-App zum Herunterladen gefunden."
     },
     "alt:loom:app:cap.rev.good[2]": {
-      "h": "f5adbd42b4db",
-      "t": "**Sie können Loom-Videos und eigenen Speicher verwenden.** Mit Cap Pro können Sie Loom-Videos importieren und Aufnahmen in selbst gemietetem Speicher oder in Google Drive ablegen. Sie können Cap auch auf einem eigenen Server betreiben."
+      "h": "c5b2dd05111a",
+      "t": "**Sie können Loom-Videos und Ihren eigenen Speicher verwenden.** Mit Cap Pro können Sie Loom-Videos importieren und Aufnahmen in selbst gemietetem Speicher oder in Google Drive ablegen. Sie können Cap auch auf Ihrem eigenen Server betreiben."
     },
     "alt:loom:app:cap.rev.bad[0]": {
       "h": "3d69cff2245d",
@@ -157,8 +157,8 @@
       "t": "Tarifvergleich von Cap im Code"
     },
     "alt:loom:app:clips.intro": {
-      "h": "0302bcd0bc9e",
-      "t": "Wir entwickeln Agent-Native Clips, einen kostenlosen, quelloffenen Bildschirm-Recorder. Er befindet sich in der Beta."
+      "h": "3ba33ae06167",
+      "t": "Agent-Native Clips ist ein kostenloser Open-Source-Bildschirmrekorder mit Freigabelinks und Kommentaren. **Er eignet sich für alle, die Loom nur fürs Schneiden oder Hinzufügen von Passwörtern bezahlen.** Wir entwickeln die App, und sie befindet sich in der Beta."
     },
     "alt:loom:app:clips.slides[0].alt": {
       "h": "45fe5ce1736e",
@@ -169,12 +169,12 @@
       "t": "Editor von Agent-Native Clips mit den ersten und letzten Teilen einer Aufnahme auf der Zeitleiste grau markiert"
     },
     "alt:loom:app:clips.rev.intro": {
-      "h": "615d6face418",
-      "t": "Loom speichert Ihre Aufnahmen für Sie. Bei Clips verbinden Sie Ihren eigenen Speicher. Diese Bewertung basiert auf der Dokumentation von Clips, die für verbundenen Speicher kein Limit von 25 Videos nennt."
+      "h": "c37770e99dd7",
+      "t": "Clips funktioniert ähnlich wie Loom. Für jede Aufnahme gibt es eine eigene Seite, auf der andere das Video ansehen und kommentieren können. Der Unterschied: Sie verbinden den Speicher selbst. In der Dokumentation wird daher kein Limit von 25 Videos genannt."
     },
     "alt:loom:app:clips.rev.good[0]": {
-      "h": "3fa037daa848",
-      "t": "**Kostenlos schneiden.** Passen Sie die Anfangs- und Endpunkte eines Ausschnitts auf der Zeitleiste an und machen Sie Änderungen rückgängig."
+      "h": "61734300559b",
+      "t": "**Kostenlos schneiden und Passwörter hinzufügen.** Passen Sie die Schnittenden auf der Zeitleiste an und machen Sie die Änderung rückgängig, wenn Sie es sich anders überlegen. Bei Loom sind beide Funktionen kostenpflichtig."
     },
     "alt:loom:app:clips.rev.good[1]": {
       "h": "0e1ef26db117",
@@ -183,6 +183,10 @@
     "alt:loom:app:clips.rev.bad[0]": {
       "h": "4cf3b355f5e3",
       "t": "**Speicher kann zusätzliche Kosten verursachen.** Sie können Builder.io mit einem kostenlosen Tarif verbinden oder Ihren eigenen S3-kompatiblen Speicher verwenden. Prüfen Sie, welche Kosten mit wachsender Bibliothek entstehen."
+    },
+    "alt:loom:app:clips.rev.bad[1]": {
+      "h": "abfbc5aa4445",
+      "t": "**Neue Aufnahmen sind standardmäßig öffentlich.** Alle, die den Link haben, können sie ansehen, sofern Sie oder ein Admin die Einstellung nicht ändern. Prüfen Sie das, bevor Sie den Link verschicken."
     },
     "alt:loom:app:clips.rev.qa[0].q": {
       "h": "3db9fc98c1c3",
@@ -237,8 +241,8 @@
       "t": "Bewahren Sie das Original in Loom auf, bis Sie die Kopie geprüft haben."
     },
     "alt:loom:compat.table.caption": {
-      "h": "b94ae650be9f",
-      "t": "Der Beta-Dateileser von Clips hat alle 10 MP4-Aufnahmen aus der Dokumentation von Microsofts VS Code geöffnet. Wir haben eine dieser Aufnahmen in Cap ausprobiert. Sie ließ sich ohne Anmeldung öffnen. Den Loom-Importer der beiden Apps haben wir nicht getestet."
+      "h": "428a621674e1",
+      "t": "Clips und Cap öffneten gewöhnliche MP4-Aufnahmen aus der Microsoft-VS-Code-Dokumentation. Wir haben den Loom-Import in keiner der beiden Apps getestet."
     },
     "alt:loom:compat.table.col[0]": {
       "h": "7244613426bf",
@@ -277,76 +281,76 @@
       "t": "Clips gibt an, ein öffentliches Loom-Video zu kopieren, wenn Loom die MP4-Datei bereitstellt. Wenn Loom die Datei nicht anbietet, wird das Video weiterhin von Loom abgespielt und kann in Clips nicht bearbeitet werden. Looms kostenloser Starter-Tarif umfasst keine Downloads."
     },
     "cmp:loom:takeaway": {
-      "h": "4828aac936d8",
-      "t": "**Probieren Sie Cap aus, wenn Sie einen nativen Recorder mit einem umfassenden lokalen Editor möchten, oder Agent-Native Clips, wenn Sie Ihren eigenen Speicher anschließen möchten.** Bleiben Sie bei Loom, wenn Sie mit Ihrem Smartphone aufnehmen oder Loom die Videos verwalten lassen möchten.\n\nCaps kostenloser Tarif ist für den privaten Gebrauch gedacht. Aufnahmen für die Arbeit fallen daher unter die kostenpflichtige Desktop-Lizenz oder Cap Pro."
+      "h": "85f080c09948",
+      "t": "Probieren Sie Cap aus, wenn Sie einen nativen Rekorder mit einem umfangreichen lokalen Editor möchten, oder Agent-Native Clips, wenn Sie Ihren eigenen Speicher verbinden möchten. **Bleiben Sie bei Loom, wenn Sie mit dem Smartphone aufnehmen oder möchten, dass Loom sich um Ihre Videos kümmert.**\n\nDer kostenlose Cap-Tarif ist für die private Nutzung gedacht. Für Aufnahmen bei der Arbeit benötigen Sie daher die kostenpflichtige Desktop-Lizenz oder Cap Pro."
     },
     "cmp:loom:method": {
-      "h": "0b45ec076069",
-      "t": "Wir haben Loom bei Entwicklung mit D bewertet. Die Release-Liste, die wir am 22. Dezember 2026 gelesen haben, zeigte von Dezember 2025 bis November 2026 nur in drei der 12 Monate Aktualisierungen für Web oder Mac.\n\nAnpassung haben wir bei Loom nicht bewertet.\n\nUnsere Angaben zu Looms Funktionen, Tarifen und Preisen stammen aus dem Test von ScreenOtter vom 10. Dezember 2026. Der Autor hat Loom während eines Testzeitraums ausprobiert und die Tarifdetails Looms Preisliste und Hilfeseiten entnommen.\n\nScreenOtter entwickelt einen konkurrierenden Recorder. Wir haben Looms Preisliste nicht selbst geprüft. Sehen Sie sie sich daher vor der Zahlung an.\n\nFür Agent-Native Clips und Cap haben wir die öffentlich zugängliche Dokumentation und den Code verwendet, darunter Caps Preiskalkulationscode. Für die 10 veröffentlichten Aufnahmen haben wir jede MP4-Datei mit dem Beta-Dateileser von Clips in Chrome 159 unter Ubuntu 24.04 geöffnet.\n\nBildbreite und -höhe, Dauer und drei Vorschaubilder stimmten bei jeder Datei überein. Audio, Uploads und Loom-Links haben wir nicht getestet.\n\nFür das Bild haben wir am 24. Dezember 2026 auf einem Mac mit Cap 0.7.1 eine erfundene Webseite aufgenommen, ohne uns anzumelden. Ein Loom- oder Cap-Konto haben wir nicht verwendet.\n\nDie Freigabe eines Videos per Link haben wir aus der Funktionstabelle ausgelassen, weil wir sie in Loom nicht prüfen konnten. Wir entwickeln Agent-Native Clips."
+      "h": "0907d0ff20fa",
+      "t": "Wir haben Loom bei Entwicklung mit D bewertet. Die Release-Liste, die wir am 22. Dezember 2026 gelesen haben, zeigte Web- oder Mac-Updates in nur 3 der 12 Monate von Dezember 2025 bis November 2026.\n\nWir haben Loom nicht bei Anpassung bewertet.\n\nUnsere Angaben zu Looms Funktionen, Tarifen und Preisen stammen aus dem Test von ScreenOtter vom 10. Dezember 2026. Der Autor hat Loom mit einem Testzugang ausprobiert und die Tarifdetails Looms Preisliste und Hilfeseiten entnommen.\n\nScreenOtter bietet einen konkurrierenden Rekorder an. Wir haben Looms Preisliste nicht selbst geprüft. Sehen Sie sie sich daher vor dem Bezahlen an.\n\nFür Agent-Native Clips und Cap haben wir ihre öffentliche Dokumentation und ihren Code verwendet, darunter Caps Preiscodierung. In Caps Preistabelle sind unbegrenzte lokale Aufnahmen nur für kostenpflichtige Tarife aufgeführt, obwohl auf derselben Seite steht, dass kostenlose Aufnahmen zeitlich unbegrenzt sind.\n\nIn den Versionshinweisen von Clips werden Aufnahmen von mehr als fünf Minuten und eine Agent-Native Smartphone-App erwähnt, die Kameravideos aufnimmt. Caps Code steht unter AGPLv3 und MIT offen. Eine selbst erstellte Kopie benötigt keine kostenpflichtige Lizenz.\n\nWir haben 10 MP4-Aufnahmen aus der Microsoft-Dokumentation zu VS Code im Beta-Dateireader von Clips in Chrome 159 unter Ubuntu 24.04 geöffnet. Eine davon haben wir in Cap ausprobiert. Sie ließ sich ohne Anmeldung öffnen.\n\nIn Clips stimmten bei jeder Datei die Bildbreite und -höhe, die Dauer und 3 Vorschaubilder. Audio, Uploads oder Loom-Links haben wir nicht getestet.\n\nFür das Bild haben wir am 24. Dezember 2026 auf einem Mac in Cap 0.7.1 ohne Anmeldung eine erfundene Webseite aufgenommen. Wir haben kein Loom- oder Cap-Konto verwendet.\n\nWir haben das Teilen eines Videos per Link aus der Funktionstabelle weggelassen, weil wir es in Loom nicht prüfen konnten. Wir entwickeln Agent-Native Clips."
     },
     "cmp:loom:row:record.note": {
-      "h": "2311dfbd6300",
-      "t": "Clips kann Ihr Webcam-Bild über dem aufgenommenen Bildschirm anzeigen. Cap zeigt Ihr Webcam-Bild in einer beliebigen Ecke über dem aufgenommenen Bildschirm an."
+      "h": "5545ad571935",
+      "t": "Clips und Cap können beide Ihr Webcam-Bild über den Bildschirm legen, den Sie aufnehmen. In Cap können Sie es in jeder Ecke platzieren."
     },
     "cmp:loom:row:trim.note": {
-      "h": "fba2e9f429b3",
-      "t": "Loom erfordert den Business-Tarif. In Clips können Sie eine Aufnahme kostenlos auf der Zeitleiste kürzen. In Cap können Sie sie im kostenlosen Studio-Editor kürzen. Zum Kürzen brauchen Sie keinen kostenpflichtigen Tarif."
+      "h": "6249008910f5",
+      "t": "Für Loom benötigen Sie den Business-Tarif. In Clips und Cap können Sie kostenlos auf einer Zeitleiste schneiden."
     },
     "cmp:loom:row:transcripts.note": {
-      "h": "295141951522",
-      "t": "Loom erstellt Transkripte in jedem Tarif. Clips versucht zuerst, direkt auf Ihrem Gerät zu transkribieren. Falls das nicht klappt, kann Clips KI-Credits verwenden. Caps Beta-Funktion Captions erstellt im Studio Mode Untertitel aus dem Audio einer Studio-Aufnahme auf Ihrem Computer. Der Untertiteltext bleibt im lokalen Projekt."
+      "h": "822d7bf4fd55",
+      "t": "Loom erstellt Transkripte in jedem Tarif. Clips versucht zuerst, das Transkript auf Ihrem Gerät zu erstellen. Wenn das nicht klappt, kann es KI-Credits verwenden. Cap kann im Studio-Modus Untertitel auf Ihrem Computer erstellen, das Werkzeug befindet sich aber in der Beta."
     },
     "cmp:loom:row:ai.note": {
-      "h": "42674ac461ad",
-      "t": "Looms Zusammenfassungen und Kapitel erfordern den Business + AI-Tarif. Clips kann ohne KI-Credits einen einfachen Titel aus dem Transkript erstellen. Die KI-Titel, Zusammenfassungen und Kapitel verwenden standardmäßig Credits. Builder.io stellt einige kostenlos bereit. Automatische Titel, Zusammenfassungen und Kapitel gibt es mit Cap Pro. Im kostenlosen Tarif sind sie nicht enthalten."
+      "h": "0915ecb8e6fc",
+      "t": "Für Zusammenfassungen und Kapitel benötigen Sie bei Loom den Tarif Business + AI. In Clips werden dafür KI-Credits verwendet, und bei Builder.io sind einige kostenlos enthalten. In Cap benötigen Sie dafür Cap Pro."
     },
     "cmp:loom:row:comments.note": {
       "h": "c79156eeb50c",
       "t": "Bei allen drei Apps können Zuschauer an einer bestimmten Stelle im Video kommentieren. In Cap können angemeldete Zuschauer einen Kommentar mit Zeitstempel schreiben, antworten und reagieren."
     },
     "cmp:loom:row:viewers.note": {
-      "h": "51763bbca2ea",
-      "t": "Agent-Native Clips zählt Aufrufe durch KI-Apps getrennt von Aufrufen durch Menschen. Zuschaueranalysen erfordern Cap Pro. Cap zeigt Aufrufe zusammengefasst an, ohne einzelne Zuschauer zu nennen."
+      "h": "04db31db4f54",
+      "t": "Agent-Native Clips zählt Aufrufe durch KI-Apps getrennt von Aufrufen durch Personen. In Cap benötigen Sie Cap Pro. Angezeigt werden die Gesamtaufrufe, nicht die Namen aller Zuschauer."
     },
     "cmp:loom:row:download.note": {
-      "h": "2552d355852b",
-      "t": "Looms kostenloser Starter-Tarif umfasst keine Downloads. Clips exportiert eine MP4-Datei in Ihrem Browser. Wenn das bearbeitete Video länger als zehn Minuten ist, kann dem Browser der Arbeitsspeicher ausgehen. Caps kostenloser Tarif umfasst einen 4K-Export mit 60 Bildern pro Sekunde in eine Datei auf Ihrem Computer."
+      "h": "29b74f058b70",
+      "t": "Der kostenlose Starter-Tarif von Loom umfasst keine Downloads. Clips erstellt die MP4-Datei in Ihrem Browser. Bei bearbeiteten Videos über zehn Minuten kann dabei der Arbeitsspeicher knapp werden. Mit dem kostenlosen Cap-Tarif lassen sich Dateien bis zu 4K exportieren."
     },
     "cmp:loom:row:join.note": {
-      "h": "935377da3e24",
-      "t": "Loom erfordert den Business-Tarif. Agent-Native Clips fügt die von Ihnen ausgewählten Aufnahmen zu einem Video von bis zu 2 GB zusammen. Mit längeren Aufnahmen haben wir es nicht ausprobiert. Im Studio-Editor von Cap können Sie Clips teilen und neu anordnen sowie eine weitere Aufnahme oder MP4-Datei in dasselbe Projekt importieren und mit den anderen verbinden."
+      "h": "0ed485f7303a",
+      "t": "Für Loom benötigen Sie den Business-Tarif. Clips fügt Aufnahmen zu einem Video von bis zu 2 GB zusammen. Wir haben diese Funktion mit langen Aufnahmen jedoch nicht ausprobiert. Im Studio-Editor von Cap fügen Sie eine weitere Aufnahme oder MP4-Datei zum Projekt hinzu und ordnen die Teile."
     },
     "cmp:loom:row:cleanup.note": {
       "h": "24bd9478e026",
       "t": "Loom erfordert den Business + AI-Tarif. In Agent-Native Clips übernimmt das ein KI-Assistent, daher benötigen Sie ein KI-Konto. Caps Transkriptfunktion Clean up entfernt Füllwörter und verkürzt Pausen. Sie können sich jede Änderung anhören und sie übernehmen oder verwerfen."
     },
     "cmp:loom:row:hide.note": {
-      "h": "c1bc7694aa91",
-      "t": "Loom kann Teile einer Webseite vor der Aufnahme unkenntlich machen. Dafür benötigen Sie einen kostenpflichtigen Tarif und die Chrome-Erweiterung. In Clips zeichnen Sie nach der Aufnahme einen Rahmen über den Bereich. Nichts wird verdeckt, bis Sie Burn in auswählen. Dabei wird das Original endgültig gelöscht. In Cap fügen Sie nach der Aufnahme eine Sensitive-Maske hinzu und wählen Unschärfe oder Verpixelung. Die Maske bleibt an einer Stelle. Wenn sich das Fenster bewegt, müssen Sie daher jede Position abdecken, die es einnimmt, oder für jeden Abschnitt eine eigene Maske verwenden. Sehen Sie sich den ganzen Clip an, bevor Sie ihn teilen."
+      "h": "dcc8734415e7",
+      "t": "Mit Loom können Sie Teile einer Webseite vor der Aufnahme unkenntlich machen. Dafür benötigen Sie einen kostenpflichtigen Tarif und die Chrome-Erweiterung. In Clips zeichnen Sie nach der Aufnahme ein Feld. Versteckt wird der Inhalt aber erst, wenn Sie „Burn in“ wählen. Dabei wird das Original dauerhaft gelöscht. Caps Maske kann Bereiche weichzeichnen oder verpixeln, bleibt aber an einer Stelle. Verdecken Sie daher alle Bereiche, die ein bewegtes Fenster durchläuft. Sehen Sie sich das ganze Video an, bevor Sie es teilen."
     },
     "cmp:loom:row:password.note": {
-      "h": "4db078658f54",
-      "t": "Loom erfordert einen kostenpflichtigen Tarif. In Agent-Native Clips fügen Sie ein Passwort beim Teilen hinzu. Passwortgeschützte Freigaben gibt es bei Cap mit Cap Pro. Im kostenlosen Tarif sind sie nicht enthalten."
+      "h": "6ae8fbe25b92",
+      "t": "Für Loom benötigen Sie einen kostenpflichtigen Tarif. In Agent-Native Clips fügen Sie ein Passwort beim Teilen hinzu. Für Cap benötigen Sie Cap Pro."
     },
     "cmp:loom:row:storage.note": {
-      "h": "666397022536",
-      "t": "Loom speichert Ihre Videos für Sie. In Agent-Native Clips verbinden Sie Builder.io, das einen kostenlosen Tarif anbietet, oder Ihren eigenen Speicher. Cap kann eine Studio-Aufnahme auf Ihrem Computer speichern, sie über Cap Cloud teilen oder selbst gemieteten Speicher beziehungsweise Google Drive verwenden. Eigener Speicher erfordert bei Cap jedoch Cap Pro."
+      "h": "6c5c5053e8e9",
+      "t": "Loom speichert Ihre Videos für Sie. In Agent-Native Clips verbinden Sie Builder.io mit einem kostenlosen Tarif oder Ihren eigenen Speicher. Cap speichert Aufnahmen auf Ihrem Computer oder in Cap Cloud. Für Google Drive oder eigenen Speicher benötigen Sie Cap Pro."
     },
     "cmp:loom:row:length.note": {
-      "h": "d0fc732d4395",
-      "t": "Looms kostenloser Tarif ist auf 25 Videos mit jeweils bis zu fünf Minuten begrenzt. In den Release-Notes von Clips werden Aufnahmen erwähnt, die länger als fünf Minuten sind. Sobald Sie Speicher verbinden, haben wir keine Begrenzung für die Anzahl der Videos gefunden. Ihr Speicher kann jedoch eigene Beschränkungen haben. Cap gibt an, dass Aufnahmen im kostenlosen Tarif ohne zeitliche Begrenzung lokal gespeichert werden können. In der Preistabelle werden unbegrenzte Aufnahmen allerdings nur für kostenpflichtige Tarife aufgeführt. Kostenlose Cap-Cloud-Freigabelinks sind auf 25 pro Monat und jeweils fünf Minuten begrenzt. Unbegrenzte Links erfordern Cap Pro. Eine lange Aufnahme haben wir mit keiner der beiden Apps ausprobiert."
+      "h": "1740f143e5d0",
+      "t": "Der kostenlose Loom-Tarif ist auf 25 Videos mit jeweils bis zu fünf Minuten begrenzt. Für Clips konnten wir kein festes Limit finden, allerdings kann Ihr Speicherplatz begrenzen. Laut Cap sind kostenlose Aufnahmen auf Ihrem Computer zeitlich nicht begrenzt. Kostenlose Freigabelinks sind jedoch auf 25 pro Monat mit jeweils höchstens fünf Minuten beschränkt. Wir haben keine langen Aufnahmen in den beiden Apps ausprobiert."
     },
     "cmp:loom:row:logs.note": {
-      "h": "3e4f28af49eb",
-      "t": "Loom erfordert den Business + AI- oder Enterprise-Tarif und die Chrome-Erweiterung. Agent-Native Clips erfordert die kostenlose Chrome-Erweiterung. In Cap haben wir keine Möglichkeit gefunden, Browser-Konsolen- oder Netzwerkprotokolle anzuhängen. Die Chrome-Erweiterung ist ein Bildschirmrecorder. Im Code und in der Dokumentation haben wir keine Protokollerfassung gefunden."
+      "h": "8e905a47d114",
+      "t": "Bei Loom benötigen Sie den Tarif Business + AI oder Enterprise sowie die Chrome-Erweiterung. Bei Agent-Native Clips benötigen Sie die kostenlose Chrome-Erweiterung. In Cap haben wir keine Möglichkeit dafür gefunden."
     },
     "cmp:loom:row:phone.note": {
-      "h": "28b95baededc",
-      "t": "Loom bietet Apps für iPhone und Android. In den Release-Notes von Clips wird eine Agent-Native-App für Smartphones erwähnt, die Kamera-Videos aufnimmt. Wir konnten jedoch keine finden, die sich installieren lässt. Caps Code enthält eine iPhone-App, die Kamera- und Bildschirmaufnahmen erstellt. Wir haben keinen Smartphone-Download zur Installation gefunden."
+      "h": "b1423232d258",
+      "t": "Loom hat Apps für iPhone und Android. Wir haben keine Smartphone-App zum Installieren für Clips oder Cap gefunden, obwohl Caps Code eine für iPhone enthält."
     },
     "cmp:loom:row:linux.note": {
-      "h": "5f5dac6c5521",
-      "t": "Loom bietet Apps für Mac, Windows, iPhone, iPad und Android sowie eine Chrome-Erweiterung, aber keine App für Linux. Die Agent-Native Clips-App läuft auch unter Linux, bietet dort jedoch weniger Funktionen als auf einem Mac. Zum Beispiel kann sie dort keinen Computersound aufnehmen. Cap bietet eine Linux-App zum Herunterladen sowie Apps für Mac und Windows."
+      "h": "378c10f608e4",
+      "t": "Dort gibt es Loom nur als Chrome-Erweiterung. Clips hat eine App, kann unter Linux aber den eigenen Computersound nicht aufnehmen. Für Cap können Sie eine Linux-App herunterladen."
     },
     "cmp:loom:fb[0].love": {
       "h": "0b976db87f73",

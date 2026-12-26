@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "16fecde18edb",
-      "t": "LightCraft platziert den Fotostreifen und die Bearbeitungsregler dort, wo Lightroom-Nutzer sie erwarten. **Prüfen Sie vor dem Wechsel, was mit Ihren Bewertungen, Alben und Bearbeitungen passiert.**"
+      "h": "364c939c5984",
+      "t": "**Wählen Sie darktable, um einen ganzen Fototermin zu organisieren und zu bearbeiten**, oder RawTherapee, um Fotos direkt aus Ordnern zu entwickeln. LightCraft fühlt sich Lightroom am ähnlichsten an, aber die Web-App stürzte bei großen RAW-Exporten ab."
     },
     "alt:lightroom:overview": {
-      "h": "479afb379438",
-      "t": "Darktable bietet detaillierte Einstellungen, während RawTherapee Ordner öffnet, ohne eine Bibliothek aufzubauen. Keiner dieser Editoren begleitet Sie aufs Smartphone oder teilt Alben online, wie Lightroom es tut."
+      "h": "e47e2a8f1ea3",
+      "t": "Mit allen drei Programmen können Sie Fotos auf Ihrem Computer behalten. Bleiben Sie bei Lightroom, wenn Sie auf dem Smartphone bearbeiten oder gemeinsame Online-Alben nutzen, und prüfen Sie Bewertungen, Alben und Farben, bevor Sie eine Bibliothek umziehen."
     },
     "alt:lightroom:orig.intro": {
-      "h": "b56bbe0796ee",
-      "t": "Adobe Lightroom ist der Ort, an dem viele Fotografen ihre Bilder sortieren, bearbeiten und speichern, von einer schnellen Handy-Korrektur bis zu einer ganzen Hochzeit."
+      "h": "fb862f49392f",
+      "t": "Adobe Lightroom ist der Ort, an dem viele Fotografen ihre Bilder **sortieren, bearbeiten und speichern**: von einer schnellen Korrektur auf dem Smartphone bis zu einer ganzen Hochzeit."
     },
     "alt:lightroom:orig.slides[0].alt": {
       "h": "86a8ed973d5f",
@@ -49,16 +49,16 @@
       "t": "Lightroom hält Sortieren und Bearbeiten an einem Ort. Sie gehen durch einen Shoot, markieren die guten mit Sternen, korrigieren das Licht an einem Foto und übertragen diesen Look auf den Rest."
     },
     "alt:lightroom:orig.rev.good[0]": {
-      "h": "39eae4391a0c",
-      "t": "**Ihre Fotos sind überall, wo Sie sind.** Beginnen Sie auf einem Gerät und beenden Sie auf einem anderen. Sie können auf dem Heimweg ein paar Aufnahmen markieren und sie auf Ihrem Laptop bearbeiten."
+      "h": "a7d2b211133b",
+      "t": "**Ihre Fotos sind auf allen Geräten verfügbar.** Markieren Sie auf dem Heimweg die besten Aufnahmen auf Ihrem Smartphone und bearbeiten Sie sie auf Ihrem Laptop."
     },
     "alt:lightroom:orig.rev.good[1]": {
       "h": "c4a9bb793e95",
       "t": "**Auswahlen tun den schweren Teil.** Adobe sagt, Lightroom könne den Himmel, eine Person oder nur ihr Haar finden, sodass Sie ein Gesicht aufhellen können, ohne die Wand dahinter zu beleuchten."
     },
     "alt:lightroom:orig.rev.good[2]": {
-      "h": "4df1bf50193d",
-      "t": "**Dunkle Fotos können gerettet werden.** Sein Werkzeug Entrauschen bereinigt körnige Aufnahmen bei schwachem Licht. Eine Person kann es an RAW-Fotos nutzen, die sie vor Jahren aufgenommen hat."
+      "h": "3c0618a917fa",
+      "t": "**Mit Denoise lassen sich ältere Aufnahmen bei wenig Licht retten.** Ein Fotograf nutzt es, um das Bildrauschen in RAW-Fotos zu reduzieren, die er vor Jahren aufgenommen hat."
     },
     "alt:lightroom:orig.rev.bad[0]": {
       "h": "fbc0c6a95998",
@@ -89,8 +89,8 @@
       "t": "Was ist der Unterschied zwischen Lightroom und Lightroom Classic?"
     },
     "alt:lightroom:orig.rev.qa[0].a": {
-      "h": "abb1b8cc21ef",
-      "t": "**Lightroom ist um Online-Speicher gebaut und arbeitet auf Ihrem Handy, Computer und im Web.** Lightroom Classic ist eine Desktop-App, die ihren Katalog auf Ihrem Computer hält. Adobes eigener Tarif deckt beide ab."
+      "h": "74a49f7712a4",
+      "t": "**Lightroom speichert Fotos online, damit Sie sie auf verschiedenen Geräten bearbeiten können. Classic speichert den Katalog auf Ihrem Computer.** Der Lightroom-Tarif von Adobe umfasst beide Programme."
     },
     "alt:lightroom:orig.rev.qa[0].sources[0]": {
       "h": "fd6407f706b0",
@@ -105,8 +105,8 @@
       "t": "Kann ich Lightroom nutzen, ohne meine Fotos hochzuladen?"
     },
     "alt:lightroom:orig.rev.qa[1].a": {
-      "h": "119943e8deac",
-      "t": "**Ja, auf einem Computer.** Lightrooms Lokale Ansicht lässt Sie Fotos in einem Ordner öffnen und bearbeiten, ohne sie zur Cloud hinzuzufügen. Sie brauchen immer noch einen Tarif nach der freien Woche."
+      "h": "7ac3dd455c89",
+      "t": "**Ja, mit der lokalen Ansicht auf dem Computer können Sie einen Ordner bearbeiten, ohne ihn hochzuladen.** Nach der kostenlosen Woche benötigen Sie trotzdem einen Tarif."
     },
     "alt:lightroom:orig.rev.qa[1].sources[0]": {
       "h": "e86bdaa3c08a",
@@ -129,8 +129,8 @@
       "t": "Lightroom im App Store"
     },
     "alt:lightroom:app:darktable.intro": {
-      "h": "0ab0cb3e8e71",
-      "t": "darktable ist ein kostenloser Open-Source-Fotoorganisator und RAW-Editor für Mac, Windows und Linux. **Erwarten Sie tiefe Kontrollen und eine langsame erste Woche.**"
+      "h": "7c472b271d91",
+      "t": "darktable ist ein kostenloses Open-Source-Programm zum Organisieren und Bearbeiten von RAW-Fotos. Es eignet sich für Fotografen, die **einen ganzen Fototermin detailliert bearbeiten möchten**. Planen Sie Zeit ein, um sich damit vertraut zu machen."
     },
     "alt:lightroom:app:darktable.slides[0].alt": {
       "h": "bd303dda5a1e",
@@ -173,44 +173,44 @@
       "t": "ESA/NASA & Albert Zijlstra"
     },
     "alt:lightroom:app:darktable.rev.intro": {
-      "h": "b4cbd5b9401d",
-      "t": "darktable öffnet Ihre eigenen Fotoordner, nicht eine Cloud-Bibliothek. Ihre Originale bleiben unangetastet, und jede Bearbeitung wird in einer kleinen Datei daneben gespeichert."
+      "h": "fb757851276f",
+      "t": "Unter Mac, Windows und Linux verwaltet darktable eine lokale Bibliothek und speichert Bearbeitungen neben dem jeweiligen Original. Sichern Sie diese kleinen XMP-Dateien zusammen mit Ihren Fotos."
     },
     "alt:lightroom:app:darktable.rev.good[0]": {
-      "h": "2266572ade55",
-      "t": "**Es wird seit Jahren gewartet.** Neue Versionen kommen immer noch mehrmals im Jahr heraus, und es liest RAW-Dateien von den meisten modernen Kameras. Alle 20 versuchten RAW-Fotos öffneten und exportierten in voller Größe."
+      "h": "0c913d1275db",
+      "t": "**Es hat alle Kameradateien verarbeitet, die wir ausprobiert haben.** Alle unsere RAW-Fotos ließen sich in voller Größe öffnen und exportieren. Außerdem erscheinen mehrmals im Jahr Updates für das Projekt."
     },
     "alt:lightroom:app:darktable.rev.good[1]": {
-      "h": "46d9be52498c",
-      "t": "**Ihre Bearbeitungen bleiben bei Ihren Fotos.** darktable ändert die Originaldatei nie. Bewertungen, Tags und Bearbeitungen sitzen in kleinen XMP-Dateien, die Sie mit Ihren Fotos kopieren und sichern können."
+      "h": "f1ecab101ce4",
+      "t": "**Ihre Originale bleiben unverändert.** In den XMP-Dateien werden neben Bearbeitungen auch Bewertungen und Tags gespeichert."
     },
     "alt:lightroom:app:darktable.rev.good[2]": {
       "h": "6c67d82c0fe1",
       "t": "**Es deckt die alltäglichen Jobs ab.** Sein Handbuch deckt Sternbewertungen, sich selbst füllende Alben, das Vergleichen von Aufnahmen nebeneinander, das Kopieren von Bearbeitungen über einen Shoot, HDR und Drucken ab."
     },
     "alt:lightroom:app:darktable.rev.bad[0]": {
-      "h": "92fe81fa8d46",
-      "t": "**macOS kann es zuerst blockieren.** Der Mac-Download ist nicht von einem Entwickler signiert. Seine Hersteller sagen, öffnen Sie Datenschutz und Sicherheit in den Systemeinstellungen und erlauben Sie darktable dort."
+      "h": "367a3c27adb0",
+      "t": "**Der von uns geprüfte Mac-Download hatte keine Entwicklersignatur.** Laden Sie das Programm nur von der Website der Entwickler herunter und beachten Sie deren Installationshinweise, falls macOS es blockiert."
     },
     "alt:lightroom:app:darktable.rev.bad[1]": {
-      "h": "9a3fee7fa87f",
-      "t": "**Planen Sie, seine Wege zu lernen.** darktable hat viele Werkzeuge mit eigenen Namen, die erste Woche ist also langsam. Probieren Sie es zuerst an einem fertigen Shoot aus."
+      "h": "ee7166702b97",
+      "t": "**Probieren Sie zuerst einen abgeschlossenen Fototermin aus.** Die vielen Werkzeuge und ungewohnten Bezeichnungen können Sie in der ersten Woche ausbremsen."
     },
     "alt:lightroom:app:darktable.rev.bad[2]": {
-      "h": "313bdc23b6ff",
-      "t": "**KI-Werkzeuge brauchen etwas Einrichtung.** Ein Motiv auszuwählen, Rauschen zu bereinigen und Fotos mit KI zu vergrößern bedeutet, die Funktionen einzuschalten und zuerst für jeden Job ein Modell herunterzuladen. Es gibt keine Schaltfläche Himmel oder Motiv."
+      "h": "9e843d19dd08",
+      "t": "**KI-Werkzeuge müssen eingerichtet werden.** Für jede Aufgabe müssen Sie ein Modell herunterladen, egal ob Sie ein Motiv auswählen, Rauschen reduzieren oder ein Foto vergrößern möchten. Eine eigene Schaltfläche für Himmel oder Motiv gibt es nicht."
     },
     "alt:lightroom:app:darktable.rev.bad[3]": {
-      "h": "72218bcbcc88",
-      "t": "**Ihre Fotos bleiben auf einem Computer.** Es gibt keine Handy-App und keinen Online-Speicher. Um einen zweiten Computer zu nutzen, synchronisieren Sie die Ordner selbst."
+      "h": "014030289380",
+      "t": "**Es gibt weder eine Smartphone-App noch Online-Speicher.** Wenn Sie einen zweiten Computer nutzen möchten, müssen Sie Ordner selbst synchronisieren."
     },
     "alt:lightroom:app:darktable.rev.qa[0].q": {
       "h": "ed4420b5ec7b",
       "t": "Öffnen sich meine Lightroom-Bearbeitungen in darktable?"
     },
     "alt:lightroom:app:darktable.rev.qa[0].a": {
-      "h": "cfff4c866afa",
-      "t": "**Teilweise, wenn Lightroom eine Einstellungsdatei (XMP) neben dem Foto gespeichert hat.** darktable liest Bewertungen, Farb-Beschriftungen, Tags und einige Bearbeitungen wie Belichtung und Zuschnitt daraus. Seine Hersteller warnen, das Ergebnis werde nicht genau mit Lightroom übereinstimmen, prüfen Sie also zuerst ein paar fertige Fotos."
+      "h": "8040b1c3d40c",
+      "t": "**Teilweise, wenn Lightroom eine XMP-Datei neben dem Foto gespeichert hat.** Laut den Entwicklern von darktable kann das Programm Bewertungen, Markierungen, Tags und Bearbeitungen wie Belichtung und Zuschnitt lesen. Das Ergebnis kann jedoch anders aussehen."
     },
     "alt:lightroom:app:darktable.rev.qa[0].sources[0]": {
       "h": "814fbfa5bc1d",
@@ -221,8 +221,8 @@
       "t": "Werden meine RAW-Fotos in darktable gleich aussehen?"
     },
     "alt:lightroom:app:darktable.rev.qa[1].a": {
-      "h": "060b2ea4f428",
-      "t": "**Erwarten Sie, zuerst die Helligkeit anzupassen.** In darktable sahen 19 von 20 Fotos dunkler aus als die in der Datei gespeicherte Vorschau, eines viel dunkler. Wir setzten die Belichtung auf +0.5 statt darktables Startwert +0.7, was einen Teil des Unterschieds erklärt. Zwei Fotos sahen auch merklich kühler aus. Passen Sie ein Foto an, bevor Sie Bearbeitungen auf den Rest des Shoots kopieren."
+      "h": "000342ac0886",
+      "t": "**Rechnen Sie damit, zuerst die Helligkeit anzupassen.** Die meisten Fotos wirkten dunkler als in der Kameravorschau. Prüfen Sie daher ein Foto, bevor Sie Bearbeitungen auf einen ganzen Fototermin übertragen."
     },
     "alt:lightroom:app:darktable.rev.qa[1].sources[0]": {
       "h": "fe1cea5e56c3",
@@ -233,8 +233,8 @@
       "t": "Kann darktable den Himmel oder eine Person für mich auswählen?"
     },
     "alt:lightroom:app:darktable.rev.qa[2].a": {
-      "h": "09e2d576d54a",
-      "t": "**Ja, nach etwas Einrichtung.** Schalten Sie seine KI-Funktionen ein, laden Sie ein Modell herunter, dann klicken Sie den Himmel oder die Person an, und darktable umreißt sie. Es kann für Sie kein Haar, keine Haut oder keine Zähne finden."
+      "h": "47331b21023f",
+      "t": "**Ja, sobald Sie KI aktiviert und das Modell heruntergeladen haben. Klicken Sie auf den Himmel oder eine Person, um den Bereich zu umreißen.** Haare, Haut oder Zähne allein lassen sich so nicht auswählen."
     },
     "alt:lightroom:app:darktable.rev.qa[2].sources[0]": {
       "h": "f02509977e7d",
@@ -273,8 +273,8 @@
       "t": "darktables Handbuch zur Nutzung mehrerer Computer"
     },
     "alt:lightroom:app:lightcraft.intro": {
-      "h": "7911defbd54e",
-      "t": "**Wir haben Get pausiert, weil LightCrafts Webversion bei großen RAW-Exporten abgestürzt ist, unsere Bearbeitungen aber erhalten blieben.** Die Mac-App öffnete unsere Canon-RAW-Dateien."
+      "h": "63b40f2662c6",
+      "t": "LightCraft platziert Filmstreifen und Bearbeitungsregler dort, wo Lightroom-Nutzer sie erwarten. **Get ist pausiert, weil große RAW-Exporte die Web-App zum Absturz brachten**, unsere Bearbeitungen blieben jedoch erhalten."
     },
     "alt:lightroom:app:lightcraft.slides[0].alt": {
       "h": "939bdff5231e",
@@ -317,8 +317,8 @@
       "t": "In LightCraft für Mac können Sie vom Vergleichen zweier Aufnahmen zum Anpassen des Lichts gehen, ohne die App zu verlassen. Schauen Sie sich die Farben genau an, bevor Sie eine ganze Bibliothek verschieben."
     },
     "alt:lightroom:app:lightcraft.rev.good[0]": {
-      "h": "1a74f379fc49",
-      "t": "**Die Desktop-App kann einen Classic-Katalog importieren.** LightCrafts Hersteller sagen, sie importiere Bewertungen, Markierungen, Sammlungen und viele Bearbeitungen. Die Web-Ausgabe hat keinen Katalogimport, und das Wählen ihres Voreinstellungs-Imports zeigt keinen Dateiwähler."
+      "h": "071f8a027924",
+      "t": "**Die Desktop-App kann einen Classic-Katalog importieren.** Laut den Entwicklern lassen sich Bewertungen, Markierungen, Sammlungen und viele Bearbeitungen übernehmen. Die Web-App konnte keinen Katalog importieren, und wir konnten keine Datei mit Vorgaben auswählen."
     },
     "alt:lightroom:app:lightcraft.rev.good[1]": {
       "h": "f13f660c42d8",
@@ -329,20 +329,20 @@
       "t": "**Vergleichen Sie Fotos nebeneinander.** In LightCraft für Mac konnten wir die beiden Aufnahmen bewerten und einen Favoriten markieren."
     },
     "alt:lightroom:app:lightcraft.rev.bad[0]": {
-      "h": "5d9612ac41a7",
-      "t": "**RAW-Fotos zu exportieren kann die Web-Ausgabe abstürzen lassen.** Es geschah in 6 von 8 Mengen mit einem 42-Megapixel-Foto und in allen vier einzelnen Exporten von 45 bis 60 Megapixel."
+      "h": "38963ac4b612",
+      "t": "**Testen Sie den Export, bevor Sie einen Fototermin bearbeiten.** Große RAW-Fotos brachten die Web-App sowohl einzeln als auch in Stapeln zum Absturz."
     },
     "alt:lightroom:app:lightcraft.rev.bad[1]": {
-      "h": "6acd21311f04",
-      "t": "**Prüfen Sie die Farbe Ihrer RAW-Dateien.** PHLEARN und Manuel Rossi fanden beide, ältere Versionen von LightCraft gäben ihren Fotos einen flacheren Look als Lightroom. Vergleichen Sie ein paar Ihrer eigenen Bilder, bevor Sie wechseln."
+      "h": "320c41e37549",
+      "t": "**Vergleichen Sie die RAW-Farben, bevor Sie wechseln.** PHLEARN und Manuel Rossi stellten beide fest, dass ältere Versionen ein flacheres Bild erzeugten als Lightroom."
     },
     "alt:lightroom:app:lightcraft.rev.bad[2]": {
-      "h": "4c7977ae0aee",
-      "t": "**Prüfen Sie die Ränder automatischer Masken.** Auf einem Seefoto in der Web-Ausgabe wählte Himmel auch einen Teil der Berge aus. Zeichnen Sie für mehr Kontrolle einen Farbverlauf von Hand."
+      "h": "bdac523f4258",
+      "t": "**Prüfen Sie automatische Masken.** Bei unserem Seefoto erfasste die Himmelsmaske auch einen Teil der Berge. Zeichnen Sie für mehr Kontrolle von Hand einen Verlauf."
     },
     "alt:lightroom:app:lightcraft.rev.bad[3]": {
-      "h": "73fa9a68749f",
-      "t": "**Behalten Sie eine Sicherung.** LightCrafts Hersteller nennen es Alpha-Software. Es behält keine zweite Kopie Ihrer Bibliothek online."
+      "h": "d70ad85c9cfa",
+      "t": "**Legen Sie eine Sicherungskopie an.** Die Entwickler bezeichnen die Software als Alpha-Version. Eine zweite Online-Kopie wird nicht aufbewahrt."
     },
     "alt:lightroom:app:lightcraft.rev.q[0].text": {
       "h": "86bfc202cfee",
@@ -361,8 +361,8 @@
       "t": "Arbeitet LightCraft mit meiner Kamera?"
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].a": {
-      "h": "137213383afd",
-      "t": "**Testen Sie die RAW-Dateien Ihrer Kamera, bevor Sie einen ganzen Auftrag übertragen.** LightCraft für Mac öffnete unsere Canon-Dateien.\n\nIn Webversion 0.23.0 wurden alle fünf Fotos mit bis zu 42 Megapixeln einzeln in voller Größe exportiert. Bei jedem der vier Fotos mit 45 bis 60 Megapixeln stürzte die App jedoch ab. Selbst bei 42 Megapixeln stürzten sechs von acht Stapelverarbeitungen mit diesem Foto ab.\n\nLightCraft gibt für Nikon-Dateien im High-Efficiency-Format, unkomprimierte Dateien einiger Nikon-Modelle sowie komprimierte Dateien von Olympus und OM System nur Vorschauunterstützung an."
+      "h": "5f6a6e675a72",
+      "t": "**Testen Sie einen Export in voller Größe mit Ihrer eigenen Kamera.** Die Mac-App öffnete unsere Canon-Dateien, aber die Web-App stürzte bei einigen hochauflösenden Fotos ab.\n\nLightCraft nennt nur Vorschau-Unterstützung für Nikon-High-Efficiency-Dateien, unkomprimierte Dateien einiger Nikon-Modelle sowie komprimierte Dateien von Olympus und OM System."
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].sources[0]": {
       "h": "5b00265a51e3",
@@ -405,24 +405,24 @@
       "t": "LightCrafts Funktionsliste"
     },
     "alt:lightroom:app:rawtherapee.intro": {
-      "h": "22bf627da37a",
-      "t": "RawTherapee ist ein kostenloser Open-Source-RAW-Entwickler für Mac, Windows und Linux. **Es arbeitet Ordner für Ordner an einzelnen Fotos, wo darktable eine Bibliothek behält.** Wir haben RawTherapee noch nicht mit einer Lightroom-Bibliothek ausprobiert."
+      "h": "a8b57d898e04",
+      "t": "RawTherapee ist ein kostenloses RAW-Bearbeitungsprogramm für Fotografen, die **Ordner einem Katalog vorziehen**. Eine Lightroom-Bibliothek darin haben wir nicht getestet."
     },
     "alt:lightroom:app:rawtherapee.rev.intro": {
-      "h": "82f350647fe4",
-      "t": "RawTherapee ist dafür, Fotos aus Dateien auf Ihrem eigenen Computer einzeln zu entwickeln. Seine Hersteller sagen, es sei kein Alles-in-einem-Programm, Organisieren, Drucken und Hochladen geschähen also in anderer Software. Wir haben RawTherapee noch nicht mit einer Lightroom-Bibliothek ausprobiert."
+      "h": "16a8ca6325d8",
+      "t": "RawTherapee läuft auf Mac, Windows und Linux. Die Entwickler konzentrieren sich auf die Entwicklung von Fotos. Organisieren, Drucken und Hochladen überlassen sie anderen Apps."
     },
     "alt:lightroom:app:rawtherapee.rev.good[0]": {
-      "h": "01ee984f0979",
-      "t": "**Ihre Ordner bleiben Ordner.** In unserem Test öffnete RawTherapee nur den Ordner, wo darktable Fotos zu seiner Bibliotheks-Datenbank hinzufügt. Es gibt keine neu aufzubauende Bibliothek, bevor ein Foto entwickelt werden kann, und es ist freie Software unter der GNU General Public Licence Version 3."
+      "h": "43aaa11f4337",
+      "t": "**Öffnen Sie direkt einen Ordner.** Es gibt keinen Katalog, der neu aufgebaut werden muss. Die Software ist Open Source und steht unter der GNU General Public License Version 3."
     },
     "alt:lightroom:app:rawtherapee.rev.good[1]": {
       "h": "26fc1ac81d2e",
       "t": "**RAWs zu entwickeln ist sein ganzer Job.** Sie bekommen feine Kontrolle darüber, wie eine RAW-Datei zu einem Foto wird, mit zusätzlicher Unterstützung für einige Kameramodelle, die sich sonst nicht öffnen würden."
     },
     "alt:lightroom:app:rawtherapee.rev.good[2]": {
-      "h": "38dbc37987e3",
-      "t": "**Alltägliche Anpassungen fügen sich über einen Shoot ein, und JPEG-Export in voller Größe funktioniert.** In unserem Test funktionierte das Einfügen einer Belichtungsänderung auf 20 RAW-Fotos, und 20 Fotos exportierten als JPEGs in voller Größe."
+      "h": "699e08c36061",
+      "t": "**Wenden Sie eine Korrektur auf einen ganzen Fototermin an.** Wir haben eine Belichtungskorrektur auf den Stapel übertragen und JPEGs in voller Größe exportiert."
     },
     "alt:lightroom:app:rawtherapee.rev.bad[0]": {
       "h": "e25e1092cc66",
@@ -449,8 +449,8 @@
       "t": "Wie unterscheidet sich RawTherapee von darktable?"
     },
     "alt:lightroom:app:rawtherapee.rev.qa[0].a": {
-      "h": "d5218fd83d65",
-      "t": "**darktable behält eine Bibliothek; RawTherapee öffnet einen Ordner.** darktable speichert Bewertungen, Tags und Bearbeitungen in seiner Bibliotheks-Datenbank und kleinen XMP-Dateien neben Ihren Fotos. RawTherapee konzentriert sich auf das Entwickeln einzelner RAW-Dateien, und seine Hersteller sagen, digitale Asset-Verwaltung, Drucken und Hochladen gehörten in andere Software."
+      "h": "b8055d4a1ef7",
+      "t": "**darktable verwaltet eine Bibliothek, RawTherapee öffnet einen Ordner.** darktable speichert außerdem Bewertungen, Tags und Bearbeitungen in XMP-Dateien neben den Fotos."
     },
     "alt:lightroom:app:rawtherapee.rev.qa[0].sources[0]": {
       "h": "317aa2896496",
@@ -465,8 +465,8 @@
       "t": "Öffnen sich mein Lightroom-Katalog und meine Bearbeitungen in RawTherapee?"
     },
     "alt:lightroom:app:rawtherapee.rev.qa[1].a": {
-      "h": "6e8c1329ca42",
-      "t": "**Nicht, soweit wir wissen.** RawTherapees GitHub-Seite beschreibt das Entwickeln von RAW-Dateien und sagt, Organisieren gehöre in andere Software, und sie erwähnt das Lesen eines Lightroom-Katalogs oder von Lightroom-XMP-Bearbeitungen nicht. Behalten Sie Ihre Lightroom-Bibliothek, bis ein exportiertes Foto mit Ihrer fertigen Version übereinstimmt."
+      "h": "5f13e9f9d64d",
+      "t": "**Wir haben keine Möglichkeit gefunden, einen der beiden zu importieren.** Das Projekt beschreibt die Entwicklung von RAW-Fotos, nennt aber keinen Import von Lightroom-Katalogen oder XMP-Dateien. Behalten Sie Ihre Bibliothek, bis ein Export mit Ihrem fertig bearbeiteten Foto übereinstimmt."
     },
     "alt:lightroom:app:rawtherapee.rev.qa[1].sources[0]": {
       "h": "317aa2896496",
@@ -477,8 +477,8 @@
       "t": "Arbeitet RawTherapee mit meiner Kamera?"
     },
     "alt:lightroom:app:rawtherapee.rev.qa[2].a": {
-      "h": "1e014e78b436",
-      "t": "**Prüfen Sie Ihre, bevor Sie einen Shoot verschieben.** Seine Hersteller sagen, es entwickle RAW-Dateien von einer breiten Palette von Kameras, mit zusätzlicher Unterstützung für einige Modelle, die sich sonst nicht öffnen würden. Probieren Sie zuerst ein paar RAW-Dateien von Ihrer Kamera."
+      "h": "1ff2ac1a31ae",
+      "t": "**Probieren Sie zuerst einige RAW-Dateien Ihrer Kamera aus.** Laut den Entwicklern werden viele Kameras unterstützt, darunter auch einige, deren Dateien sich nur mit zusätzlicher Hilfe öffnen lassen."
     },
     "alt:lightroom:app:rawtherapee.rev.qa[2].sources[0]": {
       "h": "317aa2896496",
@@ -497,16 +497,16 @@
       "t": "Wird sich Ihre Lightroom-Bibliothek öffnen?"
     },
     "alt:lightroom:compat.body": {
-      "h": "9decb9bc3189",
-      "t": "**Exportieren Sie ein Foto in voller Größe, bevor Sie den Rest verschieben.** Vergleichen Sie seine Hauttöne und hellen Himmel mit Ihrer fertigen Version. Lightroom-Voreinstellungen können in LightCraft anders aussehen, selbst bei passenden Regler-Werten, prüfen Sie eine also an einem vertrauten Foto."
+      "h": "254d6b3dc2b6",
+      "t": "Exportieren Sie ein Foto in voller Größe, bevor Sie den Rest umziehen. Vergleichen Sie Hauttöne und helle Himmel mit Ihrer fertigen Version, denn selbst übereinstimmende Werte für Lightroom-Vorgaben können in LightCraft andere Farben ergeben."
     },
     "alt:lightroom:compat.evidence": {
       "h": "0c2a1dda8e8d",
       "t": "darktables Handbuch zum Importieren von Begleitdateien aus anderen Apps"
     },
     "alt:lightroom:compat.table.takeaway": {
-      "h": "539c9d30a68b",
-      "t": "Verschieben Sie zuerst einen fertigen Shoot und behalten Sie die Lightroom-Bibliothek, bis die Kopien übereinstimmen."
+      "h": "33c8ff8a24aa",
+      "t": "**Ziehen Sie zuerst einen abgeschlossenen Fototermin um** und behalten Sie die Lightroom-Bibliothek, bis die Kopien übereinstimmen."
     },
     "alt:lightroom:compat.table.caption": {
       "h": "2a1d37db23f6",
@@ -533,8 +533,8 @@
       "t": "20 von 20 geöffnet"
     },
     "alt:lightroom:compat.table.row[0].c[2]": {
-      "h": "6772fc49f43a",
-      "t": "Es kann keinen Classic-Katalog lesen. Bewertungen, Farb-Beschriftungen, Tags und einige Bearbeitungen wie Belichtung und Zuschnitt kommen aus XMP. Der Look wird nicht genau mit Lightroom übereinstimmen, und Fotos können dunkler als die Kamera-Vorschau herauskommen."
+      "h": "ec3c58572c48",
+      "t": "Alle 20 wurden in voller Größe exportiert. XMP speichert Bewertungen, Markierungen, Tags, Belichtung und Zuschnitt, aber ein Classic-Katalog lässt sich nicht öffnen. Bei +0.5 statt +0.7 wirkten 19 von 20 Fotos dunkler als in der Vorschau, eines davon deutlich dunkler, und zwei wirkten kühler."
     },
     "alt:lightroom:compat.table.row[1].c[0]": {
       "h": "470e7dfc7529",
@@ -545,8 +545,8 @@
       "t": "Große Dateien lassen die Web-Ausgabe abstürzen"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
-      "h": "1c2f2f017be2",
-      "t": "Intelligente Sammlungen werden zu gewöhnlichen Alben. In der Web-Ausgabe 0.23.0 stürzten Mengen mit einem 42-Megapixel-Foto in 6 von 8 Versuchen ab, und alle vier einzelnen Fotos von 45 bis 60 Megapixel stürzten ab. Die Mac-App öffnete unsere Canon-RAW-Fotos."
+      "h": "d498bf0c6980",
+      "t": "Intelligente Sammlungen werden zu gewöhnlichen Alben. In der Web-App (0.23.0) ließen sich alle fünf Einzelfotos bis 42 MP in voller Größe exportieren. Bei allen vier Fotos von 45 bis 60 MP stürzte sie ab, ebenso bei 6 von 8 Stapeln mit einem 42-MP-Foto."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
       "h": "e5326f9e8e28",
@@ -557,8 +557,8 @@
       "t": "20 von 20 geöffnet"
     },
     "alt:lightroom:compat.table.row[2].c[2]": {
-      "h": "d8b8bbc9843e",
-      "t": "RawTherapee öffnete alle 20 RAW-Dateien aus einem Ordner. Wir haben nicht geprüft, ob es einen Lightroom-Katalog importieren oder Lightroom-Bearbeitungen bewahren kann."
+      "h": "29f9de769d99",
+      "t": "RawTherapee öffnete 20 RAW-Fotos aus einem Ordner, übertrug die Belichtungskorrektur und exportierte alle 20 als JPEGs in voller Größe. Die Übernahme von Katalogen und Bearbeitungen wurde nicht getestet."
     },
     "alt:lightroom:cred[0].text": {
       "h": "a27a4e22587f",
@@ -577,12 +577,12 @@
       "t": "Das Vergleichsbild zeigt LightCrafts Mac-App."
     },
     "cmp:lightroom:gridIntro": {
-      "h": "913b84207b1f",
-      "t": "Lightroom, LightCraft und darktable decken die alltäglichen Aufgaben auf einem Computer ab: Bewertungen, Alben, Fotos vergleichen, Masken von Hand zeichnen und Bearbeitungen auf eine ganze Fotoserie übertragen. **Lightroom hat die Nase vorn, wenn Sie auf dem Smartphone bearbeiten, Alben online teilen oder Personen anhand ihrer Haare oder Haut erkennen lassen möchten.** LightCraft und darktable funktionieren ohne Konto und laufen beide unter Linux. darktable gibt es schon länger und es braucht mehr Zeit, um sich einzuarbeiten. Die Bewertung für Funktionen bei LightCraft bezieht sich auf die Desktop-App. In der Webversion haben wir nur einige Funktionen geprüft. Der Download ist pausiert, weil große RAW-Exporte in dieser Version zum Absturz führten. RawTherapee eignet sich gut, um einen Fotoordner ohne Katalog zu entwickeln."
+      "h": "a198888ad618",
+      "t": "Lightroom, LightCraft und darktable decken die üblichen Aufgaben auf einem Computer ab: Bewertungen, Alben, Fotos vergleichen, Masken von Hand zeichnen und Bearbeitungen auf einen ganzen Fototermin übertragen. **Lightroom hat die Nase vorn, wenn Sie auf dem Smartphone bearbeiten**, Alben online teilen oder Personen automatisch an Haaren oder Haut erkennen lassen möchten. LightCraft und darktable funktionieren ohne Konto und laufen beide unter Linux. darktable gibt es schon länger und es braucht mehr Zeit, um sich einzuarbeiten. Die Funktionsbewertung für LightCraft bezieht sich auf die Desktop-App. In der Web-Version haben wir nur einige Funktionen geprüft. Get ist pausiert, weil große RAW-Exporte diese Version zum Absturz brachten. RawTherapee eignet sich gut, um Fotos aus einem Ordner ohne Katalog zu entwickeln."
     },
     "cmp:lightroom:takeaway": {
-      "h": "5d99a9c5319c",
-      "t": "**Ja, zum Sortieren und Bearbeiten auf einem Computer.** darktable bringt Jahre stetiger Entwicklung und tiefe Kontrollen mit, und LightCraft fühlt sich sofort vertraut an. Beide kosten nichts und behalten Ihre Fotos bei Ihnen. Beginnen Sie mit einer Kopie eines Shoots, den Sie bereits fertiggestellt haben, behalten Sie eine Sicherung und lassen Sie Ihre alte Bibliothek, wo sie ist, bis Sie den Ergebnissen vertrauen. Probieren Sie einen Export in voller Größe, bevor Sie zu LightCraft wechseln. Die Web-Ausgabe stürzte in 6 von 8 Mengen-Exporten ab, die ein 42-Megapixel-RAW-Foto enthielten, und jedes Mal, wenn wir ein einzelnes RAW-Foto mit 45 Megapixel oder mehr exportierten.\n\n**Bleiben Sie bei Lightroom, wenn Ihre Fotos Ihnen folgen müssen.** Keine kostenlose App hat eine Handy-App oder gehostete geteilte Alben. Bleiben Sie auch, wenn Sie sich auf Ein-Klick-Auswahlen von Menschen verlassen oder Jahre an Bearbeitungen haben, die gleich aussehen müssen.\n\n**Vergleichen Sie die Farbe, bevor Sie kündigen.** Dieselben Einstellungen können in jeder App anders aussehen, und LightCraft ist immer noch Alpha-Software. Bearbeiten Sie diesen Shoot in der App, die Ihnen besser gefällt, dann entscheiden Sie."
+      "h": "23ff99b651c2",
+      "t": "Ja, zum Sortieren und Bearbeiten auf einem Computer. darktable bietet eine langjährige, kontinuierliche Entwicklung und umfangreiche Werkzeuge. LightCraft fühlt sich sofort vertraut an. Beide Programme sind kostenlos und speichern Ihre Fotos lokal. Beginnen Sie mit einer Kopie eines bereits abgeschlossenen Fototermins, legen Sie eine Sicherungskopie an und lassen Sie Ihre alte Bibliothek zunächst unverändert, bis Sie den Ergebnissen vertrauen. Testen Sie vor dem Wechsel zu LightCraft einen Export in voller Größe. Die Web-Version stürzte bei 6 von 8 Stapel-Exporten mit einem RAW-Foto mit 42 Megapixeln ab und jedes Mal, wenn wir ein einzelnes RAW-Foto mit 45 Megapixeln oder mehr exportierten.\n\n**Bleiben Sie bei Lightroom, wenn Ihre Fotos auf mehreren Geräten verfügbar sein müssen.** Keine der beiden kostenlosen Apps bietet eine Smartphone-App oder gehostete gemeinsame Alben. Bleiben Sie auch dann dabei, wenn Sie Personen mit einem Klick auswählen oder jahrelange Bearbeitungen unverändert übernehmen möchten.\n\nVergleichen Sie die Farben, bevor Sie kündigen. Dieselben Einstellungen können in jeder App anders aussehen, und LightCraft ist noch eine Alpha-Version. Bearbeiten Sie den Fototermin in der App, die Ihnen besser gefällt, und entscheiden Sie dann."
     },
     "cmp:lightroom:method": {
       "h": "d4cf1e28efc8",

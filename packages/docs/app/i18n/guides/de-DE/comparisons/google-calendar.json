@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "05b80083f31e",
-      "t": "Mit Google Kalender können andere bereits Termine mit Ihnen buchen. **Thunderbird** ist eine kostenlose Kalender-App, die Ihre Google-Termine auf Ihrem Computer anzeigen kann.\n\nWir entwickeln **Agent-Native Calendar**, das mit denselben Kalendern funktioniert. **Was bringt es Ihnen, eine zweite App zu öffnen, und wann reicht Google Kalender aus?**"
+      "h": "26f3d15255c4",
+      "t": "Mit Google Calendar können andere bereits Termine mit Ihnen vereinbaren. Thunderbird ist eine kostenlose Kalender-App, die Ihre Google-Termine auf dem Computer anzeigen kann.\n\nWir entwickeln Agent-Native Calendar, das mit denselben Kalendern funktioniert. **Was bringt es Ihnen, eine zweite App zu öffnen, und wann reicht Google Calendar aus?**"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -185,12 +185,12 @@
       "t": "Mit unserem Focus Blocks Mod angezeigt."
     },
     "alt:google-calendar:app:calendar.rev.intro": {
-      "h": "be444c9634cf",
-      "t": "Wir entwickeln Agent-Native Calendar. Auf dieser Seite geht es um die neuere Web-App.\n\nSie ist von der Open-Source-Version getrennt."
+      "h": "09cf945c4bfe",
+      "t": "Wir entwickeln Agent-Native Calendar. Hier geht es um die **neuere Web-App, getrennt von der Open-Source-Version**."
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "778839d21788",
-      "t": "**Behalten Sie Ihren Google Kalender.** Laut unserem Eintrag synchronisiert Agent-Native Calendar Änderungen damit."
+      "h": "cbdc0218d61c",
+      "t": "**Behalten Sie Google Calendar.** Laut unserem Eintrag werden Änderungen damit synchronisiert."
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
@@ -241,8 +241,8 @@
       "t": "Agent-Native-Calendar-Abbildung: mit unserem Focus Blocks Mod angezeigt."
     },
     "cmp:google-calendar:takeaway": {
-      "h": "ae354d133d2a",
-      "t": "**Probieren Sie zuerst Thunderbird aus, wenn Sie einen kostenlosen Desktop-Kalender für Ihre Google-Termine suchen.** Probieren Sie Agent-Native Calendar aus, wenn Sie die Mods interessant finden und ein Google-Konto ohne wichtige Inhalte haben. Bleiben Sie bei Google Calendar, wenn Kunden Termine bei Ihnen buchen, Sie Termine kostenpflichtig anbieten oder Ihre Planung vom Smartphone aus erledigen."
+      "h": "cf761b92ade0",
+      "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie einen kostenlosen Desktop-Kalender für Ihre Google-Termine suchen. Probieren Sie Agent-Native Calendar aus, wenn Sie sich für die Mods interessieren und ein Google-Konto ohne wichtige Inhalte haben. Bleiben Sie bei Google Calendar, wenn Kunden Termine mit Ihnen vereinbaren, Sie für Termine Geld verlangen oder Ihre Planung am Smartphone erledigen."
     },
     "cmp:google-calendar:method": {
       "h": "c42bc652954a",

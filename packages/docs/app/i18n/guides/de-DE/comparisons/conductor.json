@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "f12c95b6b213",
-      "t": "**Conductor** gibt jeder Coding-Aufgabe eine separate Kopie Ihres Projekts. **Emdash** erledigt das auf Mac, Windows und Linux automatisch und kostenlos, und **T3 Code** bietet separate Worktrees als Option. Wenn Sie mit geschlossenem Laptop arbeiten möchten, brauchen Sie Conductor’s kostenpflichtigen Cloud-Tarif; die kostenlosen Apps benötigen einen eigenen Computer, der eingeschaltet bleibt."
+      "h": "52dcf5ed2111",
+      "t": "**Conductor** erstellt für jede Programmieraufgabe eine separate Kopie Ihres Projekts. **Emdash** erledigt das automatisch und kostenlos auf Mac, Windows und Linux, und **T3 Code** bietet separate Worktrees als Option. Um mit geschlossenem Laptop weiterzuarbeiten, benötigen Sie den kostenpflichtigen Cloud-Tarif von Conductor; **die kostenlosen Apps benötigen einen eigenen Computer, der eingeschaltet bleibt**."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

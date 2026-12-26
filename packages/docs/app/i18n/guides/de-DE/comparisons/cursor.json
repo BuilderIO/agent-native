@@ -85,8 +85,8 @@
       "t": "Was hat sich geändert, als Cursor zu Grok Build wurde?"
     },
     "alt:cursor:orig.rev.qa[0].a": {
-      "h": "8b79d1c2a240",
-      "t": "**Nicht viel, laut den Machern.** SpaceX hat Cursor im August 2026 gekauft, und am November 30 wurde daraus Grok Build. Die Macher sagen, die Kern-App funktioniert wie zuvor. Wir nennen sie hier Cursor, weil die meisten Menschen diesen Namen kennen."
+      "h": "526b4c1fd583",
+      "t": "**Nicht viel, wenn man den Entwicklern glaubt.** Die App funktioniert im Kern wie vor der Umbenennung. Wir nennen sie hier Cursor, weil die meisten sie unter diesem Namen kennen."
     },
     "alt:cursor:orig.rev.qa[0].sources[0]": {
       "h": "9b74160c4e98",
@@ -771,14 +771,6 @@
     "gr:alternatives/cursor:VS Code (OSS):Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
-    },
-    "gr:alternatives/cursor:Zed:Compatibility.s": {
-      "h": "36988f829f6e",
-      "t": "Zed entfernte beim Speichern die letzte Leerzeile. Wir konnten die gespeicherten Projekte nicht in Visual Studio Code erneut öffnen und die Prüfung abschließen."
-    },
-    "gr:alternatives/cursor:Zed:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     }
   }
 }
