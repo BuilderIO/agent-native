@@ -434,7 +434,7 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We couldn’t reopen them in Visual Studio Code to finish the test.",
+          "We couldn’t finish the project check because Visual Studio Code wouldn’t start on our Linux test machine to reopen the saved files.",
         status: "Not tested",
       },
     },
@@ -811,6 +811,13 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
+      },
+    },
+    Firefox: {
+      Performance: {
+        sentence:
+          "Mozilla’s download servers don’t allow automated downloads, so we didn’t install a current Firefox to time.",
         status: "Not tested",
       },
     },
@@ -1851,7 +1858,7 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We couldn’t reopen them in Visual Studio Code to finish the test.",
+          "We couldn’t finish the project check because Visual Studio Code wouldn’t start on our Linux test machine to reopen the saved files.",
         status: "Not tested",
       },
     },
@@ -1952,6 +1959,13 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
+      },
+    },
+    Firefox: {
+      Performance: {
+        sentence:
+          "Mozilla’s download servers don’t allow automated downloads, so we didn’t install a current Firefox to time.",
         status: "Not tested",
       },
     },
@@ -2056,7 +2070,7 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We couldn’t reopen them in Visual Studio Code to finish the test.",
+          "We couldn’t finish the project check because Visual Studio Code wouldn’t start on our Linux test machine to reopen the saved files.",
         status: "Not tested",
       },
     },
