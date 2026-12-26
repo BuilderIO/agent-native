@@ -84,7 +84,7 @@ export const graphviz: AppGuide = {
           app: "DOT file into OmniGraffle",
           cells: [
             { status: "unknown", text: "Our file didn’t open" },
-            "OmniGraffle lists support for part of DOT. We tried without an Omni account and couldn’t tell why it failed.",
+            "OmniGraffle supports only part of the DOT language. We couldn’t tell why our file failed to open without an Omni account.",
           ],
         },
         {
@@ -170,7 +170,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Avoid the patchwork layout when the connections matter.** It showed the locations but dropped every route in our example. Seven other layouts kept all the links.",
+            "**Choose another layout if you need to see connections.** Patchwork showed all 18 locations but none of the 51 routes. The other seven layouts showed every route.",
           ],
         },
       ],
