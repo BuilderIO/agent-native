@@ -1,4 +1,4 @@
-import { clipSlide, kdenlivePlay } from "../clips";
+import { clipSlide, kdenlivePlay , kdenliveCaptions} from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -25,6 +25,7 @@ export const kdenlive: AppGuide = {
     alt: "A travel film open in Kdenlive, with its clips at the top left, a snowy fjord in the preview, and titles, footage and music on the timeline",
   },
   slides: [
+    clipSlide(kdenliveCaptions),
     clipSlide(kdenlivePlay),
     {
       src: "/store-preview/guides/premiere-pro/color-kdenlive.webp",

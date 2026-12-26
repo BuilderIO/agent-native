@@ -960,3 +960,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+notecraft-show-backlinks.mp4
+notecraft-show-backlinks-result.webp
+Recorded in NoteCraft web edition, with our Show backlinks mod, using invented
+Project Notes pages. We trimmed pauses and added the pointer.
+
+notecraft-find-broken-links.mp4
+notecraft-find-broken-links-result.webp
+Recorded in NoteCraft web edition, with our Find broken links mod, using
+invented Project Notes pages. We trimmed pauses and added the pointer.
+
+svgedit-select-matching-paint.mp4
+svgedit-select-matching-paint-result.webp
+Recorded in SVG-Edit 7.5.0 (MIT), Agent-Native web edition, with our Select
+matching paint mod, using a made-up sample drawing. We trimmed pauses and
+added the pointer.

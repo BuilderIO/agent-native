@@ -24,6 +24,33 @@ export type ModClip = StoreClip & {
 };
 
 const siteClips: Record<string, ModClip> = {
+  "notecraft-show-backlinks": {
+    src: "/store-preview/mods/notecraft-show-backlinks.mp4?v=a0f4c772d5",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/notecraft-show-backlinks-result.webp?v=dd00d30b6e",
+      alt: "NoteCraft page with the Backlinks panel listing three invented referring paragraphs.",
+    },
+  },
+  "notecraft-find-broken-links": {
+    src: "/store-preview/mods/notecraft-find-broken-links.mp4?v=ba6bedbe59",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/notecraft-find-broken-links-result.webp?v=84150b8209",
+      alt: "NoteCraft Broken links panel listing unresolved invented local targets.",
+    },
+  },
+  "svgedit-select-matching-paint": {
+    src: "/store-preview/mods/svgedit-select-matching-paint.mp4?v=dfb860efc9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/svgedit-select-matching-paint-result.webp?v=18b123eb43",
+      alt: "SVG-Edit with three matching blue shapes selected by fill color.",
+    },
+  },
   "excalidraw-code-window": {
     src: "/store-preview/mods/excalidraw-code-window.mp4?v=158e9852ac",
     width: 1280,
