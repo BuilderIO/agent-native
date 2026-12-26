@@ -1,5 +1,5 @@
-import { braveScroll, clipSlide } from "../clips";
 import { browserPerformance } from "../browser-performance";
+import { braveScroll, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 import { libraryOfCongress } from "../works";
 

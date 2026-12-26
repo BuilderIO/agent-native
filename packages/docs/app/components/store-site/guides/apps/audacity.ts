@@ -1,4 +1,5 @@
 import { auditionPerformance } from "../audition-performance";
+import { audacityNoiseReduction, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 import { works } from "../works";
 
@@ -21,7 +22,7 @@ export const audacity: AppGuide = {
     height: 1380,
     alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
   },
-  slides: [],
+  slides: [clipSlide(audacityNoiseReduction)],
   verdict: {
     intro:
       "Audacity shows your recording as one long waveform that you cut, slide and trim like a strip of tape. It suits one or two voices that need recording, cleaning up and sending out. Version 4 changed the look, and one person couldn’t get used to the new waveform colors.",
