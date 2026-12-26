@@ -1608,6 +1608,9 @@ test("initial-build stray user notes are never adopted into the artifact manifes
     "target/release/.fingerprint/notes-0123456789abcdef/lib-notes.txt",
     "target/release/build/notes-0123456789abcdef/output",
     binRel + ".dSYM/Contents/Resources/DWARF/notes.txt",
+    "target/personal/.fingerprint/app-bin-0123456789abcdef/lib-notes.json",
+    "target/release/.fingerprint/app-bin-0123456789abcdef/lib-notes.json",
+    "target/personal/incremental/app-bin-0123456789abcdef/s-1-a.lock",
   ]) {
     const prepared = prepareLaunchWorktree(repo, added.commit);
     const appBin = join(prepared.cwd, binRel);
@@ -2073,7 +2076,7 @@ test("pruneUnusedLaunchCopies preserves unrelated occupied receipts, hard-linked
           mtimeNs: fileStat.mtimeNs,
           ctimeNs: fileStat.ctimeNs,
           mode: fileStat.mode,
-          requireSingleLink: true,
+          expectedNlink: 1n,
         },
         isSymlink: false,
       },
@@ -2081,7 +2084,7 @@ test("pruneUnusedLaunchCopies preserves unrelated occupied receipts, hard-linked
     dirs: [],
   };
 
-  // Add an external hard link while requireSingleLink is true -> must refuse and preserve both.
+  // Add an external hard link while expectedNlink is 1n -> must refuse and preserve both.
   const targetAlias = join(root, "target-alias.txt");
   linkSync(targetFile, targetAlias);
   assert.equal(executeVerifiedDeletionPlan(plan), false);
@@ -2096,4 +2099,187 @@ test("pruneUnusedLaunchCopies preserves unrelated occupied receipts, hard-linked
   writeFileSync(targetFile, "wxyz\n");
   assert.equal(executeVerifiedDeletionPlan(plan), false);
   assert.equal(readFileSync(targetFile, "utf8"), "wxyz\n");
+});
+
+test("pruneUnusedLaunchCopies protects external worktree hard links, partial receipt JSON, tracked-only manifest corruption, and substituted quarantine slots", (t) => {
+  const { root, repo, makeMod, call, createLauncherCopy } = setupFixture(t);
+  const modDir = makeMod("first");
+  const added = call(["add", modDir, "--repo", repo]);
+  const removed = call(["remove", "first", "--repo", repo]);
+  const { common } = rootOf(repo);
+  const ownersDir = join(common, "agent-native", "launch-owners");
+  const launchDir = join(common, "agent-native", "launch", added.commit);
+  const receiptPath = join(ownersDir, added.commit + ".json");
+
+  // 1. Valid partial receipt-shaped JSON with matching identifying fields plus user data
+  //    (missing ownership identities) must NOT be overwritten by prepareLaunchWorktree.
+  mkdirSync(ownersDir, { mode: 0o700, recursive: true });
+  const partialReceiptJson =
+    JSON.stringify(
+      {
+        schemaVersion: 1,
+        kind: "launch-worktree",
+        generation: "00000000-0000-4000-8000-000000000001",
+        commit: added.commit,
+        path: launchDir,
+        userNotes: "do-not-overwrite",
+      },
+      null,
+      2,
+    ) + "\n";
+  writeFileSync(receiptPath, partialReceiptJson);
+  const preparedPartial = prepareLaunchWorktree(repo, added.commit);
+  preparedPartial.release();
+  assert.equal(readFileSync(receiptPath, "utf8"), partialReceiptJson);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(preparedPartial.cwd), true);
+  assert.equal(readFileSync(receiptPath, "utf8"), partialReceiptJson);
+  git(repo, "worktree", "remove", "--force", preparedPartial.cwd);
+  rmSync(receiptPath);
+
+  // 2. External hard link to a tracked file OR a recorded Cargo artifact must prevent pruning
+  //    and leave the external alias link count untouched.
+  const copyDir = createLauncherCopy(added.commit);
+  const trackedAlias = join(root, "external-tracked-alias.txt");
+  linkSync(join(copyDir, "other.txt"), trackedAlias);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(copyDir), true);
+  assert.equal(lstatSync(trackedAlias, { bigint: true }).nlink, 2n);
+  rmSync(trackedAlias);
+
+  const binRel =
+    process.platform === "win32"
+      ? "target/release/app-bin.exe"
+      : "target/release/app-bin";
+  const artifactAlias = join(root, "external-artifact-alias");
+  linkSync(join(copyDir, binRel), artifactAlias);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(copyDir), true);
+  assert.equal(lstatSync(artifactAlias, { bigint: true }).nlink, 2n);
+  rmSync(artifactAlias);
+
+  // Clean up copyDir so we can test internal Cargo hard links (both links inside the worktree).
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [added.commit],
+  );
+
+  // 2b. Internal Cargo hard link between reported target/release/app-bin and
+  //     target/release/deps/app_bin-0123456789abcdef (zero external links) prunes cleanly.
+  const preparedInternalLink = prepareLaunchWorktree(repo, added.commit);
+  const internalBin = join(preparedInternalLink.cwd, binRel);
+  const internalDep = join(
+    preparedInternalLink.cwd,
+    "target",
+    "release",
+    "deps",
+    process.platform === "win32"
+      ? "app_bin-0123456789abcdef.exe"
+      : "app_bin-0123456789abcdef",
+  );
+  mkdirSync(join(internalDep, ".."), { recursive: true });
+  writeFileSync(internalDep, "compiled-binary-payload\n");
+  linkSync(internalDep, internalBin);
+  preparedInternalLink.recordArtifacts({
+    kind: "cargo",
+    reportedFiles: [internalDep, internalBin],
+    buildScriptOutDirs: [],
+  });
+  preparedInternalLink.release();
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [added.commit],
+  );
+  assert.equal(existsSync(preparedInternalLink.cwd), false);
+
+  // 3. Tracked-only launcher copy whose generation artifact manifest is hard-linked OR corrupted
+  //    must fail authorization and preserve the copy (manifest checked unconditionally).
+  const preparedTrackedOnly = prepareLaunchWorktree(repo, added.commit);
+  preparedTrackedOnly.recordArtifacts({ kind: "none" });
+  preparedTrackedOnly.release();
+  const trackedReceipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+  const trackedManifestPath = join(
+    ownersDir,
+    added.commit + "-" + trackedReceipt.generation + ".artifacts.json",
+  );
+  assert.equal(existsSync(trackedManifestPath), true);
+
+  const trackedManifestAlias = join(root, "tracked-only-manifest-alias.json");
+  linkSync(trackedManifestPath, trackedManifestAlias);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(preparedTrackedOnly.cwd), true);
+  rmSync(trackedManifestAlias);
+
+  const savedManifestText = readFileSync(trackedManifestPath, "utf8");
+  writeFileSync(trackedManifestPath, "{corrupt-manifest");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(preparedTrackedOnly.cwd), true);
+  writeFileSync(trackedManifestPath, savedManifestText);
+
+  // 4. Substituting the quarantine slot directory with a new inode during post-quarantine
+  //    revalidation must fail planning AND preserve the substituted slot intact.
+  const quarantineRoot = join(common, "agent-native", "launch-quarantine");
+  let slotSwapCalls = 0;
+  let substitutedSlot = "";
+  const movedOriginalSlot = join(root, "moved-original-slot");
+  const slotSwapResult = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => {
+      slotSwapCalls += 1;
+      if (slotSwapCalls === 2) {
+        const slots = readdirSync(quarantineRoot).filter((s) =>
+          s.startsWith(added.commit + "-"),
+        );
+        assert.equal(slots.length, 1);
+        substitutedSlot = join(quarantineRoot, slots[0]);
+        renameSync(substitutedSlot, movedOriginalSlot);
+        mkdirSync(substitutedSlot, { mode: 0o700 });
+        renameSync(
+          join(movedOriginalSlot, added.commit),
+          join(substitutedSlot, added.commit),
+        );
+      }
+      return { commands: [], cwds: [] };
+    },
+  });
+  assert.deepEqual(slotSwapResult.pruned, []);
+  assert.equal(substitutedSlot.length > 0, true);
+  assert.equal(existsSync(substitutedSlot), true);
+  assert.equal(existsSync(join(substitutedSlot, added.commit)), true);
 });
