@@ -20,6 +20,7 @@ export function digest(input: string | Buffer) {
 export function imageCache(
   kind: "pictures" | "cards",
   generator: URL,
+  extraInputs?: () => string,
   root = process.env.GITHUB_ACTIONS
     ? fileURLToPath(new URL("../.generated/image-cache/", import.meta.url))
     : undefined,
@@ -37,6 +38,7 @@ export function imageCache(
           process.arch,
           process.version,
           sharp.versions,
+          extraInputs?.(),
           digest(readFileSync(generator)),
           digest(readFileSync(new URL(import.meta.url))),
         ]),
@@ -50,11 +52,16 @@ export function imageCache(
       if (!directory || !version) return render();
       const key = digest(version + input);
       const file = join(directory, key);
+      const checksum = (bytes: Buffer) =>
+        createHash("sha256").update(key).update(bytes).digest("hex");
       keys.add(key);
       try {
         const entry = readFileSync(file);
         const bytes = entry.subarray(64);
-        if (bytes.length && entry.toString("ascii", 0, 64) === digest(bytes)) {
+        if (
+          bytes.length &&
+          entry.toString("ascii", 0, 64) === checksum(bytes)
+        ) {
           hits++;
           return bytes;
         }
@@ -63,7 +70,10 @@ export function imageCache(
       }
       const bytes = await render();
       try {
-        writeFileSync(file, Buffer.concat([Buffer.from(digest(bytes)), bytes]));
+        writeFileSync(
+          file,
+          Buffer.concat([Buffer.from(checksum(bytes)), bytes]),
+        );
       } catch {
         // The rendered image is still usable.
       }

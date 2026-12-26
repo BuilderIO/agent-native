@@ -11,10 +11,18 @@ import { fileURLToPath } from "node:url";
 import { makerWindows } from "../app/components/store-site/guides/maker-windows";
 import { buildAgentWebPages } from "../app/vite-sitemap-plugin";
 import { imageCache } from "./image-cache";
-import { cardVersion, renderCard } from "./render-social-card";
+import {
+  cardRendererVersion,
+  cardVersion,
+  renderCard,
+} from "./render-social-card";
 import { socialCardPaths, socialCards } from "./social-cards";
 
-const cache = imageCache("cards", new URL(import.meta.url));
+const cache = imageCache(
+  "cards",
+  new URL(import.meta.url),
+  cardRendererVersion,
+);
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicDir = join(root, "public");
 const folder = "/store-preview/social/";

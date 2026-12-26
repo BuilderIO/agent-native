@@ -18,13 +18,18 @@ const fontFiles = resolveOgFontFiles()?.filter((file) =>
   file.includes("Geist-"),
 );
 if (fontFiles?.length !== 2) throw new Error("Missing Geist fonts");
-const renderer = createHash("sha256")
-  .update(readFileSync(new URL(import.meta.url)))
-  .update(
-    createRequire(import.meta.url)("@resvg/resvg-js/package.json").version,
-  );
-for (const file of fontFiles) renderer.update(readFileSync(file));
-const version = renderer.digest("hex");
+export function cardRendererVersion() {
+  const renderer = createHash("sha256")
+    .update(readFileSync(new URL(import.meta.url)))
+    .update(
+      readFileSync(
+        createRequire(import.meta.url).resolve("@resvg/resvg-js/package.json"),
+      ),
+    );
+  for (const file of font.fontFiles) renderer.update(readFileSync(file));
+  return renderer.digest("hex");
+}
+const version = 4;
 const font = { fontFiles, loadSystemFonts: false };
 const widths = new Map<string, number>();
 const escapeText = (s: string) =>
