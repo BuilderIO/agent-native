@@ -4382,6 +4382,8 @@ const enUS = {
     sourceLink: "free and open source",
   },
   speed: {
+    imageShrinkersTimed:
+      "We timed Squoosh and MAZANOKE with a 51-megapixel photo, and the PNG job decides both speed grades. Squoosh took about 2 seconds and MAZANOKE about 1 minute 45 seconds, but Squoosh keeps every pixel, while MAZANOKE reduces the colors. Without that job, Squoosh would get a C and MAZANOKE an A, and MAZANOKE’s Overall would be a C instead of a D. We timed squoosh.app, not the slightly changed copy that Get installs. TinyPNG wasn’t in that test.",
     pictureAppsTimed:
       "Our speed grades for InvokeAI and ComfyUI compare those two apps only, with the same model on the same Mac. Each picture still took at least a minute in both. We timed ComfyUI’s own public code from Dec 16, 2026, not the modified copy that Get installs. Midjourney wasn’t in that test.",
     separateTests:
@@ -4390,6 +4392,12 @@ const enUS = {
       "We timed {{app}} {{timed}}. We haven’t timed {{checked}}, the version used for most checks on this page.",
     timedMacDocs:
       "We timed {{app}} {{timed}} on a Mac. Most other checks on this page come from its {{checked}} documentation.",
+    lightroomClassicTimed:
+      "We timed Lightroom Classic, the desktop app covered by the same Adobe plan. The newer Lightroom app wasn’t timed, because it opens the signed-in account’s own library. Lightroom Classic’s speed grade counts toward Lightroom’s overall score.",
+    lightroomClassicGrade:
+      "darktable earned a C, and Lightroom Classic and RawTherapee a D. darktable was quickest at brightening the photos, and Lightroom Classic at exporting them. Lightroom Classic took much longer than the others to show a new folder, and RawTherapee took much longer to brighten and export the photos.",
+    designAppsTimed:
+      "Our speed grades for FigCraft and OpenPencil compare those two apps only, with one large design of 9,704 layers. With a small file, they may feel much closer. FigCraft ran in the browser from a copy on a rented Mac, so its times don’t include loading the web app. Figma and Agent-Native Design weren’t in that test.",
     databaseAppsTimed:
       "Our speed grades for drawDB and ChartDB compare those two apps only, with one made-up database of 2,000 tables. Both ran in the browser from copies on a rented Mac. dbdiagram.io wasn’t in that test.",
   },
@@ -4410,24 +4418,8 @@ const enUS = {
     reference: "Reference app",
     referenceNote:
       "Reference app (—). This app defines the file format. Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.",
-    recheckLightroom:
-      "Speed doesn’t count toward Overall for Lightroom Classic, RawTherapee and darktable right now, because we’re checking that test again. That’s the only reason Lightroom’s score went up and darktable’s went down.",
-    recheckLightroomOnly:
-      "Speed doesn’t count toward Overall for Lightroom Classic, RawTherapee and darktable right now, because we’re checking that test again. That’s the only reason Lightroom’s score went up.",
     recheckAutoCAD:
       "Speed doesn’t count toward Overall for AutoCAD and CADCraft right now, because we’re checking that test again. That’s the only reason AutoCAD’s grade went up and CADCraft’s went down.",
-    recheckDatabases:
-      "Speed doesn’t count toward Overall for TablePlus, DataGrip, DBeaver and DbGate right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
-    recheckSlides:
-      "Speed doesn’t count toward Overall for DeckCraft and Open Slide right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
-    recheckDesign:
-      "Speed doesn’t count toward Overall for FigCraft and OpenPencil right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
-    recheckImages:
-      "Speed doesn’t count toward Overall for Squoosh and MAZANOKE right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
-    recheckVideo:
-      "Speed doesn’t count toward Overall for Shotcut and Kdenlive right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
-    recheckSpreadsheets:
-      "Speed doesn’t count toward Overall for GridCraft and LibreOffice Calc right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
     borderline: "borderline",
     borderlineNote:
       "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",

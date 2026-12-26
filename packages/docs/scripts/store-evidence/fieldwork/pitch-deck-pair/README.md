@@ -1,7 +1,5 @@
 # Open Slide and DeckCraft speed test on one Mac
 
-We’re checking this test again. Its times don’t count toward any grade for now.
-
 December 24, 2026. We timed three jobs in one deck of 93 slides in Open Slide 2.6.0 (the version installed from a terminal) and DeckCraft 0.20.0 (web edition), both from a small server on the same Mac mini with M4, 10 cores and 16 GB, running macOS 26.6.2 and Chrome 159. The apps took turns on the same Mac.
 
 Pitch was timed in the same session, but its picture job could not be timed reliably, so Pitch has no speed grade and none of its times are in this record. The two apps below were compared with each other, not with Pitch.

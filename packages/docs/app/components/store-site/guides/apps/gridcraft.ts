@@ -19,7 +19,7 @@ export const gridcraft: AppGuide = {
     "GridCraft keeps Excel’s layout and saves Excel files, so there’s little to relearn. It’s a young app that can’t run Excel macros, refresh Power Query or let two people edit at once.",
   verdict: {
     intro:
-      "**GridCraft suits a personal budget.** Check the formatting before you send a report to someone who uses Excel. A PivotTable we saved in the Mac app came back to Excel with the right totals but without its dollar signs. Agent-Native installs the web version, which downloads a copy when you save.",
+      "**GridCraft suits a personal budget.** Check the formatting before you send a report to someone who uses Excel. A PivotTable we saved in the Mac app came back to Excel with the right totals but without its dollar signs. Agent-Native installs the web version, which downloads a copy when you save. We timed the separate Mac app.",
     good: [
       "**You can start working right away.** The tabs, the Name Box and the formula bar are in their Excel places, so most of what you know still applies.",
       "**You can summarize sales by region and month.** A PivotTable in GridCraft’s Mac app matched Excel’s totals. The documentation also lists Flash Fill to finish a column for you, and Goal Seek to work backward from an answer.",
@@ -237,6 +237,10 @@ export const gridcraft: AppGuide = {
       ],
     },
   ],
+  launch:
+    "We timed starting each app and opening the workbook, but these times don’t count toward the grade.",
+  performance:
+    "**GridCraft’s Mac app sorted the workbook in under three seconds, compared with nearly ten in Excel.** Excel took less time to open it, recalculate, filter and refresh a PivotTable. These results don’t cover GridCraft’s web edition.",
   compatibility: {
     heading: "Can GridCraft and Excel share the same files?",
     table: {
@@ -298,7 +302,7 @@ export const gridcraft: AppGuide = {
         text: "a collection of 663 workbooks",
         href: "https://github.com/storytold/gridcraft/issues/891",
       },
-      " through an early version of GridCraft’s command-line tool, 0.5.0. Excel couldn’t open some of the saved copies. The report says version 0.6.1 fixed some of these problems. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. We used GridCraft’s command-line tool to check whether saved files kept their macros. We haven’t used Flash Fill or Goal Seek. Problems with sorting from the filter menu and deleting filtered rows, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section.",
+      " through an early version of GridCraft’s command-line tool, 0.5.0. Excel couldn’t open some of the saved copies. The report says version 0.6.1 fixed some of these problems. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. We used GridCraft’s command-line tool to check whether saved files kept their macros. We haven’t used Flash Fill or Goal Seek. Problems with sorting from the filter menu and deleting filtered rows, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section. The speed test used GridCraft’s Mac app, not the web version in Apps & Mods.",
     ],
   ],
   credits: [

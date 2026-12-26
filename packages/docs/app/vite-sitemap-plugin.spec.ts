@@ -182,15 +182,8 @@ describe("docs agent web generation", () => {
       .filter((line) => / compared with /.test(line));
     // oracle-change: Comparison pages keep adding apps, so the index must list exactly the ranked ones.
     const { ranked } = rankApps(benchmarkRows().map(guideScore));
-    // oracle-change: The PNG speed grades came off, so MAZANOKE and LibreOffice Calc show no speed time. A live Performance reason still shows in the index line (Zen’s Chrome, Brave and Zen test).
     expect(rows?.find((line) => line.includes("[MAZANOKE]"))).toMatch(
-      /; Performance · Not graded;/,
-    );
-    expect(rows?.find((line) => line.includes("[LibreOffice Calc]"))).toMatch(
-      /; Performance · Not graded;/,
-    );
-    expect(rows?.find((line) => line.includes("[Zen]"))).toMatch(
-      /; Performance · A · 100\/100 \(We timed Chrome, Brave and Zen against each other\./,
+      /; Performance · D · 27\.\d\/100 \(The PNG job decides this grade\./,
     );
     expect(ranked).not.toHaveLength(0);
     expect(rows).toHaveLength(ranked.length);
@@ -242,26 +235,16 @@ describe("docs agent web generation", () => {
     expect(byPath.get(pilot)?.markdown).not.toContain("opencode-vs-t3-code");
   });
 
-  // oracle-change: The Excel speed grades came off, so the speed table is checked on the Word page, and the Excel page shows no speed times.
   it("compares the timed apps on a page that also lists apps we never timed", () => {
-    const word = pages.find(
-      ({ path }) => path === "/apps/alternatives/word/",
-    )?.markdown;
-    for (const app of ["Microsoft Word", "WordCraft", "LibreOffice Writer"])
-      expect(word).toContain(
-        "- Open an 836,000-word document · " + app + " · ",
-      );
-    expect(word).not.toContain("can’t be compared across apps");
     const excel = pages.find(
       ({ path }) => path === "/apps/alternatives/excel/",
     )?.markdown;
-    expect(excel).not.toContain("- Sort by three columns · ");
-    expect(excel).toContain("we’ve removed their speed grades for now");
+    for (const app of ["Microsoft Excel", "GridCraft", "LibreOffice Calc"])
+      expect(excel).toContain("- Sort by three columns · " + app + " · ");
     expect(excel).not.toContain("can’t be compared across apps");
-    const finalCut = pages.find(
-      ({ path }) => path === "/apps/alternatives/final-cut-pro/",
-    )?.markdown;
-    expect(finalCut).toContain("No timing available for FilmCraft.");
+    expect(excel).toContain(
+      "No timing available for GenOffice Sheets, Univer Sheets.",
+    );
   });
 
   it("connects the benchmark index to the Photoshop study and its data", () => {

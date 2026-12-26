@@ -188,7 +188,7 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**GridCraft works much like Excel**, with the Agent-Native web edition running on your computer.",
+          "**GridCraft works much like Excel**, with the Agent-Native web edition running on your computer. We timed the separate Mac app.",
         good: [
           "**It goes well past the basics.** Our PivotTable in GridCraft’s Mac app matched Excel’s totals. GridCraft’s documentation also lists Flash Fill and Forecast Sheet.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",

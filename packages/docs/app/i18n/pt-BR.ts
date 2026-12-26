@@ -4437,6 +4437,8 @@ const ptBR = {
     sourceLink: "gratuito e de código aberto",
   },
   speed: {
+    imageShrinkersTimed:
+      "Cronometramos o Squoosh e o MAZANOKE com uma foto de 51 megapixels, e a tarefa de PNG decide as duas notas de velocidade. O Squoosh levou cerca de 2 segundos e o MAZANOKE cerca de 1 minuto e 45 segundos, mas o Squoosh mantém cada pixel, enquanto o MAZANOKE reduz as cores. Sem essa tarefa, o Squoosh teria um C e o MAZANOKE um A, e a nota em Geral do MAZANOKE seria um C em vez de um D. Cronometramos o squoosh.app, não a cópia levemente modificada que o nosso botão Obter instala. O TinyPNG não participou desse teste.",
     pictureAppsTimed:
       "Nossas notas de velocidade do InvokeAI e do ComfyUI comparam apenas esses dois aplicativos, com o mesmo modelo no mesmo Mac. Mesmo assim, cada imagem levou pelo menos um minuto nos dois. Cronometramos o ComfyUI a partir do código público do próprio criador, de 16 de dezembro de 2026, não a cópia modificada que o nosso botão Obter instala. O Midjourney não participou desse teste.",
     separateTests:
@@ -4445,6 +4447,12 @@ const ptBR = {
       "Cronometramos {{app}} {{timed}}. Não cronometramos a versão {{checked}}, usada na maioria das verificações desta página.",
     timedMacDocs:
       "Cronometramos {{app}} {{timed}} em um Mac. A maioria das demais verificações desta página vem da documentação da versão {{checked}}.",
+    lightroomClassicTimed:
+      "Cronometramos o Lightroom Classic, o aplicativo para computador incluído no mesmo plano da Adobe. Não cronometramos o aplicativo Lightroom mais recente, porque ele abre a biblioteca da conta conectada. A nota de velocidade do Lightroom Classic conta para a pontuação geral do Lightroom.",
+    lightroomClassicGrade:
+      "O darktable recebeu um C, e o Lightroom Classic e o RawTherapee receberam um D. O darktable foi o mais rápido para clarear as fotos, e o Lightroom Classic, para exportá-las. O Lightroom Classic demorou muito mais que os outros para mostrar uma pasta nova, e o RawTherapee demorou muito mais para clarear e exportar as fotos.",
+    designAppsTimed:
+      "Nossas notas de velocidade do FigCraft e do OpenPencil comparam apenas esses dois aplicativos, com um único design grande de 9.704 camadas. Com um arquivo pequeno, a diferença pode parecer bem menor. O FigCraft rodou no navegador a partir de uma cópia em um Mac alugado, então os tempos não incluem o carregamento do aplicativo web. O Figma e o Agent-Native Design não participaram desse teste.",
     databaseAppsTimed:
       "Nossas notas de velocidade do drawDB e do ChartDB comparam apenas esses dois aplicativos, com um único banco de dados inventado de 2.000 tabelas. Os dois rodaram no navegador a partir de cópias em um Mac alugado. O dbdiagram.io não participou desse teste.",
   },
@@ -4465,24 +4473,8 @@ const ptBR = {
     reference: "App de referência",
     referenceNote:
       "App de referência (—): este app define o formato de arquivo. Os 100 pontos dele em Compatibilidade contam em Geral, mas não são resultado de um teste e não entram na porcentagem testada.",
-    recheckLightroom:
-      "No momento, Desempenho não conta em Geral para Lightroom Classic, RawTherapee e darktable porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual a pontuação do Lightroom subiu e a do darktable caiu.",
-    recheckLightroomOnly:
-      "No momento, Desempenho não conta em Geral para Lightroom Classic, RawTherapee e darktable porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual a pontuação do Lightroom subiu.",
     recheckAutoCAD:
       "No momento, Desempenho não conta em Geral para AutoCAD e CADCraft porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual a nota do AutoCAD subiu e a do CADCraft caiu.",
-    recheckDatabases:
-      "No momento, Desempenho não conta em Geral para TablePlus, DataGrip, DBeaver e DbGate porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual as pontuações gerais deles mudaram.",
-    recheckSlides:
-      "No momento, Desempenho não conta em Geral para DeckCraft e Open Slide porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual as pontuações gerais deles mudaram.",
-    recheckDesign:
-      "No momento, Desempenho não conta em Geral para FigCraft e OpenPencil porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual as pontuações gerais deles mudaram.",
-    recheckImages:
-      "No momento, Desempenho não conta em Geral para Squoosh e MAZANOKE porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual as pontuações gerais deles mudaram.",
-    recheckVideo:
-      "No momento, Desempenho não conta em Geral para Shotcut e Kdenlive porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual as pontuações gerais deles mudaram.",
-    recheckSpreadsheets:
-      "No momento, Desempenho não conta em Geral para GridCraft e LibreOffice Calc porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual as pontuações gerais deles mudaram.",
     borderline: "no limite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",

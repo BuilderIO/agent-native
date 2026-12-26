@@ -1,3 +1,4 @@
+import { lightroomPerformance } from "../lightroom-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -66,6 +67,7 @@ export const lightroom: OriginalGuide = {
     },
   ],
   guideLink: "Compare free Lightroom alternatives",
+  performance: lightroomPerformance,
   studies: [
     {
       kind: "images",
