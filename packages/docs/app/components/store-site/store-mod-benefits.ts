@@ -269,6 +269,28 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open Narration in a composition with linked captions, select a cue and choose Choose audio. Play original and Play new take to compare them, edit Caption if needed, then select Replace narration.",
   },
+  "openpencil-agent-mentions": {
+    intro:
+      "Tag Claude or ChatGPT in a comment pinned to a layer and get a suggested fix in the same thread. Nothing changes until you choose Apply, and Undo reverses it.",
+    points: [
+      "A suggestion makes one change to the pinned layer: replace its text, move it, or adjust auto layout spacing. Locked or non-editable layers get no suggestion.",
+      "Only posting sends anything. The comment, recent replies in the thread, and details of the pinned layer go to the assistant you named.",
+      "@Agent uses a named agent or the first connected assistant available, and @ChatGPT uses your connected Codex provider.",
+    ],
+    howTo:
+      "Pin a comment to a layer, type @ and choose Claude, ChatGPT or Agent, describe the change and post. Choose Apply under the reply to make the change.",
+  },
+  "openpencil-export-sets": {
+    intro:
+      "Add PNG at 1x, 2x and 3x plus SVG to every selected layer or frame in one click, then export all of them together in one ZIP.",
+    points: [
+      "The check mark means every target already has the full set. Choose the preset again to remove only those four settings, and custom export settings stay in place.",
+      "Clear the selection to cover the whole page. Undo restores the exact export settings from before the toggle, across the whole selection.",
+      "The batch follows the first selected layer's visible export rows for every target.",
+    ],
+    howTo:
+      "In Export, choose PNG 1x · 2x · 3x + SVG, then use the regular Export button to download the ZIP.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
