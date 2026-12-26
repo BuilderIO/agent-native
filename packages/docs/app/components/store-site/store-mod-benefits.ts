@@ -344,6 +344,158 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Right-click a hi-hat in the Piano Roll and choose Select alternates → Every 2nd.",
   },
+  "immich-library-shortcuts": {
+    intro:
+      "Jump between Photos, Albums and Favorites without reaching for the sidebar.",
+    points: [
+      "You can also jump back to these views from Archive or Explore.",
+      "The shortcuts pause while you type, use a dialog or have photos selected.",
+    ],
+    howTo:
+      "Press Alt + Shift with 1 for Photos, 2 for Albums or 3 for Favorites.",
+  },
+  "immich-selection-focus": {
+    intro: "See which photos you’ve picked in a crowded grid.",
+    points: [
+      "Unselected thumbnails fade as soon as you select a photo.",
+      "You can still see a dimmed photo clearly by pointing at it or moving keyboard focus to it.",
+    ],
+    howTo:
+      "Select a photo in the grid, then move across the other thumbnails to check your choices.",
+  },
+  "immich-thumbnail-privacy": {
+    intro:
+      "Blur thumbnails while sharing your screen so you can reveal one photo at a time.",
+    points: [
+      "You can browse the grid without showing every picture at once.",
+      "The blur only covers thumbnails. It doesn’t change or protect the original files.",
+    ],
+    howTo:
+      "Point at a thumbnail or move keyboard focus to it to see the picture.",
+  },
+  "immich-compare-details": {
+    intro:
+      "Compare the same detail in two photos side by side, even when you zoom in.",
+    points: [
+      "You can check whether a face is in focus in both shots by moving the two views together.",
+      "Double-click either photo to reset the view.",
+    ],
+    howTo:
+      "Select two photos and choose Compare details from the selection menu. Scroll to zoom and drag to pan.",
+  },
+  "immich-rank-sharpness": {
+    intro:
+      "Find a promising shot in a group of similar photos before you decide which ones to keep.",
+    points: [
+      "You can put the sharpest-looking previews first, then restore the original order.",
+      "The ranking uses thumbnails, so check fine details in the full photos before deleting anything.",
+    ],
+    howTo:
+      "Open Group options and choose Rank sharpness. Choose Restore original order to undo the sort.",
+  },
+  "calendar-conflict-preview": {
+    intro:
+      "See what a proposed meeting would overlap before you send invitations.",
+    points: [
+      "You can check which events clash and try up to two alternative times on the calendar.",
+      "Previewing a time doesn’t save the event or notify guests. Anyone whose availability is unknown stays marked that way.",
+    ],
+    howTo:
+      "In an unsaved event with a conflict, use Conflict Preview to try another time. Save only when you’re ready.",
+  },
+  "calendar-focus-blocks": {
+    intro:
+      "Find an uninterrupted hour or two in a busy calendar without checking each gap yourself.",
+    points: [
+      "You can look for 60, 90 or 120 minutes in the dates you’re viewing.",
+      "Review the suggested block as a draft before you put it on your calendar.",
+    ],
+    howTo:
+      "Choose Suggest focus blocks, set the block length and select Suggest open times.",
+  },
+  "calendar-meeting-briefs": {
+    intro:
+      "Prepare for a meeting with a private brief you can read right in the event.",
+    points: [
+      "You can choose which bot prepares the brief and refresh it when plans change.",
+      "The brief stays private and isn’t sent to attendees.",
+    ],
+    howTo:
+      "Open Prep brief in the event, choose a bot and select Generate prep brief.",
+  },
+  "chrome-devtools-responsive-bar": {
+    intro:
+      "Catch pages that need sideways scrolling before you share a local build.",
+    points: [
+      "You can switch between 390 pixels, 768 pixels and the full window without resizing it.",
+      "Check all three widths together, then open the narrow view to see what sticks out.",
+    ],
+    howTo:
+      "Open your local page in Chrome DevTools and choose Check fit in the toolbar.",
+  },
+  "storybook-viewport-bar": {
+    intro:
+      "Find a component that spills past the edge of a narrow screen before it reaches your app.",
+    points: [
+      "You can preview one story at 390 pixels, 768 pixels and full width without resizing the window.",
+      "Check all three sizes for sideways scrolling, then switch to the size that needs work.",
+    ],
+    howTo:
+      "Open a story in your local Storybook and choose Check fit in the toolbar.",
+  },
+  "clips-copy-chapters": {
+    intro: "Copy a chapter list with timestamps that match the edited video.",
+    points: [
+      "You can paste the list straight into a video description without calculating new times after cuts.",
+      "The list skips hidden chapters and adds an introduction at zero if the first chapter starts later.",
+    ],
+    howTo: "Choose Copy chapters, review the timestamps and copy the list.",
+  },
+  "clips-loop-selection": {
+    intro:
+      "Replay a tricky line of speech without dragging the playhead back each time.",
+    points: [
+      "You can mark the passage by selecting its words in the transcript.",
+      "Playback returns to the first selected word each time the passage ends.",
+    ],
+    howTo: "Select the words and choose Loop selection. Press Escape to stop.",
+  },
+  "stackedit-paste-table": {
+    intro:
+      "Paste spreadsheet cells into a Markdown document without typing the table separators.",
+    points: [
+      "The first row becomes the header and line breaks stay inside their cells.",
+      "Ordinary text stays as it is. For a table, copy a rectangle with at least two rows and two columns.",
+    ],
+    howTo:
+      "Copy the range from a spreadsheet and paste it into the StackEdit editor.",
+  },
+  "stackedit-check-anchors": {
+    intro: "Find links that stopped working after you renamed a heading.",
+    points: [
+      "You can jump from a broken link in the list to the spot that needs editing.",
+      "The check only covers links to sections in the current preview.",
+    ],
+    howTo:
+      "Right-click a section link in the preview and choose Check anchors.",
+  },
+  "open-webui-compare-answers": {
+    intro: "See exactly what changed between two answers to the same prompt.",
+    points: [
+      "Compare words to spot a small wording change or switch to lines to review a longer rewrite.",
+      "You can pick which other reply to compare without copying either answer out of the chat.",
+    ],
+    howTo:
+      "Save the chat, choose Compare answers beside a reply and pick another reply under Compare with.",
+  },
+  "open-webui-collect-code": {
+    intro: "Save all the code blocks in one reply as a single Markdown file.",
+    points: [
+      "The blocks stay in the order you read them, so setup commands and examples stay together.",
+      "Numbered headings help you find each block, with file extensions based on the language labels.",
+    ],
+    howTo: "Choose Collect code on a reply that contains code blocks.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
