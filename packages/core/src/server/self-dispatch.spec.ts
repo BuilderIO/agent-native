@@ -809,3 +809,334 @@ describe("resolveSelfDispatchBaseUrl inside a request", () => {
     ).toBe("https://deploy-preview-7--app.example.test");
   });
 });
+
+describe("resolveDeploymentBaseUrl on Vercel", () => {
+  const clearedKeys = [
+    "DEPLOY_PRIME_URL",
+    "DEPLOY_URL",
+    "URL",
+    "APP_URL",
+    "VITE_APP_URL",
+    "BETTER_AUTH_URL",
+    "VITE_BETTER_AUTH_URL",
+    "AGENT_NATIVE_SELF_DISPATCH_URL",
+    "APP_BASE_PATH",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_PROJECT_PRODUCTION_URL",
+    "VERCEL_URL",
+    "AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT",
+    "VITE_APP_BASE_PATH",
+    "BRANCH",
+    "CONTEXT",
+    "NETLIFY_CONTEXT",
+    "AGENT_NATIVE_BUILD_DEPLOY_CONTEXT",
+  ];
+
+  beforeEach(() => {
+    for (const key of clearedKeys) vi.stubEnv(key, "");
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL", "1");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("uses the production alias when APP_URL is unset", () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "app.example.com");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+
+    expect(resolveDeploymentBaseUrl()).toBe("https://app.example.com");
+    expect(resolveSelfDispatchBaseUrl()).toBe("https://app.example.com");
+  });
+
+  it("uses this deployment's own URL on a preview", () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "app.example.com");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+
+    expect(resolveDeploymentBaseUrl()).toBe("https://app-abc123.vercel.app");
+  });
+
+  it("keeps a preview on its own deployment URL even when APP_URL is set", () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+    vi.stubEnv("APP_URL", "https://app.example.com");
+
+    expect(resolveDeploymentBaseUrl()).toBe("https://app-abc123.vercel.app");
+    expect(resolveSelfDispatchBaseUrl()).toBe("https://app-abc123.vercel.app");
+  });
+
+  it("keeps a preview off the production alias when the deployment environment says production", () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "production");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "app.example.com");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+
+    expect(resolveDeploymentBaseUrl()).toBe("https://app-abc123.vercel.app");
+    expect(resolveSelfDispatchBaseUrl()).toBe("https://app-abc123.vercel.app");
+  });
+
+  it("keeps the configured app URL ahead of the Vercel variables in production", () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+    vi.stubEnv("APP_URL", "https://custom.example.org");
+
+    expect(resolveDeploymentBaseUrl()).toBe("https://custom.example.org");
+  });
+
+  it("gets the configured app base path", () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+    vi.stubEnv("APP_BASE_PATH", "/starter");
+
+    expect(resolveDeploymentBaseUrl()).toBe(
+      "https://app-abc123.vercel.app/starter",
+    );
+  });
+
+  it("still throws in production when no URL is known at all", () => {
+    expect(() => resolveDeploymentBaseUrl()).toThrow(/Self-dispatch requires/);
+  });
+});
+
+describe("fireInternalDispatch behind Vercel Deployment Protection", () => {
+  const clearedKeys = [
+    "DEPLOY_PRIME_URL",
+    "DEPLOY_URL",
+    "URL",
+    "APP_URL",
+    "VITE_APP_URL",
+    "BETTER_AUTH_URL",
+    "VITE_BETTER_AUTH_URL",
+    "AGENT_NATIVE_SELF_DISPATCH_URL",
+    "APP_BASE_PATH",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_PROJECT_PRODUCTION_URL",
+    "VERCEL_AUTOMATION_BYPASS_SECRET",
+    "AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT",
+    "VITE_APP_BASE_PATH",
+    "BRANCH",
+    "CONTEXT",
+    "NETLIFY_CONTEXT",
+    "AGENT_NATIVE_BUILD_DEPLOY_CONTEXT",
+  ];
+  let requestUrl: string | undefined;
+  let requestInit: RequestInit | undefined;
+
+  beforeEach(() => {
+    for (const key of clearedKeys) vi.stubEnv(key, "");
+    vi.stubEnv("A2A_SECRET", "test-secret");
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+    vi.stubEnv("APP_URL", "https://app.example.com");
+    requestUrl = undefined;
+    requestInit = undefined;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        requestUrl = url;
+        requestInit = init;
+        return new Response("", { status: 202 });
+      }),
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it("sends the bypass secret to the preview's own URL without following redirects", async () => {
+    vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+
+    await fireInternalDispatch({
+      path: "/_agent-native/agent-chat/_process-run",
+      taskId: "task-protected",
+      awaitResponse: true,
+    });
+
+    expect(requestUrl).toBe(
+      "https://app-abc123.vercel.app/_agent-native/agent-chat/_process-run",
+    );
+    expect(
+      new Headers(requestInit?.headers).get("x-vercel-protection-bypass"),
+    ).toBe("test-vercel-bypass");
+    expect(requestInit?.redirect).toBe("manual");
+  });
+
+  it("sends the bypass secret to the preview's branch URL when Vercel gives no deployment URL", async () => {
+    vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+    vi.stubEnv("VERCEL_URL", "");
+    vi.stubEnv("VERCEL_BRANCH_URL", "app-git-feature.vercel.app");
+
+    await fireInternalDispatch({
+      path: "/_agent-native/agent-chat/_process-run",
+      taskId: "task-branch",
+      awaitResponse: true,
+    });
+
+    expect(requestUrl).toBe(
+      "https://app-git-feature.vercel.app/_agent-native/agent-chat/_process-run",
+    );
+    expect(
+      new Headers(requestInit?.headers).get("x-vercel-protection-bypass"),
+    ).toBe("test-vercel-bypass");
+  });
+
+  it("sends no bypass header when no bypass secret is set", async () => {
+    await fireInternalDispatch({
+      path: "/_agent-native/agent-chat/_process-run",
+      taskId: "task-unprotected",
+      awaitResponse: true,
+    });
+
+    expect(requestUrl).toBe(
+      "https://app-abc123.vercel.app/_agent-native/agent-chat/_process-run",
+    );
+    expect(
+      new Headers(requestInit?.headers).has("x-vercel-protection-bypass"),
+    ).toBe(false);
+    expect(requestInit?.redirect).toBeUndefined();
+  });
+
+  it("replays one same-origin redirect with the bypass secret", async () => {
+    vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+    const fetchMock = vi.fn(async (url: string) =>
+      url.endsWith("/")
+        ? new Response("", { status: 202 })
+        : new Response(null, {
+            status: 308,
+            headers: { location: "/_agent-native/agent-chat/_process-run/" },
+          }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await fireInternalDispatch({
+      path: "/_agent-native/agent-chat/_process-run",
+      taskId: "task-redirected",
+      awaitResponse: true,
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const [url, init] = fetchMock.mock.calls[1] as unknown as [
+      string,
+      RequestInit,
+    ];
+    expect(url).toBe(
+      "https://app-abc123.vercel.app/_agent-native/agent-chat/_process-run/",
+    );
+    expect(init.method).toBe("POST");
+    expect(JSON.parse(String(init.body))).toMatchObject({
+      taskId: "task-redirected",
+    });
+    expect(new Headers(init.headers).get("x-vercel-protection-bypass")).toBe(
+      "test-vercel-bypass",
+    );
+  });
+
+  it("follows a cross-origin redirect without the bypass secret or the handoff token", async () => {
+    vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+    const redirect = new Response("moved", {
+      status: 308,
+      headers: {
+        location:
+          "https://www.example.net/_agent-native/agent-chat/_process-run",
+      },
+    });
+    const fetchMock = vi.fn(async (url: string) =>
+      url.startsWith("https://www.example.net/")
+        ? new Response("unsigned", { status: 401 })
+        : redirect,
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      fireInternalDispatch({
+        path: "/_agent-native/agent-chat/_process-run",
+        taskId: "task-cross-origin",
+        awaitResponse: true,
+      }),
+    ).rejects.toMatchObject({
+      name: "SelfDispatchHttpError",
+      httpStatus: 401,
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(redirect.bodyUsed).toBe(true);
+    const [firstUrl, firstInit] = fetchMock.mock.calls[0] as unknown as [
+      string,
+      RequestInit,
+    ];
+    expect(firstUrl).toBe(
+      "https://app-abc123.vercel.app/_agent-native/agent-chat/_process-run",
+    );
+    const firstHeaders = new Headers(firstInit.headers);
+    expect(firstHeaders.get("x-vercel-protection-bypass")).toBe(
+      "test-vercel-bypass",
+    );
+    expect(firstHeaders.get("authorization")).toMatch(/^Bearer \S+/);
+    expect(firstInit.redirect).toBe("manual");
+    const [url, init] = fetchMock.mock.calls[1] as unknown as [
+      string,
+      RequestInit,
+    ];
+    expect(url).toBe(
+      "https://www.example.net/_agent-native/agent-chat/_process-run",
+    );
+    const headers = new Headers(init.headers);
+    expect(headers.has("x-vercel-protection-bypass")).toBe(false);
+    expect(headers.has("authorization")).toBe(false);
+    expect(headers.get("content-type")).toBe("application/json");
+    expect(init.method).toBe("POST");
+    expect(init.redirect).toBe("follow");
+    expect(JSON.parse(String(init.body))).toMatchObject({
+      taskId: "task-cross-origin",
+    });
+  });
+
+  it("does not follow a redirect to a non-HTTP location", async () => {
+    vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(null, {
+          status: 307,
+          headers: { location: "data:text/plain,ok" },
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      fireInternalDispatch({
+        path: "/_agent-native/agent-chat/_process-run",
+        taskId: "task-data-redirect",
+        awaitResponse: true,
+      }),
+    ).rejects.toMatchObject({
+      name: "SelfDispatchHttpError",
+      httpStatus: 307,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the bypass secret off a dispatch target on another origin", async () => {
+    vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+
+    await fireInternalDispatch({
+      baseUrl: "https://elsewhere.example.net",
+      path: "/_agent-native/agent-chat/_process-run",
+      taskId: "task-elsewhere",
+      awaitResponse: true,
+    });
+
+    expect(requestUrl).toBe(
+      "https://elsewhere.example.net/_agent-native/agent-chat/_process-run",
+    );
+    expect(
+      new Headers(requestInit?.headers).has("x-vercel-protection-bypass"),
+    ).toBe(false);
+  });
+});
