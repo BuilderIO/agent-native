@@ -30,7 +30,7 @@ export const openpencil: AppGuide = {
       "**Building a design system takes extra work.** You can’t search and replace text across a design or create new text and color styles. Shared Figma libraries don’t connect either.",
     ],
   },
-  edition: "December 2026 · OpenPencil 0.18.0 · Mac and Linux desktop apps",
+  edition: "December 2026 · File checks in OpenPencil 0.18.0’s desktop app. Get installs a web edition inside Agent-Native.",
   choice:
     "A free, open-source Figma alternative for reviewing and editing Figma files",
   reason:
@@ -99,7 +99,7 @@ export const openpencil: AppGuide = {
           app: "Local Figma files (.fig, Mac app)",
           cells: [
             { status: "partial", text: "19 of 20 matched in Figma" },
-            "Figma opened all 20 copies saved by OpenPencil 0.18.0 on the Mac. In the views we checked, 19 matched apart from our edit. Only 11 designs could be compared on opening in OpenPencil, and all 11 looked different there. One additional design timed out.",
+            "Figma opened all 20 copies saved by OpenPencil 0.18.0 on the Mac. In the views we checked, 19 matched apart from our edit. Only 11 designs could be compared on opening in OpenPencil, and all 11 looked different there. One additional design timed out on Linux.",
           ],
         },
         {
@@ -133,7 +133,7 @@ export const openpencil: AppGuide = {
       "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We tried 21 designs in OpenPencil 0.18.0. We saved 20 copies in the Mac app. One design timed out in the Linux desktop app, and we left the repeat out of the count. Figma opened all 20 returned copies without repair. The edited heading was exact, in place and still editable in each one. Apart from that edit, 19 of 20 matched the original in the views we checked in Figma. We could judge the first view in OpenPencil for only 11 of 20, and all eleven showed differences. We can’t say how often a design looked right both ways.",
+      "We tried 21 designs in OpenPencil 0.18.0’s desktop app. We saved 20 copies in the Mac app. One design timed out in the Linux desktop app, and we left the repeat out of the count. Figma opened all 20 returned copies without repair. The edited heading was exact, in place and still editable in each one. Apart from that edit, 19 of 20 matched the original in the views we checked in Figma. We could judge the first view in OpenPencil for only 11 of 20, and all eleven showed differences. We can’t say how often a design looked right both ways.",
     ],
     [
       "We checked the originals and returned copies in Figma in Safari with Figma’s font helper running. We used Safari because we couldn’t complete desktop sign-in in our setup. For two designs, the Mac we used to edit them and the Mac we used to check them had different versions of Avenir and Avenir Next.",
