@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "8d492c6635aa",
-      "t": "ChatGPT는 첫 질문에 답할 준비가 된 모델과 함께 와요. **Open WebUI**는 표 거의 전부를 커버하지만 설정할 서버와 연결할 모델이 필요해요. **Jan**은 다운로드해 여는 일반 데스크톱 앱으로, 자기 컴퓨터에서 실행되는 모델이 있어요."
+      "h": "c90db42ad74f",
+      "t": "ChatGPT에는 첫 질문에 바로 답할 수 있는 모델이 준비되어 있습니다. Open WebUI는 표에 나온 기능을 거의 모두 지원하지만, **서버를 설정하고 연결할 모델을 준비해야 합니다**.\n\nJan은 다운로드해 열기만 하면 되는 일반 데스크톱 앱이며, 내 컴퓨터에서 실행되는 모델이 함께 제공됩니다."
     },
     "alt:chatgpt:overview": {
-      "h": "56f28f3c28c2",
-      "t": "OpenAI는 **웹 검색과 이미지 생성**을 ChatGPT 내장 도구로 꼽아요. Open WebUI는 설정하면 둘 다 할 수 있고 **모델 둘의 답을 나란히 비교**할 수 있어요. Jan 프로젝트는 안에 있는 모든 채팅이 같은 파일에 물을 수 있게 해요."
+      "h": "86dbb8a12792",
+      "t": "OpenAI는 웹 검색과 이미지 생성을 ChatGPT에 내장된 도구로 소개합니다. Open WebUI도 설정을 마치면 두 기능을 모두 사용할 수 있고, 두 모델의 답변을 나란히 비교할 수도 있습니다.\n\nJan에서는 프로젝트 안의 모든 채팅이 같은 파일에 관해 질문할 수 있습니다."
     },
     "alt:chatgpt:orig.intro": {
       "h": "233c135c4c90",
@@ -137,28 +137,28 @@
       "t": "**Open WebUI는 공유 채팅 앱 1개를 원하고 돌볼 사람이 있는 가정이나 작은 팀에 맞아요**."
     },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
-      "h": "6bad91ae8128",
-      "t": "**두 번째 의견을 얻을 수 있어요.** Open WebUI 가이드는 모델 둘 같은 질문에 나란히 답하는 모습을 보여 줘요."
+      "h": "9de5e4ffd368",
+      "t": "**다른 의견도 받아볼 수 있습니다.** 가이드에는 두 모델이 같은 질문에 나란히 답하는 방법이 나와 있어, 이어서 작업할 답변을 고를 수 있습니다."
     },
     "alt:chatgpt:app:open-webui.rev.good[1]": {
       "h": "3e15a3386fa8",
       "t": "**가족이 공유할 수 있어요.** 부모 1명은 집 서버에서 실행하고 십대 자녀는 집 네트워크에 머무는 별도 계정이 있어요."
     },
     "alt:chatgpt:app:open-webui.rev.good[2]": {
-      "h": "5caea50fd47c",
-      "t": "**오래된 대화를 이어 열 수 있어요.** 채팅 가이드는 지난주 채팅을 새 채팅에 붙여 두 번 설명하지 않는 법을 보여 줘요."
+      "h": "c2f1a1fc39f2",
+      "t": "**예전 대화를 이어갈 수 있습니다.** 가이드에는 지난주 채팅을 새 채팅에 첨부하는 방법이 나와 있어, 모든 내용을 두 번 설명하지 않아도 됩니다."
     },
     "alt:chatgpt:app:open-webui.rev.bad[0]": {
-      "h": "dfe1662e8ece",
-      "t": "**채팅하려면 모델이 필요해요.** Open WebUI 가이드는 로컬 모델을 연결하거나 제공업체에 돈을 내 실행하는 법을 설명해요. 호스팅 모델을 쓰면 보낸 메시지가 그 제공업체에 가요."
+      "h": "b5bb1c3b8258",
+      "t": "**채팅하려면 먼저 모델이 필요합니다.** Open WebUI에서 로컬 모델이나 호스팅 모델을 연결하는 방법을 안내합니다. 호스팅 모델에는 사용자가 보낸 내용이 전달됩니다."
     },
     "alt:chatgpt:app:open-webui.rev.bad[1]": {
-      "h": "cefe96d24e1a",
-      "t": "**채팅 창치고는 소프트웨어가 많아요.** Python pip로 설치한 한 분은 다운로드 12 GB 뒤 포기했어요. 다른 분은 그 컴퓨터에 모델 없이 메모리 960 MB를 쓰는 걸 봤어요."
+      "h": "1678ae9a2a3a",
+      "t": "**채팅 창 하나를 쓰기엔 설치할 소프트웨어가 많습니다.** 한 사용자는 다운로드 용량이 12 GB에 이르자 설치를 포기했고, 다른 사용자는 그 컴퓨터에 모델이 없는데도 메모리를 960 MB 사용했다고 했습니다."
     },
     "alt:chatgpt:app:open-webui.rev.bad[2]": {
-      "h": "74dd3c456814",
-      "t": "**일부 기능은 추가 설정이 필요해요.** Open WebUI는 관리자가 웹 검색을 켜야 한다고 해요. 전체 앱은 문서 검색을 지원하지만 Agent-Native 버전은 빼요."
+      "h": "500b393b16b5",
+      "t": "**일부 기능은 추가 설정이 필요합니다.** 웹 검색은 관리자가 켜야 합니다. 문서 검색은 전체 앱에서만 작동하며, Get으로 설치하는 버전에서는 사용할 수 없습니다."
     },
     "alt:chatgpt:app:open-webui.rev.q[0].text": {
       "h": "331ddcf0de52",
@@ -197,8 +197,8 @@
       "t": "공유 Open WebUI는 얼마나 비공개인가요?"
     },
     "alt:chatgpt:app:open-webui.rev.qa[0].a": {
-      "h": "3a355fa3d317",
-      "t": "**실행하는 사람만큼만 비공개예요.** Open WebUI 문서는 그 옵션이 모두에게 꺼져 있지 않으면 관리자가 다른 사람 채팅을 열 수 있고, 데이터베이스 액세스 권한자는 여전히 읽을 수 있다고 해요. 가족 서버에서는 괜찮을 수 있어요. 직장에서 공유 사본에서는 시작 전에 사람들에게 말하세요."
+      "h": "b5d9d7a6a8b9",
+      "t": "**운영하는 사람이 정한 범위에서만 비공개입니다.** 관리자는 모든 사용자에게 해당 옵션을 꺼 두지 않으면 다른 사람의 채팅을 열어볼 수 있습니다. 데이터베이스에 접근할 수 있는 사람도 채팅을 읽을 수 있으니, 공유 업무용으로 쓰는 경우 사용을 시작하기 전에 사람들에게 알려 주세요."
     },
     "alt:chatgpt:app:open-webui.rev.qa[0].sources[0]": {
       "h": "34c5533c3d0f",
@@ -209,8 +209,8 @@
       "t": "Open WebUI가 휴대폰에서 얼마나 잘 작동하나요?"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].a": {
-      "h": "f791d2aa4917",
-      "t": "**휴대폰 브라우저에서 작동해요. 휴대폰이 Open WebUI를 실행하는 컴퓨터에 닿을 수 있는 한이에요.** 이동 중 채팅한다면 ChatGPT 앱보다 한 단계 아래예요. 크게 말하려면 브라우저가 마이크 액세스를 물을 수 있도록 HTTPS 주소를 쓰세요."
+      "h": "b577b04e8478",
+      "t": "**휴대전화에서 컴퓨터의 Open WebUI에 접속할 수 있으면 휴대전화 브라우저로도 사용할 수 있습니다.** 이동 중에 채팅한다면 ChatGPT 앱보다 불편합니다. 음성 기능을 쓰려면 브라우저에서 마이크 접근을 요청할 수 있도록 HTTPS 주소도 필요합니다."
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
       "h": "a8812b3f68ab",
@@ -373,16 +373,16 @@
       "t": "ChatGPT 채팅을 가지고 갈 수 있나요?"
     },
     "alt:chatgpt:compat.body": {
-      "h": "6bf756fd2323",
-      "t": "**내보내기를 일찍 요청하세요.** 도착까지 최대 7일 걸릴 수 있고 링크는 24시간 지속돼요. ChatGPT Business와 Enterprise 계정에는 내보내기 버튼이 없어요."
+      "h": "3ceefa502e1d",
+      "t": "**내보내기를 미리 요청하세요.** 파일을 받기까지 최대 7일이 걸릴 수 있으며 링크는 24시간 동안 유효합니다.\n\nChatGPT Business 및 Enterprise 계정에는 내보내기 버튼이 없습니다."
     },
     "alt:chatgpt:compat.evidence": {
       "h": "2c15fe7fcde2",
       "t": "Jan 빠른 시작 가이드"
     },
     "alt:chatgpt:compat.table.takeaway": {
-      "h": "c0d4a257ff5d",
-      "t": "떠나기 전에 ChatGPT 히스토리를 내보내고 문서를 다시 올리세요."
+      "h": "e92a3c18043d",
+      "t": "**떠나기 전에 ChatGPT 기록을 내보내고**, 문서를 다시 업로드하세요."
     },
     "alt:chatgpt:compat.table.caption": {
       "h": "c2a8e46e297b",
@@ -440,85 +440,65 @@
       "h": "0efdc7dfa3d5",
       "t": "Open WebUI 그림: 저희가 쓴 예시 답."
     },
-    "orig:chatgpt:plans": {
-      "h": "91a4a5147187",
-      "t": "ChatGPT는 한도 있는 무료예요. 미국에서 Go는 월 $8이고 광고가 보일 수 있어요. Plus는 $20, Pro는 월 $100부터예요. 2026년 12월에 확인했어요."
-    },
-    "orig:chatgpt:guideLink": {
-      "h": "6f087ec9dafd",
-      "t": "ChatGPT 대안 보기"
-    },
-    "orig:chatgpt:slides[0].alt": {
-      "h": "373852c23402",
-      "t": "스페인어 메뉴 사진과 번역 요청, 영어로 된 첫 요리들이 있는 ChatGPT 대화"
-    },
-    "orig:chatgpt:slides[1].alt": {
-      "h": "5b3f0204f55f",
-      "t": "생성한 외계 풍경과 아래에 두 번째 요청으로 만든 열대 해변이 있는 ChatGPT 대화"
-    },
-    "orig:chatgpt:ch[0].fit": {
-      "h": "a416696adc3d",
-      "t": "한곳에 많은 모델 회사와 함께 그룹용 채팅 앱 호스팅용"
-    },
     "cmp:chatgpt:gridIntro": {
-      "h": "84acf8ed12f3",
-      "t": "ChatGPT에는 **그냥 작동하는 것이 더 많아요**. Open WebUI에는 직접 운영하는 서버에서 **통제할 수 있는 것이 더 많아요**. Jan에는 **가장 간단한 시작**이 있어요. 앱을 다운로드하면 기본 모델이 함께 와요.\n\nChatGPT 심층 연구 모드나 질문 1개를 모델 여러 개에 한 번에 보내는 Open WebUI 능력은 비교하지 않았어요. Gemini는 아직 기능별 비교를 하지 않아 이 표에 없어요."
+      "h": "664b871b91df",
+      "t": "ChatGPT는 **바로 작동하는 기능이 더 많습니다**. Open WebUI는 직접 운영하는 서버에서 **사용자가 제어할 수 있는 부분이 더 많습니다**. Jan은 **시작하기가 가장 간단합니다**. 앱을 다운로드하면 기본 모델이 함께 제공됩니다.\n\nChatGPT의 심층 리서치 모드와 Open WebUI의 질문 하나를 여러 모델에 동시에 보내는 기능은 비교하지 않았습니다. Gemini는 개인 계정으로 성인이 사용할 수 있는 기능을 확인했습니다."
     },
     "cmp:chatgpt:takeaway": {
       "h": "958abff86c2b",
       "t": "음성, 채팅 사이 메모리, 예약 프롬프트, 가족이나 팀 채팅을 포함해 직접 운영하는 서버에서 ChatGPT 일상 도구 대부분을 원한다면 **Open WebUI로 전환하세요**. \n\n실행할 서버 없이 자기 컴퓨터 모델로 채팅할 앱을 다운로드하고 싶다면 **Jan으로 전환하세요**. 자체 모델 채팅은 컴퓨터에 남지만 그 모델은 작으니 주는 사실을 확인하세요.\n\n쓸 준비가 된 모델을 원하거나 이미지 만들기, 실시간 영상, 휴대폰 앱에 의존한다면 **ChatGPT에 머무세요**.\n\n내장 도구에는 ChatGPT를 쓰고 컴퓨터에 둘 채팅에는 로컬 모델로 Open WebUI나 Jan을 실행할 수도 있어요."
     },
     "cmp:chatgpt:method": {
-      "h": "85afe593e071",
-      "t": "OpenAI, Open WebUI, Jan 문서에서 기능과 한도를 확인했어요. 기능 표는 Open WebUI 전체판과 안정 Jan 데스크톱 앱을 커버해요. 메모리 16 GB Mac mini에서 자체 모델로 Jan 0.8.8도 시도했어요.\n\n사용자 피드백. 각 앱 출처는 보고서와 함께 나열돼 있어요. 긍정 보고는 1점, 혼합은 절반으로 셉니다.\n\n개발은 날짜별 앱 릴리스가 있는 달을 세요.\n\n그림. ChatGPT 그림은 App Store 페이지에서 온 OpenAI 자체예요. Jan 그림 둘 다 저희예요.\n\nOpenAI는 ChatGPT와 이 가이드를 편집한 GPT 모델을 만들어요. Anthropic Claude가 초안을 썼고, 경쟁 어시스턴트 둘인 Google Gemini와 Meta Muse가 사용자 보고 정리에 도왔어요."
+      "h": "d87cb461c72f",
+      "t": "OpenAI, Open WebUI, Jan, Google의 문서에서 기능과 제한 사항을 확인했습니다. 기능 표에는 Open WebUI 전체 버전과 Jan 안정 버전 데스크톱 앱이 포함됩니다. 또한 메모리 16 GB가 있는 Mac mini에서 자체 모델을 사용해 Jan 0.8.8을 직접 써 봤습니다.\n\n사용자 피드백. 각 앱의 보고서와 함께 출처를 표시했습니다. 긍정적인 보고서는 1점, 긍정과 부정이 섞인 보고서는 0.5점으로 계산했습니다.\n\n개발은 날짜가 명시된 앱 릴리스가 있었던 개월 수를 계산합니다. Google이 Gemini 업데이트를 모든 사용자에게 배포한 달은 확인할 수 없었습니다.\n\n이미지. ChatGPT 이미지는 OpenAI App Store 페이지에 있는 OpenAI 제공 이미지입니다. Jan 이미지는 모두 직접 촬영했습니다.\n\nOpenAI는 ChatGPT와 이 가이드를 편집한 GPT 모델을 만듭니다. Anthropic의 Claude가 초안을 작성했고, 경쟁 관계에 있는 Google의 Gemini와 Meta의 Muse가 사용자 보고서를 분류하는 데 도움을 주었습니다."
     },
     "cmp:chatgpt:row:web-search.note": {
-      "h": "65d5a382ffc6",
-      "t": "Open WebUI 관리자는 웹 검색을 켜야 해요. 검색 옵션 1개는 키가 필요 없어요. Jan 웹 검색은 처음부터 켜져 있고 키가 필요 없지만, 자체 모델로 16 GB Mac에서 시도했을 때 두 번 다 오류로 멈췄어요."
+      "h": "e8807c43fc7b",
+      "t": "Open WebUI에서는 관리자가 웹 검색을 켜야 합니다. 검색 옵션 중 하나는 키가 필요하지 않습니다. Jan은 웹 검색이 기본으로 켜져 있고 키도 필요 없지만, 메모리 16 GB Mac에서 Jan 자체 모델로 두 번 시험했을 때 모두 오류가 나며 중단됐습니다. Gemini의 Deep Research는 기본적으로 Google Search를 사용합니다."
     },
     "cmp:chatgpt:row:ask-about-picture.note": {
-      "h": "916843c8ce3d",
-      "t": "Open WebUI 가이드는 그림을 볼 수 있는 모델이 필요하다고 해요. Jan은 그림을 볼 수 있는 모델에만 이미지 버튼을 더해요."
+      "h": "64e1155bcdca",
+      "t": "Open WebUI 가이드에 따르면 이미지를 볼 수 있는 모델이 필요합니다. Jan은 이미지를 볼 수 있는 모델에서만 이미지 버튼을 표시합니다. Gemini에 로그인하면 사진에 관해 질문할 수 있습니다."
     },
     "cmp:chatgpt:row:ask-documents.note": {
-      "h": "2f78baa0e278",
-      "t": "ChatGPT는 참조 파일을 프로젝트에 보관해요. Open WebUI는 지식 베이스에 보관해요. 점수는 전체 Open WebUI용이고 Agent-Native 버전은 문서 검색을 빼요. Jan은 문서를 프로젝트에 올려 조각으로 나누고 그 프로젝트 모든 채팅이 물어보게 해요."
+      "h": "4a02c02b31c6",
+      "t": "ChatGPT는 프로젝트에 참고 파일을 보관합니다. Open WebUI는 지식 베이스에 보관합니다. 점수에는 Open WebUI 전체 버전을 반영했습니다. Agent-Native 버전에서는 문서 검색을 사용할 수 없습니다. Jan은 문서를 프로젝트에 업로드해 여러 조각으로 나눈 다음, 해당 프로젝트의 모든 채팅에서 문서에 관해 질문할 수 있게 합니다. Gemini에서는 첨부한 문서와 스프레드시트에 관해 질문할 수 있습니다."
     },
     "cmp:chatgpt:row:make-images.note": {
-      "h": "bdc029580842",
-      "t": "ChatGPT는 무료 요금제 이미지 수를 제한해요. Open WebUI는 이미지 서비스를 연결한 뒤 그림을 만들어요. Jan에는 내장 이미지 만들기 도구가 없어요. 열린 요청이 제작자에게 그걸 요구해요."
+      "h": "020281386596",
+      "t": "ChatGPT 무료 요금제는 이미지 사용을 제한합니다. Open WebUI는 이미지 서비스를 연결한 뒤 이미지를 만듭니다. Jan에는 이미지 생성 도구가 내장되어 있지 않습니다. 개발자에게 이미지 생성 도구를 요청하는 항목이 등록되어 있습니다. Gemini에서는 채팅으로 이미지를 만들고 편집할 수 있습니다."
     },
     "cmp:chatgpt:row:voice.note": {
-      "h": "07d903ab22e5",
-      "t": "ChatGPT에서는 말하며 실시간 영상에 Plus가 필요해요. Open WebUI는 볼 수 있는 모델로 카메라를 정지 그림으로 공유할 수 있어요. 안정 데스크톱 앱 Jan에는 음성 입력이나 읽어 주는 채팅이 없어요. 열린 요청이 제작자에게 음성 입력을 요구해요."
+      "h": "d04f3eaa39f1",
+      "t": "ChatGPT에서 대화 중 실시간 영상을 사용하려면 Plus가 필요합니다. Open WebUI에서는 이미지를 볼 수 있는 모델을 사용해 카메라 화면을 스틸 이미지로 공유할 수 있습니다. Jan 안정 버전 데스크톱 앱에는 음성 입력이나 채팅 읽어주기 기능이 없습니다. 개발자에게 음성 입력을 요청하는 항목이 등록되어 있습니다. Gemini Live에서는 휴대전화로 서로 대화할 수 있습니다."
     },
     "cmp:chatgpt:row:phone.note": {
-      "h": "774eca915632",
-      "t": "Open WebUI는 휴대폰이 서버에 닿을 수 있으면 휴대폰 브라우저에서 열려요. Jan 다운로드에는 Mac, Windows, Linux 앱이 있어요. 제작자는 브라우저판도 제공하고 휴대폰 앱은 없어요."
+      "h": "64500e489745",
+      "t": "휴대전화에서 서버에 접속할 수 있으면 휴대전화 브라우저로 Open WebUI를 열 수 있습니다. Jan은 Mac, Windows, Linux용 데스크톱 앱을 제공합니다. 개발자는 브라우저 버전도 제공하지만 휴대전화 앱은 없습니다. Google은 Gemini 모바일 앱을 제공합니다."
     },
     "cmp:chatgpt:row:group-chats.note": {
-      "h": "1f9983523444",
-      "t": "ChatGPT는 이를 프로젝트라고 불러요. Open WebUI는 폴더라고 불러요. Jan도 프로젝트라고 불러요. 프로젝트 채팅은 그 어시스턴트와 파일을 공유해요."
+      "h": "191124049afa",
+      "t": "ChatGPT에서는 프로젝트라고 부릅니다. Open WebUI에서는 폴더라고 부릅니다. Jan도 프로젝트라고 부릅니다. 프로젝트 안의 채팅은 프로젝트의 어시스턴트와 파일을 공유합니다. Gemini 노트북은 채팅, 파일, 지침을 함께 모아 둡니다."
     },
     "cmp:chatgpt:row:memory.note": {
-      "h": "cb5ce25924ed",
-      "t": "ChatGPT와 Open WebUI는 기억한 걸 검토하고 지울 수 있게 해요. Jan 안정 데스크톱 채팅은 서로 별도로 머물며 사이로 메모리가 넘어가지 않아요."
+      "h": "ffd337aca92e",
+      "t": "ChatGPT와 Open WebUI에서는 기억한 내용을 확인하고 삭제할 수 있습니다. Jan 안정 버전 데스크톱에서는 채팅이 서로 분리되어 있고, 채팅 간에 기억을 이어 가지 않습니다. 개인 계정을 사용하는 성인은 Keep Activity가 켜져 있으면 Gemini가 이전 채팅 내용을 사용할 수 있습니다."
     },
     "cmp:chatgpt:row:run-python.note": {
-      "h": "f25adcf4d7c3",
-      "t": "Open WebUI는 고정 패키지 집합으로 브라우저에서 Python을 실행해요. Jan은 코드를 실행하는 도구를 더한 뒤에만 코드를 실행해요."
+      "h": "776ac866816d",
+      "t": "Open WebUI는 브라우저에서 Python을 실행하며 사용할 수 있는 패키지는 정해져 있습니다. Jan은 코드를 실행하는 도구를 추가해야만 코드를 실행할 수 있습니다. Gemini Canvas에서는 Python 코드를 Google Colab으로 보내 실행할 수 있습니다."
     },
     "cmp:chatgpt:row:reusable-assistant.note": {
-      "h": "c10419df8113",
-      "t": "OpenAI는 2026년 12월 11일 표준 요금제에서 사용자 지정 GPT를 은퇴하고 사람들을 플러그인으로 안내해요. Open WebUI는 자기 프롬프트, 파일, 도구를 담은 모델로 저장할 수 있게 해요. Jan은 자체 지침과 설정을 담은 어시스턴트를 저장하고 어느 채팅에서든 전환하거나 프로젝트에 할당할 수 있어요."
+      "h": "2c28f757bcd8",
+      "t": "OpenAI는 2026년 12월 11일 일반 요금제에서 맞춤 GPT를 종료하고 플러그인을 안내합니다. Open WebUI에서는 자체 프롬프트, 파일, 도구를 포함한 모델을 저장할 수 있습니다. Jan에서는 자체 지침과 설정이 있는 어시스턴트를 저장해 어느 채팅에서든 선택하거나 프로젝트에 지정할 수 있습니다. Gemini에서는 개인 계정을 사용하는 성인이 재사용 가능한 스킬로 지침을 저장할 수 있습니다."
     },
     "cmp:chatgpt:row:scheduled-prompts.note": {
-      "h": "4d1e86adb20e",
-      "t": "무료 ChatGPT 요금제는 활성 작업 3개를 허용해요. 안정 데스크톱 앱 Jan에는 예약 프롬프트가 없어요. 제작자는 목표으로 꼽아요."
+      "h": "9087a2c63478",
+      "t": "ChatGPT 무료 요금제에서는 작업을 최대 3개까지 활성화할 수 있습니다. Jan 안정 버전 데스크톱 앱에는 예약 프롬프트가 없습니다. 개발자는 이를 목표로 제시했습니다. Google은 개인 계정에 예약 기능을 순차적으로 제공하고 있습니다. Gemini에서는 History를 켜면 예약을 최대 10개까지 활성화할 수 있습니다."
     },
     "cmp:chatgpt:row:local-model.note": {
-      "h": "812796928649",
-      "t": "ChatGPT는 OpenAI 호스팅 모델만 실행해요. Jan은 첫 실행 때 기본 모델을 다운로드해 설치 직후 자기 컴퓨터에서 모델이 실행될 수 있어요."
+      "h": "7c268c8b6be8",
+      "t": "ChatGPT는 OpenAI의 호스팅 모델만 실행합니다. Jan은 처음 실행할 때 기본 모델을 다운로드하므로 설치 직후 내 컴퓨터에서 모델을 실행할 수 있습니다. Gemini Mac 앱은 인터넷 연결이 필요합니다."
     },
     "cmp:chatgpt:fb[0].love": {
       "h": "5a2a706489ec",
@@ -561,12 +541,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:chatgpt:fb[1].love": {
-      "h": "b18ed31e39bd",
-      "t": "한 분이 ChatGPT보다 “더 좋은 ChatGPT 인터페이스”라고 불러요. 집에서 실행하는 학부모는 십대가 “집 네트워크에서 쓸 자기 계정”을 가졌다고 해요. 자체 모델로 쓰는 팀은 “세우고 유지하기 쉽다”고 해요."
+      "h": "a8db8a56dd8d",
+      "t": "한 사용자는 “ChatGPT보다 나은 ChatGPT 인터페이스”라고 평했습니다. 집에서 사용하는 한 부모는 십 대 자녀가 “우리 집 네트워크에서 쓸 수 있는 자기 계정”을 갖게 됐다고 했습니다.\n\n자체 모델로 사용하는 한 팀은 “설치하고 관리하기 쉽다”고 했습니다."
     },
     "cmp:chatgpt:fb[1].miss": {
-      "h": "76285d2e250b",
-      "t": "채팅 창에는 무거워요. 한 분은 다운로드 “첫 12 기가바이트” 뒤 포기했어요. 다른 분은 모든 모델이 다른 곳에 호스팅됐을 때 메모리 “무려 960 MB” 쓰는 체 봤어요."
+      "h": "295a445d2e62",
+      "t": "채팅 창으로 쓰기에는 무겁습니다. 한 사용자는 다운로드가 “처음 12 gigabytes에 이르자” 포기했습니다.\n\n다른 사용자는 모든 모델을 다른 곳에서 호스팅하는데도 메모리를 “무려 960 MB” 사용했다고 했습니다."
     },
     "cmp:chatgpt:fb[1].q[0].text": {
       "h": "cb8eb31d3662",
@@ -601,76 +581,88 @@
       "t": "Hacker News, 2026"
     },
     "cmp:chatgpt:qa[0][0]": {
+      "h": "cbd1dd5520e9",
+      "t": "집에서 Open WebUI를 실행하려면 계정이 필요한가요?"
+    },
+    "cmp:chatgpt:qa[0][1]": {
+      "h": "aa3be1509ac8",
+      "t": "오프라인 서버에 로컬 관리자 계정을 만들었습니다. OpenAI Cookbook의 레시피 데이터를 사용해 메시지 두 개로 된 채팅 10개를 만들고 ChatGPT의 conversations.json 형식으로 저장했습니다. Linux에서 Open WebUI 0.14.3은 10개 모두 가져왔습니다. 저장된 제목, 각 채팅의 두 메시지, 발화자와 순서를 확인했습니다. ZIP 파일 직접 가져오기, 첨부 파일, 채팅을 다시 ChatGPT로 옮기는 기능은 시험하지 않았습니다. 이 별도 등급은 순위에 영향을 주지 않습니다."
+    },
+    "cmp:chatgpt:qa[0][2]": {
+      "h": "9b54a5bcb8cb",
+      "t": "Open WebUI 계정 설정 화면"
+    },
+    "cmp:chatgpt:qa[1][0]": {
       "h": "714b4fb3cca6",
       "t": "Open WebUI는 정말 무료인가요?"
     },
-    "cmp:chatgpt:qa[0][1]": {
+    "cmp:chatgpt:qa[1][1]": {
       "h": "c373f6dd3bd9",
-      "t": "네. 컴퓨터나 서버에서 무료로 Open WebUI를 실행할 수 있어요. 롤링 30일 어느 기간에든 서로 다른 사람 50명 넘게 직접 쓰면 브랜딩 제거에 서면 허가나 엔터프라이즈 라이선스가 필요해요. 호스팅 모델과 빌린 서버는 추가 비용이 들어요."
+      "t": "네. 컴퓨터나 서버에서 Open WebUI를 무료로 실행할 수 있습니다. 연속된 30일 동안 서로 다른 사람이 50명을 초과해 직접 사용하면, 브랜딩을 제거하려면 서면 허가나 엔터프라이즈 라이선스가 필요합니다. 호스팅 모델과 대여 서버에는 추가 비용이 듭니다."
     },
-    "cmp:chatgpt:qa[0][2]": {
+    "cmp:chatgpt:qa[1][2]": {
       "h": "c6b2cf2ad1a9",
       "t": "Open WebUI 라이선스"
     },
-    "cmp:chatgpt:qa[1][0]": {
+    "cmp:chatgpt:qa[2][0]": {
       "h": "f2ff8ae0fa82",
       "t": "Open WebUI는 비공개인가요?"
     },
-    "cmp:chatgpt:qa[1][1]": {
+    "cmp:chatgpt:qa[2][1]": {
       "h": "d9743aa90f5a",
-      "t": "앱과 모델 둘 다 컴퓨터에서 실행하면 채팅을 오프라인으로 둘 수 있어요. 호스팅 모델은 메시지를 받고 공유 서버에서는 관리자가 채팅을 읽을 수 있을 거예요."
+      "t": "앱과 모델을 모두 컴퓨터에서 실행하면 채팅을 오프라인으로 유지할 수 있습니다. 호스팅 모델에는 메시지가 전달되며, 공유 서버에서는 관리자가 채팅을 읽을 수 있습니다."
     },
-    "cmp:chatgpt:qa[1][2]": {
+    "cmp:chatgpt:qa[2][2]": {
       "h": "f2607ec5e14a",
       "t": "Open WebUI에 모델 연결하기"
     },
-    "cmp:chatgpt:qa[2][0]": {
-      "h": "50d7b5f51905",
-      "t": "ChatGPT Plus가 Open WebUI 안에서는 작동하나요?"
-    },
-    "cmp:chatgpt:qa[2][1]": {
-      "h": "221f29dc109f",
-      "t": "코딩에만요. Open WebUI는 Open Terminal 추가 기능을 설정하면 ChatGPT 로그인으로 OpenAI Codex 에이전트를 실행할 수 있어요. ChatGPT 요금제는 거기서 일반 채팅을 커버하지 않아요. OpenAI 호스팅 모델을 쓰는 보통 방법은 별도 청구되는 OpenAI 개발자 계정이에요."
-    },
-    "cmp:chatgpt:qa[2][2]": {
-      "h": "a5897d39b135",
-      "t": "Open WebUI에서 Codex 쓰기"
-    },
     "cmp:chatgpt:qa[3][0]": {
-      "h": "e7ad18e1228e",
-      "t": "Open WebUI에는 어떤 컴퓨터가 필요한가요?"
+      "h": "50d7b5f51905",
+      "t": "ChatGPT Plus를 Open WebUI에서 사용할 수 있나요?"
     },
     "cmp:chatgpt:qa[3][1]": {
-      "h": "f702d2543403",
-      "t": "데스크톱 앱은 macOS 12 이상, Windows 10 이상, Linux에서 실행돼요."
+      "h": "221f29dc109f",
+      "t": "코딩에만 사용할 수 있습니다. Open WebUI에서 Open Terminal 애드온을 설정하면 ChatGPT 로그인으로 OpenAI의 Codex 에이전트를 실행할 수 있습니다. ChatGPT 요금제는 Open WebUI에서 하는 일반 채팅에는 적용되지 않습니다. OpenAI 호스팅 모델을 일반적으로 사용하려면 OpenAI 개발자 계정이 필요하며 별도 요금이 청구됩니다."
     },
     "cmp:chatgpt:qa[3][2]": {
+      "h": "a5897d39b135",
+      "t": "Open WebUI에서 Codex 사용하기"
+    },
+    "cmp:chatgpt:qa[4][0]": {
+      "h": "e7ad18e1228e",
+      "t": "Open WebUI를 사용하려면 어떤 컴퓨터가 필요한가요?"
+    },
+    "cmp:chatgpt:qa[4][1]": {
+      "h": "f702d2543403",
+      "t": "데스크톱 앱은 macOS 12 이상, Windows 10 이상, Linux에서 실행됩니다."
+    },
+    "cmp:chatgpt:qa[4][2]": {
       "h": "8b0db6534aa9",
       "t": "Open WebUI 데스크톱 앱"
     },
-    "cmp:chatgpt:qa[4][0]": {
-      "h": "38fb85ab8611",
-      "t": "제 사용자 지정 GPT는 어떻게 됐나요?"
-    },
-    "cmp:chatgpt:qa[4][1]": {
-      "h": "53346caae688",
-      "t": "OpenAI는 2026년 12월 11일 표준 요금제에서 은퇴했고 일부 Enterprise와 FedRAMP 워크스페이스는 2027년 2월 28일까지 있어요. 옛 채팅은 여전히 있어요."
-    },
-    "cmp:chatgpt:qa[4][2]": {
-      "h": "99d655f062c0",
-      "t": "사용자 지정 GPT에 관한 OpenAI 문서"
-    },
     "cmp:chatgpt:qa[5][0]": {
-      "h": "6876924b760b",
-      "t": "옛 채팅을 가져올 수 있나요?"
+      "h": "38fb85ab8611",
+      "t": "내 맞춤 GPT는 어떻게 됐나요?"
     },
     "cmp:chatgpt:qa[5][1]": {
-      "h": "67aabc2d62fa",
-      "t": "Open WebUI로는 네. ChatGPT는 개인 계정이 히스토리를 ZIP 파일로 내보낼 수 있게 하고 Open WebUI는 안에 있는 conversations.json 파일을 가져와요. Jan에 가져오는 방법은 확인하지 않았어요."
+      "h": "53346caae688",
+      "t": "OpenAI는 2026년 12월 11일 일반 요금제에서 맞춤 GPT를 종료했습니다. 일부 Enterprise 및 FedRAMP 작업 공간은 2027년 2월 28일까지 사용할 수 있습니다. 이전 채팅은 그대로 남아 있습니다."
     },
     "cmp:chatgpt:qa[5][2]": {
+      "h": "99d655f062c0",
+      "t": "맞춤 GPT에 관한 OpenAI 안내"
+    },
+    "cmp:chatgpt:qa[6][0]": {
+      "h": "6876924b760b",
+      "t": "예전 채팅을 가져올 수 있나요?"
+    },
+    "cmp:chatgpt:qa[6][1]": {
+      "h": "67aabc2d62fa",
+      "t": "Open WebUI로는 가져올 수 있습니다. 개인 계정에서는 ChatGPT 기록을 ZIP 파일로 내보낼 수 있고, Open WebUI는 그 안의 conversations.json 파일을 가져옵니다. Jan으로 채팅을 가져오는 방법은 확인하지 못했습니다."
+    },
+    "cmp:chatgpt:qa[6][2]": {
       "h": "f784be46a2c8",
-      "t": "ChatGPT 히스토리 내보내기"
+      "t": "ChatGPT 기록 내보내기"
     },
     "gr:alternatives/chatgpt:ChatGPT:Compatibility.s": {
       "h": "a3121b18696f",
@@ -688,25 +680,41 @@
       "h": "6cd49c0652e4",
       "t": "아직 테스트 못함"
     },
-    "gr:alternatives/chatgpt:Open WebUI:Compatibility.s": {
-      "h": "a3121b18696f",
-      "t": "지난 채팅, 지침, 설정이 이 앱들 사이로 얼마나 잘 옮겨지는지는 테스트하지 않았어요."
-    },
-    "gr:alternatives/chatgpt:Open WebUI:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:alternatives/chatgpt:Open WebUI:Performance.s": {
-      "h": "b8b57c21fc3d",
-      "t": "두 앱은 다른 AI 모델과 서버를 쓸 수 있어 답을 기다리는 시간이 달라져요."
+      "h": "89796262c4e4",
+      "t": "ChatGPT의 답변은 OpenAI 서버에서 생성되고, Open WebUI는 연결한 모델이 응답할 때까지 기다립니다. 따라서 응답 시간은 앱이 아니라 해당 모델의 속도를 나타냅니다."
     },
     "gr:alternatives/chatgpt:Open WebUI:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트 못함"
     },
+    "gr:alternatives/chatgpt:Gemini:Compatibility.s": {
+      "h": "a25e00e4b2bb",
+      "t": "이전 채팅 내용이 이어지는지는 확인하지 않았습니다. Gemini를 사용하려면 Google 계정이 필요합니다."
+    },
+    "gr:alternatives/chatgpt:Gemini:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/chatgpt:Gemini:Development.s": {
+      "h": "81694126b5e3",
+      "t": "Google이 Gemini 업데이트를 모든 사용자에게 배포한 달은 확인할 수 없었습니다."
+    },
+    "gr:alternatives/chatgpt:Gemini:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:alternatives/chatgpt:Gemini:Performance.s": {
+      "h": "c8f8fea7ec23",
+      "t": "Gemini의 답변은 Google 서버의 AI 모델에서 생성되므로, 응답 시간은 앱이 아니라 해당 서버의 속도를 나타냅니다."
+    },
+    "gr:alternatives/chatgpt:Gemini:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
     "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "a3121b18696f",
-      "t": "지난 채팅, 지침, 설정이 이 앱들 사이로 얼마나 잘 옮겨지는지는 테스트하지 않았어요."
+      "h": "3068b9975ef3",
+      "t": "Jan 개발자는 이전 채팅을 가져오는 방법을 제공하지 않으므로 레시피 채팅을 Jan으로 옮기는 테스트를 할 수 없었습니다."
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.st": {
       "h": "51e3a01219f2",
@@ -721,8 +729,8 @@
       "t": "테스트하지 않음"
     },
     "gr:alternatives/chatgpt:Jan:User feedback.s": {
-      "h": "01ebed9f153d",
-      "t": "Jan 사용자 피드백을 채점하는 데 필요한 직접 의견 40개를 아직 검증하지 않았어요."
+      "h": "cbe8195fa1c4",
+      "t": "Jan의 사용자 피드백을 평가하는 데 필요한 직접 확인한 의견 10개를 아직 검증하지 못했습니다."
     },
     "gr:alternatives/chatgpt:Jan:User feedback.st": {
       "h": "a1854e1350e4",

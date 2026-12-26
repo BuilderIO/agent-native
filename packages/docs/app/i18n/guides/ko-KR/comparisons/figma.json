@@ -1,0 +1,744 @@
+{
+  "units": {
+    "alt:figma:lead": {
+      "h": "650ef04882bd",
+      "t": "**오프라인에서 프로토타입을 만들려면 FigCraft를 선택하세요.** 로컬 Figma 파일을 편집하려면 OpenPencil을 사용하세요. 팀원들과 함께 편집하거나 컴포넌트 라이브러리를 공유한다면 Figma를 계속 사용하세요."
+    },
+    "alt:figma:overview": {
+      "h": "55fcfd64efb0",
+      "t": "문제없이 작동하는 웹 페이지가 필요하다면 Agent-Native Design으로 설명을 바탕으로 웹 페이지를 만들 수 있다고 문서에 나와 있습니다. 이 가이드를 위해 직접 테스트하지는 않았습니다."
+    },
+    "alt:figma:orig.intro": {
+      "h": "7e776e904cc3",
+      "t": "디자인 링크를 공유하면 **모두가 같은 파일에서 작업할 수 있습니다**."
+    },
+    "alt:figma:orig.slides[0].alt": {
+      "h": "02d134c92b54",
+      "t": "왼쪽에 페이지와 레이어가 있고 오른쪽에 페이지 설정이 표시된 Figma의 디지털 지갑 웹 페이지"
+    },
+    "alt:figma:orig.slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:orig.slides[1].alt": {
+      "h": "f9ab1432aef6",
+      "t": "Figma에서 선택된 Download PDF 버튼과 오른쪽에 표시된 컴포넌트 설정"
+    },
+    "alt:figma:orig.slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:orig.slides[2].alt": {
+      "h": "512c61e79bc8",
+      "t": "Figma에서 선택된 페이지 제목과 오른쪽에 표시된 텍스트 스타일"
+    },
+    "alt:figma:orig.slides[2].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:orig.rev.intro": {
+      "h": "970861fbe913",
+      "t": "Figma에서는 팀 전체의 화면을 하나의 공유 파일에 모을 수 있습니다. **작업물을 다른 사람에게 보내려면 링크를 보내면 됩니다.**"
+    },
+    "alt:figma:orig.rev.good[0]": {
+      "h": "fb60cdfb9148",
+      "t": "**모두가 같은 디자인을 봅니다.** 원하는 버튼을 정확히 지정해 댓글을 남길 수 있어 최신 버전이 무엇인지 묻는 일이 없습니다."
+    },
+    "alt:figma:orig.rev.good[1]": {
+      "h": "60e5e1bbda3d",
+      "t": "**팀 라이브러리에 버튼을 게시하세요.** 유료 Figma 요금제에서는 디자이너가 컴포넌트를 재사용하고 여러 파일에 업데이트를 적용할 수 있습니다."
+    },
+    "alt:figma:orig.rev.good[2]": {
+      "h": "214891a69f64",
+      "t": "**Figma의 MCP 서버를 통해 코딩 어시스턴트에 디자인을 전달하세요.** Code Connect를 사용하면 컴포넌트를 팀에서 이미 사용하는 코드에 연결할 수 있습니다."
+    },
+    "alt:figma:orig.rev.good[3]": {
+      "h": "b64d4caf46a2",
+      "t": "**클라이언트에게 프로토타입 링크를 보내세요.** 클라이언트는 아무것도 설치하지 않고 휴대폰에서 화면을 눌러 볼 수 있습니다."
+    },
+    "alt:figma:orig.rev.bad[0]": {
+      "h": "25453a6c59bc",
+      "t": "**팀이 커질수록 비용도 늘어납니다.** Professional Full 좌석은 연간 결제 시 월 $16, 월별 결제 시 $20이며, Organization은 연간 결제 시 월 $55입니다."
+    },
+    "alt:figma:orig.rev.bad[1]": {
+      "h": "5830a9fc6b66",
+      "t": "**메뉴 때문에 간단한 스케치도 늦어질 수 있습니다.** 한 사용자는 이제 간단한 작업도 여러 메뉴를 거쳐야 한다고 말합니다."
+    },
+    "alt:figma:orig.rev.bad[2]": {
+      "h": "0423d863290a",
+      "t": "**로컬 사본을 저장하면 댓글과 이전 버전은 함께 저장되지 않습니다.** 파일 소유자가 복사를 허용하면 디자인을 한 번에 하나씩 저장할 수 있습니다."
+    },
+    "alt:figma:orig.rev.q[0].text": {
+      "h": "8f298a62432e",
+      "t": "…Figma의 협업 기능은 매우 유용해서 모든 작업에 사용하고 있습니다."
+    },
+    "alt:figma:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:figma:orig.rev.q[1].text": {
+      "h": "e20514c5c94a",
+      "t": "이제 간단한 작업에도 여러 메뉴를 살펴봐야 하고, 신규 사용자가 익히기까지 시간이 오래 걸립니다…"
+    },
+    "alt:figma:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:figma:orig.rev.link": {
+      "h": "20ff9c696695",
+      "t": "Figma 방문하기"
+    },
+    "alt:figma:orig.rev.qa[0].q": {
+      "h": "35559d971b07",
+      "t": "클라이언트가 Figma 디자인을 보려면 비용을 내야 하나요?"
+    },
+    "alt:figma:orig.rev.qa[0].a": {
+      "h": "ae04adbc5591",
+      "t": "보기와 댓글 작성은 무료입니다. 전체 핸드오프 도구가 필요한 디자이너와 개발자에 대해서는 비용을 내야 합니다."
+    },
+    "alt:figma:orig.rev.qa[0].sources[0]": {
+      "h": "6771db8dcd98",
+      "t": "Figma 가격"
+    },
+    "alt:figma:orig.rev.qa[1].q": {
+      "h": "d179c0937a4b",
+      "t": "인터넷 없이 Figma를 사용할 수 있나요?"
+    },
+    "alt:figma:orig.rev.qa[1].a": {
+      "h": "3fabdb4ccf47",
+      "t": "파일이 이미 열려 있는 경우에만 가능하며, 다시 연결하면 변경 사항이 반영됩니다. Figma는 완전한 오프라인 모드를 제공할 계획이 없다고 밝혔습니다."
+    },
+    "alt:figma:orig.rev.qa[1].sources[0]": {
+      "h": "dee4101da1d8",
+      "t": "오프라인에서 Figma 사용하기"
+    },
+    "alt:figma:orig.rev.qa[2].q": {
+      "h": "cf6747d46337",
+      "t": "한 사람이 사용하기에 Figma 무료 요금제가 충분한가요?"
+    },
+    "alt:figma:orig.rev.qa[2].a": {
+      "h": "77b78da4c3d5",
+      "t": "학습과 소규모 작업에는 충분하며 초안은 무제한으로 만들 수 있습니다. 공유 팀 폴더에는 디자인 파일을 세 개까지만 저장할 수 있습니다."
+    },
+    "alt:figma:orig.rev.qa[2].sources[0]": {
+      "h": "6771db8dcd98",
+      "t": "Figma 가격"
+    },
+    "alt:figma:app:figcraft.intro": {
+      "h": "c29f586e7bb6",
+      "t": "FigCraft에서는 계정 없이 오프라인으로 디자인하고 **화면을 연결해 클릭 가능한 프로토타입을 만들 수 있습니다**."
+    },
+    "alt:figma:app:figcraft.slides[0].alt": {
+      "h": "f2b03ef2bd4c",
+      "t": "First light라는 평면 포스터가 있는 FigCraft. 보라색 언덕 뒤에 노란 해가 보입니다. 포인터로 해를 하늘 위로 끌어 올렸다가 언덕 뒤로 다시 내립니다."
+    },
+    "alt:figma:app:figcraft.slides[0].clip.alt": {
+      "h": "f2b03ef2bd4c",
+      "t": "First light라는 평면 포스터가 있는 FigCraft. 보라색 언덕 뒤에 노란 해가 보입니다. 포인터로 해를 하늘 위로 끌어 올렸다가 언덕 뒤로 다시 내립니다."
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "7a6a036a9def",
+      "t": "FigCraft의 사각형 모서리가 모서리 반경을 조정할 때 각진 모양에서 둥근 모양으로 바뀌었다가 다시 각진 모양으로 바뀝니다."
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "7a6a036a9def",
+      "t": "FigCraft의 사각형 모서리가 모서리 반경을 조정할 때 각진 모양에서 둥근 모양으로 바뀌었다가 다시 각진 모양으로 바뀝니다."
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "1f91248d3356",
+      "t": "FigCraft에서 가상의 페리 카드 시안의 자동 레이아웃 간격을 조정합니다."
+    },
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
+      "h": "1f91248d3356",
+      "t": "FigCraft에서 가상의 페리 카드 시안의 자동 레이아웃 간격을 조정합니다."
+    },
+    "alt:figma:app:figcraft.slides[3].alt": {
+      "h": "1c5d1d3f30e4",
+      "t": "포스터, 프로그램 표지, 티켓이 나란히 있는 FigCraft. 모두 호쿠사이의 후지산 판화가 들어 있습니다. 포스터가 선택되어 있고 왼쪽에는 페이지와 레이어가, 오른쪽에는 크기와 색상이 표시됩니다."
+    },
+    "alt:figma:app:figcraft.slides[4].alt": {
+      "h": "2ee0c68984a5",
+      "t": "FigCraft 개발자 보기의 커피 앱 화면. 선택된 버튼의 크기, 위치, 모서리 반경, 색상, CSS가 오른쪽 패널에 표시됩니다."
+    },
+    "alt:figma:app:figcraft.slides[5].alt": {
+      "h": "f7759dc703ff",
+      "t": "FigCraft 캔버스에서 가상의 Mountain Weather 카드 하나를 끌어 옮깁니다."
+    },
+    "alt:figma:app:figcraft.slides[5].clip.alt": {
+      "h": "f7759dc703ff",
+      "t": "FigCraft 캔버스에서 가상의 Mountain Weather 카드 하나를 끌어 옮깁니다."
+    },
+    "alt:figma:app:figcraft.rev.intro": {
+      "h": "de576b33c7a3",
+      "t": "**개인 프로젝트는 컴퓨터에만 저장할 수 있습니다.** 공유 컴포넌트를 사용하려면 서버가 필요한데, Get으로 설치하는 버전에서는 해당 서버에 연결할 수 없습니다."
+    },
+    "alt:figma:app:figcraft.rev.good[0]": {
+      "h": "a2419833c167",
+      "t": "**디자인과 CSS를 개발자에게 전달하세요.** 화면을 연결해 프로토타입을 만들고 FigCraft에서 버튼의 크기, 색상, CSS를 확인할 수 있었습니다."
+    },
+    "alt:figma:app:figcraft.rev.good[1]": {
+      "h": "207c926b3918",
+      "t": "**FigCraft의 명령줄 앱에는 MCP 서버가 포함되어 있습니다.** AI 어시스턴트가 로컬에서 레이어를 확인할 수 있지만, 웹 버전으로 디자인하더라도 별도의 앱이 필요합니다."
+    },
+    "alt:figma:app:figcraft.rev.good[2]": {
+      "h": "d2c9a2f84082",
+      "t": "**이전 작업을 잃지 않고 새 레이아웃을 시도하세요.** FigCraft 문서에 따르면 같은 파일에서 이전 버전의 이름을 지정하고 보관할 수 있습니다."
+    },
+    "alt:figma:app:figcraft.rev.good[3]": {
+      "h": "f0e677813d52",
+      "t": "**여러 화면에서 같은 버튼을 재사용하세요.** 기본 버튼의 색상을 바꾸자 연결된 사본 네 개 모두 함께 바뀌었습니다."
+    },
+    "alt:figma:app:figcraft.rev.bad[0]": {
+      "h": "4745e247d1a7",
+      "t": "**클라이언트에게 더 간단한 프로토타입을 보여주세요.** FigCraft 문서에 따르면 내보낸 웹 페이지에는 스크롤과 오버레이가 포함되지 않습니다."
+    },
+    "alt:figma:app:figcraft.rev.bad[1]": {
+      "h": "2cc58f3e565f",
+      "t": "**Get으로 설치되는 버전에는 AI 어시스턴트가 없습니다.** Agent 탭을 사용하려면 FigCraft 데스크톱 앱이 필요합니다."
+    },
+    "alt:figma:app:figcraft.rev.bad[2]": {
+      "h": "195dc366e5d6",
+      "t": "**Figma 플러그인은 실행되지 않습니다.** 일주일 작업에서 플러그인 두세 개에 의존한다면, 옮기기 전에 플러그인 없이 어떻게 작업할지 확인해 보세요."
+    },
+    "alt:figma:app:figcraft.rev.q[0].text": {
+      "h": "66e65187e192",
+      "t": "지금까지 이 도구를 사용하면서 대부분의 시간을 평소 쓰던 도구를 찾는 데 썼습니다. Figma에서 쓰던 위치에 도구가 있었습니다."
+    },
+    "alt:figma:app:figcraft.rev.q[0].source": {
+      "h": "aa65f4bebea4",
+      "t": "XDA Developers, 2026"
+    },
+    "alt:figma:app:figcraft.rev.qa[0].q": {
+      "h": "eeb584f5c920",
+      "t": "FigCraft에서 비공개 디자인을 공유해도 안전한가요?"
+    },
+    "alt:figma:app:figcraft.rev.qa[0].a": {
+      "h": "770b76dbb222",
+      "t": "비공개 작업은 오프라인으로 보관하세요. FigCraft에 따르면 공유를 중단한 뒤에도 추천된 공개 서버에 파일이 남아 있을 수 있습니다. Agent-Native 에디션은 해당 서버에 연결되지 않습니다."
+    },
+    "alt:figma:app:figcraft.rev.qa[0].sources[0]": {
+      "h": "8911fbf7e60e",
+      "t": "FigCraft 프로젝트 페이지"
+    },
+    "alt:figma:app:figcraft.rev.qa[1].q": {
+      "h": "87e57b7ca90b",
+      "t": "FigCraft는 패턴 채우기를 지원하나요?"
+    },
+    "alt:figma:app:figcraft.rev.qa[1].a": {
+      "h": "ae0fda2bc500",
+      "t": "패턴을 만들 수 있지만 Figma로 내보낼 때는 포함되지 않는다고 FigCraft에서 안내합니다."
+    },
+    "alt:figma:app:figcraft.rev.qa[1].sources[0]": {
+      "h": "643e226bd21e",
+      "t": "FigCraft에서 Figma 파일에 보관하는 항목"
+    },
+    "alt:figma:app:figcraft.rev.qa[2].q": {
+      "h": "4d88cf192e80",
+      "t": "Get으로 설치되는 버전은 무엇이 다른가요?"
+    },
+    "alt:figma:app:figcraft.rev.qa[2].a": {
+      "h": "035e6dba5482",
+      "t": "Get으로 설치되는 버전은 웹 에디션입니다. 공유와 라이브러리 설정이 표시되지만 Agent-Native에서는 외부 서버 연결이 차단됩니다. Agent 탭은 데스크톱 앱에서만 사용할 수 있습니다."
+    },
+    "alt:figma:app:figcraft.rev.qa[2].sources[0]": {
+      "h": "55ed7538e787",
+      "t": "Agent-Native 버전에서 연결할 수 있는 항목"
+    },
+    "alt:figma:app:figcraft.rev.qa[2].sources[1]": {
+      "h": "4be5490fd260",
+      "t": "Agent 탭에 있는 FigCraft의 안내"
+    },
+    "alt:figma:app:openpencil.intro": {
+      "h": "b06500a7026c",
+      "t": "**OpenPencil은 로컬 .fig 파일에서 제목이나 버튼을 빠르게 바꾸기에 좋습니다.**"
+    },
+    "alt:figma:app:openpencil.slides[0].alt": {
+      "h": "128fbccdb97e",
+      "t": "OpenPencil 캔버스에 나란히 놓인 디자인 세 가지: 전시 일정표, 포스터, 티켓입니다. 모두 호쿠사이의 후지산 판화를 보여 줍니다. 선택 사항인 Export sets 모드를 추가하면 오른쪽에 PNG 1×, 2×, 3× 및 SVG 버튼이 표시됩니다."
+    },
+    "alt:figma:app:openpencil.slides[1].alt": {
+      "h": "1618cde744e9",
+      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지가 파란색으로 바뀌었다가 실행 취소로 다시 주황색이 됩니다. 그런 다음 배지와 레이블을 오른쪽으로 끌었다가 원래 위치로 되돌립니다."
+    },
+    "alt:figma:app:openpencil.slides[1].clip.alt": {
+      "h": "1618cde744e9",
+      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지가 파란색으로 바뀌었다가 실행 취소로 다시 주황색이 됩니다. 그런 다음 배지와 레이블을 오른쪽으로 끌었다가 원래 위치로 되돌립니다."
+    },
+    "alt:figma:app:openpencil.slides[2].alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기를 클릭하면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 실행 취소하면 주황색이 다시 나타납니다."
+    },
+    "alt:figma:app:openpencil.slides[2].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기를 클릭하면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 실행 취소하면 주황색이 다시 나타납니다."
+    },
+    "alt:figma:app:openpencil.rev.intro": {
+      "h": "d9df19131c4d",
+      "t": "**OpenPencil에서는 제목을 바꾸고 별도의 .fig 사본으로 저장할 수 있습니다.** 고객이 전체 결제 과정을 직접 클릭해 봐야 한다면 다른 도구가 필요합니다."
+    },
+    "alt:figma:app:openpencil.rev.good[0]": {
+      "h": "9a42c69827cc",
+      "t": "**변환 과정은 없습니다.** Save As를 사용해 별도의 Figma 파일을 만들고 원본은 그대로 두세요."
+    },
+    "alt:figma:app:openpencil.rev.good[1]": {
+      "h": "d053b4a72c14",
+      "t": "**로컬 MCP에 접근하려면 OpenPencil 데스크톱 앱을 사용하세요.** 코드를 이용해 개발 환경을 설정할 수도 있지만, 웹 버전 Get에서 설치한 앱에서는 로컬 서버가 실행되지 않습니다."
+    },
+    "alt:figma:app:openpencil.rev.good[2]": {
+      "h": "c7ce47bbc616",
+      "t": "**레이어 이름 바꾸기나 대비 확인 같은 작업에 사용할 AI를 직접 선택합니다.** 제작사에 따르면 데스크톱 앱은 ChatGPT 요금제를 사용할 수 있지만, 대부분의 다른 서비스에는 유료 키가 필요합니다."
+    },
+    "alt:figma:app:openpencil.rev.good[3]": {
+      "h": "18edd2aadfe1",
+      "t": "**OpenPencil 자체 버전에서는 게스트가 계정 없이 편집할 수 있습니다.** 파일을 가진 사람이 온라인 상태이면 링크가 있는 누구나 편집할 수 있지만, Agent-Native 버전에는 이 기능이 없습니다."
+    },
+    "alt:figma:app:openpencil.rev.bad[0]": {
+      "h": "36ef2de15142",
+      "t": "**고객이 화면 흐름을 직접 클릭해 볼 수 없습니다.** OpenPencil에서는 아직 화면을 연결해 프로토타입을 만들 수 없습니다."
+    },
+    "alt:figma:app:openpencil.rev.bad[1]": {
+      "h": "0775ccf60ace",
+      "t": "**복잡한 디자인은 돌려주기 전에 확인하세요.** OpenPencil 안내에 따르면 색상, 텍스트, 구성 요소 일부가 바뀔 수 있습니다."
+    },
+    "alt:figma:app:openpencil.rev.bad[2]": {
+      "h": "b56128f186ff",
+      "t": "**가져온 그림을 모두 확인하세요.** 열어 본 디자인 하나에서는 그림 두 개가 회색 상자로 표시됐고 Figma 로고는 빠져 있었습니다."
+    },
+    "alt:figma:app:openpencil.rev.bad[3]": {
+      "h": "89612ca5474d",
+      "t": "**텍스트 스타일이나 색상 스타일을 만들거나 찾기 및 바꾸기를 사용할 수 없습니다.** 기존 스타일은 재사용할 수 있고 색상과 크기에 대한 변수는 만들 수 있습니다."
+    },
+    "alt:figma:app:openpencil.rev.q[0].text": {
+      "h": "3af85a2bb102",
+      "t": "OpenPencil을 Figma 대체 앱으로 사용해 왔는데, 제 용도에는 잘 맞습니다."
+    },
+    "alt:figma:app:openpencil.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:figma:app:openpencil.rev.q[1].text": {
+      "h": "de4f162dc075",
+      "t": "openpencil을 써 봤는데, 제가 생각한 용도에는 너무 느리고 전반적으로 산만하게 느껴집니다."
+    },
+    "alt:figma:app:openpencil.rev.q[1].source": {
+      "h": "2cbd504c585d",
+      "t": "Open Source Design 포럼, 2026"
+    },
+    "alt:figma:app:openpencil.rev.qa[0].q": {
+      "h": "e7f0b53b0172",
+      "t": "OpenPencil이라는 앱이 두 개 있나요?"
+    },
+    "alt:figma:app:openpencil.rev.qa[0].a": {
+      "h": "60597b103e7f",
+      "t": "네, 서로 관련 없는 앱입니다. openpencil.dev의 편집기는 Figma 파일과 호환되지만, 다른 앱은 자체 형식을 사용합니다."
+    },
+    "alt:figma:app:openpencil.rev.qa[0].sources[0]": {
+      "h": "4c0dd0b5c56c",
+      "t": "두 OpenPencil에 관한 개발자 의견"
+    },
+    "alt:figma:app:openpencil.rev.qa[1].q": {
+      "h": "60a156e23a7e",
+      "t": "OpenPencil의 AI를 사용하려면 비용을 내야 하나요?"
+    },
+    "alt:figma:app:openpencil.rev.qa[1].a": {
+      "h": "4eb580199583",
+      "t": "디자인 기능은 무료이며, AI에는 서비스 키, 로컬 모델 또는 OpenPencil 클라우드 크레딧을 사용할 수 있습니다. 데스크톱 앱에서는 ChatGPT 요금제나 코딩 도우미도 사용할 수 있습니다."
+    },
+    "alt:figma:app:openpencil.rev.qa[1].sources[0]": {
+      "h": "0c0cbbc8e643",
+      "t": "AI 서비스에 관한 OpenPencil 안내"
+    },
+    "alt:figma:app:openpencil.rev.qa[1].sources[1]": {
+      "h": "ec1b5048a618",
+      "t": "Figma와 비교한 OpenPencil"
+    },
+    "alt:figma:app:design.intro": {
+      "h": "0348b21a9963",
+      "t": "Agent-Native Design은 **아이디어를 인터랙티브 웹 페이지로 만드는** 오픈 소스 앱입니다. 여기서는 앱의 안내 문서를 참고했습니다."
+    },
+    "alt:figma:app:design.slides[0].alt": {
+      "h": "d0663ca07f58",
+      "t": "Agent-Native Design에서 만든 피트니스 웹사이트. 왼쪽에는 레이어가 있고 오른쪽에는 버튼 설정이 표시됩니다."
+    },
+    "alt:figma:app:design.slides[1].alt": {
+      "h": "c91ef1a9d2b0",
+      "t": "Agent-Native Design의 어두운 테마로 본 같은 피트니스 웹사이트"
+    },
+    "alt:figma:app:design.rev.intro": {
+      "h": "79859c75660f",
+      "t": "**기존 Figma 파일을 재사용하는 것보다 새 페이지를 만드는 일이 더 중요하다면 여기서 시작하세요.** 안내 문서에는 프롬프트로 여러 버전을 만든 다음, 마음에 드는 버전의 레이어와 설정을 조정하는 방법이 나와 있습니다."
+    },
+    "alt:figma:app:design.rev.good[0]": {
+      "h": "88fb81e3db58",
+      "t": "**안내 문서에 따르면 화면은 실제 웹 페이지입니다.** 따라서 버튼과 메뉴가 반응하고, 발표할 때 화면 간 링크도 작동합니다."
+    },
+    "alt:figma:app:design.rev.good[1]": {
+      "h": "9bdf5dbf84d7",
+      "t": "**문제를 표시하고 에이전트에 수정을 요청할 수 있습니다.** 버튼에 댓글을 고정해 에이전트에 보내면 해당 부분을 수정하고 답변합니다."
+    },
+    "alt:figma:app:design.rev.good[2]": {
+      "h": "a94d5fde339f",
+      "t": "**개발자는 페이지의 HTML을 바탕으로 작업을 시작할 수 있습니다.** HTML을 복사하거나 다운로드하거나, 미리 작성된 프롬프트와 함께 자신의 코딩 에이전트에 전달할 수 있습니다."
+    },
+    "alt:figma:app:design.rev.bad[0]": {
+      "h": "03c2fb9b7d61",
+      "t": "**Figma 파일로 저장할 수 없습니다.** Figma에서 편집 가능한 레이어로 여는 그림 형식으로 내보낼 수는 있지만, Figma에서 팀과 파일을 주고받으며 작업할 수는 없습니다."
+    },
+    "alt:figma:app:design.rev.bad[1]": {
+      "h": "341567956e20",
+      "t": "**버튼과 스타일을 공유하는 라이브러리가 없습니다.** 앱 안에서 버튼을 수정하면 복사본에도 반영되지만, 자체 코드를 연결하면 이 연결이 끊깁니다."
+    },
+    "alt:figma:app:design.rev.bad[2]": {
+      "h": "d10235e4e7ac",
+      "t": "**가져온 디자인은 웹 페이지가 됩니다.** 안내 문서에 따르면 일부 효과가 바뀌고 일부 도형은 평면 그림으로 바뀌며, 변경 사항 보고서가 제공됩니다."
+    },
+    "alt:figma:app:design.rev.qa[0].q": {
+      "h": "b743436a30e9",
+      "t": "Agent-Native Design에서 AI를 꼭 사용해야 하나요?"
+    },
+    "alt:figma:app:design.rev.qa[0].a": {
+      "h": "e72fab7b2a7e",
+      "t": "안내 문서에 따르면 프롬프트 없이도 프레임, 도형, 텍스트를 그릴 수 있습니다. 에이전트를 사용하지 않을 생각이라면 FigCraft가 Figma와 더 비슷합니다."
+    },
+    "alt:figma:app:design.rev.qa[0].sources[0]": {
+      "h": "bfcb149361cb",
+      "t": "Agent-Native Design의 기능"
+    },
+    "alt:figma:app:design.rev.qa[1].q": {
+      "h": "053f4d591cb2",
+      "t": "Agent-Native Design은 무료인가요?"
+    },
+    "alt:figma:app:design.rev.qa[1].a": {
+      "h": "b517beee6490",
+      "t": "네, 오픈 소스 앱의 호스팅 버전에서는 일일 한도까지 AI 크레딧을 무료로 제공합니다. 대신 자신의 AI 키를 사용할 수도 있습니다."
+    },
+    "alt:figma:app:design.rev.qa[1].sources[0]": {
+      "h": "56fb78654bb7",
+      "t": "Agent-Native Design의 릴리스 노트"
+    },
+    "alt:figma:app:design.rev.qa[2].q": {
+      "h": "9c513746d92e",
+      "t": "Figma 디자인을 Agent-Native Design으로 가져올 수 있나요?"
+    },
+    "alt:figma:app:design.rev.qa[2].a": {
+      "h": "64ac49242ef3",
+      "t": "안내 문서에는 세 가지 방법이 나와 있습니다. Figma 링크 붙여넣기, 프레임 복사 후 붙여넣기, 파일 가져오기입니다. 아주 큰 파일은 컴퓨터에서 가져올 수 없으므로 링크를 사용하라고 안내합니다."
+    },
+    "alt:figma:app:design.rev.qa[2].sources[0]": {
+      "h": "bfcb149361cb",
+      "t": "Agent-Native Design의 기능"
+    },
+    "alt:figma:compat.heading": {
+      "h": "77f8b7ab8755",
+      "t": "편집 가능한 파일을 Figma로 다시 보낼 수 있나요?"
+    },
+    "alt:figma:compat.evidence": {
+      "h": "e818ccb1977c",
+      "t": "Figma 파일에 관한 OpenPencil 안내"
+    },
+    "alt:figma:compat.table.takeaway": {
+      "h": "c6a95a0956d8",
+      "t": "원본 파일은 보관하고 **돌려받은 사본을 Figma에서 확인하세요**."
+    },
+    "alt:figma:compat.table.caption": {
+      "h": "10685c98827d",
+      "t": "이 형식의 제한 사항은 각 제작사의 안내 문서에 나와 있습니다. 데스크톱에서 OpenPencil 0.18.0으로, 브라우저에서 FigCraft 0.20.0으로 파일을 확인했습니다. Get에서는 OpenPencil 웹 앱이 설치됩니다. Agent-Native Design에서 가져오기는 테스트하지 않았습니다."
+    },
+    "alt:figma:compat.table.col[0]": {
+      "h": "844aff77e67b",
+      "t": "Figma로 다시 저장"
+    },
+    "alt:figma:compat.table.col[1]": {
+      "h": "5bc05936d0ea",
+      "t": "클릭 가능한 프로토타입"
+    },
+    "alt:figma:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "사용 시 참고 사항"
+    },
+    "alt:figma:compat.table.row[0].c[0]": {
+      "h": "1afd1f2f4971",
+      "t": "내보내면 패턴이 빠집니다"
+    },
+    "alt:figma:compat.table.row[0].c[1]": {
+      "h": "91673fb746b0",
+      "t": "재생 가능하지만 단순화됩니다"
+    },
+    "alt:figma:compat.table.row[0].c[2]": {
+      "h": "bb5341f2c9c3",
+      "t": "Figma로 내보내면 패턴 채우기, 댓글, 개발자 메모가 빠집니다. 웹 페이지로 내보내면 스크롤과 오버레이가 빠집니다."
+    },
+    "alt:figma:compat.table.row[1].c[0]": {
+      "h": "433a21e503da",
+      "t": "복잡한 디자인은 바뀔 수 있습니다"
+    },
+    "alt:figma:compat.table.row[1].c[1]": {
+      "h": "7f40110dcbd0",
+      "t": "아직 화면을 연결할 수 없습니다"
+    },
+    "alt:figma:compat.table.row[1].c[2]": {
+      "h": "cee051241902",
+      "t": "Save As를 사용하면 변환 없이 별도의 Figma 파일이 만들어집니다. 복잡한 디자인에서는 색상, 텍스트, 구성 요소 일부가 바뀔 수 있습니다."
+    },
+    "alt:figma:compat.table.row[2].c[0]": {
+      "h": "9edbe9696899",
+      "t": "Figma 파일로 저장할 수 없음"
+    },
+    "alt:figma:compat.table.row[2].c[1]": {
+      "h": "3f083d0a0463",
+      "t": "문서화됨, 테스트하지 않음"
+    },
+    "alt:figma:compat.table.row[2].c[2]": {
+      "h": "d44d1bfddbcc",
+      "t": "Figma에서 편집 가능한 레이어로 열 수 있는 이미지를 내보내지만, 주고받을 수 있는 Figma 파일은 내보내지 않습니다. 가져올 때 효과는 비슷하게 구현됩니다."
+    },
+    "alt:figma:cred[0].text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "cmp:figma:gridIntro": {
+      "h": "490bcad6f450",
+      "t": "네 가지 앱 모두 도형, 댓글, 오토 레이아웃 등 일상적인 작업에 필요한 기능을 갖췄습니다. 오토 레이아웃은 콘텐츠가 바뀌면 디자인 크기를 조정합니다. **팀에서 라이브러리를 공유하거나 플러그인에 의존한다면 Figma가 앞섭니다.** 무료 앱에서 가장 큰 차이는 프로토타입입니다. OpenPencil에서는 아직 화면을 연결할 수 없습니다."
+    },
+    "cmp:figma:takeaway": {
+      "h": "f507a6605a46",
+      "t": "**혼자 디자인한다면 전환해도 좋습니다.** FigCraft에서 새 작업을 시작하고, 다시 보내야 하는 Figma 파일은 OpenPencil에서 사용하세요. 팀에서 라이브러리를 공유하거나 플러그인을 사용하거나 하루 종일 파일을 주고받는다면 Figma를 계속 사용하세요."
+    },
+    "cmp:figma:method": {
+      "h": "49e10399a4fd",
+      "t": "FigCraft의 기능 등급에는 데스크톱 어시스턴트와 직접 보유한 AI 계정 연결 기능을 각각 절반 점수로 반영합니다.\n\n기능은 각 프로젝트의 문서를 기준으로 평가하며, 직접 앱을 사용해 봤다고 밝힌 경우에는 실제 사용 결과도 반영합니다. FigCraft 0.20.0 웹 버전에서 Share, 라이브러리, Publish, Agent 컨트롤을 확인했습니다. FigCraft의 다른 기능은 문서를 기준으로 평가했습니다. OpenPencil은 문서와 Agent-Native 버전의 설정을 기준으로 평가했습니다. Get을 누르면 FigCraft 웹 버전이 설치됩니다. 데스크톱 앱에서만 가능한 기능은 절반으로 계산합니다. 자체 앱인 Agent-Native Design은 문서와 공개 코드, 재사용 가능한 구성요소 테스트를 기준으로 평가했습니다. 디자인 도구는 직접 사용해 보지 않았습니다. 기능 등급은 앱이 목록의 기능을 지원하는 비율이며, 부분 지원은 절반으로 계산합니다.\n\n각 편집기에서 동일한 Figma 디자인 21개를 시험했습니다. OpenPencil 0.18.0 Mac 앱에서는 20개 사본을 받았습니다. Linux 데스크톱 앱에서는 디자인 하나가 시간 초과되어, 재시도 결과는 집계에서 제외했습니다. FigCraft에서는 19개 사본을 받았고 디자인 두 개를 가져오는 동안 앱이 비정상 종료됐습니다. Figma는 받은 사본 39개를 모두 수정 없이 열었습니다. 각 사본에서 변경한 제목은 입력한 그대로 올바른 위치에 있었고 계속 편집할 수 있었습니다.\n\n그 변경 사항을 제외하면 Figma에서 확인한 화면은 OpenPencil 사본 20개 중 19개, FigCraft 사본 19개 중 5개가 원본과 일치했습니다. 다른 편집기에서 처음 보이는 디자인을 판단할 수 있었던 것은 OpenPencil 사본 20개 중 11개, FigCraft 사본 19개 중 6개뿐이었습니다. 처음 보이는 화면은 확인할 수 있었던 모든 사본에서 차이가 있었습니다. 어느 단계에서든 문제가 생긴 디자인은 한 번만 집계했습니다. 그 결과 FigCraft는 18개, OpenPencil은 12개에서 명확한 결과를 얻었습니다. 여기에는 앱이 비정상 종료된 두 건과 시간 초과 한 건도 포함됩니다. Figma에서는 제대로 보였지만 처음 화면을 확인할 수 없었던 FigCraft 사본 세 개와 OpenPencil 사본 아홉 개는 제외했습니다. 이 때문에 등급이 낮아 보일 수 있습니다. Agent-Native Design은 Linux에서 제목 텍스트가 그대로 유지된 채 디자인 21개를 모두 열었습니다. 따라서 별도 등급은 파일 열기만 평가합니다. 디자인이 어떻게 보이는지 확인하거나 사본을 Figma로 다시 보내지는 않았습니다. Figma는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합에서는 만점을 받습니다.\n\nSafari에서 Figma의 글꼴 도우미를 실행한 상태로 Figma의 원본과 반환된 사본을 확인했습니다. 설정에서 데스크톱 로그인을 완료할 수 없어 Safari를 사용했습니다. 디자인 두 개는 편집에 쓴 Mac과 확인에 쓴 Mac에 설치된 Avenir 및 Avenir Next 버전이 서로 달랐습니다.\n\n개발 등급은 첫 공개 출시 이후 공개 출시가 있었던 온전한 달의 비율입니다. 최근 12개월까지만 계산합니다. 출시 후 온전한 달이 6개월 미만인 앱은 첫 출시 이후 최소 2주 간격으로 공개 업데이트를 두 번 이상 해야 합니다. FigCraft는 2026년 10월에 처음 출시되어 온전한 한 달을 기준으로 등급을 매겼습니다.\n\n각 앱의 사용자 피드백 출처는 사용자 피드백 항목에 표시했습니다. 등급은 긍정적인 피드백의 비율이며, 의견이 엇갈리는 피드백은 절반으로 계산합니다. 등급을 받으려면 피드백이 10건 이상 있어야 합니다. OpenPencil이나 Agent-Native Design은 등급을 매길 만큼 피드백을 충분히 검증하지 못했습니다. GitHub에 보고된 문제는 등급에 반영하지 않습니다."
+    },
+    "cmp:figma:row:open-figma.note": {
+      "h": "d4b4473119be",
+      "t": "FigCraft와 OpenPencil은 로컬 Figma 파일을 열 수 있지만, 디자인의 일부가 달라질 수 있습니다. 디자인을 원본과 비교할 수 있도록 원본을 보관하세요. Agent-Native Design은 Figma 파일을 웹 페이지로 변환하므로 일부 효과가 비슷하게 구현됩니다."
+    },
+    "cmp:figma:row:shape-tools.note": {
+      "h": "f0a42d8fd170",
+      "t": "네 가지 앱 모두 사각형, 타원, 선, 사용자 지정 도형을 그릴 수 있습니다."
+    },
+    "cmp:figma:row:components.note": {
+      "h": "9078f793f481",
+      "t": "주요 버튼을 변경하면 Figma, FigCraft, OpenPencil에서는 복사본에도 변경 사항이 반영됩니다. Agent-Native Design에서는 원본의 색상을 바꾸면 연결된 복사본도 업데이트됩니다. 복사본에 자체 색상이 지정된 경우는 제외됩니다. 이 기능은 앱 안에 저장된 디자인에서만 바로 사용할 수 있습니다. 앱의 공개 코드와 테스트에서 확인했으며 직접 사용해 보지는 않았습니다."
+    },
+    "cmp:figma:row:auto-layout.note": {
+      "h": "c1146ade98f2",
+      "t": "네 가지 앱 모두 콘텐츠가 바뀔 때 디자인 크기와 간격을 조정할 수 있습니다."
+    },
+    "cmp:figma:row:live-editing.note": {
+      "h": "4693a8559065",
+      "t": "FigCraft는 실시간 세션을 미리 보기라고 부릅니다. 계정 없이 코드로 참여할 수 있습니다. OpenPencil에서는 링크를 통해 계정 없이 실시간 방을 열 수 있습니다. 두 앱의 Agent-Native 버전에는 이 기능이 없습니다. FigCraft에는 Share 버튼이 있지만 세션에 필요한 서버에 연결할 수 없습니다. Agent-Native Design의 출시 노트에는 다른 사람의 편집 내용이 열린 디자인에 표시된다고 나와 있습니다. 무료 앱의 실시간 세션은 직접 사용해 보지 않았습니다."
+    },
+    "cmp:figma:row:comments.note": {
+      "h": "75d990739675",
+      "t": "네 가지 앱 모두 원하는 위치에 댓글을 고정할 수 있습니다."
+    },
+    "cmp:figma:row:prototypes.note": {
+      "h": "45d6808d5894",
+      "t": "FigCraft 문서에는 화면을 연결하고 프로토타입을 재생하는 기능이 설명되어 있습니다. OpenPencil에서는 아직 화면끼리 연결할 수 없지만 스위치 같은 단일 구성요소는 반응하도록 설정할 수 있습니다. Agent-Native Design은 웹 페이지를 만들며, 문서에 따르면 발표할 때 화면 간 링크가 작동합니다."
+    },
+    "cmp:figma:row:libraries.note": {
+      "h": "12164b6f455f",
+      "t": "공유 라이브러리를 사용하면 모든 파일에서 같은 버튼과 스타일을 사용할 수 있습니다. FigCraft는 팀 계정 없이 서버를 통해 라이브러리를 공유합니다. OpenPencil에서는 직접 설정한 저장 공간이나 클라우드 서비스를 통해서만 다른 사람이 라이브러리를 사용할 수 있습니다. Agent-Native 버전에는 이 기능이 없습니다. FigCraft에는 라이브러리 컨트롤이 표시되지만 서버에 연결할 수 없습니다. OpenPencil은 라이브러리를 자신의 컴퓨터에 저장합니다. Agent-Native Design에는 디자인 간에 구성요소를 공유할 라이브러리가 없습니다."
+    },
+    "cmp:figma:row:version-history.note": {
+      "h": "ca1486c9ac3b",
+      "t": "FigCraft 문서에 따르면 자체 파일 안에 이름을 붙인 버전을 저장합니다. OpenPencil은 클라우드 서비스에 저장된 파일에서만 버전 기록을 지원하며, 아직 미리 보기 기능입니다. Agent-Native Design은 확인하고 복원할 수 있는 스냅샷을 저장합니다."
+    },
+    "cmp:figma:row:handoff.note": {
+      "h": "5ff37fe38bea",
+      "t": "누구나 Figma에서 무료로 크기를 확인하고 코드를 복사할 수 있으며, Dev Mode 전체 기능을 사용하려면 Dev 또는 Full 좌석이 필요합니다. FigCraft에는 측정값, 메모, 코드 기능이 있지만 Dev Mode의 모든 도구가 있는 것은 아닙니다. OpenPencil 문서에는 HTML, React, Vue가 코드 옵션으로 나와 있습니다. 전체 검사 화면은 제공하지 않습니다. Agent-Native Design에서는 선택한 항목의 크기, 스타일, HTML을 확인할 수 있습니다."
+    },
+    "cmp:figma:row:save-figma.note": {
+      "h": "ca18c7d6cd32",
+      "t": "FigCraft 문서에 따르면 Figma로 내보낼 때 댓글, 개발자 메모, 측정값, 패턴 채우기는 포함되지 않습니다. OpenPencil 가이드에서는 복잡한 디자인이 달라질 수 있으므로 사본을 Figma에서 확인하라고 안내합니다. Agent-Native Design은 Figma에서 편집할 수 있는 이미지를 내보내며 Figma 파일은 내보내지 않습니다."
+    },
+    "cmp:figma:row:plugins.note": {
+      "h": "d6b4a4b35d30",
+      "t": "무료 앱에서는 Figma 플러그인이 실행되지 않습니다. FigCraft에는 자체 플러그인 시스템이 있습니다. OpenPencil에는 플러그인 패널이 없지만 Figma 플러그인 도구용 스크립트를 실행할 수 있습니다."
+    },
+    "cmp:figma:row:ai.note": {
+      "h": "c4de5f8c4942",
+      "t": "Figma AI와 Agent-Native Design에 포함된 AI는 사용량에 제한이 있습니다. FigCraft 데스크톱 앱에는 Agent 탭이 있지만 브라우저 버전과 Agent-Native 버전에는 없습니다. OpenPencil 가이드에는 AI 채팅 기능이 설명되어 있고, 클라우드 요금제에는 AI 크레딧이 포함됩니다. 이 어시스턴트들은 직접 사용해 보지 않았습니다. Agent-Native Design의 에이전트는 같은 창에서 작동합니다."
+    },
+    "cmp:figma:row:own-ai.note": {
+      "h": "b925dce96aea",
+      "t": "Figma가 자신의 AI 계정과 연동되는지 확인하지 못했습니다. FigCraft 데스크톱 앱은 이미 비용을 내고 있는 AI 계정에 연결됩니다. 웹 버전의 Agent 설정에는 연결된 어시스턴트가 없으며 계정 연결은 테스트하지 않았습니다. OpenPencil도 자신의 AI 계정과 함께 사용할 수 있습니다. Agent-Native Design 출시 노트에 따르면 자신의 AI 키를 사용할 수 있고 Claude, ChatGPT 또는 Codex에서도 이용할 수 있습니다."
+    },
+    "cmp:figma:row:own-files.note": {
+      "h": "ba275700e4b4",
+      "t": "Figma는 파일을 서버에 보관합니다. 댓글이나 버전 기록 없이 사본을 저장할 수 있으며, 파일 소유자는 뷰어의 복사를 막을 수 있습니다. FigCraft와 OpenPencil은 일반 파일을 컴퓨터에 보관합니다. Agent-Native Design은 자체 서버나 직접 운영하는 서버에 디자인을 저장하며, 웹 페이지로 다운로드할 수 있습니다."
+    },
+    "cmp:figma:fb[0].love": {
+      "h": "17913f48126b",
+      "t": "**협업.** 한 사용자는 Figma의 도구를 “매우 유용하다”고 평가했습니다."
+    },
+    "cmp:figma:fb[0].miss": {
+      "h": "53222aab918e",
+      "t": "**더 복잡해진 메뉴.** 한 사용자는 간단한 작업에도 여러 메뉴를 거쳐야 하고 새 사용자가 익히기 어렵다고 말합니다."
+    },
+    "cmp:figma:fb[0].q[0].text": {
+      "h": "8f298a62432e",
+      "t": "…Figma의 협업 기능은 정말 유용해서 모든 작업에 사용하고 있습니다."
+    },
+    "cmp:figma:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:figma:fb[0].q[1].text": {
+      "h": "e20514c5c94a",
+      "t": "이제 간단한 작업도 여러 메뉴를 거쳐야 하고, 새 사용자가 익히기까지 시간이 많이 걸립니다…"
+    },
+    "cmp:figma:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:figma:fb[1].love": {
+      "h": "9b8928f4f045",
+      "t": "**익숙한 배치.** 한 리뷰어는 Figma에서 도구가 있는 위치마다 도구를 찾았습니다."
+    },
+    "cmp:figma:fb[1].q[0].text": {
+      "h": "66e65187e192",
+      "t": "지금까지 이 도구를 쓰면서 대부분의 시간을 평소 쓰던 도구를 찾는 데 썼는데, Figma에서 보던 위치에 있었습니다."
+    },
+    "cmp:figma:fb[1].q[0].source": {
+      "h": "aa65f4bebea4",
+      "t": "XDA Developers, 2026"
+    },
+    "cmp:figma:fb[2].love": {
+      "h": "ac4e0e12413c",
+      "t": "**Figma 대용.** 한 사용자는 Figma 대신 이 앱을 사용하며 필요한 작업에는 잘 맞는다고 말합니다."
+    },
+    "cmp:figma:fb[2].miss": {
+      "h": "72d8111167ee",
+      "t": "**속도.** 한 사용자는 OpenPencil이 자신의 작업에서 “매우 느리다”고 느꼈습니다."
+    },
+    "cmp:figma:fb[2].q[0].text": {
+      "h": "3af85a2bb102",
+      "t": "OpenPencil을 Figma 대용으로 사용해 봤는데, 제 작업에는 잘 맞습니다."
+    },
+    "cmp:figma:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:figma:fb[2].q[1].text": {
+      "h": "de4f162dc075",
+      "t": "openpencil을 써 봤는데, 너무 느리고 제가 하려는 작업에 전반적으로 방해가 되는 느낌입니다."
+    },
+    "cmp:figma:fb[2].q[1].source": {
+      "h": "2cbd504c585d",
+      "t": "Open Source Design forum, 2026"
+    },
+    "cmp:figma:trial.summary": {
+      "h": "366dd32ef431",
+      "t": "하루 종일 큰 파일을 번갈아 연다면 **파일을 열 때 FigCraft가 가장 많은 시간을 절약해 줍니다**. 저희 디자인은 FigCraft에서 약 1.5초, OpenPencil에서 12.6초 만에 열렸습니다.\n\nFigCraft는 페이지 복제도 더 빨랐지만 PNG 내보내기에서는 차이가 더 작았습니다. 이 테스트에는 Figma와 Agent-Native Design을 포함하지 않았습니다."
+    },
+    "cmp:figma:trial.method": {
+      "h": "b529d4143ca6",
+      "t": "2026년 12월 25일, 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 OpenPencil 0.18.0(Mac 앱)과 FigCraft 0.20.0(Chrome 159에서 실행)을 인터넷 연결 없이 측정했습니다. 레이어 9,704개와 이미지 36개가 있는 디자인 하나를 사용했으므로 작은 파일에서는 차이가 더 작을 수 있습니다. FigCraft는 로컬 사본에서 실행해 웹 앱을 불러오는 시간은 포함하지 않았습니다. 각 앱에서 모든 작업을 세 번씩 수행했습니다. OpenPencil의 파일 열기 시간은 편차가 커서 두 앱 모두 디자인을 두 번 더 열었습니다. 가운데 값을 기록했습니다. 각 앱은 감점 없이 작업별로 0.1초를 받습니다. 열기 시간은 파일(19.6 MB, 이미지 36개)을 넘긴 시점부터 페이지가 완전히 그려질 때까지입니다. 복제 시간은 Cmd+D를 누른 순간부터 복사본 두 개가 모두 표시되고 창의 변화가 멈출 때까지입니다. 내보내기 시간은 두 구간을 합산했습니다. Export를 누른 때부터 앱의 내보내기 창이 나타날 때까지, 그리고 저장을 누른 때부터 파일이 기록될 때까지입니다. OpenPencil은 첫 실행에서 15.8초, 이후 네 번은 12.4초에서 12.7초가 걸렸습니다. OpenPencil은 Mac에 없는 글꼴 다섯 개를 대체했습니다. FigCraft는 일부 벡터 선 스타일과 이미지 필터를 비슷하게 구현했습니다. 디자인의 객체 75개 중 다섯 개는 숨겨져 있습니다. OpenPencil은 숨겨진 객체도 복제하지만 FigCraft는 제외합니다. FigCraft는 잠긴 객체 23개도 건너뛰므로 시간 측정 전에 잠금을 해제했습니다. 별도의 검토자가 두 앱의 전체 페이지와 프레임 다섯 개 이미지를 비교했으며, 측정 시간을 알지 못했습니다. 이미지상으로 누락된 항목은 없었습니다. 창 화면을 기준으로 시간을 측정했습니다. FigCraft에서 파일을 여는 동안 화면이 나타난 시점은 최대 0.9초 차이가 났으므로 실제로는 기록된 시간보다 조금 일찍 완료됐을 수 있습니다. 가장 빠른 시점을 기준으로 계산해도 두 앱의 등급은 같습니다. 어느 한 번의 실행 결과를 제외해도 FigCraft는 세 작업 모두 더 빨랐고 등급은 같습니다. 작업 전에 앱이 앞에 표시되어 있는지 확인했지만 전체 화면을 녹화하지 않아 짧은 중단은 알아차리지 못했을 수 있습니다."
+    },
+    "cmp:figma:qa[0][0]": {
+      "h": "a02f05531b88",
+      "t": "Figma를 대체할 수 있는 무료 앱 중 가장 좋은 것은 무엇인가요?"
+    },
+    "cmp:figma:qa[0][1]": {
+      "h": "9b4850cecd7c",
+      "t": "**혼자 새 작업을 시작한다면 FigCraft를 추천합니다.** Figma와 가장 비슷한 느낌이며 프로토타입을 재생할 수 있습니다. 다른 사람이 Figma 파일을 보내고 수정본을 기대한다면 OpenPencil을 선택하세요. 직접 그리는 것보다 화면을 설명하는 방식이 좋다면 저희가 만든 Agent-Native Design을 사용해 보세요."
+    },
+    "cmp:figma:qa[0][2]": {
+      "h": "bcb74ff930a8",
+      "t": "FigCraft 사용하기"
+    },
+    "cmp:figma:qa[1][0]": {
+      "h": "8ed2ea805cfc",
+      "t": "Figma 계정 없이 Figma 파일을 열 수 있나요?"
+    },
+    "cmp:figma:qa[1][1]": {
+      "h": "f69fd74433ac",
+      "t": "**파일만 있으면 가능합니다.** Figma에서 File을 선택한 다음 Save local copy를 누르세요. FigCraft와 OpenPencil은 계정 없이 이 사본을 열 수 있습니다. 댓글과 버전 기록은 포함되지 않으며, 파일 소유자는 뷰어가 복사하지 못하도록 설정할 수 있습니다."
+    },
+    "cmp:figma:qa[1][2]": {
+      "h": "14c7b9e84178",
+      "t": "Figma에서 사본 저장하는 방법"
+    },
+    "cmp:figma:qa[2][0]": {
+      "h": "fa9cd1e17f58",
+      "t": "Figma 구성요소가 계속 작동하나요?"
+    },
+    "cmp:figma:qa[2][1]": {
+      "h": "0e64b233da95",
+      "t": "**파일을 다시 보내기 전에 확인하세요.** OpenPencil 가이드에서는 복잡한 파일의 구성요소 일부가 달라질 수 있다고 안내하며, FigCraft 메모에는 Figma로 내보낼 때 빠지는 항목이 나와 있습니다. 원본은 보관하세요. Agent-Native Design은 테스트한 Figma 디자인 21개를 제목 텍스트 그대로 열었지만, 디자인이 어떻게 보이는지는 확인하지 않았습니다."
+    },
+    "cmp:figma:qa[2][2]": {
+      "h": "e818ccb1977c",
+      "t": "Figma 파일에 관한 OpenPencil 안내"
+    },
+    "cmp:figma:qa[3][0]": {
+      "h": "8e469c2ef467",
+      "t": "고객이 제 프로토타입을 클릭해 볼 수 있나요?"
+    },
+    "cmp:figma:qa[3][1]": {
+      "h": "d35105597bdd",
+      "t": "**Figma에서는 가능합니다. FigCraft에서는 일부만 가능합니다.** Figma에서는 변경 사항이 반영되는 링크를 만들 수 있습니다. FigCraft 문서에 따르면 오프라인에서 열리는 단일 파일로 내보낼 수 있지만 화면은 즉시 바뀌며 스크롤과 오버레이는 지원하지 않습니다. Agent-Native Design 문서에는 발표할 때 화면 간 링크가 작동한다고 나와 있지만, 테스트하지 않았습니다. OpenPencil에서는 아직 화면을 연결할 수 없습니다."
+    },
+    "cmp:figma:qa[3][2]": {
+      "h": "cbcb5707fecf",
+      "t": "FigCraft 프로토타입 기능 알아보기"
+    },
+    "cmp:figma:qa[4][0]": {
+      "h": "a992f1039602",
+      "t": "어떤 컴퓨터에서 실행할 수 있나요?"
+    },
+    "cmp:figma:qa[4][1]": {
+      "h": "1525038588f7",
+      "t": "FigCraft와 OpenPencil은 Mac, Windows, Linux용 데스크톱 앱이 있으며 브라우저에서도 실행됩니다. Figma는 Mac과 Windows용 데스크톱 앱이 있고 그 밖의 환경에서는 브라우저에서 사용할 수 있습니다. Agent-Native Design은 브라우저와 자체 데스크톱 앱에서 실행됩니다."
+    },
+    "cmp:figma:qa[4][2]": {
+      "h": "43a557ae7f9c",
+      "t": "OpenPencil 다운로드"
+    },
+    "cmp:figma:qa[5][0]": {
+      "h": "16ae8b29745e",
+      "t": "이 비교에 Penpot이 없는 이유는 무엇인가요?"
+    },
+    "cmp:figma:qa[5][1]": {
+      "h": "18b7a2691249",
+      "t": "Penpot은 팀에 적합한 훌륭한 오픈 소스 도구이며 프로토타입 기능도 있습니다. **Figma 파일을 바로 열 수는 없습니다.** 먼저 Figma 안의 플러그인으로 파일을 각각 변환해야 합니다. Figma 파일을 그대로 열 수 있는 앱을 선정했습니다."
+    },
+    "cmp:figma:qa[5][2]": {
+      "h": "a9723ba16b1a",
+      "t": "Penpot 방문하기"
+    },
+    "gr:alternatives/figma:Agent-Native Design:Performance.s": {
+      "h": "aa305bf95450",
+      "t": "로컬에서 실행했을 때 Agent-Native Design은 저희의 대형 디자인을 열고 복제했습니다. 하지만 PNG를 내보내려면 저희 설정에 포함되지 않은 브라우저 구성요소가 추가로 필요합니다. FigCraft 및 OpenPencil과 비교하려면 세 작업을 모두 측정해야 하므로 시간을 재지 않았습니다."
+    },
+    "gr:alternatives/figma:Agent-Native Design:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/figma:Agent-Native Design:User feedback.s": {
+      "h": "6c055688d199",
+      "t": "Agent-Native 팀 외부 사용자가 최근 직접 남긴 후기는 찾지 못했습니다."
+    },
+    "gr:alternatives/figma:Agent-Native Design:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "사용자 피드백이 너무 적습니다"
+    },
+    "gr:alternatives/figma:Figma:Performance.s": {
+      "h": "98bfb9f72a50",
+      "t": "인터넷 연결 없이 FigCraft와 OpenPencil의 시간을 측정했습니다. Figma는 파일을 온라인에 저장하므로, 측정 시간에는 서버와 인터넷 연결이 영향을 줍니다."
+    },
+    "gr:alternatives/figma:Figma:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/figma:OpenPencil:User feedback.s": {
+      "h": "3ff8c6866903",
+      "t": "OpenPencil 디자인 편집기에 관한 직접적인 의견을 10개 미만으로 확인해 사용자 피드백 등급을 매기지 않았습니다."
+    },
+    "gr:alternatives/figma:OpenPencil:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "사용자 피드백이 너무 적습니다"
+    }
+  }
+}

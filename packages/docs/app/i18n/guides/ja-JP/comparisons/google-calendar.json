@@ -1,0 +1,500 @@
+{
+  "units": {
+    "alt:google-calendar:lead": {
+      "h": "26f3d15255c4",
+      "t": "Google Calendar なら、すでに予定を共有できます。Thunderbird は、Google の予定をパソコンで表示できる無料のカレンダーアプリです。\n\n私たちは、同じカレンダーに対応する Agent-Native Calendar を作っています。**2つ目のアプリを開くと何ができるのか、Google Calendar だけで十分なのはどんなときでしょうか？**"
+    },
+    "alt:google-calendar:overview": {
+      "h": "c0503cb92edf",
+      "t": "Thunderbird は、Google の予定を表示できる無料のデスクトップカレンダーです。新しいアカウントは必要ありません。Agent-Native Calendar も同じカレンダーに対応しており、Mod で変更できます。\n\nまだアルファ版なので、大切な情報の入っていない Google アカウントでお試しください。顧客が予約を入れる場合や、予約を有料にしている場合、主にスマートフォンで予定を管理する場合は、Google Calendar から乗り換える理由は少ないでしょう。"
+    },
+    "alt:google-calendar:orig.intro": {
+      "h": "a7bc1c1e2104",
+      "t": "自宅や職場で予定を共有するために Google Calendar を使っている人は多く、無料版もあります。"
+    },
+    "alt:google-calendar:orig.slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Google Calendar で予約可能な時間を設定する Google のイラスト"
+    },
+    "alt:google-calendar:orig.slides[1].alt": {
+      "h": "e048e67111ed",
+      "t": "Google Calendar で予約をブロックするカレンダーを選ぶ Google のイラスト"
+    },
+    "alt:google-calendar:orig.slides[1].caption": {
+      "h": "1254f85f7f43",
+      "t": "有料プランが必要です。"
+    },
+    "alt:google-calendar:orig.rev.intro": {
+      "h": "5f27b72a1914",
+      "t": "Google Calendar では複数のカレンダーを重ねて表示できます。たとえば家族のカレンダーを自分のカレンダーと並べて表示すれば、予定を入れる前に重なりを確認できます。"
+    },
+    "alt:google-calendar:orig.rev.good[0]": {
+      "h": "df643e0796cf",
+      "t": "**家族で使えます。** カレンダーを作って共有すれば、歯医者の予約や学校の発表会をみんなで確認できます。以前使っていたものより「ずっと使いやすい」と話す人もいます。"
+    },
+    "alt:google-calendar:orig.rev.good[1]": {
+      "h": "f55b9123d049",
+      "t": "**通知で気づけます。** スマートフォンやパソコンにリマインダーが表示されます。"
+    },
+    "alt:google-calendar:orig.rev.good[2]": {
+      "h": "89939275e43d",
+      "t": "**ほかのアプリと連携できます。** アドオンがあり、開発者は独自のアプリを接続できます。Agent-Native Calendar も同じ仕組みで連携するため、カレンダーはそのままで試せます。"
+    },
+    "alt:google-calendar:orig.rev.bad[0]": {
+      "h": "60e8e9836225",
+      "t": "**知らない人から予定が追加されることがあります。** 迷惑な招待が予定として届く場合があります。知らない人からの招待をカレンダーに表示しないよう、設定で「Only if the sender is known」を選んでください。"
+    },
+    "alt:google-calendar:orig.rev.bad[1]": {
+      "h": "dc2f541c4b2f",
+      "t": "**無料アカウントでは使えない機能もあります。** 予約の支払いを受け付けるには、その機能が含まれる有料の Google プランが必要です。集中時間には、対応する職場または学校のアカウントが必要です。"
+    },
+    "alt:google-calendar:orig.rev.q[0].text": {
+      "h": "70a5693832da",
+      "t": "今は Google の共有カレンダーを使っています。以前の方法よりずっと使いやすいです。"
+    },
+    "alt:google-calendar:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:google-calendar:orig.rev.q[1].text": {
+      "h": "99c49f67f166",
+      "t": "仕事では Outlook、自宅では Google Calendar を使っていますが、HTTP 経由の同期はまったく安定しません。"
+    },
+    "alt:google-calendar:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:google-calendar:orig.rev.qa[0].q": {
+      "h": "72a90cd34c73",
+      "t": "Google Calendar を使わなくなったとき、予定を持ち出せますか？"
+    },
+    "alt:google-calendar:orig.rev.qa[0].a": {
+      "h": "8b1e26e2b75b",
+      "t": "はい。パソコンで設定を開き、カレンダーを .ics ファイルとしてエクスポートできます。ほとんどのカレンダーアプリで読み込めます。スマートフォンのアプリからはエクスポートできません。"
+    },
+    "alt:google-calendar:orig.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google のヘルプページ"
+    },
+    "alt:google-calendar:orig.rev.qa[1].q": {
+      "h": "4bec6ae07534",
+      "t": "Google Calendar で Outlook や iCloud のカレンダーを見られますか？"
+    },
+    "alt:google-calendar:orig.rev.qa[1].a": {
+      "h": "83400478d88a",
+      "t": "スマートフォンでは、Google Calendar に Outlook または Apple のアカウントを追加すると、予定を表示したり新しい予定を作成したりできます。パソコンでは、公開リンクを追加してカレンダーを表示することだけできます。非公開のカレンダーは、スマートフォンのアプリで使い、公開しないようにしてください。"
+    },
+    "alt:google-calendar:orig.rev.qa[1].sources[0]": {
+      "h": "9b21447b0e9e",
+      "t": "スマートフォンの Google Calendar"
+    },
+    "alt:google-calendar:orig.rev.qa[1].sources[1]": {
+      "h": "5a86abb089b1",
+      "t": "パソコンで公開カレンダーを追加する"
+    },
+    "alt:google-calendar:app:thunderbird.intro": {
+      "h": "467ba7586c8a",
+      "t": "Thunderbird は、Windows、Mac、Linux 向けの無料オープンソースのメール・カレンダーアプリです。カレンダーで Google の予定を表示、変更できます。"
+    },
+    "alt:google-calendar:app:thunderbird.slides[0].alt": {
+      "h": "b7021eff9ee4",
+      "t": "3つのカレンダーの予定を3色で表示した、Thunderbird カレンダーの週間表示"
+    },
+    "alt:google-calendar:app:thunderbird.slides[1].alt": {
+      "h": "1e0045b3a19c",
+      "t": "左にフォルダ、中央に注文一覧、右に開いた注文が表示された Thunderbird"
+    },
+    "alt:google-calendar:app:thunderbird.rev.intro": {
+      "h": "21ce742ff5c0",
+      "t": "Thunderbird のカレンダーには日、週、月の表示があり、横にタスクリストも表示できます。このレビューでは、標準搭載のカレンダーを取り上げます。\n\nThunderbird のデスクトップカレンダーと、開発元が別に提供する予約サービス Appointment は、機能が異なります。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[0]": {
+      "h": "c7c6c18c1fc1",
+      "t": "**Google の予定をそのまま使えます。** Thunderbird で Google の予定を表示、変更できるので、予定は Google Calendar に残ります。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[1]": {
+      "h": "ee6ade560ddb",
+      "t": "**新しいアカウントやサーバーは不要です。** デスクトップアプリは無料で、すでにお使いのアカウントで Windows、Mac、Linux に対応します。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[2]": {
+      "h": "d7f9e593587e",
+      "t": "**普段使いの表示とタスク機能がそろっています。** 日、週、複数週、月の表示、「Find Events」検索、タスクリストが標準で使えます。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[0]": {
+      "h": "9c0181a68bcf",
+      "t": "**アプリ内に予約ページはありません。** Thunderbird 自体から予約を受け付けることはできません。開発元が別に提供する Appointment サービスでは予約ページを作れますが、確認できるカレンダーは1つだけで、Thunderbird アカウントへのサインインが必要です。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[1]": {
+      "h": "08ef4f2f36b3",
+      "t": "**支払い、独自の質問、ゲストへの事前リマインダーには対応していません。** Appointment に支払い機能は見当たりませんでした。予約時にゲストに尋ねられるのは名前、メールアドレス、タイムゾーン、言語だけです。また、予約時にはゲストにメールが届きますが、ミーティング前には届きません。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[2]": {
+      "h": "33127df7e66f",
+      "t": "**スマートフォンで使える機能は限られます。** Thunderbird には Android アプリがありますが、iPhone アプリはまだ開発中です。通知を受け取るには、スマートフォンで Google Calendar を使い続けてください。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].q": {
+      "h": "b21cc89b4581",
+      "t": "Thunderbird はスマートフォンで使えますか？"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].a": {
+      "h": "bc1067ecf080",
+      "t": "Thunderbird には Android アプリがありますが、iPhone アプリはまだ開発中です。通知や予約ページには、スマートフォンで Google Calendar を使い続けてください。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "dcdc70122bc4",
+      "t": "Thunderbird for Android"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].q": {
+      "h": "8b14fcdc1b98",
+      "t": "Thunderbird から予約を受け付けられますか？"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].a": {
+      "h": "ecfce68d0151",
+      "t": "カレンダーアプリ自体からは受け付けられません。開発元が別に提供する Appointment サービスでは、接続したカレンダーを1つ確認する予約ページを作れます。Thunderbird アカウントへのサインインが必要です。支払い機能や独自の質問を追加する方法は見当たりませんでした。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "f6c126d85236",
+      "t": "Thunderbird Appointment"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].sources[1]": {
+      "h": "93a71efc63cd",
+      "t": "Appointment の予約方式"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].q": {
+      "h": "0861eceefcd9",
+      "t": "家族は共有カレンダーを引き続き見られますか？"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].a": {
+      "h": "e6f2e569e418",
+      "t": "はい。Google Calendar にカレンダーを残しておけば、共有設定もそのままです。Thunderbird で同じ予定をパソコンに表示できます。"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].sources[0]": {
+      "h": "810815415b65",
+      "t": "Thunderbird のカレンダーの種類"
+    },
+    "alt:google-calendar:app:calendar.intro": {
+      "h": "5330ef01707d",
+      "t": "Agent-Native Calendar は、Google Calendar と連携する無料のカレンダーです。アルファ版とは、開発初期のバージョンを指します。"
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "f00538e19e98",
+      "t": "下部に3つのおすすめの集中時間枠が表示された、Agent-Native Calendar の週間表示"
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "7d6604f99e56",
+      "t": "Focus Blocks Mod を使用して表示しています。"
+    },
+    "alt:google-calendar:app:calendar.rev.intro": {
+      "h": "09cf945c4bfe",
+      "t": "私たちは Agent-Native Calendar を作っています。このレビューでは、**オープンソース版とは別の新しいウェブアプリ**を取り上げます。"
+    },
+    "alt:google-calendar:app:calendar.rev.good[0]": {
+      "h": "cbdc0218d61c",
+      "t": "**Google Calendar をそのまま使えます。** 私たちの紹介ページによると、変更内容は Google Calendar と同期されます。"
+    },
+    "alt:google-calendar:app:calendar.rev.good[1]": {
+      "h": "05d13991af91",
+      "t": "**家族は何も変える必要がありません。** 共有設定は Google Calendar にあるため、共有カレンダーはそのまま共有されます。"
+    },
+    "alt:google-calendar:app:calendar.rev.good[2]": {
+      "h": "0c2eca2c132c",
+      "t": "**ゲストが時間を選べます。** 私たちの紹介ページによると、ゲストは予約可能な時間から選べます。"
+    },
+    "alt:google-calendar:app:calendar.rev.bad[0]": {
+      "h": "66238042b524",
+      "t": "**有料予約を受け付ける前に確認してください。** Agent-Native Calendar で支払いを受け取れるか、ゲストに独自の質問ができるかは確認できませんでした。"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].q": {
+      "h": "a0004c7e5575",
+      "t": "家族は共有カレンダーを引き続き見られますか？"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].a": {
+      "h": "2aa31385dde4",
+      "t": "はい。予定は Google Calendar に残り、共有設定もそこにあります。家族が何かをインストールしたり、アプリを変えたことを知ったりする必要はありません。"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google のヘルプページ"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].q": {
+      "h": "3f40664252c7",
+      "t": "スマートフォンで引き続きリマインダーを受け取れますか？"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].a": {
+      "h": "165df2363531",
+      "t": "はい。Google Calendar アプリをインストールしたままにして、必要なカレンダーの通知がオンになっているか確認してください。"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google のヘルプページ"
+    },
+    "alt:google-calendar:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "Thunderbird を見る"
+    },
+    "alt:google-calendar:cred[0].text": {
+      "h": "5a239dc424ef",
+      "t": "Google Calendar の画像：有料プランが必要です。"
+    },
+    "alt:google-calendar:cred[1].text": {
+      "h": "851a3db30e64",
+      "t": "Agent-Native Calendar の画像：Focus Blocks Mod を使用して表示しています。"
+    },
+    "cmp:google-calendar:takeaway": {
+      "h": "cf761b92ade0",
+      "t": "Google の予定を使える無料のデスクトップカレンダーをお探しなら、まずは **Thunderbird を試してみてください**。Agent-Native Calendar の Mod に興味があり、大切な情報が入っていない Google アカウントをお持ちなら、Agent-Native Calendar もお試しいただけます。お客様との予定を予約してもらう場合や、予約料金を請求する場合、スマートフォンで予定を管理する場合は、Google Calendar をお使いください。"
+    },
+    "cmp:google-calendar:method": {
+      "h": "c42bc652954a",
+      "t": "Google Calendar の情報は、Google のヘルプページに基づいています。このページでは、新しい Agent-Native Calendar のウェブアプリを紹介します。Focus Blocks Mod の情報は、公開されている画像に基づいています。確認できなかった内容には「不明」と記載しています。不明な点が多いため、機能の評価は付けていません。テスト用に作成した、繰り返し予定を含むカレンダーファイル4つは、Agent-Native Calendar に読み込めませんでした。アプリには、代わりに Google Calendar から読み込むよう案内されました。繰り返し予定を含まないファイル2つは読み込めました。Agent-Native Calendar は当社が開発しています。Thunderbird については、開発元のコードをもとに、現在の安定版に含まれる無料のデスクトップカレンダーを評価しています。Appointment は、開発元が提供する別のサインイン式予約サービスとしてのみ紹介しています。画像を確認するため、Linux で Thunderbird 153.9 の長期サポート版を開き、架空のメールと予定を使いました。アカウントには接続しておらず、機能のテストもしていません。\n\nこのページのユーザーレビューの分類には、Gemini モデルを使用しました。開発元の Google は Google Calendar も開発しています。\n\nGoogle Calendar は Google LLC の商標です。このガイドは Google の後援を受けておらず、Google との提携関係もありません。"
+    },
+    "cmp:google-calendar:row:views.note": {
+      "h": "8f4b346f3235",
+      "t": "Google Calendar では、3種類すべての表示を利用できます。Agent-Native Calendar では、日、週、月の表示を利用できます。Thunderbird では、日、週、複数週、月の表示を利用できます。"
+    },
+    "cmp:google-calendar:row:create-events.note": {
+      "h": "9a3113f17f3e",
+      "t": "Google Calendar では、メールアドレスがあれば誰でもゲストとして追加でき、ゲストには新しい招待メールが届きます。Agent-Native Calendar でも、メールアドレスでゲストを招待できます。Thunderbird では、予定にゲストを追加してメールを送信できます。"
+    },
+    "cmp:google-calendar:row:other-calendars.note": {
+      "h": "154c6194f084",
+      "t": "Google Calendar のスマートフォンアプリでは、これらのカレンダーを表示したり、予定を追加したりできます。パソコンでは、公開されているカレンダーに限り、リンクから追加できます。Agent-Native Calendar では、iCloud や Outlook のリンクを含め、共有リンクから他のカレンダーを追加できます。Thunderbird では、一般的なカレンダー規格の CalDAV を使うカレンダーや、リンクで共有されたカレンダーを追加できます。"
+    },
+    "cmp:google-calendar:row:google-events.note": {
+      "h": "8ead3f91a5c6",
+      "t": "当社の掲載情報によると、Agent-Native Calendar は Google Calendar と変更内容を同期できます。Thunderbird では、アドオンなしで Google の予定を表示、変更できます。予定は Google Calendar に保存されます。"
+    },
+    "cmp:google-calendar:row:find-time.note": {
+      "h": "b436b3594674",
+      "t": "Google Calendar では、ゲストが共有したスケジュールを比較できます。Agent-Native Calendar では、接続したカレンダーから空いている時間を探します。Thunderbird では、ゲストを招待すると、相手のカレンダーで情報が共有されている場合に、複数人の空き時間と予定ありの時間を1つの表で確認できます。全員の都合が合う時間を探せます。"
+    },
+    "cmp:google-calendar:row:search-events.note": {
+      "h": "0a221692f129",
+      "t": "Google Calendar の検索では、検索語句を使って過去と今後の予定を探せます。Agent-Native Calendar では、コマンドバーから予定を検索できます。Thunderbird では、「Find Events」パネルからカレンダーを検索できます。"
+    },
+    "cmp:google-calendar:row:time-zones.note": {
+      "h": "98473c534b13",
+      "t": "Google Calendar では、現地のタイムゾーンで予定が表示されます。Agent-Native Calendar では、カレンダーのタイムゾーンを設定したり、自動設定に戻したりできます。Thunderbird では、予定のタイムゾーンが保存されます。カレンダーのタイムゾーンは、自動または手動で設定できます。"
+    },
+    "cmp:google-calendar:row:tasks.note": {
+      "h": "19c7dbf2d43c",
+      "t": "Google Calendar では、予定と一緒にタスクを管理できます。Thunderbird では、カレンダーの横にタスクリストが表示されます。タスクは、対応するカレンダーに保存できます。Agent-Native Calendar には、タスクリストが見当たりませんでした。"
+    },
+    "cmp:google-calendar:row:booking.note": {
+      "h": "645507984144",
+      "t": "無料の個人用 Google アカウントでは、予約ページを1つ利用できますが、Workspace Frontline と Essentials には予約ページが含まれていません。当社の掲載情報によると、Agent-Native Calendar では、予約可能な時間からゲストが選べます。Thunderbird のデスクトップカレンダーには予約ページがありません。開発元の別サービスである Appointment では予約ページを作成でき、Thunderbird アカウントでのサインインが必要です。"
+    },
+    "cmp:google-calendar:row:conflicts.note": {
+      "h": "2c3dcc5a04a4",
+      "t": "Google Calendar では、Google One Premium や Workspace Business Standard など、一部のプランでこの機能を利用できます。Agent-Native Calendar は、予約時間を探す際に接続済みカレンダーを確認します。Thunderbird のデスクトップカレンダーには、カレンダーを確認する予約ページがありません。開発元の別サービスである Appointment は、予約ページに紐づいた1つのカレンダーを確認します。"
+    },
+    "cmp:google-calendar:row:location.note": {
+      "h": "8cf8de4d5176",
+      "t": "Google では、Business Standard や Education など、一部の Workspace プランで勤務場所を設定できます。無料の個人用アカウントでは利用できません。Agent-Native Calendar にも勤務場所の設定があります。Thunderbird には勤務場所の設定が見当たりませんでした。"
+    },
+    "cmp:google-calendar:row:focus.note": {
+      "h": "9256b6092777",
+      "t": "Google では、Workspace Business Standard など、一部の職場・学校向けプランで集中時間を設定できます。会議を自動的に断ることもできます。公開画像には、Agent-Native Calendar の Focus Blocks Mod が空き時間を提案する様子が掲載されています。この Mod は試していません。Thunderbird には、会議を自動的に断る集中時間の機能が見当たりませんでした。"
+    },
+    "cmp:google-calendar:row:guest-reminders.note": {
+      "h": "a4d57bc35217",
+      "t": "Google Calendar では、Google One Premium や Workspace Business Standard など、一部のプランでこれらの通知を送信できます。Agent-Native Calendar は、予約した人にリマインダーをメールで送信します。Thunderbird のデスクトップカレンダーには予約ページがありません。Appointment では、予約時と予約変更時にゲストへメールを送信します。Appointment には、会議前のリマインダーメールが見当たりませんでした。"
+    },
+    "cmp:google-calendar:row:questions.note": {
+      "h": "f90eba39ed98",
+      "t": "Agent-Native Calendar の予約ページでも、独自の質問を設定できます。Google Calendar では、予約ページに質問を追加できます。Workspace Frontline と Essentials には予約ページが含まれていません。Thunderbird のデスクトップカレンダーには予約ページがありません。Appointment で予約する人に尋ねられるのは、名前、メールアドレス、タイムゾーン、言語だけです。独自の質問を設定する項目はありません。"
+    },
+    "cmp:google-calendar:row:payments.note": {
+      "h": "cbec70e4f702",
+      "t": "Google Calendar では、Business Standard など一部の Workspace プランで支払いを受け付けられますが、Google One では利用できません。Agent-Native Calendar、Thunderbird のデスクトップカレンダー、別サービスの Appointment には、支払い方法が見当たりませんでした。"
+    },
+    "cmp:google-calendar:row:phone.note": {
+      "h": "39dd927cf7ca",
+      "t": "Google Calendar には iPhone と Android のアプリがあります。Agent-Native Calendar には専用のスマートフォンアプリがありません。Thunderbird には Android アプリがありますが、iPhone アプリはまだ開発中です。通知を受け取るには、スマートフォンで Google Calendar をお使いください。"
+    },
+    "cmp:google-calendar:fb[0].love": {
+      "h": "e9b8a2bab1de",
+      "t": "**カレンダーの共有。** あるユーザーは、共有 Google Calendar が以前使っていたものより「ずっと使いやすい」と述べています。"
+    },
+    "cmp:google-calendar:fb[0].miss": {
+      "h": "8be37ca07b0a",
+      "t": "**Outlook との同期。** 職場で Outlook、自宅で Google Calendar を使うあるユーザーは、HTTP 経由で2つを同期すると「まったく信頼できない」と述べています。"
+    },
+    "cmp:google-calendar:fb[0].q[0].text": {
+      "h": "70a5693832da",
+      "t": "今は Google カレンダーを共有しています。以前の方法よりずっと使いやすいです。"
+    },
+    "cmp:google-calendar:fb[0].q[0].source": {
+      "h": "aa5374dcd3d6",
+      "t": "Hacker News、2025年4月"
+    },
+    "cmp:google-calendar:fb[0].q[1].text": {
+      "h": "99c49f67f166",
+      "t": "職場では Outlook、自宅では Google Calendar を使っています。HTTP 経由で同期すると、まったく信頼できません。"
+    },
+    "cmp:google-calendar:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:google-calendar:qa[0][0]": {
+      "h": "3c5444d9e77a",
+      "t": "パソコンで Google Calendar の代わりに Thunderbird を使えますか？"
+    },
+    "cmp:google-calendar:qa[0][1]": {
+      "h": "ade6e6e3fd46",
+      "t": "**自分のカレンダーなら使えます。** Thunderbird では、アドオンなしで Google の予定を表示、変更できます。予約ページを使うには、開発元の別サービスである Appointment が必要で、Thunderbird アカウントでのサインインが求められます。支払い方法や独自の質問を設定する方法は見当たりませんでした。"
+    },
+    "cmp:google-calendar:qa[0][2]": {
+      "h": "8895db7ff26f",
+      "t": "Google カレンダーに関する Thunderbird のコード"
+    },
+    "cmp:google-calendar:qa[1][0]": {
+      "h": "8ed13384f956",
+      "t": "Google Calendar の予定は移せますか？"
+    },
+    "cmp:google-calendar:qa[1][1]": {
+      "h": "347f806312ba",
+      "t": "Google Calendar はそのままお使いいただけます。当社の掲載情報によると、Agent-Native Calendar は Google Calendar と変更内容を同期します。"
+    },
+    "cmp:google-calendar:qa[1][2]": {
+      "h": "97649dff5065",
+      "t": "アプリと Mod の Agent-Native Calendar"
+    },
+    "cmp:google-calendar:qa[2][0]": {
+      "h": "c26f3aa56cb4",
+      "t": "Agent-Native Calendar は無料の Calendly 代替サービスですか？"
+    },
+    "cmp:google-calendar:qa[2][1]": {
+      "h": "774483c9317b",
+      "t": "当社の掲載情報によると、ゲストは予約可能な時間から選べます。無料の個人用 Google アカウントには予約ページが1つ含まれているので、まずはそちらをお試しください。"
+    },
+    "cmp:google-calendar:qa[2][2]": {
+      "h": "903a4e0d600e",
+      "t": "Google の無料・有料予約ページに含まれる機能"
+    },
+    "cmp:google-calendar:qa[3][0]": {
+      "h": "a7d602cc58ab",
+      "t": "Outlook または iCloud のカレンダーを追加できますか？"
+    },
+    "cmp:google-calendar:qa[3][1]": {
+      "h": "cac38aae6f95",
+      "t": "**Google Calendar のスマートフォンアプリなら追加できます。** Outlook または Apple のアカウントを追加すると、予定を表示したり、新しい予定を作成したりできます。パソコンでは、公開されているカレンダーに限り、リンクから追加できます。このためだけに非公開のカレンダーを公開しないでください。Agent-Native Calendar の動作は確認できていません。"
+    },
+    "cmp:google-calendar:qa[3][2]": {
+      "h": "996fc70b3ada",
+      "t": "Google Calendar アプリで Outlook と Apple のアカウントを使う"
+    },
+    "cmp:google-calendar:qa[4][0]": {
+      "h": "46750ee72253",
+      "t": "Agent-Native Calendar からどんな情報が見えますか？"
+    },
+    "cmp:google-calendar:qa[4][1]": {
+      "h": "ffa70babd091",
+      "t": "**カレンダーの一覧、予定の詳細、空き時間です。** 当社のプライバシーポリシーによると、これらの情報を販売したり、広告に使ったり、汎用 AI モデルのトレーニングに使ったりすることはありません。Google アカウントからアクセスを取り消せます。"
+    },
+    "cmp:google-calendar:qa[4][2]": {
+      "h": "3b497187f026",
+      "t": "Agent-Native による Google データの取り扱い"
+    },
+    "cmp:google-calendar:qa[5][0]": {
+      "h": "e3b08a993a85",
+      "t": "Google Calendar で迷惑な招待を止めるにはどうすればよいですか？"
+    },
+    "cmp:google-calendar:qa[5][1]": {
+      "h": "1927f68c1c12",
+      "t": "**Google Calendar の設定で、招待を追加する条件を「送信者がわかっている場合のみ」に設定します。** Google が既知と判断しない送信者からの招待は、メールに残り、カレンダーには表示されません。この設定は Google アカウントに紐づいているため、別のカレンダーアプリを使っていても、Google アカウントで変更してください。"
+    },
+    "cmp:google-calendar:qa[5][2]": {
+      "h": "dcd03b86bc7f",
+      "t": "Google Calendar の招待設定"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Compatibility.s": {
+      "h": "09e98df6c482",
+      "t": "繰り返し予定を含むカレンダーファイル4つを Agent-Native Calendar に読み込めませんでした。ファイルの評価は、他の人が公開したファイルについてのみ行います。"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Development.s": {
+      "h": "df30ffb7aaad",
+      "t": "Agent-Native Desktop の Calendar アプリについて、完全なリリース履歴を確認できませんでした。"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開情報なし"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Features.s": {
+      "h": "13e68b0c5cbd",
+      "t": "予約リマインダーやカレンダー間の予定の重複確認など、評価に必要な機能を十分に確認できませんでした。"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Features.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Overall.s": {
+      "h": "878efe458512",
+      "t": "Agent-Native Calendar の機能、ファイル互換性、開発状況を評価できなかったため、総合評価はありません。"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Overall.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
+      "h": "46c7ff17af4a",
+      "t": "これらのアプリの計測はまだ行っていません。Google Calendar は Google のサーバーと連携するため、公平に比較するには、インターネット接続が結果を左右しないようにする必要があります。"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
+      "h": "7d54035ebbb5",
+      "t": "Agent-Native Calendar のユーザー評価を付けるために必要な、実際の利用者10人分の意見を確認できていません。"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "レビュー不足"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Compatibility.s": {
+      "h": "eec26c33b272",
+      "t": "繰り返し予定やタイムゾーンの情報を保ったまま Google Calendar に戻せるか判断するには、確認したカレンダーファイルが不足しています。"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
+      "h": "61e760518cfc",
+      "t": "Google の発表だけでは、確認した各月にウェブ版 Calendar へどの更新が反映されたか分かりません。"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開情報なし"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
+      "h": "46c7ff17af4a",
+      "t": "これらのアプリの計測はまだ行っていません。Google Calendar は Google のサーバーと連携するため、公平に比較するには、インターネット接続が結果を左右しないようにする必要があります。"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:Performance.s": {
+      "h": "61eeb63d42b2",
+      "t": "Thunderbird は Linux でのみ試したため、Mac の Google Calendar とは公平に比較できませんでした。"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:User feedback.s": {
+      "h": "91f8ff25b070",
+      "t": "Thunderbird のユーザー評価を採点するために必要な、実際に使ったユーザーからの意見を 10 件確認できていません。"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    }
+  }
+}
