@@ -298,10 +298,10 @@ export const photoshopAlternatives: AlternativesGuide = {
     },
     gimp: {
       intro:
-        "GIMP is a free photo editor for Linux, Windows and macOS with its own plug-ins and scripting.",
+        "GIMP is a free photo editor for Linux, Windows and macOS with its own plug-ins and scripting. We tried GIMP 3.2.2 on Linux. The Mac and Windows versions weren’t tried.",
       review: {
         intro:
-          "**GIMP is the established free choice if you want a desktop photo editor and do not want a subscription.** We tried GIMP 3.2.2 on Linux. The Mac and Windows versions weren’t tried.",
+          "**GIMP is the established free choice if you want a desktop photo editor and do not want a subscription.**",
         good: [
           "**There is no editor subscription to keep paying.** GIMP is community-driven free software under the GPL, and its makers list it for Linux, Windows and macOS.",
           "**Masks and filters stay editable in GIMP’s own format.** In our test, a painted mask could be painted again after saving and reopening, and filters could still be hidden, reordered and edited.",
