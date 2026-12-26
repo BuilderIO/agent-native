@@ -120,7 +120,7 @@ function Points({
 
 function Questions({ items }: { items: AppReviewText["questions"] }) {
   return (
-    <div className={"min-w-0 pt-5 lg:col-start-1 " + rule}>
+    <div className={"min-w-0 pt-5 max-lg:order-7 lg:col-start-1 " + rule}>
       <h4 className={heading + " mb-1"}>{copy.questions}</h4>
       <div className="min-w-0 [&>details:last-child]:border-b-0">
         {items.map(({ q, a, sources }) => (
@@ -285,7 +285,9 @@ export function AppReview({
       id={heard ? undefined : feedbackId}
       className={
         "min-w-0 scroll-mt-32 " +
-        (hasGallery ? "lg:mb-6" : "lg:col-start-2 lg:row-start-1")
+        (hasGallery
+          ? "max-lg:order-1 lg:mb-6"
+          : "lg:col-start-2 lg:row-start-1")
       }
       onClick={(event) => {
         // The User feedback grade goes to the quotes and opens the rest. A
@@ -302,7 +304,8 @@ export function AppReview({
     <div
       id={feedbackId}
       className={
-        "min-w-0 scroll-mt-32 " + (hasGallery ? "lg:mt-6" : "lg:col-start-2")
+        "min-w-0 scroll-mt-32 " +
+        (hasGallery ? "max-lg:order-5 lg:mt-6" : "lg:col-start-2")
       }
     >
       <h4 className={heading + " mb-2.5"}>{copy.feedback}</h4>
@@ -328,7 +331,15 @@ export function AppReview({
       {hasGallery ? (
         <div className="contents lg:col-start-1 lg:row-start-1 lg:block">
           {gradesBlock}
-          <VerdictText verdict={text} />
+          {text.intro && (
+            <p className={body + " max-lg:order-2"}>
+              <Highlights text={text.intro} />
+            </p>
+          )}
+          <GoodAndBad
+            verdict={text}
+            className="min-w-0 max-lg:order-4 max-lg:[&>div:first-child]:mt-0"
+          />
           {feedbackBlock}
           {actionsBlock}
         </div>
@@ -343,7 +354,7 @@ export function AppReview({
         </>
       )}
       {hasGallery && (
-        <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:self-stretch">
+        <div className="min-w-0 max-lg:order-3 lg:col-start-2 lg:row-start-1 lg:self-stretch">
           <div
             ref={galleryRef}
             className={galleryFits ? "lg:sticky lg:top-[130px]" : undefined}
@@ -354,7 +365,7 @@ export function AppReview({
       )}
       <MoreQuotes
         {...quotes}
-        className={"pt-5 lg:col-span-2 lg:grid-cols-2 " + rule}
+        className={"pt-5 max-lg:order-6 lg:col-span-2 lg:grid-cols-2 " + rule}
       />
       {text.questions.length > 0 && <Questions items={text.questions} />}
     </div>

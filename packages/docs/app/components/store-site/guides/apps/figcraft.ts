@@ -13,6 +13,7 @@ const fc =
 
 export const figcraft: AppGuide = {
   id: "figcraft",
+  opensWithClip: true,
   name: "FigCraft",
   path: "/apps/reviews/figcraft/",
   title: "FigCraft review 2027: Can it replace Figma?",
