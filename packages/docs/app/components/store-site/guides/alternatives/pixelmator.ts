@@ -197,7 +197,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       intro:
         "PhotoCraft is a free editor for Mac, Windows and Linux, laid out so a Photoshop user can sit down and start.",
       unique:
-        "The city name on our poster stayed editable in Photoshop after we changed it in **PhotoCraft’s Mac app** and saved a PSD.",
+        "In **PhotoCraft’s Mac app**, we changed the city name on a poster and saved a PSD. The text was still editable in Photoshop.",
       good: "PhotoCraft’s documentation describes how to edit in CMYK for print and run recorded steps over a folder of images. **It also lists a pen tool for logos and a version for older Intel Macs.**",
       bad: "**Its makers call it early alpha, so save often and keep copies.** In the Mac app, one click left much of the background around an owl. There's also no AI enlarging. If you never learned Photoshop, all those panels can feel like more than you asked for.",
       slides: [
@@ -215,7 +215,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         intro:
           "PhotoCraft looks and works a lot like Photoshop. We tested the Mac app. Get installs the web edition.",
         good: [
-          "**A teammate can still edit your type in Photoshop.** We changed NICE to LYON in PhotoCraft’s Mac app and the saved PSD kept the city name as live text.",
+          "**You can send editable type back to Photoshop.** We changed a city name in PhotoCraft’s Mac app. Photoshop could still edit the text in the saved PSD.",
           "**It does more for print and repeat work.** Its documentation covers editing in CMYK, and recording a set of steps to run over a folder. Some Photoshop actions won't load fully.",
           "**It runs almost anywhere.** There are versions for Windows, Linux and both Intel and Apple silicon Macs.",
         ],
