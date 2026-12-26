@@ -15,9 +15,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "PhotoCraft is in early alpha. Save often and keep your original PSDs, because some files look different in PhotoCraft than in Photoshop.",
   ],
   figcraft: [
-    "FigCraft is a free, open-source design tool for websites and apps. Lay out a whole page on one canvas, and use auto layout to keep photos, headings and buttons evenly spaced as the content changes.",
-    "Say you’re designing a travel page. Give each trip its own card, turn on wrapping, then narrow the page to see the cards fall into fewer columns. Make the Book button a component, and a new color on the main one reaches every copy.",
-    "FigCraft works offline, and you can start without an account. Keep your original Figma files, because some designs look different in FigCraft than in Figma.",
+    "FigCraft is a free, open-source tool for designing websites and apps offline. It’s a good fit if you work alone and want to try a clickable prototype before writing code.",
+    "On a travel page, auto layout can keep cards evenly spaced and wrap them into fewer columns as the page narrows. Make the Book button a component, and a new color on the main one reaches every copy.",
+    "You can start without an account. Keep your original Figma files, because some designs look different in FigCraft than in Figma.",
   ],
   hyperframes: [
     "HyperFrames is a free, open-source tool that turns web pages into videos. You combine footage, sound and captions with graphics built in HTML, CSS and JavaScript, or ask an AI agent to make the changes.",
@@ -196,9 +196,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "This web edition can’t use fonts installed on your computer. Check line breaks and symbols in imported slides, and rehearse any video or complex animations on the computer you’ll present from.",
   ],
   gridcraft: [
-    "GridCraft is a free spreadsheet editor for people who work on Excel files on their own. This web edition downloads a new copy when you save.",
-    "Enter a month of sales, add up the figures for each product and chart the totals. If a column shows # signs, try widening it first. A substitute font can take up more space.",
-    "Clear filters before deleting rows or you could lose hidden rows too. GridCraft can’t run Excel macros, and saving as .xlsx strips them from the copy. Keep the original workbook.",
+    "GridCraft is a free spreadsheet editor for people who work on Excel files on their own. Saving downloads a new copy.",
+    "Use formulas and charts to compare monthly sales or plan a budget. If a substitute font leaves a column full of # signs, try widening it.",
+    "Clear filters before deleting rows or you could lose hidden rows too. Keep the original workbook because GridCraft can’t run Excel macros and saving as .xlsx strips them from the copy.",
   ],
   memos: [
     "Memos is a private notebook for short notes and attachments on one Mac. Notes appear in a feed, so you can write without choosing a folder first.",
@@ -290,7 +290,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   mailcraft: [
     "MailCraft brings the classic Outlook layout to Apps and Mods: mail, appointments, contacts and tasks in one window with sample messages already loaded. Browse the folder list and reading pane, open your calendar, and see how a busy inbox looks before you commit to anything.",
-    "You can import mail you saved as .eml or .mbox files and read it on your computer. This version can’t connect to a live Gmail or Outlook account, so it won’t send or receive mail. For that, get MailCraft’s separate free desktop app for Windows, Mac or Linux from its maker.",
+    "You can import mail you saved as .eml or .mbox files and read it on your computer, but this version can’t connect to a live Gmail or Outlook account or send mail. For that, get MailCraft’s separate free desktop app for Windows, Mac or Linux from its maker.",
   ],
   "open-webui": [
     "Open WebUI is a chat workspace where you choose the model behind your answers. Run a model on your own computer, or connect a provider you already use, and switch models mid-chat without starting a new thread.",
