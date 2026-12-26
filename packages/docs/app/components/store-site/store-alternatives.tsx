@@ -1493,14 +1493,19 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <GradeTable
           products={products}
           {...(page.featureNames ? { matrixLive: true } : {})}
+          notice={
+            page.separateTests
+              ? english
+                ? page.separateTests.sentence
+                : t("speed.separateTests", {
+                    shared: page.separateTests.shared,
+                    other: page.separateTests.other,
+                    extra: page.separateTests.extra,
+                  })
+              : undefined
+          }
           notes={[
             page.fieldwork?.trial?.pairedGradeNotice,
-            page.separateTests &&
-              t("speed.separateTests", {
-                shared: page.separateTests.shared,
-                other: page.separateTests.other,
-                extra: page.separateTests.extra,
-              }),
             ...(page.timedVersions ?? []).flatMap(({ others, ...version }) => {
               if (!others) return [t("speed.timedVersion", version)];
               if (page.locale === "en-US") return [];

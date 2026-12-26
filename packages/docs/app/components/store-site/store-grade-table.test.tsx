@@ -16,12 +16,18 @@ import {
 } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { methodologyMarkdown } from "./benchmark-methodology";
-import { inPageOrder, reviews } from "./guides";
+import {
+  alternativesGuide,
+  inPageOrder,
+  reviewOriginal,
+  reviews,
+} from "./guides";
 import { comparedFiles, standardFor } from "./guides/formats";
 import { alternatives } from "./store-alternatives-data";
 import { options, priceGrade, prices } from "./store-comparison-sources";
 import { EvenIcon } from "./store-even-icon";
 import { fileGrade, guideScore } from "./store-file-results";
+import { separateTests } from "./store-fieldwork";
 import { display, letterGrade } from "./store-grade";
 import { gradePanels, PreviewGrades } from "./store-grade-preview";
 import type { GradeReasons } from "./store-grade-reasons";
@@ -1828,4 +1834,132 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
       /^Pour le moment, Performance ne compte pas/,
     ),
   ).toBeNull();
+});
+
+it("shows a visible separate-tests note right under the grade table on AutoCAD and InDesign", () => {
+  for (const [slug, expected] of [
+    [
+      "autocad",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac.",
+    ],
+    [
+      "indesign",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Scribus was tested on Linux, Adobe InDesign and DesignCraft on a Mac.",
+    ],
+  ] as const) {
+    const guide = alternatives.find((entry) => entry.slug === slug);
+    assert(guide);
+    const { originalScores, rows, fieldwork } = guideScores(guide);
+    assert(fieldwork?.trial);
+    const note = separateTests(
+      fieldwork.trial,
+      fieldwork.additionalTrials ?? [],
+    )?.sentence;
+    expect(note).toBe(expected);
+    const products = [
+      originalGrades(guide.name, guide.name, "", originalScores, "r0"),
+      ...guide.apps.map((app) => {
+        const row = rows.find((item) => item.id === app.id);
+        return appGrades(
+          app,
+          row?.app ?? app.name,
+          row,
+          fieldwork,
+          "r-" + app.id,
+        );
+      }),
+    ];
+    const view = render(<GradeTable products={products} notice={note} />);
+    const table = view.container.querySelector("table");
+    const noticeEl = Array.from(view.container.querySelectorAll("p")).find(
+      (el) => el.textContent === expected,
+    );
+    assert(table && noticeEl);
+    // Notice sits visibly outside the collapsed "About these grades" disclosure.
+    expect(noticeEl.closest("details")).toBeNull();
+  }
+});
+
+it("never says a graded app has no speed grade on any comparison or review panel", () => {
+  for (const guide of alternatives) {
+    const { originalScores, rows, fieldwork } = guideScores(guide);
+    const trials = [
+      ...(fieldwork?.trial ? [fieldwork.trial] : []),
+      ...(fieldwork?.additionalTrials ?? []),
+    ];
+    if (!trials.length) continue;
+    const outside = alternativesGuide(guide.slug)?.outside ?? [];
+    const products = [
+      originalGrades(guide.name, guide.name, "", originalScores, "r0"),
+      ...[...guide.apps, ...outside].map((app) => {
+        const row = rows.find((item) => item.id === app.id);
+        return appGrades(
+          app,
+          row?.app ?? app.name,
+          row,
+          fieldwork,
+          "r-" + app.id,
+        );
+      }),
+    ];
+    for (const product of products) {
+      if (product.cells[2]?.value == null) continue;
+      const panel = gradePanels({ product, products, trials }).find(
+        (item) => item.label === "Performance",
+      );
+      const text = render(<>{panel?.panel}</>).container.textContent ?? "";
+      expect(text, guide.slug + " / " + product.name).not.toContain(
+        "has no speed grade",
+      );
+      if (guide.slug === "indesign" && product.name === "Scribus") {
+        expect(text).toContain("DesignCraft");
+        expect(text).toContain("Scribus");
+      }
+    }
+  }
+  for (const rev of reviews) {
+    const report = reviewReport(rev);
+    const original = reviewOriginal(rev);
+    const own = appGrades(
+      { id: rev.id, name: rev.name, icon: "" },
+      rev.name,
+      report.score,
+      undefined,
+      "r1",
+    );
+    const originalProduct = originalGrades(
+      original.name,
+      original.name,
+      "",
+      report.originalScores,
+      "r0",
+    );
+    if (report.originalSpeedHref && originalProduct.cells[2]) {
+      originalProduct.cells[2] = {
+        ...originalProduct.cells[2],
+        performanceHref: report.originalSpeedHref,
+      };
+    }
+    const products = [own, originalProduct];
+    for (const product of products) {
+      if (product.cells[2]?.value == null) continue;
+      const panel = gradePanels({
+        product,
+        products,
+        trials: report.panelTrials,
+      }).find((item) => item.label === "Performance");
+      const text = render(<>{panel?.panel}</>).container.textContent ?? "";
+      expect(text, "reviews/" + rev.id + " / " + product.name).not.toContain(
+        "has no speed grade",
+      );
+      if (
+        (rev.id === "librecad" || rev.id === "qcad") &&
+        product.name === "AutoCAD"
+      ) {
+        expect(text).toContain("CADCraft");
+        expect(text).toContain("separate test");
+        expect(panel?.href).toBe("/apps/alternatives/autocad/#performance");
+      }
+    }
+  }
 });
