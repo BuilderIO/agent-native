@@ -22,7 +22,9 @@ import {
   livePageWithUnseenWrites,
   updateToPage,
 } from "../server/lib/live-page.js";
+import { otherEditorSeenAt } from "../server/lib/open-editors.js";
 import {
+  addsOnlyTo,
   bodyHoldsChanges,
   withoutChange,
 } from "../shared/document-intent-merge.js";
@@ -715,6 +717,11 @@ export default defineAction({
     // What the editor's own doc held when it had sent its typing. While the
     // live copy lacks some of that, a merge would be placed beside it blindly.
     editorStateVectorBase64: z.string().max(400_000).optional(),
+    // Tells the asking editor's own presence from another's.
+    editorClientId: z.number().int().nonnegative().optional(),
+    // The editor shows typing of its own that isn't saved, so its text must
+    // not be put back to the saved body.
+    editorHoldsUnsaved: z.boolean().optional(),
   }),
   run: async (
     {
@@ -723,6 +730,8 @@ export default defineAction({
       adoptionUpdateBase64,
       mergeOnServer,
       editorStateVectorBase64,
+      editorClientId,
+      editorHoldsUnsaved,
     },
     ctx,
   ) => {
@@ -770,6 +779,7 @@ export default defineAction({
       {
         ignoreHeldMark: mergeOnServer === undefined,
         mergeBehind: mergeOnServer !== undefined,
+        recheckHeld: mergeOnServer === "first" || mergeOnServer === "last",
         // The right to edit can go while this waits for another adoption.
         authorize: async () => {
           await editableDocument();
@@ -831,8 +841,10 @@ export default defineAction({
           const liveBefore = materializeDocCopy(committed);
           const liveAfter = materializeDocCopy(proposal);
 
+          const heldBefore = adoptedRevision === revision;
           if (liveMatchesSaved(liveBefore, currentSavedBody)) {
             decisionReason = "live_already_matches";
+            if (heldBefore) return "already-adopted";
             return { decision: "allow", update: EMPTY_UPDATE };
           }
 
@@ -928,6 +940,38 @@ export default defineAction({
                   : null,
             };
           };
+
+          // The live copy held this saved body and doesn't any more: an editor
+          // changed it and never saved that. While one is open its text stands;
+          // without one the saved page wins, for a line as for the whole page.
+          if (heldBefore) {
+            if (
+              editorHoldsUnsaved ||
+              !isNonEmptyMarkdown(currentSavedBody) ||
+              !liveMatchesSaved(liveAfter, currentSavedBody)
+            ) {
+              decisionReason = "saved_body_held_before";
+              return "already-adopted";
+            }
+            const typed =
+              liveBefore.kind === "body"
+                ? !addsOnlyTo(
+                    liveBefore.markdown.replace(/<empty-block\s*\/>\n?/g, ""),
+                    currentSavedBody,
+                  )
+                : isNonEmptyMarkdown(extractFallbackPlainText(committed));
+            if (
+              proposalBehind ||
+              (typed && collabRecentlyEdited) ||
+              (await otherEditorSeenAt(id, editorClientId)) !== null
+            ) {
+              decisionReason = "unsaved_live_change_in_use";
+              return "stale";
+            }
+            if (typed) displaced.typing = await backupLiveBeforeAllow();
+            decisionReason = "unsaved_live_change_abandoned";
+            return "allow";
+          }
 
           if (doc.bodyRevision === 0) {
             decisionReason = "body0_nonempty_live";

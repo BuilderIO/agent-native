@@ -13,6 +13,7 @@ import {
   makesNewWords,
   mergeBlocksFieldEdits,
   mergeByWord,
+  putsWordsInOtherLines,
   shownOfChange,
   shownPieces,
 } from "../../shared/document-intent-merge.js";
@@ -219,6 +220,7 @@ function addOutsideChange(
   if (kept && !makesNewWords(kept.content, after, page)) return kept;
   const byWord = mergeByWord(was, after, page);
   if (byWord && (!byWord.setAside || byWord.clashes)) return byWord;
+  if (putsWordsInOtherLines(page, was, after)) return byWord;
   const merged = mergeBlocksFieldEdits(was, after, page);
   return merged.moved || makesNewWords(merged.content, after, page)
     ? byWord

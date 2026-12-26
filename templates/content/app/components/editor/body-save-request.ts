@@ -94,12 +94,17 @@ export function withLiveSnapshot<T extends object>(
     ...request,
     authoredLiveSnapshotBase64: bytesToBase64(encodeSnapshot(snapshot)),
   };
-  const bytes = new TextEncoder().encode(JSON.stringify(proven)).length;
+  // A closing page's request over the browser's budget goes out as an ordinary
+  // one, so the snapshot only costs something when it is what goes over it.
   const most =
-    page === "closing"
+    page === "closing" && bytesOf(request) <= ACTION_KEEPALIVE_BODY_BUDGET_BYTES
       ? ACTION_KEEPALIVE_BODY_BUDGET_BYTES
       : MAX_SAVE_REQUEST_BYTES;
-  return bytes <= most ? proven : request;
+  return bytesOf(proven) <= most ? proven : request;
+}
+
+function bytesOf(request: object): number {
+  return new TextEncoder().encode(JSON.stringify(request)).length;
 }
 
 export function bytesToBase64(bytes: Uint8Array): string {

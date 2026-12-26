@@ -1115,7 +1115,9 @@ function holdsAnyWrite(doc: Y.Doc): boolean {
 /**
  * Writes `seedUpdate` into a document whose default fragment is empty, once.
  * With `onlyIfUnwritten`, it also refuses a document holding any write, even
- * one cleared since or one still waiting on an earlier write.
+ * one cleared since or one still waiting on an earlier write. A document that
+ * took in a body once and was emptied since is filled again only when
+ * `refillEmptied`, asked under the write lock, says so.
  */
 export async function seedXmlFragmentIfEmpty(
   docId: string,
@@ -1123,6 +1125,7 @@ export async function seedXmlFragmentIfEmpty(
   requestSource?: string,
   options: {
     onlyIfUnwritten?: boolean;
+    refillEmptied?: () => Promise<boolean>;
     resolveSeedMarker?: (
       seededDoc: Y.Doc,
     ) => Promise<{ revision: string; body: string } | null>;
@@ -1143,12 +1146,13 @@ export async function seedXmlFragmentIfEmpty(
         try {
           if (stored?.state.length) Y.applyUpdate(committed, stored.state);
           const fragment = committed.getXmlFragment("default");
-          // What the doc was found to hold once says nothing of what it shows
-          // now: an editor can have emptied it and died before its save.
+          // A marker says what the doc held once, not what it shows now: an
+          // editor can have emptied it and died before its save.
           if (
-            takenInMarkerOf(committed).revision !== null ||
             (options.onlyIfUnwritten === true && holdsAnyWrite(committed)) ||
-            !isEmptyXmlSeedTarget(fragment)
+            !isEmptyXmlSeedTarget(fragment) ||
+            (adoptedRevisionOf(committed) !== null &&
+              !(await options.refillEmptied?.()))
           ) {
             return { seeded: false, state: Y.encodeStateAsUpdate(committed) };
           }
@@ -1174,9 +1178,11 @@ export async function seedXmlFragmentIfEmpty(
               marked = true;
             }
           }
-          if (!marked && heldMarkerOf(committed)) {
+          if (!marked && adoptedRevisionOf(committed) !== null) {
             committed.transact(() => {
               const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
+              marker.delete("revision");
+              marker.delete("body");
               marker.delete(SNAPSHOT_HELD_REVISION_KEY);
               marker.delete(SNAPSHOT_HELD_BODY_KEY);
               marker.delete(SNAPSHOT_HELD_SINCE_KEY);
@@ -1603,6 +1609,13 @@ export async function adoptSnapshotOnce(
      * and "already-adopted" answers "rebase".
      */
     mergeBehind?: boolean;
+    /**
+     * Asks `beforeCommit` also about a revision the doc was seeded with or found
+     * to hold, when the proposal was built on that doc: its text can have gone
+     * since, deleted by an editor that never saved that. One the doc took in is
+     * answered as before.
+     */
+    recheckHeld?: boolean;
     beforeCommit?: (
       context: SnapshotAdoptionBeforeCommitContext,
     ) => Promise<SnapshotAdoptionDecision>;
@@ -1656,6 +1669,13 @@ async function adoptProposal(
      * and "already-adopted" answers "rebase".
      */
     mergeBehind?: boolean;
+    /**
+     * Asks `beforeCommit` also about a revision the doc was seeded with or found
+     * to hold, when the proposal was built on that doc: its text can have gone
+     * since, deleted by an editor that never saved that. One the doc took in is
+     * answered as before.
+     */
+    recheckHeld?: boolean;
     beforeCommit?: (
       context: SnapshotAdoptionBeforeCommitContext,
     ) => Promise<SnapshotAdoptionDecision>;
@@ -1685,7 +1705,17 @@ async function adoptProposal(
             adoptedRevision,
             adoptedBody,
           });
-          if (adoptedRevision === revision) return answer("already-adopted");
+          const again = adoptedRevision === revision;
+          if (
+            again &&
+            !(
+              options.recheckHeld &&
+              options.beforeCommit &&
+              heldMarkerOf(committed) &&
+              baseRevision === revision
+            )
+          )
+            return answer("already-adopted");
           const proposalBehind =
             adoptedRevision !== baseRevision || !holdsAll(proposal, committed);
           if (
@@ -1697,7 +1727,7 @@ async function adoptProposal(
           // The saved body can move on once this check passes; the newer
           // revision is then proposed against this one, which is in the doc.
           if (options.isCurrent && !(await options.isCurrent())) {
-            return answer("stale");
+            return answer(again ? "already-adopted" : "stale");
           }
 
           let update = adoptionUpdate;

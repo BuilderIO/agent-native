@@ -2736,6 +2736,10 @@ export function serializeEditorDraftForPersistence(
   editor: CoreEditor,
 ): string | null {
   if (shouldSkipMediaDraftPersistence(editor)) return null;
+  return bodyMarkdownOf(editor);
+}
+
+function bodyMarkdownOf(editor: CoreEditor): string {
   return docToNfm(editor.getJSON() as any);
 }
 
@@ -3770,6 +3774,9 @@ export function createVisualEditorExtensions({
 // Node views draw in the task that mounts the editor. The deadline is for one
 // that never draws, which would otherwise keep the editor hidden.
 const NODE_VIEW_DRAW_DEADLINE_MS = 1000;
+// Longer together than an editor that crashed stays listed as open.
+const EMPTIED_PAGE_ASKS = 14;
+const EMPTIED_PAGE_ASK_EVERY_MS = 1_200;
 
 let contentEditorSchema: Schema | undefined;
 
@@ -4318,6 +4325,8 @@ export function VisualEditor({
   useEffect(() => () => clearTimeout(liveBodyParityTimerRef.current), []);
   const onSaveContentRef = useRef(onSaveContent);
   onSaveContentRef.current = onSaveContent;
+  const holdsNothingUnsavedRef = useRef(holdsNothingUnsaved);
+  holdsNothingUnsavedRef.current = holdsNothingUnsaved;
   const onTypingInHistoryRef = useRef(onTypingInHistory);
   onTypingInHistoryRef.current = onTypingInHistory;
   const onContentReadRef = useRef(onContentRead);
@@ -5911,10 +5920,32 @@ export function VisualEditor({
         const update = encodeStateAsUpdate(seedDoc);
         let binary = "";
         for (const byte of update) binary += String.fromCharCode(byte);
-        const result = await callAction<{ stateBase64: string }>(
-          "seed-document-collab",
-          { id: documentId, seedUpdateBase64: btoa(binary) },
-        );
+        const ask = () =>
+          callAction<{ stateBase64: string; openEditorSeenAt?: number }>(
+            "seed-document-collab",
+            {
+              id: documentId,
+              seedUpdateBase64: btoa(binary),
+              ...(ydoc ? { editorClientId: ydoc.clientID } : {}),
+            },
+          );
+        let result = await ask();
+        // Another editor emptied the page and hasn't saved that. An open one
+        // soon saves or shows it is there; one that crashed never does, and the
+        // server then fills the page again.
+        const seenAt = result.openEditorSeenAt;
+        for (
+          let asked = 1;
+          seenAt !== undefined &&
+          result.openEditorSeenAt === seenAt &&
+          asked < EMPTIED_PAGE_ASKS;
+          asked += 1
+        ) {
+          await new Promise((resolve) =>
+            setTimeout(resolve, EMPTIED_PAGE_ASK_EVERY_MS),
+          );
+          result = await ask();
+        }
         initialSeedErrorShownRef.current = false;
         return Uint8Array.from(atob(result.stateBase64), (char) =>
           char.charCodeAt(0),
@@ -5923,7 +5954,7 @@ export function VisualEditor({
         seedDoc.destroy();
       }
     },
-    [documentId],
+    [documentId, ydoc],
   );
   const adoptBackupToastRef = useRef<{
     key: string;
@@ -5974,6 +6005,9 @@ export function VisualEditor({
       if (!documentId)
         throw new Error("A document ID is required to adopt a snapshot.");
       const vector = await sendTypingFirst();
+      const holdsUnsaved =
+        !editor.isDestroyed &&
+        holdsNothingUnsavedRef.current?.(bodyMarkdownOf(editor)) === false;
       const toastKey = `${documentId}:${revision}`;
       const attemptGen = ++adoptAttemptGenRef.current;
       if (
@@ -5999,6 +6033,8 @@ export function VisualEditor({
               }
             : { mergeOnServer: "only" }),
           ...(vector ? { editorStateVectorBase64: bytesToBase64(vector) } : {}),
+          ...(ydoc ? { editorClientId: ydoc.clientID } : {}),
+          ...(holdsUnsaved ? { editorHoldsUnsaved: true } : {}),
         });
         if (
           adoptMountedRef.current &&
@@ -6045,7 +6081,7 @@ export function VisualEditor({
         throw error;
       }
     },
-    [documentId, dismissAdoptBackupToast, sendTypingFirst],
+    [documentId, dismissAdoptBackupToast, editor, sendTypingFirst, ydoc],
   );
   const requestServerMerge = useCallback(
     ({ revision }: { revision: string }) =>

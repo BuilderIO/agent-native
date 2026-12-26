@@ -10,6 +10,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import * as Y from "yjs";
 
 import { buildEditorBody } from "../server/live-copy/build-body.js";
+import { openEditorTab } from "../server/test-support/open-editor-tab.js";
 import { createContentEditorStructuralSchema } from "../shared/content-editor-structural-schema.js";
 import { LIVE_BODY_FIELD, materializeLiveBody } from "../shared/live-body.js";
 
@@ -502,6 +503,11 @@ describe("adopt-document-snapshot decision matrix", () => {
       const dSaved = await getCurrentDoc();
       const revSaved = revOf(dSaved);
       const savedContent = dSaved.content;
+
+      // oracle-change: A's tab is listed as open here, since a deletion no open
+      // tab stands behind no longer holds against the saved page. Without one, "a tab changed the live copy and
+      // never saved that" in update-document.db.test.ts covers what happens.
+      await openEditorTab(id, OWNER);
 
       // 4. Tab B opens and sends a blind adoption proposal of savedContent.
       const stateBeforeB = await collab.getState(id);

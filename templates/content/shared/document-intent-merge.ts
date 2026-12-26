@@ -987,6 +987,54 @@ function rewrites(hunks: readonly TextHunk[], before: string): TextHunk[] {
 }
 
 /**
+ * `hunks` with whole lines typed at the start or end of a line that has text
+ * apart from words typed into that line at the same spot. Their `side` says
+ * where they go beside other words put there.
+ */
+function apartFromLines(
+  hunks: readonly TextHunk[],
+  base: string,
+): Array<TextHunk & { side?: -1 | 1 }> {
+  return hunks.flatMap((hunk) => {
+    if (hunk.from !== hunk.to || !hunk.insert.includes("\n")) return [hunk];
+    const line = wholeLines(base, hunk);
+    const after = /\S/.test(base.slice(line.from, hunk.from));
+    if (after === /\S/.test(base.slice(hunk.to, line.to))) return [hunk];
+    const cut = after
+      ? hunk.insert.indexOf("\n")
+      : hunk.insert.lastIndexOf("\n") + 1;
+    const [first, second] = [hunk.insert.slice(0, cut), hunk.insert.slice(cut)];
+    return [
+      { ...hunk, insert: first, ...(after ? {} : { side: -1 as const }) },
+      { ...hunk, insert: second, ...(after ? { side: 1 as const } : {}) },
+    ].filter((part) => part.insert !== "");
+  });
+}
+
+/**
+ * Whether words the change from `before` to `after` put somewhere would come
+ * behind lines `body` has typed at that very spot, and so into one of them.
+ */
+export function putsWordsInOtherLines(
+  body: string,
+  before: string,
+  after: string,
+): boolean {
+  const typed = textHunks(before, body);
+  return textHunks(before, after).some(
+    (hunk) =>
+      hunk.from === hunk.to &&
+      !hunk.insert.startsWith("\n") &&
+      typed.some(
+        (own) =>
+          own.from === own.to &&
+          own.from === hunk.from &&
+          own.insert.includes("\n"),
+      ),
+  );
+}
+
+/**
  * `theirs` with my change to `base`, also where both changed one line: what
  * either side deleted goes, and words either side typed there stay. Where mine
  * needs words theirs changed or deleted, stood between such words, or the two
@@ -1003,9 +1051,10 @@ export function mergeByWord(
   const theirText = parsedForm(theirs);
   if (baseText === null || mineText === null || theirText === null) return null;
   const theirWords = wordHunks(baseText, theirText);
-  const allMine = wordHunks(baseText, mineText);
-  if (!theirWords || !allMine) return null;
-  const allTheirs = rewrites(theirWords, baseText);
+  const mineWords = wordHunks(baseText, mineText);
+  if (!theirWords || !mineWords) return null;
+  const allMine = apartFromLines(mineWords, baseText);
+  const allTheirs = apartFromLines(rewrites(theirWords, baseText), baseText);
   const meet = (left: TextHunk, right: TextHunk) =>
     left.from <= right.to && right.from <= left.to;
   const crossesLines = (hunk: TextHunk) =>
@@ -1017,12 +1066,15 @@ export function mergeByWord(
     /\S/.test(baseText.slice(hunk.from, range.to));
   // Lines typed right before or after words of one line that I changed leave
   // those words where they were.
-  const typedBeside = (hunk: TextHunk, their: TextHunk) =>
-    their.from === their.to &&
-    hunk.from < hunk.to &&
-    !crossesLines(hunk) &&
-    (their.from === hunk.from || their.from === hunk.to);
-  const acrossLines = (hunk: TextHunk, their: TextHunk) =>
+  type Hunk = (typeof allMine)[number];
+  const typedBeside = (hunk: Hunk, their: Hunk) =>
+    (their.from === their.to &&
+      hunk.from < hunk.to &&
+      !crossesLines(hunk) &&
+      (their.from === hunk.from || their.from === hunk.to)) ||
+    (hunk.side ? their.side || !crossesLines(their) : false) ||
+    (their.side ? !crossesLines(hunk) : false);
+  const acrossLines = (hunk: Hunk, their: Hunk) =>
     meet(hunk, their) &&
     (crossesLines(hunk) || crossesLines(their)) &&
     !typedBeside(hunk, their);
@@ -1073,7 +1125,10 @@ export function mergeByWord(
     apart = false;
   };
   for (const hunk of [...theirHunks, ...mineHunks].sort(
-    (left, right) => left.from - right.from || left.to - right.to,
+    (left, right) =>
+      left.from - right.from ||
+      left.to - right.to ||
+      (left.side ?? 0) - (right.side ?? 0),
   )) {
     if (hunk.from > at) add(baseText.slice(at, hunk.from));
     apart ||= joined.has(hunk);

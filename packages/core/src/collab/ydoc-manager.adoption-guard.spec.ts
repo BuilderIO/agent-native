@@ -164,11 +164,18 @@ describe("ydoc-manager adoption guards and markers", () => {
           body.insert(0, [new Y.XmlElement("paragraph")]);
         }),
       );
-      const again = await manager.seedXmlFragmentIfEmpty(
+      const refused = await manager.seedXmlFragmentIfEmpty(
         "doc-emptied",
         xmlSeedUpdate("Saved now"),
         undefined,
         { resolveSeedMarker: async () => now },
+      );
+      expect(refused.seeded).toBe(false);
+      const again = await manager.seedXmlFragmentIfEmpty(
+        "doc-emptied",
+        xmlSeedUpdate("Saved now"),
+        undefined,
+        { resolveSeedMarker: async () => now, refillEmptied: async () => true },
       );
       expect(again.seeded).toBe(true);
       const doc = new Y.Doc();
@@ -182,6 +189,45 @@ describe("ydoc-manager adoption guards and markers", () => {
       ).toMatchObject(marked);
     },
   );
+
+  it("asks again about a body the doc was seeded with, and not once it took that in", async () => {
+    const { manager } = await createIsolatedCollab();
+    const revision = "body:1:saved";
+    await manager.seedXmlFragmentIfEmpty(
+      "doc-held",
+      xmlSeedUpdate("Saved"),
+      undefined,
+      { resolveSeedMarker: async () => ({ revision, body: "Saved" }) },
+    );
+    const asked: Array<string | null> = [];
+    const propose = async (recheckHeld: boolean, current = true) => {
+      const { status } = await manager.adoptSnapshotOnce(
+        "doc-held",
+        buildUpdateOnState(await manager.getState("doc-held"), (doc) => {
+          const body = doc.getXmlFragment("default");
+          body.delete(0, body.length);
+          body.insert(0, [new Y.XmlElement("paragraph")]);
+        }),
+        revision,
+        {
+          recheckHeld,
+          body: "Saved",
+          isCurrent: () => current,
+          beforeCommit: async ({ adoptedRevision }) => {
+            asked.push(adoptedRevision);
+            return "allow";
+          },
+        },
+      );
+      return status;
+    };
+    expect(await propose(false)).toBe("already-adopted");
+    expect(await propose(true, false)).toBe("already-adopted");
+    expect(asked).toEqual([]);
+    expect(await propose(true)).toBe("adopted");
+    expect(await propose(true)).toBe("already-adopted");
+    expect(asked).toEqual([revision]);
+  });
 
   it("reads legacy refusedRevision and recovers from malformed refusedRevisions JSON", async () => {
     const { manager, storage } = await createIsolatedCollab();

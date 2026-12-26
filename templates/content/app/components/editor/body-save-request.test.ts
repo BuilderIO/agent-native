@@ -109,6 +109,14 @@ describe("what the editor's own doc held, in a save", () => {
     },
   );
 
+  it("goes along when a closing page's request is too long without it", () => {
+    const long = filled(ACTION_KEEPALIVE_BODY_BUDGET_BYTES + 100);
+    expect(bytes(long)).toBeGreaterThan(ACTION_KEEPALIVE_BODY_BUDGET_BYTES);
+    expect(
+      withLiveSnapshot(long, snapshot, "closing").authoredLiveSnapshotBase64,
+    ).toBe(encoded);
+  });
+
   it("encodes more bytes than one call can spread", () => {
     const state = Uint8Array.from({ length: 200_000 }, (_, i) => i % 251);
     expect(bytesToBase64(state)).toBe(Buffer.from(state).toString("base64"));

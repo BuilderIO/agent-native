@@ -1331,6 +1331,29 @@ describe("leavesOut", () => {
   });
 });
 
+describe("words and lines put at the same spot", () => {
+  it.each([
+    [
+      "Budget review\nEnd",
+      "Budget now\nNotes\nEnd",
+      "Budget now review\nNotes\nEnd",
+    ],
+    ["Budget\nAgent\nEnd", "Budget now\nEnd", "Budget now\nAgent\nEnd"],
+    [
+      "Budget review\nAgent\nEnd",
+      "Budget now\nNotes\nEnd",
+      "Budget now review\nNotes\nAgent\nEnd",
+    ],
+    ["Budget\nBig End", "Budget\nNotes\nmy End", "Budget\nNotes\nmy Big End"],
+  ])("keeps each in its line: %j and %j", (mine, theirs, content) => {
+    expect(mergeByWord("Budget\nEnd", mine, theirs)).toEqual({
+      content,
+      setAside: false,
+      clashes: false,
+    });
+  });
+});
+
 describe("lines typed beside a word someone else changed", () => {
   it.each([
     ["Budget\nSpring event\nAgenda", "Budget\nWinter event\nAgenda"],
