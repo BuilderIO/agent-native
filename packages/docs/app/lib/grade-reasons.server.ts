@@ -1397,7 +1397,7 @@ export const gradeReasons: Partial<
     ArmorPaint: {
       Performance: {
         sentence:
-          "On our Linux test machine, ArmorPaint saved a solid black shading map from our 4K test, so we couldn’t compare its speed.",
+          "We’re still timing ArmorPaint. In our Linux build, it saved a correct 4K shading map when we chose the output folder before pressing Bake, and a black file when we chose it afterwards.",
         status: "Not tested",
       },
     },
