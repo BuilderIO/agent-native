@@ -125,7 +125,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**drawDB works well if you like to switch between typing and drawing.** In the web editor, we typed a crew table and linked it to the flights table. With the diagram beside the DBML text, you can see where the new table fits without drawing it again.",
+            "**The diagram beside the DBML text lets you see where a new table fits without drawing it twice.** In the web editor, we typed a crew table and linked it to the flights table.",
           ],
         },
         {
@@ -148,12 +148,12 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**drawDB can import the tables and leave out a view.** A view is a saved query. drawDB imported the two tables from our PostgreSQL file but left out the view. A SQLite user reported the same problem.",
+            "**drawDB imported both tables from our PostgreSQL file but left out the view, a saved query.** A SQLite user reported the same problem.",
           ],
         },
         {
           text: [
-            "**Try exported SQL on an empty database first.** One person reported MySQL errors after starting with a DBML file. Check the column types, default values and indexes before you use the SQL on a live database.",
+            "One person reported MySQL errors after starting with a DBML file. Try the SQL on an empty database and check column types, defaults and indexes before using it on live data.",
           ],
         },
       ],
@@ -172,11 +172,16 @@ export const drawdb: AppGuide = {
     {
       kind: "story",
       id: "empty-default",
-      heading: "Can drawDB open your dbdiagram.io diagrams?",
+      heading: "What can go missing when I import a dbdiagram.io diagram?",
       blocks: [
         {
           text: [
-            "**Only six of the 16 published DBML designs we tried opened.** Keep the original file even when the import succeeds. In our books table, the note column lost its default of an empty string. A default with a value survived. Check those values before generating SQL.",
+            "**Even an import that opens can lose a column’s default value.** In our books table, the note column lost its empty string, while a default containing text survived.",
+          ],
+        },
+        {
+          text: [
+            "Only six of the 16 published DBML designs we tried opened. Keep your original file and check the defaults before generating SQL.",
           ],
         },
         {

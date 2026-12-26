@@ -163,7 +163,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "**Mermaid is particularly good at showing handoffs.** In a sequence diagram the order of your text sets the order of events. You can revise an approval process without moving every later step by hand.",
+            "**Mermaid makes handoffs easy to follow because events appear in the order you write them.** You can revise an approval process without moving every later step by hand.",
           ],
         },
         {
@@ -191,7 +191,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, especially when responsibility changes hands.** Give each team a lane and readers can see who takes over at each decision. Lucidchart gives you more control if you need to position each box yourself.",
+            "**Separate lanes for each team make it clear who takes over at each decision.** Lucidchart gives you more control if you need to position each box yourself.",
           ],
         },
         {
@@ -217,7 +217,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "**Mermaid works well for documenting a database you already understand.** You describe the tables, keys and links in text. If you need the diagram built from the database itself, Lucidchart documents a direct way to do that.",
+            "**Mermaid works well when you can describe the tables, keys and links in text.** If you need the diagram built from the database itself, Lucidchart documents a direct way to do that.",
           ],
         },
         {
@@ -233,12 +233,12 @@ export const mermaid: AppGuide = {
         },
         {
           text: [
-            "**Works well:** Each link can carry a phrase such as “departs from”, which helps people who don’t read SQL.",
+            "Each link can carry a phrase such as “departs from”, which helps people who don’t read SQL.",
           ],
         },
         {
           text: [
-            "**Falls short:** A Mermaid diagram shows how the tables connect. You still need to write the SQL to create them.",
+            "You can keep the Mermaid text alongside your code, but you still need to write SQL to create the tables.",
           ],
         },
       ],
@@ -289,7 +289,7 @@ export const mermaid: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** One reader could open an SVG in a browser but couldn’t use it in PowerPoint or Inkscape. Try a PNG if that happens.",
+            "One reader could open an SVG in a browser but couldn’t use it in PowerPoint or Inkscape. Try a PNG if that happens.",
           ],
         },
       ],

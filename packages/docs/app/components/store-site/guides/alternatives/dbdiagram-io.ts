@@ -4,9 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
-  lead: "If you design databases in **dbdiagram.io**, can you keep what you have? **drawDB** lets you keep typing the text format you know, and **ChartDB** starts from your SQL.",
+  lead: "**If you like writing DBML in dbdiagram.io, drawDB lets you keep that habit.** Check imported designs against the originals before switching, because you can lose keys or relationships.",
   overview:
-    "drawDB redraws the diagram as you type DBML, the format dbdiagram.io uses, and lets you save a picture without signing in. ChartDB can start from SQL or a live database and writes SQL again, without an account. The risk in switching is losing a key or relationship you depend on, and a moved copy needs checking against the original DBML. Several people editing one diagram is where dbdiagram.io differs: a Personal Pro subscriber can invite up to four free editors to a diagram.",
+    "ChartDB can start from SQL or a live database and write SQL without an account. For teams editing the same diagram, a dbdiagram.io Personal Pro subscriber can invite up to four free editors.",
   compatibility: {
     heading:
       "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
