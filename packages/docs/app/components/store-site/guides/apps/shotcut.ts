@@ -1,3 +1,4 @@
+import { clipSlide, shotcutTracking, shotcutVertical } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -22,6 +23,8 @@ export const shotcut: AppGuide = {
     alt: "A travel film open in Shotcut, with a contrast filter on the left, a snowy fjord with the title Arctic Norway in the preview, and titles, footage and music on the timeline",
   },
   slides: [
+    clipSlide(shotcutTracking),
+    clipSlide(shotcutVertical),
     {
       src: "/store-preview/guides/capcut/color-shotcut.webp",
       alt: "Shotcut with its color tools beside a frozen waterfall",

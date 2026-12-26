@@ -1,3 +1,4 @@
+import { clipSlide, zettlrSearchClip } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -36,6 +37,7 @@ export const zettlr: AppGuide = {
     alt: "Zettlr with a chapter about Hokusai open, its files on the left and its headings on the right",
   },
   slides: [
+    clipSlide(zettlrSearchClip),
     {
       src: "/store-preview/guides/typora/search-zettlr.webp",
       alt: "Zettlr with a search for the word mountain, showing six matches in four chapters",

@@ -426,6 +426,7 @@ it("counts the twelve verified Office release months on guides and their reviews
       expect(gradeText(product.cells.at(-1) ?? { value: null })).toBe(
         "A · 100/100",
       );
+      // Overall still requires a Features grade.
       const withheld = originalScores.features === null;
       // oracle-change: Performance and user feedback count now, so the score is worked out here from the grades on the page.
       const parts = [40, 20, 20, 10, 10].flatMap((weight, i) => {
@@ -1643,6 +1644,46 @@ it.each([
     const text = render(<>{panel?.panel}</>).container.textContent;
     expect(text).toContain(note);
     expect(text).not.toContain("has no speed grade");
+  },
+);
+
+it.each([
+  [
+    "midjourney",
+    "Midjourney makes its pictures on its own servers, so we only timed apps that run on your own computer.",
+  ],
+  [
+    "tinypng",
+    "TinyPNG shrinks pictures on its own servers, so we only timed apps that work on your own computer.",
+  ],
+  [
+    "solidworks",
+    "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
+  ],
+] as const)(
+  "says why %s has no speed grade in its Performance panel",
+  (slug, note) => {
+    const guide = alternatives.find((entry) => entry.slug === slug);
+    assert(guide);
+    const scores = guideScores(guide);
+    expect(scores.originalScores.performance).toBeNull();
+    const product = originalGrades(
+      guide.name,
+      guide.name,
+      "",
+      scores.originalScores,
+      "reports-original",
+    );
+    const trial = scores.fieldwork?.trial;
+    assert(trial);
+    const panel = gradePanels({
+      product,
+      products: [product],
+      trials: [trial],
+    }).find((item) => item.label === "Performance");
+    const text = render(<>{panel?.panel}</>).container.textContent;
+    expect(text).toContain("has no speed grade");
+    expect(text).toContain(note);
   },
 );
 

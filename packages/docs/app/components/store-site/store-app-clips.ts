@@ -1,5 +1,7 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
+  appflowyCrew,
+  dbeaverFerries,
   actualBudgetRegister,
   cadcraftMenu,
   marimoGarden,
@@ -48,6 +50,36 @@ import type { App } from "./store-content";
 export type AppClip = StoreClip & { poster: string; alt: string };
 
 const clips: Record<string, AppClip> = {
+  appflowy: appflowyCrew,
+  dbeaver: dbeaverFerries,
+  codeedit: {
+    src: "/store-preview/apps/codeedit-clip.mp4?v=b6f6dca02d",
+    poster: "/store-preview/apps/codeedit-clip.webp?v=b2b36c9549",
+    width: 1280,
+    height: 800,
+    alt: "CodeEdit 0.3.6 with an invented ferry-times file open in an editor window.",
+  },
+  lapce: {
+    src: "/store-preview/apps/lapce-clip.mp4?v=4e4f2733da",
+    poster: "/store-preview/apps/lapce-clip.webp?v=0dab6ade51",
+    width: 1280,
+    height: 800,
+    alt: "Lapce editor with invented TypeScript ferry route code and a comment added.",
+  },
+  opencode: {
+    src: "/store-preview/apps/opencode-clip.mp4?v=490c6cecb3",
+    poster: "/store-preview/apps/opencode-clip.webp?v=5776948e92",
+    width: 1280,
+    height: 800,
+    alt: "OpenCode session with an @ mention picker over invented ferry source files.",
+  },
+  rustyfiles: {
+    src: "/store-preview/apps/rustyfiles-clip.mp4?v=8f7b7c11f8",
+    poster: "/store-preview/apps/rustyfiles-clip.webp?v=eb57e08d94",
+    width: 1280,
+    height: 800,
+    alt: "Rusty Files with an invented ferry schedule file renamed in the file list.",
+  },
   "actual-budget": actualBudgetRegister,
   audacity: audacityPlay,
   brave: braveScroll,

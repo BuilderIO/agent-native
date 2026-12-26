@@ -440,7 +440,22 @@ function PerformancePanel({
     );
     return names.length === columns.length ? matchedTasks(names, trial) : [];
   });
-  if (!timed.includes(product) || columns.length < 2 || !rows.length)
+  if (!timed.includes(product)) {
+    // An untimed app’s grade note says why there is no timing to show.
+    const note = trials
+      .flatMap((trial) => [
+        trial.gradeNotes?.[product.name],
+        trial.gradeNotes?.[product.listed],
+      ])
+      .find(Boolean);
+    return (
+      <p className={line}>
+        {about(copy.noTimes, product)}
+        {note ? " " + note : ""}
+      </p>
+    );
+  }
+  if (columns.length < 2 || !rows.length)
     return <p className={line}>{about(copy.noTimes, product)}</p>;
   return (
     <>

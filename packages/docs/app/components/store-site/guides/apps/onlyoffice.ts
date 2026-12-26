@@ -1,4 +1,4 @@
-import { clipSlide, onlyofficeSchedule } from "../clips";
+import { clipSlide, onlyofficeSchedule, onlyofficeContents } from "../clips";
 import type { AppGuide } from "../types";
 import { wordPerformance } from "../word-performance";
 import { creditParts, works } from "../works";
@@ -37,6 +37,7 @@ export const onlyoffice: AppGuide = {
     alt: "A report about Yosemite in ONLYOFFICE, with short tabs and large style samples above the page.",
   },
   slides: [
+    clipSlide(onlyofficeContents),
     {
       src: "/store-preview/guides/onlyoffice/letter-onlyoffice.webp",
       alt: "A newsletter with a wide nebula photo in ONLYOFFICE.",
