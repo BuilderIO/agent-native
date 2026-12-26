@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "f0ad4207dc35",
-      "t": "**Behalten Sie SOLIDWORKS, wenn Sie die Skizzen oder Verknüpfungen in einer bestehenden Baugruppe bearbeiten müssen.** Für neue Teile können Sie mit SolidCraft im Browser modellieren. FreeCAD kann außerdem die Schnitte für eine CNC-Fräse planen."
+      "h": "a467593a1dcc",
+      "t": "Mit SolidCraft und FreeCAD können Sie kostenlos Bauteile entwerfen. **Welches Programm passt in Ihre Werkstatt**, wenn Sie eine SOLIDWORKS-Baugruppe ändern, einen Prototyp drucken oder das fertige Teil fräsen möchten?"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

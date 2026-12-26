@@ -9,8 +9,8 @@
       "t": "2026 年 12 月審查"
     },
     "rev:solidcraft:choice": {
-      "h": "7a73f460387d",
-      "t": "可用來設計新零件的免費開源 SOLIDWORKS 替代方案"
+      "h": "b2fb7a9facca",
+      "t": "免費開源的 SOLIDWORKS 替代方案"
     },
     "rev:solidcraft:reason": {
       "h": "981258cba3fb",
@@ -53,8 +53,8 @@
       "t": "SolidCraft 是免費的開源 3D 設計應用程式，適合製作零件供列印。如果您需要編輯原生組合件或規劃加工，請選擇 SOLIDWORKS。"
     },
     "rev:solidcraft:v.intro": {
-      "h": "4b8f0713d670",
-      "t": "**SolidCraft 是免費的 3D 設計應用程式，適合想繪製零件草圖、調整尺寸並列印的人。**如果您需要修改供應商提供的原始草圖，或調整零件之間的運動方式，請繼續使用 SOLIDWORKS。"
+      "h": "4eba2327acb1",
+      "t": "用 SolidCraft 可以繪製零件草圖、調整尺寸，並為 3D 列印做準備。但如果設計來自 SOLIDWORKS，**還能修改哪些地方**？"
     },
     "rev:solidcraft:v.good[0]": {
       "h": "72ccd5682e22",

@@ -196,7 +196,7 @@ export const hyperframes: AppGuide = {
   ],
   verdict: {
     intro:
-      "HyperFrames turns web pages into finished videos. **Choose it if you make the same kind of video again and again**, such as a weekly chart or a personal intro, and want a new version just by changing the words or numbers.\n\nYou write the page or describe it to an AI agent. If you shape each shot by hand on a timeline, or work with green screen, stay with After Effects.",
+      "HyperFrames builds videos from web pages instead of layers and keyframes. Next week’s chart could be a quick change of numbers, but **how much hands-on editing would you give up to get there?**",
     good: [
       "**Reuse a chart each week.** HyperFrames’ guide describes how to pass new values into a template. You can change the figures and keep the animation.",
       "**An agent can get you a long way in one go.** One person let theirs look around their app and asked for a demo video. It still needed a lot of polishing, but the first try did enough to make the video feel possible.",

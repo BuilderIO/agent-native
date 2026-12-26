@@ -6,7 +6,7 @@ export const dropbox: GuideData = {
   slug: "dropbox",
   trial: dropboxTrial,
   gridIntro:
-    "Dropbox, Syncthing and Nextcloud all keep files matched across computers and work offline. **Nextcloud is the closest match to Dropbox for links and an online copy**, but you must run a server or pay a hosting company to hold it. Syncthing pulls ahead on privacy and space, with no server to run. Google Drive matches Dropbox on links and an online copy, inside Google’s own storage limits.",
+    "Dropbox, Syncthing and Nextcloud all keep files matched across computers and work offline. **Nextcloud is the closest match to Dropbox for links and an online copy**, but you must run a server or pay a hosting company to hold it.\n\nSyncthing pulls ahead on privacy and space, with no server to run. Google Drive matches Dropbox on links and an online copy, inside Google’s own storage limits.",
   grid: {
     apps: ["Dropbox", "Syncthing", "Nextcloud", "Google Drive"],
     rows: [

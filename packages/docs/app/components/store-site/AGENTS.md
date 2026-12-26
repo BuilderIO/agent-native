@@ -31,7 +31,7 @@ Give readers a reason to trust a recommendation. Distinguish a recommendation fr
 
 These apply when writing or checking listings, mods, reviews, comparisons, rankings and their Markdown versions. Read the whole page as a buyer before calling it finished.
 
-- Open the page with what the app does, who it suits and the main reason to choose it or not. One unusual example or a lone warning isn’t an introduction.
+- Open reviews and comparisons with a teaser. Name the work the reader wants to do and highlight the question or tradeoff that makes the choice interesting. Save the answer and recommendation for the body and verdict. Keep the subtitle from giving away the answer, too. On listings, say what the app or mod does and who it suits. One unusual example or a lone warning isn’t an introduction.
 - Start the section that compares how two apps feel with what will be familiar coming from the original. Save single shortcuts and settings for the details.
 - Keep titles, subtitles, headings and summaries short, clear and consistent. Don’t list operating systems in them. If a platform limit changes the choice, explain it in the text.
 - In performance text, say what feels fast or slow and what that means for someone’s work. Keep file sizes, page counts, rounds and machines in the timings or method. Say so when an app was slower, failed or wasn’t timed.
@@ -39,7 +39,7 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 - Cover the range of work a heading promises, not one button or one scripted action. Narrow the heading if you’ve only checked one part.
 - Keep sample sizes, exclusions and test conditions in the tables or method. In the text, give the result and what to do about it.
 - Aim for two sentences or fewer in a paragraph. Never drop a limit, failure or safety warning to get there.
-- Put the key takeaway in white with `**…**`, once in the opening text and once in each section. Mark the specific conclusion a reader should remember, usually a short sentence or phrase, and never a whole paragraph, a label or metadata. Read alone, the marked phrases should give a fair summary, limits included. Use the marks only where the page renders them with `Highlights`; elsewhere the asterisks show.
+- Put the key takeaway in white with `**…**`, once in the opening text and once in each section. In the intro highlight the stakes. Elsewhere mark the specific conclusion a reader should remember, usually a short sentence or phrase, and never a whole paragraph, a label or metadata. Read alone, the marked phrases should give a fair summary, limits included. Use the marks only where the page renders them with `Highlights`; elsewhere the asterisks show.
 - Back every comparison with a specific difference you checked. If the original is the safer choice, name the feature that makes it so.
 - On apps used by designers and developers, cover developer handoff. Say what each side offers, including MCP where it matters.
 - Prefer what we saw by using the app or reading its code to “according to its docs”. Keep the attribution until someone has checked, and never present a claim from the docs as something we tested.

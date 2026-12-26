@@ -16,7 +16,7 @@ export const concat: AppGuide = {
     "Concat can turn a voiceover into captions on your computer. You can correct the words, change their timing and save a separate subtitle file for free.",
   verdict: {
     intro:
-      "Concat is a free desktop editor for cutting and captioning short videos. **Choose it if you build shorts around a voiceover** and want captions you can correct and keep. Stay with CapCut if you edit on an iPhone or start from ready-made templates.",
+      "CapCut writes your captions and starts you off with a template. Concat is a free editor that listens to your video on your own computer, so **can you trust the words, and could you manage without the templates?**",
     good: [
       "**You can take your captions with you.** Fix mistakes in the caption list beside the video and export the corrected words and timings as an SRT file you can reuse outside Concat.",
       "**You can finish a video without paying.** Concat’s documentation says you don’t need an account, and our export had no watermark (we didn’t check 4K). In CapCut, some caption options can trigger a Pro prompt at export.",

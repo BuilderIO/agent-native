@@ -10,12 +10,12 @@ export const solidcraft: AppGuide = {
   description:
     "SolidCraft is a free, open-source 3D design app for making parts to print. Choose SOLIDWORKS if you need to edit native assemblies or plan machining.",
   edition: "Reviewed December 2026",
-  choice: "A free, open-source SOLIDWORKS alternative for new parts",
+  choice: "A free, open-source alternative to SOLIDWORKS",
   reason:
     "Use SolidCraft to design parts for 3D printing. Its own sketches can be revised, while a STEP copy from SOLIDWORKS leaves sketches and mates behind.",
   verdict: {
     intro:
-      "**SolidCraft is a free 3D design app for people who want to sketch a part, adjust its dimensions and print it.** Keep SOLIDWORKS if you need to change a supplier’s original sketches or the way parts move together.",
+      "SolidCraft lets you sketch a part, adjust its dimensions and get it ready to print. But **how much can you change** if the design came from SOLIDWORKS?",
     good: [
       "**Use your own slicer.** Export your part as an STL or 3MF file.",
       "**Give the shop a drawing.** Put several views of a part and their dimensions on one sheet.",

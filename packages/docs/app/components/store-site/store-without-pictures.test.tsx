@@ -218,10 +218,19 @@ it("captions the ComfyUI resize step in French", async () => {
   expect(section).not.toContain("No model is used.");
 });
 
-it("credits both VectorCraft pictures on the translated Illustrator guide", async () => {
-  const { html } = await guide("illustrator", "fr-fr");
-  // oracle-change: The app's own opening picture needs no credit line.
-  const section = part(html, "option-vectorcraft");
+it("credits the VectorCraft still when the translated Illustrator guide has no recording", async () => {
+  const { html, page } = await guide("illustrator", "fr-fr");
+  // oracle-change: The translated guide shows our sailboat recording. The fallback still needs its original credit.
+  expect(part(html, "option-vectorcraft")).toContain(
+    "/store-preview/guides/illustrator/vectorcraft-sail-clip.webp",
+  );
+  const { stage2: _stage2, ...fallback } = page;
+  const still = render(
+    <StoreAlternatives page={fallback} />,
+    page.locale,
+    await loadDocsMessages(page.locale),
+  );
+  const section = part(still, "option-vectorcraft");
   expect(section).toContain("/store-preview/apps/vectorcraft-2.webp");
   expect(section).toContain(
     'href="https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-2-ribbons.png"',

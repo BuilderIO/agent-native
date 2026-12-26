@@ -11,7 +11,7 @@ export const arcAlternatives: AlternativesGuide = {
       text: "Brave’s Shields panel shows 0 blocked because this is our own test page.",
     },
   ],
-  lead: "Arc no longer opens websites on a Mac or Windows PC, but you may still have years of tabs on your computer. Can **Zen** or **Brave** bring back the way you worked?",
+  lead: "Arc no longer opens websites on a Mac or Windows PC, but you may have years of tabs on your computer. **Can Zen or Brave bring back the way you worked?**",
   overview:
     "Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but **spaces come back as tab groups you rebuild yourself**. **Arc’s own list of links is the fallback for both**, covering the tabs neither importer takes.",
   original: {

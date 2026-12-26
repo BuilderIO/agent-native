@@ -168,7 +168,7 @@ export const soundcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "SoundCraft is a free mixing studio for podcasts, narrated shows and music. Choose it if **your recordings are already clean** and you want a full mixer without a subscription, because it can’t rescue a noisy one.",
+      "SoundCraft is a free studio for mixing voices and music, with a fader for every track. Audition can repair a bad recording as well, so dropping the subscription comes down to **how clean your recordings are before you start mixing**.",
     good: [
       "**You get a whole mixing desk for free.** Each voice can have its own EQ, de-esser and compressor, and voices can share one reverb so they sound like they’re in the same room.",
       "**Nothing is locked in when the mix is done.** You can also export the voice and the music as separate files, so someone can swap a song later. To do that, turn off the maximizer (the loudness control), solo one track at a time and export the same stretch of time for each.",

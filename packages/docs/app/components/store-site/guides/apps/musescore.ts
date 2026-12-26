@@ -28,7 +28,7 @@ export const musescore: AppGuide = {
   ],
   verdict: {
     intro:
-      "MuseScore Studio is a free app for writing sheet music, from a song to a full orchestral score. **It’s a good choice if you teach, arrange or write for a group**, because linked parts and printing cost nothing at any size.\n\nStay with Sibelius if a publisher expects its files or you need page turns placed for you. To bring a Sibelius score across, you’ll need a MusicXML export from a paid edition.",
+      "MuseScore Studio is a free app for writing sheet music, from a single song to a full orchestral score. Before you leave Sibelius, find out **what would happen to your old scores and to the page turns your players rely on**.",
     good: [
       "**Nothing is held back for a paid edition.** Orchestra-sized scores, linked parts, PDFs, audio and MusicXML are all in the one free app. The free Sibelius stops at eight staves and can’t export a PDF.",
       "**You can hear the score as you write.** One musician especially liked hearing notes as they entered them. That’s useful for catching a wrong pitch before rehearsal.",
@@ -86,7 +86,7 @@ export const musescore: AppGuide = {
     },
   },
   takeaway:
-    "**Choose MuseScore Studio if you teach, arrange for a school, church or community group, or are starting something new.** You’ll have everything you need to hand out parts.\n\n**Stay with Sibelius if a publisher or copyist expects Sibelius files**, if you rely on its automatic page layout, or if a concert is close and the parts are already on the stands. With a shelf of old scores, keep both for a while and move each piece when you next need it.",
+    "**Choose MuseScore Studio if you teach, arrange for a school, church or community group, or are starting something new.** Linked parts and printing cost nothing at any size.\n\nTo bring a Sibelius score across, you’ll need a MusicXML export from a paid Sibelius edition.\n\n**Stay with Sibelius if a publisher or copyist expects Sibelius files**, if you rely on its automatic page layout, or if a concert is close and the parts are already on the stands. With a shelf of old scores, keep both for a while and move each piece when you next need it.",
   method: [
     [
       "We opened 12 medieval scores exported from Sibelius 7.5.1 as MusicXML in MuseScore Studio 4.7.8 on Linux. We read the imported scores back as MusicXML and compared parts, measures, pitches, written rhythms and lyrics. We ignored rounding that left the written rhythm intact.",

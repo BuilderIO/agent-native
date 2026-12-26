@@ -73,7 +73,7 @@ export const effectcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Choose EffectCraft if you make graphics for your own channel or company and the subscription is what bothers you.** Stay with After Effects if clients send you projects, if a paid plug-in is part of your style, or if a late delivery would cost you the client.\n\nEffectCraft’s own makers call it an alpha and don’t recommend it for client work yet.",
+    "**Choose EffectCraft if you make graphics for your own channel or company and the subscription is what bothers you.** Stay with After Effects if clients send you projects, if a paid plug-in is part of your style, or if a late delivery would cost you the client.\n\nProjects don’t travel back to After Effects safely. EffectCraft’s own makers call it an alpha and don’t recommend it for client work yet.",
   feedback:
     "One person uses EffectCraft on a Mac too old for newer versions of After Effects. Another said each frame used more video memory when rendering on a graphics card.",
   method: [
@@ -280,7 +280,7 @@ export const effectcraft: AppGuide = {
   studies: {},
   verdict: {
     intro:
-      "EffectCraft is a free app for **animated titles and motion graphics**, laid out much like After Effects. Choose it for your own videos, but keep After Effects for client work, because EffectCraft is still an alpha and projects don’t travel back safely.",
+      "EffectCraft is a free app for animated titles and motion graphics, laid out much like After Effects. Before you cancel a subscription for it, look at **what happens to your old projects, and to a video that’s due tomorrow**.",
     good: [
       "**You can shape the movement of a title.** EffectCraft’s documentation lists Easy Ease and a Graph Editor for adjusting how a layer speeds up and slows down.",
       "**You can use it where After Effects isn’t an option.** It opens in a browser and runs on Linux, though one person on Linux had to wait for every drag. Another turned to it because their version of macOS is too old for the latest After Effects.",

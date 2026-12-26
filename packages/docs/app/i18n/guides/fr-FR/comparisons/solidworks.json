@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "f0ad4207dc35",
-      "t": "**Gardez SOLIDWORKS si vous devez modifier les esquisses ou les contraintes d’assemblage d’un assemblage existant.** Pour les nouvelles pièces, SolidCraft vous permet de modéliser dans un navigateur, et FreeCAD peut aussi planifier les découpes pour une fraiseuse CNC."
+      "h": "a467593a1dcc",
+      "t": "SolidCraft et FreeCAD permettent de concevoir des pièces gratuitement. **Lequel convient à votre atelier** pour modifier un assemblage SOLIDWORKS, imprimer un prototype ou usiner la pièce finale ?"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

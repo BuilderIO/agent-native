@@ -12,7 +12,7 @@ export const syncthing: AppGuide = {
   description:
     "Syncthing keeps folders in sync between your own devices for free. Both devices need to be online together, and there’s no Dropbox-style link to send a client.",
   intro:
-    "Syncthing is a free, open-source way to keep folders in sync between your own computers, for people who mostly move files between machines they own and can leave online together. There is no link to send a client, and nothing waiting in the cloud when every computer is off.",
+    "Syncthing keeps folders in step across your own computers, directly between them. At stake is **the online copy and sharing link you pay for, against free sync between your own machines**.",
   edition: "Syncthing 2.2.0 on Mac, speed tested on Linux · December 2026",
   choice: "A free, open-source way to keep your own devices in step",
   reason:
@@ -39,7 +39,7 @@ export const syncthing: AppGuide = {
   snag: "For someone who just wants to read a PDF, pairing devices is a lot to ask.",
   comparison: "Features",
   tradeoff:
-    "Dropbox says it keeps an online copy you can reach from another computer. **Syncthing lets you decide which devices store each folder** and which can send changes back.",
+    "Dropbox says it keeps an online copy you can reach from another computer. **Syncthing lets you decide which devices store each folder** and which can send changes back. It gives no link to send other people.",
   compatibility: {
     heading: "Moving a folder from Dropbox",
     table: {

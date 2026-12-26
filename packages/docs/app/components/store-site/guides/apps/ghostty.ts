@@ -11,7 +11,7 @@ export const ghostty: AppGuide = {
   description:
     "Ghostty is a free terminal with tabs, split panes and search. See how it compares with Warp for everyday commands and team workflows.",
   intro:
-    "Ghostty puts tabs, split panes and search within reach as soon as you open a terminal. What you give up is Warp’s help: no boxes around commands, no shared links, and settings you change by editing a text file.",
+    "Ghostty is a free terminal that opens straight to your shell, with tabs, panes and search. Your everyday terminal work is the test, with **no help around the command itself**.",
   verdict: {
     intro:
       "Ghostty suits **people who already know their shell** and want a terminal they can use right away. Warp offers more help writing commands and sharing the results with teammates.",
