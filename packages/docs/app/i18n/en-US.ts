@@ -1486,9 +1486,9 @@ const enUS = {
     sourcesMethod: "Methodology and sources",
     title: "What people say about {{name}}",
     from: "From {{sources}}",
-    countedOne: "One person’s report so far. A grade needs {{reportsNeeded}}.",
+    countedOne: "One person’s report. A grade needs {{reportsNeeded}}.",
     countedMany:
-      "{{count}} firsthand reports so far. A grade needs {{reportsNeeded}}.",
+      "{{count}} firsthand reports. A grade needs {{reportsNeeded}}.",
     reportsCount: "{{total}} reports",
     reportsCountOne: "{{total}} report",
     noReports: "No reports counted in this sample.",

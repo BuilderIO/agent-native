@@ -1358,9 +1358,9 @@ const zhCN = {
     barPositive: "正面",
     barMixed: "褒贬不一",
     barNegative: "负面",
-    countedOne: "目前有 1 条反馈。评分需要 {{reportsNeeded}} 条反馈。",
+    countedOne: "1 位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
     countedMany:
-      "目前有 {{count}} 条亲身使用反馈。评分需要 {{reportsNeeded}} 条反馈。",
+      "{{count}} 条亲身使用反馈。评分需要 {{reportsNeeded}} 条反馈。",
     reportsCount: "{{total}} 条反馈",
     reportsCountOne: "{{total}} 条反馈",
     noReports: "此样本中没有计入任何反馈。",

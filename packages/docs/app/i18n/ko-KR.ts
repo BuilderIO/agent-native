@@ -1475,9 +1475,9 @@ const koKR = {
     love: "사용자가 좋아하는 점",
     miss: "사용자가 아쉬워하는 점",
     countedOne:
-      "지금까지 후기는 1개입니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
+      "한 사람의 후기입니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
     countedMany:
-      "지금까지 직접 써 본 사람의 후기는 {{count}}개입니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
+      "직접 써 본 사람의 후기는 {{count}}개입니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
     reportsCount: "후기 {{total}}개",
     reportsCountOne: "후기 {{total}}개",
     noReports: "이 표본에서 집계된 후기가 없습니다.",

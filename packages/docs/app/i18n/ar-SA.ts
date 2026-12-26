@@ -1469,10 +1469,9 @@ const arSA = {
     evidence: "اقرأ التعليقات",
     love: "يحبّ المستخدمون",
     miss: "يفتقد المستخدمون",
-    countedOne:
-      "تعليق واحد حتى الآن. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
+    countedOne: "تعليق من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
     countedMany:
-      "{{count}} من التعليقات عن تجربة فعلية حتى الآن. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
+      "{{count}} من التعليقات عن تجربة فعلية. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
     reportsCount: "{{total}} من التعليقات",
     reportsCountOne: "{{total}} تعليق",
     noReports: "لم تُحتسب أي تعليقات في هذه العيّنة.",

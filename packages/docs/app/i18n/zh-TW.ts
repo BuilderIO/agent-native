@@ -1372,10 +1372,9 @@ const messages = {
     barPositive: "正面",
     barMixed: "正面與負面混合",
     barNegative: "負面",
-    countedOne:
-      "目前有 1 則使用者貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
+    countedOne: "1 位使用者的貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     countedMany:
-      "目前有 {{count}} 則親身使用貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
+      "{{count}} 則親身使用貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     reportsCount: "{{total}} 則使用者貼文",
     reportsCountOne: "{{total}} 則使用者貼文",
     noReports: "此樣本中沒有計入任何使用者貼文。",

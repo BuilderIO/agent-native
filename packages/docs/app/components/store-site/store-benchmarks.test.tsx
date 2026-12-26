@@ -265,7 +265,7 @@ it("explains a borderline speed grade and an ungraded report count when you sele
   // oracle-change: The details say how many people’s reports we counted, not the share that are positive.
   expect(page).toContain(
     // oracle-change: The page lead reworded this text.
-    "20 firsthand reports so far. A grade needs 40.",
+    "20 firsthand reports. A grade needs 40.",
   );
 });
 

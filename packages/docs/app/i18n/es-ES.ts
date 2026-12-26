@@ -1525,9 +1525,9 @@ const esES = {
     barMixed: "mixtos",
     barNegative: "negativos",
     countedOne:
-      "Una publicación hasta ahora. Una nota necesita {{reportsNeeded}} publicaciones.",
+      "La publicación de una persona. Una nota necesita {{reportsNeeded}} publicaciones.",
     countedMany:
-      "{{count}} publicaciones de primera mano hasta ahora. Una nota necesita {{reportsNeeded}} publicaciones.",
+      "{{count}} publicaciones de primera mano. Una nota necesita {{reportsNeeded}} publicaciones.",
     reportsCount: "{{total}} publicaciones",
     reportsCountOne: "{{total}} publicación",
     noReports: "No se contó ninguna publicación en esta muestra.",
