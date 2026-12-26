@@ -2739,3 +2739,39 @@ musescore-clip.webp
 musescore-clip-640.webp
 musescore-clip-960.webp
   Recorded in MuseScore Studio 4.7.8 (GPL-3.0-only) playing an invented Harbor Prelude Study piano score; trimmed static pauses.
+
+zed-clip.mp4
+zed-clip.webp
+zed-clip-640.webp
+zed-clip-960.webp
+  Recorded in Zed 1.33.0 (GPL-3.0-or-later) on macOS, editing a made-up TypeScript harbor project.
+
+t3-clip.mp4
+t3-clip.webp
+t3-clip-640.webp
+t3-clip-960.webp
+  Recorded in T3 Code (MIT) in Agent-Native Desktop 0.2.2150 on macOS, with a made-up message that wasn’t sent. We trimmed static pauses.
+
+audacity-clip.mp4
+audacity-clip.webp
+audacity-clip-640.webp
+audacity-clip-960.webp
+  Recorded in Audacity 4.0.2 (GPL-3.0-only) on macOS, playing made-up tones.
+
+brave-clip.mp4
+brave-clip.webp
+brave-clip-640.webp
+brave-clip-960.webp
+  Recorded in Brave Browser 1.101.68 (MPL-2.0) on macOS, showing a made-up page.
+
+zen-clip.mp4
+zen-clip.webp
+zen-clip-640.webp
+zen-clip-960.webp
+  Recorded in Zen Browser 1.27.1b (MPL-2.0) on macOS, showing a made-up page. We trimmed static pauses.
+
+notecraft-clip.mp4
+notecraft-clip.webp
+notecraft-clip-640.webp
+notecraft-clip-960.webp
+  Recorded in NoteCraft (open source web build), with a made-up note. Photo: Heceta Head Lighthouse by Carol M. Highsmith, Library of Congress, https://www.loc.gov/item/2011630340/ (no known restrictions).

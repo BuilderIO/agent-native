@@ -1,3 +1,4 @@
+import { clipSlide, zedEdit } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -184,6 +185,7 @@ export const cursorAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/cursor/d-zed-main.webp",
           alt: "Zed with a project open.",
         },
+        clipSlide(zedEdit),
         {
           src: "/store-preview/guides/cursor/c-zed-agent.webp",
           alt: "Zed with several agents, a chat and a code file.",

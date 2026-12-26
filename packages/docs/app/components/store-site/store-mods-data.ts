@@ -706,6 +706,156 @@ const siteClips: Record<string, ModClip> = {
       alt: "A Harbor week note in Memos. Carry unfinished creates a new memo with its three open tasks, then the new memo is deleted.",
     },
   },
+  "wordcraft-check-acronyms": {
+    src: "/store-preview/mods/wordcraft-check-acronyms.mp4?v=796fb3cc4d",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/wordcraft-check-acronyms-result.webp?v=49c79994a1",
+      alt: "The Open Studio Handbook in WordCraft. Check acronyms opens a side panel and highlights an API that’s never spelled out, then the panel closes.",
+    },
+  },
+  "effectcraft-find-gaps": {
+    src: "/store-preview/mods/effectcraft-find-gaps.mp4?v=e5c486547a",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/effectcraft-find-gaps-result.webp?v=4f977799b0",
+      alt: "A sample video in EffectCraft with only the Lower Third layer showing. Find gaps lists two empty stretches and jumps to the first one, then the panel closes.",
+    },
+  },
+  "designcraft-size-cover": {
+    src: "/store-preview/mods/designcraft-size-cover.mp4?v=4428145854",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/designcraft-size-cover-result.webp?v=2111e315a2",
+      alt: "The cover of a sample magazine in DesignCraft. Size cover opens a dialog with the full cover size and spine width, then closes without changing the layout.",
+    },
+  },
+  "designcraft-weigh-copies": {
+    src: "/store-preview/mods/designcraft-weigh-copies.mp4?v=1154541488",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/designcraft-weigh-copies-result.webp?v=6f7480824c",
+      alt: "The cover of a sample magazine in DesignCraft. Weigh copies estimates 4.826 kg for 500 two-sided copies, then the dialog closes without changing the layout.",
+    },
+  },
+  "filmcraft-copy-chapters": {
+    src: "/store-preview/mods/filmcraft-copy-chapters.mp4?v=1c735c0bec",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/filmcraft-copy-chapters-result.webp?v=d364bb7067",
+      alt: "A timeline in FilmCraft with three chapter markers. Copy chapters lists all three timestamps, ready to copy for YouTube, then the dialog closes.",
+    },
+  },
+  "hyperframes-copy-chapters": {
+    src: "/store-preview/mods/hyperframes-copy-chapters.mp4?v=c985d7be16",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/hyperframes-copy-chapters-result.webp?v=081946a8f1",
+      alt: "A made-up Harbor Route scene in HyperFrames. Copy chapters lists six scene and narration timestamps, and the button changes to Copied. Then the dialog closes.",
+    },
+  },
+  "hyperframes-linked-narration": {
+    src: "/store-preview/mods/hyperframes-linked-narration.mp4?v=f6987da573",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/hyperframes-linked-narration-result.webp?v=e12d14aa74",
+      alt: "A made-up Harbor Route scene in HyperFrames. The Narration panel changes a caption and replaces its audio clip, then brings the original back.",
+    },
+  },
+  "mailcraft-check-audience": {
+    src: "/store-preview/mods/mailcraft-check-audience.mp4?v=05e426488a",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/mailcraft-check-audience-result.webp?v=1ebea89088",
+      alt: "A reply about a release checklist in MailCraft. Two people are added, and Check audience warns that one address is outside the company. Then the draft is thrown away without being sent.",
+    },
+  },
+  "solidcraft-check-bed-fit": {
+    src: "/store-preview/mods/solidcraft-check-bed-fit.mp4?v=c3e68ec271",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/solidcraft-check-bed-fit-result.webp?v=c4a35a6940",
+      alt: "A plate with holes in SolidCraft. Check bed fit shows that the part fits the printer bed in all six positions. The clearance is changed to 25 mm, then the dialog closes.",
+    },
+  },
+  "solidcraft-compare-blanks": {
+    src: "/store-preview/mods/solidcraft-compare-blanks.mp4?v=6cc39e5e1d",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/solidcraft-compare-blanks-result.webp?v=90dc371f99",
+      alt: "A plate with holes in SolidCraft. Compare blanks compares cutting the part from a rectangular block or a round bar, with the share of material used. Then the dialog closes.",
+    },
+  },
+  "pdfcraft-split-spreads": {
+    src: "/store-preview/mods/pdfcraft-split-spreads.mp4?v=24ebd3a7f0",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pdfcraft-split-spreads-result.webp?v=c996dfae97",
+      alt: "A made-up PDF with two spreads in PdfCraft. Split spreads shows where each one will be cut into a blue left page and a green right page, then the dialog closes without changing the file.",
+    },
+  },
+  "mermaid-number-edges": {
+    src: "/store-preview/mods/mermaid-number-edges.mp4?v=3e25a76d50",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/mermaid-number-edges-result.webp?v=4c5530b50e",
+      alt: "A made-up online shop flowchart in Mermaid Live Editor. Number edges puts a number on every arrow, and clicking one highlights its line in the code. Then the numbers are cleared.",
+    },
+  },
+  "mermaid-rename-node": {
+    src: "/store-preview/mods/mermaid-rename-node.mp4?v=edcedc9bb6",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/mermaid-rename-node-result.webp?v=91cf302fcc",
+      alt: "A made-up online shop flowchart in Mermaid Live Editor. Preview rename shows all five places where pay would become payment and leaves the labels alone. Then it closes without renaming anything.",
+    },
+  },
+  "stackedit-check-anchors": {
+    src: "/store-preview/mods/stackedit-check-anchors.mp4?v=52c0c5a134",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/stackedit-check-anchors-result.webp?v=b24f5c7e24",
+      alt: "A made-up Harbor Guide note in StackEdit, with the text next to its preview. Check anchors lists three links to headings that don’t exist, then the dialog closes.",
+    },
+  },
+  "stackedit-paste-table": {
+    src: "/store-preview/mods/stackedit-paste-table.mp4?v=876421ff94",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/stackedit-paste-table-result.webp?v=97392257a6",
+      alt: "A made-up Harbor fares note in StackEdit, with the text next to its preview. Pasted spreadsheet cells become a table, then undo removes it.",
+    },
+  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
