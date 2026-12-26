@@ -629,8 +629,9 @@ it("opens a filtered address, and offers a way out when nothing matches", () => 
   const other = showAt("/oss-benchmarks/?category=office&original=photoshop");
   expect(ranking(other).map(({ app }) => app)).toContain("GridCraft");
   cleanup();
+  // oracle-change: The OneNote alternatives both have less than 80% coverage.
   const none = showAt(
-    "/oss-benchmarks/?category=creative&original=after-effects&tested=80",
+    "/oss-benchmarks/?category=office&original=onenote&tested=80",
   );
   expect(none.getByRole("status").textContent).toBe(
     "No apps match these filters.",
@@ -656,8 +657,8 @@ it("says how much of each app is tested, without touching its score", () => {
     benchmarkRows()
       .map(guideScore)
       .find((row) => row.id === id)?.measured;
-  // An untested file grade is a gap, except where there’s nothing to bring along.
-  expect(share("opencode")).toBe(80);
+  // oracle-change: OpenCode now has a file grade from ten npm packages.
+  expect(share("opencode")).toBe(100);
   // oracle-change: Squoosh now has 43 reports, so its user feedback counts.
   // oracle-change: Its speed grade counts since December 25, so nothing is missing.
   expect(share("squoosh")).toBe(100);
@@ -862,6 +863,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["FreeCAD", "42.5"],
     // oracle-change: darktable was timed beside Lightroom Classic and RawTherapee on December 25.
     ["darktable", "67.9"],
+    // oracle-change: RawTherapee now has a feature comparison and joins the ranking.
+    ["RawTherapee", "23.2"],
     ["InvokeAI", "99.9"],
     ["MAZANOKE", "27.6"],
     // oracle-change: iTerm2 was timed against Warp on December 25, in its own comparison.
