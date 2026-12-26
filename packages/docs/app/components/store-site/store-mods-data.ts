@@ -1101,13 +1101,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-classic-tools": {
-    src: "/store-preview/mods/figcraft-classic-tools.mp4?v=0964cca695",
+    src: "/store-preview/mods/figcraft-classic-tools.mp4?v=192c1efa36",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-classic-tools-result.webp?v=2d2cda22f0",
-      alt: "A FigCraft page with a Marrow Lane header card and a Weekend cabins card in the floating layout. The menu opens to View, then Panels and Classic UI, and the classic top bar returns with Layers on the left and Design on the right; the menu then switches back to the floating layout.",
+        "/store-preview/mods/figcraft-classic-tools-result.webp?v=b09acaf822",
+      alt: "A FigCraft travel page called Where to next? in the floating layout. A smooth wipe reveals Classic UI with the dark top bar, Layers on the left and Design on the right, while the travel cards stay in place.",
     },
   },
   "figcraft-export-presets": {
@@ -1121,13 +1121,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-merge-shades": {
-    src: "/store-preview/mods/figcraft-merge-shades.mp4?v=119a3b5d21",
+    src: "/store-preview/mods/figcraft-merge-shades.mp4?v=64efcfa073",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-merge-shades-result.webp?v=569b6c4d4d",
-      alt: "Three blue rectangles selected in FigCraft. Edit, Merge shades groups two similar blues in a dialog, merges them to one shade, and undoes the change back to the original colors.",
+        "/store-preview/mods/figcraft-merge-shades-result.webp?v=dea8e266b9",
+      alt: "Six gray elements selected on the Where to next? travel page in FigCraft, with Merge shades showing 6 similar shades (#D5D8DA). A smooth wipe reveals the merged result with one consistent #D5D8DA fill.",
     },
   },
   "figcraft-swatch-pinning": {

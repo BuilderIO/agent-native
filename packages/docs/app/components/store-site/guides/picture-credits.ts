@@ -34,11 +34,6 @@ credit(
   "/store-preview/mods/pdfcraft-agent-mentions-result.webp",
 );
 credit(
-  { text: "FigCraft", href: "https://github.com/storytold/figcraft" },
-  "/store-preview/mods/figcraft-classic-tools.mp4",
-  "/store-preview/mods/figcraft-classic-tools-result.webp",
-);
-credit(
   {
     text: "Adobe",
     href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/home",
@@ -492,6 +487,10 @@ credit(
 );
 credit(
   libraryOfCongress("/store-preview/mods/CREDITS.txt"),
+  "/store-preview/mods/figcraft-classic-tools.mp4",
+  "/store-preview/mods/figcraft-classic-tools-result.webp",
+  "/store-preview/mods/figcraft-merge-shades.mp4",
+  "/store-preview/mods/figcraft-merge-shades-result.webp",
   "/store-preview/mods/figcraft-simulate-colorblindness.mp4",
   "/store-preview/mods/pdfcraft-find-blanks.mp4",
 );

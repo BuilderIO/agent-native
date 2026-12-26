@@ -290,7 +290,7 @@ export const conductorAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Same Git repository" },
             { status: "partial", text: "Needs a remote machine" },
-            "Each Emdash project holds one repository. Setup commands belong in Emdash’s own settings file, and .env files are no longer copied into each task by itself, so list them there.",
+            "Each Emdash project holds one repository. Setup commands belong in Emdash’s own settings file, and **.env files are no longer copied into each task by itself**, so list them there.",
           ],
         },
       ],

@@ -336,7 +336,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Imports Chrome bookmarks" },
             { status: "verified", text: "With Brave’s own sync" },
-            "Extensions come from the same Chrome Web Store. To see your tabs on your phone, you need Brave there too.",
+            "Extensions come from the same Chrome Web Store. To see your tabs on your phone, **you need Brave there too**.",
           ],
         },
         {
