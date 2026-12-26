@@ -12,7 +12,7 @@ export const opencode: AppGuide = {
     "OpenCode lets you use a local model for one coding job and a hosted model for the next, all in the same project.",
   verdict: {
     intro:
-      "**Model choice is the best reason to switch to OpenCode.** Before you give it a job, check your project instructions. If a folder has both CLAUDE.md and AGENTS.md, Claude Code gives CLAUDE.md priority. \n\nOpenCode gives AGENTS.md priority.",
+      "**Model choice is the best reason to switch to OpenCode.** Before you give it a job, check your project instructions. If a folder has both CLAUDE.md and AGENTS.md, Claude Code gives CLAUDE.md priority.\n\nOpenCode gives AGENTS.md priority.",
     good: [
       "**You can assign different models to different jobs.** Each helper can run its own model, whereas Claude Code centers on Claude models unless routed through a gateway.",
       "**You can start without paying.** Free models are included, and you can also connect an existing ChatGPT Plus or Pro plan.",
@@ -54,7 +54,7 @@ export const opencode: AppGuide = {
   snag: "More choice means more to decide. Before your first real job you’ll want to pick a model, read its terms and set your permissions.",
   comparison: "Features: can OpenCode replace Claude Code?",
   tradeoff:
-    "Both makers document project instructions, permissions, skills and helper agents. **The biggest difference for overnight work is who keeps a computer running.** Anthropic hosts Claude Code’s cloud schedules. \n\nIts desktop schedules and /loop need your computer on. OpenCode’s server can run elsewhere if you give it access to the project.",
+    "Both makers document project instructions, permissions, skills and helper agents. **The biggest difference for overnight work is who keeps a computer running.** Anthropic hosts Claude Code’s cloud schedules.\n\nIts desktop schedules and /loop need your computer on. OpenCode’s server can run elsewhere if you give it access to the project.",
   stories: [
     {
       kind: "story",
@@ -194,7 +194,7 @@ export const opencode: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, and the two desktop apps are alike here. Both makers say their apps show changed files beside the chat, let you comment on a line for the agent to fix, and include a browser. \n\n**Undo has gaps in both apps**, so commit your work before a big job.",
+            "Yes, and the two desktop apps are alike here. Both makers say their apps show changed files beside the chat, let you comment on a line for the agent to fix, and include a browser.\n\n**Undo has gaps in both apps**, so commit your work before a big job.",
           ],
         },
         {
@@ -301,7 +301,7 @@ export const opencode: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to OpenCode** if you want to choose a different model for each job or run one locally. Try it on a small change in a public project, then check the edits and run your tests.  \n\n**Keep Claude Code** if you rely on your existing Claude setup or want Anthropic to run jobs while your computer is off.",
+    "**Switch to OpenCode** if you want to choose a different model for each job or run one locally. Try it on a small change in a public project, then check the edits and run your tests.\n\n**Keep Claude Code** if you rely on your existing Claude setup or want Anthropic to run jobs while your computer is off.",
   activity:
     "**Both apps shipped a numbered release every month** from December 2025 through November 2026.",
   method: [
@@ -333,7 +333,7 @@ export const opencode: AppGuide = {
       ".",
     ],
     [
-      "Anthropic makes Claude Code and the Claude model that drafted this review. OpenAI’s GPT edited it. \n\nGoogle’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
+      "Anthropic makes Claude Code and the Claude model that drafted this review. OpenAI’s GPT edited it.\n\nGoogle’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
     ],
   ],
   credits: [
@@ -344,7 +344,7 @@ export const opencode: AppGuide = {
   questions: [
     [
       "Is OpenCode really free?",
-      "**The app is free and open source.** Some models are free too. OpenCode lists its Go plan at $10 a month before tax. \n\nClaude Pro includes Claude Code for $20 a month, and API usage is billed separately.",
+      "**The app is free and open source.** Some models are free too. OpenCode lists its Go plan at $10 a month before tax.\n\nClaude Pro includes Claude Code for $20 a month, and API usage is billed separately.",
       "OpenCode’s plans and prices",
       "https://opencode.ai/console/go",
     ],
