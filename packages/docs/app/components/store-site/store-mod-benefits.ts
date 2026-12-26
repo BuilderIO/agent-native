@@ -435,6 +435,38 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open a row in Inbox and respond in that chat, or use Clear from Inbox to hide that one request and Show to bring it back.",
   },
+  "super-productivity-freshstart": {
+    intro:
+      "Move selected missed day plans to today or a later date in one go, without changing any deadline. The selection bar shows how many selected tasks can move.",
+    points: [
+      "Tasks with a deadline, repeat rule, scheduled time or reminder stay put.",
+    "Choose Undo in the confirmation to restore the original dates. Tasks deleted, completed, rescheduled or given a fixed commitment since the move are skipped.",
+      "Date choices start at today.",
+    ],
+    howTo:
+      "In From previous days in Today, Command-click or Ctrl-click the flexible tasks, choose Reschedule in the selection bar, and pick today or a later date.",
+  },
+  "super-productivity-focus3": {
+    intro:
+      "Star up to three tasks in Today to keep them at the top while the rest folds away. High-priority tasks and deadlines due today or earlier stay visible.",
+    points: [
+      "The rest folds only once a third task is pinned. Select the star again to unpin, including in Done, and removing the last pin restores the usual list.",
+      "Pins are saved on this device for today only and reset the next day.",
+    ],
+    howTo:
+      "Hover a Today task or focus its row and select the star (Pin for today). Select it again to unpin.",
+  },
+  "super-productivity-quick-capture": {
+    intro:
+      "Open Quick capture from the plus button or keyboard and turn one typed line into a task with its date, project and duration. A preview shows the parsed result while you type.",
+    points: [
+      "Press Enter to save and Escape to cancel. Choose Undo within ten seconds to remove the new task.",
+      "Dates are English and use local time. Use a single word after # for an existing project, ignoring case; unknown or ambiguous names stay in the title.",
+      "Without a project the task goes to Inbox.",
+    ],
+    howTo:
+      "Click the plus in the top bar (Quick capture) or press Cmd+Shift+N on Mac or Ctrl+Shift+N elsewhere, type the line, and press Enter.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
