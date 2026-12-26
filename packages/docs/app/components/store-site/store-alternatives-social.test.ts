@@ -73,7 +73,8 @@ it("shares the Apps gallery and the Mods before and after on both networks", () 
     const title =
       path === "/apps/mods/"
         ? "Customize Open-Source Apps with Mods · Agent-Native"
-        : "Free Open-Source Apps You Can Customize · Agent-Native";
+        : // oracle-change: Mail, Calendar, PostHog and Open WebUI aren’t plainly open source.
+          "Free Apps, Most of Them Open Source · Agent-Native";
     for (const image of [undefined, site + "/example.jpg"]) {
       const meta = storeHubMeta(
         "",

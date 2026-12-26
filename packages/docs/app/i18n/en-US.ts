@@ -1260,9 +1260,9 @@ const enUS = {
     modsShelf: "Free mods",
     title: "Apps that adapt to every person.",
     tagline:
-      "Free, open-source apps you can make your own. Tell your AI agent what to change, or install mods from the community. Works with your Claude or ChatGPT plan.",
+      "Free apps, including open-source apps you can make your own. Tell your AI agent what to change, or install mods from the community. Works with your Claude or ChatGPT plan.",
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
-    appsPageTitle: "Free Open-Source Apps You Can Customize",
+    appsPageTitle: "Free Apps, Most of Them Open Source",
     browseAll: "Browse all apps",
     mods: "Free mods",
     framework:
@@ -1270,7 +1270,8 @@ const enUS = {
     download: "Download for macOS",
     apps: "Apps",
     reviews: "Reviews",
-    intro: "Explore free, open-source apps you can customize any part of.",
+    intro:
+      "Browse free apps, most of them open source, and see which ones you can change with mods.",
     search: "Search apps",
     results: "Results",
     more: "More apps",
@@ -1358,7 +1359,8 @@ const enUS = {
       jspaint: "Sketch and draw pixel art with classic Paint tools.",
       graphviz: "Turn DOT text into diagrams that update as you type.",
       memos: "Jot down notes and find them by tag.",
-      "open-webui": "Chat with AI models you connect, in a private workspace.",
+      "open-webui":
+        "Chat with AI models on your own computer or from a provider you connect.",
       zen: "A Firefox-based browser with workspaces and split views.",
       syncthing: "Keep folders in step with your other devices, privately.",
       openslide: "Build and present a widescreen slide deck.",
