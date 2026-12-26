@@ -115,13 +115,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/apple-notes": {
-    AFFiNE: {
-      Performance: {
-        sentence:
-          "We tried AFFiNE and Memos on Linux. Only pasting and importing notes took long enough to time, and we need three such jobs for a grade.",
-        status: "Not graded",
-      },
-    },
     "Apple Notes": {
       Compatibility: {
         sentence:
@@ -1164,13 +1157,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/onenote": {
-    AFFiNE: {
-      Performance: {
-        sentence:
-          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
-        status: "Can't test yet",
-      },
-    },
     "Microsoft OneNote": {
       Compatibility: {
         sentence:
@@ -1654,7 +1640,7 @@ export const gradeReasons: Partial<
     MarkText: {
       Performance: {
         sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
+          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
         status: "Not tested",
       },
     },
@@ -2406,14 +2392,14 @@ export const gradeReasons: Partial<
     MarkText: {
       Performance: {
         sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
+          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
         status: "Not tested",
       },
     },
     Typora: {
       Performance: {
         sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
+          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
         status: "Not tested",
       },
       Development: {
