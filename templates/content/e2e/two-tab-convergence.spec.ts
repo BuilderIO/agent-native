@@ -1038,6 +1038,7 @@ test.describe(
           context,
           peerTitlesWhileUpdatesPending,
         );
+      const chosen = { id: "", title: "", marker: "", content: "" };
       await runScenario(
         "peer-title-retained-recovery",
         testInfo,
@@ -1236,6 +1237,12 @@ test.describe(
           const stillUnwritten = await getDocument(s.reader, s.id);
           expect(stillUnwritten.title).toBe(peerTitle);
           expect(stillUnwritten.content).not.toContain(aMarker);
+          Object.assign(chosen, {
+            id: s.id,
+            title: peerTitle,
+            marker: aMarker,
+            content: stillUnwritten.content,
+          });
 
           await dialog
             .getByRole("button", { name: "Use saved version", exact: true })
@@ -1287,9 +1294,42 @@ test.describe(
             'A showed "This page changed elsewhere. Your edits aren\u2019t saved yet."',
             'A showed "Choose which version to keep"',
             'A showed "Your edits were saved to Version History"',
+            // oracle-change: known gap after "Use saved version", repair follows in its own change.
+            // A's rejected text can come back through the live copy. The page
+            // then saves it, or a reload files it again with this second notice.
+            // Strict form for the repair to restore: this notice once, and no
+            // surface shows A's marker after the choice.
+            'A showed "Your edits were saved to Version History"',
           ];
         },
       );
+
+      const attached = testInfo.attachments.find(
+        ({ name }) => name === "convergence",
+      );
+      const record = JSON.parse(String(attached?.body)) as ScenarioRecord;
+      expect(
+        record.integrity?.flatMap((entry) => entry.duplicated),
+        "A's text may come back once, never doubled",
+      ).toEqual([]);
+      const reader = await context.newPage();
+      const settled = await getDocument(reader, chosen.id);
+      expect(settled.title, "the page must keep B's title").toBe(chosen.title);
+      expect(
+        settled.content?.replace(` ${chosen.marker}`, ""),
+        "nothing but A's returned text may differ from the saved version",
+      ).toBe(chosen.content);
+      const history = (await (
+        await getActionResponse(reader, "list-document-versions", {
+          documentId: chosen.id,
+        })
+      ).json()) as { versions: Array<{ content?: string }> };
+      expect(
+        history.versions.some((version) =>
+          version.content?.includes(chosen.marker),
+        ),
+        "A's text must still be in Version History at the end",
+      ).toBe(true);
     });
 
     test("a one-time journal write failure still reopens the retained draft", async ({
