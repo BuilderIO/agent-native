@@ -37,6 +37,7 @@ import { rootOf, withLease } from "../src/runtime.ts";
 import {
   captureVerifiedScratchIndex,
   removeVerifiedLeaseScratchIndex,
+  verifyScratchIndexUnchanged,
 } from "../src/transaction.ts";
 
 const cli = join(import.meta.dirname, "..", "src", "cli.ts");
@@ -196,7 +197,7 @@ test("removing the last mod prunes launcher-owned unused launch copies and state
   const { repo, makeMod, call, createLauncherCopy } = setupFixture(t);
   const modDir = makeMod("first");
   const added = call(["add", modDir, "--repo", repo]);
-  const launchDir = createLauncherCopy(added.commit);
+  let launchDir = createLauncherCopy(added.commit);
   // Exact launcher branding transform of product.json is recognized as launcher-owned and prunes cleanly.
   writeFileSync(
     join(launchDir, "product.json"),
@@ -771,7 +772,7 @@ test("pruneUnusedLaunchCopies keeps launch copies when registry state is unreada
   const { home, repo, makeMod, call, createLauncherCopy } = setupFixture(t);
   const modDir = makeMod("first");
   const added = call(["add", modDir, "--repo", repo]);
-  const launchDir = createLauncherCopy(added.commit);
+  let launchDir = createLauncherCopy(added.commit);
   const appsDir = join(home, ".agent-native", "mods", "apps");
   mkdirSync(appsDir, { recursive: true });
   writeFileSync(join(appsDir, "corrupt.json"), "{not-valid-json");
@@ -795,7 +796,7 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
   const added = call(["add", modDir, "--repo", repo]);
   const removed = call(["remove", "first", "--repo", repo]);
   const { common } = rootOf(repo);
-  const launchDir = createLauncherCopy(added.commit);
+  let launchDir = createLauncherCopy(added.commit);
   const receiptPath = join(
     common,
     "agent-native",
@@ -857,6 +858,9 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
   assert.equal(existsSync(launchDir), true);
   git(launchDir, "update-index", "--no-skip-worktree", "other.txt");
   git(launchDir, "checkout", "--", "other.txt");
+  // Recreate a clean launcher copy before sub-test 4 since update-index/checkout intentionally replaced inodes.
+  git(repo, "worktree", "remove", "--force", launchDir);
+  launchDir = createLauncherCopy(added.commit);
 
   // 4. Receipt removed during quarantine (before final deletion) must restore and preserve the worktree.
   const savedReceipt = readFileSync(receiptPath, "utf8");
@@ -1682,7 +1686,7 @@ test("git-clean tracked files modified under gitattributes ident normalization a
   const modDir = makeMod("identmod");
   const added = call(["add", modDir, "--repo", repo]);
   const removed = call(["remove", "identmod", "--repo", repo]);
-  const launchDir = createLauncherCopy(added.commit);
+  let launchDir = createLauncherCopy(added.commit);
 
   // Overwrite with an alternate $Id: <40-hex> $ value that Git's ident clean filter normalizes
   // back to $Id$ so `git status --porcelain` reports completely clean despite changed raw bytes.
@@ -1732,7 +1736,7 @@ test("pruneUnusedLaunchCopies protects unrecognized admin-dir files, mutated res
   const added = call(["add", modDir, "--repo", repo]);
   const removed = call(["remove", "first", "--repo", repo]);
   const { common } = rootOf(repo);
-  const launchDir = createLauncherCopy(added.commit);
+  let launchDir = createLauncherCopy(added.commit);
   const receipt = JSON.parse(
     readFileSync(
       join(common, "agent-native", "launch-owners", added.commit + ".json"),
@@ -1823,7 +1827,7 @@ test("pruneUnusedLaunchCopies protects hard-linked metadata, chmod edits, reflog
   const added = call(["add", modDir, "--repo", repo]);
   const removed = call(["remove", "first", "--repo", repo]);
   const { common } = rootOf(repo);
-  const launchDir = createLauncherCopy(added.commit);
+  let launchDir = createLauncherCopy(added.commit);
   const receipt = JSON.parse(
     readFileSync(
       join(common, "agent-native", "launch-owners", added.commit + ".json"),
@@ -1977,7 +1981,7 @@ test("pruneUnusedLaunchCopies preserves unrelated occupied receipts, hard-linked
   rmSync(receiptPath);
 
   // Recreate clean launcher copy with legitimate receipt, admin marker, and artifact manifest.
-  const launchDir = createLauncherCopy(added.commit);
+  let launchDir = createLauncherCopy(added.commit);
   const receipt = JSON.parse(readFileSync(receiptPath, "utf8"));
   const manifestPath = join(
     ownersDir,
@@ -2321,9 +2325,13 @@ test("pruneUnusedLaunchCopies rejects cross-crate fingerprints, corrupt-schema m
       prep.cwd,
       "target/release/.fingerprint/tools-0123456789abcdef/bin-app-bin.json",
     );
-    for (const p of [editorPath, appBinPath, okFp1, okFp2]) {
+    for (const p of [editorPath, appBinPath]) {
       mkdirSync(join(p, ".."), { recursive: true });
       writeFileSync(p, "payload\n");
+    }
+    for (const p of [okFp1, okFp2]) {
+      mkdirSync(join(p, ".."), { recursive: true });
+      writeFileSync(p, JSON.stringify({ rustc: 12345, local: [] }) + "\n");
     }
     let extraPath;
     if (extraFpRel) {
@@ -3167,4 +3175,436 @@ test("pruneUnusedLaunchCopies protects scratch-index replacements, bundle .d sid
   assert.equal(finalPruned.status, 0, finalPruned.stderr || finalPruned.stdout);
   assert.deepEqual(JSON.parse(finalPruned.stdout).pruned, [added.commit]);
   assert.equal(existsSync(copyDirs), false);
+});
+
+test("pruneUnusedLaunchCopies enforces scratch recapture safety, duplicate Desktop IDs, strict registries, all Git refs, Cargo auxiliary content/hash binding, creation-time file inodes, bidirectional sets, and active-marker content checks", (t) => {
+  const { root, repo, makeMod, call, createLauncherCopy } = setupFixture(t);
+  const firstMod = makeMod("first");
+  const addedA = call(["add", firstMod, "--repo", repo]);
+  const removedA = call(["remove", "first", "--repo", repo]);
+  const secondMod = makeMod("second", "other.txt", "second\n");
+  const addedB = call(["add", secondMod, "--repo", repo]);
+  const removedB = call(["remove", "second", "--repo", repo]);
+  const { common } = rootOf(repo);
+  const ownersDir = join(common, "agent-native", "launch-owners");
+  const activeDir = join(common, "agent-native", "launch-active");
+
+  // 1. Scratch-index recapture verification rejects pre-dropped files and mid-sequence replacements.
+  withLease(common, (id, directory, directoryIdentity) => {
+    const scratchName = id + ".index";
+    const scratchPath = join(directory, scratchName);
+    assert.equal(
+      verifyScratchIndexUnchanged(
+        directory,
+        directoryIdentity,
+        scratchName,
+        undefined,
+      ),
+      true,
+    );
+    const dircA = Buffer.concat([
+      Buffer.from("DIRC", "ascii"),
+      Buffer.alloc(24, 1),
+    ]);
+    writeFileSync(scratchPath, dircA);
+    // Unexpected pre-existing file before first write must fail closed rather than be adopted.
+    assert.equal(
+      verifyScratchIndexUnchanged(
+        directory,
+        directoryIdentity,
+        scratchName,
+        undefined,
+      ),
+      false,
+    );
+    const captured = captureVerifiedScratchIndex(
+      directory,
+      directoryIdentity,
+      scratchName,
+    );
+    assert.ok(captured);
+    assert.equal(
+      verifyScratchIndexUnchanged(
+        directory,
+        directoryIdentity,
+        scratchName,
+        captured,
+      ),
+      true,
+    );
+    // Replacing the scratch file with another valid DIRC index mid-sequence must fail unchanged check.
+    rmSync(scratchPath);
+    const dircB = Buffer.concat([
+      Buffer.from("DIRC", "ascii"),
+      Buffer.alloc(24, 2),
+    ]);
+    writeFileSync(scratchPath, dircB);
+    assert.equal(
+      verifyScratchIndexUnchanged(
+        directory,
+        directoryIdentity,
+        scratchName,
+        captured,
+      ),
+      false,
+    );
+    rmSync(scratchPath);
+  });
+
+  // 2. Active-launch marker in-place rewrite (same inode, different bytes) must NOT be deleted on release(),
+  //    and release() must be idempotent.
+  const activePrep = prepareLaunchWorktree(repo, addedA.commit);
+  const markerFiles = readdirSync(activeDir).filter((n) =>
+    n.startsWith(addedA.commit + "-"),
+  );
+  assert.equal(markerFiles.length, 1);
+  const markerPath = join(activeDir, markerFiles[0]);
+  const originalIno = lstatSync(markerPath, { bigint: true }).ino;
+  writeFileSync(markerPath, '{"user":"unrelated-rewrite"}\n');
+  assert.equal(lstatSync(markerPath, { bigint: true }).ino, originalIno);
+  activePrep.release();
+  activePrep.release();
+  assert.equal(existsSync(markerPath), true);
+  assert.equal(
+    readFileSync(markerPath, "utf8"),
+    '{"user":"unrelated-rewrite"}\n',
+  );
+  rmSync(markerPath);
+  git(repo, "worktree", "remove", "--force", activePrep.cwd);
+
+  // 3. Ordinary local branch AND annotated tag pointing to a launch commit must protect it.
+  const refLaunch = createLauncherCopy(addedA.commit);
+  git(repo, "branch", "keep-local-branch", addedA.commit);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removedB.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(refLaunch), true);
+  git(repo, "branch", "-D", "keep-local-branch");
+
+  git(repo, "tag", "-a", "v-keep-annotated", "-m", "keep", addedA.commit);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removedB.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(refLaunch), true);
+  git(repo, "tag", "-d", "v-keep-annotated");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removedB.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [addedA.commit],
+  );
+  assert.equal(existsSync(refLaunch), false);
+
+  // 4. Replacing a tracked file, <adminDir>/HEAD, or <worktreeDir>/.git with a distinct single-link inode
+  //    containing IDENTICAL bytes must fail closed and preserve the launch copy.
+  const inodeLaunch = createLauncherCopy(addedA.commit);
+  const inodeReceipt = JSON.parse(
+    readFileSync(join(ownersDir, addedA.commit + ".json"), "utf8"),
+  );
+  const trackedFile = join(inodeLaunch, "other.txt");
+  const trackedBytes = readFileSync(trackedFile);
+  const savedTracked = join(root, "saved-other.txt");
+  renameSync(trackedFile, savedTracked);
+  writeFileSync(trackedFile, trackedBytes);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removedB.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(inodeLaunch), true);
+  rmSync(trackedFile);
+  renameSync(savedTracked, trackedFile);
+
+  const adminHead = join(inodeReceipt.gitDir, "HEAD");
+  const adminHeadBytes = readFileSync(adminHead);
+  const savedAdminHead = join(root, "saved-admin-head");
+  renameSync(adminHead, savedAdminHead);
+  writeFileSync(adminHead, adminHeadBytes);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removedB.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(inodeLaunch), true);
+  rmSync(adminHead);
+  renameSync(savedAdminHead, adminHead);
+
+  const dotGitFile = join(inodeLaunch, ".git");
+  const dotGitBytes = readFileSync(dotGitFile);
+  const savedDotGit = join(root, "saved-dot-git");
+  renameSync(dotGitFile, savedDotGit);
+  writeFileSync(dotGitFile, dotGitBytes);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removedB.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(inodeLaunch), true);
+  rmSync(dotGitFile);
+  renameSync(savedDotGit, dotGitFile);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removedB.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [addedA.commit],
+  );
+
+  // 5. Cargo auxiliary hardening + bidirectional manifest set equality:
+  //    - arbitrary .d sidecar content, wrong build-script fingerprint hash, non-JSON fingerprint file,
+  //      and orphan/non-empty invoked.timestamp must be rejected;
+  //    - valid Cargo dep-info .d + 0-byte invoked.timestamp alongside valid Cargo fingerprint JSON
+  //      records cleanly, AND deleting a recorded artifact file or directory afterward fails closed.
+  const binRel =
+    process.platform === "win32"
+      ? "target/release/app-bin.exe"
+      : "target/release/app-bin";
+  const binBase = binRel.split("/").at(-1);
+
+  const runCargoAuxCase = (setupExtra, expectRecorded) => {
+    const prep = prepareLaunchWorktree(repo, addedA.commit);
+    const binPath = join(prep.cwd, binRel);
+    const buildOutDir = join(
+      prep.cwd,
+      "target/release/build/app-bin-0123456789abcdef/out",
+    );
+    mkdirSync(join(binPath, ".."), { recursive: true });
+    mkdirSync(buildOutDir, { recursive: true });
+    writeFileSync(binPath, "bin\n");
+    writeFileSync(join(buildOutDir, "gen.rs"), "// gen\n");
+    const extraPath = setupExtra(prep.cwd, binPath);
+    prep.recordArtifacts({
+      kind: "cargo",
+      reportedFiles: [binPath],
+      buildScriptOutDirs: [buildOutDir],
+      reportedTargets: [
+        {
+          packageName: "app-bin",
+          targetName: "app-bin",
+          kinds: ["bin"],
+          files: [binPath],
+        },
+      ],
+    });
+    prep.release();
+    const rec = JSON.parse(
+      readFileSync(join(ownersDir, addedA.commit + ".json"), "utf8"),
+    );
+    const hasManifest = existsSync(
+      join(ownersDir, addedA.commit + "-" + rec.generation + ".artifacts.json"),
+    );
+    assert.equal(hasManifest, expectRecorded);
+    return { cwd: prep.cwd, extraPath };
+  };
+
+  // (a) Arbitrary non-dep-info text in <bin>.d must be rejected.
+  const badDep = runCargoAuxCase((cwd, binPath) => {
+    const p = binPath + ".d";
+    writeFileSync(p, "my secret notes\n");
+    return p;
+  }, false);
+  git(repo, "worktree", "remove", "--force", badDep.cwd);
+
+  // (b) Wrong 16-hex hash for build-script fingerprint must be rejected.
+  const badHashFp = runCargoAuxCase((cwd) => {
+    const p = join(
+      cwd,
+      "target/release/.fingerprint/app-bin-deadbeefdeadbeef/output-build-script-build",
+    );
+    mkdirSync(join(p, ".."), { recursive: true });
+    writeFileSync(p, "fp\n");
+    return p;
+  }, false);
+  git(repo, "worktree", "remove", "--force", badHashFp.cwd);
+
+  // (c) Non-JSON text in bin-app-bin.json must be rejected.
+  const badJsonFp = runCargoAuxCase((cwd) => {
+    const p = join(
+      cwd,
+      "target/release/.fingerprint/app-bin-0123456789abcdef/bin-app-bin.json",
+    );
+    mkdirSync(join(p, ".."), { recursive: true });
+    writeFileSync(p, "user note\n");
+    return p;
+  }, false);
+  git(repo, "worktree", "remove", "--force", badJsonFp.cwd);
+
+  // (d) Orphan invoked.timestamp (no valid sibling fingerprint) must be rejected.
+  const orphanTs = runCargoAuxCase((cwd) => {
+    const p = join(
+      cwd,
+      "target/release/.fingerprint/app-bin-deadbeefdeadbeef/invoked.timestamp",
+    );
+    mkdirSync(join(p, ".."), { recursive: true });
+    writeFileSync(p, "");
+    return p;
+  }, false);
+  git(repo, "worktree", "remove", "--force", orphanTs.cwd);
+
+  // (e) Valid Cargo .d dep-info + valid fingerprint JSON + 0-byte invoked.timestamp records cleanly,
+  //     AND removing a recorded artifact file or directory afterward fails closed (bidirectional equality).
+  const validCargo = runCargoAuxCase((cwd, binPath) => {
+    const depFile = binPath + ".d";
+    writeFileSync(depFile, binBase + ": src/main.rs\n");
+    const fpDir = join(
+      cwd,
+      "target/release/.fingerprint/app-bin-0123456789abcdef",
+    );
+    mkdirSync(fpDir, { recursive: true });
+    writeFileSync(
+      join(fpDir, "bin-app-bin.json"),
+      JSON.stringify({ rustc: 99, local: [] }) + "\n",
+    );
+    writeFileSync(join(fpDir, "invoked.timestamp"), "");
+    return depFile;
+  }, true);
+  // Missing recorded artifact file must fail closed.
+  const savedDep = readFileSync(validCargo.extraPath);
+  rmSync(validCargo.extraPath);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removedB.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(validCargo.cwd), true);
+  git(repo, "worktree", "remove", "--force", validCargo.cwd);
+  assert.ok(savedDep.length > 0);
+
+  // 6. Same-ID Desktop registrations (editor-stock protecting A + editor-source protecting B),
+  //    regular files at editor-stock/<id> and native-apps/<id>, CLI dangling root symlink,
+  //    and ENOTDIR on CLI state root must all fail closed / protect both commits.
+  const copyA = createLauncherCopy(addedA.commit);
+  const copyB = createLauncherCopy(addedB.commit);
+  const fakeHome = join(root, "fake-desktop-r15");
+  const fakeLauncherRoot = join(fakeHome, "userdata", "launcher-packages");
+  const fakeCliState = join(root, "fake-cli-state-r15");
+  mkdirSync(fakeLauncherRoot, { recursive: true });
+  mkdirSync(fakeCliState, { recursive: true });
+
+  const runPruneEnv = (overrides = {}) =>
+    spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { pruneUnusedLaunchCopies } from ${JSON.stringify(new URL("../src/apps.ts", import.meta.url).href)};
+         const res = pruneUnusedLaunchCopies(${JSON.stringify(repo)}, {
+           keepCommit: ${JSON.stringify(removedB.commit)},
+           runningProcesses: () => ({ commands: [], cwds: [] }),
+         });
+         console.log(JSON.stringify(res));`,
+      ],
+      {
+        env: {
+          ...process.env,
+          T3CODE_HOME: fakeHome,
+          AGENT_NATIVE_STATE_HOME: fakeCliState,
+          ...overrides,
+        },
+        encoding: "utf8",
+      },
+    );
+
+  // (a) Same app ID "shared-editor" in BOTH editor-stock (addedA) AND editor-source (addedB)
+  //     must protect BOTH addedA and addedB (no Map overwrite loss).
+  const stockSha = "c".repeat(64);
+  const stockDir = join(fakeLauncherRoot, "editor-stock", "shared-editor");
+  mkdirSync(join(stockDir, stockSha), { recursive: true });
+  writeFileSync(
+    join(stockDir, "active.json"),
+    JSON.stringify({ sha256: stockSha }),
+  );
+  writeFileSync(
+    join(stockDir, stockSha, "stock.json"),
+    JSON.stringify({ revision: addedA.commit, version: "1.0.0" }),
+  );
+  const sourceDir = join(fakeLauncherRoot, "editor-source", "shared-editor");
+  mkdirSync(join(sourceDir, "workspace-abc123"), { recursive: true });
+  writeFileSync(
+    join(sourceDir, "editions.json"),
+    JSON.stringify({
+      active: { id: "workspace-abc123", revision: addedB.commit },
+    }),
+  );
+  const dupIdRes = runPruneEnv();
+  assert.equal(dupIdRes.status, 0, dupIdRes.stderr || dupIdRes.stdout);
+  assert.deepEqual(JSON.parse(dupIdRes.stdout).pruned, []);
+  assert.equal(existsSync(copyA), true);
+  assert.equal(existsSync(copyB), true);
+  rmSync(join(fakeLauncherRoot, "editor-stock"), {
+    recursive: true,
+    force: true,
+  });
+  rmSync(join(fakeLauncherRoot, "editor-source"), {
+    recursive: true,
+    force: true,
+  });
+
+  // (b) Regular file at editor-stock/figcraft must trigger strict warning and preserve both copies.
+  mkdirSync(join(fakeLauncherRoot, "editor-stock"), { recursive: true });
+  writeFileSync(join(fakeLauncherRoot, "editor-stock", "figcraft"), "bogus\n");
+  const stockFileRes = runPruneEnv();
+  assert.equal(stockFileRes.status, 0, stockFileRes.stderr);
+  assert.deepEqual(JSON.parse(stockFileRes.stdout).pruned, []);
+  rmSync(join(fakeLauncherRoot, "editor-stock"), {
+    recursive: true,
+    force: true,
+  });
+
+  // (c) Regular file at native-apps/figcraft must trigger strict warning and preserve both copies.
+  mkdirSync(join(fakeLauncherRoot, "native-apps"), { recursive: true });
+  writeFileSync(join(fakeLauncherRoot, "native-apps", "figcraft"), "bogus\n");
+  const nativeFileRes = runPruneEnv();
+  assert.equal(nativeFileRes.status, 0, nativeFileRes.stderr);
+  assert.deepEqual(JSON.parse(nativeFileRes.stdout).pruned, []);
+  rmSync(join(fakeLauncherRoot, "native-apps"), {
+    recursive: true,
+    force: true,
+  });
+
+  // (d) Dangling symlink at CLI registry root (AGENT_NATIVE_STATE_HOME/apps) must fail closed.
+  if (process.platform !== "win32") {
+    const danglingAppsLink = join(fakeCliState, "apps");
+    symlinkSync(join(root, "does-not-exist-target"), danglingAppsLink);
+    const danglingRes = runPruneEnv();
+    assert.equal(danglingRes.status, 0, danglingRes.stderr);
+    assert.deepEqual(JSON.parse(danglingRes.stdout).pruned, []);
+    rmSync(danglingAppsLink);
+  }
+
+  // (e) Regular file at AGENT_NATIVE_STATE_HOME (ENOTDIR for apps/) must fail closed.
+  const fileCliState = join(root, "cli-state-as-file");
+  writeFileSync(fileCliState, "not-a-dir\n");
+  const enotdirRes = runPruneEnv({ AGENT_NATIVE_STATE_HOME: fileCliState });
+  assert.equal(enotdirRes.status, 0, enotdirRes.stderr);
+  assert.deepEqual(JSON.parse(enotdirRes.stdout).pruned, []);
+  rmSync(fileCliState);
+
+  // Once clean, both copies prune cleanly.
+  const cleanAll = runPruneEnv();
+  assert.equal(cleanAll.status, 0, cleanAll.stderr);
+  assert.deepEqual(
+    JSON.parse(cleanAll.stdout).pruned.sort(),
+    [addedA.commit, addedB.commit].sort(),
+  );
+  assert.equal(existsSync(copyA), false);
+  assert.equal(existsSync(copyB), false);
+  assert.ok(removedA.commit);
 });

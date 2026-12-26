@@ -1,4 +1,10 @@
-import { existsSync, lstatSync, realpathSync, readdirSync } from "node:fs";
+import {
+  type Dirent,
+  existsSync,
+  lstatSync,
+  realpathSync,
+  readdirSync,
+} from "node:fs";
 import { basename, dirname, join } from "node:path";
 
 import { desktopApps, type DesktopApp } from "./desktop.ts";
@@ -132,38 +138,76 @@ export function cliApps({
   dir,
   id,
   include,
+  strict,
 }: {
   all?: boolean | undefined;
   dir?: string | undefined;
   id?: string | undefined;
   include?: (app: Installed) => boolean;
+  strict?: boolean | undefined;
 } = {}) {
   const apps: (Installed & { owner: "cli" })[] = [],
     warnings: string[] = [];
   const parent = all ? undefined : dir || process.env.AGENT_NATIVE_APPS_DIR;
   const scope = parent && appHome(parent);
   const canonical = scope && existsSync(scope) ? realpathSync(scope) : scope;
-  if (existsSync(folder())) {
-    for (const name of readdirSync(folder())) {
-      if (!name.endsWith(".json")) continue;
-      const file = join(folder(), name);
-      if (id && canonical && file !== registry(join(canonical, id))) continue;
-      let selected = false;
-      try {
-        const app: Installed = json(file);
-        if (id && id !== app.id) continue;
-        if (canonical && dirname(app.root) !== canonical) continue;
-        if (include && !include(app)) continue;
-        selected = !!id;
-        apps.push({ ...readApp(file, app), owner: "cli" });
-      } catch (error) {
-        if (
-          selected ||
-          (id && (canonical || file === registry(join(appHome(), id))))
-        )
-          throw error;
-        warnings.push(name + ": " + String(error));
+  const appsFolder = folder();
+  let folderStat: ReturnType<typeof lstatSync> | undefined;
+  try {
+    folderStat = lstatSync(appsFolder);
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code !== "ENOENT") {
+      warnings.push(appsFolder + ": " + String(error));
+    }
+    return { apps, warnings };
+  }
+  if (folderStat.isSymbolicLink() || !folderStat.isDirectory()) {
+    warnings.push(
+      appsFolder + ": Unexpected non-directory or symlink CLI registry root",
+    );
+    return { apps, warnings };
+  }
+  let entries: Dirent[];
+  try {
+    entries = readdirSync(appsFolder, { withFileTypes: true });
+  } catch (error) {
+    warnings.push(appsFolder + ": " + String(error));
+    return { apps, warnings };
+  }
+  for (const entry of entries) {
+    const name = entry.name;
+    const file = join(appsFolder, name);
+    if (entry.isSymbolicLink()) {
+      warnings.push(file + ": Unexpected symlink in CLI registry");
+      continue;
+    }
+    if (!name.endsWith(".json")) {
+      if (strict) {
+        warnings.push(file + ": Unexpected non-JSON entry in CLI registry");
       }
+      continue;
+    }
+    if (!entry.isFile()) {
+      warnings.push(file + ": Unexpected non-file entry in CLI registry");
+      continue;
+    }
+    if (id && canonical && file !== registry(join(canonical, id))) continue;
+    let selected = false;
+    try {
+      const app: Installed = json(file);
+      if (id && id !== app.id) continue;
+      if (canonical && dirname(app.root) !== canonical) continue;
+      if (include && !include(app)) continue;
+      selected = !!id;
+      apps.push({ ...readApp(file, app), owner: "cli" });
+    } catch (error) {
+      if (
+        selected ||
+        (id && (canonical || file === registry(join(appHome(), id))))
+      )
+        throw error;
+      warnings.push(name + ": " + String(error));
     }
   }
   return { apps, warnings };

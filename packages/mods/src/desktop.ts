@@ -32,7 +32,7 @@ function statIfPresent(path: string) {
   }
 }
 
-function directories(path: string, warnings: string[]) {
+function directories(path: string, warnings: string[], strict = false) {
   try {
     const stat = statIfPresent(path);
     if (!stat) return [];
@@ -50,6 +50,11 @@ function directories(path: string, warnings: string[]) {
       }
       if (entry.isDirectory() && slug(entry.name) && entry.name.length <= 80) {
         result.push(entry.name);
+      } else if (strict) {
+        warnings.push(
+          join(path, entry.name) +
+            ": Unexpected non-directory or invalid Desktop registry entry",
+        );
       }
     }
     return result;
@@ -59,9 +64,16 @@ function directories(path: string, warnings: string[]) {
   }
 }
 
-export function desktopApps(warnings: string[], only?: string) {
+export function desktopApps(
+  warnings: string[],
+  only?: string,
+  options?: { deduplicate?: boolean; strict?: boolean },
+) {
+  const deduplicate = options?.deduplicate !== false;
+  const strict = options?.strict === true;
   const folder = join(desktopHome(), "userdata", "launcher-packages");
   const apps = new Map<string, DesktopApp>();
+  const allApps: DesktopApp[] = [];
   let base: string;
   try {
     const folderStat = statIfPresent(folder);
@@ -100,11 +112,12 @@ export function desktopApps(warnings: string[], only?: string) {
       )
         app.lastOpenedAt = lastOpenedAt;
     }
+    allApps.push(app);
     apps.set(id, app);
   }
   function scan(parent: string, read: (id: string, dir: string) => void) {
     const dir = join(base, parent);
-    for (const id of directories(dir, warnings)) {
+    for (const id of directories(dir, warnings, strict)) {
       if (only && only !== id) continue;
       try {
         read(id, join(dir, id));
@@ -303,13 +316,21 @@ export function desktopApps(warnings: string[], only?: string) {
   scan("editor-source", edition);
   if (!only || only === "t3") {
     try {
-      edition("t3", join(base, "t3-source"));
+      const t3Dir = join(base, "t3-source");
+      const t3Stat = statIfPresent(t3Dir);
+      if (t3Stat) {
+        check(
+          !t3Stat.isSymbolicLink() && t3Stat.isDirectory(),
+          "Unexpected non-directory Desktop t3-source entry",
+        );
+        edition("t3", t3Dir);
+      }
     } catch (error) {
       if (only) throw error;
       warnings.push("t3: " + String(error));
     }
   }
-  return [...apps.values()];
+  return deduplicate ? [...apps.values()] : allApps;
 }
 
 export function openDesktop(app: DesktopApp) {

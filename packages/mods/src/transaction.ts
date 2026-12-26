@@ -54,6 +54,8 @@ function lockIndex(scratch: string, pending: string) {
   }
 }
 
+const DIRC_MAGIC = Buffer.from("DIRC", "ascii");
+
 export interface VerifiedScratchIndexIdentity {
   dev: bigint;
   ino: bigint;
@@ -102,7 +104,7 @@ export function captureVerifiedScratchIndex(
     if (
       raw.length < 12 ||
       BigInt(raw.length) !== fdStat.size ||
-      raw.subarray(0, 4).toString("ascii") !== "DIRC" ||
+      !raw.subarray(0, 4).equals(DIRC_MAGIC) ||
       endStat.size !== fdStat.size ||
       endStat.mtimeNs !== fdStat.mtimeNs ||
       endStat.ctimeNs !== fdStat.ctimeNs ||
@@ -131,6 +133,47 @@ export function captureVerifiedScratchIndex(
       }
     }
   }
+}
+
+export function verifyScratchIndexUnchanged(
+  directory: string,
+  expectedDir: { dev: bigint; ino: bigint },
+  name: string,
+  expectedFile: VerifiedScratchIndexIdentity | undefined,
+) {
+  try {
+    const dirStat = lstatSync(directory, { bigint: true });
+    if (
+      dirStat.isSymbolicLink() ||
+      !dirStat.isDirectory() ||
+      dirStat.dev !== expectedDir.dev ||
+      dirStat.ino !== expectedDir.ino ||
+      realpathSync(directory) !== directory
+    )
+      return false;
+  } catch {
+    // coercion-ok: fail closed when lease directory cannot be verified
+    return false;
+  }
+  if (!expectedFile) {
+    try {
+      lstatSync(join(directory, name), { bigint: true });
+      return false;
+    } catch (error) {
+      return (error as NodeJS.ErrnoException).code === "ENOENT";
+    }
+  }
+  const live = captureVerifiedScratchIndex(directory, expectedDir, name);
+  return (
+    !!live &&
+    live.dev === expectedFile.dev &&
+    live.ino === expectedFile.ino &&
+    live.size === expectedFile.size &&
+    live.mtimeNs === expectedFile.mtimeNs &&
+    live.ctimeNs === expectedFile.ctimeNs &&
+    live.mode === expectedFile.mode &&
+    live.sha256 === expectedFile.sha256
+  );
 }
 
 export function removeVerifiedLeaseScratchIndex(
@@ -543,19 +586,21 @@ export function project(dir: string) {
     dir: string,
     base: string,
     index?: string,
-    onScratch?: () => void,
+    scratchOps?: { assertUnchanged: () => void; capture: () => void },
   ) {
+    if (index) scratchOps?.assertUnchanged();
     git(dir, ["add", "-A", "--", "."], undefined, index);
-    if (index) onScratch?.();
+    if (index) scratchOps?.capture();
     const same = sameBytes(dir, ["--cached", base], index);
     if (same.length) {
+      if (index) scratchOps?.assertUnchanged();
       git(
         dir,
         ["update-index", "-z", "--index-info"],
         same.map((f) => f.mode + " " + f.blob + "\t" + f.path + "\0").join(""),
         index,
       );
-      if (index) onScratch?.();
+      if (index) scratchOps?.capture();
     }
   }
   const held = (dir: string) => dir + "-removing";
@@ -600,19 +645,21 @@ export function project(dir: string) {
     step: Change,
     resolving: boolean,
     index: string,
-    onScratch?: () => void,
+    scratchOps?: { assertUnchanged: () => void; capture: () => void },
   ) {
     const dir = o.workspace;
     // Check manual resolutions in a scratch index. A failed check must not
     // stage the working copy over a separate edit in the candidate.
     const staging = resolving ? index : undefined;
     if (resolving) {
+      scratchOps?.assertUnchanged();
       git(dir, ["read-tree", o.cursor], undefined, staging);
-      onScratch?.();
+      scratchOps?.capture();
     }
-    stage(dir, o.cursor, staging, onScratch);
+    stage(dir, o.cursor, staging, scratchOps);
+    if (staging) scratchOps?.assertUnchanged();
     const tree = git(dir, ["write-tree"], undefined, staging);
-    if (staging) onScratch?.();
+    if (staging) scratchOps?.capture();
     const patch = delta(o.cursor, tree);
     check(
       patch && !/^\+(?:<{7}|={7}|>{7}|\|{7})/m.test(patch),
@@ -637,12 +684,15 @@ export function project(dir: string) {
       ),
       "File type change refused",
     );
+    scratchOps?.assertUnchanged();
     git(dir, ["read-tree", tree], undefined, index);
-    onScratch?.();
+    scratchOps?.capture();
+    scratchOps?.assertUnchanged();
     git(dir, ["apply", "--cached", "-R", "-"], patch, index);
-    onScratch?.();
+    scratchOps?.capture();
+    scratchOps?.assertUnchanged();
     const reversedTree = git(dir, ["write-tree"], undefined, index);
-    onScratch?.();
+    scratchOps?.capture();
     check(
       reversedTree === git(dir, ["rev-parse", o.cursor + "^{tree}"]),
       "Patch cannot be reversed",
@@ -749,6 +799,7 @@ export function project(dir: string) {
     scratch: string,
     mode: "verify" | "commit" | undefined,
     scratchOps: {
+      assertUnchanged: () => void;
       capture: () => void;
       clear: () => void;
       reset: () => void;
@@ -765,17 +816,20 @@ export function project(dir: string) {
       const adapted = !!mode;
       if (!mode && !applyPatch(dir, step.patch)) reportConflict(o, step);
       const resolution = mode ? resolutionIndex(o) : undefined;
-      const after = verify(o, step, adapted, scratch, scratchOps.capture);
+      const after = verify(o, step, adapted, scratch, scratchOps);
       if (
         !adapted &&
         mod?.proof &&
         o.stack.mods.length === 0 &&
         o.stack.stock === mod.proof.stock
       ) {
+        scratchOps.assertUnchanged();
         git(dir, ["read-tree", after], undefined, scratch);
         scratchOps.capture();
+        scratchOps.assertUnchanged();
         git(dir, ["update-index", "--force-remove", lock], undefined, scratch);
         scratchOps.capture();
+        scratchOps.assertUnchanged();
         const proofTree = git(dir, ["write-tree"], undefined, scratch);
         scratchOps.capture();
         check(
@@ -810,6 +864,7 @@ export function project(dir: string) {
         const { index, prepared, pending } = resolution;
         const original = readFileSync(index);
         scratchOps.clear();
+        scratchOps.assertUnchanged();
         writeFileSync(scratch, original, { flag: "wx" });
         scratchOps.capture();
         const staged = (args: string[]) => git(dir, args, undefined, scratch);
@@ -843,8 +898,10 @@ export function project(dir: string) {
           );
           const actual = entries();
           scratchOps.clear();
+          scratchOps.assertUnchanged();
           staged(["read-tree", o.cursor]);
           scratchOps.capture();
+          scratchOps.assertUnchanged();
           const replayFailed = !applyPatch(dir, step.patch, scratch);
           scratchOps.capture();
           check(
@@ -858,13 +915,16 @@ export function project(dir: string) {
         // Copying the index advances its timestamp. Discard cached file
         // stats so same-size edits within one clock tick are read again.
         scratchOps.clear();
+        scratchOps.assertUnchanged();
         staged(["read-tree", o.cursor]);
         scratchOps.capture();
-        stage(dir, o.cursor, scratch, scratchOps.capture);
+        stage(dir, o.cursor, scratch, scratchOps);
+        scratchOps.assertUnchanged();
         const stagedTree = staged(["write-tree"]);
         scratchOps.capture();
         check(stagedTree === after, "Candidate changed. Verify it again.", 3);
         // Only the finished index needs a stable path for crash recovery.
+        scratchOps.assertUnchanged();
         renameSync(scratch, prepared);
         scratchOps.reset();
         try {
@@ -920,10 +980,13 @@ export function project(dir: string) {
       if (resolving && o.steps.length) persist(o);
       mode = undefined;
     }
+    scratchOps.assertUnchanged();
     git(dir, ["read-tree", o.cursor], undefined, scratch);
     scratchOps.capture();
+    scratchOps.assertUnchanged();
     git(dir, ["update-index", "--force-remove", lock], undefined, scratch);
     scratchOps.capture();
+    scratchOps.assertUnchanged();
     o.stack.payload = git(dir, ["write-tree"], undefined, scratch);
     scratchOps.capture();
     const blob = git(
@@ -931,6 +994,7 @@ export function project(dir: string) {
       ["hash-object", "-w", "--stdin"],
       JSON.stringify(o.stack, null, 2) + "\n",
     );
+    scratchOps.assertUnchanged();
     git(
       dir,
       ["update-index", "--add", "--cacheinfo", "100644," + blob + "," + lock],
@@ -938,6 +1002,7 @@ export function project(dir: string) {
       scratch,
     );
     scratchOps.capture();
+    scratchOps.assertUnchanged();
     const resultTree = git(dir, ["write-tree"], undefined, scratch);
     scratchOps.capture();
     const result = commit(resultTree, o.cursor, "Record source mod stack");
@@ -1096,12 +1161,26 @@ export function project(dir: string) {
       const scratchName = id + ".index";
       let lastScratch: VerifiedScratchIndexIdentity | undefined;
       const scratchOps = {
+        assertUnchanged() {
+          check(
+            verifyScratchIndexUnchanged(
+              directory,
+              directoryIdentity,
+              scratchName,
+              lastScratch,
+            ),
+            "Repository is busy or its lease cannot be verified",
+            3,
+          );
+        },
         capture() {
-          lastScratch = captureVerifiedScratchIndex(
+          const next = captureVerifiedScratchIndex(
             directory,
             directoryIdentity,
             scratchName,
           );
+          check(next, "Repository is busy or its lease cannot be verified", 3);
+          lastScratch = next;
         },
         clear() {
           const expected = lastScratch;
@@ -1175,12 +1254,26 @@ export function project(dir: string) {
       const scratch = join(directory, scratchName);
       let lastScratch: VerifiedScratchIndexIdentity | undefined;
       const scratchOps = {
+        assertUnchanged() {
+          check(
+            verifyScratchIndexUnchanged(
+              directory,
+              directoryIdentity,
+              scratchName,
+              lastScratch,
+            ),
+            "Repository is busy or its lease cannot be verified",
+            3,
+          );
+        },
         capture() {
-          lastScratch = captureVerifiedScratchIndex(
+          const next = captureVerifiedScratchIndex(
             directory,
             directoryIdentity,
             scratchName,
           );
+          check(next, "Repository is busy or its lease cannot be verified", 3);
+          lastScratch = next;
         },
         clear() {
           const expected = lastScratch;
@@ -1210,8 +1303,10 @@ export function project(dir: string) {
           if (next && git(dir, ["diff", "--cached", "--name-only", o.cursor])) {
             // Git may have applied the next patch before the writer stopped.
             // Reproduce its staged state independently before accepting it on retry.
+            scratchOps.assertUnchanged();
             git(dir, ["read-tree", o.cursor], undefined, scratch);
             scratchOps.capture();
+            scratchOps.assertUnchanged();
             const appliedRetryPatch = applyPatch(dir, next.patch, scratch);
             scratchOps.capture();
             if (!appliedRetryPatch) {
@@ -1251,6 +1346,7 @@ export function project(dir: string) {
                   (file) => !pending.has(file),
                 );
                 if (resolved.length) {
+                  scratchOps.assertUnchanged();
                   git(dir, ["add", "--", ...resolved], undefined, scratch);
                   scratchOps.capture();
                 }
@@ -1264,6 +1360,7 @@ export function project(dir: string) {
               );
               reportConflict(o, next);
             }
+            scratchOps.assertUnchanged();
             const expected = git(dir, ["write-tree"], undefined, scratch);
             scratchOps.capture();
             check(
