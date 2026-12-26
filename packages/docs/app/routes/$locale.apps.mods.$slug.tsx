@@ -11,7 +11,9 @@ export async function loader(args: LoaderFunctionArgs) {
   const result = loadMod(args);
   if (!("mod" in result)) return result;
   const locale = docsLocaleFromSegment(args.params.locale);
-  if (!locale) return result;
-  await loadDocsMessages(locale);
-  return { ...result, benefits: modBenefits(result.mod.id, locale) };
+  if (locale) await loadDocsMessages(locale);
+  return {
+    ...result,
+    benefits: locale ? modBenefits(result.mod.id, locale) : undefined,
+  };
 }

@@ -9,7 +9,6 @@ import {
 } from "react-router";
 
 import { storeModMeta } from "../components/store-site/store-meta";
-import { modBenefits } from "../components/store-site/store-mod-benefits";
 import { StoreModDetail } from "../components/store-site/store-mod-detail";
 import { ModHost } from "../components/store-site/store-mods";
 import { publicMod, storeModPath } from "../components/store-site/store-pages";
@@ -26,6 +25,7 @@ import {
 import type enUS from "../i18n/en-US";
 import { socialCard } from "../lib/social-card.server";
 import type { loader as rootLoader } from "../root";
+import type { loader as localizedLoader } from "./$locale.apps.mods.$slug";
 
 export function clientLoader({
   params,
@@ -33,7 +33,7 @@ export function clientLoader({
 }: Pick<LoaderFunctionArgs, "params" | "request">) {
   const mod = publicMod(params.slug);
   if (!mod || !storeRequestEnabled(request)) return data(null, { status: 404 });
-  return { mod, benefits: undefined as ReturnType<typeof modBenefits> };
+  return { mod };
 }
 
 export function loader(args: Pick<LoaderFunctionArgs, "params" | "request">) {
@@ -60,7 +60,7 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
     : [{ name: "robots", content: "noindex" }];
 
 export default function Detail() {
-  const result = useLoaderData<typeof loader>();
+  const result = useLoaderData<typeof localizedLoader>();
   const path = useStorePath();
   const t = useT();
   if (!result) return <h1>404</h1>;
