@@ -26,7 +26,7 @@
     },
     "alt:amplitude:orig.rev.good[2]": {
       "h": "eed116270ad1",
-      "t": "**작은 제품은 영원히 결제하지 않을 수 있습니다.** 무료 요금제는 월 200만 이벤트와 녹화된 방문 10,000회를 제공합니다. 직원 20명 미만이고 조달 금액 $10 million 미만인 스타트업은 Growth 요금제 1년을 무료로 요청할 수 있습니다."
+      "t": "**작은 제품은 영원히 결제하지 않을 수 있습니다.** 무료 요금제는 월 2백만 이벤트와 녹화된 방문 10,000회를 제공합니다. 직원 20명 미만이고 조달 금액 $10 million 미만인 스타트업은 Growth 요금제 1년을 무료로 요청할 수 있습니다."
     },
     "alt:amplitude:orig.rev.bad[0]": {
       "h": "3f57fbda4101",
@@ -202,7 +202,7 @@
     },
     "alt:amplitude:app:posthog.rev.qa[2].a": {
       "h": "3b55c32c6af0",
-      "t": "**사람에게 묶는 이벤트 수에 따라 다릅니다.** 월 500만 이벤트 게시 요금 기준 PostHog는 모두 익명이면 약 $153, 모두 식별되면 $560이고 Amplitude Plus는 $281입니다. 카드가 없으면 수집이 무료 한도에서 멈춥니다. 카드가 있으면 쓰는 제품마다 지출 한도를 정할 수 있지만, 로그 보관 기간을 길게 잡는 비용은 막을 수 없다고 PostHog는 말합니다."
+      "t": "**사람에게 묶는 이벤트 수에 따라 다릅니다.** 월 5백만 이벤트 게시 요금 기준 PostHog는 모두 익명이면 약 $153, 모두 식별되면 $560이고 Amplitude Plus는 $281입니다. 카드가 없으면 수집이 무료 한도에서 멈춥니다. 카드가 있으면 쓰는 제품마다 지출 한도를 정할 수 있지만, 로그 보관 기간을 길게 잡는 비용은 막을 수 없다고 PostHog는 말합니다."
     },
     "alt:amplitude:app:posthog.rev.qa[2].sources[0]": {
       "h": "3c4c5396b77a",
@@ -277,8 +277,8 @@
       "t": "Umami가 오류 찾기를 도울 수 있나요?"
     },
     "alt:amplitude:app:umami.rev.qa[0].a": {
-      "h": "c7184a4b13a8",
-      "t": "**이론상으로는 네, 오류 수집 기능을 켜면 가능합니다.** 버전 3.5.1 코드는 오류를 해결됨이나 무시됨으로 표시할 수 있는 이슈로 묶고 각 오류가 몇 번 일어났는지 셉니다. 시험해 보지는 않았습니다."
+      "h": "ff3755958a65",
+      "t": "**오류 수집을 켜면, 서류상으로는 가능합니다.** 이 기능은 오류 코드를 이슈별로 묶어 해결됨 또는 무시됨으로 표시할 수 있고, 각 오류가 발생한 횟수도 보여줍니다. 직접 사용해 보지는 않았습니다."
     },
     "alt:amplitude:app:umami.rev.qa[0].sources[0]": {
       "h": "b6e356b4f028",
@@ -369,64 +369,32 @@
       "t": "PostHog 가이드가 이벤트 가져오기를 다룹니다. 실행하려면 유료 PostHog 요금제가 필요하지만 가져오기 자체는 무료입니다. 코호트도 다시 만들어야 합니다."
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
-      "h": "bc1c29a467ae",
-      "t": "확인하지 않음"
+      "h": "1e6b7d9ee1db",
+      "t": "이벤트 가져오기 불가"
     },
     "alt:amplitude:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "확인하지 않음"
+      "h": "0351bc0e60db",
+      "t": "다시 만드세요"
     },
     "alt:amplitude:compat.table.row[1].c[2]": {
-      "h": "0522a19605af",
-      "t": "Amplitude 데이터를 Umami로 가져오는 방법은 확인하지 못했습니다. 이벤트를 추가하고 퍼널을 다시 만들 계획으로 세우세요."
+      "h": "459da7df2838",
+      "t": "Umami는 이전 Amplitude 이벤트를 가져올 수 없습니다. Umami에서 추적을 설정하고 퍼널을 다시 만드세요. 이전 보고서를 보려면 Amplitude를 계속 사용하세요."
     },
     "alt:amplitude:cred[0].text": {
       "h": "0d29ce9f9480",
       "t": "PostHog 사진: PostHog Cloud가 아닌 자체 호스팅 버전."
     },
-    "orig:amplitude:plans": {
-      "h": "bd48281ab276",
-      "t": "Amplitude는 **월 200만 이벤트까지 무료**이며 세션 리플레이 10,000회, 저장 차트 10개, 팀원 수 무제한을 제공합니다. Plus는 카드가 필요하고 첫 200만 이벤트는 무료입니다. 월 500만 이벤트 기준 월 $281이며 연 단위 결제시 월 $225입니다. Growth와 Enterprise는 견적이 필요합니다. 가격은 2026년 12월에 확인했습니다."
-    },
-    "orig:amplitude:guideLink": {
-      "h": "3e003fd8af8d",
-      "t": "Amplitude 대안 비교하기"
-    },
-    "orig:amplitude:ch[0].fit": {
-      "h": "6b54e26bb213",
-      "t": "제품 질문을 중심으로 만든 또 다른 호스팅 도구를 위해"
-    },
-    "orig:amplitude:ch[1].fit": {
-      "h": "bd31ca516bb2",
-      "t": "자체 서버에 웹사이트 통계를 두기 위해"
-    },
-    "orig:amplitude:ch[2].fit": {
-      "h": "648138eddaba",
-      "t": "쿠키 없이 간단한 웹사이트 숫자를 위해"
-    },
-    "orig:amplitude:st:posthog-funnels.heading": {
-      "h": "ce050cf9e470",
-      "t": "전환이 퍼널에서 왜 사라질 수 있나요?"
-    },
-    "orig:amplitude:st:posthog-funnels.body": {
-      "h": "f29ab7a11f59",
-      "t": "어떤 사람이 금요일에 가입하고 토요일에 업그레이드했다고 해 봅시다. **금요일에 끝나는 PostHog 퍼널은 업그레이드를 놓칩니다.** Amplitude 차트와 합계를 비교하기 전에 토요일까지 날짜 범위를 넓히세요."
-    },
-    "orig:amplitude:st:posthog-funnels.img[0].alt": {
-      "h": "a9f5c4554728",
-      "t": "환영 페이지에서 업그레이드까지의 전환 퍼널을 보여 주는 Amplitude 일러스트레이션."
-    },
     "cmp:amplitude:gridIntro": {
-      "h": "5435fe22bebf",
-      "t": "Umami 기능은 문서에서 가져왔고 테스트 등급은 없습니다."
+      "h": "2176e0aaf616",
+      "t": "**Umami의 무료 자체 호스팅 버전에는 퍼널, 리텐션 보고서, 세션 리플레이가 포함됩니다.**"
     },
     "cmp:amplitude:takeaway": {
       "h": "12c97cf7cbb8",
       "t": "**Amplitude에 머무세요.** 제품 관리자나 마케터가 대부분 파고들 때, 무료 요금제에 들어가거나 팀이 이미 차트를 신뢰할 때입니다. 그 신뢰를 다시 만드는 데는 데이터를 옮기는 것보다 오래 걸립니다.\n\n**PostHog를 고르세요.** 엔지니어가 운영할 때, 차트 옆에 오류 추적기가 필요할 때, 기능 플래그가 필요할 때입니다. Amplitude를 떠나는 대부분 팀에 PostHog가 더 가깝습니다. 코호트와 리텐션 차트가 더 유연하고 플래그가 있기 때문입니다. **Umami를 고르세요.** 자체 서버의 더 가벼운 도구로 퍼널, 간단한 코호트, 오류 이슈, 녹화를 이벤트 요금 없이 원할 때입니다. 리텐션 차트는 첫 방문 뒤 일일 재방문만 세고 기능 플래그가 없으니 필요하면 별도 플래그 도구와 함께 쓰세요.\n\n**가격 때문에만 떠난다면,** 먼저 지난달 이벤트 수로 Amplitude와 PostHog 요금을 추정해 보세요. 답이 놀라울 수 있습니다."
     },
     "cmp:amplitude:method": {
-      "h": "5327f701b455",
-      "t": "기능, 한도, 가격은 각 회사의 문서와 가격 페이지에서 가져왔습니다. 같은 이벤트를 앱에 넣지는 않았습니다.\n\nPostHog 사용자 피드백 대부분은 Hacker News에서 왔습니다. 지원 게시글과 버그 보고서는 등급에 포함되지 않습니다. 500만 이벤트 요금은 Amplitude와 PostHog 게시 요금을 썼습니다. Umami 행은 버전 3.5.1 자체 문서, 가격 페이지, 코드에서 왔습니다. Umami 사진은 버전 3.5.1을 직접 실행하고 가짜 방문으로 채웠습니다. 오류 수집과 녹화는 시험하지 않았습니다. PostHog 사진은 2026년 12월 23일 자체 서버에서 실행한 2026년 12월 빌드이며 함께 오는 데모 데이터를 씁니다. 가이드는 저희 Store 버전이 연결되는 PostHog Cloud를 설명합니다."
+      "h": "8deec5ccf56a",
+      "t": "기능, 제한 사항, 가격은 각 회사의 공식 문서와 가격 페이지를 기준으로 했습니다. 기록을 옮기는 기능을 확인하기 위해 Amplitude의 Export API 형식으로 이벤트 10개를 만들고, 2026년 12월 26일 Linux에서 테스트했습니다. PostHog 파서는 10개 모두 변환했고 시간과 속성도 유지했습니다. 별도 등급은 이 변환만 평가하며 순위에는 영향을 주지 않습니다. 저장 여부를 확인하기 위해 PostHog 서버를 실행하지는 않았습니다. Umami에는 Amplitude 이벤트를 가져오는 기능이 없습니다.\n\n자체 호스팅 PostHog(빌드 91bf421c)와 Umami 3.5.1에 가짜 페이지 조회 78,750건을 넣어 시간을 측정했습니다. 두 제품 모두 가상 CPU 코어 16개와 메모리 61 GiB가 있는 Linux 컴퓨터 한 대에서 Chromium 156으로 로컬 실행했습니다. 각 작업을 세 차례 진행해 중앙값을 구했습니다. 이 시간은 클라우드 서비스를 측정한 결과가 아닙니다.\n\n90일 페이지 조회 표를 다시 여는 데 PostHog는 1.0 s, Umami는 0.6 s가 걸렸습니다. 3단계 가입 퍼널은 PostHog에서 1.1 s, Umami에서 89.7 s가 걸렸습니다. PostHog는 몇 분 전에 저장한 결과를 보여줬고, Umami는 보고서를 열 때마다 다시 계산했습니다.\n\n새로 계산하는 데 표는 PostHog에서 205 ms, Umami에서 624 ms가 걸렸고, 퍼널은 PostHog에서 278 ms, Umami에서 89.8 s가 걸렸습니다. PostHog의 열린 보고서에서 Refresh를 클릭하거나 Umami에서 보고서를 여는 순간부터 시간을 쟀습니다. 따라서 Umami 시간에만 페이지 로드 시간이 포함됩니다. Umami는 화면의 퍼널 수치를 반올림해서 보여줍니다. 정확한 수치는 보고서 응답에서 확인했습니다. 페이지 조회가 315,000건일 때 Umami 퍼널은 5분이 지나도 계속 실행 중이었습니다.\n\n표를 30일로 좁히는 데 PostHog는 0.45 s, Umami는 0.21 s가 걸렸습니다. 두 시간 모두 1초 미만이라 속도 등급을 매기는 데 필요한 세 작업 중 두 작업만 해당합니다.\n\nPostHog 사용자 피드백의 대부분은 Hacker News에서 가져왔습니다. 지원 게시물과 버그 보고서는 등급에 반영하지 않습니다. 이벤트 5 million건 기준 비용은 Amplitude와 PostHog가 공개한 요금을 사용했습니다. Umami 항목은 버전 3.5.1의 공식 문서, 가격 페이지, 코드에서 가져왔습니다. Umami 화면을 확인하기 위해 버전 3.5.1을 직접 실행하고 가짜 방문 데이터를 넣었습니다. 오류 수집이나 녹화 기능은 사용해 보지 않았습니다. PostHog 화면은 2026년 12월 빌드로, 2026년 12월 23일 자체 서버에서 기본 제공 데모 데이터를 사용해 실행한 모습입니다. 가이드에서는 Store 버전이 연결되는 PostHog Cloud를 설명합니다."
     },
     "cmp:amplitude:row:event-charts.note": {
       "h": "d3b2f7f74974",
@@ -449,8 +417,8 @@
       "t": "Umami가 포함된 비교에서는 첫 방문 뒤 일일 재방문을 재세요. Umami는 시작 이벤트나 주 단위 기간을 고르게 하지 않습니다."
     },
     "cmp:amplitude:row:export-data.note": {
-      "h": "c239a6ec51b2",
-      "t": "Amplitude와 PostHog는 차트 숫자를 CSV 파일로 내보냅니다. Umami Cloud는 사이트 원시 데이터를 내보냅니다. 차트 하나 뒤의 숫자를 내보내는지는 확인하지 못했습니다."
+      "h": "e04f228a00a9",
+      "t": "Amplitude와 PostHog에서는 차트의 수치를 CSV 파일로 내보낼 수 있습니다. Umami에서는 세부 분석 보고서나 확장된 지표 표를 CSV로 다운로드할 수 있습니다."
     },
     "cmp:amplitude:row:user-paths.note": {
       "h": "06a5344f53b7",
@@ -546,7 +514,7 @@
     },
     "cmp:amplitude:qa[0][1]": {
       "h": "fdf6880ce755",
-      "t": "**네, 카드 없이 월 100만 이벤트까지입니다.** 카드가 없으면 수집이 한도에서 멈추고 요금이 부과되지 않습니다."
+      "t": "**네, 카드 없이 월 1백만 이벤트까지입니다.** 카드가 없으면 수집이 한도에서 멈추고 요금이 부과되지 않습니다."
     },
     "cmp:amplitude:qa[0][2]": {
       "h": "77810d8093ac",
@@ -621,36 +589,28 @@
       "t": "테스트하지 않음"
     },
     "gr:alternatives/amplitude:Amplitude:Performance.s": {
-      "h": "ae2d1fd28358",
-      "t": "같은 이벤트를 둘 다에 넣지 않아 시간을 재지 않았습니다."
+      "h": "7f80c4798cba",
+      "t": "Amplitude는 로그인한 온라인 계정에서만 작동하므로 PostHog와 비교해 시간을 측정하지 않았습니다."
     },
     "gr:alternatives/amplitude:Amplitude:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트 불가"
     },
     "gr:alternatives/amplitude:Amplitude:User feedback.s": {
-      "h": "fccd79279c00",
-      "t": "Amplitude 사용자 피드백 등급에 필요한 직접 경험 의견 40개를 확인할 수 없었습니다."
+      "h": "addbaad9f29b",
+      "t": "사용자 피드백 등급을 매기는 데 필요한 Amplitude에 대한 직접 경험담 10건을 확인하지 못했습니다."
     },
     "gr:alternatives/amplitude:Amplitude:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고서 부족"
     },
-    "gr:alternatives/amplitude:PostHog:Compatibility.s": {
-      "h": "88915e9462cc",
-      "t": "과거 이벤트, 차트, 설정이 이 도구들 사이에서 얼마나 잘 옮겨지는지는 테스트하지 않았습니다."
-    },
-    "gr:alternatives/amplitude:PostHog:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:alternatives/amplitude:PostHog:Performance.s": {
-      "h": "ae2d1fd28358",
-      "t": "같은 이벤트를 둘 다에 넣지 않아 시간을 재지 않았습니다."
+      "h": "4378f62292c3",
+      "t": "Linux에서 PostHog와 Umami의 시간을 측정했습니다. 세 작업 중 시간이 충분히 걸린 작업은 두 개뿐이었습니다. 속도 등급을 매기려면 세 개가 필요합니다."
     },
     "gr:alternatives/amplitude:PostHog:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트 불가"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:alternatives/amplitude:Umami:Compatibility.s": {
       "h": "88915e9462cc",
@@ -661,16 +621,16 @@
       "t": "테스트하지 않음"
     },
     "gr:alternatives/amplitude:Umami:Performance.s": {
-      "h": "7099a540daba",
-      "t": "비교할 같은 이벤트가 있는 Amplitude 계정이 없어 Umami 시간을 재지 않았습니다."
+      "h": "4378f62292c3",
+      "t": "Linux에서 PostHog와 Umami의 시간을 측정했습니다. 세 작업 중 시간이 충분히 걸린 작업은 두 개뿐이었습니다. 속도 등급을 매기려면 세 개가 필요합니다."
     },
     "gr:alternatives/amplitude:Umami:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:alternatives/amplitude:Umami:User feedback.s": {
-      "h": "a34f179608c8",
-      "t": "Umami 사용자 피드백 등급에 필요한 직접 경험 의견 40개를 아직 확인하지 못했습니다."
+      "h": "956fa1a94073",
+      "t": "Umami의 사용자 피드백 등급을 매기는 데 필요한 직접 경험담 10건을 확인하지 못했습니다."
     },
     "gr:alternatives/amplitude:Umami:User feedback.st": {
       "h": "a1854e1350e4",

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "6320b77c2217",
-      "t": "Google Docs では、自分が書いたばかりの段落を共同執筆者が編集する様子を見られます。どの無料エディタで一緒に書き続けられ、草案を自分のコンピュータへ移すことで何が得られますか？"
+      "h": "910c51e6fde2",
+      "t": "**リンクを共有して下書きを一緒に編集するなら、Google Docsを使い続けましょう。** ONLYOFFICEでも接続したサービスを使えばできます。一方、LibreOffice WriterとWordCraftは、印刷ページを細かく調整したい一人での執筆に向いています。"
     },
     "alt:google-docs:overview": {
-      "h": "b8aa36398be6",
-      "t": "**ONLYOFFICE** は共有オンラインサービスを通じたリアルタイム編集を提供します。単独作業では、**LibreOffice Writer** は論文を整理でき、**WordCraft** には見慣れた Word のタブがあり、**GenOffice Docs** は AI アシスタントを提供します。4つすべて Google アカウントなしで機能します。"
+      "h": "4278d9174558",
+      "t": "**ONLYOFFICEは、共有オンラインサービスを通じてリアルタイム編集ができます。** 一人で使うなら、LibreOffice Writerは論文の構成に便利で、WordCraftにはおなじみのWordのタブがあり、GenOffice DocsにはAIアシスタントが搭載されています。4つともGoogle Accountなしで使えます。"
     },
     "alt:google-docs:orig.intro": {
-      "h": "d0a06bf5f3a6",
-      "t": "Google Docs はブラウザで動く無料のワープロで、同じページを複数の人が作業できるよう作られています。"
+      "h": "99db3d2f66d8",
+      "t": "Google Docsは、ブラウザで使える無料のワープロです。**複数人で同じページを編集する**ために作られています。"
     },
     "alt:google-docs:orig.slides[0].alt": {
       "h": "3d60dfe020c5",
@@ -125,8 +125,8 @@
       "t": "Google のヘルプページ"
     },
     "alt:google-docs:app:wordcraft.intro": {
-      "h": "af417ffac9a0",
-      "t": "WordCraft は、あなたのコンピュータ向けの無料オープンソースワープロで、Word のように見えて動作するようゼロから書かれています。"
+      "h": "2c35b7f3658d",
+      "t": "WordCraftは、自分のパソコンで執筆するための無料オープンソースのワープロです。**レビュー担当者はコピーを順番に編集します。**"
     },
     "alt:google-docs:app:wordcraft.slides[0].alt": {
       "h": "573352d1e3fe",
@@ -173,8 +173,8 @@
       "t": "WordCraft の幅広い星雲写真を持つニュースレター"
     },
     "alt:google-docs:app:wordcraft.rev.intro": {
-      "h": "1ca6d8ded157",
-      "t": "Mac 上の WordCraft のコマンドラインツールでファイルを確認しました。Get はウェブ版をインストールします。"
+      "h": "f35c32a0fd92",
+      "t": "WordCraftは、図番号、脚注、参考文献が必要なレポートに向いています。Getを選ぶとWebエディターがインストールされます。Wordファイルは保存できましたが、PDFは書き出せませんでした。"
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
       "h": "cd1e2a6a2817",
@@ -193,8 +193,8 @@
       "t": "**初期リリースです。** WordCraft の作成者はアルファと呼んでいます。大きな編集の前、特に締切に追われている場合はコピーを保存してください。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[1]": {
-      "h": "310fddf7d7bf",
-      "t": "**長い表でページが増えることがあります。** 44ページの国連予算が、WordCraft の Mac コマンドラインツールの PDF で53ページに増えました。大きなレポートを印刷する前に改ページを確認してください。"
+      "h": "ce1bb135ba43",
+      "t": "**印刷前に改ページを確認しましょう。** WordCraftのコマンドラインツールで国連の予算書をPDFにしたところ、長い表によってページ数が9ページ増えました。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[2]": {
       "h": "c92c4202afb8",
@@ -241,8 +241,8 @@
       "t": "WordCraft は私の Google Docs を開けますか？"
     },
     "alt:google-docs:app:wordcraft.rev.qa[1].a": {
-      "h": "ac8687628959",
-      "t": "Google Docs で［ファイル］、続いて［ダウンロード］、［Microsoft Word］を選んでください。そのコピーを WordCraft で開きます。コピーへの変更は元の Google ドキュメントには現れません。"
+      "h": "d520ad62302d",
+      "t": "Google DocsからMicrosoft Word形式のコピーをダウンロードし、WordCraftで開きます。コピーへの変更は元のファイルには反映されません。"
     },
     "alt:google-docs:app:wordcraft.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -253,8 +253,8 @@
       "t": "WordCraft のドキュメント"
     },
     "alt:google-docs:app:libreoffice-writer.intro": {
-      "h": "b30173504410",
-      "t": "LibreOffice Writer は、書籍、論文、その他の長い文章向けに長年使われてきた無料ワープロです。"
+      "h": "466ac01a0f4d",
+      "t": "LibreOffice Writerは、長年使われている無料のワープロです。**書籍、論文、その他の長い文書の作成に向いています。**"
     },
     "alt:google-docs:app:libreoffice-writer.slides[0].alt": {
       "h": "93730494350f",
@@ -281,8 +281,8 @@
       "t": "**数百ページでも持ちこたえます。** 博士論文全体をこれで書いた人がおり、小説をここで書くのは喜びだと語る人もいます。見出しスタイルを1つ変えると、すべての章が従います。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[1]": {
-      "h": "ef4b989dc9af",
-      "t": "**パーソナライズされた手紙の山を作れます。** Linux で試したところ、Writer はリストから氏名と住所を入力しました。一括印刷する前に住所の順序を確認してください。"
+      "h": "e30d35d202a4",
+      "t": "**Writerでは、複数の宛名入りレターを作成できます。** リストから名前と住所を差し込めましたが、印刷前に住所の順序を確認してください。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -297,8 +297,8 @@
       "t": "**Docs の後では窮屈に見えます。** ボタンが小さく、数が多いです。最初は探すことになるでしょう。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.bad[2]": {
-      "h": "45377d796e85",
-      "t": "**校正設定を確認する必要があります。** Linux で試したところ、Writer はスペルミスを捕捉しましたが、文法ミス2つを見逃しました。ヘルプには文法チェック用に LanguageTool をオンにする方法が説明されています。"
+      "h": "242ad22938c1",
+      "t": "**校正の設定を確認しましょう。** Writerはスペルミスを見つけましたが、文法の誤りは見逃しました。ヘルプには、文法チェックにLanguageToolを有効にする方法が説明されています。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.q[0].text": {
       "h": "1a4af8dce540",
@@ -365,8 +365,8 @@
       "t": "LibreOffice のライセンスページ"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "1e7818c94131",
-      "t": "ONLYOFFICE はあなたのコンピュータ向けの無料オフィススイートで、クラウドサービスや自社サーバーにも接続できます。"
+      "h": "a5fa15c2e2b6",
+      "t": "ONLYOFFICEは、パソコンで使える無料のオフィススイートです。**クラウドサービスや自分のサーバーにも接続できます。**"
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -393,8 +393,8 @@
       "t": "**一緒に書き続けられます。** 作成者によれば、Dropbox、Nextcloud、自社サーバーに接続すると、複数の人が1つのドキュメントに入力できます。"
     },
     "alt:google-docs:app:onlyoffice.rev.good[1]": {
-      "h": "db8112db756a",
-      "t": "**ほとんどのドキュメントでページ数が保たれました。** ONLYOFFICE のコマンドラインツールの PDF は、作成者の Word による PDF と比較した22件のドキュメントのうち18件でページ数を保ちました。競合ツールの作成者による別の1,000件ファイルテストでは、ONLYOFFICE のサーバー版がこの4つの中で1位でした。"
+      "h": "a33a6c48d07b",
+      "t": "**ほとんどのPDFで元のページ数が保たれました。** 競合ツールのメーカーが行った別の比較では、ONLYOFFICEのサーバー版がこの4つの中で1位でした。"
     },
     "alt:google-docs:app:onlyoffice.rev.good[2]": {
       "h": "d4c9a2ddb121",
@@ -405,8 +405,8 @@
       "t": "**共有はもう1クリックではありません。** 全員が同じクラウドサービスにアクセスできるか、誰かがサーバーの管理を担う必要があります。Docs ではリンクを送るだけです。"
     },
     "alt:google-docs:app:onlyoffice.rev.bad[1]": {
-      "h": "9131e21085f9",
-      "t": "**キャプションとコメントを確認してください。** ONLYOFFICE のデスクトップウィンドウから保存したファイルでは、一部の画像キャプションで単語がつながったり、非表示コメントの一部がページへのリンクを失ったりしました。"
+      "h": "578eaf105d21",
+      "t": "**キャプションとコメントを確認しましょう。** 保存したファイルの中には、画像キャプションの単語がつながっていたり、非表示のコメントが本来の箇所を指さなくなっていたりするものがありました。"
     },
     "alt:google-docs:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -469,8 +469,8 @@
       "t": "ONLYOFFICE のウェブサイト"
     },
     "alt:google-docs:app:genoffice-docs.intro": {
-      "h": "e761a4ec7303",
-      "t": "GenOffice Docs は、ドキュメント自体を編集する AI アシスタントを備えた、あなたのコンピュータ向け無料ワープロです。"
+      "h": "72c2c230411f",
+      "t": "GenOffice Docsは、**文書そのものを編集するAIアシスタント**を備えた、パソコン用の無料ワープロです。"
     },
     "alt:google-docs:app:genoffice-docs.slides[0].alt": {
       "h": "8aa81648c3ad",
@@ -541,8 +541,8 @@
       "t": "GenOffice は私のドキュメントをどこかへ送りますか？"
     },
     "alt:google-docs:app:genoffice-docs.rev.qa[1].a": {
-      "h": "6936fb158b3b",
-      "t": "編集しているだけでは送りません。オンラインアシスタントに助けを求めると、必要なテキストがその会社へ送られ、Genspark でサインインした場合はそれ経由でも送られます。アプリは使い方も報告しますが、ファイル名や内容は含まず、［設定］でオフにできます。"
+      "h": "59af6ff38139",
+      "t": "GenOfficeによると、編集だけならファイルはパソコン内に保存されます。オンラインアシスタントには、必要なテキストが送信されます。Gensparkにサインインしている場合は、Gensparkを通じて送信されます。\n\n利用状況レポートにはファイル名や内容は含まれません。Settingsで送信をオフにできます。"
     },
     "alt:google-docs:app:genoffice-docs.rev.qa[1].sources[0]": {
       "h": "dd866e756af7",
@@ -561,8 +561,8 @@
       "t": "GitHub 上の GenOffice"
     },
     "alt:google-docs:compat.heading": {
-      "h": "e631d61e0afa",
-      "t": "草案をコンピュータ上のファイルに移せますか？"
+      "h": "cc0ff4ab349f",
+      "t": "下書きを引き継いで使えますか？"
     },
     "alt:google-docs:compat.body": {
       "h": "d7566a203a9d",
@@ -644,81 +644,17 @@
       "h": "86ea9fa7d2af",
       "t": "Google Docs の写真：ビデオ通話は一部の有料プランでのみ利用できます。"
     },
-    "orig:google-docs:plans": {
-      "h": "d8a35e160948",
-      "t": "Google Docs は Google アカウントで無料です。Gemini を含む一部の機能には有料プランが必要で、それは Google の他の作業アプリもカバーします。2026年12月に確認しました。"
-    },
-    "orig:google-docs:guideLink": {
-      "h": "5841f64642e9",
-      "t": "無料の Google Docs 代替ソフトを比較"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "［ページあり］と［ページなし］の選択の横にある Google Docs のページ"
-    },
-    "orig:google-docs:slides[0].alt": {
-      "h": "3d60dfe020c5",
-      "t": "［ページあり］と［ページなし］の選択の横にある Google Docs のページ"
-    },
-    "orig:google-docs:slides[1].alt": {
-      "h": "cc76423e072f",
-      "t": "ビデオ通話中の1つの Google Docs ドキュメントにある、名前付きカーソル2つ"
-    },
-    "orig:google-docs:slides[1].caption": {
-      "h": "58defe1e306a",
-      "t": "ビデオ通話は一部の有料プランでのみ利用できます。"
-    },
-    "orig:google-docs:slides[2].alt": {
-      "h": "8618ccfafa38",
-      "t": "チームメンバーに割り当てられた Google Docs のコメント"
-    },
-    "orig:google-docs:slides[3].alt": {
-      "h": "efeb18158eec",
-      "t": "作成者別に一覧された Google Docs ドキュメントの以前のバージョン"
-    },
-    "orig:google-docs:slides[4].alt": {
-      "h": "02283cac0eb0",
-      "t": "閲覧者、コメント者、編集者のロールを持つ Google Docs の共有ウィンドウ"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.heading": {
-      "h": "f45c5a59f5eb",
-      "t": "論文を移すとき、引用情報を保てますか？"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.body": {
-      "h": "1b2daf55dd54",
-      "t": "**まず、どの文献管理ツールを使っているか確認してください。** WordCraft のドキュメントには Zotero サポートが挙げられ、EndNote と Mendeley は対象外とされています。WordCraft は見出しから目次を作り、脚注に番号を付けられます。図が多すぎて開けなかった書籍を報告した読み手もいるため、写真付きの章で試してください。"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
-      "h": "d981cd7d2dcb",
-      "t": "幅広い写真と主要な数字3つを持つ、WordCraft のレポート1ページ目です。"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
-      "h": "d90bd13847fb",
-      "t": "数式2つと表を持つ、WordCraft の短い科学論文です。"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "Carol M. Highsmith Archive, Library of Congress"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
-      "h": "2916797175d1",
-      "t": "。参照："
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
-      "h": "51e1e20a39d7",
-      "t": "図付き書籍に関するレポート"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
+    "cmp:google-docs:gridIntro": {
+      "h": "6407bf2f7938",
+      "t": "共有中の下書きを編集するには、**ONLYOFFICEではリアルタイム編集用のサービスへの接続が必要です。** WordCraftでは、レビュー担当者がコピーを順番に編集します。"
     },
     "cmp:google-docs:takeaway": {
-      "h": "2a74d645dc58",
-      "t": "**単独で書くかどうかにかかっています。** 単独では、長い文章には LibreOffice Writer を、Word 形式のページには WordCraft を選んでください。一緒に書く場合は ONLYOFFICE を、クラウドサービスか自社サーバーに接続して選んでください。**ほとんどの日を他の人と書くなら Google Docs のままにしてください。**"
+      "h": "30e0d6344036",
+      "t": "**日常的な共同作業にはGoogle Docsを使い続けましょう。** チームで共有サービスに接続できるなら、ONLYOFFICEを試してみてください。\n\n一人で使う場合は、長いレポートにはWriter、Word風のページにはWordCraftを選びましょう。GenOffice DocsにはAIアシスタントがありますが、レビュー担当者が編集内容を確認できるかどうか確かめてください。"
     },
     "cmp:google-docs:method": {
-      "h": "5f2e593ea1fc",
-      "t": "行とページの改行を比較するため、公開 Word ファイル22件を4つの代替ソフトのコマンドラインツールで試しました。GenOffice Docs は21件を仕上げ、他はすべて22件を仕上げました。WordCraft では Mac 上でバージョン 0.21.0 のコマンドラインツールを使いました。Agent-Native は WordCraft のウェブ版をインストールしますが、それを22件のファイルチェックにはかけていません。そのエクスポートメニューは個別にテストしました。また WordCraft の Mac アプリ、バージョン 0.21.0 で短いドキュメントを PDF へエクスポートしました。編集と保存では、ONLYOFFICE 自身のウィンドウ、ウィンドウを開かずに LibreOffice Writer を実行したスクリプト、WordCraft と GenOffice Docs のコマンドラインツールを使いました。ONLYOFFICE での共同執筆や GenOffice Docs の AI アシスタントは試していません。Google Docs については、Google 自身のドキュメントと人々の報告に頼りました。\n\nエディタに関するレポートは、そのエディタについて具体的に論じるか、それ固有の機能を評価するときにのみ数えます。オフィススイート全般への一般的なコメントは数えません。GenOffice Docs に関する直接のレポートは13件見つかりました。ユーザーフィードバックを評価するには40件必要であるため、その総合スコアは他の評価済みカテゴリに基づきます。\n\nこのページのユーザーレビューを仕分けるのに Gemini モデルが助けました。その作成者である Google は Google Docs も作っています。\n\nGoogle Docs は Google LLC の商標です。このガイドは Google によって支持されているものでも、提携しているものでもありません。"
+      "h": "f127fa925495",
+      "t": "MacでWordCraftのコマンドラインツールを使ってPDFを作成しました。国連の予算書は44ページから53ページになりました。\n\nLinuxではWriterで名前と住所を差し込み、文法の誤りを2つ見逃しました。ONLYOFFICEのデスクトップ画面で保存したファイルの非表示コメントと画像キャプションを確認しました。\n\nONLYOFFICEのコマンドラインツールで作成したPDFは、22件中18件で著者が設定したページ数と一致しました。競合ツールのメーカーは、別途1,000ファイルを使ってサーバー版を比較しました。\n\n互換性については、ファイルを開くことだけを確認しました。GOV.UKで公開されているDOCXファイルを12件使い、Wordでのレイアウトと比較しました。Google Docsからこの形式で文書をダウンロードできますが、これらのファイルをGoogle Docsには通していません。MacではWordCraft 0.21.0のWeb版とGenOffice Docs 0.15.259を使いました。LibreOffice Writer 26.8.4.1では、Linux上でウィンドウを開かずに作成したPDFを確認しました。代替フォントが行やページの改行位置の変化に影響した可能性があります。\n\nGoogleのリリースノートには、更新が全ユーザーに届いた時期が記載されていないことがあります。そのため、Google Docsの1年分のリリース日をすべて確認できませんでした。\n\n行やページの改行位置を比べるため、公開されているWordファイル22件を、4つの代替ツールそれぞれのコマンドラインツールで試しました。GenOffice Docsは21件を処理し、他のツールは22件すべてを処理しました。WordCraftでは、Macでバージョン0.21.0のコマンドラインツールを使いました。Agent-NativeがインストールするのはWordCraftのWeb版です。このWeb版では、22ファイルを使った確認は行っていません。Exportメニューは別途確認しました。また、WordCraftのMacアプリ、バージョン0.21.0で短い文書をPDFに書き出しました。編集と保存の確認には、ONLYOFFICEのウィンドウ、ウィンドウを開かずに動かすスクリプト版のLibreOffice Writer、WordCraftとGenOffice Docsのコマンドラインツールを使いました。ONLYOFFICEでの共同執筆とGenOffice DocsのAIアシスタントは試していません。Google Docsについては、Googleの公式ドキュメントとユーザーの報告を参考にしました。\n\nあるエディターについての報告として数えるのは、そのエディターを具体的に取り上げているか、そのエディター独自の機能を評価している場合に限ります。オフィススイート全般についてのコメントは数えていません。GenOffice Docsについては、実際に使った人による報告を17件見つけました。\n\nこのページのユーザーレビューの分類には、Geminiモデルを使用しました。GeminiのメーカーであるGoogleは、Google Docsのメーカーでもあります。\n\nGoogle DocsはGoogle LLCの商標です。このガイドはGoogleの承認を受けておらず、Googleとは一切関係ありません。"
     },
     "cmp:google-docs:row:spelling-and-grammar.note": {
       "h": "246e7d0e6826",
@@ -977,8 +913,8 @@
       "t": "Google Docs の最良の無料代替ソフトは何ですか？"
     },
     "cmp:google-docs:qa[0][1]": {
-      "h": "cb78deb9e68b",
-      "t": "**単独で書くかどうかにかかっています。** 単独では、長い文章には LibreOffice Writer を、Word 形式のページには WordCraft を選んでください。一緒に書く場合は ONLYOFFICE を、クラウドサービスか自社サーバーに接続して選んでください。"
+      "h": "1d51180c030b",
+      "t": "**一人で執筆するなら、長いレポートにはLibreOffice Writer、おなじみのWordのツールを使うならWordCraftを試してみてください。** ONLYOFFICEは、クラウドサービスや自分のサーバーを使ったリアルタイム編集に対応しています。"
     },
     "cmp:google-docs:qa[0][2]": {
       "h": "b7173fd4e18a",
@@ -1032,17 +968,9 @@
       "h": "b3f39a11a93e",
       "t": "Google Docs に含まれるもの"
     },
-    "gr:alternatives/google-docs:GenOffice Docs:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "最初のテストでは、差異がアプリによるものか置換フォントによるものか判別できませんでした。2番目のテストはセットアップ中に止まり、フォントを確認したりファイルを採点したりできませんでした。"
-    },
-    "gr:alternatives/google-docs:GenOffice Docs:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "評価対象外"
-    },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "b3a46b9ce833",
-      "t": "これらのエディタと Google Docs の速度比較は計測していません。"
+      "h": "543232642982",
+      "t": "3つの作業のどれも実際に安定して時間を計れなかったため、GenOffice Docsは速度テストから除外しました。"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
       "h": "51e3a01219f2",
@@ -1065,60 +993,20 @@
       "t": "公開記録なし"
     },
     "gr:alternatives/google-docs:Google Docs:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "これらのアプリは計測していません。"
+      "h": "36f321eeb748",
+      "t": "これらのアプリを公平に比較できる時間計測の方法が見つかりませんでした。Google DocsはGoogleのサーバーを使うため、計測時間にはインターネット接続の影響も含まれます。"
     },
     "gr:alternatives/google-docs:Google Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "最初のテストでは、差異がアプリによるものか置換フォントによるものか判別できませんでした。2番目のテストはセットアップ中に止まり、フォントを確認したりファイルを採点したりできませんでした。"
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "評価対象外"
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Performance.s": {
-      "h": "b3a46b9ce833",
-      "t": "これらのエディタと Google Docs の速度比較は計測していません。"
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "6cd49c0652e4",
+      "t": "まだテストできていません"
     },
     "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "最初のテストでは、差異がアプリによるものか置換フォントによるものか判別できませんでした。2番目のテストはセットアップ中に止まり、フォントを確認したりファイルを採点したりできませんでした。"
+      "h": "086ba879a6c0",
+      "t": "同じ12件の文書で、ONLYOFFICEのウィンドウ上の元のレイアウトは確認できませんでした。"
     },
     "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "評価対象外"
-    },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Performance.s": {
-      "h": "b3a46b9ce833",
-      "t": "これらのエディタと Google Docs の速度比較は計測していません。"
-    },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
-    "gr:alternatives/google-docs:WordCraft:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "最初のテストでは、差異がアプリによるものか置換フォントによるものか判別できませんでした。2番目のテストはセットアップ中に止まり、フォントを確認したりファイルを採点したりできませんでした。"
-    },
-    "gr:alternatives/google-docs:WordCraft:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "評価対象外"
-    },
-    "gr:alternatives/google-docs:WordCraft:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "これらのアプリは計測していません。"
-    },
-    "gr:alternatives/google-docs:WordCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
     }
   }
 }

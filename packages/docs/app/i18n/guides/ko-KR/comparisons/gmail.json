@@ -5,8 +5,8 @@
       "t": "Gmail은 프로모션과 소셜 업데이트를 탭으로 분류합니다. **컴퓨터에 설치하는 무료 앱이 더 나을까요, 아니면 브라우저에서 더 조용한 받은편지함이 더 나을까요?**"
     },
     "alt:gmail:overview": {
-      "h": "f8bc3c964f5e",
-      "t": "Thunderbird는 Gmail 계정에 연결되고 오프라인에서도 작동하며 여러 계정을 하나로 모을 수 있는 무료 데스크톱 앱입니다. Agent-Native Mail은 더 가벼운 웹 옵션으로 아직 알파 단계입니다. Gmail의 휴대폰 앱에 의존하신다면 떠날 이유가 적습니다."
+      "h": "ae0f644a424d",
+      "t": "Thunderbird는 Gmail 계정에 연결해 오프라인으로 사용할 수 있고 여러 계정을 한곳에서 관리할 수 있는 무료 데스크톱 앱입니다. Agent-Native Mail은 더 가벼운 웹 옵션이며, 아직 알파 버전입니다.\n\nGmail 휴대전화 앱을 자주 사용한다면 옮길 이유가 적습니다."
     },
     "alt:gmail:orig.intro": {
       "h": "93ef853db50b",
@@ -89,8 +89,8 @@
       "t": "주문 관련 메시지를 폴더로 이동하고 태그를 붙이도록 설정된 Thunderbird의 필터 규칙 창"
     },
     "alt:gmail:app:thunderbird.rev.intro": {
-      "h": "cab9e3f93d57",
-      "t": "Thunderbird는 Windows, Mac, Linux에서 실행됩니다. Gmail 주소는 그대로 씁니다. Gmail 계정에 연결되어 Gmail 라벨을 읽습니다. 자체 태그와 필터, 저장된 검색 폴더로 메일을 분류합니다."
+      "h": "9073e51b7560",
+      "t": "Thunderbird는 Windows, Mac, Linux에서 실행됩니다. Gmail 주소를 그대로 사용하며, Gmail 계정에 연결해 Gmail 라벨을 읽습니다.\n\n메일을 정리할 때는 Thunderbird 자체 태그, 필터, 저장된 검색 폴더를 사용합니다."
     },
     "alt:gmail:app:thunderbird.rev.good[0]": {
       "h": "3b320dab987d",
@@ -173,8 +173,8 @@
       "t": "답변하지 않은 질문 모드와 함께 보여 줍니다."
     },
     "alt:gmail:app:mail.rev.intro": {
-      "h": "a7df3ef1a82c",
-      "t": "이 페이지는 새 Agent-Native Mail 웹 앱을 다룹니다. 이전 오픈 소스 버전과는 별개입니다."
+      "h": "d0629f5a6629",
+      "t": "여기서는 Agent-Native Mail의 최신 웹 앱을 다룹니다. **이전 오픈소스 버전과는 별개입니다**."
     },
     "alt:gmail:app:mail.rev.good[0]": {
       "h": "3b267525af68",
@@ -197,8 +197,8 @@
       "t": "Agent-Native Mail을 쓰면 Gmail 저장 공간이 늘어날까요?"
     },
     "alt:gmail:app:mail.rev.qa[0].a": {
-      "h": "5cffb2987a5b",
-      "t": "아니요. 메일은 Gmail에 남아 Google 저장 공간에 계속 포함됩니다. 무료 개인 계정은 최대 15 GB가 있으며 Gmail, Drive, Photos가 함께 씁니다. 공간을 되찾으려면 큰 메시지를 삭제하거나 Drive와 Photos의 파일을 지운 뒤 휴지통을 비우세요."
+      "h": "c3c05baf4c68",
+      "t": "아니요. 메일은 Gmail에 그대로 저장되며 Google 저장용량 한도(무료 15 GB, Drive 및 Photos와 공유)에 포함됩니다. 따라서 용량이 큰 메일이나 Drive와 Photos의 파일을 삭제한 다음 휴지통을 비우세요."
     },
     "alt:gmail:app:mail.rev.qa[0].sources[0]": {
       "h": "8eef8af50958",
@@ -209,8 +209,8 @@
       "t": "나중에 Gmail 접근을 차단할 수 있나요?"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "cfa6f02fc107",
-      "t": "네. Google 계정을 열고 연결된 앱 목록에서 찾아 접근 권한 해제를 선택하세요. 그러면 메일 읽기가 중단됩니다. 이미 저장된 내용은 지워지지 않으니 함께 요청하세요. 개인정보 처리 방침에 방법이 나와 있습니다."
+      "h": "d6aab5ce2ed0",
+      "t": "네. Google 계정을 열고 연결된 앱에서 해당 앱을 찾아 액세스 권한을 삭제하면 메일을 읽지 못하게 할 수 있습니다. 개인정보처리방침에 설명된 대로 저장된 데이터도 삭제해 달라고 요청하세요."
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -228,105 +228,69 @@
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail 사진: Priority Inbox와 답변하지 않은 질문 모드와 함께 보여 줍니다."
     },
-    "orig:gmail:plans": {
-      "h": "d1ad841e7c71",
-      "t": "Gmail은 Google Drive, Google Photos와 함께 쓰는 15 GB 저장 공간과 함께 무료입니다. 100 GB는 월 $1.99입니다. 업무용 Google Workspace는 1인당 월 $7부터 시작하며 연 단위로 결제합니다. 미국 가격 기준이며 2026년 12월에 확인했습니다."
-    },
-    "orig:gmail:guideLink": {
-      "h": "88db2fcfc664",
-      "t": "무료 Gmail 대안 보기"
-    },
-    "orig:gmail:slides[0].alt": {
-      "h": "948dadb090a2",
-      "t": "메시지를 작성 중인 Gmail 작성 창을 보여 주는 Google의 일러스트레이션"
-    },
-    "orig:gmail:ch[0].fit": {
-      "h": "edc5b7b278c2",
-      "t": "새 주소의 새 사서함을 위해"
-    },
-    "orig:gmail:ch[0].cmp": {
-      "h": "5fb15128907e",
-      "t": "Gmail 주소를 계속 쓰고 싶다면 Thunderbird와 Agent-Native Mail이 기존 받은편지함을 열어 줍니다."
-    },
-    "orig:gmail:ch[0].free": {
-      "h": "16bea21c0e71",
-      "t": "무료 요금제에는 주소가 하나 있고 하루 150개 메시지를 보낼 수 있습니다. 저장 공간은 500 MB부터 시작해 메일 설정을 완료하면 1 GB까지 늘어날 수 있습니다."
-    },
-    "orig:gmail:ch[0].chk": {
-      "h": "7c05274264fb",
-      "t": "2026년 12월"
-    },
-    "orig:gmail:ch[0].src": {
-      "h": "37961931c4a7",
-      "t": "Proton 요금제 상세"
-    },
-    "orig:gmail:ch[1].fit": {
-      "h": "66d8e1089bea",
-      "t": "광고 없는 유료 메일을 위해"
-    },
     "cmp:gmail:takeaway": {
-      "h": "07d66622c079",
-      "t": "**Gmail 계정을 위한 무료 데스크톱 앱을 원한다면 먼저 Thunderbird를 써 보세요.** 오프라인에서도 작동하고 계정을 하나로 모읍니다. **같은 받은편지함을 다른 웹 화면으로 보고 싶다면 Agent-Native Mail을 써 보세요.** Gmail 휴대폰 앱에 의존한다면 Gmail에 머무세요."
+      "h": "929eba3e34fa",
+      "t": "**Gmail 계정을 위한 무료 데스크톱 앱을 원한다면 먼저 Thunderbird를 사용해 보세요.** 오프라인으로 사용할 수 있고 여러 계정을 한곳에서 관리할 수 있습니다.\n\n**같은 받은편지함을 웹에서 다른 방식으로 보고 싶다면 Agent-Native Mail을 사용해 보세요.** 휴대전화에서 Gmail 앱을 자주 사용한다면 Gmail을 계속 사용하세요."
     },
     "cmp:gmail:method": {
-      "h": "db842dba3f05",
-      "t": "블로그 글, 모바일 업데이트, 제한적인 출시만으로는 완전한 웹 출시 기록을 알 수 없어 Gmail의 개발 등급은 제외했습니다.\n\nGmail 답변은 Google 도움말 페이지에서 가져왔습니다. 이 페이지는 새 Agent-Native Mail 웹 앱을 다룹니다. 앱 및 모드 목록과 게시된 모드 사진을 썼습니다. 확인할 수 없는 내용은 알 수 없음으로 표시했고, 기능 등급을 매기기에는 알 수 없는 내용이 너무 많습니다. Agent-Native Mail은 저희가 만든 앱입니다.\n\nThunderbird 답변은 공개 코드와 출시 날짜에서 가져왔습니다. 사진은 가짜 메일과 이벤트를 넣은 Linux에서 장기 릴리스인 Thunderbird 153.9를 열어 찍었습니다. 계정을 연결하거나 기능을 테스트하지는 않았습니다.\n\n호환성은 여기 해당하지 않습니다. 세 앱 모두 같은 사서함을 열고, 다른 앱이 열 수 있는 자체 파일 형식이 없습니다.\n\nGemini 모델이 이 페이지의 사용자 리뷰 분류를 도왔습니다. 그 제작자인 Google은 Gmail도 만듭니다.\n\nGmail은 Google LLC의 상표입니다. 이 가이드는 Google의 보증이나 제휴와 무관합니다."
+      "h": "03d9d08dcf4e",
+      "t": "블로그 게시물, 모바일 업데이트, 제한적인 배포만으로는 웹 버전의 전체 출시 기록을 확인할 수 없어 Gmail의 개발 등급을 삭제했습니다.\n\nGmail에 관한 설명은 Google 도움말 페이지를 참고했습니다. 이 페이지에서는 최신 Agent-Native Mail 웹 앱을 다룹니다. Apps & Mods의 등록 정보와 게시된 모드 이미지를 사용했습니다. 확인하지 못한 내용은 미확인으로 표시했습니다. Agent-Native Mail은 저희가 제작합니다.\n\nThunderbird에 관한 설명은 공개 코드와 출시일을 참고했습니다. 이미지는 Linux에서 장기 지원 버전인 Thunderbird 153.9를 실행해 가상의 메일과 일정으로 확인했습니다. 계정을 연결하거나 기능을 테스트하지는 않았습니다.\n\n호환성은 해당되지 않습니다. 세 앱 모두 같은 메일함을 열며, 다른 앱에서 열 수 있는 자체 파일 형식은 없습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델의 도움을 받았습니다. Gemini를 만든 Google은 Gmail도 만듭니다.\n\nGmail은 Google LLC의 상표입니다. 이 가이드는 Google의 보증을 받지 않았으며 어떤 방식으로도 Google과 제휴하지 않습니다."
     },
     "cmp:gmail:row:accounts.note": {
-      "h": "d7fb0ad4e9c6",
-      "t": "Gmail 휴대폰 앱에는 모든 받은편지함 보기가 있습니다. 컴퓨터에서는 계정을 전환합니다. Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird의 통합 폴더 모드는 계정을 하나의 목록으로 모읍니다."
+      "h": "a4ba24ad75c3",
+      "t": "Gmail 휴대전화 앱에는 전체 받은편지함 보기가 있습니다. 컴퓨터에서는 계정 간에 전환해야 합니다. Agent-Native Mail은 여러 Gmail 계정을 하나의 받은편지함으로 통합합니다. Thunderbird의 통합 폴더 모드도 계정을 하나의 목록으로 모아 보여줍니다."
     },
     "cmp:gmail:row:search-mail.note": {
-      "h": "a5e7ee88590e",
-      "t": "Gmail은 보낸 사람, 제목, 메시지 본문 속 단어로 검색합니다. Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird는 열린 폴더를 보낸 사람, 받는 사람, 제목, 본문으로 필터링하고 같은 검색을 모든 폴더에 걸쳐 이어갈 수 있습니다."
+      "h": "a9bc1a2066ce",
+      "t": "Gmail에서는 발신자, 제목, 메일 본문에 포함된 단어로 검색할 수 있습니다. Agent-Native Mail은 검색어 하나로 연결된 모든 받은편지함을 검색합니다. Thunderbird는 현재 폴더에서 발신자, 수신자, 제목 또는 본문으로 필터링하며, 같은 검색을 모든 폴더로 확장할 수도 있습니다."
     },
     "cmp:gmail:row:attach-files.note": {
-      "h": "47564ce2f7cc",
-      "t": "Gmail에서는 작성할 때 파일을 첨부하고 받은 첨부 파일을 다운로드할 수 있습니다. Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird는 글을 쓸 때 파일을 첨부합니다."
+      "h": "2789f56231f9",
+      "t": "Gmail에서는 메일을 작성할 때 파일을 첨부하고 받은 첨부 파일을 다운로드할 수 있습니다. Agent-Native Mail에서도 작성 중 파일을 첨부하고 받은 파일을 다운로드할 수 있습니다. Thunderbird에서는 작성 중 파일을 첨부할 수 있습니다."
     },
     "cmp:gmail:row:reading-pane.note": {
       "h": "a1af5c45e812",
       "t": "Gmail에서는 받은편지함 설정에서 읽기 창을 켭니다. Agent-Native Mail에는 Split Reading Pane 모드가 있습니다. 게시된 사진에 보이기는 하지만 직접 써 보지는 않았습니다. Thunderbird는 목록 옆에 열린 메시지를 보여 주고 이동할 수 있는 구분선을 제공합니다."
     },
     "cmp:gmail:row:labels.note": {
-      "h": "f13f8468c34d",
-      "t": "Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird는 Gmail 라벨을 읽습니다. 중요, 업무 같은 자체 태그도 있습니다."
+      "h": "321d8fdb1761",
+      "t": "Agent-Native Mail은 Gmail 라벨을 유지하고 자체 라벨도 추가하며, 라벨마다 별도의 탭을 제공합니다. Thunderbird는 Gmail 라벨을 읽습니다. Important, Work 같은 자체 태그도 사용할 수 있습니다."
     },
     "cmp:gmail:row:tabs.note": {
       "h": "e4a508df354e",
       "t": "Gmail에는 프로모션, 소셜 같은 정해진 탭이 있습니다. Agent-Native Mail에는 직접 만들 수 있는 Add Split 버튼이 있습니다. Thunderbird에는 자동 프로모션 탭이 없습니다. 저장된 검색 폴더와 태그로 메일을 원하는 그룹으로 나눕니다."
     },
     "cmp:gmail:row:rules.note": {
-      "h": "72081ed2aa96",
-      "t": "Gmail은 필터를 씁니다. Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird의 메시지 필터는 새 메일이 도착할 때 실행될 수 있습니다."
+      "h": "e60a016b3c93",
+      "t": "Gmail은 필터를 사용합니다. Agent-Native Mail은 라벨 지정과 보관을 포함해 평범한 말로 설명한 규칙에 따라 메일을 정리합니다. Thunderbird의 메시지 필터는 새 메일이 도착할 때 실행할 수 있습니다."
     },
     "cmp:gmail:row:snooze.note": {
-      "h": "2b485ca152f1",
-      "t": "Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird에서 메시지 다시 알림은 찾지 못했습니다. 보관하거나 읽지 않음으로 둘 수 있습니다."
+      "h": "2c85a5726382",
+      "t": "Agent-Native Mail에서는 원하는 시간까지 메시지를 다시 알림으로 설정할 수 있습니다. Thunderbird에서는 메시지 다시 알림 기능을 찾지 못했습니다. 메시지를 보관하거나 읽지 않은 상태로 둘 수 있습니다."
     },
     "cmp:gmail:row:send-later.note": {
-      "h": "5a513ef2bb0d",
-      "t": "Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird의 나중에 보내기는 지금 보내지 않고 나중에 보낼 메시지를 저장합니다. 기본 앱에서는 시간을 지정하는 옵션을 찾지 못했습니다."
+      "h": "c18e7fd91c21",
+      "t": "Agent-Native Mail에서는 원하는 시간에 나중에 보내도록 설정할 수 있습니다. Thunderbird의 Send Later는 메시지를 지금 보내는 대신 나중에 보내도록 저장합니다. 기본 앱에서는 특정 시간을 선택하는 옵션을 찾지 못했습니다."
     },
     "cmp:gmail:row:offline.note": {
-      "h": "198ce0cbc262",
-      "t": "Gmail은 켜 두면 Chrome에서 오프라인으로 작동합니다. Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird는 오프라인으로 시작할 수 있고 메일 사본을 컴퓨터에 보관합니다."
+      "h": "d40a69b2594c",
+      "t": "Gmail은 Chrome에서 오프라인 기능을 켜면 오프라인으로 사용할 수 있습니다. Agent-Native Mail은 연결이 필요하며 오프라인 모드는 찾지 못했습니다. Thunderbird는 오프라인으로 시작할 수 있고 메일 사본을 컴퓨터에 보관합니다."
     },
     "cmp:gmail:row:summaries.note": {
-      "h": "335cda3843e2",
-      "t": "Gmail은 스마트 기능을 켜면 지원 언어에서 긴 대화를 무료로 요약합니다. Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird에서는 내장 텍스트 요약을 찾지 못했습니다. 메시지 요약 창은 선택한 메시지만 나열합니다."
+      "h": "25eccebb2be0",
+      "t": "Gmail은 스마트 기능을 켜면 지원되는 언어로 긴 대화를 무료로 요약합니다. Agent-Native Mail은 요청하면 대화를 요약합니다. Thunderbird에서는 기본으로 제공되는 텍스트 요약을 찾지 못했습니다. Message Summary 창에는 선택한 메시지 목록만 표시됩니다."
     },
     "cmp:gmail:row:shortcuts.note": {
       "h": "09a707bb526c",
       "t": "Gmail 단축키 중 상당수는 설정에서 켜기 전까지 꺼져 있습니다. 저희 목록에 따르면 키보드로 받은편지함을 둘러볼 수 있습니다. Thunderbird는 앱 메뉴에 키보드 단축키를 나열합니다."
     },
     "cmp:gmail:row:share.note": {
-      "h": "75ccc1a7870e",
-      "t": "Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird는 메시지에 대한 링크를 복사할 수 있지만 웹 페이지가 아닌 메일 앱에서 열립니다."
+      "h": "388363c948d7",
+      "t": "Agent-Native Mail에서는 대화 링크를 복사할 수 있습니다. Thunderbird에서는 메시지 링크를 복사할 수 있지만, 웹페이지가 아니라 메일 앱에서 열립니다."
     },
     "cmp:gmail:row:phone.note": {
-      "h": "f8a3278837e1",
-      "t": "Gmail에는 자체 Android, iPhone 앱이 있습니다. Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird에는 Android 앱이 있지만 iPhone 앱은 아직 개발 중입니다."
+      "h": "3c4752ff12fb",
+      "t": "Gmail에는 Android 및 iPhone용 자체 앱이 있습니다. Agent-Native Mail에는 자체 휴대전화 앱이 없습니다. Thunderbird에는 Android 앱이 있지만 iPhone 앱은 아직 개발 중입니다."
     },
     "cmp:gmail:row:address.note": {
       "h": "eb7ff5be40bc",
@@ -449,8 +413,8 @@
       "t": "테스트하지 않음"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
-      "h": "26a9fce3cdf2",
-      "t": "Agent-Native Mail 사용자 피드백 등급에 필요한 직접 경험 의견 40개를 아직 확인하지 못했습니다."
+      "h": "66cf4d9d547e",
+      "t": "Agent-Native Mail의 사용자 피드백 등급을 산정하는 데 필요한 실제 사용 의견 10건을 확인하지 못했습니다."
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -480,14 +444,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/gmail:Thunderbird:Compatibility.s": {
-      "h": "c5858f312fc8",
-      "t": "세 앱 모두 같은 사서함을 엽니다. 규칙, 서명, 설정이 얼마나 잘 넘어오는지는 테스트하지 않았습니다."
-    },
-    "gr:alternatives/gmail:Thunderbird:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:alternatives/gmail:Thunderbird:Performance.s": {
       "h": "5e22f8c4f504",
       "t": "모든 앱에 같은 메일이 있는 테스트 사서함이 없어 Thunderbird 시간은 재지 않았습니다."
@@ -497,8 +453,8 @@
       "t": "테스트하지 않음"
     },
     "gr:alternatives/gmail:Thunderbird:User feedback.s": {
-      "h": "73700a6d5bf0",
-      "t": "Thunderbird 사용자 피드백 등급에 필요한 직접 경험 의견 40개를 아직 확인하지 못했습니다."
+      "h": "91f8ff25b070",
+      "t": "Thunderbird의 사용자 피드백 등급을 산정하는 데 필요한 실제 사용 의견 10건을 확인하지 못했습니다."
     },
     "gr:alternatives/gmail:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",

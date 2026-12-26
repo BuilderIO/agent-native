@@ -1,0 +1,988 @@
+{
+  "units": {
+    "alt:lucidchart:lead": {
+      "h": "d752135c8237",
+      "t": "**Visioへの有料エクスポート**が必要な場合や、作り直す余裕のない図がある場合は Lucidchart を使い続けましょう。新しい作業には、描き方に合った無料エディターを選びましょう。"
+    },
+    "alt:lucidchart:overview": {
+      "h": "72f5856618fb",
+      "t": "グループでのスケッチには Excalidraw が向いています。コードで管理できるテキストから図を作るなら Mermaid Live Editor が便利です。データベースのテーブルには drawDB、クライアントに送る正式な図には draw.io を選びましょう。"
+    },
+    "alt:lucidchart:orig.intro": {
+      "h": "fbc0c9dfda71",
+      "t": "Lucidchart は、ほぼあらゆる種類の洗練された図を作成できる、チーム向けの Web アプリです。"
+    },
+    "alt:lucidchart:orig.rev.intro": {
+      "h": "33b8950fdd71",
+      "t": "Lucidchart は、正式なアイコンセットやチームでのリアルタイム編集に対応した、洗練された万能ツールです。ただし、ここで紹介する情報はすべて Lucid の公式ページとユーザーの声に基づいています。"
+    },
+    "alt:lucidchart:orig.rev.good[0]": {
+      "h": "40a8d8e1bcbf",
+      "t": "**洗練されたアイコンをすぐにドラッグして使えます。** Lucidchart にはフローチャートやクラウドシステム向けのライブラリがあり、内蔵の AWS アイコンを評価するユーザーもいます。一部のライブラリは有料プランが必要です。"
+    },
+    "alt:lucidchart:orig.rev.good[1]": {
+      "h": "d684fa7529a4",
+      "t": "**データから図を作成できます。** Lucid のガイドによると、無料プランでもスプレッドシートを組織図に取り込んだり、データベース構造を読み込んでテーブルを作成したりできます。"
+    },
+    "alt:lucidchart:orig.rev.good[2]": {
+      "h": "bcfaa9a87474",
+      "t": "**チームで特定の手順にコメントできます。** Lucid のガイドでは、リアルタイム編集と図形に紐づけたコメントを紹介しており、正式なレビューに適しています。"
+    },
+    "alt:lucidchart:orig.rev.bad[0]": {
+      "h": "22bf4c692b9c",
+      "t": "**無料プランでは編集できる図は3つまで**なので、継続して使うには有料プランが必要です。"
+    },
+    "alt:lucidchart:orig.rev.bad[1]": {
+      "h": "983ff7e0b82a",
+      "t": "**バージョン履歴は有料です。** Lucid のプラン一覧では、Team プラン以上でのみ利用できます。"
+    },
+    "alt:lucidchart:orig.rev.bad[2]": {
+      "h": "739b93e11bab",
+      "t": "**オフラインで使うには準備が必要です。** Lucid によると、切断前に図を開いてタブを開いたままにする必要があります。また、オフライン中は別の図を開けません。"
+    },
+    "alt:lucidchart:orig.rev.q[0].text": {
+      "h": "0d2c2c42fee0",
+      "t": "ホワイトボードの走り書きではなく、読みやすいテキスト。ブロック図の配置も簡単に整えられます。"
+    },
+    "alt:lucidchart:orig.rev.q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "alt:lucidchart:orig.rev.q[1].text": {
+      "h": "d6ec858557df",
+      "t": "Lucidchart は以前から快適に使えています。AWS アイコンセットも内蔵されています。"
+    },
+    "alt:lucidchart:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:lucidchart:orig.rev.q[2].text": {
+      "h": "a2351ebbe3d3",
+      "t": "Lucidchart のタブを1つ開くだけで、古い PC では扱えないほどメモリを使うようになりました…"
+    },
+    "alt:lucidchart:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:lucidchart:orig.rev.q[3].text": {
+      "h": "e0622ff8e500",
+      "t": "Visio や Lucidchart の図を大幅に変更するのは大変です。"
+    },
+    "alt:lucidchart:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "alt:lucidchart:orig.rev.link": {
+      "h": "657576f8f9bf",
+      "t": "Lucidchart を見る"
+    },
+    "alt:lucidchart:orig.rev.qa[0].q": {
+      "h": "f766b6c68d95",
+      "t": "Visio ファイルを同僚に送り返せますか？"
+    },
+    "alt:lucidchart:orig.rev.qa[0].a": {
+      "h": "76c2762c913f",
+      "t": "Lucid では、すべてのプランで Visio ファイルをインポートできます。Visio ファイルをエクスポートするには有料プランが必要です。"
+    },
+    "alt:lucidchart:orig.rev.qa[0].sources[0]": {
+      "h": "4f272d4cec59",
+      "t": "Lucid のプラン比較"
+    },
+    "alt:lucidchart:orig.rev.qa[1].q": {
+      "h": "78219a19dee4",
+      "t": "Lucidchart でデータベースの図を自動作成できますか？"
+    },
+    "alt:lucidchart:orig.rev.qa[1].a": {
+      "h": "cf88086eeef1",
+      "t": "Lucid によると、無料プランではデータベース構造をインポートしてテーブルを作成できます。SQL のエクスポートにはリレーションシップが含まれないため、図を保存して、後からリレーションシップをつなぎ直す際の参照にしてください。"
+    },
+    "alt:lucidchart:orig.rev.qa[1].sources[0]": {
+      "h": "d25c56f5460d",
+      "t": "データベース図で Lucidchart を使う"
+    },
+    "alt:lucidchart:orig.rev.qa[2].q": {
+      "h": "968328b4ee9d",
+      "t": "Lucidchart と Lucidspark は同じものですか？"
+    },
+    "alt:lucidchart:orig.rev.qa[2].a": {
+      "h": "efeb0c0b5c6f",
+      "t": "いいえ。Lucidchart は完成した図を作るアプリで、Lucidspark は同じ会社が提供するブレインストーミング用のホワイトボードです。付箋を使いたい場合は、Lucidspark と Excalidraw を比べてみてください。"
+    },
+    "alt:lucidchart:orig.rev.qa[2].sources[0]": {
+      "h": "81c76c30f8ac",
+      "t": "Lucidchart の使い方ガイド"
+    },
+    "alt:lucidchart:app:excalidraw.intro": {
+      "h": "6308c2b6548a",
+      "t": "Excalidraw は、プロセスを一緒にスケッチできる無料のブラウザホワイトボードです。"
+    },
+    "alt:lucidchart:app:excalidraw.slides[0].alt": {
+      "h": "31aef7811ff5",
+      "t": "Excalidraw で作成したローンチ計画。Build ボックスを右に動かしてから戻しても、矢印はつながったままです。"
+    },
+    "alt:lucidchart:app:excalidraw.slides[0].clip.alt": {
+      "h": "31aef7811ff5",
+      "t": "Excalidraw で作成したローンチ計画。Build ボックスを右に動かしてから戻しても、矢印はつながったままです。"
+    },
+    "alt:lucidchart:app:excalidraw.slides[1].alt": {
+      "h": "9eff4aec2802",
+      "t": "Excalidraw で選択した2つの角丸ボックス。青い線の色見本をクリックすると両方の枠線が青になり、黒をクリックすると元に戻ります。"
+    },
+    "alt:lucidchart:app:excalidraw.slides[1].clip.alt": {
+      "h": "9eff4aec2802",
+      "t": "Excalidraw で選択した2つの角丸ボックス。青い線の色見本をクリックすると両方の枠線が青になり、黒をクリックすると元に戻ります。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.intro": {
+      "h": "1df2192f5f40",
+      "t": "Excalidraw は、カジュアルな手描き風の見た目と引き換えに、誰かと一緒にフローを手早くスケッチできるツールです。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.good[0]": {
+      "h": "45084eb0546b",
+      "t": "**ログインせずに使えます。** 面接や短いミーティングで使われており、Excalidraw の無料プランにはリアルタイム共同作業が含まれています。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.good[1]": {
+      "h": "fecea2512b39",
+      "t": "**配置を簡単に変えられます。** ボックスを動かしても矢印がつながったままなので、話し合いながらフローを組み替えられます。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.good[2]": {
+      "h": "904142d852a8",
+      "t": "**Mermaid のテキストから始められます。** Mermaid のフローチャートを貼り付けると、ボックスと矢印が作成され、あとから配置を調整できます。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.bad[0]": {
+      "h": "da49151f51b0",
+      "t": "**クライアント向けにはカジュアルすぎると感じることがあります。** 正式なプレゼンテーションでは Lucidchart を使うユーザーもいますが、線をまっすぐにし、シンプルなフォントに切り替えることもできます。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.bad[1]": {
+      "h": "a257bc38fe01",
+      "t": "**複数の図を管理しにくいです。** 無料エディターではブラウザ上で一度に1つの図しか扱えず、ブラウザデータを消去すると図が失われることがあります。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.bad[2]": {
+      "h": "eefdcbd65bf0",
+      "t": "**図形にデータを持たせることはできません。** Lucidchart や drawDB とは異なり、スプレッドシートから組織図を作ったり、テーブルを SQL に変換したりできません。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[0].text": {
+      "h": "f8f8e8f69086",
+      "t": "UI がとても優れていて、選択操作も Lucid や Figma などよりずっと使いやすいです…"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[1].text": {
+      "h": "bca7e4bb8847",
+      "t": "Excalidraw なら、十分に満足できるデザインに仕上げられます。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[2].text": {
+      "h": "8e545af6db08",
+      "t": "本格的な技術図には向いていません（そもそもその用途を想定したツールではありません）。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[3].text": {
+      "h": "9eb09db14953",
+      "t": "Excalidraw で複数のシーンをもっと簡単に管理できたらよかったです。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[0].q": {
+      "h": "86b7ee16a5f4",
+      "t": "Excalidraw で AWS や Azure のアイコンを使えますか？"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[0].a": {
+      "h": "28c75a2e8010",
+      "t": "はい。Excalidraw のライブラリ一覧には、AWS、Azure、ビジネスプロセス図向けのセットがあります。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[0].sources[0]": {
+      "h": "86bf690d97a4",
+      "t": "Excalidraw の図形ライブラリ"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[0].sources[1]": {
+      "h": "3b8c43e7c8f4",
+      "t": "図形ライブラリの使い方"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[1].q": {
+      "h": "d8e7863057a9",
+      "t": "Excalidraw の図を無料で PDF として保存できますか？"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[1].a": {
+      "h": "ec7ac8fd7de3",
+      "t": "いいえ、直接はできません。無料エディターで書き出せるのは PNG と SVG です。Excalidraw の PDF エクスポートは Plus プランで利用できます。代わりに、画像を文書に貼り付けて PDF として保存できます。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[1].sources[0]": {
+      "h": "6ee2e474d15e",
+      "t": "Excalidraw のプラン"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[2].q": {
+      "h": "c8049976ff21",
+      "t": "Excalidraw からプレゼンテーションできますか？"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[2].a": {
+      "h": "5b456959298d",
+      "t": "はい。Plus では図の一部をスライドにできます。料金は1人あたり月額 $6 で、年払いです。無料版では、画面を共有して話しながら拡大表示できます。Agent-Native 版では、Present frames mod を使ってフレームを順番に表示できます。"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[2].sources[0]": {
+      "h": "6ee2e474d15e",
+      "t": "Excalidraw のプラン"
+    },
+    "alt:lucidchart:app:mermaid.intro": {
+      "h": "d34fa0a3dae2",
+      "t": "Mermaid Live Editor は、頻繁に更新する図に向いています。テキストを編集すると、無料エディターが図の配置を自動で整えます。"
+    },
+    "alt:lucidchart:app:mermaid.slides[0].alt": {
+      "h": "004050f73a27",
+      "t": "Mermaid Live Editor で作成した深夜便の計画。左側にテキストがあり、右側には運航、乗務員、乗客それぞれのレーンがあります。"
+    },
+    "alt:lucidchart:app:mermaid.slides[1].alt": {
+      "h": "a21c4a3a8fa7",
+      "t": "遅延したフライトについて、誰が誰にどの順番で伝えるかを示す Mermaid Live Editor の図"
+    },
+    "alt:lucidchart:app:mermaid.slides[2].alt": {
+      "h": "5c941b93d1d9",
+      "t": "航空会社のデータベースのテーブルとその関連を Mermaid Live Editor で示した図"
+    },
+    "alt:lucidchart:app:mermaid.slides[2].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "alt:lucidchart:app:mermaid.slides[3].alt": {
+      "h": "2148a93b1cd2",
+      "t": "Mermaid Live Editor で図を画像またはテキストとして保存するボタン"
+    },
+    "alt:lucidchart:app:mermaid.rev.intro": {
+      "h": "759b41aacf4c",
+      "t": "Mermaid Live Editor は、コードやドキュメントと一緒に使い、頻繁に変更する図に最適です。ボックスをドラッグする代わりにテキストを編集できます。"
+    },
+    "alt:lucidchart:app:mermaid.rev.good[0]": {
+      "h": "a30b2f6556b2",
+      "t": "**手順を追加すると、図が自動で並べ替えられます。** 新しい手順を入力すると、スペースができるようにレイアウトが調整されます。コードと同じように、バージョン管理で変更を追跡できます。"
+    },
+    "alt:lucidchart:app:mermaid.rev.good[1]": {
+      "h": "4ac9dc017d2a",
+      "t": "**スイムレーンフローチャートを標準で作成できます。** “swimlane” という単語から始めると、Mermaid がチームごとに手順を整理します。Lucidchart を使う人が多い作業にも対応できます。"
+    },
+    "alt:lucidchart:app:mermaid.rev.good[2]": {
+      "h": "d4914af26c98",
+      "t": "**エクスポートにアカウントは不要です。** ドキュメント用に PNG や SVG を保存でき、後で修正できるようテキストも残せます。"
+    },
+    "alt:lucidchart:app:mermaid.rev.bad[0]": {
+      "h": "288daf168083",
+      "t": "**細かな見た目の調整はできません。** ボックスをドラッグして配置できず、大きなフローチャートは複雑に見えることがあります。印刷する予定の図には向きません。"
+    },
+    "alt:lucidchart:app:mermaid.rev.bad[1]": {
+      "h": "9808961016f8",
+      "t": "**共有されるのはライブドキュメントではなく、その時点のスナップショットです。** Mermaid Live Editor のドキュメントでは、共有リンクはスナップショットとして説明されています。チームで最新のテキストを置く場所を決めておく必要があります。"
+    },
+    "alt:lucidchart:app:mermaid.rev.bad[2]": {
+      "h": "70ed54881721",
+      "t": "**スタイルの設定には調べる手間がかかります。** 色やアイコンはテキストで指定します。Lucidchart のようなスタイル設定パネルはありません。"
+    },
+    "alt:lucidchart:app:mermaid.rev.q[0].text": {
+      "h": "89c7bcd97e60",
+      "t": "…手作業で描く代わりにコードで図を生成できるので、バージョン管理もできます…"
+    },
+    "alt:lucidchart:app:mermaid.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[0].q": {
+      "h": "43d50b90d428",
+      "t": "Mermaid Live Editor と mermaid.ai は同じですか？"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[0].a": {
+      "h": "b642cac53a03",
+      "t": "いいえ。Mermaid Live Editor は無料のオープンソースで、アカウントも必要ありません。mermaid.ai はアカウント、共同編集、AI を備えた別のサービスです。無料プランでは図を3つまで作成できます。ボタンのリンク先を確認しましょう。"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[0].sources[0]": {
+      "h": "36cafbb58500",
+      "t": "Mermaid Live Editor のプロジェクトページ"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[0].sources[1]": {
+      "h": "02849bf07d7f",
+      "t": "mermaid.ai の料金"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[1].q": {
+      "h": "a6e5e04e181c",
+      "t": "Mermaid を使うには、プログラミングの知識が必要ですか？"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[1].a": {
+      "h": "749e97b1e49a",
+      "t": "いいえ。ダッシュで作る矢印など、いくつかの記号を覚えれば使えます。ページには図の種類ごとのサンプルがあるので、読み込んで自分の言葉に置き換えられます。"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[1].sources[0]": {
+      "h": "36cafbb58500",
+      "t": "Mermaid Live Editor のプロジェクトページ"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[1].sources[1]": {
+      "h": "2545b05b3227",
+      "t": "Mermaid のフローチャートガイド"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].q": {
+      "h": "6edac87aaf24",
+      "t": "Mermaid の図を Lucidchart に貼り付けられますか？"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].a": {
+      "h": "53bc5971a9a9",
+      "t": "Lucid のドキュメントによると、有料プランでは11種類の Mermaid 図を利用できます。テキストを編集して図を変更するか、「Disconnect from code」を選んで図形を手動で動かせます。スイムレーンは対象に含まれていません。"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].sources[0]": {
+      "h": "4ef987618562",
+      "t": "Mermaid に関する Lucidchart の説明"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].sources[1]": {
+      "h": "055792552268",
+      "t": "Mermaid 図に関する Lucid の説明"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].sources[2]": {
+      "h": "ab78ae7f381a",
+      "t": "Lucid のプラン"
+    },
+    "alt:lucidchart:app:drawdb.intro": {
+      "h": "d53ce33f24c1",
+      "t": "データベースのテーブルを配置し、SQL を無料で生成するなら drawDB を選びましょう。"
+    },
+    "alt:lucidchart:app:drawdb.slides[0].alt": {
+      "h": "7011cd84bfa8",
+      "t": "組み込みの12テーブルのデータベーススキーマを表示した drawDB。hosts テーブルのカードを左下にドラッグすると、関連線がリアルタイムで引き直されます。その後、カードを元の位置に戻します。"
+    },
+    "alt:lucidchart:app:drawdb.slides[0].clip.alt": {
+      "h": "7011cd84bfa8",
+      "t": "組み込みの12テーブルのデータベーススキーマを表示した drawDB。hosts テーブルのカードを左下にドラッグすると、関連線がリアルタイムで引き直されます。その後、カードを元の位置に戻します。"
+    },
+    "alt:lucidchart:app:drawdb.slides[1].alt": {
+      "h": "2337ff22bc11",
+      "t": "drawDB で作成した架空の植物園スキーマ。サイドバーで gardens テーブルを展開して Add column をクリックすると、テーブルカードに5行目が追加され、Problems の数が0から2に増えます。その後、操作を元に戻して折りたたむと、スキーマは最初の状態に戻ります。"
+    },
+    "alt:lucidchart:app:drawdb.slides[1].clip.alt": {
+      "h": "2337ff22bc11",
+      "t": "drawDB で作成した架空の植物園スキーマ。サイドバーで gardens テーブルを展開して Add column をクリックすると、テーブルカードに5行目が追加され、Problems の数が0から2に増えます。その後、操作を元に戻して折りたたむと、スキーマは最初の状態に戻ります。"
+    },
+    "alt:lucidchart:app:drawdb.slides[2].alt": {
+      "h": "335205aac0b4",
+      "t": "drawDB で作成した架空の植物園データベース。関連する11個のテーブルがあり、左側にテーブル一覧、右側に図が表示されています。"
+    },
+    "alt:lucidchart:app:drawdb.slides[3].alt": {
+      "h": "fe4b6d92eb6a",
+      "t": "drawDB で作成した架空のフライトデータベース。図の横に DBML テキストが表示され、下部には crew_members テーブルが入力されています。"
+    },
+    "alt:lucidchart:app:drawdb.rev.intro": {
+      "h": "19783366cc44",
+      "t": "drawDB は Lucidchart のデータベース機能だけを置き換えます。SQL エクスポートも無料で使え、その機能をすっきりと提供します。"
+    },
+    "alt:lucidchart:app:drawdb.rev.good[0]": {
+      "h": "088bdd275809",
+      "t": "**ドキュメントがテーブルと一緒に引き継がれます。** サンプルデータベースの設計をインポートすると、テーブルと列のメモも取り込まれます。"
+    },
+    "alt:lucidchart:app:drawdb.rev.good[1]": {
+      "h": "bd468f76bbdb",
+      "t": "**複雑なスキーマを自動で整理できます。** レイヤー状のレイアウトがテーブルを自動配置します。線のラベルを非表示にすると、関連を読み取りやすくなります。"
+    },
+    "alt:lucidchart:app:drawdb.rev.good[2]": {
+      "h": "3f221f77da33",
+      "t": "**図だけでなく SQL も出力できます。** drawDB の無料プランには SQL エクスポートが含まれています。設計を見るだけの同僚向けに PNG も出力できます。"
+    },
+    "alt:lucidchart:app:drawdb.rev.bad[0]": {
+      "h": "ae122f92a5d3",
+      "t": "**データベース専用です。** フローチャート、組織図、アーキテクチャ図には別のツールが必要です。"
+    },
+    "alt:lucidchart:app:drawdb.rev.bad[1]": {
+      "h": "79ac27e6d2d6",
+      "t": "**大きなスキーマは混み合います。** 多くのテーブルがあると操作しづらく、左サイドバーも煩雑になるという声があります。"
+    },
+    "alt:lucidchart:app:drawdb.rev.bad[2]": {
+      "h": "be8d58e6c78e",
+      "t": "**インポート後にビューが欠けていないか確認しましょう。** PostgreSQL ファイルから2つのテーブルは取り込めましたが、ビューは警告なしで抜けていました。SQLite のユーザーからもビューが欠けるという報告があります。"
+    },
+    "alt:lucidchart:app:drawdb.rev.q[0].text": {
+      "h": "e16782555c1c",
+      "t": "現在、大きな図の操作は難しいです。"
+    },
+    "alt:lucidchart:app:drawdb.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:lucidchart:app:drawdb.rev.q[1].text": {
+      "h": "38903a779181",
+      "t": "図にテーブルがたくさんあると、左サイドバーのテーブル一覧が煩雑になり、操作しづらくなります。"
+    },
+    "alt:lucidchart:app:drawdb.rev.q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub、2025年"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[0].q": {
+      "h": "e39416fa1970",
+      "t": "すでにあるデータベースを drawDB で図にできますか？"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[0].a": {
+      "h": "557a2361be20",
+      "t": "drawDB で SQL ファイルを開きます。ドキュメントには、自分で実行したクエリの結果をエディターに貼り付ける方法も説明されています。"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[0].sources[0]": {
+      "h": "33bd3f8e4d58",
+      "t": "drawDB の料金とよくある質問"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[1].q": {
+      "h": "00afa81a3100",
+      "t": "drawDB の非公開デザインを共有しても安全ですか？"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[1].a": {
+      "h": "f6589cbfa0b3",
+      "t": "非公開デザインは、チームが信頼する方法でファイルを送ってください。drawDB のコードを見ると、Share を開いた時点でリンクを送る前にコピーがオンラインに置かれる場合があります。"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[1].sources[0]": {
+      "h": "b43dcd967102",
+      "t": "drawDB の Share ウィンドウのコード"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[2].q": {
+      "h": "06e8752aee61",
+      "t": "Lucidchart のデータベース図を drawDB に取り込めますか？"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[2].a": {
+      "h": "006c51f71f03",
+      "t": "Lucidchart から SQL をエクスポートでき、drawDB では SQL ファイルを開けますが、Lucidchart からエクスポートしたファイルはテストしていません。公開されているサンプルデータベース用の SQL ファイル10件のうち5件を drawDB で開けました。残りは構文エラーで止まりました。Lucid によると、エクスポートには関連が含まれないため、テーブルをつなぎ直せるよう図のコピーを残しておきましょう。"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
+      "h": "d25c56f5460d",
+      "t": "データベース図に関する Lucidchart の説明"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[2].sources[1]": {
+      "h": "33bd3f8e4d58",
+      "t": "drawDB の料金とよくある質問"
+    },
+    "alt:lucidchart:app:drawio.intro": {
+      "h": "6b60041bebba",
+      "t": "正式な図を作るなら、draw.io の無料テンプレートと図形ライブラリを使いましょう。Lucidchart から作業を移す場合は、VSDX 形式のコピーを試してください。"
+    },
+    "alt:lucidchart:app:drawio.rev.intro": {
+      "h": "7a4f955f77ac",
+      "t": "**古い VDX 形式ではなく VSDX 形式を使いましょう。** インポート後に句読点を確認してください。"
+    },
+    "alt:lucidchart:app:drawio.rev.good[0]": {
+      "h": "97040ce879ae",
+      "t": "**見栄えの整った正式な図形を使えます。** draw.io は図形ライブラリとテンプレートを中心に作られているため、フローチャートやアーキテクチャ図を顧客向けに仕上げられます。"
+    },
+    "alt:lucidchart:app:drawio.rev.good[1]": {
+      "h": "6429cacb667f",
+      "t": "**無料で、ソースコードも公開されています。** デスクトップアプリは無料で使え、エディターのソースコードも公開されています。すべての図を Lucidchart のクラウドに置かず、自分のコンピューターで draw.io を実行できます。"
+    },
+    "alt:lucidchart:app:drawio.rev.good[2]": {
+      "h": "5e57d571ffc7",
+      "t": "**スクリプトでエクスポートできます。** デスクトップアプリでは、ウィンドウを開かずにコマンドラインから図のファイルやフォルダをエクスポートできます。完成した図をドキュメントと一緒に保管するのに便利です。"
+    },
+    "alt:lucidchart:app:drawio.rev.bad[0]": {
+      "h": "54cde3c802ad",
+      "t": "**リアルタイムの共同作業は保存先によって異なります。** draw.io の開発元によると、一部のプラットフォームでは複数人でリアルタイムに編集できます。GitHub のオープンソース版ではできません。"
+    },
+    "alt:lucidchart:app:drawio.rev.bad[1]": {
+      "h": "4b2db64da29a",
+      "t": "**draw.io は Lucidchart の JSON をインポートできますが、そのファイルを入手するのは難しい場合があります。** 開発元は、キーボードショートカットを使って図をコピーして貼り付ける方法を推奨しています。貼り付けた後、コネクタを確認してください。"
+    },
+    "alt:lucidchart:app:drawio.rev.bad[2]": {
+      "h": "dc9f2646aae4",
+      "t": "**SVG のエクスポートは、別の場所で編集するためではなく、埋め込むためのものです。** draw.io の開発元は、これは SVG エディターではなく、SVG のエクスポートは Web ページへの埋め込みを想定していると説明しています。"
+    },
+    "alt:lucidchart:app:drawio.rev.q[0].text": {
+      "h": "10f4b9ea5185",
+      "t": "lucidchart は気に入っていますが、draw.io なら同じ機能を無料で使えます"
+    },
+    "alt:lucidchart:app:drawio.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[0].q": {
+      "h": "71a97be26452",
+      "t": "draw.io で本当に無料で使えるのはどこまで？"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[0].a": {
+      "h": "f2fbfdb910bd",
+      "t": "**デスクトップアプリとエディターのソースコードは無料で使えます。** 開発元は、draw.io を自社の本番サービスとして運用する組織向けに有料版を販売しています。"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[0].sources[0]": {
+      "h": "74b9ca453877",
+      "t": "draw.io エディターの共同作業とライセンス"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[0].sources[1]": {
+      "h": "7f053f9485c3",
+      "t": "draw.io Desktop のライセンス"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[1].q": {
+      "h": "bd81fc15976d",
+      "t": "Web アプリとデスクトップアプリ、どちらを使うべきですか？"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[1].a": {
+      "h": "5dcbb656cae1",
+      "t": "**どちらも同じエディターを使っています。** 開発元は Web 版を運営しており、Desktop は Windows、Mac、Linux 向けにコアエディターを組み込んでいます。パソコン上のファイルで作業を続けたい場合は Desktop を選びましょう。"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[1].sources[0]": {
+      "h": "f1a1ad677464",
+      "t": "draw.io エディターのプロジェクト"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[1].sources[1]": {
+      "h": "58e50318ce16",
+      "t": "draw.io Desktop のプロジェクト"
+    },
+    "alt:lucidchart:out:drawio.action": {
+      "h": "845cc0c9ff54",
+      "t": "draw.io を見る"
+    },
+    "alt:lucidchart:compat.heading": {
+      "h": "f6b5ce7e1811",
+      "t": "Lucidchart の図は開けますか？"
+    },
+    "alt:lucidchart:compat.body": {
+      "h": "bfa74c35412d",
+      "t": "**移行後に手直しが必要になることを想定してください。** draw.io では、図をコピーして貼り付ける方法を試せます。Lucidchart に戻す場合、draw.io ファイルはインポートできますが、編集には有料プランが必要です。Mermaid を使って戻す場合も有料プランが必要で、Lucidchart が掲載している11種類の Mermaid 図にはスイムレーンが含まれていません。"
+    },
+    "alt:lucidchart:compat.evidence": {
+      "h": "4ef987618562",
+      "t": "Mermaid に関する Lucidchart の説明"
+    },
+    "alt:lucidchart:compat.table.takeaway": {
+      "h": "86ff03c54a5b",
+      "t": "元の図を残し、移した内容を確認してください。draw.io の開発元は、図をコピーして貼り付ける方法を推奨しています。"
+    },
+    "alt:lucidchart:compat.table.caption": {
+      "h": "4de16aa5f4dc",
+      "t": "Lucidchart についての説明は、Lucid のドキュメントに基づいています。最初の評価では、Excalidraw と Mermaid Live Editor の公開 Mermaid ファイル、drawDB のサンプル SQL ファイルを使いました。Lucidchart のファイルは使っていません。draw.io は、公開されている Lucidchart の VSDX エクスポート10件で評価しました。古い VDX ファイルは評価に含めていません。Lucid の MCP 変換は使っていません。"
+    },
+    "alt:lucidchart:compat.table.col[0]": {
+      "h": "826fe93f12fe",
+      "t": "Lucidchart の図を"
+    },
+    "alt:lucidchart:compat.table.col[1]": {
+      "h": "b8de4c677cf7",
+      "t": "データベース / SQL の移行"
+    },
+    "alt:lucidchart:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "想定される動作"
+    },
+    "alt:lucidchart:compat.table.row[0].c[0]": {
+      "h": "34e371ba3581",
+      "t": "Mermaid テキストは開けます。Lucidchart 経由は未検証"
+    },
+    "alt:lucidchart:compat.table.row[0].c[1]": {
+      "h": "6584f6fe9571",
+      "t": "SQL の書き出しはできません"
+    },
+    "alt:lucidchart:compat.table.row[0].c[2]": {
+      "h": "8125cd10858b",
+      "t": "Lucid の MCP サーバーでは、図を Mermaid コードとしてエクスポートできます。そのコードを Excalidraw に貼り付ければ、シンプルなボックスと線にできます。公開されている .mmd のフローチャート10件で、開く手順を確認したところ、すべて編集可能な図形として開きました。MCP 経由は使っていないため、Lucidchart で作成されたファイルは検証していません。"
+    },
+    "alt:lucidchart:compat.table.row[1].c[0]": {
+      "h": "34e371ba3581",
+      "t": "Mermaid テキストは開けます。Lucidchart 経由は未検証"
+    },
+    "alt:lucidchart:compat.table.row[1].c[1]": {
+      "h": "bf6ce4e3bdf8",
+      "t": "テーブルは作れますが、SQL の書き出しはできません"
+    },
+    "alt:lucidchart:compat.table.row[1].c[2]": {
+      "h": "8ccd42fcd48e",
+      "t": "同じ Mermaid テキストは、ここで Open MMD file を使って開けます。試した公開 .mmd フローチャート10件はすべて表示されました。図を変更するにはテキストを編集します。図形をドラッグして動かすことはできません。Lucid の MCP 経由は使っていないため、Lucidchart で作成されたファイルは検証していません。"
+    },
+    "alt:lucidchart:compat.table.row[2].c[0]": {
+      "h": "2c9804abf58c",
+      "t": "SQL は一部開けます。Lucidchart 経由は未検証"
+    },
+    "alt:lucidchart:compat.table.row[2].c[1]": {
+      "h": "bab5637b388c",
+      "t": "SQL ファイルを読み込めます"
+    },
+    "alt:lucidchart:compat.table.row[2].c[2]": {
+      "h": "a2b2b2887828",
+      "t": "Lucidchart の SQL エクスポートにはリレーションが含まれないため、テーブルをつなぎ直せるよう図を残しておいてください。公開されているサンプルデータベースの SQL ファイル10件のうち5件を、それぞれに合ったデータベースの種類を選んで開きました（開く操作のみ）。残りの5件は構文エラーで止まり、多くの場合 CREATE TABLE 以降の文が原因でした。Lucidchart で作成された SQL エクスポートは検証していません。ビューが抜けていないかも確認してください。PostgreSQL ファイルのビューは、インポート後に含まれていませんでした。"
+    },
+    "alt:lucidchart:compat.table.row[3].c[0]": {
+      "h": "b92c45a7f145",
+      "t": "VSDX ファイル10件中8件を開けました"
+    },
+    "alt:lucidchart:compat.table.row[3].c[1]": {
+      "h": "d16948e73a68",
+      "t": "未確認"
+    },
+    "alt:lucidchart:compat.table.row[3].c[2]": {
+      "h": "84f2c1cc5113",
+      "t": "10個のVSDXファイルはすべて開けましたが、draw.ioでは2つのファイルでまっすぐなアポストロフィがプライム記号に変わりました。別のテストでは、古いVDXファイル10個のうち0個しか開けませんでした。コピー＆ペーストとJSONはテストしていません。"
+    },
+    "cmp:lucidchart:gridIntro": {
+      "h": "cc82b211b3bf",
+      "t": "**図を戻す方法も確認してください。** Lucidchart では、有料プランで Visio にエクスポートできます。draw.io でこのエクスポートを使うには、Atlassian 版が必要です。"
+    },
+    "cmp:lucidchart:takeaway": {
+      "h": "ab992391d735",
+      "t": "図を会話から作り始め、仕上がりより速さを重視するなら Excalidraw に乗り換えましょう。\n\n図をドキュメントやコードに入れて頻繁に変更するなら Mermaid Live Editor に乗り換えましょう。\n\n主にデータベースを設計するなら drawDB に乗り換えましょう。\n\nテンプレートを使って正式な図を作るなら draw.io を選びましょう。共有する前に、インポートしたラベルを確認してください。\n\n**チームで正式な図のライブラリを共有している場合**、クラウド機能やビジネス向けアイコンが必要な場合、または Visio ファイルをやり取りする場合は、Lucidchart を使い続けましょう。"
+    },
+    "cmp:lucidchart:method": {
+      "h": "d1eb98808e65",
+      "t": "Lucid のリリースノートは複数のアプリを対象にしています。Lucidchart 自体がどの月に変更されたのか特定できなかったため、Lucidchart の開発は評価していません。\n\ndrawDB では、架空のデータベースを使いました。マウスでテーブルを1つ追加し、crew テーブルを入力して flights テーブルにリンクしました。Lucidchart は自分たちでは使っていません。Lucid のドキュメントと、利用者からの報告を参考にしました。\n\ndraw.io の機能は公開コードとドキュメントで確認しました。Web エディターで Lucidchart の VSDX ファイル10件と古い VDX ファイル10件を開いてみました。評価に含めたのは VSDX のテストだけです。"
+    },
+    "cmp:lucidchart:row:flowcharts.note": {
+      "h": "48959d3ac42b",
+      "t": "drawDB で作れるのはデータベース図だけです。"
+    },
+    "cmp:lucidchart:row:place-shapes.note": {
+      "h": "593f7ba5ea0e",
+      "t": "Mermaid Live Editor では、ボックスの行と列を入力できますが、ドラッグして動かすことはできません。drawDB ではテーブルを好きな位置にドラッグでき、その位置が保存されます。"
+    },
+    "cmp:lucidchart:row:templates.note": {
+      "h": "ab2c47592d05",
+      "t": "Lucidchart のプレミアムテンプレートには有料プランが必要です。Excalidraw には図形ライブラリがあり、Mermaid Live Editor には各図のサンプルがあり、drawDB には約100種類のサンプルデータベースがあります。"
+    },
+    "cmp:lucidchart:row:keep-many.note": {
+      "h": "9b205f69fd34",
+      "t": "無料の Lucidchart では図を3つ編集できます。無料の Excalidraw では一度に1つだけ保存でき、Mermaid Live Editor にはブラウザー内の履歴があります。drawDB は数に制限がありませんが、図は1つのブラウザー内に保存されます。"
+    },
+    "cmp:lucidchart:row:together.note": {
+      "h": "6689dc5a15b8",
+      "t": "Mermaid Live Editor では、リンクを開くとコピーが作成されます。drawDB のライブ編集には Team Pro プランが必要です。draw.io でライブ編集するには、図を Google Drive などのサービスに保存します。"
+    },
+    "cmp:lucidchart:row:comments.note": {
+      "h": "2295fb79bfd2",
+      "t": "Excalidraw のコメント機能には Plus が必要です。drawDB のオープンソース版では、図にメモを追加し、テーブルにコメントを付けられますが、返信はできません。draw.io では、Google Drive に保存した図にコメントできます。"
+    },
+    "cmp:lucidchart:row:pdf.note": {
+      "h": "4d16f5b38ac7",
+      "t": "Excalidraw で PDF にエクスポートするには Plus が必要です。"
+    },
+    "cmp:lucidchart:row:swimlanes.note": {
+      "h": "c94f08fb183e",
+      "t": "Excalidraw にはレーンのツールがありません。レーンは自分で描きます。Mermaid Live Editor では、テキストからレーンを作成できます。"
+    },
+    "cmp:lucidchart:row:sequence.note": {
+      "h": "1a6fb16d2d5b",
+      "t": "誰が誰に何を伝えるかを順番に示します。Excalidraw では Mermaid テキストから作成できます。"
+    },
+    "cmp:lucidchart:row:timelines.note": {
+      "h": "d44077e4d0db",
+      "t": "Lucidchart のタイムラインツールには有料プランが必要です。Excalidraw では、Mermaid テキストで書かれたガントチャートをインポートできます。"
+    },
+    "cmp:lucidchart:row:database.note": {
+      "h": "0cd47885e46d",
+      "t": "Excalidraw では Mermaid テキストをテーブルに変換できますが、通常の図形として扱われます。"
+    },
+    "cmp:lucidchart:row:svg.note": {
+      "h": "e50e211a059e",
+      "t": "SVG はどのサイズでも鮮明に表示されます。"
+    },
+    "cmp:lucidchart:row:spreadsheet.note": {
+      "h": "143dfdaf2b5b",
+      "t": "Lucidchart ではデータを一度取り込めます。最新の状態に保つには Enterprise プランが必要です。Excalidraw では、貼り付けたテーブルをシンプルなグラフにできますが、図にはできません。draw.io では、スプレッドシートのデータを CSV として貼り付けます。"
+    },
+    "cmp:lucidchart:row:from-text.note": {
+      "h": "512340564cb0",
+      "t": "Lucidchart でこれを使うには有料プランが必要です。drawDB では図を Mermaid テキストとして保存できますが、Mermaid テキストから図を作ることはできません。代わりに SQL、DBML、JSON を開けます。"
+    },
+    "cmp:lucidchart:row:icons.note": {
+      "h": "20cd416d6158",
+      "t": "Lucidchart のプレミアム図形セットには有料プランが必要です。Excalidraw にはユーザーが共有するライブラリがあります。Mermaid Live Editor では、fa:plane のようにアイコン名を入力します。"
+    },
+    "cmp:lucidchart:row:history.note": {
+      "h": "2ea5a931a143",
+      "t": "Lucidchart では Team プランが必要で、drawDB では Solo Pro に含まれています。Mermaid Live Editor にはブラウザー内の履歴があります。Excalidraw では、変更前にリンクを保存していれば、スナップショットを再度開けます。draw.io では、Google Drive に以前のバージョンが保存されます。"
+    },
+    "cmp:lucidchart:row:sql.note": {
+      "h": "fe042a18de92",
+      "t": "Lucidchart の SQL にはテーブル間のリンクが含まれません。drawDB の PostgreSQL エクスポートコードでは、テーブル間のリンクに外部キーが書き出されます。draw.io では SQL から図を作れますが、逆方向にも変換できるかは確認できませんでした。"
+    },
+    "cmp:lucidchart:row:visio.note": {
+      "h": "6b470ed1578d",
+      "t": "無料の Lucidchart では Visio ファイルを開けます。編集や保存には有料プランが必要です。draw.io では VSDX を選びます。テストでは VSDX ファイル10件をすべて開け、古い VDX ファイル10件はすべて拒否されました。"
+    },
+    "cmp:lucidchart:row:ai.note": {
+      "h": "a7e8501108ea",
+      "t": "Lucidchart では、現時点ですべてのプランに AI が含まれています。Excalidraw は1日に10回まで無料でリクエストでき、Mermaid Live Editor ではアカウントの作成が必要です。drawDB のアシスタントには Solo Pro が必要です。draw.io の Web エディターではホスト型 AI サービスを使えます。デスクトップアプリでは、このオプションを有効にすると、クリップボード経由で別のアプリにプロンプトを渡せます。"
+    },
+    "cmp:lucidchart:row:confluence.note": {
+      "h": "a624f36c49d9",
+      "t": "Lucidchart では Team プランが必要です。Mermaid の開発元は、アカウントが必要な Confluence アプリを別途提供しており、Excalidraw 向けには他社製のアプリがあります。drawDB 向けのアプリは見つかりませんでした。draw.io には Confluence 用の別アプリがあります。"
+    },
+    "cmp:lucidchart:row:phone.note": {
+      "h": "e4cd9c81d814",
+      "t": "Lucidchart の iPhone と iPad 用アプリには Team プランが必要です。Excalidraw のコードでは、スマートフォンやタブレットで図形を選択してドラッグできます。Mermaid Live Editor では、スマートフォンで図のテキストを編集できます。drawDB のタッチ操作を模擬したテストでは、タブレットの画面サイズならテーブルをドラッグできましたが、スマートフォンの画面サイズではできませんでした。スクリプトで名前を変更したテーブルは、どちらのサイズでも再読み込み後に新しい名前のままでした。"
+    },
+    "cmp:lucidchart:row:offline.note": {
+      "h": "f16394d52a4f",
+      "t": "接続が切れる前に Lucidchart で図を開き、タブを開いたままにしてください。Excalidraw の開発元によると、Web アプリはオフラインで動作します。Mermaid Live Editor と drawDB をオフラインで使うには、それぞれのコピーを自分のパソコンで実行する必要があります。draw.io でオフライン作業をするには、デスクトップアプリを使います。"
+    },
+    "cmp:lucidchart:row:no-account.note": {
+      "h": "a18f22a07b82",
+      "t": "Lucidchart では、図を描く前にサインインが必要です。"
+    },
+    "cmp:lucidchart:row:open-source.note": {
+      "h": "c6f57cfa453c",
+      "t": "Excalidraw と Mermaid Live Editor は MIT ライセンスを使用しています。drawDB は AGPL を使用しています。"
+    },
+    "cmp:lucidchart:fb[0].love": {
+      "h": "b61361f542fa",
+      "t": "**完成度の高い図。** 内蔵のAWSアイコンを評価するユーザーもいます。正式なプレゼンにはLucidchartを使う人もいます。"
+    },
+    "cmp:lucidchart:fb[0].miss": {
+      "h": "0668f8d36f54",
+      "t": "**同じ作業をもっと安く。** 無料アプリで同じ作業ができるというユーザーもいます。"
+    },
+    "cmp:lucidchart:fb[0].q[0].text": {
+      "h": "d6ec858557df",
+      "t": "以前Lucidchartを使っていて、とても便利でした。AWSのアイコンパックも内蔵されています。"
+    },
+    "cmp:lucidchart:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:lucidchart:fb[0].q[1].text": {
+      "h": "10f4b9ea5185",
+      "t": "Lucidchartは気に入っていますが、drawなら同じ機能を無料で使えます"
+    },
+    "cmp:lucidchart:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:lucidchart:fb[0].q[2].text": {
+      "h": "41edf5eaa8b3",
+      "t": "リアルタイムの図解にはExcalidrawを使い、社外向けの資料や正式なプレゼンにはLucidChartを使っています。"
+    },
+    "cmp:lucidchart:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "cmp:lucidchart:fb[1].love": {
+      "h": "43b0e2768bce",
+      "t": "**速く、気軽に使える。** アカウント登録を頼まずに開いてアイデアを描き、共有できます。"
+    },
+    "cmp:lucidchart:fb[1].miss": {
+      "h": "b56f54c7131a",
+      "t": "**クライアント向けに、もっと洗練された見た目を求める人もいます。** 描いたものを整理しやすくしたい人や、太字のテキスト、扱いやすい矢印を求める人もいます。"
+    },
+    "cmp:lucidchart:fb[1].q[0].text": {
+      "h": "f9f1c28a823a",
+      "t": "ログインが不要なので、リモートの採用面接でよく使っています。"
+    },
+    "cmp:lucidchart:fb[1].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "cmp:lucidchart:fb[1].q[1].text": {
+      "h": "bca7e4bb8847",
+      "t": "Excalidrawなら、ほどほどのデザインで満足できます。"
+    },
+    "cmp:lucidchart:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:lucidchart:fb[1].q[2].text": {
+      "h": "0cf117bb5964",
+      "t": "Excalidrawをよく使っていますが、複数の図を管理するのは大変です。"
+    },
+    "cmp:lucidchart:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:lucidchart:fb[1].q[3].text": {
+      "h": "80c2dff53313",
+      "t": "見た目もかなり素人っぽいので、顧客向けの図を作る場合はツールを使い分けることになります。"
+    },
+    "cmp:lucidchart:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:lucidchart:fb[2].take": {
+      "h": "d208caee45d5",
+      "t": "**テキストを編集すると、図も更新されます。** 画像だけでなく、テキストも保存できます。"
+    },
+    "cmp:lucidchart:fb[3].love": {
+      "h": "fe31f4f51d3b",
+      "t": "**すばやく下書き。** 図を手早く作り、複雑なレイアウトを手作業で調整できる点が好評でした。"
+    },
+    "cmp:lucidchart:fb[3].miss": {
+      "h": "c6cb51fbed47",
+      "t": "**図の編集。** 交差した線を整理するのに苦労した人もいました。別の人は、読み込み時に画像が一枚に統合され、理由がわかりませんでした。"
+    },
+    "cmp:lucidchart:fb[4].love": {
+      "h": "03f6574d30dc",
+      "t": "**テーブルの読み込み。** あるユーザーのSQLiteテーブルは、崩れずに読み込まれました。"
+    },
+    "cmp:lucidchart:fb[4].miss": {
+      "h": "5b5fc7b18972",
+      "t": "**読み込みをもっとスムーズに。** 同じ読み込みでビューは抜け落ちました。"
+    },
+    "cmp:lucidchart:fb[4].q[0].text": {
+      "h": "2a099e8ddb43",
+      "t": "SQLiteデータベースのスキーマを1つアップロードしたところ、テーブルはきれいに表示されましたが、ビューは読み込まれませんでした。"
+    },
+    "cmp:lucidchart:fb[4].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:lucidchart:trial.scope": {
+      "h": "289b1890d2c8",
+      "t": "3ラウンドで8つの座席表を作成した合計時間の中央値 · 2026年12月26日"
+    },
+    "cmp:lucidchart:trial.summary": {
+      "h": "d4f91266d8ec",
+      "t": "3つすべての作業でExcalidrawのほうが速く完了しました。大きな座席表を並べ替えたときは、**元に戻す操作が最も大きな差になりました**。座席表1つあたりの所要時間はExcalidrawが約0.17秒、draw.ioが0.37秒でした。"
+    },
+    "cmp:lucidchart:trial.method": {
+      "h": "5933354f771b",
+      "t": "2026年12月26日に、draw.io 33.0.9のウェブエディター全体とExcalidraw 0.18.1のオフライン版を、それぞれローカルで用意してテストページ内で実行しました。テストには、CPU 10コア、メモリ16 GB、macOS 26.6.2を搭載したM4 Mac mini 1台で、ヘッドレスChrome 159.0.8154.113を使いました。エディターを起動する順番は交互に入れ替えました。表示した各時間は、座席表8つを対象にした3ラウンドの合計時間の中央値です。座席表1つあたり最大100 msの差は同等とみなし、draw.ioの評価に影響したのは「元に戻す」の時間だけです。座席数3,240の座席表では、Excalidrawのほうが約31 ms早く開き、すべての座席を約49 ms早く移動できました。1ラウンド目では、Excalidrawで2回「元に戻す」を行い、それぞれ約0.4秒かかりました。どちらも集計に含めています。各操作は、完成した座席表が表示され、ページが再び反応するまで計測しました。ドラッグの計測前に座席を選択しました。開く時間には、編集済みのdraw.ioの図を離れるか確認するChromeのダイアログも含まれます。別途確認したところ、自動で確定するのにプロンプト1回あたり約11 msかかりましたが、評価には影響しませんでした。このテストにLucidchartは含まれていません。結果はホスト型サービス、draw.ioのデスクトップアプリ、テキストやコネクタを含む図には当てはまりません。"
+    },
+    "cmp:lucidchart:trial.gn[draw.io]": {
+      "h": "0db3d86579e0",
+      "t": "draw.ioはかろうじてA評価でした。1ラウンド目を除くとB評価になります。ラウンドを1つずつ除いた場合の評価は89.9から93.0でした。座席数がそれぞれ3,240の座席表8つで、Excalidrawを基準にdraw.ioを評価しました。両方のエディターはローカルでオフライン実行しました。このテストにLucidchartは含まれていません。ExcalidrawのA評価は、tldrawと比較した別のテストに基づいています。"
+    },
+    "cmp:lucidchart:qa[0][0]": {
+      "h": "1004f8544c3c",
+      "t": "Lucidchartは無料で使えますか？"
+    },
+    "cmp:lucidchart:qa[0][1]": {
+      "h": "85b55eb92ad1",
+      "t": "はい。無料プランでは図を3つ編集できます。"
+    },
+    "cmp:lucidchart:qa[0][2]": {
+      "h": "ba011578c33c",
+      "t": "Lucidchartの無料プラン"
+    },
+    "cmp:lucidchart:qa[1][0]": {
+      "h": "2e7bbdad7eeb",
+      "t": "Lucidchartに最も近い無料アプリはどれですか？"
+    },
+    "cmp:lucidchart:qa[1][1]": {
+      "h": "d0282c138a3e",
+      "t": "**draw.io**です。正式な図形やテンプレートを中心に作られていて、無料でも使えます。実際にVSDXファイルとVDXファイルを開いてテストしました。ライブで一緒にフローを描くならExcalidrawがおすすめです。見た目はもっとカジュアルです。"
+    },
+    "cmp:lucidchart:qa[1][2]": {
+      "h": "ee7c29805d77",
+      "t": "draw.io"
+    },
+    "cmp:lucidchart:qa[2][0]": {
+      "h": "7dfc0d4de223",
+      "t": "Lucidchartのファイルを無料アプリで開けますか？"
+    },
+    "cmp:lucidchart:qa[2][1]": {
+      "h": "ffb3574235d9",
+      "t": "**draw.ioはLucidchartのJSONを読み込めますが、そのファイルを入手するのは難しい場合があります。** 開発元は、キーボードショートカットを使って図をコピーして貼り付ける方法を推奨しています。その後、コネクタを確認してください。Lucidによると、Lucidchartに接続したAIアシスタントで図をMermaidテキストに変換でき、そのテキストをMermaid Live EditorやExcalidrawに貼り付けられます。draw.ioへの貼り付けや、図のMermaidへの変換はテストしていません。それ以外の場合は、完成した図をPDFまたはSVGで保存し、引き続き編集する図は描き直してください。LucidchartはリレーションなしでSQLを書き出せて、drawDBはSQLを読み込めますが、この方法でのデータ移行は確認していません。"
+    },
+    "cmp:lucidchart:qa[2][2]": {
+      "h": "22a19c726843",
+      "t": "Lucidchartの図をdraw.ioに移す方法"
+    },
+    "cmp:lucidchart:qa[3][0]": {
+      "h": "e1f00bb0676b",
+      "t": "AIに図を描いてもらえますか？"
+    },
+    "cmp:lucidchart:qa[3][1]": {
+      "h": "792963246a0e",
+      "t": "**LucidchartではすべてのプランでAIを使えますが、今後変更される可能性があると説明しています。** Excalidrawでは、無料で1日に10回リクエストできます。AIアシスタントにMermaidテキストを作ってもらい、Mermaid Live EditorやExcalidrawに貼り付ける方法もあります。"
+    },
+    "cmp:lucidchart:qa[3][2]": {
+      "h": "2c39fa88c5ff",
+      "t": "各LucidプランのAI機能"
+    },
+    "cmp:lucidchart:qa[4][0]": {
+      "h": "d24b6ce4fa32",
+      "t": "データベース設計に最適なアプリはどれですか？"
+    },
+    "cmp:lucidchart:qa[4][1]": {
+      "h": "4df87456d9be",
+      "t": "**まずdrawDBを試してみてください。** 無料プランにはSQLの書き出しが含まれ、アカウントを作成せずにテーブルを描けます。文書内でテーブルを見せるならMermaid Live Editorが便利ですが、SQLは書き出せません。"
+    },
+    "cmp:lucidchart:qa[4][2]": {
+      "h": "2ef08c53d9fc",
+      "t": "drawDBの無料プランに含まれる機能"
+    },
+    "cmp:lucidchart:qa[5][0]": {
+      "h": "22e5d2ac0afb",
+      "t": "図を非公開にできますか？"
+    },
+    "cmp:lucidchart:qa[5][1]": {
+      "h": "78666aac86ae",
+      "t": "Lucidchartでは、作業内容はLucidchartのクラウドに保存されます。**代わりに、Excalidraw、Mermaid Live Editor、drawDBを自分のパソコンやサーバーで実行できます。** Excalidrawでは共有セッションも暗号化されます。"
+    },
+    "cmp:lucidchart:qa[5][2]": {
+      "h": "134f3ba42437",
+      "t": "drawDBを自分で実行する"
+    },
+    "cmp:lucidchart:qa[6][0]": {
+      "h": "606240070a1d",
+      "t": "Lucidchartから乗り換えるべき人、使い続けるべき人は？"
+    },
+    "cmp:lucidchart:qa[6][1]": {
+      "h": "7a3cd306c360",
+      "t": "**必要な図が1種類だけで、Visioファイルをやり取りしないなら、Lucidchartから乗り換えましょう。** リアルタイムでスケッチするならExcalidraw、文書やコードでテキストベースの図を作るならMermaid、データベースのテーブルを作るならdrawDBがおすすめです。**チーム全体で、クライアント向けの図、ビジネス用アイコン、Visioファイルのやり取りに1つのツールが必要なら、Lucidchartを使い続けましょう。**"
+    },
+    "cmp:lucidchart:qa[6][2]": {
+      "h": "fa69c8d48d13",
+      "t": "Lucidchartの各プランの全機能"
+    },
+    "cmp:lucidchart:link[0]": {
+      "h": "f8dbef366424",
+      "t": "Lucidchartの書き出し形式"
+    },
+    "cmp:lucidchart:link[1]": {
+      "h": "77002ef9953b",
+      "t": "draw.io 33.0.9でのVisioファイルの扱い"
+    },
+    "gr:alternatives/lucidchart:Excalidraw:Development.s": {
+      "h": "f82d7b4ce3c8",
+      "t": "確認できた日付付きリリースはExcalidrawの描画ライブラリと有料サービスに関するもので、無料のウェブアプリについて日付付きの記録は見つかりませんでした。"
+    },
+    "gr:alternatives/lucidchart:Excalidraw:Development.st": {
+      "h": "987258b91c64",
+      "t": "日付付きのリリースなし"
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
+      "h": "715958059c56",
+      "t": "これはテストしていません。Lucidchartのアカウントが必要です。"
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Development.s": {
+      "h": "685125390abc",
+      "t": "リリースノートは複数のLucidアプリを対象としているため、Lucidchartに更新があった月を確認できませんでした。"
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Performance.s": {
+      "h": "6e07ce0cc0f1",
+      "t": "draw.ioとExcalidrawはローカルに用意してオフラインで計測しました。Lucidchartはオンラインで動作し、アカウントが必要なため、このテストには含まれていません。"
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
+      "h": "7d8d5f6f4b7c",
+      "t": "Mermaid Live Editor 自体について、使用する図表言語とは別に、日付付きのリリースは確認できませんでした。"
+    },
+    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
+      "h": "987258b91c64",
+      "t": "日付付きのリリースなし"
+    },
+    "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
+      "h": "b233c296bfc6",
+      "t": "テーブルの追加には、テキストの編集、図形の描画、またはデータベースモデルの変更が必要です。そのため、アプリの用途は同じではありません。"
+    },
+    "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/lucidchart:drawDB:User feedback.s": {
+      "h": "e32377c60c4a",
+      "t": "drawDB のユーザー評価を採点するために必要な、実際の意見10件をまだ確認できていません。"
+    },
+    "gr:alternatives/lucidchart:drawDB:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    }
+  }
+}

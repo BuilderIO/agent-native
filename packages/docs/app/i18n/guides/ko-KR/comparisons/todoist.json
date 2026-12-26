@@ -1,20 +1,20 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "bdb08032c8e9",
-      "t": "“격주 화요일에 액자쟁이에게 전화해”라고 입력하면 Todoist가 반복 할 일로 바꿉니다. **Super Productivity**가 그 전화를 바쁜 하루에 넣는 데 도움이 될까요, 아니면 **Vikunja**에서 다른 사람과 프로젝트를 나누는 쪽이 좋을까요?"
+      "h": "7201dfd56b5d",
+      "t": "“격주 화요일마다 액자 제작자에게 전화하기”라고 입력하면 Todoist가 반복 작업으로 만들어 줍니다. Super Productivity로 **바쁜 하루에 그 통화 시간을 낼 수 있을까요**, 아니면 Vikunja에서 다른 사람과 프로젝트를 공유하는 편이 좋을까요?"
     },
     "alt:todoist:overview": {
-      "h": "518b9fa9779b",
-      "t": "Super Productivity는 타이머와 타이머와 하루 계획을 더하고 할 일을 자신의 기기에 둡니다. Vikunja는 다른 사람과 공유 프로젝트를 지원합니다. 둘 다 Todoist 가져오기를 제공하지만 저희는 실제 계정을 옮겨 보지 않았습니다. 가져온 뒤 날짜와 반복, 레이블을 확인하세요."
+      "h": "02b29441f725",
+      "t": "Super Productivity는 매일 타이머와 계획을 제공하고, 작업은 내 기기에 보관합니다. Vikunja에서는 다른 사람과 프로젝트를 공유할 수 있습니다.\n\n두 앱 모두 Todoist 가져오기 기능을 제공하지만, 실제 계정으로 옮겨 보지는 않았습니다. 가져온 뒤 날짜, 반복 설정, 라벨을 확인하세요."
     },
     "alt:todoist:orig.intro": {
       "h": "64ea71131212",
       "t": "Todoist는 입력한 문장을 날짜가 있는 할 일로 바꾸는 할 일 목록입니다."
     },
     "alt:todoist:orig.rev.intro": {
-      "h": "74591c374ee5",
-      "t": "Todoist는 문장을 입력하는 평범한 목록입니다. “금요일마다 식물에 물 줘”라고 쓰면 날짜가 이미 정해진 반복 할 일을 얻습니다. 그다음 Today 보기는 모든 프로젝트에서 마감인 것을 모아 내일까지 나머지를 무시하게 합니다."
+      "h": "104fa3facfb1",
+      "t": "Todoist는 문장을 입력해 사용하는 간단한 목록입니다. “매주 금요일마다 화초에 물 주기”라고 입력하면 날짜가 설정된 반복 작업이 만들어집니다.\n\n그러면 Today 보기에서 모든 프로젝트의 마감 작업을 모아 보여 주므로, 내일까지 나머지는 신경 쓰지 않아도 됩니다."
     },
     "alt:todoist:orig.rev.good[0]": {
       "h": "4cfd12212ec5",
@@ -112,37 +112,21 @@
       "h": "2efc2f6f80d4",
       "t": "Super Productivity Today 보기의 가상 할 일 세 개. Draft field report 세부 패널을 열면 우선순위가 High로 설정됐다가 다시 None으로 설정되고 패널이 닫힙니다."
     },
-    "alt:todoist:app:super-productivity.slides[1].caption": {
-      "h": "5e9269fa56b0",
-      "t": "할 일은 가상의 자료입니다."
-    },
     "alt:todoist:app:super-productivity.slides[1].clip.alt": {
       "h": "2efc2f6f80d4",
       "t": "Super Productivity Today 보기의 가상 할 일 세 개. Draft field report 세부 패널을 열면 우선순위가 High로 설정됐다가 다시 None으로 설정되고 패널이 닫힙니다."
-    },
-    "alt:todoist:app:super-productivity.slides[1].clip.caption": {
-      "h": "5e9269fa56b0",
-      "t": "할 일은 가상의 자료입니다."
     },
     "alt:todoist:app:super-productivity.slides[2].alt": {
       "h": "61cafe0a8937",
       "t": "각각 프로젝트와 시간 추정이 있고 그 위에 하루 전체 추정이 있는 Super Productivity의 오늘 할 일"
     },
-    "alt:todoist:app:super-productivity.slides[2].caption": {
-      "h": "26cfd4e5b126",
-      "t": "Super Productivity 20.3.2 이 그림의 할 일은 가상의 자료입니다."
-    },
     "alt:todoist:app:super-productivity.slides[3].alt": {
       "h": "16cf894a8e7a",
       "t": "하루 셋이 나란히 있고 하루마다 계획 시간과 가능 시간이 있는 Super Productivity 플래너"
     },
-    "alt:todoist:app:super-productivity.slides[3].caption": {
-      "h": "fa568ae64843",
-      "t": "이 할 일도 가상의 자료입니다."
-    },
     "alt:todoist:app:super-productivity.rev.intro": {
-      "h": "3ae988e534a0",
-      "t": "Super Productivity는 스톱워치가 든 할 일 목록입니다. 각 할 일이 얼마나 걸릴지 추측하고 시작할 때 타이머를 켜면 일하는 동안 셉니다. 하루 끝에 어디에 시간이 갔는지 기록과 완료된 것 목록을 모두 얻습니다."
+      "h": "ef008da2f2c6",
+      "t": "Super Productivity는 스톱워치가 포함된 할 일 목록입니다. 각 작업에 걸릴 시간을 예상하고, 시작할 때 타이머를 켜면 작업하는 동안 시간을 기록합니다.\n\n하루가 끝나면 완료한 작업 목록과 함께 **시간을 어디에 썼는지 기록**도 확인할 수 있습니다."
     },
     "alt:todoist:app:super-productivity.rev.good[0]": {
       "h": "cecb5f8d49d8",
@@ -153,12 +137,12 @@
       "t": "**전부 무료로, 계정 없이 얻습니다.** 반복 할 일, 리마인더, 타이머, 집중 세션은 유료 요금제에 묶여 있지 않습니다. 그런 요금제가 없습니다."
     },
     "alt:todoist:app:super-productivity.rev.good[2]": {
-      "h": "6bd825e881f7",
-      "t": "**Todoist 프로젝트가 따라올 수 있습니다.** 가이드에 따르면 가져오기는 열린 할 일, 하위 할 일, 레이블, 마감일을 가져옵니다. 가져갈 프로젝트를 고르고 이미 Super Productivity에 있는 것은 절대 바꾸지 않습니다. 가져오기는 Todoist 설정의 키가 필요하고 CSV 파일을 읽을 수 없습니다."
+      "h": "c950e49d1d7c",
+      "t": "**Todoist 프로젝트를 가져올 수 있습니다.** 가이드에 따르면 가져오기 기능은 미완료 작업, 하위 작업, 라벨, 마감일을 가져옵니다. 가져올 프로젝트를 선택할 수 있고 기존 항목은 변경되지 않습니다. Todoist 설정 키가 필요하며 CSV 파일은 읽을 수 없습니다."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
-      "h": "d9ded8e64feb",
-      "t": "**Agent-Native 버전은 동기화하지 않습니다.** 휴대폰과 컴퓨터에서 같은 목록을 쓰려면 Super Productivity 웹사이트에서 앱을 받아 각 기기를 동기화 서비스에 연결하세요."
+      "h": "e96bd9d19344",
+      "t": "**Get에서 설치하는 버전은 동기화되지 않습니다.** 휴대폰과 컴퓨터에서 같은 목록을 보려면 제작사 사이트에서 앱을 받아 각 기기를 동기화 서비스에 연결하세요."
     },
     "alt:todoist:app:super-productivity.rev.bad[1]": {
       "h": "9789869f2c2f",
@@ -201,8 +185,8 @@
       "t": "휴대폰과 컴퓨터에서 함께 Super Productivity를 쓸 수 있나요?"
     },
     "alt:todoist:app:super-productivity.rev.qa[1].a": {
-      "h": "b30d621cae48",
-      "t": "네, 둘 다에 동기화를 설정한 뒤에는 그렇습니다. 만든 쪽은 Dropbox 경로를 안정적이라고 설명합니다. 자체 서비스는 본인만 가진 비밀번호로 전부 암호화하지만 아직 시험 중입니다. Agent-Native 버전은 할 일을 컴퓨터 하나에 두니 이를 위해서는 Super Productivity 자체 웹사이트에서 앱을 받으세요."
+      "h": "6b55be53fce1",
+      "t": "네, 두 기기 모두에서 동기화를 설정하면 가능합니다. 제작사는 Dropbox를 통한 동기화가 안정적이라고 안내하며, 자체 서비스는 아직 테스트 중이고 본인만 가진 비밀번호로 모든 데이터를 암호화합니다. Get에서 설치하는 버전은 작업을 한 컴퓨터에만 저장하므로, 이 기능을 쓰려면 제작사 사이트에서 앱을 받아야 합니다."
     },
     "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
       "h": "fa51c1d50053",
@@ -245,8 +229,8 @@
       "t": "테이블에 전시 업무가 있는 Vikunja 화면"
     },
     "alt:todoist:app:vikunja.rev.intro": {
-      "h": "aa7a0c02c814",
-      "t": "Vikunja는 주머니 할 일 목록보다 작은 프로젝트 보드에 가깝습니다. 브라우저에서 프로젝트를 엽니다. 서버에서 실행되며 자신 것이거나 만든 쪽이 월 요금으로 돌보는 것입니다."
+      "h": "d8286b9dd903",
+      "t": "**Vikunja는 휴대용 할 일 목록보다 작은 프로젝트 보드에 가깝습니다.** 브라우저에서 프로젝트를 엽니다.\n\n서버에서 실행하며, 직접 운영하거나 제작사가 월 이용료를 받고 관리하는 서버를 이용할 수 있습니다."
     },
     "alt:todoist:app:vikunja.rev.good[0]": {
       "h": "07b43399a143",
@@ -257,8 +241,8 @@
       "t": "**말하는 대로 할 일을 계속 입력할 수 있습니다.** “every 2 weeks”나 “next monday at 10:00”을 입력하면 Vikunja가 반복, 날짜, 시간을 정하고 레이블과 우선순위 하나를 집어 냅니다."
     },
     "alt:todoist:app:vikunja.rev.good[2]": {
-      "h": "e47a827b703e",
-      "t": "**자신의 서버에서 무료로 실행할 수 있습니다.** 자신의 서버에서는 프로젝트, 할 일, 사람이 무제한입니다. 내장 타이머 같은 몇몇 추가 기능은 아직 비공개 시험 중인 유료 애드온이 필요합니다."
+      "h": "300db012de49",
+      "t": "**자체 서버에서 무료로 운영할 수 있습니다.** 프로젝트, 작업, 사용자 수에 제한이 없습니다. 기본 제공 타이머 같은 일부 추가 기능은 아직 비공개 테스트 중인 유료 추가 기능이 필요합니다."
     },
     "alt:todoist:app:vikunja.rev.bad[0]": {
       "h": "ff3abbff4c0a",
@@ -269,8 +253,8 @@
       "t": "**아직 휴대폰 준비가 안 됐습니다.** Android 앱은 시험 버전이고 iPhone 앱은 아직 나올 예정입니다. 그때까지 휴대폰 브라우저에서 씁니다."
     },
     "alt:todoist:app:vikunja.rev.bad[2]": {
-      "h": "828ab00b1fe3",
-      "t": "**반복 할 일은 Todoist보다 간단합니다.** 2주마다나 매달 15일에 반복할 수 있습니다. “Every two weeks on Tuesday”와 “the first Tuesday of the month”는 아직 안 됩니다. “every 2 weeks”를 입력하면 오늘도 마감일로 정해집니다."
+      "h": "01baf45f5df3",
+      "t": "**반복 작업 설정은 Todoist보다 간단하지 않습니다.** 2주마다 또는 매달 15일에 반복할 수 있지만, “2주마다 화요일”이나 “매달 첫 번째 화요일”은 설정할 수 없습니다. “2주마다”라고 입력하면 오늘 날짜도 설정됩니다."
     },
     "alt:todoist:app:vikunja.rev.q[0].text": {
       "h": "c358c90413c3",
@@ -293,8 +277,8 @@
       "t": "Vikunja가 제 Todoist 계정을 가져올 수 있나요?"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "513c9d5a6a9f",
-      "t": "네, 하지만 자신의 서버에서는 Todoist 옵션이 꺼진 채로 시작합니다. 서버를 운영하는 사람이 Todoist 개발자 사이트 키로 켜야 합니다. Vikunja 가이드도 CSV 가져오기를 나열합니다. Todoist 레이아웃의 두 행 CSV에서는 Vikunja 자체 열 선택으로 날짜 없는 제목 없는 할 일 둘이 나왔을 것이니 제목과 마감일 열을 먼저 정하세요. 정하면 이름 둘과 일반 날짜가 실제로 도착했고 @Rooms라고 쓴 레이블은 제목에 남았으며 “every Friday”는 날짜도 반복도 경고도 없이 도착했습니다."
+      "h": "c737310d9153",
+      "t": "네, 하지만 자체 서버에서는 Todoist 가져오기 기능이 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist 개발자 사이트에서 키를 받아 기능을 켜야 합니다. Vikunja 가이드에는 CSV 가져오기도 안내되어 있습니다. 먼저 제목과 마감일 열을 지정하지 않으면 작업이 제목과 날짜 없이 가져와집니다."
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -309,8 +293,8 @@
       "t": "Vikunja를 쓰려면 기술적이어야 하나요?"
     },
     "alt:todoist:app:vikunja.rev.qa[1].a": {
-      "h": "1ac33068c8b9",
-      "t": "쓰는 데는 아니지만 누군가 설정해야 합니다. 집이나 팀에서 서버를 운영하는 사람이 없다면 14일 체험을 주는 호스팅 버전을 결제하세요. 미리 결제 방법을 요구합니다."
+      "h": "1fc1d37792a2",
+      "t": "사용하는 데 필요한 것은 아니지만, 누군가 설정해야 합니다. 집이나 팀에서 서버를 운영하는 사람이 없다면 호스팅 버전을 유료로 이용할 수 있습니다. 14일 무료 체험을 제공하지만, 시작할 때 결제 수단을 입력해야 합니다."
     },
     "alt:todoist:app:vikunja.rev.qa[1].sources[0]": {
       "h": "96e2c9d9561b",
@@ -337,16 +321,16 @@
       "t": "Todoist 프로젝트와 할 일을 가져갈 수 있나요?"
     },
     "alt:todoist:compat.body": {
-      "h": "a1e126ffecd2",
-      "t": "**프로젝트 하나를 먼저 옮겨 원본과 비교하세요.** 어느 앱도 실제 Todoist 계정으로 시험하지 않았습니다. Todoist 레이아웃으로 만든 두 행 파일로 시험한 Vikunja CSV 가져오기는 “every Friday” 마감 할 일에서 날짜와 반복을 경고 없이 버렸습니다."
+      "h": "7f7b7b9732ee",
+      "t": "**먼저 프로젝트 하나를 옮겨 원본과 비교해 보세요.** 두 앱 모두 실제 Todoist 계정으로 테스트하지 않았습니다.\n\nTodoist 형식으로 만든 두 행짜리 CSV 파일로 Vikunja 가져오기를 시험했더니, “매주 금요일” 마감 작업의 날짜와 반복 설정이 경고 없이 사라졌습니다."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Vikunja 가져오기 내보내기 가이드"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "bf649fe067eb",
-      "t": "가져온 뒤 목록에 의존하기 전에 날짜와 반복, 레이블을 확인하세요."
+      "h": "a04759c91e44",
+      "t": "가져온 뒤 **목록을 믿고 쓰기 전에 날짜, 반복 설정, 라벨을 확인하세요**."
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",
@@ -384,29 +368,13 @@
       "h": "f52fd1353624",
       "t": "자신의 서버에서는 Todoist 옵션이 꺼진 채로 시작합니다. Vikunja 자체 CSV 열 선택으로는 할 일이 제목 없이 날짜 없이 도착했을 것입니다."
     },
-    "alt:todoist:cred[0].text": {
-      "h": "358a0115aae2",
-      "t": "Super Productivity 그림: 할 일은 가상의 자료입니다. 정지 그림은 버전 20.3.2를 보여 줍니다."
-    },
-    "orig:todoist:plans": {
-      "h": "a02571f881b4",
-      "t": "Todoist는 개인 프로젝트 다섯 개와 팀 프로젝트 다섯 개로 무료입니다. Pro는 연간 결제 시 월 $5, 월별 결제 시 월 $7입니다. Business는 연간 결제 시 인당 월 $8, 월별 결제 시 월 $10입니다. 세금은 별도입니다. 모든 요금제는 프로젝트에 열린 할 일 300개를 담습니다. 2026년 12월에 확인했습니다."
-    },
-    "orig:todoist:guideLink": {
-      "h": "1dba09cef9f6",
-      "t": "Todoist 대안 보기"
-    },
-    "orig:todoist:ifLink": {
-      "h": "1f630e382176",
-      "t": "Todoist 웹사이트에서 보기"
-    },
     "cmp:todoist:takeaway": {
       "h": "cf619938b66d",
       "t": "**Super Productivity로 전환하세요.** 시간으로 청구하거나 하루를 잃거나 목록 이상의 것을 원한다면 그렇습니다.\n\n**Vikunja로 전환하세요.** 프로젝트를 나누고 자신의 서버에 두기를 원한다면 그렇습니다.\n\n**Todoist에 남아야 할 사람은 누구인가요?** 휴대폰에서 할 일을 대부분 더하거나 가족과 동료가 이미 당신과 목록을 나누면 남으세요. 그것이 바꾸기 힘든 부분입니다. 무료 요금제로 일이 되면 떠날 이득이 없습니다."
     },
     "cmp:todoist:method": {
-      "h": "e5c8fbc79a35",
-      "t": "Super Productivity에 대한 저희 설명은 가이드에서 왔습니다. Mac 브라우저에서 가상 할 일로 저희 자체 로컬 사본에 Vikunja 2.9.1을 썼습니다. 공유, 유료 호스팅, 이메일 리마인더, 휴대폰 앱에 대해 저희가 말하는 내용은 만든 쪽 페이지에서 왔습니다. CSV 파일 가져오기에 대해 저희가 말하는 내용은 Todoist 레이아웃으로 만든 두 행에서 왔으며 Todoist가 저장한 파일에서 온 것이 아닙니다. Vikunja 그림의 전시는 표본 계획입니다. Todoist에 로그인하지 않았으니 그것에 대해 저희가 말하는 내용은 도움말 페이지, 가격 페이지, 쓰는 사람들의 말에서 왔습니다. 실제 Todoist 계정을 옮긴 적도 없습니다. 각 앱 가이드는 Todoist 가져오기를 설명합니다. 가격은 각 만든 쪽 자체 페이지에서 왔습니다.\n\n각 보고서는 자신의 사용을 설명한 사람 한 명입니다. 각 앱 출처는 보고서와 함께 나열됩니다. 보고서는 모두가 생각하는 것이 아니라 패턴을 보여 줍니다. 점수는 칭찬을 하나로, 섞인 감정을 절반으로 셉니다. 그래서 100은 모두의 칭찬을 뜻합니다. 앱은 보고서 40개가 생기기 전에 등급을 받지 않으며, 버그 보고서 목록은 사람들이 뭔가 망가질 때 가기 때문에 절대 세지 않습니다."
+      "h": "fe48c92daf2c",
+      "t": "Super Productivity에 대한 설명은 해당 앱의 가이드를 바탕으로 작성했습니다. Vikunja 2.9.1은 Mac 브라우저에서 직접 만든 작업을 사용해 로컬 사본으로 확인했습니다. 공유, 유료 호스팅, 이메일 알림, 휴대폰 앱에 대한 설명은 제작사 페이지를 바탕으로 했습니다. CSV 파일 가져오기에 대한 설명은 Todoist에서 저장한 파일이 아니라 Todoist 형식으로 만든 두 행을 바탕으로 했습니다. Vikunja 이미지에 나온 전시회는 샘플 계획입니다. Todoist에는 로그인하지 않았으므로 Todoist에 대한 설명은 도움말 페이지, 가격 페이지, 사용자 의견을 바탕으로 했습니다. 실제 Todoist 계정도 옮겨 보지 않았습니다. 각 앱 가이드에는 Todoist 가져오기 기능이 설명되어 있습니다. 가격은 각 제작사의 페이지에서 확인했습니다.\n\n각 보고서는 한 사람이 직접 사용한 경험을 설명합니다. 각 앱의 보고서에는 출처가 표시되어 있습니다. 보고서는 전반적인 경향을 보여 줄 뿐, 모든 사람의 의견을 나타내지는 않습니다. 점수는 긍정적인 의견에 1점, 호불호가 섞인 의견에 0.5점을 부여하므로, 100점이면 모두가 긍정적으로 평가했다는 뜻입니다. 앱에 대한 보고서가 10개 모여야 등급을 매기며, 버그 신고 목록은 문제가 생겼을 때 주로 이용하는 곳이므로 집계에 포함하지 않습니다."
     },
     "cmp:todoist:row:typed-dates.note": {
       "h": "e4788f0314b6",
@@ -540,13 +508,65 @@
       "h": "f8d8d3ab1734",
       "t": "Linux app store, 2026"
     },
-    "gr:alternatives/todoist:Super Productivity:Compatibility.s": {
-      "h": "5e8f4f803bb1",
-      "t": "평가하지 않았습니다. Super Productivity에는 Todoist 가져오기가 있지만 Todoist 계정 키가 필요하고 시험하지 않았습니다."
+    "cmp:todoist:qa[0][0]": {
+      "h": "d8844320888b",
+      "t": "Todoist는 무료인가요?"
     },
-    "gr:alternatives/todoist:Super Productivity:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "시험하지 않음"
+    "cmp:todoist:qa[0][1]": {
+      "h": "9c8276b0583d",
+      "t": "네, 제한이 있습니다. 무료 요금제에서는 개인 프로젝트 5개와 팀 프로젝트 5개를 만들 수 있습니다. 각 프로젝트에는 미완료 작업을 300개까지 담을 수 있으며, 이 한도는 모든 Todoist 요금제에서 같습니다. Pro는 연간 결제 시 월 $5입니다."
+    },
+    "cmp:todoist:qa[0][2]": {
+      "h": "b768f0d84f7c",
+      "t": "Todoist 가격"
+    },
+    "cmp:todoist:qa[1][0]": {
+      "h": "3960b67a921c",
+      "t": "가장 좋은 무료 Todoist 대안은 무엇인가요?"
+    },
+    "cmp:todoist:qa[1][1]": {
+      "h": "ba8e42445ff0",
+      "t": "혼자 쓴다면 Super Productivity를 추천합니다. 프로젝트를 공유하고 서버를 운영할 수 있다면 Vikunja가 좋습니다."
+    },
+    "cmp:todoist:qa[1][2]": {
+      "h": "5fc713926fcf",
+      "t": "Vikunja 기능"
+    },
+    "cmp:todoist:qa[2][0]": {
+      "h": "2b2d90e69158",
+      "t": "Todoist에서 작업을 옮길 수 있나요?"
+    },
+    "cmp:todoist:qa[2][1]": {
+      "h": "91983f260b9f",
+      "t": "네. Super Productivity와 Vikunja 모두 작업을 직접 가져올 수 있습니다. Super Productivity에서는 Todoist 설정에서 키를 받아야 합니다. 가져오기 기능은 CSV 파일을 읽을 수 없지만, 각 프로젝트를 CSV 파일로 저장해 기록으로 보관할 수 있습니다."
+    },
+    "cmp:todoist:qa[2][2]": {
+      "h": "f34268e42a88",
+      "t": "Todoist에서 Super Productivity로 전환하는 방법"
+    },
+    "cmp:todoist:qa[3][0]": {
+      "h": "623cb650f32f",
+      "t": "Super Productivity는 iPhone에서 사용할 수 있나요?"
+    },
+    "cmp:todoist:qa[3][1]": {
+      "h": "54f67d3ba97c",
+      "t": "네, Android에서도 사용할 수 있습니다. 어디서든 같은 작업을 보려면 각 기기에서 동기화를 설정하세요. Agent-Native 버전은 설치한 컴퓨터에 작업을 저장하며 동기화되지 않습니다."
+    },
+    "cmp:todoist:qa[3][2]": {
+      "h": "2e500c4d8cdf",
+      "t": "Super Productivity 다운로드"
+    },
+    "cmp:todoist:qa[4][0]": {
+      "h": "fbd3a40b8474",
+      "t": "Todoist는 오픈 소스인가요?"
+    },
+    "cmp:todoist:qa[4][1]": {
+      "h": "3df826f30aaa",
+      "t": "아니요. Super Productivity와 Vikunja는 오픈 소스입니다."
+    },
+    "cmp:todoist:qa[4][2]": {
+      "h": "94fe81705a67",
+      "t": "Todoist와 Vikunja 비교"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.s": {
       "h": "902a9a736dfb",

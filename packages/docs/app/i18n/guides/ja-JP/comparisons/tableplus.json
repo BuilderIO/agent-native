@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "1fbd6a6cae95",
-      "t": "無料の **TablePlus** でテーブル2つを開くと、それらを結合するクエリのタブがなくなります。**DBeaver Community** と **DbGate Community** はどちらも3つすべてに対応しますが、切り替えると他に何が変わりますか？"
+      "h": "682af37a6eb6",
+      "t": "**無料版のTablePlusはタブを2つまでしか開けません。** DBeaver CommunityとDbGate Communityなら、2つのテーブルと、それらを結合するクエリを同時に開いておけます。"
     },
     "alt:tableplus:overview": {
-      "h": "fd91cfbde47b",
-      "t": "**DBeaver Community と DbGate Community はどちらもテーブル2つとクエリを同時に開いたままにできます。** DBeaver は PostgreSQL のクエリプランをツリーとしても表示し、**DbGate** は MongoDB と Redis を無料で含みます。TablePlus はウィンドウをすっきり保ち、Mac アプリではクエリ結果を直接グラフに変えられます。"
+      "h": "931b302c6983",
+      "t": "DBeaverではPostgreSQLのクエリプランをツリー表示できます。DbGateにはMongoDBとRedisが無料で含まれています。TablePlusはウィンドウがすっきりしていて、Macではクエリ結果をそのままグラフにできます。"
     },
     "alt:tableplus:orig.intro": {
       "h": "7409e580542d",
@@ -29,8 +29,8 @@
       "t": "TablePlus での航空路線別収益の棒グラフです。"
     },
     "alt:tableplus:orig.slides[3].caption": {
-      "h": "894a8b2d8352",
-      "t": "これらの棒はゼロから始まらないので、比較する前に軸を読んでください。"
+      "h": "254f577c3fb6",
+      "t": "棒グラフの縦軸は0から始まっていません。"
     },
     "alt:tableplus:orig.rev.intro": {
       "h": "749c15de2f5d",
@@ -149,8 +149,8 @@
       "t": "データベースユーザーに関する TablePlus の情報"
     },
     "alt:tableplus:app:dbeaver.intro": {
-      "h": "5d7c59665283",
-      "t": "DBeaver Community は職場で無料で使えるオープンソースのデータベースアプリです。"
+      "h": "f5407c719d53",
+      "t": "DBeaver Communityは、関連するクエリやテーブルを同時に開いておける、無料のオープンソースアプリです。テーブル一覧が見づらい場合は、DBeaverが推奨するSimple viewを使えます。"
     },
     "alt:tableplus:app:dbeaver.slides[0].alt": {
       "h": "2f3552a6d774",
@@ -253,8 +253,8 @@
       "t": "DBeaver をすっきりさせられますか？"
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].a": {
-      "h": "b70bd97045a6",
-      "t": "**はい。ただし TablePlus ほどそっけなくはなりません。** DBeaver のガイドでは、各接続についてデータベースツリーを切り詰める方法を説明しています。データベースを右クリックし、Customize view、次に Simple を選び、不要なツールバーボタンを隠してください。"
+      "h": "2e7fc03b82f9",
+      "t": "**はい。ただし、TablePlusほどシンプルにはなりません。** DBeaverのガイドでは、接続ごとのデータベースツリーを短くするためにSimple viewを推奨しています。ツールバーのボタンを個別に非表示にすることもできます。"
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
       "h": "4bb9047b0474",
@@ -281,8 +281,8 @@
       "t": "iPhone と iPad 向け TablePlus"
     },
     "alt:tableplus:app:dbgate.intro": {
-      "h": "64b7c2d75f31",
-      "t": "DbGate Community は SQL データベース、MongoDB、Redis 向けの無料でオープンソースのデータベースアプリです。"
+      "h": "07cbf14ea7a1",
+      "t": "DbGate Communityは、SQLとMongoDBの両方を使う方におすすめの、無料のオープンソースアプリです。保存する前に、編集内容に対応するSQLを確認できます。"
     },
     "alt:tableplus:app:dbgate.slides[0].alt": {
       "h": "140c046e9d89",
@@ -317,8 +317,8 @@
       "t": "**電話アプリはありません。** DbGate は Mac、Windows、Linux でのみ動作します。モバイルウェブ版は計画段階のみなので、iPhone からデータベースを確認する場合は TablePlus を手元に置いてください。"
     },
     "alt:tableplus:app:dbgate.rev.bad[2]": {
-      "h": "e9cc4ba7bc23",
-      "t": "**データベースの比較には Premium が必要です。** DbGate の比較ツールは有料 Premium 版に移ったため、2つのデータベースを互いに照合するには追加料金がかかります。"
+      "h": "5ea162fce1a8",
+      "t": "**データベースの比較は有料です。** DbGateの比較ツールはPremium限定です。"
     },
     "alt:tableplus:app:dbgate.rev.qa[0].q": {
       "h": "52d7ae7f7714",
@@ -429,236 +429,16 @@
       "t": "DbGate がそのどちらを持って来られるか確認していないため、再設定する時間を取ってください。"
     },
     "alt:tableplus:cred[0].text": {
-      "h": "b390ffdfe4a9",
-      "t": "TablePlus の画像: これらの棒はゼロから始まらないので、比較する前に軸を読んでください。"
+      "h": "4cb990cdb5df",
+      "t": "TablePlusの図：棒グラフの縦軸は0から始まっていません。"
     },
-    "orig:tableplus:plans": {
-      "h": "b47184998a2d",
-      "t": "買い切りの TablePlus ライセンスは **コンピューター1台で $99** で、アップデート1年間が含まれます。最後にカバーされるバージョンを使い続けられます。無料版は一度にタブ2つ、ウィンドウ2つ、詳細フィルター2つを許可します。価格は2026年12月に確認しました。"
-    },
-    "orig:tableplus:guideLink": {
-      "h": "32212366b300",
-      "t": "TablePlus 代替品を比較する"
-    },
-    "orig:tableplus:win.alt": {
-      "h": "c492844e3317",
-      "t": "その下に結果がある、TablePlus で収益により航空路線をランキングするクエリ"
-    },
-    "orig:tableplus:slides[0].alt": {
-      "h": "46762edb4dda",
-      "t": "TablePlus でフライトステータスが Delayed に変更され、ハイライトされています。"
-    },
-    "orig:tableplus:slides[1].alt": {
-      "h": "70d135a62082",
-      "t": "航空会社のテーブルを線でつないだ TablePlus 図です。"
-    },
-    "orig:tableplus:slides[2].alt": {
-      "h": "04f56c7bb4e8",
-      "t": "TablePlus での航空路線別収益の棒グラフです。"
-    },
-    "orig:tableplus:slides[2].caption": {
-      "h": "894a8b2d8352",
-      "t": "これらの棒はゼロから始まらないので、比較する前に軸を読んでください。"
-    },
-    "orig:tableplus:ch[0].fit": {
-      "h": "202a423e173a",
-      "t": "すっきりしたレイアウトとテーブルの図がある Mac アプリ向け"
-    },
-    "orig:tableplus:ch[1].fit": {
-      "h": "594a4d155289",
-      "t": "次の行に移動しながら編集を保存することに抵抗がない場合の、Mac での MySQL 向け"
-    },
-    "orig:tableplus:ch[2].fit": {
-      "h": "ccb0de48650e",
-      "t": "クエリと返す行のシンプルな表示向け"
-    },
-    "orig:tableplus:ch[3].fit": {
-      "h": "b115a23a20fd",
-      "t": "次の行への移動で変更が保存される Windows での MySQL テーブル編集向け"
-    },
-    "orig:tableplus:perf.summary": {
-      "h": "c6661f182e6a",
-      "t": "MySQL では、TablePlus は50,000行を1秒未満で読み込みましたが、DBeaver は約21秒かかりました。200万行の CSV エクスポートでは、DBeaver が約22秒速く保存しました。"
-    },
-    "orig:tableplus:perf.scope": {
-      "h": "088c1656440c",
-      "t": "Mac 1台で4作業、各3ラウンド。"
-    },
-    "orig:tableplus:perf.method": {
-      "h": "ade66f4f9cf9",
-      "t": "2026年12月24日 · 同じ MySQL 8.4.9 データベースで4作業を計測しました。結合の実行、50,000行の読み込み、2,000,000行の CSV へのエクスポート、5,000テーブルの一覧です。アプリの起動、クエリの入力、データの編集、その他のデータベースは計測していません。TablePlus 27.6.0 (無料版) と DBeaver 26.3.1 を、M2 Pro、16 GB、macOS 26.5.2 の MacBook Pro で実行しました。3ラウンド、順番に先頭を交代しました。各時間はクリックまたはキー入力から結果が画面に表示されるまでを測り、エクスポートではファイルが完成するまでを測ります。"
-    },
-    "orig:tableplus:perf.limits": {
-      "h": "e0590d20eb36",
-      "t": "TablePlus はタブ2つを許可する無料版で実行されました。テスト前に自動アップデートをオフにしました。TablePlus には行数制限がなく、DBeaver は最大50,000行を読み込むよう設定されていました。両アプリとも、5,000テーブルを一覧する作業の前にすでにデータベースに接続していました。エクスポートオプションの選択とファイル名の入力は時間に含まれません。それにより、私たち自身の確認を含め、TablePlus ではエクスポート1回あたり約9秒、DBeaver では約14秒が省かれました。エクスポートは、アプリがメッセージを表示したときではなくファイルが完成したときに終わります。2つのファイルはサイズで約2%異なります。DBeaver が日付と列名に引用符を付けるためです。どちらも正しい2,000,000行を持っていました。第2、3ラウンドでは、確認画像の覆いが DBeaver の結果の一部を隠し、最初の画像リーダーは2枚の画像を決められませんでした。2人目のリーダーはルールが許可するとおり、それらを受け入れました。実際には、TablePlus の1作業の終わりごろの画像は離れすぎていました。その作業の練習を繰り返しました。数えられるラウンドではありません。ステップ中は1回だけ確認しました。"
-    },
-    "orig:tableplus:perf.evidence": {
-      "h": "de8f07005af5",
-      "t": "すべての計測を見る"
-    },
-    "orig:tableplus:perf.short[883847275f48]": {
-      "h": "883847275f48",
-      "t": "結合を実行する"
-    },
-    "orig:tableplus:perf.short[a3a0b2397fe2]": {
-      "h": "a3a0b2397fe2",
-      "t": "50,000行を読み込む"
-    },
-    "orig:tableplus:perf.short[73194761249a]": {
-      "h": "73194761249a",
-      "t": "CSV にエクスポートする"
-    },
-    "orig:tableplus:perf.short[5731ce858107]": {
-      "h": "5731ce858107",
-      "t": "5,000テーブルを一覧する"
-    },
-    "orig:tableplus:st:everyday-query.heading": {
-      "h": "a84b3c9f2dc4",
-      "t": "無料アプリは TablePlus にどれくらい近い感覚ですか？"
-    },
-    "orig:tableplus:st:everyday-query.body": {
-      "h": "8b0188ffe80d",
-      "t": "**TablePro が TablePlus に最も近い見た目です。** Mac では、どちらも SQL の周りのスペースをほぼ空にします。DBeaver Community は同じクエリの周りにコントロールを多く収めます。Sequel Ace と HeidiSQL は航空会社データベースのより小さな MySQL コピーを使い、収益ではなく便数で路線をランキングします。"
-    },
-    "orig:tableplus:st:everyday-query.img[0].alt": {
-      "h": "29732cc5b93a",
-      "t": "TablePlus での収益による航空路線ランキング"
-    },
-    "orig:tableplus:st:everyday-query.img[1].alt": {
-      "h": "fac8731ed34e",
-      "t": "DBeaver での収益による航空路線ランキング"
-    },
-    "orig:tableplus:st:everyday-query.img[2].alt": {
-      "h": "7c62db7b4add",
-      "t": "TablePro での収益による航空路線ランキング"
-    },
-    "orig:tableplus:st:everyday-query.img[3].alt": {
-      "h": "2960716314df",
-      "t": "Sequel Ace での便数による航空路線ランキング"
-    },
-    "orig:tableplus:st:everyday-query.img[4].alt": {
-      "h": "6d293cbc06de",
-      "t": "Beekeeper Studio での収益による航空路線ランキング"
-    },
-    "orig:tableplus:st:everyday-query.img[5].alt": {
-      "h": "aba7bc54dea5",
-      "t": "DbGate での収益による航空路線ランキング"
-    },
-    "orig:tableplus:st:everyday-query.img[6].alt": {
-      "h": "5e183cf8b5b9",
-      "t": "HeidiSQL での便数による航空路線ランキング"
-    },
-    "orig:tableplus:st:everyday-query.credit[0]": {
-      "h": "a1e0bccdacd7",
-      "t": "航空会社は、"
-    },
-    "orig:tableplus:st:everyday-query.credit[1]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional による Airlines デモデータベースです"
-    },
-    "orig:tableplus:st:everyday-query.credit[2]": {
-      "h": "f435a0332168",
-      "t": "MIT ライセンスの下で使用しています。その乗客は架空のものです。"
-    },
-    "orig:tableplus:st:fixing-data.heading": {
-      "h": "aafdb4b46a52",
-      "t": "TablePlus と同じくらい安全にデータを変更できますか？"
-    },
-    "orig:tableplus:st:fixing-data.body": {
-      "h": "4f8ffeb3798c",
-      "t": "**TablePlus と DBeaver Community はどちらも変更がデータベースに届く前にレビューできます。** TablePro、Beekeeper Studio、DbGate も編集を保留します。Sequel Ace と HeidiSQL では、次の行に移動すると変更が保存されます。"
-    },
-    "orig:tableplus:st:fixing-data.img[0].alt": {
-      "h": "8f28f32c6b58",
-      "t": "TablePlus でコミット待ちの変更済み便"
-    },
-    "orig:tableplus:st:fixing-data.img[1].alt": {
-      "h": "74fb9bfdf4a9",
-      "t": "DBeaver で保存待ちの変更済み便"
-    },
-    "orig:tableplus:st:fixing-data.img[2].alt": {
-      "h": "8105af10c12c",
-      "t": "TablePro で保存待ちの変更済み便"
-    },
-    "orig:tableplus:st:fixing-data.img[3].alt": {
-      "h": "d5959b35e7aa",
-      "t": "Beekeeper Studio で Apply 待ちの変更済み便"
-    },
-    "orig:tableplus:st:fixing-data.img[4].alt": {
-      "h": "266fa515699f",
-      "t": "DbGate で保存待ちの変更済み便"
-    },
-    "orig:tableplus:st:fixing-data.img[5].alt": {
-      "h": "c1970d8e4150",
-      "t": "別の行へ移動した後の Sequel Ace で、変更済み便はすでに保存されています"
-    },
-    "orig:tableplus:st:fixing-data.img[6].alt": {
-      "h": "29b6fd6fedf1",
-      "t": "次の行への移動で保存される直前の HeidiSQL での変更済み便"
-    },
-    "orig:tableplus:st:fixing-data.credit[0]": {
-      "h": "a1e0bccdacd7",
-      "t": "航空会社は、"
-    },
-    "orig:tableplus:st:fixing-data.credit[1]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional による Airlines デモデータベースです"
-    },
-    "orig:tableplus:st:fixing-data.credit[2]": {
-      "h": "f435a0332168",
-      "t": "MIT ライセンスの下で使用しています。その乗客は架空のものです。"
-    },
-    "orig:tableplus:st:database-diagram.heading": {
-      "h": "fee1b9b48b11",
-      "t": "データベースがどのように組み合わさるか見られますか？"
-    },
-    "orig:tableplus:st:database-diagram.body": {
-      "h": "46f95dc586b1",
-      "t": "**DBeaver Community、TablePro、DbGate はテーブル間のリンクを無料で描きます。** TablePlus もガイドによれば図を編集できます。下の Sequel Ace、Beekeeper Studio、HeidiSQL ウィンドウは一度に1テーブルを表示します。"
-    },
-    "orig:tableplus:st:database-diagram.img[0].alt": {
-      "h": "0d6c701c7ee4",
-      "t": "TablePlus での図としての航空会社データベース"
-    },
-    "orig:tableplus:st:database-diagram.img[1].alt": {
-      "h": "dd2bd06c7553",
-      "t": "DBeaver での図としての航空会社データベース"
-    },
-    "orig:tableplus:st:database-diagram.img[2].alt": {
-      "h": "e9d9d311ae02",
-      "t": "TablePro での図としての航空会社データベース"
-    },
-    "orig:tableplus:st:database-diagram.img[3].alt": {
-      "h": "f66a8d998288",
-      "t": "DbGate での図としての航空会社データベース"
-    },
-    "orig:tableplus:st:database-diagram.img[4].alt": {
-      "h": "3b021ac75928",
-      "t": "Sequel Ace に一覧された flights テーブルからのリンク"
-    },
-    "orig:tableplus:st:database-diagram.img[5].alt": {
-      "h": "1a067fd3ee95",
-      "t": "Beekeeper Studio に一覧された1テーブルの列"
-    },
-    "orig:tableplus:st:database-diagram.img[6].alt": {
-      "h": "6e8e27889c43",
-      "t": "HeidiSQL のテーブルエディターで開いた flights テーブル"
-    },
-    "orig:tableplus:st:database-diagram.credit[0]": {
-      "h": "a1e0bccdacd7",
-      "t": "航空会社は、"
-    },
-    "orig:tableplus:st:database-diagram.credit[1]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional による Airlines デモデータベースです"
-    },
-    "orig:tableplus:st:database-diagram.credit[2]": {
-      "h": "f435a0332168",
-      "t": "MIT ライセンスの下で使用しています。その乗客は架空のものです。"
+    "cmp:tableplus:gridIntro": {
+      "h": "cacfb875125b",
+      "t": "**ライブダッシュボードを使うならTablePlusを続けましょう。** 無料の代替アプリはどちらも編集内容をプレビューできますが、グラフ機能は有料です。"
     },
     "cmp:tableplus:takeaway": {
-      "h": "089483dc2971",
-      "t": "**DBeaver に切り替えてください**。TablePlus を超えてより深さが必要な場合です。\n\n**DbGate に切り替えてください**。MongoDB、Redis、無料の図が1つのアプリで欲しく、iPhone アプリやライブダッシュボードが不要な場合です。\n\n**TablePlus を使い続けてください**。すでに料金を払っており合っている場合、または iPhone アプリを使う場合、ダッシュボードに頼っている場合です。"
+      "h": "3b6d173f958e",
+      "t": "TablePlusでは物足りなくなり、より高度な機能が必要なら、DBeaverに乗り換えましょう。\n\n**MongoDB、Redis、無料の図表機能を1つのアプリで使いたいなら、DbGateに乗り換えましょう。** iPhoneアプリやライブダッシュボードが必要ない方に向いています。\n\nすでに購入済みで使い心地に満足している場合や、iPhoneアプリを使っている場合、ダッシュボードを活用している場合は、TablePlusを使い続けましょう。"
     },
     "cmp:tableplus:method": {
       "h": "4a2958369d36",
@@ -841,8 +621,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tableplus:trial.summary": {
-      "h": "c6661f182e6a",
-      "t": "MySQL では、TablePlus は50,000行を1秒未満で読み込みましたが、DBeaver は約21秒かかりました。200万行の CSV エクスポートでは、DBeaver が約22秒速く保存しました。"
+      "h": "5cda56d6802d",
+      "t": "**TablePlusでは、大きなMySQLの検索結果をすばやく表示できました。** 1秒もかからずに行が表示された一方、DBeaverでは約21秒かかりました。\n\n大きなCSVのエクスポートではDBeaverが有利で、約22秒早く完了しました。"
     },
     "cmp:tableplus:trial.method": {
       "h": "2497bb486b07",
@@ -852,13 +632,77 @@
       "h": "aee596e9ecf0",
       "t": "DBeaver の速度評価は DataGrip との PostgreSQL テストに基づいています。TablePlus のそばの時間は MySQL のものです。"
     },
-    "gr:alternatives/tableplus:DBeaver:Compatibility.s": {
-      "h": "82b2f67a1c1f",
-      "t": "3つすべてがすでに持っているデータベースに接続します。保存された接続、クエリ、設定がどれだけ引き継がれるかはテストしていません。"
+    "cmp:tableplus:qa[0][0]": {
+      "h": "6f39956c5b15",
+      "t": "TablePlusは無料ですか？"
     },
-    "gr:alternatives/tableplus:DBeaver:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+    "cmp:tableplus:qa[0][1]": {
+      "h": "7120f0ce90df",
+      "t": "**TablePlusには、期限なく使える制限付きの無料版があります。** 同時に使えるタブは2つ、ウィンドウは2つ、高度なフィルターは2つです。1台のパソコン向けの買い切りライセンスは$99です。"
+    },
+    "cmp:tableplus:qa[0][2]": {
+      "h": "b1d446f7f1e3",
+      "t": "TablePlusの無料版に含まれる機能"
+    },
+    "cmp:tableplus:qa[1][0]": {
+      "h": "8eb150e279f2",
+      "t": "TablePlusはサブスクリプションですか？"
+    },
+    "cmp:tableplus:qa[1][1]": {
+      "h": "b822d372e292",
+      "t": "**いいえ。一度支払えば、1年間アップデートを受けられ、その後もアプリを使い続けられます。** 新しいバージョンが必要な場合のみ、追加で支払います。チーム向けには年間プランもあります。"
+    },
+    "cmp:tableplus:qa[1][2]": {
+      "h": "1beb51ac7727",
+      "t": "TablePlusの料金"
+    },
+    "cmp:tableplus:qa[2][0]": {
+      "h": "7eb1e97bb049",
+      "t": "Mac向けの無料のTablePlus代替アプリでおすすめは？"
+    },
+    "cmp:tableplus:qa[2][1]": {
+      "h": "7063be34b4c8",
+      "t": "**MySQLだけを使うなら、Sequel Aceを試してみましょう。** 複数の種類のデータベースを使うなら、ネイティブアプリのような使い心地のTableProや、実績の長いBeekeeper Studioがあります。高機能なアプリをお探しなら、DBeaverを選びましょう。"
+    },
+    "cmp:tableplus:qa[2][2]": {
+      "h": "a7489ebcacb0",
+      "t": "TableProの無料版に含まれる機能"
+    },
+    "cmp:tableplus:qa[3][0]": {
+      "h": "03b276143446",
+      "t": "Windows向けの無料のTablePlus代替アプリでおすすめは？"
+    },
+    "cmp:tableplus:qa[3][1]": {
+      "h": "6baa4938346f",
+      "t": "**ここで紹介する無料の代替アプリ、DbGateかDBeaverを選びましょう。** どちらもWindowsで使えます。DbGateではMongoDBとRedisを無料で使えます。TableProのWindows版はまだ完成していません。"
+    },
+    "cmp:tableplus:qa[3][2]": {
+      "h": "64f8ae24630c",
+      "t": "DbGateが対応しているデータベース"
+    },
+    "cmp:tableplus:qa[4][0]": {
+      "h": "8ef714fe1223",
+      "t": "TablePlusの接続情報をDBeaverに移せますか？"
+    },
+    "cmp:tableplus:qa[4][1]": {
+      "h": "79be9b4c5fe1",
+      "t": "**DBeaverのインポートガイドにはTablePlusが記載されていません。** 接続情報はCSVファイルからインポートできます。"
+    },
+    "cmp:tableplus:qa[4][2]": {
+      "h": "988603f602f0",
+      "t": "DBeaverが接続情報をインポートできるアプリ"
+    },
+    "cmp:tableplus:qa[5][0]": {
+      "h": "123982fcfb59",
+      "t": "TablePlusを使い続けるとよいのはどんな人ですか？"
+    },
+    "cmp:tableplus:qa[5][1]": {
+      "h": "d3bd15e67032",
+      "t": "**すでに購入済みで使い心地に満足しているなら、使い続けましょう。** 買い切りのデスクトップライセンスに期限はありません。ライブボードを活用している場合も、そのまま使い続けるのがおすすめです。iPhoneアプリを手放したくない場合は、TableProに無料版があります。タブが2つあれば十分なら、無料版を必要なだけ使えます。"
+    },
+    "cmp:tableplus:qa[5][2]": {
+      "h": "c8fb24b166c3",
+      "t": "TablePlusのライセンス"
     },
     "gr:alternatives/tableplus:TablePlus:Compatibility.s": {
       "h": "82b2f67a1c1f",
@@ -868,17 +712,9 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:alternatives/tableplus:DbGate:Compatibility.s": {
-      "h": "82b2f67a1c1f",
-      "t": "3つすべてがすでに持っているデータベースに接続します。保存された接続、クエリ、設定がどれだけ引き継がれるかはテストしていません。"
-    },
-    "gr:alternatives/tableplus:DbGate:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:alternatives/tableplus:DbGate:User feedback.s": {
-      "h": "7440e7dc8f18",
-      "t": "DbGate のユーザーからの評価を付けるために必要な、40件の一次情報の意見は確認できていません。"
+      "h": "832c29386b4a",
+      "t": "DbGateのユーザーからの評価を採点するために必要な、実際に使った方の意見10件を確認できていません。"
     },
     "gr:alternatives/tableplus:DbGate:User feedback.st": {
       "h": "a1854e1350e4",

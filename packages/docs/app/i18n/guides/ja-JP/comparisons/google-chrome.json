@@ -5,8 +5,8 @@
       "t": "Brave も Zen も、Google アカウントを介して同期しません。新しいブラウザーでパスワードとブックマークを確認するまで、Chrome を使える状態にしておいてください。"
     },
     "alt:google-chrome:overview": {
-      "h": "ea8192e8b08f",
-      "t": "Brave は Chrome と同じ拡張機能ストアを使い、最初からサードパーティー広告をブロックします。Zen はプロジェクトごとに専用スペースを与えますが、Firefox アドオンが必要です。"
+      "h": "cd0984bc7464",
+      "t": "Brave は Chrome と同じ拡張機能ストアを使い、初期設定でサードパーティ広告をブロックします。**Zen はプロジェクトごとに専用のスペースを作れますが、Firefox のアドオンが必要です**。"
     },
     "alt:google-chrome:orig.intro": {
       "h": "2f297fc3b779",
@@ -133,8 +133,8 @@
       "t": "Brave はガイドによれば、既定でサードパーティー広告をブロックし、Chrome Web Store から拡張機能をインストールできます。"
     },
     "alt:google-chrome:app:brave.good": {
-      "h": "899aeb9d68b9",
-      "t": "**Chrome Web Store を使い続けられます。** Brave はブックマークをインポートし、既定でサードパーティー広告とトラッカーをブロックします。設定で元の uBlock Origin も提供します。"
+      "h": "3640c60a4ecd",
+      "t": "**Chrome ウェブストアをそのまま使えます。** Brave はブックマークをインポートでき、Shields が初期設定でサードパーティ広告とトラッカーをブロックすると説明しています。設定からオリジナルの uBlock Origin を追加することもできます。"
     },
     "alt:google-chrome:app:brave.bad": {
       "h": "95e471f77542",
@@ -148,17 +148,9 @@
       "h": "77c9ffa1c576",
       "t": "Brave での架空の Harbor picnic ノートページ。ページが色付きカードを過ぎて下にスクロールし、止まり、また上に戻ります。"
     },
-    "alt:google-chrome:app:brave.slides[1].caption": {
-      "h": "2d35cada4411",
-      "t": "Harbor picnic ページは架空のものです。"
-    },
     "alt:google-chrome:app:brave.slides[1].clip.alt": {
       "h": "77c9ffa1c576",
       "t": "Brave での架空の Harbor picnic ノートページ。ページが色付きカードを過ぎて下にスクロールし、止まり、また上に戻ります。"
-    },
-    "alt:google-chrome:app:brave.slides[1].clip.caption": {
-      "h": "2d35cada4411",
-      "t": "Harbor picnic ページは架空のものです。"
     },
     "alt:google-chrome:app:brave.slides[2].alt": {
       "h": "24924880501c",
@@ -173,8 +165,8 @@
       "t": "Chrome 拡張機能を中心に1日を組み立ててきた場合、Brave では同じストアを使い続けられます。大きな変化は電話に手を伸ばすときに来ます。Google アカウントは Brave で開いたタブを持って来ません。"
     },
     "alt:google-chrome:app:brave.rev.good[0]": {
-      "h": "cca238a6da02",
-      "t": "**広告をブロックするのに拡張機能は不要です。** Brave の Shields は最初のページからサードパーティー広告とトラッカーをブロックします。それにより、ページの見た目が同じでも、外部サイトがブラウザーから聞くことが少なくなる場合があります。"
+      "h": "b9dd59ad6b1a",
+      "t": "**広告ブロックに拡張機能は必要ありません。** Brave によると、Shields は最初のページからサードパーティ広告とトラッカーをブロックします。ページの見た目が同じでも、外部サイトからブラウザーへの通信を減らせます。"
     },
     "alt:google-chrome:app:brave.rev.good[1]": {
       "h": "a085ee1c80b2",
@@ -288,29 +280,21 @@
       "h": "a5115b13e8f0",
       "t": "Zen で2ページが並び、1つは地球全体の写真、もう1つは月の上の地球で、左にサイドバーのタブがあります"
     },
-    "alt:google-chrome:app:zen.slides[0].caption": {
-      "h": "6888454c842b",
-      "t": "この Zen 1.27b の画像の両ページは架空のものです。"
+    "alt:google-chrome:app:zen.slides[0].credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "NASA／アポロ17号乗組員"
     },
-    "alt:google-chrome:app:zen.slides[0].credit.text": {
-      "h": "992d0fa3c3a0",
-      "t": "写真: The Blue Marble, NASA/Apollo 17 crew. Earthrise, NASA/Bill Anders. Public domain"
+    "alt:google-chrome:app:zen.slides[0].credit[1]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA／ビル・アンダース"
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
       "h": "4b10f76f9bc7",
       "t": "Zen での架空の Harbor Home ページで、左にサイドバーのタブがあります。ページが番号付きメモを下にスクロールし、止まり、上に戻ります。"
     },
-    "alt:google-chrome:app:zen.slides[1].caption": {
-      "h": "8465721f6c42",
-      "t": "Harbor Home ページは架空のものです。"
-    },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
       "h": "4b10f76f9bc7",
       "t": "Zen での架空の Harbor Home ページで、左にサイドバーのタブがあります。ページが番号付きメモを下にスクロールし、止まり、上に戻ります。"
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.caption": {
-      "h": "8465721f6c42",
-      "t": "Harbor Home ページは架空のものです。"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "8975e4f1aa53",
@@ -397,8 +381,8 @@
       "t": "Zen のリリースノート"
     },
     "alt:google-chrome:app:firefox.intro": {
-      "h": "6b818860ea33",
-      "t": "Firefox は Chrome のエンジン上に構築されていない無料オープンソースブラウザーです。Chrome Web Store ではなく、独自のアドオンを使います。Firefox はまだ試していません。"
+      "h": "ce7aec175141",
+      "t": "Firefox は Chrome のエンジンをベースにしていない、無料のオープンソースブラウザーです。Chrome ウェブストアではなく、独自のアドオンを使います。"
     },
     "alt:google-chrome:app:firefox.rev.intro": {
       "h": "0ab55c331ac0",
@@ -521,136 +505,84 @@
       "t": "Chrome 拡張機能ではなく Firefox アドオンを使います。"
     },
     "alt:google-chrome:cred[0].text": {
-      "h": "ba1a54435d3d",
-      "t": "Zen の画像: この Zen 1.27b の画像の両ページは架空のものです。"
+      "h": "3d804dca5c21",
+      "t": "米国議会図書館、キャロル・M・ハイスミス・アーカイブ"
     },
     "alt:google-chrome:cred[1].text": {
-      "h": "ae6cc96b7d15",
-      "t": "Google Chrome と Brave の画像: 架空のローカル雑誌 Larkhollow Journal (larkhollow.localhost) で、Google Chrome 159.0.8154.113 と Brave 1.101.68 で撮影しました。Brave の Shields パネルが0件ブロックと表示するのは、それが私たち自身のローカルテストページであり、Brave がどれだけブロックするかの測定ではないためです。"
-    },
-    "alt:google-chrome:cred[2].text": {
-      "h": "cc161fc6e9d0",
-      "t": "写真: Andrew Svk による Sunrise Over Moraine Lake, Unsplash License"
-    },
-    "alt:google-chrome:cred[3].text": {
-      "h": "35415c5c056f",
-      "t": "写真: Tingwei Zhang による Matterhorn, Unsplash License, cropped"
-    },
-    "alt:google-chrome:cred[4].text": {
-      "h": "2380c64b3b61",
-      "t": "写真: Heceta Head Lighthouse, Carol M. Highsmith Archive, Library of Congress, cropped"
-    },
-    "orig:google-chrome:plans": {
-      "h": "97939fb1a9be",
-      "t": "Google Chrome はコンピューターと電話で無料です。その Gemini 機能の一部には有料の Google AI プランが必要です。2026年12月に確認しました。"
-    },
-    "orig:google-chrome:guideLink": {
-      "h": "0d57c3ca823d",
-      "t": "最良の Google Chrome 代替品"
-    },
-    "orig:google-chrome:slides[0].alt": {
-      "h": "e9cbf3c155aa",
-      "t": "上にタブ5つがあり、そのうち3つが青い Winter trip タブグループにある Google Chrome で、架空の Larkhollow Journal 記事と海岸の灯台の写真を表示しています"
-    },
-    "orig:google-chrome:perf.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen はサムネイルページを Chrome と Brave より3倍以上速く描きました。長いマニュアルと大きな表も最初に終えました。Chrome と Brave は評価が異なっても3つすべてで僅差でした。"
-    },
-    "orig:google-chrome:perf.scope": {
-      "h": "7e2b39bc003a",
-      "t": "レンタルした Mac mini 1台で、3作業、各3ラウンド。"
-    },
-    "orig:google-chrome:perf.method": {
-      "h": "1accdc762480",
-      "t": "2026年12月23日 · 私たちはこれらのテストを自作ではなくレンタルした Mac で実行しました。M4、16 GB、macOS 26.6.2 の Mac mini です。Chrome 159.0.8154.113、Brave 1.101.68、Zen 1.27.1b が、その Mac に保存された私たち自身のテストページを、新しいサインアウト済みプロフィールで開きました。各ブラウザーは通常のタブを1つ使いました。Zen のウィンドウは他の2つより小さいですが、テストした部分は同じサイズで、3つすべてで完全に表示されていました。各作業の直前と直後に、計測したウィンドウ部分を何も覆っていないか確認しました。Zen は Mac に保存されたページについて開発者モードを自動でオンにします。私たちのテストページについてはオフにしました。macOS の通知がテスト中に画面にあった可能性が高いです。それは3つのブラウザーウィンドウすべての外にありました。ソフトウェアアップデーターが実行中だったため、1ラウンドを繰り返しました。3つのブラウザーすべてについて、同じ方法で実行中のアップデーターを確認しました。Chrome と Brave については、アップデーター自体のログが変わったかも確認しました。Zen についてはその2つ目の確認がありませんでした。このブラウザー計測は2回行いました。使うのは2回目のみです。1回目では Zen がページを小さなウィンドウで開き、ヒントがページの一部を覆っていたためです。"
-    },
-    "orig:google-chrome:perf.limits": {
-      "h": "c100211f37ed",
-      "t": "時間にはブラウザーの起動、ウェブサイトの読み込み、タブの切り替えは含まれません。ソフトウェアアップデーターが実行中だったため、1ラウンドは Chrome の後に止まりました。その時間は数えず、ラウンド全体を繰り返しました。"
-    },
-    "orig:google-chrome:perf.evidence": {
-      "h": "a6ed926ec758",
-      "t": "すべてのブラウザー計測を見る"
-    },
-    "orig:google-chrome:perf.short[037c963c4bac]": {
-      "h": "057e2f9a3e04",
-      "t": "マニュアルを開く"
-    },
-    "orig:google-chrome:perf.short[fabe42ebd372]": {
-      "h": "b6543be924e4",
-      "t": "検索して並べ替える"
-    },
-    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
-      "h": "cfcfb09e5a4e",
-      "t": "サムネイルを描く"
+      "h": "2a3cf956b3d0",
+      "t": "これは自分たちのテストページなので、Brave の Shields パネルにはブロック数が 0 と表示されています。"
     },
     "cmp:google-chrome:gridIntro": {
-      "h": "2410ea3a46d1",
-      "t": "Brave は Chrome がすることのほとんどをカバーし、Chrome が省くブロックを追加します。コピーできないのは Google アカウントです。Zen は異なる種類のブラウザーです。タブの整理には強いですが、電話アプリがありません。Firefox は機能ごとに比較したわけではないため、この表には入っていません。"
+      "h": "5222df06e1fb",
+      "t": "Brave は Chrome の主な機能を備え、Chrome がブロックしないものもブロックします。**Google アカウントとの連携は引き継げません。** Zen は別タイプのブラウザーで、タブの整理に優れていますが、スマートフォン用アプリはありません。Firefox は Mozilla のアドオンと同期機能を備え、インターフェースは異なります。"
     },
     "cmp:google-chrome:takeaway": {
-      "h": "474a0fd1b874",
-      "t": "パスワード、電話、仕事がすべて Google アカウントで動いている場合、または勤務先がブラウザーを管理している場合は、Chrome を使い続けてください。\n\n主に広告を消したい場合は Brave に切り替えてください。**Chrome Web Store から拡張機能をインストールします**。頼りにしているサイトを確認する間、Chrome をインストールしたままにできます。\n\n本当の問題がタブが多すぎることで、主にコンピューターで作業する場合は Zen に切り替えてください。ブラウザーで動画をストリーミングする場合は、まずバージョン 1.28b 以降でサービスを確認してください。"
+      "h": "dcce3998f39e",
+      "t": "パスワードやスマートフォン、仕事用ツールを Google アカウントでまとめて管理している場合や、職場がブラウザーを管理している場合は、**Chrome を使い続けましょう**。\n\n広告をできるだけ表示させたくないなら、Brave に切り替えましょう。**Chrome ウェブストアの拡張機能をインストールできます**。Chrome もインストールしたままにして、よく使うサイトが問題なく使えるか確認できます。\n\nタブを開きすぎてしまうことが主な悩みで、主にパソコンで作業するなら、Zen に切り替えましょう。ブラウザーで動画を視聴する場合は、まずバージョン 1.28b 以降で利用するサービスを確認してください。"
     },
     "cmp:google-chrome:method": {
-      "h": "c482eee3cf5a",
-      "t": "2026年12月最終更新。この機能表は Google Chrome、Brave、Zen をカバーします。独立したガイドと合わせて、開発者のウェブサイト、ドキュメント、リリースノート、公開コードを使用しました。Mac で Zen 1.27.1b のプロフィールを自分で確認しました。そこで答えが見つからなかった場合は、その旨を記載します。\n\nGemini モデルが、このページのユーザーレビューを仕分けるのを手伝いました。その開発者 Google は Google Chrome も作っています。\n\nGoogle Chrome は Google LLC の商標です。このガイドは Google に承認されたものではなく、いかなる形でも提携していません。"
+      "h": "bbb7fa4a7171",
+      "t": "最終更新日 2026年12月。この機能一覧では Google Chrome、Brave、Zen、Firefox を比較しています。各社のウェブサイト、ドキュメント、リリースノート、公開コードに加え、独立したガイドも参考にしました。Mac の Zen 1.27.1b でプロファイルを自分たちで確認しました。答えを確認できなかった項目は、その旨を記載しています。\n\nこのページのユーザーレビューの分類には Gemini モデルを使用しました。開発元の Google は Google Chrome も開発しています。\n\nGoogle Chrome は Google LLC の商標です。このガイドは Google の承認を受けておらず、Google との提携もありません。"
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
-      "h": "bd31459968d5",
-      "t": "Zen: Firefox アドオンを使います。"
+      "h": "6f17571866a4",
+      "t": "Zen：Firefox のアドオンを使います。Firefox：独自のアドオンを使い、Chrome ウェブストアには対応していません。"
     },
     "cmp:google-chrome:row:google-account-passwords-bookmarks-and-tabs.note": {
-      "h": "565eb687f803",
-      "t": "Brave は独自サービスを介して同期し、Zen は Mozilla アカウントを使います。"
+      "h": "8916ba8a621e",
+      "t": "Brave は独自のサービスで同期し、Zen は Mozilla アカウントを使います。Firefox：代わりに Mozilla アカウントで同期します。"
     },
     "cmp:google-chrome:row:translate.note": {
-      "h": "9bc22ad38463",
-      "t": "Chrome、Brave、Zen はアドオンなしでページ全体を翻訳します。"
+      "h": "b3b652cada9a",
+      "t": "Chrome、Brave、Zen、Firefox は、アドオンなしでページ全体を翻訳できます。Firefox は端末上で翻訳します。"
+    },
+    "cmp:google-chrome:row:import-your-bookmarks.note": {
+      "h": "c9f248a01458",
+      "t": "Firefox はインポートウィザードで Chrome からブックマークをインポートできます。"
     },
     "cmp:google-chrome:row:profiles.note": {
-      "h": "5d73057dea34",
-      "t": "Chrome はブックマーク、履歴、サインインを分けます。Zen では、各プロフィールに独自のブックマークと履歴があり、ローカルページでの架空のサインインは再起動後も各プロフィールで分かれていました。Brave で3つすべてを確認したこと、実際のサイトで Zen のサインインをテストしたこと、メニューから Zen プロフィールを切り替えたことはしていません。"
+      "h": "d036f9ee8e95",
+      "t": "Chrome ではブックマーク、履歴、ログイン情報が分かれています。Brave でもプロファイルごとにブックマーク、履歴、ログイン情報が分かれています。Firefox ではプロファイルごとに専用のディレクトリがあり、そのプロファイルのデータはそこに保存されます。Zen ではプロファイルごとにブックマークと履歴が分かれ、ローカルページで作ったテスト用ログイン情報も、再起動後に各プロファイル内で分かれたままでした。Zen の実際のサイトでのログインや、メニューからのプロファイル切り替えはテストしていません。"
     },
     "cmp:google-chrome:row:tab-groups.note": {
-      "h": "554897ecba1a",
-      "t": "Chrome と Brave はタブグループと呼びます。Zen はフォルダーと呼び、入れたタブをピン留めします。"
+      "h": "7557cabb23c6",
+      "t": "Chrome と Brave では「タブグループ」と呼びます。Zen では「フォルダー」と呼び、入れたタブを固定します。Firefox：名前と色を付けられるグループ機能が標準搭載されています。"
     },
     "cmp:google-chrome:row:reading-list.note": {
-      "h": "756b76874a79",
-      "t": "Chrome と Brave には、後で読むために保存したページ向けの別個の読書リストがあります。Zen はブックマークを保存します。別個の読書リストは確認していません。"
+      "h": "b42092409cf0",
+      "t": "Chrome と Brave には、後で読むページを保存する専用のリーディングリストがあります。Zen のマニュアルにあるのはブックマークのみで、専用のリーディングリストはありません。Firefox にも専用のリーディングリストはありません。Pocket サービスは 2025年7月8日に終了したため、ブックマークを使ってください。"
     },
     "cmp:google-chrome:row:ads-blocked-from-the-start.note": {
-      "h": "4b8bcca32dfe",
-      "t": "Google Chrome: 非常に侵入度の高い広告のみです。Zen はセットアップ中に利用可能な場合、無料アドオン uBlock Origin を事前に選択します。断ることもできます。"
+      "h": "5f1c67b0ff00",
+      "t": "Google Chrome：非常に目立つ広告のみです。Firefox：既知のトラッカーは自動的にブロックされますが、広告のブロックにはアドオンが必要です。Zen では利用できる場合、セットアップ中に無料アドオンの uBlock Origin があらかじめ選択されています。選択しないこともできます。"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "ae780fbf9912",
-      "t": "Google は、Chrome が、Netflix が保護動画に使うコンポーネント Widevine に対応していると言っています。Brave は Widevine をインストールする前に聞くと聞いています。Zen は 1.28b で保護動画を再生すると言っています。テストしていません。"
+      "h": "1557569a8dd0",
+      "t": "Google によると、Chrome は Netflix が保護された動画に使うコンポーネント Widevine に対応しています。Brave によると、Widevine のインストール前に確認が表示されます。Zen によると、1.28b は保護された動画を再生できます。Google は Firefox Browser を Widevine 対応として掲載しています。どのブラウザーでも再生テストはしていません。"
     },
     "cmp:google-chrome:row:private-windows.note": {
-      "h": "48a667389124",
-      "t": "Brave: 任意の Tor ウィンドウ付きです。"
+      "h": "dd23d59fb0de",
+      "t": "Brave：Tor のウィンドウを任意で使えます。Firefox：プライベートウィンドウを閉じると、履歴とトラッキング Cookie が消去されます。"
     },
     "cmp:google-chrome:row:sync-between-computers.note": {
-      "h": "5a279e536bb0",
-      "t": "Google Chrome: Google アカウントで。Brave: プライベート同期コードで。Zen: Mozilla アカウントで。"
+      "h": "7bb1679eaa57",
+      "t": "Google Chrome：Google アカウントを使います。Brave：専用の同期コードを使います。Zen：Mozilla アカウントを使います。Firefox：無料の Mozilla アカウントを使います。同期データは Mozilla のサーバー上で暗号化されます。"
     },
     "cmp:google-chrome:row:vertical-tabs.note": {
-      "h": "d14785e5002c",
-      "t": "Zen: これが唯一のレイアウトです。"
+      "h": "6a5da51402ad",
+      "t": "Zen：このレイアウトのみです。Firefox：サイドバーで使えます。"
     },
     "cmp:google-chrome:row:two-pages-side-by-side.note": {
-      "h": "a064a52c7f58",
-      "t": "Zen: 最大4つです。"
+      "h": "b55e363466e9",
+      "t": "Zen：最大 4 つです。Firefox：Firefox 149 以降では Split View を使えます。"
     },
     "cmp:google-chrome:row:the-original-ublock-origin.note": {
-      "h": "82793d97b2f8",
-      "t": "Brave: Brave 自身の設定からです。Zen はセットアップ中に本格版 uBlock Origin のインストールを提供します。"
+      "h": "6dd8dddb7a2c",
+      "t": "Brave：Brave 独自の設定から追加します。Zen ではセットアップ中にフル版の uBlock Origin をインストールできます。Firefox：Mozilla のアドオンサイトからオリジナルの uBlock Origin をインストールします。"
     },
     "cmp:google-chrome:row:built-in-ai-assistant.note": {
-      "h": "be3c80ec2e05",
-      "t": "Google Chrome: Gemini。Brave: Leo。Zen は Firefox に付属するチャットボットをオフにします。"
+      "h": "3a73f8347b7c",
+      "t": "Google Chrome：Gemini。Brave：Leo。Zen は Firefox に付属するチャットボットをオフにします。Firefox：サイドバーで ChatGPT、Claude、Gemini などのプロバイダーを選び、設定でオフにできます。"
     },
     "cmp:google-chrome:fb[0].love": {
       "h": "0cb195343ca9",
@@ -741,12 +673,108 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen はサムネイルページを Chrome と Brave より3倍以上速く描きました。長いマニュアルと大きな表も最初に終えました。Chrome と Brave は評価が異なっても3つすべてで僅差でした。"
+      "h": "cbd5d6405dc1",
+      "t": "**Zen はサムネイルのページを Chrome や Brave の 3 倍以上の速さで描画しました**。長いマニュアルと大きな表の処理も最初に完了しました。評価は異なりますが、3つすべてのテストで Chrome と Brave の処理時間はほぼ同じでした。"
     },
     "cmp:google-chrome:trial.method": {
-      "h": "1accdc762480",
-      "t": "2026年12月23日 · 私たちはこれらのテストを自作ではなくレンタルした Mac で実行しました。M4、16 GB、macOS 26.6.2 の Mac mini です。Chrome 159.0.8154.113、Brave 1.101.68、Zen 1.27.1b が、その Mac に保存された私たち自身のテストページを、新しいサインアウト済みプロフィールで開きました。各ブラウザーは通常のタブを1つ使いました。Zen のウィンドウは他の2つより小さいですが、テストした部分は同じサイズで、3つすべてで完全に表示されていました。各作業の直前と直後に、計測したウィンドウ部分を何も覆っていないか確認しました。Zen は Mac に保存されたページについて開発者モードを自動でオンにします。私たちのテストページについてはオフにしました。macOS の通知がテスト中に画面にあった可能性が高いです。それは3つのブラウザーウィンドウすべての外にありました。ソフトウェアアップデーターが実行中だったため、1ラウンドを繰り返しました。3つのブラウザーすべてについて、同じ方法で実行中のアップデーターを確認しました。Chrome と Brave については、アップデーター自体のログが変わったかも確認しました。Zen についてはその2つ目の確認がありませんでした。このブラウザー計測は2回行いました。使うのは2回目のみです。1回目では Zen がページを小さなウィンドウで開き、ヒントがページの一部を覆っていたためです。"
+      "h": "1bd078dc1e7d",
+      "t": "2026年12月23日 · M4、16 GB メモリ、macOS 26.6.2 搭載の Mac mini でテストしました。Chrome 159.0.8154.113、Brave 1.101.68、Zen 1.27.1b を使い、この Mac に保存した自作のテストページを、新規の未ログインプロファイルで開きました。どのブラウザーも通常のタブを 1 つ使いました。Zen のウィンドウはほかの 2 つより小さかったものの、テスト対象の部分は 3 つすべてで同じサイズで、全体が表示されていました。各作業の直前と直後に、測定対象のウィンドウ部分がほかのもので隠れていないことを確認しました。Zen は Mac に保存されたページで開発者モードを自動的に有効にするため、テストページではオフにしました。テスト中は macOS の通知が画面に表示されていた可能性がありますが、3 つのブラウザーウィンドウの外でした。ソフトウェアアップデーターが動いていたため、1 回分のテストをやり直しました。3 つのブラウザーすべてで、同じ方法でアップデーターが動作中か確認しました。Chrome と Brave では、アップデーター自身のログが変化したかどうかも確認しました。Zen では、この追加確認はできていません。ブラウザーの計測は 2 回行いました。1回目は Zen が小さなウィンドウでページを開き、ヒント表示がページの一部に重なったため、2回目の結果のみを使っています。"
+    },
+    "cmp:google-chrome:trial.gn[Firefox]": {
+      "h": "bc3674a5c4c8",
+      "t": "Firefox の評価は、Brave、Zen、Chromium と別に行った Linux テストの結果です。Brave と Zen の評価は Mac での結果を使っています。"
+    },
+    "cmp:google-chrome:add[0].summary": {
+      "h": "cba37f190cc5",
+      "t": "Firefox は別途行った Linux テストで A 評価を獲得しました。3つの作業すべてで、Firefox の中央値は Zen と 51 ミリ秒以内の差でした。参考として、Brave、Zen、Chromium の Linux での時間も掲載しています。Chrome、Brave、Zen の評価は Mac での結果を使っています。"
+    },
+    "cmp:google-chrome:add[0].method": {
+      "h": "d0d8aef890d4",
+      "t": "2026年12月26日 · Linux マシン 1 台（Ubuntu 24.04.5、仮想 CPU 16 個、メモリ 64 GB）で Firefox 162.0.2、Brave 1.101.68、Zen 1.28b、Debian 版 Chromium 156.0.8078.159 をテストしました。各ブラウザーが各作業につき 4 回のうち 1 回目に実行されるようにしました。新規プロファイルで、ローカルページを使った同じ 3 つの作業を計測しました。ブラウザーはグラフィックカードを使わず、ソフトウェアで描画しました。ブラウザーごとに影響が異なる可能性があるため、Linux の計測時間を Mac の計測時間と比較することはできません。Firefox がサムネイルを描画するまでの時間は 663〜814 ミリ秒でした。"
+    },
+    "cmp:google-chrome:qa[0][0]": {
+      "h": "72c3d3e5ab5c",
+      "t": "すべて移行できますか？"
+    },
+    "cmp:google-chrome:qa[0][1]": {
+      "h": "5e7820b2a0e5",
+      "t": "Brave の開発元によると、Chrome からブックマークをインポートできます。Zen のリリースノートによると、Chrome からブックマークと履歴をインポートできます。\n\nZen を選ぶ場合は、決める前に使っている拡張機能それぞれに Firefox 版があるか確認しましょう。**まずパスワードマネージャーと仕事用のログインツールを確認してください**。使えないと困ることがあるためです。\n\nGoogle アカウントに保存したパスワードをファイルに保存することもできます。Chrome で Google Password Manager を開き、「設定」から「パスワードをエクスポート」の横にある「ファイルをダウンロード」を選びます。ファイルを開いた人は誰でも内容を読めるため、作業が終わったら削除してください。\n\nスマートフォンのことは忘れがちです。**ブックマークとタブをどの端末でも同じ状態にしたい場合は、両方で同じブラウザーを使いましょう。** Brave の開発元によると、スマートフォンとも同期できます。Zen にはスマートフォン用アプリがありませんが、開発元によると無料の Mozilla アカウントを通じて同期できます。スマートフォン版 Firefox でも同じアカウントを使えます。"
+    },
+    "cmp:google-chrome:qa[0][2]": {
+      "h": "a732a82b4c33",
+      "t": "パスワードのエクスポート手順（Google）"
+    },
+    "cmp:google-chrome:qa[1][0]": {
+      "h": "6a41d0e53ad1",
+      "t": "料金はいくらですか？"
+    },
+    "cmp:google-chrome:qa[1][1]": {
+      "h": "f8513743480a",
+      "t": "4つのブラウザーはすべて無料です。Brave では、月額 $9.99 の VPN や、1回限り $59.99 の Brave Origin（Linux では無料）などのオプションを販売しています。Chrome の Gemini の一部機能には、有料の Google AI プランが必要です。"
+    },
+    "cmp:google-chrome:qa[1][2]": {
+      "h": "c2bca65324a6",
+      "t": "Brave Origin の料金"
+    },
+    "cmp:google-chrome:qa[2][0]": {
+      "h": "ac3d600c7673",
+      "t": "Chrome の拡張機能は Brave でも使えますか？"
+    },
+    "cmp:google-chrome:qa[2][1]": {
+      "h": "2298e0c52814",
+      "t": "はい。Brave では Chrome ウェブストアからインストールでき、Chrome で動く拡張機能は Brave でも動くと説明しています。"
+    },
+    "cmp:google-chrome:qa[2][2]": {
+      "h": "148dd6e284c7",
+      "t": "Chrome との比較（Brave）"
+    },
+    "cmp:google-chrome:qa[3][0]": {
+      "h": "ebb188668dbc",
+      "t": "uBlock Origin は引き続き使えますか？"
+    },
+    "cmp:google-chrome:qa[3][1]": {
+      "h": "c819a1fc10c7",
+      "t": "Chrome ではオリジナル版は使えません。Brave では拡張機能の設定から追加できます。Zen ではセットアップ中にフル版の uBlock Origin をインストールできます。Chrome ユーザーは機能の少ない uBlock Origin Lite をインストールできます。"
+    },
+    "cmp:google-chrome:qa[3][2]": {
+      "h": "84c2c546dfb6",
+      "t": "旧バージョンの拡張機能に関する Google の予定"
+    },
+    "cmp:google-chrome:qa[4][0]": {
+      "h": "6e0ee5d7f708",
+      "t": "Brave でサイトが正しく動かないときは？"
+    },
+    "cmp:google-chrome:qa[4][1]": {
+      "h": "ecac08a66619",
+      "t": "アドレスバーのライオンのアイコンをクリックし、そのサイトで Shields をオフにします。使い終わったらオンに戻してください。"
+    },
+    "cmp:google-chrome:qa[4][2]": {
+      "h": "a9fd1524e655",
+      "t": "Brave Shields の仕組み"
+    },
+    "cmp:google-chrome:qa[5][0]": {
+      "h": "7973b525d9b6",
+      "t": "Brave は Chrome よりプライバシーを守れますか？"
+    },
+    "cmp:google-chrome:qa[5][1]": {
+      "h": "f0b4d24f83dc",
+      "t": "初期設定では、はい。Brave によると、Shields はサードパーティ広告とトラッカーを初期設定でブロックし、フィンガープリンティングの防止にも役立ちます。ログインしたサイトには、引き続き情報が見えます。"
+    },
+    "cmp:google-chrome:qa[5][2]": {
+      "h": "a9fd1524e655",
+      "t": "Brave Shields の仕組み"
+    },
+    "cmp:google-chrome:qa[6][0]": {
+      "h": "c14183e83482",
+      "t": "Chrome と Brave を一緒に使えますか？"
+    },
+    "cmp:google-chrome:qa[6][1]": {
+      "h": "117dfe74c114",
+      "t": "はい。プロファイルは別々なので、片方を試しても、もう片方の設定は変わりません。"
+    },
+    "cmp:google-chrome:qa[6][2]": {
+      "h": "148dd6e284c7",
+      "t": "Chrome との比較（Brave）"
     },
     "cmp:google-chrome:link[0]": {
       "h": "797a6f7152ac",

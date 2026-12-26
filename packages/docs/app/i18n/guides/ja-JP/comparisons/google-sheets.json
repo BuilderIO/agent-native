@@ -1,0 +1,784 @@
+{
+  "units": {
+    "alt:google-sheets:lead": {
+      "h": "1bfdeca4eef2",
+      "t": "**GridCraft と LibreOffice Calc は、自分のパソコンに保存して使うスプレッドシートに向いています。** 共有予算、ほかのファイルからのリアルタイム更新、変更を元に戻す必要があるチームには、Google Sheets が向いています。"
+    },
+    "alt:google-sheets:overview": {
+      "h": "a2ccc71a5d70",
+      "t": "GridCraft は、自分だけで使い、Excel ファイルとしてパソコンに保存するスプレッドシートに向いています。**Univer Sheets は、自分のアプリにスプレッドシートを組み込みたい開発者向けです。** LibreOffice Calc は LibreOffice スイートに含まれる無料の表計算ソフトで、自分で管理する Excel ファイルに使えます。"
+    },
+    "alt:google-sheets:orig.intro": {
+      "h": "eba7c53ae658",
+      "t": "Google のスプレッドシートです。**チーム全員が1つのリンクから開けます。**"
+    },
+    "alt:google-sheets:orig.rev.intro": {
+      "h": "81dacae71d41",
+      "t": "Google Sheets はブラウザーのタブで開き、入力すると自動で保存されます。**インストールも、ファイルをメールで送る必要もありません。**"
+    },
+    "alt:google-sheets:orig.rev.good[0]": {
+      "h": "db812a1cccf4",
+      "t": "**共有機能は無料の代替アプリより充実しています。** 1つのリンクで、編集、コメント、閲覧のみの権限を選べます。入力した変更は全員にすぐ表示されます。この3つのアプリには、これを無料で提供するものはありません。"
+    },
+    "alt:google-sheets:orig.rev.good[1]": {
+      "h": "203c40d5eeee",
+      "t": "**間違えても簡単に元に戻せます。** 変更履歴には以前のシートが保存されるため、編集を間違えたときも先週の数値に戻せます。"
+    },
+    "alt:google-sheets:orig.rev.good[2]": {
+      "h": "d4ef326f28f5",
+      "t": "**個人利用は無料**なので、ここで紹介するアプリは料金面で優位ではありません。"
+    },
+    "alt:google-sheets:orig.rev.bad[0]": {
+      "h": "3c367d8917e0",
+      "t": "**大きくて複数のシートを参照するファイルは、動作が遅くなることがあります。** 数十個の別シートから数式でデータを取り込むと遅延が起きたという報告があります。"
+    },
+    "alt:google-sheets:orig.rev.bad[1]": {
+      "h": "62a1954c8206",
+      "t": "**オンラインで使うことを前提に作られています。** オフライン編集には設定が必要で、Chrome または Microsoft Edge でのみ利用でき、プライベートウィンドウでは使えません。"
+    },
+    "alt:google-sheets:orig.rev.bad[2]": {
+      "h": "faca2367dc2b",
+      "t": "**一部の AI 機能は有料です。** Google は Gemini の一部機能を有料プラン向けにしています。使う前に回答内容を確認してください。"
+    },
+    "alt:google-sheets:orig.rev.q[0].text": {
+      "h": "622cc9b97037",
+      "t": "…複数人でデータを扱うなら、google sheets のほうがずっと簡単です。いつでも簡単に使えて、ちゃんと動きます。"
+    },
+    "alt:google-sheets:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:google-sheets:orig.rev.q[1].text": {
+      "h": "1b36db71900d",
+      "t": "とにかくすぐ使えます。面倒なことは何もありません。何もインストールしなくてよく、保存も不要で、形式を気にする必要もありません。いつでもそこにあって、自動で保存されます。"
+    },
+    "alt:google-sheets:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:google-sheets:orig.rev.q[2].text": {
+      "h": "d1c4917eefab",
+      "t": "今の Google Sheets で困っているのは、複数の importrange を使って数十個のシートから1つのシートにデータを読み込もうとすると、かなり遅くなることです。"
+    },
+    "alt:google-sheets:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:google-sheets:orig.rev.q[3].text": {
+      "h": "99603247f12a",
+      "t": "Gemini の Google Sheets 連携がひどいのは、いつも信じられないと思っています。シートを Claude にコピーして編集し、また戻すほうが、実際にはうまくいきます。"
+    },
+    "alt:google-sheets:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:google-sheets:orig.rev.link": {
+      "h": "79bf9d021938",
+      "t": "Google Sheets を開く"
+    },
+    "alt:google-sheets:orig.rev.qa[0].q": {
+      "h": "0594843ef96d",
+      "t": "Google Sheet の動作が遅いのはなぜですか？"
+    },
+    "alt:google-sheets:orig.rev.qa[0].a": {
+      "h": "c167a278896d",
+      "t": "大きなシートは動作が遅くなることがあります。特に、IMPORTRANGE などの数式でほかのファイルからデータを取り込む場合に起こりやすくなります。古い行を別のファイルに移したり、計算が繰り返されないように、確定した結果を値のみで貼り付けたりしてみてください。"
+    },
+    "alt:google-sheets:orig.rev.qa[0].sources[0]": {
+      "h": "fd60df0b216e",
+      "t": "IMPORTRANGE の仕組み"
+    },
+    "alt:google-sheets:orig.rev.qa[1].q": {
+      "h": "c4f6c3a75e8e",
+      "t": "インターネットに接続せずに Google Sheets を使えますか？"
+    },
+    "alt:google-sheets:orig.rev.qa[1].a": {
+      "h": "b8f9c8c527fb",
+      "t": "はい。Chrome または Microsoft Edge で使えます。Google Docs Offline 拡張機能を追加し、インターネットに接続している間にオフラインアクセスを有効にしてください。"
+    },
+    "alt:google-sheets:orig.rev.qa[1].sources[0]": {
+      "h": "805964ac33e5",
+      "t": "Google のオフライン作業について"
+    },
+    "alt:google-sheets:orig.rev.qa[2].q": {
+      "h": "8393efe59c58",
+      "t": "Google はスプレッドシートの内容を利用しますか？"
+    },
+    "alt:google-sheets:orig.rev.qa[2].a": {
+      "h": "4793a44db1c9",
+      "t": "Google によると、検索やウイルスチェックなどのサービスを実行するためにファイルを処理しますが、シートの内容を広告には使用しません。"
+    },
+    "alt:google-sheets:orig.rev.qa[2].sources[0]": {
+      "h": "b3233ae5d019",
+      "t": "Docs と Sheets のプライバシーについての Google の説明"
+    },
+    "alt:google-sheets:app:gridcraft.intro": {
+      "h": "24774b22775a",
+      "t": "GridCraft は、個人用スプレッドシート向けの無料エディターです。保存すると Excel ファイルがダウンロードされるため、**変更内容は元の Google Sheet に反映されません。**"
+    },
+    "alt:google-sheets:app:gridcraft.slides[0].alt": {
+      "h": "ba253aa2f50e",
+      "t": "GridCraft のウェブ版。月ごとの訪問数と売上を示す架空の表です。セル B2 の値が 120 から 165 に変わり、その後 120 に戻ります。"
+    },
+    "alt:google-sheets:app:gridcraft.slides[0].clip.alt": {
+      "h": "ba253aa2f50e",
+      "t": "GridCraft のウェブ版。月ごとの訪問数と売上を示す架空の表です。セル B2 の値が 120 から 165 に変わり、その後 120 に戻ります。"
+    },
+    "alt:google-sheets:app:gridcraft.slides[1].alt": {
+      "h": "a1c2fdb507c4",
+      "t": "GridCraft のウェブ版。Month と Trips の架空の表です。セル A1 と B1 を選択し、Fill Color で黄色を選ぶと見出し行が色付きになります。No Fill を選ぶと色が消えます。"
+    },
+    "alt:google-sheets:app:gridcraft.slides[1].clip.alt": {
+      "h": "a1c2fdb507c4",
+      "t": "GridCraft のウェブ版。Month と Trips の架空の表です。セル A1 と B1 を選択し、Fill Color で黄色を選ぶと見出し行が色付きになります。No Fill を選ぶと色が消えます。"
+    },
+    "alt:google-sheets:app:gridcraft.slides[2].alt": {
+      "h": "df5936c929c4",
+      "t": "GridCraft の画面。8か所の鳥の数をまとめた表で、各行の末尾に場所ごとの合計があります。"
+    },
+    "alt:google-sheets:app:gridcraft.slides[3].alt": {
+      "h": "84fff51e4b12",
+      "t": "GridCraft のウェブ版のピボットテーブル。4つの地域の架空の売上データです。Month を Rows から Columns に移すと、長い一覧が月ごとに1列の小さな表になります。その後、Month を元に戻します。"
+    },
+    "alt:google-sheets:app:gridcraft.slides[3].clip.alt": {
+      "h": "84fff51e4b12",
+      "t": "GridCraft のウェブ版のピボットテーブル。4つの地域の架空の売上データです。Month を Rows から Columns に移すと、長い一覧が月ごとに1列の小さな表になります。その後、Month を元に戻します。"
+    },
+    "alt:google-sheets:app:gridcraft.rev.intro": {
+      "h": "b98c614d3fcc",
+      "t": "売上一覧や予算表は、別ファイルとして使うとうまくいく場合があります。使う前に、Google の数式に依存する合計を確認してください。"
+    },
+    "alt:google-sheets:app:gridcraft.rev.good[0]": {
+      "h": "fda31650e140",
+      "t": "**ファイルは自分で管理できます。** 自分のパソコンにある一般的な Excel ファイルなので、アカウントに縛られず、コピーやバックアップを作成したり、Excel で開いたりできます。"
+    },
+    "alt:google-sheets:app:gridcraft.rev.good[1]": {
+      "h": "0a300a07e9bd",
+      "t": "**簡単な数式はそのまま使える場合があります。** Google Sheets からダウンロードしたファイルをもとにしたブックで、GridCraft のコマンドラインツールは SUM と条件が1つの FILTER を正しく再計算しました。"
+    },
+    "alt:google-sheets:app:gridcraft.rev.good[2]": {
+      "h": "21cc5baf8390",
+      "t": "**地域別や月別に売上を集計できます。** GridCraft の独立した Mac アプリでは、Excel と同じピボットテーブルの合計が表示されました。"
+    },
+    "alt:google-sheets:app:gridcraft.rev.bad[0]": {
+      "h": "b76951fc07dc",
+      "t": "**合計が正しく見えても、間違っていることがあります。** GridCraft のコマンドラインツールは、警告なしに古い QUERY の結果を残し、2つの条件を指定した FILTER では誤った合計を返しました。"
+    },
+    "alt:google-sheets:app:gridcraft.rev.bad[1]": {
+      "h": "12fe87781ebc",
+      "t": "**一度に使えるのは1人です。** 保存するとコピーがダウンロードされるため、元の Google Sheets のリンクを使う人には変更が表示されません。また、複数人のコピーは手作業でまとめる必要があります。"
+    },
+    "alt:google-sheets:app:gridcraft.rev.bad[2]": {
+      "h": "4c440ff73ef6",
+      "t": "**変更履歴から元に戻すことはできません。** 大きな変更を加える前にコピーを保存して、戻せるようにしておきましょう。"
+    },
+    "alt:google-sheets:app:gridcraft.rev.q[0].text": {
+      "h": "9b484f1bab27",
+      "t": "gridcraft を使ってみましたが、自分の用途には驚くほどうまく使えました。"
+    },
+    "alt:google-sheets:app:gridcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:google-sheets:app:gridcraft.rev.q[1].text": {
+      "h": "085a1b87fbdc",
+      "t": "ファイルを保存できません。名前を付けて保存してからデスクトップに保存しようとしましたが、まったくうまくいきません。"
+    },
+    "alt:google-sheets:app:gridcraft.rev.q[1].source": {
+      "h": "b614fb25ce7a",
+      "t": "GitHub、2026年、CSV ファイルについて"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[0].q": {
+      "h": "ec48e940ec41",
+      "t": "Google の数式は引き続き更新されますか？"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
+      "h": "58cb0ad10281",
+      "t": "**最新の状態を保つ必要がある数式は書き換えてください。** GridCraft のコマンドラインツールは、値を変更した後も古い QUERY の結果を残しました。GridCraft によると、IMPORTRANGE でも同じことが起こると考えられます。\n\n**FILTER と SORT も確認してください。** 2つの条件で絞り込むと合計が誤り、降順で並べ替えるとエラーが返されました。"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
+      "h": "db25513e64c1",
+      "t": "Google Sheets のファイルについての GridCraft の説明"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[0].sources[1]": {
+      "h": "699a12afd398",
+      "t": "警告が表示されなかったという報告"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[1].q": {
+      "h": "854a1481617d",
+      "t": "Google Sheet を GridCraft に移すにはどうすればよいですか？"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[1].a": {
+      "h": "d3cad1a01502",
+      "t": "Google Sheets で File、Download、Microsoft Excel の順に選び、そのファイルを GridCraft で開きます。Windows ユーザー1人から数式が欠落したという報告があるため、合計を確認し、元のファイルも残しておいてください。"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[1].sources[0]": {
+      "h": "6f15281d3e63",
+      "t": "シートのダウンロードについての Google の説明"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[1].sources[1]": {
+      "h": "a4228fd0a8ac",
+      "t": "Windows からの報告"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[2].q": {
+      "h": "de2158d0ca55",
+      "t": "GridCraft で Google Sheets のマクロを実行できますか？"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
+      "h": "f09520e53663",
+      "t": "いいえ。Google Sheets のマクロは Apps Script で記述され、Google のサーバー上で実行されます。GridCraft のドキュメントによると、独自のマクロを記録して再生できるため、マクロを改めて記録する必要があります。"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
+      "h": "abd1ee685fdb",
+      "t": "Sheets のマクロについての Google の説明"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[2].sources[1]": {
+      "h": "bbb141de89df",
+      "t": "現時点で GridCraft が対応している機能"
+    },
+    "alt:google-sheets:app:univer.intro": {
+      "h": "27ab83091e8e",
+      "t": "Univer Sheets は、ウェブアプリを開発する人向けの無料のオープンソースのスプレッドシートです。**リアルタイム編集は有料です。**"
+    },
+    "alt:google-sheets:app:univer.slides[0].alt": {
+      "h": "351d46e28291",
+      "t": "8か所の鳥の数をまとめた表と、各行の合計を出す数式がある Univer Sheets"
+    },
+    "alt:google-sheets:app:univer.slides[0].caption": {
+      "h": "60be936c2a2a",
+      "t": "テストページです。「アプリと Mod」にあるバージョンは少し見た目が異なります。"
+    },
+    "alt:google-sheets:app:univer.rev.intro": {
+      "h": "4367fe1ce137",
+      "t": "Univer Sheets は**主に開発者向けの構成要素**で、Google Sheets からチームで使う際に不足する機能の多くは有料版に含まれています。"
+    },
+    "alt:google-sheets:app:univer.rev.good[0]": {
+      "h": "587e3f31524f",
+      "t": "**開発者は自社製品に合わせて調整できます。**プラグインを書いたり、ソースを変更したり、「アプリと Mod」から小さな拡張機能である Mod を追加したりできます。"
+    },
+    "alt:google-sheets:app:univer.rev.good[1]": {
+      "h": "8aa5663faeca",
+      "t": "**日常的なツールは無料です。**Univer の無料版には数式、並べ替え、フィルタ、コメントが含まれています。Quick pivot Mod はグループごとの集計を一度作成でき、数値が変わったら再実行します。"
+    },
+    "alt:google-sheets:app:univer.rev.bad[0]": {
+      "h": "46d75debe6cf",
+      "t": "**共同作業には料金がかかります。**リアルタイム編集とバージョン履歴はどちらも有料版の機能で、月額 $99 からです。そのため、共有 Google Sheet の無料の代替にはなりません。"
+    },
+    "alt:google-sheets:app:univer.rev.bad[1]": {
+      "h": "c3fe0a9c1429",
+      "t": "**Google Sheets からダウンロードしたファイルを使うには有料版が必要です。**完成品では Excel のインポートとエクスポートが有料機能として案内されており、Google からダウンロードしたシートは Excel ファイルです。"
+    },
+    "alt:google-sheets:app:univer.rev.bad[2]": {
+      "h": "b32a94276b60",
+      "t": "**設定には根気が必要な場合があります。**ある開発者は使いにくいと感じ、ドキュメントの改善を望んでいました。"
+    },
+    "alt:google-sheets:app:univer.rev.q[0].text": {
+      "h": "9e7f746b9979",
+      "t": "使ってみたところ、とても高機能ですが、定型コードが必要なこと、ドキュメントが不足していること、中国市場向けに主に開発されているように見えることから、かなり使いにくいと感じました。"
+    },
+    "alt:google-sheets:app:univer.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:google-sheets:app:univer.rev.qa[0].q": {
+      "h": "f56bb0aae2ea",
+      "t": "Univer で Google Sheets を自分でホストできますか？"
+    },
+    "alt:google-sheets:app:univer.rev.qa[0].a": {
+      "h": "3f69dc555d25",
+      "t": "一部は可能です。オープンソース版ではスプレッドシート自体を利用できます。リアルタイム編集とバージョン履歴には有料版とそのサーバーが必要で、アカウント、ストレージ、共有機能は自分で構築します。"
+    },
+    "alt:google-sheets:app:univer.rev.qa[0].sources[0]": {
+      "h": "72ec454057a4",
+      "t": "Univer の料金"
+    },
+    "alt:google-sheets:app:univer.rev.qa[0].sources[1]": {
+      "h": "ba6c9b76c43c",
+      "t": "Univer のバージョン履歴について"
+    },
+    "alt:google-sheets:app:univer.rev.qa[1].q": {
+      "h": "c176a570fd11",
+      "t": "コードを書かずに Univer Sheets を使えますか？"
+    },
+    "alt:google-sheets:app:univer.rev.qa[1].a": {
+      "h": "a8ea7b1c111a",
+      "t": "はい。Agent-Native 版は通常のアプリとして開き、編集内容を Mac に保存します。最初から作成するシートに向いています。"
+    },
+    "alt:google-sheets:app:univer.rev.qa[1].sources[0]": {
+      "h": "c3b9c15d1592",
+      "t": "「アプリと Mod」の Univer Sheets"
+    },
+    "alt:google-sheets:app:univer.rev.qa[2].q": {
+      "h": "3d8b3133a460",
+      "t": "支払い前に Univer のリアルタイム編集を試せますか？"
+    },
+    "alt:google-sheets:app:univer.rev.qa[2].a": {
+      "h": "209f0261b926",
+      "t": "はい。開発中は、リアルタイム編集の接続を最大3つまで試せます。また、透かしなしで月に10ファイルをエクスポートできます。製品を公開した後に利用するにはライセンスが必要です。"
+    },
+    "alt:google-sheets:app:univer.rev.qa[2].sources[0]": {
+      "h": "72ec454057a4",
+      "t": "Univer の料金"
+    },
+    "alt:google-sheets:app:libreoffice.intro": {
+      "h": "4d7f1047a7ab",
+      "t": "LibreOffice Calc は、パソコンで Excel ファイルを開ける無料のスプレッドシートアプリです。Calc のファイル互換性と速度の評価は、Excel でのテストに基づいています。Google Sheets からダウンロードしたファイルは Calc で試していないため、**乗り換える前に合計を確認してください**。"
+    },
+    "alt:google-sheets:app:libreoffice.slides[0].alt": {
+      "h": "2f79dc43ed50",
+      "t": "LibreOffice Calc で開いた Project Planner ファイル"
+    },
+    "alt:google-sheets:app:libreoffice.rev.intro": {
+      "h": "158f44c30805",
+      "t": "Calc では、数式、ピボットテーブル、印刷設定を1つの無料スプレッドシートで使えます。ダウンロードしたファイルは Google のリンクと連動しなくなるため、共同作業には別の方法が必要です。"
+    },
+    "alt:google-sheets:app:libreoffice.rev.good[0]": {
+      "h": "01e1eed9c122",
+      "t": "**ワープロやスライド作成アプリも含むオフィススイートを無料で使えます**。"
+    },
+    "alt:google-sheets:app:libreoffice.rev.good[1]": {
+      "h": "f3dcb99f8d02",
+      "t": "**日常的な作業に必要な機能がそろっています。**LibreOffice のドキュメントでは、数式、並べ替えとフィルタ、行や列の固定、条件付き書式、ピボットテーブル、印刷設定が説明されています。"
+    },
+    "alt:google-sheets:app:libreoffice.rev.good[2]": {
+      "h": "18e9867079e0",
+      "t": "**日付への変換は起こりにくいです。**テストでは、部品番号 1-2 は Calc でテキストのままでした。"
+    },
+    "alt:google-sheets:app:libreoffice.rev.bad[0]": {
+      "h": "7f05c9cc08c8",
+      "t": "**Google Sheets のような共有リンクはありません。**複数人で共有ファイルを編集できますが、変更がまとまるのは各自が保存したときだけです。Google のリンクを使う人には、あなたのコピーは表示されません。"
+    },
+    "alt:google-sheets:app:libreoffice.rev.bad[1]": {
+      "h": "69a31f3693b0",
+      "t": "**先頭のゼロが削除されます。**テストでは、Calc がコード 00123 を 123 に変換しました。先頭がゼロのコードは確認してください。"
+    },
+    "alt:google-sheets:app:libreoffice.rev.bad[2]": {
+      "h": "fd7ea7d033de",
+      "t": "**スマートフォンで使えるのは閲覧機能で、完全な編集機能ではありません。**LibreOffice 公式の Android アプリは主に閲覧用ですが、LibreOffice をベースにした Collabora Office なら iPhone と Android で編集できます。"
+    },
+    "alt:google-sheets:app:libreoffice.rev.q[0].text": {
+      "h": "998091e9d976",
+      "t": "私の用途は主に科学関連ですが、問題なく使えています。リボンにどうしても慣れなかったので Calc のほうが使いやすく、動作もずっと速いです。"
+    },
+    "alt:google-sheets:app:libreoffice.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:google-sheets:app:libreoffice.rev.q[1].text": {
+      "h": "9b58861202fe",
+      "t": "Calc は Excel の廉価版です。大量の行を扱うと遅く、クラッシュしやすいと感じました（Office は意外と安定しています）。"
+    },
+    "alt:google-sheets:app:libreoffice.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[0].q": {
+      "h": "fab940d9b765",
+      "t": "Google Sheet を LibreOffice Calc に移すにはどうすればよいですか？"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[0].a": {
+      "h": "979d215342b5",
+      "t": "Google Sheets で「ファイル」、「ダウンロード」、「Microsoft Excel」の順に選び、そのファイルを Calc で開きます。共有、バージョン履歴、Apps Script は Google 側に残るため、合計を確認するまでは Google の元ファイルを残してください。"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[0].sources[0]": {
+      "h": "6f15281d3e63",
+      "t": "シートのダウンロードについて Google の説明"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[0].sources[1]": {
+      "h": "b7a72b8b24d8",
+      "t": "Microsoft Office ファイルについて LibreOffice の説明"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[1].q": {
+      "h": "ee95a707fd09",
+      "t": "LibreOffice Calc で Google Sheets のマクロを実行できますか？"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[1].a": {
+      "h": "607c8aeb0419",
+      "t": "**いいえ。**Google Sheets のマクロは Apps Script を使い、Google のサーバー上で動作します。自動化処理は Calc 用に作り直す必要があります。"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[1].sources[0]": {
+      "h": "abd1ee685fdb",
+      "t": "Sheets のマクロについて Google の説明"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[1].sources[1]": {
+      "h": "b7a72b8b24d8",
+      "t": "Microsoft Office ファイルについて LibreOffice の説明"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[2].q": {
+      "h": "086656bdeeac",
+      "t": "Calc でコードが日付に変わりますか？"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[2].a": {
+      "h": "3414eaccc52c",
+      "t": "Excel との比較テストでは、Calc は MAR1 と 1-2 のどちらもテキストのまま保持しました。"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[2].sources[0]": {
+      "h": "978b58c6b1a9",
+      "t": "Excel との比較テスト"
+    },
+    "alt:google-sheets:out:libreoffice.action": {
+      "h": "d3a99680ea77",
+      "t": "LibreOffice Calc を見る"
+    },
+    "alt:google-sheets:compat.heading": {
+      "h": "e718b63697f7",
+      "t": "ダウンロード後も使えるものは？"
+    },
+    "alt:google-sheets:compat.body": {
+      "h": "63c1c913116d",
+      "t": "**個人用のシートは、合計を確認してから移してください。**Excel 形式でダウンロードすると、共有、バージョン履歴、Apps Script マクロは Google 側に残ります。\n\nファイル互換性の評価は Excel ブックを使ったテストに基づいているため、Google Sheets の数式が維持されるかどうかは分かりません。"
+    },
+    "alt:google-sheets:compat.evidence": {
+      "h": "6f15281d3e63",
+      "t": "シートのダウンロードについて Google の説明"
+    },
+    "alt:google-sheets:compat.table.takeaway": {
+      "h": "cd288fb3e44d",
+      "t": "Google の元ファイルを削除する前に、コピーの合計を確認してください。"
+    },
+    "alt:google-sheets:compat.table.caption": {
+      "h": "405f414d93fd",
+      "t": "GridCraft のコマンドラインツールでは、公開されている Excel ブック10個のうち8個を正しく開けました。確認したのはファイルを開くところまでです。「入手」でインストールされるのはウェブ版です。別のテストでは、Excel ブック20個のうち7個が Calc で正しく表示され、編集内容を保持して Excel に戻せました。どちらのファイル互換性評価も、Google Sheets からダウンロードしたファイルを対象としていません。"
+    },
+    "alt:google-sheets:compat.table.col[0]": {
+      "h": "c17f995c71bf",
+      "t": "Excel 形式でのダウンロード"
+    },
+    "alt:google-sheets:compat.table.col[1]": {
+      "h": "d716f23d6e37",
+      "t": "リアルタイム共有"
+    },
+    "alt:google-sheets:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "確認できたこと"
+    },
+    "alt:google-sheets:compat.table.row[0].c[0]": {
+      "h": "148c3ce87399",
+      "t": "開けます。一部の数式は更新されません"
+    },
+    "alt:google-sheets:compat.table.row[0].c[1]": {
+      "h": "ad744f13a564",
+      "t": "リアルタイム編集はできません"
+    },
+    "alt:google-sheets:compat.table.row[0].c[2]": {
+      "h": "918faa1453a9",
+      "t": "更新が必要な数式は書き直してください。値を変更しても QUERY、ARRAYFORMULA、SPLIT の結果は古いままでした。2つの条件を指定した FILTER は、警告なしに誤った合計を出しました。降順で並べ替えると SORT はエラーを返しました。"
+    },
+    "alt:google-sheets:compat.table.row[1].c[0]": {
+      "h": "f743ef6fa94d",
+      "t": "無料版にはありません"
+    },
+    "alt:google-sheets:compat.table.row[1].c[1]": {
+      "h": "aca08c5b4a2b",
+      "t": "有料版のみ"
+    },
+    "alt:google-sheets:compat.table.row[1].c[2]": {
+      "h": "5799094b21a9",
+      "t": "Excel ファイルの開封と保存は有料機能です。無料版は、最初から作成するシートに向いています。"
+    },
+    "alt:google-sheets:compat.table.row[2].c[0]": {
+      "h": "209f3e632081",
+      "t": "Excel ファイルは別途テスト"
+    },
+    "alt:google-sheets:compat.table.row[2].c[1]": {
+      "h": "5a37c219931c",
+      "t": "共有ファイル、変更を保存"
+    },
+    "alt:google-sheets:compat.table.row[2].c[2]": {
+      "h": "d65294150c3f",
+      "t": "Google Sheets でスプレッドシートを Microsoft Excel ファイルとしてダウンロードし、.xlsx ファイルを Calc で開きます。共有、変更履歴、Apps Script は Google の元ファイルに残るため、合計と保存したコピーを確認してください。"
+    },
+    "alt:google-sheets:cred[0].text": {
+      "h": "cc5f9137f98e",
+      "t": "Univer Sheets の画面: テストページです。「アプリと Mod」にあるバージョンは少し見た目が異なります。"
+    },
+    "alt:google-sheets:cred[1].text": {
+      "h": "ca0584aff9a2",
+      "t": "Excel テンプレート: Microsoft"
+    },
+    "cmp:google-sheets:gridIntro": {
+      "h": "2cca75cea4c7",
+      "t": "4つとも数式、並べ替え、フィルタリングに対応しています。共同作業をするなら、**Google Sheets では入力中に変更が表示されます。** LibreOffice Calc では、共有ファイルを保存すると編集内容が反映されます。"
+    },
+    "cmp:google-sheets:takeaway": {
+      "h": "2cbbe36a334f",
+      "t": "ファイルを1人で管理するなら、GridCraft または Calc を試してみてください。**共有リンク、権限、変更履歴が必要なら Sheets を使い続けましょう。**"
+    },
+    "cmp:google-sheets:method": {
+      "h": "31dbfa37df12",
+      "t": "Google のリリースノートには、更新が全ユーザーに届いた時期が記載されていないことがあるため、Google Sheets の1年分のリリース日をすべて確認できませんでした。\n\n機能については、各プロジェクトのドキュメントとアプリの実際の使用結果をもとにしています。GridCraft の Mac アプリでピボットテーブルを作成しました。GridCraft のコマンドラインツールで数式を確認しました。ブラウザー上でスクリプトを使い、Univer Sheets 1.6.3 の数式、並べ替え、フィルタリングを確認しました。2026年12月24日に、Get からインストールできる版で日付、通貨、色、罫線の書式を設定しました。同日、Agent-Native Desktop 0.2.2068 と Chrome で、GridCraft 0.20.0 のウェブ版から印刷を試しました。その他の機能はドキュメントを参照しています。Univer は Excel のインポートとエクスポートを有料機能として案内しています。スコアは、アプリが対応する項目の割合です。一部対応、または Mod による対応は半分として数えています。90以上はA、75以上はB、50以上はCです。Univer Sheets の機能評価はDからCに上がりました。開発元が有料の商用版で提供している機能に、現在は半分の点数を付けているためです。無料版に変更はありません。\n\nGridCraft は2026年10月に初版が公開されました。開発評価は、1か月分を対象にしています。\n\n開発元の無料パッケージから Univer Sheets 1.6.3 を組み立て、すべてのメニューを開きました。Google Sheets からダウンロードしたものを含め、Excel ファイルを開いたり保存したりする項目はありませんでした。最初の確認では小さな矢印を4つ見落としていたため、2回確認しました。キーボードショートカットやサイドパネル、シートへのファイルのドロップは試していません。Get からインストールできる版には、無料の部分が4つ追加されています。その版で Excel ファイルを試してはいませんが、開発元が公開している同じバージョンのコードを調べたところ、Excel ファイルを開いたり保存したりする方法は見つかりませんでした。\n\nLibreOffice Calc の互換性と速度の評価は、Excel との比較に基づいています。スクリプトを使って公開されている Excel ブック20個を Calc で編集、保存しました。Calc で正しく表示され、編集内容を保ったまま Excel でも正しく表示されたのは7個でした。120,000行のブックで、Calc と Excel、GridCraft の速度を計測しました。Google Sheets の速度計測や、Google Sheets からダウンロードしたファイルを Calc で試すことはしていません。\n\nここでの GridCraft の互換性評価は、ファイルを開く機能のみを対象にしています。コマンドラインツールで公開されている Excel ブック10個を開いたところ、8個はシート名とセルの内容が正しく表示されました。Google Sheets に戻すためのコピーの保存は試していません。\n\n数式の確認には、Google Sheets が Excel ダウンロード用に数式を保存する方法に合わせた、小さなブックを作りました。GridCraft のコマンドラインツールでブックを開き、数値を1つ変更して保存しました。SUM と条件が1つの FILTER は、新しい答えを返しました。QUERY と ARRAYFORMULA も変わるはずでしたが、以前の答えのままでした。2つ目のファイルでは、SPLIT は以前の答えのまま、条件が2つの FILTER は合計を誤り、降順の SORT はエラーになりました。数式が更新されなかったことや誤った合計について、GridCraft は警告を表示しませんでした。ライブの IMPORTRANGE は試していません。GridCraft のドキュメントによると、このような数式は保存済みの値を保ちます。警告が表示されないことについての報告は、バージョン 0.20.0 の公開後、2026年12月17日に対応済みとして閉じられました。そのため、後のバージョンでは知らせてくれる可能性があります。\n\n直近12か月までのうち、日付付きのアプリリリースがあった月の割合を数えています。記録がすべてそろっている必要があります。公開から6か月未満のアプリには、初回リリース後、2週間以上の間隔をあけて2回以上の公開アップデートも必要です。Univer Sheets は、所属するプロジェクトの一部として数えています。グラフはコードの変更を示すもので、スコアには影響しません。\n\n各アプリのユーザー評価の情報源は、ユーザーからの評価とともに記載しています。評価は、肯定的な内容の割合です。賛否が分かれる内容は半分として数えています。Google Sheets の iPhone および iPad アプリのレビューは数えていません。GitHub は問題の報告に使われるため、投稿内容が引用として載ることはありますが、評価には加算されません。\n\nこのページのユーザーレビューの分類には Gemini モデルを使用しました。開発元の Google は Google Sheets も開発しています。\n\nGoogle Sheets は Google LLC の商標です。このガイドは Google から承認を受けておらず、Google との提携もありません。"
+    },
+    "cmp:google-sheets:row:cell-formulas.note": {
+      "h": "df76749627bd",
+      "t": "4つともスプレッドシートの数式に対応しています。QUERY や GOOGLETRANSLATE などの関数は Google Sheets 独自のものです。GridCraft には FILTER と SORT がありますが、コマンドラインツールでは、Google Sheets 用に書かれた数式の一部が誤った答えやエラーを返しました。Univer Sheets では、小さなリストにある9つの数式が正しい答えを返しました。"
+    },
+    "cmp:google-sheets:row:format-cells.note": {
+      "h": "843f7e2c703d",
+      "t": "4つとも数値、日付、通貨の書式を設定でき、セルの色や罫線も設定できます。"
+    },
+    "cmp:google-sheets:row:freeze-panes.note": {
+      "h": "ae35ff6032e2",
+      "t": "4つとも、スクロール中に見出し行と最初の列を固定できます。Google Sheets では「表示」メニューから、現在の行まで固定できます。"
+    },
+    "cmp:google-sheets:row:several-sheets.note": {
+      "h": "93f67666d056",
+      "t": "4つとも、別のシートのセルを数式で参照できます。たとえば、集計シートで1月シートの売上を合計できます。"
+    },
+    "cmp:google-sheets:row:sorting-and-filtering.note": {
+      "h": "5241574af388",
+      "t": "Google Sheets にはフィルタ表示もあり、チームメンバーに見える内容を変えずにリストを絞り込めます。GridCraft では、行を削除する前にフィルタを解除してください。Univer Sheets では、フィルタで非表示になった行は削除されませんでした。"
+    },
+    "cmp:google-sheets:row:conditional-formatting.note": {
+      "h": "a8416b2bb18b",
+      "t": "4つとも、セルの値が指定した数値を超えたときに、背景色を変更できます。"
+    },
+    "cmp:google-sheets:row:charts.note": {
+      "h": "b2d11b410bec",
+      "t": "GridCraft では通常のグラフを作成できます。ドキュメントによると、誤差範囲は追加できません。Univer Sheets のグラフ機能は有料の商用版に限られます。Calc では通常のグラフを作成できますが、Excel ファイルのテストではパレート図が空白のままでした。"
+    },
+    "cmp:google-sheets:row:pivots.note": {
+      "h": "7c9c78c7df82",
+      "t": "ピボットテーブルを使うと、長いリストをグループごとに集計できます。GridCraft の Mac アプリで簡単なピボットテーブルを作成したところ、合計は正しく表示されました。GridCraft は計算アイテムに対応していません。Univer Sheets では Quick pivot Mod を使って、一度限りの集計表を作成できます。"
+    },
+    "cmp:google-sheets:row:excel-files.note": {
+      "h": "80d034172cac",
+      "t": "Google Sheets では、Drive 内の Excel ファイルを編集し、同じ形式で保存できます。Univer の開発元が提供する Excel のインポートとエクスポートは、有料の商用版に限られます。"
+    },
+    "cmp:google-sheets:row:live-coauthoring.note": {
+      "h": "e106b8dbde76",
+      "t": "Google Sheets では、入力中に編集内容が表示されます。Univer Sheets でこの機能を使えるのは、有料の商用版のみです。Calc では共有ファイルを複数人で編集できますが、編集内容が反映されるのは保存時です。"
+    },
+    "cmp:google-sheets:row:print-sheet.note": {
+      "h": "64502e185c62",
+      "t": "GridCraft では、印刷範囲、向き、拡大縮小を設定できます。Agent-Native Desktop では「印刷」を押しても何も起きませんでしたが、同じウェブ版で Chrome からは印刷画面が開きました。Univer Sheets の印刷機能は有料版に限られます。Google Sheets では範囲と向きを選べます。拡大縮小を設定できるかは確認できていません。"
+    },
+    "cmp:google-sheets:row:cell-comments.note": {
+      "h": "138fa1b0f77d",
+      "t": "Calc ではセルにコメントを付けられます。返信を確認できたのは Google Sheets、GridCraft、Univer Sheets のみでした。Google Sheets ではチームメンバーにすぐ表示されます。GridCraft では、誰かに送るまでファイル内に残ります。"
+    },
+    "cmp:google-sheets:row:version-history.note": {
+      "h": "42a8a6426b9c",
+      "t": "Google Sheets では以前のバージョンを開いて復元できます。Univer Sheets でこの機能を使えるのは、有料の商用版のみです。GridCraft では、作業に合わせてコピーを保存してください。Calc では「File」>「Versions」を選ぶと、あとで開けるバージョンを保存できます。バージョンは自分で保存する必要があります。"
+    },
+    "cmp:google-sheets:row:data-from-another-spreadsheet.note": {
+      "h": "93039c63bc18",
+      "t": "Google Sheets では IMPORTRANGE を使うと、シートを開いている間に更新されます。GridCraft は対応しておらず、Google からのファイルには最後の値が残ります。Univer Sheets では、開発者が2つのスプレッドシートを読み込み、数式でリンクできます。Calc では、別のブックの名前付き範囲を、指定した間隔で再読み込みできます。"
+    },
+    "cmp:google-sheets:row:macros-and-scripts.note": {
+      "h": "a48fba443a4d",
+      "t": "Google Sheets ではマクロを記録したり、自分で書いたスクリプトを実行したりできます。ドキュメントによると、GridCraft では独自のマクロを記録して再生できますが、Google のマクロは実行できません。Univer Sheets には記録機能やスクリプトエディターはありませんが、開発者はコードで操作できます。Calc は独自のマクロを記録できますが、Google Apps Script は実行できません。"
+    },
+    "cmp:google-sheets:row:phone-app.note": {
+      "h": "71021a9f5608",
+      "t": "Google Sheets には iPhone、iPad、Android 向けアプリがありますが、スマートフォンでは使いにくいという声もありました。Android 版 LibreOffice Viewer では、試験的な編集機能を利用できます。GridCraft と Univer Sheets にはスマートフォン向けアプリがありません。"
+    },
+    "cmp:google-sheets:fb[0].love": {
+      "h": "7fe0e958c8b5",
+      "t": "**シートをほかの人と共有できる点が好評です**。タスクや予算、旅行の計画に使う人もいます。インストールや手動での保存が不要な点を気に入っている人もいます。"
+    },
+    "cmp:google-sheets:fb[0].miss": {
+      "h": "55e17c98e66e",
+      "t": "**大きなシートでは動作が遅くなる**、クラッシュする、自動化に制限がある、Gemini が間違えるといった報告があります。"
+    },
+    "cmp:google-sheets:fb[0].q[0].text": {
+      "h": "622cc9b97037",
+      "t": "…複数人でデータを扱うなら、google sheets のほうがずっと使いやすい。簡単で、いつでもちゃんと動く。"
+    },
+    "cmp:google-sheets:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:google-sheets:fb[1].love": {
+      "h": "32d238c7d804",
+      "t": "**日常的なスプレッドシートの作業に対応している**点です。速いと評価する人もいます。"
+    },
+    "cmp:google-sheets:fb[1].miss": {
+      "h": "b51d4b6c3c27",
+      "t": "**まだ使えない Excel の機能**や、一覧に表示されないフォントが不満として挙がっています。大きなファイルでは遅くなったり、ウィンドウが固まったりするという声もあります。作業内容を失った人もいました。"
+    },
+    "cmp:google-sheets:fb[1].q[0].text": {
+      "h": "9b484f1bab27",
+      "t": "gridcraft を使ってみたら、自分の用途ではとてもよく動きました。"
+    },
+    "cmp:google-sheets:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:google-sheets:fb[2].love": {
+      "h": "885598f6cf7b",
+      "t": "これを使って開発している人の1人は、**とても高機能**だと評価しています。"
+    },
+    "cmp:google-sheets:fb[2].miss": {
+      "h": "89e671744d23",
+      "t": "同じ開発者は、使いにくく、**ドキュメントをもっと充実させてほしい**とも述べています。"
+    },
+    "cmp:google-sheets:fb[2].q[0].text": {
+      "h": "9e7f746b9979",
+      "t": "使ってみた感想としては、とても高機能ですが、定型コードが多いこと、ドキュメントが不足していること、主に中国市場向けに開発されているように見えることから、かなり使いにくいです。"
+    },
+    "cmp:google-sheets:fb[2].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:google-sheets:fb[3].love": {
+      "h": "c70f50853441",
+      "t": "Calc は**日常的なスプレッドシートの作業**に使われており、Excel ファイルを開けるという声があります。"
+    },
+    "cmp:google-sheets:fb[3].miss": {
+      "h": "e6f821656e13",
+      "t": "**Excel の機能が足りない**という声もあります。大きなシートで動作が遅くなったり、クラッシュしたりするという報告もありました。"
+    },
+    "cmp:google-sheets:trial.scope": {
+      "h": "9117e50be8a9",
+      "t": "Google Sheets では A28 への移動に **13.65 ms**、ローカル版の Agent-Native Univer Sheets では **23.8 ms** かかりました。30個の名前の選択には、Google Sheets で約25 ms、Univer で22 msかかりました。このわずかな差は、選択操作のみを対象としています。"
+    },
+    "cmp:google-sheets:trial.metric": {
+      "h": "30227949a625",
+      "t": "Google Sheets と Univer Sheets でのセル選択"
+    },
+    "cmp:google-sheets:trial.summary": {
+      "h": "692a6607d75e",
+      "t": "どちらのエディターでも、**同じ30個の名前が同じ順番で選択されました**。別の数式テストでは、Google Sheets と Univer Sheets Core が同じ8つの合計を返しました。"
+    },
+    "cmp:google-sheets:trial.method": {
+      "h": "bb6cab408801",
+      "t": "2026年12月21日 · M4 Max · Chrome 159.0.8154.113。Google の一般公開されているクラス一覧を閲覧専用モードで開き、Agent-Native 版 Univer Sheets 1.6.3 では同じ186個のセルを Chrome で読み込みました。ウォームアップ後、各タスクを6組ずつ交互に実施しました。A1 から、名前ボックスに A28 と入力した後に Enter を押すまでを計測しました。A2 からは Command-Shift-Down を計測しました。画面上に想定したアドレスが表示され、グリッドにフォーカスが戻るまでを計測し、選択された行とコピーしたテキストを確認しました。24回すべてで合格しました。数式のテストは別に行っています。2026年12月19日 · M4 の Chrome で Google Sheets、M5 Pro で Univer Sheets Core 1.6.3。両方のテストでは最初に貼り付けを行いました。Sheets では確認用に54個のセルをコピーし、Univer では合計を直接読み取りました。コンピューターが異なること、スクリプトによる待機時間、バックグラウンドの負荷があることから、これらの数式処理時間は比較できません。ブックのインポートとエクスポートは試していません。2026年12月20日には、Univer Sheets 1.6.3 を M2 Pro で使い、スクリプトによる貼り付けと数式の更新を追加で6組計測しました。キャンバスに想定した値が表示されるまでを計測しました。12枚すべてで合計が80増えました。共有の M5 Pro での別のテストでは、Univer を音声エディターと同時に実行しました。どちらの表のサイズでも、貼り付けたセル、数式の結果、取り消しを確認しました。"
+    },
+    "cmp:google-sheets:add[0].scope": {
+      "h": "309a8d33f8ff",
+      "t": "3つの作業を4回ずつ計測、25,000行 · Linux · 2026年12月26日"
+    },
+    "cmp:google-sheets:add[0].summary": {
+      "h": "c287fa96ad17",
+      "t": "Linux では、3つすべての作業で GridCraft のほうが高速でした。25,000行の貼り付けには、Univer Sheets で約2秒、GridCraft で0.7秒かかりました。数式の下方向へのコピーは約1.4秒と0.7秒、値を1つ変更した後の再計算は約1.2秒と0.7秒でした。"
+    },
+    "cmp:google-sheets:add[0].method": {
+      "h": "b4024a44e3da",
+      "t": "2026年12月26日、同じ Linux コンピューター（8コア、メモリ32 GB）で、Chrome for Testing 159.0.8154.112 を使い、Univer Sheets 1.7.0 と GridCraft 0.20.0 の時間を計測しました。アプリは一度に1つずつ、空の新規プロファイルを使った表示中のブラウザーウィンドウで実行しました。各アプリで各作業を4回ずつ行い、アプリを交互に切り替えました。貼り付けでは、空のシートにテキスト25,000行を入力しました。下方向へのコピーでは、Ctrl+D を使い、2行目から25,001行目まで数式 =D2*E2*$H$1 をコピーしました。再計算では値を1つ変更し、25,000行すべてで3列に連なる数式の処理が終わるまで待ちました。各作業の最後の行を含め、すべての結果を別途計算した値と照合しました。貼り付けやキーを押してから、画面の表示が最後に変わるまでを計測しました。画面を300 msごとにスクリーンショットで記録し、画面が3秒間変わらなかった場合、変化しない画面の最初のスクリーンショットで計測を止めました。この3秒間は時間に含めていません。スクリーンショット1回につき最大51 msかかったため、計測時間は最大約351 ms長くなる可能性があります。各アプリの各作業には、減点なしの0.1秒を加えています。少なくとも1回は片方のアプリが1秒以上かかった場合に、その作業を採点対象とします。練習計測ですでに Univer Sheets の動作が遅いとわかっていたため、「下方向へコピー」を選びました。このサイズでは、両方のアプリで並べ替えに1秒もかかりませんでした。また、この版の Univer Sheets には検索と置換がないため、どちらも採点対象にしていません。テストでは GridCraft が120,000行の貼り付けを完了できませんでしたが、Univer Sheets は120,000行すべてを正しく貼り付けました。作業の完了は、画面に表示された内容で判断しています。すべての作業で4回とも採点対象となり、除外した回はありません。"
+    },
+    "cmp:google-sheets:add[0].gn[Univer Sheets]": {
+      "h": "6eeb29678036",
+      "t": "この評価は境界に近い結果です。計測が約0.35秒遅れて止まる可能性があります。影響を受けた計測時間によっては、Univer Sheets の評価がDになるか、再計算が速すぎて採点対象にならず、速度評価が付かない場合があります。"
+    },
+    "cmp:google-sheets:add[0].gn[GridCraft]": {
+      "h": "b66b925c982c",
+      "t": "このページでは、GridCraft は Excel との比較で得た速度評価を採用しています。今回の Linux テストでは、3つすべての作業で GridCraft のほうが高速でした。GridCraft 自体の貼り付けと下方向へのコピーの計測時間は、20%を超えてばらつきました。"
+    },
+    "cmp:google-sheets:qa[0][0]": {
+      "h": "675c8ccc8491",
+      "t": "Google Sheets に代わる無料アプリでおすすめは？"
+    },
+    "cmp:google-sheets:qa[0][1]": {
+      "h": "3a7df5ba22a8",
+      "t": "**1人で使うなら GridCraft です。** 移行するスプレッドシートは1つずつ確認してください。GridCraft では見た目が変わることがあります。チームで使うなら、すでに無料で利用できる Google Sheets は代わりを見つけにくいでしょう。独自のツールを開発するなら、Univer Sheets を検討してください。"
+    },
+    "cmp:google-sheets:qa[0][2]": {
+      "h": "bebed331b4f3",
+      "t": "GridCraft を入手"
+    },
+    "cmp:google-sheets:qa[1][0]": {
+      "h": "effda9384632",
+      "t": "シートを移行すると何が引き継がれない？"
+    },
+    "cmp:google-sheets:qa[1][1]": {
+      "h": "ac08fd811887",
+      "t": "**共有、以前のバージョン、Apps Script は元のファイルに残ります。** Google 独自の数式では古い結果が残ることがあり、GridCraft のコマンドラインツールでは一部の FILTER と SORT の数式が正しく動きませんでした。"
+    },
+    "cmp:google-sheets:qa[1][2]": {
+      "h": "f91b5c4b7c07",
+      "t": "Google Sheets でファイルをダウンロードする方法"
+    },
+    "cmp:google-sheets:qa[2][0]": {
+      "h": "eb05006f0fec",
+      "t": "動作の遅い Google Sheet は GridCraft なら速くなる？"
+    },
+    "cmp:google-sheets:qa[2][1]": {
+      "h": "95ceb8011fd6",
+      "t": "**Google Sheets の速度は計測していないため、速さだけを理由に乗り換えるのはおすすめできません。** ここでの速度評価は Excel ブックを使った結果です。また、大きなファイルでは GridCraft の動作が遅くなったり、固まったりするという声もあります。\n\nExcel 形式のコピーをダウンロードし、待ち時間だけでなく合計も確認してください。"
+    },
+    "cmp:google-sheets:qa[2][2]": {
+      "h": "bebed331b4f3",
+      "t": "GridCraft を入手"
+    },
+    "cmp:google-sheets:qa[3][0]": {
+      "h": "a9380d459423",
+      "t": "GridCraft でチームが一緒に編集できる？"
+    },
+    "cmp:google-sheets:qa[3][1]": {
+      "h": "b4002a42570e",
+      "t": "**できません。** 一度にファイルを編集できるのは1人で、共有リンクもありません。"
+    },
+    "cmp:google-sheets:qa[3][2]": {
+      "h": "e51a74eb9261",
+      "t": "GridCraft でまだできないこと"
+    },
+    "cmp:google-sheets:qa[4][0]": {
+      "h": "80c8d3a00441",
+      "t": "Excel を選ぶほうがよいのはどんなとき？"
+    },
+    "cmp:google-sheets:qa[4][1]": {
+      "h": "2de95dc4c64c",
+      "t": "Google 以外の環境でリアルタイム編集が必要なら、Excel が向いている場合があります。Excel on the web は無料で、複数人が同時に編集できますが、共有ファイルは Microsoft のクラウドに保存されます。デスクトップアプリは有料です。"
+    },
+    "cmp:google-sheets:qa[4][2]": {
+      "h": "66c77e2f27a5",
+      "t": "Excelの代替アプリを比較"
+    },
+    "cmp:google-sheets:qa[5][0]": {
+      "h": "a992f1039602",
+      "t": "どのパソコンで使えますか？"
+    },
+    "cmp:google-sheets:qa[5][1]": {
+      "h": "a98600c80a78",
+      "t": "Google Sheetsは最新のブラウザで使えるほか、iPhoneとAndroid向けのアプリもあります。CalcとGridCraftは、Windows、Mac、Linux向けのデスクトップアプリを提供しています。\n\nUniver Sheetsはブラウザで使えます。Agent-Nativeでは、MacでUniverを利用でき、GridCraftのウェブエディターをインストールできます。"
+    },
+    "cmp:google-sheets:qa[5][2]": {
+      "h": "c17c11ee8f82",
+      "t": "Univer Sheetsを入手"
+    },
+    "cmp:google-sheets:link[0]": {
+      "h": "f50a1f14f39f",
+      "t": "Google Sheets：シートの操作"
+    },
+    "cmp:google-sheets:link[1]": {
+      "h": "1425f7cd4ac3",
+      "t": "Google Sheets：数式の入力"
+    },
+    "cmp:google-sheets:link[2]": {
+      "h": "618c6229acd1",
+      "t": "Univer Sheets：選択範囲を固定するコマンド"
+    },
+    "gr:alternatives/google-sheets:Google Sheets:Compatibility.s": {
+      "h": "a3729e13b5f4",
+      "t": "スクリプトがGoogle Drive上の自分たちのファイルだけを削除することを確認できなかったため、ファイルのテストは繰り返しませんでした。"
+    },
+    "gr:alternatives/google-sheets:Google Sheets:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/google-sheets:Google Sheets:Development.s": {
+      "h": "6604a4deca69",
+      "t": "Google Sheetsの更新履歴を、日付入りの完全な記録としてウェブ上で確認できませんでした。"
+    },
+    "gr:alternatives/google-sheets:Google Sheets:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:alternatives/google-sheets:Google Sheets:Performance.s": {
+      "h": "ca2f4ed89c41",
+      "t": "これらのアプリを公平に計測する方法が見つかりませんでした。Google SheetsはGoogleのサーバーを利用するため、計測時間にはインターネット接続の速度も一部反映されます。"
+    },
+    "gr:alternatives/google-sheets:Google Sheets:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/google-sheets:Univer Sheets:User feedback.s": {
+      "h": "ced0289ac6a9",
+      "t": "Univerのスプレッドシートエディターについて、実際に使った人の意見を10件未満しか確認できなかったため、ユーザーからの評価は付けていません。"
+    },
+    "gr:alternatives/google-sheets:Univer Sheets:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "評価に必要な報告が不足しています"
+    }
+  }
+}

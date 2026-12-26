@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "61450dc4a2bf",
-      "t": "녹, 긁힘, 닳은 가죽을 3D 모델에 바로 칠하는 건 즐겁고 Substance 3D Painter가 그걸 일상으로 만들었어요. 가격이 사람들을 찾게 만드는 이유예요."
+      "h": "d558cd823de8",
+      "t": "**익숙한 레이어와 마스크로 새 모델을 페인팅하려면 TextureCraft를 사용해 보세요.** 기존 작업을 수정할 때는 Painter를 계속 사용하세요. 이 대안 중 어느 것도 SPP 프로젝트를 열지 못했습니다."
     },
     "alt:substance-3d-painter:overview": {
-      "h": "ce2645d285bc",
-      "t": "TextureCraft는 재료, 모델, 레이어를 Painter 사용자가 기대하는 곳에 두지만 아직 초기고 파일 형식이 바뀔 수 있어요. ArmorPaint는 $19 일회성이고 1.0을 넘었어요. Material Maker는 재료를 먼저 만들고 칠은 둘째예요. 기존 Painter 프로젝트는 세 대안 중 어느 것도 SPP 파일을 꼽지 않아 Painter에서만 편집 가능으로 남아요."
+      "h": "c40d2ce5a2cf",
+      "t": "TextureCraft의 프로젝트 형식은 바뀔 수 있으니 완성된 이미지도 내보내세요. 바로 사용할 수 있는 ArmorPaint 앱은 $19이며, 직접 재료를 만들고 싶은 아티스트에게는 Material Maker가 잘 맞습니다."
     },
     "alt:substance-3d-painter:orig.intro": {
       "h": "e7fbac1fa690",
@@ -113,8 +113,8 @@
       "t": "**AI 에이전트도 도울 수 있어요.** TextureCraft 가이드는 에이전트가 맵 베이크, 레이어 추가, 칠하기, 내보내기를 할 수 있다고 해요. 같은 방식으로 마칠 상자 30개가 있다면 도움이 돼요."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
-      "h": "378b4b69a1b8",
-      "t": "**모델이 안 열리면 File > New Project를 써 보세요.** Mac TextureCraft 0.7.3에서 바로 열기 실패한 OBJ 파일에 그게 작동했어요."
+      "h": "c49b1e427a11",
+      "t": "**모델이 열리지 않으면 File > New Project를 사용해 보세요.** Mac에서 TextureCraft로 OBJ 파일을 바로 열지 못했을 때 이 방법으로 해결했습니다."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
       "h": "fc37fe987b90",
@@ -153,8 +153,8 @@
       "t": "TextureCraft 문서"
     },
     "alt:substance-3d-painter:app:armorpaint.intro": {
-      "h": "7947ce629bf2",
-      "t": "2026년 버전 1.0에 닿은 오픈소스 칠하기 앱으로, 소스에서 빌드하면 무료고 완성 앱은 $19예요."
+      "h": "bd7802a88770",
+      "t": "ArmorPaint에서는 모델에 직접 페인팅할 수 있습니다. 한 번에 $19를 내고 구매하거나 직접 빌드하면 무료로 사용할 수 있습니다."
     },
     "alt:substance-3d-painter:app:armorpaint.good": {
       "h": "ddab9fff66f6",
@@ -193,8 +193,8 @@
       "t": "**텍스처 타일은 하나의 해상도를 공유해요.** 그 타일만 해상도를 올려 캐릭터 전체보다 얼굴에 세부 사항을 더 줄 수는 없어요."
     },
     "alt:substance-3d-painter:app:armorpaint.rev.bad[1]": {
-      "h": "a96c2decb3bc",
-      "t": "**가장자리 닳음은 추가 단계가 걸려요.** Linux ArmorPaint에서 신발 가장자리를 밝히려면 표면 맵을 베이킹해 마스크로 썼어요."
+      "h": "ba35f7d1d3d4",
+      "t": "**엣지 마모에는 추가 단계가 필요합니다.** ArmorPaint에서 신발의 가장자리를 밝게 만들기 위해 표면 맵을 베이크한 다음 마스크로 사용했습니다."
     },
     "alt:substance-3d-painter:app:armorpaint.rev.q[0].text": {
       "h": "a52b9e6f4275",
@@ -353,8 +353,8 @@
       "t": "Designer 재료는 여기서 슬라이더를 유지해요. Adobe는 Substance 3D Collection을 팔고 Steam은 2027년 3월까지 업데이트 일회성 2026 구매를 꼽아요."
     },
     "alt:substance-3d-painter:compat.table.row[1].c[0]": {
-      "h": "f626e882057e",
-      "t": ".spp를 읽을 수 없음"
+      "h": "4562eafefbaf",
+      "t": "12개 중 0개 열림"
     },
     "alt:substance-3d-painter:compat.table.row[1].c[1]": {
       "h": "c2c3760af8ce",
@@ -365,8 +365,8 @@
       "t": "제작자는 텍스처 맵 폴더가 채움 레이어 1개로 가져오며 원본 레이어와 마스크는 뒤에 남는다고 해요. Painter 내보내기로는 시도하지 않았어요."
     },
     "alt:substance-3d-painter:compat.table.row[2].c[0]": {
-      "h": "220b2767123d",
-      "t": ".spp 꼽지 않음"
+      "h": "4562eafefbaf",
+      "t": "12개 중 0개 열림"
     },
     "alt:substance-3d-painter:compat.table.row[2].c[1]": {
       "h": "469f1701eb82",
@@ -377,8 +377,8 @@
       "t": "Painter 프로젝트 대신 OBJ, FBX, Blender, glTF 파일에서 모델을 열어요. 완성 앱은 $19 일회성이에요."
     },
     "alt:substance-3d-painter:compat.table.row[3].c[0]": {
-      "h": "16a32def0e90",
-      "t": "자체 형식만"
+      "h": "4562eafefbaf",
+      "t": "12개 중 0개 열림"
     },
     "alt:substance-3d-painter:compat.table.row[3].c[1]": {
       "h": "962e64b76196",
@@ -388,45 +388,17 @@
       "h": "886f57b700e0",
       "t": "코드는 자체 프로젝트 유형 2개만 불러오므로 Painter 프로젝트는 자체 형식 모델에서 다시 시작해요."
     },
-    "orig:substance-3d-painter:plans": {
-      "h": "54b62df936bd",
-      "t": "Adobe는 Substance 3D Collection으로 월 $59.99에 Painter를 팔아요. Steam에서는 Designer와 Painter가 담긴 Indie 요금제가 월 $24.99이고, 2026 버전을 $199.99 일회성으로 살 수도 있으며 2027년 3월까지 업데이트예요. 2026년 12월에 확인했어요."
-    },
-    "orig:substance-3d-painter:guideLink": {
-      "h": "947f38614ceb",
-      "t": "Substance 3D Painter 대안 전부 보기"
-    },
-    "orig:substance-3d-painter:slides[0].alt": {
-      "h": "8bfe4d6e26df",
-      "t": "왼쪽 재료와 오른쪽 레이어가 있는 Substance 3D Painter의 녹색 칠 기계와 색상 병들"
-    },
-    "orig:substance-3d-painter:st:texturecraft-game-textures.heading": {
-      "h": "6e599e62a901",
-      "t": "작은 텍스처가 메모리 얼마나 아낄까요?"
-    },
-    "orig:substance-3d-painter:st:texturecraft-game-textures.body": {
-      "h": "e510d976fc7b",
-      "t": "**양쪽 치수를 반으로 하면 이 TextureCraft 예시에서 추정치가 4분의 3 줄어요.** Budget maps 모드는 장면 전체가 아니라 텍스처 메모리를 추정해요. 게임 엔진 내보내기는 확인하지 않았어요."
-    },
-    "orig:substance-3d-painter:st:texturecraft-game-textures.img[0].alt": {
-      "h": "10cdc99166a1",
-      "t": "TextureCraft Budget maps 창. 전체 해상도 9.33 MB, 절반 2.33 MB를 보여 줘요."
-    },
-    "orig:substance-3d-painter:st:texturecraft-game-textures.credit[0]": {
-      "h": "82c8403c4507",
-      "t": "Budget maps 모드"
-    },
     "cmp:substance-3d-painter:gridIntro": {
       "h": "844dbea665ec",
       "t": "**TextureCraft는 칠하기 사람 일상 도구 대부분을 꼽아요.** ArmorPaint는 마스크부터 베이킹, 게임 내보내기까지 기본을 갖추고 있어요. Material Maker는 반복 패턴을 만들고 같은 앱에서 칠하게 해요."
     },
     "cmp:substance-3d-painter:takeaway": {
-      "h": "96bac140b39e",
-      "t": "팀과 프로젝트를 공유하거나 마칠 옛 프로젝트가 있다면 **Substance 3D Painter에 머무세요**.\n\n초기 버전과 살아갈 수 있다면 자기 새 소품에는 **TextureCraft를 써 보세요**. 파일 형식이 여전히 바뀔 수 있으니 작업 사본을 보관하세요.\n\n1.0을 넘은 앱에 한 번 조금 내는 쪽이 낫다면 **ArmorPaint를 보세요**. Linux 가장자리 닳음에는 베이킹한 맵을 마스크로 썼어요.\n\n재료 만들기를 즐기고 가끔만 칠한다면 **Material Maker를 보세요**."
+      "h": "189fe6823565",
+      "t": "**팀과 프로젝트를 공유하거나** 마무리해야 할 이전 프로젝트가 있다면 Substance 3D Painter를 계속 사용하세요.\n\n초기 버전을 감수할 수 있다면 새로 만드는 소품에는 TextureCraft를 사용해 보세요. 파일 형식이 바뀔 수 있으니 작업물을 복사해 두세요.\n\n1.0을 넘긴 앱에 한 번만 약간의 비용을 내고 싶다면 ArmorPaint를 살펴보세요. Linux에서 엣지 마모를 적용할 때는 베이크한 맵을 마스크로 사용했습니다.\n\n재료를 만드는 일을 즐기고 가끔만 페인팅한다면 Material Maker를 살펴보세요."
     },
     "cmp:substance-3d-painter:method": {
-      "h": "7e237cfc3c54",
-      "t": "Mac에서 맵 베이킹과 가장자리 닳음을 포함해 도구 4개를 더 확인한 뒤 Material Maker 기능에 D를 줬어요.\n\nSubstance 3D Painter 기능은 Adobe 문서에서 가져왔어요. SPP는 Painter 자체 형식이라 호환성을 100으로 셉니다. 호환성은 별도 테스트하지 않았어요. TextureCraft web 0.7.3에서 Painter 프로젝트 열기는 아직 시도하지 않았어요. Get은 TextureCraft 웹 에디션 (0.7.3)을 설치해요. TextureCraft 0.7.4로 카메라 모델을 가져와 베이킹하고 가죽, 금속, 유리를 마스크와 가장자리 닳음으로 더해 렌더했어요. 모두 명령줄 도구로요. 그게 16행 중 4개를 커버해요. 레이어와 마스크, 가장자리에서 닳는 재료, 모델에서 맵 베이킹, 실사 미리보기입니다. 나머지 12개는 제작자 문서와 소스 코드에서 왔어요. 완성 카메라를 Mac 앱에서도 열었어요. Linux에서 소스 코드로 ArmorPaint 1.1을 빌드해 레이어, 마스크, 베이킹, 내보내기, 텍스처 타일을 시도했어요. $19 앱은 사지 않았어요. Linux와 Mac에서 Material Maker 1.8을 확인했어요. Linux에서는 마스크, 평면 레이아웃 조각 1개 채우기, 이미지를 표면에 맞게 굽히기를 시도했어요. Mac에서는 베이킹, 가장자리 닳음, 스튜디오 색상 설정, 실사 미리보기를 확인했어요. Load 창도 봤는데 Painter 프로젝트를 꼽지 않지만 아직 여는 건 시도하지 않았어요. 코드는 자체 프로젝트 파일 유형 2개만 불러오므로 호환성 점수는 0이에요. 각 행에 시도한 것이 있고 나머지는 각 앱 매뉴얼과 소스 코드에서 왔어요. 기능 점수는 두 번 계산해요. 먼저 미상을 건너뛰고 그다음 빠진 것으로 셉니다. 글자가 일치하면 낮은 점수를 써요. 글자가 다르거나 기능 5개 중 1개보다 많이 미상이면 등급을 주지 않아요. 기능 등급은 도구 16개를 커버해요. 완전 지원은 1점, 부분 지원은 절반, 모든 도구는 같은 무게예요. Substance 3D Painter에서 시도할 수 없어 모델에 바로 칠하기는 기능 표에서 제외했어요. 어느 앱도 측정하지 않아 성능은 채점하지 않아요. 카메라는 Poly Haven의 Rajil Jose Macatangay Camera 01이에요. 2026년 12월에 마지막 업데이트했어요."
+      "h": "e0688afad137",
+      "t": "Mac에서 맵 베이킹과 엣지 마모를 포함해 도구 4개를 더 확인한 뒤 Material Maker의 기능에 D를 줬습니다.\n\nSubstance 3D Painter의 기능 정보는 Adobe 문서에서 가져왔습니다. SPP 파일의 기준 앱은 Painter입니다.\n\nLinux에서 TextureCraft 0.7.3 명령줄 도구, 소스에서 빌드한 ArmorPaint 26.11 태그 버전, Material Maker 1.8로 공개된 동일한 프로젝트 12개를 열어 봤습니다. 어느 것도 열리지 않았습니다.\n\nTextureCraft의 웹 버전에서는 SPP 파일을 테스트하지 않았습니다. Get을 누르면 TextureCraft 웹 버전(0.7.3)이 설치됩니다.\n\nTextureCraft 0.7.4 명령줄 도구로 카메라 모델을 가져와 베이크하고, 마스크와 엣지 마모를 적용해 가죽, 금속, 유리를 추가한 다음 렌더링했습니다. 기능 16개 중 4개를 확인한 셈입니다. 레이어와 마스크, 엣지 마모가 적용되는 재료, 모델에서 맵 베이크, 사실적인 미리보기입니다. 나머지 12개는 제작자의 문서와 소스 코드에서 확인했습니다. 완성된 카메라는 Mac 앱에서도 열어 봤습니다. OBJ 파일을 여는 우회 방법은 Mac에서 TextureCraft 0.7.3으로 확인했습니다.\n\nArmorPaint는 2026년에 1.0에 도달했습니다. Linux에서 소스 코드로 ArmorPaint 1.1을 빌드하고 레이어, 마스크, 베이킹, 내보내기, 텍스처 타일을 확인했습니다. $19 앱은 구매하지 않았습니다.\n\nLinux와 Mac에서 Material Maker 1.8을 확인했습니다. Linux에서는 마스크, 평면 레이아웃의 한 부분 채우기, 이미지 표면 맞춤을 테스트했습니다. Mac에서는 베이킹, 엣지 마모, 스튜디오 색상 설정, 사실적인 미리보기를 확인했습니다. Load 창과 프로젝트 판독기는 .ptex와 .mmpp 파일만 지원합니다. 각 항목에는 테스트한 내용이 적혀 있으며, 나머지는 각 앱의 설명서와 소스 코드에서 확인했습니다.\n\n기능 점수는 두 번 계산합니다. 먼저 알 수 없는 항목을 제외하고, 다음으로 미지원으로 간주합니다. 두 점수가 같은 등급이면 낮은 점수를 사용합니다. 등급이 다르거나 기능의 5분의 1보다 많은 항목을 확인하지 못했다면 등급을 매기지 않습니다. 기능 등급은 도구 16개를 기준으로 합니다. 완전 지원은 1점, 일부 지원은 0.5점이며 모든 도구의 점수 비중은 같습니다. Substance 3D Painter에서 모델에 직접 페인팅하는 기능은 테스트할 수 없어 기능 표에서 제외했습니다. Linux의 NVIDIA L4 GPU에서 동일한 65,536개 삼각형 메시와 4K 작업을 사용해 TextureCraft 0.7.4와 Material Maker 1.8의 시간을 측정했습니다. Substance 3D Painter는 Adobe 로그인이 필요해 이 Linux 테스트에 포함하지 않았고, 직접 빌드한 ArmorPaint 1.1 Linux 버전(태그 26.11)은 아직 측정 중입니다. 카메라는 Poly Haven의 Rajil Jose Macatangay가 만든 Camera 01입니다. 마지막 업데이트: 2026년 12월."
     },
     "cmp:substance-3d-painter:row:painter-projects.note": {
       "h": "c961f374982e",
@@ -489,12 +461,36 @@
       "t": "Adobe는 Alembic 메시 가져오기를 문서화해요. Painter와 TextureCraft는 단일 프레임을 가져와요. TextureCraft는 오래된 HDF5 파일을 제외해요. Painter가 그 오래된 형식을 여는지는 몰라요. ArmorPaint는 Linux에서 Alembic 큐브를 거부했고 Material Maker 매뉴얼은 형식을 꼽지 않아요."
     },
     "cmp:substance-3d-painter:row:studio-color.note": {
-      "h": "8b044bb865d0",
-      "t": "TextureCraft는 OpenColorIO 설정을 보여 주지만 쓰게 하지 않아요. Linux에서 ArmorPaint에서는 OpenColorIO 설정을 찾지 못했지만 제외할 순 없었어요. Mac Material Maker에서는 OpenColorIO 설정을 찾지 못했어요."
+      "h": "4b57bcada033",
+      "t": "TextureCraft에는 OpenColorIO 설정이 표시되지만 사용할 수는 없습니다. ArmorPaint는 색상 룩업 테이블을 불러올 수 있지만 OpenColorIO 설정을 지원하는지는 확인하지 못했습니다. Mac의 Material Maker에서는 OpenColorIO 설정을 찾지 못했습니다."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
       "h": "af2140b8bcc8",
       "t": "한 분은 버전 0.7.0부터 0.7.2가 자기 PC 시작 때 닫혔다고 말했어요. 버전 0.7.3은 그 충돌로 의심되는 메모리 검사를 끄게 했어요."
+    },
+    "cmp:substance-3d-painter:trial.summary": {
+      "h": "1ec690ec0c94",
+      "t": "TextureCraft 데스크톱 앱은 **그림자를 텍스처에 베이크할 때 가장 많은 시간을 절약해 줬습니다**. Material Maker에서는 약 25초가 걸렸지만 TextureCraft에서는 약 6초면 됐습니다. 모델을 자주 수정한다면 체감할 수 있는 차이입니다.\n\nTextureCraft는 모델을 열고 게임 텍스처를 내보내는 속도도 더 빨랐습니다. ArmorPaint는 아직 측정 중입니다. Painter는 Adobe 로그인이 필요해 측정하지 않았습니다."
+    },
+    "cmp:substance-3d-painter:trial.method": {
+      "h": "d6c7e0611d3a",
+      "t": "TextureCraft 0.7.4와 Material Maker 1.8을 2026년 12월 26일에 같은 Ubuntu 24.04 Linux 컴퓨터에서 측정했습니다. 두 앱 모두 브라우저 없이 NVIDIA L4에서 Vulkan을 사용하는 Linux 네이티브 빌드였습니다. 컴퓨터 사양은 가상 CPU 16개, 메모리 62 GB, VRAM 23 GB의 NVIDIA L4 GPU, 1920x1080 Xorg 디스플레이입니다. 두 앱에서 깊은 홈과 오목한 부분이 있고 단일 타일 UV가 완전히 펼쳐진, 직접 만든 65,536개 삼각형의 조각 구형 메시를 사용했습니다. 각 앱에서 세 가지 작업을 번갈아 가며 다섯 번씩 실행했습니다. 한 번에 한 앱만 새 프로세스로 열었고 Vulkan 셰이더 캐시는 미리 준비했습니다. 가운데 측정값을 사용했습니다. 작업당 0.1초까지는 감점하지 않으며, 어느 한 앱에서든 1초 이상 걸린 작업만 집계합니다. 메시 열기는 2048픽셀 페인트 뷰포트에 조각된 모델이 표시되고 안정될 때까지 측정합니다. TextureCraft는 새로 실행한 뒤 OBJ를 바로 열며 시작 시간도 포함합니다. Material Maker는 2048x2048로 새 페인트 프로젝트 대화상자를 열 때 발생하는 두 번의 대기 시간도 포함합니다. 베이킹은 4096x4096 해상도에서 텍셀당 Vulkan GPU 레이 64개를 사용하고, 레이 거리는 메시 전체 바운딩 박스의 대각선 길이인 3.555 월드 단위로 설정했습니다. 노이즈 제거와 안티앨리어싱은 끄고, 디스크에 8비트 4096x4096 PNG가 저장된 것을 확인할 때까지 측정했습니다. TextureCraft는 셰이딩된 3D 뷰에 베이킹 결과를 표시하고 8비트 PNG를 내보내는 시간도 포함합니다. 내보내기는 4096x4096 해상도의 8비트 sRGB Unreal Engine PBR PNG 3개를 기록하며, 파일 변경이 멈출 때까지 측정합니다. 파일은 Base Color 또는 Albedo, Normal, 그리고 베이킹된 4K 앰비언트 오클루전을 Red, 중간 거칠기를 Green, Metallic 0을 Blue에 담은 ORM 맵입니다. Linux와 NVIDIA L4 그래픽 카드를 사용해 테스트했으며 macOS나 Windows에서는 테스트하지 않았습니다. Substance 3D Painter는 Adobe 로그인 계정이 필요해 이 Linux 테스트에 포함하지 않았습니다. ArmorPaint 1.1은 공개 소스의 26.11 태그에서 Vulkan 레이 트레이싱을 켜고 직접 빌드했습니다. Bake를 누르기 전에 출력 폴더를 선택하면 올바른 4K 셰이딩 맵을 저장했지만, 누른 뒤에 선택하면 검은 파일을 저장했습니다. 속도 테스트는 아직 진행 중입니다. Material Maker 1.8의 페인트 뷰포트는 기본적으로 2048픽셀로 제한됩니다. 4096픽셀 페인트 프로젝트에서는 검은 실루엣이 표시되어 두 앱 모두 2048픽셀 페인팅으로 메시를 열었습니다. Material Maker 1.8의 페인트 프로젝트 내보내기는 프로젝트 해상도와 관계없이 항상 128x128 PNG를 기록합니다. 페인트 내보내기 스크립트의 버그입니다. 따라서 Material Maker에서는 구워 둔 4K 앰비언트 오클루전 PNG에 연결한 머티리얼 편집기에서 동일한 4096x4096 해상도의 8비트 Unreal Engine 5 PBR 맵 3개를 내보냈습니다. 다섯 번의 테스트에서 모두, 측정한 내보내기가 끝난 직후 Material Maker에서 추가 내보내기가 시작됐습니다. 첫 번째 내보내기만 집계했으며, 두 번째 내보내기에 두 배의 시간이 걸렸더라도 Material Maker의 등급은 D입니다. 두 앱은 앰비언트 오클루전 맵을 서로 다르게 계산하고 저장하기 때문에 밝기가 다릅니다. TextureCraft는 전체 레이 적중 횟수를 세어 선형 8비트 그레이스케일 PNG로 저장하고, Material Maker는 표면 각도에 따라 적중에 가중치를 적용해 더 밝은 8비트 sRGB PNG로 저장합니다. 두 앱은 맵 가장자리 패딩 방식도 다릅니다. TextureCraft는 32픽셀, Material Maker는 1,024픽셀을 패딩하지만 메시가 UV 사각형 전체를 덮습니다. 표면에서 레이를 띄우는 방식도 다릅니다. TextureCraft는 자체 오프셋을 사용하고 Material Maker는 0.005를 사용합니다. 이 테스트는 단일 타일의 65,536개 삼각형 메시 하나와 앰비언트 오클루전 베이킹 하나를 대상으로 합니다. 여러 UDIM 타일을 쓰는 소품, 곡률 또는 두께 베이킹, 무거운 레이어 스택에서는 결과가 다를 수 있습니다."
+    },
+    "cmp:substance-3d-painter:trial.gn[Substance 3D Painter]": {
+      "h": "bcda0781e9ec",
+      "t": "Substance 3D Painter는 시간을 측정하지 않았습니다. Adobe 로그인이 필요해 Linux 테스트에 포함하지 않았습니다."
+    },
+    "cmp:substance-3d-painter:trial.gn[ArmorPaint]": {
+      "h": "cdbfe651af52",
+      "t": "직접 빌드한 공개 소스의 26.11 태그 버전 ArmorPaint 1.1은 아직 측정 중입니다. Bake를 누르기 전에 출력 폴더를 선택하면 올바른 4K 셰이딩 맵이 저장됐고, 누른 뒤 선택하면 검은 파일이 저장됐습니다."
+    },
+    "cmp:substance-3d-painter:trial.gn[TextureCraft]": {
+      "h": "010d05125311",
+      "t": "Linux에서 Vulkan을 사용하는 NVIDIA L4로 TextureCraft 0.7.4를 직접 실행해 시간을 측정했습니다. 열기 시간에는 앱 실행이 포함되며, 베이킹 시간에는 8비트 4096픽셀 앰비언트 오클루전 PNG 내보내기가 포함됩니다."
+    },
+    "cmp:substance-3d-painter:trial.gn[Material Maker]": {
+      "h": "d70879ec5900",
+      "t": "Linux에서 Vulkan을 사용하는 NVIDIA L4로 Material Maker 1.8을 직접 실행해 시간을 측정했습니다. 페인트 프로젝트 내보내기는 128x128 해상도로 고정되어 있어 베이크한 4K 앰비언트 오클루전 맵을 연결한 재료 편집기에서 4K Unreal 맵 세 개를 내보냈습니다."
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
@@ -513,8 +509,8 @@
       "t": "Painter 없이 SPP 파일을 열 수 있나요?"
     },
     "cmp:substance-3d-painter:qa[1][1]": {
-      "h": "54e671aa3aba",
-      "t": "이 세 앱 중 어느 것도 할 수 있다고 하지 않아요. 아직 있을 때 Painter에서 텍스처를 내보내고 모델도 보관하세요."
+      "h": "f9c6337bd0e0",
+      "t": "대안 앱은 어느 것도 SPP 파일을 열지 못했습니다. 아직 Painter를 사용할 수 있을 때 텍스처 맵을 내보내고, 모델을 원래 UV 레이아웃 그대로 보관하세요."
     },
     "cmp:substance-3d-painter:qa[1][2]": {
       "h": "0701ea698cdf",
@@ -580,57 +576,25 @@
       "h": "06b335fd52c4",
       "t": "모드 둘러보기"
     },
-    "gr:alternatives/substance-3d-painter:ArmorPaint:Compatibility.s": {
-      "h": "a7408c4ba671",
-      "t": "ArmorPaint에서 Substance 3D Painter 프로젝트 열기는 시도하지 않았어요."
-    },
-    "gr:alternatives/substance-3d-painter:ArmorPaint:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.s": {
-      "h": "769964d2a1d2",
-      "t": "Linux에서 자체 빌드 ArmorPaint를 시도했어요. Mac 앱은 사지 않았고 Painter와 측정하지 않았어요."
+      "h": "d8225ba3388c",
+      "t": "ArmorPaint는 아직 측정 중입니다. Linux 빌드에서 Bake를 누르기 전에 출력 폴더를 선택하면 올바른 4K 셰이딩 맵이 저장됐고, 누른 뒤 선택하면 검은 파일이 저장됐습니다."
     },
     "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/substance-3d-painter:Material Maker:Performance.s": {
-      "h": "cbd8cb810bfc",
-      "t": "이 앱들을 같은 모델로 측정하지 않았어요."
-    },
-    "gr:alternatives/substance-3d-painter:Material Maker:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.s": {
-      "h": "9f74506b1408",
-      "t": "공정한 테스트용 로그인 사본 2번째가 없어 이 앱들을 측정하지 않았어요."
+      "h": "bcda0781e9ec",
+      "t": "Substance 3D Painter는 시간을 측정하지 않았습니다. Adobe 로그인이 필요해 Linux 테스트에 포함하지 않았습니다."
     },
     "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/substance-3d-painter:TextureCraft:Compatibility.s": {
-      "h": "9f4fb0b4921d",
-      "t": "제작자 자체 파일 목록은 Painter 프로젝트를 빼고 앱에서 테스트하지 않았어요."
-    },
-    "gr:alternatives/substance-3d-painter:TextureCraft:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
-    "gr:alternatives/substance-3d-painter:TextureCraft:Performance.s": {
-      "h": "9f74506b1408",
-      "t": "공정한 테스트용 로그인 사본 2번째가 없어 이 앱들을 측정하지 않았어요."
-    },
-    "gr:alternatives/substance-3d-painter:TextureCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.s": {
-      "h": "fb6d71e10d3b",
-      "t": "TextureCraft 사용자 피드백을 채점하는 데 필요한 직접 의견 40개를 아직 검증하지 않았어요."
+      "h": "efd76d68fb17",
+      "t": "최근 사용자 본인 작성 후기를 두 개 찾았습니다. 등급을 매기기에는 너무 적습니다."
     },
     "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",

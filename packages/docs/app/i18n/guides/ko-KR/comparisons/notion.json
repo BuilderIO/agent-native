@@ -1,0 +1,556 @@
+{
+  "units": {
+    "alt:notion:lead": {
+      "h": "249f53566b91",
+      "t": "표, 보드, 마감일이 필요한 개인 프로젝트에는 AppFlowy를, 한 페이지에서 메모와 스케치를 함께 하려면 AFFiNE을 사용해 보세요. **AppFlowy와 AFFiNE은 둘 다 계정 없이 시작할 수 있지만**, 공동 작업을 그대로 옮겨야 한다면 Notion을 계속 사용하세요."
+    },
+    "alt:notion:overview": {
+      "h": "74d11932787a",
+      "t": "AppFlowy와 AFFiNE은 둘 다 계정 없이 시작할 수 있고 작업을 내 컴퓨터에 보관할 수 있지만, Notion의 기능을 나누는 방식은 서로 다릅니다. AppFlowy에는 자체 표, 보드, 캘린더가 있습니다. AFFiNE은 글을 쓰는 페이지에 화이트보드를 함께 제공합니다. 테스트 결과, **둘 다 Notion 페이지를 손상 없이 가져왔다가 다시 돌려보내지는 못했습니다**. AppFlowy의 안내에 따르면 전체 워크스페이스를 가져오려면 클라우드를 사용해야 합니다. 공동 프로젝트를 옮기기 전에 누가 수정할 수 있는지, 날짜와 레이아웃이 어떻게 되는지 확인하세요."
+    },
+    "alt:notion:orig.intro": {
+      "h": "1c3400f64789",
+      "t": "Notion은 **메모, 계획, 데이터베이스를 모두 같은 구성 요소로 만드는** 공동 작업 공간입니다."
+    },
+    "alt:notion:orig.slides[0].alt": {
+      "h": "60bad08db572",
+      "t": "마케팅 캘린더와 캠페인 페이지를 나란히 연 Notion"
+    },
+    "alt:notion:orig.rev.intro": {
+      "h": "3101a76934e0",
+      "t": "Notion은 필요한 것을 만들기 위해 블록을 쌓아 가는 방식입니다. 내 작업 공간처럼 느껴지기까지 정리하는 데 시간이 좀 걸릴 수 있습니다."
+    },
+    "alt:notion:orig.rev.good[0]": {
+      "h": "b6ba7495fe03",
+      "t": "**하나의 표를 모두가 함께 사용할 수 있습니다.** Notion 안내에 따르면 한 사람은 보드에서 작업하고 동료는 캘린더를 사용할 수 있습니다. 두 사람 모두 같은 항목을 수정합니다."
+    },
+    "alt:notion:orig.rev.good[1]": {
+      "h": "4d577393a227",
+      "t": "**페이지를 수정할 수 있는 사람을 정할 수 있습니다.** Notion의 공유 설정에서 게스트에게 초안 댓글 권한을 주거나 팀원에게 수정 권한을 줄 수 있습니다."
+    },
+    "alt:notion:orig.rev.good[2]": {
+      "h": "fbdafeea487f",
+      "t": "**표끼리 연결할 수 있습니다.** Notion 안내에 따르면 작업을 프로젝트에 연결하고 작업 시간이나 비용을 합산할 수 있습니다."
+    },
+    "alt:notion:orig.rev.bad[0]": {
+      "h": "8b4f71e20d07",
+      "t": "**오프라인 작업은 미리 준비하세요.** Notion에 따르면 무료 사용자는 데스크톱 또는 모바일 앱에서 페이지를 하나씩 다운로드해야 합니다. 페이지 안에 들어 있는 하위 페이지도 포함됩니다."
+    },
+    "alt:notion:orig.rev.q[0].text": {
+      "h": "f958423d3eef",
+      "t": "공동 작업 기능이 정말 강력합니다."
+    },
+    "alt:notion:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:notion:orig.rev.q[1].text": {
+      "h": "0d2b84ce40ad",
+      "t": "모든 게 한눈에 들어오고, 항목을 하나씩 중첩해 정리하면 탐색이 불편한 것 같습니다."
+    },
+    "alt:notion:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:notion:orig.rev.qa[0].q": {
+      "h": "1309f802d5de",
+      "t": "어떤 Notion 내보내기 형식을 선택해야 하나요?"
+    },
+    "alt:notion:orig.rev.qa[0].a": {
+      "h": "961ff3eefdd7",
+      "t": "**컴퓨터에서 AppFlowy를 사용한다면 Markdown과 CSV를 선택하세요.** 내보낸 파일의 압축을 풀고 각 파일을 따로 가져오세요.\n\nAFFiNE은 HTML을 권장하지만, 사용해 보니 페이지의 제목과 글머리 기호 목록이 사라졌습니다."
+    },
+    "alt:notion:orig.rev.qa[0].sources[0]": {
+      "h": "39ef5b2a52fe",
+      "t": "Notion 도움말 페이지"
+    },
+    "alt:notion:orig.rev.qa[0].sources[1]": {
+      "h": "4c6edc51140c",
+      "t": "AFFiNE 안내"
+    },
+    "alt:notion:orig.rev.qa[1].q": {
+      "h": "0ccc6a203b9a",
+      "t": "Notion 페이지를 내 컴퓨터에 보관할 수 있나요?"
+    },
+    "alt:notion:orig.rev.qa[1].a": {
+      "h": "e6e687c74e5a",
+      "t": "복사본만 가능합니다. Notion 데스크톱 앱에 오프라인 작업용 페이지를 저장할 수 있지만 원본은 Notion 서버에 남습니다. AppFlowy에서는 Mac에 작업을 보관했습니다. AFFiNE에 따르면 데스크톱 앱은 계정 없이도 오프라인으로 사용할 수 있습니다."
+    },
+    "alt:notion:orig.rev.qa[1].sources[0]": {
+      "h": "39ef5b2a52fe",
+      "t": "Notion 도움말 페이지"
+    },
+    "alt:notion:orig.rev.qa[1].sources[1]": {
+      "h": "39ef5b2a52fe",
+      "t": "Notion 도움말 페이지"
+    },
+    "alt:notion:orig.rev.qa[1].sources[2]": {
+      "h": "dd0d176fb92d",
+      "t": "AFFiNE 데스크톱 앱"
+    },
+    "alt:notion:app:appflowy.intro": {
+      "h": "6e4cd71292ba",
+      "t": "AppFlowy는 **내 컴퓨터에 보관할 수 있는 페이지, 표, 보드, 캘린더를 제공하는** 무료 작업 공간입니다."
+    },
+    "alt:notion:app:appflowy.slides[0].alt": {
+      "h": "7b7a1f54bc94",
+      "t": "한 페이지에 호쿠사이의 「가나가와 앞바다의 큰 파도」 일부, 체크리스트, 판화 목록 표가 있는 AppFlowy"
+    },
+    "alt:notion:app:appflowy.slides[1].alt": {
+      "h": "6d5ed1a7534c",
+      "t": "호쿠사이 판화 8점이 표에 정리되어 있고 방과 상태를 색상 태그로 표시한 AppFlowy"
+    },
+    "alt:notion:app:appflowy.slides[2].alt": {
+      "h": "32cda113d190",
+      "t": "같은 판화들을 액자 완료, 보존 작업 중, 액자 필요 항목으로 그룹화한 카드로 보여 주는 AppFlowy"
+    },
+    "alt:notion:app:appflowy.slides[3].alt": {
+      "h": "1cbd062cdc0b",
+      "t": "2027년 3월 전시 작업이 캘린더에 표시된 AppFlowy"
+    },
+    "alt:notion:app:appflowy.slides[4].alt": {
+      "h": "6ceca24cc969",
+      "t": "전시 계획 제목 아래에 호쿠사이의 「가나가와 앞바다의 큰 파도」가 있는 AppFlowy"
+    },
+    "alt:notion:app:appflowy.slides[5].alt": {
+      "h": "6cdcc6f19fa2",
+      "t": "PDF, HTML, Markdown, Copy to clipboard가 표시된 AppFlowy 내보내기 메뉴"
+    },
+    "alt:notion:app:appflowy.rev.intro": {
+      "h": "400c68355f6d",
+      "t": "AppFlowy는 작업을 보관하는 위치에서 Notion과 다릅니다. 작업은 컴퓨터에 저장되며, 시작할 때 로그인할 필요가 없습니다."
+    },
+    "alt:notion:app:appflowy.rev.good[0]": {
+      "h": "918bc9f57bc7",
+      "t": "**하나의 목록으로 여러 가지 일을 할 수 있습니다.** AppFlowy에서는 판화 표를 상태별로 그룹화한 보드로 바꿀 수 있습니다. 날짜가 있는 작업은 캘린더에도 표시할 수 있습니다."
+    },
+    "alt:notion:app:appflowy.rev.good[1]": {
+      "h": "0c785a4be621",
+      "t": "**작업을 페이지별로 내보낼 수 있습니다.** AppFlowy는 PDF, 웹 페이지, Markdown 형식으로 내보내기를 제공합니다. AppFlowy는 그림을 Markdown 파일과 함께 저장하고 표는 CSV로 내보냈습니다."
+    },
+    "alt:notion:app:appflowy.rev.good[2]": {
+      "h": "af9ec166c50f",
+      "t": "**표를 연결하고 수식을 작성할 수 있습니다.** AppFlowy의 릴리스 노트에서 두 기능을 소개합니다. CSV 파일을 가져오면 수식은 다시 설정해야 합니다."
+    },
+    "alt:notion:app:appflowy.rev.bad[0]": {
+      "h": "68eba2a566e5",
+      "t": "**Notion으로 다시 옮길 때는 페이지마다 확인하세요.** 수정한 내용은 돌아왔지만 제목, 인용문, 표는 서식 표시가 보이는 일반 텍스트로 나타났습니다."
+    },
+    "alt:notion:app:appflowy.rev.bad[1]": {
+      "h": "a039ad25a2af",
+      "t": "**마감일을 확인하세요.** 미국 태평양 시간으로 설정된 Mac에서 샘플 CSV 파일의 모든 날짜가 AppFlowy에 하루 빠르게 표시됐습니다. 나머지를 옮기기 전에 원래 표의 날짜와 몇 개를 대조해 보세요."
+    },
+    "alt:notion:app:appflowy.rev.bad[2]": {
+      "h": "747b216becb6",
+      "t": "**전체 워크스페이스를 가져오려면 클라우드 계정이 필요합니다.** AppFlowy 안내에 따르면 Notion 워크스페이스를 가져오려면 AppFlowy 클라우드를 사용해야 합니다. 계정 없이도 개별 Markdown 및 CSV 파일은 가져올 수 있었습니다."
+    },
+    "alt:notion:app:appflowy.rev.bad[3]": {
+      "h": "1c80790c4341",
+      "t": "**팀원을 추가하면 비용이 더 들 수 있습니다.** AppFlowy는 무료 클라우드 요금제를 1인용으로 안내합니다. 연간 결제 기준 Pro는 1인당 월 $12이며, Notion Plus는 $10입니다."
+    },
+    "alt:notion:app:appflowy.rev.q[0].text": {
+      "h": "51e35c7e288b",
+      "t": "계획 세우기, 할 일 목록 만들기, 프로젝트 정리 등에 좋습니다."
+    },
+    "alt:notion:app:appflowy.rev.q[0].source": {
+      "h": "9ba3cbbb17ad",
+      "t": "Linux 앱 스토어, 2024"
+    },
+    "alt:notion:app:appflowy.rev.q[1].text": {
+      "h": "da065c900e6a",
+      "t": "전에는 잘 작동했지만, 최근 업데이트 후 시스템에서 완전히 망가졌습니다. 앱을 완전히 삭제한 뒤 다시 설치해도 해결되지 않았습니다."
+    },
+    "alt:notion:app:appflowy.rev.q[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux 앱 스토어, 2026"
+    },
+    "alt:notion:app:appflowy.rev.qa[0].q": {
+      "h": "d62576bcb37d",
+      "t": "AppFlowy에서 Notion 워크스페이스 전체를 가져올 수 있나요?"
+    },
+    "alt:notion:app:appflowy.rev.qa[0].a": {
+      "h": "ec698562dfe2",
+      "t": "**AppFlowy는 클라우드를 통해 워크스페이스 전체 가져오기를 제공하며**, 완료되면 이메일로 알려 줍니다. 계정 없이 개별 파일을 가져왔고, Markdown 페이지 옆에 있는 그림은 전체 경로가 필요했습니다."
+    },
+    "alt:notion:app:appflowy.rev.qa[0].sources[0]": {
+      "h": "c1cf12cec4c0",
+      "t": "AppFlowy 안내"
+    },
+    "alt:notion:app:appflowy.rev.qa[1].q": {
+      "h": "90c2dd95a435",
+      "t": "가족이나 팀이 AppFlowy를 무료로 사용할 수 있나요?"
+    },
+    "alt:notion:app:appflowy.rev.qa[1].a": {
+      "h": "0e9b33d4e563",
+      "t": "AppFlowy는 무료 클라우드 요금제를 1인용으로 안내합니다. 무료 자체 호스팅 서버는 게스트를 최대 3명까지 허용하지만, AppFlowy에 따르면 이 버전은 데스크톱 또는 휴대폰 앱과 연결되지 않습니다."
+    },
+    "alt:notion:app:appflowy.rev.qa[1].sources[0]": {
+      "h": "df8ffeacc5bb",
+      "t": "AppFlowy 요금 안내"
+    },
+    "alt:notion:app:appflowy.rev.qa[1].sources[1]": {
+      "h": "c1cf12cec4c0",
+      "t": "AppFlowy 안내"
+    },
+    "alt:notion:app:affine.intro": {
+      "h": "fd531bf44ed8",
+      "t": "AFFiNE은 **페이지를 화이트보드로 바꿨다가 다시 문서로 전환할 수 있는** 무료 작업 공간입니다."
+    },
+    "alt:notion:app:affine.slides[0].alt": {
+      "h": "bcbf0c05e10d",
+      "t": "AFFiNE의 로컬 Harbor Ferry Ops 페이지에 카드 3개가 있는 칸반 보드가 있습니다. 카드를 No Status에서 Todo로 드래그하면 두 열의 개수가 바뀌고 Todo 배지가 추가됩니다. 그런 다음 Undo를 누르면 원래대로 돌아갑니다."
+    },
+    "alt:notion:app:affine.slides[0].clip.alt": {
+      "h": "bcbf0c05e10d",
+      "t": "AFFiNE의 로컬 Harbor Ferry Ops 페이지에 카드 3개가 있는 칸반 보드가 있습니다. 카드를 No Status에서 Todo로 드래그하면 두 열의 개수가 바뀌고 Todo 배지가 추가됩니다. 그런 다음 Undo를 누르면 원래대로 돌아갑니다."
+    },
+    "alt:notion:app:affine.slides[1].alt": {
+      "h": "ac91f1570ec6",
+      "t": "AFFiNE의 Spring launch plan 보드에 색상 메모 3개, 체크리스트, 오래된 버스 사진, 화살표로 연결된 상자 3개가 있습니다."
+    },
+    "alt:notion:app:affine.slides[2].alt": {
+      "h": "abc038f33861",
+      "t": "AFFiNE의 Spring catalogue plan 페이지에 체크리스트, 작은 가격표, 오래된 버스 사진이 있습니다."
+    },
+    "alt:notion:app:affine.rev.intro": {
+      "h": "ef55fdb48252",
+      "t": "AFFiNE에서는 같은 페이지에서 문서와 화이트보드를 전환할 수 있습니다. Notion으로 글을 쓰고 Miro로 계획을 세운다면 AFFiNE에서 두 작업을 한 창에서 할 수 있습니다."
+    },
+    "alt:notion:app:affine.rev.good[0]": {
+      "h": "2d7ec8b91bc8",
+      "t": "**계획과 글쓰기를 한 곳에서 할 수 있습니다.** 보드에서 아이디어를 스케치한 다음 문서로 돌아오면 됩니다. 내용을 옮겨 적을 필요가 없습니다."
+    },
+    "alt:notion:app:affine.rev.good[1]": {
+      "h": "256bdbb8e7f7",
+      "t": "**3명이 무료로 함께 사용할 수 있습니다.** AFFiNE 요금 안내에 따르면 무료 클라우드 워크스페이스는 3명이 사용할 수 있습니다."
+    },
+    "alt:notion:app:affine.rev.bad[0]": {
+      "h": "9dc43a28d3c6",
+      "t": "**두 앱 모두에서 페이지 서식을 다시 정리해야 할 수 있습니다.** AFFiNE의 실험적인 Notion 가져오기를 사용하자 제목, 글머리 기호 목록, 인용문이 일반 텍스트로 바뀌었습니다. 22개 페이지 모두 수정 내용은 Notion으로 돌아왔지만, 모양은 하나도 제대로 유지되지 않았습니다."
+    },
+    "alt:notion:app:affine.rev.bad[1]": {
+      "h": "56c80ccd0091",
+      "t": "**표 기능은 Notion보다 단순합니다.** AFFiNE에서 제공하는 열 유형 목록에는 수식과 표 간 연결이 없습니다."
+    },
+    "alt:notion:app:affine.rev.bad[2]": {
+      "h": "74896344aa5d",
+      "t": "**중요한 페이지는 별도로 복사해 두세요.** 브라우저 데이터를 지우면 브라우저에만 저장한 작업이 사라질 수 있습니다."
+    },
+    "alt:notion:app:affine.rev.bad[3]": {
+      "h": "e44a3c73d929",
+      "t": "**페이지를 수정할 수 있는 사람을 확인하세요.** AFFiNE 클라우드에서 개별 페이지 권한을 설정하려면 Pro 요금제가 필요합니다."
+    },
+    "alt:notion:app:affine.rev.qa[0].q": {
+      "h": "a57726857739",
+      "t": "AFFiNE에서 Notion 데이터베이스를 가져올 수 있나요?"
+    },
+    "alt:notion:app:affine.rev.qa[0].a": {
+      "h": "5d8447d27599",
+      "t": "**복사본을 확인할 때까지 데이터베이스는 Notion에 보관하세요.** AFFiNE은 HTML 형식을 권장하지만, 내보낸 파일에 표가 들어 있었는데도 실험용 가져오기를 사용하자 데이터베이스가 사라졌습니다."
+    },
+    "alt:notion:app:affine.rev.qa[0].sources[0]": {
+      "h": "4c6edc51140c",
+      "t": "AFFiNE 가이드"
+    },
+    "alt:notion:app:affine.rev.qa[1].q": {
+      "h": "8dffca8db0a4",
+      "t": "휴대폰에서 AFFiNE 화이트보드를 사용할 수 있나요?"
+    },
+    "alt:notion:app:affine.rev.qa[1].a": {
+      "h": "33e471a0c89c",
+      "t": "AFFiNE 다운로드 페이지에는 페이지 작업용 iPhone 및 Android 앱이 안내되어 있습니다. 전체 화이트보드를 사용하려면 컴퓨터를 이용하세요."
+    },
+    "alt:notion:app:affine.rev.qa[1].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE 다운로드 페이지"
+    },
+    "alt:notion:app:affine.rev.qa[2].q": {
+      "h": "16b9704936fe",
+      "t": "내 서버에서 AFFiNE을 실행하면 무료인가요?"
+    },
+    "alt:notion:app:affine.rev.qa[2].a": {
+      "h": "dcc5c1a17360",
+      "t": "AFFiNE 가이드에 따르면 무료 셀프 호스팅 요금제에서는 한 작업 공간에 최대 10명이 사용할 수 있습니다. 서버 관리는 직접 해야 합니다."
+    },
+    "alt:notion:app:affine.rev.qa[2].sources[0]": {
+      "h": "4c6edc51140c",
+      "t": "AFFiNE 가이드"
+    },
+    "alt:notion:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "AFFiNE 방문하기"
+    },
+    "alt:notion:compat.heading": {
+      "h": "c1ee497dcbf9",
+      "t": "Notion 작업 공간을 옮길 수 있나요?"
+    },
+    "alt:notion:compat.body": {
+      "h": "0f8607bfe2ab",
+      "t": "무언가를 삭제하기 전에 **옮긴 각 페이지, 특히 날짜를 원본과 비교하세요.**"
+    },
+    "alt:notion:compat.evidence": {
+      "h": "bb0e7525c927",
+      "t": "Notion의 내보내기 형식"
+    },
+    "alt:notion:compat.table.takeaway": {
+      "h": "d9d3239295c7",
+      "t": "페이지나 프로젝트를 한 번에 하나씩 옮기고, 복사본을 확인할 때까지 원본은 Notion에 보관하세요."
+    },
+    "alt:notion:compat.table.caption": {
+      "h": "5c06c29d4031",
+      "t": "샘플 페이지는 직접 만들었습니다. 두 앱에는 서로 다른 형식의 Notion 내보내기 파일을 사용했으므로 개수를 비교하지 마세요. 호환성 등급은 게시된 Markdown 파일을 여는 별도 테스트 결과입니다. AppFlowy에서는 공개 핸드북 하나에서 페이지 10개를 함께 선택했습니다. 제목 10개가 모두 일치했고 파일 ID가 추가되었으며, 각 페이지의 첫 부분과 끝부분에 있는 텍스트도 일치했습니다. AFFiNE에서는 직접 만든 ZIP 파일에 담긴 다른 문서 10개를 열었습니다."
+    },
+    "alt:notion:compat.table.col[0]": {
+      "h": "202a8009c56b",
+      "t": "Notion 페이지 / 작업 공간"
+    },
+    "alt:notion:compat.table.col[1]": {
+      "h": "e2fe43dd5821",
+      "t": "Notion으로 다시 가져오기"
+    },
+    "alt:notion:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "사용해 보면 어떤가요?"
+    },
+    "alt:notion:compat.table.row[0].c[0]": {
+      "h": "f413803c85d7",
+      "t": "테스트에서 개별 파일 사용, 계정 없음"
+    },
+    "alt:notion:compat.table.row[0].c[1]": {
+      "h": "d483646954fc",
+      "t": "페이지 12개 중 0개가 제대로 표시됨"
+    },
+    "alt:notion:compat.table.row[0].c[2]": {
+      "h": "e50cc209e9d5",
+      "t": "샘플 CSV 파일의 모든 날짜가 AppFlowy에서 하루 빠르게 표시되었습니다(미국 태평양 시간). 샘플 Markdown 파일 옆에 둔 그림은 표시되지 않았습니다."
+    },
+    "alt:notion:compat.table.row[1].c[0]": {
+      "h": "90f3407d3f62",
+      "t": "텍스트는 열렸지만 레이아웃과 데이터베이스는 사라짐"
+    },
+    "alt:notion:compat.table.row[1].c[1]": {
+      "h": "42a31f1a3f69",
+      "t": "페이지 22개 중 0개가 제대로 표시됨"
+    },
+    "alt:notion:compat.table.row[1].c[2]": {
+      "h": "a3cc3e2bdb90",
+      "t": "데이터베이스가 있던 페이지 3개 모두에서 데이터베이스가 사라졌습니다. 테스트한 Mac은 오프라인이었지만 가져온 파일에는 표가 들어 있었습니다. AFFiNE은 Notion 가져오기를 실험용으로 표시합니다."
+    },
+    "cmp:notion:gridIntro": {
+      "h": "7a51012a7b0d",
+      "t": "**AppFlowy에서는 같은 표를 보드나 캘린더로 표시할 수 있습니다.** AFFiNE에서는 각 페이지 뒤에 화이트보드를 둘 수 있습니다."
+    },
+    "cmp:notion:takeaway": {
+      "h": "c9a7a69a830d",
+      "t": "Notion처럼 페이지와 데이터베이스를 함께 사용하면서 주로 혼자 책상에서 작업한다면 AppFlowy로 전환하세요.\n\n문서만큼 스케치와 보드도 자주 사용하거나, 몇 명이 각자 요금을 내지 않고 함께 쓰고 싶다면 AFFiNE으로 전환하세요. Notion에서 가져올 때 제목과 글머리 기호 목록이 사라졌으므로 새 페이지부터 시작할 계획을 세우세요.\n\n**다른 사람들이 작업 공간에 의존하고 있다면 Notion을 계속 사용하세요.** 공유 데이터베이스, 권한, 댓글을 가장 먼저 그리워하게 될 거예요. 혼자 작업하고 메모를 온라인에 보관해도 괜찮다면 Notion 무료 요금제를 계속 이용할 수 있습니다."
+    },
+    "cmp:notion:method": {
+      "h": "a9578418516a",
+      "t": "AppFlowy에서 수정한 내용 12개는 모두 Notion으로 다시 가져왔지만, Markdown에는 빈 줄이 거의 없었고 ##, >, | 같은 서식 기호가 텍스트로 표시되었습니다. Mac에서 오프라인으로 진행한 AFFiNE 테스트에서는 데이터베이스가 있던 페이지 3개 모두에서 데이터베이스가 사라졌습니다.\n\nNotion의 전체 릴리스 목록을 확인한 결과 6월과 11월 항목이 없어 개발 등급을 A에서 B로 낮췄습니다.\n\n미리 보기, 모바일 업데이트, 릴리스 노트가 없는 버전 번호를 제외한 뒤 AFFiNE의 개발 등급을 C에서 D로 낮췄습니다.\n\nAFFiNE의 기능은 공개 코드와 가이드를 기준으로 확인했습니다. 사진에 나온 AFFiNE 보드와 페이지는 Mac에서 버전 0.27.4로 직접 만들었습니다.\n\nAFFiNE의 파일 테스트에서는 Notion에서 HTML로 내보낸 페이지 22개를 직접 만들었습니다. AFFiNE 0.27.4의 자체 Notion 가져오기 기능으로 열었으며, 이 기능은 실험용으로 표시되어 있습니다. 데이터베이스가 있는 페이지 3개를 포함해 21개는 계정과 인터넷 연결 없이 Mac에서 열렸습니다. 첫 페이지는 인터넷에 연결된 다른 Mac에서 열었으며, AFFiNE에 로그인했는지는 기록하지 않았습니다. 각 페이지에서 짧은 문구를 수정하고 HTML로 내보낸 뒤 Notion으로 다시 가져왔습니다. 그림이 있는 페이지는 ZIP 파일로 가져왔고, 하위 페이지가 2개 있는 페이지는 상위 페이지 하나만 가져왔습니다. AFFiNE과 Notion에 사용한 브라우저는 Mac의 암호 저장소 대신 임시 키체인을 사용했습니다. AFFiNE에서 제대로 표시되고 수정 내용이 반영된 채 Notion에서도 제대로 표시되면 통과로 판정했습니다. 서로 다른 AI 모델 2개가 모든 페이지의 사진을 평가했으며, 사진은 비공개로 보관합니다. AFFiNE의 다른 가져오기 명령은 테스트하지 않았습니다.\n\nAppFlowy의 파일 테스트에는 같은 페이지 22개 중 12개를 사용했습니다. 이번에는 Notion에서 Markdown으로 내보냈습니다. 평가자 2명이 AppFlowy 페이지를 보기 전에 12개를 정했습니다. AppFlowy 0.15.3에서 열었습니다. 11개는 계정 없이, 앱의 인터넷 연결을 차단한 Mac에서 열렸습니다. 첫 페이지는 온라인 상태인 다른 Mac에서 열었으며, AppFlowy 자체가 인터넷에 연결되었는지 또는 로그인되어 있었는지는 기록하지 않았습니다. 각 상위 페이지에서 짧은 문구를 수정하고 Markdown으로 내보낸 뒤 Notion으로 다시 가져왔습니다. AppFlowy가 저장한 ZIP 파일을 그대로 Notion에 제공했습니다. ZIP 파일을 풀어 Markdown 파일만 따로 가져오지는 않았습니다. Notion에 사용한 브라우저는 Mac의 암호 저장소 대신 임시 키체인을 사용했습니다. 페이지 하나에는 데이터베이스가 있으며, 이를 CSV로 가져와 AppFlowy 안에서만 평가했습니다. 다른 페이지 하나에는 하위 페이지가 2개 있으며, 상위 페이지만 평가했습니다. 해당 부분은 계획보다 늦게 가져왔으므로 별도 페이지로 표시된 점은 AppFlowy의 감점 사유로 삼지 않았습니다. 12개 페이지에는 그림이 없었습니다. 통과 기준은 AFFiNE과 같았습니다. 두 테스트 모두에서 제목이 두 번 표시되거나 파일 이름의 추가 텍스트가 붙어도 그것만으로는 페이지를 실패 처리하지 않았습니다. 평가자는 서로 다른 AI 모델 2개였습니다. 모든 페이지의 사진을 확인했으며, 사진은 비공개로 보관합니다. AppFlowy의 개수는 12개 중, AFFiNE의 개수는 22개 중이며 두 앱은 서로 다른 파일 형식으로 시작했으므로 개수를 직접 비교하지 마세요.\n\nAppFlowy의 기능과 사진에는 미국 태평양 시간으로 설정된 Mac에서 계정 없이 버전 0.15.3을 사용했습니다. 이 테스트에 사용한 Markdown 및 CSV 파일은 실제 내보내기 파일이 아니라 Notion의 파일 작성 방식에 맞춰 직접 만든 파일입니다. Notion에 로그인해 기능을 확인하지는 않았습니다. Notion에 관한 설명은 도움말 페이지, 가격 페이지, 사용자 의견을 바탕으로 했습니다. 한 항목은 예외입니다. Notion에서 직접 만든 테스트 페이지에 제목, 목록, 체크박스, 그림이 표시되는 것을 확인했습니다. Notion에서 모든 페이지 검색은 확인할 수 없어 기능 표에서 제외했습니다. Notion 이미지는 제작자가 제공한 것입니다. AFFiNE은 자체 서버에서 실행할 수 있어 절반 점수를 주었습니다. 직접 설치해야 하는 별도 에디션이 필요하기 때문입니다.\n\n각 사용자 피드백은 한 사람이 직접 사용한 경험을 설명합니다. 각 앱의 사용자 피드백에는 출처가 함께 표시되어 있습니다. 사용자 피드백은 경향을 보여 주며 모든 사람의 생각을 대변하지는 않습니다. 점수는 긍정 의견에 1점, 엇갈린 의견에 0.5점을 주므로 100점이면 모두가 긍정적인 평가를 했다는 뜻입니다. 앱에 대한 사용자 피드백이 10개 모여야 등급을 부여합니다. 버그 보고 목록은 문제가 생겼을 때 사람들이 방문하는 곳이므로 평가에 포함하지 않습니다.\n\n사진 속 전시물은 샘플 기획안입니다. 판화는 The Met 오픈 액세스 컬렉션에 있는 가쓰시카 호쿠사이의 실제 작품입니다."
+    },
+    "cmp:notion:row:format-pages.note": {
+      "h": "2acb3dfb086d",
+      "t": "세 앱 모두 페이지에 제목, 목록, 체크박스, 그림을 넣을 수 있습니다. 파일 테스트에 사용한 Notion 페이지에는 이 항목이 모두 있었습니다."
+    },
+    "cmp:notion:row:calendar.note": {
+      "h": "ecd01992c188",
+      "t": "AFFiNE 캘린더는 2026년 7월에 출시되었습니다."
+    },
+    "cmp:notion:row:comments.note": {
+      "h": "17137baf67c1",
+      "t": "AFFiNE에서는 먼저 동기화를 켜세요."
+    },
+    "cmp:notion:row:page-access.note": {
+      "h": "ec056992a5bb",
+      "t": "AppFlowy와 AFFiNE의 클라우드에서는 이 기능을 Pro 요금제로 이용할 수 있습니다. AppFlowy 무료 서버에서는 게스트를 최대 3명까지 허용합니다."
+    },
+    "cmp:notion:row:history.note": {
+      "h": "7a245145216c",
+      "t": "세 앱 모두 무료 클라우드 요금제에서 7일간 보관합니다."
+    },
+    "cmp:notion:row:publish.note": {
+      "h": "a40f4d1fdb53",
+      "t": "AppFlowy 클라우드에서 게시하려면 Pro 요금제가 필요합니다. 무료 서버에서는 이 기능을 사용할 수 있습니다. AFFiNE에서는 먼저 동기화를 켜세요."
+    },
+    "cmp:notion:row:invite-free.note": {
+      "h": "5e776df8e58e",
+      "t": "Notion 무료 요금제에서는 게스트를 최대 10명까지 초대할 수 있습니다. AppFlowy 무료 클라우드 요금제는 1인용이며, 무료 서버는 1명과 게스트 최대 3명이 사용할 수 있습니다. AFFiNE 무료 클라우드는 3명이 사용할 수 있고 자체 서버는 무료로 10명까지 사용할 수 있습니다."
+    },
+    "cmp:notion:row:formulas.note": {
+      "h": "d502b32b91e5",
+      "t": "AppFlowy 수식 기능은 2026년 9월에 출시되었습니다."
+    },
+    "cmp:notion:row:timeline.note": {
+      "h": "9b2c5b866074",
+      "t": "AppFlowy 클라우드에서 타임라인은 Pro 요금제에 포함됩니다. 계정 없이 작업했을 때는 사용할 수 없었습니다."
+    },
+    "cmp:notion:row:whiteboard.note": {
+      "h": "95fa9a15e24e",
+      "t": "AFFiNE에서는 버튼 하나로 페이지를 화이트보드로 전환할 수 있습니다. Notion에서는 Miro 같은 다른 앱의 보드를 표시할 수 있습니다."
+    },
+    "cmp:notion:row:import-files.note": {
+      "h": "5c066f30a6b0",
+      "t": "AFFiNE은 Markdown을 열 수 있지만 가져오기 창에는 CSV가 없습니다."
+    },
+    "cmp:notion:row:export-pdf.note": {
+      "h": "5a4d3de43d00",
+      "t": "AFFiNE에서는 페이지를 PDF로 인쇄합니다."
+    },
+    "cmp:notion:row:offline.note": {
+      "h": "9b2fbe4d1fea",
+      "t": "Notion은 데스크톱 및 휴대폰 앱에서는 오프라인으로 작동하지만 브라우저에서는 작동하지 않습니다. 무료 요금제에서는 오프라인으로 전환하기 전에 각 페이지를 선택해야 합니다."
+    },
+    "cmp:notion:row:own-server.note": {
+      "h": "63f7435cf815",
+      "t": "AppFlowy 무료 서버는 1명과 게스트 최대 3명이 사용할 수 있으며 데스크톱이나 휴대폰 앱과는 호환되지 않습니다. AFFiNE 서버는 직접 설치하는 별도 에디션입니다. 최대 10명까지 무료로 사용할 수 있습니다."
+    },
+    "cmp:notion:row:open-source.note": {
+      "h": "31f900b5e4f0",
+      "t": "AppFlowy 앱과 AFFiNE 편집기는 오픈 소스입니다. 서버에는 별도의 라이선스가 적용되며 AFFiNE 데스크톱 앱의 네이티브 코드 일부에도 별도 라이선스가 적용됩니다."
+    },
+    "cmp:notion:fb[0].love": {
+      "h": "1761d8d3bf3a",
+      "t": "**함께 작업하기.** 한 사용자는 Notion의 협업 도구가 “정말 강력하다”고 평가합니다."
+    },
+    "cmp:notion:fb[0].miss": {
+      "h": "96f6e667b133",
+      "t": "**더 편리한 탐색.** 한 사용자는 페이지 안에 다른 페이지가 들어가면 Notion을 탐색하기 불편하다고 느낍니다."
+    },
+    "cmp:notion:fb[0].q[0].text": {
+      "h": "f958423d3eef",
+      "t": "협업 기능이 정말 강력합니다."
+    },
+    "cmp:notion:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:notion:fb[0].q[1].text": {
+      "h": "0d2b84ce40ad",
+      "t": "모든 게 눈에 띄고, 항목을 계층별로 정리하면 탐색이 불편한 것 같습니다."
+    },
+    "cmp:notion:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:notion:fb[1].love": {
+      "h": "c21216d2be23",
+      "t": "**계획과 할 일 목록.** 2024년 한 사용자는 AppFlowy가 사용하기 쉽고 “계획 세우기, 할 일 목록 만들기”와 프로젝트 정리에 좋다고 평가했습니다."
+    },
+    "cmp:notion:fb[1].miss": {
+      "h": "2e8845c2a192",
+      "t": "**업데이트 후 고장 나지 않도록.** 2026년 6월 한 Linux 사용자는 최신 업데이트 후 AppFlowy가 “완전히 고장 났다”고 했으며 재설치해도 해결되지 않았습니다. 중요한 내용은 복사본을 보관하세요."
+    },
+    "cmp:notion:fb[1].q[0].text": {
+      "h": "51e35c7e288b",
+      "t": "계획 세우기, 할 일 목록 만들기, 프로젝트 정리 등에 좋습니다."
+    },
+    "cmp:notion:fb[1].q[0].source": {
+      "h": "9ba3cbbb17ad",
+      "t": "Linux 앱 스토어, 2024"
+    },
+    "cmp:notion:fb[1].q[1].text": {
+      "h": "da065c900e6a",
+      "t": "예전에는 잘 작동했지만 최신 업데이트 후 내 시스템에서 완전히 고장 났습니다. 완전히 삭제하고 다시 설치해도 문제가 해결되지 않았습니다."
+    },
+    "cmp:notion:fb[1].q[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux 앱 스토어, 2026"
+    },
+    "cmp:notion:trial.summary": {
+      "h": "51f63282ac1b",
+      "t": "**AppFlowy는 약 90,000단어가 있는 페이지를 약 3분의 1초 만에 열었습니다.** AFFiNE은 거의 6초가 걸렸습니다. 그만큼 긴 페이지를 가져와 여는 데 AppFlowy는 1.5초, AFFiNE은 7.4초가 걸렸습니다. 페이지 끝으로 이동할 때는 AFFiNE이 0.6초로 AppFlowy의 1.3초보다 빨랐습니다. 차이를 충분히 측정할 수 있도록 매우 긴 페이지를 사용했습니다. Notion은 이 테스트에 포함되지 않았으므로 이 시간으로 Notion과 비교할 수 없습니다."
+    },
+    "cmp:notion:trial.method": {
+      "h": "61e5a3f40b4b",
+      "t": "2026년 12월 26일, 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 AppFlowy 0.15.3과 AFFiNE 0.27.4를 측정했습니다. 두 앱 모두 약 90,000단어, 약 475 KB인 직접 만든 Markdown 파일 3개를 사용했습니다. 어느 앱에도 로그인하지 않았습니다. 각 앱에서 모든 작업을 5번씩 수행했고, 두 앱의 시작 순서를 번갈아 바꿨으며, 가운데 값을 사용했습니다. 매 회차 같은 방식으로 준비한 작업 공간의 새 복사본에서 시작했습니다. 각 작업에는 감점 없이 0.1초를 허용합니다. 결과가 화면에 표시되고 페이지가 다음 0.2초 동안 움직이지 않으면 작업이 끝난 것으로 봅니다. 이 0.2초는 측정 시간에 포함하지 않습니다. 두 앱 모두 가져온 페이지를 자동으로 열지 않으므로 가져오기는 두 부분으로 나뉩니다. 파일을 확인한 뒤 페이지를 열 수 있을 때까지, 그리고 페이지를 클릭한 뒤 화면에 표시될 때까지입니다. 스크립트가 두 단계 사이에 걸린 시간은 포함하지 않습니다. AppFlowy에서는 가져오기 창이 닫히면 첫 번째 단계가 끝납니다. “Import completed” 메시지는 약 2.5초 더 화면에 표시됩니다. 이 시간까지 포함해도 두 앱의 등급은 그대로입니다. End 키를 한 번 눌러 페이지 끝으로 이동합니다. AFFiNE이 이긴 유일한 작업이며, 이 결과 때문에 AppFlowy는 A 등급을 받지 못했습니다. 긴 페이지에서 단어 찾기도 측정했습니다. 가운데 값은 AppFlowy 0.78초, AFFiNE 1초 미만이었습니다. 한 앱이라도 1초가 걸리는 작업만 점수에 포함하므로 이 작업은 제외했습니다. 포함해도 두 앱의 등급은 그대로입니다. 이 테스트 밖에서 별도로 확인했을 때 AFFiNE은 약 10,000단어 페이지를 약 0.4초 만에 열었습니다. 따라서 일상적인 메모에서는 체감 차이가 훨씬 작을 수 있습니다. 두 앱 모두 인터넷 연결을 끊고 모든 연결을 거부하는 로컬 프록시 뒤에서 실행했습니다. AppFlowy에는 Mac 자체 네트워크 차단도 적용했습니다. 이 오프라인 환경에서는 AFFiNE을 종료할 때마다 앱이 충돌했습니다. 충돌은 시간 측정 후에 발생했습니다. 충돌 후 페이지를 다시 열었을 때 첫 번째 제목과 마지막 줄은 그대로 있었습니다. 일반적인 인터넷 연결에서도 같은 문제가 발생하는지는 알 수 없습니다. AppFlowy는 정상적으로 종료되었습니다."
+    },
+    "cmp:notion:trial.gn[Notion]": {
+      "h": "42cd30d2b03d",
+      "t": "AppFlowy와 AFFiNE만 시간을 측정했습니다. Notion은 테스트에 포함되지 않아 속도 등급이 없습니다."
+    },
+    "cmp:notion:trial.gn[AppFlowy]": {
+      "h": "f6d272bcfc78",
+      "t": "이 등급은 약 90,000단어 페이지에서 AppFlowy와 AFFiNE만 비교합니다. Notion은 테스트에 포함되지 않았습니다."
+    },
+    "cmp:notion:trial.gn[AFFiNE]": {
+      "h": "28440454f972",
+      "t": "이 등급은 약 90,000단어 페이지에서 AFFiNE과 AppFlowy만 비교합니다. 짧은 페이지에서는 체감 차이가 훨씬 작을 수 있습니다. Notion은 테스트에 포함되지 않았습니다."
+    },
+    "cmp:notion:qa[0][0]": {
+      "h": "210a60751104",
+      "t": "Notion은 무료인가요?"
+    },
+    "cmp:notion:qa[0][1]": {
+      "h": "57d61a640417",
+      "t": "네. 개인 사용자는 Notion을 무료로 이용할 수 있습니다. Plus는 연간 결제 시 1인당 월 $10입니다."
+    },
+    "cmp:notion:qa[0][2]": {
+      "h": "1f83f5708d08",
+      "t": "Notion 가격"
+    },
+    "cmp:notion:qa[1][0]": {
+      "h": "91027a78d3e8",
+      "t": "가장 좋은 무료 Notion 대안은 무엇인가요?"
+    },
+    "cmp:notion:qa[1][1]": {
+      "h": "f8130f2938b1",
+      "t": "데이터베이스를 사용한다면 AppFlowy를 추천합니다. 화이트보드가 기본으로 포함되길 원한다면 AFFiNE을 추천합니다."
+    },
+    "cmp:notion:qa[1][2]": {
+      "h": "cca18ddc1253",
+      "t": "AppFlowy 가격"
+    },
+    "cmp:notion:qa[2][0]": {
+      "h": "8d4361c0248b",
+      "t": "Notion은 오픈 소스인가요?"
+    },
+    "cmp:notion:qa[2][1]": {
+      "h": "a14f075403a3",
+      "t": "아니요. AppFlowy 앱과 AFFiNE 편집기는 오픈 소스입니다. AppFlowy와 AFFiNE에서 작업을 동기화하고 공유하는 서버에는 별도의 라이선스가 적용되며, AFFiNE 데스크톱 앱의 일부 네이티브 코드에도 별도 라이선스가 적용됩니다."
+    },
+    "cmp:notion:qa[2][2]": {
+      "h": "b70c10b98efc",
+      "t": "AppFlowy 서버와 라이선스"
+    },
+    "cmp:notion:qa[3][0]": {
+      "h": "1f33dd92a7a8",
+      "t": "팀에서 Notion 대안을 사용하면 비용이 얼마나 드나요?"
+    },
+    "cmp:notion:qa[3][1]": {
+      "h": "df404e405481",
+      "t": "연간 결제 기준으로 AppFlowy Pro는 1인당 월 $12로, Notion Plus의 $10보다 비쌉니다. AFFiNE Pro는 워크스페이스당 최대 열 명까지 월 총 $6.75이며, AFFiNE Team은 1인당 $10입니다."
+    },
+    "cmp:notion:qa[3][2]": {
+      "h": "d08d797a54e0",
+      "t": "AFFiNE 가격 및 라이선스"
+    },
+    "cmp:notion:qa[4][0]": {
+      "h": "f88a6d240aa4",
+      "t": "Notion 데이터베이스를 옮길 수 있나요?"
+    },
+    "cmp:notion:qa[4][1]": {
+      "h": "7ad346ea182a",
+      "t": "**먼저 표를 확인하세요.** AFFiNE에서 권장하는 HTML을 가져왔을 때 데이터베이스가 사라졌습니다.\n\nAppFlowy는 CSV 파일의 태그, 날짜, 체크박스를 인식했지만, 미국 태평양 시간으로 설정된 Mac에서는 날짜가 하루 앞당겨졌습니다. AppFlowy에서는 수식과 표 간 링크를 다시 만들어야 하며, AFFiNE에는 두 기능이 모두 없습니다."
+    },
+    "cmp:notion:qa[4][2]": {
+      "h": "4536001f148d",
+      "t": "AFFiNE의 Notion 가져오기 안내"
+    },
+    "gr:alternatives/notion:Notion:Compatibility.s": {
+      "h": "4dece492197c",
+      "t": "다른 사람이 만든 페이지 중 사용할 수 있는 페이지가 10개에 못 미쳐 등급을 매기지 않았습니다."
+    },
+    "gr:alternatives/notion:Notion:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/notion:Notion:Performance.s": {
+      "h": "4775826c9995",
+      "t": "Notion과 AFFiNE의 속도를 비교해 보았습니다. 90,000단어 페이지에서는 비교할 만큼 오래 걸리는 작업이 너무 적었습니다. 일반 텍스트 줄로 이루어진 180,000단어 페이지는 두 번 모두 AFFiNE에서 약 5분 안에 열리지 않았습니다."
+    },
+    "gr:alternatives/notion:Notion:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    }
+  }
+}
