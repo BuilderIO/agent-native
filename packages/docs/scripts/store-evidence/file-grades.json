@@ -663,7 +663,7 @@
         "passed": 8,
         "total": 12,
         "label": "Sibelius MusicXML scores with matching parts, measures, notes and lyrics",
-        "detail": "8 of 12 medieval scores exported from Sibelius 7.5.1 as MusicXML kept their parts, measures, notes and lyrics in MuseScore Studio 4.7.8 on Linux. One lost two lyric entries. The command-line check stopped on three others. We didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US."
+        "detail": "8 of 12 medieval scores exported from Sibelius 7.5.1 as MusicXML kept their parts, measures, notes and lyrics in MuseScore Studio 4.7.8 on Linux. One score lost two lyric entries. MuseScore’s converter stopped on three other scores. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one. We didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US."
       }
     }
   },

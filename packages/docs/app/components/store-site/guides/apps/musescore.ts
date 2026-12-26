@@ -67,7 +67,7 @@ export const musescore: AppGuide = {
           app: "MusicXML opened in MuseScore Studio",
           cells: [
             { status: "partial", text: "8 of 12 scores matched" },
-            "One score lost two lyric entries and the command-line check stopped on three others. Compare lyrics with the original before rehearsal.",
+            "One score lost two lyric entries. MuseScore’s converter stopped on three other scores. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one. Compare lyrics with the original before rehearsal.",
           ],
         },
         {
