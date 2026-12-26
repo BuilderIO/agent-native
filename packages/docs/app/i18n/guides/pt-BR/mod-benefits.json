@@ -3073,24 +3073,24 @@
       "t": "Abra a busca do caderno, escolha a área a verificar e selecione Find broken links."
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "21d15e786df9",
-      "t": "Leia primeiro os e-mails de pessoas e deixe newsletters e avisos automáticos para depois, sem perder nenhuma das pilhas."
+      "h": "85504a9566ce",
+      "t": "Na caixa de entrada de exemplo do MailCraft, você pode ler mensagens pessoais separadas de newsletters. Você pode importar arquivos .eml e .mbox salvos, mas não pode conectar uma caixa de entrada ao vivo aqui."
     },
     "mod:mailcraft-split-inbox:points.0": {
-      "h": "935b49f2970d",
-      "t": "As abas Direct e Lists mostram contagens de conversas atualizadas, e os cabeçalhos de data permanecem no lugar em ambas."
+      "h": "15eb36bb5962",
+      "t": "Use Direct para conversas pessoais e Lists para newsletters, listas de discussão, avisos de cobrança e atualizações automáticas."
     },
     "mod:mailcraft-split-inbox:points.1": {
-      "h": "7deb517f54d8",
-      "t": "Você pode deixar listas de e-mails, newsletters, avisos de cobrança e atualizações automáticas em Lists para ver depois."
+      "h": "304740ecb8d8",
+      "t": "Você vê a contagem de conversas em tempo real em cada aba e mantém os cabeçalhos de data nas duas visualizações."
     },
     "mod:mailcraft-split-inbox:points.2": {
-      "h": "2107461ae76e",
-      "t": "Suas mensagens continuam onde estão, e Esc traz a caixa de entrada unificada de volta na hora."
+      "h": "b3d4758c9ab1",
+      "t": "Pressione Esc para ver todas as mensagens de exemplo juntas novamente sem movê-las."
     },
     "mod:mailcraft-split-inbox:howTo": {
-      "h": "664b121d2ebd",
-      "t": "Abra o menu By Date acima das mensagens e escolha Split inbox. Alterne entre Direct e Lists no topo da caixa de entrada."
+      "h": "8f7fe447b8d9",
+      "t": "Na caixa de entrada de exemplo, abra o menu By Date e escolha Split inbox. Alterne entre Direct e Lists acima das mensagens."
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "496ee8015078",
@@ -3310,7 +3310,7 @@
     },
     "mod:photocraft-smooth-brush:points.0": {
       "h": "8c99ee5b9910",
-      "t": "Compare um traço rápido com um lento para ver onde o traço muda."
+      "t": "Compare um laço rápido com um lento para ver onde o traço muda."
     },
     "mod:photocraft-smooth-brush:points.1": {
       "h": "60f13fd35497",
@@ -3318,7 +3318,7 @@
     },
     "mod:photocraft-smooth-brush:howTo": {
       "h": "4f2cd839a013",
-      "t": "Se você já tem o mod, experimente um pincel pequeno e rígido com a suavização em 10%."
+      "t": "Se você já tem o mod, experimente um pincel duro pequeno com suavização em 10%."
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "211d4b4411f7",
@@ -3493,8 +3493,8 @@
       "t": "Revise os resultados, pois ruídos graves e vozes baixas também podem acionar o detector. O áudio nunca é alterado."
     },
     "mod:audacity-detect-plosives:howTo": {
-      "h": "7cd04c6325cb",
-      "t": "Escolha Analyze → Nyquist → Agent Native → Detect plosives. A opção Undo no Audacity remove a faixa de rótulos."
+      "h": "a8aed6209b65",
+      "t": "Em Analyze → Nyquist, abra o submenu do mod e escolha Detect plosives. Desfazer no Audacity remove a faixa de rótulos."
     },
     "mod:audacity-tame-sibilance:intro": {
       "h": "26f9a47e58a2",
@@ -3509,8 +3509,8 @@
       "t": "Defina a redução como zero para ignorar o processamento. A opção Undo no Audacity restaura o áudio original."
     },
     "mod:audacity-tame-sibilance:howTo": {
-      "h": "11ee4520a169",
-      "t": "Escolha Effect → Nyquist → Agent Native → Tame sibilance e Apply."
+      "h": "6b8b4ff899a1",
+      "t": "Em Effect → Nyquist, abra o submenu do mod, escolha Tame sibilance e clique em Apply."
     }
   }
 }

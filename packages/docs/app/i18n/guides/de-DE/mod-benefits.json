@@ -3073,24 +3073,24 @@
       "t": "Öffnen Sie die Notizbuchsuche, wählen Sie den zu prüfenden Bereich aus und wählen Sie „Find broken links“."
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "21d15e786df9",
-      "t": "Lesen Sie zuerst die E-Mails von Personen und heben Sie Newsletter und automatische Benachrichtigungen für später auf, ohne dass etwas verloren geht."
+      "h": "85504a9566ce",
+      "t": "Im Beispiel-Posteingang von MailCraft kannst du persönliche Nachrichten getrennt von Newslettern lesen. Du kannst gespeicherte .eml- und .mbox-Dateien importieren, hier aber kein Live-Postfach verbinden."
     },
     "mod:mailcraft-split-inbox:points.0": {
-      "h": "935b49f2970d",
-      "t": "Die Tabs „Direct“ und „Lists“ zeigen aktuelle Gesprächszahlen an. Ihre Datumsüberschriften bleiben in beiden Tabs an Ort und Stelle."
+      "h": "15eb36bb5962",
+      "t": "Nutze Direct für persönliche Unterhaltungen und Lists für Newsletter, Mailinglisten, Rechnungen und automatische Benachrichtigungen."
     },
     "mod:mailcraft-split-inbox:points.1": {
-      "h": "7deb517f54d8",
-      "t": "Sie können Mailinglisten, Newsletter, Abrechnungsbenachrichtigungen und automatische Updates bis später unter „Lists“ lassen."
+      "h": "304740ecb8d8",
+      "t": "Auf jedem Tab siehst du die aktuelle Anzahl der Unterhaltungen, und die Datumsüberschriften bleiben in beiden Ansichten erhalten."
     },
     "mod:mailcraft-split-inbox:points.2": {
-      "h": "2107461ae76e",
-      "t": "Ihre Nachrichten bleiben, wo sie sind. Mit „Esc“ kehren Sie direkt zum gemeinsamen Posteingang zurück."
+      "h": "b3d4758c9ab1",
+      "t": "Drücke Esc, um wieder alle Beispielnachrichten zusammen zu sehen, ohne sie zu verschieben."
     },
     "mod:mailcraft-split-inbox:howTo": {
-      "h": "664b121d2ebd",
-      "t": "Öffnen Sie das Menü „By Date“ über Ihren Nachrichten und wählen Sie „Split inbox“. Wechseln Sie oben im Posteingang zwischen „Direct“ und „Lists“."
+      "h": "8f7fe447b8d9",
+      "t": "Öffne im Beispiel-Posteingang das Menü By Date und wähle Split inbox. Wechsle über den Nachrichten zwischen Direct und Lists."
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "496ee8015078",
@@ -3310,7 +3310,7 @@
     },
     "mod:photocraft-smooth-brush:points.0": {
       "h": "8c99ee5b9910",
-      "t": "Vergleichen Sie eine schnell gezeichnete Schleife mit einer langsam gezeichneten, um zu sehen, wo sich der Strich verändert."
+      "t": "Vergleiche eine schnelle Schleife mit einer langsamen, um zu sehen, wo sich der Strich verändert."
     },
     "mod:photocraft-smooth-brush:points.1": {
       "h": "60f13fd35497",
@@ -3318,7 +3318,7 @@
     },
     "mod:photocraft-smooth-brush:howTo": {
       "h": "4f2cd839a013",
-      "t": "Wenn Sie den Mod bereits haben, probieren Sie einen kleinen harten Pinsel mit einer Glättung von 10%."
+      "t": "Wenn du die Mod bereits hast, probiere einen kleinen harten Pinsel mit 10% Glättung."
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "211d4b4411f7",
@@ -3493,8 +3493,8 @@
       "t": "Prüfen Sie die Ergebnisse, da auch Brummen und tiefe Stimmen den Detektor auslösen können. Ihre Audiodatei wird nie verändert."
     },
     "mod:audacity-detect-plosives:howTo": {
-      "h": "7cd04c6325cb",
-      "t": "Wählen Sie Analyze → Nyquist → Agent Native → Detect plosives. Mit Undo in Audacity wird die Markierungsspur entfernt."
+      "h": "a8aed6209b65",
+      "t": "Öffne unter Analyze → Nyquist das Untermenü der Mod und wähle Detect plosives. Mit Rückgängig in Audacity entfernst du die Textspur wieder."
     },
     "mod:audacity-tame-sibilance:intro": {
       "h": "26f9a47e58a2",
@@ -3509,8 +3509,8 @@
       "t": "Setzen Sie die Absenkung auf null, um die Verarbeitung zu umgehen. Mit Undo in Audacity stellen Sie das Originalaudio wieder her."
     },
     "mod:audacity-tame-sibilance:howTo": {
-      "h": "11ee4520a169",
-      "t": "Wählen Sie Effect → Nyquist → Agent Native → Tame sibilance und Apply."
+      "h": "6b8b4ff899a1",
+      "t": "Öffne unter Effect → Nyquist das Untermenü der Mod, wähle Tame sibilance und klicke auf Apply."
     }
   }
 }
