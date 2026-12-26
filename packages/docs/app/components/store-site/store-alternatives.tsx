@@ -17,6 +17,7 @@ import {
   type PageOrders,
   originalGuide,
   reviewFor,
+  ungradedApps,
   withoutPictures,
 } from "./guides";
 import { guideData, sharedEntry } from "./guides/comparisons";
@@ -732,7 +733,9 @@ function heroWindows({
   const words = page.locale === "en-US" ? alternativesGuide(slug) : undefined;
   const loop = (app: { id: string }) =>
     words?.apps[app.id]?.keepsWindow ? undefined : appClip(app);
-  if (words && (words.outside || guideData(slug))) {
+  // An app without a grade leaves the guide's own pictures as they are.
+  const graded = words?.outside?.some(({ ungraded }) => !ungraded);
+  if (words && (graded || guideData(slug))) {
     const tour = [
       ...inPageOrder(
         slug,
@@ -1089,15 +1092,18 @@ function AppSections({
     ...section,
     slides: withStudyPictures(section.slides, pictures?.get(section.id)),
   }));
-  const firstFeedback = products.find(({ name }) =>
-    feedbackFor(page.fieldwork, name, displayName(name)),
-  )?.name;
+  const reportsOn = ({ name, outside }: (typeof products)[number]) =>
+    outside?.ungraded
+      ? undefined
+      : feedbackFor(page.fieldwork, name, displayName(name));
+  const firstFeedback = products.find(reportsOn)?.name;
   const { trial, additionalTrials = [] } = page.fieldwork ?? {};
   const trials = [...(trial ? [trial] : []), ...additionalTrials];
   return (
     <section id="interface" className="scroll-mt-32 space-y-10">
       <h2 className="sr-only">{t("section.interface")}</h2>
-      {products.map(({ id, name, app, outside, text, slides }) => {
+      {products.map((product) => {
+        const { id, name, app, outside, text, slides } = product;
         const listed = app ?? outside;
         const item = app && storeItem(page, app.id);
         if (app && !item)
@@ -1105,7 +1111,7 @@ function AppSections({
         const found = english ? reviewFor(id) : undefined;
         const review = found?.original === guide.slug ? found : undefined;
         const about = review?.path ?? (item && path(item.path));
-        const reports = feedbackFor(page.fieldwork, name, displayName(name));
+        const reports = reportsOn(product);
         const option = app && page.reading?.options[app.id];
         const graded = grades.find((entry) => entry.id === id);
         const shots =
@@ -1431,6 +1437,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         : [],
     ),
   ];
+  // A release history leads to a grade, so an app we don’t grade has none here.
+  const released = named.filter(
+    (name) => !ungradedApps(guide.slug).some((app) => app.name === name),
+  );
   const desktop = sharedEntry(desktopSuites, guide.slug);
   const modTasks = page.tasks;
   const modApps = apps.filter((app) =>
@@ -1515,7 +1525,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   "file-compatibility": files,
                   performance: desktopEditors || hasPrimary || Boolean(extra),
                   prices: true,
-                  development: Boolean(scoreGrid) && named.some(development),
+                  development: Boolean(scoreGrid) && released.some(development),
                   customization: true,
                   "editor-mods": modApps.length > 0,
                 }
@@ -1733,7 +1743,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         </section>
       )}
       {english && scoreGrid && (
-        <Development names={named} reasons={developmentReasons(products)} />
+        <Development names={released} reasons={developmentReasons(products)} />
       )}
       {english && scoreGrid && (
         <Customization

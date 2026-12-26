@@ -84,14 +84,14 @@ export const figcraft: AppGuide = {
           app: "Figma .fig file in",
           cells: [
             { status: "partial", text: "19 of 21 imported" },
-            "FigCraft crashed while importing the other two. We could judge the first view for only 6 of the 19, and all six showed differences.",
+            "Check the layout before you start editing. All six designs we could compare on opening looked different. We couldn’t judge the other 13 imports, and two more files crashed FigCraft on import.",
           ],
         },
         {
           app: "Figma design edited in FigCraft and saved as .fig",
           cells: [
             { status: "partial", text: "5 of 19 matched apart from our edit" },
-            "In all 19, the heading we edited stayed exact and editable. The match covers only the views we checked. FigCraft’s notes say comments, developer notes, measurements and pattern fills are left out.",
+            "Our heading stayed editable and read exactly as we wrote it in all 19 copies. The comparison covers only the views we checked. FigCraft says it leaves out comments, developer notes, measurements and pattern fills.",
           ],
         },
         {
@@ -185,7 +185,7 @@ export const figcraft: AppGuide = {
         },
         {
           text: [
-            "If you’re bringing over a Figma design, check its layout before reusing it. We only checked wrapping on a page made in FigCraft.",
+            "Check imported Figma layouts at each width you need. We tried wrapping only on a page built in FigCraft.",
           ],
         },
       ],
@@ -214,7 +214,7 @@ export const figcraft: AppGuide = {
           images: [
             {
               label: "Before",
-              detail: "FigCraft 0.20.0",
+              detail: "FigCraft",
               src: "/store-preview/guides/figcraft/figcraft-component-before-close.webp",
               alt: "Four products in FigCraft, each with a white Add to bag button, and the main button selected below them",
               width: 1824,
@@ -222,7 +222,7 @@ export const figcraft: AppGuide = {
             },
             {
               label: "After",
-              detail: "FigCraft 0.20.0",
+              detail: "FigCraft",
               src: "/store-preview/guides/figcraft/figcraft-component-after-close.webp",
               alt: "The same four products after the main button turns orange, with all four Add to bag buttons now orange too",
               width: 1824,
@@ -252,7 +252,6 @@ export const figcraft: AppGuide = {
           images: [
             {
               label: "FigCraft",
-              detail: "Version 0.20.0",
               src: "/store-preview/guides/figcraft/figcraft-developer.webp",
               width: 2880,
               height: 1800,
@@ -281,7 +280,7 @@ export const figcraft: AppGuide = {
           images: [
             {
               label: "Linking the screens",
-              detail: "FigCraft 0.20.0",
+              detail: "FigCraft",
               src: "/store-preview/guides/figcraft/figcraft-prototype-link.webp",
               alt: "Three coffee app screens in FigCraft, with arrows from the Order button to the item screen and from Add to order to the cart",
               width: 2880,
@@ -289,7 +288,7 @@ export const figcraft: AppGuide = {
             },
             {
               label: "Playing it",
-              detail: "FigCraft 0.20.0",
+              detail: "FigCraft",
               src: "/store-preview/guides/figcraft/figcraft-prototype-play-close.webp",
               alt: "The item screen, Pot of House Filter, open in FigCraft’s prototype player",
               width: 2880,

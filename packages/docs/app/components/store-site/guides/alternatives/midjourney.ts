@@ -171,7 +171,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         bad: [
           "**Expect a sign-in on your own computer.** Version 7 asks for a local administrator account by default. The account stays on your own server, and the email can be left empty.",
           "**Your computer sets the pace.** All Apple silicon Macs work, with 16 GB or more of memory recommended, and larger models need more. Its makers call its new video feature a prototype.",
-          "**A style file is yours to add.** Midjourney can build a look from pictures you rank. In InvokeAI you add a small style file, called a concept or LoRA, a small add-on that copies a look, made for your model family.",
+          "**A style file is yours to add.** Midjourney can build a look from pictures you rank. In InvokeAI, choose a style file (a concept or LoRA) made for your model family.",
         ],
         questions: [
           {

@@ -4374,9 +4374,9 @@ const arSA = {
     referenceNote:
       "التطبيق المرجعي (—): هذا التطبيق هو الذي يحدّد تنسيق الملفات. تُحتسب درجته 100 في التوافق ضمن الإجمالي، لكنها ليست نتيجة اختبار ولا تدخل في النسبة المئوية المختبَرة.",
     recheckLightroom:
-      "لا يُحتسب «الأداء» حاليًا ضمن «الإجمالي» لـ Lightroom Classic وRawTherapee وdarktable، لأننا نراجع ذلك الاختبار مرة أخرى. وهذا هو السبب الوحيد لارتفاع درجة Lightroom وانخفاض درجة darktable.",
+      "لا يُحتسب «الأداء» حاليًا ضمن «الإجمالي» لـ Lightroom Classic وRawTherapee وdarktable، لأننا نراجع ذلك الاختبار مرة أخرى. وهذا هو السبب الوحيد لارتفاع نتيجة Lightroom وانخفاض نتيجة darktable.",
     recheckLightroomOnly:
-      "لا يُحتسب «الأداء» حاليًا ضمن «الإجمالي» لـ Lightroom Classic وRawTherapee وdarktable، لأننا نراجع ذلك الاختبار مرة أخرى. وهذا هو السبب الوحيد لارتفاع درجة Lightroom.",
+      "لا يُحتسب «الأداء» حاليًا ضمن «الإجمالي» لـ Lightroom Classic وRawTherapee وdarktable، لأننا نراجع ذلك الاختبار مرة أخرى. وهذا هو السبب الوحيد لارتفاع نتيجة Lightroom.",
     recheckAutoCAD:
       "لا يُحتسب «الأداء» حاليًا ضمن «الإجمالي» لـ AutoCAD وCADCraft، لأننا نراجع ذلك الاختبار مرة أخرى. وهذا هو السبب الوحيد لارتفاع درجة AutoCAD وانخفاض درجة CADCraft.",
     recheckDatabases:

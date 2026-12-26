@@ -4216,9 +4216,9 @@ const messages = {
     referenceNote:
       "基準應用程式（—）：檔案格式由這款應用程式定義。它在「相容性」一項的 100 分會計入「整體」，但這不是測試結果，也不計入已測試的百分比。",
     recheckLightroom:
-      "目前，「效能」不計入 Lightroom Classic、RawTherapee 和 darktable 的「整體」評分，因為我們正在重新核對這項測試。這就是 Lightroom 的等級上升、而 darktable 的等級下降的唯一原因。",
+      "目前，「效能」不計入 Lightroom Classic、RawTherapee 和 darktable 的「整體」評分，因為我們正在重新核對這項測試。這就是 Lightroom 的分數上升、而 darktable 的分數下降的唯一原因。",
     recheckLightroomOnly:
-      "目前，「效能」不計入 Lightroom Classic、RawTherapee 和 darktable 的「整體」評分，因為我們正在重新核對這項測試。這就是 Lightroom 的等級上升的唯一原因。",
+      "目前，「效能」不計入 Lightroom Classic、RawTherapee 和 darktable 的「整體」評分，因為我們正在重新核對這項測試。這就是 Lightroom 的分數上升的唯一原因。",
     recheckAutoCAD:
       "目前，「效能」不計入 AutoCAD和CADCraft 的「整體」評分，因為我們正在重新核對這項測試。這就是 AutoCAD 的等級上升、而 CADCraft 的等級下降的唯一原因。",
     recheckDatabases:

@@ -102,7 +102,7 @@ export const drawdb: AppGuide = {
       "We started with 24 published designs, 19 in SQL and 5 in DBML. We took the DBML from the 16 designs dbdiagram.io opened and tried it in drawDB. For the 6 that opened, we renamed one column, exported DBML and tried to reopen each export in both editors. Only 2 of 16 came back complete. We needed 20 published designs for a letter, so we report this count separately from the 20 designs from our own apps. Before loading dbdiagram.io, we blocked Sentry, Crisp and community.dbdiagram.io. Of those three, the page tried to contact only Sentry.",
     ],
     [
-      "drawDB’s Features grade went from a B to a C because we now give half a point for features its maker sells in paid plans. The free version didn’t change. We count dbdiagram.io’s paid features the same way.",
+      "Features available only on a paid plan earn half a point each for both drawDB and dbdiagram.io.",
     ],
   ],
   credits: [

@@ -4466,9 +4466,9 @@ const ptBR = {
     referenceNote:
       "App de referência (—): este app define o formato de arquivo. Os 100 pontos dele em Compatibilidade contam em Geral, mas não são resultado de um teste e não entram na porcentagem testada.",
     recheckLightroom:
-      "No momento, Desempenho não conta em Geral para Lightroom Classic, RawTherapee e darktable porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual a nota do Lightroom subiu e a do darktable caiu.",
+      "No momento, Desempenho não conta em Geral para Lightroom Classic, RawTherapee e darktable porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual a pontuação do Lightroom subiu e a do darktable caiu.",
     recheckLightroomOnly:
-      "No momento, Desempenho não conta em Geral para Lightroom Classic, RawTherapee e darktable porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual a nota do Lightroom subiu.",
+      "No momento, Desempenho não conta em Geral para Lightroom Classic, RawTherapee e darktable porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual a pontuação do Lightroom subiu.",
     recheckAutoCAD:
       "No momento, Desempenho não conta em Geral para AutoCAD e CADCraft porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual a nota do AutoCAD subiu e a do CADCraft caiu.",
     recheckDatabases:

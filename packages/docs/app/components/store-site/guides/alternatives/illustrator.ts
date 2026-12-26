@@ -11,7 +11,7 @@ export const illustratorAlternatives: AlternativesGuide = {
       text: "SVG-Edit picture: Shapes are recolored from the palette along the bottom of SVG-Edit 7.5.0.",
     },
   ],
-  lead: "All three of these apps can fix a simple logo. But what happens when a client sends you an Illustrator file, or a printer asks for one? **VectorCraft** has the tools for everyday drawing, and its makers say it opens .ai files. **SVG-Edit** is a small editor for changing an existing SVG.",
+  lead: "VectorCraft and SVG-Edit can each fix a simple logo. But what happens when a client sends you an Illustrator file, or a printer asks for one? **VectorCraft** has the tools for everyday drawing, and its makers say it opens .ai files. **SVG-Edit** is a small editor for changing an existing SVG. **Inkscape** is a free vector editor built around SVG.",
   overview:
     "Illustrator and VectorCraft’s web version share the same layout, and both let you hide or lock individual layers. **SVG-Edit opens in your browser. It needs an SVG copy of an Illustrator drawing.**",
   original: {
@@ -263,7 +263,47 @@ export const illustratorAlternatives: AlternativesGuide = {
         ],
       },
     },
+    inkscape: {
+      intro:
+        "Inkscape is a free vector drawing program for Windows, Mac and Linux that uses SVG as its native format. We tried Inkscape 1.4.3 on Linux. We haven’t tried the Mac or Windows versions.",
+      review: {
+        intro:
+          "**Inkscape is the long-established free choice for drawing logos, icons and diagrams as vectors.**",
+        good: [
+          "**Shapes can be combined and cut.** In our test, union and difference each gave one editable path, and dragging a curve point reshaped both sides of the curve.",
+          "**Several pages live in one file.** Inkscape calls them pages, and both test pages survived saving and reopening, with one page exported on its own.",
+          "**A picture can be traced into shapes.** In our test, tracing a flat picture gave separate shapes that could be recolored one at a time.",
+        ],
+        bad: [
+          "**It doesn’t save .ai files.** Its Open window lists Adobe Illustrator files, but we had no real .ai file to try, so keep your original and exchange SVG or PDF.",
+          "**There is no share link for comments.** We found no share or comment command in the menus, so send a PDF for review.",
+          "**Shared text styles take some CSS.** We gave two headings the same CSS class and changed both sizes at once. We found no named styles in the text panel.",
+        ],
+        questions: [
+          {
+            q: "What should I hand over from Inkscape?",
+            a: "**An SVG, or a PDF if the receiver needs one.** SVG is Inkscape’s native format, so shapes and text stay editable there. In our test, the PDF kept live shapes and text instead of flattening to a picture. Keep your .ai original beside any copy you move.",
+            sources: [
+              [
+                "Inkscape’s project README",
+                "https://github.com/inkscape/inkscape/blob/master/README.md",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "inkscape",
+      name: "Inkscape",
+      icon: "vector-editor.svg",
+      href: "https://inkscape.org/",
+      action: "Visit Inkscape",
+      ungraded: true,
+    },
+  ],
   compatibility: {
     heading: "Will your Illustrator files open?",
     table: {
@@ -281,7 +321,7 @@ export const illustratorAlternatives: AlternativesGuide = {
             { status: "partial", text: "Opens .ai (makers)" },
             { status: "partial", text: "Saves .ai, but not reliably" },
             { status: "partial", text: "11 of 20 drawings passed" },
-            "Some brushes and effects become plain shapes. In the SVG test, eight drawings failed and one was inconclusive.",
+            "Some brushes and effects turn into plain shapes. Eight SVGs failed and one result was unclear.",
           ],
         },
         {
@@ -293,11 +333,23 @@ export const illustratorAlternatives: AlternativesGuide = {
             "Needs an SVG copy first. Its PDF holds a flat picture, so edges can go soft when enlarged.",
           ],
         },
+        {
+          app: "Inkscape",
+          cells: [
+            { status: "unknown", text: "Listed for opening, not tried" },
+            { status: "missing", text: "No .ai in Save As list" },
+            {
+              status: "partial",
+              text: "SVG reopened edited; Illustrator return not tested",
+            },
+            "Keep the .ai original beside any copy you move. Exchange SVG or PDF.",
+          ],
+        },
       ],
       caption:
-        "For the SVG counts, we edited 20 published drawings exported from Illustrator and reopened them there. What we say about .ai files in VectorCraft comes from its makers’ documentation.",
+        "The VectorCraft and SVG-Edit counts cover 20 published drawings exported from Illustrator as SVG. Each drawing had to look right in the editor and back in Illustrator, with our change intact. VectorCraft’s .ai support comes from its documentation.",
     },
-    body: "If effects turn into plain shapes, only the original still lets you adjust them. In exported SVGs we tested, most of VectorCraft’s failures were pink boxes behind text or thin lines inside solid map areas. \n\n**Turn logo text into outlines before you save an SVG for SVG-Edit.** Keep a copy with live text.",
+    body: "**Keep the original .ai file.** Once an effect becomes a plain shape, you can’t adjust it as an effect. In VectorCraft, look for pink boxes behind text and thin lines across solid areas of maps. Those accounted for most SVG failures.\n\n**For SVG-Edit, turn logo text into outlines before exporting the SVG.** Keep a copy with editable text.",
     evidence: {
       label: "What VectorCraft reads and writes",
       href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",

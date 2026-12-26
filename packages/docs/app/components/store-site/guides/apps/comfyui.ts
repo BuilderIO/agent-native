@@ -118,7 +118,7 @@ export const comfyui: AppGuide = {
               label: "ComfyUI",
               detail: "0.49.0",
               src: "/store-preview/apps/comfyui-butterfly.webp",
-              alt: "Three connected boxes in ComfyUI that open a butterfly photo, resize it to 960 by 640 and show the result",
+              alt: "Three connected boxes in ComfyUI that open a butterfly photo, resize it, and show the result",
               width: 2880,
               height: 1800,
             },

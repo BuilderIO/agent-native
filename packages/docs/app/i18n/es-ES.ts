@@ -4485,9 +4485,9 @@ const esES = {
     referenceNote:
       "App de referencia (—): esta app define el formato de archivo. Sus 100 puntos en Compatibilidad cuentan en General, pero no son el resultado de una prueba y no cuentan en el porcentaje probado.",
     recheckLightroom:
-      "En este momento, Rendimiento no cuenta en General para Lightroom Classic, RawTherapee y darktable porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la nota de Lightroom subió y la de darktable bajó.",
+      "En este momento, Rendimiento no cuenta en General para Lightroom Classic, RawTherapee y darktable porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la puntuación de Lightroom subió y la de darktable bajó.",
     recheckLightroomOnly:
-      "En este momento, Rendimiento no cuenta en General para Lightroom Classic, RawTherapee y darktable porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la nota de Lightroom subió.",
+      "En este momento, Rendimiento no cuenta en General para Lightroom Classic, RawTherapee y darktable porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la puntuación de Lightroom subió.",
     recheckAutoCAD:
       "En este momento, Rendimiento no cuenta en General para AutoCAD y CADCraft porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la nota de AutoCAD subió y la de CADCraft bajó.",
     recheckDatabases:

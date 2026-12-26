@@ -3869,12 +3869,12 @@ function checkingLightroom(
       ? {
           key: "grades.recheckLightroom",
           english:
-            "Speed doesn’t count toward Overall for Lightroom Classic, RawTherapee and darktable right now, because we’re checking that test again. That’s the only reason Lightroom’s grade went up and darktable’s went down.",
+            "Speed doesn’t count toward Overall for Lightroom Classic, RawTherapee and darktable right now, because we’re checking that test again. That’s the only reason Lightroom’s score went up and darktable’s went down.",
         }
       : {
           key: "grades.recheckLightroomOnly",
           english:
-            "Speed doesn’t count toward Overall for Lightroom Classic, RawTherapee and darktable right now, because we’re checking that test again. That’s the only reason Lightroom’s grade went up.",
+            "Speed doesn’t count toward Overall for Lightroom Classic, RawTherapee and darktable right now, because we’re checking that test again. That’s the only reason Lightroom’s score went up.",
         },
   };
 }

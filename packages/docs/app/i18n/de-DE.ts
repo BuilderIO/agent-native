@@ -4491,9 +4491,9 @@ const deDE = {
     referenceNote:
       "Referenz-App (—): Diese App gibt das Dateiformat vor. Ihre 100 Punkte bei Kompatibilität zählen in „Gesamt“ mit. Sie sind aber kein Testergebnis und zählen nicht zum getesteten Anteil in Prozent.",
     recheckLightroom:
-      "„Leistung“ zählt bei Lightroom Classic, RawTherapee und darktable derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Bewertung von Lightroom gestiegen und die von darktable gesunken.",
+      "„Leistung“ zählt bei Lightroom Classic, RawTherapee und darktable derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Punktzahl von Lightroom gestiegen und die von darktable gesunken.",
     recheckLightroomOnly:
-      "„Leistung“ zählt bei Lightroom Classic, RawTherapee und darktable derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Bewertung von Lightroom gestiegen.",
+      "„Leistung“ zählt bei Lightroom Classic, RawTherapee und darktable derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Punktzahl von Lightroom gestiegen.",
     recheckAutoCAD:
       "„Leistung“ zählt bei AutoCAD und CADCraft derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Bewertung von AutoCAD gestiegen und die von CADCraft gesunken.",
     recheckDatabases:
