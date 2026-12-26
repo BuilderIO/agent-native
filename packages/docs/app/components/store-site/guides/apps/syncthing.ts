@@ -32,7 +32,7 @@ export const syncthing: AppGuide = {
     },
   ],
   headline: "How do I share a folder?",
-  body: "**Start with the two computers you want to connect.** Syncthing’s setup guide says to add the laptop’s device ID on the desktop and the desktop’s ID on the laptop. Share a folder from one computer, then accept it on the other and choose where to save it.  \n\nDropbox is simpler when a file has to reach a client. On a Mac, you can copy a link from Finder, and the client can open it in a browser.",
+  body: "**Start with the two computers you want to connect.** Syncthing’s setup guide says to add the laptop’s device ID on the desktop and the desktop’s ID on the laptop.\n\nShare a folder from one computer, then accept it on the other and choose where to save it.\n\nDropbox is simpler when a file has to reach a client. On a Mac, you can copy a link from Finder, and the client can open it in a browser.",
   result:
     "**A deletion travels just like an edit.** If you delete a photo on one computer, it can disappear from the other too. Keep a separate backup.",
   snag: "For someone who just wants to read a PDF, pairing devices is a lot to ask.",
@@ -72,7 +72,7 @@ export const syncthing: AppGuide = {
           app: "Recovery of a deleted file",
           cells: [
             { status: "partial", text: "Versioning must be on first" },
-            "Turn on versioning for each folder on the receiving device. It won’t save its own deletions. \n\nSyncthing listed an older copy of the JPEG we deleted, but we didn’t try restoring it.",
+            "Turn on versioning for each folder on the receiving device. It won’t save its own deletions.\n\nSyncthing listed an older copy of the JPEG we deleted, but we didn’t try restoring it.",
           ],
         },
       ],
@@ -84,7 +84,7 @@ export const syncthing: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to Syncthing** if you mostly move files between your own computers and they’re often online together. If they rarely overlap, a home server can hold the latest copy for you. \n\nFactor in the cost if you’d need to buy one.  **Keep Dropbox** if you send clients links, open files on borrowed computers or need online-only folders to save disk space.  \n\nBefore you switch, try one folder you’ve made available offline. Keep a separate backup and turn on versioning on the devices that receive changes.",
+    "**Switch to Syncthing** if you mostly move files between your own computers and they’re often online together. If they rarely overlap, a home server can hold the latest copy for you.\n\nFactor in the cost if you’d need to buy one.\n\n**Keep Dropbox** if you send clients links, open files on borrowed computers or need online-only folders to save disk space.\n\nBefore you switch, try one folder you’ve made available offline. Keep a separate backup and turn on versioning on the devices that receive changes.",
   original: "dropbox",
   studies: {},
   method: [
@@ -92,7 +92,7 @@ export const syncthing: AppGuide = {
       "We removed Dropbox’s Development grade because we couldn’t confirm whether its file sync app changed in July, August or September.",
     ],
     [
-      "We used a script to set up two local copies of Syncthing 2.2.0 on one Mac. We checked ignore rules in one of the three shared folders. \n\nSyncthing listed one version each for the caption and the deleted JPEG. We didn’t restore either file. \n\nThe feature table draws on Syncthing’s documentation and Dropbox’s help and pricing pages.",
+      "We used a script to set up two local copies of Syncthing 2.2.0 on one Mac. We checked ignore rules in one of the three shared folders.\n\nSyncthing listed one version each for the caption and the deleted JPEG. We didn’t restore either file.\n\nThe feature table draws on Syncthing’s documentation and Dropbox’s help and pricing pages.",
     ],
     [
       "Syncthing explains how to ",
@@ -131,7 +131,7 @@ export const syncthing: AppGuide = {
       ".",
     ],
     [
-      "Pictures: These show two copies of Syncthing on one Mac, called Studio (listed as Studio Mac) and Laptop. We set ignore rules for one folder on Studio Mac; the Archive subfolder and a .tmp file stayed on that copy. \n\nThe three entries for Captions.txt cover the first sync and two later edits. We didn’t restore either file. \n\nWe added a draft to the receive-only folder on Laptop; eleven seconds after the draft was added, it was absent from Studio.",
+      "Pictures: These show two copies of Syncthing on one Mac, called Studio (listed as Studio Mac) and Laptop. We set ignore rules for one folder on Studio Mac; the Archive subfolder and a .tmp file stayed on that copy.\n\nThe three entries for Captions.txt cover the first sync and two later edits. We didn’t restore either file.\n\nWe added a draft to the receive-only folder on Laptop; eleven seconds after the draft was added, it was absent from Studio.",
     ],
   ],
   stories: [
@@ -223,7 +223,7 @@ export const syncthing: AppGuide = {
         },
         {
           text: [
-            "If you delete a photo on your desktop, look for it on the laptop. The laptop can keep the photo if it had versioning on when the deletion arrived. \n\nThe desktop won’t save a copy of its own deletion.",
+            "If you delete a photo on your desktop, look for it on the laptop. The laptop can keep the photo if it had versioning on when the deletion arrived.\n\nThe desktop won’t save a copy of its own deletion.",
           ],
         },
         {

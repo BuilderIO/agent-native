@@ -12,11 +12,11 @@ export const t3: AppGuide = {
     "T3 Code brings the coding agents that need your attention to the top of one inbox, even when you’re checking in from your phone.",
   verdict: {
     intro:
-      "**T3 Code is a good fit if you juggle several coding jobs and want to know which one needs an answer.** A busy conversation drops out of the way and comes back when the agent finishes or has a question. If you’re moving from Conductor, check where each agent will edit files. \n\nT3 Code starts in your existing project unless you choose a separate copy.",
+      "**T3 Code is a good fit if you juggle several coding jobs and want to know which one needs an answer.** A busy conversation drops out of the way and comes back when the agent finishes or has a question. If you’re moving from Conductor, check where each agent will edit files.\n\nT3 Code starts in your existing project unless you choose a separate copy.",
     good: [
       "**You can change agents in the middle of a job.** T3 Code’s docs say you can start with Claude Code and hand the conversation to Codex. Long chats get shortened and attachments stay behind, so send any files the next agent needs.",
-      "**You can answer an agent from your phone.** There are versions for Mac, Windows and Linux, and apps for iPhone and Android. From your phone you can start a task, read the changes and approve an agent’s next step. \n\nConductor needs a Mac, and its phone app is for iPhone only.",
-      "**The desktop app is free and open source.** Agent subscriptions are separate. T3 Connect lets you reach up to three computers for free. \n\nFor more, pay for T3 Chat or set up the connection yourself.",
+      "**You can answer an agent from your phone.** There are versions for Mac, Windows and Linux, and apps for iPhone and Android. From your phone you can start a task, read the changes and approve an agent’s next step.\n\nConductor needs a Mac, and its phone app is for iPhone only.",
+      "**The desktop app is free and open source.** Agent subscriptions are separate. T3 Connect lets you reach up to three computers for free.\n\nFor more, pay for T3 Chat or set up the connection yourself.",
     ],
     bad: [
       "**Your agents stop when your computer does.** T3 Code has no hosted version, so working overnight means leaving a machine on. Conductor Cloud keeps going after you close your laptop, though it needs a paid plan.",
@@ -54,7 +54,7 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, but you have to ask for it. Conductor gives each task its own copy automatically. \n\n**T3 Code starts in the copy you already have**, so two agents could end up changing the same files. Choose New worktree below the message box before you send the second one, or make it the default for the project.",
+            "Yes, but you have to ask for it. Conductor gives each task its own copy automatically.\n\n**T3 Code starts in the copy you already have**, so two agents could end up changing the same files. Choose New worktree below the message box before you send the second one, or make it the default for the project.",
           ],
         },
         {
@@ -131,7 +131,7 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, as long as your computer stays on. **Your phone is a remote control.** You can start a task, read the changes and approve an agent’s next step while you’re out, but the work happens on your computer. \n\nUnlike Conductor’s phone app, it’s available for Android as well as iPhone.",
+            "Yes, as long as your computer stays on. **Your phone is a remote control.** You can start a task, read the changes and approve an agent’s next step while you’re out, but the work happens on your computer.\n\nUnlike Conductor’s phone app, it’s available for Android as well as iPhone.",
           ],
         },
         {
@@ -182,7 +182,7 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. You can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code. \n\n**Conductor makes it easier to see what’s left.** Its Checks tab puts failed tests, open comments and your own to-dos in one list. T3 Code shows checks and comments too, but we didn’t find a single list like that.",
+            "Yes. You can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code.\n\n**Conductor makes it easier to see what’s left.** Its Checks tab puts failed tests, open comments and your own to-dos in one list. T3 Code shows checks and comments too, but we didn’t find a single list like that.",
           ],
         },
         {
@@ -286,7 +286,7 @@ export const t3: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to T3 Code if you work on Windows or Linux**, carry an Android phone, or want an open-source app you can change.  **Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you. \n\nBoth are free on your own computer, so you can try T3 Code for a week before you decide.  Agent-Native Desktop, which we make, is built on T3 Code.",
+    "**Switch to T3 Code if you work on Windows or Linux**, carry an Android phone, or want an open-source app you can change.\n\n**Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you.\n\nBoth are free on your own computer, so you can try T3 Code for a week before you decide.\n\nAgent-Native Desktop, which we make, is built on T3 Code.",
   activity:
     "**T3 Code shipped an update every full month from April through November 2026.** It first came out in March. Conductor shipped updates in all twelve months checked.",
   method: [
@@ -294,7 +294,7 @@ export const t3: AppGuide = {
       "Conductor gets half credit for cloud jobs, which require at least a Pro plan.",
     ],
     [
-      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them. \n\nFor this review we opened T3 Code only for the picture of its message box. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here. \n\nWe didn’t use a Conductor account.",
+      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them.\n\nFor this review we opened T3 Code only for the picture of its message box. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here.\n\nWe didn’t use a Conductor account.",
     ],
     [
       "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",
@@ -317,7 +317,7 @@ export const t3: AppGuide = {
     ],
     [
       "Is Conductor shutting down?",
-      "**No.** In November 2026 it said it was joining Meta and would close its cloud service. On November 13 it announced that “Conductor isn’t shutting down”. \n\nAn older page on its site still says the cloud service will close.",
+      "**No.** In November 2026 it said it was joining Meta and would close its cloud service. On November 13 it announced that “Conductor isn’t shutting down”.\n\nAn older page on its site still says the cloud service will close.",
       "Conductor’s changelog",
       "https://www.conductor.build/changelog/0.94.2-conductor-is-back",
     ],
@@ -329,7 +329,7 @@ export const t3: AppGuide = {
     ],
     [
       "Will T3 Code ask before it changes something?",
-      "**Check the setting below the message box.** T3 Code’s default is Full access, which lets agents edit files and run commands without asking. Choose Supervised to have the agent ask before editing files or running commands. \n\nA project or your employer can change which settings apply.",
+      "**Check the setting below the message box.** T3 Code’s default is Full access, which lets agents edit files and run commands without asking. Choose Supervised to have the agent ask before editing files or running commands.\n\nA project or your employer can change which settings apply.",
       "T3 Code’s permission modes",
       "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/permission-modes.md",
     ],

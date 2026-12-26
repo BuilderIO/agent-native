@@ -9,19 +9,19 @@ export const ghostty: AppGuide = {
   path: "/apps/reviews/ghostty/",
   title: "Ghostty review 2027: Can it replace Warp?",
   description:
-    "Ghostty is a free, open-source terminal for Mac and Linux with tabs, panes and search. You don’t need an account. \n\nHelp writing commands, sharing blocks and a Windows version are where Warp differs.",
+    "Ghostty is a free, open-source terminal for Mac and Linux with tabs, panes and search. You don’t need an account.\n\nHelp writing commands, sharing blocks and a Windows version are where Warp differs.",
   intro:
     "Warp gives each command its own box, with a menu for searching or sharing the result. How do you find the same error in Ghostty when it’s buried in a long log?",
   verdict: {
     intro:
-      "Ghostty is a free terminal for Mac and Linux. Unlike Warp, it leaves writing commands to you and your shell. \n\nBoth work without an account.",
+      "Ghostty is a free terminal for Mac and Linux. Unlike Warp, it leaves writing commands to you and your shell.\n\nBoth work without an account.",
     good: [
       "**There’s almost nothing to set up.** You don’t make an account or pay for anything, and you can start before you change a single setting. Tabs, panes and shortcuts follow your system’s habits, so there’s little to learn.",
       "**You can find an error in a long log.** On the Mac, search highlights every visible match and picks out the current one in a different color. Ghostty’s release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal.",
-      "**It can drop down over your other apps.** Give it a shortcut and Ghostty appears for a quick command, then hides again. That works on a Mac and some Linux desktops, but not on GNOME or X11. \n\nWarp can do this too.",
+      "**It can drop down over your other apps.** Give it a shortcut and Ghostty appears for a quick command, then hides again. That works on a Mac and some Linux desktops, but not on GNOME or X11.\n\nWarp can do this too.",
     ],
     bad: [
-      "**You’re on your own with commands.** Some shells, such as fish, suggest the rest as you type, but we haven’t confirmed whether Ghostty does it by itself. It can’t write a command from a description without a Mac mod that takes some work to install. \n\nWarp does both, and lets you edit a long command like a paragraph.",
+      "**You’re on your own with commands.** Some shells, such as fish, suggest the rest as you type, but we haven’t confirmed whether Ghostty does it by itself. It can’t write a command from a description without a Mac mod that takes some work to install.\n\nWarp does both, and lets you edit a long command like a paragraph.",
       "**You change settings by editing text.** Each option has a name to look up before you can use it. A settings window is planned, but it isn’t here yet.",
       "**You can’t restore your layout on Linux.** Ghostty’s settings let you reopen tabs and panes on a Mac. On Linux you’ll have to arrange them again, and there’s no Windows version.",
     ],
@@ -52,7 +52,7 @@ export const ghostty: AppGuide = {
   snag: "Expect to look things up when you want to change something. Ghostty’s settings are a text file, so even a new font starts with finding the option’s name.",
   comparison: "Features: can Ghostty replace Warp?",
   tradeoff:
-    "Ghostty covers everyday terminal work, with tabs, panes, search and themes. **What you give up is help with the command itself.** In Ghostty, you can click to move within a command if your shell supports it, and the rest is up to the shell. \n\nOn a Mac, a mod can write a command from a description, but you have to build Ghostty yourself to use it.",
+    "Ghostty covers everyday terminal work, with tabs, panes, search and themes. **What you give up is help with the command itself.** In Ghostty, you can click to move within a command if your shell supports it, and the rest is up to the shell.\n\nOn a Mac, a mod can write a command from a description, but you have to build Ghostty yourself to use it.",
   stories: [
     {
       kind: "story",
@@ -61,7 +61,7 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. A server, a log and a coding agent can sit side by side, and Ghostty dims the panes you aren’t typing in. \n\nSplit the window in any direction, drag a pane somewhere better and give each project its own tab. One person who runs up to 100 panes found leaving iTerm2 “much easier than I expected”.",
+            "Yes. A server, a log and a coding agent can sit side by side, and Ghostty dims the panes you aren’t typing in.\n\nSplit the window in any direction, drag a pane somewhere better and give each project its own tab. One person who runs up to 100 panes found leaving iTerm2 “much easier than I expected”.",
           ],
         },
         {
@@ -199,7 +199,7 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and it’s handy if you only need a terminal for a moment.** Press a shortcut and it slides in at the edge of the screen. Run your command, press the shortcut again and it’s gone. \n\nGhostty calls this the quick terminal, and you choose the shortcut yourself in the settings file.",
+            "**Yes, and it’s handy if you only need a terminal for a moment.** Press a shortcut and it slides in at the edge of the screen. Run your command, press the shortcut again and it’s gone.\n\nGhostty calls this the quick terminal, and you choose the shortcut yourself in the settings file.",
           ],
         },
         {
@@ -216,7 +216,7 @@ export const ghostty: AppGuide = {
         },
         {
           text: [
-            "On Linux it depends on your desktop. Ghostty’s guide lists some Wayland desktops, including KDE, but it won’t work on GNOME or X11. \n\nWarp can do this too, with limits of its own on some Linux desktops.",
+            "On Linux it depends on your desktop. Ghostty’s guide lists some Wayland desktops, including KDE, but it won’t work on GNOME or X11.\n\nWarp can do this too, with limits of its own on some Linux desktops.",
           ],
         },
       ],
@@ -236,7 +236,7 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "For now, yes. A settings window is planned, but it isn’t here yet. \n\n**A change is usually one line**, such as a new font size. The slow part is finding the option’s name the first time. \n\nGhostty can print its own explanation of each one.",
+            "For now, yes. A settings window is planned, but it isn’t here yet.\n\n**A change is usually one line**, such as a new font size. The slow part is finding the option’s name the first time.\n\nGhostty can print its own explanation of each one.",
           ],
         },
         {
@@ -311,15 +311,15 @@ export const ghostty: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to Ghostty if you keep turning off Warp’s extras.** It suits people who know their shell, work mostly on a Mac and are happy to run a coding agent such as Claude Code in a plain window. If you use Linux, weigh how often you reopen a window full of panes.  \n\n**Stay with Warp if you rely on its text box**, share results with teammates or use Windows.",
+    "**Switch to Ghostty if you keep turning off Warp’s extras.** It suits people who know their shell, work mostly on a Mac and are happy to run a coding agent such as Claude Code in a plain window.\n\nIf you use Linux, weigh how often you reopen a window full of panes.\n\n**Stay with Warp if you rely on its text box**, share results with teammates or use Windows.",
   activity:
     "**Ghostty’s code changed every month from June through November 2026.** But stable updates came out in only two months of the year through November: March and October. That’s why its Development grade is low.",
   method: [
     [
-      "In December 2026 we compared Ghostty 1.4.0 on an M2 Pro Mac with Warp Stable. In Ghostty we used search, split panes and the command palette ourselves. \n\nThe other Ghostty features, everything about Linux and everything about Warp except its speed come from each maker’s documentation and from people who use them. We timed both terminals on a rented Mac.",
+      "In December 2026 we compared Ghostty 1.4.0 on an M2 Pro Mac with Warp Stable. In Ghostty we used search, split panes and the command palette ourselves.\n\nThe other Ghostty features, everything about Linux and everything about Warp except its speed come from each maker’s documentation and from people who use them. We timed both terminals on a rented Mac.",
     ],
     [
-      "For Development we counted months with dated public releases from December 2025 through November 2026. Warp shipped in all twelve. \n\nGhostty’s test builds don’t count.",
+      "For Development we counted months with dated public releases from December 2025 through November 2026. Warp shipped in all twelve.\n\nGhostty’s test builds don’t count.",
     ],
     [
       "Agent-Native, which publishes this review, also makes the Suggest commands mod.",
@@ -333,13 +333,13 @@ export const ghostty: AppGuide = {
   questions: [
     [
       "Is Ghostty really free?",
-      "**Yes, with no paid version.** Its code is available under the MIT license. Warp’s terminal is free too, and you can skip its account. \n\nIts Build plan costs $20 a month and includes AI use.",
+      "**Yes, with no paid version.** Its code is available under the MIT license. Warp’s terminal is free too, and you can skip its account.\n\nIts Build plan costs $20 a month and includes AI use.",
       "Ghostty’s license",
       "https://github.com/ghostty-org/ghostty/blob/main/LICENSE",
     ],
     [
       "Does Ghostty have AI?",
-      "**Not built in.** You can run any coding agent inside it, such as Claude Code or Codex. On a Mac, the Suggest commands mod turns a description into a command you can check before it runs. \n\nIt needs a signed-in Codex or Claude Code, and you have to build Ghostty yourself.",
+      "**Not built in.** You can run any coding agent inside it, such as Claude Code or Codex. On a Mac, the Suggest commands mod turns a description into a command you can check before it runs.\n\nIt needs a signed-in Codex or Claude Code, and you have to build Ghostty yourself.",
       "The Suggest commands mod",
       "https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal",
     ],

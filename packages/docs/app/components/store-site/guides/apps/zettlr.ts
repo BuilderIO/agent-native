@@ -59,7 +59,7 @@ export const zettlr: AppGuide = {
   snag: "Check a page with a complicated table before you move a whole folder. Zettlr can leave the file intact and still make it hard to read.",
   comparison: "Features",
   tradeoff:
-    "**Zettlr has a head start if your final draft goes to an editor in Word.** It includes Pandoc, the program Typora asks you to install separately for Word export. For a typeset PDF, Zettlr’s guide recommends adding LaTeX.",
+    "**Zettlr has a head start if your final draft goes to an editor in Word.** It includes Pandoc, the program Typora asks you to install separately for Word export.\n\nFor a typeset PDF, Zettlr’s guide recommends adding LaTeX.",
   compatibility: {
     heading: "Can Zettlr open my Typora files?",
     table: {
